@@ -67,6 +67,7 @@ import { liveTiming } from './glide.js';
 import { liveRefused, liveRevived, liveSessionOf, liveStarted } from './liverallies.js';
 import { lineupNames, lineupsOf, matchOut, TEAM_KINDS, teamMatchInfo } from './teammatch.js';
 import { describeScoring } from './teamscore.js';
+import { countryName } from './countries.js';
 import { champOf, entryTeamStmts, eventTeamAction, eventTeams, leagueTeamAction, leagueTeamData, seasonChampField, seasonTeamPenalty,
   seasonTeams, tagRows, teamOfEntries } from './leagueteams.js';
 import { noticesStmt, noticeStmt } from './social.js';
@@ -681,6 +682,19 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
     const names = new Map(others.length ? (await env.DB.prepare(`SELECT steam_id, name FROM players WHERE steam_id IN
       (${others.map(() => '?').join(',')})`).bind(...others).all()).results.map((p) => [p.steam_id, p.name]) : []);
     const out = [];
+    // nations cups' matches (more than two drivers in a cup's match): my country and the other (one query)
+    const nms = evs.filter((ev) => ev.league_kind === 'cup' && ev.only_ids && JSON.parse(ev.only_ids).length > 2).map((ev) => ev.id);
+    const nationSides = new Map();
+    if (nms.length) {
+      const { results: nr } = await env.DB.prepare(`SELECT m.event_id, m.a, m.b, ce.nation FROM cup_matches m
+          JOIN cup_entries ce ON ce.cup_id = m.cup_id AND ce.steam_id = ?2
+        WHERE m.event_id IN (SELECT value FROM json_each(?1)) AND ce.nation IS NOT NULL`).bind(JSON.stringify(nms), me.steam_id).all();
+      const nationName = (code) => countryName(code) || String(code || '').toUpperCase();
+      for (const r of nr) {
+        nationSides.set(r.event_id, { mine: nationName(r.nation), other: nationName(r.nation === r.a ? r.b : r.a),
+          mineCode: r.nation, otherCode: r.nation === r.a ? r.b : r.a });
+      }
+    }
     // hidden events (src/hidden.js): their set-up comes once the driver presses DRIVE (reveal) or has started them; an app
     // too old to ask for it doesn't list them
     const who = await viewerOf(env, me.steam_id, evs.filter((ev) => activeHide(ev, ev.league_kind, now)).map((ev) => ev.id));
@@ -722,6 +736,10 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
         o.kind = ev.league_kind === 'th2h' ? 'h2h' : 'cup';
         o.teamMatch = { kind: ev.league_kind, mine: sd.mine || null, other: sd.other || null };
         o.opponent = sd.other ? { steamId: null, name: sd.other.tag ? `[${sd.other.tag}] ${sd.other.name}` : sd.other.name } : null;
+      } else if (nationSides.has(ev.id)) {               // a nations cup's match (src/nations.js): against the other country
+        const ns = nationSides.get(ev.id);
+        o.opponent = { steamId: null, name: ns.other };
+        o.nationMatch = ns;
       } else if (other(ev)) o.opponent = { steamId: other(ev), name: names.get(other(ev)) || null };
       o.entry = entry ? { car: entry.car, ...entryState(entry, ev, now), done: entry.done, totalMs: entry.total_ms, started: entry.started,
         damage: entry.damage ? safeJson(entry.damage) : null,

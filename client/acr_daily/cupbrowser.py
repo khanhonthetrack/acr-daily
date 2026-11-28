@@ -42,7 +42,16 @@ def cups_of(r):
 
 
 def can_join(x, mine):
-    return x.get('status') == 'open' and x['id'] not in mine and (x.get('entrants') or 0) < (x.get('size') or 0)
+    # (a nations cup: any number of drivers a country; the server says when it can't take one, e.g. no flag)
+    return x.get('status') == 'open' and x['id'] not in mine and (bool(x.get('nations')) or (x.get('entrants') or 0) < (x.get('size') or 0))
+
+
+def drivers_cell(x):
+    """The DRIVERS column: '12 / 64', or a nations cup's drivers and countries ('208 · 30 countries')."""
+    if x.get('nations'):
+        n = x.get('countryCount')
+        return '%d · %s' % (x.get('entrants') or 0, (_('%d countries') % n) if n is not None else _('nations'))
+    return '%d / %d' % (x.get('entrants') or 0, x.get('size') or 0)
 
 
 class CupBrowserUI:
@@ -112,7 +121,7 @@ class CupBrowserUI:
                   _('Joined') if x.get('status') == 'open' else _('In it'))
         else:
             me = _('Full') if x.get('status') == 'open' and not can_join(x, mine) else ''
-        return (name, i18n.data(x.get('rally') or ''), '%d / %d' % (x.get('entrants') or 0, x.get('size') or 0),
+        return (name, i18n.data(x.get('rally') or ''), drivers_cell(x),
                 str(x['fee']) if x.get('fee') else _('free'), str(x['prize']) if x.get('prize') else '', state, me)
 
     def _cup_key(self, col, mine):

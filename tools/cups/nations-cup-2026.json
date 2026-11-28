@@ -1,0 +1,29 @@
+{
+  "name": "NATIONS CUP 2026",
+  "about": "Race for your country: you join for your flag's country and stay with it for the whole cup. Countries meet in a knockout; the better average time goes through. Every driver counts: a DNF or a missed match is the slowest time plus 60 s. A country needs 2 drivers, or its drivers get their entry back. Each week a new car, a new rally and 4 hidden stages. Entry 50. The pot: 50% to the winner, 30% to the runner-up, 10% to each losing semi-finalist, split equally among each country's drivers.",
+  "size": 64,
+  "fee": 50,
+  "prize": 0,
+  "prizes": [50, 30, 10],
+  "roundHours": 168,
+  "starts": "2026-12-06T19:00:00Z",
+  "banner": "nations-cup-2026.png",
+  "nations": { "min": 2, "plusS": 60 },
+  "draw": {
+    "maxKm": 40,
+    "rallies": ["Alsace", "Greece", "Monte Carlo", "Wales", "Sweden"],
+    "cars": ["Lancia Stratos HF", "Audi Quattro Gr4", "Lancia Delta S4", "Peugeot 206 WRC", "Subaru Impreza S3", "Skoda Fabia RS Rally2", "Alpine A110 1800", "Lancia Rally 037 Evo2"]
+  },
+  "event": {
+    "rally": "Alsace",
+    "car": "Lancia Stratos HF",
+    "rules": { "penalty": "light", "respawn": true, "damage": true, "damageIntensity": "light", "wear": "light", "failures": "off" },
+    "hide": { "weather": true, "times": true, "stages": true },
+    "stages": [
+      { "day": 1, "weather": "Clear", "time": "09:00" },
+      { "day": 1, "weather": "LightCloud", "time": "13:00" },
+      { "day": 2, "weather": "HeavyCloud", "time": "10:00" },
+      { "day": 2, "weather": "Clear", "time": "15:00" }
+    ]
+  }
+}

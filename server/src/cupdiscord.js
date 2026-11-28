@@ -10,6 +10,7 @@ import { clean, flag, footer, identity, tagText, webhook } from './discord.js';
 import { stageParts } from './conditions.js';
 import { bannerUrl } from './leagues.js';
 import { prizeGroups, roundLength, roundName } from './cups.js';
+import { nationName, nationsOf } from './nations.js';
 
 const YELLOW = 0xFFD60A, AMBER = 0xFF9F0A, RED = 0xE30613;
 const H = 3600000;
@@ -43,7 +44,10 @@ const author = (site, c) => ({ name: 'ACR Daily · Official cup', url: link(site
 /** What every match races: "Monte Carlo · 3 stages, a new draw each round · Rally2/R5 class". */
 const raced = (spec) => (spec.draw && spec.draw.rallies ? `${spec.draw.rallies.join(', ')}: a new rally each round, in random order · ` +
   `${plural(spec.stages.length, 'stage', 'stages')} of it drawn · ` : `${spec.rally} · ${plural(spec.stages.length, 'stage', 'stages')}${spec.draw ? ', a new draw each round' : ''} · `) +
-  `${spec.car || `${spec.car_class} class`}`;
+  (spec.draw && spec.draw.cars ? `a new car each round: ${spec.draw.cars.join(', ')}` : `${spec.car || `${spec.car_class} class`}`) +
+  (spec.hide && spec.hide.stages && spec.hide.weather && spec.hide.times ? ' · stages, weather and times hidden' : '');
+const nat = (c) => nationsOf(JSON.parse(c.spec));
+const country = (code) => `${flag(code)}${clean(nationName(code))}`;
 const shared = (split) => (split.length === 1 ? 'winner takes all'
   : prizeGroups(split).map((g) => `${g.places} ${g.pct}%${g.each ? ' each' : ''}`).join(', '));
 
@@ -55,9 +59,13 @@ export function openMessage(c, site) {
     '',
     `**Starts** ${ts(c.starts, 'F')} (${ts(c.starts, 'R')})`,
     `**Every match** ${raced(spec)}`,
-    `**Rounds** ${roundLength(c.round_hours)} each, a knockout of 1V1s seeded ${spec.seeding === 'random' ? 'at random' : 'by driver rating'}`,
+    nat(c) ? `**Rounds** ${roundLength(c.round_hours)} each, a knockout of countries seeded by their drivers' average rating: ` +
+      `the better average time of all a country's drivers goes through (a DNF or a missed match: the slowest + ${nat(c).plusS} s)`
+      : `**Rounds** ${roundLength(c.round_hours)} each, a knockout of 1V1s seeded ${spec.seeding === 'random' ? 'at random' : 'by driver rating'}`,
     c.prize ? `**Prize** ${num(c.prize)} credits from ACR Daily (${shared(split)})` : null,
-    `**Entry** ${c.fee ? `${num(c.fee)} credits` : 'free'} · ${c.size} drivers at most`,
+    nat(c) ? `**Entry** ${c.fee ? `${num(c.fee)} credits` : 'free'} · you race for your flag's country, kept for the whole cup · a country needs ${nat(c).min} drivers` +
+      (c.fee ? ` · the pot shared ${shared(split)}, each country's share equally among its drivers` : '')
+      : `**Entry** ${c.fee ? `${num(c.fee)} credits` : 'free'} · ${c.size} drivers at most`,
     '',
     'Join on the cup\'s page, or in the ACR Daily app under CUPS.',
   ].filter((x) => x !== null);
@@ -74,6 +82,18 @@ export function openMessage(c, site) {
 }
 
 export function startMessage(c, site) {
+  if (nat(c)) {
+    return {
+      ...identity(site),
+      embeds: [{
+        author: author(site, c), color: YELLOW, url: link(site, c), title: `${cupName(c.name)} starts in 24 hours`.slice(0, 250),
+        description: `${plural(c.entrants, 'driver', 'drivers')} from ${plural(c.nations || 0, 'country', 'countries')} are in. ` +
+          `Sign-ups close at the start, ${ts(c.starts, 'F')} (${ts(c.starts, 'R')}); then the draw is made. A country needs ${nat(c).min} drivers to play.` +
+          '\nJoin for your country on the cup\'s page, or in the ACR Daily app under CUPS.',
+        footer: footer(site, 'ACR Daily cups'),
+      }],
+    };
+  }
   const room = c.size - c.entrants;
   return {
     ...identity(site),
@@ -91,13 +111,17 @@ const SHOW = 12;                 // matches listed in a round's post
 
 /** A round is open. matches: [{a, b, a_name, a_country, a_tag, b_name, b_country, b_tag}] of the round; stages: its event's (the
  *  draw), or null; rally: its event's, when the cup goes to a new rally each round. */
-export function roundMessage(c, site, rounds, matches, stages, rally = null) {
+export function roundMessage(c, site, rounds, matches, stages, rally = null, car = null) {
   const games = matches.filter((m) => m.a && m.b), byes = matches.length - games.length;
   const who = (n, cc, tag) => `${flag(cc)}${tagText({ team: { tag } })}${clean(n)}`;
+  if (nat(c)) {                                           // countries meet (src/nations.js)
+    for (const m of matches) Object.assign(m, { a_name: m.a && nationName(m.a), a_country: m.a, a_tag: null, b_name: m.b && nationName(m.b), b_country: m.b, b_tag: null });
+  }
   const lines = [
     `${plural(games.length, 'match', 'matches')}${byes ? `, ${plural(byes, 'bye', 'byes')}` : ''}.` +
       (stages ? ` **The stages${rally ? ` (${rally})` : ''}:** ${stages.map((s) => stageParts(s.track).stageName).join(', ')}.` : ''),
-    `Drive your match in the ACR Daily app, under CUPS, by ${ts(c.closes, 'F')} (${ts(c.closes, 'R')}).`,
+    car ? `**This round's car:** ${clean(car)}.` : null,
+    `Drive your match in the ACR Daily app, under CUPS, by ${ts(c.closes, 'F')} (${ts(c.closes, 'R')}).` + (nat(c) ? ' Every driver of your country counts.' : ''),
     '',
     ...games.slice(0, SHOW).map((m) => `${who(m.a_name, m.a_country, m.a_tag)} vs ${who(m.b_name, m.b_country, m.b_tag)}`),
     games.length > SHOW ? `…and ${games.length - SHOW} more on the cup's page` : null,
@@ -127,6 +151,25 @@ export function round24hMessage(c, site, rounds, drivers, finished) {
 
 /** The results. top: [{place, name, country, won}] (places 1 to 3). */
 export function doneMessage(c, site, top) {
+  if (nat(c)) {                                           // the countries, each with its drivers' share
+    const ps = [1, 2, 3].map((k) => {
+      const at = [...new Set(top.filter((p) => p.place === k).map((p) => p.nation))];
+      return at.length ? `\`${k}\` ${at.map((n) => {
+        const ds = top.filter((p) => p.nation === n), won = ds.reduce((a, p) => a + (p.won || 0), 0);
+        return `**${country(n)}** (${ds.map((p) => clean(p.name)).join(', ')})${won ? ` · ${num(won)} credits` : ''}`;
+      }).join(', ')}` : null;
+    }).filter(Boolean);
+    const w = top.find((p) => p.place === 1);
+    return {
+      ...identity(site),
+      embeds: [{
+        author: author(site, c), color: RED, url: link(site, c),
+        title: (w ? `${clean(nationName(w.nation))} wins ${cupName(c.name)}` : `${cupName(c.name)} is over`).slice(0, 250),
+        description: (ps.join('\n') || 'No places.').slice(0, 4000) + '\n\nThe whole bracket is on the cup\'s page.',
+        footer: footer(site, 'ACR Daily cups'),
+      }],
+    };
+  }
   const w = top.find((p) => p.place === 1);
   const line = (p) => `${flag(p.country)}**${tagText(p)}${clean(p.name)}**${p.won ? ` · ${num(p.won)} credits` : ''}`;
   const lines = [1, 2, 3].map((k) => {
@@ -152,6 +195,7 @@ export async function cupDiscordTick(env, now, fetchFn = fetch) {
   const site = (env.SITE_URL || '').replace(/\/+$/, '');
   const { results } = await env.DB.prepare(`SELECT c.*, h.banner,
       (SELECT COUNT(*) FROM cup_entries e WHERE e.cup_id = c.id) AS entrants,
+      (SELECT COUNT(DISTINCT e.nation) FROM cup_entries e WHERE e.cup_id = c.id) AS nations,
       (SELECT COUNT(*) FROM cup_matches x WHERE x.cup_id = c.id AND x.round = 1) AS r1,
       (SELECT MAX(e.closes) FROM cup_matches m JOIN league_events e ON e.id = m.event_id WHERE m.cup_id = c.id AND m.round = c.round) AS closes,
       (SELECT json_group_array(substr(d.key, 14)) FROM discord d WHERE d.key LIKE 'cup:' || c.id || ':%') AS posted
@@ -173,20 +217,23 @@ export async function cupDiscordTick(env, now, fetchFn = fetch) {
             (SELECT t.tag FROM team_members tm JOIN teams t ON t.id = tm.team_id WHERE tm.steam_id = m.b) AS b_tag
           FROM cup_matches m LEFT JOIN players pa ON pa.steam_id = m.a LEFT JOIN players pb ON pb.steam_id = m.b
           WHERE m.cup_id = ? AND m.round = ? ORDER BY m.slot`).bind(c.id, c.round),
-        env.DB.prepare(`SELECT e.stages, e.rally FROM cup_matches m JOIN league_events e ON e.id = m.event_id
+        env.DB.prepare(`SELECT e.stages, e.rally, e.car FROM cup_matches m JOIN league_events e ON e.id = m.event_id
           WHERE m.cup_id = ? AND m.round = ? LIMIT 1`).bind(c.id, c.round),
       ]);
       const draw = JSON.parse(c.spec).draw, e = ev.results[0];
       const hid = (JSON.parse(c.spec).hide || {}).stages && c.status !== 'finished';   // (hidden stages: src/hidden.js)
-      msg = roundMessage(c, site, rounds, ms, draw && e && !hid ? JSON.parse(e.stages) : null, draw && draw.rallies && e ? e.rally : null);
+      msg = roundMessage(c, site, rounds, ms, draw && e && !hid ? JSON.parse(e.stages) : null, draw && draw.rallies && e ? e.rally : null,
+        draw && draw.cars && e ? e.car : null);
     } else if (due.post === 'round24h') {
+      // (a nations match: every driver of both countries; a 1V1: two)
       const n = await env.DB.prepare(`SELECT
-          (SELECT COUNT(*) FROM cup_matches m WHERE m.cup_id = ?1 AND m.round = ?2 AND m.a IS NOT NULL AND m.b IS NOT NULL) AS games,
+          (SELECT COALESCE(SUM(json_array_length(e.only_ids)), 0) FROM cup_matches m JOIN league_events e ON e.id = m.event_id
+            WHERE m.cup_id = ?1 AND m.round = ?2 AND m.a IS NOT NULL AND m.b IS NOT NULL) AS drivers,
           (SELECT COUNT(*) FROM league_entries le JOIN cup_matches m ON m.event_id = le.event_id
             WHERE m.cup_id = ?1 AND m.round = ?2 AND le.status = 'finished') AS fin`).bind(c.id, c.round).first();
-      msg = round24hMessage(c, site, rounds, 2 * n.games, n.fin);
+      msg = round24hMessage(c, site, rounds, n.drivers, n.fin);
     } else if (due.post === 'done') {
-      const { results: top } = await env.DB.prepare(`SELECT e.place, p.name, p.country, t.tag AS team_tag,
+      const { results: top } = await env.DB.prepare(`SELECT e.place, e.nation, p.name, p.country, t.tag AS team_tag,
           (SELECT SUM(l.delta) FROM credit_ledger l WHERE l.steam_id = e.steam_id AND l.kind = 'cup-prize' AND l.ref = 'cup:' || e.cup_id) AS won
         FROM cup_entries e JOIN players p ON p.steam_id = e.steam_id LEFT JOIN team_members tm ON tm.steam_id = e.steam_id
         LEFT JOIN teams t ON t.id = tm.team_id WHERE e.cup_id = ? AND e.place <= 3 ORDER BY e.place`).bind(c.id).all();

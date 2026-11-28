@@ -77,6 +77,11 @@ a{color:inherit}
 .cupstrip .go{margin-left:auto;font:600 13px/1 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--acct,#FF4655)}
 .cupstrip.sp{border-left-color:#78FAAE;padding:0 14px 0 0;overflow:hidden}.cupstrip.sp .tag{background:#78FAAE;color:#04140E}.cupstrip.sp .go{color:#78FAAE}
 .cupstrip.sp img{display:block;height:76px;width:auto;aspect-ratio:480/270;object-fit:cover}
+.cupstrip.nat{border-left-color:#FFD60A;padding:0 14px 0 0;overflow:hidden}.cupstrip.nat .tag{background:#FFD60A;color:#1A1400}.cupstrip.nat .go{color:#FFD60A}
+.cupstrip.nat img.bn{display:block;height:76px;width:auto;aspect-ratio:3/1;object-fit:cover}
+.cupstrip.nat{flex-wrap:nowrap}.cupstrip .nt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;flex:1;min-width:0;padding:10px 0}
+.cupstrip .cfl{display:inline-flex;gap:3px;align-items:center}.cupstrip .cfl img{width:20px;height:14px;object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
+@media (max-width:640px){.cupstrip.nat img.bn{height:56px}}
 .cupstrip.tw{border-left-color:#9146FF;margin-top:10px}.cupstrip.tw .tag{background:#9146FF;color:#fff;display:inline-flex;align-items:center;gap:6px}
 .cupstrip.tw .tag i{width:7px;height:7px;border-radius:50%;background:#fff;animation:twb 1.4s infinite}.cupstrip.tw .go{color:#BF94FF}
 @keyframes twb{50%{opacity:.25}}
@@ -270,10 +275,16 @@ ${PAGER_JS()}
     var cs=el('span','cs');coined(cs,F(${tq('{0} · {1} stages of {2} · free entry · {3} registered · every finisher gets {4}')},when,x.stages,x.rally,x.signups||0,x.prize));s.appendChild(cs);
     s.appendChild(el('span','go',x.phase==='signup'?${tq('Register ›')}:${tq('Watch it live ›')}));s.hidden=false;return true}).catch(function(){return false});
   SPP.then(function(sp){if(sp)return;get('/api/cups/official').then(function(j){var c=j&&j.cups&&j.cups[0];if(!c)return;var s=$('cupstrip'),open=c.status==='open';
-    s.href='/cup/'+c.id;s.innerHTML='';s.appendChild(el('span','tag',${tq('OFFICIAL CUP')}));s.appendChild(el('span','cn',c.name));
-    var cs=el('span','cs'),said=open?F(${tq('Entries open · {0} of {1} drivers · starts {2}')},c.entrants,c.size,
+    // a nations cup (src/nations.js): its banner, then the words beside it in a box of their own (they wrap there)
+    s.href='/cup/'+c.id;s.innerHTML='';var box=s;if(c.nations){s.className='cupstrip nat';if(c.banner){var bi=el('img','bn');bi.src=c.banner;bi.alt='';s.appendChild(bi)}box=el('span','nt');s.appendChild(box)}
+    box.appendChild(el('span','tag',c.nations?${tq('NATIONS CUP')}:${tq('OFFICIAL CUP')}));box.appendChild(el('span','cn',c.name));
+    // ...and the countries in it, their flags (the most drivers first)
+    if(c.nations&&c.countries&&c.countries.length){var fl=el('span','cfl');c.countries.slice(0,10).forEach(function(x){flag(fl,x.nation)});box.appendChild(fl)}
+    var cs=el('span','cs'),said=c.nations?(open?F(${tq('Entries open · {0} from {1} · race for your country · starts {2}')},P(${tqp('{0} driver', '{0} drivers')},c.entrants),
+      P(${tqp('{0} country', '{0} countries')},(c.countries||[]).length),FDATE(c.starts,{wd:true})):F(${tq('Under way · {0}')},P(${tqp('{0} country', '{0} countries')},(c.countries||[]).length)))
+      :open?F(${tq('Entries open · {0} of {1} drivers · starts {2}')},c.entrants,c.size,
       FDATE(c.starts,{wd:true})):F(${tq('Under way · {0}')},P(${tqp('{0} driver', '{0} drivers')},c.entrants));
-    if(c.prize)coined(cs,said+' · '+F(${tq('prize {0}')},c.prize));else cs.textContent=said;s.appendChild(cs);
+    if(c.prize)coined(cs,said+' · '+F(${tq('prize {0}')},c.prize));else if(c.nations&&c.fee&&open)coined(cs,said+' · '+F(${tq('entry {0}')},c.fee));else cs.textContent=said;box.appendChild(cs);
     s.appendChild(el('span','go',open?${tq('Join ›')}:${tq('Bracket ›')}));s.hidden=false}).catch(function(){})});
   // ACR Daily's own team cup (src/teamcups.js): the same, for teams
   get('/api/tcups/official').then(function(j){var c=j&&j.cups&&j.cups[0];if(!c)return;var s=$('tcupstrip'),open=c.status==='open';
