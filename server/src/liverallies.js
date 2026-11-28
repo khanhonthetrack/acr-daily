@@ -52,6 +52,7 @@ import { eventOut, eventsRows, holderMemberStmt, matchRows, routesRows } from '.
 import { drawWeather } from './officialleagues.js';
 import { badWord } from './wordfilter.js';
 import { clash, giveManyWhenStmts } from './credits.js';
+import { awardStmt, itemOf } from './shop.js';
 
 const MIN = 60000, HOUR = 3600000, WEEK = 7 * 24 * HOUR;
 const MONDAY = Date.UTC(1970, 0, 5);          // (a Monday: the weeks start on Mondays, 00:00 UTC, as the time trial's)
@@ -106,7 +107,26 @@ export const SPECIALS = [
     car: 'Skoda Fabia RS Rally2', carClass: 'Rally2/R5', rally: 'Greece', stages: 4, maxKm: 45,
     starts: Date.UTC(2026, 10, 28, 12, 0), signupFrom: Date.UTC(2026, 10, 25, 0, 0), listFrom: Date.UTC(2026, 10, 25, 0, 0),
     openMs: 150 * MIN, prize: 50 },
+  // the Secret Santa Event (the user, 28 Nov 2026: "two special events (its the same, but there are 2 timeslots) for next
+  // week saturday: 12:00 UTC and 20:00 UTC ... 4 stages of sweden, but car is random and hidden. (For both times its a
+  // random different car)"; "Every finisher gets a free santa emoji to their inventory"; all 20 cars; both can be
+  // entered). mystery: the car drawn at the start from every car (MYSTERY until then), never the sister session's;
+  // award: a shop item every finisher gets for good (src/shop.js)
+  ...[['santa12', 'livesn12', 12, 'santa20'], ['santa20', 'livesn20', 20, 'santa12']].map(([key, holder, h, sister]) => ({
+    key, holder, name: 'Secret Santa Event', slot: `${h}:00 UTC`, special: true, mystery: true, sister, award: 'badge:santa',
+    about: 'Four stages of Sweden in a secret car: nobody knows it until the start. Every finisher gets the 🎅 Santa badge.',
+    carClass: 'Mystery', rally: 'Sweden', stages: 4, maxKm: 45,
+    starts: Date.UTC(2026, 11, 5, h, 0), signupFrom: Date.UTC(2026, 10, 28, 0, 0), listFrom: Date.UTC(2026, 10, 28, 0, 0),
+    openMs: 150 * MIN })),
 ];
+/** A mystery car's name until the start (SPECIALS mystery), and the cars it is drawn from (every car not held back). */
+export const MYSTERY = 'Mystery car';
+export const mysteryPool = () => CARS.filter((c) => !c.held).map((c) => c.name);
+/** A mystery session's car: any of the pool but `not` (the sister session's), every one as likely. */
+export const drawCar = (not = null, rand = Math.random) => {
+  const pool = mysteryPool().filter((c) => c !== not);
+  return pool[Math.floor(rand() * pool.length)];
+};
 export const isSpecial = (s) => !!(s && s.special);
 const ALL_SERIES = () => [...SERIES, ...SPECIALS];
 export const seriesOf = (key) => ALL_SERIES().find((s) => s.key === key) || null;
@@ -168,7 +188,7 @@ const hhmm = (min) => `${String(Math.floor(min / 60) % 24).padStart(2, '0')}:${S
  *  roads as it has, one weather for the three, a time of day (the dailies' odds), a service park before SS1 only (the
  *  damage carries through), the class's cars. Any stage of the country, a daily's or the time trial's too: the app tells
  *  each run's mode apart (START SSn for ranked, START OFFICIAL RALLY for a daily). -> checkEvent's value, or null. */
-export function drawSession(s, starts, routes, rand = Math.random) {
+export function drawSession(s, starts, routes, rand = Math.random, car = null) {
   const cat = catalog(routes);
   const home = rallyOfWeek(s, starts);
   const total = TIMES.reduce((a, x) => a + x.weight, 0);
@@ -185,8 +205,9 @@ export function drawSession(s, starts, routes, rand = Math.random) {
       .map((x) => ({ track: x.track, stageId: x.stageId, lengthM: x.lengthM }));
     const stages = drawStages(pool, template, new Set(), (isSpecial(s) && s.maxKm) || LIVE.maxKm, rand, { twice: true });
     if (!stages) continue;
-    const name = isSpecial(s) ? `${s.name} · ${rally}` : `${s.name} · ${rally} · ${hhmm(new Date(starts).getUTCHours() * 60)} UTC`;
-    const c = checkEvent({ name, rally, ...(s.car ? { car: s.car } : { carClass: s.carClass }), rules: DEFAULT_RULES, stages,
+    const name = isSpecial(s) ? `${s.name} · ${rally}${s.slot ? ` · ${s.slot}` : ''}` : `${s.name} · ${rally} · ${hhmm(new Date(starts).getUTCHours() * 60)} UTC`;
+    // (a mystery car: the one drawn for it)
+    const c = checkEvent({ name, rally, ...(car || s.car ? { car: car || s.car } : { carClass: s.carClass }), rules: DEFAULT_RULES, stages,
       opens: starts, closes: timesOf(starts, s).closes }, cat, starts);
     if (!c.error) return c.value;
   }
@@ -213,7 +234,14 @@ export async function publish(env, s, starts, now, rand = Math.random) {
       LEFT JOIN ratings r ON r.steam_id = u.steam_id
     WHERE u.series = ? AND u.starts = ? AND COALESCE(p.banned, 0) = 0
     ORDER BY r.rating IS NULL, r.rating DESC, u.at, u.steam_id`).bind(s.key, starts).all();
-  const spec = ups.length ? drawSession(s, starts, await routesRows(env), rand) : null;
+  // a mystery car: drawn now, never the sister session's (if it has drawn one)
+  let car = null;
+  if (s.mystery && ups.length) {
+    const sis = s.sister ? await env.DB.prepare(`SELECT e.car FROM live_sessions ls JOIN league_events e ON e.id = ls.event_id
+      WHERE ls.series = ? AND ls.event_id > 0`).bind(s.sister).first() : null;
+    car = drawCar(sis && sis.car, rand);
+  }
+  const spec = ups.length ? drawSession(s, starts, await routesRows(env), rand, car) : null;
   if (!spec) {
     await done(0);
     return 0;
@@ -236,6 +264,9 @@ export async function publish(env, s, starts, now, rand = Math.random) {
       .bind(s.holder, starts, starts + LIVE.firstStartMs, now, JSON.stringify(only)),
     env.DB.prepare(`UPDATE live_sessions SET event_id = ${evId} WHERE series = ?3 AND starts = ?2 AND event_id IS NULL`)
       .bind(s.holder, starts, s.key),
+    // (a mystery car: everyone's sign-up gets it, the car their DRIVE and the lists show from now on)
+    ...(s.mystery ? [env.DB.prepare(`UPDATE live_signups SET car = (SELECT car FROM league_events WHERE league_id = ?1 AND opens = ?2 ORDER BY id LIMIT 1)
+      WHERE series = ?3 AND starts = ?2`).bind(s.holder, starts, s.key)] : []),
   ]);
   return ((await sessionRow(env, s.key, starts)) || {}).event_id ?? null;
 }
@@ -488,10 +519,29 @@ export async function queueFor(env, ev, steamId, no, finishedAt, now) {
 
 // ------------------------------------------------------------------ what the app gets
 
+// (a mystery car: one "car" to register with, MYSTERY, until its session draws the real one)
 const seriesOut = (s, now) => ({ key: s.key, name: s.name, about: s.about, carClass: s.carClass,
-  cars: CARS.filter((c) => (s.car ? c.name === s.car : c.cls === s.carClass)).map((c) => ({ name: c.name, id: c.id })),
+  cars: s.mystery ? [{ name: MYSTERY, id: 'mystery' }] : CARS.filter((c) => (s.car ? c.name === s.car : c.cls === s.carClass)).map((c) => ({ name: c.name, id: c.id })),
   rally: rallyOfWeek(s, now), nextRally: rallyOfWeek(s, now + WEEK), everyHours: LIVE.everyMs * SERIES.length / HOUR,
-  ...(isSpecial(s) ? { special: true, starts: s.starts, stages: s.stages, prize: s.prize || 0, free: true } : {}) });
+  ...(isSpecial(s) ? { special: true, starts: s.starts, stages: s.stages, prize: s.prize || 0, free: true,
+    ...(s.slot ? { slot: s.slot } : {}), ...(s.mystery ? { mystery: true } : {}), ...(s.award ? { award: awardOut(s.award) } : {}) } : {}) });
+/** An award as the pages show it: {id, name, badge}. */
+const awardOut = (id) => { const it = itemOf(id); return it ? { id, name: it.name, badge: it.badge || null } : { id, name: id, badge: null }; };
+
+/** A special event's award (SPECIALS award: a shop item) to every driver who finished it, once its results are out:
+ *  once (a mark), only drivers who finished (not a DNF or a DSQ). -> how many got it. */
+export async function giveAward(env, s, ev, now) {
+  if (!isSpecial(s) || !s.award || !ev || !ev.id) return 0;
+  const key = `award:${s.key}:${ev.id}`;
+  if (await env.DB.prepare('SELECT 1 AS x FROM marks WHERE key = ?').bind(key).first()) return 0;
+  const { results: fin } = await env.DB.prepare(`SELECT steam_id FROM league_entries WHERE event_id = ? AND status = 'finished'`).bind(ev.id).all();
+  const went = ['EXISTS (SELECT 1 FROM marks WHERE key = ? AND at = ?)', [key, now]];
+  const r = await env.DB.batch([
+    env.DB.prepare('INSERT OR IGNORE INTO marks (key, at) VALUES (?, ?)').bind(key, now),
+    awardStmt(env, s.award, fin.map((x) => x.steam_id), now, ...went),
+  ]);
+  return r[1].meta.changes || 0;
+}
 
 /** A special event's prize (SPECIALS: s.prize credits to every driver who finished it), paid once its results are out:
  *  one batch, guarded by the ledger (a second look pays nothing), only while credits are on. -> how many were paid. */
@@ -592,9 +642,12 @@ async function overview(env, me, now, rand) {
   });
   for (const s of SPECIALS) {
     const closes = timesOf(s.starts, s).closes;
-    if (!s.prize || now < s.starts || now >= closes + 24 * HOUR) continue;
+    if (!(s.prize || s.award) || now < s.starts || now >= closes + 24 * HOUR) continue;
     const p = pub.get(key(s.key, s.starts)) || (now >= closes ? await sessionRow(env, s.key, s.starts) : null);
-    if (p && p.event_id && (now >= closes || doneEarly.has(p.event_id))) await payPrize(env, s, { id: p.event_id }, now);
+    if (p && p.event_id && (now >= closes || doneEarly.has(p.event_id))) {
+      await payPrize(env, s, { id: p.event_id }, now);
+      await giveAward(env, s, { id: p.event_id }, now);
+    }
   }
   // the sessions over in the last LIVE.recentMs that had drivers: their results (newest first, whether I drove), each
   // with its winner and where I came (the RESULTS list), from their standings in one look: the last RECENT_N, and mine
@@ -756,6 +809,7 @@ async function sessionView(env, s, starts, me, now, rand) {
   if (isSpecial(s)) {
     o.special = true;
     if (s.prize) out.prize = { each: s.prize, paid: resultsOut ? (await payPrize(env, s, ev, now), true) : false };
+    if (s.award) out.award = { ...awardOut(s.award), given: resultsOut ? (await giveAward(env, s, ev, now), true) : false };
   }
   return withTeams(env, out);
 }
@@ -851,8 +905,9 @@ export async function liveApi(req, env, path, me, now = Date.now(), rand = Math.
         : `sign-up opens at ${hhmmss(t.signupOpens).slice(0, 5)} UTC, 30 minutes before the start`, 409);
     }
     if (now >= starts) return err('sign-up closed at the start', 409);
-    // (a special event's one car: given or not, it is the car; a series: one of its class)
-    const car = s.car ? carByName(s.car) : carByName(b.car) || CARS.find((c) => c.id === b.car);
+    // (a special event's one car: given or not, it is the car; a mystery car: MYSTERY until the start draws it; a
+    // series: one of its class)
+    const car = s.mystery ? { name: MYSTERY, cls: s.carClass } : s.car ? carByName(s.car) : carByName(b.car) || CARS.find((c) => c.id === b.car);
     if (!car || car.cls !== s.carClass) return err(`pick a ${s.carClass} car`, 422);
     await env.DB.batch([
       env.DB.prepare(`INSERT INTO live_signups (series, starts, steam_id, car, at) VALUES (?, ?, ?, ?, ?)

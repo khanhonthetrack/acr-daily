@@ -263,11 +263,17 @@ ${PAGER_JS()}
   // 25 Nov 2026: "Put the announcement of this special event in the place of mini challenge"); else ACR Daily's own cup, open for
   // entries or under way (src/cups.js): a strip over the stages, to its page. Not once it is over (the user, 28 Nov 2026: "remove
   // the special event bar for skoda on main website, it already finished"; its results stay in RANKED)
-  var SPP=get('/api/liverallies').then(function(j){var x=((j&&j.specials)||[]).filter(function(y){return y.phase!=='over'})[0];if(!x)return false;var s=$('cupstrip');s.className='cupstrip sp';
-    s.href='/ranked/'+x.key;s.innerHTML='';var im=el('img');im.src='/series/'+x.key+'.webp';im.alt='';s.appendChild(im);
+  // An event run in several sessions (the Secret Santa Event: 12:00 and 20:00 UTC, the user 28 Nov 2026) is one strip: its
+  // sessions not over yet, their times (the reader's own) and registrations together, to RANKED's cards
+  var SPP=get('/api/liverallies').then(function(j){var live=((j&&j.specials)||[]).filter(function(y){return y.phase!=='over'}),x=live[0];if(!x)return false;
+    var all=live.filter(function(y){return y.name===x.name});var s=$('cupstrip');s.className='cupstrip sp';
+    s.href=all.length>1?'/ranked':'/ranked/'+x.key;s.innerHTML='';var im=el('img');im.src='/series/'+x.key+'.webp';im.alt='';s.appendChild(im);
     s.appendChild(el('span','tag',${tq('SPECIAL EVENT')}));s.appendChild(el('span','cn',x.name));
-    var d=new Date(x.starts),when=d.toLocaleDateString(LOC,{weekday:'short',day:'numeric',month:'short'})+' '+d.toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'});
-    var cs=el('span','cs');coined(cs,F(${tq('{0} · {1} stages of {2} · free entry · {3} registered · every finisher gets {4}')},when,x.stages,x.rally,x.signups||0,x.prize));s.appendChild(cs);
+    var d=new Date(x.starts),when=d.toLocaleDateString(LOC,{weekday:'short',day:'numeric',month:'short'})+' '+all.map(function(y){return new Date(y.starts).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'})}).join(' & ');
+    var n=all.reduce(function(a,y){return a+(y.signups||0)},0),cs=el('span','cs');
+    var car=x.mystery?(all.length>1?${tq('a secret car each')}:${tq('a secret car')}):'';
+    if(x.award)cs.textContent=F(${tq('{0} · {1} stages of {2} · {3} · free entry · {4} registered · every finisher gets {5}')},when,x.stages,x.rally,car||((x.cars||[])[0]||{}).name||'',n,(x.award.badge?x.award.badge+' ':'')+x.award.name);
+    else coined(cs,F(${tq('{0} · {1} stages of {2} · free entry · {3} registered · every finisher gets {4}')},when,x.stages,x.rally,n,x.prize));s.appendChild(cs);
     s.appendChild(el('span','go',x.phase==='signup'?${tq('Register ›')}:${tq('Watch it live ›')}));s.hidden=false;return true}).catch(function(){return false});
   SPP.then(function(sp){if(sp)return;get('/api/cups/official').then(function(j){var c=j&&j.cups&&j.cups[0];if(!c)return;var s=$('cupstrip'),open=c.status==='open';
     s.href='/cup/'+c.id;s.innerHTML='';s.appendChild(el('span','tag',${tq('OFFICIAL CUP')}));s.appendChild(el('span','cn',c.name));

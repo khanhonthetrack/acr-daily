@@ -64,7 +64,7 @@ export const SHOP_JS = () => `
     else if(it.kind==='badge')pv.textContent=it.badge;
     else pv.appendChild(dot('#2B2B31',it,ME&&ME.avatar));
     k.appendChild(pv);k.appendChild(el('div','nm',TD(it.name)));
-    var row=el('div','row');row.appendChild(cr(it.price));
+    var row=el('div','row');row.appendChild(it.award?el('span','muted',F(${tq('Won at the {0}')},TD(it.award))):cr(it.price));   // (an award: never sold)
     if(!S.signedIn||!S.enabled){}
     else if(worn){var off=el('button','btn ghost',${tq('Take off')});off.onclick=function(){go('/api/shop/wear',{kind:it.kind,item:null},off)};row.appendChild(off)}
     else if(it.owned){var wb=el('button','btn',${tq('Wear')});wb.onclick=function(){go('/api/shop/wear',{kind:it.kind,item:it.id},wb)};row.appendChild(wb)}

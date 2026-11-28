@@ -7,6 +7,7 @@
 import { N_, t, tq } from './i18n.js';
 import { shell } from './leaguepages.js';
 import { SPECIALS } from './liverallies.js';
+import { itemOf } from './shop.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
@@ -56,20 +57,22 @@ const CSS = `<style>
 // (the words of a special event's card and page, in the reader's language)
 N_('SPECIAL EVENT'); N_('Register ›'); N_('Registration open'); N_('{0} registered'); N_('Under way'); N_('Results ›');
 N_('Watch it live ›'); N_('Free entry'); N_('{0} credits for every driver who finishes'); N_('{0} stages of {1}');
+N_('a secret car, drawn at the start'); N_('{0} for every driver who finishes');
 N_('The stages, the weather and the time of day are drawn at the start: nobody can prepare them.');
 
 /** A special event's card (the RANKED page's top, the home page's strip), drawn by the page's script from
  *  /api/liverallies `specials`. */
 const SPECIAL_JS = `
   var SW={sp:${tq('SPECIAL EVENT')},reg:${tq('Register ›')},open:${tq('Registration open')},n:${tq('{0} registered')},run:${tq('Under way')},
-    res:${tq('Results ›')},free:${tq('Free entry')},prize:${tq('{0} credits for every driver who finishes')},st:${tq('{0} stages of {1}')}};
+    res:${tq('Results ›')},free:${tq('Free entry')},prize:${tq('{0} credits for every driver who finishes')},st:${tq('{0} stages of {1}')},
+    secret:${tq('a secret car, drawn at the start')},award:${tq('{0} for every driver who finishes')}};
   function spWhen(ms){var d=new Date(ms);return d.toLocaleDateString([],{weekday:'long',day:'numeric',month:'long'})+' · '+
     d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
   function spCard(s){var a=el('a','sphero');a.href='/ranked/'+s.key;var i=el('img');i.src='/series/'+s.key+'-banner.webp';i.alt=s.name;add(a,i);
     var b=el('div','b');add(b,el('div','k',SW.sp+' · '+(s.phase==='running'?SW.run:s.phase==='over'?SW.res.replace(' ›',''):SW.open)),
-      el('div','n',s.name),el('div','w',spWhen(s.starts)),
-      el('div','f',[SW.st.replace('{0}',s.stages).replace('{1}',s.rally),s.cars&&s.cars[0]?s.cars[0].name:'',SW.free].join(' · ')),
-      s.prize?el('div','f',SW.prize.replace('{0}',s.prize)):null,el('div','f',SW.n.replace('{0}',s.signups||0)),
+      el('div','n',s.name),el('div','w',spWhen(s.starts)),   // (a session of a few: its own time on the card, spWhen)
+      el('div','f',[SW.st.replace('{0}',s.stages).replace('{1}',s.rally),s.mystery?'🎁 '+SW.secret:s.cars&&s.cars[0]?s.cars[0].name:'',SW.free].join(' · ')),
+      s.prize?el('div','f',SW.prize.replace('{0}',s.prize)):null,s.award?el('div','f',SW.award.replace('{0}',(s.award.badge?s.award.badge+' ':'')+s.award.name)):null,el('div','f',SW.n.replace('{0}',s.signups||0)),
       el('span','go',s.phase==='signup'?SW.reg:s.phase==='running'?${tq('Watch it live ›')}:SW.res));add(a,b);return a}`;
 
 export function rankedPage(env) {
@@ -161,7 +164,7 @@ export function specialPage(env, key) {
   const s = SPECIALS.find((x) => x.key === key);
   return shell(`${esc(t(s.name))} · ACR Daily`, `${CSS}${SPECIAL_CSS}
   <div class="rk spg">
-  <div class="top"><div class="kick"><a href="/ranked">${esc(t('Ranked'))}</a> · ${esc(t('SPECIAL EVENT'))}</div><h1>${esc(s.name)}</h1></div>
+  <div class="top"><div class="kick"><a href="/ranked">${esc(t('Ranked'))}</a> · ${esc(t('SPECIAL EVENT'))}</div><h1>${esc(s.name)}${s.slot ? ` · ${esc(s.slot)}` : ''}</h1></div>
   <img class="ban" src="/series/${esc(s.key)}-banner.webp" alt="${esc(s.name)}">
   <div class="facts" id="facts"></div>
   <div class="reg" id="reg"><span class="note">${esc(t('Loading…'))}</span></div>
@@ -174,9 +177,11 @@ export function specialPage(env, key) {
   </div>`, `
   function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
   function add(p){for(var i=1;i<arguments.length;i++)if(arguments[i]!=null)p.appendChild(arguments[i]);return p}
-  var SP=${JSON.stringify({ key: s.key, starts: s.starts, stages: s.stages, rally: s.rally, car: s.car, prize: s.prize || 0 })};
+  var SP=${JSON.stringify({ key: s.key, starts: s.starts, stages: s.stages, rally: s.rally, car: s.car || null, prize: s.prize || 0,
+    mystery: !!s.mystery, award: s.award ? { badge: (itemOf(s.award) || {}).badge || '', name: t((itemOf(s.award) || {}).name || '') } : null }).replace(/</g, '\\u003c')};
   var W={when:${tq('When')},rally:${tq('Rally')},stages:${tq('Stages')},car:${tq('Car')},entry:${tq('Entry')},prize:${tq('Prize')},
     free:${tq('Free entry')},each:${tq('{0} credits for every driver who finishes')},drawn:${tq('drawn at the start')},
+    secret:${tq('a secret car, drawn at the start')},award:${tq('{0} for every driver who finishes')},
     reg:${tq('Register')},wd:${tq('Withdraw')},youre:${tq('You are registered.')},signin:${tq('Sign in with Steam to register')},
     none:${tq('Nobody yet: be the first.')},starts:${tq('Starts in {0}')},uk:${tq('{0} UK time')},rating:${tq('Rating')},rank:${tq('World rank')},
     driver:${tq('DRIVER')},stand:${tq('Standings')},sl:${tq('Start list')},q:${tq('SS{0} queue')},res:${tq('Full results ›')},
@@ -192,7 +197,8 @@ export function specialPage(env, key) {
   function facts(){var f=document.getElementById('facts');f.innerHTML='';var d=new Date(SP.starts);
     var uk=d.toLocaleTimeString('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit'});
     [[W.when,d.toLocaleDateString([],{weekday:'long',day:'numeric',month:'long'})+' · '+d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+' ('+W.uk.replace('{0}',uk)+')'],
-     [W.rally,SP.rally],[W.stages,SP.stages+' · '+W.drawn],[W.car,SP.car],[W.entry,W.free],[W.prize,SP.prize?W.each.replace('{0}',SP.prize):'–']]
+     [W.rally,SP.rally],[W.stages,SP.stages+' · '+W.drawn],[W.car,SP.car||'🎁 '+W.secret],[W.entry,W.free],
+     [W.prize,SP.prize?W.each.replace('{0}',SP.prize):SP.award?W.award.replace('{0}',SP.award.badge+' '+SP.award.name):'–']]
       .forEach(function(x){add(f,add(el('div','fa'),el('b',null,x[0]),el('span',null,x[1])))})}
   function post(a){if(busy)return;busy=true;fetch(P+'/'+a,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:'{}'})
     .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||r.status);return j})}).then(function(j){V=j;draw()})
@@ -225,10 +231,11 @@ export function specialPage(env, key) {
     if(!list.length){t.appendChild(table([],[[W.none]]));return}
     t.replaceWith(Object.assign(table([['#','r'],[W.driver],[W.rating,'r'],[W.rank,'r']],list.map(function(e,i){return [{text:String(i+1),cls:'r'},{node:who(e)},
       {text:e.rating!=null?String(e.rating):'–',cls:'r'},{text:e.rank?'#'+e.rank:'–',cls:'r'}]})),{id:'ent'}))}
-  function draw(){if(!V)return;regBox();rally();entrants()}
+  // (a mystery car: shown once the start has drawn it)
+  function draw(){if(!V)return;if(SP.mystery&&!SP.car&&V.event&&V.event.car){SP.car=V.event.car;facts()}regBox();rally();entrants()}
   function load(){fetch(P,{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j){V=j;draw()}},function(){})}
   facts();load();setInterval(load,30000);
   setInterval(function(){var r=document.getElementById('reg');if(r.cd&&V&&(V.phase==='signup'||V.phase==='upcoming'))r.cd.textContent=W.starts.replace('{0}',span(SP.starts-Date.now()))},1000);
-  navOn('ranked');`, env, { title: s.name, description: `${s.stages} stages of ${s.rally} · ${s.car} · free entry`,
+  navOn('ranked');`, env, { title: s.name, description: `${s.stages} stages of ${s.rally} · ${s.mystery ? 'a secret car' : s.car} · free entry`,
     image: `/series/${s.key}-banner.webp`, large: true });
 }

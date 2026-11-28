@@ -73,6 +73,9 @@ export const ITEMS = [
   { id: 'badge:snow', kind: 'badge', name: N_('Snowflake'), price: 300, badge: '❄️' },
   { id: 'badge:goat', kind: 'badge', name: N_('Goat'), price: 600, badge: '🐐' },
   { id: 'badge:crown', kind: 'badge', name: N_('Crown'), price: 800, badge: '👑' },
+  // won, never sold (award: where): listed only to whoever has it; src/liverallies.js SPECIALS gives it (the user, 28
+  // Nov 2026: "Every finisher gets a free santa emoji to their inventory")
+  { id: 'badge:santa', kind: 'badge', name: N_('Santa'), price: 0, badge: '🎅', award: N_('Secret Santa Event') },
   { id: 'frame:neon', kind: 'frame', name: N_('Neon'), price: 600, ring: '#3DD5F3', width: 3 },
   { id: 'frame:bronze', kind: 'frame', name: N_('Bronze'), price: 400, ring: '#CD7F32', width: 3 },
   { id: 'frame:silver', kind: 'frame', name: N_('Silver'), price: 700, ring: '#D7DCE3', width: 3 },
@@ -81,6 +84,12 @@ export const ITEMS = [
 ];
 const BY_ID = new Map(ITEMS.map((i) => [i.id, i]));
 export const itemOf = (id) => BY_ID.get(id) || null;
+
+/** The statement giving an award (an item never sold: its award) to these drivers for good (shop_owned, price 0),
+ *  when `cond` holds; one statement however many. */
+export const awardStmt = (env, item, steamIds, now, cond = '1', binds = []) => env.DB.prepare(
+  `INSERT OR IGNORE INTO shop_owned (steam_id, item, price, bought) SELECT j.value, ?, 0, ? FROM json_each(?) j WHERE ${cond}`)
+  .bind(item, now, JSON.stringify(steamIds), ...binds);
 
 /** A driver's look as the pages and the app draw it, from what they wear (ids, a looks row or {color, badge,
  *  frame}) and their team (tag: {text, color}, src/drivers.js): {color, grad?, badge?, frame?: {color, width, dash?},
@@ -135,7 +144,8 @@ export async function shopApi(req, env, path, me, sameOrigin, now, { json, err, 
     const mine = me ? (await env.DB.prepare('SELECT date, slot, track, car, weather, time FROM schedule WHERE set_by = ? AND date >= ? ORDER BY date')
       .bind(me.steam_id, dayOf(now)).all()).results.map((r) => ({ ...r, editable: r.date >= from })) : [];
     return json({ enabled: on, signedIn: !!me, balance: me ? (await balanceOf(env, me.steam_id)).balance : null,
-      worn: me ? await wornBy(env, me.steam_id) : null, items: ITEMS.map((i) => ({ ...i, owned: owned.has(i.id) })),
+      worn: me ? await wornBy(env, me.steam_id) : null,
+      items: ITEMS.filter((i) => !i.award || owned.has(i.id)).map((i) => ({ ...i, owned: owned.has(i.id) })),
       daily: { price: DAILY_SET.price, slot: DAILY_SET.slot, from, to: dayOf(now + DAILY_SET.maxDays * 86400000),
         tracks: await dailyTracks(env), cars: POOL_CARS.map((c) => ({ name: c.name, cls: c.cls })),
         weathers: Object.entries(WEATHER).map(([id, w]) => ({ id, label: w.label })),
@@ -150,6 +160,7 @@ export async function shopApi(req, env, path, me, sameOrigin, now, { json, err, 
   if (path === '/api/shop/buy') {                        // buy (once) and wear it straight away
     const it = itemOf(b.item);
     if (!it) return err('no such item', 404);
+    if (it.award) return err(`${it.name} is not for sale: it is won at the ${it.award}`, 409);
     const had = await env.DB.prepare('SELECT 1 AS x FROM shop_owned WHERE steam_id = ? AND item = ?').bind(me.steam_id, it.id).first();
     if (!had) {
       // the row and the payment together: the row only when the driver has the credits, the payment only with it

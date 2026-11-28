@@ -517,6 +517,54 @@ test('a special event: registration open for days, its one car, four stages of i
   assert.deepEqual([rec.special, rec.name, rec.mine], [true, 'Skoda Saturday Challenge', true]);
 });
 
+test('the Secret Santa Event: two sessions, a secret car each (never the same), four stages of Sweden, a 🎅 badge for every finisher', async () => {
+  const [a, b] = ['santa12', 'santa20'].map((k) => SPECIALS.find((s) => s.key === k));
+  assert.deepEqual([a.starts, b.starts].map((t) => new Date(t).toISOString()), ['2026-12-05T12:00:00.000Z', '2026-12-05T20:00:00.000Z']);
+  const f = world();
+  // (Sweden's stages, by their own names: the world's routes have them under no rally)
+  for (const [id, name] of Object.entries(MENU_NAMES).filter(([id]) => id.startsWith('Sweden'))) {
+    f.db.prepare('UPDATE routes SET track = ? WHERE stage_id = ?').run(`Sweden ${name}`, id);
+  }
+  const early = Date.UTC(2026, 10, 29, 10);
+  const o = (await live(f, '/api/liverallies', ANN, early)).body;
+  const cards = o.specials.filter((s) => s.name === 'Secret Santa Event');
+  assert.deepEqual(cards.map((s) => [s.key, s.phase, s.slot, s.mystery, s.award.badge, s.rally, s.stages]),
+    [['santa12', 'signup', '12:00 UTC', true, '🎅', 'Sweden', 4], ['santa20', 'signup', '20:00 UTC', true, '🎅', 'Sweden', 4]]);
+  assert.deepEqual(o.series.find((s) => s.key === 'santa12').cars, [{ name: 'Mystery car', id: 'mystery' }], 'the app registers with it');
+  // registered for both; the car stays a secret until the start
+  for (const k of ['santa12', 'santa20']) {
+    const s = SPECIALS.find((x) => x.key === k);
+    for (const w of [ANN, BEN, CAT]) {
+      const r = await live(f, `/api/liverallies/${k}/${s.starts}/signup`, w, early, { car: 'Lancia Delta S4' });
+      assert.equal(r.status, 200, JSON.stringify(r.body));
+      assert.equal(r.body.me.car, 'Mystery car');
+    }
+  }
+  assert.equal((await live(f, `/api/liverallies/santa12/${a.starts}`, ANN, a.starts - MIN)).body.event, undefined);
+  // at 12:00: four stages of Sweden, a car of the game drawn, everyone's sign-up gets it
+  const v1 = (await live(f, `/api/liverallies/santa12/${a.starts}`, ANN, a.starts + 1000)).body;
+  assert.equal(v1.event.rally, 'Sweden');
+  assert.equal(v1.event.stages.length, 4);
+  assert.ok(v1.event.car && v1.event.car !== 'Mystery car');
+  assert.equal(v1.me.car, v1.event.car);
+  assert.match(v1.event.name, /^Secret Santa Event · Sweden · 12:00 UTC$/);
+  // at 20:00: another car (whatever the draw: the 12:00 one is out of the pool)
+  const v2 = (await live(f, `/api/liverallies/santa20/${b.starts}`, ANN, b.starts + 1000, null, () => 0)).body;
+  assert.ok(v2.event.car && v2.event.car !== v1.event.car && v2.event.car !== 'Mystery car');
+  // the results of 12:00: Ann and Cat finished, Ben a DNF: the badge to Ann and Cat, once; not sold to anyone
+  for (const [w, st] of [[ANN, 'finished'], [CAT, 'finished'], [BEN, 'dnf']]) {
+    f.db.prepare(`INSERT INTO league_entries (event_id, steam_id, car, status, done, total_ms, started, updated)
+      VALUES (?, ?, ?, ?, 4, 1000, ?, ?)`).run(v1.eventId, w, v1.event.car, st, a.starts, a.starts);
+  }
+  const after = a.starts + a.openMs + MIN;
+  for (let k = 0; k < 2; k++) await live(f, '/api/liverallies', DAN, after + k * 1000);
+  const v = (await live(f, `/api/liverallies/santa12/${a.starts}`, ANN, after + 5000)).body;
+  assert.deepEqual([v.award.badge, v.award.given], ['🎅', true]);
+  assert.deepEqual(f.db.prepare("SELECT steam_id, price FROM shop_owned WHERE item = 'badge:santa' ORDER BY steam_id").all().map((x) => [x.steam_id, x.price]),
+    [[ANN, 0], [CAT, 0]]);
+  assert.equal(f.db.prepare("SELECT COUNT(*) AS n FROM credit_ledger WHERE ref LIKE 'special:santa%'").get().n, 0, 'no credits');
+});
+
 test('registered and never started: a DNF in the results, with the car signed up with; whoever drove is classified', async () => {
   const f = world();
   const id = await published(f, [CAT, BEN]);
