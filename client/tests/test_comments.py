@@ -153,6 +153,14 @@ class Sending(unittest.TestCase):
         box.failed.assert_called_once_with('too late to comment on that daily')
         box.sent.assert_not_called()
 
+    def test_the_card_stays_until_send_or_close(self):
+        """The user, 28 Nov 2026: the comment's window never goes by itself."""
+        a = bare_app()
+        a.comment_offer = {'on': DAY + '/1', 'what': 'SS1', 'kind': 'daily', 'short': 'SS1'}
+        with mock.patch('acr_daily.commentui.CommentCard') as card, mock.patch('acr_daily.commentui.threading'):
+            a.open_comment()
+        self.assertIsNone(card.call_args.kwargs['close_s'])
+
     def test_signed_out_no_card(self):
         a = bare_app()
         a.s['token'] = ''

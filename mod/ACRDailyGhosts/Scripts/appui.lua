@@ -938,6 +938,9 @@ local function chat_tick(t, key, on_stage)
         return
     end
     if not on_stage then return end
+    -- (a comment being typed in its card, hud.lua: its letters are its, T and Page Up / Down too; the user, 28 Nov 2026:
+    -- a T in a comment opened the chat, which took the keyboard, and the comment went)
+    if rawget(_G, "ACRDAILY_TYPING") then return end
     if key == "T" then
         chat_open(t)
     elseif key == "PAGE_UP" or key == "PAGE_DOWN" then
@@ -1470,7 +1473,9 @@ function M.tick(t)
         for _, b in ipairs(ov.buttons) do
             local okp, p = pcall(function() return b.btn:IsPressed() end)
             p = okp and p == true
-            if p and not b.pressed and b.id == "chat:open" and chat_on and not chatbox then pcall(chat_open, t) end
+            if p and not b.pressed and b.id == "chat:open" and chat_on and not chatbox and not rawget(_G, "ACRDAILY_TYPING") then
+                pcall(chat_open, t)
+            end
             -- (its TURN OFF button, 28 Nov 2026: the app turns the chat off, the overlay goes with the next data)
             if p and not b.pressed and b.id == "chat:off" then
                 if chatbox then pcall(chat_close, t) end

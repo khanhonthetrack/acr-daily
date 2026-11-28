@@ -688,6 +688,7 @@ end
 
 local function stop_typing(A)
     typing.on = false
+    _G.ACRDAILY_TYPING = nil                             -- (appui.lua: RANKED's chat keys work again)
     A.c_edit:SetVisibility(K.COLLAPSED)
     A.c_text:SetVisibility(K.NOT_HIT)
     open_to_keys(A, false)
@@ -697,6 +698,7 @@ end
 
 local function start_typing(A, cd)
     typing.on, typing.id, typing.esc_t = true, cd.id, nil
+    _G.ACRDAILY_TYPING = true                            -- (appui.lua: a T typed here never opens RANKED's chat, 28 Nov 2026)
     open_to_keys(A, true)
     A.c_text:SetVisibility(K.COLLAPSED)
     A.c_edit:SetVisibility(K.VISIBLE)

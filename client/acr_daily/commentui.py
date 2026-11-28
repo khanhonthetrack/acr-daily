@@ -7,8 +7,8 @@ finish"), sent to the server (server/src/comments.js). Who sees it:
 Not after a time trial run: those are driven again and again.
 
 Offered once the run's result is on the server, in a card under the timer that pops up over the game (CommentCard),
-with DRIVE on the other daily when there is one to drive (app.py _offer_next): the comment box, SEND, CLOSE. It closes
-by itself after CLOSE_S unless the box is clicked or typed in: then it stays until a button is pressed. What was sent
+with DRIVE on the other daily when there is one to drive (app.py _offer_next): the comment box, SEND, CLOSE. It stays
+until a button is pressed (the user, 28 Nov 2026: never gone by itself; CommentCard can still be given a time). What was sent
 before fills the box (asked of the server once per run). Sending it empty takes it back.
 """
 import threading
@@ -334,7 +334,7 @@ class CommentUI:
             card = self.comment_card = CommentCard(
                 self.root, self._card_at(), title or _('%s · YOUR RUN') % o['short'], o['what'],
                 NOTE.get(o['kind'], NOTE['league']), said.get(o['on'], ''), lambda text: self._send_comment(o, text, card),
-                drive=drive, title_fg=title_fg)
+                drive=drive, title_fg=title_fg, close_s=None)   # (up until SEND / CLOSE: the user, 28 Nov 2026)
         except (tk.TclError, AttributeError, TypeError):
             return None                      # (no window to put it on: the tests' bare apps)
         if o['on'] not in said:              # what I sent before (another time, another PC)
