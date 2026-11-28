@@ -34,6 +34,7 @@ def flag_emoji(lang):
 class Casual(Copilot):
     SLOT = CP_SLOT
     MODE = 'casual'
+    HOLD = False                     # (its lobby stays on after a finish anyway: over only when the host leaves)
 
     def __init__(self, app):
         super().__init__(app)

@@ -29,6 +29,9 @@ DAY_S = 20.0                     # the day (its open lobbies) this often while t
 RESUME_S = 15 * 60               # a lobby started this long ago: its stage set up again only by hand (an app restart)
 CODRIVER_ON_DNF_S = 3.0          # the game's own co-driver on this long during the stage: a DNF (mine or the partner's)
 STATUS_S = 1.0                   # my game's own co-driver told to the partner this often
+LEFT_S = 2.0                     # after the finish: the driver off the stage this long, the crew over (told to the co-driver first)
+SILENT_S = 20.0                  # after the finish: no word from the driver's app this long, the co-driver's crew over too
+HOLD_MAX_S = 10 * 60             # after the finish: the crew kept on at most this long
 TALK_MODES = ('ptt', 'open', 'off')
 TALK_NAMES = {'ptt': _('PUSH TO TALK'), 'open': _('OPEN MIC'), 'off': _('VOICE OFF')}
 ROLE_NAMES = {'driver': _('DRIVER'), 'codriver': _('CO-DRIVER')}
@@ -63,6 +66,7 @@ def settings_of(s):
 class Copilot:
     SLOT = CP_SLOT
     MODE = 'daily'                   # (its tab on the CODRIVER page: ig_copilot.MODES)
+    HOLD = True                      # the crew kept on after the finish until the driver leaves the stage (casual.py: not needed)
 
     def __init__(self, app):
         self.app = app
@@ -87,6 +91,8 @@ class Copilot:
         self._buttons = None
         self.capturing = None        # SET for push to talk: until when a press is waited for
         self._codriver_on_at = None  # (the game's own co-driver seen on, during the stage, since)
+        self.hold = None             # after the finish (the lobby over on the server): {'id', 'at', 'off_at'} while the crew is
+                                     # kept on to stop the car and leave (the user, 28 Nov 2026: as CASUAL, no cut at the line)
 
     # ---- what the pages ask
     @property
@@ -106,15 +112,24 @@ class Copilot:
     def room(self):
         """The relay's room while my crew's stage is on: 'cp:<lobby>' (only the two of us in it), else None."""
         l = self.lobby or {}
-        return 'cp:%d' % self.room_id() if l.get('state') in ('open', 'started') and l.get('id') else None
+        on = l.get('state') in ('open', 'started') or self.hold is not None
+        return 'cp:%d' % self.room_id() if on and l.get('id') else None
 
     def room_id(self):
         return int((self.lobby or {})['id'])
 
     def mod_on(self):
         """The game's own co-driver to be kept off (the app's state for the mod: 'copilot'): on my crew's stage only
-        (another stage driven meanwhile keeps its co-driver)."""
-        return self.on_my_stage()
+        (another stage driven meanwhile keeps its co-driver), the roll-out after the finish too."""
+        return self.on_my_stage() or (self.hold is not None and self._stage_on())
+
+    def _stage_on(self):
+        """Still on the crew's stage: the driver's game on a stage, the co-driver watching the driver's car."""
+        a = self.app
+        if self.role() == 'driver':
+            return bool(getattr(a, '_on_stage', lambda: False)())
+        w = getattr(a, 'watch', None)
+        return bool(w is not None and w.on and w.copilot())
 
     def on_my_stage(self):
         """My crew's stage is the one in the game now: the driver's (the app judges its stage under SLOT, this lobby's),
@@ -244,6 +259,8 @@ class Copilot:
             if now - self._status_at >= STATUS_S:
                 self._status_at = now                  # (my game's own co-driver, to the partner: the driver's check;
                 self.crew.send_status(self.status_line())   # and the driver's stage: the co-driver's page)
+        if self.hold is not None:
+            self._hold_tick(now)
         if self.mic_test is not None and not self.mic_test.on:
             self.mic_test = None
         if self.capturing:
@@ -284,6 +301,8 @@ class Copilot:
         line = {True: '1', False: '0', None: '-'}[self.game_codriver_off()]
         if self.role() != 'driver':
             return line
+        if self.hold is not None and not self._stage_on():
+            return '%s|x|0||0' % line                  # (x: the driver left the stage after the finish: the crew over)
         t = (getattr(self.app, 'tt', None) or {}).get(self.SLOT) or {}
         j = t.get('judge')
         if j is None:
@@ -321,13 +340,20 @@ class Copilot:
             self._take_lobby(None)
 
     def _take_lobby(self, l):
+        if self.hold is not None:
+            if l is None or (l.get('id') == self.hold['id'] and l.get('state') not in ('open', 'started')):
+                if l is not None:
+                    self.lobby = l                     # (the finished lobby: the crew still stopping the car)
+                return
+            self._release()                            # (another lobby: the finish's crew over first)
         was = self.lobby
         self.lobby = l
         if was and l and l.get('id') != was.get('id') and self.crew is not None:
             self.stop_link()                           # (another lobby: the old one's links and voice are not its)
         if not l or l.get('state') not in ('open', 'started'):
             if was and (not l or l.get('id') == was.get('id')):
-                self._ended(l or was)
+                if not self._hold_after_finish(was, l):
+                    self._ended(l or was)
             return
         if l.get('notes') is not None and l.get('notes') != self.notes:
             self.notes = l['notes']
@@ -375,15 +401,67 @@ class Copilot:
             ig.mem('copilot')['mode'] = self.MODE
             ig.mem('copilot')['mode_set'] = True
 
-    def _ended(self, l):
-        """The lobby over (finished, a DNF, closed): its link and voice gone, the day again (the stage revealed)."""
-        if self.host_left(l):
-            self.leave_stage(_('Your driver left: back to the lobbies.'))
+    def _hold_after_finish(self, was, l):
+        """The lobby over on the server as the crew's run is in (finished, or a DNF), both still on the stage: the crew
+        kept on (its room on the relay, the link, the voice) to stop the car and leave the stage, as CASUAL's (the user,
+        28 Nov 2026), until the driver leaves it (_hold_tick). -> True when kept on."""
+        if not self.HOLD or not l or l.get('state') in ('open', 'started', 'closed') or self.host_left(l):
+            return False
+        if (was or {}).get('state') != 'started' or self.started_id != l.get('id') or not self._stage_on():
+            return False
+        self.hold = {'id': l['id'], 'at': time.monotonic(), 'off_at': None}
+        self._say_final(l)
+        return True
+
+    def _hold_tick(self, now):
+        """After the finish: the driver's crew over once their game has left the stage (LEFT_S, the co-driver told first:
+        'x' in the status); the co-driver's once the driver has left it (back to the lobbies with them), they left it
+        themselves, or the driver's app is silent."""
+        h = self.hold
+        if self.role() == 'driver':
+            if self._stage_on():
+                h['off_at'] = None
+            elif h['off_at'] is None:
+                h['off_at'] = now
+                if self.crew is not None:
+                    self._status_at = now
+                    self.crew.send_status(self.status_line())
+            elif now - h['off_at'] >= LEFT_S:
+                self._release()
+                return
+            if now - h['at'] > HOLD_MAX_S:
+                self._release()
+            return
+        ds = self.driver_state
+        if not self._stage_on():
+            self._release()                            # (the co-driver left the stage first: nothing to take back)
+        elif ds is not None and ds.get('state') == 'x':
+            self._release(_('Your driver left the stage: back to the lobbies.'))
+        elif now - max(h['at'], (ds or {}).get('at', h['at'])) > SILENT_S or now - h['at'] > HOLD_MAX_S:
+            self._release(_('Your crew\'s stage is over: back to the lobbies.'))
+
+    def _release(self, why=None):
+        """The crew after the finish over: (the co-driver taken back to the lobbies, saying why), then the lobby's end."""
+        if self.hold is None:
+            return
+        self.hold = None
+        if why:
+            self.leave_stage(why)
+        if self.lobby:
+            self._ended(self.lobby)
+
+    def _say_final(self, l):
         res = (l or {}).get('result')
         if res and (l or {}).get('myRole') == 'codriver':       # (the driver's app says its own: on_result)
             from .judge import fmt_ms
             self.final = (_('CODRIVER: your crew finished in %s.') % fmt_ms(res['totalMs']) if res.get('status') == 'finished'
                           and res.get('totalMs') else _('CODRIVER: your crew did not finish.'))
+
+    def _ended(self, l):
+        """The lobby over (finished, a DNF, closed): its link and voice gone, the day again (the stage revealed)."""
+        if self.host_left(l):
+            self.leave_stage(_('Your driver left: back to the lobbies.'))
+        self._say_final(l)
         self.stop_link()
         self.app.root.after(1500, lambda: self.refresh(force=True))
         tt = getattr(self.app, 'tt', None) or {}
@@ -421,6 +499,9 @@ class Copilot:
     def leave(self):
         l = self.lobby or {}
         if not l.get('id'):
+            return
+        if self.hold is not None:                      # (after the finish: the lobby is over on the server already)
+            self._release()
             return
         lid = l['id']
 

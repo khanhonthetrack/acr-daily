@@ -1910,6 +1910,8 @@
  "Good luck! Your co-driver reads the notes: the game's own co-driver is off.": "Sok sikert! A navigátorod olvassa az itinert: a játék navigátora ki van kapcsolva.",
  "Changing settings, driving aids, the co-driver or pacenotes on the stage is a DNF.": "Beállítás, segédlet, navigátor vagy itiner módosítása a szakaszon: DNF.",
  "Your driver left: back to the lobbies.": "A versenyződ kilépett: vissza a lobbikhoz.",
+ "Your driver left the stage: back to the lobbies.": "A versenyződ elhagyta a gyorsasági szakaszt: vissza a lobbikhoz.",
+ "Your crew's stage is over: back to the lobbies.": "A párosod szakasza véget ért: vissza a lobbikhoz.",
  "CODRIVER: your crew did not finish.": "CODRIVER: a párosod nem ért célba.",
  "Leave your CASUAL lobby first.": "Előbb lépj ki a CASUAL lobbidból.",
  "Leave your CODRIVER DAILY lobby first.": "Előbb lépj ki a CODRIVER DAILY lobbidból.",

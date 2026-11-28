@@ -1910,6 +1910,8 @@
  "Good luck! Your co-driver reads the notes: the game's own co-driver is off.": "頑張って！コ・ドライバーがノートを読みます: ゲームのコ・ドライバーはオフです。",
  "Changing settings, driving aids, the co-driver or pacenotes on the stage is a DNF.": "ステージ中に設定、運転補助、コ・ドライバー、ペースノートを変えると DNF です。",
  "Your driver left: back to the lobbies.": "ドライバーが抜けました: ロビーに戻ります。",
+ "Your driver left the stage: back to the lobbies.": "ドライバーがステージを離れました: ロビーに戻ります。",
+ "Your crew's stage is over: back to the lobbies.": "クルーのステージは終了しました: ロビーに戻ります。",
  "CODRIVER: your crew did not finish.": "CODRIVER: あなたのクルーは完走できませんでした。",
  "Leave your CASUAL lobby first.": "先に CASUAL のロビーを抜けてください。",
  "Leave your CODRIVER DAILY lobby first.": "先に CODRIVER DAILY のロビーを抜けてください。",

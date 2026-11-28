@@ -266,6 +266,10 @@ def app_stub():
     a.casual = None
     a.drive_target, a.tt_active = 'tt', copilot.CP_SLOT     # (as _tt_drive_go leaves them)
     a.crew_owner = lambda: getattr(a, 'copilot', None)
+    a.stage_on = False
+    a._on_stage = lambda: a.stage_on
+    a._pulse.return_value.codriver_off.return_value = True
+    a.ingame_app.mem.return_value = {}
     return a
 
 
@@ -303,6 +307,93 @@ class Crew(unittest.TestCase):
         cp._take_lobby(lobby('finished'))
         self.assertIsNone(cp.room())
         self.assertNotIn(copilot.CP_SLOT, a.tt, 'gone once over')
+
+    def test_the_driver_keeps_the_crew_after_the_finish_until_off_the_stage(self):
+        """The user, 28 Nov 2026: as CASUAL, no cut at the finish line: stop the car, then leave."""
+        a = app_stub()
+        cp = copilot.Copilot(a)
+        crew = mock.Mock()
+        cp.start_link = lambda: setattr(cp, 'crew', crew)
+        cp._take_lobby(lobby('started', ch=CH))
+        a.stage_on = True
+        cp._take_lobby(lobby('finished', result={'status': 'finished', 'totalMs': 60000}))
+        self.assertIsNotNone(cp.hold)
+        self.assertEqual(cp.room(), 'cp:4', 'the crew room kept')
+        self.assertIs(cp.crew, crew, 'the link and voice kept')
+        self.assertTrue(cp.mod_on(), "the game's co-driver still off on the roll-out")
+        cp._take_lobby(lobby('finished'))             # (polled again: still kept)
+        cp.tick(now=100.0)
+        crew.close.assert_not_called()
+        a.stage_on = False                            # (back to the Service Park / menu)
+        cp.tick(now=101.0)
+        self.assertTrue(cp.status_line().endswith('|x|0||0'))
+        crew.send_status.assert_called_with(cp.status_line())
+        crew.close.assert_not_called()
+        cp.tick(now=101.0 + copilot.LEFT_S)
+        crew.close.assert_called_once()
+        self.assertIsNone(cp.hold)
+        self.assertIsNone(cp.room())
+        self.assertNotIn(copilot.CP_SLOT, a.tt)
+
+    def test_no_hold_when_off_the_stage_or_the_driver_left(self):
+        a = app_stub()
+        cp = copilot.Copilot(a)
+        cp.start_link = lambda: None
+        cp._take_lobby(lobby('started', ch=CH))
+        cp._take_lobby(lobby('dnf'))                  # (a DNF that took the game off the stage)
+        self.assertIsNone(cp.hold)
+        self.assertIsNone(cp.room())
+
+    def test_leave_after_the_finish_ends_it_here(self):
+        a = app_stub()
+        cp = copilot.Copilot(a)
+        cp.start_link = lambda: None
+        cp._take_lobby(lobby('started', ch=CH))
+        a.stage_on = True
+        cp._take_lobby(lobby('finished'))
+        cp.leave()
+        self.assertIsNone(cp.hold)
+        a.api.copilot_leave.assert_not_called()
+
+    def _codriver_finished(self, a):
+        cp = copilot.Copilot(a)
+        crew = mock.Mock()
+        cp.start_link = lambda: setattr(cp, 'crew', crew)
+        with mock.patch('acr_daily.ig_watch._when_ready', lambda ig, go: go()), \
+                mock.patch('acr_daily.ig_watch._go', lambda ig, setup, ch, begin: begin()):
+            cp._take_lobby(lobby('started', role='codriver', ch=CH, notes=NOTES))
+        a.watch.on = True
+        a.watch.copilot = lambda: True
+        cp._take_lobby(lobby('finished', role='codriver', result={'status': 'finished', 'totalMs': 61000}))
+        return cp, crew
+
+    def test_the_codriver_goes_back_with_the_driver(self):
+        a = app_stub()
+        a.ingame_app.cmd = {'n': 0}
+        cp, crew = self._codriver_finished(a)
+        self.assertIsNotNone(cp.hold)
+        self.assertIn('1:01', cp.final)
+        cp._status_in('1|f|61000||100')
+        cp.tick()
+        crew.close.assert_not_called()
+        a.watch.stop.assert_not_called()
+        cp._status_in('1|x|0||0')                     # (the driver off the stage)
+        cp.tick()
+        crew.close.assert_called_once()
+        a.watch.stop.assert_called_once()
+        self.assertIsNone(cp.hold)
+
+    def test_the_codriver_on_their_own_or_a_silent_driver(self):
+        a = app_stub()
+        cp, crew = self._codriver_finished(a)
+        a.watch.on = False                            # (left the stage themselves)
+        cp.tick()
+        crew.close.assert_called_once()
+        a.watch.stop.assert_not_called()
+        a2 = app_stub()
+        cp2, crew2 = self._codriver_finished(a2)
+        cp2.tick(now=cp2.hold['at'] + copilot.SILENT_S + 1)
+        crew2.close.assert_called_once()
 
     def test_the_codriver_watches_with_the_notes(self):
         a = app_stub()

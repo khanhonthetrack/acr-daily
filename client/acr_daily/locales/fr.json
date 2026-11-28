@@ -1954,6 +1954,8 @@
  "Good luck! Your co-driver reads the notes: the game's own co-driver is off.": "Bonne chance ! Ton copilote lit les notes : celui du jeu est désactivé.",
  "Changing settings, driving aids, the co-driver or pacenotes on the stage is a DNF.": "Changer les réglages, les aides, le copilote ou les notes en spéciale : DNF.",
  "Your driver left: back to the lobbies.": "Ton pilote est parti : retour aux salons.",
+ "Your driver left the stage: back to the lobbies.": "Ton pilote a quitté la spéciale : retour aux salons.",
+ "Your crew's stage is over: back to the lobbies.": "La spéciale de ton équipage est terminée : retour aux salons.",
  "CODRIVER: your crew did not finish.": "CODRIVER : ton équipage n'a pas terminé.",
  "Leave your CASUAL lobby first.": "Quitte d'abord ton salon CASUAL.",
  "Leave your CODRIVER DAILY lobby first.": "Quitte d'abord ton salon CODRIVER DAILY.",

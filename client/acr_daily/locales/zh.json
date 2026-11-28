@@ -1910,6 +1910,8 @@
  "Good luck! Your co-driver reads the notes: the game's own co-driver is off.": "祝你好运！你的领航员读路书：游戏自带领航员已关闭。",
  "Changing settings, driving aids, the co-driver or pacenotes on the stage is a DNF.": "在赛段中更改设置、驾驶辅助、领航员或路书即为 DNF。",
  "Your driver left: back to the lobbies.": "你的车手已离开：返回房间列表。",
+ "Your driver left the stage: back to the lobbies.": "你的车手已离开赛段：返回房间列表。",
+ "Your crew's stage is over: back to the lobbies.": "你的车组赛段已结束：返回房间列表。",
  "CODRIVER: your crew did not finish.": "CODRIVER：你的车组未完赛。",
  "Leave your CASUAL lobby first.": "请先退出你的 CASUAL 房间。",
  "Leave your CODRIVER DAILY lobby first.": "请先退出你的 CODRIVER DAILY 房间。",
