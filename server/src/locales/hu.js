@@ -2593,12 +2593,9 @@ export default {
  "not an Excel workbook": "nem Excel-munkafüzet",
  "the workbook has no sheet": "a munkafüzetben nincs munkalap",
  "Donate": "Támogatás",
- "Buy Me a Coffee or PayPal": "Buy Me a Coffee vagy PayPal",
  "Support ACR Daily": "Támogasd az ACR Dailyt",
  "Keep servers running and features coming.": "Tartsd életben a szervereket, és hozd az új funkciókat.",
  "A coffee once, or a membership every month. Your name shows in the app's thank-you bar.": "Egy kávé egyszer, vagy havi tagság. A neved megjelenik az app köszönősávjában.",
- "Send any amount you like, straight from your PayPal account or a card.": "Küldj bármekkora összeget a PayPal-fiókodból vagy kártyával.",
- "Support ACR Daily: Buy Me a Coffee or PayPal.": "Támogasd az ACR Dailyt: Buy Me a Coffee vagy PayPal.",
  "THANK YOU TO OUR SUPPORTERS": "KÖSZÖNJÜK TÁMOGATÓINKNAK",
  "ACR DAILY is free. Like it? Buy us a coffee.": "Az ACR DAILY ingyenes. Tetszik? Hívj meg egy kávéra."
 };

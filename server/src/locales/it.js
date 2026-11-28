@@ -2623,12 +2623,9 @@ export default {
  "not an Excel workbook": "non è una cartella di lavoro Excel",
  "the workbook has no sheet": "la cartella di lavoro non ha fogli",
  "Donate": "Dona",
- "Buy Me a Coffee or PayPal": "Buy Me a Coffee o PayPal",
  "Support ACR Daily": "Sostieni ACR Daily",
  "Keep servers running and features coming.": "Tieni accesi i server e le novità in arrivo.",
  "A coffee once, or a membership every month. Your name shows in the app's thank-you bar.": "Un caffè una volta, o un abbonamento ogni mese. Il tuo nome compare nella barra dei ringraziamenti dell'app.",
- "Send any amount you like, straight from your PayPal account or a card.": "Invia l'importo che vuoi, dal tuo conto PayPal o con una carta.",
- "Support ACR Daily: Buy Me a Coffee or PayPal.": "Sostieni ACR Daily: Buy Me a Coffee o PayPal.",
  "THANK YOU TO OUR SUPPORTERS": "GRAZIE AI NOSTRI SOSTENITORI",
  "ACR DAILY is free. Like it? Buy us a coffee.": "ACR DAILY è gratis. Ti piace? Offrici un caffè."
 };

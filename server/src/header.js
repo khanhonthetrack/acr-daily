@@ -54,7 +54,7 @@ ${group('comm', t('Community'), C.comm, [
     item('liveries', '/liveries', t('Liveries'), t('Painted by the drivers, ready for your car'), C.liveries),
     hasDiscord(env) ? item('discord', '/discord', 'Discord', t('Chat, ideas and live timing'), C.discord, true) : '',
     // DONATE (the user, 27 Nov 2026; src/donatepage.js)
-    item('donate', '/donate', t('Donate'), t('Buy Me a Coffee or PayPal'), C.donate)])}
+    item('donate', '/donate', t('Donate'), 'Buy Me a Coffee', C.donate)])}
 </nav>
 <div class="hside">
 <a class="hi help" href="/guide" data-k="guide" title="${t('How to play')}" aria-label="${t('How to play')}">${HELP}<span class="tx">${t('How to play')}</span></a>
