@@ -29,6 +29,8 @@ import { liveTiming } from './glide.js';
 import { cupMatchStmts, RATING, ratingOn } from './rating.js';
 import { noticesStmt } from './social.js';
 import { maskRows, maskStage, viewHide } from './hidden.js';
+import { carByName } from './cars.js';
+import { decideNations, groupNations, nationName, nationPayouts, nationResult, nationSeedRows, nationsOf, splitNations } from './nations.js';
 
 /** A cup's hide flags while it is under way (src/hidden.js: every round races the same, so until it is over), or null. */
 export const cupHide = (c) => {
@@ -54,6 +56,7 @@ export const CUP = {
   splits: { all: { label: N_('Winner takes all'), shares: [100] }, two: { label: '70 / 30', shares: [70, 30] },
     four: { label: N_('60 / 30, 5 each to the losing semi-finalists'), shares: [60, 30, 5, 5] } },
 };
+const NATION_DRIVERS = 2000;                              // a nations cup's drivers at most (its size: countries)
 const nth = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
 
 /** How the pot is shared: one of CUP.splits (b.split), or the maker's own (b.prizes: the % for 1st, 2nd, then for each
@@ -225,12 +228,18 @@ const cupOut = (c, entrants, v = viewHide(cupHide(c), {})) => {
   const spec = JSON.parse(c.spec), h = cupHide(c);
   const n = entrants != null ? entrants : c.entrants || 0, split = JSON.parse(c.split);
   return { id: c.id, name: c.name, about: c.about, official: !!c.official,
-    owner: c.official ? { steamId: null, name: OFFICIAL.name } : { steamId: c.owner, name: c.owner_name || 'a driver' }, size: c.size,
+    owner: c.official ? { steamId: null, name: OFFICIAL.name } : { steamId: c.owner, name: c.owner_name || 'a driver' },
+    // a nations cup: its size is the most countries (countriesMax), its drivers up to NATION_DRIVERS (size: what the apps'
+    // CUPS list compares the drivers in it with, so a released app still offers JOIN), countryCount: the countries in it
+    size: nationsOf(spec) ? NATION_DRIVERS : c.size,
+    ...(nationsOf(spec) ? { countriesMax: c.size, countryCount: c.nation_count ?? null } : {}),
     fee: c.fee, prize: c.prize || 0, split, prizes: prizeGroups(split), starts: c.starts, roundHours: c.round_hours, status: c.status,
     round: c.round, entrants: n, pot: c.fee * n + (c.prize || 0), banner: bannerUrl(c.id, c.banner),
     // a cup in a new rally each round (draw.rallies): rally lists them (apps before 0.0.24 show it as it is)
     rally: spec.draw && spec.draw.rallies ? spec.draw.rallies.join(', ') : spec.rally, rallies: (spec.draw && spec.draw.rallies) || null,
     car: spec.car, carClass: spec.car_class, rules: spec.rules, seeding: spec.seeding || 'rating',
+    // a nations cup (src/nations.js): countries meet, by their drivers' average time; cars: a new car each round
+    nations: nationsOf(spec), cars: (spec.draw && spec.draw.cars) || null,
     // draw: a new draw of the rally's stages each round (the stages: its slots, no names), else the same every round
     draw: spec.draw ? { maxKm: spec.draw.maxKm || null, ...(spec.draw.rallies ? { rallies: spec.draw.rallies } : {}) } : null,
     stages: spec.stages.map((s) => maskStage({ name: spec.draw ? null : stageParts(s.track).stageName, day: s.day, weather: s.weather, time: s.time }, v)),
@@ -257,15 +266,21 @@ export function roundRallies(spec, raced, rand = Math.random) {
  *  a rally of its own: roundRallies), else its own. -> the round's spec (its rally, its stages) */
 async function roundSpec(env, c, spec) {
   if (!spec.draw) return spec;
-  const { results } = await env.DB.prepare('SELECT rally, stages FROM league_events WHERE league_id = ? ORDER BY id').bind(c.id).all();
+  const { results } = await env.DB.prepare('SELECT rally, car, stages FROM league_events WHERE league_id = ? ORDER BY id').bind(c.id).all();
   const used = new Set(results.flatMap((e) => JSON.parse(e.stages).map((s) => s.track)));
+  // draw.cars: a car of its own each round too (the ones not raced yet first, never the last round's again: roundCars)
+  const car = Array.isArray(spec.draw.cars) && spec.draw.cars.length ? { car: roundCars(spec.draw.cars, results.map((e) => e.car))[0], car_class: null } : {};
   for (const rally of roundRallies(spec, results.map((e) => e.rally))) {
     const stages = drawStages(await rallyPool(env, rally), spec.stages, used, spec.draw.maxKm, Math.random, { twice: true });
-    if (stages) return { ...spec, rally, stages };
+    if (stages) return { ...spec, ...car, rally, stages };
   }
-  return spec;
+  return { ...spec, ...car };
 }
-const LIST = `SELECT c.*, p.name AS owner_name, h.banner, (SELECT COUNT(*) FROM cup_entries e WHERE e.cup_id = c.id) AS entrants
+
+/** The order a round tries a cup's cars in (draw.cars): as roundRallies, the ones not raced yet first, shuffled. */
+export const roundCars = (cars, raced, rand = Math.random) => roundRallies({ draw: { rallies: cars } }, raced.filter(Boolean), rand);
+const LIST = `SELECT c.*, p.name AS owner_name, h.banner, (SELECT COUNT(*) FROM cup_entries e WHERE e.cup_id = c.id) AS entrants,
+  (SELECT COUNT(DISTINCT e.nation) FROM cup_entries e WHERE e.cup_id = c.id) AS nation_count
   FROM cups c LEFT JOIN players p ON p.steam_id = c.owner LEFT JOIN leagues h ON h.id = c.id`;
 
 export async function cupsApi(req, env, path, me, sameOrigin, now, { json, err }) {
@@ -275,7 +290,12 @@ export async function cupsApi(req, env, path, me, sameOrigin, now, { json, err }
     // the one taking entries first (it can still be joined), then the newest: a cup under way for weeks gives way
     const { results } = await env.DB.prepare(`${LIST} WHERE c.official = 1 AND c.status IN ('open', 'running')
       ORDER BY c.status = 'open' DESC, c.starts DESC LIMIT 3`).all();
-    return json({ cups: results.map((c) => cupOut(c)) });
+    // a nations cup: its countries, the most drivers first (the strip's flags)
+    const nat = results.filter((c) => nationsOf(JSON.parse(c.spec))).map((c) => c.id);
+    const { results: ns } = nat.length ? await env.DB.prepare(`SELECT cup_id, nation, COUNT(*) AS n FROM cup_entries
+      WHERE cup_id IN (SELECT value FROM json_each(?)) AND nation IS NOT NULL GROUP BY cup_id, nation ORDER BY n DESC, nation`).bind(JSON.stringify(nat)).all() : { results: [] };
+    return json({ cups: results.map((c) => ({ ...cupOut(c), ...(nat.includes(c.id)
+      ? { countries: ns.filter((r) => r.cup_id === c.id).map((r) => ({ nation: r.nation, name: nationName(r.nation), drivers: r.n })) } : {}) })) });
   }
   if (path === '/api/cups' && !post) {                    // (ACR Daily's own first)
     const [op, ru, fi] = await env.DB.batch([
@@ -320,7 +340,9 @@ export async function cupsApi(req, env, path, me, sameOrigin, now, { json, err }
         WHERE m.cup_id = ? GROUP BY m.round ORDER BY m.round`).bind(c.id),
     ]);
     const who = new Map(en.results.map((e) => [e.steam_id, { steamId: e.steam_id, name: e.name, avatar: e.avatar || null,
-      country: e.country || null, seed: e.seed, place: e.place, rating: e.rating == null ? null : Math.round(e.rating) }]));
+      country: e.country || null, seed: e.seed, place: e.place, rating: e.rating == null ? null : Math.round(e.rating),
+      ...(e.nation ? { nation: e.nation } : {}) }]));
+    const nat = nationsOf(JSON.parse(c.spec));
     const rounds = ma.results.length ? Math.log2(2 * ma.results.filter((x) => x.round === 1).length) : 0;
     // hidden (src/hidden.js): its maker and the drivers who have revealed or started one of its matches see the set-up;
     // the totals stay hidden (but who went through) until it is over
@@ -333,17 +355,42 @@ export async function cupsApi(req, env, path, me, sameOrigin, now, { json, err }
     const rows0 = ma.results.length ? await holderRows(env, c.id, now) : new Map();
     const rows = v && v.results ? new Map([...rows0].map(([k, r]) => [k, maskRows(r, me ? me.steam_id : null)])) : rows0;
     const totals = new Map(ma.results.filter((x) => x.event_id).map((x) => [x.id, rows.get(x.event_id)]));
-    const side = (sid, rows) => {
+    const side0 = (sid, rows) => {
       if (!sid) return null;
       const r = (rows || []).find((y) => y.steamId === sid);
       return { ...who.get(sid), status: r ? r.status : null, totalMs: r && r.status === 'finished' ? r.totalMs : null, done: r ? r.done : 0 };
     };
-    return json({ ...cupOut(c, undefined, v), entrants: [...who.values()], rounds,
+    // a nations cup: a side is a country (steamId: its code, so the winner reads the same), its average and each of its
+    // drivers; while the times are hidden, who has driven but no times (but the viewer's own)
+    const driversOf = nat ? groupNations(en.results) : null, names = new Map(en.results.map((e) => [e.steam_id, e.name]));
+    const nside = (n, x) => {
+      if (!n) return null;
+      const res = x.event_id ? nationResult(rows0.get(x.event_id) || [], x.a, x.b, driversOf, nat.plusS, names) : [];
+      const t = res.find((y) => y.id === n), blind = !!(v && v.results), mine = (s) => !!me && s === me.steam_id;
+      const ds = t ? t.drivers : (driversOf.get(n) || []).map((s) => ({ steamId: s, name: names.get(s), status: null, totalMs: null, done: 0 }));
+      const seedOf = who.get((driversOf.get(n) || [])[0]);
+      return { steamId: n, nation: n, name: nationName(n), country: n, seed: seedOf ? seedOf.seed : null,
+        status: !t ? null : t.pending ? 'running' : t.out ? 'dnf' : 'finished', totalMs: t && !blind ? t.score : null,
+        finishers: t ? t.finishers : 0, done: ds.filter((d) => d.status === 'finished' || d.status === 'dnf' || d.status === 'dsq').length,
+        drivers: ds.map((d) => ({ steamId: d.steamId, name: d.name, country: (who.get(d.steamId) || {}).country || null,
+          status: d.status === 'dns' ? null : d.status, totalMs: blind && !mine(d.steamId) ? null : d.totalMs, done: d.done })) };
+    };
+    const side = (sid, rows, x) => (nat ? nside(sid, x) : side0(sid, rows));
+    // nations: the countries, each its drivers and how far it got (the page's table)
+    const countries = nat ? [...driversOf].map(([n, ids]) => {
+      const d0 = who.get(ids[0]) || {};
+      return { nation: n, name: nationName(n), drivers: ids.length, seed: d0.seed || null, place: d0.place || null,
+        rating: Math.round(ids.reduce((a, s) => a + ((who.get(s) || {}).rating ?? RATING.start), 0) / ids.length) };
+    }).sort((a, b) => (a.seed || 999) - (b.seed || 999) || b.drivers - a.drivers || a.name.localeCompare(b.name)) : null;
+    return json({ ...cupOut(c, undefined, v), entrants: [...who.values()], rounds, ...(countries ? { countries } : {}),
       roundStages: rs.results.map((x) => ({ round: x.round, name: roundName(x.round, rounds), rally: x.rally,
         stages: stagesOut(JSON.parse(x.stages)).map((s) => maskStage(s, roundShown(c, x.round) ? shownView(v) : v)) })),
       matches: ma.results.map((x) => ({ id: x.id, round: x.round, slot: x.slot, name: roundName(x.round, rounds), eventId: x.event_id,
-        closes: x.closes || null, a: side(x.a, totals.get(x.id)), b: side(x.b, totals.get(x.id)), winner: x.winner, note: x.note })),
-      me: me ? { signedIn: true, entered: who.has(me.steam_id), owner: c.owner === me.steam_id } : { signedIn: false } });
+        closes: x.closes || null, a: side(x.a, totals.get(x.id), x), b: side(x.b, totals.get(x.id), x), winner: x.winner, note: x.note })),
+      me: me ? { signedIn: true, entered: who.has(me.steam_id), owner: c.owner === me.steam_id,
+        // a nations cup: the country they joined for, else the flag they would join for now (none: they pick one first)
+        ...(nat ? { nation: (who.get(me.steam_id) || {}).nation || null, country: me.country || null,
+          countryName: me.country ? nationName(me.country) : null } : {}) } : { signedIn: false } });
   }
   if (!post) return err('not found', 404);
   if (!me) return err('sign in with Steam first', 401);
@@ -393,14 +440,23 @@ export async function cupsApi(req, env, path, me, sameOrigin, now, { json, err }
     if (await env.DB.prepare('SELECT 1 AS x FROM cup_entries WHERE cup_id = ? AND steam_id = ?').bind(c.id, me.steam_id).first()) {
       return json({ entered: true, already: true });
     }
+    // a nations cup: the driver joins for the country of their flag now, kept for the whole cup (src/nations.js); no
+    // flag, no entry. Its size is the most countries, not drivers: any number of drivers a country
+    const nat = nationsOf(JSON.parse(c.spec));
+    const nation = nat ? (me.country || null) : null;
+    if (nat && !nation) return err('pick your country\'s flag on your driver page first: you race for it in this cup', 409);
+    if (nat && !(await env.DB.prepare('SELECT 1 AS x FROM cup_entries WHERE cup_id = ? AND nation = ? LIMIT 1').bind(c.id, nation).first())
+      && (await env.DB.prepare('SELECT COUNT(DISTINCT nation) AS n FROM cup_entries WHERE cup_id = ?').bind(c.id).first()).n >= c.size) {
+      return err(`the cup has its ${c.size} countries: only drivers of those can still join`, 409);
+    }
     // the entry, its fee and the place among the holder's members together: only while there is room, the driver has
     // the credits and the cup is still open (the cron may have started it since it was read)
     const joined = 'EXISTS (SELECT 1 FROM cup_entries WHERE cup_id = ? AND steam_id = ? AND joined = ?)';
     await env.DB.batch([
-      env.DB.prepare(`INSERT OR IGNORE INTO cup_entries (cup_id, steam_id, fee, joined) SELECT ?1, ?2, ?3, ?4
+      env.DB.prepare(`INSERT OR IGNORE INTO cup_entries (cup_id, steam_id, fee, joined, nation) SELECT ?1, ?2, ?3, ?4, ?6
         WHERE (SELECT COUNT(*) FROM cup_entries WHERE cup_id = ?1) < ?5
           AND (?3 = 0 OR (SELECT balance FROM credits WHERE steam_id = ?2) >= ?3)
-          AND (SELECT status FROM cups WHERE id = ?1) = 'open'`).bind(c.id, me.steam_id, c.fee, now, c.size),
+          AND (SELECT status FROM cups WHERE id = ?1) = 'open'`).bind(c.id, me.steam_id, c.fee, now, nat ? NATION_DRIVERS : c.size, nation),
       ...(c.fee ? takeWhenStmts(env, me.steam_id, c.fee, 'cup-fee', ref, c.name, now, joined, [c.id, me.steam_id, now]) : []),
       env.DB.prepare(`INSERT OR IGNORE INTO league_members (league_id, steam_id, joined, role) SELECT ?, ?, ?, 'member' WHERE ${joined}`)
         .bind(c.id, me.steam_id, now, c.id, me.steam_id, now),
@@ -411,7 +467,7 @@ export async function cupsApi(req, env, path, me, sameOrigin, now, { json, err }
         return err('the cup has started: no more changes to who is in it', 409);
       }
       const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM cup_entries WHERE cup_id = ?').bind(c.id).first();
-      return n.n >= c.size ? err('the cup is full', 409) : err(`the entry fee is ${c.fee} credits: you have ${((await env.DB.prepare('SELECT balance FROM credits WHERE steam_id = ?').bind(me.steam_id).first()) || { balance: 0 }).balance}`, 402);
+      return n.n >= (nat ? NATION_DRIVERS : c.size) ? err('the cup is full', 409) : err(`the entry fee is ${c.fee} credits: you have ${((await env.DB.prepare('SELECT balance FROM credits WHERE steam_id = ?').bind(me.steam_id).first()) || { balance: 0 }).balance}`, 402);
     }
     return json({ entered: true });
   }
@@ -464,8 +520,17 @@ export async function adminCup(env, b, now) {
   // draw: {maxKm, rallies?} (or true): each round draws its own stages of the rally into the event's slots (their tracks may
   // be left out); rallies: [names], each round in another of them, in random order (roundRallies)
   const rallies = has('draw') && b.draw && Array.isArray(b.draw.rallies) && b.draw.rallies.length ? [...new Set(b.draw.rallies.map(String))] : null;
-  const draw = has('draw') ? (b.draw ? { maxKm: Number(b.draw.maxKm) > 0 ? Number(b.draw.maxKm) : null, ...(rallies ? { rallies } : {}) } : null)
+  // cars: [names], a car of its own each round as well (roundCars), the game's names (src/cars.js)
+  const cars = has('draw') && b.draw && Array.isArray(b.draw.cars) && b.draw.cars.length ? [...new Set(b.draw.cars.map(String))] : null;
+  if (cars) for (const x of cars) if (!carByName(x) || carByName(x).name !== x) return { error: `draw.cars: no car called "${x}" (the game's names, src/cars.js)` };
+  const draw = has('draw') ? (b.draw ? { maxKm: Number(b.draw.maxKm) > 0 ? Number(b.draw.maxKm) : null, ...(rallies ? { rallies } : {}), ...(cars ? { cars } : {}) } : null)
     : spec && spec.draw || null;
+  // nations: {min, plusS} (or true): countries meet, not drivers (src/nations.js); only before anyone has joined
+  const nations = has('nations') ? (b.nations ? { min: Number(b.nations.min) >= 1 ? Math.floor(Number(b.nations.min)) : 2,
+    plusS: Number(b.nations.plusS) >= 0 ? Math.floor(Number(b.nations.plusS)) : 60 } : null) : spec && spec.nations || null;
+  if (old && !!nations !== !!(spec && spec.nations) && (await env.DB.prepare('SELECT COUNT(*) AS n FROM cup_entries WHERE cup_id = ?').bind(old.id).first()).n) {
+    return { error: 'drivers have joined: it can\'t become (or stop being) a nations cup', status: 409 };
+  }
   // seeding: 'rating' (the driver rating, as every cup) or 'random' (every order as likely: seedOrderOf)
   if (has('seeding') && !SEEDINGS.includes(b.seeding)) return { error: `seeding: ${SEEDINGS.join(' or ')}` };
   const seeding = has('seeding') ? b.seeding : spec && spec.seeding || 'rating';
@@ -489,6 +554,8 @@ export async function adminCup(env, b, now) {
   if (!spec) return { error: 'what every match races: event {rally, car | carClass, rules, stages}' };
   spec = { ...spec };                                     // (the seeding kept with what every match races)
   if (seeding === 'random') spec.seeding = 'random'; else delete spec.seeding;
+  if (nations) spec.nations = nations; else delete spec.nations;
+  if (spec.draw && draw && has('draw')) spec.draw = draw;  // (cars kept with the draw)
   let banner = null;
   if (has('banner')) {
     const bytes = Uint8Array.from(atob(String(b.banner)), (ch) => ch.charCodeAt(0));
@@ -566,7 +633,8 @@ const PER_RUN = { start: 2, running: 2 };
  *  its matches (byes decided at once), each other match an event for its two drivers open from `opensAt` racing `spec`
  *  (the round's: roundSpec), a notice to each driver. pairs: [{slot, a, b}]; names: Map steamId -> name. The same four
  *  statements for 2 drivers or 128. */
-function roundStmts(env, c, spec, round, rounds, pairs, names, now, opensAt, cond, binds) {
+function roundStmts(env, c, spec, round, rounds, pairs, names, now, opensAt, cond, binds, teams = null) {
+  if (teams) return nationRoundStmts(env, c, spec, round, rounds, pairs, names, now, opensAt, cond, binds, teams);
   const rn = roundName(round, rounds), ref = `cup:${c.id}`, name = (sid) => names.get(sid) || 'a driver';
   const games = pairs.filter((p) => p.a && p.b), byes = pairs.filter((p) => !(p.a && p.b) && (p.a || p.b));
   const drawn = spec.draw && !(spec.hide && spec.hide.stages) ? ` The stages${spec.draw.rallies ? ` (${spec.rally})` : ''}: ${spec.stages.map((s) => stageParts(s.track).stageName).join(', ')}.` : '';
@@ -591,6 +659,37 @@ function roundStmts(env, c, spec, round, rounds, pairs, names, now, opensAt, con
   ];
 }
 
+/** roundStmts for a nations cup: pairs of countries, each match an event every driver of both drives (teams: Map nation
+ *  -> steam ids), a notice to each of them. */
+function nationRoundStmts(env, c, spec, round, rounds, pairs, names, now, opensAt, cond, binds, teams) {
+  const rn = roundName(round, rounds), ref = `cup:${c.id}`;
+  const games = pairs.filter((p) => p.a && p.b), byes = pairs.filter((p) => !(p.a && p.b) && (p.a || p.b));
+  const bye = (p) => !(p.a && p.b), closes = roundCloses(c, round, now);
+  const only = (p) => [...(teams.get(p.a) || []), ...(teams.get(p.b) || [])];
+  const drawn = spec.draw && !(spec.hide && spec.hide.stages) ? ` The stages${spec.draw.rallies ? ` (${spec.rally})` : ''}: ${spec.stages.map((s) => stageParts(s.track).stageName).join(', ')}.` : '';
+  const car = spec.car ? ` This round's car: ${spec.car}.` : '';
+  const n = (x) => (teams.get(x) || []).length;
+  return [
+    env.DB.prepare(`INSERT OR IGNORE INTO cup_matches (cup_id, round, slot, a, b, winner, note)
+      SELECT ?, ?, json_extract(j.value, '$.slot'), json_extract(j.value, '$.a'), json_extract(j.value, '$.b'),
+        json_extract(j.value, '$.w'), json_extract(j.value, '$.note') FROM json_each(?) j WHERE ${cond}`)
+      .bind(c.id, round, JSON.stringify(pairs.map((p) => ({ slot: p.slot, a: p.a, b: p.b, w: bye(p) ? p.a || p.b : null,
+        note: bye(p) ? 'a bye' : null }))), ...binds),
+    matchEventsStmt(env, c.id, spec, games.map((p) => ({ name: `${rn}: ${nationName(p.a)} vs ${nationName(p.b)}`, only: only(p) })),
+      opensAt, closes, now, cond, binds),
+    // each match its event: the one naming exactly both countries' drivers (as matchEventsStmt wrote them)
+    env.DB.prepare(`UPDATE cup_matches SET event_id = (SELECT e.id FROM league_events e, json_each(?1) j WHERE e.league_id = cup_matches.cup_id
+        AND json_extract(j.value, '$.slot') = cup_matches.slot AND e.only_ids = json_extract(j.value, '$.only'))
+      WHERE cup_id = ?2 AND round = ?3 AND event_id IS NULL AND a IS NOT NULL AND b IS NOT NULL`)
+      .bind(JSON.stringify(games.map((p) => ({ slot: p.slot, only: JSON.stringify(only(p)) }))), c.id, round),
+    noticesStmt(env, 'cup', [
+      ...byes.flatMap((p) => (teams.get(p.a || p.b) || []).map((to) => ({ to, body: `${c.name}: ${nationName(p.a || p.b)} has a bye in ${rn.toLowerCase()} and goes through.` }))),
+      ...games.flatMap((p) => [[p.a, p.b], [p.b, p.a]].flatMap(([x, y]) => (teams.get(x) || []).map((to) => ({ to,
+        body: `${c.name}, ${rn.toLowerCase()}: ${nationName(x)} (${n(x)} drivers) against ${nationName(y)} (${n(y)}). The better average time goes through, and every driver of your country counts.${car}${drawn} Drive it in the ACR Daily app, under CUPS, by ${utcWhen(closes)}.` })))),
+    ], ref, now, cond, binds),
+  ];
+}
+
 /** The cron's part: cups due to start start (or are called off), finished rounds are decided and the next opened,
  *  a decided final shares the pot. opensAt: when the matches it opens open (the cron: now; a test running it as if
  *  later: the real time, so its drivers can start them). -> [{cup, did}] */
@@ -599,8 +698,13 @@ export async function cupsTick(env, now, opensAt = now) {
   const { results: starting } = await env.DB.prepare("SELECT * FROM cups WHERE status = 'open' AND starts <= ? ORDER BY starts LIMIT ?")
     .bind(now, PER_RUN.start).all();
   for (const c of starting) {
-    const { results: en } = await env.DB.prepare(`SELECT e.steam_id, e.fee, p.name, r.rating FROM cup_entries e LEFT JOIN players p
-      ON p.steam_id = e.steam_id LEFT JOIN ratings r ON r.steam_id = e.steam_id WHERE e.cup_id = ?`).bind(c.id).all();
+    const { results: en } = await env.DB.prepare(`SELECT e.steam_id, e.fee, e.nation, p.name, r.rating FROM cup_entries e LEFT JOIN players p
+      ON p.steam_id = e.steam_id LEFT JOIN ratings r ON r.steam_id = e.steam_id WHERE e.cup_id = ? ORDER BY e.joined`).bind(c.id).all();
+    const nat = nationsOf(JSON.parse(c.spec));
+    if (nat) {
+      out.push({ cup: c.id, did: await startNations(env, c, en, nat, now, opensAt) });
+      continue;
+    }
     if (en.length < 2) {
       await callOff(env, c, now, `${c.name} did not start: fewer than two drivers joined`, en);
       out.push({ cup: c.id, did: 'called off' });
@@ -632,25 +736,29 @@ export async function cupsTick(env, now, opensAt = now) {
     const [{ results: ms }, { results: en }] = await env.DB.batch([
       env.DB.prepare('SELECT m.*, e.closes FROM cup_matches m LEFT JOIN league_events e ON e.id = m.event_id WHERE m.cup_id = ? ORDER BY m.round, m.slot')
         .bind(c.id),
-      env.DB.prepare('SELECT e.steam_id, e.seed, e.fee, p.name FROM cup_entries e LEFT JOIN players p ON p.steam_id = e.steam_id WHERE e.cup_id = ?')
+      env.DB.prepare('SELECT e.steam_id, e.seed, e.fee, e.nation, p.name FROM cup_entries e LEFT JOIN players p ON p.steam_id = e.steam_id WHERE e.cup_id = ? ORDER BY e.joined')
         .bind(c.id),
     ]);
     const rounds = Math.log2(2 * ms.filter((x) => x.round === 1).length);
-    const seeds = new Map(en.map((e) => [e.steam_id, e.seed])), names = new Map(en.map((e) => [e.steam_id, e.name]));
+    // a nations cup: the bracket's sides are countries (their seed: their drivers'), its drivers by country
+    const nat = nationsOf(JSON.parse(c.spec)), teams = nat ? groupNations(en) : null;
+    const seeds = new Map(nat ? en.map((e) => [e.nation, e.seed]) : en.map((e) => [e.steam_id, e.seed])), names = new Map(en.map((e) => [e.steam_id, e.name]));
     const seedOf = (sid) => seeds.get(sid) || 999;
     const cur = ms.filter((x) => x.round === c.round);
     const due = cur.filter((y) => !y.winner && y.closes != null && now >= y.closes + LIMITS.graceMs);
     if (due.length) {                                     // the round's closed matches, all decided in one go
       const rows = await holderRows(env, c.id, now, due.map((x) => x.event_id));
-      const ds = due.map((x) => ({ id: x.id, a: x.a, b: x.b, ...decideMatch(rows.get(x.event_id) || [], x.a, x.b, seedOf) }));
-      // the results, and (RATING_FROM) the drivers' ratings, together: a match is rated once (rating_done)
+      const ds = due.map((x) => ({ id: x.id, a: x.a, b: x.b, ...(nat ? decideNations(rows.get(x.event_id) || [], x.a, x.b, teams, seedOf, nat.plusS)
+        : decideMatch(rows.get(x.event_id) || [], x.a, x.b, seedOf)) }));
+      // the results, and (RATING_FROM) the drivers' ratings, together: a match is rated once (rating_done). (A nations
+      // match isn't a 1V1: not rated)
       try {
         await env.DB.batch([
           env.DB.prepare(`UPDATE cup_matches SET
               winner = (SELECT json_extract(j.value, '$.winner') FROM json_each(?1) j WHERE json_extract(j.value, '$.id') = cup_matches.id),
               note = (SELECT json_extract(j.value, '$.note') FROM json_each(?1) j WHERE json_extract(j.value, '$.id') = cup_matches.id)
             WHERE id IN (SELECT json_extract(value, '$.id') FROM json_each(?1)) AND winner IS NULL`).bind(JSON.stringify(ds)),
-          ...(ratingOn(env, new Date(now).toISOString().slice(0, 10)) ? await cupMatchStmts(env, ds, now) : []),
+          ...(!nat && ratingOn(env, new Date(now).toISOString().slice(0, 10)) ? await cupMatchStmts(env, ds, now) : []),
         ]);
       } catch (e) {
         if (!clash(e)) throw e;
@@ -669,7 +777,7 @@ export async function cupsTick(env, now, opensAt = now) {
       const spec = await roundSpec(env, c, JSON.parse(c.spec));
       await env.DB.batch([
         env.DB.prepare('UPDATE cups SET round = ?, round_at = ? WHERE id = ? AND round = ?').bind(c.round + 1, now, c.id, c.round),
-        ...roundStmts(env, c, spec, c.round + 1, rounds, next, names, now, opensAt, ...went),
+        ...roundStmts(env, c, spec, c.round + 1, rounds, next, names, now, opensAt, ...went, teams),
         // the round just over: its stage names and weather for everyone (a cup that draws each round's stages)
         ...(JSON.parse(c.spec).draw ? [roundRevealStmt(env, c.id, c.round)] : []),
       ]);
@@ -678,10 +786,31 @@ export async function cupsTick(env, now, opensAt = now) {
     }
     // the final is decided: places, the pot (the fees and ACR Daily's prize) by the split, notices
     const pl = places(ms, rounds, seedOf);
-    const pay = potPayouts(potOf(en, c.prize), pl.map(([sid]) => sid), JSON.parse(c.split));
-    pay.delete(HOUSE);
+    const pay0 = potPayouts(potOf(en, c.prize), pl.map(([sid]) => sid), JSON.parse(c.split));
+    pay0.delete(HOUSE);
     const ref = `cup:${c.id}`;
     const over = ["EXISTS (SELECT 1 FROM cups WHERE id = ? AND status = 'finished' AND settled = ?)", [c.id, now]];
+    if (nat) {                                            // the countries' places, each one's share equally among its drivers
+      const pay = nationPayouts(pay0, teams), placeOf = new Map(pl);
+      try {
+        await env.DB.batch([
+          env.DB.prepare("UPDATE cups SET status = 'finished', settled = ? WHERE id = ? AND status = 'running'").bind(now, c.id),
+          unhideStmt(env, c.id),
+          env.DB.prepare(`UPDATE cup_entries SET place = (SELECT json_extract(j.value, '$[1]') FROM json_each(?1) j
+              WHERE json_extract(j.value, '$[0]') = cup_entries.nation)
+            WHERE cup_id = ?2 AND nation IN (SELECT json_extract(value, '$[0]') FROM json_each(?1))`).bind(JSON.stringify(pl), c.id),
+          ...giveManyWhenStmts(env, [...pay].filter(([, amt]) => amt > 0).map(([to, amount]) => ({ to, amount })), 'cup-prize', ref, c.name, now, ...over),
+          noticesStmt(env, 'cup', en.filter((e) => placeOf.has(e.nation)).map((e) => ({ to: e.steam_id,
+            body: `${c.name} is over: ${nationName(pl[0][0])} won it. ${nationName(e.nation)} placed ${placeOf.get(e.nation)}` +
+              (pay.get(e.steam_id) ? `: your share is ${pay.get(e.steam_id)} credits.` : '.') })), ref, now, ...over),
+        ]);
+      } catch (e) {
+        if (!clash(e)) throw e;
+      }
+      out.push({ cup: c.id, did: 'finished', winner: pl[0] && pl[0][0] });
+      continue;
+    }
+    const pay = pay0;
     try {
       await env.DB.batch([
         env.DB.prepare("UPDATE cups SET status = 'finished', settled = ? WHERE id = ? AND status = 'running'").bind(now, c.id),
@@ -702,11 +831,43 @@ export async function cupsTick(env, now, opensAt = now) {
   return out;
 }
 
+/** A nations cup's start (src/nations.js): the countries with drivers enough make the bracket, seeded by their drivers'
+ *  average rating (or at random), the others' drivers out with their fee back; fewer than two countries: called off.
+ *  en: its entries [{steam_id, fee, nation, name, rating}]. -> what it did */
+async function startNations(env, c, en, nat, now, opensAt) {
+  const { teams, out } = splitNations(en, nat.min);
+  if (teams.size < 2) {
+    await callOff(env, c, now, `${c.name} did not start: fewer than two countries had ${nat.min} drivers`, en);
+    return 'called off';
+  }
+  const own = JSON.parse(c.spec), ref = `cup:${c.id}`;
+  const seeded = seedOrderOf(nationSeedRows(teams, en), own.seeding);
+  const went = ['EXISTS (SELECT 1 FROM cups WHERE id = ? AND round = 1 AND round_at = ?)', [c.id, now]];
+  const spec = await roundSpec(env, c, own);
+  const gone = JSON.stringify(out.map((e) => e.steam_id));
+  await env.DB.batch([
+    env.DB.prepare("UPDATE cups SET status = 'running', round = 1, round_at = ? WHERE id = ? AND status = 'open'").bind(now, c.id),
+    // the drivers of a country short of drivers: their fee back, a notice, out of the cup
+    ...giveManyWhenStmts(env, out.filter((e) => e.fee).map((e) => ({ to: e.steam_id, amount: e.fee })), 'cup-refund', ref,
+      `fewer than ${nat.min} drivers of the country`, now, ...went),
+    noticesStmt(env, 'cup', out.map((e) => ({ to: e.steam_id, body: `${c.name} started without ${nationName(e.nation)}: a country needs ${nat.min} drivers, and it had fewer.` +
+      (e.fee ? ' Your entry fee is back.' : '') })), ref, now, ...went),
+    env.DB.prepare(`DELETE FROM cup_entries WHERE cup_id = ? AND steam_id IN (SELECT value FROM json_each(?)) AND ${went[0]}`).bind(c.id, gone, ...went[1]),
+    env.DB.prepare(`DELETE FROM league_members WHERE league_id = ? AND steam_id IN (SELECT value FROM json_each(?)) AND ${went[0]}`).bind(c.id, gone, ...went[1]),
+    // every driver of a country: its seed
+    env.DB.prepare(`UPDATE cup_entries SET seed = (SELECT j.key + 1 FROM json_each(?) j WHERE j.value = cup_entries.nation)
+      WHERE cup_id = ? AND ${went[0]}`).bind(JSON.stringify(seeded), c.id, ...went[1]),
+    ...roundStmts(env, c, spec, 1, Math.log2(bracketSize(seeded.length)), firstRound(seeded), new Map(en.map((e) => [e.steam_id, e.name])),
+      now, opensAt, ...went, teams),
+  ]);
+  return 'started';
+}
+
 /** Before a round closes (a day before, or a quarter of a short round), a notice to each driver who hasn't finished
  *  their match yet: once a round (marks). -> [{cup, did}] */
 async function remindTick(env, now) {
   const out = [];
-  const { results: soon } = await env.DB.prepare(`SELECT c.id, c.name, c.round, MAX(e.closes) AS closes,
+  const { results: soon } = await env.DB.prepare(`SELECT c.id, c.name, c.round, c.spec, MAX(e.closes) AS closes,
       (SELECT COUNT(*) FROM cup_matches x WHERE x.cup_id = c.id AND x.round = 1) AS r1
     FROM cups c JOIN cup_matches m ON m.cup_id = c.id AND m.round = c.round JOIN league_events e ON e.id = m.event_id
     WHERE c.status = 'running' AND NOT EXISTS (SELECT 1 FROM marks k WHERE k.key = 'remind:cup:' || c.id || ':' || c.round)
@@ -719,7 +880,22 @@ async function remindTick(env, now) {
       WHERE m.cup_id = ? AND m.round = ? AND m.winner IS NULL`).bind(c.id, c.round).all();
     const rows = await holderRows(env, c.id, now, ms.map((m) => m.event_id));
     const rn = roundName(c.round, Math.log2(2 * c.r1)).toLowerCase(), list = [];
-    for (const m of ms) {
+    // a nations cup: each driver of both countries who hasn't finished yet
+    const ne = nationsOf(JSON.parse(c.spec)) ? (await env.DB.prepare('SELECT steam_id, nation FROM cup_entries WHERE cup_id = ? AND nation IS NOT NULL ORDER BY joined')
+      .bind(c.id).all()).results : [];
+    const teams = groupNations(ne);
+    for (const m of ne.length ? ms : []) {
+      for (const [x, y] of [[m.a, m.b], [m.b, m.a]]) {
+        for (const sid of teams.get(x) || []) {
+          const r = (rows.get(m.event_id) || []).find((z) => z.steamId === sid);
+          if (r && r.status !== 'running') continue;
+          const left = r ? m.n - r.done : m.n;
+          list.push({ to: sid, body: `${c.name}, ${rn}: ${r ? `${left} ${left === 1 ? 'stage' : 'stages'} still to drive` : 'you haven\'t driven yet'} for ${nationName(x)} against ${nationName(y)}. ` +
+            `Every driver counts: one who doesn't finish counts as the slowest plus a minute. The round closes ${utcWhen(c.closes)}: drive it in the ACR Daily app, under CUPS.` });
+        }
+      }
+    }
+    for (const m of ne.length ? [] : ms) {
       for (const [x, y] of [[m.a, m.b_name], [m.b, m.a_name]]) {
         const r = (rows.get(m.event_id) || []).find((z) => z.steamId === x);
         if (r && r.status !== 'running') continue;       // finished (or out): nothing to remind of

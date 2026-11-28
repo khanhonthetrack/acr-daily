@@ -469,6 +469,7 @@ CREATE TABLE IF NOT EXISTS cup_entries (
   joined   INTEGER NOT NULL,
   seed     INTEGER,                    -- 1 = the top seed (set at the start)
   place    INTEGER,                    -- settled: 1, 2, 3 (both losing semi-finalists), 5 ...
+  nation   TEXT,                       -- a nations cup: the country joined for, kept for the whole cup (0055)
   PRIMARY KEY (cup_id, steam_id)
 );
 
