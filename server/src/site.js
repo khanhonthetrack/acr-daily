@@ -284,14 +284,17 @@ ${PAGER_JS()}
   SPP.then(function(sp){get('/api/cups/official').then(function(j){var c=j&&j.cups&&j.cups[0];if(!c||(sp&&!c.nations))return;var s=$(sp?'cupstrip2':'cupstrip'),open=c.status==='open';
     // a nations cup (src/nations.js): its banner, then the words beside it in a box of their own (they wrap there)
     s.href='/cup/'+c.id;s.innerHTML='';var box=s;if(c.nations){s.className='cupstrip nat';if(c.banner){var bi=el('img','bn');bi.src=c.banner;bi.alt='';s.appendChild(bi)}box=el('span','nt');s.appendChild(box)}
-    box.appendChild(el('span','tag',c.nations?${tq('NATIONS CUP')}:${tq('OFFICIAL CUP')}));box.appendChild(el('span','cn',c.name));
+    // (a nations cup: its name alone, no tag saying it again; the user, 28 Nov 2026)
+    if(!c.nations)box.appendChild(el('span','tag',${tq('OFFICIAL CUP')}));box.appendChild(el('span','cn',c.name));
     // ...and the countries in it, their flags (the most drivers first)
     if(c.nations&&c.countries&&c.countries.length){var fl=el('span','cfl');c.countries.slice(0,10).forEach(function(x){flag(fl,x.nation)});box.appendChild(fl)}
-    var cs=el('span','cs'),said=c.nations?(open?F(${tq('Entries open · {0} from {1} · race for your country · starts {2}')},P(${tqp('{0} driver', '{0} drivers')},c.entrants),
-      P(${tqp('{0} country', '{0} countries')},(c.countries||[]).length),FDATE(c.starts,{wd:true})):F(${tq('Under way · {0}')},P(${tqp('{0} country', '{0} countries')},(c.countries||[]).length)))
+    // (a nations cup, short: when it starts, and once anyone is in, how many countries)
+    var nc=(c.countries||[]).length;
+    var cs=el('span','cs'),said=c.nations?(open?F(${tq('Starts {0}')},FDATE(c.starts,{wd:true}))+(nc?' · '+P(${tqp('{0} country', '{0} countries')},nc):'')
+      :F(${tq('Under way · {0}')},P(${tqp('{0} country', '{0} countries')},nc)))
       :open?F(${tq('Entries open · {0} of {1} drivers · starts {2}')},c.entrants,c.size,
       FDATE(c.starts,{wd:true})):F(${tq('Under way · {0}')},P(${tqp('{0} driver', '{0} drivers')},c.entrants));
-    if(c.prize)coined(cs,said+' · '+F(${tq('prize {0}')},c.prize));else if(c.nations&&c.fee&&open)coined(cs,said+' · '+F(${tq('entry {0}')},c.fee));else cs.textContent=said;box.appendChild(cs);
+    if(c.prize)coined(cs,said+' · '+F(${tq('prize {0}')},c.prize));else cs.textContent=said;box.appendChild(cs);
     s.appendChild(el('span','go',open?${tq('Join ›')}:${tq('Bracket ›')}));s.hidden=false}).catch(function(){})});
   // ACR Daily's own team cup (src/teamcups.js): the same, for teams
   get('/api/tcups/official').then(function(j){var c=j&&j.cups&&j.cups[0];if(!c)return;var s=$('tcupstrip'),open=c.status==='open';
