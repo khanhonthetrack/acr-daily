@@ -212,6 +212,7 @@ ${siteHeader(env)}
 
 <main class="wrap">
   <a class="cupstrip" id="cupstrip" hidden></a>
+  <a class="cupstrip" id="cupstrip2" hidden style="margin-top:10px"></a>
 <a class="cupstrip tw" id="twstrip" hidden target="_blank" rel="noopener"></a>
   <a class="cupstrip" id="tcupstrip" hidden></a>
   <div class="dayline"><nav class="datenav"><button id="prev" aria-label="${t('Previous day')}" title="${t('The day before')}">‹</button><h1 id="dayname">${t("Today's stages")}</h1><button id="next" aria-label="${t('Next day')}" title="${t('The day after')}">›</button></nav><div id="ends"></div></div>
@@ -280,7 +281,9 @@ ${PAGER_JS()}
     if(x.award)cs.textContent=F(${tq('{0} · {1} stages of {2} · {3} · free entry · {4} registered · every finisher gets {5}')},when,x.stages,x.rally,car||((x.cars||[])[0]||{}).name||'',n,F(${tq('the {0} badge')},(x.award.badge?x.award.badge+' ':'')+x.award.name));
     else coined(cs,F(${tq('{0} · {1} stages of {2} · free entry · {3} registered · every finisher gets {4}')},when,x.stages,x.rally,n,x.prize));s.appendChild(cs);
     s.appendChild(el('span','go',x.phase==='signup'?${tq('Register ›')}:${tq('Watch it live ›')}));s.hidden=false;return true}).catch(function(){return false});
-  SPP.then(function(sp){if(sp)return;get('/api/cups/official').then(function(j){var c=j&&j.cups&&j.cups[0];if(!c)return;var s=$('cupstrip'),open=c.status==='open';
+  // (a special event in the strip: a nations cup still gets its own strip under it, the others wait; the user, 28 Nov
+  // 2026, the Secret Santa Event and the NATIONS CUP taking sign-ups the same week)
+  SPP.then(function(sp){get('/api/cups/official').then(function(j){var c=j&&j.cups&&j.cups[0];if(!c||(sp&&!c.nations))return;var s=$(sp?'cupstrip2':'cupstrip'),open=c.status==='open';
     // a nations cup (src/nations.js): its banner, then the words beside it in a box of their own (they wrap there)
     s.href='/cup/'+c.id;s.innerHTML='';var box=s;if(c.nations){s.className='cupstrip nat';if(c.banner){var bi=el('img','bn');bi.src=c.banner;bi.alt='';s.appendChild(bi)}box=el('span','nt');s.appendChild(box)}
     box.appendChild(el('span','tag',c.nations?${tq('NATIONS CUP')}:${tq('OFFICIAL CUP')}));box.appendChild(el('span','cn',c.name));

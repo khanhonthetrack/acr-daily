@@ -1707,7 +1707,8 @@ async function route(req, env, ctx, L) {
     if (path === '/ranked' && req.method === 'GET') return html(inLang(L, () => rankedPage(env)));   // (src/rankedpage.js)
     const spm = req.method === 'GET' && path.match(/^\/ranked\/([a-z0-9]+)$/);     // a special event's own page
     if (spm && SPECIALS.some((s) => s.key === spm[1])) return html(inLang(L, () => specialPage(env, spm[1])));
-    const sim = req.method === 'GET' && path.match(/^\/series\/(rally2|junior|classic|sixties|skoda)(-logo|-banner)?\.webp$/);
+    // (any series or special event with its images in src/seriesimages.js: santa12, santa20 too)
+    const sim = req.method === 'GET' && path.match(/^\/series\/([a-z0-9]+)(-logo|-banner)?\.webp$/);
     if (sim && SERIES_IMAGES[sim[1] + (sim[2] || '')]) {   // the ranked series' tiles and logos (src/seriesimages.js)
       return new Response(Uint8Array.from(atob(SERIES_IMAGES[sim[1] + (sim[2] || '')]), (c) => c.charCodeAt(0)),
         { headers: { 'Content-Type': 'image/webp', 'Cache-Control': 'public, max-age=604800' } });
