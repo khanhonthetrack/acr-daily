@@ -92,8 +92,8 @@ html,body{margin:0;background:transparent}
 <div class="big" id="santa-banner"><div class="bg"></div><div class="snow"></div><div class="in"></div></div>
 <script>
 // ?only=<id> shows that one alone at the top left (the renderer), ?slot=12:00: the ribbon's words for that session
-var q=new URLSearchParams(location.search),slot=q.get('slot');
-var t=document.getElementById('crest').innerHTML.replace('RIBBON',slot?'SWEDEN · '+slot+' UTC':'SPECIAL EVENT · SWEDEN');
+var q=new URLSearchParams(location.search),slot=q.get('slot'),ribbon=q.get('ribbon');
+var t=document.getElementById('crest').innerHTML.replace('RIBBON',ribbon||(slot?'SWEDEN · '+slot+' UTC':'SPECIAL EVENT · SWEDEN'));
 // (each copy its own ids: a gradient in a hidden copy draws nothing in the others)
 function copy(k){return t.replace(/id="([a-z_]+)"/g,'id="$1_'+k+'"').replace(/url\(#([a-z_]+)\)/g,'url(#$1_'+k+')')}
 document.getElementById('santa-logo').innerHTML=copy(1);
