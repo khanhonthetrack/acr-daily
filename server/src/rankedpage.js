@@ -57,7 +57,7 @@ const CSS = `<style>
 // (the words of a special event's card and page, in the reader's language)
 N_('SPECIAL EVENT'); N_('Register ›'); N_('Registration open'); N_('{0} registered'); N_('Under way'); N_('Results ›');
 N_('Watch it live ›'); N_('Free entry'); N_('{0} credits for every driver who finishes'); N_('{0} stages of {1}');
-N_('a secret car, drawn at the start'); N_('{0} for every driver who finishes');
+N_('a secret car, drawn at the start'); N_('The {0} badge for every driver who finishes');
 N_('The stages, the weather and the time of day are drawn at the start: nobody can prepare them.');
 
 /** A special event's card (the RANKED page's top, the home page's strip), drawn by the page's script from
@@ -65,7 +65,7 @@ N_('The stages, the weather and the time of day are drawn at the start: nobody c
 const SPECIAL_JS = `
   var SW={sp:${tq('SPECIAL EVENT')},reg:${tq('Register ›')},open:${tq('Registration open')},n:${tq('{0} registered')},run:${tq('Under way')},
     res:${tq('Results ›')},free:${tq('Free entry')},prize:${tq('{0} credits for every driver who finishes')},st:${tq('{0} stages of {1}')},
-    secret:${tq('a secret car, drawn at the start')},award:${tq('{0} for every driver who finishes')}};
+    secret:${tq('a secret car, drawn at the start')},award:${tq('The {0} badge for every driver who finishes')}};
   function spWhen(ms){var d=new Date(ms);return d.toLocaleDateString([],{weekday:'long',day:'numeric',month:'long'})+' · '+
     d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
   function spCard(s){var a=el('a','sphero');a.href='/ranked/'+s.key;var i=el('img');i.src='/series/'+s.key+'-banner.webp';i.alt=s.name;add(a,i);
@@ -181,7 +181,7 @@ export function specialPage(env, key) {
     mystery: !!s.mystery, award: s.award ? { badge: (itemOf(s.award) || {}).badge || '', name: t((itemOf(s.award) || {}).name || '') } : null }).replace(/</g, '\\u003c')};
   var W={when:${tq('When')},rally:${tq('Rally')},stages:${tq('Stages')},car:${tq('Car')},entry:${tq('Entry')},prize:${tq('Prize')},
     free:${tq('Free entry')},each:${tq('{0} credits for every driver who finishes')},drawn:${tq('drawn at the start')},
-    secret:${tq('a secret car, drawn at the start')},award:${tq('{0} for every driver who finishes')},
+    secret:${tq('a secret car, drawn at the start')},award:${tq('The {0} badge for every driver who finishes')},
     reg:${tq('Register')},wd:${tq('Withdraw')},youre:${tq('You are registered.')},signin:${tq('Sign in with Steam to register')},
     none:${tq('Nobody yet: be the first.')},starts:${tq('Starts in {0}')},uk:${tq('{0} UK time')},rating:${tq('Rating')},rank:${tq('World rank')},
     driver:${tq('DRIVER')},stand:${tq('Standings')},sl:${tq('Start list')},q:${tq('SS{0} queue')},res:${tq('Full results ›')},
