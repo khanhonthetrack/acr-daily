@@ -204,6 +204,10 @@ if not rawget(_G, "ACRDAILY_APPKEYS3") and type(RegisterKeyBind) == "function" a
         pcall(RegisterKeyBind, Key[k], function() _G.ACRDAILY_APPKEY = k end)
     end
 end
+if not rawget(_G, "ACRDAILY_APPCLICK_ON") and type(RegisterKeyBind) == "function" and Key and Key.LEFT_MOUSE_BUTTON then
+    _G.ACRDAILY_APPCLICK_ON = true                      -- (a click on RANKED's chat on the stage, 28 Nov 2026: chat_hit)
+    pcall(RegisterKeyBind, Key.LEFT_MOUSE_BUTTON, function() _G.ACRDAILY_APPCLICK = true end)
+end
 
 -- ---------------------------------------------------------------------- the game's menu: MULTIPLAYER's tile
 local PANEL = nil
@@ -916,6 +920,20 @@ local function chat_open(t)
     tell("chatkey", "typing")
 end
 
+-- Is the mouse over that widget now? (the user, 28 Nov 2026: a click on the chat didn't open it. On a stage the game
+-- keeps the mouse for itself, so the button under it may never hear the click: the click is caught as a key instead,
+-- and the cursor's place checked against where the widget is drawn)
+local SBL, WLL = nil, nil
+local function mouse_over(w)
+    local hit = false
+    pcall(function()
+        if not (SBL and SBL:IsValid()) then SBL = StaticFindObject("/Script/UMG.Default__SlateBlueprintLibrary") end
+        if not (WLL and WLL:IsValid()) then WLL = StaticFindObject("/Script/UMG.Default__WidgetLayoutLibrary") end
+        hit = SBL:IsUnderLocation(w:GetCachedGeometry(), WLL:GetMousePositionOnPlatform()) == true
+    end)
+    return hit
+end
+
 local function chat_tick(t, key, on_stage)
     if chatbox then
         if not on_stage or not (chatbox.w and chatbox.w:IsValid()) then chat_close(t) return end
@@ -1469,10 +1487,21 @@ function M.tick(t)
     -- RANKED's chat on the stage: T to write, Page Up / Down to scroll back (chat_tick); or a click on it (its button
     -- "chat:open" in the overlay: the overlay then lets the mouse through to its buttons alone)
     local chat_on = on_stage and not shown and not menu.paused and state.data.chat == true
+    local click = rawget(_G, "ACRDAILY_APPCLICK") == true
+    _G.ACRDAILY_APPCLICK = nil
     if ov and ov.w and ov.w:IsValid() and #(ov.buttons or {}) > 0 then
         for _, b in ipairs(ov.buttons) do
             local okp, p = pcall(function() return b.btn:IsPressed() end)
             p = okp and p == true
+            -- (or a click caught as a key, the mouse over it: mouse_over)
+            local hit = click and not p and not b.pressed and b.btn:IsValid() and mouse_over(b.btn)
+            if hit then click = false end                -- (one button per click: TURN OFF is inside the panel's head)
+            if hit and b.id == "chat:open" and chat_on and not chatbox and not rawget(_G, "ACRDAILY_TYPING") then
+                pcall(chat_open, t)
+            elseif hit and b.id == "chat:off" then
+                if chatbox then pcall(chat_close, t) end
+                tell("chatkey", "off")
+            end
             if p and not b.pressed and b.id == "chat:open" and chat_on and not chatbox and not rawget(_G, "ACRDAILY_TYPING") then
                 pcall(chat_open, t)
             end
