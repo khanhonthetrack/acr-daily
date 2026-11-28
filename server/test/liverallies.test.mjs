@@ -563,6 +563,11 @@ test('the Secret Santa Event: two sessions, a secret car each (never the same), 
   assert.deepEqual(f.db.prepare("SELECT steam_id, price FROM shop_owned WHERE item = 'badge:santa' ORDER BY steam_id").all().map((x) => [x.steam_id, x.price]),
     [[ANN, 0], [CAT, 0]]);
   assert.equal(f.db.prepare("SELECT COUNT(*) AS n FROM credit_ledger WHERE ref LIKE 'special:santa%'").get().n, 0, 'no credits');
+  // Ann finishes the 20:00 session too: still one 🎅 (one badge a driver, however many sessions; the user, 28 Nov 2026)
+  f.db.prepare(`INSERT INTO league_entries (event_id, steam_id, car, status, done, total_ms, started, updated)
+    VALUES (?, ?, ?, 'finished', 4, 1000, ?, ?)`).run(v2.eventId, ANN, v2.event.car, b.starts, b.starts);
+  await live(f, `/api/liverallies/santa20/${b.starts}`, ANN, b.starts + b.openMs + MIN);
+  assert.equal(f.db.prepare("SELECT COUNT(*) AS n FROM shop_owned WHERE item = 'badge:santa' AND steam_id = ?").get(ANN).n, 1);
 });
 
 test('registered and never started: a DNF in the results, with the car signed up with; whoever drove is classified', async () => {
