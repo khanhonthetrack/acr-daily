@@ -6,7 +6,7 @@
 
 import { N_ } from './i18n.js';
 import { POOL_CARS, carByName } from './cars.js';
-import { stageParts, TIMES, WEATHER } from './conditions.js';
+import { MENU_TIMES, stageParts, TIMES, WEATHER } from './conditions.js';
 import { clash, takeWhenStmts } from './credits.js';
 import { menuName } from './stages.js';
 
@@ -149,7 +149,7 @@ export async function shopApi(req, env, path, me, sameOrigin, now, { json, err, 
       daily: { price: DAILY_SET.price, slot: DAILY_SET.slot, from, to: dayOf(now + DAILY_SET.maxDays * 86400000),
         tracks: await dailyTracks(env), cars: POOL_CARS.map((c) => ({ name: c.name, cls: c.cls })),
         weathers: Object.entries(WEATHER).map(([id, w]) => ({ id, label: w.label })),
-        times: TIMES.map((t) => ({ id: t.id, label: `${t.label} (${t.hour})` })), mine } });
+        times: MENU_TIMES.map((t) => ({ id: t.id, label: `${t.label} (${t.hour})` })), mine } });
   }
   if (!post) return err('not found', 404);
   if (!on) return err('the shop opens with credits', 409);

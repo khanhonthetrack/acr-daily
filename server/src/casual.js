@@ -22,7 +22,7 @@
 //   GET  /api/n/<token>                    {stage, car, notes} (no login)
 
 import { POOL_CARS, carByName } from './cars.js';
-import { TIMES, WEATHER, describe, stageParts } from './conditions.js';
+import { MENU_TIMES, TIMES, WEATHER, describe, stageParts } from './conditions.js';
 import { menuName } from './stages.js';
 import { PACENOTES } from './pacenotes.js';
 import { WEEKEND_RULES } from './weekend.js';
@@ -80,7 +80,7 @@ export async function optionsOut(env, deps) {
     stages,
     cars: POOL_CARS.map((c) => ({ id: c.id, name: c.name, cls: c.cls })),
     weather: Object.entries(WEATHER).map(([code, w]) => ({ code, label: w.label })),
-    times: TIMES.map((t) => ({ code: t.id, label: `${t.label} (${t.hour})` })),
+    times: MENU_TIMES.map((t) => ({ code: t.id, label: `${t.label} (${t.hour})` })),
   };
 }
 

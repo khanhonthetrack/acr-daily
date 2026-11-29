@@ -32,7 +32,9 @@ test('conditions: weather allowed for the rally, a valid time, stable for the sa
     const c = pickConditions('Wales Afon Bidno', h * 7919, h * 104729);
     assert.ok(c.weather in RALLY_WEATHER.Wales && WEATHER[c.weather], c.weather);
     assert.ok(TIMES.some((t) => t.id === c.time));
+    assert.notEqual(c.time, 'dusk', 'the 18:00 start is set by hand only, never drawn');
   }
+  assert.equal(describe('Clear', 'dusk').startSeconds, 18 * 3600);
   assert.deepEqual(pickConditions('Alsace Forêt', 123456, 654321), pickConditions('Alsace Forêt', 123456, 654321));
   assert.equal(rallyOf('Alsace Obersteigen'), 'Alsace');
   assert.equal(rallyOf('Monte Carlo Sisteron'), 'Monte Carlo');

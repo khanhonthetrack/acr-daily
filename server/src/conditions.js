@@ -42,8 +42,12 @@ export const TIMES = [
   { id: 'morning', label: 'Morning', hour: '08:00', weight: 3 },
   { id: 'midday', label: 'Midday', hour: '12:00', weight: 3 },
   { id: 'afternoon', label: 'Afternoon', hour: '16:00', weight: 3 },
+  // (weight 0: never drawn, set by hand only: the game's Škoda eRally challenge starts at 18:00, copied to a time trial)
+  { id: 'dusk', label: 'Evening', hour: '18:00', weight: 0 },
   { id: 'evening', label: 'Evening', hour: '19:00', weight: 1 },
 ];
+/** The times a menu offers (casual rooms, a daily of your own): the drawn ones. */
+export const MENU_TIMES = TIMES.filter((t) => t.weight > 0);
 
 export const SURFACE = { Alsace: 'Tarmac', 'Monte Carlo': 'Tarmac', Wales: 'Gravel', Greece: 'Gravel', Livigno: 'Snow',
   Sweden: 'Snow' };
