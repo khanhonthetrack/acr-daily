@@ -2600,5 +2600,18 @@ export default {
  "Send any amount you like, straight from your PayPal account or a card.": "从你的 PayPal 账户或银行卡发送任意金额。",
  "Support ACR Daily: Buy Me a Coffee or PayPal.": "支持 ACR Daily：Buy Me a Coffee 或 PayPal。",
  "THANK YOU TO OUR SUPPORTERS": "感谢我们的支持者",
- "ACR DAILY is free. Like it? Buy us a coffee.": "ACR DAILY 免费。喜欢的话，请我们喝杯咖啡吧。"
+ "ACR DAILY is free. Like it? Buy us a coffee.": "ACR DAILY 免费。喜欢的话，请我们喝杯咖啡吧。",
+ "Car setups, changing weather, results you keep": "车辆调校、变化的天气、不会丢失的成绩",
+ "SETUPS in COMMUNITY: share your setup for a car and stage, use someone else's, or send it as a file. DRIVE puts the one you pick on your car.": "COMMUNITY 新增 SETUPS:分享某辆车某个赛段的调校,使用别人的调校,或以文件发送。DRIVE 会把你选的调校装到车上。",
+ "Changing weather: a rally or championship stage can turn to rain or snow during the stage, at the same moment of everyone's run.": "变化的天气:拉力赛或锦标赛的赛段可在行驶中转为雨或雪,每位车手都在其行驶的同一时刻发生变化。",
+ "Two special events: Secret Santa (5 Dec, a secret car, a Santa badge) and the Nations Cup, where countries race on their drivers' average time.": "两项特别活动:Secret Santa(12 月 5 日,神秘车辆,圣诞徽章)和 Nations Cup,各国以其车手的平均成绩比拼。",
+ "Your time is sent with the game's own result, so penalties given after the finish line count. A game frozen after the finish still gets its time in.": "你的成绩会随游戏自身的结果一起发送,因此冲线后的处罚也会计入。冲线后游戏卡住,成绩也照样送达。",
+ "Events: your rally and your car are saved on the results screen, so a crash or a freeze there no longer loses the stage you just drove.": "赛事:你的拉力赛和车辆会在成绩界面保存,在那里崩溃或卡住不会再丢失刚跑完的赛段。",
+ "Tyres: the picker counts to the rally's real total (16, 24 or 36), and the tyres you pick are on the car even when DRIVE has to start the game.": "轮胎:选择器按拉力赛的实际总数(16、24 或 36 条)计数,即使 DRIVE 需要启动游戏,你选的轮胎也会装在车上。",
+ "CODRIVER: a cleaner pacenote panel, the crew stays together after the finish, and the comment card stays until you send or close it.": "CODRIVER:更简洁的路书面板,冲线后车组保持在一起,评论卡片会一直保留到你发送或关闭。",
+ "Tidier displays in the game: no line said twice, the cards lined up with the rest, and the start-line check only lists what you can change.": "游戏内显示更整洁:不再重复显示同一句,卡片与其他面板对齐,起点检查只列出你能修改的项目。",
+ "Pages in the game update in place instead of flashing, and many texts are shorter.": "游戏内页面就地更新不再闪烁,许多文字也更简短。",
+ "RANKED: click the chat to write, now in Japanese too. The WATCH broadcast fits 16:9 screens, and the WAIT board moves aside while you watch.": "RANKED:点击聊天即可输入,现已支持日语。WATCH 直播适配 16:9 屏幕,观看时 WAIT 面板会移到一旁。",
+ "Rally and championship organizers can turn on live splits, and post the opening and final standings to their own Discord channel.": "拉力赛和锦标赛的组织者可以开启实时分段计时,并将开赛和最终排名发布到自己的 Discord 频道。",
+ "DRIVE no longer stops with \"unexpected day in the Rally Weekend calendar\" when your own Rally Weekend in the game skips a day.": "当你在游戏中的 Rally Weekend 跳过某一天时,DRIVE 不再因 \"unexpected day in the Rally Weekend calendar\" 而停止。"
 };

@@ -75,11 +75,25 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
-    // since 0.2.3: a player's own Rally Weekend calendar that skips days (1dfd80d); its test builds (0.2.3.X)
-    version: '0.2.4', date: '2026-11-28', title: N_("Fixes for DRIVE"), photo: 'alsace',
+    // everything since 0.2.3 (68bad80..a9369c2): the calendar-day fix (1dfd80d), SETUPS (35eb5af, 5244587, f7271a2), the
+    // NEXT STAGE save on the results screen (af000be), times sent with the game's save (6919f92), the tyres (c302150),
+    // dynamic weather + rallies' Discord (f7271a2), the in-game displays (8e5ad7f, 27a2a22), CODRIVER (2176771, a9369c2),
+    // RANKED / WATCH (13b2144, 4150a11, 50e441d, d191962, 2548b81), live splits (ed5ebe9), Santa + Nations Cup
+    // (c8c18af, 0d1e5da); its test builds (0.2.3.X) show it under their own number
+    version: '0.2.4', date: '2026-11-29', title: N_("Car setups, changing weather, results you keep"), photo: 'monte-carlo',
     changes: [
+      NEW(N_("SETUPS in COMMUNITY: share your setup for a car and stage, use someone else's, or send it as a file. DRIVE puts the one you pick on your car.")),
+      NEW(N_("Changing weather: a rally or championship stage can turn to rain or snow during the stage, at the same moment of everyone's run.")),
+      NEW(N_("Two special events: Secret Santa (5 Dec, a secret car, a Santa badge) and the Nations Cup, where countries race on their drivers' average time.")),
+      BETTER(N_("Your time is sent with the game's own result, so penalties given after the finish line count. A game frozen after the finish still gets its time in.")),
+      BETTER(N_("Events: your rally and your car are saved on the results screen, so a crash or a freeze there no longer loses the stage you just drove.")),
+      FIX(N_("Tyres: the picker counts to the rally's real total (16, 24 or 36), and the tyres you pick are on the car even when DRIVE has to start the game.")),
+      BETTER(N_("CODRIVER: a cleaner pacenote panel, the crew stays together after the finish, and the comment card stays until you send or close it.")),
+      BETTER(N_("Tidier displays in the game: no line said twice, the cards lined up with the rest, and the start-line check only lists what you can change.")),
+      BETTER(N_("Pages in the game update in place instead of flashing, and many texts are shorter.")),
+      BETTER(N_("RANKED: click the chat to write, now in Japanese too. The WATCH broadcast fits 16:9 screens, and the WAIT board moves aside while you watch.")),
+      NEW(N_("Rally and championship organizers can turn on live splits, and post the opening and final standings to their own Discord channel.")),
       FIX(N_("DRIVE no longer stops with \"unexpected day in the Rally Weekend calendar\" when your own Rally Weekend in the game skips a day.")),
-      NOTE(N_("If DRIVE can't set up a daily, don't drive it in Time Attack: runs there don't count. Tell us on Discord in bug-reports.")),
     ],
   },
   {

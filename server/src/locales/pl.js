@@ -2660,5 +2660,18 @@ export default {
  "Send any amount you like, straight from your PayPal account or a card.": "Wyślij dowolną kwotę, prosto z konta PayPal lub kartą.",
  "Support ACR Daily: Buy Me a Coffee or PayPal.": "Wesprzyj ACR Daily: Buy Me a Coffee lub PayPal.",
  "THANK YOU TO OUR SUPPORTERS": "DZIĘKUJEMY NASZYM WSPIERAJĄCYM",
- "ACR DAILY is free. Like it? Buy us a coffee.": "ACR DAILY jest darmowe. Podoba ci się? Postaw nam kawę."
+ "ACR DAILY is free. Like it? Buy us a coffee.": "ACR DAILY jest darmowe. Podoba ci się? Postaw nam kawę.",
+ "Car setups, changing weather, results you keep": "Ustawienia aut, zmienna pogoda, wyniki, które zostają",
+ "SETUPS in COMMUNITY: share your setup for a car and stage, use someone else's, or send it as a file. DRIVE puts the one you pick on your car.": "SETUPS w COMMUNITY: udostępnij ustawienia dla auta i odcinka, użyj cudzych albo wyślij je jako plik. DRIVE nakłada wybrane na twoje auto.",
+ "Changing weather: a rally or championship stage can turn to rain or snow during the stage, at the same moment of everyone's run.": "Zmienna pogoda: odcinek rajdu lub mistrzostw może w trakcie przejść w deszcz lub śnieg, u wszystkich w tym samym momencie przejazdu.",
+ "Two special events: Secret Santa (5 Dec, a secret car, a Santa badge) and the Nations Cup, where countries race on their drivers' average time.": "Dwa wydarzenia specjalne: Secret Santa (5 gru, tajne auto, odznaka Mikołaja) i Nations Cup, w którym kraje rywalizują średnim czasem swoich kierowców.",
+ "Your time is sent with the game's own result, so penalties given after the finish line count. A game frozen after the finish still gets its time in.": "Twój czas jest wysyłany z wynikiem samej gry, więc liczą się też kary po linii mety. Gdy gra zawiesi się po mecie, czas i tak dotrze.",
+ "Events: your rally and your car are saved on the results screen, so a crash or a freeze there no longer loses the stage you just drove.": "Wydarzenia: rajd i auto zapisują się na ekranie wyników, więc awaria lub zawieszenie tam nie odbiera już właśnie przejechanego odcinka.",
+ "Tyres: the picker counts to the rally's real total (16, 24 or 36), and the tyres you pick are on the car even when DRIVE has to start the game.": "Opony: wybór liczy do prawdziwej puli rajdu (16, 24 lub 36), a wybrane opony są na aucie nawet wtedy, gdy DRIVE musi uruchomić grę.",
+ "CODRIVER: a cleaner pacenote panel, the crew stays together after the finish, and the comment card stays until you send or close it.": "CODRIVER: czytelniejszy panel opisu trasy, załoga zostaje razem po mecie, a karta komentarza zostaje, aż ją wyślesz lub zamkniesz.",
+ "Tidier displays in the game: no line said twice, the cards lined up with the rest, and the start-line check only lists what you can change.": "Porządniejsze wskaźniki w grze: nic nie jest pisane dwa razy, karty równo z resztą, a kontrola przed startem pokazuje tylko to, co możesz zmienić.",
+ "Pages in the game update in place instead of flashing, and many texts are shorter.": "Strony w grze odświeżają się bez migania, a wiele tekstów jest krótszych.",
+ "RANKED: click the chat to write, now in Japanese too. The WATCH broadcast fits 16:9 screens, and the WAIT board moves aside while you watch.": "RANKED: kliknij czat, by pisać, teraz także po japońsku. Transmisja WATCH mieści się na ekranach 16:9, a tablica WAIT odsuwa się na bok podczas oglądania.",
+ "Rally and championship organizers can turn on live splits, and post the opening and final standings to their own Discord channel.": "Organizatorzy rajdów i mistrzostw mogą włączyć międzyczasy na żywo i publikować start oraz wyniki końcowe na własnym kanale Discord.",
+ "DRIVE no longer stops with \"unexpected day in the Rally Weekend calendar\" when your own Rally Weekend in the game skips a day.": "DRIVE już nie zatrzymuje się z \"unexpected day in the Rally Weekend calendar\", gdy twój własny Rally Weekend w grze pomija dzień."
 };

@@ -2600,5 +2600,18 @@ export default {
  "Send any amount you like, straight from your PayPal account or a card.": "PayPal アカウントやカードから、好きな金額を送れます。",
  "Support ACR Daily: Buy Me a Coffee or PayPal.": "ACR Daily を支援：Buy Me a Coffee または PayPal。",
  "THANK YOU TO OUR SUPPORTERS": "サポーターの皆さん、ありがとう",
- "ACR DAILY is free. Like it? Buy us a coffee.": "ACR DAILYは無料です。気に入ったらコーヒーをおごってください。"
+ "ACR DAILY is free. Like it? Buy us a coffee.": "ACR DAILYは無料です。気に入ったらコーヒーをおごってください。",
+ "Car setups, changing weather, results you keep": "セッティング共有、変わる天候、失われない結果",
+ "SETUPS in COMMUNITY: share your setup for a car and stage, use someone else's, or send it as a file. DRIVE puts the one you pick on your car.": "COMMUNITY に SETUPS: 車とステージごとのセッティングを共有、他の人のものを使用、ファイルで送ることも。選んだものを DRIVE が車に適用します。",
+ "Changing weather: a rally or championship stage can turn to rain or snow during the stage, at the same moment of everyone's run.": "変わる天候: ラリーやチャンピオンシップのステージで、走行中に雨や雪へ変わることがあります。全員の走行の同じタイミングで変わります。",
+ "Two special events: Secret Santa (5 Dec, a secret car, a Santa badge) and the Nations Cup, where countries race on their drivers' average time.": "2つの特別イベント: Secret Santa(12月5日、秘密の車、サンタのバッジ)と、国ごとにドライバーの平均タイムで競う Nations Cup。",
+ "Your time is sent with the game's own result, so penalties given after the finish line count. A game frozen after the finish still gets its time in.": "タイムはゲーム自身の結果と一緒に送られるため、フィニッシュ後のペナルティも反映されます。フィニッシュ後にゲームが固まってもタイムは届きます。",
+ "Events: your rally and your car are saved on the results screen, so a crash or a freeze there no longer loses the stage you just drove.": "イベント: ラリーと車がリザルト画面で保存されるので、そこでのクラッシュやフリーズで走ったばかりのステージを失わなくなりました。",
+ "Tyres: the picker counts to the rally's real total (16, 24 or 36), and the tyres you pick are on the car even when DRIVE has to start the game.": "タイヤ: 選択画面はラリーの実際の本数(16・24・36本)まで数え、DRIVE がゲームを起動する場合でも選んだタイヤが装着されます。",
+ "CODRIVER: a cleaner pacenote panel, the crew stays together after the finish, and the comment card stays until you send or close it.": "CODRIVER: すっきりしたペースノート表示、フィニッシュ後もクルーはそのまま、コメントカードは送信か閉じるまで残ります。",
+ "Tidier displays in the game: no line said twice, the cards lined up with the rest, and the start-line check only lists what you can change.": "ゲーム内表示を整理: 同じ内容を二重に表示せず、カードの幅をそろえ、スタート前チェックは変更できる項目だけを表示。",
+ "Pages in the game update in place instead of flashing, and many texts are shorter.": "ゲーム内のページはちらつかずにその場で更新され、多くの文が短くなりました。",
+ "RANKED: click the chat to write, now in Japanese too. The WATCH broadcast fits 16:9 screens, and the WAIT board moves aside while you watch.": "RANKED: チャットをクリックして入力、日本語にも対応。WATCH の中継は16:9画面に収まり、観戦中は WAIT ボードが端に寄ります。",
+ "Rally and championship organizers can turn on live splits, and post the opening and final standings to their own Discord channel.": "ラリーやチャンピオンシップの主催者は、ライブスプリットを有効にし、開始と最終順位を自分の Discord チャンネルに投稿できます。",
+ "DRIVE no longer stops with \"unexpected day in the Rally Weekend calendar\" when your own Rally Weekend in the game skips a day.": "ゲーム内の自分の Rally Weekend で日付が飛んでいても、DRIVE が \"unexpected day in the Rally Weekend calendar\" で止まらなくなりました。"
 };
