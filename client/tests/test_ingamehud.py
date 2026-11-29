@@ -183,10 +183,28 @@ class Cards(unittest.TestCase):
             self.assertEqual(late.poll(), [])
             late.close()
 
-    def test_the_mode_chip(self):
-        a = hud.acr(dict(LIVE, mode=('RALLY WEEKEND', '#30D158')))
-        self.assertEqual((a['mode'], a['mode_c']), ('RALLY WEEKEND', '30D158'))
+    def test_the_mode_chip_only_where_it_says_why_a_run_doesnt_count(self):
+        self.assertNotIn('mode', hud.acr(dict(LIVE, mode=('RALLY WEEKEND', '#30D158'))))   # (a counting run: noise)
+        off = dict(LIVE, status='live_off', badge=('NOT COUNTING', '#D4D4D8', '#17181D'), mode=('SINGLE STAGE', '#FF9F0A'))
+        a = hud.acr(off)
+        self.assertEqual((a['mode'], a['mode_c']), ('SINGLE STAGE', 'FF9F0A'))
         self.assertNotIn('mode', hud.acr(LIVE))
+
+    def test_the_line_not_while_a_note_says_it_but_the_gap_on_a_run(self):
+        note = {'head': "This run doesn't count", 'lines': [], 'bg': '#E30613', 'head_fg': '#FFFFFF', 'fg': '#FFFFFF',
+                'dot_fg': '#FFFFFF', 'bar': None}
+        off = dict(LIVE, status='live_off', badge=('NOT COUNTING', '#D4D4D8', '#17181D'),
+                   line=("Doesn't count · DRIVE in ACR DAILY sets it up", '#D4D4D8'), alert=note)
+        self.assertNotIn('line', hud.acr(off))
+        live = dict(LIVE, line=('+3.912 to P1', '#FF9F0A'), alert=note)
+        self.assertEqual(hud.acr(live)['line'], '+3.912 to P1')
+
+    def test_a_cards_stage_number_once(self):
+        c = hud.card({'id': 'c1', 'kind': 'comment', 'title': 'SS1 · YOUR RUN', 'what': 'SS1 · Loutraki · 3:21.456',
+                      'keys': []})
+        self.assertEqual(c['what'], 'Loutraki · 3:21.456')
+        n = hud.card({'id': 'n1', 'title': 'TT1 · YOUR RUN', 'what': 'Next: TT2 · Elatia', 'keys': []})
+        self.assertEqual(n['what'], 'Next: TT2 · Elatia')
 
 
 class CardsInTheApp(unittest.TestCase):

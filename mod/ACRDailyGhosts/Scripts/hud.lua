@@ -193,7 +193,9 @@ local function cell(tree, size, fill, colour, o)
     return b, t
 end
 
--- the ACR strip, the note and the split's standings: one column, under the game's timer
+-- the ACR strip, the note and the split's standings: one column, under the game's timer, COL_W wide (the card too: it
+-- stood out 40 wider than the rest, a UI review 29 Nov 2026)
+local COL_W = 420
 local function build_column(r)
     local tree = r.tree
     local col = K.vbox(tree)
@@ -233,8 +235,9 @@ local function build_column(r)
     A.mode, A.mode_t = cell(tree, 17, PANEL, GREEN, {alpha = 0.72, spacing = 60})   -- (the game's mode, as the mod tells it)
     K.add(row1, A.mode, {v = 0, pad = {3, 0, 0, 0}})
     A.line, A.line_t = cell(tree, 19, PANEL, SOFT, {alpha = 0.72, face = "semi", spacing = 10, pad = {9, 3, 10, 3}})
-    local lsb = K.size(tree, A.line, nil, nil)                  -- (one line, as wide as it needs, never wider than this)
-    lsb:SetMaxDesiredWidth(460.0)
+    A.line_t:SetAutoWrapText(true)                              -- (a long one wraps: it ran out of the strip, cut off)
+    local lsb = K.size(tree, A.line, nil, nil)                  -- (as wide as it needs, never wider than the column)
+    lsb:SetMaxDesiredWidth(COL_W - 40.0)
     K.add(rows, lsb, {h = 1, pad = {0, 3, 0, 0}})
     A.clock, A.clock_t = cell(tree, 34, PANEL, WHITE, {alpha = 0.72, spacing = 0, pad = {9, 0, 12, 0}})
     K.add(rows, A.clock, {h = 1, pad = {0, 3, 0, 0}})
@@ -243,7 +246,7 @@ local function build_column(r)
 
     -- the note
     local note = K.panel(tree, {fill = PANEL2, alpha = 0.92, radius = 3})
-    K.add(col, K.size(tree, note, 420, nil), {pad = {0, 8, 0, 0}, h = 1})
+    K.add(col, K.size(tree, note, COL_W, nil), {pad = {0, 8, 0, 0}, h = 1})
     local nrow = K.hbox(tree)
     note:SetContent(nrow)
     A.note_edge = K.panel(tree, {fill = ORANGE})
@@ -291,7 +294,7 @@ local function build_column(r)
 
     -- the split's standings
     local bd = K.panel(tree, {fill = PANEL, alpha = 0.84, radius = 3, pad = {14, 10, 14, 12}})
-    K.add(col, K.size(tree, bd, 420, nil), {pad = {0, 8, 0, 0}, h = 1})
+    K.add(col, K.size(tree, bd, COL_W, nil), {pad = {0, 8, 0, 0}, h = 1})
     local bbody = K.vbox(tree)
     bd:SetContent(bbody)
     local bhead = K.hbox(tree)
@@ -322,14 +325,14 @@ local function build_column(r)
     -- a card that takes keys (the comment on a run, the next daily / time trial): its words, the comment's box, its
     -- keys ([F8] DRIVE SS2 · [F9] COMMENT · [F10] CLOSE), its time running out
     local cd = K.panel(tree, {fill = PANEL, alpha = 0.9, radius = 3, outline = RED, outline_w = 2})
-    local cd_size = K.size(tree, cd, 460, nil)
+    local cd_size = K.size(tree, cd, COL_W, nil)
     K.add(col, cd_size, {pad = {0, 8, 0, 0}, h = 1})
     local cbody = K.vbox(tree)
     cd:SetContent(cbody)
     A.card_size, A.cbody = cd_size, cbody
     A.c_title = text(tree, 15, "semi", FG2, {spacing = 120, wrap = true})
     K.add(cbody, A.c_title, {pad = {16, 12, 16, 0}})
-    A.c_what = text(tree, 24, "bold", WHITE, {wrap = true})
+    A.c_what = text(tree, 22, "bold", WHITE, {wrap = true})
     K.add(cbody, A.c_what, {pad = {16, 2, 16, 0}})
     A.c_line = text(tree, 16, "medium", FG2, {wrap = true})
     K.add(cbody, A.c_line, {pad = {16, 4, 16, 0}})
@@ -376,19 +379,24 @@ local function build_column(r)
     K.add(cbody, A.c_note, {pad = {16, 4, 16, 0}})
     A.c_msg = text(tree, 15, "semi", WHITE, {wrap = true})
     K.add(cbody, A.c_msg, {pad = {16, 6, 16, 0}})
+    -- its keys: the first (the main one: DRIVE SS2, COMMENT) on a row of its own, the others side by side under it
+    -- (three rows of keys, one each, before: a UI review 29 Nov 2026)
     local krow = K.vbox(tree)
     K.add(cbody, krow, {pad = {16, 10, 16, 14}})
-    A.c_keys = {}
+    local first, rest = K.hbox(tree), K.hbox(tree)
+    K.add(krow, first)
+    K.add(krow, rest, {pad = {0, 7, 0, 0}})
+    A.c_keys, A.c_rest = {}, rest
     for i = 1, 3 do
         local r = K.hbox(tree)
-        K.add(krow, r, {pad = {0, i == 1 and 0 or 6, 0, 0}})
+        K.add(i == 1 and first or rest, r, {pad = {i > 2 and 18 or 0, 0, 0, 0}, v = 2, fill = i == 1})
         local kc, kt = cell(tree, 16, WHITE, INK, {spacing = 20, pad = {8, 1, 8, 1}})
         K.add(r, kc, {v = 2})
-        local w = text(tree, 18, "bold", WHITE, {spacing = 30, wrap = true})
-        K.add(r, w, {v = 2, fill = true, pad = {10, 0, 0, 0}})
+        local w = text(tree, 18, "bold", WHITE, {spacing = 30, wrap = i == 1})
+        K.add(r, w, {v = 2, pad = {10, 0, 0, 0}, fill = i == 1})
         A.c_keys[i] = {row = r, chip = kc, key = kt, words = w}
     end
-    A.c_bar = K.bar(tree, 456, 4, PANEL2, RED)
+    A.c_bar = K.bar(tree, COL_W - 4, 4, PANEL2, RED)
     K.add(cbody, A.c_bar.outer, {h = 1, pad = {2, 0, 2, 2}})
     A.card = cd
     A.card_anim = anim(-24, 0, 0.3, 0.2)
@@ -755,13 +763,17 @@ local function put_card(A, cd, clock, t, dt)
     K.say(c, "c.title", A.c_title, cd.title)
     K.tint(c, "c.title_c", A.c_title, cd.title_c ~= "-" and cd.title_c or FG2)
     K.say(c, "c.what", A.c_what, cd.what)
-    K.show(c, "c.line", A.c_line, cd.line ~= nil)
-    K.say(c, "c.line_t", A.c_line, cd.line)
     local box = cd.text ~= nil
+    -- (a comment box: its line, "How did it go? One line.", in the box while it is empty, not on a row of its own)
+    K.show(c, "c.line", A.c_line, cd.line ~= nil and not box)
+    K.say(c, "c.line_t", A.c_line, cd.line)
     K.show(c, "c.box", A.c_box, box)
     if box then
         local words = cd.text == "-" and "" or cd.text
-        if not typing.on then K.say(c, "c.text", A.c_text, words ~= "" and words or "…") end
+        if not typing.on then
+            K.say(c, "c.text", A.c_text, words ~= "" and words or (cd.line or "…"))
+            K.tint(c, "c.text_c", A.c_text, words ~= "" and WHITE or MUTED)
+        end
         local n = typing.on and (utf8.len((A.c_edit:GetText():ToString())) or 0) or (utf8.len(words) or #words)
         K.say(c, "c.count", A.c_count, string.format("%d / %s", n, cd.max or "200"))
         K.set(c, "c.typing", typing.on, function(on)    -- (typing: the box lit, the card's edge white)

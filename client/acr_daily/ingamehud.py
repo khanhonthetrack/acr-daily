@@ -84,9 +84,14 @@ def acr(ov, pos=None, clock=False, logo=None):
         out['logo'] = logo
     if pos:
         out['pos'] = _t(pos)
-    if ov.get('mode'):                                 # (the game's mode, as the mod tells it: app.mode_label)
+    # the game's mode (as the mod tells it: app.mode_label) only where it says why a run doesn't count: on a run that
+    # counts it said RALLY WEEKEND all the way, nothing to act on (a UI review, 29 Nov 2026)
+    if ov.get('mode') and out['kind'] in ('off', 'bad'):
         out['mode'], out['mode_c'] = _t(ov['mode'][0]), _c(ov['mode'][1])
-    if ov.get('line') and _t(ov['line'][0]):
+    # the line: not while a note says it (NOT COUNTING, its line and the red note said the same three times), but on a
+    # run under way, where it is the gap to P1 (the timer window's own rule: app.Overlay._sync_line)
+    noted = bool((ov.get('alert') or {}).get('head')) and ov.get('status') not in ('live', 'rec')
+    if ov.get('line') and _t(ov['line'][0]) and not noted:
         out['line'], out['line_c'] = _t(ov['line'][0]), _c(ov['line'][1])
     if clock:
         t, tc = ov['time']
@@ -184,8 +189,13 @@ def card(c):
     is the one picked in SETTINGS: the mod does the row's action when it is pressed)."""
     if not c:
         return None
+    what = _t(c.get('what'))
+    # ("SS1 · YOUR RUN" over "SS1 · Loutraki · 3:21.456": the stage's number once, in the title)
+    head = _t(c.get('title')).split(' · ')[0]
+    if head and what.startswith(head + ' · '):
+        what = what[len(head) + 3:]
     out = {'id': _t(c['id']), 'kind': _t(c.get('kind') or 'next'), 'title': _t(c.get('title')),
-           'title_c': _c(c.get('title_c')), 'what': _t(c.get('what')),
+           'title_c': _c(c.get('title_c')), 'what': what,
            'key': [cells(k[0], k[1], 1 if k[2] else 0, *k[3:4]) for k in c.get('keys') or []]}
     for k in ('line', 'note'):
         if _t(c.get(k)):
