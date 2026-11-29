@@ -173,7 +173,7 @@ def start(ig, name):
     held = {'ch': ch, 'judge': judge, 'live': [], 'board': None, 'name': h.get('title') or _('REPLAY'),
             'eventId': None, 'kind': 'replay', 'cars': [{'id': car_id, 'name': h.get('car')}]}
     try:
-        setup = ingamedrive.setup_of(ingamedrive.daily_stages(ch), car_id, None)
+        setup = ig_watch.watch_setup(ch, car_id, None)
     except (saveslot.SaveError, KeyError, ValueError):
         ig.say(_('REPLAY'), [_("This replay's stage can't be set up in the game.")])
         return

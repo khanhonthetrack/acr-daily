@@ -353,7 +353,10 @@ def put_rules(b, rules):
     """-> the save b with its Rally Weekend's rules (respawn, damage, its levels, penalties, Hardcore) set to the
     event's, in place, the rest as it was: a rally in progress resumed by DRIVE / CONTINUE goes on with the event's
     rules whatever was changed in the game's menus since (the user, 25 Nov 2026: "DRIVE should never be a problem as
-    it overrides the settings"). A save in the layout from before 2026-10-06 is left as it is. Raises SaveError."""
+    it overrides the settings"). A save in the layout from before 2026-10-06, or with no Rally Weekend at all (a new
+    player's: nothing to resume), is left as it is. Raises SaveError."""
+    if not has_weekend(b):
+        return b
     w = read_weekend(b)
     if w['old']:
         return b
@@ -595,7 +598,10 @@ def rally_entry(b):
 
 
 def unpark(b, value):
-    """Put a rally set aside by park() back (replacing the Rally Weekend set-up and any rally in its place)."""
+    """Put a rally set aside by park() back (replacing the Rally Weekend set-up and any rally in its place). A save
+    with no Rally Weekend settings yet (a new player's, a fresh PC: a rally recovered there) gets the game's default
+    ones first, for the rally to go in their place."""
+    b = _current_layout(_with_rally(b))
     w = read_weekend(b)
     start, end = _entry(b, w)
     if _i(value, 0) != 2 or STATE not in value:

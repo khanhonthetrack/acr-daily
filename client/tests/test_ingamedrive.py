@@ -54,6 +54,7 @@ class KeptRally(unittest.TestCase):
         w = {'in_progress': in_progress}
         p = {'done': done, 'stages': [{}] * n} if in_progress else None
         with mock.patch('acr_daily.ingamedrive.saveslot.read_save', return_value=b''), \
+                mock.patch('acr_daily.ingamedrive.rallyweekend.has_weekend', return_value=True), \
                 mock.patch('acr_daily.ingamedrive.rallyweekend.read_weekend', return_value=w), \
                 mock.patch('acr_daily.ingamedrive.rallyweekend.progress', return_value=p):
             return d.rally_in_progress()

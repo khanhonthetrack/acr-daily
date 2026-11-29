@@ -640,9 +640,9 @@ def _section_pic(w, an, sec, faded=True):
     return an['pics'][k]
 
 
-def _cars_over(pic, codes, colours, t, w, h):
-    """The section's cars where they are at its clock t (ms), over its picture: a dot and three letters each, placed
-    by spacers (their sizes set in place by the mod: no page made again each frame)."""
+def _cars_over(pic, codes, colours, t, w, h, tags=range(5)):
+    """The section's cars where they are at its clock t (ms), over its picture: a dot each and the three letters of
+    those in `tags`, placed by spacers (their sizes set in place by the mod: no page made again each frame)."""
     from . import watchstudio
     layers = [img(pic['path'], w, h)]
     for k, tk in enumerate(pic['tracks']):
@@ -651,7 +651,7 @@ def _cars_over(pic, codes, colours, t, w, h):
         dot = size(box(None, bg=colours[k], r=8, ol='0A1428', olw=2), w=16, h=16, va='c')
         tag = box(txt(codes[k], 12, 'bold', NAVY, sp=40), bg=colours[k], p=[4, 0, 4, 0], va='c')
         layers.append(col(sp(w=1, h=max(0, int(y) - 8)),
-                          row(sp(w=max(0, int(x) - 8), h=1), dot, sp(w=4, h=1), tag if k < 5 else None),
+                          row(sp(w=max(0, int(x) - 8), h=1), dot, sp(w=4, h=1), tag if k in tags else None),
                           al='l', va='t'))
     return stack(*layers)
 
@@ -747,40 +747,81 @@ def _tricky(w, fol, now, entries, codes=None):
                         pic = watchstudio.section_draw(
                             route, [leader, ({'runId': 'live-%s-%s' % (d.id, getattr(d, 'run', '')), 'name': d.name},
                                              live)],
-                            dict(sec, times=vs['times']), POP_W, POP_H,
-                            os.path.join(settings.DIR, 'hud', 'app', 'studio'))
+                            dict(sec, times=vs['times']), POP_W - 24, POP_H,
+                            os.path.join(settings.DIR, 'hud', 'app', 'studio'), faded=True)
                     st[key].update(state='ready' if vs else 'none', vs=vs, pic=pic, at=time.monotonic())
                 except Exception:
                     st[key]['state'] = 'none'
             import threading
             threading.Thread(target=go, daemon=True).start()
-    ready = [v for v in st.values() if v and v.get('state') == 'ready' and now - v['at'] < POP_S]
+    ready = [v for v in st.values() if v and v.get('state') == 'ready' and now - v['at'] < _pop_len(v)]
     if not ready:
         return None
     v = max(ready, key=lambda x: x['at'])
-    vs, sec = v['vs'], v['sec']
+    return _tricky_window(v, an, now - v['at'], fol, codes)
+
+
+POP_IN_S = 0.9                     # the window's opening: it slides in, its header then the rest fade in
+POP_SLOWMO = 0.5                   # the two cars played back through the stretch this fast...
+POP_HOLD_S = 3.0                   # ...their times then held this long
+POP_MAX_S = 24.0
+
+
+def _pop_len(v):
+    """How long a tricky stretch's window stays: its opening, the cars played back in slow motion, the hold."""
+    dur = max(v['vs']['times']) if v.get('vs') else 0
+    return min(POP_MAX_S, POP_IN_S + dur / 1000.0 / POP_SLOWMO + POP_HOLD_S) if v.get('pic') else POP_S
+
+
+def _tricky_window(v, an, age, fol, codes):
+    """The tricky stretch's window, `age` seconds after it opened: sliding in (a spacer beside it, set in place) as an
+    empty panel, the header then the rest fading in (covers over them, their alpha set in place: no page made again
+    each frame, appui.lua SET_IN_PLACE), then the driver's car and the leader's played back through the stretch in slow
+    motion over their lines, the metres between them live, their times once through (the user, 29 Nov 2026: "an opening
+    animation for the window instead of suddenly showing. Also slow motion to show driving lines")."""
+    from . import watchstudio
+    vs, sec, pic = v['vs'], v['sec'], v.get('pic')
     lead = an['runs'][0][0]
     gap = vs['gap']
     red, yel = (watchstudio.hexc(watchstudio.COLOURS[i]) for i in (0, 1))
+    ease = lambda u: 1 - (1 - max(0.0, min(1.0, u))) ** 3
+    slide = int(round(70 * (1 - ease(age / (POP_IN_S * 0.6)))))
+    cover_head = 1 - ease((age - POP_IN_S * 0.3) / (POP_IN_S * 0.35))
+    cover_body = 1 - ease((age - POP_IN_S * 0.55) / (POP_IN_S * 0.45))
+    t = max(0.0, age - POP_IN_S) * POP_SLOWMO * 1000.0
+    me = ((codes or {}).get('fol') if v['name'] == fol.name else None) or _code(v['name'], set())
+    lc = (codes or {}).get(('b', 0)) or _code(lead.get('name'), set())
+    where = [watchstudio.track_at(tk, t) for tk in (pic or {}).get('tracks') or []]
 
-    def line(c, code, ms, right, fg):
+    def right(i):
+        """Theirs: the gap through the stretch once through, the metres between the two cars while played back."""
+        if t >= vs['times'][i] or not pic or len(where) < 2 or not where[0] or not where[1]:
+            if i == 0:
+                return '', SOFT
+            return _gap_s(gap, 1), SLOW if gap > 0 else FAST
+        d = where[1][2] - where[0][2] if i == 1 else 0.0
+        return ('%+.0f m' % d if abs(d) >= 1 else '') if i == 1 else '', SLOW if d < 0 else FAST
+
+    def line(i, c, code):
+        words, fg = right(i)
+        done = t >= vs['times'][i] or not pic
         return row(size(box(None, bg=c), w=12, h=12, va='c'), sp(8), txt(code, 16, 'bold', WHITE, va='c'), sp(10),
-                   txt('%.1f s' % (ms / 1000.0), 16, 'semi', SOFT, va='c'), sp(fill=1),
-                   txt(right, 16, 'bold', fg, va='c'), pad=[0, 3, 0, 0])
+                   txt('%.1f s' % (vs['times'][i] / 1000.0) if done else '', 16, 'semi', SOFT, va='c'), sp(fill=1),
+                   txt(words, 16, 'bold', fg, va='c'), pad=[0, 3, 0, 0])
     vmin = vs.get('vmin') or [None, None]
     corner = (_('slowest point %d km/h (#1 %d)') % (round(vmin[1]), round(vmin[0]))) if None not in vmin else ''
-    return size(col(box(row(txt(_('TRICKY STRETCH'), 14, 'bold', WHITE, sp=140, va='c'), sp(fill=1),
-                            txt(_('%.1f – %.1f km') % (sec['km0'], sec['km1']), 14, 'bold', WHITE, va='c')),
-                        bg=RED, p=[12, 5, 12, 5]),
-                    box(img(v['pic']['path'], POP_W - 24, POP_H) if v.get('pic') else None, bg=NAVY, a=NA,
-                        p=[12, 6, 12, 2]),
-                    box(col(line(yel, ((codes or {}).get('fol') if v['name'] == fol.name else None)
-                                 or _code(v['name'], set()), vs['times'][1],
-                                 _gap_s(gap, 1), SLOW if gap > 0 else FAST),
-                            line(red, ((codes or {}).get(('b', 0)) or _code(lead.get('name'), set())) + '  #1',
-                                 vs['times'][0], '', SOFT),
-                            txt(corner, 13, 'semi', SOFT, pad=[0, 4, 0, 0]) if corner else None),
-                        bg=NAVY, a=NA, p=[12, 4, 12, 8])), w=POP_W)
+    head = box(row(txt(_('TRICKY STRETCH'), 14, 'bold', WHITE, sp=140, va='c'), sp(fill=1),
+                   txt(_('%.1f – %.1f km') % (sec['km0'], sec['km1']), 14, 'bold', WHITE, va='c')),
+               bg=RED, p=[12, 5, 12, 5])
+    picture = _cars_over(pic, [lc + ' #1', me], [red, yel], t, POP_W - 24, POP_H, tags=(1,)) if pic else None
+    body = col(box(picture, bg=NAVY, a=NA, p=[12, 6, 12, 2]),
+               box(col(line(1, yel, me), line(0, red, lc + '  #1'),
+                       txt(corner, 13, 'semi', SOFT, pad=[0, 4, 0, 0]) if corner else None),
+                   bg=NAVY, a=NA, p=[12, 4, 12, 8]))
+    cover = lambda a: box(None, bg=NAVY, a=round(a, 3), al='f', va='f')
+    head['al'], body['al'] = 'f', 'f'               # (across the window under their covers: the words kept apart)
+    window = col(stack(head, cover(cover_head), al='f'), stack(body, cover(cover_body), al='f'))
+    return row(size(window, w=POP_W), sp(w=slide, h=1))
 
 
 def _sectors_page(an):
@@ -1039,9 +1080,10 @@ def start(ig, kind, slot, prefer=None, tv=False):
     if not ch:
         return
     try:
-        setup = ingamedrive.setup_of(ingamedrive.daily_stages(ch), ch['carId'], ch.get('weekend'))
+        setup = watch_setup(ch, ch['carId'], ch.get('weekend'))
     except (saveslot.SaveError, KeyError):
         return
+
     def begin():
         a.watch.start(kind, slot, prefer=prefer)
         a.watch.tv = tv
@@ -1051,14 +1093,23 @@ def start(ig, kind, slot, prefer=None, tv=False):
     _when_ready(ig, lambda: _go(ig, setup, ch, begin))
 
 
+def watch_setup(ch, car_id, rules=None):
+    """The in-game set-up for watching a stage: its one stage with no Service Park before it (the game's NoZone: it
+    goes straight to the stage, nothing to press; the user, 29 Nov 2026: "open the watch by skipping the service
+    park"). Raises saveslot.SaveError."""
+    from . import ingamedrive
+    stages = [dict(s, service=False) for s in ingamedrive.daily_stages(ch)]
+    return ingamedrive.setup_of(stages, car_id, rules, tail=True)
+
+
 def _go(ig, setup, ch, begin):
-    """WATCH's stage set up in the running game (begin: WATCH on, on that stage), the game on to the Service Park."""
+    """WATCH's stage set up in the running game (begin: WATCH on, on that stage), the game straight on to the stage."""
     a = ig.app
     begin()
     a.watch.own_car = ch.get('car') or ch.get('carId')     # (the car the game is set up with: your own while watching)
 
     def ok():
-        a.sub_l.configure(text=_('At the Service Park: START STAGE, then you watch from the start line.'))
+        a.sub_l.configure(text=_('On the way to the stage: you watch from the start line.'))
 
     def old_way():
         a.watch.stop()
@@ -1158,7 +1209,7 @@ def start_event(ig, x):
         return
     ch = held['ch']
     try:
-        setup = ingamedrive.setup_of(ingamedrive.daily_stages(ch), ch['carId'], ch.get('weekend'))
+        setup = watch_setup(ch, ch['carId'], ch.get('weekend'))
     except (saveslot.SaveError, KeyError, ValueError):
         ig.say(_('WATCH'), [_("This stage can't be watched from here.")])
         return

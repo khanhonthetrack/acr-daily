@@ -185,7 +185,10 @@ def rally_in_progress():
     Unreadable: taken as one to keep."""
     try:
         b = saveslot.read_save()
-        if not rallyweekend.read_weekend(b)['in_progress']:
+        # (a new player's save: no Rally Weekend set up in it ever, nothing in progress. Read as unreadable, it kept
+        # DRIVE and WATCH from setting up in the game until the player had made a Rally Weekend once: the user, 29 Nov
+        # 2026. The set-up in the game needs nothing from the save: drive.lua)
+        if not rallyweekend.has_weekend(b) or not rallyweekend.read_weekend(b)['in_progress']:
             return False
         p = rallyweekend.progress(b)
         # (every stage done: a one-stage daily's rally left "in progress" when its results screen was left by MAIN

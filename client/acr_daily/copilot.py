@@ -549,7 +549,7 @@ class Copilot:
         self.watch_held = held
         self._apply_board(held)          # (the daily's: the leader's splits for the gap; CASUAL has no board)
         try:
-            setup = ingamedrive.setup_of(ingamedrive.daily_stages(ch), ch['carId'], None)
+            setup = ig_watch.watch_setup(ch, ch['carId'], None)
         except (saveslot.SaveError, KeyError, ValueError):
             self.msg = _('This stage can\'t be set up in the game.')
             return

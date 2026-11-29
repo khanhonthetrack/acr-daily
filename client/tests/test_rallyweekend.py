@@ -448,6 +448,20 @@ class Calendars(unittest.TestCase):
         with self.assertRaises(saveslot.SaveError):                 # nothing to read in the save itself
             rw.read_weekend(b)
 
+    def test_a_new_players_save_holds_nothing_in_progress(self):
+        """No Rally Weekend ever (a new player): DRIVE / WATCH set up in the running game (not "a rally to keep"), the
+        rules have nothing to go on, and a rally recovered on that PC goes in the game's default settings' place (the
+        user, 29 Nov 2026)."""
+        from acr_daily import ingamedrive
+        b = fake_save(THREE_DAYS, rally=False)
+        with mock.patch.object(saveslot, 'read_save', return_value=b):
+            self.assertFalse(ingamedrive.rally_in_progress())
+        self.assertEqual(rw.put_rules(b, {'hardcore': True}), b)
+        mine = fake_save(THREE_DAYS, done=1)
+        _out, value = rw.park(mine)
+        back = rw.unpark(b, value)
+        self.assertEqual(rw.progress(back), {'stages': rw.read_weekend(mine)['stages'], 'done': 1})
+
     def test_the_default_rally_settings_are_the_games_own(self):
         with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fixtures', 'saves', 'new-player.sav'), 'rb') as f:
             game = f.read()

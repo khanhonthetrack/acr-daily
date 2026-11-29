@@ -188,6 +188,38 @@ class Studio(unittest.TestCase):
         self.assertLess(vs['vmin'][1], vs['vmin'][0] + 1)
         self.assertIsNone(watchstudio.section_vs_leader(self.route, leader[1], live[:50], sec), 'not through it yet')
 
+    def test_tricky_window_animates_in_place(self):
+        """The tricky stretch's window: the same tree at every moment but for what the mod sets in place (spacers'
+        sizes, panels' alpha, words), so its opening and its slow motion never make the page again."""
+        import json
+        from acr_daily import ig_watch
+        runs = [self.run_(1, 0), self.run_(2, 0, slow_at=True)]
+        sec = watchstudio.key_sections(runs, self.route, n=1)[0]
+        vs = {'times': list(sec['times']), 'gap': sec['times'][1] - sec['times'][0], 'vmin': [72.0, 60.0]}
+        with tempfile.TemporaryDirectory() as d:
+            pic = watchstudio.section_draw(self.route, runs, dict(sec, times=vs['times']), ig_watch.POP_W - 24,
+                                           ig_watch.POP_H, d, faded=True)
+        if pic is None:
+            self.skipTest('no PIL')
+        v = {'vs': vs, 'sec': sec, 'pic': pic, 'name': 'D2'}
+        an = {'runs': runs}
+        fol = SimpleNamespace(name='D2')
+        LIVE = {'sp': ('w', 'h'), 'size': ('w', 'h'), 'box': ('a', 'bg'), 'txt': ('s', 'fg'), 'img': ('src',)}
+
+        def shape(n):
+            if isinstance(n, dict):
+                skip = LIVE.get(n.get('t'), ())
+                return {k: shape(x) for k, x in n.items() if k not in skip}
+            if isinstance(n, list):
+                return [shape(x) for x in n]
+            return n
+        trees = [ig_watch._tricky_window(v, an, age, fol, {}) for age in (0.0, 0.2, 0.5, 3.0, 30.0)]
+        shapes = {json.dumps(shape(t), sort_keys=True) for t in trees}
+        self.assertEqual(len(shapes), 1, 'only set-in-place values change')
+        self.assertGreater(trees[0]['c'][1]['w'], 0, 'slid in from the side')
+        self.assertEqual(trees[-1]['c'][1]['w'], 0)
+        self.assertLess(ig_watch._pop_len(v), ig_watch.POP_MAX_S + 0.01)
+
     def test_sectors_and_picture(self):
         runs = [self.run_(1, 0), self.run_(2, 0, slow_at=True)]
         marks = [(100, 1.0), (200, 2.0)]
