@@ -536,7 +536,7 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
     // every championship, the public ones (the list apps before 0043 offer to JOIN) apart from the private ones (asked
     // to join: 0043); every rally open or coming, public or private (a private one with a lock: its code lets a driver
     // in), soonest to close first (a banned maker's: listed to nobody)
-    // (a hidden one, unlisted: on no list but its members' own, below: 0057)
+    // (a hidden one, unlisted: on no list but its members' own, below: 0058)
     const [ch, ra] = await env.DB.batch([
       env.DB.prepare(`${listSql()} WHERE l.kind = 'league' AND l.unlisted = 0 ORDER BY l.official DESC, members DESC, l.created DESC LIMIT 400`).bind(now),
       env.DB.prepare(`${RALLY_SQL} WHERE l.kind = '${RALLY}' AND l.unlisted = 0 AND e.closes > ?1
@@ -599,7 +599,7 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
       WHERE l.owner = ? AND l.kind = '${RALLY}' AND e.closes > ?`).bind(me.steam_id, now).first();
     if (mineOpen.n >= LIMITS.ralliesPerOwner) return err(`you have ${LIMITS.ralliesPerOwner} rallies open or coming already`, 409);
     const v = c.value;
-    const hidden = b.hidden === true || b.hidden === 1;     // (0057: on no list, its code the only way in; private)
+    const hidden = b.hidden === true || b.hidden === 1;     // (0058: on no list, its code the only way in; private)
     const holder = await makeHolder(env, { kind: RALLY, name: v.name, owner: me.steam_id, members: [me.steam_id],
       pub: b.public !== false && !hidden, about: text(b.about, LIMITS.about), unlisted: hidden }, now);
     const r = await env.DB.prepare(`INSERT INTO league_events (league_id, season_id, name, rally, car, car_class, car_classes, rules,
@@ -615,7 +615,7 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
     const l = code && await env.DB.prepare(`SELECT id, kind, unlisted FROM leagues WHERE code = ? AND kind IN ('league', '${RALLY}')`).bind(code).first();
     if (!l) return err('no rally with that code', 404);
     // a championship's old code lets nobody in (0043): its page, where a driver joins a public one or asks to join; a
-    // hidden one's (0057) is the only way in
+    // hidden one's (0058) is the only way in
     if (l.kind !== RALLY && !l.unlisted) return json({ error: 'championships take no codes: join or ask to join on its page', id: l.id, kind: l.kind }, 410);
     const r = await addMember(env, l.id, me.steam_id, now);
     if (!r.ok) return r;
@@ -639,7 +639,7 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
     const l = await leagueRow(env, m[1]);
     if (!l || l.kind !== 'league') return err('no such league', 404);   // (a head-to-head's or a cup's holder: theirs)
     const role = await roleIn(env, l, me);
-    // a hidden one (0057): no such league to whoever isn't in it, unless they bring its code (its invite)
+    // a hidden one (0058): no such league to whoever isn't in it, unless they bring its code (its invite)
     if (!post && l.unlisted && !role && normCode(url.searchParams.get('code')) !== l.code) return err('no such league', 404);
     const action = m[2] || '';
     if (!action && !post) return leagueOut(env, l, role, me, url, now);
@@ -815,7 +815,7 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
     // ?code=: a private rally's invite code shows its results to whoever has it, as it lets a driver in (the public API
     // and its embeds: src/publicapi.js; its maker puts its results on their own page)
     const codeOk = !post && l.kind === RALLY && !l.public && !!l.code && normCode(url.searchParams.get('code')) === l.code;
-    // a hidden rally's or championship's event (0057): no such event to whoever isn't in it and has no code
+    // a hidden rally's or championship's event (0058): no such event to whoever isn't in it and has no code
     // (a POST: its own checks, the code in a join's body, a member's for the rest)
     if (!post && l.unlisted && !role && normCode(url.searchParams.get('code')) !== l.code) return err('no such event', 404);
     if (!action && !post) return eventView(env, ev, l, role, me, now, codeOk);
@@ -901,7 +901,7 @@ async function leagueOut(env, l, role, me, url, now) {
   const ownerName = (mem.results.find((x) => x.steam_id === l.owner) || {}).name || null;
   return json(await withTeams(env, {
     id: l.id, name: l.name, about: l.about, public: !!l.public, official: !!l.official, created: l.created, banner: bannerUrl(l.id, l.banner),
-    // hidden (0057): on no list; its staff get its invite (the code, the link /join/<code>), the only way in
+    // hidden (0058): on no list; its staff get its invite (the code, the link /join/<code>), the only way in
     hidden: !!l.unlisted, code: staff && l.unlisted ? showCode(l.code) : undefined,
     // an official league (src/officialleagues.js): ACR Daily's own, run by no driver
     owner: l.official ? { steamId: null, name: OFFICIAL_OWNER.name } : { steamId: l.owner, name: ownerName },
@@ -1051,7 +1051,7 @@ async function leagueAction(env, l, role, me, action, req, now, site, fetchFn) {
   if (action === 'edit') {
     const c = checkLeague({ ...b, name: b.name == null ? l.name : b.name, hidden: b.hidden == null ? !!l.unlisted : b.hidden });
     if (c.error) return err(c.error);
-    // (hidden, 0057: private whatever public says; shown again: as public says, or private)
+    // (hidden, 0058: private whatever public says; shown again: as public says, or private)
     const pub = c.value.hidden ? 0 : b.public == null ? (l.unlisted ? 0 : l.public) : c.value.public;
     await env.DB.prepare('UPDATE leagues SET name = ?, about = ?, public = ?, unlisted = ? WHERE id = ?')
       .bind(c.value.name, b.about == null ? l.about : c.value.about, pub, c.value.hidden, l.id).run();
@@ -1337,7 +1337,7 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
     // (written once the edit has passed its checks: a refused one changes nothing)
     const rallySync = async () => {
       if (l.kind !== RALLY) return;
-      const hidden = b.hidden == null ? !!l.unlisted : !!b.hidden;     // (0057: hidden is private too)
+      const hidden = b.hidden == null ? !!l.unlisted : !!b.hidden;     // (0058: hidden is private too)
       const pub = hidden ? 0 : b.public == null ? l.public : (b.public ? 1 : 0);
       await env.DB.prepare('UPDATE leagues SET name = (SELECT name FROM league_events WHERE id = ?), about = ?, public = ?, unlisted = ? WHERE id = ?')
         .bind(ev.id, b.about == null ? l.about : text(b.about, LIMITS.about), pub, hidden ? 1 : 0, l.id).run();

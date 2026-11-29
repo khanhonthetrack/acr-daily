@@ -475,7 +475,7 @@ export function joinPage(code, env) {
   var code=${JSON.stringify(code)};
   account().then(function(me){
     api('/api/leagues/code?code='+encodeURIComponent(code)).then(function(l){
-      if(l.kind==='league'&&!l.hidden){location.replace('/l/'+l.id);return}   // (a hidden one's: joined here, 0057)
+      if(l.kind==='league'&&!l.hidden){location.replace('/l/'+l.id);return}   // (a hidden one's: joined here, 0058)
       $('name').textContent=l.name;$('about').textContent=l.about||'';document.title=l.name+' · ACR Daily';showBanner($('banner'),l.banner);
       if(l.official)add($('kick'),' ',officialBadge());
       $('facts').innerHTML='';var f=el('div');add(f,el('span','k',${tq('Drivers')}),el('b',null,String(l.members)));$('facts').appendChild(f);
@@ -523,7 +523,7 @@ export function leaguePage(id, env, meta = {}) {
     else if(!l.me.owner){var lv=el('button','btn ghost small',${tq('Leave')});lv.onclick=function(){if(!confirm(F(${tq('Leave {0}?')},l.name)))return;
       api('/api/leagues/'+id+'/leave',{}).then(function(){location.href='/rallies'},function(e){msg('am',e.message)})};a.appendChild(lv)}
     if(l.me.staff){var ne=el('a','btn',${tq('New event')});ne.href='/l/'+id+'/new';a.appendChild(ne)}
-    // a hidden one (0057): its staff hand out its invite, the only way in
+    // a hidden one (0058): its staff hand out its invite, the only way in
     if(l.code){var iv=el('div','row');iv.style.width='100%';var link=location.origin+'/join/'+l.code;
       add(iv,el('span','code',l.code));var cl=el('button','btn ghost small',${tq('Copy invite link')});
       cl.onclick=function(){navigator.clipboard.writeText(link).then(function(){msg('am',F(${tq('Copied: {0}')},link),true)})};iv.appendChild(cl);
@@ -1412,7 +1412,7 @@ export function rallyNewPage(env) {
           '<label><input type="radio" name="rp" value="0"><span>${ts('Private: listed with a lock, drivers need its code')}</span></label>'+
           '<label><input type="radio" name="rp" value="h"><span>${ts('Hidden: on no list, only drivers with its link or code see it')}</span></label></div>';
         b.appendChild(f);$('ra').value=S.about;$('ra').oninput=function(){S.about=this.value};
-        // (hidden: 0057, on no list; its code, or its invite link with the code in it, the only way in)
+        // (hidden: 0058, on no list; its code, or its invite link with the code in it, the only way in)
         var vis=S.hidden?'h':S.pub?'1':'0';
         [].forEach.call(f.querySelectorAll('input[name=rp]'),function(x){x.checked=x.value===vis;x.onchange=function(){S.pub=this.value==='1';S.hidden=this.value==='h'}});
         var sv=el('button','btn',eventId?${tq('Save changes')}:${tq('Create the rally')});sv.style.marginTop='22px';sv.onclick=save;b.appendChild(sv);add(b,el('div','msg'));b.lastChild.id='fm'}});

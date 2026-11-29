@@ -59,7 +59,7 @@ export function describe(kind, row, now = Date.now()) {
   const listed = (k) => k === 'league' || k === 'event';   // (every championship and rally is listed: 0043)
   if (kind === 'event') {
     if (!row.public && !listed(row.league_kind)) return { url: `/e/${row.id}` };   // (a private 1V1's, a cup's: not told)
-    if (row.unlisted) return { url: `/e/${row.id}` };   // (a hidden rally's or championship's: not told, 0057)
+    if (row.unlisted) return { url: `/e/${row.id}` };   // (a hidden rally's or championship's: not told, 0058)
     let stages = 0;
     try { stages = JSON.parse(row.stages || '[]').length; } catch { stages = 0; }
     let classes = [];

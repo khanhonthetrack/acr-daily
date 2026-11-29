@@ -1,4 +1,4 @@
-// Hidden rallies and championships (0057, the user 29 Nov 2026): on no list (the leagues' and rallies' lists, the app's
+// Hidden rallies and championships (0058, the user 29 Nov 2026): on no list (the leagues' and rallies' lists, the app's
 // events), their pages and events "no such ..." to whoever isn't in them, joined by their code alone. On a real SQLite
 // (schema.sql) through a stand-in for D1.
 import test from 'node:test';
