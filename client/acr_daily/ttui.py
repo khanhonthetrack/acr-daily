@@ -982,31 +982,6 @@ class TimeTrialUI:
             return j.message, '', ('standby', stage, 0, 0, _('At the Service Park: START STAGE'), c.MUTED)
         return (j.message, '', ('standby', stage, 0, 0, _('TT%d: Rally Weekend › START RALLY') % slot, c.MUTED))
 
-    def _tt_widget_view(self, f):
-        """What the optional displays show while the timer window is the time trial's (its ghosts: the leader, the
-        driver just ahead, my best), else None (app._render_widgets)."""
-        slot = self._tt_focus(f)
-        if slot is None:
-            return None
-        t = self.tt[slot]
-        j, gs = t.get('judge'), t.get('ghosts')
-        running = bool(j and j.state == 'running')
-        my_idx = j._max_idx if running else 0
-        my_total = j.total_ms if running else 0
-        entries = [e for e in (t.get('board') or {}).get('entries', []) if e.get('totalMs') is not None]
-        me = self.s.get('steamId')
-        me_run = next((e['runId'] for e in entries if e.get('steamId') == me), None)
-        p1_run = entries[0]['runId'] if entries else None
-        picked = gs.pick(my_idx, my_total, me_run, p1_run) if gs else []
-        cols, c = t.get('live_colours') or {}, _c()
-        live_now = [x for x in t.get('live') or [] if x.get('state') == 'live']
-        return {'slot': slot, 'label': 'TT%d' % slot, 'running': running, 'splits': j.split_at if j else [],
-                'progress': j.progress if running else (0.0 if j else None),
-                'ghosts': [(lab, kind, g.progress_at(my_total), gap if running else None) for lab, kind, g, gap in picked],
-                'gap_p1': j.gap_ms if running else None, 'p1_name': t.get('ghost_name'),
-                'others_prog': [(c.shown_name(x), cols.get(str(x.get('steamId')), widgets.FG2), x.get('progress') or 0.0,
-                                 x.get('avatar')) for x in live_now]}
-
     def _tt_footer(self):
         """The footer's closing time while the tab is open: '   ·   time trial closes in 3 d 4 h', else ''."""
         info = self.tt_info or {}

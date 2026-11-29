@@ -62,6 +62,7 @@ def load():
     if isinstance(s.get('overlay'), dict):
         for k in OLD_OVERLAY:                  # (the windows over the game's settings: gone in 0.1.6)
             s['overlay'].pop(k, None)
+    s.pop('widgets', None)                     # (the display windows' own: the strip and the delta, gone 29 Nov 2026)
     return s
 
 

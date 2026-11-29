@@ -49,7 +49,7 @@ RUNNING = ('live', 'live_off', 'rec')
 COUNTS = {'live': 'good', 'rec': 'good', 'ready': 'good', 'finished': 'soft', 'live_off': 'off', 'ready_off': 'off',
           'dnf': 'bad', 'invalid': 'bad'}
 GATE_ROWS = 3
-GHOSTS = {'p1': '#F4F4F5', 'ahead': '#5BA8FF', 'me': '#B48CFF', 'field': '#A1A1AA'}   # (as the stage strip's: widgets.GHOST)
+GHOSTS = {'p1': '#F4F4F5', 'ahead': '#5BA8FF', 'me': '#B48CFF', 'field': '#A1A1AA'}
 LOGO_DIR = 'hud'              # next to the settings: the pictures the mod loads (a series' logo), copied there once
 
 

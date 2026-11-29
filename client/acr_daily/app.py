@@ -78,7 +78,7 @@ AIDS_HEAD = _('DRIVING AIDS NOT ALLOWED')
 AIDS_LINE = _("Doesn't count · driving aids not allowed")
 # Rule of thumb (the user, 19 Nov 2026): during a stage, switching to anything the event doesn't allow is a DNF (a change
 # it allows is fine: _watch_run); said before the start, on the start line's note
-DURING_LINE = _("On the stage, switching to anything the event doesn't allow is a DNF")
+DURING_LINE = _("Switching on a driving aid that isn't allowed is a DNF")   # (the only thing the game's pause menu can change there)
 STAGE_HEAD = _('THIS STAGE COUNTS')
 STAGE_RULES = (DURING_LINE, _('Restart or quit is a DNF'))
 # The pre-start check (the user, 25 Nov 2026: "the user before running the stage should know that it will be a dnf
@@ -682,19 +682,9 @@ class Overlay:
         self.p_pb = tk.Label(self.panel, text='', fg=MUTED, bg=BG, anchor='w')
         self.p_pb.pack(anchor='w', fill='x', pady=(2, 0))
         self._fonts()
-        self.win.update_idletasks()
-        self.win.geometry('+%d+%d' % widgets.fit_on_screen(o.get('x', 60), o.get('y', 60), self.win.winfo_reqwidth(),
-                                                           self.win.winfo_reqheight()))
-        alert = (self.alert, self.alert_bar, self.alert_box, self.alert_head, self.alert_list) + \
-            tuple(w for r in self.alert_rows for w in r)
-        for w in (self.win, body, row, self.time, self.line, self.pen) + self._head + alert:
-            w.bind('<ButtonPress-1>', self._press)
-            w.bind('<B1-Motion>', self._drag)
-            w.bind('<ButtonRelease-1>', self._release)
-            w.bind('<Button-3>', self._menu)
-        self.win.update_idletasks()
-        self.set_locked(True)
-        self.win.withdraw()                          # (never on the screen since 0.1.6: show)
+        # (never on the screen since 0.1.6: the game draws what it says, snapshot; its dragging, locking and menu are
+        # gone, 29 Nov 2026)
+        self.win.withdraw()
 
     def _fonts(self):
         s = self.scale
@@ -725,43 +715,12 @@ class Overlay:
             gap.configure(font=(FONT_C, int(13 * s)))
         self.p_pb.configure(font=(FONT_C, int(11 * s)))
 
-    def _press(self, e):
-        self._off = (e.x_root - self.win.winfo_x(), e.y_root - self.win.winfo_y())
-
-    def _drag(self, e):
-        if widgets.WINDOWS:
-            self.win.geometry('+%d+%d' % (e.x_root - self._off[0], e.y_root - self._off[1]))
-
-    def _release(self, _e):
-        o = self.app.s['overlay']
-        o['x'], o['y'] = self.win.winfo_x(), self.win.winfo_y()
-        settings.save(self.app.s)
-
-    def _menu(self, e):
-        m = tk.Menu(self.win, tearoff=0)
-        m.add_command(label=_('Bigger'), command=lambda: self.resize(1.15))
-        m.add_command(label=_('Smaller'), command=lambda: self.resize(1 / 1.15))
-        m.add_command(label=_('Hide'), command=lambda: self.app.toggle_overlay(False))
-        m.tk_popup(e.x_root, e.y_root)
-
     def resize(self, k):
         self.scale = max(0.6, min(3.0, self.scale * k))
         self.app.s['overlay']['scale'] = round(self.scale, 2)
         settings.save(self.app.s)
         self._fonts()
         self.app._overlay_buttons()           # (its size on the settings page)
-
-    def set_locked(self, locked):
-        """Locked = clicks go through to the game (WS_EX_TRANSPARENT | WS_EX_LAYERED)."""
-        try:
-            hwnd = ctypes.windll.user32.GetParent(self.win.winfo_id())
-            GWL_EXSTYLE, LAYERED, TRANSPARENT, NOACTIVATE = -20, 0x80000, 0x20, 0x08000000
-            style = ctypes.windll.user32.GetWindowLongW(hwnd, GWL_EXSTYLE) | LAYERED | NOACTIVATE
-            style = style | TRANSPARENT if locked else style & ~TRANSPARENT
-            ctypes.windll.user32.SetWindowLongW(hwnd, GWL_EXSTYLE, style)
-        except Exception:
-            pass
-        self.win.configure(highlightthickness=0 if locked else 2, highlightbackground=YEL)
 
     def show_standing(self, title, st, pb_label=_('vs your best today')):
         """st: standings.standing(...) result, or None to hide the panel. pb_label: the last line's words (the time
@@ -896,14 +855,6 @@ class Overlay:
         if self.prog.itemcget(self._prog_fill, 'fill') != colour:
             self.prog.itemconfigure(self._prog_fill, fill=colour)
 
-    def show(self, on):
-        """(Never on the screen since 0.1.6, widgets.WINDOWS: the game draws what it says, snapshot.)"""
-        if on and widgets.WINDOWS:
-            self.win.deiconify()
-            self.win.attributes('-topmost', True)
-        else:
-            self.win.withdraw()
-
     def snapshot(self):
         """What the timer says now, as drawn (shown or hidden: the displays in the game, ingamehud.py, say it either
         way): {status, badge (text, colour, background), title, time (text, colour), ms (the time's own ms), running
@@ -1026,8 +977,6 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         self._place_window()
         self.root.bind('<Configure>', self._layout_soon, add='+')   # (narrower, wider: _layout)
         self.overlay = Overlay(self)
-        self.widgets = {k: cls(self, k) for k, cls in widgets.CLASSES.items()}   # optional displays
-        self._widget_buttons()
         from . import watch as watch_mod
         self.watch = watch_mod.Watch(self)               # WATCH: the camera on another driver live (watch.py)
         self.ghostcars = ghostui.GhostOverlay(self)     # ghost cars on the road (a test, ghostui.py)
@@ -1037,7 +986,6 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         # (no "Getting started" box: 0.2 opens on the launcher, and the game's pages say what each part is)
         self.open_home()                          # (where the app opens: HOME, its tiles; homeui.py)
         self._gate_check()                         # (not signed in: Steam first, over it all; signinui.py)
-        self._wtick = 0
         self.root.protocol('WM_DELETE_WINDOW', self.quit)
 
         self.update_msg = ''
@@ -1452,13 +1400,6 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
     def save_settings(self):
         settings.save(self.s)
 
-    def toggle_widget(self, key):
-        w = self.widgets[key]
-        w.cfg['visible'] = not w.cfg.get('visible')
-        settings.save(self.s)
-        w.show(w.cfg['visible'] and getattr(self, '_ov_ok', {}).get(key, self._ov_allowed))
-        self._widget_buttons()
-
     def toggle_auto_drive(self):
         on = not self.s.get('autoDrive', False)
         if on:
@@ -1840,14 +1781,13 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         if g and getattr(getattr(self, 'watch', None), 'on', False):
             g = dict(g, side=True)                 # (watching meanwhile: small, at the side, the broadcast kept clear)
         logo =ingamehud.logo_file(settings.DIR, photos.SERIES_DIR, g.get('series')) if g else None
-        view = getattr(self, '_hud_view', None) if self._widget_on('strip') and not menus else None
         brand = ingamehud.brand_file(settings.DIR) if ov else None
         if ov is not None:
             line = ov.get('line')
             ov = dict(ov, mode=getattr(self, '_mode_shown', None), strip=not menus,   # (the game's mode: its own chip)
                       line=line if line and str(line[0]).strip() else self._strip_line(ov))
         nextcard.set_keys(self.ingame_keys())
-        feed.write(ingamehud.panels(ov, g, logo, view, self.ingame_place(), o.get('scale', 1.0), getattr(self, '_hud_pos', None),
+        feed.write(ingamehud.panels(ov, g, logo, None, self.ingame_place(), o.get('scale', 1.0), getattr(self, '_hud_pos', None),
                                     bool(o.get('inGameClock')), brand, cards=self._ingame_cards()), now)
 
     def _on_stage(self):
@@ -1906,25 +1846,16 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         return False
 
     def _apply_visibility(self, f):
-        """The displays allowed now (_overlays_allowed): what the game draws (_ingame_feed) and what the app fetches
-        for them (_others_shown). Their windows are never on the screen (0.1.6: widgets.WINDOWS). The next-daily card
-        goes once a run's clock runs (DRIVE on it would end the run)."""
+        """The displays allowed now (_overlays_allowed): what the game draws (_ingame_feed). The next-daily card goes once
+        a run's clock runs (DRIVE on it would end the run)."""
         allowed = self._overlays_allowed(f)
         running = self._clock_running()
         if (allowed, running) != self._ov_state:
             self._ov_state = (allowed, running)
             self._ov_allowed = allowed
-            self._ov_ok = {k: allowed for k in self.widgets}
-            self.overlay.show(False)
-            for w in self.widgets.values():
-                w.show(False)
         card = getattr(self, 'next_card', None)
         if running and card is not None and card.alive:
             card.close()                           # (a run started with it still up: DRIVE on it would end the run)
-
-    def _widget_buttons(self):
-        """The displays' switches on the settings page (settingsui.py), as they are."""
-        self._draw_switches()
 
     def toggle_ghosts(self):
         cfg = ghostui.config(self.s)
@@ -3726,10 +3657,6 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         try:
             self._apply_visibility(f)
             self._render(f)
-            self._wtick += 1
-            if self._wtick % 2 == 0:          # the optional displays: 10 times a second
-                self._render_widgets(f)
-            self._keep_on_top(now)
             self._measure(f, now)
         except Exception:   # a display bug must never stop the run being judged
             import traceback
@@ -3807,7 +3734,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         screen = self._game_screen()
         if screen is False or screen is None:
             return 'window' if screen is False else 'unknown'
-        wins = [self.overlay.win] + [w.win for w in self.widgets.values()]
+        wins = [self.overlay.win]
         ghosts = getattr(self, 'ghostcars', None)
         if ghosts is not None and getattr(ghosts, 'win', None) is not None:
             wins.append(ghosts.win)
@@ -3815,15 +3742,6 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         if card is not None and card.alive:
             wins.append(card.win)
         return 'over' if any(w.winfo_ismapped() and widgets.over(w, screen) for w in wins) else 'clear'
-
-    def _keep_on_top(self, now):
-        """The timer and the displays back over the game if it has come over them, looked at every ON_TOP_S (not set
-        on every tick: widgets.keep_on_top)."""
-        if now - getattr(self, '_top_at', -1e9) < widgets.ON_TOP_S:
-            return
-        self._top_at = now
-        for w in [self.overlay] + list(self.widgets.values()):
-            widgets.keep_on_top(w.win)
 
     def _render(self, f):
         ch = self.challenge
@@ -4444,9 +4362,11 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         threading.Thread(target=go, daemon=True).start()
 
     def _others_shown(self):
-        """Is the display that shows the other drivers (the stage strip) on screen?"""
-        shown = getattr(self, '_ov_ok', {}).get('strip', getattr(self, '_ov_allowed', True))
-        return bool(shown and self.widgets['strip'].cfg.get('visible'))
+        """Are the other drivers on a stage shown now? The in-game EVENTS cards' WATCH · N LIVE, while their DAILIES or
+        TIME TRIAL page is open. (Was the stage strip window's switch, a window never shown since 0.1.6: drivers who had
+        it on fetched them all the time, the others never got the count; 29 Nov 2026.)"""
+        ig = getattr(self, 'ingame_app', None)
+        return bool(ig is not None and ig.shown and ig.tab in ('daily', 'tt'))
 
     def _live_every_s(self):
         """How often to fetch who else is on the active daily's stage, for the displays: the server's livePollS while
@@ -4497,52 +4417,6 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         chosen = {str(x.get('steamId')): x['look']['color'] for x in drivers if (x.get('look') or {}).get('color')}   # (the shop)
         d['live_colours'] = widgets.colours([x.get('steamId') for x in drivers], chosen)   # same set as the website
         d['live'] = [x for x in drivers if x.get('steamId') != self.s.get('steamId')]
-
-    def _render_widgets(self, f):
-        """What the optional displays show, for the active daily."""
-        vis = {k: w for k, w in self.widgets.items() if w.cfg.get('visible')}
-        if not vis:
-            return
-        view = self._league_widget_view(f)          # following a league event: its stage
-        if view is None:
-            view = self._tt_widget_view(f)          # a time trial stage (ttui.py)
-        self._hud_view = view                       # (the stage strip in the game: ticks under its km bar, ingamehud.py)
-        if view is not None:
-            for w in vis.values():
-                try:
-                    w.render(view)
-                except Exception:
-                    import traceback
-                    traceback.print_exc()
-            return
-        d = self.dailies.get(self.active) or {}
-        j, ch, gs = d.get('judge'), d.get('ch') or {}, d.get('ghosts')
-        running = bool(j and j.state == 'running')
-        my_idx = j._max_idx if running else 0
-        my_total = j.total_ms if running else 0
-        entries = [e for e in (d.get('board') or {}).get('entries', []) if e.get('totalMs') is not None]
-        me = self.s.get('steamId')
-        me_run = next((e['runId'] for e in entries if e.get('steamId') == me), None)
-        p1_run = entries[0]['runId'] if entries else None
-        picked = gs.pick(my_idx, my_total, me_run, p1_run) if gs else []
-        cols = d.get('live_colours') or {}
-        live_now = [x for x in d.get('live') or [] if x.get('state') == 'live']
-        view = {
-            'slot': ch.get('slot'), 'running': running,
-            'splits': j.split_at if j else [],
-            'progress': j.progress if running else (0.0 if j else None),
-            'ghosts': [(lab, kind, g.progress_at(my_total), gap if running else None) for lab, kind, g, gap in picked],
-            'gap_p1': j.gap_ms if running else None, 'p1_name': d.get('ghost_name'),
-            'others_prog': [(shown_name(x), cols.get(str(x.get('steamId')), widgets.FG2), x.get('progress') or 0.0, x.get('avatar'))
-                            for x in live_now],
-        }
-        self._hud_view = view
-        for w in vis.values():
-            try:
-                w.render(view)
-            except Exception:
-                import traceback
-                traceback.print_exc()
 
     def _send_live(self, slot, j, f, state):
         """Our position for the website's live map (every liveSendS while on stage, plus start / finish / DNF). With a

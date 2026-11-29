@@ -144,13 +144,13 @@ class ServerLoad(unittest.TestCase):
     """How often the app asks the server: other drivers' positions (_live_every_s) and the once-a-minute round
     (periodic)."""
 
-    def app(self, shown=('strip',)):
+    def app(self, shown=True, tab='daily'):
         from acr_daily.app import App
         from acr_daily.judge import Judge
         a = App.__new__(App)
         a._ov_allowed = True
         a.s = {'token': 't' * 64, 'steamId': '7'}
-        a.widgets = {k: mock.Mock(cfg={'visible': k in shown}) for k in ('strip', 'delta')}
+        a.ingame_app = mock.Mock(shown=shown, tab=tab)     # (the others shown: the in-game EVENTS cards, WATCH · N LIVE)
         ch = {'id': 'd/1', 'slot': 1, 'track': 'Alsace Forêt', 'car': 'Hyundai i20 N Rally2', 'route': [[0, 0], [100, 0]]}
         a.active = 1
         a.dailies = {1: {'ch': ch, 'judge': Judge(ch)}}
@@ -178,10 +178,8 @@ class ServerLoad(unittest.TestCase):
         self.assertIsNone(a._live_every_s())        # driving: they come back with our own position
         a.s['token'] = ''
         self.assertEqual(a._live_every_s(), TIMING['livePollS'])           # ...unless we send none (signed out)
-        a._ov_allowed = False                                              # displays hidden ('only on the daily')
-        self.assertIsNone(a._live_every_s())
-        self.assertIsNone(self.app(shown=('delta',))._live_every_s())       # no display that shows other drivers
-        self.assertIsNone(self.app(shown=())._live_every_s())
+        self.assertIsNone(self.app(tab='ranked')._live_every_s())           # another page of the game's: not shown
+        self.assertIsNone(self.app(shown=False)._live_every_s())            # the pages closed
 
     def test_no_positions_asked_for_with_the_game_closed(self):
         import time
@@ -225,7 +223,7 @@ class ServerLoad(unittest.TestCase):
             a._send_live(1, j, Frame(0.0, 1, 1000, 1.0, 2.0, 80.0, 'Hyundai i20 N Rally2', 'Alsace Forêt'), 'live')
         self.assertTrue(a.api.live.call_args.args[0]['others'])
         self.assertEqual([x['name'] for x in a.dailies[1]['live']], ['osiek'])       # not us
-        a.widgets['strip'].cfg['visible'] = False                                  # nothing shows them: not asked
+        a.ingame_app.shown = False                                                 # nothing shows them: not asked
         with mock.patch('acr_daily.app.threading.Thread', side_effect=lambda target, daemon: mock.Mock(start=target)):
             a._send_live(1, j, Frame(0.0, 1, 2000, 1.0, 2.0, 80.0, 'Hyundai i20 N Rally2', 'Alsace Forêt'), 'live')
         self.assertFalse(a.api.live.call_args.args[0]['others'])
@@ -271,36 +269,6 @@ class Avatars(unittest.TestCase):
         self.assertEqual(r.size, (16, 16))
         self.assertEqual(r.getpixel((0, 0))[3], 0)        # corners see-through
         self.assertEqual(r.getpixel((8, 8))[3], 255)      # middle solid
-
-    def test_every_display_draws_other_drivers(self):
-        """All overlays render with drivers on stage, with and without an avatar (no window shown)."""
-        import tkinter as tk
-        from acr_daily import avatars, widgets
-        try:
-            root = tk.Tk()
-        except tk.TclError:
-            self.skipTest('no display')
-        root.withdraw()
-        try:
-            app = mock.Mock()
-            app.root = root
-            app.s = {'overlay': {'locked': True}, 'widgets': {}}
-            if avatars.Image is not None:     # a ready avatar, as if downloaded
-                avatars._raw['http://x/a.jpg'] = avatars.Image.new('RGBA', (64, 64), (0, 128, 255, 255))
-            drivers = [{'steamId': '1', 'name': 'osiek', 'x': 50.0, 'z': 0.0, 'progress': 0.4, 'state': 'live', 'avatar': 'http://x/a.jpg'},
-                       {'steamId': '2', 'name': 'IndyCheck', 'x': 80.0, 'z': 0.0, 'progress': 1.0, 'state': 'finished'}]
-            cols = colours(['1', '2'])
-            view = {'slot': 1, 'running': True, 'splits': [0.25, 0.5, 0.75], 'progress': 0.3, 'ghosts': [], 'gap_p1': 1200,
-                    'p1_name': 'osiek', 'others_prog': [(x['name'], cols[x['steamId']], x['progress'], x.get('avatar')) for x in drivers]}
-            self.assertEqual(sorted(widgets.CLASSES), ['delta', 'strip'])   # (the mini map and the live field: gone)
-            for key, cls in widgets.CLASSES.items():
-                w = cls(app, key)
-                w.render(view)
-                self.assertGreaterEqual(len(w.c.find_all()), 2, key)
-                if avatars.Image is not None and key == 'strip':
-                    self.assertTrue(any(w.c.type(i) == 'image' for i in w.c.find_all()), key + ' shows the avatar')
-        finally:
-            root.destroy()
 
 
 class NextDaily(unittest.TestCase):

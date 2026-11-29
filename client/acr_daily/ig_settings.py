@@ -81,13 +81,11 @@ def replays_panel(a):
     o = replays.opts(a.s)
     keeps = [(str(n), str(n)) for n in (25, 50, 100, 250, 500)]
     return panel(_('Replays'),
-                 setting(_('Keep a replay of every run'), _('On this PC, to watch again in the game, send or share. '
-                                                            'A counted run\'s replay can prove a finish the game lost.'),
+                 setting(_('Keep a replay of every run'), _('Kept on this PC to watch, send or share. Can prove a finish the game lost.'),
                          switch('rpl_on', o['on'])),
                  setting(_('How many'), _('The newest are kept; starred ones and ones sent to you never go.'),
                          under=choices('rpl_keep', keeps, str(o['keep']))),
-                 setting(_("Stewards' requests"), _("A rally's stewards may ask for a stage's replay: sent by itself, "
-                                                    'or asked first on the REPLAY page.'),
+                 setting(_("Stewards' requests"), _("Stewards may ask for a stage's replay: send it by itself, or ask me first."),
                          under=choices('rpl_send', [('auto', _('SEND BY ITSELF')), ('ask', _('ASK ME FIRST'))], o['send'])))
 
 
@@ -155,14 +153,7 @@ def timer_panel(a, o):
 
 
 def displays_panel(a):
-    from . import widgets
-    words = {'strip': _('The stage from the start (bottom) to the finish (top): your car, the ghosts and the drivers on it '
-                        'right now.'),
-             'delta': _('Your gap to P1, and whether you are gaining or losing over the last 10 s.')}
-    rows = [setting(widgets.LABELS[key], words.get(key, ''),
-                    row(choice('widget', key + '-on', _('ON'), a._widget_on(key), GOOD),
-                        choice('widget', key + '-off', _('OFF'), not a._widget_on(key), SOFT, pad=[6, 0, 0, 0])))
-            for key in widgets.SHOWN]
+    rows = []
     on = a.ghost_cars_on()
     under = None
     if on:
@@ -348,10 +339,6 @@ def click(ig, action, arg):
             _capture_wait(ig)
         elif what == 'clear':
             cb.clear(which)
-    elif action == 'widget':
-        key, _sep, state = (arg or '').partition('-')
-        if key in (getattr(a, 'widgets', None) or {}) and (state == 'on') != a._widget_on(key):
-            a.toggle_widget(key)
     elif action == 'ghosts':
         set_ghosts(a, on)
     elif action == 'chat':                           # (RANKED's chat on the stage: ig_chat.py)

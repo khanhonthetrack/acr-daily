@@ -125,8 +125,7 @@ def _lobby_part(ig, cp, d):
     if l and l.get('state') == 'started':
         driver = cp.role() == 'driver'
         say = (_('Your stage is on. Drive it: your co-driver watches your car from inside it and reads the notes.')
-               if driver else _('Your driver\'s stage is on. You watch from inside their car: Up / Down move through '
-                                'the notes (Left / Right: five at a time).'))
+               if driver else _("Your driver's stage is on. Up / Down: the notes (Left / Right: five at a time)."))
         go = primary(tab_id(TAB, 'go'), _('DRIVE  ›') if driver else _('TO THE CAR  ›'))
         warn = _('Leaving now is a DNF for the crew.') if driver else _('Your driver can finish without you.')
         return box(col(kicker(_('On the stage'), fg=COLOUR), txt(say, 19, 'medium', SOFT, wrap=True, pad=[0, 6, 0, 0]),
@@ -293,8 +292,7 @@ def settings_panel(ig):
                  setting(_('Push to talk'), _('The key (click to change it), and a wheel or pad button (click, then press '
                                               'the button).'), under=keys) if c['talk'] == 'ptt' else None,
                  setting(_('Your partner\'s volume'), None, volume),
-                 setting(_('Rally intercom'), _('Your partner\'s voice as a crew hears it in their helmets: narrow and punchy, '
-                                              'a click as they start, a hiss as they stop.'),
+                 setting(_('Rally intercom'), _('Your partner sounds like a helmet intercom: a click to start, a hiss to stop.'),
                          under=row(choice('radio', 'on', _('ON'), c['radio']), sp(6), choice('radio', 'off', _('OFF'), not c['radio']))),
                  txt(_('Use headphones: your speakers in your partner\'s microphone come back as an echo.'), 15, 'medium',
                      MUTED, wrap=True, pad=[0, 14, 0, 0]))

@@ -96,17 +96,6 @@ class BackOnTop(unittest.TestCase):
             self.assertFalse(widgets.keep_on_top(win))
         win.attributes.assert_not_called()
 
-    def test_the_app_looks_twice_a_second_not_every_tick(self):
-        a = App.__new__(App)
-        a.overlay = mock.Mock()
-        a.widgets = {'strip': mock.Mock(), 'delta': mock.Mock()}
-        with mock.patch.object(widgets, 'keep_on_top') as keep:
-            for i in range(20):                                     # one second of ticks, 50 ms apart
-                a._keep_on_top(1000.0 + i * 0.05)
-        self.assertEqual(keep.call_count, 2 * 3)                    # at 0 and 0.5 s: the timer and both displays
-        self.assertEqual({c.args[0] for c in keep.call_args_list},
-                         {a.overlay.win, a.widgets['strip'].win, a.widgets['delta'].win})
-
 
 class TimerNotRaisedEachTick(unittest.TestCase):
     def test_render_leaves_the_order_of_windows_alone(self):
@@ -122,7 +111,6 @@ class TimerNotRaisedEachTick(unittest.TestCase):
                     ov.render('live', 'SS1 · ALSACE FORÊT', 1000 + 50 * i, 0, 'vs #1  +0.%02d' % i)
                 self.assertEqual(topmost_calls(attributes), [])
             self.assertEqual(ov.time.cget('text'), '0:02.95')
-            ov.show(True)                                           # shown: put on top, once
             ov.win.destroy()
         finally:
             root.destroy()
@@ -269,7 +257,6 @@ class NoWindowsOverTheGame(unittest.TestCase):
         a._ov_allowed, a._ov_state, a.next_card = True, None, None
         a._mod_pulse = mock.Mock(alive=mock.Mock(return_value=False))     # (the game mod not running)
         a.overlay = mock.Mock(win='timer')
-        a.widgets = {k: mock.Mock(win=k, cfg={'visible': True}) for k in ('strip', 'delta')}
         return a
 
     def frame(self, clock=0, track=None):
@@ -280,12 +267,6 @@ class NoWindowsOverTheGame(unittest.TestCase):
         j.state, j.paused = 'running', paused
         return j
 
-    @staticmethod
-    def shown(a):
-        out = {'timer': a.overlay.show.call_args.args[0]} if a.overlay.show.called else {}
-        out.update({k: w.show.call_args.args[0] for k, w in a.widgets.items() if w.show.called})
-        return out
-
     def test_the_old_settings_dropped(self):
         with tempfile.TemporaryDirectory() as d, mock.patch.object(settings, 'DIR', d):
             with open(os.path.join(d, 'settings.json'), 'w', encoding='utf-8') as f:
@@ -295,27 +276,25 @@ class NoWindowsOverTheGame(unittest.TestCase):
         self.assertEqual(s['overlay'], {'scale': 1.3, 'visible': True, 'onlyOnDaily': True})
         self.assertFalse(widgets.WINDOWS)
 
-    def test_never_on_the_screen_allowed_or_not(self):
+    def test_what_is_allowed_and_who_is_fetched(self):
         a = self.app()
         a._apply_visibility(self.frame())                            # on the daily's start line: allowed
-        self.assertEqual(self.shown(a), {'timer': False, 'strip': False, 'delta': False})
         self.assertTrue(a._ov_allowed)
-        self.assertTrue(a._others_shown())                           # (the strip in the game: the others asked for)
         a._apply_visibility(None)                                    # no stage loaded: not allowed
         self.assertFalse(a._ov_allowed)
-        self.assertEqual(self.shown(a), {'timer': False, 'strip': False, 'delta': False})
         b = self.app(only=False)
         b._apply_visibility(None)                                    # 'Only on a stage' off: allowed anywhere
         self.assertTrue(b._ov_allowed)
-        self.assertEqual(self.shown(b), {'timer': False, 'strip': False, 'delta': False})
-
-    def test_the_windows_never_shown(self):
-        win = mock.Mock()
-        w = widgets.Widget.__new__(widgets.Widget)
-        w.win = win
-        w.show(True)
-        win.deiconify.assert_not_called()
-        win.withdraw.assert_called_once()
+        # the other drivers fetched only while they are shown: the in-game EVENTS cards (WATCH · N LIVE)
+        self.assertFalse(a._others_shown())
+        a.ingame_app = mock.Mock(shown=True, tab='daily')
+        self.assertTrue(a._others_shown())
+        a.ingame_app.tab = 'tt'
+        self.assertTrue(a._others_shown())
+        a.ingame_app.tab = 'ranked'
+        self.assertFalse(a._others_shown())
+        a.ingame_app.shown, a.ingame_app.tab = False, 'daily'
+        self.assertFalse(a._others_shown())
 
     def test_the_next_daily_card_goes_when_a_run_starts(self):
         a = self.app()

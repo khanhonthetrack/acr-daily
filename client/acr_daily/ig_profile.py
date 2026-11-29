@@ -378,8 +378,7 @@ def own_daily(ig, shop):
     """A daily of one's own (profileui._render_own_daily): its fields picked from lists, then the window's _own_daily."""
     dd = shop.get('daily') or {}
     mine = dd.get('mine') or []
-    lines = [note(_('SS%s of a day of your choice: its stage, car, weather and time of day. It names you ("set by"). '
-                    'One at a time; change it for free until two days before.') % dd.get('slot', 1))]
+    lines = [note(_('Set SS%s of a day you pick: stage, car, weather and time. Shows your name. Free changes until two days before.') % dd.get('slot', 1))]
     for x in mine:
         lines.append(txt(_('Yours: %s · %s · %s%s') % (x['date'], x.get('track'), x.get('car'),
                                                        '' if x.get('editable') else (' ' + _('(fixed now)'))),
@@ -404,7 +403,7 @@ def part_customize(ig, d):
     me = d.get('me') or {}
     look = d.get('look') or {}
     draft = m['name'] if 'name' in m else (me.get('customName') or '')
-    name = [note(_('Your name on the timing sheets, the live maps and your page. One change a week; your Steam name is %s.')
+    name = [note(_('Shown on timing sheets, live maps and your page. One change a week (Steam name: %s).')
                  % (me.get('steamName') or '–')),
             row(box(edit(tab_id(TAB, 'name'), draft, _('Your name'), fill=1), bg=PANEL2, p=[12, 8, 12, 8], r=2, ol=LINE2,
                     fill=1), sp(12), primary(tab_id(TAB, 'save_name'), _('SAVE'), va='c'), pad=[0, 12, 0, 0])]
@@ -427,8 +426,7 @@ def part_customize(ig, d):
                quiet(tab_id(TAB, 'steam_pic'), _('USE MY STEAM PICTURE'), pad=[12, 0, 0, 0]) if me.get('ownAvatar') else None,
                pad=[0, 12, 0, 0])
     picture = row(portrait(d.get('avatar'), 100, hexc((look.get('frame') or {}).get('color'))), sp(20),
-                  col(note(_('Your picture on your page, the timing sheets and the live maps: a square one is best (it is '
-                             'cut square from the middle).')), acts, fill=1, va='c'))
+                  col(note(_('Shown on your page, timing sheets and live maps. Square works best.')), acts, fill=1, va='c'))
     left = col(panel(_('Name'), *name), panel(_('Flag'), *flags, pad=[0, 16, 0, 0]))
     right = col(panel(_('Picture'), picture), panel(_('Your look'), *worn_rows(ig, d),
                                                     right=link(tab_id(TAB, 'part', 'shop'), _('Shop  ›')),

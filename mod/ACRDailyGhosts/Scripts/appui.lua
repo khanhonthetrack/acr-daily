@@ -40,6 +40,11 @@ local Z = 400                    -- over the game's menus and our other displays
 
 local function log(fmt, ...) print(TAG .. string.format(fmt, ...) .. "\n") end
 log("loaded")
+local DEV_LOG = false             -- (testing, app-dev.on: why each page was drawn again, in the log)
+do
+    local f = io.open(DIR .. "app-dev.on", "r")
+    if f then f:close() DEV_LOG = true end
+end
 
 -- ---------------------------------------------------------------------- JSON (the app's pages)
 local json_decode
@@ -505,9 +510,10 @@ local function shape(n, out)
     for k in pairs(n) do keys[#keys + 1] = k end
     table.sort(keys, function(a, b) return tostring(a) < tostring(b) end)
     local words = n.t == "txt" or (n.t == "btn" and n.s ~= nil)
+    local inplace = SET_IN_PLACE[n.t]
     out[#out + 1] = "{"
     for _, k in ipairs(keys) do
-        if not (words and k == "s") and not (n.lv and LIVE_KEYS[k]) then
+        if not (words and k == "s") and not (n.lv and LIVE_KEYS[k]) and not (inplace and inplace[k]) then
             out[#out + 1] = tostring(k) .. "="
             shape(n[k], out)
             out[#out + 1] = ","
@@ -520,10 +526,15 @@ end
 -- A node marked lv (live: WATCH's broadcast, a speedometer's bars, 21 Nov 2026): its size, colours and alpha left out
 -- of its shape too, and set in place (P.lives, in the order lives_of walks the tree: as build() makes them)
 LIVE_KEYS = {w = true, h = true, bg = true, fg = true, a = true, src = true}   -- (src: a picture swapped, the gauge's arcs)
+-- ...and on every node, marked or not, what can be set in place without making the page again: a box's colour, a
+-- word's colour, a picture, a size's width and height (WATCH's progress bars made the whole page again every two
+-- seconds, a flicker: the user, 29 Nov 2026)
+SET_IN_PLACE = {box = {bg = true, a = true}, txt = {fg = true}, img = {src = true}, size = {w = true, h = true},
+                sp = {w = true, h = true}}
 local function lives_of(n, out)
     if type(n) ~= "table" then return out end
     local t = n.t
-    if n.lv and (t == "box" or t == "size" or t == "sp" or t == "txt" or t == "img") then out[#out + 1] = n end
+    if t == "box" or t == "size" or t == "sp" or t == "txt" or t == "img" then out[#out + 1] = n end
     if t == "col" or t == "row" or t == "stack" or t == "scroll" then
         for _, c in ipairs(n.c or {}) do lives_of(c, out) end
     elseif t == "box" or t == "size" or t == "sp" or (t == "btn" and not n.s) then
@@ -538,11 +549,14 @@ local function set_lives(P, node)
     for i, n in ipairs(now) do
         local x = P.lives[i]
         if x.t == "box" then
+            local none_now, none_was = n.bg == nil or n.bg == "-", x.bg == nil or x.bg == "-"
+            if none_now ~= none_was then return false end     -- (a box drawn with no brush at all: made again)
             if n.bg ~= x.bg or n.a ~= x.a then
                 x.bg, x.a = n.bg, n.a
                 pcall(function() x.w:SetBrushColor(K.lin(n.bg or "-", n.a)) end)
             end
         elseif x.t == "img" then
+            if (n.src == nil) ~= (x.src == nil) then return false end
             if n.src ~= x.src then
                 x.src = n.src
                 pcall(K.picture, x.pic, x.state, n.src)
@@ -553,13 +567,13 @@ local function set_lives(P, node)
                 pcall(function() x.w:SetColorAndOpacity(K.slate(K.lin(n.fg or "F4F4F5"))) end)
             end
         else
-            if n.w ~= x.w_ then
+            if n.w ~= x.w_ then             -- (none: as wide as it holds again, not 0)
                 x.w_ = n.w
-                pcall(function() x.w:SetWidthOverride((n.w or 0) + 0.0) end)
+                pcall(function() if n.w then x.w:SetWidthOverride(n.w + 0.0) else x.w:ClearWidthOverride() end end)
             end
             if n.h ~= x.h_ then
                 x.h_ = n.h
-                pcall(function() x.w:SetHeightOverride((n.h or 0) + 0.0) end)
+                pcall(function() if n.h then x.w:SetHeightOverride(n.h + 0.0) else x.w:ClearHeightOverride() end end)
             end
         end
     end
@@ -617,20 +631,20 @@ function build_raw(P, n)
                                  pad = type(n.p) == "table" and n.p or (n.p and {n.p, n.p, n.p, n.p}) or nil})
         if n.al then b:SetHorizontalAlignment(align(n.al, 0)) end
         if n.va then b:SetVerticalAlignment(align(n.va, 0)) end
-        if n.lv and P.lives then P.lives[#P.lives + 1] = {t = "box", w = b, bg = n.bg, a = n.a} end
+        if P.lives then P.lives[#P.lives + 1] = {t = "box", w = b, bg = n.bg, a = n.a} end
         local cw = build(P, n.c)
         if cw then b:SetContent(cw) end
         return b
     elseif t == "txt" then
         local tb = text_widget(P, n)
-        if n.lv and P.lives then P.lives[#P.lives + 1] = {t = "txt", w = tb, fg = n.fg} end
+        if P.lives then P.lives[#P.lives + 1] = {t = "txt", w = tb, fg = n.fg} end
         return tb
     elseif t == "img" then
         local pic = K.image(tree, n.w, n.h)
         -- (a game picture, "ue:...": cropped to fill the box; none in this game: the picture file instead, alt)
         local pst = {}
         local ok = K.picture(pic, pst, n.src)
-        if n.lv and P.lives then P.lives[#P.lives + 1] = {t = "img", pic = pic, state = pst, src = n.src} end
+        if P.lives then P.lives[#P.lives + 1] = {t = "img", pic = pic, state = pst, src = n.src} end
         if not ok and n.alt then K.picture(pic, {}, n.alt) end
         local fill = n.fill_crop and ok
         if n.stretch or fill then pcall(function() pic.box:GetContent():SetStretch(n.stretch or 5) end) end
@@ -638,7 +652,7 @@ function build_raw(P, n)
         return pic.box
     elseif t == "size" or t == "sp" then
         local sb = K.size(tree, nil, n.w, n.h)
-        if n.lv and P.lives then P.lives[#P.lives + 1] = {t = "size", w = sb, w_ = n.w, h_ = n.h} end
+        if P.lives then P.lives[#P.lives + 1] = {t = "size", w = sb, w_ = n.w, h_ = n.h} end
         if n.clip then pcall(function() sb:SetClipping(1) end) end
         if n.minw then sb:SetMinDesiredWidth(n.minw + 0.0) end
         if n.minh then sb:SetMinDesiredHeight(n.minh + 0.0) end
@@ -1119,6 +1133,13 @@ local function redraw()
             end
             return
         end
+    end
+    if page and DEV_LOG then                        -- (testing: what made a page be drawn again, app-dev.on)
+        local a, b = page.shape or "", new_shape
+        local i = 1
+        while i <= #a and a:byte(i) == b:byte(i) do i = i + 1 end
+        log("redraw: page made again; changed at %d: %s  ->  %s", i, a:sub(math.max(1, i - 80), i + 60),
+            b:sub(math.max(1, i - 80), i + 60))
     end
     local offsets = {}
     if page then

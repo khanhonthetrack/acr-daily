@@ -809,18 +809,19 @@ class NoButtonToPress(unittest.TestCase):
         a.league_run['ev'].pop('entry')
         a.settings_changed = lambda rules: []
         # (all as it must be: the conditions named, so the driver knows what a change would cost)
-        ok = 'Checked: Hardcore Mode Off · damage Light · driving aids Off'
+        # (only what can still change there: the game's pause menu offers driving assists, never its race settings)
+        ok = 'Checked: driving aids Off'
         self.assertEqual(a._league_rules_alert(), (app_mod.STAGE_HEAD, (ok,) + app_mod.STAGE_RULES, 'warn'))
         a.league_run['ev']['rules'] = {'hardcore': True}
-        self.assertEqual(a._league_rules_alert()[1][0], 'Checked: Hardcore Mode On · damage Realistic · driving aids allowed')
+        self.assertEqual(a._league_rules_alert()[1][0], 'Checked: driving aids allowed')
         a.league_run['ev']['rules'] = {'damage': False, 'assists': 'off'}
-        self.assertEqual(a._league_rules_alert()[1][0], 'Checked: Hardcore Mode Off · damage Off · driving aids Off')
+        self.assertEqual(a._league_rules_alert()[1][0], 'Checked: driving aids Off')
         a.league_run['ev']['rules'] = {'damageIntensity': 'nonsense'}     # (rules it can't read: the plain line)
         self.assertEqual(a._league_rules_alert()[1][0], app_mod.CHECK_OK)
         a.league_run['ev']['rules'] = {'assists': 'off'}
         a.settings_changed = lambda rules: None                     # (can't be told: no check said done)
         self.assertEqual(a._league_rules_alert(), (app_mod.STAGE_HEAD, app_mod.STAGE_RULES, 'warn'))
-        self.assertEqual(app_mod.STAGE_RULES[0], "On the stage, switching to anything the event doesn't allow is a DNF")
+        self.assertEqual(app_mod.STAGE_RULES[0], "Switching on a driving aid that isn't allowed is a DNF")
         a.league_run['ev']['kind'] = 'live'
         self.assertIsNone(a._league_rules_alert())
         j.state = 'running'
@@ -2034,10 +2035,3 @@ class OnScreen(unittest.TestCase):
         self.assertEqual(widgets.clamp(24, 1080, 260, 190, hd), (24, 842))   # the map's old default
         self.assertEqual(widgets.clamp(4000, -20, 300, 120, hd), (1620, 0))  # left on a screen unplugged since
         self.assertEqual(widgets.clamp(60, 60, 300, 120, hd), (60, 60))      # on screen: left alone
-
-    def test_the_defaults_fit_a_full_hd_screen(self):
-        from acr_daily import widgets
-        for k, d in widgets.DEFAULTS.items():
-            cls = widgets.CLASSES[k]
-            self.assertLessEqual(d['x'] + cls.W, 1920, k)
-            self.assertLessEqual(d['y'] + cls.H, 1032, k)            # above the taskbar

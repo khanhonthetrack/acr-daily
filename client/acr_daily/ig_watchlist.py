@@ -120,7 +120,7 @@ def page(ig):
     m = ig.mem(TAB)
     rows = lines(ig)
     head = col(kicker(_('Live now')),
-               txt(_('Everyone on a stage right now. WATCH takes you there and follows them.'), 20, 'medium', SOFT,
+               txt(_('Drivers on a stage right now. WATCH puts you in their car.'), 20, 'medium', SOFT,
                    pad=[0, 8, 0, 18]))
     if not a.s.get('token'):
         return col(head, empty(_('Not signed in. Sign in from the ACR Daily launcher.')), al='l')

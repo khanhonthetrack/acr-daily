@@ -194,7 +194,8 @@ def _counts(a):
 def columns(left, right, key=''):
     """The list on the left, the one picked on the right: each scrolls on its own (the user, 21 Nov 2026), the right one
     from its top again for another pick (key)."""
-    return row(size(scroll(left, id='comp:list:%s' % key.split('/')[0]), w=LW),
+    # (nothing picked, an empty list: no scroll bar standing alone in the middle of the page)
+    return row(size(scroll(left, id='comp:list:%s' % key.split('/')[0], **({} if right else {'bar': False})), w=LW),
                sp(GAP),
                size(scroll(right, id='comp:pick:%s' % key) if right else sp(), w=RW),
                pad=[0, 18, 0, 0], fill=1, cols=True)
@@ -1233,8 +1234,7 @@ def reveal(ig, ev):
     then DRIVE."""
     a = ig.app
     eid = ev['id']
-    ask = _('%s keeps its %s hidden until it ends.\n\nDRIVE gets them now and sets the '
-            'rally up: from then on you know them, so start it as soon as you can.\n\nGo?') % (
+    ask = _('%s keeps its %s hidden until it ends.\n\nDRIVE shows them and sets the rally up, so start soon after.\n\nGo?') % (
         ev['name'], hidden_what(ev['hidden']))
 
     def got(full):

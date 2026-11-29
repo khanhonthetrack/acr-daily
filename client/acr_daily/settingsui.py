@@ -171,12 +171,6 @@ class SettingsUI:
                       'write a comment, close.'), self._key_pickers)
 
         p = self._set_panel(right, _('In-game displays'))
-        words = {'strip': _('The stage from the start (bottom) to the finish (top): your car, the ghosts and the drivers on it '
-                          'right now.'),
-                 'delta': _('Your gap to P1, and whether you are gaining or losing over the last 10 s.')}
-        for key in widgets.SHOWN:
-            self._set_row(p, widgets.LABELS[key], words.get(key, ''),
-                          lambda r, key=key: self._switch(r, lambda: self._widget_on(key), lambda: self.toggle_widget(key)))
         self._set_row(p, _('Ghost cars (test)'), _('The drivers on your stage right now, as cars in the game.'),
                       self._ghost_controls)
 
@@ -416,13 +410,6 @@ class SettingsUI:
         self._switch(f, self.ghost_cars_on, self.toggle_ghosts).pack(side='right', anchor='n', pady=(2, 0))
         self._btn(f, _('SET UP'), self.open_ghost_setup, surface=c.PANEL).pack(side='right', anchor='n', padx=(0, 10))
         return f
-
-    def _widget_on(self, key):
-        """Is that display on (its window's setting, or the saved one before the windows are made)?"""
-        ws = getattr(self, 'widgets', None)
-        if ws and key in ws:
-            return bool(ws[key].cfg.get('visible'))
-        return bool(((self.s.get('widgets') or {}).get(key) or {}).get('visible'))
 
     # -------------------------------------------------------------- switches
     def _switch(self, parent, get, toggle):

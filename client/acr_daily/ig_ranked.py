@@ -176,8 +176,7 @@ def page(ig):
 def series_page(ig, info):
     a = ig.app
     now = a.lr_clock.now_ms()
-    out = [txt(_('Official rallies every hour, four series in turn. Register in the 30 minutes before the hour: the '
-                 'stages and the weather are drawn at the hour, with the start list.'), 17, 'medium', FG2, wrap=True)]
+    out = [txt(_('A rally every hour, four series in turn. Register in the 30 minutes before; stages and weather are drawn on the hour.'), 17, 'medium', FG2, wrap=True)]
     for spc in info.get('specials') or []:           # a special event: its own card, first
         out.append(special_card(ig, spc, now))
     mine = a._lr_registered()
@@ -543,10 +542,9 @@ def results_list(ig, info):
     filt = tabs(tab_id(TAB, 'filter'), [('all', '%s  %d' % (_('ALL RESULTS'), len(every))),
                                         ('mine', '%s  %d' % (_('MY RESULTS'), n_mine))],
                 'mine' if m['mine'] else 'all', pad=[0, 12, 0, 12])
-    out = [txt(_('Every ranked rally of the last week. Open one for its full report: each stage, the podium and '
-                 'every driver\'s times.'), 17, 'medium', FG2, wrap=True), filt]
+    out = [txt(_('Ranked rallies from the last 7 days. Open one for the full report.'), 17, 'medium', FG2, wrap=True), filt]
     if not rows:
-        out.append(box(txt(_('You have not driven a ranked rally in the last week. Yours show here once they are over.')
+        out.append(box(txt(_('No ranked rallies from you in the last 7 days.')
                            if m['mine'] and every else _('No results yet. A session\'s results show here once it is over.'),
                            18, 'medium', SOFT, wrap=True), bg=PANEL, p=[22, 18, 22, 18]))
         return col(*out)

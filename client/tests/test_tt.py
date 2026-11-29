@@ -382,7 +382,7 @@ class Hotlap(Harness):
         a.api.time_trial.return_value = week(stages=[stage(1, me={'entered': True}), stage2()])
         a._set_tt(a.api.time_trial.return_value, '')
         a.overlay, a.country, a.panel_until, a.panel_slot, a.drive_target = mock.Mock(), None, 0, None, 'tt'
-        a.widgets, a._ov_allowed = {'strip': mock.Mock(cfg={'visible': True})}, True   # (the stage strip shows the others)
+        a.ingame_app, a._ov_allowed = mock.Mock(shown=True, tab='tt'), True   # (the in-game TIME TRIAL page shows the others)
         a.api.tt_live.return_value = {'ok': True, 'drivers': [
             {'steamId': ANN, 'name': 'Ann', 'progress': 0.4, 'state': 'live'}, {'steamId': ME, 'name': 'Me', 'progress': 0.5, 'state': 'live'}]}
         self.t = [0.0]
@@ -448,13 +448,6 @@ class Hotlap(Harness):
         self.assertGreater(len(sent), 10, 'every few seconds of the 80 s run (liveSendS)')
         self.assertLess(len(sent), 30)
         self.assertEqual([x['name'] for x in a.tt[1]['live']], ['Ann'], 'the others: me left out')
-        frames, _ = self.lap(500.0, 80.0)
-        for f in frames[:200]:                               # (on the next run, half way)
-            self.t[0] = f.t
-            a._tt_tick(f, False)
-        view = a._tt_widget_view(frames[199])
-        self.assertEqual(view['label'], 'TT1')
-        self.assertEqual([(n, p) for n, _c, p, _a in view['others_prog']], [('Ann', 0.4)])
 
     def test_who_else_is_on_the_stage_asked_for_while_not_driving(self):
         a = self.a

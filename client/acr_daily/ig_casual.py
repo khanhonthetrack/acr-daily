@@ -255,7 +255,7 @@ def _lobby(ig, cs):
                       pad=[0, 8, 0, 0]) if not started else None)
     if started:
         say = (_('Your stage is on. Drive it: your co-drivers read the notes.') if host else
-               _('The stage is on. You watch from the passenger seat: Up / Down move through the notes (Left / Right: five).'))
+               _('The stage is on. Up / Down: the notes (Left / Right: five at a time).'))
         go = primary(tab_id(TAB, 'go'), (_('DRIVE  ›') if host else _('TO THE CAR  ›')))
         buttons = row(go, sp(14), quiet(tab_id(TAB, 'leave'), _('LEAVE')))
         hint = txt(say, 18, 'medium', SOFT, wrap=True, pad=[0, 10, 0, 10])

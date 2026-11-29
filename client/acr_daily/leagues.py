@@ -487,11 +487,11 @@ def conditions(rules):
     """The event's conditions in a few words, for the start line once its check has passed (app.check_ok_line): after a
     DRIVE or a CONTINUE (a crash, a recovery) the driver sees what the stage is run with (the user, 25 Nov 2026: "UI
     which warns them about the conditions and potential DNF") -> [(what, value)] in English (N_). Raises SaveError."""
-    v = rallyweekend.rule_values(rules)
-    damage = _LEVEL_WORDS.get(v['collisions'], N_('On')) if v['damage'] else N_('Off')
+    # only what the driver can still change on the start line: the game's pause menu there offers Driving Assists and
+    # nothing of the race's settings (Hardcore Mode, damage, weather: locked since START RALLY; the user, 29 Nov 2026)
+    rallyweekend.rule_values(rules)                # (rules it can't read: SaveError, as before)
     aids_off = dict(rallyweekend.RULES, **(rules or {})).get('assists') == 'off'
-    return [(RULE_NAMES['hardcore'], _ON_OFF[1 if v['hardcore'] else 0]), (RULE_NAMES['damage'], damage),
-            (N_('driving aids'), N_('Off') if aids_off else N_('allowed'))]
+    return [(N_('driving aids'), N_('Off') if aids_off else N_('allowed'))]
 
 
 def plausible(s):

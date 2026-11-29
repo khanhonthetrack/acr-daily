@@ -1,10 +1,8 @@
-"""Optional in-game displays, each its own small always-on-top window (switch them on in the main window).
+"""The app's windows and the game's: the drivers' colours, which screen a window is on, whether the game fills its
+screen (no window of ours over it), keeping a card's window on top.
 
-  strip   vertical stage strip on the left: start at the bottom, finish at the top, your car, the ghosts and the
-          other drivers on the stage right now (from the website's live map)
-  delta   your gap to P1, and whether you are gaining or losing over the last 10 s
-Drag a display to move it while the overlays are unlocked; locked = clicks go through to the game.
-(The mini map and the "on stage now" list were taken out on 2026-10-11: not useful.)
+(The optional display windows, the stage strip and the delta trend, are gone: never on the screen since 0.1.6, the game
+draws ACR Daily's displays, and the strip was taken out of the game on 19 Nov 2026; removed 29 Nov 2026.)
 """
 import contextlib
 import ctypes
@@ -13,29 +11,16 @@ import time
 import tkinter as tk
 from ctypes import wintypes
 
-from . import avatars
 from . import i18n
-from .i18n import _
 
 BG, LINE, LINE2 = '#0A0A0B', '#1F1F23', '#3A3A42'
 WHITE, SOFT, FG2, MUTED = '#F4F4F5', '#D4D4D8', '#A1A1AA', '#85858E'
 ACC, GOOD, BAD, SLOW = '#E30613', '#30D158', '#FF453A', '#FF9F0A'
 FONT_C = i18n.font('Bahnschrift SemiBold Condensed')
-GHOST = {'p1': WHITE, 'ahead': '#5BA8FF', 'me': '#B48CFF', 'field': FG2}
-
-DEFAULTS = {                     # (any screen: fit_on_screen brings them into view)
-    'strip': {'visible': False, 'x': 24, 'y': 420},
-    'delta': {'visible': False, 'x': 380, 'y': 40},
-}
-LABELS = {'strip': _('Stage strip'), 'delta': _('Delta trend')}
 # Windows over the game: none since 0.1.6 (the user, 20 Nov 2026: the displays are drawn in the game, ingamehud.py, so
-# the windows on top of it had no point). The windows are still made (the timer's, the displays') as the source of what
-# the game draws, but never shown; the delta trend, never drawn by the game, is gone from the settings.
+# the windows on top of it had no point). The timer's window is still made, as the source of what the game draws, but
+# never shown.
 WINDOWS = False
-# The displays the settings page offers: none. (The stage strip, its ticks under the game's km bar, was taken out of
-# the game on 19 Nov 2026 by the user, "remove this stage addon trackers altogether", but its switch stayed in
-# SETTINGS, doing nothing: "The stage strip on SETTINGS is outdated", 24 Nov 2026. The delta trend was a window only.)
-SHOWN = ()
 
 
 # other drivers on the stage: their own colour each (same picks as the website's live map; red is you)
@@ -67,16 +52,6 @@ def colours(ids, chosen=None):
     return out
 
 
-def driver_dot(c, x, y, colour, avatar=None, r=5, ring=None):
-    """Another driver: their Steam avatar in a circle ringed in their colour, or a plain coloured dot."""
-    img = avatars.get(avatar, 2 * r) if avatar else None
-    if img is None:
-        c.create_oval(x - r, y - r, x + r, y + r, fill=colour, outline=ring or BG, width=2)
-        return
-    c.create_oval(x - r - 2, y - r - 2, x + r + 2, y + r + 2, fill=ring or colour, outline='')
-    c.create_image(x, y, image=img)
-
-
 def clamp(x, y, w, h, area):
     """(x, y) of a w x h window moved inside area = (left, top, right, bottom), as far as it fits."""
     left, top, right, bottom = area
@@ -105,16 +80,6 @@ def fit_on_screen(x, y, w, h):
         return int(x), int(y)
 
 
-def fmt_gap(ms):
-    return '–' if ms is None else ('+' if ms >= 0 else '−') + '%.2f' % (abs(ms) / 1000)
-
-
-# ---- staying over the game
-# Tk's -topmost moves the window to the top of Windows' order of windows each time it is set (SetWindowPos, even when
-# it is there already), and the timer set it on every tick: 20 times a second. A window over the game already makes
-# Windows compose the game's picture with it (FreeSync / G-SYNC off; with V-Sync on the game's FPS can halve: README,
-# "The timer and the game's FPS"); moved over and over it costs more. Now an overlay goes back on top only when a
-# window of another program has come over it (the game brought to the front), looked at every ON_TOP_S.
 ON_TOP_S = 0.5
 
 
@@ -415,142 +380,3 @@ def hide_window(win):
     except Exception:
         pass
 
-
-class Widget:
-    W, H = 200, 100
-
-    def __init__(self, app, key):
-        self.app, self.key = app, key
-        self.cfg = app.s.setdefault('widgets', {}).setdefault(key, dict(DEFAULTS[key]))
-        for k, v in DEFAULTS[key].items():
-            self.cfg.setdefault(k, v)
-        self.win = tk.Toplevel(app.root)
-        self.win.overrideredirect(True)
-        self.win.attributes('-topmost', True)
-        self.win.attributes('-alpha', 0.94)
-        self.win.configure(bg=BG)
-        self.c = tk.Canvas(self.win, width=self.W, height=self.H, bg=BG, highlightthickness=0)
-        self.c.pack()
-        self.win.geometry('+%d+%d' % fit_on_screen(self.cfg['x'], self.cfg['y'], self.W, self.H))
-        self.c.bind('<ButtonPress-1>', self._press)
-        self.c.bind('<B1-Motion>', self._drag)
-        self.c.bind('<ButtonRelease-1>', self._release)
-        self.win.update_idletasks()
-        self.set_locked(True)
-        self.show(self.cfg.get('visible'))
-
-    def _press(self, e):
-        self._off = (e.x_root - self.win.winfo_x(), e.y_root - self.win.winfo_y())
-
-    def _drag(self, e):
-        if WINDOWS:
-            self.win.geometry('+%d+%d' % (e.x_root - self._off[0], e.y_root - self._off[1]))
-
-    def _release(self, _e):
-        self.cfg['x'], self.cfg['y'] = self.win.winfo_x(), self.win.winfo_y()
-        self.app.save_settings()
-
-    def set_locked(self, locked):
-        try:
-            hwnd = ctypes.windll.user32.GetParent(self.win.winfo_id())
-            style = ctypes.windll.user32.GetWindowLongW(hwnd, -20) | 0x80000 | 0x08000000
-            style = style | 0x20 if locked else style & ~0x20
-            ctypes.windll.user32.SetWindowLongW(hwnd, -20, style)
-        except Exception:
-            pass
-        self.win.configure(highlightthickness=0 if locked else 1, highlightbackground=ACC)
-
-    def show(self, on):
-        if on and WINDOWS:
-            self.win.deiconify()
-            self.win.attributes('-topmost', True)
-        else:
-            self.win.withdraw()
-
-    def title(self, text, x=10, y=10):
-        self.c.create_text(x, y, text=text, anchor='nw', fill=MUTED, font=(FONT_C, 9))
-
-    def render(self, view):
-        raise NotImplementedError
-
-
-class StageStrip(Widget):
-    """Vertical: start at the bottom, finish at the top."""
-    W, H = 168, 420
-
-    def render(self, v):
-        c = self.c
-        c.delete('all')
-        self.title(_('%s  STAGE') % (v.get('label') or 'SS%s' % v.get('slot', '–')))   # (a time trial's: 'TT1')
-        x, top, bot = 26, 40, self.H - 120
-        c.create_line(x, top, x, bot, fill=LINE2, width=3)
-        for frac in v.get('splits') or []:
-            y = bot - (bot - top) * frac
-            c.create_line(x - 6, y, x + 6, y, fill=MUTED, width=1)
-        c.create_rectangle(x - 5, top - 5, x + 5, top + 5, fill=WHITE, outline='')   # finish
-        c.create_rectangle(x - 5, top - 5, x, top, fill=BG, outline='')
-        c.create_rectangle(x, top, x + 5, top + 5, fill=BG, outline='')
-        my = v.get('progress')
-        if my is not None:
-            y = bot - (bot - top) * my
-            c.create_line(x, bot, x, y, fill=ACC, width=3)
-        # the other drivers on the stage right now: a dot on the line and their name in their colour
-        last_y = None
-        for name, col, prog, avatar in sorted(v.get('others_prog') or [], key=lambda o: -o[2]):
-            y = bot - (bot - top) * max(0.0, min(1.0, prog))
-            driver_dot(c, x, y, col, avatar, r=8)
-            ly = y if last_y is None else max(y, last_y + 12)    # names never sit on top of each other
-            if ly <= bot + 6:
-                c.create_text(x + 24, ly, text=name[:14], anchor='w', fill=col, font=(FONT_C, 9))
-            last_y = ly
-        rows = v.get('ghosts') or []
-        for label, kind, prog, gap in rows:
-            if prog is None:
-                continue
-            y = bot - (bot - top) * prog
-            c.create_polygon(x + 9, y, x + 17, y - 5, x + 17, y + 5, fill=GHOST.get(kind, FG2), outline='')
-        if my is not None:
-            y = bot - (bot - top) * my
-            c.create_oval(x - 6, y - 6, x + 6, y + 6, fill=ACC, outline=BG, width=2)
-        # gaps
-        yy = self.H - 104
-        c.create_line(10, yy - 8, self.W - 10, yy - 8, fill=LINE)
-        for label, kind, prog, gap in rows[:4]:
-            c.create_rectangle(10, yy + 4, 16, yy + 10, fill=GHOST.get(kind, FG2), outline='')
-            c.create_text(22, yy, text=label[:16], anchor='nw', fill=SOFT, font=(FONT_C, 10))
-            c.create_text(self.W - 10, yy, text=fmt_gap(gap), anchor='ne', font=(FONT_C, 11),
-                          fill=MUTED if gap is None else SLOW if gap > 0 else GOOD)
-            yy += 22
-        if not rows:
-            c.create_text(10, yy, text=_('No ghosts yet'), anchor='nw', fill=MUTED, font=(FONT_C, 10))
-
-
-class DeltaTrend(Widget):
-    W, H = 250, 78
-
-    def __init__(self, app, key):
-        super().__init__(app, key)
-        self.hist = []          # (monotonic time, gap ms)
-
-    def render(self, v):
-        c = self.c
-        c.delete('all')
-        gap, now = v.get('gap_p1'), time.monotonic()
-        if v.get('running') and gap is not None:
-            self.hist.append((now, gap))
-        if not v.get('running'):
-            self.hist = []
-        self.hist = [h for h in self.hist if now - h[0] <= 12]
-        self.title(_('VS P1') + (('  ' + v['p1_name'].upper()) if v.get('p1_name') else ''))
-        c.create_text(10, 28, text=fmt_gap(gap), anchor='nw', font=(FONT_C, 30),
-                      fill=MUTED if gap is None else SLOW if gap > 0 else GOOD)
-        old = next((g for t, g in self.hist if now - t >= 9.5), None) if self.hist else None
-        if old is not None and gap is not None:
-            d = gap - old
-            arrow, col = ('▲', SLOW) if d > 30 else ('▼', GOOD) if d < -30 else ('■', MUTED)
-            word = _('losing') if d > 30 else _('gaining') if d < -30 else _('steady')
-            c.create_text(self.W - 10, 32, text='%s %s' % (arrow, fmt_gap(d)), anchor='ne', fill=col, font=(FONT_C, 14))
-            c.create_text(self.W - 10, 54, text=_('%s · last 10 s') % word, anchor='ne', fill=MUTED, font=(FONT_C, 9))
-
-
-CLASSES = {'strip': StageStrip, 'delta': DeltaTrend}

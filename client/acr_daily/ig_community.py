@@ -296,7 +296,7 @@ def _tracks(ig, v, cat):
     run = running(ig)
     out = []
     if run:                      # (always, in the game: one plain line, not a warning strip: a review, 21 Nov 2026)
-        out.append(txt(_('Downloads run in the background; the game restarts when installing or switching tracks.'),
+        out.append(txt(_('Downloads run in the background. Installing or switching tracks restarts the game.'),
                        17, 'medium', MUTED, pad=[0, 0, 0, 12]))
     if v.get('clash'):
         more = [row(*[quiet(tab_id(TAB, 'showonly', g), _('SHOW ONLY %s') % SWITCH_NAMES[g].upper(),
@@ -673,14 +673,13 @@ def click(ig, action_, arg):
                 pass
         elif action_ == 'rebuild':
             _confirm_close(ig, it.get('name', it['id']),
-                           _('Rebuild %s for this version of the game? Assetto Corsa Rally must close to rebuild it.')
+                           _('Rebuild %s for this version of the game? The game closes while it does.')
                            % it.get('name', it['id']),
                            _('CLOSE GAME & REBUILD'),
                            lambda relaunch=False, it=it: a.community_export_rebuild(it))
         elif action_ == 'show':
             _confirm_close(ig, it.get('name', it['id']),
-                           _('Show %s in the game? Assetto Corsa Rally must close to switch tracks and will restart '
-                             'automatically once done.') % it.get('name', it['id']),
+                           _('Show %s in the game? The game closes and restarts by itself.') % it.get('name', it['id']),
                            _('CLOSE GAME & SWITCH'),
                            lambda relaunch=False, it=it: _show_and_relaunch(a, lambda: a.community_show(it),
                                                                             relaunch=relaunch))
@@ -688,8 +687,7 @@ def click(ig, action_, arg):
     if action_ == 'showonly':
         if arg in SWITCH_NAMES:
             _confirm_close(ig, SWITCH_NAMES[arg],
-                           _('Show only %s in the game? Assetto Corsa Rally must close to switch tracks and will '
-                             'restart automatically once done.') % SWITCH_NAMES[arg],
+                           _('Show only %s in the game? The game closes and restarts by itself.') % SWITCH_NAMES[arg],
                            _('CLOSE GAME & SWITCH'),
                            lambda relaunch=False, g=arg: _show_and_relaunch(a, lambda: a._community_show_group(g),
                                                                             relaunch=relaunch))
@@ -709,7 +707,7 @@ def click(ig, action_, arg):
             head = _('Install this track?') if len(items) == 1 else _('Install these %d tracks?') % len(items)
         what = '\n'.join('·  %s' % x.get('name', x['id']) for x in items[:8]) + ('\n·  …' if len(items) > 8 else '')
         msg = head + '\n\n' + what + '\n\n' + _(
-            'Assetto Corsa Rally must close to install tracks and will restart automatically once ready.')
+            'Installing closes the game; it restarts by itself when ready.')
         ig.ask(_('ALL TRACKS'), [msg], _('CLOSE GAME & INSTALL'),
                lambda: a._community_close_and_run(
                    lambda relaunch=True: a.community_install_all(confirmed=True, relaunch=relaunch), relaunch=True),
@@ -777,8 +775,7 @@ def _go(ig, it):
         name = it.get('name', it['id'])
         if st == 'off':
             _confirm_close(ig, name,
-                           _('Show %s in the game? Assetto Corsa Rally must close to switch tracks and will restart '
-                             'automatically once done.') % name,
+                           _('Show %s in the game? The game closes and restarts by itself.') % name,
                            _('CLOSE GAME & SWITCH'),
                            lambda relaunch=False, it=it: _show_and_relaunch(a, lambda: a.community_show(it),
                                                                             relaunch=relaunch))
@@ -791,20 +788,18 @@ def _go(ig, it):
                            lambda relaunch=False, it=it, man=man: _manager_and_relaunch(a, it, man, relaunch=relaunch))
         elif how == 'export' and st == 'stale':
             _confirm_close(ig, name,
-                           _('Rebuild %s for this version of the game? Assetto Corsa Rally must close to rebuild it.')
+                           _('Rebuild %s for this version of the game? The game closes while it does.')
                            % name,
                            _('CLOSE GAME & REBUILD'),
                            lambda relaunch=False, it=it: a.community_export_rebuild(it))
         elif how == 'export' and st == 'installed':
             _confirm_close(ig, name,
-                           _('Take %s out of the game? Assetto Corsa Rally must close to remove it and will restart '
-                             'automatically once done.') % name,
+                           _('Take %s out of the game? The game closes and restarts by itself.') % name,
                            _('CLOSE GAME & REMOVE'),
                            lambda relaunch=False, it=it: a.community_export_remove(it, confirmed=True, relaunch=relaunch))
         elif st == 'installed':
             _confirm_close(ig, name,
-                           _('Take %s out of the game? Assetto Corsa Rally must close to remove it and will restart '
-                             'automatically once done.') % name,
+                           _('Take %s out of the game? The game closes and restarts by itself.') % name,
                            _('CLOSE GAME & REMOVE'),
                            lambda relaunch=False, it=it: _remove_and_relaunch(a, it, relaunch=relaunch))
         return

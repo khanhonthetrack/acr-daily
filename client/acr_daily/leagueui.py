@@ -2129,18 +2129,6 @@ class LeaguesUI:
                 return i
         return None
 
-    def _league_widget_view(self, f):
-        """While following an event: what the optional displays show (its stage, no ghosts or other drivers), else
-        None (see app._render_widgets)."""
-        run = self.league_run
-        if self.drive_target != 'league' or not run:
-            return None
-        j = run['judge']
-        running = j.state == 'running'
-        return {'slot': min(run['no'], len(run['ev']['stages']) - 1) + 1, 'running': running,
-                'splits': j.split_at, 'progress': j.progress if running else 0.0, 'ghosts': [], 'gap_p1': None,
-                'p1_name': None, 'others_prog': []}
-
     def _league_allowed(self, f):
         """The in-game displays while following an event (see app._overlays_allowed)."""
         run = self.league_run

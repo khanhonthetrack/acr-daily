@@ -185,9 +185,9 @@ def detail(ig, r):
             col(kicker(_('Top speed')), txt('%d km/h' % st['top'], 22, 'bold', SOFT)), sp(30),
             col(kicker(_('Driven')), txt('%.2f km' % st['km'], 22, 'bold', SOFT))),
         rule_line(),
-        check_line(chk['signed'], _('Signed by the ACR DAILY that recorded it: unchanged since')),
+        check_line(chk['signed'], _('Signed by ACR DAILY: not edited')),
         check_line(chk['live'] and chk['chain'] is not False,
-                   _('Followed by the server while driven: a proof of when it was driven') if chk['live'] else
+                   _('Followed live by the server: proves when it was driven') if chk['live'] else
                    _('Not followed by the server (practice, offline or not signed in)')),
     ]
     if r.get('verdict'):
@@ -203,8 +203,7 @@ def detail(ig, r):
                 quiet(tab_id(TAB, 'star'), _('UNSTAR') if r.get('star') else _('STAR')), sp(8),
                 quiet(tab_id(TAB, 'delete'), _('DELETE')), pad=[0, 10, 0, 0])]
     lines += [sp(h=14), *acts,
-              txt(_('SEND gives it a code: private to you, the admin and your rally\'s stewards. SHARE makes its page '
-                    'public, the link copied, for Discord or social media.'), 14, 'medium', MUTED, wrap=True,
+              txt(_('SEND: private, for you, the admin and your stewards. SHARE: a public link, copied for Discord.'), 14, 'medium', MUTED, wrap=True,
                   pad=[0, 12, 0, 0])]
     return col(*lines)
 
