@@ -129,7 +129,7 @@ class Page(unittest.TestCase):
         ig.app.api.setups.assert_called_once_with(car='HyundaiI20NRally2', track=None, surface=None, sort='top')
         self.assertIn('Hyundai i20 N Rally2', out)
         self.assertIn('Loutraki safe', out)
-        self.assertIn('DRIVE keeps your own setup for this car.', out)
+        self.assertIn('On your car: your own setup. Pick one below, then LOAD ON MY CAR.', out)
         ig_setups.click(ig, 'setstage', '1')                           # today's daily's stage
         ig.app.api.setups.assert_called_with(car='HyundaiI20NRally2', track='GreeceS4LoutrakiFullForward',
                                              surface='Gravel', sort='top')

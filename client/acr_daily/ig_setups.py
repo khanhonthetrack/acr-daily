@@ -179,7 +179,7 @@ def part(ig):
                            pick_list(TAB, 'setstage', [n for _k, n in stages],
                                      keys.index(s['stage']) if s['stage'] in keys else -1, 380 + 2 * 46),
                            pad=[0, 0, 0, 14]))
-    using = txt(_('DRIVE puts on: %s') % pick['title'] if pick else _('DRIVE keeps your own setup for this car.'), 17,
+    using = txt(_('DRIVE puts on: %s') % pick['title'] if pick else _('On your car: your own setup. Pick one below, then LOAD ON MY CAR.'), 17,
                 'medium', GREEN if pick else MUTED, pad=[0, 0, 0, 12])
     if s['mode'] == 'share':
         body = _share_form(ig, stages)
@@ -248,13 +248,14 @@ def _card(ig, x):
     n = len(((d or {}).get('data') or {}).get('by') or {})
     count = txt(_('%d settings') % n if d else _('Couldn\'t load its settings.') if s['detail'].get(x['code']) is False
                 else _('Loading its settings…'), 15, 'medium', MUTED, pad=[0, 10, 0, 0])
-    use = (primary(tab_id(TAB, 'setunuse', x['code']), _('USED  (TAKE OFF)')) if used else
-           primary(tab_id(TAB, 'setuse', x['code']), _('USE ON THIS STAGE') if x.get('track') else _('USE')))
+    use = (primary(tab_id(TAB, 'setunuse', x['code']), _('ON MY CAR  (TAKE OFF)')) if used else
+           primary(tab_id(TAB, 'setuse', x['code']), _('LOAD ON MY CAR')))
     more = row(quiet(tab_id(TAB, 'setfile', x['code']), _('SAVE FILE')), sp(8),
                quiet(tab_id(TAB, 'setcopy', x['code']), _('COPY LINK')), sp(8),
                None if x.get('mine') else quiet(tab_id(TAB, 'setvote', x['code']), _('VOTED') if x.get('voted') else _('VOTE')),
                quiet(tab_id(TAB, 'setdel', x['code']), _('DELETE')) if x.get('mine') else None, pad=[0, 10, 0, 0])
-    tip = txt(_('USE: DRIVE puts it on your car for the next daily or event in the game.'), 15, 'medium', MUTED,
+    tip = txt(_("LOAD ON MY CAR: DRIVE puts it on your car (already at the Service Park or on the start line: at "
+                "once). DRIVE's own screen offers it too, under SETUP."), 15, 'medium', MUTED,
               wrap=True, pad=[0, 12, 0, 0])
     return box(col(head, notes, count, row(use, pad=[0, 16, 0, 0]), more, tip), bg=PANEL, p=[22, 18, 22, 18])
 

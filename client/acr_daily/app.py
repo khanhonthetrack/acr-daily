@@ -209,7 +209,8 @@ OFFICIAL_WAIT_S = 30 * 60     # how long at most (the game still running)
 # there + the game's penalties as the mod reads them till then) goes only where the game saved none: the stage left
 # for FINISH_LEFT_S (its save comes before that: the results screen's), or FINISH_FALLBACK_S after the line with the
 # game still on it (frozen on the loading after the finish, Turini: issue #101).
-FINISH_SAVE_S = 10.0          # the game's save after the line, as usual (the "sending" bar fills over it)
+FINISH_SAVE_S = 10.0          # the game's save after the line, as usual (the "sending" bar fills over it: an older mod)
+RESULTS_SAVE_S = 4.0          # from the results screen (the mod tells it, stopsave.lua v2): the bar fills over this
 FINISH_LEFT_S = 2.0
 FINISH_FALLBACK_S = 90.0
 
@@ -2613,6 +2614,16 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         fin = [a['live']['at'] for a in items if (a.get('live') or {}).get('at') and a.get('ingameChanged') == []
                and not a.get('other')]
         if fin:
+            # (a mod that tells the results screen, stopsave.lua v2: the time is saved there, so "sending" fills up
+            # from it, nothing shown over the roll-out after the line; the user, 29 Nov 2026: "do this saving at the
+            # result screen, not at the finish line". An older mod: from the line, as before)
+            res = self._results_screen_at()
+            if res is not False:
+                if res is None or res < max(fin) - 2:
+                    self._sending_now = False
+                    return None
+                self._sending_now = True
+                return min(1.0, max(0.0, (time.time() - res) / RESULTS_SAVE_S))
             self._sending_now = True
             return min(1.0, max(0.0, (time.time() - max(fin)) / FINISH_SAVE_S))
         self._sending_now = False
@@ -2627,6 +2638,18 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             frac = (time.time() - written) / saveslot.SETTLE_S
             best = frac if best is None else max(best, frac)
         return 'wait' if best is None else min(1.0, max(0.0, best))
+
+    def _results_screen_at(self):
+        """When the game's results screen last came up (the mod's stopsave.lua v2, ingame-stopsave.json 'results':
+        unix s), None while it hasn't since the game started, False: a mod that doesn't tell (older). Read twice a
+        second at most."""
+        now = time.monotonic()
+        seen = getattr(self, '_results_seen', None)
+        if seen is None or now - seen[0] > 0.5:
+            st = ingamedrive.read_stop_save()
+            val = False if not st or (st.get('v') or 1) < 2 else (st.get('results') if isinstance(st.get('results'), (int, float)) else None)
+            seen = self._results_seen = (now, val)
+        return seen[1]
 
     def _next_line(self):
         """The timer's line under a finished run waiting for its official time: what saves it, or that it is saving."""

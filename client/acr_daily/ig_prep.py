@@ -135,6 +135,101 @@ def tyres(ig, ev):
     return out
 
 
+SETUP_W = 362                            # a setup's button (three a line in the screen)
+SETUPS_SHOWN = 5                         # the community's best for the car and stage, at most
+
+
+def setup_options(ig, car, stage):
+    """The setups DRIVE can put on the car (the user, 29 Nov 2026: "I didn't find where to load a setup, mine or
+    public, to the car"): the car's own, the setup files saved here for that car (the player's own, a friend's), and
+    the community's best for that car and stage (fetched once, in a thread) -> [{'key', 'title', 'sub'}]."""
+    from . import setups
+    from .ig_setups import surface_of
+    a, p = ig.app, ig.prep
+    out = [{'key': 'own', 'title': _('YOUR OWN'), 'sub': _('the setup in your garage')}]
+    try:
+        files = [s for _path, s in setups.files() if s.get('car') == car['id'] and s.get('track') in (None, stage)]
+    except Exception:
+        files = []
+    for i, s in enumerate(files[:3]):
+        out.append({'key': 'file:%d' % i, 'title': s.get('title') or car['name'], 'sub': _('a file on this PC'),
+                    'code': s.get('code'), 'setup': s})
+    want = (car['id'], stage)
+    if p.get('setups_for') != want and a.api.configured:
+        p['setups_for'], p['setups'] = want, None
+        import threading
+
+        def go():
+            try:
+                got = a.api.setups(car=car['id'], track=stage, surface=surface_of(stage), sort='top') or []
+            except Exception:
+                got = []
+            if p.get('setups_for') == want:
+                p['setups'] = got
+        threading.Thread(target=go, daemon=True).start()
+    have = {o.get('code') for o in out if o.get('code')}
+    for x in [x for x in p.get('setups') or () if x.get('code') not in have][:SETUPS_SHOWN]:
+        who = (x.get('author') or {}).get('name') or '?'
+        out.append({'key': 'pub:%s' % x['code'], 'title': x.get('title') or '?', 'code': x['code'],
+                    'sub': '%s · %s' % (who, i18n.n_('%d vote', '%d votes', x.get('votes', 0) or 0) % (x.get('votes', 0) or 0))})
+    return out
+
+
+def setup_section(ig, car, stage):
+    """SETUP: what DRIVE puts on the car, picked here (or in COMMUNITY › SETUPS, the same pick) -> [node]."""
+    from . import setups
+    picked = setups.picked(car['id'], stage)
+    opts = setup_options(ig, car, stage)
+
+    def on(o):
+        if o['key'] == 'own':
+            return picked is None
+        return bool(picked) and ((o.get('code') and picked.get('code') == o['code']) or
+                                 (not o.get('code') and picked.get('title') == o['title']))
+    btns = [btn(tab_id(TAB, 'setup', o['key']), c=col(txt(o['title'], 17, 'bold', WHITE if on(o) else SOFT),
+                                                      txt(o['sub'], 14, 'medium', MUTED, pad=[0, 2, 0, 0])),
+                bg=PANEL2 if on(o) else '-', hov=PANEL2, foc=FOCUS, ol=WHITE if on(o) else LINE2, olw=2 if on(o) else 1,
+                p=[14, 9, 14, 9], r=3, al='f') for o in opts]
+    lines = [row(*[size(dict(b, pad=[0 if j == 0 else 12, 0, 0, 0]), w=SETUP_W) for j, b in enumerate(btns[i:i + 3])],
+                 pad=[0, 0 if i == 0 else 10, 0, 0]) for i in range(0, len(btns), 3)]
+    busy = ig.prep.get('setups') is None and ig.app.api.configured
+    note = (_('Looking for the community\'s setups…') if busy else
+            _('Nobody has shared a setup for this car and stage yet. Share yours: COMMUNITY › SETUPS.') if len(opts) == 1
+            else _('Put on the car by DRIVE. More, and sharing yours: COMMUNITY › SETUPS.'))
+    return [kicker(_('Setup'), pad=[0, 22, 0, 8]), col(*lines), txt(ig.prep.get('setup_msg') or note, 15, 'medium',
+                                                                   MUTED, pad=[0, 8, 0, 0])]
+
+
+def setup_click(ig, car, stage, key):
+    """A setup picked on DRIVE's screen: setups.pick (DRIVE puts it on), or the car's own (unpick)."""
+    from . import setups
+    a, p = ig.app, ig.prep
+    opts = {o['key']: o for o in setup_options(ig, car, stage)}
+    o = opts.get(key)
+    if o is None:
+        return
+    if key == 'own':
+        setups.unpick(car['id'], stage)
+        setups.unpick(car['id'], None)
+        p['setup_msg'] = _('DRIVE keeps the setup in your garage.')
+        return
+    if o.get('setup'):                           # (a file here: its settings with it)
+        setups.pick(o['setup'], stage)
+        p['setup_msg'] = _('%s: DRIVE puts it on.') % o['title']
+        return
+    p['setup_msg'] = _('Getting %s…') % o['title']
+    import threading
+
+    def go():
+        try:
+            d = a.api.setup(o['code'])
+            setups.pick({'car': car['id'], 'title': o['title'], 'code': o['code'], 'setup': d['data']}, stage)
+            p['setup_msg'] = _('%s: DRIVE puts it on.') % o['title']
+        except Exception as e:
+            p['setup_msg'] = str(e)
+    threading.Thread(target=go, daemon=True).start()
+
+
 def page(ig):
     a = ig.app
     head, name, stage_id, car, ev, cars = _what(ig)
@@ -153,6 +248,9 @@ def page(ig):
     # TYRES
     body.append(kicker(_('Tyres'), pad=[0, 22, 0, 8]))
     body += tyres(ig, ev)
+    # SETUP (before the liveries: under their long grid it went unseen, 29 Nov 2026)
+    if car:
+        body += setup_section(ig, car, stage_id)
     # LIVERY
     if car:
         picked = gear.livery_of(a.s, car['id'])
@@ -199,6 +297,8 @@ def click(ig, action, arg):
         else:
             (a.s.get('carLivery') or {}).pop(car['id'], None)
             settings.save(a.s)
+    elif action == 'setup' and arg and car:
+        setup_click(ig, car, _stage, arg)
     elif action == 'start':
         if cars and not car:
             ig.say(_('Pick your car'), [_('Pick one of the cars first.')])

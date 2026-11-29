@@ -98,7 +98,7 @@ do
     S.ready = ok and okinit or false
     S.why = not ok and tostring(okinit) or (not okinit and why) or nil
     log(S.ready and "ready" or ("off: " .. tostring(S.why)))
-    write_file({v = 1, ready = S.ready, why = S.why})
+    write_file({v = 2, ready = S.ready, why = S.why})
 end
 
 local function live(cls)
@@ -157,7 +157,9 @@ local function finish()
     pcall(function() j.data.RaceSubEventIndex = j.before end)
     if ok then
         log("SS%d: the game's NEXT STAGE save made on the results screen", j.before + 1)
-        write_file({v = 1, ready = true, at = os.time(), world = j.world, index = j.before, done = j.before + 1})
+        local t = _G.ACRDAILY_STOPSAVE_LAST or {}
+        t.v, t.ready, t.why, t.at, t.world, t.index, t.done = 2, true, nil, os.time(), j.world, j.before, j.before + 1
+        write_file(t)
     else
         log("SS%d: the save failed: %s", j.before + 1, tostring(e))
     end
@@ -165,8 +167,18 @@ end
 
 -- the results screen reached (the car stopped, the game's results saved): asked by the hook below, run in the tick
 local pending = nil
+-- (the file's last word kept, for the results screen's time to go with it: v 2 says the app may wait for it)
+local last = {v = 2, ready = S.ready, why = S.why}
+_G.ACRDAILY_STOPSAVE_LAST = _G.ACRDAILY_STOPSAVE_LAST or last
 _G.ACRDAILY_STOPSAVE_FLOW = function(name)
-    if name == "FSM.Flow.ResultsHub" then pending = world_now() end
+    if name == "FSM.Flow.ResultsHub" then
+        pending = world_now()
+        -- every stage's results screen, the last of a rally's and a daily's too: the app's "saving your official
+        -- time" shows from here, where the time is saved, not from the line (the user, 29 Nov 2026)
+        local t = _G.ACRDAILY_STOPSAVE_LAST
+        t.v, t.results, t.rworld = 2, os.time(), pending
+        write_file(t)
+    end
 end
 if not rawget(_G, "ACRDAILY_STOPSAVE_HOOKED") then           -- (once a game: the hook calls the latest module's code)
     _G.ACRDAILY_STOPSAVE_HOOKED = true
