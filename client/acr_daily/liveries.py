@@ -496,9 +496,13 @@ def size_text(n):
         n /= 1024
 
 
-def stars_text(lv):
-    """'★★★★☆ 4.5 · 2 votes' (the average, rounded to whole stars), or 'No votes yet'."""
+def stars_text(lv, glyphs=True):
+    """'★★★★☆ 4.5 · 2 votes' (the average, rounded to whole stars), or 'No votes yet'. glyphs=False: '4.5 / 5 · 2
+    votes' (in the game: its font has no stars, they came out as "?????", seen 29 Nov 2026)."""
     if not lv.get('votes'):
         return _('No votes yet')
     n = int(round(float(lv.get('stars') or 0)))
-    return '%s%s %.1f · %s' % ('★' * n, '☆' * (5 - n), float(lv['stars']), n_('%d vote', '%d votes', lv['votes']) % lv['votes'])
+    votes = n_('%d vote', '%d votes', lv['votes']) % lv['votes']
+    if not glyphs:
+        return '%.1f / 5 · %s' % (float(lv['stars']), votes)
+    return '%s%s %.1f · %s' % ('★' * n, '☆' * (5 - n), float(lv['stars']), votes)

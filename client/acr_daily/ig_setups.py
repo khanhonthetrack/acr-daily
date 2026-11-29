@@ -11,7 +11,7 @@ import time
 from . import gear, setups
 from .i18n import _
 from .ingamekit import (BG, COLOUR, LINE2, MUTED, PAGE_W, PANEL, PANEL2, SOFT, WHITE, box, btn, col, edit, empty,
-                        primary, quiet, row, scroll, size, sp, stage_name, tab_id, txt)
+                        pick_list, primary, quiet, row, scroll, size, sp, stage_name, tab_id, txt)
 
 TAB = 'community'
 GREEN = COLOUR['community']
@@ -169,6 +169,16 @@ def part(ig):
               sp(fill=1), quiet(tab_id(TAB, 'setmode', 'files'), _('MY FILES')), sp(8),
               quiet(tab_id(TAB, 'setmode', 'code'), _('OPEN A CODE')), sp(8),
               primary(tab_id(TAB, 'setmode', 'share'), _('SHARE MY SETUP')), va='c', pad=[0, 0, 0, 14])
+    opened = s.get('open')
+    if opened == 'setcar':                       # (the name clicked: every car to pick from, scrolling)
+        bar = col(bar, row(pick_list(TAB, 'setcar', [car_name(a, c) for c in cars],
+                                     cars.index(s['car']) if s['car'] in cars else -1, 340 + 2 * 46), pad=[0, 0, 0, 14]))
+    elif opened == 'setstage':
+        keys = [k for k, _n in stages]
+        bar = col(bar, row(sp(w=340 + 2 * 46 + 14, h=1),
+                           pick_list(TAB, 'setstage', [n for _k, n in stages],
+                                     keys.index(s['stage']) if s['stage'] in keys else -1, 380 + 2 * 46),
+                           pad=[0, 0, 0, 14]))
     using = txt(_('DRIVE puts on: %s') % pick['title'] if pick else _('DRIVE keeps your own setup for this car.'), 17,
                 'medium', GREEN if pick else MUTED, pad=[0, 0, 0, 12])
     if s['mode'] == 'share':
@@ -183,8 +193,10 @@ def part(ig):
 
 
 def cyc(field, label, w):
+    """‹ name ›: the arrows step through; the name opens the whole list (pick_list)."""
     return row(quiet(tab_id(TAB, field, '-1'), '‹', p=[14, 8, 14, 8], va='c'),
-               size(box(txt(label, 18, 'semi', WHITE, j=1), bg=PANEL2, p=[10, 9, 10, 9], al='f'), w=w, va='c'),
+               size(btn(tab_id(TAB, field, 'open'), label, bg=PANEL2, hov=LINE2, fg=WHITE, hfg=WHITE, sz=18,
+                        f='semi', p=[10, 9, 10, 9], al='f'), w=w, va='c'),
                quiet(tab_id(TAB, field, '1'), '›', p=[14, 8, 14, 8], va='c'))
 
 
@@ -313,8 +325,17 @@ def click(ig, action, arg):
     if action in ('setcar', 'setstage'):
         opts = cars if action == 'setcar' else [k for k, _n in stages]
         key = 'car' if action == 'setcar' else 'stage'
+        if arg == 'open':                        # (the name: its list opened, or closed again)
+            s['open'] = None if s.get('open') == action else action
+            return
+        s['open'] = None
         i = opts.index(s[key]) if s[key] in opts else 0
-        s[key] = opts[(i + (1 if arg == '1' else -1)) % len(opts)] if opts else None
+        if arg and arg.startswith('p') and arg[1:].isdigit():
+            if int(arg[1:]) >= len(opts):
+                return
+            s[key] = opts[int(arg[1:])]
+        else:
+            s[key] = opts[(i + (1 if arg == '1' else -1)) % len(opts)] if opts else None
         s['list'], s['pick'] = None, None
         refresh(ig, force=True)
     elif action == 'setsort':

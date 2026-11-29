@@ -22,7 +22,7 @@ from .cupbrowser import FILTERS as CUP_FILTERS, OFFICIAL, can_join, cups_of
 from .i18n import _, n_
 from .ingamekit import (BAD, BG, banner, COLOUR, FG2, FOCUS, GOOD, LINE2, MUTED, PANEL, PANEL2, SOFT, WHITE, box, btn, chip, col,
                         edit, empty, fmt_ms, img, kicker, line_row, link, picture, primary, quiet, row, scroll, size,
-                        sp, stack, tab_id, tabs, txt)
+                        pick_list, sp, stack, tab_id, tabs, txt)
 from .leagueui import EMPTY, _left, event_figures, hidden_text, hidden_what, listed_order, tab_of
 from .tabsui import COMP, challenge_text, result_text
 from . import leagues
@@ -515,11 +515,80 @@ def standings(ig, ev):
 
 
 # ---------------------------------------------------------------------- RALLIES
+RALLY_SORTS = (('default', 'USUAL'), ('ends', 'ENDS SOON'), ('drivers', 'DRIVERS'), ('short', 'SHORTEST'),
+               ('long', 'LONGEST'))
+RALLY_ACCESS = (('all', 'ALL'), ('public', 'PUBLIC'), ('private', 'PRIVATE'))
+
+
+def cars_of(e):
+    """An event's cars for the filter: each of its classes on its own (a multi-class event's "H3 or H2 or Rally4" is
+    three: one picked shows every event that class may enter), else its one car."""
+    cls = e.get('carClasses') or [c.strip() for c in (e.get('carClass') or '').split(' or ')]
+    out = [c for c in cls if c]
+    return out or ([e['car'].strip()] if (e.get('car') or '').strip() else [])
+
+
+def places_of(e):
+    """An event's places for the filter: each of its stages' locations (an event in several places is under each),
+    else its rally, as the app names them."""
+    got = [s.get('rally') for s in e.get('stages') or () if isinstance(s, dict) and s.get('rally')]
+    got = got or [x.strip() for x in (e.get('rally') or '').split('·')]
+    return list(dict.fromkeys(i18n.data(x).strip() for x in got if x and x.strip()))
+
+
+def sift(evs, m, now):
+    """The events as the list's sort and filters have them (the testers, 29 Nov 2026: "as the number of rallies is
+    growing ... sorting by time remaining, number of drivers, number of stages; filtering by public or private, car
+    category or location"). m: the page's state ('rsort', 'racc', 'rcar', 'rplace')."""
+    acc, car, place = m.get('racc') or 'all', m.get('rcar'), m.get('rplace')
+    out = [e for e in evs
+           if (acc == 'all' or (acc == 'private') == (e.get('kind') == 'event' and e.get('public') is False))
+           and (not car or car in cars_of(e)) and (not place or place in places_of(e))]
+    how = m.get('rsort') or 'default'
+    if how == 'ends':                            # (open ones by what's left, then the ones still to open)
+        out.sort(key=lambda e: (e.get('status') == 'upcoming', e.get('closes') or 0))
+    elif how == 'drivers':
+        out.sort(key=lambda e: -(e.get('drivers') or 0))
+    elif how in ('short', 'long'):
+        out.sort(key=lambda e: len(e.get('stages') or ()) * (1 if how == 'short' else -1))
+    return out
+
+
+def rally_tools(m, evs):
+    """SORT, and the filters (ALL / PUBLIC / PRIVATE, a car, a place: each a list to pick from) over the rallies'
+    list, and the open pick list, if any."""
+    def drop(action, label, value, w):
+        return size(btn(tab_id(TAB, action, 'open'), '%s: %s' % (label, value), bg=PANEL2 if value != _('ANY') else '-',
+                        hov=PANEL2, fg=WHITE, hfg=WHITE, sz=15, f='bold', sp=60, p=[12, 6, 12, 6], ol=LINE2, al='f'),
+                    w=w, va='c')
+    cars = sorted({c for e in evs for c in cars_of(e)})
+    places = sorted({p for e in evs for p in places_of(e)})
+    sort_row = row(kicker(_('Sort'), va='c'), sp(10),
+                   tabs(tab_id(TAB, 'rsort'), [(k, _(label)) for k, label in RALLY_SORTS], m.get('rsort') or 'default',
+                        va='c'), pad=[0, 8, 0, 0])
+    filt_row = row(tabs(tab_id(TAB, 'racc'), [(k, _(label)) for k, label in RALLY_ACCESS], m.get('racc') or 'all',
+                        va='c'), sp(10),
+                   drop('rcar', _('CAR'), m.get('rcar') or _('ANY'), 250), sp(6),
+                   drop('rplace', _('PLACE'), m.get('rplace') or _('ANY'), 200), pad=[0, 6, 0, 0])
+    opened = m.get('ropen')
+    lst = None
+    if opened == 'rcar':
+        lst = row(sp(w=236, h=1), pick_list(TAB, 'rcar', [_('ANY')] + cars,
+                                            (cars.index(m['rcar']) + 1) if m.get('rcar') in cars else 0, 330))
+    elif opened == 'rplace':
+        lst = row(sp(w=492, h=1), pick_list(TAB, 'rplace', [_('ANY')] + places,
+                                            (places.index(m['rplace']) + 1) if m.get('rplace') in places else 0, 200))
+    return col(sort_row, filt_row, row(lst, pad=[0, 6, 0, 0]) if lst else None), cars, places
+
+
 def rally_part(ig, m):
     a = ig.app
     now = _now()
-    evs = _events(a, 'league')
-    champs = list(a.champ_rows or ())
+    every_ev = _events(a, 'league')
+    tools, _cars, _places = rally_tools(m, every_ev)
+    evs = sift(every_ev, m, now)
+    filtered = bool(m.get('rcar') or m.get('rplace') or (m.get('racc') or 'all') != 'all')
+    champs = [] if filtered else list(a.champ_rows or ())        # (a car, a place, private: rounds and rallies only)
     every = list(evs) + [dict(x, _champ=True) for x in champs]
     counts = {'all': len(every), 'league': sum(kind_of(e) == 'league' for e in every),
               'event': sum(kind_of(e) == 'event' for e in every)}
@@ -544,14 +613,15 @@ def rally_part(ig, m):
         else:
             lines.append(event_row(ig, x, key == pick, now))
     if not shown:
-        lines.append(empty(a.league_msg or EMPTY['league'][1], pad=[0, 12, 0, 0]))
-    # (a hidden rally or championship is on no list: its code lets a driver in, server 0057)
+        lines.append(empty(_('Nothing matches these filters.') if filtered and every_ev else
+                           (a.league_msg or EMPTY['league'][1]), pad=[0, 12, 0, 0]))
+    # (a hidden rally or championship is on no list: its code lets a driver in, server 0058)
     join = row(size(box(edit(tab_id(TAB, 'jcode'), m.get('jcode') or '', _('A code'), fill=1),
                         bg=PANEL2, p=[12, 6, 12, 6], r=2, ol=LINE2), w=260),
                sp(10), quiet(tab_id(TAB, 'jgo'), _('JOIN WITH A CODE'), va='c'),
                txt(m.get('jmsg') or '', 15, 'medium', MUTED, va='c', pad=[12, 0, 0, 0]) if m.get('jmsg') else None,
                pad=[0, 12, 0, 0])
-    left = col(filter_row('filter', RALLY_FILTERS, counts, m['filter']), sp(h=6), *lines, join)
+    left = col(filter_row('filter', RALLY_FILTERS, counts, m['filter']), tools, sp(h=6), *lines, join)
     if pick is None:
         right = None
     elif pick[0] == 'c':
@@ -1128,6 +1198,19 @@ def click(ig, action, arg):
         m['filter'] = arg or 'all'
     elif action == 'cfilter':
         m['cfilter'] = arg or 'all'
+    elif action == 'rsort':
+        m['rsort'] = arg if arg in dict(RALLY_SORTS) else 'default'
+    elif action == 'racc':
+        m['racc'] = arg if arg in dict(RALLY_ACCESS) else 'all'
+    elif action in ('rcar', 'rplace'):
+        if arg == 'open':                        # (its list opened, or closed again)
+            m['ropen'] = None if m.get('ropen') == action else action
+        elif arg and arg.startswith('p') and arg[1:].isdigit():
+            evs = _events(a, 'league')
+            opts = sorted({c for e in evs for c in (cars_of(e) if action == 'rcar' else places_of(e))})
+            i = int(arg[1:])
+            m[action] = opts[i - 1] if 0 < i <= len(opts) else None
+            m['ropen'] = None
     elif action == 'pick' and arg:
         kind, _sep, key = arg.partition(':')
         if kind == 'c':

@@ -22,7 +22,7 @@ from .communityui import (BADGE, BUTTON, CATEGORIES, CLASH, CLOSE_GAME, EXPORT_B
                           LV_STATUS, MANAGER_BUTTON, ROW_COLOUR, SHORT, SWITCH_CLASH, SWITCH_NAMES, _span)
 from .i18n import _, n_
 from .ingamekit import (BG, COLOUR, FG2, LINE2, MUTED, PAGE_W, PANEL, PANEL2, PICS_DIR, SOFT, WHITE, box, btn, chip, col,
-                        empty, img, link, picture, primary, quiet, row, size, sp, stack, tab_id, tabs, txt)
+                        empty, img, link, pick_list, picture, primary, quiet, row, size, sp, stack, tab_id, tabs, txt)
 
 try:
     from PIL import Image
@@ -462,9 +462,15 @@ def _liveries(ig, v):
     here = next((c for c in cars if c['id'] == a.livery_car), None)
     car = '%s (%d)' % (here['name'], here.get('count') or 0) if here else _('All cars (%d)') % len(everyone)
     pick = row(link(tab_id(TAB, 'car', 'prev'), '‹', sz=24, va='c'), sp(10),
-               size(txt(car, 18, 'bold', WHITE, j=1, va='c'), w=340), sp(10),
+               size(btn(tab_id(TAB, 'car', 'open'), car, bg=PANEL2, hov=LINE2, fg=WHITE, hfg=WHITE, sz=18, f='bold',
+                        p=[10, 7, 10, 7], al='f'), w=340, va='c'), sp(10),
                link(tab_id(TAB, 'car', 'next'), '›', sz=24, va='c'), sp(30),
                tabs(tab_id(TAB, 'sort'), LV_SORTS, a.livery_sort, va='c'))
+    if _mem(ig).get('carlist'):                  # (the name clicked: every car to pick from, scrolling)
+        labels = [_('All cars (%d)') % len(everyone)] + ['%s (%d)' % (c['name'], c.get('count') or 0) for c in cars]
+        ids = [''] + [c['id'] for c in cars]
+        pick = col(pick, row(sp(w=34, h=1), pick_list(TAB, 'car', labels, ids.index(a.livery_car or '')
+                                                      if (a.livery_car or '') in ids else 0, 400), pad=[0, 8, 0, 0]))
     note = txt(_('INSTALL and it is ready to race at once: pick it on DRIVE. %d a car at most.') % liveries.PER_CAR,
                15, 'medium', MUTED, wrap=True, pad=[0, 10, 0, 16])
     items = v.get('items') or []
@@ -496,7 +502,7 @@ def livery_card(ig, lv, st):
     busy = (a._livery_busy or {}).get(lv['id'])
     key = photos.fetch(lv.get('shot'))
     photo = _pic(key, CARD_W, PHOTO_H) or _pic('community', CARD_W, PHOTO_H)
-    info = [liveries.stars_text(lv), n_('%d download', '%d downloads', lv.get('clicks') or 0) % (lv.get('clicks') or 0)]
+    info = [liveries.stars_text(lv, glyphs=False), n_('%d download', '%d downloads', lv.get('clicks') or 0) % (lv.get('clicks') or 0)]
     if lv.get('hostName'):
         info.append(_('from %s') % lv['hostName'])
     words, kind = (busy, 'info') if busy else LV_STATUS[st]
@@ -550,7 +556,7 @@ def _livery_tile(a, lv, st, on):
     who = '  ·  '.join(x for x in (lv.get('carName') or lv.get('car') or '', lv.get('author') or '') if x)
     who = who if len(who) <= 44 else who[:43].rstrip() + '…'
     words = col(txt(title, 17, 'bold', WHITE if on else SOFT), txt(who, 14, 'medium', MUTED),
-                txt(liveries.stars_text(lv), 14, 'medium', FG2), pad=[2, 6, 2, 0])
+                txt(liveries.stars_text(lv, glyphs=False), 14, 'medium', FG2), pad=[2, 6, 2, 0])
     # (its width fixed: a long name no longer pushes the next tile off the page)
     return size(btn(tab_id(TAB, 'lvpick', lv['id']), c=col(face, words), bg='-', hov=PANEL2, foc='3A3A44',
                     ol=WHITE if on else LINE2, olw=2 if on else 1, p=[5, 5, 5, 8], r=3), w=LV_TILE_W + 10)
@@ -572,7 +578,7 @@ def _livery_row(a, lv, st, on):
                    txt('  ·  '.join(x for x in (lv.get('carName') or lv.get('car') or '', lv.get('author') or '') if x),
                        14, 'medium', MUTED), fill=1, va='c'),
                sp(12),
-               col(txt(liveries.stars_text(lv), 14, 'medium', FG2, j=2),
+               col(txt(liveries.stars_text(lv, glyphs=False), 14, 'medium', FG2, j=2),
                    txt(busy or _(SHORT.get(st, st)), 16, 'semi', colour if st == 'installed' else FG2, j=2), va='c'))
     return btn_row(tab_id(TAB, 'lvpick', lv['id']), line, on)
 
@@ -733,8 +739,17 @@ def click(ig, action_, arg):
         a.community_export_stop_all()
     elif action_ == 'car':
         ids = [''] + [c['id'] for c in _cars(a)]
+        if arg == 'open':                        # (the name: the list of every car opened, or closed again)
+            m['carlist'] = not m.get('carlist')
+            return
+        m['carlist'] = False
         i = ids.index(a.livery_car) if a.livery_car in ids else 0
-        a.livery_filter(car=ids[(i + (1 if arg == 'next' else -1)) % len(ids)])
+        if arg and arg.startswith('p') and arg[1:].isdigit():
+            if int(arg[1:]) >= len(ids):
+                return
+            a.livery_filter(car=ids[int(arg[1:])])
+        else:
+            a.livery_filter(car=ids[(i + (1 if arg == 'next' else -1)) % len(ids)])
         m.pop('rate', None)
     elif action_ == 'sort':
         if arg in dict(LV_SORTS):
