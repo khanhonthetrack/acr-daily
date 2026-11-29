@@ -1,0 +1,155 @@
+"""WATCH DAILY's own runs only, the pre-start drive not timed, TV moving between the dailies, the studio's analysis
+(the user, 29 Nov 2026)."""
+import os
+import tempfile
+import time
+import unittest
+from types import SimpleNamespace
+
+from acr_daily import ig_tv, watchstudio
+from acr_daily.route import Route
+from acr_daily.watch import Watch, before_start
+
+
+def drv(sid, run=5, standing=False, pre=False, born=None):
+    return SimpleNamespace(sid=sid, name='N' + sid, car='', run=run, standing=standing, pre=pre,
+                           born=time.monotonic() - 100 if born is None else born)
+
+
+class DailyOnly(unittest.TestCase):
+    def watch(self, live, board):
+        app = SimpleNamespace(dailies={1: {'live': live, 'live_at': time.monotonic(), 'board': {'entries': board}}})
+        w = Watch(app)
+        w.start('daily', 1)
+        return w
+
+    def test_on_the_live_list(self):
+        w = self.watch([{'steamId': 'a', 'state': 'live'}], [])
+        self.assertTrue(w.in_event(drv('a')))
+
+    def test_timed_driving_again_is_practice(self):
+        w = self.watch([], [{'steamId': 'a', 'totalMs': 100000}])
+        self.assertFalse(w.in_event(drv('a')))
+        self.assertFalse(w.in_event(drv('a', born=time.monotonic())), 'no grace for a driver with a time')
+        self.assertFalse(w.in_event(drv('a', run=-3, standing=True)), 'standing at the start again')
+
+    def test_not_timed_just_started_gets_grace(self):
+        w = self.watch([], [])
+        self.assertTrue(w.in_event(drv('b', born=time.monotonic())))
+        self.assertFalse(w.in_event(drv('b')), 'never named by the list: not the daily\'s')
+        self.assertTrue(w.in_event(drv('b', run=-3, standing=True)), 'waiting at the start, no time yet')
+
+    def test_finish_shown_while_the_list_keeps_it(self):
+        w = self.watch([{'steamId': 'a', 'state': 'finished'}], [{'steamId': 'a', 'totalMs': 1}])
+        self.assertTrue(w.in_event(drv('a', standing=True)))
+
+    def test_picked_driver_always_shown(self):
+        app = SimpleNamespace(dailies={1: {'live': [], 'live_at': time.monotonic(),
+                                           'board': {'entries': [{'steamId': 'a', 'totalMs': 1}]}}},
+                              ghostcars=SimpleNamespace(live=SimpleNamespace(others=lambda: [drv('a'), drv('c')])))
+        w = Watch(app)
+        w.start('daily', 1, prefer='a')
+        w.where = lambda d, now=None: None
+        self.assertEqual([d.sid for d in w.drivers()], ['a'])
+
+
+class PreStart(unittest.TestCase):
+    def test_before_start(self):
+        self.assertTrue(before_start(drv('a', run=-7, standing=True)))
+        self.assertTrue(before_start(drv('a', run=-7, pre=True)))
+        self.assertFalse(before_start(drv('a', run=12, standing=True)), 'standing after the finish')
+
+    def test_drive_out_of_the_park_not_timed(self):
+        w = Watch(SimpleNamespace(dailies={}))
+        d = drv('a', run=-7, pre=True)
+        d.pose = lambda now: (0, 0, 0, 0, 0, 0)
+        self.assertEqual(w.where(d)['gap'], None)
+        self.assertEqual(w.where(d)['ms'], 0)
+
+
+class Tv(unittest.TestCase):
+    def app(self, live1, live2):
+        a = SimpleNamespace(dailies={1: {'live': live1}, 2: {'live': live2}})
+        a.watch = SimpleNamespace(on=True, kind='daily', slot=1, rows=lambda now: [])
+        a._pulse = lambda: SimpleNamespace(in_menus=lambda: False)
+        return a
+
+    def test_pick_the_busy_daily(self):
+        a = self.app([], [{'state': 'live'}])
+        self.assertEqual(ig_tv.pick(a), 2)
+        self.assertEqual(ig_tv.pick(self.app([], [])), 1)
+        self.assertIsNone(ig_tv.pick(self.app([], []), but=1))
+
+    def test_moves_after_empty(self):
+        a = self.app([], [{'state': 'live', 'name': 'Ann'}])
+        a.tv = {'on': True, 'slot': 1, 'empty_at': None, 'move': None}
+        ig = SimpleNamespace(app=a, cmd={'n': 0, 'do': None}, mem=lambda k: {})
+        ig_tv.ig_daily_refresh = None
+        import acr_daily.ig_daily as igd
+        old, igd.refresh_live = igd.refresh_live, lambda ig, kind: None
+        started = []
+        old_w, ig_tv._watch = ig_tv._watch, lambda ig, slot: started.append(slot)
+        try:
+            t0 = 1000.0
+            ig_tv.tick(ig, t0)
+            self.assertIsNone(a.tv['move'])
+            ig_tv.tick(ig, t0 + ig_tv.EMPTY_S + 1)
+            self.assertEqual(a.tv['move']['to'], 2)
+            self.assertEqual(ig_tv.notice(a)['name'], 'Ann')
+            ig_tv.tick(ig, t0 + ig_tv.EMPTY_S + ig_tv.NOTICE_S + 2)
+            self.assertEqual(ig.cmd['do'], 'menu', 'the game back to its menu')
+            a._pulse = lambda: SimpleNamespace(in_menus=lambda: True)
+            ig_tv.tick(ig, t0 + ig_tv.EMPTY_S + ig_tv.NOTICE_S + 5)
+            ig_tv.tick(ig, t0 + ig_tv.EMPTY_S + ig_tv.NOTICE_S + 5 + ig_tv.DELAY_S + 1)
+            self.assertEqual(started, [2])
+            self.assertEqual(a.tv['slot'], 2)
+        finally:
+            igd.refresh_live, ig_tv._watch = old, old_w
+
+    def test_left_by_hand_ends_tv(self):
+        a = self.app([], [])
+        a.tv = {'on': True, 'slot': 1, 'empty_at': None, 'move': None}
+        a.watch.on = False
+        import acr_daily.ig_daily as igd
+        old, igd.refresh_live = igd.refresh_live, lambda ig, kind: None
+        try:
+            ig_tv.tick(SimpleNamespace(app=a), 5.0)
+        finally:
+            igd.refresh_live = old
+        self.assertFalse(a.tv['on'])
+
+
+class Studio(unittest.TestCase):
+    def setUp(self):
+        self.route = Route([[x * 10.0, 0.0] for x in range(201)])       # 2 km straight
+
+    def run_(self, rid, total, slow_at=None):
+        """A run along the road at 20 m/s, 3 s lost between 1000 m and 1200 m when slow_at."""
+        tr, t = [], 0
+        for m in range(0, 2001, 5):
+            tr.append([t, float(m), 0.5, 72.0, 0])
+            t += 250 if not (slow_at and 1000 <= m < 1200) else 325
+        return ({'runId': rid, 'name': 'D%d' % rid, 'totalMs': t}, tr)
+
+    def test_key_section_is_where_time_is_lost(self):
+        runs = [self.run_(1, 0), self.run_(2, 0, slow_at=True)]
+        secs = watchstudio.key_sections(runs, self.route, n=1)
+        self.assertEqual(len(secs), 1)
+        self.assertTrue(900 <= secs[0]['km0'] * 1000 <= 1200, secs[0])
+        self.assertGreater(secs[0]['spread'], 1500)
+
+    def test_sectors_and_picture(self):
+        runs = [self.run_(1, 0), self.run_(2, 0, slow_at=True)]
+        marks = [(100, 1.0), (200, 2.0)]
+        rows, best = watchstudio.sectors(runs, self.route, marks)
+        self.assertEqual(best, [0, 0])
+        self.assertAlmostEqual(rows[1]['sectors'][1] - rows[0]['sectors'][1], 3000, delta=200)
+        sec = watchstudio.key_sections(runs, self.route, n=1)[0]
+        with tempfile.TemporaryDirectory() as d:
+            p = watchstudio.section_png(self.route, runs, sec, 500, 220, d)
+            if p is not None:
+                self.assertTrue(os.path.exists(p))
+
+
+if __name__ == '__main__':
+    unittest.main()

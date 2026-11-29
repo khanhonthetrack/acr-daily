@@ -119,7 +119,14 @@ def page(ig):
         ig_daily.refresh_live(ig, 'tt')
     m = ig.mem(TAB)
     rows = lines(ig)
-    head = col(kicker(_('Live now')),
+    # TV: the dailies watched on their own, from one daily to the other (ig_tv.py; the user, 29 Nov 2026)
+    tv = box(row(col(txt(_('TV'), 30, 'bold', WHITE, sp=80),
+                     txt(_('The dailies on their own: it goes where someone is driving, picks the driver and the '
+                           'cameras, and shows the leaders\' lines between cars.'), 18, 'medium', SOFT, wrap=True,
+                         pad=[0, 4, 0, 0]), fill=1, va='c'),
+                 sp(24), primary(tab_id(TAB, 'tv'), _('WATCH THE DAILIES  ›'), va='c'), va='c'),
+             bg=PANEL2, p=[22, 16, 22, 16], ol=ACC, pad=[0, 0, 0, 18])
+    head = col(tv if a.s.get('token') else None, kicker(_('Live now')),
                txt(_('Drivers on a stage right now. WATCH puts you in their car.'), 20, 'medium', SOFT,
                    pad=[0, 8, 0, 18]))
     if not a.s.get('token'):
@@ -131,6 +138,10 @@ def page(ig):
 
 
 def click(ig, action, arg):
+    if action == 'tv':
+        from . import ig_tv
+        ig_tv.start(ig)
+        return
     if action != 'go' or not arg:
         return
     kind, _s, rest = arg.partition(':')

@@ -37,6 +37,13 @@ MENU = ('driver', 'camera', 'auto_driver', 'graphics', 'splits')
 REPLAY_MENU = ('play', 'speed', 'camera', 'graphics', 'splits')   # (a REPLAY watched: replayplay.py)
 
 
+def before_start(d):
+    """A relay driver not started yet: standing at the start line, or driving there from the Service Park (their app's
+    standing run, its id below 0: livelink.LiveLink._stand / _pre_move). One standing after their finish keeps their run."""
+    run = getattr(d, 'run', None)
+    return bool(getattr(d, 'pre', False)) or (isinstance(run, int) and run < 0)
+
+
 class Watch:
     def __init__(self, app):
         self.app = app
@@ -66,9 +73,12 @@ class Watch:
         self.own_car = None                   # (the car the game was set up with, ig_watch._go: livery_for)
         self.event = event if kind == 'event' else None
         self.prefer = prefer
+        # (a driver picked on WATCH's list: shown driving whatever run it is; WATCH DAILY alone shows the daily's)
+        self.pinned = str(prefer) if prefer else None
         self.target, self.cam, self.since, self._lost_at = None, 0, time.monotonic(), None
         self.on_stage = False
         self.menu, self.shot = None, None
+        self.tv = False                       # (TV's: ig_tv.py, set by ig_watch.start)
         if self.copilot():                    # (COPILOT's co-driver: in the car, beside the driver, as the real one)
             self.cam = CAMS.index('seat')     # (the passenger seat: next to the driver, not between the headrests)
             self.graphics = 'off'
@@ -125,7 +135,9 @@ class Watch:
         # CODRIVER crew: the co-driver follows their own driver, whatever the car.)
         if not self.copilot():
             now = time.monotonic()
-            out = [d for d in out if self.fits(d.car) and self.in_event(d, now)]
+            pin = getattr(self, 'pinned', None)
+            out = [d for d in out if (pin and str(getattr(d, 'sid', '') or '') == pin) or
+                   (self.fits(d.car) and self.in_event(d, now))]
         rows = [(self.where(d), d) for d in out]
         # (the cars driving first, furthest on first; then the ones standing: at the start, or after their finish)
         rows.sort(key=lambda x: (bool(getattr(x[1], 'standing', False)), -(x[0]['progress'] if x[0] else -1)))
@@ -156,15 +168,49 @@ class Watch:
         a car driving that the server's list does not name is not shown (the user, 26 Nov 2026: the WATCH number and the
         cars shown are the event's alone, "not anything else"). A car standing, at the start or after the finish, is
         the room's; a run just begun is given GRACE_S for the website's list to name it."""
+        now = time.monotonic() if now is None else now
+        if self.kind == 'daily':
+            return self._daily_ok(d, now)
         if getattr(d, 'standing', False):
             return True
-        now = time.monotonic() if now is None else now
         who = self.event_ids(now)
         if who is None:
             return True
         sid = str(getattr(d, 'sid', '') or '')
         if (sid and sid in who[0]) or (not sid and (getattr(d, 'name', '') or '').strip().lower() in who[1]):
             return True
+        return now - getattr(d, 'born', now) < GRACE_S
+
+    def _daily_ok(self, d, now):
+        """WATCH DAILY shows only the daily's own runs: a driver on its live list (the server lists only the run that
+        counts: index.js countingRun), or one not timed yet who has just started (GRACE_S for the list to name them).
+        One with a time on today's board (finished, or DNF) driving it again is practice: not shown (the user, 29 Nov
+        2026: "ONLY a driver who is currently doing THE DAILY ... and who HAS NOT HAD time yet"). Standing at the start:
+        shown while not timed yet; standing after the finish: while the live list keeps their finish (a minute)."""
+        h = self.held()
+        live = h.get('live')
+        if live is None or not h.get('live_at') or now - h['live_at'] > LIST_STALE_S:
+            return True                          # (the list not known: the relay's room alone, as before)
+        sid = str(getattr(d, 'sid', '') or '')
+        name = (getattr(d, 'name', '') or '').strip().lower()
+
+        def has(rows):
+            for x in rows:
+                if not isinstance(x, dict):
+                    continue
+                if (sid and str(x.get('steamId') or '') == sid) or \
+                        (not sid and name and (x.get('name') or '').strip().lower() == name):
+                    return True
+            return False
+        on = has(x for x in live if isinstance(x, dict) and x.get('state', 'live') == 'live')
+        done = has(x for x in live if isinstance(x, dict) and x.get('state') in ('finished', 'dnf'))
+        timed = has((h.get('board') or {}).get('entries') or ())
+        if on:
+            return True
+        if getattr(d, 'standing', False):
+            return done if (timed or done) and not before_start(d) else not timed and not done
+        if timed or done:
+            return False
         return now - getattr(d, 'born', now) < GRACE_S
 
     def fits(self, car):
@@ -241,6 +287,11 @@ class Watch:
         """A driver as the broadcast shows them: {'progress' 0..1, 'ms' their time, 'gap' to today's #1 at the same
         place (ms, + slower) or None, 'km'}, or None (not placed yet)."""
         now = time.monotonic() if now is None else now
+        if before_start(d):
+            # (not started: at the start line, or driving there from the Service Park on a clock of its own. Its clock
+            # is not a stage time: timed against the #1 it put a gap and splits on the drive out of the Service Park, the
+            # user, 29 Nov 2026: "the splits start counting when the car leaves the service park")
+            return {'progress': 0.0, 'ms': 0, 'gap': None, 'km': 0.0} if d.pose(now) is not None else None
         pose = d.pose(now)
         # (their clock where they are drawn, not where they are now: the gap and the time match the car on screen)
         ms = d.play_clock(now) if hasattr(d, 'play_clock') else d.clock_now(now)
@@ -496,6 +547,8 @@ class Watch:
         j = self.judge()
         out = []
         at = self.where(d, now) if d is not None else None
+        if d is not None and before_start(d):
+            d = at = None                                # (not started: no split passed, the #1's times alone)
         for idx, km in self.split_marks():
             best = j.ghost.total_at(idx) if j is not None and j.ghost is not None else None
             got = d.__dict__.setdefault('_split_ms', {}) if d is not None else {}

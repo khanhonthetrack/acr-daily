@@ -710,6 +710,15 @@ async function postLive(req, env) {
     if (ins.meta.changes) await dropCached(env, [boardKey(c.date, c.slot)]);   // a start that never ends is a DNF on it
   }
   if (b.country) await setCountry(env, player.steam_id, b.country);
+  // only the run that counts is on the stage for the others (the map, the stream overlay, WATCH): a run after the
+  // first start (practice: the daily driven again, after a finish or a DNF) is not shown (the user, 29 Nov 2026: "I
+  // only want to see people on stage who are doing a VALID daily")
+  if (!(await countingRun(env, player.steam_id, c.date, c.slot, b.startedAt))) {
+    await env.DB.prepare(`DELETE FROM live WHERE steam_id = ? AND date = ? AND slot = ? AND state = 'live'`)
+      .bind(player.steam_id, c.date, c.slot).run();
+    return json(b.others ? { ok: true, practice: true, drivers: (await getLive(env, c.date, c.slot)).drivers }
+      : { ok: true, practice: true });
+  }
   await env.DB.prepare(
     `INSERT INTO live (steam_id, date, slot, x, z, progress, total_ms, resets, state, updated) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
      ON CONFLICT (steam_id, date, slot) DO UPDATE SET x = excluded.x, z = excluded.z, progress = excluded.progress,
@@ -718,6 +727,20 @@ async function postLive(req, env) {
       Math.round(n(b.totalMs)), n(b.resets) | 0, state, Date.now()).run();
   // an app showing the others on its displays gets them with its own position: one request, not two
   return json(b.others ? { ok: true, drivers: (await getLive(env, c.date, c.slot)).drivers } : { ok: true });
+}
+
+/** Is the run the app reports (its startedAt) the driver's counting one on this daily: the run of their first start
+ *  (attempts, to START_SAME_MS: the same app clock both times), with no run of theirs in before it? An app that sends
+ *  no startedAt can't be told: taken, as before. */
+export async function countingRun(env, steamId, date, slot, startedAt) {
+  if (startedAt == null || !Number.isFinite(Number(startedAt)) || Number(startedAt) <= 0) return true;
+  const start = startedMs(startedAt, Date.now());
+  const a = await env.DB.prepare('SELECT started FROM attempts WHERE steam_id = ? AND date = ? AND slot = ?')
+    .bind(steamId, date, slot).first();
+  if (a && Math.abs(a.started - start) > START_SAME_MS) return false;
+  const before = await env.DB.prepare(`SELECT 1 AS x FROM runs WHERE steam_id = ? AND date = ? AND slot = ?
+      AND COALESCE(started_at, created) < ? LIMIT 1`).bind(steamId, date, slot, start - START_SAME_MS).first();
+  return !before;
 }
 
 /** Who is on a daily's stage right now; slot null = both dailies in one go (the website), each driver with their slot. */

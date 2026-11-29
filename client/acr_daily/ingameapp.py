@@ -362,6 +362,12 @@ class InGameApp:
                 except Exception as e:
                     from . import waiting
                     waiting.note('%s: %r' % (name, e))
+        try:                                         # (TV: the dailies watched on their own, ig_tv.py)
+            from . import ig_tv
+            ig_tv.tick(self)
+        except Exception as e:
+            from . import waiting
+            waiting.note('TV: %r' % (e,))
         if self.shown and not self.game_up():
             # the game gone (closed for a restart, crashed) with the pages on: they are not, and the app's questions go
             # to its window again (a review, 21 Nov 2026: they went to pages nobody saw and the set-up stopped)
@@ -874,10 +880,11 @@ class InGameApp:
                   txt(_('%d credits') % credits, 14, 'medium', MUTED, j=2) if credits is not None else None,
                   va='c', pad=[20, 0, 20, 0])
         logo = box(txt('ACR DAILY', 24, 'bold', WHITE, sp=60), bg=ACC, p=[14, 4, 14, 4], va='c')
-        # back to the game: a red X, no words (the user, 26 Nov 2026: "everyone will get it")
+        # back to the game: an X, no words (the user, 26 Nov 2026: "everyone will get it"); a hairline square as the
+        # tabs' height, red only under the mouse (a solid red block looked lame: the user, 29 Nov 2026)
         # ('×' is Latin-1: in the game's font, as 'é' / 'ü' are)
-        close = btn('close', c=size(txt('×', 30, 'bold', WHITE, j=1, va='c'), w=26, h=30, va='c'), bg=ACC,
-                    hov='FF4655', p=[10, 4, 10, 4], r=2, va='c')
+        close = btn('close', '×', bg='-', hov=ACC, foc=ACC, fg=SOFT, hfg=WHITE, sz=26, f='medium', p=[12, 0, 12, 2],
+                    r=2, ol=LINE2, va='c')
         return row(logo, sp(22), row(*tabs, va='c'), sp(fill=1), who, close)
 
     def dialog_node(self):

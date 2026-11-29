@@ -595,16 +595,104 @@ def _stage_map(w):
 # ---------------------------------------------------------------------- nobody on the stage: the studio
 STUDIO_PAGE_S = 10.0               # the studio's pages: each this long, in turn
 STUDIO_W = 1040
+SEC_W, SEC_H = 1000, 430           # a key section's whiteboard (watchstudio.section_png)
+
+
+def _analysis(w, entries):
+    """The leaders' runs taken apart (watchstudio.py), worked out once for the same runs: {'runs', 'secs', 'sectors',
+    'best', 'pics'}, or None (no route, no traces yet: they are fetched meanwhile)."""
+    j = w.judge()
+    route = getattr(j, 'route', None) if j is not None else None
+    if route is None or not getattr(route, 'length', 0):
+        return None
+    from . import watchstudio
+    runs = watchstudio.traces_for(getattr(w.app, 'api', None), entries)
+    if len(runs) < 2:
+        return None
+    key = (tuple(e.get('runId') for e, _t in runs), len(route.points))
+    got = w.__dict__.get('_studio_an')
+    if got and got['key'] == key:
+        return got
+    try:
+        secs = watchstudio.key_sections(runs, route)
+        rows, best = watchstudio.sectors(runs, route, w.split_marks())
+    except Exception:
+        secs, rows, best = [], [], []
+    got = {'key': key, 'runs': runs, 'secs': secs, 'sectors': rows if len(w.split_marks()) > 1 else [], 'best': best,
+           'pics': {}}
+    w._studio_an = got
+    return got
+
+
+def _lines_page(w, an, sec):
+    """A key section: the leaders' lines on the whiteboard, their speed under it, each one's time through it."""
+    from . import settings, watchstudio
+    k = (sec['i0'], sec['i1'])
+    if k not in an['pics']:
+        try:
+            an['pics'][k] = watchstudio.section_png(w.judge().route, an['runs'], sec, SEC_W, SEC_H,
+                                                    os.path.join(settings.DIR, 'hud', 'app', 'studio'))
+        except Exception:
+            an['pics'][k] = None
+    pic = an['pics'][k]
+    times = sec['times']
+    fast = min(t for t in times if t is not None)
+    cells = []
+    for i, ((e, _tr), t) in enumerate(zip(an['runs'], times)):
+        c = watchstudio.hexc(watchstudio.COLOURS[i % len(watchstudio.COLOURS)])
+        gap = '' if t is None else ('%.1f s' % (t / 1000.0) if t == fast else _gap_s(t - fast, 1))
+        cells.append(size(row(size(box(None, bg=c), w=14, h=14, va='c'), sp(8),
+                              txt('%d' % (i + 1), 15, 'bold', SOFT, va='c'), sp(8),
+                              txt(_fit(e.get('name') or '', 20), 17, 'bold', WHITE, va='c', fill=1),
+                              txt(gap, 15, 'semi', FAST if t == fast else SOFT, va='c')),
+                          w=470))
+    grid = [row(cells[i], sp(20), cells[i + 1] if i + 1 < len(cells) else None) for i in range(0, len(cells), 2)]
+    title = box(row(txt(_('%.1f – %.1f km') % (sec['km0'], sec['km1']), 20, 'bold', WHITE, va='c'), sp(14),
+                    txt(_('the top drivers %.1f s apart here') % (sec['spread'] / 1000.0), 16, 'semi', SOFT, va='c')),
+                bg=NAVY2, a=NA, p=[20, 8, 20, 8])
+    body = [title, box(img(pic, SEC_W, SEC_H), bg=NAVY, a=NA, p=[20, 6, 20, 6]) if pic else None,
+            box(col(*grid), bg=NAVY, a=NA, p=[20, 8, 20, 10])]
+    return body, _('Their lines through the stretch where the times are furthest apart; their speed under it.')
+
+
+def _sectors_page(an):
+    """Each leader's time between the splits, the fastest of each sector in red."""
+    rows, best = an['sectors'], an['best']
+    n = len(best)
+    cw = max(90, min(140, int(600 / max(1, n))))
+    from . import watchstudio
+    head = box(row(size(kicker(_('driver')), w=330),
+                   *[size(kicker(_('S%d') % (j + 1), j=2), w=cw) for j in range(n)]),
+               bg=NAVY, a=NA, p=[20, 8, 20, 6])
+    out = [head]
+    for i, r in enumerate(rows):
+        c = watchstudio.hexc(r['colour'])
+        cells = []
+        for j, t in enumerate(r['sectors']):
+            on = best[j] == i
+            cells.append(size(box(txt(fmt_ms(t, 1) if t is not None else '–', 17, 'bold' if on else 'semi',
+                                      WHITE if on else SOFT, j=2), bg=RED if on else NAVY, a=1.0 if on else 0.0,
+                                  p=[8, 2, 8, 2]), w=cw))
+        out.append(box(row(size(row(size(box(None, bg=c), w=14, h=14, va='c'), sp(10),
+                                    txt('%d' % (i + 1), 16, 'bold', SOFT, va='c'), sp(10),
+                                    txt(_fit(r['entry'].get('name') or '', 22), 18, 'bold', WHITE, va='c')), w=330),
+                           *cells),
+                       bg=NAVY2 if i % 2 else NAVY, a=NA, p=[20, 4, 20, 4]))
+    return out, _('Each sector\'s fastest in red.')
 
 
 def _studio(w, entries, now, why=None):
     """Nobody on the stage: as a TV broadcast between cars (the user, 24 Nov 2026: "When there is no one on stage, there
     could be a full table of top 10 with full names, teams, nationality and driving times, switching tabs to the daily
     information, weather etc. MAKE IT FEEL LIKE REAL BROADCAST"): the classification, then the stage, in turn."""
-    pages = (['top'] if entries else []) + ['stage']
-    page = pages[int(now // STUDIO_PAGE_S) % len(pages)]
+    an = _analysis(w, entries)
+    pages = (['top'] if entries else []) + (['lines'] if an and an['secs'] else []) + \
+        (['sectors'] if an and an['sectors'] else []) + ['stage']
+    turn = int(now // STUDIO_PAGE_S)
+    page = pages[turn % len(pages)]
     ch = w.ch() or {}
-    tabs = row(*[box(txt({'top': _('CLASSIFICATION'), 'stage': _('THE STAGE')}[p], 14, 'bold', WHITE if p == page else SOFT,
+    names = {'top': _('CLASSIFICATION'), 'lines': _('WHERE IT\'S WON'), 'sectors': _('SECTORS'), 'stage': _('THE STAGE')}
+    tabs = row(*[box(txt(names[p], 14, 'bold', WHITE if p == page else SOFT,
                          sp=140), bg=RED if p == page else NAVY2, a=1.0 if p == page else NA, p=[16, 6, 16, 6],
                      pad=[0, 0, 4, 0]) for p in pages], sp(fill=1),
                box(row(size(box(None, bg=WHITE, r=4), w=8, h=8, va='c'), sp(8),
@@ -641,6 +729,11 @@ def _studio(w, entries, now, why=None):
                                           SOFT, j=2, va='c'), w=100)),
                              bg=NAVY2 if i % 2 else NAVY, a=NA, p=[20, 5, 20, 5]))
         foot = _('%d drivers on the board') % len(entries)
+    elif page == 'lines':
+        sec = an['secs'][(turn // len(pages)) % len(an['secs'])]
+        lines, foot = _lines_page(w, an, sec)
+    elif page == 'sectors':
+        lines, foot = _sectors_page(an)
     else:
         km = ('%.2f km' % (ch['lengthM'] / 1000.0)) if ch.get('lengthM') else ''
         facts = [(_('RALLY'), (ch.get('rally') or '').upper()), (_('LENGTH'), km),
@@ -662,6 +755,20 @@ def _studio(w, entries, now, why=None):
     bottom = box(row(size(box(None, bg=RED), w=4, h=16, va='c'), sp(10), txt(foot, 15, 'semi', SOFT, va='c')),
                  bg=NAVY, a=NA, p=[20, 8, 20, 8])
     return size(col(tabs, sp(h=6), head, *lines, size(box(None, bg=RED), h=3), bottom), w=STUDIO_W)
+
+
+def _tv_notice(n):
+    """TV moving to the other daily (ig_tv.notice): MOVING TO DAILY · SS2, who is driving there, in how long."""
+    if not n:
+        return None
+    sub = (_('%s is on the stage there.') % n['name']) if n.get('name') else _('Someone is on the stage there.')
+    when = (_('In %d s') % max(1, round(n['left']))) if n['left'] > 0 else _('On the way…')
+    return size(col(box(row(size(box(None, bg=WHITE, r=5), w=10, h=10, va='c'), sp(10),
+                            txt(_('NOBODY DRIVING HERE'), 15, 'bold', WHITE, sp=140, va='c'), sp(fill=1),
+                            txt(when, 15, 'bold', WHITE, va='c')), bg=GREY, p=[20, 8, 20, 8]),
+                    box(row(txt(_('MOVING TO'), 18, 'bold', SOFT, sp=140, va='c'), _slash(WHITE, 26, 3),
+                            txt(_('DAILY · SS%d') % n['to'], 34, 'bold', WHITE, va='c')), bg=RED, p=[20, 12, 20, 12]),
+                    box(txt(sub, 18, 'semi', WHITE), bg=NAVY, a=NA, p=[20, 10, 20, 10])), w=640)
 
 
 # ---------------------------------------------------------------------- the whole
@@ -725,6 +832,10 @@ def overlay(ig):
                                   fol.dash_at(now) if fol is not None else None, country, team)
     g = w.graphics
     menu = _menu(w, fol) if w.menu is not None else None
+    from . import ig_tv
+    move = _tv_notice(ig_tv.notice(a)) if getattr(w, 'tv', False) else None
+    if move is not None:                          # (TV moving to the other daily: over everything, whatever the graphics)
+        return col(sp(fill=1), row(sp(fill=1), move, sp(fill=1)), sp(fill=1))
     if g == 'off':
         return col(sp(fill=1), row(menu, sp(fill=1)) if menu else None)
     full = g == 'full'
@@ -737,7 +848,8 @@ def overlay(ig):
     # ACR DAILY mark, as a TV channel's in its corner
     mark = row(size(box(None, bg=RED), w=6, h=40, sk=-18, va='c'), sp(10),
                col(txt('ACR DAILY', 22, 'bold', WHITE, sp=60),
-                   txt(_('REPLAY') if getattr(w, 'replay', None) is not None else _('LIVE COVERAGE'), 11, 'bold', SOFT,
+                   txt(_('REPLAY') if getattr(w, 'replay', None) is not None else
+                       _('TV · LIVE COVERAGE') if getattr(w, 'tv', False) else _('LIVE COVERAGE'), 11, 'bold', SOFT,
                        sp=160)),
                va='b', al='l')
     # the keys, small under the mark (the user's players could not find how to change the driver or the camera, 26 Nov
@@ -769,10 +881,14 @@ def overlay(ig):
         bottom = stack(row(corner, sp(fill=1), va='b', al='f'), row(sp(fill=1), wait_box, sp(fill=1), va='b', al='f'))
     return col(top, sp(fill=1), bottom)
 
-def start(ig, kind, slot, prefer=None):
+def start(ig, kind, slot, prefer=None, tv=False):
     """WATCH on a daily / a time trial: its stage set up in the game, the game on to the Service Park; at the start line
-    the camera goes to the others (watch.py). prefer: the Steam id of the driver to follow first (WATCH's list)."""
+    the camera goes to the others (watch.py). prefer: the Steam id of the driver to follow first (WATCH's list). tv:
+    TV's (ig_tv.py): the director picks the driver; else TV is over (another WATCH picked by hand)."""
     a = ig.app
+    if not tv:
+        from . import ig_tv
+        ig_tv.stop(a)
     from . import ingamedrive, saveslot
     ch = ((a.dailies or {}).get(slot) or {}).get('ch') if kind == 'daily' else \
         ((getattr(a, 'tt', None) or {}).get(slot) or {}).get('ch')
@@ -782,7 +898,13 @@ def start(ig, kind, slot, prefer=None):
         setup = ingamedrive.setup_of(ingamedrive.daily_stages(ch), ch['carId'], ch.get('weekend'))
     except (saveslot.SaveError, KeyError):
         return
-    _when_ready(ig, lambda: _go(ig, setup, ch, lambda: a.watch.start(kind, slot, prefer=prefer)))
+    def begin():
+        a.watch.start(kind, slot, prefer=prefer)
+        a.watch.tv = tv
+        if tv:
+            a.watch.auto_driver, a.watch._auto_at = True, 0.0
+            a.watch.graphics, a.watch.cam = 'full', 0     # (AUTO: the director's cameras)
+    _when_ready(ig, lambda: _go(ig, setup, ch, begin))
 
 
 def _go(ig, setup, ch, begin):
@@ -883,6 +1005,8 @@ def ranked_board(a, held, no):
 def start_event(ig, x):
     """WATCH on an event's stage (a line of WATCH's list), following that driver first."""
     a = ig.app
+    from . import ig_tv
+    ig_tv.stop(a)
     from . import ingamedrive, saveslot
     held = event_held(x)
     if held is None:

@@ -1,0 +1,153 @@
+"""TV: WATCH the dailies on its own (the user, 29 Nov 2026: "a WATCH DAILIES or TV WATCH button, which basically sets
+up and automatically picks a daily in which someone is driving. And if someone is not driving, then checks the other
+daily to see if someone runs and gives a notice 'moving to daily X' and streaming there ... I want this watch fully
+automated").
+
+TV picks the daily with the most drivers on its stage now (the server's live lists: only runs that count, index.js
+countingRun), WATCHes it with the director choosing the driver (watch.auto_driver) and the cameras (AUTO), and while
+nobody drives there for EMPTY_S and someone does on the other daily: MOVING TO DAILY · SS2 over the broadcast for
+NOTICE_S, the game back to its main menu (the mod's 'menu', as CODRIVER's), then that daily's stage set up as WATCH's.
+Nobody on any daily: it stays, the studio's pages in turn (ig_watch._studio: the classification, the leaders' lines,
+the stage). Leaving the stage by hand ends TV."""
+import time
+
+from .i18n import _
+
+EMPTY_S = 45.0              # nobody driving on the watched daily this long: the other daily looked at
+NOTICE_S = 8.0              # MOVING TO DAILY · SS2 shown this long before the game leaves the stage
+LEAVE_MAX_S = 90.0          # the game not back in its menu this long after 'menu': given up (TV stays on, where it is)
+DELAY_S = 3.0               # back in the menu: this long before WATCH's set-up (the menu settled)
+
+
+def state(a):
+    return getattr(a, 'tv', None) or {}
+
+
+def on(a):
+    return bool(state(a).get('on'))
+
+
+def driving(a, slot):
+    """The drivers on daily `slot`'s stage now as the server lists them (their runs that count), not me: [line]."""
+    d = (a.dailies or {}).get(slot) or {}
+    return [x for x in d.get('live') or () if isinstance(x, dict) and x.get('state', 'live') == 'live']
+
+
+def pick(a, but=None):
+    """The daily to watch: the one with the most drivers on its stage now (`but`: not that one); with nobody anywhere,
+    None when `but` is given, else daily 1 (or the first there is)."""
+    slots = sorted((a.dailies or {}).keys())
+    best = None
+    for s in slots:
+        if s == but:
+            continue
+        n = len(driving(a, s))
+        if n and (best is None or n > best[0]):
+            best = (n, s)
+    if best:
+        return best[1]
+    if but is not None:
+        return None
+    return slots[0] if slots else None
+
+
+def start(ig):
+    """TV on: the daily with someone on it (else daily 1) watched, the director on."""
+    a = ig.app
+    from . import ig_daily
+    ig_daily.refresh_live(ig, 'daily')
+    slot = pick(a)
+    if slot is None:
+        ig.say(_('TV'), [_('No daily today to watch.')])
+        return
+    a.tv = {'on': True, 'slot': slot, 'empty_at': None, 'move': None}
+    _watch(ig, slot)
+
+
+def stop(a):
+    t = state(a)
+    if t:
+        t['on'] = False
+        t['move'] = None
+
+
+def _watch(ig, slot):
+    from . import ig_watch
+    ig_watch.start(ig, 'daily', slot, tv=True)
+
+
+def notice(a):
+    """The move under way, for the broadcast: {'to': slot, 'name': who drives there, 'left': seconds} or None."""
+    mv = state(a).get('move') if on(a) else None
+    if not mv:
+        return None
+    left = max(0.0, NOTICE_S - (time.monotonic() - mv['at'])) if mv.get('phase') == 'notice' else 0.0
+    return {'to': mv['to'], 'name': mv.get('name') or '', 'left': left}
+
+
+def tick(ig, now=None):
+    """Every step of the in-game pages (ingameapp.step): the watched daily empty -> the other; a move carried on."""
+    a = ig.app
+    t = state(a)
+    if not t.get('on'):
+        return
+    now = time.monotonic() if now is None else now
+    from . import ig_daily
+    ig_daily.refresh_live(ig, 'daily')
+    w = getattr(a, 'watch', None)
+    mv = t.get('move')
+    if mv:
+        _move_on(ig, t, mv, now)
+        return
+    if w is None or not w.on:
+        t['on'] = False                          # (WATCH left by hand: TV over)
+        return
+    if w.kind != 'daily' or w.slot != t['slot']:
+        t['on'] = False                          # (something else watched now)
+        return
+    here = driving(a, t['slot']) or [r for r in w.rows(now) if r.get('driver') is not None and
+                                     not getattr(r['driver'], 'standing', False)]
+    if here:
+        t['empty_at'] = None
+        return
+    t['empty_at'] = t.get('empty_at') or now
+    if now - t['empty_at'] < EMPTY_S:
+        return
+    other = pick(a, but=t['slot'])
+    if other is None:
+        return                                   # (nobody anywhere: the studio, here)
+    who = driving(a, other)
+    t['move'] = {'to': other, 'at': now, 'phase': 'notice', 'name': (who[0].get('name') or '') if who else ''}
+
+
+def _move_on(ig, t, mv, now):
+    a = ig.app
+    if mv['phase'] == 'notice':
+        if now - mv['at'] < NOTICE_S:
+            return
+        if not driving(a, mv['to']):             # (gone meanwhile: stay)
+            t['move'], t['empty_at'] = None, now
+            return
+        mv['phase'], mv['at'] = 'leaving', now
+        cmd = getattr(ig, 'cmd', None)
+        if _in_menus(a):
+            mv['phase'] = 'menu'
+        elif isinstance(cmd, dict):
+            ig.cmd = {'n': cmd['n'] + 1, 'do': 'menu'}
+        return
+    if mv['phase'] == 'leaving':
+        if _in_menus(a):
+            mv['phase'], mv['at'] = 'menu', now
+        elif now - mv['at'] > LEAVE_MAX_S:
+            t['move'] = None                     # (the game didn't leave: TV stays where it is)
+        return
+    if mv['phase'] == 'menu' and now - mv['at'] >= DELAY_S:
+        t['slot'], t['move'], t['empty_at'] = mv['to'], None, None
+        _watch(ig, mv['to'])
+
+
+def _in_menus(a):
+    try:
+        return bool(a._pulse().in_menus())
+    except Exception:
+        return False
