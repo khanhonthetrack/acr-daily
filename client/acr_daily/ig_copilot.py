@@ -11,7 +11,8 @@ from .ingamekit import (ACC, ACC_TEXT, BAD, BG, FG2, GOOD, LINE2, MUTED, PANEL, 
 
 TAB = 'copilot'
 COLOUR = 'FF9F0A'                        # COPILOT's colour (the pacenote book's orange)
-NOTES_SHOWN = 9                          # notes on screen over the stage (the one on in the middle)
+NOTES_SHOWN = 7                          # notes on screen over the stage (the one on in the middle; 9 reached the dash)
+PANEL_W = 560                            # the notes' panel
 LOBBIES_SHOWN = 12
 NAVY = '0A1428'
 RULES = _('Changing the game\'s settings, driving aids, its co-driver or pacenotes during the stage is a DNF for the crew.')
@@ -434,16 +435,15 @@ def _icons(cp):
 
 
 def _voice_chips(cp):
+    """Only what is wrong with the crew's voice and link: NO MIC, the link still CONNECTING. Who is talking is the
+    speaker icons' (TALKING / HEARING / DIRECT · 23 MS over the notes said nothing to act on: the user, 29 Nov 2026)."""
     v = cp.voice
     out = []
-    if v is not None:
-        out.append(chip(_('TALKING'), bg=GOOD, fg=BG) if v.talking else None)
-        out.append(chip(_('HEARING'), bg=COLOUR, fg=BG, pad=[6, 0, 0, 0]) if v.hearing else None)
-        if v.mic_ok is False:
-            out.append(chip(_('NO MIC'), bg=BAD, fg='FFFFFF', pad=[6, 0, 0, 0]))
+    if v is not None and v.mic_ok is False:
+        out.append(chip(_('NO MIC'), bg=BAD, fg='FFFFFF'))
     link = cp.link_text()
-    if link:
-        out.append(txt(link, 13, 'bold', 'FFFFFF', va='c', pad=[10, 0, 0, 0]))
+    if link == _('CONNECTING…'):
+        out.append(chip(link, bg=SLOW, fg=BG, pad=[6 if out else 0, 0, 0, 0]))
     return out
 
 
@@ -461,10 +461,6 @@ def _warning(cp, mine_on, partner_on=False):
     if casual:
         return None
     return box(txt(RULES, 13, 'semi', 'D4D4D8', wrap=True), bg=NAVY, a=0.85, p=[14, 5, 14, 5])
-
-
-def _logo():
-    return box(txt('ACR DAILY', 16, 'bold', 'FFFFFF', sp=60, va='c'), bg=ACC, p=[12, 4, 12, 4], va='c')
 
 
 def _driver_bar(cp, full=False):
@@ -513,19 +509,25 @@ def _notes(cp):
                                  va='c'),
                              txt(gap, 13, 'semi', MUTED if not on else BG, va='c', pad=[10, 0, 0, 0])),
                          bg=COLOUR if on else NAVY, a=0.95 if on else 0.8, p=[14, 6 if not on else 10, 14, 6 if not on else 10]))
-    head = box(row(_logo(), sp(12), txt(_('PACENOTES'), 15, 'bold', 'FFFFFF', sp=120, va='c'), sp(10),
+    head = box(row(txt(_('PACENOTES'), 15, 'bold', 'FFFFFF', sp=120, va='c'), sp(10),
                    txt('%d / %d' % (i + 1, n) if n else _('none'), 14, 'semi', 'FFFFFF', va='c'), sp(fill=1),
                    *_voice_chips(cp), va='c'),
                bg=ACC, p=[14, 5, 14, 5])
-    foot = box(txt(_('↑ ↓  one note   ·   ← →  five'), 13, 'semi', 'D4D4D8'), bg=NAVY, a=0.85, p=[14, 4, 14, 4])
-    warn = _warning(cp, cp.game_codriver_off() is False)
+    # the keys and the rules: until the driver's car is on its way (all stage long they were two more rows over it:
+    # the user, 29 Nov 2026); the game's own co-driver switched on: said at any time
     parts = _broadcast(cp)
+    moving = parts is not None and _car_running(cp) == 'running'
+    mine_on = cp.game_codriver_off() is False
+    foot = None if moving else box(txt(_('↑ ↓  one note   ·   ← →  five'), 13, 'semi', 'D4D4D8'), bg=NAVY, a=0.85,
+                                   p=[14, 4, 14, 4])
+    warn = _warning(cp, mine_on) if mine_on or not moving else None
     dial, bar = parts if parts is not None else (None, None)
     panel = size(col(head, _driver_bar(cp, full=_car_running(cp) if parts is not None else False), *lines, foot, warn),
-                 w=620)
+                 w=PANEL_W)
     # (the driver's bar along the top, the dial bottom left: the user, 26 Nov 2026 "put at the top rather bottom")
     top = row(sp(30), _icons(cp), sp(20) if bar is not None else None, bar, sp(fill=1), va='t', pad=[0, 24, 0, 0])
-    return col(top, sp(fill=1), row(sp(fill=1), panel, sp(40)), sp(fill=1),
+    # (the notes near the top, under the driver's bar: centred, their foot met the game's own dash, bottom right)
+    return col(top, sp(h=40), row(sp(fill=1), panel, sp(40)), sp(fill=1),
                row(sp(30), dial, sp(fill=1), va='b') if dial is not None else None, sp(h=24) if dial is not None else None)
 
 
@@ -566,11 +568,10 @@ def _driver_line(ig, cp):
     running = j is not None and j.state == 'running'
     mine_on = cp.game_codriver_off() is False
     partner_on = cp.partner_off is False
-    chips = [c for c in _voice_chips(cp) if c]
+    chips = [c for c in _voice_chips(cp) if c]          # (only what is wrong: NO MIC, the link still connecting)
     parts = []
     if chips:
-        parts.append(box(row(txt(_('CREW'), 14, 'bold', 'FFFFFF', sp=120, va='c'), sp(10), *chips, va='c'),
-                         bg=NAVY, a=0.8, p=[12, 4, 12, 4]))
+        parts.append(box(row(*chips, va='c'), bg=NAVY, a=0.8, p=[12, 4, 12, 4]))
     if not running or mine_on or partner_on:
         w = _warning(cp, mine_on, partner_on)
         if w is not None:
