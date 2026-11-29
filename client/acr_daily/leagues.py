@@ -309,6 +309,41 @@ def kept_car(event_id, no, entry=None):
     return None
 
 
+CAR_STATE_MAX = 64000      # (the server's: src/leaguesapi.js carState)
+
+
+def kept_game(ev, done):
+    """The rally as the game saved it on the results screen of the event's stage `done` (the mod's NEXT STAGE save
+    there, stopsave.lua; kept with that stage's car: leagueui._league_keep_game) -> its entry for
+    rallyweekend.unpark(), or None."""
+    import base64
+    import binascii
+    if done < 1:
+        return None
+    whole = kept_car(ev['id'], done - 1, ev.get('entry'))
+    game = (whole or {}).get('game')
+    if not isinstance(game, dict) or game.get('done') != done or not isinstance(game.get('entry'), str):
+        return None
+    try:
+        return base64.b64decode(game['entry'], validate=True)
+    except (binascii.Error, ValueError):
+        return None
+
+
+def restored(b, ev, done):
+    """The save b with the event's rally put back as the game saved it after its stage `done` (kept_game), when that
+    gives exactly the entry's place in the event -> the new save, or None."""
+    value = kept_game(ev, done)
+    if value is None:
+        return None
+    try:
+        out = rallyweekend.unpark(b, value)
+        state, p = rally_state(out, ev)
+    except (saveslot.SaveError, struct.error, IndexError, ValueError):
+        return None
+    return out if state == 'this' and p['done'] == done else None
+
+
 def pack_car(whole):
     """The whole car for the server: its JSON gzipped, base64 (~4 KB from ~12 KB). -> str, or None."""
     import base64
@@ -726,6 +761,8 @@ def plan(ev, b, events=()):
                                  reinstated): put it back as the event's
       ('park-other', ev2)        first set aside the rally of another started event (ev2), then go on
       ('park-own', info)         first set aside the player's own rally in progress (describe()), then go on
+      ('restore', done)          a started entry whose rally the game dropped (or has fewer stages of), kept as the game
+                                 saved it on the last stage's results screen (kept_game): put back, car and all
     Raises Gone when the game's rally has more of this event's stages done than the entry (driven without the app),
     in an event without the retirement rule."""
     entry = ev.get('entry') or {}
@@ -754,8 +791,12 @@ def plan(ev, b, events=()):
         if state == 'this' and p['done'] == done:
             return 'resume', done
         if state == 'this' and p['done'] < done:
-            # the game took its rally back (quit away from a service park, a crash...): the stages counted stand, and
-            # driven again they count for nothing; the next one counts as usual (from 0.1.5, as ACRK's Real Rally)
+            # the game took its rally back (quit away from a service park, a crash...): put back as the game saved it
+            # on the last stage's results screen when this PC or the server has that (the mod's save there), else the
+            # stages counted stand, and driven again they count for nothing; the next one counts as usual (from 0.1.5,
+            # as ACRK's Real Rally)
+            if restored(b, ev, done) is not None:
+                return 'restore', done
             return 'resume', p['done']
         if state == 'this' and (ev.get('rules') or {}).get('retire'):
             # stages driven without the app watching: with the event's retirement rule they count as retired (the
@@ -768,6 +809,10 @@ def plan(ev, b, events=()):
         own = own_of_event(b, ev, done)          # set aside as the player's own while the entry was a DNF (reinstated)
         if own:
             return 'unpark-own', own
+        if state == 'none' and restored(b, ev, done) is not None:
+            # no rally of it in the game (another PC, the save lost): the game's own save of the last stage's results
+            # screen (the mod's, kept with that stage's car here or on the server) puts it back where the entry is
+            return 'restore', done
         # no rally of it in the game: the next leg of the old split after one of its legs (setup_split), or the game
         # dropped its rally: set up afresh, the stages counted are driven again (and count for nothing)
         ev['_split'] = setup_split(ev, done)
@@ -839,6 +884,11 @@ def apply_plan(ev, car, action, details, b):
         state, p = rally_state(out, ev)
         if state != 'this' or p['done'] != done:
             raise Gone(said('the rally set aside is not where the entry is'))
+        return out
+    if action == 'restore':                   # the rally as the game saved it on the last stage's results screen
+        out = restored(b, ev, done)
+        if out is None:
+            raise saveslot.SaveError(_('The rally kept for this event could not be put back in the game.'))
         return out
     if action == 'park-other':
         return park(b, details['id'])

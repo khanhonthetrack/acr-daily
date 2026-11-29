@@ -33,6 +33,7 @@ python -m PyInstaller --noconfirm --clean --onefile --windowed --name ACR-Daily 
   --add-data "acr_daily\cameras.json;acr_daily" ^
   --add-data "acr_daily\mappings;acr_daily\mappings" ^
   --add-data "..\mod\ACRDailyGhosts\Scripts\*.lua;acr_daily\mod\ACRDailyGhosts\Scripts" ^
+  --add-binary "..\mod\ACRDailyGhosts\Scripts\acrnative.dll;acr_daily\mod\ACRDailyGhosts\Scripts" ^
   run.py
 if errorlevel 1 exit /b 1
 rem Official releases are built by GitHub (.github\workflows\release.yml), not here: push a tag v<version>.

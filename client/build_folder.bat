@@ -31,6 +31,7 @@ python -m PyInstaller --noconfirm --clean --onedir --windowed --name ACR-Daily %
   --add-data "acr_daily\cameras.json;acr_daily" ^
   --add-data "acr_daily\mappings;acr_daily\mappings" ^
   --add-data "..\mod\ACRDailyGhosts\Scripts\*.lua;acr_daily\mod\ACRDailyGhosts\Scripts" ^
+  --add-binary "..\mod\ACRDailyGhosts\Scripts\acrnative.dll;acr_daily\mod\ACRDailyGhosts\Scripts" ^
   run.py
 if errorlevel 1 exit /b 1
 for /f "delims=" %%v in ('python -c "import acr_daily; print(acr_daily.__version__)"') do set VER=%%v

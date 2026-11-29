@@ -220,6 +220,24 @@ def read_finish_car(path=None, now=None):
     return whole
 
 
+STOP_SAVE_FILE = 'ingame-stopsave.json'    # the mod's stopsave.lua: its state, and the last NEXT STAGE save it made
+
+
+def read_stop_save(path=None):
+    """What the mod says of its NEXT STAGE save on the results screen (stopsave.lua): {'v', 'ready', 'why'?} as the
+    game started, then {'v', 'ready', 'at', 'world', 'index' (the stage just finished, 0-based in the game's rally),
+    'done'} after each save it made. None: no file (an older mod, the game not started with it)."""
+    import json
+    import os
+    from . import settings
+    try:
+        with open(path or os.path.join(settings.DIR, STOP_SAVE_FILE), encoding='utf-8') as f:
+            out = json.load(f)
+    except (OSError, ValueError):
+        return None
+    return out if isinstance(out, dict) else None
+
+
 SETUP_FILE = 'ingame-setup.txt'      # the stage being driven as the game runs it (main.lua read_setup)
 
 

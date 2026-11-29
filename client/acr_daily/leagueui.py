@@ -36,6 +36,10 @@ OFFICIAL_CHECK_MS = 2000
 OFFICIAL_WAIT_S = 30 * 60
 OFFICIAL_CLOCK_MS = 5000
 OFFICIAL_SAME_MS = 50          # (app.py)
+# The game's own NEXT STAGE save the mod makes on the results screen (stopsave.lua), a moment after the game's results
+# save: waited for this long after the official result is found, so the stage goes to the server with the rally as the
+# game saved it (car and all)
+STOP_WAIT_S = 6.0
 LEAGUES_EVERY_MIN = 5
 SHOWN = 4                      # events listed as full cards: the one picked, the others under it (1V1)
 LISTED = 7                     # with more than that, the others as slim cards, at most this many (the rest: a drop-down)
@@ -1089,7 +1093,7 @@ class LeaguesUI:
                 changed = True
                 self._render_strip()
             new = leagues.apply_plan(ev, car, action, details, b)
-            if action in ('resume', 'missed', 'unpark', 'unpark-own'):
+            if action in ('resume', 'missed', 'unpark', 'unpark-own', 'restore'):
                 # its rally goes on as it is in the game: with the event's rules, whatever was changed in the game's
                 # menus since (DRIVE / CONTINUE always sets them: the user, 25 Nov 2026)
                 fixed = leagues.rules_back(new if new is not None else b, ev)
@@ -1592,7 +1596,7 @@ class LeaguesUI:
             z = leagues.pack_car(whole)                 # (and to the server with the stage: any PC can go on with it)
             if z:
                 r['carState'] = z
-        w = run['wait'] = {'id': 'league:%d:%d:%s' % (ev['id'], k, r.get('startedAt')), 'result': r,
+        w = run['wait'] = {'id': 'league:%d:%d:%s' % (ev['id'], k, r.get('startedAt')), 'result': r, 'no': k,
                            'until': time.time() + OFFICIAL_WAIT_S, 'closed': 0, 'other': None,
                            'watch': saveslot.SaveWatch()}
         ig = run.get('ingame')                     # (set up in the running game: judged on the stage as it ran)
@@ -1626,8 +1630,14 @@ class LeaguesUI:
         tag = w.get('id') or 'league'
         if b is not None:
             waiting.note('%s: save read; %s' % (tag, rallyweekend.describe(b, stage_id, car_id)))
-        out = self._league_match(b, w, ev, stage_id, car_id, known)
+        out = w.get('found')                       # (found in an earlier save: waiting for the mod's save after it)
+        if out is None:
+            out = self._league_match(b, w, ev, stage_id, car_id, known)
+            if out and out[0] == 'stage':
+                w['found'], w['foundAt'] = out, time.time()
         if out:
+            if out[0] == 'stage' and self._league_stop_wait(b, w, ev):
+                return None
             return out
         out = self._league_at_finish(w)
         if out:
@@ -1656,6 +1666,52 @@ class LeaguesUI:
             w['lost'] = not w['other']             # the game saved nothing of it: its log goes to the admin (gamelog.py)
             return 'dnf', why
         return None
+
+    def _league_stop_wait(self, b, w, ev):
+        """The stage's official result is in: is the game's own NEXT STAGE save of it still to come (the mod makes it on
+        the results screen, stopsave.lua)? Once it is in the save b, the rally as the game saved it goes with the
+        stage's car (_league_keep_game). -> True: wait a moment more; False: send now."""
+        k, eid = w.get('no'), ev.get('id', w.get('eventId'))   # (a wait the app kept on disk: its eventId)
+        if k is None or eid is None or w.get('stopDone') or not ev.get('stages'):
+            return False
+        a, end = leagues.legs(ev)[leagues.leg_of(ev, k)]
+        if k + 1 >= end:                           # (the last stage of the game's rally: the game ends it, no save)
+            return False
+        if b is not None:
+            try:
+                state, p = leagues.rally_state(b, ev)
+                got = rallyweekend.rally_entry(b) if state == 'this' and p['done'] == k + 1 else None
+            except saveslot.SaveError:
+                got = None
+            if got:
+                w['stopDone'] = True
+                self._league_keep_game(w, eid, k, got[1])
+                return False
+        st = ingamedrive.read_stop_save()
+        if not (st and st.get('ready')):           # (an older mod, or a game update turned it off)
+            return False
+        if time.time() - w.get('foundAt', 0) < STOP_WAIT_S:
+            return True
+        waiting.note('%s: the game\'s save on the results screen did not come: sent without it' % w.get('id'))
+        w['stopDone'] = True
+        return False
+
+    def _league_keep_game(self, w, event_id, k, entry):
+        """The rally as the game saved it on SS k+1's results screen (its whole entry: progress, times, the car as the
+        game serializes it, windscreen cracks and all) kept with the stage's car on this PC and sent with it: DRIVE on
+        another PC, or after the game lost its rally, puts it back as it was (leagues.plan 'restore')."""
+        import base64
+        whole = leagues.kept_car(event_id, k)
+        if whole is None:
+            waiting.note('%s: the game\'s save on the results screen found, no car at the finish to keep it with' % w.get('id'))
+            return
+        whole = dict(whole, game={'done': k + 1, 'entry': base64.b64encode(entry).decode('ascii')})
+        leagues.keep_car(event_id, k, whole)
+        z = leagues.pack_car(whole)
+        if z and len(z) <= leagues.CAR_STATE_MAX:
+            w['result']['carState'] = z
+        waiting.note('%s: the game\'s own save of SS%d on its results screen kept (%d bytes)%s' % (
+            w.get('id'), k + 1, len(entry), ', sent with the stage' if z and len(z) <= leagues.CAR_STATE_MAX else ''))
 
     def _league_at_finish(self, w):
         """The stage's time at the finish line (its clock + the game's penalties, as the mod read them: app._live_result),

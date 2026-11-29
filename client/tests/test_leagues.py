@@ -43,7 +43,8 @@ def running(done):
 class TempDirs(unittest.TestCase):
     def setUp(self):
         d = tempfile.mkdtemp()
-        for name, value in (('PARK_DIR', os.path.join(d, 'league-rallies')), ('PENDING', os.path.join(d, 'pending.json'))):
+        for name, value in (('PARK_DIR', os.path.join(d, 'league-rallies')), ('PENDING', os.path.join(d, 'pending.json')),
+                            ('CARS_DIR', os.path.join(d, 'league-cars'))):
             p = mock.patch.object(leagues, name, value)
             p.start()
             self.addCleanup(p.stop)
@@ -108,6 +109,39 @@ class Plan(TempDirs):
         # the game is, the counted stages driven again for nothing; dropped altogether: set up afresh (from 0.1.5)
         self.assertEqual(leagues.plan(ev, fake_save(THREE_DAYS, done=1)), ('resume', 1))
         self.assertEqual(leagues.plan(ev, fake_save(THREE_DAYS)), ('setup', None))
+
+    def test_the_games_own_save_on_the_results_screen_puts_the_rally_back(self):
+        # the mod's NEXT STAGE save on SS2's results screen (stopsave.lua, 29 Nov 2026), kept with SS2's car
+        import base64
+        ev = event(1, A_IDS, running(2), A_DAYS)
+        done, value = rw.rally_entry(fake_save(THREE_DAYS, done=2))
+        self.assertEqual(done, 2)
+        self.assertIsNone(rw.rally_entry(fake_save(THREE_DAYS)))
+        whole = {'v': 1, 'at': 1, 'car': {'CarDamage': {}}, 'game': {'done': 2, 'entry': base64.b64encode(value).decode()}}
+        self.assertTrue(leagues.keep_car(1, 1, whole))
+        # the game dropped its rally, or holds it with fewer stages done: put back where the entry is, car and all
+        for b in (fake_save(THREE_DAYS), fake_save(THREE_DAYS, done=1)):
+            self.assertEqual(leagues.plan(ev, b), ('restore', 2))
+            out = leagues.apply_plan(ev, CAR, 'restore', 2, b)
+            self.assertEqual(leagues.rally_state(out, ev)[0], 'this')
+            self.assertEqual(leagues.rally_state(out, ev)[1]['done'], 2)
+            self.assertEqual(rw.rally_entry(out), (2, value))
+        self.assertEqual(leagues.rally_from(ev, 'restore', 2, 2), 2)
+        self.assertEqual(leagues.plan(ev, fake_save(THREE_DAYS, done=2)), ('resume', 2))   # (the game has it: as is)
+        # not on this PC (another PC, a reinstall): the server's copy, sent with SS2
+        os.remove(leagues._car_path(1, 1))
+        self.assertEqual(leagues.plan(ev, fake_save(THREE_DAYS)), ('setup', None))
+        ev['entry']['carState'] = {'no': 1, 'z': leagues.pack_car(whole)}
+        self.assertEqual(leagues.plan(ev, fake_save(THREE_DAYS)), ('restore', 2))
+        # kept after another stage, or another event's: not used
+        ev['entry']['carState'] = {'no': 1, 'z': leagues.pack_car(dict(whole, game=dict(whole['game'], done=1)))}
+        self.assertEqual(leagues.plan(ev, fake_save(THREE_DAYS, done=1)), ('resume', 1))
+        ev['entry']['carState'] = None
+        other = event(1, B_IDS, running(1))
+        _d, value_b = rw.rally_entry(fake_save([(0, s, 28800, 'ServiceParkDefault') for s in B_IDS], done=1))
+        leagues.keep_car(1, 1, dict(whole, game={'done': 2, 'entry': base64.b64encode(value_b).decode()}))
+        self.assertEqual(leagues.plan(ev, fake_save(THREE_DAYS)), ('setup', None))
+        self.assertIsNotNone(other)
 
     def test_finished_or_out_of_it(self):
         for status in ('finished', 'dnf'):
@@ -504,6 +538,72 @@ class Following(TempDirs):
         a._league_started(run_)                                       # SS2: in the event's rally, 1 stage done
         self.assertEqual(self.sent()[-1], {'kind': 'begin', 'eventId': 2, 'no': 1, 'at': 1791483163500})
         self.assertIsNone(run_['ignore'])
+
+    def test_the_stage_sent_with_the_games_own_save_from_its_results_screen(self):
+        # the mod saves the rally as NEXT STAGE does once the car has stopped (stopsave.lua): the stage waits for that
+        # save a moment after the game's results save, and goes with the rally as the game saved it
+        import base64
+        from acr_daily import ingamedrive
+        a, run_ = self.a, self.a.league_run
+        self.write()
+        a._league_started(run_)
+        run_['judge'].result = {'clockMs': 100000, 'startedAt': 1791482963.0}
+        whole = {'v': 1, 'at': 5, 'car': {'CarDamage': {}}, 'tyres': {}}
+        with mock.patch('acr_daily.ingamedrive.read_finish_car', return_value=whole):
+            a._league_finished(run_)
+        result = [entry(B_IDS[0], [run(CAR['id'], [50.0, 100.2], 12)], 1791482963.0 + 5)]
+        ready = {'v': 1, 'ready': True}
+        with mock.patch('acr_daily.saveslot.game_running', return_value=True), \
+                mock.patch('acr_daily.settings.append_result'), \
+                mock.patch('acr_daily.ingamedrive.read_stop_save', return_value=ready):
+            with open(self.save, 'wb') as f:                          # the game's results save: no progress yet
+                f.write(fake_save(self.cal, results=result))
+            a._league_check_official()
+            self.assertNotIn('stage', [x['kind'] for x in self.sent()])  # (waiting for the mod's save)
+            self.write(done=1, results=result)                        # the mod's NEXT STAGE save on the results screen
+            a._league_check_official()
+        st = self.sent()[-1]
+        self.assertEqual((st['kind'], st['no'], st['timeMs']), ('stage', 0, 100200))
+        sent_car = leagues.unpack_car(st['carState'])
+        self.assertEqual(sent_car['game']['done'], 1)
+        self.assertEqual(base64.b64decode(sent_car['game']['entry']), rw.rally_entry(fake_save(self.cal, done=1, results=result))[1])
+        self.assertEqual(leagues.kept_car(2, 0)['game'], sent_car['game'])
+        # (the mod's own file, as the app reads it)
+        with open(os.path.join(tempfile.mkdtemp(), 'ingame-stopsave.json'), 'w') as f:
+            f.write('{"v":1,"ready":true,"index":0,"done":1}')
+        self.assertEqual(ingamedrive.read_stop_save(f.name)['done'], 1)
+
+    def test_no_save_from_the_mod_the_stage_goes_after_a_moment(self):
+        a, run_ = self.a, self.a.league_run
+        self.write()
+        a._league_started(run_)
+        run_['judge'].result = {'clockMs': 100000, 'startedAt': 1791482963.0}
+        a._league_finished(run_)
+        result = [entry(B_IDS[0], [run(CAR['id'], [50.0, 100.2], 12)], 1791482963.0 + 5)]
+        with open(self.save, 'wb') as f:
+            f.write(fake_save(self.cal, results=result))
+        with mock.patch('acr_daily.saveslot.game_running', return_value=True), \
+                mock.patch('acr_daily.settings.append_result'), \
+                mock.patch('acr_daily.ingamedrive.read_stop_save', return_value={'v': 1, 'ready': True}):
+            a._league_check_official()
+            self.assertNotIn('stage', [x['kind'] for x in self.sent()])
+            run_['wait']['foundAt'] -= leagueui.STOP_WAIT_S + 1        # (the moment past)
+            a._league_check_official()
+        self.assertEqual(self.sent()[-1]['kind'], 'stage')
+        # an older mod, or one a game update turned off: sent at once
+        self.setUp()
+        a, run_ = self.a, self.a.league_run
+        self.write()
+        a._league_started(run_)
+        run_['judge'].result = {'clockMs': 100000, 'startedAt': 1791482963.0}
+        a._league_finished(run_)
+        with open(self.save, 'wb') as f:
+            f.write(fake_save(self.cal, results=result))
+        with mock.patch('acr_daily.saveslot.game_running', return_value=True), \
+                mock.patch('acr_daily.settings.append_result'), \
+                mock.patch('acr_daily.ingamedrive.read_stop_save', return_value={'v': 1, 'ready': False, 'why': 'x'}):
+            a._league_check_official()
+        self.assertEqual(self.sent()[-1]['kind'], 'stage')
 
     def test_set_up_in_the_running_game_judged_on_the_stage_as_it_runs(self):
         # (0.2: DRIVE in the running game; the game's save still holds the rally before until SS1's results are left,

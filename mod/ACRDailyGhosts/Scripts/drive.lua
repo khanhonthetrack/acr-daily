@@ -1014,8 +1014,20 @@ if not rawget(_G, "ACRDAILY_SNAP_HOOKED") then              -- (once a game: the
     end
 end
 
+-- The game's NEXT STAGE save made on the results screen, the car stopped (stopsave.lua, beside this file)
+local STOP = nil
+do
+    local dir = (debug.getinfo(1, "S").source or ""):match("^@(.*[\\/])")
+    local ok, m = pcall(function() return dir and dofile(dir .. "stopsave.lua") end)
+    if ok and type(m) == "table" then STOP = m else log("no stopsave.lua: %s", tostring(m)) end
+end
+
 --- every frame (appui.lua, before anything else: the app may be gone)
 function D.finish_tick()
+    if STOP then
+        local ok, e = pcall(STOP.tick)
+        if not ok then log("stop save: %s", tostring(e)) end
+    end
     local f = rawget(_G, "ACRDAILY_FINISH")
     if not f then return end
     if f.pending then

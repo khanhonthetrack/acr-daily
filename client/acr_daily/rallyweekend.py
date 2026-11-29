@@ -568,6 +568,21 @@ def park(b):
     return out, value
 
 
+def rally_entry(b):
+    """The rally in progress as the game saved it, left in the save: -> (stages done, the entry park() would set
+    aside: settings, progress, every driver's times, the car as the game serializes it), or None (no rally in
+    progress). What the mod's NEXT STAGE save on the results screen writes (stopsave.lua): kept with the stage, so
+    unpark() can put the rally back as the game left it, car and all, on any PC."""
+    w = read_weekend(b)
+    if not w['in_progress']:
+        return None
+    p = progress(b)
+    if p is None:
+        return None
+    start, end = _entry(b, w)
+    return p['done'], bytes(b[start:end])
+
+
 def unpark(b, value):
     """Put a rally set aside by park() back (replacing the Rally Weekend set-up and any rally in its place)."""
     w = read_weekend(b)
