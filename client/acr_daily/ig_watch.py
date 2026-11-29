@@ -626,35 +626,161 @@ def _analysis(w, entries):
     return got
 
 
-def _lines_page(w, an, sec):
-    """A key section: the leaders' lines on the whiteboard, their speed under it, each one's time through it."""
+def _section_pic(w, an, sec, faded=True):
+    """A key section's picture and its runs' tracks (watchstudio.section_draw), made once: {'path', 'tracks', 'dur'} or
+    None."""
     from . import settings, watchstudio
-    k = (sec['i0'], sec['i1'])
+    k = (sec['i0'], sec['i1'], faded)
     if k not in an['pics']:
         try:
-            an['pics'][k] = watchstudio.section_png(w.judge().route, an['runs'], sec, SEC_W, SEC_H,
-                                                    os.path.join(settings.DIR, 'hud', 'app', 'studio'))
+            an['pics'][k] = watchstudio.section_draw(w.judge().route, an['runs'], sec, SEC_W, SEC_H,
+                                                     os.path.join(settings.DIR, 'hud', 'app', 'studio'), faded=faded)
         except Exception:
             an['pics'][k] = None
-    pic = an['pics'][k]
+    return an['pics'][k]
+
+
+def _cars_over(pic, codes, colours, t, w, h):
+    """The section's cars where they are at its clock t (ms), over its picture: a dot and three letters each, placed
+    by spacers (their sizes set in place by the mod: no page made again each frame)."""
+    from . import watchstudio
+    layers = [img(pic['path'], w, h)]
+    for k, tk in enumerate(pic['tracks']):
+        at = watchstudio.track_at(tk, t)
+        x, y = (at[0], at[1]) if at else (-50.0, -50.0)
+        dot = size(box(None, bg=colours[k], r=8, ol='0A1428', olw=2), w=16, h=16, va='c')
+        tag = box(txt(codes[k], 12, 'bold', NAVY, sp=40), bg=colours[k], p=[4, 0, 4, 0], va='c')
+        layers.append(col(sp(w=1, h=max(0, int(y) - 8)),
+                          row(sp(w=max(0, int(x) - 8), h=1), dot, sp(w=4, h=1), tag if k < 5 else None),
+                          al='l', va='t'))
+    return stack(*layers)
+
+
+SLOWMO = 0.4                       # the leaders' cars played back this fast...
+LINES_MAX_S = 45.0                 # ...the page at most this long (slower stretches: a little faster)
+LINES_HOLD_S = 4.0                 # (the end held a moment)
+
+
+def _lines_len(an):
+    """The leaders' lines page's length: the slowest of them through the longest key stretch at SLOWMO, and the hold."""
+    most = max([t for s in (an or {}).get('secs') or () for t in s['times'] if t] or [8000])
+    return min(LINES_MAX_S, most / 1000.0 / SLOWMO + LINES_HOLD_S)
+
+
+def _lines_page(w, an, sec, pos=None, length=LINES_MAX_S):
+    """A key section: the leaders' cars played back through it in slow motion over their lines (the user, 29 Nov 2026:
+    "can the lines be animated in slowmo?"), their speed under it, each one's metres behind and time through it."""
+    from . import watchstudio
+    pic = _section_pic(w, an, sec)
     times = sec['times']
     fast = min(t for t in times if t is not None)
+    slow = max(SLOWMO, (pic or {}).get('dur', 0) / ((length - LINES_HOLD_S) * 1000.0))
+    t = (pos or 0.0) * slow * 1000.0
+    colours = [watchstudio.hexc(watchstudio.COLOURS[i % len(watchstudio.COLOURS)]) for i in range(len(an['runs']))]
+    codes = [_code(e.get('name'), set()) for e, _tr in an['runs']]
+    where = [watchstudio.track_at(tk, t) for tk in (pic or {}).get('tracks') or []]
+    front = max((x[2] for x in where if x), default=0.0)
     cells = []
-    for i, ((e, _tr), t) in enumerate(zip(an['runs'], times)):
-        c = watchstudio.hexc(watchstudio.COLOURS[i % len(watchstudio.COLOURS)])
-        gap = '' if t is None else ('%.1f s' % (t / 1000.0) if t == fast else _gap_s(t - fast, 1))
+    for i, ((e, _tr), tt) in enumerate(zip(an['runs'], times)):
+        c = colours[i]
+        through = tt is not None and t >= tt
+        if tt is None:
+            gap = ''
+        elif through or not pic:
+            gap = '%.1f s' % (tt / 1000.0) if tt == fast else _gap_s(tt - fast, 1)
+        else:
+            m = where[i][2] if i < len(where) and where[i] else 0.0
+            gap = '%.0f m' % (m - front) if front - m >= 1 else _('front')
         cells.append(size(row(size(box(None, bg=c), w=14, h=14, va='c'), sp(8),
                               txt('%d' % (i + 1), 15, 'bold', SOFT, va='c'), sp(8),
                               txt(_fit(e.get('name') or '', 20), 17, 'bold', WHITE, va='c', fill=1),
-                              txt(gap, 15, 'semi', FAST if t == fast else SOFT, va='c')),
+                              txt(gap, 15, 'semi', FAST if (through and tt == fast) else SOFT, va='c')),
                           w=470))
     grid = [row(cells[i], sp(20), cells[i + 1] if i + 1 < len(cells) else None) for i in range(0, len(cells), 2)]
     title = box(row(txt(_('%.1f – %.1f km') % (sec['km0'], sec['km1']), 20, 'bold', WHITE, va='c'), sp(14),
-                    txt(_('the top drivers %.1f s apart here') % (sec['spread'] / 1000.0), 16, 'semi', SOFT, va='c')),
+                    txt(_('the top drivers %.1f s apart here') % (sec['spread'] / 1000.0), 16, 'semi', SOFT, va='c'),
+                    sp(fill=1), txt(_('SLOW MOTION ×%.1f') % slow, 14, 'bold', SOFT, sp=120, va='c')),
                 bg=NAVY2, a=NA, p=[20, 8, 20, 8])
-    body = [title, box(img(pic, SEC_W, SEC_H), bg=NAVY, a=NA, p=[20, 6, 20, 6]) if pic else None,
-            box(col(*grid), bg=NAVY, a=NA, p=[20, 8, 20, 10])]
-    return body, _('Their lines where the times are furthest apart (sideways ×4), their speed under it.')
+    body = [title, box(_cars_over(pic, codes, colours, t, SEC_W, SEC_H), bg=NAVY, a=NA, p=[20, 6, 20, 6])
+            if pic else None, box(col(*grid), bg=NAVY, a=NA, p=[20, 8, 20, 10])]
+    return body, _('All from the stretch\'s start at once, sideways ×4; their speed under it.')
+
+
+POP_S = 10.0                       # the tricky stretch's window: shown this long once the followed car is through it
+POP_W, POP_H = SPLITS_W, 230
+
+
+def _tricky(w, fol, now, entries, codes=None):
+    """The followed driver just through one of the stage's tricky stretches (where the leaders' times are furthest
+    apart: watchstudio.key_sections): a small window, their line and speed there against the leader's and their time
+    through it (the user, 29 Nov 2026: "after someone does some tricky sector, there can be a small window pop up with
+    analysis of their racing line and comparison with the leader"). Worked out in a thread once per run and stretch."""
+    from . import settings, watchstudio
+    if fol is None or watch_mod.before_start(fol) or w.kind not in ('daily', 'tt'):
+        return None
+    an = _analysis(w, entries)
+    j = w.judge()
+    if not an or not an['secs'] or j is None:
+        return None
+    route = j.route
+    st = w.__dict__.setdefault('_tricky', {})
+    at = w.where(fol, now)
+    if at and at.get('progress') is not None:
+        m = at['progress'] * route.length
+        for sec in an['secs']:
+            key = (fol.id, getattr(fol, 'run', None), sec['i0'])
+            end = route.cum[sec['i1']]
+            if key in st or m < end + 20:
+                continue
+            if m > end + 400:                   # (through it long before we saw them: not news)
+                st[key] = None
+                continue
+            st[key] = {'state': 'busy', 'at': now, 'sec': sec, 'name': fol.name}
+            leader = an['runs'][0]
+
+            def go(key=key, sec=sec, leader=leader, d=fol):
+                try:
+                    live = watchstudio.live_trace(d)
+                    vs = watchstudio.section_vs_leader(route, leader[1], live, sec)
+                    pic = None
+                    if vs:
+                        pic = watchstudio.section_draw(
+                            route, [leader, ({'runId': 'live-%s-%s' % (d.id, getattr(d, 'run', '')), 'name': d.name},
+                                             live)],
+                            dict(sec, times=vs['times']), POP_W, POP_H,
+                            os.path.join(settings.DIR, 'hud', 'app', 'studio'))
+                    st[key].update(state='ready' if vs else 'none', vs=vs, pic=pic, at=time.monotonic())
+                except Exception:
+                    st[key]['state'] = 'none'
+            import threading
+            threading.Thread(target=go, daemon=True).start()
+    ready = [v for v in st.values() if v and v.get('state') == 'ready' and now - v['at'] < POP_S]
+    if not ready:
+        return None
+    v = max(ready, key=lambda x: x['at'])
+    vs, sec = v['vs'], v['sec']
+    lead = an['runs'][0][0]
+    gap = vs['gap']
+    red, yel = (watchstudio.hexc(watchstudio.COLOURS[i]) for i in (0, 1))
+
+    def line(c, code, ms, right, fg):
+        return row(size(box(None, bg=c), w=12, h=12, va='c'), sp(8), txt(code, 16, 'bold', WHITE, va='c'), sp(10),
+                   txt('%.1f s' % (ms / 1000.0), 16, 'semi', SOFT, va='c'), sp(fill=1),
+                   txt(right, 16, 'bold', fg, va='c'), pad=[0, 3, 0, 0])
+    vmin = vs.get('vmin') or [None, None]
+    corner = (_('slowest point %d km/h (#1 %d)') % (round(vmin[1]), round(vmin[0]))) if None not in vmin else ''
+    return size(col(box(row(txt(_('TRICKY STRETCH'), 14, 'bold', WHITE, sp=140, va='c'), sp(fill=1),
+                            txt(_('%.1f – %.1f km') % (sec['km0'], sec['km1']), 14, 'bold', WHITE, va='c')),
+                        bg=RED, p=[12, 5, 12, 5]),
+                    box(img(v['pic']['path'], POP_W - 24, POP_H) if v.get('pic') else None, bg=NAVY, a=NA,
+                        p=[12, 6, 12, 2]),
+                    box(col(line(yel, ((codes or {}).get('fol') if v['name'] == fol.name else None)
+                                 or _code(v['name'], set()), vs['times'][1],
+                                 _gap_s(gap, 1), SLOW if gap > 0 else FAST),
+                            line(red, ((codes or {}).get(('b', 0)) or _code(lead.get('name'), set())) + '  #1',
+                                 vs['times'][0], '', SOFT),
+                            txt(corner, 13, 'semi', SOFT, pad=[0, 4, 0, 0]) if corner else None),
+                        bg=NAVY, a=NA, p=[12, 4, 12, 8])), w=POP_W)
 
 
 def _sectors_page(an):
@@ -693,8 +819,16 @@ def _studio(w, entries, now, why=None):
     an = _analysis(w, entries)
     pages = (['top'] if entries else []) + (['lines'] if an and an['secs'] else []) + \
         (['sectors'] if an and an['sectors'] else []) + ['stage']
-    turn = int(now // STUDIO_PAGE_S)
-    page = pages[turn % len(pages)]
+    # (each page STUDIO_PAGE_S, the leaders' lines LINES_S: their cars played back in slow motion)
+    lines_s = _lines_len(an)
+    lens = [lines_s if p == 'lines' else STUDIO_PAGE_S for p in pages]
+    cycle = sum(lens)
+    turn, pos = int(now // cycle), now % cycle
+    k = 0
+    while pos >= lens[k]:
+        pos -= lens[k]
+        k += 1
+    page = pages[k]
     ch = w.ch() or {}
     names = {'top': _('CLASSIFICATION'), 'lines': _('WHERE IT\'S WON'), 'sectors': _('SECTORS'), 'stage': _('THE STAGE')}
     tabs = row(*[box(txt(names[p], 14, 'bold', WHITE if p == page else SOFT,
@@ -735,8 +869,8 @@ def _studio(w, entries, now, why=None):
                              bg=NAVY2 if i % 2 else NAVY, a=NA, p=[20, 5, 20, 5]))
         foot = _('%d drivers on the board') % len(entries)
     elif page == 'lines':
-        sec = an['secs'][(turn // len(pages)) % len(an['secs'])]
-        lines, foot = _lines_page(w, an, sec)
+        sec = an['secs'][turn % len(an['secs'])]
+        lines, foot = _lines_page(w, an, sec, pos, lines_s)
     elif page == 'sectors':
         lines, foot = _sectors_page(an)
     else:
@@ -845,9 +979,14 @@ def overlay(ig):
         return col(sp(fill=1), row(menu, sp(fill=1)) if menu else None)
     full = g == 'full'
     left = _tower(w, rows, fol, now, entries, codes) if full else None
+    try:
+        pop = _tricky(w, fol, now, entries, codes) if full else None
+    except Exception:
+        pop = None
     right = col(_bug(w, now, fol is not None, bool(rows)), sp(h=14),
                 _splits_panel(w, fol, now, entries[0].get('name') if entries else '', codes)
-                if full and w.splits else None, al='r')
+                if full and w.splits else None,
+                sp(h=12) if pop else None, pop, al='r')
     top = row(left, sp(fill=1), right)
     # bottom left: the spectator menu when open (the user, 21 Nov 2026: "bottom left with a X to close"), and the
     # ACR DAILY mark, as a TV channel's in its corner

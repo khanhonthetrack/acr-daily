@@ -164,6 +164,30 @@ class Studio(unittest.TestCase):
         self.assertTrue(900 <= secs[0]['km0'] * 1000 <= 1200, secs[0])
         self.assertGreater(secs[0]['spread'], 1500)
 
+    def test_tracks_played_back(self):
+        runs = [self.run_(1, 0), self.run_(2, 0, slow_at=True)]
+        sec = watchstudio.key_sections(runs, self.route, n=1)[0]
+        with tempfile.TemporaryDirectory() as d:
+            got = watchstudio.section_draw(self.route, runs, sec, 500, 220, d, faded=True)
+        if got is None:
+            self.skipTest('no PIL')
+        self.assertEqual(got['dur'], max(sec['times']))
+        a, b = (watchstudio.track_at(t, 4000) for t in got['tracks'])
+        self.assertGreater(a[2], b[2] + 10, 'the slow one behind at the same clock')
+        self.assertEqual(watchstudio.track_at(got['tracks'][0], 1e9), tuple(got['tracks'][0][-1][1:]), 'held at its end')
+
+    def test_live_driver_against_the_leader(self):
+        leader = self.run_(1, 0)
+        slow = self.run_(2, 0, slow_at=True)[1]
+        d = SimpleNamespace(trace=SimpleNamespace(s=[(s[0], s[1], 0.0, s[2]) for s in slow]))
+        live = watchstudio.live_trace(d)
+        self.assertAlmostEqual(live[100][3], 72.0, delta=3, msg='the speed from the samples')
+        sec = watchstudio.key_sections([leader, (leader[0], slow)], self.route, n=1)[0]
+        vs = watchstudio.section_vs_leader(self.route, leader[1], live, sec)
+        self.assertGreater(vs['gap'], 1500)
+        self.assertLess(vs['vmin'][1], vs['vmin'][0] + 1)
+        self.assertIsNone(watchstudio.section_vs_leader(self.route, leader[1], live[:50], sec), 'not through it yet')
+
     def test_sectors_and_picture(self):
         runs = [self.run_(1, 0), self.run_(2, 0, slow_at=True)]
         marks = [(100, 1.0), (200, 2.0)]

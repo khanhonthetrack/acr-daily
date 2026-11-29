@@ -154,32 +154,56 @@ def _widened(route, idx, x, z):
 def section_png(route, runs, sec, w, h, out_dir):
     """A key section drawn: the road, each run's line in its colour (the fastest there on top), and under it their
     speed along it. -> the PNG's path, or None (no PIL)."""
+    got = section_draw(route, runs, sec, w, h, out_dir)
+    return got['path'] if got else None
+
+
+def track_at(track, t):
+    """Where a run is on the picture at its section clock t (ms): (x, y, metres into the section) between its samples,
+    held at its end once through. track: [(t, x, y, m)]."""
+    if not track:
+        return None
+    if t <= track[0][0]:
+        return track[0][1:]
+    for a, b in zip(track, track[1:]):
+        if b[0] >= t:
+            u = (t - a[0]) / float(b[0] - a[0]) if b[0] > a[0] else 0.0
+            return tuple(a[i] + (b[i] - a[i]) * u for i in (1, 2, 3))
+    return track[-1][1:]
+
+
+def section_draw(route, runs, sec, w, h, out_dir, faded=False):
+    """section_png's picture and, for playing the section back over it, each run's track on the picture: {'path',
+    'tracks': [[(t ms from its own entry, x, y, metres in)] per run], 'dur': the slowest one's time through}, or None.
+    faded: the lines drawn dim (the cars played over them stand out)."""
     try:
         from PIL import Image, ImageDraw
     except ImportError:
         return None
     ids = [e.get('runId') for e, _t in runs]
-    key = hashlib.sha1(json.dumps([ids, sec['i0'], sec['i1'], w, h, 'v2', WIDEN]).encode()).hexdigest()[:16]
+    key = hashlib.sha1(json.dumps([ids, sec['i0'], sec['i1'], w, h, 'v3', WIDEN, faded,
+                                   [len(t) for _e, t in runs]]).encode()).hexdigest()[:16]
     path = os.path.join(out_dir, 'sec-%s.png' % key)
-    if os.path.exists(path):
-        return path
-    os.makedirs(out_dir, exist_ok=True)
     i0, i1 = sec['i0'], sec['i1']
     road = [route.points[i] for i in range(max(0, i0 - 3), min(len(route.points), i1 + 4))]
-    lines = []
+    lines, raw = [], []
     for k, (e, tr) in enumerate(runs):
-        idx, pts, sp = None, [], []
+        idx, pts, sp, tk = None, [], [], []
         for s in tr:
             if not isinstance(s, (list, tuple)) or len(s) < 4:
                 continue
             idx, _d = route.nearest(s[1], s[2], idx)
             if i0 - 1 <= idx <= i1 + 1:
-                pts.append(_widened(route, idx, float(s[1]), float(s[2])))
+                p = _widened(route, idx, float(s[1]), float(s[2]))
+                pts.append(p)
+                if i0 <= idx <= i1:
+                    tk.append((float(s[0]), p, route.cum[idx] - route.cum[i0]))
                 if not sp or route.cum[idx] > sp[-1][0]:      # (one speed a point of the road: no upright jumps)
                     sp.append((route.cum[idx], float(s[3])))
             elif idx > i1 + 1:
                 break
         lines.append((k, pts, sp))
+        raw.append(tk)
     allp = [p for p in road] + [p for _k, pts, _s in lines for p in pts]
     if len(allp) < 2:
         return None
@@ -204,6 +228,19 @@ def section_png(route, runs, sec, w, h, out_dir):
     sc = min((W - 2 * pad) / ((x1 - x0) or 1), (map_h - 2 * pad) / ((y1 - y0) or 1))
     ox, oy = (W - (x1 - x0) * sc) / 2 - x0 * sc, (map_h - (y1 - y0) * sc) / 2 - y0 * sc
     to = lambda p: (rot(p)[0] * sc + ox, rot(p)[1] * sc + oy)
+    tracks = []
+    times = sec.get('times') or []
+    for k, tk in enumerate(raw):                  # (on the picture as shown: w x h; each from its own entry)
+        t0 = tk[0][0] if tk else 0.0
+        end = times[k] if k < len(times) and times[k] else None
+        # (to its own time through the section: samples past its end still nearest the end's point are not driving it)
+        tracks.append([(t - t0, to(p)[0] / k3, to(p)[1] / k3, m) for t, p, m in tk
+                       if end is None or t - t0 <= end + 100])
+    dur = max([t for t in times if t] or [tk[-1][0] for tk in tracks if tk] or [0.0])
+    out = {'path': path, 'tracks': tracks, 'dur': dur, 'map_h': map_h / k3}
+    if os.path.exists(path):
+        return out
+    os.makedirs(out_dir, exist_ok=True)
     im = Image.new('RGBA', (W, H), (10, 18, 36, 235))
     g = ImageDraw.Draw(im)
     # (the whiteboard's grid, every 10 m)
@@ -223,8 +260,8 @@ def section_png(route, runs, sec, w, h, out_dir):
     for k in order:                               # (the slowest first: the fastest drawn on top)
         _kk, pts, _sp = lines[k]
         if len(pts) >= 2:
-            g.line([to(p) for p in pts], fill=COLOURS[k % len(COLOURS)] + (255,), width=3 * k3 if k else 4 * k3,
-                   joint='curve')
+            g.line([to(p) for p in pts], fill=COLOURS[k % len(COLOURS)] + ((120,) if faded else (255,)),
+                   width=(2 * k3 if faded else 3 * k3) if k else (3 * k3 if faded else 4 * k3), joint='curve')
     # where the section starts and ends
     for i, col in ((i0, (43, 217, 107, 255)), (i1, (255, 255, 255, 255))):
         x, y = to(route.points[i])
@@ -244,11 +281,46 @@ def section_png(route, runs, sec, w, h, out_dir):
                 g.line(pts, fill=COLOURS[k % len(COLOURS)] + (255,), width=2 * k3 if k else 3 * k3, joint='curve')
         try:                                      # (the speed's range, small at the graph's left)
             from PIL import ImageFont
-            f = ImageFont.load_default(size=13 * k3)
+            f = ImageFont.load_default(size=max(16, int(13 * k3 * min(1.0, w / 700.0))))
             for v, y in ((hi, top - 16 * k3), (lo, bot - 16 * k3)):
                 g.text((pad + 4 * k3, y), '%d km/h' % round(v), fill=(140, 152, 176, 255), font=f)
         except Exception:
             pass
     im.resize((w, h), Image.LANCZOS).save(path + '.tmp', 'PNG')
     os.replace(path + '.tmp', path)
-    return path
+    return out
+
+
+# ---------------------------------------------------------------------- a live driver against the leader
+def live_trace(d):
+    """A relay driver's run (livelink.LiveDriver: samples (clock, x, y, z, ...)) as a trace like the board's: [[ms, x,
+    z, km/h, 0]], the speed from how far they went over about half a second."""
+    s = list(getattr(getattr(d, 'trace', None), 's', None) or ())
+    out = []
+    for i, a in enumerate(s):
+        j0, j1 = max(0, i - 12), min(len(s) - 1, i + 12)
+        dt = (s[j1][0] - s[j0][0]) / 1000.0
+        dist = sum(math.hypot(s[j + 1][1] - s[j][1], s[j + 1][3] - s[j][3]) for j in range(j0, j1)) if dt > 0 else 0
+        out.append([a[0], a[1], a[3], dist / dt * 3.6 if dt > 0 else 0.0, 0])
+    return out
+
+
+def section_vs_leader(route, leader, live, sec):
+    """A live driver's time through a key section against the leader's: {'times': [leader ms, theirs ms], 'gap',
+    'vmin': [leader, theirs] (the slowest point: the corner's speed)}, or None (not through it yet, or not known)."""
+    out = {'times': [], 'vmin': []}
+    for tr in (leader, live):
+        at = times_at(tr, route)
+        a, b = (at[sec['i0']], at[sec['i1']]) if at else (None, None)
+        if a is None or b is None or b <= a:
+            return None
+        out['times'].append(b - a)
+        vs = []
+        idx = None
+        for s in tr:
+            idx, _d = route.nearest(s[1], s[2], idx)
+            if sec['i0'] <= idx <= sec['i1']:
+                vs.append(s[3])
+        out['vmin'].append(min(vs) if vs else None)
+    out['gap'] = out['times'][1] - out['times'][0]
+    return out
