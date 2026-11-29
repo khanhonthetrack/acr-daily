@@ -165,6 +165,7 @@ OLD_BLOCK = 38            # the weather block in saves from before the game upda
 W_TYPE, W_START, W_WET, W_SNOW, W_ACCEL, W_GRIP = 0, 24, 32, 36, 40, 41
 GRIP = 4                  # the track's grip the app writes (the menu's "optimal"); time speed 0: time stands still
 W_RANDOM = (5, 14, 20)    # the game's random switches (0 off): see the weather block above
+W_TARGET, W_DYNAMIC, W_SEED = 9, 20, 28   # dynamic weather: the weather it turns to, bDynamicWeather, the seed
 ACCEL_MAX = 5             # time acceleration: Fixed 0, 1x, 2x, 10x, 25x, 60x 5 (the menu's steps, seen 2026-10-09)
 TAIL = 20
 TICKS_1970 = 621355968000000000
@@ -182,7 +183,11 @@ def _block(b, o):
     """A weather block at o -> dict (raises SaveError if a value is out of its range)."""
     w = {'weather': b[o + W_TYPE], 'start': _f(b, o + W_START), 'wetness': _f(b, o + W_WET),
          'snow': _f(b, o + W_SNOW), 'accel': b[o + W_ACCEL], 'grip': b[o + W_GRIP],
-         'random': any(b[o + at] for at in W_RANDOM)}
+         'random': any(b[o + at] for at in W_RANDOM),
+         # (an event's dynamic weather, leagues turnsTo: the weather it turns to, the game's switch and its seed; the
+         # weather drawn at random is the two bRandom switches alone)
+         'drawn': bool(b[o + W_RANDOM[0]] or b[o + W_RANDOM[1]]), 'dynamic': bool(b[o + W_DYNAMIC]),
+         'target': b[o + W_TARGET], 'seed': struct.unpack_from('<i', b, o + W_SEED)[0]}
     if not (w['weather'] < len(WEATHERS) + 1 and 0 <= w['start'] < 86400 and 0 <= w['wetness'] <= 1
             and 0 <= w['snow'] <= 1 and w['accel'] <= ACCEL_MAX and w['grip'] <= 4):
         raise SaveError('unexpected Rally Weekend weather values %r' % w)
@@ -300,7 +305,7 @@ def _read_weekend(b, block):
     return w
 
 
-def _put_block(blk, weather_game, start_seconds):
+def _put_block(blk, weather_game, start_seconds, turns_to=None, seed=None):
     blk = bytearray(blk)
     blk[W_TYPE] = WEATHERS.index(weather_game)
     struct.pack_into('<f', blk, W_START, float(start_seconds))
@@ -310,6 +315,11 @@ def _put_block(blk, weather_game, start_seconds):
     blk[W_GRIP] = GRIP        # optimal
     for at in W_RANDOM:       # the weather as set, not drawn by the game (the block is a copy of the player's own)
         blk[at] = 0
+    if turns_to in WEATHERS and isinstance(seed, int):   # an event's dynamic weather (leagues turnsTo; drive.lua)
+        blk[W_TARGET] = WEATHERS.index(turns_to)
+        blk[W_DYNAMIC] = 1
+        struct.pack_into('<i', blk, W_SEED, seed)
+        blk[W_ACCEL] = 1      # (its weather moves with the time of day only)
     return bytes(blk)
 
 
@@ -417,7 +427,7 @@ def apply_event(b, stages, car_id, rules=None, tail=False):
     struct.pack_into('<i', tail, 0, 1)            # "edited": a calendar of its own, not one of the game's presets
     calendar = b''
     for st in stages:
-        blk = _put_block(template, st['weather'], st['start'])
+        blk = _put_block(template, st['weather'], st['start'], st.get('turnsTo'), st.get('seed'))
         calendar += (struct.pack('<i', st['day']) + saveslot._fstring(st['stage']) + blk + blk
                      + saveslot._fstring(SERVICE if st.get('service') else NO_ZONE))
     body = (bytes(head[4:]) + saveslot._fstring(preset) + struct.pack('<i', len(stages)) + calendar
@@ -430,7 +440,8 @@ def apply_event(b, stages, car_id, rules=None, tail=False):
     want = {'preset': preset, 'opponents': 1, 'order': 1, 'start_position': 1}
     got = [(s['stage'], s['day'], s['weather'], s['start'], s['zone']) for s in back['stages']]
     if any(back[k] != v for k, v in want.items()) or any(out[d + at] != v for at, v in settings.items()) or \
-            back['next']['random'] or any(s['random'] for s in back['stages']) or \
+            back['next']['random'] or any(s['drawn'] or (s['dynamic'] != (st.get('turnsTo') in WEATHERS))
+                                          for s, st in zip(back['stages'], stages)) or \
             got != [(s['stage'], s['day'], WEATHERS.index(s['weather']), float(s['start']),
                      SERVICE if s.get('service') else NO_ZONE) for s in stages] or \
             saveslot.read_setup(out)['car'][1].decode() != car_id:

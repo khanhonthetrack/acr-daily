@@ -2201,7 +2201,6 @@
  "Pick a stage you finished: its setup at the finish line is shared.": "走り終えたステージを選んでください：ゴール時のセッティングを共有します。",
  "Finish a stage with ACR DAILY first: its setup is kept at the line.": "まずACR DAILYでステージを完走してください：ゴール時のセッティングが保存されます。",
  "Your setup at the finish, %s": "ゴール時のセッティング、%s",
- "READ FROM THE CAR NOW": "今の車から読み込む",
  "%d settings, %s": "%d 項目、%s",
  "For: %s": "対象：%s",
  "THIS STAGE": "このステージ",
@@ -2219,14 +2218,11 @@
  "Taken off: DRIVE keeps your own setup.": "外しました：ドライブでは自分のセッティングを使います。",
  "Deleted.": "削除しました。",
  "Saved: %s": "保存しました：%s",
- "Reading…": "読み込み中…",
  "Not read: %s": "読み込めませんでした：%s",
  "no car": "車がありません",
- "No answer from the game: be in the car, on a start line or at a Service Park.": "ゲームから応答がありません：スタートラインかサービスパークで車に乗ってください。",
  "Give it a name first.": "先に名前を付けてください。",
  "Shared. Its link: %s": "共有しました。リンク：%s",
  "Shared privately. Its code: %s (send it, or the file).": "非公開で共有しました。コード：%s（コードかファイルを送ってください）。",
  "A code is 10 letters and numbers.": "コードは英数字10文字です。",
- "Couldn't load its settings.": "設定を読み込めませんでした。",
- "The game didn't say which car this is: check it is the car above.": "ゲームがどの車か示しませんでした。上の車で合っているか確認してください。"
+ "Couldn't load its settings.": "設定を読み込めませんでした。"
 }

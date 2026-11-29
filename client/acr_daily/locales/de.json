@@ -2250,7 +2250,6 @@
  "Pick a stage you finished: its setup at the finish line is shared.": "Wähle eine gefahrene Prüfung: ihr Setup an der Ziellinie wird geteilt.",
  "Finish a stage with ACR DAILY first: its setup is kept at the line.": "Fahre zuerst eine Prüfung mit ACR DAILY zu Ende: das Setup wird an der Ziellinie gespeichert.",
  "Your setup at the finish, %s": "Dein Setup im Ziel, %s",
- "READ FROM THE CAR NOW": "JETZT AUS DEM AUTO LESEN",
  "%d settings, %s": "%d Einstellungen, %s",
  "For: %s": "Für: %s",
  "THIS STAGE": "DIESE PRÜFUNG",
@@ -2268,14 +2267,11 @@
  "Taken off: DRIVE keeps your own setup.": "Entfernt: FAHREN behält dein eigenes Setup.",
  "Deleted.": "Gelöscht.",
  "Saved: %s": "Gespeichert: %s",
- "Reading…": "Wird gelesen…",
  "Not read: %s": "Nicht gelesen: %s",
  "no car": "kein Auto",
- "No answer from the game: be in the car, on a start line or at a Service Park.": "Keine Antwort vom Spiel: sitz im Auto, an einer Startlinie oder im Service Park.",
  "Give it a name first.": "Gib ihm zuerst einen Namen.",
  "Shared. Its link: %s": "Geteilt. Link: %s",
  "Shared privately. Its code: %s (send it, or the file).": "Privat geteilt. Code: %s (schick ihn oder die Datei).",
  "A code is 10 letters and numbers.": "Ein Code besteht aus 10 Buchstaben und Zahlen.",
- "Couldn't load its settings.": "Einstellungen konnten nicht geladen werden.",
- "The game didn't say which car this is: check it is the car above.": "Das Spiel hat nicht gesagt, welches Auto das ist: prüfe, ob es das Auto oben ist."
+ "Couldn't load its settings.": "Einstellungen konnten nicht geladen werden."
 }

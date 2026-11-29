@@ -173,8 +173,15 @@ def calendar(ev, leg=0, split=None, start=None):
     if start is not None and a < start < b:
         a = start
     first = ev['stages'][a]['day']
-    return [{'stage': s['stageId'], 'weather': s['weatherGame'], 'start': s['startSeconds'], 'day': s['day'] - first,
-             'service': bool(s['service']) or k == lead} for k, s in enumerate(ev['stages'][a:b], start=a)]
+    out = []
+    for k, s in enumerate(ev['stages'][a:b], start=a):
+        c = {'stage': s['stageId'], 'weather': s['weatherGame'], 'start': s['startSeconds'], 'day': s['day'] - first,
+             'service': bool(s['service']) or k == lead}
+        # (dynamic weather: what it turns to and the server's seed, the same for every driver: ingamedrive.setup_of)
+        if s.get('turnsToGame') in rallyweekend.WEATHERS and isinstance(s.get('weatherSeed'), int):
+            c.update(turnsTo=s['turnsToGame'], seed=s['weatherSeed'], lengthM=s.get('lengthM') or 0)
+        out.append(c)
+    return out
 
 
 def starts_mid_day(ev, leg, start=None):
@@ -436,11 +443,18 @@ def changed_in_game(w, ev):
         if any(s.get('grip', rallyweekend.GRIP) != rallyweekend.GRIP or s.get('snow', 0) > 0.001 or wet_changed(s, c)
                for s, c in zip(have, cal)):
             out.append(N_('track conditions'))
-        if any(s.get('accel', 0) != 0 for s in have):
+        # (a stage with dynamic weather runs its time at 1x, the game's switch on with the event's target and seed:
+        # its weather moves only with the time of day, probed 29 Nov 2026)
+        if any(s.get('accel', 0) != (1 if c.get('turnsTo') else 0) for s, c in zip(have, cal)):
             out.append(N_('time speed'))
-        if any(s.get('random') for s in have):
+        if any((s.get('drawn') or not dynamic_ok(s, c)) if c.get('turnsTo') else s.get('random') for s, c in zip(have, cal)):
             out.append(N_('random weather'))
     return out
+
+
+def dynamic_ok(s, c):
+    """A stage's weather block in the save (rallyweekend) holds the event's dynamic weather (calendar's turnsTo, seed)."""
+    return bool(s.get('dynamic')) and s.get('target') == rallyweekend.WEATHERS.index(c['turnsTo']) and s.get('seed') == c['seed']
 
 
 def live_changed(s, rules):

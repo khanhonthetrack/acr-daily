@@ -2201,7 +2201,6 @@
  "Pick a stage you finished: its setup at the finish line is shared.": "选择你跑完的赛段：分享你在终点时的调校。",
  "Finish a stage with ACR DAILY first: its setup is kept at the line.": "先用 ACR DAILY 跑完一个赛段：终点时的调校会被保存。",
  "Your setup at the finish, %s": "你在终点时的调校，%s",
- "READ FROM THE CAR NOW": "立即从车上读取",
  "%d settings, %s": "%d 项设置，%s",
  "For: %s": "适用：%s",
  "THIS STAGE": "此赛段",
@@ -2219,14 +2218,11 @@
  "Taken off: DRIVE keeps your own setup.": "已移除：出发时保留你自己的调校。",
  "Deleted.": "已删除。",
  "Saved: %s": "已保存：%s",
- "Reading…": "正在读取…",
  "Not read: %s": "未读取：%s",
  "no car": "没有车辆",
- "No answer from the game: be in the car, on a start line or at a Service Park.": "游戏没有响应：请在起点或维修区坐在车里。",
  "Give it a name first.": "请先命名。",
  "Shared. Its link: %s": "已分享。链接：%s",
  "Shared privately. Its code: %s (send it, or the file).": "已私密分享。代码：%s（发送代码或文件）。",
  "A code is 10 letters and numbers.": "代码为 10 位字母和数字。",
- "Couldn't load its settings.": "无法加载其设置。",
- "The game didn't say which car this is: check it is the car above.": "游戏没有说明这是哪辆车：请确认是上面那辆。"
+ "Couldn't load its settings.": "无法加载其设置。"
 }

@@ -2250,7 +2250,6 @@
  "Pick a stage you finished: its setup at the finish line is shared.": "Escolha uma especial que você terminou: o acerto na chegada é compartilhado.",
  "Finish a stage with ACR DAILY first: its setup is kept at the line.": "Termine primeiro uma especial com ACR DAILY: o acerto fica salvo na chegada.",
  "Your setup at the finish, %s": "Seu acerto na chegada, %s",
- "READ FROM THE CAR NOW": "LER DO CARRO AGORA",
  "%d settings, %s": "%d ajustes, %s",
  "For: %s": "Para: %s",
  "THIS STAGE": "ESTA ESPECIAL",
@@ -2268,14 +2267,11 @@
  "Taken off: DRIVE keeps your own setup.": "Retirado: PILOTAR mantém seu próprio acerto.",
  "Deleted.": "Excluído.",
  "Saved: %s": "Salvo: %s",
- "Reading…": "Lendo…",
  "Not read: %s": "Não lido: %s",
  "no car": "sem carro",
- "No answer from the game: be in the car, on a start line or at a Service Park.": "Sem resposta do jogo: esteja no carro, numa largada ou no Service Park.",
  "Give it a name first.": "Dê um nome primeiro.",
  "Shared. Its link: %s": "Compartilhado. Link: %s",
  "Shared privately. Its code: %s (send it, or the file).": "Compartilhado em privado. Código: %s (envie-o, ou o arquivo).",
  "A code is 10 letters and numbers.": "Um código tem 10 letras e números.",
- "Couldn't load its settings.": "Não foi possível carregar os ajustes.",
- "The game didn't say which car this is: check it is the car above.": "O jogo não disse qual é o carro: confirma que é o de cima."
+ "Couldn't load its settings.": "Não foi possível carregar os ajustes."
 }

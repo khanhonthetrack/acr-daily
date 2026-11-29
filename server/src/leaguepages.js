@@ -654,19 +654,7 @@ export function leaguePage(id, env, meta = {}) {
     what.onchange=opts;pick.onchange=show;th.onchange=show;
     cp.onclick=function(){if(!code.value)return;navigator.clipboard.writeText(code.value).then(function(){msg('emm',${tq('Copied.')},true)})};
     opts()}
-  function discordBox(c,l){add(c,el('h3',null,'Discord'));
-    add(c,el('p','note',${tq('Posts to your Discord when an event opens, a day before it closes, and the results. Paste a channel webhook (channel settings › Integrations › Webhooks). Keep it private.')}));
-    var r=el('div','row');
-    if(l.discord&&l.discord.set){add(r,el('span','muted',F(${tq('Connected (webhook …{0})')},l.discord.hint)));
-      var tb=el('button','btn ghost small',${tq('Send a test message')});tb.onclick=function(){tb.disabled=true;
-        api('/api/leagues/'+id+'/discord',{test:true}).then(function(){tb.disabled=false;msg('dcm',${tq('Sent: have a look in the channel.')},true)},function(e){tb.disabled=false;msg('dcm',e.message)})};
-      var dc=el('button','btn ghost small',${tq('Disconnect')});dc.onclick=function(){if(!confirm(${tq('Stop posting in that Discord channel?')}))return;
-        api('/api/leagues/'+id+'/discord',{remove:true}).then(load,function(e){msg('dcm',e.message)})};
-      add(r,tb,dc)}
-    else{var inp=el('input');inp.type='text';inp.placeholder='https://discord.com/api/webhooks/…';inp.style.flex='1';inp.style.minWidth='240px';inp.style.width='auto';
-      var cb=el('button','btn small',${tq('Connect')});cb.onclick=function(){cb.disabled=true;
-        api('/api/leagues/'+id+'/discord',{webhook:inp.value}).then(load,function(e){cb.disabled=false;msg('dcm',e.message)})};add(r,inp,cb)}
-    c.appendChild(r);add(c,el('div','msg'));c.lastChild.id='dcm'}
+  ${DISCORD_BOX_JS()}
 
   // ---- events
   function evItem(e){var a=el('a','item');a.href='/e/'+e.id;var d=el('div');
@@ -780,6 +768,23 @@ export function leaguePage(id, env, meta = {}) {
   account().then(load);
   `, env, meta);
 }
+
+// a league's (or a rally's) Discord posts box, for its owner (leaguePage, eventPage)
+const DISCORD_BOX_JS = () => `
+  // (a rally's page has one too, for its maker: its own address and words, the page loaded again after a change)
+  function discordBox(c,l,to,after,note){to=to||'/api/leagues/'+id+'/discord';after=after||load;add(c,el('h3',null,'Discord'));
+    add(c,el('p','note',note||${tq('Posts to your Discord when an event opens, a day before it closes, and the results. Paste a channel webhook (channel settings › Integrations › Webhooks). Keep it private.')}));
+    var r=el('div','row');
+    if(l.discord&&l.discord.set){add(r,el('span','muted',F(${tq('Connected (webhook …{0})')},l.discord.hint)));
+      var tb=el('button','btn ghost small',${tq('Send a test message')});tb.onclick=function(){tb.disabled=true;
+        api(to,{test:true}).then(function(){tb.disabled=false;msg('dcm',${tq('Sent: have a look in the channel.')},true)},function(e){tb.disabled=false;msg('dcm',e.message)})};
+      var dc=el('button','btn ghost small',${tq('Disconnect')});dc.onclick=function(){if(!confirm(${tq('Stop posting in that Discord channel?')}))return;
+        api(to,{remove:true}).then(after,function(e){msg('dcm',e.message)})};
+      add(r,tb,dc)}
+    else{var inp=el('input');inp.type='text';inp.placeholder='https://discord.com/api/webhooks/…';inp.style.flex='1';inp.style.minWidth='240px';inp.style.width='auto';
+      var cb=el('button','btn small',${tq('Connect')});cb.onclick=function(){cb.disabled=true;
+        api(to,{webhook:inp.value}).then(after,function(e){cb.disabled=false;msg('dcm',e.message)})};add(r,inp,cb)}
+    c.appendChild(r);add(c,el('div','msg'));c.lastChild.id='dcm'}`;
 
 // ------------------------------------------------------------------ teams (src/leagueteams.js, teamscore.js)
 // A season's team championship in words, in the page's language (the API's teamAbout is English)
@@ -958,12 +963,13 @@ export function eventPage(id, env, meta = {}) {
   <h2>${t('Standings')}</h2><p class="note" id="stnote" hidden></p><div id="gtabs"></div><div class="tablewrap" id="stwrap"><table id="st"></table></div>
   <div id="evteams"></div><div id="evmatch"></div>
   <div id="stewards"></div>
+  <div id="rallydc" style="margin-top:22px"></div>
   <div id="comments"></div>
   <h2>${t('Itinerary')}</h2><p class="note" id="itnote" hidden></p><p class="note" id="itdl" hidden></p><div class="tablewrap"><table class="itin" id="itin"></table></div>`, `
   var id=${JSON.stringify(id)},E=null,GSEL='',LM=null;
   if(NARROW.addEventListener)NARROW.addEventListener('change',function(){if(E)standings(E)});
   ${EVENT_LIVE_JS()}
-  ${CHAMP_JS()}${EVENT_TEAMS_JS()}${SCORING_JS()}
+  ${CHAMP_JS()}${EVENT_TEAMS_JS()}${SCORING_JS()}${DISCORD_BOX_JS()}
   // a team match (a team 1V1's, a team cup's): its two teams, their lineups and scores
   function matchSec(e){var box=$('evmatch');box.innerHTML='';var M=e.match;if(!M)return;
     add(box,el('h2',null,${tq('Teams')}),el('p','note',scoringAbout(M.scoring)));matchTable(box,M.teams,M.scoring);
@@ -1005,6 +1011,10 @@ export function eventPage(id, env, meta = {}) {
       add(iv,el('span','code',e.league.code));var cl=el('button','btn ghost small',${tq('Copy invite link')});
       cl.onclick=function(){navigator.clipboard.writeText(link).then(function(){msg('am',F(${tq('Copied: {0}')},link),true)})};iv.appendChild(cl);
       if(!e.league.public)add(iv,el('span','muted',${tq('Private: drivers need this link or code.')}));a.appendChild(iv)}
+    // (its maker: the rally's own Discord posts, as a championship's)
+    var dcb=$('rallydc');dcb.innerHTML='';
+    if(rk&&e.league.discord){var dcc=el('div','card');discordBox(dcc,e.league,'/api/events/'+id+'/discord',load,
+      ${tq('Posts to your Discord when the rally opens, a day before it closes, and the final standings. Paste a channel webhook (channel settings › Integrations › Webhooks). Keep it private.')});dcb.appendChild(dcc)}
     if(e.locked)add(a,lockBadge(),el('span','muted',${tq('Private: enter its code to drive it and see the results.')}));
     if(!e.me.signedIn)a.appendChild(steamBtn());
     else if(hk){if(e.me.member)add(a,el('span','badge upcoming',${tq('your match')}))}
@@ -1156,7 +1166,7 @@ export function eventPage(id, env, meta = {}) {
       if(s.service){var sp=el('tr','sp'),td2=el('td',null,${tq('Service park')});td2.colSpan=cols;sp.appendChild(td2);t.appendChild(sp)}
       var ps=e.season&&e.season.power&&e.season.power.length&&s.no===S.length?' ('+${tq('Power Stage')}+')':'';
       var tr2=el('tr');tr2.appendChild(el('td','pos','SS'+s.no+(noName?ps:'')));if(!noName)tr2.appendChild(el('td','drv',hid(s.name)+ps));
-      if(!noLen)tr2.appendChild(el('td','r',km(s.lengthM)));if(!noTime)tr2.appendChild(el('td','r',hid(s.time)));if(!noWx)tr2.appendChild(el('td',null,hid(TD(s.weatherLabel))));t.appendChild(tr2)})}
+      if(!noLen)tr2.appendChild(el('td','r',km(s.lengthM)));if(!noTime)tr2.appendChild(el('td','r',hid(s.time)));if(!noWx)tr2.appendChild(el('td',null,hid(s.weatherLabel==null?null:TD(s.weatherLabel)+(s.turnsToLabel?' → '+TD(s.turnsToLabel):''))));t.appendChild(tr2)})}
   account().then(load);
   `, env, meta);
 }
@@ -1178,7 +1188,7 @@ function localInput(t){var d=new Date(t);return d.getFullYear()+'-'+pad(d.getMon
 function opt(sel,v,t,cur){var o=el('option',null,t);o.value=v;if(v===cur)o.selected=true;sel.appendChild(o)}
 function builderFrom(S,x){S.rally=x.rally;S.carMode=x.car?'car':x.carClasses?'classes':'class';S.car=x.car||'';
   S.carClass=x.carClasses?x.carClasses[0]:x.carClass||'';S.carClasses=(x.carClasses||[]).slice();S.rules=x.rules;
-  S.days=[];x.stages.forEach(function(s){while(S.days.length<s.day)S.days.push([]);S.days[s.day-1].push({track:s.track,time:s.time,weather:s.weather,service:s.service})});
+  S.days=[];x.stages.forEach(function(s){while(S.days.length<s.day)S.days.push([]);S.days[s.day-1].push({track:s.track,time:s.time,weather:s.weather,turnsTo:s.turnsTo||null,service:s.service})});
   // (what it hides, as its maker set it: a copy came up with all three ticked whatever the source hid, Timo 21 Nov 2026)
   var hs=x.hideSet||x.hidden;if(hs)S.hide={weather:!!hs.weather,times:!!hs.times,stages:!!hs.stages}}
 var LEVELS={off:${tq('off')},light:${tq('light')},severe:${tq('severe')},realistic:${tq('realistic')}};
@@ -1273,6 +1283,9 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
         ss.onchange=function(){s.track=this.value;S.touched=true;summary()};r.appendChild(ss);
         var ti=el('input');ti.type='time';ti.value=s.time;ti.onchange=function(){s.time=this.value};r.appendChild(ti);
         var ws=el('select','w');CAT.weathers.forEach(function(w){opt(ws,w.id,TD(w.label),s.weather)});ws.onchange=function(){s.weather=this.value};r.appendChild(ws);
+        // (dynamic weather: what it turns to during the stage, the same for every driver)
+        var wt=el('select','w');wt.title=${tq('Dynamic weather: what it turns to during the stage')};opt(wt,'',${tq('stays')},s.turnsTo||'');
+        CAT.weathers.forEach(function(w){opt(wt,w.id,'→ '+TD(w.label),s.turnsTo||'')});wt.onchange=function(){s.turnsTo=this.value||null};r.appendChild(wt);
         var spl=el('label','sp');if(si>0){var cb=el('input');cb.type='checkbox';cb.checked=!!s.service;cb.onchange=function(){s.service=this.checked;draw()};add(spl,cb,${tq('service park before')})}r.appendChild(spl);
         var tools=el('span','tools');
         var up=el('button',null,'↑');up.title=${tq('Move up')};up.disabled=si===0;up.onclick=function(){d.splice(si-1,0,d.splice(si,1)[0]);fixSp(d);draw()};
@@ -1283,7 +1296,7 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
     var ad=el('button','btn ghost small',${tq('+ Add day')});ad.style.marginTop='12px';ad.onclick=function(){var nd=[newStage([])];nd[0].service=true;S.days.push(nd);draw()};
     if(S.days.length>=CAT.limits.days)ad.disabled=true;b.appendChild(ad);add(b,el('div','sum'));b.lastChild.id='sum'}
   function fixSp(d){if(d.length)d[0].service=true}
-  function flat(){var out=[];S.days.forEach(function(d,di){d.forEach(function(s,si){out.push({track:s.track,day:di+1,service:si===0?true:!!s.service,weather:s.weather,time:s.time})})});return out}
+  function flat(){var out=[];S.days.forEach(function(d,di){d.forEach(function(s,si){out.push({track:s.track,day:di+1,service:si===0?true:!!s.service,weather:s.weather,turnsTo:s.turnsTo||null,time:s.time})})});return out}
   function summary(){var s=$('sum');if(!s||limited)return;var st=flat(),m=0;st.forEach(function(x){var g=stageOf(x.track);if(g)m+=g.lengthM});
     s.textContent=F(${tq('{0} · {1} · {2} of stages (limits: {3} stages, {4} days)')},P(${tqp('{0} stage', '{0} stages')},st.length),P(${tqp('{0} day', '{0} days')},S.days.length),km(m),CAT.limits.stages,CAT.limits.days)}
   function body(){var b={rally:S.rally,rules:S.rules,stages:flat(),hide:S.hide};if(o.name!==false)b.name=S.name;if(o.window){b.opens=S.opens;b.closes=S.closes}

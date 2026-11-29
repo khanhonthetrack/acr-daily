@@ -25,7 +25,10 @@ export function duePosts(ev, now) {
 const ts = (ms, style) => `<t:${Math.floor(ms / 1000)}:${style}>`;    // Discord shows it in each reader's own time
 const km = (m) => `${(m / 1000).toFixed(1)} km`;
 const link = (site, path) => (site ? `${site}${path}` : undefined);
-const author = (lg, site) => ({ name: clean(lg.name).slice(0, 60) || 'League', url: link(site, `/l/${lg.id}`) });
+// (lg.rally: a rally's holder, whose page is its event's; lg.event: that event's id)
+const author = (lg, site) => ({ name: clean(lg.name).slice(0, 60) || 'League',
+  url: link(site, lg.rally && lg.event ? `/e/${lg.event}` : `/l/${lg.id}`) });
+const brand = (lg) => (lg.rally ? 'ACR Daily rallies' : 'ACR Daily leagues');
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
 /** ev: eventOut() of src/leaguesapi.js (+ season {name} or null); lg: {id, name}. */
@@ -43,9 +46,9 @@ export function openMessage(ev, lg, site) {
       author: author(lg, site), color: GREEN, url: link(site, `/e/${ev.id}`),
       title: `${clean(ev.name)} is open`.slice(0, 250),
       description: `${facts(ev)}\nCloses ${ts(ev.closes, 'F')} (${ts(ev.closes, 'R')}).` +
-        `\nOne go each: start it from the LEAGUES view of the ACR Daily app.`,
+        `\nOne go each: start it from ${lg.rally ? 'RALLIES' : 'LEAGUES'} in the ACR Daily app.`,
       fields: ev.season ? [{ name: 'Season', value: clean(ev.season.name).slice(0, 100) || '–', inline: true }] : [],
-      footer: footer(site, 'ACR Daily leagues'),
+      footer: footer(site, brand(lg)),
     }],
   };
 }
@@ -61,7 +64,7 @@ export function reminderMessage(ev, lg, site, rows) {
       description: `Closes ${ts(ev.closes, 'F')} (${ts(ev.closes, 'R')}).\n` +
         (rows.length ? `${plural(fin, 'driver has', 'drivers have')} finished, ${going} still on the way.` : 'Nobody has started yet.') +
         '\nNot driven it yet? There is still time.',
-      footer: footer(site, 'ACR Daily leagues'),
+      footer: footer(site, brand(lg)),
     }],
   };
 }
@@ -96,18 +99,19 @@ export function resultsMessage(ev, lg, site, rows, stages, season, table, teams 
       author: author(lg, site), color: RED, url: link(site, `/e/${ev.id}`),
       title: `Results: ${clean(ev.name)}`.slice(0, 250),
       description: (lines.length ? lines.join('\n') : 'Nobody finished.').slice(0, 4000),
-      fields, footer: footer(site, season ? describeSeason(season).slice(0, 200) : 'ACR Daily leagues'),
+      fields, footer: footer(site, season ? describeSeason(season).slice(0, 200) : brand(lg)),
     }],
   };
 }
 
-export function testMessage(lg, site) {
+export function testMessage(lg, site, rally = false) {
   return {
     ...identity(site),
     embeds: [{
-      author: author(lg, site), color: RED, title: 'ACR Daily is connected',
-      description: 'This channel now gets the league\'s news: each event when it opens, when it has 24 hours left, and its results.',
-      footer: footer(site, 'ACR Daily leagues'),
+      author: author({ ...lg, rally: lg.rally || rally }, site), color: RED, title: 'ACR Daily is connected',
+      description: rally ? 'This channel now gets the rally\'s news: when it opens, when it has 24 hours left, and the final standings.'
+        : 'This channel now gets the league\'s news: each event when it opens, when it has 24 hours left, and its results.',
+      footer: footer(site, rally ? 'ACR Daily rallies' : 'ACR Daily leagues'),
     }],
   };
 }

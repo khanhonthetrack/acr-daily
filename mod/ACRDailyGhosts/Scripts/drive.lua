@@ -115,13 +115,25 @@ steps[3] = function(t)
         sub.Day = st.day
         sub.PreRaceZoneConfigurationId = FName(st.service and "ServiceParkDefault" or "NoZone")
         local w = sub.WeatherOptions
+        local dyn = type(st.dynamic) == "table" and st.dynamic or nil
         w.Preset.WeatherType = st.weather
         w.Preset.bRandom = false
-        w.TargetPreset.WeatherType = st.weather
+        w.TargetPreset.WeatherType = dyn and dyn.to or st.weather
         w.TargetPreset.bRandom = false
-        w.bDynamicWeather = false
+        -- dynamic weather (an event's "turns to"): the game makes the stage's whole weather sequence from the seed as it
+        -- loads (the same seed, the same sequence: probed 29 Nov 2026); it moves only with the time of day, so the time
+        -- runs at 1x there, held by weather_hold until the stage clock starts
+        w.bDynamicWeather = dyn ~= nil
+        if dyn then
+            w.Seed = math.floor(dyn.seed)
+            -- (when the weather it turns to should come, seconds into the run: weather_hold; global, as the module's
+            -- hooks and ticks may be a newer copy's)
+            _G.ACRDAILY_WEATHER_ARRIVE = rawget(_G, "ACRDAILY_WEATHER_ARRIVE") or {}
+            _G.ACRDAILY_WEATHER_ARRIVE[st.track:lower()] = tonumber(dyn.arrive) or 120
+            w.TargetWeatherProbability = 2   -- (the menu's highest that was tried: 0.8 in the game's own parameters)
+        end
         w.StartingTime.TimeSeconds = st.start + 0.0
-        w.TimeSpeed = 0                      -- time stands still: the same light for everyone
+        w.TimeSpeed = dyn and 1 or 0         -- time stands still: the same light for everyone (1x with dynamic weather)
         w.StartingWetness = (st.wet or 0) + 0.0
         w.StartingAccumulatedSnow = 0.0
         w.StartingGripLevel = 4              -- optimal
@@ -989,12 +1001,7 @@ local function on_setup_job(self, s)
     if self:get():GetAddress() ~= job.comp then return end
     if job.what == "read" then
         local got = setup_read(s)
-        -- (the pawn's class too: the app tells the car by it, as the setup itself doesn't name one)
-        local okp, cls = pcall(function()
-            return UEHelpers.GetPlayerController().Pawn:GetClass():GetFName():ToString()
-        end)
-        job.done = {n = job.n, what = "read", ok = got.n > 0, why = (got.n == 0) and "an empty setup" or nil, setup = got,
-                    pawn = okp and cls or nil}
+        job.done = {n = job.n, what = "read", ok = got.n > 0, why = (got.n == 0) and "an empty setup" or nil, setup = got}
         return
     end
     local st = {set = 0, skipped = 0}
@@ -1129,9 +1136,86 @@ local function setup_preload(t)
     log("DRIVE %s: the setup picked put on the car: %s", tostring(d.n), tostring(D.put_setup(d.n, d.data)))
 end
 
+-- Dynamic weather, the same for everyone (testers, 29 Nov 2026): the game's weather clock (BC_WeatherActor_C Timeline:
+-- the time of day = StartTime + Time x TimeSpeed) starts as the stage's level loads, so a driver who waited at the start
+-- line got the change sooner into their run. On a stage ACR DAILY set up with dynamic weather the clock is held at 0,
+-- the time of day kept as set, until the stage clock starts, and the sequence's keyframes are moved so the weather it
+-- turns to comes `arrive` seconds into the run (the app's, from the stage's length): everyone gets it at the same time
+-- into their run. (Writes taken by the game: probed 29 Nov 2026.)
+local WEATHER_LEAD = 120.0          -- seconds into the run the weather starts to change
+local wh = {}
+local function weather_hold(t)
+    local okw, w = pcall(UEHelpers.GetWorld)
+    local name = okw and w and w:IsValid() and w:GetFullName() or ""
+    if name == "" or name:find("MainMenu", 1, true) then wh = {} return end
+    if wh.world ~= name then wh = {world = name} end
+    if wh.done or rawget(_G, "ACRDAILY_OURS") ~= true then return end
+    if not (wh.actor and wh.actor:IsValid()) then
+        wh.actor = live("BC_WeatherActor_C")
+        if not wh.actor then return end
+    end
+    local wa = wh.actor
+    if not wh.at then
+        local ev = wa.WeatherSequenceEvolution
+        if not (ev and ev:IsValid()) then return end
+        local tl = wa.Timeline
+        if not ev.InitParams.bDynamicWeatherEnabled or tl.TimeSpeed <= 0 then wh.done = true return end
+        local keys = ev.WeatherSequence.Keyframes
+        if #keys == 0 then return end                       -- (not made yet)
+        -- the weather it turns to: the sequence's own last state (the game leads it to the target: Clear -> Storm went
+        -- Clear, HeavyClouds, Storm... in every sequence probed), reached at its first keyframe of that state; the
+        -- clock held so that it comes `arrive` seconds into the run (the app's, from the stage's length: drive.start)
+        local first, target = keys[1].WeatherState.TagName:ToString(), keys[#keys].WeatherState.TagName:ToString()
+        local change = nil
+        for i = 2, #keys do
+            if keys[i].WeatherState.TagName:ToString() == target and target ~= first then change = keys[i].TimeSeconds break end
+        end
+        local okt, track = pcall(function()               -- (the calendar's stage being driven: its id)
+            local L, pc = lib(), UEHelpers.GetPlayerController()
+            local i = L:GetRallyWeekendSubEventIndex(pc)
+            return L:GetRaceEventRaceSettingsRallyWeekendComponent(pc).RallyWeekendCalendar.RallyWeekendSubEvents[i + 1].TrackId:ToString()
+        end)
+        local arrive = okt and (rawget(_G, "ACRDAILY_WEATHER_ARRIVE") or {})[track:lower()] or WEATHER_LEAD
+        -- (the sequence's keyframes moved earlier, not the clock on: a clock moved on soaked the road at once, the
+        -- surface catching up on the time skipped, probed 29 Nov 2026; the first keyframe, the start, stays)
+        local shift = change and math.max(0.0, change - arrive) or 0.0
+        if shift > 0 then
+            local prev = 0.0
+            for i = 2, #keys do
+                local k = keys[i]
+                local at = math.max(prev + 1.0, k.TimeSeconds - shift)
+                k.TimeSeconds = at
+                prev = at
+            end
+            ev.WeatherSequence.TotalTime = math.max(prev, ev.WeatherSequence.TotalTime - shift)
+        end
+        wh.at = 0.0
+        wh.day = tl.StartTime                               -- (the stage's start time of day: kept while held)
+        log("weather: dynamic, %s -> %s at %.0f s of the sequence, moved %.0f s earlier: %.0f s into the run",
+            first, target, change or -1, shift, change and (change - shift) or -1)
+    end
+    -- the stage clock running (the player's RaceStateData: not the drive to the start line, nor a Service Park)
+    local okr, rt = pcall(function()
+        local rs = UEHelpers.GetPlayerController().PlayerState.RaceStateData
+        return rs.bRaceTimeValid and rs.RaceTime or 0
+    end)
+    if okr and rt > 0 then
+        wh.done = true
+        log("weather: released at %.0f s of the sequence (the stage clock at %.1f s)", wa.Timeline.Time, rt)
+        return
+    end
+    wa.Timeline.StartTime = wh.day - wh.at
+    wa.Timeline.Time = wh.at
+end
+
 --- every frame (appui.lua)
 function D.tick(t)
     pcall(dress, t)
+    local okh, eh = pcall(weather_hold, t)
+    if not okh then
+        log("weather: %s", tostring(eh))
+        wh.done = true
+    end
     local oks, es = pcall(setup_preload, t)
     if not oks then
         log("setup: %s", tostring(es))

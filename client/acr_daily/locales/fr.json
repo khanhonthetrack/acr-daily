@@ -2250,7 +2250,6 @@
  "Pick a stage you finished: its setup at the finish line is shared.": "Choisis une spéciale terminée : son réglage à l'arrivée est partagé.",
  "Finish a stage with ACR DAILY first: its setup is kept at the line.": "Termine d'abord une spéciale avec ACR DAILY : son réglage est gardé à l'arrivée.",
  "Your setup at the finish, %s": "Ton réglage à l'arrivée, %s",
- "READ FROM THE CAR NOW": "LIRE DANS LA VOITURE",
  "%d settings, %s": "%d réglages, %s",
  "For: %s": "Pour : %s",
  "THIS STAGE": "CETTE SPÉCIALE",
@@ -2268,14 +2267,11 @@
  "Taken off: DRIVE keeps your own setup.": "Retiré : ROULER garde ton propre réglage.",
  "Deleted.": "Supprimé.",
  "Saved: %s": "Enregistré : %s",
- "Reading…": "Lecture…",
  "Not read: %s": "Non lu : %s",
  "no car": "pas de voiture",
- "No answer from the game: be in the car, on a start line or at a Service Park.": "Pas de réponse du jeu : sois dans la voiture, sur une ligne de départ ou au Service Park.",
  "Give it a name first.": "Donne-lui d'abord un nom.",
  "Shared. Its link: %s": "Partagé. Son lien : %s",
  "Shared privately. Its code: %s (send it, or the file).": "Partagé en privé. Son code : %s (envoie-le, ou le fichier).",
  "A code is 10 letters and numbers.": "Un code fait 10 lettres et chiffres.",
- "Couldn't load its settings.": "Impossible de charger ses réglages.",
- "The game didn't say which car this is: check it is the car above.": "Le jeu n'a pas dit de quelle voiture il s'agit : vérifie que c'est celle du haut."
+ "Couldn't load its settings.": "Impossible de charger ses réglages."
 }

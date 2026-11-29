@@ -50,6 +50,25 @@ test('the catalog: the stages with a game id, per location, and the classes', ()
   assert.ok(CAT.weathers.some((w) => w.id === 'Clear' && w.game === 'WT_CLEAR'));
 });
 
+test('dynamic weather: what a stage turns to, its seed the same for everyone, hidden with the weather', () => {
+  const st = ev().stages.map((s, k) => (k === 1 ? { ...s, turnsTo: 'Storm' } : k === 2 ? { ...s, turnsTo: 'LightRain' } : s));
+  const v = checkEvent(ev({ stages: st }), CAT, NOW).value;
+  assert.equal(v.stages[0].turnsTo, undefined);
+  assert.equal(v.stages[1].turnsTo, 'Storm');
+  assert.equal(v.stages[2].turnsTo, undefined, 'turning into the weather it has: no change');
+  assert.match(checkEvent(ev({ stages: st.map((s) => ({ ...s, turnsTo: 'Hail' })) }), CAT, NOW).error, /unknown weather to turn to/);
+  const row = { id: 41, league_id: 'x', name: 'R', rally: 'Wales', car: 'Hyundai i20 N Rally2', rules: '{}', stages: JSON.stringify(v.stages),
+    opens: NOW, closes: NOW + H };
+  const o = eventOut(row, ROUTES, NOW);
+  assert.deepEqual([o.stages[1].turnsTo, o.stages[1].turnsToGame], ['Storm', 'WT_STORM']);
+  assert.ok(Number.isInteger(o.stages[1].weatherSeed) && o.stages[1].weatherSeed > 0);
+  assert.equal(eventOut(row, ROUTES, NOW).stages[1].weatherSeed, o.stages[1].weatherSeed, 'the same every time');
+  assert.notEqual(eventOut({ ...row, id: 42 }, ROUTES, NOW).stages[1].weatherSeed, o.stages[1].weatherSeed);
+  assert.equal(o.stages[0].weatherSeed, undefined);
+  const m = maskStage(o.stages[1], { weather: true });
+  assert.deepEqual([m.turnsTo, m.turnsToGame, m.weatherSeed], [null, null, null]);
+});
+
 test('a league: a name, public unless said otherwise', () => {
   assert.deepEqual(checkLeague({ name: '  Friday   Night  ', about: 'x'.repeat(900) }).value,
     { name: 'Friday Night', about: 'x'.repeat(LIMITS.about), public: 1 });

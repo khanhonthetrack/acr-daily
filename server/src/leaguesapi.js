@@ -154,6 +154,10 @@ export async function routesRows(env) {
   return results;
 }
 
+/** The game's dynamic weather seed for an event's stage k: the same for every driver (the game makes its whole weather
+ *  sequence from it as the stage loads: probed 29 Nov 2026, the same seed gave the same 50 keyframes twice). */
+export const weatherSeed = (eventId, k) => 1 + ((Math.imul((+eventId || 0) + 7, 2654435761) ^ Math.imul(k + 1, 40503)) >>> 0) % 2147483000;
+
 /** An event row -> what the website and the app get: its stages with names, lengths, the game's ids and weathers. */
 export function eventOut(ev, routes, now) {
   const stages = JSON.parse(ev.stages);
@@ -169,7 +173,9 @@ export function eventOut(ev, routes, now) {
       name: (r.stage_id && menuName(r.stage_id)) || p.stageName, lengthM: Math.round(r.length || 0),
       // (its own location: an event may take its stages from several, checkEvent)
       rally: p.rally || null, surface: p.surface || null,
-      weather: s.weather, weatherLabel: w.label || s.weather, weatherGame: w.game || null, time: s.time, startSeconds: hh * 3600 + mm * 60 };
+      weather: s.weather, weatherLabel: w.label || s.weather, weatherGame: w.game || null, time: s.time, startSeconds: hh * 3600 + mm * 60,
+      ...(s.turnsTo && WEATHER[s.turnsTo] ? { turnsTo: s.turnsTo, turnsToLabel: WEATHER[s.turnsTo].label, turnsToGame: WEATHER[s.turnsTo].game,
+        weatherSeed: weatherSeed(ev.id, k) } : {}) };
   });
   // (one surface for the event only when its stages share one: several places, each stage has its own)
   const surfaces = [...new Set(out.map((s) => s.surface).filter(Boolean))];
@@ -820,7 +826,7 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
     }
     if (!post) return err('not found', 404);
     const no = need(); if (no) return no;
-    return eventAction(env, ev, l, role, me, action, req, now);
+    return eventAction(env, ev, l, role, me, action, req, now, site, fetchFn);
   }
   return null;
 }
@@ -1045,25 +1051,7 @@ async function leagueAction(env, l, role, me, action, req, now, site, fetchFn) {
     const r = await env.DB.prepare('UPDATE league_members SET role = ? WHERE league_id = ? AND steam_id = ?').bind(b.role, l.id, sid).run();
     return r.meta.changes ? json({ role: b.role }) : err('not a member of this league', 404);
   }
-  if (action === 'discord') {                             // the league's own Discord posts: a webhook of one of its channels
-    if (b.remove) {
-      await env.DB.prepare('UPDATE leagues SET discord = NULL WHERE id = ?').bind(l.id).run();
-      return json({ discord: { set: false } });
-    }
-    if (b.test) {
-      const hook = l.discord && hookOf(env, l.discord, fetchFn);
-      if (!hook) return err('no Discord webhook set', 409);
-      const r = await hook.post(testMessage(l, site));
-      return r.ok ? json({ sent: true }) : err(`Discord answered ${r.status || 'nothing'}: check the webhook (Channel settings › Integrations)`, 502);
-    }
-    const hookUrl = String(b.webhook || '').trim();
-    if (!hookOf(env, hookUrl, fetchFn)) return err('paste the webhook\'s address: https://discord.com/api/webhooks/…');
-    // events already over aren't announced: the posts start from now on
-    await env.DB.batch([env.DB.prepare('UPDATE leagues SET discord = ? WHERE id = ?').bind(hookUrl, l.id),
-      env.DB.prepare(`UPDATE league_events SET posted_open = COALESCE(posted_open, ?1), posted_24h = COALESCE(posted_24h, ?1),
-        posted_results = COALESCE(posted_results, ?1) WHERE league_id = ?2 AND closes + ?3 <= ?1`).bind(now, l.id, LIMITS.graceMs)]);
-    return json({ discord: { set: true, hint: hookUrl.slice(-4) } });
-  }
+  if (action === 'discord') return discordSetting(env, l, b, now, site, fetchFn);   // the league's own Discord posts
   if (action === 'delete') {
     if (b.confirm !== l.name) return err('type the league\'s name to delete it');
     const inLeague = 'event_id IN (SELECT id FROM league_events WHERE league_id = ?)';
@@ -1104,7 +1092,9 @@ async function eventView(env, ev, l, role, me, now, codeOk = false) {
   if (l.kind === RALLY) {                                // a rally: who made it, its words, and for its maker its invite link
     const owner = await env.DB.prepare('SELECT name FROM players WHERE steam_id = ?').bind(l.owner).first();
     Object.assign(o.league, { owner: (owner || {}).name || 'Driver', ownerId: l.owner, about: l.about,
-      code: role === 'owner' ? showCode(l.code) : undefined });
+      code: role === 'owner' ? showCode(l.code) : undefined,
+      // (its maker: its Discord posts, as a championship's owner sees them)
+      discord: me && me.steam_id === l.owner ? (l.discord ? { set: true, hint: l.discord.slice(-4) } : { set: false }) : undefined });
   }
   if (ev.only_ids) o.only = JSON.parse(ev.only_ids);
   o.season = season ? { id: season.id, name: season.name, ...seasonOut(season), about: describeSeason(seasonOut(season)) } : null;
@@ -1275,10 +1265,39 @@ export async function replayStageTime(env, eventId, steamId, no, timeMs, penalty
   return { ok: true, ...out };
 }
 
-async function eventAction(env, ev, l, role, me, action, req, now) {
+/** A league's (or a rally's holder's) own Discord posts: {webhook} sets a channel's webhook, {test} sends a test
+ *  message, {remove} stops them. */
+async function discordSetting(env, l, b, now, site, fetchFn) {
+  if (b.remove) {
+    await env.DB.prepare('UPDATE leagues SET discord = NULL WHERE id = ?').bind(l.id).run();
+    return json({ discord: { set: false } });
+  }
+  if (b.test) {
+    const hook = l.discord && hookOf(env, l.discord, fetchFn);
+    if (!hook) return err('no Discord webhook set', 409);
+    const r = await hook.post(testMessage(l, site, l.kind === RALLY));
+    return r.ok ? json({ sent: true }) : err(`Discord answered ${r.status || 'nothing'}: check the webhook (Channel settings › Integrations)`, 502);
+  }
+  const hookUrl = String(b.webhook || '').trim();
+  if (!hookOf(env, hookUrl, fetchFn)) return err('paste the webhook\'s address: https://discord.com/api/webhooks/…');
+  // events already over aren't announced: the posts start from now on
+  await env.DB.batch([env.DB.prepare('UPDATE leagues SET discord = ? WHERE id = ?').bind(hookUrl, l.id),
+    env.DB.prepare(`UPDATE league_events SET posted_open = COALESCE(posted_open, ?1), posted_24h = COALESCE(posted_24h, ?1),
+      posted_results = COALESCE(posted_results, ?1) WHERE league_id = ?2 AND closes + ?3 <= ?1`).bind(now, l.id, LIMITS.graceMs)]);
+  return json({ discord: { set: true, hint: hookUrl.slice(-4) } });
+}
+
+async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn = fetch) {
   const staff = isStaff(role);
   const b = await readBody(req) || {};
   const nStages = JSON.parse(ev.stages).length;
+  // a rally's own Discord posts (testers, 29 Nov 2026: "posts the standings at the end of a rally, like the
+  // championships'"): its maker pastes a channel's webhook, kept on its holder as a league's; leagueDiscordTick posts
+  // its opening, the day before it closes and its results, as for a championship's events
+  if (action === 'discord') {
+    if (l.kind !== RALLY || l.owner !== me.steam_id) return err('only the rally\'s maker can do that', 403);
+    return discordSetting(env, l, b, now, site, fetchFn);
+  }
   // a head-to-head's or a cup's match: no stewards (its maker is one of its drivers); only its two drivers drive it
   if (!STEWARDED.has(l.kind) && ['edit', 'delete', 'penalty', 'dsq', 'steward'].includes(action)) return err('a match has no stewards', 403);
   if (ev.only_ids && !JSON.parse(ev.only_ids).includes(me.steam_id)) {
@@ -1660,7 +1679,7 @@ export async function checkMatchSpec(env, b, now) {
  *  Discord no longer knows (deleted in the channel) is forgotten; Discord busy or not reachable: the next minute again.
  *  -> [{event, post, status}] */
 export async function leagueDiscordTick(env, now = Date.now(), fetchFn = fetch) {
-  const { results: evs } = await env.DB.prepare(`SELECT e.*, l.name AS league_name, l.discord AS hook, l.teams AS league_teams FROM league_events e
+  const { results: evs } = await env.DB.prepare(`SELECT e.*, l.name AS league_name, l.kind AS league_kind, l.discord AS hook, l.teams AS league_teams FROM league_events e
     JOIN leagues l ON l.id = e.league_id WHERE l.discord IS NOT NULL AND (
       (e.posted_open IS NULL AND e.opens <= ?1) OR (e.posted_24h IS NULL AND e.closes - 86400000 <= ?1) OR
       (e.posted_results IS NULL AND e.closes + ?2 <= ?1)) ORDER BY e.closes LIMIT 10`).bind(now, LIMITS.graceMs).all();
@@ -1673,7 +1692,7 @@ export async function leagueDiscordTick(env, now = Date.now(), fetchFn = fetch) 
       const hook = hookOf(env, ev.hook, fetchFn);
       if (hook) {
         routes = routes || await routesRows(env);
-        const lg = { id: ev.league_id, name: ev.league_name };
+        const lg = { id: ev.league_id, name: ev.league_name, rally: ev.league_kind === RALLY, event: ev.id };
         // a hidden event (src/hidden.js): the channel is everyone's, so it is told only what everyone may see
         const h = activeHide(ev, 'league', now), v = viewHide(h, {});
         const o = maskEvent(eventOut(ev, routes, now), h, v);

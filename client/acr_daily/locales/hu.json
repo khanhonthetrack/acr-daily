@@ -2201,7 +2201,6 @@
  "Pick a stage you finished: its setup at the finish line is shared.": "Válassz egy teljesített szakaszt: a célvonalnál lévő beállítást osztjuk meg.",
  "Finish a stage with ACR DAILY first: its setup is kept at the line.": "Előbb teljesíts egy szakaszt az ACR DAILY-vel: a beállítást a célban eltesszük.",
  "Your setup at the finish, %s": "A beállításod a célban, %s",
- "READ FROM THE CAR NOW": "OLVASÁS AZ AUTÓBÓL",
  "%d settings, %s": "%d beállítás, %s",
  "For: %s": "Ehhez: %s",
  "THIS STAGE": "EZ A SZAKASZ",
@@ -2219,14 +2218,11 @@
  "Taken off: DRIVE keeps your own setup.": "Levéve: az INDULÁS a saját beállításodat tartja.",
  "Deleted.": "Törölve.",
  "Saved: %s": "Mentve: %s",
- "Reading…": "Olvasás…",
  "Not read: %s": "Nem olvasható: %s",
  "no car": "nincs autó",
- "No answer from the game: be in the car, on a start line or at a Service Park.": "Nincs válasz a játéktól: ülj az autóban, rajtvonalnál vagy a Service Parkban.",
  "Give it a name first.": "Előbb adj neki nevet.",
  "Shared. Its link: %s": "Megosztva. Linkje: %s",
  "Shared privately. Its code: %s (send it, or the file).": "Privátban megosztva. Kódja: %s (küldd el, vagy a fájlt).",
  "A code is 10 letters and numbers.": "A kód 10 betű és szám.",
- "Couldn't load its settings.": "Nem sikerült betölteni a beállításait.",
- "The game didn't say which car this is: check it is the car above.": "A játék nem mondta meg, melyik autó ez: ellenőrizd, hogy a fenti autó-e."
+ "Couldn't load its settings.": "Nem sikerült betölteni a beállításait."
 }

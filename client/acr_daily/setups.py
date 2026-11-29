@@ -18,7 +18,6 @@ from . import settings
 
 DIR = os.path.join(settings.DIR, 'setups')            # files saved (SAVE FILE) and opened (the import folder)
 PICKS = os.path.join(DIR, 'picks.json')
-ANSWER = 'ingame-carsetup.json'                        # the game mod's answer (drive.lua setup_answer)
 EXT = '.acrsetup'
 ANY = '*'                                              # a pick for any stage
 ID_RE = re.compile(r'^[A-Za-z0-9_]{2,80}$')
@@ -233,30 +232,3 @@ def _recent(path=None):
     return [x for x in got if isinstance(x, dict) and ID_RE.match(str(x.get('car') or '')) and clean_setup(x.get('setup'))] \
         if isinstance(got, list) else []
 
-
-# ---------------------------------------------------------------- the game's answer
-
-def car_of_pawn(pawn_class, cars):
-    """The car id among `cars` the game's pawn class names (BP_HyundaiI20NRally2_C -> HyundaiI20NRally2), the longest
-    match; None when it names none (a Service Park's pawn, a class this doesn't know)."""
-    low = re.sub(r'[^a-z0-9]', '', str(pawn_class or '').lower())
-    if not low:
-        return None
-    hits = [c for c in cars if c and re.sub(r'[^a-z0-9]', '', c.lower()) in low]
-    return max(hits, key=len) if hits else None
-
-def read_answer(n=None, path=None, since=None):
-    """The game mod's answer to a read / put (drive.lua setup_answer) -> its dict, or None (none yet, another
-    command's when n is given, or one written before `since`, a time.time(): an earlier game's answer to the same n)."""
-    try:
-        with open(path or os.path.join(settings.DIR, ANSWER), encoding='utf-8') as f:
-            a = json.load(f)
-    except (OSError, ValueError, RecursionError):
-        return None
-    if not isinstance(a, dict) or (n is not None and a.get('n') != n):
-        return None
-    if since is not None:
-        at = a.get('at')
-        if not isinstance(at, (int, float)) or isinstance(at, bool) or at < since - 2:
-            return None
-    return a

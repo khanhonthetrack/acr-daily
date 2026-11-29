@@ -2293,7 +2293,6 @@
  "Pick a stage you finished: its setup at the finish line is shared.": "Wybierz ukończony odcinek: udostępnimy ustawienia z mety.",
  "Finish a stage with ACR DAILY first: its setup is kept at the line.": "Najpierw ukończ odcinek z ACR DAILY: ustawienia zapiszą się na mecie.",
  "Your setup at the finish, %s": "Twoje ustawienia na mecie, %s",
- "READ FROM THE CAR NOW": "ODCZYTAJ Z AUTA TERAZ",
  "%d settings, %s": "%d ustawień, %s",
  "For: %s": "Dla: %s",
  "THIS STAGE": "TEN ODCINEK",
@@ -2311,14 +2310,11 @@
  "Taken off: DRIVE keeps your own setup.": "Zdjęte: JEDŹ zostawi Twoje ustawienia.",
  "Deleted.": "Usunięto.",
  "Saved: %s": "Zapisano: %s",
- "Reading…": "Odczyt…",
  "Not read: %s": "Nie odczytano: %s",
  "no car": "brak auta",
- "No answer from the game: be in the car, on a start line or at a Service Park.": "Brak odpowiedzi z gry: bądź w aucie, na starcie lub w Service Parku.",
  "Give it a name first.": "Najpierw nadaj nazwę.",
  "Shared. Its link: %s": "Udostępniono. Link: %s",
  "Shared privately. Its code: %s (send it, or the file).": "Udostępniono prywatnie. Kod: %s (wyślij go albo plik).",
  "A code is 10 letters and numbers.": "Kod to 10 liter i cyfr.",
- "Couldn't load its settings.": "Nie udało się wczytać ustawień.",
- "The game didn't say which car this is: check it is the car above.": "Gra nie podała, który to samochód: sprawdź, czy to ten powyżej."
+ "Couldn't load its settings.": "Nie udało się wczytać ustawień."
 }

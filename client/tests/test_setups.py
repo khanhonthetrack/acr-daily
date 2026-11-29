@@ -72,22 +72,6 @@ class Picks(unittest.TestCase):
         self.assertNotIn('carSetup', ingamedrive.setup_of(stages, 'HyundaiI20NRally2', tail=True, own_setup=True),
                          'a leg carrying the car on: its own setup')
 
-    def test_the_game_mod_s_answer(self):
-        p = os.path.join(self.d, 'ingame-carsetup.json')
-        self.assertIsNone(setups.read_answer(1, p))
-        with open(p, 'w') as f:
-            json.dump({'v': 1, 'n': 4, 'at': 1000, 'what': 'read', 'ok': True, 'setup': DATA}, f)
-        self.assertIsNone(setups.read_answer(3, p), 'another command\'s')
-        self.assertEqual(setups.read_answer(4, p)['setup'], DATA)
-        self.assertIsNone(setups.read_answer(4, p, since=2000), 'an earlier game\'s answer to the same number')
-        self.assertIsNotNone(setups.read_answer(4, p, since=1001))
-
-    def test_the_car_by_the_pawn_s_class(self):
-        cars = ['HyundaiI20NRally2', 'Peugeot208Rally4', 'Peugeot208']
-        self.assertEqual(setups.car_of_pawn('BP_HyundaiI20NRally2_C', cars), 'HyundaiI20NRally2')
-        self.assertEqual(setups.car_of_pawn('BP_Peugeot208Rally4_C', cars), 'Peugeot208Rally4', 'the longest match')
-        self.assertIsNone(setups.car_of_pawn('BP_ServiceParkPawn_C', cars))
-        self.assertIsNone(setups.car_of_pawn(None, cars))
 
     def test_a_file_too_deep_to_read_is_left_out(self):
         with open(os.path.join(self.d, 'deep.acrsetup'), 'w') as f:
@@ -163,12 +147,13 @@ class Page(unittest.TestCase):
         ig_setups.click(ig, 'setfile', 'abcd2345ef')
         self.assertEqual(len(setups.files(self.d)), 1)
 
-    def test_share_my_setup_read_from_the_game(self):
+    def test_share_my_setup_named_by_the_driver(self):
         ig = FakeIg()
         ig_setups.click(ig, 'setmode', 'share')
-        with mock.patch.object(setups, 'read_answer', return_value={'n': 11, 'ok': True, 'setup': DATA}):
-            ig_setups.click(ig, 'setread', None)
-        self.assertEqual(ig.cmd, {'n': 11, 'do': 'readsetup'})
+        last = [{'car': 'HyundaiI20NRally2', 'stage': None, 'at': 0, 'setup': DATA}]
+        with mock.patch.object(setups, 'recent', return_value=last):
+            self.assertNotIn('READ FROM THE CAR NOW', walk(ig_setups.part(ig), []))
+            ig_setups.click(ig, 'setlast', '0')
         out = walk(ig_setups.part(ig), [])
         self.assertIn('#community.setsend', out)
         ig_setups.click(ig, 'setsend', None)
@@ -183,6 +168,11 @@ class Page(unittest.TestCase):
                          ('HyundaiI20NRally2', 'My Loutraki', 'Fast', False, DATA))
         self.assertIn('zzzz2345ef', ig_setups._mem(ig)['msg'])
         self.assertEqual(setups.files(self.d)[0][1]['code'], 'zzzz2345ef', 'kept as a file too')
+        # (the list shows it at once, picked, private as it is: not in the public list the refresh brings)
+        s = ig_setups._mem(ig)
+        self.assertEqual((s['mode'], s['car'], s['pick']), ('list', 'HyundaiI20NRally2', 'zzzz2345ef'))
+        self.assertIn('zzzz2345ef', [x['code'] for x in s['list']])
+        self.assertIn('My Loutraki', walk(ig_setups.part(ig), []))
 
     def test_shared_from_a_finish_its_car_and_stage_with_it(self):
         # (the pages are in the game's menus: no car to read; the setup at each finish line is kept instead)
@@ -208,13 +198,6 @@ class Page(unittest.TestCase):
         self.assertEqual((body['car'], body['track'], body['surface'], body['data']),
                          ('Peugeot208Rally4', None, 'Gravel', DATA))
 
-    def test_not_read_the_game_says_why(self):
-        ig = FakeIg()
-        ig_setups.click(ig, 'setmode', 'share')
-        with mock.patch.object(setups, 'read_answer', return_value={'n': 11, 'ok': False, 'why': 'no car'}):
-            ig_setups.click(ig, 'setread', None)
-        self.assertIn('no car', ig_setups._mem(ig)['form']['state'])
-
     def test_a_private_one_by_its_code(self):
         ig = FakeIg()
         ig_setups.click(ig, 'setopen', None)
@@ -235,21 +218,6 @@ class Page(unittest.TestCase):
         ig_setups.click(ig, 'setopen', None)
         ig_setups.part(ig)
         self.assertEqual(ig_setups._mem(ig)['car'], 'ModCarXyz')
-
-    def test_read_from_the_car_names_its_car(self):
-        ig = FakeIg()
-        ig_setups.click(ig, 'setmode', 'share')
-        with mock.patch.object(setups, 'read_answer', return_value={'n': 11, 'ok': True, 'setup': DATA,
-                                                                   'pawn': 'BP_Peugeot208Rally4_C'}):
-            ig_setups.click(ig, 'setread', None)
-        f = ig_setups._mem(ig)['form']
-        self.assertEqual((f['car'], f['carwarn']), ('Peugeot208Rally4', False))
-        ig_setups.click(ig, 'setmode', 'share')
-        with mock.patch.object(setups, 'read_answer', return_value={'n': 12, 'ok': True, 'setup': DATA,
-                                                                   'pawn': 'BP_ServiceParkPawn_C'}):
-            ig_setups.click(ig, 'setread', None)
-        self.assertTrue(ig_setups._mem(ig)['form']['carwarn'])
-        self.assertIn("The game didn't say which car this is: check it is the car above.", walk(ig_setups.part(ig), []))
 
     def test_a_setup_that_fails_to_load_isn_t_asked_for_every_frame(self):
         ig = FakeIg()

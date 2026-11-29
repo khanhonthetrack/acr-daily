@@ -209,10 +209,15 @@ export function checkEvent(b, cat, now = Date.now()) {
     const prev = stages[k - 1];
     if (k === 0 ? day !== 1 : !(day === prev.day || day === prev.day + 1)) return { error: 'the days come in order, from day 1' };
     if (!WEATHER[s.weather]) return { error: `SS${k + 1}: pick the weather` };
+    // dynamic weather (testers, 29 Nov 2026): the weather it turns to during the stage, the game's own dynamic weather
+    // from a seed the server gives (the same for every driver: eventOut), timed from each driver's own start (the mod)
+    const turnsTo = s.turnsTo == null || s.turnsTo === '' || s.turnsTo === s.weather ? null : s.turnsTo;
+    if (turnsTo && !WEATHER[turnsTo]) return { error: `SS${k + 1}: unknown weather to turn to` };
     const min = toMin(s.time);
     if (min === null) return { error: `SS${k + 1}: the start time is HH:MM` };
     if (prev && prev.day === day && min <= toMin(prev.time)) return { error: `SS${k + 1} starts after SS${k} on the same day` };
     stages.push({ track: st.track, day, service: !prev || prev.day !== day ? true : !!s.service, weather: s.weather,
+      ...(turnsTo ? { turnsTo } : {}),
       time: `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}` });
   }
   const days = stages[stages.length - 1].day;

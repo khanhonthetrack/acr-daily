@@ -386,6 +386,23 @@ class ChangedInGame(TempDirs):
         self.assertEqual(leagues.changed_in_game(rw.read_weekend(bytes(b)), ev2), ['damage', 'penalties', 'weather'])
         self.assertEqual(leagues.changed_in_game(rw.read_weekend(fake_save(THREE_DAYS)), ev)[-1], 'stages')
 
+    def test_dynamic_weather_written_as_the_event_says_and_checked(self):
+        # (a stage that turns to a storm: the game's switch, its target and the server's seed in the save, time at 1x)
+        ev = event(2, B_IDS)
+        ev['stages'] = [dict(s, turnsTo='Storm', turnsToGame='WT_STORM', weatherSeed=777) if s['no'] == 2 else s
+                        for s in ev['stages']]
+        b = bytearray(leagues.apply_plan(ev, CAR, 'setup', None, fake_save(THREE_DAYS)))
+        w = rw.read_weekend(bytes(b))
+        st = w['stages'][1]
+        self.assertEqual((st['dynamic'], st['target'], st['seed'], st['accel'], st['drawn']),
+                         (True, rw.WEATHERS.index('WT_STORM'), 777, 1, False))
+        self.assertFalse(w['stages'][0]['dynamic'])
+        self.assertEqual(leagues.changed_in_game(w, ev), [])
+        plain = event(2, B_IDS)
+        self.assertEqual(leagues.changed_in_game(w, plain), ['time speed', 'random weather'], 'not this event\'s')
+        other = dict(ev, stages=[dict(s, weatherSeed=778) if s['no'] == 2 else s for s in ev['stages']])
+        self.assertEqual(leagues.changed_in_game(w, other), ['random weather'], 'another seed: other weather')
+
     def test_hardcore_written_as_the_event_says_and_checked(self):
         """The game's Hardcore Mode (its byte 67): an event with it gets it and the levels the game locks; one without
         gets it off (a player's own Hardcore Mode doesn't carry in). Changed in the game: said, as any setting."""

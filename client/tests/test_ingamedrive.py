@@ -102,6 +102,20 @@ class LiveSetUp(unittest.TestCase):
                                                      speed=1, grip=2, random=True)),
                          ['stages', 'weather', 'start times', 'track conditions', 'time speed', 'random weather'])
 
+    def test_dynamic_weather_as_the_event_set_it(self):
+        # (an event's stage that turns to rain: the game's dynamic weather from the server's seed, time at 1x)
+        stages = [dict(d.daily_stages(DAILY)[0], turnsTo='WT_HEAVY_RAIN', seed=12345)]
+        stage = d.setup_of(stages, DAILY['carId'])['stages'][0]
+        self.assertEqual(stage['dynamic'], {'to': d.rallyweekend.WEATHERS.index('WT_HEAVY_RAIN'), 'seed': 12345, 'arrive': 120})
+        self.assertEqual([d.weather_arrive(m) for m in (None, 1000, 9000, 40000)], [120, 60, 180, 360])
+        live = {'track': 'greeces3elatiacut2forward', 'weather': 1, 'start': 57600, 'speed': 1, 'wet': 0.0, 'grip': 4,
+                'random': False, 'dynamic': True, 'index': 0}
+        self.assertEqual(d.setup_changed(stage, live), [])
+        self.assertEqual(d.setup_changed(stage, dict(live, speed=0, dynamic=False)), ['time speed', 'random weather'])
+        plain = d.setup_of(d.daily_stages(DAILY), DAILY['carId'])['stages'][0]
+        self.assertNotIn('dynamic', plain)
+        self.assertEqual(d.setup_changed(plain, live), ['time speed', 'random weather'], 'turned on by hand: not the event')
+
 
 class Finish(unittest.TestCase):
     """A run set up in the running game: judged at the finish on the stage as the game ran it, not on the save (its

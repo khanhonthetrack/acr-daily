@@ -1,8 +1,8 @@
 """COMMUNITY › SETUPS in the game (the user, 29 Nov 2026; setups.py says what a setup is). Car setups the drivers share,
 for a car and a stage: the list for the car and stage picked (the stage's own and the any-stage ones), the one picked
 as a card (who, for what, its notes) with USE (DRIVE puts it on the car: on this stage, or on any), SAVE FILE (to send
-to someone), VOTE, COPY LINK; over the list SHARE MY SETUP (the car's setup read from the game, a name, notes, public or
-private), OPEN A CODE (a private one) and MY FILES (the .acrsetup files in the folder, a friend's to open)."""
+to someone), VOTE, COPY LINK; over the list SHARE MY SETUP (the setup at one of the last finish lines, a name, notes,
+public or private), OPEN A CODE (a private one) and MY FILES (the .acrsetup files in the folder, a friend's to open)."""
 import os
 import re
 import threading
@@ -18,7 +18,6 @@ GREEN = COLOUR['community']
 LIST_W, GAP = 760, 28
 CARD_W = PAGE_W - LIST_W - GAP
 REFRESH_S = 30.0                          # the list asked for again at most this often (or on a change of filter)
-READ_WAIT_S = 6.0                         # the game's answer to SHARE MY SETUP waited for this long
 SURFACE_OF = {'wales': 'Gravel', 'weles': 'Gravel', 'greece': 'Gravel', 'alsace': 'Tarmac', 'monte': 'Tarmac', 'london': 'Tarmac',
               'sweden': 'Snow', 'portugal': 'Gravel', 'livigno': 'Snow'}
 
@@ -30,13 +29,37 @@ def _mem(ig):
 
 
 # ---------------------------------------------------------------------- what the filters offer
+# The server's catalog (its cars' and stages' names, as the event builder has them), asked for once in a thread
+_NAMES = {'cars': {}, 'stages': {}, 'asked': False}
+
+
+def _names(a):
+    if not _NAMES['asked'] and getattr(a, 'api', None) is not None and a.api.configured:
+        _NAMES['asked'] = True
+
+        def go():
+            try:
+                cat = a.api.catalog() or {}
+                cars = {c['id']: c['name'] for c in cat.get('cars') or () if c.get('id') and c.get('name')}
+                stages = {s['stageId']: '%s · %s' % (r.get('name') or '', s.get('name') or s['stageId'])
+                          for r in cat.get('rallies') or () for s in r.get('stages') or () if s.get('stageId')}
+            except Exception:
+                _NAMES['asked'] = False            # (asked again the next time the page is drawn)
+                return
+            _NAMES['cars'], _NAMES['stages'] = cars, stages
+        threading.Thread(target=go, daemon=True).start()
+    return _NAMES
+
+
 def car_name(a, car_id):
-    """A car's name: as a daily or a time trial names it, else its id in words (HyundaiI20NRally2 -> Hyundai I20 N Rally2)."""
+    """A car's name: as a daily or a time trial names it, else the catalog's, else its id in words (HyundaiI20NRally2
+    -> Hyundai I20 N Rally2)."""
     for x in list((a.dailies or {}).values()) + list((getattr(a, 'tt', None) or {}).values()):
         ch = x.get('ch') or {}
         if ch.get('carId') == car_id and ch.get('car'):
             return ch['car']
-    return re.sub(r'(?<=[a-z0-9])(?=[A-Z])', ' ', car_id or '?')
+    known = _names(a)['cars'].get(car_id)
+    return known or re.sub(r'(?<=[a-z0-9])(?=[A-Z])', ' ', car_id or '?')
 
 
 def stage_options(a):
@@ -56,7 +79,7 @@ def stage_label(a, stage_id):
     Loutraki · Full · Forward); None: any stage."""
     if not stage_id:
         return _('Any stage')
-    named = dict(stage_options(a)).get(stage_id)
+    named = dict(stage_options(a)).get(stage_id) or _names(a)['stages'].get(stage_id)
     if named:
         return named
     words = re.sub(r'(?<=[a-z0-9])(?=[A-Z])', ' ', re.sub(r'S\d+', ' ', stage_id)).split()
@@ -226,7 +249,6 @@ def _share_form(ig, stages):
     f = s['form']
     got = f.get('setup')
     if got is None:
-        state = f.get('state') or ''
         last = setups.recent()[:8]
         rows = [btn(tab_id(TAB, 'setlast', str(i)), c=col(txt('%s · %s' % (car_name(a, x['car']), stage_label(a, x.get('stage'))),
                                                             19, 'semi', WHITE),
@@ -238,16 +260,12 @@ def _share_form(ig, stages):
                    col(*rows, pad=[0, 12, 0, 0]) if rows else
                    txt(_('Finish a stage with ACR DAILY first: its setup is kept at the line.'), 16, 'medium', MUTED,
                        wrap=True, pad=[0, 10, 0, 0]),
-                   txt(state, 16, 'medium', MUTED, wrap=True, pad=[0, 8, 0, 0]) if state else None,
-                   row(quiet(tab_id(TAB, 'setread'), _('READ FROM THE CAR NOW')), sp(8),
-                       quiet(tab_id(TAB, 'setmode', 'list'), _('BACK')), pad=[0, 14, 0, 0]))
+                   row(quiet(tab_id(TAB, 'setmode', 'list'), _('BACK')), pad=[0, 14, 0, 0]))
         return box(read, bg=PANEL, p=[22, 18, 22, 18])
     pub = f.get('public', True)
     where = stage_label(a, f.get('stage')) if 'stage' in f else dict(stages).get(s['stage'], _('Any stage'))
     return box(col(
         txt(_('%d settings, %s') % (len(got.get('by') or {}), car_name(a, f.get('car') or s['car'])), 18, 'medium', GREEN),
-        txt(_('The game didn\'t say which car this is: check it is the car above.'), 16, 'medium', SOFT, wrap=True,
-            pad=[0, 6, 0, 0]) if f.get('carwarn') else None,
         txt(_('For: %s') % where, 16, 'medium', MUTED, pad=[0, 6, 0, 0]),
         row(_toggle('setwhere:stage', _('THIS STAGE'), f.get('stage') is not None), sp(6),
             _toggle('setwhere:any', _('ANY STAGE'), f.get('stage') is None), pad=[0, 10, 0, 0]) if f.get('stage0') else None,
@@ -313,14 +331,12 @@ def click(ig, action, arg):
         s['pick'] = arg
     elif action in ('setuse', 'setunuse', 'setfile', 'setcopy', 'setvote', 'setdel'):
         _on_setup(ig, action, arg)
-    elif action == 'setread':
-        _read_from_game(ig)
     elif action == 'setlast':                    # (a finish's setup: its car and stage come with it)
         try:
             x = setups.recent()[int(arg)]
         except (IndexError, ValueError, TypeError):
             return
-        s['form'].update(setup=x['setup'], car=x['car'], stage=x.get('stage'), stage0=x.get('stage'), carwarn=False)
+        s['form'].update(setup=x['setup'], car=x['car'], stage=x.get('stage'), stage0=x.get('stage'))
     elif action == 'setwhere':
         s['form']['stage'] = s['form'].get('stage0') if arg == 'stage' else None
     elif action == 'setpub':
@@ -410,33 +426,6 @@ def _put_now(ig, data):
         pass
 
 
-def _read_from_game(ig):
-    a, s = ig.app, _mem(ig)
-    f = s['form']
-    n = ig.cmd['n'] + 1
-    sent = time.time()
-    ig.cmd = {'n': n, 'do': 'readsetup'}
-    f['state'] = _('Reading…')
-
-    def wait():
-        until = time.monotonic() + READ_WAIT_S
-        while time.monotonic() < until:
-            ans = setups.read_answer(n, since=sent)
-            if ans:
-                if ans.get('ok') and setups.clean_setup(ans.get('setup')):
-                    # (the car it is on: the pawn's class names it; else the filter's car, said to be checked)
-                    car = setups.car_of_pawn(ans.get('pawn'), car_options(a))
-                    f.update(setup=setups.clean_setup(ans['setup']), car=car or s['car'], stage=s['stage'],
-                             stage0=s['stage'], carwarn=not car)
-                    f['state'] = ''
-                else:
-                    f['state'] = _('Not read: %s') % (ans.get('why') or _('no car'))
-                return
-            time.sleep(0.25)
-        f['state'] = _('No answer from the game: be in the car, on a start line or at a Service Park.')
-    threading.Thread(target=wait, daemon=True).start()
-
-
 def _share(ig, file_only):
     a, s = ig.app, _mem(ig)
     f = s['form']
@@ -459,7 +448,16 @@ def _share(ig, file_only):
             setups.write_file(dict(doc, code=r['code']))
             s['msg'] = (_('Shared. Its link: %s') % ('%s/setups/%s' % (a.api.site, r['code'])) if f.get('public', True)
                         else _('Shared privately. Its code: %s (send it, or the file).') % r['code'])
-            s['mode'], s['list'] = 'list', None
+            # (the list shows it at once, picked: its car and stage in the filters; a private one kept listed, as one
+            # opened by its code)
+            mine = {'code': r['code'], 'car': doc['car'], 'track': doc['track'], 'surface': doc['surface'], 'title': title,
+                    'notes': doc['notes'], 'public': bool(f.get('public', True)), 'votes': 0, 'downloads': 0,
+                    'author': {'name': a.s.get('name')}, 'mine': True, 'data': doc['setup']}
+            s['detail'][r['code']] = mine
+            s['opened'] = [mine] + [x for x in s.get('opened') or () if x['code'] != r['code']]
+            s['car'] = doc['car']
+            s['stage'] = doc['track'] if doc['track'] in [k for k, _n in stage_options(a)] else None
+            s['mode'], s['list'], s['pick'] = 'list', [mine], r['code']
             refresh(ig, force=True)
         except Exception as e:
             s['msg'] = str(e)

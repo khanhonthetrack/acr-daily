@@ -20,6 +20,16 @@ from .i18n import _
 ANSWER_S = 30.0        # the mod's last word on a DRIVE at most this long after the one before
 
 
+def weather_arrive(length_m):
+    """When a stage's dynamic weather should have turned (seconds into the run): 40 % of the way at 72 km/h on average,
+    between 1 and 6 minutes; 2 minutes for a stage of no known length."""
+    try:
+        m = float(length_m or 0)
+    except (TypeError, ValueError):
+        m = 0
+    return 120 if m <= 0 else int(min(360, max(60, round(m / 20.0 * 0.4))))
+
+
 def setup_of(stages, car_id, rules=None, tail=False, own_setup=False):
     """stages as rallyweekend.check_itinerary takes them ([{stage, weather, start, day, service}]) -> the set-up the mod
     makes (drive.lua). Raises saveslot.SaveError (the same checks as the save's set-up). tail: a leg from a later stage
@@ -31,9 +41,16 @@ def setup_of(stages, car_id, rules=None, tail=False, own_setup=False):
         raise saveslot.SaveError('unexpected car id %r' % (car_id,))
     out = []
     for st in stages:
-        out.append({'track': st['stage'], 'day': int(st['day']), 'service': bool(st.get('service')),
-                    'weather': rallyweekend.WEATHERS.index(st['weather']), 'start': float(st['start']),
-                    'wet': rallyweekend.WETNESS.get(st['weather'], 0.0)})
+        s = {'track': st['stage'], 'day': int(st['day']), 'service': bool(st.get('service')),
+             'weather': rallyweekend.WEATHERS.index(st['weather']), 'start': float(st['start']),
+             'wet': rallyweekend.WETNESS.get(st['weather'], 0.0)}
+        # dynamic weather (an event's turnsTo): the game's own, from the server's seed, its time at 1x and held by the
+        # mod until the stage clock starts (drive.lua weather_hold): the same change at the same second of
+        # everyone's run
+        if st.get('turnsTo') in rallyweekend.WEATHERS and isinstance(st.get('seed'), int):
+            s['dynamic'] = {'to': rallyweekend.WEATHERS.index(st['turnsTo']), 'seed': st['seed'],
+                            'arrive': weather_arrive(st.get('lengthM'))}
+        out.append(s)
     setup = {'preset': preset, 'car': str(car_id), 'stages': out, 'rules': rallyweekend.rule_values(rules),
              'opponents': 1, 'order_type': 1, 'order': 1}
     # the setup the driver picked for this car (and the first stage), COMMUNITY › SETUPS: put on the car once DRIVE has
@@ -295,9 +312,10 @@ def setup_changed(stage, live):
         out.append('start times')
     if live['grip'] != rallyweekend.GRIP or (live['weather'] == stage['weather'] and abs(live['wet'] - stage['wet']) > 0.011):
         out.append('track conditions')
-    if live['speed'] != 0:
+    dyn = stage.get('dynamic')
+    if live['speed'] != (1 if dyn else 0):
         out.append('time speed')
-    if live['random'] or live['dynamic']:
+    if live['random'] or live['dynamic'] != bool(dyn):
         out.append('random weather')
     return out
 
