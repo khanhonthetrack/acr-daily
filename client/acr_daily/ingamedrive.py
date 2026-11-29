@@ -20,10 +20,12 @@ from .i18n import _
 ANSWER_S = 30.0        # the mod's last word on a DRIVE at most this long after the one before
 
 
-def setup_of(stages, car_id, rules=None, tail=False):
+def setup_of(stages, car_id, rules=None, tail=False, own_setup=False):
     """stages as rallyweekend.check_itinerary takes them ([{stage, weather, start, day, service}]) -> the set-up the mod
     makes (drive.lua). Raises saveslot.SaveError (the same checks as the save's set-up). tail: a leg from a later stage
-    on (leagues.recover: its first stage may have no service park)."""
+    on (leagues.recover: its first stage may have no service park). own_setup: the driver's own drive (a daily, a time
+    trial, an event's start), where the setup picked in SETUPS goes on the car: not WATCH, a replay, CODRIVER, nor a
+    leg that carries the car on (it brings its own setup)."""
     preset = rallyweekend.check_itinerary(stages, tail=tail)
     if not car_id or not str(car_id).replace('_', '').isalnum():
         raise saveslot.SaveError('unexpected car id %r' % (car_id,))
@@ -36,11 +38,13 @@ def setup_of(stages, car_id, rules=None, tail=False):
              'opponents': 1, 'order_type': 1, 'order': 1}
     # the setup the driver picked for this car (and the first stage), COMMUNITY › SETUPS: put on the car once DRIVE has
     # made it (drive.lua setup_preload)
-    try:
-        from . import setups
-        got = setups.picked(str(car_id), stages[0]['stage'] if stages else None)
-    except Exception:
-        got = None
+    got = None
+    if own_setup and not tail:
+        try:
+            from . import setups
+            got = setups.picked(str(car_id), stages[0]['stage'] if stages else None)
+        except Exception:
+            got = None
     if got:
         setup['carSetup'] = got['setup']
     return setup

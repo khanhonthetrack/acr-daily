@@ -2226,5 +2226,7 @@
  "Give it a name first.": "请先命名。",
  "Shared. Its link: %s": "已分享。链接：%s",
  "Shared privately. Its code: %s (send it, or the file).": "已私密分享。代码：%s（发送代码或文件）。",
- "A code is 10 letters and numbers.": "代码为 10 位字母和数字。"
+ "A code is 10 letters and numbers.": "代码为 10 位字母和数字。",
+ "Couldn't load its settings.": "无法加载其设置。",
+ "The game didn't say which car this is: check it is the car above.": "游戏没有说明这是哪辆车：请确认是上面那辆。"
 }

@@ -95,6 +95,12 @@ test('edits and deletes: the author only (the admin may delete); names kept clea
   assert.equal((await call(e, who(BEN), 'POST', `/api/setups/${code}/delete`)).status, 403);
   assert.equal((await call(e, who(BEN), 'POST', `/api/setups/${code}/delete`, null, true)).status, 200);
   assert.equal((await call(e, null, 'GET', '/api/setups/' + code)).status, 404);
+  const { body: { code: c2 } } = await share(e, who(ANN), { title: 'Admin target' });
+  assert.equal((await call(e, null, 'POST', `/api/setups/${c2}/delete`, null, true)).status, 200, 'the admin key alone');
+  const { body: { code: c3 } } = await share(e, who(ANN), { title: 'Banned voter' });
+  const banned = { steam_id: BEN, banned: 1 };
+  assert.equal((await call(e, banned, 'POST', `/api/setups/${c3}/vote`, {})).status, 403);
+  assert.equal((await call(e, { steam_id: ANN, banned: 1 }, 'POST', `/api/setups/${c3}/edit`, { title: 'New' })).status, 403);
   assert.equal((await share(e, who(ANN), { title: 'x' })).status, 400);
   assert.equal((await share(e, who(ANN), { data: { by: {} } })).status, 400);
   assert.equal((await share(e, who(ANN), { title: 'fuck this setup' })).status, 422);

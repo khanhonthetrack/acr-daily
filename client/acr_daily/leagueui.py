@@ -1011,7 +1011,7 @@ class LeaguesUI:
             done = entry.get('done', 0)
             leg = leagues.leg_of(ev, done)
             setup = ingamedrive.setup_of(leagues.calendar(ev, leg), car['id'], ev.get('rules'),
-                                         tail=leagues.starts_mid_day(ev, leg))
+                                         tail=leagues.starts_mid_day(ev, leg), own_setup=not leagues.carried(ev, done))
             setup.update(gear.for_setup(self.s, ev, car['id'], leg))   # (the tyres and livery picked: gear.py)
             d = entry.get('damage')
             if leagues.carried(ev, done) and isinstance(d, dict) and d.get('no') == done - 1 and \

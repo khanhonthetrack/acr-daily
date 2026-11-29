@@ -69,8 +69,8 @@ def read_file(path):
     try:
         with open(path, encoding='utf-8') as f:
             doc = json.load(f)
-    except (OSError, ValueError) as e:
-        raise SetupError('the file can\'t be read (%s)' % e) from None
+    except (OSError, ValueError, RecursionError) as e:
+        raise SetupError('the file can\'t be read (%s)' % type(e).__name__) from None
     return from_file_data(doc)
 
 
@@ -110,10 +110,15 @@ def files(folder=None):
         names = [n for n in os.listdir(folder) if n.lower().endswith(EXT)]
     except OSError:
         return out
-    for n in sorted(names, key=lambda x: -os.path.getmtime(os.path.join(folder, x))):
+    def mtime(x):
+        try:
+            return -os.path.getmtime(os.path.join(folder, x))
+        except OSError:
+            return 0
+    for n in sorted(names, key=mtime):
         try:
             out.append((os.path.join(folder, n), read_file(os.path.join(folder, n))))
-        except SetupError:
+        except Exception:                        # (anything in a file someone sent: left out)
             pass
     return out
 
@@ -231,14 +236,27 @@ def _recent(path=None):
 
 # ---------------------------------------------------------------- the game's answer
 
-def read_answer(n=None, path=None):
+def car_of_pawn(pawn_class, cars):
+    """The car id among `cars` the game's pawn class names (BP_HyundaiI20NRally2_C -> HyundaiI20NRally2), the longest
+    match; None when it names none (a Service Park's pawn, a class this doesn't know)."""
+    low = re.sub(r'[^a-z0-9]', '', str(pawn_class or '').lower())
+    if not low:
+        return None
+    hits = [c for c in cars if c and re.sub(r'[^a-z0-9]', '', c.lower()) in low]
+    return max(hits, key=len) if hits else None
+
+def read_answer(n=None, path=None, since=None):
     """The game mod's answer to a read / put (drive.lua setup_answer) -> its dict, or None (none yet, another
-    command's when n is given)."""
+    command's when n is given, or one written before `since`, a time.time(): an earlier game's answer to the same n)."""
     try:
         with open(path or os.path.join(settings.DIR, ANSWER), encoding='utf-8') as f:
             a = json.load(f)
-    except (OSError, ValueError):
+    except (OSError, ValueError, RecursionError):
         return None
     if not isinstance(a, dict) or (n is not None and a.get('n') != n):
         return None
+    if since is not None:
+        at = a.get('at')
+        if not isinstance(at, (int, float)) or isinstance(at, bool) or at < since - 2:
+            return None
     return a

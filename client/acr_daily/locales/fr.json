@@ -2275,5 +2275,7 @@
  "Give it a name first.": "Donne-lui d'abord un nom.",
  "Shared. Its link: %s": "Partagé. Son lien : %s",
  "Shared privately. Its code: %s (send it, or the file).": "Partagé en privé. Son code : %s (envoie-le, ou le fichier).",
- "A code is 10 letters and numbers.": "Un code fait 10 lettres et chiffres."
+ "A code is 10 letters and numbers.": "Un code fait 10 lettres et chiffres.",
+ "Couldn't load its settings.": "Impossible de charger ses réglages.",
+ "The game didn't say which car this is: check it is the car above.": "Le jeu n'a pas dit de quelle voiture il s'agit : vérifie que c'est celle du haut."
 }

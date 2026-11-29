@@ -2226,5 +2226,7 @@
  "Give it a name first.": "先に名前を付けてください。",
  "Shared. Its link: %s": "共有しました。リンク：%s",
  "Shared privately. Its code: %s (send it, or the file).": "非公開で共有しました。コード：%s（コードかファイルを送ってください）。",
- "A code is 10 letters and numbers.": "コードは英数字10文字です。"
+ "A code is 10 letters and numbers.": "コードは英数字10文字です。",
+ "Couldn't load its settings.": "設定を読み込めませんでした。",
+ "The game didn't say which car this is: check it is the car above.": "ゲームがどの車か示しませんでした。上の車で合っているか確認してください。"
 }

@@ -77,6 +77,7 @@ def surface_of(stage_id):
 def _filters(ig):
     a, s = ig.app, _mem(ig)
     cars = car_options(a)
+    cars += [c for c in dict.fromkeys(d['car'] for d in s.get('opened') or ()) if c not in cars]   # (a code's car)
     if s['car'] not in cars:
         s['car'] = cars[0] if cars else None
     stages = stage_options(a)
@@ -103,6 +104,9 @@ def refresh(ig, force=False):
         s['busy'] = False
         if (s['car'], s['stage'], s['sort']) != key:
             return
+        if got is not None:                      # (setups opened by their code stay listed for their car: private ones)
+            have = {x['code'] for x in got}
+            got = [d for d in s.get('opened') or () if d['car'] == key[0] and d['code'] not in have] + got
         s['list'] = got
         if msg:                                  # (a message of its own only: not over what a click just said)
             s['msg'] = msg
@@ -122,6 +126,7 @@ def _detail(ig, code):
             try:
                 s['detail'][code] = a.api.setup(code)
             except Exception as e:
+                s['detail'][code] = False        # (not asked again every frame: a click asks again)
                 s['msg'] = str(e)
             s['asking'].discard(code)
         threading.Thread(target=go, daemon=True).start()
@@ -193,7 +198,7 @@ def _card(ig, x):
         return None
     a, s = ig.app, _mem(ig)
     d = _detail(ig, x['code'])
-    picked = setups.picked(x['car'], s['stage'])
+    picked = setups.picked(x['car'], x.get('track') or s['stage'])
     used = picked and picked.get('code') == x['code']
     who = (x.get('author') or {}).get('name') or '?'
     where = stage_label(a, x['track']) if x.get('track') else (x.get('surface') or _('Any stage'))
@@ -203,9 +208,10 @@ def _card(ig, x):
                    pad=[0, 4, 0, 0]))
     notes = txt(x.get('notes') or '', 17, 'medium', SOFT, wrap=True, pad=[0, 14, 0, 0]) if x.get('notes') else None
     n = len(((d or {}).get('data') or {}).get('by') or {})
-    count = txt(_('%d settings') % n if d else _('Loading its settings…'), 15, 'medium', MUTED, pad=[0, 10, 0, 0])
+    count = txt(_('%d settings') % n if d else _('Couldn\'t load its settings.') if s['detail'].get(x['code']) is False
+                else _('Loading its settings…'), 15, 'medium', MUTED, pad=[0, 10, 0, 0])
     use = (primary(tab_id(TAB, 'setunuse', x['code']), _('USED ✓  (TAKE OFF)')) if used else
-           primary(tab_id(TAB, 'setuse', x['code']), _('USE ON THIS STAGE') if s['stage'] else _('USE')))
+           primary(tab_id(TAB, 'setuse', x['code']), _('USE ON THIS STAGE') if x.get('track') else _('USE')))
     more = row(quiet(tab_id(TAB, 'setfile', x['code']), _('SAVE FILE')), sp(8),
                quiet(tab_id(TAB, 'setcopy', x['code']), _('COPY LINK')), sp(8),
                None if x.get('mine') else quiet(tab_id(TAB, 'setvote', x['code']), _('VOTED') if x.get('voted') else _('VOTE')),
@@ -240,6 +246,8 @@ def _share_form(ig, stages):
     where = stage_label(a, f.get('stage')) if 'stage' in f else dict(stages).get(s['stage'], _('Any stage'))
     return box(col(
         txt(_('%d settings, %s') % (len(got.get('by') or {}), car_name(a, f.get('car') or s['car'])), 18, 'medium', GREEN),
+        txt(_('The game didn\'t say which car this is: check it is the car above.'), 16, 'medium', SOFT, wrap=True,
+            pad=[0, 6, 0, 0]) if f.get('carwarn') else None,
         txt(_('For: %s') % where, 16, 'medium', MUTED, pad=[0, 6, 0, 0]),
         row(_toggle('setwhere:stage', _('THIS STAGE'), f.get('stage') is not None), sp(6),
             _toggle('setwhere:any', _('ANY STAGE'), f.get('stage') is None), pad=[0, 10, 0, 0]) if f.get('stage0') else None,
@@ -312,7 +320,7 @@ def click(ig, action, arg):
             x = setups.recent()[int(arg)]
         except (IndexError, ValueError, TypeError):
             return
-        s['form'].update(setup=x['setup'], car=x['car'], stage=x.get('stage'), stage0=x.get('stage'))
+        s['form'].update(setup=x['setup'], car=x['car'], stage=x.get('stage'), stage0=x.get('stage'), carwarn=False)
     elif action == 'setwhere':
         s['form']['stage'] = s['form'].get('stage0') if arg == 'stage' else None
     elif action == 'setpub':
@@ -327,7 +335,7 @@ def click(ig, action, arg):
     elif action == 'setfileuse':
         try:
             _p, x = s['files'][int(arg)]
-            setups.pick(x, s['stage'] if x.get('track') == s['stage'] else None)
+            setups.pick(x, x.get('track'))
             s['msg'] = _('%s: DRIVE puts it on the %s.') % (x['title'], car_name(a, x['car']))
         except (IndexError, ValueError, TypeError, setups.SetupError) as e:
             s['msg'] = str(e)
@@ -346,7 +354,7 @@ def text(ig, field, words):
 def _on_setup(ig, action, code):
     a, s = ig.app, _mem(ig)
     x = next((y for y in s['list'] or () if y['code'] == code), None) or s['detail'].get(code)
-    if x is None:
+    if not x:
         return
     if action == 'setcopy':
         try:
@@ -357,7 +365,7 @@ def _on_setup(ig, action, code):
             pass
         return
     if action == 'setunuse':                     # (the pick that shows, the stage's or the any-stage one)
-        got = setups.picked(x['car'], s['stage'])
+        got = setups.picked(x['car'], x.get('track') or s['stage'])
         if got and got.get('code') == code:
             setups.unpick(x['car'], got.get('stage'))
         s['msg'] = _('Taken off: DRIVE keeps your own setup.')
@@ -378,7 +386,7 @@ def _on_setup(ig, action, code):
             s['detail'][code] = d
             full = dict(x, setup=d['data'], author=(d.get('author') or {}).get('name'))
             if action == 'setuse':
-                setups.pick(full, s['stage'] if x.get('track') else None)
+                setups.pick(full, x.get('track'))    # (a stage's setup: on its stage; else on any)
                 s['msg'] = _('%s: DRIVE puts it on the %s.') % (x['title'], car_name(a, x['car']))
                 _put_now(ig, d['data'])
             else:
@@ -391,27 +399,35 @@ def _on_setup(ig, action, code):
 
 def _put_now(ig, data):
     """Already in that car on a start line or at a Service Park: on it now too (the game mod answers if it can)."""
+    def put():                                   # (on the app's own thread: the command's number isn't raced)
+        try:
+            ig.cmd = {'n': ig.cmd['n'] + 1, 'do': 'putsetup', 'setup': data}
+        except Exception:
+            pass
     try:
-        n = ig.cmd['n'] + 1
-        ig.cmd = {'n': n, 'do': 'putsetup', 'setup': data}
+        ig.app.root.after(0, put)
     except Exception:
         pass
 
 
 def _read_from_game(ig):
-    s = _mem(ig)
+    a, s = ig.app, _mem(ig)
     f = s['form']
     n = ig.cmd['n'] + 1
+    sent = time.time()
     ig.cmd = {'n': n, 'do': 'readsetup'}
     f['state'] = _('Reading…')
 
     def wait():
         until = time.monotonic() + READ_WAIT_S
         while time.monotonic() < until:
-            ans = setups.read_answer(n)
+            ans = setups.read_answer(n, since=sent)
             if ans:
                 if ans.get('ok') and setups.clean_setup(ans.get('setup')):
-                    f['setup'] = setups.clean_setup(ans['setup'])
+                    # (the car it is on: the pawn's class names it; else the filter's car, said to be checked)
+                    car = setups.car_of_pawn(ans.get('pawn'), car_options(a))
+                    f.update(setup=setups.clean_setup(ans['setup']), car=car or s['car'], stage=s['stage'],
+                             stage0=s['stage'], carwarn=not car)
                     f['state'] = ''
                 else:
                     f['state'] = _('Not read: %s') % (ans.get('why') or _('no car'))
@@ -460,10 +476,13 @@ def _open_code(ig, code):
         try:
             d = a.api.setup(code)
             s['detail'][code] = d
+            s['opened'] = [d] + [x for x in s.get('opened') or () if x['code'] != code]
+            same_car = s['car'] == d['car']
             s['car'], s['stage'] = d['car'], d.get('track') if d.get('track') in [k for k, _n in stage_options(a)] else None
-            s['list'] = [d] + [x for x in s['list'] or () if x['code'] != code]
+            s['list'] = [d] + [x for x in (s['list'] or ()) if same_car and x['code'] != code]
             s['pick'], s['mode'] = code, 'list'
-            s['key'] = (s['car'], s['stage'], s['sort'])
+            s['key'], s['at'] = (s['car'], s['stage'], s['sort']), time.monotonic()
+            refresh(ig, force=True)              # (the car's public ones under it)
         except Exception as e:
             s['msg'] = str(e)
     threading.Thread(target=go, daemon=True).start()

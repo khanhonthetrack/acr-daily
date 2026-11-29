@@ -477,7 +477,7 @@ class TimeTrialUI:
             return False
         ch = t['ch']
         try:
-            setup = ingamedrive.setup_of(ingamedrive.daily_stages(ch), ch['carId'], ch.get('weekend'))
+            setup = ingamedrive.setup_of(ingamedrive.daily_stages(ch), ch['carId'], ch.get('weekend'), own_setup=True)
             from . import gear
             setup.update(gear.for_daily(self.s, ch['carId']))     # (the livery picked: gear.py; the tyres the game's)
         except saveslot.SaveError:

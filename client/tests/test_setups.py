@@ -64,18 +64,35 @@ class Picks(unittest.TestCase):
 
     def test_drive_puts_the_pick_on_the_car(self):
         stages = [{'stage': 'GreeceS4LoutrakiFullForward', 'weather': 'WT_CLEAR', 'start': 43200, 'day': 0, 'service': True}]
-        self.assertNotIn('carSetup', ingamedrive.setup_of(stages, 'HyundaiI20NRally2'))
+        self.assertNotIn('carSetup', ingamedrive.setup_of(stages, 'HyundaiI20NRally2', own_setup=True))
         setups.pick({'car': 'HyundaiI20NRally2', 'title': 'Any', 'setup': DATA})
-        self.assertEqual(ingamedrive.setup_of(stages, 'HyundaiI20NRally2')['carSetup'], DATA)
-        self.assertNotIn('carSetup', ingamedrive.setup_of(stages, 'Peugeot208Rally4'), 'another car: its own')
+        self.assertEqual(ingamedrive.setup_of(stages, 'HyundaiI20NRally2', own_setup=True)['carSetup'], DATA)
+        self.assertNotIn('carSetup', ingamedrive.setup_of(stages, 'Peugeot208Rally4', own_setup=True), 'another car: its own')
+        self.assertNotIn('carSetup', ingamedrive.setup_of(stages, 'HyundaiI20NRally2'), 'WATCH, a replay, CODRIVER: none')
+        self.assertNotIn('carSetup', ingamedrive.setup_of(stages, 'HyundaiI20NRally2', tail=True, own_setup=True),
+                         'a leg carrying the car on: its own setup')
 
     def test_the_game_mod_s_answer(self):
         p = os.path.join(self.d, 'ingame-carsetup.json')
         self.assertIsNone(setups.read_answer(1, p))
         with open(p, 'w') as f:
-            json.dump({'v': 1, 'n': 4, 'what': 'read', 'ok': True, 'setup': DATA}, f)
+            json.dump({'v': 1, 'n': 4, 'at': 1000, 'what': 'read', 'ok': True, 'setup': DATA}, f)
         self.assertIsNone(setups.read_answer(3, p), 'another command\'s')
         self.assertEqual(setups.read_answer(4, p)['setup'], DATA)
+        self.assertIsNone(setups.read_answer(4, p, since=2000), 'an earlier game\'s answer to the same number')
+        self.assertIsNotNone(setups.read_answer(4, p, since=1001))
+
+    def test_the_car_by_the_pawn_s_class(self):
+        cars = ['HyundaiI20NRally2', 'Peugeot208Rally4', 'Peugeot208']
+        self.assertEqual(setups.car_of_pawn('BP_HyundaiI20NRally2_C', cars), 'HyundaiI20NRally2')
+        self.assertEqual(setups.car_of_pawn('BP_Peugeot208Rally4_C', cars), 'Peugeot208Rally4', 'the longest match')
+        self.assertIsNone(setups.car_of_pawn('BP_ServiceParkPawn_C', cars))
+        self.assertIsNone(setups.car_of_pawn(None, cars))
+
+    def test_a_file_too_deep_to_read_is_left_out(self):
+        with open(os.path.join(self.d, 'deep.acrsetup'), 'w') as f:
+            f.write('[' * 100000 + ']' * 100000)
+        self.assertEqual(setups.files(self.d), [])
 
 
 class FakeIg:
@@ -89,6 +106,7 @@ class FakeIg:
         self.app.api.site = 'https://acrdaily.com'
         self.app.api.setups.return_value = [ONE]
         self.app.api.setup.return_value = dict(ONE, data=DATA)
+        self.app.root.after.side_effect = lambda ms, fn: fn()
         self.cmd = {'n': 10}
         self._mem = {}
 
@@ -205,6 +223,49 @@ class Page(unittest.TestCase):
         ig_setups.click(ig, 'setopen', None)
         ig.app.api.setup.assert_called_with('abcd2345ef')
         self.assertEqual(ig_setups._mem(ig)['pick'], 'abcd2345ef')
+        # (private: not in the public list the refresh brings, kept listed all the same)
+        ig.app.api.setups.return_value = []
+        ig_setups.refresh(ig, force=True)
+        self.assertEqual([x['code'] for x in ig_setups._mem(ig)['list']], ['abcd2345ef'])
+
+    def test_a_code_for_a_car_the_filters_don_t_offer(self):
+        ig = FakeIg()
+        ig.app.api.setup.return_value = dict(ONE, car='ModCarXyz', data=DATA)
+        ig_setups.text(ig, 'setcode', 'abcd2345ef')
+        ig_setups.click(ig, 'setopen', None)
+        ig_setups.part(ig)
+        self.assertEqual(ig_setups._mem(ig)['car'], 'ModCarXyz')
+
+    def test_read_from_the_car_names_its_car(self):
+        ig = FakeIg()
+        ig_setups.click(ig, 'setmode', 'share')
+        with mock.patch.object(setups, 'read_answer', return_value={'n': 11, 'ok': True, 'setup': DATA,
+                                                                   'pawn': 'BP_Peugeot208Rally4_C'}):
+            ig_setups.click(ig, 'setread', None)
+        f = ig_setups._mem(ig)['form']
+        self.assertEqual((f['car'], f['carwarn']), ('Peugeot208Rally4', False))
+        ig_setups.click(ig, 'setmode', 'share')
+        with mock.patch.object(setups, 'read_answer', return_value={'n': 12, 'ok': True, 'setup': DATA,
+                                                                   'pawn': 'BP_ServiceParkPawn_C'}):
+            ig_setups.click(ig, 'setread', None)
+        self.assertTrue(ig_setups._mem(ig)['form']['carwarn'])
+        self.assertIn("The game didn't say which car this is: check it is the car above.", walk(ig_setups.part(ig), []))
+
+    def test_a_setup_that_fails_to_load_isn_t_asked_for_every_frame(self):
+        ig = FakeIg()
+        ig.app.api.setup.side_effect = RuntimeError('offline')
+        ig_setups.part(ig)
+        ig_setups.part(ig)
+        ig_setups.part(ig)
+        self.assertEqual(ig.app.api.setup.call_count, 1)
+        self.assertIn("Couldn't load its settings.", walk(ig_setups.part(ig), []))
+
+    def test_use_with_any_stage_goes_on_the_setup_s_stage(self):
+        ig = FakeIg()
+        ig_setups.part(ig)
+        ig_setups.click(ig, 'setuse', 'abcd2345ef')
+        self.assertEqual(setups.picked('HyundaiI20NRally2', 'GreeceS4LoutrakiFullForward')['code'], 'abcd2345ef')
+        self.assertIsNone(setups.picked('HyundaiI20NRally2', 'WelesS4HafrenSouthFullForward'), 'not on every stage')
 
 
 if __name__ == '__main__':

@@ -262,7 +262,8 @@ steps[7] = function(t)
     end
     -- (a setup the driver picked for this car and stage, SETUPS: put on the car once it is there, setup_preload)
     local cs = job.setup.carSetup
-    if type(cs) == "table" and type(cs.by) == "table" then car_setup = {data = cs, n = job.n, at = t} end
+    -- (not with the carried car: it brings the setup it finished the stage before with)
+    if type(cs) == "table" and type(cs.by) == "table" and not whole then car_setup = {data = cs, n = job.n, at = t} end
     job.tell("drive", string.format("%s ok", job.n))
     job = nil
     return true
@@ -988,7 +989,12 @@ local function on_setup_job(self, s)
     if self:get():GetAddress() ~= job.comp then return end
     if job.what == "read" then
         local got = setup_read(s)
-        job.done = {n = job.n, what = "read", ok = got.n > 0, why = (got.n == 0) and "an empty setup" or nil, setup = got}
+        -- (the pawn's class too: the app tells the car by it, as the setup itself doesn't name one)
+        local okp, cls = pcall(function()
+            return UEHelpers.GetPlayerController().Pawn:GetClass():GetFName():ToString()
+        end)
+        job.done = {n = job.n, what = "read", ok = got.n > 0, why = (got.n == 0) and "an empty setup" or nil, setup = got,
+                    pawn = okp and cls or nil}
         return
     end
     local st = {set = 0, skipped = 0}

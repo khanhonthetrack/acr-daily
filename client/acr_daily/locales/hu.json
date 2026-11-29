@@ -2226,5 +2226,7 @@
  "Give it a name first.": "Előbb adj neki nevet.",
  "Shared. Its link: %s": "Megosztva. Linkje: %s",
  "Shared privately. Its code: %s (send it, or the file).": "Privátban megosztva. Kódja: %s (küldd el, vagy a fájlt).",
- "A code is 10 letters and numbers.": "A kód 10 betű és szám."
+ "A code is 10 letters and numbers.": "A kód 10 betű és szám.",
+ "Couldn't load its settings.": "Nem sikerült betölteni a beállításait.",
+ "The game didn't say which car this is: check it is the car above.": "A játék nem mondta meg, melyik autó ez: ellenőrizd, hogy a fenti autó-e."
 }

@@ -139,7 +139,14 @@ export async function setupsApi(req, env, path, url, me, now, { json, err, admin
       'Content-Disposition': `attachment; filename="${name}-${code}.acrsetup"`, 'Cache-Control': 'no-store' } });
   }
   if (!post) return err('not found', 404);
+  const del = async () => {
+    await env.DB.batch([env.DB.prepare('DELETE FROM setup_votes WHERE code = ?').bind(code),
+      env.DB.prepare('DELETE FROM setups WHERE code = ?').bind(code)]);
+    return json({ deleted: code });
+  };
+  if (action === 'delete' && admin) return del();       // the admin key, signed in or not
   const no = need(); if (no) return no;
+  if (me.banned && action !== 'delete') return err('this account is banned', 403);
   if (action === 'vote') {
     const b = await req.json().catch(() => ({}));
     if (row.steam_id === me.steam_id) return err('not your own', 409);
@@ -167,10 +174,8 @@ export async function setupsApi(req, env, path, url, me, now, { json, err, admin
     return json({ ok: true });
   }
   if (action === 'delete') {
-    if (!mine && !admin) return err('not yours', 403);
-    await env.DB.batch([env.DB.prepare('DELETE FROM setup_votes WHERE code = ?').bind(code),
-      env.DB.prepare('DELETE FROM setups WHERE code = ?').bind(code)]);
-    return json({ deleted: code });
+    if (!mine) return err('not yours', 403);
+    return del();
   }
   return err('not found', 404);
 }
