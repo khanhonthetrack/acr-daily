@@ -174,7 +174,8 @@ CREATE TABLE IF NOT EXISTS leagues (
                                    -- h2h / cup: the hidden holder of a head-to-head's or a cup's events
   divisions TEXT,                     -- JSON ["PRO", "AM"]: its divisions, each with its own standings; NULL: none (0023)
   official INTEGER NOT NULL DEFAULT 0, -- 1: ACR Daily's own (owner 'acr-daily', src/officialleagues.js; 0030)
-  teams   TEXT                        -- JSON: its teams' settings (src/leaguesapi.js checkLeagueTeams), NULL: no teams (0042)
+  teams   TEXT,                       -- JSON: its teams' settings (src/leaguesapi.js checkLeagueTeams), NULL: no teams (0042)
+  unlisted INTEGER NOT NULL DEFAULT 0 -- 1: hidden: on no list, seen by its members, joined by its code only (0057)
 );
 CREATE INDEX IF NOT EXISTS leagues_owner ON leagues (owner);
 CREATE INDEX IF NOT EXISTS leagues_kind ON leagues (kind, public);   -- the public rallies every app lists (0033)

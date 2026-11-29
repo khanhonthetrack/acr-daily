@@ -591,6 +591,11 @@ class Api:
         """A private rally's code: I'm in it (then it is mine to DRIVE). -> {joined, eventId}; a 403 for a wrong code."""
         return self._req('POST', '/api/events/%d/join' % int(event_id), {'code': code}, auth=True)
 
+    def join_code(self, code):
+        """A rally's or a hidden championship's code (server 0057): I'm in it. -> {id, joined, kind, eventId (a
+        rally's)}; a 404 for a code that is no one's, a 410 for an open championship's (joined from its page)."""
+        return self._req('POST', '/api/leagues/join', {'code': code}, auth=True)
+
     def events_live(self):
         """Everyone on an event's stage now that we may see (WATCH's list): {now, drivers: [{kind, eventId, event,
         league, stageNo, stage, car, cars, rules, rally, steamId, name, country, look, progress, totalMs}]}."""

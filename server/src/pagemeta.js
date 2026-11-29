@@ -33,9 +33,9 @@ export function metaTags({ title = 'ACR Daily', description = '', image = '', la
 export async function lookup(env, kind, id) {
   const q = {
     event: `SELECT e.id, e.name, e.rally, e.car, e.car_class, e.car_classes, e.stages, e.opens, e.closes, l.id AS league_id,
-      l.name AS league_name, l.kind AS league_kind, l.public, l.banner FROM league_events e JOIN leagues l ON l.id = e.league_id
+      l.name AS league_name, l.kind AS league_kind, l.public, l.unlisted, l.banner FROM league_events e JOIN leagues l ON l.id = e.league_id
       WHERE e.id = ?`,
-    league: 'SELECT id, name, about, kind, public, banner FROM leagues WHERE id = ?',
+    league: 'SELECT id, name, about, kind, public, unlisted, banner FROM leagues WHERE id = ?',
     cup: 'SELECT id, name, about, status, size, fee, prize, official FROM cups WHERE id = ?',
     driver: 'SELECT steam_id, name, avatar, country, banned FROM players WHERE steam_id = ?',
     team: 'SELECT id, name, tag FROM teams WHERE id = ?',
@@ -59,6 +59,7 @@ export function describe(kind, row, now = Date.now()) {
   const listed = (k) => k === 'league' || k === 'event';   // (every championship and rally is listed: 0043)
   if (kind === 'event') {
     if (!row.public && !listed(row.league_kind)) return { url: `/e/${row.id}` };   // (a private 1V1's, a cup's: not told)
+    if (row.unlisted) return { url: `/e/${row.id}` };   // (a hidden rally's or championship's: not told, 0057)
     let stages = 0;
     try { stages = JSON.parse(row.stages || '[]').length; } catch { stages = 0; }
     let classes = [];
@@ -72,7 +73,7 @@ export function describe(kind, row, now = Date.now()) {
       image: row.banner ? `/l/${row.league_id}/banner?v=${row.banner}` : '', large: !!row.banner };
   }
   if (kind === 'league') {
-    if (!row.public && !listed(row.kind)) return { url: `/l/${row.id}` };
+    if ((!row.public && !listed(row.kind)) || row.unlisted) return { url: `/l/${row.id}` };
     return { title: row.name, description: short(row.about) || t('Championship'), url: `/l/${row.id}`,
       image: row.banner ? `/l/${row.id}/banner?v=${row.banner}` : '', large: !!row.banner };
   }

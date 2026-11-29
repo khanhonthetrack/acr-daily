@@ -98,7 +98,7 @@ test('a private rally: listed with a lock; what it races shows, its results and 
   assert.equal((await call(f, `/api/events/${id}/start`, CAT, { car: 'Skoda Fabia RS Rally2', at: NOW })).status, 200);
   // the invite link's way still lets a driver in
   const k = await call(f, '/api/leagues/join', ANN, { code });
-  assert.deepEqual(k.body, { id: holder, joined: true, eventId: id });
+  assert.deepEqual(k.body, { id: holder, joined: true, kind: 'event', eventId: id });
 });
 
 test('its maker stewards it, edits it (its holder follows) and deletes it; nobody else', async () => {

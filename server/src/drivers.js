@@ -384,7 +384,7 @@ async function driverPage(env, sid, me, json, err, lite = false) {
     q('SELECT car, COUNT(*) AS n FROM runs WHERE steam_id = ? GROUP BY car ORDER BY n DESC LIMIT 3', sid),
     q('SELECT track, COUNT(*) AS n FROM runs WHERE steam_id = ? GROUP BY track', sid),
     q(`SELECT l.id, l.name, l.public, m.role FROM league_members m JOIN leagues l ON l.id = m.league_id
-        WHERE m.steam_id = ? AND l.kind = 'league' ORDER BY m.joined DESC LIMIT 30`, sid),
+        WHERE m.steam_id = ? AND l.kind = 'league' AND l.unlisted = 0 ORDER BY m.joined DESC LIMIT 30`, sid),   // (a hidden one: not told, 0057)
     q(`SELECT c.id, c.name, c.status, c.size, c.starts, e.place, (SELECT COUNT(*) FROM cup_entries x WHERE x.cup_id = c.id) AS drivers
          FROM cup_entries e JOIN cups c ON c.id = e.cup_id WHERE e.steam_id = ? AND c.status != 'cancelled' ORDER BY c.starts DESC LIMIT 10`, sid),
     q(`SELECT SUM(winner = ?1) AS won, SUM(winner IS NOT NULL AND winner != ?1) AS lost, SUM(winner IS NULL) AS drawn

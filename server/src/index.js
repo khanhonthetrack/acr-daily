@@ -1915,7 +1915,8 @@ async function route(req, env, ctx, L) {
     lm = path.match(/^\/join\/([A-Za-z0-9-]{8,9})$/);
     if (lm) {           // a private rally's invite (its code); a championship's old one opens its page (0043: asked to join)
       const code = normCode(lm[1]) || '';
-      const champ = code && await env.DB.prepare("SELECT id FROM leagues WHERE code = ? AND kind = 'league'").bind(code).first();
+      // (a hidden championship's, 0057: its invite page, where its code lets the driver in)
+      const champ = code && await env.DB.prepare("SELECT id FROM leagues WHERE code = ? AND kind = 'league' AND unlisted = 0").bind(code).first();
       if (champ) return Response.redirect(url.origin + '/l/' + champ.id, 302);
       return html(inLang(L, () => joinPage(code, env)));
     }

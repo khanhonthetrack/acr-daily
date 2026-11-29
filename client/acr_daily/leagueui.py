@@ -397,6 +397,7 @@ class LeaguesUI:
             foot = tk.Frame(top, bg=c.BG)
             foot.pack(fill='x', padx=top.padx_, pady=(8, 10))
             self._link(foot, _('Rallies on the website  ›'), self.open_leagues).pack(side='left')
+            self._link(foot, _('Join with a code  ›'), self.join_code).pack(side='left', padx=(18, 0))
         if browser is not None:
             browser.pack(fill='both', expand=True)
             self._render_browser(evs, now)
@@ -845,6 +846,36 @@ class LeaguesUI:
             self.sub_l.configure(text=_('You are in %s: DRIVE it when you like.') % ev['name'])
             self.refresh_leagues()
         self._bg(lambda: self.api.rally_code(eid, code.strip()), done)
+
+    def join_code(self, code=None, then=None):
+        """JOIN WITH A CODE (server 0057): a hidden rally or championship is on no list, its code lets a driver in.
+        code: asked for when not given. then(answer) once in (the in-game page picks it)."""
+        if not self.s.get('token'):
+            return
+        if code is None:
+            code = simpledialog.askstring('ACR Daily', _('The rally\'s or championship\'s code:'), parent=self.root)
+        code = ''.join((code or '').split())
+        if not code:
+            return
+
+        def done(r, e):
+            if e is not None:
+                msg = (_('No rally or championship has that code.') if getattr(e, 'code', None) == 404 else
+                       _('That championship is open to all: join it from its page.') if getattr(e, 'code', None) == 410
+                       else _("Couldn't join: %s") % e)
+                self.sub_l.configure(text=msg)
+                if then is None:
+                    messagebox.showwarning('ACR Daily', msg)
+                else:
+                    then({'error': msg})
+                return
+            r = r or {}
+            self.sub_l.configure(text=_('You are in: DRIVE it when it opens.') if r.get('eventId') else
+                                 _('You are in the championship: its rounds show in RALLIES.'))
+            self.refresh_leagues()
+            if then is not None:
+                then(r)
+        self._bg(lambda: self.api.join_code(code), done)
 
     def open_leagues(self):
         if self.api.configured:

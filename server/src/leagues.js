@@ -117,7 +117,9 @@ export function checkLeague(b) {
   // the description keeps its line breaks (at most one empty line in a row)
   const about = String(b.about == null ? '' : b.about).replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ')
     .replace(/[ \t]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n').trim().slice(0, LIMITS.about);
-  return { value: { name, about, public: b.public === false || b.public === 0 ? 0 : 1 } };
+  // hidden (0057): on no list, joined by its code only; always private
+  const hidden = b.hidden === true || b.hidden === 1 ? 1 : 0;
+  return { value: { name, about, public: hidden || b.public === false || b.public === 0 ? 0 : 1, hidden } };
 }
 
 const toMin = (t) => {

@@ -545,7 +545,13 @@ def rally_part(ig, m):
             lines.append(event_row(ig, x, key == pick, now))
     if not shown:
         lines.append(empty(a.league_msg or EMPTY['league'][1], pad=[0, 12, 0, 0]))
-    left = col(filter_row('filter', RALLY_FILTERS, counts, m['filter']), sp(h=6), *lines)
+    # (a hidden rally or championship is on no list: its code lets a driver in, server 0057)
+    join = row(size(box(edit(tab_id(TAB, 'jcode'), m.get('jcode') or '', _('A code'), fill=1),
+                        bg=PANEL2, p=[12, 6, 12, 6], r=2, ol=LINE2), w=260),
+               sp(10), quiet(tab_id(TAB, 'jgo'), _('JOIN WITH A CODE'), va='c'),
+               txt(m.get('jmsg') or '', 15, 'medium', MUTED, va='c', pad=[12, 0, 0, 0]) if m.get('jmsg') else None,
+               pad=[0, 12, 0, 0])
+    left = col(filter_row('filter', RALLY_FILTERS, counts, m['filter']), sp(h=6), *lines, join)
     if pick is None:
         right = None
     elif pick[0] == 'c':
@@ -1144,6 +1150,8 @@ def click(ig, action, arg):
             drive(ig, _int(arg))                 # (CONTINUE, DRIVE AGAIN, a private one's code: straight on)
     elif action == 'code':
         a.rally_code(_int(arg))
+    elif action == 'jgo':
+        join_code(ig)
     elif action == 'car' and arg:
         eid, _sep, i = arg.rpartition(':')
         ev = a._league_event(_int(eid))
@@ -1202,11 +1210,37 @@ def text(ig, field, words):
         _form(ig)['stake'] = words.strip()
     elif field == 'cname':
         _form(ig)['name'] = words[:80]
+    elif field == 'jcode':
+        m['jcode'] = words[:20]
+        m.pop('jmsg', None)
     elif field == 'addq':
         pick = m.get('pick_league') or ('', '')
         cid = _cid(ig.app, pick[1]) if pick[0] == 'c' else (m.get('add') or {}).get('cid')
         if cid is not None:
             add_find(ig, cid, words)
+
+
+def join_code(ig):
+    """JOIN WITH A CODE: a hidden rally or championship (app.join_code), picked on the list once in."""
+    a = ig.app
+    m = _mem(ig)
+    code = ''.join((m.get('jcode') or '').split())
+    if not code:
+        m['jmsg'] = _('Type its code first.')
+        return
+
+    def then(r):
+        if r.get('error'):
+            m['jmsg'] = r['error']
+            return
+        m['jcode'], m['jmsg'] = '', ''
+        if r.get('eventId'):
+            m['pick_league'] = ('e', r['eventId'])
+        elif r.get('id'):
+            m['pick_league'] = ('c', str(r['id']))
+        m['filter'] = 'all'
+    m['jmsg'] = _('Joining…')
+    a.join_code(code, then=then)
 
 
 # ---- DRIVE: the window's (app.league_drive), with what it fetches first done here (its questions in the game then)

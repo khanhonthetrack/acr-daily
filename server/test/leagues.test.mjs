@@ -71,7 +71,7 @@ test('dynamic weather: what a stage turns to, its seed the same for everyone, hi
 
 test('a league: a name, public unless said otherwise', () => {
   assert.deepEqual(checkLeague({ name: '  Friday   Night  ', about: 'x'.repeat(900) }).value,
-    { name: 'Friday Night', about: 'x'.repeat(LIMITS.about), public: 1 });
+    { name: 'Friday Night', about: 'x'.repeat(LIMITS.about), public: 1, hidden: 0 });
   assert.equal(checkLeague({ name: 'FN', public: false }).error, 'give the league a name (3 to 60 characters)');
   assert.equal(checkLeague({ name: 'Secret', public: false }).value.public, 0);
   assert.equal(checkLeague({ name: 'Club', about: ' Weekly rallies. \r\n\r\n\r\n\r\nAll  welcome!\u0007 ' }).value.about,

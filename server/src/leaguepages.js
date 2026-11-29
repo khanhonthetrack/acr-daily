@@ -435,10 +435,11 @@ export function leaguesPage(env) {
       '<label><span>${ts('About (optional)')}</span><textarea id="la" maxlength="600" placeholder="${ts('Who it is for, how often you run events, your Discord...')}"></textarea></label>'+
       '<p class="note">${ts('You can add a banner afterwards.')}</p>'+
       '<label><span>${ts('Who can join')}</span></label><div class="radio"><label><input type="radio" name="lp" value="1" checked><span>${ts('Public: anyone can join')}</span></label>'+
-      '<label><input type="radio" name="lp" value="0"><span>${ts('Private: drivers ask to join, you accept them')}</span></label></div>'+
+      '<label><input type="radio" name="lp" value="0"><span>${ts('Private: drivers ask to join, you accept them')}</span></label>'+
+      '<label><input type="radio" name="lp" value="h"><span>${ts('Hidden: on no list, drivers join with its invite link or code')}</span></label></div>'+
       '<div class="row" style="margin-top:14px"><button class="btn" id="lc">${ts('Create a championship')}</button></div><div class="msg" id="lcmsg"></div>';
-    $('lc').onclick=function(){var b=this;b.disabled=true;
-      api('/api/leagues',{name:$('ln').value,about:$('la').value,public:document.querySelector('input[name=lp]:checked').value==='1'})
+    $('lc').onclick=function(){var b=this;b.disabled=true;var v=document.querySelector('input[name=lp]:checked').value;
+      api('/api/leagues',{name:$('ln').value,about:$('la').value,public:v==='1',hidden:v==='h'})
         .then(function(j){location.href='/l/'+j.id},function(e){b.disabled=false;msg('lcmsg',e.message)})}}
   function load(me){api('/api/leagues').then(function(j){
     ASKED={};(j.applied||[]).forEach(function(a){ASKED[a.id]=a.status});
@@ -474,7 +475,7 @@ export function joinPage(code, env) {
   var code=${JSON.stringify(code)};
   account().then(function(me){
     api('/api/leagues/code?code='+encodeURIComponent(code)).then(function(l){
-      if(l.kind==='league'){location.replace('/l/'+l.id);return}
+      if(l.kind==='league'&&!l.hidden){location.replace('/l/'+l.id);return}   // (a hidden one's: joined here, 0057)
       $('name').textContent=l.name;$('about').textContent=l.about||'';document.title=l.name+' · ACR Daily';showBanner($('banner'),l.banner);
       if(l.official)add($('kick'),' ',officialBadge());
       $('facts').innerHTML='';var f=el('div');add(f,el('span','k',${tq('Drivers')}),el('b',null,String(l.members)));$('facts').appendChild(f);
@@ -511,8 +512,8 @@ export function leaguePage(id, env, meta = {}) {
   function evById(eid){return L.events.filter(function(e){return e.id===eid})[0]}
   function seasonById(sid){return L.seasons.filter(function(s){return s.id===sid})[0]}
   function render(l){L=l;document.title=l.name+' · ACR Daily';$('name').textContent=l.name;$('about').textContent=l.about||'';showBanner($('banner'),l.banner);
-    $('kick').textContent=(l.owner.name?F(l.public?${tq('Public championship · {0} · run by {1}')}:${tq('Private championship · {0} · run by {1}')},P(${tqp('{0} driver', '{0} drivers')},l.members.length),l.owner.name):
-      F(l.public?${tq('Public championship · {0}')}:${tq('Private championship · {0}')},P(${tqp('{0} driver', '{0} drivers')},l.members.length)));
+    $('kick').textContent=(l.owner.name?F(l.hidden?${tq('Hidden championship · {0} · run by {1}')}:l.public?${tq('Public championship · {0} · run by {1}')}:${tq('Private championship · {0} · run by {1}')},P(${tqp('{0} driver', '{0} drivers')},l.members.length),l.owner.name):
+      F(l.hidden?${tq('Hidden championship · {0}')}:l.public?${tq('Public championship · {0}')}:${tq('Private championship · {0}')},P(${tqp('{0} driver', '{0} drivers')},l.members.length)));
     if(l.official)$('kick').insertBefore(officialBadge(),$('kick').firstChild).insertAdjacentText('afterend',' ');
     var a=$('acts');a.innerHTML='';
     if(!l.me.signedIn)a.appendChild(steamBtn(l.public?${tq('Sign in with Steam to join')}:${tq('Sign in with Steam to ask to join')}));
@@ -522,6 +523,11 @@ export function leaguePage(id, env, meta = {}) {
     else if(!l.me.owner){var lv=el('button','btn ghost small',${tq('Leave')});lv.onclick=function(){if(!confirm(F(${tq('Leave {0}?')},l.name)))return;
       api('/api/leagues/'+id+'/leave',{}).then(function(){location.href='/rallies'},function(e){msg('am',e.message)})};a.appendChild(lv)}
     if(l.me.staff){var ne=el('a','btn',${tq('New event')});ne.href='/l/'+id+'/new';a.appendChild(ne)}
+    // a hidden one (0057): its staff hand out its invite, the only way in
+    if(l.code){var iv=el('div','row');iv.style.width='100%';var link=location.origin+'/join/'+l.code;
+      add(iv,el('span','code',l.code));var cl=el('button','btn ghost small',${tq('Copy invite link')});
+      cl.onclick=function(){navigator.clipboard.writeText(link).then(function(){msg('am',F(${tq('Copied: {0}')},link),true)})};iv.appendChild(cl);
+      add(iv,el('span','muted',${tq('Hidden: on no list, drivers join with this link or code.')}));a.appendChild(iv)}
     if(l.me.staff&&l.events&&l.events.length){var dd=el('span','muted',${tq('Download its events as a spreadsheet:')}+' ');a.appendChild(dd);a.appendChild(sheetLinks('/api/leagues/'+id+'/sheet'))}
     if(l.me.role==='admin')add(a,el('span','badge admin',${tq('you are an admin')}));
     requests(l);manage(l);events(l);liveMaps(l);seasons(l);teamsSec(l);members(l)}
@@ -592,10 +598,12 @@ export function leaguePage(id, env, meta = {}) {
     if(!l.me.owner)return;
     add(c,el('h3',null,${tq('Championship settings')}));
     var f=el('div','twocol');f.innerHTML='<label><span>${ts('Name')}</span><input type="text" id="en" maxlength="60"></label>'+
-      '<label><span>${ts('Who can join')}</span><select id="ep"><option value="1">${ts('Public: anyone can join')}</option><option value="0">${ts('Private: drivers ask to join')}</option></select></label>';
+      '<label><span>${ts('Who can join')}</span><select id="ep"><option value="1">${ts('Public: anyone can join')}</option><option value="0">${ts('Private: drivers ask to join')}</option>'+
+      '<option value="h">${ts('Hidden: on no list, joined with its invite link or code')}</option></select></label>';
     c.appendChild(f);add(c,el('label'));c.lastChild.innerHTML='<span>${ts('About')}</span><textarea id="ea" maxlength="600"></textarea>';
-    $('en').value=l.name;$('ea').value=l.about||'';$('ep').value=l.public?'1':'0';
-    var sv=el('button','btn small',${tq('Save')});sv.style.marginTop='12px';sv.onclick=function(){api('/api/leagues/'+id+'/edit',{name:$('en').value,about:$('ea').value,public:$('ep').value==='1'})
+    $('en').value=l.name;$('ea').value=l.about||'';$('ep').value=l.hidden?'h':l.public?'1':'0';
+    var sv=el('button','btn small',${tq('Save')});sv.style.marginTop='12px';sv.onclick=function(){var v=$('ep').value;
+      api('/api/leagues/'+id+'/edit',{name:$('en').value,about:$('ea').value,public:v==='1',hidden:v==='h'})
       .then(function(){msg('sm',${tq('Saved.')},true);load()},function(e){msg('sm',e.message)})};c.appendChild(sv);add(c,el('div','msg'));c.lastChild.id='sm';
     bannerBox(c,l);discordBox(c,l);
     var dz=el('div','danger-zone');add(dz,el('h3',null,${tq('Delete the championship')}),el('p','note',${tq('Deletes its events, seasons and results for good.')}));
@@ -1010,7 +1018,7 @@ export function eventPage(id, env, meta = {}) {
     if(rk&&e.league.code){var iv=el('div','row');iv.style.width='100%';var link=location.origin+'/join/'+e.league.code;     // (its maker: a private rally's link)
       add(iv,el('span','code',e.league.code));var cl=el('button','btn ghost small',${tq('Copy invite link')});
       cl.onclick=function(){navigator.clipboard.writeText(link).then(function(){msg('am',F(${tq('Copied: {0}')},link),true)})};iv.appendChild(cl);
-      if(!e.league.public)add(iv,el('span','muted',${tq('Private: drivers need this link or code.')}));a.appendChild(iv)}
+      if(!e.league.public)add(iv,el('span','muted',e.league.hidden?${tq('Hidden: on no list, drivers join with this link or code.')}:${tq('Private: drivers need this link or code.')}));a.appendChild(iv)}
     // (its maker: the rally's own Discord posts, as a championship's)
     var dcb=$('rallydc');dcb.innerHTML='';
     if(rk&&e.league.discord){var dcc=el('div','card');discordBox(dcc,e.league,'/api/events/'+id+'/discord',load,
@@ -1392,24 +1400,27 @@ export function rallyNewPage(env) {
       CAT=r[0];EV=r[1];var src=r[2],now=Date.now();
       if(EV){if(EV.league.kind!=='event'||!EV.me.owner){fail(${tq('Only its maker can change a rally.')});return}
         $('h').textContent=${tq('Edit rally')};limited=EV.standings.length>0;
-        S.name=EV.name;S.opens=EV.opens;S.closes=EV.closes;builderFrom(S,EV);S.about=EV.league.about||'';S.pub=EV.league.public;
+        S.name=EV.name;S.opens=EV.opens;S.closes=EV.closes;builderFrom(S,EV);S.about=EV.league.about||'';S.pub=EV.league.public;S.hidden=!!EV.league.hidden;
         var hs=EV.hideSet||EV.hidden;S.hide=hs?{weather:!!hs.weather,times:!!hs.times,stages:!!hs.stages}:{weather:false,times:false,stages:false}}
       else if(src){builderFrom(S,src);S.name=src.name;var len=src.closes-src.opens;S.opens=Math.max(src.closes,Math.ceil(now/3600000)*3600000);S.closes=S.opens+len;
-        if(src.league.kind==='event'){S.about=src.league.about||'';S.pub=src.league.public}}
+        if(src.league.kind==='event'){S.about=src.league.about||'';S.pub=src.league.public;S.hidden=!!src.league.hidden}}
       else{S.opens=Math.ceil(now/3600000)*3600000;S.closes=S.opens+7*86400000}
       B=eventBuilder($('b'),{cat:CAT,state:S,seasons:null,window:true,limited:limited,multi:true,after:function(b){
         var f=el('div');f.style.marginTop='22px';
         f.innerHTML='<label><span>${ts('About (optional)')}</span><textarea id="ra" maxlength="600" placeholder="${ts("What it is, what you would like drivers to keep to, your Discord...")}"></textarea></label>'+
           '<label><span>${ts('Who can drive it')}</span></label><div class="radio"><label><input type="radio" name="rp" value="1"><span>${ts("Public: in every driver's app")}</span></label>'+
-          '<label><input type="radio" name="rp" value="0"><span>${ts('Private: listed with a lock, drivers need its code')}</span></label></div>';
+          '<label><input type="radio" name="rp" value="0"><span>${ts('Private: listed with a lock, drivers need its code')}</span></label>'+
+          '<label><input type="radio" name="rp" value="h"><span>${ts('Hidden: on no list, only drivers with its link or code see it')}</span></label></div>';
         b.appendChild(f);$('ra').value=S.about;$('ra').oninput=function(){S.about=this.value};
-        [].forEach.call(f.querySelectorAll('input[name=rp]'),function(x){x.checked=(x.value==='1')===!!S.pub;x.onchange=function(){S.pub=this.value==='1'}});
+        // (hidden: 0057, on no list; its code, or its invite link with the code in it, the only way in)
+        var vis=S.hidden?'h':S.pub?'1':'0';
+        [].forEach.call(f.querySelectorAll('input[name=rp]'),function(x){x.checked=x.value===vis;x.onchange=function(){S.pub=this.value==='1';S.hidden=this.value==='h'}});
         var sv=el('button','btn',eventId?${tq('Save changes')}:${tq('Create the rally')});sv.style.marginTop='22px';sv.onclick=save;b.appendChild(sv);add(b,el('div','msg'));b.lastChild.id='fm'}});
       B.draw();
       if(!eventId)eventImporter($('imp'),{mode:'rally',scroll:$('b'),load:function(ev){S.name=ev.name;S.opens=ev.body.opens;S.closes=ev.body.closes;B.load(ev.body)}})}).catch(function(e){fail(e.status===401?${tq('Sign in with Steam first.')}:e.message)})}
   function fail(t){var b=$('b');b.innerHTML='';add(b,el('div','empty',t));if(!ME)b.appendChild(steamBtn())}
   function save(){var b=this;b.disabled=true;
-    var body=limited?{name:S.name,closes:S.closes,hide:S.hide}:B.body();body.about=S.about;body.public=!!S.pub;
+    var body=limited?{name:S.name,closes:S.closes,hide:S.hide}:B.body();body.about=S.about;body.public=!!S.pub&&!S.hidden;body.hidden=!!S.hidden;
     api(eventId?'/api/events/'+eventId+'/edit':'/api/rallies',body).then(function(j){location.href='/e/'+(eventId||j.id)},function(e){b.disabled=false;msg('fm',e.message)})}
   account().then(function(me){if(!me){fail(${tq('Sign in with Steam first.')});return}start()});
   `, env);

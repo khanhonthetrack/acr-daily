@@ -536,9 +536,10 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
     // every championship, the public ones (the list apps before 0043 offer to JOIN) apart from the private ones (asked
     // to join: 0043); every rally open or coming, public or private (a private one with a lock: its code lets a driver
     // in), soonest to close first (a banned maker's: listed to nobody)
+    // (a hidden one, unlisted: on no list but its members' own, below: 0057)
     const [ch, ra] = await env.DB.batch([
-      env.DB.prepare(`${listSql()} WHERE l.kind = 'league' ORDER BY l.official DESC, members DESC, l.created DESC LIMIT 400`).bind(now),
-      env.DB.prepare(`${RALLY_SQL} WHERE l.kind = '${RALLY}' AND e.closes > ?1
+      env.DB.prepare(`${listSql()} WHERE l.kind = 'league' AND l.unlisted = 0 ORDER BY l.official DESC, members DESC, l.created DESC LIMIT 400`).bind(now),
+      env.DB.prepare(`${RALLY_SQL} WHERE l.kind = '${RALLY}' AND l.unlisted = 0 AND e.closes > ?1
         AND COALESCE(p.banned, 0) = 0 ORDER BY e.closes LIMIT 200`).bind(now)]);
     const champs = ch.results.map(leagueListItem);
     let mine = [], myRallies = [], myApps = [], toAnswer = [];
@@ -579,8 +580,8 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
     if (owned.n >= LIMITS.leaguesPerOwner) return err(`you run ${LIMITS.leaguesPerOwner} leagues already`, 409);
     for (let tries = 0; tries < 5; tries++) {
       const id = newLeagueId();          // (its code, the column's: it lets nobody in, 0043)
-      const r = await env.DB.prepare(`INSERT OR IGNORE INTO leagues (id, name, about, owner, public, code, created)
-        VALUES (?, ?, ?, ?, ?, ?, ?)`).bind(id, c.value.name, c.value.about, me.steam_id, c.value.public, newCode(), now).run();
+      const r = await env.DB.prepare(`INSERT OR IGNORE INTO leagues (id, name, about, owner, public, code, created, unlisted)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)`).bind(id, c.value.name, c.value.about, me.steam_id, c.value.public, newCode(), now, c.value.hidden).run();
       if (r.meta.changes) {
         await env.DB.prepare('INSERT INTO league_members (league_id, steam_id, joined, role) VALUES (?, ?, ?, \'member\')')
           .bind(id, me.steam_id, now).run();
@@ -598,8 +599,9 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
       WHERE l.owner = ? AND l.kind = '${RALLY}' AND e.closes > ?`).bind(me.steam_id, now).first();
     if (mineOpen.n >= LIMITS.ralliesPerOwner) return err(`you have ${LIMITS.ralliesPerOwner} rallies open or coming already`, 409);
     const v = c.value;
+    const hidden = b.hidden === true || b.hidden === 1;     // (0057: on no list, its code the only way in; private)
     const holder = await makeHolder(env, { kind: RALLY, name: v.name, owner: me.steam_id, members: [me.steam_id],
-      pub: b.public !== false, about: text(b.about, LIMITS.about) }, now);
+      pub: b.public !== false && !hidden, about: text(b.about, LIMITS.about), unlisted: hidden }, now);
     const r = await env.DB.prepare(`INSERT INTO league_events (league_id, season_id, name, rally, car, car_class, car_classes, rules,
       stages, opens, closes, created, hide) VALUES (?, NULL, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(holder, v.name, v.rally, v.car, v.car_class,
       v.car_classes ? JSON.stringify(v.car_classes) : null, JSON.stringify(v.rules), JSON.stringify(v.stages), v.opens, v.closes, now,
@@ -610,24 +612,26 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
     const no = need(); if (no) return no;
     const b = await readBody(req) || {};
     const code = normCode(b.code);
-    const l = code && await env.DB.prepare(`SELECT id, kind FROM leagues WHERE code = ? AND kind IN ('league', '${RALLY}')`).bind(code).first();
+    const l = code && await env.DB.prepare(`SELECT id, kind, unlisted FROM leagues WHERE code = ? AND kind IN ('league', '${RALLY}')`).bind(code).first();
     if (!l) return err('no rally with that code', 404);
-    // a championship's old code lets nobody in (0043): its page, where a driver joins a public one or asks to join
-    if (l.kind !== RALLY) return json({ error: 'championships take no codes: join or ask to join on its page', id: l.id, kind: l.kind }, 410);
+    // a championship's old code lets nobody in (0043): its page, where a driver joins a public one or asks to join; a
+    // hidden one's (0057) is the only way in
+    if (l.kind !== RALLY && !l.unlisted) return json({ error: 'championships take no codes: join or ask to join on its page', id: l.id, kind: l.kind }, 410);
     const r = await addMember(env, l.id, me.steam_id, now);
     if (!r.ok) return r;
-    return json({ id: l.id, joined: true, eventId: await rallyEventId(env, l.id) });   // (a rally's page is its event's)
+    return json({ id: l.id, joined: true, kind: l.kind,
+      eventId: l.kind === RALLY ? await rallyEventId(env, l.id) : undefined });   // (a rally's page is its event's)
   }
   if (path === '/api/leagues/code' && !post) {           // the invite page: which rally a code opens (a championship's:
     const code = normCode(url.searchParams.get('code')); // its page, src/index.js sends the link there)
-    const l = code && await env.DB.prepare(`SELECT l.id, l.name, l.about, l.public, l.banner, l.official, l.kind,
+    const l = code && await env.DB.prepare(`SELECT l.id, l.name, l.about, l.public, l.banner, l.official, l.kind, l.unlisted,
       (SELECT COUNT(*) FROM league_members m WHERE m.league_id = l.id) AS members FROM leagues l WHERE l.code = ? AND l.kind IN ('league', '${RALLY}')`)
       .bind(code).first();
     if (!l) return err('this invite link no longer works: ask for a new one', 404);
     const member = !!me && !!await env.DB.prepare('SELECT 1 AS x FROM league_members WHERE league_id = ? AND steam_id = ?')
       .bind(l.id, me.steam_id).first();
     return json({ id: l.id, name: l.name, about: l.about, public: !!l.public, official: !!l.official, banner: bannerUrl(l.id, l.banner),
-      members: l.members, member, kind: l.kind, eventId: l.kind === RALLY ? await rallyEventId(env, l.id) : undefined });
+      members: l.members, member, kind: l.kind, hidden: !!l.unlisted, eventId: l.kind === RALLY ? await rallyEventId(env, l.id) : undefined });
   }
 
   let m = path.match(/^\/api\/leagues\/([a-z0-9]{8})(?:\/([a-z]+))?$/);
@@ -635,6 +639,8 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
     const l = await leagueRow(env, m[1]);
     if (!l || l.kind !== 'league') return err('no such league', 404);   // (a head-to-head's or a cup's holder: theirs)
     const role = await roleIn(env, l, me);
+    // a hidden one (0057): no such league to whoever isn't in it, unless they bring its code (its invite)
+    if (!post && l.unlisted && !role && normCode(url.searchParams.get('code')) !== l.code) return err('no such league', 404);
     const action = m[2] || '';
     if (!action && !post) return leagueOut(env, l, role, me, url, now);
     if (!post) return err('not found', 404);
@@ -675,7 +681,7 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
       FROM league_events e JOIN leagues l ON l.id = e.league_id LEFT JOIN players p ON p.steam_id = l.owner
       WHERE e.closes > ?2 AND e.opens < ?3 AND (e.only_ids IS NULL OR EXISTS (SELECT 1 FROM json_each(e.only_ids) WHERE value = ?1))
         AND (EXISTS (SELECT 1 FROM league_members m WHERE m.league_id = e.league_id AND m.steam_id = ?1)
-          OR (l.kind = '${RALLY}' AND (l.public = 1 OR ?4 = 1) AND COALESCE(p.banned, 0) = 0
+          OR (l.kind = '${RALLY}' AND (l.public = 1 OR ?4 = 1) AND l.unlisted = 0 AND COALESCE(p.banned, 0) = 0
             AND NOT EXISTS (SELECT 1 FROM league_bans b WHERE b.league_id = l.id AND b.steam_id = ?1)))
       ORDER BY e.closes`).bind(me.steam_id, now - 86400000, now + 14 * 86400000, knowsLocks(req) ? 1 : 0).all();
     const routes = await routesRows(env);
@@ -809,6 +815,9 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
     // ?code=: a private rally's invite code shows its results to whoever has it, as it lets a driver in (the public API
     // and its embeds: src/publicapi.js; its maker puts its results on their own page)
     const codeOk = !post && l.kind === RALLY && !l.public && !!l.code && normCode(url.searchParams.get('code')) === l.code;
+    // a hidden rally's or championship's event (0057): no such event to whoever isn't in it and has no code
+    // (a POST: its own checks, the code in a join's body, a member's for the rest)
+    if (!post && l.unlisted && !role && normCode(url.searchParams.get('code')) !== l.code) return err('no such event', 404);
     if (!action && !post) return eventView(env, ev, l, role, me, now, codeOk);
     if (action === 'live' && !post) {                    // who is on its stages right now (a cup match followed live)
       if (!canSee(l, role) && !codeOk) return err('no such event', 404);   // (a private rally: with its code)
@@ -892,6 +901,8 @@ async function leagueOut(env, l, role, me, url, now) {
   const ownerName = (mem.results.find((x) => x.steam_id === l.owner) || {}).name || null;
   return json(await withTeams(env, {
     id: l.id, name: l.name, about: l.about, public: !!l.public, official: !!l.official, created: l.created, banner: bannerUrl(l.id, l.banner),
+    // hidden (0057): on no list; its staff get its invite (the code, the link /join/<code>), the only way in
+    hidden: !!l.unlisted, code: staff && l.unlisted ? showCode(l.code) : undefined,
     // an official league (src/officialleagues.js): ACR Daily's own, run by no driver
     owner: l.official ? { steamId: null, name: OFFICIAL_OWNER.name } : { steamId: l.owner, name: ownerName },
     discord: role === 'owner' ? (l.discord ? { set: true, hint: l.discord.slice(-4) } : { set: false }) : undefined,
@@ -1038,10 +1049,12 @@ async function leagueAction(env, l, role, me, action, req, now, site, fetchFn) {
   if (!owner) return err('only the league\'s owner can do that', 403);
 
   if (action === 'edit') {
-    const c = checkLeague({ ...b, name: b.name == null ? l.name : b.name });
+    const c = checkLeague({ ...b, name: b.name == null ? l.name : b.name, hidden: b.hidden == null ? !!l.unlisted : b.hidden });
     if (c.error) return err(c.error);
-    await env.DB.prepare('UPDATE leagues SET name = ?, about = ?, public = ? WHERE id = ?')
-      .bind(c.value.name, b.about == null ? l.about : c.value.about, b.public == null ? l.public : c.value.public, l.id).run();
+    // (hidden, 0057: private whatever public says; shown again: as public says, or private)
+    const pub = c.value.hidden ? 0 : b.public == null ? (l.unlisted ? 0 : l.public) : c.value.public;
+    await env.DB.prepare('UPDATE leagues SET name = ?, about = ?, public = ?, unlisted = ? WHERE id = ?')
+      .bind(c.value.name, b.about == null ? l.about : c.value.about, pub, c.value.hidden, l.id).run();
     return json({ ok: true });
   }
   if (action === 'role') {                                // make an admin, or a member again
@@ -1088,7 +1101,7 @@ async function eventView(env, ev, l, role, me, now, codeOk = false) {
   const season = ev.season_id && await env.DB.prepare('SELECT * FROM league_seasons WHERE id = ?').bind(ev.season_id).first();
   // kind: league (a championship), event (a rally: its maker stewards it), or h2h / cup (a 1V1's or a cup's match: its
   // page is /1v1 or /cup/<id>, no stewards)
-  o.league = { id: l.id, name: l.name, public: !!l.public, banner: bannerUrl(l.id, l.banner), kind: l.kind };
+  o.league = { id: l.id, name: l.name, public: !!l.public, banner: bannerUrl(l.id, l.banner), kind: l.kind, hidden: !!l.unlisted };
   if (l.kind === RALLY) {                                // a rally: who made it, its words, and for its maker its invite link
     const owner = await env.DB.prepare('SELECT name FROM players WHERE steam_id = ?').bind(l.owner).first();
     Object.assign(o.league, { owner: (owner || {}).name || 'Driver', ownerId: l.owner, about: l.about,
@@ -1324,8 +1337,10 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
     // (written once the edit has passed its checks: a refused one changes nothing)
     const rallySync = async () => {
       if (l.kind !== RALLY) return;
-      await env.DB.prepare('UPDATE leagues SET name = (SELECT name FROM league_events WHERE id = ?), about = ?, public = ? WHERE id = ?')
-        .bind(ev.id, b.about == null ? l.about : text(b.about, LIMITS.about), b.public == null ? l.public : (b.public ? 1 : 0), l.id).run();
+      const hidden = b.hidden == null ? !!l.unlisted : !!b.hidden;     // (0057: hidden is private too)
+      const pub = hidden ? 0 : b.public == null ? l.public : (b.public ? 1 : 0);
+      await env.DB.prepare('UPDATE leagues SET name = (SELECT name FROM league_events WHERE id = ?), about = ?, public = ?, unlisted = ? WHERE id = ?')
+        .bind(ev.id, b.about == null ? l.about : text(b.about, LIMITS.about), pub, hidden ? 1 : 0, l.id).run();
     };
     if (l.kind === RALLY) delete b.seasonId;
     let seasonId = ev.season_id;
@@ -1562,11 +1577,12 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
 
 /** A new holder: -> its id (`id` when given: a cup's own). A rally's (kind 'event'): public or private (its invite
  *  code), with its about. */
-export async function makeHolder(env, { id = null, kind, name, owner, members = [], pub = true, about = '' }, now) {
+export async function makeHolder(env, { id = null, kind, name, owner, members = [], pub = true, about = '', unlisted = false }, now) {
   for (let tries = 0; tries < 5; tries++) {
     const hid = id || newLeagueId();
-    const r = await env.DB.prepare(`INSERT OR IGNORE INTO leagues (id, name, about, owner, public, code, created, kind)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?)`).bind(hid, text(name, LIMITS.name), about, owner, pub ? 1 : 0, newCode(), now, kind).run();
+    const r = await env.DB.prepare(`INSERT OR IGNORE INTO leagues (id, name, about, owner, public, code, created, kind, unlisted)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(hid, text(name, LIMITS.name), about, owner, pub ? 1 : 0, newCode(), now, kind,
+      unlisted ? 1 : 0).run();
     if (r.meta.changes) {
       if (members.length) await env.DB.batch(members.map((sid) => holderMemberStmt(env, hid, sid, now)));
       return hid;
