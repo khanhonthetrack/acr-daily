@@ -536,8 +536,8 @@ export async function tcupsTick(env, now, opensAt = now) {
       await env.DB.batch([
         env.DB.prepare('UPDATE team_cups SET round = ?, round_at = ? WHERE id = ? AND round = ?').bind(c.round + 1, now, c.id, c.round),
         ...roundStmts(env, c, spec, c.round + 1, rounds, next, names, now, opensAt, ...went),
-        // the round just over: its results show (the round under way can't be hotlapped for it any more)
-        env.DB.prepare(`UPDATE league_events SET hide = json_set(hide, '$.results', json('false')) WHERE hide IS NOT NULL
+        // the round just over: all of it shows (the round under way can't be hotlapped for it any more)
+        env.DB.prepare(`UPDATE league_events SET hide = NULL WHERE hide IS NOT NULL
           AND id IN (SELECT event_id FROM team_cup_matches WHERE cup_id = ? AND round = ? AND event_id IS NOT NULL)`).bind(c.id, c.round),
       ]);
       out.push({ cup: c.id, did: `round ${c.round + 1}` });

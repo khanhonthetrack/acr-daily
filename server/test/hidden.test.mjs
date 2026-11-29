@@ -202,11 +202,11 @@ test('a cup that draws each round\'s stages: a round over, its stage names, weat
   const now1 = now0 + 169 * 3600000;
   db.prepare("UPDATE league_events SET closes = ? WHERE league_id = 'drawcup1'").run(now1 - LIMITS.graceMs - 1);
   assert.deepEqual((await cupsTick(env, now1)).map((d) => d.did), ['round 2']);
-  assert.deepEqual(hideOfRound(1), [{ weather: false, times: true, stages: false, results: false }]);   // (its results show: the round is over)
+  assert.deepEqual(hideOfRound(1), [null]);   // (the round is over: everything shows)
   assert.deepEqual(hideOfRound(2), [ALL]);
   v = await view(now1 + 1000);
   const [r1, r2] = v.roundStages;
-  assert.ok(r1.stages.every((s) => s.name && s.weather && s.time === null), `round 1 shown, its times not: ${JSON.stringify(r1.stages)}`);
+  assert.ok(r1.stages.every((s) => s.name && s.weather && s.time), `round 1 shown in full: ${JSON.stringify(r1.stages)}`);
   assert.ok(r2.stages.every((s) => s.name === null && s.weather === null && s.time === null), 'round 2 still hidden');
   assert.equal(v.revealed, false);
   assert.ok(v.matches.filter((m) => m.round === 1).every((m) => m.a.totalMs !== undefined), 'round 1 matches shown');
