@@ -346,7 +346,7 @@ async function cupView(env, id, me, my, now, { json, err }) {
     matches: ma.results.map((x) => ({ id: x.id, round: x.round, slot: x.slot, name: roundName(x.round, rounds || 1), eventId: x.event_id,
       closes: x.closes || null, a: side(x.a), b: side(x.b), winner: x.winner, note: x.note,
       teams: x.event_id && x.a && x.b ? matchOut(rows.get(x.event_id) || [], [side(x.a), side(x.b)], lineups.get(x.event_id) || new Map(),
-        spec.scoring, !!(v && v.results), rosterNames) : null })),
+        spec.scoring, !!(v && v.results) && x.round >= c.round, rosterNames) : null })),   // (a round that is over shows its results)
     me: me ? { signedIn: true, owner: c.owner === me.steam_id,
       team: my ? { id: my.teamId, name: my.name, tag: my.tag, role: my.role, runs: runsTeam(my.role), entered: !!myTeam,
         drivers: my && runsTeam(my.role) ? (await env.DB.prepare(`SELECT m.steam_id, p.name FROM team_members m LEFT JOIN players p
@@ -536,6 +536,9 @@ export async function tcupsTick(env, now, opensAt = now) {
       await env.DB.batch([
         env.DB.prepare('UPDATE team_cups SET round = ?, round_at = ? WHERE id = ? AND round = ?').bind(c.round + 1, now, c.id, c.round),
         ...roundStmts(env, c, spec, c.round + 1, rounds, next, names, now, opensAt, ...went),
+        // the round just over: all of it shows (the round under way can't be hotlapped for it any more)
+        env.DB.prepare(`UPDATE league_events SET hide = NULL WHERE hide IS NOT NULL
+          AND id IN (SELECT event_id FROM team_cup_matches WHERE cup_id = ? AND round = ? AND event_id IS NOT NULL)`).bind(c.id, c.round),
       ]);
       out.push({ cup: c.id, did: `round ${c.round + 1}` });
       continue;

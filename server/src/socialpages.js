@@ -562,7 +562,7 @@ export function cupPage(id, env, meta = {}) {
       (c.revealed?'':' '+${tq('Each driver sees the set-up when they press DRIVE on their match in the app.')})));
     var t=$('stages');t.innerHTML='';
     // a cup that draws: each round's draw so far (the slots until the first), else its stages
-    var sets=c.draw?(c.roundStages||[]).map(function(x){return{head:roundName(x.round,c.rounds)+(c.rallies&&x.rally?' · '+TD(x.rally):''),stages:x.stages,round:x.round}}):[{head:null,stages:c.stages}];
+    var sets=c.draw?(c.roundStages||[]).map(function(x){return{head:roundName(x.round,c.rounds)+(c.rallies&&x.rally?' · '+TD(x.rally):''),stages:x.stages,round:x.round}}):[{head:null,stages:c.round>1&&(c.roundStages||[])[0]?c.roundStages[0].stages:c.stages,round:c.round>1?0:c.round}];
     if(c.draw&&!sets.length)sets=[{head:${tq('Drawn when the cup starts')},stages:c.stages}];
     sets.forEach(function(set){var h=el('tr');add(h,el('th',null,''),el('th',null,set.head||${tq('Stage')}),el('th','r',${tq('Start')}),el('th',null,${tq('Weather')}));t.appendChild(h);
       var days=set.stages.some(function(x){return x.day>1});   // (a rally of more than one day: each day a heading)

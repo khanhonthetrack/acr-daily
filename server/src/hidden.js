@@ -30,7 +30,8 @@ export function activeHide(ev, kind, now) {
  *  results} (true: kept from them), or null when they see everything. */
 export function viewHide(h, { knows = false, staff = false } = {}) {
   if (!h || staff) return null;
-  const v = { weather: !!h.weather && !knows, time: !!h.times && !knows, stages: !!h.stages && !knows, results: !!h.times };
+  const v = { weather: !!h.weather && !knows, time: !!h.times && !knows, stages: !!h.stages && !knows,
+    results: h.results === undefined ? !!h.times : !!h.times && !!h.results };   // (results: false: its round is over, the results show)
   return v.weather || v.time || v.stages || v.results ? v : null;
 }
 
