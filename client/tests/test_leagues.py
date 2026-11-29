@@ -682,6 +682,9 @@ class Following(TempDirs):
             self.assertNotIn('stage', [x['kind'] for x in self.sent()])
             a.shm.read.return_value = types.SimpleNamespace(track='Another stage', clock_ms=0)   # (on to SS2)
             a._league_check_official()
+            self.assertNotIn('stage', [x['kind'] for x in self.sent()])   # (a moment for the game's save, read first)
+            run_['wait']['leftAt'] -= 3
+            a._league_check_official()
         st_ = self.sent()[-1]
         self.assertEqual((st_['kind'], st_['no'], st_['timeMs'], st_['penaltyMs']), ('stage', 0, 100000, 2000))
 

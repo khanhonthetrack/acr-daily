@@ -1379,7 +1379,7 @@ class LeaguesUI:
             self._league_live(run, f, 'live')
 
     def _league_restarted(self, run, f):
-        """The stage whose time was just sent (at its finish line: app.FINISH_SETTLE_S) started again from its results
+        """The stage whose time was just sent (the game's save, or its finish line: app.finish_due) started again from its results
         screen, before the next one: in a rally of several stages that throws its damage away, a cheat the game itself
         punished by saving no time (the user, 24 Nov 2026: "if someone wants to cheat - i.e. restart the stage after
         crossing the line ... in order to avoid heavy damage, then the time turns into a DNF"). -> True: the entry ended."""
@@ -1720,21 +1720,20 @@ class LeaguesUI:
 
     def _league_at_finish(self, w):
         """The stage's time at the finish line (its clock + the game's penalties, as the mod read them: app._live_result),
-        as soon as the game goes on from its results (all modes, the user 22 Nov 2026: no wait for the save). Penalties
-        given on its results screen are read until then. -> ('stage', result), ('dnf', why) or None (not yet / can't)."""
+        for a stage the game saved no result of (its save is read first: app.finish_due says when). Penalties given
+        after the line are read until then. -> ('stage', result), ('dnf', why) or None (not yet / can't)."""
         if w.get('live') is None or w.get('other') or not hasattr(self, '_left_stage'):
             return None
-        from .app import finish_settled
+        from .app import finish_due
         if self._still_there(w):
             more = self._live_penalty()
             if more is not None and (more[0] > w['live']['penaltyMs'] or more[1] and not w['live']['dq']):
                 w['live'].update(penaltyMs=max(more[0], w['live']['penaltyMs']), dq=bool(w['live']['dq'] or more[1]))
                 waiting.note('%s: the game\'s penalties after the finish: %d ms' % (w.get('id'), w['live']['penaltyMs']))
-            # (sent FINISH_SETTLE_S after the line, still on the stage: the user, 24 Nov 2026; a game left on its
-            # results screen 21 minutes lost a championship's SS2, report #559)
-            if not finish_settled(w):
-                return None
-        elif not self._left_stage(w, w.get('track')):
+        # (only where the game saved none: its save, read first, has the penalties after the line in it; the user,
+        # 29 Nov 2026. The stage left a moment, or the game still on it FINISH_FALLBACK_S: frozen, issue #101; a game
+        # left on its results screen 21 minutes lost a championship's SS2, report #559)
+        if not finish_due(w, self._left_stage(w, w.get('track'))):
             return None
         live = self._live_result(w)
         if live == 'dq':

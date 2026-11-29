@@ -203,17 +203,26 @@ BACK_IN_MENUS_S = 20          # the game back in its menus this long, a finished
 CHANGED_WAIT_S = 90           # a result whose save says the set-up changed: the game's next save decides, or this long
                               # without one (_official_found)
 OFFICIAL_WAIT_S = 30 * 60     # how long at most (the game still running)
-# A run set up by ACR DAILY in the running game: its time at the finish line (the stage clock stopped there + the game's
-# penalties, read by the mod) is sent this long after the line, not when the game leaves its results (the user, 24 Nov
-# 2026: "when user finishes the stage ... the time is sent THEN"). The seconds: for the game's penalties of the last
-# moments to come in.
-FINISH_SETTLE_S = 3.0
+# A run set up by ACR DAILY in the running game is sent with the game's own result, as the game saves it (~9 s after
+# the line, its penalties after the line in it: the user, 29 Nov 2026, "the finish line time sent at the same time as
+# the game save, so penalties after the finish line still count"). Its time at the finish line (the stage clock stopped
+# there + the game's penalties as the mod reads them till then) goes only where the game saved none: the stage left
+# for FINISH_LEFT_S (its save comes before that: the results screen's), or FINISH_FALLBACK_S after the line with the
+# game still on it (frozen on the loading after the finish, Turini: issue #101).
+FINISH_SAVE_S = 10.0          # the game's save after the line, as usual (the "sending" bar fills over it)
+FINISH_LEFT_S = 2.0
+FINISH_FALLBACK_S = 90.0
 
 
-def finish_settled(a):
-    """Has the finish of a waiting run (a: its item, its 'live' read at the line) settled: FINISH_SETTLE_S since?"""
+def finish_due(a, left):
+    """Is it time to send a waiting run's time at its finish line (a: its item, its 'live' read at the line), the game
+    having saved none? left: the game has gone on from the stage now (_left_stage)."""
+    now = time.time()
+    if left:
+        return now - a.setdefault('leftAt', now) >= FINISH_LEFT_S
+    a.pop('leftAt', None)
     at = (a.get('live') or {}).get('at')
-    return bool(at) and time.time() - at >= FINISH_SETTLE_S
+    return bool(at) and now - at >= FINISH_FALLBACK_S
 OFFICIAL_CLOCK_MS = 5000      # the game's time and the app's stage clock agree this closely (else: not this run)
 OFFICIAL_SAME_MS = 50         # ... and this closely for a result that was in the save already at the start (they have
                               # agreed to the ms on every run so far)
@@ -2592,14 +2601,13 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             items.append(w)
         if not waits:
             return None
-        # a run sent at the finish line (set up by ACR DAILY in the running game, its penalties read there): "sending"
-        # filling up from the line, FINISH_SETTLE_S, then sent (the user, 24 Nov 2026: the window at the finish, not
-        # once the car has stopped and the results are left)
+        # a run set up by ACR DAILY in the running game: "sending" filling up from the line over the game's usual save
+        # (FINISH_SAVE_S), sent with it (the user, 24 Nov 2026: the window at the finish, not once the results are left)
         fin = [a['live']['at'] for a in items if (a.get('live') or {}).get('at') and a.get('ingameChanged') == []
                and not a.get('other')]
         if fin:
             self._sending_now = True
-            return min(1.0, max(0.0, (time.time() - max(fin)) / FINISH_SETTLE_S))
+            return min(1.0, max(0.0, (time.time() - max(fin)) / FINISH_SAVE_S))
         self._sending_now = False
         best = None
         for since, watch in waits:
@@ -3169,10 +3177,10 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             # the time at the finish line, sent as soon as the game goes on from the stage's results (penalties given
             # until then read above): no wait for the save, which comes later or, frozen on the loading, never (the
             # user, 22 Nov 2026: "do the uploading screen immediately instead of waiting to take it from the save")
-            # (and now: FINISH_SETTLE_S after the finish line, still on the stage, the penalties read till then: the user,
-            # 24 Nov 2026 "when user finishes the stage ... the time is sent THEN"; a game left on its results screen
-            # 21 minutes, then closed, lost a championship's SS2, report #559)
-            if a.get('live') is not None and not a.get('other') and (finish_settled(a) or self._left_stage(a)):
+            # (since 29 Nov 2026: only where the game saved none, the save read first above, its penalties after the
+            # line in it: finish_due; a game left on its results screen 21 minutes, then closed, lost a championship's
+            # SS2, report #559: the fallback covers it)
+            if a.get('live') is not None and not a.get('other') and finish_due(a, self._left_stage(a)):
                 live = self._live_result(a)
                 if live == 'dq':
                     why = said('disqualified by the game')

@@ -1303,9 +1303,37 @@ class OfficialResult(unittest.TestCase):
         self.a.on_result.assert_not_called()                     # (the same stage again: a restart, not gone on)
         pulse.mode.return_value = 'none'                         # (the game's menus, or a loading screen)
         self.check()
+        self.a.on_result.assert_not_called()                     # (a moment for the game's save, read first)
+        self.a.awaiting[0]['leftAt'] -= 3
+        self.check()
         r = self.a.on_result.call_args.args[0]
         self.assertEqual((r['totalMs'], r['official']['penaltyMs'], r['officialSource']), (208284, 5000, 'finish'))
         self.assertEqual(self.a.awaiting, [])
+
+    def test_sent_with_the_games_save_not_at_the_line_frozen_after_90_s(self):
+        """Sent with the game's save (its penalties after the line in it: the user, 29 Nov 2026), not seconds after
+        the line; a game still on the stage FINISH_FALLBACK_S after the line, nothing saved (frozen on the loading,
+        issue #101): the time at the finish line then, with the penalties given after the line."""
+        import types
+        from acr_daily import app as app_mod
+        with mock.patch.object(App, '_live_penalty', return_value=(0, False)):
+            self.finish()
+        self.a.awaiting[0]['ingameChanged'] = []
+        self.a.dailies[1]['ch']['track'] = 'Wales Hafren South'
+        pulse = mock.Mock()
+        pulse.alive.return_value, pulse.mode.return_value = True, 'weekend'
+        self.a._pulse = lambda: pulse
+        self.a.shm = mock.Mock()
+        self.a.shm.read.return_value = types.SimpleNamespace(track='Wales Hafren South', clock_ms=203284)
+        self.a.awaiting[0]['live']['at'] -= 60
+        with mock.patch.object(App, '_live_penalty', return_value=(5000, False)):   # (5 s given after the line)
+            self.check()
+        self.a.on_result.assert_not_called()                     # (a minute on: still waiting for the game's save)
+        self.a.awaiting[0]['live']['at'] -= app_mod.FINISH_FALLBACK_S
+        with mock.patch.object(App, '_live_penalty', return_value=(5000, False)):
+            self.check()
+        r = self.a.on_result.call_args.args[0]
+        self.assertEqual((r['totalMs'], r['official']['penaltyMs'], r['officialSource']), (208284, 5000, 'finish'))
 
     def test_the_games_save_still_wins(self):
         with mock.patch.object(App, '_live_penalty', return_value=(10000, False)):

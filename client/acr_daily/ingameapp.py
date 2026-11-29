@@ -239,6 +239,7 @@ class InGameApp:
         self._running = None         # the click being done (a question asked meanwhile can do it again: questions())
         self._agreed = {}            # the questions answered for the click being done again: (title, words) -> answer
         self._dialog_words = ''      # what's typed in a question that wants words
+        self._card_id, self._card_words = None, ''   # the card up on the pages (card_bar) and its box's words
         self._patched = False
         self.cmd = {'n': 0, 'do': None}   # a command to the mod, done once each (n): 'close'
         self._status_words, self._status_at = None, -1e9   # the status line: its words and since when (status())
@@ -514,6 +515,10 @@ class InGameApp:
                 self.run(fn)                      # (a question it asks: in the game too)
         elif kind == 'cancel':
             self.dialog = None
+        elif kind == 'card':                      # the card up, on the pages (card_bar): SEND, DRIVE, CLOSE
+            card = self._card()
+            if card is not None and arg in ('comment', 'drive', 'close'):
+                self.run(lambda: card.act(arg, self._card_words if arg == 'comment' else ''))
         elif '.' in kind:                         # a page's own: '<tab>.<action>[:<arg>]'
             tab, _sep, action = kind.partition('.')
             m = self.module(tab)
@@ -521,6 +526,9 @@ class InGameApp:
                 self.run(lambda: m.click(self, action, arg or None))
 
     def text(self, id_, words):
+        if id_ == 'card.words':                   # (the card's comment box on the pages)
+            self._card_words = words
+            return
         if id_ == 'dialog.words':
             self._dialog_words = words
             if self.dialog and 'field' in self.dialog:      # (drawn again: the words typed, not the first ones)
@@ -790,9 +798,46 @@ class InGameApp:
             from . import ig_events
             body = col(ig_events.bar(self), body)
         if getattr(m, 'OWN_SCROLL', False) and body.get('fill'):   # (its lists scroll on their own: ig_comp)
-            return col(self.header(), rule(pad=[0, 14, 0, 0]), self.status(), sp(h=18), body)
-        return col(self.header(), rule(pad=[0, 14, 0, 0]), self.status(), sp(h=18),
+            return col(self.header(), rule(pad=[0, 14, 0, 0]), self.status(), self.card_bar(), sp(h=18), body)
+        return col(self.header(), rule(pad=[0, 14, 0, 0]), self.status(), self.card_bar(), sp(h=18),
                    scroll(body, id='main:' + ('prep' if self.prep else self.tab), fill=1))
+
+    def _card(self):
+        """The card up now (the comment on a run, the next daily / time trial: app._cards_up), or None."""
+        try:
+            cards = self.app._cards_up()
+        except Exception:
+            return None
+        return cards[0] if cards else None
+
+    def card_bar(self):
+        """The card up (the comment on a run...) on the pages too: the game's own card is drawn under them, and the
+        pages open by themselves back in the game's menus after a stage, so it was gone from sight there (the user,
+        29 Nov 2026: "the comment box shouldn't disappear after the scene changes"). Its box and buttons work here."""
+        card = self._card()
+        s = card.snapshot() if card is not None else None
+        if not s:
+            return None
+        if s.get('id') != self._card_id:                  # (another card: its own words)
+            self._card_id, self._card_words = s.get('id'), s.get('text') or ''
+        title_c = s.get('title_c')
+        head = col(txt(s.get('title') or '', 20, 'bold', title_c if isinstance(title_c, str) and title_c else WHITE),
+                   txt(s.get('what') or '', 17, 'medium', SOFT, wrap=True, pad=[0, 2, 0, 0]))
+        field = None
+        if 'max' in s:                                    # (a comment box: the card takes words)
+            field = size(box(edit('card.words', self._card_words, s.get('line') or '', fill=1), bg=PANEL2,
+                             p=[12, 7, 12, 7], r=2, ol=LINE2), w=520, va='c')
+        buttons = []
+        for _key, words, main, action in s.get('keys') or ():
+            label = _('SEND') if action == 'comment' and field is not None else words
+            buttons.append((primary if main else quiet)('card:' + action, label))
+            buttons.append(sp(8))
+        msg = s.get('msg')
+        note = txt(msg[0], 15, 'medium', MUTED, wrap=True, pad=[0, 6, 0, 0]) \
+            if isinstance(msg, (list, tuple)) and msg and msg[0] else None
+        return box(col(row(head, sp(fill=1), field, sp(12) if field is not None else None, row(*buttons[:-1], va='c'),
+                           va='c'), note),
+                   bg=PANEL, p=[18, 12, 18, 12], r=3, ol=ACC, pad=[0, 12, 0, 0])
 
     def status(self):
         """The window's status line (what DRIVE is doing: "Game closed. Setting up the daily...", a stake on its way),
