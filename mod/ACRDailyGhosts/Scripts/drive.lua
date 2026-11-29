@@ -220,15 +220,16 @@ local function chosen_tyres(wanted)
     if not d then return "no participant" end
     local ta = d.TiresAllocation
     local m = ta.Compounds
-    local have, total = {}, 0
+    local have, total, use, missing = {}, 0, {}, {}
     m:ForEach(function(k, v) have[k:get().Row:ToString()] = true end)
-    for row, n in pairs(wanted) do
-        if not have[row] then return "not in this rally: " .. row end
-        total = total + n
+    for row, n in pairs(wanted) do                  -- (a compound this rally doesn't offer: left out, the rest kept)
+        if have[row] then use[row], total = n, total + n else missing[#missing + 1] = row end
     end
-    if total <= 0 then return "no tyres" end
-    -- (the app counts out of 16, the game's tyre screen for a short rally; a rally that takes another number gets the
-    -- same shares of it, the largest remainders rounded up)
+    if total <= 0 then return "no tyres of this rally" .. (#missing > 0 and (": " .. table.concat(missing, ", ")) or "") end
+    if #missing > 0 then log("tyres: not in this rally, left out: %s", table.concat(missing, ", ")) end
+    wanted = use
+    -- (the app counts out of the rally's own total, 16 / 24 / 36 by its days; any other total gets the same shares,
+    -- the largest remainders rounded up)
     local scaled, given, rest = {}, 0, {}
     for row, n in pairs(wanted) do
         local x = n * ta.Count / total
@@ -241,6 +242,57 @@ local function chosen_tyres(wanted)
     m:ForEach(function(k, v) v:set(scaled[k:get().Row:ToString()] or 0) end)
     live("PlayerRaceConfigurationComponent"):ServerSetTiresAllocation(ta)
     return nil
+end
+
+-- The tyres picked for an event the app set up in the game's SAVE (the game closed at DRIVE: no in-game DRIVE to give
+-- them), put on as the game starts that rally (its START RALLY: the flow StartRaceEvent), as DRIVE puts them on: the
+-- tyres a rally has are made from its allocation as it starts, and changed after that they don't come (probed 29 Nov
+-- 2026: the allocation rewritten at the Service Park, the car kept its tyres, the tyre screen's AUTOMATIC too). The
+-- app's ingame-tyres.txt (ingamedrive.pending_tyres): "ACRTYRES 1 <at> <car> <track: the rally's first stage>
+-- <row>=<n> ..."; used once.
+local TYRES_FILE = (os.getenv("APPDATA") or ".") .. "\\ACR Daily\\ingame-tyres.txt"
+local TYRES_FRESH_S = 6 * 3600
+local function pending_tyres()
+    local h = io.open(TYRES_FILE, "rb")
+    if not h then return end
+    local text = h:read("a") or ""
+    h:close()
+    local at, car_, track_, rest = text:match("^ACRTYRES 1 (%d+) (%S+) (%S+)%s*(.-)%s*$")
+    local p = {at = tonumber(at), car = car_, track = track_, tyres = {}}
+    for row, n in (rest or ""):gmatch("([%w_]+)=(%d+)") do p.tyres[row] = tonumber(n) end
+    if not at or not next(p.tyres) then os.remove(TYRES_FILE) return end
+    if os.time() - p.at > TYRES_FRESH_S then os.remove(TYRES_FILE) return end
+    local L, pc = lib(), UEHelpers.GetPlayerController()
+    local okt, track = pcall(function()
+        return L:GetRaceEventRaceSettingsRallyWeekendComponent(pc).RallyWeekendCalendar.RallyWeekendSubEvents[1].TrackId:ToString()
+    end)
+    local d = own_participant_data()
+    local car = d and d.CarId:ToString() or ""
+    if not okt or track:lower() ~= tostring(p.track or ""):lower() or car:lower() ~= tostring(p.car or ""):lower() then
+        log("tyres: the rally starting (%s, %s) isn't the one they were picked for (%s, %s)", tostring(track), car,
+            tostring(p.track), tostring(p.car))
+        return                                      -- (kept: another rally first, theirs maybe after)
+    end
+    os.remove(TYRES_FILE)
+    local why = chosen_tyres(p.tyres)
+    log("tyres: picked ones put on at the start: %s", why or "ok")
+end
+
+_G.ACRDAILY_FLOW_ON = function(name)
+    if name ~= "FSM.Flow.StartRaceEvent" or job then return end   -- (DRIVE puts its own on: steps[6])
+    local ok, e = pcall(pending_tyres)
+    if not ok then log("tyres: %s", tostring(e)) end
+end
+if not rawget(_G, "ACRDAILY_FLOW_HOOKED") then             -- (once a game: the hook calls the latest module's code)
+    _G.ACRDAILY_FLOW_HOOKED = true
+    local ok, e = pcall(RegisterHook, "/Script/acr.PlayerFlowComponent:ServerExecuteFlow", function(self, flow)
+        local fn = rawget(_G, "ACRDAILY_FLOW_ON")
+        if fn then
+            local okn, name = pcall(function() return flow:get():ToString() end)
+            if okn then fn(name) end
+        end
+    end)
+    if not ok then log("tyres: no hook on the game's flows: %s", tostring(e)) end
 end
 
 steps[6] = function(t)

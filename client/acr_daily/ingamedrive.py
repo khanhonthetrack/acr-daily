@@ -20,6 +20,32 @@ from .i18n import _
 ANSWER_S = 30.0        # the mod's last word on a DRIVE at most this long after the one before
 
 
+TYRES_FILE = 'ingame-tyres.txt'     # the tyres picked for a rally set up in the save (drive.lua pending_tyres)
+
+
+def pending_tyres(car_id, first_stage, tyres, path=None):
+    """The tyres picked ({row: n}) for the rally set up in the game's save (the game closed at DRIVE), for the mod to
+    put on as the game starts it: "ACRTYRES 1 <at> <car> <first stage> <row>=<n> ...". None picked: the file goes (the
+    game's own then, as for the rally before)."""
+    import os
+    from . import settings
+    p = path or os.path.join(settings.DIR, TYRES_FILE)
+    rows = {str(r): int(n) for r, n in (tyres or {}).items()
+            if str(r).replace('_', '').isalnum() and isinstance(n, (int, float)) and int(n) > 0}
+    if not rows or not str(car_id).replace('_', '').isalnum() or not str(first_stage).replace('_', '').isalnum():
+        try:
+            os.remove(p)
+        except OSError:
+            pass
+        return None
+    line = 'ACRTYRES 1 %d %s %s %s' % (int(time.time()), car_id, first_stage,
+                                       ' '.join('%s=%d' % (r, n) for r, n in sorted(rows.items())))
+    with open(p + '.tmp', 'w', encoding='ascii') as f:
+        f.write(line)
+    os.replace(p + '.tmp', p)
+    return line
+
+
 def weather_arrive(length_m):
     """When a stage's dynamic weather should have turned (seconds into the run): 40 % of the way at 72 km/h on average,
     between 1 and 6 minutes; 2 minutes for a stage of no known length."""

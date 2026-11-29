@@ -39,6 +39,49 @@ class Tyres(unittest.TestCase):
         self.assertEqual(gear.compounds({'rally': 'Somewhere new'}), ())
 
 
+def monte(days):
+    """A Monte Carlo event of that many days, two stages a day."""
+    return {'id': 30 + days, 'rally': 'Monte Carlo', 'kind': 'league',
+            'stages': [{'track': 'Monte Carlo La Bollène', 'stageId': 'MonteCarloS1BolleneCut3Reverse', 'day': d,
+                        'service': i == 0} for d in range(1, days + 1) for i in range(2)]}
+
+
+class TyresTotal(unittest.TestCase):
+    """The game's own total for a rally's calendar (probed 29 Nov 2026: 16 a day, 24 for two, 36 for three; the app
+    counted 16 for all, and a 3-day rally had 36 in the game: reports 29 Nov 2026)."""
+    def setUp(self):
+        p = mock.patch('acr_daily.gear.settings.save')
+        p.start()
+        self.addCleanup(p.stop)
+
+    def test_the_total_by_days_and_the_picker_counts_to_it(self):
+        self.assertEqual([gear.tyres_total(monte(d)) for d in (1, 2, 3)], [16, 24, 36])
+        ev, s = monte(3), {}
+        self.assertEqual(sum(gear.start_counts(ev, 'winter').values()), 36)
+        for _ in range(5):
+            c = gear.step_tyres(s, ev, 'TarmacSnow', 1, surface='winter')
+        self.assertEqual(sum(c.values()), 36)
+        self.assertEqual(sum(gear.for_setup(s, ev, 'NoSuchCar')['tyres'].values()), 36)
+
+    def test_a_pick_counted_out_of_16_is_the_same_shares_of_36(self):
+        ev = monte(3)
+        s = {'eventTyres': {str(ev['id']): {'TarmacSnow': 8, 'TarmacWinter': 8}}}   # (an older app's 16)
+        self.assertEqual(gear.tyres_of(s, ev), {'TarmacSnow': 18, 'TarmacWinter': 18})
+        self.assertEqual(gear.scaled({'TarmacSnow': 10, 'TarmacSoft': 6}, 36), {'TarmacSnow': 23, 'TarmacSoft': 13})
+
+    def test_the_picked_tyres_kept_for_a_rally_set_up_in_the_save(self):
+        from acr_daily import ingamedrive
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, 'ingame-tyres.txt')
+            line = ingamedrive.pending_tyres('Fiat131Abarth', 'MonteCarloS1BolleneCut3Reverse',
+                                             {'TarmacWinter': 16, 'TarmacSoft': 0}, path=p)
+            self.assertRegex(line, r'^ACRTYRES 1 \d+ Fiat131Abarth MonteCarloS1BolleneCut3Reverse TarmacWinter=16$')
+            with open(p) as f:
+                self.assertEqual(f.read(), line)
+            self.assertIsNone(ingamedrive.pending_tyres('Fiat131Abarth', 'MonteCarloS1BolleneCut3Reverse', None, path=p))
+            self.assertFalse(os.path.exists(p), 'none picked: the game\'s own, the older pick gone')
+
+
 MIXED = {'id': 9, 'rally': 'Alsace · Wales · Sweden', 'kind': 'league',
          'stages': [{'track': 'Alsace Obersteigen', 'stageId': 'AlsaceS4SaverneShort1Forward', 'day': 1},
                     {'track': 'Wales Afon Bidno', 'stageId': 'WelesS4HafrenSouthFullForward', 'day': 1},

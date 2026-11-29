@@ -17,7 +17,29 @@ import threading
 from . import liveries, settings
 from .i18n import _
 
-TYRES = 16                              # a rally's tyres, all compounds together (the game's tyre screen: 0/16)
+TYRES = 16                              # a one-day rally's tyres, all compounds together (the game's tyre screen: 0/16)
+# a rally's tyres by its days (the game's own total for its calendar, probed 29 Nov 2026: Short 16, Medium 24, Long 36;
+# the app counted 16 for all, and a 3-day rally had 36: drivers saw more tyres in the game than they picked)
+TYRES_BY_DAYS = {1: 16, 2: 24, 3: 36}
+
+
+def tyres_total(ev, leg=None, surface=None):
+    """The tyres the game gives the rally (the leg) a surface is driven in: by its days. -> 16, 24 or 36."""
+    from . import leagues                              # (late: leagues imports this module's neighbours)
+    stages = ev.get('stages') or []
+    try:
+        legs = leagues.legs(ev) if stages else []
+    except Exception:
+        legs = []
+    if leg is not None and 0 <= leg < len(legs):
+        legs = [legs[leg]]
+    for a, b in legs:
+        part = stages[a:b]
+        if surface and not any(_KEY_OF.get(tuple(_surface(s.get('track')))) == surface for s in part):
+            continue
+        days = (part[-1].get('day') or 1) - (part[0].get('day') or 1) + 1 if part else 1
+        return TYRES_BY_DAYS.get(days, TYRES_BY_DAYS[3] if days > 3 else TYRES)
+    return TYRES
 GRAVEL = ('GravelSoft', 'GravelMedium', 'GravelHard')
 TARMAC = ('TarmacSoft', 'TarmacMedium', 'TarmacHard', 'TarmacWet')
 WINTER = TARMAC + ('TarmacWinter', 'TarmacSnow')
@@ -116,7 +138,22 @@ def tyres_of(s, ev, leg=None, surface=None):
     if not isinstance(t, dict) or not rows:
         return None
     t = {r: int(v) for r, v in t.items() if r in rows and int(v) > 0}
-    return t if sum(t.values()) == TYRES else None
+    if not t:
+        return None
+    # (counted out of another total, an app before 29 Nov 2026's 16 for every rally: the same shares of this one's)
+    return scaled(t, tyres_total(ev, leg, k))
+
+
+def scaled(t, total):
+    """Counts ({row: n}) as the same shares of `total`, the largest remainders rounded up (as drive.lua does)."""
+    have = sum(t.values())
+    if have == total or have <= 0:
+        return dict(t)
+    exact = {r: n * total / have for r, n in t.items()}
+    out = {r: int(x) for r, x in exact.items()}
+    for r in sorted(exact, key=lambda r: exact[r] - out[r], reverse=True)[:total - sum(out.values())]:
+        out[r] += 1
+    return {r: n for r, n in out.items() if n}
 
 
 def start_counts(ev, surface=None):
@@ -125,21 +162,23 @@ def start_counts(ev, surface=None):
         list(compounds(ev, surface=surface))
     if not rows:
         return {}
-    out = {r: TYRES // len(rows) for r in rows}
-    for r in rows[1:1 + TYRES - sum(out.values())] or rows[:TYRES - sum(out.values())]:
+    total = tyres_total(ev, surface=surface)
+    out = {r: total // len(rows) for r in rows}
+    for r in rows[1:1 + total - sum(out.values())] or rows[:total - sum(out.values())]:
         out[r] += 1
     return out
 
 
 def step_tyres(s, ev, row, d, surface=None):
-    """One tyre more (d +1) or less (-1) of a compound: taken from / given to the others, so they add up to TYRES. ->
+    """One tyre more (d +1) or less (-1) of a compound: taken from / given to the others, so they add up to the rally's
+    total (tyres_total). ->
     the new counts (kept in the settings). surface: which of an event's surfaces (its only one by default)."""
     k = _one(ev, surface=surface)
     rows = list(compounds(ev, surface=k))
     cur = dict(tyres_of(s, ev, surface=k) or start_counts(ev, k))
     for r in rows:
         cur.setdefault(r, 0)
-    if row not in rows or not 0 <= cur[row] + d <= TYRES:
+    if row not in rows or not 0 <= cur[row] + d <= tyres_total(ev, surface=k):
         return cur
     # the other compound that gives (or takes) one: the one with the most (or the least) after it in the list
     others = [r for r in rows if r != row]

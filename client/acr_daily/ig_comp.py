@@ -411,7 +411,7 @@ def gear_picker(ig, ev):
         auto = btn(tab_id(TAB, 'tyreauto', '%s:%s' % (ev['id'], k)), _('AUTO'), bg=WHITE if not mine else '-', hov=WHITE,
                    foc=FOCUS, fg=BG if not mine else SOFT, hfg=BG, sz=15, f='bold', p=[12, 3, 12, 3], r=2,
                    ol=None if not mine else LINE2)
-        head = _('Tyres · %d') % gear.TYRES
+        head = _('Tyres · %d') % gear.tyres_total(ev, surface=k)
         if len(kinds) > 1:
             head += ' · %s · %s' % (i18n.data(gear.SURFACE_NAMES[k]),
                                     ', '.join('SS%d' % n for n in gear.surface_stages(ev, k)))

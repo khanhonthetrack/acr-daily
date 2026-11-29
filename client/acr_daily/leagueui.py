@@ -1069,6 +1069,19 @@ class LeaguesUI:
         self._render_leagues()
         self.league_drive(eid)
 
+    def _league_pending_tyres(self, ev, car, b):
+        """The tyres picked for the event (gear.py), its rally set up in the save with the game closed: the mod puts
+        them on as the game starts that rally (drive.lua pending_tyres; reports 29 Nov 2026: the picked snow tyres
+        weren't the ones on the car). None picked: the game's own, and an older pick left is taken away."""
+        try:
+            w = rallyweekend.read_weekend(b)
+            leg = leagues.find_leg(w['stages'], ev)
+            leg = leg[1] if leg else None
+            tyres = gear.for_setup(self.s, ev, car['id'], leg).get('tyres')
+            ingamedrive.pending_tyres(car['id'], w['stages'][0]['stage'] if w['stages'] else '', tyres)
+        except Exception as e:                       # (the rally goes on with the game's own tyres)
+            waiting.note('%s: tyres for the game not kept: %r' % (ev.get('name'), e))
+
     def _restart_into_league(self, ev, car):
         self._close_game_then(ev['name'], lambda: self._league_setup_and_launch(ev, car))
 
@@ -1102,6 +1115,8 @@ class LeaguesUI:
                     new = fixed
             if new is not None or changed:
                 saveslot.replace(new if new is not None else b)
+            if action in ('setup', 'reset', 'next-leg') and new is not None:
+                self._league_pending_tyres(ev, car, new)
             if action in ('setup', 'reset', 'unpark') or leagues.is_parked(ev['id']) and action == 'resume':
                 leagues.forget_parked(ev['id'])        # (a rally set aside before the start, or an older copy)
             if action == 'unpark-own':                 # (it was in PUT BACK's list: it is the event's again)

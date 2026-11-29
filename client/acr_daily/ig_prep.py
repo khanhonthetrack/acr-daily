@@ -108,7 +108,7 @@ def tyres(ig, ev):
     # (each tab's content as tall as the others': switching tabs doesn't move the page, seen in the game 24 Nov 2026)
     if len(rows_) < 2:                         # (one compound, Sweden's snow: all of them, nothing to pick)
         out.append(size(row(txt(gear.NAMES.get(rows_[0], rows_[0]), 17, 'semi', SOFT, va='c'), sp(10),
-                            size(txt('%d' % gear.TYRES, 20, 'bold', WHITE, j=1, va='c'), w=COUNT_W, va='c')),
+                            size(txt('%d' % gear.tyres_total(ev, surface=on), 20, 'bold', WHITE, j=1, va='c'), w=COUNT_W, va='c')),
                         minh=ROW_H))
         out.append(txt(_('The only tyre here.'), 15, 'medium', MUTED, pad=[0, 6, 0, 0]))
         return out
@@ -131,7 +131,7 @@ def tyres(ig, ev):
     tall = max(-(-len(gear.compounds(ev, surface=k)) // _per_line(len(gear.compounds(ev, surface=k))))
                for k in kinds)                  # (every tab as tall as the tallest: switching doesn't move the page)
     out.append(size(row(col(auto, va='t'), col(*lines)), minh=ROW_H * tall))
-    out.append(txt(_('%d tyres in all') % gear.TYRES, 15, 'medium', MUTED, pad=[0, 6, 0, 0]))
+    out.append(txt(_('%d tyres in all') % gear.tyres_total(ev, surface=on), 15, 'medium', MUTED, pad=[0, 6, 0, 0]))
     return out
 
 
