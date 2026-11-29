@@ -88,7 +88,7 @@ class Tv(unittest.TestCase):
         import acr_daily.ig_daily as igd
         old, igd.refresh_live = igd.refresh_live, lambda ig, kind: None
         started = []
-        old_w, ig_tv._watch = ig_tv._watch, lambda ig, slot: started.append(slot)
+        old_w, ig_tv._watch = ig_tv._watch, lambda ig, slot, now=None: started.append(slot)
         try:
             t0 = 1000.0
             ig_tv.tick(ig, t0)
@@ -105,6 +105,32 @@ class Tv(unittest.TestCase):
             self.assertEqual(a.tv['slot'], 2)
         finally:
             igd.refresh_live, ig_tv._watch = old, old_w
+
+    def test_refused_setup_asked_again(self):
+        """The game refuses a set-up made too soon after its menu came back: TV asks again, not off."""
+        a = self.app([], [])
+        a.watch.on = False
+        a._pulse = lambda: SimpleNamespace(in_menus=lambda: True)
+        a.tv = {'on': True, 'slot': 2, 'empty_at': None, 'move': None,
+                'setup': {'slot': 2, 'at': 100.0, 'tries': 1, 'last': 100.0}}
+        ig = SimpleNamespace(app=a)
+        import acr_daily.ig_daily as igd
+        import acr_daily.ig_watch as igw
+        started = []
+        old, igd.refresh_live = igd.refresh_live, lambda ig, kind: None
+        old_s, igw.start = igw.start, lambda ig, kind, slot, tv=False: started.append(slot)
+        try:
+            ig_tv.tick(ig, 105.0)
+            self.assertEqual(started, [], 'not before RETRY_S')
+            self.assertTrue(a.tv['on'])
+            ig_tv.tick(ig, 100.0 + ig_tv.RETRY_S + 1)
+            self.assertEqual(started, [2])
+            self.assertEqual(a.tv['setup']['tries'], 2)
+            a.tv['setup']['tries'] = ig_tv.SETUP_TRIES
+            ig_tv.tick(ig, 100.0 + 3 * ig_tv.RETRY_S)
+            self.assertFalse(a.tv['on'], 'given up after SETUP_TRIES')
+        finally:
+            igd.refresh_live, igw.start = old, old_s
 
     def test_left_by_hand_ends_tv(self):
         a = self.app([], [])

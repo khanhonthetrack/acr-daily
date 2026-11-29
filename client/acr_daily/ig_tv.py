@@ -16,7 +16,9 @@ from .i18n import _
 EMPTY_S = 45.0              # nobody driving on the watched daily this long: the other daily looked at
 NOTICE_S = 8.0              # MOVING TO DAILY · SS2 shown this long before the game leaves the stage
 LEAVE_MAX_S = 90.0          # the game not back in its menu this long after 'menu': given up (TV stays on, where it is)
-DELAY_S = 3.0               # back in the menu: this long before WATCH's set-up (the menu settled)
+DELAY_S = 8.0               # back in the menu: this long before WATCH's set-up (the menu settled)
+RETRY_S = 10.0              # a set-up the game refused ("not in its main menu": the menu not ready yet, seen in the game
+SETUP_TRIES = 5             # 29 Nov 2026 3 s after it came back): asked again this often, this many times
 
 
 def state(a):
@@ -62,6 +64,7 @@ def start(ig):
         return
     a.tv = {'on': True, 'slot': slot, 'empty_at': None, 'move': None}
     _watch(ig, slot)
+    a.tv.pop('setup', None)                  # (by hand: a refusal is said, not asked again)
 
 
 def stop(a):
@@ -71,9 +74,27 @@ def stop(a):
         t['move'] = None
 
 
-def _watch(ig, slot):
+def _watch(ig, slot, now=None):
     from . import ig_watch
+    t = state(ig.app)
+    now = time.monotonic() if now is None else now
+    s = t.get('setup')
+    if t and (not s or s.get('slot') != slot):
+        t['setup'] = {'slot': slot, 'at': now, 'tries': 0}
+    if t:
+        t['setup']['tries'] += 1
+        t['setup']['last'] = now
     ig_watch.start(ig, 'daily', slot, tv=True)
+
+
+def _setup_again(ig, t, now):
+    """WATCH's set-up refused by the game (WATCH off again, still in the menu): asked again. -> True while it may be."""
+    s = t.get('setup')
+    if not s or now - s['at'] > RETRY_S * (SETUP_TRIES + 1) or s['tries'] >= SETUP_TRIES:
+        return False
+    if _in_menus(ig.app) and now - s.get('last', 0) >= RETRY_S:
+        _watch(ig, s['slot'], now)
+    return True
 
 
 def notice(a):
@@ -100,8 +121,12 @@ def tick(ig, now=None):
         _move_on(ig, t, mv, now)
         return
     if w is None or not w.on:
+        if _setup_again(ig, t, now):
+            return
         t['on'] = False                          # (WATCH left by hand: TV over)
         return
+    if getattr(w, 'on_stage', False):
+        t.pop('setup', None)                     # (on the stage: set up)
     if w.kind != 'daily' or w.slot != t['slot']:
         t['on'] = False                          # (something else watched now)
         return
@@ -143,7 +168,8 @@ def _move_on(ig, t, mv, now):
         return
     if mv['phase'] == 'menu' and now - mv['at'] >= DELAY_S:
         t['slot'], t['move'], t['empty_at'] = mv['to'], None, None
-        _watch(ig, mv['to'])
+        t.pop('setup', None)
+        _watch(ig, mv['to'], now)
 
 
 def _in_menus(a):

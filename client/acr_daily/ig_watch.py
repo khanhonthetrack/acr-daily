@@ -177,10 +177,12 @@ def _splits_panel(w, fol, now, leader_name, codes):
                    txt({'daily': _('TODAY\'S #1'), 'tt': _('THE WEEK\'S #1')}.get(w.kind) or _('#1'), 12, 'bold', SOFT,
                        sp=100, va='c')),
                bg=NAVY2, a=NA, p=[12, 6, 12, 6])
-    g_now = (w.where(fol, now) or {}).get('gap')
+    at_now = w.where(fol, now) or {}
+    g_now = at_now.get('gap')
+    # (the clock of the car on screen, as the driver bar's: clock_now ran the broadcast's delay ahead, 5 s, seen in the
+    # game 29 Nov 2026)
     now_row = box(row(size(txt(_('NOW'), 15, 'bold', WHITE, va='c'), w=70),
-                      txt(_clock(fol.shown_clock(fol.clock_now(now)) if hasattr(fol, 'shown_clock') else fol.clock_now(now)),
-                          15, 'semi', WHITE, va='c', fill=1),
+                      txt(_clock(at_now.get('ms')), 15, 'semi', WHITE, va='c', fill=1),
                       size(box(txt(_gap_s(g_now) if g_now is not None else '', 15, 'bold', WHITE, j=1),
                                bg=(SLOW if (g_now or 0) > 0 else FAST) if g_now is not None else NAVY,
                                a=1.0 if g_now is not None else 0.0, p=[8, 1, 8, 1], lv=True), minw=64)),
@@ -652,7 +654,7 @@ def _lines_page(w, an, sec):
                 bg=NAVY2, a=NA, p=[20, 8, 20, 8])
     body = [title, box(img(pic, SEC_W, SEC_H), bg=NAVY, a=NA, p=[20, 6, 20, 6]) if pic else None,
             box(col(*grid), bg=NAVY, a=NA, p=[20, 8, 20, 10])]
-    return body, _('Their lines through the stretch where the times are furthest apart; their speed under it.')
+    return body, _('Their lines where the times are furthest apart (sideways ×4), their speed under it.')
 
 
 def _sectors_page(an):
@@ -662,7 +664,8 @@ def _sectors_page(an):
     cw = max(90, min(140, int(600 / max(1, n))))
     from . import watchstudio
     head = box(row(size(kicker(_('driver')), w=330),
-                   *[size(kicker(_('S%d') % (j + 1), j=2), w=cw) for j in range(n)]),
+                   *[size(kicker(_('S%d') % (j + 1), j=2), w=cw) for j in range(n)], sp(fill=1),
+                   size(kicker(_('time'), j=2), w=120)),
                bg=NAVY, a=NA, p=[20, 8, 20, 6])
     out = [head]
     for i, r in enumerate(rows):
@@ -676,7 +679,9 @@ def _sectors_page(an):
         out.append(box(row(size(row(size(box(None, bg=c), w=14, h=14, va='c'), sp(10),
                                     txt('%d' % (i + 1), 16, 'bold', SOFT, va='c'), sp(10),
                                     txt(_fit(r['entry'].get('name') or '', 22), 18, 'bold', WHITE, va='c')), w=330),
-                           *cells),
+                           *cells, sp(fill=1),
+                           size(txt(fmt_ms(r['entry'].get('totalMs'), 1) if r['entry'].get('totalMs') is not None
+                                    else '', 18, 'bold', WHITE, j=2, va='c'), w=120)),
                        bg=NAVY2 if i % 2 else NAVY, a=NA, p=[20, 4, 20, 4]))
     return out, _('Each sector\'s fastest in red.')
 

@@ -133,6 +133,24 @@ def sectors(runs, route, marks):
 
 
 # ---------------------------------------------------------------------- the whiteboard
+WIDEN = 4.0                    # the lines' distance from the road's middle drawn this many times over (a metre or two
+                               # between two drivers' lines is nothing on a 260 m stretch: seen in the game 29 Nov 2026)
+
+
+def _widened(route, idx, x, z):
+    """(x, z) moved away from the road's middle WIDEN times as far as it is (along the road where it is)."""
+    pts = route.points
+    a = pts[min(idx, len(pts) - 2)]
+    b = pts[min(idx, len(pts) - 2) + 1]
+    dx, dz = b[0] - a[0], b[1] - a[1]
+    L2 = dx * dx + dz * dz
+    if L2 <= 1e-9:
+        return (x, z)
+    t = ((x - a[0]) * dx + (z - a[1]) * dz) / L2
+    bx, bz = a[0] + t * dx, a[1] + t * dz
+    return (bx + (x - bx) * WIDEN, bz + (z - bz) * WIDEN)
+
+
 def section_png(route, runs, sec, w, h, out_dir):
     """A key section drawn: the road, each run's line in its colour (the fastest there on top), and under it their
     speed along it. -> the PNG's path, or None (no PIL)."""
@@ -141,7 +159,7 @@ def section_png(route, runs, sec, w, h, out_dir):
     except ImportError:
         return None
     ids = [e.get('runId') for e, _t in runs]
-    key = hashlib.sha1(json.dumps([ids, sec['i0'], sec['i1'], w, h, 'v1']).encode()).hexdigest()[:16]
+    key = hashlib.sha1(json.dumps([ids, sec['i0'], sec['i1'], w, h, 'v2', WIDEN]).encode()).hexdigest()[:16]
     path = os.path.join(out_dir, 'sec-%s.png' % key)
     if os.path.exists(path):
         return path
@@ -156,7 +174,7 @@ def section_png(route, runs, sec, w, h, out_dir):
                 continue
             idx, _d = route.nearest(s[1], s[2], idx)
             if i0 - 1 <= idx <= i1 + 1:
-                pts.append((float(s[1]), float(s[2])))
+                pts.append(_widened(route, idx, float(s[1]), float(s[2])))
                 if not sp or route.cum[idx] > sp[-1][0]:      # (one speed a point of the road: no upright jumps)
                     sp.append((route.cum[idx], float(s[3])))
             elif idx > i1 + 1:
@@ -199,7 +217,7 @@ def section_png(route, runs, sec, w, h, out_dir):
         while y < map_h:
             g.line([(0, y), (W, y)], fill=(30, 42, 66, 255), width=1)
             y += gstep
-    rw = max(6, int(7.0 * sc))                    # (the road: about 7 m wide)
+    rw = max(6, int(7.0 * WIDEN * sc))            # (the road: about 7 m wide, widened as the lines are)
     g.line([to(p) for p in road], fill=(52, 64, 88, 255), width=rw, joint='curve')
     order = sorted(range(len(lines)), key=lambda k: -(sec['times'][k] if sec['times'][k] is not None else 1e12))
     for k in order:                               # (the slowest first: the fastest drawn on top)
@@ -227,7 +245,7 @@ def section_png(route, runs, sec, w, h, out_dir):
         try:                                      # (the speed's range, small at the graph's left)
             from PIL import ImageFont
             f = ImageFont.load_default(size=13 * k3)
-            for v, y in ((hi, top), (lo, bot - 16 * k3)):
+            for v, y in ((hi, top - 16 * k3), (lo, bot - 16 * k3)):
                 g.text((pad + 4 * k3, y), '%d km/h' % round(v), fill=(140, 152, 176, 255), font=f)
         except Exception:
             pass
