@@ -362,7 +362,7 @@ def look_tile(it, worn, balance, w, a):
         show = stack(size(box(None, bg=hexc(it.get('ring')), r=20), w=40, h=40),
                      size(box(None, bg=ACC, r=16), w=32, h=32, al='c', va='c'), al='c')
     if worn:
-        b = primary(tab_id(TAB, 'off', it['id']), _('WORN  ✓'), sz=15, p=[12, 5, 12, 5])
+        b = primary(tab_id(TAB, 'off', it['id']), _('WORN'), sz=15, p=[12, 5, 12, 5])
     elif it.get('owned'):
         b = quiet(tab_id(TAB, 'wear', it['id']), _('WEAR'), sz=15, p=[12, 5, 12, 5])
     elif balance >= (it.get('price') or 0):
@@ -445,7 +445,7 @@ def worn_rows(ig, d):
         elif swatch:
             what = size(box(None, bg=hexc(v), r=2), w=22, h=22, va='c')
         else:
-            what = txt(v if drawable(v) else '✓', 20, 'semi', WHITE, va='c')
+            what = txt(v if drawable(v) else _('yes'), 20, 'semi', WHITE, va='c')
         out.append(row(size(txt(word, 17, 'semi', FG2, va='c'), w=120), what, pad=[0, 4, 0, 0]))
     out.append(row(size(txt(_('Team'), 17, 'semi', FG2, va='c'), w=120),
                    link(tab_id(TAB, 'team'), (team['name'] + '  ›') if team.get('name')

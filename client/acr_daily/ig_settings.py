@@ -131,7 +131,7 @@ def timer_panel(a, o):
                            if binds.get(action) else None,
                            pad=[0, 0 if not buttons else 6, 0, 0]))
     scale = '%d %%' % round(100 * float(o.get('scale') or 1.0))
-    how_big = row(choice('size', 'down', '−', False, p=[14, 4, 14, 4]),
+    how_big = row(choice('size', 'down', '-', False, p=[14, 4, 14, 4]),
                   size(txt(scale, 18, 'bold', WHITE, j=1), w=80, va='c'),
                   choice('size', 'up', '+', False, p=[14, 4, 14, 4]))
     places = [('dock', _('BY THE TIMER')), ('top', _('TOP')), ('bottom', _('BOTTOM'))]

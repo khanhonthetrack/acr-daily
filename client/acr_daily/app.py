@@ -1580,10 +1580,17 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
                 return (d.get('ch') or {}).get('weekend') or {}
         return None
 
+    FORCE_AIDS = False
+
     def aids_to_force(self):
-        """Should the game mod switch the driving aids off now (main.lua force_aids_off)? Yes while a run of an event
-        without them waits on its start line: DRIVE sets up everything the event says, the aids too (the user, 25 Nov
-        2026). Never once the clock runs: switching one on during the stage stays a DNF (_watch_run)."""
+        """Should the game mod switch the driving aids off now (main.lua force_aids_off)? No (FORCE_AIDS): written into
+        the race's participant data, they read as off at once, on the dash too, but the car went on with ABS and TC (the
+        user, 29 Nov 2026, Rally Madeira Legend: red for half a second, then "all good", SS1 and SS2 driven with the
+        aids on). The check then read back what the mod had just written, not what the car does. Without it the check
+        reads the game's own: red until the driver switches them off in the game's Driving Assists. (Was: while a run
+        of an event without aids waits on its start line, the user, 25 Nov 2026.)"""
+        if not self.FORCE_AIDS:
+            return False
         rules = self.start_line_rules()
         return rules is not None and dict(rallyweekend.RULES, **rules).get('assists') == 'off'
 

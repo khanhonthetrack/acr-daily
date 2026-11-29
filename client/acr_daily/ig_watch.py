@@ -50,7 +50,7 @@ def _code(name, taken):
 def _gap_s(ms, dec=1):
     if ms is None:
         return ''
-    return ('+' if ms > 0 else '−') + ('%.*f' % (dec, abs(ms) / 1000.0))
+    return ('+' if ms > 0 else '-') + ('%.*f' % (dec, abs(ms) / 1000.0))
 
 
 def _clock(ms):
@@ -499,7 +499,7 @@ def _menu(w, fol):
     if rp is not None:                                   # (a REPLAY: replayplay.py)
         vals['play'] = (_('REPLAY'), _('PAUSED') if rp.paused else _('PLAYING'))
         vals['speed'] = (_('SPEED'), '%g×' % rp.rate)
-    close = box(row(txt('✕', 16, 'bold', WHITE, va='c'), sp(6), txt(_('BACK'), 12, 'bold', WHITE, sp=100, va='c')),
+    close = box(row(txt('×', 16, 'bold', WHITE, va='c'), sp(6), txt(_('BACK'), 12, 'bold', WHITE, sp=100, va='c')),
                 bg='000000', a=0.25, p=[8, 2, 8, 2], r=3, va='c')
     lines = [box(row(txt(_('SPECTATOR'), 20, 'bold', WHITE, sp=120, va='c'), sp(fill=1), close),
                  bg=RED, p=[16, 8, 10, 8])]

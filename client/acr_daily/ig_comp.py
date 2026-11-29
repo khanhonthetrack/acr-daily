@@ -19,7 +19,7 @@ from . import gear, i18n, photos, settings, tmtext
 from .browserui import CHAMP, FILTERS as RALLY_FILTERS, kind_of
 from .challengeui import MAX_STAGES, TIMES, WINDOWS, challenge_event, picked_stages, random_stages
 from .cupbrowser import FILTERS as CUP_FILTERS, OFFICIAL, can_join, cups_of
-from .i18n import _, n_
+from .i18n import N_, _, n_
 from .ingamekit import (BAD, BG, banner, COLOUR, FG2, FOCUS, GOOD, LINE2, MUTED, PANEL, PANEL2, SOFT, WHITE, box, btn, chip, col,
                         edit, empty, fmt_ms, img, kicker, line_row, link, picture, primary, quiet, row, scroll, size,
                         pick_list, sp, stack, tab_id, tabs, txt)
@@ -341,7 +341,7 @@ def event_detail(ig, ev, w, now, photo=True):
             hint = _('CONTINUE takes you straight to SS%d.') % ((entry.get('done') or 0) + 1)
     kick = [kicker(a._event_of(ev), fg=colour)]
     if status == 'running':
-        kick += [sp(14), kicker(_('●  IN PROGRESS'), fg=GOOD)]
+        kick += [sp(14), kicker(_('•  IN PROGRESS'), fg=GOOD)]
     figures = row(*[col(txt(v, 34, 'bold', WHITE), kicker(k), pad=[0 if i == 0 else 30, 0, 0, 0])
                     for i, (v, k) in enumerate(event_figures(ev, now))], va='c')
     info = col(row(*kick),
@@ -518,6 +518,9 @@ def standings(ig, ev):
 RALLY_SORTS = (('default', 'USUAL'), ('ends', 'ENDS SOON'), ('drivers', 'DRIVERS'), ('short', 'SHORTEST'),
                ('long', 'LONGEST'))
 RALLY_ACCESS = (('all', 'ALL'), ('public', 'PUBLIC'), ('private', 'PRIVATE'))
+# (the labels above go through _() where drawn: these marks let the translations' tool find them)
+_LABELS = (N_('USUAL'), N_('ENDS SOON'), N_('DRIVERS'), N_('SHORTEST'), N_('LONGEST'), N_('ALL'), N_('PUBLIC'),
+           N_('PRIVATE'))
 
 
 def cars_of(e):
@@ -557,28 +560,48 @@ def sift(evs, m, now):
 def rally_tools(m, evs):
     """SORT, and the filters (ALL / PUBLIC / PRIVATE, a car, a place: each a list to pick from) over the rallies'
     list, and the open pick list, if any."""
+    # (the user, 29 Nov 2026: "a bit messy, maybe put some colours to distinguish; PLACE ANY is a bit tight": in a
+    # panel of its own, what's chosen in colour, CAR and PLACE narrower with their value cut to fit)
+    blue = COLOUR['league'].lstrip('#')
+
+    def seg(action, items, on, colours):
+        out = []
+        for k, label in items:
+            here = k == on
+            c = colours.get(k, blue)
+            out.append(btn(tab_id(TAB, action, k), _(label), bg=c if here else '-', hov=c if here else PANEL2, foc=FOCUS,
+                           fg=BG if here else FG2, hfg=BG if here else WHITE, sz=14, f='bold', sp=80, p=[11, 5, 11, 5],
+                           r=2, pad=[0 if not out else 4, 0, 0, 0]))
+        return row(*out, va='c')
+
     def drop(action, label, value, w):
-        return size(btn(tab_id(TAB, action, 'open'), '%s: %s' % (label, value), bg=PANEL2 if value != _('ANY') else '-',
-                        hov=PANEL2, fg=WHITE, hfg=WHITE, sz=15, f='bold', sp=60, p=[12, 6, 12, 6], ol=LINE2, al='f'),
-                    w=w, va='c')
+        on = value is not None
+        # (chosen: the value alone, "PLACE  Monte Carlo" didn't fit; else "PLACE  ANY")
+        return size(btn(tab_id(TAB, action, 'open'), cut(value, 16) if on else '%s  %s' % (label, _('ANY')),
+                        bg=blue if on else '-', hov=blue if on else PANEL2, foc=FOCUS, fg=BG if on else SOFT,
+                        hfg=BG if on else WHITE, sz=14, f='bold', sp=60, p=[10, 5, 10, 5], r=2,
+                        ol=None if on else LINE2, al='f'), w=w, va='c')
     cars = sorted({c for e in evs for c in cars_of(e)})
     places = sorted({p for e in evs for p in places_of(e)})
-    sort_row = row(kicker(_('Sort'), va='c'), sp(10),
-                   tabs(tab_id(TAB, 'rsort'), [(k, _(label)) for k, label in RALLY_SORTS], m.get('rsort') or 'default',
-                        va='c'), pad=[0, 8, 0, 0])
-    filt_row = row(tabs(tab_id(TAB, 'racc'), [(k, _(label)) for k, label in RALLY_ACCESS], m.get('racc') or 'all',
-                        va='c'), sp(10),
-                   drop('rcar', _('CAR'), m.get('rcar') or _('ANY'), 250), sp(6),
-                   drop('rplace', _('PLACE'), m.get('rplace') or _('ANY'), 200), pad=[0, 6, 0, 0])
+    label = lambda s: size(kicker(s, va='c'), w=64, va='c')
+    sort_row = row(label(_('Sort')), seg('rsort', RALLY_SORTS, m.get('rsort') or 'default', {}))
+    filt_row = row(label(_('Show')),
+                   seg('racc', RALLY_ACCESS, m.get('racc') or 'all',
+                       {'all': WHITE, 'public': GOOD, 'private': COLOUR['event'].lstrip('#')}),
+                   sp(fill=1), drop('rcar', _('CAR'), m.get('rcar'), 168), sp(6),
+                   drop('rplace', _('PLACE'), m.get('rplace'), 168), pad=[0, 6, 0, 0])
     opened = m.get('ropen')
     lst = None
     if opened == 'rcar':
-        lst = row(sp(w=236, h=1), pick_list(TAB, 'rcar', [_('ANY')] + cars,
-                                            (cars.index(m['rcar']) + 1) if m.get('rcar') in cars else 0, 330))
+        lst = row(sp(fill=1), pick_list(TAB, 'rcar', [_('ANY')] + cars,
+                                        (cars.index(m['rcar']) + 1) if m.get('rcar') in cars else 0, 330), sp(w=174, h=1))
     elif opened == 'rplace':
-        lst = row(sp(w=492, h=1), pick_list(TAB, 'rplace', [_('ANY')] + places,
-                                            (places.index(m['rplace']) + 1) if m.get('rplace') in places else 0, 200))
-    return col(sort_row, filt_row, row(lst, pad=[0, 6, 0, 0]) if lst else None), cars, places
+        lst = row(sp(fill=1), pick_list(TAB, 'rplace', [_('ANY')] + places,
+                                        (places.index(m['rplace']) + 1) if m.get('rplace') in places else 0, 260))
+    if lst is not None:
+        lst['al'], lst['pad'] = 'f', [0, 6, 0, 0]          # (across the panel: the list under its own button)
+    tools = box(col(sort_row, filt_row, lst), bg=PANEL, p=[12, 9, 12, 9], r=2, pad=[0, 8, 0, 0])
+    return tools, cars, places
 
 
 def rally_part(ig, m):
@@ -685,7 +708,7 @@ def run_part(ig, m, x):
     for r in reqs:
         sid = r.get('steamId')
         out.append(row(col(txt(r.get('name') or _('Driver'), 19, 'bold', WHITE),
-                           txt('“%s”' % r['message'], 16, 'medium', SOFT, wrap=True) if r.get('message') else None,
+                           txt('"%s"' % r['message'], 16, 'medium', SOFT, wrap=True) if r.get('message') else None,
                            fill=1, va='c'),
                        quiet(tab_id(TAB, 'answer', '%s:%s:0' % (x['id'], sid)), _('DECLINE'), va='c'), sp(8),
                        primary(tab_id(TAB, 'answer', '%s:%s:1' % (x['id'], sid)), _('ACCEPT'), va='c'),

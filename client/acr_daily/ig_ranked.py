@@ -215,11 +215,11 @@ def series_row(ig, s, info, now):
     car_line = None
     if mine:
         car = nxt.get('car') or ((a.lr_data.get(key) or {}).get('me') or {}).get('car') or a._lr_car(s['key']) or ''
-        car_line = txt('✓  ' + _('Registered with the %s') % car, 16, 'bold', GOOD)
+        car_line = txt(_('Registered with the %s') % car, 16, 'bold', GOOD)
     elif nxt and nxt['phase'] in ('signup', 'upcoming') and cars:
         car = a._lr_car(s['key']) or ''
         car_line = row(kicker(_('CAR'), va='c', pad=[0, 0, 10, 0]),
-                       btn(tab_id(TAB, 'cars', s['key']), car + '   ▾', bg=BG, hov=PANEL2, fg=WHITE, hfg=WHITE, sz=16,
+                       btn(tab_id(TAB, 'cars', s['key']), car + '   ›', bg=BG, hov=PANEL2, fg=WHITE, hfg=WHITE, sz=16,
                            f='semi', p=[12, 4, 12, 4], r=2, ol=LINE2))
     mid = col(title,
               txt('  ·  '.join(cars), 16, 'medium', FG2, wrap=True, pad=[0, 4, 0, 0]),
@@ -234,7 +234,7 @@ def series_row(ig, s, info, now):
     if not nxt:
         act = None
     elif mine:
-        act = hairline_chip('✓  ' + _('REGISTERED'), GOOD)
+        act = hairline_chip(_('REGISTERED'), GOOD)
     elif nxt['phase'] == 'signup':
         act = primary(tab_id(TAB, 'register', _key_arg(key)), _('REGISTER  ›'))
     elif nxt['phase'] == 'upcoming':
@@ -279,7 +279,7 @@ def special_card(ig, spc, now):
     prize = (_('%d credits for every driver who finishes') % spc['prize']) if spc.get('prize') else None
     n = spc.get('signups') or 0
     if phase == 'signup' and spc.get('signedUp'):
-        act = row(hairline_chip('✓  ' + _('REGISTERED'), GOOD), sp(12), quiet(tab_id(TAB, 'withdraw', _key_arg(key)), _('WITHDRAW'), va='c'),
+        act = row(hairline_chip(_('REGISTERED'), GOOD), sp(12), quiet(tab_id(TAB, 'withdraw', _key_arg(key)), _('WITHDRAW'), va='c'),
                   va='c')
     elif phase == 'signup':
         act = btn(tab_id(TAB, 'register', _key_arg(key)), _('REGISTER  ›'), bg=SP_COLOUR, hov=WHITE, fg=SP_INK, hfg=BG, sz=20,
@@ -567,7 +567,7 @@ def results_list(ig, info):
             you, fg = '–', MUTED
         series = row(logo(s['series'], 64, 36) and size(logo(s['series'], 64, 36), pad=[0, 0, 10, 0]),
                      txt(a._lr_series_name(s['series']), 17, 'semi', SOFT, va='c'))
-        out.append(box(row(cell(('✓ ' if mine else '') + when, 200, f='bold', fg=GOOD if mine else WHITE),
+        out.append(box(row(cell(('• ' if mine else '') + when, 200, f='bold', fg=GOOD if mine else WHITE),
                            size(series, w=320), cell(s.get('rally') or '', 200),
                            cell(str(s.get('drivers') or 0), 120, j=2), sp(30), size(win, fill=1),
                            cell(you, 180, f='bold', fg=fg),

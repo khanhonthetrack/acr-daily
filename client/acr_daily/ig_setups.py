@@ -9,7 +9,7 @@ import threading
 import time
 
 from . import gear, setups
-from .i18n import _
+from .i18n import _, n_
 from .ingamekit import (BG, COLOUR, LINE2, MUTED, PAGE_W, PANEL, PANEL2, SOFT, WHITE, box, btn, col, edit, empty,
                         pick_list, primary, quiet, row, scroll, size, sp, stage_name, tab_id, txt)
 
@@ -207,7 +207,10 @@ def _toggle(arg, label, on):
 
 def _row(x, on):
     where = x.get('track') and _('this stage') or (x.get('surface') or _('any stage'))
-    line = '%s · %s · %d ▲ · %d ↓' % ((x.get('author') or {}).get('name') or '?', where, x.get('votes', 0), x.get('downloads', 0))
+    # (in words: the game's font has no ▲ or ↓, they showed as "?", the user 29 Nov 2026)
+    votes, dls = x.get('votes', 0) or 0, x.get('downloads', 0) or 0
+    line = '%s · %s · %s · %s' % ((x.get('author') or {}).get('name') or '?', where,
+                                  n_('%d vote', '%d votes', votes) % votes, n_('%d download', '%d downloads', dls) % dls)
     return btn(tab_id(TAB, 'setpick', x['code']), c=col(txt(x['title'], 19, 'semi', WHITE),
                                                          txt(line, 15, 'medium', MUTED)),
                bg=PANEL2 if on else PANEL, hov=PANEL2, p=[16, 10, 16, 10], pad=[0, 0, 0, 4], al='f')
@@ -245,7 +248,7 @@ def _card(ig, x):
     n = len(((d or {}).get('data') or {}).get('by') or {})
     count = txt(_('%d settings') % n if d else _('Couldn\'t load its settings.') if s['detail'].get(x['code']) is False
                 else _('Loading its settings…'), 15, 'medium', MUTED, pad=[0, 10, 0, 0])
-    use = (primary(tab_id(TAB, 'setunuse', x['code']), _('USED ✓  (TAKE OFF)')) if used else
+    use = (primary(tab_id(TAB, 'setunuse', x['code']), _('USED  (TAKE OFF)')) if used else
            primary(tab_id(TAB, 'setuse', x['code']), _('USE ON THIS STAGE') if x.get('track') else _('USE')))
     more = row(quiet(tab_id(TAB, 'setfile', x['code']), _('SAVE FILE')), sp(8),
                quiet(tab_id(TAB, 'setcopy', x['code']), _('COPY LINK')), sp(8),

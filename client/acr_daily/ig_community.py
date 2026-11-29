@@ -523,11 +523,11 @@ def livery_card(ig, lv, st):
             buttons.append(quiet(tab_id(TAB, 'lvgo', lv['id']), LV_BUTTON[st] + '  ›'))
         else:
             buttons.append(primary(tab_id(TAB, 'lvgo', lv['id']), LV_BUTTON[st] + '  ›'))
-    rate = _('YOUR VOTE %s  ›') % ('★' * int(lv['mine'])) if lv.get('mine') else _('RATE IT  ›')
+    rate = _('YOUR VOTE %d / 5  ›') % int(lv['mine']) if lv.get('mine') else _('RATE IT  ›')
     buttons.append(link(tab_id(TAB, 'lvrate', lv['id']), rate, pad=[24 if buttons else 0, 0, 0, 0], va='c'))
     stars = None
     if str(_mem(ig).get('rate')) == str(lv['id']):   # (the window's menu of 1 to 5 stars)
-        stars = row(*[quiet(tab_id(TAB, 'lvvote', '%s/%d' % (lv['id'], n)), '%s%s   %d' % ('★' * n, '☆' * (5 - n), n),
+        stars = row(*[quiet(tab_id(TAB, 'lvvote', '%s/%d' % (lv['id'], n)), '%d / 5' % n,
                             pad=[0 if n == 5 else 8, 0, 0, 0]) for n in (5, 4, 3, 2, 1)], pad=[0, 12, 0, 0])
     body = col(txt(desc, 17, 'medium', SOFT, wrap=True) if desc else None,
                txt('   ·   '.join(info), 15, 'medium', MUTED, wrap=True, pad=[0, 6, 0, 0]),

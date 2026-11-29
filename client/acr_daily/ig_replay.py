@@ -147,7 +147,7 @@ def the_list(ig, rows, sel):
         on = sel is not None and r['file'] == sel['file']
         badges = row(chip(_('LIVE'), bg=GOOD.lstrip('#'), fg='0A0A0B', va='c') if r.get('rid') else None,
                      chip(_('SENT'), bg=PANEL2.lstrip('#'), pad=[6, 0, 0, 0], va='c') if r.get('code') else None,
-                     chip('★', bg=ACC.lstrip('#'), pad=[6, 0, 0, 0], va='c') if r.get('star') else None,
+                     chip(_('STARRED'), bg=ACC.lstrip('#'), pad=[6, 0, 0, 0], va='c') if r.get('star') else None,
                      chip(_('FROM %s') % (r.get('driver') or '?').upper(), bg=PANEL2.lstrip('#'), pad=[6, 0, 0, 0], va='c')
                      if not r.get('mine', True) else None)
         inside = row(size(box(None, bg=ACC if on else '-'), w=4, va='f'), sp(10),
@@ -213,7 +213,7 @@ def rule_line():
 
 
 def check_line(ok, words):
-    return row(txt('✓' if ok else '–', 20, 'bold', GOOD if ok else WARN, va='c'), sp(10),
+    return row(txt(_('OK') if ok else '–', 20, 'bold', GOOD if ok else WARN, va='c'), sp(10),
                txt(words, 16, 'medium', SOFT if ok else FG2, wrap=True, va='c', fill=1), pad=[0, 4, 0, 0])
 
 

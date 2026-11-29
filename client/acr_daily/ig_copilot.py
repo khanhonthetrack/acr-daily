@@ -75,7 +75,7 @@ def _stage_card(d):
     done = lambda r: _('done') if tries.get(r) else _('not yet')
     if d.get('revealed') and d.get('stage'):
         s = d['stage']
-        mark = box(txt('✓', 52, 'bold', GOOD, j=1), bg=PANEL2, p=[26, 4, 26, 4], va='c')
+        mark = box(txt('OK', 40, 'bold', GOOD, j=1), bg=PANEL2, p=[26, 4, 26, 4], va='c')
         title = (s.get('menuName') or s.get('stageName') or '').upper()
         sub = ' · '.join(x for x in (s.get('rally'), s.get('car'), s.get('weatherLabel'), s.get('timeLabel')) if x)
     else:
@@ -164,7 +164,7 @@ def _lobby_part(ig, cp, d):
     private = bool(m.get('private'))
 
     def pick(key, label, on, done=False):
-        return btn(tab_id(TAB, 'role' if key in ROLE_NAMES else 'priv', key), label + ('  ✓' if done else ''),
+        return btn(tab_id(TAB, 'role' if key in ROLE_NAMES else 'priv', key), label + ('  •' if done else ''),
                    bg=WHITE if on else '-', hov=ACC, fg=BG if on else SOFT, hfg=WHITE, sz=17, f='bold', sp=60,
                    p=[18, 7, 18, 7], r=2, ol=None if on else LINE2, pad=[8, 0, 0, 0])
     from . import ig_casual
@@ -273,7 +273,7 @@ def settings_panel(ig):
     keys = row(choice('key', 'next', c['key'], True), sp(16),
                choice('setbtn', None, _('PRESS IT NOW…') if capturing else button_name(c['button']), bool(capturing)),
                sp(6), choice('clearbtn', None, _('CLEAR'), False) if c['button'] else None, va='c')
-    volume = row(choice('gain', '-', '−', False), size(txt('%d %%' % round(c['gain'] * 100), 18, 'bold', WHITE, j=1), w=80,
+    volume = row(choice('gain', '-', '-', False), size(txt('%d %%' % round(c['gain'] * 100), 18, 'bold', WHITE, j=1), w=80,
                                                          va='c'), choice('gain', '+', '+', False))
     mic_name = c['mic'] or _('DEFAULT')
     microw = row(choice('mic', 'next', mic_name + '  ›', False), sp(10),
@@ -282,7 +282,7 @@ def settings_panel(ig):
     lvl = cp.mic_level() if cp is not None else None
     meter = size(box(size(box(None, bg=GOOD if (lvl or 0) < 0.8 else SLOW, r=2), w=max(2, int(380 * min(1.0, lvl or 0.0))), h=14),
                      bg=LINE2, r=2), w=380, h=14, va='c')
-    mgain = row(choice('micgain', '-', '−', False), size(txt('%d %%' % round(c['micgain'] * 100), 18, 'bold', WHITE, j=1), w=80,
+    mgain = row(choice('micgain', '-', '-', False), size(txt('%d %%' % round(c['micgain'] * 100), 18, 'bold', WHITE, j=1), w=80,
                                                          va='c'), choice('micgain', '+', '+', False), sp(20), meter, va='c')
     return panel(_('CODRIVER voice'),
                  setting(_('Microphone'), _('Click to go through the microphones; TEST shows its level.'), under=microw),
@@ -480,7 +480,7 @@ def _driver_bar(cp, full=False):
         gap = ds.get('gap')
         parts = [txt(fmt_ms(ms), 26, 'bold', 'FFFFFF')]
         if gap is not None:
-            parts.append(txt('%s%.2f' % ('+' if gap >= 0 else '−', abs(gap) / 1000.0) + '  ' + _('vs leader'), 17, 'bold',
+            parts.append(txt('%s%.2f' % ('+' if gap >= 0 else '-', abs(gap) / 1000.0) + '  ' + _('vs leader'), 17, 'bold',
                              SLOW if gap > 0 else GOOD, va='c', pad=[14, 0, 0, 0]))
         parts.append(txt('%d %%' % ds['pct'], 15, 'semi', 'D4D4D8', va='c', pad=[14, 0, 0, 0]))
         return box(row(*parts, va='c'), bg=NAVY, a=0.9, p=[14, 5, 14, 5])
@@ -518,7 +518,7 @@ def _notes(cp):
     parts = _broadcast(cp)
     moving = parts is not None and _car_running(cp) == 'running'
     mine_on = cp.game_codriver_off() is False
-    foot = None if moving else box(txt(_('↑ ↓  one note   ·   ← →  five'), 13, 'semi', 'D4D4D8'), bg=NAVY, a=0.85,
+    foot = None if moving else box(txt(_('UP / DOWN  one note   ·   LEFT / RIGHT  five'), 13, 'semi', 'D4D4D8'), bg=NAVY, a=0.85,
                                    p=[14, 4, 14, 4])
     warn = _warning(cp, mine_on) if mine_on or not moving else None
     dial, bar = parts if parts is not None else (None, None)

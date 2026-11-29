@@ -772,6 +772,10 @@ class NoButtonToPress(unittest.TestCase):
         j = mock.Mock(state='armed', approaching=False)
         a.drive_target = 'league'
         a.league_run = {'ev': {'rules': {'assists': 'off'}}, 'judge': j}
+        # (off for now, FORCE_AIDS: the forced aids read as off while the car kept them, the user 29 Nov 2026; the
+        # check must read the game's own)
+        self.assertFalse(a.aids_to_force())
+        a.FORCE_AIDS = True
         self.assertTrue(a.aids_to_force())
         j.state = 'running'
         self.assertFalse(a.aids_to_force())

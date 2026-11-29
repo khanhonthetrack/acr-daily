@@ -54,7 +54,7 @@ def overlay(ig):
     head = box(row(txt(_('CHAT'), 15, 'bold', 'FFFFFF', sp=120, va='c'), sp(fill=1),
                    txt(_('T or click to write · PgUp / PgDn scroll') if not m.get('typing') else _('Enter send · Esc cancel'),
                        12, 'semi', 'FFFFFF', va='c'), sp(10),
-                   btn('chat:off', _('TURN OFF') + '  ✕', bg=NAVY, hov='FFFFFF', fg='FFFFFF', hfg=NAVY, sz=12, f='bold',
+                   btn('chat:off', _('TURN OFF') + '  ×', bg=NAVY, hov='FFFFFF', fg='FFFFFF', hfg=NAVY, sz=12, f='bold',
                        p=[8, 2, 8, 2], r=2, va='c')),
                bg=LIVE_C, p=[12, 4, 8, 4])
     out = []
