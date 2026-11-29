@@ -2962,6 +2962,11 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
                 'weather': ch.get('weatherGame'), 'start': ch.get('startSeconds'), 'rules': ch.get('weekend'),
                 'known': sorted(known) if known is not None else None, 'until': time.time() + OFFICIAL_WAIT_S,
                 'practice': bool(practice)}
+        try:                       # (the car's setup at the line, for COMMUNITY › SETUPS' SHARE MY SETUP: setups.py)
+            from . import setups
+            setups.remember(item['carId'], item['stageId'])
+        except Exception:
+            pass
         setup = (self._held_by(kind).get(slot) or {}).get('ingame_setup')
         if setup:                  # set up in the running game: the stage as the game runs it, checked now (ingamedrive.py)
             live = ingamedrive.live_setup()

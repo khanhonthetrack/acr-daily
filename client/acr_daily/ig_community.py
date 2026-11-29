@@ -266,18 +266,23 @@ def action(a, it, st):
 def page(ig):
     a = ig.app
     v = view(ig)
-    cat = a.community_cat
+    on_setups = bool(_mem(ig).get('setups_on'))     # (SETUPS: the game's pages only, ig_setups.py)
+    cat = 'setups' if on_setups else a.community_cat
     head = _head()
-    cats = tabs(tab_id(TAB, 'cat'), [(k, '%s  %d' % (label, a._cat_count(k))) for k, label in CATEGORIES], cat,
-                pad=[0, 18, 0, 18])
-    body = _liveries(ig, v) if cat == 'liveries' else _tracks(ig, v, cat)
+    items = [(k, '%s  %d' % (label, a._cat_count(k))) for k, label in CATEGORIES] + [('setups', _('SETUPS'))]
+    cats = tabs(tab_id(TAB, 'cat'), items, cat, pad=[0, 18, 0, 18])
+    if on_setups:
+        from . import ig_setups
+        body = ig_setups.part(ig)
+    else:
+        body = _liveries(ig, v) if cat == 'liveries' else _tracks(ig, v, cat)
     return col(head, cats, body)
 
 
 def _head():
     photo = _pic('community', PAGE_W, 150)
     words = col(sp(h=1, fill=1), txt(_('COMMUNITY'), 34, 'bold', WHITE, sp=60, sh=True),
-                txt(_('Tracks, cars and liveries made by the community'), 18, 'semi', SOFT, sh=True),
+                txt(_('Tracks, cars, liveries and setups from the community'), 18, 'semi', SOFT, sh=True),
                 pad=[26, 14, 26, 16], al='f', va='f')
     return stack(img(photo, PAGE_W, 150), words) if photo else box(words, bg=PANEL)
 
@@ -626,6 +631,13 @@ def _manager_and_relaunch(a, it, man, relaunch=False):
     a.community_manager(it, man)
 
 
+def text(ig, field, words):
+    """Words typed in a box of the page: SETUPS' (its name, notes, a code: ig_setups.py)."""
+    if field.startswith('set'):
+        from . import ig_setups
+        ig_setups.text(ig, field, words)
+
+
 def click(ig, action_, arg):
     a, m = ig.app, _mem(ig)
     m['dirty'] = True
@@ -634,7 +646,12 @@ def click(ig, action_, arg):
         return
     if action_ in ('car', 'sort'):
         m['lv_upto'] = None                  # (another car / order: from its first ones again)
+    if action_.startswith('set'):                 # (SETUPS' own: ig_setups.py)
+        from . import ig_setups
+        ig_setups.click(ig, action_, arg)
+        return
     if action_ == 'cat':
+        m['setups_on'] = arg == 'setups'
         if arg in dict(CATEGORIES):
             a.community_select(arg)
             m.pop('tools', None)

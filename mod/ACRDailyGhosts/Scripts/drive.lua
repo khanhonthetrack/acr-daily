@@ -260,6 +260,9 @@ steps[7] = function(t)
         car_damage = {parts = type(job.setup.damage) == "table" and job.setup.damage or nil, whole = whole, n = job.n,
                       tell = job.tell, at = t, index = 0}
     end
+    -- (a setup the driver picked for this car and stage, SETUPS: put on the car once it is there, setup_preload)
+    local cs = job.setup.carSetup
+    if type(cs) == "table" and type(cs.by) == "table" then car_setup = {data = cs, n = job.n, at = t} end
     job.tell("drive", string.format("%s ok", job.n))
     job = nil
     return true
@@ -276,6 +279,7 @@ end
 -- back to 100 -> 0). Written alone, the life points stay but the states don't. It works on the start line (no Service
 -- Park needed) and at a Service Park (before the player repairs anything: their repairs then go on top).
 car_damage = nil                 -- {parts, n, tell, at, index (the calendar's stage it is for, or nil)}
+car_setup = nil                  -- {data, n, at, seen, seen_t}: a picked setup waiting for the car (setup_preload)
 local DAMAGE_WAIT_S = 2.0        -- the new car this long before it is touched (it is being made)
 local DAMAGE_GIVE_UP_S = 1800    -- no next stage by then: not done
 local CAR_STILL_KMH = 2.0        -- on the start line, the car still standing (before it drives to the start)
@@ -935,7 +939,70 @@ local function on_load(which, self, s)
     LOAD.said[which] = string.format("%d/%d", st.set, st.set + st.skipped)
 end
 
+-- SETUPS (the app's COMMUNITY › SETUPS, client acr_daily/setups.py; the user, 29 Nov 2026): the car's setup read from the
+-- game, or a shared one put on it, the game's own way (the setup component's snapshot: stored, read or written by path,
+-- loaded back), on a stage's start line or at a Service Park. The answer goes to ingame-carsetup.json:
+-- {v, n, at, what = "read" | "put", ok, why?, setup = {id, n, by} (read), set, skipped (put)}.
+local SETUP_FILE = (os.getenv("APPDATA") or ".") .. "\\ACR Daily\\ingame-carsetup.json"
+-- (_G.ACRDAILY_SETUP_JOB: {what, data, n, comp} while its store call runs; global, as the hooks call the newest copy of
+-- this module and a dev reload or a probe may have made another since)
+
+local function setup_answer(t)
+    t.v, t.at = 1, os.time()
+    pcall(function()
+        local h = assert(io.open(SETUP_FILE .. ".tmp", "w"))
+        h:write(to_json(t))
+        h:close()
+        os.remove(SETUP_FILE)
+        assert(os.rename(SETUP_FILE .. ".tmp", SETUP_FILE))
+    end)
+end
+
+local function setup_job(what, n, data)
+    local pc = UEHelpers.GetPlayerController()
+    local comp = pc and setup_comp(pc)
+    if not comp then
+        setup_answer({n = n, what = what, ok = false, why = "no car (on a start line or at a Service Park)"})
+        return "no car"
+    end
+    _G.ACRDAILY_SETUP_JOB = {what = what, data = data, n = n, comp = comp:GetAddress()}
+    local ok, e = pcall(function() comp:ClientStoreSnapshot() end)
+    local job = _G.ACRDAILY_SETUP_JOB
+    _G.ACRDAILY_SETUP_JOB = nil
+    if not ok or not job.done then
+        setup_answer({n = n, what = what, ok = false, why = ok and "the game gave no setup" or tostring(e)})
+        return "failed"
+    end
+    setup_answer(job.done)
+    log("setup %s: %s", what, job.done.ok and "ok" or tostring(job.done.why))
+    return job.done.ok and "ok" or "failed"
+end
+
+--- the car's setup, read (the app's SHARE MY SETUP)
+function D.read_setup(n) return setup_job("read", n) end
+--- a setup ({id?, by = {<path> = <value>}}) put on the car (the app's USE, and DRIVE's preload)
+function D.put_setup(n, data) return setup_job("put", n, data) end
+
+local function on_setup_job(self, s)
+    local job = _G.ACRDAILY_SETUP_JOB
+    if self:get():GetAddress() ~= job.comp then return end
+    if job.what == "read" then
+        local got = setup_read(s)
+        job.done = {n = job.n, what = "read", ok = got.n > 0, why = (got.n == 0) and "an empty setup" or nil, setup = got}
+        return
+    end
+    local st = {set = 0, skipped = 0}
+    setup_write(s, job.data, st)
+    self:get():ClientLoadSnapshot(s)
+    job.done = {n = job.n, what = "put", ok = st.set > 0, why = (st.set == 0) and "none of its settings fit this car" or nil,
+                set = st.set, skipped = st.skipped}
+end
+
 local function on_stored(which, self, param)
+    if which == "setup" and rawget(_G, "ACRDAILY_SETUP_JOB") then
+        on_setup_job(self, param:get())
+        return
+    end
     if LOAD then
         local pc = UEHelpers.GetPlayerController()
         local comp = comp_of(pc, which)
@@ -1037,9 +1104,33 @@ function D.finish_tick()
     end
 end
 
+-- The setup the driver picked (SETUPS) put on the car DRIVE made, once it is there and has stood a moment (the Service
+-- Park's or the start line's car: the setup component is the player's, either way), as the carried damage waits.
+local function setup_preload(t)
+    local d = car_setup
+    if not d then return end
+    if t - d.at > DAMAGE_GIVE_UP_S then car_setup = nil return end
+    local okw, w = pcall(UEHelpers.GetWorld)
+    local name = okw and w and w:IsValid() and w:GetFullName() or ""
+    if name == "" or name:find("MainMenu", 1, true) then d.seen = nil return end
+    local pc = UEHelpers.GetPlayerController()
+    local pawn = pc and pc.Pawn
+    if not (pawn and pawn:IsValid()) then return end
+    local at = pawn:GetAddress()
+    if d.seen ~= at then d.seen, d.seen_t = at, t return end
+    if t - d.seen_t < DAMAGE_WAIT_S or car_damage then return end   -- (the carried car first: it brings its own setup)
+    car_setup = nil
+    log("DRIVE %s: the setup picked put on the car: %s", tostring(d.n), tostring(D.put_setup(d.n, d.data)))
+end
+
 --- every frame (appui.lua)
 function D.tick(t)
     pcall(dress, t)
+    local oks, es = pcall(setup_preload, t)
+    if not oks then
+        log("setup: %s", tostring(es))
+        car_setup = nil
+    end
     local okd, ed = pcall(restore_damage, t)
     if not okd then
         log("damage: %s", tostring(ed))

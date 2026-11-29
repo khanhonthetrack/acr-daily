@@ -74,6 +74,8 @@ import { normCode } from './leagues.js';
 import { adminDeleteRally, bannerResponse, leagueDiscordTick, leaguesApi, removeBanner, replayStageTime } from './leaguesapi.js';
 import { adminAccept, adminReplays, replaysApi } from './replays.js';
 import { replayPage } from './replaypage.js';
+import { setupsApi } from './setups.js';
+import { setupPage, setupsPage } from './setupspage.js';
 import { publicApi } from './publicapi.js';
 import { EMBED_HEADERS, embedPage } from './embeds.js';
 import { developersPage } from './developerspage.js';
@@ -1877,6 +1879,14 @@ async function route(req, env, ctx, L) {
       const res = await replaysApi(req, env, path, url, await playerFrom(req, env), Date.now(), replayDeps(req, env, url));
       if (res) return res;
     }
+    if (path === '/api/setups' || path.startsWith('/api/setups/')) {   // SETUPS: car setups shared (src/setups.js)
+      if (req.method === 'POST' && !sameSite(req, url) && !(req.headers.get('Authorization') || '').startsWith('Bearer ')) return err('not from this site', 403);
+      const res = await setupsApi(req, env, path, url, await playerFrom(req, env), Date.now(), { json, err, admin: isAdmin(req, env) });
+      if (res) return res;
+    }
+    if (path === '/setups') return html(inLang(L, () => setupsPage()));                  // the setups, listed (src/setupspage.js)
+    const setm = path.match(/^\/setups\/([a-z0-9]{10})$/);
+    if (setm) return html(inLang(L, () => setupPage(setm[1])));                          // one setup: its settings, the file
     const rpm = path.match(/^\/r\/([a-z0-9]{10})$/);   // a replay's page: the run on the stage's map (src/replaypage.js)
     if (rpm) {        // (a public one's driver, stage and time in the page's meta: its link shows them where it is posted)
       const meta = await env.DB.prepare(`SELECT f.track, f.car, f.fin_ms, f.penalty_ms, f.status, f.public, p.name FROM replay_files f

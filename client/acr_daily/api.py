@@ -238,6 +238,30 @@ class Api:
         """A steward's request answered: no replay of that stage on this PC."""
         return self._req('POST', '/api/replays/requests/%d/none' % int(request_id), {}, auth=True, timeout=10)
 
+    # ---------------------------------------------------------------- SETUPS (server src/setups.js, setups.py)
+
+    def setups(self, car=None, track=None, surface=None, q=None, sort='top', mine=False):
+        """The public setups for a car (and a stage: its own and the any-stage ones of its surface); mine: my own."""
+        import urllib.parse
+        p = {k: v for k, v in (('car', car), ('track', track), ('surface', surface), ('q', q), ('sort', sort)) if v}
+        if mine:
+            p['mine'] = '1'
+        return self._req('GET', '/api/setups?' + urllib.parse.urlencode(p), auth=True, timeout=10).get('setups') or []
+
+    def setup(self, code):
+        """One setup, its settings too (a private one by its code)."""
+        return self._req('GET', '/api/setups/%s' % code, auth=True, timeout=10)['setup']
+
+    def setup_share(self, body):
+        """{car, track?, surface?, title, notes?, data, public} -> {code}."""
+        return self._req('POST', '/api/setups', body, auth=True, timeout=15)
+
+    def setup_vote(self, code, up=True):
+        return self._req('POST', '/api/setups/%s/vote' % code, {'up': bool(up)}, auth=True, timeout=10)
+
+    def setup_delete(self, code):
+        return self._req('POST', '/api/setups/%s/delete' % code, {}, auth=True, timeout=10)
+
     def replay_meta(self, code):
         return self._req('GET', '/api/replays/%s' % code, auth=True, timeout=10)
 

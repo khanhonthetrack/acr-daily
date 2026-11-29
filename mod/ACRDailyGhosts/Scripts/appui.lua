@@ -1482,6 +1482,16 @@ function M.tick(t)
             local ok, e = pcall(drive.to_menu)
             if not ok then print("[ACRDailyApp] menu: " .. tostring(e) .. "\n") end
         end
+        -- "readsetup" / "putsetup": the car's setup read from the game, or a shared one put on it (SETUPS: drive.lua
+        -- read_setup / put_setup, the answer in ingame-carsetup.json)
+        if not first and cmd["do"] == "readsetup" and drive and drive.read_setup then
+            local ok, e = pcall(drive.read_setup, cmd.n)
+            if not ok then print("[ACRDailyApp] setup: " .. tostring(e) .. "\n") end
+        end
+        if not first and cmd["do"] == "putsetup" and drive and drive.put_setup and type(cmd.setup) == "table" then
+            local ok, e = pcall(drive.put_setup, cmd.n, cmd.setup)
+            if not ok then print("[ACRDailyApp] setup: " .. tostring(e) .. "\n") end
+        end
         if not first and cmd["do"] == "drive" then
             if not drive then
                 tell("drive", tostring(cmd.n) .. " error no drive.lua")

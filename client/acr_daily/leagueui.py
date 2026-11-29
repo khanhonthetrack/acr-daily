@@ -1590,6 +1590,11 @@ class LeaguesUI:
         # the whole car at the line too (body, panels, scratches, lights, wear, tyres), kept on this PC: the next stage
         # set up again from here gets it all, not only the parts' life points (leagues.keep_car)
         whole = ingamedrive.read_finish_car()
+        try:                                       # (its setup at the line, for SETUPS' SHARE MY SETUP: setups.py)
+            from . import setups
+            setups.remember(run['car']['id'], ev['stages'][k].get('stageId'))
+        except Exception:
+            pass
         if whole is not None:
             if leagues.keep_car(ev['id'], k, whole):
                 waiting.note('league:%d:%d: the whole car at the finish kept' % (ev['id'], k))

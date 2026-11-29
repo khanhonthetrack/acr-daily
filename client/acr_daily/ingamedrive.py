@@ -32,8 +32,18 @@ def setup_of(stages, car_id, rules=None, tail=False):
         out.append({'track': st['stage'], 'day': int(st['day']), 'service': bool(st.get('service')),
                     'weather': rallyweekend.WEATHERS.index(st['weather']), 'start': float(st['start']),
                     'wet': rallyweekend.WETNESS.get(st['weather'], 0.0)})
-    return {'preset': preset, 'car': str(car_id), 'stages': out, 'rules': rallyweekend.rule_values(rules),
-            'opponents': 1, 'order_type': 1, 'order': 1}
+    setup = {'preset': preset, 'car': str(car_id), 'stages': out, 'rules': rallyweekend.rule_values(rules),
+             'opponents': 1, 'order_type': 1, 'order': 1}
+    # the setup the driver picked for this car (and the first stage), COMMUNITY › SETUPS: put on the car once DRIVE has
+    # made it (drive.lua setup_preload)
+    try:
+        from . import setups
+        got = setups.picked(str(car_id), stages[0]['stage'] if stages else None)
+    except Exception:
+        got = None
+    if got:
+        setup['carSetup'] = got['setup']
+    return setup
 
 
 def daily_stages(ch):
