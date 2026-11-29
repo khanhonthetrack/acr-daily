@@ -170,7 +170,7 @@ test('a cup: its matches hidden until the whole cup is over (every round races t
   assert.equal(over.stages[0].name, 'Afon Biga');
 });
 
-test('a cup that draws each round\'s stages: a round over, its stage names and weather shown; the times until the cup is over', async () => {
+test('a cup that draws each round\'s stages: a round over, its stage names, weather and results shown; the time of day until the cup is over', async () => {
   const { cupsApi, cupsTick } = await import('../src/cups.js');
   const { LIMITS } = await import('../src/leagues.js');
   const { env, db } = fakeD1();
@@ -202,13 +202,14 @@ test('a cup that draws each round\'s stages: a round over, its stage names and w
   const now1 = now0 + 169 * 3600000;
   db.prepare("UPDATE league_events SET closes = ? WHERE league_id = 'drawcup1'").run(now1 - LIMITS.graceMs - 1);
   assert.deepEqual((await cupsTick(env, now1)).map((d) => d.did), ['round 2']);
-  assert.deepEqual(hideOfRound(1), [{ weather: false, times: true, stages: false }]);
+  assert.deepEqual(hideOfRound(1), [{ weather: false, times: true, stages: false, results: false }]);   // (its results show: the round is over)
   assert.deepEqual(hideOfRound(2), [ALL]);
   v = await view(now1 + 1000);
   const [r1, r2] = v.roundStages;
   assert.ok(r1.stages.every((s) => s.name && s.weather && s.time === null), `round 1 shown, its times not: ${JSON.stringify(r1.stages)}`);
   assert.ok(r2.stages.every((s) => s.name === null && s.weather === null && s.time === null), 'round 2 still hidden');
   assert.equal(v.revealed, false);
+  assert.ok(v.matches.filter((m) => m.round === 1).every((m) => m.a.totalMs !== undefined), 'round 1 matches shown');
   // a cup racing the same stages every round: nothing shown before the end (the test above)
 });
 

@@ -50,6 +50,11 @@ const shownView = (v) => v && { ...v, stages: false, weather: false };
 const roundRevealStmt = (env, cupId, round) => env.DB.prepare(`UPDATE league_events
   SET hide = json_set(hide, '$.stages', json('false'), '$.weather', json('false'))
   WHERE hide IS NOT NULL AND id IN (SELECT event_id FROM cup_matches WHERE cup_id = ? AND round = ? AND event_id IS NOT NULL)`).bind(cupId, round);
+/** The statement showing a finished round's results (times, totals, positions) on its matches, in every cup: the round is
+ *  over, nobody can hotlap it for the match (the time of day stays hidden: a later round may race the same stages). */
+const roundResultsStmt = (env, cupId, round) => env.DB.prepare(`UPDATE league_events
+  SET hide = json_set(hide, '$.results', json('false'))
+  WHERE hide IS NOT NULL AND id IN (SELECT event_id FROM cup_matches WHERE cup_id = ? AND round = ? AND event_id IS NOT NULL)`).bind(cupId, round);
 
 export const CUP = {
   sizes: [4, 8, 16, 32, 64, 128], maxFee: 1000, roundHours: [12, 24, 48, 72], perOwner: 3, startWithinDays: 30,
@@ -353,7 +358,9 @@ export async function cupsApi(req, env, path, me, sameOrigin, now, { json, err }
     const v = viewHide(h, { knows });
     // each match's totals as they stand (the standings of its event), the whole cup in one look
     const rows0 = ma.results.length ? await holderRows(env, c.id, now) : new Map();
-    const rows = v && v.results ? new Map([...rows0].map(([k, r]) => [k, maskRows(r, me ? me.steam_id : null)])) : rows0;
+    // a round that is over shows its results (the next round is under way: nobody can hotlap it any more)
+    const over = (x) => x.round < c.round;
+    const rows = new Map([...rows0].map(([k, r]) => [k, v && v.results && !over(ma.results.find((x) => x.event_id === k) || {}) ? maskRows(r, me ? me.steam_id : null) : r]));
     const totals = new Map(ma.results.filter((x) => x.event_id).map((x) => [x.id, rows.get(x.event_id)]));
     const side0 = (sid, rows) => {
       if (!sid) return null;
@@ -366,7 +373,7 @@ export async function cupsApi(req, env, path, me, sameOrigin, now, { json, err }
     const nside = (n, x) => {
       if (!n) return null;
       const res = x.event_id ? nationResult(rows0.get(x.event_id) || [], x.a, x.b, driversOf, nat.plusS, names) : [];
-      const t = res.find((y) => y.id === n), blind = !!(v && v.results), mine = (s) => !!me && s === me.steam_id;
+      const t = res.find((y) => y.id === n), blind = !!(v && v.results) && !over(x), mine = (s) => !!me && s === me.steam_id;
       const ds = t ? t.drivers : (driversOf.get(n) || []).map((s) => ({ steamId: s, name: names.get(s), status: null, totalMs: null, done: 0 }));
       const seedOf = who.get((driversOf.get(n) || [])[0]);
       return { steamId: n, nation: n, name: nationName(n), country: n, seed: seedOf ? seedOf.seed : null,
@@ -780,6 +787,7 @@ export async function cupsTick(env, now, opensAt = now) {
         ...roundStmts(env, c, spec, c.round + 1, rounds, next, names, now, opensAt, ...went, teams),
         // the round just over: its stage names and weather for everyone (a cup that draws each round's stages)
         ...(JSON.parse(c.spec).draw ? [roundRevealStmt(env, c.id, c.round)] : []),
+        roundResultsStmt(env, c.id, c.round),             // ... and everyone's times, whatever the cup draws
       ]);
       out.push({ cup: c.id, did: `round ${c.round + 1}` });
       continue;
