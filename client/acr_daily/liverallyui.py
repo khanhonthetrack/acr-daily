@@ -178,8 +178,16 @@ class LiveRallyUI:
             _c().ui(self.root, self._lr_set_info, r, msg, t0, time.time())
         threading.Thread(target=go, daemon=True).start()
 
+    @staticmethod
+    def _lr_same(a, b):
+        """Two answers of the server alike but for its clock ('now'): nothing to draw again (a page made again on every
+        poll flickered: the user, 29 Nov 2026; the countdowns tick on their own, _lr_cd)."""
+        strip = lambda x: {k: v for k, v in x.items() if k != 'now'} if isinstance(x, dict) else x   # noqa: E731
+        return strip(a) == strip(b)
+
     def _lr_set_info(self, r, msg, t0, t1):
         self._lr_busy.discard('info')
+        before = (self.lr_info, self.lr_msg, self.lr_sel)
         if r is None:
             self.lr_msg = msg
         else:
@@ -190,7 +198,8 @@ class LiveRallyUI:
                 self.lr_sel, self.lr_tab = liverally.pick(r, self.lr_clock.now_ms()), None
             for key in {self.lr_sel, self._lr_mine()} - {None}:
                 self._lr_poll(key)
-        self._render_lr()
+        if not (self._lr_same(before[0], self.lr_info) and before[1:] == (self.lr_msg, self.lr_sel)):
+            self._render_lr()
 
     def _lr_poll(self, key):
         """One session again (its sign-ups, start list, queues and my next start)."""
@@ -211,6 +220,7 @@ class LiveRallyUI:
 
     def _lr_set_session(self, key, r, msg, t0=None, t1=None):
         self._lr_busy.discard(key)
+        before = (self.lr_data.get(key), self.lr_msg)
         if r is None:
             self.lr_msg = msg
         else:
@@ -221,7 +231,8 @@ class LiveRallyUI:
             if r.get('event') and (r.get('me') or {}).get('signedUp'):
                 self._lr_merge_event(r['event'])
                 self._lr_announce(key, r)
-        self._render_lr()
+        if not (self._lr_same(before[0], self.lr_data.get(key)) and before[1] == self.lr_msg):
+            self._render_lr()
 
     def _lr_announce(self, key, v):
         """My session's rally is out (its hour): said once, with a sound and a notification (the driver may be in the

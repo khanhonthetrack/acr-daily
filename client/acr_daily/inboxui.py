@@ -444,6 +444,7 @@ class InboxUI:
     def _set_inbox(self, who, r, msg, unread):
         if not self.s.get('token'):                  # (signed out since it was asked for)
             return
+        before = (getattr(self, 'inbox', None), getattr(self, 'inbox_thread', None), getattr(self, 'inbox_msg', None))
         if r is not None:
             if not who:
                 self.inbox = r
@@ -453,7 +454,9 @@ class InboxUI:
             self._set_unread(unread)
         if who == self.inbox_with:                   # (still the one on screen)
             self.inbox_msg = msg
-            self._render_inbox()
+            # (the same as on screen: not drawn again, a page made again on each look flickered; 29 Nov 2026)
+            if (getattr(self, 'inbox', None), getattr(self, 'inbox_thread', None), self.inbox_msg) != before:
+                self._render_inbox()
 
     def _inbox_read(self, ids):
         """Notices shown: read, on the server, then in INBOX's count."""
