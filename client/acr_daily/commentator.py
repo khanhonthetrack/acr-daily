@@ -24,6 +24,7 @@ import json
 import os
 import queue
 import random
+import re
 import threading
 import time
 
@@ -71,7 +72,9 @@ SAME_S = 14.0                     # the same event not again sooner (splits and 
 QUIET_S = (13.0, 22.0)            # a run with nothing said this long: chat
 CAPTION_LINGER_S = 0.9            # a caption stays this long after its line
 HOLD_PRIO = 5                     # a line this important holds WATCH's AUTO cut to another car while said
-WELCOME_AGAIN_S = 600.0           # welcomed this recently: a new WATCH (TV's move to the other daily) isn't again
+REPLAY_JUMP_MS = 1500.0           # a REPLAY's clock this far off the wall clock between two looks: moved (a jump, a seek)
+LIVE_WORD = re.compile(r'\blive\b', re.I)   # (a line that says it's live: not over a replay)
+WELCOME_AGAIN_S = 600.0          # welcomed this recently: a new WATCH (TV's move to the other daily) isn't again
 _welcomed_at = -1e9
 
 
@@ -623,6 +626,7 @@ class Booth:
         self.shot = None
         self.welcomed = False
         self.road = None                     # the stage's road (stage_<road>), once known
+        self.replay = False                  # a REPLAY watched (tick): no line that says it's live
 
     # ---- what is heard
     def push(self, event, now, prio=None, chain=False, exp=None, line=None):
@@ -678,7 +682,10 @@ class Booth:
     def _say(self, item, now, volume):
         line = item.get('line')
         if line is None and self.bank is not None:
-            line = pick(self.bank.by_event.get(item['event']) or [], self.history, self.rnd)
+            lines = self.bank.by_event.get(item['event']) or []
+            if self.replay:                                  # ("live from the stage": not over a replay)
+                lines = [x for x in lines if not LIVE_WORD.search(x.get('t') or '')] or lines
+            line = pick(lines, self.history, self.rnd)
         if line is None:
             return False
         if self.player is not None:
@@ -874,8 +881,7 @@ def tick(ig, now=None):
     w = getattr(a, 'watch', None)
     o = opts(getattr(a, 's', {}))
     b = _booth
-    on = (o['on'] and w is not None and w.on and getattr(w, 'replay', None) is None and not w.copilot()
-          and not ig._in_menus() and _stage_up(a))
+    on = (o['on'] and w is not None and w.on and not w.copilot() and not ig._in_menus() and _stage_up(a))
     if not on:
         if b is not None and (b.session is not None or b.speaking(now)):
             b.stop()
@@ -895,10 +901,32 @@ def tick(ig, now=None):
         if b.speaking(now):
             b.stop()
         return
+    r = getattr(w, 'replay', None)
+    b.replay = r is not None
+    if r is not None and not _replay_plays(b, r, now):
+        return
     b.look(view_of(w, now), now)
     b.step(now, o['volume'])
     if b.history is not None:
         b.history.save()
+
+
+def _replay_plays(b, r, now):
+    """A REPLAY watched (replayplay.ReplayDriver): the booth talks only while it plays at its own speed. Paused, faster or
+    slower: quiet, the line cut. Moved on or back (a jump, a seek, the end and again): the spotter starts afresh, so a
+    jump of the car is not called a reset or a crash. -> True while it plays."""
+    c = r.clock(now)
+    playing = not getattr(r, 'waiting', False) and not r.paused and r.rate == 1.0
+    last, b._replay_at = getattr(b, '_replay_at', None), (c, now) if playing else None
+    moved = last is None or abs((c - last[0]) - (now - last[1]) * 1000.0) > REPLAY_JUMP_MS
+    if not playing:
+        if b.speaking(now) or b.pending:
+            b.stop()
+        return False
+    if moved and b.welcomed:
+        b.spotter = Spotter()
+        b.pending = []
+    return True
 
 
 def _stage_up(a):

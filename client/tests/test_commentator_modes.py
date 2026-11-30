@@ -1,0 +1,247 @@
+"""The commentary in every WATCH mode (the user, 30 Nov 2026: "make sure it works in all watch modes"): the real Watch,
+its drivers as the relay gives them (livelink.LiveDriver) or a replay's (replayplay.ReplayDriver), over a 6 km stage,
+the shipped bank, a clock of the test's own. What is said is what a viewer hears: a welcome, the place, the driver,
+the splits, the finish; quiet in COPILOT; a replay's commentary only while it plays at its own speed."""
+import collections
+import os
+import random
+import unittest
+from types import SimpleNamespace
+from unittest import mock
+
+from acr_daily import commentator as cm
+from acr_daily import ig_tv, livelink, replayplay, watch as watch_mod
+from acr_daily.judge import Judge
+
+STAGE_M, STEP_M, KMH = 6000.0, 20.0, 108.0
+MS_PER_M = 3600.0 / KMH                                     # (33.3 ms a metre: 200 s for the stage)
+FIN_MS = int(STAGE_M * MS_PER_M)
+
+
+class Clock:
+    def __init__(self):
+        self.t = 1000.0
+
+    def __call__(self):
+        return self.t
+
+
+def stage_ch(kind_id='daily:2026-11-30-1'):
+    route = [[x, 0.0] for x in range(0, int(STAGE_M) + 1, int(STEP_M))]
+    return {'id': kind_id, 'track': 'Vargasvagen West', 'stageId': 'SwedenWeekendShort_VargasvagenWest',
+            'car': 'Lancia Delta S4', 'carId': 'LanciaDeltaS4', 'carAliases': [], 'route': route, 'penaltyMs': 0,
+            'weatherGame': 'WT_LIGHT_SNOW', 'startSeconds': 9 * 3600}
+
+
+def held_of(ch):
+    j = Judge(ch)
+    j.set_ghost_splits([48000, 97000, 146000], 195000)     # (the day's #1: 3:15.0, a touch quicker than our car)
+    board = {'entries': [{'name': 'Leader', 'steamId': '1', 'totalMs': 195000},
+                         {'name': 'Second', 'steamId': '2', 'totalMs': 199000},
+                         {'name': 'Third', 'steamId': '3', 'totalMs': 203000},
+                         {'name': 'Fourth', 'steamId': '4', 'totalMs': 210000}]}
+    return {'ch': ch, 'judge': j, 'live': None, 'board': board, 'cars': [{'id': 'LanciaDeltaS4', 'name': 'Lancia Delta S4'}]}
+
+
+def rows():
+    """A run's samples: (ms, x, y, z, heading, pitch, roll) and its dash (ms, kmh, gear, rpm, gas, brake, steer)."""
+    s, d = [], []
+    for k in range(0, FIN_MS + 1, 100):
+        x = min(STAGE_M, k / MS_PER_M)
+        s.append((k, x, 0.0, 0.0, 0.0, 0.0, 0.0))
+        d.append((k, KMH, 4, 6500, 1.0, 0.0, 0.0))
+    return s, d
+
+
+def live_driver(clock, did=7, name='uzuramcrae', sid='76561198000000007'):
+    d = livelink.LiveDriver(did, name, 'Lancia Delta S4', 1)
+    s, dash = rows()
+    d.add(s, clock())
+    d.start_wall = clock()                                   # (their run began as WATCH came on)
+    d.dash = collections.deque(dash, maxlen=len(dash) + 1)
+    d.sid, d.standing = sid, False
+    return d
+
+
+def replay_driver(clock):
+    s, dash = rows()
+    doc = {'head': {'driver': {'name': 'uzuramcrae', 'steamId': '76561198000000007'}, 'car': 'Lancia Delta S4',
+                    'finMs': FIN_MS, 'track': 'Vargasvagen West'},
+           'rows': [[a[0], int(a[1] * 100), 0, 0, 0, 0, 0, int(b[1] * 10), b[2], b[3], 1000, 0, 0]
+                    for a, b in zip(s, dash)]}
+    r = replayplay.ReplayDriver(doc)
+    r.waiting = False
+    r.seek(r.first)
+    r.play(True)
+    return r
+
+
+class Heard:
+    """The booth's player: what would be heard, in order."""
+    busy = True
+
+    def __init__(self):
+        self.said = []
+
+    def play(self, path, volume):
+        self.said.append(os.path.basename(path))
+
+    def stop(self):
+        pass
+
+
+class Modes(unittest.TestCase):
+    def setUp(self):
+        self.clock = Clock()
+        p = mock.patch('time.monotonic', self.clock)
+        p.start()
+        self.addCleanup(p.stop)
+        self.bank = cm.Bank('en')
+        if not self.bank:
+            self.skipTest('not recorded yet')
+        self.player = Heard()
+        self.booth = cm.Booth(self.bank, self.player, None, clock=self.clock, rnd=random.Random(5))
+        self.events = []
+        say = self.booth._say
+
+        def said(item, now, volume):
+            ok = say(item, now, volume)
+            if ok:
+                self.events.append(item['event'])
+            return ok
+        self.booth._say = said
+        cm._booth = self.booth
+        cm._welcomed_at = -1e9
+        self.addCleanup(setattr, cm, '_booth', None)
+        self.cars = []
+        self.app = SimpleNamespace(
+            s={'token': 'x'}, dailies={}, tt={}, tv={},
+            ghostcars=SimpleNamespace(live=SimpleNamespace(others=lambda: list(self.cars), set_want=lambda ids: None,
+                                                          state='live')),
+            _on_stage=lambda: False,                         # (watching: your parked car's telemetry still)
+            _pulse=lambda: SimpleNamespace(alive=lambda: True, _mode='weekend'))
+        self.app.watch = watch_mod.Watch(self.app)
+        self.ig = SimpleNamespace(app=self.app, _in_menus=lambda: False)
+
+    def run_for(self, seconds, step=0.1):
+        end = self.clock.t + seconds
+        while self.clock.t < end:
+            self.app.watch.followed()                        # (the broadcast's draw: ig_watch, every frame)
+            cm.tick(self.ig, now=self.clock.t)
+            self.clock.t += step
+
+    def assert_a_stage_called(self):
+        ev = self.events
+        self.assertIn(ev[0], ('welcome', 'welcome_tv'), ev[:5])
+        self.assertTrue(any(e.startswith(('loc_', 'stage_')) for e in ev), ev[:8])
+        self.assertTrue(any(e.startswith('split_') for e in ev), ev)
+        self.assertTrue(any(e.startswith('finish_') or e == 'name_finish' for e in ev), ev)
+        self.assertGreater(len(ev), 12, ev)
+        cap = cm.caption(self.app, self.clock.t) if self.booth.speaking(self.clock.t) else None
+        if cap is not None:
+            self.assertTrue(cap['text'])
+
+    # ---- the modes
+    def test_watch_a_daily(self):
+        self.app.dailies[1] = held_of(stage_ch())
+        self.cars.append(live_driver(self.clock))
+        self.app.watch.start('daily', 1)
+        self.run_for(230)
+        self.assert_a_stage_called()
+
+    def test_watch_a_time_trial(self):
+        self.app.tt[2] = held_of(stage_ch('tt:55'))
+        self.cars.append(live_driver(self.clock))
+        self.app.watch.start('tt', 2)
+        self.run_for(230)
+        self.assert_a_stage_called()
+
+    def test_watch_an_event_stage(self):
+        for kind in ('league', 'cup', 'live'):               # (a championship's, a cup's, a RANKED session's)
+            with self.subTest(kind):
+                self.events.clear()
+                cm._welcomed_at = -1e9
+                ev = dict(held_of(stage_ch('ev:%s' % kind)), kind=kind, eventId=31, name='ACR WEEKLY')
+                self.cars[:] = [live_driver(self.clock)]
+                self.app.watch.start('event', 1, event=ev)
+                self.run_for(230)
+                self.assert_a_stage_called()
+                self.app.watch.stop()
+                self.run_for(1)
+
+    def test_a_driver_picked_on_the_list(self):
+        self.app.dailies[1] = held_of(stage_ch())
+        self.cars[:] = [live_driver(self.clock, 5, 'someone', '5'), live_driver(self.clock, 7)]
+        self.app.watch.start('daily', 1, prefer='76561198000000007')
+        self.run_for(230)
+        self.assert_a_stage_called()
+        self.assertEqual(self.app.watch.target, 7)
+
+    def test_tv(self):
+        self.app.dailies = {1: dict(held_of(stage_ch()), live=[]), 2: dict(held_of(stage_ch('daily:2')), live=[])}
+        self.cars.append(live_driver(self.clock))
+        self.app.watch.start('daily', 1)
+        self.app.watch.tv = True
+        self.app.tv = {'on': True, 'slot': 1, 'empty_at': None, 'move': None}
+        with mock.patch.object(ig_tv, 'tick', lambda ig, now=None: None):
+            self.run_for(230)
+            self.assert_a_stage_called()
+            self.assertEqual(self.events[0], 'welcome_tv')
+            # TV moving on to the other daily: said
+            self.app.tv['move'] = {'to': 2, 'phase': 'notice', 'at': self.clock.t, 'name': 'Second'}
+            self.run_for(10)
+        self.assertIn('tv_move', self.events)
+
+    def test_the_studio_with_nobody_on_the_stage(self):
+        self.app.dailies[1] = held_of(stage_ch())
+        self.app.watch.start('daily', 1)
+        pages = iter(['top', 'lines', 'sectors', 'stage'] * 10)
+        for _k in range(8):
+            self.app.watch._studio_now = (next(pages), self.clock.t)
+            self.run_for(15)
+        ev = self.events
+        self.assertIn(ev[0], ('welcome', 'welcome_tv'))
+        self.assertTrue(any(e.startswith('studio_') for e in ev), ev)
+        self.assertFalse(any(e.startswith(('split_', 'finish_', 'name_')) for e in ev), ev)
+
+    def test_a_replay(self):
+        ev = dict(held_of(stage_ch('replay:x')), kind='replay', eventId=None)
+        r = replay_driver(self.clock)
+        self.app.watch.start('event', 1, event=ev)
+        self.app.watch.replay, self.app.watch.target = r, r.id
+        self.run_for(230)
+        self.assert_a_stage_called()
+        said = [x for x in self.player.said]
+        live = {x['f'].split('/')[-1] for x in self.bank.by_event['welcome'] if cm.LIVE_WORD.search(x['t'])}
+        self.assertFalse(live & set(said))                   # ("live from the stage": not over a replay)
+
+    def test_a_replay_paused_fast_or_moved_is_quiet(self):
+        ev = dict(held_of(stage_ch('replay:x')), kind='replay', eventId=None)
+        r = replay_driver(self.clock)
+        self.app.watch.start('event', 1, event=ev)
+        self.app.watch.replay, self.app.watch.target = r, r.id
+        self.run_for(40)
+        r.play(False)                                        # (paused: nothing said)
+        n = len(self.events)
+        self.run_for(30)
+        self.assertEqual(len(self.events), n, self.events[n:])
+        r.play(True)
+        r.speed(+2)                                          # (4x: nothing said)
+        self.run_for(10)
+        self.assertEqual(len(self.events), n, self.events[n:])
+        r.speed(-2)
+        r.jump(+3)                                           # (on 30 s: no "a reset!", no "he's stopped")
+        self.run_for(20)
+        bad = [e for e in self.events[n:] if e.startswith(('reset', 'stop', 'impact', 'big_moment', 'moving_again'))]
+        self.assertEqual(bad, [])
+
+    def test_copilot_is_quiet(self):
+        ev = dict(held_of(stage_ch('cp:9')), kind='copilot', eventId=9)
+        self.cars.append(live_driver(self.clock))
+        self.app.watch.start('event', 1, event=ev)
+        self.run_for(60)
+        self.assertEqual(self.events, [])
+
+
+if __name__ == '__main__':
+    unittest.main()
