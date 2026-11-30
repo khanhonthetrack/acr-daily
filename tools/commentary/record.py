@@ -303,8 +303,14 @@ def file_of(x, voices):
     return '%s-%s.mp3' % (x['e'], line_id(x, voices))
 
 
+def out_folder(lang):
+    """English ships in the app (client/acr_daily/commentary/en); the others are packs downloaded on demand (pack.py),
+    recorded into tools/commentary/recorded/<lang> (not in git, not in the app's build)."""
+    return os.path.join(OUT, lang) if lang == 'en' else os.path.join(HERE, 'recorded', lang)
+
+
 def write_bank(lang, lines, voices):
-    folder = os.path.join(OUT, lang)
+    folder = out_folder(lang)
     keep, names = [], {}
     for x in lines:
         f = file_of(x, voices)
@@ -412,7 +418,7 @@ def main():
         return
 
     lines += names_lines(a.lang)
-    folder = os.path.join(OUT, a.lang)
+    folder = out_folder(a.lang)
     os.makedirs(os.path.join(folder, 'names'), exist_ok=True)
     todo = []
     for x in lines:

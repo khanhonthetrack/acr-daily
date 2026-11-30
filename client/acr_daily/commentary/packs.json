@@ -1,0 +1,26 @@
+{
+ "fr": {
+  "file": "fr-3072e4110f.zip",
+  "files": 5530,
+  "label": "RÉMY",
+  "sha256": "c6d25221afc4f3f7a4040c41ef48000453f1cf481702b92189a0a874badc2f0a",
+  "size": 91665215,
+  "version": "3072e4110f"
+ },
+ "it": {
+  "file": "it-5410f68221.zip",
+  "files": 5515,
+  "label": "ALESSIO",
+  "sha256": "bfc3fa5a8f60cc51d7faa50acda110a38cbba749224671c1702678ad4dc163b7",
+  "size": 93678935,
+  "version": "5410f68221"
+ },
+ "ja": {
+  "file": "ja-40907dfc58.zip",
+  "files": 5479,
+  "label": "マサル",
+  "sha256": "3ad132ee6da770bf88ce52730c2435ab858711dc94af988f805693d57bb2ae1b",
+  "size": 104056071,
+  "version": "40907dfc58"
+ }
+}

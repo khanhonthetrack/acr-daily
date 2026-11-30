@@ -520,10 +520,12 @@ class Languages(unittest.TestCase):
         b.bank.voices['colour'] = {'label': 'VIVIENNE'}
         self.assertTrue(b._asks_her({'v': 'lead', 't': 'Vivienne, tu as vu ça ?'}))
 
-    def test_shipped_languages_have_every_event_english_has(self):
+    def test_recorded_languages_have_every_event_english_has(self):
         en = cm.Bank('en')
+        recorded = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                                'tools', 'commentary', 'recorded')
         for code in ('fr', 'it', 'ja'):
-            b = cm.Bank(code)
+            b = cm.Bank(code, folder=os.path.join(recorded, code))
             if not b:
                 continue                                            # (not recorded on this PC)
             with self.subTest(code):
@@ -532,6 +534,99 @@ class Languages(unittest.TestCase):
                 self.assertGreater(len(b.scenes), 100)
                 for s in b.scenes.values():                         # (a running joke's first chat is there too)
                     self.assertTrue(not s.get('after') or s['after'] in b.scenes, s['id'])
+
+
+class LanguagePacks(unittest.TestCase):
+    """Another language downloaded on demand (the user, 30 Nov 2026: "Download on demand"): fetched for the app's
+    language only, checked against packs.json, unpacked into the settings folder; English meanwhile."""
+
+    def setUp(self):
+        import hashlib
+        import io
+        import zipfile
+        self.root = tempfile.mkdtemp()
+        self.shipped = tempfile.mkdtemp()
+        os.makedirs(os.path.join(self.shipped, 'en'))
+        with open(os.path.join(self.shipped, 'en', 'bank.json'), 'w', encoding='utf-8') as f:
+            json.dump({'lines': []}, f)
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, 'w') as z:
+            z.writestr('bank.json', json.dumps({'voices': {'lead': {'label': 'RÉMY'}}, 'lines': [
+                {'id': 'a', 'e': 'welcome', 'v': 'lead', 't': 'Bonjour !', 'f': 'a.mp3', 'ms': 900}]}))
+            z.writestr('a.mp3', b'ID3fake')
+        self.zip = buf.getvalue()
+        self.entry = {'version': 'v1', 'file': 'fr-v1.zip', 'size': len(self.zip),
+                      'sha256': hashlib.sha256(self.zip).hexdigest()}
+        for p in (mock.patch.object(cm, 'DIR', self.shipped), mock.patch.object(cm, 'pack_root', lambda: self.root),
+                  mock.patch.object(cm, 'packs', cm.Packs())):
+            p.start()
+            self.addCleanup(p.stop)
+        cm.packs._manifest = {'fr': self.entry}
+
+    def opener(self, data):
+        import io
+        return lambda url: io.BytesIO(data)
+
+    def test_fetched_checked_and_used(self):
+        self.assertIsNone(cm.bank_folder('fr'))
+        cm.fetch_pack('fr', self.entry, opener=self.opener(self.zip))
+        self.assertEqual(cm.bank_folder('fr'), os.path.join(self.root, 'fr'))
+        b = cm.Bank('fr')
+        self.assertEqual(b.label('lead'), 'RÉMY')
+        self.assertTrue(b.has('welcome'))
+        cm.packs._manifest = {'fr': dict(self.entry, version='v2')}    # (a newer pack in a newer app: fetched again)
+        self.assertIsNone(cm.bank_folder('fr'))
+
+    def test_a_damaged_download_isnt_used(self):
+        with self.assertRaises(ValueError):
+            cm.fetch_pack('fr', self.entry, opener=self.opener(self.zip[:-5] + b'xxxxx'))
+        self.assertIsNone(cm.bank_folder('fr'))
+        self.assertEqual(os.listdir(self.root), [])                    # (nothing left behind)
+
+    def test_a_pack_with_unsafe_paths_is_refused(self):
+        import hashlib
+        import io
+        import zipfile
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, 'w') as z:
+            z.writestr('bank.json', '{}')
+            z.writestr('../evil.txt', 'x')
+        data = buf.getvalue()
+        entry = dict(self.entry, size=len(data), sha256=hashlib.sha256(data).hexdigest())
+        with self.assertRaises(ValueError):
+            cm.fetch_pack('fr', entry, opener=self.opener(data))
+        self.assertFalse(os.path.exists(os.path.join(os.path.dirname(self.root), 'evil.txt')))
+
+    def test_english_until_the_apps_language_is_here(self):
+        from acr_daily import i18n
+        real = cm.fetch_pack
+        with mock.patch.object(i18n, 'lang', lambda: 'fr'), \
+                mock.patch.object(cm, 'fetch_pack', lambda code, entry, progress=None: real(
+                    code, entry, progress=progress, opener=self.opener(self.zip))):
+            self.assertEqual(cm.lang_of_app(), 'en')                   # (started fetching: English meanwhile)
+            for _k in range(100):
+                if cm.packs.state('fr')['state'] == 'ready':
+                    break
+                time.sleep(0.05)
+            self.assertEqual(cm.lang_of_app(), 'fr')
+            self.assertIn('ready', cm.pack_note('fr'))
+        with mock.patch.object(i18n, 'lang', lambda: 'pl'):           # (no pack for it: English, nothing fetched)
+            self.assertEqual(cm.lang_of_app(), 'en')
+        self.assertIsNone(cm.pack_note('en'))
+
+    def test_a_failed_download_tried_again_later(self):
+        cm.packs.jobs['fr'] = {'state': 'failed', 'at': 1000.0, 'error': 'no internet'}
+        self.assertIn("couldn't download", cm.pack_note('fr').lower())
+        with mock.patch.object(threading_mod(), 'Thread') as t:
+            cm.packs.ensure('fr', now=1100.0)
+            t.assert_not_called()
+            cm.packs.ensure('fr', now=1000.0 + cm.PACK_RETRY_S + 1)
+            t.assert_called_once()
+
+
+def threading_mod():
+    import threading
+    return threading
 
 
 class Goodbye(unittest.TestCase):

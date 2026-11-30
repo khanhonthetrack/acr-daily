@@ -153,7 +153,7 @@ class Bank:
 
     def __init__(self, lang='en', folder=None):
         self.lang = lang
-        self.folder = folder or os.path.join(DIR, lang)
+        self.folder = folder or bank_folder(lang) or os.path.join(DIR, lang)   # (shipped, or its downloaded pack)
         self.by_event, self.voices = {}, {}
         try:
             with open(os.path.join(self.folder, 'bank.json'), encoding='utf-8') as f:
@@ -1110,21 +1110,185 @@ def view_of(w, now):
 _booth = None
 
 
-def lang_of_app():
-    """The commentary's language: the app's own, when it has been recorded (commentary/<lang>/bank.json), else
-    English (the user, 30 Nov 2026: "the same style commentary for all remaining languages ... a few languages first")."""
+def app_lang():
     try:
         from . import i18n
-        code = i18n.lang()
+        return i18n.lang()
     except Exception:
-        code = 'en'
-    return code if os.path.exists(os.path.join(DIR, code, 'bank.json')) else 'en'
+        return 'en'
+
+
+def lang_of_app():
+    """The commentary's language: the app's own, when it has been recorded (shipped in commentary/<lang>/, or its pack
+    downloaded: packs), else English (the user, 30 Nov 2026: "the same style commentary for all remaining languages ...
+    a few languages first"). A pack the app's language has, not here yet: fetched in the background meanwhile."""
+    code = app_lang()
+    if bank_folder(code) is not None:
+        return code
+    if code in packs.manifest():
+        packs.ensure(code)
+    return 'en'
+
+
+# ---------------------------------------------------------------------- the other languages, downloaded on demand
+# (the user, 30 Nov 2026: "Download on demand"): a language's recorded folder is ~90 MB, so only English ships in the
+# app; another is a pack (tools/commentary/pack.py) attached to the GitHub release PACK_TAG, listed with its version,
+# size and SHA-256 in commentary/packs.json (shipped), fetched for the app's language only, checked, and unpacked into
+# the settings folder (commentary/<lang>/, its version in VERSION)
+PACK_TAG = 'commentary-packs'    # (a pre-release, so GitHub never shows it as the latest app release; the updater only
+                                  # reads v<four-part> tags)
+PACK_URL = 'https://github.com/khanhonthetrack/acr-daily/releases/download/%s/' % PACK_TAG
+PACK_RETRY_S = 600.0              # a download failed: tried again this much later
+
+
+def pack_root():
+    from . import settings
+    return os.path.join(settings.DIR, 'commentary')
+
+
+def bank_folder(code):
+    """Where a language's recorded lines are: shipped with the app, or its pack as the app expects it; else None."""
+    shipped = os.path.join(DIR, code)
+    if os.path.exists(os.path.join(shipped, 'bank.json')):
+        return shipped
+    want = (packs.manifest().get(code) or {}).get('version')
+    got = os.path.join(pack_root(), code)
+    try:
+        with open(os.path.join(got, 'VERSION'), encoding='utf-8') as f:
+            have = f.read().strip()
+    except OSError:
+        return None
+    return got if want and have == want and os.path.exists(os.path.join(got, 'bank.json')) else None
+
+
+class Packs:
+    """The download of each pack: {code: {'state': 'downloading' | 'ready' | 'failed', 'progress', 'error', 'at'}}."""
+
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.jobs = {}
+        self._manifest = None
+
+    def manifest(self):
+        if self._manifest is None:
+            try:
+                with open(os.path.join(DIR, 'packs.json'), encoding='utf-8') as f:
+                    m = json.load(f)
+                self._manifest = m if isinstance(m, dict) else {}
+            except (OSError, ValueError):
+                self._manifest = {}
+        return self._manifest
+
+    def state(self, code):
+        if bank_folder(code) is not None:
+            return {'state': 'ready'}
+        with self.lock:
+            return dict(self.jobs.get(code) or {'state': 'missing'})
+
+    def ensure(self, code, now=None):
+        """Start fetching that language's pack, unless it's here, on its way, or failed lately."""
+        now = time.monotonic() if now is None else now
+        entry = self.manifest().get(code)
+        if not entry or bank_folder(code) is not None:
+            return
+        with self.lock:
+            job = self.jobs.get(code)
+            if job and (job['state'] == 'downloading' or
+                        (job['state'] == 'failed' and now - job['at'] < PACK_RETRY_S)):
+                return
+            self.jobs[code] = {'state': 'downloading', 'progress': 0.0, 'error': None, 'at': now}
+        threading.Thread(target=self._fetch, args=(code, entry), daemon=True, name='commentary-pack').start()
+
+    def _set(self, code, **k):
+        with self.lock:
+            self.jobs.setdefault(code, {}).update(k)
+
+    def _fetch(self, code, entry):
+        try:
+            fetch_pack(code, entry, progress=lambda p: self._set(code, progress=p))
+            self._set(code, state='ready', progress=1.0)
+        except Exception as e:                          # (no internet, a bad download: said, and tried again later)
+            self._set(code, state='failed', error=str(e) or e.__class__.__name__, at=time.monotonic())
+
+
+def fetch_pack(code, entry, progress=None, url=None, opener=None):
+    """Download a pack, check its size and SHA-256 against packs.json, unpack it (only plain relative paths) into
+    <settings>/commentary/<code>, replacing what was there. Raises on any problem (nothing half-installed is used:
+    VERSION is written last)."""
+    import hashlib
+    import shutil
+    import urllib.request
+    import zipfile
+    from . import USER_AGENT
+    root = pack_root()
+    os.makedirs(root, exist_ok=True)
+    part = os.path.join(root, '%s.zip.part' % code)
+    url = url or PACK_URL + entry['file']
+    opener = opener or (lambda u: urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': USER_AGENT}),
+                                                         timeout=60))
+    h, done = hashlib.sha256(), 0
+    try:
+        with opener(url) as r, open(part, 'wb') as f:
+            while True:
+                chunk = r.read(256 * 1024)
+                if not chunk:
+                    break
+                f.write(chunk)
+                h.update(chunk)
+                done += len(chunk)
+                if done > entry['size']:
+                    raise ValueError('the download is bigger than expected')
+                if progress:
+                    progress(done / float(entry['size']))
+        if done != entry['size'] or h.hexdigest() != entry['sha256']:
+            raise ValueError('the download is damaged (checksum mismatch)')
+        dst, tmp = os.path.join(root, code), os.path.join(root, code + '.new')
+        shutil.rmtree(tmp, ignore_errors=True)
+        with zipfile.ZipFile(part) as z:
+            for info in z.infolist():
+                name = info.filename
+                if name.startswith(('/', '\\')) or '..' in name.replace('\\', '/').split('/') or ':' in name:
+                    raise ValueError('a file in the pack has an unsafe name')
+            z.extractall(tmp)
+        if not os.path.exists(os.path.join(tmp, 'bank.json')):
+            raise ValueError('the pack has no bank.json')
+        shutil.rmtree(dst, ignore_errors=True)
+        os.replace(tmp, dst)
+        with open(os.path.join(dst, 'VERSION'), 'w', encoding='utf-8') as f:
+            f.write(entry['version'])
+    finally:
+        try:
+            os.remove(part)
+        except OSError:
+            pass
+
+
+packs = Packs()
+
+
+def pack_note(code=None):
+    """For SETTINGS > Commentary: the app language's pack, said plainly; None if that language needs none."""
+    from .i18n import _
+    code = code or app_lang()
+    if code == 'en' or code not in packs.manifest() or os.path.exists(os.path.join(DIR, code, 'bank.json')):
+        return None
+    s = packs.state(code)
+    mb = packs.manifest()[code]['size'] / 1e6
+    if s['state'] == 'ready':
+        return _('Commentary in your language: ready.')
+    if s['state'] == 'downloading':
+        return _('Commentary in your language: downloading (%d%% of %d MB). English until then.') % (
+            int(100 * (s.get('progress') or 0)), mb)
+    if s['state'] == 'failed':
+        return _("Commentary in your language: couldn't download it (%s). Trying again later; English until then.") % (
+            s.get('error') or '?')
+    return _('Commentary in your language: downloaded the first time you watch (%d MB).') % mb
 
 
 def booth(a=None):
     global _booth
     code = lang_of_app()
-    if _booth is not None and _booth.bank is not None and _booth.bank.lang != code:
+    if _booth is not None and _booth.bank is not None and _booth.bank.lang != code and not _booth.speaking():
         _booth.stop()                                    # (the app's language changed: the other pair in the booth)
         _booth.bank = Bank(code)
         _booth.reset(None)
