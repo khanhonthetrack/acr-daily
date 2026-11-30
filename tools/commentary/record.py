@@ -37,16 +37,19 @@ USAGE = os.path.join(HERE, 'usage.json')
 REGION = 'uksouth'
 FORMAT = 'audio-24khz-48kbitrate-mono-mp3'
 GAP_S = 3.2                       # F0: 20 requests a minute
-VOICES = {                        # the two in the booth: a man and a woman (the user, 30 Nov 2026)
-    'lead': {'name': 'en-GB-RyanNeural', 'label': 'COMMENTARY'},
-    'colour': {'name': 'en-GB-SoniaNeural', 'label': 'ANALYSIS'},
+VOICES = {                        # the two in the booth: a man calling it, a woman the analyst (the user, 30 Nov 2026,
+    # "I personally like sonia hd"; Azure's HD voices, paid from the user's credits). temperature: an HD voice's
+    # expressiveness (higher: livelier, more varied); the lead lively ("I want the man to be lively")
+    'lead': {'name': 'en-GB-Ryan:DragonHDLatestNeural', 'label': 'COMMENTARY', 'params': 'temperature=0.95'},
+    'colour': {'name': 'en-GB-Sonia:DragonHDLatestNeural', 'label': 'ANALYSIS', 'params': None},
 }
-# energy -> prosody: a commentator speeds up and lifts as it gets exciting
+# energy -> prosody: a little quicker and higher as it gets exciting, never rushed (the user, 30 Nov 2026: "some
+# lines seem a bit too quickly pronounced": the first samples were +4..+13 %)
 ENERGY = {
-    'calm': None,
-    'normal': ('+4%', None),
-    'high': ('+9%', '+4%'),
-    'peak': ('+13%', '+8%'),
+    'calm': ('-4%', None),
+    'normal': None,
+    'high': ('+3%', '+2%'),
+    'peak': ('+5%', '+4%'),
 }
 HEAD = re.compile(r'^##\s*(\w+)\s*\|\s*(lead|colour)\s*\|\s*(calm|normal|high|peak)\s*$')
 
@@ -81,18 +84,27 @@ def parse(lang):
 
 
 def line_id(x, voices):
-    h = hashlib.sha1(('%s|%s|%s' % (voices[x['v']]['name'], x['energy'], x['t'])).encode('utf-8')).hexdigest()
-    return h[:10]
+    v = voices[x['v']]
+    key = '%s|%s|%s|%s|%s' % (v['name'], v.get('params') or '', x['energy'], json.dumps(ENERGY.get(x['energy'])), x['t'])
+    return hashlib.sha1(key.encode('utf-8')).hexdigest()[:10]
 
 
-def ssml(voice, energy, text, lang='en-GB'):
+def voice_spec(s):
+    """'en-US-Andrew:DragonHDLatestNeural|temperature=0.95' -> (name, params or None)."""
+    name, _sep, params = s.partition('|')
+    return name.strip(), (params.strip() or None)
+
+
+def ssml(voice, energy, text, params=None):
     body = escape(text)
     p = ENERGY.get(energy)
     if p:
         attrs = ' '.join('%s="%s"' % (k, v) for k, v in (('rate', p[0]), ('pitch', p[1])) if v)
         body = '<prosody %s>%s</prosody>' % (attrs, body)
-    return ('<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="%s"><voice name="%s">%s'
-            '</voice></speak>' % (lang, voice, body))
+    lang = voice[:5]                              # (the voice's own: en-GB, en-US)
+    extra = ' parameters="%s"' % escape(params) if params else ''
+    return ('<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="%s"><voice name="%s"%s>%s'
+            '</voice></speak>' % (lang, voice, extra, body))
 
 
 def billable(doc):
@@ -204,9 +216,11 @@ def main():
     ap.add_argument('--dry-run', action='store_true')
     ap.add_argument('--voices', action='store_true')
     ap.add_argument('--sample', metavar='DIR')
-    ap.add_argument('--sample-voices', default='en-GB-RyanNeural,en-GB-ThomasNeural,en-GB-OliverNeural,'
-                                               'en-GB-ElliotNeural,en-GB-SoniaNeural,en-GB-LibbyNeural,'
-                                               'en-GB-AbbiNeural,en-GB-HollieNeural,en-GB-OliviaNeural')
+    ap.add_argument('--sample-voices', default='en-GB-Ryan:DragonHDLatestNeural|temperature=0.95,'
+                                               'en-GB-Sonia:DragonHDLatestNeural',
+                    help='comma-separated; a voice may carry its HD parameters after a |')
+    ap.add_argument('--sample-role', choices=('lead', 'colour', 'both'), default='both',
+                    help='the lines read: the lead\'s, the analyst\'s, or two of each')
     ap.add_argument('--budget', type=int, default=400000, help='most characters this month, logged ones included')
     ap.add_argument('--limit', type=int, default=0, help='record at most this many lines (0: all)')
     ap.add_argument('--key-file', default=r'D:\ACR-Daily\AZURE_SPEECH_KEY.txt')
@@ -215,9 +229,9 @@ def main():
     a = ap.parse_args()
     voices = json.loads(json.dumps(VOICES))
     if a.lead:
-        voices['lead']['name'] = a.lead
+        voices['lead']['name'], voices['lead']['params'] = voice_spec(a.lead)
     if a.colour:
-        voices['colour']['name'] = a.colour
+        voices['colour']['name'], voices['colour']['params'] = voice_spec(a.colour)
 
     if a.voices:
         req = urllib.request.Request('https://%s.tts.speech.microsoft.com/cognitiveservices/voices/list' % REGION,
@@ -231,9 +245,14 @@ def main():
     lines = parse(a.lang)
     if a.sample:
         os.makedirs(a.sample, exist_ok=True)
-        picks = [x for x in lines if x['e'] in ('split_fastest_big', 'stop', 'colour_chat', 'finish_fastest')]
-        picks = [next(x for x in picks if x['e'] == e) for e in ('split_fastest_big', 'stop', 'colour_chat', 'finish_fastest')]
-        docs = [(v, x, ssml(v, x['energy'], x['t'])) for v in a.sample_voices.split(',') for x in picks]
+        events = {'lead': ('launch', 'split_fastest_big', 'stop', 'finish_fastest', 'filler_drive'),
+                  'colour': ('colour_fastest', 'colour_stop', 'pace_podium', 'colour_chat'),
+                  'both': ('split_fastest_big', 'stop', 'colour_chat', 'finish_fastest')}[a.sample_role]
+        picks = [next(x for x in lines if x['e'] == e) for e in events]
+        docs = []
+        for spec in a.sample_voices.split(','):
+            name, params = voice_spec(spec)
+            docs += [(spec, x, ssml(name, x['energy'], x['t'], params)) for x in picks]
         chars = sum(billable(d) for _v, _x, d in docs)
         print('%d samples, %d characters' % (len(docs), chars))
         if a.dry_run:
@@ -257,7 +276,8 @@ def main():
     for x in lines:
         f = '%s-%s.mp3' % (x['e'], line_id(x, voices))
         if not os.path.exists(os.path.join(folder, f)):
-            todo.append((x, f, ssml(voices[x['v']]['name'], x['energy'], x['t'])))
+            v = voices[x['v']]
+            todo.append((x, f, ssml(v['name'], x['energy'], x['t'], v.get('params'))))
     if a.limit:
         todo = todo[:a.limit]
     chars = sum(billable(d) for _x, _f, d in todo)
