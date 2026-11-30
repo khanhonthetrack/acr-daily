@@ -1,0 +1,453 @@
+# Banter that fits a moment: the pace, a crash, the weather, the time of day, the place, the car (15_banter.txt says how).
+
+# ---- a gentle pace
+## scene not_woken_up | slow
+L: They're driving like they haven't woken up yet.
+C: Maybe they need a coffee, Davis.
+L: Oh, I'd love a coffee right now. A latte, please.
+C: Ha! Make that two. Right, moving on.
+
+## scene extra_shot | slow
+L: They look like they've just rolled out of bed, Sonia.
+C: Somebody bring them a coffee.
+L: A big one. With an extra shot.
+C: Two extra shots, Davis. And then let's watch.
+
+## scene sunday_drive | slow
+C: This is a Sunday drive, Davis.
+L: A lovely Sunday drive. Picnic basket in the back.
+C: Scones, jam, the works.
+L: Now I'm hungry. Let's watch the clock instead.
+
+## scene sightseeing | slow
+L: Sonia, I think they're sightseeing.
+C: Taking in the views, Davis. You can't blame them.
+L: Do you think they've stopped for photos yet?
+C: Not yet. Give it a corner or two.
+
+## scene tidy | slow
+L: Not the quickest run we've seen today.
+C: No, but it's a tidy one.
+L: Tidy is good.
+C: Tidy gets you to the finish, Davis. Fast gets you on the board.
+
+## scene safety_first | slow
+C: They're playing it safe, Davis.
+L: Safety first. Speed... a bit later.
+C: Much later, by the look of it.
+L: Sonia! Harsh. Accurate, but harsh.
+
+## scene grandma | slow
+L: My grandma would be proud of this pace, Sonia.
+C: Is your grandma quick?
+L: She's terrifying, actually.
+C: Then I don't think that's a compliment, Davis.
+
+## scene start_somewhere | slow
+C: You know, everyone has to start somewhere.
+L: I started in a ditch.
+C: Didn't we all, Davis.
+L: Some of us more than once.
+
+## scene lullaby | slow
+L: If this run had a soundtrack, Sonia, what would it be?
+C: Something gentle. A lullaby?
+L: Ha! Don't let them hear you.
+C: They're too busy to listen. I hope.
+
+## scene made_tea | slow
+C: I've had time to make a cup of tea since that last split.
+L: Did you make me one?
+C: No, Davis.
+L: Then I'm on the driver's side.
+
+## scene scenic_route | slow
+L: They've taken the scenic route, Sonia.
+C: There's only one route, Davis.
+L: Then they're taking it scenically.
+C: That's one word for it.
+
+## scene saving_tires | slow
+C: Maybe they're saving the tyres, Davis.
+L: For what, next year?
+C: Be nice. Every finish counts.
+L: You're right. Every finish counts. Even the relaxed ones.
+
+## scene warming_up | slow
+L: I think they're still warming up, Sonia.
+C: It's a short stage to be warming up on, Davis.
+L: Some engines take longer.
+C: So do some drivers.
+
+# ---- quick
+## scene had_their_coffee | fast
+L: Somebody's had their coffee this morning!
+C: Several, by the look of it, Davis.
+L: I want whatever they're having.
+C: You've had four already.
+
+## scene edge_of_seat | fast
+C: I'm on the edge of my seat, Davis.
+L: Me too. I nearly fell off.
+C: Steady. One of us has to stay professional.
+
+## scene tell_your_friends | fast
+L: Sonia, this is properly quick.
+C: It's the kind of run you tell your friends about.
+L: I'm texting mine right now.
+C: Davis, put your phone down.
+
+## scene i_said_so | fast
+C: I said this morning somebody would go fast today.
+L: You did. I said it would rain.
+C: And?
+L: Let's talk about something else.
+
+## scene breathe | fast
+L: My heart's racing, Sonia.
+C: Breathe, Davis. In and out.
+L: I can't breathe. They're too quick!
+
+## scene the_dog | fast
+C: My dog would love this, Davis. He chases anything fast.
+L: He wouldn't catch this one.
+C: No. Nobody's catching this one.
+
+## scene rocket | fast
+L: That car is a rocket, Sonia.
+C: With a very brave pilot.
+L: Houston, we have a fast time.
+C: Let's not jinx it, Davis.
+
+## scene goosebumps | fast
+C: I've got goosebumps, Davis.
+L: It's the cold booth.
+C: It's the driving, Davis.
+L: It's a bit of both.
+
+## scene teach_me | fast
+L: Sonia, do you think they give lessons?
+C: For you, Davis? You'd need a few.
+L: A few hundred.
+C: I was being kind.
+
+# ---- after a crash (going again)
+## scene the_trees_win | crash
+L: I hope that car is insured, Sonia.
+C: I hope the trees are, Davis.
+L: The trees always win.
+C: Every single time.
+
+## scene long_night | crash
+C: Somebody's going to have a long night at service.
+L: The mechanics are going to love this one.
+C: Biscuits and a very big hammer.
+L: And a lot of tape.
+
+## scene tape | crash
+L: Do you think a bit of tape would fix that, Sonia?
+C: Davis, tape fixes everything in rallying.
+L: Everything?
+C: Mostly. Tape and optimism.
+
+## scene never_give_up | crash
+C: You have to admire them for carrying on after that.
+L: Absolutely. Head down, keep pushing.
+C: That's the spirit of rallying, Davis.
+
+## scene not_on_air | crash
+L: What do you think the co-driver said after that, Sonia?
+C: Nothing we could repeat on air, Davis.
+L: Fair. Very fair.
+
+## scene dinner_story | crash
+C: That'll be a great story at dinner tonight.
+L: It always is, once you're out of the hedge.
+C: Funny how that works, Davis.
+
+## scene three_times | crash
+L: Sonia, have you ever done something like that?
+C: Once. Well, maybe three times.
+L: Only three?
+C: Three that were filmed, Davis.
+
+## scene character | crash
+L: There goes that lovely paint job.
+C: It was a lovely paint job, Davis.
+L: Scratches are character, Sonia.
+C: Then that car has a lot of character now.
+
+## scene deep_breath | crash
+C: Deep breath, everyone in that car.
+L: And everyone in this booth.
+C: Speak for yourself, Davis. I'm perfectly calm.
+L: You spilled your tea, Sonia.
+
+# ---- the weather
+## scene snowman | snow
+L: Sonia, fancy building a snowman after the show?
+C: Only if we can give it a helmet.
+L: Deal. And a little steering wheel.
+C: You're adorable, Davis.
+
+## scene hot_chocolate | snow
+C: Weather like this, I want a hot chocolate.
+L: With marshmallows?
+C: Obviously, Davis.
+L: I'll put it on the expenses.
+
+## scene studded_sneakers | snow
+L: How do they even stay on the road in this, Sonia?
+C: Studded tyres, Davis. Little metal spikes.
+L: Can I get those for my sneakers?
+C: Please don't.
+
+## scene ski_jump | snow
+C: This looks more like skiing than rallying.
+L: Skiing at a hundred miles an hour.
+C: With a roof. And a heater, if they're lucky.
+
+## scene snowball | snow
+L: Sonia, I've got a snowball here.
+C: Where did you get a snowball? We're indoors.
+L: I brought it in this morning. It's mostly water now.
+C: Davis, that's a puddle.
+
+## scene soggy_sandwich | rain
+L: I'm glad we're inside, Sonia.
+C: Spare a thought for the marshals out there with their umbrellas.
+L: And their soggy sandwiches.
+C: Nothing worse than a soggy sandwich, Davis.
+
+## scene wipers | rain
+C: The wipers must be working overtime.
+L: Like my brain trying to keep up with this stage.
+C: Your brain is fine, Davis. Mostly.
+
+## scene like_home | rain
+L: Rain! Sonia, this must feel like home.
+C: Very funny, Davis.
+L: Want a cup of tea to go with it?
+C: Actually... yes, please.
+
+## scene puddles | rain
+C: I used to love jumping in puddles as a child.
+L: These drivers do it at a hundred miles an hour.
+C: Same joy, Davis. Bigger splash.
+
+## scene fog_summer | fog
+L: I can barely see the car in this fog, Sonia.
+C: Imagine being the driver.
+L: I'd stop and wait for summer.
+C: That's why you're in here, Davis.
+
+## scene horror_movie | fog
+C: It's a bit spooky out there in the fog.
+L: Like a horror movie.
+C: With rally cars instead of monsters.
+L: The rally cars are scarier.
+
+# ---- the time of day
+## scene you_snore | night
+L: Late one tonight, Sonia.
+C: I'm wide awake, Davis. Rallying does that.
+L: I had a nap at lunch.
+C: I know. You snore.
+
+## scene night_movie | night
+C: I love night stages. The lights cutting through the trees.
+L: It's like a movie.
+C: A movie where the hero drives very fast in the dark.
+L: My favorite kind.
+
+## scene owls | night
+L: Do you think the owls are watching, Sonia?
+C: The owls are complaining about the noise, Davis.
+L: We'll be done soon, owls. Sorry.
+
+## scene three_breakfasts | morning
+L: Morning stage, Sonia. Have you had breakfast?
+C: Toast and marmalade, Davis.
+L: I had a donut. And a muffin. And a bagel.
+C: That's three breakfasts, Davis.
+
+## scene yawn | morning
+C: Sorry, I just yawned on air.
+L: Early start, Sonia?
+C: Very. But if the drivers are awake, I'd better be too.
+
+## scene takeaway | evening
+L: Sonia, what's for dinner tonight?
+C: Whatever's still open when we finish.
+L: So, takeout again.
+C: Takeaway, Davis. But yes.
+
+## scene golden_hour | evening
+C: Look at that light, Davis. The golden hour.
+L: Photographers love it.
+C: Drivers don't. The low sun goes straight in their eyes.
+L: Sunglasses on, visor down, foot down.
+
+# ---- the place
+## scene cinnamon_buns | sweden
+L: Sweden, Sonia. Have you tried the cinnamon buns?
+C: Too many, Davis. Far too many.
+L: Is there such a thing as too many?
+C: Not really, no.
+
+## scene meatballs | sweden
+C: Davis, meatballs or cinnamon buns?
+L: Both. Together.
+C: I don't think that's allowed in Sweden, Davis.
+L: It should be.
+
+## scene sheep | wales
+L: Sonia, how many sheep do you think are watching this stage?
+C: In Wales? Thousands, Davis.
+L: Do they cheer?
+C: Mostly they just chew.
+
+## scene five_minutes | wales
+C: Wales. It's probably raining.
+L: It's not raining, Sonia.
+C: Give it five minutes, Davis.
+
+## scene casino | montecarlo
+L: Monte Carlo, Sonia! Fancy the casino after the show?
+C: I'd rather bet on the rally.
+L: Who would you bet on?
+C: Whoever picked the right tyres, Davis.
+
+## scene yacht | montecarlo
+C: Somebody down in that harbour has a very big yacht, Davis.
+L: Do you think they'd lend it to us?
+C: To you? Absolutely not.
+
+## scene gyros | greece
+L: Greece, Sonia. Think of the food.
+C: Grilled fish, olives, a salad by the sea.
+L: And a big plate of gyros.
+C: Davis, you always come back to food.
+
+## scene melting | greece
+C: It looks hot out there, Davis.
+L: The tires must be melting.
+C: And the drivers, in those suits.
+L: I'm sweating just watching.
+
+## scene wine_later | alsace
+L: Alsace, Sonia. Famous for its wine.
+C: Not for the drivers. Not until tonight.
+L: Of course. Water only for now.
+C: Very sensible, Davis.
+
+## scene pastries | alsace
+C: Alsace has the best pastries, Davis.
+L: Better than donuts?
+C: Don't make me answer that on air.
+
+## scene sights | london
+L: Rallying in London, Sonia! Who'd have thought?
+C: I wonder if the drivers are ticking off the sights.
+L: Big Ben, the river, a hedge.
+C: Hopefully not the hedge, Davis.
+
+## scene london_tea | london
+C: London, Davis. Time for tea?
+L: It's always time for tea with you, Sonia.
+C: That's not a no, Davis.
+
+## scene custard_tarts | portugal
+L: Portugal, Sonia. Have you had the custard tarts?
+C: {Pastéis de nata|pt-PT:Pastéis de nata}. Absolutely.
+L: I could eat a dozen.
+C: You'd have to race them off, Davis.
+
+## scene brave_fans | portugal
+C: The fans in Portugal are incredible, Davis.
+L: They stand so close to the road!
+C: Brave people. Very brave people.
+
+## scene giraffe | kenya
+L: Kenya, Sonia. Do you think we'll see a giraffe?
+C: Maybe. They're tall. They'll see us first.
+L: Imagine a giraffe watching a rally.
+C: It would have the best view in the house.
+
+## scene tacos | mexico
+C: Mexico, Davis. I know what you're thinking.
+L: Tacos.
+C: Tacos.
+L: After the show. I promise.
+
+## scene mountains | chile
+L: Look at those mountains, Sonia.
+C: Stunning, Davis. Absolutely stunning.
+L: Shame the drivers can't look.
+C: They'll look at the photos later.
+
+## scene siesta | spain
+L: Spain, Sonia. Is it siesta time?
+C: Not for the drivers, Davis.
+L: For me, maybe?
+C: Not for you either.
+
+## scene ten_thousand | corsica
+C: Corsica. Ten thousand corners, they say.
+L: Has anybody actually counted?
+C: Somebody tried. They got dizzy.
+
+## scene mustard | germany
+L: Germany, Sonia. Bratwurst for lunch?
+C: Only if there's mustard, Davis.
+L: There's always mustard.
+C: Then I'm in.
+
+## scene in_that_order | italy
+C: Italy, Davis. Pasta, pizza, gelato.
+L: And rallying!
+C: In that order?
+L: Rallying first. Then pasta. Then more rallying.
+
+## scene cheese | thierache
+L: Northern France, Sonia. Lovely countryside.
+C: And very good cheese, Davis.
+L: Every place we go, you mention the food.
+C: That's how I choose where to go, Davis.
+
+# ---- the car
+## scene monsters | groupb
+L: Group B, Sonia. These cars were wild.
+C: Monsters, Davis. Absolute monsters.
+L: Would you drive one?
+C: Once. Very carefully. With my eyes open.
+
+## scene the_boot | classic
+C: I love the old classics, Davis.
+L: No fancy electronics. Just a driver and a steering wheel.
+C: And a lot of courage.
+L: And a toolbox in the trunk.
+C: The boot, Davis.
+
+## scene go_kart | rally4
+L: Small car, big heart, Sonia.
+C: These little ones are so much fun.
+L: It's like a go-kart with doors.
+C: That's actually a perfect description.
+
+## scene clever_cars | wrc
+C: These cars are incredibly clever, Davis.
+L: Cleverer than me?
+C: Davis... let's just watch the stage.
+
+## scene rally2_ladder | rally2
+L: Sonia, how many champions started in a car like this?
+C: Lots of them, Davis. It's the ladder to the top.
+L: So we might be watching a future champion?
+C: Every day, Davis. That's the magic of it.
+
+## scene nineties | groupa
+C: These cars take me straight back to the nineties.
+L: Posters on your bedroom wall?
+C: Every single one, Davis.
+L: Me too. Right next to the dinosaurs.

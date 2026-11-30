@@ -25,7 +25,8 @@ def bank_of(events):
 ALL = list(cm.PRIO) + [ev for v in cm.FOLLOW.values() for ev, _c in v] + \
     ['filler_drive', 'colour_chat', 'colour_studio', 'colour_intro', 'colour_good', 'colour_bad', 'colour_finish',
      'pace_p1', 'pace_podium', 'pace_top5', 'pace_top10', 'pace_back', 'loc_wales', 'loc_generic', 'surf_gravel',
-     'wx_rain', 'tod_night', 'car_groupb', 'funny_drive', 'colour_funny', 'stage_hafren_n']
+     'wx_rain', 'tod_night', 'car_groupb', 'funny_drive', 'colour_funny', 'stage_hafren_n'] + \
+    sorted(set(cm.ASK.values()))
 
 
 class FakePlayer:
@@ -209,6 +210,10 @@ class Speaking(unittest.TestCase):
         self.play_out()
         self.assertIsNone(self.b.step(self.t[0], 80))          # (a breath between them)
         self.t[0] += 0.4
+        # (every draw 0: Davis asks her first, "Sonia, your verdict?", then her word)
+        self.assertEqual(self.b.step(self.t[0], 80), 'ask_finish')
+        self.play_out()
+        self.t[0] += 0.4
         self.assertEqual(self.b.step(self.t[0], 80), 'colour_fastest')
         self.assertEqual(self.b.caption(self.t[0])['label'], 'ANALYSIS')
 
@@ -223,13 +228,13 @@ class Speaking(unittest.TestCase):
             self.t[0] += 0.1
             if self.b.now_line and self.t[0] > self.b.now_line['until']:
                 self.player.busy = False
-        self.assertEqual(said[0], 'welcome')
+        self.assertIn(said[0], ('welcome', 'welcome_named'))
         self.assertIn('loc_wales', said)
-        self.assertTrue({'waiting', 'colour_chat'} & set(said))
+        self.assertTrue({'waiting', 'colour_chat', 'ask_chat'} & set(said))
         # (welcomed once: the next WATCH soon after isn't)
         self.b.reset(('daily', 2, 1))
         self.b.look(view, self.t[0])
-        self.assertNotIn('welcome', [p['event'] for p in self.b.pending])
+        self.assertFalse({'welcome', 'welcome_named'} & {p['event'] for p in self.b.pending})
 
     def test_their_own_name(self):
         """A driver with recorded lines: their name in place of the generic line, their finish called first."""
@@ -273,6 +278,126 @@ class Speaking(unittest.TestCase):
             self.assertEqual(len(json.load(f)), len(set(heard)))
 
 
+def scene_of(sid, when, n=4):
+    return {'id': sid, 'when': when, 'lines': [{'id': '%s%d' % (sid, k), 'e': 'scene', 'v': 'lead' if k % 2 == 0 else
+                                                'colour', 't': '%s line %d' % (sid, k), 'f': '%s%d.mp3' % (sid, k),
+                                                'ms': 2000, 'sc': sid, 'n': k, 'when': when} for k in range(n)]}
+
+
+class Together(unittest.TestCase):
+    """The two by name (the user, 30 Nov 2026: "They refer to each other. They talk to each other. They are not
+    separate. They call each other by their name"), and their chats ("real life fun discussions ... pretty rare")."""
+
+    def setUp(self):
+        self.t = [1000.0]
+        self.player = FakePlayer()
+        self.bank = bank_of(ALL + ['cut_in', 'ask_chat', 'colour_ask', 'colour_fact'])
+        self.b = cm.Booth(self.bank, self.player, None, clock=lambda: self.t[0], rnd=random.Random(5))
+        self.b.reset(('daily', 1, 0))
+        cm._welcomed_at = -1e9
+
+    def zero(self):
+        self.b.rnd = SimpleNamespace(random=lambda: 0.0, choice=lambda xs: xs[0], uniform=lambda a, b: a,
+                                     shuffle=lambda xs: None)
+
+    def run_out(self, view=None, seconds=30.0):
+        said = []
+        end = self.t[0] + seconds
+        while self.t[0] < end:
+            if view is not None:
+                self.b.look(view, self.t[0])
+            e = self.b.step(self.t[0], 80)
+            if e:
+                said.append((e, self.b.now_line['line']['t']))
+            self.t[0] += 0.1
+            if self.b.now_line and self.t[0] > self.b.now_line['until']:
+                self.player.busy = False
+        return said
+
+    def test_named_welcome_then_her_hello(self):
+        self.zero()
+        self.b.look({'ch': {}, 'car': None}, self.t[0])
+        said = [e for e, _t in self.run_out(seconds=8)]
+        self.assertEqual(said[:2], ['welcome_named', 'intro_reply'])
+
+    def test_his_question_by_name_always_answered(self):
+        self.bank.voices['colour'] = {'label': 'SONIA'}
+        self.bank.by_event['split_fastest_big'] = [{'id': 'q', 'e': 'split_fastest_big', 'v': 'lead',
+                                                    't': 'Sonia, are you seeing this split?', 'f': 'q.mp3', 'ms': 1500}]
+        self.b.rnd = SimpleNamespace(random=lambda: 0.99, choice=lambda xs: xs[0], uniform=lambda a, b: a,
+                                     shuffle=lambda xs: None)    # (no follow-up drawn: still answered)
+        self.b.push('split_fastest_big', self.t[0])
+        said = [e for e, _t in self.run_out(seconds=6)]
+        self.assertEqual(said, ['split_fastest_big', 'colour_good'])
+
+    def test_she_asks_him(self):
+        self.b.push('colour_ask', self.t[0], prio=1)
+        said = [e for e, _t in self.run_out(seconds=8)]
+        self.assertEqual(said, ['colour_ask', 'lead_answer'])
+
+    def test_a_chat_in_order_holding_the_cut(self):
+        self.bank.scenes = {'coffee': scene_of('coffee', 'slow')}
+        self.zero()
+        self.b.welcomed, self.b.last_end = True, self.t[0] - 100.0
+        view = {'ch': {}, 'car': car(gap=9000)}
+        self.b.look(view, self.t[0])
+        self.assertTrue(self.b.chatting())
+        said = self.run_out(seconds=14)
+        self.assertEqual([t for e, t in said if e == 'scene'], ['coffee line %d' % k for k in range(4)])
+        self.assertFalse(self.b.chatting())
+        # (never two close together)
+        self.b.last_end = self.t[0] - 100.0
+        self.b.look(view, self.t[0])
+        self.assertFalse(self.b.chatting())
+
+    def test_a_chat_cut_short(self):
+        self.bank.scenes = {'tea': scene_of('tea', 'any')}
+        self.zero()
+        self.b.welcomed, self.b.last_end = True, self.t[0] - 100.0
+        self.b.look({'ch': {}, 'car': None}, self.t[0])
+        self.assertEqual(self.b.step(self.t[0], 80), 'scene')
+        self.assertTrue(self.b.talking(self.t[0] + 0.5))        # (WATCH's AUTO cut waits for the chat)
+        self.t[0] += 0.5
+        self.b.push('stop', self.t[0])                          # (something big: "Sorry Sonia, hold that thought!")
+        self.assertEqual(self.b.step(self.t[0], 80), 'cut_in')
+        said = [e for e, _t in self.run_out(seconds=10)]
+        self.assertEqual(said[0], 'stop')
+        self.assertNotIn('scene', said)                         # (the rest of the chat: dropped)
+
+    def test_a_split_ends_the_chat(self):
+        self.bank.scenes = {'tea': scene_of('tea', 'any')}
+        self.zero()
+        self.b.welcomed, self.b.last_end = True, self.t[0] - 100.0
+        self.b.look({'ch': {}, 'car': None}, self.t[0])
+        self.assertEqual(self.b.step(self.t[0], 80), 'scene')
+        self.b.push('split_down_med', self.t[0] + 0.5)          # (not cut short: said after the line, then no more chat)
+        said = [e for e, _t in self.run_out(seconds=12)]
+        self.assertEqual(said[0], 'split_down_med')
+        self.assertNotIn('scene', said)
+
+    def test_what_the_moment_is(self):
+        ch = {'track': 'Sweden', 'weatherGame': 'WT_HEAVY_SNOW', 'startSeconds': 22 * 3600, 'car': 'Lancia Delta S4'}
+        self.assertTrue({'any', 'studio', 'snow', 'night', 'sweden', 'groupb'} <= self.b.when({'ch': ch, 'car': None},
+                                                                                             self.t[0]))
+        w = self.b.when({'ch': {}, 'car': car(gap=6000)}, self.t[0])
+        self.assertTrue({'car', 'slow'} <= w and 'fast' not in w and 'crash' not in w)
+        self.assertIn('fast', self.b.when({'ch': {}, 'car': car(gap=-200)}, self.t[0]))
+        self.b.spotter.fol_id = 1
+        self.b.spotter.car(1)['told']['moving'] = self.t[0] - 20.0
+        self.assertIn('crash', self.b.when({'ch': {}, 'car': car(gap=6000)}, self.t[0]))
+
+    def test_the_bank_keeps_chats_apart(self):
+        d = tempfile.mkdtemp()
+        lines = [{'id': 'a', 'e': 'welcome', 'v': 'lead', 't': 'hi', 'f': 'a.mp3', 'ms': 900}] + \
+            [dict(x) for x in reversed(scene_of('s', 'rain', 3)['lines'])]
+        with open(os.path.join(d, 'bank.json'), 'w', encoding='utf-8') as f:
+            json.dump({'lines': lines}, f)
+        b = cm.Bank('xx', folder=d)
+        self.assertEqual(list(b.by_event), ['welcome'])
+        self.assertEqual([x['n'] for x in b.scenes['s']['lines']], [0, 1, 2])
+        self.assertEqual(b.scenes['s']['when'], 'rain')
+
+
 class Settings(unittest.TestCase):
     def test_defaults_and_the_menu(self):
         self.assertEqual(cm.opts({}), {'on': True, 'text': True, 'volume': 80})
@@ -298,6 +423,25 @@ class Settings(unittest.TestCase):
         self.assertFalse(cm._stage_up(app(False, True, 'none')))     # (the menus)
         self.assertFalse(cm._stage_up(app(False, False, 'weekend')))  # (the mod gone: the game closed)
         self.assertFalse(cm._stage_up(app(False, True, None)))       # (an older mod: can't be told)
+
+
+class ReplayEnd(unittest.TestCase):
+    def test_held_at_its_finish_line(self):
+        """A replay played to its end holds there, paused, on the finish line: the finish still called, a while."""
+        def booth_and(c, paused):
+            b = cm.Booth(bank_of(ALL), FakePlayer(), None, clock=lambda: 0.0)
+            b.welcomed = True
+            r = SimpleNamespace(paused=paused, rate=1.0, waiting=False, last=200000, c=c)
+            r.clock = lambda now: r.c
+            return b, r
+        b, r = booth_and(190000, False)
+        self.assertTrue(cm._replay_plays(b, r, 10.0))
+        r.c, r.paused = 200000, True
+        self.assertTrue(cm._replay_plays(b, r, 20.0))
+        self.assertTrue(cm._replay_plays(b, r, 30.0))
+        self.assertFalse(cm._replay_plays(b, r, 40.0))          # (then quiet)
+        b, r = booth_and(200000, True)                          # (opened at its end: nothing to call)
+        self.assertFalse(cm._replay_plays(b, r, 10.0))
 
 
 class TheBank(unittest.TestCase):

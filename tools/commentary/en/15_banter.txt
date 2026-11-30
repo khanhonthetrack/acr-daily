@@ -1,0 +1,567 @@
+# Banter: short conversations between Davis (L, the lead) and Sonia (C, the analyst), now and then in a quiet moment
+# (the user, 30 Nov 2026: "real life fun discussions ... 'they drive like they haven't woken up yet' 'they may need to
+# drink some coffee' 'oh yes, I would like some coffee. Some latte' 'yeah that would be great! Now, moving on' ... We
+# would need a lot, as we don't want too many overlaps. And this would be pretty rare.")
+#
+# "## scene <id> | <when>" starts one; then its lines in order, "L:" Davis, "C:" Sonia ("L!:" / "C!:" said livelier).
+# when: any (anywhere), studio (nobody on the stage), car (a car on the stage), slow / fast (its pace against the day's
+# best), crash (moving again after a stop, a reset or a hit), snow / rain / fog, night / morning / evening, a place
+# (sweden, wales, montecarlo...), a kind of car (groupb, classic, wrc, rally2, rally4, groupa).
+# Davis is American (cookies, mom, tires), Sonia British (biscuits, mum, tyres). No driver's name, no he or she.
+
+# ---- anywhere
+## scene tea_or_coffee | any
+C: Davis, have you been drinking my tea?
+L: Your tea? I thought that was my coffee.
+C: It was very milky, Davis.
+L: That explains the face I made. Anyway!
+
+## scene cookies | any
+L: Sonia, pass me one of those cookies, would you?
+C: They're biscuits, Davis.
+L: They're cookies, and they're delicious.
+C: Fine. But I'm counting them.
+
+## scene football | any
+L: Did you catch the soccer last night, Sonia?
+C: The football, Davis. Yes, I did.
+L: Okay, the football. Was it any good?
+C: Not as good as this. Let's get back to it.
+
+## scene cold_booth | any
+C: Is it just me, or is it freezing in this booth?
+L: The heating broke this morning. I didn't want to worry you.
+C: Davis!
+L: Think of it as solidarity with the marshals.
+
+## scene too_loud | any
+L: Sonia, can you hear me okay?
+C: Loud and clear, Davis. A bit too loud, actually.
+L: Sorry. I get excited.
+C: We've noticed.
+
+## scene emergency_sandwich | any
+C: Davis, is that a sandwich under your desk?
+L: It's for emergencies.
+C: What kind of emergency needs a sandwich?
+L: A long stage, Sonia. A very long stage.
+
+## scene gravel_vacation | any
+L: I'm thinking of a rally vacation this year, Sonia.
+C: A rally holiday? Where?
+L: Anywhere with gravel.
+C: Very romantic, Davis.
+
+## scene driving_test | any
+C: Davis, did you pass your driving test first time?
+L: Third time. The first two examiners were very strict.
+C: What happened?
+L: I may have used the handbrake in a parking lot. Moving on!
+
+## scene singing | any
+L: Sonia, you were singing in the parking lot this morning.
+C: I was not.
+L: You were. It was lovely.
+C: We will never speak of this again, Davis.
+
+## scene handwriting | any
+L: Sonia, I can't read your handwriting.
+C: That says fastest time so far.
+L: It looks like a shopping list.
+C: Well, it is on the back of one.
+
+## scene viewer_letter | any
+L: We got a letter from a viewer, Sonia.
+C: Oh, lovely. What did it say?
+L: It said, less talking, more rallying.
+C: Fair enough. Back to it!
+
+## scene favorite_corner | any
+L: Sonia, your favorite corner in the whole world. Go.
+C: Ooh. Any hairpin with a big crowd around it.
+L: Good answer. Mine's the last one before the finish.
+C: That's not a corner, Davis. That's relief.
+
+## scene mom_watching | any
+L: My mom's watching today, Sonia.
+C: Hello, Davis's mum!
+L: She says you're her favorite.
+C: She has excellent taste.
+
+## scene bright_jacket | any
+C: New jacket, Davis?
+L: You noticed! Do you like it?
+C: It's very... bright.
+L: The marshals can see me from space. That's the idea.
+
+## scene second_lunch | any
+L: Sonia, what are we having for lunch?
+C: We had lunch an hour ago, Davis.
+L: Did we? It must have been a small one.
+C: You had two.
+
+## scene weekend_plans | any
+C: Any plans for the weekend, Davis?
+L: Watching more rallying.
+C: Same here. We need hobbies.
+L: This is our hobby, Sonia. And our job. It's perfect.
+
+## scene five_am | any
+L: I got up at five this morning for this, Sonia.
+C: Five? Why?
+L: I was too excited to sleep.
+C: Bless you, Davis.
+
+## scene frog_in_throat | any
+C: Sorry, frog in my throat.
+L: Take your time, Sonia.
+C: Right. Better. Where were we?
+L: Somewhere fast, I hope!
+
+## scene kettle | any
+L: Sonia, how long have we been on air?
+C: Long enough that I need another tea.
+L: I'll put the kettle on.
+C: You don't know how the kettle works, Davis.
+
+## scene spelling | any
+C: Davis, it's colour with a u.
+L: Not where I'm from.
+C: Well, you're in my booth now.
+L: Our booth, Sonia. Our booth.
+
+## scene joke_school | any
+L: Sonia, why did the rally car go back to school?
+C: Go on.
+L: To work on its pace notes.
+C: That's terrible, Davis. Absolutely terrible.
+
+## scene joke_fast_food | any
+L: What's a rally driver's favorite meal, Sonia?
+C: I'm scared to ask.
+L: Fast food.
+C: I'm going to pretend that didn't happen.
+
+## scene joke_codriver | any
+C: Davis, I've got one for you. What do you call a rally car that won't stop talking?
+L: I don't know. What?
+C: A co-driver.
+L: Ha! Don't let them hear you say that.
+
+## scene squeaky_chair | any
+L: Is that your chair squeaking, Sonia?
+C: It's yours, Davis.
+L: It's not. Listen.
+C: Stop rocking, and it'll stop squeaking.
+
+## scene gerald_the_plant | any
+C: Somebody's put a plant in the booth.
+L: That's Gerald. I brought him in.
+C: You named a plant?
+L: He keeps me calm on the big stages.
+
+## scene warmup_music | any
+L: Sonia, what do you listen to before a broadcast?
+C: Something calm. Classical, usually.
+L: I listen to rally engines. On repeat.
+C: Of course you do.
+
+## scene sunglasses | any
+C: Davis, why are you wearing sunglasses indoors?
+L: The leaderboard is very bright.
+C: It's a screen, Davis.
+L: A very bright screen.
+
+## scene first_job | any
+L: Sonia, what was your first job in rallying?
+C: Holding a stopwatch in a field. In the rain.
+L: Glamorous.
+C: Everyone starts somewhere, Davis.
+
+## scene autograph | any
+L: Somebody asked for my autograph today, Sonia.
+C: Really? Who?
+L: The delivery guy. For a package.
+C: I think that counts, Davis.
+
+## scene loud_typing | any
+C: Davis, could you type a bit more quietly?
+L: I'm taking notes!
+C: Notes on what?
+L: The snacks we need to order.
+
+## scene my_cake | any
+L: Is it somebody's birthday, Sonia? There's a cake in the kitchen.
+C: That's my cake, Davis.
+L: Is it your birthday?
+C: No. It's just my cake. Hands off.
+
+## scene the_director | any
+C: Davis, your phone's buzzing.
+L: Ignore it. It's probably the director.
+C: Davis, the director is the one waving at you.
+L: Ah. Best behavior, everybody.
+
+## scene corner_quiz | any
+L: Quick quiz, Sonia. How many corners on this stage?
+C: Too many, Davis.
+L: You know what? I'll accept that.
+
+## scene morning_run | any
+C: I went for a run this morning, Davis.
+L: How far?
+C: About the length of a stage.
+L: Show-off. I drove past a gym once.
+
+## scene best_laugh | any
+L: Sonia, you have the best laugh in the business.
+C: Thank you, Davis. You have the loudest.
+L: I'll take it!
+
+## scene milk_first | any
+C: Davis, do you put the milk in first?
+L: In what?
+C: In your tea.
+L: Sonia, I drink coffee. Black, like a rally tire.
+
+## scene fast_gloves | any
+L: Sonia, are those driving gloves?
+C: They're just gloves, Davis. It's cold.
+L: They look very fast.
+C: Thank you. They are very fast gloves.
+
+## scene swap_places | any
+L: Sonia, if we swapped places with the drivers, how long would we last?
+C: I'd make it to the first corner.
+L: I'd make it to the car.
+C: That's honest, Davis.
+
+## scene kitchen_notes | any
+C: I've started using pace notes at home, Davis.
+L: Like what?
+C: Hallway, right three into kitchen, kettle, don't cut.
+L: Sonia, that's genius.
+
+## scene parallel_parking | any
+L: Folks, Sonia is a great driver.
+C: Thank you, Davis.
+L: She parked the van this morning in one go.
+C: My proudest moment.
+
+## scene nose_print | any
+C: Davis, there's a smudge on the screen. Right in the middle.
+L: That's not a smudge. That's a nose print.
+C: A nose print?
+L: The last finish was very exciting.
+
+## scene back_to_you | any
+L: Back to you, Sonia.
+C: Davis, you were the one talking.
+L: Was I? Then back to me. Thanks, Sonia.
+
+## scene commentary_school | any
+C: Did you go to commentary school, Davis?
+L: There's a school?
+C: No, Davis. There isn't.
+L: Phew.
+
+## scene favorite_word | any
+L: Sonia, what's your favorite rally word?
+C: Yump. When the car jumps over a crest.
+L: Mine's flat out.
+C: That's two words, Davis.
+L: Not if you say it fast enough.
+
+## scene dream_car | any
+C: If you could drive any rally car in history, Davis, which one?
+L: Whichever one has the biggest wing on the back.
+C: That's not an answer. That's a shopping list.
+L: A very cool shopping list.
+
+## scene minivan | any
+C: Davis, what do you drive at home?
+L: A minivan.
+C: A minivan?
+L: It's great on gravel. I assume. I've never tried.
+
+## scene childhood_ramps | any
+C: When I was little, I used to race my toy cars down the stairs.
+L: Me too! I built jumps out of books.
+C: Did they work?
+L: My mom's encyclopedias did not survive.
+
+## scene read_me_notes | any
+L: Sonia, could you read pace notes this fast?
+C: On a good day.
+L: Go on, read me some.
+C: Left three, over crest, stop talking, Davis.
+L: Ha! Okay, okay.
+
+## scene wash_the_car | any
+L: Somebody's got to wash that car tonight, Sonia.
+C: Not it.
+L: Not it!
+C: Too slow, Davis. It's you.
+
+## scene snack_drawer | any
+C: Davis, why is my drawer full of crisps?
+L: They're chips, and that's my drawer now.
+C: Since when?
+L: Since my drawer filled up.
+
+## scene new_headphones | any
+L: Sonia, do you like my new headphones?
+C: They're enormous, Davis.
+L: They're professional.
+C: You look like a very small pilot.
+
+## scene time_zones | any
+C: Good morning, good afternoon, good evening, wherever you are.
+L: And good night to anyone watching in bed.
+C: Davis, don't encourage them. It's a school night.
+L: One more stage won't hurt.
+
+## scene the_bet | any
+L: Sonia, I bet you a coffee somebody goes off the road today.
+C: That's not a bet, Davis. That's a certainty.
+L: Then you owe me a coffee.
+C: Nice try.
+
+## scene lost_pen | any
+C: Have you seen my pen, Davis?
+L: Is it the one behind your ear?
+C: ...thank you, Davis.
+L: Any time, Sonia.
+
+## scene sneeze | any
+L: Bless you, Sonia.
+C: I didn't sneeze, Davis.
+L: Oh. Then bless me. I think it was me.
+C: Bless you, Davis.
+
+## scene gps | any
+C: Davis, how did you get here this morning?
+L: I followed the GPS.
+C: How long did it take?
+L: Three hours. It was a ten-minute drive. I need a co-driver.
+
+## scene marshals_flask | any
+C: Spare a thought for the marshals today, Davis.
+L: Standing in a field all day.
+C: With a flask of tea and a folding chair.
+L: Honestly, Sonia, that sounds kind of nice.
+
+## scene rally_fashion | any
+L: Sonia, could rally suits be the next big thing in fashion?
+C: Fireproof and covered in stickers? Why not.
+L: I'd wear one to dinner.
+C: Of course you would, Davis.
+
+## scene pizza_debate | any
+L: Pineapple on pizza, Sonia. Yes or no?
+C: Absolutely not, Davis.
+L: Wow. I thought we were friends.
+C: We are. That's why I'm telling you the truth.
+
+## scene the_fly | any
+C: There's a fly in the booth, Davis.
+L: Where?
+C: It just landed on your notes.
+L: Then it's the best-informed fly in rallying.
+
+## scene favorite_sound | any
+L: Sonia, what's the best sound in rallying?
+C: Gravel hitting the underside of the car.
+L: Mine's the finish-line beep.
+C: That's the sound of somebody relaxing, Davis.
+
+# ---- nobody on the stage
+## scene quiet_out_there | studio
+L: It's gone very quiet out there, Sonia.
+C: The calm before the storm, Davis.
+L: Or everybody's having lunch.
+C: Probably lunch.
+
+## scene where_is_everyone | studio
+C: Where is everybody, Davis?
+L: Warming up, I hope.
+C: Or checking their notes for the hundredth time.
+L: Either way, we'll be right here.
+
+## scene crossword | studio
+L: Sonia, are you doing a crossword?
+C: Only while it's quiet.
+L: Five letters, goes sideways on gravel.
+C: Drift. Wait, that isn't in here, is it?
+L: No. I made it up.
+
+## scene rock_paper | studio
+L: Sonia, rock, paper, scissors while we wait?
+C: On air, Davis? Nobody can see our hands.
+L: I'll tell them who won.
+C: You'll tell them you won.
+
+## scene split_dreams | studio
+C: I've stared at these times so long, I see them when I close my eyes.
+L: What do you dream about, Sonia?
+C: Split times, Davis. Mostly split times.
+
+## scene empty_road | studio
+L: Not a car in sight, Sonia.
+C: Lovely for the birds, though.
+L: They've got the whole stage to themselves.
+C: Until the next car comes flying through.
+
+## scene i_spy | studio
+L: I spy, with my little eye, something beginning with T.
+C: Tree.
+L: How did you know?
+C: Davis, it's a rally stage. It's always tree.
+
+## scene stretch | studio
+C: Quiet moment. I'm going to stretch my legs.
+L: Don't go far, Sonia.
+C: I'm going to the end of the desk, Davis.
+L: That's far enough.
+
+# ---- a car on the stage, whatever its pace
+## scene codriver_says | car
+C: I wonder what the co-driver is saying right now.
+L: Left four, don't cut, please don't crash.
+C: That's basically every pace note, Davis.
+
+## scene car_smell | car
+L: What do you think it smells like in that car right now, Sonia?
+C: Hot brakes and nerves.
+L: And maybe a sandwich.
+C: Nobody eats on a stage, Davis.
+L: Then they're missing out.
+
+## scene no_radio | car
+L: Do you think they've got the radio on in there?
+C: Davis, it's a rally car. There's no radio.
+L: No music at all?
+C: The engine is the music.
+L: Okay, that was beautiful.
+
+## scene eyes_closed | car
+C: Would you ever sit in the co-driver's seat for this, Davis?
+L: Absolutely. With my eyes closed.
+C: That's not how co-driving works.
+L: It's how I'd survive it.
+
+## scene can_they_hear | car
+L: Do you think they can hear us, Sonia?
+C: I hope not. They need to concentrate.
+L: Hi there! Keep it up!
+C: Davis, they can't hear you.
+L: I like to think they can.
+
+## scene bucket_seat | car
+C: Those bucket seats look comfortable.
+L: They're like being hugged by a very strong robot.
+C: That's oddly specific, Davis.
+L: I sat in one once. I couldn't get out.
+
+## scene grocery_run | car
+L: Sonia, could you take that car to the grocery store?
+C: You could. You'd get there very fast.
+L: And the eggs?
+C: Scrambled, Davis. Definitely scrambled.
+
+## scene speed_limit | car
+L: Sonia, what do you think the speed limit is on this road?
+C: On a normal day? Quite low.
+L: And today?
+C: Today the stopwatch is the only limit.
+
+## scene dont_blink | car
+C: Don't blink, Davis.
+L: Why not?
+C: You'll miss three corners.
+L: I'm not blinking for the rest of the stage. My eyes are watering.
+
+## scene pancakes | car
+L: What do you think they had for breakfast, Sonia?
+C: Something light. The nerves take care of the rest.
+L: I had pancakes.
+C: We know, Davis. You told us. Twice.
+
+## scene alarm_clock | car
+L: Listen to that engine, Sonia.
+C: Lovely, isn't it?
+L: I'd use that as my alarm clock.
+C: You'd never be late again.
+
+## scene mirrors | car
+C: Do you think they ever look in the mirrors?
+L: Only to check nobody's catching them.
+C: It's a time trial, Davis. Nobody's behind them.
+L: That's why they never look!
+
+## scene helmet_hair | car
+L: Imagine the helmet hair after this, Sonia.
+C: Worth it, Davis.
+L: Easy for you to say. You always look perfect.
+C: Flattery will get you everywhere.
+
+## scene nervous_chair | car
+L: I'm more nervous than they are, Sonia.
+C: You're sitting in a comfy chair, Davis.
+L: It's a very nervous chair.
+
+## scene corner_names | car
+C: Every stage should have corners with names, Davis.
+L: What would you call that last one?
+C: The Teacup.
+L: Why?
+C: Because it nearly spilled them.
+
+## scene gear_changes | car
+L: How many gear changes on a stage like this, Sonia?
+C: Hundreds, Davis.
+L: My arm hurts just thinking about it.
+C: You drive an automatic, Davis.
+L: My point stands.
+
+## scene tight_harness | car
+C: Those harnesses are so tight, they can barely breathe.
+L: Like my jeans after lunch.
+C: Davis!
+L: I'm relating to the drivers, Sonia.
+
+## scene one_tree | car
+L: Lovely scenery out there.
+C: Shame the drivers never see any of it.
+L: They see one tree, very quickly.
+C: Hopefully from a distance.
+
+## scene sat_nav | car
+L: Sonia, could a GPS do the co-driver's job?
+C: Turn left in two hundred metres? At this speed?
+L: By the time it's finished talking, they're in the next county.
+C: Exactly, Davis.
+
+## scene backseat | car
+C: Davis, are you steering in your chair?
+L: No.
+C: You're leaning into every corner.
+L: It helps them. I'm sure of it.
+
+## scene hairpin_hands | car
+L: My hands are sweating, Sonia.
+C: You're not even driving, Davis.
+L: I'm driving in spirit.
+C: Well, keep it on the road in spirit too.
+
+## scene the_ride | car
+C: I did a passenger ride in a rally car once.
+L: How was it?
+C: I screamed for two kilometres, then I laughed for two more.
+L: That sounds like the perfect day out.
+
+## scene stopwatch_check | car
+L: Sonia, is your stopwatch running?
+C: It always is, Davis.
+L: Even at home?
+C: I time the kettle. Two minutes ten. Not bad.

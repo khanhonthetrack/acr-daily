@@ -101,13 +101,14 @@ class Modes(unittest.TestCase):
             self.skipTest('not recorded yet')
         self.player = Heard()
         self.booth = cm.Booth(self.bank, self.player, None, clock=self.clock, rnd=random.Random(5))
-        self.events = []
+        self.events, self.lines = [], []
         say = self.booth._say
 
         def said(item, now, volume):
             ok = say(item, now, volume)
             if ok:
                 self.events.append(item['event'])
+                self.lines.append((now, self.booth.now_line['line']))
             return ok
         self.booth._say = said
         cm._booth = self.booth
@@ -132,7 +133,9 @@ class Modes(unittest.TestCase):
 
     def assert_a_stage_called(self):
         ev = self.events
-        self.assertIn(ev[0], ('welcome', 'welcome_tv'), ev[:5])
+        self.assertIn(ev[0], ('welcome', 'welcome_tv', 'welcome_named', 'welcome_tv_named'), ev[:5])
+        if ev[0].endswith('_named'):                     # ("I'm Davis, and alongside me is Sonia": her hello next)
+            self.assertIn('intro_reply', ev[1:4])
         self.assertTrue(any(e.startswith(('loc_', 'stage_')) for e in ev), ev[:8])
         self.assertTrue(any(e.startswith('split_') for e in ev), ev)
         self.assertTrue(any(e.startswith('finish_') or e == 'name_finish' for e in ev), ev)
@@ -186,7 +189,7 @@ class Modes(unittest.TestCase):
         with mock.patch.object(ig_tv, 'tick', lambda ig, now=None: None):
             self.run_for(230)
             self.assert_a_stage_called()
-            self.assertEqual(self.events[0], 'welcome_tv')
+            self.assertIn(self.events[0], ('welcome_tv', 'welcome_tv_named'))
             # TV moving on to the other daily: said
             self.app.tv['move'] = {'to': 2, 'phase': 'notice', 'at': self.clock.t, 'name': 'Second'}
             self.run_for(10)
@@ -212,7 +215,8 @@ class Modes(unittest.TestCase):
         self.run_for(230)
         self.assert_a_stage_called()
         said = [x for x in self.player.said]
-        live = {x['f'].split('/')[-1] for x in self.bank.by_event['welcome'] if cm.LIVE_WORD.search(x['t'])}
+        live = {x['f'].split('/')[-1] for e in ('welcome', 'welcome_named') for x in self.bank.by_event.get(e, ())
+                if cm.LIVE_WORD.search(x['t'])}
         self.assertFalse(live & set(said))                   # ("live from the stage": not over a replay)
 
     def test_a_replay_paused_fast_or_moved_is_quiet(self):
@@ -234,6 +238,28 @@ class Modes(unittest.TestCase):
         self.run_for(20)
         bad = [e for e in self.events[n:] if e.startswith(('reset', 'stop', 'impact', 'big_moment', 'moving_again'))]
         self.assertEqual(bad, [])
+
+    def test_a_long_watch_the_two_chatting_now_and_then(self):
+        """Twenty minutes of TV between cars: the two chat now and then (whole scenes, in order), never two chats
+        close together; the welcome with their names or without."""
+        if not self.bank.scenes:
+            self.skipTest('no chats recorded yet')
+        self.app.dailies[1] = held_of(stage_ch())
+        self.app.watch.start('daily', 1)
+        pages = iter(['top', 'lines', 'sectors', 'stage'] * 100)
+        for _k in range(80):
+            self.app.watch._studio_now = (next(pages), self.clock.t)
+            self.run_for(15)
+        self.assertIn(self.events[0], ('welcome', 'welcome_named'))
+        starts = [(t, x) for t, x in self.lines if x.get('sc') and x.get('n') == 0]
+        self.assertGreaterEqual(len(starts), 2, self.events)
+        for (t0, _a), (t1, _b) in zip(starts, starts[1:]):
+            self.assertGreaterEqual(t1 - t0, cm.SCENE_GAP_S)
+        for t0, x in starts:                             # (each chat said whole, in order, or cut by something else)
+            sc = self.bank.scenes[x['sc']]
+            self.assertIn(sc['when'], self.booth.when({'ch': stage_ch(), 'car': None}, t0))
+            got = [y for _t, y in self.lines if _t >= t0 and y.get('sc') == x['sc']][:len(sc['lines'])]
+            self.assertEqual([y['n'] for y in got], list(range(len(got))))
 
     def test_copilot_is_quiet(self):
         ev = dict(held_of(stage_ch('cp:9')), kind='copilot', eventId=9)

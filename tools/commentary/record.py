@@ -41,8 +41,9 @@ VOICES = {                        # the two in the booth: a man calling it, a wo
     # "I personally like sonia hd"; Azure's HD voices, paid from the user's credits). temperature: an HD voice's
     # expressiveness (higher: livelier, more varied); the lead lively ("I want the man to be lively")
     # (the lead American, the user's pick after hearing them: "Davis HD + sonia HD in the end")
-    'lead': {'name': 'en-US-Davis:DragonHDLatestNeural', 'label': 'COMMENTARY', 'params': 'temperature=0.95'},
-    'colour': {'name': 'en-GB-Sonia:DragonHDLatestNeural', 'label': 'ANALYSIS', 'params': None},
+    # (the caption's label: their names, as they introduce themselves: 14_together.txt)
+    'lead': {'name': 'en-US-Davis:DragonHDLatestNeural', 'label': 'DAVIS', 'params': 'temperature=0.95'},
+    'colour': {'name': 'en-GB-Sonia:DragonHDLatestNeural', 'label': 'SONIA', 'params': None},
 }
 # energy -> prosody: a little quicker and higher as it gets exciting, never rushed (the user, 30 Nov 2026: "some
 # lines seem a bit too quickly pronounced": the first samples were +4..+13 %)
@@ -53,26 +54,51 @@ ENERGY = {
     'peak': ('+5%', '+4%'),
 }
 HEAD = re.compile(r'^##\s*(\w+)\s*\|\s*(lead|colour)\s*\|\s*(calm|normal|high|peak)\s*$')
+# a conversation of the two (15_banter.txt): "## scene <id> | <when>", then "L: ..." / "C: ..." ("L!:" livelier)
+SCENE_HEAD = re.compile(r'^##\s*scene\s+(\w+)\s*\|\s*(\w+)\s*$')
+SCENE_LINE = re.compile(r'^([LC])(!?):\s*(.+)$')
+WHEN = {'any', 'studio', 'car', 'slow', 'fast', 'crash', 'snow', 'rain', 'fog', 'night', 'morning', 'evening',
+        'montecarlo', 'sweden', 'wales', 'greece', 'alsace', 'london', 'portugal', 'thierache', 'chile', 'spain',
+        'corsica', 'kenya', 'mexico', 'germany', 'italy', 'groupb', 'wrc', 'rally2', 'rally4', 'groupa', 'classic'}
 
 
 def parse(lang):
-    """-> [{'e', 'v', 'energy', 't'}] from tools/commentary/<lang>/*.txt, in file order. Raises ValueError."""
-    out, seen = [], set()
+    """-> [{'e', 'v', 'energy', 't'}] from tools/commentary/<lang>/*.txt, in file order; a scene's lines also carry
+    'sc' (its id), 'n' (its place in it, from 0) and 'when'. Raises ValueError."""
+    out, seen, scenes = [], set(), set()
     folder = os.path.join(HERE, lang)
     for name in sorted(os.listdir(folder)):
         if not name.endswith('.txt'):
             continue
-        group = None
+        group, scene = None, None
         with open(os.path.join(folder, name), encoding='utf-8') as f:
             for n, line in enumerate(f, 1):
                 line = line.strip()
                 if line.startswith('##'):
+                    sm = SCENE_HEAD.match(line)
+                    if sm:
+                        if sm.group(2) not in WHEN:
+                            raise ValueError('%s:%d: no such when %r' % (name, n, sm.group(2)))
+                        if sm.group(1) in scenes:
+                            raise ValueError('%s:%d: scene %s twice' % (name, n, sm.group(1)))
+                        scenes.add(sm.group(1))
+                        group, scene = None, {'sc': sm.group(1), 'when': sm.group(2), 'n': 0}
+                        continue
                     m = HEAD.match(line)
                     if not m:
                         raise ValueError('%s:%d: bad group line %r' % (name, n, line))
-                    group = m.groups()
+                    group, scene = m.groups(), None
                     continue
                 if not line or line.startswith('#'):
+                    continue
+                if scene is not None:
+                    lm = SCENE_LINE.match(line)
+                    if not lm:
+                        raise ValueError('%s:%d: a scene line is "L: ..." or "C: ...": %r' % (name, n, line))
+                    out.append({'e': 'scene', 'v': 'lead' if lm.group(1) == 'L' else 'colour',
+                                'energy': 'high' if lm.group(2) else 'normal', 't': lm.group(3).strip(),
+                                'sc': scene['sc'], 'n': scene['n'], 'when': scene['when']})
+                    scene['n'] += 1
                     continue
                 if group is None:
                     raise ValueError('%s:%d: a line before any group' % (name, n))
@@ -249,7 +275,10 @@ def write_bank(lang, lines, voices):
             d = names.setdefault(x['sid'], {'name': x['name'], 'lines': {}})
             d['lines'][x['kind']] = {'id': line_id(x, voices), 't': shown(x['t']), 'f': f, 'ms': ms}
             continue
-        keep.append({'id': line_id(x, voices), 'e': x['e'], 'v': x['v'], 't': shown(x['t']), 'f': f, 'ms': ms})
+        y = {'id': line_id(x, voices), 'e': x['e'], 'v': x['v'], 't': shown(x['t']), 'f': f, 'ms': ms}
+        if x.get('sc'):
+            y.update(sc=x['sc'], n=x['n'], when=x['when'])
+        keep.append(y)
     bank = {'version': 1, 'lang': lang, 'voices': {k: {'label': v['label']} for k, v in voices.items()}, 'lines': keep,
             'names': names}
     with open(os.path.join(folder, 'bank.json'), 'w', encoding='utf-8') as f:

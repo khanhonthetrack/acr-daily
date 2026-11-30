@@ -1,4 +1,4 @@
-"""WATCH's built-in commentary: two British commentators in the booth, recorded lines played as things happen on the
+"""WATCH's built-in commentary: two commentators in the booth (Davis, American; Sonia, British), recorded lines played as things happen on the
 stage watched (the user, 30 Nov 2026: "Work on the in-game built-in commentary (english first), just like in FIFA/ EA
 FC. Record as much variants of the commentary to be run ONLY IN THE WATCH MODE ... British commentary. Make it look
 nice and harmonic with the game").
@@ -6,8 +6,14 @@ nice and harmonic with the game").
 The lines are recorded once (tools/commentary/record.py, Azure's neural voices) and shipped with the app:
 commentary/<lang>/bank.json and one MP3 per line. Nothing is synthesised while watching, nothing is sent anywhere.
 
-    lead     the play-by-play voice: the welcome, the launch, the splits, a stop, the finish...
-    colour   the analyst beside them: a word after the lead's (a follow-up), the stage, the car, quiet-moment chat
+    lead     Davis, the play-by-play voice: the welcome, the launch, the splits, a stop, the finish...
+    colour   Sonia, the analyst beside him: a word after his (a follow-up), the stage, the car, quiet-moment chat
+
+The two talk to each other, by name (the user, 30 Nov 2026: "synergy ... They refer to each other. They talk to each
+other"): they introduce themselves (welcome_named, intro_reply), Davis asks her (ASK) and she always answers a question
+of his, he has a word back after hers (ack_*), she asks him (colour_ask, lead_answer), he cuts in when something
+happens mid-chat (cut_in); and now and then, in a quiet moment, a short conversation of theirs that fits it (a scene:
+coffee for a sleepy run, tape after a crash, cinnamon buns in Sweden).
 
 What is heard comes from what WATCH shows (watch.py): the car followed (its place on the route, its clock, its gap to
 today's #1 at the same place, its dash, how it moves), the studio's pages between cars, TV moving to the other daily.
@@ -16,7 +22,7 @@ important event waiting (PRIO), never two lines at once, an important one cuttin
 then after the lead (FOLLOW), a quiet run filled with chat. A line is picked among those of its event heard least
 lately (history.json in the settings folder: the same line not again soon, from one session to the next).
 
-Only while WATCH is on a stage (not a REPLAY, not a COPILOT crew's co-driver), never over the stream overlay's own
+Only while WATCH is on a stage (a REPLAY only while it plays at its own speed; not a COPILOT crew's co-driver), never over the stream overlay's own
 voice (broadcastfeed.talking: that one goes first), and only with SETTINGS > Commentary on (settings 'commentary':
 {'on', 'text', 'volume'}). The player is Windows' own (winmm's MCI, the MP3 decoder every Windows has)."""
 import ctypes
@@ -37,7 +43,9 @@ PRIO = {
     'finish_mid': 9, 'finish_slow': 9, 'tv_move': 9, 'stop': 9, 'reset': 9, 'impact': 8, 'retired': 8,
     'split_fastest_big': 8, 'split_fastest_small': 8, 'split_close': 7, 'split_down_small': 7, 'split_down_med': 7,
     'split_down_big': 7, 'split_down_huge': 7, 'launch': 7, 'moving_again': 7, 'big_moment': 7, 'on_for_win': 6,
-    'stop_long': 6, 'welcome': 6, 'welcome_tv': 6, 'final_km': 5, 'jump': 5, 'flat_out': 4, 'gaining': 4,
+    'stop_long': 6, 'welcome': 6, 'welcome_tv': 6, 'welcome_named': 6, 'welcome_tv_named': 6, 'final_km': 5,
+    'scene': 4,                   # (the two chatting: above the studio's pages and a car's small news, so it isn't
+                                  # broken off by them; cut short like chat by anything big) 'jump': 5, 'flat_out': 4, 'gaining': 4,
     'losing': 4, 'start_line': 4, 'switch_car': 3, 'hairpin': 3, 'halfway': 3, 'studio_top': 3, 'studio_lines': 3,
     'studio_sectors': 3, 'studio_stage': 3, 'waiting': 2, 'cam_heli': 2, 'cam_onboard': 2,
     # a driver's own line (names.py) in place of the generic one; their finish called before where it puts them
@@ -47,7 +55,8 @@ NAME_FOR = {'switch_car': ('join', 0.75), 'start_line': ('start', 0.75), 'launch
 NAME_FINISH = 0.85                # a finish called with the driver's name first, this often
 # quiet moments: (event, weight) with a car on the stage / between cars
 QUIET_CAR = (('filler_drive', 0.32), ('colour_chat', 0.25), ('funny_drive', 0.13), ('colour_funny', 0.15),
-             ('carx', 0.08), ('colour_fact', 0.07))         # (carx: the followed car's own story)
+             ('carx', 0.08), ('colour_fact', 0.07),         # (carx: the followed car's own story)
+             ('colour_ask', 0.05))                           # (Sonia asking Davis how this run ends)
 QUIET_STUDIO = (('colour_studio', 0.45), ('colour_chat', 0.2), ('colour_funny', 0.2), ('colour_fact', 0.15))
 CUTS = 8                          # an event this important cuts short a line under FILLER_MAX
 FILLER_MAX = 3
@@ -66,12 +75,39 @@ FOLLOW = {
     'on_for_win': [('colour_good', 0.35)], 'studio_top': [('colour_studio', 0.4)],
     'studio_lines': [('colour_studio', 0.35)], 'studio_sectors': [('colour_studio', 0.35)],
     'studio_stage': [('colour_intro', 0.45)],
+    # the two by name (14_together.txt): Sonia's hello to Davis; Davis's word back after her chat, her joke; his
+    # answer to her question
+    'welcome_named': [('intro_reply', 0.95)], 'welcome_tv_named': [('intro_reply', 0.9)],
+    'colour_chat': [('ack_colour', 0.15)], 'colour_fact': [('ack_colour', 0.15)], 'carx': [('ack_colour', 0.12)],
+    'colour_funny': [('ack_funny', 0.3)], 'colour_ask': [('lead_answer', 1.0)],
 }
+# Davis asking Sonia first ("Sonia, what happened there?"), this often, before her word: the event she answers with ->
+# his question's
+ASK = {'colour_stop': 'ask_moment', 'colour_impact': 'ask_moment', 'colour_moment': 'ask_moment',
+       'colour_reset': 'ask_moment', 'colour_finish': 'ask_finish', 'colour_fastest': 'ask_finish',
+       'colour_studio': 'ask_studio', 'colour_chat': 'ask_chat', 'colour_fact': 'ask_chat', 'carx': 'ask_car'}
+ASK_P = 0.25
+# a line of Davis's that asks Sonia by name ("Sonia, are you seeing this split?") always gets her answer: hers after
+# the event's own (FOLLOW), else this
+REPLY_TO = {'split_fastest_big': 'colour_good', 'split_fastest_small': 'colour_good', 'split_close': 'colour_good',
+            'jump': 'colour_jump', 'stop': 'colour_stop', 'impact': 'colour_impact', 'big_moment': 'colour_moment',
+            'finish_fastest': 'colour_fastest', 'reset': 'colour_reset'}
+NAMED_P = 0.7                     # the welcome with their names ("I'm Davis, and alongside me is Sonia"), this often
+# the two chatting (15_banter.txt, 16_banter_more.txt): now and then in a quiet moment, never two close together
+SCENE_P, SCENE_GAP_S = 0.15, 180.0
+SLOW_MS, FAST_MS = 4000.0, 500.0  # the car followed this far behind the day's #1: slow; this close or ahead: fast
+CRASH_S = 90.0                    # a stop, a reset, a hit this recent: the crash's banter fits
+CUT_IN_P, CUT_IN_GAP_S = 0.5, 60.0  # "Sorry Sonia, hold that thought!" before what cuts the chat short
+# what the stage is (scene_events) -> the banter that fits it
+WHEN_OF = {'wx_snow': 'snow', 'wx_lightsnow': 'snow', 'wx_blizzard': 'snow', 'wx_rain': 'rain', 'wx_lightrain': 'rain',
+           'wx_storm': 'rain', 'wx_fog': 'fog', 'tod_night': 'night', 'tod_morning': 'morning',
+           'tod_evening': 'evening', 'tod_dusk': 'evening'}
 GAP_S = {'chain': 0.35, 'high': 0.8, 'low': 2.2}   # silence before a line: a follow-up / an important one / the rest
 SAME_S = 14.0                     # the same event not again sooner (splits and finishes excepted)
 QUIET_S = (13.0, 22.0)            # a run with nothing said this long: chat
 CAPTION_LINGER_S = 0.9            # a caption stays this long after its line
 HOLD_PRIO = 5                     # a line this important holds WATCH's AUTO cut to another car while said
+REPLAY_END_S = 15.0               # a REPLAY held at its end (the finish line): still said this long (the finish call)
 REPLAY_JUMP_MS = 1500.0           # a REPLAY's clock this far off the wall clock between two looks: moved (a jump, a seek)
 LIVE_WORD = re.compile(r'\blive\b', re.I)   # (a line that says it's live: not over a replay)
 WELCOME_AGAIN_S = 600.0          # welcomed this recently: a new WATCH (TV's move to the other daily) isn't again
@@ -101,9 +137,16 @@ class Bank:
         except (OSError, ValueError):
             data = {}
         self.voices = data.get('voices') or {}
+        self.scenes = {}                     # id -> {'id', 'when', 'lines': in order}: the two chatting
         for x in data.get('lines') or ():
-            if isinstance(x, dict) and x.get('e') and x.get('f'):
-                self.by_event.setdefault(x['e'], []).append(x)
+            if not (isinstance(x, dict) and x.get('e') and x.get('f')):
+                continue
+            if x.get('sc'):
+                self.scenes.setdefault(x['sc'], {'id': x['sc'], 'when': x.get('when') or 'any', 'lines': []})['lines'].append(x)
+                continue
+            self.by_event.setdefault(x['e'], []).append(x)
+        for s in self.scenes.values():
+            s['lines'].sort(key=lambda x: x.get('n') or 0)
         self.names = data.get('names') if isinstance(data.get('names'), dict) else {}
 
     def name_line(self, sid, name, kind):
@@ -440,6 +483,7 @@ class Spotter:
                         out.append('stop_long')
             if c['stop'] is not None and kmh is not None and kmh > 20.0:
                 c['stop'] = None
+                told['moving'] = now
                 out.append('moving_again')
                 c['gaps'].clear()
         if c['stop'] is not None:
@@ -611,6 +655,7 @@ class Booth:
         self.player = player
         self.history = history
         self.clock, self.rnd = clock, rnd
+        self.last_scene = -1e9               # (kept from one WATCH to the next: never two chats close together)
         self.reset(None)
 
     def reset(self, session):
@@ -629,14 +674,21 @@ class Booth:
         self.replay = False                  # a REPLAY watched (tick): no line that says it's live
 
     # ---- what is heard
-    def push(self, event, now, prio=None, chain=False, exp=None, line=None):
-        """An event waiting to be said (line: that very line, a driver's own, not one picked from the event's)."""
+    def push(self, event, now, prio=None, chain=False, exp=None, line=None, then=None, rest=None):
+        """An event waiting to be said (line: that very line, a driver's own, not one picked from the event's; then:
+        Sonia's event answering this question of Davis's; rest: the lines of a chat still to come after this one)."""
         if line is None and self.bank is not None and not self.bank.has(event):
             return
         kind = event.split('_')[0]
         exp = exp if exp is not None else EXPIRE.get(event, EXPIRE.get(kind, EXPIRE_S))
         self.pending.append({'event': event, 'prio': PRIO.get(event, 1) if prio is None else prio, 'at': now,
-                             'exp': now + exp, 'chain': chain, 'line': line})
+                             'exp': now + exp, 'chain': chain, 'line': line, 'then': then, 'rest': rest})
+
+    def chatting(self):
+        """The two in the middle of a chat (a scene): its line on now, or its next one waiting."""
+        n = self.now_line
+        return (n is not None and n['event'] == 'scene' and not n.get('ended')) or \
+            any(p['event'] == 'scene' for p in self.pending)
 
     def weighted(self, choices):
         """One event of (event, weight), among those the bank has."""
@@ -660,8 +712,11 @@ class Booth:
         return now < n['until']
 
     def talking(self, now=None):
-        """A line important enough that WATCH's AUTO cut waits for its end (watch.followed)."""
-        return self.speaking(now) and self.now_line['prio'] >= HOLD_PRIO
+        """A line important enough that WATCH's AUTO cut waits for its end (watch.followed); a chat too, to its end
+        (the two talking about the car on screen)."""
+        if self.speaking(now) and self.now_line['prio'] >= HOLD_PRIO:
+            return True
+        return self.chatting() and (self.speaking(now) or any(p['event'] == 'scene' for p in self.pending))
 
     def caption(self, now=None):
         """The line being said, for the broadcast: {'text', 'label', 'voice'} or None."""
@@ -695,14 +750,43 @@ class Booth:
         self.now_line = {'line': line, 'event': item['event'], 'prio': item['prio'], 'at': now,
                          'until': now + max(0.8, (line.get('ms') or 2500) / 1000.0) + 0.15, 'voice': line.get('v')}
         self.last_said[item['event']] = now
-        follow = FOLLOW.get(item['event']) or []
-        if item['event'] == 'studio_stage' and self.road and (self.bank is None or self.bank.has(self.road)):
+        exp = (line.get('ms') or 2500) / 1000.0 + 5.0
+        if item['event'] != 'scene':                     # (something else said: the chat is over)
+            self.pending = [p for p in self.pending if p['event'] != 'scene']
+        if item.get('rest'):                             # (the chat's next line, straight after)
+            self.push('scene', now, prio=item['prio'], chain=True, exp=exp, line=item['rest'][0], rest=item['rest'][1:])
+            return True
+        if item['event'] == 'scene':
+            return True
+        if item.get('then'):                             # (Davis asked her: Sonia answers)
+            self.push(item['then'], now, prio=item['prio'], chain=True, exp=exp)
+            return True
+        ev = item['event']
+        follow = FOLLOW.get(ev) or (FOLLOW.get('carx') if ev.startswith('carx_') else None) or []
+        if ev == 'studio_stage' and self.road and (self.bank is None or self.bank.has(self.road)):
             follow = [(self.road, 0.8)] + follow           # (the stage page: the analyst on this very road)
-        for ev, chance in follow:
+        if self._asks_her(line):                         # ("Sonia, did you see that?": she always answers)
+            reply = follow[0][0] if follow else REPLY_TO.get(ev)
+            if reply and not any(p['chain'] for p in self.pending):
+                self.push(reply, now, prio=max(1, item['prio'] - 1), chain=True, exp=exp)
+            return True
+        p = max(1, item['prio'] - 1)
+        for f_ev, chance in follow:
             if self.rnd.random() < chance:
-                self.push(ev, now, prio=max(1, item['prio'] - 1), chain=True, exp=(line.get('ms') or 2500) / 1000.0 + 5.0)
+                ask = ASK.get(f_ev)
+                if ask and self.rnd.random() < ASK_P and (self.bank is None or self.bank.has(ask)):
+                    self.push(ask, now, prio=p, chain=True, exp=exp, then=f_ev)
+                else:
+                    self.push(f_ev, now, prio=p, chain=True, exp=exp)
                 break
         return True
+
+    def _asks_her(self, line):
+        """A line of Davis's asking Sonia something, by name."""
+        if line.get('v', 'lead') != 'lead' or '?' not in (line.get('t') or ''):
+            return False
+        name = self.bank.label('colour').title() if self.bank is not None else 'Sonia'
+        return name not in ('Analysis', 'Commentary') and re.search(r'\b%s\b' % re.escape(name), line['t']) is not None
 
     def _next(self, now):
         self.pending = [p for p in self.pending if p['exp'] > now]
@@ -717,13 +801,21 @@ class Booth:
         if self.speaking(now):
             cur = self.now_line
             top = self._next(now)
-            if top is None or not (cur['prio'] <= FILLER_MAX and top['prio'] >= CUTS):
+            if top is None or not ((cur['prio'] <= FILLER_MAX or cur['event'] == 'scene') and top['prio'] >= CUTS):
                 return None
             if self.player is not None:                  # (an important moment cuts the chat short, said at once)
                 self.player.stop()
             cur['until'], cur['ended'] = now, True
             self.last_end = now
             self.pending.remove(top)
+            # Sonia (or the two chatting) cut off: "Sorry Sonia, hold that thought!", then what happened
+            if (cur['event'] == 'scene' or cur.get('voice') == 'colour') and self.rnd.random() < CUT_IN_P and \
+                    now - self.last_said.get('cut_in', -1e9) > CUT_IN_GAP_S and \
+                    (self.bank is None or self.bank.has('cut_in')):
+                if self._say({'event': 'cut_in', 'prio': top['prio'], 'line': None}, now, volume):
+                    top.update(chain=True, at=now, exp=max(top['exp'], now + 8.0))
+                    self.pending.append(top)
+                    return 'cut_in'
             return top['event'] if self._say(top, now, volume) else None
         if self.now_line is not None and self.now_line.get('ended') is None:
             self.now_line['ended'] = True
@@ -749,8 +841,11 @@ class Booth:
             # (welcomed once: TV going to the other daily, or another WATCH soon after, is not welcomed again)
             if time.monotonic() - _welcomed_at > WELCOME_AGAIN_S:
                 _welcomed_at = time.monotonic()
-                self.push('welcome_tv' if view.get('tv') and self.bank is not None and self.bank.has('welcome_tv')
-                          else 'welcome', now)
+                ev = 'welcome_tv' if view.get('tv') and self.bank is not None and self.bank.has('welcome_tv') \
+                    else 'welcome'
+                if (self.bank is None or self.bank.has(ev + '_named')) and self.rnd.random() < NAMED_P:
+                    ev += '_named'                       # ("I'm Davis, and alongside me is Sonia")
+                self.push(ev, now)
             self.road = road_of(view.get('ch'))[0]
             facts = [e for e in scene_events(view.get('ch')) if self.bank is None or self.bank.has(e)]
             # the place and its road, then one or two of the rest (the surface, the weather, the time of day, the car)
@@ -806,6 +901,8 @@ class Booth:
         if not self.pending and not self.speaking(now) and now - self.last_end >= self.quiet_s:
             self.quiet_s = self.rnd.uniform(*QUIET_S)
             car = view.get('car')
+            if not (car and car.get('pre')) and self._chat(view, now):
+                return
             if car and not car.get('pre') and not car.get('standing'):
                 cid = car_id(car.get('car')) or car_id((view.get('ch') or {}).get('carId'))
                 ev = self.weighted(tuple((('carx_' + cid) if e == 'carx' and cid else e, w)
@@ -816,8 +913,57 @@ class Booth:
                 ev = self.weighted(QUIET_STUDIO)
             else:
                 ev = 'waiting' if self.rnd.random() < 0.5 else self.weighted(QUIET_STUDIO)
-            if ev:
+            ask = ASK.get('carx' if ev and ev.startswith('carx_') else ev)
+            if ev and ask and self.rnd.random() < ASK_P and (self.bank is None or self.bank.has(ask)) and \
+                    (self.bank is None or self.bank.has(ev)):
+                self.push(ask, now, prio=1, then=ev)    # ("Sonia, what's the secret on a stage like this?")
+            elif ev:
                 self.push(ev, now, prio=1)
+
+    # ---- the two chatting
+    def when(self, view, now):
+        """What this moment is, for the banter that fits it: {'any', 'car' or 'studio', 'slow' / 'fast', 'crash', the
+        weather, the time of day, the place, the kind of car}."""
+        out = {'any'}
+        car = view.get('car')
+        if car and not car.get('pre') and not car.get('standing'):
+            out.add('car')
+            c = self.spotter.cars.get(self.spotter.fol_id) or {}
+            gap = car.get('gap')
+            if gap is None:
+                gap = (c.get('last_split') or {}).get('gap')
+            if gap is not None:
+                out.add('slow' if gap >= SLOW_MS else 'fast' if gap <= FAST_MS else 'mid')
+            told = c.get('told') or {}
+            if c.get('stop') is not None or \
+                    now - max(told.get(k, -1e9) for k in ('reset', 'impact', 'moving')) < CRASH_S:
+                out.add('crash')
+        elif not car:
+            out.add('studio')
+        for e in scene_events(view.get('ch')):
+            if e in WHEN_OF:
+                out.add(WHEN_OF[e])
+            elif e.startswith(('loc_', 'car_')):
+                out.add(e.split('_', 1)[1])
+        return out
+
+    def _chat(self, view, now):
+        """Now and then, a chat of the two that fits the moment (a scene). -> started."""
+        if self.bank is None or not getattr(self.bank, 'scenes', None) or now - self.last_scene < SCENE_GAP_S or \
+                self.rnd.random() >= SCENE_P:
+            return False
+        ctx = self.when(view, now)
+        fit = [s for s in self.bank.scenes.values() if s['when'] in ctx and s['lines'] and
+               not (self.replay and any(LIVE_WORD.search(x.get('t') or '') for x in s['lines']))]
+        if not fit:
+            return False
+        own = [s for s in fit if s['when'] != 'any']     # (one made for this moment, more often than not)
+        pool = own if own and self.rnd.random() < 0.6 else fit
+        first = pick([s['lines'][0] for s in pool], self.history, self.rnd)
+        s = self.bank.scenes[first['sc']]
+        self.last_scene = now
+        self.push('scene', now, exp=8.0, line=s['lines'][0], rest=s['lines'][1:])
+        return True
 
 
 def view_of(w, now):
@@ -919,6 +1065,16 @@ def _replay_plays(b, r, now):
     playing = not getattr(r, 'waiting', False) and not r.paused and r.rate == 1.0
     last, b._replay_at = getattr(b, '_replay_at', None), (c, now) if playing else None
     moved = last is None or abs((c - last[0]) - (now - last[1]) * 1000.0) > REPLAY_JUMP_MS
+    # (played to its end, it holds there, paused, on the finish line: the finish called and the word after it, a while)
+    at_end = r.paused and not getattr(r, 'waiting', False) and r.rate == 1.0 and c >= getattr(r, 'last', float('inf'))
+    if at_end:
+        if getattr(b, '_replay_end', None) is None:     # (got there playing; one opened at its end: not)
+            b._replay_end = now if last is not None else -1e9
+        if now - b._replay_end < REPLAY_END_S:
+            b._replay_at = (c, now)
+            return True
+    else:
+        b._replay_end = None
     if not playing:
         if b.speaking(now) or b.pending:
             b.stop()

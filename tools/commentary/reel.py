@@ -19,10 +19,54 @@ TRICKY = ['uzuramcrae', 'Németh Roland', 'SyakeBiscuit', 'Kimi Häkkinen', 'Sz�
           'Fehér Szabolcs', 'Régis Gosselin', 'ptilouis46', 'Giulio Turatti', 'sarukaiseki031', 'Charles Eclerc']
 
 
+# --together: the two talking to each other (14_together.txt) and some of their chats (15/16_banter.txt)
+TOGETHER = [('welcome_named', 'intro_reply'), ('welcome_tv_named', 'intro_reply'), ('stop', 'ask_moment', 'colour_stop'),
+            ('finish_podium', 'ask_finish', 'colour_finish'), ('ask_chat', 'colour_chat', 'ack_colour'),
+            ('colour_funny', 'ack_funny'), ('colour_ask', 'lead_answer'), ('split_fastest_big', 'colour_good')]
+SCENES = ['not_woken_up', 'cookies', 'tea_or_coffee', 'the_trees_win', 'tape', 'snowman', 'cinnamon_buns', 'sheep',
+          'crossword', 'joke_codriver', 'favorite_word', 'had_their_coffee', 'custard_tarts', 'gerald_the_plant']
+
+
+def together(out, bank):
+    rnd = random.Random(3)
+    by, scenes = {}, {}
+    for x in bank['lines']:
+        if x.get('sc'):
+            scenes.setdefault(x['sc'], []).append(x)
+        else:
+            by.setdefault(x['e'], []).append(x)
+    parts, words = [], []
+    for run in TOGETHER:
+        for e in run:
+            xs = by.get(e) or []
+            if e in ('split_fastest_big', 'stop', 'finish_podium'):   # (his line that names her, when there is one)
+                xs = [x for x in xs if 'Sonia' in x['t']] or xs
+            if xs:
+                x = rnd.choice(xs)
+                parts.append(x['f'])
+                words.append('[%s] %s' % (e, x['t']))
+        words.append('')
+    for sc in SCENES:
+        for x in sorted(scenes.get(sc) or (), key=lambda y: y['n']):
+            parts.append(x['f'])
+            words.append('[scene %s, %s] %s' % (sc, 'Davis' if x['v'] == 'lead' else 'Sonia', x['t']))
+        words.append('')
+    return parts, words
+
+
 def main():
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)
     bank = json.load(open(os.path.join(BANK, 'bank.json'), encoding='utf-8'))
+    if '--together' in sys.argv:
+        parts, words = together(out, bank)
+        with open(os.path.join(out, 'commentary-together.mp3'), 'wb') as f:
+            for p in parts:
+                f.write(open(os.path.join(BANK, p), 'rb').read())
+        with open(os.path.join(out, 'commentary-together.txt'), 'w', encoding='utf-8') as f:
+            f.write('\n'.join(words) + '\n')
+        print(len(parts), 'clips ->', out)
+        return
     by = {}
     for x in bank['lines']:
         by.setdefault(x['e'], []).append(x)
