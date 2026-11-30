@@ -158,6 +158,19 @@ class Spotting(unittest.TestCase):
         self.assertEqual(self.s.look(car(id=3, ids=[3], progress=0.2), 100.3), ['retired'])
 
 
+class SplitFollowUps(unittest.TestCase):
+    def test_no_finish_line_after_a_split(self):
+        """30 Nov 2026 live: "That split is miles off." then "They'll be happy with that, I reckon." (colour_finish)."""
+        self.assertEqual(cm.split_follow('split_down_huge'), 'colour_bad')
+        self.assertEqual(cm.split_follow('split_down_med'), 'colour_bad')
+        self.assertEqual(cm.split_follow('split_fastest_big'), 'colour_good')
+        self.assertEqual(cm.split_follow('split_close'), 'colour_good')
+        self.assertIsNone(cm.split_follow('split_down_small'))
+        for ev in ('split_fastest_big', 'split_fastest_small', 'split_close', 'split_down_small', 'split_down_med',
+                   'split_down_big', 'split_down_huge'):
+            self.assertNotEqual(cm.split_follow(ev), 'colour_finish')
+
+
 class JoinedMidStage(unittest.TestCase):
     """30 Nov 2026, live: "Stopped!" at every TV start and move. A car joined mid-stage is played the broadcast delay
     behind with nothing older: held on its first sample a few seconds while its clock runs, which read as a stop."""

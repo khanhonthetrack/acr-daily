@@ -192,6 +192,17 @@ def split_event(gap_ms):
     return 'split_down_huge'
 
 
+def split_follow(ev):
+    """The analyst's word after a split: good after the fastest / a close one, bad after a deficit, none after a
+    small one. Never a finish line mid-stage (it was: "That split is miles off." -> "They'll be happy with that, I
+    reckon.", 30 Nov 2026 live)."""
+    if ev.startswith('split_fastest') or ev == 'split_close':
+        return 'colour_good'
+    if ev in ('split_down_med', 'split_down_big', 'split_down_huge'):
+        return 'colour_bad'
+    return None
+
+
 def pace_event(place):
     if not place:
         return None
@@ -793,10 +804,8 @@ class Booth:
                 pe = pace_event((c.get('last_split') or {}).get('place'))
                 if pe and self.rnd.random() < 0.5:
                     self.push(pe, now + 0.001, prio=PRIO[ev] - 1, chain=True, exp=8.0)
-                elif self.rnd.random() < 0.2:
-                    self.push('colour_good' if ev.startswith('split_fastest') or ev == 'split_close' else
-                              'colour_bad' if ev in ('split_down_med', 'split_down_big') else 'colour_finish',
-                              now + 0.001, prio=PRIO[ev] - 1, chain=True, exp=8.0)
+                elif split_follow(ev) and self.rnd.random() < 0.2:
+                    self.push(split_follow(ev), now + 0.001, prio=PRIO[ev] - 1, chain=True, exp=8.0)
         page = view.get('studio')
         if page != self.studio_page and page:
             if self.rnd.random() < 0.8:
