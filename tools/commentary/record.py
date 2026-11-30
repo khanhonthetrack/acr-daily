@@ -37,9 +37,9 @@ USAGE = os.path.join(HERE, 'usage.json')
 REGION = 'uksouth'
 FORMAT = 'audio-24khz-48kbitrate-mono-mp3'
 GAP_S = 3.2                       # F0: 20 requests a minute
-VOICES = {                        # the two in the booth
+VOICES = {                        # the two in the booth: a man and a woman (the user, 30 Nov 2026)
     'lead': {'name': 'en-GB-RyanNeural', 'label': 'COMMENTARY'},
-    'colour': {'name': 'en-GB-ThomasNeural', 'label': 'ANALYSIS'},
+    'colour': {'name': 'en-GB-SoniaNeural', 'label': 'ANALYSIS'},
 }
 # energy -> prosody: a commentator speeds up and lifts as it gets exciting
 ENERGY = {
@@ -205,8 +205,8 @@ def main():
     ap.add_argument('--voices', action='store_true')
     ap.add_argument('--sample', metavar='DIR')
     ap.add_argument('--sample-voices', default='en-GB-RyanNeural,en-GB-ThomasNeural,en-GB-OliverNeural,'
-                                               'en-GB-AlfieNeural,en-GB-ElliotNeural,en-GB-EthanNeural,'
-                                               'en-GB-NoahNeural,en-GB-OllieMultilingualNeural')
+                                               'en-GB-ElliotNeural,en-GB-SoniaNeural,en-GB-LibbyNeural,'
+                                               'en-GB-AbbiNeural,en-GB-HollieNeural,en-GB-OliviaNeural')
     ap.add_argument('--budget', type=int, default=400000, help='most characters this month, logged ones included')
     ap.add_argument('--limit', type=int, default=0, help='record at most this many lines (0: all)')
     ap.add_argument('--key-file', default=r'D:\ACR-Daily\AZURE_SPEECH_KEY.txt')
