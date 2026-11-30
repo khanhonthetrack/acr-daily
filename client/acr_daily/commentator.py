@@ -875,7 +875,7 @@ def tick(ig, now=None):
     o = opts(getattr(a, 's', {}))
     b = _booth
     on = (o['on'] and w is not None and w.on and getattr(w, 'replay', None) is None and not w.copilot()
-          and not ig._in_menus() and a._on_stage())
+          and not ig._in_menus() and _stage_up(a))
     if not on:
         if b is not None and (b.session is not None or b.speaking(now)):
             b.stop()
@@ -899,6 +899,22 @@ def tick(ig, now=None):
     b.step(now, o['volume'])
     if b.history is not None:
         b.history.save()
+
+
+def _stage_up(a):
+    """A stage loaded in the game: the mod says so (its mode, not the menus). Not the telemetry alone: watching, your
+    own car stands parked and the game's telemetry goes still, read as no stage (found in the game, 30 Nov 2026: TV on
+    Sweden with three drivers on it, and not a word)."""
+    try:
+        if a._on_stage():
+            return True
+    except Exception:
+        pass
+    try:
+        p = a._pulse()
+        return bool(p.alive()) and getattr(p, '_mode', None) not in (None, 'none')
+    except Exception:
+        return False
 
 
 def talking(now=None):

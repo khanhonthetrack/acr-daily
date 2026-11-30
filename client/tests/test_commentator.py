@@ -288,6 +288,17 @@ class Settings(unittest.TestCase):
         self.assertEqual(w.commentary_mode(), 'off')
         self.assertIsNone(cm.caption(app))
 
+    def test_a_stage_while_your_car_stands_parked(self):
+        # watching, the game's telemetry goes still (no stage read); the mod still says the Rally Weekend's stage
+        def app(on_stage, alive, mode):
+            p = SimpleNamespace(alive=lambda: alive, _mode=mode)
+            return SimpleNamespace(_on_stage=lambda: on_stage, _pulse=lambda: p)
+        self.assertTrue(cm._stage_up(app(True, False, None)))
+        self.assertTrue(cm._stage_up(app(False, True, 'weekend')))
+        self.assertFalse(cm._stage_up(app(False, True, 'none')))     # (the menus)
+        self.assertFalse(cm._stage_up(app(False, False, 'weekend')))  # (the mod gone: the game closed)
+        self.assertFalse(cm._stage_up(app(False, True, None)))       # (an older mod: can't be told)
+
 
 class TheBank(unittest.TestCase):
     def test_shipped_bank_matches_its_files(self):
