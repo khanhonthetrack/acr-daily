@@ -27,7 +27,7 @@ Just up at the split! Fastest so far!
 Green at the split! Fractions up on the best!
 Up at the split, only just, but it counts!
 A tiny bit faster at the split! This is on!
-Just ahead at the split! Lovely!
+Just ahead at the split! Beautiful!
 Fastest at the split, by a whisker!
 Up at the split! Only a few tenths, but it's green!
 Nose ahead at the split!
@@ -37,7 +37,7 @@ Green at the split, by the smallest of margins!
 Up at the split! Not by much, but it's up!
 Quickest at the split, just about!
 Squeezing ahead at the split! Brilliant!
-A few tenths up at the split. This is a proper run!
+A few tenths up at the split. This is a real run!
 Just in the green at the split. Keep it going!
 Fastest at the split, but it's razor close!
 Ahead at the split! Only just, mind you!
@@ -55,7 +55,7 @@ A fraction slower at the split, but it's tight!
 Only a few tenths down at the split. Still in it!
 Just behind at the split! Fine margins!
 Red at the split, but only just!
-Tenths down at the split. This is a proper fight!
+Tenths down at the split. This is a real fight!
 Agonisingly close at the split! Just behind!
 A whisker down at the split! Still all to play for!
 Within a second at the split! Very much alive!
@@ -73,7 +73,7 @@ Just down at the split! Keep that up and it's on!
 So nearly green at the split! Very close!
 Just slower at the split. Tiny gap!
 Within touching distance at the split!
-Nip and tuck at the split, just behind!
+Neck and neck at the split, just behind!
 A touch slower at the split, but it's anybody's!
 
 ## split_down_small | lead | normal
@@ -162,7 +162,7 @@ A huge deficit at the split. Damage limitation now.
 That's a very big number at the split.
 Way, way down at the split. Just get to the end.
 An awful lot of time gone at the split.
-Miles off the pace at the split. Oh dear.
+Miles off the pace at the split. Oh boy.
 That split tells a story of a very difficult run.
 A long, long way off at the split.
 An enormous gap at the split. Still, finishing is something.

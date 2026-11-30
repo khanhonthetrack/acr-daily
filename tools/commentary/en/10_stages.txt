@@ -1,0 +1,200 @@
+# The roads themselves: said after the welcome and on the studio's stage page. stage_<road> by the stage's game id
+# (commentator.py stage_event). {shown|spoken}: the caption shows the first, the voice says the second; "fr-FR:..."
+# said in that language's own sounds.
+
+## stage_turini | colour | normal
+This is the Col de {Turini|fr-FR:Turini}. One of the most famous roads in all of rallying.
+From {La Bollène-Vésubie|fr-FR:La Bollène-Vésubie} up to the Turini, it's hairpin after hairpin after hairpin.
+The Turini climbs to over sixteen hundred metres. Near the top, the grip can disappear completely.
+They used to call the night stage here the Night of the Long Knives, for the headlights cutting through the hairpins.
+Down towards {Peïra Cava|fr-FR:Peïra Cava}, the road drops away beside you. Don't look over the edge.
+The Turini is all rhythm. Brake, turn, power, and do it forty more times.
+It's narrow, it's twisty, and the walls on one side are as unforgiving as the drops on the other.
+Every legend of the sport has driven over the Turini. Today it's our drivers' turn.
+
+## stage_sisteron | colour | normal
+These are the roads around {Sisteron|fr-FR:Sisteron}, in the hills of Haute-Provence.
+From {Sisteron|fr-FR:Sisteron} out towards {St. Geniez|fr-FR:Saint-Geniez}, it's fast, flowing and very exposed.
+Big open sweepers here, with ravines waiting for anyone who runs wide.
+The Sisteron stages are faster than the Turini, but no less frightening.
+Lovely mountain roads through Provence, with the old citadel watching over the town.
+Around {Mézien|fr-FR:Mézien} the road tightens, and the rhythm changes completely.
+
+## stage_munster | colour | normal
+We're in the {Munster|fr-FR:Munster} valley, in the Vosges mountains of Alsace.
+Up towards the Petit Ballon, the road winds through forests and high pastures.
+This is classic Alsace tarmac. Tight, twisty, and grippy, until you hit the dirt someone's dragged out of a cut.
+Through {Luttenbach|fr-FR:Luttenbach} and up into the hills. Narrow roads, and very little run-off.
+The Munster valley is beautiful. Cheese, wine and some extremely fast corners.
+Climbing or descending, the Munster roads never let you relax.
+
+## stage_saverne | colour | normal
+These are the forest roads around {Saverne|fr-FR:Saverne}, in the northern Vosges.
+Through the trees towards {Obersteigen|fr-FR:Obersteigen}. Fast, shaded and slippery in places.
+The road follows the {Mossig|fr-FR:Mossig} river for a while. Lovely to look at, tricky to drive.
+Saverne's forest roads are narrow and dark under the trees. The grip changes all the time.
+Plenty of fast, flowing corners here, broken up by a few nasty tight ones.
+
+## stage_elatia | colour | normal
+This is {Elatia|ell-ah-tee-ah}, in the mountains of central Greece. Rough, rocky gravel.
+From {Elatia|ell-ah-tee-ah} towards {Zeli|zeh-lee}, the road climbs through pine and rock.
+The stones here are sharp. One wrong line and you're changing a tyre.
+Elatia is a car breaker. The surface gets rougher with every car that passes.
+Big climbs, loose rock, and the dust hangs in the air for ages.
+
+## stage_loutraki | colour | normal
+We're above {Loutraki|loo-trah-kee}, near Corinth, with the sea glittering below.
+From {Loutraki|loo-trah-kee} towards {Aghii Theodori|ah-yee theh-oh-doh-ree}, it's rocky hillside gravel all the way.
+Lovely views of the gulf from up here, not that the drivers will be looking.
+The Loutraki roads are rough, twisty and hot. Tough on the car, tough on the driver.
+Narrow ledges cut into the hillside. Keep it on the road, whatever happens.
+
+## stage_hafren_n | colour | normal
+This is Hafren forest, in mid-Wales. Hafren is the Welsh name for the River Severn, which starts up here.
+From {Cwmbiga|koom-bee-gah} towards {Afon Biga|ah-von bee-gah}, it's quick, flowing forest gravel.
+Hafren is one of the great Welsh forests. Fast crests, tight junctions and trees everywhere.
+Through {Fedw Fain|fed-oo vine} and on through the pines. You need total trust in the notes here.
+The Hafren roads are narrow, often wet, and absolutely magnificent.
+Past {Banc Gwyn|bank gwin}, the road opens up, and the speeds go through the roof.
+
+## stage_hafren_s | colour | normal
+The southern side of Hafren forest now, down towards the Severn.
+From {Afon Bidno|ah-von bid-noh} to the Severn, it's a long, fast and demanding stage.
+Hafren South has some of the quickest gravel in Wales. Big crests, big commitment.
+The forest closes in here. Blink and you've missed a braking point.
+It's a long one through the Welsh forest. Concentration from start to finish.
+
+## stage_vargasen | colour | normal
+These are the snowy roads of {Vargåsen|sv-SE:Vargåsen}, in Värmland, the heartland of the Swedish Rally.
+{Vargåsvägen|sv-SE:Vargåsvägen} is fast, frozen and lined with snow banks.
+Through the forests towards {Ransbysätter|sv-SE:Ransbysätter}. Long, quick corners and very little grip.
+Värmland is where Swedish rallying lives. The locals know every snow bank by name.
+Lean on the banks if you dare. Hook one and it'll spit you into the trees.
+
+## stage_fredriksberg | colour | normal
+This is {Fredriksberg|sv-SE:Fredriksberg}, deep in the Swedish forest.
+Up over {Yxtjärnshöjden|sv-SE:Yxtjärnshöjden}, the road crests and drops through the snow.
+Towards {Gravendal|sv-SE:Gravendal}, it's narrow, fast and properly wintry.
+These forest roads are quick, but the snow banks are high and the trees are close.
+A real Swedish classic. Frozen gravel, deep snow and spectacular speed.
+
+## stage_london | colour | high
+It's Westminster! Past the Houses of Parliament, flat out.
+Rallying past Big Ben. I never thought I'd say that on air.
+The service park is on Horse Guards Parade. You couldn't make it up.
+London's streets are lined with barriers, and there's no run-off whatsoever.
+Kerbs, walls and very famous buildings. Precision is everything in the city.
+Tight junctions, long straights and the river right beside you. What a stage.
+
+## stage_lousa | colour | normal
+This is {Lousã|pt-PT:Lousã}, in the mountains of central Portugal.
+The {Serra da Lousã|pt-PT:Serra da Lousã}. Forest roads, schist villages and steep drops.
+These Portuguese roads are rally royalty. Narrow, twisty and utterly thrilling.
+Lousã is all about rhythm through the trees. Find it, and you'll fly.
+The crowds would be ten deep on these roads. The atmosphere in Portugal is something else.
+
+## stage_thierache | colour | normal
+This is the {Thiérache|fr-FR:Thiérache}, in the far north of France. Farmland, hedgerows and narrow lanes.
+From {Braye-en-Thiérache|fr-FR:Braye-en-Thiérache} to {Harcigny|fr-FR:Harcigny}, it's quick little country roads.
+The Thiérache is famous for its fortified churches. Today it's the corners we're interested in.
+Narrow, bumpy and fast. Real French club rallying country.
+These lanes look gentle. Then you see the ditches.
+
+## stage_erables | colour | normal
+The {Chemin des Érables|fr-FR:Chemin des Érables}. A maple-lined lane in the Thiérache.
+It's a narrow farm track, and those ruts will pull the car wherever they want.
+A short, sharp stage through the French countryside. No room to breathe.
+Lovely trees, lovely views, and a very unforgiving surface.
+
+## stage_chile | colour | normal
+We're in the Biobío region of Chile. Fast gravel through the forests.
+Chilean gravel is quick and flowing, through pine and eucalyptus.
+These roads near Concepción are some of the fastest in the world.
+Big speeds, long corners and a lot of commitment needed in Chile.
+
+## stage_catalunya | colour | normal
+This is Catalunya, in Spain. Smooth tarmac and fast, sweeping corners.
+Catalan roads are like a racing circuit, just a lot narrower.
+Through the hills near {Riudecanyes|ca-ES:Riudecanyes} and {Savallà|ca-ES:Savallà}. Proper Spanish tarmac.
+On these roads it's all about precision and very late braking.
+
+## stage_corsica | colour | normal
+This is Corsica. The island of ten thousand corners.
+Up near {Pietrosella|fr-FR:Pietrosella}, the road hugs the mountainside above the sea.
+Corsican tarmac is twisty, narrow and endless. A true test of rhythm.
+Guardrails, cliffs and a view of the Mediterranean. Just don't look at it.
+
+## stage_greece_wrc | colour | normal
+This is {Paleohori|pah-leh-oh-hoh-ree}, in Greece. Rough, rocky Acropolis country.
+Big rocks, deep ruts and searing heat. It's a brutal stage.
+Treat the car kindly here, or you won't make it to the finish.
+
+## stage_kenya | colour | normal
+It's Kenya! The Safari Rally, in the Rift Valley near Naivasha.
+Watch out for the fesh-fesh. That fine dust hides holes and rocks underneath.
+Out on the plains, you might share the stage with zebras and giraffes.
+The Safari is rough, fast and unpredictable. Survival first, speed second.
+Rocks, ruts and wildlife. Kenya has a bit of everything.
+
+## stage_mexico | colour | normal
+This is Mexico, high in the mountains near León.
+Up at altitude, the air is thin, and the engines feel it.
+Mexican gravel is loose and quick, through cactus country.
+From {El Chocolate|es-MX:El Chocolate} to {Ibarrilla|es-MX:Ibarrilla}, these are classic Rally Mexico roads.
+
+## stage_panzerplatte | colour | normal
+This is Panzerplatte, on the military ranges in Germany.
+Concrete slabs, built for tanks, and lined with huge rocks they call hinkelsteins.
+Hit a hinkelstein and your rally is over. They do not move.
+Panzerplatte is wide, fast and brutal. One of the scariest stages ever made.
+
+## stage_arganil | colour | normal
+This is {Arganil|pt-PT:Arganil}, a classic of the Rally de Portugal.
+Fast Portuguese gravel through the hills, and a lot of history.
+Arganil has hosted the world's best for decades. It's quick and very technical.
+
+## stage_umea | colour | normal
+We're up near Umeå, in the north of Sweden. Snow everywhere.
+{Sävar|sv-SE:Sävar} and {Brattby|sv-SE:Brattby}, the new home of the Swedish Rally. Proper winter.
+Up here, the snow banks are huge and the days are very short.
+
+## loc_thierache | lead | normal
+We're in northern France today, in the Thiérache. Farm country, and some very fast little lanes.
+Welcome to the Thiérache, in the north of France. Narrow roads and big ditches.
+It's northern France today. Real club rally country.
+The French countryside today. Hedges, farms and a whole lot of speed.
+
+## loc_chile | lead | normal
+We're in Chile today! Fast gravel through the southern forests.
+Chile! Big speed, big trees, and long fast corners.
+Welcome to Chile, where the gravel is quick and the forests go on forever.
+
+## loc_spain | lead | normal
+We're in Spain today! Catalunya, and smooth, fast tarmac.
+Catalunya! Spanish tarmac, and some of the best grip in rally.
+Welcome to Spain. This is where tarmac specialists shine.
+
+## loc_corsica | lead | normal
+Corsica! The island of ten thousand corners.
+We're on the island of Corsica today. Twisty tarmac, cliffs and the sea.
+Welcome to Corsica. If you love corners, you're going to love this.
+
+## loc_kenya | lead | high
+We're in Kenya! The Safari Rally! It doesn't get wilder than this.
+Welcome to Africa, and the legendary Safari Rally!
+It's Kenya today. Rough roads, wide open plains, and maybe a few zebras.
+
+## loc_mexico | lead | normal
+We're in Mexico! High altitude, loose gravel and a lot of heat.
+Welcome to Mexico, way up in the mountains of Guanajuato.
+Mexico today. The air is thin, and the gravel is loose.
+
+## loc_germany | lead | normal
+We're in Germany today, out on the Panzerplatte. Concrete, rocks and pure terror.
+Welcome to Germany, and one of the most feared stages anywhere.
+It's Germany. Tank roads and giant rocks. What could possibly go wrong?
+
+## loc_italy | lead | normal
+We're in Italy today! Gravel, sunshine and some beautiful roads.
+Welcome to Italy. Rough gravel and a lot of passion.
+It's Italy, and the roads here are as dramatic as the scenery.

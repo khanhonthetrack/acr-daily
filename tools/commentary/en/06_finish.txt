@@ -39,7 +39,7 @@ Over the line, and that's the quickest yet! Wow!
 Fastest time! The rest will need something special now!
 Top of the pile! That was magnificent!
 Through the finish with the best time today! Superb!
-It's a new fastest time! Absolutely mega!
+It's a new fastest time! Absolutely huge!
 That is the run of the day so far!
 Straight in at number one! Incredible!
 The daily has a new leader! Take a bow!
@@ -73,9 +73,9 @@ Through the finish, and on the podium!
 A top three time! Very nicely done!
 That's a podium! Excellent drive!
 Over the line, and into the top three!
-On the podium for today! Lovely run!
+On the podium for today! Great run!
 Top three! They'll be pleased with that!
-That's a cracking run! Into the top three!
+That's a great run! Into the top three!
 Across the line with a podium time!
 A top three finish! Great stuff!
 Through the finish, and right up there!
@@ -107,7 +107,7 @@ Through the finish, and that's a decent time.
 That's a top ten! Good driving.
 Top ten time! Very respectable.
 Over the line with a good time, top ten.
-Inside the top ten! Tidy run.
+Inside the top ten! Clean run.
 That's a good, solid run. Top ten!
 
 ## finish_mid | lead | normal
@@ -122,7 +122,7 @@ That's the finish. A steady run.
 Across the line. It's a finish, and that matters.
 Home safely. Mid-table time.
 Through the finish. Room for improvement, but home in one piece.
-Over the line. A tidy enough run.
+Over the line. A clean enough run.
 That's a finish. Not spectacular, but solid.
 Across the line. They'll take that.
 Through the finish, and a time on the board.

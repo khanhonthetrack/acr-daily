@@ -39,7 +39,14 @@ PRIO = {
     'stop_long': 6, 'welcome': 6, 'welcome_tv': 6, 'final_km': 5, 'jump': 5, 'flat_out': 4, 'gaining': 4,
     'losing': 4, 'start_line': 4, 'switch_car': 3, 'hairpin': 3, 'halfway': 3, 'studio_top': 3, 'studio_lines': 3,
     'studio_sectors': 3, 'studio_stage': 3, 'waiting': 2, 'cam_heli': 2, 'cam_onboard': 2,
+    # a driver's own line (names.py) in place of the generic one; their finish called before where it puts them
+    'name_join': 3, 'name_start': 4, 'name_go': 7, 'name_finish': 11,
 }
+NAME_FOR = {'switch_car': ('join', 0.75), 'start_line': ('start', 0.75), 'launch': ('go', 0.5)}
+NAME_FINISH = 0.85                # a finish called with the driver's name first, this often
+# quiet moments: (event, weight) with a car on the stage / between cars
+QUIET_CAR = (('filler_drive', 0.35), ('colour_chat', 0.3), ('funny_drive', 0.15), ('colour_funny', 0.2))
+QUIET_STUDIO = (('colour_studio', 0.5), ('colour_chat', 0.25), ('colour_funny', 0.25))
 CUTS = 8                          # an event this important cuts short a line under FILLER_MAX
 FILLER_MAX = 3
 # how long an event may wait to be said (s): after that it is no longer what the screen shows
@@ -93,6 +100,16 @@ class Bank:
         for x in data.get('lines') or ():
             if isinstance(x, dict) and x.get('e') and x.get('f'):
                 self.by_event.setdefault(x['e'], []).append(x)
+        self.names = data.get('names') if isinstance(data.get('names'), dict) else {}
+
+    def name_line(self, sid, name, kind):
+        """A driver's own line ('join', 'start', 'go', 'finish': names.py), as a line of the bank, or None: none
+        recorded for them, or they are called something else now (a name changed since: not the old one said)."""
+        d = self.names.get(str(sid or '')) if sid else None
+        x = (d or {}).get('lines', {}).get(kind)
+        if not x or _norm(d.get('name')) != _norm(name):
+            return None
+        return dict(x, e='name_' + kind, v='lead')
 
     def __bool__(self):
         return bool(self.by_event)
@@ -105,6 +122,11 @@ class Bank:
 
     def label(self, voice):
         return (self.voices.get(voice) or {}).get('label') or 'COMMENTARY'
+
+
+def _norm(name):
+    import html
+    return html.unescape(str(name or '')).strip().lower()
 
 
 class History:
@@ -190,34 +212,70 @@ def finish_event(fin_ms, times):
     return 'finish_mid' if place <= max(12, 0.6 * (len(times) + 1)) else 'finish_slow'
 
 
+# the stage's road by its game id (the start of it) -> its lines (stage_<road>) and its country's (loc_<place>)
+ROADS = (('MonteCarloS1Bollene', 'turini', 'montecarlo'), ('MonteCarloS2Sisteron', 'sisteron', 'montecarlo'),
+         ('AlsaceS2Munster', 'munster', 'alsace'), ('AlsaceS4Saverne', 'saverne', 'alsace'),
+         ('GreeceS3Elatia', 'elatia', 'greece'), ('GreeceS4Loutraki', 'loutraki', 'greece'),
+         ('WelesS3HafrenNorth', 'hafren_n', 'wales'), ('WelesS4HafrenSouth', 'hafren_s', 'wales'),
+         ('SwedenS1Vargasen', 'vargasen', 'sweden'), ('SwedenS3Fredriksberg', 'fredriksberg', 'sweden'),
+         ('AcrXsLn', 'london', 'london'), ('AcrXsPtLousa', 'lousa', 'portugal'), ('AcrXsThi04', 'thierache', 'thierache'),
+         ('AcrXsThi05', 'erables', 'thierache'), ('AcrXsThi06', 'erables', 'thierache'), ('SandoChl', 'chile', 'chile'),
+         ('WrcgEs', 'catalunya', 'spain'), ('WrcgFr', 'corsica', 'corsica'), ('WrcgGr', 'greece_wrc', 'greece'),
+         ('WrcgIt', None, 'italy'), ('WrcgKe', 'kenya', 'kenya'), ('WrcgMx', 'mexico', 'mexico'),
+         ('WrcgDePanzer', 'panzerplatte', 'germany'), ('WrcgPt', 'arganil', 'portugal'), ('WrcgSe', 'umea', 'sweden'))
+WEATHER = {'WT_CLEAR': 'wx_clear', 'WT_LIGHT_CLOUDS': 'wx_cloud', 'WT_HEAVY_CLOUDS': 'wx_cloud', 'WT_LIGHT_FOG': 'wx_fog',
+           'WT_HEAVY_FOG': 'wx_fog', 'WT_LIGHT_RAIN': 'wx_lightrain', 'WT_HEAVY_RAIN': 'wx_rain', 'WT_STORM': 'wx_storm',
+           'WT_LIGHT_SNOW': 'wx_lightsnow', 'WT_HEAVY_SNOW': 'wx_snow', 'WT_BLIZZARD': 'wx_blizzard'}
+
+
+def road_of(ch):
+    """(stage_<road> or None, loc_<place> or None) by the stage's game id."""
+    sid = str((ch or {}).get('stageId') or '')
+    for start, road, place in ROADS:
+        if sid.startswith(start):
+            return ('stage_' + road) if road else None, 'loc_' + place
+    return None, None
+
+
 def scene_events(ch):
-    """The stage's own (said after the welcome): [the rally's place, the surface, the weather, the time of day, the
-    car's kind], each an event name (those the bank has none of are skipped by the caller)."""
+    """The stage's own (said after the welcome): [the rally's place, its road, the surface, the weather, the time of
+    day, the car's kind], each an event name (those the bank has none of are skipped by the caller)."""
     ch = ch or {}
+    road, place = road_of(ch)
     track = ' '.join(str(ch.get(k) or '') for k in ('track', 'rally', 'menuName', 'stageId')).lower()
     out = []
-    for words, ev in ((('monte', 'turini', 'sisteron'), 'loc_montecarlo'), (('swed',), 'loc_sweden'),
-                      (('wales', 'weles', 'welsh', 'hafren'), 'loc_wales'), (('greece', 'greek', 'elatia', 'loutraki'), 'loc_greece'),
-                      (('alsace', 'munster', 'saverne'), 'loc_alsace'), (('london',), 'loc_london'),
-                      (('lous', 'portugal'), 'loc_portugal')):
-        if any(w in track for w in words):
-            out.append(ev)
-            break
+    if place:
+        out.append(place)
     else:
-        out.append('loc_generic')
+        for words, ev in ((('monte', 'turini', 'sisteron'), 'loc_montecarlo'), (('swed',), 'loc_sweden'),
+                          (('wales', 'weles', 'welsh', 'hafren'), 'loc_wales'), (('greece', 'greek', 'elatia', 'loutraki'), 'loc_greece'),
+                          (('alsace', 'munster', 'saverne'), 'loc_alsace'), (('london',), 'loc_london'),
+                          (('lous', 'portugal'), 'loc_portugal'), (('thi',), 'loc_thierache')):
+            if any(w in track for w in words):
+                out.append(ev)
+                break
+        else:
+            out.append('loc_generic')
+    out.append(road)
     surface = str(ch.get('surface') or '').lower()
     out.append('surf_snow' if ('snow' in surface or 'ice' in surface) else 'surf_gravel' if ('gravel' in surface or 'dirt' in surface)
                else 'surf_tarmac' if ('tarmac' in surface or 'asphalt' in surface) else None)
-    wx = ' '.join(str(ch.get(k) or '') for k in ('weatherLabel', 'weatherGame')).lower()
-    out.append('wx_fog' if 'fog' in wx else 'wx_snow' if 'snow' in wx else 'wx_rain' if ('rain' in wx or 'storm' in wx or 'wet' in wx)
-               else 'wx_cloud' if ('cloud' in wx or 'overcast' in wx) else 'wx_clear' if ('clear' in wx or 'sun' in wx) else None)
+    wx = WEATHER.get(str(ch.get('weatherGame') or ''))
+    if wx is None:
+        w = str(ch.get('weatherLabel') or '').lower()
+        wx = ('wx_blizzard' if 'blizzard' in w else 'wx_fog' if 'fog' in w else 'wx_lightsnow' if 'light snow' in w else
+              'wx_snow' if 'snow' in w else 'wx_storm' if 'storm' in w else 'wx_lightrain' if 'light rain' in w else
+              'wx_rain' if 'rain' in w else 'wx_cloud' if 'cloud' in w else 'wx_clear' if 'clear' in w else None)
+    out.append(wx)
     secs = ch.get('startSeconds')
     tod = str(ch.get('timeLabel') or '').lower()
     if isinstance(secs, (int, float)):
         h = (secs / 3600.0) % 24
-        out.append('tod_night' if (h >= 21 or h < 5) else 'tod_dusk' if h >= 17.5 else 'tod_morning' if h < 9.5 else None)
+        out.append('tod_night' if (h >= 21 or h < 5) else 'tod_evening' if h >= 18.5 else 'tod_dusk' if h >= 17.5 else
+                   'tod_afternoon' if h >= 14.5 else 'tod_midday' if h >= 10.5 else 'tod_morning')
     else:
-        out.append('tod_night' if 'night' in tod else 'tod_dusk' if ('dusk' in tod or 'evening' in tod) else
+        out.append('tod_night' if 'night' in tod else 'tod_dusk' if 'dusk' in tod else 'tod_evening' if 'evening' in tod
+                   else 'tod_afternoon' if 'afternoon' in tod else 'tod_midday' if 'midday' in tod else
                    'tod_morning' if 'morning' in tod else None)
     out.append(car_event(ch.get('car') or '', ch.get('carClass') or ''))
     return [e for e in out if e]
@@ -537,15 +595,29 @@ class Booth:
         self.move_to = None
         self.shot = None
         self.welcomed = False
+        self.road = None                     # the stage's road (stage_<road>), once known
 
     # ---- what is heard
-    def push(self, event, now, prio=None, chain=False, exp=None):
-        if self.bank is not None and not self.bank.has(event):
+    def push(self, event, now, prio=None, chain=False, exp=None, line=None):
+        """An event waiting to be said (line: that very line, a driver's own, not one picked from the event's)."""
+        if line is None and self.bank is not None and not self.bank.has(event):
             return
         kind = event.split('_')[0]
         exp = exp if exp is not None else EXPIRE.get(event, EXPIRE.get(kind, EXPIRE_S))
         self.pending.append({'event': event, 'prio': PRIO.get(event, 1) if prio is None else prio, 'at': now,
-                             'exp': now + exp, 'chain': chain})
+                             'exp': now + exp, 'chain': chain, 'line': line})
+
+    def weighted(self, choices):
+        """One event of (event, weight), among those the bank has."""
+        have = [(e, w) for e, w in choices if self.bank is None or self.bank.has(e)]
+        if not have:
+            return None
+        r = self.rnd.random() * sum(w for _e, w in have)
+        for e, w in have:
+            r -= w
+            if r <= 0:
+                return e
+        return have[-1][0]
 
     def speaking(self, now=None):
         now = self.clock() if now is None else now
@@ -577,7 +649,9 @@ class Booth:
         self.pending = []
 
     def _say(self, item, now, volume):
-        line = pick(self.bank.by_event.get(item['event']) or [], self.history, self.rnd) if self.bank is not None else None
+        line = item.get('line')
+        if line is None and self.bank is not None:
+            line = pick(self.bank.by_event.get(item['event']) or [], self.history, self.rnd)
         if line is None:
             return False
         if self.player is not None:
@@ -588,6 +662,8 @@ class Booth:
                          'until': now + max(0.8, (line.get('ms') or 2500) / 1000.0) + 0.15, 'voice': line.get('v')}
         self.last_said[item['event']] = now
         follow = FOLLOW.get(item['event']) or []
+        if item['event'] == 'studio_stage' and self.road and (self.bank is None or self.bank.has(self.road)):
+            follow = [(self.road, 0.8)] + follow           # (the stage page: the analyst on this very road)
         for ev, chance in follow:
             if self.rnd.random() < chance:
                 self.push(ev, now, prio=max(1, item['prio'] - 1), chain=True, exp=(line.get('ms') or 2500) / 1000.0 + 5.0)
@@ -641,19 +717,34 @@ class Booth:
                 _welcomed_at = time.monotonic()
                 self.push('welcome_tv' if view.get('tv') and self.bank is not None and self.bank.has('welcome_tv')
                           else 'welcome', now)
+            self.road = road_of(view.get('ch'))[0]
             facts = [e for e in scene_events(view.get('ch')) if self.bank is None or self.bank.has(e)]
-            # the place, then one or two of the rest (the surface, the weather, the time of day, the car), not all
-            rest = facts[1:]
+            # the place and its road, then one or two of the rest (the surface, the weather, the time of day, the car)
+            head = [e for e in facts if e.startswith(('loc_', 'stage_'))][:2]
+            rest = [e for e in facts if e not in head]
             self.rnd.shuffle(rest)
-            for k, ev in enumerate(facts[:1] + rest[:self.rnd.choice((1, 2))]):
+            for k, ev in enumerate(head + rest[:self.rnd.choice((1, 2))]):
                 self.push(ev, now + 0.001 * k, prio=2, exp=EXPIRE['intro'])
         mv = view.get('move')
         if mv and mv != self.move_to:
             self.push('tv_move', now)
         self.move_to = mv
+        car = view.get('car') or {}
         for ev in self.spotter.look(view.get('car'), now):
             if ev == 'switch_car' and self.rnd.random() > 0.6:
                 continue
+            # their own name, recorded: "Let's join Németh Roland" in place of the line for anyone
+            kind, chance = NAME_FOR.get(ev, (None, 0))
+            own = self.bank.name_line(car.get('sid'), car.get('name'), kind) if kind and self.bank is not None else None
+            if own is not None and self.rnd.random() < chance:
+                self.push('name_' + kind, now, prio=PRIO[ev], line=own)
+                continue
+            if ev.startswith('finish_') and self.bank is not None and self.rnd.random() < NAME_FINISH:
+                own = self.bank.name_line(car.get('sid'), car.get('name'), 'finish')
+                if own is not None:                       # ("Here comes X to the finish!", then where it puts them)
+                    self.push('name_finish', now, line=own, exp=EXPIRE['finish'])
+                    self.push(ev, now + 0.001, chain=True, exp=EXPIRE['finish'] + 4.0)
+                    continue
             self.push(ev, now)
             if ev.startswith('split_'):
                 c = self.spotter.cars.get(self.spotter.fol_id) or {}
@@ -680,13 +771,15 @@ class Booth:
             self.quiet_s = self.rnd.uniform(*QUIET_S)
             car = view.get('car')
             if car and not car.get('pre') and not car.get('standing'):
-                self.push('filler_drive' if self.rnd.random() < 0.55 else 'colour_chat', now, prio=1)
+                ev = self.weighted(QUIET_CAR)
             elif car and car.get('pre'):
-                self.push('colour_intro', now, prio=1)
+                ev = 'colour_intro'
             elif view.get('studio'):
-                self.push('colour_studio' if self.rnd.random() < 0.65 else 'colour_chat', now, prio=1)
+                ev = self.weighted(QUIET_STUDIO)
             else:
-                self.push('waiting' if self.rnd.random() < 0.6 else 'colour_chat', now, prio=1)
+                ev = 'waiting' if self.rnd.random() < 0.5 else self.weighted(QUIET_STUDIO)
+            if ev:
+                self.push(ev, now, prio=1)
 
 
 def view_of(w, now):
@@ -719,6 +812,7 @@ def view_of(w, now):
         times.append(e['totalMs'])
     view['car'] = {
         'id': fol.id, 'ids': [d.id for d in w.drivers()], 'pre': watch_mod.before_start(fol),
+        'sid': sid, 'name': fol.name or '',
         'standing': bool(getattr(fol, 'standing', False)) and not watch_mod.before_start(fol),
         'progress': at.get('progress'), 'ms': at.get('ms'), 'gap': at.get('gap'), 'length': length,
         'fin_ms': getattr(fol, 'fin_ms', None), 'times': times,

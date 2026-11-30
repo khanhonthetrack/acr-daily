@@ -1,0 +1,114 @@
+# The funny ones: jokes on the moments, and two quiet-moment groups (the lead's, the analyst's dry humour).
+
+## stop | lead | high
+And they've stopped! Somebody's admiring the scenery!
+Stopped! I think they've found a nice spot for a picnic!
+They've stopped! Maybe the co-driver needed a bathroom break?
+Oh, they've parked it! Nice view, wrong time!
+Stopped! The car has decided it's had enough for today!
+They've stopped! That's one way to make the clock look bad.
+And the car's stopped! Is that a scenic overlook? It is now!
+Stopped! Somewhere a tow truck driver just smiled.
+
+## reset | lead | high
+Back on the road! The trees will be talking about that one for weeks.
+A reset! That's the rally version of "I meant to do that."
+Off and back on! The hedge didn't want them anyway.
+They're back on the road! Nothing to see here, folks!
+That was an off! The local wildlife got a real surprise.
+A quick trip into the countryside, and back on the stage!
+
+## impact | lead | high
+Ooh! That's going to need more than duct tape!
+Bang! The insurance company just felt a chill.
+That's a hit! Somewhere, a team of mechanics just sighed very loudly.
+Ooh! Somebody's going to have some explaining to do!
+Contact! That'll buff right out. Probably. Maybe. No.
+That's a big hit! The car just lost a fight with the scenery!
+
+## big_moment | lead | high
+Whoa! I think I heard the co-driver scream from here!
+Ooh, that was close! The seat might need cleaning after that one!
+Big moment! The co-driver just aged five years!
+Whoa! That was more sideways than a crab!
+Ooh! They almost became a lawn ornament!
+That was wild! Even the camera flinched!
+Big moment! Somebody's heart rate just doubled!
+
+## jump | lead | high
+Big air! Somebody check if they've filed a flight plan!
+They're flying! Cabin crew, please prepare for landing!
+Airborne! That's frequent flyer miles, right there!
+Up, up and away! Is it a bird? Is it a plane? No, it's a rally car!
+
+## finish_slow | lead | calm
+Across the line. Well, they've had a good look at the scenery, at least.
+Through the finish. Slow and steady wins the race. Just not this one.
+Home at last. They got their money's worth out of that stage.
+Finished! Hey, at least they made it. That counts for something.
+
+## finish_fastest | lead | peak
+New fastest time! Somebody check that car for rocket boosters!
+Top of the board! I think the stopwatch needs a lie-down after that!
+The fastest time! The rest of the field just collectively groaned!
+That's the new benchmark! Everyone else, back to the drawing board!
+
+## funny_drive | lead | normal
+You know, the trees on this stage have seen things. Terrible things.
+I've driven my car faster than this. In my dreams, mostly.
+Rally drivers: the only people who look at a ditch and think "racing line."
+If my driving instructor could see this, they'd faint. Then they'd ask for lessons.
+That co-driver is calmer than I am at a grocery store.
+You know what they say. If you're in control, you're not going fast enough. Please don't quote me.
+The car's moving around more than my uncle on a dance floor.
+Somewhere out there, a farmer is wondering why his fence is shaking.
+That's not a corner. That's a suggestion.
+The brakes on that car are working harder than I do all week.
+Imagine doing this on your morning commute. You'd be at work in eight minutes.
+You couldn't pay me enough to sit in that passenger seat. Actually, you could. Name a price.
+They're carrying more speed through here than my internet connection.
+I'm getting motion sickness just watching this.
+The trees are very close. Very, very close. Personal space, people!
+I love this sport. Where else do people pay money to slide sideways into forests?
+That car has been through more today than most cars see in a lifetime.
+Every time they take a corner like that, a tire engineer smiles.
+If you blinked, you missed about four corners there.
+You know, the co-driver reads those notes at a speed that would win a rap battle.
+
+## colour_funny | colour | normal
+I once tried a handbrake turn in a supermarket car park. I don't recommend it.
+The co-driver's job is basically reading out loud while being thrown around a tumble dryer.
+People ask me if rally drivers are brave or mad. I say, why not both?
+I'd love to see what's on the onboard cameras. Mostly white knuckles, I suspect.
+My mother still thinks rallying is a kind of protest march.
+The only thing faster than that car is the co-driver's pulse.
+I tried rallying once. The trees won. They usually do.
+You know you're a rally fan when you slow down for a crest on the motorway out of habit.
+That car's had more air time today than some pilots.
+I reckon the marshals have the best seats in the house. And the coldest.
+A rally driver's favourite word? Flat. Their least favourite word? Also flat, when it's a tyre.
+Somebody once told me rallying is just driving to the shops very quickly. They were wrong, but I like it.
+The co-driver's notes look like hieroglyphics. Beautiful, terrifying hieroglyphics.
+I've seen calmer driving in a demolition derby. And I mean that as a compliment.
+If those trees could vote, rallying would be banned by Tuesday.
+Rally drivers don't brake. They just occasionally lose interest in going faster.
+In rallying, a "small moment" is anything that doesn't involve a crane.
+My satnav would have a breakdown trying to keep up with this.
+I love how they call it a "stage." It's more like an obstacle course with a stopwatch.
+You can always tell a rally driver at a party. They take the corners to the kitchen sideways.
+
+## colour_stop | colour | normal
+I've had worse parking spots. Not many, but some.
+At least they've got a lovely view while they wait.
+That's what we in the trade call an unscheduled sightseeing break.
+The co-driver's probably reading out the notes for the hedge they're stuck in.
+
+## colour_reset | colour | normal
+That's one way to explore the countryside.
+They'll be telling everyone that was a shortcut. It wasn't.
+Well, the trees will have a story to tell their grandchildren.
+
+## colour_jump | colour | normal
+I think they've just qualified for a pilot's licence.
+That's the kind of jump that makes your fillings rattle.
+Air traffic control will be wanting a word.

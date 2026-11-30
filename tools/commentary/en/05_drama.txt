@@ -5,12 +5,12 @@ Ooh, big moment there!
 Whoa! That was a moment!
 Oh, that's cost some time!
 Big moment! They've lost seconds there!
-Oh dear, that didn't look tidy!
+Oh boy, that didn't look clean!
 Ooh! Something's gone wrong there!
 That's a big loss of time! What happened?
 Whoa, whoa, whoa! Hold on to it!
 Oh! Massive moment!
-That's a scruffy bit! Time gone!
+That's a messy section! Time gone!
 Ooh, a wild moment there!
 Something happened there! The time's gone!
 Oh no, that's a big chunk of time lost!
@@ -24,12 +24,12 @@ Ooh! Did they overcook that?
 That was messy! Seconds lost!
 Oh, wide there! Time slipping away!
 Big moment! Heart in the mouth stuff!
-Yikes! That was a proper moment!
+Yikes! That was a real moment!
 Ooh, that won't have felt nice!
-Oh dear! The run is unravelling!
+Oh no! The run is unraveling!
 A real moment there! Time gone!
-Ooh, ragged! Very ragged!
-That was a hairy moment!
+Ooh, wild! Very wild!
+That was a scary moment!
 Oh, went wide! Lost a lot there!
 That's a big error! Ooh!
 Ooh, that's a mistake. A costly one.
@@ -41,7 +41,7 @@ Oh, that's going to hurt the time!
 Ooh! That's a hit!
 Oh, they've hit something there!
 Big impact! That looked painful!
-Oof! That's a heavy one!
+Oof! That's a big one!
 Ooh, contact! That's going to leave a mark!
 Bang! That's a big hit!
 Oh no! That was a solid impact!
@@ -52,9 +52,9 @@ Crunch! That didn't sound good!
 Oh, that's a heavy hit!
 That's a smack! Hope the car's okay!
 Ouch! That's going to need some tape!
-Oh dear, that was a big hit!
+Oh man, that was a big hit!
 Ooh! Straight into it!
-Big impact there! Oh dear!
+Big impact there! Oh no!
 Whoa, they've thumped something!
 That's a nasty one!
 Ooh, that'll be expensive!
@@ -65,8 +65,8 @@ Oh, hard contact there!
 That was heavy! Ooh!
 Ouch! That's going to hurt the car!
 Oh no! That's a big one!
-Crash! Oh dear!
-That's a proper thump! Oh!
+Crash! Oh no!
+That's a real thump! Oh!
 Ooh, a big impact! Let's hope it's driveable!
 
 ## stop | lead | peak
@@ -74,10 +74,10 @@ Oh! They've stopped!
 And they've stopped on the stage!
 Oh no, the car's stopped!
 They're not moving! What's happened?
-Stopped! Oh dear!
+Stopped! Oh no!
 Oh, they've come to a halt!
 Something's wrong! The car has stopped!
-Oh dear, they're stuck!
+Oh no, they're stuck!
 They've stopped! Is that a spin?
 The car's stationary! Oh no!
 Trouble! They've stopped!
@@ -88,7 +88,7 @@ And the car's stopped. This could be the end of the run.
 Oh, they're going nowhere!
 That's a stop! Disaster!
 They've stopped! What a shame!
-Oh dear, oh dear. Stopped.
+Oh no, no, no. Stopped.
 The car's stopped dead!
 Oh no! A stop on the stage!
 They're stopped! Is this terminal?
@@ -102,7 +102,7 @@ Stopped on the road! Get going!
 Oh, they're stuck! Come on!
 Trouble on the stage! The car's stopped!
 They've ground to a halt! Oh!
-Oh dear! The car's not moving!
+Oh man! The car's not moving!
 A stop! That's heartbreaking!
 Oh, they've stopped. The clock keeps running.
 
@@ -110,7 +110,7 @@ Oh, they've stopped. The clock keeps running.
 Still not moving. This looks serious.
 They're still stopped. The daily is slipping away.
 A long stop. That's the run gone, I fear.
-Still stationary. Oh dear.
+Still stationary. Oh boy.
 Still stuck. This is painful to watch.
 The clock keeps ticking, and they're still stopped.
 Still not going anywhere. What a shame.
@@ -204,7 +204,7 @@ That car's dropped off the stage. Bad luck.
 No longer on the stage. That's a pity.
 The car's vanished from the stage. Not the ending we wanted.
 That run's ended early, it seems.
-Gone from the stage. Oh dear.
+Gone from the stage. Oh no.
 Looks like that's the end of that one.
 We've lost them from the stage. Shame.
 That car's no longer running. Hard luck.

@@ -25,7 +25,7 @@ def bank_of(events):
 ALL = list(cm.PRIO) + [ev for v in cm.FOLLOW.values() for ev, _c in v] + \
     ['filler_drive', 'colour_chat', 'colour_studio', 'colour_intro', 'colour_good', 'colour_bad', 'colour_finish',
      'pace_p1', 'pace_podium', 'pace_top5', 'pace_top10', 'pace_back', 'loc_wales', 'loc_generic', 'surf_gravel',
-     'wx_rain', 'tod_night', 'car_groupb']
+     'wx_rain', 'tod_night', 'car_groupb', 'funny_drive', 'colour_funny', 'stage_hafren_n']
 
 
 class FakePlayer:
@@ -69,7 +69,11 @@ class Events(unittest.TestCase):
     def test_the_stage_said(self):
         ev = cm.scene_events({'track': 'Wales Hafren', 'surface': 'Gravel', 'weatherLabel': 'Light rain',
                               'startSeconds': 22 * 3600, 'car': 'Lancia Delta S4'})
-        self.assertEqual(ev, ['loc_wales', 'surf_gravel', 'wx_rain', 'tod_night', 'car_groupb'])
+        self.assertEqual(ev, ['loc_wales', 'surf_gravel', 'wx_lightrain', 'tod_night', 'car_groupb'])
+        ev = cm.scene_events({'stageId': 'MonteCarloS1BolleneCut3Reverse', 'weatherGame': 'WT_BLIZZARD',
+                              'startSeconds': 16 * 3600})
+        self.assertEqual(ev, ['loc_montecarlo', 'stage_turini', 'wx_blizzard', 'tod_afternoon'])
+        self.assertEqual(cm.scene_events({'stageId': 'AcrXsThi05FullForward'})[:2], ['loc_thierache', 'stage_erables'])
         self.assertEqual(cm.scene_events({})[0], 'loc_generic')
         self.assertEqual(cm.car_event('Skoda Fabia RS Rally2'), 'car_rally2')
         self.assertEqual(cm.car_event('Mini Cooper S 1275', 'H3'), 'car_classic')
@@ -222,6 +226,33 @@ class Speaking(unittest.TestCase):
         self.b.reset(('daily', 2, 1))
         self.b.look(view, self.t[0])
         self.assertNotIn('welcome', [p['event'] for p in self.b.pending])
+
+    def test_their_own_name(self):
+        """A driver with recorded lines: their name in place of the generic line, their finish called first."""
+        self.b.bank.names = {'765': {'name': 'Németh Roland', 'lines': {
+            k: {'id': 'n' + k, 't': '%s Németh Roland' % k, 'f': 'names/765-%s.mp3' % k, 'ms': 1500}
+            for k in ('join', 'start', 'go', 'finish')}}}
+        self.b.rnd = SimpleNamespace(random=lambda: 0.0, choice=random.choice, uniform=random.uniform,
+                                     shuffle=random.shuffle)
+        self.b.welcomed = True
+        now = self.t[0]
+        view = {'car': car(id=1, ids=[1], sid='765', name='Németh Roland', progress=1.0, ms=299000, fin_ms=299000)}
+        self.b.spotter.look(car(id=1, ids=[1], progress=0.9, ms=280000), now - 1)
+        self.b.look(view, now)
+        self.assertEqual(self.b.step(now, 80), 'name_finish')
+        self.assertEqual(self.b.caption(now)['text'], 'finish Németh Roland')
+        self.play_out()
+        self.t[0] += 0.4
+        self.assertEqual(self.b.step(self.t[0], 80), 'finish_fastest')
+        # (renamed since: the recorded name isn't said)
+        self.assertIsNone(self.b.bank.name_line('765', 'Roland N', 'join'))
+        self.assertIsNotNone(self.b.bank.name_line('765', 'németh roland', 'join'))
+
+    def test_quiet_moments_include_the_funny_ones(self):
+        seen = set()
+        for _ in range(400):
+            seen.add(self.b.weighted(cm.QUIET_CAR))
+        self.assertEqual(seen, {'filler_drive', 'colour_chat', 'funny_drive', 'colour_funny'})
 
     def test_lines_come_back_only_after_the_others(self):
         lines = [{'id': str(i)} for i in range(10)]

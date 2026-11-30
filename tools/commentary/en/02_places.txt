@@ -17,9 +17,9 @@ We're in Monte Carlo territory, and this is where precision beats bravado.
 ## loc_sweden | lead | normal
 Sweden! Snow banks, frozen gravel and speeds you wouldn't believe.
 It's Sweden today. Lean on the snow banks, just don't lean too hard.
-Welcome to the frozen forests of Sweden. Proper winter rallying.
+Welcome to the frozen forests of Sweden. Real winter rally.
 Sweden, where the snow banks are your friend right up until they aren't.
-We're in Sweden. Studded tyres, frosty air and flat out through the trees.
+We're in Sweden. Studded tires, frosty air and flat out through the trees.
 The Swedish forests today. It's quick, it's cold, and it's absolutely gorgeous.
 Sweden! Grip is a rumour out here. The brave will fly.
 Swedish stages today. Long fast sweepers, and snow banks waiting to swallow the greedy.
@@ -28,11 +28,11 @@ It's Sweden. Car control is everything, and the snow banks keep score.
 
 ## loc_wales | lead | normal
 Wales! Forests, mud and the finest gravel roads in the world.
-Welcome to the Welsh forests. Classic British rallying, and probably a bit damp.
+Welcome to the Welsh forests. Classic British rally, and probably a little damp.
 It's Wales today. Fast, flowing, and the trees are very close indeed.
 We're in Wales. These stages are a rite of passage for any rally driver.
-Proper British rallying today in the forests of Wales. You can almost smell the pine.
-The Welsh forests. Narrow, quick and slippery. Lovely stuff.
+Old-school British rally today in the forests of Wales. You can almost smell the pine.
+The Welsh forests. Narrow, quick and slippery. Great stuff.
 Wales! Famous roads, famously tricky. The crests here are blind and the trees are patient.
 Welcome to Wales, where the gravel is loose and the commitment has to be total.
 It's the forests of mid-Wales, and every corner looks like the last one, until it isn't.
@@ -45,18 +45,18 @@ It's Greece today. Rocky, rough and relentless. Car breakers, these stages.
 We're in the Greek mountains. Heat, stones and some spectacular scenery.
 Greece, where the rocks are sharp and the roads are rough. Treat the car kindly.
 The Greek stages today. Slow, rocky sections, then flat-out blasts along the ridges.
-Welcome to Greece. It's a proper test of car and driver, and probably the tyres as well.
+Welcome to Greece. It's a real test of car and driver, and probably the tires as well.
 Greek gravel today. Dusty, rocky and gloriously old-school.
 It's Greece. Look after the car, because the rocks won't.
 The mountains of Greece. Hot, hard and brutally beautiful.
 
 ## loc_alsace | lead | normal
 Alsace today! Vineyards, villages and grippy tarmac.
-Welcome to Alsace. Tight lanes, quick sweepers and a few nasty kerbs.
+Welcome to Alsace. Tight lanes, quick sweepers and a few nasty curbs.
 It's the Alsace region of France. Tarmac rallying at its most technical.
-We're in Alsace. Lovely countryside, very little room. Hit a kerb and you're done.
-The Alsace stages. Narrow roads through the forests and vineyards, absolutely ace.
-Welcome to Alsace, where precision is everything and the hedges are unforgiving.
+We're in Alsace. Beautiful countryside, very little room. Hit a curb and you're done.
+The Alsace stages. Narrow roads through the forests and vineyards. Absolutely awesome.
+Welcome to Alsace, where precision is everything and the walls are unforgiving.
 It's Alsace today. You'll need good brakes, good nerves and a good memory.
 Tarmac in Alsace today. Cut a corner here and the dirt comes with you.
 Welcome to the Vosges, in Alsace. Fast, twisty and absolutely spellbinding.
@@ -65,7 +65,7 @@ Alsace it is. Think of it as a very fast tour of the French countryside.
 ## loc_london | lead | high
 London! Rallying through the streets of the capital. Who'd have thought it?
 We're in London today. Past the landmarks at a ridiculous speed.
-It's London! Barriers, kerbs and a few rather famous buildings.
+It's London! Barriers, curbs and a few pretty famous buildings.
 Welcome to the city. Rally London, where the sightseeing is very, very quick.
 London today! Mind the gap. Actually, mind the barriers.
 Rallying in the heart of London. The tourists have never seen anything like it.
@@ -76,18 +76,18 @@ A city stage in London today. Tight corners, big walls and no room at all.
 Portugal! Lousã, the forests and the hills. Rally heartland.
 Welcome to Portugal. These hills have hosted some of the greatest rallying ever.
 It's Lousã today, in Portugal. Fast, twisty, and the crowds would love this.
-We're in the Portuguese hills. Proper rally country.
+We're in the Portuguese hills. True rally country.
 Lousã in Portugal. Narrow roads, steep drops and a lot of history.
 Portugal today! These stages are the stuff of rally legend.
 
 ## loc_generic | lead | normal
 What a place to go rallying. Let's see how the drivers get on.
-A cracking stage today. Fast, technical and full of surprises.
+A great stage today. Fast, technical and full of surprises.
 This stage has a bit of everything. Quick bits, slow bits, and scary bits.
-A proper rally stage today. There's no hiding on these roads.
+A real rally stage today. There's no hiding on these roads.
 This is a stage that rewards rhythm. Get into the flow and it's magic.
 Today's stage looks innocent on the map. Trust me, it isn't.
-A lovely stage for the daily. Short enough to attack, long enough to go wrong.
+A great stage for the daily. Short enough to attack, long enough to go wrong.
 It's a demanding stage today. The drivers will need every bit of concentration.
 
 ## surf_gravel | colour | normal

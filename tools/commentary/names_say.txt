@@ -1,0 +1,245 @@
+# How a driver's name is said (names.py): the name as shown (or a Steam id) <TAB> how the lead says it.
+# "xx-XX:words" = said in that language's own sounds. An empty right side = no name lines for that driver.
+uzuramcrae	Oozoora McRae
+SyakeBiscuit	Shah-keh Biscuit
+VBR_tobol34	Tobol
+oldtimer44	Oldtimer
+YyY	Triple Y
+smoky_quark7	Smoky Quark
+TNG-Thonylol	Tony Lol
+HUGUIS487	fr-FR:Huguis
+Cowboyfromhill	Cowboy from Hill
+curry  no luu	Curry no Roo
+zakiko531	Zakiko
+szatan1500	pl-PL:Szatan
+kouichikouichi777	Koichi Koichi
+keseso_SO	Keseso
+ZZT_eremo33	Eremo
+Barjoland38	fr-FR:Barjoland
+Sid_tom26	Sid Tom
+STAN  1974	Stan
+Alexandre.Peker	pt-BR:Alexandre Peker
+takeshshi	Takeshi
+LBRQuentin71	fr-FR:Quentin
+Blloopy	Bloopy
+satosangokusi	Sato Sangokushi
+S Tanaka	S. Tanaka
+julian.modolo	Julian Modolo
+TNG-OskarNo76	Oskar No
+Kimi Häkkinen	fi-FI:Kimi Häkkinen
+VBR_KoLTJC	Kolt J C
+Gand92	Gand
+Timothy Mabbutt	Timothy Mabbutt
+FumikA_IDO	Fumika Ido
+OliN122	Olin
+Teo//	Teo
+GiGi Monticelli	it-IT:Gigi Monticelli
+[RFRO]jc026	J C
+Badeb974	Badeb
+J. Issalys	fr-FR:J. Issalys
+Maciek81PL	pl-PL:Maciek
+lacrobate39000	fr-FR:L'acrobate
+tiep4600	Tiep
+mark9012	Mark
+pelican2a	Pelican
+NISSARTRIDER	Nissart Rider
+alessandromattia872	it-IT:Alessandro Mattia
+LuRtZ	Lurtz
+Clind5611	Clind
+H.Roias	pt-PT:H. Roias
+Khamûl	Khamool
+fbobula_	F Bobula
+coolhwip	Cool Whip
+KLIMAS Adrian	pl-PL:Klimas Adrian
+VBR Leloup	fr-FR:Leloup
+SimRaceCokneyHerber	Sim Race Cockney Herber
+CluTchh	Clutch
+m. robi	M. Robi
+silky D	Silky D
+Vincenzi Sébastien j	fr-FR:Vincenzi Sébastien
+bourgeois thomas	fr-FR:Bourgeois Thomas
+RedHotRider	Red Hot Rider
+RicKiKi	Rickiki
+ryo67chevelle	Ryo Chevelle
+atm09wr	A T M W R
+NoX	Nox
+dUNDI✌	Dundi
+G_bonnefis	fr-FR:G. Bonnefis
+DK5	D K Five
+TRUMAN=&gt;	Truman
+TRUMAN=>	Truman
+llienzo	Lienzo
+brochloroflight	Bro Chloro Flight
+TNG.henka.andersson	sv-SE:Henka Andersson
+XxシロネxX	Shirone
+FataL78	Fatal
+TooSpooki	Too Spooky
+i13791
+jjcob	Jay Cob
+だ	Da
+TNG-AndreasEvoIX	Andreas Evo Nine
+MicheleDalDosso	it-IT:Michele Dal Dosso
+mac720131 (FR)	Mac
+edk	E D K
+Pedrofff86	Pedrof
+fodorb83	hu-HU:Fodor B
+g.nerny	G. Nerny
+[SRR] F R L T E ☆	F R L T E
+Mitria84 -DS3K-	Mitria
+TNG-DeliveRRy	Delivery
+7Rital3	Rital
+BVRAlexN16	Alex N
+2K is garbage	Two K is garbage
+3 TS AlexRallySim	Alex Rally Sim
+julien03490 😁	fr-FR:Julien
+♿Hunpsyhoo	Hun Psy-hoo
+MICHELEMARCHI	it-IT:Michele Marchi
+Mushroom-psy	Mushroom Psy
+Benedetti G.	it-IT:Benedetti G.
+MorNik_79	Mornik
+simonederi1973	it-IT:Simone Deri
+Capn Scrub	Cap'n Scrub
+Flomarseillai	fr-FR:Flo Marseillais
+AlsaMotorsport68	Alsa Motorsport
+ardechois 07	fr-FR:Ardéchois
+SCOMPIGLIO 73	it-IT:Scompiglio
+VendettaHUN	Vendetta Hun
+Arnaud21230gt	fr-FR:Arnaud
+fredericforny	fr-FR:Frédéric Forny
+tsuyoshi42jp	Tsuyoshi
+ルカシェンコ	Lukashenko
+kazuk0614	Kazuk
+Frite_Pas_Cuite	fr-FR:Frite Pas Cuite
+PickNickCz	Picknick C Z
+Colt Seavers	Colt Seavers
+river_DAMAS	River Damas
+mario_randria	Mario Randria
+funcycar	Funky Car
+Demegolfemente	it-IT:Demegolfemente
+Rehakcsabi	hu-HU:Rehák Csabi
+Thesamurai761	The Samurai
+FAB1402[FR]	Fab
+andershaheim	Anders Haheim
+StomiGee	Stomi Gee
+Shukugawa_firefly	Shukugawa Firefly
+tristan renaudot	fr-FR:Tristan Renaudot
+Porsche 997 C4S	Porsche nine nine seven
+denir.pacin.brand	Denir Pacin Brand
+sousajoaov	pt-PT:Sousa João
+mityazzz	Mitya
+tyuo100pcg	Chuo
+Flyman_hm_1225	Flyman
+[CQS] totti66	Totti
+ptilouis46	fr-FR:P'tit Louis
+xxjeanxx	fr-FR:Jean
+George OSARU	George Osaru
+haru.kuma	Haru Kuma
+j.teoule	fr-FR:J. Téoule
+Wolf24h	Wolf
+Sousa_x69	pt-PT:Sousa
+JeanQuille	fr-FR:Jean Quille
+Fredo Vr 37	Fredo V R
+mathonet.oli	fr-FR:Oli Mathonet
+karcsikara	hu-HU:Karcsi Kara
+F.Bunnta	F. Bunta
+[SRR] therealsifou	The Real Sifou
+sandorszatke	hu-HU:Sándor Szatke
+Phil69290	Phil
+DanielSantosPOA(BR)	pt-BR:Daniel Santos
+surlinachristophe	fr-FR:Christophe Surlina
+Rosso_QIM	Rosso Q I M
+Elitechauve86	fr-FR:Élite Chauve
+amagurichan	Amaguri-chan
+Afuro-rey	Afuro Rey
+thedownwardmachine	The Downward Machine
+albru1	Albru
+mkkrisz23	hu-HU:M K Krisz
+jc.roche	fr-FR:J C Roche
+dorian.delagne	fr-FR:Dorian Delagne
+[GFnR]Gurren_Su-27	Gurren
+j.lespits	J. Lespits
+b.gea17	B. Gea
+frascoia.g	Frascoia G
+THEO-SAM	Theo Sam
+Andreattila2127	hu-HU:Andre Attila
+FunkyRase	Funky Rase
+gregvll	Greg V L L
+hrabovszky.adam	hu-HU:Hrabovszky Ádám
+h.tkhra	H T K H R A
+JATTILA	J Attila
+ManuJve	Manu J V E
+babirak.tamas	hu-HU:Babirák Tamás
+AHoAHo MAN	Aho Aho Man
+クビがいたい	Kubi ga itai
+marco.ciro86	it-IT:Marco Ciro
+izoli [HUN]	Izoli
+ukkie3	Ukkie
+marco.picardi	it-IT:Marco Picardi
+Boo-bokeneko	Boo Bokeneko
+OPハニー	O P Honey
+[GFnR] ts_21_jp	T S
+mqrni0417
+A. PICCIN	it-IT:A. Piccin
+Jun × 2	Jun Jun
+tomi.adam	hu-HU:Tomi Ádám
+tochi1012NGNL	Tochi
+DosancoN	Dosanko
+marcuspia	Marcus Pia
+hi.amirhamzah	Amir Hamzah
+DragiGus	Dragi Gus
+Xeno@	Xeno
+Steve_C78	Steve C
+Masa Raido	Masa Raido
+Claudio Boggio	it-IT:Claudio Boggio
+lingzhi_one	Lingzhi One
+chrisjouan974	fr-FR:Chris Jouan
+koolzero	Kool Zero
+jts0uu	J T S
+rkmalio2777	R K Malio
+転倒シミュレーター	Tentou Simulator
+マウスブンブン星人だ	Mouse Bun Bun Seijin da
+lilian.pascual	fr-FR:Lilian Pascual
+BartalisTibor	hu-HU:Bartalis Tibor
+L. Garandizou	fr-FR:L. Garandizou
+kenouchama1965	Kenouchama
+negima-acr	Negima
+puttana gallo	it-IT:Puttana Gallo
+show_ichi	Shoichi
+palulu__	Palulu
+orler.racing	Orler Racing
+RedDevil91PL	Red Devil
+paradicsom04	hu-HU:Paradicsom
+KGeri	hu-HU:K Geri
+autine_red	Autine Red
+なぽりたん	Napolitan
+BP_Ammo AKM	Ammo A K M
+Royal Jhaa	Royal Jhaa
+vlaci1216	hu-HU:V Laci
+TNG_Brakketto	it-IT:Brakketto
+GFnR_もとこう	Motokou
+Ian lemessurier	Ian Le Messurier
+hideo takada	Hideo Takada
+GEB	G E B
+mozesmate95	hu-HU:Mózes Máté
+Ya-ma P	Yama P
+Roccon-m	Roccon M
+ao	Ao
+Terra na Veia	pt-BR:Terra na Veia
+田中TANAKA	Tanaka
+ma-kun	Ma-kun
+MaybeIWill	Maybe I Will
+Geri  .HuN.	hu-HU:Geri
+OPUŚ	pl-PL:Opuś
+volkl-yoshi	Volkl Yoshi
+MSC_Lmey	L Mey
+hrsmto	H R S M T O
+M.iwasaki	M. Iwasaki
+formula1954	Formula
+Charles Eclerc	fr-FR:Charles Eclerc
+Paolo Ghibaudo	it-IT:Paolo Ghibaudo
+zebra_hun	Zebra Hun
+Midget-G	Midget G
+Goblin racing	Goblin Racing
+blah_walt	Blah Walt
+The_Rally_Rig	The Rally Rig
+Hs autosport	H S Autosport

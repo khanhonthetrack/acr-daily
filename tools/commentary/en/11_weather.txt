@@ -1,0 +1,93 @@
+# The weather and the time of day, one group per kind the game has (commentator.py scene_events: weatherGame).
+
+## wx_clear | colour | normal
+Not a cloud in the sky. Perfect visibility, and the road is bone dry.
+Blue skies over the stage today. It's a day for attacking.
+Bright and clear. The only thing to watch is the sun flickering through the trees.
+It's dry and clear, so the grip will be about as good as it gets.
+Glorious conditions. The stopwatch will be the only thing under pressure.
+Clear weather, dry roads. This is when you find out who's really quick.
+
+## wx_cloud | colour | normal
+A blanket of cloud over the stage, but it's staying dry for now.
+Grey and gloomy, but the road is dry, and that's what matters.
+Heavy cloud today. The light's a bit flat, so judging the crests is harder.
+Clouds rolling in over the hills. Let's hope they hold on to their rain.
+Overcast and cool. Decent grip, and no sun in the eyes.
+It's cloudy, but it's dry. Nobody will complain about that.
+
+## wx_fog | colour | normal
+The fog is sitting low over the stage. Visibility is down to a few car lengths in places.
+It's misty out there. The trees fade into grey after fifty metres.
+Fog today. You'll hear the co-driver more than you'll see the road.
+Patches of fog come and go. You go from clear to blind in a single corner.
+In this fog, the braking boards appear out of nowhere.
+It's a real pea-souper in places. Trust the notes, and keep the faith.
+
+## wx_lightrain | colour | normal
+A little light rain falling. Just enough to make the road greasy.
+It's drizzling. The worst kind of wet, really. Slippery, but it looks dry.
+Light rain today. The grip comes and goes from corner to corner.
+A few spots of rain on the windscreen. The road's starting to shine.
+It's damp out there. Not soaking, just treacherous.
+Light rain. Enough to catch out anyone who thinks it's still dry.
+
+## wx_rain | colour | normal
+It's properly raining now. Standing water, spray, and very little grip.
+Heavy rain on the stage. The puddles could pull the car off line.
+It's pouring down. The wipers are working overtime in there.
+Rain, and plenty of it. This is a day for the brave, and the careful.
+In this rain, every braking zone becomes a guessing game.
+Wet, wet, wet. Smooth inputs only. Anything sudden and you're off.
+
+## wx_storm | colour | high
+There's a storm over the stage! Thunder, lightning and torrential rain.
+It's a full-blown storm out there. Visibility is terrible.
+Rivers running across the road, rain lashing down. This is survival rallying.
+A storm today! I wouldn't send my dog out in this, let alone a rally car.
+Thunder rumbling over the hills. The drivers will be white-knuckled.
+Storm conditions. Just finishing this one will be an achievement.
+
+## wx_lightsnow | colour | normal
+A few flakes of snow drifting down. It's very pretty, and very slippery.
+Light snow falling. The road is getting a dusting of white.
+Snowflakes in the headlights. The grip is changing by the minute.
+It's lightly snowing. Not much yet, but enough to keep everyone honest.
+A gentle snowfall today. Gorgeous to watch, tricky to drive in.
+
+## wx_snow | colour | normal
+It's snowing hard now. The road is disappearing under a white blanket.
+Heavy snow on the stage. Finding the edge of the road is half the battle.
+Snow coming down thick and fast. The ruts will be filling in as we watch.
+In this snow, you can lose the road completely on a crest.
+Heavy snowfall today. Proper winter rallying.
+
+## wx_blizzard | colour | high
+It's a blizzard out there! You can barely see the bonnet.
+A full blizzard on the stage. This is madness, glorious madness.
+Snow blowing sideways, visibility almost zero. Only the brave, or the mad, will be quick.
+Blizzard conditions! Just keeping it on the road is a triumph.
+I can barely see the car, and I'm watching on a screen. What must it be like in there?
+
+## tod_midday | colour | normal
+Midday on the stage. The sun is high, so the shadows are short.
+It's the middle of the day. Plenty of light, and nowhere to hide.
+High noon on the stage. Good light, good visibility.
+Lunchtime. Well, for us. The drivers have other things on their minds.
+
+## tod_afternoon | colour | normal
+Afternoon on the stage. The sun's starting to dip behind the trees.
+It's mid-afternoon. The road has had all day to warm up.
+Afternoon light. Watch for the low sun in the westward corners.
+A lovely afternoon for it. Long shadows starting to creep across the road.
+
+## tod_evening | colour | normal
+Evening now. The light is fading, and the headlights are coming on.
+It's getting late. Dark under the trees, and still some light in the sky.
+An evening stage. That half-light is the hardest to read.
+The sun's going down. Soon it'll be the headlights doing all the work.
+
+## tod_morning | colour | normal
+Early morning, and there might still be a bit of frost in the shady corners.
+It's a fresh morning on the stage. Cold air, cold tyres.
+Morning light, low and golden through the trees. Gorgeous, and blinding.

@@ -53,7 +53,7 @@ At the start. Visor down, heart rate up.
 On the line now. All the preparation comes down to this.
 Waiting at the start. The stage stretches out ahead.
 Ready to go. I bet the palms are sweaty in there.
-Sat at the start line. Every second from here counts.
+Sitting at the start line. Every second from here counts.
 On the line. The marshal's counting them down.
 At the start now. This is where the daily begins, for real.
 Revs building on the line. Here we go, almost.
@@ -65,7 +65,7 @@ On the line now, and a long stage ahead.
 Waiting on the line. Last chance for a quick prayer.
 At the start. Five, four, three, almost there.
 Lined up, ready to roll. Let's watch this.
-Sat on the start line. Everything they've got goes into the next few minutes.
+Sitting on the start line. Everything they've got goes into the next few minutes.
 At the start now, the stage ahead and the clock waiting.
 On the line. This is the calm before the storm.
 
@@ -81,7 +81,7 @@ Go, go, go! The run is on!
 And they're away, nice and clean off the line.
 Gone! The clock's ticking now.
 And we're off! Let's see what this run brings.
-A lovely launch, and away they go.
+A beautiful launch, and away they go.
 Off the line, and straight into it.
 Away cleanly. Now the real work begins.
 And the stage is under way!
@@ -102,15 +102,15 @@ And away they go, into the unknown.
 The clock starts now! Let's see what they've got.
 And they're off! Big launch!
 Away we go! Let's hope this one stays on the road.
-And there's the start! Brilliant.
-Off the line, and that's a cracking getaway.
+And there's the start! Beautiful.
+Off the line, and that's a great getaway.
 Away! The run is on!
 
 ## halfway | lead | normal
 Halfway through the stage now.
 That's the halfway point. So far, so good.
 Halfway there. The second half is where it gets tough.
-We're at halfway. The tyres are warm, now it's time to push.
+We're at halfway. The tires are warm, now it's time to push.
 Half the stage done. Can they keep this up?
 Past halfway now, and still pushing.
 Halfway point. The legs might be shaking, but the car's still pointing forward.
@@ -124,30 +124,30 @@ Halfway now, and the pace looks consistent.
 Through halfway. Let's see if there's more to come.
 
 ## final_km | lead | high
-Into the last kilometre!
-The final kilometre now. Don't throw it away here!
-Last kilometre! Hold it together!
+Into the last kilometer!
+The final kilometer now. Don't throw it away here!
+Last kilometer! Hold it together!
 Into the closing stages of this run.
 The finish is in sight now. Almost there.
 The final stretch! Keep it on the road!
 Into the last bit of the stage. This is where nerves bite.
-Final kilometre! Squeaky bum time!
+Final kilometer! Gut-check time!
 Nearly there! Just a few more corners.
 The finish isn't far now. Don't lift!
-Last kilometre, and this run is still on!
+Last kilometer, and this run is still on!
 Into the final part of the stage. Bring it home!
 Closing in on the finish now.
 Almost home! Stay focused!
-The last kilometre. All or nothing now.
+The last kilometer. All or nothing now.
 Nearly at the finish. The co-driver will be screaming the notes now.
-Home straight! Well, home kilometre.
-Into the final kilometre, and it's all to play for.
+Home stretch! Well, home kilometer.
+Into the final kilometer, and it's all on the line.
 Just the last few corners left. Steady now!
 The end is in sight. Brave now, but not silly.
-Final kilometre! This is where daily runs are made or broken.
-Last part of the stage. Can they keep it tidy?
+Final kilometer! This is where daily runs are made or broken.
+Last part of the stage. Can they keep it clean?
 The finish line is calling!
-Into the closing metres. Come on!
+Into the closing meters. Come on!
 Final push now! Everything they've got!
 
 ## flat_out | lead | high
@@ -156,17 +156,17 @@ Look at the speed! That is quick!
 Foot to the floor, and the car is flying!
 Flat out! The trees are just a blur!
 Massive speed through here!
-Look at this! Proper pace!
+Look at this! Serious pace!
 Wow, that is seriously fast!
 Flat in top! Not a lift in sight!
 This is a quick bit of road, and they're using all of it!
 The speed here is incredible!
-Pinned! Absolutely pinned!
+Pinned! Absolutely pinned to the floor!
 Flat out through there. Brave stuff!
 Really flying now!
-That is properly quick. Hold on!
+That is seriously quick. Hold on!
 Full throttle! The engine is singing!
-This is mega speed!
+This is huge speed!
 Look at that, absolutely flat!
 Top gear and no fear!
 That's some serious speed!
@@ -174,14 +174,14 @@ Flat out over the crest! Heart in the mouth!
 Speed, speed, speed! What a section!
 Not lifting through there! Huge commitment!
 The car is on rails through here, flat out!
-That is rapid! Absolutely rapid!
-Throttle buried in the carpet!
+That is fast! Ridiculously fast!
+Throttle buried in the floor!
 
 ## jump | lead | high
 Big air!
 Ooh, they're flying!
-Off the ground! Lovely!
-Airborne! Brilliant!
+Off the ground! Beautiful!
+Airborne! Awesome!
 What a jump!
 Up and over! Look at that!
 Flying high!
@@ -193,13 +193,13 @@ That's a big yump!
 Look at that! Fully airborne!
 Up, up and away!
 Into the air! And down safely!
-Mega jump!
+Massive jump!
 Flying! The suspension will feel that one!
 Over the top! Big air there!
 Airborne over the crest! Spectacular!
 Wow, they got some height there!
-Off the ground, and a lovely landing.
-That's air time! Brilliant!
+Off the ground, and a beautiful landing.
+That's air time! Awesome!
 Launch! And it lands beautifully!
 Over the bump and flying!
 They're flying! Perfectly balanced, too.
@@ -227,8 +227,8 @@ On the brakes, and round it goes.
 A slow corner here. Don't overcook it!
 Scrubbing off the speed for this one.
 Tight bend. Handbrake time?
-Hard on the anchors!
-Into a slow hairpin. Neat and tidy.
+Hard on the brakes!
+Into a slow hairpin. Nice and clean.
 And a tight one here. Careful!
 
 ## cam_heli | lead | normal

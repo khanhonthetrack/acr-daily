@@ -40,7 +40,8 @@ GAP_S = 3.2                       # F0: 20 requests a minute
 VOICES = {                        # the two in the booth: a man calling it, a woman the analyst (the user, 30 Nov 2026,
     # "I personally like sonia hd"; Azure's HD voices, paid from the user's credits). temperature: an HD voice's
     # expressiveness (higher: livelier, more varied); the lead lively ("I want the man to be lively")
-    'lead': {'name': 'en-GB-Ryan:DragonHDLatestNeural', 'label': 'COMMENTARY', 'params': 'temperature=0.95'},
+    # (the lead American, the user's pick after hearing them: "Davis HD + sonia HD in the end")
+    'lead': {'name': 'en-US-Davis:DragonHDLatestNeural', 'label': 'COMMENTARY', 'params': 'temperature=0.95'},
     'colour': {'name': 'en-GB-Sonia:DragonHDLatestNeural', 'label': 'ANALYSIS', 'params': None},
 }
 # energy -> prosody: a little quicker and higher as it gets exciting, never rushed (the user, 30 Nov 2026: "some
@@ -95,8 +96,31 @@ def voice_spec(s):
     return name.strip(), (params.strip() or None)
 
 
+SAY = re.compile(r'\{([^{}|]+)\|([^{}]+)\}')
+LANG = re.compile(r'^([a-z]{2}-[A-Z]{2}):(.+)$')
+
+
+def shown(text):
+    """The words as the caption shows them: {shown|spoken} -> shown."""
+    return SAY.sub(lambda m: m.group(1), text)
+
+
+def spoken(text):
+    """The words as the voice gets them (SSML-escaped): {shown|spoken} -> spoken; spoken 'fr-FR:Peïra Cava' -> said in
+    that language's own pronunciation, in the same voice (<lang>)."""
+    out, at = [], 0
+    for m in SAY.finditer(text):
+        out.append(escape(text[at:m.start()]))
+        say = m.group(2)
+        lm = LANG.match(say)
+        out.append('<lang xml:lang="%s">%s</lang>' % (lm.group(1), escape(lm.group(2))) if lm else escape(say))
+        at = m.end()
+    out.append(escape(text[at:]))
+    return ''.join(out)
+
+
 def ssml(voice, energy, text, params=None):
-    body = escape(text)
+    body = spoken(text)
     p = ENERGY.get(energy)
     if p:
         attrs = ' '.join('%s="%s"' % (k, v) for k, v in (('rate', p[0]), ('pitch', p[1])) if v)
@@ -181,6 +205,8 @@ def synth(key, doc, tries=6):
                 print('  Azure %d: waiting %.0f s' % (e.code, wait), flush=True)
                 time.sleep(wait)
                 continue
+            if e.code == 400 and '<lang ' in doc:          # (a language this voice can't switch to: said as written)
+                return synth(key, re.sub(r'</?lang[^>]*>', '', doc), tries)
             raise SystemExit('Azure said %d: %s' % (e.code, (e.read() or b'')[:300].decode('utf-8', 'replace')))
         except OSError as e:
             print('  network: %s, again in 10 s' % e, flush=True)
@@ -188,25 +214,54 @@ def synth(key, doc, tries=6):
     raise SystemExit('Azure kept refusing: stopped (what was recorded is kept; run again later)')
 
 
+def names_lines(lang):
+    """The drivers' name lines (names.py wrote en/names.json): [{'e': 'name_<kind>', 'v': 'lead', 'energy', 't', 'sid',
+    'name', 'kind'}]."""
+    p = os.path.join(HERE, lang, 'names.json')
+    if not os.path.exists(p):
+        return []
+    out = []
+    with open(p, encoding='utf-8') as f:
+        for d in json.load(f):
+            for kind, t in d['lines'].items():
+                out.append({'e': 'name_' + kind, 'v': 'lead', 'energy': 'high' if kind in ('go', 'finish') else 'normal',
+                            't': t, 'sid': d['sid'], 'name': d['name'], 'kind': kind})
+    return out
+
+
+def file_of(x, voices):
+    if x.get('sid'):
+        return 'names/%s-%s-%s.mp3' % (x['sid'], x['kind'], line_id(x, voices))
+    return '%s-%s.mp3' % (x['e'], line_id(x, voices))
+
+
 def write_bank(lang, lines, voices):
     folder = os.path.join(OUT, lang)
-    keep = []
+    keep, names = [], {}
     for x in lines:
-        f = '%s-%s.mp3' % (x['e'], line_id(x, voices))
+        f = file_of(x, voices)
         p = os.path.join(folder, f)
         if not os.path.exists(p):
             continue
         with open(p, 'rb') as fh:
             ms = mp3_ms(fh.read())
-        keep.append({'id': line_id(x, voices), 'e': x['e'], 'v': x['v'], 't': x['t'], 'f': f, 'ms': ms})
-    bank = {'version': 1, 'lang': lang, 'voices': {k: {'label': v['label']} for k, v in voices.items()}, 'lines': keep}
+        if x.get('sid'):
+            d = names.setdefault(x['sid'], {'name': x['name'], 'lines': {}})
+            d['lines'][x['kind']] = {'id': line_id(x, voices), 't': shown(x['t']), 'f': f, 'ms': ms}
+            continue
+        keep.append({'id': line_id(x, voices), 'e': x['e'], 'v': x['v'], 't': shown(x['t']), 'f': f, 'ms': ms})
+    bank = {'version': 1, 'lang': lang, 'voices': {k: {'label': v['label']} for k, v in voices.items()}, 'lines': keep,
+            'names': names}
     with open(os.path.join(folder, 'bank.json'), 'w', encoding='utf-8') as f:
         json.dump(bank, f, ensure_ascii=False, indent=0, separators=(',', ':'))
     # files of lines no longer in the bank: gone
-    wanted = {x['f'] for x in keep} | {'bank.json'}
-    for name in os.listdir(folder):
-        if name not in wanted and name.endswith('.mp3'):
-            os.remove(os.path.join(folder, name))
+    wanted = {x['f'] for x in keep} | {x['f'] for d in names.values() for x in d['lines'].values()}
+    for sub in ('', 'names'):
+        d = os.path.join(folder, sub)
+        for name in os.listdir(d) if os.path.isdir(d) else ():
+            rel = (sub + '/' + name) if sub else name
+            if rel not in wanted and name.endswith('.mp3'):
+                os.remove(os.path.join(d, name))
     return keep
 
 
@@ -226,6 +281,10 @@ def main():
     ap.add_argument('--key-file', default=r'D:\ACR-Daily\AZURE_SPEECH_KEY.txt')
     ap.add_argument('--lead')
     ap.add_argument('--colour')
+    ap.add_argument('--workers', type=int, default=1, help='requests at once (the paid tier: 4 is fine)')
+    ap.add_argument('--gap', type=float, default=GAP_S, help='seconds per request per worker (F0: 3.2)')
+    ap.add_argument('--sample-events', help='comma-separated events to sample (name_join etc. too), instead of a role')
+    ap.add_argument('--sample-count', type=int, default=1, help='lines of each sampled event')
     a = ap.parse_args()
     voices = json.loads(json.dumps(VOICES))
     if a.lead:
@@ -248,9 +307,16 @@ def main():
         events = {'lead': ('launch', 'split_fastest_big', 'stop', 'finish_fastest', 'filler_drive'),
                   'colour': ('colour_fastest', 'colour_stop', 'pace_podium', 'colour_chat'),
                   'both': ('split_fastest_big', 'stop', 'colour_chat', 'finish_fastest')}[a.sample_role]
-        picks = [next(x for x in lines if x['e'] == e) for e in events]
+        pool_lines = lines + names_lines(a.lang)
+        if a.sample_events:
+            events = tuple(e.strip() for e in a.sample_events.split(','))
+        picks = [x for e in events for x in [y for y in pool_lines if y['e'] == e][:a.sample_count]]
         docs = []
         for spec in a.sample_voices.split(','):
+            if spec == 'booth':                           # (each line in its own commentator's voice, one file)
+                docs += [(spec, x, ssml(voices[x['v']]['name'], x['energy'], x['t'], voices[x['v']].get('params')))
+                         for x in picks]
+                continue
             name, params = voice_spec(spec)
             docs += [(spec, x, ssml(name, x['energy'], x['t'], params)) for x in picks]
         chars = sum(billable(d) for _v, _x, d in docs)
@@ -263,18 +329,19 @@ def main():
             data = synth(key, d)
             add_usage(billable(d))
             per_voice.setdefault(v, []).append(data)
-            time.sleep(GAP_S)
+            time.sleep(a.gap)
         for v, parts in per_voice.items():            # (one file per voice, its lines one after another)
             with open(os.path.join(a.sample, re.sub(r'[^A-Za-z0-9-]+', '_', v) + '.mp3'), 'wb') as f:
                 f.write(b''.join(parts))
         print('samples in', a.sample)
         return
 
+    lines += names_lines(a.lang)
     folder = os.path.join(OUT, a.lang)
-    os.makedirs(folder, exist_ok=True)
+    os.makedirs(os.path.join(folder, 'names'), exist_ok=True)
     todo = []
     for x in lines:
-        f = '%s-%s.mp3' % (x['e'], line_id(x, voices))
+        f = file_of(x, voices)
         if not os.path.exists(os.path.join(folder, f)):
             v = voices[x['v']]
             todo.append((x, f, ssml(v['name'], x['energy'], x['t'], v.get('params'))))
@@ -282,23 +349,34 @@ def main():
         todo = todo[:a.limit]
     chars = sum(billable(d) for _x, _f, d in todo)
     month = load_usage().get(time.strftime('%Y-%m'), 0)
-    print('%d lines in the bank, %d to record: %d characters (this month so far: %d, budget %d); about %d min'
-          % (len(lines), len(todo), chars, month, a.budget, len(todo) * GAP_S / 60))
+    print('%d lines in the bank (%d of them names), %d to record: %d characters (this month so far: %d, budget %d); '
+          'about %d min' % (len(lines), sum(1 for x in lines if x.get('sid')), len(todo), chars, month, a.budget,
+                            len(todo) * a.gap / 60 / max(1, a.workers)))
     if a.dry_run:
         return
     if month + chars > a.budget:
-        sys.exit('Over the budget: nothing recorded. Use --limit, or wait for next month.')
+        sys.exit('Over the budget: nothing recorded. Use --limit or --budget, or wait for next month.')
     key = key_of(a.key_file)
-    for n, (x, f, d) in enumerate(todo, 1):
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+    lock, done = threading.Lock(), [0]
+
+    def one(item):
+        x, f, d = item
         t0 = time.monotonic()
         data = synth(key, d)
-        add_usage(billable(d))
         with open(os.path.join(folder, f), 'wb') as fh:
             fh.write(data)
-        if n % 25 == 0 or n == len(todo):
-            print('  %d / %d' % (n, len(todo)), flush=True)
-            write_bank(a.lang, lines, voices)
-        time.sleep(max(0.0, GAP_S - (time.monotonic() - t0)))
+        with lock:
+            add_usage(billable(d))
+            done[0] += 1
+            if done[0] % 50 == 0 or done[0] == len(todo):
+                print('  %d / %d' % (done[0], len(todo)), flush=True)
+        time.sleep(max(0.0, a.gap - (time.monotonic() - t0)))
+
+    with ThreadPoolExecutor(max_workers=max(1, a.workers)) as pool:
+        for r in pool.map(one, todo):
+            pass
     keep = write_bank(a.lang, lines, voices)
     print('bank.json: %d lines, %.1f min of speech' % (len(keep), sum(x['ms'] for x in keep) / 60000.0))
 
