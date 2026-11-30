@@ -1690,6 +1690,7 @@ function watch_off(pc, me)
     sound_off()
     if not W.on then return end
     W.on, W.yaw, W.loc, W.shot, W.aim, W.fov, W.heli, W.fp = false, nil, nil, nil, nil, nil, nil, nil
+    W.miss_t = nil
     _G.ACRDAILY_SHOT = nil
     if pc and pc:IsValid() and me and me:IsValid() then
         pcall(function() pc:SetViewTargetWithBlend(me, 0.5, 0, 0.0, false) end)   -- (5 parameters, not 6)
@@ -2036,10 +2037,18 @@ function watch_tick(pc, me, t)
             if oka and shown then return end
             if not oka then log("watch: aerial failed: %s", tostring(shown)) end
         end
+        -- a car named but not drawn yet (TV gone to another driver, their car still being made; a moment's gap on its
+        -- path): the camera held where it is up to 2 s, not cut to your car and back (30 Nov 2026: 9 such 0.3 s cuts
+        -- in half an hour of TV, each at a change of driver)
+        if W.on and pc and pc:IsValid() then
+            W.miss_t = W.miss_t or t
+            if t - W.miss_t < 2.0 then return end
+        end
         watch_off(pc, me)
         if watching and last_new_t and t - last_new_t < STALE_S then game_hud(false) end   -- (WATCH, nobody yet)
         return
     end
+    W.miss_t = nil
     local cam = watch_camera()
     if not cam then return end
     local world = UEHelpers.GetWorld()

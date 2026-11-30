@@ -557,6 +557,47 @@ class Relay(unittest.TestCase):
             sent.append(json.loads(link._out.get()))
         self.assertEqual(sent, [{'t': 'want', 'sids': ['1', '2']}, {'t': 'want', 'sids': []}])
 
+    def test_want_asked_while_connecting_is_said_once_live(self):
+        """30 Nov 2026: TV's move to the other daily made a new link; its want came while it was connecting, was dropped,
+        and never said again (the same since): the relay had nobody watching by id for 5 minutes."""
+        link = livelink.LiveLink.__new__(livelink.LiveLink)
+        link.state, link._out = 'connecting', __import__('queue').Queue()
+        link.set_want(['7'])
+        link.set_want(['7'])
+        self.assertTrue(link._out.empty())
+        link.state = 'live'
+        link.set_want(['7'])                     # (WATCH asks every frame: said now, once)
+        link.set_want(['7'])
+        self.assertEqual(json.loads(link._out.get_nowait()), {'t': 'want', 'sids': ['7']})
+        self.assertTrue(link._out.empty())
+
+    def test_want_comes_back_on_a_new_connection(self):
+        """The relay restarted or the link was made again: the want is on the new connection without anyone asking."""
+        loop = asyncio.new_event_loop()
+        r = relay.Relay()
+        ready = threading.Event()
+        port = []
+
+        def serve():
+            asyncio.set_event_loop(loop)
+            srv = loop.run_until_complete(asyncio.start_server(r.handle, '127.0.0.1', 0))
+            port.append(srv.sockets[0].getsockname()[1])
+            ready.set()
+            loop.run_forever()
+        threading.Thread(target=serve, daemon=True).start()
+        ready.wait(5)
+        link = livelink.LiveLink('ws://127.0.0.1:%d/live' % port[0], 'tv')
+        link.set_want(['765'])                   # (most likely still connecting)
+        try:
+            self.assertTrue(wait(lambda: r.wanters.get('765')), 'asked once the link was live')
+            for c in list(r.conns):
+                loop.call_soon_threadsafe(c.w.close)
+            self.assertTrue(wait(lambda: not r.wanters.get('765')))
+            self.assertTrue(wait(lambda: r.wanters.get('765'), 15), 'asked again on the new connection')
+        finally:
+            link.close()
+            loop.call_soon_threadsafe(loop.stop)
+
     def test_bad_messages_are_dropped(self):
         ws = livelink.WebSocket(self.url)
         try:

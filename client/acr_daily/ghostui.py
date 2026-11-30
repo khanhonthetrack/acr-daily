@@ -821,8 +821,9 @@ class GhostOverlay:
                 self._route_line = ' '.join('%d %d' % p for p in w.route_ahead(w.followed(), now))
             if target != '-' and getattr(self, '_route_line', ''):
                 lines.append('route %d %s' % (seq, self._route_line))
-            # (nobody to follow: the whole road, for the mod's flyover over the empty stage; main.lua aerial_tick)
-            if target == '-':
+            # (nobody to follow: the whole road, for the mod's flyover over the empty stage; main.lua aerial_tick. Not
+            # while the driver followed has no car here yet, a change of driver: the mod holds its camera meanwhile)
+            if target == '-' and w.followed() is None:
                 pts = w.aerial_route()
                 if pts:
                     if getattr(self, '_aerial_pts', None) is not pts:

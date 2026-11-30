@@ -130,9 +130,7 @@ def tick(ig, now=None):
     if w.kind != 'daily' or w.slot != t['slot']:
         t['on'] = False                          # (something else watched now)
         return
-    here = driving(a, t['slot']) or [r for r in w.rows(now) if r.get('driver') is not None and
-                                     not getattr(r['driver'], 'standing', False)]
-    if here:
+    if _someone_here(a, w, t['slot'], now):
         t['empty_at'] = None
         return
     t['empty_at'] = t.get('empty_at') or now
@@ -148,10 +146,28 @@ def tick(ig, now=None):
     t['move'] = {'to': other, 'at': now, 'phase': 'notice', 'name': (who[0].get('name') or '') if who else ''}
 
 
+def _someone_here(a, w, slot, now):
+    """Someone on the watched daily: driving it (the server's list, or a car of the relay's on the move), or waiting on
+    its start line not timed yet, about to go (30 Nov 2026: two drivers on the start line counted as nobody, TV went to
+    the other daily as they set off)."""
+    if driving(a, slot):
+        return True
+    from .watch import before_start
+    for r in w.rows(now):
+        d = r.get('driver')
+        if d is not None and (not getattr(d, 'standing', False) or before_start(d)):
+            return True
+    return False
+
+
 def _move_on(ig, t, mv, now):
     a = ig.app
     if mv['phase'] == 'notice':
         from . import broadcastfeed
+        w = getattr(a, 'watch', None)
+        if w is not None and w.on and _someone_here(a, w, t['slot'], now):
+            t['move'], t['empty_at'] = None, None   # (drivers here after all, a start meanwhile: stay)
+            return
         if now - mv['at'] < NOTICE_S or broadcastfeed.talking(now):
             return                               # (the notice held while the commentator says where we go)
         if not driving(a, mv['to']):             # (gone meanwhile: stay)
@@ -171,9 +187,11 @@ def _move_on(ig, t, mv, now):
             t['move'] = None                     # (the game didn't leave: TV stays where it is)
         return
     if mv['phase'] == 'menu' and now - mv['at'] >= DELAY_S:
-        t['slot'], t['move'], t['empty_at'] = mv['to'], None, None
+        # (the stage left: where they drive NOW, the move's daily if still, else the busiest, the one left included)
+        to = mv['to'] if driving(a, mv['to']) else (pick(a) or mv['to'])
+        t['slot'], t['move'], t['empty_at'] = to, None, None
         t.pop('setup', None)
-        _watch(ig, mv['to'], now)
+        _watch(ig, to, now)
 
 
 def _in_menus(a):

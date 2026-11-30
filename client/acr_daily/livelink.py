@@ -581,11 +581,20 @@ class LiveLink:
         start line further than the relay's ANCHOR_M: TV showed nobody all morning while 3 drove the daily, the probe
         found them in 'free' and in the untagged room (the user, 30 Nov 2026: "see everyone doing the events,
         regardless where they are on the track or where i am")."""
-        sids = frozenset(str(s) for s in (sids or ()) if s)
-        if sids == self.want:
+        self.want = frozenset(str(s) for s in (sids or ()) if s)
+        self._sync_want()
+
+    _want_sent = None                 # the want this connection has told the relay (None: nothing yet on it)
+
+    def _sync_want(self):
+        """The want told the relay once per connection and change, whenever the link is live: asked while it was still
+        connecting (a new link: TV's move to the other daily makes one) the word was dropped and never said again, as
+        it was the same since (30 Nov 2026: the relay had nobody watching by id while TV waited for 2 drivers 5 min)."""
+        if self.state != 'live' or self.want == self._want_sent:
             return
-        self.want = sids
-        self._put({'t': 'want', 'sids': sorted(sids)[:128]})
+        if self.want or self._want_sent:
+            self._put({'t': 'want', 'sids': sorted(self.want)[:128]})
+        self._want_sent = self.want
 
     def feed(self, f):
         """Every frame the overlay reads. Samples while your stage clock runs; batches out every SEND_S. A new run
@@ -912,11 +921,11 @@ class LiveLink:
                 ws.send(json.dumps(self._hello()))
                 if getattr(self, 'follow', None):        # (WATCH's driver, told again on a new connection)
                     ws.send(json.dumps({'t': 'follow', 'id': int(self.follow)}))
-                if self.want:                            # (WATCH's drivers by Steam id, asked again)
-                    ws.send(json.dumps({'t': 'want', 'sids': sorted(self.want)[:128]}))
                 if self.crew_room:                       # (the crew's room, joined again on a new connection)
                     ws.send(json.dumps({'t': 'crew', 'room': self.crew_room}))
+                self._want_sent = None                   # (WATCH's drivers by Steam id: asked again on this one)
                 self.state = 'live'
+                self._sync_want()
                 tries = 0
                 threading.Thread(target=self._writer, args=(ws,), daemon=True).start()
                 while self.on:

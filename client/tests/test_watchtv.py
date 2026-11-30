@@ -106,6 +106,52 @@ class Tv(unittest.TestCase):
         finally:
             igd.refresh_live, ig_tv._watch = old, old_w
 
+    def _ticking(self, a):
+        import acr_daily.ig_daily as igd
+        ig = SimpleNamespace(app=a, cmd={'n': 0, 'do': None}, mem=lambda k: {})
+        started = []
+        olds = igd.refresh_live, ig_tv._watch
+        igd.refresh_live = lambda ig, kind: None
+        ig_tv._watch = lambda ig, slot, now=None: started.append(slot)
+        self.addCleanup(lambda: (setattr(igd, 'refresh_live', olds[0]), setattr(ig_tv, '_watch', olds[1])))
+        return ig, started
+
+    def test_drivers_on_the_start_line_keep_tv_here(self):
+        """30 Nov 2026: two drivers waiting on daily 1's start line counted as nobody; TV left for daily 2 as they went."""
+        a = self.app([], [{'state': 'live', 'name': 'Ann'}])
+        a.watch.rows = lambda now: [{'driver': drv('x', run=-4, standing=True)}]
+        a.tv = {'on': True, 'slot': 1, 'empty_at': None, 'move': None}
+        ig, _started = self._ticking(a)
+        ig_tv.tick(ig, 1000.0)
+        ig_tv.tick(ig, 1000.0 + ig_tv.EMPTY_S + 1)
+        self.assertIsNone(a.tv['move'])
+        a.watch.rows = lambda now: [{'driver': drv('x', run=12, standing=True)}]   # (standing after their finish)
+        ig_tv.tick(ig, 1100.0)
+        ig_tv.tick(ig, 1100.0 + ig_tv.EMPTY_S + 1)
+        self.assertEqual(a.tv['move']['to'], 2)
+
+    def test_move_called_off_when_someone_starts_here(self):
+        a = self.app([], [{'state': 'live', 'name': 'Ann'}])
+        a.tv = {'on': True, 'slot': 1, 'empty_at': None, 'move': None}
+        ig, _started = self._ticking(a)
+        ig_tv.tick(ig, 1000.0)
+        ig_tv.tick(ig, 1000.0 + ig_tv.EMPTY_S + 1)
+        self.assertEqual(a.tv['move']['to'], 2)
+        a.dailies[1]['live'] = [{'state': 'live', 'name': 'Bob'}]
+        ig_tv.tick(ig, 1000.0 + ig_tv.EMPTY_S + 3)
+        self.assertIsNone(a.tv['move'])
+        self.assertEqual(ig.cmd['do'], None, 'the stage not left')
+
+    def test_move_goes_where_they_drive_now(self):
+        """Back in the menu, the move's daily empty meanwhile and drivers on the one left: back to that one."""
+        a = self.app([], [{'state': 'live', 'name': 'Ann'}])
+        a.tv = {'on': True, 'slot': 1, 'empty_at': None, 'move': {'to': 2, 'at': 0.0, 'phase': 'menu'}}
+        ig, started = self._ticking(a)
+        a.dailies[2]['live'], a.dailies[1]['live'] = [], [{'state': 'live'}]
+        ig_tv.tick(ig, 100.0)
+        self.assertEqual(started, [1])
+        self.assertEqual(a.tv['slot'], 1)
+
     def test_refused_setup_asked_again(self):
         """The game refuses a set-up made too soon after its menu came back: TV asks again, not off."""
         a = self.app([], [])
