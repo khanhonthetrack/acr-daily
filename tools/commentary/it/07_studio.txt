@@ -1,0 +1,151 @@
+# Tra una macchina e l'altra: le pagine dello studio, l'attesa, la TV che va sull'altra daily, i momenti tranquilli.
+
+## tv_move | lead | normal
+Nessuno in prova qui, quindi andiamo sull'altra daily.
+È tutto tranquillo qui. Andiamo a cercare azione sull'altra prova.
+Niente per ora qui, ci spostiamo sull'altra daily.
+Lasciamo questa per il momento. Qualcuno sta guidando sull'altra prova.
+Cambio di scenario. Sull'altra daily.
+Tranquillo su questa prova, ma c'è una macchina sull'altra. Andiamo!
+Passiamo all'altra daily adesso. Lì c'è azione.
+Nessuno sta guidando qui. Andiamo a vedere l'altra prova.
+Sull'altra daily. Qualcuno è in prova lì.
+Cambiamo prova. C'è una macchina sull'altra daily.
+La prova è tranquilla, andiamo a trovare qualcuno che guida.
+Via verso l'altra daily! Non andate da nessuna parte.
+Tutto tranquillo qui. Andiamo dove c'è azione.
+Un rapido cambio di location! Sull'altra daily.
+Andiamo a vedere cosa succede sull'altra prova.
+Ci spostiamo sull'altra prova. Restate con noi!
+
+## waiting | lead | calm
+Aspettiamo la prossima macchina.
+Nessuno in prova al momento. Diamo un'occhiata ai tempi.
+Un momento di pausa. Il prossimo equipaggio non sarà lontano.
+La prova è tranquilla, ma non durerà a lungo.
+Aspettiamo il prossimo concorrente. C'è ancora tempo nella daily.
+Nessuna macchina in prova per ora. Facciamo il punto.
+Un momento tranquillo. È l'ora di un caffè.
+Nessuno sta guidando. Qualcuno arriverà presto.
+È tranquillo là fuori. La calma prima della prossima tempesta.
+Aspettiamo il prossimo coraggioso che affronterà la prova.
+La strada è vuota. I commissari possono sgranchirsi le gambe.
+Nessuno in prova, quindi ripercorriamo la giornata.
+Siamo tra una macchina e l'altra.
+Una piccola pausa per noi, in attesa del prossimo passaggio.
+Un momento calmo. Diamo un'occhiata alla classifica.
+La prova è libera. Chi sarà il prossimo?
+Nessuno in strada, ma c'è tanto di cui parlare.
+Aspettiamo la prossima macchina. Da un momento all'altro.
+Una pausa nell'azione. Riprendiamo fiato.
+La prova è vuota, ma la classifica racconta una storia.
+La strada è libera. Da qualche parte qualcuno si sta mettendo il casco, ne sono sicuro.
+
+## studio_top | lead | normal
+Diamo un'occhiata alla classifica così com'è.
+Ecco la classifica. Chi è in testa oggi?
+Guardiamo i tempi fin qui.
+Ecco come sta la daily in questo momento.
+La classifica, dunque. Tempi velocissimi là in alto.
+Guardiamo la parte alta della classifica.
+Ecco la classifica di oggi. Già tanti passaggi veloci.
+La classifica provvisoria. Impressionante in vetta.
+Vediamo chi comanda la daily.
+Ecco l'ordine attuale. Il primo posto lo vogliono tutti.
+Un'occhiata alla classifica. I distacchi raccontano una storia.
+I tempi fin qui. Qualcuno può battere il leader?
+La classifica. È tirata in certi punti.
+La classifica, così com'è. Il leader ha piazzato un vero riferimento.
+Ecco dove sono tutti. Piccoli distacchi, grandi ego.
+La classifica provvisoria. È combattuta, molto combattuta.
+
+## studio_lines | lead | normal
+Guardiamo dove si vince questa daily.
+Ecco un tratto dove i migliori fanno davvero la differenza.
+Questa parte della prova separa i veloci dai velocissimi.
+Confrontiamo i leader in questo tratto.
+Ecco dove il tempo si guadagna, e si perde.
+È su questo pezzo di strada che si decide la daily, credo.
+Vediamo i migliori fianco a fianco qui.
+Guardate le traiettorie in questo tratto. Affascinante.
+Ecco una parte della prova dove i distacchi si allargano.
+Traiettorie diverse, tempi diversi. Guardate qui.
+Questo tratto ha tradito qualche equipaggio.
+Ecco il tratto chiave di oggi.
+
+## studio_sectors | lead | normal
+Guardiamo i settori. Chi è il più veloce, e dove?
+Ecco i migliori tempi per settore di oggi.
+I settori ci dicono dove ognuno è forte.
+Dividiamo la prova in settori. Numeri interessanti.
+Ecco chi domina ogni parte della prova.
+I tempi per settore. Nessuno è il più veloce ovunque.
+Un'occhiata ai tempi per settore. Qualche sorpresa.
+I migliori tempi di ogni settore. Metteteli insieme e avrete un passaggio mostruoso.
+Settore dopo settore, ecco la storia della daily.
+I tempi per settore mostrano dove la prova morde davvero.
+Il migliore di ogni settore. Il passaggio ideale, se un solo equipaggio riuscisse a farlo.
+
+## studio_stage | lead | normal
+Diamo un'occhiata alla prova di oggi.
+Ecco la prova. Un vero esame, questa.
+Un rapido sguardo al profilo della prova.
+Ecco dove siamo oggi. Un bellissimo pezzo di strada.
+Guardiamo i dettagli della prova.
+Ecco la sfida di oggi. La macchina, le condizioni, e la strada stessa.
+La prova, dunque. C'è tanta varietà lì dentro.
+Guardiamo cosa aspetta gli equipaggi.
+Ecco la cartina. Guardate quante curve.
+La prova di oggi, in tutto il suo splendore.
+Ecco il menù di oggi.
+Ecco il percorso. Curve, controcurve e qualche brutta sorpresa.
+Ecco la prova. Conoscerla, rispettarla, attaccarla.
+
+## colour_studio | colour | normal
+Il tempo del leader sembra solido, ma non direi che è al sicuro.
+Quando i distacchi sono così piccoli, ogni curva conta.
+A fine giornata ci sono sempre sorprese in classifica.
+Mi piacerebbe vedere qualcuno attaccare davvero quel miglior tempo.
+I più veloci sono quelli che fanno meno piccoli errori.
+Guardate i distacchi. Decimi, non secondi, in vetta.
+Basta un grande passaggio per ribaltare la classifica.
+Ci sono tempi eccellenti là in alto. Difficili da battere.
+Tutto si gioca su un solo passaggio. È la bellezza della daily.
+Credo che il miglior tempo sia battibile, se qualcuno ha il coraggio.
+La costanza ti dà un buon tempo. Il coraggio ti dà il miglior tempo.
+I migliori hanno trovato qualcosa nella parte centrale.
+Si può perdere una daily in una sola curva. L'abbiamo già visto oggi.
+La classifica non mente mai. È questo che la rende così crudele.
+È tirata. Davvero tirata. Bellissima da guardare.
+Sareste sorpresi di quanto tempo si nasconde nelle frenate.
+I passaggi migliori oggi sembrano calmi. È questo il segreto. Calmi e veloci.
+Un passaggio pulito vale più di uno eroico con un errore dentro.
+C'è ancora tempo perché qualcuno arrivi a scombinare tutto.
+Starei attenta agli ultimi a partire. Hanno visto tutti i tempi.
+Ogni daily ha la sua storia, e questa è bella.
+Quando vedi i tempi per settore, capisci che nessuno è perfetto.
+I primi tre sono separati da un niente.
+Faccio questo da tanto tempo, e non è mai meno emozionante.
+Strana cosa, la daily. Domani ricomincia tutto.
+I bravi piloti fanno sembrare tutto facile. Non lo è.
+Se guidassi io, sarei felicissima di un primi dieci oggi. Felicissima.
+
+## colour_intro | colour | normal
+È una prova che premia il ritmo. Azzecca le prime curve e tutto scorre.
+Starei attenta nella prima parte. È più stretta di quanto sembri.
+Il fondo cambia un po' lungo la prova. Occhio all'aderenza.
+Bisogna essere pazienti qui. Il tempo si guadagna nei tratti veloci.
+La macchina si adatta bene a questa prova, credo. Dovrebbe essere veloce.
+I più veloci saranno quelli coraggiosi sui dossi.
+È abbastanza lunga perché la concentrazione diventi un fattore.
+Ci sono un paio di bivi insidiosi dove è facile sbagliare.
+Credo che sia nella seconda metà che si vince la daily.
+Puliti nei tratti lenti, e via a tutta in quelli veloci.
+È una prova bellissima, ma morde se diventi ingordo.
+Le frenate sono delicate. Tanti cambi di pendenza.
+C'è un tratto veloce in mezzo che separerà i coraggiosi dagli altri.
+Ho visto questa prova tradire piloti molto bravi.
+Impegno e precisione. È quello che chiede questa prova.
+Non esagerate all'inizio. La prova è più lunga di quanto pensiate.
+Questa premia una guida pulita. Niente traversi folli.
+È una prova con un vero carattere. Una delle mie preferite.

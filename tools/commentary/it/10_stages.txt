@@ -1,0 +1,178 @@
+# Le strade stesse: dopo il benvenuto e sulla pagina "prova" dello studio. {mostrato|detto}; "fr-FR:..." detto nella sua lingua.
+
+## stage_turini | colour | normal
+Questo è il colle di {Turini|fr-FR:Turini}. Una delle strade più famose di tutto il rally.
+Da {La Bollène-Vésubie|fr-FR:La Bollène-Vésubie} fino al Turini, è tornante dopo tornante dopo tornante.
+Il Turini sale a oltre milleseicento metri. Vicino alla cima, l'aderenza può sparire del tutto.
+La prova notturna qui la chiamavano la notte dei lunghi coltelli, per i fari che tagliavano i tornanti.
+Il Turini è tutto ritmo. Frenare, girare, accelerare, e farlo altre quaranta volte.
+Tutte le leggende di questo sport sono passate sul Turini. Oggi tocca ai nostri equipaggi.
+
+## stage_sisteron | colour | normal
+Queste sono le strade intorno a {Sisteron|fr-FR:Sisteron}, sulle colline dell'Alta Provenza.
+Da {Sisteron|fr-FR:Sisteron} verso {Saint-Geniez|fr-FR:Saint-Geniez}, è veloce, scorrevole e molto esposta.
+Grandi curvoni aperti, con burroni che aspettano chi allarga.
+Le prove di Sisteron sono più veloci del Turini, ma non meno spaventose.
+Belle strade di montagna in Provenza, con la vecchia cittadella che veglia sulla città.
+
+## stage_munster | colour | normal
+Siamo nella valle di {Munster|fr-FR:Munster}, sui Vosgi dell'Alsazia.
+Salendo verso il {Petit Ballon|fr-FR:Petit Ballon}, la strada serpeggia tra boschi e pascoli alti.
+Asfalto alsaziano classico. Stretto, tortuoso e con tanta presa, finché non trovi la terra portata in strada da un taglio.
+La valle di Munster è bellissima. Formaggio, vino e curve velocissime.
+In salita o in discesa, le strade di Munster non ti lasciano mai respirare.
+
+## stage_saverne | colour | normal
+Queste sono le strade forestali intorno a {Saverne|fr-FR:Saverne}, nei Vosgi del nord.
+Tra gli alberi verso {Obersteigen|fr-FR:Obersteigen}. Veloce, ombreggiata e scivolosa in certi punti.
+Le strade forestali di Saverne sono strette e buie sotto gli alberi. L'aderenza cambia di continuo.
+Tante curve veloci e scorrevoli, interrotte da qualche curva stretta e cattiva.
+
+## stage_elatia | colour | normal
+Questa è Elatia, sulle montagne della Grecia centrale. Sterrato duro e sassoso.
+Da Elatia verso Zeli, la strada sale tra pini e rocce.
+Le pietre qui tagliano. Una traiettoria sbagliata e si cambia una gomma.
+Elatia è una spacca-macchine. Il fondo peggiora a ogni passaggio.
+
+## stage_loutraki | colour | normal
+Siamo sopra Loutraki, vicino a Corinto, con il mare che luccica là sotto.
+Da Loutraki verso Agii Theodori, è sterrato sassoso a mezza costa per tutto il tempo.
+Una vista bellissima sul golfo da quassù, ma i piloti non guarderanno.
+Le strade di Loutraki sono dure, tortuose e calde. Dure per la macchina, dure per il pilota.
+
+## stage_hafren_n | colour | normal
+Questa è la foresta di Hafren, nel Galles. Hafren è il nome gallese del fiume Severn, che nasce proprio qui.
+Hafren è una delle grandi foreste gallesi. Dossi veloci, incroci stretti e alberi ovunque.
+Le strade di Hafren sono strette, spesso bagnate, e assolutamente magnifiche.
+Più avanti la strada si apre, e le velocità schizzano alle stelle.
+
+## stage_hafren_s | colour | normal
+Il versante sud della foresta di Hafren, scendendo verso il Severn.
+Hafren Sud ha alcuni degli sterrati più veloci del Galles. Grandi dossi, grande impegno.
+Qui la foresta si chiude. Basta un battito di ciglia e salti un punto di frenata.
+Una prova lunga nella foresta gallese. Concentrazione dall'inizio alla fine.
+
+## stage_vargasen | colour | normal
+Queste sono le strade innevate di {Vargåsen|sv-SE:Vargåsen}, nel Värmland, il cuore del Rally di Svezia.
+{Vargåsvägen|sv-SE:Vargåsvägen} è veloce, ghiacciata e costeggiata da muri di neve.
+Il Värmland è dove vive il rally svedese. La gente del posto conosce ogni muro di neve per nome.
+Appoggiatevi ai muri di neve, se avete il coraggio. Se ne agganciate uno, vi sputa tra gli alberi.
+
+## stage_fredriksberg | colour | normal
+Questa è {Fredriksberg|sv-SE:Fredriksberg}, nel cuore della foresta svedese.
+Verso {Gravendal|sv-SE:Gravendal}, è stretta, veloce e invernale per davvero.
+Queste strade forestali sono veloci, ma i muri di neve sono alti e gli alberi vicinissimi.
+Un vero classico svedese. Sterrato ghiacciato, neve alta e velocità spettacolare.
+
+## stage_london | colour | high
+È Westminster! Davanti al Parlamento, a tutta.
+Rally davanti al Big Ben. Non avrei mai pensato di dirlo in diretta.
+Il parco assistenza è a Horse Guards Parade. Non te lo potresti inventare.
+Le strade di Londra sono piene di barriere, e non c'è nessuna via di fuga.
+Incroci stretti, lunghi rettilinei e il Tamigi lì accanto. Che prova.
+
+## stage_lousa | colour | normal
+Questa è {Lousã|pt-PT:Lousã}, sulle montagne del Portogallo centrale.
+La {Serra da Lousã|pt-PT:Serra da Lousã}. Strade forestali, villaggi di scisto e discese ripide.
+Queste strade portoghesi sono la nobiltà del rally. Strette, tortuose e assolutamente emozionanti.
+Il pubblico sarebbe su dieci file su queste strade. L'atmosfera in Portogallo è un'altra cosa.
+
+## stage_thierache | colour | normal
+Questa è la {Thiérache|fr-FR:Thiérache}, nell'estremo nord della Francia. Campi, siepi e stradine strette.
+Da {Braye-en-Thiérache|fr-FR:Braye-en-Thiérache} a {Harcigny|fr-FR:Harcigny}, sono stradine di campagna veloci.
+La Thiérache è famosa per le sue chiese fortificate. Oggi però ci interessano le curve.
+Stretta, piena di buche e veloce. La vera terra del rally di club francese.
+Queste stradine sembrano tranquille. Poi vedi i fossi.
+
+## stage_erables | colour | normal
+Lo {Chemin des Érables|fr-FR:Chemin des Érables}. Una stradina tra gli aceri, nella Thiérache.
+È una strada di campagna stretta, e quei solchi portano la macchina dove vogliono loro.
+Una prova breve e secca nella campagna francese. Non c'è tempo per respirare.
+
+## stage_chile | colour | normal
+Siamo nella regione del Biobío, in Cile. Sterrato veloce tra le foreste.
+Lo sterrato cileno è veloce e scorrevole, tra pini ed eucalipti.
+Queste strade vicino a Concepción sono tra le più veloci del mondo.
+
+## stage_catalunya | colour | normal
+Questa è la Catalogna, in Spagna. Asfalto liscio e curve veloci.
+Le strade catalane sono come un circuito, solo molto più strette.
+Su queste strade conta tutto la precisione e le frenate al limite.
+
+## stage_corsica | colour | normal
+Questa è la Corsica. L'isola dalle diecimila curve.
+Vicino a Pietrosella, la strada abbraccia la montagna sopra il mare.
+L'asfalto corso è tortuoso, stretto e infinito. Un vero esame di ritmo.
+Guardrail, scogliere e una vista sul Mediterraneo. Solo, non guardatela.
+
+## stage_greece_wrc | colour | normal
+Questa è Paleohori, in Grecia. La terra dura e sassosa dell'Acropoli.
+Grandi rocce, solchi profondi e un caldo torrido. È una prova brutale.
+Trattate bene la macchina qui, o non arriverete al traguardo.
+
+## stage_kenya | colour | normal
+È il Kenya! Il Safari Rally, nella Rift Valley vicino a Naivasha.
+Attenzione al fesh-fesh. Quella polvere finissima nasconde buche e sassi.
+Nelle pianure si può condividere la prova con zebre e giraffe.
+Il Safari è duro, veloce e imprevedibile. Prima sopravvivere, poi andare forte.
+
+## stage_mexico | colour | normal
+Questo è il Messico, in alto sulle montagne vicino a León.
+In quota l'aria è rarefatta, e i motori lo sentono.
+Lo sterrato messicano è smosso e veloce, nella terra dei cactus.
+
+## stage_panzerplatte | colour | normal
+Questa è la Panzerplatte, su un poligono militare in Germania.
+Lastre di cemento fatte per i carri armati, circondate da enormi massi che chiamano hinkelstein.
+Tocca un hinkelstein e il tuo rally è finito. Non si spostano.
+La Panzerplatte è larga, veloce e brutale. Una delle prove più spaventose mai create.
+
+## stage_arganil | colour | normal
+Questa è {Arganil|pt-PT:Arganil}, un classico del Rally del Portogallo.
+Sterrato portoghese veloce tra le colline, e tanta storia.
+Arganil ospita i migliori del mondo da decenni. È veloce e molto tecnica.
+
+## stage_umea | colour | normal
+Siamo vicino a {Umeå|sv-SE:Umeå}, nel nord della Svezia. Neve ovunque.
+{Sävar|sv-SE:Sävar} e {Brattby|sv-SE:Brattby}, la nuova casa del Rally di Svezia. Inverno vero.
+Lassù i muri di neve sono enormi e le giornate cortissime.
+
+## loc_thierache | lead | normal
+Oggi siamo nel nord della Francia, nella {Thiérache|fr-FR:Thiérache}. Campagna, e stradine velocissime!
+Benvenuti nella {Thiérache|fr-FR:Thiérache}, nel nord della Francia. Strade strette e grandi fossi!
+Oggi è il nord della Francia. La vera terra del rally di club!
+
+## loc_chile | lead | normal
+Oggi siamo in Cile! Sterrato veloce nelle foreste del sud.
+Il Cile! Grande velocità, grandi alberi e lunghe curve veloci!
+Benvenuti in Cile, dove lo sterrato è veloce e le foreste non finiscono mai.
+
+## loc_spain | lead | normal
+Oggi siamo in Spagna! La Catalogna, e un asfalto liscio e veloce.
+La Catalogna! Asfalto spagnolo, e una delle migliori aderenze del rally!
+Benvenuti in Spagna. È qui che brillano gli specialisti dell'asfalto.
+
+## loc_corsica | lead | normal
+La Corsica! L'isola dalle diecimila curve!
+Oggi siamo in Corsica. Asfalto tortuoso, scogliere e il mare.
+Benvenuti in Corsica. Se amate le curve, vi innamorerete.
+
+## loc_kenya | lead | high
+Siamo in Kenya! Il Safari Rally! Non c'è niente di più selvaggio!
+Benvenuti in Africa, e al leggendario Safari Rally!
+Oggi è Kenya. Strade dure, pianure sconfinate, e forse qualche zebra!
+
+## loc_mexico | lead | normal
+Siamo in Messico! Alta quota, sterrato smosso e tanto caldo.
+Benvenuti in Messico, lassù sulle montagne del Guanajuato.
+Messico oggi. L'aria è rarefatta, e lo sterrato è smosso.
+
+## loc_germany | lead | normal
+Oggi siamo in Germania, sulla Panzerplatte. Cemento, rocce e terrore puro!
+Benvenuti in Germania, su una delle prove più temute al mondo.
+È la Germania. Strade per carri armati e massi giganti. Cosa potrebbe mai andare storto?
+
+## loc_italy | lead | normal
+Oggi si corre in Italia! Sterrato, sole e strade bellissime. Siamo a casa!
+Benvenuti in Italia. Sterrato duro e tanta passione.
+È l'Italia, e qui le strade sono spettacolari come il paesaggio.

@@ -1,0 +1,217 @@
+# Altre frasi tra le più sentite, perché una lunga serata di WATCH non senta sempre le stesse.
+
+## filler_drive | lead | normal
+Infilano la cruna dell'ago qui.
+Grande impegno su quel dosso.
+La macchina lavora tanto, e anche il pilota.
+Guardate quella traiettoria. Da manuale.
+Non c'è molto spazio là fuori, e lo usano tutto.
+Precisi. Molto precisi.
+Adesso spazzano le curve.
+La strada si stringe qui. Calma.
+Una guida sicura tra gli alberi.
+Un rapido cambio di direzione, gestito benissimo.
+Adesso sono totalmente impegnati.
+In equilibrio sul gas in quella curva.
+Un punto di frenata dosato alla perfezione.
+Dentro e fuori da quella curva in un lampo.
+Ballano con il limite qui.
+Una piccola alzata, e di nuovo giù.
+La macchina galleggia sulle buche.
+Mani ferme in un tratto delicato.
+Il ritmo è implacabile.
+Da qui sembra fluido. Scommetto che là dentro c'è un gran lavoro.
+Proprio al limite dell'aderenza.
+Leggono la strada benissimo.
+Un gran ritmo tra i boschi.
+Decisi nel lungo destro.
+Veloci nelle esse.
+La macchina sembra completamente a suo agio qui.
+Coraggiosi nel sinistro veloce.
+Adesso danno tutto.
+Morbidi sullo sterzo, aggressivi sul gas.
+Un'uscita bella pulita.
+Un traverso tenuto nella curva lunga.
+Già ben piazzati per la curva successiva.
+Le chiamate del navigatore saranno perfette.
+Da qui tutte le curve sembrano uguali. Non lo sono.
+Stanno davvero attaccando questo tratto.
+Non cedono un centimetro.
+Decisi, ma controllati. Bellissimo.
+Le sospensioni assorbono tutto qui.
+Su con le marce, e via.
+Adesso sono proprio in ritmo.
+
+## colour_chat | colour | normal
+Quello che la gente non vede è quanto si stancano le braccia dopo una prova lunga.
+In una macchina da rally sei sempre un po' di traverso. La domanda è quanto.
+Un navigatore una volta mi ha detto: se vedi la curva, sei già in ritardo.
+Penso sempre che i passaggi migliori sembrino lenti da dentro.
+Queste macchine sono regolate rigide. Ogni buca ti passa dritta nella schiena.
+Sapete cosa vince i rally? Non fare due volte lo stesso errore.
+È buffo. Più vai forte, più devi essere calmo.
+Quando va tutto bene, non ti ricordi nemmeno di aver guidato la prova.
+Nelle giornate buone la macchina è parte di te.
+La forza mentale conta quanto la guida in questo sport.
+Ho sempre detto che il cronometro è il giudice più onesto dello sport.
+Ogni prova ha la sua personalità. Questa è un po' scontrosa.
+I piloti migliori sentono quando l'aderenza sta per andarsene.
+Si sottovaluta quanto si usano le orecchie in una macchina da rally.
+Bisogna fidarsi della macchina, delle note, e di se stessi.
+Cantavo in macchina per restare rilassata. Il mio navigatore lo odiava.
+L'impegno non si può fingere. Il cronometro vede tutto.
+Se esageri, la macchina te lo dice. Di solito con una siepe.
+La differenza tra un buon passaggio e uno grande? Più o meno tre curve.
+C'è sempre una frenata a cui pensi tutta la notte.
+Quando azzecchi un salto, è la sensazione più bella del mondo.
+Non fidatevi mai di una pozzanghera in prova. Mai.
+Un pilota coraggioso sa quando alzare il piede. Questo è vero coraggio.
+Sinceramente, alcune di queste strade farebbero paura anche a passo d'uomo.
+Il rumore della ghiaia sotto la scocca. Musica per un appassionato di rally.
+Sono i piccoli dettagli che fanno la differenza. Frenare un metro dopo, inserire un attimo prima.
+Il rally mi ha insegnato che la strada non mente mai.
+Se pensi alla classifica durante la prova, sei già più lento.
+Una volta ho passato un'ora in un fosso ad aspettare il carro attrezzi. Mai più.
+La prova perfetta non esiste. Solo prove meno imperfette.
+Ogni curva prepara la successiva. Ne sbagli una, ne paghi tre.
+Il rally è caos controllato. L'accento è su controllato.
+Penseresti che con l'esperienza diventi più facile. No. Diventi solo più veloce.
+Adoro come questo sport premia il coraggio e punisce l'arroganza.
+Direi che metà del rally si gioca nella testa.
+È questo che amo della daily. Chiunque può essere un eroe, per una prova.
+
+## switch_car | lead | normal
+Vediamo come se la cava questa.
+Un'altra macchina da guardare adesso.
+Cambiamo e raggiungiamo questo equipaggio.
+Andiamo su questo passaggio, è ben avviato.
+Un'altra macchina. Vediamo la velocità.
+Facciamo un salto da questo equipaggio.
+Ecco un altro passaggio da gustare.
+Tocca a un'altra macchina. Vediamo cosa succede.
+E adesso guardiamone un'altra.
+Riprendiamo l'azione con questa macchina.
+
+## launch | lead | high
+E via in una nuvola di polvere!
+Via dalla linea e vola!
+E via! Una partenza vivace!
+Partita come un razzo!
+E via! Ecco l'impegno!
+Parte, lanciata nella prova!
+E si parte! Adesso ogni secondo conta!
+Partenza pulita, perfetta!
+E via! Tenetevi forte!
+E via verso la prima curva!
+
+## split_fastest_small | lead | high
+Un pelo davanti all'intermedio!
+Verde all'intermedio, il tempo del leader è in pericolo!
+Appena davanti! Formidabile!
+Dalla parte giusta del cronometro all'intermedio!
+Una frazione più veloce! Si fa interessante!
+Verde sullo schermo all'intermedio!
+Davanti all'intermedio! Il passaggio del giorno è possibile!
+
+## split_close | lead | high
+Quasi niente all'intermedio!
+Così vicino che è quasi verde!
+A pochi decimi all'intermedio!
+Appena rosso! Spingete!
+Un distacco minimo, ancora vivissimo!
+Appena dietro, ma può ancora diventare verde!
+Un soffio di ritardo. Così tirato!
+
+## split_down_small | lead | normal
+Dietro all'intermedio, ma non di tanto.
+Un paio di secondi di ritardo. Ancora un buon passaggio.
+Leggermente dietro. Niente di preoccupante per ora.
+Non proprio all'intermedio. Un po' di tempo da trovare.
+Un distacco modesto all'intermedio.
+Un po' di rosso. Manca tanta prova.
+Dietro, ma ben piazzati.
+
+## split_down_med | lead | normal
+Qualche secondo perso all'intermedio.
+Un po' di tempo andato all'intermedio.
+Non un grande intermedio. Secondi persi.
+Un bel buco all'intermedio adesso.
+Diversi secondi di ritardo all'intermedio.
+Scivola un po' all'intermedio.
+Qualche secondo di ritardo. C'è margine per recuperare?
+
+## finish_fastest | lead | peak
+Ce l'hanno fatta! In testa alla classifica!
+Il miglior tempo di oggi! Guida sensazionale!
+Il più veloce di tutti! Che prova!
+Nuovo miglior tempo! Fantastico dall'inizio alla fine!
+La classifica ha un nuovo leader! Magnifico!
+Miglior tempo! Un passaggio da ricordare!
+Hanno battuto tutti! Miglior tempo!
+Il più veloce! Il passaggio del giorno, senza discussioni!
+
+## finish_podium | lead | high
+È un tempo da primi tre! Molto bello!
+Sul podio oggi! Ben guidato!
+Un passaggio fantastico, ed è primi tre!
+Traguardo tagliato, ed è un posto sul podio!
+Un tempo da podio! Staranno sorridendo!
+Podio! Un passaggio di gran classe!
+
+## finish_top10 | lead | normal
+Un tempo da primi dieci. Lo prenderanno.
+Tra i primi dieci. Guida solida.
+È un primi dieci! Ben fatto.
+Primi dieci in classifica. Ben guidato.
+Primi dieci! Un passaggio di cui essere contenti.
+
+## finish_mid | lead | normal
+Traguardo tagliato. Roba solida.
+È l'arrivo. Un passaggio discreto.
+Traguardo tagliato, macchina intera.
+Finito. Non il più veloce, ma pulito.
+A casa. Metà classifica.
+È un arrivo. Guida ragionevole.
+
+## stop | lead | peak
+Oh, si fermano in prova!
+Oh no, la macchina non si muove!
+Sono immobili!
+Fermi! Qualcosa è andato storto!
+Oh mamma, si sono fermati!
+Oh! Piantati in piena prova!
+Oh no, sono bloccati là fuori!
+
+## moving_again | lead | high
+Si muovono di nuovo!
+E ripartono! Bene!
+Si riparte! Non mollano!
+Di nuovo in azione! Andiamo!
+Si riparte! Questo è lo spirito giusto!
+
+## waiting | lead | calm
+Nessuno in prova per il momento. Torniamo presto con la prossima macchina.
+Un momento tranquillo. Vediamo a che punto siamo.
+Nessuno sta guidando, ma qualcuno arriva sempre.
+La prova si riposa un attimo. Non per molto, credo.
+Aspettiamo che il prossimo equipaggio arrivi al via.
+È diventato tutto tranquillo. La classifica merita comunque un'occhiata.
+Un buco tra due macchine. C'è tanto di cui parlare.
+Un momento di pace sulla prova.
+Riprenderemo la prossima macchina appena parte.
+
+## colour_studio | colour | normal
+Vorrei sapere cosa ha mangiato il leader stamattina. Quel tempo è assurdo.
+Guardate quei distacchi. Qualcuno ha trovato un segreto nella parte centrale.
+I passaggi migliori di oggi hanno una cosa in comune: nessun grosso errore.
+È incredibile quanto sia tirata la parte alta della classifica.
+Si vede che questa prova premia il coraggio. Guardate i tempi migliori.
+Quei tempi di testa non sono fortuna. È impegno puro.
+La daily riserva sempre una sorpresa o due.
+Un buon tempo oggi si gioca tutto nella seconda metà.
+Credo ci sia ancora un decimo o due da trovare per qualcuno.
+La classifica sembra ferma, ma l'ho vista cambiare in un attimo.
+Qualcuno là fuori sta guardando e prepara il suo passaggio di domani.
+Adoro guardare questi numeri. Ogni decimo racconta una storia.
+Si vede chi ha rischiato e chi ha giocato sul sicuro.
+La costanza è sottovalutata. Un buon passaggio senza errori va lontano.

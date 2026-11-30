@@ -1,0 +1,201 @@
+# La voiture suivie : on la rejoint, la ligne de départ, l'envol, et les moments ordinaires de la spéciale.
+
+## switch_car | lead | normal
+Allons voir une autre voiture maintenant.
+On passe à celle-ci, voyons comment ça se passe.
+Rejoignons cet équipage sur la spéciale.
+On prend une autre voiture maintenant.
+On bascule sur celle-ci. Il se passe beaucoup de choses là-dehors.
+Regardons ce passage maintenant.
+Direction un autre équipage, voyons le rythme.
+On rattrape celle-ci.
+Et rejoignons une autre voiture sur la spéciale.
+Un autre équipage maintenant. Voyons ce qu'il a dans le ventre.
+Place à cette voiture, voyons comment ça se passe.
+Voyons comment se débrouille celle-ci.
+Allons voir comment ce passage se dessine.
+On vous emmène sur une autre voiture.
+En voici une autre en spéciale. Regardons.
+Une nouvelle voiture pour nous. On s'installe et on regarde.
+Bon, suivons celle-ci un moment.
+Allons voir cet équipage en action.
+Changement de voiture. Voyons la vitesse ici.
+Ce passage peut être intéressant, regardons.
+Passons un peu de temps avec cet équipage.
+Alors, voyons ce que celle-ci sait faire.
+Autre voiture, même spéciale, même pression. Voyons voir.
+Un autre équipage, une autre chance de dompter cette spéciale. Ou pas.
+Et nous voilà avec un autre passage en cours.
+Regardons celle-ci. J'ai un bon pressentiment.
+Et maintenant cet équipage, voyons l'engagement.
+
+## start_line | lead | normal
+Sur la ligne de départ. On respire profondément.
+En place au départ, on attend le signal.
+Sur la ligne de départ. C'est le moment où les nerfs se réveillent.
+Au départ maintenant. Chaque daily commence ici, le cœur qui bat.
+Prêts sur la ligne. Un essai, pas de seconde chance.
+On attend au départ. Le copilote a les notes prêtes.
+Sur la ligne, et le compte à rebours arrive.
+C'est parti, on est au départ. Les tours montent, la concentration aussi.
+La voiture est sur la ligne. Que va donner ce passage ?
+Sur la ligne de départ. Le plus dur, c'est d'attendre.
+Au départ. Visière baissée, pouls qui grimpe.
+Sur la ligne. Toute la préparation se résume à ça.
+On attend au départ. La spéciale s'étire devant eux.
+Prêts à partir. Je parie que les mains sont moites là-dedans.
+Sur la ligne. Le commissaire égrène le compte à rebours.
+Au départ maintenant. C'est ici que la daily commence pour de vrai.
+Les tours montent sur la ligne. On y est, presque.
+Sur la ligne de départ, et on sent la tension.
+Au départ. Plus qu'une chose à faire : la spéciale de sa vie.
+Prêts au départ. Il y a de beaux temps à battre aujourd'hui.
+Sur la ligne. Dernière chance pour une petite prière.
+Au départ. Cinq, quatre, trois, on y est presque.
+Sur la ligne. C'est le calme avant la tempête.
+
+## launch | lead | high
+Et c'est parti !
+Les voilà partis !
+Et c'est parti ! Bon envol.
+On y va, le chrono tourne !
+Départ donné, et c'est un départ costaud.
+Ça décolle de la ligne !
+Et ça plonge dans la spéciale !
+Allez, allez, allez ! La spéciale est lancée !
+C'est parti, départ propre et net.
+Partis ! Le chrono tourne maintenant.
+Et c'est parti ! Voyons ce que donne ce passage.
+Un superbe envol, et c'est parti.
+On quitte la ligne, et on attaque direct.
+Départ propre. Maintenant, le vrai travail commence.
+Et la spéciale est lancée !
+C'est parti, pied au plancher.
+Les voilà ! Engagés dès le premier mètre.
+Et c'est parti ! Pas de temps à perdre.
+Quel décollage ! Belle mise en action.
+Un peu de patinage au départ, et c'est parti !
+Top ! La daily est lancée pour cet équipage.
+Bons réflexes au départ !
+Départ, et on monte les rapports.
+La voilà partie ! Directement dans le rythme.
+Partis vers l'inconnu.
+Le chrono démarre ! Voyons ce qu'ils ont.
+Gros départ !
+Espérons que celui-là reste sur la route !
+Et voilà le départ ! Magnifique.
+
+## halfway | lead | normal
+Mi-parcours dans la spéciale.
+C'est la mi-course. Pour l'instant, tout va bien.
+À mi-chemin. La deuxième moitié, c'est là que ça se corse.
+On est à mi-parcours. Les pneus sont chauds, c'est le moment d'attaquer.
+La moitié de la spéciale est faite. Peuvent-ils tenir ce rythme ?
+Passé la mi-parcours, et ça pousse toujours.
+La moitié de la spéciale derrière eux.
+À mi-parcours, et ce passage est toujours bien vivant.
+On attaque la deuxième moitié de la spéciale.
+Mi-parcours ! Rien n'est gagné, mais rien n'est perdu non plus.
+À mi-chemin. La concentration est primordiale maintenant.
+La moitié est faite. L'autre moitié ne sera pas plus gentille.
+Mi-parcours, et le rythme a l'air régulier.
+
+## final_km | lead | high
+Dans le dernier kilomètre !
+Le dernier kilomètre. Ne gâchez pas tout ici !
+Dernier kilomètre ! On tient bon !
+L'arrivée est en vue. On y est presque.
+La dernière ligne droite ! Restez sur la route !
+La fin de la spéciale. C'est là que les nerfs lâchent.
+Dernier kilomètre ! L'heure de vérité !
+Presque ! Plus que quelques virages.
+L'arrivée n'est plus loin. On ne lève pas le pied !
+Dernier kilomètre, et ce passage tient toujours !
+Dernière partie de la spéciale. Ramenez-la à la maison !
+Presque à la maison ! Restez concentrés !
+Le dernier kilomètre. Tout ou rien maintenant.
+Presque à l'arrivée. Le copilote doit hurler les notes.
+Dernier kilomètre, et tout se joue maintenant.
+Plus que quelques virages. Doucement !
+La fin est en vue. Courageux, mais pas fou.
+Dernier kilomètre ! C'est ici que les dailies se gagnent ou se perdent.
+La ligne d'arrivée appelle !
+Dernier effort ! Tout ce qu'il reste !
+
+## flat_out | lead | high
+Complètement à fond ici !
+Regardez la vitesse ! Ça va vite !
+Pied au plancher, et la voiture vole !
+À fond ! Les arbres ne sont plus qu'un flou !
+Une vitesse énorme ici !
+Regardez ça ! Quel rythme !
+Wow, ça va vraiment très vite !
+À fond sur le dernier rapport ! Pas un levé de pied !
+C'est un morceau de route rapide, et ils prennent tout !
+La vitesse ici est incroyable !
+Plein gaz ! Le moteur chante !
+Regardez-moi ça, complètement à fond !
+Dernier rapport et zéro peur !
+À fond sur la bosse ! Le cœur au bord des lèvres !
+Vitesse, vitesse, vitesse ! Quelle section !
+Pas de levée de pied ! Engagement énorme !
+La voiture est sur des rails, à fond !
+Ça va vite ! Ridiculement vite !
+
+## jump | lead | high
+Gros saut !
+Oh, ils volent !
+Décollage ! Magnifique !
+En l'air ! Génial !
+Quel saut !
+Par-dessus ! Regardez-moi ça !
+Ça vole haut !
+Énorme saut ! Et ça atterrit bien droit !
+Les roues en l'air ! J'adore !
+Par-dessus la bosse et en orbite !
+Décollage ! Et atterrissage tout en douceur !
+Regardez ça ! Complètement en l'air !
+Massif, ce saut !
+Ça vole ! Les suspensions vont s'en souvenir !
+En l'air sur la bosse ! Spectaculaire !
+Wow, de la hauteur !
+Ça décolle, et quel atterrissage !
+Les roues quittent le sol ! Superbe !
+Le public aurait adoré !
+
+## hairpin | lead | normal
+Ça se resserre ici.
+Gros freinage pour celui-là.
+Un virage lent. Patience.
+Gros freinage pour cette épingle.
+On ralentit fort pour celui-ci.
+Une épingle serrée. Il faut la faire tourner !
+Freinage appuyé ici.
+On tombe les rapports pour celui-là.
+On contourne l'épingle, et on remet les gaz.
+Serré, serré, serré !
+Épingle ! On fait pivoter la voiture et on repart !
+Un virage lent. Attention à ne pas arriver trop vite !
+Virage serré. Un coup de frein à main ?
+Grosse attaque sur les freins !
+Dans une épingle lente. Propre et net.
+
+## cam_heli | lead | normal
+Regardons ça depuis l'hélicoptère.
+La vue d'en haut. Quelle spéciale !
+Depuis l'hélicoptère. On voit la route serpenter au loin.
+Montons pour regarder depuis le ciel.
+Le plan hélico, et on voit à quel point cette route est étroite.
+Vu du ciel. Des paysages superbes, si on a le temps de regarder.
+Vue aérienne. La voiture paraît minuscule là-dedans.
+
+## cam_onboard | lead | normal
+Montons à bord.
+À bord maintenant. Regardez le travail au volant !
+Dans la voiture. Ça s'active là-dedans !
+On embarque. Accrochez-vous !
+À bord, et on voit tout le travail que ça demande.
+Dans la voiture. La route arrive tellement vite d'ici.
+À bord. Regardez ces mains travailler !
+La caméra embarquée. Les notes du copilote ne s'arrêtent jamais.
+À bord maintenant, et on sent vraiment la vitesse d'ici.

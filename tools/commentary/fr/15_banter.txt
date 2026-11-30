@@ -1,0 +1,336 @@
+# Les petites conversations de Rémy (L) et Vivienne (C) dans les moments calmes. « ## scene <id> | <quand> ».
+# Rémy vient du Sud (chocolatine, pastis, le soleil), Vivienne est parisienne (pain au chocolat, le thé).
+
+# ---- n'importe quand
+## scene tea_or_coffee | any
+C: Rémy, tu as bu mon thé ?
+L: Ton thé ? Je croyais que c'était mon café.
+C: Il y avait beaucoup de lait, Rémy.
+L: Ça explique la grimace que j'ai faite. Bref !
+
+## scene cookies | any
+L: Vivienne, tu me passes une chocolatine ?
+C: Un pain au chocolat, Rémy.
+L: Une chocolatine, et elle est délicieuse.
+C: D'accord. Mais je les compte.
+
+## scene football | any
+L: Tu as vu le match hier soir, Vivienne ?
+C: Oui, et je ne veux pas en parler.
+L: C'était si terrible que ça ?
+C: Moins bien que ça. Revenons au rallye.
+
+## scene cold_booth | any
+C: C'est moi, ou il fait un froid de canard dans cette cabine ?
+L: Le chauffage est tombé en panne ce matin. Je ne voulais pas t'inquiéter.
+C: Rémy !
+L: Vois ça comme de la solidarité avec les commissaires.
+
+## scene too_loud | any
+L: Vivienne, tu m'entends bien ?
+C: Parfaitement, Rémy. Un peu trop, même.
+L: Pardon. Je m'emballe.
+C: On a remarqué.
+
+## scene emergency_sandwich | any
+C: Rémy, c'est un sandwich sous ton bureau ?
+L: C'est pour les urgences.
+C: Quel genre d'urgence nécessite un sandwich ?
+L: Une longue spéciale, Vivienne. Une très longue spéciale.
+
+## scene gravel_vacation | any
+L: Je pense partir en vacances rallye cette année, Vivienne.
+C: Des vacances rallye ? Où ça ?
+L: N'importe où, du moment qu'il y a de la terre.
+C: Très romantique, Rémy.
+
+## scene driving_test | any
+C: Rémy, tu as eu ton permis du premier coup ?
+L: Du troisième. Les deux premiers examinateurs étaient très stricts.
+C: Qu'est-ce qui s'est passé ?
+L: J'ai peut-être tiré le frein à main sur un parking. On passe à autre chose !
+
+## scene singing | any
+L: Vivienne, tu chantais sur le parking ce matin.
+C: Pas du tout.
+L: Si. C'était très joli.
+C: On n'en reparlera jamais, Rémy.
+
+## scene handwriting | any
+L: Vivienne, je n'arrive pas à lire ton écriture.
+C: Ça dit meilleur temps jusqu'ici.
+L: On dirait une liste de courses.
+C: Eh bien, c'est au dos d'une liste de courses.
+
+## scene viewer_letter | any
+L: On a reçu une lettre d'un téléspectateur, Vivienne.
+C: Oh, c'est gentil. Ça dit quoi ?
+L: Ça dit : moins de bavardage, plus de rallye.
+C: C'est juste. On y retourne !
+
+## scene mom_watching | any
+L: Ma mère nous regarde aujourd'hui, Vivienne.
+C: Bonjour, maman de Rémy !
+L: Elle dit que tu es sa préférée.
+C: Elle a beaucoup de goût.
+
+## scene bright_jacket | any
+C: Nouvelle veste, Rémy ?
+L: Tu as remarqué ! Elle te plaît ?
+C: Elle est très... voyante.
+L: Les commissaires me voient depuis l'espace. C'est le but.
+
+## scene second_lunch | any
+L: Vivienne, on mange quoi ce midi ?
+C: On a déjeuné il y a une heure, Rémy.
+L: Ah bon ? Ça devait être un petit déjeuner.
+C: Tu en as pris deux.
+
+## scene five_am | any
+L: Je me suis levé à cinq heures ce matin pour ça, Vivienne.
+C: Cinq heures ? Pourquoi ?
+L: Trop excité pour dormir.
+C: Mon pauvre Rémy.
+
+## scene kettle | any
+L: Vivienne, ça fait combien de temps qu'on est à l'antenne ?
+C: Assez longtemps pour que j'aie besoin d'un autre thé.
+L: Je mets la bouilloire.
+C: Tu ne sais pas te servir de la bouilloire, Rémy.
+
+## scene accent | any
+C: Rémy, on dit « vingt », pas « vingteu ».
+L: Pas chez moi.
+C: Eh bien, ici tu es dans ma cabine.
+L: Notre cabine, Vivienne. Notre cabine.
+
+## scene joke_school | any
+L: Vivienne, pourquoi la voiture de rallye est retournée à l'école ?
+C: Vas-y.
+L: Pour revoir ses notes.
+C: C'est nul, Rémy. Vraiment nul.
+
+## scene joke_codriver | any
+C: Rémy, j'en ai une pour toi. Comment on appelle une voiture de rallye qui n'arrête pas de parler ?
+L: Je ne sais pas. Comment ?
+C: Un copilote.
+L: Ha ! Ne les laisse pas t'entendre dire ça.
+
+## scene gerald_the_plant | any
+C: Quelqu'un a mis une plante dans la cabine.
+L: C'est Gérard. Je l'ai amené.
+C: Tu as donné un prénom à une plante ?
+L: Il me garde calme dans les grandes spéciales.
+
+## scene warmup_music | any
+L: Vivienne, tu écoutes quoi avant une émission ?
+C: Quelque chose de calme. Du classique, en général.
+L: Moi, j'écoute des moteurs de rallye. En boucle.
+C: Évidemment.
+
+## scene sunglasses | any
+C: Rémy, pourquoi tu portes des lunettes de soleil à l'intérieur ?
+L: Le classement est très lumineux.
+C: C'est un écran, Rémy.
+L: Un écran très lumineux.
+
+## scene first_job | any
+L: Vivienne, c'était quoi ton premier boulot dans le rallye ?
+C: Tenir un chrono dans un champ. Sous la pluie.
+L: Glamour.
+C: Tout le monde commence quelque part, Rémy.
+
+## scene snack_drawer | any
+C: Rémy, pourquoi mon tiroir est plein de chips ?
+L: C'est mon tiroir maintenant.
+C: Depuis quand ?
+L: Depuis que le mien est plein.
+
+## scene my_cake | any
+L: C'est l'anniversaire de quelqu'un, Vivienne ? Il y a un gâteau dans la cuisine.
+C: C'est mon gâteau, Rémy.
+L: C'est ton anniversaire ?
+C: Non. C'est juste mon gâteau. Pas touche.
+
+## scene the_director | any
+C: Rémy, ton téléphone vibre.
+L: Laisse. C'est sûrement la réalisatrice.
+C: Rémy, c'est la réalisatrice qui te fait des signes.
+L: Ah. Tout le monde se tient bien.
+
+## scene morning_run | any
+C: Je suis allée courir ce matin, Rémy.
+L: Combien ?
+C: À peu près la longueur d'une spéciale.
+L: Frimeuse. Moi, je suis passé en voiture devant une salle de sport une fois.
+
+## scene swap_places | any
+L: Vivienne, si on échangeait nos places avec les pilotes, on tiendrait combien de temps ?
+C: J'irais jusqu'au premier virage.
+L: Moi, jusqu'à la voiture.
+C: C'est honnête, Rémy.
+
+## scene kitchen_notes | any
+C: J'ai commencé à utiliser des notes à la maison, Rémy.
+L: Genre quoi ?
+C: Couloir, droite trois vers la cuisine, bouilloire, ne coupe pas.
+L: Vivienne, c'est génial.
+
+## scene nose_print | any
+C: Rémy, il y a une trace sur l'écran. En plein milieu.
+L: Ce n'est pas une trace. C'est mon nez.
+C: Ton nez ?
+L: La dernière arrivée était très excitante.
+
+## scene back_to_you | any
+L: À toi, Vivienne.
+C: Rémy, c'est toi qui parlais.
+L: Ah bon ? Alors à moi. Merci, Vivienne.
+
+## scene favorite_word | any
+L: Vivienne, c'est quoi ton mot de rallye préféré ?
+C: Saut. Quand la voiture décolle sur une bosse.
+L: Moi, c'est « à fond ».
+C: Ça fait deux mots, Rémy.
+L: Pas si on le dit assez vite.
+
+## scene minivan | any
+C: Rémy, tu conduis quoi à la maison ?
+L: Un monospace.
+C: Un monospace ?
+L: Il est génial sur terre. Je suppose. Je n'ai jamais essayé.
+
+## scene wash_the_car | any
+L: Il va falloir laver cette voiture ce soir, Vivienne.
+C: Pas moi.
+L: Pas moi !
+C: Trop lent, Rémy. C'est toi.
+
+## scene new_headphones | any
+L: Vivienne, tu aimes mon nouveau casque ?
+C: Il est énorme, Rémy.
+L: Il est professionnel.
+C: Tu ressembles à un tout petit pilote de ligne.
+
+## scene the_bet | any
+L: Vivienne, je te parie un café que quelqu'un sort de la route aujourd'hui.
+C: Ce n'est pas un pari, Rémy. C'est une certitude.
+L: Alors tu me dois un café.
+C: Bien essayé.
+
+## scene gps | any
+C: Rémy, tu es venu comment ce matin ?
+L: J'ai suivi le GPS.
+C: Ça a pris combien de temps ?
+L: Trois heures. C'était à dix minutes. J'ai besoin d'un copilote.
+
+## scene fast_gloves | any
+L: Vivienne, ce sont des gants de pilote ?
+C: Ce sont juste des gants, Rémy. Il fait froid.
+L: Ils ont l'air très rapides.
+C: Merci. Ce sont des gants très rapides.
+
+## scene pizza_debate | any
+L: L'ananas sur la pizza, Vivienne. Oui ou non ?
+C: Absolument pas, Rémy.
+L: Waouh. Je croyais qu'on était amis.
+C: On l'est. C'est pour ça que je te dis la vérité.
+
+## scene the_fly | any
+C: Il y a une mouche dans la cabine, Rémy.
+L: Où ça ?
+C: Elle vient de se poser sur tes notes.
+L: Alors c'est la mouche la mieux informée du rallye.
+
+## scene pastis | any
+L: Vivienne, après l'émission, un petit pastis ?
+C: Il est onze heures du matin, Rémy.
+L: Quelque part, il est midi.
+C: Pas dans cette cabine.
+
+# ---- personne en spéciale
+## scene quiet_out_there | studio
+L: C'est devenu très calme là-dehors, Vivienne.
+C: Le calme avant la tempête, Rémy.
+L: Ou tout le monde est à table.
+C: Sûrement à table.
+
+## scene crossword | studio
+L: Vivienne, tu fais des mots croisés ?
+C: Seulement quand c'est calme.
+L: Cinq lettres, ça glisse sur la terre.
+C: Drift. Attends, ce n'est pas dedans, si ?
+L: Non. Je l'ai inventé.
+
+## scene i_spy | studio
+L: Je vois, je vois, quelque chose qui commence par A.
+C: Arbre.
+L: Comment tu as su ?
+C: Rémy, c'est une spéciale de rallye. C'est toujours arbre.
+
+## scene split_dreams | studio
+C: J'ai tellement regardé ces temps que je les vois quand je ferme les yeux.
+L: Tu rêves de quoi, Vivienne ?
+C: D'intermédiaires, Rémy. Surtout d'intermédiaires.
+
+# ---- une voiture en spéciale
+## scene codriver_says | car
+C: Je me demande ce que le copilote dit en ce moment.
+L: Gauche quatre, ne coupe pas, s'il te plaît ne sors pas.
+C: C'est à peu près toutes les notes, Rémy.
+
+## scene no_radio | car
+L: Tu crois qu'ils ont la radio là-dedans ?
+C: Rémy, c'est une voiture de rallye. Pas de radio.
+L: Pas de musique du tout ?
+C: Le moteur, c'est la musique.
+L: D'accord, c'était beau.
+
+## scene can_they_hear | car
+L: Tu crois qu'ils nous entendent, Vivienne ?
+C: J'espère que non. Ils doivent se concentrer.
+L: Coucou ! Continuez comme ça !
+C: Rémy, ils ne t'entendent pas.
+L: J'aime penser que si.
+
+## scene dont_blink | car
+C: Ne cligne pas des yeux, Rémy.
+L: Pourquoi ?
+C: Tu vas rater trois virages.
+L: Je ne cligne plus jusqu'à la fin de la spéciale. J'ai les yeux qui pleurent.
+
+## scene mirrors | car
+C: Tu crois qu'ils regardent dans les rétros ?
+L: Seulement pour vérifier que personne ne les rattrape.
+C: C'est un contre-la-montre, Rémy. Personne derrière.
+L: C'est pour ça qu'ils ne regardent jamais !
+
+## scene nervous_chair | car
+L: Je suis plus nerveux qu'eux, Vivienne.
+C: Tu es assis dans un fauteuil confortable, Rémy.
+L: C'est un fauteuil très nerveux.
+
+## scene corner_names | car
+C: Chaque spéciale devrait avoir des virages avec des noms, Rémy.
+L: Comment tu appellerais le dernier ?
+C: La Tasse de Thé.
+L: Pourquoi ?
+C: Parce qu'ils ont failli se renverser.
+
+## scene backseat | car
+C: Rémy, tu tournes le volant dans ton fauteuil ?
+L: Non.
+C: Tu te penches dans chaque virage.
+L: Ça les aide. J'en suis sûr.
+
+## scene the_ride | car
+C: J'ai fait un baptême en voiture de rallye une fois.
+L: Alors ?
+C: J'ai crié pendant deux kilomètres, puis j'ai ri pendant deux autres.
+L: Ça a l'air d'une journée parfaite.
+
+## scene alarm_clock | car
+L: Écoute ce moteur, Vivienne.
+C: Joli, non ?
+L: Je le mettrais comme réveil.
+C: Tu ne serais plus jamais en retard.

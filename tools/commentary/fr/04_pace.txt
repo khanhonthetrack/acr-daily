@@ -1,0 +1,240 @@
+# Le rythme : chaque intermédiaire face au n°1 du jour, l'écart qui bouge, et la victoire en vue en fin de spéciale.
+
+## split_fastest_big | lead | peak
+Meilleur temps à l'intermédiaire, et de loin !
+Wow ! Vert à l'intermédiaire, et loin devant le meilleur temps !
+Une énorme avance à l'intermédiaire !
+Devant à l'intermédiaire, et largement ! Ça pourrait être quelque chose de spécial !
+Regardez-moi cet intermédiaire ! Bien devant le meilleur temps !
+Énorme avance à l'intermédiaire ! D'où ça sort, ça ?
+Vert, vert, vert ! Un gros gain à l'intermédiaire !
+Un intermédiaire monstrueux ! Des secondes d'avance sur le leader !
+Quel temps à l'intermédiaire ! Bien plus rapide que tout le monde aujourd'hui !
+Des secondes d'avance à l'intermédiaire ! Est-ce le passage du jour ?
+Regardez le chrono ! Un gain énorme à l'intermédiaire !
+Devant à l'intermédiaire avec une marge énorme ! Stupéfiant !
+Largement le plus rapide à l'intermédiaire ! Sensationnel !
+Un gros chiffre vert à l'intermédiaire ! Wow !
+Un intermédiaire splendide ! Loin devant le meilleur !
+Brillant ! Des secondes d'avance sur le meilleur temps !
+
+## split_fastest_small | lead | high
+Juste devant à l'intermédiaire ! Meilleur temps pour l'instant !
+Vert à l'intermédiaire ! Quelques centièmes d'avance !
+Devant à l'intermédiaire, de justesse, mais ça compte !
+Un tout petit peu plus rapide à l'intermédiaire ! Ça devient sérieux !
+Juste devant à l'intermédiaire ! Magnifique !
+Meilleur temps à l'intermédiaire, d'un cheveu !
+Devant à l'intermédiaire ! Quelques dixièmes, mais c'est vert !
+Le nez devant à l'intermédiaire !
+Un poil plus rapide à l'intermédiaire ! La partie est lancée !
+Une fraction d'avance ! Serré, serré, serré !
+Vert à l'intermédiaire, avec la plus petite des marges !
+Le plus rapide à l'intermédiaire, de justesse !
+Ça passe devant à l'intermédiaire ! Brillant !
+Quelques dixièmes d'avance. C'est un vrai passage !
+Juste dans le vert. Continuez comme ça !
+Meilleur temps à l'intermédiaire, mais c'est ultra serré !
+Devant à l'intermédiaire ! Le leader peut commencer à s'inquiéter !
+Un cheveu d'avance à l'intermédiaire ! Allez !
+Vert à l'intermédiaire ! Chaque dixième compte maintenant !
+Devant d'un rien. Est-ce que ça va tenir ?
+
+## split_close | lead | high
+Juste derrière à l'intermédiaire ! Très serré !
+Une fraction plus lent à l'intermédiaire, mais c'est serré !
+Seulement quelques dixièmes de retard. Toujours dans le coup !
+Juste derrière à l'intermédiaire ! Des marges infimes !
+Rouge à l'intermédiaire, mais de justesse !
+Quelques dixièmes de retard. C'est un vrai combat !
+Terriblement proche à l'intermédiaire ! Juste derrière !
+Un cheveu de retard ! Tout reste à jouer !
+Moins d'une seconde à l'intermédiaire ! Toujours bien en vie !
+Si proche à l'intermédiaire ! Des fractions !
+Presque rien à l'intermédiaire ! Juste derrière !
+À peine derrière ! Ça peut basculer d'un côté comme de l'autre !
+Seulement quelques dixièmes de retard ! Il faut pousser maintenant !
+Serré à l'intermédiaire ! Juste rouge, il n'y a rien !
+Un rien de retard. Toujours candidat à la victoire !
+Presque vert à l'intermédiaire ! Très proche !
+Au coude à coude à l'intermédiaire, juste derrière !
+Un poil plus lent, mais tout est encore possible !
+
+## split_down_small | lead | normal
+Une ou deux secondes de retard à l'intermédiaire.
+Derrière à l'intermédiaire, mais pas de beaucoup.
+Deux secondes de retard. Il y a du travail.
+Légèrement derrière à l'intermédiaire. Le rythme reste correct.
+Rouge à l'intermédiaire, mais c'est un passage honorable.
+Un peu de temps perdu. Est-ce qu'ils peuvent le reprendre ?
+Un peu en dessous du rythme à l'intermédiaire.
+Derrière à l'intermédiaire, mais rien de catastrophique.
+Un peu plus lent que le meilleur à l'intermédiaire.
+Environ deux secondes de retard. Pas mal du tout.
+Légèrement en retrait. C'est le moment de puiser dans les réserves.
+Un petit écart à l'intermédiaire. Ils voudront le récupérer.
+Un peu derrière. Il y a de la marge pour progresser.
+Deux secondes de retard à l'intermédiaire. Continuez à pousser !
+Un petit déficit. Toujours dans la course.
+
+## split_down_med | lead | normal
+Quelques secondes de retard à l'intermédiaire.
+Du temps perdu à l'intermédiaire. Plusieurs secondes maintenant.
+Derrière à l'intermédiaire. Ça fait un bon paquet de temps.
+Plusieurs secondes de retard. Ça s'éloigne.
+Rouge à l'intermédiaire, et l'écart est conséquent.
+Pas le plus rapide à l'intermédiaire. Du temps de perdu.
+Une poignée de secondes de retard à l'intermédiaire.
+Derrière à l'intermédiaire, et l'écart grandit.
+Il faudra quelque chose de spécial pour récupérer ça.
+Pas tout à fait le passage espéré.
+Du temps perdu. Quelques secondes d'écart.
+Plusieurs secondes de retard. C'est dur.
+Derrière à l'intermédiaire. Le temps du leader semble à l'abri.
+Quelques secondes de retard. Régulier plutôt que spectaculaire.
+Pas leur jour, peut-être ?
+Cet intermédiaire est un peu décevant. Quelques secondes de retard.
+Rouge à l'intermédiaire, et un écart significatif.
+Il faut une grosse attaque maintenant.
+
+## split_down_big | lead | normal
+Un gros écart à l'intermédiaire.
+Bien derrière à l'intermédiaire. Ça fait beaucoup de temps.
+Très loin à l'intermédiaire, malheureusement.
+Beaucoup de temps perdu à l'intermédiaire.
+Un gros morceau de retard à l'intermédiaire.
+Très loin derrière. Quelque chose ne va pas.
+Bien loin du rythme à l'intermédiaire.
+Dix secondes ou plus à l'intermédiaire. C'est beaucoup.
+L'intermédiaire n'est pas bon. Beaucoup de temps envolé.
+Une lourde perte à l'intermédiaire.
+Très loin à l'intermédiaire. Journée difficile au bureau.
+La victoire s'est envolée, mais on continue.
+Très loin à l'intermédiaire. Il faut juste ramener la voiture maintenant.
+Beaucoup de rouge à l'écran à cet intermédiaire.
+Un gros écart. Il a dû se passer quelque chose.
+Beaucoup de temps perdu. Tête baissée, on continue.
+
+## split_down_huge | lead | calm
+Un écart énorme à l'intermédiaire.
+Très, très loin à l'intermédiaire. Quelque chose s'est mal passé.
+Un temps énorme perdu. Il faut juste finir la spéciale maintenant.
+Cet intermédiaire est à des kilomètres. Pas leur jour du tout.
+Un écart massif. La daily s'éloigne.
+Un déficit énorme. On limite les dégâts maintenant.
+Très très loin. Il faut juste rallier l'arrivée.
+Énormément de temps envolé à l'intermédiaire.
+Cet intermédiaire raconte un passage très difficile.
+Un écart énorme, mais finir, c'est déjà quelque chose.
+Très loin à l'intermédiaire. Ramenez-la en un seul morceau.
+
+## pace_p1 | colour | high
+C'est un rythme de vainqueur, ça.
+À ce rythme, ce serait la tête du classement !
+Ça les placerait premiers aujourd'hui !
+C'est un temps pour le haut du tableau.
+S'ils tiennent, c'est un nouveau meilleur temps.
+C'est un rythme de leader. Est-ce que ça va tenir ?
+En route pour la première place ! Brillant !
+C'est le rythme d'un vainqueur.
+En route pour le meilleur temps du jour !
+Un temps de vainqueur, s'ils restent sur la route.
+C'est un rythme de P1. Le leader doit être nerveux.
+
+## pace_podium | colour | normal
+Ce serait un temps de podium.
+En route pour le top trois.
+Ce rythme vaudrait un podium.
+Un rythme de top trois. Très respectable.
+Un passage digne du podium jusqu'ici.
+À ce rythme, c'est le podium.
+C'est un temps de top trois s'ils tiennent.
+Rythme de podium ! Très joli.
+Un podium est possible ici.
+
+## pace_top5 | colour | normal
+C'est un rythme de top cinq.
+En route pour le top cinq.
+Ce serait un temps de top cinq.
+Top cinq à ce rythme. Solide.
+Pour l'instant, c'est dans le top cinq.
+Un top cinq en préparation. Très correct.
+Un rythme de top cinq. Un bon passage se dessine.
+
+## pace_top10 | colour | normal
+C'est un rythme de top dix.
+En route pour le top dix.
+Ce serait un temps de top dix.
+Top dix à ce rythme. Respectable.
+Pour l'instant, c'est dans le top dix.
+Un rythme de top dix. Pas mal du tout.
+Dans le top dix pour le moment.
+
+## pace_back | colour | calm
+Hors du rythme du top dix, malheureusement.
+C'est en dehors du top dix pour l'instant.
+Pas tout à fait un rythme de top dix aujourd'hui.
+Ce rythme les place plus loin dans le classement.
+Un rythme de milieu de tableau, je dirais.
+Hors du top dix, mais finir vaut toujours le coup.
+Pas les plus rapides aujourd'hui, mais un passage dont on peut être fier.
+
+## gaining | lead | high
+Ils trouvent du temps maintenant !
+L'écart diminue !
+Ils reprennent du temps ! Regardez ça !
+Ils se rapprochent du rythme du leader !
+De plus en plus vite ! L'écart fond !
+Du temps gagné dans cette section !
+Une section solide. Le temps revient !
+L'écart s'effondre !
+Le rythme est trouvé ! Ils grignotent le meilleur temps !
+De gros gains ici !
+Ils reviennent ! Brillant !
+Regardez l'écart se refermer !
+Plus rapides que le leader dans ce secteur !
+Ils reprennent du temps, petit à petit !
+Voilà qui est mieux ! Du temps gagné !
+Le retard fond à vue d'œil !
+Ils reviennent ! Allez !
+Ils sont lancés maintenant !
+La remontée est en marche !
+Ils chassent le temps du leader maintenant !
+
+## losing | lead | normal
+Du temps perdu dans ce secteur.
+L'écart se creuse.
+Une section coûteuse. Le temps file.
+Plus lent dans cette partie, l'écart s'ouvre.
+Ils perdent du temps maintenant.
+Moins rapide ici. Ça coûte.
+Le temps s'échappe.
+L'écart avec le meilleur grandit.
+Une section difficile. Du temps de perdu.
+Ils lâchent du temps au leader ici.
+Ils perdent du terrain.
+Le leader était bien plus rapide ici.
+L'écart grimpe doucement.
+Un peu de mal dans ce secteur.
+Pas la meilleure section. L'écart s'agrandit.
+Le retard augmente.
+Cette partie ne s'est pas bien passée. Du temps envolé.
+L'écart va dans le mauvais sens.
+
+## on_for_win | lead | peak
+Ils sont partis pour le meilleur temps !
+Ça pourrait être un nouveau meilleur temps !
+Toujours devant le meilleur, en fin de spéciale ! C'est possible !
+En route pour la victoire ! Restez juste sur la route !
+Le meilleur temps du jour est possible ! Allez !
+En route pour la tête du classement !
+Ça ressemble à une nouvelle référence !
+Toujours vert, et l'arrivée approche !
+Le temps du leader est sérieusement menacé !
+Est-ce que ça va tenir ? C'est un passage de vainqueur !
+Plus rapides que tout le monde aujourd'hui, et ce n'est plus très long !
+En route pour la première place ! On ne lève pas le pied !
+C'est un passage monstrueux ! En route pour le meilleur temps !
+Toujours plus rapide que le meilleur ! Gardez vos nerfs !
+Le classement va changer, je crois !
+Ils volent ! Nouveau meilleur temps en approche !

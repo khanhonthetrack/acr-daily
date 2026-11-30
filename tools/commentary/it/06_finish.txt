@@ -1,0 +1,236 @@
+# L'arrivo: dove il tempo li mette nella classifica di oggi (le penalità non si sanno: decide la classifica).
+
+## finish_first | lead | high
+Traguardo tagliato, ed è il primo tempo in classifica!
+Il riferimento è fissato! Primo tempo di giornata!
+Primi all'arrivo! Adesso tutti hanno un bersaglio!
+Il primo a tagliare il traguardo! Finalmente un tempo in classifica!
+Traguardo tagliato, e la classifica ha il suo primo nome!
+Il tempo d'apertura! Vediamo chi riesce a batterlo!
+Primi ad arrivare oggi! L'asticella è fissata!
+L'arrivo! Questo è il tempo da battere!
+Ed ecco il primo tempo! In testa, per ora!
+Il primo arrivo di giornata! Tocca a voi, gli altri!
+Ecco il nostro primo tempo! Adesso comincia il bello!
+Traguardo tagliato! In testa alla daily, per il momento!
+
+## finish_fastest | lead | peak
+Traguardo tagliato! È il miglior tempo di giornata!
+Nuovo miglior tempo! Assolutamente fantastico!
+In testa alla classifica! Che passaggio!
+Miglior tempo! È sensazionale!
+L'arrivo, e dritti in vetta!
+È un nuovo riferimento! Giù il cappello!
+Incredibile! Il miglior tempo di giornata!
+Dritti in cima alla classifica! Che guida!
+Ce l'hanno fatta! Nuovo miglior tempo!
+Un passaggio stupendo! In testa alla classifica!
+Adesso è questo il tempo da battere! Fantastico!
+Il più veloce di giornata! Un passaggio enorme!
+Nuovo leader! Che impresa!
+Hanno distrutto tutto! Miglior tempo!
+È il primo posto! Un passaggio superbo!
+Un nuovo miglior tempo! Un nuovo nome in vetta!
+Traguardo tagliato, ed è il più veloce finora! Wow!
+Miglior tempo! Gli altri dovranno inventarsi qualcosa di speciale!
+In vetta! È stato magnifico!
+È il passaggio del giorno, finora!
+Dritti al numero uno! Incredibile!
+La daily ha un nuovo leader! Applausi!
+Il più veloce! Ogni curva perfetta!
+Dritti in cima! Una lezione di guida!
+Nuovo miglior tempo! In quella macchina staranno festeggiando!
+
+## finish_close | lead | high
+Traguardo tagliato, a un soffio dalla vetta!
+Quasi il miglior tempo! Appena dietro!
+Secondi, per un soffio! Così vicini!
+Il primo posto sfugge per frazioni!
+Oh, così vicini al miglior tempo!
+L'arrivo, appena dietro la testa!
+Un passaggio fantastico, appena dietro il leader!
+A meno di un secondo dalla vetta! Passaggio enorme!
+Così vicini al primo posto! Si mangeranno le mani!
+Appena dietro al miglior tempo! Un distacco crudele!
+Quasi! Appena dietro al miglior tempo!
+Era quasi un nuovo leader! Fantastico!
+A poche frazioni dal miglior tempo! Che passaggio!
+
+## finish_podium | lead | high
+Traguardo tagliato, ed è un tempo da podio!
+Tra i primi tre! Gran passaggio!
+L'arrivo, e sul podio!
+Un tempo da primi tre! Molto bene!
+È un podio! Guida eccellente!
+Traguardo tagliato, e tra i primi tre!
+Sul podio di oggi! Bel passaggio!
+Primi tre! Saranno contenti!
+Un gran passaggio! Tra i primi tre!
+Un piazzamento tra i primi tre! Ottimo lavoro!
+L'arrivo, e lassù in alto!
+Un passaggio da podio! Fantastico!
+Un gran tempo! Primi tre!
+Tempo da podio! Guidato benissimo!
+Primi tre in classifica! Bravissimi!
+Sul podio! Un passaggio davvero solido!
+
+## finish_top10 | lead | normal
+Traguardo tagliato, ed è un tempo da primi dieci!
+Tra i primi dieci! Bel passaggio!
+L'arrivo, primi dieci in classifica.
+Un tempo da primi dieci! Ben fatto.
+È tra i primi dieci. Solido.
+Primi dieci! Saranno contenti.
+Un buon passaggio! Tra i primi dieci.
+Un tempo rispettabile, primi dieci.
+Primi dieci in classifica! Bello sforzo.
+Traguardo tagliato, ed è un buon risultato.
+Tra i primi dieci! Bravi.
+Un passaggio solido, tra i primi dieci.
+È un primi dieci! Bella guida.
+Tra i primi dieci! Passaggio pulito.
+
+## finish_mid | lead | normal
+Traguardo tagliato. Un passaggio solido.
+L'arrivo. Non il più veloce, ma un passaggio pulito.
+Traguardo tagliato. Un tempo rispettabile.
+È l'arrivo. Metà gruppo oggi.
+Traguardo tagliato, ed è uno sforzo onesto.
+L'arrivo. La prossima volta vorranno qualcosa in più.
+Traguardo tagliato, e la macchina torna intera.
+È l'arrivo. Un passaggio costante.
+Traguardo tagliato. È un arrivo, e conta.
+A casa senza problemi. Un tempo da metà classifica.
+C'è margine, ma la macchina è intera.
+È un arrivo. Non spettacolare, ma solido.
+Traguardo tagliato. Lo prenderanno.
+L'arrivo, e un tempo in classifica.
+Finito! Non il più veloce, ma pulito.
+L'arrivo. Una base su cui costruire.
+
+## finish_slow | lead | calm
+Traguardo tagliato, finalmente.
+L'arrivo. Un passaggio difficile, ma ce l'hanno fatta.
+Traguardo tagliato. Non è la loro giornata, ma sono arrivati.
+È l'arrivo. Molto lontani dal ritmo, purtroppo.
+Traguardo tagliato. Un passaggio difficile, ma un arrivo è un arrivo.
+L'arrivo. Questo lo vorranno dimenticare.
+Traguardo tagliato. Più fortuna domani.
+Finalmente a casa. Non è stato bello, ma è fatta.
+È l'arrivo. Una giornata complicata in ufficio.
+Tanto tempo perso là fuori.
+L'arrivo. Non il passaggio che volevano.
+Finito! Non veloce, ma finito.
+Saranno contenti che sia finita.
+È un arrivo. Domani c'è un'altra daily.
+Traguardo tagliato. Un passaggio da cui imparare.
+Lenti, ma a casa.
+
+## colour_fastest | colour | high
+È stato assolutamente sublime. Ogni curva perfetta.
+Che guida! È così che si attacca una prova.
+Ho la pelle d'oca. È stato qualcosa di speciale.
+È una lezione. Impegno, precisione, tutto.
+Una guida bellissima. Gli altri dovranno trovare qualcosa in più.
+Sarà durissima da battere.
+Ve lo dico, è stato pazzesco dall'inizio alla fine.
+Pura classe. Un tempo di cui essere orgogliosi.
+È il tipo di passaggio che si sogna.
+Chapeau. È stato fantastico.
+Gli altri guarderanno quel tempo e deglutiranno.
+Semplicemente sensazionale. Neanche un decimo sprecato.
+Questo è un passaggio che manda un messaggio.
+Wow. Sono senza parole. Quasi.
+È il passaggio di chi è completamente concentrato.
+Rispetto enorme. Senza errori.
+Il guanto di sfida è lanciato a tutti gli altri.
+Fantastico. Semplicemente fantastico.
+
+## colour_finish | colour | normal
+Un bello sforzo. Non si può chiedere più di un passaggio pulito.
+Saranno sollevati di vedere il traguardo.
+Niente male. C'è ancora un po' di margine, credo.
+Contenta di vederli arrivati. È la cosa principale.
+Solido. Hanno imparato molto su questa prova.
+Un tempo in classifica. Vale sempre qualcosa.
+Guarderanno gli intermedi per capire dove si è deciso.
+Una guida pulita. Niente di vistoso, ma pulita.
+È un risultato giusto per un passaggio ragionevole.
+Credo abbiano lasciato qualcosa per strada, ma è un tempo decente.
+Saranno contenti, credo.
+Questa è la daily. Presentarsi, guidare, fare un tempo.
+Rispettabile. Molto rispettabile.
+Avrei firmato per questo prima della partenza.
+Un arrivo è un arrivo. Nessuna vergogna.
+È un passaggio buono, onesto.
+C'era della guida bellissima lì dentro.
+Lavoro costante. Domani torneranno per altro.
+Ogni passaggio insegna qualcosa. Anche questo.
+Possono tenere la testa alta.
+
+## colour_good | colour | high
+Sembra molto promettente.
+Un bel ritmo. Scorre davvero.
+Mi piace quello che vedo. Una guida sicura.
+È pulito. Davvero pulito.
+Oggi ci sono proprio.
+Si vede l'impegno. Fantastico.
+Se continuano così, sarà un gran tempo.
+Questo è ritmo vero.
+Hanno chiaramente fatto i compiti su questa prova.
+Molto fluido. È lì che si trova il tempo.
+Guida bellissima. Ogni corda presa.
+Sono completamente concentrati, senza dubbio.
+Grande impegno, e paga.
+È quello che mi piace vedere. Attacco, ma controllato.
+Potrebbe essere un passaggio molto buono.
+È veloce. Davvero veloce.
+Mani morbide, piedi rapidi. Bellissimo da guardare.
+Sta diventando qualcosa di speciale.
+È il tipo di ritmo che vince le daily.
+Superbo. Semplicemente superbo.
+
+## colour_bad | colour | calm
+Oggi non ci sono proprio, vero?
+Un po' prudenti, credo. Bisogna lasciarla scorrere.
+Un po' pasticciato. Troppe correzioni.
+Si vede che non sono del tutto a loro agio.
+Perdono un po' in frenata, direi.
+Forse un po' troppo prudenti lì.
+Non il ritmo che vorrebbero.
+Servirà qualcosa di speciale per ribaltare la situazione.
+Un po' confuso, quel tratto.
+Si sente che lottano un po' con la macchina.
+Non il più pulito. Troppi traversi.
+Non è proprio la traiettoria giusta, vero?
+Qualcosa non scatta del tutto.
+Forse si tengono qualcosa per la seconda metà. Forse.
+Troppo pattinamento in uscita dalle curve lente.
+Bisogna impegnarsi di più nei tratti veloci.
+Oggi non scorre per loro.
+Costanti, ma la costanza non vince le daily.
+
+## colour_launch | colour | normal
+Bella partenza. Bisogna trovare il ritmo presto.
+Le prime curve servono per entrare in sintonia.
+Bello scatto. Adesso niente esagerazioni nella prima parte.
+Una partenza pulita. Bene.
+Il primo chilometro è sempre nervoso. Ci si sistema.
+Stanno cercando il livello di aderenza in queste prime curve.
+Una buona partenza è metà dell'opera. Beh, un quarto.
+Mani calme adesso. Manca tanta prova.
+L'adrenalina sarà a mille in questo momento.
+Partire morbidi, finire veloci. Questa è la teoria.
+Una partenza sicura. Mi piace.
+
+## colour_jump | colour | normal
+Un bel salto, ma bisogna atterrare dritti.
+È l'atterraggio che conta.
+Perfettamente bilanciata in volo. Questo è talento.
+Le sospensioni lo sentiranno.
+Adoro i salti. La macchina dev'essere senza peso.
+È un dosso che richiede impegno totale.
+Sono rimasti dritti. È la chiave.
+Bella piatta in volo. Da manuale.
+Non si può esitare su un salto così.
+Ogni salto è un piccolo atto di fede, no?

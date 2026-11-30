@@ -1,0 +1,146 @@
+# Ogni macchina del gioco, la sua storia (carx_<id>), e la storia del rally per i momenti tranquilli. Solo fatti noti.
+
+## carx_AlfaRomeoGTA1300 | colour | normal
+L'Alfa Romeo GTA Junior. GTA sta per Gran Turismo Alleggerita.
+L'Alfa costruì la GTA con pannelli in alluminio per risparmiare peso. Ogni chilo conta.
+Un bialbero di milletrecento che gira all'infinito. Quel suono è pura opera lirica.
+La GTA era un'ammazzagiganti nelle corse turismo alla fine degli anni Sessanta. Piccola macchina, cuore enorme.
+
+## carx_MiniCooperS1275 | colour | normal
+La Mini Cooper S. Disegnata da Alec Issigonis, resa veloce da John Cooper.
+La piccola Mini vinse il Monte Carlo tre volte negli anni Sessanta. Una vera storia di Davide contro Golia.
+Nel 1966 le Mini arrivarono prima, seconda e terza al Monte, e furono tutte squalificate per i fari. La polemica più famosa del rally.
+Trazione anteriore, ruote minuscole, e metteva in imbarazzo macchine con il triplo della potenza.
+
+## carx_AlpineA110 | colour | normal
+L'Alpine A110. Costruita a Dieppe, leggera come una piuma, con il motore a sbalzo dietro.
+Nel 1973 l'Alpine vinse il primissimo campionato del mondo rally costruttori con questa macchina.
+Una carrozzeria in vetroresina su un telaio a trave d'acciaio. Pesa più o meno quanto un divano. Beh, quasi.
+La Berlinette vinse il Monte Carlo nel 1971 e di nuovo nel 1973. Un'icona francese.
+Motore posteriore e carattere nervoso. L'A110 premia un piede destro coraggioso e mani veloci.
+
+## carx_AudiQuattroGr4 | colour | high
+L'Audi Quattro. La macchina che ha cambiato il rally per sempre con la trazione integrale.
+Quando arrivò la Quattro nel 1980, tutte le altre sembrarono improvvisamente vecchie.
+Nel 1981 {Michèle Mouton|fr-FR:Michèle Mouton} vinse a Sanremo con la Quattro, la prima donna a vincere una gara del mondiale.
+Cinque cilindri turbo, trazione integrale permanente, e un suono che non si dimentica.
+{Hannu Mikkola|fi-FI:Hannu Mikkola} vinse il titolo mondiale con la Quattro nel 1983. Una macchina leggendaria.
+
+## carx_Fiat124Abarth | colour | normal
+La Fiat 124 Abarth. Un piccolo spider italiano trasformato in una vera arma da rally.
+L'Abarth elaborò il bialbero e le diede un hard top. Trazione posteriore, naturalmente.
+La 124 Abarth era la macchina da rally della Fiat all'inizio degli anni Settanta, prima che arrivasse la 131.
+Leggera, agile e rumorosa. Una vera eroina degli anni Settanta.
+
+## carx_Fiat131Abarth | colour | normal
+La Fiat 131 Abarth. Sembra una berlina di famiglia, e ha vinto tre titoli mondiali per la Fiat.
+La Fiat conquistò la corona costruttori con la 131 nel 1977, nel 1978 e nel 1980.
+{Walter Röhrl|de-DE:Walter Röhrl} vinse il titolo piloti con la 131 Abarth nel 1980.
+Sotto quella forma squadrata, è una trazione posteriore che va di traverso alla prima occasione.
+
+## carx_LanciaFulviaHF | colour | normal
+La Lancia Fulvia HF. Un V4 a V stretto e la trazione anteriore. Geniale, molto Lancia.
+Sandro Munari vinse il Monte Carlo del 1972 con la Fulvia. Un'enorme vittoria da sfavorito.
+È piccola, elegante, e su una strada tortuosa è un vero gioiello.
+
+## carx_LanciaStratosHF | colour | high
+La Lancia Stratos. La prima macchina mai progettata solo per vincere i rally.
+Disegnata da Bertone, con un V6 Ferrari Dino dietro i sedili. Che ricetta!
+La Stratos vinse il titolo mondiale costruttori tre anni di fila, dal 1974 al 1976.
+Sandro Munari vinse il Monte Carlo tre volte di fila con la Stratos.
+Corta, larga, a forma di cuneo, e famosa per il suo carattere nervoso. Solo i coraggiosi vanno forte con la Stratos.
+
+## carx_LanciaRally037Evo2 | colour | normal
+La Lancia 037. L'ultima trazione posteriore a vincere il titolo mondiale costruttori, nel 1983.
+Nel 1983 la 037 batté le Audi a trazione integrale. Nessuno pensava fosse possibile.
+Un motore con compressore volumetrico al centro, e una carrozzeria che sembra una scultura.
+Trazione posteriore nell'era del Gruppo B. Ci vuole vero talento per portarla veloce.
+
+## carx_LanciaDeltaS4 | colour | high
+La Lancia Delta S4. Compressore e turbo insieme. La pura follia del Gruppo B.
+Il compressore lavora ai bassi, il turbo prende il comando in alto. Niente ritardo, solo potenza selvaggia.
+La S4 vinse alla sua primissima gara del mondiale, il RAC Rally in Gran Bretagna, nel 1985.
+{Henri Toivonen|fi-FI:Henri Toivonen} e la S4. Una delle combinazioni più spettacolari che il rally abbia mai visto.
+Telaio tubolare, trazione integrale e motore centrale. Con la macchina di serie ha in comune solo il nome.
+
+## carx_LanciaDeltaS4Evo2 | colour | high
+La Delta S4 Evo2. Uno sguardo sul Gruppo S, la categoria che doveva seguire il Gruppo B.
+Il Gruppo S doveva partire nel 1988, ma fu cancellato prima ancora di cominciare.
+È la macchina del "e se". E se il Gruppo B non si fosse mai fermato? Forse sarebbe stato così.
+Ancora più potenza, ancora più aerodinamica. Un mostro che non ha mai corso davvero.
+
+## carx_LanciaDeltaIntegraleEvo | colour | normal
+La Lancia Delta Integrale. Sei titoli costruttori di fila, dal 1987 al 1992. Mai eguagliata.
+L'Integrale è la macchina più vincente nella storia del titolo mondiale costruttori.
+{Juha Kankkunen|fi-FI:Juha Kankkunen} e Miki Biasion hanno vinto entrambi il titolo mondiale con la Delta.
+La chiamiamo la Deltona. Passaruota grandi, alettone grande, reputazione enorme.
+Turbo, trazione integrale e una piccola due volumi squadrata. Il poster in un milione di camerette.
+
+## carx_SubaruImprezaS3 | colour | normal
+La Subaru Impreza. Blu e gialla, con il suo motore boxer che borbotta.
+La Subaru vinse tre titoli costruttori di fila con l'Impreza, dal 1995 al 1997.
+Colin McRae vinse il titolo mondiale del 1995 con l'Impreza. Sempre a tutta.
+Quel quattro cilindri boxer le dà il suo famoso rombo. La senti prima di vederla.
+
+## carx_Peugeot306IIMaxiKitCar | colour | normal
+La Peugeot 306 Maxi. Una kit car a trazione anteriore che sull'asfalto poteva battere le integrali.
+Due litri che girano fino alla luna, freni enormi e passaruota allargati. Una vera ammazzagiganti.
+Su una prova tortuosa d'asfalto, la 306 Maxi stava al passo con le World Rally Car.
+Leggera, agile e incredibilmente rumorosa. Le kit car degli anni Novanta erano qualcosa di speciale.
+
+## carx_Peugeot206 | colour | normal
+La Peugeot 206 WRC. Tre titoli costruttori di fila, dal 2000 al 2002.
+{Marcus Grönholm|sv-FI:Marcus Grönholm} vinse il titolo mondiale con la 206 nel 2000 e nel 2002.
+La macchina di serie era troppo corta per il regolamento, così la Peugeot fece una versione con paraurti più lunghi. Problema risolto.
+Piccola, agile e fantastica sullo sterrato. La 206 era la macchina da battere a cavallo del secolo.
+
+## carx_CitroenXsaraWRC | colour | normal
+La Citroën Xsara WRC. La macchina che ha lanciato l'era di {Sébastien Loeb|fr-FR:Sébastien Loeb}.
+Loeb vinse i suoi primi tre titoli mondiali con la Xsara, dal 2004 al 2006.
+La Citroën vinse il titolo costruttori tre anni di fila con la Xsara.
+Sull'asfalto era superba. Su strada asfaltata, la Xsara era quasi imbattibile.
+
+## carx_VWPoloGTIR5 | colour | normal
+La Volkswagen Polo GTI R5. Costruita dopo i quattro titoli mondiali di fila della Volkswagen con la Polo R WRC.
+Una Rally2 con motore turbo e trazione integrale. Veloce e molto ben bilanciata.
+È progettata splendidamente. Tanti piloti dicono che è una delle Rally2 più piacevoli da guidare.
+
+## carx_HyundaiI20NRally2 | colour | normal
+La Hyundai i20 N Rally2. Costruita dal reparto corse Hyundai in Germania.
+Un milleseicento turbo, trazione integrale e cambio sequenziale. Il meglio delle Rally2 moderne.
+È stabile, è veloce, e premia una guida pulita.
+
+## carx_SkodaFabiaRSRally2 | colour | normal
+La Škoda Fabia RS Rally2. L'ultima di una famiglia che ha vinto più gare Rally2 di qualsiasi altra.
+Le Fabia da rally sono la spina dorsale degli schieramenti Rally2 in tutto il mondo.
+La Fabia è la macchina che sognano quasi tutti i giovani piloti di rally.
+
+## carx_Peugeot208Rally4 | colour | normal
+La Peugeot 208 Rally4. Un tre cilindri turbo, trazione anteriore, e tanto divertimento.
+La 208 Rally4 è dove tanti giovani piloti cominciano la carriera.
+In una Rally4 non conta la potenza. Conta non perdere neanche un briciolo di slancio.
+Piccola, leggera e sfacciata. La 208 Rally4 vale molto più del suo peso.
+
+## colour_fact | colour | normal
+Il primissimo Rally di Monte Carlo si corse nel 1911.
+Il campionato del mondo rally è nato nel 1973. L'Alpine vinse il primo titolo costruttori.
+Il Gruppo B durò dal 1982 al 1986. Alcune delle macchine da rally più potenti mai costruite.
+{Walter Röhrl|de-DE:Walter Röhrl} vinse il Monte Carlo quattro volte, con quattro marche diverse.
+{Tommi Mäkinen|fi-FI:Tommi Mäkinen} vinse quattro titoli mondiali di fila, dal 1996 al 1999.
+{Sébastien Loeb|fr-FR:Sébastien Loeb} vinse nove titoli mondiali di fila. Nove! Dal 2004 al 2012.
+Nel 2022 {Kalle Rovanperä|fi-FI:Kalle Rovanperä} diventò il campione del mondo più giovane di sempre, a soli ventidue anni.
+{Michèle Mouton|fr-FR:Michèle Mouton} chiuse seconda nel mondiale del 1982. Una vera pioniera.
+{Carlos Sainz|es-ES:Carlos Sainz} vinse il titolo mondiale nel 1990 e nel 1992.
+La Lancia ha vinto più titoli costruttori di qualsiasi altra marca nella storia del mondiale.
+Il Safari Rally in Kenya è tornato nel mondiale nel 2021, dopo quasi vent'anni di assenza.
+Il Rally di Finlandia è famoso per i salti. Alcune macchine volano per più di quaranta metri.
+Le note si scrivono con un passaggio lento sulla prova prima del rally. Poi ci si fida a tutta velocità.
+In un rally vero, le prove sono strade pubbliche, chiuse solo per la gara.
+Il Monte Carlo può avere asfalto asciutto, ghiaccio e neve, tutto nella stessa prova.
+Il colle di Turini era famoso per le prove notturne, con migliaia di tifosi lungo i tornanti.
+Una gomma moderna da neve può avere centinaia di chiodi di metallo.
+La Delta della Lancia vinse sei titoli costruttori di fila. Nessuno ha mai eguagliato quella serie.
+L'Audi portò la trazione integrale alla vittoria nel mondiale nel 1981. Tutti la seguirono.
+Il Rally di Sanremo è stato per decenni uno dei classici del mondiale, tra asfalto e sterrato.
+Il Gruppo A sostituì il Gruppo B come categoria regina dal 1987.
+Le World Rally Car sostituirono il Gruppo A al vertice dello sport nel 1997.

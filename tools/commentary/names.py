@@ -35,6 +35,32 @@ KINDS = {
     'top': ['{n} is top of the board today.', 'The time to beat today belongs to {n}.', '{n} sets the pace today.',
             'Leading the way today, it\'s {n}.'],
 }
+# the other languages' lines (record.LANG_VOICES); a name is never "he" or "she" (the lines fit anyone)
+KINDS_BY = {'en': KINDS, 'fr': {
+    'join': ['Rejoignons {n} sur la spéciale.', 'Voici {n}, en pleine spéciale.', 'Direction {n} maintenant.',
+             'Voyons comment ça se passe pour {n}.', 'Et maintenant, place à {n}.'],
+    'start': ['{n} attend le départ.', '{n} est en place sur la ligne de départ.', 'Au départ maintenant, {n}.'],
+    'go': ['Et c\'est parti pour {n} !', '{n} s\'élance !', 'Top départ pour {n} !'],
+    'finish': ['Voici {n} à l\'arrivée !', 'Et voilà {n} sur la ligne d\'arrivée !', '{n} boucle la spéciale !'],
+    'top': ['{n} est en tête du classement aujourd\'hui.', 'Le temps à battre aujourd\'hui appartient à {n}.',
+            '{n} donne le rythme aujourd\'hui.', 'En tête aujourd\'hui, c\'est {n}.'],
+}, 'it': {
+    'join': ['Andiamo da {n} sulla prova.', 'Ecco {n}, in piena prova speciale.', 'Passiamo a {n}.',
+             'Vediamo come va per {n}.', 'E adesso tocca a {n}.'],
+    'start': ['{n} attende il via.', 'Sulla linea di partenza c\'è {n}.', 'Al via adesso, {n}.'],
+    'go': ['Via! Tocca a {n}!', 'Scatta {n}!', 'Ecco che parte {n}!'],
+    'finish': ['Ecco {n} al traguardo!', 'Ed ecco {n} all\'arrivo!', '{n} porta a casa la prova!'],
+    'top': ['{n} è in testa alla classifica oggi.', 'Il tempo da battere oggi è di {n}.', '{n} detta il ritmo oggi.',
+            'Al comando oggi c\'è {n}.'],
+}, 'ja': {
+    'join': ['{n}の走りを見てみましょう。', 'ステージ上の{n}です。', 'ここで{n}に切り替えます。',
+             '{n}の様子はどうでしょうか。', 'さあ、{n}です。'],
+    'start': ['{n}がスタートラインにつきました。', 'さあ、{n}、スタートを待ちます。', 'スタート地点には{n}。'],
+    'go': ['{n}、スタート！', '{n}、行ったー！', '{n}が飛び出していきました！'],
+    'finish': ['{n}がフィニッシュへ！', 'さあ{n}、ゴールです！', '{n}、フィニッシュラインに帰ってきた！'],
+    'top': ['今日のトップは{n}です。', '今日のターゲットタイムは{n}。', '今日のペースを作っているのは{n}。',
+            '首位に立つのは{n}です。'],
+}}
 LANGS = {'fr': 'fr-FR', 'be': 'fr-FR', 'it': 'it-IT', 'hu': 'hu-HU', 'pt': 'pt-PT', 'br': 'pt-BR', 'es': 'es-ES',
          'de': 'de-DE', 'at': 'de-DE', 'pl': 'pl-PL', 'cz': 'cs-CZ', 'ar': 'es-AR', 'cl': 'es-ES'}
 PREFIX = re.compile(r'^(?:VBR|TNG|EXR|ZZT|BVR|MSC|GFnR|BP|LBR|3 TS|SRR|RFRO|NTF|CQS)(?:[ _.\-]+|(?=[A-Z]))', re.I)
@@ -75,13 +101,15 @@ def leet(w):
     return w
 
 
-def rule_say(name, country):
+def rule_say(name, country, lang='en'):
     """-> (spoken text for record.py's {shown|spoken} or plain, or None for no lines)."""
     s = html.unescape(name)
     s = re.sub(r'\[[^\]]*\]|\([^)]*\)', ' ', s)                 # [GFnR], (FR)
     s = ''.join(ch for ch in s if unicodedata.category(ch)[0] in 'LNZ' or ch in " .-_'")
     s = s.strip()
     s = PREFIX.sub('', s).strip()
+    if s and lang == 'ja' and re.search(r'[぀-ヿ一-鿿]', s):
+        return s                                                  # (Japanese script: the Japanese voice reads it)
     if not s or re.search(r'[぀-ヿ一-鿿]', s):
         return None                                               # (Japanese script: names_say.txt only)
     words = []
@@ -104,24 +132,24 @@ def rule_say(name, country):
         return None
     spoken = ' '.join(words)
     real = len(words) >= 2 and all(re.match(r'^[A-ZÁÉÍÓÖŐÚÜŰÀÈÌÒÙÂÊÎÔÛÃÕÇ][\w\'.]*$', w, re.U) for w in words[:2])
-    lang = LANGS.get((country or '').lower()[:2])
-    if real and lang and not re.search(r'\d', spoken):
-        return '%s:%s' % (lang, spoken)
+    tag = LANGS.get((country or '').lower()[:2])
+    if real and tag and not tag.startswith(lang + '-') and not re.search(r'\d', spoken):
+        return '%s:%s' % (tag, spoken)
     return spoken
 
 
-def say_of(row, say):
+def say_of(row, say, lang='en'):
     sid, name = str(row.get('steamId') or ''), row.get('name') or ''
     if is_default(name):
         return None
     v = say.get(sid) or say.get(name)
-    if v is not None:
+    if v is not None and not (lang == 'ja' and re.search(r'[぀-ヿ一-鿿]', name)):
         return v or None                                          # (an empty override: no lines)
-    return rule_say(name, row.get('country'))
+    return rule_say(name, row.get('country'), lang)
 
 
-def pick(sid, kind):
-    opts = KINDS[kind]
+def pick(sid, kind, lang='en'):
+    opts = KINDS_BY[lang][kind]
     return opts[int(hashlib.sha1(('%s|%s' % (sid, kind)).encode()).hexdigest(), 16) % len(opts)]
 
 
@@ -129,12 +157,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--list', action='store_true')
     ap.add_argument('--from-file', help='the ranking as JSON (rows), not fetched')
+    ap.add_argument('--lang', default='en', choices=sorted(KINDS_BY))
     a = ap.parse_args()
     rows = json.load(open(a.from_file, encoding='utf-8-sig')) if a.from_file else fetch()
     say = load_say()
     out = []
     for r in rows:
-        sp = say_of(r, say)
+        sp = say_of(r, say, a.lang)
         name = html.unescape(r.get('name') or '').strip()
         if a.list:
             print('%s\t%s\t%s\t%s' % (r.get('steamId'), r.get('country') or '-', name, sp if sp else '(none)'))
@@ -142,9 +171,10 @@ def main():
             continue
         token = '{%s|%s}' % (name.replace('{', '').replace('}', '').replace('|', '/'), sp)
         out.append({'sid': str(r['steamId']), 'name': name,
-                    'lines': {k: pick(r['steamId'], k).replace('{n}', token) for k in KINDS}})
+                    'lines': {k: pick(r['steamId'], k, a.lang).replace('{n}', token) for k in KINDS_BY[a.lang]}})
     if not a.list:
-        p = os.path.join(HERE, 'en', 'names.json')
+        os.makedirs(os.path.join(HERE, a.lang), exist_ok=True)
+        p = os.path.join(HERE, a.lang, 'names.json')
         with open(p, 'w', encoding='utf-8') as f:
             json.dump(out, f, ensure_ascii=False, indent=0)
         print('%d drivers with lines -> %s' % (len(out), p))

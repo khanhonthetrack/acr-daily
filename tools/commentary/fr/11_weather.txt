@@ -1,0 +1,91 @@
+# La météo et le moment de la journée, un groupe par type que le jeu connaît.
+
+## wx_clear | colour | normal
+Pas un nuage dans le ciel. Visibilité parfaite, et la route est sèche comme un os.
+Ciel bleu sur la spéciale aujourd'hui. C'est un jour pour attaquer.
+Lumineux et dégagé. La seule chose à surveiller, c'est le soleil qui clignote entre les arbres.
+C'est sec et dégagé, l'adhérence sera à peu près idéale.
+Des conditions splendides. Le chrono sera le seul sous pression.
+Temps clair, routes sèches. C'est là qu'on voit qui est vraiment rapide.
+
+## wx_cloud | colour | normal
+Une couverture nuageuse sur la spéciale, mais ça reste sec pour l'instant.
+Gris et maussade, mais la route est sèche, et c'est ce qui compte.
+Des nuages épais aujourd'hui. La lumière est plate, les bosses sont plus dures à juger.
+Des nuages qui arrivent sur les collines. Espérons qu'ils gardent leur pluie.
+Couvert et frais. Une bonne adhérence, et pas de soleil dans les yeux.
+
+## wx_fog | colour | normal
+Le brouillard est posé bas sur la spéciale. Par endroits, on voit à quelques longueurs de voiture.
+Il y a de la brume. Les arbres disparaissent dans le gris après cinquante mètres.
+Du brouillard aujourd'hui. On entend plus le copilote qu'on ne voit la route.
+Des nappes de brouillard vont et viennent. On passe du clair à l'aveugle en un seul virage.
+Dans ce brouillard, les panneaux de freinage sortent de nulle part.
+Une vraie purée de pois par endroits. Faites confiance aux notes.
+
+## wx_lightrain | colour | normal
+Une petite pluie fine. Juste assez pour rendre la route grasse.
+Il bruine. Le pire des mouillés, en fait. Glissant, mais ça a l'air sec.
+Pluie légère aujourd'hui. L'adhérence va et vient d'un virage à l'autre.
+Quelques gouttes sur le pare-brise. La route commence à briller.
+C'est humide là-dehors. Pas trempé, juste traître.
+
+## wx_rain | colour | normal
+Il pleut vraiment maintenant. De l'eau stagnante, des projections, et très peu d'adhérence.
+Forte pluie sur la spéciale. Les flaques peuvent sortir la voiture de sa trajectoire.
+Il tombe des cordes. Les essuie-glaces font des heures sup là-dedans.
+De la pluie, et beaucoup. Un jour pour les courageux, et les prudents.
+Sous cette pluie, chaque freinage devient un pari.
+Mouillé, mouillé, mouillé. Que des gestes doux. Le moindre geste brusque et c'est la sortie.
+
+## wx_storm | colour | high
+Un orage sur la spéciale ! Tonnerre, éclairs et pluie torrentielle.
+C'est une vraie tempête là-dehors. La visibilité est catastrophique.
+Des ruisseaux qui traversent la route, la pluie qui fouette. C'est du rallye de survie.
+Un orage aujourd'hui ! Je ne sortirais pas mon chien par ce temps, alors une voiture de rallye.
+Le tonnerre gronde sur les collines. Les pilotes doivent avoir les jointures blanches.
+Conditions d'orage. Finir cette spéciale sera déjà un exploit.
+
+## wx_lightsnow | colour | normal
+Quelques flocons qui tombent doucement. C'est très joli, et très glissant.
+Neige légère. La route se couvre d'une fine pellicule blanche.
+Des flocons dans les phares. L'adhérence change de minute en minute.
+Il neige légèrement. Pas grand-chose encore, mais assez pour rester humble.
+Une neige douce aujourd'hui. Magnifique à regarder, délicat à piloter.
+
+## wx_snow | colour | normal
+Il neige fort maintenant. La route disparaît sous un manteau blanc.
+Grosse neige sur la spéciale. Trouver le bord de la route, c'est déjà la moitié du travail.
+La neige tombe dru. Les ornières se remplissent sous nos yeux.
+Dans cette neige, on peut complètement perdre la route sur une bosse.
+De fortes chutes de neige aujourd'hui. Du vrai rallye d'hiver.
+
+## wx_blizzard | colour | high
+C'est un blizzard là-dehors ! On voit à peine le capot.
+Un vrai blizzard sur la spéciale. C'est de la folie, une folie magnifique.
+La neige souffle à l'horizontale, visibilité presque nulle. Seuls les courageux, ou les fous, iront vite.
+Conditions de blizzard ! Rester sur la route est déjà un triomphe.
+Je vois à peine la voiture, et je regarde sur un écran. Qu'est-ce que ça doit être là-dedans ?
+
+## tod_midday | colour | normal
+Midi sur la spéciale. Le soleil est haut, les ombres sont courtes.
+C'est le milieu de la journée. Beaucoup de lumière, et nulle part où se cacher.
+Plein midi sur la spéciale. Bonne lumière, bonne visibilité.
+L'heure du déjeuner. Enfin, pour nous. Les pilotes ont d'autres choses en tête.
+
+## tod_afternoon | colour | normal
+L'après-midi sur la spéciale. Le soleil commence à descendre derrière les arbres.
+Milieu d'après-midi. La route a eu toute la journée pour chauffer.
+Lumière d'après-midi. Attention au soleil bas dans les virages vers l'ouest.
+Un bel après-midi. Les ombres s'allongent sur la route.
+
+## tod_evening | colour | normal
+C'est le soir. La lumière baisse, et les phares s'allument.
+Il se fait tard. Sombre sous les arbres, encore un peu de lumière dans le ciel.
+Une spéciale en soirée. Cette pénombre est la plus difficile à lire.
+Le soleil se couche. Bientôt, ce sont les phares qui feront tout le travail.
+
+## tod_morning | colour | normal
+Tôt le matin, il reste peut-être un peu de givre dans les virages à l'ombre.
+C'est un matin frais sur la spéciale. Air froid, pneus froids.
+La lumière du matin, basse et dorée entre les arbres. Magnifique, et aveuglante.

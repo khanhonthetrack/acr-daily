@@ -1,0 +1,179 @@
+# Les routes elles-mêmes : après l'accueil et sur la page « spéciale » du studio. {affiché|dit} ; "sv-SE:..." dit dans sa langue.
+
+## stage_turini | colour | normal
+C'est le col de Turini. L'une des routes les plus célèbres de toute l'histoire du rallye.
+De La Bollène-Vésubie jusqu'au Turini, c'est épingle sur épingle sur épingle.
+Le Turini grimpe à plus de seize cents mètres. Près du sommet, l'adhérence peut disparaître complètement.
+On appelait la spéciale de nuit ici la nuit des longs couteaux, pour les phares qui tranchaient les épingles.
+En descendant vers Peïra-Cava, la route plonge à côté de vous. Ne regardez pas en bas.
+Le Turini, c'est du rythme. Freiner, tourner, accélérer, et recommencer quarante fois.
+Toutes les légendes de ce sport ont roulé sur le Turini. Aujourd'hui, c'est au tour de nos équipages.
+
+## stage_sisteron | colour | normal
+Ce sont les routes autour de Sisteron, dans les collines de Haute-Provence.
+De Sisteron vers Saint-Geniez, c'est rapide, fluide et très exposé.
+De grandes courbes ouvertes, avec des ravins qui attendent ceux qui élargissent.
+Les spéciales de Sisteron sont plus rapides que le Turini, mais pas moins effrayantes.
+De belles routes de montagne en Provence, avec la vieille citadelle qui veille sur la ville.
+
+## stage_munster | colour | normal
+Nous sommes dans la vallée de Munster, dans les Vosges alsaciennes.
+En montant vers le Petit Ballon, la route serpente entre forêts et hauts pâturages.
+C'est l'asphalte alsacien classique. Serré, sinueux et accrocheur, jusqu'à la terre ramenée d'une coupe.
+La vallée de Munster est magnifique. Du fromage, du vin et des virages extrêmement rapides.
+En montée comme en descente, les routes de Munster ne laissent jamais souffler.
+
+## stage_saverne | colour | normal
+Ce sont les routes forestières autour de Saverne, dans les Vosges du Nord.
+Entre les arbres vers Obersteigen. Rapide, ombragé, et glissant par endroits.
+La route longe la Mossig un moment. Joli à regarder, délicat à piloter.
+Les routes forestières de Saverne sont étroites et sombres sous les arbres. L'adhérence change sans arrêt.
+
+## stage_elatia | colour | normal
+C'est Elatia, dans les montagnes du centre de la Grèce. De la terre rugueuse et rocailleuse.
+D'Elatia vers Zeli, la route grimpe entre pins et rochers.
+Les pierres sont tranchantes ici. Une mauvaise trajectoire et on change une roue.
+Elatia est une casseuse de voitures. La surface se dégrade à chaque passage.
+
+## stage_loutraki | colour | normal
+Nous sommes au-dessus de Loutraki, près de Corinthe, avec la mer qui scintille en contrebas.
+De Loutraki vers Agii Theodori, c'est de la terre rocailleuse à flanc de colline tout du long.
+Une vue magnifique sur le golfe d'ici, mais les pilotes ne vont pas regarder.
+Les routes de Loutraki sont rudes, sinueuses et chaudes. Dur pour la voiture, dur pour le pilote.
+
+## stage_hafren_n | colour | normal
+C'est la forêt de Hafren, au pays de Galles. Hafren est le nom gallois de la Severn, qui prend sa source ici.
+Hafren est l'une des grandes forêts galloises. Des bosses rapides, des carrefours serrés et des arbres partout.
+Les routes de Hafren sont étroites, souvent humides, et absolument magnifiques.
+Plus loin, la route s'ouvre, et les vitesses explosent.
+
+## stage_hafren_s | colour | normal
+Le versant sud de la forêt de Hafren, en descendant vers la Severn.
+Hafren Sud a certaines des routes en terre les plus rapides du pays de Galles. Grosses bosses, gros engagement.
+La forêt se referme ici. Un clignement d'yeux et on rate un point de freinage.
+Une longue spéciale dans la forêt galloise. Concentration du début à la fin.
+
+## stage_vargasen | colour | normal
+Ce sont les routes enneigées de {Vargåsen|sv-SE:Vargåsen}, dans le Värmland, le cœur du rallye de Suède.
+{Vargåsvägen|sv-SE:Vargåsvägen} est rapide, gelée et bordée de murs de neige.
+Le Värmland, c'est là que vit le rallye suédois. Les gens d'ici connaissent chaque mur de neige par son nom.
+Appuyez-vous sur les murs de neige si vous osez. Accrochez-en un et il vous recrache dans les arbres.
+
+## stage_fredriksberg | colour | normal
+C'est {Fredriksberg|sv-SE:Fredriksberg}, au fond de la forêt suédoise.
+Vers {Gravendal|sv-SE:Gravendal}, c'est étroit, rapide, et vraiment hivernal.
+Ces routes forestières sont rapides, mais les murs de neige sont hauts et les arbres tout près.
+Un vrai classique suédois. Terre gelée, neige profonde et vitesse spectaculaire.
+
+## stage_london | colour | high
+C'est Westminster ! Devant le Parlement, à fond.
+Du rallye devant Big Ben. Je n'aurais jamais cru dire ça à l'antenne.
+Le parc d'assistance est sur Horse Guards Parade. On ne pourrait pas l'inventer.
+Les rues de Londres sont bordées de barrières, et il n'y a aucun dégagement.
+Des carrefours serrés, de longues lignes droites et la Tamise juste à côté. Quelle spéciale.
+
+## stage_lousa | colour | normal
+C'est {Lousã|pt-PT:Lousã}, dans les montagnes du centre du Portugal.
+La {Serra da Lousã|pt-PT:Serra da Lousã}. Des routes forestières, des villages de schiste et des pentes raides.
+Ces routes portugaises sont la royauté du rallye. Étroites, sinueuses et absolument grisantes.
+Le public serait sur dix rangs sur ces routes. L'ambiance au Portugal, c'est autre chose.
+
+## stage_thierache | colour | normal
+C'est la Thiérache, tout au nord de la France. Des champs, des haies et des routes étroites.
+De Braye-en-Thiérache à Harcigny, ce sont de petites routes de campagne rapides.
+La Thiérache est célèbre pour ses églises fortifiées. Aujourd'hui, ce sont les virages qui nous intéressent.
+Étroit, bosselé et rapide. Le vrai pays du rallye national.
+Ces routes ont l'air tranquilles. Et puis on voit les fossés.
+
+## stage_erables | colour | normal
+Le chemin des Érables. Une petite route bordée d'érables, en Thiérache.
+C'est un chemin agricole étroit, et ces ornières emmènent la voiture où elles veulent.
+Une spéciale courte et sèche dans la campagne française. Pas le temps de respirer.
+
+## stage_chile | colour | normal
+Nous sommes dans la région du Biobío, au Chili. De la terre rapide à travers les forêts.
+La terre chilienne est rapide et fluide, entre pins et eucalyptus.
+Ces routes près de Concepción sont parmi les plus rapides du monde.
+
+## stage_catalunya | colour | normal
+C'est la Catalogne, en Espagne. Un asphalte lisse et des courbes rapides.
+Les routes catalanes, c'est comme un circuit, mais en beaucoup plus étroit.
+Sur ces routes, tout est une question de précision et de freinages très tardifs.
+
+## stage_corsica | colour | normal
+C'est la Corse. L'île aux dix mille virages.
+Près de Pietrosella, la route épouse la montagne au-dessus de la mer.
+L'asphalte corse est sinueux, étroit et sans fin. Un vrai test de rythme.
+Des rails, des falaises et une vue sur la Méditerranée. Surtout, ne la regardez pas.
+
+## stage_greece_wrc | colour | normal
+C'est Paleohori, en Grèce. Le pays rude et rocailleux de l'Acropole.
+De gros rochers, des ornières profondes et une chaleur écrasante. Une spéciale brutale.
+Ménagez la voiture ici, sinon vous ne verrez pas l'arrivée.
+
+## stage_kenya | colour | normal
+C'est le Kenya ! Le Safari Rally, dans la vallée du Rift près de Naivasha.
+Attention au fesh-fesh. Cette poussière fine cache des trous et des rochers.
+Dans les plaines, on partage parfois la spéciale avec des zèbres et des girafes.
+Le Safari est rude, rapide et imprévisible. D'abord survivre, ensuite aller vite.
+
+## stage_mexico | colour | normal
+C'est le Mexique, haut dans les montagnes près de León.
+En altitude, l'air est rare, et les moteurs le sentent.
+La terre mexicaine est meuble et rapide, au pays des cactus.
+
+## stage_panzerplatte | colour | normal
+C'est la Panzerplatte, sur un terrain militaire en Allemagne.
+Des dalles de béton faites pour les chars, bordées d'énormes rochers qu'on appelle les hinkelsteins.
+Touchez un hinkelstein et votre rallye est terminé. Ils ne bougent pas.
+La Panzerplatte est large, rapide et brutale. L'une des spéciales les plus effrayantes jamais tracées.
+
+## stage_arganil | colour | normal
+C'est {Arganil|pt-PT:Arganil}, un classique du rallye du Portugal.
+De la terre portugaise rapide dans les collines, et beaucoup d'histoire.
+Arganil accueille les meilleurs du monde depuis des décennies. C'est rapide et très technique.
+
+## stage_umea | colour | normal
+Nous sommes près d'{Umeå|sv-SE:Umeå}, dans le nord de la Suède. De la neige partout.
+{Sävar|sv-SE:Sävar} et {Brattby|sv-SE:Brattby}, la nouvelle maison du rallye de Suède. Un vrai hiver.
+Là-haut, les murs de neige sont énormes et les journées très courtes.
+
+## loc_thierache | lead | normal
+Nous sommes dans le nord de la France aujourd'hui, en Thiérache. Pays agricole, et petites routes très rapides !
+Bienvenue en Thiérache, dans le nord de la France. Routes étroites et gros fossés !
+C'est le nord de la France aujourd'hui. Le vrai pays du rallye national !
+
+## loc_chile | lead | normal
+Nous sommes au Chili aujourd'hui ! De la terre rapide dans les forêts du sud.
+Le Chili ! Grosse vitesse, grands arbres et longues courbes rapides !
+Bienvenue au Chili, où la terre est rapide et les forêts n'en finissent pas.
+
+## loc_spain | lead | normal
+Nous sommes en Espagne aujourd'hui ! La Catalogne, et un asphalte lisse et rapide.
+La Catalogne ! L'asphalte espagnol, et parmi la meilleure adhérence du rallye !
+Bienvenue en Espagne. C'est ici que brillent les spécialistes de l'asphalte.
+
+## loc_corsica | lead | normal
+La Corse ! L'île aux dix mille virages !
+Nous sommes en Corse aujourd'hui. Asphalte sinueux, falaises et la mer.
+Bienvenue en Corse. Si vous aimez les virages, vous allez adorer.
+
+## loc_kenya | lead | high
+Nous sommes au Kenya ! Le Safari Rally ! On ne fait pas plus sauvage !
+Bienvenue en Afrique, et sur le légendaire Safari Rally !
+C'est le Kenya aujourd'hui. Des pistes cassantes, de grandes plaines, et peut-être quelques zèbres !
+
+## loc_mexico | lead | normal
+Nous sommes au Mexique ! Haute altitude, terre meuble et beaucoup de chaleur.
+Bienvenue au Mexique, tout là-haut dans les montagnes du Guanajuato.
+Le Mexique aujourd'hui. L'air est rare, et la terre est meuble.
+
+## loc_germany | lead | normal
+Nous sommes en Allemagne aujourd'hui, sur la Panzerplatte. Du béton, des rochers et de la pure terreur !
+Bienvenue en Allemagne, sur l'une des spéciales les plus redoutées au monde.
+C'est l'Allemagne. Des routes de chars et des rochers géants. Qu'est-ce qui pourrait mal tourner ?
+
+## loc_italy | lead | normal
+Nous sommes en Italie aujourd'hui ! De la terre, du soleil et de superbes routes.
+Bienvenue en Italie. De la terre rugueuse et beaucoup de passion.
+C'est l'Italie, et les routes ici sont aussi spectaculaires que le paysage.

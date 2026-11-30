@@ -1,0 +1,304 @@
+# Chiacchierate che si adattano al momento: il ritmo, un'uscita, il meteo, l'ora, il luogo, la macchina.
+
+# ---- un ritmo tranquillo
+## scene not_woken_up | slow
+L: Guidano come se non si fossero ancora svegliati.
+C: Forse hanno bisogno di un caffè, Alessio.
+L: Oh, un caffè lo prenderei anch'io. Un cappuccino, per favore.
+C: Ah! Facciamo due. Bene, andiamo avanti.
+
+## scene extra_shot | slow
+L: Sembra che siano appena usciti dal letto, Isabella.
+C: Qualcuno gli porti un caffè.
+L: Un doppio. Bello ristretto.
+C: Un doppio ristretto, Alessio. E poi guardiamo.
+
+## scene sunday_drive | slow
+C: È una gita della domenica, Alessio.
+L: Una bella gita della domenica. Cestino da picnic dietro.
+C: Pane, salame, tutto quanto.
+L: Adesso ho fame. Guardiamo il cronometro, va'.
+
+## scene sightseeing | slow
+L: Isabella, credo che stiano facendo i turisti.
+C: Si godono il panorama, Alessio. Non possiamo biasimarli.
+L: Credi che si siano fermati per le foto?
+C: Non ancora. Dagli una curva o due.
+
+## scene tidy | slow
+L: Non il passaggio più veloce che abbiamo visto oggi.
+C: No, ma è pulito.
+L: Pulito va bene.
+C: Pulito ti porta al traguardo, Alessio. Veloce ti porta in classifica.
+
+## scene safety_first | slow
+C: Stanno giocando sul sicuro, Alessio.
+L: Prima la sicurezza. La velocità... dopo.
+C: Molto dopo, a quanto pare.
+L: Isabella! Cattiva. Giusta, ma cattiva.
+
+## scene grandma | slow
+L: Mia nonna sarebbe fiera di questo ritmo, Isabella.
+C: Tua nonna va forte?
+L: È terrificante, in realtà.
+C: Allora non credo sia un complimento, Alessio.
+
+## scene start_somewhere | slow
+C: Sai, tutti cominciano da qualche parte.
+L: Io ho cominciato in un fosso.
+C: Come tutti noi, Alessio.
+L: Alcuni più di una volta.
+
+## scene lullaby | slow
+L: Se questo passaggio avesse una colonna sonora, Isabella, quale sarebbe?
+C: Qualcosa di dolce. Una ninna nanna?
+L: Ah! Non farti sentire.
+C: Sono troppo impegnati per ascoltare. Spero.
+
+## scene made_tea | slow
+C: Dall'ultimo intermedio ho avuto il tempo di farmi un caffè.
+L: Ne hai fatto uno anche per me?
+C: No, Alessio.
+L: Allora sto dalla parte del pilota.
+
+## scene scenic_route | slow
+L: Hanno preso la strada panoramica, Isabella.
+C: C'è una sola strada, Alessio.
+L: Allora la stanno prendendo in modo panoramico.
+C: È un modo di dirlo.
+
+# ---- veloce
+## scene had_their_coffee | fast
+L: Qualcuno stamattina ha preso il caffè!
+C: Più di uno, a quanto pare, Alessio.
+L: Voglio quello che hanno preso loro.
+C: Tu ne hai già bevuti quattro.
+
+## scene edge_of_seat | fast
+C: Sono sul bordo della sedia, Alessio.
+L: Anch'io. Per poco non cadevo.
+C: Calma. Uno di noi deve restare professionale.
+
+## scene tell_your_friends | fast
+L: Isabella, questo va fortissimo.
+C: È il tipo di passaggio che racconti agli amici.
+L: Gli sto scrivendo adesso.
+C: Alessio, metti giù il telefono.
+
+## scene i_said_so | fast
+C: Stamattina avevo detto che oggi qualcuno sarebbe andato forte.
+L: È vero. Io avevo detto che avrebbe piovuto.
+C: E?
+L: Parliamo d'altro.
+
+## scene breathe | fast
+L: Mi batte forte il cuore, Isabella.
+C: Respira, Alessio. Dentro e fuori.
+L: Non riesco a respirare. Sono troppo veloci!
+
+## scene rocket | fast
+L: Quella macchina è un razzo, Isabella.
+C: Con un pilota molto coraggioso.
+L: Houston, abbiamo un tempo veloce.
+C: Non portiamo sfortuna, Alessio.
+
+## scene goosebumps | fast
+C: Ho la pelle d'oca, Alessio.
+L: È la cabina fredda.
+C: È la guida, Alessio.
+L: Un po' tutte e due.
+
+# ---- dopo un'uscita
+## scene the_trees_win | crash
+L: Spero che quella macchina sia assicurata, Isabella.
+C: Io spero che lo siano gli alberi, Alessio.
+L: Gli alberi vincono sempre.
+C: Ogni singola volta.
+
+## scene long_night | crash
+C: Qualcuno passerà una lunga notte all'assistenza.
+L: I meccanici la adoreranno.
+C: Biscotti e un martello molto grande.
+L: E tanto nastro adesivo.
+
+## scene tape | crash
+L: Secondo te un po' di nastro adesivo lo sistema, Isabella?
+C: Alessio, nel rally il nastro adesivo sistema tutto.
+L: Tutto?
+C: Quasi. Nastro adesivo e ottimismo.
+
+## scene not_on_air | crash
+L: Cosa avrà detto il navigatore dopo questa, Isabella?
+C: Niente che si possa ripetere in diretta, Alessio.
+L: Giusto. Giustissimo.
+
+## scene three_times | crash
+L: Isabella, ti è mai successa una cosa così?
+C: Una volta. Beh, forse tre.
+L: Solo tre?
+C: Tre filmate, Alessio.
+
+## scene character | crash
+L: Addio a quella bella vernice.
+C: Era una bella vernice, Alessio.
+L: I graffi sono carattere, Isabella.
+C: Allora adesso quella macchina ha un sacco di carattere.
+
+## scene deep_breath | crash
+C: Respiro profondo, tutti in quella macchina.
+L: E tutti in questa cabina.
+C: Parla per te, Alessio. Io sono calmissima.
+L: Hai rovesciato il caffè, Isabella.
+
+# ---- il meteo
+## scene snowman | snow
+L: Isabella, facciamo un pupazzo di neve dopo la diretta?
+C: Solo se gli mettiamo il casco.
+L: Affare fatto. E un piccolo volante.
+C: Sei adorabile, Alessio.
+
+## scene hot_chocolate | snow
+C: Con questo tempo voglio una cioccolata calda.
+L: Con la panna?
+C: Ovviamente, Alessio.
+L: La metto in nota spese.
+
+## scene studded_sneakers | snow
+L: Ma come fanno a stare in strada con questo, Isabella?
+C: Gomme chiodate, Alessio. Piccole punte di metallo.
+L: Le posso avere per le scarpe da ginnastica?
+C: Per favore, no.
+
+## scene soggy_sandwich | rain
+L: Sono contento che siamo al chiuso, Isabella.
+C: Pensa ai commissari là fuori con gli ombrelli.
+L: E i loro panini fradici.
+C: Niente di peggio di un panino fradicio, Alessio.
+
+## scene wipers | rain
+C: I tergicristalli faranno gli straordinari.
+L: Come il mio cervello per stare dietro a questa prova.
+C: Il tuo cervello sta bene, Alessio. Più o meno.
+
+## scene milan_fog | fog
+C: Nebbia, Alessio. Ti sentirai a casa.
+L: La nebbia di Milano è diversa, Isabella.
+C: In che senso?
+L: È più elegante.
+
+## scene horror_movie | fog
+C: Fa un po' paura là fuori, con questa nebbia.
+L: Come un film dell'orrore.
+C: Con le macchine da rally al posto dei mostri.
+L: Le macchine da rally fanno più paura.
+
+# ---- l'ora del giorno
+## scene you_snore | night
+L: Si fa tardi stasera, Isabella.
+C: Sono sveglissima, Alessio. Il rally fa questo effetto.
+L: Io ho fatto un pisolino a pranzo.
+C: Lo so. Russi.
+
+## scene night_movie | night
+C: Adoro le prove in notturna. I fari che tagliano gli alberi.
+L: Sembra un film.
+C: Un film dove l'eroe guida fortissimo al buio.
+L: Il mio genere preferito.
+
+## scene three_breakfasts | morning
+L: Prova del mattino, Isabella. Hai fatto colazione?
+C: Caffè e cornetto, Alessio.
+L: Io un cornetto. E una brioche. E un cappuccino.
+C: Sono tre colazioni, Alessio.
+
+## scene aperitivo | evening
+L: Isabella, è quasi l'ora dell'aperitivo.
+C: Dopo la diretta, Alessio.
+L: Due olive?
+C: Dopo la diretta.
+
+# ---- il luogo
+## scene cinnamon_buns | sweden
+L: La Svezia, Isabella. Hai assaggiato le girelle alla cannella?
+C: Troppe, Alessio. Davvero troppe.
+L: Esiste "troppe"?
+C: Non proprio, no.
+
+## scene sheep | wales
+L: Isabella, quante pecore staranno guardando questa prova?
+C: In Galles? Migliaia, Alessio.
+L: Fanno il tifo?
+C: Più che altro masticano.
+
+## scene casino | montecarlo
+L: Monte Carlo, Isabella! Un giro al casinò dopo la diretta?
+C: Preferisco scommettere sul rally.
+L: Su chi scommetteresti?
+C: Su chi ha scelto le gomme giuste, Alessio.
+
+## scene gyros | greece
+L: La Grecia, Isabella. Pensa al cibo.
+C: Pesce alla griglia, olive, un'insalata in riva al mare.
+L: E un bel piatto di gyros.
+C: Alessio, torni sempre al cibo.
+
+## scene sights | london
+L: Rally a Londra, Isabella! Chi l'avrebbe mai detto?
+C: Chissà se i piloti stanno spuntando i monumenti.
+L: Big Ben, il Tamigi, una siepe.
+C: Speriamo non la siepe, Alessio.
+
+## scene custard_tarts | portugal
+L: Il Portogallo, Isabella. Hai assaggiato i pastéis de nata?
+C: Assolutamente. Una delizia.
+L: Ne mangerei una dozzina.
+C: Dovresti smaltirli in prova, Alessio.
+
+## scene giraffe | kenya
+L: Il Kenya, Isabella. Vedremo una giraffa?
+C: Forse. Sono alte. Ci vedranno prima loro.
+L: Immagina una giraffa che guarda un rally.
+C: Avrebbe il posto migliore.
+
+## scene tacos | mexico
+C: Il Messico, Alessio. So a cosa stai pensando.
+L: Tacos.
+C: Tacos.
+L: Dopo la diretta. Promesso.
+
+## scene ten_thousand | corsica
+C: La Corsica. Diecimila curve, dicono.
+L: Qualcuno le ha contate?
+C: Qualcuno ci ha provato. Gli è girata la testa.
+
+## scene casa_nostra | italy
+L: Si corre in Italia, Isabella! Siamo a casa!
+C: Pasta, pizza, gelato.
+L: E rally!
+C: In quest'ordine?
+L: Prima il rally. Poi la pasta. Poi ancora rally.
+
+## scene alsace_wine | alsace
+L: L'Alsazia, Isabella. Famosa per il vino.
+C: Non per i piloti. Non prima di stasera.
+L: Certo. Per ora solo acqua.
+C: Molto saggio, Alessio.
+
+# ---- la macchina
+## scene monsters | groupb
+L: Il Gruppo B, Isabella. Queste macchine erano pazze.
+C: Mostri, Alessio. Veri mostri.
+L: Ne guideresti una?
+C: Una volta. Con molta attenzione. Con gli occhi ben aperti.
+
+## scene lancia_pride | groupa
+C: La Delta, Alessio. Mi vengono i brividi.
+L: I poster in camera?
+C: Tutti quanti, Alessio.
+L: Anch'io. Proprio accanto ai dinosauri.
+
+## scene go_kart | rally4
+L: Piccola macchina, grande cuore, Isabella.
+C: Queste piccole sono così divertenti.
+L: È un kart con le portiere.
+C: È davvero la descrizione perfetta.

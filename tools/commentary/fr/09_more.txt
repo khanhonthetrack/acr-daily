@@ -1,0 +1,216 @@
+# Encore des phrases parmi les plus entendues, pour qu'une longue soirée de WATCH n'entende pas toujours les mêmes.
+
+## filler_drive | lead | normal
+Ils passent par le chas d'une aiguille ici.
+Gros engagement sur cette bosse.
+La voiture travaille dur, et le pilote aussi.
+Regardez cette trajectoire. Du manuel.
+Pas beaucoup de place là-dehors, et ils prennent tout.
+Précis. Très précis.
+Ça balaie les courbes maintenant.
+La route se rétrécit ici. Doucement.
+Un pilotage plein d'assurance entre les arbres.
+Un changement de direction rapide, et parfaitement géré.
+Ils sont totalement engagés maintenant.
+Équilibrée à l'accélérateur dans celui-là.
+Un point de freinage parfaitement dosé.
+Entrée et sortie de virage en un éclair.
+Ils dansent avec la limite ici.
+Un petit levé de pied, et on remet.
+La voiture flotte sur les bosses.
+Des mains sûres dans un passage délicat.
+Le rythme est implacable.
+Ça a l'air fluide d'ici. Je parie que ça s'agite là-dedans.
+Juste à la limite de l'adhérence.
+Ils lisent la route à merveille.
+Un super rythme entre les bois.
+Engagés dans le long droite.
+Ça va vite dans les enchaînements.
+La voiture a l'air complètement chez elle ici.
+Courageux dans le gauche rapide.
+Ils donnent tout maintenant.
+Doux au volant, agressif à l'accélérateur.
+Une sortie bien propre.
+Une glissade tenue dans la longue courbe.
+Déjà bien placée pour le virage suivant.
+Les annonces du copilote doivent être parfaites.
+D'ici, tous les virages se ressemblent. Ce n'est pas le cas.
+Ils attaquent vraiment cette section.
+Ils ne lâchent pas un centimètre.
+Engagés, mais contrôlés. Magnifique.
+Les suspensions absorbent tout ici.
+On monte les rapports, et c'est parti.
+Ils sont parfaitement dans le bon rythme maintenant.
+
+## colour_chat | colour | normal
+Ce que les gens ne voient pas, c'est la fatigue dans les bras après une longue spéciale.
+En voiture de rallye, on est toujours un peu de travers. La question, c'est de combien.
+Un copilote m'a dit un jour : si tu vois le virage, tu es déjà en retard.
+Je pense toujours que les meilleurs passages paraissent lents de l'intérieur.
+Ces voitures sont réglées dures. Chaque bosse vous traverse la colonne vertébrale.
+Vous savez ce qui gagne des rallyes ? Ne pas faire deux fois la même erreur.
+C'est drôle. Plus on va vite, plus il faut être calme.
+Quand tout se passe bien, on ne se souvient même pas d'avoir roulé la spéciale.
+Les jours où ça va, la voiture fait partie de vous.
+La force mentale compte autant que le pilotage dans ce sport.
+J'ai toujours dit que le chrono est le juge le plus honnête du sport.
+Chaque spéciale a sa personnalité. Celle-ci est un peu grincheuse.
+Les meilleurs pilotes sentent quand l'adhérence va partir.
+On sous-estime à quel point on utilise ses oreilles dans une voiture de rallye.
+Il faut faire confiance à la voiture, aux notes, et à soi-même.
+Je chantais dans la voiture pour rester détendue. Mon copilote détestait ça.
+On ne peut pas faire semblant d'être engagé. Le chrono voit tout.
+Si on surpilote, la voiture vous le dit. En général avec une haie.
+La différence entre un bon passage et un grand passage ? À peu près trois virages.
+Il y a toujours un freinage auquel on pense toute la nuit.
+Quand on réussit un saut, c'est la meilleure sensation du monde.
+Ne faites jamais confiance à une flaque en spéciale. Jamais.
+Un pilote courageux sait quand lever le pied. Ça, c'est le vrai courage.
+Honnêtement, certaines de ces routes feraient peur au pas.
+Le bruit des cailloux sous la caisse. De la musique pour un fan de rallye.
+Ce sont les petits détails qui font la différence. Freiner un mètre plus tard, tourner une fraction plus tôt.
+Le rallye m'a appris que la route ne ment jamais.
+Si on pense au classement pendant la spéciale, on est déjà plus lent.
+J'ai passé une heure dans un fossé à attendre une dépanneuse. Plus jamais.
+La spéciale parfaite n'existe pas. Juste des moins imparfaites.
+Chaque virage prépare le suivant. On en rate un, on en paie trois.
+Le rallye, c'est du chaos contrôlé. L'accent est sur contrôlé.
+On croirait que ça devient plus facile avec l'expérience. Non. On devient juste plus rapide.
+J'adore la façon dont ce sport récompense le courage et punit l'arrogance.
+Je dirais que la moitié du rallye se passe dans la tête.
+C'est ce que j'aime dans la daily. Tout le monde peut être un héros, le temps d'une spéciale.
+
+## switch_car | lead | normal
+Une autre voiture à regarder maintenant.
+On change et on rejoint cet équipage.
+Allons sur ce passage, il est bien lancé.
+Une autre voiture. Voyons la vitesse.
+Passons faire un tour avec cet équipage.
+Voici un autre passage à savourer.
+Place à une autre voiture. Voyons ce qui se passe.
+Et maintenant, regardons-en une autre.
+Reprenons l'action avec cette voiture.
+
+## launch | lead | high
+Et c'est parti dans un nuage de poussière !
+Ça quitte la ligne et ça vole !
+Et c'est parti ! Un départ plein de vie !
+Parti comme une fusée !
+Et c'est parti ! Voilà l'engagement !
+Ça part, et c'est lancé dans la spéciale !
+Et c'est parti ! Chaque seconde compte !
+Départ net, sans bavure !
+Et c'est parti ! Accrochez-vous !
+Et ça part vers le premier virage !
+
+## split_fastest_small | lead | high
+Un poil devant à l'intermédiaire !
+Vert à l'intermédiaire, le temps du leader est menacé !
+Juste devant ! Formidable !
+Du bon côté du chrono à l'intermédiaire !
+Une fraction plus rapide ! Ça devient intéressant !
+Du vert à l'écran à l'intermédiaire !
+Devant à l'intermédiaire ! Le passage du jour est possible !
+
+## split_close | lead | high
+Presque rien à l'intermédiaire !
+Si proche à l'intermédiaire, c'est presque vert !
+À quelques dixièmes à l'intermédiaire !
+À peine rouge ! On pousse !
+Un tout petit écart, toujours bien en vie !
+Juste derrière, mais ça peut encore passer au vert !
+Un cheveu de retard. Si serré !
+
+## split_down_small | lead | normal
+Deux secondes de retard. Toujours un bon passage.
+Légèrement derrière. Rien d'inquiétant pour l'instant.
+Pas tout à fait à l'intermédiaire. Un peu de temps à trouver.
+Un écart modeste à l'intermédiaire.
+Un peu de rouge. Il reste beaucoup de spéciale.
+Derrière, mais bien placé.
+
+## split_down_med | lead | normal
+Quelques secondes de perdues à l'intermédiaire.
+Du temps envolé à l'intermédiaire.
+Pas un super intermédiaire. Des secondes perdues.
+Un petit trou à l'intermédiaire maintenant.
+Plusieurs secondes de retard à l'intermédiaire.
+Ça glisse un peu à l'intermédiaire.
+Quelques secondes de retard. De quoi revenir ?
+
+## finish_fastest | lead | peak
+Ils l'ont fait ! En tête du classement !
+Le meilleur temps du jour ! Un pilotage sensationnel !
+Le plus rapide de tous ! Quelle spéciale !
+Nouveau meilleur temps ! Brillant du début à la fin !
+Le classement a un nouveau leader ! Magnifique !
+Meilleur temps ! Un passage dont on se souviendra !
+Ils ont battu tout le monde ! Meilleur temps !
+Le plus rapide ! Le passage du jour, sans discussion !
+
+## finish_podium | lead | high
+C'est un temps de top trois ! Très joli !
+Sur le podium aujourd'hui ! Bien piloté !
+Un passage brillant, et c'est top trois !
+La ligne est franchie, et c'est une place sur le podium !
+Un temps de podium ! Ils vont avoir le sourire !
+Podium ! Un passage plein de classe !
+
+## finish_top10 | lead | normal
+Dans le top dix ! Joli passage !
+Un temps de top dix. Ils prendront.
+Dans le top dix. Pilotage solide.
+C'est un top dix ! Bien joué.
+Top dix au classement. Bien piloté.
+Top dix ! Un passage dont on peut être content.
+
+## finish_mid | lead | normal
+La ligne est franchie. Du solide.
+C'est l'arrivée. Un passage correct.
+La ligne est franchie, la voiture entière.
+Terminé. Pas le plus rapide, mais propre.
+À la maison. Milieu de classement.
+C'est une arrivée. Un pilotage raisonnable.
+
+## stop | lead | peak
+Oh, ils s'arrêtent en spéciale !
+Oh non, la voiture ne bouge plus !
+Ils sont immobilisés !
+Arrêtés ! Quelque chose s'est mal passé !
+Oh là là, ils sont arrêtés !
+Oh ! Plantés en pleine spéciale !
+Oh non, ils sont coincés là-bas !
+
+## moving_again | lead | high
+Ils bougent à nouveau !
+Et ça repart ! Bien !
+Ça repart ! Ils n'abandonnent pas !
+De retour en action ! Allez !
+Ça repart ! Voilà l'esprit !
+
+## waiting | lead | calm
+Personne en spéciale pour le moment. On revient vite avec la prochaine voiture.
+Un moment calme. Voyons où on en est.
+Personne ne roule, mais quelqu'un finit toujours par arriver.
+La spéciale se repose un instant. Pas pour longtemps, je pense.
+On attend que le prochain équipage arrive au départ.
+C'est devenu calme. Le classement vaut quand même le coup d'œil.
+Un trou entre deux voitures. Il y a de quoi parler.
+Un moment de paix sur la spéciale.
+On reprendra la prochaine voiture dès son départ.
+
+## colour_studio | colour | normal
+J'aimerais savoir ce que le leader a mangé ce matin. Ce temps est ridicule.
+Regardez ces écarts. Quelqu'un a trouvé un secret dans la partie centrale.
+Les meilleurs passages aujourd'hui ont un point commun : pas de grosse erreur.
+C'est incroyable comme le haut du classement est serré.
+On voit que cette spéciale récompense le courage. Regardez les meilleurs temps.
+Ces temps de tête ne sont pas de la chance. C'est de l'engagement pur.
+La daily réserve toujours une surprise ou deux.
+Un bon temps aujourd'hui, tout se joue dans la deuxième moitié.
+Je pense qu'il reste encore un dixième ou deux à aller chercher pour quelqu'un.
+Le classement a l'air figé, mais je l'ai vu changer en un instant.
+Quelqu'un là-dehors regarde ça et prépare son passage de demain.
+J'adore regarder ces chiffres. Chaque dixième raconte une histoire.
+On voit qui a pris des risques et qui a joué la sécurité.
+La régularité est sous-estimée. Un bon passage sans erreur va loin.

@@ -98,7 +98,7 @@ SCREAM_GAP_S = 25.0
 # a laugh from the other one after a funny line (bank 'fun': 12_funny.txt, funny_drive, colour_funny), after a chat's
 # last line
 LAUGH_P, SCENE_LAUGH_P = 0.45, 0.4
-LAUGHING = re.compile(r'^\W*(ha|he|bwa)', re.I)   # (a line that is a laugh already: no laugh at it)
+LAUGHING = re.compile(r'^\W*(ha|he|bwa|ah|ih|あは|はは|ふふ|わは|へへ)', re.I)   # (a laugh already: no laugh at it)
 SEASON_WELCOME_P = 0.5            # in its season (Christmas, the new year, Halloween), the welcome said for it
 CALLBACK_P = 0.5                  # a running joke that can come back now, before any other chat
 LEADER_P = 0.6                    # the studio's board: the day's #1 by name, when their line is recorded
@@ -130,7 +130,8 @@ CAPTION_LINGER_S = 0.9            # a caption stays this long after its line
 HOLD_PRIO = 5                     # a line this important holds WATCH's AUTO cut to another car while said
 REPLAY_END_S = 15.0               # a REPLAY held at its end (the finish line): still said this long (the finish call)
 REPLAY_JUMP_MS = 1500.0           # a REPLAY's clock this far off the wall clock between two looks: moved (a jump, a seek)
-LIVE_WORD = re.compile(r'\blive\b', re.I)   # (a line that says it's live: not over a replay)
+LIVE_WORD = re.compile(r'\blive\b|\ben direct\b|\bin diretta\b|生中継|生放送|ライブ', re.I)   # (a line that says
+#                                                                     it's live, in any language: not over a replay)
 WELCOME_AGAIN_S = 600.0          # welcomed this recently: a new WATCH (TV's move to the other daily) isn't again
 _welcomed_at = -1e9
 
@@ -839,10 +840,15 @@ class Booth:
 
     def _asks_her(self, line):
         """A line of Davis's asking Sonia something, by name."""
-        if line.get('v', 'lead') != 'lead' or '?' not in (line.get('t') or ''):
+        t = line.get('t') or ''
+        if line.get('v', 'lead') != 'lead' or not ('?' in t or '？' in t):
             return False
         name = self.bank.label('colour').title() if self.bank is not None else 'Sonia'
-        return name not in ('Analysis', 'Commentary') and re.search(r'\b%s\b' % re.escape(name), line['t']) is not None
+        if name in ('Analysis', 'Commentary'):
+            return False
+        if not name.isascii():                           # (ナナミ: no word boundaries in Japanese)
+            return name in t
+        return re.search(r'\b%s\b' % re.escape(name), t, re.I) is not None
 
     def _next(self, now):
         self.pending = [p for p in self.pending if p['exp'] > now]
@@ -1104,12 +1110,27 @@ def view_of(w, now):
 _booth = None
 
 
+def lang_of_app():
+    """The commentary's language: the app's own, when it has been recorded (commentary/<lang>/bank.json), else
+    English (the user, 30 Nov 2026: "the same style commentary for all remaining languages ... a few languages first")."""
+    try:
+        from . import i18n
+        code = i18n.lang()
+    except Exception:
+        code = 'en'
+    return code if os.path.exists(os.path.join(DIR, code, 'bank.json')) else 'en'
+
+
 def booth(a=None):
     global _booth
+    code = lang_of_app()
+    if _booth is not None and _booth.bank is not None and _booth.bank.lang != code:
+        _booth.stop()                                    # (the app's language changed: the other pair in the booth)
+        _booth.bank = Bank(code)
+        _booth.reset(None)
     if _booth is None:
         from . import settings
-        bank = Bank('en')
-        _booth = Booth(bank, Player(), History(os.path.join(settings.DIR, 'commentary-heard.json')))
+        _booth = Booth(Bank(code), Player(), History(os.path.join(settings.DIR, 'commentary-heard.json')))
     return _booth
 
 

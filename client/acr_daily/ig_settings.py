@@ -99,7 +99,9 @@ def commentary_panel(a):
     o = commentator.opts(a.s)
     vol = min(COMMENTARY_VOLUMES, key=lambda v: abs(v - o['volume']))
     return panel(_('Commentary'),
-                 setting(_('Commentators in WATCH'), _('Davis and Sonia call the stage while you watch (English).'),
+                 setting(_('Commentators in WATCH'), _('Two commentators call the stage while you watch, in your '
+                                                      'language when it has them (English, French, Italian, '
+                                                      'Japanese), else in English.'),
                          switch('comm_on', o['on'])),
                  setting(_('Words on screen'), _('What they say, at the bottom of the broadcast.'),
                          switch('comm_text', o['text'])),

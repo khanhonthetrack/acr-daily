@@ -1,0 +1,213 @@
+# Dove, su cosa, con che tempo: detto una volta dopo il benvenuto.
+
+## loc_montecarlo | lead | normal
+Siamo sulle montagne sopra Monte Carlo, e queste strade hanno visto passare delle leggende.
+Monte Carlo! Tornanti, strapiombi, e pochissimo margine d'errore.
+Il Monte. Strade strette, precipizi e curve che non finiscono mai.
+Benvenuti nelle Alpi Marittime. Le prove del Monte Carlo sono la leggenda del rally.
+Oggi è Monte Carlo. Il glamour sul porto, il terrore in montagna.
+Strade famose sopra Monaco. Tortuose, tecniche e assolutamente spietate.
+La terra del colle di Turini. Se questi muri potessero parlare, urlerebbero.
+Monte Carlo, dunque. Un errore qui e la vista te la godi dal basso, da molto lontano.
+In alto sopra Monaco. Ogni tornante è un'occasione per guadagnare, o per fare una brutta figura.
+Il Monte oggi. Guardrail vicini, burroni profondi, e un cronometro senza pietà.
+
+## loc_sweden | lead | normal
+La Svezia! Muri di neve, ghiaia ghiacciata e velocità incredibili.
+Oggi è Svezia. Ci si appoggia ai muri di neve, ma senza esagerare.
+Benvenuti nelle foreste ghiacciate della Svezia. Vero rally invernale.
+La Svezia, dove i muri di neve sono tuoi amici, finché non lo sono più.
+Siamo in Svezia. Gomme chiodate, aria gelida e a tutto gas tra gli alberi.
+Le foreste svedesi oggi. È veloce, è freddo, ed è bellissimo.
+La Svezia! Qui l'aderenza è una voce di corridoio. I coraggiosi voleranno.
+Benvenuti in Svezia, uno dei rally più veloci in assoluto. Non battete le palpebre.
+È la Svezia. Il controllo della macchina è tutto, e i muri di neve tengono il punteggio.
+
+## loc_wales | lead | normal
+Il Galles! Foreste, fango e le strade sterrate più belle del mondo.
+Benvenuti nelle foreste gallesi. Rally britannico classico, e probabilmente un po' umido.
+Oggi è Galles. Veloce, scorrevole, e gli alberi sono davvero vicinissimi.
+Siamo in Galles. Queste prove sono un passaggio obbligato per ogni pilota di rally.
+Rally vecchia scuola nelle foreste del Galles. Si sente quasi il profumo dei pini.
+Le foreste gallesi. Strette, veloci e scivolose. Spettacolo puro.
+Il Galles! Dossi ciechi, e alberi molto pazienti.
+Prove gallesi oggi. Se non piove, sta per piovere.
+
+## loc_greece | lead | normal
+La Grecia! Sassi, caldo e polvere. L'Acropoli del rally.
+Benvenuti in Grecia. Queste strade di montagna trovano qualsiasi punto debole.
+Oggi è Grecia. Sassosa, dura, implacabile. Prove spacca-macchine.
+Siamo sulle montagne greche. Caldo, pietre e panorami spettacolari.
+La Grecia, dove le pietre tagliano e le strade sono dure. Bisogna trattare bene la macchina.
+Le prove greche oggi. Tratti lenti e sassosi, poi allunghi a tutto gas sui crinali.
+Sterrato greco oggi. Polveroso, sassoso, e meravigliosamente vecchia scuola.
+È la Grecia. Abbiate cura della macchina, perché le rocce non lo faranno.
+
+## loc_alsace | lead | normal
+L'Alsazia oggi! Vigneti, villaggi e asfalto che tiene.
+Benvenuti in Alsazia. Stradine strette, curvoni veloci e qualche cordolo cattivo.
+È l'Alsazia. Il rally su asfalto nella sua versione più tecnica.
+Siamo in Alsazia. Campagna bellissima, pochissimo spazio. Prendi male un cordolo ed è finita.
+Le prove alsaziane. Strade strette tra boschi e vigneti. Assolutamente fantastico.
+Benvenuti in Alsazia, dove la precisione è tutto e i muri non perdonano.
+Oggi è Alsazia. Servono buoni freni, nervi saldi e una buona memoria.
+Benvenuti nei Vosgi, in Alsazia. Veloce, tortuoso e assolutamente affascinante.
+
+## loc_london | lead | high
+Londra! Rally per le strade della capitale. Chi l'avrebbe mai detto?
+Oggi siamo a Londra. Davanti ai monumenti a una velocità ridicola.
+È Londra! Barriere, marciapiedi e qualche edificio piuttosto famoso.
+Benvenuti in città. Il rally di Londra, dove il giro turistico è velocissimo.
+Londra oggi! Attenzione al gradino. Anzi, attenzione alle barriere.
+Rally nel cuore di Londra. I turisti non hanno mai visto niente del genere.
+
+## loc_portugal | lead | normal
+Il Portogallo! {Lousã|pt-PT:Lousã}, le foreste e le colline. Il cuore del rally.
+Benvenuti in Portogallo. Queste colline hanno ospitato alcuni dei rally più grandi di sempre.
+Oggi è {Lousã|pt-PT:Lousã}, in Portogallo. Veloce, tortuosa, e il pubblico impazzirebbe.
+Siamo sulle colline portoghesi. Vera terra di rally.
+Il Portogallo oggi! Queste prove sono entrate nella leggenda.
+
+## loc_generic | lead | normal
+Che posto per fare rally. Vediamo come se la cavano gli equipaggi.
+Una gran bella prova oggi. Veloce, tecnica e piena di sorprese.
+Questa prova ha un po' di tutto. Tratti veloci, tratti lenti, e tratti da paura.
+Una vera prova di rally oggi. Su queste strade non ci si può nascondere.
+Una prova che premia il ritmo. Quando trovi il flusso, è magia.
+Sulla cartina, la prova di oggi sembra innocente. Credetemi, non lo è.
+Una bella prova per la daily. Abbastanza corta per attaccare, abbastanza lunga per sbagliare.
+Una prova impegnativa oggi. Servirà concentrazione in ogni istante.
+
+## surf_gravel | colour | normal
+Oggi è sterrato, quindi l'aderenza cambia di continuo. Bisogna leggere la strada.
+Ghiaia smossa là fuori. Le prime macchine puliscono, ma resta scivoloso.
+Sterrato, quindi aspettiamoci tanti traversi. Ma non troppi.
+Sullo sterrato bisogna essere pazienti con il gas. Se le ruote pattinano, non si va da nessuna parte.
+Le prove su sterrato sono tutta una questione di fluidità. Far girare la macchina presto, e portare velocità.
+Fondo smosso oggi. I punti di frenata arrivano prima di quanto si pensi.
+Ghiaia, solchi e sassi. Fuori dai fossi e andrà tutto bene.
+Sullo sterrato la traiettoria è tutto. Trova la parte pulita e restaci.
+Una giornata su sterrato. Si può andare di traverso, ma ogni traverso costa un po' di tempo.
+Rally su sterrato, vecchia scuola. La butti dentro, la riprendi, e via di nuovo.
+
+## surf_tarmac | colour | normal
+È asfalto, quindi velocità alte e margini minimi.
+Asfalto oggi. Aderenza, aderenza e ancora aderenza, finché all'improvviso non ce n'è più.
+Sull'asfalto è tutta una questione di precisione. Bisogna centrare la corda ogni volta.
+Le prove su asfalto puniscono i piccoli errori. Una ruota fuori traiettoria e sei nel paesaggio.
+È asfalto. Attenzione alla ghiaia portata in strada da chi taglia le curve.
+Sull'asfalto il tempo si guadagna in frenata. Tardi e forte, ma non troppo tardi.
+Sull'asfalto la macchina sembra incollata alla strada. È proprio lì che morde.
+Rally su asfalto. Traiettorie pulite, grandi velocità, e muri molto solidi.
+Sull'asfalto ogni decimo conta. Qui non puoi nascondere un errore.
+
+## surf_snow | colour | normal
+Neve e ghiaccio oggi. Chiodi montati, e tenetevi forte.
+È una prova innevata. Usate i muri di neve, ma non fidatevi.
+Sulla neve si scivola sempre un po'. Il segreto è scivolare nella direzione giusta.
+Neve oggi. L'aderenza va e viene, servono mani delicate.
+Ghiaccio e neve. Un comando sbagliato e diventi un passeggero.
+È rally invernale. Bellissimo da guardare, terrificante da guidare.
+Sulla neve conta tutto lo slancio. Se lo perdi, non lo ritrovi più.
+La neve. Il fondo più bello del rally, e il più traditore.
+
+## wx_rain | colour | normal
+È bagnato là fuori. L'aderenza sarà preziosa.
+Pioggia oggi, serve prudenza. L'aquaplaning è un rischio reale.
+Piove. Meno visibilità, meno aderenza, più nervosismo.
+Strade bagnate. Tutto succede un po' più lentamente, e molto più all'improvviso.
+La pioggia trasforma tutto in una lotteria. Alcuni la adorano, i più la odiano.
+Sul bagnato la dolcezza è tutto. Un comando brusco e sei fuori.
+Tempo umido. Le frenate arrivano molto prima, e anche gli errori.
+
+## wx_fog | colour | normal
+Nebbia oggi. Le note del navigatore valgono oro.
+C'è nebbia. Le curve non si vedono, bisogna fidarsi delle note.
+Nebbia sulla prova. Lanciarsi in un muro bianco a centocinquanta all'ora. Delizioso.
+Nebbia fitta oggi. È qui che i coraggiosi e i ciechi si avvicinano pericolosamente.
+La nebbia. Le curve si sentono prima di vederle.
+
+## wx_snow | colour | normal
+Nevica sulla prova. L'aderenza cambierà a ogni chilometro.
+Neve che cade oggi. Meno visibilità, e la strada diventa bianca a vista d'occhio.
+Sta nevicando. Bellissimo da vedere, un vero lavoro al volante.
+Nevica. I piloti dovranno essere pazienti, molto pazienti.
+Neve che cade oggi. La strada di adesso non sarà quella di dopo.
+
+## wx_clear | colour | normal
+Cielo sereno oggi. Condizioni perfette, quindi niente scuse.
+Tempo ideale. Asciutto e sereno, gli equipaggi possono spingere davvero.
+Condizioni limpide. Buona aderenza, i tempi saranno veloci.
+Belle condizioni oggi. Se sei lento, non puoi dare la colpa al meteo.
+Asciutto e sereno. Una giornata da impegno totale.
+
+## wx_cloud | colour | normal
+Un po' grigio e coperto oggi, ma la strada dovrebbe essere costante.
+Cielo nuvoloso sulla prova. Buone condizioni, niente di drammatico.
+Coperto. Non bellissimo, ma perfetto per andare a tutta.
+Cielo grigio, ma strada asciutta. Gli equipaggi non si lamenteranno.
+Qualche nuvola. La luce è un po' piatta, i dossi sono difficili da leggere.
+
+## tod_night | colour | normal
+È una prova in notturna. I fari sono accesi, e le curve escono dal buio.
+Rally di notte! Non c'è niente di simile. Il mondo si riduce al fascio dei fari.
+Al buio non si vede il paesaggio, ed è probabilmente meglio così.
+Una prova notturna oggi. La voce del navigatore diventa i tuoi occhi.
+Notte sulla prova. Al buio tutto sembra più veloce, perché lo è.
+
+## tod_dusk | colour | normal
+È il crepuscolo. Questa luce che cala rende tutto più difficile da leggere.
+L'ora dorata sulla prova, ma quel sole basso può accecare i piloti.
+La luce se ne va. Il crepuscolo è il momento più difficile per giudicare le distanze.
+A fine giornata le ombre sono lunghe. Bellissimo, ma insidioso.
+Tra il giorno e la notte. Né l'uno né l'altra, e di certo non facile.
+
+## tod_morning | colour | normal
+Una partenza mattutina oggi. Gomme fredde, strada fredda, ma cuore caldo.
+Mattina sulla prova. La strada potrebbe essere ancora umida di rugiada.
+Presto al mattino, l'aderenza può essere bassa finché non si scalda tutto.
+Rally di prima mattina. Non c'è niente di meglio. Aria fresca e pedale giù.
+Di prima mattina. Spero che tutti abbiano fatto colazione.
+
+## car_groupb | colour | high
+Una Gruppo B oggi. Mostri. Veri e propri mostri.
+Una Gruppo B! Quattro ruote motrici, potenza enorme, e quasi nessun freno inibitore.
+L'era del Gruppo B, le macchine più folli che il rally abbia mai visto. Solo per coraggiosi.
+Gruppo B oggi. Queste macchine sputano fiamme e spezzano cuori.
+Tenetevi forte, è Gruppo B. Potenza ovunque, aderenza da nessuna parte.
+Una Gruppo B. Il ritardo del turbo, poi un pugno come un treno merci.
+
+## car_wrc | colour | normal
+World Rally Car oggi. Incollate a terra, veloci, e attive dappertutto.
+Una WRC. Sofisticata, veloce e molto permissiva, finché non lo è più.
+L'era WRC. Turbo, quattro ruote motrici e un'aerodinamica enorme. Velocissima.
+Queste World Rally Car sono un'altra cosa. L'aderenza è impressionante.
+
+## car_rally2 | colour | normal
+Rally2 oggi. Moderna, equilibrata e molto veloce. Il cavallo da lavoro del rally.
+Una Rally2. Non la più potente, ma splendidamente equilibrata.
+Con queste macchine conta tutto la velocità in curva.
+La classe Rally2, dove i giovani migliori si mettono in mostra.
+Queste Rally2 sono fantastiche. Quattro ruote motrici, cambio sequenziale, puro divertimento.
+
+## car_rally4 | colour | normal
+Trazione anteriore oggi, con una Rally4. Lo slancio è tutto.
+Una Rally4. Poca potenza, quindi non puoi permetterti di perdere velocità.
+Trazione anteriore, frenata col sinistro e tanto impegno.
+Queste Rally4 premiano la guida pulita. Ogni chilometro all'ora è prezioso.
+Una Rally4 oggi. Piccola, agile e tanto divertente.
+
+## car_groupa | colour | normal
+Una Gruppo A oggi. L'epoca d'oro del rally a quattro ruote motrici.
+Una Gruppo A. Sono le leggende degli anni Novanta.
+Gruppo A, vere eroine del rally. Turbo, trazione integrale e tanto carattere.
+Queste Gruppo A sono delle icone. Veloci, crude e molto, molto rumorose.
+Una Gruppo A. Se siete cresciuti negli anni Novanta, è il sogno.
+
+## car_classic | colour | normal
+Una classica oggi. Niente aiuti, niente trucchi. Guida pura.
+Meccanica vecchia scuola. Trazione posteriore e tanto controsterzo.
+Un'auto storica. Poca aderenza, poca potenza, tantissimo talento.
+Queste classiche sono delicate. Vanno guidate con la punta delle dita.
+Una vera classica d'epoca. Bellissima da guardare, difficilissima da portare veloce.
+Queste macchine non si guidano, si convincono.

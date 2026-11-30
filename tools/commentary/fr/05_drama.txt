@@ -1,0 +1,227 @@
+# Le drame : une grosse frayeur (du temps perdu d'un coup), un choc, un arrêt, ça repart, un retour sur la route, une voiture disparue.
+
+## big_moment | lead | peak
+Ooh, grosse frayeur !
+Whoa ! Quel moment !
+Oh, ça a coûté du temps !
+Grosse chaleur ! Des secondes de perdues !
+Oh là là, ce n'était pas propre !
+Ooh ! Quelque chose s'est mal passé !
+Une grosse perte de temps ! Qu'est-ce qui s'est passé ?
+Whoa, whoa, whoa ! Tenez-la !
+Oh ! Énorme frayeur !
+Un passage brouillon ! Du temps envolé !
+Ooh, quelle glissade !
+Il s'est passé quelque chose ! Le temps est parti !
+Oh non, un gros paquet de temps perdu !
+Grosse glisse ! Ça leur a coûté cher !
+Ooh, on a frôlé la catastrophe !
+Un énorme moment ! Une chance d'être encore en course !
+Accrochez-vous ! C'était effrayant !
+Oh, c'est une erreur coûteuse !
+Ooh ! Arrivés trop vite ?
+Oh, trop large ! Le temps file !
+Le cœur au bord des lèvres !
+Aïe aïe aïe ! Ça, c'était un vrai moment !
+Oh non ! Ce passage part en morceaux !
+Ooh, sauvage ! Très sauvage !
+Oh ! Beaucoup de temps perdu en un seul virage !
+Ooh, un petit tour dans le décor !
+Oh, ça va faire mal au chrono !
+
+## impact | lead | peak
+Ooh ! Ça, c'est un choc !
+Oh, ils ont touché quelque chose !
+Gros impact ! Ça a dû faire mal !
+Ouille ! Gros choc !
+Ooh, contact ! Ça va laisser des traces !
+Bang ! Un gros coup !
+Oh non ! Un impact solide !
+Whoa ! Ils ont tapé quelque chose !
+Oh ! Quel boum !
+Crac ! Ça n'a pas fait un bon bruit !
+Oh, un choc violent !
+Pourvu que la voiture tienne !
+Aïe ! Il va falloir du scotch !
+Ooh ! Droit dedans !
+Ça, c'est un vilain coup !
+Ooh, ça va coûter cher !
+Oh, ils ont rebondi sur quelque chose !
+Bang ! La voiture est-elle toujours entière ?
+Oh, contact appuyé !
+Aïe ! La voiture va s'en souvenir !
+Ooh, un gros impact ! Espérons qu'elle roule encore !
+
+## stop | lead | peak
+Oh ! Ils sont arrêtés !
+Et ils s'arrêtent en pleine spéciale !
+Oh non, la voiture est arrêtée !
+Ils ne bougent plus ! Que s'est-il passé ?
+Arrêtés ! Oh non !
+Oh, ils sont immobilisés !
+Quelque chose ne va pas ! La voiture est arrêtée !
+Oh non, ils sont coincés !
+Ils sont arrêtés ! Un tête-à-queue ?
+La voiture est immobile ! Oh non !
+Problème ! Ils sont arrêtés !
+Oh, ce n'est pas bon. Ils sont arrêtés.
+Arrêtés en spéciale ! Les secondes s'égrènent !
+Et la voiture est arrêtée. C'est peut-être la fin de ce passage.
+Oh, ils ne vont nulle part !
+Un arrêt ! La catastrophe !
+Ils sont arrêtés ! Quel dommage !
+Oh non, non, non. Arrêtés.
+La voiture est plantée !
+Ils sont arrêtés ! C'est fini ?
+Arrêtés ! Chaque seconde fait mal maintenant !
+Ça ne bouge plus ! Oh, c'est mauvais !
+Ils sont arrêtés ! Dans le fossé, peut-être ?
+Arrêtés sur la route ! Allez, repartez !
+Oh, ils sont coincés ! Allez !
+Un arrêt ! C'est déchirant !
+Oh, ils sont arrêtés. Le chrono, lui, continue.
+
+## stop_long | lead | calm
+Toujours immobile. Ça a l'air sérieux.
+Toujours arrêtés. La daily s'envole.
+Un long arrêt. J'ai peur que ce passage soit fichu.
+Toujours à l'arrêt. Oh là là.
+Toujours coincés. C'est douloureux à regarder.
+Le chrono tourne, et ils sont toujours arrêtés.
+Toujours rien. Quel dommage.
+C'est un long, long arrêt.
+Toujours là. Le temps disparaît.
+Toujours coincés. Quelqu'un a une sangle de remorquage ?
+Toujours arrêtés. Déchirant pour eux.
+Un très long arrêt maintenant. Rien à faire.
+Toujours immobiles. Le classement n'attendra pas.
+Toujours aucun mouvement. Ça ne sent pas bon.
+Toujours arrêtés. C'est le côté cruel du rallye.
+
+## moving_again | lead | high
+Et ça repart !
+Ils repartent !
+Ils repartent ! Ouf !
+Ça repart ! Ce n'est pas fini !
+Et c'est reparti !
+Et les revoilà en route !
+Ça repart ! Du temps perdu, mais toujours en course !
+Ils ont réussi à repartir !
+De retour sur la route, et ça roule !
+Ça repart ! On se bat !
+Ils repartent ! Ne jamais abandonner !
+Et la voiture bouge à nouveau !
+De retour dans la partie !
+Ça repart ! Superbe réaction !
+Et c'est reparti ! On limite les dégâts !
+Ça bouge ! Le passage continue !
+Ils sont repartis ! Quel soulagement !
+Ils l'ont dégagée ! Ça repart !
+On remet les gaz !
+Ça repart ! Du temps perdu, mais pas le passage !
+Ils ont trouvé une sortie ! Ça repart !
+On roule à nouveau ! Tête baissée !
+
+## reset | lead | high
+Il a fallu les remettre sur la route !
+De retour sur la route ! C'était une sortie !
+Une remise en piste ! Ils sont sortis !
+Remis sur la route !
+Ils sont sortis, et on les a remis sur la route !
+Hors de la route, et de retour !
+C'était une sortie ! De retour sur la spéciale !
+Remis sur la route ! Du temps perdu, mais ça continue !
+Ils ont eu besoin d'un coup de main !
+Une sortie, et une remise en piste ! Pas idéal !
+Oh, il a fallu les dépanner !
+De retour sur la spéciale après une sortie !
+Quelque chose s'est vraiment mal passé là.
+Remis en piste. Aïe !
+Sortis et revenus ! Ça a coûté du temps !
+De retour après une escapade dans le décor !
+Une remise en piste ! Quel dommage !
+C'était une grosse sortie ! De retour en action.
+Remis sur la route ! Voyons s'ils peuvent attaquer.
+Ils sont sortis de la route ! Les revoilà.
+Une sortie et une remise en piste. On continue !
+
+## retired | lead | calm
+Il semble qu'on ait perdu cette voiture.
+Cette voiture a disparu de la spéciale. C'est peut-être la fin du passage.
+Oh, ils ont disparu de la spéciale.
+Plus aucune trace de cette voiture. Un problème, peut-être ?
+Ce passage semble terminé.
+On a perdu cette voiture. Quel dommage.
+Ils ne sont plus sur la spéciale. Un abandon, peut-être ?
+Cette voiture n'est plus en spéciale. Pas de chance.
+La voiture a disparu. Pas la fin qu'on espérait.
+On dirait que c'est terminé pour celle-là.
+
+## colour_moment | colour | normal
+C'est là que le temps s'en va. Une petite erreur.
+Un moment comme ça, et le rythme est parti.
+C'est ça, la daily. Un seul virage peut tout défaire.
+Trop de vitesse en entrée, je pense.
+Ils vont maudire ce virage tout à l'heure.
+On voit la confiance chuter après un moment pareil.
+C'est le prix à payer quand on roule à la limite.
+Un peu trop gourmand, à mon avis.
+Ce virage va tourner en boucle dans leur tête ce soir.
+Ça arrive aux meilleurs. Ça ne fait pas moins mal.
+Il faut chasser ça de son esprit immédiatement.
+Un cas classique de freinage un poil trop tardif.
+Ils seront contents que ce ne soit pas pire.
+L'important maintenant, c'est de ne pas vouloir tout reprendre en un virage.
+On peut perdre plus de temps à vouloir rattraper qu'avec l'erreur elle-même.
+Parfois la route mord en retour.
+C'est le rallye. Une minute on vole, la suivante on s'accroche.
+
+## colour_impact | colour | normal
+Ça a dû tordre quelque chose.
+Je n'aimerais pas voir la carrosserie après ça.
+On espère que la direction est toujours droite après un choc pareil.
+Les mécaniciens ne vont pas être contents.
+Ça va un peu entamer la confiance.
+Un choc comme ça peut dérégler complètement la géométrie.
+Je l'ai ressenti d'ici.
+Espérons que ce soit juste esthétique.
+C'est pour ça qu'on construit ces voitures solides.
+Ouille. Il va falloir du scotch et beaucoup d'espoir.
+Après un choc pareil, on guette le moindre nouveau bruit.
+C'est le problème des routes étroites. Nulle part où aller.
+
+## colour_stop | colour | normal
+C'est la pire sensation en rallye. Assis là, à regarder le chrono.
+Oh, c'est cruel. Tout ce travail, et maintenant ça.
+On prie pour que ce soit quelque chose dont ils peuvent se sortir.
+Rien de pire que d'être coincé pendant que les secondes défilent.
+C'est ça, la daily, non ? Un seul essai, et ça tourne mal.
+Coincés dans un fossé, ou le moteur calé. Dans tous les cas, c'est du temps perdu.
+On a de la peine pour eux. C'est déchirant.
+Rester calme, réfléchir, trouver une solution.
+Le copilote doit être très silencieux en ce moment.
+C'est le risque quand on attaque.
+J'y suis passée. On a envie de disparaître sous terre.
+Chaque seconde à l'arrêt est une seconde qu'on ne récupérera jamais.
+Il va falloir s'expliquer au parc d'assistance.
+La question, c'est de savoir si la voiture est encore entière.
+Le rallye peut être brutal, et là, c'est brutal.
+Repartir, ramener la voiture. C'est tout ce qui compte maintenant.
+Ah, c'est dommage. Ça allait si bien.
+
+## colour_reset | colour | normal
+Un gros morceau de temps perdu, mais au moins ça repart.
+De retour sur la route, mais l'élan est cassé.
+Le passage est toujours vivant. C'est déjà ça.
+Il va falloir se calmer après ça.
+Une sortie pareille, ça ébranle la confiance. On respire.
+Pas idéal, mais ils peuvent encore finir.
+C'est le revers de l'attaque. Parfois on dépasse la limite.
+L'important maintenant, c'est une fin de spéciale propre.
+Tête baissée, on oublie, et on roule.
+Un peu trop gourmands, je pense. Ça arrive.
+Ça va faire mal au classement.
+Se relever de ça demande du caractère.
+Rien n'est fini avant la ligne d'arrivée.
+De retour dans la bagarre. Bravo d'avoir continué.
+Tous les pilotes ont fait ça un jour. Absolument tous.

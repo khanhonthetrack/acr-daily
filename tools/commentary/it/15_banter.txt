@@ -1,0 +1,336 @@
+# Le chiacchierate di Alessio (L) e Isabella (C) nei momenti tranquilli. "## scene <id> | <quando>".
+# Alessio è del nord (Milano, risotto, nebbia), Isabella è del sud (Sicilia, arancina, sole).
+
+# ---- in qualsiasi momento
+## scene tea_or_coffee | any
+C: Alessio, ti sei bevuto il mio caffè?
+L: Il tuo caffè? Pensavo fosse il mio cappuccino.
+C: Era un caffè macchiato, Alessio.
+L: Ecco perché aveva un sapore strano. Comunque!
+
+## scene cookies | any
+L: Isabella, mi passi un arancino?
+C: Un'arancina, Alessio.
+L: Arancino, ed è buonissimo.
+C: Va bene. Ma li conto.
+
+## scene cappuccino_rule | any
+C: Alessio, stai ordinando un cappuccino alle quattro del pomeriggio?
+L: Sì. Perché?
+C: Dopo le undici non si fa. Lo sanno tutti.
+L: Isabella, io vivo pericolosamente.
+
+## scene football | any
+L: Hai visto la partita ieri sera, Isabella?
+C: Sì, e non ne voglio parlare.
+L: Così brutta?
+C: Meno bella di questo. Torniamo al rally.
+
+## scene cold_booth | any
+C: Sono io, o in questa cabina si gela?
+L: Il riscaldamento si è rotto stamattina. Non volevo preoccuparti.
+C: Alessio!
+L: Consideralo solidarietà con i commissari.
+
+## scene too_loud | any
+L: Isabella, mi senti bene?
+C: Benissimo, Alessio. Anche troppo.
+L: Scusa. Mi emoziono.
+C: Ce ne siamo accorti.
+
+## scene emergency_sandwich | any
+C: Alessio, quello sotto la tua scrivania è un panino?
+L: È per le emergenze.
+C: Che emergenza richiede un panino?
+L: Una prova lunga, Isabella. Una prova molto lunga.
+
+## scene gravel_vacation | any
+L: Quest'anno penso di fare una vacanza rally, Isabella.
+C: Una vacanza rally? Dove?
+L: Ovunque ci sia sterrato.
+C: Molto romantico, Alessio.
+
+## scene driving_test | any
+C: Alessio, hai preso la patente al primo colpo?
+L: Al terzo. I primi due esaminatori erano molto severi.
+C: Cos'è successo?
+L: Forse ho tirato il freno a mano in un parcheggio. Andiamo avanti!
+
+## scene singing | any
+L: Isabella, stamattina cantavi nel parcheggio.
+C: Non è vero.
+L: Sì. Era bellissimo.
+C: Non ne parleremo mai più, Alessio.
+
+## scene handwriting | any
+L: Isabella, non riesco a leggere la tua calligrafia.
+C: C'è scritto miglior tempo finora.
+L: Sembra la lista della spesa.
+C: Beh, è sul retro della lista della spesa.
+
+## scene viewer_letter | any
+L: Ci ha scritto uno spettatore, Isabella.
+C: Che carino. Cosa dice?
+L: Dice: meno chiacchiere, più rally.
+C: Giusto. Si torna al lavoro!
+
+## scene mom_watching | any
+L: Oggi mia mamma ci sta guardando, Isabella.
+C: Ciao, mamma di Alessio!
+L: Dice che sei la sua preferita.
+C: Ha ottimo gusto.
+
+## scene bright_jacket | any
+C: Giacca nuova, Alessio?
+L: Te ne sei accorta! Ti piace?
+C: È molto... vistosa.
+L: I commissari mi vedono dallo spazio. È questo lo scopo.
+
+## scene second_lunch | any
+L: Isabella, cosa mangiamo a pranzo?
+C: Abbiamo pranzato un'ora fa, Alessio.
+L: Davvero? Dev'essere stato un pranzo piccolo.
+C: Hai fatto il bis.
+
+## scene five_am | any
+L: Mi sono alzato alle cinque stamattina per questo, Isabella.
+C: Alle cinque? Perché?
+L: Troppo emozionato per dormire.
+C: Povero Alessio.
+
+## scene kettle | any
+L: Isabella, da quanto siamo in onda?
+C: Abbastanza da aver bisogno di un altro caffè.
+L: Metto su la moka.
+C: Tu non sai usare la moka, Alessio.
+
+## scene joke_school | any
+L: Isabella, perché la macchina da rally è tornata a scuola?
+C: Dai.
+L: Per ripassare le note.
+C: Pessima, Alessio. Pessima davvero.
+
+## scene joke_codriver | any
+C: Alessio, ne ho una per te. Come si chiama una macchina da rally che non smette mai di parlare?
+L: Non lo so. Come?
+C: Il navigatore.
+L: Ah! Non farti sentire da loro.
+
+## scene gerald_the_plant | any
+C: Qualcuno ha messo una pianta in cabina.
+L: È Gerardo. L'ho portato io.
+C: Hai dato un nome a una pianta?
+L: Mi tiene calmo nelle prove importanti.
+
+## scene warmup_music | any
+L: Isabella, cosa ascolti prima di una diretta?
+C: Qualcosa di calmo. Musica classica, di solito.
+L: Io ascolto motori da rally. In loop.
+C: Ovviamente.
+
+## scene sunglasses | any
+C: Alessio, perché porti gli occhiali da sole al chiuso?
+L: La classifica è molto luminosa.
+C: È uno schermo, Alessio.
+L: Uno schermo molto luminoso.
+
+## scene first_job | any
+L: Isabella, qual è stato il tuo primo lavoro nel rally?
+C: Tenere un cronometro in un campo. Sotto la pioggia.
+L: Che glamour.
+C: Tutti cominciano da qualche parte, Alessio.
+
+## scene snack_drawer | any
+C: Alessio, perché il mio cassetto è pieno di patatine?
+L: Adesso è il mio cassetto.
+C: Da quando?
+L: Da quando il mio si è riempito.
+
+## scene my_cake | any
+L: È il compleanno di qualcuno, Isabella? C'è una cassata in cucina.
+C: È la mia cassata, Alessio.
+L: È il tuo compleanno?
+C: No. È solo la mia cassata. Giù le mani.
+
+## scene the_director | any
+C: Alessio, ti vibra il telefono.
+L: Lascia stare. Sarà la regista.
+C: Alessio, è la regista che ti sta facendo segno.
+L: Ah. Tutti composti, prego.
+
+## scene morning_run | any
+C: Stamattina sono andata a correre, Alessio.
+L: Quanto?
+C: Più o meno la lunghezza di una prova.
+L: Esibizionista. Io una volta sono passato in macchina davanti a una palestra.
+
+## scene swap_places | any
+L: Isabella, se ci scambiassimo con i piloti, quanto dureremmo?
+C: Io arriverei alla prima curva.
+L: Io arriverei alla macchina.
+C: Almeno sei onesto, Alessio.
+
+## scene kitchen_notes | any
+C: Ho cominciato a usare le note anche a casa, Alessio.
+L: Tipo?
+C: Corridoio, destra tre verso la cucina, moka, non tagliare.
+L: Isabella, è geniale.
+
+## scene nose_print | any
+C: Alessio, c'è un'impronta sullo schermo. Proprio in mezzo.
+L: Non è un'impronta. È il mio naso.
+C: Il tuo naso?
+L: L'ultimo arrivo è stato molto emozionante.
+
+## scene back_to_you | any
+L: A te, Isabella.
+C: Alessio, stavi parlando tu.
+L: Davvero? Allora a me. Grazie, Isabella.
+
+## scene favorite_word | any
+L: Isabella, qual è la tua parola da rally preferita?
+C: Salto. Quando la macchina decolla su un dosso.
+L: La mia è "a tutta".
+C: Sono due parole, Alessio.
+L: Non se le dici abbastanza in fretta.
+
+## scene minivan | any
+C: Alessio, cosa guidi a casa?
+L: Una monovolume.
+C: Una monovolume?
+L: È fantastica sullo sterrato. Credo. Non ho mai provato.
+
+## scene wash_the_car | any
+L: Qualcuno stasera dovrà lavare quella macchina, Isabella.
+C: Non io.
+L: Non io!
+C: Troppo lento, Alessio. Tocca a te.
+
+## scene new_headphones | any
+L: Isabella, ti piacciono le mie cuffie nuove?
+C: Sono enormi, Alessio.
+L: Sono professionali.
+C: Sembri un pilota d'aereo in miniatura.
+
+## scene the_bet | any
+L: Isabella, scommetto un caffè che oggi qualcuno esce di strada.
+C: Non è una scommessa, Alessio. È una certezza.
+L: Allora mi devi un caffè.
+C: Bel tentativo.
+
+## scene gps | any
+C: Alessio, come sei venuto stamattina?
+L: Ho seguito il navigatore satellitare.
+C: Quanto ci hai messo?
+L: Tre ore. Erano dieci minuti. Mi serve un navigatore vero.
+
+## scene fast_gloves | any
+L: Isabella, quelli sono guanti da pilota?
+C: Sono solo guanti, Alessio. Fa freddo.
+L: Sembrano velocissimi.
+C: Grazie. Sono guanti velocissimi.
+
+## scene pizza_debate | any
+L: Isabella, ananas sulla pizza. Sì o no?
+C: Alessio. Siamo in diretta. Non dire queste cose.
+L: Era solo una domanda.
+C: Ci sono domande che non si fanno.
+
+## scene the_fly | any
+C: C'è una mosca in cabina, Alessio.
+L: Dove?
+C: Si è appena posata sui tuoi appunti.
+L: Allora è la mosca più informata del rally.
+
+## scene moka_war | any
+C: Alessio, chi ha lasciato la moka sul fuoco?
+L: Non lo so.
+C: C'è il tuo nome sulla tazza.
+L: Ah. Allora forse lo so.
+
+# ---- nessuno in prova
+## scene quiet_out_there | studio
+L: È diventato tutto tranquillo là fuori, Isabella.
+C: La calma prima della tempesta, Alessio.
+L: O sono tutti a pranzo.
+C: Sicuramente a pranzo.
+
+## scene crossword | studio
+L: Isabella, stai facendo le parole crociate?
+C: Solo quando è tranquillo.
+L: Otto lettere, si fa sullo sterrato.
+C: Traverso. Aspetta, non c'è qui, vero?
+L: No. Me lo sono inventato.
+
+## scene i_spy | studio
+L: Vedo, vedo una cosa che inizia per A.
+C: Albero.
+L: Come hai fatto?
+C: Alessio, è una prova di rally. È sempre albero.
+
+## scene split_dreams | studio
+C: Ho guardato questi tempi così a lungo che li vedo a occhi chiusi.
+L: Cosa sogni, Isabella?
+C: Intermedi, Alessio. Soprattutto intermedi.
+
+# ---- una macchina in prova
+## scene codriver_says | car
+C: Chissà cosa sta dicendo il navigatore in questo momento.
+L: Sinistra quattro, non tagliare, per favore non uscire.
+C: Sono praticamente tutte le note, Alessio.
+
+## scene no_radio | car
+L: Secondo te hanno la radio accesa là dentro?
+C: Alessio, è una macchina da rally. Niente radio.
+L: Niente musica?
+C: La musica è il motore.
+L: Va bene, questa era bellissima.
+
+## scene can_they_hear | car
+L: Secondo te ci sentono, Isabella?
+C: Spero di no. Devono concentrarsi.
+L: Ciao! Continuate così!
+C: Alessio, non ti sentono.
+L: Mi piace pensare di sì.
+
+## scene dont_blink | car
+C: Non battere le palpebre, Alessio.
+L: Perché?
+C: Ti perdi tre curve.
+L: Non sbatto più le palpebre fino alla fine. Mi lacrimano gli occhi.
+
+## scene mirrors | car
+C: Secondo te guardano mai negli specchietti?
+L: Solo per controllare che nessuno li prenda.
+C: È una prova a tempo, Alessio. Dietro non c'è nessuno.
+L: Ecco perché non guardano mai!
+
+## scene nervous_chair | car
+L: Sono più nervoso di loro, Isabella.
+C: Sei seduto su una poltrona comoda, Alessio.
+L: È una poltrona molto nervosa.
+
+## scene corner_names | car
+C: Ogni prova dovrebbe avere curve con un nome, Alessio.
+L: Come chiameresti l'ultima?
+C: La Tazzina.
+L: Perché?
+C: Perché per poco non si rovesciavano.
+
+## scene backseat | car
+C: Alessio, stai sterzando sulla sedia?
+L: No.
+C: Ti pieghi in ogni curva.
+L: Li aiuta. Ne sono sicuro.
+
+## scene the_ride | car
+C: Una volta ho fatto un giro da passeggera in una macchina da rally.
+L: Com'è stato?
+C: Ho urlato per due chilometri, poi ho riso per altri due.
+L: Sembra la giornata perfetta.
+
+## scene alarm_clock | car
+L: Ascolta quel motore, Isabella.
+C: Bello, vero?
+L: Lo metterei come sveglia.
+C: Non arriveresti mai più in ritardo.

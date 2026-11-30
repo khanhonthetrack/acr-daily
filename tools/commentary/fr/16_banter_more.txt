@@ -1,0 +1,326 @@
+# Des conversations qui collent au moment : le rythme, une sortie, la météo, l'heure, le lieu, la voiture.
+
+# ---- un rythme tranquille
+## scene not_woken_up | slow
+L: Ils roulent comme s'ils n'étaient pas encore réveillés.
+C: Il leur faudrait peut-être un café, Rémy.
+L: Oh, je prendrais bien un café, moi. Un crème, s'il vous plaît.
+C: Ha ! Mets-en deux. Bon, on continue.
+
+## scene extra_shot | slow
+L: On dirait qu'ils sortent tout juste du lit, Vivienne.
+C: Que quelqu'un leur apporte un café.
+L: Un grand. Bien serré.
+C: Un double serré, Rémy. Et après, on regarde.
+
+## scene sunday_drive | slow
+C: C'est une balade du dimanche, Rémy.
+L: Une jolie balade du dimanche. Panier pique-nique à l'arrière.
+C: Baguette, fromage, tout le toutim.
+L: J'ai faim maintenant. Regardons plutôt le chrono.
+
+## scene sightseeing | slow
+L: Vivienne, je crois qu'ils font du tourisme.
+C: Ils profitent de la vue, Rémy. On ne peut pas leur en vouloir.
+L: Tu crois qu'ils se sont arrêtés pour des photos ?
+C: Pas encore. Laisse-leur un virage ou deux.
+
+## scene tidy | slow
+L: Pas le passage le plus rapide qu'on ait vu aujourd'hui.
+C: Non, mais il est propre.
+L: Propre, c'est bien.
+C: Propre, ça mène à l'arrivée, Rémy. Rapide, ça mène au classement.
+
+## scene safety_first | slow
+C: Ils jouent la sécurité, Rémy.
+L: La sécurité d'abord. La vitesse... un peu plus tard.
+C: Beaucoup plus tard, apparemment.
+L: Vivienne ! Dur. Juste, mais dur.
+
+## scene grandma | slow
+L: Ma grand-mère serait fière de ce rythme, Vivienne.
+C: Elle roule vite, ta grand-mère ?
+L: Elle est terrifiante, en fait.
+C: Alors je ne crois pas que ce soit un compliment, Rémy.
+
+## scene start_somewhere | slow
+C: Tu sais, tout le monde commence quelque part.
+L: Moi, j'ai commencé dans un fossé.
+C: Comme nous tous, Rémy.
+L: Certains plus d'une fois.
+
+## scene lullaby | slow
+L: Si ce passage avait une bande-son, Vivienne, ce serait quoi ?
+C: Quelque chose de doux. Une berceuse ?
+L: Ha ! Qu'ils ne t'entendent pas.
+C: Ils sont trop occupés pour écouter. J'espère.
+
+## scene made_tea | slow
+C: J'ai eu le temps de me faire un thé depuis le dernier intermédiaire.
+L: Tu m'en as fait un ?
+C: Non, Rémy.
+L: Alors je suis du côté du pilote.
+
+## scene scenic_route | slow
+L: Ils ont pris la route touristique, Vivienne.
+C: Il n'y a qu'une route, Rémy.
+L: Alors ils la prennent de façon touristique.
+C: C'est une façon de le dire.
+
+# ---- rapide
+## scene had_their_coffee | fast
+L: Quelqu'un a bu son café ce matin !
+C: Plusieurs, apparemment, Rémy.
+L: Je veux la même chose qu'eux.
+C: Tu en as déjà bu quatre.
+
+## scene edge_of_seat | fast
+C: Je suis au bord de mon siège, Rémy.
+L: Moi aussi. J'ai failli tomber.
+C: Doucement. L'un de nous doit rester professionnel.
+
+## scene tell_your_friends | fast
+L: Vivienne, ça va vraiment vite.
+C: C'est le genre de passage qu'on raconte à ses amis.
+L: Je leur envoie un message tout de suite.
+C: Rémy, pose ton téléphone.
+
+## scene i_said_so | fast
+C: J'avais dit ce matin que quelqu'un irait vite aujourd'hui.
+L: C'est vrai. Moi, j'avais dit qu'il pleuvrait.
+C: Et ?
+L: Parlons d'autre chose.
+
+## scene breathe | fast
+L: Mon cœur s'emballe, Vivienne.
+C: Respire, Rémy. Inspire, expire.
+L: Je ne peux pas respirer. Ils vont trop vite !
+
+## scene rocket | fast
+L: Cette voiture est une fusée, Vivienne.
+C: Avec un pilote très courageux.
+L: Houston, on a un temps rapide.
+C: Ne portons pas la poisse, Rémy.
+
+## scene goosebumps | fast
+C: J'ai la chair de poule, Rémy.
+L: C'est la cabine froide.
+C: C'est le pilotage, Rémy.
+L: Un peu des deux.
+
+# ---- après une sortie
+## scene the_trees_win | crash
+L: J'espère que cette voiture est assurée, Vivienne.
+C: J'espère que les arbres le sont, Rémy.
+L: Les arbres gagnent toujours.
+C: À chaque fois.
+
+## scene long_night | crash
+C: Quelqu'un va passer une longue nuit à l'assistance.
+L: Les mécanos vont adorer celle-là.
+C: Des biscuits et un très gros marteau.
+L: Et beaucoup de scotch.
+
+## scene tape | crash
+L: Tu crois qu'un peu de scotch réparerait ça, Vivienne ?
+C: Rémy, le scotch répare tout en rallye.
+L: Tout ?
+C: Presque. Le scotch et l'optimisme.
+
+## scene not_on_air | crash
+L: Qu'est-ce que le copilote a dit après ça, à ton avis, Vivienne ?
+C: Rien qu'on puisse répéter à l'antenne, Rémy.
+L: Juste. Très juste.
+
+## scene three_times | crash
+L: Vivienne, ça t'est déjà arrivé, un truc comme ça ?
+C: Une fois. Enfin, peut-être trois.
+L: Seulement trois ?
+C: Trois qui ont été filmées, Rémy.
+
+## scene character | crash
+L: Adieu la jolie peinture.
+C: C'était une jolie peinture, Rémy.
+L: Les rayures, c'est du caractère, Vivienne.
+C: Alors cette voiture a beaucoup de caractère maintenant.
+
+## scene deep_breath | crash
+C: On respire, tout le monde dans cette voiture.
+L: Et tout le monde dans cette cabine.
+C: Parle pour toi, Rémy. Je suis parfaitement calme.
+L: Tu as renversé ton thé, Vivienne.
+
+# ---- la météo
+## scene snowman | snow
+L: Vivienne, un bonhomme de neige après l'émission ?
+C: Seulement si on lui met un casque.
+L: Marché conclu. Et un petit volant.
+C: Tu es adorable, Rémy.
+
+## scene hot_chocolate | snow
+C: Par ce temps, je veux un chocolat chaud.
+L: Avec de la chantilly ?
+C: Évidemment, Rémy.
+L: Je le mets en note de frais.
+
+## scene studded_sneakers | snow
+L: Comment ils tiennent sur la route avec ça, Vivienne ?
+C: Des pneus cloutés, Rémy. Des petites pointes en métal.
+L: Je peux en avoir pour mes baskets ?
+C: S'il te plaît, non.
+
+## scene soggy_sandwich | rain
+L: Je suis content qu'on soit à l'intérieur, Vivienne.
+C: Pense aux commissaires dehors avec leurs parapluies.
+L: Et leurs sandwichs détrempés.
+C: Rien de pire qu'un sandwich détrempé, Rémy.
+
+## scene wipers | rain
+C: Les essuie-glaces doivent faire des heures sup.
+L: Comme mon cerveau pour suivre cette spéciale.
+C: Ton cerveau va bien, Rémy. Globalement.
+
+## scene paris_rain | rain
+L: De la pluie ! Vivienne, tu dois te sentir comme à Paris.
+C: Très drôle, Rémy.
+L: Un petit thé pour aller avec ?
+C: En fait... oui, merci.
+
+## scene fog_summer | fog
+L: Je vois à peine la voiture dans ce brouillard, Vivienne.
+C: Imagine être le pilote.
+L: Moi, je m'arrêterais pour attendre l'été.
+C: C'est pour ça que tu es ici, Rémy.
+
+## scene horror_movie | fog
+C: C'est un peu angoissant, ce brouillard.
+L: Comme un film d'horreur.
+C: Avec des voitures de rallye à la place des monstres.
+L: Les voitures de rallye font plus peur.
+
+# ---- le moment de la journée
+## scene you_snore | night
+L: On finit tard ce soir, Vivienne.
+C: Je suis bien réveillée, Rémy. Le rallye fait ça.
+L: J'ai fait une sieste à midi.
+C: Je sais. Tu ronfles.
+
+## scene night_movie | night
+C: J'adore les spéciales de nuit. Les phares qui percent entre les arbres.
+L: C'est comme un film.
+C: Un film où le héros roule très vite dans le noir.
+L: Mon genre préféré.
+
+## scene three_breakfasts | morning
+L: Spéciale du matin, Vivienne. Tu as pris ton petit-déjeuner ?
+C: Une tartine et un thé, Rémy.
+L: Moi, un croissant. Et une chocolatine. Et une brioche.
+C: Ça fait trois petits-déjeuners, Rémy.
+
+## scene apero | evening
+L: Vivienne, c'est presque l'heure de l'apéro.
+C: Après l'émission, Rémy.
+L: Quelques olives ?
+C: Après l'émission.
+
+# ---- le lieu
+## scene cinnamon_buns | sweden
+L: La Suède, Vivienne. Tu as goûté les brioches à la cannelle ?
+C: Beaucoup trop, Rémy. Beaucoup trop.
+L: Ça existe, beaucoup trop ?
+C: Pas vraiment, non.
+
+## scene sheep | wales
+L: Vivienne, combien de moutons regardent cette spéciale, à ton avis ?
+C: Au pays de Galles ? Des milliers, Rémy.
+L: Ils applaudissent ?
+C: Surtout, ils mâchent.
+
+## scene casino | montecarlo
+L: Monte-Carlo, Vivienne ! Un petit tour au casino après l'émission ?
+C: Je préfère parier sur le rallye.
+L: Tu parierais sur qui ?
+C: Sur celui qui a choisi les bons pneus, Rémy.
+
+## scene yacht | montecarlo
+C: Quelqu'un dans ce port a un très, très gros yacht, Rémy.
+L: Tu crois qu'il nous le prêterait ?
+C: À toi ? Absolument pas.
+
+## scene gyros | greece
+L: La Grèce, Vivienne. Pense à la cuisine.
+C: Du poisson grillé, des olives, une salade au bord de la mer.
+L: Et une grosse assiette de gyros.
+C: Rémy, tu reviens toujours à la nourriture.
+
+## scene wine_later | alsace
+L: L'Alsace, Vivienne. Célèbre pour son vin.
+C: Pas pour les pilotes. Pas avant ce soir.
+L: Bien sûr. De l'eau pour l'instant.
+C: Très raisonnable, Rémy.
+
+## scene choucroute | alsace
+C: L'Alsace, Rémy. La choucroute.
+L: La tarte flambée !
+C: Le kouglof.
+L: On arrête, j'ai faim.
+
+## scene sights | london
+L: Du rallye à Londres, Vivienne ! Qui l'eût cru ?
+C: Je me demande si les pilotes cochent les monuments.
+L: Big Ben, la Tamise, une haie.
+C: Pas la haie, j'espère, Rémy.
+
+## scene custard_tarts | portugal
+L: Le Portugal, Vivienne. Tu as goûté les pastéis de nata ?
+C: Absolument. Un délice.
+L: Je pourrais en manger une douzaine.
+C: Il faudrait les éliminer en spéciale, Rémy.
+
+## scene giraffe | kenya
+L: Le Kenya, Vivienne. Tu crois qu'on verra une girafe ?
+C: Peut-être. Elles sont grandes. Elles nous verront en premier.
+L: Imagine une girafe qui regarde un rallye.
+C: Elle aurait la meilleure place.
+
+## scene tacos | mexico
+C: Le Mexique, Rémy. Je sais à quoi tu penses.
+L: Des tacos.
+C: Des tacos.
+L: Après l'émission. Promis.
+
+## scene ten_thousand | corsica
+C: La Corse. Dix mille virages, paraît-il.
+L: Quelqu'un les a comptés ?
+C: Quelqu'un a essayé. Il a eu le tournis.
+
+## scene in_that_order | italy
+C: L'Italie, Rémy. Pâtes, pizza, glace.
+L: Et le rallye !
+C: Dans cet ordre ?
+L: Le rallye d'abord. Puis les pâtes. Puis encore du rallye.
+
+## scene maroilles | thierache
+L: Le nord de la France, Vivienne. Une belle campagne.
+C: Et le maroilles, Rémy.
+L: Chaque endroit qu'on visite, tu parles de nourriture.
+C: C'est comme ça que je choisis où aller, Rémy.
+
+# ---- la voiture
+## scene monsters | groupb
+L: Le Groupe B, Vivienne. Ces voitures étaient folles.
+C: Des monstres, Rémy. De vrais monstres.
+L: Tu en piloterais une ?
+C: Une fois. Très prudemment. Les yeux grands ouverts.
+
+## scene go_kart | rally4
+L: Petite voiture, grand cœur, Vivienne.
+C: Ces petites sont tellement amusantes.
+L: C'est un kart avec des portières.
+C: C'est en fait une description parfaite.
+
+## scene alpine_pride | classic
+C: Les vieilles classiques, Rémy. J'adore.
+L: Pas d'électronique. Juste un pilote et un volant.
+C: Et beaucoup de courage.
+L: Et une caisse à outils dans le coffre.

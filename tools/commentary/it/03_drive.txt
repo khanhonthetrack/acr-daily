@@ -1,0 +1,201 @@
+# La macchina seguita: il passaggio a lei, la partenza, lo scatto, e i momenti normali della prova.
+
+## switch_car | lead | normal
+Andiamo su un'altra macchina adesso.
+Passiamo a questa, vediamo come sta andando.
+Raggiungiamo questo equipaggio sulla prova.
+Prendiamo un'altra macchina adesso.
+Passiamo a questa. Succedono tante cose là fuori.
+Diamo un'occhiata a questo passaggio.
+Su un altro equipaggio, vediamo il ritmo.
+Raggiungiamo questa macchina.
+E andiamo su un'altra vettura in prova.
+Un equipaggio diverso adesso. Vediamo cosa sa fare.
+Su questa macchina, vediamo come se la cava.
+Vediamo come va questa.
+Andiamo a vedere come si mette questo passaggio.
+Vi portiamo su un'altra macchina.
+Eccone un'altra in prova. Guardiamo.
+Una nuova macchina per noi. Mettiamoci comodi e guardiamo.
+Bene, seguiamo questa per un po'.
+Andiamo a vedere questo equipaggio in azione.
+Cambio di macchina. Vediamo la velocità qui.
+Questo passaggio potrebbe essere interessante, guardiamo.
+Passiamo un po' di tempo con questo equipaggio.
+Allora, vediamo cosa sa fare questa.
+Macchina diversa, stessa prova, stessa pressione. Vediamo.
+Un altro equipaggio, un'altra occasione per domare questa prova. Oppure no.
+Eccoci con un altro passaggio in corso.
+Guardiamo questa. Ho un buon presentimento.
+E adesso questo equipaggio, vediamo l'impegno.
+
+## start_line | lead | normal
+Sulla linea di partenza. Respiri profondi.
+Schierati al via, in attesa del segnale.
+Sulla linea di partenza. È il momento in cui salgono i nervi.
+Alla partenza adesso. Ogni daily comincia qui, con il cuore che batte.
+Pronti sulla linea. Un tentativo, nessuna seconda possibilità.
+In attesa al via. Il navigatore ha le note pronte.
+Sulla linea, e il conto alla rovescia sta arrivando.
+Ci siamo, al via. Giri motore su, concentrazione al massimo.
+La macchina è sulla linea. Cosa ci regalerà questo passaggio?
+Sulla linea di partenza. La parte più dura è aspettare.
+Al via. Visiera giù, battito su.
+Sulla linea. Tutta la preparazione si riduce a questo.
+In attesa al via. La prova si stende davanti.
+Pronti a partire. Scommetto che là dentro le mani sudano.
+Sulla linea. Il commissario conta alla rovescia.
+Al via adesso. È qui che la daily comincia davvero.
+I giri salgono sulla linea. Ci siamo, quasi.
+Sulla linea di partenza, e si sente la tensione.
+Al via. Resta una sola cosa da fare: la prova della vita.
+Pronti al via. Ci sono bei tempi da battere oggi.
+Sulla linea. Ultima occasione per una preghierina.
+Al via. Cinque, quattro, tre, ci siamo quasi.
+Sulla linea. È la calma prima della tempesta.
+
+## launch | lead | high
+E via!
+Partiti!
+E si parte! Bello scatto.
+Ci siamo, il cronometro corre!
+Partiti, ed è una partenza decisa.
+Via dalla linea!
+E dentro la prova!
+Vai, vai, vai! La prova è iniziata!
+Partiti, pulitissimi al via.
+Andati! Il cronometro corre adesso.
+E si parte! Vediamo cosa ci regala questo passaggio.
+Uno scatto bellissimo, e via.
+Via dalla linea, e subito dentro.
+Partenza pulita. Adesso comincia il lavoro vero.
+E la prova è partita!
+Via, piede giù.
+Eccoli! Decisi fin dal primo metro.
+E via! Nessuna esitazione.
+Che scatto! Bella partenza.
+Un po' di pattinamento al via, e via!
+Via! La daily è cominciata per questo equipaggio.
+Ottimi riflessi al via!
+Partenza, e su con le marce.
+Eccola che va! Subito in ritmo.
+Partiti verso l'ignoto.
+Il cronometro parte adesso! Vediamo cosa sanno fare.
+Che partenza!
+Speriamo che questa resti in strada!
+Ed ecco il via! Bellissimo.
+
+## halfway | lead | normal
+A metà prova adesso.
+Siamo a metà. Fin qui, tutto bene.
+A metà strada. La seconda metà è quella dura.
+Siamo a metà. Le gomme sono calde, adesso è il momento di spingere.
+Metà prova fatta. Riusciranno a tenere questo ritmo?
+Oltre la metà, e si spinge ancora.
+Metà prova alle spalle.
+A metà, e questo passaggio è ancora vivo.
+Nella seconda metà della prova adesso.
+A metà! Niente è vinto, ma niente è perso.
+A metà strada. Adesso la concentrazione è tutto.
+Metà prova andata. L'altra metà non sarà più gentile.
+A metà, e il ritmo sembra costante.
+
+## final_km | lead | high
+Nell'ultimo chilometro!
+L'ultimo chilometro. Non buttate via tutto adesso!
+Ultimo chilometro! Tenete duro!
+Il traguardo è in vista. Ci siamo quasi.
+L'ultimo tratto! Restate in strada!
+Il finale della prova. È qui che i nervi mordono.
+Ultimo chilometro! Il momento della verità!
+Quasi! Solo poche curve ancora.
+Il traguardo non è lontano. Non alzate il piede!
+Ultimo chilometro, e questo passaggio regge ancora!
+L'ultima parte della prova. Portatela a casa!
+Quasi a casa! Concentrazione!
+L'ultimo chilometro. Adesso è tutto o niente.
+Quasi all'arrivo. Il navigatore starà urlando le note.
+Ultimo chilometro, e ci si gioca tutto.
+Ancora poche curve. Calma!
+La fine è in vista. Coraggio, ma niente follie.
+Ultimo chilometro! È qui che le daily si vincono o si perdono.
+Il traguardo chiama!
+Ultimo sforzo! Tutto quello che resta!
+
+## flat_out | lead | high
+Completamente a tutta qui!
+Guardate la velocità! Che veloce!
+Piede giù, e la macchina vola!
+A tutta! Gli alberi sono solo una macchia!
+Velocità enorme qui!
+Guardate! Che ritmo!
+Wow, questo è davvero veloce!
+A tutta in ultima! Neanche un'alzata!
+È un tratto veloce, e lo usano tutto!
+La velocità qui è incredibile!
+Gas spalancato! Il motore canta!
+Guardate qui, completamente a tutta!
+Ultima marcia e zero paura!
+A tutta sul dosso! Cuore in gola!
+Velocità, velocità, velocità! Che tratto!
+Senza alzare! Impegno enorme!
+La macchina è sui binari, a tutta!
+Veloce! Ridicolmente veloce!
+
+## jump | lead | high
+Gran salto!
+Oh, stanno volando!
+Si stacca da terra! Bellissimo!
+In volo! Fantastico!
+Che salto!
+Su e oltre! Guardate qui!
+Vola alto!
+Salto enorme! E atterra dritta!
+Ruote per aria! Che spettacolo!
+Oltre il dosso e in orbita!
+Decollo! E atterraggio morbidissimo!
+Guardate! Completamente in volo!
+Salto gigantesco!
+Vola! Le sospensioni se lo ricorderanno!
+In volo sul dosso! Spettacolare!
+Wow, che altezza!
+Si stacca, e che atterraggio!
+Ruote via da terra! Splendido!
+Il pubblico sarebbe impazzito!
+
+## hairpin | lead | normal
+Stretta qui.
+Gran frenata per questa.
+Una curva lenta. Pazienza.
+Gran frenata per questo tornante.
+Si rallenta forte per questa.
+Un tornante stretto. Bisogna farla girare!
+Frenata decisa qui.
+Giù con le marce per questa.
+Attorno al tornante, e di nuovo sul gas.
+Stretta, stretta, stretta!
+Tornante! Far girare la macchina e via!
+Una curva lenta. Non arrivate lunghi!
+Curva stretta. Un tocco di freno a mano?
+Forte sui freni!
+In un tornante lento. Pulito.
+
+## cam_heli | lead | normal
+Guardiamo dall'elicottero.
+La vista dall'alto. Che prova!
+Dall'elicottero adesso. Si vede la strada che serpeggia lontano.
+Saliamo e guardiamo dall'alto.
+L'inquadratura dall'elicottero, e si vede quanto è stretta questa strada.
+Dall'alto. Paesaggi bellissimi, se c'è il tempo di guardarli.
+Vista aerea. La macchina sembra minuscola là in mezzo.
+
+## cam_onboard | lead | normal
+Saliamo a bordo.
+A bordo adesso. Guardate il lavoro al volante!
+Dentro la macchina. Che lavoro là dentro!
+Facciamoci un giro. Tenetevi forte!
+A bordo, e si vede quanto lavoro c'è dietro.
+In macchina. Da qui la strada arriva velocissima.
+A bordo. Guardate quelle mani lavorare!
+La camera car. Le note del navigatore non si fermano mai.
+A bordo adesso, e da qui si sente davvero la velocità.

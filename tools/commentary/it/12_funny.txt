@@ -1,0 +1,110 @@
+# Quelle divertenti: battute sui momenti, e due gruppi per i momenti tranquilli (l'umorismo di Alessio, quello di Isabella).
+
+## stop | lead | high
+E si fermano! Qualcuno sta ammirando il panorama!
+Fermi! Credo abbiano trovato un bel posticino per un picnic!
+Si fermano! Forse il navigatore aveva bisogno del bagno?
+Oh, l'hanno parcheggiata! Bel panorama, momento sbagliato!
+Fermi! La macchina ha deciso che per oggi basta così!
+E la macchina è ferma! È un belvedere? Adesso sì!
+Fermi! Da qualche parte, un carro attrezzi ha appena sorriso.
+
+## reset | lead | high
+Di nuovo in strada! Gli alberi ne parleranno per settimane.
+Un recupero! La versione rally di "l'ho fatto apposta".
+Fuori e dentro! La siepe tanto non li voleva.
+Di nuovo in strada! Circolare, non c'è niente da vedere!
+Un'uscita! La fauna locale si è presa un bello spavento.
+Una gitarella in campagna, e di nuovo in prova!
+
+## impact | lead | high
+Ooh! Qui non basta il nastro americano!
+Bang! L'assicurazione ha appena sentito un brivido.
+Un colpo! Da qualche parte, una squadra di meccanici ha appena sospirato fortissimo.
+Ooh! Qualcuno dovrà dare delle spiegazioni!
+Contatto! Basta una lucidata. Forse. Magari. No.
+Che botta! La macchina ha appena perso un duello con il paesaggio!
+
+## big_moment | lead | high
+Whoa! Credo di aver sentito urlare il navigatore fin qui!
+Ooh, per un pelo! Quel sedile andrà lavato dopo questa!
+Che spavento! Il navigatore è appena invecchiato di cinque anni!
+Whoa! Più di traverso di un granchio!
+Ooh! Stavano per diventare un nano da giardino!
+Che momento! Anche la telecamera ha sobbalzato!
+Spavento enorme! A qualcuno è appena raddoppiato il battito!
+
+## jump | lead | high
+Gran salto! Qualcuno ha presentato il piano di volo?
+Volano! Personale di bordo, prepararsi all'atterraggio!
+In volo! Questi sono punti fedeltà, altroché!
+È un uccello? È un aereo? No, è una macchina da rally!
+
+## finish_slow | lead | calm
+Traguardo tagliato. Beh, almeno si sono goduti il panorama.
+L'arrivo. Chi va piano va sano e va lontano. Non oggi, però.
+Finalmente a casa. Questa prova se la sono goduta fino in fondo.
+Finito! Ehi, almeno sono arrivati. Conta anche questo.
+
+## finish_fastest | lead | peak
+Nuovo miglior tempo! Controllate quella macchina, magari ha i razzi!
+In testa alla classifica! Il cronometro dopo questa ha bisogno di sdraiarsi!
+Il miglior tempo! Tutti gli altri hanno appena sospirato in coro!
+Nuovo riferimento! Tutti gli altri, si torna al tavolo da disegno!
+
+## funny_drive | lead | normal
+Sapete, gli alberi di questa prova ne hanno viste. Cose terribili.
+Ho guidato la mia macchina più veloce di così. Nei sogni, soprattutto.
+I piloti di rally: le uniche persone che guardano un fosso e pensano "traiettoria ideale".
+Se il mio istruttore di scuola guida vedesse questo, sverrebbe. Poi chiederebbe lezioni.
+Quel navigatore è più calmo di me al supermercato il sabato.
+Come si dice: se hai tutto sotto controllo, non stai andando abbastanza forte. Non citatemi.
+La macchina si muove più di mio zio in pista da ballo.
+Da qualche parte, un contadino si chiede perché la sua recinzione trema.
+Quella non è una curva. È un suggerimento.
+I freni di quella macchina lavorano più di me in una settimana.
+Immaginate di farlo per andare al lavoro. Sareste in ufficio in otto minuti.
+Non mi pagherebbero mai abbastanza per sedermi su quel sedile. Anzi, sì. Fate un'offerta.
+Vanno più veloci qui della mia connessione internet.
+Mi viene il mal d'auto solo a guardare.
+Gli alberi sono vicinissimi. Vicinissimi. Un po' di spazio personale, per favore!
+Adoro questo sport. Dove altro la gente paga per scivolare di traverso in un bosco?
+Ogni volta che fanno una curva così, un ingegnere delle gomme sorride.
+Se avete battuto le palpebre, vi siete persi quattro curve.
+Il navigatore legge le note a una velocità da gara di rap.
+Una traiettoria che nemmeno il mio navigatore satellitare oserebbe proporre.
+
+## colour_funny | colour | normal
+Una volta ho provato il freno a mano nel parcheggio del supermercato. Non lo consiglio.
+Il lavoro del navigatore è praticamente leggere ad alta voce dentro un'asciugatrice.
+Mi chiedono se i piloti di rally sono coraggiosi o matti. Rispondo: perché non tutte e due?
+Mi piacerebbe vedere le camere car. Soprattutto nocche bianche, immagino.
+Mia madre pensa ancora che il rally sia una specie di corteo di protesta.
+L'unica cosa più veloce di quella macchina è il battito del navigatore.
+Ho provato il rally una volta. Hanno vinto gli alberi. Vincono spesso.
+Sai di essere un appassionato di rally quando rallenti su un dosso in autostrada per abitudine.
+Quella macchina oggi è stata in volo più di certi piloti d'aereo.
+I commissari hanno i posti migliori. E i più freddi.
+La parola preferita di un pilota di rally? A tutta. La meno preferita? A terra, quando si parla di una gomma.
+Le note del navigatore sembrano geroglifici. Geroglifici bellissimi e terrificanti.
+Se quegli alberi potessero votare, il rally sarebbe vietato entro martedì.
+I piloti di rally non frenano. Ogni tanto perdono solo la voglia di andare più forte.
+Nel rally, un "piccolo spavento" è tutto ciò che non richiede una gru.
+Il mio navigatore satellitare avrebbe un esaurimento nervoso a stare dietro a questo.
+Un pilota di rally lo riconosci a una festa. Va in cucina di traverso.
+
+## colour_stop | colour | normal
+Ho visto parcheggi peggiori. Non molti, ma qualcuno.
+Almeno hanno un bel panorama mentre aspettano.
+È quello che nel mestiere chiamiamo una sosta turistica non programmata.
+Il navigatore starà leggendo le note della siepe in cui sono incastrati.
+
+## colour_reset | colour | normal
+È un modo per esplorare la campagna.
+Diranno a tutti che era una scorciatoia. Non lo era.
+Beh, gli alberi avranno una storia da raccontare ai nipotini.
+
+## colour_jump | colour | normal
+Credo che abbiano appena preso il brevetto di volo.
+È il tipo di salto che fa tremare le otturazioni.
+La torre di controllo vorrà scambiare due parole.

@@ -1,0 +1,236 @@
+# L'arrivée : où le temps les place au classement du jour (les pénalités ne sont pas connues : le classement tranche).
+
+## finish_first | lead | high
+La ligne est franchie, et c'est le premier temps au classement !
+La référence est posée ! Premier temps de la journée !
+Premiers à l'arrivée ! Maintenant, tout le monde a une cible !
+Le premier à rallier l'arrivée ! Enfin un temps au tableau !
+La ligne est franchie, et le classement a son premier nom !
+Le temps d'ouverture ! Voyons qui peut le battre !
+Premiers à terminer aujourd'hui ! La barre est posée !
+L'arrivée ! Voilà le temps à battre !
+Et voilà le premier temps ! En tête, pour l'instant !
+La première arrivée du jour ! À vous de jouer, les autres !
+Voilà notre premier temps ! Maintenant, ça commence !
+La ligne est franchie ! En tête de la daily, pour le moment !
+
+## finish_fastest | lead | peak
+La ligne est franchie ! C'est le meilleur temps de la journée !
+Nouveau meilleur temps ! Absolument brillant !
+En tête du classement ! Quel passage !
+Meilleur temps ! C'est sensationnel !
+L'arrivée, et directement au sommet !
+C'est une nouvelle référence ! Chapeau bas !
+Incroyable ! Le meilleur temps de la journée !
+Directement en haut du tableau ! Quel pilotage !
+Ils l'ont fait ! Nouveau meilleur temps !
+Un passage éblouissant ! En tête du classement !
+C'est le temps à battre maintenant ! Fantastique !
+Le plus rapide du jour ! Un passage énorme !
+Nouveau leader ! Quel effort !
+Ils ont tout pulvérisé ! Meilleur temps !
+C'est la P1 ! Un passage superbe !
+Un nouveau meilleur temps ! Un nouveau nom en haut du tableau !
+La ligne est franchie, et c'est le plus rapide jusqu'ici ! Wow !
+Meilleur temps ! Les autres vont devoir sortir quelque chose de spécial !
+Tout en haut ! C'était magnifique !
+C'est le passage du jour jusqu'ici !
+Directement numéro un ! Incroyable !
+La daily a un nouveau leader ! Chapeau !
+Le plus rapide ! Chaque virage parfaitement négocié !
+Directement au sommet ! Une leçon de pilotage !
+Nouveau meilleur temps ! Ça doit faire la fête dans cette voiture !
+
+## finish_close | lead | high
+La ligne est franchie, à un cheveu de la tête !
+Presque le meilleur temps ! Juste derrière !
+Deuxièmes, d'un cheveu ! Si proche !
+La première place leur échappe pour des fractions !
+Oh, si proche du meilleur temps !
+L'arrivée, juste à côté de la tête !
+Un passage brillant, juste derrière le leader !
+À moins d'une seconde de la tête ! Énorme passage !
+Si proche de la P1 ! Ils vont s'en mordre les doigts !
+Juste à côté du meilleur temps ! Un écart cruel !
+Presque ! Juste derrière le meilleur temps !
+C'était presque un nouveau leader ! Brillant !
+À quelques fractions du meilleur temps ! Quel passage !
+
+## finish_podium | lead | high
+La ligne est franchie, et c'est un temps de podium !
+Dans le top trois ! Superbe passage !
+L'arrivée, et sur le podium !
+Un temps de top trois ! Très bien joué !
+C'est un podium ! Excellent pilotage !
+La ligne est franchie, et dans le top trois !
+Sur le podium du jour ! Beau passage !
+Top trois ! Ils vont être contents !
+Un superbe passage ! Dans le top trois !
+Un top trois ! Du beau travail !
+L'arrivée, et tout en haut !
+Un passage de podium ! Fantastique !
+Un super temps ! Top trois !
+Temps de podium ! Très bien piloté !
+Top trois au classement ! Brillant !
+Sur le podium ! Un passage vraiment solide !
+
+## finish_top10 | lead | normal
+La ligne est franchie, et c'est un temps de top dix !
+Dans le top dix ! Bon passage !
+L'arrivée, top dix au classement.
+Un temps de top dix ! Bien joué.
+C'est dans le top dix. Solide.
+Top dix ! Ils vont être contents.
+Un bon passage ! Dans le top dix.
+Un temps respectable, top dix.
+Top dix au classement ! Bel effort.
+La ligne est franchie, et c'est un bon résultat.
+Dans le top dix ! Bravo.
+Un passage solide, dans le top dix.
+C'est un top dix ! Bon pilotage.
+Dans le top dix ! Passage propre.
+
+## finish_mid | lead | normal
+La ligne est franchie. Un passage solide.
+L'arrivée. Pas le plus rapide, mais un passage propre.
+La ligne est franchie. Un temps respectable.
+C'est l'arrivée. Milieu de peloton aujourd'hui.
+La ligne est franchie, et c'est un effort honnête.
+L'arrivée. Ils voudront un peu plus la prochaine fois.
+La ligne est franchie, et la voiture rentre entière.
+C'est l'arrivée. Un passage régulier.
+La ligne est franchie. C'est une arrivée, et ça compte.
+Rentrés sans encombre. Un temps de milieu de tableau.
+Il y a de la marge, mais la voiture est entière.
+C'est une arrivée. Pas spectaculaire, mais solide.
+La ligne est franchie. Ils prendront.
+L'arrivée, et un temps au tableau.
+Terminé ! Pas le plus rapide, mais propre.
+L'arrivée. Une base sur laquelle construire.
+
+## finish_slow | lead | calm
+La ligne est franchie, enfin.
+L'arrivée. Un passage difficile, mais ils y sont.
+La ligne est franchie. Pas leur jour, mais ils sont arrivés.
+C'est l'arrivée. Bien loin du rythme, malheureusement.
+La ligne est franchie. Un passage difficile, mais une arrivée reste une arrivée.
+L'arrivée. Ils voudront oublier celle-là.
+La ligne est franchie. Plus de chance demain.
+Enfin à la maison. Ce n'était pas joli, mais c'est fait.
+C'est l'arrivée. Une journée compliquée au bureau.
+Beaucoup de temps perdu là-dehors.
+L'arrivée. Pas le passage qu'ils voulaient.
+Terminé ! Pas vite, mais terminé.
+Ils seront contents que ce soit fini.
+C'est une arrivée. Demain, il y a une autre daily.
+La ligne est franchie. Un passage dont on apprend.
+Lent, mais à la maison.
+
+## colour_fastest | colour | high
+C'était absolument sublime. Chaque virage parfait.
+Quel pilotage ! C'est comme ça qu'on attaque une spéciale.
+J'ai la chair de poule. C'était quelque chose de spécial.
+C'est une leçon. Engagement, précision, tout y est.
+Un pilotage magnifique. Les autres vont devoir trouver un petit plus.
+Ça va être très dur à battre.
+Je vous le dis, c'était énorme du début à la fin.
+La grande classe. Un temps dont on peut être fier.
+C'est le genre de passage dont on rêve.
+Chapeau. C'était brillant.
+Les autres vont regarder ce temps et avaler leur salive.
+Tout simplement sensationnel. Pas un dixième de gaspillé.
+Ça, c'est un passage qui envoie un message.
+Wow. Je n'ai pas de mots. Presque.
+C'est le passage de quelqu'un qui est dans sa bulle.
+Un respect immense. C'était sans faute.
+Le gant est jeté à tous les autres.
+Brillant. Tout simplement brillant.
+
+## colour_finish | colour | normal
+Un bel effort. On ne peut pas demander plus qu'un passage propre.
+Ils seront soulagés de voir la ligne d'arrivée.
+Pas mal du tout. Il y a encore un peu de marge, je pense.
+Contente de les voir arrivés. C'est l'essentiel.
+Solide. Ils ont beaucoup appris sur cette spéciale.
+Un temps au tableau. Ça vaut toujours quelque chose.
+Ils regarderont les intermédiaires pour voir où ça s'est joué.
+Un pilotage propre. Rien de flamboyant, mais propre.
+C'est un résultat juste pour un passage raisonnable.
+Je pense qu'ils ont laissé un peu de temps en route, mais c'est un temps correct.
+Ils seront contents, je crois.
+C'est ça, la daily. Se présenter, rouler, poser un temps.
+Respectable. Très respectable.
+J'aurais signé pour ça avant le départ.
+Une arrivée reste une arrivée. Aucune honte à ça.
+C'est un bon passage, honnête.
+Il y avait du très joli pilotage là-dedans.
+Du travail régulier. Demain, ils reviendront pour plus.
+Chaque passage apprend quelque chose. Celui-ci aussi.
+Ils peuvent garder la tête haute.
+
+## colour_good | colour | high
+Ça s'annonce très prometteur.
+Un joli rythme. Ça coule vraiment.
+J'aime ce que je vois. Un pilotage plein de confiance.
+C'est propre. Vraiment propre.
+Ils sont dans le coup aujourd'hui.
+On voit l'engagement. Brillant.
+S'ils continuent comme ça, ça va être un sacré temps.
+Ça, c'est du vrai rythme.
+Ils ont clairement fait leurs devoirs sur cette spéciale.
+Très coulé. C'est là que se trouve le temps.
+Un pilotage superbe. Chaque corde prise.
+Ils sont dans leur bulle, sans aucun doute.
+Un gros engagement, et ça paie.
+C'est ce que j'aime voir. De l'attaque, mais contrôlée.
+Ça pourrait être un très bon passage.
+Ça va vite. Vraiment très vite.
+Des mains douces, des pieds rapides. Superbe à regarder.
+C'est en train de devenir quelque chose de spécial.
+C'est le genre de rythme qui gagne des dailies.
+Superbe. Tout simplement superbe.
+
+## colour_bad | colour | calm
+Pas tout à fait dans le coup aujourd'hui, si ?
+Un peu prudents, je pense. Il faut laisser couler.
+C'est un peu brouillon. Trop de corrections.
+On voit qu'ils ne sont pas tout à fait à l'aise.
+Ils perdent un peu au freinage, je dirais.
+Peut-être un peu trop prudents par là.
+Pas le rythme qu'ils voudraient.
+Il faudra quelque chose de spécial pour renverser la situation.
+Un peu décousu, ce secteur.
+On sent qu'ils se battent un peu avec la voiture.
+Pas le plus propre. Trop de glisse.
+Ce n'est pas tout à fait la bonne trajectoire, si ?
+Quelque chose ne colle pas tout à fait.
+Ils gardent peut-être des forces pour la deuxième moitié. Peut-être.
+Trop de patinage en sortie des virages lents.
+Il faut s'engager un peu plus dans les parties rapides.
+Ça ne coule pas pour eux aujourd'hui.
+Régulier, mais la régularité ne gagne pas les dailies.
+
+## colour_launch | colour | normal
+Bon départ. Il faut trouver le rythme tôt.
+Les premiers virages, c'est pour se mettre dedans.
+Joli départ. Maintenant, pas de surpilotage dans la première partie.
+Un départ propre. Bien.
+Le premier kilomètre est toujours nerveux. On s'installe.
+Ils cherchent le niveau d'adhérence dans ces premiers virages.
+Un bon départ, c'est la moitié du travail. Enfin, le quart.
+Des mains calmes maintenant. Il reste beaucoup de spéciale.
+L'adrénaline doit être à fond en ce moment.
+Partir en douceur, finir vite. C'est la théorie.
+Un départ plein de confiance. J'aime ça.
+
+## colour_jump | colour | normal
+Un joli saut, mais il faut atterrir droit.
+C'est l'atterrissage qui compte.
+Parfaitement équilibrée en l'air. Ça, c'est du talent.
+Les suspensions vont le sentir.
+J'adore les sauts. La voiture doit sembler en apesanteur.
+C'est une bosse qui demande un engagement total.
+Ils sont restés droits. C'est la clé.
+Bien à plat en l'air. Du manuel.
+On ne peut pas hésiter sur un saut pareil.
+Chaque saut est un petit acte de foi, non ?

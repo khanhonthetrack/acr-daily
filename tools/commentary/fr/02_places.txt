@@ -1,0 +1,213 @@
+# Où, sur quoi, dans quelles conditions : dit une fois après l'accueil.
+
+## loc_montecarlo | lead | normal
+Nous sommes dans les montagnes au-dessus de Monte-Carlo, et ces routes ont vu passer des légendes.
+Monte-Carlo ! Des épingles, des ravins, et très peu de place pour l'erreur.
+Le Monte. Routes étroites, précipices et virages qui n'en finissent pas.
+Bienvenue dans les Alpes-Maritimes. Les spéciales du Monte-Carlo, c'est le folklore du rallye.
+C'est Monte-Carlo aujourd'hui. Le glamour sur le port, la terreur dans la montagne.
+Des routes mythiques au-dessus de Monaco. Sinueuses, techniques et totalement impitoyables.
+Le pays du col de Turini. Si ces murs pouvaient parler, ils hurleraient.
+Monte-Carlo, donc. Une erreur ici et on admire la vue d'en bas, de très loin.
+Tout là-haut au-dessus de Monaco. Chaque épingle est une chance de gagner du temps, ou de se ridiculiser.
+Le Monte aujourd'hui. Les rails sont proches, les ravins profonds, et le chrono sans pitié.
+
+## loc_sweden | lead | normal
+La Suède ! Des murs de neige, du gravier gelé et des vitesses incroyables.
+C'est la Suède aujourd'hui. On s'appuie sur les murs de neige, mais pas trop fort.
+Bienvenue dans les forêts gelées de Suède. Du vrai rallye d'hiver.
+La Suède, où les murs de neige sont vos amis, jusqu'au moment où ils ne le sont plus.
+Nous sommes en Suède. Pneus cloutés, air glacial, et à fond entre les sapins.
+Les forêts suédoises aujourd'hui. C'est rapide, c'est froid, et c'est magnifique.
+La Suède ! Ici, l'adhérence est une rumeur. Les courageux vont voler.
+Bienvenue en Suède, l'un des rallyes les plus rapides qui soient. Ne clignez pas des yeux.
+C'est la Suède. Le contrôle de la voiture est tout, et les murs de neige comptent les points.
+
+## loc_wales | lead | normal
+Le pays de Galles ! Des forêts, de la boue et les plus belles routes en terre du monde.
+Bienvenue dans les forêts galloises. Du rallye britannique classique, et sans doute un peu humide.
+C'est le pays de Galles aujourd'hui. Rapide, fluide, et les arbres sont vraiment très proches.
+Nous sommes au pays de Galles. Ces spéciales sont un passage obligé pour tout pilote de rallye.
+Du rallye à l'ancienne dans les forêts galloises. On sentirait presque les pins.
+Les forêts galloises. Étroites, rapides et glissantes. Du grand spectacle.
+Le pays de Galles ! Des bosses aveugles, et des arbres très patients.
+Spéciales galloises aujourd'hui. S'il ne pleut pas, ça ne va pas tarder.
+
+## loc_greece | lead | normal
+La Grèce ! Des pierres, de la chaleur et de la poussière. L'Acropole du rallye.
+Bienvenue en Grèce. Ces routes de montagne défoncées trouvent la moindre faiblesse.
+C'est la Grèce aujourd'hui. Rocailleux, cassant, implacable. Des spéciales casse-voitures.
+Nous sommes dans les montagnes grecques. Chaleur, cailloux et paysages spectaculaires.
+La Grèce, où les pierres sont tranchantes et les routes rudes. Il faut ménager la voiture.
+Les spéciales grecques aujourd'hui. Des passages lents et rocailleux, puis des lignes droites à fond sur les crêtes.
+De la terre grecque aujourd'hui. Poussiéreuse, rocailleuse, et merveilleusement à l'ancienne.
+C'est la Grèce. Prenez soin de la voiture, parce que les rochers ne le feront pas.
+
+## loc_alsace | lead | normal
+L'Alsace aujourd'hui ! Des vignes, des villages et un asphalte qui accroche.
+Bienvenue en Alsace. Des routes étroites, des courbes rapides et quelques vilains vibreurs.
+C'est l'Alsace. Le rallye sur asphalte dans ce qu'il a de plus technique.
+Nous sommes en Alsace. Une campagne magnifique, très peu de place. Un vibreur mal pris et c'est fini.
+Les spéciales alsaciennes. Des routes étroites entre forêts et vignobles. Absolument génial.
+Bienvenue en Alsace, où la précision est tout et les murs ne pardonnent pas.
+C'est l'Alsace aujourd'hui. Il faudra de bons freins, des nerfs solides et une bonne mémoire.
+Bienvenue dans les Vosges, en Alsace. Rapide, sinueux et absolument envoûtant.
+
+## loc_london | lead | high
+Londres ! Du rallye dans les rues de la capitale. Qui l'aurait cru ?
+Nous sommes à Londres aujourd'hui. Devant les monuments à une vitesse ridicule.
+C'est Londres ! Des barrières, des trottoirs et quelques bâtiments plutôt célèbres.
+Bienvenue en ville. Le rallye de Londres, où le tourisme se fait très, très vite.
+Londres aujourd'hui ! Attention à la marche. Enfin, attention aux barrières.
+Du rallye au cœur de Londres. Les touristes n'ont jamais rien vu de pareil.
+
+## loc_portugal | lead | normal
+Le Portugal ! {Lousã|pt-PT:Lousã}, les forêts et les collines. Le cœur du rallye.
+Bienvenue au Portugal. Ces collines ont accueilli certains des plus grands rallyes de l'histoire.
+C'est {Lousã|pt-PT:Lousã} aujourd'hui, au Portugal. Rapide, sinueux, et le public adorerait.
+Nous sommes dans les collines portugaises. Une vraie terre de rallye.
+Le Portugal aujourd'hui ! Ces spéciales sont entrées dans la légende.
+
+## loc_generic | lead | normal
+Quel endroit pour faire du rallye. Voyons comment les équipages s'en sortent.
+Une belle spéciale aujourd'hui. Rapide, technique et pleine de surprises.
+Cette spéciale a un peu de tout. Des parties rapides, des parties lentes, et des parties qui font peur.
+Une vraie spéciale de rallye aujourd'hui. Impossible de se cacher sur ces routes.
+Une spéciale qui récompense le rythme. Quand on trouve le flow, c'est magique.
+Sur la carte, la spéciale du jour a l'air innocente. Croyez-moi, elle ne l'est pas.
+Une belle spéciale pour la daily. Assez courte pour attaquer, assez longue pour se tromper.
+Une spéciale exigeante aujourd'hui. Il faudra une concentration de chaque instant.
+
+## surf_gravel | colour | normal
+C'est de la terre aujourd'hui, donc l'adhérence change tout le temps. Il faut lire la route.
+Du gravier bien meuble. Les premières voitures balaient, mais ça reste glissant.
+De la terre, donc attendez-vous à de la glisse. Mais pas trop de glisse.
+Sur la terre, il faut être patient avec l'accélérateur. Si les roues patinent, on n'avance pas.
+Les spéciales en terre, c'est une question de fluidité. Faire pivoter la voiture tôt, et garder la vitesse.
+Surface meuble aujourd'hui. Les points de freinage arrivent plus tôt qu'on ne le croit.
+Gravier, ornières et cailloux. Restez hors des fossés et tout ira bien.
+Sur la terre, la trajectoire est tout. Trouvez la partie propre et restez-y.
+C'est une journée sur terre. On peut glisser, mais chaque glissade coûte un peu de temps.
+Du rallye sur terre, à l'ancienne. On jette la voiture, on la rattrape, on recommence.
+
+## surf_tarmac | colour | normal
+C'est de l'asphalte, donc les vitesses sont élevées et les marges minuscules.
+Asphalte aujourd'hui. De l'adhérence, encore de l'adhérence, jusqu'au moment où il n'y en a plus.
+Sur le goudron, tout est une question de précision. Il faut prendre la corde à chaque fois.
+Les spéciales sur asphalte punissent les petites erreurs. Une roue hors trajectoire et on est dans le décor.
+C'est de l'asphalte. Attention aux gravillons ramenés sur la route par ceux qui coupent.
+Sur asphalte, le temps se gagne au freinage. Tard et fort, mais pas trop tard.
+Sur l'asphalte, la voiture semble collée à la route. C'est justement là qu'elle mord.
+Rallye sur asphalte. Des trajectoires propres, de grosses vitesses, et des murs très solides.
+Sur asphalte, chaque dixième compte. Impossible de cacher une erreur ici.
+
+## surf_snow | colour | normal
+Neige et glace aujourd'hui. Les clous sont montés, et on s'accroche.
+C'est une spéciale enneigée. Utilisez les murs de neige, mais ne leur faites pas confiance.
+Sur la neige, on glisse toujours un peu. Le secret, c'est de glisser dans la bonne direction.
+De la neige aujourd'hui. L'adhérence va et vient, il faudra des mains douces.
+Glace et neige. Une mauvaise commande et on devient passager.
+C'est du rallye d'hiver. Superbe à regarder, terrifiant à piloter.
+Sur la neige, tout est une question d'élan. Si on le perd, on ne le retrouve jamais.
+La neige. La surface la plus belle du rallye, et la plus traîtresse.
+
+## wx_rain | colour | normal
+C'est mouillé là-dehors. L'adhérence va être précieuse.
+De la pluie aujourd'hui, prudence. L'aquaplaning est un vrai risque.
+Il pleut. Moins de visibilité, moins d'adhérence, plus de nervosité.
+Routes mouillées. Tout arrive un peu plus lentement, et beaucoup plus soudainement.
+La pluie transforme ça en loterie. Certains adorent, la plupart détestent.
+Sous la pluie, la douceur est tout. Le moindre geste brusque et c'est la sortie.
+Temps humide. Les freinages arrivent bien plus tôt, et les erreurs aussi.
+
+## wx_fog | colour | normal
+Du brouillard aujourd'hui. Les notes du copilote valent de l'or.
+Il y a du brouillard. On ne voit pas les virages, il faut faire confiance aux notes.
+Du brouillard sur la spéciale. Foncer dans un mur blanc à cent cinquante à l'heure. Charmant.
+Brouillard épais aujourd'hui. C'est là que les courageux et les aveugles se rapprochent dangereusement.
+Le brouillard. On entend les virages avant de les voir.
+
+## wx_snow | colour | normal
+Il neige sur la spéciale. L'adhérence va changer à chaque kilomètre.
+Chutes de neige aujourd'hui. Moins de visibilité, et la route blanchit à vue d'œil.
+Il neige là-dehors. Magnifique à regarder, un vrai travail au volant.
+Il neige. Les pilotes vont devoir être patients, très patients.
+Neige qui tombe aujourd'hui. La route de maintenant ne sera pas celle de tout à l'heure.
+
+## wx_clear | colour | normal
+Ciel dégagé aujourd'hui. Conditions parfaites, donc pas d'excuse.
+Un temps idéal. Sec et dégagé, les équipages peuvent vraiment attaquer.
+Conditions dégagées. Bonne adhérence, les temps vont être rapides.
+De belles conditions aujourd'hui. Si on est lent, on ne peut pas accuser la météo.
+Sec et dégagé. Une journée pour un engagement total.
+
+## wx_cloud | colour | normal
+Un peu gris et couvert aujourd'hui, mais la route devrait être régulière.
+Ciel nuageux sur la spéciale. Bonnes conditions, rien de dramatique.
+Couvert. Pas très joli, mais parfait pour rouler à fond.
+Ciel gris, mais route sèche. Les équipages ne vont pas se plaindre.
+Quelques nuages. La lumière est un peu plate, les bosses sont difficiles à lire.
+
+## tod_night | colour | normal
+C'est une spéciale de nuit. Les phares sont allumés, et les virages sortent de l'obscurité.
+Du rallye de nuit ! Rien de tel. Le monde se réduit au faisceau des phares.
+Dans le noir, on ne voit pas le paysage, et c'est sans doute mieux comme ça.
+Une spéciale de nuit aujourd'hui. La voix du copilote devient vos yeux.
+La nuit sur la spéciale. Tout semble plus rapide dans le noir, parce que ça l'est.
+
+## tod_dusk | colour | normal
+C'est le crépuscule. Cette lumière qui baisse rend tout plus difficile à lire.
+L'heure dorée sur la spéciale, mais ce soleil bas peut éblouir les pilotes.
+La lumière s'en va. Le crépuscule, c'est le moment le plus délicat pour juger les distances.
+En fin de journée, les ombres sont longues. Superbe, mais piégeux.
+Entre chien et loup. Ni tout à fait le jour, ni tout à fait la nuit, ni tout à fait facile.
+
+## tod_morning | colour | normal
+Un départ matinal aujourd'hui. Pneus froids, route froide, mais le cœur chaud.
+Le matin sur la spéciale. La route est peut-être encore humide de rosée.
+Tôt dans la journée, l'adhérence peut être faible en attendant que ça chauffe.
+Du rallye au petit matin. Rien de tel. Air frais et pied au plancher.
+Dès le matin. J'espère que tout le monde a pris son petit-déjeuner.
+
+## car_groupb | colour | high
+Une Groupe B aujourd'hui. Des monstres. De véritables monstres.
+Une Groupe B ! Quatre roues motrices, une puissance énorme, et presque aucune retenue.
+L'ère du Groupe B, les voitures les plus folles que le rallye ait connues. Réservé aux courageux.
+Groupe B aujourd'hui. Ces voitures crachent des flammes et brisent des cœurs.
+Accrochez-vous, c'est du Groupe B. De la puissance partout, de l'adhérence nulle part.
+Une Groupe B. Le temps de réponse du turbo, puis un coup de poing comme un train de marchandises.
+
+## car_wrc | colour | normal
+Des World Rally Cars aujourd'hui. Collées au sol, rapides, et actives de partout.
+Une WRC. Sophistiquée, rapide et très tolérante, jusqu'au moment où elle ne l'est plus.
+L'ère WRC. Turbo, quatre roues motrices et une aéro énorme. Vraiment très rapide.
+Ces World Rally Cars sont incroyables. L'adhérence est stupéfiante.
+
+## car_rally2 | colour | normal
+Rally2 aujourd'hui. Moderne, équilibrée et très rapide. La bête de somme du rallye.
+Une Rally2. Pas la plus puissante, mais magnifiquement équilibrée.
+Avec ces voitures, tout est une question de vitesse de passage en courbe.
+La catégorie Rally2, là où les meilleurs jeunes font leurs preuves.
+Ces Rally2 sont fantastiques. Quatre roues motrices, boîte séquentielle, que du plaisir.
+
+## car_rally4 | colour | normal
+Traction avant aujourd'hui, en Rally4. L'élan est tout.
+Une Rally4. Peu de puissance, donc impossible de perdre la moindre vitesse.
+Traction, freinage du pied gauche et beaucoup d'engagement.
+Ces Rally4 récompensent un pilotage coulé. Chaque kilomètre-heure est précieux.
+Une Rally4 aujourd'hui. Petite, agile et vraiment amusante.
+
+## car_groupa | colour | normal
+Une Groupe A aujourd'hui. L'âge d'or du rallye en quatre roues motrices.
+Une Groupe A. Ce sont les légendes des années quatre-vingt-dix.
+Groupe A, de vraies héroïnes du rallye. Turbo, quatre roues motrices et beaucoup de caractère.
+Ces Groupe A sont des icônes. Rapides, brutes et très, très bruyantes.
+Une Groupe A. Si vous avez grandi dans les années quatre-vingt-dix, c'est le rêve.
+
+## car_classic | colour | normal
+Une classique aujourd'hui. Pas d'aides, pas d'artifices. Du pilotage pur.
+Une mécanique à l'ancienne. Propulsion et beaucoup de contre-braquage.
+Une voiture historique. Peu d'adhérence, peu de puissance, beaucoup de talent.
+Ces classiques sont délicates. Il faut les piloter du bout des doigts.
+Une vraie vieille classique. Superbe à regarder, très dure à mener vite.
+On ne pilote pas ces voitures-là, on les persuade.

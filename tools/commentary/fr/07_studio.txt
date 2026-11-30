@@ -1,0 +1,151 @@
+# Entre deux voitures : les pages du studio, l'attente, la TV qui part vers l'autre daily, les moments calmes.
+
+## tv_move | lead | normal
+Personne sur la spéciale ici, alors filons vers l'autre daily.
+C'est calme ici. Allons chercher de l'action sur l'autre spéciale.
+Rien pour l'instant ici, on part sur l'autre daily.
+On laisse celle-ci pour le moment. Quelqu'un roule sur l'autre spéciale.
+Changement de décor. Direction l'autre daily.
+Calme sur cette spéciale, mais il y a une voiture sur l'autre. On y va !
+On passe à l'autre daily maintenant. Il y a de l'action là-bas.
+Personne ne roule ici. Allons voir l'autre spéciale.
+Direction l'autre daily. Quelqu'un est en piste là-bas.
+On change de spéciale. Il y a une voiture sur l'autre daily.
+La spéciale est calme, allons trouver quelqu'un qui roule.
+En route pour l'autre daily ! Ne bougez pas.
+Tout est calme ici. Allons là où ça se passe.
+Un petit changement de lieu ! Direction l'autre daily.
+Allons voir ce qui se passe sur l'autre spéciale.
+On passe sur l'autre spéciale. Restez avec nous !
+
+## waiting | lead | calm
+On attend la prochaine voiture.
+Personne sur la spéciale pour le moment. Regardons les temps.
+Un petit creux en ce moment. Le prochain équipage ne doit pas être loin.
+La spéciale est calme, mais ça ne va pas durer.
+On attend notre prochain concurrent. Il reste du temps dans la daily.
+Pas de voiture en spéciale pour l'instant. Faisons le point.
+Un moment calme. L'heure d'un petit café.
+Personne ne roule pour le moment. Quelqu'un va arriver bientôt.
+C'est calme là-dehors. Le calme avant la prochaine tempête.
+On attend le prochain courageux qui va affronter la spéciale.
+La route est vide. Les commissaires peuvent se dégourdir les jambes.
+Personne en spéciale, alors revenons sur la journée.
+On est entre deux voitures.
+Une petite pause pour nous, en attendant le prochain passage.
+Un moment calme. Jetons un œil au classement.
+La spéciale est libre. Qui sera le prochain ?
+Personne sur la route, mais il y a de quoi parler.
+On attend la prochaine voiture. D'une minute à l'autre.
+Une pause dans l'action. Reprenons notre souffle.
+La spéciale est vide, mais le classement raconte une histoire.
+La route est libre. Quelque part, quelqu'un enfile son casque, j'en suis sûr.
+
+## studio_top | lead | normal
+Regardons le classement tel qu'il est.
+Voici le classement. Qui est en tête aujourd'hui ?
+Jetons un œil aux temps jusqu'ici.
+Voici où en est la daily en ce moment.
+Le classement, alors. Des temps très rapides là-haut.
+Regardons le haut du classement.
+Voici le classement du jour. Déjà beaucoup de passages rapides.
+Le classement provisoire. Impressionnant tout en haut.
+Voyons qui mène la daily.
+Voici l'ordre actuel. La première place, tout le monde la veut.
+Un coup d'œil au tableau. Les écarts racontent une histoire.
+Les temps jusqu'ici. Quelqu'un peut-il battre le leader ?
+Le classement. C'est serré par endroits.
+Le tableau, tel quel. Le leader a posé une vraie référence.
+Voilà où en est tout le monde. Petits écarts, grands ego.
+Le classement provisoire. C'est disputé, très disputé.
+
+## studio_lines | lead | normal
+Regardons où se gagne cette daily.
+Voici une section où les meilleurs font vraiment la différence.
+Cette partie de la spéciale sépare les rapides des très rapides.
+Comparons les leaders sur ce tronçon.
+Voici où le temps se gagne, et se perd.
+C'est sur ce bout de route que la daily se décide, je pense.
+Voyons les meilleurs côte à côte ici.
+Regardez les trajectoires dans cette section. Fascinant.
+Voici une partie de la spéciale où les écarts se creusent.
+Trajectoires différentes, temps différents. Regardez ça.
+Cette section a piégé quelques équipages.
+Voici le tronçon clé du jour.
+
+## studio_sectors | lead | normal
+Regardons les secteurs. Qui est le plus rapide, et où ?
+Voici les meilleurs temps par secteur aujourd'hui.
+Les secteurs nous disent où chacun est fort.
+Découpons la spéciale en secteurs. Des chiffres intéressants.
+Voici qui domine chaque partie de la spéciale.
+Les temps par secteur. Personne n'est le plus rapide partout.
+Un coup d'œil aux temps par secteur. Quelques surprises.
+Les meilleurs temps de chaque secteur. Mettez-les ensemble et vous avez un passage monstrueux.
+Secteur par secteur, voici l'histoire de la daily.
+Les temps par secteur montrent où la spéciale mord vraiment.
+Le meilleur de chaque secteur. Le passage idéal, si un seul équipage pouvait le faire.
+
+## studio_stage | lead | normal
+Jetons un œil à la spéciale du jour.
+Voici la spéciale. Un vrai test, celle-là.
+Un petit coup d'œil au profil de la spéciale.
+Voici où nous sommes aujourd'hui. Un superbe morceau de route.
+Regardons les détails de la spéciale.
+Voici le défi du jour. La voiture, les conditions, et la route elle-même.
+La spéciale, alors. Il y a de la variété là-dedans.
+Regardons ce qui attend les équipages.
+Voici la carte. Regardez tous ces virages.
+La spéciale du jour, dans toute sa splendeur.
+Voici le menu du jour.
+Voici le parcours. Des virages, des enchaînements, et quelques vilaines surprises.
+Voici la spéciale. La connaître, la respecter, l'attaquer.
+
+## colour_studio | colour | normal
+Le temps du leader a l'air solide, mais je ne dirais pas qu'il est à l'abri.
+Quand les écarts sont aussi petits, chaque virage compte.
+On voit toujours quelques surprises au classement en fin de journée.
+J'aimerais voir quelqu'un s'attaquer sérieusement à ce meilleur temps.
+Les plus rapides sont ceux qui font le moins de petites erreurs.
+Regardez les écarts. Des dixièmes, pas des secondes, tout en haut.
+Il suffit d'un grand passage pour bouleverser le classement.
+Il y a d'excellents temps là-haut. Durs à battre.
+Tout repose sur un seul passage. C'est la beauté de la daily.
+Je pense que le meilleur temps est battable, si quelqu'un a le courage.
+La régularité donne un bon temps. Le courage donne le meilleur temps.
+Ces meilleurs équipages ont trouvé quelque chose dans la partie centrale.
+On peut perdre une daily dans un seul virage. On l'a déjà vu aujourd'hui.
+Le classement ne ment jamais. C'est ce qui le rend si cruel.
+C'est serré. Vraiment serré. Génial à regarder.
+Vous seriez surpris du temps qui se cache dans les freinages.
+Les meilleurs passages aujourd'hui ont l'air calmes. C'est le secret. Calme et rapide.
+Un passage propre vaut plus qu'un passage héroïque avec une erreur dedans.
+Il reste du temps pour que quelqu'un vienne tout chambouler.
+Je me méfierais des derniers partants. Ils ont vu tous les temps.
+Chaque daily a son histoire, et celle-ci est belle.
+Quand on voit les temps par secteur, on se rend compte que personne n'est parfait.
+Le top trois se tient dans un mouchoir de poche.
+Je fais ça depuis longtemps, et ce n'est jamais moins excitant.
+Drôle de chose, la daily. Demain, tout recommence.
+Les bons pilotes rendent ça facile. Ça ne l'est pas.
+Si je pilotais, je serais très contente d'un top dix aujourd'hui. Très contente.
+
+## colour_intro | colour | normal
+C'est une spéciale qui récompense le rythme. Réussissez les premiers virages et tout s'enchaîne.
+Je serais prudente au début. C'est plus serré que ça n'en a l'air.
+La surface change un peu au fil de la spéciale. Attention à l'adhérence.
+Il faut être patient ici. Le temps se gagne dans les parties rapides.
+La voiture convient bien à cette spéciale, je pense. Ça devrait aller vite.
+Les plus rapides seront ceux qui sont courageux sur les bosses.
+C'est assez long pour que la concentration devienne un facteur.
+Il y a quelques carrefours piégeux où l'on peut facilement se tromper.
+Je pense que c'est dans la deuxième moitié que la daily se gagne.
+Propre dans les parties lentes, et on lâche tout dans les rapides.
+C'est une superbe spéciale, mais elle mord si on devient gourmand.
+Les freinages sont délicats. Beaucoup de changements de dévers.
+Il y a une section rapide au milieu qui va séparer les courageux des autres.
+J'ai vu cette spéciale piéger de très bons pilotes.
+Engagement et précision. C'est ce que demande cette spéciale.
+Ne surpilotez pas au début. La spéciale est plus longue qu'on ne le pense.
+Celle-ci récompense un pilotage coulé. Pas de glissades folles.
+C'est une spéciale avec un vrai caractère. Une de mes préférées.

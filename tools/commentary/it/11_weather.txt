@@ -1,0 +1,91 @@
+# Il meteo e l'ora del giorno, un gruppo per ogni tipo che il gioco conosce.
+
+## wx_clear | colour | normal
+Non c'è una nuvola in cielo. Visibilità perfetta, e la strada è asciuttissima.
+Cielo azzurro sulla prova oggi. È una giornata da attacco.
+Luminoso e sereno. L'unica cosa da tenere d'occhio è il sole che filtra tra gli alberi.
+È asciutto e sereno, l'aderenza sarà praticamente ideale.
+Condizioni splendide. L'unico sotto pressione sarà il cronometro.
+Tempo sereno, strade asciutte. È qui che si vede chi è davvero veloce.
+
+## wx_cloud | colour | normal
+Una coperta di nuvole sulla prova, ma per ora resta asciutto.
+Grigio e cupo, ma la strada è asciutta, ed è quello che conta.
+Nuvole fitte oggi. La luce è piatta, i dossi sono più difficili da leggere.
+Nuvole che arrivano sulle colline. Speriamo che si tengano la pioggia.
+Coperto e fresco. Buona aderenza, e niente sole negli occhi.
+
+## wx_fog | colour | normal
+La nebbia è bassa sulla prova. In certi punti si vede a poche lunghezze di macchina.
+C'è foschia. Gli alberi sfumano nel grigio dopo cinquanta metri.
+Nebbia oggi. Si sente il navigatore più di quanto si veda la strada.
+Banchi di nebbia vanno e vengono. Si passa dal chiaro al buio in una sola curva.
+Con questa nebbia, i cartelli di frenata spuntano dal nulla.
+In certi punti è un vero muro grigio. Fidatevi delle note.
+
+## wx_lightrain | colour | normal
+Una pioggerellina leggera. Quanto basta per rendere la strada viscida.
+Pioviggina. Il bagnato peggiore, in realtà. Scivoloso, ma sembra asciutto.
+Pioggia leggera oggi. L'aderenza va e viene da una curva all'altra.
+Qualche goccia sul parabrezza. La strada comincia a luccicare.
+È umido là fuori. Non fradicio, solo infido.
+
+## wx_rain | colour | normal
+Adesso piove davvero. Acqua stagnante, spruzzi, e pochissima aderenza.
+Pioggia forte sulla prova. Le pozzanghere possono strappare la macchina dalla traiettoria.
+Piove a dirotto. I tergicristalli fanno gli straordinari là dentro.
+Pioggia, e tanta. Una giornata per i coraggiosi, e per i prudenti.
+Con questa pioggia, ogni frenata diventa una scommessa.
+Bagnato, bagnato, bagnato. Solo movimenti morbidi. Qualsiasi cosa brusca e sei fuori.
+
+## wx_storm | colour | high
+C'è un temporale sulla prova! Tuoni, fulmini e pioggia torrenziale.
+È una vera tempesta là fuori. La visibilità è terribile.
+Ruscelli che attraversano la strada, pioggia che sferza. È rally di sopravvivenza.
+Un temporale oggi! Non farei uscire il mio cane con questo tempo, figuriamoci una macchina da rally.
+I tuoni rimbombano sulle colline. I piloti avranno le nocche bianche.
+Condizioni da temporale. Già finire questa prova sarà un'impresa.
+
+## wx_lightsnow | colour | normal
+Qualche fiocco di neve che scende piano. È bellissimo, e scivolosissimo.
+Neve leggera. La strada si copre di un velo bianco.
+Fiocchi di neve nei fari. L'aderenza cambia di minuto in minuto.
+Nevica leggermente. Non ancora tanto, ma abbastanza per restare umili.
+Una nevicata leggera oggi. Bellissima da guardare, delicata da guidare.
+
+## wx_snow | colour | normal
+Adesso nevica forte. La strada sparisce sotto una coperta bianca.
+Neve abbondante sulla prova. Trovare il bordo della strada è metà del lavoro.
+La neve scende fitta. I solchi si riempiono sotto i nostri occhi.
+Con questa neve, si può perdere completamente la strada su un dosso.
+Forti nevicate oggi. Vero rally invernale.
+
+## wx_blizzard | colour | high
+È una bufera là fuori! Si vede a malapena il cofano.
+Una vera bufera sulla prova. È follia, una follia meravigliosa.
+La neve soffia di traverso, visibilità quasi zero. Solo i coraggiosi, o i matti, andranno forte.
+Condizioni da bufera! Restare in strada è già un trionfo.
+Vedo a malapena la macchina, e sto guardando uno schermo. Come sarà là dentro?
+
+## tod_midday | colour | normal
+Mezzogiorno sulla prova. Il sole è alto, le ombre sono corte.
+È metà giornata. Tanta luce, e nessun posto dove nascondersi.
+Mezzogiorno in punto sulla prova. Buona luce, buona visibilità.
+Ora di pranzo. Beh, per noi. I piloti hanno altro per la testa.
+
+## tod_afternoon | colour | normal
+Pomeriggio sulla prova. Il sole comincia a scendere dietro gli alberi.
+È metà pomeriggio. La strada ha avuto tutto il giorno per scaldarsi.
+Luce pomeridiana. Attenzione al sole basso nelle curve verso ovest.
+Un bel pomeriggio. Le ombre si allungano sulla strada.
+
+## tod_evening | colour | normal
+È sera. La luce cala, e si accendono i fari.
+Si fa tardi. Buio sotto gli alberi, ancora un po' di luce nel cielo.
+Una prova serale. Questa penombra è la più difficile da leggere.
+Il sole tramonta. Presto saranno i fari a fare tutto il lavoro.
+
+## tod_morning | colour | normal
+Di prima mattina, potrebbe esserci ancora un po' di brina nelle curve all'ombra.
+È una mattina fresca sulla prova. Aria fredda, gomme fredde.
+La luce del mattino, bassa e dorata tra gli alberi. Bellissima, e accecante.

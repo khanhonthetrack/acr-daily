@@ -45,6 +45,19 @@ VOICES = {                        # the two in the booth: a man calling it, a wo
     'lead': {'name': 'en-US-Davis:DragonHDLatestNeural', 'label': 'DAVIS', 'params': 'temperature=0.95'},
     'colour': {'name': 'en-GB-Sonia:DragonHDLatestNeural', 'label': 'SONIA', 'params': None},
 }
+# the other languages (the user, 30 Nov 2026: "Do a few languages first (HD). Remember, male lead should be
+# enthusiastic rally commentator, then female is more of analyst"): the languages most of the world ranking drives
+# in (Japan 111, France and Belgium 92, Italy 56 of 568 on 30 Nov), each with its HD man calling it (lively) and its HD
+# woman the analyst. Each language's lines: tools/commentary/<lang>/*.txt, its names there too (names.py --lang).
+LANG_VOICES = {
+    'en': VOICES,
+    'fr': {'lead': {'name': 'fr-FR-Remy:DragonHDLatestNeural', 'label': 'RÉMY', 'params': 'temperature=0.95'},
+           'colour': {'name': 'fr-FR-Vivienne:DragonHDLatestNeural', 'label': 'VIVIENNE', 'params': None}},
+    'it': {'lead': {'name': 'it-IT-Alessio:DragonHDLatestNeural', 'label': 'ALESSIO', 'params': 'temperature=0.95'},
+           'colour': {'name': 'it-IT-Isabella:DragonHDLatestNeural', 'label': 'ISABELLA', 'params': None}},
+    'ja': {'lead': {'name': 'ja-JP-Masaru:DragonHDLatestNeural', 'label': 'マサル', 'params': 'temperature=0.95'},
+           'colour': {'name': 'ja-JP-Nanami:DragonHDLatestNeural', 'label': 'ナナミ', 'params': None}},
+}
 # energy -> prosody: a little quicker and higher as it gets exciting, never rushed (the user, 30 Nov 2026: "some
 # lines seem a bit too quickly pronounced": the first samples were +4..+13 %)
 ENERGY = {
@@ -225,6 +238,7 @@ def load_usage():
 
 
 def add_usage(chars):
+    # (one recorder at a time: two languages recorded at once overwrote each other's count, 30 Nov 2026)
     u = load_usage()
     m = time.strftime('%Y-%m')
     u[m] = u.get(m, 0) + chars
@@ -347,7 +361,7 @@ def main():
     ap.add_argument('--sample-events', help='comma-separated events to sample (name_join etc. too), instead of a role')
     ap.add_argument('--sample-count', type=int, default=1, help='lines of each sampled event')
     a = ap.parse_args()
-    voices = json.loads(json.dumps(VOICES))
+    voices = json.loads(json.dumps(LANG_VOICES[a.lang]))
     if a.lead:
         voices['lead']['name'], voices['lead']['params'] = voice_spec(a.lead)
     if a.colour:

@@ -497,6 +497,43 @@ class Moments(unittest.TestCase):
         self.assertTrue(self.b.chatting())
 
 
+class Languages(unittest.TestCase):
+    """The commentary in the app's own language, when recorded (the user, 30 Nov 2026: "Do a few languages first")."""
+
+    def test_the_apps_language_when_recorded_else_english(self):
+        d = tempfile.mkdtemp()
+        os.makedirs(os.path.join(d, 'fr'))
+        with open(os.path.join(d, 'fr', 'bank.json'), 'w', encoding='utf-8') as f:
+            json.dump({'lines': []}, f)
+        from acr_daily import i18n
+        with mock.patch.object(cm, 'DIR', d):
+            with mock.patch.object(i18n, 'lang', lambda: 'fr'):
+                self.assertEqual(cm.lang_of_app(), 'fr')
+            with mock.patch.object(i18n, 'lang', lambda: 'pl'):        # (not recorded: English)
+                self.assertEqual(cm.lang_of_app(), 'en')
+
+    def test_her_name_in_a_question_in_japanese(self):
+        b = cm.Booth(bank_of(['split_fastest_big', 'colour_good']), FakePlayer(), None, clock=lambda: 0.0)
+        b.bank.voices = {'lead': {'label': 'マサル'}, 'colour': {'label': 'ナナミ'}}
+        self.assertTrue(b._asks_her({'v': 'lead', 't': 'ナナミさん、見ましたか？'}))
+        self.assertFalse(b._asks_her({'v': 'lead', 't': 'ナナミさん、見てください！'}))
+        b.bank.voices['colour'] = {'label': 'VIVIENNE'}
+        self.assertTrue(b._asks_her({'v': 'lead', 't': 'Vivienne, tu as vu ça ?'}))
+
+    def test_shipped_languages_have_every_event_english_has(self):
+        en = cm.Bank('en')
+        for code in ('fr', 'it', 'ja'):
+            b = cm.Bank(code)
+            if not b:
+                continue                                            # (not recorded on this PC)
+            with self.subTest(code):
+                self.assertEqual(set(en.by_event) - set(b.by_event) - {e for e in en.by_event if e.startswith('carx_')}
+                                 , set())
+                self.assertGreater(len(b.scenes), 100)
+                for s in b.scenes.values():                         # (a running joke's first chat is there too)
+                    self.assertTrue(not s.get('after') or s['after'] in b.scenes, s['id'])
+
+
 class Goodbye(unittest.TestCase):
     def setUp(self):
         self.player = FakePlayer()

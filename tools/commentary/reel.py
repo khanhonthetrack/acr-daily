@@ -8,7 +8,8 @@ import random
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BANK = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'client', 'acr_daily', 'commentary', 'en')
+LANG = next((a.split('=', 1)[1] for a in sys.argv if a.startswith('--lang=')), 'en')   # (--lang=fr: that language's)
+BANK = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'client', 'acr_daily', 'commentary', LANG)
 EVENTS = ['welcome', 'intro_followup', 'loc_montecarlo', 'stage_turini', 'wx_storm', 'tod_dusk', 'launch',
           'split_fastest_small', 'pace_podium', 'big_moment', 'colour_moment', 'stop', 'colour_stop', 'moving_again',
           'jump', 'funny_drive', 'colour_funny', 'stage_hafren_n', 'stage_vargasen', 'stage_thierache', 'stage_london',
@@ -26,7 +27,7 @@ TOGETHER = [('welcome_named', 'intro_reply'), ('welcome_tv_named', 'intro_reply'
 TOGETHER += [('scream_bad', 'stop'), ('scream_good', 'finish_fastest'), ('scream_air', 'jump'),
              ('funny_drive', 'laugh_colour'), ('colour_funny', 'laugh_lead'), ('welcome_christmas', 'intro_reply'),
              ('signoff', 'signoff_reply')]
-SCENES = ['cracker_joke', 'secret_santa', 'friday_takeaway', 'gerald_back', 'not_woken_up', 'cookies', 'tea_or_coffee', 'the_trees_win', 'tape', 'snowman', 'cinnamon_buns', 'sheep',
+SCENES = ['cookies', 'cracker_joke', 'secret_santa', 'friday_takeaway', 'gerald_back', 'not_woken_up', 'cookies', 'tea_or_coffee', 'the_trees_win', 'tape', 'snowman', 'cinnamon_buns', 'sheep',
           'crossword', 'joke_codriver', 'favorite_word', 'had_their_coffee', 'custard_tarts', 'gerald_the_plant']
 
 
@@ -43,7 +44,8 @@ def together(out, bank):
         for e in run:
             xs = by.get(e) or []
             if e in ('split_fastest_big', 'stop', 'finish_podium'):   # (his line that names her, when there is one)
-                xs = [x for x in xs if 'Sonia' in x['t']] or xs
+                her = (bank.get('voices', {}).get('colour', {}).get('label') or 'Sonia').title()
+                xs = [x for x in xs if her in x['t']] or xs
             if xs:
                 x = rnd.choice(xs)
                 parts.append(x['f'])

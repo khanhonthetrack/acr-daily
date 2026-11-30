@@ -1,0 +1,227 @@
+# Il dramma: un grande spavento (tempo perso di colpo), un colpo, una sosta, si riparte, rimessi in strada, una macchina sparita.
+
+## big_moment | lead | peak
+Ooh, che momento!
+Whoa! Che spavento!
+Oh, questo è costato tempo!
+Gran momento! Secondi persi lì!
+Oh mamma, non è stato pulito!
+Ooh! Qualcosa è andato storto!
+Una grande perdita di tempo! Cos'è successo?
+Whoa, whoa, whoa! Tienila!
+Oh! Spavento enorme!
+Un tratto pasticciato! Tempo andato!
+Ooh, che traverso!
+È successo qualcosa! Il tempo è andato!
+Oh no, un bel pezzo di tempo perso!
+Gran traverso! È costato caro!
+Ooh, sfiorato il disastro!
+Un momento enorme! Fortunati a essere ancora in gara!
+Tenetevi forte! Che paura!
+Oh, è un errore costoso!
+Ooh! Arrivati troppo forte?
+Oh, larghi! Il tempo scappa!
+Cuore in gola!
+Mamma mia! Quello sì che è stato un momento!
+Oh no! Questo passaggio si sta sfaldando!
+Ooh, selvaggio! Molto selvaggio!
+Oh! Tanto tempo perso in una sola curva!
+Ooh, un giretto nel paesaggio!
+Oh, questo farà male al cronometro!
+
+## impact | lead | peak
+Ooh! Questo è un colpo!
+Oh, hanno toccato qualcosa!
+Grande impatto! Dev'essere stato doloroso!
+Ahi! Che botta!
+Ooh, contatto! Lascerà il segno!
+Bang! Un gran colpo!
+Oh no! Un impatto deciso!
+Whoa! Hanno centrato qualcosa!
+Oh! Che botto!
+Crac! Non è stato un bel rumore!
+Oh, un colpo violento!
+Speriamo che la macchina regga!
+Ahi! Servirà del nastro adesivo!
+Ooh! Dritti dentro!
+Questa è una brutta botta!
+Ooh, costerà caro!
+Oh, sono rimbalzati su qualcosa!
+Bang! La macchina è ancora intera?
+Oh, contatto pesante!
+Ahi! La macchina se lo ricorderà!
+Ooh, un grande impatto! Speriamo che vada ancora!
+
+## stop | lead | peak
+Oh! Si sono fermati!
+E si fermano in piena prova!
+Oh no, la macchina è ferma!
+Non si muovono! Cos'è successo?
+Fermi! Oh no!
+Oh, sono immobili!
+Qualcosa non va! La macchina è ferma!
+Oh no, sono bloccati!
+Sono fermi! Un testacoda?
+La macchina è immobile! Oh no!
+Problemi! Si sono fermati!
+Oh, non va bene. Sono fermi.
+Fermi in prova! I secondi scorrono!
+E la macchina è ferma. Potrebbe essere la fine di questo passaggio.
+Oh, non vanno da nessuna parte!
+Una sosta! Disastro!
+Sono fermi! Che peccato!
+Oh no, no, no. Fermi.
+La macchina è piantata!
+Sono fermi! È finita?
+Fermi! Ogni secondo fa male adesso!
+Non si muove! Oh, brutto segno!
+Sono fermi! Nel fosso, forse?
+Fermi in mezzo alla strada! Forza, ripartite!
+Oh, sono bloccati! Dai!
+Una sosta! Che dispiacere!
+Oh, si sono fermati. Il cronometro invece no.
+
+## stop_long | lead | calm
+Ancora fermi. Sembra grave.
+Ancora fermi. La daily scivola via.
+Una lunga sosta. Temo che questo passaggio sia andato.
+Ancora immobili. Mamma mia.
+Ancora bloccati. Fa male guardarli.
+Il cronometro corre, e loro sono ancora fermi.
+Ancora niente. Che peccato.
+È una sosta lunga, lunghissima.
+Ancora lì. Il tempo sparisce.
+Ancora bloccati. Qualcuno ha una corda da traino?
+Ancora fermi. Che dispiacere per loro.
+Una sosta lunghissima adesso. Non c'è niente da fare.
+Ancora immobili. La classifica non aspetta.
+Ancora nessun movimento. Non promette bene.
+Ancora fermi. È il lato crudele del rally.
+
+## moving_again | lead | high
+E ripartono!
+Di nuovo in movimento!
+Ripartono! Meno male!
+Si riparte! Non è finita!
+E via di nuovo!
+Ed eccoli di nuovo in marcia!
+Si riparte! Tempo perso, ma ancora in gara!
+Sono riusciti a ripartire!
+Di nuovo in strada, e si va!
+Si riparte! Si lotta!
+Ripartono! Mai arrendersi!
+E la macchina si muove di nuovo!
+Di nuovo in partita!
+Si riparte! Gran reazione!
+E via di nuovo! Adesso si limitano i danni!
+Si muove! Il passaggio continua!
+Ripartiti! Che sollievo!
+L'hanno liberata! Si riparte!
+Di nuovo sul gas!
+Si riparte! Tempo perso, ma non il passaggio!
+Hanno trovato una via d'uscita! Si riparte!
+Di nuovo in marcia! Testa bassa!
+
+## reset | lead | high
+Hanno dovuto rimetterli in strada!
+Di nuovo in strada! Era un'uscita!
+Un recupero! Sono usciti!
+Rimessi in strada!
+Sono usciti, e sono stati rimessi in strada!
+Fuori strada, e di nuovo dentro!
+Era un'uscita! Di nuovo in prova!
+Rimessi in strada! Tempo perso, ma si continua!
+Avevano bisogno di una mano!
+Un'uscita, e un recupero! Non ideale!
+Oh, hanno dovuto recuperarli!
+Di nuovo in prova dopo un'uscita!
+Qualcosa è andato davvero storto lì.
+Rimessi in pista. Ahi!
+Fuori e dentro! È costato tempo!
+Di nuovo in strada dopo una gita nel paesaggio!
+Un recupero! Che peccato!
+Era una grossa uscita! Di nuovo in azione.
+Rimessi in strada! Vediamo se riescono a spingere.
+Sono usciti di strada! Eccoli di nuovo.
+Un'uscita e un recupero. Si continua!
+
+## retired | lead | calm
+Sembra che abbiamo perso questa macchina.
+Questa macchina è sparita dalla prova. Forse è la fine del passaggio.
+Oh, sono spariti dalla prova.
+Nessuna traccia di quella macchina. Problemi, forse?
+Questo passaggio sembra finito.
+Abbiamo perso questa macchina. Che peccato.
+Non sono più in prova. Un ritiro, forse?
+Questa macchina non è più in prova. Sfortuna.
+La macchina è sparita. Non il finale che speravamo.
+Sembra che per questa sia finita.
+
+## colour_moment | colour | normal
+È lì che si perde il tempo. Un piccolo errore.
+Un momento così, e il ritmo se ne va.
+È questa la daily. Una sola curva può disfare tutto.
+Troppa velocità in ingresso, credo.
+Quella curva la malediranno più tardi.
+Si vede la fiducia calare dopo un momento così.
+È il prezzo di guidare al limite.
+Un po' troppo ingordi, secondo me.
+Quella curva gli girerà in testa stanotte.
+Succede anche ai migliori. Non fa meno male.
+Bisogna togliersela dalla testa subito.
+Un classico caso di frenata un pelo troppo tardi.
+Saranno contenti che non sia andata peggio.
+Adesso la cosa importante è non voler recuperare tutto in una curva.
+Si può perdere più tempo a recuperare che con l'errore stesso.
+A volte la strada morde.
+È il rally. Un minuto voli, il minuto dopo ti aggrappi.
+
+## colour_impact | colour | normal
+Avrà piegato qualcosa.
+Non vorrei vedere la carrozzeria dopo questo.
+Speriamo che lo sterzo sia ancora dritto dopo un colpo così.
+I meccanici non saranno contenti.
+Questo scalfirà un po' la fiducia.
+Un colpo così può sballare completamente l'assetto.
+L'ho sentito fin qui.
+Speriamo sia solo estetico.
+È per questo che queste macchine le costruiscono robuste.
+Ahi. Servirà del nastro e tanta speranza.
+Dopo un colpo così si ascolta ogni nuovo rumore.
+È il problema delle strade strette. Non c'è dove andare.
+
+## colour_stop | colour | normal
+È la sensazione peggiore nel rally. Seduti lì, a guardare il cronometro.
+Oh, è crudele. Tutto quel lavoro, e adesso questo.
+Si prega che sia qualcosa da cui possono uscire.
+Niente di peggio che essere bloccati mentre i secondi scorrono.
+È la daily, no? Un solo tentativo, ed è andato storto.
+Bloccati in un fosso, o il motore spento. In ogni caso, tempo perso.
+Mi dispiace per loro. È straziante.
+Restare calmi, ragionare, trovare una via d'uscita.
+Il navigatore sarà molto silenzioso in questo momento.
+È il rischio quando si spinge.
+Ci sono passata. Vorresti sprofondare.
+Ogni secondo da fermi è un secondo che non tornerà mai.
+Ci sarà da spiegare parecchio al parco assistenza.
+La domanda adesso è se la macchina è ancora intera.
+Il rally può essere brutale, e questo è brutale.
+Ripartire, portarla a casa. È l'unica cosa che conta adesso.
+Ah, peccato. Stava andando così bene.
+
+## colour_reset | colour | normal
+Un bel pezzo di tempo andato, ma almeno si riparte.
+Di nuovo in strada, ma lo slancio è perso.
+Il passaggio è ancora vivo. È già qualcosa.
+Dovranno calmarsi dopo questo.
+Un'uscita così scuote la fiducia. Respiri profondi.
+Non ideale, ma possono ancora finire.
+È il rovescio dell'attacco. A volte si va oltre.
+L'importante adesso è un finale pulito.
+Testa bassa, dimenticare, e guidare.
+Un po' ingordi, credo. Succede.
+Questo farà male in classifica.
+Rialzarsi da questo richiede carattere.
+Non è finita finché non si taglia il traguardo.
+Di nuovo nella lotta. Bravi a non mollare.
+Tutti i piloti l'hanno fatto prima o poi. Proprio tutti.

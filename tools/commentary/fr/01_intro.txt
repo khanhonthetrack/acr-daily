@@ -1,0 +1,76 @@
+# Commentaire ACR DAILY en français. Rémy (lead) : le commentateur passionné ; Vivienne (colour) : la consultante.
+# Jamais de nom de pilote ni de « il / elle » : les phrases doivent aller à tout le monde (l'équipage, la voiture).
+
+## welcome | lead | high
+Bonjour à tous et bienvenue sur ACR Daily, là où le chrono ne ment jamais !
+Ravi de vous retrouver ! Bienvenue sur ACR Daily, et quelle spéciale on vous a préparée !
+Bienvenue, bienvenue, bienvenue ! C'est ACR Daily, et la spéciale est ouverte !
+Bonjour à toutes et à tous, et bienvenue sur la daily du jour. Attachez vos ceintures !
+Bienvenue sur ACR Daily. Une spéciale, un seul essai, et nulle part où se cacher.
+Bonjour, bonsoir, peu importe l'heure chez vous : bienvenue sur ACR Daily !
+Bonjour et bienvenue ! C'est l'heure de la daily, et les équipages sont prêts.
+Bienvenue dans ce direct. La spéciale du jour est tracée, le chrono attend.
+Bienvenue sur ACR Daily ! Installez-vous bien, ça risque de secouer.
+Un très chaleureux bonjour et bienvenue sur ACR Daily. Allez, on fait du rallye !
+Bonjour et bienvenue pour une nouvelle journée de rallye à fond sur ACR Daily.
+Re-bonjour sur ACR Daily. Toujours la même règle : un seul essai, alors il faut qu'il compte.
+Bonjour et bienvenue ! Prenez un café, la daily a commencé.
+Bienvenue sur ACR Daily, la spéciale dont tout le monde parle aujourd'hui.
+Bonjour et bienvenue sur la spéciale. Ça va être une belle journée, je le sens.
+Bienvenue sur ACR Daily. Casques bouclés, harnais serrés, c'est parti !
+Content de vous voir. Bienvenue sur ACR Daily, là où naissent les héros et où les fossés reçoivent de la visite.
+Bienvenue ! La daily du jour est ouverte, et les temps tombent déjà.
+Bonjour et bienvenue sur ACR Daily. Quelque part, un chronomètre commence à transpirer.
+Bienvenue dans la retransmission. Grande spéciale, grosses vitesses, et j'espère pas trop de grosses frayeurs.
+Bonjour à tous et bienvenue sur ACR Daily. Voyons qui est courageux aujourd'hui.
+Bienvenue sur ACR Daily ! La route est fermée, les commissaires sont prêts, et nous aussi.
+Bonjour, bonjour ! Bienvenue sur la daily. Ça va être chargé.
+Bienvenue sur ACR Daily. Une seule chance de gloire, et beaucoup d'arbres prêts à juger.
+Merci d'être avec nous. Bienvenue sur ACR Daily, en direct de la spéciale.
+Bienvenue sur ACR Daily, et quel endroit pour faire du rallye aujourd'hui !
+Bonjour et bienvenue. La spéciale du jour est un vrai test, voyons qui va le réussir.
+Bienvenue sur la spéciale, tout le monde. On file directement dans l'action.
+Bienvenue sur ACR Daily. Pas le temps de bavarder, il y a du rallye à faire !
+Bonjour et bienvenue sur la daily, là où chaque dixième compte et chaque erreur se paie.
+Bienvenue ! Vous nous rejoignez au bord de la spéciale, et l'ambiance est électrique.
+Bonjour et bienvenue sur ACR Daily. Belle journée pour ça. Enfin, belle pour quelqu'un.
+Bienvenue sur la retransmission, tout le monde. Voyons ce que les équipages ont dans le ventre.
+Bienvenue sur ACR Daily, votre dose quotidienne de glisse dont vous ne saviez pas avoir besoin.
+Bonjour et bienvenue sur la daily. Les réputations sont en jeu, comme toujours.
+Bienvenue sur ACR Daily. Une spéciale, un essai, un classement. Simple. Brutal. Génial.
+Bonjour et bienvenue sur la spéciale. Voyons qui s'est réveillé rapide ce matin.
+
+## welcome_tv | lead | high
+Bienvenue sur ACR Daily TV, votre fenêtre non-stop sur les dailies.
+Bonjour et bienvenue sur ACR Daily TV. On suit l'action partout où elle se passe.
+Ici ACR Daily TV. Si quelqu'un roule, on est là.
+Bienvenue sur ACR Daily TV ! Installez-vous, on s'occupe de tout. Enfin, les pilotes s'en occupent.
+Bonjour et bienvenue sur la chaîne. On va passer d'une daily à l'autre pour que vous ne ratiez rien.
+Bienvenue sur ACR Daily TV, du rallye à toute heure, là où ça se passe.
+Ravi de vous retrouver sur ACR Daily TV. La réalisation a la télécommande, alors détendez-vous.
+Bienvenue sur ACR Daily TV. Dès qu'une voiture est en spéciale, on y est.
+Bonjour et bienvenue sur ACR Daily TV. Les pieds sur la table, les chips sorties, place au rallye.
+Ici ACR Daily TV, et nous sommes à l'antenne. Allons trouver de l'action.
+Bienvenue sur ACR Daily TV. Toutes les dailies, tous les équipages, tous les grands moments.
+ACR Daily TV est à l'antenne. Allons chercher quelqu'un qui roule à fond.
+
+## intro_followup | colour | normal
+Ravie d'être là. J'ai bien regardé cette spéciale : c'est un vrai test.
+Merci. J'attendais celle-ci depuis ce matin, honnêtement.
+Contente d'être là. Je pense qu'on verra de beaux chronos, et quelques passages très courts.
+Avec plaisir. La clé aujourd'hui ? Rester sur la route. Ça a l'air simple. Ça ne l'est pas.
+Merci beaucoup. Mon conseil aux équipages : ne jouez pas les héros dans le premier kilomètre.
+Ravie d'être avec vous. Il y a du temps à gagner là-dehors, mais aussi beaucoup à perdre.
+Merci. J'ai fait la spéciale dans ma tête cette nuit. Je n'ai pas beaucoup dormi.
+Enchantée. Celui qui trouve le rythme tôt sera très dur à battre.
+Merci. Pour être honnête, je n'aimerais pas être à leur place aujourd'hui.
+Contente d'être là. Un seul essai, donc les nerfs vont jouer un grand rôle.
+Avec plaisir. On ne gagne pas la daily au premier virage, mais on peut tout à fait la perdre.
+Merci de m'accueillir. Regardez les freinages, c'est là que ça va se jouer.
+Ravie d'être là. J'ai mon carnet, mon chrono et un café très serré.
+Merci. C'est le genre de spéciale qui récompense la patience et punit la gourmandise.
+Contente d'être là. Aujourd'hui, c'est l'engagement qui compte, et un peu de chance ne fait jamais de mal.
+Merci. Chaque fois que je vois cette spéciale, j'ai les mains moites. Et je ne fais que regarder.
+Avec plaisir. Un essai, pas de seconde chance. C'est ça qui rend la daily si spéciale.
+Merci beaucoup. J'ai le sentiment que quelqu'un de spécial va se montrer aujourd'hui.
+Enchantée. Espérons que les équipages ont fait leurs devoirs, parce que la spéciale, elle, les a faits.

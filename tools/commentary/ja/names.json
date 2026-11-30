@@ -1,0 +1,6162 @@
+[
+{
+"sid": "76561198031014585",
+"name": "uzuramcrae",
+"lines": {
+"join": "さあ、{uzuramcrae|Oozoora McRae}です。",
+"start": "{uzuramcrae|Oozoora McRae}がスタートラインにつきました。",
+"go": "{uzuramcrae|Oozoora McRae}、スタート！",
+"finish": "{uzuramcrae|Oozoora McRae}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{uzuramcrae|Oozoora McRae}です。"
+}
+},
+{
+"sid": "76561199185827165",
+"name": "EXR_Letar6000",
+"lines": {
+"join": "ステージ上の{EXR_Letar6000|Letar}です。",
+"start": "さあ、{EXR_Letar6000|Letar}、スタートを待ちます。",
+"go": "{EXR_Letar6000|Letar}が飛び出していきました！",
+"finish": "さあ{EXR_Letar6000|Letar}、ゴールです！",
+"top": "今日のトップは{EXR_Letar6000|Letar}です。"
+}
+},
+{
+"sid": "76561198323365120",
+"name": "SyakeBiscuit",
+"lines": {
+"join": "ステージ上の{SyakeBiscuit|Shah-keh Biscuit}です。",
+"start": "スタート地点には{SyakeBiscuit|Shah-keh Biscuit}。",
+"go": "{SyakeBiscuit|Shah-keh Biscuit}が飛び出していきました！",
+"finish": "{SyakeBiscuit|Shah-keh Biscuit}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{SyakeBiscuit|Shah-keh Biscuit}です。"
+}
+},
+{
+"sid": "76561198964257534",
+"name": "VBR_tobol34",
+"lines": {
+"join": "{VBR_tobol34|Tobol}の走りを見てみましょう。",
+"start": "{VBR_tobol34|Tobol}がスタートラインにつきました。",
+"go": "{VBR_tobol34|Tobol}が飛び出していきました！",
+"finish": "さあ{VBR_tobol34|Tobol}、ゴールです！",
+"top": "今日のペースを作っているのは{VBR_tobol34|Tobol}。"
+}
+},
+{
+"sid": "76561198997089080",
+"name": "Serika",
+"lines": {
+"join": "ここで{Serika|Serika}に切り替えます。",
+"start": "さあ、{Serika|Serika}、スタートを待ちます。",
+"go": "{Serika|Serika}、スタート！",
+"finish": "{Serika|Serika}がフィニッシュへ！",
+"top": "今日のトップは{Serika|Serika}です。"
+}
+},
+{
+"sid": "76561198034704807",
+"name": "Blind",
+"lines": {
+"join": "{Blind|Blind}の様子はどうでしょうか。",
+"start": "スタート地点には{Blind|Blind}。",
+"go": "{Blind|Blind}、スタート！",
+"finish": "{Blind|Blind}がフィニッシュへ！",
+"top": "首位に立つのは{Blind|Blind}です。"
+}
+},
+{
+"sid": "76561198071068562",
+"name": "EXR Katana375",
+"lines": {
+"join": "{EXR Katana375|Katana}の走りを見てみましょう。",
+"start": "さあ、{EXR Katana375|Katana}、スタートを待ちます。",
+"go": "{EXR Katana375|Katana}、スタート！",
+"finish": "{EXR Katana375|Katana}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{EXR Katana375|Katana}です。"
+}
+},
+{
+"sid": "76561198735361805",
+"name": "BVR_Tama64",
+"lines": {
+"join": "{BVR_Tama64|Tama}の様子はどうでしょうか。",
+"start": "{BVR_Tama64|Tama}がスタートラインにつきました。",
+"go": "{BVR_Tama64|Tama}、スタート！",
+"finish": "{BVR_Tama64|Tama}、フィニッシュラインに帰ってきた！",
+"top": "今日のペースを作っているのは{BVR_Tama64|Tama}。"
+}
+},
+{
+"sid": "76561199519741420",
+"name": "oldtimer44",
+"lines": {
+"join": "{oldtimer44|Oldtimer}の走りを見てみましょう。",
+"start": "{oldtimer44|Oldtimer}がスタートラインにつきました。",
+"go": "{oldtimer44|Oldtimer}が飛び出していきました！",
+"finish": "{oldtimer44|Oldtimer}がフィニッシュへ！",
+"top": "首位に立つのは{oldtimer44|Oldtimer}です。"
+}
+},
+{
+"sid": "76561197960985096",
+"name": "TMK-Rally",
+"lines": {
+"join": "ここで{TMK-Rally|T M K Rally}に切り替えます。",
+"start": "スタート地点には{TMK-Rally|T M K Rally}。",
+"go": "{TMK-Rally|T M K Rally}、スタート！",
+"finish": "さあ{TMK-Rally|T M K Rally}、ゴールです！",
+"top": "今日のトップは{TMK-Rally|T M K Rally}です。"
+}
+},
+{
+"sid": "76561198047698741",
+"name": "LASA",
+"lines": {
+"join": "{LASA|Lasa}の走りを見てみましょう。",
+"start": "スタート地点には{LASA|Lasa}。",
+"go": "{LASA|Lasa}、スタート！",
+"finish": "{LASA|Lasa}がフィニッシュへ！",
+"top": "今日のトップは{LASA|Lasa}です。"
+}
+},
+{
+"sid": "76561199789435005",
+"name": "VBR_Neneguez",
+"lines": {
+"join": "さあ、{VBR_Neneguez|Neneguez}です。",
+"start": "{VBR_Neneguez|Neneguez}がスタートラインにつきました。",
+"go": "{VBR_Neneguez|Neneguez}、スタート！",
+"finish": "{VBR_Neneguez|Neneguez}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{VBR_Neneguez|Neneguez}。"
+}
+},
+{
+"sid": "76561197997459056",
+"name": "BarnaGyuri",
+"lines": {
+"join": "ステージ上の{BarnaGyuri|hu-HU:Barna Gyuri}です。",
+"start": "さあ、{BarnaGyuri|hu-HU:Barna Gyuri}、スタートを待ちます。",
+"go": "{BarnaGyuri|hu-HU:Barna Gyuri}、行ったー！",
+"finish": "さあ{BarnaGyuri|hu-HU:Barna Gyuri}、ゴールです！",
+"top": "今日のペースを作っているのは{BarnaGyuri|hu-HU:Barna Gyuri}。"
+}
+},
+{
+"sid": "76561198314548726",
+"name": "Tetuo01",
+"lines": {
+"join": "ステージ上の{Tetuo01|Tetuo}です。",
+"start": "{Tetuo01|Tetuo}がスタートラインにつきました。",
+"go": "{Tetuo01|Tetuo}、スタート！",
+"finish": "{Tetuo01|Tetuo}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{Tetuo01|Tetuo}。"
+}
+},
+{
+"sid": "76561198074414187",
+"name": "SteamboatJoe",
+"lines": {
+"join": "{SteamboatJoe|Steamboat Joe}の走りを見てみましょう。",
+"start": "{SteamboatJoe|Steamboat Joe}がスタートラインにつきました。",
+"go": "{SteamboatJoe|Steamboat Joe}が飛び出していきました！",
+"finish": "さあ{SteamboatJoe|Steamboat Joe}、ゴールです！",
+"top": "今日のトップは{SteamboatJoe|Steamboat Joe}です。"
+}
+},
+{
+"sid": "76561198063825695",
+"name": "TNG-Thonylol",
+"lines": {
+"join": "ステージ上の{TNG-Thonylol|Tony Lol}です。",
+"start": "{TNG-Thonylol|Tony Lol}がスタートラインにつきました。",
+"go": "{TNG-Thonylol|Tony Lol}、スタート！",
+"finish": "さあ{TNG-Thonylol|Tony Lol}、ゴールです！",
+"top": "首位に立つのは{TNG-Thonylol|Tony Lol}です。"
+}
+},
+{
+"sid": "76561199138820139",
+"name": "Voksy",
+"lines": {
+"join": "{Voksy|Voksy}の走りを見てみましょう。",
+"start": "スタート地点には{Voksy|Voksy}。",
+"go": "{Voksy|Voksy}が飛び出していきました！",
+"finish": "{Voksy|Voksy}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{Voksy|Voksy}。"
+}
+},
+{
+"sid": "76561198777684520",
+"name": "HUGUIS487",
+"lines": {
+"join": "ここで{HUGUIS487|fr-FR:Huguis}に切り替えます。",
+"start": "さあ、{HUGUIS487|fr-FR:Huguis}、スタートを待ちます。",
+"go": "{HUGUIS487|fr-FR:Huguis}が飛び出していきました！",
+"finish": "{HUGUIS487|fr-FR:Huguis}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{HUGUIS487|fr-FR:Huguis}。"
+}
+},
+{
+"sid": "76561198255913602",
+"name": "Tommy",
+"lines": {
+"join": "ここで{Tommy|Tommy}に切り替えます。",
+"start": "さあ、{Tommy|Tommy}、スタートを待ちます。",
+"go": "{Tommy|Tommy}、スタート！",
+"finish": "さあ{Tommy|Tommy}、ゴールです！",
+"top": "今日のトップは{Tommy|Tommy}です。"
+}
+},
+{
+"sid": "76561199807564833",
+"name": "Cowboyfromhill",
+"lines": {
+"join": "{Cowboyfromhill|Cowboy from Hill}の走りを見てみましょう。",
+"start": "スタート地点には{Cowboyfromhill|Cowboy from Hill}。",
+"go": "{Cowboyfromhill|Cowboy from Hill}、スタート！",
+"finish": "さあ{Cowboyfromhill|Cowboy from Hill}、ゴールです！",
+"top": "今日のトップは{Cowboyfromhill|Cowboy from Hill}です。"
+}
+},
+{
+"sid": "76561199361569419",
+"name": "curry  no luu",
+"lines": {
+"join": "さあ、{curry  no luu|Curry no Roo}です。",
+"start": "スタート地点には{curry  no luu|Curry no Roo}。",
+"go": "{curry  no luu|Curry no Roo}、行ったー！",
+"finish": "{curry  no luu|Curry no Roo}がフィニッシュへ！",
+"top": "今日のトップは{curry  no luu|Curry no Roo}です。"
+}
+},
+{
+"sid": "76561199190926134",
+"name": "YyY",
+"lines": {
+"join": "さあ、{YyY|Triple Y}です。",
+"start": "さあ、{YyY|Triple Y}、スタートを待ちます。",
+"go": "{YyY|Triple Y}が飛び出していきました！",
+"finish": "{YyY|Triple Y}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{YyY|Triple Y}。"
+}
+},
+{
+"sid": "76561199673261049",
+"name": "smoky_quark7",
+"lines": {
+"join": "さあ、{smoky_quark7|Smoky Quark}です。",
+"start": "スタート地点には{smoky_quark7|Smoky Quark}。",
+"go": "{smoky_quark7|Smoky Quark}、スタート！",
+"finish": "さあ{smoky_quark7|Smoky Quark}、ゴールです！",
+"top": "首位に立つのは{smoky_quark7|Smoky Quark}です。"
+}
+},
+{
+"sid": "76561198824602794",
+"name": "zakiko531",
+"lines": {
+"join": "さあ、{zakiko531|Zakiko}です。",
+"start": "{zakiko531|Zakiko}がスタートラインにつきました。",
+"go": "{zakiko531|Zakiko}、行ったー！",
+"finish": "{zakiko531|Zakiko}、フィニッシュラインに帰ってきた！",
+"top": "今日のペースを作っているのは{zakiko531|Zakiko}。"
+}
+},
+{
+"sid": "76561199028956610",
+"name": "Giulio Turatti",
+"lines": {
+"join": "{Giulio Turatti|it-IT:Giulio Turatti}の様子はどうでしょうか。",
+"start": "スタート地点には{Giulio Turatti|it-IT:Giulio Turatti}。",
+"go": "{Giulio Turatti|it-IT:Giulio Turatti}、行ったー！",
+"finish": "{Giulio Turatti|it-IT:Giulio Turatti}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{Giulio Turatti|it-IT:Giulio Turatti}。"
+}
+},
+{
+"sid": "76561198144955101",
+"name": "Midget-G",
+"lines": {
+"join": "{Midget-G|Midget G}の様子はどうでしょうか。",
+"start": "{Midget-G|Midget G}がスタートラインにつきました。",
+"go": "{Midget-G|Midget G}、スタート！",
+"finish": "{Midget-G|Midget G}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{Midget-G|Midget G}。"
+}
+},
+{
+"sid": "76561198090536956",
+"name": "szatan1500",
+"lines": {
+"join": "{szatan1500|pl-PL:Szatan}の走りを見てみましょう。",
+"start": "さあ、{szatan1500|pl-PL:Szatan}、スタートを待ちます。",
+"go": "{szatan1500|pl-PL:Szatan}、スタート！",
+"finish": "{szatan1500|pl-PL:Szatan}、フィニッシュラインに帰ってきた！",
+"top": "今日のペースを作っているのは{szatan1500|pl-PL:Szatan}。"
+}
+},
+{
+"sid": "76561197974210733",
+"name": "Giacomo Benetti",
+"lines": {
+"join": "ここで{Giacomo Benetti|it-IT:Giacomo Benetti}に切り替えます。",
+"start": "{Giacomo Benetti|it-IT:Giacomo Benetti}がスタートラインにつきました。",
+"go": "{Giacomo Benetti|it-IT:Giacomo Benetti}、行ったー！",
+"finish": "さあ{Giacomo Benetti|it-IT:Giacomo Benetti}、ゴールです！",
+"top": "今日のペースを作っているのは{Giacomo Benetti|it-IT:Giacomo Benetti}。"
+}
+},
+{
+"sid": "76561198090110919",
+"name": "zebra_hun",
+"lines": {
+"join": "さあ、{zebra_hun|Zebra Hun}です。",
+"start": "{zebra_hun|Zebra Hun}がスタートラインにつきました。",
+"go": "{zebra_hun|Zebra Hun}、スタート！",
+"finish": "{zebra_hun|Zebra Hun}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{zebra_hun|Zebra Hun}です。"
+}
+},
+{
+"sid": "76561199038507760",
+"name": "Sota Ito",
+"lines": {
+"join": "ここで{Sota Ito|Sota Ito}に切り替えます。",
+"start": "スタート地点には{Sota Ito|Sota Ito}。",
+"go": "{Sota Ito|Sota Ito}が飛び出していきました！",
+"finish": "{Sota Ito|Sota Ito}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{Sota Ito|Sota Ito}です。"
+}
+},
+{
+"sid": "76561198766612387",
+"name": "kouichikouichi777",
+"lines": {
+"join": "ステージ上の{kouichikouichi777|Koichi Koichi}です。",
+"start": "スタート地点には{kouichikouichi777|Koichi Koichi}。",
+"go": "{kouichikouichi777|Koichi Koichi}、スタート！",
+"finish": "{kouichikouichi777|Koichi Koichi}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{kouichikouichi777|Koichi Koichi}。"
+}
+},
+{
+"sid": "76561197997775133",
+"name": "Pierfrancesco Santacroce",
+"lines": {
+"join": "{Pierfrancesco Santacroce|it-IT:Pierfrancesco Santacroce}の様子はどうでしょうか。",
+"start": "スタート地点には{Pierfrancesco Santacroce|it-IT:Pierfrancesco Santacroce}。",
+"go": "{Pierfrancesco Santacroce|it-IT:Pierfrancesco Santacroce}、行ったー！",
+"finish": "さあ{Pierfrancesco Santacroce|it-IT:Pierfrancesco Santacroce}、ゴールです！",
+"top": "今日のターゲットタイムは{Pierfrancesco Santacroce|it-IT:Pierfrancesco Santacroce}。"
+}
+},
+{
+"sid": "76561197997955131",
+"name": "Andrea Baldi",
+"lines": {
+"join": "ステージ上の{Andrea Baldi|it-IT:Andrea Baldi}です。",
+"start": "スタート地点には{Andrea Baldi|it-IT:Andrea Baldi}。",
+"go": "{Andrea Baldi|it-IT:Andrea Baldi}、スタート！",
+"finish": "さあ{Andrea Baldi|it-IT:Andrea Baldi}、ゴールです！",
+"top": "首位に立つのは{Andrea Baldi|it-IT:Andrea Baldi}です。"
+}
+},
+{
+"sid": "76561199563596512",
+"name": "Goliath",
+"lines": {
+"join": "{Goliath|Goliath}の様子はどうでしょうか。",
+"start": "スタート地点には{Goliath|Goliath}。",
+"go": "{Goliath|Goliath}、行ったー！",
+"finish": "{Goliath|Goliath}がフィニッシュへ！",
+"top": "首位に立つのは{Goliath|Goliath}です。"
+}
+},
+{
+"sid": "76561199466831821",
+"name": "DrivaDez",
+"lines": {
+"join": "{DrivaDez|Driva Dez}の走りを見てみましょう。",
+"start": "{DrivaDez|Driva Dez}がスタートラインにつきました。",
+"go": "{DrivaDez|Driva Dez}が飛び出していきました！",
+"finish": "{DrivaDez|Driva Dez}がフィニッシュへ！",
+"top": "今日のトップは{DrivaDez|Driva Dez}です。"
+}
+},
+{
+"sid": "76561199568079619",
+"name": "keseso_SO",
+"lines": {
+"join": "{keseso_SO|Keseso}の様子はどうでしょうか。",
+"start": "さあ、{keseso_SO|Keseso}、スタートを待ちます。",
+"go": "{keseso_SO|Keseso}、行ったー！",
+"finish": "さあ{keseso_SO|Keseso}、ゴールです！",
+"top": "首位に立つのは{keseso_SO|Keseso}です。"
+}
+},
+{
+"sid": "76561199429026660",
+"name": "ZZT_eremo33",
+"lines": {
+"join": "さあ、{ZZT_eremo33|Eremo}です。",
+"start": "さあ、{ZZT_eremo33|Eremo}、スタートを待ちます。",
+"go": "{ZZT_eremo33|Eremo}が飛び出していきました！",
+"finish": "{ZZT_eremo33|Eremo}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{ZZT_eremo33|Eremo}。"
+}
+},
+{
+"sid": "76561198072100950",
+"name": "Barjoland38",
+"lines": {
+"join": "ステージ上の{Barjoland38|fr-FR:Barjoland}です。",
+"start": "さあ、{Barjoland38|fr-FR:Barjoland}、スタートを待ちます。",
+"go": "{Barjoland38|fr-FR:Barjoland}、行ったー！",
+"finish": "{Barjoland38|fr-FR:Barjoland}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{Barjoland38|fr-FR:Barjoland}です。"
+}
+},
+{
+"sid": "76561198953238777",
+"name": "Sid_tom26",
+"lines": {
+"join": "{Sid_tom26|Sid Tom}の走りを見てみましょう。",
+"start": "さあ、{Sid_tom26|Sid Tom}、スタートを待ちます。",
+"go": "{Sid_tom26|Sid Tom}が飛び出していきました！",
+"finish": "{Sid_tom26|Sid Tom}がフィニッシュへ！",
+"top": "首位に立つのは{Sid_tom26|Sid Tom}です。"
+}
+},
+{
+"sid": "76561197969261725",
+"name": "STAN  1974",
+"lines": {
+"join": "{STAN  1974|Stan}の様子はどうでしょうか。",
+"start": "スタート地点には{STAN  1974|Stan}。",
+"go": "{STAN  1974|Stan}、行ったー！",
+"finish": "{STAN  1974|Stan}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{STAN  1974|Stan}です。"
+}
+},
+{
+"sid": "76561198729041808",
+"name": "vbr_Paul_Martin",
+"lines": {
+"join": "{vbr_Paul_Martin|Paul Martin}の様子はどうでしょうか。",
+"start": "{vbr_Paul_Martin|Paul Martin}がスタートラインにつきました。",
+"go": "{vbr_Paul_Martin|Paul Martin}が飛び出していきました！",
+"finish": "{vbr_Paul_Martin|Paul Martin}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{vbr_Paul_Martin|Paul Martin}。"
+}
+},
+{
+"sid": "76561198015451492",
+"name": "Németh Roland",
+"lines": {
+"join": "ステージ上の{Németh Roland|hu-HU:Németh Roland}です。",
+"start": "スタート地点には{Németh Roland|hu-HU:Németh Roland}。",
+"go": "{Németh Roland|hu-HU:Németh Roland}、スタート！",
+"finish": "{Németh Roland|hu-HU:Németh Roland}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{Németh Roland|hu-HU:Németh Roland}です。"
+}
+},
+{
+"sid": "76561198731336907",
+"name": "Alexandre.Peker",
+"lines": {
+"join": "ステージ上の{Alexandre.Peker|pt-BR:Alexandre Peker}です。",
+"start": "スタート地点には{Alexandre.Peker|pt-BR:Alexandre Peker}。",
+"go": "{Alexandre.Peker|pt-BR:Alexandre Peker}、行ったー！",
+"finish": "{Alexandre.Peker|pt-BR:Alexandre Peker}、フィニッシュラインに帰ってきた！",
+"top": "今日のペースを作っているのは{Alexandre.Peker|pt-BR:Alexandre Peker}。"
+}
+},
+{
+"sid": "76561199388281629",
+"name": "takeshshi",
+"lines": {
+"join": "{takeshshi|Takeshi}の走りを見てみましょう。",
+"start": "{takeshshi|Takeshi}がスタートラインにつきました。",
+"go": "{takeshshi|Takeshi}が飛び出していきました！",
+"finish": "{takeshshi|Takeshi}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{takeshshi|Takeshi}です。"
+}
+},
+{
+"sid": "76561199750724372",
+"name": "LBRQuentin71",
+"lines": {
+"join": "ここで{LBRQuentin71|fr-FR:Quentin}に切り替えます。",
+"start": "スタート地点には{LBRQuentin71|fr-FR:Quentin}。",
+"go": "{LBRQuentin71|fr-FR:Quentin}、行ったー！",
+"finish": "{LBRQuentin71|fr-FR:Quentin}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{LBRQuentin71|fr-FR:Quentin}。"
+}
+},
+{
+"sid": "76561198183770511",
+"name": "Blloopy",
+"lines": {
+"join": "{Blloopy|Bloopy}の様子はどうでしょうか。",
+"start": "{Blloopy|Bloopy}がスタートラインにつきました。",
+"go": "{Blloopy|Bloopy}、スタート！",
+"finish": "{Blloopy|Bloopy}がフィニッシュへ！",
+"top": "首位に立つのは{Blloopy|Bloopy}です。"
+}
+},
+{
+"sid": "76561198159290450",
+"name": "[GFnR] arizou_12",
+"lines": {
+"join": "ここで{[GFnR] arizou_12|arizou}に切り替えます。",
+"start": "スタート地点には{[GFnR] arizou_12|arizou}。",
+"go": "{[GFnR] arizou_12|arizou}、スタート！",
+"finish": "{[GFnR] arizou_12|arizou}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{[GFnR] arizou_12|arizou}です。"
+}
+},
+{
+"sid": "76561198376369050",
+"name": "satosangokusi",
+"lines": {
+"join": "さあ、{satosangokusi|Sato Sangokushi}です。",
+"start": "さあ、{satosangokusi|Sato Sangokushi}、スタートを待ちます。",
+"go": "{satosangokusi|Sato Sangokushi}が飛び出していきました！",
+"finish": "{satosangokusi|Sato Sangokushi}がフィニッシュへ！",
+"top": "今日のトップは{satosangokusi|Sato Sangokushi}です。"
+}
+},
+{
+"sid": "76561198020626017",
+"name": "S Tanaka",
+"lines": {
+"join": "{S Tanaka|S. Tanaka}の様子はどうでしょうか。",
+"start": "スタート地点には{S Tanaka|S. Tanaka}。",
+"go": "{S Tanaka|S. Tanaka}が飛び出していきました！",
+"finish": "{S Tanaka|S. Tanaka}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{S Tanaka|S. Tanaka}。"
+}
+},
+{
+"sid": "76561198739274497",
+"name": "julian.modolo",
+"lines": {
+"join": "ここで{julian.modolo|Julian Modolo}に切り替えます。",
+"start": "スタート地点には{julian.modolo|Julian Modolo}。",
+"go": "{julian.modolo|Julian Modolo}が飛び出していきました！",
+"finish": "{julian.modolo|Julian Modolo}、フィニッシュラインに帰ってきた！",
+"top": "今日のペースを作っているのは{julian.modolo|Julian Modolo}。"
+}
+},
+{
+"sid": "76561198167031068",
+"name": "RuukuLada",
+"lines": {
+"join": "さあ、{RuukuLada|Ruuku Lada}です。",
+"start": "スタート地点には{RuukuLada|Ruuku Lada}。",
+"go": "{RuukuLada|Ruuku Lada}、スタート！",
+"finish": "さあ{RuukuLada|Ruuku Lada}、ゴールです！",
+"top": "今日のトップは{RuukuLada|Ruuku Lada}です。"
+}
+},
+{
+"sid": "76561199729518927",
+"name": "ayatech22",
+"lines": {
+"join": "さあ、{ayatech22|ayatech}です。",
+"start": "さあ、{ayatech22|ayatech}、スタートを待ちます。",
+"go": "{ayatech22|ayatech}が飛び出していきました！",
+"finish": "さあ{ayatech22|ayatech}、ゴールです！",
+"top": "今日のペースを作っているのは{ayatech22|ayatech}。"
+}
+},
+{
+"sid": "76561198000194129",
+"name": "Xyl [QC]",
+"lines": {
+"join": "{Xyl [QC]|Xyl}の走りを見てみましょう。",
+"start": "スタート地点には{Xyl [QC]|Xyl}。",
+"go": "{Xyl [QC]|Xyl}、行ったー！",
+"finish": "{Xyl [QC]|Xyl}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{Xyl [QC]|Xyl}。"
+}
+},
+{
+"sid": "76561198140193263",
+"name": "CudeiroGT",
+"lines": {
+"join": "ここで{CudeiroGT|Cudeiro G T}に切り替えます。",
+"start": "{CudeiroGT|Cudeiro G T}がスタートラインにつきました。",
+"go": "{CudeiroGT|Cudeiro G T}、行ったー！",
+"finish": "{CudeiroGT|Cudeiro G T}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{CudeiroGT|Cudeiro G T}です。"
+}
+},
+{
+"sid": "76561199073182983",
+"name": "TNG-OskarNo76",
+"lines": {
+"join": "{TNG-OskarNo76|Oskar No}の走りを見てみましょう。",
+"start": "さあ、{TNG-OskarNo76|Oskar No}、スタートを待ちます。",
+"go": "{TNG-OskarNo76|Oskar No}、スタート！",
+"finish": "{TNG-OskarNo76|Oskar No}がフィニッシュへ！",
+"top": "今日のトップは{TNG-OskarNo76|Oskar No}です。"
+}
+},
+{
+"sid": "76561197995316060",
+"name": "Kimi Häkkinen",
+"lines": {
+"join": "{Kimi Häkkinen|fi-FI:Kimi Häkkinen}の様子はどうでしょうか。",
+"start": "スタート地点には{Kimi Häkkinen|fi-FI:Kimi Häkkinen}。",
+"go": "{Kimi Häkkinen|fi-FI:Kimi Häkkinen}、行ったー！",
+"finish": "{Kimi Häkkinen|fi-FI:Kimi Häkkinen}がフィニッシュへ！",
+"top": "首位に立つのは{Kimi Häkkinen|fi-FI:Kimi Häkkinen}です。"
+}
+},
+{
+"sid": "76561198402127315",
+"name": "VBR_KoLTJC",
+"lines": {
+"join": "ステージ上の{VBR_KoLTJC|Kolt J C}です。",
+"start": "スタート地点には{VBR_KoLTJC|Kolt J C}。",
+"go": "{VBR_KoLTJC|Kolt J C}、行ったー！",
+"finish": "{VBR_KoLTJC|Kolt J C}、フィニッシュラインに帰ってきた！",
+"top": "今日のペースを作っているのは{VBR_KoLTJC|Kolt J C}。"
+}
+},
+{
+"sid": "76561199251576474",
+"name": "patokiti",
+"lines": {
+"join": "さあ、{patokiti|patokiti}です。",
+"start": "スタート地点には{patokiti|patokiti}。",
+"go": "{patokiti|patokiti}、行ったー！",
+"finish": "さあ{patokiti|patokiti}、ゴールです！",
+"top": "今日のトップは{patokiti|patokiti}です。"
+}
+},
+{
+"sid": "76561198089643136",
+"name": "Gand92",
+"lines": {
+"join": "ここで{Gand92|Gand}に切り替えます。",
+"start": "{Gand92|Gand}がスタートラインにつきました。",
+"go": "{Gand92|Gand}、スタート！",
+"finish": "{Gand92|Gand}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{Gand92|Gand}です。"
+}
+},
+{
+"sid": "76561198452729467",
+"name": "PRIME",
+"lines": {
+"join": "さあ、{PRIME|Prime}です。",
+"start": "{PRIME|Prime}がスタートラインにつきました。",
+"go": "{PRIME|Prime}、スタート！",
+"finish": "{PRIME|Prime}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{PRIME|Prime}です。"
+}
+},
+{
+"sid": "76561199128787761",
+"name": "Goblin racing",
+"lines": {
+"join": "{Goblin racing|Goblin Racing}の走りを見てみましょう。",
+"start": "{Goblin racing|Goblin Racing}がスタートラインにつきました。",
+"go": "{Goblin racing|Goblin Racing}、行ったー！",
+"finish": "{Goblin racing|Goblin Racing}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{Goblin racing|Goblin Racing}です。"
+}
+},
+{
+"sid": "76561197997546241",
+"name": "Timothy Mabbutt",
+"lines": {
+"join": "ステージ上の{Timothy Mabbutt|Timothy Mabbutt}です。",
+"start": "{Timothy Mabbutt|Timothy Mabbutt}がスタートラインにつきました。",
+"go": "{Timothy Mabbutt|Timothy Mabbutt}が飛び出していきました！",
+"finish": "{Timothy Mabbutt|Timothy Mabbutt}がフィニッシュへ！",
+"top": "首位に立つのは{Timothy Mabbutt|Timothy Mabbutt}です。"
+}
+},
+{
+"sid": "76561197970933771",
+"name": "FumikA_IDO",
+"lines": {
+"join": "{FumikA_IDO|Fumika Ido}の様子はどうでしょうか。",
+"start": "{FumikA_IDO|Fumika Ido}がスタートラインにつきました。",
+"go": "{FumikA_IDO|Fumika Ido}が飛び出していきました！",
+"finish": "さあ{FumikA_IDO|Fumika Ido}、ゴールです！",
+"top": "今日のターゲットタイムは{FumikA_IDO|Fumika Ido}。"
+}
+},
+{
+"sid": "76561198015872176",
+"name": "Ghost",
+"lines": {
+"join": "さあ、{Ghost|Ghost}です。",
+"start": "さあ、{Ghost|Ghost}、スタートを待ちます。",
+"go": "{Ghost|Ghost}、行ったー！",
+"finish": "{Ghost|Ghost}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{Ghost|Ghost}。"
+}
+},
+{
+"sid": "76561198015371725",
+"name": "fiston38",
+"lines": {
+"join": "{fiston38|fiston}の走りを見てみましょう。",
+"start": "スタート地点には{fiston38|fiston}。",
+"go": "{fiston38|fiston}、行ったー！",
+"finish": "{fiston38|fiston}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{fiston38|fiston}です。"
+}
+},
+{
+"sid": "76561197976677183",
+"name": "Coffeeholic",
+"lines": {
+"join": "さあ、{Coffeeholic|Coffeeholic}です。",
+"start": "さあ、{Coffeeholic|Coffeeholic}、スタートを待ちます。",
+"go": "{Coffeeholic|Coffeeholic}が飛び出していきました！",
+"finish": "{Coffeeholic|Coffeeholic}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{Coffeeholic|Coffeeholic}です。"
+}
+},
+{
+"sid": "76561198190161351",
+"name": "Rene",
+"lines": {
+"join": "ステージ上の{Rene|Rene}です。",
+"start": "スタート地点には{Rene|Rene}。",
+"go": "{Rene|Rene}が飛び出していきました！",
+"finish": "さあ{Rene|Rene}、ゴールです！",
+"top": "今日のターゲットタイムは{Rene|Rene}。"
+}
+},
+{
+"sid": "76561198004422706",
+"name": "OliN122",
+"lines": {
+"join": "さあ、{OliN122|Olin}です。",
+"start": "スタート地点には{OliN122|Olin}。",
+"go": "{OliN122|Olin}、スタート！",
+"finish": "{OliN122|Olin}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{OliN122|Olin}。"
+}
+},
+{
+"sid": "76561198017877355",
+"name": "Tamás Buzás",
+"lines": {
+"join": "{Tamás Buzás|hu-HU:Tamás Buzás}の走りを見てみましょう。",
+"start": "スタート地点には{Tamás Buzás|hu-HU:Tamás Buzás}。",
+"go": "{Tamás Buzás|hu-HU:Tamás Buzás}、スタート！",
+"finish": "{Tamás Buzás|hu-HU:Tamás Buzás}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{Tamás Buzás|hu-HU:Tamás Buzás}。"
+}
+},
+{
+"sid": "76561198109803622",
+"name": "Teo//",
+"lines": {
+"join": "{Teo//|Teo}の様子はどうでしょうか。",
+"start": "さあ、{Teo//|Teo}、スタートを待ちます。",
+"go": "{Teo//|Teo}が飛び出していきました！",
+"finish": "さあ{Teo//|Teo}、ゴールです！",
+"top": "首位に立つのは{Teo//|Teo}です。"
+}
+},
+{
+"sid": "76561198078950613",
+"name": "Harry",
+"lines": {
+"join": "{Harry|Harry}の走りを見てみましょう。",
+"start": "さあ、{Harry|Harry}、スタートを待ちます。",
+"go": "{Harry|Harry}が飛び出していきました！",
+"finish": "{Harry|Harry}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{Harry|Harry}です。"
+}
+},
+{
+"sid": "76561198767935233",
+"name": "VBR_Antho34",
+"lines": {
+"join": "ステージ上の{VBR_Antho34|Antho}です。",
+"start": "{VBR_Antho34|Antho}がスタートラインにつきました。",
+"go": "{VBR_Antho34|Antho}が飛び出していきました！",
+"finish": "さあ{VBR_Antho34|Antho}、ゴールです！",
+"top": "今日のペースを作っているのは{VBR_Antho34|Antho}。"
+}
+},
+{
+"sid": "76561198168951872",
+"name": "Paya555",
+"lines": {
+"join": "{Paya555|Paya}の走りを見てみましょう。",
+"start": "{Paya555|Paya}がスタートラインにつきました。",
+"go": "{Paya555|Paya}が飛び出していきました！",
+"finish": "さあ{Paya555|Paya}、ゴールです！",
+"top": "首位に立つのは{Paya555|Paya}です。"
+}
+},
+{
+"sid": "76561198053574370",
+"name": "Ama-Terrace",
+"lines": {
+"join": "{Ama-Terrace|Ama Terrace}の様子はどうでしょうか。",
+"start": "さあ、{Ama-Terrace|Ama Terrace}、スタートを待ちます。",
+"go": "{Ama-Terrace|Ama Terrace}、スタート！",
+"finish": "さあ{Ama-Terrace|Ama Terrace}、ゴールです！",
+"top": "今日のトップは{Ama-Terrace|Ama Terrace}です。"
+}
+},
+{
+"sid": "76561198826207399",
+"name": "Gomafu",
+"lines": {
+"join": "{Gomafu|Gomafu}の様子はどうでしょうか。",
+"start": "さあ、{Gomafu|Gomafu}、スタートを待ちます。",
+"go": "{Gomafu|Gomafu}、行ったー！",
+"finish": "{Gomafu|Gomafu}がフィニッシュへ！",
+"top": "今日のトップは{Gomafu|Gomafu}です。"
+}
+},
+{
+"sid": "76561197997190053",
+"name": "GiGi Monticelli",
+"lines": {
+"join": "さあ、{GiGi Monticelli|it-IT:Gigi Monticelli}です。",
+"start": "{GiGi Monticelli|it-IT:Gigi Monticelli}がスタートラインにつきました。",
+"go": "{GiGi Monticelli|it-IT:Gigi Monticelli}、行ったー！",
+"finish": "{GiGi Monticelli|it-IT:Gigi Monticelli}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{GiGi Monticelli|it-IT:Gigi Monticelli}です。"
+}
+},
+{
+"sid": "76561199814950325",
+"name": "The_Rally_Rig",
+"lines": {
+"join": "ここで{The_Rally_Rig|The Rally Rig}に切り替えます。",
+"start": "さあ、{The_Rally_Rig|The Rally Rig}、スタートを待ちます。",
+"go": "{The_Rally_Rig|The Rally Rig}、行ったー！",
+"finish": "{The_Rally_Rig|The Rally Rig}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{The_Rally_Rig|The Rally Rig}。"
+}
+},
+{
+"sid": "76561198864093720",
+"name": "VBR_Antho67190",
+"lines": {
+"join": "{VBR_Antho67190|Antho}の様子はどうでしょうか。",
+"start": "{VBR_Antho67190|Antho}がスタートラインにつきました。",
+"go": "{VBR_Antho67190|Antho}が飛び出していきました！",
+"finish": "{VBR_Antho67190|Antho}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{VBR_Antho67190|Antho}。"
+}
+},
+{
+"sid": "76561198022214413",
+"name": "[RFRO]jc026",
+"lines": {
+"join": "{[RFRO]jc026|J C}の走りを見てみましょう。",
+"start": "さあ、{[RFRO]jc026|J C}、スタートを待ちます。",
+"go": "{[RFRO]jc026|J C}が飛び出していきました！",
+"finish": "{[RFRO]jc026|J C}がフィニッシュへ！",
+"top": "首位に立つのは{[RFRO]jc026|J C}です。"
+}
+},
+{
+"sid": "76561197983995005",
+"name": "Brian Hunter",
+"lines": {
+"join": "{Brian Hunter|Brian Hunter}の走りを見てみましょう。",
+"start": "スタート地点には{Brian Hunter|Brian Hunter}。",
+"go": "{Brian Hunter|Brian Hunter}が飛び出していきました！",
+"finish": "{Brian Hunter|Brian Hunter}がフィニッシュへ！",
+"top": "首位に立つのは{Brian Hunter|Brian Hunter}です。"
+}
+},
+{
+"sid": "76561198773555781",
+"name": "Badeb974",
+"lines": {
+"join": "{Badeb974|Badeb}の走りを見てみましょう。",
+"start": "スタート地点には{Badeb974|Badeb}。",
+"go": "{Badeb974|Badeb}が飛び出していきました！",
+"finish": "さあ{Badeb974|Badeb}、ゴールです！",
+"top": "首位に立つのは{Badeb974|Badeb}です。"
+}
+},
+{
+"sid": "76561198226131168",
+"name": "Sander Moks",
+"lines": {
+"join": "{Sander Moks|Sander Moks}の走りを見てみましょう。",
+"start": "{Sander Moks|Sander Moks}がスタートラインにつきました。",
+"go": "{Sander Moks|Sander Moks}が飛び出していきました！",
+"finish": "{Sander Moks|Sander Moks}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{Sander Moks|Sander Moks}です。"
+}
+},
+{
+"sid": "76561198052566730",
+"name": "WISH",
+"lines": {
+"join": "{WISH|Wish}の走りを見てみましょう。",
+"start": "さあ、{WISH|Wish}、スタートを待ちます。",
+"go": "{WISH|Wish}が飛び出していきました！",
+"finish": "{WISH|Wish}がフィニッシュへ！",
+"top": "首位に立つのは{WISH|Wish}です。"
+}
+},
+{
+"sid": "76561198061503382",
+"name": "blah_walt",
+"lines": {
+"join": "{blah_walt|Blah Walt}の走りを見てみましょう。",
+"start": "さあ、{blah_walt|Blah Walt}、スタートを待ちます。",
+"go": "{blah_walt|Blah Walt}、行ったー！",
+"finish": "{blah_walt|Blah Walt}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{blah_walt|Blah Walt}。"
+}
+},
+{
+"sid": "76561199126393640",
+"name": "J. Issalys",
+"lines": {
+"join": "ステージ上の{J. Issalys|fr-FR:J. Issalys}です。",
+"start": "スタート地点には{J. Issalys|fr-FR:J. Issalys}。",
+"go": "{J. Issalys|fr-FR:J. Issalys}が飛び出していきました！",
+"finish": "さあ{J. Issalys|fr-FR:J. Issalys}、ゴールです！",
+"top": "今日のペースを作っているのは{J. Issalys|fr-FR:J. Issalys}。"
+}
+},
+{
+"sid": "76561198068095540",
+"name": "InsideLine",
+"lines": {
+"join": "ここで{InsideLine|Inside Line}に切り替えます。",
+"start": "さあ、{InsideLine|Inside Line}、スタートを待ちます。",
+"go": "{InsideLine|Inside Line}、スタート！",
+"finish": "{InsideLine|Inside Line}がフィニッシュへ！",
+"top": "今日のトップは{InsideLine|Inside Line}です。"
+}
+},
+{
+"sid": "76561199387762968",
+"name": "loanstoller",
+"lines": {
+"join": "ここで{loanstoller|loanstoller}に切り替えます。",
+"start": "さあ、{loanstoller|loanstoller}、スタートを待ちます。",
+"go": "{loanstoller|loanstoller}が飛び出していきました！",
+"finish": "{loanstoller|loanstoller}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{loanstoller|loanstoller}。"
+}
+},
+{
+"sid": "76561199837074506",
+"name": "VBR-bullraza",
+"lines": {
+"join": "{VBR-bullraza|bullraza}の走りを見てみましょう。",
+"start": "さあ、{VBR-bullraza|bullraza}、スタートを待ちます。",
+"go": "{VBR-bullraza|bullraza}が飛び出していきました！",
+"finish": "{VBR-bullraza|bullraza}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{VBR-bullraza|bullraza}。"
+}
+},
+{
+"sid": "76561198358381851",
+"name": "[旅ノ御灯] Ko Ikeda",
+"lines": {
+"join": "ステージ上の{[旅ノ御灯] Ko Ikeda|Ko Ikeda}です。",
+"start": "{[旅ノ御灯] Ko Ikeda|Ko Ikeda}がスタートラインにつきました。",
+"go": "{[旅ノ御灯] Ko Ikeda|Ko Ikeda}が飛び出していきました！",
+"finish": "さあ{[旅ノ御灯] Ko Ikeda|Ko Ikeda}、ゴールです！",
+"top": "首位に立つのは{[旅ノ御灯] Ko Ikeda|Ko Ikeda}です。"
+}
+},
+{
+"sid": "76561199843562981",
+"name": "Maciek81PL",
+"lines": {
+"join": "さあ、{Maciek81PL|pl-PL:Maciek}です。",
+"start": "さあ、{Maciek81PL|pl-PL:Maciek}、スタートを待ちます。",
+"go": "{Maciek81PL|pl-PL:Maciek}、スタート！",
+"finish": "さあ{Maciek81PL|pl-PL:Maciek}、ゴールです！",
+"top": "今日のターゲットタイムは{Maciek81PL|pl-PL:Maciek}。"
+}
+},
+{
+"sid": "76561198758640685",
+"name": "lacrobate39000",
+"lines": {
+"join": "{lacrobate39000|fr-FR:L'acrobate}の走りを見てみましょう。",
+"start": "さあ、{lacrobate39000|fr-FR:L'acrobate}、スタートを待ちます。",
+"go": "{lacrobate39000|fr-FR:L'acrobate}が飛び出していきました！",
+"finish": "{lacrobate39000|fr-FR:L'acrobate}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{lacrobate39000|fr-FR:L'acrobate}。"
+}
+},
+{
+"sid": "76561197993069780",
+"name": "DISCO-INFERNO",
+"lines": {
+"join": "{DISCO-INFERNO|Disco Inferno}の走りを見てみましょう。",
+"start": "スタート地点には{DISCO-INFERNO|Disco Inferno}。",
+"go": "{DISCO-INFERNO|Disco Inferno}、スタート！",
+"finish": "{DISCO-INFERNO|Disco Inferno}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{DISCO-INFERNO|Disco Inferno}。"
+}
+},
+{
+"sid": "76561198085291075",
+"name": "Doktor.cz",
+"lines": {
+"join": "{Doktor.cz|Doktor C Z}の走りを見てみましょう。",
+"start": "スタート地点には{Doktor.cz|Doktor C Z}。",
+"go": "{Doktor.cz|Doktor C Z}、行ったー！",
+"finish": "{Doktor.cz|Doktor C Z}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{Doktor.cz|Doktor C Z}。"
+}
+},
+{
+"sid": "76561198074799948",
+"name": "tiep4600",
+"lines": {
+"join": "ここで{tiep4600|Tiep}に切り替えます。",
+"start": "スタート地点には{tiep4600|Tiep}。",
+"go": "{tiep4600|Tiep}、行ったー！",
+"finish": "さあ{tiep4600|Tiep}、ゴールです！",
+"top": "今日のトップは{tiep4600|Tiep}です。"
+}
+},
+{
+"sid": "76561197990601992",
+"name": "mark9012",
+"lines": {
+"join": "{mark9012|Mark}の走りを見てみましょう。",
+"start": "さあ、{mark9012|Mark}、スタートを待ちます。",
+"go": "{mark9012|Mark}、スタート！",
+"finish": "{mark9012|Mark}がフィニッシュへ！",
+"top": "今日のトップは{mark9012|Mark}です。"
+}
+},
+{
+"sid": "76561199586761016",
+"name": "tonyfab",
+"lines": {
+"join": "{tonyfab|tonyfab}の走りを見てみましょう。",
+"start": "さあ、{tonyfab|tonyfab}、スタートを待ちます。",
+"go": "{tonyfab|tonyfab}が飛び出していきました！",
+"finish": "{tonyfab|tonyfab}がフィニッシュへ！",
+"top": "首位に立つのは{tonyfab|tonyfab}です。"
+}
+},
+{
+"sid": "76561198016603146",
+"name": "Pepea28",
+"lines": {
+"join": "{Pepea28|Pepea}の様子はどうでしょうか。",
+"start": "{Pepea28|Pepea}がスタートラインにつきました。",
+"go": "{Pepea28|Pepea}、スタート！",
+"finish": "{Pepea28|Pepea}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{Pepea28|Pepea}です。"
+}
+},
+{
+"sid": "76561198298518397",
+"name": "MSC-GRAZZZ12",
+"lines": {
+"join": "さあ、{MSC-GRAZZZ12|Grazzz}です。",
+"start": "{MSC-GRAZZZ12|Grazzz}がスタートラインにつきました。",
+"go": "{MSC-GRAZZZ12|Grazzz}、スタート！",
+"finish": "{MSC-GRAZZZ12|Grazzz}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{MSC-GRAZZZ12|Grazzz}。"
+}
+},
+{
+"sid": "76561197985854882",
+"name": "DECANTER Romain",
+"lines": {
+"join": "さあ、{DECANTER Romain|fr-FR:Decanter Romain}です。",
+"start": "さあ、{DECANTER Romain|fr-FR:Decanter Romain}、スタートを待ちます。",
+"go": "{DECANTER Romain|fr-FR:Decanter Romain}が飛び出していきました！",
+"finish": "さあ{DECANTER Romain|fr-FR:Decanter Romain}、ゴールです！",
+"top": "今日のペースを作っているのは{DECANTER Romain|fr-FR:Decanter Romain}。"
+}
+},
+{
+"sid": "76561198335194511",
+"name": "pelican2a",
+"lines": {
+"join": "{pelican2a|Pelican}の走りを見てみましょう。",
+"start": "さあ、{pelican2a|Pelican}、スタートを待ちます。",
+"go": "{pelican2a|Pelican}、行ったー！",
+"finish": "{pelican2a|Pelican}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{pelican2a|Pelican}。"
+}
+},
+{
+"sid": "76561199068006313",
+"name": "NISSARTRIDER",
+"lines": {
+"join": "ここで{NISSARTRIDER|Nissart Rider}に切り替えます。",
+"start": "{NISSARTRIDER|Nissart Rider}がスタートラインにつきました。",
+"go": "{NISSARTRIDER|Nissart Rider}が飛び出していきました！",
+"finish": "{NISSARTRIDER|Nissart Rider}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{NISSARTRIDER|Nissart Rider}。"
+}
+},
+{
+"sid": "76561199491922427",
+"name": "alessandromattia872",
+"lines": {
+"join": "{alessandromattia872|it-IT:Alessandro Mattia}の走りを見てみましょう。",
+"start": "{alessandromattia872|it-IT:Alessandro Mattia}がスタートラインにつきました。",
+"go": "{alessandromattia872|it-IT:Alessandro Mattia}、行ったー！",
+"finish": "さあ{alessandromattia872|it-IT:Alessandro Mattia}、ゴールです！",
+"top": "今日のトップは{alessandromattia872|it-IT:Alessandro Mattia}です。"
+}
+},
+{
+"sid": "76561198122436937",
+"name": "LuRtZ",
+"lines": {
+"join": "{LuRtZ|Lurtz}の様子はどうでしょうか。",
+"start": "スタート地点には{LuRtZ|Lurtz}。",
+"go": "{LuRtZ|Lurtz}、スタート！",
+"finish": "{LuRtZ|Lurtz}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{LuRtZ|Lurtz}。"
+}
+},
+{
+"sid": "76561199000462014",
+"name": "Gaspard Jallat",
+"lines": {
+"join": "さあ、{Gaspard Jallat|fr-FR:Gaspard Jallat}です。",
+"start": "スタート地点には{Gaspard Jallat|fr-FR:Gaspard Jallat}。",
+"go": "{Gaspard Jallat|fr-FR:Gaspard Jallat}が飛び出していきました！",
+"finish": "{Gaspard Jallat|fr-FR:Gaspard Jallat}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{Gaspard Jallat|fr-FR:Gaspard Jallat}。"
+}
+},
+{
+"sid": "76561199167551594",
+"name": "Clind5611",
+"lines": {
+"join": "ステージ上の{Clind5611|Clind}です。",
+"start": "{Clind5611|Clind}がスタートラインにつきました。",
+"go": "{Clind5611|Clind}、行ったー！",
+"finish": "さあ{Clind5611|Clind}、ゴールです！",
+"top": "今日のターゲットタイムは{Clind5611|Clind}。"
+}
+},
+{
+"sid": "76561198067607893",
+"name": "H.Roias",
+"lines": {
+"join": "{H.Roias|pt-PT:H. Roias}の様子はどうでしょうか。",
+"start": "さあ、{H.Roias|pt-PT:H. Roias}、スタートを待ちます。",
+"go": "{H.Roias|pt-PT:H. Roias}、スタート！",
+"finish": "{H.Roias|pt-PT:H. Roias}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{H.Roias|pt-PT:H. Roias}。"
+}
+},
+{
+"sid": "76561199154253203",
+"name": "Benjamin Hemeret",
+"lines": {
+"join": "ここで{Benjamin Hemeret|fr-FR:Benjamin Hemeret}に切り替えます。",
+"start": "スタート地点には{Benjamin Hemeret|fr-FR:Benjamin Hemeret}。",
+"go": "{Benjamin Hemeret|fr-FR:Benjamin Hemeret}、行ったー！",
+"finish": "{Benjamin Hemeret|fr-FR:Benjamin Hemeret}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{Benjamin Hemeret|fr-FR:Benjamin Hemeret}です。"
+}
+},
+{
+"sid": "76561198121597231",
+"name": "mustapha",
+"lines": {
+"join": "{mustapha|mustapha}の様子はどうでしょうか。",
+"start": "{mustapha|mustapha}がスタートラインにつきました。",
+"go": "{mustapha|mustapha}、行ったー！",
+"finish": "さあ{mustapha|mustapha}、ゴールです！",
+"top": "今日のターゲットタイムは{mustapha|mustapha}。"
+}
+},
+{
+"sid": "76561198453241340",
+"name": "kei",
+"lines": {
+"join": "{kei|kei}の走りを見てみましょう。",
+"start": "{kei|kei}がスタートラインにつきました。",
+"go": "{kei|kei}が飛び出していきました！",
+"finish": "{kei|kei}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{kei|kei}です。"
+}
+},
+{
+"sid": "76561199799322287",
+"name": "olivier.kopinski",
+"lines": {
+"join": "{olivier.kopinski|olivier kopinski}の様子はどうでしょうか。",
+"start": "{olivier.kopinski|olivier kopinski}がスタートラインにつきました。",
+"go": "{olivier.kopinski|olivier kopinski}、スタート！",
+"finish": "{olivier.kopinski|olivier kopinski}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{olivier.kopinski|olivier kopinski}です。"
+}
+},
+{
+"sid": "76561197970395255",
+"name": "VBR_Calagan",
+"lines": {
+"join": "ここで{VBR_Calagan|Calagan}に切り替えます。",
+"start": "さあ、{VBR_Calagan|Calagan}、スタートを待ちます。",
+"go": "{VBR_Calagan|Calagan}、スタート！",
+"finish": "さあ{VBR_Calagan|Calagan}、ゴールです！",
+"top": "今日のペースを作っているのは{VBR_Calagan|Calagan}。"
+}
+},
+{
+"sid": "76561198081772363",
+"name": "Khamûl",
+"lines": {
+"join": "さあ、{Khamûl|Khamool}です。",
+"start": "さあ、{Khamûl|Khamool}、スタートを待ちます。",
+"go": "{Khamûl|Khamool}が飛び出していきました！",
+"finish": "さあ{Khamûl|Khamool}、ゴールです！",
+"top": "首位に立つのは{Khamûl|Khamool}です。"
+}
+},
+{
+"sid": "76561198364476083",
+"name": "fbobula_",
+"lines": {
+"join": "{fbobula_|F Bobula}の様子はどうでしょうか。",
+"start": "{fbobula_|F Bobula}がスタートラインにつきました。",
+"go": "{fbobula_|F Bobula}が飛び出していきました！",
+"finish": "さあ{fbobula_|F Bobula}、ゴールです！",
+"top": "今日のペースを作っているのは{fbobula_|F Bobula}。"
+}
+},
+{
+"sid": "76561197999196631",
+"name": "Marco Banti",
+"lines": {
+"join": "{Marco Banti|it-IT:Marco Banti}の走りを見てみましょう。",
+"start": "スタート地点には{Marco Banti|it-IT:Marco Banti}。",
+"go": "{Marco Banti|it-IT:Marco Banti}、スタート！",
+"finish": "{Marco Banti|it-IT:Marco Banti}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{Marco Banti|it-IT:Marco Banti}。"
+}
+},
+{
+"sid": "76561198817277100",
+"name": "coolhwip",
+"lines": {
+"join": "さあ、{coolhwip|Cool Whip}です。",
+"start": "{coolhwip|Cool Whip}がスタートラインにつきました。",
+"go": "{coolhwip|Cool Whip}が飛び出していきました！",
+"finish": "さあ{coolhwip|Cool Whip}、ゴールです！",
+"top": "今日のトップは{coolhwip|Cool Whip}です。"
+}
+},
+{
+"sid": "76561199042008052",
+"name": "kaidashi",
+"lines": {
+"join": "ステージ上の{kaidashi|kaidashi}です。",
+"start": "{kaidashi|kaidashi}がスタートラインにつきました。",
+"go": "{kaidashi|kaidashi}が飛び出していきました！",
+"finish": "{kaidashi|kaidashi}がフィニッシュへ！",
+"top": "首位に立つのは{kaidashi|kaidashi}です。"
+}
+},
+{
+"sid": "76561198071372659",
+"name": "KLIMAS Adrian",
+"lines": {
+"join": "{KLIMAS Adrian|pl-PL:Klimas Adrian}の様子はどうでしょうか。",
+"start": "スタート地点には{KLIMAS Adrian|pl-PL:Klimas Adrian}。",
+"go": "{KLIMAS Adrian|pl-PL:Klimas Adrian}、スタート！",
+"finish": "さあ{KLIMAS Adrian|pl-PL:Klimas Adrian}、ゴールです！",
+"top": "今日のトップは{KLIMAS Adrian|pl-PL:Klimas Adrian}です。"
+}
+},
+{
+"sid": "76561198405000823",
+"name": "VBR Leloup",
+"lines": {
+"join": "ステージ上の{VBR Leloup|fr-FR:Leloup}です。",
+"start": "{VBR Leloup|fr-FR:Leloup}がスタートラインにつきました。",
+"go": "{VBR Leloup|fr-FR:Leloup}が飛び出していきました！",
+"finish": "{VBR Leloup|fr-FR:Leloup}がフィニッシュへ！",
+"top": "首位に立つのは{VBR Leloup|fr-FR:Leloup}です。"
+}
+},
+{
+"sid": "76561198259843943",
+"name": "SimRaceCokneyHerber",
+"lines": {
+"join": "さあ、{SimRaceCokneyHerber|Sim Race Cockney Herber}です。",
+"start": "スタート地点には{SimRaceCokneyHerber|Sim Race Cockney Herber}。",
+"go": "{SimRaceCokneyHerber|Sim Race Cockney Herber}が飛び出していきました！",
+"finish": "{SimRaceCokneyHerber|Sim Race Cockney Herber}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{SimRaceCokneyHerber|Sim Race Cockney Herber}。"
+}
+},
+{
+"sid": "76561199883520880",
+"name": "Rodrigo Plucinski",
+"lines": {
+"join": "{Rodrigo Plucinski|pt-BR:Rodrigo Plucinski}の様子はどうでしょうか。",
+"start": "スタート地点には{Rodrigo Plucinski|pt-BR:Rodrigo Plucinski}。",
+"go": "{Rodrigo Plucinski|pt-BR:Rodrigo Plucinski}、スタート！",
+"finish": "さあ{Rodrigo Plucinski|pt-BR:Rodrigo Plucinski}、ゴールです！",
+"top": "今日のトップは{Rodrigo Plucinski|pt-BR:Rodrigo Plucinski}です。"
+}
+},
+{
+"sid": "76561198405976205",
+"name": "CluTchh",
+"lines": {
+"join": "さあ、{CluTchh|Clutch}です。",
+"start": "{CluTchh|Clutch}がスタートラインにつきました。",
+"go": "{CluTchh|Clutch}、スタート！",
+"finish": "{CluTchh|Clutch}がフィニッシュへ！",
+"top": "今日のトップは{CluTchh|Clutch}です。"
+}
+},
+{
+"sid": "76561198122932614",
+"name": "m. robi",
+"lines": {
+"join": "さあ、{m. robi|M. Robi}です。",
+"start": "{m. robi|M. Robi}がスタートラインにつきました。",
+"go": "{m. robi|M. Robi}が飛び出していきました！",
+"finish": "{m. robi|M. Robi}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{m. robi|M. Robi}。"
+}
+},
+{
+"sid": "76561198328007628",
+"name": "silky D",
+"lines": {
+"join": "{silky D|Silky D}の様子はどうでしょうか。",
+"start": "{silky D|Silky D}がスタートラインにつきました。",
+"go": "{silky D|Silky D}、行ったー！",
+"finish": "さあ{silky D|Silky D}、ゴールです！",
+"top": "今日のトップは{silky D|Silky D}です。"
+}
+},
+{
+"sid": "76561199838960169",
+"name": "IlMazzu98",
+"lines": {
+"join": "ここで{IlMazzu98|it-IT:Il Mazzu}に切り替えます。",
+"start": "スタート地点には{IlMazzu98|it-IT:Il Mazzu}。",
+"go": "{IlMazzu98|it-IT:Il Mazzu}、スタート！",
+"finish": "{IlMazzu98|it-IT:Il Mazzu}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{IlMazzu98|it-IT:Il Mazzu}です。"
+}
+},
+{
+"sid": "76561199085394024",
+"name": "GioGas_02",
+"lines": {
+"join": "{GioGas_02|it-IT:Gio Gas}の走りを見てみましょう。",
+"start": "{GioGas_02|it-IT:Gio Gas}がスタートラインにつきました。",
+"go": "{GioGas_02|it-IT:Gio Gas}が飛び出していきました！",
+"finish": "{GioGas_02|it-IT:Gio Gas}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{GioGas_02|it-IT:Gio Gas}。"
+}
+},
+{
+"sid": "76561198085711400",
+"name": "Vincenzi Sébastien j",
+"lines": {
+"join": "{Vincenzi Sébastien j|fr-FR:Vincenzi Sébastien}の様子はどうでしょうか。",
+"start": "{Vincenzi Sébastien j|fr-FR:Vincenzi Sébastien}がスタートラインにつきました。",
+"go": "{Vincenzi Sébastien j|fr-FR:Vincenzi Sébastien}、スタート！",
+"finish": "さあ{Vincenzi Sébastien j|fr-FR:Vincenzi Sébastien}、ゴールです！",
+"top": "首位に立つのは{Vincenzi Sébastien j|fr-FR:Vincenzi Sébastien}です。"
+}
+},
+{
+"sid": "76561199126431346",
+"name": "joi",
+"lines": {
+"join": "ここで{joi|joi}に切り替えます。",
+"start": "さあ、{joi|joi}、スタートを待ちます。",
+"go": "{joi|joi}、行ったー！",
+"finish": "{joi|joi}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{joi|joi}。"
+}
+},
+{
+"sid": "76561198417221760",
+"name": "Lorenzo Runco",
+"lines": {
+"join": "さあ、{Lorenzo Runco|it-IT:Lorenzo Runco}です。",
+"start": "{Lorenzo Runco|it-IT:Lorenzo Runco}がスタートラインにつきました。",
+"go": "{Lorenzo Runco|it-IT:Lorenzo Runco}、スタート！",
+"finish": "{Lorenzo Runco|it-IT:Lorenzo Runco}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{Lorenzo Runco|it-IT:Lorenzo Runco}です。"
+}
+},
+{
+"sid": "76561198074430474",
+"name": "mikeneko",
+"lines": {
+"join": "{mikeneko|mikeneko}の走りを見てみましょう。",
+"start": "スタート地点には{mikeneko|mikeneko}。",
+"go": "{mikeneko|mikeneko}が飛び出していきました！",
+"finish": "{mikeneko|mikeneko}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{mikeneko|mikeneko}。"
+}
+},
+{
+"sid": "76561198261999496",
+"name": "Stern",
+"lines": {
+"join": "ステージ上の{Stern|Stern}です。",
+"start": "スタート地点には{Stern|Stern}。",
+"go": "{Stern|Stern}、スタート！",
+"finish": "{Stern|Stern}、フィニッシュラインに帰ってきた！",
+"top": "今日のペースを作っているのは{Stern|Stern}。"
+}
+},
+{
+"sid": "76561198135087374",
+"name": "bourgeois thomas",
+"lines": {
+"join": "{bourgeois thomas|fr-FR:Bourgeois Thomas}の走りを見てみましょう。",
+"start": "さあ、{bourgeois thomas|fr-FR:Bourgeois Thomas}、スタートを待ちます。",
+"go": "{bourgeois thomas|fr-FR:Bourgeois Thomas}、スタート！",
+"finish": "{bourgeois thomas|fr-FR:Bourgeois Thomas}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{bourgeois thomas|fr-FR:Bourgeois Thomas}。"
+}
+},
+{
+"sid": "76561199141924822",
+"name": "bert637",
+"lines": {
+"join": "{bert637|bert}の様子はどうでしょうか。",
+"start": "スタート地点には{bert637|bert}。",
+"go": "{bert637|bert}、行ったー！",
+"finish": "さあ{bert637|bert}、ゴールです！",
+"top": "今日のトップは{bert637|bert}です。"
+}
+},
+{
+"sid": "76561198044112048",
+"name": "RedHotRider",
+"lines": {
+"join": "さあ、{RedHotRider|Red Hot Rider}です。",
+"start": "{RedHotRider|Red Hot Rider}がスタートラインにつきました。",
+"go": "{RedHotRider|Red Hot Rider}が飛び出していきました！",
+"finish": "さあ{RedHotRider|Red Hot Rider}、ゴールです！",
+"top": "今日のペースを作っているのは{RedHotRider|Red Hot Rider}。"
+}
+},
+{
+"sid": "76561198735316114",
+"name": "teoberga",
+"lines": {
+"join": "さあ、{teoberga|teoberga}です。",
+"start": "スタート地点には{teoberga|teoberga}。",
+"go": "{teoberga|teoberga}が飛び出していきました！",
+"finish": "さあ{teoberga|teoberga}、ゴールです！",
+"top": "今日のペースを作っているのは{teoberga|teoberga}。"
+}
+},
+{
+"sid": "76561198994282072",
+"name": "YoungHellion21",
+"lines": {
+"join": "ステージ上の{YoungHellion21|Young Hellion}です。",
+"start": "{YoungHellion21|Young Hellion}がスタートラインにつきました。",
+"go": "{YoungHellion21|Young Hellion}が飛び出していきました！",
+"finish": "{YoungHellion21|Young Hellion}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{YoungHellion21|Young Hellion}。"
+}
+},
+{
+"sid": "76561198313149667",
+"name": "kori",
+"lines": {
+"join": "{kori|kori}の様子はどうでしょうか。",
+"start": "スタート地点には{kori|kori}。",
+"go": "{kori|kori}が飛び出していきました！",
+"finish": "{kori|kori}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{kori|kori}。"
+}
+},
+{
+"sid": "76561198372936101",
+"name": "Rafael Lazzarotto",
+"lines": {
+"join": "{Rafael Lazzarotto|pt-BR:Rafael Lazzarotto}の走りを見てみましょう。",
+"start": "さあ、{Rafael Lazzarotto|pt-BR:Rafael Lazzarotto}、スタートを待ちます。",
+"go": "{Rafael Lazzarotto|pt-BR:Rafael Lazzarotto}が飛び出していきました！",
+"finish": "{Rafael Lazzarotto|pt-BR:Rafael Lazzarotto}、フィニッシュラインに帰ってきた！",
+"top": "今日のペースを作っているのは{Rafael Lazzarotto|pt-BR:Rafael Lazzarotto}。"
+}
+},
+{
+"sid": "76561197985681432",
+"name": "mag1k",
+"lines": {
+"join": "ここで{mag1k|magik}に切り替えます。",
+"start": "さあ、{mag1k|magik}、スタートを待ちます。",
+"go": "{mag1k|magik}、スタート！",
+"finish": "{mag1k|magik}がフィニッシュへ！",
+"top": "今日のトップは{mag1k|magik}です。"
+}
+},
+{
+"sid": "76561199233081049",
+"name": "RicKiKi",
+"lines": {
+"join": "ステージ上の{RicKiKi|Rickiki}です。",
+"start": "{RicKiKi|Rickiki}がスタートラインにつきました。",
+"go": "{RicKiKi|Rickiki}、スタート！",
+"finish": "さあ{RicKiKi|Rickiki}、ゴールです！",
+"top": "今日のペースを作っているのは{RicKiKi|Rickiki}。"
+}
+},
+{
+"sid": "76561198697817730",
+"name": "DrivaLez",
+"lines": {
+"join": "ここで{DrivaLez|Driva Lez}に切り替えます。",
+"start": "{DrivaLez|Driva Lez}がスタートラインにつきました。",
+"go": "{DrivaLez|Driva Lez}が飛び出していきました！",
+"finish": "{DrivaLez|Driva Lez}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{DrivaLez|Driva Lez}。"
+}
+},
+{
+"sid": "76561198400903153",
+"name": "ryo67chevelle",
+"lines": {
+"join": "さあ、{ryo67chevelle|Ryo Chevelle}です。",
+"start": "{ryo67chevelle|Ryo Chevelle}がスタートラインにつきました。",
+"go": "{ryo67chevelle|Ryo Chevelle}が飛び出していきました！",
+"finish": "さあ{ryo67chevelle|Ryo Chevelle}、ゴールです！",
+"top": "首位に立つのは{ryo67chevelle|Ryo Chevelle}です。"
+}
+},
+{
+"sid": "76561199385200458",
+"name": "atm09wr",
+"lines": {
+"join": "{atm09wr|A T M W R}の走りを見てみましょう。",
+"start": "{atm09wr|A T M W R}がスタートラインにつきました。",
+"go": "{atm09wr|A T M W R}、行ったー！",
+"finish": "{atm09wr|A T M W R}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{atm09wr|A T M W R}です。"
+}
+},
+{
+"sid": "76561198798113462",
+"name": "Hexazor",
+"lines": {
+"join": "{Hexazor|Hexazor}の走りを見てみましょう。",
+"start": "さあ、{Hexazor|Hexazor}、スタートを待ちます。",
+"go": "{Hexazor|Hexazor}が飛び出していきました！",
+"finish": "さあ{Hexazor|Hexazor}、ゴールです！",
+"top": "今日のトップは{Hexazor|Hexazor}です。"
+}
+},
+{
+"sid": "76561198003919629",
+"name": "VectorXB",
+"lines": {
+"join": "ステージ上の{VectorXB|Vector X B}です。",
+"start": "{VectorXB|Vector X B}がスタートラインにつきました。",
+"go": "{VectorXB|Vector X B}、スタート！",
+"finish": "さあ{VectorXB|Vector X B}、ゴールです！",
+"top": "首位に立つのは{VectorXB|Vector X B}です。"
+}
+},
+{
+"sid": "76561198044757228",
+"name": "Guldl",
+"lines": {
+"join": "ステージ上の{Guldl|Guldl}です。",
+"start": "スタート地点には{Guldl|Guldl}。",
+"go": "{Guldl|Guldl}、行ったー！",
+"finish": "さあ{Guldl|Guldl}、ゴールです！",
+"top": "今日のターゲットタイムは{Guldl|Guldl}。"
+}
+},
+{
+"sid": "76561199557732380",
+"name": "Syl70",
+"lines": {
+"join": "ステージ上の{Syl70|Syl}です。",
+"start": "さあ、{Syl70|Syl}、スタートを待ちます。",
+"go": "{Syl70|Syl}、スタート！",
+"finish": "さあ{Syl70|Syl}、ゴールです！",
+"top": "今日のトップは{Syl70|Syl}です。"
+}
+},
+{
+"sid": "76561198447107410",
+"name": "ZZT_aimenen",
+"lines": {
+"join": "さあ、{ZZT_aimenen|aimenen}です。",
+"start": "{ZZT_aimenen|aimenen}がスタートラインにつきました。",
+"go": "{ZZT_aimenen|aimenen}、行ったー！",
+"finish": "{ZZT_aimenen|aimenen}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{ZZT_aimenen|aimenen}。"
+}
+},
+{
+"sid": "76561197960545023",
+"name": "NoX",
+"lines": {
+"join": "ステージ上の{NoX|Nox}です。",
+"start": "{NoX|Nox}がスタートラインにつきました。",
+"go": "{NoX|Nox}、行ったー！",
+"finish": "さあ{NoX|Nox}、ゴールです！",
+"top": "今日のターゲットタイムは{NoX|Nox}。"
+}
+},
+{
+"sid": "76561198768650876",
+"name": "shima_hide7011",
+"lines": {
+"join": "{shima_hide7011|shima hide}の様子はどうでしょうか。",
+"start": "{shima_hide7011|shima hide}がスタートラインにつきました。",
+"go": "{shima_hide7011|shima hide}、行ったー！",
+"finish": "さあ{shima_hide7011|shima hide}、ゴールです！",
+"top": "今日のトップは{shima_hide7011|shima hide}です。"
+}
+},
+{
+"sid": "76561198332376691",
+"name": "rex-ty",
+"lines": {
+"join": "{rex-ty|rex ty}の様子はどうでしょうか。",
+"start": "さあ、{rex-ty|rex ty}、スタートを待ちます。",
+"go": "{rex-ty|rex ty}、行ったー！",
+"finish": "さあ{rex-ty|rex ty}、ゴールです！",
+"top": "首位に立つのは{rex-ty|rex ty}です。"
+}
+},
+{
+"sid": "76561198068749301",
+"name": "kakou",
+"lines": {
+"join": "{kakou|kakou}の走りを見てみましょう。",
+"start": "スタート地点には{kakou|kakou}。",
+"go": "{kakou|kakou}、行ったー！",
+"finish": "{kakou|kakou}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{kakou|kakou}。"
+}
+},
+{
+"sid": "76561198951831402",
+"name": "Rayfassler9003",
+"lines": {
+"join": "{Rayfassler9003|Rayfassler}の走りを見てみましょう。",
+"start": "さあ、{Rayfassler9003|Rayfassler}、スタートを待ちます。",
+"go": "{Rayfassler9003|Rayfassler}、スタート！",
+"finish": "{Rayfassler9003|Rayfassler}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{Rayfassler9003|Rayfassler}。"
+}
+},
+{
+"sid": "76561198689489139",
+"name": "Peujas",
+"lines": {
+"join": "{Peujas|Peujas}の走りを見てみましょう。",
+"start": "さあ、{Peujas|Peujas}、スタートを待ちます。",
+"go": "{Peujas|Peujas}、スタート！",
+"finish": "さあ{Peujas|Peujas}、ゴールです！",
+"top": "今日のトップは{Peujas|Peujas}です。"
+}
+},
+{
+"sid": "76561198022741281",
+"name": "capic",
+"lines": {
+"join": "{capic|capic}の走りを見てみましょう。",
+"start": "さあ、{capic|capic}、スタートを待ちます。",
+"go": "{capic|capic}が飛び出していきました！",
+"finish": "さあ{capic|capic}、ゴールです！",
+"top": "今日のペースを作っているのは{capic|capic}。"
+}
+},
+{
+"sid": "76561199088187350",
+"name": "sarumatu1135",
+"lines": {
+"join": "さあ、{sarumatu1135|sarumatu}です。",
+"start": "さあ、{sarumatu1135|sarumatu}、スタートを待ちます。",
+"go": "{sarumatu1135|sarumatu}が飛び出していきました！",
+"finish": "{sarumatu1135|sarumatu}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{sarumatu1135|sarumatu}です。"
+}
+},
+{
+"sid": "76561198134284699",
+"name": "dUNDI✌",
+"lines": {
+"join": "ステージ上の{dUNDI✌|Dundi}です。",
+"start": "さあ、{dUNDI✌|Dundi}、スタートを待ちます。",
+"go": "{dUNDI✌|Dundi}が飛び出していきました！",
+"finish": "{dUNDI✌|Dundi}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{dUNDI✌|Dundi}です。"
+}
+},
+{
+"sid": "76561198739470136",
+"name": "G_bonnefis",
+"lines": {
+"join": "ここで{G_bonnefis|fr-FR:G. Bonnefis}に切り替えます。",
+"start": "{G_bonnefis|fr-FR:G. Bonnefis}がスタートラインにつきました。",
+"go": "{G_bonnefis|fr-FR:G. Bonnefis}、スタート！",
+"finish": "{G_bonnefis|fr-FR:G. Bonnefis}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{G_bonnefis|fr-FR:G. Bonnefis}です。"
+}
+},
+{
+"sid": "76561198055010506",
+"name": "DK5",
+"lines": {
+"join": "{DK5|D K Five}の走りを見てみましょう。",
+"start": "さあ、{DK5|D K Five}、スタートを待ちます。",
+"go": "{DK5|D K Five}が飛び出していきました！",
+"finish": "{DK5|D K Five}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{DK5|D K Five}です。"
+}
+},
+{
+"sid": "76561198033416665",
+"name": "TRUMAN=>",
+"lines": {
+"join": "さあ、{TRUMAN=>|Truman}です。",
+"start": "{TRUMAN=>|Truman}がスタートラインにつきました。",
+"go": "{TRUMAN=>|Truman}が飛び出していきました！",
+"finish": "さあ{TRUMAN=>|Truman}、ゴールです！",
+"top": "今日のペースを作っているのは{TRUMAN=>|Truman}。"
+}
+},
+{
+"sid": "76561198018321638",
+"name": "llienzo",
+"lines": {
+"join": "{llienzo|Lienzo}の走りを見てみましょう。",
+"start": "スタート地点には{llienzo|Lienzo}。",
+"go": "{llienzo|Lienzo}、スタート！",
+"finish": "{llienzo|Lienzo}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{llienzo|Lienzo}です。"
+}
+},
+{
+"sid": "76561198001191313",
+"name": "brochloroflight",
+"lines": {
+"join": "ここで{brochloroflight|Bro Chloro Flight}に切り替えます。",
+"start": "さあ、{brochloroflight|Bro Chloro Flight}、スタートを待ちます。",
+"go": "{brochloroflight|Bro Chloro Flight}が飛び出していきました！",
+"finish": "さあ{brochloroflight|Bro Chloro Flight}、ゴールです！",
+"top": "今日のターゲットタイムは{brochloroflight|Bro Chloro Flight}。"
+}
+},
+{
+"sid": "76561199082669027",
+"name": "TNG.henka.andersson",
+"lines": {
+"join": "さあ、{TNG.henka.andersson|sv-SE:Henka Andersson}です。",
+"start": "さあ、{TNG.henka.andersson|sv-SE:Henka Andersson}、スタートを待ちます。",
+"go": "{TNG.henka.andersson|sv-SE:Henka Andersson}、行ったー！",
+"finish": "{TNG.henka.andersson|sv-SE:Henka Andersson}、フィニッシュラインに帰ってきた！",
+"top": "今日のペースを作っているのは{TNG.henka.andersson|sv-SE:Henka Andersson}。"
+}
+},
+{
+"sid": "76561199154889081",
+"name": "XxシロネxX",
+"lines": {
+"join": "{XxシロネxX|XxシロネxX}の様子はどうでしょうか。",
+"start": "さあ、{XxシロネxX|XxシロネxX}、スタートを待ちます。",
+"go": "{XxシロネxX|XxシロネxX}、スタート！",
+"finish": "{XxシロネxX|XxシロネxX}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{XxシロネxX|XxシロネxX}です。"
+}
+},
+{
+"sid": "76561198405538393",
+"name": "Domi64330",
+"lines": {
+"join": "ステージ上の{Domi64330|Domi}です。",
+"start": "スタート地点には{Domi64330|Domi}。",
+"go": "{Domi64330|Domi}、スタート！",
+"finish": "{Domi64330|Domi}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{Domi64330|Domi}。"
+}
+},
+{
+"sid": "76561199188403675",
+"name": "Alessandro Bravi",
+"lines": {
+"join": "ここで{Alessandro Bravi|it-IT:Alessandro Bravi}に切り替えます。",
+"start": "{Alessandro Bravi|it-IT:Alessandro Bravi}がスタートラインにつきました。",
+"go": "{Alessandro Bravi|it-IT:Alessandro Bravi}、スタート！",
+"finish": "さあ{Alessandro Bravi|it-IT:Alessandro Bravi}、ゴールです！",
+"top": "今日のペースを作っているのは{Alessandro Bravi|it-IT:Alessandro Bravi}。"
+}
+},
+{
+"sid": "76561198194030971",
+"name": "Giuseppe Ricci",
+"lines": {
+"join": "{Giuseppe Ricci|it-IT:Giuseppe Ricci}の様子はどうでしょうか。",
+"start": "{Giuseppe Ricci|it-IT:Giuseppe Ricci}がスタートラインにつきました。",
+"go": "{Giuseppe Ricci|it-IT:Giuseppe Ricci}が飛び出していきました！",
+"finish": "{Giuseppe Ricci|it-IT:Giuseppe Ricci}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{Giuseppe Ricci|it-IT:Giuseppe Ricci}。"
+}
+},
+{
+"sid": "76561198042297448",
+"name": "lafollyfamily",
+"lines": {
+"join": "ステージ上の{lafollyfamily|lafollyfamily}です。",
+"start": "さあ、{lafollyfamily|lafollyfamily}、スタートを待ちます。",
+"go": "{lafollyfamily|lafollyfamily}、スタート！",
+"finish": "{lafollyfamily|lafollyfamily}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{lafollyfamily|lafollyfamily}です。"
+}
+},
+{
+"sid": "76561198087666699",
+"name": "Rotary Pop",
+"lines": {
+"join": "{Rotary Pop|Rotary Pop}の様子はどうでしょうか。",
+"start": "さあ、{Rotary Pop|Rotary Pop}、スタートを待ちます。",
+"go": "{Rotary Pop|Rotary Pop}、スタート！",
+"finish": "{Rotary Pop|Rotary Pop}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{Rotary Pop|Rotary Pop}。"
+}
+},
+{
+"sid": "76561198336555807",
+"name": "blackjack04",
+"lines": {
+"join": "ステージ上の{blackjack04|blackjack}です。",
+"start": "さあ、{blackjack04|blackjack}、スタートを待ちます。",
+"go": "{blackjack04|blackjack}、行ったー！",
+"finish": "{blackjack04|blackjack}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{blackjack04|blackjack}です。"
+}
+},
+{
+"sid": "76561199476107351",
+"name": "ats",
+"lines": {
+"join": "ステージ上の{ats|ats}です。",
+"start": "{ats|ats}がスタートラインにつきました。",
+"go": "{ats|ats}、行ったー！",
+"finish": "{ats|ats}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{ats|ats}です。"
+}
+},
+{
+"sid": "76561197979222233",
+"name": "FataL78",
+"lines": {
+"join": "ここで{FataL78|Fatal}に切り替えます。",
+"start": "さあ、{FataL78|Fatal}、スタートを待ちます。",
+"go": "{FataL78|Fatal}、スタート！",
+"finish": "{FataL78|Fatal}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{FataL78|Fatal}。"
+}
+},
+{
+"sid": "76561198118887556",
+"name": "TooSpooki",
+"lines": {
+"join": "{TooSpooki|Too Spooky}の走りを見てみましょう。",
+"start": "スタート地点には{TooSpooki|Too Spooky}。",
+"go": "{TooSpooki|Too Spooky}、スタート！",
+"finish": "{TooSpooki|Too Spooky}がフィニッシュへ！",
+"top": "今日のトップは{TooSpooki|Too Spooky}です。"
+}
+},
+{
+"sid": "76561198158872779",
+"name": "blackbern66",
+"lines": {
+"join": "さあ、{blackbern66|blackbern}です。",
+"start": "{blackbern66|blackbern}がスタートラインにつきました。",
+"go": "{blackbern66|blackbern}、行ったー！",
+"finish": "{blackbern66|blackbern}、フィニッシュラインに帰ってきた！",
+"top": "今日のペースを作っているのは{blackbern66|blackbern}。"
+}
+},
+{
+"sid": "76561198101755235",
+"name": "sbrdn",
+"lines": {
+"join": "{sbrdn|S B R D N}の様子はどうでしょうか。",
+"start": "スタート地点には{sbrdn|S B R D N}。",
+"go": "{sbrdn|S B R D N}、行ったー！",
+"finish": "{sbrdn|S B R D N}、フィニッシュラインに帰ってきた！",
+"top": "今日のペースを作っているのは{sbrdn|S B R D N}。"
+}
+},
+{
+"sid": "76561199387718436",
+"name": "i13791",
+"lines": {
+"join": "さあ、{i13791|i}です。",
+"start": "さあ、{i13791|i}、スタートを待ちます。",
+"go": "{i13791|i}が飛び出していきました！",
+"finish": "{i13791|i}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{i13791|i}。"
+}
+},
+{
+"sid": "76561198796471594",
+"name": "Keenny",
+"lines": {
+"join": "さあ、{Keenny|Keenny}です。",
+"start": "さあ、{Keenny|Keenny}、スタートを待ちます。",
+"go": "{Keenny|Keenny}が飛び出していきました！",
+"finish": "{Keenny|Keenny}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{Keenny|Keenny}。"
+}
+},
+{
+"sid": "76561198116305213",
+"name": "jjcob",
+"lines": {
+"join": "さあ、{jjcob|Jay Cob}です。",
+"start": "{jjcob|Jay Cob}がスタートラインにつきました。",
+"go": "{jjcob|Jay Cob}が飛び出していきました！",
+"finish": "{jjcob|Jay Cob}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{jjcob|Jay Cob}。"
+}
+},
+{
+"sid": "76561198035335383",
+"name": "rallyman92",
+"lines": {
+"join": "{rallyman92|rallyman}の様子はどうでしょうか。",
+"start": "さあ、{rallyman92|rallyman}、スタートを待ちます。",
+"go": "{rallyman92|rallyman}が飛び出していきました！",
+"finish": "さあ{rallyman92|rallyman}、ゴールです！",
+"top": "今日のペースを作っているのは{rallyman92|rallyman}。"
+}
+},
+{
+"sid": "76561199585303418",
+"name": "だ",
+"lines": {
+"join": "{だ|だ}の走りを見てみましょう。",
+"start": "スタート地点には{だ|だ}。",
+"go": "{だ|だ}、スタート！",
+"finish": "さあ{だ|だ}、ゴールです！",
+"top": "首位に立つのは{だ|だ}です。"
+}
+},
+{
+"sid": "76561198257582832",
+"name": "Szőcs Szilárd",
+"lines": {
+"join": "さあ、{Szőcs Szilárd|hu-HU:Szőcs Szilárd}です。",
+"start": "さあ、{Szőcs Szilárd|hu-HU:Szőcs Szilárd}、スタートを待ちます。",
+"go": "{Szőcs Szilárd|hu-HU:Szőcs Szilárd}、スタート！",
+"finish": "さあ{Szőcs Szilárd|hu-HU:Szőcs Szilárd}、ゴールです！",
+"top": "今日のペースを作っているのは{Szőcs Szilárd|hu-HU:Szőcs Szilárd}。"
+}
+},
+{
+"sid": "76561198092970571",
+"name": "ukki999",
+"lines": {
+"join": "ここで{ukki999|ukki}に切り替えます。",
+"start": "さあ、{ukki999|ukki}、スタートを待ちます。",
+"go": "{ukki999|ukki}、行ったー！",
+"finish": "さあ{ukki999|ukki}、ゴールです！",
+"top": "今日のペースを作っているのは{ukki999|ukki}。"
+}
+},
+{
+"sid": "76561198273581348",
+"name": "TNG-AndreasEvoIX",
+"lines": {
+"join": "ここで{TNG-AndreasEvoIX|Andreas Evo Nine}に切り替えます。",
+"start": "スタート地点には{TNG-AndreasEvoIX|Andreas Evo Nine}。",
+"go": "{TNG-AndreasEvoIX|Andreas Evo Nine}、スタート！",
+"finish": "{TNG-AndreasEvoIX|Andreas Evo Nine}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{TNG-AndreasEvoIX|Andreas Evo Nine}。"
+}
+},
+{
+"sid": "76561198081354708",
+"name": "Andrace93",
+"lines": {
+"join": "{Andrace93|Andrace}の走りを見てみましょう。",
+"start": "{Andrace93|Andrace}がスタートラインにつきました。",
+"go": "{Andrace93|Andrace}、行ったー！",
+"finish": "さあ{Andrace93|Andrace}、ゴールです！",
+"top": "首位に立つのは{Andrace93|Andrace}です。"
+}
+},
+{
+"sid": "76561198070100267",
+"name": "Stout",
+"lines": {
+"join": "{Stout|Stout}の走りを見てみましょう。",
+"start": "スタート地点には{Stout|Stout}。",
+"go": "{Stout|Stout}、行ったー！",
+"finish": "{Stout|Stout}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{Stout|Stout}です。"
+}
+},
+{
+"sid": "76561199531396400",
+"name": "Lovely_Takahashi",
+"lines": {
+"join": "{Lovely_Takahashi|Lovely Takahashi}の様子はどうでしょうか。",
+"start": "さあ、{Lovely_Takahashi|Lovely Takahashi}、スタートを待ちます。",
+"go": "{Lovely_Takahashi|Lovely Takahashi}、スタート！",
+"finish": "{Lovely_Takahashi|Lovely Takahashi}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{Lovely_Takahashi|Lovely Takahashi}。"
+}
+},
+{
+"sid": "76561199238311416",
+"name": "MicheleDalDosso",
+"lines": {
+"join": "{MicheleDalDosso|it-IT:Michele Dal Dosso}の走りを見てみましょう。",
+"start": "スタート地点には{MicheleDalDosso|it-IT:Michele Dal Dosso}。",
+"go": "{MicheleDalDosso|it-IT:Michele Dal Dosso}が飛び出していきました！",
+"finish": "さあ{MicheleDalDosso|it-IT:Michele Dal Dosso}、ゴールです！",
+"top": "今日のターゲットタイムは{MicheleDalDosso|it-IT:Michele Dal Dosso}。"
+}
+},
+{
+"sid": "76561198340834027",
+"name": "Heekki",
+"lines": {
+"join": "ここで{Heekki|Heekki}に切り替えます。",
+"start": "スタート地点には{Heekki|Heekki}。",
+"go": "{Heekki|Heekki}、スタート！",
+"finish": "{Heekki|Heekki}がフィニッシュへ！",
+"top": "今日のトップは{Heekki|Heekki}です。"
+}
+},
+{
+"sid": "76561198173002991",
+"name": "mac720131 (FR)",
+"lines": {
+"join": "さあ、{mac720131 (FR)|Mac}です。",
+"start": "{mac720131 (FR)|Mac}がスタートラインにつきました。",
+"go": "{mac720131 (FR)|Mac}、行ったー！",
+"finish": "{mac720131 (FR)|Mac}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{mac720131 (FR)|Mac}です。"
+}
+},
+{
+"sid": "76561198019002579",
+"name": "osiek",
+"lines": {
+"join": "{osiek|osiek}の走りを見てみましょう。",
+"start": "{osiek|osiek}がスタートラインにつきました。",
+"go": "{osiek|osiek}が飛び出していきました！",
+"finish": "{osiek|osiek}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{osiek|osiek}。"
+}
+},
+{
+"sid": "76561198211758531",
+"name": "edk",
+"lines": {
+"join": "ステージ上の{edk|E D K}です。",
+"start": "スタート地点には{edk|E D K}。",
+"go": "{edk|E D K}、行ったー！",
+"finish": "{edk|E D K}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{edk|E D K}。"
+}
+},
+{
+"sid": "76561199860286531",
+"name": "Pedrofff86",
+"lines": {
+"join": "ステージ上の{Pedrofff86|Pedrof}です。",
+"start": "さあ、{Pedrofff86|Pedrof}、スタートを待ちます。",
+"go": "{Pedrofff86|Pedrof}、行ったー！",
+"finish": "{Pedrofff86|Pedrof}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{Pedrofff86|Pedrof}です。"
+}
+},
+{
+"sid": "76561198335160280",
+"name": "Sindaco106",
+"lines": {
+"join": "さあ、{Sindaco106|Sindaco}です。",
+"start": "スタート地点には{Sindaco106|Sindaco}。",
+"go": "{Sindaco106|Sindaco}、スタート！",
+"finish": "{Sindaco106|Sindaco}がフィニッシュへ！",
+"top": "首位に立つのは{Sindaco106|Sindaco}です。"
+}
+},
+{
+"sid": "76561199801532174",
+"name": "takoodori.by.vishop",
+"lines": {
+"join": "{takoodori.by.vishop|takoodori by vishop}の走りを見てみましょう。",
+"start": "{takoodori.by.vishop|takoodori by vishop}がスタートラインにつきました。",
+"go": "{takoodori.by.vishop|takoodori by vishop}、行ったー！",
+"finish": "{takoodori.by.vishop|takoodori by vishop}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{takoodori.by.vishop|takoodori by vishop}です。"
+}
+},
+{
+"sid": "76561199143109611",
+"name": "Erik Tóth",
+"lines": {
+"join": "ステージ上の{Erik Tóth|hu-HU:Erik Tóth}です。",
+"start": "{Erik Tóth|hu-HU:Erik Tóth}がスタートラインにつきました。",
+"go": "{Erik Tóth|hu-HU:Erik Tóth}、行ったー！",
+"finish": "{Erik Tóth|hu-HU:Erik Tóth}がフィニッシュへ！",
+"top": "今日のトップは{Erik Tóth|hu-HU:Erik Tóth}です。"
+}
+},
+{
+"sid": "76561198028686227",
+"name": "João Mendes",
+"lines": {
+"join": "さあ、{João Mendes|pt-PT:João Mendes}です。",
+"start": "スタート地点には{João Mendes|pt-PT:João Mendes}。",
+"go": "{João Mendes|pt-PT:João Mendes}が飛び出していきました！",
+"finish": "{João Mendes|pt-PT:João Mendes}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{João Mendes|pt-PT:João Mendes}。"
+}
+},
+{
+"sid": "76561198044106420",
+"name": "fodorb83",
+"lines": {
+"join": "ここで{fodorb83|hu-HU:Fodor B}に切り替えます。",
+"start": "スタート地点には{fodorb83|hu-HU:Fodor B}。",
+"go": "{fodorb83|hu-HU:Fodor B}、スタート！",
+"finish": "{fodorb83|hu-HU:Fodor B}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{fodorb83|hu-HU:Fodor B}。"
+}
+},
+{
+"sid": "76561198898191509",
+"name": "Simply Pakistani",
+"lines": {
+"join": "ここで{Simply Pakistani|Simply Pakistani}に切り替えます。",
+"start": "さあ、{Simply Pakistani|Simply Pakistani}、スタートを待ちます。",
+"go": "{Simply Pakistani|Simply Pakistani}、スタート！",
+"finish": "{Simply Pakistani|Simply Pakistani}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{Simply Pakistani|Simply Pakistani}。"
+}
+},
+{
+"sid": "76561198023352969",
+"name": "Florian Bonjour",
+"lines": {
+"join": "ステージ上の{Florian Bonjour|fr-FR:Florian Bonjour}です。",
+"start": "さあ、{Florian Bonjour|fr-FR:Florian Bonjour}、スタートを待ちます。",
+"go": "{Florian Bonjour|fr-FR:Florian Bonjour}、行ったー！",
+"finish": "{Florian Bonjour|fr-FR:Florian Bonjour}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{Florian Bonjour|fr-FR:Florian Bonjour}。"
+}
+},
+{
+"sid": "76561199839320354",
+"name": "gaudoux",
+"lines": {
+"join": "{gaudoux|gaudoux}の走りを見てみましょう。",
+"start": "スタート地点には{gaudoux|gaudoux}。",
+"go": "{gaudoux|gaudoux}、行ったー！",
+"finish": "{gaudoux|gaudoux}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{gaudoux|gaudoux}。"
+}
+},
+{
+"sid": "76561199802768802",
+"name": "Trinitr000",
+"lines": {
+"join": "{Trinitr000|Trinitr}の様子はどうでしょうか。",
+"start": "{Trinitr000|Trinitr}がスタートラインにつきました。",
+"go": "{Trinitr000|Trinitr}が飛び出していきました！",
+"finish": "さあ{Trinitr000|Trinitr}、ゴールです！",
+"top": "今日のターゲットタイムは{Trinitr000|Trinitr}。"
+}
+},
+{
+"sid": "76561198149069273",
+"name": "Perczel",
+"lines": {
+"join": "{Perczel|Perczel}の走りを見てみましょう。",
+"start": "スタート地点には{Perczel|Perczel}。",
+"go": "{Perczel|Perczel}、スタート！",
+"finish": "{Perczel|Perczel}がフィニッシュへ！",
+"top": "今日のトップは{Perczel|Perczel}です。"
+}
+},
+{
+"sid": "76561198016331172",
+"name": "Balas1991",
+"lines": {
+"join": "{Balas1991|Balas}の様子はどうでしょうか。",
+"start": "さあ、{Balas1991|Balas}、スタートを待ちます。",
+"go": "{Balas1991|Balas}が飛び出していきました！",
+"finish": "{Balas1991|Balas}がフィニッシュへ！",
+"top": "首位に立つのは{Balas1991|Balas}です。"
+}
+},
+{
+"sid": "76561198079238861",
+"name": "g.nerny",
+"lines": {
+"join": "ここで{g.nerny|G. Nerny}に切り替えます。",
+"start": "{g.nerny|G. Nerny}がスタートラインにつきました。",
+"go": "{g.nerny|G. Nerny}、行ったー！",
+"finish": "{g.nerny|G. Nerny}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{g.nerny|G. Nerny}です。"
+}
+},
+{
+"sid": "76561198353714570",
+"name": "Kvikkinen-58",
+"lines": {
+"join": "ここで{Kvikkinen-58|Kvikkinen}に切り替えます。",
+"start": "さあ、{Kvikkinen-58|Kvikkinen}、スタートを待ちます。",
+"go": "{Kvikkinen-58|Kvikkinen}、行ったー！",
+"finish": "{Kvikkinen-58|Kvikkinen}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{Kvikkinen-58|Kvikkinen}。"
+}
+},
+{
+"sid": "76561198091677290",
+"name": "Mikakinen",
+"lines": {
+"join": "さあ、{Mikakinen|Mikakinen}です。",
+"start": "{Mikakinen|Mikakinen}がスタートラインにつきました。",
+"go": "{Mikakinen|Mikakinen}、スタート！",
+"finish": "さあ{Mikakinen|Mikakinen}、ゴールです！",
+"top": "首位に立つのは{Mikakinen|Mikakinen}です。"
+}
+},
+{
+"sid": "76561198242147862",
+"name": "[SRR] F R L T E ☆",
+"lines": {
+"join": "{[SRR] F R L T E ☆|F R L T E}の様子はどうでしょうか。",
+"start": "さあ、{[SRR] F R L T E ☆|F R L T E}、スタートを待ちます。",
+"go": "{[SRR] F R L T E ☆|F R L T E}、行ったー！",
+"finish": "{[SRR] F R L T E ☆|F R L T E}がフィニッシュへ！",
+"top": "今日のトップは{[SRR] F R L T E ☆|F R L T E}です。"
+}
+},
+{
+"sid": "76561198080896120",
+"name": "Nikolaj",
+"lines": {
+"join": "ステージ上の{Nikolaj|Nikolaj}です。",
+"start": "さあ、{Nikolaj|Nikolaj}、スタートを待ちます。",
+"go": "{Nikolaj|Nikolaj}、行ったー！",
+"finish": "{Nikolaj|Nikolaj}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{Nikolaj|Nikolaj}。"
+}
+},
+{
+"sid": "76561199466070344",
+"name": "Mitria84 -DS3K-",
+"lines": {
+"join": "さあ、{Mitria84 -DS3K-|Mitria}です。",
+"start": "{Mitria84 -DS3K-|Mitria}がスタートラインにつきました。",
+"go": "{Mitria84 -DS3K-|Mitria}、スタート！",
+"finish": "{Mitria84 -DS3K-|Mitria}がフィニッシュへ！",
+"top": "首位に立つのは{Mitria84 -DS3K-|Mitria}です。"
+}
+},
+{
+"sid": "76561198085846118",
+"name": "eskro",
+"lines": {
+"join": "{eskro|eskro}の様子はどうでしょうか。",
+"start": "スタート地点には{eskro|eskro}。",
+"go": "{eskro|eskro}、スタート！",
+"finish": "さあ{eskro|eskro}、ゴールです！",
+"top": "今日のトップは{eskro|eskro}です。"
+}
+},
+{
+"sid": "76561198631364315",
+"name": "Keny97410",
+"lines": {
+"join": "さあ、{Keny97410|Keny}です。",
+"start": "さあ、{Keny97410|Keny}、スタートを待ちます。",
+"go": "{Keny97410|Keny}、スタート！",
+"finish": "{Keny97410|Keny}がフィニッシュへ！",
+"top": "首位に立つのは{Keny97410|Keny}です。"
+}
+},
+{
+"sid": "76561198063507958",
+"name": "TNG-DeliveRRy",
+"lines": {
+"join": "{TNG-DeliveRRy|Delivery}の様子はどうでしょうか。",
+"start": "{TNG-DeliveRRy|Delivery}がスタートラインにつきました。",
+"go": "{TNG-DeliveRRy|Delivery}、スタート！",
+"finish": "さあ{TNG-DeliveRRy|Delivery}、ゴールです！",
+"top": "今日のトップは{TNG-DeliveRRy|Delivery}です。"
+}
+},
+{
+"sid": "76561198073600781",
+"name": "Stefano Curatola",
+"lines": {
+"join": "ステージ上の{Stefano Curatola|it-IT:Stefano Curatola}です。",
+"start": "スタート地点には{Stefano Curatola|it-IT:Stefano Curatola}。",
+"go": "{Stefano Curatola|it-IT:Stefano Curatola}、行ったー！",
+"finish": "{Stefano Curatola|it-IT:Stefano Curatola}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{Stefano Curatola|it-IT:Stefano Curatola}。"
+}
+},
+{
+"sid": "76561198858432575",
+"name": "Terunen",
+"lines": {
+"join": "ステージ上の{Terunen|Terunen}です。",
+"start": "スタート地点には{Terunen|Terunen}。",
+"go": "{Terunen|Terunen}、行ったー！",
+"finish": "さあ{Terunen|Terunen}、ゴールです！",
+"top": "首位に立つのは{Terunen|Terunen}です。"
+}
+},
+{
+"sid": "76561198824572882",
+"name": "Skofic",
+"lines": {
+"join": "{Skofic|Skofic}の様子はどうでしょうか。",
+"start": "さあ、{Skofic|Skofic}、スタートを待ちます。",
+"go": "{Skofic|Skofic}、行ったー！",
+"finish": "{Skofic|Skofic}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{Skofic|Skofic}。"
+}
+},
+{
+"sid": "76561199471844514",
+"name": "nyasubi",
+"lines": {
+"join": "ステージ上の{nyasubi|nyasubi}です。",
+"start": "{nyasubi|nyasubi}がスタートラインにつきました。",
+"go": "{nyasubi|nyasubi}が飛び出していきました！",
+"finish": "{nyasubi|nyasubi}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{nyasubi|nyasubi}です。"
+}
+},
+{
+"sid": "76561198720142813",
+"name": "blueberry_23",
+"lines": {
+"join": "{blueberry_23|blueberry}の走りを見てみましょう。",
+"start": "{blueberry_23|blueberry}がスタートラインにつきました。",
+"go": "{blueberry_23|blueberry}が飛び出していきました！",
+"finish": "{blueberry_23|blueberry}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{blueberry_23|blueberry}です。"
+}
+},
+{
+"sid": "76561198005211985",
+"name": "touno71",
+"lines": {
+"join": "ステージ上の{touno71|touno}です。",
+"start": "{touno71|touno}がスタートラインにつきました。",
+"go": "{touno71|touno}、行ったー！",
+"finish": "さあ{touno71|touno}、ゴールです！",
+"top": "首位に立つのは{touno71|touno}です。"
+}
+},
+{
+"sid": "76561198278617929",
+"name": "7Rital3",
+"lines": {
+"join": "ステージ上の{7Rital3|Rital}です。",
+"start": "さあ、{7Rital3|Rital}、スタートを待ちます。",
+"go": "{7Rital3|Rital}が飛び出していきました！",
+"finish": "さあ{7Rital3|Rital}、ゴールです！",
+"top": "今日のトップは{7Rital3|Rital}です。"
+}
+},
+{
+"sid": "76561199549779610",
+"name": "BVRAlexN16",
+"lines": {
+"join": "{BVRAlexN16|Alex N}の走りを見てみましょう。",
+"start": "スタート地点には{BVRAlexN16|Alex N}。",
+"go": "{BVRAlexN16|Alex N}が飛び出していきました！",
+"finish": "さあ{BVRAlexN16|Alex N}、ゴールです！",
+"top": "今日のペースを作っているのは{BVRAlexN16|Alex N}。"
+}
+},
+{
+"sid": "76561198830217170",
+"name": "Lilian7688",
+"lines": {
+"join": "{Lilian7688|Lilian}の様子はどうでしょうか。",
+"start": "{Lilian7688|Lilian}がスタートラインにつきました。",
+"go": "{Lilian7688|Lilian}、スタート！",
+"finish": "{Lilian7688|Lilian}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{Lilian7688|Lilian}。"
+}
+},
+{
+"sid": "76561198007451327",
+"name": "Bitto69",
+"lines": {
+"join": "さあ、{Bitto69|Bitto}です。",
+"start": "さあ、{Bitto69|Bitto}、スタートを待ちます。",
+"go": "{Bitto69|Bitto}が飛び出していきました！",
+"finish": "{Bitto69|Bitto}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{Bitto69|Bitto}。"
+}
+},
+{
+"sid": "76561199771353750",
+"name": "CORSICANEN",
+"lines": {
+"join": "ステージ上の{CORSICANEN|Corsicanen}です。",
+"start": "さあ、{CORSICANEN|Corsicanen}、スタートを待ちます。",
+"go": "{CORSICANEN|Corsicanen}、行ったー！",
+"finish": "{CORSICANEN|Corsicanen}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{CORSICANEN|Corsicanen}。"
+}
+},
+{
+"sid": "76561198964430333",
+"name": "orumas350",
+"lines": {
+"join": "{orumas350|orumas}の走りを見てみましょう。",
+"start": "{orumas350|orumas}がスタートラインにつきました。",
+"go": "{orumas350|orumas}、スタート！",
+"finish": "さあ{orumas350|orumas}、ゴールです！",
+"top": "今日のターゲットタイムは{orumas350|orumas}。"
+}
+},
+{
+"sid": "76561198119660567",
+"name": "minusLipton",
+"lines": {
+"join": "ステージ上の{minusLipton|minus Lipton}です。",
+"start": "{minusLipton|minus Lipton}がスタートラインにつきました。",
+"go": "{minusLipton|minus Lipton}が飛び出していきました！",
+"finish": "{minusLipton|minus Lipton}がフィニッシュへ！",
+"top": "今日のトップは{minusLipton|minus Lipton}です。"
+}
+},
+{
+"sid": "76561198315767356",
+"name": "2K is garbage",
+"lines": {
+"join": "さあ、{2K is garbage|Two K is garbage}です。",
+"start": "スタート地点には{2K is garbage|Two K is garbage}。",
+"go": "{2K is garbage|Two K is garbage}、スタート！",
+"finish": "{2K is garbage|Two K is garbage}、フィニッシュラインに帰ってきた！",
+"top": "今日のペースを作っているのは{2K is garbage|Two K is garbage}。"
+}
+},
+{
+"sid": "76561198723128790",
+"name": "gillouze",
+"lines": {
+"join": "{gillouze|gillouze}の様子はどうでしょうか。",
+"start": "さあ、{gillouze|gillouze}、スタートを待ちます。",
+"go": "{gillouze|gillouze}、行ったー！",
+"finish": "さあ{gillouze|gillouze}、ゴールです！",
+"top": "今日のターゲットタイムは{gillouze|gillouze}。"
+}
+},
+{
+"sid": "76561199831367345",
+"name": "Sacha Vandernorth",
+"lines": {
+"join": "さあ、{Sacha Vandernorth|fr-FR:Sacha Vandernorth}です。",
+"start": "さあ、{Sacha Vandernorth|fr-FR:Sacha Vandernorth}、スタートを待ちます。",
+"go": "{Sacha Vandernorth|fr-FR:Sacha Vandernorth}、スタート！",
+"finish": "{Sacha Vandernorth|fr-FR:Sacha Vandernorth}、フィニッシュラインに帰ってきた！",
+"top": "今日のペースを作っているのは{Sacha Vandernorth|fr-FR:Sacha Vandernorth}。"
+}
+},
+{
+"sid": "76561198148077465",
+"name": "Jules67",
+"lines": {
+"join": "ステージ上の{Jules67|Jules}です。",
+"start": "{Jules67|Jules}がスタートラインにつきました。",
+"go": "{Jules67|Jules}が飛び出していきました！",
+"finish": "さあ{Jules67|Jules}、ゴールです！",
+"top": "今日のターゲットタイムは{Jules67|Jules}。"
+}
+},
+{
+"sid": "76561198960341372",
+"name": "Shooka",
+"lines": {
+"join": "ここで{Shooka|Shooka}に切り替えます。",
+"start": "スタート地点には{Shooka|Shooka}。",
+"go": "{Shooka|Shooka}、行ったー！",
+"finish": "さあ{Shooka|Shooka}、ゴールです！",
+"top": "首位に立つのは{Shooka|Shooka}です。"
+}
+},
+{
+"sid": "76561198009772522",
+"name": "Gerraym",
+"lines": {
+"join": "さあ、{Gerraym|Gerraym}です。",
+"start": "さあ、{Gerraym|Gerraym}、スタートを待ちます。",
+"go": "{Gerraym|Gerraym}が飛び出していきました！",
+"finish": "さあ{Gerraym|Gerraym}、ゴールです！",
+"top": "今日のペースを作っているのは{Gerraym|Gerraym}。"
+}
+},
+{
+"sid": "76561199696225062",
+"name": "kumapapa",
+"lines": {
+"join": "{kumapapa|kumapapa}の様子はどうでしょうか。",
+"start": "スタート地点には{kumapapa|kumapapa}。",
+"go": "{kumapapa|kumapapa}、行ったー！",
+"finish": "{kumapapa|kumapapa}がフィニッシュへ！",
+"top": "今日のトップは{kumapapa|kumapapa}です。"
+}
+},
+{
+"sid": "76561198067566753",
+"name": "gomtvasi",
+"lines": {
+"join": "{gomtvasi|gomtvasi}の走りを見てみましょう。",
+"start": "{gomtvasi|gomtvasi}がスタートラインにつきました。",
+"go": "{gomtvasi|gomtvasi}が飛び出していきました！",
+"finish": "{gomtvasi|gomtvasi}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{gomtvasi|gomtvasi}。"
+}
+},
+{
+"sid": "76561199065956776",
+"name": "3 TS AlexRallySim",
+"lines": {
+"join": "ステージ上の{3 TS AlexRallySim|Alex Rally Sim}です。",
+"start": "{3 TS AlexRallySim|Alex Rally Sim}がスタートラインにつきました。",
+"go": "{3 TS AlexRallySim|Alex Rally Sim}、スタート！",
+"finish": "{3 TS AlexRallySim|Alex Rally Sim}、フィニッシュラインに帰ってきた！",
+"top": "今日のペースを作っているのは{3 TS AlexRallySim|Alex Rally Sim}。"
+}
+},
+{
+"sid": "76561199877456273",
+"name": "dolencsics",
+"lines": {
+"join": "さあ、{dolencsics|dolencsics}です。",
+"start": "さあ、{dolencsics|dolencsics}、スタートを待ちます。",
+"go": "{dolencsics|dolencsics}、行ったー！",
+"finish": "さあ{dolencsics|dolencsics}、ゴールです！",
+"top": "首位に立つのは{dolencsics|dolencsics}です。"
+}
+},
+{
+"sid": "76561198189771450",
+"name": "Blu510",
+"lines": {
+"join": "ステージ上の{Blu510|Blu}です。",
+"start": "{Blu510|Blu}がスタートラインにつきました。",
+"go": "{Blu510|Blu}、スタート！",
+"finish": "{Blu510|Blu}、フィニッシュラインに帰ってきた！",
+"top": "今日のペースを作っているのは{Blu510|Blu}。"
+}
+},
+{
+"sid": "76561198107151163",
+"name": "TIMO",
+"lines": {
+"join": "{TIMO|Timo}の走りを見てみましょう。",
+"start": "スタート地点には{TIMO|Timo}。",
+"go": "{TIMO|Timo}、行ったー！",
+"finish": "{TIMO|Timo}、フィニッシュラインに帰ってきた！",
+"top": "今日のペースを作っているのは{TIMO|Timo}。"
+}
+},
+{
+"sid": "76561199238428532",
+"name": "Ochi344",
+"lines": {
+"join": "ここで{Ochi344|Ochi}に切り替えます。",
+"start": "スタート地点には{Ochi344|Ochi}。",
+"go": "{Ochi344|Ochi}が飛び出していきました！",
+"finish": "{Ochi344|Ochi}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{Ochi344|Ochi}。"
+}
+},
+{
+"sid": "76561198119695457",
+"name": "amama40",
+"lines": {
+"join": "さあ、{amama40|amama}です。",
+"start": "さあ、{amama40|amama}、スタートを待ちます。",
+"go": "{amama40|amama}、行ったー！",
+"finish": "{amama40|amama}がフィニッシュへ！",
+"top": "今日のトップは{amama40|amama}です。"
+}
+},
+{
+"sid": "76561199026091628",
+"name": "akatuki525",
+"lines": {
+"join": "さあ、{akatuki525|akatuki}です。",
+"start": "さあ、{akatuki525|akatuki}、スタートを待ちます。",
+"go": "{akatuki525|akatuki}、スタート！",
+"finish": "{akatuki525|akatuki}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{akatuki525|akatuki}です。"
+}
+},
+{
+"sid": "76561199821064684",
+"name": "julien03490 😁",
+"lines": {
+"join": "{julien03490 😁|fr-FR:Julien}の走りを見てみましょう。",
+"start": "{julien03490 😁|fr-FR:Julien}がスタートラインにつきました。",
+"go": "{julien03490 😁|fr-FR:Julien}が飛び出していきました！",
+"finish": "{julien03490 😁|fr-FR:Julien}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{julien03490 😁|fr-FR:Julien}。"
+}
+},
+{
+"sid": "76561198378365433",
+"name": "Tony Beals",
+"lines": {
+"join": "さあ、{Tony Beals|Tony Beals}です。",
+"start": "さあ、{Tony Beals|Tony Beals}、スタートを待ちます。",
+"go": "{Tony Beals|Tony Beals}、行ったー！",
+"finish": "さあ{Tony Beals|Tony Beals}、ゴールです！",
+"top": "今日のペースを作っているのは{Tony Beals|Tony Beals}。"
+}
+},
+{
+"sid": "76561198110901062",
+"name": "Pippox",
+"lines": {
+"join": "{Pippox|Pippox}の様子はどうでしょうか。",
+"start": "{Pippox|Pippox}がスタートラインにつきました。",
+"go": "{Pippox|Pippox}、スタート！",
+"finish": "{Pippox|Pippox}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{Pippox|Pippox}。"
+}
+},
+{
+"sid": "76561199011819634",
+"name": "♿Hunpsyhoo",
+"lines": {
+"join": "{♿Hunpsyhoo|Hun Psy-hoo}の様子はどうでしょうか。",
+"start": "スタート地点には{♿Hunpsyhoo|Hun Psy-hoo}。",
+"go": "{♿Hunpsyhoo|Hun Psy-hoo}、スタート！",
+"finish": "{♿Hunpsyhoo|Hun Psy-hoo}がフィニッシュへ！",
+"top": "首位に立つのは{♿Hunpsyhoo|Hun Psy-hoo}です。"
+}
+},
+{
+"sid": "76561198182869837",
+"name": "Pee7859",
+"lines": {
+"join": "さあ、{Pee7859|Pee}です。",
+"start": "さあ、{Pee7859|Pee}、スタートを待ちます。",
+"go": "{Pee7859|Pee}が飛び出していきました！",
+"finish": "{Pee7859|Pee}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{Pee7859|Pee}。"
+}
+},
+{
+"sid": "76561198756035135",
+"name": "MICHELEMARCHI",
+"lines": {
+"join": "{MICHELEMARCHI|it-IT:Michele Marchi}の走りを見てみましょう。",
+"start": "{MICHELEMARCHI|it-IT:Michele Marchi}がスタートラインにつきました。",
+"go": "{MICHELEMARCHI|it-IT:Michele Marchi}が飛び出していきました！",
+"finish": "{MICHELEMARCHI|it-IT:Michele Marchi}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{MICHELEMARCHI|it-IT:Michele Marchi}。"
+}
+},
+{
+"sid": "76561198174874493",
+"name": "Mushroom-psy",
+"lines": {
+"join": "ステージ上の{Mushroom-psy|Mushroom Psy}です。",
+"start": "さあ、{Mushroom-psy|Mushroom Psy}、スタートを待ちます。",
+"go": "{Mushroom-psy|Mushroom Psy}、スタート！",
+"finish": "さあ{Mushroom-psy|Mushroom Psy}、ゴールです！",
+"top": "今日のターゲットタイムは{Mushroom-psy|Mushroom Psy}。"
+}
+},
+{
+"sid": "76561197992453895",
+"name": "Lasco",
+"lines": {
+"join": "ここで{Lasco|Lasco}に切り替えます。",
+"start": "{Lasco|Lasco}がスタートラインにつきました。",
+"go": "{Lasco|Lasco}、行ったー！",
+"finish": "{Lasco|Lasco}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{Lasco|Lasco}です。"
+}
+},
+{
+"sid": "76561198017418051",
+"name": "franki",
+"lines": {
+"join": "{franki|franki}の走りを見てみましょう。",
+"start": "{franki|franki}がスタートラインにつきました。",
+"go": "{franki|franki}、スタート！",
+"finish": "さあ{franki|franki}、ゴールです！",
+"top": "首位に立つのは{franki|franki}です。"
+}
+},
+{
+"sid": "76561198136043920",
+"name": "Szegedi",
+"lines": {
+"join": "{Szegedi|Szegedi}の様子はどうでしょうか。",
+"start": "さあ、{Szegedi|Szegedi}、スタートを待ちます。",
+"go": "{Szegedi|Szegedi}が飛び出していきました！",
+"finish": "{Szegedi|Szegedi}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{Szegedi|Szegedi}。"
+}
+},
+{
+"sid": "76561198279114146",
+"name": "Benedetti G.",
+"lines": {
+"join": "ここで{Benedetti G.|it-IT:Benedetti G.}に切り替えます。",
+"start": "{Benedetti G.|it-IT:Benedetti G.}がスタートラインにつきました。",
+"go": "{Benedetti G.|it-IT:Benedetti G.}が飛び出していきました！",
+"finish": "{Benedetti G.|it-IT:Benedetti G.}がフィニッシュへ！",
+"top": "首位に立つのは{Benedetti G.|it-IT:Benedetti G.}です。"
+}
+},
+{
+"sid": "76561198908391465",
+"name": "Larudo",
+"lines": {
+"join": "さあ、{Larudo|Larudo}です。",
+"start": "さあ、{Larudo|Larudo}、スタートを待ちます。",
+"go": "{Larudo|Larudo}が飛び出していきました！",
+"finish": "{Larudo|Larudo}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{Larudo|Larudo}。"
+}
+},
+{
+"sid": "76561198017121850",
+"name": "keitaboo2000",
+"lines": {
+"join": "ステージ上の{keitaboo2000|keitaboo}です。",
+"start": "{keitaboo2000|keitaboo}がスタートラインにつきました。",
+"go": "{keitaboo2000|keitaboo}が飛び出していきました！",
+"finish": "{keitaboo2000|keitaboo}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{keitaboo2000|keitaboo}。"
+}
+},
+{
+"sid": "76561198052984916",
+"name": "falconitage",
+"lines": {
+"join": "さあ、{falconitage|falconitage}です。",
+"start": "スタート地点には{falconitage|falconitage}。",
+"go": "{falconitage|falconitage}、スタート！",
+"finish": "{falconitage|falconitage}がフィニッシュへ！",
+"top": "首位に立つのは{falconitage|falconitage}です。"
+}
+},
+{
+"sid": "76561198091361530",
+"name": "Suchecki",
+"lines": {
+"join": "{Suchecki|Suchecki}の様子はどうでしょうか。",
+"start": "さあ、{Suchecki|Suchecki}、スタートを待ちます。",
+"go": "{Suchecki|Suchecki}、行ったー！",
+"finish": "{Suchecki|Suchecki}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{Suchecki|Suchecki}。"
+}
+},
+{
+"sid": "76561197976431657",
+"name": "EL GWAK",
+"lines": {
+"join": "ここで{EL GWAK|El Gwak}に切り替えます。",
+"start": "スタート地点には{EL GWAK|El Gwak}。",
+"go": "{EL GWAK|El Gwak}が飛び出していきました！",
+"finish": "{EL GWAK|El Gwak}がフィニッシュへ！",
+"top": "今日のトップは{EL GWAK|El Gwak}です。"
+}
+},
+{
+"sid": "76561198349411368",
+"name": "mitsukan",
+"lines": {
+"join": "ステージ上の{mitsukan|mitsukan}です。",
+"start": "さあ、{mitsukan|mitsukan}、スタートを待ちます。",
+"go": "{mitsukan|mitsukan}が飛び出していきました！",
+"finish": "{mitsukan|mitsukan}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{mitsukan|mitsukan}です。"
+}
+},
+{
+"sid": "76561199018233529",
+"name": "KH",
+"lines": {
+"join": "{KH|K H}の走りを見てみましょう。",
+"start": "スタート地点には{KH|K H}。",
+"go": "{KH|K H}、行ったー！",
+"finish": "{KH|K H}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{KH|K H}です。"
+}
+},
+{
+"sid": "76561197973668394",
+"name": "Shafha",
+"lines": {
+"join": "{Shafha|Shafha}の様子はどうでしょうか。",
+"start": "さあ、{Shafha|Shafha}、スタートを待ちます。",
+"go": "{Shafha|Shafha}が飛び出していきました！",
+"finish": "さあ{Shafha|Shafha}、ゴールです！",
+"top": "今日のペースを作っているのは{Shafha|Shafha}。"
+}
+},
+{
+"sid": "76561198097387868",
+"name": "MorNik_79",
+"lines": {
+"join": "{MorNik_79|Mornik}の走りを見てみましょう。",
+"start": "{MorNik_79|Mornik}がスタートラインにつきました。",
+"go": "{MorNik_79|Mornik}が飛び出していきました！",
+"finish": "{MorNik_79|Mornik}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{MorNik_79|Mornik}です。"
+}
+},
+{
+"sid": "76561199550331745",
+"name": "simonederi1973",
+"lines": {
+"join": "さあ、{simonederi1973|it-IT:Simone Deri}です。",
+"start": "{simonederi1973|it-IT:Simone Deri}がスタートラインにつきました。",
+"go": "{simonederi1973|it-IT:Simone Deri}、スタート！",
+"finish": "さあ{simonederi1973|it-IT:Simone Deri}、ゴールです！",
+"top": "今日のターゲットタイムは{simonederi1973|it-IT:Simone Deri}。"
+}
+},
+{
+"sid": "76561198084268449",
+"name": "Capn Scrub",
+"lines": {
+"join": "{Capn Scrub|Cap'n Scrub}の走りを見てみましょう。",
+"start": "さあ、{Capn Scrub|Cap'n Scrub}、スタートを待ちます。",
+"go": "{Capn Scrub|Cap'n Scrub}、スタート！",
+"finish": "さあ{Capn Scrub|Cap'n Scrub}、ゴールです！",
+"top": "今日のトップは{Capn Scrub|Cap'n Scrub}です。"
+}
+},
+{
+"sid": "76561198147042076",
+"name": "Ballaround",
+"lines": {
+"join": "ここで{Ballaround|Ballaround}に切り替えます。",
+"start": "スタート地点には{Ballaround|Ballaround}。",
+"go": "{Ballaround|Ballaround}、スタート！",
+"finish": "{Ballaround|Ballaround}がフィニッシュへ！",
+"top": "今日のトップは{Ballaround|Ballaround}です。"
+}
+},
+{
+"sid": "76561198074699959",
+"name": "Flomarseillai",
+"lines": {
+"join": "{Flomarseillai|fr-FR:Flo Marseillais}の走りを見てみましょう。",
+"start": "スタート地点には{Flomarseillai|fr-FR:Flo Marseillais}。",
+"go": "{Flomarseillai|fr-FR:Flo Marseillais}、行ったー！",
+"finish": "さあ{Flomarseillai|fr-FR:Flo Marseillais}、ゴールです！",
+"top": "今日のトップは{Flomarseillai|fr-FR:Flo Marseillais}です。"
+}
+},
+{
+"sid": "76561197980831214",
+"name": "Bandit66",
+"lines": {
+"join": "{Bandit66|Bandit}の走りを見てみましょう。",
+"start": "{Bandit66|Bandit}がスタートラインにつきました。",
+"go": "{Bandit66|Bandit}、行ったー！",
+"finish": "{Bandit66|Bandit}がフィニッシュへ！",
+"top": "首位に立つのは{Bandit66|Bandit}です。"
+}
+},
+{
+"sid": "76561199569645681",
+"name": "Kocek1994",
+"lines": {
+"join": "さあ、{Kocek1994|Kocek}です。",
+"start": "スタート地点には{Kocek1994|Kocek}。",
+"go": "{Kocek1994|Kocek}が飛び出していきました！",
+"finish": "{Kocek1994|Kocek}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{Kocek1994|Kocek}。"
+}
+},
+{
+"sid": "76561199537380457",
+"name": "toku7523",
+"lines": {
+"join": "さあ、{toku7523|toku}です。",
+"start": "スタート地点には{toku7523|toku}。",
+"go": "{toku7523|toku}が飛び出していきました！",
+"finish": "{toku7523|toku}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{toku7523|toku}。"
+}
+},
+{
+"sid": "76561199090476363",
+"name": "AlsaMotorsport68",
+"lines": {
+"join": "ステージ上の{AlsaMotorsport68|Alsa Motorsport}です。",
+"start": "さあ、{AlsaMotorsport68|Alsa Motorsport}、スタートを待ちます。",
+"go": "{AlsaMotorsport68|Alsa Motorsport}、スタート！",
+"finish": "{AlsaMotorsport68|Alsa Motorsport}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{AlsaMotorsport68|Alsa Motorsport}。"
+}
+},
+{
+"sid": "76561198150602470",
+"name": "Rafa Iglesias",
+"lines": {
+"join": "{Rafa Iglesias|es-ES:Rafa Iglesias}の走りを見てみましょう。",
+"start": "さあ、{Rafa Iglesias|es-ES:Rafa Iglesias}、スタートを待ちます。",
+"go": "{Rafa Iglesias|es-ES:Rafa Iglesias}、スタート！",
+"finish": "{Rafa Iglesias|es-ES:Rafa Iglesias}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{Rafa Iglesias|es-ES:Rafa Iglesias}。"
+}
+},
+{
+"sid": "76561198119282322",
+"name": "Alain280",
+"lines": {
+"join": "ここで{Alain280|Alain}に切り替えます。",
+"start": "{Alain280|Alain}がスタートラインにつきました。",
+"go": "{Alain280|Alain}、スタート！",
+"finish": "{Alain280|Alain}がフィニッシュへ！",
+"top": "今日のトップは{Alain280|Alain}です。"
+}
+},
+{
+"sid": "76561198211450184",
+"name": "ardechois 07",
+"lines": {
+"join": "ここで{ardechois 07|fr-FR:Ardéchois}に切り替えます。",
+"start": "スタート地点には{ardechois 07|fr-FR:Ardéchois}。",
+"go": "{ardechois 07|fr-FR:Ardéchois}、行ったー！",
+"finish": "{ardechois 07|fr-FR:Ardéchois}がフィニッシュへ！",
+"top": "首位に立つのは{ardechois 07|fr-FR:Ardéchois}です。"
+}
+},
+{
+"sid": "76561198839834070",
+"name": "SCOMPIGLIO 73",
+"lines": {
+"join": "{SCOMPIGLIO 73|it-IT:Scompiglio}の走りを見てみましょう。",
+"start": "{SCOMPIGLIO 73|it-IT:Scompiglio}がスタートラインにつきました。",
+"go": "{SCOMPIGLIO 73|it-IT:Scompiglio}、スタート！",
+"finish": "{SCOMPIGLIO 73|it-IT:Scompiglio}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{SCOMPIGLIO 73|it-IT:Scompiglio}。"
+}
+},
+{
+"sid": "76561198962368931",
+"name": "kizaminegi",
+"lines": {
+"join": "さあ、{kizaminegi|kizaminegi}です。",
+"start": "{kizaminegi|kizaminegi}がスタートラインにつきました。",
+"go": "{kizaminegi|kizaminegi}、行ったー！",
+"finish": "さあ{kizaminegi|kizaminegi}、ゴールです！",
+"top": "今日のトップは{kizaminegi|kizaminegi}です。"
+}
+},
+{
+"sid": "76561198177322594",
+"name": "VendettaHUN",
+"lines": {
+"join": "さあ、{VendettaHUN|Vendetta Hun}です。",
+"start": "スタート地点には{VendettaHUN|Vendetta Hun}。",
+"go": "{VendettaHUN|Vendetta Hun}、行ったー！",
+"finish": "{VendettaHUN|Vendetta Hun}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{VendettaHUN|Vendetta Hun}。"
+}
+},
+{
+"sid": "76561198889816151",
+"name": "Mirai Asahina",
+"lines": {
+"join": "{Mirai Asahina|Mirai Asahina}の走りを見てみましょう。",
+"start": "{Mirai Asahina|Mirai Asahina}がスタートラインにつきました。",
+"go": "{Mirai Asahina|Mirai Asahina}、スタート！",
+"finish": "{Mirai Asahina|Mirai Asahina}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{Mirai Asahina|Mirai Asahina}。"
+}
+},
+{
+"sid": "76561198067021989",
+"name": "Curly",
+"lines": {
+"join": "{Curly|Curly}の走りを見てみましょう。",
+"start": "{Curly|Curly}がスタートラインにつきました。",
+"go": "{Curly|Curly}、行ったー！",
+"finish": "さあ{Curly|Curly}、ゴールです！",
+"top": "首位に立つのは{Curly|Curly}です。"
+}
+},
+{
+"sid": "76561199815722830",
+"name": "Arnaud21230gt",
+"lines": {
+"join": "ステージ上の{Arnaud21230gt|fr-FR:Arnaud}です。",
+"start": "{Arnaud21230gt|fr-FR:Arnaud}がスタートラインにつきました。",
+"go": "{Arnaud21230gt|fr-FR:Arnaud}、行ったー！",
+"finish": "{Arnaud21230gt|fr-FR:Arnaud}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{Arnaud21230gt|fr-FR:Arnaud}。"
+}
+},
+{
+"sid": "76561198123830094",
+"name": "fredericforny",
+"lines": {
+"join": "ステージ上の{fredericforny|fr-FR:Frédéric Forny}です。",
+"start": "{fredericforny|fr-FR:Frédéric Forny}がスタートラインにつきました。",
+"go": "{fredericforny|fr-FR:Frédéric Forny}が飛び出していきました！",
+"finish": "さあ{fredericforny|fr-FR:Frédéric Forny}、ゴールです！",
+"top": "今日のターゲットタイムは{fredericforny|fr-FR:Frédéric Forny}。"
+}
+},
+{
+"sid": "76561199290600817",
+"name": "tsuyoshi42jp",
+"lines": {
+"join": "ステージ上の{tsuyoshi42jp|Tsuyoshi}です。",
+"start": "スタート地点には{tsuyoshi42jp|Tsuyoshi}。",
+"go": "{tsuyoshi42jp|Tsuyoshi}、行ったー！",
+"finish": "{tsuyoshi42jp|Tsuyoshi}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{tsuyoshi42jp|Tsuyoshi}です。"
+}
+},
+{
+"sid": "76561198152974343",
+"name": "ルカシェンコ",
+"lines": {
+"join": "ここで{ルカシェンコ|ルカシェンコ}に切り替えます。",
+"start": "さあ、{ルカシェンコ|ルカシェンコ}、スタートを待ちます。",
+"go": "{ルカシェンコ|ルカシェンコ}、スタート！",
+"finish": "さあ{ルカシェンコ|ルカシェンコ}、ゴールです！",
+"top": "首位に立つのは{ルカシェンコ|ルカシェンコ}です。"
+}
+},
+{
+"sid": "76561199015810978",
+"name": "kazuk0614",
+"lines": {
+"join": "ステージ上の{kazuk0614|Kazuk}です。",
+"start": "スタート地点には{kazuk0614|Kazuk}。",
+"go": "{kazuk0614|Kazuk}、行ったー！",
+"finish": "{kazuk0614|Kazuk}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{kazuk0614|Kazuk}です。"
+}
+},
+{
+"sid": "76561199220570647",
+"name": "Frite_Pas_Cuite",
+"lines": {
+"join": "{Frite_Pas_Cuite|fr-FR:Frite Pas Cuite}の走りを見てみましょう。",
+"start": "スタート地点には{Frite_Pas_Cuite|fr-FR:Frite Pas Cuite}。",
+"go": "{Frite_Pas_Cuite|fr-FR:Frite Pas Cuite}、行ったー！",
+"finish": "さあ{Frite_Pas_Cuite|fr-FR:Frite Pas Cuite}、ゴールです！",
+"top": "今日のターゲットタイムは{Frite_Pas_Cuite|fr-FR:Frite Pas Cuite}。"
+}
+},
+{
+"sid": "76561198007388711",
+"name": "PickNickCz",
+"lines": {
+"join": "{PickNickCz|Picknick C Z}の様子はどうでしょうか。",
+"start": "さあ、{PickNickCz|Picknick C Z}、スタートを待ちます。",
+"go": "{PickNickCz|Picknick C Z}が飛び出していきました！",
+"finish": "{PickNickCz|Picknick C Z}がフィニッシュへ！",
+"top": "今日のトップは{PickNickCz|Picknick C Z}です。"
+}
+},
+{
+"sid": "76561199082798637",
+"name": "Miguel Carrizo",
+"lines": {
+"join": "ここで{Miguel Carrizo|Miguel Carrizo}に切り替えます。",
+"start": "さあ、{Miguel Carrizo|Miguel Carrizo}、スタートを待ちます。",
+"go": "{Miguel Carrizo|Miguel Carrizo}、スタート！",
+"finish": "さあ{Miguel Carrizo|Miguel Carrizo}、ゴールです！",
+"top": "今日のターゲットタイムは{Miguel Carrizo|Miguel Carrizo}。"
+}
+},
+{
+"sid": "76561198037687210",
+"name": "Kaldorgreith",
+"lines": {
+"join": "ここで{Kaldorgreith|Kaldorgreith}に切り替えます。",
+"start": "さあ、{Kaldorgreith|Kaldorgreith}、スタートを待ちます。",
+"go": "{Kaldorgreith|Kaldorgreith}が飛び出していきました！",
+"finish": "{Kaldorgreith|Kaldorgreith}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{Kaldorgreith|Kaldorgreith}です。"
+}
+},
+{
+"sid": "76561199798468113",
+"name": "Fredostyle",
+"lines": {
+"join": "ステージ上の{Fredostyle|Fredostyle}です。",
+"start": "スタート地点には{Fredostyle|Fredostyle}。",
+"go": "{Fredostyle|Fredostyle}が飛び出していきました！",
+"finish": "{Fredostyle|Fredostyle}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{Fredostyle|Fredostyle}。"
+}
+},
+{
+"sid": "76561197986305721",
+"name": "mine",
+"lines": {
+"join": "{mine|mine}の様子はどうでしょうか。",
+"start": "スタート地点には{mine|mine}。",
+"go": "{mine|mine}が飛び出していきました！",
+"finish": "{mine|mine}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{mine|mine}です。"
+}
+},
+{
+"sid": "76561198336604341",
+"name": "alliper",
+"lines": {
+"join": "さあ、{alliper|alliper}です。",
+"start": "{alliper|alliper}がスタートラインにつきました。",
+"go": "{alliper|alliper}、スタート！",
+"finish": "{alliper|alliper}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{alliper|alliper}。"
+}
+},
+{
+"sid": "76561199785424689",
+"name": "Colt Seavers",
+"lines": {
+"join": "{Colt Seavers|Colt Seavers}の走りを見てみましょう。",
+"start": "さあ、{Colt Seavers|Colt Seavers}、スタートを待ちます。",
+"go": "{Colt Seavers|Colt Seavers}、スタート！",
+"finish": "{Colt Seavers|Colt Seavers}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{Colt Seavers|Colt Seavers}。"
+}
+},
+{
+"sid": "76561199260731196",
+"name": "river_DAMAS",
+"lines": {
+"join": "{river_DAMAS|River Damas}の走りを見てみましょう。",
+"start": "スタート地点には{river_DAMAS|River Damas}。",
+"go": "{river_DAMAS|River Damas}、スタート！",
+"finish": "さあ{river_DAMAS|River Damas}、ゴールです！",
+"top": "首位に立つのは{river_DAMAS|River Damas}です。"
+}
+},
+{
+"sid": "76561198684537511",
+"name": "Loic07",
+"lines": {
+"join": "{Loic07|Loic}の走りを見てみましょう。",
+"start": "スタート地点には{Loic07|Loic}。",
+"go": "{Loic07|Loic}が飛び出していきました！",
+"finish": "{Loic07|Loic}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{Loic07|Loic}です。"
+}
+},
+{
+"sid": "76561199846085795",
+"name": "Lucasac84",
+"lines": {
+"join": "ステージ上の{Lucasac84|Lucasac}です。",
+"start": "さあ、{Lucasac84|Lucasac}、スタートを待ちます。",
+"go": "{Lucasac84|Lucasac}、スタート！",
+"finish": "{Lucasac84|Lucasac}がフィニッシュへ！",
+"top": "今日のトップは{Lucasac84|Lucasac}です。"
+}
+},
+{
+"sid": "76561198344878853",
+"name": "ikemo10",
+"lines": {
+"join": "{ikemo10|ikemo}の様子はどうでしょうか。",
+"start": "スタート地点には{ikemo10|ikemo}。",
+"go": "{ikemo10|ikemo}、スタート！",
+"finish": "{ikemo10|ikemo}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{ikemo10|ikemo}。"
+}
+},
+{
+"sid": "76561199236447974",
+"name": "mario_randria",
+"lines": {
+"join": "さあ、{mario_randria|Mario Randria}です。",
+"start": "{mario_randria|Mario Randria}がスタートラインにつきました。",
+"go": "{mario_randria|Mario Randria}、行ったー！",
+"finish": "さあ{mario_randria|Mario Randria}、ゴールです！",
+"top": "今日のターゲットタイムは{mario_randria|Mario Randria}。"
+}
+},
+{
+"sid": "76561198193473151",
+"name": "abater1994",
+"lines": {
+"join": "{abater1994|abater}の走りを見てみましょう。",
+"start": "スタート地点には{abater1994|abater}。",
+"go": "{abater1994|abater}、スタート！",
+"finish": "{abater1994|abater}がフィニッシュへ！",
+"top": "今日のトップは{abater1994|abater}です。"
+}
+},
+{
+"sid": "76561198273731096",
+"name": "funcycar",
+"lines": {
+"join": "ステージ上の{funcycar|Funky Car}です。",
+"start": "スタート地点には{funcycar|Funky Car}。",
+"go": "{funcycar|Funky Car}が飛び出していきました！",
+"finish": "{funcycar|Funky Car}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{funcycar|Funky Car}。"
+}
+},
+{
+"sid": "76561198002295454",
+"name": "Claude Roazhons",
+"lines": {
+"join": "{Claude Roazhons|fr-FR:Claude Roazhons}の様子はどうでしょうか。",
+"start": "{Claude Roazhons|fr-FR:Claude Roazhons}がスタートラインにつきました。",
+"go": "{Claude Roazhons|fr-FR:Claude Roazhons}、行ったー！",
+"finish": "さあ{Claude Roazhons|fr-FR:Claude Roazhons}、ゴールです！",
+"top": "今日のペースを作っているのは{Claude Roazhons|fr-FR:Claude Roazhons}。"
+}
+},
+{
+"sid": "76561198076227467",
+"name": "Simty [FR]",
+"lines": {
+"join": "さあ、{Simty [FR]|Simty}です。",
+"start": "さあ、{Simty [FR]|Simty}、スタートを待ちます。",
+"go": "{Simty [FR]|Simty}、スタート！",
+"finish": "{Simty [FR]|Simty}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{Simty [FR]|Simty}。"
+}
+},
+{
+"sid": "76561199065298039",
+"name": "Demegolfemente",
+"lines": {
+"join": "ステージ上の{Demegolfemente|it-IT:Demegolfemente}です。",
+"start": "{Demegolfemente|it-IT:Demegolfemente}がスタートラインにつきました。",
+"go": "{Demegolfemente|it-IT:Demegolfemente}、スタート！",
+"finish": "{Demegolfemente|it-IT:Demegolfemente}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{Demegolfemente|it-IT:Demegolfemente}。"
+}
+},
+{
+"sid": "76561199848400970",
+"name": "Rehakcsabi",
+"lines": {
+"join": "{Rehakcsabi|hu-HU:Rehák Csabi}の走りを見てみましょう。",
+"start": "スタート地点には{Rehakcsabi|hu-HU:Rehák Csabi}。",
+"go": "{Rehakcsabi|hu-HU:Rehák Csabi}、行ったー！",
+"finish": "さあ{Rehakcsabi|hu-HU:Rehák Csabi}、ゴールです！",
+"top": "今日のペースを作っているのは{Rehakcsabi|hu-HU:Rehák Csabi}。"
+}
+},
+{
+"sid": "76561199043971575",
+"name": "Thesamurai761",
+"lines": {
+"join": "ステージ上の{Thesamurai761|The Samurai}です。",
+"start": "{Thesamurai761|The Samurai}がスタートラインにつきました。",
+"go": "{Thesamurai761|The Samurai}、行ったー！",
+"finish": "{Thesamurai761|The Samurai}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{Thesamurai761|The Samurai}です。"
+}
+},
+{
+"sid": "76561198011517644",
+"name": "Pier Luigi Alessio",
+"lines": {
+"join": "{Pier Luigi Alessio|it-IT:Pier Luigi Alessio}の様子はどうでしょうか。",
+"start": "スタート地点には{Pier Luigi Alessio|it-IT:Pier Luigi Alessio}。",
+"go": "{Pier Luigi Alessio|it-IT:Pier Luigi Alessio}、スタート！",
+"finish": "{Pier Luigi Alessio|it-IT:Pier Luigi Alessio}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{Pier Luigi Alessio|it-IT:Pier Luigi Alessio}です。"
+}
+},
+{
+"sid": "76561198453206157",
+"name": "Solid",
+"lines": {
+"join": "ここで{Solid|Solid}に切り替えます。",
+"start": "さあ、{Solid|Solid}、スタートを待ちます。",
+"go": "{Solid|Solid}、スタート！",
+"finish": "{Solid|Solid}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{Solid|Solid}。"
+}
+},
+{
+"sid": "76561198732222121",
+"name": "Rescat18",
+"lines": {
+"join": "{Rescat18|Rescat}の様子はどうでしょうか。",
+"start": "さあ、{Rescat18|Rescat}、スタートを待ちます。",
+"go": "{Rescat18|Rescat}が飛び出していきました！",
+"finish": "{Rescat18|Rescat}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{Rescat18|Rescat}。"
+}
+},
+{
+"sid": "76561199814494468",
+"name": "FAB1402[FR]",
+"lines": {
+"join": "さあ、{FAB1402[FR]|Fab}です。",
+"start": "さあ、{FAB1402[FR]|Fab}、スタートを待ちます。",
+"go": "{FAB1402[FR]|Fab}、スタート！",
+"finish": "{FAB1402[FR]|Fab}、フィニッシュラインに帰ってきた！",
+"top": "今日のペースを作っているのは{FAB1402[FR]|Fab}。"
+}
+},
+{
+"sid": "76561198453152008",
+"name": "andershaheim",
+"lines": {
+"join": "{andershaheim|Anders Haheim}の走りを見てみましょう。",
+"start": "スタート地点には{andershaheim|Anders Haheim}。",
+"go": "{andershaheim|Anders Haheim}、スタート！",
+"finish": "{andershaheim|Anders Haheim}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{andershaheim|Anders Haheim}。"
+}
+},
+{
+"sid": "76561199046629787",
+"name": "canter10",
+"lines": {
+"join": "ステージ上の{canter10|canter}です。",
+"start": "さあ、{canter10|canter}、スタートを待ちます。",
+"go": "{canter10|canter}、スタート！",
+"finish": "さあ{canter10|canter}、ゴールです！",
+"top": "今日のターゲットタイムは{canter10|canter}。"
+}
+},
+{
+"sid": "76561198744273889",
+"name": "GUSMAN69",
+"lines": {
+"join": "さあ、{GUSMAN69|Gusman}です。",
+"start": "スタート地点には{GUSMAN69|Gusman}。",
+"go": "{GUSMAN69|Gusman}が飛び出していきました！",
+"finish": "さあ{GUSMAN69|Gusman}、ゴールです！",
+"top": "今日のトップは{GUSMAN69|Gusman}です。"
+}
+},
+{
+"sid": "76561198067813304",
+"name": "StomiGee",
+"lines": {
+"join": "さあ、{StomiGee|Stomi Gee}です。",
+"start": "さあ、{StomiGee|Stomi Gee}、スタートを待ちます。",
+"go": "{StomiGee|Stomi Gee}、行ったー！",
+"finish": "{StomiGee|Stomi Gee}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{StomiGee|Stomi Gee}です。"
+}
+},
+{
+"sid": "76561198869522121",
+"name": "veloce71",
+"lines": {
+"join": "{veloce71|veloce}の様子はどうでしょうか。",
+"start": "さあ、{veloce71|veloce}、スタートを待ちます。",
+"go": "{veloce71|veloce}が飛び出していきました！",
+"finish": "{veloce71|veloce}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{veloce71|veloce}。"
+}
+},
+{
+"sid": "76561199484313082",
+"name": "D. Iozzi",
+"lines": {
+"join": "{D. Iozzi|it-IT:D Iozzi}の走りを見てみましょう。",
+"start": "スタート地点には{D. Iozzi|it-IT:D Iozzi}。",
+"go": "{D. Iozzi|it-IT:D Iozzi}が飛び出していきました！",
+"finish": "{D. Iozzi|it-IT:D Iozzi}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{D. Iozzi|it-IT:D Iozzi}。"
+}
+},
+{
+"sid": "76561198050053425",
+"name": "OctopuSofi",
+"lines": {
+"join": "{OctopuSofi|Octopu Sofi}の様子はどうでしょうか。",
+"start": "さあ、{OctopuSofi|Octopu Sofi}、スタートを待ちます。",
+"go": "{OctopuSofi|Octopu Sofi}が飛び出していきました！",
+"finish": "{OctopuSofi|Octopu Sofi}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{OctopuSofi|Octopu Sofi}です。"
+}
+},
+{
+"sid": "76561199864551685",
+"name": "David Glr",
+"lines": {
+"join": "さあ、{David Glr|David G L R}です。",
+"start": "さあ、{David Glr|David G L R}、スタートを待ちます。",
+"go": "{David Glr|David G L R}、スタート！",
+"finish": "{David Glr|David G L R}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{David Glr|David G L R}。"
+}
+},
+{
+"sid": "76561198967297681",
+"name": "AtteszOne",
+"lines": {
+"join": "さあ、{AtteszOne|Attesz One}です。",
+"start": "{AtteszOne|Attesz One}がスタートラインにつきました。",
+"go": "{AtteszOne|Attesz One}、行ったー！",
+"finish": "{AtteszOne|Attesz One}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{AtteszOne|Attesz One}。"
+}
+},
+{
+"sid": "76561199164078554",
+"name": "Shukugawa_firefly",
+"lines": {
+"join": "ここで{Shukugawa_firefly|Shukugawa Firefly}に切り替えます。",
+"start": "さあ、{Shukugawa_firefly|Shukugawa Firefly}、スタートを待ちます。",
+"go": "{Shukugawa_firefly|Shukugawa Firefly}、スタート！",
+"finish": "さあ{Shukugawa_firefly|Shukugawa Firefly}、ゴールです！",
+"top": "今日のペースを作っているのは{Shukugawa_firefly|Shukugawa Firefly}。"
+}
+},
+{
+"sid": "76561199526817737",
+"name": "Gianluca Cavinato",
+"lines": {
+"join": "さあ、{Gianluca Cavinato|it-IT:Gianluca Cavinato}です。",
+"start": "さあ、{Gianluca Cavinato|it-IT:Gianluca Cavinato}、スタートを待ちます。",
+"go": "{Gianluca Cavinato|it-IT:Gianluca Cavinato}、スタート！",
+"finish": "{Gianluca Cavinato|it-IT:Gianluca Cavinato}、フィニッシュラインに帰ってきた！",
+"top": "今日のペースを作っているのは{Gianluca Cavinato|it-IT:Gianluca Cavinato}。"
+}
+},
+{
+"sid": "76561198340076881",
+"name": "ringo120",
+"lines": {
+"join": "{ringo120|ringo}の走りを見てみましょう。",
+"start": "{ringo120|ringo}がスタートラインにつきました。",
+"go": "{ringo120|ringo}、スタート！",
+"finish": "さあ{ringo120|ringo}、ゴールです！",
+"top": "今日のペースを作っているのは{ringo120|ringo}。"
+}
+},
+{
+"sid": "76561198339110912",
+"name": "Stiffl Tamás",
+"lines": {
+"join": "{Stiffl Tamás|hu-HU:Stiffl Tamás}の様子はどうでしょうか。",
+"start": "さあ、{Stiffl Tamás|hu-HU:Stiffl Tamás}、スタートを待ちます。",
+"go": "{Stiffl Tamás|hu-HU:Stiffl Tamás}、行ったー！",
+"finish": "さあ{Stiffl Tamás|hu-HU:Stiffl Tamás}、ゴールです！",
+"top": "今日のペースを作っているのは{Stiffl Tamás|hu-HU:Stiffl Tamás}。"
+}
+},
+{
+"sid": "76561199853815076",
+"name": "tristan renaudot",
+"lines": {
+"join": "{tristan renaudot|fr-FR:Tristan Renaudot}の様子はどうでしょうか。",
+"start": "さあ、{tristan renaudot|fr-FR:Tristan Renaudot}、スタートを待ちます。",
+"go": "{tristan renaudot|fr-FR:Tristan Renaudot}が飛び出していきました！",
+"finish": "{tristan renaudot|fr-FR:Tristan Renaudot}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{tristan renaudot|fr-FR:Tristan Renaudot}です。"
+}
+},
+{
+"sid": "76561198759574070",
+"name": "Porsche 997 C4S",
+"lines": {
+"join": "さあ、{Porsche 997 C4S|Porsche nine nine seven}です。",
+"start": "{Porsche 997 C4S|Porsche nine nine seven}がスタートラインにつきました。",
+"go": "{Porsche 997 C4S|Porsche nine nine seven}、行ったー！",
+"finish": "{Porsche 997 C4S|Porsche nine nine seven}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{Porsche 997 C4S|Porsche nine nine seven}です。"
+}
+},
+{
+"sid": "76561197999744192",
+"name": "Casa_12",
+"lines": {
+"join": "ここで{Casa_12|Casa}に切り替えます。",
+"start": "さあ、{Casa_12|Casa}、スタートを待ちます。",
+"go": "{Casa_12|Casa}、行ったー！",
+"finish": "さあ{Casa_12|Casa}、ゴールです！",
+"top": "首位に立つのは{Casa_12|Casa}です。"
+}
+},
+{
+"sid": "76561199822691875",
+"name": "bibazzo2015",
+"lines": {
+"join": "{bibazzo2015|bibazzo}の走りを見てみましょう。",
+"start": "{bibazzo2015|bibazzo}がスタートラインにつきました。",
+"go": "{bibazzo2015|bibazzo}、行ったー！",
+"finish": "{bibazzo2015|bibazzo}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{bibazzo2015|bibazzo}。"
+}
+},
+{
+"sid": "76561198217948633",
+"name": "denir.pacin.brand",
+"lines": {
+"join": "さあ、{denir.pacin.brand|Denir Pacin Brand}です。",
+"start": "スタート地点には{denir.pacin.brand|Denir Pacin Brand}。",
+"go": "{denir.pacin.brand|Denir Pacin Brand}、スタート！",
+"finish": "{denir.pacin.brand|Denir Pacin Brand}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{denir.pacin.brand|Denir Pacin Brand}。"
+}
+},
+{
+"sid": "76561198813532169",
+"name": "sousajoaov",
+"lines": {
+"join": "さあ、{sousajoaov|pt-PT:Sousa João}です。",
+"start": "{sousajoaov|pt-PT:Sousa João}がスタートラインにつきました。",
+"go": "{sousajoaov|pt-PT:Sousa João}が飛び出していきました！",
+"finish": "{sousajoaov|pt-PT:Sousa João}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{sousajoaov|pt-PT:Sousa João}。"
+}
+},
+{
+"sid": "76561199037268319",
+"name": "K.Krisztián",
+"lines": {
+"join": "{K.Krisztián|hu-HU:K Krisztián}の様子はどうでしょうか。",
+"start": "{K.Krisztián|hu-HU:K Krisztián}がスタートラインにつきました。",
+"go": "{K.Krisztián|hu-HU:K Krisztián}が飛び出していきました！",
+"finish": "{K.Krisztián|hu-HU:K Krisztián}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{K.Krisztián|hu-HU:K Krisztián}。"
+}
+},
+{
+"sid": "76561197982218656",
+"name": "Bughuul",
+"lines": {
+"join": "{Bughuul|Bughuul}の走りを見てみましょう。",
+"start": "{Bughuul|Bughuul}がスタートラインにつきました。",
+"go": "{Bughuul|Bughuul}が飛び出していきました！",
+"finish": "さあ{Bughuul|Bughuul}、ゴールです！",
+"top": "今日のペースを作っているのは{Bughuul|Bughuul}。"
+}
+},
+{
+"sid": "76561199040019799",
+"name": "mityazzz",
+"lines": {
+"join": "ここで{mityazzz|Mitya}に切り替えます。",
+"start": "スタート地点には{mityazzz|Mitya}。",
+"go": "{mityazzz|Mitya}が飛び出していきました！",
+"finish": "{mityazzz|Mitya}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{mityazzz|Mitya}です。"
+}
+},
+{
+"sid": "76561199603789512",
+"name": "tyuo100pcg",
+"lines": {
+"join": "さあ、{tyuo100pcg|Chuo}です。",
+"start": "{tyuo100pcg|Chuo}がスタートラインにつきました。",
+"go": "{tyuo100pcg|Chuo}が飛び出していきました！",
+"finish": "{tyuo100pcg|Chuo}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{tyuo100pcg|Chuo}。"
+}
+},
+{
+"sid": "76561198056287429",
+"name": "Flyman_hm_1225",
+"lines": {
+"join": "{Flyman_hm_1225|Flyman}の走りを見てみましょう。",
+"start": "スタート地点には{Flyman_hm_1225|Flyman}。",
+"go": "{Flyman_hm_1225|Flyman}、スタート！",
+"finish": "{Flyman_hm_1225|Flyman}、フィニッシュラインに帰ってきた！",
+"top": "今日のペースを作っているのは{Flyman_hm_1225|Flyman}。"
+}
+},
+{
+"sid": "76561198124568243",
+"name": "[CQS] totti66",
+"lines": {
+"join": "ステージ上の{[CQS] totti66|Totti}です。",
+"start": "スタート地点には{[CQS] totti66|Totti}。",
+"go": "{[CQS] totti66|Totti}、行ったー！",
+"finish": "{[CQS] totti66|Totti}がフィニッシュへ！",
+"top": "首位に立つのは{[CQS] totti66|Totti}です。"
+}
+},
+{
+"sid": "76561198283957536",
+"name": "ptilouis46",
+"lines": {
+"join": "ステージ上の{ptilouis46|fr-FR:P'tit Louis}です。",
+"start": "{ptilouis46|fr-FR:P'tit Louis}がスタートラインにつきました。",
+"go": "{ptilouis46|fr-FR:P'tit Louis}が飛び出していきました！",
+"finish": "{ptilouis46|fr-FR:P'tit Louis}、フィニッシュラインに帰ってきた！",
+"top": "今日のペースを作っているのは{ptilouis46|fr-FR:P'tit Louis}。"
+}
+},
+{
+"sid": "76561198312273324",
+"name": "byouteki",
+"lines": {
+"join": "さあ、{byouteki|byouteki}です。",
+"start": "スタート地点には{byouteki|byouteki}。",
+"go": "{byouteki|byouteki}が飛び出していきました！",
+"finish": "{byouteki|byouteki}がフィニッシュへ！",
+"top": "今日のトップは{byouteki|byouteki}です。"
+}
+},
+{
+"sid": "76561197970976147",
+"name": "xxjeanxx",
+"lines": {
+"join": "{xxjeanxx|fr-FR:Jean}の様子はどうでしょうか。",
+"start": "{xxjeanxx|fr-FR:Jean}がスタートラインにつきました。",
+"go": "{xxjeanxx|fr-FR:Jean}、行ったー！",
+"finish": "{xxjeanxx|fr-FR:Jean}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{xxjeanxx|fr-FR:Jean}です。"
+}
+},
+{
+"sid": "76561198142608012",
+"name": "frattivo",
+"lines": {
+"join": "{frattivo|frattivo}の様子はどうでしょうか。",
+"start": "さあ、{frattivo|frattivo}、スタートを待ちます。",
+"go": "{frattivo|frattivo}、行ったー！",
+"finish": "{frattivo|frattivo}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{frattivo|frattivo}です。"
+}
+},
+{
+"sid": "76561197995425066",
+"name": "George OSARU",
+"lines": {
+"join": "ステージ上の{George OSARU|George Osaru}です。",
+"start": "スタート地点には{George OSARU|George Osaru}。",
+"go": "{George OSARU|George Osaru}、行ったー！",
+"finish": "さあ{George OSARU|George Osaru}、ゴールです！",
+"top": "今日のターゲットタイムは{George OSARU|George Osaru}。"
+}
+},
+{
+"sid": "76561199107856186",
+"name": "haru.kuma",
+"lines": {
+"join": "ステージ上の{haru.kuma|Haru Kuma}です。",
+"start": "{haru.kuma|Haru Kuma}がスタートラインにつきました。",
+"go": "{haru.kuma|Haru Kuma}、行ったー！",
+"finish": "さあ{haru.kuma|Haru Kuma}、ゴールです！",
+"top": "今日のペースを作っているのは{haru.kuma|Haru Kuma}。"
+}
+},
+{
+"sid": "76561198008256482",
+"name": "j.teoule",
+"lines": {
+"join": "{j.teoule|fr-FR:J. Téoule}の走りを見てみましょう。",
+"start": "スタート地点には{j.teoule|fr-FR:J. Téoule}。",
+"go": "{j.teoule|fr-FR:J. Téoule}が飛び出していきました！",
+"finish": "さあ{j.teoule|fr-FR:J. Téoule}、ゴールです！",
+"top": "首位に立つのは{j.teoule|fr-FR:J. Téoule}です。"
+}
+},
+{
+"sid": "76561197997417563",
+"name": "Applemint",
+"lines": {
+"join": "{Applemint|Applemint}の様子はどうでしょうか。",
+"start": "{Applemint|Applemint}がスタートラインにつきました。",
+"go": "{Applemint|Applemint}、行ったー！",
+"finish": "{Applemint|Applemint}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{Applemint|Applemint}です。"
+}
+},
+{
+"sid": "76561198845315241",
+"name": "Facu",
+"lines": {
+"join": "{Facu|Facu}の様子はどうでしょうか。",
+"start": "{Facu|Facu}がスタートラインにつきました。",
+"go": "{Facu|Facu}が飛び出していきました！",
+"finish": "{Facu|Facu}、フィニッシュラインに帰ってきた！",
+"top": "今日のペースを作っているのは{Facu|Facu}。"
+}
+},
+{
+"sid": "76561199493788606",
+"name": "Samuele Paterni",
+"lines": {
+"join": "ここで{Samuele Paterni|it-IT:Samuele Paterni}に切り替えます。",
+"start": "スタート地点には{Samuele Paterni|it-IT:Samuele Paterni}。",
+"go": "{Samuele Paterni|it-IT:Samuele Paterni}が飛び出していきました！",
+"finish": "{Samuele Paterni|it-IT:Samuele Paterni}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{Samuele Paterni|it-IT:Samuele Paterni}。"
+}
+},
+{
+"sid": "76561199152430151",
+"name": "tndk",
+"lines": {
+"join": "さあ、{tndk|T N D K}です。",
+"start": "{tndk|T N D K}がスタートラインにつきました。",
+"go": "{tndk|T N D K}、スタート！",
+"finish": "{tndk|T N D K}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{tndk|T N D K}です。"
+}
+},
+{
+"sid": "76561197994230237",
+"name": "Sanyi6488",
+"lines": {
+"join": "ここで{Sanyi6488|Sanyi}に切り替えます。",
+"start": "{Sanyi6488|Sanyi}がスタートラインにつきました。",
+"go": "{Sanyi6488|Sanyi}、行ったー！",
+"finish": "{Sanyi6488|Sanyi}、フィニッシュラインに帰ってきた！",
+"top": "今日のペースを作っているのは{Sanyi6488|Sanyi}。"
+}
+},
+{
+"sid": "76561198905641376",
+"name": "Wolf24h",
+"lines": {
+"join": "ステージ上の{Wolf24h|Wolf}です。",
+"start": "さあ、{Wolf24h|Wolf}、スタートを待ちます。",
+"go": "{Wolf24h|Wolf}、スタート！",
+"finish": "{Wolf24h|Wolf}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{Wolf24h|Wolf}。"
+}
+},
+{
+"sid": "76561198119765996",
+"name": "cactus_s",
+"lines": {
+"join": "ステージ上の{cactus_s|cactus S}です。",
+"start": "スタート地点には{cactus_s|cactus S}。",
+"go": "{cactus_s|cactus S}、スタート！",
+"finish": "{cactus_s|cactus S}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{cactus_s|cactus S}。"
+}
+},
+{
+"sid": "76561198231637856",
+"name": "Felipe Matta",
+"lines": {
+"join": "ステージ上の{Felipe Matta|Felipe Matta}です。",
+"start": "スタート地点には{Felipe Matta|Felipe Matta}。",
+"go": "{Felipe Matta|Felipe Matta}が飛び出していきました！",
+"finish": "さあ{Felipe Matta|Felipe Matta}、ゴールです！",
+"top": "首位に立つのは{Felipe Matta|Felipe Matta}です。"
+}
+},
+{
+"sid": "76561199683551902",
+"name": "Austig",
+"lines": {
+"join": "{Austig|Austig}の走りを見てみましょう。",
+"start": "{Austig|Austig}がスタートラインにつきました。",
+"go": "{Austig|Austig}、行ったー！",
+"finish": "さあ{Austig|Austig}、ゴールです！",
+"top": "今日のターゲットタイムは{Austig|Austig}。"
+}
+},
+{
+"sid": "76561198118786420",
+"name": "kregs77",
+"lines": {
+"join": "さあ、{kregs77|kregs}です。",
+"start": "{kregs77|kregs}がスタートラインにつきました。",
+"go": "{kregs77|kregs}、行ったー！",
+"finish": "さあ{kregs77|kregs}、ゴールです！",
+"top": "今日のペースを作っているのは{kregs77|kregs}。"
+}
+},
+{
+"sid": "76561198135845572",
+"name": "Kadra",
+"lines": {
+"join": "さあ、{Kadra|Kadra}です。",
+"start": "{Kadra|Kadra}がスタートラインにつきました。",
+"go": "{Kadra|Kadra}が飛び出していきました！",
+"finish": "{Kadra|Kadra}がフィニッシュへ！",
+"top": "今日のトップは{Kadra|Kadra}です。"
+}
+},
+{
+"sid": "76561199202549369",
+"name": "Sousa_x69",
+"lines": {
+"join": "ここで{Sousa_x69|pt-PT:Sousa}に切り替えます。",
+"start": "さあ、{Sousa_x69|pt-PT:Sousa}、スタートを待ちます。",
+"go": "{Sousa_x69|pt-PT:Sousa}、行ったー！",
+"finish": "{Sousa_x69|pt-PT:Sousa}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{Sousa_x69|pt-PT:Sousa}。"
+}
+},
+{
+"sid": "76561198083587249",
+"name": "pierre",
+"lines": {
+"join": "さあ、{pierre|pierre}です。",
+"start": "{pierre|pierre}がスタートラインにつきました。",
+"go": "{pierre|pierre}が飛び出していきました！",
+"finish": "{pierre|pierre}がフィニッシュへ！",
+"top": "今日のトップは{pierre|pierre}です。"
+}
+},
+{
+"sid": "76561197973389045",
+"name": "[NTF]Angecris",
+"lines": {
+"join": "さあ、{[NTF]Angecris|Angecris}です。",
+"start": "さあ、{[NTF]Angecris|Angecris}、スタートを待ちます。",
+"go": "{[NTF]Angecris|Angecris}が飛び出していきました！",
+"finish": "さあ{[NTF]Angecris|Angecris}、ゴールです！",
+"top": "今日のトップは{[NTF]Angecris|Angecris}です。"
+}
+},
+{
+"sid": "76561198255340896",
+"name": "StrandedComrade",
+"lines": {
+"join": "{StrandedComrade|Stranded Comrade}の様子はどうでしょうか。",
+"start": "{StrandedComrade|Stranded Comrade}がスタートラインにつきました。",
+"go": "{StrandedComrade|Stranded Comrade}、行ったー！",
+"finish": "さあ{StrandedComrade|Stranded Comrade}、ゴールです！",
+"top": "今日のターゲットタイムは{StrandedComrade|Stranded Comrade}。"
+}
+},
+{
+"sid": "76561198045193055",
+"name": "KONI",
+"lines": {
+"join": "{KONI|Koni}の走りを見てみましょう。",
+"start": "{KONI|Koni}がスタートラインにつきました。",
+"go": "{KONI|Koni}が飛び出していきました！",
+"finish": "{KONI|Koni}、フィニッシュラインに帰ってきた！",
+"top": "今日のペースを作っているのは{KONI|Koni}。"
+}
+},
+{
+"sid": "76561197997446465",
+"name": "lamaug",
+"lines": {
+"join": "ステージ上の{lamaug|lamaug}です。",
+"start": "スタート地点には{lamaug|lamaug}。",
+"go": "{lamaug|lamaug}が飛び出していきました！",
+"finish": "さあ{lamaug|lamaug}、ゴールです！",
+"top": "今日のペースを作っているのは{lamaug|lamaug}。"
+}
+},
+{
+"sid": "76561198050574330",
+"name": "JeanQuille",
+"lines": {
+"join": "{JeanQuille|fr-FR:Jean Quille}の様子はどうでしょうか。",
+"start": "さあ、{JeanQuille|fr-FR:Jean Quille}、スタートを待ちます。",
+"go": "{JeanQuille|fr-FR:Jean Quille}が飛び出していきました！",
+"finish": "さあ{JeanQuille|fr-FR:Jean Quille}、ゴールです！",
+"top": "首位に立つのは{JeanQuille|fr-FR:Jean Quille}です。"
+}
+},
+{
+"sid": "76561197979265491",
+"name": "Fredo Vr 37",
+"lines": {
+"join": "ステージ上の{Fredo Vr 37|Fredo V R}です。",
+"start": "{Fredo Vr 37|Fredo V R}がスタートラインにつきました。",
+"go": "{Fredo Vr 37|Fredo V R}、行ったー！",
+"finish": "さあ{Fredo Vr 37|Fredo V R}、ゴールです！",
+"top": "今日のトップは{Fredo Vr 37|Fredo V R}です。"
+}
+},
+{
+"sid": "76561197992473108",
+"name": "mathonet.oli",
+"lines": {
+"join": "ステージ上の{mathonet.oli|fr-FR:Oli Mathonet}です。",
+"start": "{mathonet.oli|fr-FR:Oli Mathonet}がスタートラインにつきました。",
+"go": "{mathonet.oli|fr-FR:Oli Mathonet}、スタート！",
+"finish": "さあ{mathonet.oli|fr-FR:Oli Mathonet}、ゴールです！",
+"top": "今日のトップは{mathonet.oli|fr-FR:Oli Mathonet}です。"
+}
+},
+{
+"sid": "76561198039505863",
+"name": "Greendragon",
+"lines": {
+"join": "ここで{Greendragon|Greendragon}に切り替えます。",
+"start": "{Greendragon|Greendragon}がスタートラインにつきました。",
+"go": "{Greendragon|Greendragon}が飛び出していきました！",
+"finish": "{Greendragon|Greendragon}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{Greendragon|Greendragon}。"
+}
+},
+{
+"sid": "76561198168478487",
+"name": "Braunkinen",
+"lines": {
+"join": "さあ、{Braunkinen|Braunkinen}です。",
+"start": "{Braunkinen|Braunkinen}がスタートラインにつきました。",
+"go": "{Braunkinen|Braunkinen}が飛び出していきました！",
+"finish": "{Braunkinen|Braunkinen}がフィニッシュへ！",
+"top": "今日のトップは{Braunkinen|Braunkinen}です。"
+}
+},
+{
+"sid": "76561198349915850",
+"name": "djess",
+"lines": {
+"join": "さあ、{djess|djess}です。",
+"start": "スタート地点には{djess|djess}。",
+"go": "{djess|djess}が飛び出していきました！",
+"finish": "{djess|djess}がフィニッシュへ！",
+"top": "今日のトップは{djess|djess}です。"
+}
+},
+{
+"sid": "76561198366282574",
+"name": "karcsikara",
+"lines": {
+"join": "さあ、{karcsikara|hu-HU:Karcsi Kara}です。",
+"start": "さあ、{karcsikara|hu-HU:Karcsi Kara}、スタートを待ちます。",
+"go": "{karcsikara|hu-HU:Karcsi Kara}、行ったー！",
+"finish": "{karcsikara|hu-HU:Karcsi Kara}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{karcsikara|hu-HU:Karcsi Kara}。"
+}
+},
+{
+"sid": "76561199016710311",
+"name": "Neozzz",
+"lines": {
+"join": "{Neozzz|Neozzz}の走りを見てみましょう。",
+"start": "さあ、{Neozzz|Neozzz}、スタートを待ちます。",
+"go": "{Neozzz|Neozzz}が飛び出していきました！",
+"finish": "{Neozzz|Neozzz}がフィニッシュへ！",
+"top": "今日のトップは{Neozzz|Neozzz}です。"
+}
+},
+{
+"sid": "76561199066006562",
+"name": "F.Bunnta",
+"lines": {
+"join": "さあ、{F.Bunnta|F. Bunta}です。",
+"start": "さあ、{F.Bunnta|F. Bunta}、スタートを待ちます。",
+"go": "{F.Bunnta|F. Bunta}が飛び出していきました！",
+"finish": "さあ{F.Bunnta|F. Bunta}、ゴールです！",
+"top": "今日のターゲットタイムは{F.Bunnta|F. Bunta}。"
+}
+},
+{
+"sid": "76561199134482436",
+"name": "[SRR] therealsifou",
+"lines": {
+"join": "ここで{[SRR] therealsifou|The Real Sifou}に切り替えます。",
+"start": "{[SRR] therealsifou|The Real Sifou}がスタートラインにつきました。",
+"go": "{[SRR] therealsifou|The Real Sifou}が飛び出していきました！",
+"finish": "{[SRR] therealsifou|The Real Sifou}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{[SRR] therealsifou|The Real Sifou}。"
+}
+},
+{
+"sid": "76561199261638980",
+"name": "sandorszatke",
+"lines": {
+"join": "さあ、{sandorszatke|hu-HU:Sándor Szatke}です。",
+"start": "スタート地点には{sandorszatke|hu-HU:Sándor Szatke}。",
+"go": "{sandorszatke|hu-HU:Sándor Szatke}、行ったー！",
+"finish": "{sandorszatke|hu-HU:Sándor Szatke}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{sandorszatke|hu-HU:Sándor Szatke}。"
+}
+},
+{
+"sid": "76561198014063601",
+"name": "Hadiprd",
+"lines": {
+"join": "ここで{Hadiprd|Hadiprd}に切り替えます。",
+"start": "スタート地点には{Hadiprd|Hadiprd}。",
+"go": "{Hadiprd|Hadiprd}が飛び出していきました！",
+"finish": "さあ{Hadiprd|Hadiprd}、ゴールです！",
+"top": "今日のターゲットタイムは{Hadiprd|Hadiprd}。"
+}
+},
+{
+"sid": "76561198299015895",
+"name": "Roms",
+"lines": {
+"join": "ステージ上の{Roms|Roms}です。",
+"start": "{Roms|Roms}がスタートラインにつきました。",
+"go": "{Roms|Roms}、行ったー！",
+"finish": "{Roms|Roms}がフィニッシュへ！",
+"top": "首位に立つのは{Roms|Roms}です。"
+}
+},
+{
+"sid": "76561199148324159",
+"name": "Phil69290",
+"lines": {
+"join": "さあ、{Phil69290|Phil}です。",
+"start": "スタート地点には{Phil69290|Phil}。",
+"go": "{Phil69290|Phil}、スタート！",
+"finish": "さあ{Phil69290|Phil}、ゴールです！",
+"top": "今日のペースを作っているのは{Phil69290|Phil}。"
+}
+},
+{
+"sid": "76561199159074441",
+"name": "Daniele Barbero",
+"lines": {
+"join": "ここで{Daniele Barbero|it-IT:Daniele Barbero}に切り替えます。",
+"start": "スタート地点には{Daniele Barbero|it-IT:Daniele Barbero}。",
+"go": "{Daniele Barbero|it-IT:Daniele Barbero}、行ったー！",
+"finish": "{Daniele Barbero|it-IT:Daniele Barbero}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{Daniele Barbero|it-IT:Daniele Barbero}です。"
+}
+},
+{
+"sid": "76561199261137339",
+"name": "DanielSantosPOA(BR)",
+"lines": {
+"join": "{DanielSantosPOA(BR)|pt-BR:Daniel Santos}の様子はどうでしょうか。",
+"start": "さあ、{DanielSantosPOA(BR)|pt-BR:Daniel Santos}、スタートを待ちます。",
+"go": "{DanielSantosPOA(BR)|pt-BR:Daniel Santos}、スタート！",
+"finish": "さあ{DanielSantosPOA(BR)|pt-BR:Daniel Santos}、ゴールです！",
+"top": "今日のトップは{DanielSantosPOA(BR)|pt-BR:Daniel Santos}です。"
+}
+},
+{
+"sid": "76561199590773411",
+"name": "surlinachristophe",
+"lines": {
+"join": "ステージ上の{surlinachristophe|fr-FR:Christophe Surlina}です。",
+"start": "さあ、{surlinachristophe|fr-FR:Christophe Surlina}、スタートを待ちます。",
+"go": "{surlinachristophe|fr-FR:Christophe Surlina}、行ったー！",
+"finish": "{surlinachristophe|fr-FR:Christophe Surlina}がフィニッシュへ！",
+"top": "首位に立つのは{surlinachristophe|fr-FR:Christophe Surlina}です。"
+}
+},
+{
+"sid": "76561198326470938",
+"name": "Rosso_QIM",
+"lines": {
+"join": "{Rosso_QIM|Rosso Q I M}の走りを見てみましょう。",
+"start": "さあ、{Rosso_QIM|Rosso Q I M}、スタートを待ちます。",
+"go": "{Rosso_QIM|Rosso Q I M}、行ったー！",
+"finish": "{Rosso_QIM|Rosso Q I M}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{Rosso_QIM|Rosso Q I M}。"
+}
+},
+{
+"sid": "76561198263310321",
+"name": "F4bius",
+"lines": {
+"join": "ステージ上の{F4bius|Fabius}です。",
+"start": "スタート地点には{F4bius|Fabius}。",
+"go": "{F4bius|Fabius}、スタート！",
+"finish": "さあ{F4bius|Fabius}、ゴールです！",
+"top": "今日のトップは{F4bius|Fabius}です。"
+}
+},
+{
+"sid": "76561199237954943",
+"name": "MaxLZ",
+"lines": {
+"join": "{MaxLZ|Max L Z}の走りを見てみましょう。",
+"start": "さあ、{MaxLZ|Max L Z}、スタートを待ちます。",
+"go": "{MaxLZ|Max L Z}が飛び出していきました！",
+"finish": "{MaxLZ|Max L Z}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{MaxLZ|Max L Z}。"
+}
+},
+{
+"sid": "76561199394369928",
+"name": "Elitechauve86",
+"lines": {
+"join": "{Elitechauve86|fr-FR:Élite Chauve}の走りを見てみましょう。",
+"start": "{Elitechauve86|fr-FR:Élite Chauve}がスタートラインにつきました。",
+"go": "{Elitechauve86|fr-FR:Élite Chauve}、スタート！",
+"finish": "{Elitechauve86|fr-FR:Élite Chauve}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{Elitechauve86|fr-FR:Élite Chauve}です。"
+}
+},
+{
+"sid": "76561198054412382",
+"name": "amagurichan",
+"lines": {
+"join": "{amagurichan|Amaguri-chan}の走りを見てみましょう。",
+"start": "{amagurichan|Amaguri-chan}がスタートラインにつきました。",
+"go": "{amagurichan|Amaguri-chan}、スタート！",
+"finish": "{amagurichan|Amaguri-chan}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{amagurichan|Amaguri-chan}。"
+}
+},
+{
+"sid": "76561198087313300",
+"name": "Afuro-rey",
+"lines": {
+"join": "ステージ上の{Afuro-rey|Afuro Rey}です。",
+"start": "{Afuro-rey|Afuro Rey}がスタートラインにつきました。",
+"go": "{Afuro-rey|Afuro Rey}が飛び出していきました！",
+"finish": "{Afuro-rey|Afuro Rey}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{Afuro-rey|Afuro Rey}です。"
+}
+},
+{
+"sid": "76561198128892721",
+"name": "masa",
+"lines": {
+"join": "{masa|masa}の様子はどうでしょうか。",
+"start": "スタート地点には{masa|masa}。",
+"go": "{masa|masa}、行ったー！",
+"finish": "{masa|masa}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{masa|masa}。"
+}
+},
+{
+"sid": "76561198028479853",
+"name": "thedownwardmachine",
+"lines": {
+"join": "{thedownwardmachine|The Downward Machine}の走りを見てみましょう。",
+"start": "スタート地点には{thedownwardmachine|The Downward Machine}。",
+"go": "{thedownwardmachine|The Downward Machine}、スタート！",
+"finish": "{thedownwardmachine|The Downward Machine}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{thedownwardmachine|The Downward Machine}。"
+}
+},
+{
+"sid": "76561199252513865",
+"name": "pakubebe",
+"lines": {
+"join": "さあ、{pakubebe|pakubebe}です。",
+"start": "スタート地点には{pakubebe|pakubebe}。",
+"go": "{pakubebe|pakubebe}、スタート！",
+"finish": "{pakubebe|pakubebe}がフィニッシュへ！",
+"top": "首位に立つのは{pakubebe|pakubebe}です。"
+}
+},
+{
+"sid": "76561198037052309",
+"name": "stefano782",
+"lines": {
+"join": "さあ、{stefano782|stefano}です。",
+"start": "{stefano782|stefano}がスタートラインにつきました。",
+"go": "{stefano782|stefano}、行ったー！",
+"finish": "{stefano782|stefano}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{stefano782|stefano}。"
+}
+},
+{
+"sid": "76561198072821094",
+"name": "albru1",
+"lines": {
+"join": "{albru1|Albru}の走りを見てみましょう。",
+"start": "さあ、{albru1|Albru}、スタートを待ちます。",
+"go": "{albru1|Albru}、行ったー！",
+"finish": "さあ{albru1|Albru}、ゴールです！",
+"top": "今日のトップは{albru1|Albru}です。"
+}
+},
+{
+"sid": "76561198276508162",
+"name": "Maxrace",
+"lines": {
+"join": "{Maxrace|Maxrace}の様子はどうでしょうか。",
+"start": "スタート地点には{Maxrace|Maxrace}。",
+"go": "{Maxrace|Maxrace}、スタート！",
+"finish": "さあ{Maxrace|Maxrace}、ゴールです！",
+"top": "首位に立つのは{Maxrace|Maxrace}です。"
+}
+},
+{
+"sid": "76561199107115979",
+"name": "mkkrisz23",
+"lines": {
+"join": "ここで{mkkrisz23|hu-HU:M K Krisz}に切り替えます。",
+"start": "さあ、{mkkrisz23|hu-HU:M K Krisz}、スタートを待ちます。",
+"go": "{mkkrisz23|hu-HU:M K Krisz}、スタート！",
+"finish": "{mkkrisz23|hu-HU:M K Krisz}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{mkkrisz23|hu-HU:M K Krisz}。"
+}
+},
+{
+"sid": "76561197969767405",
+"name": "Bee_Racer",
+"lines": {
+"join": "{Bee_Racer|Bee Racer}の走りを見てみましょう。",
+"start": "スタート地点には{Bee_Racer|Bee Racer}。",
+"go": "{Bee_Racer|Bee Racer}が飛び出していきました！",
+"finish": "さあ{Bee_Racer|Bee Racer}、ゴールです！",
+"top": "今日のトップは{Bee_Racer|Bee Racer}です。"
+}
+},
+{
+"sid": "76561198840204907",
+"name": "jc.roche",
+"lines": {
+"join": "{jc.roche|fr-FR:J C Roche}の様子はどうでしょうか。",
+"start": "スタート地点には{jc.roche|fr-FR:J C Roche}。",
+"go": "{jc.roche|fr-FR:J C Roche}が飛び出していきました！",
+"finish": "{jc.roche|fr-FR:J C Roche}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{jc.roche|fr-FR:J C Roche}。"
+}
+},
+{
+"sid": "76561199107784828",
+"name": "cissou108",
+"lines": {
+"join": "{cissou108|cissou}の走りを見てみましょう。",
+"start": "{cissou108|cissou}がスタートラインにつきました。",
+"go": "{cissou108|cissou}、行ったー！",
+"finish": "さあ{cissou108|cissou}、ゴールです！",
+"top": "今日のトップは{cissou108|cissou}です。"
+}
+},
+{
+"sid": "76561199562573334",
+"name": "dorian.delagne",
+"lines": {
+"join": "ステージ上の{dorian.delagne|fr-FR:Dorian Delagne}です。",
+"start": "{dorian.delagne|fr-FR:Dorian Delagne}がスタートラインにつきました。",
+"go": "{dorian.delagne|fr-FR:Dorian Delagne}が飛び出していきました！",
+"finish": "{dorian.delagne|fr-FR:Dorian Delagne}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{dorian.delagne|fr-FR:Dorian Delagne}。"
+}
+},
+{
+"sid": "76561198896195847",
+"name": "esimic",
+"lines": {
+"join": "{esimic|esimic}の走りを見てみましょう。",
+"start": "さあ、{esimic|esimic}、スタートを待ちます。",
+"go": "{esimic|esimic}が飛び出していきました！",
+"finish": "{esimic|esimic}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{esimic|esimic}です。"
+}
+},
+{
+"sid": "76561198875608017",
+"name": "[GFnR]Gurren_Su-27",
+"lines": {
+"join": "さあ、{[GFnR]Gurren_Su-27|Gurren}です。",
+"start": "{[GFnR]Gurren_Su-27|Gurren}がスタートラインにつきました。",
+"go": "{[GFnR]Gurren_Su-27|Gurren}、行ったー！",
+"finish": "さあ{[GFnR]Gurren_Su-27|Gurren}、ゴールです！",
+"top": "今日のターゲットタイムは{[GFnR]Gurren_Su-27|Gurren}。"
+}
+},
+{
+"sid": "76561199003761834",
+"name": "j.lespits",
+"lines": {
+"join": "ステージ上の{j.lespits|J. Lespits}です。",
+"start": "さあ、{j.lespits|J. Lespits}、スタートを待ちます。",
+"go": "{j.lespits|J. Lespits}、行ったー！",
+"finish": "{j.lespits|J. Lespits}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{j.lespits|J. Lespits}です。"
+}
+},
+{
+"sid": "76561198938704911",
+"name": "b.gea17",
+"lines": {
+"join": "ステージ上の{b.gea17|B. Gea}です。",
+"start": "さあ、{b.gea17|B. Gea}、スタートを待ちます。",
+"go": "{b.gea17|B. Gea}、行ったー！",
+"finish": "{b.gea17|B. Gea}、フィニッシュラインに帰ってきた！",
+"top": "今日のペースを作っているのは{b.gea17|B. Gea}。"
+}
+},
+{
+"sid": "76561199076647579",
+"name": "frascoia.g",
+"lines": {
+"join": "ステージ上の{frascoia.g|Frascoia G}です。",
+"start": "{frascoia.g|Frascoia G}がスタートラインにつきました。",
+"go": "{frascoia.g|Frascoia G}、スタート！",
+"finish": "{frascoia.g|Frascoia G}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{frascoia.g|Frascoia G}。"
+}
+},
+{
+"sid": "76561199021647363",
+"name": "waka",
+"lines": {
+"join": "{waka|waka}の走りを見てみましょう。",
+"start": "スタート地点には{waka|waka}。",
+"go": "{waka|waka}、行ったー！",
+"finish": "{waka|waka}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{waka|waka}。"
+}
+},
+{
+"sid": "76561198163224500",
+"name": "mathieu",
+"lines": {
+"join": "ステージ上の{mathieu|mathieu}です。",
+"start": "スタート地点には{mathieu|mathieu}。",
+"go": "{mathieu|mathieu}が飛び出していきました！",
+"finish": "{mathieu|mathieu}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{mathieu|mathieu}。"
+}
+},
+{
+"sid": "76561198381241140",
+"name": "THEO-SAM",
+"lines": {
+"join": "{THEO-SAM|Theo Sam}の走りを見てみましょう。",
+"start": "さあ、{THEO-SAM|Theo Sam}、スタートを待ちます。",
+"go": "{THEO-SAM|Theo Sam}、スタート！",
+"finish": "{THEO-SAM|Theo Sam}、フィニッシュラインに帰ってきた！",
+"top": "今日のペースを作っているのは{THEO-SAM|Theo Sam}。"
+}
+},
+{
+"sid": "76561198250992210",
+"name": "Andreattila2127",
+"lines": {
+"join": "ステージ上の{Andreattila2127|hu-HU:Andre Attila}です。",
+"start": "{Andreattila2127|hu-HU:Andre Attila}がスタートラインにつきました。",
+"go": "{Andreattila2127|hu-HU:Andre Attila}が飛び出していきました！",
+"finish": "{Andreattila2127|hu-HU:Andre Attila}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{Andreattila2127|hu-HU:Andre Attila}。"
+}
+},
+{
+"sid": "76561199542549601",
+"name": "FunkyRase",
+"lines": {
+"join": "ここで{FunkyRase|Funky Rase}に切り替えます。",
+"start": "{FunkyRase|Funky Rase}がスタートラインにつきました。",
+"go": "{FunkyRase|Funky Rase}、行ったー！",
+"finish": "さあ{FunkyRase|Funky Rase}、ゴールです！",
+"top": "首位に立つのは{FunkyRase|Funky Rase}です。"
+}
+},
+{
+"sid": "76561199800634665",
+"name": "gregvll",
+"lines": {
+"join": "さあ、{gregvll|Greg V L L}です。",
+"start": "{gregvll|Greg V L L}がスタートラインにつきました。",
+"go": "{gregvll|Greg V L L}、スタート！",
+"finish": "{gregvll|Greg V L L}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{gregvll|Greg V L L}です。"
+}
+},
+{
+"sid": "76561198017021975",
+"name": "Rwaggy",
+"lines": {
+"join": "{Rwaggy|Rwaggy}の様子はどうでしょうか。",
+"start": "さあ、{Rwaggy|Rwaggy}、スタートを待ちます。",
+"go": "{Rwaggy|Rwaggy}、行ったー！",
+"finish": "{Rwaggy|Rwaggy}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{Rwaggy|Rwaggy}。"
+}
+},
+{
+"sid": "76561199189092576",
+"name": "hrabovszky.adam",
+"lines": {
+"join": "{hrabovszky.adam|hu-HU:Hrabovszky Ádám}の様子はどうでしょうか。",
+"start": "スタート地点には{hrabovszky.adam|hu-HU:Hrabovszky Ádám}。",
+"go": "{hrabovszky.adam|hu-HU:Hrabovszky Ádám}が飛び出していきました！",
+"finish": "さあ{hrabovszky.adam|hu-HU:Hrabovszky Ádám}、ゴールです！",
+"top": "今日のトップは{hrabovszky.adam|hu-HU:Hrabovszky Ádám}です。"
+}
+},
+{
+"sid": "76561198120811109",
+"name": "h.tkhra",
+"lines": {
+"join": "さあ、{h.tkhra|H T K H R A}です。",
+"start": "{h.tkhra|H T K H R A}がスタートラインにつきました。",
+"go": "{h.tkhra|H T K H R A}が飛び出していきました！",
+"finish": "{h.tkhra|H T K H R A}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{h.tkhra|H T K H R A}。"
+}
+},
+{
+"sid": "76561198887134405",
+"name": "JATTILA",
+"lines": {
+"join": "ステージ上の{JATTILA|J Attila}です。",
+"start": "さあ、{JATTILA|J Attila}、スタートを待ちます。",
+"go": "{JATTILA|J Attila}、スタート！",
+"finish": "{JATTILA|J Attila}がフィニッシュへ！",
+"top": "首位に立つのは{JATTILA|J Attila}です。"
+}
+},
+{
+"sid": "76561198708530826",
+"name": "ManuJve",
+"lines": {
+"join": "{ManuJve|Manu J V E}の走りを見てみましょう。",
+"start": "{ManuJve|Manu J V E}がスタートラインにつきました。",
+"go": "{ManuJve|Manu J V E}、行ったー！",
+"finish": "{ManuJve|Manu J V E}、フィニッシュラインに帰ってきた！",
+"top": "今日のペースを作っているのは{ManuJve|Manu J V E}。"
+}
+},
+{
+"sid": "76561198068722135",
+"name": "mika",
+"lines": {
+"join": "ステージ上の{mika|mika}です。",
+"start": "スタート地点には{mika|mika}。",
+"go": "{mika|mika}、行ったー！",
+"finish": "{mika|mika}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{mika|mika}。"
+}
+},
+{
+"sid": "76561198014755214",
+"name": "Paolo Ghibaudo",
+"lines": {
+"join": "ここで{Paolo Ghibaudo|it-IT:Paolo Ghibaudo}に切り替えます。",
+"start": "スタート地点には{Paolo Ghibaudo|it-IT:Paolo Ghibaudo}。",
+"go": "{Paolo Ghibaudo|it-IT:Paolo Ghibaudo}、行ったー！",
+"finish": "{Paolo Ghibaudo|it-IT:Paolo Ghibaudo}がフィニッシュへ！",
+"top": "今日のトップは{Paolo Ghibaudo|it-IT:Paolo Ghibaudo}です。"
+}
+},
+{
+"sid": "76561198072308140",
+"name": "babirak.tamas",
+"lines": {
+"join": "さあ、{babirak.tamas|hu-HU:Babirák Tamás}です。",
+"start": "さあ、{babirak.tamas|hu-HU:Babirák Tamás}、スタートを待ちます。",
+"go": "{babirak.tamas|hu-HU:Babirák Tamás}、行ったー！",
+"finish": "{babirak.tamas|hu-HU:Babirák Tamás}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{babirak.tamas|hu-HU:Babirák Tamás}です。"
+}
+},
+{
+"sid": "76561198288474789",
+"name": "AHoAHo MAN",
+"lines": {
+"join": "ここで{AHoAHo MAN|Aho Aho Man}に切り替えます。",
+"start": "スタート地点には{AHoAHo MAN|Aho Aho Man}。",
+"go": "{AHoAHo MAN|Aho Aho Man}が飛び出していきました！",
+"finish": "{AHoAHo MAN|Aho Aho Man}、フィニッシュラインに帰ってきた！",
+"top": "今日のペースを作っているのは{AHoAHo MAN|Aho Aho Man}。"
+}
+},
+{
+"sid": "76561199581225683",
+"name": "クビがいたい",
+"lines": {
+"join": "さあ、{クビがいたい|クビがいたい}です。",
+"start": "スタート地点には{クビがいたい|クビがいたい}。",
+"go": "{クビがいたい|クビがいたい}、スタート！",
+"finish": "{クビがいたい|クビがいたい}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{クビがいたい|クビがいたい}。"
+}
+},
+{
+"sid": "76561199883414557",
+"name": "marco.ciro86",
+"lines": {
+"join": "さあ、{marco.ciro86|it-IT:Marco Ciro}です。",
+"start": "さあ、{marco.ciro86|it-IT:Marco Ciro}、スタートを待ちます。",
+"go": "{marco.ciro86|it-IT:Marco Ciro}が飛び出していきました！",
+"finish": "{marco.ciro86|it-IT:Marco Ciro}がフィニッシュへ！",
+"top": "今日のトップは{marco.ciro86|it-IT:Marco Ciro}です。"
+}
+},
+{
+"sid": "76561198034532785",
+"name": "izoli [HUN]",
+"lines": {
+"join": "さあ、{izoli [HUN]|Izoli}です。",
+"start": "スタート地点には{izoli [HUN]|Izoli}。",
+"go": "{izoli [HUN]|Izoli}、行ったー！",
+"finish": "さあ{izoli [HUN]|Izoli}、ゴールです！",
+"top": "首位に立つのは{izoli [HUN]|Izoli}です。"
+}
+},
+{
+"sid": "76561198825335559",
+"name": "ukkie3",
+"lines": {
+"join": "さあ、{ukkie3|Ukkie}です。",
+"start": "スタート地点には{ukkie3|Ukkie}。",
+"go": "{ukkie3|Ukkie}、行ったー！",
+"finish": "{ukkie3|Ukkie}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{ukkie3|Ukkie}。"
+}
+},
+{
+"sid": "76561198133033102",
+"name": "Ajibee Ajifuryai",
+"lines": {
+"join": "ここで{Ajibee Ajifuryai|Ajibee Ajifuryai}に切り替えます。",
+"start": "{Ajibee Ajifuryai|Ajibee Ajifuryai}がスタートラインにつきました。",
+"go": "{Ajibee Ajifuryai|Ajibee Ajifuryai}が飛び出していきました！",
+"finish": "さあ{Ajibee Ajifuryai|Ajibee Ajifuryai}、ゴールです！",
+"top": "今日のペースを作っているのは{Ajibee Ajifuryai|Ajibee Ajifuryai}。"
+}
+},
+{
+"sid": "76561198121482071",
+"name": "mesa",
+"lines": {
+"join": "{mesa|mesa}の走りを見てみましょう。",
+"start": "{mesa|mesa}がスタートラインにつきました。",
+"go": "{mesa|mesa}、行ったー！",
+"finish": "{mesa|mesa}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{mesa|mesa}です。"
+}
+},
+{
+"sid": "76561198035502840",
+"name": "marco.picardi",
+"lines": {
+"join": "{marco.picardi|it-IT:Marco Picardi}の走りを見てみましょう。",
+"start": "さあ、{marco.picardi|it-IT:Marco Picardi}、スタートを待ちます。",
+"go": "{marco.picardi|it-IT:Marco Picardi}が飛び出していきました！",
+"finish": "さあ{marco.picardi|it-IT:Marco Picardi}、ゴールです！",
+"top": "今日のトップは{marco.picardi|it-IT:Marco Picardi}です。"
+}
+},
+{
+"sid": "76561199221458376",
+"name": "Boo-bokeneko",
+"lines": {
+"join": "{Boo-bokeneko|Boo Bokeneko}の走りを見てみましょう。",
+"start": "スタート地点には{Boo-bokeneko|Boo Bokeneko}。",
+"go": "{Boo-bokeneko|Boo Bokeneko}が飛び出していきました！",
+"finish": "さあ{Boo-bokeneko|Boo Bokeneko}、ゴールです！",
+"top": "今日のターゲットタイムは{Boo-bokeneko|Boo Bokeneko}。"
+}
+},
+{
+"sid": "76561198352556876",
+"name": "Scar",
+"lines": {
+"join": "ステージ上の{Scar|Scar}です。",
+"start": "スタート地点には{Scar|Scar}。",
+"go": "{Scar|Scar}、行ったー！",
+"finish": "さあ{Scar|Scar}、ゴールです！",
+"top": "今日のターゲットタイムは{Scar|Scar}。"
+}
+},
+{
+"sid": "76561199134904561",
+"name": "hideteru75",
+"lines": {
+"join": "ここで{hideteru75|hideteru}に切り替えます。",
+"start": "{hideteru75|hideteru}がスタートラインにつきました。",
+"go": "{hideteru75|hideteru}、スタート！",
+"finish": "{hideteru75|hideteru}がフィニッシュへ！",
+"top": "今日のトップは{hideteru75|hideteru}です。"
+}
+},
+{
+"sid": "76561198040706743",
+"name": "Prophet Odyssey",
+"lines": {
+"join": "ステージ上の{Prophet Odyssey|Prophet Odyssey}です。",
+"start": "{Prophet Odyssey|Prophet Odyssey}がスタートラインにつきました。",
+"go": "{Prophet Odyssey|Prophet Odyssey}、行ったー！",
+"finish": "さあ{Prophet Odyssey|Prophet Odyssey}、ゴールです！",
+"top": "今日のターゲットタイムは{Prophet Odyssey|Prophet Odyssey}。"
+}
+},
+{
+"sid": "76561198046586316",
+"name": "Matus László",
+"lines": {
+"join": "さあ、{Matus László|hu-HU:Matus László}です。",
+"start": "{Matus László|hu-HU:Matus László}がスタートラインにつきました。",
+"go": "{Matus László|hu-HU:Matus László}、行ったー！",
+"finish": "{Matus László|hu-HU:Matus László}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{Matus László|hu-HU:Matus László}。"
+}
+},
+{
+"sid": "76561199192002134",
+"name": "OPハニー",
+"lines": {
+"join": "{OPハニー|OPハニー}の様子はどうでしょうか。",
+"start": "さあ、{OPハニー|OPハニー}、スタートを待ちます。",
+"go": "{OPハニー|OPハニー}が飛び出していきました！",
+"finish": "{OPハニー|OPハニー}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{OPハニー|OPハニー}。"
+}
+},
+{
+"sid": "76561199035762829",
+"name": "maldini38",
+"lines": {
+"join": "{maldini38|maldini}の走りを見てみましょう。",
+"start": "さあ、{maldini38|maldini}、スタートを待ちます。",
+"go": "{maldini38|maldini}、行ったー！",
+"finish": "{maldini38|maldini}、フィニッシュラインに帰ってきた！",
+"top": "今日のペースを作っているのは{maldini38|maldini}。"
+}
+},
+{
+"sid": "76561198019983124",
+"name": "Jason574",
+"lines": {
+"join": "さあ、{Jason574|Jason}です。",
+"start": "{Jason574|Jason}がスタートラインにつきました。",
+"go": "{Jason574|Jason}、スタート！",
+"finish": "{Jason574|Jason}、フィニッシュラインに帰ってきた！",
+"top": "今日のペースを作っているのは{Jason574|Jason}。"
+}
+},
+{
+"sid": "76561198065892078",
+"name": "[GFnR] ts_21_jp",
+"lines": {
+"join": "ステージ上の{[GFnR] ts_21_jp|T S}です。",
+"start": "スタート地点には{[GFnR] ts_21_jp|T S}。",
+"go": "{[GFnR] ts_21_jp|T S}、行ったー！",
+"finish": "さあ{[GFnR] ts_21_jp|T S}、ゴールです！",
+"top": "今日のペースを作っているのは{[GFnR] ts_21_jp|T S}。"
+}
+},
+{
+"sid": "76561199834721748",
+"name": "mqrni0417",
+"lines": {
+"join": "{mqrni0417|mqrni}の走りを見てみましょう。",
+"start": "さあ、{mqrni0417|mqrni}、スタートを待ちます。",
+"go": "{mqrni0417|mqrni}、行ったー！",
+"finish": "さあ{mqrni0417|mqrni}、ゴールです！",
+"top": "今日のトップは{mqrni0417|mqrni}です。"
+}
+},
+{
+"sid": "76561198872305411",
+"name": "A. PICCIN",
+"lines": {
+"join": "ここで{A. PICCIN|it-IT:A. Piccin}に切り替えます。",
+"start": "{A. PICCIN|it-IT:A. Piccin}がスタートラインにつきました。",
+"go": "{A. PICCIN|it-IT:A. Piccin}、スタート！",
+"finish": "{A. PICCIN|it-IT:A. Piccin}、フィニッシュラインに帰ってきた！",
+"top": "今日のペースを作っているのは{A. PICCIN|it-IT:A. Piccin}。"
+}
+},
+{
+"sid": "76561199213127978",
+"name": "Jun × 2",
+"lines": {
+"join": "{Jun × 2|Jun Jun}の走りを見てみましょう。",
+"start": "さあ、{Jun × 2|Jun Jun}、スタートを待ちます。",
+"go": "{Jun × 2|Jun Jun}が飛び出していきました！",
+"finish": "{Jun × 2|Jun Jun}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{Jun × 2|Jun Jun}。"
+}
+},
+{
+"sid": "76561199123345100",
+"name": "takuh",
+"lines": {
+"join": "さあ、{takuh|takuh}です。",
+"start": "スタート地点には{takuh|takuh}。",
+"go": "{takuh|takuh}、行ったー！",
+"finish": "{takuh|takuh}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{takuh|takuh}です。"
+}
+},
+{
+"sid": "76561198216988265",
+"name": "cicco91",
+"lines": {
+"join": "ステージ上の{cicco91|cicco}です。",
+"start": "さあ、{cicco91|cicco}、スタートを待ちます。",
+"go": "{cicco91|cicco}、行ったー！",
+"finish": "{cicco91|cicco}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{cicco91|cicco}。"
+}
+},
+{
+"sid": "76561199571843314",
+"name": "tomi.adam",
+"lines": {
+"join": "{tomi.adam|hu-HU:Tomi Ádám}の走りを見てみましょう。",
+"start": "スタート地点には{tomi.adam|hu-HU:Tomi Ádám}。",
+"go": "{tomi.adam|hu-HU:Tomi Ádám}、スタート！",
+"finish": "さあ{tomi.adam|hu-HU:Tomi Ádám}、ゴールです！",
+"top": "首位に立つのは{tomi.adam|hu-HU:Tomi Ádám}です。"
+}
+},
+{
+"sid": "76561198049763776",
+"name": "tochi1012NGNL",
+"lines": {
+"join": "{tochi1012NGNL|Tochi}の走りを見てみましょう。",
+"start": "スタート地点には{tochi1012NGNL|Tochi}。",
+"go": "{tochi1012NGNL|Tochi}が飛び出していきました！",
+"finish": "{tochi1012NGNL|Tochi}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{tochi1012NGNL|Tochi}。"
+}
+},
+{
+"sid": "76561199807964154",
+"name": "Nicolás Torres",
+"lines": {
+"join": "{Nicolás Torres|es-AR:Nicolás Torres}の走りを見てみましょう。",
+"start": "さあ、{Nicolás Torres|es-AR:Nicolás Torres}、スタートを待ちます。",
+"go": "{Nicolás Torres|es-AR:Nicolás Torres}が飛び出していきました！",
+"finish": "さあ{Nicolás Torres|es-AR:Nicolás Torres}、ゴールです！",
+"top": "今日のターゲットタイムは{Nicolás Torres|es-AR:Nicolás Torres}。"
+}
+},
+{
+"sid": "76561198850294215",
+"name": "DosancoN",
+"lines": {
+"join": "さあ、{DosancoN|Dosanko}です。",
+"start": "さあ、{DosancoN|Dosanko}、スタートを待ちます。",
+"go": "{DosancoN|Dosanko}が飛び出していきました！",
+"finish": "{DosancoN|Dosanko}がフィニッシュへ！",
+"top": "首位に立つのは{DosancoN|Dosanko}です。"
+}
+},
+{
+"sid": "76561198029700708",
+"name": "Andji",
+"lines": {
+"join": "ステージ上の{Andji|Andji}です。",
+"start": "さあ、{Andji|Andji}、スタートを待ちます。",
+"go": "{Andji|Andji}が飛び出していきました！",
+"finish": "さあ{Andji|Andji}、ゴールです！",
+"top": "首位に立つのは{Andji|Andji}です。"
+}
+},
+{
+"sid": "76561199557291200",
+"name": "totaur2008",
+"lines": {
+"join": "さあ、{totaur2008|totaur}です。",
+"start": "スタート地点には{totaur2008|totaur}。",
+"go": "{totaur2008|totaur}が飛び出していきました！",
+"finish": "さあ{totaur2008|totaur}、ゴールです！",
+"top": "今日のペースを作っているのは{totaur2008|totaur}。"
+}
+},
+{
+"sid": "76561199843856256",
+"name": "Flopiti",
+"lines": {
+"join": "{Flopiti|Flopiti}の様子はどうでしょうか。",
+"start": "{Flopiti|Flopiti}がスタートラインにつきました。",
+"go": "{Flopiti|Flopiti}が飛び出していきました！",
+"finish": "{Flopiti|Flopiti}がフィニッシュへ！",
+"top": "首位に立つのは{Flopiti|Flopiti}です。"
+}
+},
+{
+"sid": "76561199818426022",
+"name": "hirozo0104",
+"lines": {
+"join": "ステージ上の{hirozo0104|hirozo}です。",
+"start": "スタート地点には{hirozo0104|hirozo}。",
+"go": "{hirozo0104|hirozo}、行ったー！",
+"finish": "{hirozo0104|hirozo}がフィニッシュへ！",
+"top": "今日のトップは{hirozo0104|hirozo}です。"
+}
+},
+{
+"sid": "76561199191787108",
+"name": "SHIROCHAN",
+"lines": {
+"join": "{SHIROCHAN|Shirochan}の走りを見てみましょう。",
+"start": "スタート地点には{SHIROCHAN|Shirochan}。",
+"go": "{SHIROCHAN|Shirochan}が飛び出していきました！",
+"finish": "{SHIROCHAN|Shirochan}がフィニッシュへ！",
+"top": "今日のトップは{SHIROCHAN|Shirochan}です。"
+}
+},
+{
+"sid": "76561198964642847",
+"name": "nobonobo",
+"lines": {
+"join": "{nobonobo|nobonobo}の走りを見てみましょう。",
+"start": "スタート地点には{nobonobo|nobonobo}。",
+"go": "{nobonobo|nobonobo}、スタート！",
+"finish": "{nobonobo|nobonobo}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{nobonobo|nobonobo}。"
+}
+},
+{
+"sid": "76561198247138670",
+"name": "Janneman60",
+"lines": {
+"join": "{Janneman60|Janneman}の走りを見てみましょう。",
+"start": "{Janneman60|Janneman}がスタートラインにつきました。",
+"go": "{Janneman60|Janneman}が飛び出していきました！",
+"finish": "{Janneman60|Janneman}、フィニッシュラインに帰ってきた！",
+"top": "今日のペースを作っているのは{Janneman60|Janneman}。"
+}
+},
+{
+"sid": "76561198932682502",
+"name": "Kouji",
+"lines": {
+"join": "さあ、{Kouji|Kouji}です。",
+"start": "{Kouji|Kouji}がスタートラインにつきました。",
+"go": "{Kouji|Kouji}が飛び出していきました！",
+"finish": "{Kouji|Kouji}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{Kouji|Kouji}。"
+}
+},
+{
+"sid": "76561199767132538",
+"name": "Drank Driver",
+"lines": {
+"join": "ステージ上の{Drank Driver|Drank Driver}です。",
+"start": "{Drank Driver|Drank Driver}がスタートラインにつきました。",
+"go": "{Drank Driver|Drank Driver}、行ったー！",
+"finish": "{Drank Driver|Drank Driver}がフィニッシュへ！",
+"top": "首位に立つのは{Drank Driver|Drank Driver}です。"
+}
+},
+{
+"sid": "76561199245626625",
+"name": "stef",
+"lines": {
+"join": "{stef|stef}の様子はどうでしょうか。",
+"start": "{stef|stef}がスタートラインにつきました。",
+"go": "{stef|stef}、行ったー！",
+"finish": "{stef|stef}がフィニッシュへ！",
+"top": "首位に立つのは{stef|stef}です。"
+}
+},
+{
+"sid": "76561197970643435",
+"name": "Marco Giuttari",
+"lines": {
+"join": "ここで{Marco Giuttari|it-IT:Marco Giuttari}に切り替えます。",
+"start": "スタート地点には{Marco Giuttari|it-IT:Marco Giuttari}。",
+"go": "{Marco Giuttari|it-IT:Marco Giuttari}が飛び出していきました！",
+"finish": "{Marco Giuttari|it-IT:Marco Giuttari}がフィニッシュへ！",
+"top": "首位に立つのは{Marco Giuttari|it-IT:Marco Giuttari}です。"
+}
+},
+{
+"sid": "76561198021034777",
+"name": "ututatise",
+"lines": {
+"join": "ステージ上の{ututatise|ututatise}です。",
+"start": "{ututatise|ututatise}がスタートラインにつきました。",
+"go": "{ututatise|ututatise}が飛び出していきました！",
+"finish": "{ututatise|ututatise}がフィニッシュへ！",
+"top": "首位に立つのは{ututatise|ututatise}です。"
+}
+},
+{
+"sid": "76561198025205193",
+"name": "Godzio",
+"lines": {
+"join": "ここで{Godzio|Godzio}に切り替えます。",
+"start": "スタート地点には{Godzio|Godzio}。",
+"go": "{Godzio|Godzio}が飛び出していきました！",
+"finish": "{Godzio|Godzio}がフィニッシュへ！",
+"top": "今日のトップは{Godzio|Godzio}です。"
+}
+},
+{
+"sid": "76561199104795604",
+"name": "Locke-Kazumaru",
+"lines": {
+"join": "{Locke-Kazumaru|Locke Kazumaru}の走りを見てみましょう。",
+"start": "スタート地点には{Locke-Kazumaru|Locke Kazumaru}。",
+"go": "{Locke-Kazumaru|Locke Kazumaru}、行ったー！",
+"finish": "さあ{Locke-Kazumaru|Locke Kazumaru}、ゴールです！",
+"top": "今日のトップは{Locke-Kazumaru|Locke Kazumaru}です。"
+}
+},
+{
+"sid": "76561198005770203",
+"name": "Marco Piardi",
+"lines": {
+"join": "{Marco Piardi|it-IT:Marco Piardi}の様子はどうでしょうか。",
+"start": "スタート地点には{Marco Piardi|it-IT:Marco Piardi}。",
+"go": "{Marco Piardi|it-IT:Marco Piardi}が飛び出していきました！",
+"finish": "{Marco Piardi|it-IT:Marco Piardi}がフィニッシュへ！",
+"top": "今日のトップは{Marco Piardi|it-IT:Marco Piardi}です。"
+}
+},
+{
+"sid": "76561198167192122",
+"name": "hi.amirhamzah",
+"lines": {
+"join": "ステージ上の{hi.amirhamzah|Amir Hamzah}です。",
+"start": "さあ、{hi.amirhamzah|Amir Hamzah}、スタートを待ちます。",
+"go": "{hi.amirhamzah|Amir Hamzah}が飛び出していきました！",
+"finish": "さあ{hi.amirhamzah|Amir Hamzah}、ゴールです！",
+"top": "今日のターゲットタイムは{hi.amirhamzah|Amir Hamzah}。"
+}
+},
+{
+"sid": "76561198415727989",
+"name": "DragiGus",
+"lines": {
+"join": "ステージ上の{DragiGus|Dragi Gus}です。",
+"start": "スタート地点には{DragiGus|Dragi Gus}。",
+"go": "{DragiGus|Dragi Gus}が飛び出していきました！",
+"finish": "{DragiGus|Dragi Gus}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{DragiGus|Dragi Gus}。"
+}
+},
+{
+"sid": "76561198446339432",
+"name": "Post-op Snookie",
+"lines": {
+"join": "ここで{Post-op Snookie|Post op Snookie}に切り替えます。",
+"start": "さあ、{Post-op Snookie|Post op Snookie}、スタートを待ちます。",
+"go": "{Post-op Snookie|Post op Snookie}、行ったー！",
+"finish": "さあ{Post-op Snookie|Post op Snookie}、ゴールです！",
+"top": "首位に立つのは{Post-op Snookie|Post op Snookie}です。"
+}
+},
+{
+"sid": "76561199189596242",
+"name": "ASHIKUBI",
+"lines": {
+"join": "{ASHIKUBI|Ashikubi}の走りを見てみましょう。",
+"start": "スタート地点には{ASHIKUBI|Ashikubi}。",
+"go": "{ASHIKUBI|Ashikubi}、スタート！",
+"finish": "{ASHIKUBI|Ashikubi}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{ASHIKUBI|Ashikubi}です。"
+}
+},
+{
+"sid": "76561199386830242",
+"name": "Arnie04",
+"lines": {
+"join": "{Arnie04|Arnie}の走りを見てみましょう。",
+"start": "スタート地点には{Arnie04|Arnie}。",
+"go": "{Arnie04|Arnie}が飛び出していきました！",
+"finish": "さあ{Arnie04|Arnie}、ゴールです！",
+"top": "今日のターゲットタイムは{Arnie04|Arnie}。"
+}
+},
+{
+"sid": "76561199188448768",
+"name": "Xeno@",
+"lines": {
+"join": "{Xeno@|Xeno}の様子はどうでしょうか。",
+"start": "さあ、{Xeno@|Xeno}、スタートを待ちます。",
+"go": "{Xeno@|Xeno}、行ったー！",
+"finish": "{Xeno@|Xeno}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{Xeno@|Xeno}。"
+}
+},
+{
+"sid": "76561198016817795",
+"name": "Twisterounet",
+"lines": {
+"join": "{Twisterounet|Twisterounet}の様子はどうでしょうか。",
+"start": "スタート地点には{Twisterounet|Twisterounet}。",
+"go": "{Twisterounet|Twisterounet}、スタート！",
+"finish": "さあ{Twisterounet|Twisterounet}、ゴールです！",
+"top": "首位に立つのは{Twisterounet|Twisterounet}です。"
+}
+},
+{
+"sid": "76561198032510275",
+"name": "Seseri",
+"lines": {
+"join": "{Seseri|Seseri}の様子はどうでしょうか。",
+"start": "{Seseri|Seseri}がスタートラインにつきました。",
+"go": "{Seseri|Seseri}、行ったー！",
+"finish": "{Seseri|Seseri}、フィニッシュラインに帰ってきた！",
+"top": "今日のペースを作っているのは{Seseri|Seseri}。"
+}
+},
+{
+"sid": "76561198878106155",
+"name": "Steve_C78",
+"lines": {
+"join": "さあ、{Steve_C78|Steve C}です。",
+"start": "{Steve_C78|Steve C}がスタートラインにつきました。",
+"go": "{Steve_C78|Steve C}、行ったー！",
+"finish": "さあ{Steve_C78|Steve C}、ゴールです！",
+"top": "今日のトップは{Steve_C78|Steve C}です。"
+}
+},
+{
+"sid": "76561198300496080",
+"name": "Masa Raido",
+"lines": {
+"join": "ステージ上の{Masa Raido|Masa Raido}です。",
+"start": "{Masa Raido|Masa Raido}がスタートラインにつきました。",
+"go": "{Masa Raido|Masa Raido}、行ったー！",
+"finish": "さあ{Masa Raido|Masa Raido}、ゴールです！",
+"top": "今日のトップは{Masa Raido|Masa Raido}です。"
+}
+},
+{
+"sid": "76561198280844638",
+"name": "Claudio Boggio",
+"lines": {
+"join": "{Claudio Boggio|it-IT:Claudio Boggio}の様子はどうでしょうか。",
+"start": "スタート地点には{Claudio Boggio|it-IT:Claudio Boggio}。",
+"go": "{Claudio Boggio|it-IT:Claudio Boggio}が飛び出していきました！",
+"finish": "{Claudio Boggio|it-IT:Claudio Boggio}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{Claudio Boggio|it-IT:Claudio Boggio}。"
+}
+},
+{
+"sid": "76561199513017600",
+"name": "lingzhi_one",
+"lines": {
+"join": "ここで{lingzhi_one|Lingzhi One}に切り替えます。",
+"start": "スタート地点には{lingzhi_one|Lingzhi One}。",
+"go": "{lingzhi_one|Lingzhi One}、スタート！",
+"finish": "{lingzhi_one|Lingzhi One}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{lingzhi_one|Lingzhi One}です。"
+}
+},
+{
+"sid": "76561198310082024",
+"name": "chrisjouan974",
+"lines": {
+"join": "{chrisjouan974|fr-FR:Chris Jouan}の様子はどうでしょうか。",
+"start": "{chrisjouan974|fr-FR:Chris Jouan}がスタートラインにつきました。",
+"go": "{chrisjouan974|fr-FR:Chris Jouan}、行ったー！",
+"finish": "{chrisjouan974|fr-FR:Chris Jouan}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{chrisjouan974|fr-FR:Chris Jouan}。"
+}
+},
+{
+"sid": "76561198894163441",
+"name": "koolzero",
+"lines": {
+"join": "ステージ上の{koolzero|Kool Zero}です。",
+"start": "{koolzero|Kool Zero}がスタートラインにつきました。",
+"go": "{koolzero|Kool Zero}、行ったー！",
+"finish": "さあ{koolzero|Kool Zero}、ゴールです！",
+"top": "今日のトップは{koolzero|Kool Zero}です。"
+}
+},
+{
+"sid": "76561198839225856",
+"name": "jts0uu",
+"lines": {
+"join": "ステージ上の{jts0uu|J T S}です。",
+"start": "{jts0uu|J T S}がスタートラインにつきました。",
+"go": "{jts0uu|J T S}、行ったー！",
+"finish": "{jts0uu|J T S}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{jts0uu|J T S}です。"
+}
+},
+{
+"sid": "76561198133378283",
+"name": "Oi",
+"lines": {
+"join": "さあ、{Oi|Oi}です。",
+"start": "{Oi|Oi}がスタートラインにつきました。",
+"go": "{Oi|Oi}、スタート！",
+"finish": "{Oi|Oi}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{Oi|Oi}です。"
+}
+},
+{
+"sid": "76561198157543693",
+"name": "rkmalio2777",
+"lines": {
+"join": "{rkmalio2777|R K Malio}の走りを見てみましょう。",
+"start": "{rkmalio2777|R K Malio}がスタートラインにつきました。",
+"go": "{rkmalio2777|R K Malio}、行ったー！",
+"finish": "{rkmalio2777|R K Malio}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{rkmalio2777|R K Malio}。"
+}
+},
+{
+"sid": "76561199264474225",
+"name": "Régis Gosselin",
+"lines": {
+"join": "さあ、{Régis Gosselin|fr-FR:Régis Gosselin}です。",
+"start": "スタート地点には{Régis Gosselin|fr-FR:Régis Gosselin}。",
+"go": "{Régis Gosselin|fr-FR:Régis Gosselin}、行ったー！",
+"finish": "{Régis Gosselin|fr-FR:Régis Gosselin}がフィニッシュへ！",
+"top": "今日のトップは{Régis Gosselin|fr-FR:Régis Gosselin}です。"
+}
+},
+{
+"sid": "76561199394500357",
+"name": "転倒シミュレーター",
+"lines": {
+"join": "さあ、{転倒シミュレーター|転倒シミュレーター}です。",
+"start": "さあ、{転倒シミュレーター|転倒シミュレーター}、スタートを待ちます。",
+"go": "{転倒シミュレーター|転倒シミュレーター}、行ったー！",
+"finish": "{転倒シミュレーター|転倒シミュレーター}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{転倒シミュレーター|転倒シミュレーター}です。"
+}
+},
+{
+"sid": "76561199290087398",
+"name": "Hoodlum",
+"lines": {
+"join": "さあ、{Hoodlum|Hoodlum}です。",
+"start": "さあ、{Hoodlum|Hoodlum}、スタートを待ちます。",
+"go": "{Hoodlum|Hoodlum}が飛び出していきました！",
+"finish": "さあ{Hoodlum|Hoodlum}、ゴールです！",
+"top": "首位に立つのは{Hoodlum|Hoodlum}です。"
+}
+},
+{
+"sid": "76561199722563443",
+"name": "lilian.pascual",
+"lines": {
+"join": "{lilian.pascual|fr-FR:Lilian Pascual}の走りを見てみましょう。",
+"start": "{lilian.pascual|fr-FR:Lilian Pascual}がスタートラインにつきました。",
+"go": "{lilian.pascual|fr-FR:Lilian Pascual}が飛び出していきました！",
+"finish": "{lilian.pascual|fr-FR:Lilian Pascual}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{lilian.pascual|fr-FR:Lilian Pascual}。"
+}
+},
+{
+"sid": "76561199511460095",
+"name": "マウスブンブン星人だ",
+"lines": {
+"join": "ステージ上の{マウスブンブン星人だ|マウスブンブン星人だ}です。",
+"start": "{マウスブンブン星人だ|マウスブンブン星人だ}がスタートラインにつきました。",
+"go": "{マウスブンブン星人だ|マウスブンブン星人だ}、スタート！",
+"finish": "{マウスブンブン星人だ|マウスブンブン星人だ}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{マウスブンブン星人だ|マウスブンブン星人だ}。"
+}
+},
+{
+"sid": "76561199231953448",
+"name": "Lolpop65663",
+"lines": {
+"join": "ここで{Lolpop65663|Lolpop}に切り替えます。",
+"start": "スタート地点には{Lolpop65663|Lolpop}。",
+"go": "{Lolpop65663|Lolpop}、行ったー！",
+"finish": "さあ{Lolpop65663|Lolpop}、ゴールです！",
+"top": "今日のペースを作っているのは{Lolpop65663|Lolpop}。"
+}
+},
+{
+"sid": "76561198242804482",
+"name": "BartalisTibor",
+"lines": {
+"join": "ここで{BartalisTibor|hu-HU:Bartalis Tibor}に切り替えます。",
+"start": "さあ、{BartalisTibor|hu-HU:Bartalis Tibor}、スタートを待ちます。",
+"go": "{BartalisTibor|hu-HU:Bartalis Tibor}が飛び出していきました！",
+"finish": "さあ{BartalisTibor|hu-HU:Bartalis Tibor}、ゴールです！",
+"top": "首位に立つのは{BartalisTibor|hu-HU:Bartalis Tibor}です。"
+}
+},
+{
+"sid": "76561199091142590",
+"name": "L. Garandizou",
+"lines": {
+"join": "{L. Garandizou|fr-FR:L. Garandizou}の走りを見てみましょう。",
+"start": "さあ、{L. Garandizou|fr-FR:L. Garandizou}、スタートを待ちます。",
+"go": "{L. Garandizou|fr-FR:L. Garandizou}、行ったー！",
+"finish": "{L. Garandizou|fr-FR:L. Garandizou}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{L. Garandizou|fr-FR:L. Garandizou}。"
+}
+},
+{
+"sid": "76561198136041415",
+"name": "Benny",
+"lines": {
+"join": "{Benny|Benny}の様子はどうでしょうか。",
+"start": "スタート地点には{Benny|Benny}。",
+"go": "{Benny|Benny}が飛び出していきました！",
+"finish": "{Benny|Benny}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{Benny|Benny}です。"
+}
+},
+{
+"sid": "76561198258227754",
+"name": "Escaity",
+"lines": {
+"join": "{Escaity|Escaity}の様子はどうでしょうか。",
+"start": "スタート地点には{Escaity|Escaity}。",
+"go": "{Escaity|Escaity}が飛び出していきました！",
+"finish": "さあ{Escaity|Escaity}、ゴールです！",
+"top": "今日のペースを作っているのは{Escaity|Escaity}。"
+}
+},
+{
+"sid": "76561198988736816",
+"name": "kenouchama1965",
+"lines": {
+"join": "ここで{kenouchama1965|Kenouchama}に切り替えます。",
+"start": "{kenouchama1965|Kenouchama}がスタートラインにつきました。",
+"go": "{kenouchama1965|Kenouchama}、行ったー！",
+"finish": "さあ{kenouchama1965|Kenouchama}、ゴールです！",
+"top": "今日のターゲットタイムは{kenouchama1965|Kenouchama}。"
+}
+},
+{
+"sid": "76561199081609778",
+"name": "negima-acr",
+"lines": {
+"join": "ここで{negima-acr|Negima}に切り替えます。",
+"start": "さあ、{negima-acr|Negima}、スタートを待ちます。",
+"go": "{negima-acr|Negima}が飛び出していきました！",
+"finish": "{negima-acr|Negima}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{negima-acr|Negima}です。"
+}
+},
+{
+"sid": "76561199752729259",
+"name": "puttana gallo",
+"lines": {
+"join": "ここで{puttana gallo|it-IT:Puttana Gallo}に切り替えます。",
+"start": "スタート地点には{puttana gallo|it-IT:Puttana Gallo}。",
+"go": "{puttana gallo|it-IT:Puttana Gallo}、スタート！",
+"finish": "{puttana gallo|it-IT:Puttana Gallo}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{puttana gallo|it-IT:Puttana Gallo}。"
+}
+},
+{
+"sid": "76561198015166167",
+"name": "touhu072",
+"lines": {
+"join": "さあ、{touhu072|touhu}です。",
+"start": "さあ、{touhu072|touhu}、スタートを待ちます。",
+"go": "{touhu072|touhu}、行ったー！",
+"finish": "{touhu072|touhu}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{touhu072|touhu}です。"
+}
+},
+{
+"sid": "76561198024900724",
+"name": "show_ichi",
+"lines": {
+"join": "ステージ上の{show_ichi|Shoichi}です。",
+"start": "スタート地点には{show_ichi|Shoichi}。",
+"go": "{show_ichi|Shoichi}が飛び出していきました！",
+"finish": "{show_ichi|Shoichi}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{show_ichi|Shoichi}です。"
+}
+},
+{
+"sid": "76561198079837304",
+"name": "palulu__",
+"lines": {
+"join": "ここで{palulu__|Palulu}に切り替えます。",
+"start": "スタート地点には{palulu__|Palulu}。",
+"go": "{palulu__|Palulu}、行ったー！",
+"finish": "{palulu__|Palulu}がフィニッシュへ！",
+"top": "首位に立つのは{palulu__|Palulu}です。"
+}
+},
+{
+"sid": "76561198313981572",
+"name": "orler.racing",
+"lines": {
+"join": "ここで{orler.racing|Orler Racing}に切り替えます。",
+"start": "スタート地点には{orler.racing|Orler Racing}。",
+"go": "{orler.racing|Orler Racing}、スタート！",
+"finish": "さあ{orler.racing|Orler Racing}、ゴールです！",
+"top": "今日のターゲットタイムは{orler.racing|Orler Racing}。"
+}
+},
+{
+"sid": "76561198361950492",
+"name": "RedDevil91PL",
+"lines": {
+"join": "{RedDevil91PL|Red Devil}の様子はどうでしょうか。",
+"start": "{RedDevil91PL|Red Devil}がスタートラインにつきました。",
+"go": "{RedDevil91PL|Red Devil}、スタート！",
+"finish": "さあ{RedDevil91PL|Red Devil}、ゴールです！",
+"top": "今日のペースを作っているのは{RedDevil91PL|Red Devil}。"
+}
+},
+{
+"sid": "76561199556822338",
+"name": "paradicsom04",
+"lines": {
+"join": "{paradicsom04|hu-HU:Paradicsom}の走りを見てみましょう。",
+"start": "{paradicsom04|hu-HU:Paradicsom}がスタートラインにつきました。",
+"go": "{paradicsom04|hu-HU:Paradicsom}、スタート！",
+"finish": "{paradicsom04|hu-HU:Paradicsom}、フィニッシュラインに帰ってきた！",
+"top": "今日のペースを作っているのは{paradicsom04|hu-HU:Paradicsom}。"
+}
+},
+{
+"sid": "76561198003414449",
+"name": "KGeri",
+"lines": {
+"join": "{KGeri|hu-HU:K Geri}の様子はどうでしょうか。",
+"start": "さあ、{KGeri|hu-HU:K Geri}、スタートを待ちます。",
+"go": "{KGeri|hu-HU:K Geri}、行ったー！",
+"finish": "{KGeri|hu-HU:K Geri}がフィニッシュへ！",
+"top": "首位に立つのは{KGeri|hu-HU:K Geri}です。"
+}
+},
+{
+"sid": "76561197971049168",
+"name": "Dashimaki",
+"lines": {
+"join": "{Dashimaki|Dashimaki}の様子はどうでしょうか。",
+"start": "スタート地点には{Dashimaki|Dashimaki}。",
+"go": "{Dashimaki|Dashimaki}、行ったー！",
+"finish": "{Dashimaki|Dashimaki}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{Dashimaki|Dashimaki}です。"
+}
+},
+{
+"sid": "76561198146642047",
+"name": "autine_red",
+"lines": {
+"join": "{autine_red|Autine Red}の様子はどうでしょうか。",
+"start": "さあ、{autine_red|Autine Red}、スタートを待ちます。",
+"go": "{autine_red|Autine Red}、行ったー！",
+"finish": "さあ{autine_red|Autine Red}、ゴールです！",
+"top": "今日のペースを作っているのは{autine_red|Autine Red}。"
+}
+},
+{
+"sid": "76561199793126891",
+"name": "Jacopo Primoli",
+"lines": {
+"join": "{Jacopo Primoli|it-IT:Jacopo Primoli}の走りを見てみましょう。",
+"start": "スタート地点には{Jacopo Primoli|it-IT:Jacopo Primoli}。",
+"go": "{Jacopo Primoli|it-IT:Jacopo Primoli}が飛び出していきました！",
+"finish": "{Jacopo Primoli|it-IT:Jacopo Primoli}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{Jacopo Primoli|it-IT:Jacopo Primoli}です。"
+}
+},
+{
+"sid": "76561198688065023",
+"name": "なぽりたん",
+"lines": {
+"join": "{なぽりたん|なぽりたん}の様子はどうでしょうか。",
+"start": "スタート地点には{なぽりたん|なぽりたん}。",
+"go": "{なぽりたん|なぽりたん}、スタート！",
+"finish": "{なぽりたん|なぽりたん}がフィニッシュへ！",
+"top": "首位に立つのは{なぽりたん|なぽりたん}です。"
+}
+},
+{
+"sid": "76561199188934130",
+"name": "BP_Ammo AKM",
+"lines": {
+"join": "{BP_Ammo AKM|Ammo A K M}の走りを見てみましょう。",
+"start": "{BP_Ammo AKM|Ammo A K M}がスタートラインにつきました。",
+"go": "{BP_Ammo AKM|Ammo A K M}が飛び出していきました！",
+"finish": "さあ{BP_Ammo AKM|Ammo A K M}、ゴールです！",
+"top": "今日のトップは{BP_Ammo AKM|Ammo A K M}です。"
+}
+},
+{
+"sid": "76561198767984792",
+"name": "Michele Evangelisti",
+"lines": {
+"join": "ステージ上の{Michele Evangelisti|it-IT:Michele Evangelisti}です。",
+"start": "{Michele Evangelisti|it-IT:Michele Evangelisti}がスタートラインにつきました。",
+"go": "{Michele Evangelisti|it-IT:Michele Evangelisti}が飛び出していきました！",
+"finish": "{Michele Evangelisti|it-IT:Michele Evangelisti}がフィニッシュへ！",
+"top": "首位に立つのは{Michele Evangelisti|it-IT:Michele Evangelisti}です。"
+}
+},
+{
+"sid": "76561198020317039",
+"name": "Köles Tomi",
+"lines": {
+"join": "さあ、{Köles Tomi|hu-HU:Köles Tomi}です。",
+"start": "{Köles Tomi|hu-HU:Köles Tomi}がスタートラインにつきました。",
+"go": "{Köles Tomi|hu-HU:Köles Tomi}、スタート！",
+"finish": "{Köles Tomi|hu-HU:Köles Tomi}がフィニッシュへ！",
+"top": "今日のトップは{Köles Tomi|hu-HU:Köles Tomi}です。"
+}
+},
+{
+"sid": "76561199676670098",
+"name": "godspeedflog",
+"lines": {
+"join": "{godspeedflog|godspeedflog}の走りを見てみましょう。",
+"start": "さあ、{godspeedflog|godspeedflog}、スタートを待ちます。",
+"go": "{godspeedflog|godspeedflog}、スタート！",
+"finish": "{godspeedflog|godspeedflog}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{godspeedflog|godspeedflog}。"
+}
+},
+{
+"sid": "76561199135168147",
+"name": "deudetension98",
+"lines": {
+"join": "ここで{deudetension98|deudetension}に切り替えます。",
+"start": "さあ、{deudetension98|deudetension}、スタートを待ちます。",
+"go": "{deudetension98|deudetension}、スタート！",
+"finish": "さあ{deudetension98|deudetension}、ゴールです！",
+"top": "今日のトップは{deudetension98|deudetension}です。"
+}
+},
+{
+"sid": "76561199223841417",
+"name": "kova",
+"lines": {
+"join": "ステージ上の{kova|kova}です。",
+"start": "{kova|kova}がスタートラインにつきました。",
+"go": "{kova|kova}、行ったー！",
+"finish": "さあ{kova|kova}、ゴールです！",
+"top": "今日のターゲットタイムは{kova|kova}。"
+}
+},
+{
+"sid": "76561198732389884",
+"name": "filipeborges1987",
+"lines": {
+"join": "さあ、{filipeborges1987|filipeborges}です。",
+"start": "{filipeborges1987|filipeborges}がスタートラインにつきました。",
+"go": "{filipeborges1987|filipeborges}、スタート！",
+"finish": "さあ{filipeborges1987|filipeborges}、ゴールです！",
+"top": "首位に立つのは{filipeborges1987|filipeborges}です。"
+}
+},
+{
+"sid": "76561198173348579",
+"name": "kane001956",
+"lines": {
+"join": "ステージ上の{kane001956|kane}です。",
+"start": "さあ、{kane001956|kane}、スタートを待ちます。",
+"go": "{kane001956|kane}、行ったー！",
+"finish": "{kane001956|kane}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{kane001956|kane}です。"
+}
+},
+{
+"sid": "76561198147840560",
+"name": "Royal Jhaa",
+"lines": {
+"join": "{Royal Jhaa|Royal Jhaa}の走りを見てみましょう。",
+"start": "{Royal Jhaa|Royal Jhaa}がスタートラインにつきました。",
+"go": "{Royal Jhaa|Royal Jhaa}、行ったー！",
+"finish": "{Royal Jhaa|Royal Jhaa}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{Royal Jhaa|Royal Jhaa}です。"
+}
+},
+{
+"sid": "76561199618965633",
+"name": "Danics Laci",
+"lines": {
+"join": "{Danics Laci|hu-HU:Danics Laci}の走りを見てみましょう。",
+"start": "さあ、{Danics Laci|hu-HU:Danics Laci}、スタートを待ちます。",
+"go": "{Danics Laci|hu-HU:Danics Laci}、行ったー！",
+"finish": "{Danics Laci|hu-HU:Danics Laci}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{Danics Laci|hu-HU:Danics Laci}。"
+}
+},
+{
+"sid": "76561198046130927",
+"name": "N.Kimura",
+"lines": {
+"join": "{N.Kimura|N Kimura}の走りを見てみましょう。",
+"start": "さあ、{N.Kimura|N Kimura}、スタートを待ちます。",
+"go": "{N.Kimura|N Kimura}、行ったー！",
+"finish": "さあ{N.Kimura|N Kimura}、ゴールです！",
+"top": "今日のターゲットタイムは{N.Kimura|N Kimura}。"
+}
+},
+{
+"sid": "76561198881006867",
+"name": "vlaci1216",
+"lines": {
+"join": "{vlaci1216|hu-HU:V Laci}の様子はどうでしょうか。",
+"start": "さあ、{vlaci1216|hu-HU:V Laci}、スタートを待ちます。",
+"go": "{vlaci1216|hu-HU:V Laci}、スタート！",
+"finish": "{vlaci1216|hu-HU:V Laci}がフィニッシュへ！",
+"top": "今日のトップは{vlaci1216|hu-HU:V Laci}です。"
+}
+},
+{
+"sid": "76561199122223244",
+"name": "tatsuya309",
+"lines": {
+"join": "{tatsuya309|tatsuya}の様子はどうでしょうか。",
+"start": "スタート地点には{tatsuya309|tatsuya}。",
+"go": "{tatsuya309|tatsuya}、行ったー！",
+"finish": "さあ{tatsuya309|tatsuya}、ゴールです！",
+"top": "今日のペースを作っているのは{tatsuya309|tatsuya}。"
+}
+},
+{
+"sid": "76561199649986337",
+"name": "osoiyo",
+"lines": {
+"join": "{osoiyo|osoiyo}の様子はどうでしょうか。",
+"start": "さあ、{osoiyo|osoiyo}、スタートを待ちます。",
+"go": "{osoiyo|osoiyo}、行ったー！",
+"finish": "さあ{osoiyo|osoiyo}、ゴールです！",
+"top": "今日のトップは{osoiyo|osoiyo}です。"
+}
+},
+{
+"sid": "76561197988305133",
+"name": "Demartini Stefano",
+"lines": {
+"join": "ここで{Demartini Stefano|it-IT:Demartini Stefano}に切り替えます。",
+"start": "スタート地点には{Demartini Stefano|it-IT:Demartini Stefano}。",
+"go": "{Demartini Stefano|it-IT:Demartini Stefano}、スタート！",
+"finish": "さあ{Demartini Stefano|it-IT:Demartini Stefano}、ゴールです！",
+"top": "今日のターゲットタイムは{Demartini Stefano|it-IT:Demartini Stefano}。"
+}
+},
+{
+"sid": "76561199214452225",
+"name": "Typeindoor",
+"lines": {
+"join": "ステージ上の{Typeindoor|Typeindoor}です。",
+"start": "{Typeindoor|Typeindoor}がスタートラインにつきました。",
+"go": "{Typeindoor|Typeindoor}、行ったー！",
+"finish": "{Typeindoor|Typeindoor}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{Typeindoor|Typeindoor}。"
+}
+},
+{
+"sid": "76561198018117202",
+"name": "TNG_Brakketto",
+"lines": {
+"join": "さあ、{TNG_Brakketto|it-IT:Brakketto}です。",
+"start": "{TNG_Brakketto|it-IT:Brakketto}がスタートラインにつきました。",
+"go": "{TNG_Brakketto|it-IT:Brakketto}、行ったー！",
+"finish": "{TNG_Brakketto|it-IT:Brakketto}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{TNG_Brakketto|it-IT:Brakketto}。"
+}
+},
+{
+"sid": "76561198398236258",
+"name": "C. Benevides",
+"lines": {
+"join": "ここで{C. Benevides|pt-PT:C Benevides}に切り替えます。",
+"start": "スタート地点には{C. Benevides|pt-PT:C Benevides}。",
+"go": "{C. Benevides|pt-PT:C Benevides}、スタート！",
+"finish": "{C. Benevides|pt-PT:C Benevides}がフィニッシュへ！",
+"top": "今日のトップは{C. Benevides|pt-PT:C Benevides}です。"
+}
+},
+{
+"sid": "76561199113352641",
+"name": "Takeshi Suzuki",
+"lines": {
+"join": "{Takeshi Suzuki|Takeshi Suzuki}の走りを見てみましょう。",
+"start": "さあ、{Takeshi Suzuki|Takeshi Suzuki}、スタートを待ちます。",
+"go": "{Takeshi Suzuki|Takeshi Suzuki}、スタート！",
+"finish": "{Takeshi Suzuki|Takeshi Suzuki}がフィニッシュへ！",
+"top": "首位に立つのは{Takeshi Suzuki|Takeshi Suzuki}です。"
+}
+},
+{
+"sid": "76561199003920737",
+"name": "Thibaut",
+"lines": {
+"join": "{Thibaut|Thibaut}の様子はどうでしょうか。",
+"start": "スタート地点には{Thibaut|Thibaut}。",
+"go": "{Thibaut|Thibaut}、行ったー！",
+"finish": "さあ{Thibaut|Thibaut}、ゴールです！",
+"top": "今日のターゲットタイムは{Thibaut|Thibaut}。"
+}
+},
+{
+"sid": "76561199105962798",
+"name": "ouchisama",
+"lines": {
+"join": "{ouchisama|ouchisama}の走りを見てみましょう。",
+"start": "{ouchisama|ouchisama}がスタートラインにつきました。",
+"go": "{ouchisama|ouchisama}が飛び出していきました！",
+"finish": "{ouchisama|ouchisama}がフィニッシュへ！",
+"top": "首位に立つのは{ouchisama|ouchisama}です。"
+}
+},
+{
+"sid": "76561199061267934",
+"name": "GFnR_もとこう",
+"lines": {
+"join": "ここで{GFnR_もとこう|もとこう}に切り替えます。",
+"start": "さあ、{GFnR_もとこう|もとこう}、スタートを待ちます。",
+"go": "{GFnR_もとこう|もとこう}、行ったー！",
+"finish": "{GFnR_もとこう|もとこう}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{GFnR_もとこう|もとこう}です。"
+}
+},
+{
+"sid": "76561199796096379",
+"name": "Xtian",
+"lines": {
+"join": "{Xtian|Xtian}の様子はどうでしょうか。",
+"start": "さあ、{Xtian|Xtian}、スタートを待ちます。",
+"go": "{Xtian|Xtian}、スタート！",
+"finish": "さあ{Xtian|Xtian}、ゴールです！",
+"top": "今日のペースを作っているのは{Xtian|Xtian}。"
+}
+},
+{
+"sid": "76561197986295615",
+"name": "Ian lemessurier",
+"lines": {
+"join": "ステージ上の{Ian lemessurier|Ian Le Messurier}です。",
+"start": "スタート地点には{Ian lemessurier|Ian Le Messurier}。",
+"go": "{Ian lemessurier|Ian Le Messurier}、行ったー！",
+"finish": "{Ian lemessurier|Ian Le Messurier}、フィニッシュラインに帰ってきた！",
+"top": "今日のペースを作っているのは{Ian lemessurier|Ian Le Messurier}。"
+}
+},
+{
+"sid": "76561198402409137",
+"name": "kenji",
+"lines": {
+"join": "ステージ上の{kenji|kenji}です。",
+"start": "スタート地点には{kenji|kenji}。",
+"go": "{kenji|kenji}、行ったー！",
+"finish": "{kenji|kenji}、フィニッシュラインに帰ってきた！",
+"top": "今日のペースを作っているのは{kenji|kenji}。"
+}
+},
+{
+"sid": "76561199515879542",
+"name": "tuyopon",
+"lines": {
+"join": "ここで{tuyopon|tuyopon}に切り替えます。",
+"start": "{tuyopon|tuyopon}がスタートラインにつきました。",
+"go": "{tuyopon|tuyopon}が飛び出していきました！",
+"finish": "{tuyopon|tuyopon}がフィニッシュへ！",
+"top": "首位に立つのは{tuyopon|tuyopon}です。"
+}
+},
+{
+"sid": "76561198451873516",
+"name": "hideo takada",
+"lines": {
+"join": "{hideo takada|Hideo Takada}の様子はどうでしょうか。",
+"start": "{hideo takada|Hideo Takada}がスタートラインにつきました。",
+"go": "{hideo takada|Hideo Takada}、行ったー！",
+"finish": "{hideo takada|Hideo Takada}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{hideo takada|Hideo Takada}。"
+}
+},
+{
+"sid": "76561198308757877",
+"name": "NIIMI Nishiki",
+"lines": {
+"join": "{NIIMI Nishiki|Niimi Nishiki}の様子はどうでしょうか。",
+"start": "{NIIMI Nishiki|Niimi Nishiki}がスタートラインにつきました。",
+"go": "{NIIMI Nishiki|Niimi Nishiki}が飛び出していきました！",
+"finish": "{NIIMI Nishiki|Niimi Nishiki}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{NIIMI Nishiki|Niimi Nishiki}です。"
+}
+},
+{
+"sid": "76561198874178345",
+"name": "GEB",
+"lines": {
+"join": "ここで{GEB|G E B}に切り替えます。",
+"start": "{GEB|G E B}がスタートラインにつきました。",
+"go": "{GEB|G E B}、スタート！",
+"finish": "{GEB|G E B}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{GEB|G E B}。"
+}
+},
+{
+"sid": "76561198255535675",
+"name": "mushizou",
+"lines": {
+"join": "{mushizou|mushizou}の走りを見てみましょう。",
+"start": "さあ、{mushizou|mushizou}、スタートを待ちます。",
+"go": "{mushizou|mushizou}、スタート！",
+"finish": "{mushizou|mushizou}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{mushizou|mushizou}。"
+}
+},
+{
+"sid": "76561198098391425",
+"name": "Met",
+"lines": {
+"join": "さあ、{Met|Met}です。",
+"start": "{Met|Met}がスタートラインにつきました。",
+"go": "{Met|Met}が飛び出していきました！",
+"finish": "{Met|Met}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{Met|Met}。"
+}
+},
+{
+"sid": "76561199227085501",
+"name": "WARNERFUR",
+"lines": {
+"join": "{WARNERFUR|Warnerfur}の様子はどうでしょうか。",
+"start": "スタート地点には{WARNERFUR|Warnerfur}。",
+"go": "{WARNERFUR|Warnerfur}、行ったー！",
+"finish": "さあ{WARNERFUR|Warnerfur}、ゴールです！",
+"top": "今日のペースを作っているのは{WARNERFUR|Warnerfur}。"
+}
+},
+{
+"sid": "76561198776354798",
+"name": "clementcoulez",
+"lines": {
+"join": "さあ、{clementcoulez|clementcoulez}です。",
+"start": "スタート地点には{clementcoulez|clementcoulez}。",
+"go": "{clementcoulez|clementcoulez}が飛び出していきました！",
+"finish": "さあ{clementcoulez|clementcoulez}、ゴールです！",
+"top": "首位に立つのは{clementcoulez|clementcoulez}です。"
+}
+},
+{
+"sid": "76561199046447674",
+"name": "mozesmate95",
+"lines": {
+"join": "{mozesmate95|hu-HU:Mózes Máté}の走りを見てみましょう。",
+"start": "スタート地点には{mozesmate95|hu-HU:Mózes Máté}。",
+"go": "{mozesmate95|hu-HU:Mózes Máté}が飛び出していきました！",
+"finish": "さあ{mozesmate95|hu-HU:Mózes Máté}、ゴールです！",
+"top": "今日のトップは{mozesmate95|hu-HU:Mózes Máté}です。"
+}
+},
+{
+"sid": "76561198664225069",
+"name": "Ya-ma P",
+"lines": {
+"join": "ステージ上の{Ya-ma P|Yama P}です。",
+"start": "さあ、{Ya-ma P|Yama P}、スタートを待ちます。",
+"go": "{Ya-ma P|Yama P}、スタート！",
+"finish": "さあ{Ya-ma P|Yama P}、ゴールです！",
+"top": "今日のトップは{Ya-ma P|Yama P}です。"
+}
+},
+{
+"sid": "76561198028811165",
+"name": "Roccon-m",
+"lines": {
+"join": "{Roccon-m|Roccon M}の走りを見てみましょう。",
+"start": "スタート地点には{Roccon-m|Roccon M}。",
+"go": "{Roccon-m|Roccon M}、スタート！",
+"finish": "さあ{Roccon-m|Roccon M}、ゴールです！",
+"top": "今日のトップは{Roccon-m|Roccon M}です。"
+}
+},
+{
+"sid": "76561198827693775",
+"name": "ao",
+"lines": {
+"join": "ここで{ao|Ao}に切り替えます。",
+"start": "スタート地点には{ao|Ao}。",
+"go": "{ao|Ao}、スタート！",
+"finish": "{ao|Ao}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{ao|Ao}です。"
+}
+},
+{
+"sid": "76561199821390065",
+"name": "Terra na Veia",
+"lines": {
+"join": "さあ、{Terra na Veia|pt-BR:Terra na Veia}です。",
+"start": "{Terra na Veia|pt-BR:Terra na Veia}がスタートラインにつきました。",
+"go": "{Terra na Veia|pt-BR:Terra na Veia}が飛び出していきました！",
+"finish": "さあ{Terra na Veia|pt-BR:Terra na Veia}、ゴールです！",
+"top": "今日のターゲットタイムは{Terra na Veia|pt-BR:Terra na Veia}。"
+}
+},
+{
+"sid": "76561199234408067",
+"name": "田中TANAKA",
+"lines": {
+"join": "{田中TANAKA|田中TANAKA}の様子はどうでしょうか。",
+"start": "さあ、{田中TANAKA|田中TANAKA}、スタートを待ちます。",
+"go": "{田中TANAKA|田中TANAKA}、スタート！",
+"finish": "{田中TANAKA|田中TANAKA}、フィニッシュラインに帰ってきた！",
+"top": "今日のペースを作っているのは{田中TANAKA|田中TANAKA}。"
+}
+},
+{
+"sid": "76561199009710916",
+"name": "broccoli",
+"lines": {
+"join": "ステージ上の{broccoli|broccoli}です。",
+"start": "{broccoli|broccoli}がスタートラインにつきました。",
+"go": "{broccoli|broccoli}、スタート！",
+"finish": "{broccoli|broccoli}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{broccoli|broccoli}です。"
+}
+},
+{
+"sid": "76561199569972037",
+"name": "nikopondan",
+"lines": {
+"join": "ここで{nikopondan|nikopondan}に切り替えます。",
+"start": "スタート地点には{nikopondan|nikopondan}。",
+"go": "{nikopondan|nikopondan}が飛び出していきました！",
+"finish": "{nikopondan|nikopondan}、フィニッシュラインに帰ってきた！",
+"top": "今日のペースを作っているのは{nikopondan|nikopondan}。"
+}
+},
+{
+"sid": "76561198968429749",
+"name": "ANGELHEART",
+"lines": {
+"join": "さあ、{ANGELHEART|Angelheart}です。",
+"start": "さあ、{ANGELHEART|Angelheart}、スタートを待ちます。",
+"go": "{ANGELHEART|Angelheart}が飛び出していきました！",
+"finish": "さあ{ANGELHEART|Angelheart}、ゴールです！",
+"top": "今日のターゲットタイムは{ANGELHEART|Angelheart}。"
+}
+},
+{
+"sid": "76561198882135390",
+"name": "Amario57",
+"lines": {
+"join": "{Amario57|Amario}の走りを見てみましょう。",
+"start": "さあ、{Amario57|Amario}、スタートを待ちます。",
+"go": "{Amario57|Amario}が飛び出していきました！",
+"finish": "{Amario57|Amario}がフィニッシュへ！",
+"top": "今日のトップは{Amario57|Amario}です。"
+}
+},
+{
+"sid": "76561199439120296",
+"name": "Kovács Gábor",
+"lines": {
+"join": "{Kovács Gábor|hu-HU:Kovács Gábor}の走りを見てみましょう。",
+"start": "スタート地点には{Kovács Gábor|hu-HU:Kovács Gábor}。",
+"go": "{Kovács Gábor|hu-HU:Kovács Gábor}、行ったー！",
+"finish": "{Kovács Gábor|hu-HU:Kovács Gábor}がフィニッシュへ！",
+"top": "首位に立つのは{Kovács Gábor|hu-HU:Kovács Gábor}です。"
+}
+},
+{
+"sid": "76561199610440210",
+"name": "ma-kun",
+"lines": {
+"join": "ここで{ma-kun|Ma-kun}に切り替えます。",
+"start": "スタート地点には{ma-kun|Ma-kun}。",
+"go": "{ma-kun|Ma-kun}、行ったー！",
+"finish": "{ma-kun|Ma-kun}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{ma-kun|Ma-kun}です。"
+}
+},
+{
+"sid": "76561199300735186",
+"name": "StoneCat",
+"lines": {
+"join": "{StoneCat|Stone Cat}の走りを見てみましょう。",
+"start": "{StoneCat|Stone Cat}がスタートラインにつきました。",
+"go": "{StoneCat|Stone Cat}、スタート！",
+"finish": "{StoneCat|Stone Cat}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{StoneCat|Stone Cat}です。"
+}
+},
+{
+"sid": "76561199687860708",
+"name": "sarukaiseki031",
+"lines": {
+"join": "ステージ上の{sarukaiseki031|sarukaiseki}です。",
+"start": "スタート地点には{sarukaiseki031|sarukaiseki}。",
+"go": "{sarukaiseki031|sarukaiseki}、行ったー！",
+"finish": "さあ{sarukaiseki031|sarukaiseki}、ゴールです！",
+"top": "首位に立つのは{sarukaiseki031|sarukaiseki}です。"
+}
+},
+{
+"sid": "76561198051420773",
+"name": "MaybeIWill",
+"lines": {
+"join": "さあ、{MaybeIWill|Maybe I Will}です。",
+"start": "スタート地点には{MaybeIWill|Maybe I Will}。",
+"go": "{MaybeIWill|Maybe I Will}、行ったー！",
+"finish": "さあ{MaybeIWill|Maybe I Will}、ゴールです！",
+"top": "今日のターゲットタイムは{MaybeIWill|Maybe I Will}。"
+}
+},
+{
+"sid": "76561199190407694",
+"name": "Geri  .HuN.",
+"lines": {
+"join": "さあ、{Geri  .HuN.|hu-HU:Geri}です。",
+"start": "さあ、{Geri  .HuN.|hu-HU:Geri}、スタートを待ちます。",
+"go": "{Geri  .HuN.|hu-HU:Geri}、スタート！",
+"finish": "{Geri  .HuN.|hu-HU:Geri}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{Geri  .HuN.|hu-HU:Geri}です。"
+}
+},
+{
+"sid": "76561198014005901",
+"name": "David Sarkadi",
+"lines": {
+"join": "{David Sarkadi|hu-HU:David Sarkadi}の走りを見てみましょう。",
+"start": "{David Sarkadi|hu-HU:David Sarkadi}がスタートラインにつきました。",
+"go": "{David Sarkadi|hu-HU:David Sarkadi}が飛び出していきました！",
+"finish": "さあ{David Sarkadi|hu-HU:David Sarkadi}、ゴールです！",
+"top": "今日のトップは{David Sarkadi|hu-HU:David Sarkadi}です。"
+}
+},
+{
+"sid": "76561198039570038",
+"name": "momityen",
+"lines": {
+"join": "ここで{momityen|momityen}に切り替えます。",
+"start": "{momityen|momityen}がスタートラインにつきました。",
+"go": "{momityen|momityen}が飛び出していきました！",
+"finish": "さあ{momityen|momityen}、ゴールです！",
+"top": "今日のトップは{momityen|momityen}です。"
+}
+},
+{
+"sid": "76561199629137521",
+"name": "OPUŚ",
+"lines": {
+"join": "ここで{OPUŚ|pl-PL:Opuś}に切り替えます。",
+"start": "スタート地点には{OPUŚ|pl-PL:Opuś}。",
+"go": "{OPUŚ|pl-PL:Opuś}、スタート！",
+"finish": "{OPUŚ|pl-PL:Opuś}がフィニッシュへ！",
+"top": "今日のトップは{OPUŚ|pl-PL:Opuś}です。"
+}
+},
+{
+"sid": "76561198832781942",
+"name": "Shin-Sin",
+"lines": {
+"join": "{Shin-Sin|Shin Sin}の走りを見てみましょう。",
+"start": "スタート地点には{Shin-Sin|Shin Sin}。",
+"go": "{Shin-Sin|Shin Sin}が飛び出していきました！",
+"finish": "{Shin-Sin|Shin Sin}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{Shin-Sin|Shin Sin}です。"
+}
+},
+{
+"sid": "76561199668269756",
+"name": "volkl-yoshi",
+"lines": {
+"join": "{volkl-yoshi|Volkl Yoshi}の様子はどうでしょうか。",
+"start": "さあ、{volkl-yoshi|Volkl Yoshi}、スタートを待ちます。",
+"go": "{volkl-yoshi|Volkl Yoshi}が飛び出していきました！",
+"finish": "さあ{volkl-yoshi|Volkl Yoshi}、ゴールです！",
+"top": "今日のペースを作っているのは{volkl-yoshi|Volkl Yoshi}。"
+}
+},
+{
+"sid": "76561199885989079",
+"name": "MSC_Lmey",
+"lines": {
+"join": "{MSC_Lmey|L Mey}の走りを見てみましょう。",
+"start": "さあ、{MSC_Lmey|L Mey}、スタートを待ちます。",
+"go": "{MSC_Lmey|L Mey}が飛び出していきました！",
+"finish": "さあ{MSC_Lmey|L Mey}、ゴールです！",
+"top": "今日のペースを作っているのは{MSC_Lmey|L Mey}。"
+}
+},
+{
+"sid": "76561199478082084",
+"name": "hotakas3312",
+"lines": {
+"join": "{hotakas3312|hotakas}の様子はどうでしょうか。",
+"start": "{hotakas3312|hotakas}がスタートラインにつきました。",
+"go": "{hotakas3312|hotakas}、スタート！",
+"finish": "{hotakas3312|hotakas}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{hotakas3312|hotakas}。"
+}
+},
+{
+"sid": "76561198845556515",
+"name": "hrsmto",
+"lines": {
+"join": "ここで{hrsmto|H R S M T O}に切り替えます。",
+"start": "{hrsmto|H R S M T O}がスタートラインにつきました。",
+"go": "{hrsmto|H R S M T O}、スタート！",
+"finish": "{hrsmto|H R S M T O}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{hrsmto|H R S M T O}。"
+}
+},
+{
+"sid": "76561198129467842",
+"name": "Hs autosport",
+"lines": {
+"join": "ここで{Hs autosport|H S Autosport}に切り替えます。",
+"start": "さあ、{Hs autosport|H S Autosport}、スタートを待ちます。",
+"go": "{Hs autosport|H S Autosport}、行ったー！",
+"finish": "{Hs autosport|H S Autosport}がフィニッシュへ！",
+"top": "今日のトップは{Hs autosport|H S Autosport}です。"
+}
+},
+{
+"sid": "76561199806366962",
+"name": "Mameshiba",
+"lines": {
+"join": "ここで{Mameshiba|Mameshiba}に切り替えます。",
+"start": "スタート地点には{Mameshiba|Mameshiba}。",
+"go": "{Mameshiba|Mameshiba}、行ったー！",
+"finish": "{Mameshiba|Mameshiba}がフィニッシュへ！",
+"top": "今日のトップは{Mameshiba|Mameshiba}です。"
+}
+},
+{
+"sid": "76561197992780642",
+"name": "Attila Tullner",
+"lines": {
+"join": "さあ、{Attila Tullner|Attila Tullner}です。",
+"start": "さあ、{Attila Tullner|Attila Tullner}、スタートを待ちます。",
+"go": "{Attila Tullner|Attila Tullner}、スタート！",
+"finish": "{Attila Tullner|Attila Tullner}、フィニッシュラインに帰ってきた！",
+"top": "今日のペースを作っているのは{Attila Tullner|Attila Tullner}。"
+}
+},
+{
+"sid": "76561198081526934",
+"name": "S0ul",
+"lines": {
+"join": "ステージ上の{S0ul|Soul}です。",
+"start": "スタート地点には{S0ul|Soul}。",
+"go": "{S0ul|Soul}、スタート！",
+"finish": "{S0ul|Soul}、フィニッシュラインに帰ってきた！",
+"top": "首位に立つのは{S0ul|Soul}です。"
+}
+},
+{
+"sid": "76561199751627748",
+"name": "birutoshi92",
+"lines": {
+"join": "{birutoshi92|birutoshi}の走りを見てみましょう。",
+"start": "スタート地点には{birutoshi92|birutoshi}。",
+"go": "{birutoshi92|birutoshi}が飛び出していきました！",
+"finish": "{birutoshi92|birutoshi}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{birutoshi92|birutoshi}。"
+}
+},
+{
+"sid": "76561198141776689",
+"name": "Nightblade",
+"lines": {
+"join": "{Nightblade|Nightblade}の走りを見てみましょう。",
+"start": "スタート地点には{Nightblade|Nightblade}。",
+"go": "{Nightblade|Nightblade}、スタート！",
+"finish": "さあ{Nightblade|Nightblade}、ゴールです！",
+"top": "今日のターゲットタイムは{Nightblade|Nightblade}。"
+}
+},
+{
+"sid": "76561199592227601",
+"name": "M.iwasaki",
+"lines": {
+"join": "ステージ上の{M.iwasaki|M. Iwasaki}です。",
+"start": "さあ、{M.iwasaki|M. Iwasaki}、スタートを待ちます。",
+"go": "{M.iwasaki|M. Iwasaki}が飛び出していきました！",
+"finish": "{M.iwasaki|M. Iwasaki}、フィニッシュラインに帰ってきた！",
+"top": "今日のターゲットタイムは{M.iwasaki|M. Iwasaki}。"
+}
+},
+{
+"sid": "76561198161849299",
+"name": "formula1954",
+"lines": {
+"join": "ステージ上の{formula1954|Formula}です。",
+"start": "さあ、{formula1954|Formula}、スタートを待ちます。",
+"go": "{formula1954|Formula}、行ったー！",
+"finish": "さあ{formula1954|Formula}、ゴールです！",
+"top": "今日のトップは{formula1954|Formula}です。"
+}
+},
+{
+"sid": "76561198071498470",
+"name": "totorokata",
+"lines": {
+"join": "{totorokata|totorokata}の様子はどうでしょうか。",
+"start": "さあ、{totorokata|totorokata}、スタートを待ちます。",
+"go": "{totorokata|totorokata}、スタート！",
+"finish": "{totorokata|totorokata}、フィニッシュラインに帰ってきた！",
+"top": "今日のトップは{totorokata|totorokata}です。"
+}
+},
+{
+"sid": "76561198442002298",
+"name": "Fehér Szabolcs",
+"lines": {
+"join": "さあ、{Fehér Szabolcs|hu-HU:Fehér Szabolcs}です。",
+"start": "スタート地点には{Fehér Szabolcs|hu-HU:Fehér Szabolcs}。",
+"go": "{Fehér Szabolcs|hu-HU:Fehér Szabolcs}が飛び出していきました！",
+"finish": "{Fehér Szabolcs|hu-HU:Fehér Szabolcs}がフィニッシュへ！",
+"top": "今日のターゲットタイムは{Fehér Szabolcs|hu-HU:Fehér Szabolcs}。"
+}
+},
+{
+"sid": "76561199583485351",
+"name": "gakeno_otomo",
+"lines": {
+"join": "{gakeno_otomo|gakeno otomo}の走りを見てみましょう。",
+"start": "さあ、{gakeno_otomo|gakeno otomo}、スタートを待ちます。",
+"go": "{gakeno_otomo|gakeno otomo}が飛び出していきました！",
+"finish": "さあ{gakeno_otomo|gakeno otomo}、ゴールです！",
+"top": "首位に立つのは{gakeno_otomo|gakeno otomo}です。"
+}
+},
+{
+"sid": "76561198789236576",
+"name": "falbioz",
+"lines": {
+"join": "さあ、{falbioz|falbioz}です。",
+"start": "さあ、{falbioz|falbioz}、スタートを待ちます。",
+"go": "{falbioz|falbioz}が飛び出していきました！",
+"finish": "さあ{falbioz|falbioz}、ゴールです！",
+"top": "首位に立つのは{falbioz|falbioz}です。"
+}
+},
+{
+"sid": "76561198172202439",
+"name": "Masahei",
+"lines": {
+"join": "さあ、{Masahei|Masahei}です。",
+"start": "スタート地点には{Masahei|Masahei}。",
+"go": "{Masahei|Masahei}が飛び出していきました！",
+"finish": "{Masahei|Masahei}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{Masahei|Masahei}。"
+}
+},
+{
+"sid": "76561198106423937",
+"name": "fableeds",
+"lines": {
+"join": "{fableeds|fableeds}の走りを見てみましょう。",
+"start": "{fableeds|fableeds}がスタートラインにつきました。",
+"go": "{fableeds|fableeds}、スタート！",
+"finish": "さあ{fableeds|fableeds}、ゴールです！",
+"top": "今日のターゲットタイムは{fableeds|fableeds}。"
+}
+},
+{
+"sid": "76561197992833203",
+"name": "Charles Eclerc",
+"lines": {
+"join": "ステージ上の{Charles Eclerc|fr-FR:Charles Eclerc}です。",
+"start": "{Charles Eclerc|fr-FR:Charles Eclerc}がスタートラインにつきました。",
+"go": "{Charles Eclerc|fr-FR:Charles Eclerc}が飛び出していきました！",
+"finish": "{Charles Eclerc|fr-FR:Charles Eclerc}がフィニッシュへ！",
+"top": "今日のペースを作っているのは{Charles Eclerc|fr-FR:Charles Eclerc}。"
+}
+}
+]

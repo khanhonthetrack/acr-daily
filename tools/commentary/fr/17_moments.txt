@@ -1,0 +1,136 @@
+# Cris et rires, accueils de saison, et l'au revoir quand on quitte WATCH. Rémy (lead), Vivienne (colour).
+
+## scream_bad | lead | scream
+OHHHH NON !
+WHOA WHOA WHOA !
+NON ! NON NON NON !
+OHHH ! OH LÀ LÀ !
+AAAH ! OH NON !
+OHHHHH !
+OH NON NON NON NON !
+WHOA ! ATTENTION !
+MAIS NON !
+QUOI ?! NON !
+AÏE AÏE AÏE !
+OHHH, ÇA NE SENT PAS BON !
+NOOOON !
+OH ! OH ! OH !
+
+## scream_bad | colour | scream
+OH NON !
+OH MON DIEU ! NON !
+NON, NON, NON !
+OHHH ! Je ne peux pas regarder !
+AAAH !
+OH LÀ LÀ LÀ LÀ !
+WHOA ! OH NON !
+NOOON !
+OH ! MAIS NON !
+
+## scream_good | lead | scream
+OUI ! OUI ! OUI !
+OHHH, QUEL TEMPS !
+INCROYABLE !
+OH LÀ ! REGARDEZ-MOI ÇA !
+WOOOOO !
+ALLEZ !
+C'EST PAS VRAI ?!
+OH LA VACHE !
+WAOUH ! WAOUH ! WAOUH !
+FANTASTIQUE !
+OH, OUI !
+QUEL PASSAGE !
+
+## scream_good | colour | scream
+OUI ! OUI !
+OH, WAOUH !
+ALLEZ, ALLEZ !
+OH MON DIEU !
+BRAVO ! BRAVO !
+WAOUH !
+QUEL TEMPS !
+C'EST MAGIQUE !
+
+## scream_air | lead | scream
+WHOA ! REGARDEZ CE SAUT !
+ET ÇA DÉCOLLE !
+YOUPIII !
+ILS VOLENT !
+OHHH ! GROS SAUT !
+EN L'AIR !
+ENVOYEZ !
+WHOOOA !
+
+## scream_air | colour | scream
+YOUPI !
+OH, REGARDEZ ÇA !
+ET HOP !
+OOOH ! EN L'AIR !
+
+## laugh_lead | lead | laugh
+Ha ha ha !
+Ha ha ha ha !
+Ha ha ha, oh là là.
+Ha ! Ha ha ha, elle est bonne.
+Ha ha ha ha ! Arrête !
+Hé hé. Ha ha ha !
+Ha ha ha ! Oh, j'adore.
+Ha ha ! Oh, mince.
+Ha ha ha, mon Dieu.
+Ha ha ha ! Un classique.
+Ha ha ha ! Oh, c'est impayable.
+Ha ha ha ! Tu vas me tuer, Vivienne.
+Ha ha ha ! Oh, j'en avais besoin.
+
+## laugh_colour | colour | laugh
+Ha ha ha !
+Ha ha ha ha !
+Ha ha ha, oh là là.
+Ha ! Oh, elle est géniale.
+Ha ha ha, arrête, Rémy !
+Hi hi hi. Ha ha ha !
+Ha ha ha ! Oh, je n'en peux plus.
+Ha ha ! Oh, les pauvres.
+Ha ha ha, mon Dieu.
+Ha ha ha ! Impayable.
+Ha ha ha ! Tu es terrible, Rémy.
+Ha ha ! Oh, Rémy.
+Ha ha ha ! J'en ai les larmes aux yeux.
+
+## welcome_christmas | lead | high
+Joyeux Noël à tous, et bienvenue sur ACR Daily ! Je suis Rémy, et à côté de moi, dans un pull très festif, Vivienne.
+Joyeuses fêtes et bienvenue sur ACR Daily ! Je suis Rémy, Vivienne est là, et le père Noël regarde les intermédiaires.
+Ho ho ho ! Bienvenue sur ACR Daily. Je suis Rémy, et à mes côtés, une papillote à la main, Vivienne.
+Bienvenue sur un ACR Daily très festif ! Je suis Rémy, avec Vivienne. Le sapin est décoré, la spéciale est ouverte.
+Joyeux Noël depuis la cabine ! Je suis Rémy, elle, c'est Vivienne, et aujourd'hui, seules les voitures ont le droit de glisser.
+Bienvenue sur ACR Daily. Je suis Rémy, et Vivienne est à côté de moi avec des bois de renne. Je ne plaisante pas.
+
+## welcome_newyear | lead | high
+Bonne année, et bienvenue sur ACR Daily ! Je suis Rémy, et à côté de moi, comme toujours, Vivienne.
+Une nouvelle année, une nouvelle spéciale ! Bienvenue sur ACR Daily. Je suis Rémy, avec Vivienne.
+Bonne année à tous ! Je suis Rémy, Vivienne est là, et notre résolution, c'est plus de rallye.
+Nouvelle année, même chrono. Bienvenue sur ACR Daily. Je suis Rémy, avec Vivienne.
+
+## welcome_halloween | lead | high
+Joyeux Halloween, et bienvenue sur un ACR Daily qui fait peur ! Je suis Rémy, et à côté de moi, Vivienne.
+Bienvenue sur ACR Daily, si vous l'osez ! Je suis Rémy, et Vivienne est là, déguisée en chrono effrayant.
+Des bonbons ou un sort ! Bienvenue sur ACR Daily. Je suis Rémy, avec Vivienne. Pas de frayeur là-dehors, j'espère.
+
+## signoff | lead | normal
+C'est tout pour nous. Je suis Rémy, elle, c'est Vivienne, à bientôt sur les spéciales !
+Et c'est fini pour la cabine. Merci d'avoir regardé, tout le monde.
+C'est tout pour aujourd'hui. Vivienne et moi, on vous dit à bientôt, et prudence sur la route.
+Merci d'être restés avec nous. Je suis Rémy, c'était Vivienne, et on se retrouve la prochaine fois.
+Fin de l'antenne. On se retrouve demain pour une nouvelle daily !
+C'est tout pour nous. Merci d'avoir regardé !
+C'est l'heure de partir. Merci pour votre compagnie, tout le monde.
+C'est tout pour ACR Daily. Restez sur la route !
+
+## signoff_reply | colour | normal
+Au revoir, tout le monde !
+Salut ! Prudence sur la route.
+À très vite !
+Au revoir. Restez sur la route !
+Merci d'avoir regardé. Au revoir !
+Prenez soin de vous !
+Au revoir ! Et Rémy, lave ta tasse.

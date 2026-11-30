@@ -1,0 +1,110 @@
+# Les drôles : des blagues sur les moments, et deux groupes pour les moments calmes (l'humour de Rémy, celui de Vivienne).
+
+## stop | lead | high
+Et ils s'arrêtent ! Quelqu'un admire le paysage !
+Arrêtés ! Je crois qu'ils ont trouvé un joli coin pour pique-niquer !
+Ils s'arrêtent ! Le copilote avait peut-être besoin d'une pause pipi ?
+Oh, ils se sont garés ! Belle vue, mauvais moment !
+Arrêtés ! La voiture a décidé qu'elle en avait assez pour aujourd'hui !
+Et la voiture est arrêtée ! C'est un point de vue panoramique ? Maintenant, oui !
+Arrêtés ! Quelque part, un dépanneur vient de sourire.
+
+## reset | lead | high
+De retour sur la route ! Les arbres vont en parler pendant des semaines.
+Une remise en piste ! La version rallye de « je l'ai fait exprès ».
+Sortis et revenus ! La haie n'en voulait pas de toute façon.
+Ils sont de retour sur la route ! Circulez, il n'y a rien à voir !
+Une sortie ! La faune locale a eu une sacrée surprise.
+Une petite excursion à la campagne, et retour sur la spéciale !
+
+## impact | lead | high
+Ooh ! Il va falloir plus que du gros scotch !
+Bang ! L'assureur vient d'avoir un frisson.
+Un choc ! Quelque part, une équipe de mécanos vient de soupirer très fort.
+Ooh ! Quelqu'un va devoir s'expliquer !
+Contact ! Un petit coup de polish et ça repart. Peut-être. Ou pas.
+Un gros choc ! La voiture vient de perdre un combat contre le décor !
+
+## big_moment | lead | high
+Whoa ! Je crois que j'ai entendu le copilote hurler d'ici !
+Ooh, c'était juste ! Il va falloir nettoyer le siège après celle-là !
+Grosse frayeur ! Le copilote vient de prendre cinq ans !
+Whoa ! Plus de travers qu'un crabe !
+Ooh ! Ils ont failli devenir une décoration de jardin !
+C'était sauvage ! Même la caméra a sursauté !
+Grosse frayeur ! Quelqu'un vient de doubler son rythme cardiaque !
+
+## jump | lead | high
+Gros saut ! Quelqu'un a déposé un plan de vol ?
+Ça vole ! Personnel de cabine, préparez-vous à l'atterrissage !
+En l'air ! Ça, ce sont des miles de fidélité !
+C'est un oiseau ? C'est un avion ? Non, c'est une voiture de rallye !
+
+## finish_slow | lead | calm
+La ligne est franchie. Bon, au moins, ils ont bien profité du paysage.
+L'arrivée. Rien ne sert de courir, il faut partir à point. Pas aujourd'hui, visiblement.
+Enfin à la maison. Ils en ont eu pour leur argent sur cette spéciale.
+Terminé ! Hé, au moins ils sont arrivés. Ça compte.
+
+## finish_fastest | lead | peak
+Nouveau meilleur temps ! Vérifiez cette voiture, il y a peut-être des fusées dedans !
+En tête du classement ! Je crois que le chrono a besoin de s'allonger après ça !
+Le meilleur temps ! Tous les autres viennent de pousser un grand soupir !
+Nouvelle référence ! Tous les autres, retour à la planche à dessin !
+
+## funny_drive | lead | normal
+Vous savez, les arbres de cette spéciale en ont vu. Des choses terribles.
+J'ai déjà conduit ma voiture plus vite que ça. En rêve, surtout.
+Les pilotes de rallye : les seules personnes qui regardent un fossé en pensant « trajectoire idéale ».
+Si mon moniteur d'auto-école voyait ça, il tomberait dans les pommes. Puis il demanderait des cours.
+Ce copilote est plus calme que moi au supermarché un samedi.
+Comme on dit : si tout est sous contrôle, c'est qu'on ne va pas assez vite. Ne me citez pas.
+La voiture bouge plus que mon oncle sur une piste de danse.
+Quelque part, un agriculteur se demande pourquoi sa clôture tremble.
+Ça, ce n'est pas un virage. C'est une suggestion.
+Les freins de cette voiture travaillent plus que moi en une semaine.
+Imaginez faire ça pour aller au boulot. Vous seriez au bureau en huit minutes.
+On ne pourrait pas me payer assez pour m'asseoir à cette place. Enfin si. Faites une offre.
+Ils passent plus vite ici que ma connexion internet.
+J'ai le mal de mer rien qu'en regardant.
+Les arbres sont très proches. Très, très proches. Un peu d'espace vital, s'il vous plaît !
+J'adore ce sport. Où ailleurs les gens paient pour glisser de travers dans une forêt ?
+Chaque fois qu'ils prennent un virage comme ça, un ingénieur pneus sourit.
+Si vous avez cligné des yeux, vous avez raté quatre virages.
+Le copilote lit ces notes à une vitesse qui gagnerait une battle de rap.
+Ça, c'est une trajectoire que même mon GPS n'oserait pas proposer.
+
+## colour_funny | colour | normal
+J'ai essayé un frein à main sur le parking du supermarché une fois. Je ne le recommande pas.
+Le travail du copilote, c'est en gros lire à voix haute dans un sèche-linge.
+On me demande si les pilotes de rallye sont courageux ou fous. Je réponds : pourquoi pas les deux ?
+J'aimerais voir les caméras embarquées. Surtout des jointures blanches, je suppose.
+Ma mère croit encore que le rallye, c'est une sorte de manifestation.
+La seule chose plus rapide que cette voiture, c'est le pouls du copilote.
+J'ai essayé le rallye une fois. Les arbres ont gagné. Ils gagnent souvent.
+On sait qu'on est fan de rallye quand on ralentit sur une bosse d'autoroute par habitude.
+Cette voiture a passé plus de temps en l'air aujourd'hui que certains pilotes de ligne.
+Les commissaires ont les meilleures places. Et les plus froides.
+Le mot préféré d'un pilote de rallye ? À fond. Le moins préféré ? À plat, quand c'est un pneu.
+Les notes du copilote ressemblent à des hiéroglyphes. De beaux hiéroglyphes terrifiants.
+Si ces arbres pouvaient voter, le rallye serait interdit dès mardi.
+Les pilotes de rallye ne freinent pas. Ils perdent juste de temps en temps l'envie d'aller plus vite.
+En rallye, une « petite frayeur », c'est tout ce qui ne nécessite pas de grue.
+Mon GPS ferait une dépression en essayant de suivre ça.
+On reconnaît un pilote de rallye en soirée. Il prend les virages vers la cuisine en glissade.
+
+## colour_stop | colour | normal
+J'ai connu de pires places de parking. Pas beaucoup, mais quelques-unes.
+Au moins, ils ont une jolie vue en attendant.
+C'est ce qu'on appelle dans le métier une pause touristique imprévue.
+Le copilote doit lire les notes de la haie où ils sont coincés.
+
+## colour_reset | colour | normal
+C'est une façon d'explorer la campagne.
+Ils vont dire à tout le monde que c'était un raccourci. Ce n'en était pas un.
+Eh bien, les arbres auront une histoire à raconter à leurs petits-enfants.
+
+## colour_jump | colour | normal
+Je crois qu'ils viennent d'obtenir leur brevet de pilote.
+C'est le genre de saut qui fait trembler les plombages.
+La tour de contrôle va vouloir leur dire un mot.
