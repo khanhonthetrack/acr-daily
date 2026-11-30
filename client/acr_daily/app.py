@@ -4530,7 +4530,32 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         return None
 
 
+_crash_file = None
+
+
+def record_crashes():
+    """A native crash (Windows' 0xc0000374 "heap corrupted": the app just vanished, WATCH emptied and the game's
+    ACR DAILY tile went with it, 24-30 Nov 2026) leaves no Python traceback: faulthandler writes every thread's stack
+    to logs/crash.txt as it happens, so the next one names its line."""
+    global _crash_file
+    try:
+        import faulthandler
+        folder = os.path.join(settings.DIR, 'logs')
+        os.makedirs(folder, exist_ok=True)
+        path = os.path.join(folder, 'crash.txt')
+        if os.path.exists(path) and os.path.getsize(path) > 512 * 1024:    # (kept small: the newest crashes)
+            os.replace(path, path + '.old')
+        _crash_file = open(path, 'a', encoding='utf-8')
+        _crash_file.write('\n== %s started %s (pid %d)\n' % (__version__, time.strftime('%Y-%m-%d %H:%M:%S'),
+                                                             os.getpid()))
+        _crash_file.flush()
+        faulthandler.enable(_crash_file, all_threads=True)
+    except Exception:
+        pass
+
+
 def main():
+    record_crashes()
     try:
         ctypes.windll.shcore.SetProcessDpiAwareness(1)   # sharp text on high-DPI screens
     except Exception:

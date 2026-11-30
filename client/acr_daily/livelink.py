@@ -17,6 +17,7 @@ import json
 import math
 import os
 import queue
+import select
 import socket
 import ssl
 import struct
@@ -429,7 +430,12 @@ class WebSocket:
         if b' 101 ' not in status.split(b'\r\n')[0]:
             raise ConnectionError('refused: ' + status.split(b'\r\n')[0].decode('latin-1'))
         self.sock, self.buf = sock, rest
-        self.lock = threading.Lock()
+        # ONE lock for reading and sending: an SSL socket (wss://) read on one thread while another sends on it is
+        # one OpenSSL connection used by two threads at once, which can corrupt the app's memory (the app vanished
+        # with Windows' "heap corrupted", 0xc0000374, six times 24-30 Nov 2026, WATCH busy). The reader waits for
+        # data outside it (ready()) and holds it only while a message is coming in. (R: a ping answered inside recv)
+        self.lock = threading.RLock()
+        self.closed = False
 
     def _send(self, op, data):
         n = len(data)
@@ -438,7 +444,22 @@ class WebSocket:
         mask = os.urandom(4)
         body = bytes(b ^ mask[i & 3] for i, b in enumerate(data))
         with self.lock:
+            if self.closed:
+                raise ConnectionError('closed')
             self.sock.sendall(head + mask + body)
+
+    def ready(self, timeout):
+        """True when a message has (begun to) come in: recv() then waits only for the rest of it."""
+        if self.buf:
+            return True
+        with self.lock:
+            if self.closed:
+                raise ConnectionError('closed')
+            pending = getattr(self.sock, 'pending', None)    # (bytes OpenSSL has already decrypted: select can't see)
+            if pending is not None and pending() > 0:
+                return True
+        r, _w, _x = select.select([self.sock], [], [], timeout)
+        return bool(r)
 
     def send(self, text):
         self._send(1, text.encode())
@@ -454,6 +475,12 @@ class WebSocket:
 
     def recv(self):
         """-> the next text message (str); answers pings on the way. Raises ConnectionError when closed."""
+        with self.lock:
+            if self.closed:
+                raise ConnectionError('closed')
+            return self._recv()
+
+    def _recv(self):
         parts = []
         while True:
             b1, b2 = self._read(2)
@@ -477,14 +504,24 @@ class WebSocket:
                 return b''.join(parts).decode('utf-8', 'replace')
 
     def close(self):
+        # (only with the lock: never closed under a read still going on another thread. A read stuck mid-message
+        # ends at the socket's timeout, and the reader closes it then)
+        if not self.lock.acquire(timeout=3.0):
+            return
         try:
-            self._send(8, b'')
-        except Exception:
-            pass
-        try:
-            self.sock.close()
-        except Exception:
-            pass
+            if self.closed:
+                return
+            try:
+                self._send(8, b'')
+            except Exception:
+                pass
+            self.closed = True
+            try:
+                self.sock.close()
+            except Exception:
+                pass
+        finally:
+            self.lock.release()
 
 
 class LiveLink:
@@ -848,7 +885,7 @@ class LiveLink:
                 self._refused = False
                 self._get_ticket()                   # (none: the relay says whether it wants one)
                 ws = self._ws = WebSocket(self.url)
-                ws.sock.settimeout(None)
+                ws.sock.settimeout(30.0)             # (only a message's rest is waited for: ready() waits for data)
                 self._joined = None                  # (told again on this connection)
                 ws.send(json.dumps(self._hello()))
                 if getattr(self, 'follow', None):        # (WATCH's driver, told again on a new connection)
@@ -859,6 +896,8 @@ class LiveLink:
                 tries = 0
                 threading.Thread(target=self._writer, args=(ws,), daemon=True).start()
                 while self.on:
+                    if not ws.ready(0.25):
+                        continue
                     try:
                         m = json.loads(ws.recv())
                     except ValueError:
