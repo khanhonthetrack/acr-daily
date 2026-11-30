@@ -233,9 +233,18 @@ class Watch:
         done = has(x for x in live if isinstance(x, dict) and x.get('state') in ('finished', 'dnf'))
         timed = has((h.get('board') or {}).get('entries') or ())
         if on:
+            try:
+                d.daily_run = True               # (this run, the one on the list: its finish and roll-out stay shown)
+            except AttributeError:
+                pass
             return True
         if getattr(d, 'standing', False):
             return done if (timed or done) and not before_start(d) else not timed and not done
+        if done and getattr(d, 'daily_run', False):
+            # (the run the list named, now finished on the list: still rolling past the line, or not even there on
+            # screen yet, TV playing 5 s behind. It vanished then, TV cut away from the finish: 30 Nov 2026 live,
+            # Midget-G; a new run of theirs, practice, is another LiveDriver without the mark)
+            return True
         if timed or done:
             return False
         return now - getattr(d, 'born', now) < GRACE_S

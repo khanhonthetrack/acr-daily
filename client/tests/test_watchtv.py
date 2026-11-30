@@ -43,6 +43,18 @@ class DailyOnly(unittest.TestCase):
         w = self.watch([{'steamId': 'a', 'state': 'finished'}], [{'steamId': 'a', 'totalMs': 1}])
         self.assertTrue(w.in_event(drv('a', standing=True)))
 
+    def test_their_finish_is_shown_rolling_past_the_line(self):
+        """30 Nov 2026 live: the list says finished (their app told it) while their car still rolls on, or hasn't even
+        reached the line on screen (TV 5 s behind): it vanished and TV cut away from the finish. The same run stays;
+        a new run of theirs (practice) doesn't."""
+        a = drv('a')
+        w = self.watch([{'steamId': 'a', 'state': 'live'}], [])
+        self.assertTrue(w.in_event(a))
+        w.held()['live'] = [{'steamId': 'a', 'state': 'finished'}]
+        w.held()['board'] = {'entries': [{'steamId': 'a', 'totalMs': 400000}]}
+        self.assertTrue(w.in_event(a), 'the same run, rolling past the line')
+        self.assertFalse(w.in_event(drv('a', run=9)), 'another run of theirs: practice')
+
     def test_picked_driver_always_shown(self):
         app = SimpleNamespace(dailies={1: {'live': [], 'live_at': time.monotonic(),
                                            'board': {'entries': [{'steamId': 'a', 'totalMs': 1}]}}},
