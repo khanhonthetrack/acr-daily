@@ -590,9 +590,16 @@ class LiveLink:
             if self._at is None or math.dist(start, self._at) > 50:
                 self._at = start
         room = self.room
-        joined = (track, tuple(self._at) if self._at else None, room)
+        # WATCH (a spectator, never driving): no start line said. The relay keeps a room per stage name AND start line
+        # (two drivers whose starts are 1.5 km apart are on two stages): a watcher first on an empty stage, its car's
+        # first place on the stage loaded straight (no Service Park, 29 Nov 2026) taken as the start, put the drivers
+        # coming after in another room: TV showed nobody while they drove (the user, 30 Nov 2026: "people are literally
+        # on stage and tv mode isnt showing anyone"). Without one the relay puts it in the room of that name there is,
+        # and the drivers coming in its (the room's tag, the daily's, already tells the stage apart).
+        at = None if self.spectating else self._at
+        joined = (track, tuple(at) if at else None, room)
         if joined != self._joined and self.state == 'live':
-            self._put(dict({'t': 'track', 'track': track, 'at': self._at}, **({'room': room} if room else {}))
+            self._put(dict({'t': 'track', 'track': track, 'at': at}, **({'room': room} if room else {}))
                       if track else {'t': 'leave'})
             self._joined = joined
         if f is not None and f.car and f.car != self.car:

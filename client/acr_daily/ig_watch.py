@@ -1053,6 +1053,47 @@ def _talking():
     return broadcastfeed.talking()
 
 
+LOG_EVERY_S = 5.0
+LOG_MAX = 512 * 1024
+
+
+def log_line(a, w, fol, now, rows):
+    """What WATCH saw, every LOG_EVERY_S, to logs/watch.log (the user, 30 Nov 2026: "people are literally on stage and
+    tv mode isnt showing anyone": that session left nothing to tell why): the relay link, its room, every car it has,
+    those shown, the website's live list, the car followed. -> the line, or None when not yet time."""
+    if now - w.__dict__.get('_log_at', -1e9) < LOG_EVERY_S:
+        return None
+    w._log_at = now
+    live = getattr(getattr(a, 'ghostcars', None), 'live', None)
+    try:
+        raw = list(live.drivers.values()) if live is not None else []
+    except Exception:
+        raw = []
+    shown = {id(d) for d in w.drivers()}
+    cars = ' '.join('%s:%s%s%s' % (getattr(d, 'id', '?'), (getattr(d, 'name', '') or '')[:16],
+                                   '*' if id(d) in shown else '', '(st)' if getattr(d, 'standing', False) else '')
+                    for d in raw[:12])
+    listed = ','.join((x.get('name') or '?')[:16] for x in (w.held().get('live') or ())
+                      if isinstance(x, dict) and x.get('state', 'live') == 'live')
+    line = '%s %s%s tv=%d link=%s room=%s joined=%s relay=[%s] list=[%s] fol=%s why=%s' % (
+        time.strftime('%H:%M:%S'), w.kind, w.slot, int(bool(getattr(w, 'tv', False))),
+        getattr(live, 'state', None), getattr(live, 'room', None), getattr(live, '_joined', None), cars, listed,
+        getattr(fol, 'name', None), '' if fol is not None else w.why_waiting(rows))
+    try:
+        from . import settings
+        import os as _os
+        folder = _os.path.join(settings.DIR, 'logs')
+        _os.makedirs(folder, exist_ok=True)
+        path = _os.path.join(folder, 'watch.log')
+        if _os.path.exists(path) and _os.path.getsize(path) > LOG_MAX:
+            _os.replace(path, path + '.old')
+        with open(path, 'a', encoding='utf-8') as f:
+            f.write(line + '\n')
+    except OSError:
+        pass
+    return line
+
+
 # ---------------------------------------------------------------------- the whole
 def overlay(ig):
     """-> the broadcast's tree, or None (not watching)."""
@@ -1115,6 +1156,10 @@ def overlay(ig):
     g = w.graphics
     menu = _menu(w, fol) if w.menu is not None else None
     from . import ig_tv
+    try:
+        log_line(a, w, fol, now, rows)
+    except Exception:
+        pass
     mv = ig_tv.notice(a) if getattr(w, 'tv', False) else None
     move = _tv_notice(mv)
     if mv:

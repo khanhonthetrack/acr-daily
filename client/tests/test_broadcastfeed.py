@@ -46,6 +46,7 @@ class Feed(unittest.TestCase):
                 self.end_headers()
                 self.wfile.write(body)
         self.posts = posts = []
+        bf.stop()                                  # (one another test left serving: this test's own, to its site)
         bf.set_screen(None)
         bf.talk(0)
         self.token = None
