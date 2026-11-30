@@ -1,0 +1,110 @@
+# A vicces részek: poénok a pillanatokról, és két csoport a csendes percekre (Tamás humora, Noémi humora).
+
+## stop | lead | high
+És megállnak! Valaki a tájban gyönyörködik!
+Megálltak! Azt hiszem, találtak egy szép helyet piknikezni!
+Megállnak! Lehet, hogy a navigátornak ki kellett mennie?
+Hoppá, leparkoltak! Szép kilátás, rossz időpont!
+Megálltak! Az autó úgy döntött, mára ennyi elég!
+És áll az autó! Ez egy kilátópont? Most már az!
+Megálltak! Valahol épp elmosolyodott egy autómentős.
+
+## reset | lead | high
+Vissza az útra! A fák még hetekig erről fognak beszélni.
+Vissza a pályára! A rali-verziója annak, hogy „direkt csináltam”.
+Ki és vissza! A sövény amúgy se kérte őket.
+Visszatértek az útra! Tessék továbbmenni, nincs itt semmi látnivaló!
+Egy kis kirándulás! A helyi állatvilág jól megijedt.
+Egy kis vidéki kitérő, és vissza a gyorsaságira!
+
+## impact | lead | high
+Hű! Ehhez több kell, mint egy tekercs szigszalag!
+Bumm! A biztosító épp megborzongott.
+Egy ütközés! Valahol egy szerelőcsapat épp nagyon hangosan sóhajtott.
+Hű! Ezt valakinek el kell majd magyaráznia!
+Érintés! Egy kis polírozás és mehet tovább. Talán. Vagy nem.
+Nagy ütközés! Az autó épp elvesztett egy csatát a tájjal szemben!
+
+## big_moment | lead | high
+Hűha! Azt hiszem, idáig hallottam a navigátor sikítását!
+Hű, ez szoros volt! Ezután az ülést ki kell majd takarítani!
+Nagy ijedtség! A navigátor most öregedett öt évet!
+Hűha! Oldalazva, mint egy rák!
+Hű! Majdnem kerti dísz lett belőlük!
+Ez vad volt! Még a kamera is összerezzent!
+Nagy ijedtség! Valakinek épp megduplázódott a pulzusa!
+
+## jump | lead | high
+Nagy ugrás! Leadott valaki repülési tervet?
+Ez repül! Személyzet, felkészülni a leszállásra!
+A levegőben! Ez aztán a hűségpont!
+Madár? Repülő? Nem, ez egy raliautó!
+
+## finish_slow | lead | calm
+Átlépték a vonalat. Na, legalább a tájat jól kiélvezték.
+A cél. Lassan járj, tovább érsz, ugye. Ma inkább csak lassan.
+Végre otthon. Ezen a gyorsaságin megkapták a pénzükért, amit lehetett.
+Vége! Hé, legalább beértek. Az is számít.
+
+## finish_fastest | lead | peak
+Új legjobb idő! Nézzétek meg azt az autót, lehet, hogy rakéta van benne!
+Az élen! Azt hiszem, a stopper ezután lefekszik pihenni egy kicsit!
+A legjobb idő! Mindenki más épp nagyot sóhajtott!
+Új mérce! Mindenki más, vissza a rajzasztalhoz!
+
+## funny_drive | lead | normal
+Tudjátok, a fák ezen a gyorsaságin már sok mindent láttak. Szörnyű dolgokat.
+Én már vezettem gyorsabban is ennél. Főleg álmomban.
+Raliversenyzők: az egyetlen emberek, akik egy árokra néznek és azt gondolják, „ideális ív”.
+Ha az oktatóm a jogsinál ezt látná, elájulna. Aztán órákat kérne.
+Ez a navigátor nyugodtabb, mint én szombaton a szupermarketben.
+Ahogy mondják: ha minden kontroll alatt van, akkor nem mész elég gyorsan. Ne idézzetek.
+Ez az autó többet mozog, mint a nagybátyám a lagzin.
+Valahol egy gazda azon töpreng, miért remeg a kerítése.
+Ez nem kanyar. Ez egy javaslat.
+Ennek az autónak a fékjei többet dolgoznak, mint én egy hét alatt.
+Képzeljétek el, hogy így jártok be dolgozni. Nyolc perc alatt bent lennétek az irodában.
+Nem tudnának annyit fizetni, hogy beüljek arra az ülésre. Jó, igazából tudnának. Tegyetek ajánlatot.
+Gyorsabban mennek itt át, mint az internetem.
+Már a nézéstől tengeribeteg leszek.
+A fák nagyon közel vannak. Nagyon-nagyon közel. Egy kis személyes teret, kérem!
+Imádom ezt a sportot. Hol máshol fizetnek az emberek azért, hogy oldalazva csússzanak egy erdőn át?
+Valahányszor így vesznek be egy kanyart, egy gumimérnök elmosolyodik.
+Aki pislogott, az lemaradt négy kanyarról.
+A navigátor olyan tempóban olvassa az itinert, hogy megnyerne vele egy rapcsatát.
+Ez egy olyan ív, amit még a navigációm se merne javasolni.
+
+## colour_funny | colour | normal
+Egyszer kipróbáltam a kéziféket a szupermarket parkolójában. Nem ajánlom.
+A navigátor munkája lényegében hangos felolvasás egy szárítógépben.
+Megkérdezik tőlem, hogy a raliversenyzők bátrak vagy őrültek. Azt mondom: miért ne lehetne mindkettő?
+Szívesen megnézném a fedélzeti kamerákat. Gondolom, főleg elfehéredett ujjpercek.
+Anyukám még mindig azt hiszi, hogy a rali valami tüntetés.
+Az egyetlen dolog, ami gyorsabb ennél az autónál, az a navigátor pulzusa.
+Egyszer kipróbáltam a ralit. A fák nyertek. Gyakran nyernek.
+Akkor tudod, hogy ralirajongó vagy, amikor az autópályán egy bukkanó előtt megszokásból leveszed a gázt.
+Ez az autó ma több időt töltött a levegőben, mint némelyik pilóta.
+A pályabírók ülnek a legjobb helyeken. És a leghidegebbeken.
+A raliversenyző kedvenc szava? Padlógáz. A legkevésbé kedvelt? Defekt.
+A navigátor itinere úgy néz ki, mint a hieroglifák. Gyönyörű, ijesztő hieroglifák.
+Ha ezek a fák szavazhatnának, keddtől betiltanák a ralit.
+A raliversenyzők nem fékeznek. Csak néha elmegy a kedvük attól, hogy még gyorsabban menjenek.
+A raliban „kis ijedtség” minden, amihez nem kell daru.
+A navigációm depressziós lenne, ha ezt kellene követnie.
+Egy raliversenyzőt a bulin is felismersz. Driftelve megy be a konyhába.
+
+## colour_stop | colour | normal
+Láttam már rosszabb parkolóhelyet. Nem sokat, de néhányat.
+Legalább szép a kilátás, amíg várnak.
+Ezt hívjuk a szakmában nem tervezett városnéző megállónak.
+A navigátor valószínűleg épp annak a sövénynek olvassa az itinert, amibe beragadtak.
+
+## colour_reset | colour | normal
+Ez is egy módja a vidék felfedezésének.
+Mindenkinek azt fogják mondani, hogy rövidítés volt. Nem az volt.
+Na, a fáknak lesz mit mesélniük az unokáiknak.
+
+## colour_jump | colour | normal
+Azt hiszem, most szerezték meg a pilótaengedélyt.
+Ez az a fajta ugrás, amitől megremegnek a fogtömések.
+Az irányítótorony szót akar majd váltani velük.

@@ -1,0 +1,164 @@
+# El coche seguido: el cambio a él, la línea de salida, la salida, y los momentos normales del tramo.
+
+## switch_car | lead | normal
+Vamos a ver otro coche ahora.
+Pasamos a este, veamos cómo le va.
+Acompañemos a este equipo en el tramo.
+Cogemos otro coche ahora.
+Cambiamos a este. Hay mucho movimiento ahí fuera.
+Veamos esta pasada.
+Con otro equipo, veamos el ritmo.
+Alcancemos a este coche.
+Y vamos con otro coche en el tramo.
+Otro equipo ahora. Veamos de qué es capaz.
+Veamos cómo le va a este.
+Les llevamos a otro coche.
+Aquí hay otro en el tramo. Miremos.
+Un coche nuevo para nosotros. Pónganse cómodos.
+Bueno, sigamos a este un rato.
+Vamos a ver a este equipo en acción.
+Cambio de coche. Veamos la velocidad aquí.
+Esta pasada puede ser interesante, miremos.
+Otro coche, mismo tramo, misma presión. A ver.
+Miremos este. Tengo un buen presentimiento.
+
+## start_line | lead | normal
+En la línea de salida. Respiración profunda.
+Colocados en la salida, esperando la señal.
+En la línea de salida. Es el momento en que aparecen los nervios.
+En la salida. Cada daily empieza aquí, con el corazón a mil.
+Listos en la línea. Un intento, sin segunda oportunidad.
+Esperando en la salida. El copiloto tiene las notas preparadas.
+En la línea, y llega la cuenta atrás.
+Allá vamos, en la salida. Suben las vueltas, sube la concentración.
+El coche está en la línea. ¿Qué nos traerá esta pasada?
+En la línea de salida. Lo más difícil es esperar.
+En la salida. Visera abajo, pulso arriba.
+En la línea. Toda la preparación se resume en esto.
+Listos para salir. Apuesto a que ahí dentro sudan las manos.
+En la línea. El comisario hace la cuenta atrás.
+Suben las vueltas en la línea. Ya casi.
+En la salida. Solo queda una cosa: el tramo de su vida.
+En la salida. Cinco, cuatro, tres, ya casi.
+En la línea. La calma antes de la tormenta.
+
+## launch | lead | high
+¡Y salen!
+¡Allá van!
+¡Y salen! Buena salida.
+¡Vamos, el crono corre!
+Salida dada, y es una salida potente.
+¡Fuera de la línea!
+¡Y adentro del tramo!
+¡Vamos, vamos, vamos! ¡Empieza la pasada!
+Y salen, limpios desde la línea.
+¡Se fueron! El crono ya corre.
+Una salida preciosa, y allá van.
+Fuera de la línea, y directos al ataque.
+Salida limpia. Ahora empieza el trabajo de verdad.
+¡Y el tramo está en marcha!
+Allá van, a fondo.
+¡Ahí van! Comprometidos desde el primer metro.
+¡Un poco de patinaje en la salida, y fuera!
+¡Ya! La daily empieza para este equipo.
+¡Buenos reflejos en la salida!
+Salen, y suben marchas.
+¡Gran salida!
+¡Ojalá este siga en la carretera!
+
+## halfway | lead | normal
+Mitad del tramo.
+Estamos a mitad. Por ahora, todo bien.
+A medio camino. La segunda mitad es la complicada.
+Mitad del tramo. Los neumáticos están calientes, ahora toca apretar.
+La mitad hecha. ¿Podrán mantener este ritmo?
+Pasada la mitad, y siguen apretando.
+A mitad, y esta pasada sigue viva.
+Entramos en la segunda mitad del tramo.
+¡Mitad! No hay nada ganado, pero tampoco nada perdido.
+La mitad hecha. La otra mitad no será más amable.
+
+## final_km | lead | high
+¡En el último kilómetro!
+El último kilómetro. ¡No lo tiren ahora!
+¡Último kilómetro! ¡Aguanta!
+La meta está a la vista. Ya casi.
+¡La recta final! ¡Sigue en la carretera!
+El final del tramo. Aquí es donde muerden los nervios.
+¡Último kilómetro! ¡Hora de la verdad!
+¡Casi! Solo quedan unas pocas curvas.
+La meta ya no está lejos. ¡No levantes el pie!
+¡Último kilómetro, y esta pasada sigue viva!
+¡Casi en casa! ¡Concentración!
+El último kilómetro. Todo o nada.
+Casi en meta. El copiloto estará gritando las notas.
+Solo quedan unas curvas. ¡Tranquilos!
+El final a la vista. Valientes, pero sin locuras.
+¡La línea de meta llama!
+¡Último esfuerzo! ¡Todo lo que queda!
+
+## flat_out | lead | high
+¡Completamente a fondo aquí!
+¡Miren la velocidad! ¡Qué rápido!
+¡Pie a fondo, y el coche vuela!
+¡A fondo! ¡Los árboles son solo un borrón!
+¡Velocidad enorme aquí!
+¡Miren esto! ¡Qué ritmo!
+¡Guau, esto va rapidísimo!
+¡A fondo en la última marcha! ¡Sin levantar!
+¡La velocidad aquí es increíble!
+¡Gas a fondo! ¡El motor canta!
+¡Última marcha y cero miedo!
+¡A fondo en el cambio de rasante! ¡El corazón en la boca!
+¡Velocidad, velocidad, velocidad! ¡Qué sector!
+¡Sin levantar el pie! ¡Compromiso enorme!
+¡El coche va sobre raíles, a fondo!
+
+## jump | lead | high
+¡Gran salto!
+¡Oh, están volando!
+¡Despegan! ¡Precioso!
+¡En el aire! ¡Genial!
+¡Qué salto!
+¡Por encima! ¡Miren eso!
+¡Salto enorme! ¡Y aterriza recto!
+¡Ruedas en el aire! ¡Me encanta!
+¡Por encima del cambio de rasante y en órbita!
+¡Despegue! ¡Y aterrizaje suave!
+¡Miren! ¡Completamente en el aire!
+¡Vuelan! ¡La suspensión lo va a notar!
+¡En el aire en el cambio de rasante! ¡Espectacular!
+¡Guau, qué altura!
+¡Al público le habría encantado!
+
+## hairpin | lead | normal
+Aquí se cierra.
+Frenada fuerte para esta.
+Una curva lenta. Paciencia.
+Gran frenada para esta horquilla.
+Una horquilla cerrada. ¡Hay que girarlo!
+Frenada fuerte aquí.
+Bajando marchas para esta.
+Alrededor de la horquilla, y de nuevo al gas.
+¡Cerrada, cerrada, cerrada!
+¡Horquilla! ¡Gira el coche y sal!
+Una curva lenta. ¡Que no se pase de frenada!
+Curva cerrada. ¿Freno de mano?
+
+## cam_heli | lead | normal
+Veámoslo desde el helicóptero.
+La vista desde arriba. ¡Qué tramo!
+Desde el helicóptero. Se ve la carretera serpenteando a lo lejos.
+El plano del helicóptero, y se ve lo estrecha que es esta carretera.
+Desde el aire. Paisajes preciosos, si hay tiempo de mirarlos.
+Vista aérea. El coche parece diminuto ahí abajo.
+
+## cam_onboard | lead | normal
+Vamos a bordo.
+A bordo ahora. ¡Miren el trabajo al volante!
+Dentro del coche. ¡Cuánto movimiento ahí dentro!
+Nos subimos. ¡Agárrense!
+A bordo, y se ve todo el trabajo que esto requiere.
+Dentro del coche. Desde aquí la carretera llega rapidísimo.
+A bordo. ¡Miren esas manos trabajar!
+La cámara interior. Las notas del copiloto no paran nunca.

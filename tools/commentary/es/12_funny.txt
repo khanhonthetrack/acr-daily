@@ -1,0 +1,110 @@
+# Los graciosos: chistes sobre los momentos, y dos grupos para los ratos tranquilos (el humor de Tristán, el de Ximena).
+
+## stop | lead | high
+¡Y se paran! ¡Alguien está admirando el paisaje!
+¡Parados! ¡Creo que han encontrado un buen sitio para un pícnic!
+¡Se paran! ¿Quizás el copiloto necesitaba ir al baño?
+¡Oh, han aparcado! ¡Buenas vistas, mal momento!
+¡Parados! ¡El coche ha decidido que ya ha tenido bastante por hoy!
+¡Y el coche está parado! ¿Es un mirador? ¡Ahora sí!
+¡Parados! En algún sitio, un conductor de grúa acaba de sonreír.
+
+## reset | lead | high
+¡De vuelta a la carretera! Los árboles van a hablar de esto durante semanas.
+¡De vuelta a pista! La versión rally de «lo he hecho a propósito».
+¡Fuera y dentro otra vez! El seto no los quería de todas formas.
+¡Vuelven a la carretera! ¡Circulen, aquí no hay nada que ver!
+¡Una salida! La fauna local se ha llevado un buen susto.
+¡Una pequeña excursión por el campo, y de vuelta al tramo!
+
+## impact | lead | high
+¡Uf! ¡Esto va a necesitar algo más que cinta americana!
+¡Pum! La aseguradora acaba de sentir un escalofrío.
+¡Un golpe! En algún sitio, un equipo de mecánicos acaba de suspirar muy fuerte.
+¡Uf! ¡Alguien va a tener que dar explicaciones!
+¡Contacto! Un poco de pulimento y listo. Quizás. O no.
+¡Un golpe fuerte! ¡El coche acaba de perder una pelea contra el paisaje!
+
+## big_moment | lead | high
+¡Madre mía! ¡Creo que he oído gritar al copiloto desde aquí!
+¡Uf, eso ha ido justo! ¡Habrá que limpiar el asiento después de esta!
+¡Susto enorme! ¡El copiloto acaba de envejecer cinco años!
+¡Madre mía! ¡Más de lado que un cangrejo!
+¡Uf! ¡Casi acaban de adorno de jardín!
+¡Eso ha sido salvaje! ¡Hasta la cámara ha dado un respingo!
+¡Susto enorme! ¡A alguien se le acaba de duplicar el pulso!
+
+## jump | lead | high
+¡Gran salto! ¿Alguien ha presentado un plan de vuelo?
+¡Eso vuela! ¡Tripulación de cabina, preparados para el aterrizaje!
+¡En el aire! ¡Eso son millas de fidelización!
+¿Es un pájaro? ¿Es un avión? ¡No, es un coche de rally!
+
+## finish_slow | lead | calm
+Cruzan la línea. Bueno, por lo menos han disfrutado del paisaje.
+La meta. Despacito y buena letra, dicen. Hoy, sobre todo despacito.
+Por fin en casa. Han amortizado bien este tramo.
+¡Terminado! Oye, por lo menos han llegado. Eso cuenta.
+
+## finish_fastest | lead | peak
+¡Nuevo mejor tiempo! ¡Revisen ese coche, a lo mejor lleva cohetes!
+¡En cabeza de la clasificación! ¡Creo que el crono necesita tumbarse después de esto!
+¡El mejor tiempo! ¡Todos los demás acaban de soltar un gran suspiro!
+¡Nueva referencia! ¡Todos los demás, de vuelta a la mesa de dibujo!
+
+## funny_drive | lead | normal
+Saben, los árboles de este tramo han visto cosas. Cosas terribles.
+Yo he conducido mi coche más rápido que eso. En sueños, sobre todo.
+Los pilotos de rally: las únicas personas que miran una cuneta y piensan «trazada ideal».
+Si mi profesor de autoescuela viera esto, se desmayaría. Y luego pediría clases.
+Este copiloto está más tranquilo que yo en el supermercado un sábado.
+Como se suele decir: si todo está bajo control, es que no vas lo bastante rápido. No me citen.
+El coche se mueve más que mi tío en la pista de baile.
+En algún sitio, un agricultor se pregunta por qué tiembla su valla.
+Eso no es una curva. Es una sugerencia.
+Los frenos de este coche trabajan más que yo en una semana.
+Imagínense ir así al trabajo. Estarían en la oficina en ocho minutos.
+No me podrían pagar lo suficiente para sentarme en ese asiento. Bueno, sí. Hagan una oferta.
+Pasan por aquí más rápido que mi conexión a internet.
+Me estoy mareando solo de mirarlo.
+Los árboles están muy cerca. Muy, muy cerca. ¡Un poco de espacio personal, por favor!
+Me encanta este deporte. ¿Dónde más paga la gente por ir de lado por un bosque?
+Cada vez que toman una curva así, un ingeniero de neumáticos sonríe.
+Si han parpadeado, se han perdido cuatro curvas.
+El copiloto lee esas notas a una velocidad que ganaría una batalla de gallos.
+Esa es una trazada que ni mi GPS se atrevería a proponer.
+
+## colour_funny | colour | normal
+Una vez probé el freno de mano en el aparcamiento del supermercado. No lo recomiendo.
+El trabajo del copiloto es, básicamente, leer en voz alta dentro de una secadora.
+Me preguntan si los pilotos de rally son valientes o están locos. Yo digo: ¿por qué no las dos cosas?
+Me encantaría ver las cámaras a bordo. Sobre todo nudillos blancos, supongo.
+Mi madre todavía cree que un rally es una especie de manifestación.
+Lo único más rápido que este coche es el pulso del copiloto.
+Probé el rally una vez. Ganaron los árboles. Suelen ganar.
+Sabes que eres fan del rally cuando levantas el pie en un cambio de rasante de la autovía por costumbre.
+Este coche ha pasado hoy más tiempo en el aire que algunos pilotos de aerolínea.
+Los comisarios tienen los mejores sitios. Y los más fríos.
+¿La palabra favorita de un piloto de rally? A fondo. ¿La menos favorita? Pinchazo.
+Las notas del copiloto parecen jeroglíficos. Jeroglíficos preciosos y aterradores.
+Si estos árboles pudieran votar, el rally estaría prohibido el martes.
+Los pilotos de rally no frenan. Simplemente, de vez en cuando, pierden las ganas de ir más rápido.
+En rally, un «pequeño susto» es todo lo que no necesita una grúa.
+Mi GPS entraría en depresión intentando seguir esto.
+A un piloto de rally se le reconoce en una fiesta. Entra en la cocina derrapando.
+
+## colour_stop | colour | normal
+He visto sitios peores para aparcar. No muchos, pero alguno.
+Al menos tienen buenas vistas mientras esperan.
+Es lo que en el oficio llamamos una parada turística no prevista.
+El copiloto debe de estar leyéndole las notas al seto donde se han quedado atascados.
+
+## colour_reset | colour | normal
+Es una forma de explorar el campo.
+Le dirán a todo el mundo que era un atajo. No lo era.
+Bueno, los árboles tendrán una historia que contar a sus nietos.
+
+## colour_jump | colour | normal
+Creo que acaban de sacarse la licencia de piloto.
+Es el tipo de salto que hace temblar los empastes.
+La torre de control va a querer hablar con ellos.

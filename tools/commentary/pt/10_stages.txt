@@ -1,0 +1,144 @@
+# As estradas: depois das boas-vindas e na página "especial" do estúdio.
+
+## stage_turini | colour | normal
+Esse é o {Col de Turini|fr-FR:Col de Turini}. Uma das estradas mais famosas da história do rali.
+De {La Bollène-Vésubie|fr-FR:La Bollène-Vésubie} até o Turini, é grampo atrás de grampo atrás de grampo.
+O Turini sobe a mais de mil e seiscentos metros. Perto do topo, a aderência pode sumir de vez.
+O Turini é ritmo. Frear, virar, acelerar, e repetir mais quarenta vezes.
+Todas as lendas desse esporte já passaram pelo Turini. Hoje é a vez das nossas duplas.
+
+## stage_sisteron | colour | normal
+Essas são as estradas em volta de {Sisteron|fr-FR:Sisteron}, nos morros da Alta Provença.
+Curvas grandes e abertas, com ribanceiras esperando quem abrir demais.
+As especiais de Sisteron são mais rápidas que o Turini, mas não dão menos medo.
+
+## stage_munster | colour | normal
+Estamos no vale de {Munster|fr-FR:Munster}, nos Vosges da Alsácia.
+Asfalto alsaciano clássico. Estreito, sinuoso e com aderência, até achar a terra de quem cortou curva.
+Subindo ou descendo, as estradas de Munster nunca deixam você respirar.
+
+## stage_saverne | colour | normal
+Essas são as estradas de floresta em volta de {Saverne|fr-FR:Saverne}, no norte dos Vosges.
+As estradas de Saverne são estreitas e escuras debaixo das árvores. A aderência muda o tempo todo.
+Muita curva rápida e fluida, interrompida por algumas fechadas e traiçoeiras.
+
+## stage_elatia | colour | normal
+Essa é Elatia, nas montanhas do centro da Grécia. Terra dura e pedregosa.
+As pedras aqui cortam. Uma trajetória errada e você está trocando pneu.
+Elatia é quebra-carro. O piso piora a cada passagem.
+
+## stage_loutraki | colour | normal
+Estamos acima de Loutraki, perto de Corinto, com o mar brilhando lá embaixo.
+Uma vista linda do golfo, mas os pilotos não vão olhar.
+As estradas de Loutraki são duras, sinuosas e quentes. Duras para o carro e para a dupla.
+
+## stage_hafren_n | colour | normal
+Essa é a floresta de Hafren, no País de Gales. Hafren é o nome galês do rio Severn, que nasce aqui.
+Hafren é uma das grandes florestas galesas. Lombadas rápidas, cruzamentos fechados e árvores para todo lado.
+As estradas de Hafren são estreitas, muitas vezes molhadas, e absolutamente magníficas.
+
+## stage_hafren_s | colour | normal
+O lado sul da floresta de Hafren, descendo em direção ao Severn.
+Hafren Sul tem algumas das estradas de terra mais rápidas do País de Gales. Lombadas grandes, muita entrega.
+Uma especial longa pela floresta galesa. Concentração do começo ao fim.
+
+## stage_vargasen | colour | normal
+Essas são as estradas nevadas de {Vargåsen|sv-SE:Vargåsen}, em Värmland, o coração do Rali da Suécia.
+{Vargåsvägen|sv-SE:Vargåsvägen} é rápida, congelada e cercada de paredes de neve.
+Encoste nas paredes de neve, se tiver coragem. Engatou numa, e ela te cospe para as árvores.
+
+## stage_fredriksberg | colour | normal
+Essa é {Fredriksberg|sv-SE:Fredriksberg}, no fundo da floresta sueca.
+Essas estradas são rápidas, mas as paredes de neve são altas e as árvores estão perto.
+Um clássico sueco de verdade. Terra congelada, neve funda e velocidade espetacular.
+
+## stage_london | colour | high
+É Westminster! Na frente do Parlamento, pé embaixo.
+Rali passando pelo Big Ben. Nunca pensei que fosse falar isso ao vivo.
+Cruzamentos fechados, retas longas e o Tâmisa logo ali do lado. Que especial.
+
+## stage_lousa | colour | normal
+Essa é {Lousã|pt-PT:Lousã}, nas montanhas do centro de Portugal.
+Essas estradas portuguesas são a nobreza do rali. Estreitas, sinuosas e emocionantes.
+A torcida aqui estaria em dez fileiras. O clima em Portugal é outra coisa.
+
+## stage_thierache | colour | normal
+Essa é a {Thiérache|fr-FR:Thiérache}, no extremo norte da França. Plantações, cercas vivas e estradinhas estreitas.
+A Thiérache é famosa pelas igrejas fortificadas. Hoje, o que interessa são as curvas.
+Essas estradinhas parecem tranquilas. Até você ver as valetas.
+
+## stage_erables | colour | normal
+O {Chemin des Érables|fr-FR:Chemin des Érables}. Uma estradinha de bordos na Thiérache.
+Uma estrada rural estreita, e esses sulcos levam o carro para onde querem.
+Uma especial curta e seca pelo interior da França.
+
+## stage_chile | colour | normal
+Estamos na região de Biobío, no Chile. Terra rápida no meio das florestas.
+Essas estradas perto de Concepción estão entre as mais rápidas do mundo.
+
+## stage_catalunya | colour | normal
+Essa é a Catalunha, na Espanha. Asfalto liso e curvas rápidas.
+As estradas catalãs são como um autódromo, só que bem mais estreitas.
+
+## stage_corsica | colour | normal
+Essa é a Córsega. A ilha das dez mil curvas.
+O asfalto da Córsega é sinuoso, estreito e sem fim. Uma prova de ritmo de verdade.
+Guard-rails, penhascos e vista para o Mediterrâneo. Só não olha para ela.
+
+## stage_greece_wrc | colour | normal
+Essa é Paleohori, na Grécia. A terra dura e pedregosa do Acrópole.
+Pedras grandes, sulcos fundos e um calor escaldante. Uma especial brutal.
+
+## stage_kenya | colour | normal
+É o Quênia! O Safari Rally, no Vale do Rift perto de Naivasha.
+Cuidado com o fesh-fesh. Essa poeira fininha esconde buracos e pedras.
+Nas planícies, às vezes você divide a especial com zebras e girafas.
+
+## stage_mexico | colour | normal
+Esse é o México, no alto das montanhas perto de León.
+Na altitude o ar é rarefeito, e os motores sentem.
+
+## stage_panzerplatte | colour | normal
+Essa é a Panzerplatte, numa área militar na Alemanha.
+Placas de concreto feitas para tanques, cercadas de pedras enormes que chamam de hinkelsteins.
+Encostou num hinkelstein, acabou o rali. Elas não se mexem.
+
+## stage_arganil | colour | normal
+Essa é {Arganil|pt-PT:Arganil}, um clássico do Rali de Portugal.
+Arganil recebe os melhores do mundo há décadas. Rápido e muito técnico.
+
+## stage_umea | colour | normal
+Estamos perto de {Umeå|sv-SE:Umeå}, no norte da Suécia. Neve para todo lado.
+Lá em cima as paredes de neve são enormes e os dias muito curtos.
+
+## loc_thierache | lead | normal
+Hoje estamos no norte da França, na {Thiérache|fr-FR:Thiérache}! Interior, e estradinhas muito rápidas!
+Bem-vindos à Thiérache, no norte da França. Estradas estreitas e valetas grandes!
+
+## loc_chile | lead | normal
+Hoje estamos no Chile! Terra rápida pelas florestas do sul.
+Chile! Velocidade alta, árvores grandes e curvas longas e rápidas!
+
+## loc_spain | lead | normal
+Hoje estamos na Espanha! Catalunha, com asfalto liso e rápido.
+Bem-vindos à Espanha. Aqui brilham os especialistas em asfalto.
+
+## loc_corsica | lead | normal
+Córsega! A ilha das dez mil curvas!
+Bem-vindos à Córsega. Se você gosta de curva, vai adorar.
+
+## loc_kenya | lead | high
+Estamos no Quênia! O Safari Rally! Não tem nada mais selvagem!
+Bem-vindos à África, e ao lendário Safari Rally!
+
+## loc_mexico | lead | normal
+Estamos no México! Altitude, terra solta e muito calor.
+Bem-vindos ao México, lá no alto das montanhas de Guanajuato.
+
+## loc_germany | lead | normal
+Hoje estamos na Alemanha, na Panzerplatte! Concreto, pedras e puro terror!
+Bem-vindos à Alemanha, a uma das especiais mais temidas do mundo.
+
+## loc_italy | lead | normal
+Hoje estamos na Itália! Terra, sol e estradas lindas.
+Bem-vindos à Itália. Terra dura e muita paixão.

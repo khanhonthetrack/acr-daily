@@ -1,0 +1,195 @@
+# Wo, auf welchem Belag, bei welchem Wetter: einmal nach der Begrüßung.
+
+## loc_montecarlo | lead | normal
+Wir sind heute in den Bergen über Monte Carlo, und diese Straßen haben Legenden gesehen.
+Monte Carlo! Haarnadeln, Abgründe, und kaum Platz für Fehler.
+Die Monte. Enge Straßen, steile Abhänge und Kurven ohne Ende.
+Willkommen in den Seealpen. Die Prüfungen der Rallye Monte Carlo sind Rallye-Folklore.
+Heute ist Monte Carlo. Glamour im Hafen, Schrecken in den Bergen.
+Berühmte Straßen über Monaco. Kurvig, technisch und gnadenlos.
+Das Land des {Col de Turini|fr-FR:Col de Turini}. Wenn diese Mauern sprechen könnten, sie würden schreien.
+Monte Carlo also. Ein Fehler hier, und man bewundert die Aussicht von ganz weit unten.
+Die Monte heute. Leitplanken nah, Schluchten tief, und die Uhr ohne Gnade.
+
+## loc_sweden | lead | normal
+Schweden! Schneewände, gefrorener Schotter und unglaubliche Geschwindigkeiten.
+Heute ist Schweden. An die Schneewände lehnen, aber nicht zu fest.
+Willkommen in den gefrorenen Wäldern Schwedens. Echte Winterrallye.
+Schweden, wo die Schneewände deine Freunde sind, bis sie es nicht mehr sind.
+Wir sind in Schweden. Spikereifen, eisige Luft, und Vollgas zwischen den Bäumen.
+Die schwedischen Wälder heute. Schnell, kalt, und einfach wunderschön.
+Schweden! Grip ist hier ein Gerücht. Die Mutigen werden fliegen.
+Willkommen in Schweden, einer der schnellsten Rallyes überhaupt. Nicht blinzeln!
+
+## loc_wales | lead | normal
+Wales! Wälder, Schlamm und die schönsten Schotterstraßen der Welt.
+Willkommen in den walisischen Wäldern. Klassische britische Rallye, und vermutlich ein bisschen nass.
+Heute ist Wales. Schnell, flüssig, und die Bäume stehen wirklich sehr nah.
+Wir sind in Wales. Diese Prüfungen muss jeder Rallyefahrer einmal erlebt haben.
+Old-School-Rallye in den Wäldern von Wales. Man riecht fast die Kiefern.
+Wales! Blinde Kuppen, und sehr geduldige Bäume.
+Walisische Prüfungen heute. Wenn es nicht regnet, dann gleich.
+
+## loc_greece | lead | normal
+Griechenland! Steine, Hitze und Staub. Die Akropolis des Rallyesports.
+Willkommen in Griechenland. Diese rauen Bergstraßen finden jede Schwäche.
+Heute ist Griechenland. Steinig, rau, unerbittlich. Autokiller-Prüfungen.
+Wir sind in den griechischen Bergen. Hitze, Steine und spektakuläre Landschaft.
+Griechenland, wo die Steine scharf und die Straßen rau sind. Das Auto schonen!
+Griechischer Schotter heute. Staubig, steinig und herrlich altmodisch.
+Es ist Griechenland. Passt auf das Auto auf, die Felsen tun es nicht.
+
+## loc_alsace | lead | normal
+Heute das Elsass! Weinberge, Dörfer und griffiger Asphalt.
+Willkommen im Elsass. Enge Sträßchen, schnelle Bögen und ein paar böse Randsteine.
+Es ist das Elsass. Asphalt-Rallye in ihrer technischsten Form.
+Wir sind im Elsass. Wunderschöne Landschaft, sehr wenig Platz. Ein falscher Randstein, und es ist vorbei.
+Willkommen im Elsass, wo Präzision alles ist und die Mauern nicht verzeihen.
+Willkommen in den Vogesen, im Elsass. Schnell, kurvig und einfach faszinierend.
+
+## loc_london | lead | high
+London! Rallye durch die Straßen der Hauptstadt. Wer hätte das gedacht?
+Heute sind wir in London. An den Sehenswürdigkeiten vorbei, in absurdem Tempo.
+Es ist London! Absperrungen, Bordsteine und ein paar ziemlich berühmte Gebäude.
+Willkommen in der Stadt. Rallye London, wo Sightseeing sehr, sehr schnell geht.
+Rallye mitten in London. So etwas haben die Touristen noch nie gesehen.
+
+## loc_portugal | lead | normal
+Portugal! {Lousã|pt-PT:Lousã}, die Wälder und die Hügel. Rallye-Herzland.
+Willkommen in Portugal. Diese Hügel haben einige der größten Rallyes aller Zeiten gesehen.
+Heute ist {Lousã|pt-PT:Lousã}, in Portugal. Schnell, kurvig, und die Fans würden es lieben.
+Wir sind in den portugiesischen Hügeln. Echtes Rallyeland.
+
+## loc_generic | lead | normal
+Was für ein Ort für eine Rallye. Mal sehen, wie die Teams zurechtkommen.
+Eine großartige Prüfung heute. Schnell, technisch und voller Überraschungen.
+Diese Prüfung hat von allem etwas. Schnelle Stücke, langsame Stücke, und unheimliche Stücke.
+Eine echte Rallyeprüfung heute. Auf diesen Straßen kann man sich nicht verstecken.
+Eine Prüfung, die Rhythmus belohnt. Wer in den Flow kommt, erlebt Magie.
+Auf der Karte sieht die heutige Prüfung harmlos aus. Glauben Sie mir, das ist sie nicht.
+Eine schöne Prüfung für die Daily. Kurz genug zum Angreifen, lang genug für Fehler.
+
+## surf_gravel | colour | normal
+Heute ist Schotter, also ändert sich der Grip ständig. Man muss die Straße lesen.
+Loser Schotter da draußen. Die ersten Autos kehren, aber es bleibt rutschig.
+Schotter, also rechnen Sie mit viel Querfahren. Nur nicht zu viel.
+Auf Schotter braucht man Geduld am Gas. Drehen die Räder durch, geht nichts voran.
+Bei Schotterprüfungen geht es um Fluss. Das Auto früh eindrehen und Tempo mitnehmen.
+Loser Untergrund heute. Die Bremspunkte kommen früher, als man denkt.
+Auf Schotter ist die Linie alles. Den sauberen Teil finden und dort bleiben.
+Ein Schottertag. Man kann rutschen, aber jedes Rutschen kostet ein bisschen Zeit.
+
+## surf_tarmac | colour | normal
+Es ist Asphalt, also hohe Geschwindigkeiten und winzige Spielräume.
+Asphalt heute. Grip, Grip und noch mehr Grip, bis plötzlich keiner mehr da ist.
+Auf Asphalt geht es um Präzision. Jeden Scheitelpunkt treffen.
+Asphaltprüfungen bestrafen kleine Fehler. Ein Rad neben der Linie, und man steht im Gemüse.
+Es ist Asphalt. Vorsicht vor dem Schotter, den die Kurvenschneider auf die Straße ziehen.
+Auf Asphalt liegt die Zeit beim Bremsen. Spät und hart, aber nicht zu spät.
+Auf Asphalt fühlt sich das Auto wie festgeklebt an. Genau dann beißt es.
+Auf Asphalt zählt jede Zehntel. Hier kann man keinen Fehler verstecken.
+
+## surf_snow | colour | normal
+Schnee und Eis heute. Spikes drauf, und festhalten.
+Eine Schneeprüfung. Die Schneewände nutzen, ihnen aber nicht trauen.
+Auf Schnee rutscht man immer ein bisschen. Der Trick ist, in die richtige Richtung zu rutschen.
+Schnee heute. Der Grip kommt und geht, man braucht weiche Hände.
+Eis und Schnee. Eine falsche Bewegung, und man ist nur noch Passagier.
+Winterrallye. Herrlich anzusehen, furchterregend zu fahren.
+Auf Schnee ist Schwung alles. Wer ihn verliert, bekommt ihn nie zurück.
+
+## wx_rain | colour | normal
+Es ist nass da draußen. Grip wird kostbar.
+Regen heute, also Vorsicht. Aquaplaning ist ein echtes Risiko.
+Es regnet. Weniger Sicht, weniger Grip, mehr Nervosität.
+Nasse Straßen. Alles passiert etwas langsamer, und viel plötzlicher.
+Bei Nässe ist Gefühl alles. Eine hektische Bewegung, und man ist draußen.
+Nasses Wetter. Die Bremspunkte kommen viel früher, und die Fehler auch.
+
+## wx_fog | colour | normal
+Nebel heute. Der Aufschrieb des Beifahrers ist Gold wert.
+Es ist neblig. Man sieht die Kurven nicht, man muss dem Aufschrieb vertrauen.
+Nebel auf der Prüfung. Mit hundertfünfzig in eine weiße Wand. Herrlich.
+Dichter Nebel heute. Hier kommen sich Mut und Blindheit gefährlich nahe.
+Nebel. Man hört die Kurven, bevor man sie sieht.
+
+## wx_snow | colour | normal
+Es schneit auf der Prüfung. Der Grip ändert sich mit jedem Kilometer.
+Schneefall heute. Weniger Sicht, und die Straße wird immer weißer.
+Es schneit. Schön anzusehen, harte Arbeit am Lenkrad.
+Es schneit. Die Teams müssen geduldig sein, sehr geduldig.
+
+## wx_clear | colour | normal
+Klarer Himmel heute. Perfekte Bedingungen, also keine Ausreden.
+Herrliches Wetter. Trocken und klar, die Teams können richtig pushen.
+Klare Bedingungen. Guter Grip, die Zeiten werden schnell.
+Schöne Bedingungen heute. Wer langsam ist, kann es nicht aufs Wetter schieben.
+
+## wx_cloud | colour | normal
+Etwas grau und bedeckt heute, aber die Straße sollte gleichmäßig sein.
+Wolken über der Prüfung. Gute Bedingungen, nichts Dramatisches.
+Bedeckt. Nicht hübsch, aber perfekt zum Vollgasfahren.
+Grauer Himmel, aber trockene Straße. Die Teams werden sich nicht beschweren.
+Ein paar Wolken. Das Licht ist flach, die Kuppen schwer zu lesen.
+
+## tod_night | colour | normal
+Eine Nachtprüfung. Die Scheinwerfer an, und die Kurven springen aus der Dunkelheit.
+Nachtrallye! Nichts geht darüber. Die Welt schrumpft auf den Lichtkegel.
+Im Dunkeln sieht man die Landschaft nicht, und das ist wahrscheinlich besser so.
+Eine Nachtprüfung heute. Die Stimme des Beifahrers wird zu den Augen.
+Nacht auf der Prüfung. Im Dunkeln fühlt sich alles schneller an, weil es das ist.
+
+## tod_dusk | colour | normal
+Es dämmert. Dieses schwindende Licht macht alles schwerer zu lesen.
+Goldene Stunde auf der Prüfung, aber die tiefe Sonne kann blenden.
+Das Licht geht. In der Dämmerung lassen sich Entfernungen am schwersten schätzen.
+Am Ende des Tages sind die Schatten lang. Wunderschön, aber tückisch.
+
+## tod_morning | colour | normal
+Ein früher Start heute. Kalte Reifen, kalte Straße, aber ein warmes Herz.
+Morgen auf der Prüfung. Die Straße ist vielleicht noch feucht vom Tau.
+Früh am Tag kann der Grip niedrig sein, bis alles warm ist.
+Rallye am frühen Morgen. Frische Luft und Vollgas.
+Gleich am Morgen. Hoffentlich haben alle gefrühstückt.
+
+## car_groupb | colour | high
+Gruppe B heute. Monster. Echte Monster.
+Ein Gruppe-B-Auto! Allrad, riesige Leistung, und fast keine Zurückhaltung.
+Die Gruppe-B-Ära, die wildesten Autos, die der Rallyesport je gesehen hat. Nur für Mutige.
+Gruppe B heute. Diese Autos spucken Flammen und brechen Herzen.
+Festhalten, es ist Gruppe B. Leistung überall, Grip nirgends.
+Ein Gruppe-B-Auto. Turboloch, und dann ein Schlag wie ein Güterzug.
+
+## car_wrc | colour | normal
+World Rally Cars heute. Viel Grip, schnell, und alles aktiv.
+Ein WRC. Raffiniert, schnell und sehr gutmütig, bis es das nicht mehr ist.
+Die WRC-Ära. Turbo, Allrad und riesige Aerodynamik. Sehr, sehr schnell.
+Diese World Rally Cars sind etwas Besonderes. Der Grip ist erstaunlich.
+
+## car_rally2 | colour | normal
+Rally2 heute. Modern, ausgewogen und sehr schnell. Das Arbeitstier des Rallyesports.
+Ein Rally2. Nicht das stärkste, aber wunderbar ausbalanciert.
+Bei diesen Autos geht es um Kurvengeschwindigkeit.
+Die Rally2-Klasse, wo sich die besten Talente beweisen.
+Diese Rally2 sind fantastisch. Allrad, sequenzielles Getriebe, purer Spaß.
+
+## car_rally4 | colour | normal
+Frontantrieb heute, im Rally4. Schwung ist alles.
+Ein Rally4. Wenig Leistung, man darf keinen Meter Tempo verschenken.
+Frontantrieb, Linksbremsen und viel Einsatz.
+Diese Rally4 belohnen sauberes Fahren. Jeder Stundenkilometer zählt.
+Ein Rally4 heute. Klein, wendig und richtig spaßig.
+
+## car_groupa | colour | normal
+Gruppe A heute. Die goldene Ära der Allrad-Rallye.
+Ein Gruppe-A-Auto. Das sind die Legenden der Neunziger.
+Gruppe A, echte Rallyehelden. Turbo, Allrad und viel Charakter.
+Diese Gruppe-A-Autos sind Ikonen. Schnell, roh und sehr, sehr laut.
+Wer in den Neunzigern aufgewachsen ist, für den ist das der Traum.
+
+## car_classic | colour | normal
+Ein Klassiker heute. Keine Fahrhilfen, keine Tricks. Pures Fahren.
+Alte Schule. Heckantrieb und jede Menge Gegenlenken.
+Ein historisches Auto. Wenig Grip, wenig Leistung, viel Können.
+Diese Klassiker sind heikel. Man muss sie mit den Fingerspitzen fahren.
+Diese Autos fährt man nicht, man überredet sie.

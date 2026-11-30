@@ -1,0 +1,202 @@
+# A cél: hová sorolja az idő a párost a mai táblázatban.
+
+## finish_first | lead | high
+Célba értek, és ez az első idő a táblázatban!
+Megvan a mérce! A nap első ideje!
+Elsőként a célban! Most már mindenkinek van célpontja!
+Az első célba érő! Végre egy idő a táblán!
+Célba értek, és a táblázatnak megvan az első neve!
+A nyitó idő! Lássuk, ki veri meg!
+Cél! Ez a megverendő idő!
+Megvan az első idő! Egyelőre az élen!
+A nap első célba érése! Most rajtatok a sor!
+Célba értek! Egyelőre a daily élén!
+
+## finish_fastest | lead | peak
+Célba értek! Ez a nap leggyorsabb ideje!
+Új leggyorsabb idő! Egyszerűen zseniális!
+A táblázat élén! Micsoda menet!
+Leggyorsabb idő! Ez szenzációs!
+Cél, és egyenesen a csúcsra!
+Új mérce! Le a kalappal!
+Hihetetlen! A nap leggyorsabb ideje!
+Egyenesen a táblázat tetejére! Micsoda vezetés!
+Megcsinálták! Új leggyorsabb idő!
+Lenyűgöző menet! Az élen!
+Most ez a megverendő idő! Fantasztikus!
+Új éllovas! Micsoda teljesítmény!
+Szétzúzták! Leggyorsabb idő!
+Első hely! Kiváló menet!
+Leggyorsabb idő! A többieknek valami különleges kell!
+A csúcson! Ez csodálatos volt!
+Eddig ez a nap menete!
+Egyenesen az első helyre! Hihetetlen!
+A daily-nek új éllovasa van! Le a kalappal!
+Egyenesen a csúcsra! Egy vezetési lecke!
+Új leggyorsabb idő! Abban az autóban most ünnepelnek!
+
+## finish_close | lead | high
+Célba értek, hajszálnyira az élről!
+Majdnem a leggyorsabb idő! Épp mögötte!
+Második, egy hajszállal! Olyan közel!
+Az első hely töredékekkel csúszott el!
+Ó, olyan közel a leggyorsabb időhöz!
+Remek menet, épp az éllovas mögött!
+Kevesebb mint egy másodperc az élhez! Nagy menet!
+Olyan közel az első helyhez! Ez fájni fog!
+Épp lecsúsztak a leggyorsabb időről! Kegyetlen különbség!
+Majdnem! Épp a legjobb idő mögött!
+Majdnem új éllovas lett! Remek!
+
+## finish_podium | lead | high
+Célba értek, és ez dobogós idő!
+Az első háromban! Remek menet!
+Cél, és dobogó!
+Első hármas idő! Nagyon szép!
+Ez dobogó! Kiváló vezetés!
+Célba értek, és az első háromban!
+A mai dobogón! Szép menet!
+Első három! Elégedettek lesznek!
+Dobogós menet! Fantasztikus!
+Dobogós idő! Nagyon jól vezetve!
+Első három a táblázatban! Remek!
+A dobogón! Igazán erős menet!
+
+## finish_top10 | lead | normal
+Célba értek, és ez első tízes idő!
+Az első tízben! Jó menet!
+Cél, első tíz a táblázatban.
+Első tízes idő! Szép munka.
+Ez az első tízben van. Stabil.
+Első tíz! Elégedettek lesznek.
+Jó menet! Az első tízben.
+Tisztes idő, első tíz.
+Az első tízben! Bravó.
+Stabil menet, az első tízben.
+Az első tízben! Tiszta menet.
+
+## finish_mid | lead | normal
+Célba értek. Stabil menet.
+Cél. Nem a leggyorsabb, de tiszta.
+Célba értek. Tisztes idő.
+Ez a cél. Ma középmezőny.
+Cél. Legközelebb kicsit többet akarnak majd.
+Célba értek, és az autó egyben van.
+Ez a cél. Egyenletes menet.
+Cél. A célba érés számít.
+Épségben haza. Középmezőnyös idő.
+Célba érés. Nem látványos, de stabil.
+Cél, és egy idő a táblán.
+Vége! Nem a leggyorsabb, de tiszta.
+Cél. Alap, amire lehet építeni.
+
+## finish_slow | lead | calm
+Célba értek, végre.
+Cél. Nehéz menet, de odaértek.
+Célba értek. Nem az ő napjuk, de megérkeztek.
+Ez a cél. Sajnos messze a tempótól.
+Cél. Ezt el akarják majd felejteni.
+Célba értek. Holnap több szerencsét.
+Végre otthon. Nem volt szép, de kész.
+Nehéz nap az irodában.
+Sok idő elment odakint.
+Vége! Nem gyors, de vége.
+Örülni fognak, hogy vége.
+Holnap jön egy újabb daily.
+Egy menet, amiből tanulni lehet.
+Lassan, de otthon.
+
+## colour_fastest | colour | high
+Ez abszolút csodálatos volt. Minden kanyar tökéletes.
+Micsoda vezetés! Így kell megtámadni egy gyorsaságit.
+Libabőrös vagyok. Ez valami különleges volt.
+Ez egy lecke. Elszántság, precizitás, minden.
+Gyönyörű vezetés. A többieknek valami pluszt kell találniuk.
+Ezt nagyon nehéz lesz megverni.
+Mondom nektek, elejétől a végéig óriási volt.
+Tiszta klasszis. Egy idő, amire büszke lehet az ember.
+Ilyen menetről álmodik az ember.
+Le a kalappal. Ez zseniális volt.
+A többiek ránéznek erre az időre, és nyelnek egy nagyot.
+Egyszerűen szenzációs. Egy tized sem ment kárba.
+Ez egy üzenetértékű menet.
+Hű. Nincsenek szavaim. Majdnem.
+Óriási tisztelet. Hibátlan volt.
+Zseniális. Egyszerűen zseniális.
+
+## colour_finish | colour | normal
+Szép teljesítmény. Egy tiszta menetnél többet nem lehet kérni.
+Megkönnyebbülnek, hogy látják a célvonalat.
+Nem rossz. Szerintem volt még benne egy kicsi.
+Örülök, hogy célba értek. Ez a legfontosabb.
+Stabil. Sokat tanultak erről a gyorsaságiról.
+Egy idő a táblán. Az mindig ér valamit.
+Megnézik a részidőket, hol dőlt el.
+Tiszta vezetés. Semmi látványos, de tiszta.
+Szerintem hagytak kint egy kicsit, de rendes idő.
+Szerintem elégedettek lesznek.
+Ez a daily. Eljönni, vezetni, időt futni.
+Tisztes. Nagyon tisztes.
+Ezt a rajt előtt elfogadtam volna.
+A célba érés az célba érés. Nincs benne szégyen.
+Volt benne igazán szép vezetés.
+Minden menet tanít valamit. Ez is.
+Emelt fővel mehetnek tovább.
+
+## colour_good | colour | high
+Ez nagyon ígéretesnek tűnik.
+Szép ritmus. Tényleg folyik.
+Tetszik, amit látok. Magabiztos vezetés.
+Tiszta. Nagyon tiszta.
+Ma nagyon benne vannak.
+Látszik az elszántság. Remek.
+Ha így folytatják, nagyon jó idő lesz.
+Ez igazi tempó.
+Láthatóan megcsinálták a házit ennél a pályánál.
+Nagyon folyamatos. Ott van az idő.
+Gyönyörű vezetés. Minden ívcsúcs eltalálva.
+Nagy elszántság, és megéri.
+Ezt szeretem látni. Támadás, de kontrolláltan.
+Gyors. Nagyon gyors.
+Puha kéz, gyors láb. Gyönyörű nézni.
+Ez kezd valami különlegessé válni.
+Ez az a tempó, ami daily-ket nyer.
+
+## colour_bad | colour | calm
+Ma nem igazán vannak benne, ugye?
+Kicsit óvatos, szerintem. Hagyni kell folyni.
+Kicsit kapkodós. Túl sok korrekció.
+Látszik, hogy nem érzik magukat egészen jól.
+A fékezéseknél veszítenek egy kicsit, mondanám.
+Nem az a ritmus, amit szeretnének.
+Valami különleges kell, hogy ezt megfordítsák.
+Érezni, hogy kicsit küzdenek az autóval.
+Nem egészen a jó ív, ugye?
+Valami nem kattan a helyére.
+Túl sok kerékpörgés a lassú kanyarokból.
+A gyors részeken több bátorság kell.
+Ma egyszerűen nem folyik.
+Egyenletes, de az egyenletesség nem nyer daily-t.
+
+## colour_launch | colour | normal
+Jó rajt. Korán meg kell találni a ritmust.
+Az első kanyarok a belerázódásról szólnak.
+Szép rajt. Most ne túlvezessék az első részt.
+Tiszta rajt. Jó.
+Az első kilométer mindig ideges. Bele kell rázódni.
+Az első kanyarokban tapogatják a tapadást.
+Most nyugodt kéz. Sok van még hátra.
+Most biztosan tombol az adrenalin.
+Finoman indulni, gyorsan érkezni. Ez az elmélet.
+Magabiztos rajt. Tetszik.
+
+## colour_jump | colour | normal
+Szép ugrás, de egyenesen kell landolni.
+A landolás számít.
+Tökéletes egyensúly a levegőben. Ez tudás.
+A futómű ezt megérzi.
+Imádom az ugrásokat. Az autó ilyenkor súlytalan lehet.
+Ez egy bukkanó, ami teljes elszántságot kíván.
+Egyenesben maradtak. Ez a kulcs.
+Szépen vízszintesen a levegőben. Tankönyvi.
+Minden ugrás egy kis bizalom, nem?

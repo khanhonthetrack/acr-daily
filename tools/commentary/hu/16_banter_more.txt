@@ -1,0 +1,326 @@
+# A pillanathoz illő beszélgetések: tempó, egy kicsúszás, az időjárás, a napszak, a helyszín, az autó.
+
+# ---- lassú tempó
+## scene not_woken_up | slow
+L: Úgy mennek, mintha még fel sem ébredtek volna.
+C: Talán kell nekik egy kávé, Tamás.
+L: Ó, én is innék egy kávét. Egy hosszú kávét, legyen szíves.
+C: Ha! Legyen kettő. Jó, menjünk tovább.
+
+## scene extra_shot | slow
+L: Úgy néz ki, mintha most kászálódtak volna ki az ágyból, Noémi.
+C: Vigyen nekik valaki egy kávét.
+L: Egy nagyot. Erőset.
+C: Dupla eszpresszót, Tamás. Aztán nézzük.
+
+## scene sunday_drive | slow
+C: Ez egy vasárnapi kirándulás, Tamás.
+L: Egy kellemes vasárnapi kirándulás. Piknikkosár a hátsó ülésen.
+C: Kenyér, sajt, minden, ami kell.
+L: Most megéheztem. Inkább nézzük az órát.
+
+## scene sightseeing | slow
+L: Noémi, szerintem városnéznek.
+C: Élvezik a kilátást, Tamás. Nem lehet hibáztatni őket.
+L: Szerinted megálltak fotózni?
+C: Még nem. Adj nekik egy-két kanyart.
+
+## scene tidy | slow
+L: Nem ez a mai leggyorsabb menet.
+C: Nem, de tiszta.
+L: A tiszta az jó.
+C: A tiszta beér a célba, Tamás. A gyors felkerül az eredménylistára.
+
+## scene safety_first | slow
+C: Biztonsági játékot játszanak, Tamás.
+L: A biztonság az első. A tempó... kicsit később.
+C: Sokkal később, úgy tűnik.
+L: Noémi! Ez kemény. Igazságos, de kemény.
+
+## scene grandma | slow
+L: A nagymamám büszke lenne erre a tempóra, Noémi.
+C: A nagymamád gyorsan vezet?
+L: Igazából ijesztő.
+C: Akkor ez szerintem nem dicséret, Tamás.
+
+## scene start_somewhere | slow
+C: Tudod, mindenki valahol kezdi.
+L: Én az árokban kezdtem.
+C: Mint mindannyian, Tamás.
+L: Van, aki többször is.
+
+## scene lullaby | slow
+L: Ha ennek a menetnek lenne zenéje, Noémi, mi lenne az?
+C: Valami lágy. Egy altatódal?
+L: Ha! Ezt ne hallják meg.
+C: Túl elfoglaltak ahhoz, hogy figyeljenek. Remélem.
+
+## scene made_tea | slow
+C: Az utolsó részidő óta volt időm főzni egy teát.
+L: Nekem is főztél?
+C: Nem, Tamás.
+L: Akkor a versenyző oldalán állok.
+
+## scene scenic_route | slow
+L: A panorámás utat választották, Noémi.
+C: Csak egy út van, Tamás.
+L: Akkor panorámásan mennek rajta.
+C: Ez is egy megfogalmazás.
+
+# ---- gyors
+## scene had_their_coffee | fast
+L: Valaki megitta ma reggel a kávéját!
+C: Többet is, úgy tűnik, Tamás.
+L: Én is azt kérem, amit ők.
+C: Te már négyet ittál.
+
+## scene edge_of_seat | fast
+C: A székem szélén ülök, Tamás.
+L: Én is. Majdnem leestem.
+C: Óvatosan. Egyikünknek profinak kell maradnia.
+
+## scene tell_your_friends | fast
+L: Noémi, ez tényleg nagyon gyors.
+C: Ez az a fajta menet, amiről mesélsz a barátaidnak.
+L: Már írok is nekik.
+C: Tamás, tedd le a telefont.
+
+## scene i_said_so | fast
+C: Ma reggel megmondtam, hogy ma valaki gyors lesz.
+L: Igaz. Én azt mondtam, hogy esni fog.
+C: És?
+L: Beszéljünk másról.
+
+## scene breathe | fast
+L: Hevesen ver a szívem, Noémi.
+C: Lélegezz, Tamás. Be, ki.
+L: Nem kapok levegőt. Túl gyorsak!
+
+## scene rocket | fast
+L: Ez az autó egy rakéta, Noémi.
+C: Egy nagyon bátor versenyzővel.
+L: Houston, gyors időnk van.
+C: Ne kiabáljuk el, Tamás.
+
+## scene goosebumps | fast
+C: Libabőrös vagyok, Tamás.
+L: A hideg fülke miatt.
+C: A vezetés miatt, Tamás.
+L: Egy kicsit mindkettő.
+
+# ---- kicsúszás után
+## scene the_trees_win | crash
+L: Remélem, ez az autó biztosítva van, Noémi.
+C: Remélem, a fák biztosítva vannak, Tamás.
+L: A fák mindig nyernek.
+C: Minden alkalommal.
+
+## scene long_night | crash
+C: Valakire hosszú éjszaka vár a szervizparkban.
+L: A szerelők imádni fogják ezt.
+C: Keksz és egy nagyon nagy kalapács.
+L: És sok szigszalag.
+
+## scene tape | crash
+L: Szerinted egy kis szigszalag megjavítja, Noémi?
+C: Tamás, a raliban a szigszalag mindent megjavít.
+L: Mindent?
+C: Majdnem. Szigszalag és optimizmus.
+
+## scene not_on_air | crash
+L: Szerinted mit mondott a navigátor ezután, Noémi?
+C: Semmi olyat, amit adásban meg lehet ismételni, Tamás.
+L: Jogos. Nagyon jogos.
+
+## scene three_times | crash
+L: Noémi, veled történt már ilyen?
+C: Egyszer. Na jó, talán háromszor.
+L: Csak háromszor?
+C: Három, amit le is filmeztek, Tamás.
+
+## scene character | crash
+L: Ott megy az a szép fényezés.
+C: Szép fényezés volt, Tamás.
+L: A karcolás egyéniség, Noémi.
+C: Akkor ennek az autónak most nagyon sok egyénisége van.
+
+## scene deep_breath | crash
+C: Mély levegő, mindenki abban az autóban.
+L: És mindenki ebben a fülkében.
+C: Beszélj a magad nevében, Tamás. Én teljesen nyugodt vagyok.
+L: Kiöntötted a teádat, Noémi.
+
+# ---- az időjárás
+## scene snowman | snow
+L: Noémi, hóember adás után?
+C: Csak ha kap egy sisakot.
+L: Áll az alku. És egy kis kormányt.
+C: Aranyos vagy, Tamás.
+
+## scene hot_chocolate | snow
+C: Ilyen időben forró csokit szeretnék.
+L: Tejszínhabbal?
+C: Természetesen, Tamás.
+L: Elszámolom költségként.
+
+## scene studded_sneakers | snow
+L: Hogy maradnak ezzel az úton, Noémi?
+C: Szöges gumik, Tamás. Kis fémtüskék.
+L: Kaphatok ilyet a sportcipőmre?
+C: Kérlek, ne.
+
+## scene soggy_sandwich | rain
+L: Örülök, hogy bent vagyunk, Noémi.
+C: Gondolj a pályabírókra kint az esernyőikkel.
+L: És az elázott szendvicseikkel.
+C: Nincs rosszabb egy elázott szendvicsnél, Tamás.
+
+## scene wipers | rain
+C: Az ablaktörlők biztos túlóráznak.
+L: Mint az agyam, hogy követni tudjam ezt a gyorsaságit.
+C: Az agyaddal nincs baj, Tamás. Nagyjából.
+
+## scene paris_rain | rain
+L: Eső! Noémi, olyan, mint Pesten novemberben.
+C: Nagyon vicces, Tamás.
+L: Egy kis tea mellé?
+C: Igazából... igen, köszönöm.
+
+## scene fog_summer | fog
+L: Alig látom az autót ebben a ködben, Noémi.
+C: Képzeld el, hogy te vagy a versenyző.
+L: Megállnék, és megvárnám a nyarat.
+C: Ezért ülsz itt, Tamás.
+
+## scene horror_movie | fog
+C: Kicsit ijesztő ez a köd.
+L: Mint egy horrorfilm.
+C: Szörnyek helyett raliautókkal.
+L: A raliautók ijesztőbbek.
+
+# ---- napszak
+## scene you_snore | night
+L: Ma későn végzünk, Noémi.
+C: Teljesen éber vagyok, Tamás. Ezt teszi a rali.
+L: Én délben szundítottam egyet.
+C: Tudom. Horkolsz.
+
+## scene night_movie | night
+C: Imádom az éjszakai gyorsaságikat. A fényszórók átvágnak a fák között.
+L: Olyan, mint egy film.
+C: Egy film, amiben a hős nagyon gyorsan száguld a sötétben.
+L: A kedvenc műfajom.
+
+## scene three_breakfasts | morning
+L: Reggeli gyorsasági, Noémi. Reggeliztél?
+C: Egy pirítóst és egy teát, Tamás.
+L: Én egy pogácsát. Meg egy kiflit. Meg egy lángost.
+C: Az három reggeli, Tamás.
+
+## scene apero | evening
+L: Noémi, mindjárt itt az ideje egy fröccsnek.
+C: Adás után, Tamás.
+L: Egy kis tepertő?
+C: Adás után.
+
+# ---- a helyszín
+## scene cinnamon_buns | sweden
+L: Svédország, Noémi. Kóstoltad a fahéjas csigát?
+C: Túl sokat, Tamás. Túl sokat.
+L: Létezik olyan, hogy túl sok?
+C: Igazából nem.
+
+## scene sheep | wales
+L: Noémi, szerinted hány birka nézi ezt a gyorsaságit?
+C: Walesben? Ezrek, Tamás.
+L: Tapsolnak?
+C: Főleg kérődznek.
+
+## scene casino | montecarlo
+L: Monte-Carlo, Noémi! Egy kis kaszinó adás után?
+C: Inkább a ralira fogadok.
+L: Kire fogadnál?
+C: Arra, aki a jó gumit választotta, Tamás.
+
+## scene yacht | montecarlo
+C: Valakinek ebben a kikötőben nagyon-nagyon nagy jachtja van, Tamás.
+L: Szerinted kölcsönadná nekünk?
+C: Neked? Szó sem lehet róla.
+
+## scene gyros | greece
+L: Görögország, Noémi. Gondolj az ételekre.
+C: Grillezett hal, olívabogyó, saláta a tengerparton.
+L: És egy nagy tál gyros.
+C: Tamás, te mindig visszakanyarodsz az evéshez.
+
+## scene wine_later | alsace
+L: Elzász, Noémi. Híres a borairól.
+C: A versenyzőknek nem. Nem este előtt.
+L: Persze. Egyelőre víz.
+C: Nagyon bölcs, Tamás.
+
+## scene choucroute | alsace
+C: Elzász, Tamás. Savanyú káposzta.
+L: Flammkuchen!
+C: Kuglóf.
+L: Hagyjuk abba, éhes vagyok.
+
+## scene sights | london
+L: Rali Londonban, Noémi! Ki gondolta volna?
+C: Kíváncsi vagyok, kipipálják-e a versenyzők a látnivalókat.
+L: Big Ben, a Temze, egy sövény.
+C: Remélem, a sövényt nem, Tamás.
+
+## scene custard_tarts | portugal
+L: Portugália, Noémi. Kóstoltad a pastéis de natát?
+C: Persze. Isteni.
+L: Meg tudnék enni egy tucatot.
+C: Akkor le kellene dolgoznod a gyorsaságin, Tamás.
+
+## scene giraffe | kenya
+L: Kenya, Noémi. Szerinted látunk zsiráfot?
+C: Talán. Magasak. Ők látnak meg minket előbb.
+L: Képzelj el egy zsiráfot, ami ralit néz.
+C: Neki lenne a legjobb helye.
+
+## scene tacos | mexico
+C: Mexikó, Tamás. Tudom, mire gondolsz.
+L: Taco.
+C: Taco.
+L: Adás után. Ígérem.
+
+## scene ten_thousand | corsica
+C: Korzika. Tízezer kanyar, azt mondják.
+L: Megszámolta valaki?
+C: Valaki megpróbálta. Elszédült.
+
+## scene in_that_order | italy
+C: Olaszország, Tamás. Tészta, pizza, fagyi.
+L: És rali!
+C: Ebben a sorrendben?
+L: Először rali. Aztán tészta. Aztán megint rali.
+
+## scene maroilles | thierache
+L: Észak-Franciaország, Noémi. Szép vidék.
+C: És a maroilles sajt, Tamás.
+L: Bárhová megyünk, te az evésről beszélsz.
+C: Így választom ki, hová menjek, Tamás.
+
+# ---- az autó
+## scene monsters | groupb
+L: A B csoport, Noémi. Ezek az autók őrültek voltak.
+C: Szörnyek, Tamás. Igazi szörnyek.
+L: Vezetnél egyet?
+C: Egyszer. Nagyon óvatosan. Tágra nyílt szemmel.
+
+## scene go_kart | rally4
+L: Kis autó, nagy szív, Noémi.
+C: Ezek a kicsik olyan szórakoztatók.
+L: Ez egy gokart ajtókkal.
+C: Ez igazából tökéletes leírás.
+
+## scene alpine_pride | classic
+C: A régi klasszikusok, Tamás. Imádom őket.
+L: Semmi elektronika. Csak egy versenyző és egy kormány.
+C: És rengeteg bátorság.
+L: És egy szerszámosláda a csomagtartóban.

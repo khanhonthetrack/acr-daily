@@ -1,0 +1,136 @@
+# Gritos e risadas, boas-vindas de época e a despedida ao sair do WATCH. Macério (lead), Thalita (colour).
+
+## scream_bad | lead | scream
+OHHHH NÃO!
+OPA OPA OPA!
+NÃO! NÃO NÃO NÃO!
+OHHH! MEU DEUS!
+AAAH! AH, NÃO!
+OHHHHH!
+AH NÃO NÃO NÃO NÃO!
+OPA! CUIDADO!
+NÃO ACREDITO!
+O QUÊ?! NÃO!
+AI AI AI!
+OHHH, ISSO NÃO ESTÁ BOM!
+NÃAAAO!
+OH! OH! OH!
+
+## scream_bad | colour | scream
+AH, NÃO!
+MEU DEUS! NÃO!
+NÃO, NÃO, NÃO!
+OHHH! Não consigo olhar!
+AAAH!
+AI, AI, AI, AI!
+OPA! AH, NÃO!
+NÃO, POR FAVOR!
+OH! NÃO!
+
+## scream_good | lead | scream
+SIM! SIM! SIM!
+OHHH, QUE TEMPO!
+INACREDITÁVEL!
+OLHA ISSO! OLHA ISSO!
+UUUUUH!
+VAI! VAI!
+NÃO É POSSÍVEL!
+QUE ISSO?!
+UAU! UAU! UAU!
+FANTÁSTICO!
+AH, SIM!
+QUE PASSAGEM!
+
+## scream_good | colour | scream
+SIM! SIM!
+OH, UAU!
+VAI, VAI!
+MEU DEUS!
+BRAVO! BRAVO!
+UAU!
+QUE TEMPO!
+É MÁGICO!
+
+## scream_air | lead | scream
+OPA! OLHA ESSE SALTO!
+E DECOLA!
+IUHUUU!
+ELES ESTÃO VOANDO!
+OHHH! SALTO GRANDE!
+NO AR!
+LÁ VAI!
+UOOOOH!
+
+## scream_air | colour | scream
+IUHU!
+OH, OLHA ISSO!
+E PULA!
+OOOH! NO AR!
+
+## laugh_lead | lead | laugh
+Ha ha ha!
+Ha ha ha ha!
+Ha ha ha, nossa.
+Rá! Ha ha ha, essa é boa.
+Ha ha ha ha! Para!
+He he. Ha ha ha!
+Ha ha ha! Ah, eu adoro.
+Ha ha! Ah, caramba.
+Ha ha ha, meu Deus.
+Ha ha ha! Um clássico.
+Ha ha ha! Ah, isso não tem preço.
+Ha ha ha! Você vai me matar, Thalita.
+Ha ha ha! Ah, eu estava precisando disso.
+
+## laugh_colour | colour | laugh
+Ha ha ha!
+Ha ha ha ha!
+Ha ha ha, nossa.
+Rá! Ah, essa é genial.
+Ha ha ha, para, Macério!
+Hi hi hi. Ha ha ha!
+Ha ha ha! Ai, não aguento mais.
+Ha ha! Ai, coitados.
+Ha ha ha, meu Deus.
+Ha ha ha! Não tem preço.
+Ha ha ha! Você não presta, Macério.
+Ha ha! Ai, Macério.
+Ha ha ha! Estou chorando de rir.
+
+## welcome_christmas | lead | high
+Feliz Natal a todos, e bem-vindos ao ACR Daily! Eu sou o Macério, e do meu lado, com um suéter bem natalino, a Thalita.
+Boas festas e bem-vindos ao ACR Daily! Eu sou o Macério, a Thalita está aqui, e o Papai Noel está de olho nos parciais.
+Ho ho ho! Bem-vindos ao ACR Daily. Eu sou o Macério, e do meu lado, com um pedaço de panetone na mão, a Thalita.
+Bem-vindos a um ACR Daily bem natalino! Eu sou o Macério, com a Thalita. A árvore está montada, a especial está aberta.
+Feliz Natal direto da cabine! Eu sou o Macério, essa é a Thalita, e hoje só os carros podem escorregar.
+Bem-vindos ao ACR Daily. Eu sou o Macério, e a Thalita está do meu lado com chifres de rena. Não é brincadeira.
+
+## welcome_newyear | lead | high
+Feliz ano novo, e bem-vindos ao ACR Daily! Eu sou o Macério, e do meu lado, como sempre, a Thalita.
+Ano novo, especial nova! Bem-vindos ao ACR Daily. Eu sou o Macério, com a Thalita.
+Feliz ano novo, pessoal! Eu sou o Macério, a Thalita está aqui, e a nossa promessa é mais rali.
+Ano novo, mesmo cronômetro. Bem-vindos ao ACR Daily. Eu sou o Macério, com a Thalita.
+
+## welcome_halloween | lead | high
+Feliz Halloween, e bem-vindos a um ACR Daily de arrepiar! Eu sou o Macério, e do meu lado, a Thalita.
+Bem-vindos ao ACR Daily, se tiverem coragem! Eu sou o Macério, e a Thalita está aqui, fantasiada de cronômetro assustador.
+Doces ou travessuras! Bem-vindos ao ACR Daily. Eu sou o Macério, com a Thalita. Espero que não tenha susto lá fora.
+
+## signoff | lead | normal
+Por hoje é só. Eu sou o Macério, essa foi a Thalita, até a próxima nas especiais!
+E acabou aqui da cabine. Obrigado por assistir, pessoal.
+É isso por hoje. A Thalita e eu nos despedimos, e cuidado na estrada.
+Obrigado por ficarem com a gente. Eu sou o Macério, essa foi a Thalita, e até a próxima.
+Fim da transmissão. Até amanhã para uma nova daily!
+Por hoje é só. Obrigado por assistir!
+Hora de ir. Obrigado pela companhia, pessoal.
+Esse foi o ACR Daily. Fiquem na estrada!
+
+## signoff_reply | colour | normal
+Tchau, pessoal!
+Tchau! Cuidado na estrada.
+Até logo!
+Tchau. Fiquem na estrada!
+Obrigada por assistir. Tchau!
+Se cuidem!
+Tchau! E Macério, lava a sua caneca.

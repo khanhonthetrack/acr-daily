@@ -1,0 +1,195 @@
+# Onde, em que piso, com que tempo: uma vez depois das boas-vindas.
+
+## loc_montecarlo | lead | normal
+Estamos nas montanhas acima de Monte Carlo, e essas estradas já viram lendas passarem.
+Monte Carlo! Grampos, precipícios e pouquíssima margem para erro.
+O Monte. Estradas estreitas, despenhadeiros e curvas que não acabam nunca.
+Bem-vindos aos Alpes Marítimos. As especiais de Monte Carlo são o folclore do rali.
+Hoje é Monte Carlo. Glamour no porto, terror na montanha.
+Estradas famosas acima de Mônaco. Sinuosas, técnicas e totalmente implacáveis.
+A terra do {Col de Turini|fr-FR:Col de Turini}. Se esses muros falassem, iam gritar.
+Monte Carlo, então. Um erro aqui e você admira a vista lá de baixo, bem de longe.
+O Monte hoje. Guard-rails perto, abismos fundos e um cronômetro sem pena.
+
+## loc_sweden | lead | normal
+Suécia! Paredes de neve, terra congelada e velocidades inacreditáveis.
+Hoje é Suécia. Encostar nas paredes de neve, mas sem exagero.
+Bem-vindos às florestas congeladas da Suécia. Rali de inverno de verdade.
+Suécia, onde as paredes de neve são suas amigas, até deixarem de ser.
+Estamos na Suécia. Pneus com cravos, ar gelado e pé embaixo entre as árvores.
+As florestas suecas hoje. Rápido, frio e lindo demais.
+Suécia! Aqui aderência é boato. Os corajosos vão voar.
+Bem-vindos à Suécia, um dos ralis mais rápidos que existem. Não pisquem!
+
+## loc_wales | lead | normal
+País de Gales! Florestas, lama e as melhores estradas de terra do mundo.
+Bem-vindos às florestas galesas. Rali britânico clássico, e provavelmente meio molhado.
+Hoje é País de Gales. Rápido, fluido, e as árvores estão muito, muito perto.
+Estamos no País de Gales. Essas especiais são obrigatórias para qualquer piloto de rali.
+Rali raiz nas florestas do País de Gales. Quase dá para sentir o cheiro dos pinheiros.
+País de Gales! Lombadas cegas, e árvores muito pacientes.
+Especiais galesas hoje. Se não está chovendo, vai chover já já.
+
+## loc_greece | lead | normal
+Grécia! Pedras, calor e poeira. A Acrópole do rali.
+Bem-vindos à Grécia. Essas estradas de montanha encontram qualquer fraqueza.
+Hoje é Grécia. Pedregoso, duro, implacável. Especiais que quebram carro.
+Estamos nas montanhas gregas. Calor, pedras e paisagens espetaculares.
+Grécia, onde as pedras cortam e as estradas são duras. Tem que poupar o carro.
+Terra grega hoje. Poeirenta, pedregosa e maravilhosamente raiz.
+É a Grécia. Cuidem do carro, porque as pedras não vão cuidar.
+
+## loc_alsace | lead | normal
+Hoje é Alsácia! Vinhedos, vilarejos e asfalto com muita aderência.
+Bem-vindos à Alsácia. Estradinhas estreitas, curvas rápidas e umas zebras traiçoeiras.
+É a Alsácia. O rali de asfalto na sua versão mais técnica.
+Estamos na Alsácia. Paisagem linda, pouquíssimo espaço. Pegou mal uma zebra e acabou.
+Bem-vindos à Alsácia, onde a precisão é tudo e os muros não perdoam.
+Bem-vindos aos Vosges, na Alsácia. Rápido, sinuoso e absolutamente fascinante.
+
+## loc_london | lead | high
+Londres! Rali pelas ruas da capital. Quem diria?
+Hoje estamos em Londres. Passando pelos monumentos numa velocidade absurda.
+É Londres! Barreiras, meios-fios e alguns prédios bem famosos.
+Bem-vindos à cidade. O rali de Londres, onde o turismo é muito, muito rápido.
+Rali no coração de Londres. Os turistas nunca viram nada igual.
+
+## loc_portugal | lead | normal
+Portugal! {Lousã|pt-PT:Lousã}, as florestas e os morros. O coração do rali.
+Bem-vindos a Portugal. Esses morros receberam alguns dos maiores ralis da história.
+Hoje é {Lousã|pt-PT:Lousã}, em Portugal. Rápido, sinuoso, e o público ia adorar.
+Estamos nos morros portugueses. Terra de rali de verdade.
+
+## loc_generic | lead | normal
+Que lugar para fazer rali. Vamos ver como as duplas se saem.
+Uma especial ótima hoje. Rápida, técnica e cheia de surpresas.
+Essa especial tem de tudo. Partes rápidas, partes lentas e partes de dar medo.
+Uma especial de rali de verdade hoje. Nessas estradas não tem onde se esconder.
+Uma especial que premia o ritmo. Quando você entra no embalo, é mágico.
+No mapa, a especial de hoje parece inocente. Acreditem, não é.
+Uma bela especial para a daily. Curta o bastante para atacar, longa o bastante para errar.
+
+## surf_gravel | colour | normal
+Hoje é terra, então a aderência muda o tempo todo. Tem que ler a estrada.
+Cascalho solto lá fora. Os primeiros carros varrem, mas continua escorregadio.
+Terra, então esperem muito carro de lado. Mas não demais.
+Na terra tem que ter paciência com o acelerador. Se as rodas patinam, você não sai do lugar.
+As especiais de terra são questão de fluidez. Girar o carro cedo e levar a velocidade.
+Piso solto hoje. Os pontos de frenagem chegam antes do que você imagina.
+Na terra, a trajetória é tudo. Ache a parte limpa e fique nela.
+Um dia de terra. Dá para escorregar, mas cada escorregada custa um pouquinho de tempo.
+
+## surf_tarmac | colour | normal
+É asfalto, então velocidades altas e margens mínimas.
+Asfalto hoje. Aderência, aderência e mais aderência, até que de repente não tem mais.
+No asfalto é tudo precisão. Tem que acertar o ápice toda vez.
+As especiais de asfalto castigam os pequenos erros. Uma roda fora e você está na paisagem.
+É asfalto. Cuidado com o cascalho que quem corta curva traz para a pista.
+No asfalto o tempo está na frenagem. Tarde e forte, mas não tarde demais.
+No asfalto o carro parece colado na estrada. É justamente aí que ele morde.
+No asfalto cada décimo conta. Aqui não dá para esconder erro.
+
+## surf_snow | colour | normal
+Neve e gelo hoje. Cravos montados, e segura firme.
+Uma especial na neve. Use as paredes de neve, mas não confie nelas.
+Na neve você sempre escorrega um pouco. O segredo é escorregar para o lado certo.
+Neve hoje. A aderência vai e volta, precisa de mão leve.
+Gelo e neve. Um movimento errado e você vira passageiro.
+Rali de inverno. Lindo de ver, assustador de pilotar.
+Na neve o embalo é tudo. Perdeu, não recupera mais.
+
+## wx_rain | colour | normal
+Está molhado lá fora. A aderência vai valer ouro.
+Chuva hoje, então cuidado. Aquaplanagem é um risco real.
+Está chovendo. Menos visibilidade, menos aderência, mais nervosismo.
+Pista molhada. Tudo acontece um pouco mais devagar, e muito mais de repente.
+Na chuva a suavidade é tudo. Qualquer movimento brusco e você está fora.
+Tempo úmido. As frenagens chegam muito antes, e os erros também.
+
+## wx_fog | colour | normal
+Neblina hoje. As notas do navegador valem ouro.
+Tem neblina. Não dá para ver as curvas, tem que confiar nas notas.
+Neblina na especial. Entrar numa parede branca a cento e cinquenta por hora. Uma delícia.
+Neblina forte hoje. É aqui que coragem e cegueira ficam perigosamente próximas.
+A neblina. Você ouve as curvas antes de ver.
+
+## wx_snow | colour | normal
+Está nevando na especial. A aderência vai mudar a cada quilômetro.
+Neve caindo hoje. Menos visibilidade, e a estrada cada vez mais branca.
+Está nevando. Lindo de ver, muito trabalho no volante.
+Está nevando. As duplas vão ter que ter paciência, muita paciência.
+
+## wx_clear | colour | normal
+Céu limpo hoje. Condições perfeitas, então sem desculpa.
+Um tempo ideal. Seco e limpo, as duplas podem acelerar de verdade.
+Condições limpas. Boa aderência, os tempos vão ser rápidos.
+Boas condições hoje. Se estiver lento, não dá para culpar o tempo.
+
+## wx_cloud | colour | normal
+Um pouco cinza e nublado hoje, mas a estrada deve estar constante.
+Céu nublado sobre a especial. Boas condições, nada dramático.
+Encoberto. Não é bonito, mas é perfeito para acelerar tudo.
+Céu cinza, mas pista seca. As duplas não vão reclamar.
+Algumas nuvens. A luz fica chapada, as lombadas ficam difíceis de ler.
+
+## tod_night | colour | normal
+É uma especial noturna. Faróis acesos, e as curvas saem do escuro.
+Rali à noite! Não tem nada igual. O mundo vira só o facho dos faróis.
+No escuro não dá para ver a paisagem, e provavelmente é melhor assim.
+Uma especial noturna hoje. A voz do navegador vira os seus olhos.
+Noite na especial. No escuro tudo parece mais rápido, porque é.
+
+## tod_dusk | colour | normal
+Está anoitecendo. Essa luz indo embora deixa tudo mais difícil de ler.
+A hora dourada na especial, mas esse sol baixo pode ofuscar os pilotos.
+A luz está indo. O entardecer é a hora mais difícil para calcular distâncias.
+No fim do dia as sombras são longas. Lindo, mas traiçoeiro.
+
+## tod_morning | colour | normal
+Uma largada cedo hoje. Pneus frios, estrada fria, mas o coração quente.
+Manhã na especial. A estrada talvez ainda esteja úmida de orvalho.
+Cedinho, a aderência pode estar baixa até tudo esquentar.
+Rali de manhãzinha. Ar fresco e pé embaixo.
+Logo cedo. Espero que todo mundo tenha tomado café da manhã.
+
+## car_groupb | colour | high
+Um Grupo B hoje. Monstros. Verdadeiros monstros.
+Um Grupo B! Tração integral, potência enorme e quase nenhum limite.
+A era do Grupo B, os carros mais loucos que o rali já viu. Só para corajosos.
+Grupo B hoje. Esses carros cospem fogo e partem corações.
+Segura, é Grupo B. Potência em todo lugar, aderência em lugar nenhum.
+Um Grupo B. O atraso do turbo, e depois um soco de trem de carga.
+
+## car_wrc | colour | normal
+World Rally Cars hoje. Muita aderência, rápidos, e tudo ativo.
+Um WRC. Sofisticado, rápido e muito tolerante, até deixar de ser.
+A era WRC. Turbo, tração integral e uma aerodinâmica enorme. Rápido demais.
+Esses World Rally Cars são outra coisa. A aderência é impressionante.
+
+## car_rally2 | colour | normal
+Rally2 hoje. Moderno, equilibrado e muito rápido. O burro de carga do rali.
+Um Rally2. Não é o mais potente, mas é lindamente equilibrado.
+Com esses carros é tudo questão de velocidade em curva.
+A categoria Rally2, onde os melhores jovens se mostram.
+Esses Rally2 são fantásticos. Tração integral, câmbio sequencial, pura diversão.
+
+## car_rally4 | colour | normal
+Tração dianteira hoje, num Rally4. O embalo é tudo.
+Um Rally4. Pouca potência, então não dá para jogar fora nenhuma velocidade.
+Tração dianteira, freio com o pé esquerdo e muita entrega.
+Esses Rally4 premiam a pilotagem limpa. Cada quilômetro por hora conta.
+Um Rally4 hoje. Pequeno, ágil e muito divertido.
+
+## car_groupa | colour | normal
+Um Grupo A hoje. A era de ouro do rali com tração integral.
+Um Grupo A. São as lendas dos anos noventa.
+Grupo A, heróis de verdade do rali. Turbo, tração integral e muita personalidade.
+Esses Grupo A são ícones. Rápidos, crus e muito, muito barulhentos.
+Quem cresceu nos anos noventa sonhava com isso.
+
+## car_classic | colour | normal
+Um clássico hoje. Sem ajudas, sem truques. Pilotagem pura.
+Mecânica raiz. Tração traseira e muito contra-esterço.
+Um carro histórico. Pouca aderência, pouca potência, muito talento.
+Esses clássicos são delicados. Tem que pilotar com a ponta dos dedos.
+Esses carros você não pilota, você convence.

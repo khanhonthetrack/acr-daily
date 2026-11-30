@@ -1,0 +1,136 @@
+# Sikolyok és nevetések, ünnepi köszöntések és a búcsú, amikor elhagyod a WATCH-ot. Tamás (lead), Noémi (colour).
+
+## scream_bad | lead | scream
+JAJ NEEE!
+HŰHA HŰHA HŰHA!
+NE! NE NE NE!
+ÓÓÓ! TE JÓ ÉG!
+ÁÁÁ! JAJ NE!
+ÓÓÓÓÓ!
+JAJ NE NE NE NE!
+HŰHA! VIGYÁZAT!
+DE HISZEN!
+MI?! NE!
+JAJ JAJ JAJ!
+ÓÓÓ, EZ NEM NÉZ KI JÓL!
+NEEEM!
+Ó! Ó! Ó!
+
+## scream_bad | colour | scream
+JAJ NE!
+ISTENEM! NE!
+NE, NE, NE!
+ÓÓÓ! Nem bírom nézni!
+ÁÁÁ!
+JAJ, JAJ, JAJ, JAJ!
+HŰHA! JAJ NE!
+NE, KÉRLEK, NE!
+Ó! CSAK AZT NE!
+
+## scream_good | lead | scream
+IGEN! IGEN! IGEN!
+ÓÓÓ, MICSODA IDŐ!
+HIHETETLEN!
+Ó! NÉZZÉTEK MÁR!
+HÚÚÚÚ!
+HAJRÁ!
+EZ NEM IGAZ?!
+TE JÓ ÉG!
+HŰ! HŰ! HŰ!
+FANTASZTIKUS!
+Ó, IGEN!
+MICSODA MENET!
+
+## scream_good | colour | scream
+IGEN! IGEN!
+Ó, HŰHA!
+HAJRÁ, HAJRÁ!
+ISTENEM!
+BRAVÓ! BRAVÓ!
+HŰHA!
+MICSODA IDŐ!
+EZ VARÁZSLAT!
+
+## scream_air | lead | scream
+HŰHA! NÉZZÉTEK EZT AZ UGRÁST!
+ÉS FELSZÁLL!
+JUHÚÚÚ!
+REPÜLNEK!
+ÓÓÓ! NAGY UGRÁS!
+A LEVEGŐBEN!
+MEHET!
+HŰŰŰHA!
+
+## scream_air | colour | scream
+JUHÚ!
+Ó, NÉZZÉTEK!
+ÉS HOPP!
+ÓÓÓ! A LEVEGŐBEN!
+
+## laugh_lead | lead | laugh
+Ha ha ha!
+Ha ha ha ha!
+Ha ha ha, jaj nekem.
+Ha! Ha ha ha, ez jó.
+Ha ha ha ha! Hagyd abba!
+He he. Ha ha ha!
+Ha ha ha! Ó, imádom.
+Ha ha! Ó, a csudába.
+Ha ha ha, istenem.
+Ha ha ha! Klasszikus.
+Ha ha ha! Ó, ez megfizethetetlen.
+Ha ha ha! Te megölsz, Noémi.
+Ha ha ha! Ó, erre volt szükségem.
+
+## laugh_colour | colour | laugh
+Ha ha ha!
+Ha ha ha ha!
+Ha ha ha, jaj nekem.
+Ha! Ó, ez zseniális.
+Ha ha ha, hagyd abba, Tamás!
+Hi hi hi. Ha ha ha!
+Ha ha ha! Ó, nem bírom.
+Ha ha! Ó, szegények.
+Ha ha ha, istenem.
+Ha ha ha! Megfizethetetlen.
+Ha ha ha! Szörnyű vagy, Tamás.
+Ha ha! Ó, Tamás.
+Ha ha ha! Könnyezem a nevetéstől.
+
+## welcome_christmas | lead | high
+Boldog karácsonyt mindenkinek, és üdv az ACR Daily-n! Tamás vagyok, mellettem egy nagyon ünnepi pulóverben Noémi.
+Kellemes ünnepeket, és üdv az ACR Daily-n! Tamás vagyok, Noémi itt van, és a Télapó figyeli a részidőket.
+Hó hó hó! Üdv az ACR Daily-n. Tamás vagyok, mellettem egy szelet bejglivel a kezében Noémi.
+Üdv egy nagyon ünnepi ACR Daily-n! Tamás vagyok, Noémivel. A fa feldíszítve, a gyorsasági nyitva.
+Boldog karácsonyt a fülkéből! Tamás vagyok, ő Noémi, és ma csak az autók csúszkálhatnak.
+Üdv az ACR Daily-n. Tamás vagyok, és Noémi mellettem ül rénszarvasagancsban. Nem viccelek.
+
+## welcome_newyear | lead | high
+Boldog új évet, és üdv az ACR Daily-n! Tamás vagyok, mellettem, mint mindig, Noémi.
+Új év, új gyorsasági! Üdv az ACR Daily-n. Tamás vagyok, Noémivel.
+Boldog új évet mindenkinek! Tamás vagyok, Noémi itt van, és az újévi fogadalmunk: több rali.
+Új év, ugyanaz az óra. Üdv az ACR Daily-n. Tamás vagyok, Noémivel.
+
+## welcome_halloween | lead | high
+Boldog Halloweent, és üdv egy ijesztő ACR Daily-n! Tamás vagyok, mellettem Noémi.
+Üdv az ACR Daily-n, ha mertek! Tamás vagyok, és Noémi itt van, ijesztő stopperórának öltözve.
+Csokit vagy csalunk! Üdv az ACR Daily-n. Tamás vagyok, Noémivel. Remélem, odakint nem lesz ijedség.
+
+## signoff | lead | normal
+Ennyi volt tőlünk. Tamás vagyok, ő volt Noémi, találkozunk a gyorsaságikon!
+És ezzel vége a fülkéből. Köszönjük, hogy néztetek.
+Mára ennyi. Noémi és én elköszönünk, és vigyázzatok az úton.
+Köszönjük, hogy velünk voltatok. Tamás vagyok, ő volt Noémi, legközelebb találkozunk.
+Adás vége. Holnap találkozunk egy új daily-n!
+Ennyi volt tőlünk. Köszönjük, hogy néztetek!
+Ideje mennünk. Köszönjük a társaságot, mindenkinek.
+Ez volt az ACR Daily. Maradjatok az úton!
+
+## signoff_reply | colour | normal
+Sziasztok, mindenki!
+Sziasztok! Vigyázzatok az úton.
+Hamarosan találkozunk!
+Viszlát. Maradjatok az úton!
+Köszönöm, hogy néztétek. Sziasztok!
+Vigyázzatok magatokra!
+Sziasztok! És Tamás, mosd el a bögrédet.

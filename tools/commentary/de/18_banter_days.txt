@@ -1,0 +1,269 @@
+# Gespräche für die Jahreszeit und den Wochentag, und die Running Gags („after“).
+
+# ---- Weihnachten
+## scene festive_jumper | christmas
+L: Seraphina, ich liebe deinen Weihnachtspulli.
+C: Danke, Florian. Er leuchtet.
+L: Er leuchtet?
+C: Nur, wenn jemand Bestzeit fährt.
+L: Dann hoffen wir, dass er den ganzen Tag blinkt.
+
+## scene presents | christmas
+C: Was würdest du einem Rallyefahrer zu Weihnachten schenken, Florian?
+L: Neue Reifen. Mit Schleife.
+C: Sehr praktisch.
+L: Und einen Christstollen in Form eines Grabens. Zur Erinnerung.
+
+## scene santa_sleigh | christmas
+L: Seraphina, glaubst du, der Weihnachtsmann könnte eine Prüfung fahren?
+C: Mit Rentieren? Technisch gesehen Allradantrieb.
+L: Und ein Schlitten voller Geschenke als Ballast.
+C: Super auf Schnee, Florian. Schlecht auf Asphalt.
+
+## scene buche | christmas
+C: Ich habe Stollen in die Kabine mitgebracht, Florian.
+L: Mit Marzipan?
+C: Mit Marzipan.
+L: Seraphina, du bist die beste Kollegin der Welt.
+
+## scene secret_santa | christmas
+L: Seraphina, hast du schon gewichtelt?
+C: Ja. Ich verrate dir nicht, wen ich gezogen habe.
+L: Bin ich es?
+C: Das ist geheim, Florian. Darum heißt es ja Wichteln.
+
+## scene cracker_joke | christmas
+C: Florian, ich habe einen Weihnachtswitz für dich.
+L: Na los.
+C: Warum gewinnt der Weihnachtsmann nie eine Rallye?
+L: Warum?
+C: Weil er an jedem Haus anhält.
+L~: Ha ha ha! Der ist furchtbar! Ich liebe ihn.
+
+## scene christmas_songs | christmas
+L: Ich habe die ganze Woche Weihnachtslieder im Kopf, Seraphina.
+C: Welches?
+L: Oh Tannenbaum. Aber mit Gangwechseln.
+C: Oh Tannenbaum, im dritten Gang voll durch.
+L: Genau das!
+
+## scene reindeer_marshals | christmas
+C: Stell dir Rentiere am Rand der Prüfung vor, statt Zuschauer.
+L: Die wären super Streckenposten. Sehr ruhig.
+C: Und sehr gut auf Schnee.
+L: Rudolph mit der roten Flagge. Perfekt.
+
+## scene christmas_wish | christmas
+C: Was steht auf deinem Wunschzettel, Florian?
+L: Eine Mitfahrt in einem echten Rallyeauto.
+C: Mit Beifahrer?
+L: Du, Seraphina. Natürlich.
+C: Wie süß. Ich bringe den Aufschrieb mit.
+
+## scene snow_for_christmas | christmas
+L: Glaubst du, wir bekommen weiße Weihnachten, Seraphina?
+C: Auf den Prüfungen hoffentlich schon.
+L: Für die Fahrer?
+C: Für die Zuschauer, Florian. Schneerallye ist das beste Fernsehen.
+
+## scene foie_gras | christmas
+C: Das Weihnachtsessen, Florian. Was gibt's bei dir?
+L: Gans, Knödel, Blaukraut, und danach Stollen.
+C: Das ist eine Menge.
+L: Ich brauche danach eine Prüfung zum Verdauen.
+
+# ---- Neujahr
+## scene resolutions | newyear
+L: Gute Vorsätze, Seraphina?
+C: Weniger Tee trinken.
+L: Wirklich?
+C: Nein, Florian. Mehr Tee. Viel mehr Tee.
+
+## scene davis_resolution | newyear
+C: Und du, Florian?
+L: Weniger reden, mehr zuhören.
+C: Und wie läuft's?
+L: Schlecht, Seraphina. Es läuft schlecht.
+
+## scene new_calendar | newyear
+C: Ein ganz neues Jahr voller Dailies, Florian.
+L: Dreihundertfünfundsechzig Prüfungen.
+C: Dreihundertsechsundsechzig im Schaltjahr.
+L: Bonusprüfung!
+
+# ---- Halloween
+## scene ghost_car | halloween
+L: Seraphina, man sagt, auf dieser Prüfung fährt ein Geisterauto.
+C: Ein Geisterauto?
+L: Man hört es, aber man sieht es nie.
+C: Florian, das ist einfach ein schnelles Auto im Nebel.
+
+## scene costume | halloween
+C: Als was verkleidest du dich dieses Jahr, Florian?
+L: Als kaputtes Getriebe.
+C: Gruselig.
+L: Für Mechaniker absolut furchterregend.
+
+# ---- der Wochentag
+## scene monday_coffee | monday
+L: Montag, Seraphina.
+C: Montag, Florian.
+L: Kaffee?
+C: Einen großen, bitte.
+
+## scene monday_weekend | monday
+L: Wie war dein Wochenende, Seraphina?
+C: Zu kurz.
+L: Meins auch. Ich habe die ganze Zeit Rallye geschaut.
+C: Ich auch, Florian. Wir haben ein Problem.
+
+## scene friday_feeling | friday
+L: Es ist Freitag, Seraphina!
+C: Ich weiß. Du hast es mir viermal gesagt.
+L: Ich freue mich einfach aufs Wochenende.
+C: Noch mehr Rallye?
+L: Noch mehr Rallye.
+
+## scene friday_dinner | friday
+C: Freitagabend, Florian. Pizzaabend?
+L: Raclette.
+C: Im Dezember, okay.
+L: Raclette geht das ganze Jahr, Seraphina.
+
+## scene weekend_lie_in | weekend
+C: Wochenendprüfung. Hast du ausgeschlafen, Florian?
+L: Aus-was?
+C: Lange im Bett geblieben.
+L: Ach so! Nein. Ich war zu aufgeregt.
+
+## scene weekend_jobs | weekend
+C: Eigentlich sollte ich am Wochenende im Garten arbeiten.
+L: Und stattdessen?
+C: Stattdessen sitze ich hier und schaue rutschenden Autos zu.
+L: Der Garten kann warten. Die Rallye nicht.
+
+# ---- Running Gags
+## scene gerald_back | any | after gerald_the_plant
+L: Gerhard lässt übrigens grüßen.
+C: Deine Pflanze?
+L: Er ist seit dem letzten Mal zwei Zentimeter gewachsen.
+C: Er ist der Einzige in dieser Kabine, der noch wächst, Florian.
+
+## scene gerald_watered | any | after gerald_back
+C: Hast du Gerhard heute gegossen, Florian?
+L: Er mag lieber Kaffee.
+C: Man gibt einer Pflanze keinen Kaffee.
+L: Das erklärt einiges über Gerhard.
+
+## scene jacket_again | any | after bright_jacket
+C: Die Jacke ist wieder da, Florian.
+L: Das ist meine Glücksjacke.
+C: Glück für wen?
+L: Für die Streckenposten. Die wissen immer, wo ich bin.
+
+## scene minivan_gravel | any | after minivan
+L: Seraphina, ich war letztes Wochenende mit dem Minivan auf Schotter.
+C: Und?
+L: Ich brauche einen neuen Minivan.
+C: Das hätte ich dir sagen können, Florian.
+
+## scene cake_again | any | after my_cake
+L: Seraphina, in der Küche steht schon wieder ein Kuchen.
+C: Wieder meiner.
+L: Wie viele Kuchen hast du?
+C: Genug, um dich raten zu lassen, Florian.
+
+## scene humming | any | after singing
+C: Hast du da gerade gesummt, Florian?
+L: Du hast angefangen. Auf dem Parkplatz.
+C: Wir hatten gesagt, wir reden nie wieder darüber.
+L: Meine Lippen sind versiegelt. Fast.
+
+## scene bet_paid | any | after the_bet
+C: Hier ist dein Kaffee, Florian. Du hast die Wette gewonnen.
+L: Ich wusste es! Danke, Seraphina.
+C: Gewöhn dich nicht dran.
+
+## scene kettle_learned | any | after kettle
+L: Seraphina, ich habe gelernt, den Wasserkocher zu bedienen.
+C: Ach ja?
+L: Da ist ein Knopf!
+C: Ich bin stolz auf dich, Florian.
+
+## scene four_thirty | any | after five_am
+C: Wieder um fünf aufgestanden, Florian?
+L: Diesmal um halb fünf.
+C: Warum?
+L: Die Rallye wartet auf niemanden, Seraphina.
+
+## scene captain_davis | any | after new_headphones
+C: Immer noch die Pilotenkopfhörer, Florian?
+L: Hier spricht Ihr Kapitän. Bitte schnallen Sie sich an.
+C~: Ha ha. Bitte nicht.
+
+## scene pineapple_again | any | after pizza_debate
+L: Ich hatte gestern Abend Pizza mit Ananas, Seraphina.
+C: Ich bin enttäuscht, Florian.
+L: Sie war köstlich.
+C: Wir sind immer noch Freunde. Gerade so.
+
+## scene mom_called | any | after mom_watching
+L: Meine Mutter hat angerufen, Seraphina. Sie lässt grüßen.
+C: Hallo noch mal, Florians Mama!
+L: Sie sagt auch, dass ich zu viel rede.
+C: Ich mag sie immer mehr.
+
+## scene gravel_holiday_back | any | after gravel_vacation
+C: Und, wie war der Schotterurlaub, Florian?
+L: Staubig. Wunderbar. Staubig.
+C: Hast du mir was mitgebracht?
+L: Einen Stein. Einen sehr schnellen Stein.
+
+## scene shopping_notes | any | after handwriting
+L: Seraphina, auf deinen Notizen steht: Milch, Eier und Bestzeit.
+C: Zwei davon sind für später, Florian.
+
+## scene sunglasses_lost | any | after sunglasses
+C: Heute keine Sonnenbrille, Florian?
+L: Die Wertung ist heute weniger hell.
+C: Oder du hast sie verloren.
+L: ...oder ich habe sie verloren.
+
+## scene crisps_learned | any | after snack_drawer
+C: Florian, meine Schublade ist schon wieder voller Chips.
+L: Ich habe dir einen übrig gelassen. Ich mache Fortschritte.
+C: Das ist... eigentlich ganz süß.
+
+## scene fly_returns | any | after the_fly
+L: Seraphina, die Fliege ist zurück.
+C: Die bestinformierte Fliege der Rallye?
+L: Sie macht sich jetzt Notizen.
+C: Die hat deinen Job bis Weihnachten, Florian.
+
+## scene classical_try | any | after warmup_music
+L: Ich habe vor der Sendung Klassik probiert, Seraphina.
+C: Und?
+L: Ich bin eingeschlafen.
+C: Darum geht's ja, Florian. Es ist beruhigend.
+
+## scene pace_note_gps | any | after gps
+C: Hat sich das Navi heute Morgen benommen, Florian?
+L: Ich habe es nicht benutzt. Ich habe einen Aufschrieb benutzt.
+C: Und?
+L: Links drei, falsches Gebäude.
+
+## scene gloves_again | any | after fast_gloves
+L: Die schnellen Handschuhe sind zurück!
+C: Dieselben Handschuhe, Florian. Immer noch kalt.
+L: Immer noch sehr schnell.
+
+## scene nose_print_again | any | after nose_print
+C: Schon wieder ein Nasenabdruck auf dem Bildschirm, Florian.
+L: Die letzte Zwischenzeit war sehr spannend.
+C: Ich kaufe dir eine Schutzfolie.
+
+## scene teacup_corner | car | after corner_names
+L: Seraphina, ich habe seit dem letzten Mal Kurven getauft.
+C: Oh nein.
+L: Die da war der Keks. Sie sind zerbröselt.
+C~: Ha ha ha. Nicht schlecht, Florian. Gar nicht schlecht.

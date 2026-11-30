@@ -1,0 +1,145 @@
+# Każde auto w grze i jego historia (carx_<id>), plus historia rajdów na spokojne chwile. Tylko znane fakty.
+
+## carx_AlfaRomeoGTA1300 | colour | normal
+Alfa Romeo GTA Junior. GTA to Gran Turismo Alleggerita. Czyli odchudzona.
+Alfa zbudowała GTA z aluminiowymi panelami, żeby zrzucić wagę. Każdy kilogram się liczy.
+Dwuwałkowy silnik jeden i trzy dziesiąte litra, który kręci się bez końca. Ten dźwięk to włoska opera.
+Pod koniec lat sześćdziesiątych GTA był pogromcą gigantów w wyścigach samochodów turystycznych. Małe auto, ogromny charakter.
+
+## carx_MiniCooperS1275 | colour | normal
+Mini Cooper S. Zaprojektowany przez Aleca Issigonisa, przyspieszony przez Johna Coopera.
+Mały Mini wygrał Rajd Monte Carlo trzy razy w latach sześćdziesiątych. Prawdziwa historia Dawida i Goliata.
+W 1966 roku Mini zajęły pierwsze, drugie i trzecie miejsce w Monte, a potem wszystkie zdyskwalifikowano za reflektory. Najsłynniejszy spór w historii rajdów.
+Napęd na przód, maleńkie koła, a potrafił upokorzyć auta z trzy razy większą mocą.
+
+## carx_AlpineA110 | colour | normal
+Alpine A110. Zbudowana w Dieppe, lekka jak piórko, z silnikiem zwieszonym z tyłu.
+W 1973 roku Alpine wygrała tym autem pierwsze w historii rajdowe mistrzostwa świata producentów.
+Nadwozie z włókna szklanego na stalowej ramie. Waży mniej więcej tyle co kanapa. No, prawie.
+Berlinette wygrała Monte w 1971 i ponownie w 1973 roku. Francuska ikona.
+Silnik z tyłu i żywy charakter. A110 nagradza odważną prawą nogę i szybkie ręce.
+
+## carx_AudiQuattroGr4 | colour | high
+Audi Quattro. Auto, które na zawsze zmieniło rajdy dzięki napędowi na cztery koła.
+Kiedy Quattro pojawiło się w 1980 roku, wszystkie inne nagle wyglądały staro.
+W 1981 roku Michèle Mouton wygrała Quattro w San Remo. Pierwsza kobieta ze zwycięstwem w rundzie mistrzostw świata.
+Pięć cylindrów, turbo, stały napęd na cztery koła i dźwięk, którego nie da się zapomnieć.
+{Hannu Mikkola|fi-FI:Hannu Mikkola} został mistrzem świata w Quattro w 1983 roku. Legendarne auto.
+
+## carx_Fiat124Abarth | colour | normal
+Fiat 124 Abarth. Mały włoski spider przerobiony na prawdziwą rajdową broń.
+Abarth podrasował dwuwałkowy silnik i dał mu twardy dach. Napęd na tył, oczywiście.
+124 Abarth był rajdówką Fiata na początku lat siedemdziesiątych, zanim przyszedł 131.
+Lekki, zwinny i głośny. Prawdziwy bohater lat siedemdziesiątych.
+
+## carx_Fiat131Abarth | colour | normal
+Fiat 131 Abarth. Wygląda jak rodzinny sedan, a dał Fiatowi trzy tytuły mistrza świata.
+Fiat zdobył koronę producentów 131 w latach 1977, 1978 i 1980.
+{Walter Röhrl|de-DE:Walter Röhrl} zdobył tytuł kierowców w 131 Abarth w 1980 roku.
+Pod tą kanciastą sylwetką kryje się tylnonapędówka, która przy każdej okazji idzie bokiem.
+
+## carx_LanciaFulviaHF | colour | normal
+Lancia Fulvia HF. Wąski V4 i napęd na przód. Bardzo pomysłowe, bardzo w stylu Lancii.
+{Sandro Munari|it-IT:Sandro Munari} wygrał Monte w 1972 roku Fulvią. Ogromne zwycięstwo outsidera.
+Jest mała, elegancka, a na krętej drodze to prawdziwy klejnot.
+
+## carx_LanciaStratosHF | colour | high
+Lancia Stratos. Pierwsze auto zaprojektowane wyłącznie po to, żeby wygrywać rajdy.
+Narysowana przez Bertone, z V6 z Ferrari Dino za fotelami. Co za przepis!
+Stratos zdobywał tytuł mistrza świata producentów trzy lata z rzędu, od 1974 do 1976 roku.
+{Sandro Munari|it-IT:Sandro Munari} wygrał Monte trzy razy z rzędu Stratosem.
+Krótka, szeroka, w kształcie klina i słynnie nerwowa. Stratosem szybko jeżdżą tylko odważni.
+
+## carx_LanciaRally037Evo2 | colour | normal
+Lancia 037. Ostatnie auto z napędem na tył, które zdobyło mistrzostwo świata producentów, w 1983 roku.
+W 1983 roku 037 pokonała czteronapędowe Audi. Nikt nie wierzył, że to możliwe.
+Silnik z kompresorem pośrodku i nadwozie jak rzeźba.
+Napęd na tył w erze grupy B. Trzeba prawdziwego talentu, żeby jechać nią szybko.
+
+## carx_LanciaDeltaS4 | colour | high
+Lancia Delta S4. Kompresor i turbo jednocześnie. Czyste szaleństwo grupy B.
+Kompresor pracuje na dole, turbo przejmuje na górze. Bez turbodziury, tylko dzika moc.
+S4 wygrała już swoją pierwszą rundę mistrzostw świata, RAC Rally w Wielkiej Brytanii, w 1985 roku.
+{Henri Toivonen|fi-FI:Henri Toivonen} i S4. Jeden z najbardziej spektakularnych duetów w historii rajdów.
+Rama przestrzenna, napęd na cztery koła i silnik centralnie. Z autem seryjnym dzieli tylko nazwę.
+
+## carx_LanciaDeltaS4Evo2 | colour | high
+Delta S4 Evo2. Zapowiedź grupy S, klasy, która miała zastąpić grupę B.
+Grupa S miała ruszyć w 1988 roku, ale odwołano ją, zanim w ogóle powstała.
+To auto z serii „co by było, gdyby”. Co, gdyby grupa B nigdy się nie skończyła? Mogło to wyglądać tak.
+Jeszcze więcej mocy, jeszcze więcej aerodynamiki. Potwór, który nigdy naprawdę się nie ścigał.
+
+## carx_LanciaDeltaIntegraleEvo | colour | normal
+Lancia Delta Integrale. Sześć tytułów producentów z rzędu, od 1987 do 1992 roku. Nie do pobicia.
+Integrale to najbardziej utytułowane auto w historii mistrzostw świata producentów.
+{Juha Kankkunen|fi-FI:Juha Kankkunen} i {Miki Biasion|it-IT:Miki Biasion} zostali mistrzami świata w Delcie.
+Włosi nazywają Evo Deltoną. Duże nadkola, duży spojler, duża sława.
+Turbo, napęd na cztery koła i kanciasty mały kompakt. Plakat w milionie pokojów nastolatków.
+
+## carx_SubaruImprezaS3 | colour | normal
+Subaru Impreza. Niebiesko-żółta, z bulgoczącym silnikiem bokser.
+Subaru zdobyło Imprezą trzy tytuły producentów z rzędu, od 1995 do 1997 roku.
+Colin McRae został mistrzem świata w Imprezie w 1995 roku. Zawsze do dechy.
+Ten czterocylindrowy bokser daje Imprezie jej słynny pomruk. Słyszysz ją, zanim ją zobaczysz.
+
+## carx_Peugeot306IIMaxiKitCar | colour | normal
+Peugeot 306 Maxi. Kit car z napędem na przód, który na asfalcie potrafił pokonać auta z napędem na cztery koła.
+Dwa litry kręcące się aż do księżyca, ogromne hamulce i poszerzone błotniki. Prawdziwy pogromca gigantów.
+Na krętym asfaltowym odcinku 306 Maxi potrafił dotrzymać kroku World Rally Carom.
+Lekki, zwinny i niewiarygodnie głośny. Kit cary z lat dziewięćdziesiątych to było coś.
+
+## carx_Peugeot206 | colour | normal
+Peugeot 206 WRC. Trzy tytuły producentów z rzędu, od 2000 do 2002 roku.
+{Marcus Grönholm|sv-FI:Marcus Grönholm} został mistrzem świata w 206 w 2000 i 2002 roku.
+Auto seryjne było za krótkie według regulaminu, więc Peugeot zrobił wersję z dłuższymi zderzakami. Problem rozwiązany.
+Mały, zwinny i znakomity na szutrze. Na przełomie wieków 206 był autem do pokonania.
+
+## carx_CitroenXsaraWRC | colour | normal
+Citroën Xsara WRC. Auto, które rozpoczęło erę Sébastiena Loeba.
+Loeb zdobył swoje pierwsze trzy tytuły mistrza świata Xsarą, od 2004 do 2006 roku.
+Citroën zdobywał Xsarą tytuł producentów trzy lata z rzędu.
+Na asfalcie była świetna. Na drogach asfaltowych Xsara była prawie nie do pokonania.
+
+## carx_VWPoloGTIR5 | colour | normal
+Volkswagen Polo GTI R5. Zbudowane po czterech tytułach mistrza świata z rzędu Volkswagena z Polo R WRC.
+Rally2 z silnikiem turbo i napędem na cztery koła. Szybkie i bardzo dobrze wyważone.
+Jest pięknie skonstruowane. Wielu kierowców mówi, że to jedno z najprzyjemniejszych aut Rally2.
+
+## carx_HyundaiI20NRally2 | colour | normal
+Hyundai i20 N Rally2. Zbudowany przez zespół sportowy Hyundaia w Niemczech.
+Turbo jeden i sześć dziesiątych, napęd na cztery koła i sekwencyjna skrzynia. Nowoczesne Rally2 w najlepszym wydaniu.
+Jest stabilny, jest szybki i nagradza płynną jazdę.
+
+## carx_SkodaFabiaRSRally2 | colour | normal
+Škoda Fabia RS Rally2. Najnowsza z rodziny, która wygrała więcej rajdów Rally2 niż jakakolwiek inna.
+Rajdowe Fabie to kręgosłup stawek Rally2 na całym świecie.
+Fabia to auto, o którym marzy większość młodych kierowców rajdowych.
+
+## carx_Peugeot208Rally4 | colour | normal
+Peugeot 208 Rally4. Trzycylindrowe turbo, napęd na przód i mnóstwo frajdy.
+W 208 Rally4 wielu młodych kierowców zaczyna karierę.
+W Rally4 nie chodzi o moc. Chodzi o to, żeby nie stracić ani grama rozpędu.
+Mały, lekki i bezczelny. 208 Rally4 bije się daleko ponad swoją kategorią.
+
+## colour_fact | colour | normal
+Pierwszy w historii Rajd Monte Carlo odbył się w 1911 roku.
+Rajdowe mistrzostwa świata zaczęły się w 1973 roku. Alpine zdobyła pierwszy tytuł producentów.
+Grupa B istniała od 1982 do 1986 roku. Jedne z najmocniejszych aut rajdowych, jakie kiedykolwiek zbudowano.
+{Walter Röhrl|de-DE:Walter Röhrl} wygrał Monte cztery razy, z czterema różnymi producentami.
+{Tommi Mäkinen|fi-FI:Tommi Mäkinen} zdobył cztery tytuły mistrza świata z rzędu, od 1996 do 1999 roku.
+Sébastien Loeb zdobył dziewięć tytułów mistrza świata z rzędu. Dziewięć! Od 2004 do 2012 roku.
+W 2022 roku {Kalle Rovanperä|fi-FI:Kalle Rovanperä} został najmłodszym mistrzem świata w historii, mając zaledwie dwadzieścia dwa lata.
+Michèle Mouton została wicemistrzynią świata w 1982 roku. Prawdziwa pionierka.
+{Carlos Sainz|es-ES:Carlos Sainz} był mistrzem świata w 1990 i 1992 roku.
+Safari Rally w Kenii wróciło do mistrzostw świata w 2021 roku, po prawie dwudziestu latach przerwy.
+Rajd Finlandii słynie ze skoków. Niektóre auta lecą ponad czterdzieści metrów.
+Opis powstaje podczas wolnego przejazdu zapoznawczego przed rajdem. Potem ufa mu się przy pełnej prędkości.
+W prawdziwym rajdzie odcinki to drogi publiczne, zamknięte tylko na czas zawodów.
+Monte potrafi zaserwować suchy asfalt, lód i śnieg na jednym odcinku.
+Przełęcz Turini słynęła z nocnych odcinków, z tysiącami kibiców przy nawrotach.
+Nowoczesna rajdowa opona zimowa może mieć setki metalowych kolców.
+Lancia Delta zdobyła sześć tytułów producentów z rzędu. Nikt nie powtórzył tej serii.
+Audi sprawiło, że napęd na cztery koła wygrał w mistrzostwach świata w 1981 roku. Wszyscy poszli w jego ślady.
+Rajd Portugalii przyciągał kiedyś jedne z największych tłumów w sportach motorowych. Kibice stali na drodze.
+Od 1987 roku grupa A zastąpiła grupę B jako klasa królewska.
+W 1997 roku World Rally Cary zastąpiły grupę A na szczycie tego sportu.

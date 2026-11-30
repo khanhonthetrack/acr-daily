@@ -1,0 +1,164 @@
+# A követett autó: átkapcsolás, rajtvonal, rajt, és a gyorsasági hétköznapi pillanatai.
+
+## switch_car | lead | normal
+Nézzünk most egy másik autót.
+Átkapcsolunk erre, lássuk, hogy megy.
+Tartsunk ezzel a párossal a pályán.
+Most egy másik autót veszünk fel.
+Átváltunk erre. Sok minden történik odakint.
+Nézzük meg ezt a menetet.
+Egy másik párosra, lássuk a tempót.
+Érjük utol ezt az autót.
+És egy másik autó a pályán.
+Egy másik páros most. Lássuk, mit tud.
+Lássuk, ez hogy halad.
+Átviszünk titeket egy másik autóhoz.
+Itt van még egy a pályán. Nézzük.
+Egy új autó nekünk. Helyezkedjetek el kényelmesen.
+Jó, kövessük ezt egy darabig.
+Nézzük meg ezt a párost akció közben.
+Autócsere. Lássuk, milyen itt a tempó.
+Ez a menet érdekes lehet, nézzük.
+Másik autó, ugyanaz a pálya, ugyanaz a nyomás. Meglátjuk.
+Nézzük ezt. Jó érzésem van.
+
+## start_line | lead | normal
+A rajtvonalnál. Mély levegő.
+Felállva a rajtnál, várják a jelet.
+A rajtvonalnál. Most jönnek elő az idegek.
+A rajtnál. Minden daily itt kezdődik, hevesen dobogó szívvel.
+Készen a vonalnál. Egy próbálkozás, nincs második esély.
+Várnak a rajtnál. A navigátor itinere készen áll.
+A vonalnál, és jön a visszaszámlálás.
+Indulunk, a rajtnál. Fordulat fel, koncentráció is.
+Az autó a rajtvonalnál. Mit hoz ez a menet?
+A rajtvonalnál. A legnehezebb a várakozás.
+A rajtnál. Sisakrostély le, pulzus fel.
+A vonalnál. Minden felkészülés erre a pillanatra fut ki.
+Indulásra kész. Fogadok, hogy bent izzad a tenyér.
+A vonalnál. A pályabíró visszaszámol.
+Nő a fordulat a vonalnál. Mindjárt.
+A rajtnál. Már csak egy dolog van: az élet menetét lefutni.
+A rajtnál. Öt, négy, három, mindjárt.
+A vonalnál. A vihar előtti csend.
+
+## launch | lead | high
+És elrajtoltak!
+Mennek!
+És rajt! Jó rajt.
+Indulás, megy a stopper!
+Rajt, és ez egy erős rajt.
+El a vonaltól!
+És be a gyorsaságiba!
+Gyerünk, gyerünk, gyerünk! Elkezdődött a menet!
+Elmentek, tisztán a vonaltól.
+Elmentek! Most már ketyeg az óra.
+Gyönyörű rajt, és mennek.
+El a vonaltól, és rögtön támadás.
+Tiszta rajt. Most kezdődik az igazi munka.
+És elindult a gyorsasági!
+Mennek, padlógáz.
+Ott vannak! Teljes elszántság az első métertől.
+Kis kerékpörgés a rajtnál, és mennek!
+Rajt! A daily elkezdődött ennek a párosnak.
+Jó reakció a rajtnál!
+Rajt, és fel a fokozatokon.
+Hatalmas rajt!
+Reméljük, ez az autó az úton marad!
+
+## halfway | lead | normal
+A gyorsasági fele.
+Ez a félút. Eddig jó.
+Félúton. A második fele lesz a nehéz.
+Félúton vagyunk. A gumik melegek, most kell odatenni.
+A fele megvan. Tudják tartani ezt a tempót?
+Túl a felén, és még mindig nyomják.
+Félúton, és ez a menet még él.
+A gyorsasági második felébe érünk.
+Félút! Semmi sincs megnyerve, de semmi sincs elveszítve.
+A fele megvan. A másik fele sem lesz kedvesebb.
+
+## final_km | lead | high
+Az utolsó kilométerben!
+Az utolsó kilométer. Csak most ne dobják el!
+Utolsó kilométer! Tartsd egyben!
+Látszik a cél. Mindjárt.
+A célegyenes! Maradj az úton!
+A gyorsasági vége. Itt harapnak az idegek.
+Utolsó kilométer! Az igazság pillanata!
+Majdnem! Már csak néhány kanyar.
+A cél már nincs messze. Ne vedd le a lábad!
+Utolsó kilométer, és ez a menet még él!
+Majdnem otthon! Koncentrálni!
+Az utolsó kilométer. Mindent vagy semmit.
+Majdnem a célban. A navigátor most kiabálja az itinert.
+Már csak néhány kanyar. Nyugodtan!
+Látszik a vége. Bátran, de nem ostobán.
+Hív a célvonal!
+Utolsó erőfeszítés! Minden, ami maradt!
+
+## flat_out | lead | high
+Teljes padlógáz itt!
+Nézzétek a tempót! De gyors!
+Padlógáz, és repül az autó!
+Padlógáz! A fák csak elmosódott foltok!
+Óriási tempó itt!
+Nézzétek ezt! Micsoda iram!
+Hű, ez tényleg nagyon gyors!
+Padló a legfelső fokozatban! Semmi gázelvétel!
+A sebesség itt hihetetlen!
+Padlógáz! Énekel a motor!
+Legfelső fokozat, és semmi félelem!
+Padlógáz a bukkanón! Szív a torokban!
+Tempó, tempó, tempó! Micsoda szakasz!
+Nincs gázelvétel! Óriási elszántság!
+Mintha sínen menne, padlógáz!
+
+## jump | lead | high
+Nagy ugrás!
+Ó, repülnek!
+Elemelkedik! Gyönyörű!
+A levegőben! Szuper!
+Micsoda ugrás!
+Át rajta! Nézzétek!
+Óriási ugrás! És egyenesen ér földet!
+Kerekek a levegőben! Imádom!
+Át a bukkanón, és pályára áll!
+Felszállás! És puha landolás!
+Nézzétek! Teljesen a levegőben!
+Repülnek! A futómű ezt megérzi!
+A levegőben a bukkanón! Látványos!
+Hű, de magasan!
+A nézők imádták volna!
+
+## hairpin | lead | normal
+Szűk itt.
+Erős fékezés ide.
+Lassú kanyar. Türelem.
+Nagy fékezés a hajtű előtt.
+Szűk hajtű. Be kell fordítani!
+Erős fékezés itt.
+Visszaváltás ide.
+A hajtű körül, és újra gáz.
+Szűk, szűk, szűk!
+Hajtű! Befordítani az autót és menni!
+Lassú kanyar. Nem túl gyorsan be!
+Szűk kanyar. Kézifék?
+
+## cam_heli | lead | normal
+Nézzük a helikopterről.
+A kilátás felülről. Micsoda gyorsasági!
+Helikopterről most. Látszik, ahogy kanyarog az út a távolban.
+A helikopteres kép, és látszik, milyen keskeny ez az út.
+A levegőből. Csodás táj, ha van idő nézni.
+Légi felvétel. Az autó parányinak tűnik odalent.
+
+## cam_onboard | lead | normal
+Menjünk a fedélzetre.
+A fedélzeten. Nézzétek a kormánymunkát!
+Az autóban. Mennyi minden történik bent!
+Utazzunk együtt. Kapaszkodjatok!
+A fedélzeten, és látszik, mennyi munka ez.
+Az autóban. Innen olyan gyorsan jön az út.
+A fedélzeten. Nézzétek, hogy dolgoznak a kezek!
+A belső kamera. Az itiner sosem áll meg.

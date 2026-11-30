@@ -1,0 +1,164 @@
+# Das verfolgte Auto: der Wechsel zu ihm, die Startlinie, der Start, und die normalen Momente der Prüfung.
+
+## switch_car | lead | normal
+Schauen wir uns jetzt ein anderes Auto an.
+Wir wechseln zu diesem hier, mal sehen, wie es läuft.
+Begleiten wir dieses Team auf der Prüfung.
+Wir nehmen jetzt ein anderes Auto auf.
+Wir schalten um. Da draußen ist einiges los.
+Schauen wir uns diesen Lauf an.
+Zu einem anderen Team, mal sehen, wie das Tempo ist.
+Holen wir dieses Auto ein.
+Und dazu ein anderes Auto auf der Prüfung.
+Ein anderes Team jetzt. Mal sehen, was es draufhat.
+Mal sehen, wie es bei diesem läuft.
+Wir nehmen Sie mit zu einem anderen Auto.
+Hier ist noch eins auf der Prüfung. Schauen wir zu.
+Ein neues Auto für uns. Machen wir es uns gemütlich.
+Gut, folgen wir diesem eine Weile.
+Schauen wir uns dieses Team in Aktion an.
+Autowechsel. Mal sehen, wie schnell es hier ist.
+Dieser Lauf könnte interessant werden, schauen wir hin.
+Anderes Auto, gleiche Prüfung, gleicher Druck. Mal sehen.
+Schauen wir uns dieses an. Ich habe ein gutes Gefühl.
+
+## start_line | lead | normal
+An der Startlinie. Tief durchatmen.
+Am Start aufgestellt, warten auf das Signal.
+An der Startlinie. Jetzt kommen die Nerven.
+Am Start. Jede Daily beginnt genau hier, mit Herzklopfen.
+Bereit an der Linie. Ein Versuch, keine zweite Chance.
+Warten am Start. Der Beifahrer hat den Aufschrieb bereit.
+An der Linie, und der Countdown läuft gleich.
+Los geht's, am Start. Drehzahl hoch, Konzentration auch.
+Das Auto steht an der Startlinie. Was wird dieser Lauf bringen?
+An der Startlinie. Das Schwerste ist das Warten.
+Am Start. Visier runter, Puls hoch.
+An der Linie. Die ganze Vorbereitung läuft auf diesen Moment hinaus.
+Startklar. Ich wette, da drin sind die Hände feucht.
+An der Linie. Der Streckenposten zählt herunter.
+Die Drehzahl steigt an der Linie. Gleich geht's los.
+Am Start. Jetzt nur noch eins: die Prüfung des Lebens fahren.
+Am Start. Fünf, vier, drei, fast geschafft.
+An der Linie. Die Ruhe vor dem Sturm.
+
+## launch | lead | high
+Und los geht's!
+Sie sind weg!
+Und los! Guter Start.
+Los geht's, die Uhr läuft!
+Gestartet, und das ist ein starker Start.
+Weg von der Linie!
+Und hinein in die Prüfung!
+Los, los, los! Der Lauf hat begonnen!
+Und weg, sauber von der Linie.
+Weg! Die Uhr tickt jetzt.
+Ein wunderschöner Start, und los.
+Weg von der Linie, und sofort voll drin.
+Sauberer Start. Jetzt beginnt die eigentliche Arbeit.
+Und die Prüfung läuft!
+Los geht's, Vollgas.
+Da sind sie! Voller Einsatz vom ersten Meter an.
+Mit etwas Radschlupf, und weg!
+Los! Die Daily läuft für dieses Team.
+Gute Reaktion am Start!
+Weg vom Start, und durch die Gänge.
+Großer Start!
+Hoffen wir, dass dieses Auto auf der Straße bleibt!
+
+## halfway | lead | normal
+Halbzeit auf der Prüfung.
+Das ist die Hälfte. Bis jetzt läuft es gut.
+Halbzeit. Die zweite Hälfte wird hart.
+Wir sind bei der Hälfte. Die Reifen sind warm, jetzt wird gepusht.
+Die Hälfte ist geschafft. Können sie das halten?
+Über die Hälfte, und es wird weiter gepusht.
+Halbzeit, und dieser Lauf lebt noch.
+In die zweite Hälfte der Prüfung.
+Halbzeit! Nichts gewonnen, aber auch nichts verloren.
+Die Hälfte ist weg. Die andere Hälfte wird nicht netter.
+
+## final_km | lead | high
+Im letzten Kilometer!
+Der letzte Kilometer. Jetzt bloß nichts wegwerfen!
+Letzter Kilometer! Zusammenreißen!
+Das Ziel ist in Sicht. Fast geschafft.
+Die Zielgerade! Auf der Straße bleiben!
+Das Ende der Prüfung. Hier beißen die Nerven.
+Letzter Kilometer! Jetzt zählt's!
+Fast da! Nur noch ein paar Kurven.
+Das Ziel ist nicht mehr weit. Nicht vom Gas gehen!
+Letzter Kilometer, und dieser Lauf lebt noch!
+Fast zu Hause! Konzentriert bleiben!
+Der letzte Kilometer. Alles oder nichts.
+Fast im Ziel. Der Beifahrer schreit jetzt den Aufschrieb.
+Nur noch ein paar Kurven. Ruhig jetzt!
+Das Ende ist in Sicht. Mutig, aber nicht dumm.
+Die Ziellinie ruft!
+Letzte Anstrengung! Alles, was noch da ist!
+
+## flat_out | lead | high
+Absolut Vollgas hier!
+Schauen Sie sich das Tempo an! Das ist schnell!
+Vollgas, und das Auto fliegt!
+Vollgas! Die Bäume sind nur noch ein Schleier!
+Riesiges Tempo hier!
+Schauen Sie sich das an! Was für ein Speed!
+Wow, das ist richtig schnell!
+Voll im letzten Gang! Kein Lupfen!
+Die Geschwindigkeit hier ist unglaublich!
+Vollgas! Der Motor singt!
+Letzter Gang und keine Angst!
+Vollgas über die Kuppe! Das Herz im Hals!
+Tempo, Tempo, Tempo! Was für ein Abschnitt!
+Kein Lupfen! Riesiger Einsatz!
+Das Auto liegt wie auf Schienen, Vollgas!
+
+## jump | lead | high
+Großer Sprung!
+Oh, sie fliegen!
+Abgehoben! Wunderschön!
+In der Luft! Klasse!
+Was für ein Sprung!
+Drüber! Schauen Sie sich das an!
+Riesiger Sprung! Und gerade gelandet!
+Räder in der Luft! Herrlich!
+Über die Kuppe und in den Orbit!
+Abheben! Und eine weiche Landung!
+Schauen Sie! Komplett in der Luft!
+Sie fliegen! Die Federung wird das spüren!
+In der Luft über der Kuppe! Spektakulär!
+Wow, da war Höhe drin!
+Die Zuschauer hätten das geliebt!
+
+## hairpin | lead | normal
+Eng hier.
+Hart auf die Bremse für diese.
+Eine langsame Kurve. Geduld.
+Großer Bremspunkt für diese Haarnadel.
+Eine enge Haarnadel. Eindrehen!
+Kräftig bremsen hier.
+Runterschalten für diese.
+Um die Haarnadel, und wieder aufs Gas.
+Eng, eng, eng!
+Haarnadel! Auto drehen und weg!
+Eine langsame Kurve. Nicht zu schnell reinfahren!
+Enge Kurve. Zeit für die Handbremse?
+
+## cam_heli | lead | normal
+Schauen wir aus dem Hubschrauber.
+Der Blick von oben. Was für eine Prüfung!
+Aus dem Hubschrauber jetzt. Man sieht die Straße sich schlängeln.
+Das Hubschrauberbild, und man sieht, wie schmal diese Straße ist.
+Aus der Luft. Herrliche Landschaft, wenn man Zeit zum Hinsehen hat.
+Luftaufnahme. Das Auto wirkt winzig da unten.
+
+## cam_onboard | lead | normal
+Gehen wir an Bord.
+An Bord jetzt. Schauen Sie sich die Lenkarbeit an!
+Im Auto. Da drin ist viel los!
+Fahren wir mit. Gut festhalten!
+An Bord, und man sieht, wie viel Arbeit das ist.
+Im Auto. Von hier kommt die Straße so schnell auf einen zu.
+An Bord. Schauen Sie sich die Hände an!
+Die Onboard-Kamera. Der Aufschrieb hört nie auf.

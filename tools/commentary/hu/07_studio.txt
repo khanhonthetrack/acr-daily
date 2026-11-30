@@ -1,0 +1,128 @@
+# Két autó között: a stúdió oldalai, a várakozás, a TV átvált a másik daily-re, csendes pillanatok.
+
+## tv_move | lead | normal
+Itt senki sincs a pályán, úgyhogy irány a másik daily.
+Itt elcsendesedett. Keressünk akciót a másik gyorsaságin.
+Itt most nem történik semmi, átmegyünk a másik daily-re.
+Ezt most hagyjuk. A másik pályán valaki vezet.
+Helyszínváltás. Irány a másik daily.
+Itt csend van, de a másikon van egy autó. Gyerünk!
+Átváltunk a másik daily-re. Ott van akció.
+Itt most senki sem vezet. Nézzük meg a másik pályát.
+Elcsendesedett a pálya, keressünk valakit, aki vezet.
+Irány a másik daily! Maradjatok velünk.
+Itt minden csendes. Oda, ahol az akció van.
+Lássuk, mi történik a másik gyorsaságin.
+
+## waiting | lead | calm
+Várjuk a következő autót.
+Most senki sincs a pályán. Nézzük az időket.
+Egy kis szünet. A következő páros nem lehet messze.
+Csendes a pálya, de ez nem tart sokáig.
+Nincs autó a pályán. Vegyük számba a helyzetet.
+Egy csendes pillanat. Ideje egy kávénak.
+Most senki sem vezet. Hamarosan jön valaki.
+Csend van odakint. A következő vihar előtti csend.
+Várjuk a következő bátor jelentkezőt.
+Üres az út. A pályabírók kinyújtóztathatják a lábukat.
+Két autó között vagyunk.
+Egy kis szusszanás nekünk.
+Egy csendes pillanat. Nézzünk rá a táblázatra.
+Szabad a pálya. Ki lesz a következő?
+Senki sincs az úton, de van miről beszélni.
+Üres a pálya, de a táblázat mesél.
+Valahol valaki éppen felveszi a sisakját, biztos vagyok benne.
+
+## studio_top | lead | normal
+Nézzük a táblázatot, ahogy most áll.
+Itt a táblázat. Ki vezet ma?
+Nézzük az eddigi időket.
+Így áll most a daily.
+A táblázat. Nagyon gyors idők fent.
+Nézzük az élmezőnyt.
+A mai táblázat. Már sok gyors menet volt.
+Lássuk, ki vezeti a daily-t.
+Az első hely, azt mindenki akarja.
+Egy pillantás a táblára. A különbségek mesélnek.
+Az eddigi idők. Meg tudja valaki verni az éllovast?
+A táblázat. Helyenként szoros.
+Az éllovas igazi mércét állított.
+Itt áll mindenki. Kis különbségek, nagy egók.
+
+## studio_lines | lead | normal
+Nézzük, hol nyerik meg ezt a daily-t.
+Itt egy szakasz, ahol a legjobbak igazán különbséget tesznek.
+A pálya ezen része választja el a gyorsakat a nagyon gyorsaktól.
+Hasonlítsuk össze az éllovasokat ezen a szakaszon.
+Itt nyerik és itt veszítik az időt.
+Szerintem ezen az útszakaszon dől el a daily.
+Nézzétek az íveket ezen a szakaszon. Lenyűgöző.
+Más ívek, más idők. Nézzétek.
+Ez a szakasz már elkapott néhány párost.
+Ez a mai kulcsszakasz.
+
+## studio_sectors | lead | normal
+Nézzük a szektorokat. Ki hol a leggyorsabb?
+A mai leggyorsabb szektoridők.
+A szektorok megmutatják, ki hol erős.
+Bontsuk szektorokra a pályát. Érdekes számok.
+A szektoridők. Senki sem a leggyorsabb mindenhol.
+Egy pillantás a szektoridőkre. Néhány meglepetés.
+Minden szektor legjobb ideje. Rakjátok össze, és szörnyű jó menet lenne.
+Szektorról szektorra, ez a daily története.
+A szektoridők megmutatják, hol harap igazán a pálya.
+
+## studio_stage | lead | normal
+Nézzük meg a mai gyorsaságit.
+Itt a gyorsasági. Igazi próbatétel.
+Egy gyors pillantás a pálya profiljára.
+Itt vagyunk ma. Remek útszakasz.
+A mai kihívás. Az autó, a körülmények, és maga az út.
+A gyorsasági. Sok változatosság van benne.
+Lássuk, mi vár a párosokra.
+Itt a térkép. Nézzétek, mennyi kanyar.
+A mai gyorsasági, teljes pompájában.
+Itt a pálya. Ismerni, tisztelni, megtámadni.
+
+## colour_studio | colour | normal
+Az éllovas ideje erősnek tűnik, de nem mondanám biztonságosnak.
+Ha ilyen kicsik a különbségek, minden kanyar számít.
+A nap végén mindig van néhány meglepetés a táblázatban.
+Szívesen látnám, ahogy valaki igazán megtámadja azt a legjobb időt.
+A leggyorsabbak azok, akik a legkevesebb apró hibát követik el.
+Nézzétek a különbségeket. Tizedek, nem másodpercek, a csúcson.
+Elég egyetlen nagy menet, és felfordul a táblázat.
+Kiváló idők vannak fent. Nehéz megverni őket.
+Minden egyetlen meneten múlik. Ez a daily szépsége.
+Szerintem a legjobb idő megverhető, ha valakinek van bátorsága.
+A kiegyensúlyozottság jó időt hoz. A bátorság a legjobb időt.
+A táblázat soha nem hazudik. Ezért olyan kegyetlen.
+Szoros. Nagyon szoros. Csodás nézni.
+Meglepődnétek, mennyi idő rejtőzik a fékezésekben.
+Egy tiszta menet többet ér, mint egy hősies, hibával.
+Van még idő, hogy valaki mindent felforgasson.
+Figyelném a későn rajtolókat. Látták az összes időt.
+Minden daily-nek megvan a maga története, és ez jó történet.
+Az első hármat szinte semmi sem választja el.
+Régóta csinálom ezt, és sosem lesz kevésbé izgalmas.
+Furcsa dolog a daily. Holnap minden kezdődik elölről.
+A jó versenyzők könnyűnek mutatják. Nem az.
+Ha én vezetnék, ma nagyon boldog lennék egy első tízes helyezéssel.
+
+## colour_intro | colour | normal
+Ez a pálya a ritmust jutalmazza. Ha az első kanyarok jól sikerülnek, minden folyik.
+Az elején óvatos lennék. Szűkebb, mint amilyennek látszik.
+A burkolat kicsit változik a pálya során. Figyelni kell a tapadásra.
+Itt türelem kell. Az időt a gyors részeken lehet megnyerni.
+Szerintem az autó jól illik ehhez a pályához. Gyorsnak kellene lennie.
+A leggyorsabbak azok lesznek, akik bátrak a bukkanókon.
+Elég hosszú ahhoz, hogy a koncentráció tényező legyen.
+Van néhány trükkös elágazás, ahol könnyű hibázni.
+Szerintem a daily-t a második felében nyerik meg.
+Tisztán a lassú részeken, és engedni a gyorsakon.
+Gyönyörű pálya, de harap, ha mohó leszel.
+A fékezések kényesek. Sok dőlésváltás.
+Láttam már ezt a pályát nagyon jó versenyzőket megfogni.
+Elszántság és pontosság. Ezt kéri ez a pálya.
+Ne vezessétek túl az elején. Hosszabb, mint gondolnátok.
+Karakteres pálya. Az egyik kedvencem.

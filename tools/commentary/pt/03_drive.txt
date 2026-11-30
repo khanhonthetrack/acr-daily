@@ -1,0 +1,164 @@
+# O carro acompanhado: a troca para ele, a linha de largada, a largada e os momentos normais da especial.
+
+## switch_car | lead | normal
+Vamos ver outro carro agora.
+Vamos para este, vamos ver como está.
+Vamos acompanhar esta dupla na especial.
+Pegamos outro carro agora.
+Trocamos para este. Tem muita coisa acontecendo lá fora.
+Vamos ver esta passagem.
+Para outra dupla, vamos ver o ritmo.
+Vamos alcançar este carro.
+E vamos com outro carro na especial.
+Outra dupla agora. Vamos ver do que é capaz.
+Vamos ver como este está indo.
+Levamos vocês para outro carro.
+Tem mais um na especial. Vamos olhar.
+Um carro novo para a gente. Fiquem à vontade.
+Bom, vamos acompanhar este um pouco.
+Vamos ver esta dupla em ação.
+Troca de carro. Vamos ver a velocidade aqui.
+Essa passagem pode ser interessante, vamos ver.
+Outro carro, mesma especial, mesma pressão. Vamos ver.
+Vamos ver este. Estou com um bom pressentimento.
+
+## start_line | lead | normal
+Na linha de largada. Respira fundo.
+Posicionados na largada, esperando o sinal.
+Na linha de largada. É agora que bate o nervosismo.
+Na largada. Toda daily começa aqui, com o coração disparado.
+Prontos na linha. Uma tentativa, nenhuma segunda chance.
+Esperando na largada. O navegador está com as notas prontas.
+Na linha, e a contagem regressiva já vem.
+Lá vamos nós, na largada. Giro lá em cima, concentração também.
+O carro está na linha. O que essa passagem vai trazer?
+Na linha de largada. O mais difícil é esperar.
+Na largada. Viseira baixada, pulso lá em cima.
+Na linha. Toda a preparação se resume a isso.
+Prontos para largar. Aposto que as mãos estão suando lá dentro.
+Na linha. O fiscal está fazendo a contagem.
+O giro sobe na linha. Quase lá.
+Na largada. Só falta uma coisa: a especial da vida.
+Na largada. Cinco, quatro, três, quase.
+Na linha. A calmaria antes da tempestade.
+
+## launch | lead | high
+E largou!
+Lá vão eles!
+E largou! Boa largada.
+Vamos lá, o cronômetro está correndo!
+Largada dada, e que largada forte.
+Saindo da linha!
+E entrando na especial!
+Vai, vai, vai! A passagem começou!
+E largou, limpinho na linha.
+Foi! O cronômetro está correndo agora.
+Uma largada linda, e lá vão eles.
+Saiu da linha e já foi atacando.
+Largada limpa. Agora começa o trabalho de verdade.
+E a especial está em andamento!
+Lá vai, pé embaixo.
+Lá vão eles! Entregando tudo desde o primeiro metro.
+Com um pouco de patinada na largada, e foi!
+Já! A daily começou para esta dupla.
+Bons reflexos na largada!
+Saiu, e subindo as marchas.
+Que largada!
+Tomara que este fique na estrada!
+
+## halfway | lead | normal
+Metade da especial.
+Chegamos na metade. Até agora, tudo bem.
+Na metade. A segunda metade é a complicada.
+Metade da especial. Pneus quentes, agora é hora de acelerar.
+Metade feita. Vão conseguir manter esse ritmo?
+Passou da metade, e continua acelerando.
+Na metade, e essa passagem continua viva.
+Entrando na segunda metade da especial.
+Metade! Nada ganho, mas nada perdido também.
+Metade feita. A outra metade não vai ser mais gentil.
+
+## final_km | lead | high
+No último quilômetro!
+O último quilômetro. Não joga tudo fora agora!
+Último quilômetro! Segura!
+A chegada está à vista. Quase lá.
+A reta final! Fica na estrada!
+O fim da especial. É aqui que o nervosismo pega.
+Último quilômetro! Hora da verdade!
+Quase! Só mais algumas curvas.
+A chegada não está longe. Não tira o pé!
+Último quilômetro, e essa passagem continua viva!
+Quase em casa! Concentração!
+O último quilômetro. Tudo ou nada.
+Quase na chegada. O navegador deve estar gritando as notas.
+Só mais algumas curvas. Calma!
+O fim está à vista. Corajoso, mas sem loucura.
+A linha de chegada está chamando!
+Último esforço! Tudo o que sobrou!
+
+## flat_out | lead | high
+Totalmente de pé embaixo aqui!
+Olha a velocidade! Que rápido!
+Pé no fundo, e o carro voa!
+Pé embaixo! As árvores viraram um borrão!
+Velocidade enorme aqui!
+Olha isso! Que ritmo!
+Uau, isso é rápido demais!
+Pé embaixo na última marcha! Sem aliviar!
+A velocidade aqui é inacreditável!
+Acelerador no fundo! O motor está cantando!
+Última marcha e zero medo!
+Pé embaixo na lombada! Coração na boca!
+Velocidade, velocidade, velocidade! Que trecho!
+Sem tirar o pé! Que coragem!
+O carro está nos trilhos, pé embaixo!
+
+## jump | lead | high
+Que pulo!
+Oh, eles estão voando!
+Decolou! Lindo!
+No ar! Sensacional!
+Que salto!
+Por cima! Olha isso!
+Salto enorme! E aterrissou reto!
+Rodas no ar! Adoro!
+Por cima da lombada e em órbita!
+Decolagem! E pouso suave!
+Olha! Totalmente no ar!
+Voando! A suspensão vai sentir essa!
+No ar na lombada! Espetacular!
+Uau, que altura!
+A torcida ia adorar!
+
+## hairpin | lead | normal
+Fecha aqui.
+Freada forte para essa.
+Uma curva lenta. Paciência.
+Freada grande para esse grampo.
+Um grampo fechado. Tem que virar o carro!
+Freada forte aqui.
+Reduzindo as marchas para essa.
+Contornando o grampo, e de volta ao acelerador.
+Fechada, fechada, fechada!
+Grampo! Gira o carro e sai!
+Uma curva lenta. Não chega rápido demais!
+Curva fechada. Freio de mão?
+
+## cam_heli | lead | normal
+Vamos ver do helicóptero.
+A vista de cima. Que especial!
+Do helicóptero agora. Dá para ver a estrada serpenteando lá longe.
+A imagem do helicóptero, e dá para ver como essa estrada é estreita.
+Do alto. Paisagens lindas, se der tempo de olhar.
+Vista aérea. O carro parece minúsculo lá embaixo.
+
+## cam_onboard | lead | normal
+Vamos a bordo.
+A bordo agora. Olha o trabalho no volante!
+Dentro do carro. Quanta coisa acontecendo lá dentro!
+Vamos de carona. Segura firme!
+A bordo, e dá para ver todo o trabalho que isso exige.
+Dentro do carro. Daqui a estrada vem muito rápido.
+A bordo. Olha essas mãos trabalhando!
+A câmera onboard. As notas do navegador não param nunca.

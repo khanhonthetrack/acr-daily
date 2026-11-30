@@ -1,0 +1,6162 @@
+[
+{
+"sid": "76561198031014585",
+"name": "uzuramcrae",
+"lines": {
+"join": "现在轮到{uzuramcrae|Oozoora McRae}。",
+"start": "{uzuramcrae|Oozoora McRae}已经来到起点。",
+"go": "{uzuramcrae|Oozoora McRae}出发了！",
+"finish": "{uzuramcrae|Oozoora McRae}冲过终点线！",
+"top": "今天领跑的是{uzuramcrae|Oozoora McRae}。"
+}
+},
+{
+"sid": "76561199185827165",
+"name": "EXR_Letar6000",
+"lines": {
+"join": "这是{EXR_Letar6000|Letar}，正在赛段上飞驰。",
+"start": "起点线上是{EXR_Letar6000|Letar}。",
+"go": "{EXR_Letar6000|Letar}，起步！",
+"finish": "{EXR_Letar6000|Letar}到达终点！",
+"top": "今天领跑的是{EXR_Letar6000|Letar}。"
+}
+},
+{
+"sid": "76561198323365120",
+"name": "SyakeBiscuit",
+"lines": {
+"join": "这是{SyakeBiscuit|Shah-keh Biscuit}，正在赛段上飞驰。",
+"start": "{SyakeBiscuit|Shah-keh Biscuit}正在等待发车。",
+"go": "{SyakeBiscuit|Shah-keh Biscuit}，起步！",
+"finish": "{SyakeBiscuit|Shah-keh Biscuit}冲过终点线！",
+"top": "今天排名第一的是{SyakeBiscuit|Shah-keh Biscuit}。"
+}
+},
+{
+"sid": "76561198964257534",
+"name": "VBR_tobol34",
+"lines": {
+"join": "我们来看{VBR_tobol34|Tobol}在赛段上的表现。",
+"start": "{VBR_tobol34|Tobol}已经来到起点。",
+"go": "{VBR_tobol34|Tobol}，起步！",
+"finish": "{VBR_tobol34|Tobol}到达终点！",
+"top": "{VBR_tobol34|Tobol}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198997089080",
+"name": "Serika",
+"lines": {
+"join": "镜头切换到{Serika|Serika}。",
+"start": "起点线上是{Serika|Serika}。",
+"go": "{Serika|Serika}出发了！",
+"finish": "{Serika|Serika}冲向终点！",
+"top": "今天领跑的是{Serika|Serika}。"
+}
+},
+{
+"sid": "76561198034704807",
+"name": "Blind",
+"lines": {
+"join": "看看{Blind|Blind}跑得怎么样。",
+"start": "{Blind|Blind}正在等待发车。",
+"go": "{Blind|Blind}出发了！",
+"finish": "{Blind|Blind}冲向终点！",
+"top": "今天排名第一的是{Blind|Blind}。"
+}
+},
+{
+"sid": "76561198071068562",
+"name": "EXR Katana375",
+"lines": {
+"join": "我们来看{EXR Katana375|Katana}在赛段上的表现。",
+"start": "起点线上是{EXR Katana375|Katana}。",
+"go": "{EXR Katana375|Katana}出发了！",
+"finish": "{EXR Katana375|Katana}冲过终点线！",
+"top": "今天领跑的是{EXR Katana375|Katana}。"
+}
+},
+{
+"sid": "76561198735361805",
+"name": "BVR_Tama64",
+"lines": {
+"join": "看看{BVR_Tama64|Tama}跑得怎么样。",
+"start": "{BVR_Tama64|Tama}已经来到起点。",
+"go": "{BVR_Tama64|Tama}出发了！",
+"finish": "{BVR_Tama64|Tama}冲过终点线！",
+"top": "{BVR_Tama64|Tama}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199519741420",
+"name": "oldtimer44",
+"lines": {
+"join": "我们来看{oldtimer44|Oldtimer}在赛段上的表现。",
+"start": "{oldtimer44|Oldtimer}已经来到起点。",
+"go": "{oldtimer44|Oldtimer}，起步！",
+"finish": "{oldtimer44|Oldtimer}冲向终点！",
+"top": "今天排名第一的是{oldtimer44|Oldtimer}。"
+}
+},
+{
+"sid": "76561197960985096",
+"name": "TMK-Rally",
+"lines": {
+"join": "镜头切换到{TMK-Rally|T M K Rally}。",
+"start": "{TMK-Rally|T M K Rally}正在等待发车。",
+"go": "{TMK-Rally|T M K Rally}出发了！",
+"finish": "{TMK-Rally|T M K Rally}到达终点！",
+"top": "今天领跑的是{TMK-Rally|T M K Rally}。"
+}
+},
+{
+"sid": "76561198047698741",
+"name": "LASA",
+"lines": {
+"join": "我们来看{LASA|Lasa}在赛段上的表现。",
+"start": "{LASA|Lasa}正在等待发车。",
+"go": "{LASA|Lasa}出发了！",
+"finish": "{LASA|Lasa}冲向终点！",
+"top": "今天领跑的是{LASA|Lasa}。"
+}
+},
+{
+"sid": "76561199789435005",
+"name": "VBR_Neneguez",
+"lines": {
+"join": "现在轮到{VBR_Neneguez|Neneguez}。",
+"start": "{VBR_Neneguez|Neneguez}已经来到起点。",
+"go": "{VBR_Neneguez|Neneguez}出发了！",
+"finish": "{VBR_Neneguez|Neneguez}冲向终点！",
+"top": "{VBR_Neneguez|Neneguez}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561197997459056",
+"name": "BarnaGyuri",
+"lines": {
+"join": "这是{BarnaGyuri|hu-HU:Barna Gyuri}，正在赛段上飞驰。",
+"start": "起点线上是{BarnaGyuri|hu-HU:Barna Gyuri}。",
+"go": "{BarnaGyuri|hu-HU:Barna Gyuri}冲出去了！",
+"finish": "{BarnaGyuri|hu-HU:Barna Gyuri}到达终点！",
+"top": "{BarnaGyuri|hu-HU:Barna Gyuri}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198314548726",
+"name": "Tetuo01",
+"lines": {
+"join": "这是{Tetuo01|Tetuo}，正在赛段上飞驰。",
+"start": "{Tetuo01|Tetuo}已经来到起点。",
+"go": "{Tetuo01|Tetuo}出发了！",
+"finish": "{Tetuo01|Tetuo}冲向终点！",
+"top": "{Tetuo01|Tetuo}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198074414187",
+"name": "SteamboatJoe",
+"lines": {
+"join": "我们来看{SteamboatJoe|Steamboat Joe}在赛段上的表现。",
+"start": "{SteamboatJoe|Steamboat Joe}已经来到起点。",
+"go": "{SteamboatJoe|Steamboat Joe}，起步！",
+"finish": "{SteamboatJoe|Steamboat Joe}到达终点！",
+"top": "今天领跑的是{SteamboatJoe|Steamboat Joe}。"
+}
+},
+{
+"sid": "76561198063825695",
+"name": "TNG-Thonylol",
+"lines": {
+"join": "这是{TNG-Thonylol|Tony Lol}，正在赛段上飞驰。",
+"start": "{TNG-Thonylol|Tony Lol}已经来到起点。",
+"go": "{TNG-Thonylol|Tony Lol}出发了！",
+"finish": "{TNG-Thonylol|Tony Lol}到达终点！",
+"top": "今天排名第一的是{TNG-Thonylol|Tony Lol}。"
+}
+},
+{
+"sid": "76561199138820139",
+"name": "Voksy",
+"lines": {
+"join": "我们来看{Voksy|Voksy}在赛段上的表现。",
+"start": "{Voksy|Voksy}正在等待发车。",
+"go": "{Voksy|Voksy}，起步！",
+"finish": "{Voksy|Voksy}冲过终点线！",
+"top": "今天要挑战的目标时间属于{Voksy|Voksy}。"
+}
+},
+{
+"sid": "76561198777684520",
+"name": "HUGUIS487",
+"lines": {
+"join": "镜头切换到{HUGUIS487|fr-FR:Huguis}。",
+"start": "起点线上是{HUGUIS487|fr-FR:Huguis}。",
+"go": "{HUGUIS487|fr-FR:Huguis}，起步！",
+"finish": "{HUGUIS487|fr-FR:Huguis}冲向终点！",
+"top": "{HUGUIS487|fr-FR:Huguis}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198255913602",
+"name": "Tommy",
+"lines": {
+"join": "镜头切换到{Tommy|Tommy}。",
+"start": "起点线上是{Tommy|Tommy}。",
+"go": "{Tommy|Tommy}出发了！",
+"finish": "{Tommy|Tommy}到达终点！",
+"top": "今天领跑的是{Tommy|Tommy}。"
+}
+},
+{
+"sid": "76561199807564833",
+"name": "Cowboyfromhill",
+"lines": {
+"join": "我们来看{Cowboyfromhill|Cowboy from Hill}在赛段上的表现。",
+"start": "{Cowboyfromhill|Cowboy from Hill}正在等待发车。",
+"go": "{Cowboyfromhill|Cowboy from Hill}出发了！",
+"finish": "{Cowboyfromhill|Cowboy from Hill}到达终点！",
+"top": "今天领跑的是{Cowboyfromhill|Cowboy from Hill}。"
+}
+},
+{
+"sid": "76561199361569419",
+"name": "curry  no luu",
+"lines": {
+"join": "现在轮到{curry  no luu|Curry no Roo}。",
+"start": "{curry  no luu|Curry no Roo}正在等待发车。",
+"go": "{curry  no luu|Curry no Roo}冲出去了！",
+"finish": "{curry  no luu|Curry no Roo}冲向终点！",
+"top": "今天领跑的是{curry  no luu|Curry no Roo}。"
+}
+},
+{
+"sid": "76561199190926134",
+"name": "YyY",
+"lines": {
+"join": "现在轮到{YyY|Triple Y}。",
+"start": "起点线上是{YyY|Triple Y}。",
+"go": "{YyY|Triple Y}，起步！",
+"finish": "{YyY|Triple Y}冲过终点线！",
+"top": "今天要挑战的目标时间属于{YyY|Triple Y}。"
+}
+},
+{
+"sid": "76561199673261049",
+"name": "smoky_quark7",
+"lines": {
+"join": "现在轮到{smoky_quark7|Smoky Quark}。",
+"start": "{smoky_quark7|Smoky Quark}正在等待发车。",
+"go": "{smoky_quark7|Smoky Quark}出发了！",
+"finish": "{smoky_quark7|Smoky Quark}到达终点！",
+"top": "今天排名第一的是{smoky_quark7|Smoky Quark}。"
+}
+},
+{
+"sid": "76561198824602794",
+"name": "zakiko531",
+"lines": {
+"join": "现在轮到{zakiko531|Zakiko}。",
+"start": "{zakiko531|Zakiko}已经来到起点。",
+"go": "{zakiko531|Zakiko}冲出去了！",
+"finish": "{zakiko531|Zakiko}冲过终点线！",
+"top": "{zakiko531|Zakiko}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199028956610",
+"name": "Giulio Turatti",
+"lines": {
+"join": "看看{Giulio Turatti|it-IT:Giulio Turatti}跑得怎么样。",
+"start": "{Giulio Turatti|it-IT:Giulio Turatti}正在等待发车。",
+"go": "{Giulio Turatti|it-IT:Giulio Turatti}冲出去了！",
+"finish": "{Giulio Turatti|it-IT:Giulio Turatti}冲向终点！",
+"top": "{Giulio Turatti|it-IT:Giulio Turatti}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198144955101",
+"name": "Midget-G",
+"lines": {
+"join": "看看{Midget-G|Midget G}跑得怎么样。",
+"start": "{Midget-G|Midget G}已经来到起点。",
+"go": "{Midget-G|Midget G}出发了！",
+"finish": "{Midget-G|Midget G}冲过终点线！",
+"top": "今天要挑战的目标时间属于{Midget-G|Midget G}。"
+}
+},
+{
+"sid": "76561198090536956",
+"name": "szatan1500",
+"lines": {
+"join": "我们来看{szatan1500|pl-PL:Szatan}在赛段上的表现。",
+"start": "起点线上是{szatan1500|pl-PL:Szatan}。",
+"go": "{szatan1500|pl-PL:Szatan}出发了！",
+"finish": "{szatan1500|pl-PL:Szatan}冲过终点线！",
+"top": "{szatan1500|pl-PL:Szatan}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561197974210733",
+"name": "Giacomo Benetti",
+"lines": {
+"join": "镜头切换到{Giacomo Benetti|it-IT:Giacomo Benetti}。",
+"start": "{Giacomo Benetti|it-IT:Giacomo Benetti}已经来到起点。",
+"go": "{Giacomo Benetti|it-IT:Giacomo Benetti}冲出去了！",
+"finish": "{Giacomo Benetti|it-IT:Giacomo Benetti}到达终点！",
+"top": "{Giacomo Benetti|it-IT:Giacomo Benetti}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198090110919",
+"name": "zebra_hun",
+"lines": {
+"join": "现在轮到{zebra_hun|Zebra Hun}。",
+"start": "{zebra_hun|Zebra Hun}已经来到起点。",
+"go": "{zebra_hun|Zebra Hun}出发了！",
+"finish": "{zebra_hun|Zebra Hun}冲过终点线！",
+"top": "今天领跑的是{zebra_hun|Zebra Hun}。"
+}
+},
+{
+"sid": "76561199038507760",
+"name": "Sota Ito",
+"lines": {
+"join": "镜头切换到{Sota Ito|Sota Ito}。",
+"start": "{Sota Ito|Sota Ito}正在等待发车。",
+"go": "{Sota Ito|Sota Ito}，起步！",
+"finish": "{Sota Ito|Sota Ito}冲过终点线！",
+"top": "今天领跑的是{Sota Ito|Sota Ito}。"
+}
+},
+{
+"sid": "76561198766612387",
+"name": "kouichikouichi777",
+"lines": {
+"join": "这是{kouichikouichi777|Koichi Koichi}，正在赛段上飞驰。",
+"start": "{kouichikouichi777|Koichi Koichi}正在等待发车。",
+"go": "{kouichikouichi777|Koichi Koichi}出发了！",
+"finish": "{kouichikouichi777|Koichi Koichi}冲向终点！",
+"top": "今天要挑战的目标时间属于{kouichikouichi777|Koichi Koichi}。"
+}
+},
+{
+"sid": "76561197997775133",
+"name": "Pierfrancesco Santacroce",
+"lines": {
+"join": "看看{Pierfrancesco Santacroce|it-IT:Pierfrancesco Santacroce}跑得怎么样。",
+"start": "{Pierfrancesco Santacroce|it-IT:Pierfrancesco Santacroce}正在等待发车。",
+"go": "{Pierfrancesco Santacroce|it-IT:Pierfrancesco Santacroce}冲出去了！",
+"finish": "{Pierfrancesco Santacroce|it-IT:Pierfrancesco Santacroce}到达终点！",
+"top": "今天要挑战的目标时间属于{Pierfrancesco Santacroce|it-IT:Pierfrancesco Santacroce}。"
+}
+},
+{
+"sid": "76561197997955131",
+"name": "Andrea Baldi",
+"lines": {
+"join": "这是{Andrea Baldi|it-IT:Andrea Baldi}，正在赛段上飞驰。",
+"start": "{Andrea Baldi|it-IT:Andrea Baldi}正在等待发车。",
+"go": "{Andrea Baldi|it-IT:Andrea Baldi}出发了！",
+"finish": "{Andrea Baldi|it-IT:Andrea Baldi}到达终点！",
+"top": "今天排名第一的是{Andrea Baldi|it-IT:Andrea Baldi}。"
+}
+},
+{
+"sid": "76561199563596512",
+"name": "Goliath",
+"lines": {
+"join": "看看{Goliath|Goliath}跑得怎么样。",
+"start": "{Goliath|Goliath}正在等待发车。",
+"go": "{Goliath|Goliath}冲出去了！",
+"finish": "{Goliath|Goliath}冲向终点！",
+"top": "今天排名第一的是{Goliath|Goliath}。"
+}
+},
+{
+"sid": "76561199466831821",
+"name": "DrivaDez",
+"lines": {
+"join": "我们来看{DrivaDez|Driva Dez}在赛段上的表现。",
+"start": "{DrivaDez|Driva Dez}已经来到起点。",
+"go": "{DrivaDez|Driva Dez}，起步！",
+"finish": "{DrivaDez|Driva Dez}冲向终点！",
+"top": "今天领跑的是{DrivaDez|Driva Dez}。"
+}
+},
+{
+"sid": "76561199568079619",
+"name": "keseso_SO",
+"lines": {
+"join": "看看{keseso_SO|Keseso}跑得怎么样。",
+"start": "起点线上是{keseso_SO|Keseso}。",
+"go": "{keseso_SO|Keseso}冲出去了！",
+"finish": "{keseso_SO|Keseso}到达终点！",
+"top": "今天排名第一的是{keseso_SO|Keseso}。"
+}
+},
+{
+"sid": "76561199429026660",
+"name": "ZZT_eremo33",
+"lines": {
+"join": "现在轮到{ZZT_eremo33|Eremo}。",
+"start": "起点线上是{ZZT_eremo33|Eremo}。",
+"go": "{ZZT_eremo33|Eremo}，起步！",
+"finish": "{ZZT_eremo33|Eremo}冲向终点！",
+"top": "{ZZT_eremo33|Eremo}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198072100950",
+"name": "Barjoland38",
+"lines": {
+"join": "这是{Barjoland38|fr-FR:Barjoland}，正在赛段上飞驰。",
+"start": "起点线上是{Barjoland38|fr-FR:Barjoland}。",
+"go": "{Barjoland38|fr-FR:Barjoland}冲出去了！",
+"finish": "{Barjoland38|fr-FR:Barjoland}冲过终点线！",
+"top": "今天排名第一的是{Barjoland38|fr-FR:Barjoland}。"
+}
+},
+{
+"sid": "76561198953238777",
+"name": "Sid_tom26",
+"lines": {
+"join": "我们来看{Sid_tom26|Sid Tom}在赛段上的表现。",
+"start": "起点线上是{Sid_tom26|Sid Tom}。",
+"go": "{Sid_tom26|Sid Tom}，起步！",
+"finish": "{Sid_tom26|Sid Tom}冲向终点！",
+"top": "今天排名第一的是{Sid_tom26|Sid Tom}。"
+}
+},
+{
+"sid": "76561197969261725",
+"name": "STAN  1974",
+"lines": {
+"join": "看看{STAN  1974|Stan}跑得怎么样。",
+"start": "{STAN  1974|Stan}正在等待发车。",
+"go": "{STAN  1974|Stan}冲出去了！",
+"finish": "{STAN  1974|Stan}冲过终点线！",
+"top": "今天领跑的是{STAN  1974|Stan}。"
+}
+},
+{
+"sid": "76561198729041808",
+"name": "vbr_Paul_Martin",
+"lines": {
+"join": "看看{vbr_Paul_Martin|Paul Martin}跑得怎么样。",
+"start": "{vbr_Paul_Martin|Paul Martin}已经来到起点。",
+"go": "{vbr_Paul_Martin|Paul Martin}，起步！",
+"finish": "{vbr_Paul_Martin|Paul Martin}冲过终点线！",
+"top": "今天要挑战的目标时间属于{vbr_Paul_Martin|Paul Martin}。"
+}
+},
+{
+"sid": "76561198015451492",
+"name": "Németh Roland",
+"lines": {
+"join": "这是{Németh Roland|hu-HU:Németh Roland}，正在赛段上飞驰。",
+"start": "{Németh Roland|hu-HU:Németh Roland}正在等待发车。",
+"go": "{Németh Roland|hu-HU:Németh Roland}出发了！",
+"finish": "{Németh Roland|hu-HU:Németh Roland}冲过终点线！",
+"top": "今天排名第一的是{Németh Roland|hu-HU:Németh Roland}。"
+}
+},
+{
+"sid": "76561198731336907",
+"name": "Alexandre.Peker",
+"lines": {
+"join": "这是{Alexandre.Peker|pt-BR:Alexandre Peker}，正在赛段上飞驰。",
+"start": "{Alexandre.Peker|pt-BR:Alexandre Peker}正在等待发车。",
+"go": "{Alexandre.Peker|pt-BR:Alexandre Peker}冲出去了！",
+"finish": "{Alexandre.Peker|pt-BR:Alexandre Peker}冲过终点线！",
+"top": "{Alexandre.Peker|pt-BR:Alexandre Peker}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199388281629",
+"name": "takeshshi",
+"lines": {
+"join": "我们来看{takeshshi|Takeshi}在赛段上的表现。",
+"start": "{takeshshi|Takeshi}已经来到起点。",
+"go": "{takeshshi|Takeshi}，起步！",
+"finish": "{takeshshi|Takeshi}冲过终点线！",
+"top": "今天排名第一的是{takeshshi|Takeshi}。"
+}
+},
+{
+"sid": "76561199750724372",
+"name": "LBRQuentin71",
+"lines": {
+"join": "镜头切换到{LBRQuentin71|fr-FR:Quentin}。",
+"start": "{LBRQuentin71|fr-FR:Quentin}正在等待发车。",
+"go": "{LBRQuentin71|fr-FR:Quentin}冲出去了！",
+"finish": "{LBRQuentin71|fr-FR:Quentin}冲向终点！",
+"top": "{LBRQuentin71|fr-FR:Quentin}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198183770511",
+"name": "Blloopy",
+"lines": {
+"join": "看看{Blloopy|Bloopy}跑得怎么样。",
+"start": "{Blloopy|Bloopy}已经来到起点。",
+"go": "{Blloopy|Bloopy}出发了！",
+"finish": "{Blloopy|Bloopy}冲向终点！",
+"top": "今天排名第一的是{Blloopy|Bloopy}。"
+}
+},
+{
+"sid": "76561198159290450",
+"name": "[GFnR] arizou_12",
+"lines": {
+"join": "镜头切换到{[GFnR] arizou_12|arizou}。",
+"start": "{[GFnR] arizou_12|arizou}正在等待发车。",
+"go": "{[GFnR] arizou_12|arizou}出发了！",
+"finish": "{[GFnR] arizou_12|arizou}冲过终点线！",
+"top": "今天领跑的是{[GFnR] arizou_12|arizou}。"
+}
+},
+{
+"sid": "76561198376369050",
+"name": "satosangokusi",
+"lines": {
+"join": "现在轮到{satosangokusi|Sato Sangokushi}。",
+"start": "起点线上是{satosangokusi|Sato Sangokushi}。",
+"go": "{satosangokusi|Sato Sangokushi}，起步！",
+"finish": "{satosangokusi|Sato Sangokushi}冲向终点！",
+"top": "今天领跑的是{satosangokusi|Sato Sangokushi}。"
+}
+},
+{
+"sid": "76561198020626017",
+"name": "S Tanaka",
+"lines": {
+"join": "看看{S Tanaka|S. Tanaka}跑得怎么样。",
+"start": "{S Tanaka|S. Tanaka}正在等待发车。",
+"go": "{S Tanaka|S. Tanaka}，起步！",
+"finish": "{S Tanaka|S. Tanaka}冲过终点线！",
+"top": "今天要挑战的目标时间属于{S Tanaka|S. Tanaka}。"
+}
+},
+{
+"sid": "76561198739274497",
+"name": "julian.modolo",
+"lines": {
+"join": "镜头切换到{julian.modolo|Julian Modolo}。",
+"start": "{julian.modolo|Julian Modolo}正在等待发车。",
+"go": "{julian.modolo|Julian Modolo}，起步！",
+"finish": "{julian.modolo|Julian Modolo}冲过终点线！",
+"top": "{julian.modolo|Julian Modolo}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198167031068",
+"name": "RuukuLada",
+"lines": {
+"join": "现在轮到{RuukuLada|Ruuku Lada}。",
+"start": "{RuukuLada|Ruuku Lada}正在等待发车。",
+"go": "{RuukuLada|Ruuku Lada}出发了！",
+"finish": "{RuukuLada|Ruuku Lada}到达终点！",
+"top": "今天领跑的是{RuukuLada|Ruuku Lada}。"
+}
+},
+{
+"sid": "76561199729518927",
+"name": "ayatech22",
+"lines": {
+"join": "现在轮到{ayatech22|ayatech}。",
+"start": "起点线上是{ayatech22|ayatech}。",
+"go": "{ayatech22|ayatech}，起步！",
+"finish": "{ayatech22|ayatech}到达终点！",
+"top": "{ayatech22|ayatech}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198000194129",
+"name": "Xyl [QC]",
+"lines": {
+"join": "我们来看{Xyl [QC]|Xyl}在赛段上的表现。",
+"start": "{Xyl [QC]|Xyl}正在等待发车。",
+"go": "{Xyl [QC]|Xyl}冲出去了！",
+"finish": "{Xyl [QC]|Xyl}冲过终点线！",
+"top": "今天要挑战的目标时间属于{Xyl [QC]|Xyl}。"
+}
+},
+{
+"sid": "76561198140193263",
+"name": "CudeiroGT",
+"lines": {
+"join": "镜头切换到{CudeiroGT|Cudeiro G T}。",
+"start": "{CudeiroGT|Cudeiro G T}已经来到起点。",
+"go": "{CudeiroGT|Cudeiro G T}冲出去了！",
+"finish": "{CudeiroGT|Cudeiro G T}冲过终点线！",
+"top": "今天领跑的是{CudeiroGT|Cudeiro G T}。"
+}
+},
+{
+"sid": "76561199073182983",
+"name": "TNG-OskarNo76",
+"lines": {
+"join": "我们来看{TNG-OskarNo76|Oskar No}在赛段上的表现。",
+"start": "起点线上是{TNG-OskarNo76|Oskar No}。",
+"go": "{TNG-OskarNo76|Oskar No}出发了！",
+"finish": "{TNG-OskarNo76|Oskar No}冲向终点！",
+"top": "今天领跑的是{TNG-OskarNo76|Oskar No}。"
+}
+},
+{
+"sid": "76561197995316060",
+"name": "Kimi Häkkinen",
+"lines": {
+"join": "看看{Kimi Häkkinen|fi-FI:Kimi Häkkinen}跑得怎么样。",
+"start": "{Kimi Häkkinen|fi-FI:Kimi Häkkinen}正在等待发车。",
+"go": "{Kimi Häkkinen|fi-FI:Kimi Häkkinen}冲出去了！",
+"finish": "{Kimi Häkkinen|fi-FI:Kimi Häkkinen}冲向终点！",
+"top": "今天排名第一的是{Kimi Häkkinen|fi-FI:Kimi Häkkinen}。"
+}
+},
+{
+"sid": "76561198402127315",
+"name": "VBR_KoLTJC",
+"lines": {
+"join": "这是{VBR_KoLTJC|Kolt J C}，正在赛段上飞驰。",
+"start": "{VBR_KoLTJC|Kolt J C}正在等待发车。",
+"go": "{VBR_KoLTJC|Kolt J C}冲出去了！",
+"finish": "{VBR_KoLTJC|Kolt J C}冲过终点线！",
+"top": "{VBR_KoLTJC|Kolt J C}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199251576474",
+"name": "patokiti",
+"lines": {
+"join": "现在轮到{patokiti|patokiti}。",
+"start": "{patokiti|patokiti}正在等待发车。",
+"go": "{patokiti|patokiti}冲出去了！",
+"finish": "{patokiti|patokiti}到达终点！",
+"top": "今天领跑的是{patokiti|patokiti}。"
+}
+},
+{
+"sid": "76561198089643136",
+"name": "Gand92",
+"lines": {
+"join": "镜头切换到{Gand92|Gand}。",
+"start": "{Gand92|Gand}已经来到起点。",
+"go": "{Gand92|Gand}出发了！",
+"finish": "{Gand92|Gand}冲过终点线！",
+"top": "今天排名第一的是{Gand92|Gand}。"
+}
+},
+{
+"sid": "76561198452729467",
+"name": "PRIME",
+"lines": {
+"join": "现在轮到{PRIME|Prime}。",
+"start": "{PRIME|Prime}已经来到起点。",
+"go": "{PRIME|Prime}出发了！",
+"finish": "{PRIME|Prime}冲过终点线！",
+"top": "今天领跑的是{PRIME|Prime}。"
+}
+},
+{
+"sid": "76561199128787761",
+"name": "Goblin racing",
+"lines": {
+"join": "我们来看{Goblin racing|Goblin Racing}在赛段上的表现。",
+"start": "{Goblin racing|Goblin Racing}已经来到起点。",
+"go": "{Goblin racing|Goblin Racing}冲出去了！",
+"finish": "{Goblin racing|Goblin Racing}冲过终点线！",
+"top": "今天排名第一的是{Goblin racing|Goblin Racing}。"
+}
+},
+{
+"sid": "76561197997546241",
+"name": "Timothy Mabbutt",
+"lines": {
+"join": "这是{Timothy Mabbutt|Timothy Mabbutt}，正在赛段上飞驰。",
+"start": "{Timothy Mabbutt|Timothy Mabbutt}已经来到起点。",
+"go": "{Timothy Mabbutt|Timothy Mabbutt}，起步！",
+"finish": "{Timothy Mabbutt|Timothy Mabbutt}冲向终点！",
+"top": "今天排名第一的是{Timothy Mabbutt|Timothy Mabbutt}。"
+}
+},
+{
+"sid": "76561197970933771",
+"name": "FumikA_IDO",
+"lines": {
+"join": "看看{FumikA_IDO|Fumika Ido}跑得怎么样。",
+"start": "{FumikA_IDO|Fumika Ido}已经来到起点。",
+"go": "{FumikA_IDO|Fumika Ido}，起步！",
+"finish": "{FumikA_IDO|Fumika Ido}到达终点！",
+"top": "今天要挑战的目标时间属于{FumikA_IDO|Fumika Ido}。"
+}
+},
+{
+"sid": "76561198015872176",
+"name": "Ghost",
+"lines": {
+"join": "现在轮到{Ghost|Ghost}。",
+"start": "起点线上是{Ghost|Ghost}。",
+"go": "{Ghost|Ghost}冲出去了！",
+"finish": "{Ghost|Ghost}冲向终点！",
+"top": "今天要挑战的目标时间属于{Ghost|Ghost}。"
+}
+},
+{
+"sid": "76561198015371725",
+"name": "fiston38",
+"lines": {
+"join": "我们来看{fiston38|fiston}在赛段上的表现。",
+"start": "{fiston38|fiston}正在等待发车。",
+"go": "{fiston38|fiston}冲出去了！",
+"finish": "{fiston38|fiston}冲过终点线！",
+"top": "今天排名第一的是{fiston38|fiston}。"
+}
+},
+{
+"sid": "76561197976677183",
+"name": "Coffeeholic",
+"lines": {
+"join": "现在轮到{Coffeeholic|Coffeeholic}。",
+"start": "起点线上是{Coffeeholic|Coffeeholic}。",
+"go": "{Coffeeholic|Coffeeholic}，起步！",
+"finish": "{Coffeeholic|Coffeeholic}冲过终点线！",
+"top": "今天领跑的是{Coffeeholic|Coffeeholic}。"
+}
+},
+{
+"sid": "76561198190161351",
+"name": "Rene",
+"lines": {
+"join": "这是{Rene|Rene}，正在赛段上飞驰。",
+"start": "{Rene|Rene}正在等待发车。",
+"go": "{Rene|Rene}，起步！",
+"finish": "{Rene|Rene}到达终点！",
+"top": "今天要挑战的目标时间属于{Rene|Rene}。"
+}
+},
+{
+"sid": "76561198004422706",
+"name": "OliN122",
+"lines": {
+"join": "现在轮到{OliN122|Olin}。",
+"start": "{OliN122|Olin}正在等待发车。",
+"go": "{OliN122|Olin}出发了！",
+"finish": "{OliN122|Olin}冲过终点线！",
+"top": "今天要挑战的目标时间属于{OliN122|Olin}。"
+}
+},
+{
+"sid": "76561198017877355",
+"name": "Tamás Buzás",
+"lines": {
+"join": "我们来看{Tamás Buzás|hu-HU:Tamás Buzás}在赛段上的表现。",
+"start": "{Tamás Buzás|hu-HU:Tamás Buzás}正在等待发车。",
+"go": "{Tamás Buzás|hu-HU:Tamás Buzás}出发了！",
+"finish": "{Tamás Buzás|hu-HU:Tamás Buzás}冲过终点线！",
+"top": "今天要挑战的目标时间属于{Tamás Buzás|hu-HU:Tamás Buzás}。"
+}
+},
+{
+"sid": "76561198109803622",
+"name": "Teo//",
+"lines": {
+"join": "看看{Teo//|Teo}跑得怎么样。",
+"start": "起点线上是{Teo//|Teo}。",
+"go": "{Teo//|Teo}，起步！",
+"finish": "{Teo//|Teo}到达终点！",
+"top": "今天排名第一的是{Teo//|Teo}。"
+}
+},
+{
+"sid": "76561198078950613",
+"name": "Harry",
+"lines": {
+"join": "我们来看{Harry|Harry}在赛段上的表现。",
+"start": "起点线上是{Harry|Harry}。",
+"go": "{Harry|Harry}，起步！",
+"finish": "{Harry|Harry}冲过终点线！",
+"top": "今天排名第一的是{Harry|Harry}。"
+}
+},
+{
+"sid": "76561198767935233",
+"name": "VBR_Antho34",
+"lines": {
+"join": "这是{VBR_Antho34|Antho}，正在赛段上飞驰。",
+"start": "{VBR_Antho34|Antho}已经来到起点。",
+"go": "{VBR_Antho34|Antho}，起步！",
+"finish": "{VBR_Antho34|Antho}到达终点！",
+"top": "{VBR_Antho34|Antho}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198168951872",
+"name": "Paya555",
+"lines": {
+"join": "我们来看{Paya555|Paya}在赛段上的表现。",
+"start": "{Paya555|Paya}已经来到起点。",
+"go": "{Paya555|Paya}，起步！",
+"finish": "{Paya555|Paya}到达终点！",
+"top": "今天排名第一的是{Paya555|Paya}。"
+}
+},
+{
+"sid": "76561198053574370",
+"name": "Ama-Terrace",
+"lines": {
+"join": "看看{Ama-Terrace|Ama Terrace}跑得怎么样。",
+"start": "起点线上是{Ama-Terrace|Ama Terrace}。",
+"go": "{Ama-Terrace|Ama Terrace}出发了！",
+"finish": "{Ama-Terrace|Ama Terrace}到达终点！",
+"top": "今天领跑的是{Ama-Terrace|Ama Terrace}。"
+}
+},
+{
+"sid": "76561198826207399",
+"name": "Gomafu",
+"lines": {
+"join": "看看{Gomafu|Gomafu}跑得怎么样。",
+"start": "起点线上是{Gomafu|Gomafu}。",
+"go": "{Gomafu|Gomafu}冲出去了！",
+"finish": "{Gomafu|Gomafu}冲向终点！",
+"top": "今天领跑的是{Gomafu|Gomafu}。"
+}
+},
+{
+"sid": "76561197997190053",
+"name": "GiGi Monticelli",
+"lines": {
+"join": "现在轮到{GiGi Monticelli|it-IT:Gigi Monticelli}。",
+"start": "{GiGi Monticelli|it-IT:Gigi Monticelli}已经来到起点。",
+"go": "{GiGi Monticelli|it-IT:Gigi Monticelli}冲出去了！",
+"finish": "{GiGi Monticelli|it-IT:Gigi Monticelli}冲过终点线！",
+"top": "今天排名第一的是{GiGi Monticelli|it-IT:Gigi Monticelli}。"
+}
+},
+{
+"sid": "76561199814950325",
+"name": "The_Rally_Rig",
+"lines": {
+"join": "镜头切换到{The_Rally_Rig|The Rally Rig}。",
+"start": "起点线上是{The_Rally_Rig|The Rally Rig}。",
+"go": "{The_Rally_Rig|The Rally Rig}冲出去了！",
+"finish": "{The_Rally_Rig|The Rally Rig}冲向终点！",
+"top": "今天要挑战的目标时间属于{The_Rally_Rig|The Rally Rig}。"
+}
+},
+{
+"sid": "76561198864093720",
+"name": "VBR_Antho67190",
+"lines": {
+"join": "看看{VBR_Antho67190|Antho}跑得怎么样。",
+"start": "{VBR_Antho67190|Antho}已经来到起点。",
+"go": "{VBR_Antho67190|Antho}，起步！",
+"finish": "{VBR_Antho67190|Antho}冲过终点线！",
+"top": "今天要挑战的目标时间属于{VBR_Antho67190|Antho}。"
+}
+},
+{
+"sid": "76561198022214413",
+"name": "[RFRO]jc026",
+"lines": {
+"join": "我们来看{[RFRO]jc026|J C}在赛段上的表现。",
+"start": "起点线上是{[RFRO]jc026|J C}。",
+"go": "{[RFRO]jc026|J C}，起步！",
+"finish": "{[RFRO]jc026|J C}冲向终点！",
+"top": "今天排名第一的是{[RFRO]jc026|J C}。"
+}
+},
+{
+"sid": "76561197983995005",
+"name": "Brian Hunter",
+"lines": {
+"join": "我们来看{Brian Hunter|Brian Hunter}在赛段上的表现。",
+"start": "{Brian Hunter|Brian Hunter}正在等待发车。",
+"go": "{Brian Hunter|Brian Hunter}，起步！",
+"finish": "{Brian Hunter|Brian Hunter}冲向终点！",
+"top": "今天排名第一的是{Brian Hunter|Brian Hunter}。"
+}
+},
+{
+"sid": "76561198773555781",
+"name": "Badeb974",
+"lines": {
+"join": "我们来看{Badeb974|Badeb}在赛段上的表现。",
+"start": "{Badeb974|Badeb}正在等待发车。",
+"go": "{Badeb974|Badeb}，起步！",
+"finish": "{Badeb974|Badeb}到达终点！",
+"top": "今天排名第一的是{Badeb974|Badeb}。"
+}
+},
+{
+"sid": "76561198226131168",
+"name": "Sander Moks",
+"lines": {
+"join": "我们来看{Sander Moks|Sander Moks}在赛段上的表现。",
+"start": "{Sander Moks|Sander Moks}已经来到起点。",
+"go": "{Sander Moks|Sander Moks}，起步！",
+"finish": "{Sander Moks|Sander Moks}冲过终点线！",
+"top": "今天排名第一的是{Sander Moks|Sander Moks}。"
+}
+},
+{
+"sid": "76561198052566730",
+"name": "WISH",
+"lines": {
+"join": "我们来看{WISH|Wish}在赛段上的表现。",
+"start": "起点线上是{WISH|Wish}。",
+"go": "{WISH|Wish}，起步！",
+"finish": "{WISH|Wish}冲向终点！",
+"top": "今天排名第一的是{WISH|Wish}。"
+}
+},
+{
+"sid": "76561198061503382",
+"name": "blah_walt",
+"lines": {
+"join": "我们来看{blah_walt|Blah Walt}在赛段上的表现。",
+"start": "起点线上是{blah_walt|Blah Walt}。",
+"go": "{blah_walt|Blah Walt}冲出去了！",
+"finish": "{blah_walt|Blah Walt}冲向终点！",
+"top": "今天要挑战的目标时间属于{blah_walt|Blah Walt}。"
+}
+},
+{
+"sid": "76561199126393640",
+"name": "J. Issalys",
+"lines": {
+"join": "这是{J. Issalys|fr-FR:J. Issalys}，正在赛段上飞驰。",
+"start": "{J. Issalys|fr-FR:J. Issalys}正在等待发车。",
+"go": "{J. Issalys|fr-FR:J. Issalys}，起步！",
+"finish": "{J. Issalys|fr-FR:J. Issalys}到达终点！",
+"top": "{J. Issalys|fr-FR:J. Issalys}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198068095540",
+"name": "InsideLine",
+"lines": {
+"join": "镜头切换到{InsideLine|Inside Line}。",
+"start": "起点线上是{InsideLine|Inside Line}。",
+"go": "{InsideLine|Inside Line}出发了！",
+"finish": "{InsideLine|Inside Line}冲向终点！",
+"top": "今天领跑的是{InsideLine|Inside Line}。"
+}
+},
+{
+"sid": "76561199387762968",
+"name": "loanstoller",
+"lines": {
+"join": "镜头切换到{loanstoller|loanstoller}。",
+"start": "起点线上是{loanstoller|loanstoller}。",
+"go": "{loanstoller|loanstoller}，起步！",
+"finish": "{loanstoller|loanstoller}冲过终点线！",
+"top": "今天要挑战的目标时间属于{loanstoller|loanstoller}。"
+}
+},
+{
+"sid": "76561199837074506",
+"name": "VBR-bullraza",
+"lines": {
+"join": "我们来看{VBR-bullraza|bullraza}在赛段上的表现。",
+"start": "起点线上是{VBR-bullraza|bullraza}。",
+"go": "{VBR-bullraza|bullraza}，起步！",
+"finish": "{VBR-bullraza|bullraza}冲过终点线！",
+"top": "今天要挑战的目标时间属于{VBR-bullraza|bullraza}。"
+}
+},
+{
+"sid": "76561198358381851",
+"name": "[旅ノ御灯] Ko Ikeda",
+"lines": {
+"join": "这是{[旅ノ御灯] Ko Ikeda|Ko Ikeda}，正在赛段上飞驰。",
+"start": "{[旅ノ御灯] Ko Ikeda|Ko Ikeda}已经来到起点。",
+"go": "{[旅ノ御灯] Ko Ikeda|Ko Ikeda}，起步！",
+"finish": "{[旅ノ御灯] Ko Ikeda|Ko Ikeda}到达终点！",
+"top": "今天排名第一的是{[旅ノ御灯] Ko Ikeda|Ko Ikeda}。"
+}
+},
+{
+"sid": "76561199843562981",
+"name": "Maciek81PL",
+"lines": {
+"join": "现在轮到{Maciek81PL|pl-PL:Maciek}。",
+"start": "起点线上是{Maciek81PL|pl-PL:Maciek}。",
+"go": "{Maciek81PL|pl-PL:Maciek}出发了！",
+"finish": "{Maciek81PL|pl-PL:Maciek}到达终点！",
+"top": "今天要挑战的目标时间属于{Maciek81PL|pl-PL:Maciek}。"
+}
+},
+{
+"sid": "76561198758640685",
+"name": "lacrobate39000",
+"lines": {
+"join": "我们来看{lacrobate39000|fr-FR:L'acrobate}在赛段上的表现。",
+"start": "起点线上是{lacrobate39000|fr-FR:L'acrobate}。",
+"go": "{lacrobate39000|fr-FR:L'acrobate}，起步！",
+"finish": "{lacrobate39000|fr-FR:L'acrobate}冲向终点！",
+"top": "{lacrobate39000|fr-FR:L'acrobate}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561197993069780",
+"name": "DISCO-INFERNO",
+"lines": {
+"join": "我们来看{DISCO-INFERNO|Disco Inferno}在赛段上的表现。",
+"start": "{DISCO-INFERNO|Disco Inferno}正在等待发车。",
+"go": "{DISCO-INFERNO|Disco Inferno}出发了！",
+"finish": "{DISCO-INFERNO|Disco Inferno}冲向终点！",
+"top": "{DISCO-INFERNO|Disco Inferno}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198085291075",
+"name": "Doktor.cz",
+"lines": {
+"join": "我们来看{Doktor.cz|Doktor C Z}在赛段上的表现。",
+"start": "{Doktor.cz|Doktor C Z}正在等待发车。",
+"go": "{Doktor.cz|Doktor C Z}冲出去了！",
+"finish": "{Doktor.cz|Doktor C Z}冲向终点！",
+"top": "{Doktor.cz|Doktor C Z}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198074799948",
+"name": "tiep4600",
+"lines": {
+"join": "镜头切换到{tiep4600|Tiep}。",
+"start": "{tiep4600|Tiep}正在等待发车。",
+"go": "{tiep4600|Tiep}冲出去了！",
+"finish": "{tiep4600|Tiep}到达终点！",
+"top": "今天领跑的是{tiep4600|Tiep}。"
+}
+},
+{
+"sid": "76561197990601992",
+"name": "mark9012",
+"lines": {
+"join": "我们来看{mark9012|Mark}在赛段上的表现。",
+"start": "起点线上是{mark9012|Mark}。",
+"go": "{mark9012|Mark}出发了！",
+"finish": "{mark9012|Mark}冲向终点！",
+"top": "今天领跑的是{mark9012|Mark}。"
+}
+},
+{
+"sid": "76561199586761016",
+"name": "tonyfab",
+"lines": {
+"join": "我们来看{tonyfab|tonyfab}在赛段上的表现。",
+"start": "起点线上是{tonyfab|tonyfab}。",
+"go": "{tonyfab|tonyfab}，起步！",
+"finish": "{tonyfab|tonyfab}冲向终点！",
+"top": "今天排名第一的是{tonyfab|tonyfab}。"
+}
+},
+{
+"sid": "76561198016603146",
+"name": "Pepea28",
+"lines": {
+"join": "看看{Pepea28|Pepea}跑得怎么样。",
+"start": "{Pepea28|Pepea}已经来到起点。",
+"go": "{Pepea28|Pepea}出发了！",
+"finish": "{Pepea28|Pepea}冲过终点线！",
+"top": "今天领跑的是{Pepea28|Pepea}。"
+}
+},
+{
+"sid": "76561198298518397",
+"name": "MSC-GRAZZZ12",
+"lines": {
+"join": "现在轮到{MSC-GRAZZZ12|Grazzz}。",
+"start": "{MSC-GRAZZZ12|Grazzz}已经来到起点。",
+"go": "{MSC-GRAZZZ12|Grazzz}出发了！",
+"finish": "{MSC-GRAZZZ12|Grazzz}冲向终点！",
+"top": "{MSC-GRAZZZ12|Grazzz}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561197985854882",
+"name": "DECANTER Romain",
+"lines": {
+"join": "现在轮到{DECANTER Romain|fr-FR:Decanter Romain}。",
+"start": "起点线上是{DECANTER Romain|fr-FR:Decanter Romain}。",
+"go": "{DECANTER Romain|fr-FR:Decanter Romain}，起步！",
+"finish": "{DECANTER Romain|fr-FR:Decanter Romain}到达终点！",
+"top": "{DECANTER Romain|fr-FR:Decanter Romain}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198335194511",
+"name": "pelican2a",
+"lines": {
+"join": "我们来看{pelican2a|Pelican}在赛段上的表现。",
+"start": "起点线上是{pelican2a|Pelican}。",
+"go": "{pelican2a|Pelican}冲出去了！",
+"finish": "{pelican2a|Pelican}冲向终点！",
+"top": "今天要挑战的目标时间属于{pelican2a|Pelican}。"
+}
+},
+{
+"sid": "76561199068006313",
+"name": "NISSARTRIDER",
+"lines": {
+"join": "镜头切换到{NISSARTRIDER|Nissart Rider}。",
+"start": "{NISSARTRIDER|Nissart Rider}已经来到起点。",
+"go": "{NISSARTRIDER|Nissart Rider}，起步！",
+"finish": "{NISSARTRIDER|Nissart Rider}冲向终点！",
+"top": "今天要挑战的目标时间属于{NISSARTRIDER|Nissart Rider}。"
+}
+},
+{
+"sid": "76561199491922427",
+"name": "alessandromattia872",
+"lines": {
+"join": "我们来看{alessandromattia872|it-IT:Alessandro Mattia}在赛段上的表现。",
+"start": "{alessandromattia872|it-IT:Alessandro Mattia}已经来到起点。",
+"go": "{alessandromattia872|it-IT:Alessandro Mattia}冲出去了！",
+"finish": "{alessandromattia872|it-IT:Alessandro Mattia}到达终点！",
+"top": "今天领跑的是{alessandromattia872|it-IT:Alessandro Mattia}。"
+}
+},
+{
+"sid": "76561198122436937",
+"name": "LuRtZ",
+"lines": {
+"join": "看看{LuRtZ|Lurtz}跑得怎么样。",
+"start": "{LuRtZ|Lurtz}正在等待发车。",
+"go": "{LuRtZ|Lurtz}出发了！",
+"finish": "{LuRtZ|Lurtz}冲向终点！",
+"top": "{LuRtZ|Lurtz}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199000462014",
+"name": "Gaspard Jallat",
+"lines": {
+"join": "现在轮到{Gaspard Jallat|fr-FR:Gaspard Jallat}。",
+"start": "{Gaspard Jallat|fr-FR:Gaspard Jallat}正在等待发车。",
+"go": "{Gaspard Jallat|fr-FR:Gaspard Jallat}，起步！",
+"finish": "{Gaspard Jallat|fr-FR:Gaspard Jallat}冲向终点！",
+"top": "今天要挑战的目标时间属于{Gaspard Jallat|fr-FR:Gaspard Jallat}。"
+}
+},
+{
+"sid": "76561199167551594",
+"name": "Clind5611",
+"lines": {
+"join": "这是{Clind5611|Clind}，正在赛段上飞驰。",
+"start": "{Clind5611|Clind}已经来到起点。",
+"go": "{Clind5611|Clind}冲出去了！",
+"finish": "{Clind5611|Clind}到达终点！",
+"top": "今天要挑战的目标时间属于{Clind5611|Clind}。"
+}
+},
+{
+"sid": "76561198067607893",
+"name": "H.Roias",
+"lines": {
+"join": "看看{H.Roias|pt-PT:H. Roias}跑得怎么样。",
+"start": "起点线上是{H.Roias|pt-PT:H. Roias}。",
+"go": "{H.Roias|pt-PT:H. Roias}出发了！",
+"finish": "{H.Roias|pt-PT:H. Roias}冲向终点！",
+"top": "{H.Roias|pt-PT:H. Roias}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199154253203",
+"name": "Benjamin Hemeret",
+"lines": {
+"join": "镜头切换到{Benjamin Hemeret|fr-FR:Benjamin Hemeret}。",
+"start": "{Benjamin Hemeret|fr-FR:Benjamin Hemeret}正在等待发车。",
+"go": "{Benjamin Hemeret|fr-FR:Benjamin Hemeret}冲出去了！",
+"finish": "{Benjamin Hemeret|fr-FR:Benjamin Hemeret}冲过终点线！",
+"top": "今天排名第一的是{Benjamin Hemeret|fr-FR:Benjamin Hemeret}。"
+}
+},
+{
+"sid": "76561198121597231",
+"name": "mustapha",
+"lines": {
+"join": "看看{mustapha|mustapha}跑得怎么样。",
+"start": "{mustapha|mustapha}已经来到起点。",
+"go": "{mustapha|mustapha}冲出去了！",
+"finish": "{mustapha|mustapha}到达终点！",
+"top": "今天要挑战的目标时间属于{mustapha|mustapha}。"
+}
+},
+{
+"sid": "76561198453241340",
+"name": "kei",
+"lines": {
+"join": "我们来看{kei|kei}在赛段上的表现。",
+"start": "{kei|kei}已经来到起点。",
+"go": "{kei|kei}，起步！",
+"finish": "{kei|kei}冲过终点线！",
+"top": "今天排名第一的是{kei|kei}。"
+}
+},
+{
+"sid": "76561199799322287",
+"name": "olivier.kopinski",
+"lines": {
+"join": "看看{olivier.kopinski|olivier kopinski}跑得怎么样。",
+"start": "{olivier.kopinski|olivier kopinski}已经来到起点。",
+"go": "{olivier.kopinski|olivier kopinski}出发了！",
+"finish": "{olivier.kopinski|olivier kopinski}冲过终点线！",
+"top": "今天排名第一的是{olivier.kopinski|olivier kopinski}。"
+}
+},
+{
+"sid": "76561197970395255",
+"name": "VBR_Calagan",
+"lines": {
+"join": "镜头切换到{VBR_Calagan|Calagan}。",
+"start": "起点线上是{VBR_Calagan|Calagan}。",
+"go": "{VBR_Calagan|Calagan}出发了！",
+"finish": "{VBR_Calagan|Calagan}到达终点！",
+"top": "{VBR_Calagan|Calagan}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198081772363",
+"name": "Khamûl",
+"lines": {
+"join": "现在轮到{Khamûl|Khamool}。",
+"start": "起点线上是{Khamûl|Khamool}。",
+"go": "{Khamûl|Khamool}，起步！",
+"finish": "{Khamûl|Khamool}到达终点！",
+"top": "今天排名第一的是{Khamûl|Khamool}。"
+}
+},
+{
+"sid": "76561198364476083",
+"name": "fbobula_",
+"lines": {
+"join": "看看{fbobula_|F Bobula}跑得怎么样。",
+"start": "{fbobula_|F Bobula}已经来到起点。",
+"go": "{fbobula_|F Bobula}，起步！",
+"finish": "{fbobula_|F Bobula}到达终点！",
+"top": "{fbobula_|F Bobula}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561197999196631",
+"name": "Marco Banti",
+"lines": {
+"join": "我们来看{Marco Banti|it-IT:Marco Banti}在赛段上的表现。",
+"start": "{Marco Banti|it-IT:Marco Banti}正在等待发车。",
+"go": "{Marco Banti|it-IT:Marco Banti}出发了！",
+"finish": "{Marco Banti|it-IT:Marco Banti}冲过终点线！",
+"top": "今天要挑战的目标时间属于{Marco Banti|it-IT:Marco Banti}。"
+}
+},
+{
+"sid": "76561198817277100",
+"name": "coolhwip",
+"lines": {
+"join": "现在轮到{coolhwip|Cool Whip}。",
+"start": "{coolhwip|Cool Whip}已经来到起点。",
+"go": "{coolhwip|Cool Whip}，起步！",
+"finish": "{coolhwip|Cool Whip}到达终点！",
+"top": "今天领跑的是{coolhwip|Cool Whip}。"
+}
+},
+{
+"sid": "76561199042008052",
+"name": "kaidashi",
+"lines": {
+"join": "这是{kaidashi|kaidashi}，正在赛段上飞驰。",
+"start": "{kaidashi|kaidashi}已经来到起点。",
+"go": "{kaidashi|kaidashi}，起步！",
+"finish": "{kaidashi|kaidashi}冲向终点！",
+"top": "今天排名第一的是{kaidashi|kaidashi}。"
+}
+},
+{
+"sid": "76561198071372659",
+"name": "KLIMAS Adrian",
+"lines": {
+"join": "看看{KLIMAS Adrian|pl-PL:Klimas Adrian}跑得怎么样。",
+"start": "{KLIMAS Adrian|pl-PL:Klimas Adrian}正在等待发车。",
+"go": "{KLIMAS Adrian|pl-PL:Klimas Adrian}出发了！",
+"finish": "{KLIMAS Adrian|pl-PL:Klimas Adrian}到达终点！",
+"top": "今天领跑的是{KLIMAS Adrian|pl-PL:Klimas Adrian}。"
+}
+},
+{
+"sid": "76561198405000823",
+"name": "VBR Leloup",
+"lines": {
+"join": "这是{VBR Leloup|fr-FR:Leloup}，正在赛段上飞驰。",
+"start": "{VBR Leloup|fr-FR:Leloup}已经来到起点。",
+"go": "{VBR Leloup|fr-FR:Leloup}，起步！",
+"finish": "{VBR Leloup|fr-FR:Leloup}冲向终点！",
+"top": "今天排名第一的是{VBR Leloup|fr-FR:Leloup}。"
+}
+},
+{
+"sid": "76561198259843943",
+"name": "SimRaceCokneyHerber",
+"lines": {
+"join": "现在轮到{SimRaceCokneyHerber|Sim Race Cockney Herber}。",
+"start": "{SimRaceCokneyHerber|Sim Race Cockney Herber}正在等待发车。",
+"go": "{SimRaceCokneyHerber|Sim Race Cockney Herber}，起步！",
+"finish": "{SimRaceCokneyHerber|Sim Race Cockney Herber}冲向终点！",
+"top": "今天要挑战的目标时间属于{SimRaceCokneyHerber|Sim Race Cockney Herber}。"
+}
+},
+{
+"sid": "76561199883520880",
+"name": "Rodrigo Plucinski",
+"lines": {
+"join": "看看{Rodrigo Plucinski|pt-BR:Rodrigo Plucinski}跑得怎么样。",
+"start": "{Rodrigo Plucinski|pt-BR:Rodrigo Plucinski}正在等待发车。",
+"go": "{Rodrigo Plucinski|pt-BR:Rodrigo Plucinski}出发了！",
+"finish": "{Rodrigo Plucinski|pt-BR:Rodrigo Plucinski}到达终点！",
+"top": "今天领跑的是{Rodrigo Plucinski|pt-BR:Rodrigo Plucinski}。"
+}
+},
+{
+"sid": "76561198405976205",
+"name": "CluTchh",
+"lines": {
+"join": "现在轮到{CluTchh|Clutch}。",
+"start": "{CluTchh|Clutch}已经来到起点。",
+"go": "{CluTchh|Clutch}出发了！",
+"finish": "{CluTchh|Clutch}冲向终点！",
+"top": "今天领跑的是{CluTchh|Clutch}。"
+}
+},
+{
+"sid": "76561198122932614",
+"name": "m. robi",
+"lines": {
+"join": "现在轮到{m. robi|M. Robi}。",
+"start": "{m. robi|M. Robi}已经来到起点。",
+"go": "{m. robi|M. Robi}，起步！",
+"finish": "{m. robi|M. Robi}冲向终点！",
+"top": "今天要挑战的目标时间属于{m. robi|M. Robi}。"
+}
+},
+{
+"sid": "76561198328007628",
+"name": "silky D",
+"lines": {
+"join": "看看{silky D|Silky D}跑得怎么样。",
+"start": "{silky D|Silky D}已经来到起点。",
+"go": "{silky D|Silky D}冲出去了！",
+"finish": "{silky D|Silky D}到达终点！",
+"top": "今天领跑的是{silky D|Silky D}。"
+}
+},
+{
+"sid": "76561199838960169",
+"name": "IlMazzu98",
+"lines": {
+"join": "镜头切换到{IlMazzu98|it-IT:Il Mazzu}。",
+"start": "{IlMazzu98|it-IT:Il Mazzu}正在等待发车。",
+"go": "{IlMazzu98|it-IT:Il Mazzu}出发了！",
+"finish": "{IlMazzu98|it-IT:Il Mazzu}冲过终点线！",
+"top": "今天领跑的是{IlMazzu98|it-IT:Il Mazzu}。"
+}
+},
+{
+"sid": "76561199085394024",
+"name": "GioGas_02",
+"lines": {
+"join": "我们来看{GioGas_02|it-IT:Gio Gas}在赛段上的表现。",
+"start": "{GioGas_02|it-IT:Gio Gas}已经来到起点。",
+"go": "{GioGas_02|it-IT:Gio Gas}，起步！",
+"finish": "{GioGas_02|it-IT:Gio Gas}冲过终点线！",
+"top": "今天要挑战的目标时间属于{GioGas_02|it-IT:Gio Gas}。"
+}
+},
+{
+"sid": "76561198085711400",
+"name": "Vincenzi Sébastien j",
+"lines": {
+"join": "看看{Vincenzi Sébastien j|fr-FR:Vincenzi Sébastien}跑得怎么样。",
+"start": "{Vincenzi Sébastien j|fr-FR:Vincenzi Sébastien}已经来到起点。",
+"go": "{Vincenzi Sébastien j|fr-FR:Vincenzi Sébastien}出发了！",
+"finish": "{Vincenzi Sébastien j|fr-FR:Vincenzi Sébastien}到达终点！",
+"top": "今天排名第一的是{Vincenzi Sébastien j|fr-FR:Vincenzi Sébastien}。"
+}
+},
+{
+"sid": "76561199126431346",
+"name": "joi",
+"lines": {
+"join": "镜头切换到{joi|joi}。",
+"start": "起点线上是{joi|joi}。",
+"go": "{joi|joi}冲出去了！",
+"finish": "{joi|joi}冲向终点！",
+"top": "今天要挑战的目标时间属于{joi|joi}。"
+}
+},
+{
+"sid": "76561198417221760",
+"name": "Lorenzo Runco",
+"lines": {
+"join": "现在轮到{Lorenzo Runco|it-IT:Lorenzo Runco}。",
+"start": "{Lorenzo Runco|it-IT:Lorenzo Runco}已经来到起点。",
+"go": "{Lorenzo Runco|it-IT:Lorenzo Runco}出发了！",
+"finish": "{Lorenzo Runco|it-IT:Lorenzo Runco}冲过终点线！",
+"top": "今天排名第一的是{Lorenzo Runco|it-IT:Lorenzo Runco}。"
+}
+},
+{
+"sid": "76561198074430474",
+"name": "mikeneko",
+"lines": {
+"join": "我们来看{mikeneko|mikeneko}在赛段上的表现。",
+"start": "{mikeneko|mikeneko}正在等待发车。",
+"go": "{mikeneko|mikeneko}，起步！",
+"finish": "{mikeneko|mikeneko}冲向终点！",
+"top": "今天要挑战的目标时间属于{mikeneko|mikeneko}。"
+}
+},
+{
+"sid": "76561198261999496",
+"name": "Stern",
+"lines": {
+"join": "这是{Stern|Stern}，正在赛段上飞驰。",
+"start": "{Stern|Stern}正在等待发车。",
+"go": "{Stern|Stern}出发了！",
+"finish": "{Stern|Stern}冲过终点线！",
+"top": "{Stern|Stern}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198135087374",
+"name": "bourgeois thomas",
+"lines": {
+"join": "我们来看{bourgeois thomas|fr-FR:Bourgeois Thomas}在赛段上的表现。",
+"start": "起点线上是{bourgeois thomas|fr-FR:Bourgeois Thomas}。",
+"go": "{bourgeois thomas|fr-FR:Bourgeois Thomas}出发了！",
+"finish": "{bourgeois thomas|fr-FR:Bourgeois Thomas}冲向终点！",
+"top": "{bourgeois thomas|fr-FR:Bourgeois Thomas}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199141924822",
+"name": "bert637",
+"lines": {
+"join": "看看{bert637|bert}跑得怎么样。",
+"start": "{bert637|bert}正在等待发车。",
+"go": "{bert637|bert}冲出去了！",
+"finish": "{bert637|bert}到达终点！",
+"top": "今天领跑的是{bert637|bert}。"
+}
+},
+{
+"sid": "76561198044112048",
+"name": "RedHotRider",
+"lines": {
+"join": "现在轮到{RedHotRider|Red Hot Rider}。",
+"start": "{RedHotRider|Red Hot Rider}已经来到起点。",
+"go": "{RedHotRider|Red Hot Rider}，起步！",
+"finish": "{RedHotRider|Red Hot Rider}到达终点！",
+"top": "{RedHotRider|Red Hot Rider}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198735316114",
+"name": "teoberga",
+"lines": {
+"join": "现在轮到{teoberga|teoberga}。",
+"start": "{teoberga|teoberga}正在等待发车。",
+"go": "{teoberga|teoberga}，起步！",
+"finish": "{teoberga|teoberga}到达终点！",
+"top": "{teoberga|teoberga}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198994282072",
+"name": "YoungHellion21",
+"lines": {
+"join": "这是{YoungHellion21|Young Hellion}，正在赛段上飞驰。",
+"start": "{YoungHellion21|Young Hellion}已经来到起点。",
+"go": "{YoungHellion21|Young Hellion}，起步！",
+"finish": "{YoungHellion21|Young Hellion}冲过终点线！",
+"top": "今天要挑战的目标时间属于{YoungHellion21|Young Hellion}。"
+}
+},
+{
+"sid": "76561198313149667",
+"name": "kori",
+"lines": {
+"join": "看看{kori|kori}跑得怎么样。",
+"start": "{kori|kori}正在等待发车。",
+"go": "{kori|kori}，起步！",
+"finish": "{kori|kori}冲向终点！",
+"top": "今天要挑战的目标时间属于{kori|kori}。"
+}
+},
+{
+"sid": "76561198372936101",
+"name": "Rafael Lazzarotto",
+"lines": {
+"join": "我们来看{Rafael Lazzarotto|pt-BR:Rafael Lazzarotto}在赛段上的表现。",
+"start": "起点线上是{Rafael Lazzarotto|pt-BR:Rafael Lazzarotto}。",
+"go": "{Rafael Lazzarotto|pt-BR:Rafael Lazzarotto}，起步！",
+"finish": "{Rafael Lazzarotto|pt-BR:Rafael Lazzarotto}冲过终点线！",
+"top": "{Rafael Lazzarotto|pt-BR:Rafael Lazzarotto}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561197985681432",
+"name": "mag1k",
+"lines": {
+"join": "镜头切换到{mag1k|magik}。",
+"start": "起点线上是{mag1k|magik}。",
+"go": "{mag1k|magik}出发了！",
+"finish": "{mag1k|magik}冲向终点！",
+"top": "今天领跑的是{mag1k|magik}。"
+}
+},
+{
+"sid": "76561199233081049",
+"name": "RicKiKi",
+"lines": {
+"join": "这是{RicKiKi|Rickiki}，正在赛段上飞驰。",
+"start": "{RicKiKi|Rickiki}已经来到起点。",
+"go": "{RicKiKi|Rickiki}出发了！",
+"finish": "{RicKiKi|Rickiki}到达终点！",
+"top": "{RicKiKi|Rickiki}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198697817730",
+"name": "DrivaLez",
+"lines": {
+"join": "镜头切换到{DrivaLez|Driva Lez}。",
+"start": "{DrivaLez|Driva Lez}已经来到起点。",
+"go": "{DrivaLez|Driva Lez}，起步！",
+"finish": "{DrivaLez|Driva Lez}冲向终点！",
+"top": "{DrivaLez|Driva Lez}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198400903153",
+"name": "ryo67chevelle",
+"lines": {
+"join": "现在轮到{ryo67chevelle|Ryo Chevelle}。",
+"start": "{ryo67chevelle|Ryo Chevelle}已经来到起点。",
+"go": "{ryo67chevelle|Ryo Chevelle}，起步！",
+"finish": "{ryo67chevelle|Ryo Chevelle}到达终点！",
+"top": "今天排名第一的是{ryo67chevelle|Ryo Chevelle}。"
+}
+},
+{
+"sid": "76561199385200458",
+"name": "atm09wr",
+"lines": {
+"join": "我们来看{atm09wr|A T M W R}在赛段上的表现。",
+"start": "{atm09wr|A T M W R}已经来到起点。",
+"go": "{atm09wr|A T M W R}冲出去了！",
+"finish": "{atm09wr|A T M W R}冲过终点线！",
+"top": "今天领跑的是{atm09wr|A T M W R}。"
+}
+},
+{
+"sid": "76561198798113462",
+"name": "Hexazor",
+"lines": {
+"join": "我们来看{Hexazor|Hexazor}在赛段上的表现。",
+"start": "起点线上是{Hexazor|Hexazor}。",
+"go": "{Hexazor|Hexazor}，起步！",
+"finish": "{Hexazor|Hexazor}到达终点！",
+"top": "今天领跑的是{Hexazor|Hexazor}。"
+}
+},
+{
+"sid": "76561198003919629",
+"name": "VectorXB",
+"lines": {
+"join": "这是{VectorXB|Vector X B}，正在赛段上飞驰。",
+"start": "{VectorXB|Vector X B}已经来到起点。",
+"go": "{VectorXB|Vector X B}出发了！",
+"finish": "{VectorXB|Vector X B}到达终点！",
+"top": "今天排名第一的是{VectorXB|Vector X B}。"
+}
+},
+{
+"sid": "76561198044757228",
+"name": "Guldl",
+"lines": {
+"join": "这是{Guldl|Guldl}，正在赛段上飞驰。",
+"start": "{Guldl|Guldl}正在等待发车。",
+"go": "{Guldl|Guldl}冲出去了！",
+"finish": "{Guldl|Guldl}到达终点！",
+"top": "今天要挑战的目标时间属于{Guldl|Guldl}。"
+}
+},
+{
+"sid": "76561199557732380",
+"name": "Syl70",
+"lines": {
+"join": "这是{Syl70|Syl}，正在赛段上飞驰。",
+"start": "起点线上是{Syl70|Syl}。",
+"go": "{Syl70|Syl}出发了！",
+"finish": "{Syl70|Syl}到达终点！",
+"top": "今天领跑的是{Syl70|Syl}。"
+}
+},
+{
+"sid": "76561198447107410",
+"name": "ZZT_aimenen",
+"lines": {
+"join": "现在轮到{ZZT_aimenen|aimenen}。",
+"start": "{ZZT_aimenen|aimenen}已经来到起点。",
+"go": "{ZZT_aimenen|aimenen}冲出去了！",
+"finish": "{ZZT_aimenen|aimenen}冲向终点！",
+"top": "{ZZT_aimenen|aimenen}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561197960545023",
+"name": "NoX",
+"lines": {
+"join": "这是{NoX|Nox}，正在赛段上飞驰。",
+"start": "{NoX|Nox}已经来到起点。",
+"go": "{NoX|Nox}冲出去了！",
+"finish": "{NoX|Nox}到达终点！",
+"top": "今天要挑战的目标时间属于{NoX|Nox}。"
+}
+},
+{
+"sid": "76561198768650876",
+"name": "shima_hide7011",
+"lines": {
+"join": "看看{shima_hide7011|shima hide}跑得怎么样。",
+"start": "{shima_hide7011|shima hide}已经来到起点。",
+"go": "{shima_hide7011|shima hide}冲出去了！",
+"finish": "{shima_hide7011|shima hide}到达终点！",
+"top": "今天领跑的是{shima_hide7011|shima hide}。"
+}
+},
+{
+"sid": "76561198332376691",
+"name": "rex-ty",
+"lines": {
+"join": "看看{rex-ty|rex ty}跑得怎么样。",
+"start": "起点线上是{rex-ty|rex ty}。",
+"go": "{rex-ty|rex ty}冲出去了！",
+"finish": "{rex-ty|rex ty}到达终点！",
+"top": "今天排名第一的是{rex-ty|rex ty}。"
+}
+},
+{
+"sid": "76561198068749301",
+"name": "kakou",
+"lines": {
+"join": "我们来看{kakou|kakou}在赛段上的表现。",
+"start": "{kakou|kakou}正在等待发车。",
+"go": "{kakou|kakou}冲出去了！",
+"finish": "{kakou|kakou}冲向终点！",
+"top": "今天要挑战的目标时间属于{kakou|kakou}。"
+}
+},
+{
+"sid": "76561198951831402",
+"name": "Rayfassler9003",
+"lines": {
+"join": "我们来看{Rayfassler9003|Rayfassler}在赛段上的表现。",
+"start": "起点线上是{Rayfassler9003|Rayfassler}。",
+"go": "{Rayfassler9003|Rayfassler}出发了！",
+"finish": "{Rayfassler9003|Rayfassler}冲向终点！",
+"top": "{Rayfassler9003|Rayfassler}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198689489139",
+"name": "Peujas",
+"lines": {
+"join": "我们来看{Peujas|Peujas}在赛段上的表现。",
+"start": "起点线上是{Peujas|Peujas}。",
+"go": "{Peujas|Peujas}出发了！",
+"finish": "{Peujas|Peujas}到达终点！",
+"top": "今天领跑的是{Peujas|Peujas}。"
+}
+},
+{
+"sid": "76561198022741281",
+"name": "capic",
+"lines": {
+"join": "我们来看{capic|capic}在赛段上的表现。",
+"start": "起点线上是{capic|capic}。",
+"go": "{capic|capic}，起步！",
+"finish": "{capic|capic}到达终点！",
+"top": "{capic|capic}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199088187350",
+"name": "sarumatu1135",
+"lines": {
+"join": "现在轮到{sarumatu1135|sarumatu}。",
+"start": "起点线上是{sarumatu1135|sarumatu}。",
+"go": "{sarumatu1135|sarumatu}，起步！",
+"finish": "{sarumatu1135|sarumatu}冲过终点线！",
+"top": "今天排名第一的是{sarumatu1135|sarumatu}。"
+}
+},
+{
+"sid": "76561198134284699",
+"name": "dUNDI✌",
+"lines": {
+"join": "这是{dUNDI✌|Dundi}，正在赛段上飞驰。",
+"start": "起点线上是{dUNDI✌|Dundi}。",
+"go": "{dUNDI✌|Dundi}，起步！",
+"finish": "{dUNDI✌|Dundi}冲过终点线！",
+"top": "今天领跑的是{dUNDI✌|Dundi}。"
+}
+},
+{
+"sid": "76561198739470136",
+"name": "G_bonnefis",
+"lines": {
+"join": "镜头切换到{G_bonnefis|fr-FR:G. Bonnefis}。",
+"start": "{G_bonnefis|fr-FR:G. Bonnefis}已经来到起点。",
+"go": "{G_bonnefis|fr-FR:G. Bonnefis}出发了！",
+"finish": "{G_bonnefis|fr-FR:G. Bonnefis}冲过终点线！",
+"top": "今天领跑的是{G_bonnefis|fr-FR:G. Bonnefis}。"
+}
+},
+{
+"sid": "76561198055010506",
+"name": "DK5",
+"lines": {
+"join": "我们来看{DK5|D K Five}在赛段上的表现。",
+"start": "起点线上是{DK5|D K Five}。",
+"go": "{DK5|D K Five}，起步！",
+"finish": "{DK5|D K Five}冲过终点线！",
+"top": "今天排名第一的是{DK5|D K Five}。"
+}
+},
+{
+"sid": "76561198033416665",
+"name": "TRUMAN=>",
+"lines": {
+"join": "现在轮到{TRUMAN=>|Truman}。",
+"start": "{TRUMAN=>|Truman}已经来到起点。",
+"go": "{TRUMAN=>|Truman}，起步！",
+"finish": "{TRUMAN=>|Truman}到达终点！",
+"top": "{TRUMAN=>|Truman}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198018321638",
+"name": "llienzo",
+"lines": {
+"join": "我们来看{llienzo|Lienzo}在赛段上的表现。",
+"start": "{llienzo|Lienzo}正在等待发车。",
+"go": "{llienzo|Lienzo}出发了！",
+"finish": "{llienzo|Lienzo}冲过终点线！",
+"top": "今天排名第一的是{llienzo|Lienzo}。"
+}
+},
+{
+"sid": "76561198001191313",
+"name": "brochloroflight",
+"lines": {
+"join": "镜头切换到{brochloroflight|Bro Chloro Flight}。",
+"start": "起点线上是{brochloroflight|Bro Chloro Flight}。",
+"go": "{brochloroflight|Bro Chloro Flight}，起步！",
+"finish": "{brochloroflight|Bro Chloro Flight}到达终点！",
+"top": "今天要挑战的目标时间属于{brochloroflight|Bro Chloro Flight}。"
+}
+},
+{
+"sid": "76561199082669027",
+"name": "TNG.henka.andersson",
+"lines": {
+"join": "现在轮到{TNG.henka.andersson|sv-SE:Henka Andersson}。",
+"start": "起点线上是{TNG.henka.andersson|sv-SE:Henka Andersson}。",
+"go": "{TNG.henka.andersson|sv-SE:Henka Andersson}冲出去了！",
+"finish": "{TNG.henka.andersson|sv-SE:Henka Andersson}冲过终点线！",
+"top": "{TNG.henka.andersson|sv-SE:Henka Andersson}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199154889081",
+"name": "XxシロネxX",
+"lines": {
+"join": "看看{XxシロネxX|Shirone}跑得怎么样。",
+"start": "起点线上是{XxシロネxX|Shirone}。",
+"go": "{XxシロネxX|Shirone}出发了！",
+"finish": "{XxシロネxX|Shirone}冲过终点线！",
+"top": "今天领跑的是{XxシロネxX|Shirone}。"
+}
+},
+{
+"sid": "76561198405538393",
+"name": "Domi64330",
+"lines": {
+"join": "这是{Domi64330|Domi}，正在赛段上飞驰。",
+"start": "{Domi64330|Domi}正在等待发车。",
+"go": "{Domi64330|Domi}出发了！",
+"finish": "{Domi64330|Domi}冲过终点线！",
+"top": "今天要挑战的目标时间属于{Domi64330|Domi}。"
+}
+},
+{
+"sid": "76561199188403675",
+"name": "Alessandro Bravi",
+"lines": {
+"join": "镜头切换到{Alessandro Bravi|it-IT:Alessandro Bravi}。",
+"start": "{Alessandro Bravi|it-IT:Alessandro Bravi}已经来到起点。",
+"go": "{Alessandro Bravi|it-IT:Alessandro Bravi}出发了！",
+"finish": "{Alessandro Bravi|it-IT:Alessandro Bravi}到达终点！",
+"top": "{Alessandro Bravi|it-IT:Alessandro Bravi}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198194030971",
+"name": "Giuseppe Ricci",
+"lines": {
+"join": "看看{Giuseppe Ricci|it-IT:Giuseppe Ricci}跑得怎么样。",
+"start": "{Giuseppe Ricci|it-IT:Giuseppe Ricci}已经来到起点。",
+"go": "{Giuseppe Ricci|it-IT:Giuseppe Ricci}，起步！",
+"finish": "{Giuseppe Ricci|it-IT:Giuseppe Ricci}冲过终点线！",
+"top": "今天要挑战的目标时间属于{Giuseppe Ricci|it-IT:Giuseppe Ricci}。"
+}
+},
+{
+"sid": "76561198042297448",
+"name": "lafollyfamily",
+"lines": {
+"join": "这是{lafollyfamily|lafollyfamily}，正在赛段上飞驰。",
+"start": "起点线上是{lafollyfamily|lafollyfamily}。",
+"go": "{lafollyfamily|lafollyfamily}出发了！",
+"finish": "{lafollyfamily|lafollyfamily}冲过终点线！",
+"top": "今天领跑的是{lafollyfamily|lafollyfamily}。"
+}
+},
+{
+"sid": "76561198087666699",
+"name": "Rotary Pop",
+"lines": {
+"join": "看看{Rotary Pop|Rotary Pop}跑得怎么样。",
+"start": "起点线上是{Rotary Pop|Rotary Pop}。",
+"go": "{Rotary Pop|Rotary Pop}出发了！",
+"finish": "{Rotary Pop|Rotary Pop}冲过终点线！",
+"top": "今天要挑战的目标时间属于{Rotary Pop|Rotary Pop}。"
+}
+},
+{
+"sid": "76561198336555807",
+"name": "blackjack04",
+"lines": {
+"join": "这是{blackjack04|blackjack}，正在赛段上飞驰。",
+"start": "起点线上是{blackjack04|blackjack}。",
+"go": "{blackjack04|blackjack}冲出去了！",
+"finish": "{blackjack04|blackjack}冲过终点线！",
+"top": "今天排名第一的是{blackjack04|blackjack}。"
+}
+},
+{
+"sid": "76561199476107351",
+"name": "ats",
+"lines": {
+"join": "这是{ats|ats}，正在赛段上飞驰。",
+"start": "{ats|ats}已经来到起点。",
+"go": "{ats|ats}冲出去了！",
+"finish": "{ats|ats}冲过终点线！",
+"top": "今天领跑的是{ats|ats}。"
+}
+},
+{
+"sid": "76561197979222233",
+"name": "FataL78",
+"lines": {
+"join": "镜头切换到{FataL78|Fatal}。",
+"start": "起点线上是{FataL78|Fatal}。",
+"go": "{FataL78|Fatal}出发了！",
+"finish": "{FataL78|Fatal}冲向终点！",
+"top": "今天要挑战的目标时间属于{FataL78|Fatal}。"
+}
+},
+{
+"sid": "76561198118887556",
+"name": "TooSpooki",
+"lines": {
+"join": "我们来看{TooSpooki|Too Spooky}在赛段上的表现。",
+"start": "{TooSpooki|Too Spooky}正在等待发车。",
+"go": "{TooSpooki|Too Spooky}出发了！",
+"finish": "{TooSpooki|Too Spooky}冲向终点！",
+"top": "今天领跑的是{TooSpooki|Too Spooky}。"
+}
+},
+{
+"sid": "76561198158872779",
+"name": "blackbern66",
+"lines": {
+"join": "现在轮到{blackbern66|blackbern}。",
+"start": "{blackbern66|blackbern}已经来到起点。",
+"go": "{blackbern66|blackbern}冲出去了！",
+"finish": "{blackbern66|blackbern}冲过终点线！",
+"top": "{blackbern66|blackbern}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198101755235",
+"name": "sbrdn",
+"lines": {
+"join": "看看{sbrdn|S B R D N}跑得怎么样。",
+"start": "{sbrdn|S B R D N}正在等待发车。",
+"go": "{sbrdn|S B R D N}冲出去了！",
+"finish": "{sbrdn|S B R D N}冲过终点线！",
+"top": "{sbrdn|S B R D N}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199387718436",
+"name": "i13791",
+"lines": {
+"join": "现在轮到{i13791|i}。",
+"start": "起点线上是{i13791|i}。",
+"go": "{i13791|i}，起步！",
+"finish": "{i13791|i}冲向终点！",
+"top": "今天要挑战的目标时间属于{i13791|i}。"
+}
+},
+{
+"sid": "76561198796471594",
+"name": "Keenny",
+"lines": {
+"join": "现在轮到{Keenny|Keenny}。",
+"start": "起点线上是{Keenny|Keenny}。",
+"go": "{Keenny|Keenny}，起步！",
+"finish": "{Keenny|Keenny}冲过终点线！",
+"top": "今天要挑战的目标时间属于{Keenny|Keenny}。"
+}
+},
+{
+"sid": "76561198116305213",
+"name": "jjcob",
+"lines": {
+"join": "现在轮到{jjcob|Jay Cob}。",
+"start": "{jjcob|Jay Cob}已经来到起点。",
+"go": "{jjcob|Jay Cob}，起步！",
+"finish": "{jjcob|Jay Cob}冲过终点线！",
+"top": "今天要挑战的目标时间属于{jjcob|Jay Cob}。"
+}
+},
+{
+"sid": "76561198035335383",
+"name": "rallyman92",
+"lines": {
+"join": "看看{rallyman92|rallyman}跑得怎么样。",
+"start": "起点线上是{rallyman92|rallyman}。",
+"go": "{rallyman92|rallyman}，起步！",
+"finish": "{rallyman92|rallyman}到达终点！",
+"top": "{rallyman92|rallyman}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199585303418",
+"name": "だ",
+"lines": {
+"join": "我们来看{だ|Da}在赛段上的表现。",
+"start": "{だ|Da}正在等待发车。",
+"go": "{だ|Da}出发了！",
+"finish": "{だ|Da}到达终点！",
+"top": "今天排名第一的是{だ|Da}。"
+}
+},
+{
+"sid": "76561198257582832",
+"name": "Szőcs Szilárd",
+"lines": {
+"join": "现在轮到{Szőcs Szilárd|hu-HU:Szőcs Szilárd}。",
+"start": "起点线上是{Szőcs Szilárd|hu-HU:Szőcs Szilárd}。",
+"go": "{Szőcs Szilárd|hu-HU:Szőcs Szilárd}出发了！",
+"finish": "{Szőcs Szilárd|hu-HU:Szőcs Szilárd}到达终点！",
+"top": "{Szőcs Szilárd|hu-HU:Szőcs Szilárd}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198092970571",
+"name": "ukki999",
+"lines": {
+"join": "镜头切换到{ukki999|ukki}。",
+"start": "起点线上是{ukki999|ukki}。",
+"go": "{ukki999|ukki}冲出去了！",
+"finish": "{ukki999|ukki}到达终点！",
+"top": "{ukki999|ukki}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198273581348",
+"name": "TNG-AndreasEvoIX",
+"lines": {
+"join": "镜头切换到{TNG-AndreasEvoIX|Andreas Evo Nine}。",
+"start": "{TNG-AndreasEvoIX|Andreas Evo Nine}正在等待发车。",
+"go": "{TNG-AndreasEvoIX|Andreas Evo Nine}出发了！",
+"finish": "{TNG-AndreasEvoIX|Andreas Evo Nine}冲向终点！",
+"top": "今天要挑战的目标时间属于{TNG-AndreasEvoIX|Andreas Evo Nine}。"
+}
+},
+{
+"sid": "76561198081354708",
+"name": "Andrace93",
+"lines": {
+"join": "我们来看{Andrace93|Andrace}在赛段上的表现。",
+"start": "{Andrace93|Andrace}已经来到起点。",
+"go": "{Andrace93|Andrace}冲出去了！",
+"finish": "{Andrace93|Andrace}到达终点！",
+"top": "今天排名第一的是{Andrace93|Andrace}。"
+}
+},
+{
+"sid": "76561198070100267",
+"name": "Stout",
+"lines": {
+"join": "我们来看{Stout|Stout}在赛段上的表现。",
+"start": "{Stout|Stout}正在等待发车。",
+"go": "{Stout|Stout}冲出去了！",
+"finish": "{Stout|Stout}冲过终点线！",
+"top": "今天排名第一的是{Stout|Stout}。"
+}
+},
+{
+"sid": "76561199531396400",
+"name": "Lovely_Takahashi",
+"lines": {
+"join": "看看{Lovely_Takahashi|Lovely Takahashi}跑得怎么样。",
+"start": "起点线上是{Lovely_Takahashi|Lovely Takahashi}。",
+"go": "{Lovely_Takahashi|Lovely Takahashi}出发了！",
+"finish": "{Lovely_Takahashi|Lovely Takahashi}冲过终点线！",
+"top": "今天要挑战的目标时间属于{Lovely_Takahashi|Lovely Takahashi}。"
+}
+},
+{
+"sid": "76561199238311416",
+"name": "MicheleDalDosso",
+"lines": {
+"join": "我们来看{MicheleDalDosso|it-IT:Michele Dal Dosso}在赛段上的表现。",
+"start": "{MicheleDalDosso|it-IT:Michele Dal Dosso}正在等待发车。",
+"go": "{MicheleDalDosso|it-IT:Michele Dal Dosso}，起步！",
+"finish": "{MicheleDalDosso|it-IT:Michele Dal Dosso}到达终点！",
+"top": "今天要挑战的目标时间属于{MicheleDalDosso|it-IT:Michele Dal Dosso}。"
+}
+},
+{
+"sid": "76561198340834027",
+"name": "Heekki",
+"lines": {
+"join": "镜头切换到{Heekki|Heekki}。",
+"start": "{Heekki|Heekki}正在等待发车。",
+"go": "{Heekki|Heekki}出发了！",
+"finish": "{Heekki|Heekki}冲向终点！",
+"top": "今天领跑的是{Heekki|Heekki}。"
+}
+},
+{
+"sid": "76561198173002991",
+"name": "mac720131 (FR)",
+"lines": {
+"join": "现在轮到{mac720131 (FR)|Mac}。",
+"start": "{mac720131 (FR)|Mac}已经来到起点。",
+"go": "{mac720131 (FR)|Mac}冲出去了！",
+"finish": "{mac720131 (FR)|Mac}冲过终点线！",
+"top": "今天排名第一的是{mac720131 (FR)|Mac}。"
+}
+},
+{
+"sid": "76561198019002579",
+"name": "osiek",
+"lines": {
+"join": "我们来看{osiek|osiek}在赛段上的表现。",
+"start": "{osiek|osiek}已经来到起点。",
+"go": "{osiek|osiek}，起步！",
+"finish": "{osiek|osiek}冲向终点！",
+"top": "{osiek|osiek}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198211758531",
+"name": "edk",
+"lines": {
+"join": "这是{edk|E D K}，正在赛段上飞驰。",
+"start": "{edk|E D K}正在等待发车。",
+"go": "{edk|E D K}冲出去了！",
+"finish": "{edk|E D K}冲过终点线！",
+"top": "今天要挑战的目标时间属于{edk|E D K}。"
+}
+},
+{
+"sid": "76561199860286531",
+"name": "Pedrofff86",
+"lines": {
+"join": "这是{Pedrofff86|Pedrof}，正在赛段上飞驰。",
+"start": "起点线上是{Pedrofff86|Pedrof}。",
+"go": "{Pedrofff86|Pedrof}冲出去了！",
+"finish": "{Pedrofff86|Pedrof}冲过终点线！",
+"top": "今天排名第一的是{Pedrofff86|Pedrof}。"
+}
+},
+{
+"sid": "76561198335160280",
+"name": "Sindaco106",
+"lines": {
+"join": "现在轮到{Sindaco106|Sindaco}。",
+"start": "{Sindaco106|Sindaco}正在等待发车。",
+"go": "{Sindaco106|Sindaco}出发了！",
+"finish": "{Sindaco106|Sindaco}冲向终点！",
+"top": "今天排名第一的是{Sindaco106|Sindaco}。"
+}
+},
+{
+"sid": "76561199801532174",
+"name": "takoodori.by.vishop",
+"lines": {
+"join": "我们来看{takoodori.by.vishop|takoodori by vishop}在赛段上的表现。",
+"start": "{takoodori.by.vishop|takoodori by vishop}已经来到起点。",
+"go": "{takoodori.by.vishop|takoodori by vishop}冲出去了！",
+"finish": "{takoodori.by.vishop|takoodori by vishop}冲过终点线！",
+"top": "今天排名第一的是{takoodori.by.vishop|takoodori by vishop}。"
+}
+},
+{
+"sid": "76561199143109611",
+"name": "Erik Tóth",
+"lines": {
+"join": "这是{Erik Tóth|hu-HU:Erik Tóth}，正在赛段上飞驰。",
+"start": "{Erik Tóth|hu-HU:Erik Tóth}已经来到起点。",
+"go": "{Erik Tóth|hu-HU:Erik Tóth}冲出去了！",
+"finish": "{Erik Tóth|hu-HU:Erik Tóth}冲向终点！",
+"top": "今天领跑的是{Erik Tóth|hu-HU:Erik Tóth}。"
+}
+},
+{
+"sid": "76561198028686227",
+"name": "João Mendes",
+"lines": {
+"join": "现在轮到{João Mendes|pt-PT:João Mendes}。",
+"start": "{João Mendes|pt-PT:João Mendes}正在等待发车。",
+"go": "{João Mendes|pt-PT:João Mendes}，起步！",
+"finish": "{João Mendes|pt-PT:João Mendes}冲向终点！",
+"top": "今天要挑战的目标时间属于{João Mendes|pt-PT:João Mendes}。"
+}
+},
+{
+"sid": "76561198044106420",
+"name": "fodorb83",
+"lines": {
+"join": "镜头切换到{fodorb83|hu-HU:Fodor B}。",
+"start": "{fodorb83|hu-HU:Fodor B}正在等待发车。",
+"go": "{fodorb83|hu-HU:Fodor B}出发了！",
+"finish": "{fodorb83|hu-HU:Fodor B}冲向终点！",
+"top": "{fodorb83|hu-HU:Fodor B}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198898191509",
+"name": "Simply Pakistani",
+"lines": {
+"join": "镜头切换到{Simply Pakistani|Simply Pakistani}。",
+"start": "起点线上是{Simply Pakistani|Simply Pakistani}。",
+"go": "{Simply Pakistani|Simply Pakistani}出发了！",
+"finish": "{Simply Pakistani|Simply Pakistani}冲向终点！",
+"top": "{Simply Pakistani|Simply Pakistani}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198023352969",
+"name": "Florian Bonjour",
+"lines": {
+"join": "这是{Florian Bonjour|fr-FR:Florian Bonjour}，正在赛段上飞驰。",
+"start": "起点线上是{Florian Bonjour|fr-FR:Florian Bonjour}。",
+"go": "{Florian Bonjour|fr-FR:Florian Bonjour}冲出去了！",
+"finish": "{Florian Bonjour|fr-FR:Florian Bonjour}冲过终点线！",
+"top": "今天要挑战的目标时间属于{Florian Bonjour|fr-FR:Florian Bonjour}。"
+}
+},
+{
+"sid": "76561199839320354",
+"name": "gaudoux",
+"lines": {
+"join": "我们来看{gaudoux|gaudoux}在赛段上的表现。",
+"start": "{gaudoux|gaudoux}正在等待发车。",
+"go": "{gaudoux|gaudoux}冲出去了！",
+"finish": "{gaudoux|gaudoux}冲向终点！",
+"top": "今天要挑战的目标时间属于{gaudoux|gaudoux}。"
+}
+},
+{
+"sid": "76561199802768802",
+"name": "Trinitr000",
+"lines": {
+"join": "看看{Trinitr000|Trinitr}跑得怎么样。",
+"start": "{Trinitr000|Trinitr}已经来到起点。",
+"go": "{Trinitr000|Trinitr}，起步！",
+"finish": "{Trinitr000|Trinitr}到达终点！",
+"top": "今天要挑战的目标时间属于{Trinitr000|Trinitr}。"
+}
+},
+{
+"sid": "76561198149069273",
+"name": "Perczel",
+"lines": {
+"join": "我们来看{Perczel|Perczel}在赛段上的表现。",
+"start": "{Perczel|Perczel}正在等待发车。",
+"go": "{Perczel|Perczel}出发了！",
+"finish": "{Perczel|Perczel}冲向终点！",
+"top": "今天领跑的是{Perczel|Perczel}。"
+}
+},
+{
+"sid": "76561198016331172",
+"name": "Balas1991",
+"lines": {
+"join": "看看{Balas1991|Balas}跑得怎么样。",
+"start": "起点线上是{Balas1991|Balas}。",
+"go": "{Balas1991|Balas}，起步！",
+"finish": "{Balas1991|Balas}冲向终点！",
+"top": "今天排名第一的是{Balas1991|Balas}。"
+}
+},
+{
+"sid": "76561198079238861",
+"name": "g.nerny",
+"lines": {
+"join": "镜头切换到{g.nerny|G. Nerny}。",
+"start": "{g.nerny|G. Nerny}已经来到起点。",
+"go": "{g.nerny|G. Nerny}冲出去了！",
+"finish": "{g.nerny|G. Nerny}冲过终点线！",
+"top": "今天排名第一的是{g.nerny|G. Nerny}。"
+}
+},
+{
+"sid": "76561198353714570",
+"name": "Kvikkinen-58",
+"lines": {
+"join": "镜头切换到{Kvikkinen-58|Kvikkinen}。",
+"start": "起点线上是{Kvikkinen-58|Kvikkinen}。",
+"go": "{Kvikkinen-58|Kvikkinen}冲出去了！",
+"finish": "{Kvikkinen-58|Kvikkinen}冲向终点！",
+"top": "今天要挑战的目标时间属于{Kvikkinen-58|Kvikkinen}。"
+}
+},
+{
+"sid": "76561198091677290",
+"name": "Mikakinen",
+"lines": {
+"join": "现在轮到{Mikakinen|Mikakinen}。",
+"start": "{Mikakinen|Mikakinen}已经来到起点。",
+"go": "{Mikakinen|Mikakinen}出发了！",
+"finish": "{Mikakinen|Mikakinen}到达终点！",
+"top": "今天排名第一的是{Mikakinen|Mikakinen}。"
+}
+},
+{
+"sid": "76561198242147862",
+"name": "[SRR] F R L T E ☆",
+"lines": {
+"join": "看看{[SRR] F R L T E ☆|F R L T E}跑得怎么样。",
+"start": "起点线上是{[SRR] F R L T E ☆|F R L T E}。",
+"go": "{[SRR] F R L T E ☆|F R L T E}冲出去了！",
+"finish": "{[SRR] F R L T E ☆|F R L T E}冲向终点！",
+"top": "今天领跑的是{[SRR] F R L T E ☆|F R L T E}。"
+}
+},
+{
+"sid": "76561198080896120",
+"name": "Nikolaj",
+"lines": {
+"join": "这是{Nikolaj|Nikolaj}，正在赛段上飞驰。",
+"start": "起点线上是{Nikolaj|Nikolaj}。",
+"go": "{Nikolaj|Nikolaj}冲出去了！",
+"finish": "{Nikolaj|Nikolaj}冲向终点！",
+"top": "今天要挑战的目标时间属于{Nikolaj|Nikolaj}。"
+}
+},
+{
+"sid": "76561199466070344",
+"name": "Mitria84 -DS3K-",
+"lines": {
+"join": "现在轮到{Mitria84 -DS3K-|Mitria}。",
+"start": "{Mitria84 -DS3K-|Mitria}已经来到起点。",
+"go": "{Mitria84 -DS3K-|Mitria}出发了！",
+"finish": "{Mitria84 -DS3K-|Mitria}冲向终点！",
+"top": "今天排名第一的是{Mitria84 -DS3K-|Mitria}。"
+}
+},
+{
+"sid": "76561198085846118",
+"name": "eskro",
+"lines": {
+"join": "看看{eskro|eskro}跑得怎么样。",
+"start": "{eskro|eskro}正在等待发车。",
+"go": "{eskro|eskro}出发了！",
+"finish": "{eskro|eskro}到达终点！",
+"top": "今天领跑的是{eskro|eskro}。"
+}
+},
+{
+"sid": "76561198631364315",
+"name": "Keny97410",
+"lines": {
+"join": "现在轮到{Keny97410|Keny}。",
+"start": "起点线上是{Keny97410|Keny}。",
+"go": "{Keny97410|Keny}出发了！",
+"finish": "{Keny97410|Keny}冲向终点！",
+"top": "今天排名第一的是{Keny97410|Keny}。"
+}
+},
+{
+"sid": "76561198063507958",
+"name": "TNG-DeliveRRy",
+"lines": {
+"join": "看看{TNG-DeliveRRy|Delivery}跑得怎么样。",
+"start": "{TNG-DeliveRRy|Delivery}已经来到起点。",
+"go": "{TNG-DeliveRRy|Delivery}出发了！",
+"finish": "{TNG-DeliveRRy|Delivery}到达终点！",
+"top": "今天领跑的是{TNG-DeliveRRy|Delivery}。"
+}
+},
+{
+"sid": "76561198073600781",
+"name": "Stefano Curatola",
+"lines": {
+"join": "这是{Stefano Curatola|it-IT:Stefano Curatola}，正在赛段上飞驰。",
+"start": "{Stefano Curatola|it-IT:Stefano Curatola}正在等待发车。",
+"go": "{Stefano Curatola|it-IT:Stefano Curatola}冲出去了！",
+"finish": "{Stefano Curatola|it-IT:Stefano Curatola}冲过终点线！",
+"top": "今天要挑战的目标时间属于{Stefano Curatola|it-IT:Stefano Curatola}。"
+}
+},
+{
+"sid": "76561198858432575",
+"name": "Terunen",
+"lines": {
+"join": "这是{Terunen|Terunen}，正在赛段上飞驰。",
+"start": "{Terunen|Terunen}正在等待发车。",
+"go": "{Terunen|Terunen}冲出去了！",
+"finish": "{Terunen|Terunen}到达终点！",
+"top": "今天排名第一的是{Terunen|Terunen}。"
+}
+},
+{
+"sid": "76561198824572882",
+"name": "Skofic",
+"lines": {
+"join": "看看{Skofic|Skofic}跑得怎么样。",
+"start": "起点线上是{Skofic|Skofic}。",
+"go": "{Skofic|Skofic}冲出去了！",
+"finish": "{Skofic|Skofic}冲过终点线！",
+"top": "今天要挑战的目标时间属于{Skofic|Skofic}。"
+}
+},
+{
+"sid": "76561199471844514",
+"name": "nyasubi",
+"lines": {
+"join": "这是{nyasubi|nyasubi}，正在赛段上飞驰。",
+"start": "{nyasubi|nyasubi}已经来到起点。",
+"go": "{nyasubi|nyasubi}，起步！",
+"finish": "{nyasubi|nyasubi}冲过终点线！",
+"top": "今天排名第一的是{nyasubi|nyasubi}。"
+}
+},
+{
+"sid": "76561198720142813",
+"name": "blueberry_23",
+"lines": {
+"join": "我们来看{blueberry_23|blueberry}在赛段上的表现。",
+"start": "{blueberry_23|blueberry}已经来到起点。",
+"go": "{blueberry_23|blueberry}，起步！",
+"finish": "{blueberry_23|blueberry}冲过终点线！",
+"top": "今天领跑的是{blueberry_23|blueberry}。"
+}
+},
+{
+"sid": "76561198005211985",
+"name": "touno71",
+"lines": {
+"join": "这是{touno71|touno}，正在赛段上飞驰。",
+"start": "{touno71|touno}已经来到起点。",
+"go": "{touno71|touno}冲出去了！",
+"finish": "{touno71|touno}到达终点！",
+"top": "今天排名第一的是{touno71|touno}。"
+}
+},
+{
+"sid": "76561198278617929",
+"name": "7Rital3",
+"lines": {
+"join": "这是{7Rital3|Rital}，正在赛段上飞驰。",
+"start": "起点线上是{7Rital3|Rital}。",
+"go": "{7Rital3|Rital}，起步！",
+"finish": "{7Rital3|Rital}到达终点！",
+"top": "今天领跑的是{7Rital3|Rital}。"
+}
+},
+{
+"sid": "76561199549779610",
+"name": "BVRAlexN16",
+"lines": {
+"join": "我们来看{BVRAlexN16|Alex N}在赛段上的表现。",
+"start": "{BVRAlexN16|Alex N}正在等待发车。",
+"go": "{BVRAlexN16|Alex N}，起步！",
+"finish": "{BVRAlexN16|Alex N}到达终点！",
+"top": "{BVRAlexN16|Alex N}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198830217170",
+"name": "Lilian7688",
+"lines": {
+"join": "看看{Lilian7688|Lilian}跑得怎么样。",
+"start": "{Lilian7688|Lilian}已经来到起点。",
+"go": "{Lilian7688|Lilian}出发了！",
+"finish": "{Lilian7688|Lilian}冲向终点！",
+"top": "今天要挑战的目标时间属于{Lilian7688|Lilian}。"
+}
+},
+{
+"sid": "76561198007451327",
+"name": "Bitto69",
+"lines": {
+"join": "现在轮到{Bitto69|Bitto}。",
+"start": "起点线上是{Bitto69|Bitto}。",
+"go": "{Bitto69|Bitto}，起步！",
+"finish": "{Bitto69|Bitto}冲向终点！",
+"top": "{Bitto69|Bitto}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199771353750",
+"name": "CORSICANEN",
+"lines": {
+"join": "这是{CORSICANEN|Corsicanen}，正在赛段上飞驰。",
+"start": "起点线上是{CORSICANEN|Corsicanen}。",
+"go": "{CORSICANEN|Corsicanen}冲出去了！",
+"finish": "{CORSICANEN|Corsicanen}冲向终点！",
+"top": "今天要挑战的目标时间属于{CORSICANEN|Corsicanen}。"
+}
+},
+{
+"sid": "76561198964430333",
+"name": "orumas350",
+"lines": {
+"join": "我们来看{orumas350|orumas}在赛段上的表现。",
+"start": "{orumas350|orumas}已经来到起点。",
+"go": "{orumas350|orumas}出发了！",
+"finish": "{orumas350|orumas}到达终点！",
+"top": "今天要挑战的目标时间属于{orumas350|orumas}。"
+}
+},
+{
+"sid": "76561198119660567",
+"name": "minusLipton",
+"lines": {
+"join": "这是{minusLipton|minus Lipton}，正在赛段上飞驰。",
+"start": "{minusLipton|minus Lipton}已经来到起点。",
+"go": "{minusLipton|minus Lipton}，起步！",
+"finish": "{minusLipton|minus Lipton}冲向终点！",
+"top": "今天领跑的是{minusLipton|minus Lipton}。"
+}
+},
+{
+"sid": "76561198315767356",
+"name": "2K is garbage",
+"lines": {
+"join": "现在轮到{2K is garbage|Two K is garbage}。",
+"start": "{2K is garbage|Two K is garbage}正在等待发车。",
+"go": "{2K is garbage|Two K is garbage}出发了！",
+"finish": "{2K is garbage|Two K is garbage}冲过终点线！",
+"top": "{2K is garbage|Two K is garbage}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198723128790",
+"name": "gillouze",
+"lines": {
+"join": "看看{gillouze|gillouze}跑得怎么样。",
+"start": "起点线上是{gillouze|gillouze}。",
+"go": "{gillouze|gillouze}冲出去了！",
+"finish": "{gillouze|gillouze}到达终点！",
+"top": "今天要挑战的目标时间属于{gillouze|gillouze}。"
+}
+},
+{
+"sid": "76561199831367345",
+"name": "Sacha Vandernorth",
+"lines": {
+"join": "现在轮到{Sacha Vandernorth|fr-FR:Sacha Vandernorth}。",
+"start": "起点线上是{Sacha Vandernorth|fr-FR:Sacha Vandernorth}。",
+"go": "{Sacha Vandernorth|fr-FR:Sacha Vandernorth}出发了！",
+"finish": "{Sacha Vandernorth|fr-FR:Sacha Vandernorth}冲过终点线！",
+"top": "{Sacha Vandernorth|fr-FR:Sacha Vandernorth}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198148077465",
+"name": "Jules67",
+"lines": {
+"join": "这是{Jules67|Jules}，正在赛段上飞驰。",
+"start": "{Jules67|Jules}已经来到起点。",
+"go": "{Jules67|Jules}，起步！",
+"finish": "{Jules67|Jules}到达终点！",
+"top": "今天要挑战的目标时间属于{Jules67|Jules}。"
+}
+},
+{
+"sid": "76561198960341372",
+"name": "Shooka",
+"lines": {
+"join": "镜头切换到{Shooka|Shooka}。",
+"start": "{Shooka|Shooka}正在等待发车。",
+"go": "{Shooka|Shooka}冲出去了！",
+"finish": "{Shooka|Shooka}到达终点！",
+"top": "今天排名第一的是{Shooka|Shooka}。"
+}
+},
+{
+"sid": "76561198009772522",
+"name": "Gerraym",
+"lines": {
+"join": "现在轮到{Gerraym|Gerraym}。",
+"start": "起点线上是{Gerraym|Gerraym}。",
+"go": "{Gerraym|Gerraym}，起步！",
+"finish": "{Gerraym|Gerraym}到达终点！",
+"top": "{Gerraym|Gerraym}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199696225062",
+"name": "kumapapa",
+"lines": {
+"join": "看看{kumapapa|kumapapa}跑得怎么样。",
+"start": "{kumapapa|kumapapa}正在等待发车。",
+"go": "{kumapapa|kumapapa}冲出去了！",
+"finish": "{kumapapa|kumapapa}冲向终点！",
+"top": "今天领跑的是{kumapapa|kumapapa}。"
+}
+},
+{
+"sid": "76561198067566753",
+"name": "gomtvasi",
+"lines": {
+"join": "我们来看{gomtvasi|gomtvasi}在赛段上的表现。",
+"start": "{gomtvasi|gomtvasi}已经来到起点。",
+"go": "{gomtvasi|gomtvasi}，起步！",
+"finish": "{gomtvasi|gomtvasi}冲向终点！",
+"top": "今天要挑战的目标时间属于{gomtvasi|gomtvasi}。"
+}
+},
+{
+"sid": "76561199065956776",
+"name": "3 TS AlexRallySim",
+"lines": {
+"join": "这是{3 TS AlexRallySim|Alex Rally Sim}，正在赛段上飞驰。",
+"start": "{3 TS AlexRallySim|Alex Rally Sim}已经来到起点。",
+"go": "{3 TS AlexRallySim|Alex Rally Sim}出发了！",
+"finish": "{3 TS AlexRallySim|Alex Rally Sim}冲过终点线！",
+"top": "{3 TS AlexRallySim|Alex Rally Sim}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199877456273",
+"name": "dolencsics",
+"lines": {
+"join": "现在轮到{dolencsics|dolencsics}。",
+"start": "起点线上是{dolencsics|dolencsics}。",
+"go": "{dolencsics|dolencsics}冲出去了！",
+"finish": "{dolencsics|dolencsics}到达终点！",
+"top": "今天排名第一的是{dolencsics|dolencsics}。"
+}
+},
+{
+"sid": "76561198189771450",
+"name": "Blu510",
+"lines": {
+"join": "这是{Blu510|Blu}，正在赛段上飞驰。",
+"start": "{Blu510|Blu}已经来到起点。",
+"go": "{Blu510|Blu}出发了！",
+"finish": "{Blu510|Blu}冲过终点线！",
+"top": "{Blu510|Blu}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198107151163",
+"name": "TIMO",
+"lines": {
+"join": "我们来看{TIMO|Timo}在赛段上的表现。",
+"start": "{TIMO|Timo}正在等待发车。",
+"go": "{TIMO|Timo}冲出去了！",
+"finish": "{TIMO|Timo}冲过终点线！",
+"top": "{TIMO|Timo}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199238428532",
+"name": "Ochi344",
+"lines": {
+"join": "镜头切换到{Ochi344|Ochi}。",
+"start": "{Ochi344|Ochi}正在等待发车。",
+"go": "{Ochi344|Ochi}，起步！",
+"finish": "{Ochi344|Ochi}冲过终点线！",
+"top": "今天要挑战的目标时间属于{Ochi344|Ochi}。"
+}
+},
+{
+"sid": "76561198119695457",
+"name": "amama40",
+"lines": {
+"join": "现在轮到{amama40|amama}。",
+"start": "起点线上是{amama40|amama}。",
+"go": "{amama40|amama}冲出去了！",
+"finish": "{amama40|amama}冲向终点！",
+"top": "今天领跑的是{amama40|amama}。"
+}
+},
+{
+"sid": "76561199026091628",
+"name": "akatuki525",
+"lines": {
+"join": "现在轮到{akatuki525|akatuki}。",
+"start": "起点线上是{akatuki525|akatuki}。",
+"go": "{akatuki525|akatuki}出发了！",
+"finish": "{akatuki525|akatuki}冲过终点线！",
+"top": "今天排名第一的是{akatuki525|akatuki}。"
+}
+},
+{
+"sid": "76561199821064684",
+"name": "julien03490 😁",
+"lines": {
+"join": "我们来看{julien03490 😁|fr-FR:Julien}在赛段上的表现。",
+"start": "{julien03490 😁|fr-FR:Julien}已经来到起点。",
+"go": "{julien03490 😁|fr-FR:Julien}，起步！",
+"finish": "{julien03490 😁|fr-FR:Julien}冲向终点！",
+"top": "今天要挑战的目标时间属于{julien03490 😁|fr-FR:Julien}。"
+}
+},
+{
+"sid": "76561198378365433",
+"name": "Tony Beals",
+"lines": {
+"join": "现在轮到{Tony Beals|Tony Beals}。",
+"start": "起点线上是{Tony Beals|Tony Beals}。",
+"go": "{Tony Beals|Tony Beals}冲出去了！",
+"finish": "{Tony Beals|Tony Beals}到达终点！",
+"top": "{Tony Beals|Tony Beals}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198110901062",
+"name": "Pippox",
+"lines": {
+"join": "看看{Pippox|Pippox}跑得怎么样。",
+"start": "{Pippox|Pippox}已经来到起点。",
+"go": "{Pippox|Pippox}出发了！",
+"finish": "{Pippox|Pippox}冲向终点！",
+"top": "{Pippox|Pippox}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199011819634",
+"name": "♿Hunpsyhoo",
+"lines": {
+"join": "看看{♿Hunpsyhoo|Hun Psy-hoo}跑得怎么样。",
+"start": "{♿Hunpsyhoo|Hun Psy-hoo}正在等待发车。",
+"go": "{♿Hunpsyhoo|Hun Psy-hoo}出发了！",
+"finish": "{♿Hunpsyhoo|Hun Psy-hoo}冲向终点！",
+"top": "今天排名第一的是{♿Hunpsyhoo|Hun Psy-hoo}。"
+}
+},
+{
+"sid": "76561198182869837",
+"name": "Pee7859",
+"lines": {
+"join": "现在轮到{Pee7859|Pee}。",
+"start": "起点线上是{Pee7859|Pee}。",
+"go": "{Pee7859|Pee}，起步！",
+"finish": "{Pee7859|Pee}冲向终点！",
+"top": "{Pee7859|Pee}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198756035135",
+"name": "MICHELEMARCHI",
+"lines": {
+"join": "我们来看{MICHELEMARCHI|it-IT:Michele Marchi}在赛段上的表现。",
+"start": "{MICHELEMARCHI|it-IT:Michele Marchi}已经来到起点。",
+"go": "{MICHELEMARCHI|it-IT:Michele Marchi}，起步！",
+"finish": "{MICHELEMARCHI|it-IT:Michele Marchi}冲向终点！",
+"top": "{MICHELEMARCHI|it-IT:Michele Marchi}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198174874493",
+"name": "Mushroom-psy",
+"lines": {
+"join": "这是{Mushroom-psy|Mushroom Psy}，正在赛段上飞驰。",
+"start": "起点线上是{Mushroom-psy|Mushroom Psy}。",
+"go": "{Mushroom-psy|Mushroom Psy}出发了！",
+"finish": "{Mushroom-psy|Mushroom Psy}到达终点！",
+"top": "今天要挑战的目标时间属于{Mushroom-psy|Mushroom Psy}。"
+}
+},
+{
+"sid": "76561197992453895",
+"name": "Lasco",
+"lines": {
+"join": "镜头切换到{Lasco|Lasco}。",
+"start": "{Lasco|Lasco}已经来到起点。",
+"go": "{Lasco|Lasco}冲出去了！",
+"finish": "{Lasco|Lasco}冲过终点线！",
+"top": "今天排名第一的是{Lasco|Lasco}。"
+}
+},
+{
+"sid": "76561198017418051",
+"name": "franki",
+"lines": {
+"join": "我们来看{franki|franki}在赛段上的表现。",
+"start": "{franki|franki}已经来到起点。",
+"go": "{franki|franki}出发了！",
+"finish": "{franki|franki}到达终点！",
+"top": "今天排名第一的是{franki|franki}。"
+}
+},
+{
+"sid": "76561198136043920",
+"name": "Szegedi",
+"lines": {
+"join": "看看{Szegedi|Szegedi}跑得怎么样。",
+"start": "起点线上是{Szegedi|Szegedi}。",
+"go": "{Szegedi|Szegedi}，起步！",
+"finish": "{Szegedi|Szegedi}冲过终点线！",
+"top": "今天要挑战的目标时间属于{Szegedi|Szegedi}。"
+}
+},
+{
+"sid": "76561198279114146",
+"name": "Benedetti G.",
+"lines": {
+"join": "镜头切换到{Benedetti G.|it-IT:Benedetti G.}。",
+"start": "{Benedetti G.|it-IT:Benedetti G.}已经来到起点。",
+"go": "{Benedetti G.|it-IT:Benedetti G.}，起步！",
+"finish": "{Benedetti G.|it-IT:Benedetti G.}冲向终点！",
+"top": "今天排名第一的是{Benedetti G.|it-IT:Benedetti G.}。"
+}
+},
+{
+"sid": "76561198908391465",
+"name": "Larudo",
+"lines": {
+"join": "现在轮到{Larudo|Larudo}。",
+"start": "起点线上是{Larudo|Larudo}。",
+"go": "{Larudo|Larudo}，起步！",
+"finish": "{Larudo|Larudo}冲过终点线！",
+"top": "今天要挑战的目标时间属于{Larudo|Larudo}。"
+}
+},
+{
+"sid": "76561198017121850",
+"name": "keitaboo2000",
+"lines": {
+"join": "这是{keitaboo2000|keitaboo}，正在赛段上飞驰。",
+"start": "{keitaboo2000|keitaboo}已经来到起点。",
+"go": "{keitaboo2000|keitaboo}，起步！",
+"finish": "{keitaboo2000|keitaboo}冲向终点！",
+"top": "今天要挑战的目标时间属于{keitaboo2000|keitaboo}。"
+}
+},
+{
+"sid": "76561198052984916",
+"name": "falconitage",
+"lines": {
+"join": "现在轮到{falconitage|falconitage}。",
+"start": "{falconitage|falconitage}正在等待发车。",
+"go": "{falconitage|falconitage}出发了！",
+"finish": "{falconitage|falconitage}冲向终点！",
+"top": "今天排名第一的是{falconitage|falconitage}。"
+}
+},
+{
+"sid": "76561198091361530",
+"name": "Suchecki",
+"lines": {
+"join": "看看{Suchecki|Suchecki}跑得怎么样。",
+"start": "起点线上是{Suchecki|Suchecki}。",
+"go": "{Suchecki|Suchecki}冲出去了！",
+"finish": "{Suchecki|Suchecki}冲过终点线！",
+"top": "今天要挑战的目标时间属于{Suchecki|Suchecki}。"
+}
+},
+{
+"sid": "76561197976431657",
+"name": "EL GWAK",
+"lines": {
+"join": "镜头切换到{EL GWAK|El Gwak}。",
+"start": "{EL GWAK|El Gwak}正在等待发车。",
+"go": "{EL GWAK|El Gwak}，起步！",
+"finish": "{EL GWAK|El Gwak}冲向终点！",
+"top": "今天领跑的是{EL GWAK|El Gwak}。"
+}
+},
+{
+"sid": "76561198349411368",
+"name": "mitsukan",
+"lines": {
+"join": "这是{mitsukan|mitsukan}，正在赛段上飞驰。",
+"start": "起点线上是{mitsukan|mitsukan}。",
+"go": "{mitsukan|mitsukan}，起步！",
+"finish": "{mitsukan|mitsukan}冲过终点线！",
+"top": "今天领跑的是{mitsukan|mitsukan}。"
+}
+},
+{
+"sid": "76561199018233529",
+"name": "KH",
+"lines": {
+"join": "我们来看{KH|K H}在赛段上的表现。",
+"start": "{KH|K H}正在等待发车。",
+"go": "{KH|K H}冲出去了！",
+"finish": "{KH|K H}冲过终点线！",
+"top": "今天领跑的是{KH|K H}。"
+}
+},
+{
+"sid": "76561197973668394",
+"name": "Shafha",
+"lines": {
+"join": "看看{Shafha|Shafha}跑得怎么样。",
+"start": "起点线上是{Shafha|Shafha}。",
+"go": "{Shafha|Shafha}，起步！",
+"finish": "{Shafha|Shafha}到达终点！",
+"top": "{Shafha|Shafha}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198097387868",
+"name": "MorNik_79",
+"lines": {
+"join": "我们来看{MorNik_79|Mornik}在赛段上的表现。",
+"start": "{MorNik_79|Mornik}已经来到起点。",
+"go": "{MorNik_79|Mornik}，起步！",
+"finish": "{MorNik_79|Mornik}冲过终点线！",
+"top": "今天排名第一的是{MorNik_79|Mornik}。"
+}
+},
+{
+"sid": "76561199550331745",
+"name": "simonederi1973",
+"lines": {
+"join": "现在轮到{simonederi1973|it-IT:Simone Deri}。",
+"start": "{simonederi1973|it-IT:Simone Deri}已经来到起点。",
+"go": "{simonederi1973|it-IT:Simone Deri}出发了！",
+"finish": "{simonederi1973|it-IT:Simone Deri}到达终点！",
+"top": "今天要挑战的目标时间属于{simonederi1973|it-IT:Simone Deri}。"
+}
+},
+{
+"sid": "76561198084268449",
+"name": "Capn Scrub",
+"lines": {
+"join": "我们来看{Capn Scrub|Cap'n Scrub}在赛段上的表现。",
+"start": "起点线上是{Capn Scrub|Cap'n Scrub}。",
+"go": "{Capn Scrub|Cap'n Scrub}出发了！",
+"finish": "{Capn Scrub|Cap'n Scrub}到达终点！",
+"top": "今天领跑的是{Capn Scrub|Cap'n Scrub}。"
+}
+},
+{
+"sid": "76561198147042076",
+"name": "Ballaround",
+"lines": {
+"join": "镜头切换到{Ballaround|Ballaround}。",
+"start": "{Ballaround|Ballaround}正在等待发车。",
+"go": "{Ballaround|Ballaround}出发了！",
+"finish": "{Ballaround|Ballaround}冲向终点！",
+"top": "今天领跑的是{Ballaround|Ballaround}。"
+}
+},
+{
+"sid": "76561198074699959",
+"name": "Flomarseillai",
+"lines": {
+"join": "我们来看{Flomarseillai|fr-FR:Flo Marseillais}在赛段上的表现。",
+"start": "{Flomarseillai|fr-FR:Flo Marseillais}正在等待发车。",
+"go": "{Flomarseillai|fr-FR:Flo Marseillais}冲出去了！",
+"finish": "{Flomarseillai|fr-FR:Flo Marseillais}到达终点！",
+"top": "今天领跑的是{Flomarseillai|fr-FR:Flo Marseillais}。"
+}
+},
+{
+"sid": "76561197980831214",
+"name": "Bandit66",
+"lines": {
+"join": "我们来看{Bandit66|Bandit}在赛段上的表现。",
+"start": "{Bandit66|Bandit}已经来到起点。",
+"go": "{Bandit66|Bandit}冲出去了！",
+"finish": "{Bandit66|Bandit}冲向终点！",
+"top": "今天排名第一的是{Bandit66|Bandit}。"
+}
+},
+{
+"sid": "76561199569645681",
+"name": "Kocek1994",
+"lines": {
+"join": "现在轮到{Kocek1994|Kocek}。",
+"start": "{Kocek1994|Kocek}正在等待发车。",
+"go": "{Kocek1994|Kocek}，起步！",
+"finish": "{Kocek1994|Kocek}冲过终点线！",
+"top": "今天要挑战的目标时间属于{Kocek1994|Kocek}。"
+}
+},
+{
+"sid": "76561199537380457",
+"name": "toku7523",
+"lines": {
+"join": "现在轮到{toku7523|toku}。",
+"start": "{toku7523|toku}正在等待发车。",
+"go": "{toku7523|toku}，起步！",
+"finish": "{toku7523|toku}冲过终点线！",
+"top": "今天要挑战的目标时间属于{toku7523|toku}。"
+}
+},
+{
+"sid": "76561199090476363",
+"name": "AlsaMotorsport68",
+"lines": {
+"join": "这是{AlsaMotorsport68|Alsa Motorsport}，正在赛段上飞驰。",
+"start": "起点线上是{AlsaMotorsport68|Alsa Motorsport}。",
+"go": "{AlsaMotorsport68|Alsa Motorsport}出发了！",
+"finish": "{AlsaMotorsport68|Alsa Motorsport}冲过终点线！",
+"top": "今天要挑战的目标时间属于{AlsaMotorsport68|Alsa Motorsport}。"
+}
+},
+{
+"sid": "76561198150602470",
+"name": "Rafa Iglesias",
+"lines": {
+"join": "我们来看{Rafa Iglesias|es-ES:Rafa Iglesias}在赛段上的表现。",
+"start": "起点线上是{Rafa Iglesias|es-ES:Rafa Iglesias}。",
+"go": "{Rafa Iglesias|es-ES:Rafa Iglesias}出发了！",
+"finish": "{Rafa Iglesias|es-ES:Rafa Iglesias}冲向终点！",
+"top": "今天要挑战的目标时间属于{Rafa Iglesias|es-ES:Rafa Iglesias}。"
+}
+},
+{
+"sid": "76561198119282322",
+"name": "Alain280",
+"lines": {
+"join": "镜头切换到{Alain280|Alain}。",
+"start": "{Alain280|Alain}已经来到起点。",
+"go": "{Alain280|Alain}出发了！",
+"finish": "{Alain280|Alain}冲向终点！",
+"top": "今天领跑的是{Alain280|Alain}。"
+}
+},
+{
+"sid": "76561198211450184",
+"name": "ardechois 07",
+"lines": {
+"join": "镜头切换到{ardechois 07|fr-FR:Ardéchois}。",
+"start": "{ardechois 07|fr-FR:Ardéchois}正在等待发车。",
+"go": "{ardechois 07|fr-FR:Ardéchois}冲出去了！",
+"finish": "{ardechois 07|fr-FR:Ardéchois}冲向终点！",
+"top": "今天排名第一的是{ardechois 07|fr-FR:Ardéchois}。"
+}
+},
+{
+"sid": "76561198839834070",
+"name": "SCOMPIGLIO 73",
+"lines": {
+"join": "我们来看{SCOMPIGLIO 73|it-IT:Scompiglio}在赛段上的表现。",
+"start": "{SCOMPIGLIO 73|it-IT:Scompiglio}已经来到起点。",
+"go": "{SCOMPIGLIO 73|it-IT:Scompiglio}出发了！",
+"finish": "{SCOMPIGLIO 73|it-IT:Scompiglio}冲过终点线！",
+"top": "今天要挑战的目标时间属于{SCOMPIGLIO 73|it-IT:Scompiglio}。"
+}
+},
+{
+"sid": "76561198962368931",
+"name": "kizaminegi",
+"lines": {
+"join": "现在轮到{kizaminegi|kizaminegi}。",
+"start": "{kizaminegi|kizaminegi}已经来到起点。",
+"go": "{kizaminegi|kizaminegi}冲出去了！",
+"finish": "{kizaminegi|kizaminegi}到达终点！",
+"top": "今天领跑的是{kizaminegi|kizaminegi}。"
+}
+},
+{
+"sid": "76561198177322594",
+"name": "VendettaHUN",
+"lines": {
+"join": "现在轮到{VendettaHUN|Vendetta Hun}。",
+"start": "{VendettaHUN|Vendetta Hun}正在等待发车。",
+"go": "{VendettaHUN|Vendetta Hun}冲出去了！",
+"finish": "{VendettaHUN|Vendetta Hun}冲过终点线！",
+"top": "今天要挑战的目标时间属于{VendettaHUN|Vendetta Hun}。"
+}
+},
+{
+"sid": "76561198889816151",
+"name": "Mirai Asahina",
+"lines": {
+"join": "我们来看{Mirai Asahina|Mirai Asahina}在赛段上的表现。",
+"start": "{Mirai Asahina|Mirai Asahina}已经来到起点。",
+"go": "{Mirai Asahina|Mirai Asahina}出发了！",
+"finish": "{Mirai Asahina|Mirai Asahina}冲向终点！",
+"top": "今天要挑战的目标时间属于{Mirai Asahina|Mirai Asahina}。"
+}
+},
+{
+"sid": "76561198067021989",
+"name": "Curly",
+"lines": {
+"join": "我们来看{Curly|Curly}在赛段上的表现。",
+"start": "{Curly|Curly}已经来到起点。",
+"go": "{Curly|Curly}冲出去了！",
+"finish": "{Curly|Curly}到达终点！",
+"top": "今天排名第一的是{Curly|Curly}。"
+}
+},
+{
+"sid": "76561199815722830",
+"name": "Arnaud21230gt",
+"lines": {
+"join": "这是{Arnaud21230gt|fr-FR:Arnaud}，正在赛段上飞驰。",
+"start": "{Arnaud21230gt|fr-FR:Arnaud}已经来到起点。",
+"go": "{Arnaud21230gt|fr-FR:Arnaud}冲出去了！",
+"finish": "{Arnaud21230gt|fr-FR:Arnaud}冲过终点线！",
+"top": "今天要挑战的目标时间属于{Arnaud21230gt|fr-FR:Arnaud}。"
+}
+},
+{
+"sid": "76561198123830094",
+"name": "fredericforny",
+"lines": {
+"join": "这是{fredericforny|fr-FR:Frédéric Forny}，正在赛段上飞驰。",
+"start": "{fredericforny|fr-FR:Frédéric Forny}已经来到起点。",
+"go": "{fredericforny|fr-FR:Frédéric Forny}，起步！",
+"finish": "{fredericforny|fr-FR:Frédéric Forny}到达终点！",
+"top": "今天要挑战的目标时间属于{fredericforny|fr-FR:Frédéric Forny}。"
+}
+},
+{
+"sid": "76561199290600817",
+"name": "tsuyoshi42jp",
+"lines": {
+"join": "这是{tsuyoshi42jp|Tsuyoshi}，正在赛段上飞驰。",
+"start": "{tsuyoshi42jp|Tsuyoshi}正在等待发车。",
+"go": "{tsuyoshi42jp|Tsuyoshi}冲出去了！",
+"finish": "{tsuyoshi42jp|Tsuyoshi}冲过终点线！",
+"top": "今天领跑的是{tsuyoshi42jp|Tsuyoshi}。"
+}
+},
+{
+"sid": "76561198152974343",
+"name": "ルカシェンコ",
+"lines": {
+"join": "镜头切换到{ルカシェンコ|Lukashenko}。",
+"start": "起点线上是{ルカシェンコ|Lukashenko}。",
+"go": "{ルカシェンコ|Lukashenko}出发了！",
+"finish": "{ルカシェンコ|Lukashenko}到达终点！",
+"top": "今天排名第一的是{ルカシェンコ|Lukashenko}。"
+}
+},
+{
+"sid": "76561199015810978",
+"name": "kazuk0614",
+"lines": {
+"join": "这是{kazuk0614|Kazuk}，正在赛段上飞驰。",
+"start": "{kazuk0614|Kazuk}正在等待发车。",
+"go": "{kazuk0614|Kazuk}冲出去了！",
+"finish": "{kazuk0614|Kazuk}冲过终点线！",
+"top": "今天领跑的是{kazuk0614|Kazuk}。"
+}
+},
+{
+"sid": "76561199220570647",
+"name": "Frite_Pas_Cuite",
+"lines": {
+"join": "我们来看{Frite_Pas_Cuite|fr-FR:Frite Pas Cuite}在赛段上的表现。",
+"start": "{Frite_Pas_Cuite|fr-FR:Frite Pas Cuite}正在等待发车。",
+"go": "{Frite_Pas_Cuite|fr-FR:Frite Pas Cuite}冲出去了！",
+"finish": "{Frite_Pas_Cuite|fr-FR:Frite Pas Cuite}到达终点！",
+"top": "今天要挑战的目标时间属于{Frite_Pas_Cuite|fr-FR:Frite Pas Cuite}。"
+}
+},
+{
+"sid": "76561198007388711",
+"name": "PickNickCz",
+"lines": {
+"join": "看看{PickNickCz|Picknick C Z}跑得怎么样。",
+"start": "起点线上是{PickNickCz|Picknick C Z}。",
+"go": "{PickNickCz|Picknick C Z}，起步！",
+"finish": "{PickNickCz|Picknick C Z}冲向终点！",
+"top": "今天领跑的是{PickNickCz|Picknick C Z}。"
+}
+},
+{
+"sid": "76561199082798637",
+"name": "Miguel Carrizo",
+"lines": {
+"join": "镜头切换到{Miguel Carrizo|Miguel Carrizo}。",
+"start": "起点线上是{Miguel Carrizo|Miguel Carrizo}。",
+"go": "{Miguel Carrizo|Miguel Carrizo}出发了！",
+"finish": "{Miguel Carrizo|Miguel Carrizo}到达终点！",
+"top": "今天要挑战的目标时间属于{Miguel Carrizo|Miguel Carrizo}。"
+}
+},
+{
+"sid": "76561198037687210",
+"name": "Kaldorgreith",
+"lines": {
+"join": "镜头切换到{Kaldorgreith|Kaldorgreith}。",
+"start": "起点线上是{Kaldorgreith|Kaldorgreith}。",
+"go": "{Kaldorgreith|Kaldorgreith}，起步！",
+"finish": "{Kaldorgreith|Kaldorgreith}冲过终点线！",
+"top": "今天排名第一的是{Kaldorgreith|Kaldorgreith}。"
+}
+},
+{
+"sid": "76561199798468113",
+"name": "Fredostyle",
+"lines": {
+"join": "这是{Fredostyle|Fredostyle}，正在赛段上飞驰。",
+"start": "{Fredostyle|Fredostyle}正在等待发车。",
+"go": "{Fredostyle|Fredostyle}，起步！",
+"finish": "{Fredostyle|Fredostyle}冲向终点！",
+"top": "今天要挑战的目标时间属于{Fredostyle|Fredostyle}。"
+}
+},
+{
+"sid": "76561197986305721",
+"name": "mine",
+"lines": {
+"join": "看看{mine|mine}跑得怎么样。",
+"start": "{mine|mine}正在等待发车。",
+"go": "{mine|mine}，起步！",
+"finish": "{mine|mine}冲过终点线！",
+"top": "今天领跑的是{mine|mine}。"
+}
+},
+{
+"sid": "76561198336604341",
+"name": "alliper",
+"lines": {
+"join": "现在轮到{alliper|alliper}。",
+"start": "{alliper|alliper}已经来到起点。",
+"go": "{alliper|alliper}出发了！",
+"finish": "{alliper|alliper}冲向终点！",
+"top": "{alliper|alliper}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199785424689",
+"name": "Colt Seavers",
+"lines": {
+"join": "我们来看{Colt Seavers|Colt Seavers}在赛段上的表现。",
+"start": "起点线上是{Colt Seavers|Colt Seavers}。",
+"go": "{Colt Seavers|Colt Seavers}出发了！",
+"finish": "{Colt Seavers|Colt Seavers}冲过终点线！",
+"top": "今天要挑战的目标时间属于{Colt Seavers|Colt Seavers}。"
+}
+},
+{
+"sid": "76561199260731196",
+"name": "river_DAMAS",
+"lines": {
+"join": "我们来看{river_DAMAS|River Damas}在赛段上的表现。",
+"start": "{river_DAMAS|River Damas}正在等待发车。",
+"go": "{river_DAMAS|River Damas}出发了！",
+"finish": "{river_DAMAS|River Damas}到达终点！",
+"top": "今天排名第一的是{river_DAMAS|River Damas}。"
+}
+},
+{
+"sid": "76561198684537511",
+"name": "Loic07",
+"lines": {
+"join": "我们来看{Loic07|Loic}在赛段上的表现。",
+"start": "{Loic07|Loic}正在等待发车。",
+"go": "{Loic07|Loic}，起步！",
+"finish": "{Loic07|Loic}冲过终点线！",
+"top": "今天排名第一的是{Loic07|Loic}。"
+}
+},
+{
+"sid": "76561199846085795",
+"name": "Lucasac84",
+"lines": {
+"join": "这是{Lucasac84|Lucasac}，正在赛段上飞驰。",
+"start": "起点线上是{Lucasac84|Lucasac}。",
+"go": "{Lucasac84|Lucasac}出发了！",
+"finish": "{Lucasac84|Lucasac}冲向终点！",
+"top": "今天领跑的是{Lucasac84|Lucasac}。"
+}
+},
+{
+"sid": "76561198344878853",
+"name": "ikemo10",
+"lines": {
+"join": "看看{ikemo10|ikemo}跑得怎么样。",
+"start": "{ikemo10|ikemo}正在等待发车。",
+"go": "{ikemo10|ikemo}出发了！",
+"finish": "{ikemo10|ikemo}冲向终点！",
+"top": "{ikemo10|ikemo}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199236447974",
+"name": "mario_randria",
+"lines": {
+"join": "现在轮到{mario_randria|Mario Randria}。",
+"start": "{mario_randria|Mario Randria}已经来到起点。",
+"go": "{mario_randria|Mario Randria}冲出去了！",
+"finish": "{mario_randria|Mario Randria}到达终点！",
+"top": "今天要挑战的目标时间属于{mario_randria|Mario Randria}。"
+}
+},
+{
+"sid": "76561198193473151",
+"name": "abater1994",
+"lines": {
+"join": "我们来看{abater1994|abater}在赛段上的表现。",
+"start": "{abater1994|abater}正在等待发车。",
+"go": "{abater1994|abater}出发了！",
+"finish": "{abater1994|abater}冲向终点！",
+"top": "今天领跑的是{abater1994|abater}。"
+}
+},
+{
+"sid": "76561198273731096",
+"name": "funcycar",
+"lines": {
+"join": "这是{funcycar|Funky Car}，正在赛段上飞驰。",
+"start": "{funcycar|Funky Car}正在等待发车。",
+"go": "{funcycar|Funky Car}，起步！",
+"finish": "{funcycar|Funky Car}冲过终点线！",
+"top": "今天要挑战的目标时间属于{funcycar|Funky Car}。"
+}
+},
+{
+"sid": "76561198002295454",
+"name": "Claude Roazhons",
+"lines": {
+"join": "看看{Claude Roazhons|fr-FR:Claude Roazhons}跑得怎么样。",
+"start": "{Claude Roazhons|fr-FR:Claude Roazhons}已经来到起点。",
+"go": "{Claude Roazhons|fr-FR:Claude Roazhons}冲出去了！",
+"finish": "{Claude Roazhons|fr-FR:Claude Roazhons}到达终点！",
+"top": "{Claude Roazhons|fr-FR:Claude Roazhons}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198076227467",
+"name": "Simty [FR]",
+"lines": {
+"join": "现在轮到{Simty [FR]|Simty}。",
+"start": "起点线上是{Simty [FR]|Simty}。",
+"go": "{Simty [FR]|Simty}出发了！",
+"finish": "{Simty [FR]|Simty}冲向终点！",
+"top": "{Simty [FR]|Simty}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199065298039",
+"name": "Demegolfemente",
+"lines": {
+"join": "这是{Demegolfemente|it-IT:Demegolfemente}，正在赛段上飞驰。",
+"start": "{Demegolfemente|it-IT:Demegolfemente}已经来到起点。",
+"go": "{Demegolfemente|it-IT:Demegolfemente}出发了！",
+"finish": "{Demegolfemente|it-IT:Demegolfemente}冲过终点线！",
+"top": "今天要挑战的目标时间属于{Demegolfemente|it-IT:Demegolfemente}。"
+}
+},
+{
+"sid": "76561199848400970",
+"name": "Rehakcsabi",
+"lines": {
+"join": "我们来看{Rehakcsabi|hu-HU:Rehák Csabi}在赛段上的表现。",
+"start": "{Rehakcsabi|hu-HU:Rehák Csabi}正在等待发车。",
+"go": "{Rehakcsabi|hu-HU:Rehák Csabi}冲出去了！",
+"finish": "{Rehakcsabi|hu-HU:Rehák Csabi}到达终点！",
+"top": "{Rehakcsabi|hu-HU:Rehák Csabi}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199043971575",
+"name": "Thesamurai761",
+"lines": {
+"join": "这是{Thesamurai761|The Samurai}，正在赛段上飞驰。",
+"start": "{Thesamurai761|The Samurai}已经来到起点。",
+"go": "{Thesamurai761|The Samurai}冲出去了！",
+"finish": "{Thesamurai761|The Samurai}冲过终点线！",
+"top": "今天排名第一的是{Thesamurai761|The Samurai}。"
+}
+},
+{
+"sid": "76561198011517644",
+"name": "Pier Luigi Alessio",
+"lines": {
+"join": "看看{Pier Luigi Alessio|it-IT:Pier Luigi Alessio}跑得怎么样。",
+"start": "{Pier Luigi Alessio|it-IT:Pier Luigi Alessio}正在等待发车。",
+"go": "{Pier Luigi Alessio|it-IT:Pier Luigi Alessio}出发了！",
+"finish": "{Pier Luigi Alessio|it-IT:Pier Luigi Alessio}冲过终点线！",
+"top": "今天领跑的是{Pier Luigi Alessio|it-IT:Pier Luigi Alessio}。"
+}
+},
+{
+"sid": "76561198453206157",
+"name": "Solid",
+"lines": {
+"join": "镜头切换到{Solid|Solid}。",
+"start": "起点线上是{Solid|Solid}。",
+"go": "{Solid|Solid}出发了！",
+"finish": "{Solid|Solid}冲过终点线！",
+"top": "今天要挑战的目标时间属于{Solid|Solid}。"
+}
+},
+{
+"sid": "76561198732222121",
+"name": "Rescat18",
+"lines": {
+"join": "看看{Rescat18|Rescat}跑得怎么样。",
+"start": "起点线上是{Rescat18|Rescat}。",
+"go": "{Rescat18|Rescat}，起步！",
+"finish": "{Rescat18|Rescat}冲过终点线！",
+"top": "今天要挑战的目标时间属于{Rescat18|Rescat}。"
+}
+},
+{
+"sid": "76561199814494468",
+"name": "FAB1402[FR]",
+"lines": {
+"join": "现在轮到{FAB1402[FR]|Fab}。",
+"start": "起点线上是{FAB1402[FR]|Fab}。",
+"go": "{FAB1402[FR]|Fab}出发了！",
+"finish": "{FAB1402[FR]|Fab}冲过终点线！",
+"top": "{FAB1402[FR]|Fab}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198453152008",
+"name": "andershaheim",
+"lines": {
+"join": "我们来看{andershaheim|Anders Haheim}在赛段上的表现。",
+"start": "{andershaheim|Anders Haheim}正在等待发车。",
+"go": "{andershaheim|Anders Haheim}出发了！",
+"finish": "{andershaheim|Anders Haheim}冲向终点！",
+"top": "{andershaheim|Anders Haheim}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199046629787",
+"name": "canter10",
+"lines": {
+"join": "这是{canter10|canter}，正在赛段上飞驰。",
+"start": "起点线上是{canter10|canter}。",
+"go": "{canter10|canter}出发了！",
+"finish": "{canter10|canter}到达终点！",
+"top": "今天要挑战的目标时间属于{canter10|canter}。"
+}
+},
+{
+"sid": "76561198744273889",
+"name": "GUSMAN69",
+"lines": {
+"join": "现在轮到{GUSMAN69|Gusman}。",
+"start": "{GUSMAN69|Gusman}正在等待发车。",
+"go": "{GUSMAN69|Gusman}，起步！",
+"finish": "{GUSMAN69|Gusman}到达终点！",
+"top": "今天领跑的是{GUSMAN69|Gusman}。"
+}
+},
+{
+"sid": "76561198067813304",
+"name": "StomiGee",
+"lines": {
+"join": "现在轮到{StomiGee|Stomi Gee}。",
+"start": "起点线上是{StomiGee|Stomi Gee}。",
+"go": "{StomiGee|Stomi Gee}冲出去了！",
+"finish": "{StomiGee|Stomi Gee}冲过终点线！",
+"top": "今天领跑的是{StomiGee|Stomi Gee}。"
+}
+},
+{
+"sid": "76561198869522121",
+"name": "veloce71",
+"lines": {
+"join": "看看{veloce71|veloce}跑得怎么样。",
+"start": "起点线上是{veloce71|veloce}。",
+"go": "{veloce71|veloce}，起步！",
+"finish": "{veloce71|veloce}冲过终点线！",
+"top": "今天要挑战的目标时间属于{veloce71|veloce}。"
+}
+},
+{
+"sid": "76561199484313082",
+"name": "D. Iozzi",
+"lines": {
+"join": "我们来看{D. Iozzi|it-IT:D Iozzi}在赛段上的表现。",
+"start": "{D. Iozzi|it-IT:D Iozzi}正在等待发车。",
+"go": "{D. Iozzi|it-IT:D Iozzi}，起步！",
+"finish": "{D. Iozzi|it-IT:D Iozzi}冲向终点！",
+"top": "{D. Iozzi|it-IT:D Iozzi}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198050053425",
+"name": "OctopuSofi",
+"lines": {
+"join": "看看{OctopuSofi|Octopu Sofi}跑得怎么样。",
+"start": "起点线上是{OctopuSofi|Octopu Sofi}。",
+"go": "{OctopuSofi|Octopu Sofi}，起步！",
+"finish": "{OctopuSofi|Octopu Sofi}冲过终点线！",
+"top": "今天排名第一的是{OctopuSofi|Octopu Sofi}。"
+}
+},
+{
+"sid": "76561199864551685",
+"name": "David Glr",
+"lines": {
+"join": "现在轮到{David Glr|David G L R}。",
+"start": "起点线上是{David Glr|David G L R}。",
+"go": "{David Glr|David G L R}出发了！",
+"finish": "{David Glr|David G L R}冲过终点线！",
+"top": "今天要挑战的目标时间属于{David Glr|David G L R}。"
+}
+},
+{
+"sid": "76561198967297681",
+"name": "AtteszOne",
+"lines": {
+"join": "现在轮到{AtteszOne|Attesz One}。",
+"start": "{AtteszOne|Attesz One}已经来到起点。",
+"go": "{AtteszOne|Attesz One}冲出去了！",
+"finish": "{AtteszOne|Attesz One}冲过终点线！",
+"top": "今天要挑战的目标时间属于{AtteszOne|Attesz One}。"
+}
+},
+{
+"sid": "76561199164078554",
+"name": "Shukugawa_firefly",
+"lines": {
+"join": "镜头切换到{Shukugawa_firefly|Shukugawa Firefly}。",
+"start": "起点线上是{Shukugawa_firefly|Shukugawa Firefly}。",
+"go": "{Shukugawa_firefly|Shukugawa Firefly}出发了！",
+"finish": "{Shukugawa_firefly|Shukugawa Firefly}到达终点！",
+"top": "{Shukugawa_firefly|Shukugawa Firefly}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199526817737",
+"name": "Gianluca Cavinato",
+"lines": {
+"join": "现在轮到{Gianluca Cavinato|it-IT:Gianluca Cavinato}。",
+"start": "起点线上是{Gianluca Cavinato|it-IT:Gianluca Cavinato}。",
+"go": "{Gianluca Cavinato|it-IT:Gianluca Cavinato}出发了！",
+"finish": "{Gianluca Cavinato|it-IT:Gianluca Cavinato}冲过终点线！",
+"top": "{Gianluca Cavinato|it-IT:Gianluca Cavinato}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198340076881",
+"name": "ringo120",
+"lines": {
+"join": "我们来看{ringo120|ringo}在赛段上的表现。",
+"start": "{ringo120|ringo}已经来到起点。",
+"go": "{ringo120|ringo}出发了！",
+"finish": "{ringo120|ringo}到达终点！",
+"top": "{ringo120|ringo}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198339110912",
+"name": "Stiffl Tamás",
+"lines": {
+"join": "看看{Stiffl Tamás|hu-HU:Stiffl Tamás}跑得怎么样。",
+"start": "起点线上是{Stiffl Tamás|hu-HU:Stiffl Tamás}。",
+"go": "{Stiffl Tamás|hu-HU:Stiffl Tamás}冲出去了！",
+"finish": "{Stiffl Tamás|hu-HU:Stiffl Tamás}到达终点！",
+"top": "{Stiffl Tamás|hu-HU:Stiffl Tamás}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199853815076",
+"name": "tristan renaudot",
+"lines": {
+"join": "看看{tristan renaudot|fr-FR:Tristan Renaudot}跑得怎么样。",
+"start": "起点线上是{tristan renaudot|fr-FR:Tristan Renaudot}。",
+"go": "{tristan renaudot|fr-FR:Tristan Renaudot}，起步！",
+"finish": "{tristan renaudot|fr-FR:Tristan Renaudot}冲过终点线！",
+"top": "今天排名第一的是{tristan renaudot|fr-FR:Tristan Renaudot}。"
+}
+},
+{
+"sid": "76561198759574070",
+"name": "Porsche 997 C4S",
+"lines": {
+"join": "现在轮到{Porsche 997 C4S|Porsche nine nine seven}。",
+"start": "{Porsche 997 C4S|Porsche nine nine seven}已经来到起点。",
+"go": "{Porsche 997 C4S|Porsche nine nine seven}冲出去了！",
+"finish": "{Porsche 997 C4S|Porsche nine nine seven}冲过终点线！",
+"top": "今天排名第一的是{Porsche 997 C4S|Porsche nine nine seven}。"
+}
+},
+{
+"sid": "76561197999744192",
+"name": "Casa_12",
+"lines": {
+"join": "镜头切换到{Casa_12|Casa}。",
+"start": "起点线上是{Casa_12|Casa}。",
+"go": "{Casa_12|Casa}冲出去了！",
+"finish": "{Casa_12|Casa}到达终点！",
+"top": "今天排名第一的是{Casa_12|Casa}。"
+}
+},
+{
+"sid": "76561199822691875",
+"name": "bibazzo2015",
+"lines": {
+"join": "我们来看{bibazzo2015|bibazzo}在赛段上的表现。",
+"start": "{bibazzo2015|bibazzo}已经来到起点。",
+"go": "{bibazzo2015|bibazzo}冲出去了！",
+"finish": "{bibazzo2015|bibazzo}冲向终点！",
+"top": "今天要挑战的目标时间属于{bibazzo2015|bibazzo}。"
+}
+},
+{
+"sid": "76561198217948633",
+"name": "denir.pacin.brand",
+"lines": {
+"join": "现在轮到{denir.pacin.brand|Denir Pacin Brand}。",
+"start": "{denir.pacin.brand|Denir Pacin Brand}正在等待发车。",
+"go": "{denir.pacin.brand|Denir Pacin Brand}出发了！",
+"finish": "{denir.pacin.brand|Denir Pacin Brand}冲过终点线！",
+"top": "今天要挑战的目标时间属于{denir.pacin.brand|Denir Pacin Brand}。"
+}
+},
+{
+"sid": "76561198813532169",
+"name": "sousajoaov",
+"lines": {
+"join": "现在轮到{sousajoaov|pt-PT:Sousa João}。",
+"start": "{sousajoaov|pt-PT:Sousa João}已经来到起点。",
+"go": "{sousajoaov|pt-PT:Sousa João}，起步！",
+"finish": "{sousajoaov|pt-PT:Sousa João}冲向终点！",
+"top": "{sousajoaov|pt-PT:Sousa João}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199037268319",
+"name": "K.Krisztián",
+"lines": {
+"join": "看看{K.Krisztián|hu-HU:K Krisztián}跑得怎么样。",
+"start": "{K.Krisztián|hu-HU:K Krisztián}已经来到起点。",
+"go": "{K.Krisztián|hu-HU:K Krisztián}，起步！",
+"finish": "{K.Krisztián|hu-HU:K Krisztián}冲过终点线！",
+"top": "今天要挑战的目标时间属于{K.Krisztián|hu-HU:K Krisztián}。"
+}
+},
+{
+"sid": "76561197982218656",
+"name": "Bughuul",
+"lines": {
+"join": "我们来看{Bughuul|Bughuul}在赛段上的表现。",
+"start": "{Bughuul|Bughuul}已经来到起点。",
+"go": "{Bughuul|Bughuul}，起步！",
+"finish": "{Bughuul|Bughuul}到达终点！",
+"top": "{Bughuul|Bughuul}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199040019799",
+"name": "mityazzz",
+"lines": {
+"join": "镜头切换到{mityazzz|Mitya}。",
+"start": "{mityazzz|Mitya}正在等待发车。",
+"go": "{mityazzz|Mitya}，起步！",
+"finish": "{mityazzz|Mitya}冲过终点线！",
+"top": "今天排名第一的是{mityazzz|Mitya}。"
+}
+},
+{
+"sid": "76561199603789512",
+"name": "tyuo100pcg",
+"lines": {
+"join": "现在轮到{tyuo100pcg|Chuo}。",
+"start": "{tyuo100pcg|Chuo}已经来到起点。",
+"go": "{tyuo100pcg|Chuo}，起步！",
+"finish": "{tyuo100pcg|Chuo}冲过终点线！",
+"top": "今天要挑战的目标时间属于{tyuo100pcg|Chuo}。"
+}
+},
+{
+"sid": "76561198056287429",
+"name": "Flyman_hm_1225",
+"lines": {
+"join": "我们来看{Flyman_hm_1225|Flyman}在赛段上的表现。",
+"start": "{Flyman_hm_1225|Flyman}正在等待发车。",
+"go": "{Flyman_hm_1225|Flyman}出发了！",
+"finish": "{Flyman_hm_1225|Flyman}冲过终点线！",
+"top": "{Flyman_hm_1225|Flyman}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198124568243",
+"name": "[CQS] totti66",
+"lines": {
+"join": "这是{[CQS] totti66|Totti}，正在赛段上飞驰。",
+"start": "{[CQS] totti66|Totti}正在等待发车。",
+"go": "{[CQS] totti66|Totti}冲出去了！",
+"finish": "{[CQS] totti66|Totti}冲向终点！",
+"top": "今天排名第一的是{[CQS] totti66|Totti}。"
+}
+},
+{
+"sid": "76561198283957536",
+"name": "ptilouis46",
+"lines": {
+"join": "这是{ptilouis46|fr-FR:P'tit Louis}，正在赛段上飞驰。",
+"start": "{ptilouis46|fr-FR:P'tit Louis}已经来到起点。",
+"go": "{ptilouis46|fr-FR:P'tit Louis}，起步！",
+"finish": "{ptilouis46|fr-FR:P'tit Louis}冲过终点线！",
+"top": "{ptilouis46|fr-FR:P'tit Louis}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198312273324",
+"name": "byouteki",
+"lines": {
+"join": "现在轮到{byouteki|byouteki}。",
+"start": "{byouteki|byouteki}正在等待发车。",
+"go": "{byouteki|byouteki}，起步！",
+"finish": "{byouteki|byouteki}冲向终点！",
+"top": "今天领跑的是{byouteki|byouteki}。"
+}
+},
+{
+"sid": "76561197970976147",
+"name": "xxjeanxx",
+"lines": {
+"join": "看看{xxjeanxx|fr-FR:Jean}跑得怎么样。",
+"start": "{xxjeanxx|fr-FR:Jean}已经来到起点。",
+"go": "{xxjeanxx|fr-FR:Jean}冲出去了！",
+"finish": "{xxjeanxx|fr-FR:Jean}冲过终点线！",
+"top": "今天排名第一的是{xxjeanxx|fr-FR:Jean}。"
+}
+},
+{
+"sid": "76561198142608012",
+"name": "frattivo",
+"lines": {
+"join": "看看{frattivo|frattivo}跑得怎么样。",
+"start": "起点线上是{frattivo|frattivo}。",
+"go": "{frattivo|frattivo}冲出去了！",
+"finish": "{frattivo|frattivo}冲过终点线！",
+"top": "今天领跑的是{frattivo|frattivo}。"
+}
+},
+{
+"sid": "76561197995425066",
+"name": "George OSARU",
+"lines": {
+"join": "这是{George OSARU|George Osaru}，正在赛段上飞驰。",
+"start": "{George OSARU|George Osaru}正在等待发车。",
+"go": "{George OSARU|George Osaru}冲出去了！",
+"finish": "{George OSARU|George Osaru}到达终点！",
+"top": "今天要挑战的目标时间属于{George OSARU|George Osaru}。"
+}
+},
+{
+"sid": "76561199107856186",
+"name": "haru.kuma",
+"lines": {
+"join": "这是{haru.kuma|Haru Kuma}，正在赛段上飞驰。",
+"start": "{haru.kuma|Haru Kuma}已经来到起点。",
+"go": "{haru.kuma|Haru Kuma}冲出去了！",
+"finish": "{haru.kuma|Haru Kuma}到达终点！",
+"top": "{haru.kuma|Haru Kuma}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198008256482",
+"name": "j.teoule",
+"lines": {
+"join": "我们来看{j.teoule|fr-FR:J. Téoule}在赛段上的表现。",
+"start": "{j.teoule|fr-FR:J. Téoule}正在等待发车。",
+"go": "{j.teoule|fr-FR:J. Téoule}，起步！",
+"finish": "{j.teoule|fr-FR:J. Téoule}到达终点！",
+"top": "今天排名第一的是{j.teoule|fr-FR:J. Téoule}。"
+}
+},
+{
+"sid": "76561197997417563",
+"name": "Applemint",
+"lines": {
+"join": "看看{Applemint|Applemint}跑得怎么样。",
+"start": "{Applemint|Applemint}已经来到起点。",
+"go": "{Applemint|Applemint}冲出去了！",
+"finish": "{Applemint|Applemint}冲过终点线！",
+"top": "今天领跑的是{Applemint|Applemint}。"
+}
+},
+{
+"sid": "76561198845315241",
+"name": "Facu",
+"lines": {
+"join": "看看{Facu|Facu}跑得怎么样。",
+"start": "{Facu|Facu}已经来到起点。",
+"go": "{Facu|Facu}，起步！",
+"finish": "{Facu|Facu}冲过终点线！",
+"top": "{Facu|Facu}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199493788606",
+"name": "Samuele Paterni",
+"lines": {
+"join": "镜头切换到{Samuele Paterni|it-IT:Samuele Paterni}。",
+"start": "{Samuele Paterni|it-IT:Samuele Paterni}正在等待发车。",
+"go": "{Samuele Paterni|it-IT:Samuele Paterni}，起步！",
+"finish": "{Samuele Paterni|it-IT:Samuele Paterni}冲过终点线！",
+"top": "今天要挑战的目标时间属于{Samuele Paterni|it-IT:Samuele Paterni}。"
+}
+},
+{
+"sid": "76561199152430151",
+"name": "tndk",
+"lines": {
+"join": "现在轮到{tndk|T N D K}。",
+"start": "{tndk|T N D K}已经来到起点。",
+"go": "{tndk|T N D K}出发了！",
+"finish": "{tndk|T N D K}冲过终点线！",
+"top": "今天领跑的是{tndk|T N D K}。"
+}
+},
+{
+"sid": "76561197994230237",
+"name": "Sanyi6488",
+"lines": {
+"join": "镜头切换到{Sanyi6488|Sanyi}。",
+"start": "{Sanyi6488|Sanyi}已经来到起点。",
+"go": "{Sanyi6488|Sanyi}冲出去了！",
+"finish": "{Sanyi6488|Sanyi}冲过终点线！",
+"top": "{Sanyi6488|Sanyi}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198905641376",
+"name": "Wolf24h",
+"lines": {
+"join": "这是{Wolf24h|Wolf}，正在赛段上飞驰。",
+"start": "起点线上是{Wolf24h|Wolf}。",
+"go": "{Wolf24h|Wolf}出发了！",
+"finish": "{Wolf24h|Wolf}冲过终点线！",
+"top": "今天要挑战的目标时间属于{Wolf24h|Wolf}。"
+}
+},
+{
+"sid": "76561198119765996",
+"name": "cactus_s",
+"lines": {
+"join": "这是{cactus_s|cactus S}，正在赛段上飞驰。",
+"start": "{cactus_s|cactus S}正在等待发车。",
+"go": "{cactus_s|cactus S}出发了！",
+"finish": "{cactus_s|cactus S}冲过终点线！",
+"top": "今天要挑战的目标时间属于{cactus_s|cactus S}。"
+}
+},
+{
+"sid": "76561198231637856",
+"name": "Felipe Matta",
+"lines": {
+"join": "这是{Felipe Matta|Felipe Matta}，正在赛段上飞驰。",
+"start": "{Felipe Matta|Felipe Matta}正在等待发车。",
+"go": "{Felipe Matta|Felipe Matta}，起步！",
+"finish": "{Felipe Matta|Felipe Matta}到达终点！",
+"top": "今天排名第一的是{Felipe Matta|Felipe Matta}。"
+}
+},
+{
+"sid": "76561199683551902",
+"name": "Austig",
+"lines": {
+"join": "我们来看{Austig|Austig}在赛段上的表现。",
+"start": "{Austig|Austig}已经来到起点。",
+"go": "{Austig|Austig}冲出去了！",
+"finish": "{Austig|Austig}到达终点！",
+"top": "今天要挑战的目标时间属于{Austig|Austig}。"
+}
+},
+{
+"sid": "76561198118786420",
+"name": "kregs77",
+"lines": {
+"join": "现在轮到{kregs77|kregs}。",
+"start": "{kregs77|kregs}已经来到起点。",
+"go": "{kregs77|kregs}冲出去了！",
+"finish": "{kregs77|kregs}到达终点！",
+"top": "{kregs77|kregs}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198135845572",
+"name": "Kadra",
+"lines": {
+"join": "现在轮到{Kadra|Kadra}。",
+"start": "{Kadra|Kadra}已经来到起点。",
+"go": "{Kadra|Kadra}，起步！",
+"finish": "{Kadra|Kadra}冲向终点！",
+"top": "今天领跑的是{Kadra|Kadra}。"
+}
+},
+{
+"sid": "76561199202549369",
+"name": "Sousa_x69",
+"lines": {
+"join": "镜头切换到{Sousa_x69|pt-PT:Sousa}。",
+"start": "起点线上是{Sousa_x69|pt-PT:Sousa}。",
+"go": "{Sousa_x69|pt-PT:Sousa}冲出去了！",
+"finish": "{Sousa_x69|pt-PT:Sousa}冲向终点！",
+"top": "今天要挑战的目标时间属于{Sousa_x69|pt-PT:Sousa}。"
+}
+},
+{
+"sid": "76561198083587249",
+"name": "pierre",
+"lines": {
+"join": "现在轮到{pierre|pierre}。",
+"start": "{pierre|pierre}已经来到起点。",
+"go": "{pierre|pierre}，起步！",
+"finish": "{pierre|pierre}冲向终点！",
+"top": "今天领跑的是{pierre|pierre}。"
+}
+},
+{
+"sid": "76561197973389045",
+"name": "[NTF]Angecris",
+"lines": {
+"join": "现在轮到{[NTF]Angecris|Angecris}。",
+"start": "起点线上是{[NTF]Angecris|Angecris}。",
+"go": "{[NTF]Angecris|Angecris}，起步！",
+"finish": "{[NTF]Angecris|Angecris}到达终点！",
+"top": "今天领跑的是{[NTF]Angecris|Angecris}。"
+}
+},
+{
+"sid": "76561198255340896",
+"name": "StrandedComrade",
+"lines": {
+"join": "看看{StrandedComrade|Stranded Comrade}跑得怎么样。",
+"start": "{StrandedComrade|Stranded Comrade}已经来到起点。",
+"go": "{StrandedComrade|Stranded Comrade}冲出去了！",
+"finish": "{StrandedComrade|Stranded Comrade}到达终点！",
+"top": "今天要挑战的目标时间属于{StrandedComrade|Stranded Comrade}。"
+}
+},
+{
+"sid": "76561198045193055",
+"name": "KONI",
+"lines": {
+"join": "我们来看{KONI|Koni}在赛段上的表现。",
+"start": "{KONI|Koni}已经来到起点。",
+"go": "{KONI|Koni}，起步！",
+"finish": "{KONI|Koni}冲过终点线！",
+"top": "{KONI|Koni}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561197997446465",
+"name": "lamaug",
+"lines": {
+"join": "这是{lamaug|lamaug}，正在赛段上飞驰。",
+"start": "{lamaug|lamaug}正在等待发车。",
+"go": "{lamaug|lamaug}，起步！",
+"finish": "{lamaug|lamaug}到达终点！",
+"top": "{lamaug|lamaug}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198050574330",
+"name": "JeanQuille",
+"lines": {
+"join": "看看{JeanQuille|fr-FR:Jean Quille}跑得怎么样。",
+"start": "起点线上是{JeanQuille|fr-FR:Jean Quille}。",
+"go": "{JeanQuille|fr-FR:Jean Quille}，起步！",
+"finish": "{JeanQuille|fr-FR:Jean Quille}到达终点！",
+"top": "今天排名第一的是{JeanQuille|fr-FR:Jean Quille}。"
+}
+},
+{
+"sid": "76561197979265491",
+"name": "Fredo Vr 37",
+"lines": {
+"join": "这是{Fredo Vr 37|Fredo V R}，正在赛段上飞驰。",
+"start": "{Fredo Vr 37|Fredo V R}已经来到起点。",
+"go": "{Fredo Vr 37|Fredo V R}冲出去了！",
+"finish": "{Fredo Vr 37|Fredo V R}到达终点！",
+"top": "今天领跑的是{Fredo Vr 37|Fredo V R}。"
+}
+},
+{
+"sid": "76561197992473108",
+"name": "mathonet.oli",
+"lines": {
+"join": "这是{mathonet.oli|fr-FR:Oli Mathonet}，正在赛段上飞驰。",
+"start": "{mathonet.oli|fr-FR:Oli Mathonet}已经来到起点。",
+"go": "{mathonet.oli|fr-FR:Oli Mathonet}出发了！",
+"finish": "{mathonet.oli|fr-FR:Oli Mathonet}到达终点！",
+"top": "今天领跑的是{mathonet.oli|fr-FR:Oli Mathonet}。"
+}
+},
+{
+"sid": "76561198039505863",
+"name": "Greendragon",
+"lines": {
+"join": "镜头切换到{Greendragon|Greendragon}。",
+"start": "{Greendragon|Greendragon}已经来到起点。",
+"go": "{Greendragon|Greendragon}，起步！",
+"finish": "{Greendragon|Greendragon}冲向终点！",
+"top": "今天要挑战的目标时间属于{Greendragon|Greendragon}。"
+}
+},
+{
+"sid": "76561198168478487",
+"name": "Braunkinen",
+"lines": {
+"join": "现在轮到{Braunkinen|Braunkinen}。",
+"start": "{Braunkinen|Braunkinen}已经来到起点。",
+"go": "{Braunkinen|Braunkinen}，起步！",
+"finish": "{Braunkinen|Braunkinen}冲向终点！",
+"top": "今天领跑的是{Braunkinen|Braunkinen}。"
+}
+},
+{
+"sid": "76561198349915850",
+"name": "djess",
+"lines": {
+"join": "现在轮到{djess|djess}。",
+"start": "{djess|djess}正在等待发车。",
+"go": "{djess|djess}，起步！",
+"finish": "{djess|djess}冲向终点！",
+"top": "今天领跑的是{djess|djess}。"
+}
+},
+{
+"sid": "76561198366282574",
+"name": "karcsikara",
+"lines": {
+"join": "现在轮到{karcsikara|hu-HU:Karcsi Kara}。",
+"start": "起点线上是{karcsikara|hu-HU:Karcsi Kara}。",
+"go": "{karcsikara|hu-HU:Karcsi Kara}冲出去了！",
+"finish": "{karcsikara|hu-HU:Karcsi Kara}冲向终点！",
+"top": "{karcsikara|hu-HU:Karcsi Kara}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199016710311",
+"name": "Neozzz",
+"lines": {
+"join": "我们来看{Neozzz|Neozzz}在赛段上的表现。",
+"start": "起点线上是{Neozzz|Neozzz}。",
+"go": "{Neozzz|Neozzz}，起步！",
+"finish": "{Neozzz|Neozzz}冲向终点！",
+"top": "今天领跑的是{Neozzz|Neozzz}。"
+}
+},
+{
+"sid": "76561199066006562",
+"name": "F.Bunnta",
+"lines": {
+"join": "现在轮到{F.Bunnta|F. Bunta}。",
+"start": "起点线上是{F.Bunnta|F. Bunta}。",
+"go": "{F.Bunnta|F. Bunta}，起步！",
+"finish": "{F.Bunnta|F. Bunta}到达终点！",
+"top": "今天要挑战的目标时间属于{F.Bunnta|F. Bunta}。"
+}
+},
+{
+"sid": "76561199134482436",
+"name": "[SRR] therealsifou",
+"lines": {
+"join": "镜头切换到{[SRR] therealsifou|The Real Sifou}。",
+"start": "{[SRR] therealsifou|The Real Sifou}已经来到起点。",
+"go": "{[SRR] therealsifou|The Real Sifou}，起步！",
+"finish": "{[SRR] therealsifou|The Real Sifou}冲向终点！",
+"top": "今天要挑战的目标时间属于{[SRR] therealsifou|The Real Sifou}。"
+}
+},
+{
+"sid": "76561199261638980",
+"name": "sandorszatke",
+"lines": {
+"join": "现在轮到{sandorszatke|hu-HU:Sándor Szatke}。",
+"start": "{sandorszatke|hu-HU:Sándor Szatke}正在等待发车。",
+"go": "{sandorszatke|hu-HU:Sándor Szatke}冲出去了！",
+"finish": "{sandorszatke|hu-HU:Sándor Szatke}冲向终点！",
+"top": "{sandorszatke|hu-HU:Sándor Szatke}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198014063601",
+"name": "Hadiprd",
+"lines": {
+"join": "镜头切换到{Hadiprd|Hadiprd}。",
+"start": "{Hadiprd|Hadiprd}正在等待发车。",
+"go": "{Hadiprd|Hadiprd}，起步！",
+"finish": "{Hadiprd|Hadiprd}到达终点！",
+"top": "今天要挑战的目标时间属于{Hadiprd|Hadiprd}。"
+}
+},
+{
+"sid": "76561198299015895",
+"name": "Roms",
+"lines": {
+"join": "这是{Roms|Roms}，正在赛段上飞驰。",
+"start": "{Roms|Roms}已经来到起点。",
+"go": "{Roms|Roms}冲出去了！",
+"finish": "{Roms|Roms}冲向终点！",
+"top": "今天排名第一的是{Roms|Roms}。"
+}
+},
+{
+"sid": "76561199148324159",
+"name": "Phil69290",
+"lines": {
+"join": "现在轮到{Phil69290|Phil}。",
+"start": "{Phil69290|Phil}正在等待发车。",
+"go": "{Phil69290|Phil}出发了！",
+"finish": "{Phil69290|Phil}到达终点！",
+"top": "{Phil69290|Phil}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199159074441",
+"name": "Daniele Barbero",
+"lines": {
+"join": "镜头切换到{Daniele Barbero|it-IT:Daniele Barbero}。",
+"start": "{Daniele Barbero|it-IT:Daniele Barbero}正在等待发车。",
+"go": "{Daniele Barbero|it-IT:Daniele Barbero}冲出去了！",
+"finish": "{Daniele Barbero|it-IT:Daniele Barbero}冲过终点线！",
+"top": "今天排名第一的是{Daniele Barbero|it-IT:Daniele Barbero}。"
+}
+},
+{
+"sid": "76561199261137339",
+"name": "DanielSantosPOA(BR)",
+"lines": {
+"join": "看看{DanielSantosPOA(BR)|pt-BR:Daniel Santos}跑得怎么样。",
+"start": "起点线上是{DanielSantosPOA(BR)|pt-BR:Daniel Santos}。",
+"go": "{DanielSantosPOA(BR)|pt-BR:Daniel Santos}出发了！",
+"finish": "{DanielSantosPOA(BR)|pt-BR:Daniel Santos}到达终点！",
+"top": "今天领跑的是{DanielSantosPOA(BR)|pt-BR:Daniel Santos}。"
+}
+},
+{
+"sid": "76561199590773411",
+"name": "surlinachristophe",
+"lines": {
+"join": "这是{surlinachristophe|fr-FR:Christophe Surlina}，正在赛段上飞驰。",
+"start": "起点线上是{surlinachristophe|fr-FR:Christophe Surlina}。",
+"go": "{surlinachristophe|fr-FR:Christophe Surlina}冲出去了！",
+"finish": "{surlinachristophe|fr-FR:Christophe Surlina}冲向终点！",
+"top": "今天排名第一的是{surlinachristophe|fr-FR:Christophe Surlina}。"
+}
+},
+{
+"sid": "76561198326470938",
+"name": "Rosso_QIM",
+"lines": {
+"join": "我们来看{Rosso_QIM|Rosso Q I M}在赛段上的表现。",
+"start": "起点线上是{Rosso_QIM|Rosso Q I M}。",
+"go": "{Rosso_QIM|Rosso Q I M}冲出去了！",
+"finish": "{Rosso_QIM|Rosso Q I M}冲过终点线！",
+"top": "今天要挑战的目标时间属于{Rosso_QIM|Rosso Q I M}。"
+}
+},
+{
+"sid": "76561198263310321",
+"name": "F4bius",
+"lines": {
+"join": "这是{F4bius|Fabius}，正在赛段上飞驰。",
+"start": "{F4bius|Fabius}正在等待发车。",
+"go": "{F4bius|Fabius}出发了！",
+"finish": "{F4bius|Fabius}到达终点！",
+"top": "今天领跑的是{F4bius|Fabius}。"
+}
+},
+{
+"sid": "76561199237954943",
+"name": "MaxLZ",
+"lines": {
+"join": "我们来看{MaxLZ|Max L Z}在赛段上的表现。",
+"start": "起点线上是{MaxLZ|Max L Z}。",
+"go": "{MaxLZ|Max L Z}，起步！",
+"finish": "{MaxLZ|Max L Z}冲向终点！",
+"top": "{MaxLZ|Max L Z}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199394369928",
+"name": "Elitechauve86",
+"lines": {
+"join": "我们来看{Elitechauve86|fr-FR:Élite Chauve}在赛段上的表现。",
+"start": "{Elitechauve86|fr-FR:Élite Chauve}已经来到起点。",
+"go": "{Elitechauve86|fr-FR:Élite Chauve}出发了！",
+"finish": "{Elitechauve86|fr-FR:Élite Chauve}冲过终点线！",
+"top": "今天领跑的是{Elitechauve86|fr-FR:Élite Chauve}。"
+}
+},
+{
+"sid": "76561198054412382",
+"name": "amagurichan",
+"lines": {
+"join": "我们来看{amagurichan|Amaguri-chan}在赛段上的表现。",
+"start": "{amagurichan|Amaguri-chan}已经来到起点。",
+"go": "{amagurichan|Amaguri-chan}出发了！",
+"finish": "{amagurichan|Amaguri-chan}冲向终点！",
+"top": "{amagurichan|Amaguri-chan}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198087313300",
+"name": "Afuro-rey",
+"lines": {
+"join": "这是{Afuro-rey|Afuro Rey}，正在赛段上飞驰。",
+"start": "{Afuro-rey|Afuro Rey}已经来到起点。",
+"go": "{Afuro-rey|Afuro Rey}，起步！",
+"finish": "{Afuro-rey|Afuro Rey}冲过终点线！",
+"top": "今天领跑的是{Afuro-rey|Afuro Rey}。"
+}
+},
+{
+"sid": "76561198128892721",
+"name": "masa",
+"lines": {
+"join": "看看{masa|masa}跑得怎么样。",
+"start": "{masa|masa}正在等待发车。",
+"go": "{masa|masa}冲出去了！",
+"finish": "{masa|masa}冲过终点线！",
+"top": "今天要挑战的目标时间属于{masa|masa}。"
+}
+},
+{
+"sid": "76561198028479853",
+"name": "thedownwardmachine",
+"lines": {
+"join": "我们来看{thedownwardmachine|The Downward Machine}在赛段上的表现。",
+"start": "{thedownwardmachine|The Downward Machine}正在等待发车。",
+"go": "{thedownwardmachine|The Downward Machine}出发了！",
+"finish": "{thedownwardmachine|The Downward Machine}冲向终点！",
+"top": "{thedownwardmachine|The Downward Machine}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199252513865",
+"name": "pakubebe",
+"lines": {
+"join": "现在轮到{pakubebe|pakubebe}。",
+"start": "{pakubebe|pakubebe}正在等待发车。",
+"go": "{pakubebe|pakubebe}出发了！",
+"finish": "{pakubebe|pakubebe}冲向终点！",
+"top": "今天排名第一的是{pakubebe|pakubebe}。"
+}
+},
+{
+"sid": "76561198037052309",
+"name": "stefano782",
+"lines": {
+"join": "现在轮到{stefano782|stefano}。",
+"start": "{stefano782|stefano}已经来到起点。",
+"go": "{stefano782|stefano}冲出去了！",
+"finish": "{stefano782|stefano}冲向终点！",
+"top": "{stefano782|stefano}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198072821094",
+"name": "albru1",
+"lines": {
+"join": "我们来看{albru1|Albru}在赛段上的表现。",
+"start": "起点线上是{albru1|Albru}。",
+"go": "{albru1|Albru}冲出去了！",
+"finish": "{albru1|Albru}到达终点！",
+"top": "今天领跑的是{albru1|Albru}。"
+}
+},
+{
+"sid": "76561198276508162",
+"name": "Maxrace",
+"lines": {
+"join": "看看{Maxrace|Maxrace}跑得怎么样。",
+"start": "{Maxrace|Maxrace}正在等待发车。",
+"go": "{Maxrace|Maxrace}出发了！",
+"finish": "{Maxrace|Maxrace}到达终点！",
+"top": "今天排名第一的是{Maxrace|Maxrace}。"
+}
+},
+{
+"sid": "76561199107115979",
+"name": "mkkrisz23",
+"lines": {
+"join": "镜头切换到{mkkrisz23|hu-HU:M K Krisz}。",
+"start": "起点线上是{mkkrisz23|hu-HU:M K Krisz}。",
+"go": "{mkkrisz23|hu-HU:M K Krisz}出发了！",
+"finish": "{mkkrisz23|hu-HU:M K Krisz}冲向终点！",
+"top": "今天要挑战的目标时间属于{mkkrisz23|hu-HU:M K Krisz}。"
+}
+},
+{
+"sid": "76561197969767405",
+"name": "Bee_Racer",
+"lines": {
+"join": "我们来看{Bee_Racer|Bee Racer}在赛段上的表现。",
+"start": "{Bee_Racer|Bee Racer}正在等待发车。",
+"go": "{Bee_Racer|Bee Racer}，起步！",
+"finish": "{Bee_Racer|Bee Racer}到达终点！",
+"top": "今天领跑的是{Bee_Racer|Bee Racer}。"
+}
+},
+{
+"sid": "76561198840204907",
+"name": "John C Rocky",
+"lines": {
+"join": "看看{John C Rocky|John C Rocky}跑得怎么样。",
+"start": "{John C Rocky|John C Rocky}正在等待发车。",
+"go": "{John C Rocky|John C Rocky}，起步！",
+"finish": "{John C Rocky|John C Rocky}冲过终点线！",
+"top": "今天要挑战的目标时间属于{John C Rocky|John C Rocky}。"
+}
+},
+{
+"sid": "76561199107784828",
+"name": "cissou108",
+"lines": {
+"join": "我们来看{cissou108|cissou}在赛段上的表现。",
+"start": "{cissou108|cissou}已经来到起点。",
+"go": "{cissou108|cissou}冲出去了！",
+"finish": "{cissou108|cissou}到达终点！",
+"top": "今天领跑的是{cissou108|cissou}。"
+}
+},
+{
+"sid": "76561199562573334",
+"name": "dorian.delagne",
+"lines": {
+"join": "这是{dorian.delagne|fr-FR:Dorian Delagne}，正在赛段上飞驰。",
+"start": "{dorian.delagne|fr-FR:Dorian Delagne}已经来到起点。",
+"go": "{dorian.delagne|fr-FR:Dorian Delagne}，起步！",
+"finish": "{dorian.delagne|fr-FR:Dorian Delagne}冲过终点线！",
+"top": "今天要挑战的目标时间属于{dorian.delagne|fr-FR:Dorian Delagne}。"
+}
+},
+{
+"sid": "76561198896195847",
+"name": "esimic",
+"lines": {
+"join": "我们来看{esimic|esimic}在赛段上的表现。",
+"start": "起点线上是{esimic|esimic}。",
+"go": "{esimic|esimic}，起步！",
+"finish": "{esimic|esimic}冲过终点线！",
+"top": "今天领跑的是{esimic|esimic}。"
+}
+},
+{
+"sid": "76561198875608017",
+"name": "[GFnR]Gurren_Su-27",
+"lines": {
+"join": "现在轮到{[GFnR]Gurren_Su-27|Gurren}。",
+"start": "{[GFnR]Gurren_Su-27|Gurren}已经来到起点。",
+"go": "{[GFnR]Gurren_Su-27|Gurren}冲出去了！",
+"finish": "{[GFnR]Gurren_Su-27|Gurren}到达终点！",
+"top": "今天要挑战的目标时间属于{[GFnR]Gurren_Su-27|Gurren}。"
+}
+},
+{
+"sid": "76561199003761834",
+"name": "j.lespits",
+"lines": {
+"join": "这是{j.lespits|J. Lespits}，正在赛段上飞驰。",
+"start": "起点线上是{j.lespits|J. Lespits}。",
+"go": "{j.lespits|J. Lespits}冲出去了！",
+"finish": "{j.lespits|J. Lespits}冲过终点线！",
+"top": "今天排名第一的是{j.lespits|J. Lespits}。"
+}
+},
+{
+"sid": "76561198938704911",
+"name": "b.gea17",
+"lines": {
+"join": "这是{b.gea17|B. Gea}，正在赛段上飞驰。",
+"start": "起点线上是{b.gea17|B. Gea}。",
+"go": "{b.gea17|B. Gea}冲出去了！",
+"finish": "{b.gea17|B. Gea}冲过终点线！",
+"top": "{b.gea17|B. Gea}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199076647579",
+"name": "frascoia.g",
+"lines": {
+"join": "这是{frascoia.g|Frascoia G}，正在赛段上飞驰。",
+"start": "{frascoia.g|Frascoia G}已经来到起点。",
+"go": "{frascoia.g|Frascoia G}出发了！",
+"finish": "{frascoia.g|Frascoia G}冲过终点线！",
+"top": "今天要挑战的目标时间属于{frascoia.g|Frascoia G}。"
+}
+},
+{
+"sid": "76561199021647363",
+"name": "waka",
+"lines": {
+"join": "我们来看{waka|waka}在赛段上的表现。",
+"start": "{waka|waka}正在等待发车。",
+"go": "{waka|waka}冲出去了！",
+"finish": "{waka|waka}冲向终点！",
+"top": "今天要挑战的目标时间属于{waka|waka}。"
+}
+},
+{
+"sid": "76561198163224500",
+"name": "mathieu",
+"lines": {
+"join": "这是{mathieu|mathieu}，正在赛段上飞驰。",
+"start": "{mathieu|mathieu}正在等待发车。",
+"go": "{mathieu|mathieu}，起步！",
+"finish": "{mathieu|mathieu}冲向终点！",
+"top": "今天要挑战的目标时间属于{mathieu|mathieu}。"
+}
+},
+{
+"sid": "76561198381241140",
+"name": "THEO-SAM",
+"lines": {
+"join": "我们来看{THEO-SAM|Theo Sam}在赛段上的表现。",
+"start": "起点线上是{THEO-SAM|Theo Sam}。",
+"go": "{THEO-SAM|Theo Sam}出发了！",
+"finish": "{THEO-SAM|Theo Sam}冲过终点线！",
+"top": "{THEO-SAM|Theo Sam}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198250992210",
+"name": "Andreattila2127",
+"lines": {
+"join": "这是{Andreattila2127|hu-HU:Andre Attila}，正在赛段上飞驰。",
+"start": "{Andreattila2127|hu-HU:Andre Attila}已经来到起点。",
+"go": "{Andreattila2127|hu-HU:Andre Attila}，起步！",
+"finish": "{Andreattila2127|hu-HU:Andre Attila}冲向终点！",
+"top": "{Andreattila2127|hu-HU:Andre Attila}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199542549601",
+"name": "FunkyRase",
+"lines": {
+"join": "镜头切换到{FunkyRase|Funky Rase}。",
+"start": "{FunkyRase|Funky Rase}已经来到起点。",
+"go": "{FunkyRase|Funky Rase}冲出去了！",
+"finish": "{FunkyRase|Funky Rase}到达终点！",
+"top": "今天排名第一的是{FunkyRase|Funky Rase}。"
+}
+},
+{
+"sid": "76561199800634665",
+"name": "gregvll",
+"lines": {
+"join": "现在轮到{gregvll|Greg V L L}。",
+"start": "{gregvll|Greg V L L}已经来到起点。",
+"go": "{gregvll|Greg V L L}出发了！",
+"finish": "{gregvll|Greg V L L}冲过终点线！",
+"top": "今天领跑的是{gregvll|Greg V L L}。"
+}
+},
+{
+"sid": "76561198017021975",
+"name": "Rwaggy",
+"lines": {
+"join": "看看{Rwaggy|Rwaggy}跑得怎么样。",
+"start": "起点线上是{Rwaggy|Rwaggy}。",
+"go": "{Rwaggy|Rwaggy}冲出去了！",
+"finish": "{Rwaggy|Rwaggy}冲向终点！",
+"top": "{Rwaggy|Rwaggy}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199189092576",
+"name": "hrabovszky.adam",
+"lines": {
+"join": "看看{hrabovszky.adam|hu-HU:Hrabovszky Ádám}跑得怎么样。",
+"start": "{hrabovszky.adam|hu-HU:Hrabovszky Ádám}正在等待发车。",
+"go": "{hrabovszky.adam|hu-HU:Hrabovszky Ádám}，起步！",
+"finish": "{hrabovszky.adam|hu-HU:Hrabovszky Ádám}到达终点！",
+"top": "今天领跑的是{hrabovszky.adam|hu-HU:Hrabovszky Ádám}。"
+}
+},
+{
+"sid": "76561198120811109",
+"name": "h.tkhra",
+"lines": {
+"join": "现在轮到{h.tkhra|H T K H R A}。",
+"start": "{h.tkhra|H T K H R A}已经来到起点。",
+"go": "{h.tkhra|H T K H R A}，起步！",
+"finish": "{h.tkhra|H T K H R A}冲向终点！",
+"top": "今天要挑战的目标时间属于{h.tkhra|H T K H R A}。"
+}
+},
+{
+"sid": "76561198887134405",
+"name": "JATTILA",
+"lines": {
+"join": "这是{JATTILA|J Attila}，正在赛段上飞驰。",
+"start": "起点线上是{JATTILA|J Attila}。",
+"go": "{JATTILA|J Attila}出发了！",
+"finish": "{JATTILA|J Attila}冲向终点！",
+"top": "今天排名第一的是{JATTILA|J Attila}。"
+}
+},
+{
+"sid": "76561198708530826",
+"name": "ManuJve",
+"lines": {
+"join": "我们来看{ManuJve|Manu J V E}在赛段上的表现。",
+"start": "{ManuJve|Manu J V E}已经来到起点。",
+"go": "{ManuJve|Manu J V E}冲出去了！",
+"finish": "{ManuJve|Manu J V E}冲过终点线！",
+"top": "{ManuJve|Manu J V E}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198068722135",
+"name": "mika",
+"lines": {
+"join": "这是{mika|mika}，正在赛段上飞驰。",
+"start": "{mika|mika}正在等待发车。",
+"go": "{mika|mika}冲出去了！",
+"finish": "{mika|mika}冲向终点！",
+"top": "{mika|mika}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198014755214",
+"name": "Paolo Ghibaudo",
+"lines": {
+"join": "镜头切换到{Paolo Ghibaudo|it-IT:Paolo Ghibaudo}。",
+"start": "{Paolo Ghibaudo|it-IT:Paolo Ghibaudo}正在等待发车。",
+"go": "{Paolo Ghibaudo|it-IT:Paolo Ghibaudo}冲出去了！",
+"finish": "{Paolo Ghibaudo|it-IT:Paolo Ghibaudo}冲向终点！",
+"top": "今天领跑的是{Paolo Ghibaudo|it-IT:Paolo Ghibaudo}。"
+}
+},
+{
+"sid": "76561198072308140",
+"name": "babirak.tamas",
+"lines": {
+"join": "现在轮到{babirak.tamas|hu-HU:Babirák Tamás}。",
+"start": "起点线上是{babirak.tamas|hu-HU:Babirák Tamás}。",
+"go": "{babirak.tamas|hu-HU:Babirák Tamás}冲出去了！",
+"finish": "{babirak.tamas|hu-HU:Babirák Tamás}冲过终点线！",
+"top": "今天领跑的是{babirak.tamas|hu-HU:Babirák Tamás}。"
+}
+},
+{
+"sid": "76561198288474789",
+"name": "AHoAHo MAN",
+"lines": {
+"join": "镜头切换到{AHoAHo MAN|Aho Aho Man}。",
+"start": "{AHoAHo MAN|Aho Aho Man}正在等待发车。",
+"go": "{AHoAHo MAN|Aho Aho Man}，起步！",
+"finish": "{AHoAHo MAN|Aho Aho Man}冲过终点线！",
+"top": "{AHoAHo MAN|Aho Aho Man}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199581225683",
+"name": "クビがいたい",
+"lines": {
+"join": "现在轮到{クビがいたい|Kubi ga itai}。",
+"start": "{クビがいたい|Kubi ga itai}正在等待发车。",
+"go": "{クビがいたい|Kubi ga itai}出发了！",
+"finish": "{クビがいたい|Kubi ga itai}冲向终点！",
+"top": "今天要挑战的目标时间属于{クビがいたい|Kubi ga itai}。"
+}
+},
+{
+"sid": "76561199883414557",
+"name": "marco.ciro86",
+"lines": {
+"join": "现在轮到{marco.ciro86|it-IT:Marco Ciro}。",
+"start": "起点线上是{marco.ciro86|it-IT:Marco Ciro}。",
+"go": "{marco.ciro86|it-IT:Marco Ciro}，起步！",
+"finish": "{marco.ciro86|it-IT:Marco Ciro}冲向终点！",
+"top": "今天领跑的是{marco.ciro86|it-IT:Marco Ciro}。"
+}
+},
+{
+"sid": "76561198034532785",
+"name": "izoli [HUN]",
+"lines": {
+"join": "现在轮到{izoli [HUN]|Izoli}。",
+"start": "{izoli [HUN]|Izoli}正在等待发车。",
+"go": "{izoli [HUN]|Izoli}冲出去了！",
+"finish": "{izoli [HUN]|Izoli}到达终点！",
+"top": "今天排名第一的是{izoli [HUN]|Izoli}。"
+}
+},
+{
+"sid": "76561198825335559",
+"name": "ukkie3",
+"lines": {
+"join": "现在轮到{ukkie3|Ukkie}。",
+"start": "{ukkie3|Ukkie}正在等待发车。",
+"go": "{ukkie3|Ukkie}冲出去了！",
+"finish": "{ukkie3|Ukkie}冲向终点！",
+"top": "{ukkie3|Ukkie}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198133033102",
+"name": "Ajibee Ajifuryai",
+"lines": {
+"join": "镜头切换到{Ajibee Ajifuryai|Ajibee Ajifuryai}。",
+"start": "{Ajibee Ajifuryai|Ajibee Ajifuryai}已经来到起点。",
+"go": "{Ajibee Ajifuryai|Ajibee Ajifuryai}，起步！",
+"finish": "{Ajibee Ajifuryai|Ajibee Ajifuryai}到达终点！",
+"top": "{Ajibee Ajifuryai|Ajibee Ajifuryai}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198121482071",
+"name": "mesa",
+"lines": {
+"join": "我们来看{mesa|mesa}在赛段上的表现。",
+"start": "{mesa|mesa}已经来到起点。",
+"go": "{mesa|mesa}冲出去了！",
+"finish": "{mesa|mesa}冲过终点线！",
+"top": "今天领跑的是{mesa|mesa}。"
+}
+},
+{
+"sid": "76561198035502840",
+"name": "marco.picardi",
+"lines": {
+"join": "我们来看{marco.picardi|it-IT:Marco Picardi}在赛段上的表现。",
+"start": "起点线上是{marco.picardi|it-IT:Marco Picardi}。",
+"go": "{marco.picardi|it-IT:Marco Picardi}，起步！",
+"finish": "{marco.picardi|it-IT:Marco Picardi}到达终点！",
+"top": "今天领跑的是{marco.picardi|it-IT:Marco Picardi}。"
+}
+},
+{
+"sid": "76561199221458376",
+"name": "Boo-bokeneko",
+"lines": {
+"join": "我们来看{Boo-bokeneko|Boo Bokeneko}在赛段上的表现。",
+"start": "{Boo-bokeneko|Boo Bokeneko}正在等待发车。",
+"go": "{Boo-bokeneko|Boo Bokeneko}，起步！",
+"finish": "{Boo-bokeneko|Boo Bokeneko}到达终点！",
+"top": "今天要挑战的目标时间属于{Boo-bokeneko|Boo Bokeneko}。"
+}
+},
+{
+"sid": "76561198352556876",
+"name": "Scar",
+"lines": {
+"join": "这是{Scar|Scar}，正在赛段上飞驰。",
+"start": "{Scar|Scar}正在等待发车。",
+"go": "{Scar|Scar}冲出去了！",
+"finish": "{Scar|Scar}到达终点！",
+"top": "今天要挑战的目标时间属于{Scar|Scar}。"
+}
+},
+{
+"sid": "76561199134904561",
+"name": "hideteru75",
+"lines": {
+"join": "镜头切换到{hideteru75|hideteru}。",
+"start": "{hideteru75|hideteru}已经来到起点。",
+"go": "{hideteru75|hideteru}出发了！",
+"finish": "{hideteru75|hideteru}冲向终点！",
+"top": "今天领跑的是{hideteru75|hideteru}。"
+}
+},
+{
+"sid": "76561198040706743",
+"name": "Prophet Odyssey",
+"lines": {
+"join": "这是{Prophet Odyssey|Prophet Odyssey}，正在赛段上飞驰。",
+"start": "{Prophet Odyssey|Prophet Odyssey}已经来到起点。",
+"go": "{Prophet Odyssey|Prophet Odyssey}冲出去了！",
+"finish": "{Prophet Odyssey|Prophet Odyssey}到达终点！",
+"top": "今天要挑战的目标时间属于{Prophet Odyssey|Prophet Odyssey}。"
+}
+},
+{
+"sid": "76561198046586316",
+"name": "Matus László",
+"lines": {
+"join": "现在轮到{Matus László|hu-HU:Matus László}。",
+"start": "{Matus László|hu-HU:Matus László}已经来到起点。",
+"go": "{Matus László|hu-HU:Matus László}冲出去了！",
+"finish": "{Matus László|hu-HU:Matus László}冲向终点！",
+"top": "{Matus László|hu-HU:Matus László}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199192002134",
+"name": "OPハニー",
+"lines": {
+"join": "看看{OPハニー|O P Honey}跑得怎么样。",
+"start": "起点线上是{OPハニー|O P Honey}。",
+"go": "{OPハニー|O P Honey}，起步！",
+"finish": "{OPハニー|O P Honey}冲向终点！",
+"top": "今天要挑战的目标时间属于{OPハニー|O P Honey}。"
+}
+},
+{
+"sid": "76561199035762829",
+"name": "maldini38",
+"lines": {
+"join": "我们来看{maldini38|maldini}在赛段上的表现。",
+"start": "起点线上是{maldini38|maldini}。",
+"go": "{maldini38|maldini}冲出去了！",
+"finish": "{maldini38|maldini}冲过终点线！",
+"top": "{maldini38|maldini}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198019983124",
+"name": "Jason574",
+"lines": {
+"join": "现在轮到{Jason574|Jason}。",
+"start": "{Jason574|Jason}已经来到起点。",
+"go": "{Jason574|Jason}出发了！",
+"finish": "{Jason574|Jason}冲过终点线！",
+"top": "{Jason574|Jason}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198065892078",
+"name": "[GFnR] ts_21_jp",
+"lines": {
+"join": "这是{[GFnR] ts_21_jp|T S}，正在赛段上飞驰。",
+"start": "{[GFnR] ts_21_jp|T S}正在等待发车。",
+"go": "{[GFnR] ts_21_jp|T S}冲出去了！",
+"finish": "{[GFnR] ts_21_jp|T S}到达终点！",
+"top": "{[GFnR] ts_21_jp|T S}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199834721748",
+"name": "mqrni0417",
+"lines": {
+"join": "我们来看{mqrni0417|mqrni}在赛段上的表现。",
+"start": "起点线上是{mqrni0417|mqrni}。",
+"go": "{mqrni0417|mqrni}冲出去了！",
+"finish": "{mqrni0417|mqrni}到达终点！",
+"top": "今天领跑的是{mqrni0417|mqrni}。"
+}
+},
+{
+"sid": "76561198872305411",
+"name": "A. PICCIN",
+"lines": {
+"join": "镜头切换到{A. PICCIN|it-IT:A. Piccin}。",
+"start": "{A. PICCIN|it-IT:A. Piccin}已经来到起点。",
+"go": "{A. PICCIN|it-IT:A. Piccin}出发了！",
+"finish": "{A. PICCIN|it-IT:A. Piccin}冲过终点线！",
+"top": "{A. PICCIN|it-IT:A. Piccin}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199213127978",
+"name": "Jun × 2",
+"lines": {
+"join": "我们来看{Jun × 2|Jun Jun}在赛段上的表现。",
+"start": "起点线上是{Jun × 2|Jun Jun}。",
+"go": "{Jun × 2|Jun Jun}，起步！",
+"finish": "{Jun × 2|Jun Jun}冲向终点！",
+"top": "今天要挑战的目标时间属于{Jun × 2|Jun Jun}。"
+}
+},
+{
+"sid": "76561199123345100",
+"name": "takuh",
+"lines": {
+"join": "现在轮到{takuh|takuh}。",
+"start": "{takuh|takuh}正在等待发车。",
+"go": "{takuh|takuh}冲出去了！",
+"finish": "{takuh|takuh}冲过终点线！",
+"top": "今天领跑的是{takuh|takuh}。"
+}
+},
+{
+"sid": "76561198216988265",
+"name": "cicco91",
+"lines": {
+"join": "这是{cicco91|cicco}，正在赛段上飞驰。",
+"start": "起点线上是{cicco91|cicco}。",
+"go": "{cicco91|cicco}冲出去了！",
+"finish": "{cicco91|cicco}冲向终点！",
+"top": "{cicco91|cicco}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199571843314",
+"name": "tomi.adam",
+"lines": {
+"join": "我们来看{tomi.adam|hu-HU:Tomi Ádám}在赛段上的表现。",
+"start": "{tomi.adam|hu-HU:Tomi Ádám}正在等待发车。",
+"go": "{tomi.adam|hu-HU:Tomi Ádám}出发了！",
+"finish": "{tomi.adam|hu-HU:Tomi Ádám}到达终点！",
+"top": "今天排名第一的是{tomi.adam|hu-HU:Tomi Ádám}。"
+}
+},
+{
+"sid": "76561198049763776",
+"name": "tochi1012NGNL",
+"lines": {
+"join": "我们来看{tochi1012NGNL|Tochi}在赛段上的表现。",
+"start": "{tochi1012NGNL|Tochi}正在等待发车。",
+"go": "{tochi1012NGNL|Tochi}，起步！",
+"finish": "{tochi1012NGNL|Tochi}冲过终点线！",
+"top": "今天要挑战的目标时间属于{tochi1012NGNL|Tochi}。"
+}
+},
+{
+"sid": "76561199807964154",
+"name": "Nicolás Torres",
+"lines": {
+"join": "我们来看{Nicolás Torres|es-AR:Nicolás Torres}在赛段上的表现。",
+"start": "起点线上是{Nicolás Torres|es-AR:Nicolás Torres}。",
+"go": "{Nicolás Torres|es-AR:Nicolás Torres}，起步！",
+"finish": "{Nicolás Torres|es-AR:Nicolás Torres}到达终点！",
+"top": "今天要挑战的目标时间属于{Nicolás Torres|es-AR:Nicolás Torres}。"
+}
+},
+{
+"sid": "76561198850294215",
+"name": "DosancoN",
+"lines": {
+"join": "现在轮到{DosancoN|Dosanko}。",
+"start": "起点线上是{DosancoN|Dosanko}。",
+"go": "{DosancoN|Dosanko}，起步！",
+"finish": "{DosancoN|Dosanko}冲向终点！",
+"top": "今天排名第一的是{DosancoN|Dosanko}。"
+}
+},
+{
+"sid": "76561198029700708",
+"name": "Andji",
+"lines": {
+"join": "这是{Andji|Andji}，正在赛段上飞驰。",
+"start": "起点线上是{Andji|Andji}。",
+"go": "{Andji|Andji}，起步！",
+"finish": "{Andji|Andji}到达终点！",
+"top": "今天排名第一的是{Andji|Andji}。"
+}
+},
+{
+"sid": "76561199557291200",
+"name": "totaur2008",
+"lines": {
+"join": "现在轮到{totaur2008|totaur}。",
+"start": "{totaur2008|totaur}正在等待发车。",
+"go": "{totaur2008|totaur}，起步！",
+"finish": "{totaur2008|totaur}到达终点！",
+"top": "{totaur2008|totaur}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199843856256",
+"name": "Flopiti",
+"lines": {
+"join": "看看{Flopiti|Flopiti}跑得怎么样。",
+"start": "{Flopiti|Flopiti}已经来到起点。",
+"go": "{Flopiti|Flopiti}，起步！",
+"finish": "{Flopiti|Flopiti}冲向终点！",
+"top": "今天排名第一的是{Flopiti|Flopiti}。"
+}
+},
+{
+"sid": "76561199818426022",
+"name": "hirozo0104",
+"lines": {
+"join": "这是{hirozo0104|hirozo}，正在赛段上飞驰。",
+"start": "{hirozo0104|hirozo}正在等待发车。",
+"go": "{hirozo0104|hirozo}冲出去了！",
+"finish": "{hirozo0104|hirozo}冲向终点！",
+"top": "今天领跑的是{hirozo0104|hirozo}。"
+}
+},
+{
+"sid": "76561199191787108",
+"name": "SHIROCHAN",
+"lines": {
+"join": "我们来看{SHIROCHAN|Shirochan}在赛段上的表现。",
+"start": "{SHIROCHAN|Shirochan}正在等待发车。",
+"go": "{SHIROCHAN|Shirochan}，起步！",
+"finish": "{SHIROCHAN|Shirochan}冲向终点！",
+"top": "今天领跑的是{SHIROCHAN|Shirochan}。"
+}
+},
+{
+"sid": "76561198964642847",
+"name": "nobonobo",
+"lines": {
+"join": "我们来看{nobonobo|nobonobo}在赛段上的表现。",
+"start": "{nobonobo|nobonobo}正在等待发车。",
+"go": "{nobonobo|nobonobo}出发了！",
+"finish": "{nobonobo|nobonobo}冲向终点！",
+"top": "今天要挑战的目标时间属于{nobonobo|nobonobo}。"
+}
+},
+{
+"sid": "76561198247138670",
+"name": "Janneman60",
+"lines": {
+"join": "我们来看{Janneman60|Janneman}在赛段上的表现。",
+"start": "{Janneman60|Janneman}已经来到起点。",
+"go": "{Janneman60|Janneman}，起步！",
+"finish": "{Janneman60|Janneman}冲过终点线！",
+"top": "{Janneman60|Janneman}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198932682502",
+"name": "Kouji",
+"lines": {
+"join": "现在轮到{Kouji|Kouji}。",
+"start": "{Kouji|Kouji}已经来到起点。",
+"go": "{Kouji|Kouji}，起步！",
+"finish": "{Kouji|Kouji}冲向终点！",
+"top": "今天要挑战的目标时间属于{Kouji|Kouji}。"
+}
+},
+{
+"sid": "76561199767132538",
+"name": "Drank Driver",
+"lines": {
+"join": "这是{Drank Driver|Drank Driver}，正在赛段上飞驰。",
+"start": "{Drank Driver|Drank Driver}已经来到起点。",
+"go": "{Drank Driver|Drank Driver}冲出去了！",
+"finish": "{Drank Driver|Drank Driver}冲向终点！",
+"top": "今天排名第一的是{Drank Driver|Drank Driver}。"
+}
+},
+{
+"sid": "76561199245626625",
+"name": "stef",
+"lines": {
+"join": "看看{stef|stef}跑得怎么样。",
+"start": "{stef|stef}已经来到起点。",
+"go": "{stef|stef}冲出去了！",
+"finish": "{stef|stef}冲向终点！",
+"top": "今天排名第一的是{stef|stef}。"
+}
+},
+{
+"sid": "76561197970643435",
+"name": "Marco Giuttari",
+"lines": {
+"join": "镜头切换到{Marco Giuttari|it-IT:Marco Giuttari}。",
+"start": "{Marco Giuttari|it-IT:Marco Giuttari}正在等待发车。",
+"go": "{Marco Giuttari|it-IT:Marco Giuttari}，起步！",
+"finish": "{Marco Giuttari|it-IT:Marco Giuttari}冲向终点！",
+"top": "今天排名第一的是{Marco Giuttari|it-IT:Marco Giuttari}。"
+}
+},
+{
+"sid": "76561198021034777",
+"name": "ututatise",
+"lines": {
+"join": "这是{ututatise|ututatise}，正在赛段上飞驰。",
+"start": "{ututatise|ututatise}已经来到起点。",
+"go": "{ututatise|ututatise}，起步！",
+"finish": "{ututatise|ututatise}冲向终点！",
+"top": "今天排名第一的是{ututatise|ututatise}。"
+}
+},
+{
+"sid": "76561198025205193",
+"name": "Godzio",
+"lines": {
+"join": "镜头切换到{Godzio|Godzio}。",
+"start": "{Godzio|Godzio}正在等待发车。",
+"go": "{Godzio|Godzio}，起步！",
+"finish": "{Godzio|Godzio}冲向终点！",
+"top": "今天领跑的是{Godzio|Godzio}。"
+}
+},
+{
+"sid": "76561199104795604",
+"name": "Locke-Kazumaru",
+"lines": {
+"join": "我们来看{Locke-Kazumaru|Locke Kazumaru}在赛段上的表现。",
+"start": "{Locke-Kazumaru|Locke Kazumaru}正在等待发车。",
+"go": "{Locke-Kazumaru|Locke Kazumaru}冲出去了！",
+"finish": "{Locke-Kazumaru|Locke Kazumaru}到达终点！",
+"top": "今天领跑的是{Locke-Kazumaru|Locke Kazumaru}。"
+}
+},
+{
+"sid": "76561198005770203",
+"name": "Marco Piardi",
+"lines": {
+"join": "看看{Marco Piardi|it-IT:Marco Piardi}跑得怎么样。",
+"start": "{Marco Piardi|it-IT:Marco Piardi}正在等待发车。",
+"go": "{Marco Piardi|it-IT:Marco Piardi}，起步！",
+"finish": "{Marco Piardi|it-IT:Marco Piardi}冲向终点！",
+"top": "今天领跑的是{Marco Piardi|it-IT:Marco Piardi}。"
+}
+},
+{
+"sid": "76561198167192122",
+"name": "hi.amirhamzah",
+"lines": {
+"join": "这是{hi.amirhamzah|Amir Hamzah}，正在赛段上飞驰。",
+"start": "起点线上是{hi.amirhamzah|Amir Hamzah}。",
+"go": "{hi.amirhamzah|Amir Hamzah}，起步！",
+"finish": "{hi.amirhamzah|Amir Hamzah}到达终点！",
+"top": "今天要挑战的目标时间属于{hi.amirhamzah|Amir Hamzah}。"
+}
+},
+{
+"sid": "76561198415727989",
+"name": "DragiGus",
+"lines": {
+"join": "这是{DragiGus|Dragi Gus}，正在赛段上飞驰。",
+"start": "{DragiGus|Dragi Gus}正在等待发车。",
+"go": "{DragiGus|Dragi Gus}，起步！",
+"finish": "{DragiGus|Dragi Gus}冲向终点！",
+"top": "今天要挑战的目标时间属于{DragiGus|Dragi Gus}。"
+}
+},
+{
+"sid": "76561198446339432",
+"name": "Post-op Snookie",
+"lines": {
+"join": "镜头切换到{Post-op Snookie|Post op Snookie}。",
+"start": "起点线上是{Post-op Snookie|Post op Snookie}。",
+"go": "{Post-op Snookie|Post op Snookie}冲出去了！",
+"finish": "{Post-op Snookie|Post op Snookie}到达终点！",
+"top": "今天排名第一的是{Post-op Snookie|Post op Snookie}。"
+}
+},
+{
+"sid": "76561199189596242",
+"name": "ASHIKUBI",
+"lines": {
+"join": "我们来看{ASHIKUBI|Ashikubi}在赛段上的表现。",
+"start": "{ASHIKUBI|Ashikubi}正在等待发车。",
+"go": "{ASHIKUBI|Ashikubi}出发了！",
+"finish": "{ASHIKUBI|Ashikubi}冲过终点线！",
+"top": "今天领跑的是{ASHIKUBI|Ashikubi}。"
+}
+},
+{
+"sid": "76561199386830242",
+"name": "Arnie04",
+"lines": {
+"join": "我们来看{Arnie04|Arnie}在赛段上的表现。",
+"start": "{Arnie04|Arnie}正在等待发车。",
+"go": "{Arnie04|Arnie}，起步！",
+"finish": "{Arnie04|Arnie}到达终点！",
+"top": "今天要挑战的目标时间属于{Arnie04|Arnie}。"
+}
+},
+{
+"sid": "76561199188448768",
+"name": "Xeno@",
+"lines": {
+"join": "看看{Xeno@|Xeno}跑得怎么样。",
+"start": "起点线上是{Xeno@|Xeno}。",
+"go": "{Xeno@|Xeno}冲出去了！",
+"finish": "{Xeno@|Xeno}冲向终点！",
+"top": "{Xeno@|Xeno}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198016817795",
+"name": "Twisterounet",
+"lines": {
+"join": "看看{Twisterounet|Twisterounet}跑得怎么样。",
+"start": "{Twisterounet|Twisterounet}正在等待发车。",
+"go": "{Twisterounet|Twisterounet}出发了！",
+"finish": "{Twisterounet|Twisterounet}到达终点！",
+"top": "今天排名第一的是{Twisterounet|Twisterounet}。"
+}
+},
+{
+"sid": "76561198032510275",
+"name": "Seseri",
+"lines": {
+"join": "看看{Seseri|Seseri}跑得怎么样。",
+"start": "{Seseri|Seseri}已经来到起点。",
+"go": "{Seseri|Seseri}冲出去了！",
+"finish": "{Seseri|Seseri}冲过终点线！",
+"top": "{Seseri|Seseri}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198878106155",
+"name": "Steve_C78",
+"lines": {
+"join": "现在轮到{Steve_C78|Steve C}。",
+"start": "{Steve_C78|Steve C}已经来到起点。",
+"go": "{Steve_C78|Steve C}冲出去了！",
+"finish": "{Steve_C78|Steve C}到达终点！",
+"top": "今天领跑的是{Steve_C78|Steve C}。"
+}
+},
+{
+"sid": "76561198300496080",
+"name": "Masa Raido",
+"lines": {
+"join": "这是{Masa Raido|Masa Raido}，正在赛段上飞驰。",
+"start": "{Masa Raido|Masa Raido}已经来到起点。",
+"go": "{Masa Raido|Masa Raido}冲出去了！",
+"finish": "{Masa Raido|Masa Raido}到达终点！",
+"top": "今天领跑的是{Masa Raido|Masa Raido}。"
+}
+},
+{
+"sid": "76561198280844638",
+"name": "Claudio Boggio",
+"lines": {
+"join": "看看{Claudio Boggio|it-IT:Claudio Boggio}跑得怎么样。",
+"start": "{Claudio Boggio|it-IT:Claudio Boggio}正在等待发车。",
+"go": "{Claudio Boggio|it-IT:Claudio Boggio}，起步！",
+"finish": "{Claudio Boggio|it-IT:Claudio Boggio}冲过终点线！",
+"top": "今天要挑战的目标时间属于{Claudio Boggio|it-IT:Claudio Boggio}。"
+}
+},
+{
+"sid": "76561199513017600",
+"name": "lingzhi_one",
+"lines": {
+"join": "镜头切换到{lingzhi_one|Lingzhi One}。",
+"start": "{lingzhi_one|Lingzhi One}正在等待发车。",
+"go": "{lingzhi_one|Lingzhi One}出发了！",
+"finish": "{lingzhi_one|Lingzhi One}冲过终点线！",
+"top": "今天领跑的是{lingzhi_one|Lingzhi One}。"
+}
+},
+{
+"sid": "76561198310082024",
+"name": "chrisjouan974",
+"lines": {
+"join": "看看{chrisjouan974|fr-FR:Chris Jouan}跑得怎么样。",
+"start": "{chrisjouan974|fr-FR:Chris Jouan}已经来到起点。",
+"go": "{chrisjouan974|fr-FR:Chris Jouan}冲出去了！",
+"finish": "{chrisjouan974|fr-FR:Chris Jouan}冲向终点！",
+"top": "今天要挑战的目标时间属于{chrisjouan974|fr-FR:Chris Jouan}。"
+}
+},
+{
+"sid": "76561198894163441",
+"name": "koolzero",
+"lines": {
+"join": "这是{koolzero|Kool Zero}，正在赛段上飞驰。",
+"start": "{koolzero|Kool Zero}已经来到起点。",
+"go": "{koolzero|Kool Zero}冲出去了！",
+"finish": "{koolzero|Kool Zero}到达终点！",
+"top": "今天领跑的是{koolzero|Kool Zero}。"
+}
+},
+{
+"sid": "76561198839225856",
+"name": "jts0uu",
+"lines": {
+"join": "这是{jts0uu|J T S}，正在赛段上飞驰。",
+"start": "{jts0uu|J T S}已经来到起点。",
+"go": "{jts0uu|J T S}冲出去了！",
+"finish": "{jts0uu|J T S}冲过终点线！",
+"top": "今天排名第一的是{jts0uu|J T S}。"
+}
+},
+{
+"sid": "76561198133378283",
+"name": "Oi",
+"lines": {
+"join": "现在轮到{Oi|Oi}。",
+"start": "{Oi|Oi}已经来到起点。",
+"go": "{Oi|Oi}出发了！",
+"finish": "{Oi|Oi}冲过终点线！",
+"top": "今天排名第一的是{Oi|Oi}。"
+}
+},
+{
+"sid": "76561198157543693",
+"name": "rkmalio2777",
+"lines": {
+"join": "我们来看{rkmalio2777|R K Malio}在赛段上的表现。",
+"start": "{rkmalio2777|R K Malio}已经来到起点。",
+"go": "{rkmalio2777|R K Malio}冲出去了！",
+"finish": "{rkmalio2777|R K Malio}冲过终点线！",
+"top": "今天要挑战的目标时间属于{rkmalio2777|R K Malio}。"
+}
+},
+{
+"sid": "76561199264474225",
+"name": "Régis Gosselin",
+"lines": {
+"join": "现在轮到{Régis Gosselin|fr-FR:Régis Gosselin}。",
+"start": "{Régis Gosselin|fr-FR:Régis Gosselin}正在等待发车。",
+"go": "{Régis Gosselin|fr-FR:Régis Gosselin}冲出去了！",
+"finish": "{Régis Gosselin|fr-FR:Régis Gosselin}冲向终点！",
+"top": "今天领跑的是{Régis Gosselin|fr-FR:Régis Gosselin}。"
+}
+},
+{
+"sid": "76561199394500357",
+"name": "転倒シミュレーター",
+"lines": {
+"join": "现在轮到{転倒シミュレーター|Tentou Simulator}。",
+"start": "起点线上是{転倒シミュレーター|Tentou Simulator}。",
+"go": "{転倒シミュレーター|Tentou Simulator}冲出去了！",
+"finish": "{転倒シミュレーター|Tentou Simulator}冲过终点线！",
+"top": "今天排名第一的是{転倒シミュレーター|Tentou Simulator}。"
+}
+},
+{
+"sid": "76561199290087398",
+"name": "Hoodlum",
+"lines": {
+"join": "现在轮到{Hoodlum|Hoodlum}。",
+"start": "起点线上是{Hoodlum|Hoodlum}。",
+"go": "{Hoodlum|Hoodlum}，起步！",
+"finish": "{Hoodlum|Hoodlum}到达终点！",
+"top": "今天排名第一的是{Hoodlum|Hoodlum}。"
+}
+},
+{
+"sid": "76561199722563443",
+"name": "lilian.pascual",
+"lines": {
+"join": "我们来看{lilian.pascual|fr-FR:Lilian Pascual}在赛段上的表现。",
+"start": "{lilian.pascual|fr-FR:Lilian Pascual}已经来到起点。",
+"go": "{lilian.pascual|fr-FR:Lilian Pascual}，起步！",
+"finish": "{lilian.pascual|fr-FR:Lilian Pascual}冲向终点！",
+"top": "{lilian.pascual|fr-FR:Lilian Pascual}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199511460095",
+"name": "マウスブンブン星人だ",
+"lines": {
+"join": "这是{マウスブンブン星人だ|Mouse Bun Bun Seijin da}，正在赛段上飞驰。",
+"start": "{マウスブンブン星人だ|Mouse Bun Bun Seijin da}已经来到起点。",
+"go": "{マウスブンブン星人だ|Mouse Bun Bun Seijin da}出发了！",
+"finish": "{マウスブンブン星人だ|Mouse Bun Bun Seijin da}冲过终点线！",
+"top": "今天要挑战的目标时间属于{マウスブンブン星人だ|Mouse Bun Bun Seijin da}。"
+}
+},
+{
+"sid": "76561199231953448",
+"name": "Lolpop65663",
+"lines": {
+"join": "镜头切换到{Lolpop65663|Lolpop}。",
+"start": "{Lolpop65663|Lolpop}正在等待发车。",
+"go": "{Lolpop65663|Lolpop}冲出去了！",
+"finish": "{Lolpop65663|Lolpop}到达终点！",
+"top": "{Lolpop65663|Lolpop}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198242804482",
+"name": "BartalisTibor",
+"lines": {
+"join": "镜头切换到{BartalisTibor|hu-HU:Bartalis Tibor}。",
+"start": "起点线上是{BartalisTibor|hu-HU:Bartalis Tibor}。",
+"go": "{BartalisTibor|hu-HU:Bartalis Tibor}，起步！",
+"finish": "{BartalisTibor|hu-HU:Bartalis Tibor}到达终点！",
+"top": "今天排名第一的是{BartalisTibor|hu-HU:Bartalis Tibor}。"
+}
+},
+{
+"sid": "76561199091142590",
+"name": "L. Garandizou",
+"lines": {
+"join": "我们来看{L. Garandizou|fr-FR:L. Garandizou}在赛段上的表现。",
+"start": "起点线上是{L. Garandizou|fr-FR:L. Garandizou}。",
+"go": "{L. Garandizou|fr-FR:L. Garandizou}冲出去了！",
+"finish": "{L. Garandizou|fr-FR:L. Garandizou}冲过终点线！",
+"top": "今天要挑战的目标时间属于{L. Garandizou|fr-FR:L. Garandizou}。"
+}
+},
+{
+"sid": "76561198136041415",
+"name": "Benny",
+"lines": {
+"join": "看看{Benny|Benny}跑得怎么样。",
+"start": "{Benny|Benny}正在等待发车。",
+"go": "{Benny|Benny}，起步！",
+"finish": "{Benny|Benny}冲过终点线！",
+"top": "今天领跑的是{Benny|Benny}。"
+}
+},
+{
+"sid": "76561198258227754",
+"name": "Escaity",
+"lines": {
+"join": "看看{Escaity|Escaity}跑得怎么样。",
+"start": "{Escaity|Escaity}正在等待发车。",
+"go": "{Escaity|Escaity}，起步！",
+"finish": "{Escaity|Escaity}到达终点！",
+"top": "{Escaity|Escaity}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198988736816",
+"name": "kenouchama1965",
+"lines": {
+"join": "镜头切换到{kenouchama1965|Kenouchama}。",
+"start": "{kenouchama1965|Kenouchama}已经来到起点。",
+"go": "{kenouchama1965|Kenouchama}冲出去了！",
+"finish": "{kenouchama1965|Kenouchama}到达终点！",
+"top": "今天要挑战的目标时间属于{kenouchama1965|Kenouchama}。"
+}
+},
+{
+"sid": "76561199081609778",
+"name": "negima-acr",
+"lines": {
+"join": "镜头切换到{negima-acr|Negima}。",
+"start": "起点线上是{negima-acr|Negima}。",
+"go": "{negima-acr|Negima}，起步！",
+"finish": "{negima-acr|Negima}冲过终点线！",
+"top": "今天领跑的是{negima-acr|Negima}。"
+}
+},
+{
+"sid": "76561199752729259",
+"name": "puttana gallo",
+"lines": {
+"join": "镜头切换到{puttana gallo|it-IT:Puttana Gallo}。",
+"start": "{puttana gallo|it-IT:Puttana Gallo}正在等待发车。",
+"go": "{puttana gallo|it-IT:Puttana Gallo}出发了！",
+"finish": "{puttana gallo|it-IT:Puttana Gallo}冲过终点线！",
+"top": "今天要挑战的目标时间属于{puttana gallo|it-IT:Puttana Gallo}。"
+}
+},
+{
+"sid": "76561198015166167",
+"name": "touhu072",
+"lines": {
+"join": "现在轮到{touhu072|touhu}。",
+"start": "起点线上是{touhu072|touhu}。",
+"go": "{touhu072|touhu}冲出去了！",
+"finish": "{touhu072|touhu}冲过终点线！",
+"top": "今天领跑的是{touhu072|touhu}。"
+}
+},
+{
+"sid": "76561198024900724",
+"name": "show_ichi",
+"lines": {
+"join": "这是{show_ichi|Shoichi}，正在赛段上飞驰。",
+"start": "{show_ichi|Shoichi}正在等待发车。",
+"go": "{show_ichi|Shoichi}，起步！",
+"finish": "{show_ichi|Shoichi}冲过终点线！",
+"top": "今天领跑的是{show_ichi|Shoichi}。"
+}
+},
+{
+"sid": "76561198079837304",
+"name": "palulu__",
+"lines": {
+"join": "镜头切换到{palulu__|Palulu}。",
+"start": "{palulu__|Palulu}正在等待发车。",
+"go": "{palulu__|Palulu}冲出去了！",
+"finish": "{palulu__|Palulu}冲向终点！",
+"top": "今天排名第一的是{palulu__|Palulu}。"
+}
+},
+{
+"sid": "76561198313981572",
+"name": "orler.racing",
+"lines": {
+"join": "镜头切换到{orler.racing|Orler Racing}。",
+"start": "{orler.racing|Orler Racing}正在等待发车。",
+"go": "{orler.racing|Orler Racing}出发了！",
+"finish": "{orler.racing|Orler Racing}到达终点！",
+"top": "今天要挑战的目标时间属于{orler.racing|Orler Racing}。"
+}
+},
+{
+"sid": "76561198361950492",
+"name": "RedDevil91PL",
+"lines": {
+"join": "看看{RedDevil91PL|Red Devil}跑得怎么样。",
+"start": "{RedDevil91PL|Red Devil}已经来到起点。",
+"go": "{RedDevil91PL|Red Devil}出发了！",
+"finish": "{RedDevil91PL|Red Devil}到达终点！",
+"top": "{RedDevil91PL|Red Devil}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199556822338",
+"name": "paradicsom04",
+"lines": {
+"join": "我们来看{paradicsom04|hu-HU:Paradicsom}在赛段上的表现。",
+"start": "{paradicsom04|hu-HU:Paradicsom}已经来到起点。",
+"go": "{paradicsom04|hu-HU:Paradicsom}出发了！",
+"finish": "{paradicsom04|hu-HU:Paradicsom}冲过终点线！",
+"top": "{paradicsom04|hu-HU:Paradicsom}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198003414449",
+"name": "KGeri",
+"lines": {
+"join": "看看{KGeri|hu-HU:K Geri}跑得怎么样。",
+"start": "起点线上是{KGeri|hu-HU:K Geri}。",
+"go": "{KGeri|hu-HU:K Geri}冲出去了！",
+"finish": "{KGeri|hu-HU:K Geri}冲向终点！",
+"top": "今天排名第一的是{KGeri|hu-HU:K Geri}。"
+}
+},
+{
+"sid": "76561197971049168",
+"name": "Dashimaki",
+"lines": {
+"join": "看看{Dashimaki|Dashimaki}跑得怎么样。",
+"start": "{Dashimaki|Dashimaki}正在等待发车。",
+"go": "{Dashimaki|Dashimaki}冲出去了！",
+"finish": "{Dashimaki|Dashimaki}冲过终点线！",
+"top": "今天领跑的是{Dashimaki|Dashimaki}。"
+}
+},
+{
+"sid": "76561198146642047",
+"name": "autine_red",
+"lines": {
+"join": "看看{autine_red|Autine Red}跑得怎么样。",
+"start": "起点线上是{autine_red|Autine Red}。",
+"go": "{autine_red|Autine Red}冲出去了！",
+"finish": "{autine_red|Autine Red}到达终点！",
+"top": "{autine_red|Autine Red}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199793126891",
+"name": "Jacopo Primoli",
+"lines": {
+"join": "我们来看{Jacopo Primoli|it-IT:Jacopo Primoli}在赛段上的表现。",
+"start": "{Jacopo Primoli|it-IT:Jacopo Primoli}正在等待发车。",
+"go": "{Jacopo Primoli|it-IT:Jacopo Primoli}，起步！",
+"finish": "{Jacopo Primoli|it-IT:Jacopo Primoli}冲过终点线！",
+"top": "今天排名第一的是{Jacopo Primoli|it-IT:Jacopo Primoli}。"
+}
+},
+{
+"sid": "76561198688065023",
+"name": "なぽりたん",
+"lines": {
+"join": "看看{なぽりたん|Napolitan}跑得怎么样。",
+"start": "{なぽりたん|Napolitan}正在等待发车。",
+"go": "{なぽりたん|Napolitan}出发了！",
+"finish": "{なぽりたん|Napolitan}冲向终点！",
+"top": "今天排名第一的是{なぽりたん|Napolitan}。"
+}
+},
+{
+"sid": "76561199188934130",
+"name": "BP_Ammo AKM",
+"lines": {
+"join": "我们来看{BP_Ammo AKM|Ammo A K M}在赛段上的表现。",
+"start": "{BP_Ammo AKM|Ammo A K M}已经来到起点。",
+"go": "{BP_Ammo AKM|Ammo A K M}，起步！",
+"finish": "{BP_Ammo AKM|Ammo A K M}到达终点！",
+"top": "今天领跑的是{BP_Ammo AKM|Ammo A K M}。"
+}
+},
+{
+"sid": "76561198767984792",
+"name": "Michele Evangelisti",
+"lines": {
+"join": "这是{Michele Evangelisti|it-IT:Michele Evangelisti}，正在赛段上飞驰。",
+"start": "{Michele Evangelisti|it-IT:Michele Evangelisti}已经来到起点。",
+"go": "{Michele Evangelisti|it-IT:Michele Evangelisti}，起步！",
+"finish": "{Michele Evangelisti|it-IT:Michele Evangelisti}冲向终点！",
+"top": "今天排名第一的是{Michele Evangelisti|it-IT:Michele Evangelisti}。"
+}
+},
+{
+"sid": "76561198020317039",
+"name": "Köles Tomi",
+"lines": {
+"join": "现在轮到{Köles Tomi|hu-HU:Köles Tomi}。",
+"start": "{Köles Tomi|hu-HU:Köles Tomi}已经来到起点。",
+"go": "{Köles Tomi|hu-HU:Köles Tomi}出发了！",
+"finish": "{Köles Tomi|hu-HU:Köles Tomi}冲向终点！",
+"top": "今天领跑的是{Köles Tomi|hu-HU:Köles Tomi}。"
+}
+},
+{
+"sid": "76561199676670098",
+"name": "godspeedflog",
+"lines": {
+"join": "我们来看{godspeedflog|godspeedflog}在赛段上的表现。",
+"start": "起点线上是{godspeedflog|godspeedflog}。",
+"go": "{godspeedflog|godspeedflog}出发了！",
+"finish": "{godspeedflog|godspeedflog}冲过终点线！",
+"top": "今天要挑战的目标时间属于{godspeedflog|godspeedflog}。"
+}
+},
+{
+"sid": "76561199135168147",
+"name": "deudetension98",
+"lines": {
+"join": "镜头切换到{deudetension98|deudetension}。",
+"start": "起点线上是{deudetension98|deudetension}。",
+"go": "{deudetension98|deudetension}出发了！",
+"finish": "{deudetension98|deudetension}到达终点！",
+"top": "今天领跑的是{deudetension98|deudetension}。"
+}
+},
+{
+"sid": "76561199223841417",
+"name": "kova",
+"lines": {
+"join": "这是{kova|kova}，正在赛段上飞驰。",
+"start": "{kova|kova}已经来到起点。",
+"go": "{kova|kova}冲出去了！",
+"finish": "{kova|kova}到达终点！",
+"top": "今天要挑战的目标时间属于{kova|kova}。"
+}
+},
+{
+"sid": "76561198732389884",
+"name": "filipeborges1987",
+"lines": {
+"join": "现在轮到{filipeborges1987|filipeborges}。",
+"start": "{filipeborges1987|filipeborges}已经来到起点。",
+"go": "{filipeborges1987|filipeborges}出发了！",
+"finish": "{filipeborges1987|filipeborges}到达终点！",
+"top": "今天排名第一的是{filipeborges1987|filipeborges}。"
+}
+},
+{
+"sid": "76561198173348579",
+"name": "kane001956",
+"lines": {
+"join": "这是{kane001956|kane}，正在赛段上飞驰。",
+"start": "起点线上是{kane001956|kane}。",
+"go": "{kane001956|kane}冲出去了！",
+"finish": "{kane001956|kane}冲过终点线！",
+"top": "今天排名第一的是{kane001956|kane}。"
+}
+},
+{
+"sid": "76561198147840560",
+"name": "Royal Jhaa",
+"lines": {
+"join": "我们来看{Royal Jhaa|Royal Jhaa}在赛段上的表现。",
+"start": "{Royal Jhaa|Royal Jhaa}已经来到起点。",
+"go": "{Royal Jhaa|Royal Jhaa}冲出去了！",
+"finish": "{Royal Jhaa|Royal Jhaa}冲过终点线！",
+"top": "今天排名第一的是{Royal Jhaa|Royal Jhaa}。"
+}
+},
+{
+"sid": "76561199618965633",
+"name": "Danics Laci",
+"lines": {
+"join": "我们来看{Danics Laci|hu-HU:Danics Laci}在赛段上的表现。",
+"start": "起点线上是{Danics Laci|hu-HU:Danics Laci}。",
+"go": "{Danics Laci|hu-HU:Danics Laci}冲出去了！",
+"finish": "{Danics Laci|hu-HU:Danics Laci}冲向终点！",
+"top": "今天要挑战的目标时间属于{Danics Laci|hu-HU:Danics Laci}。"
+}
+},
+{
+"sid": "76561198046130927",
+"name": "N.Kimura",
+"lines": {
+"join": "我们来看{N.Kimura|N Kimura}在赛段上的表现。",
+"start": "起点线上是{N.Kimura|N Kimura}。",
+"go": "{N.Kimura|N Kimura}冲出去了！",
+"finish": "{N.Kimura|N Kimura}到达终点！",
+"top": "今天要挑战的目标时间属于{N.Kimura|N Kimura}。"
+}
+},
+{
+"sid": "76561198881006867",
+"name": "vlaci1216",
+"lines": {
+"join": "看看{vlaci1216|hu-HU:V Laci}跑得怎么样。",
+"start": "起点线上是{vlaci1216|hu-HU:V Laci}。",
+"go": "{vlaci1216|hu-HU:V Laci}出发了！",
+"finish": "{vlaci1216|hu-HU:V Laci}冲向终点！",
+"top": "今天领跑的是{vlaci1216|hu-HU:V Laci}。"
+}
+},
+{
+"sid": "76561199122223244",
+"name": "tatsuya309",
+"lines": {
+"join": "看看{tatsuya309|tatsuya}跑得怎么样。",
+"start": "{tatsuya309|tatsuya}正在等待发车。",
+"go": "{tatsuya309|tatsuya}冲出去了！",
+"finish": "{tatsuya309|tatsuya}到达终点！",
+"top": "{tatsuya309|tatsuya}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199649986337",
+"name": "osoiyo",
+"lines": {
+"join": "看看{osoiyo|osoiyo}跑得怎么样。",
+"start": "起点线上是{osoiyo|osoiyo}。",
+"go": "{osoiyo|osoiyo}冲出去了！",
+"finish": "{osoiyo|osoiyo}到达终点！",
+"top": "今天领跑的是{osoiyo|osoiyo}。"
+}
+},
+{
+"sid": "76561197988305133",
+"name": "Demartini Stefano",
+"lines": {
+"join": "镜头切换到{Demartini Stefano|it-IT:Demartini Stefano}。",
+"start": "{Demartini Stefano|it-IT:Demartini Stefano}正在等待发车。",
+"go": "{Demartini Stefano|it-IT:Demartini Stefano}出发了！",
+"finish": "{Demartini Stefano|it-IT:Demartini Stefano}到达终点！",
+"top": "今天要挑战的目标时间属于{Demartini Stefano|it-IT:Demartini Stefano}。"
+}
+},
+{
+"sid": "76561199214452225",
+"name": "Typeindoor",
+"lines": {
+"join": "这是{Typeindoor|Typeindoor}，正在赛段上飞驰。",
+"start": "{Typeindoor|Typeindoor}已经来到起点。",
+"go": "{Typeindoor|Typeindoor}冲出去了！",
+"finish": "{Typeindoor|Typeindoor}冲向终点！",
+"top": "{Typeindoor|Typeindoor}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198018117202",
+"name": "TNG_Brakketto",
+"lines": {
+"join": "现在轮到{TNG_Brakketto|it-IT:Brakketto}。",
+"start": "{TNG_Brakketto|it-IT:Brakketto}已经来到起点。",
+"go": "{TNG_Brakketto|it-IT:Brakketto}冲出去了！",
+"finish": "{TNG_Brakketto|it-IT:Brakketto}冲向终点！",
+"top": "{TNG_Brakketto|it-IT:Brakketto}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198398236258",
+"name": "C. Benevides",
+"lines": {
+"join": "镜头切换到{C. Benevides|pt-PT:C Benevides}。",
+"start": "{C. Benevides|pt-PT:C Benevides}正在等待发车。",
+"go": "{C. Benevides|pt-PT:C Benevides}出发了！",
+"finish": "{C. Benevides|pt-PT:C Benevides}冲向终点！",
+"top": "今天领跑的是{C. Benevides|pt-PT:C Benevides}。"
+}
+},
+{
+"sid": "76561199113352641",
+"name": "Takeshi Suzuki",
+"lines": {
+"join": "我们来看{Takeshi Suzuki|Takeshi Suzuki}在赛段上的表现。",
+"start": "起点线上是{Takeshi Suzuki|Takeshi Suzuki}。",
+"go": "{Takeshi Suzuki|Takeshi Suzuki}出发了！",
+"finish": "{Takeshi Suzuki|Takeshi Suzuki}冲向终点！",
+"top": "今天排名第一的是{Takeshi Suzuki|Takeshi Suzuki}。"
+}
+},
+{
+"sid": "76561199003920737",
+"name": "Thibaut",
+"lines": {
+"join": "看看{Thibaut|Thibaut}跑得怎么样。",
+"start": "{Thibaut|Thibaut}正在等待发车。",
+"go": "{Thibaut|Thibaut}冲出去了！",
+"finish": "{Thibaut|Thibaut}到达终点！",
+"top": "今天要挑战的目标时间属于{Thibaut|Thibaut}。"
+}
+},
+{
+"sid": "76561199105962798",
+"name": "ouchisama",
+"lines": {
+"join": "我们来看{ouchisama|ouchisama}在赛段上的表现。",
+"start": "{ouchisama|ouchisama}已经来到起点。",
+"go": "{ouchisama|ouchisama}，起步！",
+"finish": "{ouchisama|ouchisama}冲向终点！",
+"top": "今天排名第一的是{ouchisama|ouchisama}。"
+}
+},
+{
+"sid": "76561199061267934",
+"name": "GFnR_もとこう",
+"lines": {
+"join": "镜头切换到{GFnR_もとこう|Motokou}。",
+"start": "起点线上是{GFnR_もとこう|Motokou}。",
+"go": "{GFnR_もとこう|Motokou}冲出去了！",
+"finish": "{GFnR_もとこう|Motokou}冲过终点线！",
+"top": "今天排名第一的是{GFnR_もとこう|Motokou}。"
+}
+},
+{
+"sid": "76561199796096379",
+"name": "Xtian",
+"lines": {
+"join": "看看{Xtian|Xtian}跑得怎么样。",
+"start": "起点线上是{Xtian|Xtian}。",
+"go": "{Xtian|Xtian}出发了！",
+"finish": "{Xtian|Xtian}到达终点！",
+"top": "{Xtian|Xtian}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561197986295615",
+"name": "Ian lemessurier",
+"lines": {
+"join": "这是{Ian lemessurier|Ian Le Messurier}，正在赛段上飞驰。",
+"start": "{Ian lemessurier|Ian Le Messurier}正在等待发车。",
+"go": "{Ian lemessurier|Ian Le Messurier}冲出去了！",
+"finish": "{Ian lemessurier|Ian Le Messurier}冲过终点线！",
+"top": "{Ian lemessurier|Ian Le Messurier}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198402409137",
+"name": "kenji",
+"lines": {
+"join": "这是{kenji|kenji}，正在赛段上飞驰。",
+"start": "{kenji|kenji}正在等待发车。",
+"go": "{kenji|kenji}冲出去了！",
+"finish": "{kenji|kenji}冲过终点线！",
+"top": "{kenji|kenji}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199515879542",
+"name": "tuyopon",
+"lines": {
+"join": "镜头切换到{tuyopon|tuyopon}。",
+"start": "{tuyopon|tuyopon}已经来到起点。",
+"go": "{tuyopon|tuyopon}，起步！",
+"finish": "{tuyopon|tuyopon}冲向终点！",
+"top": "今天排名第一的是{tuyopon|tuyopon}。"
+}
+},
+{
+"sid": "76561198451873516",
+"name": "hideo takada",
+"lines": {
+"join": "看看{hideo takada|Hideo Takada}跑得怎么样。",
+"start": "{hideo takada|Hideo Takada}已经来到起点。",
+"go": "{hideo takada|Hideo Takada}冲出去了！",
+"finish": "{hideo takada|Hideo Takada}冲向终点！",
+"top": "今天要挑战的目标时间属于{hideo takada|Hideo Takada}。"
+}
+},
+{
+"sid": "76561198308757877",
+"name": "NIIMI Nishiki",
+"lines": {
+"join": "看看{NIIMI Nishiki|Niimi Nishiki}跑得怎么样。",
+"start": "{NIIMI Nishiki|Niimi Nishiki}已经来到起点。",
+"go": "{NIIMI Nishiki|Niimi Nishiki}，起步！",
+"finish": "{NIIMI Nishiki|Niimi Nishiki}冲过终点线！",
+"top": "今天排名第一的是{NIIMI Nishiki|Niimi Nishiki}。"
+}
+},
+{
+"sid": "76561198874178345",
+"name": "GEB",
+"lines": {
+"join": "镜头切换到{GEB|G E B}。",
+"start": "{GEB|G E B}已经来到起点。",
+"go": "{GEB|G E B}出发了！",
+"finish": "{GEB|G E B}冲过终点线！",
+"top": "今天要挑战的目标时间属于{GEB|G E B}。"
+}
+},
+{
+"sid": "76561198255535675",
+"name": "mushizou",
+"lines": {
+"join": "我们来看{mushizou|mushizou}在赛段上的表现。",
+"start": "起点线上是{mushizou|mushizou}。",
+"go": "{mushizou|mushizou}出发了！",
+"finish": "{mushizou|mushizou}冲过终点线！",
+"top": "今天要挑战的目标时间属于{mushizou|mushizou}。"
+}
+},
+{
+"sid": "76561198098391425",
+"name": "Met",
+"lines": {
+"join": "现在轮到{Met|Met}。",
+"start": "{Met|Met}已经来到起点。",
+"go": "{Met|Met}，起步！",
+"finish": "{Met|Met}冲过终点线！",
+"top": "今天要挑战的目标时间属于{Met|Met}。"
+}
+},
+{
+"sid": "76561199227085501",
+"name": "WARNERFUR",
+"lines": {
+"join": "看看{WARNERFUR|Warnerfur}跑得怎么样。",
+"start": "{WARNERFUR|Warnerfur}正在等待发车。",
+"go": "{WARNERFUR|Warnerfur}冲出去了！",
+"finish": "{WARNERFUR|Warnerfur}到达终点！",
+"top": "{WARNERFUR|Warnerfur}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198776354798",
+"name": "clementcoulez",
+"lines": {
+"join": "现在轮到{clementcoulez|clementcoulez}。",
+"start": "{clementcoulez|clementcoulez}正在等待发车。",
+"go": "{clementcoulez|clementcoulez}，起步！",
+"finish": "{clementcoulez|clementcoulez}到达终点！",
+"top": "今天排名第一的是{clementcoulez|clementcoulez}。"
+}
+},
+{
+"sid": "76561199046447674",
+"name": "mozesmate95",
+"lines": {
+"join": "我们来看{mozesmate95|hu-HU:Mózes Máté}在赛段上的表现。",
+"start": "{mozesmate95|hu-HU:Mózes Máté}正在等待发车。",
+"go": "{mozesmate95|hu-HU:Mózes Máté}，起步！",
+"finish": "{mozesmate95|hu-HU:Mózes Máté}到达终点！",
+"top": "今天领跑的是{mozesmate95|hu-HU:Mózes Máté}。"
+}
+},
+{
+"sid": "76561198664225069",
+"name": "Ya-ma P",
+"lines": {
+"join": "这是{Ya-ma P|Yama P}，正在赛段上飞驰。",
+"start": "起点线上是{Ya-ma P|Yama P}。",
+"go": "{Ya-ma P|Yama P}出发了！",
+"finish": "{Ya-ma P|Yama P}到达终点！",
+"top": "今天领跑的是{Ya-ma P|Yama P}。"
+}
+},
+{
+"sid": "76561198028811165",
+"name": "Roccon-m",
+"lines": {
+"join": "我们来看{Roccon-m|Roccon M}在赛段上的表现。",
+"start": "{Roccon-m|Roccon M}正在等待发车。",
+"go": "{Roccon-m|Roccon M}出发了！",
+"finish": "{Roccon-m|Roccon M}到达终点！",
+"top": "今天领跑的是{Roccon-m|Roccon M}。"
+}
+},
+{
+"sid": "76561198827693775",
+"name": "ao",
+"lines": {
+"join": "镜头切换到{ao|Ao}。",
+"start": "{ao|Ao}正在等待发车。",
+"go": "{ao|Ao}出发了！",
+"finish": "{ao|Ao}冲过终点线！",
+"top": "今天排名第一的是{ao|Ao}。"
+}
+},
+{
+"sid": "76561199821390065",
+"name": "Terra na Veia",
+"lines": {
+"join": "现在轮到{Terra na Veia|pt-BR:Terra na Veia}。",
+"start": "{Terra na Veia|pt-BR:Terra na Veia}已经来到起点。",
+"go": "{Terra na Veia|pt-BR:Terra na Veia}，起步！",
+"finish": "{Terra na Veia|pt-BR:Terra na Veia}到达终点！",
+"top": "今天要挑战的目标时间属于{Terra na Veia|pt-BR:Terra na Veia}。"
+}
+},
+{
+"sid": "76561199234408067",
+"name": "田中TANAKA",
+"lines": {
+"join": "看看{田中TANAKA|Tanaka}跑得怎么样。",
+"start": "起点线上是{田中TANAKA|Tanaka}。",
+"go": "{田中TANAKA|Tanaka}出发了！",
+"finish": "{田中TANAKA|Tanaka}冲过终点线！",
+"top": "{田中TANAKA|Tanaka}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199009710916",
+"name": "broccoli",
+"lines": {
+"join": "这是{broccoli|broccoli}，正在赛段上飞驰。",
+"start": "{broccoli|broccoli}已经来到起点。",
+"go": "{broccoli|broccoli}出发了！",
+"finish": "{broccoli|broccoli}冲过终点线！",
+"top": "今天领跑的是{broccoli|broccoli}。"
+}
+},
+{
+"sid": "76561199569972037",
+"name": "nikopondan",
+"lines": {
+"join": "镜头切换到{nikopondan|nikopondan}。",
+"start": "{nikopondan|nikopondan}正在等待发车。",
+"go": "{nikopondan|nikopondan}，起步！",
+"finish": "{nikopondan|nikopondan}冲过终点线！",
+"top": "{nikopondan|nikopondan}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198968429749",
+"name": "ANGELHEART",
+"lines": {
+"join": "现在轮到{ANGELHEART|Angelheart}。",
+"start": "起点线上是{ANGELHEART|Angelheart}。",
+"go": "{ANGELHEART|Angelheart}，起步！",
+"finish": "{ANGELHEART|Angelheart}到达终点！",
+"top": "今天要挑战的目标时间属于{ANGELHEART|Angelheart}。"
+}
+},
+{
+"sid": "76561198882135390",
+"name": "Amario57",
+"lines": {
+"join": "我们来看{Amario57|Amario}在赛段上的表现。",
+"start": "起点线上是{Amario57|Amario}。",
+"go": "{Amario57|Amario}，起步！",
+"finish": "{Amario57|Amario}冲向终点！",
+"top": "今天领跑的是{Amario57|Amario}。"
+}
+},
+{
+"sid": "76561199439120296",
+"name": "Kovács Gábor",
+"lines": {
+"join": "我们来看{Kovács Gábor|hu-HU:Kovács Gábor}在赛段上的表现。",
+"start": "{Kovács Gábor|hu-HU:Kovács Gábor}正在等待发车。",
+"go": "{Kovács Gábor|hu-HU:Kovács Gábor}冲出去了！",
+"finish": "{Kovács Gábor|hu-HU:Kovács Gábor}冲向终点！",
+"top": "今天排名第一的是{Kovács Gábor|hu-HU:Kovács Gábor}。"
+}
+},
+{
+"sid": "76561199610440210",
+"name": "ma-kun",
+"lines": {
+"join": "镜头切换到{ma-kun|Ma-kun}。",
+"start": "{ma-kun|Ma-kun}正在等待发车。",
+"go": "{ma-kun|Ma-kun}冲出去了！",
+"finish": "{ma-kun|Ma-kun}冲过终点线！",
+"top": "今天排名第一的是{ma-kun|Ma-kun}。"
+}
+},
+{
+"sid": "76561199300735186",
+"name": "StoneCat",
+"lines": {
+"join": "我们来看{StoneCat|Stone Cat}在赛段上的表现。",
+"start": "{StoneCat|Stone Cat}已经来到起点。",
+"go": "{StoneCat|Stone Cat}出发了！",
+"finish": "{StoneCat|Stone Cat}冲过终点线！",
+"top": "今天领跑的是{StoneCat|Stone Cat}。"
+}
+},
+{
+"sid": "76561199687860708",
+"name": "sarukaiseki031",
+"lines": {
+"join": "这是{sarukaiseki031|sarukaiseki}，正在赛段上飞驰。",
+"start": "{sarukaiseki031|sarukaiseki}正在等待发车。",
+"go": "{sarukaiseki031|sarukaiseki}冲出去了！",
+"finish": "{sarukaiseki031|sarukaiseki}到达终点！",
+"top": "今天排名第一的是{sarukaiseki031|sarukaiseki}。"
+}
+},
+{
+"sid": "76561198051420773",
+"name": "MaybeIWill",
+"lines": {
+"join": "现在轮到{MaybeIWill|Maybe I Will}。",
+"start": "{MaybeIWill|Maybe I Will}正在等待发车。",
+"go": "{MaybeIWill|Maybe I Will}冲出去了！",
+"finish": "{MaybeIWill|Maybe I Will}到达终点！",
+"top": "今天要挑战的目标时间属于{MaybeIWill|Maybe I Will}。"
+}
+},
+{
+"sid": "76561199190407694",
+"name": "Geri  .HuN.",
+"lines": {
+"join": "现在轮到{Geri  .HuN.|hu-HU:Geri}。",
+"start": "起点线上是{Geri  .HuN.|hu-HU:Geri}。",
+"go": "{Geri  .HuN.|hu-HU:Geri}出发了！",
+"finish": "{Geri  .HuN.|hu-HU:Geri}冲过终点线！",
+"top": "今天排名第一的是{Geri  .HuN.|hu-HU:Geri}。"
+}
+},
+{
+"sid": "76561198014005901",
+"name": "David Sarkadi",
+"lines": {
+"join": "我们来看{David Sarkadi|hu-HU:David Sarkadi}在赛段上的表现。",
+"start": "{David Sarkadi|hu-HU:David Sarkadi}已经来到起点。",
+"go": "{David Sarkadi|hu-HU:David Sarkadi}，起步！",
+"finish": "{David Sarkadi|hu-HU:David Sarkadi}到达终点！",
+"top": "今天领跑的是{David Sarkadi|hu-HU:David Sarkadi}。"
+}
+},
+{
+"sid": "76561198039570038",
+"name": "momityen",
+"lines": {
+"join": "镜头切换到{momityen|momityen}。",
+"start": "{momityen|momityen}已经来到起点。",
+"go": "{momityen|momityen}，起步！",
+"finish": "{momityen|momityen}到达终点！",
+"top": "今天领跑的是{momityen|momityen}。"
+}
+},
+{
+"sid": "76561199629137521",
+"name": "OPUŚ",
+"lines": {
+"join": "镜头切换到{OPUŚ|pl-PL:Opuś}。",
+"start": "{OPUŚ|pl-PL:Opuś}正在等待发车。",
+"go": "{OPUŚ|pl-PL:Opuś}出发了！",
+"finish": "{OPUŚ|pl-PL:Opuś}冲向终点！",
+"top": "今天领跑的是{OPUŚ|pl-PL:Opuś}。"
+}
+},
+{
+"sid": "76561198832781942",
+"name": "Shin-Sin",
+"lines": {
+"join": "我们来看{Shin-Sin|Shin Sin}在赛段上的表现。",
+"start": "{Shin-Sin|Shin Sin}正在等待发车。",
+"go": "{Shin-Sin|Shin Sin}，起步！",
+"finish": "{Shin-Sin|Shin Sin}冲过终点线！",
+"top": "今天排名第一的是{Shin-Sin|Shin Sin}。"
+}
+},
+{
+"sid": "76561199668269756",
+"name": "volkl-yoshi",
+"lines": {
+"join": "看看{volkl-yoshi|Volkl Yoshi}跑得怎么样。",
+"start": "起点线上是{volkl-yoshi|Volkl Yoshi}。",
+"go": "{volkl-yoshi|Volkl Yoshi}，起步！",
+"finish": "{volkl-yoshi|Volkl Yoshi}到达终点！",
+"top": "{volkl-yoshi|Volkl Yoshi}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199885989079",
+"name": "MSC_Lmey",
+"lines": {
+"join": "我们来看{MSC_Lmey|L Mey}在赛段上的表现。",
+"start": "起点线上是{MSC_Lmey|L Mey}。",
+"go": "{MSC_Lmey|L Mey}，起步！",
+"finish": "{MSC_Lmey|L Mey}到达终点！",
+"top": "{MSC_Lmey|L Mey}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561199478082084",
+"name": "hotakas3312",
+"lines": {
+"join": "看看{hotakas3312|hotakas}跑得怎么样。",
+"start": "{hotakas3312|hotakas}已经来到起点。",
+"go": "{hotakas3312|hotakas}出发了！",
+"finish": "{hotakas3312|hotakas}冲向终点！",
+"top": "{hotakas3312|hotakas}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198845556515",
+"name": "hrsmto",
+"lines": {
+"join": "镜头切换到{hrsmto|H R S M T O}。",
+"start": "{hrsmto|H R S M T O}已经来到起点。",
+"go": "{hrsmto|H R S M T O}出发了！",
+"finish": "{hrsmto|H R S M T O}冲过终点线！",
+"top": "今天要挑战的目标时间属于{hrsmto|H R S M T O}。"
+}
+},
+{
+"sid": "76561198129467842",
+"name": "Hs autosport",
+"lines": {
+"join": "镜头切换到{Hs autosport|H S Autosport}。",
+"start": "起点线上是{Hs autosport|H S Autosport}。",
+"go": "{Hs autosport|H S Autosport}冲出去了！",
+"finish": "{Hs autosport|H S Autosport}冲向终点！",
+"top": "今天领跑的是{Hs autosport|H S Autosport}。"
+}
+},
+{
+"sid": "76561199806366962",
+"name": "Mameshiba",
+"lines": {
+"join": "镜头切换到{Mameshiba|Mameshiba}。",
+"start": "{Mameshiba|Mameshiba}正在等待发车。",
+"go": "{Mameshiba|Mameshiba}冲出去了！",
+"finish": "{Mameshiba|Mameshiba}冲向终点！",
+"top": "今天领跑的是{Mameshiba|Mameshiba}。"
+}
+},
+{
+"sid": "76561197992780642",
+"name": "Attila Tullner",
+"lines": {
+"join": "现在轮到{Attila Tullner|Attila Tullner}。",
+"start": "起点线上是{Attila Tullner|Attila Tullner}。",
+"go": "{Attila Tullner|Attila Tullner}出发了！",
+"finish": "{Attila Tullner|Attila Tullner}冲过终点线！",
+"top": "{Attila Tullner|Attila Tullner}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198081526934",
+"name": "S0ul",
+"lines": {
+"join": "这是{S0ul|Soul}，正在赛段上飞驰。",
+"start": "{S0ul|Soul}正在等待发车。",
+"go": "{S0ul|Soul}出发了！",
+"finish": "{S0ul|Soul}冲过终点线！",
+"top": "今天排名第一的是{S0ul|Soul}。"
+}
+},
+{
+"sid": "76561199751627748",
+"name": "birutoshi92",
+"lines": {
+"join": "我们来看{birutoshi92|birutoshi}在赛段上的表现。",
+"start": "{birutoshi92|birutoshi}正在等待发车。",
+"go": "{birutoshi92|birutoshi}，起步！",
+"finish": "{birutoshi92|birutoshi}冲向终点！",
+"top": "{birutoshi92|birutoshi}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198141776689",
+"name": "Nightblade",
+"lines": {
+"join": "我们来看{Nightblade|Nightblade}在赛段上的表现。",
+"start": "{Nightblade|Nightblade}正在等待发车。",
+"go": "{Nightblade|Nightblade}出发了！",
+"finish": "{Nightblade|Nightblade}到达终点！",
+"top": "今天要挑战的目标时间属于{Nightblade|Nightblade}。"
+}
+},
+{
+"sid": "76561199592227601",
+"name": "M.iwasaki",
+"lines": {
+"join": "这是{M.iwasaki|M. Iwasaki}，正在赛段上飞驰。",
+"start": "起点线上是{M.iwasaki|M. Iwasaki}。",
+"go": "{M.iwasaki|M. Iwasaki}，起步！",
+"finish": "{M.iwasaki|M. Iwasaki}冲过终点线！",
+"top": "今天要挑战的目标时间属于{M.iwasaki|M. Iwasaki}。"
+}
+},
+{
+"sid": "76561198161849299",
+"name": "formula1954",
+"lines": {
+"join": "这是{formula1954|Formula}，正在赛段上飞驰。",
+"start": "起点线上是{formula1954|Formula}。",
+"go": "{formula1954|Formula}冲出去了！",
+"finish": "{formula1954|Formula}到达终点！",
+"top": "今天领跑的是{formula1954|Formula}。"
+}
+},
+{
+"sid": "76561198071498470",
+"name": "totorokata",
+"lines": {
+"join": "看看{totorokata|totorokata}跑得怎么样。",
+"start": "起点线上是{totorokata|totorokata}。",
+"go": "{totorokata|totorokata}出发了！",
+"finish": "{totorokata|totorokata}冲过终点线！",
+"top": "今天领跑的是{totorokata|totorokata}。"
+}
+},
+{
+"sid": "76561198442002298",
+"name": "Fehér Szabolcs",
+"lines": {
+"join": "现在轮到{Fehér Szabolcs|hu-HU:Fehér Szabolcs}。",
+"start": "{Fehér Szabolcs|hu-HU:Fehér Szabolcs}正在等待发车。",
+"go": "{Fehér Szabolcs|hu-HU:Fehér Szabolcs}，起步！",
+"finish": "{Fehér Szabolcs|hu-HU:Fehér Szabolcs}冲向终点！",
+"top": "今天要挑战的目标时间属于{Fehér Szabolcs|hu-HU:Fehér Szabolcs}。"
+}
+},
+{
+"sid": "76561199583485351",
+"name": "gakeno_otomo",
+"lines": {
+"join": "我们来看{gakeno_otomo|gakeno otomo}在赛段上的表现。",
+"start": "起点线上是{gakeno_otomo|gakeno otomo}。",
+"go": "{gakeno_otomo|gakeno otomo}，起步！",
+"finish": "{gakeno_otomo|gakeno otomo}到达终点！",
+"top": "今天排名第一的是{gakeno_otomo|gakeno otomo}。"
+}
+},
+{
+"sid": "76561198789236576",
+"name": "falbioz",
+"lines": {
+"join": "现在轮到{falbioz|falbioz}。",
+"start": "起点线上是{falbioz|falbioz}。",
+"go": "{falbioz|falbioz}，起步！",
+"finish": "{falbioz|falbioz}到达终点！",
+"top": "今天排名第一的是{falbioz|falbioz}。"
+}
+},
+{
+"sid": "76561198172202439",
+"name": "Masahei",
+"lines": {
+"join": "现在轮到{Masahei|Masahei}。",
+"start": "{Masahei|Masahei}正在等待发车。",
+"go": "{Masahei|Masahei}，起步！",
+"finish": "{Masahei|Masahei}冲向终点！",
+"top": "{Masahei|Masahei}主导着今天的节奏。"
+}
+},
+{
+"sid": "76561198106423937",
+"name": "fableeds",
+"lines": {
+"join": "我们来看{fableeds|fableeds}在赛段上的表现。",
+"start": "{fableeds|fableeds}已经来到起点。",
+"go": "{fableeds|fableeds}出发了！",
+"finish": "{fableeds|fableeds}到达终点！",
+"top": "今天要挑战的目标时间属于{fableeds|fableeds}。"
+}
+},
+{
+"sid": "76561197992833203",
+"name": "Charles Eclerc",
+"lines": {
+"join": "这是{Charles Eclerc|fr-FR:Charles Eclerc}，正在赛段上飞驰。",
+"start": "{Charles Eclerc|fr-FR:Charles Eclerc}已经来到起点。",
+"go": "{Charles Eclerc|fr-FR:Charles Eclerc}，起步！",
+"finish": "{Charles Eclerc|fr-FR:Charles Eclerc}冲向终点！",
+"top": "{Charles Eclerc|fr-FR:Charles Eclerc}主导着今天的节奏。"
+}
+}
+]

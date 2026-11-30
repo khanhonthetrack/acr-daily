@@ -1,0 +1,326 @@
+# Conversaciones que encajan con el momento: el ritmo, una salida, el tiempo, la hora, el lugar, el coche.
+
+# ---- ritmo tranquilo
+## scene not_woken_up | slow
+L: Van como si todavía no se hubieran despertado.
+C: A lo mejor necesitan un café, Tristán.
+L: Ay, yo me tomaría un café. Un cortado, por favor.
+C: ¡Ja! Que sean dos. Bueno, seguimos.
+
+## scene extra_shot | slow
+L: Parece que acaban de salir de la cama, Ximena.
+C: Que alguien les lleve un café.
+L: Uno grande. Bien cargado.
+C: Un doble, Tristán. Y luego miramos.
+
+## scene sunday_drive | slow
+C: Es un paseo de domingo, Tristán.
+L: Un paseíto de domingo. Con la nevera de pícnic atrás.
+C: Pan, jamón, de todo.
+L: Ahora tengo hambre. Mejor miremos el crono.
+
+## scene sightseeing | slow
+L: Ximena, creo que están haciendo turismo.
+C: Están disfrutando de las vistas, Tristán. No se les puede culpar.
+L: ¿Crees que han parado a hacer fotos?
+C: Todavía no. Dales una curva o dos.
+
+## scene tidy | slow
+L: No es la pasada más rápida que hemos visto hoy.
+C: No, pero es limpia.
+L: Limpia está bien.
+C: Limpia te lleva a meta, Tristán. Rápida te lleva a la clasificación.
+
+## scene safety_first | slow
+C: Están jugando sobre seguro, Tristán.
+L: La seguridad primero. La velocidad... un poco después.
+C: Mucho después, por lo visto.
+L: ¡Ximena! Duro. Justo, pero duro.
+
+## scene grandma | slow
+L: Mi abuela estaría orgullosa de este ritmo, Ximena.
+C: ¿Tu abuela conduce rápido?
+L: La verdad es que da miedo.
+C: Entonces no creo que sea un cumplido, Tristán.
+
+## scene start_somewhere | slow
+C: Sabes, todo el mundo empieza en algún sitio.
+L: Yo empecé en una cuneta.
+C: Como todos, Tristán.
+L: Algunos más de una vez.
+
+## scene lullaby | slow
+L: Si esta pasada tuviera banda sonora, Ximena, ¿cuál sería?
+C: Algo suave. ¿Una nana?
+L: ¡Ja! Que no te oigan.
+C: Están demasiado ocupados para escuchar. Eso espero.
+
+## scene made_tea | slow
+C: Me ha dado tiempo a hacerme un té desde el último parcial.
+L: ¿Me has hecho uno a mí?
+C: No, Tristán.
+L: Entonces me pongo del lado del piloto.
+
+## scene scenic_route | slow
+L: Han cogido la ruta panorámica, Ximena.
+C: Solo hay una carretera, Tristán.
+L: Pues la están cogiendo de forma panorámica.
+C: Es una forma de decirlo.
+
+# ---- rápido
+## scene had_their_coffee | fast
+L: ¡Alguien se ha tomado su café esta mañana!
+C: Varios, por lo visto, Tristán.
+L: Quiero lo mismo que ellos.
+C: Tú ya llevas cuatro.
+
+## scene edge_of_seat | fast
+C: Estoy al borde del asiento, Tristán.
+L: Yo también. Casi me caigo.
+C: Cuidado. Uno de los dos tiene que ser profesional.
+
+## scene tell_your_friends | fast
+L: Ximena, esto va rapidísimo.
+C: Es de esas pasadas que les cuentas a tus amigos.
+L: Les escribo ahora mismo.
+C: Tristán, suelta el móvil.
+
+## scene i_said_so | fast
+C: Esta mañana dije que hoy alguien iría rápido.
+L: Es verdad. Yo dije que llovería.
+C: ¿Y?
+L: Hablemos de otra cosa.
+
+## scene breathe | fast
+L: Se me acelera el corazón, Ximena.
+C: Respira, Tristán. Dentro, fuera.
+L: ¡No puedo respirar! ¡Van demasiado rápido!
+
+## scene rocket | fast
+L: Este coche es un cohete, Ximena.
+C: Con un piloto muy valiente.
+L: Houston, tenemos un tiempo rápido.
+C: No lo gafemos, Tristán.
+
+## scene goosebumps | fast
+C: Se me pone la piel de gallina, Tristán.
+L: Es la cabina fría.
+C: Es la conducción, Tristán.
+L: Un poco de las dos cosas.
+
+# ---- después de una salida
+## scene the_trees_win | crash
+L: Espero que ese coche tenga seguro, Ximena.
+C: Espero que los árboles lo tengan, Tristán.
+L: Los árboles siempre ganan.
+C: Siempre.
+
+## scene long_night | crash
+C: Alguien va a pasar una noche larga en la asistencia.
+L: A los mecánicos les va a encantar esta.
+C: Galletas y un martillo muy grande.
+L: Y mucha cinta americana.
+
+## scene tape | crash
+L: ¿Crees que un poco de cinta americana lo arreglaría, Ximena?
+C: Tristán, la cinta americana lo arregla todo en el rally.
+L: ¿Todo?
+C: Casi. La cinta y el optimismo.
+
+## scene not_on_air | crash
+L: ¿Qué crees que ha dicho el copiloto después de eso, Ximena?
+C: Nada que se pueda repetir en antena, Tristán.
+L: Justo. Muy justo.
+
+## scene three_times | crash
+L: Ximena, ¿alguna vez te ha pasado algo así?
+C: Una vez. Bueno, quizás tres.
+L: ¿Solo tres?
+C: Tres que se grabaron, Tristán.
+
+## scene character | crash
+L: Adiós a esa pintura tan bonita.
+C: Era una pintura muy bonita, Tristán.
+L: Los arañazos son personalidad, Ximena.
+C: Entonces este coche ahora tiene muchísima personalidad.
+
+## scene deep_breath | crash
+C: Respiren hondo, todos los de ese coche.
+L: Y todos los de esta cabina.
+C: Habla por ti, Tristán. Yo estoy perfectamente tranquila.
+L: Se te ha caído el té, Ximena.
+
+# ---- el tiempo
+## scene snowman | snow
+L: Ximena, ¿un muñeco de nieve después del programa?
+C: Solo si le ponemos casco.
+L: Trato hecho. Y un volantito.
+C: Eres un encanto, Tristán.
+
+## scene hot_chocolate | snow
+C: Con este tiempo, quiero un chocolate caliente.
+L: ¿Con churros?
+C: Por supuesto, Tristán.
+L: Lo pongo en la nota de gastos.
+
+## scene studded_sneakers | snow
+L: ¿Cómo se agarran a la carretera con eso, Ximena?
+C: Neumáticos de clavos, Tristán. Pinchitos de metal.
+L: ¿Me los pueden poner en las zapatillas?
+C: Por favor, no.
+
+## scene soggy_sandwich | rain
+L: Me alegro de que estemos dentro, Ximena.
+C: Piensa en los comisarios ahí fuera con sus paraguas.
+L: Y sus bocadillos empapados.
+C: No hay nada peor que un bocadillo empapado, Tristán.
+
+## scene wipers | rain
+C: Los limpiaparabrisas deben de estar haciendo horas extra.
+L: Como mi cerebro para seguir este tramo.
+C: Tu cerebro está bien, Tristán. En general.
+
+## scene paris_rain | rain
+L: ¡Lluvia! Ximena, esto parece Santiago de Compostela.
+C: Muy gracioso, Tristán.
+L: ¿Un tecito para acompañar?
+C: Pues... sí, gracias.
+
+## scene fog_summer | fog
+L: Apenas veo el coche con esta niebla, Ximena.
+C: Imagina ser el piloto.
+L: Yo pararía a esperar al verano.
+C: Por eso estás aquí, Tristán.
+
+## scene horror_movie | fog
+C: Da un poco de miedo, esta niebla.
+L: Como una película de terror.
+C: Con coches de rally en lugar de monstruos.
+L: Los coches de rally dan más miedo.
+
+# ---- la hora del día
+## scene you_snore | night
+L: Hoy terminamos tarde, Ximena.
+C: Estoy muy despierta, Tristán. El rally hace eso.
+L: Yo me eché la siesta.
+C: Lo sé. Roncas.
+
+## scene night_movie | night
+C: Me encantan los tramos de noche. Los faros atravesando los árboles.
+L: Es como una película.
+C: Una película en la que el héroe va muy rápido en la oscuridad.
+L: Mi género favorito.
+
+## scene three_breakfasts | morning
+L: Tramo de mañana, Ximena. ¿Has desayunado?
+C: Una tostada y un té, Tristán.
+L: Yo churros. Y una tostada con tomate. Y un trozo de tortilla.
+C: Eso son tres desayunos, Tristán.
+
+## scene apero | evening
+L: Ximena, ya casi es la hora de las tapas.
+C: Después del programa, Tristán.
+L: ¿Unas aceitunas?
+C: Después del programa.
+
+# ---- el lugar
+## scene cinnamon_buns | sweden
+L: Suecia, Ximena. ¿Has probado los bollos de canela?
+C: Demasiados, Tristán. Demasiados.
+L: ¿Existe eso de demasiados?
+C: La verdad es que no.
+
+## scene sheep | wales
+L: Ximena, ¿cuántas ovejas crees que están viendo este tramo?
+C: ¿En Gales? Miles, Tristán.
+L: ¿Aplauden?
+C: Sobre todo, mastican.
+
+## scene casino | montecarlo
+L: ¡Montecarlo, Ximena! ¿Una vueltecita por el casino después del programa?
+C: Prefiero apostar por el rally.
+L: ¿Por quién apostarías?
+C: Por quien haya elegido bien los neumáticos, Tristán.
+
+## scene yacht | montecarlo
+C: Alguien en este puerto tiene un yate muy, muy grande, Tristán.
+L: ¿Crees que nos lo prestaría?
+C: ¿A ti? Ni de broma.
+
+## scene gyros | greece
+L: Grecia, Ximena. Piensa en la comida.
+C: Pescado a la brasa, aceitunas, una ensalada junto al mar.
+L: Y un buen plato de gyros.
+C: Tristán, siempre vuelves a la comida.
+
+## scene wine_later | alsace
+L: Alsacia, Ximena. Famosa por su vino.
+C: Para los pilotos no. No antes de esta noche.
+L: Claro. Agua por ahora.
+C: Muy sensato, Tristán.
+
+## scene choucroute | alsace
+C: Alsacia, Tristán. El chucrut.
+L: ¡La tarta flambeada!
+C: El kouglof.
+L: Paremos, que tengo hambre.
+
+## scene sights | london
+L: ¡Rally en Londres, Ximena! ¿Quién lo iba a decir?
+C: Me pregunto si los pilotos van tachando monumentos.
+L: Big Ben, el Támesis, un seto.
+C: El seto no, espero, Tristán.
+
+## scene custard_tarts | portugal
+L: Portugal, Ximena. ¿Has probado los pastéis de nata?
+C: Por supuesto. Una delicia.
+L: Podría comerme una docena.
+C: Luego habría que quemarlos en el tramo, Tristán.
+
+## scene giraffe | kenya
+L: Kenia, Ximena. ¿Crees que veremos una jirafa?
+C: Puede. Son altas. Nos verán ellas primero.
+L: Imagínate una jirafa viendo un rally.
+C: Tendría el mejor sitio.
+
+## scene tacos | mexico
+C: México, Tristán. Sé en qué estás pensando.
+L: Tacos.
+C: Tacos.
+L: Después del programa. Prometido.
+
+## scene ten_thousand | corsica
+C: Córcega. Diez mil curvas, dicen.
+L: ¿Alguien las ha contado?
+C: Alguien lo intentó. Se mareó.
+
+## scene in_that_order | italy
+C: Italia, Tristán. Pasta, pizza, helado.
+L: ¡Y rally!
+C: ¿En ese orden?
+L: Rally primero. Luego pasta. Luego más rally.
+
+## scene maroilles | thierache
+L: El norte de Francia, Ximena. Un campo precioso.
+C: Y el queso maroilles, Tristán.
+L: En cada sitio al que vamos hablas de comida.
+C: Así es como elijo a dónde ir, Tristán.
+
+# ---- el coche
+## scene monsters | groupb
+L: El Grupo B, Ximena. Esos coches eran una locura.
+C: Monstruos, Tristán. Monstruos de verdad.
+L: ¿Conducirías uno?
+C: Una vez. Con mucho cuidado. Con los ojos muy abiertos.
+
+## scene go_kart | rally4
+L: Coche pequeño, gran corazón, Ximena.
+C: Estos pequeñitos son muy divertidos.
+L: Es un kart con puertas.
+C: La verdad es que es una descripción perfecta.
+
+## scene alpine_pride | classic
+C: Los clásicos de antes, Tristán. Me encantan.
+L: Sin electrónica. Solo un piloto y un volante.
+C: Y mucho valor.
+L: Y una caja de herramientas en el maletero.

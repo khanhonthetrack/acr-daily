@@ -1,0 +1,264 @@
+# Die beiden zusammen: sie stellen sich vor, reden miteinander, nennen sich beim Vornamen. Florian (lead), Seraphina (colour).
+
+## welcome_named | lead | high
+Hallo und herzlich willkommen bei ACR Daily! Ich bin Florian, und neben mir wie immer Seraphina.
+Willkommen bei ACR Daily, alle zusammen. Ich bin Florian, und mit mir in der Kabine die einzigartige Seraphina.
+Schön, dass ihr wieder dabei seid. Ich bin Florian, Seraphina ist auch da, und die Prüfung ist bereit.
+Hallo zusammen, willkommen zur heutigen Daily. Mein Name ist Florian, und neben mir sitzt Seraphina.
+Willkommen bei ACR Daily! Florian am Mikrofon, Seraphina an meiner Seite, und eine traumhafte Prüfung für euch.
+Hallo und willkommen. Ich bin Florian, das ist Seraphina, und zusammen bringen wir euch jede Kurve nahe.
+Willkommen zur Übertragung. Ich bin Florian, und neben mir, den Kaffee in der Hand, Seraphina.
+Hallo! Hier sind Florian und Seraphina mit der heutigen Daily. Los geht's, wir fahren Rallye!
+Willkommen bei ACR Daily. Ich bin Florian, und wieder einmal mit unserer Expertin vom Dienst, Seraphina.
+Hallo alle zusammen, und willkommen. Florian am Kommentar, Seraphina an der Analyse, und die Uhr läuft schon.
+Willkommen bei ACR Daily, wo die Uhr niemals lügt. Ich bin Florian, mit Seraphina.
+Willkommen! Ich bin Florian, und neben mir die Frau, die jede Kurve jeder Prüfung kennt, Seraphina.
+Hallo, hallo! Willkommen zur Daily. Hier Florian, da Seraphina, und überall Rallye.
+Willkommen bei ACR Daily. Ich bin Florian, und heute bei mir die Stimme der Vernunft, Seraphina.
+Willkommen zur Übertragung. Mein Name ist Florian, und damit ich auf Kurs bleibe, Seraphina.
+Hallo und willkommen zur heutigen Daily. Ich bin Florian, und neben mir Seraphina, die schon Kaffee gekocht hat.
+Willkommen bei ACR Daily! Ich bin Florian, Seraphina ist da, und die Teams stellen sich auf. Was will man mehr?
+Hallo und willkommen! Ich bin Florian. Zu meiner Linken das Gehirn der ganzen Operation, Seraphina.
+Willkommen bei ACR Daily. Eine Prüfung, ein Versuch und zwei sehr aufgeregte Kommentatoren. Ich bin Florian, und das ist Seraphina.
+Hallo und willkommen zur Daily. Ich bin Florian, Seraphina sitzt neben mir, und wir hatten beide viel zu viel Kaffee.
+Hallo zusammen, willkommen. Das ist ACR Daily, ich bin Florian, und bei mir meine Partnerin in crime, Seraphina.
+Willkommen, willkommen! Hier ist Florian, mit der brillanten Seraphina, für einen neuen Tag Vollgas-Rallye.
+
+## welcome_tv_named | lead | high
+Willkommen bei ACR Daily TV! Ich bin Florian, und neben mir Seraphina. Wir folgen der Action, wo immer sie passiert.
+Hallo und willkommen bei ACR Daily TV. Ich bin Florian, Seraphina ist bei mir, und wir sind den ganzen Tag auf Sendung.
+Hier ist ACR Daily TV. Ich bin Florian, an meiner Seite Seraphina, und wenn jemand fährt, sind wir dabei.
+Willkommen bei ACR Daily TV, eurem Fenster rund um die Uhr zu den Dailies. Ich bin Florian, mit Seraphina.
+Hallo zusammen, willkommen beim Sender. Florian und Seraphina mit euch auf ACR Daily TV.
+Willkommen bei ACR Daily TV. Ich bin Florian, Seraphina sitzt neben mir, die Regie hat die Fernbedienung, lehnt euch zurück.
+ACR Daily TV ist auf Sendung! Ich bin Florian, Seraphina ist da, und wir finden für euch Vollgas-Fahrerei.
+Willkommen bei ACR Daily TV. Florian am Kommentar, Seraphina an der Analyse. Suchen wir jemanden, der fährt.
+Willkommen bei ACR Daily TV! Ich bin Florian, und neben mir, mit neuem Notizbuch und starkem Espresso, Seraphina.
+Hier ist ACR Daily TV, und wir sind live. Ich bin Florian, wie immer mit Seraphina.
+
+## intro_reply | colour | normal
+Danke, Florian. Schön, hier zu sein, und was für eine Prüfung wir haben.
+Danke, Florian. Auf die hier warte ich schon seit heute Morgen.
+Hallo Florian, hallo zusammen. Ich habe mir diese Prüfung genau angesehen, das ist ein echter Test.
+Danke, Florian. Und fürs Protokoll, ich hatte nur zwei Kaffee. Vielleicht drei.
+Schön, hier zu sein, Florian. Ich glaube, wir sehen heute Helden, und ein paar Hecken.
+Danke, Florian. Ein Versuch, keine zweite Chance. Ich liebe das.
+Schön, dich wiederzusehen, Florian. Legen wir los?
+Danke, Florian. Das Gehirn der Operation? Nehme ich.
+Hallo zusammen. Danke, Florian, es ist immer eine Freude, die Kabine mit dir zu teilen.
+Danke, Florian. Mein Rat an die Teams? Kein Heldentum auf dem ersten Kilometer.
+Schön, hier zu sein, Florian. Ich habe mein Notizbuch, meine Stoppuhr und einen richtig starken Tee.
+Danke, Florian. Wer früh den Rhythmus findet, wird heute sehr schwer zu schlagen sein.
+Danke, Florian. Ich habe das Gefühl, dass heute jemand Besonderes auftaucht.
+Deine Partnerin in crime, ja. Aber ich lese den Aufschrieb, Florian.
+Danke, Florian. Bleibt heute auf der Straße. Klingt einfach. Ist es nicht.
+Danke, Florian. Und ja, ich habe schon Kaffee gekocht. Gern geschehen.
+Hallo, Florian. Du siehst aus, als hättest du heute mehr Kaffee getrunken als ich.
+Danke, Florian, und hallo zusammen. Anschnallen, das wird ein schöner Tag.
+Sehr gern, Florian. Die Daily gewinnt man nicht in der ersten Kurve, aber man kann sie dort verlieren.
+
+## ask_chat | lead | normal
+Seraphina, du hast schon viele davon gesehen. Was geht dir durch den Kopf?
+Also Seraphina, was ist das Geheimnis auf so einer Prüfung?
+Seraphina, ein bisschen Weisheit, während wir zuschauen?
+Was hältst du bisher davon, Seraphina?
+Seraphina, wenn du jetzt in diesem Auto säßest, woran würdest du denken?
+Erzähl mal, Seraphina. Was siehst du da draußen?
+Seraphina, du hast diesen Blick. Etwas im Kopf?
+Seraphina, was ist den Leuten zu Hause nicht klar?
+Ein ruhiger Moment, Seraphina. Bring uns etwas bei, ja?
+Seraphina, welchen Rat würdest du einem Fahrer vor dieser Prüfung geben?
+Deine Meinung, Seraphina?
+Seraphina, erleuchte mich. Ich schreie ja nur. Was meinst du?
+Seraphina, was trennt hier die Guten von den sehr Guten?
+Du bist dran, Seraphina. Fällt dir etwas auf?
+Seraphina, was kritzelst du da in dein Notizbuch?
+Ich sehe dich nachdenken, Seraphina. Na los, was ist es?
+Seraphina, wie ist es wirklich im Auto, auf so einer Prüfung?
+Seraphina, du bist so still. Normalerweise heißt das, du hast etwas entdeckt. Was ist es?
+
+## ask_car | lead | normal
+Seraphina, erzähl uns von diesem Auto?
+Seraphina, was ist die Geschichte dieser Maschine?
+Was hältst du von dem Auto, Seraphina?
+Seraphina, du kennst deine Autos. Was ist an diesem so besonders?
+Seraphina, würdest du das hier gern fahren?
+Erzähl mir vom Auto, Seraphina? Ich mag nur das Geräusch, das es macht.
+
+## ask_moment | lead | high
+Seraphina, was ist passiert?
+Was hast du gesehen, Seraphina?
+Seraphina, erklär uns das?
+Uff. Seraphina, wie ist das passiert?
+Seraphina, was war denn da los?
+Seraphina, ich brauche dein Expertenauge. Was war das?
+Was meinst du, Seraphina?
+Seraphina, war das der Fahrer oder die Straße?
+Seraphina, hast du das gesehen?
+Dein Urteil zu dem hier, Seraphina?
+Seraphina, was hat sie das gekostet?
+Oje. Seraphina, was ist schiefgelaufen?
+Seraphina, ist das so schlimm, wie es aussah?
+
+## ask_finish | lead | high
+Seraphina, was hältst du von diesem Lauf?
+Dein Urteil, Seraphina?
+Seraphina, wie bewertest du das?
+Was hast du davon gehalten, Seraphina?
+Seraphina, wo wurde die Zeit gemacht?
+Seraphina, eine Note von eins bis zehn?
+Also, Seraphina, was sagen wir?
+Seraphina, erzähl uns von diesem Lauf?
+Seraphina, wärst du an ihrer Stelle zufrieden?
+Seraphina, fass uns das kurz zusammen?
+
+## ask_studio | lead | normal
+Seraphina, erklär uns die Zeiten?
+Was sagt dir die Wertung, Seraphina?
+Seraphina, fällt dir in diesen Zahlen etwas auf?
+Seraphina, wer ist heute stark?
+Du bist dran, Seraphina. Kannst du uns das alles erklären?
+Seraphina, wo gewinnt man auf dieser Prüfung Zeit?
+Seraphina, ist die Zeit da oben zu schlagen?
+
+## ack_colour | lead | normal
+Gut gesagt, Seraphina.
+Ich könnte dir nicht mehr zustimmen, Seraphina.
+Weise Worte, Seraphina.
+Ausgezeichneter Punkt, Seraphina.
+Ihr habt es hier zuerst gehört.
+Sehr wahr, Seraphina. Sehr wahr.
+Seraphina, mit dir lerne ich jeden Tag etwas dazu.
+Genau, Seraphina.
+Das merke ich mir, Seraphina.
+Und deshalb bist du die Expertin, Seraphina.
+Absolut, Seraphina.
+Seraphina, du solltest ein Buch schreiben.
+Genau das habe ich auch gedacht, Seraphina. Na ja, so ungefähr.
+Danke, Seraphina. Faszinierend.
+Seraphina weiß es. Seraphina weiß es immer.
+Seraphina, das kommt auf ein T-Shirt.
+Völlig einverstanden, Seraphina.
+
+## ack_funny | lead | normal
+Ha! Sehr gut, Seraphina.
+Ha ha! Seraphina, du bist heute in Form.
+Seraphina! Fast hätte ich meinen Kaffee ausgespuckt.
+Ha! Den klaue ich dir, Seraphina.
+Oh, Seraphina. Du bist schrecklich. Ich liebe es.
+Ha! Der kommt in die Pannenshow.
+Seraphina, bitte, ich versuche, professionell zu bleiben.
+Ha! Genial, Seraphina.
+Seraphina, hör auf! Ha!
+Ha! Ich tue so, als hätte ich das nicht gehört.
+
+## colour_ask | colour | normal
+Was meinst du, Florian, können sie dieses Tempo bis zum Ende halten?
+Florian, ehrlich, wie siehst du das Ende dieses Laufs?
+Florian, würdest du an ihrer Stelle für dieses Tempo unterschreiben?
+Also Florian, ist das ein Top-Ten-Lauf oder nicht?
+Florian, pushen sie zu sehr, was meinst du?
+Was sagt dein Bauchgefühl zu dem hier, Florian?
+Florian, wenn du wetten müsstest, wo landen sie?
+Florian, irgendeine Prognose?
+Glaubst du, sie finden noch etwas, Florian?
+Komm schon, Florian. Wo landet der hier?
+
+## lead_answer | lead | normal
+Frag mich im Ziel, Seraphina. Diese Prüfung hat mich schon einmal erwischt.
+Zu früh, um das zu sagen, Seraphina. Aber ich schaue ganz genau hin.
+Ich mache nie Prognosen, Seraphina. Das geht immer nach hinten los.
+Ehrlich? Keine Ahnung, Seraphina. Genau das ist ja das Schöne.
+Das wissen wir früh genug, Seraphina.
+Seraphina, mein Bauch sagt das eine, mein Kopf das andere. Schauen wir.
+Ich sage es dir, wenn sie die Linie überquert haben, Seraphina.
+Seraphina, die Uhr entscheidet, und die Uhr interessiert meine Meinung nicht.
+Ha, von mir bekommst du keine Prognose, Seraphina.
+Lass uns das nicht verschreien, Seraphina.
+
+## cut_in | lead | high
+Sorry Seraphina, halt den Gedanken fest!
+Warte, Seraphina, schau dir das an!
+Entschuldige die Unterbrechung, Seraphina!
+Warte, warte, Seraphina, schau!
+Seraphina, sorry, da müssen wir hin!
+Eine Sekunde, Seraphina!
+Oh, Entschuldigung Seraphina, da passiert was!
+Seraphina, darauf kommen wir zurück. Schau dir das an!
+
+## split_fastest_big | lead | peak
+Seraphina, siehst du diese Zwischenzeit?
+Oh Mann, Seraphina, schau dir diese Zeit an!
+Seraphina! Das ist weit unter der Bestzeit!
+
+## split_fastest_small | lead | high
+Seraphina, das ist an diesem Punkt schneller als alle anderen!
+Schau dir das an, Seraphina, sie liegen vorn!
+
+## stop | lead | peak
+Oh nein! Seraphina, sie stehen!
+Seraphina, sie bewegen sich nicht mehr!
+
+## impact | lead | peak
+Uff, Seraphina, großer Einschlag!
+Autsch! Seraphina, hast du das gehört?
+
+## big_moment | lead | peak
+Wahnsinn! Seraphina, hast du das gesehen?
+Seraphina! Das war fast die Katastrophe!
+
+## jump | lead | high
+Seraphina, schau dir diesen Sprung an!
+Die fliegen, Seraphina!
+
+## finish_fastest | lead | peak
+Sie haben es geschafft, Seraphina! Tagesbestzeit!
+Seraphina, das ist die neue Messlatte! Unglaublich!
+
+## colour_good | colour | high
+Florian, das ist wirklich beeindruckend.
+Ich hab's dir gesagt, Florian. Der hier sah schnell aus.
+Oh, das liebe ich, Florian. Echtes Engagement.
+Das ist eine Ansage, Florian.
+
+## colour_bad | colour | calm
+Nicht ideal, Florian. Gar nicht ideal.
+Das wird wehtun, Florian. Aber es ist noch Straße übrig.
+Florian, ich glaube, davon werden sie ein bisschen enttäuscht sein.
+
+## colour_finish | colour | normal
+Na ja, Florian, damit werden sie wohl ganz zufrieden sein.
+Florian, aus so einem Lauf kann man viel lernen.
+Eine solide Leistung, Florian. Nichts Dummes, und das zählt viel.
+Weißt du was, Florian? Dafür hätte ich vor dem Start unterschrieben.
+
+## colour_fastest | colour | high
+Florian, das war wunderschön. Absolut wunderschön.
+Oh, Florian, das ist ein besonderer Lauf. Ich habe Gänsehaut.
+Florian, diese Zeit wird sehr schwer zu schlagen sein.
+
+## colour_stop | colour | normal
+Oje, Florian. Ich glaube, sie haben die Landschaft gefunden.
+Na ja, Florian, das ist das Risiko auf so einer Prüfung.
+Das ist herzzerreißend, Florian. Mal sehen, ob sie weiterkommen.
+
+## colour_impact | colour | normal
+Florian, das habe ich bis hier gespürt.
+Das sah teuer aus, Florian.
+
+## colour_moment | colour | normal
+Florian, ich glaube, das hat sie ein paar Lebensjahre gekostet.
+Oh, Florian, ich habe den Atem angehalten.
+Florian, der Beifahrer wird dazu etwas zu sagen haben.
+
+## colour_reset | colour | normal
+Na ja, Florian, das ist auch eine Art, auf die Straße zurückzukommen.
+Zurück auf der Strecke, Florian. Zeit verloren, aber sie sind noch im Rennen.
+
+## colour_launch | colour | normal
+Guter Start, Florian. Sauber von der Linie.
+Florian, die ersten Kurven werden uns viel verraten.
+
+## colour_jump | colour | normal
+Florian, ich wüsste gern, was diese Landung mit ihnen gemacht hat.
+Schöner Sprung, Florian. Und ganz gerade gelandet.

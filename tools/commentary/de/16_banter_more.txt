@@ -1,0 +1,326 @@
+# Gespräche, die zum Moment passen: Tempo, ein Abflug, das Wetter, die Uhrzeit, der Ort, das Auto.
+
+# ---- gemächliches Tempo
+## scene not_woken_up | slow
+L: Die fahren, als wären sie noch nicht wach.
+C: Vielleicht brauchen sie einen Kaffee, Florian.
+L: Oh, ich hätte gern einen Kaffee. Einen Milchkaffee, bitte.
+C: Ha! Mach zwei draus. Gut, weiter geht's.
+
+## scene extra_shot | slow
+L: Sieht aus, als wären sie gerade erst aus dem Bett gefallen, Seraphina.
+C: Bringt denen mal jemand einen Kaffee.
+L: Einen großen. Richtig stark.
+C: Einen doppelten Espresso, Florian. Und dann schauen wir zu.
+
+## scene sunday_drive | slow
+C: Das ist ein Sonntagsausflug, Florian.
+L: Ein netter Sonntagsausflug. Picknickkorb auf der Rückbank.
+C: Brot, Käse, das volle Programm.
+L: Jetzt habe ich Hunger. Schauen wir lieber auf die Uhr.
+
+## scene sightseeing | slow
+L: Seraphina, ich glaube, die machen Sightseeing.
+C: Sie genießen die Aussicht, Florian. Kann man ihnen nicht übel nehmen.
+L: Glaubst du, sie haben für Fotos angehalten?
+C: Noch nicht. Gib ihnen ein, zwei Kurven.
+
+## scene tidy | slow
+L: Nicht der schnellste Lauf, den wir heute gesehen haben.
+C: Nein, aber er ist sauber.
+L: Sauber ist gut.
+C: Sauber bringt dich ins Ziel, Florian. Schnell bringt dich in die Wertung.
+
+## scene safety_first | slow
+C: Die gehen auf Nummer sicher, Florian.
+L: Sicherheit zuerst. Tempo... etwas später.
+C: Viel später, offenbar.
+L: Seraphina! Hart. Gerecht, aber hart.
+
+## scene grandma | slow
+L: Meine Oma wäre stolz auf dieses Tempo, Seraphina.
+C: Fährt deine Oma schnell?
+L: Sie ist eigentlich furchteinflößend.
+C: Dann ist das wohl kein Kompliment, Florian.
+
+## scene start_somewhere | slow
+C: Weißt du, jeder fängt irgendwo an.
+L: Ich habe im Graben angefangen.
+C: Wie wir alle, Florian.
+L: Manche öfter als einmal.
+
+## scene lullaby | slow
+L: Wenn dieser Lauf einen Soundtrack hätte, Seraphina, welchen?
+C: Etwas Sanftes. Ein Wiegenlied?
+L: Ha! Lass sie das nicht hören.
+C: Die sind zu beschäftigt zum Zuhören. Hoffe ich.
+
+## scene made_tea | slow
+C: Ich hatte seit der letzten Zwischenzeit Zeit, mir einen Tee zu machen.
+L: Hast du mir auch einen gemacht?
+C: Nein, Florian.
+L: Dann bin ich auf der Seite des Fahrers.
+
+## scene scenic_route | slow
+L: Die haben die Panoramastrecke genommen, Seraphina.
+C: Es gibt nur eine Strecke, Florian.
+L: Dann nehmen sie sie eben panoramamäßig.
+C: Das ist eine Art, es zu sagen.
+
+# ---- schnell
+## scene had_their_coffee | fast
+L: Da hat jemand heute Morgen seinen Kaffee getrunken!
+C: Mehrere, wie es aussieht, Florian.
+L: Ich will, was die hatten.
+C: Du hattest schon vier.
+
+## scene edge_of_seat | fast
+C: Ich sitze auf der Stuhlkante, Florian.
+L: Ich auch. Fast wäre ich runtergefallen.
+C: Vorsicht. Einer von uns muss professionell bleiben.
+
+## scene tell_your_friends | fast
+L: Seraphina, das geht wirklich schnell.
+C: Das ist so ein Lauf, von dem man seinen Freunden erzählt.
+L: Ich schreibe ihnen gleich.
+C: Florian, leg das Handy weg.
+
+## scene i_said_so | fast
+C: Ich hab heute Morgen gesagt, dass heute jemand schnell sein wird.
+L: Stimmt. Ich hab gesagt, dass es regnen wird.
+C: Und?
+L: Reden wir über was anderes.
+
+## scene breathe | fast
+L: Mein Herz rast, Seraphina.
+C: Atmen, Florian. Ein, aus.
+L: Ich kann nicht atmen. Die sind zu schnell!
+
+## scene rocket | fast
+L: Dieses Auto ist eine Rakete, Seraphina.
+C: Mit einem sehr mutigen Fahrer.
+L: Houston, wir haben eine schnelle Zeit.
+C: Lass es uns nicht verschreien, Florian.
+
+## scene goosebumps | fast
+C: Ich habe Gänsehaut, Florian.
+L: Das ist die kalte Kabine.
+C: Das ist die Fahrerei, Florian.
+L: Ein bisschen von beidem.
+
+# ---- nach einem Abflug
+## scene the_trees_win | crash
+L: Ich hoffe, das Auto ist versichert, Seraphina.
+C: Ich hoffe, die Bäume sind es, Florian.
+L: Die Bäume gewinnen immer.
+C: Jedes Mal.
+
+## scene long_night | crash
+C: Da hat jemand eine lange Nacht im Service vor sich.
+L: Die Mechaniker werden den hier lieben.
+C: Kekse und ein sehr großer Hammer.
+L: Und viel Panzertape.
+
+## scene tape | crash
+L: Glaubst du, ein bisschen Panzertape repariert das, Seraphina?
+C: Florian, Panzertape repariert in der Rallye alles.
+L: Alles?
+C: Fast. Panzertape und Optimismus.
+
+## scene not_on_air | crash
+L: Was hat der Beifahrer danach wohl gesagt, Seraphina?
+C: Nichts, was man im Fernsehen wiederholen kann, Florian.
+L: Fair. Sehr fair.
+
+## scene three_times | crash
+L: Seraphina, ist dir so was schon mal passiert?
+C: Einmal. Na ja, vielleicht dreimal.
+L: Nur dreimal?
+C: Dreimal, die gefilmt wurden, Florian.
+
+## scene character | crash
+L: Da geht die schöne Lackierung hin.
+C: Es war eine schöne Lackierung, Florian.
+L: Kratzer sind Charakter, Seraphina.
+C: Dann hat dieses Auto jetzt sehr viel Charakter.
+
+## scene deep_breath | crash
+C: Tief durchatmen, alle in diesem Auto.
+L: Und alle in dieser Kabine.
+C: Sprich für dich, Florian. Ich bin völlig ruhig.
+L: Du hast deinen Tee verschüttet, Seraphina.
+
+# ---- das Wetter
+## scene snowman | snow
+L: Seraphina, nach der Sendung einen Schneemann bauen?
+C: Nur, wenn er einen Helm bekommt.
+L: Abgemacht. Und ein kleines Lenkrad.
+C: Du bist süß, Florian.
+
+## scene hot_chocolate | snow
+C: Bei dem Wetter will ich eine heiße Schokolade.
+L: Mit Sahne?
+C: Natürlich, Florian.
+L: Ich setze es auf die Spesenabrechnung.
+
+## scene studded_sneakers | snow
+L: Wie halten die sich damit auf der Straße, Seraphina?
+C: Spikereifen, Florian. Kleine Metallstifte.
+L: Kann ich die für meine Turnschuhe haben?
+C: Bitte nicht.
+
+## scene soggy_sandwich | rain
+L: Ich bin froh, dass wir drinnen sind, Seraphina.
+C: Denk an die Streckenposten draußen mit ihren Schirmen.
+L: Und ihren durchweichten Broten.
+C: Nichts ist schlimmer als ein durchweichtes Brot, Florian.
+
+## scene wipers | rain
+C: Die Scheibenwischer müssen Überstunden machen.
+L: Wie mein Gehirn, um dieser Prüfung zu folgen.
+C: Dein Gehirn ist in Ordnung, Florian. Im Großen und Ganzen.
+
+## scene paris_rain | rain
+L: Regen! Seraphina, da fühlst du dich ja wie in Hamburg.
+C: Sehr witzig, Florian. Das nennt man Schietwetter.
+L: Einen kleinen Tee dazu?
+C: Eigentlich... ja, danke.
+
+## scene fog_summer | fog
+L: Ich sehe das Auto in diesem Nebel kaum, Seraphina.
+C: Stell dir vor, du wärst der Fahrer.
+L: Ich würde anhalten und auf den Sommer warten.
+C: Deshalb sitzt du hier, Florian.
+
+## scene horror_movie | fog
+C: Ein bisschen unheimlich, dieser Nebel.
+L: Wie ein Horrorfilm.
+C: Mit Rallyeautos statt Monstern.
+L: Rallyeautos sind gruseliger.
+
+# ---- die Tageszeit
+## scene you_snore | night
+L: Wir machen heute spät Schluss, Seraphina.
+C: Ich bin hellwach, Florian. Das macht die Rallye.
+L: Ich habe mittags ein Nickerchen gemacht.
+C: Ich weiß. Du schnarchst.
+
+## scene night_movie | night
+C: Ich liebe Nachtprüfungen. Die Scheinwerfer zwischen den Bäumen.
+L: Das ist wie ein Film.
+C: Ein Film, in dem der Held sehr schnell durch die Dunkelheit fährt.
+L: Mein Lieblingsgenre.
+
+## scene three_breakfasts | morning
+L: Morgenprüfung, Seraphina. Hast du gefrühstückt?
+C: Ein Brötchen und einen Tee, Florian.
+L: Ich hatte eine Brezn. Und eine Semmel. Und zwei Weißwürste.
+C: Das sind drei Frühstücke, Florian.
+
+## scene apero | evening
+L: Seraphina, es ist fast Zeit für ein Feierabendbier.
+C: Nach der Sendung, Florian.
+L: Ein paar Brezn dazu?
+C: Nach der Sendung.
+
+# ---- der Ort
+## scene cinnamon_buns | sweden
+L: Schweden, Seraphina. Hast du die Zimtschnecken probiert?
+C: Viel zu viele, Florian. Viel zu viele.
+L: Gibt es viel zu viele?
+C: Eigentlich nicht, nein.
+
+## scene sheep | wales
+L: Seraphina, wie viele Schafe schauen bei dieser Prüfung zu, was meinst du?
+C: In Wales? Tausende, Florian.
+L: Klatschen die?
+C: Vor allem kauen sie.
+
+## scene casino | montecarlo
+L: Monte Carlo, Seraphina! Nach der Sendung kurz ins Casino?
+C: Ich wette lieber auf die Rallye.
+L: Auf wen würdest du wetten?
+C: Auf den, der die richtigen Reifen gewählt hat, Florian.
+
+## scene yacht | montecarlo
+C: Jemand in diesem Hafen hat eine sehr, sehr große Yacht, Florian.
+L: Glaubst du, er leiht sie uns?
+C: Dir? Auf keinen Fall.
+
+## scene gyros | greece
+L: Griechenland, Seraphina. Denk an das Essen.
+C: Gegrillter Fisch, Oliven, ein Salat am Meer.
+L: Und ein großer Teller Gyros.
+C: Florian, du kommst immer aufs Essen zurück.
+
+## scene wine_later | alsace
+L: Das Elsass, Seraphina. Berühmt für seinen Wein.
+C: Nicht für die Fahrer. Nicht vor heute Abend.
+L: Natürlich. Erst mal Wasser.
+C: Sehr vernünftig, Florian.
+
+## scene choucroute | alsace
+C: Das Elsass, Florian. Sauerkraut.
+L: Flammkuchen!
+C: Gugelhupf.
+L: Hören wir auf, ich hab Hunger.
+
+## scene sights | london
+L: Rallye in London, Seraphina! Wer hätte das gedacht?
+C: Ich frage mich, ob die Fahrer die Sehenswürdigkeiten abhaken.
+L: Big Ben, die Themse, eine Hecke.
+C: Hoffentlich nicht die Hecke, Florian.
+
+## scene custard_tarts | portugal
+L: Portugal, Seraphina. Hast du die Pastéis de Nata probiert?
+C: Absolut. Köstlich.
+L: Ich könnte ein Dutzend essen.
+C: Die müsstest du dann auf der Prüfung abtrainieren, Florian.
+
+## scene giraffe | kenya
+L: Kenia, Seraphina. Glaubst du, wir sehen eine Giraffe?
+C: Vielleicht. Die sind groß. Die sehen uns zuerst.
+L: Stell dir eine Giraffe vor, die Rallye schaut.
+C: Sie hätte den besten Platz.
+
+## scene tacos | mexico
+C: Mexiko, Florian. Ich weiß, woran du denkst.
+L: Tacos.
+C: Tacos.
+L: Nach der Sendung. Versprochen.
+
+## scene ten_thousand | corsica
+C: Korsika. Zehntausend Kurven, sagt man.
+L: Hat die jemand gezählt?
+C: Jemand hat es versucht. Ihm wurde schwindelig.
+
+## scene in_that_order | italy
+C: Italien, Florian. Pasta, Pizza, Eis.
+L: Und Rallye!
+C: In dieser Reihenfolge?
+L: Rallye zuerst. Dann Pasta. Dann wieder Rallye.
+
+## scene maroilles | thierache
+L: Nordfrankreich, Seraphina. Schöne Landschaft.
+C: Und Maroilles, Florian. Der Käse.
+L: Überall, wo wir hinkommen, redest du übers Essen.
+C: So suche ich mir aus, wohin ich fahre, Florian.
+
+# ---- das Auto
+## scene monsters | groupb
+L: Die Gruppe B, Seraphina. Diese Autos waren verrückt.
+C: Monster, Florian. Echte Monster.
+L: Würdest du eins fahren?
+C: Einmal. Sehr vorsichtig. Mit weit offenen Augen.
+
+## scene go_kart | rally4
+L: Kleines Auto, großes Herz, Seraphina.
+C: Diese Kleinen machen so viel Spaß.
+L: Das ist ein Gokart mit Türen.
+C: Das ist eigentlich eine perfekte Beschreibung.
+
+## scene alpine_pride | classic
+C: Die alten Klassiker, Florian. Ich liebe sie.
+L: Keine Elektronik. Nur ein Fahrer und ein Lenkrad.
+C: Und viel Mut.
+L: Und ein Werkzeugkasten im Kofferraum.

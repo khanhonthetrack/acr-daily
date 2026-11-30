@@ -1,0 +1,195 @@
+# Gdzie, po czym, w jakiej pogodzie: raz, po powitaniu.
+
+## loc_montecarlo | lead | normal
+Jesteśmy dziś w górach nad Monte Carlo, a te drogi widziały legendy.
+Monte Carlo! Nawroty, przepaście i bardzo mało miejsca na błąd.
+Monte. Wąskie drogi, strome urwiska i zakręty bez końca.
+Witamy w Alpach Nadmorskich. Odcinki Rajdu Monte Carlo to rajdowy folklor.
+Dziś Monte Carlo. Blichtr w porcie, strach w górach.
+Słynne drogi nad Monako. Kręte, techniczne i bezlitosne.
+Kraina przełęczy {Col de Turini|fr-FR:Col de Turini}. Gdyby te mury mogły mówić, krzyczałyby.
+Monte Carlo. Jeden błąd tutaj i podziwiasz widoki z samego dołu.
+Monte dzisiaj. Bariery blisko, przepaście głębokie, a stoper bez litości.
+
+## loc_sweden | lead | normal
+Szwecja! Śnieżne bandy, zamarznięty szuter i niewiarygodne prędkości.
+Dziś Szwecja. Można oprzeć się o śnieżną bandę, ale nie za mocno.
+Witamy w zamarzniętych lasach Szwecji. Prawdziwy zimowy rajd.
+Szwecja, gdzie śnieżne bandy są twoimi przyjaciółmi, dopóki nimi nie są.
+Jesteśmy w Szwecji. Opony z kolcami, mroźne powietrze i gaz do dechy między drzewami.
+Szwedzkie lasy dzisiaj. Szybko, zimno i pięknie.
+Szwecja! Przyczepność to tutaj plotka. Odważni polecą.
+Witamy w Szwecji, jednym z najszybszych rajdów w ogóle. Nie mrugajcie!
+
+## loc_wales | lead | normal
+Walia! Lasy, błoto i najlepsze szutrowe drogi na świecie.
+Witamy w walijskich lasach. Klasyczny brytyjski rajd, i pewnie trochę mokry.
+Dziś Walia. Szybko, płynnie, a drzewa są naprawdę bardzo blisko.
+Jesteśmy w Walii. Te odcinki to obowiązkowy punkt dla każdego kierowcy rajdowego.
+Rajdy starej szkoły w walijskich lasach. Prawie czuć zapach sosen.
+Walia! Ślepe hopy i bardzo cierpliwe drzewa.
+Walijskie odcinki dzisiaj. Jeśli nie pada, to zaraz zacznie.
+
+## loc_greece | lead | normal
+Grecja! Kamienie, upał i kurz. Akropol rajdów.
+Witamy w Grecji. Te górskie drogi znajdą każdą słabość.
+Dziś Grecja. Kamieniście, twardo, bezlitośnie. Odcinki niszczące auta.
+Jesteśmy w greckich górach. Upał, kamienie i spektakularne widoki.
+Grecja, gdzie kamienie są ostre, a drogi twarde. Trzeba oszczędzać auto.
+Grecki szuter dzisiaj. Zakurzony, kamienisty i wspaniale staroświecki.
+To Grecja. Dbajcie o auto, bo skały tego nie zrobią.
+
+## loc_alsace | lead | normal
+Dziś Alzacja! Winnice, wioski i przyczepny asfalt.
+Witamy w Alzacji. Wąskie dróżki, szybkie łuki i kilka paskudnych krawężników.
+To Alzacja. Asfaltowy rajd w najbardziej technicznym wydaniu.
+Jesteśmy w Alzacji. Piękna okolica, bardzo mało miejsca. Jeden zły krawężnik i koniec.
+Witamy w Alzacji, gdzie precyzja to wszystko, a mury nie wybaczają.
+Witamy w Wogezach, w Alzacji. Szybko, kręto i absolutnie urzekająco.
+
+## loc_london | lead | high
+Londyn! Rajd ulicami stolicy. Kto by pomyślał?
+Dziś jesteśmy w Londynie. Obok zabytków w absurdalnym tempie.
+To Londyn! Bariery, krawężniki i kilka dość słynnych budynków.
+Witamy w mieście. Rajd Londynu, gdzie zwiedzanie idzie bardzo, bardzo szybko.
+Rajd w samym sercu Londynu. Turyści czegoś takiego nie widzieli.
+
+## loc_portugal | lead | normal
+Portugalia! {Lousã|pt-PT:Lousã}, lasy i wzgórza. Serce rajdów.
+Witamy w Portugalii. Te wzgórza widziały jedne z największych rajdów w historii.
+Dziś {Lousã|pt-PT:Lousã}, w Portugalii. Szybko, kręto, a kibice by to pokochali.
+Jesteśmy na portugalskich wzgórzach. Prawdziwa kraina rajdów.
+
+## loc_generic | lead | normal
+Co za miejsce na rajd. Zobaczmy, jak poradzą sobie załogi.
+Świetny odcinek dzisiaj. Szybki, techniczny i pełen niespodzianek.
+Ten odcinek ma wszystko. Szybkie fragmenty, wolne fragmenty i straszne fragmenty.
+Prawdziwy odcinek rajdowy dzisiaj. Na tych drogach nie ma gdzie się schować.
+Odcinek, który nagradza rytm. Kiedy złapiesz flow, to magia.
+Na mapie dzisiejszy odcinek wygląda niewinnie. Uwierzcie mi, nie jest.
+Dobry odcinek na daily. Wystarczająco krótki, żeby atakować, wystarczająco długi, żeby się pomylić.
+
+## surf_gravel | colour | normal
+Dziś szuter, więc przyczepność ciągle się zmienia. Trzeba czytać drogę.
+Luźny szuter. Pierwsze auta go zamiatają, ale wciąż jest ślisko.
+Szuter, więc spodziewajcie się jazdy bokiem. Ale nie za dużo.
+Na szutrze trzeba mieć cierpliwość do gazu. Jeśli koła buksują, nie jedziesz nigdzie.
+Odcinki szutrowe to płynność. Wcześnie obrócić auto i nieść prędkość.
+Luźna nawierzchnia dziś. Punkty hamowania są wcześniej, niż się wydaje.
+Na szutrze tor jazdy to wszystko. Znajdź czysty pas i się go trzymaj.
+Szutrowy dzień. Można jechać bokiem, ale każdy uślizg kosztuje trochę czasu.
+
+## surf_tarmac | colour | normal
+To asfalt, więc prędkości wysokie, a marginesy minimalne.
+Asfalt dziś. Przyczepność, przyczepność i jeszcze raz przyczepność, aż nagle jej nie ma.
+Na asfalcie liczy się precyzja. Trzeba trafiać w każdy wierzchołek.
+Asfaltowe odcinki karzą małe błędy. Jedno koło poza torem i jesteś w krzakach.
+To asfalt. Uwaga na szuter wyciągany na drogę przez tych, co ścinają zakręty.
+Na asfalcie czas jest w hamowaniu. Późno i mocno, ale nie za późno.
+Na asfalcie auto wydaje się przyklejone do drogi. I właśnie wtedy gryzie.
+Na asfalcie liczy się każda dziesiąta. Tu nie ukryjesz błędu.
+
+## surf_snow | colour | normal
+Śnieg i lód dziś. Kolce założone i trzymać się mocno.
+Odcinek śnieżny. Korzystaj z band, ale im nie ufaj.
+Na śniegu zawsze trochę się ślizgasz. Sztuka to ślizgać się we właściwą stronę.
+Śnieg dziś. Przyczepność przychodzi i odchodzi, potrzebne są delikatne ręce.
+Lód i śnieg. Jeden zły ruch i zostajesz pasażerem.
+Zimowy rajd. Pięknie się ogląda, strasznie się jedzie.
+Na śniegu pęd to wszystko. Stracisz go, już nie odzyskasz.
+
+## wx_rain | colour | normal
+Jest mokro. Przyczepność będzie na wagę złota.
+Dziś deszcz, więc ostrożnie. Aquaplaning to realne ryzyko.
+Pada. Mniej widoczności, mniej przyczepności, więcej nerwów.
+Mokre drogi. Wszystko dzieje się trochę wolniej i dużo bardziej nagle.
+W deszczu płynność to wszystko. Jeden gwałtowny ruch i jesteś poza drogą.
+Mokra pogoda. Hamowania są dużo wcześniej, i błędy też.
+
+## wx_fog | colour | normal
+Mgła dziś. Opis trasy pilota jest na wagę złota.
+Jest mgliście. Nie widać zakrętów, trzeba ufać opisowi.
+Mgła na odcinku. Wjeżdżać w białą ścianę przy stu pięćdziesięciu na godzinę. Uroczo.
+Gęsta mgła dziś. Tu odwaga i ślepota są niebezpiecznie blisko siebie.
+Mgła. Zakręty słychać, zanim się je zobaczy.
+
+## wx_snow | colour | normal
+Na odcinku pada śnieg. Przyczepność będzie się zmieniać z każdym kilometrem.
+Śnieg pada dziś. Mniej widoczności, a droga coraz bardziej biała.
+Pada śnieg. Pięknie wygląda, ciężka praca za kierownicą.
+Pada śnieg. Załogi będą musiały być cierpliwe, bardzo cierpliwe.
+
+## wx_clear | colour | normal
+Czyste niebo dziś. Idealne warunki, więc bez wymówek.
+Piękna pogoda. Sucho i jasno, załogi mogą naprawdę cisnąć.
+Czyste warunki. Dobra przyczepność, czasy będą szybkie.
+Dobre warunki dziś. Jeśli jesteś wolny, nie zwalisz tego na pogodę.
+
+## wx_cloud | colour | normal
+Trochę szaro i pochmurno dziś, ale droga powinna być równa.
+Pochmurne niebo nad odcinkiem. Dobre warunki, nic dramatycznego.
+Pochmurno. Nie jest ładnie, ale idealnie do jazdy na pełnym gazie.
+Szare niebo, ale sucha droga. Załogi nie będą narzekać.
+Trochę chmur. Światło jest płaskie, hopy trudno odczytać.
+
+## tod_night | colour | normal
+To odcinek nocny. Reflektory włączone, a zakręty wyskakują z ciemności.
+Rajd nocą! Nie ma nic lepszego. Świat kurczy się do snopu światła.
+W ciemności nie widać krajobrazu, i pewnie dobrze.
+Nocny odcinek dziś. Głos pilota staje się twoimi oczami.
+Noc na odcinku. W ciemności wszystko wydaje się szybsze, bo takie jest.
+
+## tod_dusk | colour | normal
+Zapada zmrok. To gasnące światło utrudnia wszystko.
+Złota godzina na odcinku, ale nisko zawieszone słońce może oślepić kierowców.
+Światło znika. O zmierzchu najtrudniej ocenić odległości.
+Pod koniec dnia cienie są długie. Pięknie, ale zdradliwie.
+
+## tod_morning | colour | normal
+Wczesny start dzisiaj. Zimne opony, zimna droga, ale gorące serce.
+Ranek na odcinku. Droga może być jeszcze wilgotna od rosy.
+Wcześnie rano przyczepność może być niska, zanim wszystko się nagrzeje.
+Rajd o poranku. Świeże powietrze i gaz do dechy.
+Z samego rana. Mam nadzieję, że wszyscy zjedli śniadanie.
+
+## car_groupb | colour | high
+Dziś Grupa B. Potwory. Prawdziwe potwory.
+Auto Grupy B! Napęd na cztery koła, ogromna moc i prawie żadnych hamulców moralnych.
+Era Grupy B, najbardziej szalone auta w historii rajdów. Tylko dla odważnych.
+Grupa B dzisiaj. Te auta plują ogniem i łamią serca.
+Trzymajcie się, to Grupa B. Moc wszędzie, przyczepność nigdzie.
+Auto Grupy B. Turbodziura, a potem cios jak od pociągu towarowego.
+
+## car_wrc | colour | normal
+Dziś World Rally Cars. Przyczepne, szybkie i wszystko aktywne.
+WRC. Wyrafinowane, szybkie i bardzo wyrozumiałe, dopóki takie jest.
+Era WRC. Turbo, napęd na cztery koła i ogromna aerodynamika. Bardzo szybkie.
+Te World Rally Cars to coś wyjątkowego. Przyczepność jest zdumiewająca.
+
+## car_rally2 | colour | normal
+Dziś Rally2. Nowoczesne, wyważone i bardzo szybkie. Koń roboczy rajdów.
+Rally2. Nie najmocniejsze, ale pięknie wyważone.
+W tych autach liczy się prędkość w zakrętach.
+Klasa Rally2, gdzie najlepsi młodzi kierowcy się pokazują.
+Te Rally2 są fantastyczne. Napęd na cztery koła, sekwencyjna skrzynia, czysta frajda.
+
+## car_rally4 | colour | normal
+Napęd na przód dziś, w Rally4. Pęd to wszystko.
+Rally4. Mało mocy, więc nie można zgubić ani odrobiny prędkości.
+Przedni napęd, hamowanie lewą nogą i dużo zaangażowania.
+Te Rally4 nagradzają płynną jazdę. Każdy kilometr na godzinę się liczy.
+Rally4 dzisiaj. Małe, zwinne i bardzo zabawne.
+
+## car_groupa | colour | normal
+Dziś Grupa A. Złota era rajdów z napędem na cztery koła.
+Auto Grupy A. To legendy lat dziewięćdziesiątych.
+Grupa A, prawdziwi bohaterowie rajdów. Turbo, napęd na cztery koła i mnóstwo charakteru.
+Te auta Grupy A to ikony. Szybkie, surowe i bardzo, bardzo głośne.
+Jeśli dorastałeś w latach dziewięćdziesiątych, to jest marzenie.
+
+## car_classic | colour | normal
+Dziś klasyk. Bez wspomagaczy, bez sztuczek. Czysta jazda.
+Stara szkoła. Napęd na tył i mnóstwo kontry.
+Auto historyczne. Mało przyczepności, mało mocy, dużo umiejętności.
+Te klasyki są delikatne. Trzeba je prowadzić koniuszkami palców.
+Tych aut się nie prowadzi, tylko się je przekonuje.

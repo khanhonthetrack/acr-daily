@@ -1,0 +1,6162 @@
+[
+{
+"sid": "76561198031014585",
+"name": "uzuramcrae",
+"lines": {
+"join": "És most: {uzuramcrae|Oozoora McRae}.",
+"start": "A rajtnál: {uzuramcrae|Oozoora McRae}.",
+"go": "Elrajtolt: {uzuramcrae|Oozoora McRae}!",
+"finish": "Áthajt a célvonalon: {uzuramcrae|Oozoora McRae}!",
+"top": "Ma az élen: {uzuramcrae|Oozoora McRae}."
+}
+},
+{
+"sid": "76561199185827165",
+"name": "EXR_Letar6000",
+"lines": {
+"join": "Itt van {EXR_Letar6000|Letar}, épp a pályán.",
+"start": "A rajtvonalnál áll: {EXR_Letar6000|Letar}.",
+"go": "Rajt! Megy {EXR_Letar6000|Letar}!",
+"finish": "És itt van a célban: {EXR_Letar6000|Letar}!",
+"top": "Ma az élen: {EXR_Letar6000|Letar}."
+}
+},
+{
+"sid": "76561198323365120",
+"name": "SyakeBiscuit",
+"lines": {
+"join": "Itt van {SyakeBiscuit|Shah-keh Biscuit}, épp a pályán.",
+"start": "Rajtra vár: {SyakeBiscuit|Shah-keh Biscuit}.",
+"go": "Rajt! Megy {SyakeBiscuit|Shah-keh Biscuit}!",
+"finish": "Áthajt a célvonalon: {SyakeBiscuit|Shah-keh Biscuit}!",
+"top": "Az első helyen ma: {SyakeBiscuit|Shah-keh Biscuit}."
+}
+},
+{
+"sid": "76561198964257534",
+"name": "VBR_tobol34",
+"lines": {
+"join": "Nézzük: {VBR_tobol34|Tobol} a gyorsaságin.",
+"start": "A rajtnál: {VBR_tobol34|Tobol}.",
+"go": "Rajt! Megy {VBR_tobol34|Tobol}!",
+"finish": "És itt van a célban: {VBR_tobol34|Tobol}!",
+"top": "Ma {VBR_tobol34|Tobol} diktálja a tempót."
+}
+},
+{
+"sid": "76561198997089080",
+"name": "Serika",
+"lines": {
+"join": "Kapcsoljuk: {Serika|Serika}.",
+"start": "A rajtvonalnál áll: {Serika|Serika}.",
+"go": "Elrajtolt: {Serika|Serika}!",
+"finish": "Célba ér: {Serika|Serika}!",
+"top": "Ma az élen: {Serika|Serika}."
+}
+},
+{
+"sid": "76561198034704807",
+"name": "Blind",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {Blind|Blind}.",
+"start": "Rajtra vár: {Blind|Blind}.",
+"go": "Elrajtolt: {Blind|Blind}!",
+"finish": "Célba ér: {Blind|Blind}!",
+"top": "Az első helyen ma: {Blind|Blind}."
+}
+},
+{
+"sid": "76561198071068562",
+"name": "EXR Katana375",
+"lines": {
+"join": "Nézzük: {EXR Katana375|Katana} a gyorsaságin.",
+"start": "A rajtvonalnál áll: {EXR Katana375|Katana}.",
+"go": "Elrajtolt: {EXR Katana375|Katana}!",
+"finish": "Áthajt a célvonalon: {EXR Katana375|Katana}!",
+"top": "Ma az élen: {EXR Katana375|Katana}."
+}
+},
+{
+"sid": "76561198735361805",
+"name": "BVR_Tama64",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {BVR_Tama64|Tama}.",
+"start": "A rajtnál: {BVR_Tama64|Tama}.",
+"go": "Elrajtolt: {BVR_Tama64|Tama}!",
+"finish": "Áthajt a célvonalon: {BVR_Tama64|Tama}!",
+"top": "Ma {BVR_Tama64|Tama} diktálja a tempót."
+}
+},
+{
+"sid": "76561199519741420",
+"name": "oldtimer44",
+"lines": {
+"join": "Nézzük: {oldtimer44|Oldtimer} a gyorsaságin.",
+"start": "A rajtnál: {oldtimer44|Oldtimer}.",
+"go": "Rajt! Megy {oldtimer44|Oldtimer}!",
+"finish": "Célba ér: {oldtimer44|Oldtimer}!",
+"top": "Az első helyen ma: {oldtimer44|Oldtimer}."
+}
+},
+{
+"sid": "76561197960985096",
+"name": "TMK-Rally",
+"lines": {
+"join": "Kapcsoljuk: {TMK-Rally|T M K Rally}.",
+"start": "Rajtra vár: {TMK-Rally|T M K Rally}.",
+"go": "Elrajtolt: {TMK-Rally|T M K Rally}!",
+"finish": "És itt van a célban: {TMK-Rally|T M K Rally}!",
+"top": "Ma az élen: {TMK-Rally|T M K Rally}."
+}
+},
+{
+"sid": "76561198047698741",
+"name": "LASA",
+"lines": {
+"join": "Nézzük: {LASA|Lasa} a gyorsaságin.",
+"start": "Rajtra vár: {LASA|Lasa}.",
+"go": "Elrajtolt: {LASA|Lasa}!",
+"finish": "Célba ér: {LASA|Lasa}!",
+"top": "Ma az élen: {LASA|Lasa}."
+}
+},
+{
+"sid": "76561199789435005",
+"name": "VBR_Neneguez",
+"lines": {
+"join": "És most: {VBR_Neneguez|Neneguez}.",
+"start": "A rajtnál: {VBR_Neneguez|Neneguez}.",
+"go": "Elrajtolt: {VBR_Neneguez|Neneguez}!",
+"finish": "Célba ér: {VBR_Neneguez|Neneguez}!",
+"top": "Ma {VBR_Neneguez|Neneguez} diktálja a tempót."
+}
+},
+{
+"sid": "76561197997459056",
+"name": "BarnaGyuri",
+"lines": {
+"join": "Itt van {BarnaGyuri|Barna Gyuri}, épp a pályán.",
+"start": "A rajtvonalnál áll: {BarnaGyuri|Barna Gyuri}.",
+"go": "Indul: {BarnaGyuri|Barna Gyuri}!",
+"finish": "És itt van a célban: {BarnaGyuri|Barna Gyuri}!",
+"top": "Ma {BarnaGyuri|Barna Gyuri} diktálja a tempót."
+}
+},
+{
+"sid": "76561198314548726",
+"name": "Tetuo01",
+"lines": {
+"join": "Itt van {Tetuo01|Tetuo}, épp a pályán.",
+"start": "A rajtnál: {Tetuo01|Tetuo}.",
+"go": "Elrajtolt: {Tetuo01|Tetuo}!",
+"finish": "Célba ér: {Tetuo01|Tetuo}!",
+"top": "Ma {Tetuo01|Tetuo} diktálja a tempót."
+}
+},
+{
+"sid": "76561198074414187",
+"name": "SteamboatJoe",
+"lines": {
+"join": "Nézzük: {SteamboatJoe|Steamboat Joe} a gyorsaságin.",
+"start": "A rajtnál: {SteamboatJoe|Steamboat Joe}.",
+"go": "Rajt! Megy {SteamboatJoe|Steamboat Joe}!",
+"finish": "És itt van a célban: {SteamboatJoe|Steamboat Joe}!",
+"top": "Ma az élen: {SteamboatJoe|Steamboat Joe}."
+}
+},
+{
+"sid": "76561198063825695",
+"name": "TNG-Thonylol",
+"lines": {
+"join": "Itt van {TNG-Thonylol|Tony Lol}, épp a pályán.",
+"start": "A rajtnál: {TNG-Thonylol|Tony Lol}.",
+"go": "Elrajtolt: {TNG-Thonylol|Tony Lol}!",
+"finish": "És itt van a célban: {TNG-Thonylol|Tony Lol}!",
+"top": "Az első helyen ma: {TNG-Thonylol|Tony Lol}."
+}
+},
+{
+"sid": "76561199138820139",
+"name": "Voksy",
+"lines": {
+"join": "Nézzük: {Voksy|Voksy} a gyorsaságin.",
+"start": "Rajtra vár: {Voksy|Voksy}.",
+"go": "Rajt! Megy {Voksy|Voksy}!",
+"finish": "Áthajt a célvonalon: {Voksy|Voksy}!",
+"top": "A mai megverendő idő tulajdonosa: {Voksy|Voksy}."
+}
+},
+{
+"sid": "76561198777684520",
+"name": "HUGUIS487",
+"lines": {
+"join": "Kapcsoljuk: {HUGUIS487|fr-FR:Huguis}.",
+"start": "A rajtvonalnál áll: {HUGUIS487|fr-FR:Huguis}.",
+"go": "Rajt! Megy {HUGUIS487|fr-FR:Huguis}!",
+"finish": "Célba ér: {HUGUIS487|fr-FR:Huguis}!",
+"top": "Ma {HUGUIS487|fr-FR:Huguis} diktálja a tempót."
+}
+},
+{
+"sid": "76561198255913602",
+"name": "Tommy",
+"lines": {
+"join": "Kapcsoljuk: {Tommy|Tommy}.",
+"start": "A rajtvonalnál áll: {Tommy|Tommy}.",
+"go": "Elrajtolt: {Tommy|Tommy}!",
+"finish": "És itt van a célban: {Tommy|Tommy}!",
+"top": "Ma az élen: {Tommy|Tommy}."
+}
+},
+{
+"sid": "76561199807564833",
+"name": "Cowboyfromhill",
+"lines": {
+"join": "Nézzük: {Cowboyfromhill|Cowboy from Hill} a gyorsaságin.",
+"start": "Rajtra vár: {Cowboyfromhill|Cowboy from Hill}.",
+"go": "Elrajtolt: {Cowboyfromhill|Cowboy from Hill}!",
+"finish": "És itt van a célban: {Cowboyfromhill|Cowboy from Hill}!",
+"top": "Ma az élen: {Cowboyfromhill|Cowboy from Hill}."
+}
+},
+{
+"sid": "76561199361569419",
+"name": "curry  no luu",
+"lines": {
+"join": "És most: {curry  no luu|Curry no Roo}.",
+"start": "Rajtra vár: {curry  no luu|Curry no Roo}.",
+"go": "Indul: {curry  no luu|Curry no Roo}!",
+"finish": "Célba ér: {curry  no luu|Curry no Roo}!",
+"top": "Ma az élen: {curry  no luu|Curry no Roo}."
+}
+},
+{
+"sid": "76561199190926134",
+"name": "YyY",
+"lines": {
+"join": "És most: {YyY|Triple Y}.",
+"start": "A rajtvonalnál áll: {YyY|Triple Y}.",
+"go": "Rajt! Megy {YyY|Triple Y}!",
+"finish": "Áthajt a célvonalon: {YyY|Triple Y}!",
+"top": "A mai megverendő idő tulajdonosa: {YyY|Triple Y}."
+}
+},
+{
+"sid": "76561199673261049",
+"name": "smoky_quark7",
+"lines": {
+"join": "És most: {smoky_quark7|Smoky Quark}.",
+"start": "Rajtra vár: {smoky_quark7|Smoky Quark}.",
+"go": "Elrajtolt: {smoky_quark7|Smoky Quark}!",
+"finish": "És itt van a célban: {smoky_quark7|Smoky Quark}!",
+"top": "Az első helyen ma: {smoky_quark7|Smoky Quark}."
+}
+},
+{
+"sid": "76561198824602794",
+"name": "zakiko531",
+"lines": {
+"join": "És most: {zakiko531|Zakiko}.",
+"start": "A rajtnál: {zakiko531|Zakiko}.",
+"go": "Indul: {zakiko531|Zakiko}!",
+"finish": "Áthajt a célvonalon: {zakiko531|Zakiko}!",
+"top": "Ma {zakiko531|Zakiko} diktálja a tempót."
+}
+},
+{
+"sid": "76561199028956610",
+"name": "Giulio Turatti",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {Giulio Turatti|it-IT:Giulio Turatti}.",
+"start": "Rajtra vár: {Giulio Turatti|it-IT:Giulio Turatti}.",
+"go": "Indul: {Giulio Turatti|it-IT:Giulio Turatti}!",
+"finish": "Célba ér: {Giulio Turatti|it-IT:Giulio Turatti}!",
+"top": "Ma {Giulio Turatti|it-IT:Giulio Turatti} diktálja a tempót."
+}
+},
+{
+"sid": "76561198144955101",
+"name": "Midget-G",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {Midget-G|Midget G}.",
+"start": "A rajtnál: {Midget-G|Midget G}.",
+"go": "Elrajtolt: {Midget-G|Midget G}!",
+"finish": "Áthajt a célvonalon: {Midget-G|Midget G}!",
+"top": "A mai megverendő idő tulajdonosa: {Midget-G|Midget G}."
+}
+},
+{
+"sid": "76561198090536956",
+"name": "szatan1500",
+"lines": {
+"join": "Nézzük: {szatan1500|pl-PL:Szatan} a gyorsaságin.",
+"start": "A rajtvonalnál áll: {szatan1500|pl-PL:Szatan}.",
+"go": "Elrajtolt: {szatan1500|pl-PL:Szatan}!",
+"finish": "Áthajt a célvonalon: {szatan1500|pl-PL:Szatan}!",
+"top": "Ma {szatan1500|pl-PL:Szatan} diktálja a tempót."
+}
+},
+{
+"sid": "76561197974210733",
+"name": "Giacomo Benetti",
+"lines": {
+"join": "Kapcsoljuk: {Giacomo Benetti|it-IT:Giacomo Benetti}.",
+"start": "A rajtnál: {Giacomo Benetti|it-IT:Giacomo Benetti}.",
+"go": "Indul: {Giacomo Benetti|it-IT:Giacomo Benetti}!",
+"finish": "És itt van a célban: {Giacomo Benetti|it-IT:Giacomo Benetti}!",
+"top": "Ma {Giacomo Benetti|it-IT:Giacomo Benetti} diktálja a tempót."
+}
+},
+{
+"sid": "76561198090110919",
+"name": "zebra_hun",
+"lines": {
+"join": "És most: {zebra_hun|Zebra Hun}.",
+"start": "A rajtnál: {zebra_hun|Zebra Hun}.",
+"go": "Elrajtolt: {zebra_hun|Zebra Hun}!",
+"finish": "Áthajt a célvonalon: {zebra_hun|Zebra Hun}!",
+"top": "Ma az élen: {zebra_hun|Zebra Hun}."
+}
+},
+{
+"sid": "76561199038507760",
+"name": "Sota Ito",
+"lines": {
+"join": "Kapcsoljuk: {Sota Ito|Sota Ito}.",
+"start": "Rajtra vár: {Sota Ito|Sota Ito}.",
+"go": "Rajt! Megy {Sota Ito|Sota Ito}!",
+"finish": "Áthajt a célvonalon: {Sota Ito|Sota Ito}!",
+"top": "Ma az élen: {Sota Ito|Sota Ito}."
+}
+},
+{
+"sid": "76561198766612387",
+"name": "kouichikouichi777",
+"lines": {
+"join": "Itt van {kouichikouichi777|Koichi Koichi}, épp a pályán.",
+"start": "Rajtra vár: {kouichikouichi777|Koichi Koichi}.",
+"go": "Elrajtolt: {kouichikouichi777|Koichi Koichi}!",
+"finish": "Célba ér: {kouichikouichi777|Koichi Koichi}!",
+"top": "A mai megverendő idő tulajdonosa: {kouichikouichi777|Koichi Koichi}."
+}
+},
+{
+"sid": "76561197997775133",
+"name": "Pierfrancesco Santacroce",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {Pierfrancesco Santacroce|it-IT:Pierfrancesco Santacroce}.",
+"start": "Rajtra vár: {Pierfrancesco Santacroce|it-IT:Pierfrancesco Santacroce}.",
+"go": "Indul: {Pierfrancesco Santacroce|it-IT:Pierfrancesco Santacroce}!",
+"finish": "És itt van a célban: {Pierfrancesco Santacroce|it-IT:Pierfrancesco Santacroce}!",
+"top": "A mai megverendő idő tulajdonosa: {Pierfrancesco Santacroce|it-IT:Pierfrancesco Santacroce}."
+}
+},
+{
+"sid": "76561197997955131",
+"name": "Andrea Baldi",
+"lines": {
+"join": "Itt van {Andrea Baldi|it-IT:Andrea Baldi}, épp a pályán.",
+"start": "Rajtra vár: {Andrea Baldi|it-IT:Andrea Baldi}.",
+"go": "Elrajtolt: {Andrea Baldi|it-IT:Andrea Baldi}!",
+"finish": "És itt van a célban: {Andrea Baldi|it-IT:Andrea Baldi}!",
+"top": "Az első helyen ma: {Andrea Baldi|it-IT:Andrea Baldi}."
+}
+},
+{
+"sid": "76561199563596512",
+"name": "Goliath",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {Goliath|Goliath}.",
+"start": "Rajtra vár: {Goliath|Goliath}.",
+"go": "Indul: {Goliath|Goliath}!",
+"finish": "Célba ér: {Goliath|Goliath}!",
+"top": "Az első helyen ma: {Goliath|Goliath}."
+}
+},
+{
+"sid": "76561199466831821",
+"name": "DrivaDez",
+"lines": {
+"join": "Nézzük: {DrivaDez|Driva Dez} a gyorsaságin.",
+"start": "A rajtnál: {DrivaDez|Driva Dez}.",
+"go": "Rajt! Megy {DrivaDez|Driva Dez}!",
+"finish": "Célba ér: {DrivaDez|Driva Dez}!",
+"top": "Ma az élen: {DrivaDez|Driva Dez}."
+}
+},
+{
+"sid": "76561199568079619",
+"name": "keseso_SO",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {keseso_SO|Keseso}.",
+"start": "A rajtvonalnál áll: {keseso_SO|Keseso}.",
+"go": "Indul: {keseso_SO|Keseso}!",
+"finish": "És itt van a célban: {keseso_SO|Keseso}!",
+"top": "Az első helyen ma: {keseso_SO|Keseso}."
+}
+},
+{
+"sid": "76561199429026660",
+"name": "ZZT_eremo33",
+"lines": {
+"join": "És most: {ZZT_eremo33|Eremo}.",
+"start": "A rajtvonalnál áll: {ZZT_eremo33|Eremo}.",
+"go": "Rajt! Megy {ZZT_eremo33|Eremo}!",
+"finish": "Célba ér: {ZZT_eremo33|Eremo}!",
+"top": "Ma {ZZT_eremo33|Eremo} diktálja a tempót."
+}
+},
+{
+"sid": "76561198072100950",
+"name": "Barjoland38",
+"lines": {
+"join": "Itt van {Barjoland38|fr-FR:Barjoland}, épp a pályán.",
+"start": "A rajtvonalnál áll: {Barjoland38|fr-FR:Barjoland}.",
+"go": "Indul: {Barjoland38|fr-FR:Barjoland}!",
+"finish": "Áthajt a célvonalon: {Barjoland38|fr-FR:Barjoland}!",
+"top": "Az első helyen ma: {Barjoland38|fr-FR:Barjoland}."
+}
+},
+{
+"sid": "76561198953238777",
+"name": "Sid_tom26",
+"lines": {
+"join": "Nézzük: {Sid_tom26|Sid Tom} a gyorsaságin.",
+"start": "A rajtvonalnál áll: {Sid_tom26|Sid Tom}.",
+"go": "Rajt! Megy {Sid_tom26|Sid Tom}!",
+"finish": "Célba ér: {Sid_tom26|Sid Tom}!",
+"top": "Az első helyen ma: {Sid_tom26|Sid Tom}."
+}
+},
+{
+"sid": "76561197969261725",
+"name": "STAN  1974",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {STAN  1974|Stan}.",
+"start": "Rajtra vár: {STAN  1974|Stan}.",
+"go": "Indul: {STAN  1974|Stan}!",
+"finish": "Áthajt a célvonalon: {STAN  1974|Stan}!",
+"top": "Ma az élen: {STAN  1974|Stan}."
+}
+},
+{
+"sid": "76561198729041808",
+"name": "vbr_Paul_Martin",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {vbr_Paul_Martin|Paul Martin}.",
+"start": "A rajtnál: {vbr_Paul_Martin|Paul Martin}.",
+"go": "Rajt! Megy {vbr_Paul_Martin|Paul Martin}!",
+"finish": "Áthajt a célvonalon: {vbr_Paul_Martin|Paul Martin}!",
+"top": "A mai megverendő idő tulajdonosa: {vbr_Paul_Martin|Paul Martin}."
+}
+},
+{
+"sid": "76561198015451492",
+"name": "Németh Roland",
+"lines": {
+"join": "Itt van {Németh Roland|Németh Roland}, épp a pályán.",
+"start": "Rajtra vár: {Németh Roland|Németh Roland}.",
+"go": "Elrajtolt: {Németh Roland|Németh Roland}!",
+"finish": "Áthajt a célvonalon: {Németh Roland|Németh Roland}!",
+"top": "Az első helyen ma: {Németh Roland|Németh Roland}."
+}
+},
+{
+"sid": "76561198731336907",
+"name": "Alexandre.Peker",
+"lines": {
+"join": "Itt van {Alexandre.Peker|pt-BR:Alexandre Peker}, épp a pályán.",
+"start": "Rajtra vár: {Alexandre.Peker|pt-BR:Alexandre Peker}.",
+"go": "Indul: {Alexandre.Peker|pt-BR:Alexandre Peker}!",
+"finish": "Áthajt a célvonalon: {Alexandre.Peker|pt-BR:Alexandre Peker}!",
+"top": "Ma {Alexandre.Peker|pt-BR:Alexandre Peker} diktálja a tempót."
+}
+},
+{
+"sid": "76561199388281629",
+"name": "takeshshi",
+"lines": {
+"join": "Nézzük: {takeshshi|Takeshi} a gyorsaságin.",
+"start": "A rajtnál: {takeshshi|Takeshi}.",
+"go": "Rajt! Megy {takeshshi|Takeshi}!",
+"finish": "Áthajt a célvonalon: {takeshshi|Takeshi}!",
+"top": "Az első helyen ma: {takeshshi|Takeshi}."
+}
+},
+{
+"sid": "76561199750724372",
+"name": "LBRQuentin71",
+"lines": {
+"join": "Kapcsoljuk: {LBRQuentin71|fr-FR:Quentin}.",
+"start": "Rajtra vár: {LBRQuentin71|fr-FR:Quentin}.",
+"go": "Indul: {LBRQuentin71|fr-FR:Quentin}!",
+"finish": "Célba ér: {LBRQuentin71|fr-FR:Quentin}!",
+"top": "Ma {LBRQuentin71|fr-FR:Quentin} diktálja a tempót."
+}
+},
+{
+"sid": "76561198183770511",
+"name": "Blloopy",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {Blloopy|Bloopy}.",
+"start": "A rajtnál: {Blloopy|Bloopy}.",
+"go": "Elrajtolt: {Blloopy|Bloopy}!",
+"finish": "Célba ér: {Blloopy|Bloopy}!",
+"top": "Az első helyen ma: {Blloopy|Bloopy}."
+}
+},
+{
+"sid": "76561198159290450",
+"name": "[GFnR] arizou_12",
+"lines": {
+"join": "Kapcsoljuk: {[GFnR] arizou_12|arizou}.",
+"start": "Rajtra vár: {[GFnR] arizou_12|arizou}.",
+"go": "Elrajtolt: {[GFnR] arizou_12|arizou}!",
+"finish": "Áthajt a célvonalon: {[GFnR] arizou_12|arizou}!",
+"top": "Ma az élen: {[GFnR] arizou_12|arizou}."
+}
+},
+{
+"sid": "76561198376369050",
+"name": "satosangokusi",
+"lines": {
+"join": "És most: {satosangokusi|Sato Sangokushi}.",
+"start": "A rajtvonalnál áll: {satosangokusi|Sato Sangokushi}.",
+"go": "Rajt! Megy {satosangokusi|Sato Sangokushi}!",
+"finish": "Célba ér: {satosangokusi|Sato Sangokushi}!",
+"top": "Ma az élen: {satosangokusi|Sato Sangokushi}."
+}
+},
+{
+"sid": "76561198020626017",
+"name": "S Tanaka",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {S Tanaka|S. Tanaka}.",
+"start": "Rajtra vár: {S Tanaka|S. Tanaka}.",
+"go": "Rajt! Megy {S Tanaka|S. Tanaka}!",
+"finish": "Áthajt a célvonalon: {S Tanaka|S. Tanaka}!",
+"top": "A mai megverendő idő tulajdonosa: {S Tanaka|S. Tanaka}."
+}
+},
+{
+"sid": "76561198739274497",
+"name": "julian.modolo",
+"lines": {
+"join": "Kapcsoljuk: {julian.modolo|Julian Modolo}.",
+"start": "Rajtra vár: {julian.modolo|Julian Modolo}.",
+"go": "Rajt! Megy {julian.modolo|Julian Modolo}!",
+"finish": "Áthajt a célvonalon: {julian.modolo|Julian Modolo}!",
+"top": "Ma {julian.modolo|Julian Modolo} diktálja a tempót."
+}
+},
+{
+"sid": "76561198167031068",
+"name": "RuukuLada",
+"lines": {
+"join": "És most: {RuukuLada|Ruuku Lada}.",
+"start": "Rajtra vár: {RuukuLada|Ruuku Lada}.",
+"go": "Elrajtolt: {RuukuLada|Ruuku Lada}!",
+"finish": "És itt van a célban: {RuukuLada|Ruuku Lada}!",
+"top": "Ma az élen: {RuukuLada|Ruuku Lada}."
+}
+},
+{
+"sid": "76561199729518927",
+"name": "ayatech22",
+"lines": {
+"join": "És most: {ayatech22|ayatech}.",
+"start": "A rajtvonalnál áll: {ayatech22|ayatech}.",
+"go": "Rajt! Megy {ayatech22|ayatech}!",
+"finish": "És itt van a célban: {ayatech22|ayatech}!",
+"top": "Ma {ayatech22|ayatech} diktálja a tempót."
+}
+},
+{
+"sid": "76561198000194129",
+"name": "Xyl [QC]",
+"lines": {
+"join": "Nézzük: {Xyl [QC]|Xyl} a gyorsaságin.",
+"start": "Rajtra vár: {Xyl [QC]|Xyl}.",
+"go": "Indul: {Xyl [QC]|Xyl}!",
+"finish": "Áthajt a célvonalon: {Xyl [QC]|Xyl}!",
+"top": "A mai megverendő idő tulajdonosa: {Xyl [QC]|Xyl}."
+}
+},
+{
+"sid": "76561198140193263",
+"name": "CudeiroGT",
+"lines": {
+"join": "Kapcsoljuk: {CudeiroGT|Cudeiro G T}.",
+"start": "A rajtnál: {CudeiroGT|Cudeiro G T}.",
+"go": "Indul: {CudeiroGT|Cudeiro G T}!",
+"finish": "Áthajt a célvonalon: {CudeiroGT|Cudeiro G T}!",
+"top": "Ma az élen: {CudeiroGT|Cudeiro G T}."
+}
+},
+{
+"sid": "76561199073182983",
+"name": "TNG-OskarNo76",
+"lines": {
+"join": "Nézzük: {TNG-OskarNo76|Oskar No} a gyorsaságin.",
+"start": "A rajtvonalnál áll: {TNG-OskarNo76|Oskar No}.",
+"go": "Elrajtolt: {TNG-OskarNo76|Oskar No}!",
+"finish": "Célba ér: {TNG-OskarNo76|Oskar No}!",
+"top": "Ma az élen: {TNG-OskarNo76|Oskar No}."
+}
+},
+{
+"sid": "76561197995316060",
+"name": "Kimi Häkkinen",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {Kimi Häkkinen|fi-FI:Kimi Häkkinen}.",
+"start": "Rajtra vár: {Kimi Häkkinen|fi-FI:Kimi Häkkinen}.",
+"go": "Indul: {Kimi Häkkinen|fi-FI:Kimi Häkkinen}!",
+"finish": "Célba ér: {Kimi Häkkinen|fi-FI:Kimi Häkkinen}!",
+"top": "Az első helyen ma: {Kimi Häkkinen|fi-FI:Kimi Häkkinen}."
+}
+},
+{
+"sid": "76561198402127315",
+"name": "VBR_KoLTJC",
+"lines": {
+"join": "Itt van {VBR_KoLTJC|Kolt J C}, épp a pályán.",
+"start": "Rajtra vár: {VBR_KoLTJC|Kolt J C}.",
+"go": "Indul: {VBR_KoLTJC|Kolt J C}!",
+"finish": "Áthajt a célvonalon: {VBR_KoLTJC|Kolt J C}!",
+"top": "Ma {VBR_KoLTJC|Kolt J C} diktálja a tempót."
+}
+},
+{
+"sid": "76561199251576474",
+"name": "patokiti",
+"lines": {
+"join": "És most: {patokiti|patokiti}.",
+"start": "Rajtra vár: {patokiti|patokiti}.",
+"go": "Indul: {patokiti|patokiti}!",
+"finish": "És itt van a célban: {patokiti|patokiti}!",
+"top": "Ma az élen: {patokiti|patokiti}."
+}
+},
+{
+"sid": "76561198089643136",
+"name": "Gand92",
+"lines": {
+"join": "Kapcsoljuk: {Gand92|Gand}.",
+"start": "A rajtnál: {Gand92|Gand}.",
+"go": "Elrajtolt: {Gand92|Gand}!",
+"finish": "Áthajt a célvonalon: {Gand92|Gand}!",
+"top": "Az első helyen ma: {Gand92|Gand}."
+}
+},
+{
+"sid": "76561198452729467",
+"name": "PRIME",
+"lines": {
+"join": "És most: {PRIME|Prime}.",
+"start": "A rajtnál: {PRIME|Prime}.",
+"go": "Elrajtolt: {PRIME|Prime}!",
+"finish": "Áthajt a célvonalon: {PRIME|Prime}!",
+"top": "Ma az élen: {PRIME|Prime}."
+}
+},
+{
+"sid": "76561199128787761",
+"name": "Goblin racing",
+"lines": {
+"join": "Nézzük: {Goblin racing|Goblin Racing} a gyorsaságin.",
+"start": "A rajtnál: {Goblin racing|Goblin Racing}.",
+"go": "Indul: {Goblin racing|Goblin Racing}!",
+"finish": "Áthajt a célvonalon: {Goblin racing|Goblin Racing}!",
+"top": "Az első helyen ma: {Goblin racing|Goblin Racing}."
+}
+},
+{
+"sid": "76561197997546241",
+"name": "Timothy Mabbutt",
+"lines": {
+"join": "Itt van {Timothy Mabbutt|Timothy Mabbutt}, épp a pályán.",
+"start": "A rajtnál: {Timothy Mabbutt|Timothy Mabbutt}.",
+"go": "Rajt! Megy {Timothy Mabbutt|Timothy Mabbutt}!",
+"finish": "Célba ér: {Timothy Mabbutt|Timothy Mabbutt}!",
+"top": "Az első helyen ma: {Timothy Mabbutt|Timothy Mabbutt}."
+}
+},
+{
+"sid": "76561197970933771",
+"name": "FumikA_IDO",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {FumikA_IDO|Fumika Ido}.",
+"start": "A rajtnál: {FumikA_IDO|Fumika Ido}.",
+"go": "Rajt! Megy {FumikA_IDO|Fumika Ido}!",
+"finish": "És itt van a célban: {FumikA_IDO|Fumika Ido}!",
+"top": "A mai megverendő idő tulajdonosa: {FumikA_IDO|Fumika Ido}."
+}
+},
+{
+"sid": "76561198015872176",
+"name": "Ghost",
+"lines": {
+"join": "És most: {Ghost|Ghost}.",
+"start": "A rajtvonalnál áll: {Ghost|Ghost}.",
+"go": "Indul: {Ghost|Ghost}!",
+"finish": "Célba ér: {Ghost|Ghost}!",
+"top": "A mai megverendő idő tulajdonosa: {Ghost|Ghost}."
+}
+},
+{
+"sid": "76561198015371725",
+"name": "fiston38",
+"lines": {
+"join": "Nézzük: {fiston38|fiston} a gyorsaságin.",
+"start": "Rajtra vár: {fiston38|fiston}.",
+"go": "Indul: {fiston38|fiston}!",
+"finish": "Áthajt a célvonalon: {fiston38|fiston}!",
+"top": "Az első helyen ma: {fiston38|fiston}."
+}
+},
+{
+"sid": "76561197976677183",
+"name": "Coffeeholic",
+"lines": {
+"join": "És most: {Coffeeholic|Coffeeholic}.",
+"start": "A rajtvonalnál áll: {Coffeeholic|Coffeeholic}.",
+"go": "Rajt! Megy {Coffeeholic|Coffeeholic}!",
+"finish": "Áthajt a célvonalon: {Coffeeholic|Coffeeholic}!",
+"top": "Ma az élen: {Coffeeholic|Coffeeholic}."
+}
+},
+{
+"sid": "76561198190161351",
+"name": "Rene",
+"lines": {
+"join": "Itt van {Rene|Rene}, épp a pályán.",
+"start": "Rajtra vár: {Rene|Rene}.",
+"go": "Rajt! Megy {Rene|Rene}!",
+"finish": "És itt van a célban: {Rene|Rene}!",
+"top": "A mai megverendő idő tulajdonosa: {Rene|Rene}."
+}
+},
+{
+"sid": "76561198004422706",
+"name": "OliN122",
+"lines": {
+"join": "És most: {OliN122|Olin}.",
+"start": "Rajtra vár: {OliN122|Olin}.",
+"go": "Elrajtolt: {OliN122|Olin}!",
+"finish": "Áthajt a célvonalon: {OliN122|Olin}!",
+"top": "A mai megverendő idő tulajdonosa: {OliN122|Olin}."
+}
+},
+{
+"sid": "76561198017877355",
+"name": "Tamás Buzás",
+"lines": {
+"join": "Nézzük: {Tamás Buzás|Tamás Buzás} a gyorsaságin.",
+"start": "Rajtra vár: {Tamás Buzás|Tamás Buzás}.",
+"go": "Elrajtolt: {Tamás Buzás|Tamás Buzás}!",
+"finish": "Áthajt a célvonalon: {Tamás Buzás|Tamás Buzás}!",
+"top": "A mai megverendő idő tulajdonosa: {Tamás Buzás|Tamás Buzás}."
+}
+},
+{
+"sid": "76561198109803622",
+"name": "Teo//",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {Teo//|Teo}.",
+"start": "A rajtvonalnál áll: {Teo//|Teo}.",
+"go": "Rajt! Megy {Teo//|Teo}!",
+"finish": "És itt van a célban: {Teo//|Teo}!",
+"top": "Az első helyen ma: {Teo//|Teo}."
+}
+},
+{
+"sid": "76561198078950613",
+"name": "Harry",
+"lines": {
+"join": "Nézzük: {Harry|Harry} a gyorsaságin.",
+"start": "A rajtvonalnál áll: {Harry|Harry}.",
+"go": "Rajt! Megy {Harry|Harry}!",
+"finish": "Áthajt a célvonalon: {Harry|Harry}!",
+"top": "Az első helyen ma: {Harry|Harry}."
+}
+},
+{
+"sid": "76561198767935233",
+"name": "VBR_Antho34",
+"lines": {
+"join": "Itt van {VBR_Antho34|Antho}, épp a pályán.",
+"start": "A rajtnál: {VBR_Antho34|Antho}.",
+"go": "Rajt! Megy {VBR_Antho34|Antho}!",
+"finish": "És itt van a célban: {VBR_Antho34|Antho}!",
+"top": "Ma {VBR_Antho34|Antho} diktálja a tempót."
+}
+},
+{
+"sid": "76561198168951872",
+"name": "Paya555",
+"lines": {
+"join": "Nézzük: {Paya555|Paya} a gyorsaságin.",
+"start": "A rajtnál: {Paya555|Paya}.",
+"go": "Rajt! Megy {Paya555|Paya}!",
+"finish": "És itt van a célban: {Paya555|Paya}!",
+"top": "Az első helyen ma: {Paya555|Paya}."
+}
+},
+{
+"sid": "76561198053574370",
+"name": "Ama-Terrace",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {Ama-Terrace|Ama Terrace}.",
+"start": "A rajtvonalnál áll: {Ama-Terrace|Ama Terrace}.",
+"go": "Elrajtolt: {Ama-Terrace|Ama Terrace}!",
+"finish": "És itt van a célban: {Ama-Terrace|Ama Terrace}!",
+"top": "Ma az élen: {Ama-Terrace|Ama Terrace}."
+}
+},
+{
+"sid": "76561198826207399",
+"name": "Gomafu",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {Gomafu|Gomafu}.",
+"start": "A rajtvonalnál áll: {Gomafu|Gomafu}.",
+"go": "Indul: {Gomafu|Gomafu}!",
+"finish": "Célba ér: {Gomafu|Gomafu}!",
+"top": "Ma az élen: {Gomafu|Gomafu}."
+}
+},
+{
+"sid": "76561197997190053",
+"name": "GiGi Monticelli",
+"lines": {
+"join": "És most: {GiGi Monticelli|it-IT:Gigi Monticelli}.",
+"start": "A rajtnál: {GiGi Monticelli|it-IT:Gigi Monticelli}.",
+"go": "Indul: {GiGi Monticelli|it-IT:Gigi Monticelli}!",
+"finish": "Áthajt a célvonalon: {GiGi Monticelli|it-IT:Gigi Monticelli}!",
+"top": "Az első helyen ma: {GiGi Monticelli|it-IT:Gigi Monticelli}."
+}
+},
+{
+"sid": "76561199814950325",
+"name": "The_Rally_Rig",
+"lines": {
+"join": "Kapcsoljuk: {The_Rally_Rig|The Rally Rig}.",
+"start": "A rajtvonalnál áll: {The_Rally_Rig|The Rally Rig}.",
+"go": "Indul: {The_Rally_Rig|The Rally Rig}!",
+"finish": "Célba ér: {The_Rally_Rig|The Rally Rig}!",
+"top": "A mai megverendő idő tulajdonosa: {The_Rally_Rig|The Rally Rig}."
+}
+},
+{
+"sid": "76561198864093720",
+"name": "VBR_Antho67190",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {VBR_Antho67190|Antho}.",
+"start": "A rajtnál: {VBR_Antho67190|Antho}.",
+"go": "Rajt! Megy {VBR_Antho67190|Antho}!",
+"finish": "Áthajt a célvonalon: {VBR_Antho67190|Antho}!",
+"top": "A mai megverendő idő tulajdonosa: {VBR_Antho67190|Antho}."
+}
+},
+{
+"sid": "76561198022214413",
+"name": "[RFRO]jc026",
+"lines": {
+"join": "Nézzük: {[RFRO]jc026|J C} a gyorsaságin.",
+"start": "A rajtvonalnál áll: {[RFRO]jc026|J C}.",
+"go": "Rajt! Megy {[RFRO]jc026|J C}!",
+"finish": "Célba ér: {[RFRO]jc026|J C}!",
+"top": "Az első helyen ma: {[RFRO]jc026|J C}."
+}
+},
+{
+"sid": "76561197983995005",
+"name": "Brian Hunter",
+"lines": {
+"join": "Nézzük: {Brian Hunter|Brian Hunter} a gyorsaságin.",
+"start": "Rajtra vár: {Brian Hunter|Brian Hunter}.",
+"go": "Rajt! Megy {Brian Hunter|Brian Hunter}!",
+"finish": "Célba ér: {Brian Hunter|Brian Hunter}!",
+"top": "Az első helyen ma: {Brian Hunter|Brian Hunter}."
+}
+},
+{
+"sid": "76561198773555781",
+"name": "Badeb974",
+"lines": {
+"join": "Nézzük: {Badeb974|Badeb} a gyorsaságin.",
+"start": "Rajtra vár: {Badeb974|Badeb}.",
+"go": "Rajt! Megy {Badeb974|Badeb}!",
+"finish": "És itt van a célban: {Badeb974|Badeb}!",
+"top": "Az első helyen ma: {Badeb974|Badeb}."
+}
+},
+{
+"sid": "76561198226131168",
+"name": "Sander Moks",
+"lines": {
+"join": "Nézzük: {Sander Moks|Sander Moks} a gyorsaságin.",
+"start": "A rajtnál: {Sander Moks|Sander Moks}.",
+"go": "Rajt! Megy {Sander Moks|Sander Moks}!",
+"finish": "Áthajt a célvonalon: {Sander Moks|Sander Moks}!",
+"top": "Az első helyen ma: {Sander Moks|Sander Moks}."
+}
+},
+{
+"sid": "76561198052566730",
+"name": "WISH",
+"lines": {
+"join": "Nézzük: {WISH|Wish} a gyorsaságin.",
+"start": "A rajtvonalnál áll: {WISH|Wish}.",
+"go": "Rajt! Megy {WISH|Wish}!",
+"finish": "Célba ér: {WISH|Wish}!",
+"top": "Az első helyen ma: {WISH|Wish}."
+}
+},
+{
+"sid": "76561198061503382",
+"name": "blah_walt",
+"lines": {
+"join": "Nézzük: {blah_walt|Blah Walt} a gyorsaságin.",
+"start": "A rajtvonalnál áll: {blah_walt|Blah Walt}.",
+"go": "Indul: {blah_walt|Blah Walt}!",
+"finish": "Célba ér: {blah_walt|Blah Walt}!",
+"top": "A mai megverendő idő tulajdonosa: {blah_walt|Blah Walt}."
+}
+},
+{
+"sid": "76561199126393640",
+"name": "J. Issalys",
+"lines": {
+"join": "Itt van {J. Issalys|fr-FR:J. Issalys}, épp a pályán.",
+"start": "Rajtra vár: {J. Issalys|fr-FR:J. Issalys}.",
+"go": "Rajt! Megy {J. Issalys|fr-FR:J. Issalys}!",
+"finish": "És itt van a célban: {J. Issalys|fr-FR:J. Issalys}!",
+"top": "Ma {J. Issalys|fr-FR:J. Issalys} diktálja a tempót."
+}
+},
+{
+"sid": "76561198068095540",
+"name": "InsideLine",
+"lines": {
+"join": "Kapcsoljuk: {InsideLine|Inside Line}.",
+"start": "A rajtvonalnál áll: {InsideLine|Inside Line}.",
+"go": "Elrajtolt: {InsideLine|Inside Line}!",
+"finish": "Célba ér: {InsideLine|Inside Line}!",
+"top": "Ma az élen: {InsideLine|Inside Line}."
+}
+},
+{
+"sid": "76561199387762968",
+"name": "loanstoller",
+"lines": {
+"join": "Kapcsoljuk: {loanstoller|loanstoller}.",
+"start": "A rajtvonalnál áll: {loanstoller|loanstoller}.",
+"go": "Rajt! Megy {loanstoller|loanstoller}!",
+"finish": "Áthajt a célvonalon: {loanstoller|loanstoller}!",
+"top": "A mai megverendő idő tulajdonosa: {loanstoller|loanstoller}."
+}
+},
+{
+"sid": "76561199837074506",
+"name": "VBR-bullraza",
+"lines": {
+"join": "Nézzük: {VBR-bullraza|bullraza} a gyorsaságin.",
+"start": "A rajtvonalnál áll: {VBR-bullraza|bullraza}.",
+"go": "Rajt! Megy {VBR-bullraza|bullraza}!",
+"finish": "Áthajt a célvonalon: {VBR-bullraza|bullraza}!",
+"top": "A mai megverendő idő tulajdonosa: {VBR-bullraza|bullraza}."
+}
+},
+{
+"sid": "76561198358381851",
+"name": "[旅ノ御灯] Ko Ikeda",
+"lines": {
+"join": "Itt van {[旅ノ御灯] Ko Ikeda|Ko Ikeda}, épp a pályán.",
+"start": "A rajtnál: {[旅ノ御灯] Ko Ikeda|Ko Ikeda}.",
+"go": "Rajt! Megy {[旅ノ御灯] Ko Ikeda|Ko Ikeda}!",
+"finish": "És itt van a célban: {[旅ノ御灯] Ko Ikeda|Ko Ikeda}!",
+"top": "Az első helyen ma: {[旅ノ御灯] Ko Ikeda|Ko Ikeda}."
+}
+},
+{
+"sid": "76561199843562981",
+"name": "Maciek81PL",
+"lines": {
+"join": "És most: {Maciek81PL|pl-PL:Maciek}.",
+"start": "A rajtvonalnál áll: {Maciek81PL|pl-PL:Maciek}.",
+"go": "Elrajtolt: {Maciek81PL|pl-PL:Maciek}!",
+"finish": "És itt van a célban: {Maciek81PL|pl-PL:Maciek}!",
+"top": "A mai megverendő idő tulajdonosa: {Maciek81PL|pl-PL:Maciek}."
+}
+},
+{
+"sid": "76561198758640685",
+"name": "lacrobate39000",
+"lines": {
+"join": "Nézzük: {lacrobate39000|fr-FR:L'acrobate} a gyorsaságin.",
+"start": "A rajtvonalnál áll: {lacrobate39000|fr-FR:L'acrobate}.",
+"go": "Rajt! Megy {lacrobate39000|fr-FR:L'acrobate}!",
+"finish": "Célba ér: {lacrobate39000|fr-FR:L'acrobate}!",
+"top": "Ma {lacrobate39000|fr-FR:L'acrobate} diktálja a tempót."
+}
+},
+{
+"sid": "76561197993069780",
+"name": "DISCO-INFERNO",
+"lines": {
+"join": "Nézzük: {DISCO-INFERNO|Disco Inferno} a gyorsaságin.",
+"start": "Rajtra vár: {DISCO-INFERNO|Disco Inferno}.",
+"go": "Elrajtolt: {DISCO-INFERNO|Disco Inferno}!",
+"finish": "Célba ér: {DISCO-INFERNO|Disco Inferno}!",
+"top": "Ma {DISCO-INFERNO|Disco Inferno} diktálja a tempót."
+}
+},
+{
+"sid": "76561198085291075",
+"name": "Doktor.cz",
+"lines": {
+"join": "Nézzük: {Doktor.cz|Doktor C Z} a gyorsaságin.",
+"start": "Rajtra vár: {Doktor.cz|Doktor C Z}.",
+"go": "Indul: {Doktor.cz|Doktor C Z}!",
+"finish": "Célba ér: {Doktor.cz|Doktor C Z}!",
+"top": "Ma {Doktor.cz|Doktor C Z} diktálja a tempót."
+}
+},
+{
+"sid": "76561198074799948",
+"name": "tiep4600",
+"lines": {
+"join": "Kapcsoljuk: {tiep4600|Tiep}.",
+"start": "Rajtra vár: {tiep4600|Tiep}.",
+"go": "Indul: {tiep4600|Tiep}!",
+"finish": "És itt van a célban: {tiep4600|Tiep}!",
+"top": "Ma az élen: {tiep4600|Tiep}."
+}
+},
+{
+"sid": "76561197990601992",
+"name": "mark9012",
+"lines": {
+"join": "Nézzük: {mark9012|Mark} a gyorsaságin.",
+"start": "A rajtvonalnál áll: {mark9012|Mark}.",
+"go": "Elrajtolt: {mark9012|Mark}!",
+"finish": "Célba ér: {mark9012|Mark}!",
+"top": "Ma az élen: {mark9012|Mark}."
+}
+},
+{
+"sid": "76561199586761016",
+"name": "tonyfab",
+"lines": {
+"join": "Nézzük: {tonyfab|tonyfab} a gyorsaságin.",
+"start": "A rajtvonalnál áll: {tonyfab|tonyfab}.",
+"go": "Rajt! Megy {tonyfab|tonyfab}!",
+"finish": "Célba ér: {tonyfab|tonyfab}!",
+"top": "Az első helyen ma: {tonyfab|tonyfab}."
+}
+},
+{
+"sid": "76561198016603146",
+"name": "Pepea28",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {Pepea28|Pepea}.",
+"start": "A rajtnál: {Pepea28|Pepea}.",
+"go": "Elrajtolt: {Pepea28|Pepea}!",
+"finish": "Áthajt a célvonalon: {Pepea28|Pepea}!",
+"top": "Ma az élen: {Pepea28|Pepea}."
+}
+},
+{
+"sid": "76561198298518397",
+"name": "MSC-GRAZZZ12",
+"lines": {
+"join": "És most: {MSC-GRAZZZ12|Grazzz}.",
+"start": "A rajtnál: {MSC-GRAZZZ12|Grazzz}.",
+"go": "Elrajtolt: {MSC-GRAZZZ12|Grazzz}!",
+"finish": "Célba ér: {MSC-GRAZZZ12|Grazzz}!",
+"top": "Ma {MSC-GRAZZZ12|Grazzz} diktálja a tempót."
+}
+},
+{
+"sid": "76561197985854882",
+"name": "DECANTER Romain",
+"lines": {
+"join": "És most: {DECANTER Romain|fr-FR:Decanter Romain}.",
+"start": "A rajtvonalnál áll: {DECANTER Romain|fr-FR:Decanter Romain}.",
+"go": "Rajt! Megy {DECANTER Romain|fr-FR:Decanter Romain}!",
+"finish": "És itt van a célban: {DECANTER Romain|fr-FR:Decanter Romain}!",
+"top": "Ma {DECANTER Romain|fr-FR:Decanter Romain} diktálja a tempót."
+}
+},
+{
+"sid": "76561198335194511",
+"name": "pelican2a",
+"lines": {
+"join": "Nézzük: {pelican2a|Pelican} a gyorsaságin.",
+"start": "A rajtvonalnál áll: {pelican2a|Pelican}.",
+"go": "Indul: {pelican2a|Pelican}!",
+"finish": "Célba ér: {pelican2a|Pelican}!",
+"top": "A mai megverendő idő tulajdonosa: {pelican2a|Pelican}."
+}
+},
+{
+"sid": "76561199068006313",
+"name": "NISSARTRIDER",
+"lines": {
+"join": "Kapcsoljuk: {NISSARTRIDER|Nissart Rider}.",
+"start": "A rajtnál: {NISSARTRIDER|Nissart Rider}.",
+"go": "Rajt! Megy {NISSARTRIDER|Nissart Rider}!",
+"finish": "Célba ér: {NISSARTRIDER|Nissart Rider}!",
+"top": "A mai megverendő idő tulajdonosa: {NISSARTRIDER|Nissart Rider}."
+}
+},
+{
+"sid": "76561199491922427",
+"name": "alessandromattia872",
+"lines": {
+"join": "Nézzük: {alessandromattia872|it-IT:Alessandro Mattia} a gyorsaságin.",
+"start": "A rajtnál: {alessandromattia872|it-IT:Alessandro Mattia}.",
+"go": "Indul: {alessandromattia872|it-IT:Alessandro Mattia}!",
+"finish": "És itt van a célban: {alessandromattia872|it-IT:Alessandro Mattia}!",
+"top": "Ma az élen: {alessandromattia872|it-IT:Alessandro Mattia}."
+}
+},
+{
+"sid": "76561198122436937",
+"name": "LuRtZ",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {LuRtZ|Lurtz}.",
+"start": "Rajtra vár: {LuRtZ|Lurtz}.",
+"go": "Elrajtolt: {LuRtZ|Lurtz}!",
+"finish": "Célba ér: {LuRtZ|Lurtz}!",
+"top": "Ma {LuRtZ|Lurtz} diktálja a tempót."
+}
+},
+{
+"sid": "76561199000462014",
+"name": "Gaspard Jallat",
+"lines": {
+"join": "És most: {Gaspard Jallat|fr-FR:Gaspard Jallat}.",
+"start": "Rajtra vár: {Gaspard Jallat|fr-FR:Gaspard Jallat}.",
+"go": "Rajt! Megy {Gaspard Jallat|fr-FR:Gaspard Jallat}!",
+"finish": "Célba ér: {Gaspard Jallat|fr-FR:Gaspard Jallat}!",
+"top": "A mai megverendő idő tulajdonosa: {Gaspard Jallat|fr-FR:Gaspard Jallat}."
+}
+},
+{
+"sid": "76561199167551594",
+"name": "Clind5611",
+"lines": {
+"join": "Itt van {Clind5611|Clind}, épp a pályán.",
+"start": "A rajtnál: {Clind5611|Clind}.",
+"go": "Indul: {Clind5611|Clind}!",
+"finish": "És itt van a célban: {Clind5611|Clind}!",
+"top": "A mai megverendő idő tulajdonosa: {Clind5611|Clind}."
+}
+},
+{
+"sid": "76561198067607893",
+"name": "H.Roias",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {H.Roias|pt-PT:H. Roias}.",
+"start": "A rajtvonalnál áll: {H.Roias|pt-PT:H. Roias}.",
+"go": "Elrajtolt: {H.Roias|pt-PT:H. Roias}!",
+"finish": "Célba ér: {H.Roias|pt-PT:H. Roias}!",
+"top": "Ma {H.Roias|pt-PT:H. Roias} diktálja a tempót."
+}
+},
+{
+"sid": "76561199154253203",
+"name": "Benjamin Hemeret",
+"lines": {
+"join": "Kapcsoljuk: {Benjamin Hemeret|fr-FR:Benjamin Hemeret}.",
+"start": "Rajtra vár: {Benjamin Hemeret|fr-FR:Benjamin Hemeret}.",
+"go": "Indul: {Benjamin Hemeret|fr-FR:Benjamin Hemeret}!",
+"finish": "Áthajt a célvonalon: {Benjamin Hemeret|fr-FR:Benjamin Hemeret}!",
+"top": "Az első helyen ma: {Benjamin Hemeret|fr-FR:Benjamin Hemeret}."
+}
+},
+{
+"sid": "76561198121597231",
+"name": "mustapha",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {mustapha|mustapha}.",
+"start": "A rajtnál: {mustapha|mustapha}.",
+"go": "Indul: {mustapha|mustapha}!",
+"finish": "És itt van a célban: {mustapha|mustapha}!",
+"top": "A mai megverendő idő tulajdonosa: {mustapha|mustapha}."
+}
+},
+{
+"sid": "76561198453241340",
+"name": "kei",
+"lines": {
+"join": "Nézzük: {kei|kei} a gyorsaságin.",
+"start": "A rajtnál: {kei|kei}.",
+"go": "Rajt! Megy {kei|kei}!",
+"finish": "Áthajt a célvonalon: {kei|kei}!",
+"top": "Az első helyen ma: {kei|kei}."
+}
+},
+{
+"sid": "76561199799322287",
+"name": "olivier.kopinski",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {olivier.kopinski|olivier kopinski}.",
+"start": "A rajtnál: {olivier.kopinski|olivier kopinski}.",
+"go": "Elrajtolt: {olivier.kopinski|olivier kopinski}!",
+"finish": "Áthajt a célvonalon: {olivier.kopinski|olivier kopinski}!",
+"top": "Az első helyen ma: {olivier.kopinski|olivier kopinski}."
+}
+},
+{
+"sid": "76561197970395255",
+"name": "VBR_Calagan",
+"lines": {
+"join": "Kapcsoljuk: {VBR_Calagan|Calagan}.",
+"start": "A rajtvonalnál áll: {VBR_Calagan|Calagan}.",
+"go": "Elrajtolt: {VBR_Calagan|Calagan}!",
+"finish": "És itt van a célban: {VBR_Calagan|Calagan}!",
+"top": "Ma {VBR_Calagan|Calagan} diktálja a tempót."
+}
+},
+{
+"sid": "76561198081772363",
+"name": "Khamûl",
+"lines": {
+"join": "És most: {Khamûl|Khamool}.",
+"start": "A rajtvonalnál áll: {Khamûl|Khamool}.",
+"go": "Rajt! Megy {Khamûl|Khamool}!",
+"finish": "És itt van a célban: {Khamûl|Khamool}!",
+"top": "Az első helyen ma: {Khamûl|Khamool}."
+}
+},
+{
+"sid": "76561198364476083",
+"name": "fbobula_",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {fbobula_|F Bobula}.",
+"start": "A rajtnál: {fbobula_|F Bobula}.",
+"go": "Rajt! Megy {fbobula_|F Bobula}!",
+"finish": "És itt van a célban: {fbobula_|F Bobula}!",
+"top": "Ma {fbobula_|F Bobula} diktálja a tempót."
+}
+},
+{
+"sid": "76561197999196631",
+"name": "Marco Banti",
+"lines": {
+"join": "Nézzük: {Marco Banti|it-IT:Marco Banti} a gyorsaságin.",
+"start": "Rajtra vár: {Marco Banti|it-IT:Marco Banti}.",
+"go": "Elrajtolt: {Marco Banti|it-IT:Marco Banti}!",
+"finish": "Áthajt a célvonalon: {Marco Banti|it-IT:Marco Banti}!",
+"top": "A mai megverendő idő tulajdonosa: {Marco Banti|it-IT:Marco Banti}."
+}
+},
+{
+"sid": "76561198817277100",
+"name": "coolhwip",
+"lines": {
+"join": "És most: {coolhwip|Cool Whip}.",
+"start": "A rajtnál: {coolhwip|Cool Whip}.",
+"go": "Rajt! Megy {coolhwip|Cool Whip}!",
+"finish": "És itt van a célban: {coolhwip|Cool Whip}!",
+"top": "Ma az élen: {coolhwip|Cool Whip}."
+}
+},
+{
+"sid": "76561199042008052",
+"name": "kaidashi",
+"lines": {
+"join": "Itt van {kaidashi|kaidashi}, épp a pályán.",
+"start": "A rajtnál: {kaidashi|kaidashi}.",
+"go": "Rajt! Megy {kaidashi|kaidashi}!",
+"finish": "Célba ér: {kaidashi|kaidashi}!",
+"top": "Az első helyen ma: {kaidashi|kaidashi}."
+}
+},
+{
+"sid": "76561198071372659",
+"name": "KLIMAS Adrian",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {KLIMAS Adrian|pl-PL:Klimas Adrian}.",
+"start": "Rajtra vár: {KLIMAS Adrian|pl-PL:Klimas Adrian}.",
+"go": "Elrajtolt: {KLIMAS Adrian|pl-PL:Klimas Adrian}!",
+"finish": "És itt van a célban: {KLIMAS Adrian|pl-PL:Klimas Adrian}!",
+"top": "Ma az élen: {KLIMAS Adrian|pl-PL:Klimas Adrian}."
+}
+},
+{
+"sid": "76561198405000823",
+"name": "VBR Leloup",
+"lines": {
+"join": "Itt van {VBR Leloup|fr-FR:Leloup}, épp a pályán.",
+"start": "A rajtnál: {VBR Leloup|fr-FR:Leloup}.",
+"go": "Rajt! Megy {VBR Leloup|fr-FR:Leloup}!",
+"finish": "Célba ér: {VBR Leloup|fr-FR:Leloup}!",
+"top": "Az első helyen ma: {VBR Leloup|fr-FR:Leloup}."
+}
+},
+{
+"sid": "76561198259843943",
+"name": "SimRaceCokneyHerber",
+"lines": {
+"join": "És most: {SimRaceCokneyHerber|Sim Race Cockney Herber}.",
+"start": "Rajtra vár: {SimRaceCokneyHerber|Sim Race Cockney Herber}.",
+"go": "Rajt! Megy {SimRaceCokneyHerber|Sim Race Cockney Herber}!",
+"finish": "Célba ér: {SimRaceCokneyHerber|Sim Race Cockney Herber}!",
+"top": "A mai megverendő idő tulajdonosa: {SimRaceCokneyHerber|Sim Race Cockney Herber}."
+}
+},
+{
+"sid": "76561199883520880",
+"name": "Rodrigo Plucinski",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {Rodrigo Plucinski|pt-BR:Rodrigo Plucinski}.",
+"start": "Rajtra vár: {Rodrigo Plucinski|pt-BR:Rodrigo Plucinski}.",
+"go": "Elrajtolt: {Rodrigo Plucinski|pt-BR:Rodrigo Plucinski}!",
+"finish": "És itt van a célban: {Rodrigo Plucinski|pt-BR:Rodrigo Plucinski}!",
+"top": "Ma az élen: {Rodrigo Plucinski|pt-BR:Rodrigo Plucinski}."
+}
+},
+{
+"sid": "76561198405976205",
+"name": "CluTchh",
+"lines": {
+"join": "És most: {CluTchh|Clutch}.",
+"start": "A rajtnál: {CluTchh|Clutch}.",
+"go": "Elrajtolt: {CluTchh|Clutch}!",
+"finish": "Célba ér: {CluTchh|Clutch}!",
+"top": "Ma az élen: {CluTchh|Clutch}."
+}
+},
+{
+"sid": "76561198122932614",
+"name": "m. robi",
+"lines": {
+"join": "És most: {m. robi|M. Robi}.",
+"start": "A rajtnál: {m. robi|M. Robi}.",
+"go": "Rajt! Megy {m. robi|M. Robi}!",
+"finish": "Célba ér: {m. robi|M. Robi}!",
+"top": "A mai megverendő idő tulajdonosa: {m. robi|M. Robi}."
+}
+},
+{
+"sid": "76561198328007628",
+"name": "silky D",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {silky D|Silky D}.",
+"start": "A rajtnál: {silky D|Silky D}.",
+"go": "Indul: {silky D|Silky D}!",
+"finish": "És itt van a célban: {silky D|Silky D}!",
+"top": "Ma az élen: {silky D|Silky D}."
+}
+},
+{
+"sid": "76561199838960169",
+"name": "IlMazzu98",
+"lines": {
+"join": "Kapcsoljuk: {IlMazzu98|it-IT:Il Mazzu}.",
+"start": "Rajtra vár: {IlMazzu98|it-IT:Il Mazzu}.",
+"go": "Elrajtolt: {IlMazzu98|it-IT:Il Mazzu}!",
+"finish": "Áthajt a célvonalon: {IlMazzu98|it-IT:Il Mazzu}!",
+"top": "Ma az élen: {IlMazzu98|it-IT:Il Mazzu}."
+}
+},
+{
+"sid": "76561199085394024",
+"name": "GioGas_02",
+"lines": {
+"join": "Nézzük: {GioGas_02|it-IT:Gio Gas} a gyorsaságin.",
+"start": "A rajtnál: {GioGas_02|it-IT:Gio Gas}.",
+"go": "Rajt! Megy {GioGas_02|it-IT:Gio Gas}!",
+"finish": "Áthajt a célvonalon: {GioGas_02|it-IT:Gio Gas}!",
+"top": "A mai megverendő idő tulajdonosa: {GioGas_02|it-IT:Gio Gas}."
+}
+},
+{
+"sid": "76561198085711400",
+"name": "Vincenzi Sébastien j",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {Vincenzi Sébastien j|fr-FR:Vincenzi Sébastien}.",
+"start": "A rajtnál: {Vincenzi Sébastien j|fr-FR:Vincenzi Sébastien}.",
+"go": "Elrajtolt: {Vincenzi Sébastien j|fr-FR:Vincenzi Sébastien}!",
+"finish": "És itt van a célban: {Vincenzi Sébastien j|fr-FR:Vincenzi Sébastien}!",
+"top": "Az első helyen ma: {Vincenzi Sébastien j|fr-FR:Vincenzi Sébastien}."
+}
+},
+{
+"sid": "76561199126431346",
+"name": "joi",
+"lines": {
+"join": "Kapcsoljuk: {joi|joi}.",
+"start": "A rajtvonalnál áll: {joi|joi}.",
+"go": "Indul: {joi|joi}!",
+"finish": "Célba ér: {joi|joi}!",
+"top": "A mai megverendő idő tulajdonosa: {joi|joi}."
+}
+},
+{
+"sid": "76561198417221760",
+"name": "Lorenzo Runco",
+"lines": {
+"join": "És most: {Lorenzo Runco|it-IT:Lorenzo Runco}.",
+"start": "A rajtnál: {Lorenzo Runco|it-IT:Lorenzo Runco}.",
+"go": "Elrajtolt: {Lorenzo Runco|it-IT:Lorenzo Runco}!",
+"finish": "Áthajt a célvonalon: {Lorenzo Runco|it-IT:Lorenzo Runco}!",
+"top": "Az első helyen ma: {Lorenzo Runco|it-IT:Lorenzo Runco}."
+}
+},
+{
+"sid": "76561198074430474",
+"name": "mikeneko",
+"lines": {
+"join": "Nézzük: {mikeneko|mikeneko} a gyorsaságin.",
+"start": "Rajtra vár: {mikeneko|mikeneko}.",
+"go": "Rajt! Megy {mikeneko|mikeneko}!",
+"finish": "Célba ér: {mikeneko|mikeneko}!",
+"top": "A mai megverendő idő tulajdonosa: {mikeneko|mikeneko}."
+}
+},
+{
+"sid": "76561198261999496",
+"name": "Stern",
+"lines": {
+"join": "Itt van {Stern|Stern}, épp a pályán.",
+"start": "Rajtra vár: {Stern|Stern}.",
+"go": "Elrajtolt: {Stern|Stern}!",
+"finish": "Áthajt a célvonalon: {Stern|Stern}!",
+"top": "Ma {Stern|Stern} diktálja a tempót."
+}
+},
+{
+"sid": "76561198135087374",
+"name": "bourgeois thomas",
+"lines": {
+"join": "Nézzük: {bourgeois thomas|fr-FR:Bourgeois Thomas} a gyorsaságin.",
+"start": "A rajtvonalnál áll: {bourgeois thomas|fr-FR:Bourgeois Thomas}.",
+"go": "Elrajtolt: {bourgeois thomas|fr-FR:Bourgeois Thomas}!",
+"finish": "Célba ér: {bourgeois thomas|fr-FR:Bourgeois Thomas}!",
+"top": "Ma {bourgeois thomas|fr-FR:Bourgeois Thomas} diktálja a tempót."
+}
+},
+{
+"sid": "76561199141924822",
+"name": "bert637",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {bert637|bert}.",
+"start": "Rajtra vár: {bert637|bert}.",
+"go": "Indul: {bert637|bert}!",
+"finish": "És itt van a célban: {bert637|bert}!",
+"top": "Ma az élen: {bert637|bert}."
+}
+},
+{
+"sid": "76561198044112048",
+"name": "RedHotRider",
+"lines": {
+"join": "És most: {RedHotRider|Red Hot Rider}.",
+"start": "A rajtnál: {RedHotRider|Red Hot Rider}.",
+"go": "Rajt! Megy {RedHotRider|Red Hot Rider}!",
+"finish": "És itt van a célban: {RedHotRider|Red Hot Rider}!",
+"top": "Ma {RedHotRider|Red Hot Rider} diktálja a tempót."
+}
+},
+{
+"sid": "76561198735316114",
+"name": "teoberga",
+"lines": {
+"join": "És most: {teoberga|teoberga}.",
+"start": "Rajtra vár: {teoberga|teoberga}.",
+"go": "Rajt! Megy {teoberga|teoberga}!",
+"finish": "És itt van a célban: {teoberga|teoberga}!",
+"top": "Ma {teoberga|teoberga} diktálja a tempót."
+}
+},
+{
+"sid": "76561198994282072",
+"name": "YoungHellion21",
+"lines": {
+"join": "Itt van {YoungHellion21|Young Hellion}, épp a pályán.",
+"start": "A rajtnál: {YoungHellion21|Young Hellion}.",
+"go": "Rajt! Megy {YoungHellion21|Young Hellion}!",
+"finish": "Áthajt a célvonalon: {YoungHellion21|Young Hellion}!",
+"top": "A mai megverendő idő tulajdonosa: {YoungHellion21|Young Hellion}."
+}
+},
+{
+"sid": "76561198313149667",
+"name": "kori",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {kori|kori}.",
+"start": "Rajtra vár: {kori|kori}.",
+"go": "Rajt! Megy {kori|kori}!",
+"finish": "Célba ér: {kori|kori}!",
+"top": "A mai megverendő idő tulajdonosa: {kori|kori}."
+}
+},
+{
+"sid": "76561198372936101",
+"name": "Rafael Lazzarotto",
+"lines": {
+"join": "Nézzük: {Rafael Lazzarotto|pt-BR:Rafael Lazzarotto} a gyorsaságin.",
+"start": "A rajtvonalnál áll: {Rafael Lazzarotto|pt-BR:Rafael Lazzarotto}.",
+"go": "Rajt! Megy {Rafael Lazzarotto|pt-BR:Rafael Lazzarotto}!",
+"finish": "Áthajt a célvonalon: {Rafael Lazzarotto|pt-BR:Rafael Lazzarotto}!",
+"top": "Ma {Rafael Lazzarotto|pt-BR:Rafael Lazzarotto} diktálja a tempót."
+}
+},
+{
+"sid": "76561197985681432",
+"name": "mag1k",
+"lines": {
+"join": "Kapcsoljuk: {mag1k|magik}.",
+"start": "A rajtvonalnál áll: {mag1k|magik}.",
+"go": "Elrajtolt: {mag1k|magik}!",
+"finish": "Célba ér: {mag1k|magik}!",
+"top": "Ma az élen: {mag1k|magik}."
+}
+},
+{
+"sid": "76561199233081049",
+"name": "RicKiKi",
+"lines": {
+"join": "Itt van {RicKiKi|Rickiki}, épp a pályán.",
+"start": "A rajtnál: {RicKiKi|Rickiki}.",
+"go": "Elrajtolt: {RicKiKi|Rickiki}!",
+"finish": "És itt van a célban: {RicKiKi|Rickiki}!",
+"top": "Ma {RicKiKi|Rickiki} diktálja a tempót."
+}
+},
+{
+"sid": "76561198697817730",
+"name": "DrivaLez",
+"lines": {
+"join": "Kapcsoljuk: {DrivaLez|Driva Lez}.",
+"start": "A rajtnál: {DrivaLez|Driva Lez}.",
+"go": "Rajt! Megy {DrivaLez|Driva Lez}!",
+"finish": "Célba ér: {DrivaLez|Driva Lez}!",
+"top": "Ma {DrivaLez|Driva Lez} diktálja a tempót."
+}
+},
+{
+"sid": "76561198400903153",
+"name": "ryo67chevelle",
+"lines": {
+"join": "És most: {ryo67chevelle|Ryo Chevelle}.",
+"start": "A rajtnál: {ryo67chevelle|Ryo Chevelle}.",
+"go": "Rajt! Megy {ryo67chevelle|Ryo Chevelle}!",
+"finish": "És itt van a célban: {ryo67chevelle|Ryo Chevelle}!",
+"top": "Az első helyen ma: {ryo67chevelle|Ryo Chevelle}."
+}
+},
+{
+"sid": "76561199385200458",
+"name": "atm09wr",
+"lines": {
+"join": "Nézzük: {atm09wr|A T M W R} a gyorsaságin.",
+"start": "A rajtnál: {atm09wr|A T M W R}.",
+"go": "Indul: {atm09wr|A T M W R}!",
+"finish": "Áthajt a célvonalon: {atm09wr|A T M W R}!",
+"top": "Ma az élen: {atm09wr|A T M W R}."
+}
+},
+{
+"sid": "76561198798113462",
+"name": "Hexazor",
+"lines": {
+"join": "Nézzük: {Hexazor|Hexazor} a gyorsaságin.",
+"start": "A rajtvonalnál áll: {Hexazor|Hexazor}.",
+"go": "Rajt! Megy {Hexazor|Hexazor}!",
+"finish": "És itt van a célban: {Hexazor|Hexazor}!",
+"top": "Ma az élen: {Hexazor|Hexazor}."
+}
+},
+{
+"sid": "76561198003919629",
+"name": "VectorXB",
+"lines": {
+"join": "Itt van {VectorXB|Vector X B}, épp a pályán.",
+"start": "A rajtnál: {VectorXB|Vector X B}.",
+"go": "Elrajtolt: {VectorXB|Vector X B}!",
+"finish": "És itt van a célban: {VectorXB|Vector X B}!",
+"top": "Az első helyen ma: {VectorXB|Vector X B}."
+}
+},
+{
+"sid": "76561198044757228",
+"name": "Guldl",
+"lines": {
+"join": "Itt van {Guldl|Guldl}, épp a pályán.",
+"start": "Rajtra vár: {Guldl|Guldl}.",
+"go": "Indul: {Guldl|Guldl}!",
+"finish": "És itt van a célban: {Guldl|Guldl}!",
+"top": "A mai megverendő idő tulajdonosa: {Guldl|Guldl}."
+}
+},
+{
+"sid": "76561199557732380",
+"name": "Syl70",
+"lines": {
+"join": "Itt van {Syl70|Syl}, épp a pályán.",
+"start": "A rajtvonalnál áll: {Syl70|Syl}.",
+"go": "Elrajtolt: {Syl70|Syl}!",
+"finish": "És itt van a célban: {Syl70|Syl}!",
+"top": "Ma az élen: {Syl70|Syl}."
+}
+},
+{
+"sid": "76561198447107410",
+"name": "ZZT_aimenen",
+"lines": {
+"join": "És most: {ZZT_aimenen|aimenen}.",
+"start": "A rajtnál: {ZZT_aimenen|aimenen}.",
+"go": "Indul: {ZZT_aimenen|aimenen}!",
+"finish": "Célba ér: {ZZT_aimenen|aimenen}!",
+"top": "Ma {ZZT_aimenen|aimenen} diktálja a tempót."
+}
+},
+{
+"sid": "76561197960545023",
+"name": "NoX",
+"lines": {
+"join": "Itt van {NoX|Nox}, épp a pályán.",
+"start": "A rajtnál: {NoX|Nox}.",
+"go": "Indul: {NoX|Nox}!",
+"finish": "És itt van a célban: {NoX|Nox}!",
+"top": "A mai megverendő idő tulajdonosa: {NoX|Nox}."
+}
+},
+{
+"sid": "76561198768650876",
+"name": "shima_hide7011",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {shima_hide7011|shima hide}.",
+"start": "A rajtnál: {shima_hide7011|shima hide}.",
+"go": "Indul: {shima_hide7011|shima hide}!",
+"finish": "És itt van a célban: {shima_hide7011|shima hide}!",
+"top": "Ma az élen: {shima_hide7011|shima hide}."
+}
+},
+{
+"sid": "76561198332376691",
+"name": "rex-ty",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {rex-ty|rex ty}.",
+"start": "A rajtvonalnál áll: {rex-ty|rex ty}.",
+"go": "Indul: {rex-ty|rex ty}!",
+"finish": "És itt van a célban: {rex-ty|rex ty}!",
+"top": "Az első helyen ma: {rex-ty|rex ty}."
+}
+},
+{
+"sid": "76561198068749301",
+"name": "kakou",
+"lines": {
+"join": "Nézzük: {kakou|kakou} a gyorsaságin.",
+"start": "Rajtra vár: {kakou|kakou}.",
+"go": "Indul: {kakou|kakou}!",
+"finish": "Célba ér: {kakou|kakou}!",
+"top": "A mai megverendő idő tulajdonosa: {kakou|kakou}."
+}
+},
+{
+"sid": "76561198951831402",
+"name": "Rayfassler9003",
+"lines": {
+"join": "Nézzük: {Rayfassler9003|Rayfassler} a gyorsaságin.",
+"start": "A rajtvonalnál áll: {Rayfassler9003|Rayfassler}.",
+"go": "Elrajtolt: {Rayfassler9003|Rayfassler}!",
+"finish": "Célba ér: {Rayfassler9003|Rayfassler}!",
+"top": "Ma {Rayfassler9003|Rayfassler} diktálja a tempót."
+}
+},
+{
+"sid": "76561198689489139",
+"name": "Peujas",
+"lines": {
+"join": "Nézzük: {Peujas|Peujas} a gyorsaságin.",
+"start": "A rajtvonalnál áll: {Peujas|Peujas}.",
+"go": "Elrajtolt: {Peujas|Peujas}!",
+"finish": "És itt van a célban: {Peujas|Peujas}!",
+"top": "Ma az élen: {Peujas|Peujas}."
+}
+},
+{
+"sid": "76561198022741281",
+"name": "capic",
+"lines": {
+"join": "Nézzük: {capic|capic} a gyorsaságin.",
+"start": "A rajtvonalnál áll: {capic|capic}.",
+"go": "Rajt! Megy {capic|capic}!",
+"finish": "És itt van a célban: {capic|capic}!",
+"top": "Ma {capic|capic} diktálja a tempót."
+}
+},
+{
+"sid": "76561199088187350",
+"name": "sarumatu1135",
+"lines": {
+"join": "És most: {sarumatu1135|sarumatu}.",
+"start": "A rajtvonalnál áll: {sarumatu1135|sarumatu}.",
+"go": "Rajt! Megy {sarumatu1135|sarumatu}!",
+"finish": "Áthajt a célvonalon: {sarumatu1135|sarumatu}!",
+"top": "Az első helyen ma: {sarumatu1135|sarumatu}."
+}
+},
+{
+"sid": "76561198134284699",
+"name": "dUNDI✌",
+"lines": {
+"join": "Itt van {dUNDI✌|Dundi}, épp a pályán.",
+"start": "A rajtvonalnál áll: {dUNDI✌|Dundi}.",
+"go": "Rajt! Megy {dUNDI✌|Dundi}!",
+"finish": "Áthajt a célvonalon: {dUNDI✌|Dundi}!",
+"top": "Ma az élen: {dUNDI✌|Dundi}."
+}
+},
+{
+"sid": "76561198739470136",
+"name": "G_bonnefis",
+"lines": {
+"join": "Kapcsoljuk: {G_bonnefis|fr-FR:G. Bonnefis}.",
+"start": "A rajtnál: {G_bonnefis|fr-FR:G. Bonnefis}.",
+"go": "Elrajtolt: {G_bonnefis|fr-FR:G. Bonnefis}!",
+"finish": "Áthajt a célvonalon: {G_bonnefis|fr-FR:G. Bonnefis}!",
+"top": "Ma az élen: {G_bonnefis|fr-FR:G. Bonnefis}."
+}
+},
+{
+"sid": "76561198055010506",
+"name": "DK5",
+"lines": {
+"join": "Nézzük: {DK5|D K Five} a gyorsaságin.",
+"start": "A rajtvonalnál áll: {DK5|D K Five}.",
+"go": "Rajt! Megy {DK5|D K Five}!",
+"finish": "Áthajt a célvonalon: {DK5|D K Five}!",
+"top": "Az első helyen ma: {DK5|D K Five}."
+}
+},
+{
+"sid": "76561198033416665",
+"name": "TRUMAN=>",
+"lines": {
+"join": "És most: {TRUMAN=>|Truman}.",
+"start": "A rajtnál: {TRUMAN=>|Truman}.",
+"go": "Rajt! Megy {TRUMAN=>|Truman}!",
+"finish": "És itt van a célban: {TRUMAN=>|Truman}!",
+"top": "Ma {TRUMAN=>|Truman} diktálja a tempót."
+}
+},
+{
+"sid": "76561198018321638",
+"name": "llienzo",
+"lines": {
+"join": "Nézzük: {llienzo|Lienzo} a gyorsaságin.",
+"start": "Rajtra vár: {llienzo|Lienzo}.",
+"go": "Elrajtolt: {llienzo|Lienzo}!",
+"finish": "Áthajt a célvonalon: {llienzo|Lienzo}!",
+"top": "Az első helyen ma: {llienzo|Lienzo}."
+}
+},
+{
+"sid": "76561198001191313",
+"name": "brochloroflight",
+"lines": {
+"join": "Kapcsoljuk: {brochloroflight|Bro Chloro Flight}.",
+"start": "A rajtvonalnál áll: {brochloroflight|Bro Chloro Flight}.",
+"go": "Rajt! Megy {brochloroflight|Bro Chloro Flight}!",
+"finish": "És itt van a célban: {brochloroflight|Bro Chloro Flight}!",
+"top": "A mai megverendő idő tulajdonosa: {brochloroflight|Bro Chloro Flight}."
+}
+},
+{
+"sid": "76561199082669027",
+"name": "TNG.henka.andersson",
+"lines": {
+"join": "És most: {TNG.henka.andersson|sv-SE:Henka Andersson}.",
+"start": "A rajtvonalnál áll: {TNG.henka.andersson|sv-SE:Henka Andersson}.",
+"go": "Indul: {TNG.henka.andersson|sv-SE:Henka Andersson}!",
+"finish": "Áthajt a célvonalon: {TNG.henka.andersson|sv-SE:Henka Andersson}!",
+"top": "Ma {TNG.henka.andersson|sv-SE:Henka Andersson} diktálja a tempót."
+}
+},
+{
+"sid": "76561199154889081",
+"name": "XxシロネxX",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {XxシロネxX|Shirone}.",
+"start": "A rajtvonalnál áll: {XxシロネxX|Shirone}.",
+"go": "Elrajtolt: {XxシロネxX|Shirone}!",
+"finish": "Áthajt a célvonalon: {XxシロネxX|Shirone}!",
+"top": "Ma az élen: {XxシロネxX|Shirone}."
+}
+},
+{
+"sid": "76561198405538393",
+"name": "Domi64330",
+"lines": {
+"join": "Itt van {Domi64330|Domi}, épp a pályán.",
+"start": "Rajtra vár: {Domi64330|Domi}.",
+"go": "Elrajtolt: {Domi64330|Domi}!",
+"finish": "Áthajt a célvonalon: {Domi64330|Domi}!",
+"top": "A mai megverendő idő tulajdonosa: {Domi64330|Domi}."
+}
+},
+{
+"sid": "76561199188403675",
+"name": "Alessandro Bravi",
+"lines": {
+"join": "Kapcsoljuk: {Alessandro Bravi|it-IT:Alessandro Bravi}.",
+"start": "A rajtnál: {Alessandro Bravi|it-IT:Alessandro Bravi}.",
+"go": "Elrajtolt: {Alessandro Bravi|it-IT:Alessandro Bravi}!",
+"finish": "És itt van a célban: {Alessandro Bravi|it-IT:Alessandro Bravi}!",
+"top": "Ma {Alessandro Bravi|it-IT:Alessandro Bravi} diktálja a tempót."
+}
+},
+{
+"sid": "76561198194030971",
+"name": "Giuseppe Ricci",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {Giuseppe Ricci|it-IT:Giuseppe Ricci}.",
+"start": "A rajtnál: {Giuseppe Ricci|it-IT:Giuseppe Ricci}.",
+"go": "Rajt! Megy {Giuseppe Ricci|it-IT:Giuseppe Ricci}!",
+"finish": "Áthajt a célvonalon: {Giuseppe Ricci|it-IT:Giuseppe Ricci}!",
+"top": "A mai megverendő idő tulajdonosa: {Giuseppe Ricci|it-IT:Giuseppe Ricci}."
+}
+},
+{
+"sid": "76561198042297448",
+"name": "lafollyfamily",
+"lines": {
+"join": "Itt van {lafollyfamily|lafollyfamily}, épp a pályán.",
+"start": "A rajtvonalnál áll: {lafollyfamily|lafollyfamily}.",
+"go": "Elrajtolt: {lafollyfamily|lafollyfamily}!",
+"finish": "Áthajt a célvonalon: {lafollyfamily|lafollyfamily}!",
+"top": "Ma az élen: {lafollyfamily|lafollyfamily}."
+}
+},
+{
+"sid": "76561198087666699",
+"name": "Rotary Pop",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {Rotary Pop|Rotary Pop}.",
+"start": "A rajtvonalnál áll: {Rotary Pop|Rotary Pop}.",
+"go": "Elrajtolt: {Rotary Pop|Rotary Pop}!",
+"finish": "Áthajt a célvonalon: {Rotary Pop|Rotary Pop}!",
+"top": "A mai megverendő idő tulajdonosa: {Rotary Pop|Rotary Pop}."
+}
+},
+{
+"sid": "76561198336555807",
+"name": "blackjack04",
+"lines": {
+"join": "Itt van {blackjack04|blackjack}, épp a pályán.",
+"start": "A rajtvonalnál áll: {blackjack04|blackjack}.",
+"go": "Indul: {blackjack04|blackjack}!",
+"finish": "Áthajt a célvonalon: {blackjack04|blackjack}!",
+"top": "Az első helyen ma: {blackjack04|blackjack}."
+}
+},
+{
+"sid": "76561199476107351",
+"name": "ats",
+"lines": {
+"join": "Itt van {ats|ats}, épp a pályán.",
+"start": "A rajtnál: {ats|ats}.",
+"go": "Indul: {ats|ats}!",
+"finish": "Áthajt a célvonalon: {ats|ats}!",
+"top": "Ma az élen: {ats|ats}."
+}
+},
+{
+"sid": "76561197979222233",
+"name": "FataL78",
+"lines": {
+"join": "Kapcsoljuk: {FataL78|Fatal}.",
+"start": "A rajtvonalnál áll: {FataL78|Fatal}.",
+"go": "Elrajtolt: {FataL78|Fatal}!",
+"finish": "Célba ér: {FataL78|Fatal}!",
+"top": "A mai megverendő idő tulajdonosa: {FataL78|Fatal}."
+}
+},
+{
+"sid": "76561198118887556",
+"name": "TooSpooki",
+"lines": {
+"join": "Nézzük: {TooSpooki|Too Spooky} a gyorsaságin.",
+"start": "Rajtra vár: {TooSpooki|Too Spooky}.",
+"go": "Elrajtolt: {TooSpooki|Too Spooky}!",
+"finish": "Célba ér: {TooSpooki|Too Spooky}!",
+"top": "Ma az élen: {TooSpooki|Too Spooky}."
+}
+},
+{
+"sid": "76561198158872779",
+"name": "blackbern66",
+"lines": {
+"join": "És most: {blackbern66|blackbern}.",
+"start": "A rajtnál: {blackbern66|blackbern}.",
+"go": "Indul: {blackbern66|blackbern}!",
+"finish": "Áthajt a célvonalon: {blackbern66|blackbern}!",
+"top": "Ma {blackbern66|blackbern} diktálja a tempót."
+}
+},
+{
+"sid": "76561198101755235",
+"name": "sbrdn",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {sbrdn|S B R D N}.",
+"start": "Rajtra vár: {sbrdn|S B R D N}.",
+"go": "Indul: {sbrdn|S B R D N}!",
+"finish": "Áthajt a célvonalon: {sbrdn|S B R D N}!",
+"top": "Ma {sbrdn|S B R D N} diktálja a tempót."
+}
+},
+{
+"sid": "76561199387718436",
+"name": "i13791",
+"lines": {
+"join": "És most: {i13791|i}.",
+"start": "A rajtvonalnál áll: {i13791|i}.",
+"go": "Rajt! Megy {i13791|i}!",
+"finish": "Célba ér: {i13791|i}!",
+"top": "A mai megverendő idő tulajdonosa: {i13791|i}."
+}
+},
+{
+"sid": "76561198796471594",
+"name": "Keenny",
+"lines": {
+"join": "És most: {Keenny|Keenny}.",
+"start": "A rajtvonalnál áll: {Keenny|Keenny}.",
+"go": "Rajt! Megy {Keenny|Keenny}!",
+"finish": "Áthajt a célvonalon: {Keenny|Keenny}!",
+"top": "A mai megverendő idő tulajdonosa: {Keenny|Keenny}."
+}
+},
+{
+"sid": "76561198116305213",
+"name": "jjcob",
+"lines": {
+"join": "És most: {jjcob|Jay Cob}.",
+"start": "A rajtnál: {jjcob|Jay Cob}.",
+"go": "Rajt! Megy {jjcob|Jay Cob}!",
+"finish": "Áthajt a célvonalon: {jjcob|Jay Cob}!",
+"top": "A mai megverendő idő tulajdonosa: {jjcob|Jay Cob}."
+}
+},
+{
+"sid": "76561198035335383",
+"name": "rallyman92",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {rallyman92|rallyman}.",
+"start": "A rajtvonalnál áll: {rallyman92|rallyman}.",
+"go": "Rajt! Megy {rallyman92|rallyman}!",
+"finish": "És itt van a célban: {rallyman92|rallyman}!",
+"top": "Ma {rallyman92|rallyman} diktálja a tempót."
+}
+},
+{
+"sid": "76561199585303418",
+"name": "だ",
+"lines": {
+"join": "Nézzük: {だ|Da} a gyorsaságin.",
+"start": "Rajtra vár: {だ|Da}.",
+"go": "Elrajtolt: {だ|Da}!",
+"finish": "És itt van a célban: {だ|Da}!",
+"top": "Az első helyen ma: {だ|Da}."
+}
+},
+{
+"sid": "76561198257582832",
+"name": "Szőcs Szilárd",
+"lines": {
+"join": "És most: {Szőcs Szilárd|Szőcs Szilárd}.",
+"start": "A rajtvonalnál áll: {Szőcs Szilárd|Szőcs Szilárd}.",
+"go": "Elrajtolt: {Szőcs Szilárd|Szőcs Szilárd}!",
+"finish": "És itt van a célban: {Szőcs Szilárd|Szőcs Szilárd}!",
+"top": "Ma {Szőcs Szilárd|Szőcs Szilárd} diktálja a tempót."
+}
+},
+{
+"sid": "76561198092970571",
+"name": "ukki999",
+"lines": {
+"join": "Kapcsoljuk: {ukki999|ukki}.",
+"start": "A rajtvonalnál áll: {ukki999|ukki}.",
+"go": "Indul: {ukki999|ukki}!",
+"finish": "És itt van a célban: {ukki999|ukki}!",
+"top": "Ma {ukki999|ukki} diktálja a tempót."
+}
+},
+{
+"sid": "76561198273581348",
+"name": "TNG-AndreasEvoIX",
+"lines": {
+"join": "Kapcsoljuk: {TNG-AndreasEvoIX|Andreas Evo Nine}.",
+"start": "Rajtra vár: {TNG-AndreasEvoIX|Andreas Evo Nine}.",
+"go": "Elrajtolt: {TNG-AndreasEvoIX|Andreas Evo Nine}!",
+"finish": "Célba ér: {TNG-AndreasEvoIX|Andreas Evo Nine}!",
+"top": "A mai megverendő idő tulajdonosa: {TNG-AndreasEvoIX|Andreas Evo Nine}."
+}
+},
+{
+"sid": "76561198081354708",
+"name": "Andrace93",
+"lines": {
+"join": "Nézzük: {Andrace93|Andrace} a gyorsaságin.",
+"start": "A rajtnál: {Andrace93|Andrace}.",
+"go": "Indul: {Andrace93|Andrace}!",
+"finish": "És itt van a célban: {Andrace93|Andrace}!",
+"top": "Az első helyen ma: {Andrace93|Andrace}."
+}
+},
+{
+"sid": "76561198070100267",
+"name": "Stout",
+"lines": {
+"join": "Nézzük: {Stout|Stout} a gyorsaságin.",
+"start": "Rajtra vár: {Stout|Stout}.",
+"go": "Indul: {Stout|Stout}!",
+"finish": "Áthajt a célvonalon: {Stout|Stout}!",
+"top": "Az első helyen ma: {Stout|Stout}."
+}
+},
+{
+"sid": "76561199531396400",
+"name": "Lovely_Takahashi",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {Lovely_Takahashi|Lovely Takahashi}.",
+"start": "A rajtvonalnál áll: {Lovely_Takahashi|Lovely Takahashi}.",
+"go": "Elrajtolt: {Lovely_Takahashi|Lovely Takahashi}!",
+"finish": "Áthajt a célvonalon: {Lovely_Takahashi|Lovely Takahashi}!",
+"top": "A mai megverendő idő tulajdonosa: {Lovely_Takahashi|Lovely Takahashi}."
+}
+},
+{
+"sid": "76561199238311416",
+"name": "MicheleDalDosso",
+"lines": {
+"join": "Nézzük: {MicheleDalDosso|it-IT:Michele Dal Dosso} a gyorsaságin.",
+"start": "Rajtra vár: {MicheleDalDosso|it-IT:Michele Dal Dosso}.",
+"go": "Rajt! Megy {MicheleDalDosso|it-IT:Michele Dal Dosso}!",
+"finish": "És itt van a célban: {MicheleDalDosso|it-IT:Michele Dal Dosso}!",
+"top": "A mai megverendő idő tulajdonosa: {MicheleDalDosso|it-IT:Michele Dal Dosso}."
+}
+},
+{
+"sid": "76561198340834027",
+"name": "Heekki",
+"lines": {
+"join": "Kapcsoljuk: {Heekki|Heekki}.",
+"start": "Rajtra vár: {Heekki|Heekki}.",
+"go": "Elrajtolt: {Heekki|Heekki}!",
+"finish": "Célba ér: {Heekki|Heekki}!",
+"top": "Ma az élen: {Heekki|Heekki}."
+}
+},
+{
+"sid": "76561198173002991",
+"name": "mac720131 (FR)",
+"lines": {
+"join": "És most: {mac720131 (FR)|Mac}.",
+"start": "A rajtnál: {mac720131 (FR)|Mac}.",
+"go": "Indul: {mac720131 (FR)|Mac}!",
+"finish": "Áthajt a célvonalon: {mac720131 (FR)|Mac}!",
+"top": "Az első helyen ma: {mac720131 (FR)|Mac}."
+}
+},
+{
+"sid": "76561198019002579",
+"name": "osiek",
+"lines": {
+"join": "Nézzük: {osiek|osiek} a gyorsaságin.",
+"start": "A rajtnál: {osiek|osiek}.",
+"go": "Rajt! Megy {osiek|osiek}!",
+"finish": "Célba ér: {osiek|osiek}!",
+"top": "Ma {osiek|osiek} diktálja a tempót."
+}
+},
+{
+"sid": "76561198211758531",
+"name": "edk",
+"lines": {
+"join": "Itt van {edk|E D K}, épp a pályán.",
+"start": "Rajtra vár: {edk|E D K}.",
+"go": "Indul: {edk|E D K}!",
+"finish": "Áthajt a célvonalon: {edk|E D K}!",
+"top": "A mai megverendő idő tulajdonosa: {edk|E D K}."
+}
+},
+{
+"sid": "76561199860286531",
+"name": "Pedrofff86",
+"lines": {
+"join": "Itt van {Pedrofff86|Pedrof}, épp a pályán.",
+"start": "A rajtvonalnál áll: {Pedrofff86|Pedrof}.",
+"go": "Indul: {Pedrofff86|Pedrof}!",
+"finish": "Áthajt a célvonalon: {Pedrofff86|Pedrof}!",
+"top": "Az első helyen ma: {Pedrofff86|Pedrof}."
+}
+},
+{
+"sid": "76561198335160280",
+"name": "Sindaco106",
+"lines": {
+"join": "És most: {Sindaco106|Sindaco}.",
+"start": "Rajtra vár: {Sindaco106|Sindaco}.",
+"go": "Elrajtolt: {Sindaco106|Sindaco}!",
+"finish": "Célba ér: {Sindaco106|Sindaco}!",
+"top": "Az első helyen ma: {Sindaco106|Sindaco}."
+}
+},
+{
+"sid": "76561199801532174",
+"name": "takoodori.by.vishop",
+"lines": {
+"join": "Nézzük: {takoodori.by.vishop|takoodori by vishop} a gyorsaságin.",
+"start": "A rajtnál: {takoodori.by.vishop|takoodori by vishop}.",
+"go": "Indul: {takoodori.by.vishop|takoodori by vishop}!",
+"finish": "Áthajt a célvonalon: {takoodori.by.vishop|takoodori by vishop}!",
+"top": "Az első helyen ma: {takoodori.by.vishop|takoodori by vishop}."
+}
+},
+{
+"sid": "76561199143109611",
+"name": "Erik Tóth",
+"lines": {
+"join": "Itt van {Erik Tóth|Erik Tóth}, épp a pályán.",
+"start": "A rajtnál: {Erik Tóth|Erik Tóth}.",
+"go": "Indul: {Erik Tóth|Erik Tóth}!",
+"finish": "Célba ér: {Erik Tóth|Erik Tóth}!",
+"top": "Ma az élen: {Erik Tóth|Erik Tóth}."
+}
+},
+{
+"sid": "76561198028686227",
+"name": "João Mendes",
+"lines": {
+"join": "És most: {João Mendes|pt-PT:João Mendes}.",
+"start": "Rajtra vár: {João Mendes|pt-PT:João Mendes}.",
+"go": "Rajt! Megy {João Mendes|pt-PT:João Mendes}!",
+"finish": "Célba ér: {João Mendes|pt-PT:João Mendes}!",
+"top": "A mai megverendő idő tulajdonosa: {João Mendes|pt-PT:João Mendes}."
+}
+},
+{
+"sid": "76561198044106420",
+"name": "fodorb83",
+"lines": {
+"join": "Kapcsoljuk: {fodorb83|hu-HU:Fodor B}.",
+"start": "Rajtra vár: {fodorb83|hu-HU:Fodor B}.",
+"go": "Elrajtolt: {fodorb83|hu-HU:Fodor B}!",
+"finish": "Célba ér: {fodorb83|hu-HU:Fodor B}!",
+"top": "Ma {fodorb83|hu-HU:Fodor B} diktálja a tempót."
+}
+},
+{
+"sid": "76561198898191509",
+"name": "Simply Pakistani",
+"lines": {
+"join": "Kapcsoljuk: {Simply Pakistani|Simply Pakistani}.",
+"start": "A rajtvonalnál áll: {Simply Pakistani|Simply Pakistani}.",
+"go": "Elrajtolt: {Simply Pakistani|Simply Pakistani}!",
+"finish": "Célba ér: {Simply Pakistani|Simply Pakistani}!",
+"top": "Ma {Simply Pakistani|Simply Pakistani} diktálja a tempót."
+}
+},
+{
+"sid": "76561198023352969",
+"name": "Florian Bonjour",
+"lines": {
+"join": "Itt van {Florian Bonjour|fr-FR:Florian Bonjour}, épp a pályán.",
+"start": "A rajtvonalnál áll: {Florian Bonjour|fr-FR:Florian Bonjour}.",
+"go": "Indul: {Florian Bonjour|fr-FR:Florian Bonjour}!",
+"finish": "Áthajt a célvonalon: {Florian Bonjour|fr-FR:Florian Bonjour}!",
+"top": "A mai megverendő idő tulajdonosa: {Florian Bonjour|fr-FR:Florian Bonjour}."
+}
+},
+{
+"sid": "76561199839320354",
+"name": "gaudoux",
+"lines": {
+"join": "Nézzük: {gaudoux|gaudoux} a gyorsaságin.",
+"start": "Rajtra vár: {gaudoux|gaudoux}.",
+"go": "Indul: {gaudoux|gaudoux}!",
+"finish": "Célba ér: {gaudoux|gaudoux}!",
+"top": "A mai megverendő idő tulajdonosa: {gaudoux|gaudoux}."
+}
+},
+{
+"sid": "76561199802768802",
+"name": "Trinitr000",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {Trinitr000|Trinitr}.",
+"start": "A rajtnál: {Trinitr000|Trinitr}.",
+"go": "Rajt! Megy {Trinitr000|Trinitr}!",
+"finish": "És itt van a célban: {Trinitr000|Trinitr}!",
+"top": "A mai megverendő idő tulajdonosa: {Trinitr000|Trinitr}."
+}
+},
+{
+"sid": "76561198149069273",
+"name": "Perczel",
+"lines": {
+"join": "Nézzük: {Perczel|Perczel} a gyorsaságin.",
+"start": "Rajtra vár: {Perczel|Perczel}.",
+"go": "Elrajtolt: {Perczel|Perczel}!",
+"finish": "Célba ér: {Perczel|Perczel}!",
+"top": "Ma az élen: {Perczel|Perczel}."
+}
+},
+{
+"sid": "76561198016331172",
+"name": "Balas1991",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {Balas1991|Balas}.",
+"start": "A rajtvonalnál áll: {Balas1991|Balas}.",
+"go": "Rajt! Megy {Balas1991|Balas}!",
+"finish": "Célba ér: {Balas1991|Balas}!",
+"top": "Az első helyen ma: {Balas1991|Balas}."
+}
+},
+{
+"sid": "76561198079238861",
+"name": "g.nerny",
+"lines": {
+"join": "Kapcsoljuk: {g.nerny|G. Nerny}.",
+"start": "A rajtnál: {g.nerny|G. Nerny}.",
+"go": "Indul: {g.nerny|G. Nerny}!",
+"finish": "Áthajt a célvonalon: {g.nerny|G. Nerny}!",
+"top": "Az első helyen ma: {g.nerny|G. Nerny}."
+}
+},
+{
+"sid": "76561198353714570",
+"name": "Kvikkinen-58",
+"lines": {
+"join": "Kapcsoljuk: {Kvikkinen-58|Kvikkinen}.",
+"start": "A rajtvonalnál áll: {Kvikkinen-58|Kvikkinen}.",
+"go": "Indul: {Kvikkinen-58|Kvikkinen}!",
+"finish": "Célba ér: {Kvikkinen-58|Kvikkinen}!",
+"top": "A mai megverendő idő tulajdonosa: {Kvikkinen-58|Kvikkinen}."
+}
+},
+{
+"sid": "76561198091677290",
+"name": "Mikakinen",
+"lines": {
+"join": "És most: {Mikakinen|Mikakinen}.",
+"start": "A rajtnál: {Mikakinen|Mikakinen}.",
+"go": "Elrajtolt: {Mikakinen|Mikakinen}!",
+"finish": "És itt van a célban: {Mikakinen|Mikakinen}!",
+"top": "Az első helyen ma: {Mikakinen|Mikakinen}."
+}
+},
+{
+"sid": "76561198242147862",
+"name": "[SRR] F R L T E ☆",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {[SRR] F R L T E ☆|F R L T E}.",
+"start": "A rajtvonalnál áll: {[SRR] F R L T E ☆|F R L T E}.",
+"go": "Indul: {[SRR] F R L T E ☆|F R L T E}!",
+"finish": "Célba ér: {[SRR] F R L T E ☆|F R L T E}!",
+"top": "Ma az élen: {[SRR] F R L T E ☆|F R L T E}."
+}
+},
+{
+"sid": "76561198080896120",
+"name": "Nikolaj",
+"lines": {
+"join": "Itt van {Nikolaj|Nikolaj}, épp a pályán.",
+"start": "A rajtvonalnál áll: {Nikolaj|Nikolaj}.",
+"go": "Indul: {Nikolaj|Nikolaj}!",
+"finish": "Célba ér: {Nikolaj|Nikolaj}!",
+"top": "A mai megverendő idő tulajdonosa: {Nikolaj|Nikolaj}."
+}
+},
+{
+"sid": "76561199466070344",
+"name": "Mitria84 -DS3K-",
+"lines": {
+"join": "És most: {Mitria84 -DS3K-|Mitria}.",
+"start": "A rajtnál: {Mitria84 -DS3K-|Mitria}.",
+"go": "Elrajtolt: {Mitria84 -DS3K-|Mitria}!",
+"finish": "Célba ér: {Mitria84 -DS3K-|Mitria}!",
+"top": "Az első helyen ma: {Mitria84 -DS3K-|Mitria}."
+}
+},
+{
+"sid": "76561198085846118",
+"name": "eskro",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {eskro|eskro}.",
+"start": "Rajtra vár: {eskro|eskro}.",
+"go": "Elrajtolt: {eskro|eskro}!",
+"finish": "És itt van a célban: {eskro|eskro}!",
+"top": "Ma az élen: {eskro|eskro}."
+}
+},
+{
+"sid": "76561198631364315",
+"name": "Keny97410",
+"lines": {
+"join": "És most: {Keny97410|Keny}.",
+"start": "A rajtvonalnál áll: {Keny97410|Keny}.",
+"go": "Elrajtolt: {Keny97410|Keny}!",
+"finish": "Célba ér: {Keny97410|Keny}!",
+"top": "Az első helyen ma: {Keny97410|Keny}."
+}
+},
+{
+"sid": "76561198063507958",
+"name": "TNG-DeliveRRy",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {TNG-DeliveRRy|Delivery}.",
+"start": "A rajtnál: {TNG-DeliveRRy|Delivery}.",
+"go": "Elrajtolt: {TNG-DeliveRRy|Delivery}!",
+"finish": "És itt van a célban: {TNG-DeliveRRy|Delivery}!",
+"top": "Ma az élen: {TNG-DeliveRRy|Delivery}."
+}
+},
+{
+"sid": "76561198073600781",
+"name": "Stefano Curatola",
+"lines": {
+"join": "Itt van {Stefano Curatola|it-IT:Stefano Curatola}, épp a pályán.",
+"start": "Rajtra vár: {Stefano Curatola|it-IT:Stefano Curatola}.",
+"go": "Indul: {Stefano Curatola|it-IT:Stefano Curatola}!",
+"finish": "Áthajt a célvonalon: {Stefano Curatola|it-IT:Stefano Curatola}!",
+"top": "A mai megverendő idő tulajdonosa: {Stefano Curatola|it-IT:Stefano Curatola}."
+}
+},
+{
+"sid": "76561198858432575",
+"name": "Terunen",
+"lines": {
+"join": "Itt van {Terunen|Terunen}, épp a pályán.",
+"start": "Rajtra vár: {Terunen|Terunen}.",
+"go": "Indul: {Terunen|Terunen}!",
+"finish": "És itt van a célban: {Terunen|Terunen}!",
+"top": "Az első helyen ma: {Terunen|Terunen}."
+}
+},
+{
+"sid": "76561198824572882",
+"name": "Skofic",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {Skofic|Skofic}.",
+"start": "A rajtvonalnál áll: {Skofic|Skofic}.",
+"go": "Indul: {Skofic|Skofic}!",
+"finish": "Áthajt a célvonalon: {Skofic|Skofic}!",
+"top": "A mai megverendő idő tulajdonosa: {Skofic|Skofic}."
+}
+},
+{
+"sid": "76561199471844514",
+"name": "nyasubi",
+"lines": {
+"join": "Itt van {nyasubi|nyasubi}, épp a pályán.",
+"start": "A rajtnál: {nyasubi|nyasubi}.",
+"go": "Rajt! Megy {nyasubi|nyasubi}!",
+"finish": "Áthajt a célvonalon: {nyasubi|nyasubi}!",
+"top": "Az első helyen ma: {nyasubi|nyasubi}."
+}
+},
+{
+"sid": "76561198720142813",
+"name": "blueberry_23",
+"lines": {
+"join": "Nézzük: {blueberry_23|blueberry} a gyorsaságin.",
+"start": "A rajtnál: {blueberry_23|blueberry}.",
+"go": "Rajt! Megy {blueberry_23|blueberry}!",
+"finish": "Áthajt a célvonalon: {blueberry_23|blueberry}!",
+"top": "Ma az élen: {blueberry_23|blueberry}."
+}
+},
+{
+"sid": "76561198005211985",
+"name": "touno71",
+"lines": {
+"join": "Itt van {touno71|touno}, épp a pályán.",
+"start": "A rajtnál: {touno71|touno}.",
+"go": "Indul: {touno71|touno}!",
+"finish": "És itt van a célban: {touno71|touno}!",
+"top": "Az első helyen ma: {touno71|touno}."
+}
+},
+{
+"sid": "76561198278617929",
+"name": "7Rital3",
+"lines": {
+"join": "Itt van {7Rital3|Rital}, épp a pályán.",
+"start": "A rajtvonalnál áll: {7Rital3|Rital}.",
+"go": "Rajt! Megy {7Rital3|Rital}!",
+"finish": "És itt van a célban: {7Rital3|Rital}!",
+"top": "Ma az élen: {7Rital3|Rital}."
+}
+},
+{
+"sid": "76561199549779610",
+"name": "BVRAlexN16",
+"lines": {
+"join": "Nézzük: {BVRAlexN16|Alex N} a gyorsaságin.",
+"start": "Rajtra vár: {BVRAlexN16|Alex N}.",
+"go": "Rajt! Megy {BVRAlexN16|Alex N}!",
+"finish": "És itt van a célban: {BVRAlexN16|Alex N}!",
+"top": "Ma {BVRAlexN16|Alex N} diktálja a tempót."
+}
+},
+{
+"sid": "76561198830217170",
+"name": "Lilian7688",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {Lilian7688|Lilian}.",
+"start": "A rajtnál: {Lilian7688|Lilian}.",
+"go": "Elrajtolt: {Lilian7688|Lilian}!",
+"finish": "Célba ér: {Lilian7688|Lilian}!",
+"top": "A mai megverendő idő tulajdonosa: {Lilian7688|Lilian}."
+}
+},
+{
+"sid": "76561198007451327",
+"name": "Bitto69",
+"lines": {
+"join": "És most: {Bitto69|Bitto}.",
+"start": "A rajtvonalnál áll: {Bitto69|Bitto}.",
+"go": "Rajt! Megy {Bitto69|Bitto}!",
+"finish": "Célba ér: {Bitto69|Bitto}!",
+"top": "Ma {Bitto69|Bitto} diktálja a tempót."
+}
+},
+{
+"sid": "76561199771353750",
+"name": "CORSICANEN",
+"lines": {
+"join": "Itt van {CORSICANEN|Corsicanen}, épp a pályán.",
+"start": "A rajtvonalnál áll: {CORSICANEN|Corsicanen}.",
+"go": "Indul: {CORSICANEN|Corsicanen}!",
+"finish": "Célba ér: {CORSICANEN|Corsicanen}!",
+"top": "A mai megverendő idő tulajdonosa: {CORSICANEN|Corsicanen}."
+}
+},
+{
+"sid": "76561198964430333",
+"name": "orumas350",
+"lines": {
+"join": "Nézzük: {orumas350|orumas} a gyorsaságin.",
+"start": "A rajtnál: {orumas350|orumas}.",
+"go": "Elrajtolt: {orumas350|orumas}!",
+"finish": "És itt van a célban: {orumas350|orumas}!",
+"top": "A mai megverendő idő tulajdonosa: {orumas350|orumas}."
+}
+},
+{
+"sid": "76561198119660567",
+"name": "minusLipton",
+"lines": {
+"join": "Itt van {minusLipton|minus Lipton}, épp a pályán.",
+"start": "A rajtnál: {minusLipton|minus Lipton}.",
+"go": "Rajt! Megy {minusLipton|minus Lipton}!",
+"finish": "Célba ér: {minusLipton|minus Lipton}!",
+"top": "Ma az élen: {minusLipton|minus Lipton}."
+}
+},
+{
+"sid": "76561198315767356",
+"name": "2K is garbage",
+"lines": {
+"join": "És most: {2K is garbage|Two K is garbage}.",
+"start": "Rajtra vár: {2K is garbage|Two K is garbage}.",
+"go": "Elrajtolt: {2K is garbage|Two K is garbage}!",
+"finish": "Áthajt a célvonalon: {2K is garbage|Two K is garbage}!",
+"top": "Ma {2K is garbage|Two K is garbage} diktálja a tempót."
+}
+},
+{
+"sid": "76561198723128790",
+"name": "gillouze",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {gillouze|gillouze}.",
+"start": "A rajtvonalnál áll: {gillouze|gillouze}.",
+"go": "Indul: {gillouze|gillouze}!",
+"finish": "És itt van a célban: {gillouze|gillouze}!",
+"top": "A mai megverendő idő tulajdonosa: {gillouze|gillouze}."
+}
+},
+{
+"sid": "76561199831367345",
+"name": "Sacha Vandernorth",
+"lines": {
+"join": "És most: {Sacha Vandernorth|fr-FR:Sacha Vandernorth}.",
+"start": "A rajtvonalnál áll: {Sacha Vandernorth|fr-FR:Sacha Vandernorth}.",
+"go": "Elrajtolt: {Sacha Vandernorth|fr-FR:Sacha Vandernorth}!",
+"finish": "Áthajt a célvonalon: {Sacha Vandernorth|fr-FR:Sacha Vandernorth}!",
+"top": "Ma {Sacha Vandernorth|fr-FR:Sacha Vandernorth} diktálja a tempót."
+}
+},
+{
+"sid": "76561198148077465",
+"name": "Jules67",
+"lines": {
+"join": "Itt van {Jules67|Jules}, épp a pályán.",
+"start": "A rajtnál: {Jules67|Jules}.",
+"go": "Rajt! Megy {Jules67|Jules}!",
+"finish": "És itt van a célban: {Jules67|Jules}!",
+"top": "A mai megverendő idő tulajdonosa: {Jules67|Jules}."
+}
+},
+{
+"sid": "76561198960341372",
+"name": "Shooka",
+"lines": {
+"join": "Kapcsoljuk: {Shooka|Shooka}.",
+"start": "Rajtra vár: {Shooka|Shooka}.",
+"go": "Indul: {Shooka|Shooka}!",
+"finish": "És itt van a célban: {Shooka|Shooka}!",
+"top": "Az első helyen ma: {Shooka|Shooka}."
+}
+},
+{
+"sid": "76561198009772522",
+"name": "Gerraym",
+"lines": {
+"join": "És most: {Gerraym|Gerraym}.",
+"start": "A rajtvonalnál áll: {Gerraym|Gerraym}.",
+"go": "Rajt! Megy {Gerraym|Gerraym}!",
+"finish": "És itt van a célban: {Gerraym|Gerraym}!",
+"top": "Ma {Gerraym|Gerraym} diktálja a tempót."
+}
+},
+{
+"sid": "76561199696225062",
+"name": "kumapapa",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {kumapapa|kumapapa}.",
+"start": "Rajtra vár: {kumapapa|kumapapa}.",
+"go": "Indul: {kumapapa|kumapapa}!",
+"finish": "Célba ér: {kumapapa|kumapapa}!",
+"top": "Ma az élen: {kumapapa|kumapapa}."
+}
+},
+{
+"sid": "76561198067566753",
+"name": "gomtvasi",
+"lines": {
+"join": "Nézzük: {gomtvasi|gomtvasi} a gyorsaságin.",
+"start": "A rajtnál: {gomtvasi|gomtvasi}.",
+"go": "Rajt! Megy {gomtvasi|gomtvasi}!",
+"finish": "Célba ér: {gomtvasi|gomtvasi}!",
+"top": "A mai megverendő idő tulajdonosa: {gomtvasi|gomtvasi}."
+}
+},
+{
+"sid": "76561199065956776",
+"name": "3 TS AlexRallySim",
+"lines": {
+"join": "Itt van {3 TS AlexRallySim|Alex Rally Sim}, épp a pályán.",
+"start": "A rajtnál: {3 TS AlexRallySim|Alex Rally Sim}.",
+"go": "Elrajtolt: {3 TS AlexRallySim|Alex Rally Sim}!",
+"finish": "Áthajt a célvonalon: {3 TS AlexRallySim|Alex Rally Sim}!",
+"top": "Ma {3 TS AlexRallySim|Alex Rally Sim} diktálja a tempót."
+}
+},
+{
+"sid": "76561199877456273",
+"name": "dolencsics",
+"lines": {
+"join": "És most: {dolencsics|dolencsics}.",
+"start": "A rajtvonalnál áll: {dolencsics|dolencsics}.",
+"go": "Indul: {dolencsics|dolencsics}!",
+"finish": "És itt van a célban: {dolencsics|dolencsics}!",
+"top": "Az első helyen ma: {dolencsics|dolencsics}."
+}
+},
+{
+"sid": "76561198189771450",
+"name": "Blu510",
+"lines": {
+"join": "Itt van {Blu510|Blu}, épp a pályán.",
+"start": "A rajtnál: {Blu510|Blu}.",
+"go": "Elrajtolt: {Blu510|Blu}!",
+"finish": "Áthajt a célvonalon: {Blu510|Blu}!",
+"top": "Ma {Blu510|Blu} diktálja a tempót."
+}
+},
+{
+"sid": "76561198107151163",
+"name": "TIMO",
+"lines": {
+"join": "Nézzük: {TIMO|Timo} a gyorsaságin.",
+"start": "Rajtra vár: {TIMO|Timo}.",
+"go": "Indul: {TIMO|Timo}!",
+"finish": "Áthajt a célvonalon: {TIMO|Timo}!",
+"top": "Ma {TIMO|Timo} diktálja a tempót."
+}
+},
+{
+"sid": "76561199238428532",
+"name": "Ochi344",
+"lines": {
+"join": "Kapcsoljuk: {Ochi344|Ochi}.",
+"start": "Rajtra vár: {Ochi344|Ochi}.",
+"go": "Rajt! Megy {Ochi344|Ochi}!",
+"finish": "Áthajt a célvonalon: {Ochi344|Ochi}!",
+"top": "A mai megverendő idő tulajdonosa: {Ochi344|Ochi}."
+}
+},
+{
+"sid": "76561198119695457",
+"name": "amama40",
+"lines": {
+"join": "És most: {amama40|amama}.",
+"start": "A rajtvonalnál áll: {amama40|amama}.",
+"go": "Indul: {amama40|amama}!",
+"finish": "Célba ér: {amama40|amama}!",
+"top": "Ma az élen: {amama40|amama}."
+}
+},
+{
+"sid": "76561199026091628",
+"name": "akatuki525",
+"lines": {
+"join": "És most: {akatuki525|akatuki}.",
+"start": "A rajtvonalnál áll: {akatuki525|akatuki}.",
+"go": "Elrajtolt: {akatuki525|akatuki}!",
+"finish": "Áthajt a célvonalon: {akatuki525|akatuki}!",
+"top": "Az első helyen ma: {akatuki525|akatuki}."
+}
+},
+{
+"sid": "76561199821064684",
+"name": "julien03490 😁",
+"lines": {
+"join": "Nézzük: {julien03490 😁|fr-FR:Julien} a gyorsaságin.",
+"start": "A rajtnál: {julien03490 😁|fr-FR:Julien}.",
+"go": "Rajt! Megy {julien03490 😁|fr-FR:Julien}!",
+"finish": "Célba ér: {julien03490 😁|fr-FR:Julien}!",
+"top": "A mai megverendő idő tulajdonosa: {julien03490 😁|fr-FR:Julien}."
+}
+},
+{
+"sid": "76561198378365433",
+"name": "Tony Beals",
+"lines": {
+"join": "És most: {Tony Beals|Tony Beals}.",
+"start": "A rajtvonalnál áll: {Tony Beals|Tony Beals}.",
+"go": "Indul: {Tony Beals|Tony Beals}!",
+"finish": "És itt van a célban: {Tony Beals|Tony Beals}!",
+"top": "Ma {Tony Beals|Tony Beals} diktálja a tempót."
+}
+},
+{
+"sid": "76561198110901062",
+"name": "Pippox",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {Pippox|Pippox}.",
+"start": "A rajtnál: {Pippox|Pippox}.",
+"go": "Elrajtolt: {Pippox|Pippox}!",
+"finish": "Célba ér: {Pippox|Pippox}!",
+"top": "Ma {Pippox|Pippox} diktálja a tempót."
+}
+},
+{
+"sid": "76561199011819634",
+"name": "♿Hunpsyhoo",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {♿Hunpsyhoo|Hun Psy-hoo}.",
+"start": "Rajtra vár: {♿Hunpsyhoo|Hun Psy-hoo}.",
+"go": "Elrajtolt: {♿Hunpsyhoo|Hun Psy-hoo}!",
+"finish": "Célba ér: {♿Hunpsyhoo|Hun Psy-hoo}!",
+"top": "Az első helyen ma: {♿Hunpsyhoo|Hun Psy-hoo}."
+}
+},
+{
+"sid": "76561198182869837",
+"name": "Pee7859",
+"lines": {
+"join": "És most: {Pee7859|Pee}.",
+"start": "A rajtvonalnál áll: {Pee7859|Pee}.",
+"go": "Rajt! Megy {Pee7859|Pee}!",
+"finish": "Célba ér: {Pee7859|Pee}!",
+"top": "Ma {Pee7859|Pee} diktálja a tempót."
+}
+},
+{
+"sid": "76561198756035135",
+"name": "MICHELEMARCHI",
+"lines": {
+"join": "Nézzük: {MICHELEMARCHI|it-IT:Michele Marchi} a gyorsaságin.",
+"start": "A rajtnál: {MICHELEMARCHI|it-IT:Michele Marchi}.",
+"go": "Rajt! Megy {MICHELEMARCHI|it-IT:Michele Marchi}!",
+"finish": "Célba ér: {MICHELEMARCHI|it-IT:Michele Marchi}!",
+"top": "Ma {MICHELEMARCHI|it-IT:Michele Marchi} diktálja a tempót."
+}
+},
+{
+"sid": "76561198174874493",
+"name": "Mushroom-psy",
+"lines": {
+"join": "Itt van {Mushroom-psy|Mushroom Psy}, épp a pályán.",
+"start": "A rajtvonalnál áll: {Mushroom-psy|Mushroom Psy}.",
+"go": "Elrajtolt: {Mushroom-psy|Mushroom Psy}!",
+"finish": "És itt van a célban: {Mushroom-psy|Mushroom Psy}!",
+"top": "A mai megverendő idő tulajdonosa: {Mushroom-psy|Mushroom Psy}."
+}
+},
+{
+"sid": "76561197992453895",
+"name": "Lasco",
+"lines": {
+"join": "Kapcsoljuk: {Lasco|Lasco}.",
+"start": "A rajtnál: {Lasco|Lasco}.",
+"go": "Indul: {Lasco|Lasco}!",
+"finish": "Áthajt a célvonalon: {Lasco|Lasco}!",
+"top": "Az első helyen ma: {Lasco|Lasco}."
+}
+},
+{
+"sid": "76561198017418051",
+"name": "franki",
+"lines": {
+"join": "Nézzük: {franki|franki} a gyorsaságin.",
+"start": "A rajtnál: {franki|franki}.",
+"go": "Elrajtolt: {franki|franki}!",
+"finish": "És itt van a célban: {franki|franki}!",
+"top": "Az első helyen ma: {franki|franki}."
+}
+},
+{
+"sid": "76561198136043920",
+"name": "Szegedi",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {Szegedi|Szegedi}.",
+"start": "A rajtvonalnál áll: {Szegedi|Szegedi}.",
+"go": "Rajt! Megy {Szegedi|Szegedi}!",
+"finish": "Áthajt a célvonalon: {Szegedi|Szegedi}!",
+"top": "A mai megverendő idő tulajdonosa: {Szegedi|Szegedi}."
+}
+},
+{
+"sid": "76561198279114146",
+"name": "Benedetti G.",
+"lines": {
+"join": "Kapcsoljuk: {Benedetti G.|it-IT:Benedetti G.}.",
+"start": "A rajtnál: {Benedetti G.|it-IT:Benedetti G.}.",
+"go": "Rajt! Megy {Benedetti G.|it-IT:Benedetti G.}!",
+"finish": "Célba ér: {Benedetti G.|it-IT:Benedetti G.}!",
+"top": "Az első helyen ma: {Benedetti G.|it-IT:Benedetti G.}."
+}
+},
+{
+"sid": "76561198908391465",
+"name": "Larudo",
+"lines": {
+"join": "És most: {Larudo|Larudo}.",
+"start": "A rajtvonalnál áll: {Larudo|Larudo}.",
+"go": "Rajt! Megy {Larudo|Larudo}!",
+"finish": "Áthajt a célvonalon: {Larudo|Larudo}!",
+"top": "A mai megverendő idő tulajdonosa: {Larudo|Larudo}."
+}
+},
+{
+"sid": "76561198017121850",
+"name": "keitaboo2000",
+"lines": {
+"join": "Itt van {keitaboo2000|keitaboo}, épp a pályán.",
+"start": "A rajtnál: {keitaboo2000|keitaboo}.",
+"go": "Rajt! Megy {keitaboo2000|keitaboo}!",
+"finish": "Célba ér: {keitaboo2000|keitaboo}!",
+"top": "A mai megverendő idő tulajdonosa: {keitaboo2000|keitaboo}."
+}
+},
+{
+"sid": "76561198052984916",
+"name": "falconitage",
+"lines": {
+"join": "És most: {falconitage|falconitage}.",
+"start": "Rajtra vár: {falconitage|falconitage}.",
+"go": "Elrajtolt: {falconitage|falconitage}!",
+"finish": "Célba ér: {falconitage|falconitage}!",
+"top": "Az első helyen ma: {falconitage|falconitage}."
+}
+},
+{
+"sid": "76561198091361530",
+"name": "Suchecki",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {Suchecki|Suchecki}.",
+"start": "A rajtvonalnál áll: {Suchecki|Suchecki}.",
+"go": "Indul: {Suchecki|Suchecki}!",
+"finish": "Áthajt a célvonalon: {Suchecki|Suchecki}!",
+"top": "A mai megverendő idő tulajdonosa: {Suchecki|Suchecki}."
+}
+},
+{
+"sid": "76561197976431657",
+"name": "EL GWAK",
+"lines": {
+"join": "Kapcsoljuk: {EL GWAK|El Gwak}.",
+"start": "Rajtra vár: {EL GWAK|El Gwak}.",
+"go": "Rajt! Megy {EL GWAK|El Gwak}!",
+"finish": "Célba ér: {EL GWAK|El Gwak}!",
+"top": "Ma az élen: {EL GWAK|El Gwak}."
+}
+},
+{
+"sid": "76561198349411368",
+"name": "mitsukan",
+"lines": {
+"join": "Itt van {mitsukan|mitsukan}, épp a pályán.",
+"start": "A rajtvonalnál áll: {mitsukan|mitsukan}.",
+"go": "Rajt! Megy {mitsukan|mitsukan}!",
+"finish": "Áthajt a célvonalon: {mitsukan|mitsukan}!",
+"top": "Ma az élen: {mitsukan|mitsukan}."
+}
+},
+{
+"sid": "76561199018233529",
+"name": "KH",
+"lines": {
+"join": "Nézzük: {KH|K H} a gyorsaságin.",
+"start": "Rajtra vár: {KH|K H}.",
+"go": "Indul: {KH|K H}!",
+"finish": "Áthajt a célvonalon: {KH|K H}!",
+"top": "Ma az élen: {KH|K H}."
+}
+},
+{
+"sid": "76561197973668394",
+"name": "Shafha",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {Shafha|Shafha}.",
+"start": "A rajtvonalnál áll: {Shafha|Shafha}.",
+"go": "Rajt! Megy {Shafha|Shafha}!",
+"finish": "És itt van a célban: {Shafha|Shafha}!",
+"top": "Ma {Shafha|Shafha} diktálja a tempót."
+}
+},
+{
+"sid": "76561198097387868",
+"name": "MorNik_79",
+"lines": {
+"join": "Nézzük: {MorNik_79|Mornik} a gyorsaságin.",
+"start": "A rajtnál: {MorNik_79|Mornik}.",
+"go": "Rajt! Megy {MorNik_79|Mornik}!",
+"finish": "Áthajt a célvonalon: {MorNik_79|Mornik}!",
+"top": "Az első helyen ma: {MorNik_79|Mornik}."
+}
+},
+{
+"sid": "76561199550331745",
+"name": "simonederi1973",
+"lines": {
+"join": "És most: {simonederi1973|it-IT:Simone Deri}.",
+"start": "A rajtnál: {simonederi1973|it-IT:Simone Deri}.",
+"go": "Elrajtolt: {simonederi1973|it-IT:Simone Deri}!",
+"finish": "És itt van a célban: {simonederi1973|it-IT:Simone Deri}!",
+"top": "A mai megverendő idő tulajdonosa: {simonederi1973|it-IT:Simone Deri}."
+}
+},
+{
+"sid": "76561198084268449",
+"name": "Capn Scrub",
+"lines": {
+"join": "Nézzük: {Capn Scrub|Cap'n Scrub} a gyorsaságin.",
+"start": "A rajtvonalnál áll: {Capn Scrub|Cap'n Scrub}.",
+"go": "Elrajtolt: {Capn Scrub|Cap'n Scrub}!",
+"finish": "És itt van a célban: {Capn Scrub|Cap'n Scrub}!",
+"top": "Ma az élen: {Capn Scrub|Cap'n Scrub}."
+}
+},
+{
+"sid": "76561198147042076",
+"name": "Ballaround",
+"lines": {
+"join": "Kapcsoljuk: {Ballaround|Ballaround}.",
+"start": "Rajtra vár: {Ballaround|Ballaround}.",
+"go": "Elrajtolt: {Ballaround|Ballaround}!",
+"finish": "Célba ér: {Ballaround|Ballaround}!",
+"top": "Ma az élen: {Ballaround|Ballaround}."
+}
+},
+{
+"sid": "76561198074699959",
+"name": "Flomarseillai",
+"lines": {
+"join": "Nézzük: {Flomarseillai|fr-FR:Flo Marseillais} a gyorsaságin.",
+"start": "Rajtra vár: {Flomarseillai|fr-FR:Flo Marseillais}.",
+"go": "Indul: {Flomarseillai|fr-FR:Flo Marseillais}!",
+"finish": "És itt van a célban: {Flomarseillai|fr-FR:Flo Marseillais}!",
+"top": "Ma az élen: {Flomarseillai|fr-FR:Flo Marseillais}."
+}
+},
+{
+"sid": "76561197980831214",
+"name": "Bandit66",
+"lines": {
+"join": "Nézzük: {Bandit66|Bandit} a gyorsaságin.",
+"start": "A rajtnál: {Bandit66|Bandit}.",
+"go": "Indul: {Bandit66|Bandit}!",
+"finish": "Célba ér: {Bandit66|Bandit}!",
+"top": "Az első helyen ma: {Bandit66|Bandit}."
+}
+},
+{
+"sid": "76561199569645681",
+"name": "Kocek1994",
+"lines": {
+"join": "És most: {Kocek1994|Kocek}.",
+"start": "Rajtra vár: {Kocek1994|Kocek}.",
+"go": "Rajt! Megy {Kocek1994|Kocek}!",
+"finish": "Áthajt a célvonalon: {Kocek1994|Kocek}!",
+"top": "A mai megverendő idő tulajdonosa: {Kocek1994|Kocek}."
+}
+},
+{
+"sid": "76561199537380457",
+"name": "toku7523",
+"lines": {
+"join": "És most: {toku7523|toku}.",
+"start": "Rajtra vár: {toku7523|toku}.",
+"go": "Rajt! Megy {toku7523|toku}!",
+"finish": "Áthajt a célvonalon: {toku7523|toku}!",
+"top": "A mai megverendő idő tulajdonosa: {toku7523|toku}."
+}
+},
+{
+"sid": "76561199090476363",
+"name": "AlsaMotorsport68",
+"lines": {
+"join": "Itt van {AlsaMotorsport68|Alsa Motorsport}, épp a pályán.",
+"start": "A rajtvonalnál áll: {AlsaMotorsport68|Alsa Motorsport}.",
+"go": "Elrajtolt: {AlsaMotorsport68|Alsa Motorsport}!",
+"finish": "Áthajt a célvonalon: {AlsaMotorsport68|Alsa Motorsport}!",
+"top": "A mai megverendő idő tulajdonosa: {AlsaMotorsport68|Alsa Motorsport}."
+}
+},
+{
+"sid": "76561198150602470",
+"name": "Rafa Iglesias",
+"lines": {
+"join": "Nézzük: {Rafa Iglesias|es-ES:Rafa Iglesias} a gyorsaságin.",
+"start": "A rajtvonalnál áll: {Rafa Iglesias|es-ES:Rafa Iglesias}.",
+"go": "Elrajtolt: {Rafa Iglesias|es-ES:Rafa Iglesias}!",
+"finish": "Célba ér: {Rafa Iglesias|es-ES:Rafa Iglesias}!",
+"top": "A mai megverendő idő tulajdonosa: {Rafa Iglesias|es-ES:Rafa Iglesias}."
+}
+},
+{
+"sid": "76561198119282322",
+"name": "Alain280",
+"lines": {
+"join": "Kapcsoljuk: {Alain280|Alain}.",
+"start": "A rajtnál: {Alain280|Alain}.",
+"go": "Elrajtolt: {Alain280|Alain}!",
+"finish": "Célba ér: {Alain280|Alain}!",
+"top": "Ma az élen: {Alain280|Alain}."
+}
+},
+{
+"sid": "76561198211450184",
+"name": "ardechois 07",
+"lines": {
+"join": "Kapcsoljuk: {ardechois 07|fr-FR:Ardéchois}.",
+"start": "Rajtra vár: {ardechois 07|fr-FR:Ardéchois}.",
+"go": "Indul: {ardechois 07|fr-FR:Ardéchois}!",
+"finish": "Célba ér: {ardechois 07|fr-FR:Ardéchois}!",
+"top": "Az első helyen ma: {ardechois 07|fr-FR:Ardéchois}."
+}
+},
+{
+"sid": "76561198839834070",
+"name": "SCOMPIGLIO 73",
+"lines": {
+"join": "Nézzük: {SCOMPIGLIO 73|it-IT:Scompiglio} a gyorsaságin.",
+"start": "A rajtnál: {SCOMPIGLIO 73|it-IT:Scompiglio}.",
+"go": "Elrajtolt: {SCOMPIGLIO 73|it-IT:Scompiglio}!",
+"finish": "Áthajt a célvonalon: {SCOMPIGLIO 73|it-IT:Scompiglio}!",
+"top": "A mai megverendő idő tulajdonosa: {SCOMPIGLIO 73|it-IT:Scompiglio}."
+}
+},
+{
+"sid": "76561198962368931",
+"name": "kizaminegi",
+"lines": {
+"join": "És most: {kizaminegi|kizaminegi}.",
+"start": "A rajtnál: {kizaminegi|kizaminegi}.",
+"go": "Indul: {kizaminegi|kizaminegi}!",
+"finish": "És itt van a célban: {kizaminegi|kizaminegi}!",
+"top": "Ma az élen: {kizaminegi|kizaminegi}."
+}
+},
+{
+"sid": "76561198177322594",
+"name": "VendettaHUN",
+"lines": {
+"join": "És most: {VendettaHUN|Vendetta Hun}.",
+"start": "Rajtra vár: {VendettaHUN|Vendetta Hun}.",
+"go": "Indul: {VendettaHUN|Vendetta Hun}!",
+"finish": "Áthajt a célvonalon: {VendettaHUN|Vendetta Hun}!",
+"top": "A mai megverendő idő tulajdonosa: {VendettaHUN|Vendetta Hun}."
+}
+},
+{
+"sid": "76561198889816151",
+"name": "Mirai Asahina",
+"lines": {
+"join": "Nézzük: {Mirai Asahina|Mirai Asahina} a gyorsaságin.",
+"start": "A rajtnál: {Mirai Asahina|Mirai Asahina}.",
+"go": "Elrajtolt: {Mirai Asahina|Mirai Asahina}!",
+"finish": "Célba ér: {Mirai Asahina|Mirai Asahina}!",
+"top": "A mai megverendő idő tulajdonosa: {Mirai Asahina|Mirai Asahina}."
+}
+},
+{
+"sid": "76561198067021989",
+"name": "Curly",
+"lines": {
+"join": "Nézzük: {Curly|Curly} a gyorsaságin.",
+"start": "A rajtnál: {Curly|Curly}.",
+"go": "Indul: {Curly|Curly}!",
+"finish": "És itt van a célban: {Curly|Curly}!",
+"top": "Az első helyen ma: {Curly|Curly}."
+}
+},
+{
+"sid": "76561199815722830",
+"name": "Arnaud21230gt",
+"lines": {
+"join": "Itt van {Arnaud21230gt|fr-FR:Arnaud}, épp a pályán.",
+"start": "A rajtnál: {Arnaud21230gt|fr-FR:Arnaud}.",
+"go": "Indul: {Arnaud21230gt|fr-FR:Arnaud}!",
+"finish": "Áthajt a célvonalon: {Arnaud21230gt|fr-FR:Arnaud}!",
+"top": "A mai megverendő idő tulajdonosa: {Arnaud21230gt|fr-FR:Arnaud}."
+}
+},
+{
+"sid": "76561198123830094",
+"name": "fredericforny",
+"lines": {
+"join": "Itt van {fredericforny|fr-FR:Frédéric Forny}, épp a pályán.",
+"start": "A rajtnál: {fredericforny|fr-FR:Frédéric Forny}.",
+"go": "Rajt! Megy {fredericforny|fr-FR:Frédéric Forny}!",
+"finish": "És itt van a célban: {fredericforny|fr-FR:Frédéric Forny}!",
+"top": "A mai megverendő idő tulajdonosa: {fredericforny|fr-FR:Frédéric Forny}."
+}
+},
+{
+"sid": "76561199290600817",
+"name": "tsuyoshi42jp",
+"lines": {
+"join": "Itt van {tsuyoshi42jp|Tsuyoshi}, épp a pályán.",
+"start": "Rajtra vár: {tsuyoshi42jp|Tsuyoshi}.",
+"go": "Indul: {tsuyoshi42jp|Tsuyoshi}!",
+"finish": "Áthajt a célvonalon: {tsuyoshi42jp|Tsuyoshi}!",
+"top": "Ma az élen: {tsuyoshi42jp|Tsuyoshi}."
+}
+},
+{
+"sid": "76561198152974343",
+"name": "ルカシェンコ",
+"lines": {
+"join": "Kapcsoljuk: {ルカシェンコ|Lukashenko}.",
+"start": "A rajtvonalnál áll: {ルカシェンコ|Lukashenko}.",
+"go": "Elrajtolt: {ルカシェンコ|Lukashenko}!",
+"finish": "És itt van a célban: {ルカシェンコ|Lukashenko}!",
+"top": "Az első helyen ma: {ルカシェンコ|Lukashenko}."
+}
+},
+{
+"sid": "76561199015810978",
+"name": "kazuk0614",
+"lines": {
+"join": "Itt van {kazuk0614|Kazuk}, épp a pályán.",
+"start": "Rajtra vár: {kazuk0614|Kazuk}.",
+"go": "Indul: {kazuk0614|Kazuk}!",
+"finish": "Áthajt a célvonalon: {kazuk0614|Kazuk}!",
+"top": "Ma az élen: {kazuk0614|Kazuk}."
+}
+},
+{
+"sid": "76561199220570647",
+"name": "Frite_Pas_Cuite",
+"lines": {
+"join": "Nézzük: {Frite_Pas_Cuite|fr-FR:Frite Pas Cuite} a gyorsaságin.",
+"start": "Rajtra vár: {Frite_Pas_Cuite|fr-FR:Frite Pas Cuite}.",
+"go": "Indul: {Frite_Pas_Cuite|fr-FR:Frite Pas Cuite}!",
+"finish": "És itt van a célban: {Frite_Pas_Cuite|fr-FR:Frite Pas Cuite}!",
+"top": "A mai megverendő idő tulajdonosa: {Frite_Pas_Cuite|fr-FR:Frite Pas Cuite}."
+}
+},
+{
+"sid": "76561198007388711",
+"name": "PickNickCz",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {PickNickCz|Picknick C Z}.",
+"start": "A rajtvonalnál áll: {PickNickCz|Picknick C Z}.",
+"go": "Rajt! Megy {PickNickCz|Picknick C Z}!",
+"finish": "Célba ér: {PickNickCz|Picknick C Z}!",
+"top": "Ma az élen: {PickNickCz|Picknick C Z}."
+}
+},
+{
+"sid": "76561199082798637",
+"name": "Miguel Carrizo",
+"lines": {
+"join": "Kapcsoljuk: {Miguel Carrizo|Miguel Carrizo}.",
+"start": "A rajtvonalnál áll: {Miguel Carrizo|Miguel Carrizo}.",
+"go": "Elrajtolt: {Miguel Carrizo|Miguel Carrizo}!",
+"finish": "És itt van a célban: {Miguel Carrizo|Miguel Carrizo}!",
+"top": "A mai megverendő idő tulajdonosa: {Miguel Carrizo|Miguel Carrizo}."
+}
+},
+{
+"sid": "76561198037687210",
+"name": "Kaldorgreith",
+"lines": {
+"join": "Kapcsoljuk: {Kaldorgreith|Kaldorgreith}.",
+"start": "A rajtvonalnál áll: {Kaldorgreith|Kaldorgreith}.",
+"go": "Rajt! Megy {Kaldorgreith|Kaldorgreith}!",
+"finish": "Áthajt a célvonalon: {Kaldorgreith|Kaldorgreith}!",
+"top": "Az első helyen ma: {Kaldorgreith|Kaldorgreith}."
+}
+},
+{
+"sid": "76561199798468113",
+"name": "Fredostyle",
+"lines": {
+"join": "Itt van {Fredostyle|Fredostyle}, épp a pályán.",
+"start": "Rajtra vár: {Fredostyle|Fredostyle}.",
+"go": "Rajt! Megy {Fredostyle|Fredostyle}!",
+"finish": "Célba ér: {Fredostyle|Fredostyle}!",
+"top": "A mai megverendő idő tulajdonosa: {Fredostyle|Fredostyle}."
+}
+},
+{
+"sid": "76561197986305721",
+"name": "mine",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {mine|mine}.",
+"start": "Rajtra vár: {mine|mine}.",
+"go": "Rajt! Megy {mine|mine}!",
+"finish": "Áthajt a célvonalon: {mine|mine}!",
+"top": "Ma az élen: {mine|mine}."
+}
+},
+{
+"sid": "76561198336604341",
+"name": "alliper",
+"lines": {
+"join": "És most: {alliper|alliper}.",
+"start": "A rajtnál: {alliper|alliper}.",
+"go": "Elrajtolt: {alliper|alliper}!",
+"finish": "Célba ér: {alliper|alliper}!",
+"top": "Ma {alliper|alliper} diktálja a tempót."
+}
+},
+{
+"sid": "76561199785424689",
+"name": "Colt Seavers",
+"lines": {
+"join": "Nézzük: {Colt Seavers|Colt Seavers} a gyorsaságin.",
+"start": "A rajtvonalnál áll: {Colt Seavers|Colt Seavers}.",
+"go": "Elrajtolt: {Colt Seavers|Colt Seavers}!",
+"finish": "Áthajt a célvonalon: {Colt Seavers|Colt Seavers}!",
+"top": "A mai megverendő idő tulajdonosa: {Colt Seavers|Colt Seavers}."
+}
+},
+{
+"sid": "76561199260731196",
+"name": "river_DAMAS",
+"lines": {
+"join": "Nézzük: {river_DAMAS|River Damas} a gyorsaságin.",
+"start": "Rajtra vár: {river_DAMAS|River Damas}.",
+"go": "Elrajtolt: {river_DAMAS|River Damas}!",
+"finish": "És itt van a célban: {river_DAMAS|River Damas}!",
+"top": "Az első helyen ma: {river_DAMAS|River Damas}."
+}
+},
+{
+"sid": "76561198684537511",
+"name": "Loic07",
+"lines": {
+"join": "Nézzük: {Loic07|Loic} a gyorsaságin.",
+"start": "Rajtra vár: {Loic07|Loic}.",
+"go": "Rajt! Megy {Loic07|Loic}!",
+"finish": "Áthajt a célvonalon: {Loic07|Loic}!",
+"top": "Az első helyen ma: {Loic07|Loic}."
+}
+},
+{
+"sid": "76561199846085795",
+"name": "Lucasac84",
+"lines": {
+"join": "Itt van {Lucasac84|Lucasac}, épp a pályán.",
+"start": "A rajtvonalnál áll: {Lucasac84|Lucasac}.",
+"go": "Elrajtolt: {Lucasac84|Lucasac}!",
+"finish": "Célba ér: {Lucasac84|Lucasac}!",
+"top": "Ma az élen: {Lucasac84|Lucasac}."
+}
+},
+{
+"sid": "76561198344878853",
+"name": "ikemo10",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {ikemo10|ikemo}.",
+"start": "Rajtra vár: {ikemo10|ikemo}.",
+"go": "Elrajtolt: {ikemo10|ikemo}!",
+"finish": "Célba ér: {ikemo10|ikemo}!",
+"top": "Ma {ikemo10|ikemo} diktálja a tempót."
+}
+},
+{
+"sid": "76561199236447974",
+"name": "mario_randria",
+"lines": {
+"join": "És most: {mario_randria|Mario Randria}.",
+"start": "A rajtnál: {mario_randria|Mario Randria}.",
+"go": "Indul: {mario_randria|Mario Randria}!",
+"finish": "És itt van a célban: {mario_randria|Mario Randria}!",
+"top": "A mai megverendő idő tulajdonosa: {mario_randria|Mario Randria}."
+}
+},
+{
+"sid": "76561198193473151",
+"name": "abater1994",
+"lines": {
+"join": "Nézzük: {abater1994|abater} a gyorsaságin.",
+"start": "Rajtra vár: {abater1994|abater}.",
+"go": "Elrajtolt: {abater1994|abater}!",
+"finish": "Célba ér: {abater1994|abater}!",
+"top": "Ma az élen: {abater1994|abater}."
+}
+},
+{
+"sid": "76561198273731096",
+"name": "funcycar",
+"lines": {
+"join": "Itt van {funcycar|Funky Car}, épp a pályán.",
+"start": "Rajtra vár: {funcycar|Funky Car}.",
+"go": "Rajt! Megy {funcycar|Funky Car}!",
+"finish": "Áthajt a célvonalon: {funcycar|Funky Car}!",
+"top": "A mai megverendő idő tulajdonosa: {funcycar|Funky Car}."
+}
+},
+{
+"sid": "76561198002295454",
+"name": "Claude Roazhons",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {Claude Roazhons|fr-FR:Claude Roazhons}.",
+"start": "A rajtnál: {Claude Roazhons|fr-FR:Claude Roazhons}.",
+"go": "Indul: {Claude Roazhons|fr-FR:Claude Roazhons}!",
+"finish": "És itt van a célban: {Claude Roazhons|fr-FR:Claude Roazhons}!",
+"top": "Ma {Claude Roazhons|fr-FR:Claude Roazhons} diktálja a tempót."
+}
+},
+{
+"sid": "76561198076227467",
+"name": "Simty [FR]",
+"lines": {
+"join": "És most: {Simty [FR]|Simty}.",
+"start": "A rajtvonalnál áll: {Simty [FR]|Simty}.",
+"go": "Elrajtolt: {Simty [FR]|Simty}!",
+"finish": "Célba ér: {Simty [FR]|Simty}!",
+"top": "Ma {Simty [FR]|Simty} diktálja a tempót."
+}
+},
+{
+"sid": "76561199065298039",
+"name": "Demegolfemente",
+"lines": {
+"join": "Itt van {Demegolfemente|it-IT:Demegolfemente}, épp a pályán.",
+"start": "A rajtnál: {Demegolfemente|it-IT:Demegolfemente}.",
+"go": "Elrajtolt: {Demegolfemente|it-IT:Demegolfemente}!",
+"finish": "Áthajt a célvonalon: {Demegolfemente|it-IT:Demegolfemente}!",
+"top": "A mai megverendő idő tulajdonosa: {Demegolfemente|it-IT:Demegolfemente}."
+}
+},
+{
+"sid": "76561199848400970",
+"name": "Rehakcsabi",
+"lines": {
+"join": "Nézzük: {Rehakcsabi|hu-HU:Rehák Csabi} a gyorsaságin.",
+"start": "Rajtra vár: {Rehakcsabi|hu-HU:Rehák Csabi}.",
+"go": "Indul: {Rehakcsabi|hu-HU:Rehák Csabi}!",
+"finish": "És itt van a célban: {Rehakcsabi|hu-HU:Rehák Csabi}!",
+"top": "Ma {Rehakcsabi|hu-HU:Rehák Csabi} diktálja a tempót."
+}
+},
+{
+"sid": "76561199043971575",
+"name": "Thesamurai761",
+"lines": {
+"join": "Itt van {Thesamurai761|The Samurai}, épp a pályán.",
+"start": "A rajtnál: {Thesamurai761|The Samurai}.",
+"go": "Indul: {Thesamurai761|The Samurai}!",
+"finish": "Áthajt a célvonalon: {Thesamurai761|The Samurai}!",
+"top": "Az első helyen ma: {Thesamurai761|The Samurai}."
+}
+},
+{
+"sid": "76561198011517644",
+"name": "Pier Luigi Alessio",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {Pier Luigi Alessio|it-IT:Pier Luigi Alessio}.",
+"start": "Rajtra vár: {Pier Luigi Alessio|it-IT:Pier Luigi Alessio}.",
+"go": "Elrajtolt: {Pier Luigi Alessio|it-IT:Pier Luigi Alessio}!",
+"finish": "Áthajt a célvonalon: {Pier Luigi Alessio|it-IT:Pier Luigi Alessio}!",
+"top": "Ma az élen: {Pier Luigi Alessio|it-IT:Pier Luigi Alessio}."
+}
+},
+{
+"sid": "76561198453206157",
+"name": "Solid",
+"lines": {
+"join": "Kapcsoljuk: {Solid|Solid}.",
+"start": "A rajtvonalnál áll: {Solid|Solid}.",
+"go": "Elrajtolt: {Solid|Solid}!",
+"finish": "Áthajt a célvonalon: {Solid|Solid}!",
+"top": "A mai megverendő idő tulajdonosa: {Solid|Solid}."
+}
+},
+{
+"sid": "76561198732222121",
+"name": "Rescat18",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {Rescat18|Rescat}.",
+"start": "A rajtvonalnál áll: {Rescat18|Rescat}.",
+"go": "Rajt! Megy {Rescat18|Rescat}!",
+"finish": "Áthajt a célvonalon: {Rescat18|Rescat}!",
+"top": "A mai megverendő idő tulajdonosa: {Rescat18|Rescat}."
+}
+},
+{
+"sid": "76561199814494468",
+"name": "FAB1402[FR]",
+"lines": {
+"join": "És most: {FAB1402[FR]|Fab}.",
+"start": "A rajtvonalnál áll: {FAB1402[FR]|Fab}.",
+"go": "Elrajtolt: {FAB1402[FR]|Fab}!",
+"finish": "Áthajt a célvonalon: {FAB1402[FR]|Fab}!",
+"top": "Ma {FAB1402[FR]|Fab} diktálja a tempót."
+}
+},
+{
+"sid": "76561198453152008",
+"name": "andershaheim",
+"lines": {
+"join": "Nézzük: {andershaheim|Anders Haheim} a gyorsaságin.",
+"start": "Rajtra vár: {andershaheim|Anders Haheim}.",
+"go": "Elrajtolt: {andershaheim|Anders Haheim}!",
+"finish": "Célba ér: {andershaheim|Anders Haheim}!",
+"top": "Ma {andershaheim|Anders Haheim} diktálja a tempót."
+}
+},
+{
+"sid": "76561199046629787",
+"name": "canter10",
+"lines": {
+"join": "Itt van {canter10|canter}, épp a pályán.",
+"start": "A rajtvonalnál áll: {canter10|canter}.",
+"go": "Elrajtolt: {canter10|canter}!",
+"finish": "És itt van a célban: {canter10|canter}!",
+"top": "A mai megverendő idő tulajdonosa: {canter10|canter}."
+}
+},
+{
+"sid": "76561198744273889",
+"name": "GUSMAN69",
+"lines": {
+"join": "És most: {GUSMAN69|Gusman}.",
+"start": "Rajtra vár: {GUSMAN69|Gusman}.",
+"go": "Rajt! Megy {GUSMAN69|Gusman}!",
+"finish": "És itt van a célban: {GUSMAN69|Gusman}!",
+"top": "Ma az élen: {GUSMAN69|Gusman}."
+}
+},
+{
+"sid": "76561198067813304",
+"name": "StomiGee",
+"lines": {
+"join": "És most: {StomiGee|Stomi Gee}.",
+"start": "A rajtvonalnál áll: {StomiGee|Stomi Gee}.",
+"go": "Indul: {StomiGee|Stomi Gee}!",
+"finish": "Áthajt a célvonalon: {StomiGee|Stomi Gee}!",
+"top": "Ma az élen: {StomiGee|Stomi Gee}."
+}
+},
+{
+"sid": "76561198869522121",
+"name": "veloce71",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {veloce71|veloce}.",
+"start": "A rajtvonalnál áll: {veloce71|veloce}.",
+"go": "Rajt! Megy {veloce71|veloce}!",
+"finish": "Áthajt a célvonalon: {veloce71|veloce}!",
+"top": "A mai megverendő idő tulajdonosa: {veloce71|veloce}."
+}
+},
+{
+"sid": "76561199484313082",
+"name": "D. Iozzi",
+"lines": {
+"join": "Nézzük: {D. Iozzi|it-IT:D Iozzi} a gyorsaságin.",
+"start": "Rajtra vár: {D. Iozzi|it-IT:D Iozzi}.",
+"go": "Rajt! Megy {D. Iozzi|it-IT:D Iozzi}!",
+"finish": "Célba ér: {D. Iozzi|it-IT:D Iozzi}!",
+"top": "Ma {D. Iozzi|it-IT:D Iozzi} diktálja a tempót."
+}
+},
+{
+"sid": "76561198050053425",
+"name": "OctopuSofi",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {OctopuSofi|Octopu Sofi}.",
+"start": "A rajtvonalnál áll: {OctopuSofi|Octopu Sofi}.",
+"go": "Rajt! Megy {OctopuSofi|Octopu Sofi}!",
+"finish": "Áthajt a célvonalon: {OctopuSofi|Octopu Sofi}!",
+"top": "Az első helyen ma: {OctopuSofi|Octopu Sofi}."
+}
+},
+{
+"sid": "76561199864551685",
+"name": "David Glr",
+"lines": {
+"join": "És most: {David Glr|David G L R}.",
+"start": "A rajtvonalnál áll: {David Glr|David G L R}.",
+"go": "Elrajtolt: {David Glr|David G L R}!",
+"finish": "Áthajt a célvonalon: {David Glr|David G L R}!",
+"top": "A mai megverendő idő tulajdonosa: {David Glr|David G L R}."
+}
+},
+{
+"sid": "76561198967297681",
+"name": "AtteszOne",
+"lines": {
+"join": "És most: {AtteszOne|Attesz One}.",
+"start": "A rajtnál: {AtteszOne|Attesz One}.",
+"go": "Indul: {AtteszOne|Attesz One}!",
+"finish": "Áthajt a célvonalon: {AtteszOne|Attesz One}!",
+"top": "A mai megverendő idő tulajdonosa: {AtteszOne|Attesz One}."
+}
+},
+{
+"sid": "76561199164078554",
+"name": "Shukugawa_firefly",
+"lines": {
+"join": "Kapcsoljuk: {Shukugawa_firefly|Shukugawa Firefly}.",
+"start": "A rajtvonalnál áll: {Shukugawa_firefly|Shukugawa Firefly}.",
+"go": "Elrajtolt: {Shukugawa_firefly|Shukugawa Firefly}!",
+"finish": "És itt van a célban: {Shukugawa_firefly|Shukugawa Firefly}!",
+"top": "Ma {Shukugawa_firefly|Shukugawa Firefly} diktálja a tempót."
+}
+},
+{
+"sid": "76561199526817737",
+"name": "Gianluca Cavinato",
+"lines": {
+"join": "És most: {Gianluca Cavinato|it-IT:Gianluca Cavinato}.",
+"start": "A rajtvonalnál áll: {Gianluca Cavinato|it-IT:Gianluca Cavinato}.",
+"go": "Elrajtolt: {Gianluca Cavinato|it-IT:Gianluca Cavinato}!",
+"finish": "Áthajt a célvonalon: {Gianluca Cavinato|it-IT:Gianluca Cavinato}!",
+"top": "Ma {Gianluca Cavinato|it-IT:Gianluca Cavinato} diktálja a tempót."
+}
+},
+{
+"sid": "76561198340076881",
+"name": "ringo120",
+"lines": {
+"join": "Nézzük: {ringo120|ringo} a gyorsaságin.",
+"start": "A rajtnál: {ringo120|ringo}.",
+"go": "Elrajtolt: {ringo120|ringo}!",
+"finish": "És itt van a célban: {ringo120|ringo}!",
+"top": "Ma {ringo120|ringo} diktálja a tempót."
+}
+},
+{
+"sid": "76561198339110912",
+"name": "Stiffl Tamás",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {Stiffl Tamás|Stiffl Tamás}.",
+"start": "A rajtvonalnál áll: {Stiffl Tamás|Stiffl Tamás}.",
+"go": "Indul: {Stiffl Tamás|Stiffl Tamás}!",
+"finish": "És itt van a célban: {Stiffl Tamás|Stiffl Tamás}!",
+"top": "Ma {Stiffl Tamás|Stiffl Tamás} diktálja a tempót."
+}
+},
+{
+"sid": "76561199853815076",
+"name": "tristan renaudot",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {tristan renaudot|fr-FR:Tristan Renaudot}.",
+"start": "A rajtvonalnál áll: {tristan renaudot|fr-FR:Tristan Renaudot}.",
+"go": "Rajt! Megy {tristan renaudot|fr-FR:Tristan Renaudot}!",
+"finish": "Áthajt a célvonalon: {tristan renaudot|fr-FR:Tristan Renaudot}!",
+"top": "Az első helyen ma: {tristan renaudot|fr-FR:Tristan Renaudot}."
+}
+},
+{
+"sid": "76561198759574070",
+"name": "Porsche 997 C4S",
+"lines": {
+"join": "És most: {Porsche 997 C4S|Porsche nine nine seven}.",
+"start": "A rajtnál: {Porsche 997 C4S|Porsche nine nine seven}.",
+"go": "Indul: {Porsche 997 C4S|Porsche nine nine seven}!",
+"finish": "Áthajt a célvonalon: {Porsche 997 C4S|Porsche nine nine seven}!",
+"top": "Az első helyen ma: {Porsche 997 C4S|Porsche nine nine seven}."
+}
+},
+{
+"sid": "76561197999744192",
+"name": "Casa_12",
+"lines": {
+"join": "Kapcsoljuk: {Casa_12|Casa}.",
+"start": "A rajtvonalnál áll: {Casa_12|Casa}.",
+"go": "Indul: {Casa_12|Casa}!",
+"finish": "És itt van a célban: {Casa_12|Casa}!",
+"top": "Az első helyen ma: {Casa_12|Casa}."
+}
+},
+{
+"sid": "76561199822691875",
+"name": "bibazzo2015",
+"lines": {
+"join": "Nézzük: {bibazzo2015|bibazzo} a gyorsaságin.",
+"start": "A rajtnál: {bibazzo2015|bibazzo}.",
+"go": "Indul: {bibazzo2015|bibazzo}!",
+"finish": "Célba ér: {bibazzo2015|bibazzo}!",
+"top": "A mai megverendő idő tulajdonosa: {bibazzo2015|bibazzo}."
+}
+},
+{
+"sid": "76561198217948633",
+"name": "denir.pacin.brand",
+"lines": {
+"join": "És most: {denir.pacin.brand|Denir Pacin Brand}.",
+"start": "Rajtra vár: {denir.pacin.brand|Denir Pacin Brand}.",
+"go": "Elrajtolt: {denir.pacin.brand|Denir Pacin Brand}!",
+"finish": "Áthajt a célvonalon: {denir.pacin.brand|Denir Pacin Brand}!",
+"top": "A mai megverendő idő tulajdonosa: {denir.pacin.brand|Denir Pacin Brand}."
+}
+},
+{
+"sid": "76561198813532169",
+"name": "sousajoaov",
+"lines": {
+"join": "És most: {sousajoaov|pt-PT:Sousa João}.",
+"start": "A rajtnál: {sousajoaov|pt-PT:Sousa João}.",
+"go": "Rajt! Megy {sousajoaov|pt-PT:Sousa João}!",
+"finish": "Célba ér: {sousajoaov|pt-PT:Sousa João}!",
+"top": "Ma {sousajoaov|pt-PT:Sousa João} diktálja a tempót."
+}
+},
+{
+"sid": "76561199037268319",
+"name": "K.Krisztián",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {K.Krisztián|K Krisztián}.",
+"start": "A rajtnál: {K.Krisztián|K Krisztián}.",
+"go": "Rajt! Megy {K.Krisztián|K Krisztián}!",
+"finish": "Áthajt a célvonalon: {K.Krisztián|K Krisztián}!",
+"top": "A mai megverendő idő tulajdonosa: {K.Krisztián|K Krisztián}."
+}
+},
+{
+"sid": "76561197982218656",
+"name": "Bughuul",
+"lines": {
+"join": "Nézzük: {Bughuul|Bughuul} a gyorsaságin.",
+"start": "A rajtnál: {Bughuul|Bughuul}.",
+"go": "Rajt! Megy {Bughuul|Bughuul}!",
+"finish": "És itt van a célban: {Bughuul|Bughuul}!",
+"top": "Ma {Bughuul|Bughuul} diktálja a tempót."
+}
+},
+{
+"sid": "76561199040019799",
+"name": "mityazzz",
+"lines": {
+"join": "Kapcsoljuk: {mityazzz|Mitya}.",
+"start": "Rajtra vár: {mityazzz|Mitya}.",
+"go": "Rajt! Megy {mityazzz|Mitya}!",
+"finish": "Áthajt a célvonalon: {mityazzz|Mitya}!",
+"top": "Az első helyen ma: {mityazzz|Mitya}."
+}
+},
+{
+"sid": "76561199603789512",
+"name": "tyuo100pcg",
+"lines": {
+"join": "És most: {tyuo100pcg|Chuo}.",
+"start": "A rajtnál: {tyuo100pcg|Chuo}.",
+"go": "Rajt! Megy {tyuo100pcg|Chuo}!",
+"finish": "Áthajt a célvonalon: {tyuo100pcg|Chuo}!",
+"top": "A mai megverendő idő tulajdonosa: {tyuo100pcg|Chuo}."
+}
+},
+{
+"sid": "76561198056287429",
+"name": "Flyman_hm_1225",
+"lines": {
+"join": "Nézzük: {Flyman_hm_1225|Flyman} a gyorsaságin.",
+"start": "Rajtra vár: {Flyman_hm_1225|Flyman}.",
+"go": "Elrajtolt: {Flyman_hm_1225|Flyman}!",
+"finish": "Áthajt a célvonalon: {Flyman_hm_1225|Flyman}!",
+"top": "Ma {Flyman_hm_1225|Flyman} diktálja a tempót."
+}
+},
+{
+"sid": "76561198124568243",
+"name": "[CQS] totti66",
+"lines": {
+"join": "Itt van {[CQS] totti66|Totti}, épp a pályán.",
+"start": "Rajtra vár: {[CQS] totti66|Totti}.",
+"go": "Indul: {[CQS] totti66|Totti}!",
+"finish": "Célba ér: {[CQS] totti66|Totti}!",
+"top": "Az első helyen ma: {[CQS] totti66|Totti}."
+}
+},
+{
+"sid": "76561198283957536",
+"name": "ptilouis46",
+"lines": {
+"join": "Itt van {ptilouis46|fr-FR:P'tit Louis}, épp a pályán.",
+"start": "A rajtnál: {ptilouis46|fr-FR:P'tit Louis}.",
+"go": "Rajt! Megy {ptilouis46|fr-FR:P'tit Louis}!",
+"finish": "Áthajt a célvonalon: {ptilouis46|fr-FR:P'tit Louis}!",
+"top": "Ma {ptilouis46|fr-FR:P'tit Louis} diktálja a tempót."
+}
+},
+{
+"sid": "76561198312273324",
+"name": "byouteki",
+"lines": {
+"join": "És most: {byouteki|byouteki}.",
+"start": "Rajtra vár: {byouteki|byouteki}.",
+"go": "Rajt! Megy {byouteki|byouteki}!",
+"finish": "Célba ér: {byouteki|byouteki}!",
+"top": "Ma az élen: {byouteki|byouteki}."
+}
+},
+{
+"sid": "76561197970976147",
+"name": "xxjeanxx",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {xxjeanxx|fr-FR:Jean}.",
+"start": "A rajtnál: {xxjeanxx|fr-FR:Jean}.",
+"go": "Indul: {xxjeanxx|fr-FR:Jean}!",
+"finish": "Áthajt a célvonalon: {xxjeanxx|fr-FR:Jean}!",
+"top": "Az első helyen ma: {xxjeanxx|fr-FR:Jean}."
+}
+},
+{
+"sid": "76561198142608012",
+"name": "frattivo",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {frattivo|frattivo}.",
+"start": "A rajtvonalnál áll: {frattivo|frattivo}.",
+"go": "Indul: {frattivo|frattivo}!",
+"finish": "Áthajt a célvonalon: {frattivo|frattivo}!",
+"top": "Ma az élen: {frattivo|frattivo}."
+}
+},
+{
+"sid": "76561197995425066",
+"name": "George OSARU",
+"lines": {
+"join": "Itt van {George OSARU|George Osaru}, épp a pályán.",
+"start": "Rajtra vár: {George OSARU|George Osaru}.",
+"go": "Indul: {George OSARU|George Osaru}!",
+"finish": "És itt van a célban: {George OSARU|George Osaru}!",
+"top": "A mai megverendő idő tulajdonosa: {George OSARU|George Osaru}."
+}
+},
+{
+"sid": "76561199107856186",
+"name": "haru.kuma",
+"lines": {
+"join": "Itt van {haru.kuma|Haru Kuma}, épp a pályán.",
+"start": "A rajtnál: {haru.kuma|Haru Kuma}.",
+"go": "Indul: {haru.kuma|Haru Kuma}!",
+"finish": "És itt van a célban: {haru.kuma|Haru Kuma}!",
+"top": "Ma {haru.kuma|Haru Kuma} diktálja a tempót."
+}
+},
+{
+"sid": "76561198008256482",
+"name": "j.teoule",
+"lines": {
+"join": "Nézzük: {j.teoule|fr-FR:J. Téoule} a gyorsaságin.",
+"start": "Rajtra vár: {j.teoule|fr-FR:J. Téoule}.",
+"go": "Rajt! Megy {j.teoule|fr-FR:J. Téoule}!",
+"finish": "És itt van a célban: {j.teoule|fr-FR:J. Téoule}!",
+"top": "Az első helyen ma: {j.teoule|fr-FR:J. Téoule}."
+}
+},
+{
+"sid": "76561197997417563",
+"name": "Applemint",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {Applemint|Applemint}.",
+"start": "A rajtnál: {Applemint|Applemint}.",
+"go": "Indul: {Applemint|Applemint}!",
+"finish": "Áthajt a célvonalon: {Applemint|Applemint}!",
+"top": "Ma az élen: {Applemint|Applemint}."
+}
+},
+{
+"sid": "76561198845315241",
+"name": "Facu",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {Facu|Facu}.",
+"start": "A rajtnál: {Facu|Facu}.",
+"go": "Rajt! Megy {Facu|Facu}!",
+"finish": "Áthajt a célvonalon: {Facu|Facu}!",
+"top": "Ma {Facu|Facu} diktálja a tempót."
+}
+},
+{
+"sid": "76561199493788606",
+"name": "Samuele Paterni",
+"lines": {
+"join": "Kapcsoljuk: {Samuele Paterni|it-IT:Samuele Paterni}.",
+"start": "Rajtra vár: {Samuele Paterni|it-IT:Samuele Paterni}.",
+"go": "Rajt! Megy {Samuele Paterni|it-IT:Samuele Paterni}!",
+"finish": "Áthajt a célvonalon: {Samuele Paterni|it-IT:Samuele Paterni}!",
+"top": "A mai megverendő idő tulajdonosa: {Samuele Paterni|it-IT:Samuele Paterni}."
+}
+},
+{
+"sid": "76561199152430151",
+"name": "tndk",
+"lines": {
+"join": "És most: {tndk|T N D K}.",
+"start": "A rajtnál: {tndk|T N D K}.",
+"go": "Elrajtolt: {tndk|T N D K}!",
+"finish": "Áthajt a célvonalon: {tndk|T N D K}!",
+"top": "Ma az élen: {tndk|T N D K}."
+}
+},
+{
+"sid": "76561197994230237",
+"name": "Sanyi6488",
+"lines": {
+"join": "Kapcsoljuk: {Sanyi6488|Sanyi}.",
+"start": "A rajtnál: {Sanyi6488|Sanyi}.",
+"go": "Indul: {Sanyi6488|Sanyi}!",
+"finish": "Áthajt a célvonalon: {Sanyi6488|Sanyi}!",
+"top": "Ma {Sanyi6488|Sanyi} diktálja a tempót."
+}
+},
+{
+"sid": "76561198905641376",
+"name": "Wolf24h",
+"lines": {
+"join": "Itt van {Wolf24h|Wolf}, épp a pályán.",
+"start": "A rajtvonalnál áll: {Wolf24h|Wolf}.",
+"go": "Elrajtolt: {Wolf24h|Wolf}!",
+"finish": "Áthajt a célvonalon: {Wolf24h|Wolf}!",
+"top": "A mai megverendő idő tulajdonosa: {Wolf24h|Wolf}."
+}
+},
+{
+"sid": "76561198119765996",
+"name": "cactus_s",
+"lines": {
+"join": "Itt van {cactus_s|cactus S}, épp a pályán.",
+"start": "Rajtra vár: {cactus_s|cactus S}.",
+"go": "Elrajtolt: {cactus_s|cactus S}!",
+"finish": "Áthajt a célvonalon: {cactus_s|cactus S}!",
+"top": "A mai megverendő idő tulajdonosa: {cactus_s|cactus S}."
+}
+},
+{
+"sid": "76561198231637856",
+"name": "Felipe Matta",
+"lines": {
+"join": "Itt van {Felipe Matta|Felipe Matta}, épp a pályán.",
+"start": "Rajtra vár: {Felipe Matta|Felipe Matta}.",
+"go": "Rajt! Megy {Felipe Matta|Felipe Matta}!",
+"finish": "És itt van a célban: {Felipe Matta|Felipe Matta}!",
+"top": "Az első helyen ma: {Felipe Matta|Felipe Matta}."
+}
+},
+{
+"sid": "76561199683551902",
+"name": "Austig",
+"lines": {
+"join": "Nézzük: {Austig|Austig} a gyorsaságin.",
+"start": "A rajtnál: {Austig|Austig}.",
+"go": "Indul: {Austig|Austig}!",
+"finish": "És itt van a célban: {Austig|Austig}!",
+"top": "A mai megverendő idő tulajdonosa: {Austig|Austig}."
+}
+},
+{
+"sid": "76561198118786420",
+"name": "kregs77",
+"lines": {
+"join": "És most: {kregs77|kregs}.",
+"start": "A rajtnál: {kregs77|kregs}.",
+"go": "Indul: {kregs77|kregs}!",
+"finish": "És itt van a célban: {kregs77|kregs}!",
+"top": "Ma {kregs77|kregs} diktálja a tempót."
+}
+},
+{
+"sid": "76561198135845572",
+"name": "Kadra",
+"lines": {
+"join": "És most: {Kadra|Kadra}.",
+"start": "A rajtnál: {Kadra|Kadra}.",
+"go": "Rajt! Megy {Kadra|Kadra}!",
+"finish": "Célba ér: {Kadra|Kadra}!",
+"top": "Ma az élen: {Kadra|Kadra}."
+}
+},
+{
+"sid": "76561199202549369",
+"name": "Sousa_x69",
+"lines": {
+"join": "Kapcsoljuk: {Sousa_x69|pt-PT:Sousa}.",
+"start": "A rajtvonalnál áll: {Sousa_x69|pt-PT:Sousa}.",
+"go": "Indul: {Sousa_x69|pt-PT:Sousa}!",
+"finish": "Célba ér: {Sousa_x69|pt-PT:Sousa}!",
+"top": "A mai megverendő idő tulajdonosa: {Sousa_x69|pt-PT:Sousa}."
+}
+},
+{
+"sid": "76561198083587249",
+"name": "pierre",
+"lines": {
+"join": "És most: {pierre|pierre}.",
+"start": "A rajtnál: {pierre|pierre}.",
+"go": "Rajt! Megy {pierre|pierre}!",
+"finish": "Célba ér: {pierre|pierre}!",
+"top": "Ma az élen: {pierre|pierre}."
+}
+},
+{
+"sid": "76561197973389045",
+"name": "[NTF]Angecris",
+"lines": {
+"join": "És most: {[NTF]Angecris|Angecris}.",
+"start": "A rajtvonalnál áll: {[NTF]Angecris|Angecris}.",
+"go": "Rajt! Megy {[NTF]Angecris|Angecris}!",
+"finish": "És itt van a célban: {[NTF]Angecris|Angecris}!",
+"top": "Ma az élen: {[NTF]Angecris|Angecris}."
+}
+},
+{
+"sid": "76561198255340896",
+"name": "StrandedComrade",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {StrandedComrade|Stranded Comrade}.",
+"start": "A rajtnál: {StrandedComrade|Stranded Comrade}.",
+"go": "Indul: {StrandedComrade|Stranded Comrade}!",
+"finish": "És itt van a célban: {StrandedComrade|Stranded Comrade}!",
+"top": "A mai megverendő idő tulajdonosa: {StrandedComrade|Stranded Comrade}."
+}
+},
+{
+"sid": "76561198045193055",
+"name": "KONI",
+"lines": {
+"join": "Nézzük: {KONI|Koni} a gyorsaságin.",
+"start": "A rajtnál: {KONI|Koni}.",
+"go": "Rajt! Megy {KONI|Koni}!",
+"finish": "Áthajt a célvonalon: {KONI|Koni}!",
+"top": "Ma {KONI|Koni} diktálja a tempót."
+}
+},
+{
+"sid": "76561197997446465",
+"name": "lamaug",
+"lines": {
+"join": "Itt van {lamaug|lamaug}, épp a pályán.",
+"start": "Rajtra vár: {lamaug|lamaug}.",
+"go": "Rajt! Megy {lamaug|lamaug}!",
+"finish": "És itt van a célban: {lamaug|lamaug}!",
+"top": "Ma {lamaug|lamaug} diktálja a tempót."
+}
+},
+{
+"sid": "76561198050574330",
+"name": "JeanQuille",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {JeanQuille|fr-FR:Jean Quille}.",
+"start": "A rajtvonalnál áll: {JeanQuille|fr-FR:Jean Quille}.",
+"go": "Rajt! Megy {JeanQuille|fr-FR:Jean Quille}!",
+"finish": "És itt van a célban: {JeanQuille|fr-FR:Jean Quille}!",
+"top": "Az első helyen ma: {JeanQuille|fr-FR:Jean Quille}."
+}
+},
+{
+"sid": "76561197979265491",
+"name": "Fredo Vr 37",
+"lines": {
+"join": "Itt van {Fredo Vr 37|Fredo V R}, épp a pályán.",
+"start": "A rajtnál: {Fredo Vr 37|Fredo V R}.",
+"go": "Indul: {Fredo Vr 37|Fredo V R}!",
+"finish": "És itt van a célban: {Fredo Vr 37|Fredo V R}!",
+"top": "Ma az élen: {Fredo Vr 37|Fredo V R}."
+}
+},
+{
+"sid": "76561197992473108",
+"name": "mathonet.oli",
+"lines": {
+"join": "Itt van {mathonet.oli|fr-FR:Oli Mathonet}, épp a pályán.",
+"start": "A rajtnál: {mathonet.oli|fr-FR:Oli Mathonet}.",
+"go": "Elrajtolt: {mathonet.oli|fr-FR:Oli Mathonet}!",
+"finish": "És itt van a célban: {mathonet.oli|fr-FR:Oli Mathonet}!",
+"top": "Ma az élen: {mathonet.oli|fr-FR:Oli Mathonet}."
+}
+},
+{
+"sid": "76561198039505863",
+"name": "Greendragon",
+"lines": {
+"join": "Kapcsoljuk: {Greendragon|Greendragon}.",
+"start": "A rajtnál: {Greendragon|Greendragon}.",
+"go": "Rajt! Megy {Greendragon|Greendragon}!",
+"finish": "Célba ér: {Greendragon|Greendragon}!",
+"top": "A mai megverendő idő tulajdonosa: {Greendragon|Greendragon}."
+}
+},
+{
+"sid": "76561198168478487",
+"name": "Braunkinen",
+"lines": {
+"join": "És most: {Braunkinen|Braunkinen}.",
+"start": "A rajtnál: {Braunkinen|Braunkinen}.",
+"go": "Rajt! Megy {Braunkinen|Braunkinen}!",
+"finish": "Célba ér: {Braunkinen|Braunkinen}!",
+"top": "Ma az élen: {Braunkinen|Braunkinen}."
+}
+},
+{
+"sid": "76561198349915850",
+"name": "djess",
+"lines": {
+"join": "És most: {djess|djess}.",
+"start": "Rajtra vár: {djess|djess}.",
+"go": "Rajt! Megy {djess|djess}!",
+"finish": "Célba ér: {djess|djess}!",
+"top": "Ma az élen: {djess|djess}."
+}
+},
+{
+"sid": "76561198366282574",
+"name": "karcsikara",
+"lines": {
+"join": "És most: {karcsikara|hu-HU:Karcsi Kara}.",
+"start": "A rajtvonalnál áll: {karcsikara|hu-HU:Karcsi Kara}.",
+"go": "Indul: {karcsikara|hu-HU:Karcsi Kara}!",
+"finish": "Célba ér: {karcsikara|hu-HU:Karcsi Kara}!",
+"top": "Ma {karcsikara|hu-HU:Karcsi Kara} diktálja a tempót."
+}
+},
+{
+"sid": "76561199016710311",
+"name": "Neozzz",
+"lines": {
+"join": "Nézzük: {Neozzz|Neozzz} a gyorsaságin.",
+"start": "A rajtvonalnál áll: {Neozzz|Neozzz}.",
+"go": "Rajt! Megy {Neozzz|Neozzz}!",
+"finish": "Célba ér: {Neozzz|Neozzz}!",
+"top": "Ma az élen: {Neozzz|Neozzz}."
+}
+},
+{
+"sid": "76561199066006562",
+"name": "F.Bunnta",
+"lines": {
+"join": "És most: {F.Bunnta|F. Bunta}.",
+"start": "A rajtvonalnál áll: {F.Bunnta|F. Bunta}.",
+"go": "Rajt! Megy {F.Bunnta|F. Bunta}!",
+"finish": "És itt van a célban: {F.Bunnta|F. Bunta}!",
+"top": "A mai megverendő idő tulajdonosa: {F.Bunnta|F. Bunta}."
+}
+},
+{
+"sid": "76561199134482436",
+"name": "[SRR] therealsifou",
+"lines": {
+"join": "Kapcsoljuk: {[SRR] therealsifou|The Real Sifou}.",
+"start": "A rajtnál: {[SRR] therealsifou|The Real Sifou}.",
+"go": "Rajt! Megy {[SRR] therealsifou|The Real Sifou}!",
+"finish": "Célba ér: {[SRR] therealsifou|The Real Sifou}!",
+"top": "A mai megverendő idő tulajdonosa: {[SRR] therealsifou|The Real Sifou}."
+}
+},
+{
+"sid": "76561199261638980",
+"name": "sandorszatke",
+"lines": {
+"join": "És most: {sandorszatke|hu-HU:Sándor Szatke}.",
+"start": "Rajtra vár: {sandorszatke|hu-HU:Sándor Szatke}.",
+"go": "Indul: {sandorszatke|hu-HU:Sándor Szatke}!",
+"finish": "Célba ér: {sandorszatke|hu-HU:Sándor Szatke}!",
+"top": "Ma {sandorszatke|hu-HU:Sándor Szatke} diktálja a tempót."
+}
+},
+{
+"sid": "76561198014063601",
+"name": "Hadiprd",
+"lines": {
+"join": "Kapcsoljuk: {Hadiprd|Hadiprd}.",
+"start": "Rajtra vár: {Hadiprd|Hadiprd}.",
+"go": "Rajt! Megy {Hadiprd|Hadiprd}!",
+"finish": "És itt van a célban: {Hadiprd|Hadiprd}!",
+"top": "A mai megverendő idő tulajdonosa: {Hadiprd|Hadiprd}."
+}
+},
+{
+"sid": "76561198299015895",
+"name": "Roms",
+"lines": {
+"join": "Itt van {Roms|Roms}, épp a pályán.",
+"start": "A rajtnál: {Roms|Roms}.",
+"go": "Indul: {Roms|Roms}!",
+"finish": "Célba ér: {Roms|Roms}!",
+"top": "Az első helyen ma: {Roms|Roms}."
+}
+},
+{
+"sid": "76561199148324159",
+"name": "Phil69290",
+"lines": {
+"join": "És most: {Phil69290|Phil}.",
+"start": "Rajtra vár: {Phil69290|Phil}.",
+"go": "Elrajtolt: {Phil69290|Phil}!",
+"finish": "És itt van a célban: {Phil69290|Phil}!",
+"top": "Ma {Phil69290|Phil} diktálja a tempót."
+}
+},
+{
+"sid": "76561199159074441",
+"name": "Daniele Barbero",
+"lines": {
+"join": "Kapcsoljuk: {Daniele Barbero|it-IT:Daniele Barbero}.",
+"start": "Rajtra vár: {Daniele Barbero|it-IT:Daniele Barbero}.",
+"go": "Indul: {Daniele Barbero|it-IT:Daniele Barbero}!",
+"finish": "Áthajt a célvonalon: {Daniele Barbero|it-IT:Daniele Barbero}!",
+"top": "Az első helyen ma: {Daniele Barbero|it-IT:Daniele Barbero}."
+}
+},
+{
+"sid": "76561199261137339",
+"name": "DanielSantosPOA(BR)",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {DanielSantosPOA(BR)|pt-BR:Daniel Santos}.",
+"start": "A rajtvonalnál áll: {DanielSantosPOA(BR)|pt-BR:Daniel Santos}.",
+"go": "Elrajtolt: {DanielSantosPOA(BR)|pt-BR:Daniel Santos}!",
+"finish": "És itt van a célban: {DanielSantosPOA(BR)|pt-BR:Daniel Santos}!",
+"top": "Ma az élen: {DanielSantosPOA(BR)|pt-BR:Daniel Santos}."
+}
+},
+{
+"sid": "76561199590773411",
+"name": "surlinachristophe",
+"lines": {
+"join": "Itt van {surlinachristophe|fr-FR:Christophe Surlina}, épp a pályán.",
+"start": "A rajtvonalnál áll: {surlinachristophe|fr-FR:Christophe Surlina}.",
+"go": "Indul: {surlinachristophe|fr-FR:Christophe Surlina}!",
+"finish": "Célba ér: {surlinachristophe|fr-FR:Christophe Surlina}!",
+"top": "Az első helyen ma: {surlinachristophe|fr-FR:Christophe Surlina}."
+}
+},
+{
+"sid": "76561198326470938",
+"name": "Rosso_QIM",
+"lines": {
+"join": "Nézzük: {Rosso_QIM|Rosso Q I M} a gyorsaságin.",
+"start": "A rajtvonalnál áll: {Rosso_QIM|Rosso Q I M}.",
+"go": "Indul: {Rosso_QIM|Rosso Q I M}!",
+"finish": "Áthajt a célvonalon: {Rosso_QIM|Rosso Q I M}!",
+"top": "A mai megverendő idő tulajdonosa: {Rosso_QIM|Rosso Q I M}."
+}
+},
+{
+"sid": "76561198263310321",
+"name": "F4bius",
+"lines": {
+"join": "Itt van {F4bius|Fabius}, épp a pályán.",
+"start": "Rajtra vár: {F4bius|Fabius}.",
+"go": "Elrajtolt: {F4bius|Fabius}!",
+"finish": "És itt van a célban: {F4bius|Fabius}!",
+"top": "Ma az élen: {F4bius|Fabius}."
+}
+},
+{
+"sid": "76561199237954943",
+"name": "MaxLZ",
+"lines": {
+"join": "Nézzük: {MaxLZ|Max L Z} a gyorsaságin.",
+"start": "A rajtvonalnál áll: {MaxLZ|Max L Z}.",
+"go": "Rajt! Megy {MaxLZ|Max L Z}!",
+"finish": "Célba ér: {MaxLZ|Max L Z}!",
+"top": "Ma {MaxLZ|Max L Z} diktálja a tempót."
+}
+},
+{
+"sid": "76561199394369928",
+"name": "Elitechauve86",
+"lines": {
+"join": "Nézzük: {Elitechauve86|fr-FR:Élite Chauve} a gyorsaságin.",
+"start": "A rajtnál: {Elitechauve86|fr-FR:Élite Chauve}.",
+"go": "Elrajtolt: {Elitechauve86|fr-FR:Élite Chauve}!",
+"finish": "Áthajt a célvonalon: {Elitechauve86|fr-FR:Élite Chauve}!",
+"top": "Ma az élen: {Elitechauve86|fr-FR:Élite Chauve}."
+}
+},
+{
+"sid": "76561198054412382",
+"name": "amagurichan",
+"lines": {
+"join": "Nézzük: {amagurichan|Amaguri-chan} a gyorsaságin.",
+"start": "A rajtnál: {amagurichan|Amaguri-chan}.",
+"go": "Elrajtolt: {amagurichan|Amaguri-chan}!",
+"finish": "Célba ér: {amagurichan|Amaguri-chan}!",
+"top": "Ma {amagurichan|Amaguri-chan} diktálja a tempót."
+}
+},
+{
+"sid": "76561198087313300",
+"name": "Afuro-rey",
+"lines": {
+"join": "Itt van {Afuro-rey|Afuro Rey}, épp a pályán.",
+"start": "A rajtnál: {Afuro-rey|Afuro Rey}.",
+"go": "Rajt! Megy {Afuro-rey|Afuro Rey}!",
+"finish": "Áthajt a célvonalon: {Afuro-rey|Afuro Rey}!",
+"top": "Ma az élen: {Afuro-rey|Afuro Rey}."
+}
+},
+{
+"sid": "76561198128892721",
+"name": "masa",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {masa|masa}.",
+"start": "Rajtra vár: {masa|masa}.",
+"go": "Indul: {masa|masa}!",
+"finish": "Áthajt a célvonalon: {masa|masa}!",
+"top": "A mai megverendő idő tulajdonosa: {masa|masa}."
+}
+},
+{
+"sid": "76561198028479853",
+"name": "thedownwardmachine",
+"lines": {
+"join": "Nézzük: {thedownwardmachine|The Downward Machine} a gyorsaságin.",
+"start": "Rajtra vár: {thedownwardmachine|The Downward Machine}.",
+"go": "Elrajtolt: {thedownwardmachine|The Downward Machine}!",
+"finish": "Célba ér: {thedownwardmachine|The Downward Machine}!",
+"top": "Ma {thedownwardmachine|The Downward Machine} diktálja a tempót."
+}
+},
+{
+"sid": "76561199252513865",
+"name": "pakubebe",
+"lines": {
+"join": "És most: {pakubebe|pakubebe}.",
+"start": "Rajtra vár: {pakubebe|pakubebe}.",
+"go": "Elrajtolt: {pakubebe|pakubebe}!",
+"finish": "Célba ér: {pakubebe|pakubebe}!",
+"top": "Az első helyen ma: {pakubebe|pakubebe}."
+}
+},
+{
+"sid": "76561198037052309",
+"name": "stefano782",
+"lines": {
+"join": "És most: {stefano782|stefano}.",
+"start": "A rajtnál: {stefano782|stefano}.",
+"go": "Indul: {stefano782|stefano}!",
+"finish": "Célba ér: {stefano782|stefano}!",
+"top": "Ma {stefano782|stefano} diktálja a tempót."
+}
+},
+{
+"sid": "76561198072821094",
+"name": "albru1",
+"lines": {
+"join": "Nézzük: {albru1|Albru} a gyorsaságin.",
+"start": "A rajtvonalnál áll: {albru1|Albru}.",
+"go": "Indul: {albru1|Albru}!",
+"finish": "És itt van a célban: {albru1|Albru}!",
+"top": "Ma az élen: {albru1|Albru}."
+}
+},
+{
+"sid": "76561198276508162",
+"name": "Maxrace",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {Maxrace|Maxrace}.",
+"start": "Rajtra vár: {Maxrace|Maxrace}.",
+"go": "Elrajtolt: {Maxrace|Maxrace}!",
+"finish": "És itt van a célban: {Maxrace|Maxrace}!",
+"top": "Az első helyen ma: {Maxrace|Maxrace}."
+}
+},
+{
+"sid": "76561199107115979",
+"name": "mkkrisz23",
+"lines": {
+"join": "Kapcsoljuk: {mkkrisz23|hu-HU:M K Krisz}.",
+"start": "A rajtvonalnál áll: {mkkrisz23|hu-HU:M K Krisz}.",
+"go": "Elrajtolt: {mkkrisz23|hu-HU:M K Krisz}!",
+"finish": "Célba ér: {mkkrisz23|hu-HU:M K Krisz}!",
+"top": "A mai megverendő idő tulajdonosa: {mkkrisz23|hu-HU:M K Krisz}."
+}
+},
+{
+"sid": "76561197969767405",
+"name": "Bee_Racer",
+"lines": {
+"join": "Nézzük: {Bee_Racer|Bee Racer} a gyorsaságin.",
+"start": "Rajtra vár: {Bee_Racer|Bee Racer}.",
+"go": "Rajt! Megy {Bee_Racer|Bee Racer}!",
+"finish": "És itt van a célban: {Bee_Racer|Bee Racer}!",
+"top": "Ma az élen: {Bee_Racer|Bee Racer}."
+}
+},
+{
+"sid": "76561198840204907",
+"name": "John C Rocky",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {John C Rocky|John C Rocky}.",
+"start": "Rajtra vár: {John C Rocky|John C Rocky}.",
+"go": "Rajt! Megy {John C Rocky|John C Rocky}!",
+"finish": "Áthajt a célvonalon: {John C Rocky|John C Rocky}!",
+"top": "A mai megverendő idő tulajdonosa: {John C Rocky|John C Rocky}."
+}
+},
+{
+"sid": "76561199107784828",
+"name": "cissou108",
+"lines": {
+"join": "Nézzük: {cissou108|cissou} a gyorsaságin.",
+"start": "A rajtnál: {cissou108|cissou}.",
+"go": "Indul: {cissou108|cissou}!",
+"finish": "És itt van a célban: {cissou108|cissou}!",
+"top": "Ma az élen: {cissou108|cissou}."
+}
+},
+{
+"sid": "76561199562573334",
+"name": "dorian.delagne",
+"lines": {
+"join": "Itt van {dorian.delagne|fr-FR:Dorian Delagne}, épp a pályán.",
+"start": "A rajtnál: {dorian.delagne|fr-FR:Dorian Delagne}.",
+"go": "Rajt! Megy {dorian.delagne|fr-FR:Dorian Delagne}!",
+"finish": "Áthajt a célvonalon: {dorian.delagne|fr-FR:Dorian Delagne}!",
+"top": "A mai megverendő idő tulajdonosa: {dorian.delagne|fr-FR:Dorian Delagne}."
+}
+},
+{
+"sid": "76561198896195847",
+"name": "esimic",
+"lines": {
+"join": "Nézzük: {esimic|esimic} a gyorsaságin.",
+"start": "A rajtvonalnál áll: {esimic|esimic}.",
+"go": "Rajt! Megy {esimic|esimic}!",
+"finish": "Áthajt a célvonalon: {esimic|esimic}!",
+"top": "Ma az élen: {esimic|esimic}."
+}
+},
+{
+"sid": "76561198875608017",
+"name": "[GFnR]Gurren_Su-27",
+"lines": {
+"join": "És most: {[GFnR]Gurren_Su-27|Gurren}.",
+"start": "A rajtnál: {[GFnR]Gurren_Su-27|Gurren}.",
+"go": "Indul: {[GFnR]Gurren_Su-27|Gurren}!",
+"finish": "És itt van a célban: {[GFnR]Gurren_Su-27|Gurren}!",
+"top": "A mai megverendő idő tulajdonosa: {[GFnR]Gurren_Su-27|Gurren}."
+}
+},
+{
+"sid": "76561199003761834",
+"name": "j.lespits",
+"lines": {
+"join": "Itt van {j.lespits|J. Lespits}, épp a pályán.",
+"start": "A rajtvonalnál áll: {j.lespits|J. Lespits}.",
+"go": "Indul: {j.lespits|J. Lespits}!",
+"finish": "Áthajt a célvonalon: {j.lespits|J. Lespits}!",
+"top": "Az első helyen ma: {j.lespits|J. Lespits}."
+}
+},
+{
+"sid": "76561198938704911",
+"name": "b.gea17",
+"lines": {
+"join": "Itt van {b.gea17|B. Gea}, épp a pályán.",
+"start": "A rajtvonalnál áll: {b.gea17|B. Gea}.",
+"go": "Indul: {b.gea17|B. Gea}!",
+"finish": "Áthajt a célvonalon: {b.gea17|B. Gea}!",
+"top": "Ma {b.gea17|B. Gea} diktálja a tempót."
+}
+},
+{
+"sid": "76561199076647579",
+"name": "frascoia.g",
+"lines": {
+"join": "Itt van {frascoia.g|Frascoia G}, épp a pályán.",
+"start": "A rajtnál: {frascoia.g|Frascoia G}.",
+"go": "Elrajtolt: {frascoia.g|Frascoia G}!",
+"finish": "Áthajt a célvonalon: {frascoia.g|Frascoia G}!",
+"top": "A mai megverendő idő tulajdonosa: {frascoia.g|Frascoia G}."
+}
+},
+{
+"sid": "76561199021647363",
+"name": "waka",
+"lines": {
+"join": "Nézzük: {waka|waka} a gyorsaságin.",
+"start": "Rajtra vár: {waka|waka}.",
+"go": "Indul: {waka|waka}!",
+"finish": "Célba ér: {waka|waka}!",
+"top": "A mai megverendő idő tulajdonosa: {waka|waka}."
+}
+},
+{
+"sid": "76561198163224500",
+"name": "mathieu",
+"lines": {
+"join": "Itt van {mathieu|mathieu}, épp a pályán.",
+"start": "Rajtra vár: {mathieu|mathieu}.",
+"go": "Rajt! Megy {mathieu|mathieu}!",
+"finish": "Célba ér: {mathieu|mathieu}!",
+"top": "A mai megverendő idő tulajdonosa: {mathieu|mathieu}."
+}
+},
+{
+"sid": "76561198381241140",
+"name": "THEO-SAM",
+"lines": {
+"join": "Nézzük: {THEO-SAM|Theo Sam} a gyorsaságin.",
+"start": "A rajtvonalnál áll: {THEO-SAM|Theo Sam}.",
+"go": "Elrajtolt: {THEO-SAM|Theo Sam}!",
+"finish": "Áthajt a célvonalon: {THEO-SAM|Theo Sam}!",
+"top": "Ma {THEO-SAM|Theo Sam} diktálja a tempót."
+}
+},
+{
+"sid": "76561198250992210",
+"name": "Andreattila2127",
+"lines": {
+"join": "Itt van {Andreattila2127|hu-HU:Andre Attila}, épp a pályán.",
+"start": "A rajtnál: {Andreattila2127|hu-HU:Andre Attila}.",
+"go": "Rajt! Megy {Andreattila2127|hu-HU:Andre Attila}!",
+"finish": "Célba ér: {Andreattila2127|hu-HU:Andre Attila}!",
+"top": "Ma {Andreattila2127|hu-HU:Andre Attila} diktálja a tempót."
+}
+},
+{
+"sid": "76561199542549601",
+"name": "FunkyRase",
+"lines": {
+"join": "Kapcsoljuk: {FunkyRase|Funky Rase}.",
+"start": "A rajtnál: {FunkyRase|Funky Rase}.",
+"go": "Indul: {FunkyRase|Funky Rase}!",
+"finish": "És itt van a célban: {FunkyRase|Funky Rase}!",
+"top": "Az első helyen ma: {FunkyRase|Funky Rase}."
+}
+},
+{
+"sid": "76561199800634665",
+"name": "gregvll",
+"lines": {
+"join": "És most: {gregvll|Greg V L L}.",
+"start": "A rajtnál: {gregvll|Greg V L L}.",
+"go": "Elrajtolt: {gregvll|Greg V L L}!",
+"finish": "Áthajt a célvonalon: {gregvll|Greg V L L}!",
+"top": "Ma az élen: {gregvll|Greg V L L}."
+}
+},
+{
+"sid": "76561198017021975",
+"name": "Rwaggy",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {Rwaggy|Rwaggy}.",
+"start": "A rajtvonalnál áll: {Rwaggy|Rwaggy}.",
+"go": "Indul: {Rwaggy|Rwaggy}!",
+"finish": "Célba ér: {Rwaggy|Rwaggy}!",
+"top": "Ma {Rwaggy|Rwaggy} diktálja a tempót."
+}
+},
+{
+"sid": "76561199189092576",
+"name": "hrabovszky.adam",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {hrabovszky.adam|hu-HU:Hrabovszky Ádám}.",
+"start": "Rajtra vár: {hrabovszky.adam|hu-HU:Hrabovszky Ádám}.",
+"go": "Rajt! Megy {hrabovszky.adam|hu-HU:Hrabovszky Ádám}!",
+"finish": "És itt van a célban: {hrabovszky.adam|hu-HU:Hrabovszky Ádám}!",
+"top": "Ma az élen: {hrabovszky.adam|hu-HU:Hrabovszky Ádám}."
+}
+},
+{
+"sid": "76561198120811109",
+"name": "h.tkhra",
+"lines": {
+"join": "És most: {h.tkhra|H T K H R A}.",
+"start": "A rajtnál: {h.tkhra|H T K H R A}.",
+"go": "Rajt! Megy {h.tkhra|H T K H R A}!",
+"finish": "Célba ér: {h.tkhra|H T K H R A}!",
+"top": "A mai megverendő idő tulajdonosa: {h.tkhra|H T K H R A}."
+}
+},
+{
+"sid": "76561198887134405",
+"name": "JATTILA",
+"lines": {
+"join": "Itt van {JATTILA|J Attila}, épp a pályán.",
+"start": "A rajtvonalnál áll: {JATTILA|J Attila}.",
+"go": "Elrajtolt: {JATTILA|J Attila}!",
+"finish": "Célba ér: {JATTILA|J Attila}!",
+"top": "Az első helyen ma: {JATTILA|J Attila}."
+}
+},
+{
+"sid": "76561198708530826",
+"name": "ManuJve",
+"lines": {
+"join": "Nézzük: {ManuJve|Manu J V E} a gyorsaságin.",
+"start": "A rajtnál: {ManuJve|Manu J V E}.",
+"go": "Indul: {ManuJve|Manu J V E}!",
+"finish": "Áthajt a célvonalon: {ManuJve|Manu J V E}!",
+"top": "Ma {ManuJve|Manu J V E} diktálja a tempót."
+}
+},
+{
+"sid": "76561198068722135",
+"name": "mika",
+"lines": {
+"join": "Itt van {mika|mika}, épp a pályán.",
+"start": "Rajtra vár: {mika|mika}.",
+"go": "Indul: {mika|mika}!",
+"finish": "Célba ér: {mika|mika}!",
+"top": "Ma {mika|mika} diktálja a tempót."
+}
+},
+{
+"sid": "76561198014755214",
+"name": "Paolo Ghibaudo",
+"lines": {
+"join": "Kapcsoljuk: {Paolo Ghibaudo|it-IT:Paolo Ghibaudo}.",
+"start": "Rajtra vár: {Paolo Ghibaudo|it-IT:Paolo Ghibaudo}.",
+"go": "Indul: {Paolo Ghibaudo|it-IT:Paolo Ghibaudo}!",
+"finish": "Célba ér: {Paolo Ghibaudo|it-IT:Paolo Ghibaudo}!",
+"top": "Ma az élen: {Paolo Ghibaudo|it-IT:Paolo Ghibaudo}."
+}
+},
+{
+"sid": "76561198072308140",
+"name": "babirak.tamas",
+"lines": {
+"join": "És most: {babirak.tamas|hu-HU:Babirák Tamás}.",
+"start": "A rajtvonalnál áll: {babirak.tamas|hu-HU:Babirák Tamás}.",
+"go": "Indul: {babirak.tamas|hu-HU:Babirák Tamás}!",
+"finish": "Áthajt a célvonalon: {babirak.tamas|hu-HU:Babirák Tamás}!",
+"top": "Ma az élen: {babirak.tamas|hu-HU:Babirák Tamás}."
+}
+},
+{
+"sid": "76561198288474789",
+"name": "AHoAHo MAN",
+"lines": {
+"join": "Kapcsoljuk: {AHoAHo MAN|Aho Aho Man}.",
+"start": "Rajtra vár: {AHoAHo MAN|Aho Aho Man}.",
+"go": "Rajt! Megy {AHoAHo MAN|Aho Aho Man}!",
+"finish": "Áthajt a célvonalon: {AHoAHo MAN|Aho Aho Man}!",
+"top": "Ma {AHoAHo MAN|Aho Aho Man} diktálja a tempót."
+}
+},
+{
+"sid": "76561199581225683",
+"name": "クビがいたい",
+"lines": {
+"join": "És most: {クビがいたい|Kubi ga itai}.",
+"start": "Rajtra vár: {クビがいたい|Kubi ga itai}.",
+"go": "Elrajtolt: {クビがいたい|Kubi ga itai}!",
+"finish": "Célba ér: {クビがいたい|Kubi ga itai}!",
+"top": "A mai megverendő idő tulajdonosa: {クビがいたい|Kubi ga itai}."
+}
+},
+{
+"sid": "76561199883414557",
+"name": "marco.ciro86",
+"lines": {
+"join": "És most: {marco.ciro86|it-IT:Marco Ciro}.",
+"start": "A rajtvonalnál áll: {marco.ciro86|it-IT:Marco Ciro}.",
+"go": "Rajt! Megy {marco.ciro86|it-IT:Marco Ciro}!",
+"finish": "Célba ér: {marco.ciro86|it-IT:Marco Ciro}!",
+"top": "Ma az élen: {marco.ciro86|it-IT:Marco Ciro}."
+}
+},
+{
+"sid": "76561198034532785",
+"name": "izoli [HUN]",
+"lines": {
+"join": "És most: {izoli [HUN]|Izoli}.",
+"start": "Rajtra vár: {izoli [HUN]|Izoli}.",
+"go": "Indul: {izoli [HUN]|Izoli}!",
+"finish": "És itt van a célban: {izoli [HUN]|Izoli}!",
+"top": "Az első helyen ma: {izoli [HUN]|Izoli}."
+}
+},
+{
+"sid": "76561198825335559",
+"name": "ukkie3",
+"lines": {
+"join": "És most: {ukkie3|Ukkie}.",
+"start": "Rajtra vár: {ukkie3|Ukkie}.",
+"go": "Indul: {ukkie3|Ukkie}!",
+"finish": "Célba ér: {ukkie3|Ukkie}!",
+"top": "Ma {ukkie3|Ukkie} diktálja a tempót."
+}
+},
+{
+"sid": "76561198133033102",
+"name": "Ajibee Ajifuryai",
+"lines": {
+"join": "Kapcsoljuk: {Ajibee Ajifuryai|Ajibee Ajifuryai}.",
+"start": "A rajtnál: {Ajibee Ajifuryai|Ajibee Ajifuryai}.",
+"go": "Rajt! Megy {Ajibee Ajifuryai|Ajibee Ajifuryai}!",
+"finish": "És itt van a célban: {Ajibee Ajifuryai|Ajibee Ajifuryai}!",
+"top": "Ma {Ajibee Ajifuryai|Ajibee Ajifuryai} diktálja a tempót."
+}
+},
+{
+"sid": "76561198121482071",
+"name": "mesa",
+"lines": {
+"join": "Nézzük: {mesa|mesa} a gyorsaságin.",
+"start": "A rajtnál: {mesa|mesa}.",
+"go": "Indul: {mesa|mesa}!",
+"finish": "Áthajt a célvonalon: {mesa|mesa}!",
+"top": "Ma az élen: {mesa|mesa}."
+}
+},
+{
+"sid": "76561198035502840",
+"name": "marco.picardi",
+"lines": {
+"join": "Nézzük: {marco.picardi|it-IT:Marco Picardi} a gyorsaságin.",
+"start": "A rajtvonalnál áll: {marco.picardi|it-IT:Marco Picardi}.",
+"go": "Rajt! Megy {marco.picardi|it-IT:Marco Picardi}!",
+"finish": "És itt van a célban: {marco.picardi|it-IT:Marco Picardi}!",
+"top": "Ma az élen: {marco.picardi|it-IT:Marco Picardi}."
+}
+},
+{
+"sid": "76561199221458376",
+"name": "Boo-bokeneko",
+"lines": {
+"join": "Nézzük: {Boo-bokeneko|Boo Bokeneko} a gyorsaságin.",
+"start": "Rajtra vár: {Boo-bokeneko|Boo Bokeneko}.",
+"go": "Rajt! Megy {Boo-bokeneko|Boo Bokeneko}!",
+"finish": "És itt van a célban: {Boo-bokeneko|Boo Bokeneko}!",
+"top": "A mai megverendő idő tulajdonosa: {Boo-bokeneko|Boo Bokeneko}."
+}
+},
+{
+"sid": "76561198352556876",
+"name": "Scar",
+"lines": {
+"join": "Itt van {Scar|Scar}, épp a pályán.",
+"start": "Rajtra vár: {Scar|Scar}.",
+"go": "Indul: {Scar|Scar}!",
+"finish": "És itt van a célban: {Scar|Scar}!",
+"top": "A mai megverendő idő tulajdonosa: {Scar|Scar}."
+}
+},
+{
+"sid": "76561199134904561",
+"name": "hideteru75",
+"lines": {
+"join": "Kapcsoljuk: {hideteru75|hideteru}.",
+"start": "A rajtnál: {hideteru75|hideteru}.",
+"go": "Elrajtolt: {hideteru75|hideteru}!",
+"finish": "Célba ér: {hideteru75|hideteru}!",
+"top": "Ma az élen: {hideteru75|hideteru}."
+}
+},
+{
+"sid": "76561198040706743",
+"name": "Prophet Odyssey",
+"lines": {
+"join": "Itt van {Prophet Odyssey|Prophet Odyssey}, épp a pályán.",
+"start": "A rajtnál: {Prophet Odyssey|Prophet Odyssey}.",
+"go": "Indul: {Prophet Odyssey|Prophet Odyssey}!",
+"finish": "És itt van a célban: {Prophet Odyssey|Prophet Odyssey}!",
+"top": "A mai megverendő idő tulajdonosa: {Prophet Odyssey|Prophet Odyssey}."
+}
+},
+{
+"sid": "76561198046586316",
+"name": "Matus László",
+"lines": {
+"join": "És most: {Matus László|Matus László}.",
+"start": "A rajtnál: {Matus László|Matus László}.",
+"go": "Indul: {Matus László|Matus László}!",
+"finish": "Célba ér: {Matus László|Matus László}!",
+"top": "Ma {Matus László|Matus László} diktálja a tempót."
+}
+},
+{
+"sid": "76561199192002134",
+"name": "OPハニー",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {OPハニー|O P Honey}.",
+"start": "A rajtvonalnál áll: {OPハニー|O P Honey}.",
+"go": "Rajt! Megy {OPハニー|O P Honey}!",
+"finish": "Célba ér: {OPハニー|O P Honey}!",
+"top": "A mai megverendő idő tulajdonosa: {OPハニー|O P Honey}."
+}
+},
+{
+"sid": "76561199035762829",
+"name": "maldini38",
+"lines": {
+"join": "Nézzük: {maldini38|maldini} a gyorsaságin.",
+"start": "A rajtvonalnál áll: {maldini38|maldini}.",
+"go": "Indul: {maldini38|maldini}!",
+"finish": "Áthajt a célvonalon: {maldini38|maldini}!",
+"top": "Ma {maldini38|maldini} diktálja a tempót."
+}
+},
+{
+"sid": "76561198019983124",
+"name": "Jason574",
+"lines": {
+"join": "És most: {Jason574|Jason}.",
+"start": "A rajtnál: {Jason574|Jason}.",
+"go": "Elrajtolt: {Jason574|Jason}!",
+"finish": "Áthajt a célvonalon: {Jason574|Jason}!",
+"top": "Ma {Jason574|Jason} diktálja a tempót."
+}
+},
+{
+"sid": "76561198065892078",
+"name": "[GFnR] ts_21_jp",
+"lines": {
+"join": "Itt van {[GFnR] ts_21_jp|T S}, épp a pályán.",
+"start": "Rajtra vár: {[GFnR] ts_21_jp|T S}.",
+"go": "Indul: {[GFnR] ts_21_jp|T S}!",
+"finish": "És itt van a célban: {[GFnR] ts_21_jp|T S}!",
+"top": "Ma {[GFnR] ts_21_jp|T S} diktálja a tempót."
+}
+},
+{
+"sid": "76561199834721748",
+"name": "mqrni0417",
+"lines": {
+"join": "Nézzük: {mqrni0417|mqrni} a gyorsaságin.",
+"start": "A rajtvonalnál áll: {mqrni0417|mqrni}.",
+"go": "Indul: {mqrni0417|mqrni}!",
+"finish": "És itt van a célban: {mqrni0417|mqrni}!",
+"top": "Ma az élen: {mqrni0417|mqrni}."
+}
+},
+{
+"sid": "76561198872305411",
+"name": "A. PICCIN",
+"lines": {
+"join": "Kapcsoljuk: {A. PICCIN|it-IT:A. Piccin}.",
+"start": "A rajtnál: {A. PICCIN|it-IT:A. Piccin}.",
+"go": "Elrajtolt: {A. PICCIN|it-IT:A. Piccin}!",
+"finish": "Áthajt a célvonalon: {A. PICCIN|it-IT:A. Piccin}!",
+"top": "Ma {A. PICCIN|it-IT:A. Piccin} diktálja a tempót."
+}
+},
+{
+"sid": "76561199213127978",
+"name": "Jun × 2",
+"lines": {
+"join": "Nézzük: {Jun × 2|Jun Jun} a gyorsaságin.",
+"start": "A rajtvonalnál áll: {Jun × 2|Jun Jun}.",
+"go": "Rajt! Megy {Jun × 2|Jun Jun}!",
+"finish": "Célba ér: {Jun × 2|Jun Jun}!",
+"top": "A mai megverendő idő tulajdonosa: {Jun × 2|Jun Jun}."
+}
+},
+{
+"sid": "76561199123345100",
+"name": "takuh",
+"lines": {
+"join": "És most: {takuh|takuh}.",
+"start": "Rajtra vár: {takuh|takuh}.",
+"go": "Indul: {takuh|takuh}!",
+"finish": "Áthajt a célvonalon: {takuh|takuh}!",
+"top": "Ma az élen: {takuh|takuh}."
+}
+},
+{
+"sid": "76561198216988265",
+"name": "cicco91",
+"lines": {
+"join": "Itt van {cicco91|cicco}, épp a pályán.",
+"start": "A rajtvonalnál áll: {cicco91|cicco}.",
+"go": "Indul: {cicco91|cicco}!",
+"finish": "Célba ér: {cicco91|cicco}!",
+"top": "Ma {cicco91|cicco} diktálja a tempót."
+}
+},
+{
+"sid": "76561199571843314",
+"name": "tomi.adam",
+"lines": {
+"join": "Nézzük: {tomi.adam|hu-HU:Tomi Ádám} a gyorsaságin.",
+"start": "Rajtra vár: {tomi.adam|hu-HU:Tomi Ádám}.",
+"go": "Elrajtolt: {tomi.adam|hu-HU:Tomi Ádám}!",
+"finish": "És itt van a célban: {tomi.adam|hu-HU:Tomi Ádám}!",
+"top": "Az első helyen ma: {tomi.adam|hu-HU:Tomi Ádám}."
+}
+},
+{
+"sid": "76561198049763776",
+"name": "tochi1012NGNL",
+"lines": {
+"join": "Nézzük: {tochi1012NGNL|Tochi} a gyorsaságin.",
+"start": "Rajtra vár: {tochi1012NGNL|Tochi}.",
+"go": "Rajt! Megy {tochi1012NGNL|Tochi}!",
+"finish": "Áthajt a célvonalon: {tochi1012NGNL|Tochi}!",
+"top": "A mai megverendő idő tulajdonosa: {tochi1012NGNL|Tochi}."
+}
+},
+{
+"sid": "76561199807964154",
+"name": "Nicolás Torres",
+"lines": {
+"join": "Nézzük: {Nicolás Torres|es-AR:Nicolás Torres} a gyorsaságin.",
+"start": "A rajtvonalnál áll: {Nicolás Torres|es-AR:Nicolás Torres}.",
+"go": "Rajt! Megy {Nicolás Torres|es-AR:Nicolás Torres}!",
+"finish": "És itt van a célban: {Nicolás Torres|es-AR:Nicolás Torres}!",
+"top": "A mai megverendő idő tulajdonosa: {Nicolás Torres|es-AR:Nicolás Torres}."
+}
+},
+{
+"sid": "76561198850294215",
+"name": "DosancoN",
+"lines": {
+"join": "És most: {DosancoN|Dosanko}.",
+"start": "A rajtvonalnál áll: {DosancoN|Dosanko}.",
+"go": "Rajt! Megy {DosancoN|Dosanko}!",
+"finish": "Célba ér: {DosancoN|Dosanko}!",
+"top": "Az első helyen ma: {DosancoN|Dosanko}."
+}
+},
+{
+"sid": "76561198029700708",
+"name": "Andji",
+"lines": {
+"join": "Itt van {Andji|Andji}, épp a pályán.",
+"start": "A rajtvonalnál áll: {Andji|Andji}.",
+"go": "Rajt! Megy {Andji|Andji}!",
+"finish": "És itt van a célban: {Andji|Andji}!",
+"top": "Az első helyen ma: {Andji|Andji}."
+}
+},
+{
+"sid": "76561199557291200",
+"name": "totaur2008",
+"lines": {
+"join": "És most: {totaur2008|totaur}.",
+"start": "Rajtra vár: {totaur2008|totaur}.",
+"go": "Rajt! Megy {totaur2008|totaur}!",
+"finish": "És itt van a célban: {totaur2008|totaur}!",
+"top": "Ma {totaur2008|totaur} diktálja a tempót."
+}
+},
+{
+"sid": "76561199843856256",
+"name": "Flopiti",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {Flopiti|Flopiti}.",
+"start": "A rajtnál: {Flopiti|Flopiti}.",
+"go": "Rajt! Megy {Flopiti|Flopiti}!",
+"finish": "Célba ér: {Flopiti|Flopiti}!",
+"top": "Az első helyen ma: {Flopiti|Flopiti}."
+}
+},
+{
+"sid": "76561199818426022",
+"name": "hirozo0104",
+"lines": {
+"join": "Itt van {hirozo0104|hirozo}, épp a pályán.",
+"start": "Rajtra vár: {hirozo0104|hirozo}.",
+"go": "Indul: {hirozo0104|hirozo}!",
+"finish": "Célba ér: {hirozo0104|hirozo}!",
+"top": "Ma az élen: {hirozo0104|hirozo}."
+}
+},
+{
+"sid": "76561199191787108",
+"name": "SHIROCHAN",
+"lines": {
+"join": "Nézzük: {SHIROCHAN|Shirochan} a gyorsaságin.",
+"start": "Rajtra vár: {SHIROCHAN|Shirochan}.",
+"go": "Rajt! Megy {SHIROCHAN|Shirochan}!",
+"finish": "Célba ér: {SHIROCHAN|Shirochan}!",
+"top": "Ma az élen: {SHIROCHAN|Shirochan}."
+}
+},
+{
+"sid": "76561198964642847",
+"name": "nobonobo",
+"lines": {
+"join": "Nézzük: {nobonobo|nobonobo} a gyorsaságin.",
+"start": "Rajtra vár: {nobonobo|nobonobo}.",
+"go": "Elrajtolt: {nobonobo|nobonobo}!",
+"finish": "Célba ér: {nobonobo|nobonobo}!",
+"top": "A mai megverendő idő tulajdonosa: {nobonobo|nobonobo}."
+}
+},
+{
+"sid": "76561198247138670",
+"name": "Janneman60",
+"lines": {
+"join": "Nézzük: {Janneman60|Janneman} a gyorsaságin.",
+"start": "A rajtnál: {Janneman60|Janneman}.",
+"go": "Rajt! Megy {Janneman60|Janneman}!",
+"finish": "Áthajt a célvonalon: {Janneman60|Janneman}!",
+"top": "Ma {Janneman60|Janneman} diktálja a tempót."
+}
+},
+{
+"sid": "76561198932682502",
+"name": "Kouji",
+"lines": {
+"join": "És most: {Kouji|Kouji}.",
+"start": "A rajtnál: {Kouji|Kouji}.",
+"go": "Rajt! Megy {Kouji|Kouji}!",
+"finish": "Célba ér: {Kouji|Kouji}!",
+"top": "A mai megverendő idő tulajdonosa: {Kouji|Kouji}."
+}
+},
+{
+"sid": "76561199767132538",
+"name": "Drank Driver",
+"lines": {
+"join": "Itt van {Drank Driver|Drank Driver}, épp a pályán.",
+"start": "A rajtnál: {Drank Driver|Drank Driver}.",
+"go": "Indul: {Drank Driver|Drank Driver}!",
+"finish": "Célba ér: {Drank Driver|Drank Driver}!",
+"top": "Az első helyen ma: {Drank Driver|Drank Driver}."
+}
+},
+{
+"sid": "76561199245626625",
+"name": "stef",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {stef|stef}.",
+"start": "A rajtnál: {stef|stef}.",
+"go": "Indul: {stef|stef}!",
+"finish": "Célba ér: {stef|stef}!",
+"top": "Az első helyen ma: {stef|stef}."
+}
+},
+{
+"sid": "76561197970643435",
+"name": "Marco Giuttari",
+"lines": {
+"join": "Kapcsoljuk: {Marco Giuttari|it-IT:Marco Giuttari}.",
+"start": "Rajtra vár: {Marco Giuttari|it-IT:Marco Giuttari}.",
+"go": "Rajt! Megy {Marco Giuttari|it-IT:Marco Giuttari}!",
+"finish": "Célba ér: {Marco Giuttari|it-IT:Marco Giuttari}!",
+"top": "Az első helyen ma: {Marco Giuttari|it-IT:Marco Giuttari}."
+}
+},
+{
+"sid": "76561198021034777",
+"name": "ututatise",
+"lines": {
+"join": "Itt van {ututatise|ututatise}, épp a pályán.",
+"start": "A rajtnál: {ututatise|ututatise}.",
+"go": "Rajt! Megy {ututatise|ututatise}!",
+"finish": "Célba ér: {ututatise|ututatise}!",
+"top": "Az első helyen ma: {ututatise|ututatise}."
+}
+},
+{
+"sid": "76561198025205193",
+"name": "Godzio",
+"lines": {
+"join": "Kapcsoljuk: {Godzio|Godzio}.",
+"start": "Rajtra vár: {Godzio|Godzio}.",
+"go": "Rajt! Megy {Godzio|Godzio}!",
+"finish": "Célba ér: {Godzio|Godzio}!",
+"top": "Ma az élen: {Godzio|Godzio}."
+}
+},
+{
+"sid": "76561199104795604",
+"name": "Locke-Kazumaru",
+"lines": {
+"join": "Nézzük: {Locke-Kazumaru|Locke Kazumaru} a gyorsaságin.",
+"start": "Rajtra vár: {Locke-Kazumaru|Locke Kazumaru}.",
+"go": "Indul: {Locke-Kazumaru|Locke Kazumaru}!",
+"finish": "És itt van a célban: {Locke-Kazumaru|Locke Kazumaru}!",
+"top": "Ma az élen: {Locke-Kazumaru|Locke Kazumaru}."
+}
+},
+{
+"sid": "76561198005770203",
+"name": "Marco Piardi",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {Marco Piardi|it-IT:Marco Piardi}.",
+"start": "Rajtra vár: {Marco Piardi|it-IT:Marco Piardi}.",
+"go": "Rajt! Megy {Marco Piardi|it-IT:Marco Piardi}!",
+"finish": "Célba ér: {Marco Piardi|it-IT:Marco Piardi}!",
+"top": "Ma az élen: {Marco Piardi|it-IT:Marco Piardi}."
+}
+},
+{
+"sid": "76561198167192122",
+"name": "hi.amirhamzah",
+"lines": {
+"join": "Itt van {hi.amirhamzah|Amir Hamzah}, épp a pályán.",
+"start": "A rajtvonalnál áll: {hi.amirhamzah|Amir Hamzah}.",
+"go": "Rajt! Megy {hi.amirhamzah|Amir Hamzah}!",
+"finish": "És itt van a célban: {hi.amirhamzah|Amir Hamzah}!",
+"top": "A mai megverendő idő tulajdonosa: {hi.amirhamzah|Amir Hamzah}."
+}
+},
+{
+"sid": "76561198415727989",
+"name": "DragiGus",
+"lines": {
+"join": "Itt van {DragiGus|Dragi Gus}, épp a pályán.",
+"start": "Rajtra vár: {DragiGus|Dragi Gus}.",
+"go": "Rajt! Megy {DragiGus|Dragi Gus}!",
+"finish": "Célba ér: {DragiGus|Dragi Gus}!",
+"top": "A mai megverendő idő tulajdonosa: {DragiGus|Dragi Gus}."
+}
+},
+{
+"sid": "76561198446339432",
+"name": "Post-op Snookie",
+"lines": {
+"join": "Kapcsoljuk: {Post-op Snookie|Post op Snookie}.",
+"start": "A rajtvonalnál áll: {Post-op Snookie|Post op Snookie}.",
+"go": "Indul: {Post-op Snookie|Post op Snookie}!",
+"finish": "És itt van a célban: {Post-op Snookie|Post op Snookie}!",
+"top": "Az első helyen ma: {Post-op Snookie|Post op Snookie}."
+}
+},
+{
+"sid": "76561199189596242",
+"name": "ASHIKUBI",
+"lines": {
+"join": "Nézzük: {ASHIKUBI|Ashikubi} a gyorsaságin.",
+"start": "Rajtra vár: {ASHIKUBI|Ashikubi}.",
+"go": "Elrajtolt: {ASHIKUBI|Ashikubi}!",
+"finish": "Áthajt a célvonalon: {ASHIKUBI|Ashikubi}!",
+"top": "Ma az élen: {ASHIKUBI|Ashikubi}."
+}
+},
+{
+"sid": "76561199386830242",
+"name": "Arnie04",
+"lines": {
+"join": "Nézzük: {Arnie04|Arnie} a gyorsaságin.",
+"start": "Rajtra vár: {Arnie04|Arnie}.",
+"go": "Rajt! Megy {Arnie04|Arnie}!",
+"finish": "És itt van a célban: {Arnie04|Arnie}!",
+"top": "A mai megverendő idő tulajdonosa: {Arnie04|Arnie}."
+}
+},
+{
+"sid": "76561199188448768",
+"name": "Xeno@",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {Xeno@|Xeno}.",
+"start": "A rajtvonalnál áll: {Xeno@|Xeno}.",
+"go": "Indul: {Xeno@|Xeno}!",
+"finish": "Célba ér: {Xeno@|Xeno}!",
+"top": "Ma {Xeno@|Xeno} diktálja a tempót."
+}
+},
+{
+"sid": "76561198016817795",
+"name": "Twisterounet",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {Twisterounet|Twisterounet}.",
+"start": "Rajtra vár: {Twisterounet|Twisterounet}.",
+"go": "Elrajtolt: {Twisterounet|Twisterounet}!",
+"finish": "És itt van a célban: {Twisterounet|Twisterounet}!",
+"top": "Az első helyen ma: {Twisterounet|Twisterounet}."
+}
+},
+{
+"sid": "76561198032510275",
+"name": "Seseri",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {Seseri|Seseri}.",
+"start": "A rajtnál: {Seseri|Seseri}.",
+"go": "Indul: {Seseri|Seseri}!",
+"finish": "Áthajt a célvonalon: {Seseri|Seseri}!",
+"top": "Ma {Seseri|Seseri} diktálja a tempót."
+}
+},
+{
+"sid": "76561198878106155",
+"name": "Steve_C78",
+"lines": {
+"join": "És most: {Steve_C78|Steve C}.",
+"start": "A rajtnál: {Steve_C78|Steve C}.",
+"go": "Indul: {Steve_C78|Steve C}!",
+"finish": "És itt van a célban: {Steve_C78|Steve C}!",
+"top": "Ma az élen: {Steve_C78|Steve C}."
+}
+},
+{
+"sid": "76561198300496080",
+"name": "Masa Raido",
+"lines": {
+"join": "Itt van {Masa Raido|Masa Raido}, épp a pályán.",
+"start": "A rajtnál: {Masa Raido|Masa Raido}.",
+"go": "Indul: {Masa Raido|Masa Raido}!",
+"finish": "És itt van a célban: {Masa Raido|Masa Raido}!",
+"top": "Ma az élen: {Masa Raido|Masa Raido}."
+}
+},
+{
+"sid": "76561198280844638",
+"name": "Claudio Boggio",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {Claudio Boggio|it-IT:Claudio Boggio}.",
+"start": "Rajtra vár: {Claudio Boggio|it-IT:Claudio Boggio}.",
+"go": "Rajt! Megy {Claudio Boggio|it-IT:Claudio Boggio}!",
+"finish": "Áthajt a célvonalon: {Claudio Boggio|it-IT:Claudio Boggio}!",
+"top": "A mai megverendő idő tulajdonosa: {Claudio Boggio|it-IT:Claudio Boggio}."
+}
+},
+{
+"sid": "76561199513017600",
+"name": "lingzhi_one",
+"lines": {
+"join": "Kapcsoljuk: {lingzhi_one|Lingzhi One}.",
+"start": "Rajtra vár: {lingzhi_one|Lingzhi One}.",
+"go": "Elrajtolt: {lingzhi_one|Lingzhi One}!",
+"finish": "Áthajt a célvonalon: {lingzhi_one|Lingzhi One}!",
+"top": "Ma az élen: {lingzhi_one|Lingzhi One}."
+}
+},
+{
+"sid": "76561198310082024",
+"name": "chrisjouan974",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {chrisjouan974|fr-FR:Chris Jouan}.",
+"start": "A rajtnál: {chrisjouan974|fr-FR:Chris Jouan}.",
+"go": "Indul: {chrisjouan974|fr-FR:Chris Jouan}!",
+"finish": "Célba ér: {chrisjouan974|fr-FR:Chris Jouan}!",
+"top": "A mai megverendő idő tulajdonosa: {chrisjouan974|fr-FR:Chris Jouan}."
+}
+},
+{
+"sid": "76561198894163441",
+"name": "koolzero",
+"lines": {
+"join": "Itt van {koolzero|Kool Zero}, épp a pályán.",
+"start": "A rajtnál: {koolzero|Kool Zero}.",
+"go": "Indul: {koolzero|Kool Zero}!",
+"finish": "És itt van a célban: {koolzero|Kool Zero}!",
+"top": "Ma az élen: {koolzero|Kool Zero}."
+}
+},
+{
+"sid": "76561198839225856",
+"name": "jts0uu",
+"lines": {
+"join": "Itt van {jts0uu|J T S}, épp a pályán.",
+"start": "A rajtnál: {jts0uu|J T S}.",
+"go": "Indul: {jts0uu|J T S}!",
+"finish": "Áthajt a célvonalon: {jts0uu|J T S}!",
+"top": "Az első helyen ma: {jts0uu|J T S}."
+}
+},
+{
+"sid": "76561198133378283",
+"name": "Oi",
+"lines": {
+"join": "És most: {Oi|Oi}.",
+"start": "A rajtnál: {Oi|Oi}.",
+"go": "Elrajtolt: {Oi|Oi}!",
+"finish": "Áthajt a célvonalon: {Oi|Oi}!",
+"top": "Az első helyen ma: {Oi|Oi}."
+}
+},
+{
+"sid": "76561198157543693",
+"name": "rkmalio2777",
+"lines": {
+"join": "Nézzük: {rkmalio2777|R K Malio} a gyorsaságin.",
+"start": "A rajtnál: {rkmalio2777|R K Malio}.",
+"go": "Indul: {rkmalio2777|R K Malio}!",
+"finish": "Áthajt a célvonalon: {rkmalio2777|R K Malio}!",
+"top": "A mai megverendő idő tulajdonosa: {rkmalio2777|R K Malio}."
+}
+},
+{
+"sid": "76561199264474225",
+"name": "Régis Gosselin",
+"lines": {
+"join": "És most: {Régis Gosselin|fr-FR:Régis Gosselin}.",
+"start": "Rajtra vár: {Régis Gosselin|fr-FR:Régis Gosselin}.",
+"go": "Indul: {Régis Gosselin|fr-FR:Régis Gosselin}!",
+"finish": "Célba ér: {Régis Gosselin|fr-FR:Régis Gosselin}!",
+"top": "Ma az élen: {Régis Gosselin|fr-FR:Régis Gosselin}."
+}
+},
+{
+"sid": "76561199394500357",
+"name": "転倒シミュレーター",
+"lines": {
+"join": "És most: {転倒シミュレーター|Tentou Simulator}.",
+"start": "A rajtvonalnál áll: {転倒シミュレーター|Tentou Simulator}.",
+"go": "Indul: {転倒シミュレーター|Tentou Simulator}!",
+"finish": "Áthajt a célvonalon: {転倒シミュレーター|Tentou Simulator}!",
+"top": "Az első helyen ma: {転倒シミュレーター|Tentou Simulator}."
+}
+},
+{
+"sid": "76561199290087398",
+"name": "Hoodlum",
+"lines": {
+"join": "És most: {Hoodlum|Hoodlum}.",
+"start": "A rajtvonalnál áll: {Hoodlum|Hoodlum}.",
+"go": "Rajt! Megy {Hoodlum|Hoodlum}!",
+"finish": "És itt van a célban: {Hoodlum|Hoodlum}!",
+"top": "Az első helyen ma: {Hoodlum|Hoodlum}."
+}
+},
+{
+"sid": "76561199722563443",
+"name": "lilian.pascual",
+"lines": {
+"join": "Nézzük: {lilian.pascual|fr-FR:Lilian Pascual} a gyorsaságin.",
+"start": "A rajtnál: {lilian.pascual|fr-FR:Lilian Pascual}.",
+"go": "Rajt! Megy {lilian.pascual|fr-FR:Lilian Pascual}!",
+"finish": "Célba ér: {lilian.pascual|fr-FR:Lilian Pascual}!",
+"top": "Ma {lilian.pascual|fr-FR:Lilian Pascual} diktálja a tempót."
+}
+},
+{
+"sid": "76561199511460095",
+"name": "マウスブンブン星人だ",
+"lines": {
+"join": "Itt van {マウスブンブン星人だ|Mouse Bun Bun Seijin da}, épp a pályán.",
+"start": "A rajtnál: {マウスブンブン星人だ|Mouse Bun Bun Seijin da}.",
+"go": "Elrajtolt: {マウスブンブン星人だ|Mouse Bun Bun Seijin da}!",
+"finish": "Áthajt a célvonalon: {マウスブンブン星人だ|Mouse Bun Bun Seijin da}!",
+"top": "A mai megverendő idő tulajdonosa: {マウスブンブン星人だ|Mouse Bun Bun Seijin da}."
+}
+},
+{
+"sid": "76561199231953448",
+"name": "Lolpop65663",
+"lines": {
+"join": "Kapcsoljuk: {Lolpop65663|Lolpop}.",
+"start": "Rajtra vár: {Lolpop65663|Lolpop}.",
+"go": "Indul: {Lolpop65663|Lolpop}!",
+"finish": "És itt van a célban: {Lolpop65663|Lolpop}!",
+"top": "Ma {Lolpop65663|Lolpop} diktálja a tempót."
+}
+},
+{
+"sid": "76561198242804482",
+"name": "BartalisTibor",
+"lines": {
+"join": "Kapcsoljuk: {BartalisTibor|hu-HU:Bartalis Tibor}.",
+"start": "A rajtvonalnál áll: {BartalisTibor|hu-HU:Bartalis Tibor}.",
+"go": "Rajt! Megy {BartalisTibor|hu-HU:Bartalis Tibor}!",
+"finish": "És itt van a célban: {BartalisTibor|hu-HU:Bartalis Tibor}!",
+"top": "Az első helyen ma: {BartalisTibor|hu-HU:Bartalis Tibor}."
+}
+},
+{
+"sid": "76561199091142590",
+"name": "L. Garandizou",
+"lines": {
+"join": "Nézzük: {L. Garandizou|fr-FR:L. Garandizou} a gyorsaságin.",
+"start": "A rajtvonalnál áll: {L. Garandizou|fr-FR:L. Garandizou}.",
+"go": "Indul: {L. Garandizou|fr-FR:L. Garandizou}!",
+"finish": "Áthajt a célvonalon: {L. Garandizou|fr-FR:L. Garandizou}!",
+"top": "A mai megverendő idő tulajdonosa: {L. Garandizou|fr-FR:L. Garandizou}."
+}
+},
+{
+"sid": "76561198136041415",
+"name": "Benny",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {Benny|Benny}.",
+"start": "Rajtra vár: {Benny|Benny}.",
+"go": "Rajt! Megy {Benny|Benny}!",
+"finish": "Áthajt a célvonalon: {Benny|Benny}!",
+"top": "Ma az élen: {Benny|Benny}."
+}
+},
+{
+"sid": "76561198258227754",
+"name": "Escaity",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {Escaity|Escaity}.",
+"start": "Rajtra vár: {Escaity|Escaity}.",
+"go": "Rajt! Megy {Escaity|Escaity}!",
+"finish": "És itt van a célban: {Escaity|Escaity}!",
+"top": "Ma {Escaity|Escaity} diktálja a tempót."
+}
+},
+{
+"sid": "76561198988736816",
+"name": "kenouchama1965",
+"lines": {
+"join": "Kapcsoljuk: {kenouchama1965|Kenouchama}.",
+"start": "A rajtnál: {kenouchama1965|Kenouchama}.",
+"go": "Indul: {kenouchama1965|Kenouchama}!",
+"finish": "És itt van a célban: {kenouchama1965|Kenouchama}!",
+"top": "A mai megverendő idő tulajdonosa: {kenouchama1965|Kenouchama}."
+}
+},
+{
+"sid": "76561199081609778",
+"name": "negima-acr",
+"lines": {
+"join": "Kapcsoljuk: {negima-acr|Negima}.",
+"start": "A rajtvonalnál áll: {negima-acr|Negima}.",
+"go": "Rajt! Megy {negima-acr|Negima}!",
+"finish": "Áthajt a célvonalon: {negima-acr|Negima}!",
+"top": "Ma az élen: {negima-acr|Negima}."
+}
+},
+{
+"sid": "76561199752729259",
+"name": "puttana gallo",
+"lines": {
+"join": "Kapcsoljuk: {puttana gallo|it-IT:Puttana Gallo}.",
+"start": "Rajtra vár: {puttana gallo|it-IT:Puttana Gallo}.",
+"go": "Elrajtolt: {puttana gallo|it-IT:Puttana Gallo}!",
+"finish": "Áthajt a célvonalon: {puttana gallo|it-IT:Puttana Gallo}!",
+"top": "A mai megverendő idő tulajdonosa: {puttana gallo|it-IT:Puttana Gallo}."
+}
+},
+{
+"sid": "76561198015166167",
+"name": "touhu072",
+"lines": {
+"join": "És most: {touhu072|touhu}.",
+"start": "A rajtvonalnál áll: {touhu072|touhu}.",
+"go": "Indul: {touhu072|touhu}!",
+"finish": "Áthajt a célvonalon: {touhu072|touhu}!",
+"top": "Ma az élen: {touhu072|touhu}."
+}
+},
+{
+"sid": "76561198024900724",
+"name": "show_ichi",
+"lines": {
+"join": "Itt van {show_ichi|Shoichi}, épp a pályán.",
+"start": "Rajtra vár: {show_ichi|Shoichi}.",
+"go": "Rajt! Megy {show_ichi|Shoichi}!",
+"finish": "Áthajt a célvonalon: {show_ichi|Shoichi}!",
+"top": "Ma az élen: {show_ichi|Shoichi}."
+}
+},
+{
+"sid": "76561198079837304",
+"name": "palulu__",
+"lines": {
+"join": "Kapcsoljuk: {palulu__|Palulu}.",
+"start": "Rajtra vár: {palulu__|Palulu}.",
+"go": "Indul: {palulu__|Palulu}!",
+"finish": "Célba ér: {palulu__|Palulu}!",
+"top": "Az első helyen ma: {palulu__|Palulu}."
+}
+},
+{
+"sid": "76561198313981572",
+"name": "orler.racing",
+"lines": {
+"join": "Kapcsoljuk: {orler.racing|Orler Racing}.",
+"start": "Rajtra vár: {orler.racing|Orler Racing}.",
+"go": "Elrajtolt: {orler.racing|Orler Racing}!",
+"finish": "És itt van a célban: {orler.racing|Orler Racing}!",
+"top": "A mai megverendő idő tulajdonosa: {orler.racing|Orler Racing}."
+}
+},
+{
+"sid": "76561198361950492",
+"name": "RedDevil91PL",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {RedDevil91PL|Red Devil}.",
+"start": "A rajtnál: {RedDevil91PL|Red Devil}.",
+"go": "Elrajtolt: {RedDevil91PL|Red Devil}!",
+"finish": "És itt van a célban: {RedDevil91PL|Red Devil}!",
+"top": "Ma {RedDevil91PL|Red Devil} diktálja a tempót."
+}
+},
+{
+"sid": "76561199556822338",
+"name": "paradicsom04",
+"lines": {
+"join": "Nézzük: {paradicsom04|hu-HU:Paradicsom} a gyorsaságin.",
+"start": "A rajtnál: {paradicsom04|hu-HU:Paradicsom}.",
+"go": "Elrajtolt: {paradicsom04|hu-HU:Paradicsom}!",
+"finish": "Áthajt a célvonalon: {paradicsom04|hu-HU:Paradicsom}!",
+"top": "Ma {paradicsom04|hu-HU:Paradicsom} diktálja a tempót."
+}
+},
+{
+"sid": "76561198003414449",
+"name": "KGeri",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {KGeri|hu-HU:K Geri}.",
+"start": "A rajtvonalnál áll: {KGeri|hu-HU:K Geri}.",
+"go": "Indul: {KGeri|hu-HU:K Geri}!",
+"finish": "Célba ér: {KGeri|hu-HU:K Geri}!",
+"top": "Az első helyen ma: {KGeri|hu-HU:K Geri}."
+}
+},
+{
+"sid": "76561197971049168",
+"name": "Dashimaki",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {Dashimaki|Dashimaki}.",
+"start": "Rajtra vár: {Dashimaki|Dashimaki}.",
+"go": "Indul: {Dashimaki|Dashimaki}!",
+"finish": "Áthajt a célvonalon: {Dashimaki|Dashimaki}!",
+"top": "Ma az élen: {Dashimaki|Dashimaki}."
+}
+},
+{
+"sid": "76561198146642047",
+"name": "autine_red",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {autine_red|Autine Red}.",
+"start": "A rajtvonalnál áll: {autine_red|Autine Red}.",
+"go": "Indul: {autine_red|Autine Red}!",
+"finish": "És itt van a célban: {autine_red|Autine Red}!",
+"top": "Ma {autine_red|Autine Red} diktálja a tempót."
+}
+},
+{
+"sid": "76561199793126891",
+"name": "Jacopo Primoli",
+"lines": {
+"join": "Nézzük: {Jacopo Primoli|it-IT:Jacopo Primoli} a gyorsaságin.",
+"start": "Rajtra vár: {Jacopo Primoli|it-IT:Jacopo Primoli}.",
+"go": "Rajt! Megy {Jacopo Primoli|it-IT:Jacopo Primoli}!",
+"finish": "Áthajt a célvonalon: {Jacopo Primoli|it-IT:Jacopo Primoli}!",
+"top": "Az első helyen ma: {Jacopo Primoli|it-IT:Jacopo Primoli}."
+}
+},
+{
+"sid": "76561198688065023",
+"name": "なぽりたん",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {なぽりたん|Napolitan}.",
+"start": "Rajtra vár: {なぽりたん|Napolitan}.",
+"go": "Elrajtolt: {なぽりたん|Napolitan}!",
+"finish": "Célba ér: {なぽりたん|Napolitan}!",
+"top": "Az első helyen ma: {なぽりたん|Napolitan}."
+}
+},
+{
+"sid": "76561199188934130",
+"name": "BP_Ammo AKM",
+"lines": {
+"join": "Nézzük: {BP_Ammo AKM|Ammo A K M} a gyorsaságin.",
+"start": "A rajtnál: {BP_Ammo AKM|Ammo A K M}.",
+"go": "Rajt! Megy {BP_Ammo AKM|Ammo A K M}!",
+"finish": "És itt van a célban: {BP_Ammo AKM|Ammo A K M}!",
+"top": "Ma az élen: {BP_Ammo AKM|Ammo A K M}."
+}
+},
+{
+"sid": "76561198767984792",
+"name": "Michele Evangelisti",
+"lines": {
+"join": "Itt van {Michele Evangelisti|it-IT:Michele Evangelisti}, épp a pályán.",
+"start": "A rajtnál: {Michele Evangelisti|it-IT:Michele Evangelisti}.",
+"go": "Rajt! Megy {Michele Evangelisti|it-IT:Michele Evangelisti}!",
+"finish": "Célba ér: {Michele Evangelisti|it-IT:Michele Evangelisti}!",
+"top": "Az első helyen ma: {Michele Evangelisti|it-IT:Michele Evangelisti}."
+}
+},
+{
+"sid": "76561198020317039",
+"name": "Köles Tomi",
+"lines": {
+"join": "És most: {Köles Tomi|Köles Tomi}.",
+"start": "A rajtnál: {Köles Tomi|Köles Tomi}.",
+"go": "Elrajtolt: {Köles Tomi|Köles Tomi}!",
+"finish": "Célba ér: {Köles Tomi|Köles Tomi}!",
+"top": "Ma az élen: {Köles Tomi|Köles Tomi}."
+}
+},
+{
+"sid": "76561199676670098",
+"name": "godspeedflog",
+"lines": {
+"join": "Nézzük: {godspeedflog|godspeedflog} a gyorsaságin.",
+"start": "A rajtvonalnál áll: {godspeedflog|godspeedflog}.",
+"go": "Elrajtolt: {godspeedflog|godspeedflog}!",
+"finish": "Áthajt a célvonalon: {godspeedflog|godspeedflog}!",
+"top": "A mai megverendő idő tulajdonosa: {godspeedflog|godspeedflog}."
+}
+},
+{
+"sid": "76561199135168147",
+"name": "deudetension98",
+"lines": {
+"join": "Kapcsoljuk: {deudetension98|deudetension}.",
+"start": "A rajtvonalnál áll: {deudetension98|deudetension}.",
+"go": "Elrajtolt: {deudetension98|deudetension}!",
+"finish": "És itt van a célban: {deudetension98|deudetension}!",
+"top": "Ma az élen: {deudetension98|deudetension}."
+}
+},
+{
+"sid": "76561199223841417",
+"name": "kova",
+"lines": {
+"join": "Itt van {kova|kova}, épp a pályán.",
+"start": "A rajtnál: {kova|kova}.",
+"go": "Indul: {kova|kova}!",
+"finish": "És itt van a célban: {kova|kova}!",
+"top": "A mai megverendő idő tulajdonosa: {kova|kova}."
+}
+},
+{
+"sid": "76561198732389884",
+"name": "filipeborges1987",
+"lines": {
+"join": "És most: {filipeborges1987|filipeborges}.",
+"start": "A rajtnál: {filipeborges1987|filipeborges}.",
+"go": "Elrajtolt: {filipeborges1987|filipeborges}!",
+"finish": "És itt van a célban: {filipeborges1987|filipeborges}!",
+"top": "Az első helyen ma: {filipeborges1987|filipeborges}."
+}
+},
+{
+"sid": "76561198173348579",
+"name": "kane001956",
+"lines": {
+"join": "Itt van {kane001956|kane}, épp a pályán.",
+"start": "A rajtvonalnál áll: {kane001956|kane}.",
+"go": "Indul: {kane001956|kane}!",
+"finish": "Áthajt a célvonalon: {kane001956|kane}!",
+"top": "Az első helyen ma: {kane001956|kane}."
+}
+},
+{
+"sid": "76561198147840560",
+"name": "Royal Jhaa",
+"lines": {
+"join": "Nézzük: {Royal Jhaa|Royal Jhaa} a gyorsaságin.",
+"start": "A rajtnál: {Royal Jhaa|Royal Jhaa}.",
+"go": "Indul: {Royal Jhaa|Royal Jhaa}!",
+"finish": "Áthajt a célvonalon: {Royal Jhaa|Royal Jhaa}!",
+"top": "Az első helyen ma: {Royal Jhaa|Royal Jhaa}."
+}
+},
+{
+"sid": "76561199618965633",
+"name": "Danics Laci",
+"lines": {
+"join": "Nézzük: {Danics Laci|Danics Laci} a gyorsaságin.",
+"start": "A rajtvonalnál áll: {Danics Laci|Danics Laci}.",
+"go": "Indul: {Danics Laci|Danics Laci}!",
+"finish": "Célba ér: {Danics Laci|Danics Laci}!",
+"top": "A mai megverendő idő tulajdonosa: {Danics Laci|Danics Laci}."
+}
+},
+{
+"sid": "76561198046130927",
+"name": "N.Kimura",
+"lines": {
+"join": "Nézzük: {N.Kimura|N Kimura} a gyorsaságin.",
+"start": "A rajtvonalnál áll: {N.Kimura|N Kimura}.",
+"go": "Indul: {N.Kimura|N Kimura}!",
+"finish": "És itt van a célban: {N.Kimura|N Kimura}!",
+"top": "A mai megverendő idő tulajdonosa: {N.Kimura|N Kimura}."
+}
+},
+{
+"sid": "76561198881006867",
+"name": "vlaci1216",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {vlaci1216|hu-HU:V Laci}.",
+"start": "A rajtvonalnál áll: {vlaci1216|hu-HU:V Laci}.",
+"go": "Elrajtolt: {vlaci1216|hu-HU:V Laci}!",
+"finish": "Célba ér: {vlaci1216|hu-HU:V Laci}!",
+"top": "Ma az élen: {vlaci1216|hu-HU:V Laci}."
+}
+},
+{
+"sid": "76561199122223244",
+"name": "tatsuya309",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {tatsuya309|tatsuya}.",
+"start": "Rajtra vár: {tatsuya309|tatsuya}.",
+"go": "Indul: {tatsuya309|tatsuya}!",
+"finish": "És itt van a célban: {tatsuya309|tatsuya}!",
+"top": "Ma {tatsuya309|tatsuya} diktálja a tempót."
+}
+},
+{
+"sid": "76561199649986337",
+"name": "osoiyo",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {osoiyo|osoiyo}.",
+"start": "A rajtvonalnál áll: {osoiyo|osoiyo}.",
+"go": "Indul: {osoiyo|osoiyo}!",
+"finish": "És itt van a célban: {osoiyo|osoiyo}!",
+"top": "Ma az élen: {osoiyo|osoiyo}."
+}
+},
+{
+"sid": "76561197988305133",
+"name": "Demartini Stefano",
+"lines": {
+"join": "Kapcsoljuk: {Demartini Stefano|it-IT:Demartini Stefano}.",
+"start": "Rajtra vár: {Demartini Stefano|it-IT:Demartini Stefano}.",
+"go": "Elrajtolt: {Demartini Stefano|it-IT:Demartini Stefano}!",
+"finish": "És itt van a célban: {Demartini Stefano|it-IT:Demartini Stefano}!",
+"top": "A mai megverendő idő tulajdonosa: {Demartini Stefano|it-IT:Demartini Stefano}."
+}
+},
+{
+"sid": "76561199214452225",
+"name": "Typeindoor",
+"lines": {
+"join": "Itt van {Typeindoor|Typeindoor}, épp a pályán.",
+"start": "A rajtnál: {Typeindoor|Typeindoor}.",
+"go": "Indul: {Typeindoor|Typeindoor}!",
+"finish": "Célba ér: {Typeindoor|Typeindoor}!",
+"top": "Ma {Typeindoor|Typeindoor} diktálja a tempót."
+}
+},
+{
+"sid": "76561198018117202",
+"name": "TNG_Brakketto",
+"lines": {
+"join": "És most: {TNG_Brakketto|it-IT:Brakketto}.",
+"start": "A rajtnál: {TNG_Brakketto|it-IT:Brakketto}.",
+"go": "Indul: {TNG_Brakketto|it-IT:Brakketto}!",
+"finish": "Célba ér: {TNG_Brakketto|it-IT:Brakketto}!",
+"top": "Ma {TNG_Brakketto|it-IT:Brakketto} diktálja a tempót."
+}
+},
+{
+"sid": "76561198398236258",
+"name": "C. Benevides",
+"lines": {
+"join": "Kapcsoljuk: {C. Benevides|pt-PT:C Benevides}.",
+"start": "Rajtra vár: {C. Benevides|pt-PT:C Benevides}.",
+"go": "Elrajtolt: {C. Benevides|pt-PT:C Benevides}!",
+"finish": "Célba ér: {C. Benevides|pt-PT:C Benevides}!",
+"top": "Ma az élen: {C. Benevides|pt-PT:C Benevides}."
+}
+},
+{
+"sid": "76561199113352641",
+"name": "Takeshi Suzuki",
+"lines": {
+"join": "Nézzük: {Takeshi Suzuki|Takeshi Suzuki} a gyorsaságin.",
+"start": "A rajtvonalnál áll: {Takeshi Suzuki|Takeshi Suzuki}.",
+"go": "Elrajtolt: {Takeshi Suzuki|Takeshi Suzuki}!",
+"finish": "Célba ér: {Takeshi Suzuki|Takeshi Suzuki}!",
+"top": "Az első helyen ma: {Takeshi Suzuki|Takeshi Suzuki}."
+}
+},
+{
+"sid": "76561199003920737",
+"name": "Thibaut",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {Thibaut|Thibaut}.",
+"start": "Rajtra vár: {Thibaut|Thibaut}.",
+"go": "Indul: {Thibaut|Thibaut}!",
+"finish": "És itt van a célban: {Thibaut|Thibaut}!",
+"top": "A mai megverendő idő tulajdonosa: {Thibaut|Thibaut}."
+}
+},
+{
+"sid": "76561199105962798",
+"name": "ouchisama",
+"lines": {
+"join": "Nézzük: {ouchisama|ouchisama} a gyorsaságin.",
+"start": "A rajtnál: {ouchisama|ouchisama}.",
+"go": "Rajt! Megy {ouchisama|ouchisama}!",
+"finish": "Célba ér: {ouchisama|ouchisama}!",
+"top": "Az első helyen ma: {ouchisama|ouchisama}."
+}
+},
+{
+"sid": "76561199061267934",
+"name": "GFnR_もとこう",
+"lines": {
+"join": "Kapcsoljuk: {GFnR_もとこう|Motokou}.",
+"start": "A rajtvonalnál áll: {GFnR_もとこう|Motokou}.",
+"go": "Indul: {GFnR_もとこう|Motokou}!",
+"finish": "Áthajt a célvonalon: {GFnR_もとこう|Motokou}!",
+"top": "Az első helyen ma: {GFnR_もとこう|Motokou}."
+}
+},
+{
+"sid": "76561199796096379",
+"name": "Xtian",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {Xtian|Xtian}.",
+"start": "A rajtvonalnál áll: {Xtian|Xtian}.",
+"go": "Elrajtolt: {Xtian|Xtian}!",
+"finish": "És itt van a célban: {Xtian|Xtian}!",
+"top": "Ma {Xtian|Xtian} diktálja a tempót."
+}
+},
+{
+"sid": "76561197986295615",
+"name": "Ian lemessurier",
+"lines": {
+"join": "Itt van {Ian lemessurier|Ian Le Messurier}, épp a pályán.",
+"start": "Rajtra vár: {Ian lemessurier|Ian Le Messurier}.",
+"go": "Indul: {Ian lemessurier|Ian Le Messurier}!",
+"finish": "Áthajt a célvonalon: {Ian lemessurier|Ian Le Messurier}!",
+"top": "Ma {Ian lemessurier|Ian Le Messurier} diktálja a tempót."
+}
+},
+{
+"sid": "76561198402409137",
+"name": "kenji",
+"lines": {
+"join": "Itt van {kenji|kenji}, épp a pályán.",
+"start": "Rajtra vár: {kenji|kenji}.",
+"go": "Indul: {kenji|kenji}!",
+"finish": "Áthajt a célvonalon: {kenji|kenji}!",
+"top": "Ma {kenji|kenji} diktálja a tempót."
+}
+},
+{
+"sid": "76561199515879542",
+"name": "tuyopon",
+"lines": {
+"join": "Kapcsoljuk: {tuyopon|tuyopon}.",
+"start": "A rajtnál: {tuyopon|tuyopon}.",
+"go": "Rajt! Megy {tuyopon|tuyopon}!",
+"finish": "Célba ér: {tuyopon|tuyopon}!",
+"top": "Az első helyen ma: {tuyopon|tuyopon}."
+}
+},
+{
+"sid": "76561198451873516",
+"name": "hideo takada",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {hideo takada|Hideo Takada}.",
+"start": "A rajtnál: {hideo takada|Hideo Takada}.",
+"go": "Indul: {hideo takada|Hideo Takada}!",
+"finish": "Célba ér: {hideo takada|Hideo Takada}!",
+"top": "A mai megverendő idő tulajdonosa: {hideo takada|Hideo Takada}."
+}
+},
+{
+"sid": "76561198308757877",
+"name": "NIIMI Nishiki",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {NIIMI Nishiki|Niimi Nishiki}.",
+"start": "A rajtnál: {NIIMI Nishiki|Niimi Nishiki}.",
+"go": "Rajt! Megy {NIIMI Nishiki|Niimi Nishiki}!",
+"finish": "Áthajt a célvonalon: {NIIMI Nishiki|Niimi Nishiki}!",
+"top": "Az első helyen ma: {NIIMI Nishiki|Niimi Nishiki}."
+}
+},
+{
+"sid": "76561198874178345",
+"name": "GEB",
+"lines": {
+"join": "Kapcsoljuk: {GEB|G E B}.",
+"start": "A rajtnál: {GEB|G E B}.",
+"go": "Elrajtolt: {GEB|G E B}!",
+"finish": "Áthajt a célvonalon: {GEB|G E B}!",
+"top": "A mai megverendő idő tulajdonosa: {GEB|G E B}."
+}
+},
+{
+"sid": "76561198255535675",
+"name": "mushizou",
+"lines": {
+"join": "Nézzük: {mushizou|mushizou} a gyorsaságin.",
+"start": "A rajtvonalnál áll: {mushizou|mushizou}.",
+"go": "Elrajtolt: {mushizou|mushizou}!",
+"finish": "Áthajt a célvonalon: {mushizou|mushizou}!",
+"top": "A mai megverendő idő tulajdonosa: {mushizou|mushizou}."
+}
+},
+{
+"sid": "76561198098391425",
+"name": "Met",
+"lines": {
+"join": "És most: {Met|Met}.",
+"start": "A rajtnál: {Met|Met}.",
+"go": "Rajt! Megy {Met|Met}!",
+"finish": "Áthajt a célvonalon: {Met|Met}!",
+"top": "A mai megverendő idő tulajdonosa: {Met|Met}."
+}
+},
+{
+"sid": "76561199227085501",
+"name": "WARNERFUR",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {WARNERFUR|Warnerfur}.",
+"start": "Rajtra vár: {WARNERFUR|Warnerfur}.",
+"go": "Indul: {WARNERFUR|Warnerfur}!",
+"finish": "És itt van a célban: {WARNERFUR|Warnerfur}!",
+"top": "Ma {WARNERFUR|Warnerfur} diktálja a tempót."
+}
+},
+{
+"sid": "76561198776354798",
+"name": "clementcoulez",
+"lines": {
+"join": "És most: {clementcoulez|clementcoulez}.",
+"start": "Rajtra vár: {clementcoulez|clementcoulez}.",
+"go": "Rajt! Megy {clementcoulez|clementcoulez}!",
+"finish": "És itt van a célban: {clementcoulez|clementcoulez}!",
+"top": "Az első helyen ma: {clementcoulez|clementcoulez}."
+}
+},
+{
+"sid": "76561199046447674",
+"name": "mozesmate95",
+"lines": {
+"join": "Nézzük: {mozesmate95|hu-HU:Mózes Máté} a gyorsaságin.",
+"start": "Rajtra vár: {mozesmate95|hu-HU:Mózes Máté}.",
+"go": "Rajt! Megy {mozesmate95|hu-HU:Mózes Máté}!",
+"finish": "És itt van a célban: {mozesmate95|hu-HU:Mózes Máté}!",
+"top": "Ma az élen: {mozesmate95|hu-HU:Mózes Máté}."
+}
+},
+{
+"sid": "76561198664225069",
+"name": "Ya-ma P",
+"lines": {
+"join": "Itt van {Ya-ma P|Yama P}, épp a pályán.",
+"start": "A rajtvonalnál áll: {Ya-ma P|Yama P}.",
+"go": "Elrajtolt: {Ya-ma P|Yama P}!",
+"finish": "És itt van a célban: {Ya-ma P|Yama P}!",
+"top": "Ma az élen: {Ya-ma P|Yama P}."
+}
+},
+{
+"sid": "76561198028811165",
+"name": "Roccon-m",
+"lines": {
+"join": "Nézzük: {Roccon-m|Roccon M} a gyorsaságin.",
+"start": "Rajtra vár: {Roccon-m|Roccon M}.",
+"go": "Elrajtolt: {Roccon-m|Roccon M}!",
+"finish": "És itt van a célban: {Roccon-m|Roccon M}!",
+"top": "Ma az élen: {Roccon-m|Roccon M}."
+}
+},
+{
+"sid": "76561198827693775",
+"name": "ao",
+"lines": {
+"join": "Kapcsoljuk: {ao|Ao}.",
+"start": "Rajtra vár: {ao|Ao}.",
+"go": "Elrajtolt: {ao|Ao}!",
+"finish": "Áthajt a célvonalon: {ao|Ao}!",
+"top": "Az első helyen ma: {ao|Ao}."
+}
+},
+{
+"sid": "76561199821390065",
+"name": "Terra na Veia",
+"lines": {
+"join": "És most: {Terra na Veia|pt-BR:Terra na Veia}.",
+"start": "A rajtnál: {Terra na Veia|pt-BR:Terra na Veia}.",
+"go": "Rajt! Megy {Terra na Veia|pt-BR:Terra na Veia}!",
+"finish": "És itt van a célban: {Terra na Veia|pt-BR:Terra na Veia}!",
+"top": "A mai megverendő idő tulajdonosa: {Terra na Veia|pt-BR:Terra na Veia}."
+}
+},
+{
+"sid": "76561199234408067",
+"name": "田中TANAKA",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {田中TANAKA|Tanaka}.",
+"start": "A rajtvonalnál áll: {田中TANAKA|Tanaka}.",
+"go": "Elrajtolt: {田中TANAKA|Tanaka}!",
+"finish": "Áthajt a célvonalon: {田中TANAKA|Tanaka}!",
+"top": "Ma {田中TANAKA|Tanaka} diktálja a tempót."
+}
+},
+{
+"sid": "76561199009710916",
+"name": "broccoli",
+"lines": {
+"join": "Itt van {broccoli|broccoli}, épp a pályán.",
+"start": "A rajtnál: {broccoli|broccoli}.",
+"go": "Elrajtolt: {broccoli|broccoli}!",
+"finish": "Áthajt a célvonalon: {broccoli|broccoli}!",
+"top": "Ma az élen: {broccoli|broccoli}."
+}
+},
+{
+"sid": "76561199569972037",
+"name": "nikopondan",
+"lines": {
+"join": "Kapcsoljuk: {nikopondan|nikopondan}.",
+"start": "Rajtra vár: {nikopondan|nikopondan}.",
+"go": "Rajt! Megy {nikopondan|nikopondan}!",
+"finish": "Áthajt a célvonalon: {nikopondan|nikopondan}!",
+"top": "Ma {nikopondan|nikopondan} diktálja a tempót."
+}
+},
+{
+"sid": "76561198968429749",
+"name": "ANGELHEART",
+"lines": {
+"join": "És most: {ANGELHEART|Angelheart}.",
+"start": "A rajtvonalnál áll: {ANGELHEART|Angelheart}.",
+"go": "Rajt! Megy {ANGELHEART|Angelheart}!",
+"finish": "És itt van a célban: {ANGELHEART|Angelheart}!",
+"top": "A mai megverendő idő tulajdonosa: {ANGELHEART|Angelheart}."
+}
+},
+{
+"sid": "76561198882135390",
+"name": "Amario57",
+"lines": {
+"join": "Nézzük: {Amario57|Amario} a gyorsaságin.",
+"start": "A rajtvonalnál áll: {Amario57|Amario}.",
+"go": "Rajt! Megy {Amario57|Amario}!",
+"finish": "Célba ér: {Amario57|Amario}!",
+"top": "Ma az élen: {Amario57|Amario}."
+}
+},
+{
+"sid": "76561199439120296",
+"name": "Kovács Gábor",
+"lines": {
+"join": "Nézzük: {Kovács Gábor|Kovács Gábor} a gyorsaságin.",
+"start": "Rajtra vár: {Kovács Gábor|Kovács Gábor}.",
+"go": "Indul: {Kovács Gábor|Kovács Gábor}!",
+"finish": "Célba ér: {Kovács Gábor|Kovács Gábor}!",
+"top": "Az első helyen ma: {Kovács Gábor|Kovács Gábor}."
+}
+},
+{
+"sid": "76561199610440210",
+"name": "ma-kun",
+"lines": {
+"join": "Kapcsoljuk: {ma-kun|Ma-kun}.",
+"start": "Rajtra vár: {ma-kun|Ma-kun}.",
+"go": "Indul: {ma-kun|Ma-kun}!",
+"finish": "Áthajt a célvonalon: {ma-kun|Ma-kun}!",
+"top": "Az első helyen ma: {ma-kun|Ma-kun}."
+}
+},
+{
+"sid": "76561199300735186",
+"name": "StoneCat",
+"lines": {
+"join": "Nézzük: {StoneCat|Stone Cat} a gyorsaságin.",
+"start": "A rajtnál: {StoneCat|Stone Cat}.",
+"go": "Elrajtolt: {StoneCat|Stone Cat}!",
+"finish": "Áthajt a célvonalon: {StoneCat|Stone Cat}!",
+"top": "Ma az élen: {StoneCat|Stone Cat}."
+}
+},
+{
+"sid": "76561199687860708",
+"name": "sarukaiseki031",
+"lines": {
+"join": "Itt van {sarukaiseki031|sarukaiseki}, épp a pályán.",
+"start": "Rajtra vár: {sarukaiseki031|sarukaiseki}.",
+"go": "Indul: {sarukaiseki031|sarukaiseki}!",
+"finish": "És itt van a célban: {sarukaiseki031|sarukaiseki}!",
+"top": "Az első helyen ma: {sarukaiseki031|sarukaiseki}."
+}
+},
+{
+"sid": "76561198051420773",
+"name": "MaybeIWill",
+"lines": {
+"join": "És most: {MaybeIWill|Maybe I Will}.",
+"start": "Rajtra vár: {MaybeIWill|Maybe I Will}.",
+"go": "Indul: {MaybeIWill|Maybe I Will}!",
+"finish": "És itt van a célban: {MaybeIWill|Maybe I Will}!",
+"top": "A mai megverendő idő tulajdonosa: {MaybeIWill|Maybe I Will}."
+}
+},
+{
+"sid": "76561199190407694",
+"name": "Geri  .HuN.",
+"lines": {
+"join": "És most: {Geri  .HuN.|hu-HU:Geri}.",
+"start": "A rajtvonalnál áll: {Geri  .HuN.|hu-HU:Geri}.",
+"go": "Elrajtolt: {Geri  .HuN.|hu-HU:Geri}!",
+"finish": "Áthajt a célvonalon: {Geri  .HuN.|hu-HU:Geri}!",
+"top": "Az első helyen ma: {Geri  .HuN.|hu-HU:Geri}."
+}
+},
+{
+"sid": "76561198014005901",
+"name": "David Sarkadi",
+"lines": {
+"join": "Nézzük: {David Sarkadi|David Sarkadi} a gyorsaságin.",
+"start": "A rajtnál: {David Sarkadi|David Sarkadi}.",
+"go": "Rajt! Megy {David Sarkadi|David Sarkadi}!",
+"finish": "És itt van a célban: {David Sarkadi|David Sarkadi}!",
+"top": "Ma az élen: {David Sarkadi|David Sarkadi}."
+}
+},
+{
+"sid": "76561198039570038",
+"name": "momityen",
+"lines": {
+"join": "Kapcsoljuk: {momityen|momityen}.",
+"start": "A rajtnál: {momityen|momityen}.",
+"go": "Rajt! Megy {momityen|momityen}!",
+"finish": "És itt van a célban: {momityen|momityen}!",
+"top": "Ma az élen: {momityen|momityen}."
+}
+},
+{
+"sid": "76561199629137521",
+"name": "OPUŚ",
+"lines": {
+"join": "Kapcsoljuk: {OPUŚ|pl-PL:Opuś}.",
+"start": "Rajtra vár: {OPUŚ|pl-PL:Opuś}.",
+"go": "Elrajtolt: {OPUŚ|pl-PL:Opuś}!",
+"finish": "Célba ér: {OPUŚ|pl-PL:Opuś}!",
+"top": "Ma az élen: {OPUŚ|pl-PL:Opuś}."
+}
+},
+{
+"sid": "76561198832781942",
+"name": "Shin-Sin",
+"lines": {
+"join": "Nézzük: {Shin-Sin|Shin Sin} a gyorsaságin.",
+"start": "Rajtra vár: {Shin-Sin|Shin Sin}.",
+"go": "Rajt! Megy {Shin-Sin|Shin Sin}!",
+"finish": "Áthajt a célvonalon: {Shin-Sin|Shin Sin}!",
+"top": "Az első helyen ma: {Shin-Sin|Shin Sin}."
+}
+},
+{
+"sid": "76561199668269756",
+"name": "volkl-yoshi",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {volkl-yoshi|Volkl Yoshi}.",
+"start": "A rajtvonalnál áll: {volkl-yoshi|Volkl Yoshi}.",
+"go": "Rajt! Megy {volkl-yoshi|Volkl Yoshi}!",
+"finish": "És itt van a célban: {volkl-yoshi|Volkl Yoshi}!",
+"top": "Ma {volkl-yoshi|Volkl Yoshi} diktálja a tempót."
+}
+},
+{
+"sid": "76561199885989079",
+"name": "MSC_Lmey",
+"lines": {
+"join": "Nézzük: {MSC_Lmey|L Mey} a gyorsaságin.",
+"start": "A rajtvonalnál áll: {MSC_Lmey|L Mey}.",
+"go": "Rajt! Megy {MSC_Lmey|L Mey}!",
+"finish": "És itt van a célban: {MSC_Lmey|L Mey}!",
+"top": "Ma {MSC_Lmey|L Mey} diktálja a tempót."
+}
+},
+{
+"sid": "76561199478082084",
+"name": "hotakas3312",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {hotakas3312|hotakas}.",
+"start": "A rajtnál: {hotakas3312|hotakas}.",
+"go": "Elrajtolt: {hotakas3312|hotakas}!",
+"finish": "Célba ér: {hotakas3312|hotakas}!",
+"top": "Ma {hotakas3312|hotakas} diktálja a tempót."
+}
+},
+{
+"sid": "76561198845556515",
+"name": "hrsmto",
+"lines": {
+"join": "Kapcsoljuk: {hrsmto|H R S M T O}.",
+"start": "A rajtnál: {hrsmto|H R S M T O}.",
+"go": "Elrajtolt: {hrsmto|H R S M T O}!",
+"finish": "Áthajt a célvonalon: {hrsmto|H R S M T O}!",
+"top": "A mai megverendő idő tulajdonosa: {hrsmto|H R S M T O}."
+}
+},
+{
+"sid": "76561198129467842",
+"name": "Hs autosport",
+"lines": {
+"join": "Kapcsoljuk: {Hs autosport|H S Autosport}.",
+"start": "A rajtvonalnál áll: {Hs autosport|H S Autosport}.",
+"go": "Indul: {Hs autosport|H S Autosport}!",
+"finish": "Célba ér: {Hs autosport|H S Autosport}!",
+"top": "Ma az élen: {Hs autosport|H S Autosport}."
+}
+},
+{
+"sid": "76561199806366962",
+"name": "Mameshiba",
+"lines": {
+"join": "Kapcsoljuk: {Mameshiba|Mameshiba}.",
+"start": "Rajtra vár: {Mameshiba|Mameshiba}.",
+"go": "Indul: {Mameshiba|Mameshiba}!",
+"finish": "Célba ér: {Mameshiba|Mameshiba}!",
+"top": "Ma az élen: {Mameshiba|Mameshiba}."
+}
+},
+{
+"sid": "76561197992780642",
+"name": "Attila Tullner",
+"lines": {
+"join": "És most: {Attila Tullner|Attila Tullner}.",
+"start": "A rajtvonalnál áll: {Attila Tullner|Attila Tullner}.",
+"go": "Elrajtolt: {Attila Tullner|Attila Tullner}!",
+"finish": "Áthajt a célvonalon: {Attila Tullner|Attila Tullner}!",
+"top": "Ma {Attila Tullner|Attila Tullner} diktálja a tempót."
+}
+},
+{
+"sid": "76561198081526934",
+"name": "S0ul",
+"lines": {
+"join": "Itt van {S0ul|Soul}, épp a pályán.",
+"start": "Rajtra vár: {S0ul|Soul}.",
+"go": "Elrajtolt: {S0ul|Soul}!",
+"finish": "Áthajt a célvonalon: {S0ul|Soul}!",
+"top": "Az első helyen ma: {S0ul|Soul}."
+}
+},
+{
+"sid": "76561199751627748",
+"name": "birutoshi92",
+"lines": {
+"join": "Nézzük: {birutoshi92|birutoshi} a gyorsaságin.",
+"start": "Rajtra vár: {birutoshi92|birutoshi}.",
+"go": "Rajt! Megy {birutoshi92|birutoshi}!",
+"finish": "Célba ér: {birutoshi92|birutoshi}!",
+"top": "Ma {birutoshi92|birutoshi} diktálja a tempót."
+}
+},
+{
+"sid": "76561198141776689",
+"name": "Nightblade",
+"lines": {
+"join": "Nézzük: {Nightblade|Nightblade} a gyorsaságin.",
+"start": "Rajtra vár: {Nightblade|Nightblade}.",
+"go": "Elrajtolt: {Nightblade|Nightblade}!",
+"finish": "És itt van a célban: {Nightblade|Nightblade}!",
+"top": "A mai megverendő idő tulajdonosa: {Nightblade|Nightblade}."
+}
+},
+{
+"sid": "76561199592227601",
+"name": "M.iwasaki",
+"lines": {
+"join": "Itt van {M.iwasaki|M. Iwasaki}, épp a pályán.",
+"start": "A rajtvonalnál áll: {M.iwasaki|M. Iwasaki}.",
+"go": "Rajt! Megy {M.iwasaki|M. Iwasaki}!",
+"finish": "Áthajt a célvonalon: {M.iwasaki|M. Iwasaki}!",
+"top": "A mai megverendő idő tulajdonosa: {M.iwasaki|M. Iwasaki}."
+}
+},
+{
+"sid": "76561198161849299",
+"name": "formula1954",
+"lines": {
+"join": "Itt van {formula1954|Formula}, épp a pályán.",
+"start": "A rajtvonalnál áll: {formula1954|Formula}.",
+"go": "Indul: {formula1954|Formula}!",
+"finish": "És itt van a célban: {formula1954|Formula}!",
+"top": "Ma az élen: {formula1954|Formula}."
+}
+},
+{
+"sid": "76561198071498470",
+"name": "totorokata",
+"lines": {
+"join": "Lássuk, hogy halad. A pályán: {totorokata|totorokata}.",
+"start": "A rajtvonalnál áll: {totorokata|totorokata}.",
+"go": "Elrajtolt: {totorokata|totorokata}!",
+"finish": "Áthajt a célvonalon: {totorokata|totorokata}!",
+"top": "Ma az élen: {totorokata|totorokata}."
+}
+},
+{
+"sid": "76561198442002298",
+"name": "Fehér Szabolcs",
+"lines": {
+"join": "És most: {Fehér Szabolcs|Fehér Szabolcs}.",
+"start": "Rajtra vár: {Fehér Szabolcs|Fehér Szabolcs}.",
+"go": "Rajt! Megy {Fehér Szabolcs|Fehér Szabolcs}!",
+"finish": "Célba ér: {Fehér Szabolcs|Fehér Szabolcs}!",
+"top": "A mai megverendő idő tulajdonosa: {Fehér Szabolcs|Fehér Szabolcs}."
+}
+},
+{
+"sid": "76561199583485351",
+"name": "gakeno_otomo",
+"lines": {
+"join": "Nézzük: {gakeno_otomo|gakeno otomo} a gyorsaságin.",
+"start": "A rajtvonalnál áll: {gakeno_otomo|gakeno otomo}.",
+"go": "Rajt! Megy {gakeno_otomo|gakeno otomo}!",
+"finish": "És itt van a célban: {gakeno_otomo|gakeno otomo}!",
+"top": "Az első helyen ma: {gakeno_otomo|gakeno otomo}."
+}
+},
+{
+"sid": "76561198789236576",
+"name": "falbioz",
+"lines": {
+"join": "És most: {falbioz|falbioz}.",
+"start": "A rajtvonalnál áll: {falbioz|falbioz}.",
+"go": "Rajt! Megy {falbioz|falbioz}!",
+"finish": "És itt van a célban: {falbioz|falbioz}!",
+"top": "Az első helyen ma: {falbioz|falbioz}."
+}
+},
+{
+"sid": "76561198172202439",
+"name": "Masahei",
+"lines": {
+"join": "És most: {Masahei|Masahei}.",
+"start": "Rajtra vár: {Masahei|Masahei}.",
+"go": "Rajt! Megy {Masahei|Masahei}!",
+"finish": "Célba ér: {Masahei|Masahei}!",
+"top": "Ma {Masahei|Masahei} diktálja a tempót."
+}
+},
+{
+"sid": "76561198106423937",
+"name": "fableeds",
+"lines": {
+"join": "Nézzük: {fableeds|fableeds} a gyorsaságin.",
+"start": "A rajtnál: {fableeds|fableeds}.",
+"go": "Elrajtolt: {fableeds|fableeds}!",
+"finish": "És itt van a célban: {fableeds|fableeds}!",
+"top": "A mai megverendő idő tulajdonosa: {fableeds|fableeds}."
+}
+},
+{
+"sid": "76561197992833203",
+"name": "Charles Eclerc",
+"lines": {
+"join": "Itt van {Charles Eclerc|fr-FR:Charles Eclerc}, épp a pályán.",
+"start": "A rajtnál: {Charles Eclerc|fr-FR:Charles Eclerc}.",
+"go": "Rajt! Megy {Charles Eclerc|fr-FR:Charles Eclerc}!",
+"finish": "Célba ér: {Charles Eclerc|fr-FR:Charles Eclerc}!",
+"top": "Ma {Charles Eclerc|fr-FR:Charles Eclerc} diktálja a tempót."
+}
+}
+]

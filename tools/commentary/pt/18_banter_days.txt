@@ -1,0 +1,269 @@
+# Conversas para a época do ano e o dia da semana, e as piadas que voltam ("after").
+
+# ---- Natal
+## scene festive_jumper | christmas
+L: Thalita, eu adorei o seu suéter de Natal.
+C: Obrigada, Macério. Ele acende.
+L: Ele acende?
+C: Só quando alguém faz o melhor tempo.
+L: Então tomara que ele pisque o dia inteiro.
+
+## scene presents | christmas
+C: O que você daria de Natal para um piloto de rali, Macério?
+L: Pneus novos. Com laço.
+C: Muito prático.
+L: E um panetone em formato de valeta. Para eles lembrarem.
+
+## scene santa_sleigh | christmas
+L: Thalita, você acha que o Papai Noel conseguiria correr uma especial?
+C: Com renas? Tração integral, tecnicamente.
+L: E um trenó cheio de presentes como lastro.
+C: Ótimo na neve, Macério. Péssimo no asfalto.
+
+## scene buche | christmas
+C: Eu trouxe panetone para a cabine, Macério.
+L: Com frutas ou de chocolate?
+C: De chocolate.
+L: Thalita, você é a melhor colega do mundo.
+
+## scene secret_santa | christmas
+L: Thalita, já fez o amigo secreto?
+C: Já. Não vou te contar quem eu tirei.
+L: Sou eu?
+C: É secreto, Macério. Está no nome.
+
+## scene cracker_joke | christmas
+C: Macério, tenho uma piada de Natal para você.
+L: Manda.
+C: Por que o Papai Noel nunca ganha um rali?
+L: Por quê?
+C: Porque ele para em todas as casas.
+L~: Ha ha ha! Que horrível! Eu adoro.
+
+## scene christmas_songs | christmas
+L: Estou com música de Natal na cabeça a semana inteira, Thalita.
+C: Qual?
+L: Noite Feliz. Mas com troca de marcha.
+C: Noite feliz, pé embaixo em terceira.
+L: Essa!
+
+## scene reindeer_marshals | christmas
+C: Imagina renas na beira da especial no lugar do público.
+L: Seriam ótimas fiscais de prova. Muito calmas.
+C: E muito boas na neve.
+L: Rudolph com a bandeira vermelha. Perfeito.
+
+## scene christmas_wish | christmas
+C: O que tem na sua carta para o Papai Noel, Macério?
+L: Uma volta num carro de rali de verdade.
+C: Com navegador?
+L: Você, Thalita. Claro.
+C: Que fofo. Eu levo as notas.
+
+## scene snow_for_christmas | christmas
+L: Você acha que vai ter Natal com neve, Thalita?
+C: No Brasil? Só se for nas especiais, Macério.
+L: Para os pilotos?
+C: Para quem assiste, Macério. Rali na neve é a melhor TV.
+
+## scene foie_gras | christmas
+C: A ceia de Natal, Macério. O que você vai fazer?
+L: Peru, farofa, salpicão, e depois rabanada.
+C: É muita coisa.
+L: Vou precisar de uma especial inteira para digerir.
+
+# ---- Ano Novo
+## scene resolutions | newyear
+L: Promessas de ano novo, Thalita?
+C: Tomar menos chá.
+L: Sério?
+C: Não, Macério. Mais chá. Muito mais chá.
+
+## scene davis_resolution | newyear
+C: E você, Macério?
+L: Falar menos, ouvir mais.
+C: E como está indo?
+L: Mal, Thalita. Está indo mal.
+
+## scene new_calendar | newyear
+C: Um ano inteirinho novo de dailies, Macério.
+L: Trezentas e sessenta e cinco especiais.
+C: Trezentas e sessenta e seis no ano bissexto.
+L: Especial bônus!
+
+# ---- Halloween
+## scene ghost_car | halloween
+L: Thalita, dizem que tem um carro fantasma nessa especial.
+C: Um carro fantasma?
+L: Dá para ouvir, mas nunca dá para ver.
+C: Macério, é só um carro rápido na neblina.
+
+## scene costume | halloween
+C: Vai se fantasiar de quê esse ano, Macério?
+L: De câmbio quebrado.
+C: Assustador.
+L: Para os mecânicos, absolutamente aterrorizante.
+
+# ---- o dia da semana
+## scene monday_coffee | monday
+L: Segunda-feira, Thalita.
+C: Segunda-feira, Macério.
+L: Um café?
+C: Um grande, por favor.
+
+## scene monday_weekend | monday
+L: Como foi o fim de semana, Thalita?
+C: Curto demais.
+L: O meu também. Passei o tempo todo assistindo rali.
+C: Eu também, Macério. A gente tem um problema.
+
+## scene friday_feeling | friday
+L: É sexta-feira, Thalita!
+C: Eu sei. Você já me falou quatro vezes.
+L: É que estou feliz com o fim de semana.
+C: Mais rali?
+L: Mais rali.
+
+## scene friday_dinner | friday
+C: Sexta à noite, Macério. Noite de pizza?
+L: Churrasco.
+C: Na sexta?
+L: Churrasco é todo dia, Thalita.
+
+## scene weekend_lie_in | weekend
+C: Especial de fim de semana. Dormiu até tarde, Macério?
+L: Dormi até o quê?
+C: Ficou na cama até tarde.
+L: Ah, isso! Não. Estava empolgado demais.
+
+## scene weekend_jobs | weekend
+C: Era para eu cuidar do jardim esse fim de semana.
+L: E em vez disso?
+C: Em vez disso, estou aqui vendo carro de lado.
+L: O jardim pode esperar. O rali, não.
+
+# ---- as piadas que voltam
+## scene gerald_back | any | after gerald_the_plant
+L: O Geraldo mandou um oi, aliás.
+C: Sua planta?
+L: Ele cresceu dois centímetros desde a última vez.
+C: É o único nessa cabine que ainda está crescendo, Macério.
+
+## scene gerald_watered | any | after gerald_back
+C: Você regou o Geraldo hoje, Macério?
+L: Ele prefere café.
+C: Não se dá café para planta.
+L: Isso explica muita coisa sobre o Geraldo.
+
+## scene jacket_again | any | after bright_jacket
+C: A jaqueta voltou, Macério.
+L: É minha jaqueta da sorte.
+C: Sorte para quem?
+L: Para os fiscais. Eles sempre sabem onde eu estou.
+
+## scene minivan_gravel | any | after minivan
+L: Thalita, fim de semana passado eu levei a minivan para a terra.
+C: E?
+L: Preciso de uma minivan nova.
+C: Eu podia ter te avisado, Macério.
+
+## scene cake_again | any | after my_cake
+L: Thalita, tem outro bolo na cozinha.
+C: É meu de novo.
+L: Quantos bolos você tem?
+C: O suficiente para te deixar curioso, Macério.
+
+## scene humming | any | after singing
+C: Você estava cantarolando, Macério?
+L: Foi você que começou. No estacionamento.
+C: A gente combinou de nunca mais falar disso.
+L: Bico calado. Quase.
+
+## scene bet_paid | any | after the_bet
+C: Aqui está o seu café, Macério. Você ganhou a aposta.
+L: Eu sabia! Obrigado, Thalita.
+C: Não se acostuma.
+
+## scene kettle_learned | any | after kettle
+L: Thalita, aprendi a usar a chaleira.
+C: É mesmo?
+L: Tem um botão!
+C: Estou orgulhosa de você, Macério.
+
+## scene four_thirty | any | after five_am
+C: De pé às cinco de novo, Macério?
+L: Às quatro e meia dessa vez.
+C: Por quê?
+L: O rali não espera ninguém, Thalita.
+
+## scene captain_davis | any | after new_headphones
+C: Ainda com o fone de piloto de avião, Macério?
+L: Aqui fala o comandante. Apertem os cintos.
+C~: Ha ha. Por favor, não.
+
+## scene pineapple_again | any | after pizza_debate
+L: Comi pizza com abacaxi ontem à noite, Thalita.
+C: Estou decepcionada, Macério.
+L: Estava uma delícia.
+C: A gente continua amigo. Por pouco.
+
+## scene mom_called | any | after mom_watching
+L: Minha mãe ligou, Thalita. Mandou um oi.
+C: Oi de novo, mãe do Macério!
+L: Ela também disse que eu falo demais.
+C: Eu gosto cada vez mais dela.
+
+## scene gravel_holiday_back | any | after gravel_vacation
+C: E aí, como foram as férias na terra, Macério?
+L: Poeirentas. Maravilhosas. Poeirentas.
+C: Trouxe alguma coisa para mim?
+L: Uma pedra. Uma pedra muito rápida.
+
+## scene shopping_notes | any | after handwriting
+L: Thalita, suas notas dizem: leite, ovos e melhor tempo.
+C: Duas dessas coisas são para depois, Macério.
+
+## scene sunglasses_lost | any | after sunglasses
+C: Sem óculos escuros hoje, Macério?
+L: A classificação está menos brilhante hoje.
+C: Ou você perdeu.
+L: ...ou eu perdi.
+
+## scene crisps_learned | any | after snack_drawer
+C: Macério, minha gaveta está cheia de salgadinho de novo.
+L: Deixei um para você. Estou melhorando.
+C: Isso é... até fofo, na verdade.
+
+## scene fly_returns | any | after the_fly
+L: Thalita, a mosca voltou.
+C: A mosca mais bem informada do rali?
+L: Agora ela está fazendo anotações.
+C: Ela vai pegar o seu lugar antes do Natal, Macério.
+
+## scene classical_try | any | after warmup_music
+L: Tentei ouvir música clássica antes do programa, Thalita.
+C: E?
+L: Dormi.
+C: A ideia é essa, Macério. É relaxante.
+
+## scene pace_note_gps | any | after gps
+C: O GPS se comportou hoje de manhã, Macério?
+L: Não usei. Usei notas.
+C: E?
+L: Esquerda três, prédio errado.
+
+## scene gloves_again | any | after fast_gloves
+L: As luvas rápidas voltaram!
+C: As mesmas luvas, Macério. Ainda está frio.
+L: Ainda muito rápidas.
+
+## scene nose_print_again | any | after nose_print
+C: Outra marca de nariz na tela, Macério.
+L: O último parcial foi muito emocionante.
+C: Vou te comprar uma película.
+
+## scene teacup_corner | car | after corner_names
+L: Thalita, andei dando nome para curvas desde a última vez.
+C: Ah, não.
+L: Aquela ali era O Biscoito. Eles se esfarelaram.
+C~: Ha ha ha. Nada mal, Macério. Nada mal mesmo.

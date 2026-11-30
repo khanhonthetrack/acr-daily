@@ -1,0 +1,164 @@
+# Śledzone auto: przełączenie na nie, linia startu, start i zwykłe chwile odcinka.
+
+## switch_car | lead | normal
+Zobaczmy teraz inne auto.
+Przechodzimy do tego, zobaczmy, jak idzie.
+Dołączmy do tej załogi na odcinku.
+Bierzemy teraz inne auto.
+Przełączamy na to. Sporo się tam dzieje.
+Zobaczmy ten przejazd.
+Do innej załogi, zobaczmy tempo.
+Dogońmy to auto.
+I jeszcze inne auto na odcinku.
+Inna załoga teraz. Zobaczmy, na co ją stać.
+Zobaczmy, jak radzi sobie to auto.
+Zabieramy was do innego auta.
+Jest jeszcze jedno na odcinku. Popatrzmy.
+Nowe auto dla nas. Rozsiądźcie się.
+Dobra, pojedźmy chwilę z tym.
+Zobaczmy tę załogę w akcji.
+Zmiana auta. Zobaczmy, jaka tu prędkość.
+Ten przejazd może być ciekawy, popatrzmy.
+Inne auto, ten sam odcinek, ta sama presja. Zobaczymy.
+Popatrzmy na to. Mam dobre przeczucie.
+
+## start_line | lead | normal
+Na linii startu. Głęboki oddech.
+Ustawieni na starcie, czekają na sygnał.
+Na linii startu. Teraz budzą się nerwy.
+Na starcie. Każda daily zaczyna się tutaj, z bijącym sercem.
+Gotowi na linii. Jedna próba, bez drugiej szansy.
+Czekają na starcie. Pilot ma gotowy opis trasy.
+Na linii, a odliczanie zaraz ruszy.
+No to jedziemy, na starcie. Obroty w górę, skupienie też.
+Auto na linii startu. Co przyniesie ten przejazd?
+Na linii startu. Najtrudniejsze jest czekanie.
+Na starcie. Przyłbica w dół, tętno w górę.
+Na linii. Całe przygotowanie sprowadza się do tej chwili.
+Gotowi do startu. Założę się, że tam w środku pocą się dłonie.
+Na linii. Sędzia odlicza.
+Obroty rosną na linii. Już prawie.
+Na starcie. Zostało jedno: przejechać odcinek życia.
+Na starcie. Pięć, cztery, trzy, już prawie.
+Na linii. Cisza przed burzą.
+
+## launch | lead | high
+I ruszają!
+Pojechali!
+I start! Dobry start.
+Jedziemy, stoper idzie!
+Start, i to mocny start.
+Z linii!
+I w odcinek!
+Jazda, jazda, jazda! Przejazd się zaczął!
+Ruszają, czysto z linii.
+Pojechali! Stoper już tyka.
+Piękny start, i jadą.
+Z linii i od razu do ataku.
+Czysty start. Teraz zaczyna się prawdziwa praca.
+I odcinek ruszył!
+Jadą, gaz do dechy.
+Są! Pełne zaangażowanie od pierwszego metra.
+Trochę buksowania na starcie, i jadą!
+Start! Daily dla tej załogi się zaczęła.
+Dobry refleks na starcie!
+Start i w górę biegi.
+Potężny start!
+Oby to auto zostało na drodze!
+
+## halfway | lead | normal
+Połowa odcinka.
+To połowa. Na razie dobrze.
+W połowie drogi. Druga połowa jest trudniejsza.
+Połowa. Opony ciepłe, teraz trzeba cisnąć.
+Połowa za nimi. Utrzymają to tempo?
+Za połową, i wciąż cisną.
+Połowa, a ten przejazd wciąż żyje.
+Wjeżdżamy w drugą połowę odcinka.
+Połowa! Nic nie wygrane, ale nic nie stracone.
+Połowa za nami. Druga nie będzie łagodniejsza.
+
+## final_km | lead | high
+Ostatni kilometr!
+Ostatni kilometr. Tylko tego teraz nie zepsuć!
+Ostatni kilometr! Trzymać się!
+Meta w zasięgu wzroku. Już prawie.
+Ostatnia prosta! Zostańcie na drodze!
+Koniec odcinka. Tu nerwy dają o sobie znać.
+Ostatni kilometr! Moment prawdy!
+Prawie! Jeszcze tylko kilka zakrętów.
+Meta niedaleko. Nie odpuszczać gazu!
+Ostatni kilometr, a ten przejazd wciąż żyje!
+Prawie w domu! Skupienie!
+Ostatni kilometr. Wszystko albo nic.
+Prawie na mecie. Pilot pewnie wykrzykuje opis.
+Jeszcze kilka zakrętów. Spokojnie!
+Koniec w zasięgu wzroku. Odważnie, ale bez głupot.
+Meta woła!
+Ostatni wysiłek! Wszystko, co zostało!
+
+## flat_out | lead | high
+Absolutnie pełny gaz!
+Spójrzcie na prędkość! Ale szybko!
+Gaz do dechy, auto leci!
+Pełny gaz! Drzewa to tylko rozmazana plama!
+Ogromna prędkość tutaj!
+Spójrzcie na to! Co za tempo!
+Wow, to jest naprawdę szybkie!
+Pełny gaz na najwyższym biegu! Bez odpuszczania!
+Prędkość tutaj jest niewiarygodna!
+Gaz w podłogę! Silnik śpiewa!
+Najwyższy bieg i zero strachu!
+Pełny gaz przez hopę! Serce w gardle!
+Prędkość, prędkość, prędkość! Co za fragment!
+Bez odpuszczania! Ogromne zaangażowanie!
+Auto jak po szynach, pełny gaz!
+
+## jump | lead | high
+Wielki skok!
+Oj, lecą!
+Odlot! Pięknie!
+W powietrzu! Super!
+Co za skok!
+Nad hopą! Spójrzcie!
+Ogromny skok! I prosto wylądował!
+Koła w powietrzu! Uwielbiam!
+Przez hopę i na orbitę!
+Start! I miękkie lądowanie!
+Spójrzcie! Całkiem w powietrzu!
+Lecą! Zawieszenie to poczuje!
+W powietrzu na hopie! Spektakularnie!
+Wow, ale wysoko!
+Kibice by to pokochali!
+
+## hairpin | lead | normal
+Ciasno tutaj.
+Mocne hamowanie na ten.
+Wolny zakręt. Cierpliwość.
+Duże hamowanie przed tym nawrotem.
+Ciasny nawrót. Trzeba obrócić auto!
+Mocne hamowanie tutaj.
+Redukcja biegów na ten.
+Wokół nawrotu i znowu gaz.
+Ciasno, ciasno, ciasno!
+Nawrót! Obrócić auto i jechać!
+Wolny zakręt. Nie wjechać za szybko!
+Ciasny zakręt. Ręczny?
+
+## cam_heli | lead | normal
+Spójrzmy z helikoptera.
+Widok z góry. Co za odcinek!
+Z helikoptera. Widać drogę wijącą się w oddali.
+Ujęcie z helikoptera, i widać, jak wąska jest ta droga.
+Z powietrza. Piękne widoki, jeśli jest czas popatrzeć.
+Widok z lotu ptaka. Auto wygląda tam na malutkie.
+
+## cam_onboard | lead | normal
+Wskakujemy na pokład.
+Na pokładzie. Spójrzcie na pracę kierownicą!
+W aucie. Ale tam się dzieje!
+Jedziemy razem. Trzymajcie się!
+Na pokładzie, i widać, ile to pracy.
+W aucie. Stąd droga nadlatuje tak szybko.
+Na pokładzie. Spójrzcie, jak pracują ręce!
+Kamera w aucie. Opis trasy nigdy się nie kończy.

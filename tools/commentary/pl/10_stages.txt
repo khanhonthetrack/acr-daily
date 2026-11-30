@@ -1,0 +1,144 @@
+# Same drogi: po powitaniu i na stronie "odcinek" w studiu.
+
+## stage_turini | colour | normal
+To przełęcz {Col de Turini|fr-FR:Col de Turini}. Jedna z najsłynniejszych dróg w historii rajdów.
+Z {La Bollène-Vésubie|fr-FR:La Bollène-Vésubie} aż na Turini, nawrót za nawrotem za nawrotem.
+Turini wspina się na ponad tysiąc sześćset metrów. Przy szczycie przyczepność może zniknąć całkiem.
+Turini to rytm. Hamuj, skręcaj, gaz, i tak jeszcze czterdzieści razy.
+Wszystkie legendy tego sportu przejechały przez Turini. Dziś kolej na nasze załogi.
+
+## stage_sisteron | colour | normal
+To drogi wokół {Sisteron|fr-FR:Sisteron}, na wzgórzach Górnej Prowansji.
+Duże, otwarte łuki, a przepaście czekają na tych, którzy wyjadą za szeroko.
+Odcinki Sisteron są szybsze niż Turini, ale nie mniej straszne.
+
+## stage_munster | colour | normal
+Jesteśmy w dolinie {Munster|fr-FR:Munster}, w Wogezach w Alzacji.
+Klasyczny alzacki asfalt. Ciasny, kręty i przyczepny, dopóki nie trafisz na ziemię wyciągniętą przez kogoś, kto ściął.
+Pod górę czy w dół, drogi Munster nigdy nie dają odetchnąć.
+
+## stage_saverne | colour | normal
+To leśne drogi wokół {Saverne|fr-FR:Saverne}, w północnych Wogezach.
+Drogi Saverne są wąskie i ciemne pod drzewami. Przyczepność zmienia się bez przerwy.
+Dużo szybkich, płynnych zakrętów, przerywanych kilkoma paskudnymi ciasnymi.
+
+## stage_elatia | colour | normal
+To Elatia, w górach środkowej Grecji. Twardy, kamienisty szuter.
+Kamienie tutaj są ostre. Jeden zły tor jazdy i zmieniasz koło.
+Elatia niszczy auta. Nawierzchnia jest gorsza po każdym przejeździe.
+
+## stage_loutraki | colour | normal
+Jesteśmy nad Loutraki, koło Koryntu, a w dole błyszczy morze.
+Piękny widok na zatokę, ale kierowcy nie będą patrzeć.
+Drogi Loutraki są twarde, kręte i gorące. Ciężko dla auta, ciężko dla załogi.
+
+## stage_hafren_n | colour | normal
+To las Hafren w Walii. Hafren to walijska nazwa rzeki Severn, która tu ma źródło.
+Hafren to jeden z wielkich walijskich lasów. Szybkie hopy, ciasne skrzyżowania i drzewa wszędzie.
+Drogi Hafren są wąskie, często mokre i absolutnie wspaniałe.
+
+## stage_hafren_s | colour | normal
+Południowa strona lasu Hafren, w dół w stronę Severn.
+Hafren South ma jedne z najszybszych szutrów w Walii. Duże hopy, duże zaangażowanie.
+Długi odcinek przez walijski las. Koncentracja od początku do końca.
+
+## stage_vargasen | colour | normal
+To zaśnieżone drogi {Vargåsen|sv-SE:Vargåsen}, w Värmland, sercu Rajdu Szwecji.
+{Vargåsvägen|sv-SE:Vargåsvägen} jest szybka, zamarznięta i otoczona śnieżnymi bandami.
+Oprzyjcie się o bandy, jeśli macie odwagę. Zahaczysz jedną, i wyrzuci cię w drzewa.
+
+## stage_fredriksberg | colour | normal
+To {Fredriksberg|sv-SE:Fredriksberg}, głęboko w szwedzkim lesie.
+Te leśne drogi są szybkie, ale bandy są wysokie, a drzewa blisko.
+Prawdziwy szwedzki klasyk. Zamarznięty szuter, głęboki śnieg i spektakularna prędkość.
+
+## stage_london | colour | high
+To Westminster! Obok Parlamentu, gaz do dechy.
+Rajd obok Big Bena. Nie sądziłam, że kiedyś to powiem na antenie.
+Ciasne skrzyżowania, długie proste i Tamiza tuż obok. Co za odcinek.
+
+## stage_lousa | colour | normal
+To {Lousã|pt-PT:Lousã}, w górach środkowej Portugalii.
+Te portugalskie drogi to rajdowa arystokracja. Wąskie, kręte i porywające.
+Kibice staliby tu w dziesięciu rzędach. Atmosfera w Portugalii to coś wyjątkowego.
+
+## stage_thierache | colour | normal
+To {Thiérache|fr-FR:Thiérache}, na dalekiej północy Francji. Pola, żywopłoty i wąskie dróżki.
+Thiérache słynie z ufortyfikowanych kościołów. Dziś jednak interesują nas zakręty.
+Te dróżki wyglądają spokojnie. Dopóki nie zobaczysz rowów.
+
+## stage_erables | colour | normal
+{Chemin des Érables|fr-FR:Chemin des Érables}. Klonowa dróżka w Thiérache.
+Wąska droga polna, a te koleiny prowadzą auto, gdzie chcą.
+Krótki, ostry odcinek przez francuską wieś.
+
+## stage_chile | colour | normal
+Jesteśmy w regionie Biobío w Chile. Szybki szuter przez lasy.
+Te drogi koło Concepción należą do najszybszych na świecie.
+
+## stage_catalunya | colour | normal
+To Katalonia w Hiszpanii. Gładki asfalt i szybkie łuki.
+Katalońskie drogi są jak tor wyścigowy, tylko dużo węższe.
+
+## stage_corsica | colour | normal
+To Korsyka. Wyspa dziesięciu tysięcy zakrętów.
+Korsykański asfalt jest kręty, wąski i bez końca. Prawdziwy test rytmu.
+Bariery, klify i widok na Morze Śródziemne. Tylko nie patrzcie.
+
+## stage_greece_wrc | colour | normal
+To Paleohori w Grecji. Twarda, kamienista kraina Akropolu.
+Duże skały, głębokie koleiny i palący upał. Brutalny odcinek.
+
+## stage_kenya | colour | normal
+To Kenia! Safari Rally, w Rowie Wschodnioafrykańskim koło Naivashy.
+Uwaga na fesh-fesh. Ten drobny pył kryje dziury i kamienie.
+Na równinach czasem dzielisz odcinek z zebrami i żyrafami.
+
+## stage_mexico | colour | normal
+To Meksyk, wysoko w górach koło Leónu.
+Na wysokości powietrze jest rzadkie, i silniki to czują.
+
+## stage_panzerplatte | colour | normal
+To Panzerplatte, na poligonie wojskowym w Niemczech.
+Betonowe płyty dla czołgów, otoczone ogromnymi głazami, które nazywają hinkelsteinami.
+Uderzysz w hinkelstein i twój rajd się kończy. One się nie ruszają.
+
+## stage_arganil | colour | normal
+To {Arganil|pt-PT:Arganil}, klasyk Rajdu Portugalii.
+Arganil od dziesięcioleci gości najlepszych na świecie. Szybko i bardzo technicznie.
+
+## stage_umea | colour | normal
+Jesteśmy koło {Umeå|sv-SE:Umeå}, na północy Szwecji. Wszędzie śnieg.
+Tam w górze bandy są ogromne, a dni bardzo krótkie.
+
+## loc_thierache | lead | normal
+Dziś jesteśmy na północy Francji, w {Thiérache|fr-FR:Thiérache}! Wieś i bardzo szybkie dróżki!
+Witamy w Thiérache, na północy Francji. Wąskie drogi i duże rowy!
+
+## loc_chile | lead | normal
+Dziś jesteśmy w Chile! Szybki szuter przez lasy południa.
+Chile! Duża prędkość, duże drzewa i długie szybkie zakręty!
+
+## loc_spain | lead | normal
+Dziś jesteśmy w Hiszpanii! Katalonia, i gładki, szybki asfalt.
+Witamy w Hiszpanii. Tu błyszczą specjaliści od asfaltu.
+
+## loc_corsica | lead | normal
+Korsyka! Wyspa dziesięciu tysięcy zakrętów!
+Witamy na Korsyce. Jeśli kochacie zakręty, pokochacie to.
+
+## loc_kenya | lead | high
+Jesteśmy w Kenii! Safari Rally! Nie ma nic dzikszego!
+Witamy w Afryce, na legendarnym Safari Rally!
+
+## loc_mexico | lead | normal
+Jesteśmy w Meksyku! Wysokość, luźny szuter i dużo upału.
+Witamy w Meksyku, wysoko w górach Guanajuato.
+
+## loc_germany | lead | normal
+Dziś jesteśmy w Niemczech, na Panzerplatte! Beton, skały i czysty strach!
+Witamy w Niemczech, na jednym z najbardziej przerażających odcinków świata.
+
+## loc_italy | lead | normal
+Dziś jesteśmy we Włoszech! Szuter, słońce i piękne drogi.
+Witamy we Włoszech. Twardy szuter i mnóstwo pasji.

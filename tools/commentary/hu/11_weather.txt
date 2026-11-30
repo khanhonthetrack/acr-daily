@@ -1,0 +1,91 @@
+# Időjárás és napszak, egy csoport minden típushoz, amit a játék ismer.
+
+## wx_clear | colour | normal
+Egy felhő sincs az égen. Tökéletes látótávolság, és az út csontszáraz.
+Ma kék ég a gyorsasági felett. Ez a támadás napja.
+Világos és tiszta. Csak a fák között villogó napra kell figyelni.
+Száraz és tiszta, a tapadás nagyjából ideális lesz.
+Csodás körülmények. Ma csak az óra van nyomás alatt.
+Tiszta idő, száraz utak. Itt derül ki, ki az igazán gyors.
+
+## wx_cloud | colour | normal
+Felhős az ég a gyorsasági felett, de egyelőre száraz.
+Szürke és borongós, de az út száraz, és ez a lényeg.
+Vastag felhők ma. A fény lapos, a bukkanókat nehezebb megítélni.
+Felhők gyülekeznek a dombok felett. Reméljük, megtartják maguknak az esőt.
+Borult és hűvös. Jó tapadás, és nem süt a nap a szemünkbe.
+
+## wx_fog | colour | normal
+Alacsonyan ül a köd a gyorsaságin. Helyenként csak pár autóhossznyira látni.
+Párás az idő. Ötven méter után a fák eltűnnek a szürkeségben.
+Köd van ma. A navigátort jobban hallani, mint az utat látni.
+Ködfoltok jönnek-mennek. Egyetlen kanyar alatt a tisztából vakba.
+Ebben a ködben a fékpontok a semmiből bukkannak elő.
+Helyenként tejföl a köd. Bízzatok az itinerben.
+
+## wx_lightrain | colour | normal
+Finom szitálás. Épp elég ahhoz, hogy zsíros legyen az út.
+Szemerkél. Valójában ez a legrosszabb vizes. Csúszik, de száraznak látszik.
+Ma gyenge eső. A tapadás kanyarról kanyarra jön és megy.
+Néhány csepp a szélvédőn. Az út kezd csillogni.
+Nyirkos idő van odakint. Nem ázott, csak alattomos.
+
+## wx_rain | colour | normal
+Most már tényleg esik. Álló víz, permet és nagyon kevés tapadás.
+Erős eső a gyorsaságin. A tócsák kirántják az autót az ívéből.
+Dézsából ömlik. Az ablaktörlők túlóráznak odabent.
+Eső, és nem is kevés. Ez a bátrak napja, és az óvatosaké.
+Ebben az esőben minden fékezés egy fogadás.
+Vizes, vizes, vizes. Csak finom mozdulatok. Egy hirtelen, és kint vagy.
+
+## wx_storm | colour | high
+Vihar a gyorsasági felett! Mennydörgés, villámlás és felhőszakadás!
+Igazi vihar van odakint. A látótávolság katasztrofális.
+Patakok folynak át az úton, veri az eső. Ez túlélőrali.
+Vihar van ma! Ilyen időben a kutyát se engedném ki, nemhogy egy raliautót.
+Mennydörgés görög végig a dombokon. A versenyzőknek biztos elfehéredtek az ujjperceik.
+Viharos körülmények. Már az is bravúr, ha valaki végigér ezen a gyorsaságin.
+
+## wx_lightsnow | colour | normal
+Néhány pehely hullik csendesen. Nagyon szép, és nagyon csúszós.
+Gyenge havazás. Az utat vékony fehér réteg borítja.
+Pelyhek a fényszórókban. A tapadás percről percre változik.
+Szállingózik a hó. Még nem sok, de elég ahhoz, hogy szerények maradjunk.
+Szelíd hó ma. Gyönyörű nézni, kényes vezetni.
+
+## wx_snow | colour | normal
+Most már erősen havazik. Az út eltűnik a fehér takaró alatt.
+Erős havazás a gyorsaságin. Megtalálni az út szélét már a munka fele.
+Sűrűn hull a hó. A keréknyomok a szemünk láttára telnek meg.
+Ebben a hóban egy bukkanó után teljesen elveszítheted az utat.
+Erős havazás ma. Igazi téli rali.
+
+## wx_blizzard | colour | high
+Hóvihar van odakint! Alig látni a motorháztetőt!
+Igazi hóvihar a gyorsaságin. Ez őrület, gyönyörű őrület.
+Vízszintesen fúj a hó, a látótávolság szinte nulla. Csak a bátrak, vagy az őrültek mennek itt gyorsan.
+Hóviharos körülmények! Már az is diadal, ha az úton maradsz.
+Alig látom az autót, pedig képernyőn nézem. Milyen lehet odabent?
+
+## tod_midday | colour | normal
+Dél van a gyorsaságin. Magasan áll a nap, rövidek az árnyékok.
+A nap közepe van. Rengeteg fény, és sehol egy rejtekhely.
+Delelő a gyorsaságin. Jó fény, jó látás.
+Ebédidő. Hát, nekünk. A versenyzőknek más jár a fejében.
+
+## tod_afternoon | colour | normal
+Délután a gyorsaságin. A nap kezd lebukni a fák mögé.
+Délután közepe. Az útnak egész nap volt ideje felmelegedni.
+Délutáni fény. Vigyázat az alacsony napra a nyugati kanyarokban.
+Szép délután. Az árnyékok egyre hosszabbak az úton.
+
+## tod_evening | colour | normal
+Este van. Fogy a fény, és felkapcsolnak a fényszórók.
+Későre jár. Sötét van a fák alatt, az égen még egy kis fény.
+Esti gyorsasági. Ezt a szürkületet a legnehezebb olvasni.
+Lemegy a nap. Hamarosan a fényszórók végzik az egész munkát.
+
+## tod_morning | colour | normal
+Kora reggel, az árnyékos kanyarokban talán még van egy kis dér.
+Friss reggel a gyorsaságin. Hideg levegő, hideg gumik.
+Reggeli fény, alacsonyan és aranyszínben a fák között. Gyönyörű, és vakító.

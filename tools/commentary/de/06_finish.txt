@@ -1,0 +1,202 @@
+# Das Ziel: wo die Zeit sie in der heutigen Wertung platziert.
+
+## finish_first | lead | high
+Im Ziel, und das ist die erste Zeit in der Wertung!
+Die Messlatte liegt! Erste Zeit des Tages!
+Als Erste im Ziel! Jetzt haben alle ein Ziel!
+Die erste Zieldurchfahrt! Endlich eine Zeit auf der Tafel!
+Im Ziel, und die Wertung hat ihren ersten Namen!
+Die Eröffnungszeit! Mal sehen, wer sie schlägt!
+Im Ziel! Das ist die Zeit, die es zu schlagen gilt!
+Die erste Zeit ist drin! Vorerst ganz oben!
+Die erste Zieldurchfahrt des Tages! Jetzt seid ihr dran!
+Im Ziel! Vorerst an der Spitze der Daily!
+
+## finish_fastest | lead | peak
+Im Ziel! Das ist die schnellste Zeit des Tages!
+Neue Bestzeit! Absolut brillant!
+An der Spitze der Wertung! Was für ein Lauf!
+Bestzeit! Das ist sensationell!
+Im Ziel, und direkt nach ganz oben!
+Eine neue Bestmarke! Hut ab!
+Unglaublich! Die schnellste Zeit des Tages!
+Direkt an die Spitze! Was für eine Fahrt!
+Geschafft! Neue Bestzeit!
+Ein atemberaubender Lauf! An der Spitze!
+Das ist jetzt die Zeit, die es zu schlagen gilt! Fantastisch!
+Neue Spitze! Was für eine Leistung!
+Alles zerlegt! Bestzeit!
+Platz eins! Ein großartiger Lauf!
+Bestzeit! Die anderen brauchen jetzt etwas Besonderes!
+Ganz oben! Das war großartig!
+Der Lauf des Tages bisher!
+Direkt auf Platz eins! Unglaublich!
+Die Daily hat eine neue Spitze! Hut ab!
+Direkt an die Spitze! Eine Lehrstunde!
+Neue Bestzeit! In dem Auto wird jetzt gefeiert!
+
+## finish_close | lead | high
+Im Ziel, quälend knapp hinter der Spitze!
+Fast die Bestzeit! Knapp dahinter!
+Zweite, um Haaresbreite! So knapp!
+Platz eins um Bruchteile verpasst!
+Oh, so nah an der Bestzeit!
+Ein brillanter Lauf, knapp hinter der Spitze!
+Weniger als eine Sekunde zur Spitze! Großer Lauf!
+So nah an Platz eins! Das wird wurmen!
+Knapp an der Bestzeit vorbei! Ein grausamer Abstand!
+Fast! Knapp hinter der Bestzeit!
+Das war fast eine neue Spitze! Brillant!
+
+## finish_podium | lead | high
+Im Ziel, und das ist eine Podiumszeit!
+In die Top drei! Toller Lauf!
+Im Ziel, und auf dem Podium!
+Eine Top-drei-Zeit! Sehr gut gemacht!
+Das ist ein Podium! Exzellente Fahrt!
+Im Ziel, und in den Top drei!
+Auf dem Podium für heute! Schöner Lauf!
+Top drei! Damit werden sie zufrieden sein!
+Ein Podiumslauf! Fantastisch!
+Podiumszeit! Sehr gut gefahren!
+Top drei in der Wertung! Brillant!
+Auf dem Podium! Ein richtig starker Lauf!
+
+## finish_top10 | lead | normal
+Im Ziel, und das ist eine Top-zehn-Zeit!
+In die Top zehn! Guter Lauf!
+Im Ziel, Top zehn in der Wertung.
+Eine Top-zehn-Zeit! Gut gemacht.
+Das ist in den Top zehn. Solide.
+Top zehn! Damit werden sie zufrieden sein.
+Ein guter Lauf! In den Top zehn.
+Eine respektable Zeit, Top zehn.
+In den Top zehn! Bravo.
+Ein solider Lauf, in den Top zehn.
+In den Top zehn! Sauberer Lauf.
+
+## finish_mid | lead | normal
+Im Ziel. Ein solider Lauf.
+Im Ziel. Nicht der schnellste, aber sauber.
+Im Ziel. Eine respektable Zeit.
+Das ist das Ziel. Heute Mittelfeld.
+Im Ziel. Beim nächsten Mal wollen sie etwas mehr.
+Im Ziel, und das Auto ist heil.
+Das ist das Ziel. Ein gleichmäßiger Lauf.
+Im Ziel. Ankommen zählt.
+Heil zu Hause. Eine Mittelfeldzeit.
+Ein Zieleinlauf. Nicht spektakulär, aber solide.
+Im Ziel, und eine Zeit auf der Tafel.
+Geschafft! Nicht der schnellste, aber sauber.
+Im Ziel. Eine Basis, auf der man aufbauen kann.
+
+## finish_slow | lead | calm
+Im Ziel, endlich.
+Im Ziel. Ein schwieriger Lauf, aber sie sind da.
+Im Ziel. Nicht ihr Tag, aber angekommen.
+Das ist das Ziel. Leider weit weg vom Tempo.
+Im Ziel. Diesen Lauf wollen sie vergessen.
+Im Ziel. Morgen mehr Glück.
+Endlich zu Hause. Es war nicht schön, aber es ist geschafft.
+Ein harter Tag im Büro.
+Viel Zeit da draußen verloren.
+Geschafft! Nicht schnell, aber geschafft.
+Sie werden froh sein, dass es vorbei ist.
+Morgen gibt es eine neue Daily.
+Ein Lauf, aus dem man lernt.
+Langsam, aber zu Hause.
+
+## colour_fastest | colour | high
+Das war absolut erstklassig. Jede Kurve perfekt.
+Was für eine Fahrt! So greift man eine Prüfung an.
+Ich habe Gänsehaut. Das war etwas Besonderes.
+Eine Lehrstunde. Einsatz, Präzision, alles.
+Wunderschön gefahren. Die anderen müssen etwas finden.
+Das wird sehr schwer zu schlagen.
+Ich sage Ihnen, das war von Anfang bis Ende gewaltig.
+Pure Klasse. Eine Zeit, auf die man stolz sein kann.
+So einen Lauf träumt man.
+Respekt. Das war brillant.
+Die anderen werden auf diese Zeit schauen und schlucken.
+Einfach sensationell. Keine Zehntel verschenkt.
+Das ist ein Lauf mit einer Botschaft.
+Wow. Mir fehlen die Worte. Fast.
+Riesiger Respekt. Das war fehlerfrei.
+Brillant. Einfach brillant.
+
+## colour_finish | colour | normal
+Eine gute Leistung. Mehr als einen sauberen Lauf kann man nicht verlangen.
+Sie werden erleichtert sein, die Ziellinie zu sehen.
+Gar nicht schlecht. Da ist noch ein bisschen mehr drin, glaube ich.
+Schön, dass sie im Ziel sind. Das ist die Hauptsache.
+Solide. Sie haben viel über diese Prüfung gelernt.
+Eine Zeit auf der Tafel. Das ist immer etwas wert.
+Sie werden auf die Zwischenzeiten schauen, wo es gelegen hat.
+Sauber gefahren. Nichts Spektakuläres, aber sauber.
+Ich glaube, sie haben ein bisschen liegen lassen, aber es ist eine ordentliche Zeit.
+Damit werden sie zufrieden sein, denke ich.
+Das ist die Daily. Antreten, fahren, eine Zeit setzen.
+Respektabel. Sehr respektabel.
+Das hätte ich vor dem Start genommen.
+Angekommen ist angekommen. Keine Schande.
+Da war richtig schöne Fahrerei dabei.
+Jeder Lauf lehrt etwas. Dieser auch.
+Sie können den Kopf hochhalten.
+
+## colour_good | colour | high
+Das sieht sehr vielversprechend aus.
+Schöner Rhythmus. Es fließt richtig.
+Mir gefällt, was ich sehe. Selbstbewusst gefahren.
+Das ist sauber. Richtig sauber.
+Heute sind sie voll da.
+Man sieht den Einsatz. Brillant.
+Wenn sie so weitermachen, wird das eine starke Zeit.
+Das ist echtes Tempo.
+Sie haben diese Prüfung offensichtlich gut vorbereitet.
+Sehr flüssig. Da liegt die Zeit.
+Wunderschön gefahren. Jeder Scheitelpunkt getroffen.
+Großer Einsatz, und er zahlt sich aus.
+Das sehe ich gern. Angriff, aber kontrolliert.
+Das ist schnell. Richtig schnell.
+Weiche Hände, schnelle Füße. Herrlich anzusehen.
+Das wird gerade etwas Besonderes.
+Das ist das Tempo, das Dailies gewinnt.
+
+## colour_bad | colour | calm
+Heute nicht ganz da, oder?
+Ein bisschen vorsichtig, glaube ich. Einfach laufen lassen.
+Das ist etwas unruhig. Zu viele Korrekturen.
+Man sieht, dass sie sich nicht ganz wohlfühlen.
+Sie verlieren ein bisschen beim Bremsen, würde ich sagen.
+Nicht der Rhythmus, den sie wollen.
+Da braucht es etwas Besonderes, um das zu drehen.
+Man merkt, dass sie ein bisschen mit dem Auto kämpfen.
+Nicht ganz die richtige Linie, oder?
+Irgendetwas passt nicht ganz.
+Zu viel Radschlupf aus den langsamen Kurven.
+In den schnellen Stücken braucht es mehr Mut.
+Heute fließt es einfach nicht.
+Gleichmäßig, aber Gleichmäßigkeit gewinnt keine Dailies.
+
+## colour_launch | colour | normal
+Guter Start. Man will früh in den Rhythmus kommen.
+Die ersten Kurven sind zum Ankommen da.
+Schöner Start. Jetzt im ersten Abschnitt nicht übertreiben.
+Ein sauberer Start. Gut.
+Der erste Kilometer ist immer nervös. Erst mal ankommen.
+Sie tasten sich in den ersten Kurven an den Grip heran.
+Ruhige Hände jetzt. Es ist noch viel Prüfung übrig.
+Das Adrenalin ist jetzt bestimmt ganz oben.
+Weich starten, schnell ankommen. So die Theorie.
+Ein selbstbewusster Start. Gefällt mir.
+
+## colour_jump | colour | normal
+Ein schöner Sprung, aber man muss gerade landen.
+Die Landung ist das, was zählt.
+Perfekt ausbalanciert in der Luft. Das ist Können.
+Die Federung wird das spüren.
+Ich liebe Sprünge. Das Auto muss sich schwerelos anfühlen.
+Eine Kuppe, die vollen Einsatz verlangt.
+Sie sind gerade geblieben. Das ist der Schlüssel.
+Schön waagerecht in der Luft. Lehrbuchmäßig.
+Jeder Sprung ist ein kleiner Vertrauensbeweis, oder?

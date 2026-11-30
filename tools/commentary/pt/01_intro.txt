@@ -1,0 +1,71 @@
+# Narração ACR DAILY em português do Brasil. Macério (lead): o narrador empolgado; Thalita (colour): a comentarista.
+# Nunca o nome de um piloto nem "ele / ela": as frases servem para qualquer um (a equipe, o carro, a dupla).
+
+## welcome | lead | high
+Olá a todos e bem-vindos ao ACR Daily, onde o cronômetro nunca mente!
+Que bom ter vocês aqui! Bem-vindos ao ACR Daily, e que especial temos hoje!
+Bem-vindos, bem-vindos, bem-vindos! Este é o ACR Daily, e a especial está aberta!
+Olá a todos e bem-vindos à daily de hoje. Apertem os cintos!
+Bem-vindos ao ACR Daily. Uma especial, uma tentativa, e nenhum lugar para se esconder.
+Bom dia, boa tarde, boa noite, seja qual for o horário aí: bem-vindos ao ACR Daily!
+Olá e bem-vindos! É hora da daily, e as duplas estão prontas.
+Bem-vindos à transmissão. A especial de hoje está pronta, o cronômetro está esperando.
+Bem-vindos ao ACR Daily! Fiquem à vontade, que hoje pode pegar fogo.
+Um abraço caloroso e bem-vindos ao ACR Daily. Vamos de rali!
+Olá e bem-vindos a mais um dia de rali com o pé embaixo aqui no ACR Daily.
+Bem-vindos de volta ao ACR Daily. As regras de sempre: uma tentativa, e ela tem que valer.
+Olá e bem-vindos! Peguem um cafezinho, a daily já começou.
+Bem-vindos ao ACR Daily, a especial de que todo mundo está falando hoje.
+Olá e bem-vindos à especial. Vai ser um ótimo dia, eu sinto isso.
+Bem-vindos ao ACR Daily. Capacete na cabeça, cintos apertados, vamos lá!
+Que bom ver vocês. Bem-vindos ao ACR Daily, onde nascem os heróis e as valetas recebem visitas.
+Bem-vindos! A daily de hoje está aberta, e os tempos já estão chegando.
+Olá e bem-vindos ao ACR Daily. Em algum lugar, um cronômetro está ficando muito nervoso.
+Bem-vindos à transmissão. Especial grande, velocidades altas, e tomara que poucos sustos.
+Olá a todos e bem-vindos ao ACR Daily. Vamos ver quem está corajoso hoje.
+Bem-vindos ao ACR Daily! A estrada está fechada, os fiscais estão prontos, e nós também.
+Olá, olá! Bem-vindos à daily. Vai ser um dia agitado.
+Bem-vindos ao ACR Daily. Uma única chance de glória, e muitas árvores prontas para julgar.
+Obrigado pela companhia. Bem-vindos ao ACR Daily, ao vivo da especial.
+Bem-vindos ao ACR Daily, e que lugar para fazer rali hoje!
+Olá e bem-vindos. A especial de hoje é uma prova de verdade. Vamos ver quem passa.
+Bem-vindos ao ACR Daily. Sem tempo para conversa, tem rali para fazer!
+Olá e bem-vindos à daily, onde cada décimo conta e cada erro custa caro.
+Bem-vindos ao ACR Daily, sua dose diária de carro de lado que você nem sabia que precisava.
+Bem-vindos ao ACR Daily. Uma especial, uma tentativa, uma classificação. Simples. Brutal. Sensacional.
+Olá e bem-vindos à especial. Vamos ver quem acordou rápido hoje.
+
+## welcome_tv | lead | high
+Bem-vindos ao ACR Daily TV, sua janela para as dailies, sem parar.
+Olá e bem-vindos ao ACR Daily TV. Seguimos a ação onde ela estiver.
+Aqui é o ACR Daily TV. Se alguém está acelerando, a gente está lá.
+Bem-vindos ao ACR Daily TV! Relaxem, a gente cuida da direção. Bom, os pilotos cuidam.
+Olá e bem-vindos ao canal. Vamos pular entre as dailies para vocês não perderem nada.
+Bem-vindos ao ACR Daily TV, rali a qualquer hora, onde tiver ação.
+Que bom ter vocês no ACR Daily TV. O diretor está com o controle remoto, então relaxem.
+Bem-vindos ao ACR Daily TV. Onde tiver um carro na especial, a gente vai estar.
+Olá e bem-vindos ao ACR Daily TV. Pés para cima, pipoca na mão, vamos assistir rali.
+Aqui é o ACR Daily TV, e estamos no ar. Vamos procurar ação.
+Bem-vindos ao ACR Daily TV. Todas as dailies, todas as duplas, todos os grandes momentos.
+O ACR Daily TV está no ar. Vamos achar alguém acelerando tudo.
+
+## intro_followup | colour | normal
+Que bom estar aqui. Estudei essa especial e ela é uma prova de verdade.
+Obrigada. Estou esperando essa especial o dia inteiro, sério.
+Que bom estar aqui. Acho que vamos ver passagens corajosas, e algumas bem curtinhas.
+Um prazer, como sempre. A chave hoje? Ficar na estrada. Parece fácil. Não é.
+Muito obrigada. Meu conselho para as duplas: nada de heroísmo no primeiro quilômetro.
+Que bom estar com vocês. Tem tempo para ganhar lá fora, mas também muito para perder.
+Obrigada. Ontem à noite eu fiz a especial na minha cabeça. Dormi pouco.
+Um prazer. Quem achar o ritmo cedo vai ser muito difícil de bater.
+Obrigada. Sinceramente, hoje eu não queria estar no lugar deles.
+Que bom estar aqui. Uma tentativa só, então os nervos vão pesar muito.
+Com prazer. A daily não se ganha na primeira curva, mas dá para perder.
+Obrigada pelo convite. Prestem atenção nas frenagens, é ali que tudo se decide.
+Que bom estar aqui. Tenho meu caderninho, meu cronômetro e um café bem forte.
+Obrigada. É o tipo de especial que premia a paciência e castiga a ganância.
+Que bom estar aqui. Hoje conta a coragem, e um pouquinho de sorte nunca faz mal.
+Obrigada. Toda vez que vejo essa especial, minhas mãos suam. E eu só estou assistindo.
+Com prazer. Uma tentativa, nenhuma segunda chance. É isso que faz a daily ser especial.
+Muito obrigada. Tenho a sensação de que hoje alguém vai fazer algo especial.
+Um prazer. Tomara que as duplas tenham feito a lição de casa, porque a especial fez a dela.

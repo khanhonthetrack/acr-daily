@@ -1,0 +1,93 @@
+# Momentos tranquilos con un coche seguido: el narrador sobre la pasada, la comentarista hablando de rally.
+
+## filler_drive | lead | normal
+Miren el compromiso aquí.
+Muy fluido en este sector.
+Eso es conducción limpia.
+Muy preciso en estas curvas.
+Están usando cada centímetro de carretera.
+Buen ritmo. Curva tras curva.
+Miren cómo baila el coche en estas curvas.
+Muy bien colocado en la carretera.
+Un sector precioso, muy fluido.
+Todo muy limpio.
+Gran control del coche.
+Justo al borde de la carretera.
+Miren la precisión. A centímetros del borde.
+El vértice clavado.
+El coche se ve muy asentado.
+Es una conducción preciosa.
+El ritmo sube ahora.
+Miren lo cerca del borde que van.
+El copiloto estará muy ocupado ahora mismo.
+Lo hacen parecer fácil. No lo es.
+Bonito contravolante ahí.
+Suave con el acelerador, suave con el volante.
+Así se hace.
+Ni un movimiento de más. Muy eficiente.
+Llevan mucha velocidad en estas curvas.
+Entramos en un sector muy rápido.
+¡Miren eso! Rozando el paisaje.
+Un bonito derrape, recogido a la perfección.
+Al límite, pero bajo control.
+Esto es rally de verdad.
+Mantenerse fuera de las cunetas. Siempre buen plan.
+¡Miren cómo vuelan las piedras!
+No desperdician ni un metro.
+El sonido del motor lo dice todo. A fondo.
+Un pequeño meneo, pero todo bien.
+Gran velocidad entre los árboles.
+Tranquilos y concentrados ahí fuera.
+Las notas llegan, y las curvas también.
+Miren cómo gira el coche. Precioso.
+Va rápido, y parece fácil.
+
+## colour_chat | colour | normal
+¿Saben? El trabajo del copiloto es el más difícil del coche. Leer las notas a esta velocidad es increíble.
+Se nos olvida que estos tramos se corren casi sin práctica. Todo es confianza.
+Los mejores pilotos parecen lentos dentro del coche. Todo es muy fluido.
+Frenar con el pie izquierdo. Cuando lo aprendes, ya no vuelves atrás.
+Es increíble cuánto se siente a través del asiento.
+En el rally, el peor enemigo es la vocecita que te dice que levantes.
+Un buen juego de neumáticos vale más que muchos caballos.
+Dicen que el rally es noventa por ciento compromiso y diez por ciento no salirse.
+La diferencia entre rápido y muy rápido suele ser el valor en los cambios de rasante.
+Siempre lo digo: lento al entrar, rápido al salir. Las recetas de siempre son las mejores.
+Viendo esto echo de menos competir. Luego me acuerdo de los setos.
+El rally es la forma más pura del automovilismo. Tú, el coche y el crono.
+No se ve lo que hay detrás de las curvas. Hay que creer en las notas.
+El sonido de un coche de rally entre los árboles. No hay nada mejor.
+Lo más difícil es mantener la concentración todo el tramo.
+Un buen copiloto es una voz tranquila en medio de un huracán.
+Cada tramo tiene una curva que te quiere pillar.
+El tiempo siempre aparece donde menos te lo esperas.
+La transferencia de pesos. Ese es el secreto. Usar los frenos para girar el coche.
+Me acuerdo de mi primer tramo. Era tan lenta que mi copiloto se durmió.
+El coche te dice lo que quiere. Solo hay que escuchar.
+Los buenos pilotos conducen con los ojos. Siempre mirando lejos.
+Es increíble lo que aguantan estos coches. Construidos como tanques, ágiles como bailarinas.
+No hay nada como un tramo perfecto. Todo encaja.
+Suave es rápido. Es un tópico porque es verdad.
+El freno de mano queda muy bien en la tele, pero no siempre es lo más rápido.
+Si no tienes un poco de miedo, no vas lo bastante rápido. Dentro de un orden.
+Me encanta ver a alguien encontrar el ritmo. Se ve el momento en que encaja.
+Los verdaderos héroes son los comisarios. Todo el día fuera, haga el tiempo que haga.
+El rally es un deporte de equipo. Solo que dos del equipo van en el coche.
+El truco es ir relajado dentro del coche. Si te tensas, eres más lento.
+Se aprende más de un mal tramo que de diez buenos.
+Mira hacia donde quieres ir, no hacia donde te da miedo ir.
+Algunas curvas se atacan, otras se sobreviven.
+El ritmo lo es todo. Cuando se pierde, cuesta mucho recuperarlo.
+Los neumáticos son lo único que toca la carretera. Trátenlos bien.
+Los pilotos valientes ganan dailies. Los muy valientes acaban en los setos.
+Es como el ajedrez, pero a ciento cincuenta por hora.
+El rally engancha. Cuando lo pruebas, ya no lo dejas.
+Para un tramo así hace falta un buen desayuno y un cuello fuerte.
+Me preguntan qué hace a un gran piloto de rally. Yo digo: la memoria corta.
+En estas carreteras, un metro fuera de la trazada te puede costar un segundo.
+Barro, tierra, hielo, asfalto. Los pilotos de rally tienen que dominarlo todo.
+Lo bueno de la daily es que siempre hay un mañana.
+Creo que los pilotos de rally están un poco locos. En el buen sentido.
+Al crono le da igual cómo se vea. Solo cuánto has tardado.
+Me encanta este deporte. De verdad que me encanta.
+Se lo digo, me alegro de estar aquí y no ahí fuera.

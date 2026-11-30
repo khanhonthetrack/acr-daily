@@ -1,0 +1,269 @@
+# Beszélgetések az évszakhoz és a hét napjához, és a visszatérő poénok („after”).
+
+# ---- karácsony
+## scene festive_jumper | christmas
+L: Noémi, imádom a karácsonyi pulóveredet.
+C: Köszönöm, Tamás. Világít.
+L: Világít?
+C: Csak ha valaki legjobb időt fut.
+L: Akkor reméljük, egész nap villog.
+
+## scene presents | christmas
+C: Mit adnál egy raliversenyzőnek karácsonyra, Tamás?
+L: Új gumikat. Masnival.
+C: Nagyon praktikus.
+L: És egy árok alakú bejglit. Hogy emlékezzenek.
+
+## scene santa_sleigh | christmas
+L: Noémi, szerinted a Télapó le tudna menni egy gyorsaságit?
+C: Rénszarvasokkal? Technikailag összkerékhajtás.
+L: És egy szán tele ajándékkal ballasztnak.
+C: Hóban remek, Tamás. Aszfalton borzalmas.
+
+## scene buche | christmas
+C: Hoztam bejglit a fülkébe, Tamás.
+L: Diósat?
+C: Diósat és mákosat is.
+L: Noémi, te vagy a világ legjobb kollégája.
+
+## scene secret_santa | christmas
+L: Noémi, megvan már a titkos ajándékod?
+C: Igen. Nem mondom meg, kit húztam.
+L: Engem?
+C: Titkos, Tamás. Benne van a nevében.
+
+## scene cracker_joke | christmas
+C: Tamás, van egy karácsonyi viccem.
+L: Na mondd.
+C: Miért nem nyer soha ralit a Télapó?
+L: Miért?
+C: Mert minden háznál megáll.
+L~: Ha ha ha! Ez borzasztó! Imádom.
+
+## scene christmas_songs | christmas
+L: Egész héten karácsonyi dalok járnak a fejemben, Noémi.
+C: Melyik?
+L: Mennyből az angyal. De váltásokkal.
+C: Mennyből az angyal, harmadikban padlógázzal.
+L: Az!
+
+## scene reindeer_marshals | christmas
+C: Képzelj el rénszarvasokat a gyorsasági szélén nézők helyett.
+L: Remek pályabírók lennének. Nagyon nyugodtak.
+C: És nagyon ügyesek hóban.
+L: Rudolf a piros zászlóval. Tökéletes.
+
+## scene christmas_wish | christmas
+C: Mi van a kívánságlistádon, Tamás?
+L: Egy kör egy igazi raliautóban.
+C: Navigátorral?
+L: Veled, Noémi. Természetesen.
+C: De aranyos. Hozom az itinert.
+
+## scene snow_for_christmas | christmas
+L: Szerinted fehér karácsonyunk lesz, Noémi?
+C: A gyorsaságikon remélem.
+L: A versenyzők miatt?
+C: A nézők miatt, Tamás. A havas rali a legjobb tévé.
+
+## scene foie_gras | christmas
+C: A karácsonyi vacsora, Tamás. Mi lesz nálad?
+L: Halászlé, töltött káposzta, rántott hal, és utána bejgli.
+C: Ez rengeteg.
+L: Egy egész gyorsasági kell majd, hogy megemésszem.
+
+# ---- újév
+## scene resolutions | newyear
+L: Újévi fogadalmak, Noémi?
+C: Kevesebb teát inni.
+L: Tényleg?
+C: Nem, Tamás. Több teát. Sokkal több teát.
+
+## scene davis_resolution | newyear
+C: És te, Tamás?
+L: Kevesebbet beszélni, többet figyelni.
+C: És hogy megy?
+L: Rosszul, Noémi. Rosszul megy.
+
+## scene new_calendar | newyear
+C: Egy vadonatúj év tele daily-vel, Tamás.
+L: Háromszázhatvanöt gyorsasági.
+C: Szökőévben háromszázhatvanhat.
+L: Bónusz gyorsasági!
+
+# ---- Halloween
+## scene ghost_car | halloween
+L: Noémi, azt mondják, ezen a gyorsaságin egy szellemautó jár.
+C: Szellemautó?
+L: Hallani lehet, de látni soha.
+C: Tamás, az csak egy gyors autó a ködben.
+
+## scene costume | halloween
+C: Minek öltözöl idén, Tamás?
+L: Egy elromlott váltónak.
+C: Ijesztő.
+L: A szerelőknek kifejezetten rémisztő.
+
+# ---- a hét napja
+## scene monday_coffee | monday
+L: Hétfő, Noémi.
+C: Hétfő, Tamás.
+L: Kávé?
+C: Egy nagyot, kérlek.
+
+## scene monday_weekend | monday
+L: Milyen volt a hétvégéd, Noémi?
+C: Túl rövid.
+L: Az enyém is. Végig ralit néztem.
+C: Én is, Tamás. Nagy baj van velünk.
+
+## scene friday_feeling | friday
+L: Péntek van, Noémi!
+C: Tudom. Négyszer mondtad.
+L: Csak örülök a hétvégének.
+C: Még több rali?
+L: Még több rali.
+
+## scene friday_dinner | friday
+C: Péntek este, Tamás. Pizza?
+L: Lángos.
+C: Megint lángos?
+L: Lángos egész évben megy, Noémi.
+
+## scene weekend_lie_in | weekend
+C: Hétvégi gyorsasági. Kialudtad magad, Tamás?
+L: Ki-mit?
+C: Sokáig maradtál az ágyban.
+L: Ja, az! Nem. Túl izgatott voltam.
+
+## scene weekend_jobs | weekend
+C: Ezen a hétvégén kertészkednem kellene.
+L: És ehelyett?
+C: Ehelyett itt ülök, és csúszkáló autókat nézek.
+L: A kert várhat. A rali nem.
+
+# ---- visszatérő poénok
+## scene gerald_back | any | after gerald_the_plant
+L: Gergő üdvözöl, egyébként.
+C: A növényed?
+L: Két centit nőtt a múltkor óta.
+C: Ő az egyetlen ebben a fülkében, aki még nő, Tamás.
+
+## scene gerald_watered | any | after gerald_back
+C: Megöntözted ma Gergőt, Tamás?
+L: Ő jobban szereti a kávét.
+C: Növénynek nem adunk kávét.
+L: Ez sok mindent megmagyaráz Gergőről.
+
+## scene jacket_again | any | after bright_jacket
+C: Visszatért a kabát, Tamás.
+L: Ez a szerencsekabátom.
+C: Kinek hoz szerencsét?
+L: A pályabíróknak. Mindig tudják, hol vagyok.
+
+## scene minivan_gravel | any | after minivan
+L: Noémi, a múlt hétvégén kivittem az egyterűt murvára.
+C: És?
+L: Kell egy új egyterű.
+C: Ezt megmondhattam volna, Tamás.
+
+## scene cake_again | any | after my_cake
+L: Noémi, megint van egy torta a konyhában.
+C: Megint az enyém.
+L: Hány tortád van?
+C: Elég ahhoz, hogy találgass, Tamás.
+
+## scene humming | any | after singing
+C: Te most dúdoltál, Tamás?
+L: Te kezdted. A parkolóban.
+C: Megbeszéltük, hogy soha többé nem beszélünk róla.
+L: Lakat a számon. Majdnem.
+
+## scene bet_paid | any | after the_bet
+C: Itt a kávéd, Tamás. Megnyerted a fogadást.
+L: Tudtam! Köszönöm, Noémi.
+C: Ne szokj hozzá.
+
+## scene kettle_learned | any | after kettle
+L: Noémi, megtanultam kezelni a vízforralót.
+C: Tényleg?
+L: Van rajta egy gomb!
+C: Büszke vagyok rád, Tamás.
+
+## scene four_thirty | any | after five_am
+C: Megint ötkor keltél, Tamás?
+L: Ezúttal fél ötkor.
+C: Miért?
+L: A rali senkire sem vár, Noémi.
+
+## scene captain_davis | any | after new_headphones
+C: Még mindig a pilótafejhallgató, Tamás?
+L: A kapitány beszél. Kérjük, kapcsolják be a biztonsági övet.
+C~: Ha ha. Kérlek, ne.
+
+## scene pineapple_again | any | after pizza_debate
+L: Tegnap este ananászos pizzát ettem, Noémi.
+C: Csalódtam benned, Tamás.
+L: Isteni volt.
+C: Még mindig barátok vagyunk. Épphogy.
+
+## scene mom_called | any | after mom_watching
+L: Anyukám hívott, Noémi. Üdvözöl.
+C: Csókolom még egyszer, Tamás anyukája!
+L: Azt is mondja, hogy túl sokat beszélek.
+C: Egyre jobban kedvelem.
+
+## scene gravel_holiday_back | any | after gravel_vacation
+C: Na, milyen volt a murvás nyaralás, Tamás?
+L: Poros. Csodálatos. Poros.
+C: Hoztál nekem valamit?
+L: Egy követ. Egy nagyon gyors követ.
+
+## scene shopping_notes | any | after handwriting
+L: Noémi, a jegyzeteidben az áll: tej, tojás és legjobb idő.
+C: Ebből kettő későbbre van, Tamás.
+
+## scene sunglasses_lost | any | after sunglasses
+C: Ma nincs napszemüveg, Tamás?
+L: Ma kevésbé világít az eredménylista.
+C: Vagy elhagytad.
+L: ...vagy elhagytam.
+
+## scene crisps_learned | any | after snack_drawer
+C: Tamás, a fiókom megint tele van chipsszel.
+L: Hagytam neked egyet. Fejlődöm.
+C: Ez... igazából elég kedves.
+
+## scene fly_returns | any | after the_fly
+L: Noémi, visszajött a légy.
+C: A rali legjobban informált legye?
+L: Most már jegyzetel is.
+C: Karácsonyra elveszi a munkádat, Tamás.
+
+## scene classical_try | any | after warmup_music
+L: Adás előtt kipróbáltam a klasszikus zenét, Noémi.
+C: És?
+L: Elaludtam.
+C: Ez a lényeg, Tamás. Megnyugtat.
+
+## scene pace_note_gps | any | after gps
+C: Rendesen viselkedett ma reggel a navigáció, Tamás?
+L: Nem használtam. Itinert használtam.
+C: És?
+L: Bal három, rossz épület.
+
+## scene gloves_again | any | after fast_gloves
+L: Visszatért a gyors kesztyű!
+C: Ugyanaz a kesztyű, Tamás. Még mindig hideg van.
+L: Még mindig nagyon gyors.
+
+## scene nose_print_again | any | after nose_print
+C: Megint egy orrnyom a képernyőn, Tamás.
+L: Az utolsó részidő nagyon izgalmas volt.
+C: Veszek neked egy képernyővédőt.
+
+## scene teacup_corner | car | after corner_names
+L: Noémi, a múltkor óta elneveztem néhány kanyart.
+C: Jaj, ne.
+L: Az ott a Keksz volt. Összemorzsolódtak.
+C~: Ha ha ha. Nem rossz, Tamás. Egyáltalán nem rossz.

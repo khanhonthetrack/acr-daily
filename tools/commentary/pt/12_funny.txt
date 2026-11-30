@@ -1,0 +1,110 @@
+# As engraçadas: piadas sobre os momentos, e dois grupos para os momentos calmos (o humor do Macério, o da Thalita).
+
+## stop | lead | high
+E eles param! Tem alguém admirando a paisagem!
+Parados! Acho que eles acharam um lugar bonito para um piquenique!
+Eles param! Será que o navegador precisava ir ao banheiro?
+Opa, eles estacionaram! Vista bonita, hora errada!
+Parados! O carro decidiu que por hoje já deu!
+E o carro está parado! Isso é um mirante? Agora é!
+Parados! Em algum lugar, um motorista de guincho acabou de sorrir.
+
+## reset | lead | high
+De volta à estrada! As árvores vão comentar isso por semanas.
+De volta à pista! A versão rali de "foi de propósito".
+Saíram e voltaram! A cerca viva nem queria eles mesmo.
+Estão de volta à estrada! Circulando, não tem nada para ver aqui!
+Uma saída! A fauna local levou um susto e tanto.
+Um passeiozinho pelo interior, e de volta à especial!
+
+## impact | lead | high
+Eita! Isso vai precisar de mais que fita silver tape!
+Pá! A seguradora acabou de sentir um arrepio.
+Uma pancada! Em algum lugar, uma equipe de mecânicos acabou de suspirar bem alto.
+Eita! Alguém vai ter que se explicar!
+Contato! Uma polidinha e pronto. Talvez. Ou não.
+Uma pancada forte! O carro acabou de perder uma briga para o cenário!
+
+## big_moment | lead | high
+Nossa! Acho que deu para ouvir o navegador gritando daqui!
+Eita, foi por pouco! Vai precisar limpar o banco depois dessa!
+Que susto! O navegador acabou de envelhecer cinco anos!
+Nossa! Mais de lado que um caranguejo!
+Eita! Quase viraram enfeite de jardim!
+Que coisa louca! Até a câmera deu um pulo!
+Que susto! O coração de alguém acabou de bater em dobro!
+
+## jump | lead | high
+Que salto! Alguém registrou um plano de voo?
+Voando! Tripulação, preparar para o pouso!
+No ar! Isso aí vale milhas!
+É um pássaro? É um avião? Não, é um carro de rali!
+
+## finish_slow | lead | calm
+Cruzaram a linha. Bom, pelo menos aproveitaram bem a paisagem.
+A chegada. Devagar e sempre, dizem. Hoje foi mais devagar.
+Finalmente em casa. Eles aproveitaram cada centavo dessa especial.
+Terminou! Ei, pelo menos chegaram. Isso conta.
+
+## finish_fastest | lead | peak
+Novo melhor tempo! Confere esse carro, pode ter foguete aí dentro!
+Na liderança! Acho que o cronômetro precisa deitar um pouco depois dessa!
+O melhor tempo! Todo mundo acabou de soltar um suspiro!
+Nova referência! Todo mundo de volta para a prancheta!
+
+## funny_drive | lead | normal
+Sabe, as árvores dessa especial já viram coisas. Coisas terríveis.
+Eu já dirigi meu carro mais rápido que isso. Em sonho, principalmente.
+Pilotos de rali: as únicas pessoas que olham para uma valeta e pensam "trajetória ideal".
+Se meu instrutor da autoescola visse isso, desmaiava. E depois pedia aula.
+Esse navegador está mais calmo que eu no supermercado num sábado.
+Como dizem: se está tudo sob controle, você não está rápido o bastante. Não me citem.
+O carro está mexendo mais que meu tio na pista de dança.
+Em algum lugar, um fazendeiro está se perguntando por que a cerca dele está tremendo.
+Isso não é uma curva. É uma sugestão.
+Os freios desse carro trabalham mais que eu numa semana.
+Imagina ir assim para o trabalho. Você chegava no escritório em oito minutos.
+Não me pagariam o suficiente para sentar naquele banco. Bom, pagariam. Façam uma proposta.
+Eles passam aqui mais rápido que a minha internet.
+Estou enjoado só de assistir.
+As árvores estão muito perto. Muito, muito perto. Um pouco de espaço, por favor!
+Eu amo esse esporte. Onde mais as pessoas pagam para deslizar de lado numa floresta?
+Toda vez que eles fazem uma curva assim, um engenheiro de pneus sorri.
+Se você piscou, perdeu quatro curvas.
+O navegador lê essas notas numa velocidade que ganharia uma batalha de rima.
+Essa é uma trajetória que nem meu GPS teria coragem de sugerir.
+
+## colour_funny | colour | normal
+Uma vez eu testei o freio de mão no estacionamento do supermercado. Não recomendo.
+O trabalho do navegador é basicamente ler em voz alta dentro de uma secadora de roupa.
+Me perguntam se pilotos de rali são corajosos ou loucos. Eu digo: por que não os dois?
+Eu adoraria ver as câmeras onboard. Muito dedo branco no volante, imagino.
+Minha mãe ainda acha que rali é algum tipo de manifestação.
+A única coisa mais rápida que esse carro é o pulso do navegador.
+Eu tentei rali uma vez. As árvores ganharam. Elas costumam ganhar.
+Você sabe que é fã de rali quando tira o pé numa lombada da rodovia por costume.
+Esse carro passou mais tempo no ar hoje do que muito piloto de avião.
+Os fiscais de prova têm os melhores lugares. E os mais frios.
+A palavra favorita de um piloto de rali? Pé embaixo. A menos favorita? Furou.
+As notas do navegador parecem hieróglifos. Hieróglifos lindos e assustadores.
+Se essas árvores pudessem votar, o rali estaria proibido até terça.
+Piloto de rali não freia. Ele só perde, de vez em quando, a vontade de ir mais rápido.
+No rali, um "sustinho" é tudo que não precisa de guindaste.
+Meu GPS entraria em depressão tentando seguir isso.
+Dá para reconhecer um piloto de rali numa festa. Ele entra na cozinha de lado.
+
+## colour_stop | colour | normal
+Já vi lugares piores para estacionar. Não muitos, mas alguns.
+Pelo menos eles têm uma vista bonita enquanto esperam.
+É o que no meio a gente chama de parada turística não programada.
+O navegador deve estar lendo as notas para a cerca viva onde eles ficaram presos.
+
+## colour_reset | colour | normal
+É um jeito de conhecer o interior.
+Eles vão dizer para todo mundo que era um atalho. Não era.
+Bom, as árvores vão ter uma história para contar para os netos.
+
+## colour_jump | colour | normal
+Acho que eles acabaram de tirar o brevê de piloto.
+É o tipo de salto que faz as obturações tremerem.
+A torre de controle vai querer dar uma palavrinha com eles.

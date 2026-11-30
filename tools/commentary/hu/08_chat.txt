@@ -1,0 +1,93 @@
+# Csendes pillanatok egy követett autóval: a kommentátor a menetről, a szakértő a raliról.
+
+## filler_drive | lead | normal
+Nézzétek ezt az elszántságot.
+Szépen folyik ez a szakasz.
+Ez tiszta vezetés.
+Nagyon pontos ezekben a kanyarokban.
+Az út minden centijét kihasználják.
+Szép ritmus. Kanyar kanyar után.
+Nézzétek, hogy táncol az autó a kanyarokban.
+Nagyon jól elhelyezve az úton.
+Gyönyörű, folyamatos szakasz.
+Szépen tisztán.
+Remek autóuralás.
+Pont az út szélén.
+Nézzétek a pontosságot. Centikre a padkától.
+Az ívcsúcs tökéletesen eltalálva.
+Az autó nagyon stabilnak tűnik.
+Gyönyörű vezetés.
+Most nő a tempó.
+Nézzétek, milyen közel vannak a széléhez.
+A navigátornak most rengeteg dolga van.
+Könnyűnek tűnik. Nem az.
+Szép ellenkormányzás.
+Finoman a gázzal, finoman a kormánnyal.
+Így kell ezt csinálni.
+Egy fölösleges mozdulat sincs. Nagyon hatékony.
+Nagy tempót visznek ezeken a kanyarokon.
+Egy nagyon gyors szakasz jön.
+Nézzétek! Súrolják a tájat.
+Szép csúszás, tökéletesen elkapva.
+A határon, de kontroll alatt.
+Ez az igazi rali.
+Kimaradni az árkokból. Mindig jó terv.
+Nézzétek, hogy repülnek a kövek!
+Egy métert sem pazarolnak.
+A motorhang mindent elmond. Padlógáz.
+Egy kis billegés, de minden rendben.
+Nagy tempó a fák között.
+Nyugodtan és összpontosítva.
+Jön az itiner, és jönnek a kanyarok is.
+Nézzétek, hogy fordul az autó. Gyönyörű.
+Gyors, és könnyűnek látszik.
+
+## colour_chat | colour | normal
+Tudjátok, a navigátor munkája a legnehezebb az autóban. Ilyen tempóban olvasni az itinert, hihetetlen.
+Elfelejtjük, hogy ezeket a pályákat szinte gyakorlás nélkül teljesítik. Minden a bizalmon múlik.
+A legjobb versenyzők lassúnak tűnnek az autóban. Minden annyira folyamatos.
+Bal lábas fékezés. Ha egyszer megtanulod, nincs visszaút.
+Elképesztő, mennyi mindent érzel az ülésen keresztül.
+A raliban a legnagyobb ellenség az a kis hang, ami azt mondja: lassíts.
+Egy jó garnitúra gumi többet ér, mint sok lóerő.
+Azt mondják, a rali kilencven százalék elszántság és tíz százalék nem kicsúszni.
+A gyors és a nagyon gyors között gyakran a bukkanókon tanúsított bátorság a különbség.
+Mindig mondom: lassan be, gyorsan ki. A régi receptek a legjobbak.
+Ezt nézve hiányzik a versenyzés. Aztán eszembe jutnak a sövények.
+A rali a motorsport legtisztább formája. Te, az autó és az óra.
+Nem látsz be a kanyarok mögé. Hinni kell az itinerben.
+Egy raliautó hangja, ahogy visszhangzik az erdőben. Nincs ennél szebb.
+A legnehezebb az egész pályán végig koncentrálni.
+Egy jó navigátor olyan, mint egy nyugodt hang a hurrikánban.
+Minden pályán van egy kanyar, ami meg akar fogni.
+Időt mindig ott találsz, ahol a legkevésbé várnád.
+Súlyáthelyezés. Ez a titok. A fékkel fordítod be az autót.
+Emlékszem az első gyorsaságimra. Olyan lassú voltam, hogy a navigátorom elaludt.
+Az autó megmondja, mit akar. Csak figyelni kell rá.
+A jó versenyzők a szemükkel vezetnek. Mindig messzire néznek.
+Hihetetlen, mit kibírnak ezek az autók. Úgy épültek, mint a tankok, és fürgék, mint a táncosok.
+Nincs ahhoz fogható, mint egy tökéletes menet. Minden a helyére kerül.
+A finom gyors. Közhely, mert igaz.
+A kézifékes fordulás jól mutat a tévében, de nem mindig a leggyorsabb.
+Ha egy kicsit sem félsz, nem mész elég gyorsan. Persze ésszel.
+Imádom látni, ahogy valaki megtalálja a ritmust. Látszik a pillanat, amikor bekattan.
+Az igazi hősök a pályabírók. Egész nap kint, bármilyen időben.
+A rali csapatsport. Csak éppen a csapatból ketten ülnek az autóban.
+A trükk az, hogy lazán maradj az autóban. Ha bemerevedsz, lassabb leszel.
+Egy rossz gyorsaságiból többet tanulsz, mint tíz jóból.
+Oda nézz, ahová menni akarsz, ne oda, ahová félsz menni.
+Vannak kanyarok, amiket megtámadsz, és vannak, amiket túlélsz.
+A ritmus a minden. Ha egyszer elveszíted, nagyon nehéz visszatalálni.
+A gumik az egyetlenek, amik az utat érintik. Bánjatok velük jól.
+A bátor versenyzők nyerik a daily-ket. A nagyon bátrak a sövényben kötnek ki.
+Olyan, mint a sakk, csak százötvennel.
+A rali a bőröd alá bújik. Ha egyszer kipróbáltad, rabja leszel.
+Egy ilyen pályához jó reggeli és erős nyak kell.
+Megkérdezik, mitől lesz valaki nagy ralis. Azt mondom: rövid memóriától.
+Ezeken az utakon egy méter az íven kívül egy másodpercbe is kerülhet.
+Sár, murva, jég, aszfalt. A ralisoknak mindent uralniuk kell.
+A daily-ben az a jó, hogy mindig van holnap.
+Szerintem a ralisok kicsit őrültek. A jó értelemben.
+Az órát nem érdekli, hogy nézett ki. Csak hogy mennyi ideig tartott.
+Imádom ezt a sportot. Őszintén.
+Mondom nektek, örülök, hogy itt ülök, és nem odakint.

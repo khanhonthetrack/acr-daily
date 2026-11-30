@@ -519,12 +519,17 @@ class Languages(unittest.TestCase):
         self.assertFalse(b._asks_her({'v': 'lead', 't': 'ナナミさん、見てください！'}))
         b.bank.voices['colour'] = {'label': 'VIVIENNE'}
         self.assertTrue(b._asks_her({'v': 'lead', 't': 'Vivienne, tu as vu ça ?'}))
+        b.bank.voices['colour'] = {'label': 'ZOFIA'}                # (Polish speaks to her as "Zofio")
+        self.assertTrue(b._asks_her({'v': 'lead', 't': 'Zofio, widziałaś to?'}))
+        self.assertFalse(b._asks_her({'v': 'lead', 't': 'Zofio, patrz na ten skok!'}))
+        b.bank.voices['colour'] = {'label': '晓辰'}
+        self.assertTrue(b._asks_her({'v': 'lead', 't': '晓辰，你看到了吗？'}))
 
     def test_recorded_languages_have_every_event_english_has(self):
         en = cm.Bank('en')
         recorded = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
                                 'tools', 'commentary', 'recorded')
-        for code in ('fr', 'it', 'ja'):
+        for code in ('fr', 'it', 'ja', 'de', 'es', 'pt', 'zh', 'pl', 'hu'):
             b = cm.Bank(code, folder=os.path.join(recorded, code))
             if not b:
                 continue                                            # (not recorded on this PC)

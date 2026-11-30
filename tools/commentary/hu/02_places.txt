@@ -1,0 +1,195 @@
+# Hol, milyen burkolaton, milyen időben: egyszer, a köszöntés után.
+
+## loc_montecarlo | lead | normal
+Ma a Monte-Carlo feletti hegyekben vagyunk, és ezek az utak legendákat láttak.
+Monte-Carlo! Hajtűk, szakadékok, és alig van hely a hibára.
+A Monte. Szűk utak, meredek szakadékok és kanyarok, amiknek sosincs vége.
+Üdv a Tengeri-Alpokban. A Monte-Carlo gyorsaságijai a rali legendáriumából valók.
+Ma Monte-Carlo. Csillogás a kikötőben, rettegés a hegyekben.
+Híres utak Monaco felett. Kanyargós, technikás és könyörtelen.
+A {Col de Turini|fr-FR:Col de Turini} vidéke. Ha ezek a falak beszélni tudnának, sikítanának.
+Monte-Carlo tehát. Egy hiba itt, és nagyon messziről, alulról csodálod a kilátást.
+A Monte ma. A szalagkorlát közel, a szakadék mély, a stopper kíméletlen.
+
+## loc_sweden | lead | normal
+Svédország! Hófalak, fagyott murva és hihetetlen sebességek.
+Ma Svédország. Rá lehet dőlni a hófalra, de nem túl erősen.
+Üdv Svédország fagyott erdeiben. Igazi téli rali.
+Svédország, ahol a hófal a barátod, egészen addig, amíg már nem az.
+Svédországban vagyunk. Szöges gumi, jeges levegő és padlógáz a fák között.
+A svéd erdők ma. Gyors, hideg és gyönyörű.
+Svédország! Itt a tapadás csak szóbeszéd. A bátrak repülni fognak.
+Üdv Svédországban, az egyik leggyorsabb raliban. Ne pislogjatok!
+
+## loc_wales | lead | normal
+Wales! Erdők, sár és a világ legjobb murvás útjai.
+Üdv a walesi erdőkben. Klasszikus brit rali, és valószínűleg kicsit vizes.
+Ma Wales. Gyors, folyamatos, és a fák tényleg nagyon közel vannak.
+Walesben vagyunk. Ezeket a gyorsaságikat minden ralisnak meg kell tapasztalnia.
+Régi vágású rali a walesi erdőkben. Szinte érezni a fenyők illatát.
+Wales! Vak bukkanók, és nagyon türelmes fák.
+Walesi gyorsaságik ma. Ha most nem esik, hamarosan fog.
+
+## loc_greece | lead | normal
+Görögország! Kövek, hőség és por. A rali Akropolisza.
+Üdv Görögországban. Ezek a göröngyös hegyi utak megtalálnak minden gyengeséget.
+Ma Görögország. Köves, durva, kíméletlen. Autógyilkos gyorsaságik.
+A görög hegyekben vagyunk. Hőség, kövek és látványos táj.
+Görögország, ahol a kövek élesek, az utak durvák. Kímélni kell az autót.
+Görög murva ma. Poros, köves és csodásan régimódi.
+Ez Görögország. Vigyázzatok az autóra, mert a sziklák nem fognak.
+
+## loc_alsace | lead | normal
+Ma Elzász! Szőlőhegyek, falvak és jól tapadó aszfalt.
+Üdv Elzászban. Szűk utcák, gyors ívek és néhány gonosz padka.
+Ez Elzász. Az aszfaltrali a legtechnikásabb formájában.
+Elzászban vagyunk. Gyönyörű vidék, nagyon kevés hely. Egy rossz padka, és vége.
+Üdv Elzászban, ahol a precizitás minden, és a falak nem bocsátanak meg.
+Üdv a Vogézekben, Elzászban. Gyors, kanyargós és lenyűgöző.
+
+## loc_london | lead | high
+London! Rali a főváros utcáin. Ki gondolta volna?
+Ma Londonban vagyunk. A látnivalók mellett, abszurd tempóban.
+Ez London! Korlátok, járdaszegélyek és néhány elég híres épület.
+Üdv a városban. London Rali, ahol a városnézés nagyon-nagyon gyors.
+Rali London szívében. A turisták még sosem láttak ilyet.
+
+## loc_portugal | lead | normal
+Portugália! {Lousã|pt-PT:Lousã}, az erdők és a dombok. A rali szíve.
+Üdv Portugáliában. Ezek a dombok minden idők legnagyobb raliját látták.
+Ma {Lousã|pt-PT:Lousã}, Portugáliában. Gyors, kanyargós, a nézők imádnák.
+A portugál dombokon vagyunk. Igazi ralividék.
+
+## loc_generic | lead | normal
+Micsoda hely egy ralihoz. Lássuk, hogy boldogulnak a párosok.
+Remek gyorsasági ma. Gyors, technikás és tele meglepetéssel.
+Ebben a gyorsaságiban minden van. Gyors részek, lassú részek, és ijesztő részek.
+Igazi raligyorsasági ma. Ezeken az utakon nincs hova bújni.
+Ez a pálya a ritmust jutalmazza. Ha megvan a flow, az varázslat.
+A térképen a mai gyorsasági ártatlannak tűnik. Higgyétek el, nem az.
+Jó gyorsasági a daily-hez. Elég rövid a támadáshoz, elég hosszú a hibázáshoz.
+
+## surf_gravel | colour | normal
+Ma murva, tehát a tapadás folyamatosan változik. Olvasni kell az utat.
+Laza murva odakint. Az első autók lesöprik, de még mindig csúszós.
+Murva, szóval sok keresztben csúszásra számíthattok. De nem túl sokra.
+Murván türelmesnek kell lenni a gázzal. Ha kipörögnek a kerekek, nem mész sehova.
+A murvás gyorsaságik a folyamatosságról szólnak. Korán befordítani az autót és vinni a tempót.
+Laza burkolat ma. A fékpontok korábban jönnek, mint gondolnád.
+Murván az ív a minden. Megtalálni a tiszta sávot és ott maradni.
+Murvás nap. Lehet csúszni, de minden csúszás kerül egy kis időbe.
+
+## surf_tarmac | colour | normal
+Aszfalt, tehát nagy sebességek és apró hibahatárok.
+Aszfalt ma. Tapadás, tapadás és még több tapadás, amíg hirtelen el nem fogy.
+Aszfalton minden a precizitásról szól. Minden ívcsúcsot el kell találni.
+Az aszfalt gyorsaságik büntetik a kis hibákat. Egy kerék az íven kívül, és máris a tájban vagy.
+Aszfalt. Vigyázat a murvára, amit a kanyarlevágók húznak fel az útra.
+Aszfalton a fékezésben van az idő. Későn és erősen, de nem túl későn.
+Aszfalton az autó odaragadtnak tűnik. Pont ekkor harap.
+Aszfalton minden tized számít. Itt nem lehet elrejteni egy hibát.
+
+## surf_snow | colour | normal
+Hó és jég ma. Szögek fent, és kapaszkodni.
+Havas gyorsasági. Használd a hófalakat, de ne bízz bennük.
+Havon mindig csúszol egy kicsit. A trükk az, hogy jó irányba csússz.
+Hó ma. A tapadás jön és megy, puha kéz kell.
+Jég és hó. Egy rossz mozdulat, és utassá válsz.
+Téli rali. Gyönyörű nézni, ijesztő vezetni.
+Havon a lendület a minden. Ha elveszted, nem kapod vissza.
+
+## wx_rain | colour | normal
+Nedves odakint. A tapadás aranyat fog érni.
+Eső ma, úgyhogy óvatosan. A vízen csúszás valós veszély.
+Esik. Kevesebb látás, kevesebb tapadás, több idegesség.
+Nedves utak. Minden kicsit lassabban, és sokkal hirtelenebbül történik.
+Esőben a finomság minden. Egy hirtelen mozdulat, és kint vagy.
+Nedves idő. A fékpontok sokkal korábban jönnek, és a hibák is.
+
+## wx_fog | colour | normal
+Köd ma. A navigátor itinere aranyat ér.
+Ködös. Nem látni a kanyarokat, bízni kell az itinerben.
+Köd a pályán. Százötvennel belerohanni egy fehér falba. Elbűvölő.
+Sűrű köd ma. Itt a bátorság és a vakság veszélyesen közel kerül egymáshoz.
+Köd. A kanyarokat előbb hallod, mint látod.
+
+## wx_snow | colour | normal
+Havazik a pályán. A tapadás minden kilométerrel változik.
+Havazás ma. Kevesebb látás, és az út egyre fehérebb.
+Havazik. Szép nézni, kemény munka a volán mögött.
+Havazik. A párosoknak türelmesnek kell lenniük, nagyon türelmesnek.
+
+## wx_clear | colour | normal
+Tiszta ég ma. Tökéletes körülmények, tehát nincs kifogás.
+Csodás idő. Száraz és tiszta, a párosok igazán odatehetik.
+Tiszta körülmények. Jó tapadás, gyors idők lesznek.
+Jó körülmények ma. Ha lassú vagy, nem foghatod az időjárásra.
+
+## wx_cloud | colour | normal
+Kicsit szürke és borult ma, de az útnak egyenletesnek kell lennie.
+Felhős ég a pálya felett. Jó körülmények, semmi drámai.
+Borult. Nem szép, de tökéletes a padlógázhoz.
+Szürke ég, de száraz út. A párosok nem fognak panaszkodni.
+Néhány felhő. A fény lapos, a bukkanókat nehéz olvasni.
+
+## tod_night | colour | normal
+Éjszakai gyorsasági. Fényszórók fel, és a kanyarok kiugranak a sötétből.
+Éjszakai rali! Nincs ennél jobb. A világ a fénycsóvára zsugorodik.
+Sötétben nem látni a tájat, és ez valószínűleg jobb is így.
+Éjszakai gyorsasági ma. A navigátor hangja lesz a szemed.
+Éjszaka a pályán. Sötétben minden gyorsabbnak tűnik, mert az is.
+
+## tod_dusk | colour | normal
+Szürkül. Ez a fogyó fény mindent nehezebben olvashatóvá tesz.
+Aranyóra a pályán, de az alacsony nap elvakíthatja a versenyzőket.
+Megy a fény. Alkonyatkor a legnehezebb megbecsülni a távolságokat.
+A nap végén hosszúak az árnyékok. Gyönyörű, de alattomos.
+
+## tod_morning | colour | normal
+Korai rajt ma. Hideg gumik, hideg út, de meleg szív.
+Reggel a pályán. Az út még harmatos lehet.
+Kora reggel a tapadás alacsony lehet, amíg minden fel nem melegszik.
+Rali hajnalban. Friss levegő és padlógáz.
+Rögtön reggel. Remélem, mindenki reggelizett.
+
+## car_groupb | colour | high
+Ma B csoport. Szörnyetegek. Igazi szörnyetegek.
+Egy B csoportos autó! Összkerékhajtás, óriási teljesítmény, és szinte semmi önmérséklet.
+A B csoport korszaka, a rali legvadabb autói. Csak bátraknak.
+B csoport ma. Ezek az autók lángot köpnek és szíveket törnek.
+Kapaszkodjatok, ez B csoport. Erő mindenhol, tapadás sehol.
+Egy B csoportos autó. Turbólyuk, aztán egy tehervonat erejű ütés.
+
+## car_wrc | colour | normal
+Ma World Rally Car. Jól tapadó, gyors, és minden aktív.
+Egy WRC. Kifinomult, gyors és nagyon elnéző, amíg az.
+A WRC-korszak. Turbó, összkerék és óriási aerodinamika. Nagyon gyors.
+Ezek a World Rally Carok valami mások. A tapadás elképesztő.
+
+## car_rally2 | colour | normal
+Ma Rally2. Modern, kiegyensúlyozott és nagyon gyors. A rali igáslova.
+Egy Rally2. Nem a legerősebb, de gyönyörűen kiegyensúlyozott.
+Ezekkel az autókkal a kanyarsebesség a lényeg.
+A Rally2 kategória, ahol a legjobb fiatalok bizonyítanak.
+Ezek a Rally2-esek fantasztikusak. Összkerék, szekvenciális váltó, tiszta élvezet.
+
+## car_rally4 | colour | normal
+Elsőkerék-hajtás ma, egy Rally4. A lendület minden.
+Egy Rally4. Kevés erő, egy méternyi tempót sem lehet elajándékozni.
+Elsőkerék, bal lábas fékezés és rengeteg elszántság.
+Ezek a Rally4-esek a tiszta vezetést jutalmazzák. Minden kilométer per óra számít.
+Ma Rally4. Kicsi, fürge és nagyon szórakoztató.
+
+## car_groupa | colour | normal
+Ma A csoport. Az összkerekes rali aranykora.
+Egy A csoportos autó. A kilencvenes évek legendái.
+A csoport, igazi rali hősök. Turbó, összkerék és rengeteg karakter.
+Ezek az A csoportos autók ikonok. Gyorsak, nyersek és nagyon-nagyon hangosak.
+Ha a kilencvenes években nőttél fel, ez az álom.
+
+## car_classic | colour | normal
+Ma egy klasszikus. Nincsenek segédek, nincsenek trükkök. Tiszta vezetés.
+Régi iskola. Hátsókerék-hajtás és rengeteg ellenkormányzás.
+Egy történelmi autó. Kevés tapadás, kevés erő, sok tudás.
+Ezek a klasszikusok kényesek. Ujjhegyekkel kell vezetni őket.
+Ezeket az autókat nem vezeti az ember, hanem meggyőzi.

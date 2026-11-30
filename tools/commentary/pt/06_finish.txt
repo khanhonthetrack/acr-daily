@@ -1,0 +1,202 @@
+# A chegada: onde o tempo coloca a dupla na classificação de hoje.
+
+## finish_first | lead | high
+Cruzou a linha, e é o primeiro tempo na classificação!
+A referência está marcada! Primeiro tempo do dia!
+Primeiros na chegada! Agora todo mundo tem um alvo!
+O primeiro a chegar! Finalmente um tempo na tabela!
+Cruzou a linha, e a classificação tem seu primeiro nome!
+O tempo de abertura! Vamos ver quem bate!
+Chegada! Esse é o tempo a ser batido!
+Aí está o primeiro tempo! Na liderança, por enquanto!
+A primeira chegada do dia! Agora é com vocês!
+Cruzou a linha! Liderando a daily, por enquanto!
+
+## finish_fastest | lead | peak
+Cruzou a linha! É o melhor tempo do dia!
+Novo melhor tempo! Absolutamente brilhante!
+No topo da classificação! Que passagem!
+Melhor tempo! Isso é sensacional!
+Chegada, e direto para o topo!
+Uma nova referência! Tiro o chapéu!
+Inacreditável! O melhor tempo do dia!
+Direto para o topo da tabela! Que pilotagem!
+Conseguiram! Novo melhor tempo!
+Uma passagem deslumbrante! No topo!
+Esse é o tempo a ser batido agora! Fantástico!
+Novo líder! Que esforço!
+Destruíram tudo! Melhor tempo!
+Primeiro lugar! Uma passagem soberba!
+Melhor tempo! Os outros vão precisar de algo especial!
+No topo! Foi magnífico!
+A passagem do dia até agora!
+Direto para o número um! Inacreditável!
+A daily tem um novo líder! Tiro o chapéu!
+Direto para o topo! Uma aula de pilotagem!
+Novo melhor tempo! Dentro desse carro deve estar uma festa!
+
+## finish_close | lead | high
+Cruzou a linha, por um fio da liderança!
+Quase o melhor tempo! Logo atrás!
+Segundo lugar, por um fio! Tão perto!
+O primeiro lugar escapou por frações!
+Oh, tão perto do melhor tempo!
+Uma passagem brilhante, logo atrás do líder!
+Menos de um segundo da liderança! Que passagem!
+Tão perto do primeiro lugar! Vão ficar remoendo isso!
+Por pouco não é o melhor tempo! Uma diferença cruel!
+Quase! Logo atrás do melhor tempo!
+Foi quase um novo líder! Brilhante!
+
+## finish_podium | lead | high
+Cruzou a linha, e é tempo de pódio!
+No top três! Ótima passagem!
+Chegada, e no pódio!
+Um tempo de top três! Muito bem!
+É pódio! Pilotagem excelente!
+Cruzou a linha, e entre os três primeiros!
+No pódio de hoje! Bela passagem!
+Top três! Vão ficar felizes!
+Uma passagem de pódio! Fantástico!
+Tempo de pódio! Muito bem pilotado!
+Top três na classificação! Brilhante!
+No pódio! Uma passagem muito sólida!
+
+## finish_top10 | lead | normal
+Cruzou a linha, e é tempo de top dez!
+No top dez! Boa passagem!
+Chegada, top dez na classificação.
+Um tempo de top dez! Muito bem.
+Está no top dez. Sólido.
+Top dez! Vão ficar felizes.
+Uma boa passagem! No top dez.
+Um tempo respeitável, top dez.
+No top dez! Parabéns.
+Uma passagem sólida, no top dez.
+No top dez! Passagem limpa.
+
+## finish_mid | lead | normal
+Cruzou a linha. Uma passagem sólida.
+Chegada. Não é a mais rápida, mas é limpa.
+Cruzou a linha. Um tempo respeitável.
+É a chegada. Meio de tabela hoje.
+Chegada. Da próxima vez vão querer um pouco mais.
+Cruzou a linha, e o carro chega inteiro.
+É a chegada. Uma passagem regular.
+Chegada. Chegar conta.
+Em casa sem problemas. Um tempo de meio de tabela.
+Uma chegada. Não é espetacular, mas é sólida.
+Chegada, e um tempo na tabela.
+Terminou! Não é a mais rápida, mas é limpa.
+Chegada. Uma base para construir.
+
+## finish_slow | lead | calm
+Cruzou a linha, finalmente.
+Chegada. Uma passagem difícil, mas chegaram.
+Cruzou a linha. Não é o dia deles, mas chegaram.
+É a chegada. Bem longe do ritmo, infelizmente.
+Chegada. Vão querer esquecer essa.
+Cruzou a linha. Mais sorte amanhã.
+Finalmente em casa. Não foi bonito, mas acabou.
+Um dia difícil no escritório.
+Muito tempo perdido lá fora.
+Terminou! Não foi rápido, mas terminou.
+Vão ficar aliviados que acabou.
+Amanhã tem outra daily.
+Uma passagem para aprender.
+Devagar, mas em casa.
+
+## colour_fastest | colour | high
+Foi absolutamente sublime. Cada curva perfeita.
+Que pilotagem! É assim que se ataca uma especial.
+Estou arrepiada. Foi algo especial.
+É uma aula. Entrega, precisão, tudo.
+Uma pilotagem linda. Os outros vão ter que achar algo a mais.
+Vai ser muito difícil de bater.
+Vou te falar, foi enorme do começo ao fim.
+Pura classe. Um tempo para se orgulhar.
+É o tipo de passagem com que a gente sonha.
+Tiro o chapéu. Foi brilhante.
+Os outros vão olhar esse tempo e engolir seco.
+Simplesmente sensacional. Nenhum décimo desperdiçado.
+Essa é uma passagem que manda um recado.
+Uau. Fiquei sem palavras. Quase.
+Respeito enorme. Sem nenhum erro.
+Brilhante. Simplesmente brilhante.
+
+## colour_finish | colour | normal
+Um bom esforço. Não dá para pedir mais do que uma passagem limpa.
+Vão ficar aliviados de ver a linha de chegada.
+Nada mal. Acho que ainda tinha um pouquinho mais.
+Que bom ver que chegaram. É o principal.
+Sólido. Aprenderam muito sobre essa especial.
+Um tempo na tabela. Isso sempre vale alguma coisa.
+Vão olhar os parciais para ver onde se decidiu.
+Pilotagem limpa. Nada chamativo, mas limpa.
+Acho que deixaram um pouco na estrada, mas é um tempo decente.
+Vão ficar felizes, eu acho.
+Isso é a daily. Aparecer, pilotar, marcar um tempo.
+Respeitável. Muito respeitável.
+Eu teria assinado isso antes da largada.
+Chegar é chegar. Nenhuma vergonha.
+Teve pilotagem muito bonita aí dentro.
+Toda passagem ensina alguma coisa. Essa também.
+Podem andar de cabeça erguida.
+
+## colour_good | colour | high
+Isso está muito promissor.
+Que ritmo bonito. Está fluindo mesmo.
+Gostei do que estou vendo. Pilotagem confiante.
+Está limpo. Muito limpo.
+Hoje estão inspirados.
+Dá para ver a entrega. Brilhante.
+Se continuarem assim, vai ser um tempaço.
+Isso é ritmo de verdade.
+Claramente fizeram a lição de casa nessa especial.
+Muito fluido. É aí que está o tempo.
+Uma pilotagem linda. Cada ápice no lugar.
+Muita entrega, e está valendo a pena.
+É isso que eu gosto de ver. Ataque, mas controlado.
+Está rápido. Muito rápido.
+Mãos suaves, pés rápidos. Lindo de ver.
+Isso está virando algo especial.
+É o tipo de ritmo que ganha dailies.
+
+## colour_bad | colour | calm
+Hoje não estão muito inspirados, né?
+Um pouco cautelosos, acho. Tem que deixar fluir.
+Está meio bagunçado. Correções demais.
+Dá para ver que não estão muito à vontade.
+Estão perdendo um pouco na frenagem, eu diria.
+Não é o ritmo que querem.
+Vai precisar de algo especial para virar o jogo.
+Dá para sentir que estão brigando um pouco com o carro.
+Não é bem a trajetória certa, né?
+Alguma coisa não está encaixando.
+Patinando demais na saída das curvas lentas.
+Precisa de mais coragem nos trechos rápidos.
+Hoje não está fluindo para eles.
+Regulares, mas regularidade não ganha dailies.
+
+## colour_launch | colour | normal
+Boa largada. Tem que achar o ritmo cedo.
+As primeiras curvas são para se ajeitar.
+Bela largada. Agora sem exagerar na primeira parte.
+Uma largada limpa. Ótimo.
+O primeiro quilômetro é sempre tenso. Vai se ajeitando.
+Estão sentindo a aderência nessas primeiras curvas.
+Mãos calmas agora. Ainda tem muita especial pela frente.
+A adrenalina deve estar lá em cima agora.
+Largar suave, terminar rápido. Essa é a teoria.
+Uma largada confiante. Gostei.
+
+## colour_jump | colour | normal
+Um belo salto, mas tem que aterrissar reto.
+O que importa é a aterrissagem.
+Perfeitamente equilibrado no ar. Isso é talento.
+A suspensão vai sentir.
+Adoro salto. O carro deve parecer sem peso.
+É uma lombada que exige entrega total.
+Ficaram retos. Esse é o segredo.
+Bem nivelado no ar. De manual.
+Todo salto é um pequeno ato de fé, né?

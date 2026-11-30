@@ -1,0 +1,145 @@
+# Minden autó a játékban és a története (carx_<id>), plusz ralitörténelem a csendes percekre. Csak ismert tények.
+
+## carx_AlfaRomeoGTA1300 | colour | normal
+Az Alfa Romeo GTA Junior. A GTA jelentése Gran Turismo Alleggerita. Vagyis könnyített.
+Az Alfa alumínium karosszériaelemekkel építette a GTA-t, hogy súlyt spóroljon. Minden kiló számít.
+Egy egy egész három literes kétvezérműtengelyes motor, ami a végtelenségig pörög. Ez a hang olasz opera.
+A GTA a hatvanas évek végén óriásölő volt a túraautó-versenyeken. Kis autó, hatalmas egyéniség.
+
+## carx_MiniCooperS1275 | colour | normal
+A Mini Cooper S. Alec Issigonis tervezte, John Cooper tette gyorssá.
+A kis Mini háromszor nyerte meg a Monte-Carlo Ralit a hatvanas években. Igazi Dávid és Góliát történet.
+1966-ban a Minik első, második és harmadik helyen értek célba a Montén, aztán mind kizárták őket a fényszórók miatt. A rali leghíresebb vitája.
+Elsőkerék-hajtás, apró kerekek, és mégis megszégyenített háromszor erősebb autókat.
+
+## carx_AlpineA110 | colour | normal
+Az Alpine A110. Dieppe-ben épült, pehelykönnyű, a motor a hátsó tengely mögött lóg.
+1973-ban az Alpine ezzel az autóval nyerte meg a legelső gyártói rali-világbajnokságot.
+Üvegszálas karosszéria acél alvázon. Nagyjából annyit nyom, mint egy kanapé. Na jó, majdnem.
+A Berlinette 1971-ben és 1973-ban is megnyerte a Montét. Francia ikon.
+Hátsó motor és fürge természet. Az A110 megjutalmazza a bátor jobb lábat és a gyors kezeket.
+
+## carx_AudiQuattroGr4 | colour | high
+Az Audi Quattro. Az autó, ami az összkerékhajtással örökre megváltoztatta a ralit.
+Amikor 1980-ban megjelent a Quattro, hirtelen minden más elavultnak tűnt.
+1981-ben Michèle Mouton Quattróval nyert San Remóban. Ő volt az első nő, aki világbajnoki futamot nyert.
+Ötöshengeres turbó, állandó összkerékhajtás és egy hang, amit soha nem felejtesz el.
+{Hannu Mikkola|fi-FI:Hannu Mikkola} 1983-ban Quattróval lett világbajnok. Legendás autó.
+
+## carx_Fiat124Abarth | colour | normal
+A Fiat 124 Abarth. Egy kis olasz spider, igazi rallifegyverré alakítva.
+Az Abarth felhangolta a kétvezérműtengelyes motort, és keménytetőt adott neki. Hátsókerék-hajtás, persze.
+A 124 Abarth volt a Fiat raliautója a hetvenes évek elején, mielőtt jött a 131.
+Könnyű, fürge és hangos. A hetvenes évek igazi hőse.
+
+## carx_Fiat131Abarth | colour | normal
+A Fiat 131 Abarth. Úgy néz ki, mint egy családi szedán, és három világbajnoki címet hozott a Fiatnak.
+A Fiat 1977-ben, 1978-ban és 1980-ban nyerte meg a gyártói címet a 131-gyel.
+{Walter Röhrl|de-DE:Walter Röhrl} 1980-ban 131 Abarth-tal nyerte meg a versenyzői címet.
+A szögletes forma alatt egy hátsókerekes rejtőzik, ami minden alkalommal keresztbe áll.
+
+## carx_LanciaFulviaHF | colour | normal
+A Lancia Fulvia HF. Keskeny V4 és elsőkerék-hajtás. Nagyon ötletes, nagyon Lancia.
+{Sandro Munari|it-IT:Sandro Munari} 1972-ben Fulviával nyerte meg a Montét. Óriási meglepetésgyőzelem.
+Kicsi, elegáns, és egy kanyargós úton igazi ékszer.
+
+## carx_LanciaStratosHF | colour | high
+A Lancia Stratos. Az első autó, amit kizárólag rali megnyerésére terveztek.
+A Bertone rajzolta, az ülések mögött egy Ferrari Dino V6-tal. Micsoda recept!
+A Stratos három egymást követő évben nyerte meg a gyártói világbajnokságot, 1974 és 1976 között.
+{Sandro Munari|it-IT:Sandro Munari} háromszor egymás után nyerte meg a Montét Stratosszal.
+Rövid, széles, ék alakú, és hírhedten ideges. Stratosszal csak a bátrak mennek gyorsan.
+
+## carx_LanciaRally037Evo2 | colour | normal
+A Lancia 037. Az utolsó hátsókerekes, ami gyártói világbajnokságot nyert, 1983-ban.
+1983-ban a 037 legyőzte az összkerekes Audikat. Senki sem hitte, hogy ez lehetséges.
+Középen egy kompresszoros motor, és olyan karosszéria, mint egy szobor.
+Hátsókerék-hajtás a B csoport korában. Igazi tehetség kell ahhoz, hogy gyorsan menj vele.
+
+## carx_LanciaDeltaS4 | colour | high
+A Lancia Delta S4. Kompresszor és turbó egyszerre. A B csoport tiszta őrülete.
+Lent a kompresszor dolgozik, fent a turbó veszi át. Nincs turbólyuk, csak vad erő.
+Az S4 rögtön az első világbajnoki futamát megnyerte, a brit RAC Ralit, 1985-ben.
+{Henri Toivonen|fi-FI:Henri Toivonen} és az S4. A rali egyik leglátványosabb párosa.
+Csővázas alváz, összkerékhajtás és középmotor. A szériaautóval csak a nevén osztozik.
+
+## carx_LanciaDeltaS4Evo2 | colour | high
+A Delta S4 Evo2. Betekintés az S csoportba, amelynek a B csoportot kellett volna leváltania.
+Az S csoport 1988-ban indult volna, de még a születése előtt törölték.
+Ez a „mi lett volna, ha” autója. Mi lett volna, ha a B csoport sosem ér véget? Talán így nézett volna ki.
+Még több erő, még több aerodinamika. Egy szörny, ami sosem versenyzett igazán.
+
+## carx_LanciaDeltaIntegraleEvo | colour | normal
+A Lancia Delta Integrale. Hat gyártói cím zsinórban, 1987 és 1992 között. Felülmúlhatatlan.
+Az Integrale a gyártói világbajnokság történetének legsikeresebb autója.
+{Juha Kankkunen|fi-FI:Juha Kankkunen} és {Miki Biasion|it-IT:Miki Biasion} is Deltával lett világbajnok.
+Az olaszok Deltonának hívják az Evót. Nagy kerékívek, nagy szárny, nagy hírnév.
+Turbó, összkerékhajtás és egy szögletes kis kompakt. A poszter egymillió kamaszszoba falán.
+
+## carx_SubaruImprezaS3 | colour | normal
+A Subaru Impreza. Kék és sárga, a bugyborékoló boxermotorjával.
+A Subaru három gyártói címet nyert zsinórban az Imprezával, 1995 és 1997 között.
+Colin McRae 1995-ben Imprezával lett világbajnok. Mindig padlógázzal.
+Ez a négyhengeres boxer adja az Imprezának a híres morgását. Előbb hallod, mint látod.
+
+## carx_Peugeot306IIMaxiKitCar | colour | normal
+A Peugeot 306 Maxi. Elsőkerekes kit car, ami aszfalton képes volt legyőzni az összkerekeseket.
+Két liter, ami a Holdig pörög, hatalmas fékek és szélesített sárvédők. Igazi óriásölő.
+Egy kanyargós aszfaltos gyorsaságin a 306 Maxi lépést tudott tartani a World Rally Carokkal.
+Könnyű, fürge és hihetetlenül hangos. A kilencvenes évek kit carjai különlegesek voltak.
+
+## carx_Peugeot206 | colour | normal
+A Peugeot 206 WRC. Három gyártói cím zsinórban, 2000 és 2002 között.
+{Marcus Grönholm|sv-FI:Marcus Grönholm} 2000-ben és 2002-ben 206-tal lett világbajnok.
+A szériaautó túl rövid volt a szabályokhoz, ezért a Peugeot csinált egy hosszabb lökhárítós változatot. Probléma megoldva.
+Kicsi, fürge és murván zseniális. Az ezredfordulón a 206 volt az autó, amit le kellett győzni.
+
+## carx_CitroenXsaraWRC | colour | normal
+A Citroën Xsara WRC. Az autó, amivel elkezdődött Sébastien Loeb korszaka.
+Loeb az első három világbajnoki címét Xsarával nyerte, 2004 és 2006 között.
+A Citroën három egymást követő évben nyerte meg a gyártói címet az Xsarával.
+Aszfalton nagyszerű volt. Aszfaltos utakon az Xsara szinte legyőzhetetlen volt.
+
+## carx_VWPoloGTIR5 | colour | normal
+A Volkswagen Polo GTI R5. Azután épült, hogy a Volkswagen négy világbajnoki címet nyert zsinórban a Polo R WRC-vel.
+Turbómotoros, összkerekes Rally2-es autó. Gyors és nagyon kiegyensúlyozott.
+Gyönyörűen megtervezett autó. Sok versenyző szerint az egyik legkellemesebb Rally2-es autó.
+
+## carx_HyundaiI20NRally2 | colour | normal
+A Hyundai i20 N Rally2. A Hyundai németországi motorsportcsapata építette.
+Egy egész hat literes turbó, összkerékhajtás és szekvenciális váltó. A modern Rally2 legjava.
+Stabil, gyors, és megjutalmazza a finom vezetést.
+
+## carx_SkodaFabiaRSRally2 | colour | normal
+A Škoda Fabia RS Rally2. A legújabb egy olyan családból, amely több Rally2-es versenyt nyert, mint bármelyik másik.
+A rali-Fabiák a Rally2-es mezőnyök gerincét adják az egész világon.
+A Fabia az az autó, amiről a legtöbb fiatal raliversenyző álmodik.
+
+## carx_Peugeot208Rally4 | colour | normal
+A Peugeot 208 Rally4. Háromhengeres turbó, elsőkerék-hajtás és rengeteg móka.
+Sok fiatal versenyző a 208 Rally4-ben kezdi a pályafutását.
+A Rally4-ben nem az erő a lényeg. Az a lényeg, hogy egy szemernyi lendületet se veszíts.
+Kicsi, könnyű és pimasz. A 208 Rally4 messze a súlycsoportja felett bokszol.
+
+## colour_fact | colour | normal
+A legelső Monte-Carlo Ralit 1911-ben rendezték.
+A rali-világbajnokság 1973-ban indult. Az Alpine nyerte az első gyártói címet.
+A B csoport 1982-től 1986-ig létezett. Az eddig épített legerősebb raliautók közül néhány.
+{Walter Röhrl|de-DE:Walter Röhrl} négyszer nyerte meg a Montét, négy különböző gyártóval.
+{Tommi Mäkinen|fi-FI:Tommi Mäkinen} négy világbajnoki címet nyert zsinórban, 1996 és 1999 között.
+Sébastien Loeb kilenc világbajnoki címet nyert zsinórban. Kilencet! 2004 és 2012 között.
+2022-ben {Kalle Rovanperä|fi-FI:Kalle Rovanperä} lett a történelem legfiatalabb világbajnoka, mindössze huszonkét évesen.
+Michèle Mouton 1982-ben világbajnoki második lett. Igazi úttörő.
+{Carlos Sainz|es-ES:Carlos Sainz} 1990-ben és 1992-ben lett világbajnok.
+A kenyai Safari Rali 2021-ben tért vissza a világbajnokságba, majdnem húsz év kihagyás után.
+A Finn Rali az ugratóiról híres. Egyes autók több mint negyven métert repülnek.
+Az itinert a rali előtti lassú bejáráson írják. Utána teljes tempónál is megbíznak benne.
+Egy igazi ralin a gyorsaságik közutak, amiket csak a verseny idejére zárnak le.
+A Monte ugyanazon a gyorsaságin tud száraz aszfaltot, jeget és havat is adni.
+A Col de Turini az éjszakai gyorsaságijairól volt híres, rajongók ezreivel a hajtűknél.
+Egy modern téli raligumiban több száz fémszeg is lehet.
+A Lancia Delta hat gyártói címet nyert zsinórban. Ezt a sorozatot senki sem érte utol.
+Az Audi 1981-ben győzelemre vitte az összkerékhajtást a világbajnokságon. Mindenki más követte.
+A Portugál Rali egykor a motorsport legnagyobb tömegeit vonzotta. A szurkolók az úton álltak.
+1987-től az A csoport váltotta a B csoportot csúcskategóriaként.
+1997-ben a World Rally Carok váltották az A csoportot a sportág csúcsán.

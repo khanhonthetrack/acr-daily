@@ -1,0 +1,132 @@
+# Mehr von den häufigsten Sätzen, damit ein langer WATCH-Abend nicht immer dieselben hört.
+
+## filler_drive | lead | normal
+Sie fädeln hier durchs Nadelöhr.
+Großer Einsatz über diese Kuppe.
+Das Auto arbeitet hart, und die Crew auch.
+Schauen Sie sich diese Linie an. Wie aus dem Lehrbuch.
+Präzise. Sehr präzise.
+Die Straße wird hier enger. Ruhig.
+Ein schneller Richtungswechsel, und perfekt gemeistert.
+Ein perfekt dosierter Bremspunkt.
+Sie tanzen hier mit dem Limit.
+Kurz lupfen, und wieder drauf.
+Das Auto schwebt über die Wellen.
+Das Tempo lässt nicht nach.
+Von hier sieht es flüssig aus. Da drin ist bestimmt viel los.
+Genau am Grenzbereich der Haftung.
+Sie lesen die Straße wunderbar.
+Mutig durch die schnelle Linke.
+Sie geben jetzt alles.
+Ein Drift, gehalten durch den langen Bogen.
+Die Ansagen müssen perfekt sitzen.
+Sie geben keinen Zentimeter her.
+
+## colour_chat | colour | normal
+Was man nicht sieht: wie müde die Arme nach einer langen Prüfung sind.
+Im Rallyeauto ist man immer ein bisschen quer. Die Frage ist nur, wie viel.
+Ein Beifahrer hat mir mal gesagt: Wenn du die Kurve siehst, bist du schon zu spät.
+Die besten Läufe fühlen sich von innen langsam an.
+Wissen Sie, was Rallyes gewinnt? Nicht zweimal denselben Fehler machen.
+Komisch. Je schneller man fährt, desto ruhiger muss man sein.
+Wenn alles klappt, erinnert man sich nicht mal ans Fahren.
+Mentale Stärke zählt in diesem Sport genauso viel wie Fahrkönnen.
+Die Stoppuhr ist der ehrlichste Richter im Sport.
+Jede Prüfung hat ihren Charakter. Diese hier ist ein bisschen launisch.
+Man unterschätzt, wie viel man im Rallyeauto mit den Ohren fährt.
+Ich habe im Auto gesungen, um locker zu bleiben. Mein Beifahrer hat es gehasst.
+Einsatz kann man nicht vortäuschen. Die Uhr sieht alles.
+Wer überfährt, dem sagt es das Auto. Meistens mit einer Hecke.
+Der Unterschied zwischen einem guten und einem großen Lauf? Ungefähr drei Kurven.
+Trauen Sie nie einer Pfütze auf einer Prüfung. Niemals.
+Ein mutiger Fahrer weiß, wann er vom Gas geht. Das ist echter Mut.
+Das Geräusch von Steinen am Unterboden. Musik für Rallyefans.
+Wer während der Prüfung an die Wertung denkt, ist schon langsamer.
+Rallye ist kontrolliertes Chaos. Die Betonung liegt auf kontrolliert.
+Ich würde sagen, die Hälfte des Rallyesports spielt sich im Kopf ab.
+Das liebe ich an der Daily. Jeder kann ein Held sein, für eine Prüfung.
+
+## switch_car | lead | normal
+Noch ein Auto zum Zuschauen.
+Wir wechseln und begleiten dieses Team.
+Gehen wir zu diesem Lauf, der ist gut unterwegs.
+Schauen wir kurz bei diesem Team vorbei.
+Und jetzt schauen wir uns noch eins an.
+
+## launch | lead | high
+Und weg in einer Staubwolke!
+Weg von der Linie, und es fliegt!
+Weg wie eine Rakete!
+Sauberer Start, ohne Makel!
+Und los Richtung erste Kurve!
+
+## split_fastest_small | lead | high
+Ein Hauch vorne an der Zwischenzeit!
+Grün, die Zeit der Spitze wackelt!
+Auf der richtigen Seite der Uhr!
+Grün auf dem Bildschirm!
+
+## split_close | lead | high
+Kaum etwas dazwischen an der Zwischenzeit!
+So knapp, es ist fast grün!
+Nur ein paar Zehntel!
+Knapp rot! Weiter drücken!
+
+## split_down_small | lead | normal
+Zwei Sekunden zurück, aber trotzdem ein guter Lauf.
+Leicht zurück. Noch nichts Beunruhigendes.
+Ein bisschen Rot. Es ist noch viel Prüfung übrig.
+Zurück, aber gut im Rennen.
+
+## split_down_med | lead | normal
+Ein paar Sekunden weg an der Zwischenzeit.
+Keine gute Zwischenzeit. Sekunden verloren.
+Es rutscht ein bisschen weg.
+Ein paar Sekunden zurück. Geht da noch was?
+
+## finish_fastest | lead | peak
+Sie haben es geschafft! An der Spitze!
+Die Bestzeit des Tages! Sensationell gefahren!
+Die Schnellsten von allen! Was für eine Prüfung!
+Bestzeit! Ein Lauf, an den man sich erinnern wird!
+
+## finish_podium | lead | high
+Eine Top-drei-Zeit! Sehr schön!
+Heute auf dem Podium! Gut gefahren!
+Ein Podiumsplatz! Da wird gelächelt!
+
+## finish_top10 | lead | normal
+Eine Top-zehn-Zeit. Die nehmen sie.
+Top zehn in der Wertung. Gut gefahren.
+Top zehn! Ein Lauf, mit dem man zufrieden sein kann.
+
+## finish_mid | lead | normal
+Im Ziel. Solide Sache.
+Im Ziel, das Auto heil.
+Zu Hause. Mittelfeld.
+
+## stop | lead | peak
+Oh, sie bleiben auf der Prüfung stehen!
+Oh nein, das Auto bewegt sich nicht mehr!
+Oh! Mitten auf der Prüfung festgefahren!
+
+## moving_again | lead | high
+Sie bewegen sich wieder!
+Es geht weiter! Sie geben nicht auf!
+Zurück in Aktion! Los!
+
+## waiting | lead | calm
+Gerade niemand auf der Prüfung. Wir sind gleich mit dem nächsten Auto zurück.
+Gerade fährt niemand, aber irgendwer kommt immer.
+Die Prüfung ruht einen Moment. Nicht lange, glaube ich.
+Ein Moment der Ruhe auf der Prüfung.
+
+## colour_studio | colour | normal
+Ich würde gern wissen, was die Spitze heute gefrühstückt hat. Diese Zeit ist verrückt.
+Schauen Sie auf die Abstände. Da hat jemand im Mittelteil ein Geheimnis gefunden.
+Die besten Läufe heute haben eins gemeinsam: keine großen Fehler.
+Diese Spitzenzeiten sind kein Glück. Das ist purer Einsatz.
+Die Daily hat immer eine Überraschung parat.
+Die Wertung sieht festgefahren aus, aber ich habe sie schon in einem Augenblick kippen sehen.
+Ich liebe diese Zahlen. Jede Zehntel erzählt eine Geschichte.
+Beständigkeit wird unterschätzt. Ein guter Lauf ohne Fehler bringt einen weit.

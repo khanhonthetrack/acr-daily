@@ -57,6 +57,20 @@ LANG_VOICES = {
            'colour': {'name': 'it-IT-Isabella:DragonHDLatestNeural', 'label': 'ISABELLA', 'params': None}},
     'ja': {'lead': {'name': 'ja-JP-Masaru:DragonHDLatestNeural', 'label': 'マサル', 'params': 'temperature=0.95'},
            'colour': {'name': 'ja-JP-Nanami:DragonHDLatestNeural', 'label': 'ナナミ', 'params': None}},
+    # (the user, 30 Nov 2026: "Continue working for all languages": the rest of the app's languages)
+    'de': {'lead': {'name': 'de-DE-Florian:DragonHDLatestNeural', 'label': 'FLORIAN', 'params': 'temperature=0.95'},
+           'colour': {'name': 'de-DE-Seraphina:DragonHDLatestNeural', 'label': 'SERAPHINA', 'params': None}},
+    'es': {'lead': {'name': 'es-ES-Tristan:DragonHDLatestNeural', 'label': 'TRISTÁN', 'params': 'temperature=0.95'},
+           'colour': {'name': 'es-ES-Ximena:DragonHDLatestNeural', 'label': 'XIMENA', 'params': None}},
+    'pt': {'lead': {'name': 'pt-BR-Macerio:DragonHDLatestNeural', 'label': 'MACÉRIO', 'params': 'temperature=0.95'},
+           'colour': {'name': 'pt-BR-Thalita:DragonHDLatestNeural', 'label': 'THALITA', 'params': None}},
+    'zh': {'lead': {'name': 'zh-CN-Yunfan:DragonHDLatestNeural', 'label': '云帆', 'params': 'temperature=0.95'},
+           'colour': {'name': 'zh-CN-Xiaochen:DragonHDLatestNeural', 'label': '晓辰', 'params': None}},
+    # (no HD voice in Polish or Hungarian: the standard neural ones, flatter; no HD parameters for them)
+    'pl': {'lead': {'name': 'pl-PL-MarekNeural', 'label': 'MAREK', 'params': None},
+           'colour': {'name': 'pl-PL-ZofiaNeural', 'label': 'ZOFIA', 'params': None}},
+    'hu': {'lead': {'name': 'hu-HU-TamasNeural', 'label': 'TAMÁS', 'params': None},
+           'colour': {'name': 'hu-HU-NoemiNeural', 'label': 'NOÉMI', 'params': None}},
 }
 # energy -> prosody: a little quicker and higher as it gets exciting, never rushed (the user, 30 Nov 2026: "some
 # lines seem a bit too quickly pronounced": the first samples were +4..+13 %)

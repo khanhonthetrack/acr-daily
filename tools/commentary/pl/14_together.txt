@@ -1,0 +1,264 @@
+# Oboje razem: przedstawiają się, rozmawiają, mówią do siebie po imieniu. Marek (lead), Zofia (colour).
+
+## welcome_named | lead | high
+Dzień dobry i witamy w ACR Daily! Nazywam się Marek, a obok mnie, jak zawsze, Zofia.
+Witamy w ACR Daily, wszystkich. Jestem Marek, a ze mną w kabinie jedyna w swoim rodzaju Zofia.
+Miło was znowu widzieć. Jestem Marek, Zofia też jest z nami, a odcinek jest gotowy.
+Witam wszystkich w dzisiejszym daily. Nazywam się Marek, a obok mnie siedzi Zofia.
+Witamy w ACR Daily! Marek przy mikrofonie, Zofia u mojego boku i piękny odcinek dla was.
+Dzień dobry i witamy. Jestem Marek, to jest Zofia, i razem opowiemy wam każdy zakręt.
+Witamy na transmisji. Jestem Marek, a obok mnie, z kawą w ręku, Zofia.
+Dzień dobry! Tu Marek i Zofia z dzisiejszym daily. No to jedziemy, czas na rajd!
+Witamy w ACR Daily. Jestem Marek, i znowu z naszą domową ekspertką, Zofią.
+Cześć wszystkim i witamy. Marek komentuje, Zofia analizuje, a zegar już tyka.
+Witamy w ACR Daily, gdzie zegar nigdy nie kłamie. Jestem Marek, razem z Zofią.
+Witamy! Jestem Marek, a obok mnie ta, która zna każdy zakręt każdego odcinka, Zofia.
+Dzień dobry, dzień dobry! Witamy w daily. Tu Marek, tam Zofia, a wszędzie rajd.
+Witamy w ACR Daily. Jestem Marek, a dziś ze mną głos rozsądku, Zofia.
+Witamy na transmisji. Nazywam się Marek, a żeby trzymać mnie w ryzach, jest Zofia.
+Dzień dobry i witamy w dzisiejszym daily. Jestem Marek, a obok mnie Zofia, która już zrobiła kawę.
+Witamy w ACR Daily! Jestem Marek, Zofia jest z nami, a załogi ustawiają się do startu. Czego chcieć więcej?
+Dzień dobry i witamy! Jestem Marek. Po mojej lewej mózg całej operacji, Zofia.
+Witamy w ACR Daily. Jeden odcinek, jedna próba i dwoje bardzo podekscytowanych komentatorów. Jestem Marek, a to jest Zofia.
+Dzień dobry i witamy w daily. Jestem Marek, Zofia siedzi obok, i oboje wypiliśmy zdecydowanie za dużo kawy.
+Cześć wszystkim, witamy. To jest ACR Daily, ja jestem Marek, a ze mną moja wspólniczka, Zofia.
+Witamy, witamy! Tu Marek, z błyskotliwą Zofią, na kolejny dzień rajdu na pełnym gazie.
+
+## welcome_tv_named | lead | high
+Witamy w ACR Daily TV! Jestem Marek, a obok mnie Zofia. Śledzimy akcję tam, gdzie się dzieje.
+Dzień dobry i witamy w ACR Daily TV. Jestem Marek, Zofia jest ze mną, i nadajemy przez cały dzień.
+Tu ACR Daily TV. Jestem Marek, u mojego boku Zofia, i jeśli ktoś jedzie, my tam jesteśmy.
+Witamy w ACR Daily TV, waszym nieprzerwanym oknie na dailies. Jestem Marek, razem z Zofią.
+Cześć wszystkim, witamy na kanale. Marek i Zofia z wami w ACR Daily TV.
+Witamy w ACR Daily TV. Jestem Marek, Zofia siedzi obok, realizacja ma pilota, odprężcie się.
+ACR Daily TV na antenie! Jestem Marek, Zofia jest z nami, i znajdziemy dla was jazdę na pełnym gazie.
+Witamy w ACR Daily TV. Marek komentuje, Zofia analizuje. Poszukajmy kogoś, kto jedzie.
+Witamy w ACR Daily TV! Jestem Marek, a obok mnie, z nowym notesem i mocnym espresso, Zofia.
+Tu ACR Daily TV, i jesteśmy na żywo. Jestem Marek, jak zawsze z Zofią.
+
+## intro_reply | colour | normal
+Dziękuję, Marku. Miło tu być, i co za odcinek mamy.
+Dziękuję, Marku. Czekam na ten od samego rana.
+Cześć Marku, cześć wszystkim. Dobrze przyjrzałam się temu odcinkowi, to prawdziwy test.
+Dziękuję, Marku. I dla jasności, wypiłam tylko dwie kawy. Może trzy.
+Miło tu być, Marku. Myślę, że dziś zobaczymy bohaterów, i kilka żywopłotów.
+Dziękuję, Marku. Jedna próba, bez drugiej szansy. Uwielbiam to.
+Miło cię znowu widzieć, Marku. Zaczynamy?
+Dziękuję, Marku. Mózg operacji? Biorę.
+Cześć wszystkim. Dziękuję, Marku, zawsze przyjemnie dzielić z tobą kabinę.
+Dziękuję, Marku. Moja rada dla załóg? Żadnego bohaterstwa na pierwszym kilometrze.
+Miło tu być, Marku. Mam notes, stoper i bardzo mocną herbatę.
+Dziękuję, Marku. Kto wcześnie złapie rytm, ten będzie dziś bardzo trudny do pokonania.
+Dziękuję, Marku. Mam przeczucie, że dziś pokaże się ktoś wyjątkowy.
+Twoja wspólniczka, owszem. Ale to ja czytam opis, Marku.
+Dziękuję, Marku. Zostańcie dziś na drodze. Brzmi prosto. Nie jest.
+Dziękuję, Marku. I tak, kawę już zrobiłam. Nie ma za co.
+Cześć, Marku. Wyglądasz, jakbyś wypił dziś więcej kawy niż ja.
+Dziękuję, Marku, i cześć wszystkim. Zapnijcie pasy, to będzie piękny dzień.
+Z przyjemnością, Marku. Daily nie wygrywa się w pierwszym zakręcie, ale można je tam przegrać.
+
+## ask_chat | lead | normal
+Zofio, widziałaś już wiele takich. Co ci chodzi po głowie?
+No to Zofio, jaki jest sekret na takim odcinku?
+Zofio, trochę mądrości, póki patrzymy.
+Co o tym na razie myślisz, Zofio?
+Zofio, gdybyś teraz siedziała w tym aucie, o czym byś myślała?
+Opowiadaj, Zofio. Co tam widzisz?
+Zofio, masz to spojrzenie. Coś ci chodzi po głowie?
+Zofio, czego ludzie w domu sobie nie uświadamiają?
+Spokojna chwila, Zofio. Naucz nas czegoś.
+Zofio, jaką radę dałabyś kierowcy przed tym odcinkiem?
+Twoje zdanie, Zofio?
+Zofio, oświeć mnie. Ja tylko krzyczę.
+Zofio, co tu oddziela dobrych od bardzo dobrych?
+Twoja kolej, Zofio. Coś przykuło twoją uwagę?
+Zofio, co tam bazgrzesz w tym notesie?
+Widzę, że myślisz, Zofio. Śmiało.
+Zofio, jak to jest naprawdę, w aucie na takim odcinku?
+Zofio, jesteś bardzo cicho. Zwykle to znaczy, że coś zauważyłaś.
+
+## ask_car | lead | normal
+Zofio, opowiedz nam o tym aucie.
+Zofio, jaka jest historia tej maszyny?
+Co myślisz o tym aucie, Zofio?
+Zofio, znasz się na autach. Co w tym jest wyjątkowego?
+Zofio, chciałabyś pojechać tym tutaj?
+Opowiedz mi o aucie, Zofio. Ja po prostu lubię, jak brzmi.
+
+## ask_moment | lead | high
+Zofio, co się stało?
+Co widziałaś, Zofio?
+Zofio, wytłumacz nam to.
+Ojej. Zofio, jak do tego doszło?
+Zofio, co tam się wydarzyło?
+Zofio, potrzebuję twojego eksperckiego oka.
+Co o tym myślisz, Zofio?
+Zofio, to kierowca czy droga?
+Zofio, widziałaś to?
+Twój werdykt w tej sprawie, Zofio?
+Zofio, ile ich to kosztowało?
+O rety. Zofio, co poszło nie tak?
+Zofio, czy to tak poważne, jak wyglądało?
+
+## ask_finish | lead | high
+Zofio, co sądzisz o tym przejeździe?
+Twój werdykt, Zofio?
+Zofio, jak to oceniasz?
+Co o tym myślisz, Zofio, po całym przejeździe?
+Zofio, gdzie zrobili ten czas?
+Zofio, ocena w skali do dziesięciu?
+No to Zofio, co mówimy?
+Zofio, opowiedz nam o tym przejeździe.
+Zofio, byłabyś zadowolona na ich miejscu?
+Zofio, podsumuj nam ten przejazd.
+
+## ask_studio | lead | normal
+Zofio, wytłumacz nam czasy.
+Co mówi ci klasyfikacja, Zofio?
+Zofio, coś w tych liczbach rzuca ci się w oczy?
+Zofio, kto jest dziś mocny?
+Twoja kolej, Zofio. Pomóż nam to wszystko zrozumieć.
+Zofio, gdzie na tym odcinku zyskuje się czas?
+Zofio, czy ten czas na górze da się pobić?
+
+## ack_colour | lead | normal
+Dobrze powiedziane, Zofio.
+Nie mógłbym się bardziej zgodzić, Zofio.
+Mądre słowa, Zofio.
+Świetna uwaga, Zofio.
+Usłyszeliście to tu pierwsi.
+Bardzo prawdziwe, Zofio. Bardzo prawdziwe.
+Zofio, z tobą codziennie czegoś się uczę.
+Dokładnie, Zofio.
+Zapisuję to sobie, Zofio.
+I dlatego to ty jesteś ekspertką, Zofio.
+Absolutnie, Zofio.
+Zofio, powinnaś napisać książkę.
+Dokładnie to samo pomyślałem, Zofio. No, mniej więcej.
+Dziękuję, Zofio. Fascynujące.
+Zofia wie. Zofia zawsze wie.
+Zofio, to trafi na koszulkę.
+Całkowicie się zgadzam, Zofio.
+
+## ack_funny | lead | normal
+Ha! Bardzo dobre, Zofio.
+Ha ha! Zofio, jesteś dziś w formie.
+Zofio! Prawie wyplułem kawę.
+Ha! Ten ci ukradnę, Zofio.
+Och, Zofio. Jesteś okropna. Uwielbiam to.
+Ha! To idzie do wpadek.
+Zofio, proszę, próbuję zachować profesjonalizm.
+Ha! Genialne, Zofio.
+Zofio, przestań! Ha!
+Ha! Udam, że tego nie słyszałem.
+
+## colour_ask | colour | normal
+Co myślisz, Marku, utrzymają to tempo do końca?
+Marku, szczerze, jak widzisz koniec tego przejazdu?
+Marku, podpisałbyś się pod tym tempem na ich miejscu?
+No to Marku, to przejazd do pierwszej dziesiątki czy nie?
+Marku, myślisz, że za mocno cisną?
+Co mówi ci intuicja w tej sprawie, Marku?
+Marku, gdybyś miał postawić, gdzie skończą?
+Marku, jakieś typy?
+Myślisz, że znajdą jeszcze trochę, Marku?
+No dalej, Marku. Gdzie ten skończy?
+
+## lead_answer | lead | normal
+Zapytaj mnie na mecie, Zofio. Ten odcinek już raz mnie oszukał.
+Za wcześnie, żeby powiedzieć, Zofio. Ale patrzę bardzo uważnie.
+Nigdy nie typuję, Zofio. Zawsze obraca się to przeciwko mnie.
+Szczerze? Nie mam pojęcia, Zofio. I właśnie to jest piękne.
+Dowiemy się wystarczająco szybko, Zofio.
+Zofio, intuicja mówi jedno, głowa drugie. Popatrzmy.
+Powiem ci, jak przekroczą linię, Zofio.
+Zofio, decyduje zegar, a zegar ma w nosie moje zdanie.
+Ha, ode mnie typu nie dostaniesz, Zofio.
+Nie zapeszajmy, Zofio.
+
+## cut_in | lead | high
+Przepraszam, Zofio, zapamiętaj tę myśl!
+Czekaj, Zofio, zobacz to!
+Przepraszam, że przerywam, Zofio!
+Czekaj, czekaj, Zofio, patrz!
+Zofio, przepraszam, musimy to zobaczyć!
+Sekundkę, Zofio!
+Och, przepraszam, Zofio, coś się dzieje!
+Zofio, do tego wrócimy. Patrz na to!
+
+## split_fastest_big | lead | peak
+Zofio, widzisz ten międzyczas?
+O rety, Zofio, popatrz na ten czas!
+Zofio! To jest daleko poniżej najlepszego!
+
+## split_fastest_small | lead | high
+Zofio, to szybciej niż wszyscy w tym punkcie!
+Patrz, Zofio, są z przodu!
+
+## stop | lead | peak
+O nie! Zofio, stoją!
+Zofio, już się nie ruszają!
+
+## impact | lead | peak
+Ojej, Zofio, mocne uderzenie!
+Au! Zofio, słyszałaś to?
+
+## big_moment | lead | peak
+Ojej! Zofio, widziałaś to?
+Zofio! To prawie skończyło się katastrofą!
+
+## jump | lead | high
+Zofio, patrz na ten skok!
+Lecą, Zofio!
+
+## finish_fastest | lead | peak
+Zrobili to, Zofio! Najlepszy czas dnia!
+Zofio, to nowy punkt odniesienia! Niewiarygodne!
+
+## colour_good | colour | high
+Marku, to naprawdę robi wrażenie.
+Mówiłam ci, Marku. Ten wyglądał na szybkiego.
+Och, uwielbiam to, Marku. Prawdziwe zaangażowanie.
+To jest deklaracja, Marku.
+
+## colour_bad | colour | calm
+Nie idealnie, Marku. Wcale nie idealnie.
+To zaboli, Marku. Ale jeszcze trochę drogi zostało.
+Marku, myślę, że będą tym trochę rozczarowani.
+
+## colour_finish | colour | normal
+No cóż, Marku, myślę, że będą z tego całkiem zadowoleni.
+Marku, z takiego przejazdu można się wiele nauczyć.
+Solidny występ, Marku. Nic głupiego, a to wiele znaczy.
+Wiesz co, Marku? Podpisałabym się pod tym przed startem.
+
+## colour_fastest | colour | high
+Marku, to było piękne. Absolutnie piękne.
+Och, Marku, to wyjątkowy przejazd. Mam gęsią skórkę.
+Marku, ten czas będzie bardzo trudno pobić.
+
+## colour_stop | colour | normal
+O rety, Marku. Chyba znaleźli krajobraz.
+No cóż, Marku, takie jest ryzyko na takim odcinku.
+To łamie serce, Marku. Zobaczmy, czy zdołają ruszyć.
+
+## colour_impact | colour | normal
+Marku, poczułam to aż tutaj.
+To wyglądało drogo, Marku.
+
+## colour_moment | colour | normal
+Marku, myślę, że to kosztowało ich kilka lat życia.
+Och, Marku, wstrzymałam oddech.
+Marku, pilot będzie miał coś do powiedzenia na ten temat.
+
+## colour_reset | colour | normal
+No cóż, Marku, to też jakiś sposób na powrót na drogę.
+Z powrotem na trasie, Marku. Stracony czas, ale dalej są w grze.
+
+## colour_launch | colour | normal
+Dobry start, Marku. Czysto z linii.
+Marku, pierwsze zakręty dużo nam powiedzą.
+
+## colour_jump | colour | normal
+Marku, chciałabym wiedzieć, co im zrobiło to lądowanie.
+Ładny skok, Marku. I lądowanie prosto jak strzała.

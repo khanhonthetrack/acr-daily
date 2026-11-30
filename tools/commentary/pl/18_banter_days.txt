@@ -1,0 +1,269 @@
+# Rozmowy na porę roku i dzień tygodnia, i powracające żarty („after”).
+
+# ---- Boże Narodzenie
+## scene festive_jumper | christmas
+L: Zofio, uwielbiam twój świąteczny sweter.
+C: Dzięki, Marku. Świeci.
+L: Świeci?
+C: Tylko kiedy ktoś robi najlepszy czas.
+L: To oby migał cały dzień.
+
+## scene presents | christmas
+C: Co dałbyś kierowcy rajdowemu pod choinkę, Marku?
+L: Nowe opony. Z kokardą.
+C: Bardzo praktyczne.
+L: I makowiec w kształcie rowu. Żeby pamiętali.
+
+## scene santa_sleigh | christmas
+L: Zofio, myślisz, że Mikołaj dałby radę przejechać odcinek?
+C: Z reniferami? Technicznie napęd na cztery koła.
+L: I sanie pełne prezentów jako balast.
+C: Świetnie na śniegu, Marku. Fatalnie na asfalcie.
+
+## scene buche | christmas
+C: Przyniosłam do kabiny makowiec, Marku.
+L: Domowy?
+C: Domowy.
+L: Zofio, jesteś najlepszą koleżanką na świecie.
+
+## scene secret_santa | christmas
+L: Zofio, kupiłaś już prezent na Mikołajki?
+C: Tak. Nie powiem ci, kogo wylosowałam.
+L: To ja?
+C: To tajemnica, Marku. Taka jest zasada.
+
+## scene cracker_joke | christmas
+C: Marku, mam dla ciebie świąteczny dowcip.
+L: Dawaj.
+C: Dlaczego Mikołaj nigdy nie wygra rajdu?
+L: Dlaczego?
+C: Bo zatrzymuje się przy każdym domu.
+L~: Ha ha ha! Okropne! Uwielbiam.
+
+## scene christmas_songs | christmas
+L: Cały tydzień mam w głowie kolędy, Zofio.
+C: Którą?
+L: Wśród nocnej ciszy. Ale ze zmianą biegów.
+C: Wśród nocnej ciszy, na trójce do dechy.
+L: Tę!
+
+## scene reindeer_marshals | christmas
+C: Wyobraź sobie renifery przy odcinku zamiast kibiców.
+L: Byłyby świetnymi sędziami trasy. Bardzo spokojnymi.
+C: I bardzo dobrymi na śniegu.
+L: Rudolf z czerwoną flagą. Idealnie.
+
+## scene christmas_wish | christmas
+C: Co masz w liście do Mikołaja, Marku?
+L: Przejażdżkę prawdziwym autem rajdowym.
+C: Z pilotem?
+L: Z tobą, Zofio. Oczywiście.
+C: To urocze. Przyniosę opis.
+
+## scene snow_for_christmas | christmas
+L: Myślisz, że będą białe święta, Zofio?
+C: Na odcinkach mam nadzieję, że tak.
+L: Dla kierowców?
+C: Dla widzów, Marku. Rajd na śniegu to najlepsza telewizja.
+
+## scene foie_gras | christmas
+C: Wigilia, Marku. Co u ciebie na stole?
+L: Barszcz z uszkami, karp, pierogi, kapusta z grzybami, i tak do dwunastu.
+C: To dużo.
+L: Będę potrzebował całego odcinka, żeby to strawić.
+
+# ---- Nowy Rok
+## scene resolutions | newyear
+L: Postanowienia noworoczne, Zofio?
+C: Pić mniej herbaty.
+L: Naprawdę?
+C: Nie, Marku. Więcej herbaty. Dużo więcej herbaty.
+
+## scene davis_resolution | newyear
+C: A ty, Marku?
+L: Mniej mówić, więcej słuchać.
+C: I jak idzie?
+L: Źle, Zofio. Idzie źle.
+
+## scene new_calendar | newyear
+C: Cały nowy rok daily, Marku.
+L: Trzysta sześćdziesiąt pięć odcinków.
+C: Trzysta sześćdziesiąt sześć w roku przestępnym.
+L: Odcinek bonusowy!
+
+# ---- Halloween
+## scene ghost_car | halloween
+L: Zofio, mówią, że na tym odcinku jeździ auto widmo.
+C: Auto widmo?
+L: Słychać je, ale nigdy go nie widać.
+C: Marku, to po prostu szybkie auto we mgle.
+
+## scene costume | halloween
+C: Za co się przebierasz w tym roku, Marku?
+L: Za zepsutą skrzynię biegów.
+C: Straszne.
+L: Dla mechaników absolutnie przerażające.
+
+# ---- dzień tygodnia
+## scene monday_coffee | monday
+L: Poniedziałek, Zofio.
+C: Poniedziałek, Marku.
+L: Kawa?
+C: Duża, poproszę.
+
+## scene monday_weekend | monday
+L: Jak weekend, Zofio?
+C: Za krótki.
+L: Mój też. Cały czas oglądałem rajdy.
+C: Ja też, Marku. Mamy problem.
+
+## scene friday_feeling | friday
+L: Jest piątek, Zofio!
+C: Wiem. Mówiłeś mi cztery razy.
+L: Po prostu cieszę się na weekend.
+C: Więcej rajdów?
+L: Więcej rajdów.
+
+## scene friday_dinner | friday
+C: Piątkowy wieczór, Marku. Pizza?
+L: Pierogi.
+C: Znowu pierogi?
+L: Pierogi są przez cały rok, Zofio.
+
+## scene weekend_lie_in | weekend
+C: Weekendowy odcinek. Wyspałeś się, Marku?
+L: Co zrobiłem?
+C: Poleżałeś dłużej w łóżku.
+L: A, to! Nie. Byłem zbyt podekscytowany.
+
+## scene weekend_jobs | weekend
+C: W ten weekend miałam pracować w ogrodzie.
+L: A zamiast tego?
+C: Zamiast tego siedzę tu i oglądam auta jadące bokiem.
+L: Ogród może poczekać. Rajd nie.
+
+# ---- powracające żarty
+## scene gerald_back | any | after gerald_the_plant
+L: Gerard cię pozdrawia, tak przy okazji.
+C: Twoja roślina?
+L: Urósł dwa centymetry od ostatniego razu.
+C: To jedyny w tej kabinie, który jeszcze rośnie, Marku.
+
+## scene gerald_watered | any | after gerald_back
+C: Podlałeś dziś Gerarda, Marku?
+L: On woli kawę.
+C: Roślinom nie daje się kawy.
+L: To wiele wyjaśnia, jeśli chodzi o Gerarda.
+
+## scene jacket_again | any | after bright_jacket
+C: Kurtka wróciła, Marku.
+L: To moja szczęśliwa kurtka.
+C: Szczęśliwa dla kogo?
+L: Dla sędziów. Zawsze wiedzą, gdzie jestem.
+
+## scene minivan_gravel | any | after minivan
+L: Zofio, w zeszły weekend zabrałem minivana na szuter.
+C: I?
+L: Potrzebuję nowego minivana.
+C: Mogłam ci to powiedzieć, Marku.
+
+## scene cake_again | any | after my_cake
+L: Zofio, w kuchni znowu stoi ciasto.
+C: Znowu moje.
+L: Ile ty masz tych ciast?
+C: Wystarczająco dużo, żebyś zgadywał, Marku.
+
+## scene humming | any | after singing
+C: Nuciłeś coś, Marku?
+L: Ty zaczęłaś. Na parkingu.
+C: Mieliśmy nigdy więcej o tym nie mówić.
+L: Gęba na kłódkę. Prawie.
+
+## scene bet_paid | any | after the_bet
+C: Proszę, twoja kawa, Marku. Wygrałeś zakład.
+L: Wiedziałem! Dzięki, Zofio.
+C: Nie przyzwyczajaj się.
+
+## scene kettle_learned | any | after kettle
+L: Zofio, nauczyłem się obsługiwać czajnik.
+C: Tak?
+L: Ma przycisk!
+C: Jestem z ciebie dumna, Marku.
+
+## scene four_thirty | any | after five_am
+C: Znowu na nogach o piątej, Marku?
+L: Tym razem o wpół do piątej.
+C: Czemu?
+L: Rajd na nikogo nie czeka, Zofio.
+
+## scene captain_davis | any | after new_headphones
+C: Dalej w słuchawkach pilota, Marku?
+L: Mówi kapitan. Proszę zapiąć pasy.
+C~: Ha ha. Proszę, nie.
+
+## scene pineapple_again | any | after pizza_debate
+L: Jadłem wczoraj pizzę z ananasem, Zofio.
+C: Jestem rozczarowana, Marku.
+L: Była pyszna.
+C: Dalej jesteśmy przyjaciółmi. Ledwo.
+
+## scene mom_called | any | after mom_watching
+L: Dzwoniła moja mama, Zofio. Pozdrawia cię.
+C: Dzień dobry jeszcze raz, mamo Marka!
+L: Mówi też, że za dużo gadam.
+C: Coraz bardziej ją lubię.
+
+## scene gravel_holiday_back | any | after gravel_vacation
+C: I jak tam szutrowe wakacje, Marku?
+L: Zakurzone. Cudowne. Zakurzone.
+C: Przywiozłeś mi coś?
+L: Kamień. Bardzo szybki kamień.
+
+## scene shopping_notes | any | after handwriting
+L: Zofio, w twoich notatkach jest: mleko, jajka i najlepszy czas.
+C: Dwie z tych rzeczy są na później, Marku.
+
+## scene sunglasses_lost | any | after sunglasses
+C: Dziś bez okularów przeciwsłonecznych, Marku?
+L: Klasyfikacja jest dziś mniej jasna.
+C: Albo je zgubiłeś.
+L: ...albo je zgubiłem.
+
+## scene crisps_learned | any | after snack_drawer
+C: Marku, moja szuflada znowu jest pełna chipsów.
+L: Zostawiłem ci jednego. Robię postępy.
+C: To... właściwie całkiem miłe.
+
+## scene fly_returns | any | after the_fly
+L: Zofio, mucha wróciła.
+C: Najlepiej poinformowana mucha w rajdzie?
+L: Teraz robi notatki.
+C: Do świąt zabierze ci pracę, Marku.
+
+## scene classical_try | any | after warmup_music
+L: Spróbowałem przed programem muzyki klasycznej, Zofio.
+C: I?
+L: Zasnąłem.
+C: O to chodzi, Marku. Ona uspokaja.
+
+## scene pace_note_gps | any | after gps
+C: Nawigacja dziś rano grzeczna, Marku?
+L: Nie używałem jej. Używałem opisu.
+C: I?
+L: Lewy trzy, zły budynek.
+
+## scene gloves_again | any | after fast_gloves
+L: Szybkie rękawiczki wróciły!
+C: Te same rękawiczki, Marku. Dalej jest zimno.
+L: Dalej bardzo szybkie.
+
+## scene nose_print_again | any | after nose_print
+C: Znowu ślad nosa na ekranie, Marku.
+L: Ostatni międzyczas był bardzo emocjonujący.
+C: Kupię ci folię ochronną.
+
+## scene teacup_corner | car | after corner_names
+L: Zofio, od ostatniego razu nazwałem kilka zakrętów.
+C: O nie.
+L: Ten tam to był Herbatnik. Rozkruszyli się.
+C~: Ha ha ha. Nieźle, Marku. Całkiem nieźle.

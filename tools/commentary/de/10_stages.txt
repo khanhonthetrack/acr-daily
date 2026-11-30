@@ -1,0 +1,146 @@
+# Die Straßen selbst: nach der Begrüßung und auf der Studioseite "Prüfung".
+
+## stage_turini | colour | normal
+Das ist der {Col de Turini|fr-FR:Col de Turini}. Eine der berühmtesten Straßen der Rallyegeschichte.
+Von {La Bollène-Vésubie|fr-FR:La Bollène-Vésubie} hinauf zum Turini, Haarnadel nach Haarnadel nach Haarnadel.
+Der Turini klettert auf über sechzehnhundert Meter. Oben kann der Grip komplett verschwinden.
+Der Turini ist Rhythmus. Bremsen, einlenken, Gas, und das noch vierzigmal.
+Alle Legenden dieses Sports sind über den Turini gefahren. Heute sind unsere Teams dran.
+
+## stage_sisteron | colour | normal
+Das sind die Straßen rund um {Sisteron|fr-FR:Sisteron}, in den Hügeln der Haute-Provence.
+Große offene Bögen, und Schluchten für alle, die zu weit rauskommen.
+Die Prüfungen um Sisteron sind schneller als der Turini, aber nicht weniger furchteinflößend.
+
+## stage_munster | colour | normal
+Wir sind im Tal von {Munster|fr-FR:Munster}, in den Vogesen im Elsass.
+Klassischer Elsass-Asphalt. Eng, kurvig und griffig, bis man auf den Dreck aus einem Kurvenschnitt trifft.
+Bergauf wie bergab, die Straßen um Munster lassen einen nie durchatmen.
+
+## stage_saverne | colour | normal
+Das sind die Waldstraßen um {Saverne|fr-FR:Saverne}, in den Nordvogesen.
+Die Waldstraßen um Saverne sind eng und dunkel unter den Bäumen. Der Grip ändert sich ständig.
+Viele schnelle, flüssige Kurven, unterbrochen von ein paar fiesen engen.
+
+## stage_elatia | colour | normal
+Das ist Elatia, in den Bergen Mittelgriechenlands. Rauer, steiniger Schotter.
+Die Steine hier sind scharf. Eine falsche Linie, und man wechselt einen Reifen.
+Elatia ist ein Autokiller. Mit jedem Auto wird der Belag schlechter.
+
+## stage_loutraki | colour | normal
+Wir sind oberhalb von Loutraki, bei Korinth, mit dem glitzernden Meer darunter.
+Ein herrlicher Blick auf den Golf, aber die Fahrer werden nicht hinsehen.
+Die Straßen um Loutraki sind rau, kurvig und heiß. Hart fürs Auto, hart für die Crew.
+
+## stage_hafren_n | colour | normal
+Das ist der Hafren-Wald in Wales. Hafren ist der walisische Name des Severn, der hier entspringt.
+Hafren ist einer der großen walisischen Wälder. Schnelle Kuppen, enge Abzweige und überall Bäume.
+Die Straßen in Hafren sind eng, oft nass, und einfach großartig.
+
+## stage_hafren_s | colour | normal
+Die Südseite des Hafren-Waldes, hinunter Richtung Severn.
+Hafren Süd hat einige der schnellsten Schotterstraßen in Wales. Große Kuppen, großer Einsatz.
+Eine lange Prüfung durch den walisischen Wald. Konzentration von Anfang bis Ende.
+
+## stage_vargasen | colour | normal
+Das sind die verschneiten Straßen von {Vargåsen|sv-SE:Vargåsen}, im Värmland, dem Herzen der Rallye Schweden.
+{Vargåsvägen|sv-SE:Vargåsvägen} ist schnell, gefroren und von Schneewänden gesäumt.
+Lehnt euch an die Schneewände, wenn ihr euch traut. Hakt man eine ein, spuckt sie einen in die Bäume.
+
+## stage_fredriksberg | colour | normal
+Das ist {Fredriksberg|sv-SE:Fredriksberg}, tief im schwedischen Wald.
+Diese Waldstraßen sind schnell, aber die Schneewände sind hoch und die Bäume nah.
+Ein echter schwedischer Klassiker. Gefrorener Schotter, tiefer Schnee und spektakuläres Tempo.
+
+## stage_london | colour | high
+Das ist Westminster! Am Parlament vorbei, Vollgas.
+Rallye am Big Ben vorbei. Hätte nie gedacht, dass ich das mal im Fernsehen sage.
+Enge Kreuzungen, lange Geraden und die Themse direkt daneben. Was für eine Prüfung.
+
+## stage_lousa | colour | normal
+Das ist {Lousã|pt-PT:Lousã}, in den Bergen Zentralportugals.
+Diese portugiesischen Straßen sind Rallye-Adel. Eng, kurvig und absolut mitreißend.
+Die Zuschauer stünden hier in zehn Reihen. Die Stimmung in Portugal ist etwas Besonderes.
+
+## stage_thierache | colour | normal
+Das ist die {Thiérache|fr-FR:Thiérache}, ganz im Norden Frankreichs. Felder, Hecken und schmale Sträßchen.
+Die Thiérache ist berühmt für ihre Wehrkirchen. Heute interessieren uns aber die Kurven.
+Diese Sträßchen sehen harmlos aus. Dann sieht man die Gräben.
+
+## stage_erables | colour | normal
+Der {Chemin des Érables|fr-FR:Chemin des Érables}. Ein Ahornweg in der Thiérache.
+Ein schmaler Feldweg, und diese Spurrillen ziehen das Auto, wohin sie wollen.
+Eine kurze, knackige Prüfung durch die französische Landschaft.
+
+## stage_chile | colour | normal
+Wir sind in der Region Biobío in Chile. Schneller Schotter durch die Wälder.
+Diese Straßen bei Concepción gehören zu den schnellsten der Welt.
+
+## stage_catalunya | colour | normal
+Das ist Katalonien, in Spanien. Glatter Asphalt und schnelle Bögen.
+Katalanische Straßen sind wie eine Rennstrecke, nur viel schmaler.
+
+## stage_corsica | colour | normal
+Das ist Korsika. Die Insel der zehntausend Kurven.
+Korsischer Asphalt ist kurvig, schmal und endlos. Ein echter Rhythmustest.
+Leitplanken, Klippen und ein Blick aufs Mittelmeer. Nur bitte nicht hinschauen.
+
+## stage_greece_wrc | colour | normal
+Das ist Paleohori, in Griechenland. Raues, steiniges Akropolis-Land.
+Große Felsen, tiefe Spurrillen und brütende Hitze. Eine brutale Prüfung.
+
+## stage_kenya | colour | normal
+Das ist Kenia! Die Safari Rallye, im Rift Valley bei Naivasha.
+Vorsicht vor dem Fesh-Fesh. Dieser feine Staub versteckt Löcher und Steine.
+In den Ebenen teilt man die Prüfung manchmal mit Zebras und Giraffen.
+
+## stage_mexico | colour | normal
+Das ist Mexiko, hoch in den Bergen bei León.
+In der Höhe ist die Luft dünn, und die Motoren spüren das.
+
+## stage_panzerplatte | colour | normal
+Das ist die Panzerplatte, auf dem Truppenübungsplatz Baumholder. Ein Heimspiel für den deutschen Rallyesport.
+Betonplatten für Panzer, gesäumt von riesigen Felsbrocken, den Hinkelsteinen.
+Wer einen Hinkelstein trifft, dessen Rallye ist vorbei. Die bewegen sich nicht.
+Die Panzerplatte ist breit, schnell und brutal. Eine der gefürchtetsten Prüfungen überhaupt.
+
+## stage_arganil | colour | normal
+Das ist {Arganil|pt-PT:Arganil}, ein Klassiker der Rallye Portugal.
+Arganil empfängt seit Jahrzehnten die Weltbesten. Schnell und sehr technisch.
+
+## stage_umea | colour | normal
+Wir sind bei {Umeå|sv-SE:Umeå}, im Norden Schwedens. Überall Schnee.
+Da oben sind die Schneewände riesig und die Tage sehr kurz.
+
+## loc_thierache | lead | normal
+Heute sind wir in Nordfrankreich, in der {Thiérache|fr-FR:Thiérache}. Bauernland, und richtig schnelle Sträßchen!
+Willkommen in der Thiérache, im Norden Frankreichs. Schmale Straßen und große Gräben!
+
+## loc_chile | lead | normal
+Heute sind wir in Chile! Schneller Schotter durch die Wälder des Südens.
+Chile! Großes Tempo, große Bäume und lange schnelle Kurven!
+
+## loc_spain | lead | normal
+Heute sind wir in Spanien! Katalonien, glatter und schneller Asphalt.
+Willkommen in Spanien. Hier glänzen die Asphalt-Spezialisten.
+
+## loc_corsica | lead | normal
+Korsika! Die Insel der zehntausend Kurven!
+Willkommen auf Korsika. Wer Kurven liebt, wird das hier lieben.
+
+## loc_kenya | lead | high
+Wir sind in Kenia! Die Safari Rallye! Wilder geht es nicht!
+Willkommen in Afrika, und zur legendären Safari Rallye!
+
+## loc_mexico | lead | normal
+Wir sind in Mexiko! Große Höhe, loser Schotter und viel Hitze.
+Willkommen in Mexiko, hoch oben in den Bergen von Guanajuato.
+
+## loc_germany | lead | normal
+Heute sind wir in Deutschland, auf der Panzerplatte. Beton, Felsen und purer Schrecken!
+Willkommen in Deutschland, auf einer der gefürchtetsten Prüfungen der Welt.
+Heimspiel! Panzerstraßen und Riesenfelsen. Was kann da schon schiefgehen?
+
+## loc_italy | lead | normal
+Heute sind wir in Italien! Schotter, Sonne und herrliche Straßen.
+Willkommen in Italien. Rauer Schotter und viel Leidenschaft.

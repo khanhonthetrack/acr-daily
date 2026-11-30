@@ -1,0 +1,132 @@
+# Więcej najczęściej słyszanych zdań, żeby długi wieczór z WATCH nie powtarzał ciągle tych samych.
+
+## filler_drive | lead | normal
+Przeciskają się przez ucho igielne.
+Duże zaangażowanie na tej hopie.
+Auto ciężko pracuje, i załoga też.
+Spójrzcie na ten tor jazdy. Podręcznikowo.
+Precyzyjnie. Bardzo precyzyjnie.
+Droga się tu zwęża. Spokojnie.
+Szybka zmiana kierunku, i perfekcyjnie opanowana.
+Idealnie wymierzony punkt hamowania.
+Tańczą tu z limitem.
+Lekko odpuszczają, i znowu gaz.
+Auto płynie po nierównościach.
+Tempo nie słabnie.
+Stąd wygląda płynnie. W środku pewnie gorąco.
+Tuż na granicy przyczepności.
+Świetnie czytają drogę.
+Odważnie w szybkim lewym.
+Dają teraz z siebie wszystko.
+Uślizg utrzymany przez długi łuk.
+Opis pilota musi być idealny.
+Nie oddają ani centymetra.
+
+## colour_chat | colour | normal
+Czego ludzie nie widzą, to jak bardzo bolą ręce po długim odcinku.
+W rajdówce zawsze jedziesz trochę bokiem. Pytanie tylko, jak bardzo.
+Pilot powiedział mi kiedyś: jeśli widzisz zakręt, już jesteś spóźniony.
+Najlepsze przejazdy wydają się od środka wolne.
+Wiecie, co wygrywa rajdy? Nie popełniać dwa razy tego samego błędu.
+Zabawne. Im szybciej jedziesz, tym spokojniejszy musisz być.
+Kiedy wszystko idzie dobrze, nawet nie pamiętasz, że jechałeś.
+Siła psychiczna liczy się w tym sporcie tak samo jak jazda.
+Stoper to najuczciwszy sędzia w sporcie.
+Każdy odcinek ma swój charakter. Ten jest trochę marudny.
+Nie docenia się, jak bardzo w rajdówce używa się uszu.
+Śpiewałam w aucie, żeby się rozluźnić. Mój pilot tego nie znosił.
+Zaangażowania nie da się udawać. Stoper widzi wszystko.
+Jak przesadzisz, auto ci powie. Zwykle żywopłotem.
+Różnica między dobrym a wielkim przejazdem? Jakieś trzy zakręty.
+Nigdy nie ufajcie kałuży na odcinku. Nigdy.
+Odważny kierowca wie, kiedy odpuścić. To jest prawdziwa odwaga.
+Dźwięk kamieni uderzających w podwozie. Muzyka dla fana rajdów.
+Jeśli myślisz o klasyfikacji w trakcie odcinka, już jesteś wolniejszy.
+Rajdy to kontrolowany chaos. Akcent na kontrolowany.
+Powiedziałabym, że połowa rajdów dzieje się w głowie.
+To kocham w daily. Każdy może być bohaterem, na jeden odcinek.
+
+## switch_car | lead | normal
+Kolejne auto do oglądania.
+Zmieniamy i dołączamy do tej załogi.
+Przejdźmy do tego przejazdu, jest już w pełni.
+Zajrzyjmy do tej załogi.
+A teraz zobaczmy kolejne.
+
+## launch | lead | high
+I ruszają w chmurze kurzu!
+Z linii i lecą!
+Wystartował jak rakieta!
+Czysty start, bez skazy!
+I w stronę pierwszego zakrętu!
+
+## split_fastest_small | lead | high
+Odrobinę z przodu na pomiarze!
+Zielono, czas lidera się chwieje!
+Po dobrej stronie stopera!
+Zielono na ekranie!
+
+## split_close | lead | high
+Prawie nic na pomiarze!
+Tak blisko, że prawie zielono!
+Tylko kilka dziesiątych!
+Ledwo czerwono! Cisnąć dalej!
+
+## split_down_small | lead | normal
+Dwie sekundy straty, ale to wciąż dobry przejazd.
+Lekko z tyłu. Na razie nic niepokojącego.
+Trochę czerwieni. Jeszcze dużo odcinka.
+Z tyłu, ale dobrze ustawieni.
+
+## split_down_med | lead | normal
+Kilka sekund straconych na pomiarze.
+Niezbyt dobry pomiar. Stracone sekundy.
+Trochę ucieka.
+Kilka sekund straty. Da się wrócić?
+
+## finish_fastest | lead | peak
+Zrobili to! Na czele!
+Najlepszy czas dnia! Sensacyjna jazda!
+Najszybsi ze wszystkich! Co za odcinek!
+Najlepszy czas! Przejazd do zapamiętania!
+
+## finish_podium | lead | high
+Czas w pierwszej trójce! Bardzo ładnie!
+Dziś na podium! Dobrze przejechane!
+Miejsce na podium! Będą uśmiechy!
+
+## finish_top10 | lead | normal
+Czas w pierwszej dziesiątce. Przyjmą to.
+Pierwsza dziesiątka w klasyfikacji. Dobrze przejechane.
+Pierwsza dziesiątka! Przejazd, z którego można być zadowolonym.
+
+## finish_mid | lead | normal
+Meta. Solidna robota.
+Meta, auto w całości.
+W domu. Środek klasyfikacji.
+
+## stop | lead | peak
+Oj, stają na odcinku!
+O nie, auto już się nie rusza!
+Oj! Utknęli w środku odcinka!
+
+## moving_again | lead | high
+Znowu się ruszają!
+Jadą! Nie poddają się!
+Z powrotem w akcji! Dawaj!
+
+## waiting | lead | calm
+Nikogo na odcinku w tej chwili. Zaraz wracamy z następnym autem.
+Nikt teraz nie jedzie, ale zawsze ktoś się pojawi.
+Odcinek chwilę odpoczywa. Nie na długo, myślę.
+Chwila spokoju na odcinku.
+
+## colour_studio | colour | normal
+Chciałabym wiedzieć, co lider jadł na śniadanie. Ten czas to szaleństwo.
+Spójrzcie na te różnice. Ktoś znalazł sekret w środkowej części.
+Najlepsze dzisiejsze przejazdy mają jedno wspólne: żadnego dużego błędu.
+Te czasy z czołówki to nie szczęście. To czyste zaangażowanie.
+Daily zawsze ma w zanadrzu jakąś niespodziankę.
+Klasyfikacja wygląda na ustaloną, ale widziałam, jak zmienia się w mgnieniu oka.
+Uwielbiam patrzeć na te liczby. Każda dziesiąta opowiada historię.
+Regularność jest niedoceniana. Dobry przejazd bez błędów zaprowadzi daleko.

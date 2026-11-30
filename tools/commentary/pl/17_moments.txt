@@ -1,0 +1,136 @@
+# Krzyki i śmiech, świąteczne powitania i pożegnanie przy wyjściu z WATCH. Marek (lead), Zofia (colour).
+
+## scream_bad | lead | scream
+OHHHH NIE!
+ŁOŁ ŁOŁ ŁOŁ!
+NIE! NIE NIE NIE!
+OHHH! O MATKO!
+AAAA! O NIE!
+OHHHHH!
+O NIE NIE NIE NIE!
+ŁOŁ! UWAGA!
+NO NIE!
+CO?! NIE!
+AŁA, AŁA, AŁA!
+OHHH, TO NIE WYGLĄDA DOBRZE!
+NIEEEE!
+OCH! OCH! OCH!
+
+## scream_bad | colour | scream
+O NIE!
+O MÓJ BOŻE! NIE!
+NIE, NIE, NIE!
+OHHH! Nie mogę patrzeć!
+AAAA!
+O RETY, RETY, RETY!
+ŁOŁ! O NIE!
+NIE, TYLKO NIE TO!
+OCH! NO NIE!
+
+## scream_good | lead | scream
+TAK! TAK! TAK!
+OHHH, CO ZA CZAS!
+NIEWIARYGODNE!
+OCH! POPATRZCIE NA TO!
+ŁUUUUU!
+DAWAJ!
+TO SIĘ DZIEJE NAPRAWDĘ?!
+O KURCZĘ!
+ŁAŁ! ŁAŁ! ŁAŁ!
+FANTASTYCZNIE!
+OCH, TAK!
+CO ZA PRZEJAZD!
+
+## scream_good | colour | scream
+TAK! TAK!
+OCH, ŁAŁ!
+DAWAJ, DAWAJ!
+O MÓJ BOŻE!
+BRAWO! BRAWO!
+ŁAŁ!
+CO ZA CZAS!
+TO JEST MAGIA!
+
+## scream_air | lead | scream
+ŁOŁ! PATRZCIE NA TEN SKOK!
+I STARTUJE!
+JUHUUU!
+LECĄ!
+OHHH! WIELKI SKOK!
+W POWIETRZU!
+LECIMY!
+ŁOOOOŁ!
+
+## scream_air | colour | scream
+JUHU!
+OCH, POPATRZCIE!
+I HOP!
+OOOCH! W POWIETRZU!
+
+## laugh_lead | lead | laugh
+Ha ha ha!
+Ha ha ha ha!
+Ha ha ha, o rety.
+Ha! Ha ha ha, dobre.
+Ha ha ha ha! Przestań!
+He he. Ha ha ha!
+Ha ha ha! Och, uwielbiam to.
+Ha ha! Och, kurczę.
+Ha ha ha, mój Boże.
+Ha ha ha! Klasyk.
+Ha ha ha! Och, to bezcenne.
+Ha ha ha! Wykończysz mnie, Zofio.
+Ha ha ha! Och, tego mi było trzeba.
+
+## laugh_colour | colour | laugh
+Ha ha ha!
+Ha ha ha ha!
+Ha ha ha, o rety.
+Ha! Och, genialne.
+Ha ha ha, przestań, Marku!
+Hi hi hi. Ha ha ha!
+Ha ha ha! Och, nie mogę.
+Ha ha! Och, biedaki.
+Ha ha ha, mój Boże.
+Ha ha ha! Bezcenne.
+Ha ha ha! Jesteś okropny, Marku.
+Ha ha! Och, Marku.
+Ha ha ha! Łzy mi lecą.
+
+## welcome_christmas | lead | high
+Wesołych Świąt wszystkim i witamy w ACR Daily! Jestem Marek, a obok mnie, w bardzo świątecznym swetrze, Zofia.
+Wesołych Świąt i witamy w ACR Daily! Jestem Marek, Zofia jest z nami, a Mikołaj patrzy na międzyczasy.
+Ho ho ho! Witamy w ACR Daily. Jestem Marek, a obok mnie, z piernikiem w ręku, Zofia.
+Witamy w bardzo świątecznym ACR Daily! Jestem Marek, razem z Zofią. Choinka ubrana, odcinek otwarty.
+Wesołych Świąt prosto z kabiny! Jestem Marek, to jest Zofia, i dziś ślizgać się mogą tylko auta.
+Witamy w ACR Daily. Jestem Marek, a Zofia siedzi obok w rogach renifera. Nie żartuję.
+
+## welcome_newyear | lead | high
+Szczęśliwego Nowego Roku i witamy w ACR Daily! Jestem Marek, a obok mnie, jak zawsze, Zofia.
+Nowy rok, nowy odcinek! Witamy w ACR Daily. Jestem Marek, razem z Zofią.
+Szczęśliwego Nowego Roku wszystkim! Jestem Marek, Zofia jest z nami, a nasze postanowienie to więcej rajdów.
+Nowy rok, ten sam zegar. Witamy w ACR Daily. Jestem Marek, razem z Zofią.
+
+## welcome_halloween | lead | high
+Wesołego Halloween i witamy w strasznym ACR Daily! Jestem Marek, a obok mnie Zofia.
+Witamy w ACR Daily, jeśli się odważycie! Jestem Marek, a Zofia jest przebrana za przerażający stoper.
+Cukierek albo psikus! Witamy w ACR Daily. Jestem Marek, razem z Zofią. Oby żadnych strachów na trasie.
+
+## signoff | lead | normal
+To wszystko od nas. Jestem Marek, to była Zofia, do zobaczenia na odcinkach!
+I to koniec z kabiny. Dzięki za oglądanie, wszystkim.
+To wszystko na dziś. Zofia i ja się żegnamy, i ostrożnie na drodze.
+Dzięki, że byliście z nami. Jestem Marek, to była Zofia, do następnego razu.
+Koniec nadawania. Do zobaczenia jutro na nowym daily!
+To wszystko od nas. Dzięki za oglądanie!
+Pora kończyć. Dzięki za towarzystwo, wszystkim.
+To było ACR Daily. Zostańcie na drodze!
+
+## signoff_reply | colour | normal
+Do widzenia wszystkim!
+Cześć! Ostrożnie na drodze.
+Do zobaczenia wkrótce!
+Do widzenia. Zostańcie na drodze!
+Dzięki za oglądanie. Pa!
+Trzymajcie się!
+Pa! I Marku, umyj swój kubek.

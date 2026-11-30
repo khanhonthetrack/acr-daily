@@ -1,0 +1,147 @@
+# Las carreteras: después de la bienvenida y en la página "tramo" del estudio.
+
+## stage_turini | colour | normal
+Este es el {Col de Turini|fr-FR:Col de Turini}. Una de las carreteras más famosas de la historia del rally.
+Desde {La Bollène-Vésubie|fr-FR:La Bollène-Vésubie} hasta el Turini, es horquilla tras horquilla tras horquilla.
+El Turini sube a más de mil seiscientos metros. Cerca de la cima, el agarre puede desaparecer del todo.
+El Turini es ritmo. Frenar, girar, acelerar, y hacerlo cuarenta veces más.
+Todas las leyendas de este deporte han pasado por el Turini. Hoy les toca a nuestros equipos.
+
+## stage_sisteron | colour | normal
+Estas son las carreteras alrededor de {Sisteron|fr-FR:Sisteron}, en las colinas de la Alta Provenza.
+Grandes curvas abiertas, con barrancos esperando a quien se abra.
+Los tramos de Sisteron son más rápidos que el Turini, pero no dan menos miedo.
+
+## stage_munster | colour | normal
+Estamos en el valle de {Munster|fr-FR:Munster}, en los Vosgos de Alsacia.
+Asfalto alsaciano clásico. Estrecho, revirado y con agarre, hasta que encuentras la tierra de alguien que ha cortado.
+Subiendo o bajando, las carreteras de Munster nunca te dejan respirar.
+
+## stage_saverne | colour | normal
+Estas son las pistas forestales alrededor de {Saverne|fr-FR:Saverne}, en los Vosgos del norte.
+Las carreteras de Saverne son estrechas y oscuras bajo los árboles. El agarre cambia sin parar.
+Muchas curvas rápidas y fluidas, cortadas por alguna cerrada y traicionera.
+
+## stage_elatia | colour | normal
+Esto es Elatia, en las montañas del centro de Grecia. Tierra dura y pedregosa.
+Las piedras aquí cortan. Una trazada mala y estás cambiando una rueda.
+Elatia es una rompecoches. La superficie empeora con cada pasada.
+
+## stage_loutraki | colour | normal
+Estamos sobre Loutraki, cerca de Corinto, con el mar brillando abajo.
+Unas vistas preciosas del golfo, aunque los pilotos no las van a mirar.
+Las carreteras de Loutraki son duras, reviradas y calurosas. Duras para el coche y para el equipo.
+
+## stage_hafren_n | colour | normal
+Este es el bosque de Hafren, en Gales. Hafren es el nombre galés del río Severn, que nace aquí.
+Hafren es uno de los grandes bosques galeses. Cambios de rasante rápidos, cruces cerrados y árboles por todas partes.
+Las pistas de Hafren son estrechas, a menudo mojadas, y absolutamente magníficas.
+
+## stage_hafren_s | colour | normal
+La cara sur del bosque de Hafren, bajando hacia el Severn.
+Hafren Sur tiene algunas de las pistas de tierra más rápidas de Gales. Grandes rasantes, gran compromiso.
+Un tramo largo por el bosque galés. Concentración de principio a fin.
+
+## stage_vargasen | colour | normal
+Estas son las carreteras nevadas de {Vargåsen|sv-SE:Vargåsen}, en Värmland, el corazón del Rally de Suecia.
+{Vargåsvägen|sv-SE:Vargåsvägen} es rápida, helada y flanqueada por muros de nieve.
+Apóyense en los muros de nieve si se atreven. Engancha uno y te escupe a los árboles.
+
+## stage_fredriksberg | colour | normal
+Esto es {Fredriksberg|sv-SE:Fredriksberg}, en lo profundo del bosque sueco.
+Estas pistas forestales son rápidas, pero los muros de nieve son altos y los árboles están cerca.
+Un auténtico clásico sueco. Tierra helada, nieve profunda y una velocidad espectacular.
+
+## stage_london | colour | high
+¡Es Westminster! Delante del Parlamento, a fondo.
+Rally delante del Big Ben. Nunca pensé que diría esto en antena.
+Cruces cerrados, rectas largas y el Támesis justo al lado. Qué tramo.
+
+## stage_lousa | colour | normal
+Esto es {Lousã|pt-PT:Lousã}, en las montañas del centro de Portugal.
+Estas carreteras portuguesas son la realeza del rally. Estrechas, reviradas y emocionantes.
+El público estaría aquí en diez filas. El ambiente en Portugal es otra cosa.
+
+## stage_thierache | colour | normal
+Esto es la {Thiérache|fr-FR:Thiérache}, en el extremo norte de Francia. Campos, setos y caminos estrechos.
+La Thiérache es famosa por sus iglesias fortificadas. Hoy, lo que nos interesa son las curvas.
+Estos caminos parecen tranquilos. Luego ves las cunetas.
+
+## stage_erables | colour | normal
+El {Chemin des Érables|fr-FR:Chemin des Érables}. Un camino de arces en la Thiérache.
+Un camino agrícola estrecho, y esas roderas llevan el coche donde quieren.
+Un tramo corto y seco por la campiña francesa.
+
+## stage_chile | colour | normal
+Estamos en la región del Biobío, en Chile. Tierra rápida entre bosques.
+Estas carreteras cerca de Concepción están entre las más rápidas del mundo.
+
+## stage_catalunya | colour | normal
+¡Esto es Cataluña, en casa! Asfalto liso y curvas rápidas.
+Las carreteras catalanas son como un circuito, pero mucho más estrechas.
+Por los montes cerca de {Riudecanyes|ca-ES:Riudecanyes} y {Savallà|ca-ES:Savallà}. Asfalto español de verdad.
+
+## stage_corsica | colour | normal
+Esto es Córcega. La isla de las diez mil curvas.
+El asfalto corso es revirado, estrecho e interminable. Un auténtico examen de ritmo.
+Guardarraíles, acantilados y vistas al Mediterráneo. Pero no lo miren.
+
+## stage_greece_wrc | colour | normal
+Esto es Paleohori, en Grecia. La tierra dura y pedregosa del Acrópolis.
+Rocas grandes, roderas profundas y un calor abrasador. Un tramo brutal.
+
+## stage_kenya | colour | normal
+¡Es Kenia! El Safari Rally, en el valle del Rift cerca de Naivasha.
+Cuidado con el fesh-fesh. Ese polvo finísimo esconde agujeros y piedras.
+En las llanuras, a veces compartes el tramo con cebras y jirafas.
+
+## stage_mexico | colour | normal
+Esto es México, en lo alto de las montañas cerca de León.
+En altura el aire es fino, y los motores lo notan.
+De {El Chocolate|es-MX:El Chocolate} a {Ibarrilla|es-MX:Ibarrilla}, carreteras clásicas del Rally de México.
+
+## stage_panzerplatte | colour | normal
+Esto es la Panzerplatte, en un campo militar de Alemania.
+Losas de hormigón para tanques, rodeadas de rocas enormes que llaman hinkelsteins.
+Si tocas un hinkelstein, tu rally se acaba. No se mueven.
+
+## stage_arganil | colour | normal
+Esto es {Arganil|pt-PT:Arganil}, un clásico del Rally de Portugal.
+Arganil recibe a los mejores del mundo desde hace décadas. Rápido y muy técnico.
+
+## stage_umea | colour | normal
+Estamos cerca de {Umeå|sv-SE:Umeå}, en el norte de Suecia. Nieve por todas partes.
+Allí arriba los muros de nieve son enormes y los días muy cortos.
+
+## loc_thierache | lead | normal
+¡Hoy estamos en el norte de Francia, en la {Thiérache|fr-FR:Thiérache}! Campo y caminos rapidísimos.
+Bienvenidos a la Thiérache, en el norte de Francia. ¡Caminos estrechos y grandes cunetas!
+
+## loc_chile | lead | normal
+¡Hoy estamos en Chile! Tierra rápida por los bosques del sur.
+¡Chile! Gran velocidad, árboles grandes y curvas largas y rápidas.
+
+## loc_spain | lead | normal
+¡Hoy corremos en casa, en España! Cataluña, y un asfalto liso y rápido.
+¡Cataluña! Asfalto español, y uno de los mejores agarres del rally.
+Bienvenidos a España. Aquí brillan los especialistas del asfalto.
+
+## loc_corsica | lead | normal
+¡Córcega! ¡La isla de las diez mil curvas!
+Bienvenidos a Córcega. Si les gustan las curvas, les va a encantar.
+
+## loc_kenya | lead | high
+¡Estamos en Kenia! ¡El Safari Rally! ¡No hay nada más salvaje!
+¡Bienvenidos a África, y al legendario Safari Rally!
+
+## loc_mexico | lead | normal
+¡Estamos en México! Altitud, tierra suelta y mucho calor.
+Bienvenidos a México, en lo alto de las montañas de Guanajuato.
+
+## loc_germany | lead | normal
+¡Hoy estamos en Alemania, en la Panzerplatte! Hormigón, rocas y puro terror.
+Bienvenidos a Alemania, a uno de los tramos más temidos del mundo.
+
+## loc_italy | lead | normal
+¡Hoy estamos en Italia! Tierra, sol y carreteras preciosas.
+Bienvenidos a Italia. Tierra dura y mucha pasión.

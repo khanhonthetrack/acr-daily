@@ -1,0 +1,202 @@
+# La llegada: dónde les coloca el tiempo en la clasificación de hoy.
+
+## finish_first | lead | high
+¡Cruzan la meta, y es el primer tiempo en la clasificación!
+¡La referencia está puesta! ¡Primer tiempo del día!
+¡Primeros en meta! ¡Ahora todo el mundo tiene un objetivo!
+¡El primero en llegar! ¡Por fin un tiempo en la tabla!
+¡Cruzan la meta, y la clasificación tiene su primer nombre!
+¡El tiempo de apertura! ¡Veamos quién lo bate!
+¡Meta! ¡Ese es el tiempo a batir!
+¡Ya está el primer tiempo! ¡En cabeza, por ahora!
+¡La primera llegada del día! ¡Ahora os toca a vosotros!
+¡Cruzan la meta! ¡En cabeza de la daily, por el momento!
+
+## finish_fastest | lead | peak
+¡Cruzan la meta! ¡Es el mejor tiempo del día!
+¡Nuevo mejor tiempo! ¡Absolutamente brillante!
+¡En cabeza de la clasificación! ¡Qué pasada!
+¡Mejor tiempo! ¡Es sensacional!
+¡Meta, y directos a lo más alto!
+¡Una nueva referencia! ¡Chapó!
+¡Increíble! ¡El mejor tiempo del día!
+¡Directos a lo más alto de la tabla! ¡Qué conducción!
+¡Lo han conseguido! ¡Nuevo mejor tiempo!
+¡Una pasada deslumbrante! ¡En cabeza!
+¡Ese es el tiempo a batir ahora! ¡Fantástico!
+¡Nuevo líder! ¡Qué esfuerzo!
+¡Lo han pulverizado! ¡Mejor tiempo!
+¡Primer puesto! ¡Una pasada soberbia!
+¡Mejor tiempo! ¡Los demás van a necesitar algo especial!
+¡En lo más alto! ¡Ha sido magnífico!
+¡La pasada del día hasta ahora!
+¡Directos al número uno! ¡Increíble!
+¡La daily tiene nuevo líder! ¡Chapó!
+¡Directos a la cima! ¡Una lección de conducción!
+¡Nuevo mejor tiempo! ¡Dentro de ese coche estarán celebrando!
+
+## finish_close | lead | high
+¡Cruzan la meta, a un pelo de la cabeza!
+¡Casi el mejor tiempo! ¡Justo detrás!
+¡Segundos, por un pelo! ¡Tan cerca!
+¡Se les escapa el primer puesto por fracciones!
+¡Oh, tan cerca del mejor tiempo!
+¡Una pasada brillante, justo detrás del líder!
+¡A menos de un segundo de la cabeza! ¡Gran pasada!
+¡Tan cerca del primer puesto! ¡Se van a tirar de los pelos!
+¡Justo por detrás del mejor tiempo! ¡Una diferencia cruel!
+¡Casi! ¡Justo detrás del mejor tiempo!
+¡Casi un nuevo líder! ¡Brillante!
+
+## finish_podium | lead | high
+¡Cruzan la meta, y es un tiempo de podio!
+¡En el top tres! ¡Gran pasada!
+¡Meta, y al podio!
+¡Un tiempo de top tres! ¡Muy bien hecho!
+¡Es un podio! ¡Excelente conducción!
+¡Cruzan la meta, y entre los tres primeros!
+¡En el podio de hoy! ¡Bonita pasada!
+¡Top tres! ¡Estarán contentos!
+¡Una pasada de podio! ¡Fantástico!
+¡Tiempo de podio! ¡Muy bien conducido!
+¡Top tres en la clasificación! ¡Brillante!
+¡En el podio! ¡Una pasada muy sólida!
+
+## finish_top10 | lead | normal
+¡Cruzan la meta, y es un tiempo de top diez!
+¡En el top diez! ¡Buena pasada!
+Meta, top diez en la clasificación.
+¡Un tiempo de top diez! Bien hecho.
+Está en el top diez. Sólido.
+¡Top diez! Estarán contentos.
+¡Una buena pasada! En el top diez.
+Un tiempo respetable, top diez.
+¡En el top diez! Bravo.
+Una pasada sólida, en el top diez.
+¡En el top diez! Pasada limpia.
+
+## finish_mid | lead | normal
+Cruzan la meta. Una pasada sólida.
+Meta. No es la más rápida, pero es limpia.
+Cruzan la meta. Un tiempo respetable.
+Es la llegada. Mitad de tabla hoy.
+Meta. La próxima vez querrán un poco más.
+Cruzan la meta, y el coche llega entero.
+Es la llegada. Una pasada regular.
+Meta. Llegar cuenta.
+A casa sin problemas. Un tiempo de mitad de tabla.
+Una llegada. No es espectacular, pero es sólida.
+Meta, y un tiempo en la tabla.
+¡Terminado! No es lo más rápido, pero es limpio.
+Meta. Una base sobre la que construir.
+
+## finish_slow | lead | calm
+Cruzan la meta, por fin.
+Meta. Una pasada difícil, pero han llegado.
+Cruzan la meta. No es su día, pero han llegado.
+Es la llegada. Lejos del ritmo, por desgracia.
+Meta. Querrán olvidar esta.
+Cruzan la meta. Más suerte mañana.
+Por fin en casa. No ha sido bonito, pero está hecho.
+Un día duro en la oficina.
+Mucho tiempo perdido ahí fuera.
+¡Terminado! No rápido, pero terminado.
+Estarán contentos de que haya acabado.
+Mañana hay otra daily.
+Una pasada de la que aprender.
+Lento, pero en casa.
+
+## colour_fastest | colour | high
+Ha sido absolutamente sublime. Cada curva perfecta.
+¡Qué conducción! Así se ataca un tramo.
+Se me ha puesto la piel de gallina. Ha sido algo especial.
+Una lección. Compromiso, precisión, todo.
+Una conducción preciosa. Los demás tendrán que encontrar algo más.
+Va a ser muy difícil de batir.
+Se lo digo, ha sido enorme de principio a fin.
+Pura clase. Un tiempo del que estar orgulloso.
+Es el tipo de pasada con la que uno sueña.
+Chapó. Ha sido brillante.
+Los demás mirarán ese tiempo y tragarán saliva.
+Simplemente sensacional. Ni una décima desperdiciada.
+Es una pasada que manda un mensaje.
+Guau. Me quedo sin palabras. Casi.
+Respeto enorme. Sin un fallo.
+Brillante. Simplemente brillante.
+
+## colour_finish | colour | normal
+Un buen esfuerzo. No se puede pedir más que una pasada limpia.
+Estarán aliviados de ver la línea de meta.
+Nada mal. Creo que todavía había un poco más.
+Me alegro de verlos en meta. Es lo principal.
+Sólido. Han aprendido mucho de este tramo.
+Un tiempo en la tabla. Eso siempre vale algo.
+Mirarán los parciales para ver dónde se ha decidido.
+Conducción limpia. Nada llamativo, pero limpia.
+Creo que se han dejado algo por el camino, pero es un tiempo decente.
+Estarán contentos, creo.
+Eso es la daily. Presentarse, conducir, marcar un tiempo.
+Respetable. Muy respetable.
+Lo habría firmado antes de la salida.
+Llegar es llegar. Ninguna vergüenza.
+Ha habido conducción muy bonita ahí dentro.
+Cada pasada enseña algo. Esta también.
+Pueden ir con la cabeza alta.
+
+## colour_good | colour | high
+Esto pinta muy prometedor.
+Qué buen ritmo. Fluye de verdad.
+Me gusta lo que veo. Una conducción con confianza.
+Es limpio. Muy limpio.
+Hoy están a tope.
+Se ve el compromiso. Brillante.
+Si siguen así, va a ser un tiempazo.
+Esto es ritmo de verdad.
+Claramente han hecho los deberes con este tramo.
+Muy fluido. Ahí está el tiempo.
+Una conducción preciosa. Cada vértice clavado.
+Mucho compromiso, y está dando resultado.
+Eso es lo que me gusta ver. Ataque, pero controlado.
+Va rápido. Muy rápido.
+Manos suaves, pies rápidos. Precioso de ver.
+Esto se está convirtiendo en algo especial.
+Es el tipo de ritmo que gana dailies.
+
+## colour_bad | colour | calm
+Hoy no están del todo, ¿no?
+Un poco prudentes, creo. Hay que dejarlo fluir.
+Un poco desordenado. Demasiadas correcciones.
+Se ve que no están del todo cómodos.
+Pierden un poco en la frenada, diría yo.
+No es el ritmo que quieren.
+Hará falta algo especial para darle la vuelta.
+Se nota que están peleando un poco con el coche.
+No es del todo la trazada correcta, ¿no?
+Algo no termina de encajar.
+Demasiado patinaje a la salida de las curvas lentas.
+Hace falta más compromiso en las partes rápidas.
+Hoy no les fluye.
+Regulares, pero la regularidad no gana dailies.
+
+## colour_launch | colour | normal
+Buena salida. Hay que encontrar el ritmo pronto.
+Las primeras curvas son para asentarse.
+Bonita salida. Ahora sin pasarse en la primera parte.
+Una salida limpia. Bien.
+El primer kilómetro siempre es nervioso. A asentarse.
+Están tanteando el agarre en estas primeras curvas.
+Manos tranquilas ahora. Queda mucho tramo.
+La adrenalina estará por las nubes ahora mismo.
+Salir suave, terminar rápido. Esa es la teoría.
+Una salida con confianza. Me gusta.
+
+## colour_jump | colour | normal
+Un bonito salto, pero hay que aterrizar recto.
+Lo que importa es el aterrizaje.
+Perfectamente equilibrado en el aire. Eso es talento.
+La suspensión lo va a notar.
+Me encantan los saltos. El coche debe sentirse ingrávido.
+Es un cambio de rasante que exige compromiso total.
+Se han mantenido rectos. Esa es la clave.
+Bien plano en el aire. De manual.
+Cada salto es un pequeño acto de fe, ¿no?

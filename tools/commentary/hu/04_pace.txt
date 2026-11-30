@@ -1,0 +1,204 @@
+# A tempó: minden részidő a nap első helyezettjéhez képest, a változó különbség, és a győzelem a láthatáron.
+
+## split_fastest_big | lead | peak
+Leggyorsabb a részidőnél, méghozzá bőven!
+Hű! Zöld a részidő, messze a legjobb idő előtt!
+Óriási előny a részidőnél!
+Elöl a részidőnél, és nem is kicsit! Ez valami különleges lehet!
+Nézzétek ezt a részidőt! Messze a legjobb idő előtt!
+Óriási előny! Ez meg honnan jött?
+Zöld, zöld, zöld! Nagy nyereség a részidőnél!
+Szörnyű jó részidő! Másodpercekkel az élen állók előtt!
+Micsoda részidő! Mindenkinél gyorsabb ma!
+Másodperces előny! Ez lesz a nap menete?
+Nézzétek az órát! Hatalmas nyereség!
+Messze a leggyorsabb a részidőnél! Szenzációs!
+Egy nagy zöld szám a részidőnél! Hű!
+Remek! Másodpercekkel a legjobb idő előtt!
+
+## split_fastest_small | lead | high
+Épphogy elöl a részidőnél! Eddig a leggyorsabb!
+Zöld a részidő! Századokkal a legjobb előtt!
+Elöl a részidőnél, hajszállal, de számít!
+Egy picit gyorsabb! Komolyra fordul!
+Épp elöl! Gyönyörű!
+Leggyorsabb részidő, hajszálnyival!
+Elöl! Csak pár tized, de zöld!
+Orral elöl a részidőnél!
+Egy hajszállal gyorsabb! Nyitott a játék!
+Egy töredéknyi előny! Szoros, szoros, szoros!
+Zöld a részidő, a lehető legkisebb előnnyel!
+Pár tizedes előny. Ez egy igazi menet!
+Leggyorsabb részidő, de borotvaélen!
+Elöl! Az éllovasnak aggódnia kéne!
+Zöld! Most minden tized számít!
+Épphogy elöl. Kitart?
+
+## split_close | lead | high
+Épp mögötte a részidőnél! Nagyon szoros!
+Egy töredékkel lassabb, de szoros!
+Csak pár tized hátrány. Még benne van!
+Épp mögötte! Apró különbségek!
+Piros a részidő, de csak épphogy!
+Tizedek hátrány. Ez igazi küzdelem!
+Gyötrelmesen közel! Épp mögötte!
+Egy hajszálnyi hátrány! Még minden nyitott!
+Kevesebb mint egy másodperc! Nagyon is él!
+Olyan közel! Töredékek!
+Szinte semmi! Ez bármerre eldőlhet!
+Csak tizedek! Most kell odatenni!
+Majdnem zöld a részidő! Nagyon közel!
+Fej fej mellett, épp mögötte!
+
+## split_down_small | lead | normal
+Egy-két másodperc hátrány a részidőnél.
+Hátrányban, de nem sokkal.
+Két másodperc hátrány. Van még munka.
+Kicsit lemaradva. A tempó még tisztes.
+Piros a részidő, de tisztességes menet.
+Egy kis időveszteség. Vissza tudják hozni?
+Hátrányban, de semmi drámai.
+Nagyjából két másodperc hátrány. Nem rossz.
+Kicsit lemaradva. Itt az ideje mindent beleadni.
+Kis különbség. Vissza akarják majd hozni.
+Két másodperc hátrány. Tovább nyomni!
+Kis hátrány. Még versenyben.
+
+## split_down_med | lead | normal
+Néhány másodperc hátrány a részidőnél.
+Időveszteség. Már több másodperc.
+Hátrányban a részidőnél. Ez jókora idő.
+Több másodperc hátrány. Elúszik.
+Piros, és a különbség jelentős.
+Egy maréknyi másodperc hátrány.
+Hátrányban, és nő a különbség.
+Ezt visszahozni valami különleges kell.
+Nem éppen az a menet, amit szerettek volna.
+Több másodperc hátrány. Nehéz.
+Az éllovas ideje biztonságosnak tűnik.
+Egyenletes, de nem látványos.
+Talán nem az ő napjuk?
+Most egy nagy támadás kell.
+
+## split_down_big | lead | normal
+Nagy hátrány a részidőnél.
+Jócskán lemaradva. Ez sok idő.
+Sajnos messze vannak a részidőnél.
+Rengeteg elvesztett idő.
+Messze lemaradva. Valami nem stimmel.
+Tíz másodperc vagy több. Ez sok.
+Nem jó a részidő. Sok idő elment.
+Súlyos veszteség.
+Nehéz nap az irodában.
+A győzelem elment, de megyünk tovább.
+Most már csak célba kell juttatni az autót.
+Rengeteg piros a képernyőn.
+Valami történhetett.
+
+## split_down_huge | lead | calm
+Hatalmas hátrány a részidőnél.
+Nagyon-nagyon messze. Valami félresiklott.
+Óriási időveszteség. Most már csak be kell fejezni a gyorsaságit.
+Ez a részidő kilométerekre van. Egyáltalán nem az ő napjuk.
+Óriási hátrány. Most kármentés.
+Ez a részidő egy nagyon nehéz menetről mesél.
+Hatalmas hátrány, de célba érni is valami.
+Messze lemaradva. Hozzátok haza egyben.
+
+## pace_p1 | colour | high
+Ez győztes tempó.
+Ezzel a tempóval az élen lennének!
+Ez ma az első helyet jelentené!
+Ez a táblázat tetejére való idő.
+Ha tartják, új leggyorsabb idő lesz.
+Éllovas tempó. Kitart?
+Úton az első hely felé! Remek!
+Ez egy győztes tempója.
+Győztes idő, ha az úton maradnak.
+Első helyes tempó. Az éllovas biztosan ideges.
+
+## pace_podium | colour | normal
+Ez dobogós idő lenne.
+Úton az első három felé.
+Ez a tempó dobogót érne.
+Első hármas tempó. Nagyon tisztes.
+Eddig dobogóra méltó menet.
+Ezzel a tempóval dobogó.
+Dobogós tempó! Nagyon szép.
+
+## pace_top5 | colour | normal
+Ez első ötös tempó.
+Úton az első öt felé.
+Ez első ötös idő lenne.
+Első öt ezzel a tempóval. Stabil.
+Jelenleg az első ötben.
+Készül egy első ötös menet. Nagyon rendes.
+
+## pace_top10 | colour | normal
+Ez első tízes tempó.
+Úton az első tíz felé.
+Ez első tízes idő lenne.
+Első tíz ezzel a tempóval. Tisztes.
+Jelenleg az első tízben.
+Első tízes tempó. Nem rossz.
+
+## pace_back | colour | calm
+Sajnos ez nem első tízes tempó.
+Jelenleg az első tízen kívül.
+Ma nem egészen első tízes tempó.
+Ez a tempó hátrébb sorolja őket.
+Középmezőnyös tempó, mondanám.
+Az első tízen kívül, de célba érni mindig megéri.
+Ma nem a leggyorsabbak, de egy menet, amire büszkék lehetnek.
+
+## gaining | lead | high
+Most időt találnak!
+Csökken a különbség!
+Hozzák vissza az időt! Nézzétek!
+Közelítenek az éllovas tempójához!
+Egyre gyorsabban! Olvad a különbség!
+Időnyereség ezen a szakaszon!
+Erős szakasz. Jön vissza az idő!
+Zuhan a különbség!
+Megvan a ritmus! Csipegetik a legjobb időt!
+Nagy nyereség itt!
+Jönnek vissza! Remek!
+Gyorsabb, mint az éllovas ezen a szakaszon!
+Lépésről lépésre hozzák vissza az időt!
+Most már lendületben vannak!
+Indul a felzárkózás!
+Az éllovas idejére vadásznak!
+
+## losing | lead | normal
+Időveszteség ezen a szakaszon.
+Nő a különbség.
+Drága szakasz. Szökik az idő.
+Lassabbak itt, nyílik a különbség.
+Most időt veszítenek.
+Nem olyan gyorsak itt. Ennek ára van.
+Elillan az idő.
+Nő a lemaradás a legjobbtól.
+Nehéz szakasz. Időveszteség.
+Teret veszítenek.
+Az éllovas itt sokkal gyorsabb volt.
+Lassan kúszik fel a különbség.
+Nem a legjobb szakasz. Nő a különbség.
+Nő a hátrány.
+
+## on_for_win | lead | peak
+Úton a leggyorsabb idő felé!
+Ez új leggyorsabb idő lehet!
+Még mindig a legjobb előtt, a gyorsasági végén! Ez megvan!
+Úton a győzelem felé! Csak maradjatok az úton!
+Megvan a nap legjobb ideje! Gyerünk!
+Úton a táblázat élére!
+Ez új mércének tűnik!
+Még mindig zöld, és közeledik a cél!
+Az éllovas ideje komoly veszélyben!
+Kitart? Ez egy győztes menet!
+Ma mindenkinél gyorsabb, és már nincs sok hátra!
+Úton az első hely felé! Most ne vedd le a lábad!
+Szörnyű jó menet! Úton a leggyorsabb idő felé!
+Még mindig gyorsabb a legjobbnál! Acélidegek!
+Mindjárt változik a táblázat, szerintem!
+Repülnek! Jön az új leggyorsabb idő!

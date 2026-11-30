@@ -1,0 +1,132 @@
+# Mais das frases mais ouvidas, para uma longa noite de WATCH não repetir sempre as mesmas.
+
+## filler_drive | lead | normal
+Passando pelo buraco da agulha aqui.
+Muita entrega naquela lombada.
+O carro trabalha muito, e a dupla também.
+Olha essa trajetória. De manual.
+Preciso. Muito preciso.
+A estrada estreita aqui. Calma.
+Uma troca de direção rápida, e muito bem feita.
+Um ponto de frenagem na medida certa.
+Estão dançando com o limite.
+Uma aliviadinha, e pé embaixo de novo.
+O carro flutua nas ondulações.
+O ritmo não diminui.
+Daqui parece fluido. Lá dentro deve estar uma correria.
+Bem no limite da aderência.
+Estão lendo a estrada lindamente.
+Coragem na esquerda rápida.
+Estão dando tudo agora.
+Uma escorregada segurada na curva longa.
+As notas do navegador devem estar perfeitas.
+Não cedem um centímetro.
+
+## colour_chat | colour | normal
+O que ninguém vê é como os braços ficam cansados depois de uma especial longa.
+Num carro de rali você está sempre meio de lado. A questão é quanto.
+Um navegador me disse uma vez: se você está vendo a curva, já está atrasado.
+As melhores passagens parecem lentas lá de dentro.
+Sabe o que ganha rali? Não cometer o mesmo erro duas vezes.
+Engraçado. Quanto mais rápido você vai, mais calmo tem que estar.
+Quando tudo dá certo, você nem lembra de ter pilotado a especial.
+A força mental conta tanto quanto a pilotagem nesse esporte.
+O cronômetro é o juiz mais honesto do esporte.
+Cada especial tem sua personalidade. Essa é meio ranzinza.
+A gente subestima o quanto usa os ouvidos num carro de rali.
+Eu cantava no carro para ficar relaxada. Meu navegador odiava.
+Não dá para fingir entrega. O cronômetro vê tudo.
+Se você exagera, o carro te avisa. Geralmente com uma cerca viva.
+A diferença entre uma boa passagem e uma grande? Umas três curvas.
+Nunca confie numa poça numa especial. Nunca.
+Um piloto corajoso sabe a hora de tirar o pé. Isso é coragem de verdade.
+O barulho das pedras batendo embaixo do carro. Música para fã de rali.
+Se você pensa na classificação durante a especial, já está mais lento.
+Rali é caos controlado. A ênfase é no controlado.
+Eu diria que metade do rali acontece na cabeça.
+É isso que eu amo na daily. Qualquer um pode ser herói, por uma especial.
+
+## switch_car | lead | normal
+Mais um carro para assistir agora.
+Trocamos e vamos acompanhar esta dupla.
+Vamos para essa passagem, já está bem encaminhada.
+Vamos dar uma passadinha com essa dupla.
+E agora, vamos ver mais um.
+
+## launch | lead | high
+E lá vão numa nuvem de poeira!
+Saiu da linha e já está voando!
+Saiu como um foguete!
+Largada limpa, sem defeito!
+E lá vão para a primeira curva!
+
+## split_fastest_small | lead | high
+Um tiquinho à frente no parcial!
+Verde, o tempo do líder está tremendo!
+Do lado certo do cronômetro!
+Verde na tela!
+
+## split_close | lead | high
+Quase nada no parcial!
+Tão perto que quase ficou verde!
+Só alguns décimos!
+Vermelho por pouco! Continua acelerando!
+
+## split_down_small | lead | normal
+Dois segundos atrás, mas ainda uma boa passagem.
+Ligeiramente atrás. Nada preocupante por enquanto.
+Um pouco de vermelho. Ainda tem muita especial.
+Atrás, mas bem posicionados.
+
+## split_down_med | lead | normal
+Alguns segundos perdidos no parcial.
+Não é um grande parcial. Segundos perdidos.
+Está escapando um pouco.
+Alguns segundos atrás. Dá para voltar?
+
+## finish_fastest | lead | peak
+Conseguiram! Na liderança!
+O melhor tempo do dia! Pilotagem sensacional!
+Os mais rápidos de todos! Que especial!
+Melhor tempo! Uma passagem para lembrar!
+
+## finish_podium | lead | high
+Um tempo de top três! Muito bonito!
+No pódio hoje! Bem pilotado!
+Um lugar no pódio! Vai ter sorriso!
+
+## finish_top10 | lead | normal
+Um tempo de top dez. Vão aceitar.
+Top dez na classificação. Bem pilotado.
+Top dez! Uma passagem para ficar feliz.
+
+## finish_mid | lead | normal
+Cruzou a linha. Coisa sólida.
+Cruzou a linha, com o carro inteiro.
+Em casa. Meio da classificação.
+
+## stop | lead | peak
+Oh, pararam na especial!
+Ah não, o carro não se mexe mais!
+Oh! Presos no meio da especial!
+
+## moving_again | lead | high
+Estão se mexendo de novo!
+Seguiu! Não desistem!
+De volta à ação! Vamos!
+
+## waiting | lead | calm
+Ninguém na especial agora. Voltamos já com o próximo carro.
+Ninguém pilotando agora, mas sempre aparece alguém.
+A especial está descansando um pouco. Não por muito tempo, acho.
+Um momento de paz na especial.
+
+## colour_studio | colour | normal
+Queria saber o que o líder tomou no café da manhã. Esse tempo é absurdo.
+Olha essas diferenças. Alguém achou um segredo na parte do meio.
+As melhores passagens de hoje têm algo em comum: nenhum erro grande.
+Esses tempos lá em cima não são sorte. É entrega pura.
+A daily sempre guarda uma surpresa ou duas.
+A classificação parece parada, mas já vi mudar num piscar de olhos.
+Adoro olhar esses números. Cada décimo conta uma história.
+Regularidade é subestimada. Uma boa passagem sem erros vai longe.

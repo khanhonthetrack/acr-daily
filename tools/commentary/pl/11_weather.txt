@@ -1,0 +1,91 @@
+# Pogoda i pora dnia, jedna grupa na każdy typ, który zna gra.
+
+## wx_clear | colour | normal
+Ani jednej chmurki. Idealna widoczność, a droga sucha jak pieprz.
+Dziś niebieskie niebo nad odcinkiem. To dzień na atak.
+Jasno i czysto. Uważać trzeba tylko na słońce migające między drzewami.
+Sucho i czysto, przyczepność będzie prawie idealna.
+Wspaniałe warunki. Dziś pod presją jest tylko zegar.
+Czyste niebo, suche drogi. Tu widać, kto naprawdę jest szybki.
+
+## wx_cloud | colour | normal
+Nad odcinkiem zachmurzenie, ale na razie jest sucho.
+Szaro i ponuro, ale droga jest sucha, i to się liczy.
+Dziś grube chmury. Światło jest płaskie, hopy trudniej ocenić.
+Chmury nadciągają nad wzgórza. Miejmy nadzieję, że zatrzymają deszcz dla siebie.
+Pochmurno i chłodno. Dobra przyczepność i brak słońca w oczach.
+
+## wx_fog | colour | normal
+Mgła wisi nisko nad odcinkiem. Miejscami widać tylko na kilka długości auta.
+Jest mglisto. Po pięćdziesięciu metrach drzewa znikają w szarości.
+Dziś mgła. Pilota słychać lepiej, niż widać drogę.
+Płaty mgły przychodzą i odchodzą. Z jasnego na ślepe w jednym zakręcie.
+W tej mgle punkty hamowania wyskakują znikąd.
+Miejscami mleko jak w kuchni. Zaufajcie opisowi.
+
+## wx_lightrain | colour | normal
+Lekka mżawka. Akurat tyle, żeby droga zrobiła się śliska jak mydło.
+Mży. Właściwie najgorszy rodzaj mokrego. Ślisko, a wygląda na sucho.
+Dziś lekki deszcz. Przyczepność jest i jej nie ma, od zakrętu do zakrętu.
+Kilka kropli na szybie. Droga zaczyna błyszczeć.
+Wilgotno na zewnątrz. Nie przemoczone, tylko zdradliwe.
+
+## wx_rain | colour | normal
+Teraz naprawdę leje. Stojąca woda, rozbryzgi i bardzo mało przyczepności.
+Ulewny deszcz na odcinku. Kałuże mogą wyrwać auto z toru jazdy.
+Leje jak z cebra. Wycieraczki robią nadgodziny.
+Deszcz, i to dużo. Dzień dla odważnych, i dla rozważnych.
+W takim deszczu każde hamowanie to zakład.
+Mokro, mokro, mokro. Tylko płynne ruchy. Jeden gwałtowny i lądujesz poza drogą.
+
+## wx_storm | colour | high
+Burza nad odcinkiem! Grzmoty, błyskawice i ulewa!
+Tam jest prawdziwa nawałnica. Widoczność katastrofalna.
+Strumienie płyną w poprzek drogi, deszcz siecze. To rajd o przetrwanie.
+Burza dziś! W taką pogodę psa bym nie wypuściła, a co dopiero auto rajdowe.
+Grzmoty przetaczają się nad wzgórzami. Kierowcy muszą mieć zbielałe knykcie.
+Warunki burzowe. Ukończenie tego odcinka to już wyczyn.
+
+## wx_lightsnow | colour | normal
+Kilka płatków spada delikatnie. Bardzo ładnie, i bardzo ślisko.
+Lekki śnieg. Droga pokrywa się cienką białą warstwą.
+Płatki w światłach. Przyczepność zmienia się z minuty na minutę.
+Prószy śnieg. Jeszcze niewiele, ale dość, żeby zachować pokorę.
+Delikatny śnieg dziś. Pięknie wygląda, trudno się jedzie.
+
+## wx_snow | colour | normal
+Teraz mocno sypie. Droga znika pod białą pierzyną.
+Gęsty śnieg na odcinku. Znaleźć krawędź drogi to już połowa roboty.
+Śnieg pada gęsto. Koleiny zapełniają się na naszych oczach.
+W takim śniegu za hopą można całkiem zgubić drogę.
+Dziś obfite opady śniegu. Prawdziwy zimowy rajd.
+
+## wx_blizzard | colour | high
+Tam jest zamieć! Ledwo widać maskę!
+Prawdziwa śnieżyca na odcinku. To szaleństwo, piękne szaleństwo.
+Śnieg leci poziomo, widoczność prawie zero. Szybko pojadą tylko odważni, albo szaleni.
+Warunki zamieci! Utrzymać się na drodze to już triumf.
+Ledwo widzę auto, a patrzę na ekran. Jak to musi wyglądać w środku?
+
+## tod_midday | colour | normal
+Południe na odcinku. Słońce wysoko, cienie krótkie.
+Środek dnia. Dużo światła i nigdzie się nie schowasz.
+Pełne południe na odcinku. Dobre światło, dobra widoczność.
+Pora obiadu. No, dla nas. Kierowcy mają w głowie co innego.
+
+## tod_afternoon | colour | normal
+Popołudnie na odcinku. Słońce zaczyna chować się za drzewami.
+Środek popołudnia. Droga miała cały dzień, żeby się nagrzać.
+Popołudniowe światło. Uwaga na nisko stojące słońce w zakrętach na zachód.
+Piękne popołudnie. Cienie na drodze się wydłużają.
+
+## tod_evening | colour | normal
+Jest wieczór. Światło słabnie, zapalają się reflektory.
+Robi się późno. Ciemno pod drzewami, na niebie jeszcze trochę światła.
+Wieczorny odcinek. Ten półmrok najtrudniej odczytać.
+Słońce zachodzi. Wkrótce całą robotę zrobią reflektory.
+
+## tod_morning | colour | normal
+Wcześnie rano, w zacienionych zakrętach może jeszcze leżeć szron.
+Rześki poranek na odcinku. Zimne powietrze, zimne opony.
+Poranne światło, nisko i złoto między drzewami. Piękne, i oślepiające.

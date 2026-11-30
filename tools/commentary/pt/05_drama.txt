@@ -1,0 +1,180 @@
+# O drama: um grande susto, uma batida, uma parada, volta a andar, de volta à estrada, um carro sumido.
+
+## big_moment | lead | peak
+Uau, que susto!
+Opa! Que momento!
+Oh, isso custou tempo!
+Grande susto! Perderam segundos aí!
+Nossa, isso não foi limpo!
+Opa! Alguma coisa deu errado!
+Uma perda grande de tempo! O que aconteceu?
+Opa, opa, opa! Segura!
+Oh! Susto enorme!
+Um momento selvagem!
+Ah não, um pedaço grande de tempo perdido!
+Grande escorregada! Isso custou caro!
+Uau, passou raspando da catástrofe!
+Que momento! Sorte de ainda estar na disputa!
+Segura! Isso deu medo!
+Oh, é um erro caro!
+Opa! Entrou rápido demais?
+Coração na boca!
+Ah não! Essa passagem está desmoronando!
+Oh! Muito tempo perdido numa curva só!
+Opa, uma visitinha à paisagem!
+
+## impact | lead | peak
+Opa! Isso foi uma batida!
+Oh, bateram em alguma coisa!
+Impacto forte! Isso doeu!
+Ai! Que pancada!
+Opa, contato! Isso vai deixar marca!
+Bum! Uma batida forte!
+Ah não! Um impacto sólido!
+Uau! Pegaram alguma coisa!
+Crac! Isso não soou bem!
+Oh, uma pancada violenta!
+Tomara que o carro aguente!
+Ai! Vai precisar de silver tape!
+Opa! Em cheio!
+Opa, isso vai sair caro!
+Bum! O carro ainda está inteiro?
+Opa, um impacto forte! Tomara que ainda ande!
+
+## stop | lead | peak
+Oh! Pararam!
+E param no meio da especial!
+Ah não, o carro está parado!
+Não estão se mexendo! O que aconteceu?
+Parados! Ah não!
+Alguma coisa está errada! O carro parou!
+Ah não, estão atolados!
+Pararam! Rodaram?
+Problema! Pararam!
+Oh, isso não é bom. Estão parados.
+Parados na especial! Os segundos correndo!
+E o carro parou. Pode ser o fim dessa passagem.
+Uma parada! Desastre!
+Ah não, não, não. Parados.
+Pararam! Na valeta, talvez?
+Parados na estrada! Vai, sai daí!
+Oh, pararam. O cronômetro continua correndo.
+
+## stop_long | lead | calm
+Ainda sem se mexer. Parece sério.
+Ainda parados. A daily está escapando.
+Uma parada longa. Acho que essa passagem acabou.
+Ainda atolados. Dói assistir.
+O cronômetro corre, e eles continuam parados.
+Ainda nada. Que pena.
+Uma parada longa, muito longa.
+Ainda presos. Alguém tem um cabo de reboque?
+Ainda parados. De partir o coração.
+Uma parada longuíssima. Não tem o que fazer.
+Ainda nenhum movimento. Não está com cara boa.
+Ainda parados. É o lado cruel do rali.
+
+## moving_again | lead | high
+E voltou a andar!
+Em movimento de novo!
+Voltaram! Ufa!
+Seguiu! Ainda não acabou!
+E lá vão de novo!
+Seguiu! Tempo perdido, mas ainda na disputa!
+Conseguiram sair!
+De volta à estrada, e andando!
+Seguiu! Nunca desistir!
+E o carro se mexe de novo!
+De volta ao jogo!
+Seguiu! Que reação!
+Agora é limitar o prejuízo!
+Voltaram a andar! Que alívio!
+Soltaram o carro! Seguiu!
+De volta ao acelerador!
+
+## reset | lead | high
+Tiveram que ser colocados de volta na estrada!
+De volta à estrada! Foi uma saída!
+Um resgate! Tinham saído!
+De volta à estrada!
+Fora da estrada, e de volta!
+Foi uma saída! De volta à especial!
+De volta! Tempo perdido, mas segue!
+Precisaram de uma mãozinha aí!
+Uma saída e um resgate! Não é o ideal!
+Alguma coisa deu muito errado ali.
+Saiu e voltou! Isso custou tempo!
+De volta depois de um passeio pelo mato!
+Foi uma saída feia! De volta à ação.
+Vamos ver se ainda dá para atacar.
+
+## retired | lead | calm
+Parece que perdemos esse carro.
+Esse carro sumiu da especial. Pode ser o fim da passagem.
+Oh, sumiram da especial.
+Nenhum sinal desse carro. Problemas, talvez?
+Essa passagem parece ter acabado.
+Perdemos esse carro. Que pena.
+Não estão mais na especial. Um abandono, talvez?
+O carro sumiu. Não é o final que a gente queria.
+
+## colour_moment | colour | normal
+É aí que o tempo vai embora. Um errinho.
+Um momento desses, e o ritmo vai junto.
+Isso é a daily. Uma única curva pode desfazer tudo.
+Velocidade demais na entrada, eu acho.
+Vão xingar essa curva depois.
+Dá para ver a confiança cair depois de um momento desses.
+É o preço de andar no limite.
+Um pouco gananciosos, eu diria.
+Acontece com os melhores. Não dói menos.
+Tem que tirar isso da cabeça na hora.
+Um caso clássico de frear um tiquinho tarde.
+Agora o importante é não querer recuperar tudo numa curva.
+Às vezes a estrada morde de volta.
+Isso é rali. Num minuto você voa, no outro você se segura.
+
+## colour_impact | colour | normal
+Isso deve ter entortado alguma coisa.
+Não queria ver a lataria depois disso.
+Tomara que a direção ainda esteja reta depois de uma pancada dessas.
+Os mecânicos não vão ficar felizes.
+Isso mexe um pouco com a confiança.
+Senti daqui.
+Tomara que seja só estético.
+É por isso que esses carros são construídos tão fortes.
+Depois de uma pancada dessas, você presta atenção em cada barulho novo.
+O problema das estradas estreitas. Não tem para onde ir.
+
+## colour_stop | colour | normal
+A pior sensação do rali. Sentado ali, olhando o cronômetro.
+Oh, que cruel. Todo aquele trabalho, e agora isso.
+A gente torce para que dê para sair sozinho dali.
+Nada pior do que ficar preso enquanto os segundos passam.
+Isso é a daily, né? Uma tentativa, e deu errado.
+Na valeta ou o motor morreu. De qualquer jeito, tempo perdido.
+Dá pena. É de partir o coração.
+Manter a calma, pensar, achar uma saída.
+O navegador deve estar bem quietinho agora.
+É o risco quando você ataca.
+Já passei por isso. Dá vontade de sumir.
+Cada segundo parado é um segundo que não volta.
+A pergunta é se o carro ainda está inteiro.
+Voltar a andar, levar para casa. É só isso que importa agora.
+Ah, que pena. Estava indo tão bem.
+
+## colour_reset | colour | normal
+Muito tempo perdido, mas pelo menos voltou a andar.
+De volta à estrada, mas o embalo se foi.
+A passagem continua viva. Já é alguma coisa.
+Agora é se acalmar.
+Uma saída dessas abala a confiança. Respira fundo.
+Não é o ideal, mas ainda dá para terminar.
+É o outro lado do ataque. Às vezes você passa do limite.
+O importante agora é um final limpo.
+Cabeça baixa, esquece, e pilota.
+Um pouco gananciosos, eu acho. Acontece.
+Isso vai doer na classificação.
+Não acaba até a linha de chegada.
+De volta à briga. Muito bem por continuar.
+Todo piloto já fez isso. Todos, sem exceção.

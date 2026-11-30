@@ -1,0 +1,128 @@
+# Entre coches: las páginas del estudio, la espera, la TV que va a la otra daily, los momentos tranquilos.
+
+## tv_move | lead | normal
+No hay nadie en el tramo aquí, así que vamos a la otra daily.
+Aquí se ha quedado tranquilo. Vamos a buscar acción en el otro tramo.
+Aquí no pasa nada por ahora, nos vamos a la otra daily.
+Dejamos esta por el momento. Hay alguien conduciendo en el otro tramo.
+Cambio de escenario. A la otra daily.
+Tranquilo aquí, pero hay un coche en el otro. ¡Vamos!
+Pasamos a la otra daily. Allí hay acción.
+Aquí no conduce nadie. Vamos a ver el otro tramo.
+El tramo está tranquilo, vamos a buscar a alguien conduciendo.
+¡Nos vamos a la otra daily! No se muevan.
+Todo tranquilo aquí. Vamos donde está la acción.
+Vamos a ver qué pasa en el otro tramo.
+
+## waiting | lead | calm
+Esperamos el siguiente coche.
+Nadie en el tramo ahora mismo. Veamos los tiempos.
+Un pequeño parón. El siguiente equipo no puede andar lejos.
+El tramo está tranquilo, pero no durará mucho.
+No hay coches en el tramo. Hagamos balance.
+Un momento tranquilo. Hora de un café.
+Ahora no conduce nadie. Alguien llegará pronto.
+Está tranquilo ahí fuera. La calma antes de la próxima tormenta.
+Esperamos al siguiente valiente.
+La carretera está vacía. Los comisarios pueden estirar las piernas.
+Estamos entre dos coches.
+Un pequeño respiro para nosotros.
+Un momento tranquilo. Echemos un vistazo a la clasificación.
+El tramo está libre. ¿Quién será el siguiente?
+Nadie en la carretera, pero hay mucho de qué hablar.
+El tramo está vacío, pero la clasificación cuenta una historia.
+En algún sitio alguien se está poniendo el casco, seguro.
+
+## studio_top | lead | normal
+Veamos la clasificación tal como está.
+Aquí está la clasificación. ¿Quién manda hoy?
+Echemos un vistazo a los tiempos hasta ahora.
+Así está la daily en este momento.
+La clasificación, pues. Tiempos muy rápidos arriba.
+Veamos la parte alta.
+La clasificación de hoy. Ya hay muchas pasadas rápidas.
+Veamos quién lidera la daily.
+El primer puesto, todos lo quieren.
+Un vistazo a la tabla. Las diferencias cuentan una historia.
+Los tiempos hasta ahora. ¿Alguien puede batir al líder?
+La clasificación. Está ajustada en algunos puntos.
+El líder ha puesto una referencia de verdad.
+Aquí está cada uno. Diferencias pequeñas, egos grandes.
+
+## studio_lines | lead | normal
+Veamos dónde se gana esta daily.
+Aquí hay un sector donde los mejores marcan la diferencia.
+Esta parte del tramo separa a los rápidos de los muy rápidos.
+Comparemos a los líderes en este tramo.
+Aquí se gana tiempo, y se pierde.
+Creo que en este trozo de carretera se decide la daily.
+Miren las trazadas en este sector. Fascinante.
+Trazadas distintas, tiempos distintos. Miren esto.
+Este sector ya ha pillado a algunos.
+Este es el sector clave de hoy.
+
+## studio_sectors | lead | normal
+Veamos los sectores. ¿Quién es el más rápido, y dónde?
+Los mejores tiempos por sector de hoy.
+Los sectores nos dicen dónde es fuerte cada uno.
+Dividamos el tramo en sectores. Números interesantes.
+Los tiempos por sector. Nadie es el más rápido en todos.
+Un vistazo a los tiempos por sector. Alguna sorpresa.
+Los mejores tiempos de cada sector. Júntenlos y tienen una pasada monstruosa.
+Sector a sector, esta es la historia de la daily.
+Los tiempos por sector muestran dónde muerde de verdad el tramo.
+
+## studio_stage | lead | normal
+Echemos un vistazo al tramo de hoy.
+Aquí está el tramo. Un examen de verdad.
+Un vistazo rápido al perfil del tramo.
+Aquí estamos hoy. Un gran trozo de carretera.
+El reto de hoy. El coche, las condiciones, y la propia carretera.
+El tramo, pues. Tiene mucha variedad.
+Veamos lo que les espera a los equipos.
+Aquí está el mapa. Miren cuántas curvas.
+El tramo de hoy, en todo su esplendor.
+Aquí está el tramo. Conocerlo, respetarlo, atacarlo.
+
+## colour_studio | colour | normal
+El tiempo del líder parece sólido, pero yo no diría que está a salvo.
+Cuando las diferencias son tan pequeñas, cada curva cuenta.
+Siempre hay alguna sorpresa en la clasificación al final del día.
+Me encantaría ver a alguien atacar de verdad ese mejor tiempo.
+Los más rápidos son los que cometen menos errores pequeños.
+Miren las diferencias. Décimas, no segundos, arriba del todo.
+Basta una gran pasada para darle la vuelta a la clasificación.
+Hay tiempos excelentes ahí arriba. Difíciles de batir.
+Todo depende de una sola pasada. Esa es la belleza de la daily.
+Creo que el mejor tiempo se puede batir, si alguien tiene valor.
+La regularidad da un buen tiempo. El valor da el mejor tiempo.
+La clasificación nunca miente. Por eso es tan cruel.
+Está ajustado. Muy ajustado. Precioso de ver.
+Les sorprendería cuánto tiempo se esconde en las frenadas.
+Una pasada limpia vale más que una heroica con un error dentro.
+Todavía hay tiempo para que alguien lo revolucione todo.
+Yo vigilaría a los últimos en salir. Han visto todos los tiempos.
+Cada daily tiene su historia, y esta es buena.
+Al top tres no los separa casi nada.
+Llevo mucho tiempo con esto, y nunca deja de emocionarme.
+Curiosa, la daily. Mañana empieza todo de nuevo.
+Los buenos pilotos lo hacen parecer fácil. No lo es.
+Si yo condujera, hoy estaría muy contenta con un top diez.
+
+## colour_intro | colour | normal
+Es un tramo que premia el ritmo. Clava las primeras curvas y todo fluye.
+Yo tendría cuidado al principio. Es más cerrado de lo que parece.
+La superficie cambia un poco a lo largo del tramo. Ojo al agarre.
+Aquí hay que tener paciencia. El tiempo se gana en las partes rápidas.
+Creo que el coche se adapta bien a este tramo. Debería ir rápido.
+Los más rápidos serán los valientes en los cambios de rasante.
+Es lo bastante largo como para que la concentración cuente.
+Hay un par de cruces traicioneros donde es fácil equivocarse.
+Creo que la daily se gana en la segunda mitad.
+Limpios en lo lento, y dejarlo correr en lo rápido.
+Es un tramo precioso, pero muerde si te pones avaricioso.
+Las frenadas son delicadas. Muchos cambios de peralte.
+He visto este tramo pillar a pilotos muy buenos.
+Compromiso y precisión. Es lo que pide este tramo.
+No se pasen al principio. El tramo es más largo de lo que parece.
+Es un tramo con carácter. Uno de mis favoritos.

@@ -1,0 +1,136 @@
+# Gritos y risas, bienvenidas de temporada y la despedida al salir de WATCH. Tristán (lead), Ximena (colour).
+
+## scream_bad | lead | scream
+¡OHHHH NO!
+¡UOH UOH UOH!
+¡NO! ¡NO NO NO!
+¡OHHH! ¡MADRE MÍA!
+¡AAAH! ¡OH NO!
+¡OHHHHH!
+¡OH NO NO NO NO!
+¡UOH! ¡CUIDADO!
+¡PERO NO!
+¡¿QUÉ?! ¡NO!
+¡AY AY AY!
+¡OHHH, ESTO NO PINTA BIEN!
+¡NOOOO!
+¡OH! ¡OH! ¡OH!
+
+## scream_bad | colour | scream
+¡OH NO!
+¡DIOS MÍO! ¡NO!
+¡NO, NO, NO!
+¡OHHH! ¡No puedo mirar!
+¡AAAH!
+¡AY, AY, AY, AY!
+¡UOH! ¡OH NO!
+¡NO, POR FAVOR!
+¡OH! ¡PERO NO!
+
+## scream_good | lead | scream
+¡SÍ! ¡SÍ! ¡SÍ!
+¡OHHH, QUÉ TIEMPO!
+¡INCREÍBLE!
+¡OH! ¡MIREN ESTO!
+¡UUUUUH!
+¡VAMOS!
+¡¿PERO ESTO QUÉ ES?!
+¡MADRE MÍA!
+¡GUAU! ¡GUAU! ¡GUAU!
+¡FANTÁSTICO!
+¡OH, SÍ!
+¡QUÉ PASADA!
+
+## scream_good | colour | scream
+¡SÍ! ¡SÍ!
+¡OH, GUAU!
+¡VAMOS, VAMOS!
+¡DIOS MÍO!
+¡BRAVO! ¡BRAVO!
+¡GUAU!
+¡QUÉ TIEMPO!
+¡ES MÁGICO!
+
+## scream_air | lead | scream
+¡UOH! ¡MIREN ESE SALTO!
+¡Y DESPEGA!
+¡YUJUUU!
+¡VAN VOLANDO!
+¡OHHH! ¡GRAN SALTO!
+¡EN EL AIRE!
+¡ALLÁ VA!
+¡UOOOOH!
+
+## scream_air | colour | scream
+¡YUJU!
+¡OH, MIREN ESO!
+¡Y HOP!
+¡OOOH! ¡EN EL AIRE!
+
+## laugh_lead | lead | laugh
+¡Ja ja ja!
+¡Ja ja ja ja!
+Ja ja ja, madre mía.
+¡Ja! Ja ja ja, qué buena.
+¡Ja ja ja ja! ¡Para!
+Je je. ¡Ja ja ja!
+¡Ja ja ja! Ay, me encanta.
+¡Ja ja! Ay, caramba.
+Ja ja ja, Dios mío.
+¡Ja ja ja! Un clásico.
+¡Ja ja ja! Ay, esto no tiene precio.
+¡Ja ja ja! Me vas a matar, Ximena.
+¡Ja ja ja! Ay, lo necesitaba.
+
+## laugh_colour | colour | laugh
+¡Ja ja ja!
+¡Ja ja ja ja!
+Ja ja ja, madre mía.
+¡Ja! Ay, qué genial.
+Ja ja ja, ¡para, Tristán!
+Ji ji ji. ¡Ja ja ja!
+¡Ja ja ja! Ay, no puedo más.
+¡Ja ja! Ay, pobrecitos.
+Ja ja ja, Dios mío.
+¡Ja ja ja! No tiene precio.
+¡Ja ja ja! Eres terrible, Tristán.
+¡Ja ja! Ay, Tristán.
+¡Ja ja ja! Se me saltan las lágrimas.
+
+## welcome_christmas | lead | high
+¡Feliz Navidad a todos, y bienvenidos a ACR Daily! Soy Tristán, y a mi lado, con un jersey muy navideño, Ximena.
+¡Felices fiestas y bienvenidos a ACR Daily! Soy Tristán, Ximena está aquí, y Papá Noel está mirando los parciales.
+¡Jo jo jo! Bienvenidos a ACR Daily. Soy Tristán, y a mi lado, con un trozo de turrón en la mano, Ximena.
+¡Bienvenidos a un ACR Daily muy navideño! Soy Tristán, con Ximena. El árbol está decorado, el tramo está abierto.
+¡Feliz Navidad desde la cabina! Soy Tristán, ella es Ximena, y hoy solo los coches pueden derrapar.
+Bienvenidos a ACR Daily. Soy Tristán, y Ximena está a mi lado con cuernos de reno. No es broma.
+
+## welcome_newyear | lead | high
+¡Feliz año nuevo, y bienvenidos a ACR Daily! Soy Tristán, y a mi lado, como siempre, Ximena.
+¡Año nuevo, tramo nuevo! Bienvenidos a ACR Daily. Soy Tristán, con Ximena.
+¡Feliz año a todos! Soy Tristán, Ximena está aquí, y nuestro propósito es más rally.
+Año nuevo, mismo crono. Bienvenidos a ACR Daily. Soy Tristán, con Ximena.
+
+## welcome_halloween | lead | high
+¡Feliz Halloween, y bienvenidos a un ACR Daily de miedo! Soy Tristán, y a mi lado, Ximena.
+¡Bienvenidos a ACR Daily, si se atreven! Soy Tristán, y Ximena está aquí, disfrazada de cronómetro aterrador.
+¡Truco o trato! Bienvenidos a ACR Daily. Soy Tristán, con Ximena. Espero que no haya sustos ahí fuera.
+
+## signoff | lead | normal
+Esto es todo por nuestra parte. Soy Tristán, ella es Ximena, ¡nos vemos en los tramos!
+Y se acabó desde la cabina. Gracias por vernos, amigos.
+Esto es todo por hoy. Ximena y yo nos despedimos, y prudencia en la carretera.
+Gracias por quedarse con nosotros. Soy Tristán, ella era Ximena, y nos vemos la próxima vez.
+Fin de la emisión. ¡Nos vemos mañana en una nueva daily!
+Esto es todo por nuestra parte. ¡Gracias por vernos!
+Es hora de irse. Gracias por su compañía, amigos.
+Esto ha sido ACR Daily. ¡No se salgan de la carretera!
+
+## signoff_reply | colour | normal
+¡Adiós a todos!
+¡Chao! Prudencia en la carretera.
+¡Hasta muy pronto!
+Adiós. ¡No se salgan de la carretera!
+Gracias por vernos. ¡Adiós!
+¡Cuídense mucho!
+¡Adiós! Y Tristán, friega tu taza.

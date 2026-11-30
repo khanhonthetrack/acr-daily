@@ -1,0 +1,132 @@
+# Más frases de las que más se oyen, para que una larga tarde de WATCH no repita siempre las mismas.
+
+## filler_drive | lead | normal
+Están pasando por el ojo de una aguja.
+Gran compromiso en ese cambio de rasante.
+El coche trabaja duro, y el equipo también.
+Miren esa trazada. De manual.
+Preciso. Muy preciso.
+La carretera se estrecha aquí. Con calma.
+Un cambio de dirección rápido, y perfectamente resuelto.
+Una frenada perfectamente medida.
+Están bailando con el límite.
+Levantan un poco, y otra vez a fondo.
+El coche flota sobre los baches.
+El ritmo no afloja.
+Desde aquí parece fluido. Ahí dentro habrá mucho trabajo.
+Justo en el límite del agarre.
+Leen la carretera de maravilla.
+Valientes en la izquierda rápida.
+Lo están dando todo.
+Un derrape mantenido en la curva larga.
+Las notas del copiloto tienen que ser perfectas.
+No ceden ni un centímetro.
+
+## colour_chat | colour | normal
+Lo que la gente no ve es lo cansados que acaban los brazos tras un tramo largo.
+En un coche de rally siempre vas un poco de lado. La cuestión es cuánto.
+Un copiloto me dijo una vez: si ves la curva, ya llegas tarde.
+Las mejores pasadas se sienten lentas desde dentro.
+¿Saben qué gana rallyes? No cometer dos veces el mismo error.
+Qué curioso. Cuanto más rápido vas, más tranquilo tienes que estar.
+Cuando todo sale bien, ni te acuerdas de haber conducido el tramo.
+La fortaleza mental cuenta tanto como la conducción en este deporte.
+El cronómetro es el juez más honesto del deporte.
+Cada tramo tiene su carácter. Este es un poco gruñón.
+Se subestima cuánto se usan los oídos en un coche de rally.
+Cantaba en el coche para estar relajada. Mi copiloto lo odiaba.
+El compromiso no se puede fingir. El crono lo ve todo.
+Si te pasas, el coche te avisa. Normalmente con un seto.
+¿La diferencia entre una buena pasada y una gran pasada? Unas tres curvas.
+Nunca se fíen de un charco en un tramo. Nunca.
+Un piloto valiente sabe cuándo levantar el pie. Eso es valentía de verdad.
+El ruido de las piedras en los bajos. Música para un aficionado al rally.
+Si piensas en la clasificación durante el tramo, ya vas más lento.
+El rally es caos controlado. El énfasis está en controlado.
+Diría que la mitad del rally está en la cabeza.
+Eso es lo que me encanta de la daily. Cualquiera puede ser un héroe, durante un tramo.
+
+## switch_car | lead | normal
+Otro coche para ver ahora.
+Cambiamos y nos unimos a este equipo.
+Vamos a esta pasada, va bien encaminada.
+Pasemos a saludar a este equipo.
+Y ahora, veamos otro.
+
+## launch | lead | high
+¡Y salen en una nube de polvo!
+¡Fuera de la línea y volando!
+¡Sale como un cohete!
+¡Salida limpia, sin un fallo!
+¡Y allá van hacia la primera curva!
+
+## split_fastest_small | lead | high
+¡Un pelín por delante en el parcial!
+¡Verde, el tiempo del líder tiembla!
+¡En el lado bueno del crono!
+¡Verde en la pantalla!
+
+## split_close | lead | high
+¡Casi nada en el parcial!
+¡Tan cerca que es casi verde!
+¡Solo unas décimas!
+¡Apenas en rojo! ¡A seguir apretando!
+
+## split_down_small | lead | normal
+Dos segundos por detrás, pero sigue siendo una buena pasada.
+Ligeramente por detrás. Nada preocupante todavía.
+Un poco de rojo. Queda mucho tramo.
+Por detrás, pero bien colocados.
+
+## split_down_med | lead | normal
+Unos segundos perdidos en el parcial.
+No es un gran parcial. Segundos perdidos.
+Se escapa un poco.
+Unos segundos por detrás. ¿Hay margen para volver?
+
+## finish_fastest | lead | peak
+¡Lo han hecho! ¡En cabeza!
+¡El mejor tiempo del día! ¡Conducción sensacional!
+¡Los más rápidos de todos! ¡Qué tramo!
+¡Mejor tiempo! ¡Una pasada para el recuerdo!
+
+## finish_podium | lead | high
+¡Un tiempo de top tres! ¡Muy bonito!
+¡En el podio hoy! ¡Bien conducido!
+¡Un puesto en el podio! ¡Habrá sonrisas!
+
+## finish_top10 | lead | normal
+Un tiempo de top diez. Lo aceptarán.
+Top diez en la clasificación. Bien conducido.
+¡Top diez! Una pasada para estar contentos.
+
+## finish_mid | lead | normal
+Cruzan la meta. Algo sólido.
+Cruzan la meta, con el coche entero.
+En casa. Mitad de clasificación.
+
+## stop | lead | peak
+¡Oh, se paran en el tramo!
+¡Oh no, el coche ya no se mueve!
+¡Oh! ¡Atascados en pleno tramo!
+
+## moving_again | lead | high
+¡Se mueven de nuevo!
+¡Siguen! ¡No se rinden!
+¡De vuelta en acción! ¡Vamos!
+
+## waiting | lead | calm
+Nadie en el tramo ahora. Volvemos enseguida con el siguiente coche.
+Ahora no conduce nadie, pero siempre aparece alguien.
+El tramo descansa un momento. No por mucho tiempo, creo.
+Un momento de paz en el tramo.
+
+## colour_studio | colour | normal
+Me gustaría saber qué ha desayunado el líder. Ese tiempo es una locura.
+Miren las diferencias. Alguien ha encontrado un secreto en la parte central.
+Las mejores pasadas de hoy tienen algo en común: ningún error grande.
+Esos tiempos de cabeza no son suerte. Es compromiso puro.
+La daily siempre guarda alguna sorpresa.
+La clasificación parece estable, pero la he visto cambiar en un instante.
+Me encanta mirar estos números. Cada décima cuenta una historia.
+La regularidad está infravalorada. Una buena pasada sin errores llega lejos.

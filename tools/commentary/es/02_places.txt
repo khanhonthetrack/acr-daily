@@ -1,0 +1,195 @@
+# Dónde, sobre qué, con qué tiempo: una vez después de la bienvenida.
+
+## loc_montecarlo | lead | normal
+Estamos en las montañas sobre Montecarlo, y estas carreteras han visto pasar leyendas.
+¡Montecarlo! Horquillas, precipicios y muy poco margen de error.
+El Monte. Carreteras estrechas, barrancos y curvas que no se acaban nunca.
+Bienvenidos a los Alpes Marítimos. Los tramos de Montecarlo son el folclore del rally.
+Hoy toca Montecarlo. Glamour en el puerto, terror en la montaña.
+Carreteras míticas sobre Mónaco. Revueltas, técnicas y totalmente implacables.
+La tierra del {Col de Turini|fr-FR:Col de Turini}. Si estos muros hablaran, gritarían.
+Montecarlo, pues. Un error aquí y admiras las vistas desde muy, muy abajo.
+El Monte hoy. Los guardarraíles cerca, los barrancos profundos, y el crono sin piedad.
+
+## loc_sweden | lead | normal
+¡Suecia! Muros de nieve, tierra helada y velocidades increíbles.
+Hoy toca Suecia. Apoyarse en los muros de nieve, pero no demasiado.
+Bienvenidos a los bosques helados de Suecia. Rally de invierno de verdad.
+Suecia, donde los muros de nieve son tus amigos, hasta que dejan de serlo.
+Estamos en Suecia. Neumáticos de clavos, aire helado y a fondo entre los árboles.
+Los bosques suecos hoy. Rápido, frío, y precioso.
+¡Suecia! Aquí el agarre es un rumor. Los valientes van a volar.
+Bienvenidos a Suecia, uno de los rallyes más rápidos que existen. ¡No parpadeen!
+
+## loc_wales | lead | normal
+¡Gales! Bosques, barro y las mejores pistas de tierra del mundo.
+Bienvenidos a los bosques galeses. Rally británico clásico, y probablemente algo mojado.
+Hoy toca Gales. Rápido, fluido, y los árboles están muy, muy cerca.
+Estamos en Gales. Estos tramos son un paso obligado para cualquier piloto de rally.
+Rally de los de antes en los bosques de Gales. Casi se huelen los pinos.
+¡Gales! Cambios de rasante ciegos, y árboles muy pacientes.
+Tramos galeses hoy. Si no está lloviendo, está a punto.
+
+## loc_greece | lead | normal
+¡Grecia! Piedras, calor y polvo. La Acrópolis del rally.
+Bienvenidos a Grecia. Estas pistas de montaña encuentran cualquier punto débil.
+Hoy toca Grecia. Pedregoso, duro, implacable. Tramos rompecoches.
+Estamos en las montañas griegas. Calor, piedras y paisajes espectaculares.
+Grecia, donde las piedras cortan y las pistas son duras. Hay que cuidar el coche.
+Tierra griega hoy. Polvorienta, pedregosa y maravillosamente clásica.
+Esto es Grecia. Cuiden el coche, porque las rocas no lo van a hacer.
+
+## loc_alsace | lead | normal
+¡Hoy Alsacia! Viñedos, pueblos y asfalto con mucho agarre.
+Bienvenidos a Alsacia. Carreteras estrechas, curvas rápidas y algún piano traicionero.
+Esto es Alsacia. El rally de asfalto en su versión más técnica.
+Estamos en Alsacia. Paisaje precioso, muy poco espacio. Pisas mal un piano y se acabó.
+Bienvenidos a Alsacia, donde la precisión lo es todo y los muros no perdonan.
+Bienvenidos a los Vosgos, en Alsacia. Rápido, revirado y absolutamente fascinante.
+
+## loc_london | lead | high
+¡Londres! Rally por las calles de la capital. ¿Quién lo iba a decir?
+Hoy estamos en Londres. Pasando por los monumentos a una velocidad ridícula.
+¡Es Londres! Vallas, bordillos y algunos edificios bastante famosos.
+Bienvenidos a la ciudad. El rally de Londres, donde el turismo se hace muy, muy rápido.
+Rally en el corazón de Londres. Los turistas nunca han visto nada igual.
+
+## loc_portugal | lead | normal
+¡Portugal! {Lousã|pt-PT:Lousã}, los bosques y las colinas. El corazón del rally.
+Bienvenidos a Portugal. Estas colinas han visto algunos de los mejores rallyes de la historia.
+Hoy toca {Lousã|pt-PT:Lousã}, en Portugal. Rápido, revirado, y al público le encantaría.
+Estamos en las colinas portuguesas. Tierra de rally de verdad.
+
+## loc_generic | lead | normal
+Qué sitio para hacer rally. Veamos cómo se desenvuelven los equipos.
+Un gran tramo hoy. Rápido, técnico y lleno de sorpresas.
+Este tramo tiene de todo. Partes rápidas, partes lentas, y partes que dan miedo.
+Un tramo de rally de verdad hoy. En estas carreteras no hay donde esconderse.
+Un tramo que premia el ritmo. Cuando encuentras el flujo, es magia.
+En el mapa, el tramo de hoy parece inofensivo. Créanme, no lo es.
+Un buen tramo para la daily. Lo bastante corto para atacar, lo bastante largo para equivocarse.
+
+## surf_gravel | colour | normal
+Hoy es tierra, así que el agarre cambia todo el rato. Hay que leer la carretera.
+Grava suelta ahí fuera. Los primeros coches barren, pero sigue resbalando.
+Tierra, así que esperen mucho derrape. Pero no demasiado.
+En tierra hay que tener paciencia con el acelerador. Si patinan las ruedas, no avanzas.
+Los tramos de tierra van de fluidez. Girar el coche pronto y llevar la velocidad.
+Superficie suelta hoy. Las frenadas llegan antes de lo que uno cree.
+En tierra, la trazada lo es todo. Encuentra la parte limpia y quédate ahí.
+Un día de tierra. Se puede derrapar, pero cada derrape cuesta un poco de tiempo.
+
+## surf_tarmac | colour | normal
+Es asfalto, así que velocidades altas y márgenes mínimos.
+Asfalto hoy. Agarre, agarre y más agarre, hasta que de repente no hay.
+En asfalto todo es precisión. Hay que pisar el vértice cada vez.
+Los tramos de asfalto castigan los pequeños errores. Una rueda fuera y estás en el paisaje.
+Es asfalto. Cuidado con la grava que sacan a la carretera los que cortan curvas.
+En asfalto el tiempo está en la frenada. Tarde y fuerte, pero no demasiado tarde.
+En asfalto el coche parece pegado a la carretera. Justo entonces muerde.
+En asfalto cada décima cuenta. Aquí no se puede esconder un error.
+
+## surf_snow | colour | normal
+Nieve y hielo hoy. Clavos puestos, y a agarrarse.
+Un tramo de nieve. Usa los muros de nieve, pero no te fíes de ellos.
+En nieve siempre se desliza un poco. El truco es deslizar en la dirección correcta.
+Nieve hoy. El agarre va y viene, hacen falta manos suaves.
+Hielo y nieve. Un movimiento en falso y eres un pasajero.
+Rally de invierno. Precioso de ver, aterrador de conducir.
+En nieve la inercia lo es todo. Si la pierdes, no la recuperas.
+
+## wx_rain | colour | normal
+Está mojado ahí fuera. El agarre va a valer oro.
+Lluvia hoy, así que prudencia. El aquaplaning es un riesgo real.
+Llueve. Menos visibilidad, menos agarre, más nervios.
+Carreteras mojadas. Todo pasa un poco más lento, y mucho más de repente.
+En mojado la suavidad lo es todo. Cualquier gesto brusco y estás fuera.
+Tiempo húmedo. Las frenadas llegan mucho antes, y los errores también.
+
+## wx_fog | colour | normal
+Niebla hoy. Las notas del copiloto valen su peso en oro.
+Hay niebla. No se ven las curvas, hay que confiar en las notas.
+Niebla en el tramo. Meterse en una pared blanca a ciento cincuenta por hora. Encantador.
+Niebla espesa hoy. Aquí los valientes y los ciegos se acercan peligrosamente.
+La niebla. Las curvas se oyen antes de verse.
+
+## wx_snow | colour | normal
+Está nevando en el tramo. El agarre cambiará en cada kilómetro.
+Nieve cayendo hoy. Menos visibilidad, y la carretera cada vez más blanca.
+Está nevando. Precioso de ver, mucho trabajo al volante.
+Nieva. Los equipos tendrán que tener paciencia, mucha paciencia.
+
+## wx_clear | colour | normal
+Cielo despejado hoy. Condiciones perfectas, así que sin excusas.
+Un tiempo ideal. Seco y despejado, los equipos pueden apretar de verdad.
+Condiciones despejadas. Buen agarre, los tiempos serán rápidos.
+Buenas condiciones hoy. Si vas lento, no puedes culpar al tiempo.
+
+## wx_cloud | colour | normal
+Un poco gris y nublado hoy, pero la carretera debería ser constante.
+Cielo nublado sobre el tramo. Buenas condiciones, nada dramático.
+Cubierto. No es bonito, pero es perfecto para ir a fondo.
+Cielo gris, pero carretera seca. Los equipos no se van a quejar.
+Algunas nubes. La luz es plana, los cambios de rasante cuestan de leer.
+
+## tod_night | colour | normal
+Es un tramo nocturno. Los faros encendidos, y las curvas salen de la oscuridad.
+¡Rally de noche! No hay nada igual. El mundo se reduce al haz de los faros.
+De noche no se ve el paisaje, y seguramente es mejor así.
+Un tramo nocturno hoy. La voz del copiloto se convierte en tus ojos.
+Noche en el tramo. En la oscuridad todo parece más rápido, porque lo es.
+
+## tod_dusk | colour | normal
+Está atardeciendo. Esta luz que se apaga lo hace todo más difícil de leer.
+La hora dorada en el tramo, pero ese sol bajo puede deslumbrar a los pilotos.
+Se va la luz. El atardecer es el momento más difícil para calcular distancias.
+Al final del día las sombras son largas. Precioso, pero traicionero.
+
+## tod_morning | colour | normal
+Una salida temprana hoy. Neumáticos fríos, carretera fría, pero el corazón caliente.
+Mañana en el tramo. Puede que la carretera aún esté húmeda de rocío.
+A primera hora el agarre puede ser bajo hasta que todo se caliente.
+Rally por la mañana temprano. Aire fresco y a fondo.
+Recién empezado el día. Espero que todos hayan desayunado.
+
+## car_groupb | colour | high
+Un Grupo B hoy. Monstruos. Auténticos monstruos.
+¡Un Grupo B! Tracción total, una potencia enorme y casi ningún freno.
+La era del Grupo B, los coches más locos que ha visto el rally. Solo para valientes.
+Grupo B hoy. Estos coches escupen llamas y rompen corazones.
+Agárrense, es Grupo B. Potencia por todas partes, agarre por ninguna.
+Un Grupo B. El retraso del turbo, y luego un golpe como un tren de mercancías.
+
+## car_wrc | colour | normal
+World Rally Cars hoy. Mucho agarre, rápidos, y todo activo.
+Un WRC. Sofisticado, rápido y muy noble, hasta que deja de serlo.
+La era WRC. Turbo, tracción total y una aerodinámica enorme. Muy, muy rápido.
+Estos World Rally Cars son otra cosa. El agarre es asombroso.
+
+## car_rally2 | colour | normal
+Rally2 hoy. Moderno, equilibrado y muy rápido. El caballo de batalla del rally.
+Un Rally2. No es el más potente, pero está maravillosamente equilibrado.
+Con estos coches todo va de velocidad de paso por curva.
+La categoría Rally2, donde los mejores jóvenes se demuestran.
+Estos Rally2 son fantásticos. Tracción total, caja secuencial, pura diversión.
+
+## car_rally4 | colour | normal
+Tracción delantera hoy, en un Rally4. La inercia lo es todo.
+Un Rally4. Poca potencia, así que no puedes regalar ni un metro de velocidad.
+Tracción delantera, frenada con el pie izquierdo y mucho compromiso.
+Estos Rally4 premian la conducción limpia. Cada kilómetro por hora cuenta.
+Un Rally4 hoy. Pequeño, ágil y muy divertido.
+
+## car_groupa | colour | normal
+Un Grupo A hoy. La época dorada del rally de tracción total.
+Un Grupo A. Son las leyendas de los noventa.
+Grupo A, auténticos héroes del rally. Turbo, tracción total y mucho carácter.
+Estos Grupo A son iconos. Rápidos, crudos y muy, muy ruidosos.
+Si creciste en los noventa, esto es el sueño.
+
+## car_classic | colour | normal
+Un clásico hoy. Sin ayudas, sin trucos. Conducción pura.
+Mecánica de las de antes. Propulsión trasera y mucho contravolante.
+Un coche histórico. Poco agarre, poca potencia, mucho talento.
+Estos clásicos son delicados. Hay que llevarlos con la punta de los dedos.
+Estos coches no se conducen, se convencen.

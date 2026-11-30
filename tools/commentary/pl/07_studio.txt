@@ -1,0 +1,128 @@
+# Między autami: strony studia, czekanie, TV przechodzi na drugą daily, spokojne chwile.
+
+## tv_move | lead | normal
+Nikogo tu na odcinku, więc przenosimy się na drugą daily.
+Zrobiło się tu spokojnie. Poszukajmy akcji na drugim odcinku.
+Tu na razie nic się nie dzieje, przenosimy się na drugą daily.
+Zostawmy ten na chwilę. Na drugim odcinku ktoś jedzie.
+Zmiana scenerii. Na drugą daily.
+Spokojnie tutaj, ale na drugim jest auto. Jedziemy!
+Przenosimy się na drugą daily. Tam jest akcja.
+Nikt tu nie jedzie. Zobaczmy drugi odcinek.
+Odcinek ucichł, poszukajmy kogoś, kto jedzie.
+Na drugą daily! Zostańcie z nami.
+Tu cisza. Tam, gdzie akcja.
+Zobaczmy, co się dzieje na drugim odcinku.
+
+## waiting | lead | calm
+Czekamy na następne auto.
+Nikogo na odcinku w tej chwili. Spójrzmy na czasy.
+Mała przerwa. Następna załoga nie może być daleko.
+Odcinek jest spokojny, ale to nie potrwa długo.
+Żadnego auta na odcinku. Podsumujmy.
+Spokojna chwila. Czas na kawę.
+Nikt teraz nie jedzie. Ktoś zaraz się pojawi.
+Spokojnie tam. Cisza przed następną burzą.
+Czekamy na kolejnego odważnego.
+Droga pusta. Sędziowie mogą rozprostować nogi.
+Jesteśmy między dwoma autami.
+Mała przerwa dla nas.
+Spokojna chwila. Rzućmy okiem na klasyfikację.
+Odcinek wolny. Kto następny?
+Nikogo na drodze, ale jest o czym mówić.
+Odcinek jest pusty, ale klasyfikacja opowiada historię.
+Gdzieś ktoś właśnie zakłada kask, jestem pewien.
+
+## studio_top | lead | normal
+Spójrzmy na klasyfikację, tak jak wygląda teraz.
+Oto klasyfikacja. Kto dziś prowadzi?
+Spójrzmy na dotychczasowe czasy.
+Tak wygląda daily w tej chwili.
+Klasyfikacja. Bardzo szybkie czasy na górze.
+Spójrzmy na czołówkę.
+Dzisiejsza klasyfikacja. Już sporo szybkich przejazdów.
+Zobaczmy, kto prowadzi w daily.
+Pierwsze miejsce, każdy chce.
+Rzut oka na tablicę. Różnice opowiadają historię.
+Czasy do tej pory. Czy ktoś pobije lidera?
+Klasyfikacja. Miejscami jest ciasno.
+Lider postawił prawdziwą poprzeczkę.
+Oto gdzie jest każdy. Małe różnice, duże ego.
+
+## studio_lines | lead | normal
+Zobaczmy, gdzie wygrywa się tę daily.
+Oto fragment, gdzie najlepsi naprawdę robią różnicę.
+Ta część odcinka oddziela szybkich od bardzo szybkich.
+Porównajmy liderów na tym fragmencie.
+Tu się zyskuje czas, i traci.
+Myślę, że na tym kawałku drogi rozstrzyga się daily.
+Spójrzcie na tory jazdy w tym fragmencie. Fascynujące.
+Różne tory, różne czasy. Spójrzcie.
+Ten fragment już kilku złapał.
+To kluczowy fragment dnia.
+
+## studio_sectors | lead | normal
+Spójrzmy na sektory. Kto jest najszybszy, i gdzie?
+Najlepsze czasy sektorów dzisiaj.
+Sektory mówią, gdzie każdy jest mocny.
+Podzielmy odcinek na sektory. Ciekawe liczby.
+Czasy sektorów. Nikt nie jest najszybszy wszędzie.
+Rzut oka na czasy sektorów. Kilka niespodzianek.
+Najlepsze czasy każdego sektora. Złóżcie je razem, i macie potworny przejazd.
+Sektor po sektorze, oto historia daily.
+Czasy sektorów pokazują, gdzie odcinek naprawdę gryzie.
+
+## studio_stage | lead | normal
+Spójrzmy na dzisiejszy odcinek.
+Oto odcinek. Prawdziwy test.
+Szybki rzut oka na profil odcinka.
+Tu jesteśmy dzisiaj. Świetny kawałek drogi.
+Dzisiejsze wyzwanie. Auto, warunki, i sama droga.
+Odcinek. Dużo różnorodności.
+Zobaczmy, co czeka załogi.
+Oto mapa. Spójrzcie na te wszystkie zakręty.
+Dzisiejszy odcinek, w całej okazałości.
+Oto odcinek. Poznać, szanować, atakować.
+
+## colour_studio | colour | normal
+Czas lidera wygląda mocno, ale nie powiedziałabym, że jest bezpieczny.
+Kiedy różnice są tak małe, liczy się każdy zakręt.
+Pod koniec dnia w klasyfikacji zawsze są niespodzianki.
+Chciałabym zobaczyć, jak ktoś naprawdę atakuje ten najlepszy czas.
+Najszybsi to ci, którzy popełniają najmniej drobnych błędów.
+Spójrzcie na różnice. Dziesiąte, nie sekundy, na samej górze.
+Wystarczy jeden świetny przejazd, żeby wywrócić klasyfikację.
+Są tam świetne czasy. Trudne do pobicia.
+Wszystko zależy od jednego przejazdu. To jest piękno daily.
+Myślę, że najlepszy czas da się pobić, jeśli ktoś ma odwagę.
+Regularność daje dobry czas. Odwaga daje najlepszy czas.
+Klasyfikacja nigdy nie kłamie. Dlatego jest taka okrutna.
+Jest ciasno. Naprawdę ciasno. Świetnie się ogląda.
+Zdziwilibyście się, ile czasu kryje się w hamowaniach.
+Czysty przejazd jest wart więcej niż heroiczny z błędem.
+Jest jeszcze czas, żeby ktoś wszystko wywrócił.
+Uważałabym na tych, co startują na końcu. Widzieli wszystkie czasy.
+Każda daily ma swoją historię, a ta jest dobra.
+Pierwszą trójkę dzieli prawie nic.
+Robię to od dawna, i nigdy nie przestaje ekscytować.
+Zabawna rzecz, ta daily. Jutro wszystko od nowa.
+Dobrzy kierowcy sprawiają, że wygląda to łatwo. Nie jest.
+Gdybym ja jechała, byłabym dziś bardzo zadowolona z pierwszej dziesiątki.
+
+## colour_intro | colour | normal
+To odcinek, który nagradza rytm. Trafisz pierwsze zakręty, i wszystko płynie.
+Uważałabym na początku. Jest ciaśniej, niż się wydaje.
+Nawierzchnia trochę się zmienia na odcinku. Uwaga na przyczepność.
+Tu trzeba cierpliwości. Czas zyskuje się na szybkich fragmentach.
+Myślę, że auto dobrze pasuje do tego odcinka. Powinno być szybko.
+Najszybsi będą ci, którzy są odważni na hopach.
+Jest wystarczająco długi, żeby koncentracja miała znaczenie.
+Jest kilka podchwytliwych skrzyżowań, gdzie łatwo się pomylić.
+Myślę, że daily wygrywa się w drugiej połowie.
+Czysto w wolnych, a w szybkich puścić.
+Piękny odcinek, ale gryzie, jeśli zrobisz się zachłanny.
+Hamowania są podchwytliwe. Dużo zmian przechyłu.
+Widziałam, jak ten odcinek łapał bardzo dobrych kierowców.
+Zaangażowanie i precyzja. Tego wymaga ten odcinek.
+Nie przesadzajcie na początku. Odcinek jest dłuższy, niż się wydaje.
+To odcinek z charakterem. Jeden z moich ulubionych.

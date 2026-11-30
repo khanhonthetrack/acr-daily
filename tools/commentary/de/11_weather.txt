@@ -1,0 +1,91 @@
+# Wetter und Tageszeit, eine Gruppe pro Typ, den das Spiel kennt.
+
+## wx_clear | colour | normal
+Keine Wolke am Himmel. Perfekte Sicht, und die Straße ist knochentrocken.
+Blauer Himmel über der Prüfung heute. Ein Tag zum Angreifen.
+Hell und klar. Aufpassen muss man nur auf die Sonne, die zwischen den Bäumen blitzt.
+Trocken und klar, der Grip wird ziemlich ideal sein.
+Traumhafte Bedingungen. Unter Druck steht heute nur die Uhr.
+Klares Wetter, trockene Straßen. Hier sieht man, wer wirklich schnell ist.
+
+## wx_cloud | colour | normal
+Wolkendecke über der Prüfung, aber bis jetzt bleibt es trocken.
+Grau und trüb, aber die Straße ist trocken, und das zählt.
+Dicke Wolken heute. Das Licht ist flach, die Kuppen sind schwerer einzuschätzen.
+Wolken ziehen über die Hügel. Hoffen wir, dass sie ihren Regen behalten.
+Bedeckt und kühl. Guter Grip, und keine Sonne in den Augen.
+
+## wx_fog | colour | normal
+Der Nebel hängt tief über der Prüfung. Stellenweise sieht man nur ein paar Wagenlängen weit.
+Es ist dunstig. Nach fünfzig Metern verschwinden die Bäume im Grau.
+Nebel heute. Man hört den Beifahrer mehr, als man die Straße sieht.
+Nebelschwaden kommen und gehen. Von klar zu blind in einer einzigen Kurve.
+In diesem Nebel tauchen die Bremspunkte aus dem Nichts auf.
+Stellenweise eine richtige Waschküche. Vertraut dem Aufschrieb.
+
+## wx_lightrain | colour | normal
+Ein leichter Nieselregen. Gerade genug, um die Straße schmierig zu machen.
+Es nieselt. Eigentlich das schlimmste Nass. Rutschig, sieht aber trocken aus.
+Leichter Regen heute. Der Grip kommt und geht von Kurve zu Kurve.
+Ein paar Tropfen auf der Scheibe. Die Straße fängt an zu glänzen.
+Es ist feucht da draußen. Nicht klatschnass, nur heimtückisch.
+
+## wx_rain | colour | normal
+Jetzt regnet es richtig. Stehendes Wasser, Gischt und sehr wenig Grip.
+Starker Regen auf der Prüfung. Die Pfützen können das Auto aus der Linie reißen.
+Es schüttet wie aus Kübeln. Die Scheibenwischer machen Überstunden.
+Regen, und zwar viel. Ein Tag für die Mutigen, und für die Vorsichtigen.
+In diesem Regen wird jeder Bremspunkt zur Wette.
+Nass, nass, nass. Nur sanfte Bewegungen. Eine hektische, und es geht raus.
+
+## wx_storm | colour | high
+Ein Gewitter über der Prüfung! Donner, Blitze und Sturzregen.
+Da draußen tobt ein echter Sturm. Die Sicht ist katastrophal.
+Bäche quer über der Straße, peitschender Regen. Das ist Rallye ums Überleben.
+Ein Gewitter heute! Bei dem Wetter würde ich nicht mal den Hund rausschicken, geschweige denn ein Rallyeauto.
+Donner grollt über den Hügeln. Die Fahrer haben bestimmt weiße Knöchel.
+Gewitterbedingungen. Diese Prüfung zu beenden ist schon eine Leistung.
+
+## wx_lightsnow | colour | normal
+Ein paar Flocken fallen sanft. Sehr hübsch, und sehr rutschig.
+Leichter Schneefall. Die Straße bekommt eine dünne weiße Schicht.
+Flocken im Scheinwerferlicht. Der Grip ändert sich von Minute zu Minute.
+Es schneit leicht. Noch nicht viel, aber genug, um demütig zu bleiben.
+Sanfter Schnee heute. Wunderschön anzusehen, heikel zu fahren.
+
+## wx_snow | colour | normal
+Jetzt schneit es kräftig. Die Straße verschwindet unter einer weißen Decke.
+Starker Schnee auf der Prüfung. Den Straßenrand zu finden ist schon die halbe Arbeit.
+Der Schnee fällt dicht. Die Spurrillen füllen sich vor unseren Augen.
+In diesem Schnee kann man die Straße hinter einer Kuppe komplett verlieren.
+Starke Schneefälle heute. Echte Winterrallye.
+
+## wx_blizzard | colour | high
+Da draußen ist ein Schneesturm! Man sieht kaum die Motorhaube.
+Ein echter Blizzard auf der Prüfung. Das ist Wahnsinn, herrlicher Wahnsinn.
+Der Schnee fliegt waagerecht, Sicht fast null. Nur die Mutigen, oder die Verrückten, fahren hier schnell.
+Blizzard-Bedingungen! Auf der Straße zu bleiben ist schon ein Triumph.
+Ich sehe das Auto kaum, und ich schaue auf einen Bildschirm. Wie muss das erst da drin sein?
+
+## tod_midday | colour | normal
+Mittag auf der Prüfung. Die Sonne steht hoch, die Schatten sind kurz.
+Mitten am Tag. Viel Licht, und nirgends ein Versteck.
+Hoher Mittag auf der Prüfung. Gutes Licht, gute Sicht.
+Mittagszeit. Na ja, für uns. Die Fahrer haben anderes im Kopf.
+
+## tod_afternoon | colour | normal
+Nachmittag auf der Prüfung. Die Sonne sinkt langsam hinter die Bäume.
+Mitten am Nachmittag. Die Straße hatte den ganzen Tag Zeit, sich aufzuwärmen.
+Nachmittagslicht. Vorsicht vor der tiefen Sonne in den Kurven nach Westen.
+Ein schöner Nachmittag. Die Schatten werden länger auf der Straße.
+
+## tod_evening | colour | normal
+Es ist Abend. Das Licht wird schwächer, und die Scheinwerfer gehen an.
+Es wird spät. Dunkel unter den Bäumen, noch ein bisschen Licht am Himmel.
+Eine Abendprüfung. Diese Dämmerung ist am schwersten zu lesen.
+Die Sonne geht unter. Bald machen die Scheinwerfer die ganze Arbeit.
+
+## tod_morning | colour | normal
+Früh am Morgen, vielleicht liegt in den schattigen Kurven noch etwas Reif.
+Ein frischer Morgen auf der Prüfung. Kalte Luft, kalte Reifen.
+Morgenlicht, tief und golden zwischen den Bäumen. Wunderschön, und blendend.

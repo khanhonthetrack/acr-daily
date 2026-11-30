@@ -1,0 +1,145 @@
+# Jedes Auto im Spiel und seine Geschichte (carx_<id>), und Rallyegeschichte für ruhige Momente. Nur bekannte Fakten.
+
+## carx_AlfaRomeoGTA1300 | colour | normal
+Der Alfa Romeo GTA Junior. GTA steht für Gran Turismo Alleggerita. Also erleichtert.
+Alfa baute den GTA mit Aluminiumteilen, um Gewicht zu sparen. Jedes Kilo zählt.
+Ein Doppelnocker mit eins Komma drei Litern, der endlos hochdreht. Dieser Klang ist italienische Oper.
+Der GTA war Ende der Sechziger ein Riesentöter im Tourenwagensport. Kleines Auto, riesiger Charakter.
+
+## carx_MiniCooperS1275 | colour | normal
+Der Mini Cooper S. Entworfen von Alec Issigonis, schnell gemacht von John Cooper.
+Der kleine Mini hat in den Sechzigern dreimal die Rallye Monte Carlo gewonnen. Eine echte Geschichte von David gegen Goliath.
+1966 kamen die Minis bei der Monte auf eins, zwei und drei ins Ziel und wurden dann wegen ihrer Scheinwerfer disqualifiziert. Der berühmteste Streit der Rallyegeschichte.
+Frontantrieb, winzige Räder, und er konnte Autos mit dreifacher Leistung blamieren.
+
+## carx_AlpineA110 | colour | normal
+Die Alpine A110. Gebaut in Dieppe, federleicht, mit dem Motor hinter der Hinterachse.
+1973 gewann Alpine mit diesem Auto die allererste Rallye-Weltmeisterschaft der Hersteller.
+Eine Karosserie aus Glasfaser auf einem Stahlrahmen. Sie wiegt ungefähr so viel wie ein Sofa. Na ja, fast.
+Die Berlinette gewann die Monte 1971 und noch einmal 1973. Eine französische Ikone.
+Heckmotor und ein lebhafter Charakter. Die A110 belohnt einen mutigen rechten Fuß und schnelle Hände.
+
+## carx_AudiQuattroGr4 | colour | high
+Der Audi Quattro. Das Auto, das die Rallye mit Allradantrieb für immer verändert hat.
+Als der Quattro 1980 kam, sahen alle anderen plötzlich alt aus.
+1981 gewann Michèle Mouton im Quattro in San Remo. Die erste Frau, die einen WM-Lauf gewann.
+Fünfzylinder-Turbo, permanenter Allrad und ein Klang, den man nie vergisst.
+{Hannu Mikkola|fi-FI:Hannu Mikkola} wurde 1983 im Quattro Weltmeister. Ein Auto der Legende.
+
+## carx_Fiat124Abarth | colour | normal
+Der Fiat 124 Abarth. Ein kleiner italienischer Spider, verwandelt in eine echte Rallyewaffe.
+Abarth hat den Doppelnocker getunt und ihm ein Hardtop gegeben. Heckantrieb, natürlich.
+Der 124 Abarth war Anfang der Siebziger Fiats Rallyeauto, bevor der 131 kam.
+Leicht, wendig und laut. Ein echter Held der Siebziger.
+
+## carx_Fiat131Abarth | colour | normal
+Der Fiat 131 Abarth. Sieht aus wie eine Familienlimousine und hat Fiat drei Weltmeistertitel gebracht.
+Fiat gewann die Herstellerkrone mit dem 131 in den Jahren 1977, 1978 und 1980.
+{Walter Röhrl|de-DE:Walter Röhrl} gewann 1980 im 131 Abarth den Fahrertitel.
+Unter der kantigen Form steckt ein Hecktriebler, der bei jeder Gelegenheit quer geht.
+
+## carx_LanciaFulviaHF | colour | normal
+Der Lancia Fulvia HF. Ein schmaler V4 und Frontantrieb. Sehr clever, sehr Lancia.
+{Sandro Munari|it-IT:Sandro Munari} gewann 1972 die Monte im Fulvia. Ein riesiger Außenseitersieg.
+Er ist klein, elegant, und auf einer kurvigen Straße ein echtes Juwel.
+
+## carx_LanciaStratosHF | colour | high
+Der Lancia Stratos. Das erste Auto, das nur gebaut wurde, um Rallyes zu gewinnen.
+Gezeichnet von Bertone, mit einem Ferrari-Dino-V6 hinter den Sitzen. Was für ein Rezept!
+Der Stratos gewann drei Jahre in Folge den Herstellertitel, von 1974 bis 1976.
+{Sandro Munari|it-IT:Sandro Munari} gewann die Monte dreimal hintereinander im Stratos.
+Kurz, breit, keilförmig, und berüchtigt nervös. Nur die Mutigen fahren den Stratos schnell.
+
+## carx_LanciaRally037Evo2 | colour | normal
+Der Lancia 037. Der letzte Hecktriebler, der die Hersteller-WM gewann, im Jahr 1983.
+1983 schlug der 037 die Allrad-Audis. Niemand hatte das für möglich gehalten.
+Ein Kompressormotor in der Mitte und eine Karosserie wie eine Skulptur.
+Heckantrieb in der Ära der Gruppe B. Man braucht echtes Talent, um ihn schnell zu bewegen.
+
+## carx_LanciaDeltaS4 | colour | high
+Der Lancia Delta S4. Kompressor und Turbo gleichzeitig. Der pure Wahnsinn der Gruppe B.
+Der Kompressor arbeitet unten, der Turbo übernimmt oben. Kein Turboloch, nur wilde Kraft.
+Der S4 gewann gleich seinen allerersten WM-Lauf, die RAC Rallye in Großbritannien, 1985.
+{Henri Toivonen|fi-FI:Henri Toivonen} und der S4. Eine der spektakulärsten Paarungen, die die Rallye je gesehen hat.
+Ein Gitterrohrrahmen, Allrad und Mittelmotor. Mit dem Serienauto teilt er nur den Namen.
+
+## carx_LanciaDeltaS4Evo2 | colour | high
+Der Delta S4 Evo2. Ein Blick auf die Gruppe S, die Klasse, die die Gruppe B ablösen sollte.
+Die Gruppe S sollte 1988 starten, wurde aber abgesagt, bevor es überhaupt so weit war.
+Das ist das Auto der Was-wäre-wenn. Was, wenn die Gruppe B nie aufgehört hätte? So hätte es aussehen können.
+Noch mehr Leistung, noch mehr Aero. Ein Monster, das nie richtig gefahren ist.
+
+## carx_LanciaDeltaIntegraleEvo | colour | normal
+Der Lancia Delta Integrale. Sechs Herstellertitel in Folge, von 1987 bis 1992. Unerreicht.
+Der Integrale ist das erfolgreichste Auto in der Geschichte der Hersteller-WM.
+{Juha Kankkunen|fi-FI:Juha Kankkunen} und {Miki Biasion|it-IT:Miki Biasion} wurden beide im Delta Weltmeister.
+Die Italiener nennen den Evo Deltona. Dicke Radläufe, dicker Spoiler, dicker Ruf.
+Turbo, Allrad und ein kantiger kleiner Kompakter. Das Poster in einer Million Kinderzimmern.
+
+## carx_SubaruImprezaS3 | colour | normal
+Der Subaru Impreza. Blau und gelb, mit seinem blubbernden Boxermotor.
+Subaru gewann mit dem Impreza drei Herstellertitel in Folge, von 1995 bis 1997.
+Colin McRae wurde 1995 im Impreza Weltmeister. Immer Vollgas.
+Dieser Vierzylinder-Boxer gibt dem Impreza sein berühmtes Grollen. Man hört ihn, bevor man ihn sieht.
+
+## carx_Peugeot306IIMaxiKitCar | colour | normal
+Der Peugeot 306 Maxi. Ein Kit Car mit Frontantrieb, das auf Asphalt Allradautos schlagen konnte.
+Zwei Liter, die bis zum Mond drehen, riesige Bremsen und breite Kotflügel. Ein echter Riesentöter.
+Auf einer kurvigen Asphaltprüfung konnte der 306 Maxi mit den World Rally Cars mithalten.
+Leicht, wendig und unglaublich laut. Die Kit Cars der Neunziger waren etwas Besonderes.
+
+## carx_Peugeot206 | colour | normal
+Der Peugeot 206 WRC. Drei Herstellertitel in Folge, von 2000 bis 2002.
+{Marcus Grönholm|sv-FI:Marcus Grönholm} wurde im 206 Weltmeister, 2000 und 2002.
+Das Serienauto war zu kurz für das Reglement, also baute Peugeot eine Version mit längeren Stoßstangen. Problem gelöst.
+Klein, wendig und brillant auf Schotter. Der 206 war das Auto, das man zur Jahrtausendwende schlagen musste.
+
+## carx_CitroenXsaraWRC | colour | normal
+Der Citroën Xsara WRC. Das Auto, das die Ära von Sébastien Loeb einläutete.
+Loeb gewann seine ersten drei WM-Titel im Xsara, von 2004 bis 2006.
+Citroën gewann mit dem Xsara drei Jahre in Folge den Herstellertitel.
+Auf Asphalt war er großartig. Auf geteerten Straßen war der Xsara fast unschlagbar.
+
+## carx_VWPoloGTIR5 | colour | normal
+Der Volkswagen Polo GTI R5. Gebaut nach Volkswagens vier WM-Titeln in Folge mit dem Polo R WRC.
+Ein Rally2-Auto mit Turbomotor und Allrad. Schnell und sehr ausgewogen.
+Er ist wunderbar konstruiert. Viele Fahrer sagen, er sei eines der angenehmsten Rally2-Autos überhaupt.
+
+## carx_HyundaiI20NRally2 | colour | normal
+Der Hyundai i20 N Rally2. Gebaut vom Motorsportteam von Hyundai in Deutschland.
+Ein Eins-Komma-sechs-Turbo, Allrad und ein sequenzielles Getriebe. Modernes Rally2 vom Feinsten.
+Er ist stabil, er ist schnell, und er belohnt einen flüssigen Fahrstil.
+
+## carx_SkodaFabiaRSRally2 | colour | normal
+Der Škoda Fabia RS Rally2. Der neueste aus einer Familie, die mehr Rally2-Läufe gewonnen hat als jede andere.
+Die Rallye-Fabias sind weltweit das Rückgrat der Rally2-Felder.
+Der Fabia ist das Auto, von dem die meisten jungen Rallyefahrer träumen.
+
+## carx_Peugeot208Rally4 | colour | normal
+Der Peugeot 208 Rally4. Ein Dreizylinder-Turbo, Frontantrieb und jede Menge Spaß.
+Im 208 Rally4 beginnen viele junge Fahrer ihre Karriere.
+In der Rally4 geht es nicht um Leistung. Es geht darum, jedes bisschen Schwung mitzunehmen.
+Klein, leicht und frech. Der 208 Rally4 boxt weit über seiner Gewichtsklasse.
+
+## colour_fact | colour | normal
+Die allererste Rallye Monte Carlo fand 1911 statt.
+Die Rallye-Weltmeisterschaft begann 1973. Alpine gewann den ersten Herstellertitel.
+Die Gruppe B gab es von 1982 bis 1986. Einige der stärksten Rallyeautos, die je gebaut wurden.
+{Walter Röhrl|de-DE:Walter Röhrl} gewann die Monte viermal, mit vier verschiedenen Herstellern.
+{Tommi Mäkinen|fi-FI:Tommi Mäkinen} gewann vier WM-Titel in Folge, von 1996 bis 1999.
+Sébastien Loeb gewann neun WM-Titel in Folge. Neun! Von 2004 bis 2012.
+2022 wurde {Kalle Rovanperä|fi-FI:Kalle Rovanperä} mit nur zweiundzwanzig Jahren der jüngste Weltmeister der Geschichte.
+Michèle Mouton wurde 1982 Vizeweltmeisterin. Eine echte Pionierin.
+{Carlos Sainz|es-ES:Carlos Sainz} wurde 1990 und 1992 Weltmeister.
+Die Safari Rallye in Kenia kehrte 2021 nach fast zwanzig Jahren in die Weltmeisterschaft zurück.
+Die Rallye Finnland ist berühmt für ihre Sprünge. Manche Autos fliegen über vierzig Meter weit.
+Der Aufschrieb entsteht bei einer langsamen Besichtigungsfahrt vor der Rallye. Danach vertraut man ihm bei vollem Tempo.
+Bei einer echten Rallye sind die Prüfungen öffentliche Straßen, die nur für die Veranstaltung gesperrt werden.
+Die Monte kann trockenen Asphalt, Eis und Schnee bieten, alles auf derselben Prüfung.
+Der Col de Turini war berühmt für seine Nachtprüfungen, mit Tausenden Fans an den Kehren.
+Ein moderner Rallye-Schneereifen kann Hunderte Metallspikes haben.
+Der Lancia Delta gewann sechs Herstellertitel in Folge. Niemand hat diese Serie je erreicht.
+Audi brachte den Allradantrieb 1981 zum Sieg in der Weltmeisterschaft. Alle anderen zogen nach.
+Die Rallye Portugal zog einst einige der größten Zuschauermengen im Motorsport an. Die Fans standen auf der Straße.
+Ab 1987 ersetzte die Gruppe A die Gruppe B als Königsklasse.
+1997 lösten die World Rally Cars die Gruppe A an der Spitze des Sports ab.

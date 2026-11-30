@@ -1,0 +1,180 @@
+# El drama: un gran susto, un golpe, una parada, vuelven a arrancar, de vuelta a la carretera, un coche desaparecido.
+
+## big_moment | lead | peak
+¡Uy, qué susto!
+¡Guau! ¡Qué momento!
+¡Oh, eso ha costado tiempo!
+¡Gran susto! ¡Ahí se han dejado segundos!
+¡Madre mía, eso no ha sido limpio!
+¡Uy! ¡Algo ha salido mal!
+¡Una gran pérdida de tiempo! ¿Qué ha pasado?
+¡Ojo, ojo, ojo! ¡Aguántalo!
+¡Oh! ¡Enorme susto!
+¡Un momento salvaje!
+¡Oh no, un buen pedazo de tiempo perdido!
+¡Gran derrape! ¡Eso les ha costado!
+¡Uy, ha rozado la catástrofe!
+¡Un momentazo! ¡Suerte de seguir en carrera!
+¡Agárrense! ¡Ha dado miedo!
+¡Oh, es un error caro!
+¡Uy! ¿Han entrado demasiado rápido?
+¡El corazón en la boca!
+¡Oh no! ¡Esta pasada se está desmoronando!
+¡Oh! ¡Mucho tiempo perdido en una sola curva!
+¡Uy, una visita rápida al paisaje!
+
+## impact | lead | peak
+¡Uy! ¡Eso ha sido un golpe!
+¡Oh, han tocado algo!
+¡Gran impacto! ¡Eso ha dolido!
+¡Ay! ¡Golpe fuerte!
+¡Uy, contacto! ¡Eso va a dejar marca!
+¡Pum! ¡Un buen golpe!
+¡Oh no! ¡Un impacto sólido!
+¡Guau! ¡Se han llevado algo por delante!
+¡Crac! ¡Eso no ha sonado bien!
+¡Oh, un golpe violento!
+¡Ojalá el coche aguante!
+¡Ay! ¡Va a hacer falta cinta americana!
+¡Uy! ¡De lleno!
+¡Uy, eso va a salir caro!
+¡Pum! ¿Sigue el coche entero?
+¡Uy, un gran impacto! ¡Esperemos que siga rodando!
+
+## stop | lead | peak
+¡Oh! ¡Se han parado!
+¡Y se detienen en pleno tramo!
+¡Oh no, el coche está parado!
+¡No se mueven! ¿Qué ha pasado?
+¡Parados! ¡Oh no!
+¡Algo no va bien! ¡El coche está parado!
+¡Oh no, se han quedado atascados!
+¡Están parados! ¿Un trompo?
+¡Problemas! ¡Se han parado!
+Oh, esto no pinta bien. Están parados.
+¡Parados en el tramo! ¡Los segundos corren!
+Y el coche está parado. Puede ser el final de esta pasada.
+¡Una parada! ¡Desastre!
+Oh no, no, no. Parados.
+¡Están parados! ¿En la cuneta, quizá?
+¡Parados en la carretera! ¡Vamos, arranca!
+Oh, se han parado. El crono sigue corriendo.
+
+## stop_long | lead | calm
+Sigue sin moverse. Esto parece serio.
+Siguen parados. La daily se escapa.
+Una parada larga. Me temo que esta pasada se ha acabado.
+Siguen atascados. Duele verlo.
+El crono corre, y siguen parados.
+Sigue sin pasar nada. Qué pena.
+Una parada larga, muy larga.
+Siguen atascados. ¿Alguien tiene una eslinga?
+Siguen parados. Desgarrador para ellos.
+Una parada larguísima. No hay nada que hacer.
+Sigue sin haber movimiento. No pinta bien.
+Siguen parados. Es el lado cruel del rally.
+
+## moving_again | lead | high
+¡Y arrancan otra vez!
+¡De nuevo en movimiento!
+¡Arrancan de nuevo! ¡Uf!
+¡Siguen! ¡Esto no ha terminado!
+¡Y allá van otra vez!
+¡Arrancan! ¡Tiempo perdido, pero siguen en carrera!
+¡Han conseguido arrancar!
+¡De vuelta en la carretera, y en marcha!
+¡Siguen! ¡Nunca rendirse!
+¡Y el coche se mueve otra vez!
+¡De vuelta en la pelea!
+¡Siguen! ¡Gran reacción!
+¡Ahora toca limitar daños!
+¡Arrancan otra vez! ¡Qué alivio!
+¡Lo han liberado! ¡Siguen!
+¡Otra vez al gas!
+
+## reset | lead | high
+¡Han tenido que volver a ponerlos en la carretera!
+¡De vuelta en la carretera! ¡Eso ha sido una salida!
+¡Un rescate! ¡Se habían salido!
+¡De vuelta a la carretera!
+¡Fuera de la carretera, y de vuelta!
+¡Eso ha sido una salida! ¡De nuevo en el tramo!
+¡De vuelta! ¡Tiempo perdido, pero siguen!
+¡Ahí necesitaban ayuda!
+¡Una salida y un rescate! ¡No es lo ideal!
+Algo ha ido realmente mal ahí.
+¡Fuera y dentro! ¡Eso ha costado tiempo!
+¡De vuelta tras una excursión por el campo!
+¡Ha sido una gran salida! De nuevo en acción.
+Veamos si todavía pueden atacar.
+
+## retired | lead | calm
+Parece que hemos perdido ese coche.
+Ese coche ha desaparecido del tramo. Puede que sea el final.
+Oh, han desaparecido del tramo.
+Ni rastro de ese coche. ¿Problemas, quizá?
+Esa pasada parece haber terminado.
+Hemos perdido ese coche. Qué pena.
+Ya no están en el tramo. ¿Un abandono, quizá?
+El coche ha desaparecido. No es el final que queríamos.
+
+## colour_moment | colour | normal
+Ahí es donde se va el tiempo. Un pequeño error.
+Un momento así, y el ritmo se va.
+Eso es la daily. Una sola curva puede deshacerlo todo.
+Demasiada velocidad a la entrada, creo.
+Esa curva la van a maldecir luego.
+Se ve cómo baja la confianza tras un momento así.
+Es el precio de ir al límite.
+Un poco demasiado ambiciosos, diría yo.
+Les pasa a los mejores. No duele menos.
+Hay que quitárselo de la cabeza inmediatamente.
+Un caso clásico de frenar un pelín tarde.
+Ahora lo importante es no querer recuperarlo todo en una curva.
+A veces la carretera muerde.
+Eso es el rally. Un minuto vuelas, al siguiente te agarras.
+
+## colour_impact | colour | normal
+Eso habrá doblado algo.
+No me gustaría ver la carrocería después de eso.
+Esperemos que la dirección siga recta después de un golpe así.
+Los mecánicos no van a estar contentos.
+Eso va a tocar un poco la confianza.
+Lo he sentido desde aquí.
+Esperemos que sea solo estético.
+Por eso estos coches se construyen tan fuertes.
+Después de un golpe así, escuchas cada ruido nuevo.
+El problema de las carreteras estrechas. No hay escapatoria.
+
+## colour_stop | colour | normal
+La peor sensación del rally. Sentado ahí, mirando el crono.
+Oh, qué cruel. Todo ese trabajo, y ahora esto.
+Solo esperas que puedan salir de ahí por sí mismos.
+No hay nada peor que estar atascado mientras corren los segundos.
+Eso es la daily, ¿no? Un intento, y sale mal.
+En una cuneta o calado. De cualquier forma, tiempo perdido.
+Me dan pena. Es desgarrador.
+Mantener la calma, pensar, encontrar una salida.
+El copiloto estará muy callado ahora mismo.
+Es el riesgo cuando atacas.
+He pasado por eso. Quieres que te trague la tierra.
+Cada segundo parado no vuelve nunca.
+La pregunta es si el coche sigue entero.
+Arrancar, llevarlo a casa. Es lo único que importa ahora.
+Ay, qué pena. Iba tan bien.
+
+## colour_reset | colour | normal
+Mucho tiempo perdido, pero al menos siguen.
+De vuelta en la carretera, pero se ha perdido la inercia.
+La pasada sigue viva. Ya es algo.
+Ahora toca calmarse.
+Una salida así sacude la confianza. Respirar hondo.
+No es lo ideal, pero todavía pueden terminar.
+Es la otra cara del ataque. A veces te pasas.
+Lo importante ahora es un final limpio.
+Cabeza abajo, olvidarlo, y a conducir.
+Un poco ambiciosos, creo. Pasa.
+Eso va a doler en la clasificación.
+No se acaba hasta la línea de meta.
+De vuelta en la pelea. Bien por seguir.
+Todos los pilotos han hecho eso alguna vez. Todos.

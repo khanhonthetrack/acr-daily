@@ -1,0 +1,204 @@
+# Das Tempo: jede Zwischenzeit gegen die Nummer eins des Tages, der Abstand, und der Sieg in Sicht.
+
+## split_fastest_big | lead | peak
+Schnellste Zwischenzeit, und zwar deutlich!
+Wow! Grün an der Zwischenzeit, und weit vor der Bestzeit!
+Ein riesiger Vorsprung an der Zwischenzeit!
+Vorne an der Zwischenzeit, und wie! Das könnte etwas Besonderes werden!
+Schauen Sie sich diese Zwischenzeit an! Weit vor der Bestzeit!
+Riesiger Vorsprung! Wo kommt das denn her?
+Grün, grün, grün! Ein großer Gewinn an der Zwischenzeit!
+Eine Monster-Zwischenzeit! Sekunden vor der Spitze!
+Was für eine Zwischenzeit! Viel schneller als alle anderen heute!
+Sekunden Vorsprung! Ist das der Lauf des Tages?
+Schauen Sie auf die Uhr! Ein gewaltiger Gewinn!
+Mit Abstand die Schnellsten an der Zwischenzeit! Sensationell!
+Eine große grüne Zahl an der Zwischenzeit! Wow!
+Brillant! Sekunden vor der Bestzeit!
+
+## split_fastest_small | lead | high
+Knapp vorne an der Zwischenzeit! Bisher die Schnellsten!
+Grün an der Zwischenzeit! Hundertstel vor der Bestzeit!
+Vorne an der Zwischenzeit, ganz knapp, aber es zählt!
+Ein kleines bisschen schneller! Jetzt wird es ernst!
+Knapp vorne! Wunderschön!
+Schnellste Zwischenzeit, um Haaresbreite!
+Vorne! Nur ein paar Zehntel, aber grün!
+Mit der Nase vorne an der Zwischenzeit!
+Ein Hauch schneller! Das Spiel ist eröffnet!
+Ein Bruchteil Vorsprung! Eng, eng, eng!
+Grün an der Zwischenzeit, mit dem kleinsten Vorsprung!
+Ein paar Zehntel vorne. Das ist ein echter Lauf!
+Schnellste Zwischenzeit, aber hauchdünn!
+Vorne! Die Spitze sollte sich Sorgen machen!
+Grün! Jetzt zählt jede Zehntel!
+Hauchdünn vorne. Hält das?
+
+## split_close | lead | high
+Knapp hinten an der Zwischenzeit! Ganz eng!
+Ein Bruchteil langsamer, aber es ist eng!
+Nur ein paar Zehntel zurück. Noch voll dabei!
+Knapp dahinter! Winzige Abstände!
+Rot an der Zwischenzeit, aber nur knapp!
+Zehntel zurück. Das ist ein echter Kampf!
+Quälend knapp! Gleich dahinter!
+Ein Hauch zurück! Noch alles drin!
+Weniger als eine Sekunde! Noch voll im Rennen!
+So knapp! Bruchteile!
+Kaum Rückstand! Das kann in beide Richtungen gehen!
+Nur Zehntel zurück! Jetzt pushen!
+Fast grün an der Zwischenzeit! Ganz knapp!
+Kopf an Kopf, knapp dahinter!
+
+## split_down_small | lead | normal
+Ein, zwei Sekunden zurück an der Zwischenzeit.
+Hinten, aber nicht viel.
+Zwei Sekunden zurück. Da ist noch Arbeit.
+Leicht zurück. Das Tempo ist trotzdem ordentlich.
+Rot an der Zwischenzeit, aber ein respektabler Lauf.
+Ein bisschen Zeit verloren. Holen sie das zurück?
+Hinten, aber nichts Dramatisches.
+Etwa zwei Sekunden zurück. Gar nicht schlecht.
+Leicht zurück. Jetzt alles rausholen.
+Ein kleiner Abstand. Den wollen sie zurück.
+Zwei Sekunden zurück. Weiter pushen!
+Ein kleines Defizit. Noch im Spiel.
+
+## split_down_med | lead | normal
+Ein paar Sekunden zurück an der Zwischenzeit.
+Zeit verloren. Mehrere Sekunden jetzt.
+Zurück an der Zwischenzeit. Das ist ein ordentliches Stück.
+Mehrere Sekunden. Es entgleitet.
+Rot, und der Abstand ist beträchtlich.
+Eine Handvoll Sekunden zurück.
+Zurück, und der Abstand wächst.
+Das zurückzuholen braucht etwas Besonderes.
+Nicht ganz der Lauf, den sie wollten.
+Mehrere Sekunden zurück. Hart.
+Die Zeit der Spitze scheint sicher.
+Gleichmäßig, aber nicht spektakulär.
+Vielleicht nicht ihr Tag?
+Jetzt braucht es einen großen Angriff.
+
+## split_down_big | lead | normal
+Ein großer Abstand an der Zwischenzeit.
+Weit zurück. Das ist viel Zeit.
+Leider weit weg an der Zwischenzeit.
+Viel Zeit verloren.
+Weit dahinter. Irgendetwas stimmt nicht.
+Zehn Sekunden oder mehr. Das ist viel.
+Die Zwischenzeit ist nicht gut. Viel Zeit weg.
+Ein schwerer Verlust.
+Ein harter Tag im Büro.
+Der Sieg ist weg, aber weiter geht's.
+Jetzt einfach das Auto ins Ziel bringen.
+Viel Rot auf dem Bildschirm.
+Da muss etwas passiert sein.
+
+## split_down_huge | lead | calm
+Ein enormer Abstand an der Zwischenzeit.
+Sehr, sehr weit zurück. Da ist etwas schiefgegangen.
+Riesiger Zeitverlust. Jetzt einfach die Prüfung beenden.
+Diese Zwischenzeit ist meilenweit weg. Gar nicht ihr Tag.
+Ein riesiger Rückstand. Jetzt Schadensbegrenzung.
+Diese Zwischenzeit erzählt von einem sehr schwierigen Lauf.
+Ein enormer Abstand, aber Ankommen ist auch etwas.
+Weit zurück. Bringt es in einem Stück nach Hause.
+
+## pace_p1 | colour | high
+Das ist Siegertempo.
+Mit diesem Tempo wären sie an der Spitze!
+Das wäre heute Platz eins!
+Eine Zeit für ganz oben.
+Wenn sie das halten, ist es eine neue Bestzeit.
+Führungstempo. Hält das?
+Auf Kurs zum ersten Platz! Brillant!
+Das ist das Tempo eines Siegers.
+Eine Siegerzeit, wenn sie auf der Straße bleiben.
+Platz-eins-Tempo. Die Spitze wird nervös.
+
+## pace_podium | colour | normal
+Das wäre eine Podiumszeit.
+Auf Kurs für die Top drei.
+Dieses Tempo reicht fürs Podium.
+Top-drei-Tempo. Sehr respektabel.
+Ein podiumswürdiger Lauf bisher.
+Mit diesem Tempo stehen sie auf dem Podium.
+Podiumstempo! Sehr schön.
+
+## pace_top5 | colour | normal
+Das ist Top-fünf-Tempo.
+Auf Kurs für die Top fünf.
+Das wäre eine Top-fünf-Zeit.
+Top fünf mit diesem Tempo. Solide.
+Im Moment in den Top fünf.
+Ein Top-fünf-Lauf entsteht. Sehr ordentlich.
+
+## pace_top10 | colour | normal
+Das ist Top-zehn-Tempo.
+Auf Kurs für die Top zehn.
+Das wäre eine Top-zehn-Zeit.
+Top zehn mit diesem Tempo. Respektabel.
+Im Moment in den Top zehn.
+Top-zehn-Tempo. Gar nicht schlecht.
+
+## pace_back | colour | calm
+Leider nicht ganz Top-zehn-Tempo.
+Im Moment außerhalb der Top zehn.
+Heute nicht ganz Top-zehn-Tempo.
+Mit diesem Tempo eher weiter hinten.
+Mittelfeldtempo, würde ich sagen.
+Außerhalb der Top zehn, aber ankommen lohnt sich immer.
+Nicht die Schnellsten heute, aber ein Lauf, auf den man stolz sein kann.
+
+## gaining | lead | high
+Sie finden jetzt Zeit!
+Der Abstand schrumpft!
+Sie holen Zeit zurück! Schauen Sie sich das an!
+Sie kommen ans Tempo der Spitze heran!
+Immer schneller! Der Abstand schmilzt!
+Zeit gewonnen in diesem Abschnitt!
+Ein starker Abschnitt. Die Zeit kommt zurück!
+Der Abstand bricht ein!
+Der Rhythmus ist gefunden! Sie knabbern an der Bestzeit!
+Große Gewinne hier!
+Sie kommen zurück! Brillant!
+Schneller als die Spitze in diesem Abschnitt!
+Stück für Stück holen sie Zeit zurück!
+Jetzt sind sie in Fahrt!
+Die Aufholjagd läuft!
+Sie jagen jetzt die Bestzeit!
+
+## losing | lead | normal
+Zeit verloren in diesem Abschnitt.
+Der Abstand wächst.
+Ein teurer Abschnitt. Die Zeit verrinnt.
+Langsamer hier, der Abstand geht auf.
+Sie verlieren jetzt Zeit.
+Nicht so schnell hier. Das kostet.
+Die Zeit entgleitet.
+Der Abstand zur Bestzeit wird größer.
+Ein schwieriger Abschnitt. Zeit verloren.
+Sie verlieren Boden.
+Die Spitze war hier viel schneller.
+Der Abstand kriecht nach oben.
+Nicht der beste Abschnitt. Der Abstand wird größer.
+Der Rückstand wächst.
+
+## on_for_win | lead | peak
+Sie sind auf Bestzeitkurs!
+Das könnte eine neue Bestzeit werden!
+Immer noch vor der Bestzeit, spät in der Prüfung! Das geht!
+Auf Siegkurs! Einfach auf der Straße bleiben!
+Die Tagesbestzeit ist drin! Komm schon!
+Auf Kurs an die Spitze der Wertung!
+Das sieht nach einer neuen Bestmarke aus!
+Immer noch grün, und das Ziel kommt näher!
+Die Zeit der Spitze ist ernsthaft in Gefahr!
+Hält das? Das ist ein Siegerlauf!
+Schneller als alle heute, und nicht mehr weit!
+Auf Kurs zu Platz eins! Jetzt nicht lupfen!
+Ein Monsterlauf! Auf Bestzeitkurs!
+Immer noch schneller als die Bestzeit! Nerven behalten!
+Die Wertung wird sich gleich ändern, glaube ich!
+Sie fliegen! Neue Bestzeit im Anflug!

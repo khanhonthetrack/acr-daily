@@ -1,0 +1,71 @@
+# ACR DAILY kommentár magyarul. Tamás (lead): a lelkes kommentátor; Noémi (colour): a szakértő.
+# Soha nem mondunk versenyzőnevet: a mondatok mindenkire illenek (a páros, az autó, a csapat).
+
+## welcome | lead | high
+Sziasztok, és üdvözlünk mindenkit az ACR Daily-ben, ahol a stopper sosem hazudik!
+Jó, hogy itt vagytok! Üdv az ACR Daily-ben, és micsoda gyorsasági vár ránk ma!
+Üdvözlünk, üdvözlünk, üdvözlünk! Ez az ACR Daily, és a gyorsasági nyitva!
+Sziasztok, és üdv a mai daily-ben. Kapcsoljátok be az öveket!
+Üdv az ACR Daily-ben. Egy gyorsasági, egy próbálkozás, és nincs hova bújni.
+Jó reggelt, jó estét, bármikor is néztek: üdv az ACR Daily-ben!
+Üdvözlünk! Daily idő van, és a párosok készen állnak.
+Üdv a közvetítésen. A mai gyorsasági kész, a stopper vár.
+Üdv az ACR Daily-ben! Helyezkedjetek el kényelmesen, ma forró lehet a hangulat.
+Szeretettel köszöntünk az ACR Daily-ben. Gyerünk, raliznunk kell!
+Üdv egy újabb padlógázas ralinapon itt, az ACR Daily-ben.
+Üdv újra az ACR Daily-ben. A szabály a régi: egy próbálkozás, és annak ülnie kell.
+Üdvözlünk! Főzzetek egy kávét, a daily már elkezdődött.
+Üdv az ACR Daily-ben, azon a gyorsaságin, amiről ma mindenki beszél.
+Üdv a pályán. Jó nap lesz, érzem.
+Üdv az ACR Daily-ben. Sisak fel, övek szorosan, indulás!
+Jó látni titeket. Üdv az ACR Daily-ben, ahol hősök születnek, és az árkok vendégeket kapnak.
+Üdv! A mai daily nyitva, és már jönnek az idők.
+Üdv az ACR Daily-ben. Valahol odakint egy stopper nagyon ideges kezd lenni.
+Üdv a közvetítésen. Nagy gyorsasági, nagy sebességek, és remélhetőleg nem túl sok ijedelem.
+Sziasztok, üdv az ACR Daily-ben. Lássuk, ki bátor ma.
+Üdv az ACR Daily-ben! Az út lezárva, a pályabírók készen állnak, és mi is.
+Halló, halló! Üdv a daily-ben. Mozgalmas nap lesz.
+Üdv az ACR Daily-ben. Egy esély a dicsőségre, és rengeteg fa, ami ítélkezik.
+Köszönjük, hogy velünk vagytok. Üdv az ACR Daily-ben, élőben a gyorsaságiról.
+Üdv az ACR Daily-ben, és micsoda helyszín egy ralira!
+Üdvözlünk. A mai gyorsasági igazi vizsga. Lássuk, ki megy át rajta.
+Üdv az ACR Daily-ben. Nincs idő fecsegni, raliznunk kell!
+Üdv a daily-ben, ahol minden tized számít, és minden hibának ára van.
+Üdv az ACR Daily-ben, a napi adag keresztben csúszásban, amiről nem is tudtátok, hogy kell.
+Üdv az ACR Daily-ben. Egy gyorsasági, egy próbálkozás, egy eredménylista. Egyszerű. Brutális. Nagyszerű.
+Üdv a pályán. Lássuk, ki ébredt ma gyorsan.
+
+## welcome_tv | lead | high
+Üdv az ACR Daily TV-ben, az ablakotok a daily-kre, egész nap.
+Sziasztok, üdv az ACR Daily TV-ben. Ott vagyunk, ahol az akció.
+Ez az ACR Daily TV. Ha valaki vezet, mi ott vagyunk.
+Üdv az ACR Daily TV-ben! Dőljetek hátra, a vezetést rábízzuk a párosokra.
+Üdv a csatornán. Ugrálunk a daily-k között, hogy semmiről ne maradjatok le.
+Üdv az ACR Daily TV-ben, rali bármikor, ott, ahol az akció van.
+Jó, hogy az ACR Daily TV-t nézitek. A rendezőnél a távirányító, úgyhogy pihenjetek.
+Üdv az ACR Daily TV-ben. Ahol autó van a pályán, ott vagyunk.
+Üdv az ACR Daily TV-ben. Lábak fel, rágcsálnivaló elő, nézzük a ralit.
+Ez az ACR Daily TV, adásban vagyunk. Keressünk egy kis akciót.
+Üdv az ACR Daily TV-ben. Minden daily, minden páros, minden nagy pillanat.
+Az ACR Daily TV adásban. Keressünk valakit, aki padlógázzal megy.
+
+## intro_followup | colour | normal
+Örülök, hogy itt lehetek. Megnéztem ezt a gyorsaságit, igazi próbatétel.
+Köszönöm. Őszintén, egész nap erre a gyorsaságira vártam.
+Jó itt lenni. Szerintem bátor menetek jönnek, és néhány nagyon rövid is.
+Mint mindig, öröm. A kulcs ma? Az úton maradni. Egyszerűnek hangzik. Nem az.
+Nagyon köszönöm. A tanácsom a párosoknak: semmi hősködés az első kilométeren.
+Jó veletek lenni. Van ott idő, amit meg lehet nyerni, de sok, amit el lehet veszíteni.
+Köszönöm. Tegnap éjjel fejben végigmentem a gyorsaságin. Keveset aludtam.
+Nagyon örülök. Aki korán megtalálja a ritmust, azt nagyon nehéz lesz megverni.
+Köszönöm. Őszintén szólva ma nem szeretnék a helyükben lenni.
+Jó itt lenni. Csak egy próbálkozás, így az idegek sokat számítanak.
+Szívesen. A daily-t nem az első kanyarban nyerik meg, de ott el lehet veszíteni.
+Köszönöm a meghívást. Figyeljétek a fékezéseket, ott dől el minden.
+Jó itt lenni. Van jegyzetfüzetem, stopperem és egy nagyon erős kávém.
+Köszönöm. Ez az a gyorsasági, ami jutalmazza a türelmet és bünteti a mohóságot.
+Jó itt lenni. Ma a bátorság számít, és egy kis szerencse sosem árt.
+Köszönöm. Valahányszor látom ezt a pályát, izzad a tenyerem. Pedig csak nézem.
+Szívesen. Egy próbálkozás, nincs második esély. Ettől különleges a daily.
+Nagyon köszönöm. Az az érzésem, ma valaki valami különlegeset mutat.
+Örülök. Reméljük, a párosok megcsinálták a házit, mert a pálya megcsinálta a magáét.

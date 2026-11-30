@@ -1,0 +1,110 @@
+# Śmieszne: żarty o momentach, i dwie grupy na spokojne chwile (humor Marka, humor Zofii).
+
+## stop | lead | high
+I stają! Ktoś podziwia widoki!
+Stoją! Chyba znaleźli ładne miejsce na piknik!
+Zatrzymują się! Może pilot musiał do toalety?
+Oho, zaparkowali! Ładny widok, zła pora!
+Stoją! Auto uznało, że na dziś ma dość!
+I auto stoi! To punkt widokowy? Teraz już tak!
+Stoją! Gdzieś właśnie uśmiechnął się kierowca lawety.
+
+## reset | lead | high
+Z powrotem na drodze! Drzewa będą o tym gadać tygodniami.
+Z powrotem na trasie! Rajdowa wersja „to było specjalnie”.
+Wypadli i wrócili! Żywopłot i tak ich nie chciał.
+Wracają na drogę! Proszę się rozejść, nie ma tu nic do oglądania!
+Wycieczka! Miejscowa fauna przeżyła niezły szok.
+Mała wycieczka na wieś, i z powrotem na odcinek!
+
+## impact | lead | high
+Ojej! Tu będzie trzeba czegoś więcej niż taśmy!
+Bum! Ubezpieczyciel właśnie poczuł dreszcz.
+Uderzenie! Gdzieś właśnie bardzo głośno westchnęła ekipa mechaników.
+Ojej! Ktoś będzie się musiał tłumaczyć!
+Kontakt! Trochę polerki i jedziemy. Może. A może nie.
+Mocne uderzenie! Auto właśnie przegrało walkę z krajobrazem!
+
+## big_moment | lead | high
+Ojej! Chyba słyszałem krzyk pilota aż tutaj!
+Ojej, było blisko! Po czymś takim fotel trzeba będzie wyczyścić!
+Wielki strach! Pilot właśnie postarzał się o pięć lat!
+Ojej! Bokiem jak krab!
+Ojej! Prawie zostali ozdobą ogrodową!
+To było dzikie! Nawet kamera podskoczyła!
+Wielki strach! Komuś właśnie podwoił się puls!
+
+## jump | lead | high
+Wielki skok! Ktoś złożył plan lotu?
+Leci! Personel pokładowy, przygotować się do lądowania!
+W powietrzu! To są dopiero mile w programie lojalnościowym!
+To ptak? To samolot? Nie, to auto rajdowe!
+
+## finish_slow | lead | calm
+Linia przekroczona. No cóż, przynajmniej nacieszyli się widokami.
+Meta. Spiesz się powoli, jak to mówią. Dziś głównie powoli.
+Wreszcie w domu. Na tym odcinku naprawdę dostali, za co zapłacili.
+Koniec! Hej, przynajmniej dojechali. To się liczy.
+
+## finish_fastest | lead | peak
+Nowy najlepszy czas! Sprawdźcie to auto, może są w nim rakiety!
+Na prowadzeniu! Chyba zegar musi się po tym położyć!
+Najlepszy czas! Wszyscy pozostali właśnie głęboko westchnęli!
+Nowy punkt odniesienia! Wszyscy pozostali, z powrotem do deski kreślarskiej!
+
+## funny_drive | lead | normal
+Wiecie, drzewa na tym odcinku widziały różne rzeczy. Straszne rzeczy.
+Ja jeździłem swoim autem szybciej. Głównie we śnie.
+Kierowcy rajdowi: jedyni ludzie, którzy patrzą na rów i myślą „idealny tor jazdy”.
+Gdyby mój instruktor nauki jazdy to zobaczył, zemdlałby. A potem poprosił o lekcje.
+Ten pilot jest spokojniejszy niż ja w supermarkecie w sobotę.
+Jak to mówią: jeśli wszystko jest pod kontrolą, to jedziesz za wolno. Nie cytujcie mnie.
+To auto rusza się bardziej niż mój wujek na weselu.
+Gdzieś tam rolnik zastanawia się, czemu trzęsie mu się płot.
+To nie jest zakręt. To jest sugestia.
+Hamulce tego auta pracują więcej niż ja przez cały tydzień.
+Wyobraźcie sobie tak jeździć do pracy. Bylibyście w biurze w osiem minut.
+Nie dałoby się mi zapłacić tyle, żebym tam usiadł. No dobra, dałoby się. Złóżcie ofertę.
+Przejeżdżają tu szybciej niż mój internet.
+Dostaję choroby morskiej od samego patrzenia.
+Drzewa są bardzo blisko. Bardzo, bardzo blisko. Trochę przestrzeni osobistej, proszę!
+Kocham ten sport. Gdzie indziej ludzie płacą za to, żeby jechać bokiem przez las?
+Za każdym razem, gdy biorą tak zakręt, uśmiecha się inżynier od opon.
+Kto mrugnął, ten przegapił cztery zakręty.
+Pilot czyta ten opis w tempie, które wygrałoby bitwę freestyle'ową.
+To jest tor jazdy, którego nawet moja nawigacja nie odważyłaby się zaproponować.
+
+## colour_funny | colour | normal
+Raz wypróbowałam ręczny na parkingu przed supermarketem. Nie polecam.
+Praca pilota to w zasadzie czytanie na głos w środku suszarki.
+Pytają mnie, czy kierowcy rajdowi są odważni, czy szaleni. Mówię: czemu nie jedno i drugie?
+Chętnie zobaczyłabym kamery z wnętrza. Głównie zbielałe knykcie, jak sądzę.
+Moja mama dalej myśli, że rajd to jakiś rodzaj demonstracji.
+Jedyne, co jest szybsze od tego auta, to puls pilota.
+Raz spróbowałam rajdu. Wygrały drzewa. One często wygrywają.
+Wiesz, że jesteś fanem rajdów, kiedy z przyzwyczajenia zdejmujesz nogę z gazu na garbie na autostradzie.
+To auto spędziło dziś w powietrzu więcej czasu niż niejeden pilot linii lotniczych.
+Sędziowie trasy mają najlepsze miejsca. I najzimniejsze.
+Ulubione słowo kierowcy rajdowego? Do dechy. Najmniej lubiane? Kapeć.
+Opis pilota wygląda jak hieroglify. Piękne, przerażające hieroglify.
+Gdyby te drzewa mogły głosować, rajdy byłyby zakazane od wtorku.
+Kierowcy rajdowi nie hamują. Po prostu czasem tracą ochotę, żeby jechać jeszcze szybciej.
+W rajdach „mały strach” to wszystko, do czego nie trzeba dźwigu.
+Moja nawigacja wpadłaby w depresję, próbując za tym nadążyć.
+Kierowcę rajdowego poznasz na imprezie. Do kuchni wchodzi bokiem.
+
+## colour_stop | colour | normal
+Widziałam gorsze miejsca parkingowe. Niewiele, ale kilka.
+Przynajmniej mają ładny widok, czekając.
+To jest to, co w branży nazywamy nieplanowanym postojem krajoznawczym.
+Pilot pewnie czyta opis żywopłotowi, w którym utknęli.
+
+## colour_reset | colour | normal
+To też jakiś sposób na zwiedzanie okolicy.
+Powiedzą wszystkim, że to był skrót. Nie był.
+No cóż, drzewa będą miały co opowiadać wnukom.
+
+## colour_jump | colour | normal
+Chyba właśnie zrobili licencję pilota.
+To taki skok, od którego drżą plomby w zębach.
+Wieża kontroli lotów będzie chciała zamienić z nimi słowo.

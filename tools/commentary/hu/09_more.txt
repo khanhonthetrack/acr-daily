@@ -1,0 +1,132 @@
+# Még több a leggyakoribb mondatokból, hogy egy hosszú WATCH-este ne mindig ugyanazokat hallja.
+
+## filler_drive | lead | normal
+Tűfokon fűzik át itt.
+Nagy elszántság azon a bukkanón.
+Az autó keményen dolgozik, és a páros is.
+Nézzétek ezt az ívet. Tankönyvi.
+Pontos. Nagyon pontos.
+Itt szűkül az út. Nyugodtan.
+Gyors irányváltás, tökéletesen megoldva.
+Tökéletesen adagolt fékpont.
+A határral táncolnak itt.
+Egy kis gázelvétel, és újra padló.
+Az autó lebeg a hullámokon.
+A tempó nem enged.
+Innen folyamatosnak tűnik. Bent biztos nagy a munka.
+Pont a tapadás határán.
+Csodásan olvassák az utat.
+Bátran a gyors balosban.
+Most mindent beleadnak.
+Csúszás végig a hosszú íven.
+A navigátor bemondásai biztosan tökéletesek.
+Egy centit sem engednek.
+
+## colour_chat | colour | normal
+Amit az emberek nem látnak: mennyire elfárad a kar egy hosszú gyorsasági után.
+Raliautóban mindig kicsit keresztben vagy. Csak az a kérdés, mennyire.
+Egy navigátor mondta egyszer: ha látod a kanyart, már késő.
+A legjobb menetek belülről lassúnak érződnek.
+Tudjátok, mi nyer ralit? Nem elkövetni kétszer ugyanazt a hibát.
+Vicces. Minél gyorsabban mész, annál nyugodtabbnak kell lenned.
+Ha minden jól megy, nem is emlékszel, hogy vezettél.
+A mentális erő ebben a sportban ugyanannyit számít, mint a vezetés.
+A stopper a sport legőszintébb bírója.
+Minden pályának megvan a maga jelleme. Ez itt kicsit morcos.
+Alábecsülik, mennyire használod a füled egy raliautóban.
+Énekeltem az autóban, hogy laza maradjak. A navigátorom utálta.
+Az elszántságot nem lehet tettetni. Az óra mindent lát.
+Ha túlvezeted, az autó szól. Általában egy sövénnyel.
+A különbség egy jó és egy nagy menet között? Nagyjából három kanyar.
+Soha ne bízzatok meg egy pocsolyában a pályán. Soha.
+Egy bátor versenyző tudja, mikor kell levenni a lábát. Ez az igazi bátorság.
+A kövek hangja az autó alján. Zene egy ralirajongónak.
+Ha menet közben a táblázaton jár az eszed, már lassabb vagy.
+A rali kontrollált káosz. A hangsúly a kontrollálton van.
+Azt mondanám, a rali fele a fejben dől el.
+Ezt imádom a daily-ben. Bárki lehet hős, egy gyorsasági erejéig.
+
+## switch_car | lead | normal
+Még egy autó, amit nézhetünk.
+Átváltunk, és ezzel a párossal tartunk.
+Menjünk erre a menetre, már javában tart.
+Ugorjunk be ehhez a pároshoz.
+És most nézzünk meg még egyet.
+
+## launch | lead | high
+És elrajtolnak egy porfelhőben!
+El a vonaltól, és repül!
+Úgy indult, mint egy rakéta!
+Tiszta rajt, hibátlan!
+És irány az első kanyar!
+
+## split_fastest_small | lead | high
+Egy hajszállal elöl a részidőnél!
+Zöld, inog az éllovas ideje!
+Az óra jó oldalán!
+Zöld a képernyőn!
+
+## split_close | lead | high
+Szinte semmi a részidőnél!
+Olyan közel, hogy majdnem zöld!
+Csak pár tized!
+Épphogy piros! Tovább nyomni!
+
+## split_down_small | lead | normal
+Két másodperc hátrány, de még mindig jó menet.
+Kicsit lemaradva. Egyelőre semmi aggasztó.
+Egy kis piros. Még sok van hátra.
+Hátrányban, de jó helyen.
+
+## split_down_med | lead | normal
+Néhány másodperc elment a részidőnél.
+Nem jó részidő. Elveszett másodpercek.
+Kicsit elúszik.
+Néhány másodperc hátrány. Vissza lehet még jönni?
+
+## finish_fastest | lead | peak
+Megcsinálták! Az élen!
+A nap legjobb ideje! Szenzációs vezetés!
+Mindenkinél gyorsabbak! Micsoda gyorsasági!
+Leggyorsabb idő! Emlékezetes menet!
+
+## finish_podium | lead | high
+Az első hármas megvan! Nagyon szép!
+Ma a dobogón! Jól vezetve!
+Egy dobogós hely! Lesz mosoly!
+
+## finish_top10 | lead | normal
+Első tízes idő. Elfogadják.
+Első tíz a táblázatban. Jól vezetve.
+Első tíz! Egy menet, aminek örülni lehet.
+
+## finish_mid | lead | normal
+Célba értek. Stabil munka.
+Célba értek, az autó egyben.
+Otthon. A középmezőnyben.
+
+## stop | lead | peak
+Ó, megállnak a pályán!
+Jaj ne, már nem mozdul az autó!
+Ó! Beragadtak a gyorsasági közepén!
+
+## moving_again | lead | high
+Újra mozognak!
+Mennek tovább! Nem adják fel!
+Vissza az akcióban! Gyerünk!
+
+## waiting | lead | calm
+Most senki sincs a pályán. Hamarosan jövünk a következő autóval.
+Most senki sem vezet, de mindig jön valaki.
+A pálya pihen egy kicsit. Nem sokáig, szerintem.
+Egy pillanatnyi csend a pályán.
+
+## colour_studio | colour | normal
+Szívesen tudnám, mit reggelizett ma az éllovas. Ez az idő őrület.
+Nézzétek a különbségeket. Valaki talált egy titkot a középső részen.
+A mai legjobb meneteknek egy közös vonásuk van: nincs nagy hiba.
+Ezek az élidők nem szerencse. Ez tiszta elszántság.
+A daily mindig tartogat egy-két meglepetést.
+A táblázat állandónak tűnik, de láttam már egy pillanat alatt megfordulni.
+Imádom nézni ezeket a számokat. Minden tized mesél.
+A kiegyensúlyozottság alul van értékelve. Egy hiba nélküli jó menet messzire visz.

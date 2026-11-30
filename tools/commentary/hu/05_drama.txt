@@ -1,0 +1,180 @@
+# A dráma: nagy ijedelem, ütközés, megállás, újra indulnak, vissza az útra, eltűnt autó.
+
+## big_moment | lead | peak
+Hű, nagy pillanat!
+Hoppá! Micsoda pillanat!
+Ó, ez időbe került!
+Nagy pillanat! Másodperceket vesztettek!
+Jaj, ez nem volt tiszta!
+Hű! Valami félrement!
+Nagy időveszteség! Mi történt?
+Hoppá, hoppá, hoppá! Tartsd meg!
+Ó! Óriási ijedelem!
+Vad pillanat!
+Jaj ne, egy jókora darab idő elment!
+Nagy csúszás! Ez sokba került!
+Hű, egy hajszálon múlt a katasztrófa!
+Hatalmas pillanat! Szerencse, hogy még mennek!
+Kapaszkodjatok! Ez ijesztő volt!
+Ó, ez drága hiba!
+Hű! Túl gyorsan be?
+Szív a torokban!
+Jaj ne! Szétesik ez a menet!
+Ó! Rengeteg idő egyetlen kanyarban!
+Hű, egy rövid kirándulás a tájba!
+
+## impact | lead | peak
+Hű! Ez ütközés volt!
+Ó, nekimentek valaminek!
+Nagy ütközés! Ez fájt!
+Aú! Nagyot szólt!
+Hű, érintkezés! Ez nyomot hagy!
+Bumm! Nagy ütés!
+Jaj ne! Komoly ütközés!
+Hoppá! Elkaptak valamit!
+Reccs! Ez nem hangzott jól!
+Ó, durva ütés!
+Remélem, bírja az autó!
+Aú! Ehhez szigetelőszalag kell!
+Hű! Telibe!
+Hű, ez drága lesz!
+Bumm! Egyben van még az autó?
+Hű, nagy ütközés! Reméljük, még megy!
+
+## stop | lead | peak
+Ó! Megálltak!
+És megállnak a gyorsasági közepén!
+Jaj ne, áll az autó!
+Nem mozdulnak! Mi történt?
+Megálltak! Jaj ne!
+Valami nem stimmel! Áll az autó!
+Jaj ne, beragadtak!
+Megálltak! Megpördültek?
+Baj van! Megálltak!
+Ó, ez nem jó. Megálltak.
+Állnak a pályán! Fogynak a másodpercek!
+És áll az autó. Ez lehet a menet vége.
+Megállás! Katasztrófa!
+Jaj ne, ne, ne. Megálltak.
+Megálltak! Talán az árokban?
+Állnak az úton! Gyerünk, induljatok!
+Ó, megálltak. Az óra viszont megy tovább.
+
+## stop_long | lead | calm
+Még mindig nem mozdul. Komolynak tűnik.
+Még mindig állnak. Elúszik a daily.
+Hosszú megállás. Attól tartok, ennek a menetnek vége.
+Még mindig beragadva. Fájdalmas nézni.
+Ketyeg az óra, és még mindig állnak.
+Még mindig semmi. Milyen kár.
+Hosszú, hosszú megállás.
+Még mindig beragadva. Van valakinél vontatókötél?
+Még mindig állnak. Szívszorító.
+Nagyon hosszú megállás. Nincs mit tenni.
+Még mindig semmi mozgás. Nem néz ki jól.
+Még mindig állnak. Ez a rali kegyetlen oldala.
+
+## moving_again | lead | high
+És újra mennek!
+Újra mozgásban!
+Megint mennek! Huh!
+Mennek tovább! Még nincs vége!
+És újra úton!
+Mennek! Időveszteség, de még versenyben!
+Sikerült újra elindulni!
+Vissza az úton, és mennek!
+Mennek! Soha nem feladni!
+És az autó újra mozog!
+Vissza a játékban!
+Mennek! Remek reakció!
+Most kármentés!
+Újra mennek! Micsoda megkönnyebbülés!
+Kiszabadultak! Mennek tovább!
+Újra gáz!
+
+## reset | lead | high
+Vissza kellett tenni őket az útra!
+Vissza az úton! Ez kicsúszás volt!
+Mentés! Kicsúsztak!
+Vissza az útra!
+Le az útról, és vissza!
+Ez kicsúszás volt! Vissza a gyorsaságin!
+Vissza! Időveszteség, de mennek tovább!
+Segítség kellett nekik!
+Kicsúszás és mentés! Nem ideális!
+Valami nagyon félrement ott.
+Ki és vissza! Ez időbe került!
+Vissza egy kis terepkirándulás után!
+Nagy kicsúszás volt! Újra akcióban.
+Lássuk, tudnak-e még támadni.
+
+## retired | lead | calm
+Úgy tűnik, elvesztettük ezt az autót.
+Ez az autó eltűnt a pályáról. Talán vége a menetnek.
+Ó, eltűntek a pályáról.
+Semmi nyoma annak az autónak. Talán baj van?
+Ez a menet úgy tűnik, véget ért.
+Elvesztettük ezt az autót. Milyen kár.
+Már nincsenek a pályán. Talán feladták?
+Az autó eltűnt. Nem ilyen véget akartunk.
+
+## colour_moment | colour | normal
+Itt megy el az idő. Egy apró hiba.
+Egy ilyen pillanat, és oda a ritmus.
+Ez a daily. Egyetlen kanyar mindent tönkretehet.
+Túl nagy tempó a bejáratnál, szerintem.
+Ezt a kanyart még átkozni fogják.
+Látszik, ahogy csökken az önbizalom egy ilyen pillanat után.
+Ez az ára, ha a határon mész.
+Kicsit túl mohó, mondanám.
+A legjobbakkal is megesik. Attól még fáj.
+Azonnal ki kell verni a fejből.
+Klasszikus eset: egy hajszálnyival későn fékezett.
+Most az a fontos, hogy ne akarják egy kanyarban visszahozni.
+Néha az út visszaharap.
+Ez a rali. Egyik percben repülsz, a következőben kapaszkodsz.
+
+## colour_impact | colour | normal
+Valami biztosan elhajlott.
+Nem szeretném látni a karosszériát ezek után.
+Remélem, egy ilyen ütés után még egyenes a kormány.
+A szerelők nem fognak örülni.
+Ez megtépázza kicsit az önbizalmat.
+Idáig éreztem.
+Reméljük, csak esztétikai.
+Ezért építik ilyen erősre ezeket az autókat.
+Egy ilyen ütés után minden új hangra figyelsz.
+A szűk utak baja. Nincs hova menni.
+
+## colour_stop | colour | normal
+A legrosszabb érzés a raliban. Ott ülni és nézni az órát.
+Ó, ez kegyetlen. Annyi munka, és most ez.
+Csak reménykedsz, hogy maguktól ki tudnak jönni.
+Nincs rosszabb, mint beragadni, miközben fogynak a másodpercek.
+Ez a daily, nem? Egy próbálkozás, és félrement.
+Árokban vagy lefulladt. Így is, úgy is időveszteség.
+Sajnálom őket. Szívszorító.
+Nyugodtnak maradni, gondolkodni, kiutat találni.
+A navigátor most biztosan nagyon csendes.
+Ez a kockázat, ha támadsz.
+Jártam már így. Legszívesebben elsüllyednél.
+Minden álló másodperc soha nem jön vissza.
+A kérdés, hogy egyben van-e még az autó.
+Elindulni, hazavinni. Most csak ez számít.
+Ó, milyen kár. Olyan jól ment.
+
+## colour_reset | colour | normal
+Sok idő elment, de legalább mennek tovább.
+Vissza az úton, de oda a lendület.
+A menet még él. Ez is valami.
+Most meg kell nyugodni.
+Egy ilyen kicsúszás megrendíti az önbizalmat. Mély levegő.
+Nem ideális, de még célba érhetnek.
+Ez a támadás másik oldala. Néha túlmész a határon.
+Most egy tiszta befejezés a fontos.
+Fej le, elfelejteni, és vezetni.
+Kicsit túl mohó, szerintem. Előfordul.
+Ez fájni fog a táblázatban.
+A célvonalig semminek sincs vége.
+Vissza a küzdelemben. Szép, hogy folytatják.
+Ezt minden versenyző megcsinálta már. Mindegyik.

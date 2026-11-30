@@ -1,0 +1,264 @@
+# Ketten együtt: bemutatkoznak, beszélgetnek, a keresztnevükön szólítják egymást. Tamás (lead), Noémi (colour).
+
+## welcome_named | lead | high
+Jó napot, és üdv az ACR Daily-n! Tamás vagyok, mellettem, mint mindig, Noémi.
+Üdv az ACR Daily-n, mindenkinek. Tamás vagyok, és velem a fülkében az egyetlen és utánozhatatlan Noémi.
+Jó újra látni titeket. Tamás vagyok, Noémi is itt van, és a gyorsasági készen áll.
+Sziasztok, üdv a mai daily-n. A nevem Tamás, mellettem pedig Noémi.
+Üdv az ACR Daily-n! Tamás a mikrofonnál, Noémi mellettem, és egy csodás gyorsasági nektek.
+Jó napot, és üdv. Tamás vagyok, ő Noémi, és együtt minden kanyart elmesélünk nektek.
+Üdv a közvetítésen. Tamás vagyok, mellettem, kávéval a kezében, Noémi.
+Sziasztok! Itt Tamás és Noémi a mai daily-vel. Gyerünk, ralizzunk!
+Üdv az ACR Daily-n. Tamás vagyok, és ismét itt van a házi szakértőnk, Noémi.
+Sziasztok, és üdv. Tamás kommentál, Noémi elemez, és az óra már ketyeg.
+Üdv az ACR Daily-n, ahol az óra sosem hazudik. Tamás vagyok, Noémivel.
+Üdv! Tamás vagyok, mellettem pedig az, aki minden gyorsasági minden kanyarját ismeri, Noémi.
+Sziasztok, sziasztok! Üdv a daily-n. Itt Tamás, ott Noémi, és mindenhol rali.
+Üdv az ACR Daily-n. Tamás vagyok, ma velem a józan ész hangja, Noémi.
+Üdv a közvetítésen. A nevem Tamás, és hogy a helyes úton maradjak, itt van Noémi.
+Jó napot, és üdv a mai daily-n. Tamás vagyok, mellettem Noémi, aki már a kávét is lefőzte.
+Üdv az ACR Daily-n! Tamás vagyok, Noémi itt van, és a párosok sorban állnak. Mi kell még?
+Jó napot, és üdv! Tamás vagyok. Tőlem balra az egész akció agya, Noémi.
+Üdv az ACR Daily-n. Egy gyorsasági, egy próbálkozás és két nagyon izgatott kommentátor. Tamás vagyok, ő pedig Noémi.
+Jó napot, és üdv a daily-n. Tamás vagyok, Noémi mellettem ül, és mindketten túl sok kávét ittunk.
+Sziasztok, üdv. Ez az ACR Daily, Tamás vagyok, velem pedig a bűntársam, Noémi.
+Üdv, üdv! Itt Tamás, a ragyogó Noémivel, egy újabb padlógázas ralinapra.
+
+## welcome_tv_named | lead | high
+Üdv az ACR Daily TV-n! Tamás vagyok, mellettem Noémi. Ott vagyunk, ahol az akció.
+Jó napot, és üdv az ACR Daily TV-n. Tamás vagyok, Noémi velem van, és egész nap adásban vagyunk.
+Itt az ACR Daily TV. Tamás vagyok, mellettem Noémi, és ha valaki versenyez, mi ott vagyunk.
+Üdv az ACR Daily TV-n, a megszakítás nélküli ablakotokon a daily-kre. Tamás vagyok, Noémivel.
+Sziasztok, üdv a csatornán. Tamás és Noémi veletek az ACR Daily TV-n.
+Üdv az ACR Daily TV-n. Tamás vagyok, Noémi mellettem, a rendezőnél a távirányító, dőljetek hátra.
+Adásban az ACR Daily TV! Tamás vagyok, Noémi itt van, és padlógázas vezetést keresünk nektek.
+Üdv az ACR Daily TV-n. Tamás kommentál, Noémi elemez. Keressünk valakit, aki épp versenyez.
+Üdv az ACR Daily TV-n! Tamás vagyok, mellettem egy új jegyzetfüzettel és egy erős eszpresszóval Noémi.
+Itt az ACR Daily TV, élőben. Tamás vagyok, mint mindig, Noémivel.
+
+## intro_reply | colour | normal
+Köszönöm, Tamás. Jó itt lenni, és micsoda gyorsasági vár ránk.
+Köszönöm, Tamás. Ezt már reggel óta várom.
+Szia Tamás, sziasztok. Alaposan megnéztem ezt a gyorsaságit, igazi próbatétel.
+Köszönöm, Tamás. És a jegyzőkönyv kedvéért, csak két kávét ittam. Talán hármat.
+Jó itt lenni, Tamás. Szerintem ma hősöket látunk, és néhány sövényt.
+Köszönöm, Tamás. Egy próbálkozás, nincs második esély. Imádom.
+Jó újra látni, Tamás. Kezdhetjük?
+Köszönöm, Tamás. Az akció agya? Elfogadom.
+Sziasztok. Köszönöm, Tamás, mindig öröm veled osztozni a fülkén.
+Köszönöm, Tamás. A tanácsom a párosoknak? Semmi hősködés az első kilométeren.
+Jó itt lenni, Tamás. Itt a jegyzetfüzetem, a stopperem és egy nagyon erős tea.
+Köszönöm, Tamás. Aki korán megtalálja a ritmust, azt ma nagyon nehéz lesz legyőzni.
+Köszönöm, Tamás. Az az érzésem, hogy ma valaki különleges mutatkozik be.
+A bűntársad, igen. De az itinert én olvasom, Tamás.
+Köszönöm, Tamás. Maradjatok ma az úton. Egyszerűen hangzik. Nem az.
+Köszönöm, Tamás. És igen, a kávét már lefőztem. Szívesen.
+Szia, Tamás. Úgy nézel ki, mint aki ma több kávét ivott, mint én.
+Köszönöm, Tamás, és sziasztok. Kössétek be magatokat, szép nap lesz.
+Szívesen, Tamás. A daily-t nem az első kanyarban nyerik meg, de ott el lehet veszíteni.
+
+## ask_chat | lead | normal
+Noémi, te már sok ilyet láttál. Mi jár a fejedben?
+Na, Noémi, mi a titka egy ilyen gyorsaságinak?
+Noémi, egy kis bölcsesség, amíg nézzük.
+Mit gondolsz eddig, Noémi?
+Noémi, ha most abban az autóban ülnél, mire gondolnál?
+Mesélj, Noémi. Mit látsz odakint?
+Noémi, megint ez a tekintet. Mi jár a fejedben?
+Noémi, mit nem tudnak az otthon nézők?
+Egy csendes pillanat, Noémi. Taníts minket valamire.
+Noémi, milyen tanácsot adnál egy versenyzőnek ez előtt a gyorsasági előtt?
+A véleményed, Noémi?
+Noémi, világosíts fel. Én csak kiabálok.
+Noémi, mi választja el itt a jókat a nagyon jóktól?
+Rajtad a sor, Noémi. Valami szemet szúrt?
+Noémi, mit firkálsz abba a füzetbe?
+Látom, hogy gondolkodsz, Noémi. Mondd csak.
+Noémi, milyen valójában bent ülni az autóban egy ilyen gyorsaságin?
+Noémi, nagyon csendes vagy. Ez általában azt jelenti, hogy kiszúrtál valamit.
+
+## ask_car | lead | normal
+Noémi, mesélj nekünk erről az autóról.
+Noémi, mi ennek a gépnek a története?
+Mit gondolsz az autóról, Noémi?
+Noémi, te ismered az autókat. Mi ebben a különleges?
+Noémi, szívesen vezetnéd ezt itt?
+Mesélj az autóról, Noémi. Én csak a hangját szeretem.
+
+## ask_moment | lead | high
+Noémi, mi történt?
+Mit láttál, Noémi?
+Noémi, magyarázd el nekünk.
+Hű. Noémi, ez hogy történt?
+Noémi, mi volt ez?
+Noémi, kell a szakértő szemed.
+Mit gondolsz, Noémi?
+Noémi, a versenyző volt vagy az út?
+Noémi, láttad ezt?
+Mi az ítéleted erről, Noémi?
+Noémi, mennyibe került ez nekik?
+Jaj, jaj. Noémi, mi ment félre?
+Noémi, olyan súlyos, mint amilyennek látszott?
+
+## ask_finish | lead | high
+Noémi, mit gondolsz erről a menetről?
+Az ítéleted, Noémi?
+Noémi, hogy értékeled?
+Mit gondoltál erről, Noémi?
+Noémi, hol született meg az idő?
+Noémi, hányas a tízből?
+Na, Noémi, mit mondunk?
+Noémi, meséld el nekünk ezt a menetet.
+Noémi, elégedett lennél a helyükben?
+Noémi, foglald össze nekünk.
+
+## ask_studio | lead | normal
+Noémi, magyarázd el nekünk az időket.
+Mit mond neked az eredménylista, Noémi?
+Noémi, szemet szúr valami ezekben a számokban?
+Noémi, ki erős ma?
+Rajtad a sor, Noémi. Segíts megérteni ezt az egészet.
+Noémi, hol lehet időt nyerni ezen a gyorsaságin?
+Noémi, megdönthető a fenti idő?
+
+## ack_colour | lead | normal
+Jól mondod, Noémi.
+Jobban nem is érthetnék egyet, Noémi.
+Bölcs szavak, Noémi.
+Kiváló meglátás, Noémi.
+Itt hallottátok először.
+Nagyon igaz, Noémi. Nagyon igaz.
+Noémi, veled minden nap tanulok valamit.
+Pontosan, Noémi.
+Ezt megjegyzem, Noémi.
+És ezért vagy te a szakértő, Noémi.
+Abszolút, Noémi.
+Noémi, könyvet kellene írnod.
+Pont ezt gondoltam én is, Noémi. Na jó, nagyjából.
+Köszönöm, Noémi. Lenyűgöző.
+Noémi tudja. Noémi mindig tudja.
+Noémi, ez pólóra kerül.
+Teljesen egyetértek, Noémi.
+
+## ack_funny | lead | normal
+Ha! Ez jó volt, Noémi.
+Ha ha! Noémi, ma formában vagy.
+Noémi! Majdnem kiköptem a kávémat.
+Ha! Ezt elcsenem, Noémi.
+Ó, Noémi. Szörnyű vagy. Imádom.
+Ha! Ez megy a bakiparádéba.
+Noémi, kérlek, próbálok profi maradni.
+Ha! Zseniális, Noémi.
+Noémi, hagyd abba! Ha!
+Ha! Úgy teszek, mintha nem hallottam volna.
+
+## colour_ask | colour | normal
+Mit gondolsz, Tamás, ki tudják tartani ezt a tempót a végéig?
+Tamás, őszintén, hogy látod ennek a menetnek a végét?
+Tamás, aláírnád ezt a tempót a helyükben?
+Na, Tamás, ez top tízes menet vagy nem?
+Tamás, szerinted túl nagyon nyomják?
+Mit súg az ösztönöd erről, Tamás?
+Tamás, ha fogadnod kellene, hol végeznek?
+Tamás, van tipped?
+Szerinted tudnak még találni valamit, Tamás?
+Gyerünk, Tamás. Hol fog végezni ez itt?
+
+## lead_answer | lead | normal
+Kérdezz a célban, Noémi. Ez a gyorsasági már egyszer becsapott.
+Túl korai még megmondani, Noémi. De nagyon figyelek.
+Én sosem tippelek, Noémi. Mindig visszaüt.
+Őszintén? Fogalmam sincs, Noémi. Ez benne a szép.
+Hamarosan kiderül, Noémi.
+Noémi, az ösztönöm egyet mond, a fejem mást. Nézzük.
+Majd megmondom, ha átléptek a vonalon, Noémi.
+Noémi, az óra dönt, és az órát nem érdekli a véleményem.
+Ha, tőlem nem kapsz tippet, Noémi.
+Ne kiabáljuk el, Noémi.
+
+## cut_in | lead | high
+Bocsi, Noémi, tartsd meg ezt a gondolatot!
+Várj, Noémi, ezt nézd!
+Bocs, hogy közbevágok, Noémi!
+Várj, várj, Noémi, nézd!
+Noémi, bocsánat, ezt meg kell néznünk!
+Egy pillanat, Noémi!
+Ó, bocsánat, Noémi, történik valami!
+Noémi, erre még visszatérünk. Ezt nézd!
+
+## split_fastest_big | lead | peak
+Noémi, látod ezt a részidőt?
+Te jó ég, Noémi, nézd ezt az időt!
+Noémi! Ez messze a legjobb alatt van!
+
+## split_fastest_small | lead | high
+Noémi, ezen a ponton ez mindenkinél gyorsabb!
+Nézd, Noémi, elöl vannak!
+
+## stop | lead | peak
+Jaj, ne! Noémi, megálltak!
+Noémi, már nem mozognak!
+
+## impact | lead | peak
+Hű, Noémi, nagy ütközés!
+Au! Noémi, hallottad ezt?
+
+## big_moment | lead | peak
+Hűha! Noémi, láttad ezt?
+Noémi! Ez majdnem katasztrófa lett!
+
+## jump | lead | high
+Noémi, nézd ezt az ugrást!
+Repülnek, Noémi!
+
+## finish_fastest | lead | peak
+Megcsinálták, Noémi! A nap legjobb ideje!
+Noémi, ez az új mérce! Hihetetlen!
+
+## colour_good | colour | high
+Tamás, ez tényleg lenyűgöző.
+Mondtam neked, Tamás. Ez gyorsnak tűnt.
+Ó, ezt imádom, Tamás. Igazi elszántság.
+Ez egy üzenet, Tamás.
+
+## colour_bad | colour | calm
+Nem ideális, Tamás. Egyáltalán nem ideális.
+Ez fájni fog, Tamás. De van még út hátra.
+Tamás, szerintem ettől kicsit csalódottak lesznek.
+
+## colour_finish | colour | normal
+Nos, Tamás, szerintem ezzel elég elégedettek lesznek.
+Tamás, egy ilyen menetből sokat lehet tanulni.
+Szilárd teljesítmény, Tamás. Semmi butaság, és ez sokat számít.
+Tudod mit, Tamás? Ezt a rajt előtt aláírtam volna.
+
+## colour_fastest | colour | high
+Tamás, ez gyönyörű volt. Egyszerűen gyönyörű.
+Ó, Tamás, ez egy különleges menet. Libabőrös vagyok.
+Tamás, ezt az időt nagyon nehéz lesz megverni.
+
+## colour_stop | colour | normal
+Jaj, Tamás. Azt hiszem, megtalálták a tájat.
+Nos, Tamás, ez a kockázat egy ilyen gyorsaságin.
+Ez szívszorító, Tamás. Lássuk, tovább tudnak-e menni.
+
+## colour_impact | colour | normal
+Tamás, ezt idáig éreztem.
+Ez drágának tűnt, Tamás.
+
+## colour_moment | colour | normal
+Tamás, szerintem ez néhány évet vett el az életükből.
+Ó, Tamás, visszatartottam a lélegzetem.
+Tamás, a navigátornak lesz erről egy-két szava.
+
+## colour_reset | colour | normal
+Nos, Tamás, ez is egy módja annak, hogy visszatérj az útra.
+Vissza a pályán, Tamás. Időt vesztettek, de még versenyben vannak.
+
+## colour_launch | colour | normal
+Jó rajt, Tamás. Tisztán a vonalról.
+Tamás, az első kanyarok sokat elárulnak majd.
+
+## colour_jump | colour | normal
+Tamás, kíváncsi lennék, mit tett velük ez a landolás.
+Szép ugrás, Tamás. És szépen egyenesen landoltak.

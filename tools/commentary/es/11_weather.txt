@@ -1,0 +1,91 @@
+# El tiempo y la hora del día, un grupo por cada tipo que conoce el juego.
+
+## wx_clear | colour | normal
+Ni una nube en el cielo. Visibilidad perfecta, y la carretera está seca como un hueso.
+Cielo azul sobre el tramo hoy. Es un día para atacar.
+Luminoso y despejado. Lo único a vigilar es el sol que parpadea entre los árboles.
+Seco y despejado, el agarre será casi ideal.
+Unas condiciones espléndidas. El único bajo presión hoy es el crono.
+Cielo despejado, carreteras secas. Aquí se ve quién es rápido de verdad.
+
+## wx_cloud | colour | normal
+Cielo cubierto sobre el tramo, pero de momento sigue seco.
+Gris y apagado, pero la carretera está seca, y eso es lo que cuenta.
+Nubes espesas hoy. La luz es plana, y los cambios de rasante cuestan más de leer.
+Llegan nubes por las colinas. Esperemos que se guarden la lluvia.
+Nublado y fresco. Buen agarre, y sin sol en los ojos.
+
+## wx_fog | colour | normal
+La niebla está baja sobre el tramo. En algunos puntos se ve a pocos coches de distancia.
+Hay bruma. Los árboles desaparecen en el gris a los cincuenta metros.
+Niebla hoy. Se oye más al copiloto de lo que se ve la carretera.
+Bancos de niebla que van y vienen. De ver claro a ir a ciegas en una sola curva.
+Con esta niebla, los puntos de frenada salen de la nada.
+Una niebla espesa como la sopa en algunos sitios. Confíen en las notas.
+
+## wx_lightrain | colour | normal
+Una lluvia fina. Justo la suficiente para dejar la carretera grasienta.
+Está chispeando. En realidad, el peor mojado. Resbala, pero parece seco.
+Lluvia ligera hoy. El agarre va y viene de una curva a otra.
+Unas gotas en el parabrisas. La carretera empieza a brillar.
+Está húmedo ahí fuera. No empapado, solo traicionero.
+
+## wx_rain | colour | normal
+Ahora llueve de verdad. Agua estancada, salpicaduras y muy poco agarre.
+Lluvia fuerte en el tramo. Los charcos pueden sacar el coche de su trazada.
+Está diluviando. Los limpiaparabrisas hacen horas extra ahí dentro.
+Lluvia, y mucha. Un día para los valientes, y para los prudentes.
+Con esta lluvia, cada frenada es una apuesta.
+Mojado, mojado, mojado. Solo movimientos suaves. Uno brusco y te vas fuera.
+
+## wx_storm | colour | high
+¡Una tormenta sobre el tramo! Truenos, relámpagos y lluvia torrencial.
+Ahí fuera hay un auténtico temporal. La visibilidad es catastrófica.
+Arroyos cruzando la carretera, la lluvia azotando. Esto es rally de supervivencia.
+¡Tormenta hoy! No sacaría ni al perro con este tiempo, y menos un coche de rally.
+Los truenos retumban sobre las colinas. Los pilotos deben de llevar los nudillos blancos.
+Condiciones de tormenta. Terminar este tramo ya será una hazaña.
+
+## wx_lightsnow | colour | normal
+Unos copos cayendo suavemente. Muy bonito, y muy resbaladizo.
+Nieve ligera. La carretera se cubre con una fina capa blanca.
+Copos en los faros. El agarre cambia de un minuto a otro.
+Nieva un poco. Todavía no mucho, pero sí lo suficiente para ser humildes.
+Una nieve suave hoy. Preciosa de ver, delicada de conducir.
+
+## wx_snow | colour | normal
+Ahora nieva con fuerza. La carretera desaparece bajo un manto blanco.
+Nevada fuerte en el tramo. Encontrar el borde de la carretera ya es la mitad del trabajo.
+La nieve cae espesa. Las roderas se llenan delante de nuestros ojos.
+Con esta nieve, puedes perder la carretera por completo tras un cambio de rasante.
+Fuertes nevadas hoy. Rally de invierno de verdad.
+
+## wx_blizzard | colour | high
+¡Hay una ventisca ahí fuera! Apenas se ve el capó.
+Una ventisca de verdad en el tramo. Es una locura, una locura preciosa.
+La nieve sopla en horizontal, visibilidad casi nula. Solo los valientes, o los locos, irán rápido.
+¡Condiciones de ventisca! Seguir en la carretera ya es un triunfo.
+Apenas veo el coche, y eso que lo miro en una pantalla. ¿Cómo será ahí dentro?
+
+## tod_midday | colour | normal
+Mediodía en el tramo. El sol está alto, las sombras son cortas.
+Es la mitad del día. Mucha luz, y ningún sitio donde esconderse.
+Pleno mediodía en el tramo. Buena luz, buena visibilidad.
+La hora de comer. Bueno, para nosotros. Los pilotos tienen otras cosas en la cabeza.
+
+## tod_afternoon | colour | normal
+La tarde en el tramo. El sol empieza a bajar detrás de los árboles.
+Media tarde. La carretera ha tenido todo el día para calentarse.
+Luz de tarde. Cuidado con el sol bajo en las curvas hacia el oeste.
+Una tarde preciosa. Las sombras se alargan sobre la carretera.
+
+## tod_evening | colour | normal
+Ya es de noche. La luz baja, y se encienden los faros.
+Se hace tarde. Oscuro bajo los árboles, todavía algo de luz en el cielo.
+Un tramo al anochecer. Esta penumbra es la más difícil de leer.
+El sol se pone. Pronto los faros harán todo el trabajo.
+
+## tod_morning | colour | normal
+A primera hora, quizás quede algo de escarcha en las curvas en sombra.
+Una mañana fresca en el tramo. Aire frío, neumáticos fríos.
+La luz de la mañana, baja y dorada entre los árboles. Preciosa, y cegadora.

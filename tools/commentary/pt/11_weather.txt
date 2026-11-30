@@ -1,0 +1,91 @@
+# O tempo e a hora do dia, um grupo para cada tipo que o jogo conhece.
+
+## wx_clear | colour | normal
+Nenhuma nuvem no céu. Visibilidade perfeita, e a estrada está sequinha.
+Céu azul sobre a especial hoje. É dia de atacar.
+Claro e aberto. A única coisa a vigiar é o sol piscando entre as árvores.
+Seco e aberto, a aderência vai ser praticamente ideal.
+Condições maravilhosas. Hoje só o cronômetro está sob pressão.
+Tempo aberto, estradas secas. É aqui que se vê quem é rápido de verdade.
+
+## wx_cloud | colour | normal
+Céu encoberto sobre a especial, mas por enquanto continua seco.
+Cinzento e fechado, mas a estrada está seca, e é isso que importa.
+Nuvens pesadas hoje. A luz fica chapada, e as lombadas são mais difíceis de ler.
+Nuvens chegando pelos morros. Tomara que guardem a chuva para elas.
+Nublado e fresco. Boa aderência, e nada de sol no olho.
+
+## wx_fog | colour | normal
+A neblina está baixa sobre a especial. Em alguns pontos, dá para ver só alguns carros à frente.
+Tem cerração. As árvores somem no cinza depois de cinquenta metros.
+Neblina hoje. Dá para ouvir mais o navegador do que ver a estrada.
+Bancos de neblina indo e vindo. Do claro ao cego em uma única curva.
+Com essa neblina, os pontos de frenagem aparecem do nada.
+Uma neblina de não ver um palmo em alguns trechos. Confiem nas notas.
+
+## wx_lightrain | colour | normal
+Uma chuvinha fina. Só o suficiente para deixar a estrada ensaboada.
+Está garoando. Na verdade, o pior molhado. Escorrega, mas parece seco.
+Chuva fraca hoje. A aderência vai e volta de uma curva para a outra.
+Umas gotas no para-brisa. A estrada começa a brilhar.
+Está úmido lá fora. Não encharcado, só traiçoeiro.
+
+## wx_rain | colour | normal
+Agora está chovendo de verdade. Água parada, spray e pouquíssima aderência.
+Chuva forte na especial. As poças podem tirar o carro da trajetória.
+Está caindo um toró. Os limpadores estão fazendo hora extra lá dentro.
+Chuva, e muita. Um dia para os corajosos, e para os prudentes.
+Com essa chuva, cada frenagem vira uma aposta.
+Molhado, molhado, molhado. Só movimentos suaves. Um mais brusco e é saída de pista.
+
+## wx_storm | colour | high
+Uma tempestade sobre a especial! Trovões, raios e chuva torrencial.
+É um temporal de verdade lá fora. A visibilidade está catastrófica.
+Riachos atravessando a estrada, a chuva chicoteando. Isso é rali de sobrevivência.
+Tempestade hoje! Eu não deixaria nem o cachorro sair nesse tempo, imagina um carro de rali.
+Os trovões ecoam pelos morros. Os pilotos devem estar com os dedos brancos no volante.
+Condições de tempestade. Terminar essa especial já vai ser uma façanha.
+
+## wx_lightsnow | colour | normal
+Uns flocos caindo devagarinho. Muito bonito, e muito escorregadio.
+Neve fraca. A estrada vai ganhando uma camada fina e branca.
+Flocos nos faróis. A aderência muda a cada minuto.
+Está nevando um pouco. Ainda não é muito, mas é o suficiente para ter humildade.
+Uma neve suave hoje. Linda de ver, delicada de pilotar.
+
+## wx_snow | colour | normal
+Agora está nevando forte. A estrada some debaixo de um manto branco.
+Neve pesada na especial. Achar a beira da estrada já é metade do trabalho.
+A neve cai grossa. Os sulcos vão se enchendo na frente dos nossos olhos.
+Com essa neve, dá para perder a estrada inteira depois de uma lombada.
+Nevascas fortes hoje. Rali de inverno de verdade.
+
+## wx_blizzard | colour | high
+É uma nevasca lá fora! Mal dá para ver o capô.
+Uma nevasca de verdade na especial. É uma loucura, uma loucura linda.
+A neve voa na horizontal, visibilidade quase zero. Só os corajosos, ou os malucos, vão andar rápido.
+Condições de nevasca! Ficar na estrada já é um triunfo.
+Eu mal vejo o carro, e estou olhando numa tela. Imagina como deve estar lá dentro?
+
+## tod_midday | colour | normal
+Meio-dia na especial. O sol está alto, as sombras estão curtas.
+É o meio do dia. Muita luz, e nenhum lugar para se esconder.
+Meio-dia em ponto na especial. Boa luz, boa visibilidade.
+Hora do almoço. Bom, para nós. Os pilotos estão com outras coisas na cabeça.
+
+## tod_afternoon | colour | normal
+A tarde na especial. O sol começa a descer atrás das árvores.
+Meio da tarde. A estrada teve o dia todo para esquentar.
+Luz de tarde. Cuidado com o sol baixo nas curvas para o oeste.
+Uma tarde linda. As sombras vão se alongando na estrada.
+
+## tod_evening | colour | normal
+Já é noitinha. A luz está caindo, e os faróis acendem.
+Está ficando tarde. Escuro debaixo das árvores, ainda um pouco de luz no céu.
+Uma especial no fim do dia. Essa penumbra é a mais difícil de ler.
+O sol está se pondo. Logo os faróis vão fazer todo o trabalho.
+
+## tod_morning | colour | normal
+Bem cedinho, talvez ainda tenha um pouco de geada nas curvas na sombra.
+Uma manhã fresca na especial. Ar frio, pneus frios.
+A luz da manhã, baixa e dourada entre as árvores. Linda, e ofuscante.

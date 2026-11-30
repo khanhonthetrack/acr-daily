@@ -1,0 +1,128 @@
+# Zwischen den Autos: die Studioseiten, das Warten, TV wechselt zur anderen Daily, ruhige Momente.
+
+## tv_move | lead | normal
+Hier ist niemand auf der Prüfung, also ab zur anderen Daily.
+Hier ist es ruhig geworden. Suchen wir Action auf der anderen Prüfung.
+Hier passiert gerade nichts, wir wechseln zur anderen Daily.
+Wir lassen diese erst mal. Auf der anderen Prüfung fährt jemand.
+Szenenwechsel. Ab zur anderen Daily.
+Ruhig hier, aber auf der anderen ist ein Auto unterwegs. Los!
+Wir wechseln jetzt zur anderen Daily. Da drüben ist Action.
+Hier fährt gerade niemand. Schauen wir zur anderen Prüfung.
+Die Prüfung ist ruhig, suchen wir jemanden, der fährt.
+Ab zur anderen Daily! Bleiben Sie dran.
+Alles ruhig hier. Dahin, wo die Action ist.
+Schauen wir, was auf der anderen Prüfung los ist.
+
+## waiting | lead | calm
+Wir warten auf das nächste Auto.
+Gerade niemand auf der Prüfung. Schauen wir uns die Zeiten an.
+Eine kleine Pause. Das nächste Team kann nicht weit sein.
+Die Prüfung ist ruhig, aber das bleibt nicht lange so.
+Kein Auto auf der Prüfung. Zeit für eine Zwischenbilanz.
+Ein ruhiger Moment. Zeit für einen Kaffee.
+Gerade fährt niemand. Gleich kommt jemand.
+Ruhig da draußen. Die Ruhe vor dem nächsten Sturm.
+Wir warten auf den nächsten Mutigen.
+Die Straße ist leer. Die Streckenposten können sich die Beine vertreten.
+Wir sind zwischen zwei Autos.
+Eine kleine Verschnaufpause für uns.
+Ein ruhiger Moment. Ein Blick auf die Wertung.
+Die Prüfung ist frei. Wer kommt als Nächstes?
+Niemand auf der Straße, aber genug zu bereden.
+Die Prüfung ist leer, aber die Wertung erzählt eine Geschichte.
+Irgendwo setzt gerade jemand den Helm auf, da bin ich sicher.
+
+## studio_top | lead | normal
+Schauen wir uns die Wertung an, wie sie gerade steht.
+Hier ist die Wertung. Wer führt heute?
+Ein Blick auf die bisherigen Zeiten.
+So steht die Daily gerade.
+Die Wertung also. Sehr schnelle Zeiten da oben.
+Schauen wir auf die Spitze.
+Die heutige Wertung. Schon viele schnelle Läufe.
+Mal sehen, wer die Daily anführt.
+Der erste Platz, den will jeder.
+Ein Blick auf die Tafel. Die Abstände erzählen eine Geschichte.
+Die Zeiten bisher. Kann jemand die Spitze schlagen?
+Die Wertung. An manchen Stellen ist es eng.
+Die Spitze hat eine echte Marke gesetzt.
+Hier steht jeder. Kleine Abstände, großes Ego.
+
+## studio_lines | lead | normal
+Schauen wir, wo diese Daily gewonnen wird.
+Hier ist ein Abschnitt, in dem die Besten wirklich den Unterschied machen.
+Dieser Teil trennt die Schnellen von den sehr Schnellen.
+Vergleichen wir die Besten auf diesem Stück.
+Hier wird Zeit gewonnen, und verloren.
+Auf diesem Stück Straße wird die Daily entschieden, glaube ich.
+Schauen Sie sich die Linien in diesem Abschnitt an. Faszinierend.
+Andere Linien, andere Zeiten. Schauen Sie mal.
+Dieser Abschnitt hat schon einige erwischt.
+Das ist das Schlüsselstück des Tages.
+
+## studio_sectors | lead | normal
+Schauen wir auf die Sektoren. Wer ist wo am schnellsten?
+Die schnellsten Sektorzeiten von heute.
+Die Sektoren zeigen, wo jeder stark ist.
+Teilen wir die Prüfung in Sektoren. Interessante Zahlen.
+Die Sektorzeiten. Niemand ist überall der Schnellste.
+Ein Blick auf die Sektorzeiten. Ein paar Überraschungen.
+Die besten Zeiten jedes Sektors. Zusammen wäre das ein Monsterlauf.
+Sektor für Sektor, die Geschichte der Daily.
+Die Sektorzeiten zeigen, wo die Prüfung wirklich beißt.
+
+## studio_stage | lead | normal
+Schauen wir uns die heutige Prüfung an.
+Hier ist die Prüfung. Ein echter Test.
+Ein kurzer Blick auf das Profil der Prüfung.
+Hier sind wir heute. Ein großartiges Stück Straße.
+Die heutige Herausforderung. Das Auto, die Bedingungen, und die Straße selbst.
+Die Prüfung also. Viel Abwechslung drin.
+Schauen wir, was die Teams erwartet.
+Hier ist die Karte. Schauen Sie sich all die Kurven an.
+Die heutige Prüfung, in voller Pracht.
+Hier ist die Prüfung. Kennen, respektieren, angreifen.
+
+## colour_studio | colour | normal
+Die Zeit an der Spitze sieht stark aus, aber sicher würde ich sie nicht nennen.
+Wenn die Abstände so klein sind, zählt jede Kurve.
+Am Ende des Tages gibt es in der Wertung immer Überraschungen.
+Ich würde gern sehen, wie jemand diese Bestzeit richtig angreift.
+Die Schnellsten sind die, die die wenigsten kleinen Fehler machen.
+Schauen Sie auf die Abstände. Zehntel, nicht Sekunden, ganz oben.
+Ein einziger großer Lauf kann die Wertung auf den Kopf stellen.
+Da oben sind exzellente Zeiten. Schwer zu schlagen.
+Alles hängt an einem Lauf. Das ist das Schöne an der Daily.
+Ich glaube, die Bestzeit ist schlagbar, wenn jemand den Mut hat.
+Beständigkeit bringt eine gute Zeit. Mut bringt die Bestzeit.
+Die Wertung lügt nie. Deshalb ist sie so grausam.
+Es ist eng. Richtig eng. Großartig anzusehen.
+Sie wären überrascht, wie viel Zeit in den Bremszonen steckt.
+Ein sauberer Lauf ist mehr wert als ein heldenhafter mit einem Fehler.
+Es ist noch Zeit, dass jemand alles durcheinanderwirbelt.
+Ich würde auf die späten Starter achten. Sie haben alle Zeiten gesehen.
+Jede Daily hat ihre Geschichte, und diese ist eine gute.
+Die ersten drei trennt fast nichts.
+Ich mache das schon lange, und es wird nie langweilig.
+Komische Sache, die Daily. Morgen geht alles von vorne los.
+Gute Fahrer lassen es einfach aussehen. Ist es nicht.
+Wenn ich fahren würde, wäre ich heute mit den Top zehn sehr glücklich.
+
+## colour_intro | colour | normal
+Eine Prüfung, die Rhythmus belohnt. Die ersten Kurven richtig, und alles fließt.
+Ich wäre am Anfang vorsichtig. Es ist enger, als es aussieht.
+Der Belag ändert sich im Laufe der Prüfung. Auf den Grip achten.
+Hier braucht man Geduld. Die Zeit holt man in den schnellen Abschnitten.
+Das Auto passt gut zu dieser Prüfung, glaube ich. Das sollte schnell sein.
+Die Schnellsten werden die sein, die über die Kuppen mutig sind.
+Sie ist lang genug, dass die Konzentration zum Faktor wird.
+Es gibt ein paar knifflige Abzweigungen, an denen man sich leicht vertut.
+Ich glaube, die Daily wird in der zweiten Hälfte gewonnen.
+Sauber im Langsamen, und im Schnellen laufen lassen.
+Eine wunderschöne Prüfung, aber sie beißt, wenn man gierig wird.
+Die Bremszonen sind heikel. Viele Wechsel in der Querneigung.
+Ich habe gesehen, wie diese Prüfung sehr gute Fahrer erwischt hat.
+Einsatz und Genauigkeit. Das verlangt diese Prüfung.
+Am Anfang nicht übertreiben. Die Prüfung ist länger, als man denkt.
+Eine Prüfung mit echtem Charakter. Eine meiner liebsten.

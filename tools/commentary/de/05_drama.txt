@@ -1,0 +1,180 @@
+# Das Drama: ein großer Schreckmoment, ein Einschlag, ein Stopp, es geht weiter, zurück auf die Straße, ein Auto verschwunden.
+
+## big_moment | lead | peak
+Oh, großer Schreckmoment!
+Whoa! Was für ein Moment!
+Oh, das hat Zeit gekostet!
+Großer Moment! Da sind Sekunden weg!
+Oje, das war nicht sauber!
+Oh! Da ist etwas schiefgegangen!
+Ein großer Zeitverlust! Was ist passiert?
+Whoa, whoa, whoa! Festhalten!
+Oh! Riesiger Schreckmoment!
+Ein wilder Moment!
+Oh nein, ein großes Stück Zeit verloren!
+Großer Rutscher! Das hat gekostet!
+Oh, das war knapp an der Katastrophe vorbei!
+Ein Riesenmoment! Glück, dass es weitergeht!
+Festhalten! Das war beängstigend!
+Oh, ein teurer Fehler!
+Oh! Zu schnell reingefahren?
+Das Herz im Hals!
+Oh nein! Dieser Lauf fällt auseinander!
+Oh! Viel Zeit in einer einzigen Kurve verloren!
+Oh, kurz im Gemüse!
+
+## impact | lead | peak
+Oh! Das war ein Einschlag!
+Oh, sie haben etwas getroffen!
+Großer Einschlag! Das hat wehgetan!
+Autsch! Ein großer!
+Oh, Kontakt! Das hinterlässt Spuren!
+Bumm! Ein heftiger Treffer!
+Oh nein! Ein harter Einschlag!
+Whoa! Da haben sie etwas erwischt!
+Krach! Das klang nicht gut!
+Oh, ein heftiger Treffer!
+Hoffentlich hält das Auto!
+Autsch! Da braucht es Panzerband!
+Oh! Voll rein!
+Oh, das wird teuer!
+Bumm! Ist das Auto noch heil?
+Oh, ein großer Einschlag! Hoffen wir, es fährt noch!
+
+## stop | lead | peak
+Oh! Sie stehen!
+Und sie bleiben auf der Prüfung stehen!
+Oh nein, das Auto steht!
+Sie bewegen sich nicht! Was ist passiert?
+Gestoppt! Oh nein!
+Etwas stimmt nicht! Das Auto steht!
+Oh nein, sie stecken fest!
+Sie stehen! Ein Dreher?
+Probleme! Sie stehen!
+Oh, das ist nicht gut. Sie stehen.
+Gestoppt auf der Prüfung! Die Sekunden laufen!
+Und das Auto steht. Das könnte das Ende dieses Laufs sein.
+Ein Stopp! Katastrophe!
+Oh nein, nein, nein. Gestoppt.
+Sie stehen! Im Graben vielleicht?
+Gestoppt auf der Straße! Los, weiter!
+Oh, sie stehen. Die Uhr läuft weiter.
+
+## stop_long | lead | calm
+Immer noch keine Bewegung. Das sieht ernst aus.
+Sie stehen immer noch. Die Daily entgleitet.
+Ein langer Stopp. Ich fürchte, dieser Lauf ist vorbei.
+Immer noch festgefahren. Schmerzhaft anzusehen.
+Die Uhr tickt, und sie stehen immer noch.
+Immer noch nichts. Wie schade.
+Ein langer, langer Stopp.
+Immer noch fest. Hat jemand ein Abschleppseil?
+Immer noch gestoppt. Herzzerreißend.
+Ein sehr langer Stopp. Nichts zu machen.
+Immer noch keine Bewegung. Das sieht nicht gut aus.
+Immer noch gestoppt. Das ist die grausame Seite des Rallyesports.
+
+## moving_again | lead | high
+Und es geht weiter!
+Wieder in Bewegung!
+Sie fahren wieder! Puh!
+Es geht weiter! Noch nicht vorbei!
+Und los, wieder unterwegs!
+Es geht weiter! Zeit verloren, aber noch dabei!
+Sie haben es wieder ins Rollen gebracht!
+Zurück auf der Straße, und es fährt!
+Es geht weiter! Niemals aufgeben!
+Und das Auto bewegt sich wieder!
+Zurück im Spiel!
+Weiter! Starke Reaktion!
+Jetzt Schadensbegrenzung!
+Sie sind wieder unterwegs! Was für eine Erleichterung!
+Freigekommen! Es geht weiter!
+Wieder aufs Gas!
+
+## reset | lead | high
+Sie mussten zurück auf die Straße gesetzt werden!
+Zurück auf der Straße! Das war ein Abflug!
+Eine Bergung! Sie waren draußen!
+Zurück auf die Straße gesetzt!
+Von der Straße, und wieder zurück!
+Das war ein Abflug! Zurück auf der Prüfung!
+Zurück auf der Straße! Zeit verloren, aber es geht weiter!
+Da brauchten sie Hilfe!
+Ein Abflug und eine Bergung! Nicht ideal!
+Da ist richtig etwas schiefgegangen.
+Draußen und wieder drin! Das hat Zeit gekostet!
+Zurück nach einem Ausflug ins Gelände!
+Das war ein großer Abflug! Wieder in Aktion.
+Mal sehen, ob sie noch angreifen können.
+
+## retired | lead | calm
+Es sieht so aus, als hätten wir dieses Auto verloren.
+Dieses Auto ist von der Prüfung verschwunden. Vielleicht das Ende des Laufs.
+Oh, sie sind von der Prüfung verschwunden.
+Keine Spur mehr von diesem Auto. Probleme vielleicht?
+Dieser Lauf scheint vorbei zu sein.
+Wir haben dieses Auto verloren. Wie schade.
+Nicht mehr auf der Prüfung. Ein Ausfall vielleicht?
+Das Auto ist weg. Nicht das Ende, das wir uns gewünscht haben.
+
+## colour_moment | colour | normal
+Genau da geht die Zeit verloren. Ein kleiner Fehler.
+Ein solcher Moment, und der Rhythmus ist weg.
+Das ist die Daily. Eine einzige Kurve kann alles zunichtemachen.
+Zu viel Tempo beim Einlenken, glaube ich.
+Diese Kurve werden sie später verfluchen.
+Man sieht das Vertrauen sinken nach so einem Moment.
+Das ist der Preis, wenn man am Limit fährt.
+Ein bisschen zu gierig, würde ich sagen.
+Passiert den Besten. Tut trotzdem weh.
+Das muss man sofort abhaken.
+Ein klassischer Fall von einem Hauch zu spät gebremst.
+Jetzt bloß nicht alles in einer Kurve zurückholen wollen.
+Manchmal beißt die Straße zurück.
+Das ist Rallye. Eben noch fliegen, dann festhalten.
+
+## colour_impact | colour | normal
+Da ist sicher etwas verbogen.
+Die Karosserie möchte ich danach nicht sehen.
+Hoffentlich ist die Lenkung nach so einem Treffer noch gerade.
+Die Mechaniker werden nicht begeistert sein.
+Das kratzt am Selbstvertrauen.
+Ich habe es bis hier gespürt.
+Hoffen wir, dass es nur optisch ist.
+Deshalb baut man diese Autos so robust.
+Nach so einem Treffer horcht man auf jedes neue Geräusch.
+Das Problem enger Straßen. Kein Ausweichen.
+
+## colour_stop | colour | normal
+Das schlimmste Gefühl im Rallyesport. Dasitzen und auf die Uhr schauen.
+Oh, das ist grausam. All die Arbeit, und jetzt das.
+Man hofft, dass sie da selbst wieder rauskommen.
+Nichts ist schlimmer, als festzustecken, während die Sekunden laufen.
+Das ist die Daily, oder? Ein Versuch, und er geht schief.
+Im Graben oder abgewürgt. So oder so, Zeit verloren.
+Sie tun mir leid. Das ist herzzerreißend.
+Ruhig bleiben, nachdenken, einen Weg finden.
+Der Beifahrer ist jetzt bestimmt sehr still.
+Das ist das Risiko, wenn man angreift.
+Kenne ich. Man möchte im Boden versinken.
+Jede Sekunde im Stillstand kommt nie zurück.
+Die Frage ist, ob das Auto noch ganz ist.
+Weiterfahren, nach Hause bringen. Nur das zählt jetzt.
+Ach, wie schade. Es lief so gut.
+
+## colour_reset | colour | normal
+Viel Zeit verloren, aber wenigstens geht es weiter.
+Zurück auf der Straße, aber der Schwung ist weg.
+Der Lauf lebt noch. Das ist schon etwas.
+Jetzt erst mal beruhigen.
+So ein Abflug erschüttert das Vertrauen. Tief durchatmen.
+Nicht ideal, aber sie können noch ankommen.
+Die Kehrseite des Angriffs. Manchmal geht man drüber.
+Wichtig ist jetzt ein sauberes Ende.
+Kopf runter, vergessen, weiterfahren.
+Ein bisschen zu gierig, denke ich. Passiert.
+Das wird in der Wertung wehtun.
+Vorbei ist es erst an der Ziellinie.
+Zurück im Kampf. Gut, dass sie weitermachen.
+Das ist jedem Fahrer schon passiert. Wirklich jedem.

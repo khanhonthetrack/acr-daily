@@ -98,7 +98,7 @@ SCREAM_GAP_S = 25.0
 # a laugh from the other one after a funny line (bank 'fun': 12_funny.txt, funny_drive, colour_funny), after a chat's
 # last line
 LAUGH_P, SCENE_LAUGH_P = 0.45, 0.4
-LAUGHING = re.compile(r'^\W*(ha|he|bwa|ah|ih|あは|はは|ふふ|わは|へへ)', re.I)   # (a laugh already: no laugh at it)
+LAUGHING = re.compile(r'^\W*(ha|he|bwa|ah|ih|ja|rs|kk|rá|あは|はは|ふふ|わは|へへ|哈|嘿|呵|嘻)', re.I)   # (a laugh already)
 SEASON_WELCOME_P = 0.5            # in its season (Christmas, the new year, Halloween), the welcome said for it
 CALLBACK_P = 0.5                  # a running joke that can come back now, before any other chat
 LEADER_P = 0.6                    # the studio's board: the day's #1 by name, when their line is recorded
@@ -130,7 +130,8 @@ CAPTION_LINGER_S = 0.9            # a caption stays this long after its line
 HOLD_PRIO = 5                     # a line this important holds WATCH's AUTO cut to another car while said
 REPLAY_END_S = 15.0               # a REPLAY held at its end (the finish line): still said this long (the finish call)
 REPLAY_JUMP_MS = 1500.0           # a REPLAY's clock this far off the wall clock between two looks: moved (a jump, a seek)
-LIVE_WORD = re.compile(r'\blive\b|\ben direct\b|\bin diretta\b|生中継|生放送|ライブ', re.I)   # (a line that says
+LIVE_WORD = re.compile(r'\blive\b|\ben direct\b|\bin diretta\b|生中継|生放送|ライブ|\ben directo\b|\bao vivo\b|直播|'
+                       r'na żywo|\bélő', re.I)   # (a line that says
 #                                                                     it's live, in any language: not over a replay)
 WELCOME_AGAIN_S = 600.0          # welcomed this recently: a new WATCH (TV's move to the other daily) isn't again
 _welcomed_at = -1e9
@@ -848,7 +849,8 @@ class Booth:
             return False
         if not name.isascii():                           # (ナナミ: no word boundaries in Japanese)
             return name in t
-        return re.search(r'\b%s\b' % re.escape(name), t, re.I) is not None
+        # the stem, so a name that changes its ending still counts (Polish "Zofio?" for ZOFIA)
+        return re.search(r'\b%s\w*' % re.escape(name[:-1]), t, re.I) is not None
 
     def _next(self, now):
         self.pending = [p for p in self.pending if p['exp'] > now]

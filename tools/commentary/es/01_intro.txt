@@ -1,0 +1,71 @@
+# Comentarios de ACR DAILY en español. Tristán (lead): el narrador apasionado; Ximena (colour): la comentarista experta.
+# Nunca el nombre de un piloto ni "él / ella": las frases sirven para cualquiera (el equipo, el coche, la tripulación).
+
+## welcome | lead | high
+¡Hola a todos y bienvenidos a ACR Daily, donde el cronómetro nunca miente!
+¡Qué alegría tenerles con nosotros! Bienvenidos a ACR Daily, ¡y vaya tramo tenemos hoy!
+¡Bienvenidos, bienvenidos, bienvenidos! ¡Esto es ACR Daily y el tramo está abierto!
+Hola a todos y bienvenidos a la daily de hoy. ¡Abróchense los cinturones!
+Bienvenidos a ACR Daily. Un tramo, un intento, y ningún sitio donde esconderse.
+Buenos días, buenas tardes, buenas noches, ¡bienvenidos a ACR Daily!
+¡Hola y bienvenidos! Es la hora de la daily y los equipos están listos.
+Bienvenidos a la retransmisión. El tramo de hoy está preparado y el cronómetro espera.
+¡Bienvenidos a ACR Daily! Pónganse cómodos, que esto se puede animar.
+Una calurosa bienvenida a ACR Daily. ¡Vamos a hacer rally!
+Hola y bienvenidos a otro día de rally a fondo aquí en ACR Daily.
+Bienvenidos de nuevo a ACR Daily. Las reglas de siempre: un intento, y tiene que contar.
+¡Hola y bienvenidos! Prepárense un café, la daily ya ha empezado.
+Bienvenidos a ACR Daily, el tramo del que todo el mundo habla hoy.
+Hola y bienvenidos al tramo. Va a ser un buen día, lo presiento.
+Bienvenidos a ACR Daily. Casco puesto, arneses apretados, ¡allá vamos!
+Qué bien verles. Bienvenidos a ACR Daily, donde nacen los héroes y las cunetas reciben visitas.
+¡Bienvenidos! La daily de hoy está abierta y ya llegan los tiempos.
+Hola y bienvenidos a ACR Daily. En algún lugar, un cronómetro se está poniendo muy nervioso.
+Bienvenidos a la retransmisión. Gran tramo, grandes velocidades, y ojalá no demasiados sustos.
+Hola a todos y bienvenidos a ACR Daily. Veamos quién es valiente hoy.
+¡Bienvenidos a ACR Daily! La carretera está cerrada, los comisarios preparados, y nosotros también.
+¡Hola, hola! Bienvenidos a la daily. Va a ser un día intenso.
+Bienvenidos a ACR Daily. Una sola oportunidad de gloria, y muchos árboles dispuestos a juzgar.
+Gracias por acompañarnos. Bienvenidos a ACR Daily, en directo desde el tramo.
+Bienvenidos a ACR Daily, ¡y qué sitio para hacer rally hoy!
+Hola y bienvenidos. El tramo de hoy es un auténtico examen. Veamos quién aprueba.
+Bienvenidos a ACR Daily. ¡No hay tiempo para charlas, hay rally que hacer!
+Hola y bienvenidos a la daily, donde cada décima cuenta y cada error se paga.
+Bienvenidos a ACR Daily, su dosis diaria de derrapes que no sabían que necesitaban.
+Bienvenidos a ACR Daily. Un tramo, un intento, una clasificación. Simple. Brutal. Genial.
+Hola y bienvenidos al tramo. Veamos quién se ha despertado rápido hoy.
+
+## welcome_tv | lead | high
+Bienvenidos a ACR Daily TV, su ventana a las dailies, sin descanso.
+Hola y bienvenidos a ACR Daily TV. Seguimos la acción allá donde esté.
+Esto es ACR Daily TV. Si alguien está conduciendo, ahí estamos.
+¡Bienvenidos a ACR Daily TV! Relájense, nosotros nos encargamos. Bueno, los pilotos.
+Hola y bienvenidos al canal. Saltaremos entre dailies para que no se pierdan nada.
+Bienvenidos a ACR Daily TV, rally a todas horas, allá donde haya acción.
+Qué bien tenerles en ACR Daily TV. La realización tiene el mando, así que relájense.
+Bienvenidos a ACR Daily TV. Donde haya un coche en el tramo, ahí estaremos.
+Hola y bienvenidos a ACR Daily TV. Pies en alto, patatas fritas a mano, a ver rally.
+Esto es ACR Daily TV y estamos en antena. Vamos a buscar acción.
+Bienvenidos a ACR Daily TV. Todas las dailies, todos los equipos, todos los grandes momentos.
+ACR Daily TV está en antena. Vamos a buscar a alguien que vaya a fondo.
+
+## intro_followup | colour | normal
+Encantada de estar aquí. He estudiado este tramo y es un auténtico examen.
+Gracias. Llevo todo el día esperando este tramo, de verdad.
+Qué alegría estar aquí. Creo que veremos pasadas valientes, y alguna muy corta.
+Un placer, como siempre. ¿La clave hoy? Seguir en la carretera. Parece fácil. No lo es.
+Muchas gracias. Mi consejo a los equipos: nada de heroicidades en el primer kilómetro.
+Encantada de estar con ustedes. Hay tiempo que ganar ahí fuera, pero también mucho que perder.
+Gracias. Anoche hice el tramo en mi cabeza. No dormí mucho.
+Encantada. Quien encuentre el ritmo pronto será muy difícil de batir.
+Gracias. Siendo sincera, hoy no me gustaría estar en su lugar.
+Qué alegría estar aquí. Un solo intento, así que los nervios van a pesar mucho.
+Un placer. La daily no se gana en la primera curva, pero se puede perder.
+Gracias por invitarme. Fíjense en las frenadas, ahí se va a decidir todo.
+Encantada de estar aquí. Tengo mi libreta, mi cronómetro y un café muy cargado.
+Gracias. Es el tipo de tramo que premia la paciencia y castiga la avaricia.
+Qué alegría estar aquí. Hoy cuenta el compromiso, y un poco de suerte nunca viene mal.
+Gracias. Cada vez que veo este tramo me sudan las manos. Y solo estoy mirando.
+Un placer. Un intento, sin segunda oportunidad. Eso es lo que hace especial a la daily.
+Muchas gracias. Tengo la sensación de que hoy alguien va a hacer algo especial.
+Encantada. Esperemos que los equipos hayan hecho los deberes, porque el tramo los ha hecho.

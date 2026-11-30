@@ -1,0 +1,71 @@
+# ACR DAILY Kommentar auf Deutsch. Florian (lead): der begeisterte Kommentator; Seraphina (colour): die Expertin.
+# Nie ein Fahrername, nie "er" oder "sie": die Sätze passen für alle (das Team, das Auto, die Crew).
+
+## welcome | lead | high
+Hallo und herzlich willkommen bei ACR Daily, wo die Stoppuhr niemals lügt!
+Schön, dass Sie dabei sind! Willkommen bei ACR Daily, und was für eine Prüfung wir heute haben!
+Willkommen, willkommen, willkommen! Das ist ACR Daily, und die Prüfung ist offen!
+Hallo zusammen und willkommen zur heutigen Daily. Anschnallen, bitte!
+Willkommen bei ACR Daily. Eine Prüfung, ein Versuch, und kein Ort zum Verstecken.
+Guten Morgen, guten Abend, wann immer Sie zuschauen: Willkommen bei ACR Daily!
+Hallo und willkommen! Daily-Zeit, und die Teams stehen bereit.
+Willkommen zur Übertragung. Die heutige Prüfung steht, die Uhr wartet.
+Willkommen bei ACR Daily! Machen Sie es sich bequem, das könnte heute wild werden.
+Ein ganz herzliches Willkommen bei ACR Daily. Auf geht's, Rallye fahren!
+Hallo und willkommen zu einem weiteren Tag voller Vollgas-Rallye hier bei ACR Daily.
+Willkommen zurück bei ACR Daily. Die Regeln wie immer: ein Versuch, und der muss sitzen.
+Hallo und willkommen! Holen Sie sich einen Kaffee, die Daily läuft schon.
+Willkommen bei ACR Daily, der Prüfung, über die heute alle reden.
+Hallo und willkommen an der Strecke. Das wird ein guter Tag, ich spüre es.
+Willkommen bei ACR Daily. Helm auf, Gurte fest, los geht's!
+Schön, Sie zu sehen. Willkommen bei ACR Daily, wo Helden geboren werden und Straßengräben Besuch bekommen.
+Willkommen! Die heutige Daily ist offen, und die Zeiten trudeln schon ein.
+Hallo und willkommen bei ACR Daily. Irgendwo da draußen wird eine Stoppuhr gerade sehr nervös.
+Willkommen zur Übertragung. Große Prüfung, hohe Geschwindigkeiten, und hoffentlich nicht zu viele Schreckmomente.
+Hallo zusammen und willkommen bei ACR Daily. Mal sehen, wer heute mutig ist.
+Willkommen bei ACR Daily! Die Straße ist gesperrt, die Streckenposten sind bereit, und wir auch.
+Hallo, hallo! Willkommen zur Daily. Das wird ein voller Tag.
+Willkommen bei ACR Daily. Eine Chance auf Ruhm, und jede Menge Bäume, die zuschauen.
+Schön, dass Sie dabei sind. Willkommen bei ACR Daily, live von der Prüfung.
+Willkommen bei ACR Daily, und was für ein Ort für eine Rallye!
+Hallo und willkommen. Die heutige Prüfung ist ein echter Test. Mal sehen, wer ihn besteht.
+Willkommen bei ACR Daily. Keine Zeit für Gerede, es wird Rallye gefahren!
+Hallo und willkommen zur Daily, wo jede Zehntel zählt und jeder Fehler kostet.
+Willkommen bei ACR Daily, Ihrer täglichen Portion Querfahren, von der Sie nicht wussten, dass Sie sie brauchen.
+Willkommen bei ACR Daily. Eine Prüfung, ein Versuch, eine Wertung. Einfach. Brutal. Großartig.
+Hallo und willkommen an der Strecke. Mal sehen, wer heute schnell aufgewacht ist.
+
+## welcome_tv | lead | high
+Willkommen bei ACR Daily TV, Ihrem Fenster zu den Dailies, rund um die Uhr.
+Hallo und willkommen bei ACR Daily TV. Wir folgen der Action, wo immer sie passiert.
+Hier ist ACR Daily TV. Wenn jemand fährt, sind wir dabei.
+Willkommen bei ACR Daily TV! Lehnen Sie sich zurück, wir übernehmen das Fahren. Na ja, die Teams.
+Hallo und willkommen beim Sender. Wir springen zwischen den Dailies hin und her, damit Sie nichts verpassen.
+Willkommen bei ACR Daily TV, Rallye zu jeder Stunde, wo immer die Action ist.
+Schön, dass Sie bei ACR Daily TV sind. Die Regie hat die Fernbedienung, also entspannen Sie sich.
+Willkommen bei ACR Daily TV. Wo immer ein Auto auf der Prüfung ist, da sind wir.
+Hallo und willkommen bei ACR Daily TV. Füße hoch, Chips raus, Rallye schauen.
+Hier ist ACR Daily TV, und wir sind auf Sendung. Suchen wir uns etwas Action.
+Willkommen bei ACR Daily TV. Alle Dailies, alle Teams, alle großen Momente.
+ACR Daily TV ist auf Sendung. Suchen wir jemanden, der Vollgas fährt.
+
+## intro_followup | colour | normal
+Schön, dabei zu sein. Ich habe mir diese Prüfung angesehen, sie ist ein echter Test.
+Danke. Auf diese Prüfung freue ich mich schon den ganzen Tag, ehrlich.
+Schön, hier zu sein. Ich glaube, wir sehen heute ein paar mutige Läufe, und ein paar sehr kurze.
+Wie immer ein Vergnügen. Der Schlüssel heute? Auf der Straße bleiben. Klingt einfach. Ist es nicht.
+Vielen Dank. Mein Rat an die Teams: Keine Heldentaten auf dem ersten Kilometer.
+Schön, bei Ihnen zu sein. Da draußen ist Zeit zu holen, aber auch viel zu verlieren.
+Danke. Ich bin die Prüfung heute Nacht im Kopf gefahren. Viel geschlafen habe ich nicht.
+Sehr gern. Wer früh den Rhythmus findet, wird schwer zu schlagen sein.
+Danke. Ehrlich gesagt möchte ich heute nicht selbst fahren.
+Schön, dabei zu sein. Nur ein Versuch, also spielen die Nerven eine große Rolle.
+Gern. Die Daily gewinnt man nicht in der ersten Kurve, aber man kann sie dort verlieren.
+Danke für die Einladung. Achten Sie auf die Bremspunkte, da wird es entschieden.
+Schön, hier zu sein. Ich habe meinen Notizblock, meine Stoppuhr und einen sehr starken Kaffee.
+Danke. Das ist eine Prüfung, die Geduld belohnt und Gier bestraft.
+Schön, dabei zu sein. Heute zählt der Mut, und ein bisschen Glück schadet nie.
+Danke. Jedes Mal, wenn ich diese Prüfung sehe, bekomme ich feuchte Hände. Und ich schaue nur zu.
+Gern. Ein Versuch, keine zweite Chance. Das macht die Daily so besonders.
+Vielen Dank. Ich habe das Gefühl, heute zeigt jemand etwas Besonderes.
+Danke. Hoffen wir, dass die Teams ihre Hausaufgaben gemacht haben, die Prüfung hat ihre jedenfalls gemacht.

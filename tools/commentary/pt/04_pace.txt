@@ -1,0 +1,204 @@
+# O ritmo: cada parcial contra o número um do dia, a diferença mudando, e a vitória à vista.
+
+## split_fastest_big | lead | peak
+Mais rápido no parcial, e com folga!
+Uau! Verde no parcial, e muito à frente do melhor tempo!
+Uma vantagem enorme no parcial!
+À frente no parcial, e com sobra! Isso pode ser algo especial!
+Olha esse parcial! Muito à frente do melhor tempo!
+Vantagem enorme no parcial! De onde saiu isso?
+Verde, verde, verde! Um ganho grande no parcial!
+Um parcial monstruoso! Segundos à frente do líder!
+Que parcial! Muito mais rápido que todo mundo hoje!
+Segundos de vantagem! É a passagem do dia?
+Olha o cronômetro! Um ganho enorme!
+Disparado o mais rápido no parcial! Sensacional!
+Um número verde enorme no parcial! Uau!
+Brilhante! Segundos à frente do melhor tempo!
+
+## split_fastest_small | lead | high
+Um pouquinho à frente no parcial! O mais rápido até agora!
+Verde no parcial! Centésimos à frente!
+À frente no parcial, por pouco, mas conta!
+Um tiquinho mais rápido! Agora ficou sério!
+Logo à frente! Lindo!
+Melhor parcial, por um fio!
+À frente! Alguns décimos, mas está verde!
+De bico à frente no parcial!
+Um pouquinho mais rápido! O jogo está aberto!
+Uma fração à frente! Apertado, apertado, apertado!
+Verde no parcial, pela menor das margens!
+Alguns décimos à frente. Essa é uma passagem de verdade!
+Melhor parcial, mas apertadíssimo!
+À frente! O líder deveria se preocupar!
+Verde! Agora cada décimo conta!
+À frente por nada. Vai segurar?
+
+## split_close | lead | high
+Logo atrás no parcial! Muito apertado!
+Uma fração mais lento, mas está apertado!
+Só alguns décimos atrás. Continua na briga!
+Logo atrás! Margens mínimas!
+Vermelho no parcial, mas por muito pouco!
+Décimos atrás. É uma briga de verdade!
+Agonizantemente perto! Logo atrás!
+Um fio atrás! Tudo em aberto!
+Menos de um segundo! Continua muito vivo!
+Tão perto! Frações!
+Quase nada! Isso pode ir para qualquer lado!
+Só décimos atrás! Hora de acelerar!
+Quase verde no parcial! Muito perto!
+Lado a lado, logo atrás!
+
+## split_down_small | lead | normal
+Um ou dois segundos atrás no parcial.
+Atrás, mas não muito.
+Dois segundos atrás. Tem trabalho a fazer.
+Ligeiramente atrás. O ritmo ainda é bom.
+Vermelho no parcial, mas é uma passagem respeitável.
+Um pouco de tempo perdido. Dá para recuperar?
+Atrás, mas nada dramático.
+Uns dois segundos atrás. Nada mal.
+Ligeiramente atrás. Hora de buscar forças.
+Uma diferença pequena. Vão querer recuperar.
+Dois segundos atrás. Continua acelerando!
+Um pequeno déficit. Ainda no jogo.
+
+## split_down_med | lead | normal
+Alguns segundos atrás no parcial.
+Tempo perdido. Vários segundos já.
+Atrás no parcial. É um bom pedaço de tempo.
+Vários segundos atrás. Está escapando.
+Vermelho, e a diferença é considerável.
+Um punhado de segundos atrás.
+Atrás, e a diferença está crescendo.
+Vai precisar de algo especial para recuperar.
+Não é bem a passagem que esperavam.
+Vários segundos atrás. Difícil.
+O tempo do líder parece seguro.
+Regular mais do que espetacular.
+Talvez não seja o dia deles?
+Agora precisa de um grande ataque.
+
+## split_down_big | lead | normal
+Uma diferença grande no parcial.
+Bem atrás. É muito tempo.
+Bem longe no parcial, infelizmente.
+Muito tempo perdido.
+Bem atrás. Alguma coisa não está certa.
+Dez segundos ou mais. É muito.
+O parcial não é bom. Muito tempo perdido.
+Uma perda pesada.
+Um dia difícil no escritório.
+A vitória já foi, mas segue o jogo.
+Agora é só levar o carro até a chegada.
+Muito vermelho na tela.
+Alguma coisa deve ter acontecido.
+
+## split_down_huge | lead | calm
+Uma diferença enorme no parcial.
+Muito, muito atrás. Alguma coisa deu errado.
+Uma perda enorme. Agora é só terminar a especial.
+Esse parcial está a quilômetros. Não é o dia deles.
+Um déficit enorme. Agora é limitar o prejuízo.
+Esse parcial conta uma passagem muito difícil.
+Uma diferença enorme, mas terminar já é alguma coisa.
+Bem atrás. Tragam o carro inteiro para casa.
+
+## pace_p1 | colour | high
+Isso é ritmo de vencedor.
+Com esse ritmo, estariam na liderança!
+Isso colocaria em primeiro hoje!
+É um tempo para o topo da tabela.
+Se segurar, é um novo melhor tempo.
+Ritmo de líder. Vai segurar?
+Rumo ao primeiro lugar! Brilhante!
+É o ritmo de um vencedor.
+Um tempo de vencedor, se ficarem na estrada.
+Ritmo de primeiro lugar. O líder deve estar nervoso.
+
+## pace_podium | colour | normal
+Seria um tempo de pódio.
+Rumo ao top três.
+Esse ritmo daria pódio.
+Ritmo de top três. Muito respeitável.
+Uma passagem digna de pódio até aqui.
+Com esse ritmo, é pódio.
+Ritmo de pódio! Muito bonito.
+
+## pace_top5 | colour | normal
+É ritmo de top cinco.
+Rumo ao top cinco.
+Seria um tempo de top cinco.
+Top cinco com esse ritmo. Sólido.
+Por enquanto, está no top cinco.
+Um top cinco se desenhando. Muito bom.
+
+## pace_top10 | colour | normal
+É ritmo de top dez.
+Rumo ao top dez.
+Seria um tempo de top dez.
+Top dez com esse ritmo. Respeitável.
+Por enquanto, está no top dez.
+Ritmo de top dez. Nada mal.
+
+## pace_back | colour | calm
+Fora do ritmo de top dez, infelizmente.
+Por enquanto, fora do top dez.
+Hoje não é bem ritmo de top dez.
+Esse ritmo deixa mais para baixo na classificação.
+Ritmo de meio de tabela, eu diria.
+Fora do top dez, mas terminar sempre vale a pena.
+Não são os mais rápidos hoje, mas é uma passagem para se orgulhar.
+
+## gaining | lead | high
+Estão achando tempo agora!
+A diferença está caindo!
+Recuperando tempo! Olha isso!
+Chegando perto do ritmo do líder!
+Cada vez mais rápido! A diferença está derretendo!
+Tempo ganho neste trecho!
+Um trecho sólido. O tempo está voltando!
+A diferença despencou!
+Acharam o ritmo! Estão mordendo o melhor tempo!
+Ganhos enormes aqui!
+Estão voltando! Brilhante!
+Mais rápido que o líder neste trecho!
+Recuperando tempo aos pouquinhos!
+Agora estão embalados!
+A virada está acontecendo!
+Estão caçando o tempo do líder!
+
+## losing | lead | normal
+Tempo perdido neste trecho.
+A diferença está crescendo.
+Um trecho caro. O tempo está escapando.
+Mais lento aqui, a diferença abre.
+Estão perdendo tempo agora.
+Menos rápido aqui. Isso custa.
+O tempo está escorrendo.
+A diferença para o melhor está aumentando.
+Um trecho difícil. Tempo perdido.
+Estão perdendo terreno.
+O líder foi bem mais rápido aqui.
+A diferença está subindo devagar.
+Não é o melhor trecho. A diferença aumenta.
+O déficit está crescendo.
+
+## on_for_win | lead | peak
+Estão rumo ao melhor tempo!
+Isso pode ser um novo melhor tempo!
+Ainda à frente do melhor, no fim da especial! Dá para fazer!
+Rumo à vitória! É só ficar na estrada!
+O melhor tempo do dia é possível! Vamos!
+Rumo ao topo da classificação!
+Isso está com cara de nova referência!
+Ainda verde, e a chegada se aproximando!
+O tempo do líder está seriamente ameaçado!
+Vai segurar? É uma passagem de vencedor!
+Mais rápido que todo mundo hoje, e falta pouco!
+Rumo ao primeiro lugar! Não tira o pé!
+Uma passagem monstruosa! Rumo ao melhor tempo!
+Ainda mais rápido que o melhor! Nervos de aço!
+A classificação vai mudar, eu acho!
+Estão voando! Novo melhor tempo chegando!

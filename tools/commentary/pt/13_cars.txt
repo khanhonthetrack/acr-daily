@@ -1,0 +1,145 @@
+# Cada carro do jogo e sua história (carx_<id>), e história do rali para os momentos calmos. Só fatos conhecidos.
+
+## carx_AlfaRomeoGTA1300 | colour | normal
+O Alfa Romeo GTA Junior. GTA quer dizer Gran Turismo Alleggerita. Ou seja, aliviado.
+A Alfa fez o GTA com painéis de alumínio para economizar peso. Cada quilo conta.
+Um duplo comando de um ponto três litros que gira sem parar. Esse som é ópera italiana.
+O GTA era um matador de gigantes no turismo no fim dos anos sessenta. Carro pequeno, personalidade enorme.
+
+## carx_MiniCooperS1275 | colour | normal
+O Mini Cooper S. Desenhado por Alec Issigonis, deixado rápido por John Cooper.
+O pequeno Mini venceu o Monte Carlo três vezes nos anos sessenta. Uma verdadeira história de Davi contra Golias.
+Em 1966, os Mini terminaram em primeiro, segundo e terceiro no Monte, e depois foram desclassificados por causa dos faróis. A polêmica mais famosa do rali.
+Tração dianteira, rodinhas minúsculas, e ele conseguia humilhar carros com o triplo da potência.
+
+## carx_AlpineA110 | colour | normal
+O Alpine A110. Feito em Dieppe, leve como uma pena, com o motor pendurado atrás.
+Em 1973, a Alpine venceu com esse carro o primeiríssimo mundial de rali de construtores.
+Uma carroceria de fibra de vidro sobre um chassi de aço. Pesa mais ou menos o mesmo que um sofá. Bom, quase.
+A Berlinette venceu o Monte Carlo em 1971 e de novo em 1973. Um ícone francês.
+Motor traseiro e temperamento arisco. O A110 recompensa um pé direito corajoso e mãos rápidas.
+
+## carx_AudiQuattroGr4 | colour | high
+O Audi Quattro. O carro que mudou o rali para sempre com a tração integral.
+Quando o Quattro chegou em 1980, todos os outros de repente pareceram ultrapassados.
+Em 1981, Michèle Mouton venceu em San Remo com o Quattro. A primeira mulher a vencer uma etapa do mundial.
+Cinco cilindros turbo, tração integral permanente e um som que você nunca esquece.
+{Hannu Mikkola|fi-FI:Hannu Mikkola} foi campeão mundial com o Quattro em 1983. Um carro lendário.
+
+## carx_Fiat124Abarth | colour | normal
+O Fiat 124 Abarth. Um pequeno spider italiano transformado numa arma de rali de verdade.
+A Abarth preparou o duplo comando e deu a ele uma capota rígida. Tração traseira, claro.
+O 124 Abarth foi o carro de rali da Fiat no começo dos anos setenta, antes da chegada do 131.
+Leve, ágil e barulhento. Um verdadeiro herói dos anos setenta.
+
+## carx_Fiat131Abarth | colour | normal
+O Fiat 131 Abarth. Parece um sedã de família, e deu três títulos mundiais para a Fiat.
+A Fiat ganhou a coroa de construtores com o 131 em 1977, 1978 e 1980.
+{Walter Röhrl|de-DE:Walter Röhrl} ganhou o título de pilotos com o 131 Abarth em 1980.
+Debaixo daquela forma quadradona tem um tração traseira que sai de lado na primeira chance.
+
+## carx_LanciaFulviaHF | colour | normal
+O Lancia Fulvia HF. Um V4 estreito e tração dianteira. Muito engenhoso, muito Lancia.
+{Sandro Munari|it-IT:Sandro Munari} venceu o Monte Carlo de 1972 com o Fulvia. Uma enorme vitória de azarão.
+Ele é pequeno, elegante, e numa estrada sinuosa é uma verdadeira joia.
+
+## carx_LanciaStratosHF | colour | high
+O Lancia Stratos. O primeiro carro projetado só para vencer ralis.
+Desenhado pela Bertone, com um V6 Ferrari Dino atrás dos bancos. Que receita!
+O Stratos ganhou o título mundial de construtores três anos seguidos, de 1974 a 1976.
+{Sandro Munari|it-IT:Sandro Munari} venceu o Monte Carlo três vezes seguidas com o Stratos.
+Curto, largo, em forma de cunha, e famoso por ser arisco. Só os corajosos andam rápido de Stratos.
+
+## carx_LanciaRally037Evo2 | colour | normal
+O Lancia 037. O último tração traseira a ganhar o mundial de construtores, em 1983.
+Em 1983, o 037 bateu os Audi de tração integral. Ninguém achava que era possível.
+Um motor com compressor no meio e uma carroceria que parece escultura.
+Tração traseira na era do Grupo B. Precisa de talento de verdade para andar rápido com ele.
+
+## carx_LanciaDeltaS4 | colour | high
+O Lancia Delta S4. Compressor e turbo ao mesmo tempo. A loucura pura do Grupo B.
+O compressor trabalha embaixo, o turbo assume em cima. Sem atraso, só potência selvagem.
+O S4 venceu logo na sua primeiríssima etapa do mundial, o RAC Rally na Grã-Bretanha, em 1985.
+{Henri Toivonen|fi-FI:Henri Toivonen} e o S4. Uma das duplas mais espetaculares que o rali já viu.
+Chassi tubular, tração integral e motor central. Só divide o nome com o carro de rua.
+
+## carx_LanciaDeltaS4Evo2 | colour | high
+O Delta S4 Evo2. Uma prévia do Grupo S, a categoria que ia substituir o Grupo B.
+O Grupo S ia começar em 1988, mas foi cancelado antes mesmo de existir.
+É o carro do "e se". E se o Grupo B nunca tivesse acabado? Poderia ter sido assim.
+Ainda mais potência, ainda mais aerodinâmica. Um monstro que nunca correu de verdade.
+
+## carx_LanciaDeltaIntegraleEvo | colour | normal
+O Lancia Delta Integrale. Seis títulos de construtores seguidos, de 1987 a 1992. Insuperável.
+O Integrale é o carro mais vitorioso da história do mundial de construtores.
+{Juha Kankkunen|fi-FI:Juha Kankkunen} e {Miki Biasion|it-IT:Miki Biasion} foram campeões mundiais com o Delta.
+Os italianos chamam o Evo de Deltona. Para-lamas grandes, aerofólio grande, fama grande.
+Turbo, tração integral e um hatch pequeno e quadradão. O pôster de um milhão de quartos.
+
+## carx_SubaruImprezaS3 | colour | normal
+O Subaru Impreza. Azul e amarelo, com o motor boxer borbulhando.
+A Subaru ganhou três títulos de construtores seguidos com o Impreza, de 1995 a 1997.
+Colin McRae foi campeão mundial com o Impreza em 1995. Sempre de pé embaixo.
+Esse quatro cilindros boxer dá ao Impreza o seu ronco famoso. Você ouve antes de ver.
+
+## carx_Peugeot306IIMaxiKitCar | colour | normal
+O Peugeot 306 Maxi. Um kit car de tração dianteira que conseguia bater os de tração integral no asfalto.
+Dois litros que giram até a lua, freios enormes e para-lamas alargados. Um verdadeiro matador de gigantes.
+Numa especial sinuosa de asfalto, o 306 Maxi conseguia acompanhar os World Rally Cars.
+Leve, ágil e incrivelmente barulhento. Os kit cars dos anos noventa eram uma coisa.
+
+## carx_Peugeot206 | colour | normal
+O Peugeot 206 WRC. Três títulos de construtores seguidos, de 2000 a 2002.
+{Marcus Grönholm|sv-FI:Marcus Grönholm} foi campeão mundial com o 206 em 2000 e em 2002.
+O carro de rua era curto demais para o regulamento, então a Peugeot fez uma versão com para-choques mais longos. Problema resolvido.
+Pequeno, ágil e brilhante na terra. O 206 era o carro a ser batido na virada do século.
+
+## carx_CitroenXsaraWRC | colour | normal
+O Citroën Xsara WRC. O carro que começou a era Sébastien Loeb.
+Loeb ganhou seus três primeiros títulos mundiais com o Xsara, de 2004 a 2006.
+A Citroën ganhou o título de construtores três anos seguidos com o Xsara.
+Ele era excelente no asfalto. Em estrada asfaltada, o Xsara era quase imbatível.
+
+## carx_VWPoloGTIR5 | colour | normal
+O Volkswagen Polo GTI R5. Feito depois dos quatro títulos mundiais seguidos da Volkswagen com o Polo R WRC.
+Um Rally2 com motor turbo e tração integral. Rápido e muito equilibrado.
+É lindamente projetado. Muitos pilotos dizem que é um dos Rally2 mais gostosos de pilotar.
+
+## carx_HyundaiI20NRally2 | colour | normal
+O Hyundai i20 N Rally2. Feito pela equipe de competição da Hyundai na Alemanha.
+Um um ponto seis turbo, tração integral e câmbio sequencial. O Rally2 moderno no seu melhor.
+É estável, é rápido, e recompensa uma pilotagem limpa.
+
+## carx_SkodaFabiaRSRally2 | colour | normal
+O Škoda Fabia RS Rally2. O mais novo de uma família que ganhou mais provas Rally2 do que qualquer outra.
+Os Fabia de rali são a espinha dorsal dos grids Rally2 no mundo todo.
+O Fabia é o carro com que a maioria dos jovens pilotos de rali sonha.
+
+## carx_Peugeot208Rally4 | colour | normal
+O Peugeot 208 Rally4. Um três cilindros turbo, tração dianteira e muita diversão.
+O 208 Rally4 é onde muitos jovens pilotos começam a carreira.
+No Rally4 não é questão de potência. É questão de guardar cada gota de embalo.
+Pequeno, leve e atrevido. O 208 Rally4 briga muito acima da sua categoria.
+
+## colour_fact | colour | normal
+O primeiríssimo Rali de Monte Carlo aconteceu em 1911.
+O mundial de rali começou em 1973. A Alpine ganhou o primeiro título de construtores.
+O Grupo B existiu de 1982 a 1986. Alguns dos carros de rali mais potentes já construídos.
+{Walter Röhrl|de-DE:Walter Röhrl} venceu o Monte Carlo quatro vezes, com quatro marcas diferentes.
+{Tommi Mäkinen|fi-FI:Tommi Mäkinen} ganhou quatro títulos mundiais seguidos, de 1996 a 1999.
+Sébastien Loeb ganhou nove títulos mundiais seguidos. Nove! De 2004 a 2012.
+Em 2022, {Kalle Rovanperä|fi-FI:Kalle Rovanperä} virou o campeão mundial mais jovem da história, com só vinte e dois anos.
+Michèle Mouton foi vice-campeã mundial em 1982. Uma verdadeira pioneira.
+{Carlos Sainz|es-ES:Carlos Sainz} foi campeão mundial em 1990 e em 1992.
+O Safari Rally, no Quênia, voltou ao mundial em 2021, depois de quase vinte anos fora.
+O Rali da Finlândia é famoso pelos saltos. Alguns carros voam mais de quarenta metros.
+As notas são feitas numa passagem lenta pela especial antes do rali. Depois, você confia nelas a toda velocidade.
+Num rali de verdade, as especiais são estradas públicas, fechadas só para a prova.
+O Monte Carlo pode ter asfalto seco, gelo e neve na mesma especial.
+O Col de Turini era famoso pelas especiais noturnas, com milhares de fãs nos grampos.
+Um pneu moderno de rali para neve pode ter centenas de cravos de metal.
+O Lancia Delta ganhou seis títulos de construtores seguidos. Ninguém igualou essa sequência.
+A Audi fez a tração integral vencer no mundial em 1981. Todo mundo foi atrás.
+O Rali de Portugal já atraiu algumas das maiores multidões do automobilismo. Os fãs ficavam na estrada.
+O Grupo A substituiu o Grupo B como categoria principal a partir de 1987.
+Os World Rally Cars substituíram o Grupo A no topo do esporte em 1997.

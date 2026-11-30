@@ -1,0 +1,128 @@
+# Entre carros: as páginas do estúdio, a espera, a TV indo para a outra daily, os momentos calmos.
+
+## tv_move | lead | normal
+Ninguém na especial aqui, então vamos para a outra daily.
+Ficou calmo aqui. Vamos procurar ação na outra especial.
+Nada acontecendo aqui por enquanto, vamos para a outra daily.
+Vamos deixar essa por enquanto. Tem alguém acelerando na outra especial.
+Mudança de cenário. Para a outra daily.
+Calmo aqui, mas tem um carro na outra. Vamos lá!
+Vamos para a outra daily agora. Lá tem ação.
+Ninguém pilotando aqui. Vamos ver a outra especial.
+A especial ficou calma, vamos achar alguém acelerando.
+Indo para a outra daily! Não saiam daí.
+Tudo calmo aqui. Vamos onde está a ação.
+Vamos ver o que está rolando na outra especial.
+
+## waiting | lead | calm
+Esperando o próximo carro.
+Ninguém na especial agora. Vamos ver os tempos.
+Uma pausinha. A próxima dupla não deve estar longe.
+A especial está calma, mas não vai ficar assim por muito tempo.
+Nenhum carro na especial. Vamos fazer um balanço.
+Um momento tranquilo. Hora do cafezinho.
+Ninguém pilotando agora. Alguém vai aparecer logo.
+Está calmo lá fora. A calmaria antes da próxima tempestade.
+Esperando o próximo corajoso.
+A estrada está vazia. Os fiscais podem esticar as pernas.
+Estamos entre dois carros.
+Um respiro para a gente.
+Um momento calmo. Vamos dar uma olhada na classificação.
+A especial está livre. Quem será o próximo?
+Ninguém na estrada, mas tem muito para conversar.
+A especial está vazia, mas a classificação conta uma história.
+Em algum lugar alguém está pondo o capacete, tenho certeza.
+
+## studio_top | lead | normal
+Vamos ver a classificação como está.
+Aqui está a classificação. Quem manda hoje?
+Uma olhada nos tempos até agora.
+É assim que a daily está neste momento.
+A classificação, então. Tempos muito rápidos lá em cima.
+Vamos ver o topo.
+A classificação de hoje. Já tem muita passagem rápida.
+Vamos ver quem lidera a daily.
+O primeiro lugar, todo mundo quer.
+Uma olhada na tabela. As diferenças contam uma história.
+Os tempos até agora. Alguém consegue bater o líder?
+A classificação. Está apertada em alguns pontos.
+O líder colocou uma referência de verdade.
+Aqui está cada um. Diferenças pequenas, egos grandes.
+
+## studio_lines | lead | normal
+Vamos ver onde essa daily está sendo ganha.
+Aqui está um trecho onde os melhores fazem a diferença.
+Essa parte da especial separa os rápidos dos muito rápidos.
+Vamos comparar os líderes neste trecho.
+É aqui que o tempo é ganho, e perdido.
+Acho que é nesse pedaço de estrada que a daily se decide.
+Olha as trajetórias nesse trecho. Fascinante.
+Trajetórias diferentes, tempos diferentes. Olha isso.
+Esse trecho já pegou alguns.
+Esse é o trecho-chave de hoje.
+
+## studio_sectors | lead | normal
+Vamos ver os setores. Quem é mais rápido, e onde?
+Os melhores tempos por setor hoje.
+Os setores mostram onde cada um é forte.
+Vamos dividir a especial em setores. Números interessantes.
+Os tempos por setor. Ninguém é o mais rápido em tudo.
+Uma olhada nos tempos por setor. Algumas surpresas.
+Os melhores tempos de cada setor. Junta tudo e você tem uma passagem monstruosa.
+Setor por setor, essa é a história da daily.
+Os tempos por setor mostram onde a especial morde de verdade.
+
+## studio_stage | lead | normal
+Vamos dar uma olhada na especial de hoje.
+Aqui está a especial. Uma prova de verdade.
+Uma olhada rápida no perfil da especial.
+Aqui estamos hoje. Um belo pedaço de estrada.
+O desafio de hoje. O carro, as condições, e a própria estrada.
+A especial, então. Tem muita variedade.
+Vamos ver o que espera as duplas.
+Aqui está o mapa. Olha quanta curva.
+A especial de hoje, em todo o seu esplendor.
+Aqui está a especial. Conhecer, respeitar, atacar.
+
+## colour_studio | colour | normal
+O tempo do líder parece sólido, mas eu não diria que está seguro.
+Quando as diferenças são tão pequenas, cada curva conta.
+Sempre aparece alguma surpresa na classificação no fim do dia.
+Adoraria ver alguém atacar de verdade esse melhor tempo.
+Os mais rápidos são os que cometem menos errinhos.
+Olha as diferenças. Décimos, não segundos, lá no topo.
+Basta uma grande passagem para virar a classificação de cabeça para baixo.
+Tem tempos excelentes lá em cima. Difíceis de bater.
+Tudo depende de uma passagem só. Essa é a beleza da daily.
+Acho que o melhor tempo dá para bater, se alguém tiver coragem.
+Regularidade dá um bom tempo. Coragem dá o melhor tempo.
+A classificação nunca mente. Por isso ela é tão cruel.
+Está apertado. Muito apertado. Lindo de ver.
+Vocês ficariam surpresos com quanto tempo se esconde nas frenagens.
+Uma passagem limpa vale mais do que uma heroica com um erro.
+Ainda dá tempo de alguém chegar e bagunçar tudo.
+Eu ficaria de olho em quem larga por último. Já viram todos os tempos.
+Toda daily tem sua história, e essa é boa.
+Quase nada separa o top três.
+Faço isso há muito tempo, e nunca perde a graça.
+Engraçado, a daily. Amanhã começa tudo de novo.
+Os bons pilotos fazem parecer fácil. Não é.
+Se eu estivesse pilotando, ficaria muito feliz com um top dez hoje.
+
+## colour_intro | colour | normal
+É uma especial que premia o ritmo. Acerta as primeiras curvas e tudo flui.
+Eu teria cuidado no começo. É mais fechado do que parece.
+O piso muda um pouco ao longo da especial. Atenção à aderência.
+Aqui precisa de paciência. O tempo se ganha nos trechos rápidos.
+Acho que o carro combina com essa especial. Deve andar rápido.
+Os mais rápidos vão ser os corajosos nas lombadas.
+É longa o bastante para a concentração fazer diferença.
+Tem uns cruzamentos traiçoeiros onde é fácil errar.
+Acho que a daily se ganha na segunda metade.
+Limpo nos trechos lentos, e solta nos rápidos.
+É uma especial linda, mas morde se você ficar ganancioso.
+As frenagens são delicadas. Muita mudança de inclinação.
+Já vi essa especial pegar pilotos muito bons.
+Entrega e precisão. É isso que essa especial pede.
+Não exagerem no começo. A especial é mais longa do que parece.
+É uma especial com personalidade. Uma das minhas favoritas.

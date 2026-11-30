@@ -1,0 +1,144 @@
+# Maguk az utak: a köszöntés után és a stúdió "gyorsasági" oldalán.
+
+## stage_turini | colour | normal
+Ez a {Col de Turini|fr-FR:Col de Turini}. A rali történetének egyik leghíresebb útja.
+{La Bollène-Vésubie|fr-FR:La Bollène-Vésubie}-tól a Turiniig hajtű hajtű után.
+A Turini több mint ezerhatszáz méterre kapaszkodik fel. A csúcs közelében teljesen eltűnhet a tapadás.
+A Turini a ritmusról szól. Fék, befordulás, gáz, és még negyvenszer.
+A sportág minden legendája végigment a Turinin. Ma a mi párosainkon a sor.
+
+## stage_sisteron | colour | normal
+Ezek {Sisteron|fr-FR:Sisteron} környékének útjai, Felső-Provence dombjai között.
+Nagy, nyitott ívek, és szakadékok várják azt, aki kiszélesedik.
+A sisteroni gyorsaságik gyorsabbak a Turininál, de nem kevésbé ijesztők.
+
+## stage_munster | colour | normal
+A {Munster|fr-FR:Munster}-völgyben vagyunk, az elzászi Vogézekben.
+Klasszikus elzászi aszfalt. Szűk, kanyargós és jól tapad, amíg bele nem futsz valaki levágásából felhúzott földbe.
+Felfelé vagy lefelé, a munsteri utak sosem hagynak levegőt venni.
+
+## stage_saverne | colour | normal
+Ezek {Saverne|fr-FR:Saverne} erdei útjai, az északi Vogézekben.
+Saverne útjai keskenyek és sötétek a fák alatt. A tapadás folyton változik.
+Sok gyors, folyamatos kanyar, néhány alattomos szűkkel megszakítva.
+
+## stage_elatia | colour | normal
+Ez Elatia, Közép-Görögország hegyeiben. Durva, köves murva.
+Itt élesek a kövek. Egy rossz ív, és máris kereket cserélsz.
+Elatia autógyilkos. A burkolat minden autó után rosszabb.
+
+## stage_loutraki | colour | normal
+Loutraki felett vagyunk, Korinthosz közelében, alattunk csillog a tenger.
+Csodás kilátás az öbölre, de a versenyzők nem fognak nézelődni.
+Loutraki útjai durvák, kanyargósak és forrók. Kemény az autónak, kemény a párosnak.
+
+## stage_hafren_n | colour | normal
+Ez a walesi Hafren-erdő. A Hafren a Severn folyó walesi neve, ami itt ered.
+Hafren az egyik nagy walesi erdő. Gyors bukkanók, szűk elágazások és fák mindenhol.
+Hafren útjai keskenyek, gyakran nedvesek, és egyszerűen csodálatosak.
+
+## stage_hafren_s | colour | normal
+A Hafren-erdő déli oldala, lefelé a Severn felé.
+Hafren Dél Wales néhány leggyorsabb murvás útját adja. Nagy bukkanók, nagy elszántság.
+Hosszú gyorsasági a walesi erdőn át. Koncentráció az elejétől a végéig.
+
+## stage_vargasen | colour | normal
+Ezek {Vargåsen|sv-SE:Vargåsen} havas útjai, Värmlandban, a Svéd Rali szívében.
+A {Vargåsvägen|sv-SE:Vargåsvägen} gyors, fagyott és hófalak szegélyezik.
+Dőljetek rá a hófalakra, ha mertek. Ha beakasztasz egyet, kiköp a fák közé.
+
+## stage_fredriksberg | colour | normal
+Ez {Fredriksberg|sv-SE:Fredriksberg}, a svéd erdő mélyén.
+Ezek az erdei utak gyorsak, de a hófalak magasak, a fák közel vannak.
+Igazi svéd klasszikus. Fagyott murva, mély hó és látványos tempó.
+
+## stage_london | colour | high
+Ez Westminster! A Parlament előtt, padlógázzal.
+Rali a Big Ben mellett. Sosem gondoltam, hogy ezt egyszer adásban mondom.
+Szűk kereszteződések, hosszú egyenesek és a Temze mellettünk. Micsoda gyorsasági.
+
+## stage_lousa | colour | normal
+Ez {Lousã|pt-PT:Lousã}, Közép-Portugália hegyeiben.
+Ezek a portugál utak a rali arisztokráciája. Keskenyek, kanyargósak és lenyűgözők.
+A nézők itt tíz sorban állnának. Portugáliában a hangulat valami más.
+
+## stage_thierache | colour | normal
+Ez a {Thiérache|fr-FR:Thiérache}, Franciaország legészakibb részén. Mezők, sövények és keskeny utak.
+A Thiérache az erődtemplomairól híres. Ma viszont a kanyarok érdekelnek minket.
+Ezek az utak nyugodtnak tűnnek. Aztán meglátod az árkokat.
+
+## stage_erables | colour | normal
+A {Chemin des Érables|fr-FR:Chemin des Érables}. Juharfasor a Thiérache-ban.
+Keskeny mezőgazdasági út, és a keréknyomok oda viszik az autót, ahová akarják.
+Rövid, éles gyorsasági a francia vidéken.
+
+## stage_chile | colour | normal
+Chile Biobío régiójában vagyunk. Gyors murva az erdőkön át.
+Ezek az utak Concepción közelében a világ leggyorsabbjai közé tartoznak.
+
+## stage_catalunya | colour | normal
+Ez Katalónia, Spanyolországban. Sima aszfalt és gyors ívek.
+A katalán utak olyanok, mint egy versenypálya, csak sokkal keskenyebbek.
+
+## stage_corsica | colour | normal
+Ez Korzika. A tízezer kanyar szigete.
+A korzikai aszfalt kanyargós, keskeny és végtelen. Igazi ritmuspróba.
+Szalagkorlát, sziklák és kilátás a Földközi-tengerre. Csak ne nézzétek.
+
+## stage_greece_wrc | colour | normal
+Ez Paleohori, Görögországban. Az Akropolisz durva, köves vidéke.
+Nagy sziklák, mély keréknyomok és perzselő hőség. Brutális gyorsasági.
+
+## stage_kenya | colour | normal
+Ez Kenya! A Safari Rali, a Hasadékvölgyben, Naivasha közelében.
+Vigyázat a fesh-fesh-sel. Ez a finom por gödröket és köveket rejt.
+A síkságon néha zebrákkal és zsiráfokkal osztozol a pályán.
+
+## stage_mexico | colour | normal
+Ez Mexikó, magasan a hegyekben, León közelében.
+A magasban ritka a levegő, és ezt a motorok is érzik.
+
+## stage_panzerplatte | colour | normal
+Ez a Panzerplatte, egy németországi katonai gyakorlótéren.
+Harckocsiknak épült betonlapok, óriási kövekkel szegélyezve, amiket hinkelsteinnek hívnak.
+Ha eltalálsz egy hinkelsteint, vége a ralidnak. Nem mozdulnak.
+
+## stage_arganil | colour | normal
+Ez {Arganil|pt-PT:Arganil}, a Portugál Rali klasszikusa.
+Arganil évtizedek óta fogadja a világ legjobbjait. Gyors és nagyon technikás.
+
+## stage_umea | colour | normal
+{Umeå|sv-SE:Umeå} közelében vagyunk, Svédország északi részén. Mindenhol hó.
+Ott fent hatalmasak a hófalak, és nagyon rövidek a nappalok.
+
+## loc_thierache | lead | normal
+Ma Észak-Franciaországban vagyunk, a {Thiérache|fr-FR:Thiérache}-ban! Vidék, és nagyon gyors kis utak!
+Üdv a Thiérache-ban, Franciaország északi részén. Keskeny utak és nagy árkok!
+
+## loc_chile | lead | normal
+Ma Chilében vagyunk! Gyors murva a déli erdőkön át.
+Chile! Nagy tempó, nagy fák és hosszú, gyors kanyarok!
+
+## loc_spain | lead | normal
+Ma Spanyolországban vagyunk! Katalónia, sima és gyors aszfalt.
+Üdv Spanyolországban. Itt ragyognak az aszfaltspecialisták.
+
+## loc_corsica | lead | normal
+Korzika! A tízezer kanyar szigete!
+Üdv Korzikán. Ha szeretitek a kanyarokat, ezt imádni fogjátok.
+
+## loc_kenya | lead | high
+Kenyában vagyunk! A Safari Rali! Ennél vadabb nincs!
+Üdv Afrikában, a legendás Safari Ralin!
+
+## loc_mexico | lead | normal
+Mexikóban vagyunk! Magasság, laza murva és nagy hőség.
+Üdv Mexikóban, fent Guanajuato hegyeiben.
+
+## loc_germany | lead | normal
+Ma Németországban vagyunk, a Panzerplatte-n! Beton, sziklák és tiszta rettegés!
+Üdv Németországban, a világ egyik legféltettebb gyorsaságiján.
+
+## loc_italy | lead | normal
+Ma Olaszországban vagyunk! Murva, napfény és csodás utak.
+Üdv Olaszországban. Durva murva és rengeteg szenvedély.

@@ -1,0 +1,110 @@
+# Die Lustigen: Witze über Momente, und zwei Gruppen für ruhige Phasen (Florians Humor, Seraphinas Humor).
+
+## stop | lead | high
+Und sie halten an! Da bewundert jemand die Aussicht!
+Stehen geblieben! Ich glaube, sie haben ein schönes Plätzchen fürs Picknick gefunden!
+Sie halten an! Musste der Beifahrer vielleicht mal für kleine Rallyefahrer?
+Oh, sie haben eingeparkt! Schöne Aussicht, schlechter Zeitpunkt!
+Stillstand! Das Auto hat beschlossen, dass es für heute genug hat!
+Und das Auto steht! Ist das ein Aussichtspunkt? Jetzt schon!
+Stehen geblieben! Irgendwo hat gerade ein Abschleppdienst gelächelt.
+
+## reset | lead | high
+Zurück auf der Straße! Die Bäume werden noch wochenlang darüber reden.
+Zurück auf die Strecke gesetzt! Die Rallyeversion von „das war Absicht“.
+Raus und wieder rein! Die Hecke wollte sie sowieso nicht haben.
+Sie sind zurück auf der Straße! Weitergehen, hier gibt es nichts zu sehen!
+Ein Ausflug! Die örtliche Tierwelt hat sich ganz schön erschreckt.
+Ein kleiner Ausflug aufs Land, und zurück auf die Prüfung!
+
+## impact | lead | high
+Uff! Da braucht es mehr als Panzertape!
+Bumm! Die Versicherung hat gerade ein Frösteln gespürt.
+Ein Einschlag! Irgendwo hat gerade eine Mechanikertruppe sehr laut geseufzt.
+Uff! Da muss jemand einiges erklären!
+Kontakt! Ein bisschen Politur und weiter geht's. Vielleicht. Oder auch nicht.
+Ein heftiger Einschlag! Das Auto hat gerade einen Kampf gegen die Landschaft verloren!
+
+## big_moment | lead | high
+Wahnsinn! Ich glaube, ich habe den Beifahrer bis hierher schreien hören!
+Uff, das war knapp! Den Sitz muss man danach wohl sauber machen!
+Riesenschreck! Der Beifahrer ist gerade fünf Jahre älter geworden!
+Wahnsinn! Seitwärts wie ein Krebs!
+Uff! Beinahe wären sie zur Gartendeko geworden!
+Das war wild! Sogar die Kamera ist zusammengezuckt!
+Riesenschreck! Da hat sich gerade jemandes Puls verdoppelt!
+
+## jump | lead | high
+Großer Sprung! Hat da jemand einen Flugplan eingereicht?
+Das fliegt! Kabinenpersonal, bitte zur Landung vorbereiten!
+In der Luft! Das gibt ordentlich Meilen!
+Ist es ein Vogel? Ist es ein Flugzeug? Nein, es ist ein Rallyeauto!
+
+## finish_slow | lead | calm
+Die Linie ist überquert. Na ja, wenigstens haben sie die Landschaft genossen.
+Das Ziel. Langsam, aber sicher, heißt es ja. Heute eher langsam.
+Endlich zu Hause. Auf dieser Prüfung haben sie richtig was für ihr Geld bekommen.
+Fertig! Hey, immerhin sind sie angekommen. Das zählt.
+
+## finish_fastest | lead | peak
+Neue Bestzeit! Kontrolliert mal das Auto, vielleicht sind da Raketen drin!
+An der Spitze! Ich glaube, die Stoppuhr muss sich danach erst mal hinlegen!
+Die Bestzeit! Alle anderen haben gerade tief geseufzt!
+Neue Messlatte! Alle anderen, zurück ans Reißbrett!
+
+## funny_drive | lead | normal
+Wisst ihr, die Bäume auf dieser Prüfung haben schon einiges gesehen. Schreckliche Dinge.
+Ich bin mit meinem Auto auch schon schneller gefahren. Meistens im Traum.
+Rallyefahrer: die einzigen Menschen, die einen Graben ansehen und „Ideallinie“ denken.
+Wenn mein Fahrlehrer das sehen würde, würde er umkippen. Und dann um Unterricht bitten.
+Dieser Beifahrer ist ruhiger als ich samstags im Supermarkt.
+Wie man so sagt: Wenn alles unter Kontrolle ist, fährst du nicht schnell genug. Zitiert mich nicht.
+Das Auto bewegt sich mehr als mein Onkel auf der Tanzfläche.
+Irgendwo fragt sich ein Bauer, warum sein Zaun wackelt.
+Das ist keine Kurve. Das ist ein Vorschlag.
+Die Bremsen dieses Autos arbeiten mehr als ich in einer Woche.
+Stellt euch vor, so zur Arbeit zu fahren. Ihr wärt in acht Minuten im Büro.
+Man könnte mich nicht genug bezahlen, um auf diesem Sitz zu sitzen. Na gut, doch. Macht ein Angebot.
+Die sind hier schneller unterwegs als mein Internet.
+Mir wird schon vom Zuschauen seekrank.
+Die Bäume sind sehr nah. Sehr, sehr nah. Ein bisschen Abstand, bitte!
+Ich liebe diesen Sport. Wo sonst zahlen Leute dafür, seitwärts durch einen Wald zu rutschen?
+Jedes Mal, wenn sie so eine Kurve nehmen, lächelt ein Reifeningenieur.
+Wer geblinzelt hat, hat vier Kurven verpasst.
+Der Beifahrer liest den Aufschrieb in einem Tempo, das jede Rap-Battle gewinnen würde.
+Das ist eine Linie, die sich nicht mal mein Navi vorzuschlagen trauen würde.
+
+## colour_funny | colour | normal
+Ich habe einmal eine Handbremse auf dem Supermarktparkplatz ausprobiert. Nicht zu empfehlen.
+Der Job des Beifahrers ist im Grunde, in einem Wäschetrockner laut vorzulesen.
+Man fragt mich, ob Rallyefahrer mutig oder verrückt sind. Ich sage: warum nicht beides?
+Ich würde gern die Onboard-Kameras sehen. Vor allem weiße Knöchel, nehme ich an.
+Meine Mutter glaubt immer noch, Rallye sei eine Art Demonstration.
+Das Einzige, was schneller ist als dieses Auto, ist der Puls des Beifahrers.
+Ich habe Rallye einmal ausprobiert. Die Bäume haben gewonnen. Das tun sie oft.
+Man weiß, dass man Rallyefan ist, wenn man auf der Autobahn aus Gewohnheit vor einer Kuppe vom Gas geht.
+Dieses Auto war heute länger in der Luft als mancher Linienpilot.
+Die Streckenposten haben die besten Plätze. Und die kältesten.
+Das Lieblingswort eines Rallyefahrers? Vollgas. Das unbeliebteste? Platt, wenn es um einen Reifen geht.
+Der Aufschrieb sieht aus wie Hieroglyphen. Schöne, furchteinflößende Hieroglyphen.
+Wenn diese Bäume wählen dürften, wäre Rallye ab Dienstag verboten.
+Rallyefahrer bremsen nicht. Sie verlieren nur ab und zu die Lust, noch schneller zu fahren.
+In der Rallye ist ein „kleiner Schreck“ alles, wofür man keinen Kran braucht.
+Mein Navi würde eine Depression bekommen, wenn es dem folgen müsste.
+Einen Rallyefahrer erkennt man auf jeder Party. Er driftet in die Küche.
+
+## colour_stop | colour | normal
+Ich habe schon schlechtere Parkplätze gesehen. Nicht viele, aber ein paar.
+Wenigstens haben sie beim Warten eine schöne Aussicht.
+Das nennt man in der Branche eine ungeplante Sightseeing-Pause.
+Der Beifahrer liest den Aufschrieb vermutlich gerade der Hecke vor, in der sie stecken.
+
+## colour_reset | colour | normal
+Das ist auch eine Art, die Landschaft zu erkunden.
+Sie werden allen erzählen, das sei eine Abkürzung gewesen. War es nicht.
+Na ja, die Bäume haben ihren Enkeln jetzt eine Geschichte zu erzählen.
+
+## colour_jump | colour | normal
+Ich glaube, sie haben gerade ihren Pilotenschein gemacht.
+Das ist die Art Sprung, bei der die Zahnfüllungen wackeln.
+Der Tower wird ein Wörtchen mit ihnen reden wollen.

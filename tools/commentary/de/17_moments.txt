@@ -1,0 +1,136 @@
+# Schreie und Lacher, festliche Begrüßungen und der Abschied, wenn man WATCH verlässt. Florian (lead), Seraphina (colour).
+
+## scream_bad | lead | scream
+OHHHH NEIN!
+WOAH WOAH WOAH!
+NEIN! NEIN NEIN NEIN!
+OHHH! OH MEIN GOTT!
+AAAH! OH NEIN!
+OHHHHH!
+OH NEIN NEIN NEIN NEIN!
+WOAH! ACHTUNG!
+DAS DARF NICHT WAHR SEIN!
+WAS?! NEIN!
+AUTSCH, AUTSCH, AUTSCH!
+OHHH, DAS SIEHT NICHT GUT AUS!
+NEEEIN!
+OH! OH! OH!
+
+## scream_bad | colour | scream
+OH NEIN!
+OH MEIN GOTT! NEIN!
+NEIN, NEIN, NEIN!
+OHHH! Ich kann nicht hinsehen!
+AAAH!
+OJE, OJE, OJE!
+WOAH! OH NEIN!
+NEIN, BITTE NICHT!
+OH! BITTE NICHT!
+
+## scream_good | lead | scream
+JA! JA! JA!
+OHHH, WAS FÜR EINE ZEIT!
+UNGLAUBLICH!
+OH! SCHAUT EUCH DAS AN!
+WOOOOO!
+LOS, LOS!
+IST DAS ZU FASSEN?!
+WAHNSINN!
+WOW! WOW! WOW!
+FANTASTISCH!
+OH, JAAA!
+WAS FÜR EIN LAUF!
+
+## scream_good | colour | scream
+JA! JA!
+OH, WOW!
+JAAA, LOS!
+OH MEIN GOTT!
+BRAVO! BRAVO!
+WOW!
+WAS FÜR EINE ZEIT!
+DAS IST MAGISCH!
+
+## scream_air | lead | scream
+WOAH! SCHAUT EUCH DIESEN SPRUNG AN!
+UND ABHEBEN!
+JUHUUU!
+DIE FLIEGEN!
+OHHH! GROSSER SPRUNG!
+IN DER LUFT!
+AB DAFÜR!
+WOOOAH!
+
+## scream_air | colour | scream
+JUHU!
+OH, SCHAUT EUCH DAS AN!
+UND HOPP!
+OOOH! IN DER LUFT!
+
+## laugh_lead | lead | laugh
+Ha ha ha!
+Ha ha ha ha!
+Ha ha ha, oh Mann.
+Ha! Ha ha ha, der ist gut.
+Ha ha ha ha! Hör auf!
+He he. Ha ha ha!
+Ha ha ha! Oh, das liebe ich.
+Ha ha! Oh, Mist.
+Ha ha ha, mein Gott.
+Ha ha ha! Ein Klassiker.
+Ha ha ha! Oh, das ist unbezahlbar.
+Ha ha ha! Du bringst mich um, Seraphina.
+Ha ha ha! Oh, das habe ich gebraucht.
+
+## laugh_colour | colour | laugh
+Ha ha ha!
+Ha ha ha ha!
+Ha ha ha, oh je.
+Ha! Oh, der ist genial.
+Ha ha ha, hör auf, Florian!
+Hi hi hi. Ha ha ha!
+Ha ha ha! Oh, ich kann nicht mehr.
+Ha ha! Oh, die Armen.
+Ha ha ha, mein Gott.
+Ha ha ha! Unbezahlbar.
+Ha ha ha! Du bist schrecklich, Florian.
+Ha ha! Oh, Florian.
+Ha ha ha! Mir kommen die Tränen.
+
+## welcome_christmas | lead | high
+Frohe Weihnachten allerseits, und willkommen bei ACR Daily! Ich bin Florian, und neben mir, in einem sehr festlichen Pullover, Seraphina.
+Frohe Festtage und willkommen bei ACR Daily! Ich bin Florian, Seraphina ist da, und der Weihnachtsmann schaut auf die Zwischenzeiten.
+Ho ho ho! Willkommen bei ACR Daily. Ich bin Florian, und an meiner Seite, mit einem Lebkuchen in der Hand, Seraphina.
+Willkommen zu einer sehr festlichen Ausgabe von ACR Daily! Ich bin Florian, mit Seraphina. Der Baum ist geschmückt, die Prüfung ist offen.
+Frohe Weihnachten aus der Kabine! Ich bin Florian, das ist Seraphina, und heute dürfen nur die Autos rutschen.
+Willkommen bei ACR Daily. Ich bin Florian, und Seraphina sitzt neben mir mit einem Rentiergeweih. Kein Witz.
+
+## welcome_newyear | lead | high
+Frohes neues Jahr, und willkommen bei ACR Daily! Ich bin Florian, und neben mir, wie immer, Seraphina.
+Ein neues Jahr, eine neue Prüfung! Willkommen bei ACR Daily. Ich bin Florian, mit Seraphina.
+Frohes neues Jahr allerseits! Ich bin Florian, Seraphina ist da, und unser Vorsatz lautet: mehr Rallye.
+Neues Jahr, dieselbe Uhr. Willkommen bei ACR Daily. Ich bin Florian, mit Seraphina.
+
+## welcome_halloween | lead | high
+Fröhliches Halloween, und willkommen zu einem gruseligen ACR Daily! Ich bin Florian, und neben mir Seraphina.
+Willkommen bei ACR Daily, wenn ihr euch traut! Ich bin Florian, und Seraphina ist da, verkleidet als gruselige Stoppuhr.
+Süßes oder Saures! Willkommen bei ACR Daily. Ich bin Florian, mit Seraphina. Hoffentlich keine Schrecken da draußen.
+
+## signoff | lead | normal
+Das war's von uns. Ich bin Florian, das war Seraphina, wir sehen uns auf den Prüfungen!
+Und das war's aus der Kabine. Danke fürs Zuschauen, alle zusammen.
+Das war's für heute. Seraphina und ich sagen tschüss, und fahrt vorsichtig.
+Danke, dass ihr dabei wart. Ich bin Florian, das war Seraphina, bis zum nächsten Mal.
+Sendeschluss. Wir sehen uns morgen zur nächsten Daily!
+Das war's von uns. Danke fürs Zuschauen!
+Zeit, Schluss zu machen. Danke für eure Gesellschaft, alle zusammen.
+Das war ACR Daily. Bleibt auf der Straße!
+
+## signoff_reply | colour | normal
+Tschüss, alle zusammen!
+Ciao! Fahrt vorsichtig.
+Bis ganz bald!
+Tschüss. Bleibt auf der Straße!
+Danke fürs Zuschauen. Tschüss!
+Passt auf euch auf!
+Tschüss! Und Florian, spül deine Tasse.
