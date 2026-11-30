@@ -45,8 +45,9 @@ PRIO = {
 NAME_FOR = {'switch_car': ('join', 0.75), 'start_line': ('start', 0.75), 'launch': ('go', 0.5)}
 NAME_FINISH = 0.85                # a finish called with the driver's name first, this often
 # quiet moments: (event, weight) with a car on the stage / between cars
-QUIET_CAR = (('filler_drive', 0.35), ('colour_chat', 0.3), ('funny_drive', 0.15), ('colour_funny', 0.2))
-QUIET_STUDIO = (('colour_studio', 0.5), ('colour_chat', 0.25), ('colour_funny', 0.25))
+QUIET_CAR = (('filler_drive', 0.32), ('colour_chat', 0.25), ('funny_drive', 0.13), ('colour_funny', 0.15),
+             ('carx', 0.08), ('colour_fact', 0.07))         # (carx: the followed car's own story)
+QUIET_STUDIO = (('colour_studio', 0.45), ('colour_chat', 0.2), ('colour_funny', 0.2), ('colour_fact', 0.15))
 CUTS = 8                          # an event this important cuts short a line under FILLER_MAX
 FILLER_MAX = 3
 # how long an event may wait to be said (s): after that it is no longer what the screen shows
@@ -277,8 +278,34 @@ def scene_events(ch):
         out.append('tod_night' if 'night' in tod else 'tod_dusk' if 'dusk' in tod else 'tod_evening' if 'evening' in tod
                    else 'tod_afternoon' if 'afternoon' in tod else 'tod_midday' if 'midday' in tod else
                    'tod_morning' if 'morning' in tod else None)
+    cid = car_id(ch.get('carId')) or car_id(ch.get('car'))
+    out.append(('carx_' + cid) if cid else None)                  # (the car's own story; its kind's, below, if none)
     out.append(car_event(ch.get('car') or '', ch.get('carClass') or ''))
     return [e for e in out if e]
+
+
+# each car of the game (server cars.js ids) by words of its name, the most particular first -> its own facts (carx_<id>)
+CARS = (('LanciaDeltaS4Evo2', ('s4 evo2', 'italtecnica', 'evo2 group')), ('LanciaDeltaS4', ('delta s4',)),
+        ('LanciaDeltaIntegraleEvo', ('integrale',)), ('LanciaRally037Evo2', ('037',)),
+        ('LanciaStratosHF', ('stratos',)), ('LanciaFulviaHF', ('fulvia',)), ('Fiat131Abarth', ('131',)),
+        ('Fiat124Abarth', ('124',)), ('AlfaRomeoGTA1300', ('gta', 'giulia')), ('MiniCooperS1275', ('mini',)),
+        ('AlpineA110', ('alpine', 'a110')), ('AudiQuattroGr4', ('quattro',)), ('SubaruImprezaS3', ('impreza',)),
+        ('Peugeot306IIMaxiKitCar', ('306',)), ('Peugeot206', ('206',)), ('CitroenXsaraWRC', ('xsara',)),
+        ('VWPoloGTIR5', ('polo',)), ('HyundaiI20NRally2', ('i20',)), ('SkodaFabiaRSRally2', ('fabia',)),
+        ('Peugeot208Rally4', ('208',)))
+
+
+def car_id(car_id_or_name):
+    """A car's game id from its id or its name (the telemetry's, the event's), or None."""
+    s = str(car_id_or_name or '')
+    for cid, words in CARS:
+        if s.lower() == cid.lower() or s.lower().startswith(cid.lower()):
+            return cid
+    low = s.lower()
+    for cid, words in CARS:
+        if any(w in low for w in words):
+            return cid
+    return None
 
 
 def car_event(car, cls=''):
@@ -721,6 +748,8 @@ class Booth:
             facts = [e for e in scene_events(view.get('ch')) if self.bank is None or self.bank.has(e)]
             # the place and its road, then one or two of the rest (the surface, the weather, the time of day, the car)
             head = [e for e in facts if e.startswith(('loc_', 'stage_'))][:2]
+            if any(e.startswith('carx_') for e in facts):           # (the car's own story beats its kind's)
+                facts = [e for e in facts if not e.startswith('car_')]
             rest = [e for e in facts if e not in head]
             self.rnd.shuffle(rest)
             for k, ev in enumerate(head + rest[:self.rnd.choice((1, 2))]):
@@ -771,7 +800,9 @@ class Booth:
             self.quiet_s = self.rnd.uniform(*QUIET_S)
             car = view.get('car')
             if car and not car.get('pre') and not car.get('standing'):
-                ev = self.weighted(QUIET_CAR)
+                cid = car_id(car.get('car')) or car_id((view.get('ch') or {}).get('carId'))
+                ev = self.weighted(tuple((('carx_' + cid) if e == 'carx' and cid else e, w)
+                                         for e, w in QUIET_CAR if e != 'carx' or cid))
             elif car and car.get('pre'):
                 ev = 'colour_intro'
             elif view.get('studio'):
@@ -812,7 +843,7 @@ def view_of(w, now):
         times.append(e['totalMs'])
     view['car'] = {
         'id': fol.id, 'ids': [d.id for d in w.drivers()], 'pre': watch_mod.before_start(fol),
-        'sid': sid, 'name': fol.name or '',
+        'sid': sid, 'name': fol.name or '', 'car': getattr(fol, 'car', '') or '',
         'standing': bool(getattr(fol, 'standing', False)) and not watch_mod.before_start(fol),
         'progress': at.get('progress'), 'ms': at.get('ms'), 'gap': at.get('gap'), 'length': length,
         'fin_ms': getattr(fol, 'fin_ms', None), 'times': times,

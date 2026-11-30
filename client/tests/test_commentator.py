@@ -69,7 +69,11 @@ class Events(unittest.TestCase):
     def test_the_stage_said(self):
         ev = cm.scene_events({'track': 'Wales Hafren', 'surface': 'Gravel', 'weatherLabel': 'Light rain',
                               'startSeconds': 22 * 3600, 'car': 'Lancia Delta S4'})
-        self.assertEqual(ev, ['loc_wales', 'surf_gravel', 'wx_lightrain', 'tod_night', 'car_groupb'])
+        self.assertEqual(ev, ['loc_wales', 'surf_gravel', 'wx_lightrain', 'tod_night', 'carx_LanciaDeltaS4', 'car_groupb'])
+        self.assertEqual([cm.car_id(n) for n in ('Lancia Delta S4 Evo2 Italtecnica', 'LanciaDeltaS4Evo2GroupS',
+                                                 'Lancia Delta S4', 'FIAT 131 Abarth', 'Škoda Fabia RS Rally2', 'Tractor')],
+                         ['LanciaDeltaS4Evo2', 'LanciaDeltaS4Evo2', 'LanciaDeltaS4', 'Fiat131Abarth',
+                          'SkodaFabiaRSRally2', None])
         ev = cm.scene_events({'stageId': 'MonteCarloS1BolleneCut3Reverse', 'weatherGame': 'WT_BLIZZARD',
                               'startSeconds': 16 * 3600})
         self.assertEqual(ev, ['loc_montecarlo', 'stage_turini', 'wx_blizzard', 'tod_afternoon'])

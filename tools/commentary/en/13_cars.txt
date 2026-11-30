@@ -1,0 +1,163 @@
+# Every car in the game, its story (carx_<game car id>: commentator.py CARS), and rally history for quiet moments.
+# Facts only where they are well known; nothing that changes from year to year.
+
+## carx_AlfaRomeoGTA1300 | colour | normal
+The Alfa Romeo GTA Junior. GTA stands for Gran Turismo Alleggerita. Lightened, in other words.
+Alfa built the GTA with aluminium body panels to save weight. Every kilo counts.
+A one point three litre twin-cam, revving its heart out. That engine note is pure Italian opera.
+The GTA was a giant-killer in touring car racing in the late sixties. Small car, huge spirit.
+
+## carx_MiniCooperS1275 | colour | normal
+The Mini Cooper S. Alec Issigonis designed it, John Cooper made it fast.
+The little Mini won the Monte Carlo Rally three times in the sixties. A real David and Goliath story.
+In 1966 the Minis finished first, second and third on the Monte, and were all disqualified over their headlights. Rallying's most famous row.
+Front-wheel drive, tiny wheels, and it could embarrass cars with three times the power.
+The Mini is the car that showed the world a small car could win big rallies.
+
+## carx_AlpineA110 | colour | normal
+The Alpine A110. Built in Dieppe, light as a feather, with its engine hanging out the back.
+In 1973 Alpine won the very first World Rally Championship for manufacturers with this car.
+A fibreglass body on a steel backbone. It weighs about as much as a family sofa. Well, nearly.
+The Berlinette won the Monte Carlo Rally in 1971 and again in 1973. A French icon.
+Rear-engined and twitchy, the A110 rewards a brave right foot and quick hands.
+
+## carx_AudiQuattroGr4 | colour | high
+The Audi Quattro. The car that changed rallying forever with four-wheel drive.
+When the Quattro arrived in 1980, everyone else suddenly looked very old-fashioned.
+In 1981, {Michèle Mouton|fr-FR:Michèle Mouton} won in Sanremo in a Quattro, the first woman to win a World Championship rally.
+Five-cylinder turbo, permanent four-wheel drive, and a warble you'll never forget.
+Hannu Mikkola took the world title in a Quattro in 1983. A legend of a car.
+
+## carx_Fiat124Abarth | colour | normal
+The Fiat 124 Abarth. A little Italian spider, turned into a proper rally weapon.
+Abarth tuned the twin-cam engine and gave it a hardtop. Rear-wheel drive, of course.
+The 124 Abarth was Fiat's rally car in the early seventies, before the 131 came along.
+Light, nimble and loud. A real seventies rally hero.
+
+## carx_Fiat131Abarth | colour | normal
+The Fiat 131 Abarth. It looks like a family saloon, and it won three world titles for Fiat.
+Fiat took the manufacturers' crown with the 131 in 1977, 1978 and 1980.
+{Walter Röhrl|de-DE:Walter Röhrl} won the drivers' title in a 131 Abarth in 1980.
+Underneath that boxy shape, it's rear-wheel drive and sideways at every opportunity.
+{Markku Alén|fi-FI:Markku Alén} and the 131. One of the great partnerships of the seventies.
+
+## carx_LanciaFulviaHF | colour | normal
+The Lancia Fulvia HF. A narrow-angle V4 and front-wheel drive. Very clever, very Lancia.
+{Sandro Munari|it-IT:Sandro Munari} won the 1972 Monte Carlo Rally in a Fulvia. A huge underdog win.
+The Fulvia won Lancia the international championship for manufacturers in 1972, before the WRC even began.
+It's small, it's elegant, and on a twisty road it's an absolute jewel.
+
+## carx_LanciaStratosHF | colour | high
+The Lancia Stratos. The first car ever designed purely to win rallies.
+Bertone styled it, and it has a Ferrari Dino V6 behind the seats. What a recipe.
+The Stratos won the world manufacturers' title three years running, from 1974 to 1976.
+{Sandro Munari|it-IT:Sandro Munari} won the Monte Carlo Rally three times in a row with the Stratos.
+It's short, wide and wedge-shaped, and it's famously twitchy. Only the brave go quick in a Stratos.
+
+## carx_LanciaRally037Evo2 | colour | normal
+The Lancia 037. The last rear-wheel drive car to win the world manufacturers' title, in 1983.
+In 1983, the 037 beat the four-wheel drive Audis. Nobody thought it could be done.
+A supercharged engine in the middle, and a body that looks like a sculpture.
+{Walter Röhrl|de-DE:Walter Röhrl} and {Markku Alén|fi-FI:Markku Alén} drove the 037 in its glory days.
+Rear-wheel drive in the Group B era. That takes real skill to drive quickly.
+
+## carx_LanciaDeltaS4 | colour | high
+The Lancia Delta S4. Supercharged and turbocharged at the same time. Pure Group B madness.
+The supercharger fills in at low revs, the turbo takes over at the top. No lag, just savage power.
+The S4 won on its very first World Championship rally, the RAC Rally in Britain, in 1985.
+{Henri Toivonen|fi-FI:Henri Toivonen} and the S4. One of the most spectacular combinations rallying has ever seen.
+A spaceframe chassis, four-wheel drive and a mid-mounted engine. It shares nothing but its name with the road car.
+
+## carx_LanciaDeltaS4Evo2 | colour | high
+The Delta S4 Evo2. A glimpse of Group S, the class that was meant to follow Group B.
+Group S was supposed to start in 1988, but it was cancelled before it ever began.
+This is the what-if car. What if Group B had never stopped? It might have looked like this.
+Even more power, even more aero. A monster that never got to race for real.
+
+## carx_LanciaDeltaIntegraleEvo | colour | normal
+The Lancia Delta Integrale. Six manufacturers' titles in a row, from 1987 to 1992. Unmatched.
+The Integrale is the most successful car in the history of the World Championship manufacturers' title.
+{Juha Kankkunen|fi-FI:Juha Kankkunen} and {Miki Biasion|it-IT:Miki Biasion} both won world titles in a Delta.
+The Italians call the Evo the Deltona. Big arches, big wing, big reputation.
+Turbo, four-wheel drive and a boxy hatchback. It's the poster on a million bedroom walls.
+
+## carx_SubaruImprezaS3 | colour | normal
+The Subaru Impreza. Blue and yellow, and a boxer engine burbling away.
+Subaru won three manufacturers' titles in a row with the Impreza, from 1995 to 1997.
+Colin McRae won the 1995 world title in an Impreza. Flat out, always.
+That flat-four engine gives the Impreza its famous rumble. You hear it before you see it.
+The Impreza made rallying a household name in Britain in the nineties.
+
+## carx_Peugeot306IIMaxiKitCar | colour | normal
+The Peugeot 306 Maxi. A front-wheel drive kit car that could beat four-wheel drive cars on tarmac.
+Two litres, revving to the moon, with huge brakes and wide arches. A proper giant-killer.
+On a twisty tarmac stage, the 306 Maxi could run with the World Rally Cars.
+Light, nimble and incredibly loud. The kit cars of the nineties were something special.
+
+## carx_Peugeot206 | colour | normal
+The Peugeot 206 WRC. Three manufacturers' titles in a row, from 2000 to 2002.
+{Marcus Grönholm|sv-FI:Marcus Grönholm} won the world title in the 206 in 2000 and again in 2002.
+The road car was too short for the rules, so Peugeot built a version with longer bumpers. Problem solved.
+Small, agile and brilliant on gravel. The 206 was the car to beat at the turn of the century.
+
+## carx_CitroenXsaraWRC | colour | normal
+The Citroën Xsara WRC. The car that launched the {Sébastien Loeb|fr-FR:Sébastien Loeb} era.
+Loeb won his first three world titles with the Xsara, from 2004 to 2006.
+Citroën won the manufacturers' title three years running with the Xsara.
+It was superb on tarmac. On a sealed road, the Xsara was almost unbeatable.
+
+## carx_VWPoloGTIR5 | colour | normal
+The Volkswagen Polo GTI R5. Built after Volkswagen won four world titles in a row with the Polo R WRC.
+A Rally2 car with a turbocharged engine and four-wheel drive. Quick and very well balanced.
+The Polo R5 brought Volkswagen's world-title know-how to customer teams.
+It's beautifully engineered. A lot of drivers say it's one of the nicest Rally2 cars to drive.
+
+## carx_HyundaiI20NRally2 | colour | normal
+The Hyundai i20 N Rally2. Built by Hyundai's motorsport team in Germany.
+A one point six turbo, four-wheel drive and a sequential gearbox. Modern Rally2 at its best.
+The i20 N Rally2 is a regular front-runner in championships all over the world.
+It's stable, it's quick, and it rewards a smooth driver.
+
+## carx_SkodaFabiaRSRally2 | colour | normal
+The Škoda Fabia RS Rally2. The latest in a family that has won more Rally2 events than any other.
+Škoda's Fabia rally cars are the backbone of Rally2 grids everywhere.
+A turbocharged one point six, four-wheel drive, and a chassis that just loves to be pushed.
+The Fabia is the car most young rally drivers dream of getting their hands on.
+
+## carx_Peugeot208Rally4 | colour | normal
+The Peugeot 208 Rally4. A three-cylinder turbo, front-wheel drive, and a whole lot of fun.
+The 208 Rally4 is where many young drivers start their careers.
+It's not about power in a Rally4. It's about keeping every bit of momentum.
+Small, light and cheeky. The 208 Rally4 punches well above its weight.
+
+## colour_fact | colour | normal
+The very first Monte Carlo Rally was held back in 1911.
+The World Rally Championship began in 1973. Alpine won the first manufacturers' title.
+Group B ran from 1982 to 1986. Some of the most powerful rally cars ever built.
+{Walter Röhrl|de-DE:Walter Röhrl} won the Monte Carlo Rally four times, with four different manufacturers.
+{Juha Kankkunen|fi-FI:Juha Kankkunen} won four world titles, with three different manufacturers.
+{Tommi Mäkinen|fi-FI:Tommi Mäkinen} won four world titles in a row, from 1996 to 1999.
+{Sébastien Loeb|fr-FR:Sébastien Loeb} won nine world titles in a row. Nine! From 2004 to 2012.
+In 2022, {Kalle Rovanperä|fi-FI:Kalle Rovanperä} became the youngest world champion ever, at just twenty-two.
+{Michèle Mouton|fr-FR:Michèle Mouton} finished runner-up in the 1982 world championship. A true pioneer.
+{Carlos Sainz|es-ES:Carlos Sainz} won the world title in 1990 and in 1992.
+Colin McRae became Britain's first world rally champion in 1995.
+Richard Burns won the world title in 2001. Two British champions in seven years.
+The Safari Rally in Kenya came back to the World Championship in 2021, after nearly twenty years away.
+Rally Finland is famous for its jumps. Some cars fly for more than forty metres.
+Pace notes are written on a slow drive through the stage before the rally. Then you trust them at full speed.
+On a real rally, the stages are public roads, closed off just for the event.
+Many crews grade corners on a scale in their notes. In a lot of systems, a six is fast and a one is very slow.
+The Monte Carlo Rally can have dry tarmac, ice and snow, all on the same stage.
+The Col de Turini was famous for its night stages, with thousands of fans lining the hairpins.
+Wales Rally GB was the final round of the championship for many years. Cold, wet and decisive.
+The Swedish Rally is the championship's winter classic, on snow and ice. Studded tyres are a must.
+A modern rally tyre for snow can have hundreds of metal studs in it.
+Hannu Mikkola won the 1983 world title in the Audi Quattro, after years of trying.
+Lancia's Delta won six manufacturers' titles in a row. Nobody has matched that run.
+In the old days, rally cars were driven to the start on public roads. Many still are.
+Audi made four-wheel drive a winner in the World Championship in 1981. Everyone followed.
+Rally Portugal once drew some of the biggest crowds in motorsport. The fans stood right on the road.
+The Acropolis Rally in Greece is known as one of the roughest rallies on the calendar.
+Group A replaced Group B as the top class from 1987.
+World Rally Cars replaced Group A at the top of the sport in 1997.
