@@ -1075,9 +1075,10 @@ def log_line(a, w, fol, now, rows):
                     for d in raw[:12])
     listed = ','.join((x.get('name') or '?')[:16] for x in (w.held().get('live') or ())
                       if isinstance(x, dict) and x.get('state', 'live') == 'live')
-    line = '%s %s%s tv=%d link=%s room=%s joined=%s relay=[%s] list=[%s] fol=%s why=%s' % (
+    line = '%s %s%s tv=%d link=%s room=%s joined=%s want=%d relay=[%s] list=[%s] fol=%s why=%s' % (
         time.strftime('%H:%M:%S'), w.kind, w.slot, int(bool(getattr(w, 'tv', False))),
-        getattr(live, 'state', None), getattr(live, 'room', None), getattr(live, '_joined', None), cars, listed,
+        getattr(live, 'state', None), getattr(live, 'room', None), getattr(live, '_joined', None),
+        len(getattr(live, 'want', ()) or ()), cars, listed,
         getattr(fol, 'name', None), '' if fol is not None else w.why_waiting(rows))
     try:
         from . import settings

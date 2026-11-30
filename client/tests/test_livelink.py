@@ -1,5 +1,6 @@
 """Live ghost cars: the relay (live/relay.py) and the app's link to it (acr_daily/livelink.py), on this PC."""
 import asyncio
+import json
 import math
 import os
 import random
@@ -482,6 +483,79 @@ class Relay(unittest.TestCase):
         asyncio.run(run())
         self.assertEqual(sum(1 for t in got if t == 'from %d' % near.id), 20 + 2)        # all to me, 2 of 20 to far
         self.assertEqual(sum(1 for t in got if t == 'from %d' % far.id), 2 + 2)          # 2 of 20 to me and to near
+
+    def _wired(self, r, n):
+        cs = [relay.Conn(None, None) for _ in range(n)]
+        got = {c.id: [] for c in cs}
+        for c in cs:
+            async def send_text(text, c=c):
+                got[c.id].append(json.loads(text))
+            c.send_text = send_text
+        return cs, got
+
+    def test_watch_wants_the_event_s_drivers_from_any_room(self):
+        """WATCH asks by Steam id ('want', 30 Nov 2026): a daily driver whose app put them in 'free' (or no room tag)
+        reaches the TV in the daily's room, every message, and their bye; nobody else in the daily's room gets them."""
+        r = relay.Relay()
+        (drv, tv, other), got = self._wired(r, 3)
+
+        async def run():
+            for c in (drv, tv, other):
+                await r.message(c, {'t': 'hello', 'name': 'n%d' % c.id})
+            drv.sid = '765'
+            await r.message(drv, {'t': 'track', 'track': 'Sweden West', 'at': [0, 0], 'room': 'free'})
+            for c in (tv, other):
+                await r.message(c, {'t': 'track', 'track': 'Sweden West', 'room': 'daily:2026-11-30-1'})
+            self.assertNotEqual(drv.room, tv.room)
+            await r.message(tv, {'t': 'want', 'sids': ['765', 7, '']})
+            for k in range(25):
+                await r.message(drv, {'t': 's', 'track': 'Sweden West', 'at': [0, 0], 'room': 'free', 'run': 5,
+                                      's': [[1000 * (k + 1), 1, 2, 3, 0, 0, 0]]})
+            await r.message(drv, {'t': 'leave'})
+        asyncio.run(run())
+        samples = [m for m in got[tv.id] if m['t'] == 's']
+        self.assertEqual(len(samples), 25)
+        self.assertEqual(samples[0]['sid'], '765')
+        self.assertIn({'t': 'bye', 'id': drv.id}, got[tv.id])
+        self.assertEqual([m for m in got[other.id] if m['t'] in ('s', 'bye')], [])
+
+    def test_wanted_in_the_same_room_come_once_and_in_full(self):
+        """A wanted driver in the watcher's own room: once each (not twice), and all of them however far from the
+        watcher's car (not one in FAR_EVERY); want [] = back to the room's rules."""
+        r = relay.Relay()
+        (drv, tv), got = self._wired(r, 2)
+
+        async def run():
+            for c in (drv, tv):
+                await r.message(c, {'t': 'hello', 'name': 'n%d' % c.id})
+            drv.sid = '765'
+            for c in (drv, tv):
+                await r.message(c, {'t': 'track', 'track': 'Sweden West', 'at': [0, 0], 'room': 'daily:x'})
+            tv.pos = [0.0, 0.0]
+            await r.message(tv, {'t': 'want', 'sids': ['765']})
+            for k in range(20):                  # (5 km away from the watcher's car: far)
+                await r.message(drv, {'t': 's', 'track': 'Sweden West', 'at': [0, 0], 'room': 'daily:x', 'run': 5,
+                                      's': [[1000 * (k + 1), 5000, 2, 0, 0, 0, 0]]})
+            await r.message(tv, {'t': 'want', 'sids': []})
+            for k in range(20):
+                await r.message(drv, {'t': 's', 'track': 'Sweden West', 'at': [0, 0], 'room': 'daily:x', 'run': 5,
+                                      's': [[30000 + 1000 * k, 5000, 2, 0, 0, 0, 0]]})
+        asyncio.run(run())
+        clocks = [m['s'][0][0] for m in got[tv.id] if m['t'] == 's']
+        self.assertEqual(len([c for c in clocks if c < 30000]), 20)
+        self.assertEqual(len([c for c in clocks if c >= 30000]), 2)      # (not wanted: far, one in FAR_EVERY)
+        self.assertEqual(r.wanters, {})
+
+    def test_link_asks_for_wanted_drivers_once(self):
+        link = livelink.LiveLink.__new__(livelink.LiveLink)
+        link.state, link._out = 'live', __import__('queue').Queue()
+        link.set_want(['1', '2'])
+        link.set_want({'2', '1'})
+        link.set_want([])
+        sent = []
+        while not link._out.empty():
+            sent.append(json.loads(link._out.get()))
+        self.assertEqual(sent, [{'t': 'want', 'sids': ['1', '2']}, {'t': 'want', 'sids': []}])
 
     def test_bad_messages_are_dropped(self):
         ws = livelink.WebSocket(self.url)

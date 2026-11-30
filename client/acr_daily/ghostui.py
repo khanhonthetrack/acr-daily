@@ -821,6 +821,13 @@ class GhostOverlay:
                 self._route_line = ' '.join('%d %d' % p for p in w.route_ahead(w.followed(), now))
             if target != '-' and getattr(self, '_route_line', ''):
                 lines.append('route %d %s' % (seq, self._route_line))
+            # (nobody to follow: the whole road, for the mod's flyover over the empty stage; main.lua aerial_tick)
+            if target == '-':
+                pts = w.aerial_route()
+                if pts:
+                    if getattr(self, '_aerial_pts', None) is not pts:
+                        self._aerial_pts, self._aerial_line = pts, ' '.join('%d %d' % p for p in pts)
+                    lines.append('aerial %d %s' % (seq, self._aerial_line))
             # (its engine heard: revs, throttle and gear for the mod's sound of it, the user 22 Nov 2026 "its pretty
             # quiet"; from their dash, or worked out from how the car moves: livelink.dash_at)
             fol = w.followed() if target != '-' else None

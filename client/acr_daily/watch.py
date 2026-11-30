@@ -29,6 +29,7 @@ GRAPHICS_NAMES = {'full': _('FULL'), 'clean': _('CLEAN'), 'off': _('OFF')}
 FALLBACK_S = 3.0                  # the followed driver gone from the relay this long: the next one
 STANDING_NEXT_S = 12.0            # the followed car standing (its finish played back: 5 s late) this long: one driving
 ROUTE_AHEAD_M, ROUTE_STEP_M = 520.0, 10.0  # the road ahead of the followed car the mod is told (its TV cameras)
+AERIAL_STEP_M, AERIAL_MAX = 25.0, 600       # the whole road for the flyover while nobody is on the stage
 GRACE_S = 15.0                    # a driver just heard: the website's list may not name them yet (in_event)
 LIST_STALE_S = 60.0               # the website's live list older than this is not known (in_event: the relay's room alone)
 AUTO_DRIVER_S = 40.0              # AUTO driver: another driver at most this often
@@ -88,7 +89,29 @@ class Watch:
         self.target = None
         self.event = None
         self.replay = None
+        self.sync_want()                             # (nobody asked for by id any more)
         self.drivers()                               # (their playback back to as soon as it can be: driving)
+
+    def want_ids(self):
+        """The Steam ids WATCH asks the relay for from any room (livelink.set_want): everyone on the watched event's
+        live list as the server has it (driving, and just finished: standing a minute), and the driver picked."""
+        if not self.on or getattr(self, 'replay', None) is not None:
+            return set()
+        out = {str(x['steamId']) for x in (self.held().get('live') or ())
+               if isinstance(x, dict) and x.get('steamId')}
+        if getattr(self, 'pinned', None):
+            out.add(str(self.pinned))
+        return out
+
+    def sync_want(self):
+        """Tells the relay link who WATCH wants (want_ids); called every tick while watching, and on stop."""
+        live = getattr(getattr(self.app, 'ghostcars', None), 'live', None)
+        fn = getattr(live, 'set_want', None)
+        if fn is not None:
+            try:
+                fn(self.want_ids())
+            except Exception:
+                pass
 
     def ch(self):
         """The watched stage's challenge (a daily's / a time trial's / an event stage's), or None."""
@@ -125,6 +148,8 @@ class Watch:
             return [self.replay]
         g = getattr(self.app, 'ghostcars', None)
         live = getattr(g, 'live', None)
+        if self.on:
+            self.sync_want()                         # (the event's drivers from whatever relay room they are in)
         out = list(live.others()) if live is not None else []
         from .livelink import COPILOT_DELAY_MS, WATCH_DELAY_MS
         floor = (COPILOT_DELAY_MS if self.copilot() else WATCH_DELAY_MS) if self.on else 0
@@ -526,6 +551,27 @@ class Watch:
                 out.append((round(x * 100.0), round(z * 100.0)))
                 want = r.cum[i] + ROUTE_STEP_M
             i += 1
+        return out
+
+    def aerial_route(self):
+        """The whole stage's road for the mod's flyover while nobody is on it (main.lua aerial_tick; the user, 30 Nov
+        2026: an aerial view of the stage instead of your own car): [(X, Y)] in the game's units (cm), at most
+        AERIAL_MAX points (every 25 m or more); [] when the route isn't known, or for a REPLAY / a crew's co-driver."""
+        j = self.judge()
+        if not self.on or getattr(self, 'replay', None) is not None or self.copilot() or j is None \
+                or not getattr(j, 'route', None) or not j.route.length:
+            return []
+        r = j.route
+        cached = getattr(self, '_aerial', None)
+        if cached and cached[0] is r:
+            return cached[1]
+        step = max(AERIAL_STEP_M, r.length / AERIAL_MAX)
+        out, want = [], 0.0
+        for i, (x, z) in enumerate(r.points):
+            if r.cum[i] >= want or i == len(r.points) - 1:
+                out.append((round(x * 100.0), round(z * 100.0)))
+                want = r.cum[i] + step
+        self._aerial = (r, out)
         return out
 
     # ---- the splits

@@ -572,6 +572,21 @@ class LiveLink:
         self.follow = did
         self._put({'t': 'follow', 'id': did or 0})
 
+    want = frozenset()                # WATCH: the Steam ids asked for from any room (set_want)
+
+    def set_want(self, sids):
+        """WATCH: the event's drivers (Steam ids, its live list as the server has it): the relay sends every message of
+        theirs WHATEVER room they are in (a relay from 30 Nov 2026; an older one ignores it). A driver's app can be in
+        another room than the watcher's: its room tag 'free' or none (eventroom.of can't tell it is the daily), or its
+        start line further than the relay's ANCHOR_M: TV showed nobody all morning while 3 drove the daily, the probe
+        found them in 'free' and in the untagged room (the user, 30 Nov 2026: "see everyone doing the events,
+        regardless where they are on the track or where i am")."""
+        sids = frozenset(str(s) for s in (sids or ()) if s)
+        if sids == self.want:
+            return
+        self.want = sids
+        self._put({'t': 'want', 'sids': sorted(sids)[:128]})
+
     def feed(self, f):
         """Every frame the overlay reads. Samples while your stage clock runs; batches out every SEND_S. A new run
         (its own id) when the clock starts again or the stage changes."""
@@ -897,6 +912,8 @@ class LiveLink:
                 ws.send(json.dumps(self._hello()))
                 if getattr(self, 'follow', None):        # (WATCH's driver, told again on a new connection)
                     ws.send(json.dumps({'t': 'follow', 'id': int(self.follow)}))
+                if self.want:                            # (WATCH's drivers by Steam id, asked again)
+                    ws.send(json.dumps({'t': 'want', 'sids': sorted(self.want)[:128]}))
                 if self.crew_room:                       # (the crew's room, joined again on a new connection)
                     ws.send(json.dumps({'t': 'crew', 'room': self.crew_room}))
                 self.state = 'live'

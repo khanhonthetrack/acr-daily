@@ -208,6 +208,14 @@ local function read_ghosts(t)
                 if x and y then pts[#pts + 1] = {x, y} end
             end
             names_now["\0route"] = pts
+        elseif w[1] == "aerial" then                                     -- aerial <seq> <X> <Y>... (WATCH, nobody on: the whole stage)
+            if w[2] ~= seq then return nil end
+            local pts = {}
+            for i = 3, #w - 1, 2 do
+                local x, y = tonumber(w[i]), tonumber(w[i + 1])
+                if x and y then pts[#pts + 1] = {x, y} end
+            end
+            names_now["\0aerial"] = pts
         elseif #w >= 15 and w[15] ~= seq then return nil                 -- (a line of another update)
         elseif w[1] == "warm" and #w >= 4 then                           -- warm <class> <how many> <seq>
             if w[4] ~= seq then return nil end
@@ -1362,6 +1370,7 @@ end
 --   auto     the director: cuts between them (a TV camera most, onboards, the helicopter...), each held a few seconds
 watching = nil                   -- {id, cam} from the app's file, or nil
 watch_route = nil                -- the road ahead of the followed car: {{X, Y}...} (the app's "route" line), or nil
+watch_aerial = nil               -- WATCH with nobody to follow: the whole stage's road {{X, Y}...} ("aerial"), or nil
 local W = {cam = nil, world = nil, on = false, yaw = nil, t = nil, loc = nil, set_t = -1e9, shot = nil, last = nil,
            aim = nil, fov = nil, heli = nil}
 local VIEWS = {chase = {-650, 0, 210, 70}, far = {-1250, 0, 420, 60}, high = {-700, 0, 1250, 60},
@@ -1835,6 +1844,184 @@ local function new_shot(name, t, c, world)
     return s
 end
 
+-- WATCH with nobody on the stage (the user, 30 Nov 2026: "instead of returning to my game, can it show some aerial view
+-- of the stage? looks better"): the camera flies over the stage's road (the app's "aerial" line: all of it, every few
+-- tens of metres) as a TV broadcast's fill between cars. Shots of 10-16 s each, cut to another stretch:
+--   drone   35-60 m over the road, behind a point moving along it at ~80 km/h, looking down the road ahead
+--   high    120-160 m up, off to one side, the point moving slowly: the road winding through the country below
+--   orbit   circling a point on the road at ~70 m, 55 m up
+-- Your own car (left standing at the start) out of sight meanwhile; the first car to come is followed straight from it.
+-- (all in one table: the main chunk is near Lua's 200 locals)
+local AR = {key = nil, cum = nil, z = nil, gz_t = -1e9, cz = nil,
+            SHOTS = {{"drone", 4}, {"high", 3}, {"orbit", 2}},
+            V = {drone = 2200, high = 900, orbit = 250}}          -- (cm a second along the road)
+
+-- the first thing under (x, y) seen from far above (the ground, or the trees' tops on it: what a camera must clear);
+-- a stretch of the stage cut to may be hundreds of metres higher or lower than the last
+function AR.ground_top(world, x, y, ignore)
+    if not (KSL and KSL:IsValid()) then KSL = StaticFindObject("/Script/Engine.Default__KismetSystemLibrary") end
+    local out = {}
+    local ok, got = pcall(function()
+        return KSL:LineTraceSingle(world, {X = x, Y = y, Z = 400000.0}, {X = x, Y = y, Z = -400000.0}, 0, false,
+                                   ignore, 0, out, true, {R = 0, G = 0, B = 0, A = 0}, {R = 0, G = 0, B = 0, A = 0}, 0.0)
+    end)
+    if not (ok and got) then return nil end
+    local hz = nil
+    pcall(function() hz = out.OutHit.ImpactPoint.Z end)
+    if hz == nil then pcall(function() hz = out.ImpactPoint.Z end) end
+    return hz
+end
+
+function AR.cum_of(R)
+    local key = string.format("%d %.0f %.0f %.0f %.0f", #R, R[1][1], R[1][2], R[#R][1], R[#R][2])
+    if AR.key ~= key then
+        local cum, s = {0}, 0
+        for i = 2, #R do
+            s = s + math.sqrt((R[i][1] - R[i - 1][1]) ^ 2 + (R[i][2] - R[i - 1][2]) ^ 2)
+            cum[i] = s
+        end
+        AR.key, AR.cum = key, cum
+    end
+    return AR.cum
+end
+
+function AR.at(R, cum, s)                               -- -> x, y, and the road's way there (dx, dy) at s cm along it
+    local n = #R
+    s = math.max(0, math.min(cum[n], s))
+    local lo, hi = 1, n
+    while hi - lo > 1 do
+        local mid = (lo + hi) // 2
+        if cum[mid] <= s then lo = mid else hi = mid end
+    end
+    local seg = math.max(1e-6, cum[hi] - cum[lo])
+    local k = (s - cum[lo]) / seg
+    local x = R[lo][1] + (R[hi][1] - R[lo][1]) * k
+    local y = R[lo][2] + (R[hi][2] - R[lo][2]) * k
+    local a, b = R[math.max(1, lo - 2)], R[math.min(n, hi + 2)]
+    local d = vnorm({b[1] - a[1], b[2] - a[2], 0})
+    return x, y, d[1], d[2]
+end
+
+function AR.car_away(me)                                 -- (yours, standing at the start: out of sight; watch_off brings it back)
+    if me and me:IsValid() then
+        local okad, addr = pcall(function() return me:GetAddress() end)
+        if okad and W.hidden_addr ~= addr and pcall(function() me:SetActorHiddenInGame(true) end) then
+            W.hidden, W.hidden_addr = me, addr
+            log("watch: your own car out of sight")
+        end
+    end
+end
+
+function AR.view_on(pc, cam, t)                          -- the view on our camera: once, and again now and then
+    if not W.on or t - W.set_t > 1.0 then
+        local ok, vt = pcall(function() return pc:GetViewTarget() end)
+        if not W.on or not (ok and vt and vt:IsValid() and vt:GetAddress() == cam:GetAddress()) then
+            local ok_set, why = pcall(function() pc:SetViewTargetWithBlend(cam, W.on and 0.0 or 0.6, 0, 0.0, false) end)
+            if not ok_set then log("watch: view not set: %s", tostring(why)) end
+        end
+        game_hud(false)
+        W.on, W.set_t = true, t
+    end
+end
+
+function aerial_tick(pc, me, t)
+    local R = watch_aerial
+    local cam = watch_camera()
+    if not cam then return false end
+    local world = UEHelpers.GetWorld()
+    local cum = AR.cum_of(R)
+    local L = cum[#R]
+    if L < 2000 then return false end
+    local dt = W.t and math.min(0.1, math.max(0, t - W.t)) or 0
+    W.t = t
+    if AR.z == nil then                                  -- (until the ground is found: your car's height, at the start)
+        local okl, l = pcall(function() return me:K2_GetActorLocation() end)
+        AR.z = okl and l and l.Z or 0
+    end
+    local s = W.shot
+    if not (s and s.aerial) or t >= s.ends then
+        if not (s and s.aerial) then
+            log("watch: aerial (nobody on the stage), road %.1f km", L / 100000)
+            pcall(sound_off)                             -- (the last car's engine: not heard over the empty stage)
+        end
+        local total, last = 0, s and s.aerial and s.name
+        for _, a in ipairs(AR.SHOTS) do if a[1] ~= last then total = total + a[2] end end
+        local r, name = math.random() * total, "drone"
+        for _, a in ipairs(AR.SHOTS) do
+            if a[1] ~= last then
+                r = r - a[2]
+                if r <= 0 then name = a[1] break end
+            end
+        end
+        s = {aerial = true, name = name, t0 = t, ends = t + 10 + math.random() * 6,
+             at = L * (0.03 + math.random() * 0.85), side = math.random() < 0.5 and 1 or -1,
+             ang = math.random() * 2 * math.pi, lift = 0}
+        W.shot, W.last, W.heli, W.aim, W.fov = s, name, nil, nil, nil
+        AR.gz_t, AR.cz, AR.hid = -1e9, nil, nil
+        log("watch: aerial %s at %.1f km", name, s.at / 100000)
+    end
+    s.at = s.at + (AR.V[s.name] or 1000) * dt
+    if s.at >= L - 500 then s.ends = t end               -- (the finish reached: the next shot, elsewhere)
+    local x, y, dx, dy = AR.at(R, cum, s.at)
+    -- the ground under the point, a few times a second (eased within a shot: a tree's top under it is no bump)
+    if t - AR.gz_t > 0.25 then
+        local first = AR.gz_t < 0
+        AR.gz_t = t
+        local gz = AR.ground_top(world, x, y, {me})
+        if gz then AR.z = first and gz or AR.z + (gz - AR.z) * 0.35 end
+    end
+    local gz = AR.z
+    local target, want, fov
+    -- (the angles of a TV's fill shots, not a map's: first try 30 Nov 2026 looked down too steeply)
+    if s.name == "drone" then                            -- low over the road, looking far down it
+        local bx, by = AR.at(R, cum, s.at - 4000)
+        local ax, ay = AR.at(R, cum, s.at + 14000)
+        want = {bx, by, gz + 2800 + s.lift}
+        target = {ax, ay, gz + 300}
+        fov = 68
+    elseif s.name == "high" then                         -- the helicopter: 200 m out to one side, 90 m up
+        local px, py = -dy * s.side, dx * s.side
+        want = {x + px * 17000 - dx * 9000, y + py * 17000 - dy * 9000, gz + 9000 + s.lift}
+        target = {x + dx * 4000, y + dy * 4000, gz + 200}
+        fov = 45
+    else                                                 -- circling a point on the road: 90 m out, 45 m up
+        s.ang = s.ang + dt * 0.12
+        want = {x + math.cos(s.ang) * 9000, y + math.sin(s.ang) * 9000, gz + 4500 + s.lift}
+        target = {x, y, gz + 200}
+        fov = 55
+    end
+    -- never in the hillside or the trees: the first thing under the camera (the trees' tops too) kept 18 m below it;
+    -- the road out of sight 1.5 s on end (a hill in the way; not the trees by it, which hide a road seen low): up 10 m,
+    -- 60 m at most (first try in the game, 30 Nov 2026: every shot ended up looking straight down)
+    if frame % 10 == 0 then
+        local cz = AR.ground_top(world, want[1], want[2], {me})
+        if cz then AR.cz = cz end
+        if clear(world, want, {target[1], target[2], target[3] + 1200}, {me}, 2500) then AR.hid = nil
+        elseif not AR.hid then AR.hid = t
+        elseif t - AR.hid > 1.5 then
+            s.lift, AR.hid = math.min(s.lift + 1000, 6000), t
+        end
+    end
+    if AR.cz and want[3] < AR.cz + 1800 then want[3] = AR.cz + 1800 end
+    if not s.told and t - s.t0 > 2 then                  -- (what it chose: heights in m, for the log)
+        s.told = true
+        log("watch: aerial %s road %.0f m, floor %.0f m, camera %.0f m, lift %d m", s.name, gz / 100,
+            (AR.cz or 0) / 100, want[3] / 100, s.lift // 100)
+    end
+    -- (eased: a helicopter's drift, never a jump within a shot)
+    local k = math.min(1, dt * 1.6)
+    W.heli = W.heli and vadd(W.heli, {want[1] - W.heli[1], want[2] - W.heli[2], want[3] - W.heli[3]}, k) or want
+    W.aim = W.aim and vadd(W.aim, {target[1] - W.aim[1], target[2] - W.aim[2], target[3] - W.aim[3]}, k) or target
+    local loc = W.heli
+    cam:K2_SetActorLocationAndRotation({X = loc[1], Y = loc[2], Z = loc[3]}, look_rot(loc, W.aim), false, {}, false)
+    pcall(function() cam.CameraComponent:SetFieldOfView(fov + 0.0) end)
+    W.loc = {X = loc[1], Y = loc[2], Z = loc[3]}
+    _G.ACRDAILY_SHOT = "aerial"
+    AR.car_away(me)
+    AR.view_on(pc, cam, t)
+    return true
+end
+
 function watch_tick(pc, me, t)
     if not watching then                                 -- (no WATCH: the race display back, if it was put away)
         watch_off(pc, me)
@@ -1843,6 +2030,12 @@ function watch_tick(pc, me, t)
     end
     local c = watching and cars[watching.id]
     if not (c and c.shown and c.actor:IsValid() and pc and pc:IsValid()) then
+        -- nobody to follow: the flyover over the stage's road (aerial_tick), else your car as before
+        if watching and watch_aerial and #watch_aerial >= 6 and pc and pc:IsValid() and me and me:IsValid() then
+            local oka, shown = pcall(aerial_tick, pc, me, t)
+            if oka and shown then return end
+            if not oka then log("watch: aerial failed: %s", tostring(shown)) end
+        end
         watch_off(pc, me)
         if watching and last_new_t and t - last_new_t < STALE_S then game_hud(false) end   -- (WATCH, nobody yet)
         return
@@ -2126,6 +2319,8 @@ local function tick()
         ghost_names["\0watch"] = nil
         if ghost_names["\0route"] then watch_route = ghost_names["\0route"] end   -- (kept between the app's updates)
         ghost_names["\0route"] = nil
+        watch_aerial = ghost_names["\0aerial"]         -- (WATCH with nobody on the stage: its whole road, or nil)
+        ghost_names["\0aerial"] = nil
         watch_dash = ghost_names["\0wdash"]
         ghost_names["\0wdash"] = nil
         watch_livery = ghost_names["\0wlivery"]
