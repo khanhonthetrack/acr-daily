@@ -158,6 +158,45 @@ class Spotting(unittest.TestCase):
         self.assertEqual(self.s.look(car(id=3, ids=[3], progress=0.2), 100.3), ['retired'])
 
 
+class JoinedMidStage(unittest.TestCase):
+    """30 Nov 2026, live: "Stopped!" at every TV start and move. A car joined mid-stage is played the broadcast delay
+    behind with nothing older: held on its first sample a few seconds while its clock runs, which read as a stop."""
+
+    def drive(self, stop_after_s=None, seconds=14.0, held=True):
+        from acr_daily import livelink
+        d = livelink.LiveDriver(7, 'blackjack04', 'Alpine', 1)
+        d.floor_ms = livelink.WATCH_DELAY_MS
+        sp = cm.Spotter()
+        t0, fed, said = 1000.0, 0, []
+        for k in range(int(seconds * 10)):
+            now = t0 + k * 0.1
+            while fed <= k // 5:                     # (a batch of 5 samples every 0.5 s, as the relay sends them)
+                base = 60000 + fed * 500
+                pts = []
+                for i in range(5):
+                    ms = base + i * 100
+                    run_s = (ms - 60000) / 1000.0
+                    x = 1800.0 + 30.0 * (min(run_s, stop_after_s) if stop_after_s is not None else run_s)
+                    pts.append([ms, x, 0.0, 0.0, 0, 0, 0])
+                d.add(pts, t0 + fed * 0.5)
+                fed += 1
+            c, m = d.play_clock(now), d.motion(now)
+            snap = {'id': 7, 'ids': [7], 'progress': 0.3, 'ms': c, 'length': 10000, 'pose': m[0] if m else None,
+                    'kmh': None, 'dash_real': False, 'splits': [], 'times': [],
+                    'held': cm._held_at_first(d, now) if held else False}
+            said += [(round(k * 0.1, 1), e) for e in sp.look(snap, now)]
+        return said
+
+    def test_no_stop_called_while_held_on_the_first_sample(self):
+        self.assertIn('stop', [e for _t, e in self.drive(held=False)], 'the bug, without the held flag')
+        self.assertEqual([e for _t, e in self.drive() if e == 'stop'], [])
+
+    def test_a_real_stop_after_joining_is_still_called(self):
+        said = self.drive(stop_after_s=3.0)          # (drives 3 s from the first sample, then stands)
+        self.assertIn('stop', [e for _t, e in said])
+        self.assertGreater(min(t for t, e in said if e == 'stop'), 6.0, 'called once it stood, not at the join')
+
+
 class Speaking(unittest.TestCase):
     def setUp(self):
         self.t = [1000.0]

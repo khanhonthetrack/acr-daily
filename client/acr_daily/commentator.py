@@ -402,6 +402,12 @@ class Spotter:
         if prog is None or clock is None:
             return out
         c['prog'] = prog
+        if snap.get('held'):
+            # (just joined: its playback's clock still before the first sample that came, the car held on it a few
+            # seconds while the clock runs. Read as hardly moving with the clock running, it was called a stop at every
+            # TV start and move, and its 'moving again' never came: 30 Nov 2026, live)
+            c['hist'].clear()
+            return out
 
         pose = snap.get('pose')
         kmh = snap.get('kmh')
@@ -820,6 +826,20 @@ class Booth:
                 self.push(ev, now, prio=1)
 
 
+def _held_at_first(d, now):
+    """A car just joined, its playback's clock still before the first sample that came (livelink's broadcast delay
+    behind, with nothing older to play): drawn standing on that sample meanwhile. Not a REPLAY's (no trace)."""
+    tr = getattr(d, 'trace', None)
+    first = tr.ms[0] if tr is not None and getattr(tr, 'ms', None) else None
+    if first is None or not hasattr(d, 'play_clock'):
+        return False
+    try:
+        c = d.play_clock(now)
+    except Exception:
+        return False
+    return c is not None and c < first
+
+
 def view_of(w, now):
     """What WATCH shows this tick, for Booth.look: {'tv', 'ch', 'move', 'studio', 'shot', 'car': snapshot or None}."""
     from . import ig_tv, watch as watch_mod
@@ -856,6 +876,7 @@ def view_of(w, now):
         'fin_ms': getattr(fol, 'fin_ms', None), 'times': times,
         'kmh': dash.get('kmh') if dash else None, 'dash_real': bool(dash) and not dash.get('guess'),
         'pose': m[0] if m else None, 'vy': m[1][1] if m else None,
+        'held': _held_at_first(fol, now),
         'splits': w.splits_of(fol, now), 'place_of': w.running_place,
     }
     return view
