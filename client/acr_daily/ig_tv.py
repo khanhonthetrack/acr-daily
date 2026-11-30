@@ -138,6 +138,9 @@ def tick(ig, now=None):
     t['empty_at'] = t.get('empty_at') or now
     if now - t['empty_at'] < EMPTY_S:
         return
+    from . import broadcastfeed
+    if broadcastfeed.talking(now):
+        return                                   # (the commentator mid-line on the studio's page: the move after it)
     other = pick(a, but=t['slot'])
     if other is None:
         return                                   # (nobody anywhere: the studio, here)
@@ -148,8 +151,9 @@ def tick(ig, now=None):
 def _move_on(ig, t, mv, now):
     a = ig.app
     if mv['phase'] == 'notice':
-        if now - mv['at'] < NOTICE_S:
-            return
+        from . import broadcastfeed
+        if now - mv['at'] < NOTICE_S or broadcastfeed.talking(now):
+            return                               # (the notice held while the commentator says where we go)
         if not driving(a, mv['to']):             # (gone meanwhile: stay)
             t['move'], t['empty_at'] = None, now
             return

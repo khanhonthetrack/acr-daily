@@ -193,16 +193,21 @@ function fillers(){var out=[];[1,2].forEach(function(n){var s=D.slots[n];if(!s||
 // by an excited rally voice, played here (OBS: the browser source's "Control audio via OBS" puts it in the mix). The box
 // keeps the HIGHLIGHTS above whatever the voice says. A line already a minute old when first seen is not played; a line
 // coming while one plays waits for it (only the newest waits).
+// With feed=1 (served by the streamer's app: its TV tells the server what is on screen, src/commentary.js screenOf) the
+// page tells the app while the voice talks (/talk.json?s=<seconds>, 0: done): TV holds its cut (the next driver, the
+// studio's next page, the move to the other daily) until the line is said, and lines are looked for more often.
 var AI={id:null,au:null,next:null};
 function ev(text,hi){say(text,hi)}
+function talking(s){if(C.feed)fetch('/talk.json?s='+Math.max(0,Math.round(s||0)),{cache:'no-store'}).catch(function(){})}
 function talk(on){var t=document.querySelector('.com .tt');if(t)t.classList.toggle('talk',!!on)}
 function play(id){if(AI.au&&!AI.au.ended&&!AI.au.paused){AI.next=id;return}
-  var a=new Audio('/api/broadcast/dailies/speech?id='+encodeURIComponent(id));AI.au=a;talk(true);
-  function done(){talk(false);var n=AI.next;AI.next=null;if(n)play(n)}
+  var a=new Audio('/api/broadcast/dailies/speech?id='+encodeURIComponent(id));AI.au=a;talk(true);talking(15);
+  a.onloadedmetadata=function(){if(isFinite(a.duration))talking(a.duration+1)};
+  function done(){talk(false);var n=AI.next;AI.next=null;if(n)play(n);else talking(0)}
   a.onended=done;a.onerror=done;var p=a.play();if(p&&p.catch)p.catch(done)}
 function claude(){fetch('/api/broadcast/dailies/commentary',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
   .then(function(j){if(j&&j.on&&j.speech&&j.id&&j.line&&j.id!==AI.id){var first=AI.id===null;AI.id=j.id;if(!first||Date.now()-(j.at||0)<60000)play(j.id)}})
-  .catch(function(){}).then(function(){setTimeout(claude,10000)})}
+  .catch(function(){}).then(function(){setTimeout(claude,C.feed?4000:10000)})}
 function filler(){var f=fillers();if(!f.length)return;var x=f[fillI%f.length];fillI++;if(L[0]&&L[0].text===x[0]&&f.length>1){x=f[fillI%f.length];fillI++}say(x[0],x[1])}
 
 // what changed on a board since the last look: finishes (a new fastest time, the first one), better times, drivers out

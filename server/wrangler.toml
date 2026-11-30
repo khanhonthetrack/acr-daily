@@ -98,6 +98,9 @@ TWITCH_DISCORD_PING = ""
 # (secret ANTHROPIC_API_KEY), an Azure AI Speech voice says it (secret AZURE_SPEECH_KEY; its resource's region here, e.g.
 # "westeurope"). Either missing: no commentator, the overlay's HIGHLIGHTS go on.
 AZURE_SPEECH_REGION = "uksouth"
+# The Steam ids (comma-separated) whose app's TV may tell the commentator what is on their stream's screen (POST
+# /api/broadcast/dailies/commentary): their lines follow the car, the stage and the studio's page shown.
+BROADCASTERS = "76561198051420773"
 # The Discord server's id: with its widget on (Server Settings > Widget, invite channel set), /discord hands out the
 # widget's invite, which names nobody; DISCORD_URL is the fallback.
 DISCORD_GUILD_ID = "1556808894205141145"

@@ -50,6 +50,52 @@ Your line is SPOKEN on the stream by a text-to-speech voice, in English. Write O
 
 Reply with the line only.`;
 
+// The streamer's TV (the app's ig_tv.py, the user, 30 Nov 2026: "the tv mode technically covers two dailies + on screen
+// idle analysis. can the haiku commentary react to whats happening on the screen?"): both dailies, and what the
+// stream shows now first.
+const TV_INTRO = `You are the live commentator on the ACR DAILY stream: today's two daily time-trial stages, SS1 and SS2, in the rally game Assetto Corsa Rally, driven by players all day, each trying for the best time. The stream's camera follows one car at a time, hops between the two stages, and between cars shows a studio with analysis pages.`;
+const TV_SCREEN = `"onScreen" is what the viewers are looking at right now, and your line is heard over it: talk about it first.
+- kind "car": the camera follows that driver on that stage ("shot" is the camera: in-car, chase, helicopter, TV...). Call their run: where they are, their pace against the leader, the place they are on course for. An event on the other stage gets at most a quick mention after.
+- kind "studio": nobody is driving that stage now, the studio shows an analysis page ("page") whose content is in "facts". Explain that page as a studio pundit would, from its facts: who is fastest where, by how much, what wins this stage. Keep the energy, lighter on the jokes.
+- kind "move": the broadcast is leaving one stage for the other because a car is on it there: tell the viewers where we are going and who we are going to see.
+- "tricky" (with a car): the driver has just come through one of the stage's trickiest stretches and the stream shows them against the leader there: say how they did through it.
+Never describe a picture you were not given: only the facts in onScreen and the rest of the JSON.
+
+`;
+const SYSTEM_TV = SYSTEM
+  .replace(/^You are the live commentator[^\n]*/, TV_INTRO)
+  .replace('Your line is SPOKEN', TV_SCREEN + 'Your line is SPOKEN')
+  .replace('- about the events if there are any', '- about what is on screen, then the events if there are any');
+const TV_GAP_MS = 8000;           // (TV holds its cut while a line is spoken: lines may come closer together)
+const SHOTS = new Set(['tv', 'incar', 'seat', 'cockpit', 'onboard', 'bonnet', 'wheel', 'chase', 'far', 'heli', 'side', 'high', 'front']);
+const PAGES = { top: 'classification (the top ten)', lines: 'where it is won (the leaders\' lines through a key stretch, in slow motion)',
+  sectors: 'sectors (each leader\'s time between the splits)', stage: 'the stage (its facts and map)' };
+
+/** What the streamer's TV shows (the app sends it, ig_watch.screen) as Claude reads it, or null: only known words,
+ *  players' names as names, numbers as numbers, nothing long. */
+export function screenOf(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const slot = [1, 2].includes(+raw.slot) ? +raw.slot : null;
+  const facts = (Array.isArray(raw.facts) ? raw.facts : []).slice(0, 8).map((f) => clean(f, 120)).filter(Boolean);
+  if (raw.kind === 'car' && slot && raw.driver) {
+    const t = raw.tricky && typeof raw.tricky === 'object' ? raw.tricky : null;
+    return { kind: 'car', stage: `SS${slot}`, driver: clean(raw.driver), ...(SHOTS.has(raw.shot) ? { shot: raw.shot } : {}),
+      ...(facts.length ? { facts } : {}),
+      ...(t ? { tricky: { stretch: clean(t.stretch, 30), vsLeader: clean(t.vsLeader, 30) } } : {}) };
+  }
+  if (raw.kind === 'studio' && slot && PAGES[raw.page]) {
+    return { kind: 'studio', stage: `SS${slot}`, page: PAGES[raw.page], facts, ...(raw.section ? { section: clean(raw.section, 30) } : {}) };
+  }
+  if (raw.kind === 'move' && slot && [1, 2].includes(+raw.to)) {
+    return { kind: 'move', from: `SS${slot}`, to: `SS${+raw.to}`, ...(raw.driver ? { driver: clean(raw.driver) } : {}) };
+  }
+  return null;
+}
+
+/** A screen's mark: a new car, page, stretch or move is worth a line; a camera cut or a clock running is not. */
+export const screenKey = (s) => (s ? JSON.stringify([s.kind, s.stage || s.from, s.driver || null, s.page || null,
+  s.section || null, s.to || null, s.tricky ? s.tricky.stretch : null]) : null);
+
 function cacheOf() {
   return typeof caches !== 'undefined' && caches.default ? caches.default : null;
 }
@@ -245,9 +291,9 @@ export function observe(track, day, boards, live, now) {
 export const fingerprint = (snap) => JSON.stringify([snap.date, snap.sn && Object.entries(snap.sn).map(([k, v]) => [k, v.fin, v.out, v.on])]);
 
 /** Claude's line, or null (Claude declining, not answering, or nothing usable). */
-async function write(client, model, lang, snap, evs, recent) {
-  const facts = { stages: snap.stages, events: evs, recentLines: recent };
-  facts.drivers = driversNamed(snap, { stages: snap.stages, events: evs });
+async function write(client, model, lang, snap, evs, recent, screen = null) {
+  const facts = { ...(screen ? { onScreen: screen } : {}), stages: snap.stages, events: evs, recentLines: recent };
+  facts.drivers = driversNamed(snap, { onScreen: screen, stages: snap.stages, events: evs });
   let res;
   try {
     res = await client.beta.messages.create({
@@ -255,7 +301,7 @@ async function write(client, model, lang, snap, evs, recent) {
       max_tokens: 16000,
       ...(FALLBACK.test(model) ? { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' } : {}),
       output_config: { effort: 'low' },   // (one short line: no deep thinking needed)
-      system: SYSTEM,
+      system: screen ? SYSTEM_TV : SYSTEM,
       messages: [{ role: 'user', content: JSON.stringify(facts) }],
     });
   } catch (e) {
@@ -287,13 +333,20 @@ async function makeClient(env) {
 const answer = (s) => (s && s.line ? { on: true, id: s.id, line: s.line, names: s.names || [], at: s.at } : { on: true, id: null, line: null, names: [], at: null });
 
 /** The latest line -> the answer above. ask(path): one of the site's own endpoints' JSON (null if it failed).
+ *  screen: what the streamer's TV shows (screenOf), or null: the public overlays' lines. A TV's lines are its own
+ *  (their own last line and cars followed), on both dailies, and a new screen (another car, page, stretch) is worth
+ *  a line as much as an event.
  *  Tests pass their own client (a stand-in Claude), cache and clock. */
-export async function dailiesCommentary(env, ask, { lang = 'en', client = null, cache = cacheOf(), now = Date.now() } = {}) {
+export async function dailiesCommentary(env, ask, { lang = 'en', client = null, cache = cacheOf(), now = Date.now(), screen = null } = {}) {
   if (!client && !env.ANTHROPIC_API_KEY) return { on: false };
   if (!cache) return { on: false };                   // (no cache to hold the last line: never one call per poll)
   const today = await ask('/api/v1/dailies');
-  // SS1 only (the user, 25 Nov 2026: "for haiku, just skip SS2 comments. Just SS1"; the HIGHLIGHTS box keeps both)
-  const day = today && { ...today, dailies: (today.dailies || []).filter((d) => COMMENTARY_SLOTS.includes(d.slot)) };
+  // SS1 only (the user, 25 Nov 2026: "for haiku, just skip SS2 comments. Just SS1"; the HIGHLIGHTS box keeps both);
+  // TV: both, it shows both
+  const day = today && { ...today, dailies: (today.dailies || []).filter((d) => screen || COMMENTARY_SLOTS.includes(d.slot)) };
+  const trackKey = screen ? `${TRACK_KEY}/tv` : TRACK_KEY;
+  const gap = screen ? TV_GAP_MS : MIN_GAP_MS;
+  const sfp = screenKey(screen);
   if (!day || !day.date || !day.dailies.length) return { on: false };
   const boards = {}, live = {};
   await Promise.all(day.dailies.map(async (d) => {
@@ -302,33 +355,34 @@ export async function dailiesCommentary(env, ask, { lang = 'en', client = null, 
   }));
   const snap = snapshot(day, boards, live), fp = fingerprint(snap);
   // the cars on the stages, followed between looks: their moments wait in track.pending until a line tells them
-  const was = await cached(cache, TRACK_KEY);
+  const was = await cached(cache, trackKey);
   const track = was && was.date === day.date ? was : { date: day.date, cars: {}, pending: [] };
   const { onStage } = observe(track, day, boards, live, now);
   for (const s of snap.stages) if (onStage[+s.stage.slice(2)]) s.onStageNow = onStage[+s.stage.slice(2)].slice(0, 4);
-  await keep(cache, TRACK_KEY, track);
+  await keep(cache, trackKey, track);
   const pending = track.pending.map(({ at, ...m }) => m);
-  const key = LAST_KEY(lang), last = await cached(cache, key);
+  const key = LAST_KEY(screen ? `${lang}-tv` : lang), last = await cached(cache, key);
   const sameDay = last && last.snap && last.snap.date === snap.date;
-  if (last && last.fp === fp && !pending.length) return answer(last);
-  if (last && now - last.at < MIN_GAP_MS) return answer(last);       // (what happened waits for the next line)
+  const newScreen = !!screen && (!last || last.sfp !== sfp);
+  if (last && last.fp === fp && !pending.length && !newScreen) return answer(last);
+  if (last && now - last.at < gap) return answer(last);               // (what happened waits for the next line)
   const evs = [...(sameDay ? events(last.snap, snap) : []), ...pending].slice(0, 8);
-  if (sameDay && !evs.length) {                                       // (a change worth no line: a driver off a stage...)
+  if (sameDay && !evs.length && !newScreen) {                         // (a change worth no line: a driver off a stage...)
     await keep(cache, key, { ...last, fp, snap });
     return answer(last);
   }
   // asking now: others asking in the meantime get the last line, not a call of their own (a new day: no boards kept
   // until its first line is written, so a failed first line is tried again as a first line)
   await keep(cache, key, { ...(last || {}), lines: sameDay ? last.lines : [], snap: sameDay ? last.snap : null,
-    fp: sameDay ? last.fp : null, at: now });
+    fp: sameDay ? last.fp : null, sfp: last ? last.sfp : null, at: now });
   const recent = (sameDay && last.lines) || [];
-  const line = await write(client || (await makeClient(env)), env.COMMENTARY_MODEL || DEFAULT_MODEL, lang, snap, evs, recent);
-  if (!line) return answer(sameDay ? last : null);                     // (tried again after MIN_GAP_MS)
+  const line = await write(client || (await makeClient(env)), env.COMMENTARY_MODEL || DEFAULT_MODEL, lang, snap, evs, recent, screen);
+  if (!line) return answer(sameDay ? last : null);                     // (tried again after the gap)
   track.pending = [];                                                  // (told)
-  await keep(cache, TRACK_KEY, track);
+  await keep(cache, trackKey, track);
   const all = new Set(Object.values(snap.sn).flatMap((v) => Object.values(v.names)));
   const names = [...all].filter((n) => n && n.length > 1 && line.includes(n));
-  const next = { snap, fp, at: now, id: `${snap.date}:${now}`, line, names, lines: [line, ...recent].slice(0, 6) };
+  const next = { snap, fp, sfp, at: now, id: `${snap.date}:${now}`, line, names, lines: [line, ...recent].slice(0, 6) };
   await keep(cache, LINE_KEY(next.id), { id: next.id, line });        // (for its voice: src/speech.js, by its id)
   await keep(cache, key, next);
   return answer(next);

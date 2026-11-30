@@ -320,7 +320,11 @@ class Watch:
         ds = self.drivers()
         ids = [d.id for d in ds]
         now = time.monotonic()
-        if self.auto_driver and ds and now - self._auto_at >= AUTO_DRIVER_S:
+        # (the stream's commentator talking about the car on screen: the cut waits for the line's end,
+        # broadcastfeed.talking; a car gone from the stage is still left at once, below)
+        from . import broadcastfeed
+        hold = broadcastfeed.talking(now)
+        if self.auto_driver and ds and now - self._auto_at >= AUTO_DRIVER_S and not hold:
             self._auto_at = now
             best = None
             for d in ds:
@@ -349,7 +353,7 @@ class Watch:
                 if self._standing_at is None:
                     self._standing_at = now
                 moving = [x for x in ds if not getattr(x, 'standing', False)]
-                if moving and now - self._standing_at >= STANDING_NEXT_S:
+                if moving and now - self._standing_at >= STANDING_NEXT_S and not hold:
                     self.target, self._standing_at = moving[0].id, None
                     return moving[0]
             else:
