@@ -2224,5 +2224,14 @@
  "Shared. Its link: %s": "Megosztva. Linkje: %s",
  "Shared privately. Its code: %s (send it, or the file).": "Privátban megosztva. Kódja: %s (küldd el, vagy a fájlt).",
  "A code is 10 letters and numbers.": "A kód 10 betű és szám.",
- "Couldn't load its settings.": "Nem sikerült betölteni a beállításait."
+ "Couldn't load its settings.": "Nem sikerült betölteni a beállításait.",
+ "COMMENTARY": "KOMMENTÁR",
+ "ANALYSIS": "ELEMZÉS",
+ "VOICE ONLY": "CSAK HANG",
+ "Commentary": "Kommentár",
+ "Commentators in WATCH": "Kommentátorok a WATCH-ban",
+ "Two British commentators call the stage while you watch (English).": "Két brit kommentátor közvetíti a szakaszt, amíg nézed (angolul).",
+ "Words on screen": "Felirat a képernyőn",
+ "What they say, at the bottom of the broadcast.": "Amit mondanak, a közvetítés alján.",
+ "Volume": "Hangerő"
 }

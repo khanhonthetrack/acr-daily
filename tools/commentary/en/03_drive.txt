@@ -1,0 +1,254 @@
+# The car followed: the cut to it, the start line, the launch, and the run's ordinary moments.
+
+## switch_car | lead | normal
+Let's go to another car now.
+Over to this one now, let's see how they're getting on.
+Let's join this driver on the stage.
+We'll pick up another car now.
+Let's switch to this one. Plenty going on out there.
+Let's have a look at this run now.
+Over to another driver, let's see the pace.
+Let's catch up with this one.
+And let's join another car on the stage.
+We're with a different driver now. Let's see what they've got.
+Now let's take a look at this run.
+Over to this car, and let's see how they're doing.
+Let's see how this one's going.
+And we'll pick up this driver now.
+Let's go and find out how this run is shaping up.
+We'll take you to another car now.
+Here's another one on the stage. Let's watch.
+A new car for us now. Let's settle in and watch.
+Right, let's join this one for a while.
+Let's go and see this driver in action.
+Switching cars now. Let's see the speed here.
+Let's catch this run. It could be an interesting one.
+Over to another car on the stage now.
+Let's spend some time with this driver.
+Now then, let's see what this one can do.
+And here's another car on the stage. Let's have a look.
+Different car, same stage, same pressure. Let's see.
+Let's follow this one for a bit.
+Another driver now, and another chance to see this stage tamed. Or not.
+Let's head over to this car.
+Here we are with another run in progress.
+Let's take a look at this driver now.
+Over we go to another car.
+Let's watch this one. I've got a good feeling.
+And now this driver, let's see the commitment here.
+
+## start_line | lead | normal
+At the start line now. Deep breaths.
+Lined up at the start, waiting for the lights.
+Sitting on the start line. This is the moment the nerves kick in.
+At the start now. Every daily starts right here, with a racing heart.
+Ready on the line. One run, no second chances.
+Waiting at the start. The co-driver's got the notes ready.
+On the line now, and the countdown is coming.
+Here we go, sitting at the start. Revs up, focus on.
+The car's at the start line. What will this run bring?
+On the start line. The hardest bit is waiting.
+Lined up and ready. Let's see if this is a good one.
+At the start. Visor down, heart rate up.
+On the line now. All the preparation comes down to this.
+Waiting at the start. The stage stretches out ahead.
+Ready to go. I bet the palms are sweaty in there.
+Sat at the start line. Every second from here counts.
+On the line. The marshal's counting them down.
+At the start now. This is where the daily begins, for real.
+Revs building on the line. Here we go, almost.
+On the start line, and you can feel the tension.
+At the start. Just one thing to do now: drive the stage of your life.
+Here's a car at the line, ready to go.
+Ready at the start. Plenty of times to beat today.
+On the line now, and a long stage ahead.
+Waiting on the line. Last chance for a quick prayer.
+At the start. Five, four, three, almost there.
+Lined up, ready to roll. Let's watch this.
+Sat on the start line. Everything they've got goes into the next few minutes.
+At the start now, the stage ahead and the clock waiting.
+On the line. This is the calm before the storm.
+
+## launch | lead | high
+And they're away!
+Off they go!
+And away we go! Good launch.
+Here we go, the clock is running!
+They're off, and that's a strong start.
+Away from the line!
+And off they go into the stage!
+Go, go, go! The run is on!
+And they're away, nice and clean off the line.
+Gone! The clock's ticking now.
+And we're off! Let's see what this run brings.
+A lovely launch, and away they go.
+Off the line, and straight into it.
+Away cleanly. Now the real work begins.
+And the stage is under way!
+Off they go, foot to the floor.
+There they go! Committed from the very start.
+And away! Not hanging about.
+Launched! A good getaway.
+And the run begins! Hold on tight.
+Off the line with a bit of wheelspin, and away!
+Go! The daily is under way for this one.
+And away they go. The stopwatch is running.
+They're away! Good reactions off the line.
+And off we go. Smooth start.
+Away from the start, and up through the gears.
+There it goes! Straight into the rhythm.
+Off the line and gone!
+And away they go, into the unknown.
+The clock starts now! Let's see what they've got.
+And they're off! Big launch!
+Away we go! Let's hope this one stays on the road.
+And there's the start! Brilliant.
+Off the line, and that's a cracking getaway.
+Away! The run is on!
+
+## halfway | lead | normal
+Halfway through the stage now.
+That's the halfway point. So far, so good.
+Halfway there. The second half is where it gets tough.
+We're at halfway. The tyres are warm, now it's time to push.
+Half the stage done. Can they keep this up?
+Past halfway now, and still pushing.
+Halfway point. The legs might be shaking, but the car's still pointing forward.
+That's half the stage behind them.
+Halfway through, and this run is still alive.
+Into the second half of the stage now.
+Halfway! Nothing won yet, but nothing lost either.
+At the halfway mark. Concentration is everything now.
+Half the stage gone. The other half won't be any kinder.
+Halfway now, and the pace looks consistent.
+Through halfway. Let's see if there's more to come.
+
+## final_km | lead | high
+Into the last kilometre!
+The final kilometre now. Don't throw it away here!
+Last kilometre! Hold it together!
+Into the closing stages of this run.
+The finish is in sight now. Almost there.
+The final stretch! Keep it on the road!
+Into the last bit of the stage. This is where nerves bite.
+Final kilometre! Squeaky bum time!
+Nearly there! Just a few more corners.
+The finish isn't far now. Don't lift!
+Last kilometre, and this run is still on!
+Into the final part of the stage. Bring it home!
+Closing in on the finish now.
+Almost home! Stay focused!
+The last kilometre. All or nothing now.
+Nearly at the finish. The co-driver will be screaming the notes now.
+Home straight! Well, home kilometre.
+Into the final kilometre, and it's all to play for.
+Just the last few corners left. Steady now!
+The end is in sight. Brave now, but not silly.
+Final kilometre! This is where daily runs are made or broken.
+Last part of the stage. Can they keep it tidy?
+The finish line is calling!
+Into the closing metres. Come on!
+Final push now! Everything they've got!
+
+## flat_out | lead | high
+Absolutely flat out here!
+Look at the speed! That is quick!
+Foot to the floor, and the car is flying!
+Flat out! The trees are just a blur!
+Massive speed through here!
+Look at this! Proper pace!
+Wow, that is seriously fast!
+Flat in top! Not a lift in sight!
+This is a quick bit of road, and they're using all of it!
+The speed here is incredible!
+Pinned! Absolutely pinned!
+Flat out through there. Brave stuff!
+Really flying now!
+That is properly quick. Hold on!
+Full throttle! The engine is singing!
+This is mega speed!
+Look at that, absolutely flat!
+Top gear and no fear!
+That's some serious speed!
+Flat out over the crest! Heart in the mouth!
+Speed, speed, speed! What a section!
+Not lifting through there! Huge commitment!
+The car is on rails through here, flat out!
+That is rapid! Absolutely rapid!
+Throttle buried in the carpet!
+
+## jump | lead | high
+Big air!
+Ooh, they're flying!
+Off the ground! Lovely!
+Airborne! Brilliant!
+What a jump!
+Up and over! Look at that!
+Flying high!
+Huge jump! And it lands straight!
+Wheels in the air! Love it!
+Over the crest and into orbit!
+Take off! Smooth landing too!
+That's a big yump!
+Look at that! Fully airborne!
+Up, up and away!
+Into the air! And down safely!
+Mega jump!
+Flying! The suspension will feel that one!
+Over the top! Big air there!
+Airborne over the crest! Spectacular!
+Wow, they got some height there!
+Off the ground, and a lovely landing.
+That's air time! Brilliant!
+Launch! And it lands beautifully!
+Over the bump and flying!
+They're flying! Perfectly balanced, too.
+Jump! And it's straight and true!
+That's a big one! Air all round!
+Wheels off! Gorgeous!
+Big yump, and they stay flat!
+Up and over! The crowd would love that!
+
+## hairpin | lead | normal
+Tight one here.
+Hard on the brakes for this one.
+Into a slow corner. Patience.
+Big stop for this hairpin.
+Slowing right down for this one.
+A tight hairpin. Get it turned!
+Heavy braking here.
+Down through the gears for this one.
+Round the hairpin, and back on the power.
+Tight, tight, tight!
+Big braking zone here. Nicely done.
+Into the slow stuff now.
+Hairpin! Rotate the car and go!
+On the brakes, and round it goes.
+A slow corner here. Don't overcook it!
+Scrubbing off the speed for this one.
+Tight bend. Handbrake time?
+Hard on the anchors!
+Into a slow hairpin. Neat and tidy.
+And a tight one here. Careful!
+
+## cam_heli | lead | normal
+Let's take a look from the helicopter.
+The view from above. What a stage!
+From the helicopter now. You can see the road snaking away.
+Let's go up high and watch from the air.
+The helicopter shot, and you can see just how narrow this road is.
+From the air now. Gorgeous scenery, if you've got time to look.
+Up in the helicopter. That's a long way down, isn't it?
+Aerial view now. The car looks tiny out there.
+
+## cam_onboard | lead | normal
+Let's go on board.
+On board now. Look at the steering inputs!
+Inside the car now. Busy in there!
+Let's ride along. Hold on tight!
+On board now, and you can see how much work goes into this.
+In the car now. The road comes at you so fast from here.
+On board. Look at the hands working!
+The in-car view. The co-driver's notes never stop.
+Let's sit in for a bit. Not for the faint-hearted.
+On board now, and you really feel the speed from here.

@@ -1,0 +1,319 @@
+# More of the lines heard most often (a quiet run's chat, a new car, the launch, the splits, the finish), so a long
+# evening of WATCH doesn't hear the same ones.
+
+## filler_drive | lead | normal
+They're absolutely threading the needle through here.
+Lovely commitment over that crest.
+The car's working hard, and so is the driver.
+Look at that line. Textbook.
+Not a lot of room out there, and they're using all of it.
+Precise. Very precise.
+Sweeping through the bends now.
+Lovely footwork, I'd imagine, on the pedals there.
+The road narrows here. Steady.
+That's confident driving through the trees.
+A quick change of direction, and handled beautifully.
+They're totally committed now.
+Balanced on the throttle through that one.
+Keeping the revs up, keeping the speed up.
+That's a beautifully judged braking point.
+In and out of that corner in a flash.
+They're dancing with the limit here.
+A little lift, and back on it.
+Lovely rotation into the hairpin.
+The car's floating over the bumps.
+Steady hands through a tricky bit.
+Clean through the junction.
+The pace is relentless.
+Not much margin for error on this bit of road.
+It looks smooth from here. I bet it's busy in there.
+A lovely, loose bit of driving there.
+Right on the edge of the grip.
+They're reading the road beautifully.
+Lovely flowing rhythm through the woods.
+That's a really neat piece of driving.
+Feeding it in gently out of the corner.
+Committed into the long right-hander.
+That's quick through the esses.
+Big speed into that braking zone.
+The car looks completely at home here.
+Brave through the fast left.
+They're giving it everything now.
+Gentle on the steering, aggressive on the throttle.
+That's a nice tidy exit.
+Holding a slide through the long bend.
+A blur of colour through the trees.
+Nicely placed for the next corner already.
+The co-driver's calls must be spot on.
+Every corner looks the same from here. It isn't.
+That was close to the edge. Very close.
+Keeping it nice and tight on the inside.
+Using the camber beautifully there.
+Really attacking this section.
+That's a lovely bit of car control.
+Flicking it through the chicane.
+Not giving an inch.
+Committed, but controlled. Lovely.
+The suspension's soaking up everything there.
+Sliding gracefully through that one.
+Lovely precision on the brakes.
+Up through the gears, and away.
+That's an assured bit of driving.
+Throwing it into the corner, and catching it beautifully.
+They're right in the groove now.
+Clipping the verge and carrying on.
+
+## colour_chat | colour | normal
+The thing people don't see is how tired your arms get after a long stage.
+In a rally car, you're always a little bit sideways. The question is how much.
+A co-driver once told me: if you can see the corner, you're already late.
+I always think the best runs feel slow from the inside.
+These cars are set up stiff. Every bump goes straight through your spine.
+You know what wins rallies? Not making the same mistake twice.
+It's funny. The faster you go, the calmer you have to be.
+When it all goes right, you can't even remember driving the stage.
+On a good day the car feels like part of you.
+Mental strength is as important as driving skill in this sport.
+I've always said the stopwatch is the most honest judge in sport.
+Every stage has its own personality. This one's a bit grumpy.
+Rallying is the only sport where you race against the clock and the scenery at the same time.
+The best drivers can feel when the grip is about to go.
+People underestimate how much you use your ears in a rally car.
+You've got to trust the car, trust the notes, and trust yourself.
+I used to sing in the car to stay relaxed. My co-driver hated it.
+A rally stage at full speed is the loudest silence you'll ever know.
+You can't fake commitment. The clock sees everything.
+If you overdrive, the car tells you. Usually with a hedge.
+The difference between a good run and a great run? About three corners.
+There's always one braking zone that you'll think about all night.
+When you nail a jump, it's the best feeling in the world.
+Never trust a puddle on a rally stage. Never.
+The fastest drivers are usually the ones who look the most relaxed.
+You can learn a lot from watching the slow-motion replays of the leaders.
+A brave driver knows when to back off. That's real bravery.
+You'd be amazed how quickly you get used to these speeds.
+Honestly, some of these roads would be scary at walking pace.
+The sound of gravel hitting the underside. Music to a rally fan.
+I think every rally driver has had a moment they still dream about.
+You need a strong neck in these cars. The forces are huge.
+It's the little details that make the difference. Braking a metre later, turning in a fraction earlier.
+Rallying taught me that the road never lies.
+These daily runs are brilliant. Everyone gets exactly the same chance.
+If you're thinking about the leaderboard during the stage, you're already slower.
+In the end, it's just you and that ribbon of road.
+I once spent an hour in a ditch waiting for a tow. Never again.
+The drivers who keep it simple usually end up near the top.
+There's no such thing as a perfect stage. Just less imperfect ones.
+Some stages flow. Some fight you every inch of the way.
+You're constantly making tiny adjustments. Thousands of them every stage.
+The car will always find the limit before you do, if you let it.
+A good driver adapts. A great driver adapts before it's needed.
+It's a privilege to watch drivers this committed.
+There's nothing like the smell of a rally car after a hard stage. Hot oil and adrenaline.
+The secret is never panicking. Easier said than done at these speeds.
+Each corner sets up the next. Get one wrong and you'll pay for three.
+You should see the co-driver's notes. Pure poetry. Well, pure abbreviations.
+Every driver has a different style. Some smooth, some wild. Both can be fast.
+Watching from here is the easy job. I'll take it.
+Rally driving is controlled chaos. The emphasis is on controlled.
+It's the bravery over blind crests that separates the very best.
+You'd think it gets easier with experience. It doesn't. You just get faster.
+A stage like this one stays with you for years.
+I love how this sport rewards courage and punishes arrogance.
+The modern drivers are incredible. So precise.
+I'd say about half of rallying is in your head.
+Funny thing about speed. It never feels fast enough when you're driving.
+That's what I love about the daily. Anyone can be a hero, just for one stage.
+
+## switch_car | lead | normal
+Let's see how this one is getting on.
+Another car to watch now.
+Let's swap over and join this driver.
+Let's go to this run, it's well under way.
+On to another car. Let's see the speed.
+Let's drop in on this driver.
+Now let's watch this one for a while.
+Here's another run for us to enjoy.
+We'll join this car on the stage now.
+Time for another car. Let's see what's happening.
+Let's go and check in on this run.
+And now, let's watch another one.
+Let's pick up the action with this car.
+A different driver now. Let's see how they're going.
+Let's ride along with this one for a bit.
+
+## launch | lead | high
+And they're away in a cloud of dust!
+Off the line and flying!
+And away! That's a lively start!
+Gone like a rocket!
+And off they go! Here comes the commitment!
+Away! Let's see where this one ends up!
+There they go, launched into the stage!
+And away we go! Every second counts now!
+Off the line, clean as a whistle!
+And they're off! Hold on to your hats!
+Up and running! Good start!
+And they're gone! Into the first corner!
+Away from the line, and it's game on!
+Off we go! The stage awaits!
+And away they go, straight into the rhythm!
+
+## split_fastest_small | lead | high
+A sliver ahead at the split!
+Green at the split, the leader's time is under threat!
+Just ahead at the split! Tremendous!
+Up by a hair at the split!
+On the right side of the clock at the split!
+Ahead of the best at the split, by a few tenths!
+Fractionally quicker at the split! This is getting good!
+Green on the screen at the split!
+That's a tiny gain at the split, but it's a gain!
+Up at the split! The run of the day is on!
+
+## split_close | lead | high
+Barely anything in it at the split!
+Just behind at the split! Fine margins indeed!
+So close at the split, it's almost green!
+Within a few tenths at the split!
+Only just red at the split! Push on!
+A tiny gap at the split, still very much alive!
+Just down at the split, but this could still go green!
+Hardly any time lost at the split!
+Tenths in it at the split! Brilliant!
+A whisker behind at the split. Squeaky!
+
+## split_down_small | lead | normal
+Down at the split, but not by a lot.
+A couple of seconds off at the split. Still a strong run.
+Slightly behind at the split. Nothing to worry about yet.
+Off the pace a little at the split.
+Not quite there at the split. A bit of time to find.
+A modest gap at the split.
+Down by a second or two at the split. Fair enough.
+A little red at the split. Plenty of stage left.
+Just a touch slower at the split.
+Behind at the split, but nicely placed.
+
+## split_down_med | lead | normal
+Losing a few seconds at the split.
+That's some time gone at the split.
+Down a few at the split. Hmm.
+Not a great split. Some seconds lost.
+Off the pace at the split. A few seconds.
+A bit of a gap at the split now.
+Several seconds adrift at the split.
+That split shows a few seconds lost.
+It's slipping a bit at the split.
+A few seconds behind at the split. Room to recover?
+
+## finish_fastest | lead | peak
+They've done it! Top of the leaderboard!
+That's the best time today! Sensational driving!
+Fastest of all! What a stage!
+New fastest time! Brilliant from start to finish!
+The board has a new leader! Magnificent!
+Across the line with the fastest time! Mega!
+Top time! That's a run to remember!
+They've beaten everyone! Fastest time!
+A new benchmark! What a performance!
+Fastest! The run of the day, no question!
+
+## finish_podium | lead | high
+That's a top three time! Very nice!
+On the podium today! Well driven!
+A brilliant run, and it's top three!
+Over the line, and that's a podium place!
+Into the top three! Superb driving!
+A podium time! They'll be smiling!
+Right up there in the top three!
+Podium! A really classy run!
+Top three! They nailed it!
+Across the line, and into the top three!
+
+## finish_top10 | lead | normal
+Into the top ten! Lovely run!
+A top ten time. They'll take that.
+Inside the top ten. Strong driving.
+That's a top ten finish! Nicely done.
+Over the line, top ten! Good stuff.
+Top ten on the board. Well driven.
+A good, solid top ten time.
+Through the finish, and into the top ten!
+Inside the top ten! That's a strong run.
+Top ten! A run to be pleased with.
+
+## finish_mid | lead | normal
+Across the line. Steady stuff.
+That's the finish. A decent run.
+Over the line, car in one piece.
+Finished. Not the fastest, but tidy.
+Through the finish. A fair result.
+Home and dry. Middle of the order.
+Across the line. They'll want a bit more tomorrow.
+That's a finish. Sensible driving.
+Over the line. Solid, if not spectacular.
+Home. A respectable time on the board.
+
+## stop | lead | peak
+Oh, they've stopped on the stage!
+Oh no, the car's not moving!
+They've ground to a halt!
+Stopped! Something's gone wrong!
+Oh dear, they've stopped!
+The car's stopped! What's happened there?
+Oh! Stopped dead on the stage!
+Trouble! The car is stationary!
+Oh no, they're stuck out there!
+Stopped! The clock keeps ticking!
+
+## moving_again | lead | high
+They're on the move again!
+Back on the road and going!
+And they're away again! Good!
+Moving again! Not giving up!
+They've got going again!
+Back in action! Let's go!
+And off they go again!
+Moving! Brilliant!
+Going again! That's the spirit!
+They're back on it!
+
+## waiting | lead | calm
+Nobody on the stage for the moment. We'll be back with the next car soon.
+A quiet spell. Let's look at how things stand.
+No one driving right now, but someone always turns up.
+The stage is resting for a moment. Not for long, I suspect.
+Waiting for the next driver to roll up to the start.
+It's gone quiet. The leaderboard's still worth a look.
+Nobody on the road just now. Let's review the times.
+A gap between cars. Plenty to talk about.
+Still waiting on the next runner. Patience.
+The stage is empty, for now.
+A moment's peace on the stage.
+No cars on the road. Time to look at the leaders.
+We'll pick up the next car as soon as it starts.
+Quiet on the stage. Let's enjoy the replays of the leaders.
+Nobody out there right now. The next brave one will be along.
+
+## colour_studio | colour | normal
+I'd love to know what the leader had for breakfast. That time is ridiculous.
+Look at those gaps. Somebody's found a secret in that middle part.
+The best runs today have one thing in common: no big mistakes.
+It's amazing how close the top of the board is.
+You can tell this stage rewards bravery. Look at the top times.
+Those leading times weren't luck. That's pure commitment.
+The daily always throws up a surprise or two.
+If I were coaching, I'd tell them to study the leader's line through that section.
+A good time today is all about the second half of the stage.
+The gaps grow in the tricky sections. That's where the experts shine.
+I think there's still a tenth or two left out there for somebody.
+The board looks settled, but I've seen it change in a heartbeat.
+It's a tough one today. The spread of times shows it.
+Somebody out there is watching this and plotting their run tomorrow.
+The leader's time will take some beating, I'll tell you that.
+I love looking at these numbers. Every tenth tells a story.
+You can see who took risks and who played it safe.
+Fascinating stuff. The fastest drivers aren't fastest everywhere.
+Consistency is underrated. A good run with no mistakes goes a long way.
+It's always tighter at the top than you'd think.

@@ -2273,5 +2273,14 @@
  "Shared. Its link: %s": "Partagé. Son lien : %s",
  "Shared privately. Its code: %s (send it, or the file).": "Partagé en privé. Son code : %s (envoie-le, ou le fichier).",
  "A code is 10 letters and numbers.": "Un code fait 10 lettres et chiffres.",
- "Couldn't load its settings.": "Impossible de charger ses réglages."
+ "Couldn't load its settings.": "Impossible de charger ses réglages.",
+ "COMMENTARY": "COMMENTAIRES",
+ "ANALYSIS": "ANALYSE",
+ "VOICE ONLY": "VOIX SEULE",
+ "Commentary": "Commentaires",
+ "Commentators in WATCH": "Commentateurs dans WATCH",
+ "Two British commentators call the stage while you watch (English).": "Deux commentateurs britanniques racontent la spéciale pendant que tu regardes (en anglais).",
+ "Words on screen": "Texte à l'écran",
+ "What they say, at the bottom of the broadcast.": "Ce qu'ils disent, en bas de la retransmission.",
+ "Volume": "Volume"
 }

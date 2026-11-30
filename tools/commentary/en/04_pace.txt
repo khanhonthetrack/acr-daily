@@ -1,0 +1,310 @@
+# The pace: each split against today's #1, the gap moving, and on for the win late on.
+
+## split_fastest_big | lead | peak
+Fastest at the split, and by a long way!
+Wow! Green at the split, and miles up on the best!
+That's a huge chunk of time up at the split!
+Up at the split, and by a big margin! This could be something special!
+Look at that split! Way ahead of the fastest time!
+Massively up at the split! Where has that come from?
+Green, green, green! A big gain at the split!
+That is a monster split! Seconds up on the leader!
+Up by a mile at the split! Unbelievable pace!
+Fastest at the split, and it's not even close!
+What a split time! Way quicker than anybody today!
+That split is absolutely flying! Big time up!
+Seconds up at the split! Is this the run of the day?
+Look at the clock! A massive gain at the split!
+Up at the split by a huge margin! Astonishing!
+Comfortably the fastest at the split! Sensational!
+A big green number at the split! Wow!
+That's a stunning split! Way up on the best!
+Up, up, up! A huge advantage at the split!
+Brilliant split! Seconds clear of the fastest time!
+
+## split_fastest_small | lead | high
+Just up at the split! Fastest so far!
+Green at the split! Fractions up on the best!
+Up at the split, only just, but it counts!
+A tiny bit faster at the split! This is on!
+Just ahead at the split! Lovely!
+Fastest at the split, by a whisker!
+Up at the split! Only a few tenths, but it's green!
+Nose ahead at the split!
+Just quicker at the split! Game on!
+A fraction up at the split! Tight, tight, tight!
+Green at the split, by the smallest of margins!
+Up at the split! Not by much, but it's up!
+Quickest at the split, just about!
+Squeezing ahead at the split! Brilliant!
+A few tenths up at the split. This is a proper run!
+Just in the green at the split. Keep it going!
+Fastest at the split, but it's razor close!
+Ahead at the split! Only just, mind you!
+Up at the split! The leader should be worried!
+Just quicker than the best at the split! This is tense!
+A whisker up at the split! Come on!
+Green at the split! Every tenth matters now!
+Up by a fraction at the split. Fantastic driving!
+Ahead at the split, by the skin of their teeth!
+Just up at the split. Can they hang on?
+
+## split_close | lead | high
+Just down at the split! Very close!
+A fraction slower at the split, but it's tight!
+Only a few tenths down at the split. Still in it!
+Just behind at the split! Fine margins!
+Red at the split, but only just!
+Tenths down at the split. This is a proper fight!
+Agonisingly close at the split! Just behind!
+A whisker down at the split! Still all to play for!
+Within a second at the split! Very much alive!
+Just shy at the split. Come on, find the time!
+So close at the split! Fractions in it!
+Hardly anything in it at the split! Just behind!
+Barely down at the split! This could go either way!
+Tiny margin at the split, just on the wrong side!
+Just off the pace at the split. Plenty of stage left!
+Only tenths behind at the split! Push now!
+A hair's breadth down at the split!
+Close at the split! Just red, nothing in it!
+Fractionally behind at the split. Still a contender!
+Just down at the split! Keep that up and it's on!
+So nearly green at the split! Very close!
+Just slower at the split. Tiny gap!
+Within touching distance at the split!
+Nip and tuck at the split, just behind!
+A touch slower at the split, but it's anybody's!
+
+## split_down_small | lead | normal
+A second or two down at the split.
+Down at the split, but not by much.
+A couple of seconds behind at the split. Some work to do.
+Slightly down at the split. Still decent pace.
+Red at the split, but it's a respectable run.
+Losing a bit at the split. Can they claw it back?
+A little off the pace at the split.
+Down by a couple of seconds at the split. Still a good run.
+Behind at the split, but nothing disastrous.
+A bit slower than the best at the split.
+Two seconds or so down at the split. Not bad at all.
+Slightly off at the split. Time to dig deep.
+Down a touch at the split. Still very much a good time.
+A small gap at the split. They'll want that back.
+A little bit down at the split. Room to improve.
+Off the leader's pace at the split, but only a little.
+Behind at the split, but still respectable.
+Couple of seconds down at the split. Keep pushing!
+Down at the split, nothing dramatic though.
+A small deficit at the split. Still in the game.
+
+## split_down_med | lead | normal
+A few seconds down at the split.
+Losing time at the split. Several seconds now.
+Down at the split. That's a fair chunk of time.
+Several seconds behind at the split. It's slipping away.
+Red at the split, and it's a sizeable gap.
+Off the pace at the split. A few seconds down.
+Not the fastest at the split. Some time lost there.
+A handful of seconds down at the split.
+Behind at the split, and the gap is growing.
+That's a few seconds lost at the split.
+Down at the split, and it'll take something special to get that back.
+Losing out at the split. Several seconds now.
+Off the pace. A few seconds down at the split.
+Down at the split. Not quite the run they wanted.
+Time lost at the split. A few seconds adrift.
+Several seconds off at the split. Tough going.
+Behind at the split. The leader's time is looking safe.
+A few seconds down at the split. Steady rather than spectacular.
+Off the leader's pace at the split, by a few seconds.
+Losing time at the split. Not their day, maybe?
+Down by several seconds at the split.
+That split's a bit disappointing. A few seconds back.
+Red at the split, and a meaningful gap.
+Off the pace at the split. Needs a big push now.
+Several seconds lost by the split. Can it be saved?
+
+## split_down_big | lead | normal
+A big gap at the split.
+Well down at the split. That's a lot of time.
+A long way off at the split, I'm afraid.
+Lots of time lost at the split.
+That's a big chunk down at the split.
+A long way behind at the split. Something's not right.
+Well off the pace at the split.
+Ten seconds or more at the split. That's a lot.
+Down by a big margin at the split.
+The split's not good. A lot of time gone.
+That's a heavy loss at the split.
+Way down at the split. Tough day at the office.
+A big deficit at the split. The win's gone, but keep going.
+A long way back at the split. Just bring it home now.
+That's well off the pace at the split.
+Big time lost at the split. Hmm.
+Down at the split, and it's a big number.
+A lot of red at the split.
+That split time is a long way adrift.
+Well behind at the split. Not the run we hoped for.
+A big gap at the split. Something must have happened.
+Plenty of time lost at the split. Head down, keep going.
+Heavy losses at the split.
+A long way down at the split. Ouch.
+Lots of red on the screen at that split.
+
+## split_down_huge | lead | calm
+That's an enormous gap at the split.
+A very long way down at the split. Something's gone wrong.
+Huge time lost at the split. Just finish the stage now.
+That split is miles off. Not their day at all.
+Massive gap at the split. The daily's slipping away.
+A huge deficit at the split. Damage limitation now.
+That's a very big number at the split.
+Way, way down at the split. Just get to the end.
+An awful lot of time gone at the split.
+Miles off the pace at the split. Oh dear.
+That split tells a story of a very difficult run.
+A long, long way off at the split.
+An enormous gap at the split. Still, finishing is something.
+That's a rough split. A lot of time to forget about.
+Way down at the split. Bring it home in one piece.
+
+## pace_p1 | colour | high
+That's winning pace, right there.
+On this pace, they'd top the leaderboard!
+That would put them first today!
+That's a time for the top of the board.
+If they keep this up, it's a new fastest time.
+That's leading pace. Can they hold it?
+On course for first place! Brilliant!
+That's the pace of a winner.
+Top of the pile on that pace!
+That's on for the fastest time of the day!
+Winning time, if they can keep it on the road.
+That's P1 pace. The leader should be nervous.
+
+## pace_podium | colour | normal
+That would be a podium time.
+On course for the top three.
+That pace would be good for a podium.
+Top three pace, there. Very respectable.
+That's a podium-worthy run so far.
+On this pace, they'd be on the podium.
+That's a top three time if they hold on.
+Podium pace! Lovely stuff.
+That's good enough for the podium right now.
+Top three on that pace. Keep going!
+That would put them on the podium. Not bad at all.
+A podium is on the cards here.
+
+## pace_top5 | colour | normal
+That's top five pace.
+On course for the top five.
+That would be a top five time.
+Top five on that pace. Solid.
+That puts them in the top five as it stands.
+A top five run so far. Very decent.
+On this pace, a top five finish.
+Top five pace. A good run in the making.
+That's in the top five right now.
+Solid top five pace there.
+
+## pace_top10 | colour | normal
+That's top ten pace.
+On course for the top ten.
+That would be a top ten time.
+Top ten on that pace. Respectable.
+That puts them in the top ten as it stands.
+Top ten pace. Not bad at all.
+On this pace, a top ten finish.
+A top ten run, so far.
+That's inside the top ten for now.
+Top ten pace there. Decent effort.
+
+## pace_back | colour | calm
+Off the top ten pace, I'm afraid.
+That's outside the top ten as things stand.
+Not quite top ten pace today.
+That pace puts them further down the order.
+Mid-table pace, I'd say.
+That's a way down the board at the moment.
+Outside the top ten, but a finish is still worth having.
+Further down the order on that pace.
+Not the quickest today, but still a run to be proud of.
+That time would be some way down the leaderboard.
+
+## gaining | lead | high
+They're finding time now!
+The gap is coming down!
+Clawing time back! Look at that!
+They're catching up on the leader's pace!
+Getting faster and faster! The gap is shrinking!
+Gaining time through this section!
+That's a strong section. Time coming back!
+The gap is tumbling!
+They've found their rhythm! Taking time out of the best!
+Big gains through here!
+Making up ground! Brilliant!
+Look at the gap closing!
+Faster than the leader through here!
+They're pulling time back, bit by bit!
+That's more like it! Gaining time!
+Quicker than the best through this part!
+The deficit is shrinking fast!
+Pulling it back! Come on!
+That's a great section, gaining time everywhere!
+They're on a charge now!
+Slicing the gap down!
+Wow, that's a great bit of driving. Time coming back!
+The comeback is on!
+Faster and faster! The gap is closing!
+They're hunting the leader's time now!
+
+## losing | lead | normal
+Losing time through here.
+The gap is growing.
+That's a costly section. Time slipping away.
+Slower through this part, the gap is opening.
+They're bleeding time now.
+Not as quick through here. Losing out.
+The time is slipping away.
+The gap to the best is getting bigger.
+That's a tough section. Time lost.
+Dropping time to the leader through here.
+Losing ground now.
+The leader was much quicker through here.
+Time ebbing away through this section.
+The gap is creeping up.
+Struggling a bit through here.
+Losing a chunk of time in this part.
+Not the best section. The gap's widening.
+Time is draining away now.
+They're dropping back from the leader's pace.
+A slow section. Time lost.
+The deficit is growing.
+That part didn't go well. Time gone.
+Slower than the best through here, quite a bit slower.
+Losing out in this section.
+The gap is going the wrong way.
+
+## on_for_win | lead | peak
+They are on for the fastest time here!
+This could be a new fastest time!
+Still ahead of the best, late in the stage! This is on!
+On for the win! Just keep it on the road!
+Fastest time of the day is on! Come on!
+They're on course to top the leaderboard!
+This is looking like a new benchmark!
+Still green, and the finish is getting closer!
+The leader's time is under serious threat!
+Can they hold on? This is a winning run!
+Faster than anyone today, and not long to go!
+A new fastest time is on the cards!
+On for the top spot! Don't lift now!
+This is a monster run! On for the fastest time!
+The daily lead is within reach!
+Still quicker than the best! Hold your nerve!
+This is going to be close at the top! Or maybe not close at all!
+The board is about to change, I think!
+On course for first place! Just a few more corners!
+They are flying! New fastest time incoming!

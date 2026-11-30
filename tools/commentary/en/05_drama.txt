@@ -1,0 +1,293 @@
+# The drama: a big moment (sudden time lost), a hit, a stop, moving again, a reset, a car gone.
+
+## big_moment | lead | peak
+Ooh, big moment there!
+Whoa! That was a moment!
+Oh, that's cost some time!
+Big moment! They've lost seconds there!
+Oh dear, that didn't look tidy!
+Ooh! Something's gone wrong there!
+That's a big loss of time! What happened?
+Whoa, whoa, whoa! Hold on to it!
+Oh! Massive moment!
+That's a scruffy bit! Time gone!
+Ooh, a wild moment there!
+Something happened there! The time's gone!
+Oh no, that's a big chunk of time lost!
+Big slide! That's cost them!
+Ooh, that was close to disaster!
+A huge moment! Lucky to still be going!
+Oh, they've got that one wrong!
+Hold on! That was a scary moment!
+Oh, that's a costly mistake!
+Ooh! Did they overcook that?
+That was messy! Seconds lost!
+Oh, wide there! Time slipping away!
+Big moment! Heart in the mouth stuff!
+Yikes! That was a proper moment!
+Ooh, that won't have felt nice!
+Oh dear! The run is unravelling!
+A real moment there! Time gone!
+Ooh, ragged! Very ragged!
+That was a hairy moment!
+Oh, went wide! Lost a lot there!
+That's a big error! Ooh!
+Ooh, that's a mistake. A costly one.
+Oh! That's a lot of time gone in one corner!
+Ooh, in the scenery for a moment there!
+Oh, that's going to hurt the time!
+
+## impact | lead | peak
+Ooh! That's a hit!
+Oh, they've hit something there!
+Big impact! That looked painful!
+Oof! That's a heavy one!
+Ooh, contact! That's going to leave a mark!
+Bang! That's a big hit!
+Oh no! That was a solid impact!
+Whoa! They've clattered into something!
+Ooh, that's a whack!
+Oh! That's a big thump!
+Crunch! That didn't sound good!
+Oh, that's a heavy hit!
+That's a smack! Hope the car's okay!
+Ouch! That's going to need some tape!
+Oh dear, that was a big hit!
+Ooh! Straight into it!
+Big impact there! Oh dear!
+Whoa, they've thumped something!
+That's a nasty one!
+Ooh, that'll be expensive!
+Oh, they've bounced off something!
+Bang! Is the car still in one piece?
+Ooh, that's a clout!
+Oh, hard contact there!
+That was heavy! Ooh!
+Ouch! That's going to hurt the car!
+Oh no! That's a big one!
+Crash! Oh dear!
+That's a proper thump! Oh!
+Ooh, a big impact! Let's hope it's driveable!
+
+## stop | lead | peak
+Oh! They've stopped!
+And they've stopped on the stage!
+Oh no, the car's stopped!
+They're not moving! What's happened?
+Stopped! Oh dear!
+Oh, they've come to a halt!
+Something's wrong! The car has stopped!
+Oh dear, they're stuck!
+They've stopped! Is that a spin?
+The car's stationary! Oh no!
+Trouble! They've stopped!
+Oh, that's not good. They've stopped.
+Stopped on the stage! Precious seconds ticking away!
+Oh no! They're stuck!
+And the car's stopped. This could be the end of the run.
+Oh, they're going nowhere!
+That's a stop! Disaster!
+They've stopped! What a shame!
+Oh dear, oh dear. Stopped.
+The car's stopped dead!
+Oh no! A stop on the stage!
+They're stopped! Is this terminal?
+Oh, they've come to a standstill!
+Stopped! Every second hurts now!
+Not moving! Oh, this is bad!
+Oh, that's a stop! Have they gone off?
+They've stopped! In the ditch, perhaps?
+Oh no, the car is stationary!
+Stopped on the road! Get going!
+Oh, they're stuck! Come on!
+Trouble on the stage! The car's stopped!
+They've ground to a halt! Oh!
+Oh dear! The car's not moving!
+A stop! That's heartbreaking!
+Oh, they've stopped. The clock keeps running.
+
+## stop_long | lead | calm
+Still not moving. This looks serious.
+They're still stopped. The daily is slipping away.
+A long stop. That's the run gone, I fear.
+Still stationary. Oh dear.
+Still stuck. This is painful to watch.
+The clock keeps ticking, and they're still stopped.
+Still not going anywhere. What a shame.
+That's a long, long stop.
+Still there. The time is just disappearing.
+Not moving yet. This could be the end.
+They're still stuck. Somebody get a tow rope!
+Still stopped. Heartbreaking for them.
+A very long stop now. Nothing they can do.
+Still stationary. The leaderboard won't wait.
+This stop is going on and on.
+Still no movement. It's not looking good.
+They've been stopped a while now. Poor thing.
+Still stuck there. The spectators would push them out, if there were any.
+Still stopped. This is the cruel side of rallying.
+Still waiting for that car to move.
+
+## moving_again | lead | high
+And they're moving again!
+Back on the move!
+They're going again! Phew!
+Moving again! Not over yet!
+Off they go again!
+And they're back underway!
+Going again! Lost time, but still in it!
+They've got it going again!
+Back on the road and moving!
+Moving again! Keep fighting!
+They're off again! Never give up!
+And the car's moving again!
+Back in the game! Moving again!
+On the move once more!
+Going again! Brilliant recovery!
+They've got going! Good!
+And away again! Damage limitation now!
+Moving! The run lives on!
+They're back moving! Let's go!
+Underway again! What a relief!
+Off we go again! Plenty of fight there!
+They've freed it! Moving again!
+Back on the gas!
+Moving again! Time lost, but not the run!
+And they've found a way out! Going again!
+Rolling again! Get your head down!
+Back on it! The run continues!
+Moving again! Good stuff!
+They're going! The car's alive!
+Underway once more! Keep it going!
+
+## reset | lead | high
+They've had to be put back on the road!
+Back on the road! That was an off!
+A recovery there! They went off!
+Reset! They're back on the road!
+They've gone off and been put back on!
+Off the road, and back on again!
+That was an off! Back on the stage now!
+Recovered to the road! Time lost, but still going!
+They needed a hand there, back on the road!
+An off, and a recovery! Not ideal!
+They went off! Back on the road now!
+Oh, they had to be recovered!
+Back on the stage after an off!
+That's a recovery. Something went badly wrong there.
+Reset to the road! Let's keep going!
+They've been put back on track. Ouch!
+Off and back on! That's cost some time!
+Back on the road after a trip into the scenery!
+That's a reset! What a shame!
+A trip off the road there. Back on now!
+They needed rescuing there! Back on the road!
+Back on the road! That'll have hurt the time!
+That was a big off! Back in action now.
+Recovered! Now let's see if they can push on.
+They left the road there! Back on it now.
+Off the stage, and back again!
+That's an off and a recovery. Keep going!
+A reset there! Not the tidiest run.
+They've gone off! And they're back on the road.
+Back on the road after an excursion!
+
+## retired | lead | calm
+We seem to have lost that car.
+That car's gone from the stage. That might be the end of the run.
+Oh, they've disappeared from the stage.
+No sign of that car any more. Trouble, perhaps?
+That run seems to be over.
+We've lost that car. What a shame.
+They're gone from the stage. Retirement, perhaps?
+That car's dropped off the stage. Bad luck.
+No longer on the stage. That's a pity.
+The car's vanished from the stage. Not the ending we wanted.
+That run's ended early, it seems.
+Gone from the stage. Oh dear.
+Looks like that's the end of that one.
+We've lost them from the stage. Shame.
+That car's no longer running. Hard luck.
+
+## colour_moment | colour | normal
+That's where the time goes. One little mistake.
+You get one moment like that and the rhythm's gone.
+That's the thing with the daily. One corner can undo everything.
+Too much speed into that one, I think.
+They'll be cursing that one later.
+You can see the confidence drop after a moment like that.
+That's the cost of pushing on the limit.
+A little too greedy there, I reckon.
+That one will be replayed in their head tonight.
+Happens to the best of us. Doesn't make it hurt less.
+You've got to put that out of your mind immediately.
+Classic case of braking a fraction too late.
+Just a little bit too ambitious there.
+They'll be glad that wasn't any worse.
+The key now is not to try and make it all back in one corner.
+That's a heart rate spike, if ever I saw one.
+You can lose more time trying to recover than in the moment itself.
+Sometimes the road just bites back.
+That's rallying. One minute you're flying, the next you're hanging on.
+A bit of a wake-up call there.
+
+## colour_impact | colour | normal
+That'll have bent something.
+I'd hate to see the bodywork after that.
+You hope the steering's still straight after a hit like that.
+The mechanics won't be happy.
+That's going to rattle the confidence a bit.
+A hit like that can knock the alignment right out.
+I felt that one from here.
+Let's hope it's just cosmetic.
+That's why they build these cars tough.
+Oof. That'll need a bit of tape and a lot of hope.
+After a hit like that you're listening for every new noise.
+The car will feel different after that, guaranteed.
+That's the problem with narrow roads. Nowhere to go.
+Brave, but maybe a bit too brave.
+That's going to cost them, one way or another.
+
+## colour_stop | colour | normal
+That's the worst feeling in rallying. Sat there, watching the clock.
+Oh, that's cruel. All that work, and now this.
+You just pray it's something they can drive out of.
+Nothing worse than being stuck while the seconds tick away.
+That's the daily, isn't it? One run, and it's gone wrong.
+Could be stuck in a ditch, could be stalled. Either way, it's time lost.
+You feel for them. That's heartbreaking.
+Stay calm, think it through, find a way out.
+The co-driver will be very quiet right now.
+That's the risk you take when you push.
+You've got to keep a cool head in those moments.
+I've been there. You want the ground to swallow you up.
+Every second stood still is a second you'll never get back.
+Sometimes all you can do is laugh. Not today, though.
+That's going to take some explaining in the service park.
+The question now is whether the car is still in one piece.
+Rallying can be brutal, and that's brutal.
+Get it going, get it home. That's all that matters now.
+Ah, that's a shame. They were going so well.
+Rough luck. The road wins sometimes.
+
+## colour_reset | colour | normal
+That's a big chunk of time gone, but at least they're going again.
+Back on the road, but the momentum's gone.
+The run's still alive. That's something.
+They'll need to settle down after that.
+An off like that shakes your confidence. Deep breaths.
+Not ideal, but they can still finish.
+That's the downside of attacking. Sometimes you overstep.
+The important thing now is a clean run to the finish.
+Head down, forget it happened, keep driving.
+It's a long way back from that, but you never know.
+They got a bit greedy, I think. It happens.
+That's going to hurt on the leaderboard.
+Recovering from that takes real character.
+Shake it off and go again. That's all you can do.
+It's never over until the finish line.
+Back in the fight. Well done for keeping going.
+They'll want that one deleted from their memory.
+That cost them, but the finish is still the goal.
+A bit of a scramble, but they're on their way.
+Every driver has done that at some point. Every single one.

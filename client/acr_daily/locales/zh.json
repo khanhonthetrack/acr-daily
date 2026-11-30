@@ -2224,5 +2224,14 @@
  "Shared. Its link: %s": "已分享。链接：%s",
  "Shared privately. Its code: %s (send it, or the file).": "已私密分享。代码：%s（发送代码或文件）。",
  "A code is 10 letters and numbers.": "代码为 10 位字母和数字。",
- "Couldn't load its settings.": "无法加载其设置。"
+ "Couldn't load its settings.": "无法加载其设置。",
+ "COMMENTARY": "解说",
+ "ANALYSIS": "分析",
+ "VOICE ONLY": "仅语音",
+ "Commentary": "解说",
+ "Commentators in WATCH": "WATCH 中的解说员",
+ "Two British commentators call the stage while you watch (English).": "观看时，两位英国解说员为赛段解说 (英语)。",
+ "Words on screen": "屏幕字幕",
+ "What they say, at the bottom of the broadcast.": "他们说的话，显示在直播画面底部。",
+ "Volume": "音量"
 }

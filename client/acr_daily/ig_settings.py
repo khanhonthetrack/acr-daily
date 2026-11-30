@@ -69,7 +69,8 @@ def page(ig):
     # (0.2: no window to size, no AUTO, no Windows sound: DRIVE goes straight to the Service Park, the app sits in the
     # game; the user, 20 Nov 2026: "most settings are outdated")
     from . import ig_copilot
-    left = col(language_panel(a), timer_panel(a, o), ig_copilot.settings_panel(ig), fill=1)   # (COPILOT's voice)
+    left = col(language_panel(a), timer_panel(a, o), ig_copilot.settings_panel(ig), commentary_panel(a),
+               fill=1)   # (COPILOT's voice; WATCH's commentators)
     right = col(displays_panel(a), replays_panel(a), stream_panel(a), account_panel(a), save_panel(), about_panel(a, m),
                 admin_panel(a), fill=1)
     return row(left, sp(GAP), right)
@@ -87,6 +88,24 @@ def replays_panel(a):
                          under=choices('rpl_keep', keeps, str(o['keep']))),
                  setting(_("Stewards' requests"), _("Stewards may ask for a stage's replay: send it by itself, or ask me first."),
                          under=choices('rpl_send', [('auto', _('SEND BY ITSELF')), ('ask', _('ASK ME FIRST'))], o['send'])))
+
+
+COMMENTARY_VOLUMES = (25, 50, 75, 100)
+
+
+def commentary_panel(a):
+    """WATCH's commentators (commentator.py): on / off, their words on the broadcast, how loud."""
+    from . import commentator
+    o = commentator.opts(a.s)
+    vol = min(COMMENTARY_VOLUMES, key=lambda v: abs(v - o['volume']))
+    return panel(_('Commentary'),
+                 setting(_('Commentators in WATCH'), _('Two British commentators call the stage while you watch '
+                                                      '(English).'),
+                         switch('comm_on', o['on'])),
+                 setting(_('Words on screen'), _('What they say, at the bottom of the broadcast.'),
+                         switch('comm_text', o['text'])),
+                 setting(_('Volume'), None, under=choices('comm_vol', [(str(v), '%d%%' % v) for v in COMMENTARY_VOLUMES],
+                                                          str(vol))))
 
 
 def stream_panel(a):
@@ -353,6 +372,13 @@ def click(ig, action, arg):
             r['keep'] = int(arg)
         else:
             r['send'] = 'ask' if arg == 'ask' else 'auto'
+        a.save_settings()
+    elif action in ('comm_on', 'comm_text', 'comm_vol'):   # (WATCH's commentators: commentator.py)
+        c = a.s.setdefault('commentary', {})
+        if action == 'comm_vol':
+            c['volume'] = max(0, min(100, int(arg)))
+        else:
+            c['on' if action == 'comm_on' else 'text'] = on
         a.save_settings()
     elif action == 'stream':                         # (broadcastfeed.py: the overlay for OBS)
         from . import broadcastfeed

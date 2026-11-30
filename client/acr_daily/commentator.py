@@ -1,0 +1,788 @@
+"""WATCH's built-in commentary: two British commentators in the booth, recorded lines played as things happen on the
+stage watched (the user, 30 Nov 2026: "Work on the in-game built-in commentary (english first), just like in FIFA/ EA
+FC. Record as much variants of the commentary to be run ONLY IN THE WATCH MODE ... British commentary. Make it look
+nice and harmonic with the game").
+
+The lines are recorded once (tools/commentary/record.py, Azure's neural voices) and shipped with the app:
+commentary/<lang>/bank.json and one MP3 per line. Nothing is synthesised while watching, nothing is sent anywhere.
+
+    lead     the play-by-play voice: the welcome, the launch, the splits, a stop, the finish...
+    colour   the analyst beside them: a word after the lead's (a follow-up), the stage, the car, quiet-moment chat
+
+What is heard comes from what WATCH shows (watch.py): the car followed (its place on the route, its clock, its gap to
+today's #1 at the same place, its dash, how it moves), the studio's pages between cars, TV moving to the other daily.
+Spotter turns each tick into events ('stop', 'split_close', 'finish_podium'...), Booth picks what is said: the most
+important event waiting (PRIO), never two lines at once, an important one cutting a filler short, the analyst now and
+then after the lead (FOLLOW), a quiet run filled with chat. A line is picked among those of its event heard least
+lately (history.json in the settings folder: the same line not again soon, from one session to the next).
+
+Only while WATCH is on a stage (not a REPLAY, not a COPILOT crew's co-driver), never over the stream overlay's own
+voice (broadcastfeed.talking: that one goes first), and only with SETTINGS > Commentary on (settings 'commentary':
+{'on', 'text', 'volume'}). The player is Windows' own (winmm's MCI, the MP3 decoder every Windows has)."""
+import ctypes
+import json
+import os
+import queue
+import random
+import threading
+import time
+
+DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'commentary')
+DEFAULTS = {'on': True, 'text': True, 'volume': 80}
+
+# how much an event matters: the highest waiting is said first; 8 and up cut a filler / intro line short
+PRIO = {
+    'finish_first': 10, 'finish_fastest': 10, 'finish_close': 10, 'finish_podium': 10, 'finish_top10': 9,
+    'finish_mid': 9, 'finish_slow': 9, 'tv_move': 9, 'stop': 9, 'reset': 9, 'impact': 8, 'retired': 8,
+    'split_fastest_big': 8, 'split_fastest_small': 8, 'split_close': 7, 'split_down_small': 7, 'split_down_med': 7,
+    'split_down_big': 7, 'split_down_huge': 7, 'launch': 7, 'moving_again': 7, 'big_moment': 7, 'on_for_win': 6,
+    'stop_long': 6, 'welcome': 6, 'welcome_tv': 6, 'final_km': 5, 'jump': 5, 'flat_out': 4, 'gaining': 4,
+    'losing': 4, 'start_line': 4, 'switch_car': 3, 'hairpin': 3, 'halfway': 3, 'studio_top': 3, 'studio_lines': 3,
+    'studio_sectors': 3, 'studio_stage': 3, 'waiting': 2, 'cam_heli': 2, 'cam_onboard': 2,
+}
+CUTS = 8                          # an event this important cuts short a line under FILLER_MAX
+FILLER_MAX = 3
+# how long an event may wait to be said (s): after that it is no longer what the screen shows
+EXPIRE = {'finish': 12.0, 'split': 6.0, 'welcome': 30.0, 'tv_move': 10.0, 'studio': 8.0, 'intro': 45.0}
+EXPIRE_S = 4.0
+# the analyst after the lead: (their event, chance); the chance of the first that is drawn
+FOLLOW = {
+    'welcome': [('intro_followup', 0.75)], 'welcome_tv': [('intro_followup', 0.6)],
+    'stop': [('colour_stop', 0.55)], 'stop_long': [('colour_stop', 0.4)], 'reset': [('colour_reset', 0.5)],
+    'impact': [('colour_impact', 0.55)], 'big_moment': [('colour_moment', 0.5)], 'launch': [('colour_launch', 0.3)],
+    'jump': [('colour_jump', 0.3)], 'finish_fastest': [('colour_fastest', 0.8)], 'finish_first': [('colour_finish', 0.5)],
+    'finish_close': [('colour_good', 0.5)], 'finish_podium': [('colour_finish', 0.5)],
+    'finish_top10': [('colour_finish', 0.45)], 'finish_mid': [('colour_finish', 0.4)],
+    'finish_slow': [('colour_finish', 0.35)], 'gaining': [('colour_good', 0.3)], 'losing': [('colour_bad', 0.3)],
+    'on_for_win': [('colour_good', 0.35)], 'studio_top': [('colour_studio', 0.4)],
+    'studio_lines': [('colour_studio', 0.35)], 'studio_sectors': [('colour_studio', 0.35)],
+    'studio_stage': [('colour_intro', 0.45)],
+}
+GAP_S = {'chain': 0.35, 'high': 0.8, 'low': 2.2}   # silence before a line: a follow-up / an important one / the rest
+SAME_S = 14.0                     # the same event not again sooner (splits and finishes excepted)
+QUIET_S = (13.0, 22.0)            # a run with nothing said this long: chat
+CAPTION_LINGER_S = 0.9            # a caption stays this long after its line
+HOLD_PRIO = 5                     # a line this important holds WATCH's AUTO cut to another car while said
+WELCOME_AGAIN_S = 600.0           # welcomed this recently: a new WATCH (TV's move to the other daily) isn't again
+_welcomed_at = -1e9
+
+
+def opts(s):
+    o = dict(DEFAULTS)
+    v = (s or {}).get('commentary')
+    if isinstance(v, dict):
+        o.update({k: v[k] for k in DEFAULTS if k in v})
+    o['volume'] = max(0, min(100, int(o.get('volume') or 0)))
+    return o
+
+
+# ---------------------------------------------------------------------- the lines
+class Bank:
+    """commentary/<lang>/bank.json: {'voices': {lead: {label}}, 'lines': [{id, e, v, t, f, ms}]}."""
+
+    def __init__(self, lang='en', folder=None):
+        self.lang = lang
+        self.folder = folder or os.path.join(DIR, lang)
+        self.by_event, self.voices = {}, {}
+        try:
+            with open(os.path.join(self.folder, 'bank.json'), encoding='utf-8') as f:
+                data = json.load(f)
+        except (OSError, ValueError):
+            data = {}
+        self.voices = data.get('voices') or {}
+        for x in data.get('lines') or ():
+            if isinstance(x, dict) and x.get('e') and x.get('f'):
+                self.by_event.setdefault(x['e'], []).append(x)
+
+    def __bool__(self):
+        return bool(self.by_event)
+
+    def has(self, event):
+        return bool(self.by_event.get(event))
+
+    def path(self, line):
+        return os.path.join(self.folder, line['f'])
+
+    def label(self, voice):
+        return (self.voices.get(voice) or {}).get('label') or 'COMMENTARY'
+
+
+class History:
+    """When each line was last heard (epoch seconds), kept in the settings folder between sessions."""
+
+    def __init__(self, path):
+        self.path, self.when, self._dirty, self._saved = path, {}, False, 0.0
+        try:
+            with open(path, encoding='utf-8') as f:
+                v = json.load(f)
+            self.when = {k: float(t) for k, t in v.items()} if isinstance(v, dict) else {}
+        except (OSError, ValueError, TypeError):
+            self.when = {}
+
+    def heard(self, line_id, now=None):
+        self.when[line_id] = time.time() if now is None else now
+        self._dirty = True
+
+    def save(self, force=False):
+        if not self._dirty or (not force and time.monotonic() - self._saved < 30.0):
+            return
+        self._dirty, self._saved = False, time.monotonic()
+        try:
+            os.makedirs(os.path.dirname(self.path), exist_ok=True)
+            tmp = self.path + '.tmp'
+            with open(tmp, 'w', encoding='utf-8') as f:
+                json.dump(self.when, f, separators=(',', ':'))
+            os.replace(tmp, self.path)
+        except OSError:
+            pass
+
+
+def pick(lines, history, rnd=random):
+    """A line of these: one among the least lately heard (never heard first), so a line comes back only after most of
+    the others have had their turn."""
+    if not lines:
+        return None
+    when = history.when if history is not None else {}
+    order = sorted(lines, key=lambda x: (when.get(x['id'], 0.0), rnd.random()))
+    pool = order[:max(1, int(len(order) * 0.4))]
+    return rnd.choice(pool)
+
+
+# ---------------------------------------------------------------------- what happens, from what WATCH shows
+def split_event(gap_ms):
+    """A split against today's #1 (ms, + slower) -> its event."""
+    if gap_ms <= -2000:
+        return 'split_fastest_big'
+    if gap_ms < 0:
+        return 'split_fastest_small'
+    if gap_ms < 1000:
+        return 'split_close'
+    if gap_ms < 3000:
+        return 'split_down_small'
+    if gap_ms < 8000:
+        return 'split_down_med'
+    if gap_ms < 20000:
+        return 'split_down_big'
+    return 'split_down_huge'
+
+
+def pace_event(place):
+    if not place:
+        return None
+    return 'pace_p1' if place == 1 else 'pace_podium' if place <= 3 else 'pace_top5' if place <= 5 else \
+        'pace_top10' if place <= 10 else 'pace_back'
+
+
+def finish_event(fin_ms, times):
+    """A finish (their time, ms) against today's board (the others' times, ms) -> its event."""
+    times = sorted(t for t in times if t is not None)
+    if not times:
+        return 'finish_first'
+    place = 1 + sum(1 for t in times if t < fin_ms)
+    if place == 1:
+        return 'finish_fastest'
+    if fin_ms - times[0] <= 1000:
+        return 'finish_close'
+    if place <= 3:
+        return 'finish_podium'
+    if place <= 10:
+        return 'finish_top10'
+    return 'finish_mid' if place <= max(12, 0.6 * (len(times) + 1)) else 'finish_slow'
+
+
+def scene_events(ch):
+    """The stage's own (said after the welcome): [the rally's place, the surface, the weather, the time of day, the
+    car's kind], each an event name (those the bank has none of are skipped by the caller)."""
+    ch = ch or {}
+    track = ' '.join(str(ch.get(k) or '') for k in ('track', 'rally', 'menuName', 'stageId')).lower()
+    out = []
+    for words, ev in ((('monte', 'turini', 'sisteron'), 'loc_montecarlo'), (('swed',), 'loc_sweden'),
+                      (('wales', 'weles', 'welsh', 'hafren'), 'loc_wales'), (('greece', 'greek', 'elatia', 'loutraki'), 'loc_greece'),
+                      (('alsace', 'munster', 'saverne'), 'loc_alsace'), (('london',), 'loc_london'),
+                      (('lous', 'portugal'), 'loc_portugal')):
+        if any(w in track for w in words):
+            out.append(ev)
+            break
+    else:
+        out.append('loc_generic')
+    surface = str(ch.get('surface') or '').lower()
+    out.append('surf_snow' if ('snow' in surface or 'ice' in surface) else 'surf_gravel' if ('gravel' in surface or 'dirt' in surface)
+               else 'surf_tarmac' if ('tarmac' in surface or 'asphalt' in surface) else None)
+    wx = ' '.join(str(ch.get(k) or '') for k in ('weatherLabel', 'weatherGame')).lower()
+    out.append('wx_fog' if 'fog' in wx else 'wx_snow' if 'snow' in wx else 'wx_rain' if ('rain' in wx or 'storm' in wx or 'wet' in wx)
+               else 'wx_cloud' if ('cloud' in wx or 'overcast' in wx) else 'wx_clear' if ('clear' in wx or 'sun' in wx) else None)
+    secs = ch.get('startSeconds')
+    tod = str(ch.get('timeLabel') or '').lower()
+    if isinstance(secs, (int, float)):
+        h = (secs / 3600.0) % 24
+        out.append('tod_night' if (h >= 21 or h < 5) else 'tod_dusk' if h >= 17.5 else 'tod_morning' if h < 9.5 else None)
+    else:
+        out.append('tod_night' if 'night' in tod else 'tod_dusk' if ('dusk' in tod or 'evening' in tod) else
+                   'tod_morning' if 'morning' in tod else None)
+    out.append(car_event(ch.get('car') or '', ch.get('carClass') or ''))
+    return [e for e in out if e]
+
+
+def car_event(car, cls=''):
+    c, k = (car or '').lower(), (cls or '').upper()
+    if k in ('B1', 'B2', 'S') or 'delta s4' in c or '037' in c:
+        return 'car_groupb'
+    if k.startswith('WR') or 'wrc' in c:
+        return 'car_wrc'
+    if 'rally2' in c or 'r5' in c or 'RALLY2' in k:
+        return 'car_rally2'
+    if 'rally4' in c or k == 'RALLY4':
+        return 'car_rally4'
+    if k.startswith('A8') or k == 'K11' or 'integrale' in c or 'impreza' in c or 'maxi' in c:
+        return 'car_groupa'
+    if k.startswith('H') or any(w in c for w in ('mini', 'alpine', 'fulvia', 'stratos', 'abarth', 'gta', 'quattro')):
+        return 'car_classic'
+    return None
+
+
+class Spotter:
+    """Each tick's look at the car followed -> the events it makes (names of PRIO / the bank). State per driver (by
+    the relay's id), so a driver followed again later isn't told twice what was told, nor late what was missed."""
+
+    STOP_S, STOP_CLOCK_MS, STOP_M = 3.0, 2500.0, 3.0      # hardly moving this long, their clock running: stopped
+    LONG_STOP_S = 25.0
+    TELEPORT_M, TELEPORT_MS = 12.0, 120.0                 # moved this far in a tick, at over 430 km/h: put back
+    IMPACT_KMH, IMPACT_MS = 50.0, 600.0                   # this much speed gone this fast: hit something
+    MOMENT_MS, MOMENT_WIN_MS = 3000.0, 10000.0            # this much more behind #1 within this much clock
+    TREND_WIN_MS, GAIN_MS, LOSE_MS = 20000.0, 1500.0, 2500.0
+    FLAT_KMH, FLAT_S = 160.0, 2.0
+    JUMP_DV, JUMP_FALL = 6.0, -3.0                        # m/s: rising to falling this much within 0.8 s: in the air
+
+    def __init__(self):
+        self.cars = {}
+        self.fol_id = None
+        self.fol_state = None
+
+    def car(self, did):
+        c = self.cars.get(did)
+        if c is None:
+            c = self.cars[did] = {'new': True, 'splits': set(), 'told': {}, 'hist': [], 'gaps': [], 'kmh': [],
+                                  'vy': [], 'stop': None, 'pre': None, 'fin': False, 'prog': 0.0}
+        return c
+
+    def look(self, snap, now):
+        """snap: what WATCH shows this tick (Booth.snapshot), or None (no car followed). -> [event]."""
+        out = []
+        fid = snap.get('id') if snap else None
+        if fid != self.fol_id:
+            old = self.cars.get(self.fol_id) if self.fol_id is not None else None
+            if old is not None and fid is not None:
+                gone = self.fol_id not in (snap.get('ids') or ())
+                if gone and not old['fin'] and 0.02 < old['prog'] < 0.95 and not old.get('standing'):
+                    out.append('retired')
+                else:
+                    out.append('switch_car')
+            self.fol_id = fid
+        if not snap:
+            return out
+        c = self.car(fid)
+        first = c.pop('new', False)
+        told = c['told']
+        prog = snap.get('progress')
+        clock = snap.get('ms')
+        length = snap.get('length') or 0.0
+        pre = bool(snap.get('pre'))
+        c['standing'] = bool(snap.get('standing'))
+
+        # the start: standing at the line; away
+        if pre:
+            if not told.get('start_line'):
+                told['start_line'] = now
+                if random.random() < 0.6:
+                    out.append('start_line')
+            c['pre'] = True
+            return out
+        if c['pre'] and (prog or 0) < 0.08:
+            out.append('launch')
+            told['launched'] = now
+        c['pre'] = False
+
+        # the finish: once the car on screen gets there (their app may tell it seconds before their playback does)
+        fin = snap.get('fin_ms')
+        if not c['fin'] and fin is not None and (prog or 0) > 0.9 and clock is not None and clock >= fin - 1:
+            c['fin'] = True
+            if not first:
+                out.append(finish_event(fin, snap.get('times') or ()))
+            return out
+        if c['fin'] or c['standing']:
+            return out
+        if prog is None or clock is None:
+            return out
+        c['prog'] = prog
+
+        pose = snap.get('pose')
+        kmh = snap.get('kmh')
+        hist = c['hist']
+        hist.append((now, clock, pose))
+        while hist and now - hist[0][0] > 6.0:
+            hist.pop(0)
+
+        # put back on the road: the car's place jumping, faster than any car goes (not its place along the route: at a
+        # hairpin the nearest bit of road can be the other side of it)
+        if pose is not None and len(hist) >= 2 and hist[-2][2] is not None:
+            p0 = hist[-2][2]
+            moved = ((pose[0] - p0[0]) ** 2 + (pose[2] - p0[2]) ** 2) ** 0.5
+            dt = max(0.05, (clock - hist[-2][1]) / 1000.0)
+            if moved > self.TELEPORT_M and moved / dt > self.TELEPORT_MS:
+                if now - told.get('reset', -1e9) > 8.0:
+                    told['reset'] = now
+                    out.append('reset')
+                c['stop'] = None
+                c['gaps'].clear()
+                c['kmh'].clear()
+                c['vy'].clear()
+
+        # stopped / moving again
+        if pose is not None:
+            old = next((h for h in hist if now - h[0] <= self.STOP_S + 0.05), None)
+            if old is not None and old[2] is not None and now - old[0] >= self.STOP_S - 0.05:
+                moved = ((pose[0] - old[2][0]) ** 2 + (pose[2] - old[2][2]) ** 2) ** 0.5
+                if moved < self.STOP_M and clock - old[1] >= self.STOP_CLOCK_MS and prog > 0.005:
+                    if c['stop'] is None:
+                        c['stop'] = {'at': now, 'long': False}
+                        if now - told.get('reset', -1e9) > 4.0:
+                            out.append('stop')
+                    elif not c['stop']['long'] and now - c['stop']['at'] >= self.LONG_STOP_S:
+                        c['stop']['long'] = True
+                        out.append('stop_long')
+            if c['stop'] is not None and kmh is not None and kmh > 20.0:
+                c['stop'] = None
+                out.append('moving_again')
+                c['gaps'].clear()
+        if c['stop'] is not None:
+            return out
+
+        # a hit: a lot of speed gone in a moment (the dash's own speed only, not one worked out from the car's moves)
+        ks = c['kmh']
+        if kmh is not None and snap.get('dash_real'):
+            ks.append((clock, kmh))
+            while ks and clock - ks[0][0] > 5000.0:
+                ks.pop(0)
+            top = max((k for t, k in ks if clock - t <= self.IMPACT_MS), default=kmh)
+            if top - kmh >= self.IMPACT_KMH and now - told.get('impact', -1e9) > 10.0 and \
+                    now - told.get('reset', -1e9) > 3.0:
+                told['impact'] = now
+                out.append('impact')
+
+        # the splits passed (only ones just passed: one missed while another car was followed is not news)
+        for k, s in enumerate(snap.get('splits') or ()):
+            if s.get('ms') is None or k in c['splits']:
+                continue
+            c['splits'].add(k)
+            if first or k == len(snap['splits']) - 1 or s.get('gap') is None or clock - s['ms'] > 6000.0:
+                continue
+            out.append(split_event(s['gap']))
+            c['last_split'] = {'gap': s['gap'], 'place': snap.get('place_of', lambda g: None)(s['gap'])}
+
+        # the gap to #1 moving: a big moment, gaining, losing; on for the win late on
+        gap = snap.get('gap')
+        gs = c['gaps']
+        if gap is not None:
+            gs.append((clock, gap))
+            while gs and clock - gs[0][0] > self.TREND_WIN_MS + 1000.0:
+                gs.pop(0)
+            recent = [g for t, g in gs if clock - t <= self.MOMENT_WIN_MS]
+            if recent and gap - min(recent) >= self.MOMENT_MS and now - told.get('moment', -1e9) > 15.0 and \
+                    now - max(told.get('impact', -1e9), told.get('reset', -1e9)) > 8.0:
+                told['moment'] = now
+                out.append('big_moment')
+            elif gs and clock - gs[0][0] >= self.TREND_WIN_MS - 500.0 and now - told.get('moment', -1e9) > 20.0:
+                d = gap - gs[0][1]
+                if d <= -self.GAIN_MS and now - told.get('trend', -1e9) > 40.0:
+                    told['trend'] = now
+                    out.append('gaining')
+                elif d >= self.LOSE_MS and now - told.get('trend', -1e9) > 40.0:
+                    told['trend'] = now
+                    out.append('losing')
+            if gap < 0 and prog >= 0.6 and snap.get('times') and not told.get('win'):
+                told['win'] = now
+                out.append('on_for_win')
+
+        # the road: halfway, the last kilometre
+        if prog >= 0.5 and not told.get('half'):
+            told['half'] = now
+            if not first and random.random() < 0.5:
+                out.append('halfway')
+        if length >= 3000 and (1.0 - prog) * length <= 1000.0 and not told.get('last_km'):
+            told['last_km'] = now
+            if not first:
+                out.append('final_km')
+
+        # speed: flat out; a big stop for a hairpin
+        if kmh is not None:
+            if kmh >= self.FLAT_KMH:
+                c.setdefault('flat_at', now)
+                if now - c['flat_at'] >= self.FLAT_S and now - told.get('flat', -1e9) > 90.0:
+                    told['flat'] = now
+                    if random.random() < 0.6:
+                        out.append('flat_out')
+            else:
+                c.pop('flat_at', None)
+            fast = [k for t, k in ks if clock - t <= 5000.0] if snap.get('dash_real') else []
+            if fast and max(fast) >= 95.0 and kmh <= 45.0 and now - told.get('hairpin', -1e9) > 50.0:
+                told['hairpin'] = now
+                if random.random() < 0.35:
+                    out.append('hairpin')
+
+        # in the air: rising, then falling fast (a ballistic arc, not a crest's shape)
+        vy = snap.get('vy')
+        if vy is not None and (kmh or 0) > 60.0:
+            vs = c['vy']
+            vs.append((now, vy))
+            while vs and now - vs[0][0] > 0.8:
+                vs.pop(0)
+            if max(v for _t, v in vs) - vy >= self.JUMP_DV and vy <= self.JUMP_FALL and now - told.get('jump', -1e9) > 25.0:
+                told['jump'] = now
+                if random.random() < 0.75:
+                    out.append('jump')
+        return out
+
+
+# ---------------------------------------------------------------------- the player
+class Player:
+    """MP3s through Windows' MCI (winmm), in a thread of its own: one at a time, its volume 0..100."""
+
+    def __init__(self):
+        self.q = queue.Queue()
+        self.busy = False
+        self._thread = None
+        self._n = 0
+
+    def _mci(self, cmd, want=False):
+        try:
+            winmm = ctypes.windll.winmm
+        except (AttributeError, OSError):
+            return None
+        buf = ctypes.create_unicode_buffer(128)
+        err = winmm.mciSendStringW(cmd, buf, 127, 0)
+        if err:
+            return None
+        return buf.value if want else ''
+
+    def play(self, path, volume):
+        self.busy = True
+        self._start()
+        self.q.put(('play', path, volume))
+
+    def stop(self):
+        if self._thread is not None:
+            self.q.put(('stop',))
+        self.busy = False
+
+    def _start(self):
+        if self._thread is None:
+            self._thread = threading.Thread(target=self._loop, daemon=True, name='commentary')
+            self._thread.start()
+
+    def _loop(self):
+        alias, started = None, 0.0
+        while True:
+            try:
+                cmd = self.q.get(timeout=0.05)
+            except queue.Empty:
+                cmd = None
+            if cmd is not None:
+                if alias:
+                    self._mci('close %s' % alias)
+                    alias = None
+                if cmd[0] == 'play':
+                    self._n += 1
+                    alias = 'acrcomm%d' % self._n
+                    ok = self._mci('open "%s" type mpegvideo alias %s' % (cmd[1], alias)) is not None
+                    if ok:
+                        self._mci('setaudio %s volume to %d' % (alias, int(cmd[2]) * 10))
+                        ok = self._mci('play %s' % alias) is not None
+                    if not ok:
+                        self._mci('close %s' % alias)
+                        alias = None
+                        self.busy = False
+                    started = time.monotonic()
+                else:
+                    self.busy = False
+                continue
+            if alias and time.monotonic() - started > 0.25:
+                mode = self._mci('status %s mode' % alias, want=True)
+                if mode != 'playing':
+                    self._mci('close %s' % alias)
+                    alias = None
+                    if self.q.empty():
+                        self.busy = False
+
+
+# ---------------------------------------------------------------------- the booth
+class Booth:
+    """What is said, and when. tick() every step of the in-game pages (ingameapp.step)."""
+
+    def __init__(self, bank=None, player=None, history=None, clock=time.monotonic, rnd=random):
+        self.bank = bank
+        self.player = player
+        self.history = history
+        self.clock, self.rnd = clock, rnd
+        self.reset(None)
+
+    def reset(self, session):
+        self.session = session
+        self.spotter = Spotter()
+        self.pending = []
+        self.now_line = None                 # {'line', 'event', 'prio', 'at', 'until', 'voice'}
+        self.last_end = -1e9
+        self.last_said = {}                  # event -> when
+        self.quiet_s = self.rnd.uniform(*QUIET_S)
+        self.studio_page = None
+        self.move_to = None
+        self.shot = None
+        self.welcomed = False
+
+    # ---- what is heard
+    def push(self, event, now, prio=None, chain=False, exp=None):
+        if self.bank is not None and not self.bank.has(event):
+            return
+        kind = event.split('_')[0]
+        exp = exp if exp is not None else EXPIRE.get(event, EXPIRE.get(kind, EXPIRE_S))
+        self.pending.append({'event': event, 'prio': PRIO.get(event, 1) if prio is None else prio, 'at': now,
+                             'exp': now + exp, 'chain': chain})
+
+    def speaking(self, now=None):
+        now = self.clock() if now is None else now
+        n = self.now_line
+        if n is None:
+            return False
+        if self.player is not None and not self.player.busy and now - n['at'] > 0.3:
+            return False
+        return now < n['until']
+
+    def talking(self, now=None):
+        """A line important enough that WATCH's AUTO cut waits for its end (watch.followed)."""
+        return self.speaking(now) and self.now_line['prio'] >= HOLD_PRIO
+
+    def caption(self, now=None):
+        """The line being said, for the broadcast: {'text', 'label', 'voice'} or None."""
+        now = self.clock() if now is None else now
+        n = self.now_line
+        if n is None or now > n['until'] + CAPTION_LINGER_S:
+            return None
+        return {'text': n['line']['t'], 'voice': n['line'].get('v') or 'lead',
+                'label': self.bank.label(n['line'].get('v')) if self.bank is not None else 'COMMENTARY'}
+
+    def stop(self):
+        if self.player is not None:
+            self.player.stop()
+        if self.now_line is not None:
+            self.now_line['until'] = min(self.now_line['until'], self.clock())
+        self.pending = []
+
+    def _say(self, item, now, volume):
+        line = pick(self.bank.by_event.get(item['event']) or [], self.history, self.rnd) if self.bank is not None else None
+        if line is None:
+            return False
+        if self.player is not None:
+            self.player.play(self.bank.path(line), volume)
+        if self.history is not None:
+            self.history.heard(line['id'])
+        self.now_line = {'line': line, 'event': item['event'], 'prio': item['prio'], 'at': now,
+                         'until': now + max(0.8, (line.get('ms') or 2500) / 1000.0) + 0.15, 'voice': line.get('v')}
+        self.last_said[item['event']] = now
+        follow = FOLLOW.get(item['event']) or []
+        for ev, chance in follow:
+            if self.rnd.random() < chance:
+                self.push(ev, now, prio=max(1, item['prio'] - 1), chain=True, exp=(line.get('ms') or 2500) / 1000.0 + 5.0)
+                break
+        return True
+
+    def _next(self, now):
+        self.pending = [p for p in self.pending if p['exp'] > now]
+        if not self.pending:
+            return None
+        # most important first; a follow-up of the line just said before anything as important; then the oldest
+        self.pending.sort(key=lambda p: (-p['prio'], not p['chain'], p['at']))
+        return self.pending[0]
+
+    def step(self, now, volume):
+        """Say the next line when it's time. -> the line started (its event), or None."""
+        if self.speaking(now):
+            cur = self.now_line
+            top = self._next(now)
+            if top is None or not (cur['prio'] <= FILLER_MAX and top['prio'] >= CUTS):
+                return None
+            if self.player is not None:                  # (an important moment cuts the chat short, said at once)
+                self.player.stop()
+            cur['until'], cur['ended'] = now, True
+            self.last_end = now
+            self.pending.remove(top)
+            return top['event'] if self._say(top, now, volume) else None
+        if self.now_line is not None and self.now_line.get('ended') is None:
+            self.now_line['ended'] = True
+            self.last_end = min(now, self.now_line['until'])
+        top = self._next(now)
+        if top is None:
+            return None
+        gap = GAP_S['chain'] if top['chain'] else GAP_S['high'] if top['prio'] >= 6 else GAP_S['low']
+        if now - self.last_end < gap:
+            return None
+        self.pending.remove(top)
+        if not top['chain'] and not top['event'].startswith(('split_', 'finish_')) and \
+                now - self.last_said.get(top['event'], -1e9) < SAME_S:
+            return None
+        return top['event'] if self._say(top, now, volume) else None
+
+    # ---- what WATCH shows
+    def look(self, view, now):
+        """view: Booth.view_of()'s, this tick. Turns it into events waiting to be said."""
+        if not self.welcomed:
+            self.welcomed = True
+            global _welcomed_at
+            # (welcomed once: TV going to the other daily, or another WATCH soon after, is not welcomed again)
+            if time.monotonic() - _welcomed_at > WELCOME_AGAIN_S:
+                _welcomed_at = time.monotonic()
+                self.push('welcome_tv' if view.get('tv') and self.bank is not None and self.bank.has('welcome_tv')
+                          else 'welcome', now)
+            facts = [e for e in scene_events(view.get('ch')) if self.bank is None or self.bank.has(e)]
+            # the place, then one or two of the rest (the surface, the weather, the time of day, the car), not all
+            rest = facts[1:]
+            self.rnd.shuffle(rest)
+            for k, ev in enumerate(facts[:1] + rest[:self.rnd.choice((1, 2))]):
+                self.push(ev, now + 0.001 * k, prio=2, exp=EXPIRE['intro'])
+        mv = view.get('move')
+        if mv and mv != self.move_to:
+            self.push('tv_move', now)
+        self.move_to = mv
+        for ev in self.spotter.look(view.get('car'), now):
+            if ev == 'switch_car' and self.rnd.random() > 0.6:
+                continue
+            self.push(ev, now)
+            if ev.startswith('split_'):
+                c = self.spotter.cars.get(self.spotter.fol_id) or {}
+                pe = pace_event((c.get('last_split') or {}).get('place'))
+                if pe and self.rnd.random() < 0.5:
+                    self.push(pe, now + 0.001, prio=PRIO[ev] - 1, chain=True, exp=8.0)
+                elif self.rnd.random() < 0.2:
+                    self.push('colour_good' if ev.startswith('split_fastest') or ev == 'split_close' else
+                              'colour_bad' if ev in ('split_down_med', 'split_down_big') else 'colour_finish',
+                              now + 0.001, prio=PRIO[ev] - 1, chain=True, exp=8.0)
+        page = view.get('studio')
+        if page != self.studio_page and page:
+            if self.rnd.random() < 0.8:
+                self.push('studio_' + page, now)
+        self.studio_page = page
+        shot = view.get('shot')
+        if shot != self.shot and shot and view.get('car'):
+            ev = 'cam_heli' if shot == 'heli' else 'cam_onboard' if shot in ('onboard', 'incar', 'cockpit') else None
+            if ev and now - self.last_said.get(ev, -1e9) > 120.0 and self.rnd.random() < 0.3:
+                self.push(ev, now)
+        self.shot = shot
+        # nothing said a while: chat
+        if not self.pending and not self.speaking(now) and now - self.last_end >= self.quiet_s:
+            self.quiet_s = self.rnd.uniform(*QUIET_S)
+            car = view.get('car')
+            if car and not car.get('pre') and not car.get('standing'):
+                self.push('filler_drive' if self.rnd.random() < 0.55 else 'colour_chat', now, prio=1)
+            elif car and car.get('pre'):
+                self.push('colour_intro', now, prio=1)
+            elif view.get('studio'):
+                self.push('colour_studio' if self.rnd.random() < 0.65 else 'colour_chat', now, prio=1)
+            else:
+                self.push('waiting' if self.rnd.random() < 0.6 else 'colour_chat', now, prio=1)
+
+
+def view_of(w, now):
+    """What WATCH shows this tick, for Booth.look: {'tv', 'ch', 'move', 'studio', 'shot', 'car': snapshot or None}."""
+    from . import ig_tv, watch as watch_mod
+    a = w.app
+    fol = w.followed()
+    view = {'tv': bool(getattr(w, 'tv', False)), 'ch': w.ch(), 'shot': getattr(w, 'shot', None), 'car': None,
+            'move': None, 'studio': None}
+    mv = ig_tv.notice(a) if view['tv'] else None
+    if mv:
+        view['move'] = mv.get('to')
+    if fol is None:
+        page = (w.__dict__.get('_studio_now') or (None, None))[0]
+        view['studio'] = page if page in ('top', 'lines', 'sectors', 'stage') else None
+        return view
+    at = w.where(fol, now) or {}
+    j = w.judge()
+    length = j.route.length if j is not None and getattr(j, 'route', None) else 0.0
+    dash = fol.dash_at(now) if hasattr(fol, 'dash_at') else None
+    m = fol.motion(now) if hasattr(fol, 'motion') else None
+    name = (fol.name or '').strip().lower()
+    sid = str(getattr(fol, 'sid', '') or '')
+    times = []
+    for e in (w.held().get('board') or {}).get('entries') or ():
+        if e.get('totalMs') is None:
+            continue
+        if (sid and str(e.get('steamId') or '') == sid) or (name and (e.get('name') or '').strip().lower() == name):
+            continue                                     # (their own time, once it is on the board: not against itself)
+        times.append(e['totalMs'])
+    view['car'] = {
+        'id': fol.id, 'ids': [d.id for d in w.drivers()], 'pre': watch_mod.before_start(fol),
+        'standing': bool(getattr(fol, 'standing', False)) and not watch_mod.before_start(fol),
+        'progress': at.get('progress'), 'ms': at.get('ms'), 'gap': at.get('gap'), 'length': length,
+        'fin_ms': getattr(fol, 'fin_ms', None), 'times': times,
+        'kmh': dash.get('kmh') if dash else None, 'dash_real': bool(dash) and not dash.get('guess'),
+        'pose': m[0] if m else None, 'vy': m[1][1] if m else None,
+        'splits': w.splits_of(fol, now), 'place_of': w.running_place,
+    }
+    return view
+
+
+# ---------------------------------------------------------------------- the app's one booth
+_booth = None
+
+
+def booth(a=None):
+    global _booth
+    if _booth is None:
+        from . import settings
+        bank = Bank('en')
+        _booth = Booth(bank, Player(), History(os.path.join(settings.DIR, 'commentary-heard.json')))
+    return _booth
+
+
+def tick(ig, now=None):
+    """Every step of the in-game pages: WATCH on a stage -> the booth looks and talks; else quiet."""
+    a = ig.app
+    now = time.monotonic() if now is None else now
+    w = getattr(a, 'watch', None)
+    o = opts(getattr(a, 's', {}))
+    b = _booth
+    on = (o['on'] and w is not None and w.on and getattr(w, 'replay', None) is None and not w.copilot()
+          and not ig._in_menus() and a._on_stage())
+    if not on:
+        if b is not None and (b.session is not None or b.speaking(now)):
+            b.stop()
+            b.reset(None)
+            if b.history is not None:
+                b.history.save(force=True)
+        return
+    b = booth(a)
+    if not b.bank:
+        return
+    session = (w.kind, w.slot, getattr(w, 'since', None))
+    if session != b.session:
+        b.stop()
+        b.reset(session)
+    from . import broadcastfeed
+    if broadcastfeed.talking(now):                       # (the stream overlay's own voice: it goes first)
+        if b.speaking(now):
+            b.stop()
+        return
+    b.look(view_of(w, now), now)
+    b.step(now, o['volume'])
+    if b.history is not None:
+        b.history.save()
+
+
+def talking(now=None):
+    """A commentator saying something about the car on screen: WATCH holds its AUTO cut meanwhile."""
+    return _booth is not None and _booth.session is not None and _booth.talking(now)
+
+
+def caption(a, now=None):
+    """The line being said, for the broadcast's caption (SETTINGS > Commentary > subtitles), or None."""
+    if _booth is None or _booth.session is None or not opts(getattr(a, 's', {}))['text']:
+        return None
+    return _booth.caption(now)

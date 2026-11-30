@@ -1,0 +1,289 @@
+# The finish: where the time puts them on today's board (penalties not known: the board settles it).
+
+## finish_first | lead | high
+Across the line, and that's the first time on the board!
+That's the benchmark set! First time of the day!
+First one home! Now everyone else has a target!
+The first finisher! A time on the board at last!
+Across the line, and the leaderboard has its first name!
+That's the opening time! Let's see who can beat it!
+First to finish today! The bar is set!
+Through the finish! That's the time to beat!
+And that's the first time in! Top of the pile, for now!
+The first finish of the day! Over to the rest of you!
+Home first! That time leads by default, but it's a good one!
+Over the line! First on the board!
+There's our first time! Now the fun begins!
+The first run is complete! A target for everyone else!
+Across the line! Leading the daily, for the moment!
+
+## finish_fastest | lead | peak
+Across the line! That's the fastest time of the day!
+New fastest time! Absolutely brilliant!
+Top of the leaderboard! What a run!
+Fastest time! That is sensational!
+Through the finish, and straight to the top!
+That's a new benchmark! Take a bow!
+Unbelievable! The fastest time of the day!
+Straight to the top of the board! What a drive!
+They've done it! New fastest time!
+A stunning run! Top of the leaderboard!
+That's the time to beat now! Fantastic!
+Fastest of the day! That is a mighty run!
+Across the line, and it's top spot! Brilliant!
+New leader! What an effort!
+They've smashed it! Fastest time!
+That's P1! A superb run!
+A new fastest time! The board has a new name at the top!
+Over the line, and that's the quickest yet! Wow!
+Fastest time! The rest will need something special now!
+Top of the pile! That was magnificent!
+Through the finish with the best time today! Superb!
+It's a new fastest time! Absolutely mega!
+That is the run of the day so far!
+Straight in at number one! Incredible!
+The daily has a new leader! Take a bow!
+A brilliant run, and the fastest time!
+Fastest! Every corner nailed!
+That's going straight to the top! Masterclass!
+New top time! They'll be celebrating in that car!
+Fastest of the day! That's how it's done!
+
+## finish_close | lead | high
+Across the line, and agonisingly close to the top!
+So nearly the fastest time! Just behind!
+Second, by a whisker! So close!
+Just missed out on the top spot! Fractions!
+Oh, so close to the fastest time!
+Through the finish, and just short of the lead!
+A brilliant run, just behind the leader!
+Within a second of the top! Tremendous run!
+So close to P1! They'll be kicking themselves!
+Just shy of the fastest time! Heartbreaking margin!
+Across the line, tenths off the top!
+Nearly! Just behind the best time!
+That's very nearly a new leader! Brilliant drive!
+Fractions off the fastest time! What a run!
+So close! Second, and only just!
+
+## finish_podium | lead | high
+Across the line, and that's a podium time!
+Into the top three! Great run!
+Through the finish, and on the podium!
+A top three time! Very nicely done!
+That's a podium! Excellent drive!
+Over the line, and into the top three!
+On the podium for today! Lovely run!
+Top three! They'll be pleased with that!
+That's a cracking run! Into the top three!
+Across the line with a podium time!
+A top three finish! Great stuff!
+Through the finish, and right up there!
+That's a podium run! Fantastic!
+Into the top three on the leaderboard!
+A great time! Top three!
+Podium time! Very well driven!
+Top three on the board! Brilliant effort!
+Across the line, and that's top three!
+On the podium! A really strong run!
+That's a top three time! Superb!
+
+## finish_top10 | lead | normal
+Across the line, and that's a top ten time!
+Into the top ten! Good run!
+Through the finish, top ten on the board.
+A top ten time! Nicely done.
+That's inside the top ten. Solid.
+Over the line, and into the top ten!
+Top ten! They'll be happy with that.
+A good run! Inside the top ten.
+Through the finish with a top ten time.
+That's a respectable time, top ten.
+Top ten on the leaderboard! Decent effort.
+Across the line, and that's a strong result.
+Into the top ten! Well done.
+A solid run, inside the top ten.
+Through the finish, and that's a decent time.
+That's a top ten! Good driving.
+Top ten time! Very respectable.
+Over the line with a good time, top ten.
+Inside the top ten! Tidy run.
+That's a good, solid run. Top ten!
+
+## finish_mid | lead | normal
+Across the line. A solid run.
+Through the finish. Not the fastest, but a clean run.
+Over the line. A respectable time.
+That's the finish. Middle of the pack today.
+Across the line, and that's a decent effort.
+Through the finish. They'll want a bit more next time.
+Over the line, and safely home.
+That's the finish. A steady run.
+Across the line. It's a finish, and that matters.
+Home safely. Mid-table time.
+Through the finish. Room for improvement, but home in one piece.
+Over the line. A tidy enough run.
+That's a finish. Not spectacular, but solid.
+Across the line. They'll take that.
+Through the finish, and a time on the board.
+Over the line. Steady driving today.
+That's the end of the run. Decent.
+Across the line. Safely home.
+Finished! Not the quickest, but a clean one.
+Through the finish. A run to build on.
+
+## finish_slow | lead | calm
+Across the line, eventually.
+Through the finish. A tough run, but they made it.
+Over the line. Not their day, but they got there.
+That's the finish. A long way off the pace, sadly.
+Across the line. A difficult run, but a finish is a finish.
+Through the finish. They'll want to forget that one.
+Over the line. Better luck tomorrow.
+Home at last. It wasn't pretty, but it's done.
+That's the finish. A tough day at the office.
+Across the line. Lots of time lost out there.
+Through the finish. Not the run they wanted.
+Finished! Not fast, but finished.
+Over the line. They'll be glad that's over.
+That's a finish. Tomorrow's another daily.
+Across the line. A run to learn from.
+Through the finish, and that's a relief, I imagine.
+Home. Slow, but home.
+Over the line. Hard work, that one.
+That's the end of a difficult run.
+Across the line. Well, they got there.
+
+## colour_fastest | colour | high
+That was absolutely sublime. Every corner perfect.
+What a drive! That's how you attack a stage.
+I've got goosebumps. That was something special.
+That's a masterclass. Commitment, precision, everything.
+Beautiful driving. The rest will need to find something extra.
+That's going to be very hard to beat.
+I tell you what, that was mega from start to finish.
+Pure class. That's a time to be proud of.
+That's the kind of run you dream about.
+Fair play. That was brilliant.
+The others will be looking at that time and swallowing hard.
+Just sensational. Not a wasted tenth.
+That's a statement run, right there.
+Wow. I'm lost for words. Nearly.
+That's the run of a driver in the zone.
+Absolutely mega. The leaderboard has a new boss.
+You don't see driving like that every day. Well, you do on the daily, but still.
+Huge respect. That was faultless.
+That's a gauntlet thrown down to everyone else.
+Brilliant. Just brilliant.
+
+## colour_finish | colour | normal
+A good effort. You can't ask for more than a clean run.
+They'll be relieved to see the finish line.
+Not bad at all. There's a bit more in there, I think.
+Good to see them home. That's the main thing.
+Solid. They'll have learned a lot about this stage.
+A finish on the board. That's always worth something.
+They'll look at the splits and see where it went.
+Tidy driving. Nothing flashy, but tidy.
+That's a fair result for a sensible run.
+I think they left a bit on the table, but it's a decent time.
+They'll be happy with that, I reckon.
+That's what the daily is about. Show up, drive, post a time.
+Respectable. Very respectable.
+I'd have taken that before the start.
+They'll sleep well tonight, I think.
+Good, clean driving. Well done.
+A finish is a finish. No shame in that.
+That's a good, honest run.
+There was some lovely driving in there.
+Steady work. Tomorrow they'll be back for more.
+That's rallying. Sometimes it's all about getting to the end.
+They'll want to see the replay of that middle section, I bet.
+Well done. That's not an easy stage, by any means.
+Every run teaches you something. This one will too.
+They can hold their head up after that.
+
+## colour_good | colour | high
+That's looking very promising.
+Lovely rhythm. They're really flowing.
+I like what I'm seeing here. Confident driving.
+That's tidy. Really tidy.
+They're right on it today.
+That's a driver who knows exactly where they're going.
+You can see the commitment. Brilliant.
+If they keep that up, it's going to be a cracking time.
+That's proper pace. Proper pace.
+They've clearly done their homework on this stage.
+Very smooth. That's where the time comes from.
+That's lovely driving. Every apex clipped.
+They're in the zone, no question.
+Big commitment, and it's paying off.
+That's what I like to see. Attacking, but controlled.
+Lovely. Using every bit of the road.
+That's a confident driver, no hesitation at all.
+This could be a very good run.
+They look completely at home out there.
+That's quick. Seriously quick.
+Smooth hands, quick feet. Beautiful to watch.
+This is turning into something special.
+That's the kind of pace that wins dailies.
+They're absolutely flying today.
+Superb. Just superb.
+
+## colour_bad | colour | calm
+Not quite on it today, are they?
+Bit cautious, I think. They need to let it flow.
+That's a little ragged. Too many corrections.
+You can see they're not quite comfortable.
+They're losing a bit on the braking, I'd say.
+Maybe a bit too careful through there.
+Not the rhythm they'd want.
+They'll need to find something special to turn this around.
+Bit scrappy, that section.
+You can tell they're fighting the car a bit.
+Not the cleanest. Too much sideways.
+They'll want to find some confidence somewhere.
+That's not quite the line, is it?
+A bit tentative, that.
+Something isn't quite clicking.
+They might be saving it for the second half. Might be.
+A bit too much time on the brakes, I think.
+Not their best stage, perhaps.
+Too much wheelspin out of the slow corners.
+They need to commit a bit more to the fast stuff.
+It's just not flowing for them today.
+A little bit hesitant through the quick bits.
+Steady, but steady doesn't win dailies.
+That's a bit untidy. Still, plenty of stage left.
+Not the run they wanted, I don't think.
+
+## colour_launch | colour | normal
+Good start. You want to get into a rhythm early.
+The first few corners are all about settling down.
+Nice launch. Now don't overdrive the opening section.
+That's a clean getaway. Good.
+The first kilometre is always nervy. Settle in.
+They'll be finding the grip level in these first corners.
+A good start is half the battle. Well, a quarter of it.
+Lovely getaway. Now find that rhythm.
+Calm hands now. Plenty of stage to go.
+Off to a decent start. Let's see the first split.
+The adrenaline will be pumping now.
+Start smooth, finish fast. That's the theory.
+Good launch. The tyres need a corner or two to come in.
+Steady start. That's how you build a good run.
+That's a confident start. I like it.
+
+## colour_jump | colour | normal
+That's a lovely bit of air, but you've got to land it straight.
+The landing is the bit that matters.
+Beautifully balanced in the air. That's skill.
+The suspension will be feeling that.
+I love a good jump. The car must feel weightless.
+That's a crest you need to commit to completely.
+They kept it straight. That's the key.
+Nice and level in the air. Textbook.
+You can't hesitate on a jump like that.
+That's the kind of crest that tests your nerve.
+Lovely. Flat over the top, perfect landing.
+Every jump is a little leap of faith, isn't it?

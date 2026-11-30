@@ -1,0 +1,284 @@
+"""Records WATCH's built-in commentary (client/acr_daily/commentator.py) with Azure AI Speech: every line of
+tools/commentary/<lang>/*.txt said by its commentator's voice, one MP3 each, into client/acr_daily/commentary/<lang>/,
+with bank.json beside them (what the app reads: each line's event, voice, words, file and length).
+
+The user, 30 Nov 2026: "Work on the in-game built-in commentary (english first), just like in FIFA/ EA FC. Record as
+much variants of the commentary to be run ONLY IN THE WATCH MODE. Many many many lines, as long it's all in the free
+limit of Azure. British commentary."
+
+Azure's free tier (F0): 0.5 million characters a month for neural voices, 20 requests a minute. So:
+  - only lines not recorded yet are sent (a line's file is named by a hash of its voice, energy and words);
+  - every request's billable characters are logged by month in tools/commentary/usage.json, and a run that would take
+    the month past --budget (default 400,000: room left for the stream overlay's voice) stops before it starts;
+  - requests are spaced 3.2 s apart, and a 429 waits as Azure says.
+
+    python tools/commentary/record.py --dry-run          what would be recorded, and its characters
+    python tools/commentary/record.py --voices           the region's British voices (free)
+    python tools/commentary/record.py --sample DIR       a few lines in each candidate voice, to DIR (to choose)
+    python tools/commentary/record.py                    record what is missing, write bank.json
+
+The key: AZURE_SPEECH_KEY, else the file named by --key-file (default D:\\ACR-Daily\\AZURE_SPEECH_KEY.txt). Never
+printed."""
+import argparse
+import hashlib
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.request
+from xml.sax.saxutils import escape
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+OUT = os.path.join(ROOT, 'client', 'acr_daily', 'commentary')
+USAGE = os.path.join(HERE, 'usage.json')
+REGION = 'uksouth'
+FORMAT = 'audio-24khz-48kbitrate-mono-mp3'
+GAP_S = 3.2                       # F0: 20 requests a minute
+VOICES = {                        # the two in the booth
+    'lead': {'name': 'en-GB-RyanNeural', 'label': 'COMMENTARY'},
+    'colour': {'name': 'en-GB-ThomasNeural', 'label': 'ANALYSIS'},
+}
+# energy -> prosody: a commentator speeds up and lifts as it gets exciting
+ENERGY = {
+    'calm': None,
+    'normal': ('+4%', None),
+    'high': ('+9%', '+4%'),
+    'peak': ('+13%', '+8%'),
+}
+HEAD = re.compile(r'^##\s*(\w+)\s*\|\s*(lead|colour)\s*\|\s*(calm|normal|high|peak)\s*$')
+
+
+def parse(lang):
+    """-> [{'e', 'v', 'energy', 't'}] from tools/commentary/<lang>/*.txt, in file order. Raises ValueError."""
+    out, seen = [], set()
+    folder = os.path.join(HERE, lang)
+    for name in sorted(os.listdir(folder)):
+        if not name.endswith('.txt'):
+            continue
+        group = None
+        with open(os.path.join(folder, name), encoding='utf-8') as f:
+            for n, line in enumerate(f, 1):
+                line = line.strip()
+                if line.startswith('##'):
+                    m = HEAD.match(line)
+                    if not m:
+                        raise ValueError('%s:%d: bad group line %r' % (name, n, line))
+                    group = m.groups()
+                    continue
+                if not line or line.startswith('#'):
+                    continue
+                if group is None:
+                    raise ValueError('%s:%d: a line before any group' % (name, n))
+                key = (group[0], line.lower())
+                if key in seen:
+                    raise ValueError('%s:%d: said twice in %s: %r' % (name, n, group[0], line))
+                seen.add(key)
+                out.append({'e': group[0], 'v': group[1], 'energy': group[2], 't': line})
+    return out
+
+
+def line_id(x, voices):
+    h = hashlib.sha1(('%s|%s|%s' % (voices[x['v']]['name'], x['energy'], x['t'])).encode('utf-8')).hexdigest()
+    return h[:10]
+
+
+def ssml(voice, energy, text, lang='en-GB'):
+    body = escape(text)
+    p = ENERGY.get(energy)
+    if p:
+        attrs = ' '.join('%s="%s"' % (k, v) for k, v in (('rate', p[0]), ('pitch', p[1])) if v)
+        body = '<prosody %s>%s</prosody>' % (attrs, body)
+    return ('<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="%s"><voice name="%s">%s'
+            '</voice></speak>' % (lang, voice, body))
+
+
+def billable(doc):
+    """Azure bills the SSML's characters but its <speak> and <voice> tags: counted high (all the rest)."""
+    inner = re.sub(r'</?speak[^>]*>|</?voice[^>]*>', '', doc)
+    return len(inner)
+
+
+def mp3_ms(data):
+    """An MP3's length from its frames (MPEG 1/2/2.5 layer III)."""
+    rates = {3: (44100, 48000, 32000), 2: (22050, 24000, 16000), 0: (11025, 12000, 8000)}
+    br1 = (0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320)
+    br2 = (0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160)
+    i, samples, rate = 0, 0, 24000
+    if data[:3] == b'ID3' and len(data) > 10:
+        i = 10 + ((data[6] & 0x7f) << 21 | (data[7] & 0x7f) << 14 | (data[8] & 0x7f) << 7 | (data[9] & 0x7f))
+    while i + 4 <= len(data):
+        if data[i] != 0xFF or (data[i + 1] & 0xE0) != 0xE0:
+            i += 1
+            continue
+        ver, layer = (data[i + 1] >> 3) & 3, (data[i + 1] >> 1) & 3
+        bri, sri, pad = data[i + 2] >> 4, (data[i + 2] >> 2) & 3, (data[i + 2] >> 1) & 1
+        if ver == 1 or layer != 1 or bri in (0, 15) or sri == 3:
+            i += 1
+            continue
+        rate = rates[ver][sri]
+        if ver == 3:
+            size, n = 144000 * br1[bri] // rate + pad, 1152
+        else:
+            size, n = 72000 * br2[bri] // rate + pad, 576
+        samples += n
+        i += max(size, 4)
+    return round(samples * 1000.0 / rate)
+
+
+def load_usage():
+    try:
+        with open(USAGE, encoding='utf-8') as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def add_usage(chars):
+    u = load_usage()
+    m = time.strftime('%Y-%m')
+    u[m] = u.get(m, 0) + chars
+    with open(USAGE, 'w', encoding='utf-8') as f:
+        json.dump(u, f, indent=1, sort_keys=True)
+
+
+def key_of(path):
+    k = os.environ.get('AZURE_SPEECH_KEY', '').strip()
+    if not k and path and os.path.exists(path):
+        with open(path, encoding='utf-8-sig') as f:
+            k = f.read().strip()
+    if not k:
+        sys.exit('No Azure key: set AZURE_SPEECH_KEY or put it in %s' % path)
+    return k
+
+
+def synth(key, doc, tries=6):
+    req = urllib.request.Request('https://%s.tts.speech.microsoft.com/cognitiveservices/v1' % REGION,
+                                 data=doc.encode('utf-8'), method='POST',
+                                 headers={'Ocp-Apim-Subscription-Key': key, 'Content-Type': 'application/ssml+xml',
+                                          'X-Microsoft-OutputFormat': FORMAT, 'User-Agent': 'acr-daily-commentary'})
+    for k in range(tries):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code == 429 or e.code >= 500:
+                wait = float(e.headers.get('Retry-After') or 0) or 10.0 * (k + 1)
+                print('  Azure %d: waiting %.0f s' % (e.code, wait), flush=True)
+                time.sleep(wait)
+                continue
+            raise SystemExit('Azure said %d: %s' % (e.code, (e.read() or b'')[:300].decode('utf-8', 'replace')))
+        except OSError as e:
+            print('  network: %s, again in 10 s' % e, flush=True)
+            time.sleep(10)
+    raise SystemExit('Azure kept refusing: stopped (what was recorded is kept; run again later)')
+
+
+def write_bank(lang, lines, voices):
+    folder = os.path.join(OUT, lang)
+    keep = []
+    for x in lines:
+        f = '%s-%s.mp3' % (x['e'], line_id(x, voices))
+        p = os.path.join(folder, f)
+        if not os.path.exists(p):
+            continue
+        with open(p, 'rb') as fh:
+            ms = mp3_ms(fh.read())
+        keep.append({'id': line_id(x, voices), 'e': x['e'], 'v': x['v'], 't': x['t'], 'f': f, 'ms': ms})
+    bank = {'version': 1, 'lang': lang, 'voices': {k: {'label': v['label']} for k, v in voices.items()}, 'lines': keep}
+    with open(os.path.join(folder, 'bank.json'), 'w', encoding='utf-8') as f:
+        json.dump(bank, f, ensure_ascii=False, indent=0, separators=(',', ':'))
+    # files of lines no longer in the bank: gone
+    wanted = {x['f'] for x in keep} | {'bank.json'}
+    for name in os.listdir(folder):
+        if name not in wanted and name.endswith('.mp3'):
+            os.remove(os.path.join(folder, name))
+    return keep
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--lang', default='en')
+    ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--voices', action='store_true')
+    ap.add_argument('--sample', metavar='DIR')
+    ap.add_argument('--sample-voices', default='en-GB-RyanNeural,en-GB-ThomasNeural,en-GB-OliverNeural,'
+                                               'en-GB-AlfieNeural,en-GB-ElliotNeural,en-GB-EthanNeural,'
+                                               'en-GB-NoahNeural,en-GB-OllieMultilingualNeural')
+    ap.add_argument('--budget', type=int, default=400000, help='most characters this month, logged ones included')
+    ap.add_argument('--limit', type=int, default=0, help='record at most this many lines (0: all)')
+    ap.add_argument('--key-file', default=r'D:\ACR-Daily\AZURE_SPEECH_KEY.txt')
+    ap.add_argument('--lead')
+    ap.add_argument('--colour')
+    a = ap.parse_args()
+    voices = json.loads(json.dumps(VOICES))
+    if a.lead:
+        voices['lead']['name'] = a.lead
+    if a.colour:
+        voices['colour']['name'] = a.colour
+
+    if a.voices:
+        req = urllib.request.Request('https://%s.tts.speech.microsoft.com/cognitiveservices/voices/list' % REGION,
+                                     headers={'Ocp-Apim-Subscription-Key': key_of(a.key_file)})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            for v in json.load(r):
+                if v.get('Locale') == 'en-GB':
+                    print(v.get('ShortName'), v.get('Gender'), v.get('VoiceType'), v.get('StyleList') or '')
+        return
+
+    lines = parse(a.lang)
+    if a.sample:
+        os.makedirs(a.sample, exist_ok=True)
+        picks = [x for x in lines if x['e'] in ('split_fastest_big', 'stop', 'colour_chat', 'finish_fastest')]
+        picks = [next(x for x in picks if x['e'] == e) for e in ('split_fastest_big', 'stop', 'colour_chat', 'finish_fastest')]
+        docs = [(v, x, ssml(v, x['energy'], x['t'])) for v in a.sample_voices.split(',') for x in picks]
+        chars = sum(billable(d) for _v, _x, d in docs)
+        print('%d samples, %d characters' % (len(docs), chars))
+        if a.dry_run:
+            return
+        key = key_of(a.key_file)
+        for v, x, d in docs:
+            data = synth(key, d)
+            add_usage(billable(d))
+            with open(os.path.join(a.sample, '%s-%s.mp3' % (v, x['e'])), 'wb') as f:
+                f.write(data)
+            time.sleep(GAP_S)
+        print('samples in', a.sample)
+        return
+
+    folder = os.path.join(OUT, a.lang)
+    os.makedirs(folder, exist_ok=True)
+    todo = []
+    for x in lines:
+        f = '%s-%s.mp3' % (x['e'], line_id(x, voices))
+        if not os.path.exists(os.path.join(folder, f)):
+            todo.append((x, f, ssml(voices[x['v']]['name'], x['energy'], x['t'])))
+    if a.limit:
+        todo = todo[:a.limit]
+    chars = sum(billable(d) for _x, _f, d in todo)
+    month = load_usage().get(time.strftime('%Y-%m'), 0)
+    print('%d lines in the bank, %d to record: %d characters (this month so far: %d, budget %d); about %d min'
+          % (len(lines), len(todo), chars, month, a.budget, len(todo) * GAP_S / 60))
+    if a.dry_run:
+        return
+    if month + chars > a.budget:
+        sys.exit('Over the budget: nothing recorded. Use --limit, or wait for next month.')
+    key = key_of(a.key_file)
+    for n, (x, f, d) in enumerate(todo, 1):
+        t0 = time.monotonic()
+        data = synth(key, d)
+        add_usage(billable(d))
+        with open(os.path.join(folder, f), 'wb') as fh:
+            fh.write(data)
+        if n % 25 == 0 or n == len(todo):
+            print('  %d / %d' % (n, len(todo)), flush=True)
+            write_bank(a.lang, lines, voices)
+        time.sleep(max(0.0, GAP_S - (time.monotonic() - t0)))
+    keep = write_bank(a.lang, lines, voices)
+    print('bank.json: %d lines, %.1f min of speech' % (len(keep), sum(x['ms'] for x in keep) / 60000.0))
+
+
+if __name__ == '__main__':
+    main()

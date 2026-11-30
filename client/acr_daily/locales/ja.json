@@ -2224,5 +2224,14 @@
  "Shared. Its link: %s": "共有しました。リンク：%s",
  "Shared privately. Its code: %s (send it, or the file).": "非公開で共有しました。コード：%s（コードかファイルを送ってください）。",
  "A code is 10 letters and numbers.": "コードは英数字10文字です。",
- "Couldn't load its settings.": "設定を読み込めませんでした。"
+ "Couldn't load its settings.": "設定を読み込めませんでした。",
+ "COMMENTARY": "実況",
+ "ANALYSIS": "解説",
+ "VOICE ONLY": "音声のみ",
+ "Commentary": "実況",
+ "Commentators in WATCH": "WATCH の実況",
+ "Two British commentators call the stage while you watch (English).": "観戦中、イギリス人の実況と解説がステージを伝えます (英語)。",
+ "Words on screen": "字幕",
+ "What they say, at the bottom of the broadcast.": "話している内容を中継の下に表示します。",
+ "Volume": "音量"
 }

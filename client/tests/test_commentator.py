@@ -1,0 +1,271 @@
+"""WATCH's built-in commentary (commentator.py): what the car followed does -> events (Spotter), what is said and when
+(Booth: one line at a time, the important first, a cut of chat, the analyst after the lead), lines picked among those
+heard least lately, the recorded bank shipped as the recorder wrote it (the user, 30 Nov 2026: "in-game built-in
+commentary ... just like in FIFA/ EA FC ... ONLY IN THE WATCH MODE")."""
+import json
+import os
+import random
+import tempfile
+import unittest
+from types import SimpleNamespace
+
+from acr_daily import commentator as cm
+
+
+def bank_of(events):
+    b = cm.Bank('xx', folder=tempfile.mkdtemp())
+    for e in events:
+        voice = 'colour' if e.startswith(('colour_', 'pace_', 'intro_', 'surf_', 'wx_', 'tod_', 'car_')) else 'lead'
+        b.by_event[e] = [{'id': '%s%d' % (e, i), 'e': e, 'v': voice, 't': '%s line %d' % (e, i), 'f': '%s%d.mp3' % (e, i),
+                          'ms': 2000} for i in range(5)]
+    b.voices = {'lead': {'label': 'COMMENTARY'}, 'colour': {'label': 'ANALYSIS'}}
+    return b
+
+
+ALL = list(cm.PRIO) + [ev for v in cm.FOLLOW.values() for ev, _c in v] + \
+    ['filler_drive', 'colour_chat', 'colour_studio', 'colour_intro', 'colour_good', 'colour_bad', 'colour_finish',
+     'pace_p1', 'pace_podium', 'pace_top5', 'pace_top10', 'pace_back', 'loc_wales', 'loc_generic', 'surf_gravel',
+     'wx_rain', 'tod_night', 'car_groupb']
+
+
+class FakePlayer:
+    def __init__(self):
+        self.busy, self.played, self.stops = False, [], 0
+
+    def play(self, path, volume):
+        self.busy = True
+        self.played.append(os.path.basename(path))
+
+    def stop(self):
+        self.busy = False
+        self.stops += 1
+
+
+def car(**k):
+    s = {'id': 1, 'ids': [1], 'pre': False, 'standing': False, 'progress': 0.3, 'ms': 60000, 'gap': 1000,
+         'length': 10000.0, 'fin_ms': None, 'times': [300000, 310000], 'kmh': 100.0, 'dash_real': True,
+         'pose': (0.0, 0.0, 0.0, 0, 0, 0), 'vy': 0.0, 'splits': [], 'place_of': lambda g: 4}
+    s.update(k)
+    return s
+
+
+class Events(unittest.TestCase):
+    def test_splits(self):
+        self.assertEqual([cm.split_event(g) for g in (-2500, -300, 400, 2000, 5000, 12000, 30000)],
+                         ['split_fastest_big', 'split_fastest_small', 'split_close', 'split_down_small',
+                          'split_down_med', 'split_down_big', 'split_down_huge'])
+
+    def test_finishes(self):
+        board = [300000, 301500, 305000, 306000, 307000, 308000, 309000, 309500, 309800, 309900, 320000, 330000,
+                 340000, 350000, 360000, 370000, 380000, 390000, 400000, 410000]
+        self.assertEqual(cm.finish_event(299000, []), 'finish_first')
+        self.assertEqual(cm.finish_event(299000, board), 'finish_fastest')
+        self.assertEqual(cm.finish_event(300800, board), 'finish_close')
+        self.assertEqual(cm.finish_event(304000, board), 'finish_podium')
+        self.assertEqual(cm.finish_event(309850, board), 'finish_top10')
+        self.assertEqual(cm.finish_event(325000, board), 'finish_mid')
+        self.assertEqual(cm.finish_event(500000, board), 'finish_slow')
+
+    def test_the_stage_said(self):
+        ev = cm.scene_events({'track': 'Wales Hafren', 'surface': 'Gravel', 'weatherLabel': 'Light rain',
+                              'startSeconds': 22 * 3600, 'car': 'Lancia Delta S4'})
+        self.assertEqual(ev, ['loc_wales', 'surf_gravel', 'wx_rain', 'tod_night', 'car_groupb'])
+        self.assertEqual(cm.scene_events({})[0], 'loc_generic')
+        self.assertEqual(cm.car_event('Skoda Fabia RS Rally2'), 'car_rally2')
+        self.assertEqual(cm.car_event('Mini Cooper S 1275', 'H3'), 'car_classic')
+
+
+class Spotting(unittest.TestCase):
+    def setUp(self):
+        random.seed(1)
+        self.s = cm.Spotter()
+
+    def run_ticks(self, frames, t0=100.0, dt=0.1):
+        out = []
+        for i, f in enumerate(frames):
+            out += self.s.look(f, t0 + i * dt)
+        return out
+
+    def test_away_from_the_line(self):
+        out = self.run_ticks([car(pre=True, progress=0.0, ms=0)] * 3 + [car(progress=0.001, ms=100)])
+        self.assertIn('launch', out)
+
+    def test_a_stop_then_moving_again(self):
+        frames = [car(ms=60000 + i * 100, pose=(10.0, 0, 5.0, 0, 0, 0), kmh=0.0) for i in range(40)]
+        frames += [car(ms=64000 + i * 100, pose=(10.0 + i * 3, 0, 5.0, 0, 0, 0), kmh=40.0) for i in range(1, 5)]
+        out = self.run_ticks(frames)
+        self.assertEqual(out.count('stop'), 1)
+        self.assertIn('moving_again', out)
+
+    def test_no_stop_when_their_data_stalls(self):
+        """Their samples late (the play clock held at the newest): standing on screen, not a stop."""
+        frames = [car(ms=60000, pose=(10.0, 0, 5.0, 0, 0, 0), kmh=0.0) for _ in range(50)]
+        self.assertNotIn('stop', self.run_ticks(frames))
+
+    def test_put_back_on_the_road(self):
+        frames = [car(ms=60000 + i * 100, pose=(i * 2.0, 0, 0, 0, 0, 0)) for i in range(5)]
+        frames.append(car(ms=60500, pose=(60.0, 0, 30.0, 0, 0, 0)))
+        self.assertIn('reset', self.run_ticks(frames))
+
+    def test_a_hit(self):
+        frames = [car(ms=60000 + i * 100, kmh=120.0, pose=(i * 3.3, 0, 0, 0, 0, 0)) for i in range(5)]
+        frames.append(car(ms=60500, kmh=40.0, pose=(16.6, 0, 0, 0, 0, 0)))
+        self.assertIn('impact', self.run_ticks(frames))
+
+    def test_a_hit_not_from_a_guessed_speed(self):
+        frames = [car(ms=60000 + i * 100, kmh=120.0, dash_real=False, pose=(i * 3.3, 0, 0, 0, 0, 0)) for i in range(5)]
+        frames.append(car(ms=60500, kmh=40.0, dash_real=False, pose=(16.6, 0, 0, 0, 0, 0)))
+        self.assertNotIn('impact', self.run_ticks(frames))
+
+    def test_a_split_just_passed_and_not_one_missed(self):
+        sp = [{'ms': None, 'gap': None}, {'ms': None, 'gap': None}, {'ms': None, 'gap': None}]
+        first = [{'ms': 30000, 'gap': 200}, {'ms': None, 'gap': None}, {'ms': None, 'gap': None}]
+        later = [{'ms': 30000, 'gap': 200}, {'ms': 61000, 'gap': -900}, {'ms': None, 'gap': None}]
+        out = self.run_ticks([car(splits=first, ms=60000), car(splits=first, ms=61100), car(splits=later, ms=61200)])
+        self.assertEqual([e for e in out if e.startswith('split_')], ['split_fastest_small'])  # (the first: already passed)
+        self.assertTrue(sp)
+
+    def test_the_finish_when_the_car_on_screen_gets_there(self):
+        out = self.run_ticks([car(progress=0.97, ms=298000, fin_ms=299000), car(progress=0.99, ms=298900, fin_ms=299000)])
+        self.assertFalse([e for e in out if e.startswith('finish_')])
+        out = self.run_ticks([car(progress=1.0, ms=299000, fin_ms=299000)], t0=101.0)
+        self.assertEqual(out, ['finish_fastest'])
+        self.assertEqual(self.run_ticks([car(progress=1.0, ms=299000, fin_ms=299000)], t0=102.0), [])
+
+    def test_a_big_moment(self):
+        frames = [car(ms=60000 + i * 500, gap=1000 + (0 if i < 10 else 3500), pose=(i * 10.0, 0, 0, 0, 0, 0))
+                  for i in range(14)]
+        self.assertIn('big_moment', self.run_ticks(frames, dt=0.5))
+
+    def test_in_the_air(self):
+        vys = [2.0, 2.0, 1.0, -1.0, -3.0, -4.5]
+        frames = [car(ms=60000 + i * 100, vy=v, kmh=120.0, pose=(i * 3.3, 0, 0, 0, 0, 0)) for i, v in enumerate(vys)]
+        random.seed(3)
+        self.assertIn('jump', self.run_ticks(frames))
+
+    def test_another_driver_or_one_gone(self):
+        self.s.look(car(id=1, ids=[1, 2], progress=0.5), 100.0)
+        self.assertEqual(self.s.look(car(id=2, ids=[1, 2], progress=0.4), 100.1), ['switch_car'])
+        self.assertEqual(self.s.look(car(id=1, ids=[1, 2], progress=0.5), 100.2), ['switch_car'])
+        self.assertEqual(self.s.look(car(id=3, ids=[3], progress=0.2), 100.3), ['retired'])
+
+
+class Speaking(unittest.TestCase):
+    def setUp(self):
+        self.t = [1000.0]
+        self.player = FakePlayer()
+        self.hist = cm.History(os.path.join(tempfile.mkdtemp(), 'h.json'))
+        self.b = cm.Booth(bank_of(ALL), self.player, self.hist, clock=lambda: self.t[0], rnd=random.Random(5))
+        self.b.reset(('daily', 1, 0))
+        cm._welcomed_at = -1e9
+
+    def play_out(self):
+        """The line on now heard to its end."""
+        self.t[0] = self.b.now_line['until'] + 0.01
+        self.player.busy = False
+
+    def test_one_at_a_time_most_important_first(self):
+        now = self.t[0]
+        self.b.push('flat_out', now)
+        self.b.push('stop', now)
+        self.assertEqual(self.b.step(now, 80), 'stop')
+        self.assertIsNone(self.b.step(now + 0.5, 80))          # (still talking)
+        self.assertTrue(self.b.talking(now + 0.5))
+
+    def test_an_important_moment_cuts_chat_short(self):
+        now = self.t[0]
+        self.b.push('colour_chat', now, prio=1)
+        self.assertEqual(self.b.step(now, 80), 'colour_chat')
+        self.b.push('reset', now + 0.5)
+        self.assertEqual(self.b.step(now + 0.5, 80), 'reset')
+        self.assertEqual(self.player.stops, 1)
+
+    def test_but_not_another_important_one(self):
+        now = self.t[0]
+        self.b.push('split_close', now)
+        self.b.step(now, 80)
+        self.b.push('reset', now + 0.5)
+        self.assertIsNone(self.b.step(now + 0.5, 80))
+
+    def test_an_old_event_isnt_said(self):
+        now = self.t[0]
+        self.b.push('jump', now)
+        self.assertIsNone(self.b.step(now + 10.0, 80))
+
+    def test_the_analyst_after_the_lead(self):
+        self.b.rnd = SimpleNamespace(random=lambda: 0.0, choice=random.choice, uniform=random.uniform,
+                                     shuffle=random.shuffle)
+        now = self.t[0]
+        self.b.push('finish_fastest', now)
+        self.assertEqual(self.b.step(now, 80), 'finish_fastest')
+        self.play_out()
+        self.assertIsNone(self.b.step(self.t[0], 80))          # (a breath between them)
+        self.t[0] += 0.4
+        self.assertEqual(self.b.step(self.t[0], 80), 'colour_fastest')
+        self.assertEqual(self.b.caption(self.t[0])['label'], 'ANALYSIS')
+
+    def test_welcome_then_the_stage_then_quiet_chat(self):
+        view = {'tv': False, 'ch': {'track': 'Wales', 'surface': 'Gravel'}, 'car': None, 'studio': None}
+        said = []
+        for _ in range(900):                                    # (90 s)
+            self.b.look(view, self.t[0])
+            e = self.b.step(self.t[0], 80)
+            if e:
+                said.append(e)
+            self.t[0] += 0.1
+            if self.b.now_line and self.t[0] > self.b.now_line['until']:
+                self.player.busy = False
+        self.assertEqual(said[0], 'welcome')
+        self.assertIn('loc_wales', said)
+        self.assertTrue({'waiting', 'colour_chat'} & set(said))
+        # (welcomed once: the next WATCH soon after isn't)
+        self.b.reset(('daily', 2, 1))
+        self.b.look(view, self.t[0])
+        self.assertNotIn('welcome', [p['event'] for p in self.b.pending])
+
+    def test_lines_come_back_only_after_the_others(self):
+        lines = [{'id': str(i)} for i in range(10)]
+        h = cm.History(os.path.join(tempfile.mkdtemp(), 'h.json'))
+        rnd = random.Random(2)
+        heard = []
+        for k in range(10):
+            x = cm.pick(lines, h, rnd)
+            h.heard(x['id'], now=k + 1)
+            heard.append(x['id'])
+        self.assertEqual(len(set(heard[:6])), 6)
+        h.save(force=True)
+        with open(h.path, encoding='utf-8') as f:
+            self.assertEqual(len(json.load(f)), len(set(heard)))
+
+
+class Settings(unittest.TestCase):
+    def test_defaults_and_the_menu(self):
+        self.assertEqual(cm.opts({}), {'on': True, 'text': True, 'volume': 80})
+        from acr_daily.watch import Watch
+        app = SimpleNamespace(s={}, save_settings=lambda: None)
+        w = Watch(app)
+        w.start('daily', 1)
+        w.menu = list(w.menu_lines()).index('commentary')
+        self.assertEqual(w.commentary_mode(), 'on')
+        w.key('right')
+        self.assertEqual((w.commentary_mode(), app.s['commentary']), ('voice', {'on': True, 'text': False}))
+        w.key('right')
+        self.assertEqual(w.commentary_mode(), 'off')
+        self.assertIsNone(cm.caption(app))
+
+
+class TheBank(unittest.TestCase):
+    def test_shipped_bank_matches_its_files(self):
+        b = cm.Bank('en')
+        if not b:
+            self.skipTest('not recorded yet')
+        for lines in b.by_event.values():
+            for x in lines:
+                self.assertTrue(os.path.exists(b.path(x)), x['f'])
+                self.assertGreater(x['ms'], 300, x['f'])
+        for ev in ('welcome', 'stop', 'finish_fastest', 'split_close', 'filler_drive', 'colour_chat'):
+            self.assertTrue(b.has(ev), ev)
+
+
+if __name__ == '__main__':
+    unittest.main()

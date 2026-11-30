@@ -156,6 +156,10 @@ class Keys(unittest.TestCase):
         w.key('down')                            # splits
         w.key('right')
         self.assertFalse(w.splits)
+        w.key('down')                            # commentary (commentator.py)
+        w.app.s = {}
+        w.key('left')
+        self.assertEqual(w.commentary_mode(), 'off')
         w.key('down')                            # (round to the first line)
         self.assertEqual(w.menu, 0)
         w.key('back')

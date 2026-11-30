@@ -1,0 +1,84 @@
+# ACR DAILY in-game commentary, English (British). One line per line; "## event | voice | energy" starts a group.
+# voice: lead (play-by-play) or colour (the analyst beside them). energy: calm, normal, high, peak.
+# No driver names and no he/she: the lines must fit anyone. Written for WATCH only.
+
+## welcome | lead | high
+Hello and welcome to ACR Daily, where the stopwatch never lies!
+Good to have you with us. Welcome to ACR Daily, and what a stage we've got for you.
+Welcome, welcome, welcome! This is ACR Daily, and the stage is open.
+Hello everyone, and welcome along to today's daily. Buckle up!
+Welcome to ACR Daily. One stage, one run, and absolutely nowhere to hide.
+Good evening, good morning, good whatever-time-it-is where you are. Welcome to ACR Daily!
+Hello and welcome. It's daily time, and the drivers are lining up.
+Welcome to the coverage. Today's stage is set, and the clock is waiting.
+Welcome to ACR Daily! Pull up a chair, this could get lively.
+And a very warm welcome to ACR Daily. Let's go rallying!
+Hello there, and welcome to another day of flat-out rallying here on ACR Daily.
+Welcome back to ACR Daily. Same rules as ever: one run, make it count.
+Hello and welcome! Grab a cuppa, because the daily is under way.
+Welcome to ACR Daily, the one stage everybody's talking about today.
+Hello, and welcome to the stage. It's going to be a cracker, I can feel it.
+Welcome to ACR Daily coverage. Helmets on, belts tight, here we go.
+Good to see you. Welcome to ACR Daily, where heroes are made and hedges are rearranged.
+Welcome along! Today's daily is open, and the times are already rolling in.
+Hello and welcome to ACR Daily. Somewhere out there, a stopwatch is getting very nervous.
+Welcome to the broadcast. Big stage, big speeds, and hopefully not too many big moments.
+Hello everybody, and welcome to ACR Daily. Let's see who's brave today.
+Welcome to ACR Daily! The road is closed, the marshals are ready, and so are we.
+Hello, hello! Welcome to the daily. It's going to be a busy one.
+Welcome to ACR Daily. One shot at glory, and plenty of trees waiting to judge.
+Good to have your company. Welcome to ACR Daily, live from the stage.
+Welcome to ACR Daily, and what a place to go rallying today.
+Hello and welcome. Today's stage is a proper test, so let's see who passes it.
+Welcome to the stage, everyone. Let's get straight into the action.
+Welcome to ACR Daily. Not much time for chat, there's rallying to be done!
+Hello and welcome to today's daily, where every tenth counts and every mistake costs.
+Welcome! You join us at the stage, and the atmosphere is electric.
+Hello, and welcome to ACR Daily. Lovely day for it. Well, lovely day for somebody.
+Welcome to the coverage, everybody. Let's see what the drivers have got.
+Good to have you along. This is ACR Daily, and the stage is ready to bite.
+Welcome to ACR Daily, the daily dose of sideways that you didn't know you needed.
+Hello and welcome to the daily. Reputations are on the line, as always.
+Welcome to ACR Daily. One stage, one run, one leaderboard. Simple. Brutal. Brilliant.
+Hello everyone, welcome to the broadcast. The clock is ticking, quite literally.
+Welcome to ACR Daily. Pin your ears back, this is going to be quick.
+Hello and welcome to the stage. Let's find out who woke up fast today.
+
+## welcome_tv | lead | high
+Welcome to ACR Daily TV, your non-stop window on the dailies.
+Hello and welcome to ACR Daily TV. We'll follow the action wherever it happens.
+This is ACR Daily TV. If somebody's driving, we'll be there.
+Welcome to ACR Daily TV! Sit back, we'll do the driving. Well, they will.
+Hello and welcome to the TV coverage. We'll hop between the dailies so you don't miss a thing.
+Welcome to ACR Daily TV, round-the-clock rallying, wherever the action is.
+Good to have you with us on ACR Daily TV. The director's got the remote, so relax.
+Welcome to ACR Daily TV. Wherever there's a car on a stage, that's where we'll be.
+Hello and welcome to ACR Daily TV. Kettle on, feet up, let's watch some rallying.
+This is ACR Daily TV, and we are on air. Let's find some action.
+Welcome along to ACR Daily TV. Every daily, every driver, every big moment.
+Hello, and welcome to the channel. ACR Daily TV, where the stages never sleep.
+Welcome to ACR Daily TV. We'll pick the best of the action, you just enjoy it.
+ACR Daily TV is on air. Let's go and find somebody driving flat out.
+Welcome to ACR Daily TV. Grab the snacks, this could run and run.
+
+## intro_followup | colour | normal
+Lovely to be here. I've had a look at this stage, and it's a proper test.
+Thanks. I've been looking forward to this one all day, honestly.
+Good to be here. I reckon we'll see a few brave runs, and a few very short ones.
+Pleasure as always. The key today? Keep it on the road. Sounds simple, isn't.
+Thanks very much. If I had one bit of advice for the drivers, it'd be: don't be a hero in the first kilometre.
+Great to be with you. There's time to be found out there, but there's time to be lost too.
+Cheers. I walked this stage in my head last night. Didn't sleep much.
+Delighted to be here. Whoever gets the rhythm early will be hard to beat.
+Thanks. I'll be honest, I wouldn't fancy this one myself.
+Good to be here. It's one run, so nerves will play a big part.
+Lovely. You can't win the daily in the first corner, but you can certainly lose it.
+Thanks for having me. Watch the braking points, that's where it'll be won.
+Happy to be here. I've got my notepad, my stopwatch and a very strong coffee.
+Thank you. This is the kind of stage that rewards the patient and punishes the greedy.
+Good to be here. It's all about commitment today, and a bit of luck never hurts.
+Thanks. Every time I see this stage I get sweaty palms, and I'm only watching.
+Cheers. One run, no second chances. That's what makes the daily so special.
+Great to be here. The times so far tell us it's tricky, but there's more to come.
+Thanks very much. I've got a feeling somebody special is going to turn up today.
+Delighted. Let's hope the drivers have done their homework, because the stage certainly has.

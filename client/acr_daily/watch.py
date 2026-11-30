@@ -34,7 +34,9 @@ GRACE_S = 15.0                    # a driver just heard: the website's list may 
 LIST_STALE_S = 60.0               # the website's live list older than this is not known (in_event: the relay's room alone)
 AUTO_DRIVER_S = 40.0              # AUTO driver: another driver at most this often
 # the spectator menu's lines (Up / Down between them, Left / Right change them, Select / Back close it)
-MENU = ('driver', 'camera', 'auto_driver', 'graphics', 'splits')
+MENU = ('driver', 'camera', 'auto_driver', 'graphics', 'splits', 'commentary')
+# the commentators (commentator.py): voice and words, voice only, off (SETTINGS > Commentary keeps the same)
+COMMENTARY = ('on', 'voice', 'off')
 REPLAY_MENU = ('play', 'speed', 'camera', 'graphics', 'splits')   # (a REPLAY watched: replayplay.py)
 
 
@@ -347,8 +349,8 @@ class Watch:
         now = time.monotonic()
         # (the stream's commentator talking about the car on screen: the cut waits for the line's end,
         # broadcastfeed.talking; a car gone from the stage is still left at once, below)
-        from . import broadcastfeed
-        hold = broadcastfeed.talking(now)
+        from . import broadcastfeed, commentator
+        hold = broadcastfeed.talking(now) or commentator.talking(now)    # (and WATCH's own commentators)
         if self.auto_driver and ds and now - self._auto_at >= AUTO_DRIVER_S and not hold:
             self._auto_at = now
             best = None
@@ -498,9 +500,23 @@ class Watch:
                 self.graphics = GRAPHICS[(GRAPHICS.index(self.graphics) + d) % len(GRAPHICS)]
             elif line == 'splits':
                 self.splits = not self.splits
+            elif line == 'commentary':
+                now = COMMENTARY[(COMMENTARY.index(self.commentary_mode()) + d) % len(COMMENTARY)]
+                s = getattr(self.app, 's', None)
+                if isinstance(s, dict):
+                    c = s.setdefault('commentary', {})
+                    c['on'], c['text'] = now != 'off', now == 'on'
+                    if hasattr(self.app, 'save_settings'):
+                        self.app.save_settings()
         else:
             return False
         return True
+
+    def commentary_mode(self):
+        """The commentators as the spectator menu says them: 'on' (voice and words), 'voice' or 'off'."""
+        from .commentator import opts
+        o = opts(getattr(self.app, 's', {}))
+        return 'off' if not o['on'] else 'on' if o['text'] else 'voice'
 
     def menu_lines(self):
         """The spectator menu's lines: a REPLAY's (play / pause, its speed) or WATCH's."""

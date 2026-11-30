@@ -136,8 +136,7 @@ def tick(ig, now=None):
     t['empty_at'] = t.get('empty_at') or now
     if now - t['empty_at'] < EMPTY_S:
         return
-    from . import broadcastfeed
-    if broadcastfeed.talking(now):
+    if _talking(now):
         return                                   # (the commentator mid-line on the studio's page: the move after it)
     other = pick(a, but=t['slot'])
     if other is None:
@@ -163,12 +162,11 @@ def _someone_here(a, w, slot, now):
 def _move_on(ig, t, mv, now):
     a = ig.app
     if mv['phase'] == 'notice':
-        from . import broadcastfeed
         w = getattr(a, 'watch', None)
         if w is not None and w.on and _someone_here(a, w, t['slot'], now):
             t['move'], t['empty_at'] = None, None   # (drivers here after all, a start meanwhile: stay)
             return
-        if now - mv['at'] < NOTICE_S or broadcastfeed.talking(now):
+        if now - mv['at'] < NOTICE_S or _talking(now):
             return                               # (the notice held while the commentator says where we go)
         if not driving(a, mv['to']):             # (gone meanwhile: stay)
             t['move'], t['empty_at'] = None, now
@@ -192,6 +190,12 @@ def _move_on(ig, t, mv, now):
         t['slot'], t['move'], t['empty_at'] = to, None, None
         t.pop('setup', None)
         _watch(ig, to, now)
+
+
+def _talking(now):
+    """A commentator mid-line: the stream overlay's voice (broadcastfeed) or WATCH's own (commentator.py)."""
+    from . import broadcastfeed, commentator
+    return broadcastfeed.talking(now) or commentator.talking(now)
 
 
 def _in_menus(a):

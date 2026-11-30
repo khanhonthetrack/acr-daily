@@ -1,0 +1,251 @@
+# Where, on what, in what: said once after the welcome (the rally, the surface, the weather and time of day, the car).
+
+## loc_montecarlo | lead | normal
+We're in the mountains above Monte Carlo today, and these roads have seen some legends.
+Monte Carlo! Hairpins, drops, and not a lot of room for error.
+The Monte. Narrow roads, sheer drops and corners that never seem to end.
+Welcome to the Alpes-Maritimes. The Monte Carlo stages are the stuff of rally folklore.
+It's Monte Carlo today. Glamour on the harbour, terror in the mountains.
+These are famous roads above Monaco. Twisty, technical, and utterly unforgiving.
+Monte Carlo, the oldest trick in the rally book. Tight, twisty and very, very quick.
+The Col de Turini country. If these walls could talk, they'd scream.
+Monte Carlo it is. One mistake here and you're admiring the view from a long way down.
+High in the hills above Monaco. Every hairpin is a chance to gain, or a chance to look silly.
+The Monte today. The barriers are close, the drops are deep, and the clock is merciless.
+We're in Monte Carlo territory, and this is where precision beats bravado.
+
+## loc_sweden | lead | normal
+Sweden! Snow banks, frozen gravel and speeds you wouldn't believe.
+It's Sweden today. Lean on the snow banks, just don't lean too hard.
+Welcome to the frozen forests of Sweden. Proper winter rallying.
+Sweden, where the snow banks are your friend right up until they aren't.
+We're in Sweden. Studded tyres, frosty air and flat out through the trees.
+The Swedish forests today. It's quick, it's cold, and it's absolutely gorgeous.
+Sweden! Grip is a rumour out here. The brave will fly.
+Swedish stages today. Long fast sweepers, and snow banks waiting to swallow the greedy.
+Welcome to Sweden, one of the fastest rallies there is. Blink and you'll miss it.
+It's Sweden. Car control is everything, and the snow banks keep score.
+
+## loc_wales | lead | normal
+Wales! Forests, mud and the finest gravel roads in the world.
+Welcome to the Welsh forests. Classic British rallying, and probably a bit damp.
+It's Wales today. Fast, flowing, and the trees are very close indeed.
+We're in Wales. These stages are a rite of passage for any rally driver.
+Proper British rallying today in the forests of Wales. You can almost smell the pine.
+The Welsh forests. Narrow, quick and slippery. Lovely stuff.
+Wales! Famous roads, famously tricky. The crests here are blind and the trees are patient.
+Welcome to Wales, where the gravel is loose and the commitment has to be total.
+It's the forests of mid-Wales, and every corner looks like the last one, until it isn't.
+Welsh stages today. If it isn't raining, it's about to.
+
+## loc_greece | lead | normal
+Greece! Rocks, heat and dust. The Acropolis of rallying.
+Welcome to Greece. These rough mountain roads will find any weakness.
+It's Greece today. Rocky, rough and relentless. Car breakers, these stages.
+We're in the Greek mountains. Heat, stones and some spectacular scenery.
+Greece, where the rocks are sharp and the roads are rough. Treat the car kindly.
+The Greek stages today. Slow, rocky sections, then flat-out blasts along the ridges.
+Welcome to Greece. It's a proper test of car and driver, and probably the tyres as well.
+Greek gravel today. Dusty, rocky and gloriously old-school.
+It's Greece. Look after the car, because the rocks won't.
+The mountains of Greece. Hot, hard and brutally beautiful.
+
+## loc_alsace | lead | normal
+Alsace today! Vineyards, villages and grippy tarmac.
+Welcome to Alsace. Tight lanes, quick sweepers and a few nasty kerbs.
+It's the Alsace region of France. Tarmac rallying at its most technical.
+We're in Alsace. Lovely countryside, very little room. Hit a kerb and you're done.
+The Alsace stages. Narrow roads through the forests and vineyards, absolutely ace.
+Welcome to Alsace, where precision is everything and the hedges are unforgiving.
+It's Alsace today. You'll need good brakes, good nerves and a good memory.
+Tarmac in Alsace today. Cut a corner here and the dirt comes with you.
+Welcome to the Vosges, in Alsace. Fast, twisty and absolutely spellbinding.
+Alsace it is. Think of it as a very fast tour of the French countryside.
+
+## loc_london | lead | high
+London! Rallying through the streets of the capital. Who'd have thought it?
+We're in London today. Past the landmarks at a ridiculous speed.
+It's London! Barriers, kerbs and a few rather famous buildings.
+Welcome to the city. Rally London, where the sightseeing is very, very quick.
+London today! Mind the gap. Actually, mind the barriers.
+Rallying in the heart of London. The tourists have never seen anything like it.
+It's London, and the streets are closed for some very fast traffic.
+A city stage in London today. Tight corners, big walls and no room at all.
+
+## loc_portugal | lead | normal
+Portugal! Lousã, the forests and the hills. Rally heartland.
+Welcome to Portugal. These hills have hosted some of the greatest rallying ever.
+It's Lousã today, in Portugal. Fast, twisty, and the crowds would love this.
+We're in the Portuguese hills. Proper rally country.
+Lousã in Portugal. Narrow roads, steep drops and a lot of history.
+Portugal today! These stages are the stuff of rally legend.
+
+## loc_generic | lead | normal
+What a place to go rallying. Let's see how the drivers get on.
+A cracking stage today. Fast, technical and full of surprises.
+This stage has a bit of everything. Quick bits, slow bits, and scary bits.
+A proper rally stage today. There's no hiding on these roads.
+This is a stage that rewards rhythm. Get into the flow and it's magic.
+Today's stage looks innocent on the map. Trust me, it isn't.
+A lovely stage for the daily. Short enough to attack, long enough to go wrong.
+It's a demanding stage today. The drivers will need every bit of concentration.
+
+## surf_gravel | colour | normal
+It's gravel today, so the grip changes all the time. Read the road.
+Loose gravel out there. The first cars sweep it clean, but it's still slippery.
+Gravel, so expect plenty of sideways action. Just not too much sideways.
+On the gravel you've got to be patient with the throttle. Spin the wheels and you go nowhere.
+Gravel stages are all about flow. Get the car rotating early and carry the speed.
+It's gravel. The car moves around underneath you all the time, so stay relaxed.
+Loose surface today. Braking points come earlier than you'd think.
+Gravel, ruts and stones. Keep it out of the ditches and you'll be fine.
+On gravel, the line is everything. Find the clean bit and stay on it.
+It's a gravel day. You can slide it, but every slide costs a little bit of time.
+Gravel rallying. Proper old-school. Throw it in, catch it, go again.
+On the loose today. Commitment yes, but not stupidity.
+
+## surf_tarmac | colour | normal
+It's tarmac, so the speeds are high and the margins are tiny.
+Tarmac today. Grip, grip and more grip, until suddenly there isn't any.
+On asphalt it's all about precision. Hit your apex every time.
+Tarmac stages punish small errors. A wheel off the line and you're in the scenery.
+It's tarmac. Watch for the gravel pulled onto the road by corner cutters.
+On tarmac, the braking zones are where the time is. Late and hard, but not too late.
+Asphalt today, so it's circuit-style precision in a very narrow space.
+On tarmac the car feels glued to the road. That's exactly when it bites.
+Tarmac rallying. Clean lines, big speeds, and very solid walls.
+It's a sealed surface today. Lovely grip, but those kerbs will launch you.
+On tarmac every tenth counts. You can't hide a mistake here.
+Tarmac. Brave on the brakes, smooth on the steering. Simple to say.
+
+## surf_snow | colour | normal
+Snow and ice today. Studs on, and hold on.
+It's a snow stage. Use the banks, but don't trust them.
+On snow you're always sliding a little bit. The trick is sliding in the right direction.
+Snow today. Grip comes and goes, so the drivers will need soft hands.
+Ice and snow. One wrong input and you're a passenger.
+It's winter rallying. Lovely to watch, terrifying to drive.
+On the snow the car's moving all the time. Stay calm and keep it pointed forward.
+Snow stages are all about momentum. Lose it and you'll never get it back.
+It's snowy out there. Brake early, turn early, and pray a little.
+Snow. The most beautiful surface in rallying, and the most treacherous.
+On snow the snow banks catch you, until one of them doesn't let go.
+Snow stage today. Commitment is everything. Hesitate and you're in a drift.
+
+## wx_rain | colour | normal
+It's wet out there. Grip will be at a premium.
+Rain today, so the drivers will need to be careful. Aquaplaning is a real risk.
+It's raining. Visibility down, grip down, nerves up.
+Wet roads today. Everything happens a little more slowly, and a lot more suddenly.
+The rain makes this a lottery. Some drivers love it, most hate it.
+In the wet, smoothness is everything. Any sudden input and you're off.
+Rain on the stage today. The brave will gain time, and the reckless will lose a lot more.
+Wet weather. The braking points come much earlier, and so do the mistakes.
+
+## wx_fog | colour | normal
+Fog today. The co-driver's notes will be worth their weight in gold.
+It's foggy out there. You can't see the corners, so you have to trust the notes.
+Fog on the stage. Driving into a white wall at a hundred miles an hour. Lovely.
+Thick fog today. This is where the brave and the blind get very close together.
+It's murky. Visibility is poor, so trust and commitment are everything.
+Fog. You'll hear the corners before you see them.
+
+## wx_snow | colour | normal
+It's snowing on the stage. Grip will change every single kilometre.
+Falling snow today. Visibility down and the road getting whiter by the minute.
+Snow coming down out there. Beautiful to look at, hard work behind the wheel.
+It's snowing. Drivers will need to be patient, very patient.
+Falling snow today. The road you see now won't be the road you find later.
+It's snowing. Proper winter conditions. I love it, but I'm not driving.
+
+## wx_clear | colour | normal
+Clear skies today. Perfect conditions, so no excuses.
+Lovely weather for it. Dry and clear, the drivers can really push.
+Clear conditions out there. The grip's good, so the times will be quick.
+Beautiful conditions today. If you're slow, you can't blame the weather.
+Clear and dry. This is a day for absolute commitment.
+Perfect weather. The road's in great shape, so it's down to the drivers now.
+
+## wx_cloud | colour | normal
+A bit grey and overcast today, but the road should be consistent.
+Cloudy skies over the stage. Good conditions, nothing too dramatic.
+Overcast out there. Not pretty, but perfectly decent for flat-out driving.
+Grey skies, but a dry road. The drivers won't complain.
+Bit of cloud about. Light can be a little flat, so the crests are tricky to read.
+Overcast today. Good grip, good conditions, so we'll see some quick times.
+
+## tod_night | colour | normal
+It's a night stage. The lights are on, and the corners come at you out of the darkness.
+Night rallying! Nothing like it. The world shrinks to the beam of the headlights.
+In the dark you can't see the scenery, which is probably a good thing.
+A night stage today. The co-driver's voice becomes your eyes.
+Night time on the stage. Everything feels faster in the dark, because it is.
+It's dark out there. Judge the speed wrong into a corner and you won't see the exit.
+
+## tod_dusk | colour | normal
+It's dusk out there. That fading light makes everything harder to read.
+Golden hour on the stage, but that low sun can blind the drivers.
+The light's going. Dusk is the trickiest time to judge distances.
+Late in the day, the shadows are long. Gorgeous, but tricky.
+Evening light today. Watch out for the sun dipping in and out of the trees.
+It's twilight. Not quite day, not quite night, and not quite easy.
+
+## tod_morning | colour | normal
+An early start today. Cold tyres, cold road, warm hearts.
+Morning on the stage. The road may be a bit damp from the dew.
+Early in the day, so the grip might be low until things warm up.
+Morning rallying. There's nothing like it. Fresh air and full throttle.
+First thing in the morning. Hope everybody's had their breakfast.
+Bright and early on the stage. Low sun to deal with as well.
+
+## car_groupb | colour | high
+Group B machinery today. Monsters. Absolute monsters.
+A Group B car! Four-wheel drive, huge power, and almost no restraint.
+The Group B era, the wildest cars rallying ever saw. Brave pilots only.
+Group B power today. These cars spit flames and break hearts.
+Hold on tight, it's Group B. Power everywhere, grip nowhere.
+Group B! The cars that made rallying legendary, and a little bit terrifying.
+A Group B car. Turbo lag, then a punch like a freight train.
+These Group B machines are brutal. Respect the car, or it'll bite.
+
+## car_wrc | colour | normal
+World Rally Cars today. Grippy, quick, and with active everything.
+A WRC car. Sophisticated, fast and very forgiving, until it isn't.
+World Rally Car machinery today. These things corner like they're on rails.
+The WRC era. Turbo, four-wheel drive and huge aero. Very fast indeed.
+These World Rally Cars are something else. The grip is astonishing.
+A proper World Rally Car. Brave drivers can carry ridiculous speed in these.
+
+## car_rally2 | colour | normal
+Rally2 today. Modern, balanced and very quick. The workhorse of rallying.
+A Rally2 car. Not the most powerful, but beautifully balanced.
+Rally2 machinery. In these cars it's all about carrying corner speed.
+The Rally2 class, where the best young drivers prove themselves.
+A Rally2 car. Lovely to drive, but you have to be precise to be quick.
+These Rally2 cars are fantastic. Four-wheel drive, sequential gearbox, pure fun.
+
+## car_rally4 | colour | normal
+Front-wheel drive today, in a Rally4. Momentum is everything.
+A Rally4 car. Low power, so you can't afford to scrub any speed.
+Rally4 machinery. Front-wheel drive, left-foot braking and lots of commitment.
+These Rally4 cars reward smooth driving. Every bit of speed is precious.
+A Rally4 today. Small, nimble and a whole lot of fun.
+Rally4. You've got to keep it flat everywhere, there's no power to bail you out.
+
+## car_groupa | colour | normal
+Group A machinery today. The classic era of four-wheel drive rallying.
+A Group A car. These are the legends of the nineties.
+Group A, proper rally heroes. Turbo, four-wheel drive and a lot of character.
+The Group A era. Boxy, boosty, beautiful.
+These Group A cars are icons. Fast, raw and very, very loud.
+A Group A car today. If you grew up in the nineties, this is the dream.
+
+## car_classic | colour | normal
+A classic today. No driver aids, no fancy tricks. Pure driving.
+Old-school machinery. Rear-wheel drive and plenty of opposite lock.
+A historic car today. Low grip, low power, high skill.
+These classics are tricky. You've got to drive them with your fingertips.
+A proper old classic. Beautiful to watch, very hard to drive fast.
+Historic rallying today. These cars dance on the road. Gorgeous.
+Classic machinery. You don't drive these, you persuade them.
+A historic rally car. The skill it takes to go quickly in one of these is enormous.

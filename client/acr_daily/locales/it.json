@@ -2273,5 +2273,14 @@
  "Shared. Its link: %s": "Condiviso. Il link: %s",
  "Shared privately. Its code: %s (send it, or the file).": "Condiviso in privato. Il codice: %s (invialo, o il file).",
  "A code is 10 letters and numbers.": "Un codice è di 10 lettere e numeri.",
- "Couldn't load its settings.": "Impossibile caricare le sue impostazioni."
+ "Couldn't load its settings.": "Impossibile caricare le sue impostazioni.",
+ "COMMENTARY": "TELECRONACA",
+ "ANALYSIS": "ANALISI",
+ "VOICE ONLY": "SOLO VOCE",
+ "Commentary": "Telecronaca",
+ "Commentators in WATCH": "Telecronisti in WATCH",
+ "Two British commentators call the stage while you watch (English).": "Due telecronisti britannici raccontano la prova mentre guardi (in inglese).",
+ "Words on screen": "Testo a schermo",
+ "What they say, at the bottom of the broadcast.": "Quello che dicono, in fondo alla diretta.",
+ "Volume": "Volume"
 }

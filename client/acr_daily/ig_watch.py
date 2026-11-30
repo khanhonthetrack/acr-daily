@@ -494,6 +494,8 @@ def _menu(w, fol):
         'auto_driver': (_('AUTO DRIVER'), _('ON') if w.auto_driver else _('OFF')),
         'graphics': (_('GRAPHICS'), watch_mod.GRAPHICS_NAMES.get(w.graphics, w.graphics.upper())),
         'splits': (_('SPLITS'), _('ON') if w.splits else _('OFF')),
+        'commentary': (_('COMMENTARY'), {'on': _('ON'), 'voice': _('VOICE ONLY'), 'off': _('OFF')}.get(
+            w.commentary_mode() if hasattr(w, 'commentary_mode') else 'on')),
     }
     rp = getattr(w, 'replay', None)
     if rp is not None:                                   # (a REPLAY: replayplay.py)
@@ -1048,9 +1050,30 @@ def _tell_screen(a, w, screen):
         broadcastfeed.set_screen(screen)
 
 
+CAPTION_W = 520                    # the commentators' words, bottom left above the ACR DAILY mark
+
+
+def _caption(a, now=None):
+    """The line a commentator is saying (commentator.py), as a TV lower third in the broadcast's look: a small
+    speaking mark (red for the lead, white for the analyst), their role, the words. None: nobody talking, or SETTINGS >
+    Commentary's words off."""
+    from . import commentator
+    c = commentator.caption(a, now)
+    if not c or not c.get('text'):
+        return None
+    colour = RED if c.get('voice') == 'lead' else WHITE
+    bars = row(*[size(box(None, bg=colour), w=4, h=h, va='b', pad=[0 if i == 0 else 3, 0, 0, 0])
+                 for i, h in enumerate((9, 16, 11))], va='c')
+    label = {'COMMENTARY': _('COMMENTARY'), 'ANALYSIS': _('ANALYSIS')}.get(c.get('label'), c.get('label') or '')
+    head = row(bars, sp(10), txt(label, 12, 'bold', SOFT, sp=160, va='c'))
+    return size(box(row(size(box(None, bg=colour), w=4, h=40, va='t'), sp(14),
+                        col(head, txt(c['text'], 19, 'semi', WHITE, wrap=True, pad=[0, 6, 0, 0]), fill=1), va='t'),
+                    bg=NAVY, a=NA, p=[0, 10, 18, 12], r=4), w=CAPTION_W)
+
+
 def _talking():
-    from . import broadcastfeed
-    return broadcastfeed.talking()
+    from . import broadcastfeed, commentator
+    return broadcastfeed.talking() or commentator.talking()
 
 
 LOG_EVERY_S = 5.0
@@ -1207,7 +1230,8 @@ def overlay(ig):
     if menu is None and not w.copilot():
         hint = txt(_('LEFT / RIGHT: replay 10 s  ·  ENTER: menu') if getattr(w, 'replay', None) is not None else
                    _('LEFT / RIGHT: driver  ·  UP / DOWN: camera  ·  ENTER: menu'), 12, 'semi', SOFT, pad=[0, 6, 0, 0])
-    corner = col(menu, sp(h=14) if menu else None, mark, hint, va='b')
+    cap = _caption(a, now) if menu is None else None     # (the commentators' words: not over the spectator menu)
+    corner = col(menu, sp(h=14) if menu else None, cap, sp(h=12) if cap else None, mark, hint, va='b')
     if fol is not None:
         dash = w and fol.dash_at(now)
         car_id = (w.ch() or {}).get('carId')
