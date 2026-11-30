@@ -239,12 +239,15 @@ def main():
         if a.dry_run:
             return
         key = key_of(a.key_file)
+        per_voice = {}
         for v, x, d in docs:
             data = synth(key, d)
             add_usage(billable(d))
-            with open(os.path.join(a.sample, '%s-%s.mp3' % (v, x['e'])), 'wb') as f:
-                f.write(data)
+            per_voice.setdefault(v, []).append(data)
             time.sleep(GAP_S)
+        for v, parts in per_voice.items():            # (one file per voice, its lines one after another)
+            with open(os.path.join(a.sample, re.sub(r'[^A-Za-z0-9-]+', '_', v) + '.mp3'), 'wb') as f:
+                f.write(b''.join(parts))
         print('samples in', a.sample)
         return
 
