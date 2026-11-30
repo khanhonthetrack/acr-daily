@@ -283,6 +283,23 @@ class Speaking(unittest.TestCase):
         self.b.look(view, self.t[0])
         self.assertNotIn('welcome', [p['event'] for p in self.b.pending])
 
+    def test_a_big_deficit_that_is_still_podium_pace(self):
+        """30 Nov 2026 live: "A long way back at the split. Just bring it home now." then "That would be a podium
+        time." A big deficit to #1 that projects to the top five: where it puts them is said, not the gloomy line."""
+        def split_said(gap, place):
+            self.setUp()
+            sp = self.b.spotter
+            snap = car(splits=[{'ms': 59000, 'gap': None}], place_of=lambda g: place, ms=59500)
+            self.b.look({'tv': True, 'ch': {}, 'car': snap, 'studio': None}, self.t[0])
+            self.b.pending = []
+            snap = car(splits=[{'ms': 59000, 'gap': gap}, {'ms': None}], place_of=lambda g: place, ms=60000)
+            sp.cars[1]['splits'] = set()
+            self.b.look({'tv': True, 'ch': {}, 'car': snap, 'studio': None}, self.t[0] + 0.1)
+            return [p['event'] for p in self.b.pending]
+        self.assertEqual(split_said(15000, 2), ['pace_podium'])
+        self.assertIn('split_down_big', split_said(15000, 25))     # (slow, and far down the board: said as it is)
+        self.assertIn('split_down_med', split_said(5000, 2))
+
     def test_a_car_s_stories_dont_come_round_again_soon(self):
         """30 Nov 2026 live: a daily's drivers all drive the S4; its few stories came round every 10-15 minutes. Now
         5 minutes apart at least, and none again within half an hour."""

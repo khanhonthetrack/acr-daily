@@ -193,6 +193,10 @@ def split_event(gap_ms):
     return 'split_down_huge'
 
 
+GLOOMY_SPLITS = ('split_down_big', 'split_down_huge')       # (their lines give the run up)
+GOOD_PACE = ('pace_p1', 'pace_podium', 'pace_top5')
+
+
 def split_follow(ev):
     """The analyst's word after a split: good after the fastest / a close one, bad after a deficit, none after a
     small one. Never a finish line mid-stage (it was: "That split is miles off." -> "They'll be happy with that, I
@@ -799,14 +803,22 @@ class Booth:
                     self.push('name_finish', now, line=own, exp=EXPIRE['finish'])
                     self.push(ev, now + 0.001, chain=True, exp=EXPIRE['finish'] + 4.0)
                     continue
-            self.push(ev, now)
             if ev.startswith('split_'):
                 c = self.spotter.cars.get(self.spotter.fol_id) or {}
                 pe = pace_event((c.get('last_split') or {}).get('place'))
+                if ev in GLOOMY_SPLITS and pe in GOOD_PACE:
+                    # (a big deficit to #1 that still projects to the top five on a spread-out board: its lines give
+                    # the run up, "Just bring it home now.", then "That would be a podium time." (30 Nov 2026 live,
+                    # three times in an hour): the analyst says where it puts them instead)
+                    self.push(pe, now, prio=PRIO[ev] - 1, exp=8.0)
+                    continue
+                self.push(ev, now)
                 if pe and self.rnd.random() < 0.5:
                     self.push(pe, now + 0.001, prio=PRIO[ev] - 1, chain=True, exp=8.0)
                 elif split_follow(ev) and self.rnd.random() < 0.2:
                     self.push(split_follow(ev), now + 0.001, prio=PRIO[ev] - 1, chain=True, exp=8.0)
+            else:
+                self.push(ev, now)
         page = view.get('studio')
         if page != self.studio_page and page:
             if self.rnd.random() < 0.8:
