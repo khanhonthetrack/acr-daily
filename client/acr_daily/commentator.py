@@ -48,6 +48,7 @@ NAME_FINISH = 0.85                # a finish called with the driver's name first
 # quiet moments: (event, weight) with a car on the stage / between cars
 QUIET_CAR = (('filler_drive', 0.32), ('colour_chat', 0.25), ('funny_drive', 0.13), ('colour_funny', 0.15),
              ('carx', 0.08), ('colour_fact', 0.07))         # (carx: the followed car's own story)
+CARX_GAP_S, CARX_FRESH_S = 300.0, 1800.0   # a car's own story: this far apart; skipped once all were heard this lately
 QUIET_STUDIO = (('colour_studio', 0.45), ('colour_chat', 0.2), ('colour_funny', 0.2), ('colour_fact', 0.15))
 CUTS = 8                          # an event this important cuts short a line under FILLER_MAX
 FILLER_MAX = 3
@@ -823,8 +824,11 @@ class Booth:
             car = view.get('car')
             if car and not car.get('pre') and not car.get('standing'):
                 cid = car_id(car.get('car')) or car_id((view.get('ch') or {}).get('carId'))
+                cid = cid if cid and self._carx_ok('carx_' + cid, now) else None
                 ev = self.weighted(tuple((('carx_' + cid) if e == 'carx' and cid else e, w)
                                          for e, w in QUIET_CAR if e != 'carx' or cid))
+                if ev and ev.startswith('carx_'):
+                    self._carx_at = now
             elif car and car.get('pre'):
                 ev = 'colour_intro'
             elif view.get('studio'):
@@ -833,6 +837,19 @@ class Booth:
                 ev = 'waiting' if self.rnd.random() < 0.5 else self.weighted(QUIET_STUDIO)
             if ev:
                 self.push(ev, now, prio=1)
+
+    def _carx_ok(self, ev, now):
+        """A car's own story in a quiet moment: not within CARX_GAP_S of the last, and only while one of its lines
+        hasn't been heard in CARX_FRESH_S. A daily's drivers all drive the same car: its few stories came round every
+        10-15 minutes (30 Nov 2026 live: the S4's "spaceframe chassis" at 16:18 and 16:29)."""
+        if now - getattr(self, '_carx_at', -1e9) < CARX_GAP_S:
+            return False
+        lines = self.bank.by_event.get(ev) if self.bank is not None else None
+        if not lines:
+            return False
+        when = self.history.when if self.history is not None else {}
+        wall = time.time()
+        return any(wall - when.get(x['id'], 0.0) >= CARX_FRESH_S for x in lines)
 
 
 def _held_at_first(d, now):

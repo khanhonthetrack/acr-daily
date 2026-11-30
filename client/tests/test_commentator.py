@@ -283,6 +283,27 @@ class Speaking(unittest.TestCase):
         self.b.look(view, self.t[0])
         self.assertNotIn('welcome', [p['event'] for p in self.b.pending])
 
+    def test_a_car_s_stories_dont_come_round_again_soon(self):
+        """30 Nov 2026 live: a daily's drivers all drive the S4; its few stories came round every 10-15 minutes. Now
+        5 minutes apart at least, and none again within half an hour."""
+        self.b.bank = bank_of(ALL + ['carx_LanciaDeltaS4'])
+        view = {'tv': True, 'ch': {'track': 'Wales'}, 'car': car(car='Lancia Delta S4'), 'studio': None}
+        said, wall0 = [], 1796050000.0
+        import unittest.mock as mock
+        for k in range(3600):                                   # (30 minutes, a look every 0.5 s)
+            with mock.patch.object(cm.time, 'time', return_value=wall0 + k * 0.5):
+                self.b.look(view, self.t[0])
+                e = self.b.step(self.t[0], 80)
+            if e == 'carx_LanciaDeltaS4':
+                said.append((self.t[0], self.b.now_line['line']['id']))
+            self.t[0] += 0.5
+            if self.b.now_line and self.t[0] > self.b.now_line['until']:
+                self.player.busy = False
+        self.assertTrue(said, 'its stories are still told')
+        self.assertTrue(all(b[0] - a[0] >= cm.CARX_GAP_S for a, b in zip(said, said[1:])), said)
+        ids = [i for _t, i in said]
+        self.assertEqual(len(ids), len(set(ids)), 'none of its lines twice in half an hour')
+
     def test_their_own_name(self):
         """A driver with recorded lines: their name in place of the generic line, their finish called first."""
         self.b.bank.names = {'765': {'name': 'Németh Roland', 'lines': {
