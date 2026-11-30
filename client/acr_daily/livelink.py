@@ -474,14 +474,17 @@ class WebSocket:
         return out
 
     def recv(self):
-        """-> the next text message (str); answers pings on the way. Raises ConnectionError when closed."""
+        """-> the next text message (str), or None after a control frame (a ping, answered). Raises ConnectionError when
+        closed. The lock is let go after every frame: kept from one ping to the next until a text message came, the
+        writer never got it while no text came (WATCH on a stage before its room was joined: the room's word, 'track',
+        and the want, waited behind it for good; 30 Nov 2026, TV showed nobody: wbeat grew, no error)."""
         with self.lock:
             if self.closed:
                 raise ConnectionError('closed')
             return self._recv()
 
     def _recv(self):
-        parts = []
+        parts = self.__dict__.setdefault('_parts', [])   # (a message in fragments: kept across calls)
         while True:
             b1, b2 = self._read(2)
             fin, op, n = b1 & 0x80, b1 & 0x0f, b2 & 0x7f
@@ -494,14 +497,16 @@ class WebSocket:
             data = self._read(n)
             if op == 9:
                 self._send(10, data)
-                continue
+                return None
             if op == 8:
                 raise ConnectionError('closed by the relay')
             if op == 10:
-                continue
+                return None
             parts.append(data)
             if fin:
-                return b''.join(parts).decode('utf-8', 'replace')
+                out = b''.join(parts).decode('utf-8', 'replace')
+                parts.clear()
+                return out
 
     def close(self):
         # (only with the lock: never closed under a read still going on another thread. A read stuck mid-message
@@ -931,8 +936,11 @@ class LiveLink:
                 while self.on:
                     if not ws.ready(0.25):
                         continue
+                    raw = ws.recv()
+                    if raw is None:                  # (a ping, answered: the lock free for the writer meanwhile)
+                        continue
                     try:
-                        m = json.loads(ws.recv())
+                        m = json.loads(raw)
                     except ValueError:
                         continue
                     if isinstance(m, dict):
@@ -951,17 +959,23 @@ class LiveLink:
             time.sleep(RETRY_S[min(tries, len(RETRY_S) - 1)])
             tries += 1
 
+    writer_beat, writer_err = 0.0, None   # (watch.log: the writer's last turn, and why it last stopped)
+
     def _writer(self, ws):
         while self.on and self._ws is ws:
+            self.writer_beat = time.monotonic()
             try:
                 text = self._out.get(timeout=1.0)
             except queue.Empty:
                 continue
             try:
                 ws.send(text)
-            except Exception:
+            except Exception as e:
+                self.writer_err = '%s: %s' % (type(e).__name__, str(e)[:80])
                 ws.close()
                 return
+        if self.on:
+            self.writer_err = 'not this connection any more'
 
     def close(self):
         self.on = False

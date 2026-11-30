@@ -1075,10 +1075,18 @@ def log_line(a, w, fol, now, rows):
                     for d in raw[:12])
     listed = ','.join((x.get('name') or '?')[:16] for x in (w.held().get('live') or ())
                       if isinstance(x, dict) and x.get('state', 'live') == 'live')
-    line = '%s %s%s tv=%d link=%s room=%s joined=%s want=%d relay=[%s] list=[%s] fol=%s why=%s' % (
+    sent = getattr(live, '_want_sent', None)
+    try:
+        q = live._out.qsize() if live is not None else -1
+    except Exception:
+        q = -1
+    beat = time.monotonic() - getattr(live, 'writer_beat', 0.0) if live is not None else -1
+    line = ('%s %s%s tv=%d link=%s room=%s joined=%s want=%d sent=%s q=%d wbeat=%.0fs werr=%s link_id=%x '
+            'relay=[%s] list=[%s] fol=%s why=%s') % (
         time.strftime('%H:%M:%S'), w.kind, w.slot, int(bool(getattr(w, 'tv', False))),
         getattr(live, 'state', None), getattr(live, 'room', None), getattr(live, '_joined', None),
-        len(getattr(live, 'want', ()) or ()), cars, listed,
+        len(getattr(live, 'want', ()) or ()), '-' if sent is None else len(sent), q, beat,
+        getattr(live, 'writer_err', None), id(live) & 0xffff, cars, listed,
         getattr(fol, 'name', None), '' if fol is not None else w.why_waiting(rows))
     try:
         from . import settings

@@ -571,6 +571,33 @@ class Relay(unittest.TestCase):
         self.assertEqual(json.loads(link._out.get_nowait()), {'t': 'want', 'sids': ['7']})
         self.assertTrue(link._out.empty())
 
+    def test_sends_go_out_while_only_pings_come_in(self):
+        """30 Nov 2026: the reader kept the socket's lock from ping to ping until a text message came; a link no room
+        sent anything to (WATCH on a stage, its 'track' not out yet) never let the writer have it: deadlock."""
+        loop = asyncio.new_event_loop()
+        r = relay.Relay()
+        ready, port = threading.Event(), []
+        old_ping, relay.PING_S = relay.PING_S, 0.1
+
+        def serve():
+            asyncio.set_event_loop(loop)
+            srv = loop.run_until_complete(asyncio.start_server(r.handle, '127.0.0.1', 0))
+            port.append(srv.sockets[0].getsockname()[1])
+            ready.set()
+            loop.run_forever()
+        threading.Thread(target=serve, daemon=True).start()
+        ready.wait(5)
+        link = livelink.LiveLink('ws://127.0.0.1:%d/live' % port[0], 'tv')
+        try:
+            self.assertTrue(wait(lambda: link.state == 'live'))
+            time.sleep(1.0)                      # (pings only, ten of them: the reader waiting for text)
+            link.set_want(['765'])
+            self.assertTrue(wait(lambda: r.wanters.get('765'), 3), 'the want went out between the pings')
+        finally:
+            relay.PING_S = old_ping
+            link.close()
+            loop.call_soon_threadsafe(loop.stop)
+
     def test_want_comes_back_on_a_new_connection(self):
         """The relay restarted or the link was made again: the want is on the new connection without anyone asking."""
         loop = asyncio.new_event_loop()
