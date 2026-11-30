@@ -5,6 +5,7 @@ the splits, the finish; quiet in COPILOT; a replay's commentary only while it pl
 import collections
 import os
 import random
+import time
 import unittest
 from types import SimpleNamespace
 from unittest import mock
@@ -101,6 +102,7 @@ class Modes(unittest.TestCase):
             self.skipTest('not recorded yet')
         self.player = Heard()
         self.booth = cm.Booth(self.bank, self.player, None, clock=self.clock, rnd=random.Random(5))
+        self.booth.today = lambda: time.localtime(time.mktime((2026, 11, 18, 12, 0, 0, 0, 0, -1)))   # (no season)
         self.events, self.lines = [], []
         say = self.booth._say
 
@@ -254,7 +256,7 @@ class Modes(unittest.TestCase):
         starts = [(t, x) for t, x in self.lines if x.get('sc') and x.get('n') == 0]
         self.assertGreaterEqual(len(starts), 2, self.events)
         for (t0, _a), (t1, _b) in zip(starts, starts[1:]):
-            self.assertGreaterEqual(t1 - t0, cm.SCENE_GAP_S)
+            self.assertGreaterEqual(t1 - t0, cm.BANTER['rare'][1])
         for t0, x in starts:                             # (each chat said whole, in order, or cut by something else)
             sc = self.bank.scenes[x['sc']]
             self.assertIn(sc['when'], self.booth.when({'ch': stage_ch(), 'car': None}, t0))

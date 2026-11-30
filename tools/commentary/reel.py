@@ -23,7 +23,10 @@ TRICKY = ['uzuramcrae', 'Németh Roland', 'SyakeBiscuit', 'Kimi Häkkinen', 'Sz�
 TOGETHER = [('welcome_named', 'intro_reply'), ('welcome_tv_named', 'intro_reply'), ('stop', 'ask_moment', 'colour_stop'),
             ('finish_podium', 'ask_finish', 'colour_finish'), ('ask_chat', 'colour_chat', 'ack_colour'),
             ('colour_funny', 'ack_funny'), ('colour_ask', 'lead_answer'), ('split_fastest_big', 'colour_good')]
-SCENES = ['not_woken_up', 'cookies', 'tea_or_coffee', 'the_trees_win', 'tape', 'snowman', 'cinnamon_buns', 'sheep',
+TOGETHER += [('scream_bad', 'stop'), ('scream_good', 'finish_fastest'), ('scream_air', 'jump'),
+             ('funny_drive', 'laugh_colour'), ('colour_funny', 'laugh_lead'), ('welcome_christmas', 'intro_reply'),
+             ('signoff', 'signoff_reply')]
+SCENES = ['cracker_joke', 'secret_santa', 'friday_takeaway', 'gerald_back', 'not_woken_up', 'cookies', 'tea_or_coffee', 'the_trees_win', 'tape', 'snowman', 'cinnamon_buns', 'sheep',
           'crossword', 'joke_codriver', 'favorite_word', 'had_their_coffee', 'custard_tarts', 'gerald_the_plant']
 
 

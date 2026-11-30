@@ -1,0 +1,325 @@
+# Banter for the time of year and the day of the week (the viewer's own calendar), and running jokes: a scene with
+# "| after <scene>" comes only once that one has been heard, so it calls back to it.
+
+# ---- Christmas (1 to 26 December)
+## scene festive_jumper | christmas
+L: Sonia, I love the Christmas jumper.
+C: Thank you, Davis. It lights up.
+L: It lights up?
+C: Only when somebody sets a fastest time.
+L: Then let's hope it's flashing all day.
+
+## scene presents | christmas
+C: What would you get a rally driver for Christmas, Davis?
+L: New tires. Wrapped in a bow.
+C: Very practical.
+L: And a hedge-shaped cake. To remind them.
+
+## scene santa_sleigh | christmas
+L: Sonia, do you think Santa could drive a stage?
+C: With reindeer? Four-wheel drive, technically.
+L: And a sleigh full of presents for ballast.
+C: Brilliant on snow, Davis. Terrible on tarmac.
+
+## scene mince_pies | christmas
+C: I brought mince pies to the booth, Davis.
+L: What's in a mince pie?
+C: Fruit, spices, a little bit of Christmas magic.
+L: No meat?
+C: No meat, Davis. Just have one.
+
+## scene secret_santa | christmas
+L: Sonia, have you done your Secret Santa yet?
+C: I have. I'm not telling you who I got.
+L: Is it me?
+C: It's a secret, Davis. It's in the name.
+
+## scene cracker_joke | christmas
+C: Davis, I found a cracker joke for you.
+L: Go on.
+C: What do you call Santa's rally car?
+L: What?
+C: A sleigh-ter model.
+L~: Hahaha! That's terrible! I love it.
+
+## scene christmas_songs | christmas
+L: I've had Christmas songs stuck in my head all week, Sonia.
+C: Which one?
+L: Jingle Bells. But with gear changes.
+C: Dashing through the snow, flat out in third.
+L: That's the one!
+
+## scene reindeer_marshals | christmas
+C: Imagine reindeer lining the stage instead of fans.
+L: They'd be great marshals. Very calm.
+C: And very good in the snow.
+L: Rudolph on the red flag. Perfect.
+
+## scene advent | christmas
+L: Sonia, I opened my advent calendar this morning.
+C: What did you get?
+L: A chocolate shaped like a rally car.
+C: Did you eat it?
+L: In one corner. Very quick.
+
+## scene christmas_wish | christmas
+C: What's on your Christmas list this year, Davis?
+L: A drive in a real rally car.
+C: And a co-driver?
+L: You, Sonia. Obviously.
+C: That's very sweet. I'll bring the notes.
+
+## scene snow_for_christmas | christmas
+L: Do you think we'll get a white Christmas, Sonia?
+C: On the stages, I hope so.
+L: For the drivers?
+C: For the viewers, Davis. Snow rallying is the best television.
+
+## scene christmas_dinner | christmas
+C: Turkey or something else for Christmas dinner, Davis?
+L: Turkey, ham, potatoes, pie, and then more pie.
+C: That's a lot of pie.
+L: I'll need a lap of the stage to walk it off.
+
+## scene elf | christmas
+L: Sonia, I think the director is wearing an elf hat.
+C: She's been wearing it all week.
+L: It suits her.
+C: Don't tell her that. She'll make us wear them too.
+
+## scene lights_on_car | christmas
+C: Somebody should put Christmas lights on a rally car.
+L: For the night stages!
+C: Exactly. Festive and practical.
+L: And they'd blink faster round the hairpins.
+
+# ---- the new year (27 December to 3 January)
+## scene resolutions | newyear
+L: Any New Year's resolutions, Sonia?
+C: Drink less tea.
+L: Really?
+C: No, Davis. More tea. Definitely more tea.
+
+## scene davis_resolution | newyear
+C: And yours, Davis?
+L: Talk less, listen more.
+C: How's it going?
+L: Badly, Sonia. It's going badly.
+
+## scene fireworks | newyear
+L: Did you watch the fireworks, Sonia?
+C: I did. Lovely.
+L: I prefer the sparks off an exhaust.
+C: Of course you do.
+
+## scene new_calendar | newyear
+C: A whole new year of dailies, Davis.
+L: Three hundred and sixty-five stages.
+C: Three hundred and sixty-six in a leap year.
+L: Bonus stage!
+
+# ---- Halloween (24 to 31 October)
+## scene ghost_car | halloween
+L: Sonia, they say there's a ghost car on this stage.
+C: A ghost car?
+L: You can hear it, but you never see it.
+C: Davis, that's just a fast car in the fog.
+
+## scene costume | halloween
+C: What are you dressing up as this year, Davis?
+L: A broken gearbox.
+C: Scary.
+L: For the mechanics, absolutely terrifying.
+
+## scene pumpkin | halloween
+L: I carved a pumpkin to look like a rally car, Sonia.
+C: How did it turn out?
+L: It looks like a pumpkin with a spoiler.
+C: That's still pretty good, Davis.
+
+## scene spooky_forest | halloween
+C: These trees look extra spooky today.
+L: The trees are always spooky, Sonia. They're waiting for someone.
+C: Davis, that's darker than I expected.
+
+# ---- the day of the week
+## scene monday_coffee | monday
+L: Mondays, Sonia.
+C: Mondays, Davis.
+L: Coffee?
+C: A large one, please.
+
+## scene monday_motivation | monday
+C: Nothing like a daily to start the week, Davis.
+L: Better than emails.
+C: Much better than emails.
+
+## scene monday_weekend | monday
+L: How was your weekend, Sonia?
+C: Too short.
+L: Mine too. I watched rallying the whole time.
+C: So did I, Davis. We have a problem.
+
+## scene friday_feeling | friday
+L: It's Friday, Sonia!
+C: I know. You've told me four times.
+L: I'm just excited about the weekend.
+C: More rallying?
+L: More rallying.
+
+## scene friday_takeaway | friday
+C: Friday night. Takeaway night, Davis.
+L: Pizza?
+C: Curry.
+L: Why not both?
+C: Because we're not animals, Davis.
+
+## scene friday_dress | friday
+L: Sonia, casual Friday. I wore my racing sneakers.
+C: Very fast.
+L: Very comfortable.
+C: Very orange, Davis.
+
+## scene weekend_lie_in | weekend
+C: Weekend stage. Did you have a lie-in, Davis?
+L: A what?
+C: A lie-in. Staying in bed late.
+L: Oh, sleeping in! No. I was too excited.
+
+## scene weekend_crowd | weekend
+L: Lots of people watching on a weekend, Sonia.
+C: The more the merrier.
+L: Hello, everybody! Hope you're on the sofa.
+C: With snacks, I hope.
+
+## scene weekend_jobs | weekend
+C: I'm supposed to be doing the garden this weekend.
+L: And instead?
+C: Instead I'm here, watching cars go sideways.
+L: The garden can wait. Rallying can't.
+
+# ---- running jokes (each only after the one it calls back to)
+## scene gerald_back | any | after gerald_the_plant
+L: Gerald says hello, by the way.
+C: Your plant?
+L: He's grown an inch since last time.
+C: He's the only one in this booth who's growing, Davis.
+
+## scene gerald_watered | any | after gerald_back
+C: Have you watered Gerald today, Davis?
+L: He prefers coffee.
+C: You can't give a plant coffee.
+L: That explains a lot about Gerald.
+
+## scene jacket_again | any | after bright_jacket
+C: The jacket's back, Davis.
+L: It's my lucky jacket.
+C: Lucky for whom?
+L: The marshals. They always know where I am.
+
+## scene minivan_gravel | any | after minivan
+L: Sonia, I took the minivan on gravel last weekend.
+C: And?
+L: I need a new minivan.
+C: I could have told you that, Davis.
+
+## scene cake_again | any | after my_cake
+L: Sonia, there's another cake in the kitchen.
+C: Also mine.
+L: How many cakes do you have?
+C: Enough to keep you guessing, Davis.
+
+## scene humming | any | after singing
+C: Were you humming just then, Davis?
+L: You started it. In the parking lot.
+C: I thought we agreed never to speak of that.
+L: My lips are sealed. Mostly.
+
+## scene bet_paid | any | after the_bet
+C: Here's your coffee, Davis. You won the bet.
+L: I knew it! Thank you, Sonia.
+C: Don't get used to it.
+
+## scene kettle_learned | any | after kettle
+L: Sonia, I learned how to use the kettle.
+C: Did you?
+L: There's a button!
+C: I'm proud of you, Davis.
+
+## scene four_thirty | any | after five_am
+C: Up at five again, Davis?
+L: Four thirty this time.
+C: Why?
+L: Rallying waits for no one, Sonia.
+
+## scene captain_davis | any | after new_headphones
+C: Still with the pilot headphones, Davis?
+L: This is your captain speaking. Please fasten your seatbelts.
+C~: Hahaha. Please don't.
+
+## scene pineapple_again | any | after pizza_debate
+L: I had pineapple pizza last night, Sonia.
+C: I'm disappointed, Davis.
+L: It was delicious.
+C: We're still friends. Barely.
+
+## scene mom_called | any | after mom_watching
+L: My mom called, Sonia. She says hi.
+C: Hello again, Davis's mum!
+L: She also says I talk too much.
+C: I like her more every day.
+
+## scene gravel_holiday_back | any | after gravel_vacation
+C: How was the gravel holiday, Davis?
+L: Dusty. Wonderful. Dusty.
+C: Did you bring me anything?
+L: A rock. A very fast rock.
+
+## scene shopping_notes | any | after handwriting
+L: Sonia, your notes say milk, eggs and fastest time.
+C: Two of those are for later, Davis.
+
+## scene sunglasses_lost | any | after sunglasses
+C: No sunglasses today, Davis?
+L: The leaderboard's less bright today.
+C: Or you lost them.
+L: ...or I lost them.
+
+## scene crisps_learned | any | after snack_drawer
+C: Davis, my drawer's full of snacks again.
+L: Crisps, Sonia. Not chips. I'm learning.
+C: That's... actually quite sweet.
+
+## scene fly_returns | any | after the_fly
+L: Sonia, the fly is back.
+C: The best-informed fly in rallying?
+L: It's taking notes now.
+C: It'll have your job by Christmas, Davis.
+
+## scene classical_try | any | after warmup_music
+L: I tried classical music before the show, Sonia.
+C: And?
+L: I fell asleep.
+C: That's the point, Davis. It's calming.
+
+## scene pace_note_gps | any | after gps
+C: Did the GPS behave this morning, Davis?
+L: I didn't use it. I used pace notes.
+C: And?
+L: Left three, wrong building.
+
+## scene gloves_again | any | after fast_gloves
+L: The fast gloves are back!
+C: Same gloves, Davis. Still cold.
+L: Still very fast.
+
+## scene nose_print_again | any | after nose_print
+C: Another nose print on the screen, Davis.
+L: The last split was very exciting.
+C: I'm buying you a screen protector.
+
+## scene teacup_corner | car | after corner_names
+L: Sonia, I've been naming corners since last time.
+C: Oh no.
+L: That one was The Biscuit. It crumbled them.
+C~: Hahaha. Not bad, Davis. Not bad at all.

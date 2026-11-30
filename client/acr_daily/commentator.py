@@ -35,7 +35,9 @@ import threading
 import time
 
 DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'commentary')
-DEFAULTS = {'on': True, 'text': True, 'volume': 80}
+DEFAULTS = {'on': True, 'text': True, 'volume': 80, 'banter': 'rare'}
+# how often the two chat (a scene) in a quiet moment, and the least time between two chats (s): SETTINGS > Commentary
+BANTER = {'off': (0.0, 1e12), 'rare': (0.15, 180.0), 'often': (0.35, 90.0)}
 
 # how much an event matters: the highest waiting is said first; 8 and up cut a filler / intro line short
 PRIO = {
@@ -44,6 +46,8 @@ PRIO = {
     'split_fastest_big': 8, 'split_fastest_small': 8, 'split_close': 7, 'split_down_small': 7, 'split_down_med': 7,
     'split_down_big': 7, 'split_down_huge': 7, 'launch': 7, 'moving_again': 7, 'big_moment': 7, 'on_for_win': 6,
     'stop_long': 6, 'welcome': 6, 'welcome_tv': 6, 'welcome_named': 6, 'welcome_tv_named': 6, 'final_km': 5,
+    'welcome_christmas': 6, 'welcome_newyear': 6, 'welcome_halloween': 6, 'name_top': 3,
+    'scream_bad': 12, 'scream_good': 12, 'scream_air': 12, 'signoff': 12,   # (a scream: at once, the call after it)
     'scene': 4,                   # (the two chatting: above the studio's pages and a car's small news, so it isn't
                                   # broken off by them; cut short like chat by anything big) 'jump': 5, 'flat_out': 4, 'gaining': 4,
     'losing': 4, 'start_line': 4, 'switch_car': 3, 'hairpin': 3, 'halfway': 3, 'studio_top': 3, 'studio_lines': 3,
@@ -80,7 +84,25 @@ FOLLOW = {
     'welcome_named': [('intro_reply', 0.95)], 'welcome_tv_named': [('intro_reply', 0.9)],
     'colour_chat': [('ack_colour', 0.15)], 'colour_fact': [('ack_colour', 0.15)], 'carx': [('ack_colour', 0.12)],
     'colour_funny': [('ack_funny', 0.3)], 'colour_ask': [('lead_answer', 1.0)],
+    'welcome_christmas': [('intro_reply', 0.95)], 'welcome_newyear': [('intro_reply', 0.95)],
+    'welcome_halloween': [('intro_reply', 0.95)], 'name_top': [('colour_studio', 0.4)],
+    'signoff': [('signoff_reply', 0.7)],
 }
+# a scream before the call, sometimes (the user, 30 Nov 2026: "make sure commentators scream sometimes when something
+# happens or laugh when it's funny"): event -> (scream, chance); never two screams within SCREAM_GAP_S
+SCREAM_OF = {'stop': ('scream_bad', 0.35), 'impact': ('scream_bad', 0.4), 'big_moment': ('scream_bad', 0.35),
+             'reset': ('scream_bad', 0.2), 'jump': ('scream_air', 0.3), 'split_fastest_big': ('scream_good', 0.4),
+             'finish_fastest': ('scream_good', 0.5), 'on_for_win': ('scream_good', 0.3),
+             'finish_close': ('scream_good', 0.2)}
+SCREAM_GAP_S = 25.0
+# a laugh from the other one after a funny line (bank 'fun': 12_funny.txt, funny_drive, colour_funny), after a chat's
+# last line
+LAUGH_P, SCENE_LAUGH_P = 0.45, 0.4
+LAUGHING = re.compile(r'^\W*(ha|he|bwa)', re.I)   # (a line that is a laugh already: no laugh at it)
+SEASON_WELCOME_P = 0.5            # in its season (Christmas, the new year, Halloween), the welcome said for it
+CALLBACK_P = 0.5                  # a running joke that can come back now, before any other chat
+LEADER_P = 0.6                    # the studio's board: the day's #1 by name, when their line is recorded
+SIGNOFF_AFTER_S = 120.0           # WATCH left after this long: their goodbye
 # Davis asking Sonia first ("Sonia, what happened there?"), this often, before her word: the event she answers with ->
 # his question's
 ASK = {'colour_stop': 'ask_moment', 'colour_impact': 'ask_moment', 'colour_moment': 'ask_moment',
@@ -93,8 +115,7 @@ REPLY_TO = {'split_fastest_big': 'colour_good', 'split_fastest_small': 'colour_g
             'jump': 'colour_jump', 'stop': 'colour_stop', 'impact': 'colour_impact', 'big_moment': 'colour_moment',
             'finish_fastest': 'colour_fastest', 'reset': 'colour_reset'}
 NAMED_P = 0.7                     # the welcome with their names ("I'm Davis, and alongside me is Sonia"), this often
-# the two chatting (15_banter.txt, 16_banter_more.txt): now and then in a quiet moment, never two close together
-SCENE_P, SCENE_GAP_S = 0.15, 180.0
+# the two chatting (15_banter.txt...): now and then in a quiet moment, never two close together (BANTER: how often)
 SLOW_MS, FAST_MS = 4000.0, 500.0  # the car followed this far behind the day's #1: slow; this close or ahead: fast
 CRASH_S = 90.0                    # a stop, a reset, a hit this recent: the crash's banter fits
 CUT_IN_P, CUT_IN_GAP_S = 0.5, 60.0  # "Sorry Sonia, hold that thought!" before what cuts the chat short
@@ -120,6 +141,8 @@ def opts(s):
     if isinstance(v, dict):
         o.update({k: v[k] for k in DEFAULTS if k in v})
     o['volume'] = max(0, min(100, int(o.get('volume') or 0)))
+    if o.get('banter') not in BANTER:
+        o['banter'] = DEFAULTS['banter']
     return o
 
 
@@ -142,7 +165,8 @@ class Bank:
             if not (isinstance(x, dict) and x.get('e') and x.get('f')):
                 continue
             if x.get('sc'):
-                self.scenes.setdefault(x['sc'], {'id': x['sc'], 'when': x.get('when') or 'any', 'lines': []})['lines'].append(x)
+                self.scenes.setdefault(x['sc'], {'id': x['sc'], 'when': x.get('when') or 'any', 'lines': [],
+                                                 'after': x.get('after')})['lines'].append(x)
                 continue
             self.by_event.setdefault(x['e'], []).append(x)
         for s in self.scenes.values():
@@ -328,6 +352,23 @@ def scene_events(ch):
     out.append(('carx_' + cid) if cid else None)                  # (the car's own story; its kind's, below, if none)
     out.append(car_event(ch.get('car') or '', ch.get('carClass') or ''))
     return [e for e in out if e]
+
+
+def season_of(t):
+    """The time of year by the viewer's calendar (a time.struct_time): 'christmas', 'newyear', 'halloween' or None."""
+    m, d = t.tm_mon, t.tm_mday
+    if m == 12 and d <= 26:
+        return 'christmas'
+    if (m == 12 and d >= 27) or (m == 1 and d <= 3):
+        return 'newyear'
+    if m == 10 and d >= 24:
+        return 'halloween'
+    return None
+
+
+def day_of(t):
+    """'monday', 'friday', 'weekend' or None."""
+    return {0: 'monday', 4: 'friday', 5: 'weekend', 6: 'weekend'}.get(t.tm_wday)
 
 
 # each car of the game (server cars.js ids) by words of its name, the most particular first -> its own facts (carx_<id>)
@@ -656,6 +697,8 @@ class Booth:
         self.history = history
         self.clock, self.rnd = clock, rnd
         self.last_scene = -1e9               # (kept from one WATCH to the next: never two chats close together)
+        self.banter = DEFAULTS['banter']     # (SETTINGS > Commentary: tick)
+        self.today = time.localtime          # (the viewer's calendar: Christmas, Fridays...)
         self.reset(None)
 
     def reset(self, session):
@@ -672,6 +715,7 @@ class Booth:
         self.welcomed = False
         self.road = None                     # the stage's road (stage_<road>), once known
         self.replay = False                  # a REPLAY watched (tick): no line that says it's live
+        self.started = self.clock()          # (watched this long: their goodbye when it's left, tick)
 
     # ---- what is heard
     def push(self, event, now, prio=None, chain=False, exp=None, line=None, then=None, rest=None):
@@ -756,7 +800,9 @@ class Booth:
         if item.get('rest'):                             # (the chat's next line, straight after)
             self.push('scene', now, prio=item['prio'], chain=True, exp=exp, line=item['rest'][0], rest=item['rest'][1:])
             return True
-        if item['event'] == 'scene':
+        if item['event'] == 'scene':                     # (its last line: the other one laughs, now and then)
+            if self.rnd.random() < SCENE_LAUGH_P:
+                self._laugh_at(line, now, item['prio'], exp)
             return True
         if item.get('then'):                             # (Davis asked her: Sonia answers)
             self.push(item['then'], now, prio=item['prio'], chain=True, exp=exp)
@@ -779,7 +825,17 @@ class Booth:
                 else:
                     self.push(f_ev, now, prio=p, chain=True, exp=exp)
                 break
+        else:
+            if line.get('fun') and self.rnd.random() < LAUGH_P:     # (a funny one: the other one laughs)
+                self._laugh_at(line, now, p, exp)
         return True
+
+    def _laugh_at(self, line, now, prio, exp):
+        """The other one laughing at this line (not at a laugh)."""
+        if LAUGHING.match(line.get('t') or ''):
+            return
+        self.push('laugh_colour' if line.get('v', 'lead') == 'lead' else 'laugh_lead', now, prio=prio, chain=True,
+                  exp=exp)
 
     def _asks_her(self, line):
         """A line of Davis's asking Sonia something, by name."""
@@ -809,7 +865,8 @@ class Booth:
             self.last_end = now
             self.pending.remove(top)
             # Sonia (or the two chatting) cut off: "Sorry Sonia, hold that thought!", then what happened
-            if (cur['event'] == 'scene' or cur.get('voice') == 'colour') and self.rnd.random() < CUT_IN_P and \
+            if (cur['event'] == 'scene' or cur.get('voice') == 'colour') and not top['event'].startswith('scream') and \
+                    self.rnd.random() < CUT_IN_P and \
                     now - self.last_said.get('cut_in', -1e9) > CUT_IN_GAP_S and \
                     (self.bank is None or self.bank.has('cut_in')):
                 if self._say({'event': 'cut_in', 'prio': top['prio'], 'line': None}, now, volume):
@@ -823,7 +880,8 @@ class Booth:
         top = self._next(now)
         if top is None:
             return None
-        gap = GAP_S['chain'] if top['chain'] else GAP_S['high'] if top['prio'] >= 6 else GAP_S['low']
+        screamed = self.now_line is not None and self.now_line['event'].startswith('scream')
+        gap = GAP_S['chain'] if top['chain'] or screamed else GAP_S['high'] if top['prio'] >= 6 else GAP_S['low']
         if now - self.last_end < gap:
             return None
         self.pending.remove(top)
@@ -843,7 +901,11 @@ class Booth:
                 _welcomed_at = time.monotonic()
                 ev = 'welcome_tv' if view.get('tv') and self.bank is not None and self.bank.has('welcome_tv') \
                     else 'welcome'
-                if (self.bank is None or self.bank.has(ev + '_named')) and self.rnd.random() < NAMED_P:
+                season = season_of(self.today())
+                if season and (self.bank is None or self.bank.has('welcome_' + season)) and \
+                        self.rnd.random() < SEASON_WELCOME_P:
+                    ev = 'welcome_' + season             # ("Merry Christmas, everybody, and welcome...")
+                elif (self.bank is None or self.bank.has(ev + '_named')) and self.rnd.random() < NAMED_P:
                     ev += '_named'                       # ("I'm Davis, and alongside me is Sonia")
                 self.push(ev, now)
             self.road = road_of(view.get('ch'))[0]
@@ -864,6 +926,7 @@ class Booth:
         for ev in self.spotter.look(view.get('car'), now):
             if ev == 'switch_car' and self.rnd.random() > 0.6:
                 continue
+            self._scream(ev, now)                        # ("OHHHH NO!", then the call)
             # their own name, recorded: "Let's join Németh Roland" in place of the line for anyone
             kind, chance = NAME_FOR.get(ev, (None, 0))
             own = self.bank.name_line(car.get('sid'), car.get('name'), kind) if kind and self.bank is not None else None
@@ -888,7 +951,12 @@ class Booth:
                               now + 0.001, prio=PRIO[ev] - 1, chain=True, exp=8.0)
         page = view.get('studio')
         if page != self.studio_page and page:
-            if self.rnd.random() < 0.8:
+            ld = view.get('leader') or {}
+            own = self.bank.name_line(ld.get('sid'), ld.get('name'), 'top') \
+                if page == 'top' and ld and self.bank is not None else None
+            if own is not None and self.rnd.random() < LEADER_P:   # ("Németh Roland is top of the board today.")
+                self.push('name_top', now, prio=PRIO['studio_top'], line=own)
+            elif self.rnd.random() < 0.8:
                 self.push('studio_' + page, now)
         self.studio_page = page
         shot = view.get('shot')
@@ -920,6 +988,17 @@ class Booth:
             elif ev:
                 self.push(ev, now, prio=1)
 
+    def _scream(self, ev, now):
+        """Sometimes a scream first, for this event: said at once, the call straight after it (step)."""
+        kind, chance = SCREAM_OF.get(ev, (None, 0.0))
+        if kind is None or (self.bank is not None and not self.bank.has(kind)):
+            return
+        if now - max(self.last_said.get(k, -1e9) for k in ('scream_bad', 'scream_good', 'scream_air')) < SCREAM_GAP_S:
+            return
+        if any(p['event'].startswith('scream') for p in self.pending) or self.rnd.random() >= chance:
+            return
+        self.push(kind, now, exp=3.0)
+
     # ---- the two chatting
     def when(self, view, now):
         """What this moment is, for the banter that fits it: {'any', 'car' or 'studio', 'slow' / 'fast', 'crash', the
@@ -945,20 +1024,30 @@ class Booth:
                 out.add(WHEN_OF[e])
             elif e.startswith(('loc_', 'car_')):
                 out.add(e.split('_', 1)[1])
+        t = self.today()
+        out |= {x for x in (season_of(t), day_of(t)) if x}
         return out
+
+    def heard_scene(self, sc):
+        """That chat heard before (by anyone on this PC, any day): its running joke may come back."""
+        s = self.bank.scenes.get(sc) if self.bank is not None and sc else None
+        return bool(s and s['lines'] and self.history is not None and s['lines'][0]['id'] in self.history.when)
 
     def _chat(self, view, now):
         """Now and then, a chat of the two that fits the moment (a scene). -> started."""
-        if self.bank is None or not getattr(self.bank, 'scenes', None) or now - self.last_scene < SCENE_GAP_S or \
-                self.rnd.random() >= SCENE_P:
+        chance, gap = BANTER.get(self.banter, BANTER['rare'])
+        if self.bank is None or not getattr(self.bank, 'scenes', None) or now - self.last_scene < gap or \
+                self.rnd.random() >= chance:
             return False
         ctx = self.when(view, now)
         fit = [s for s in self.bank.scenes.values() if s['when'] in ctx and s['lines'] and
+               (not s.get('after') or self.heard_scene(s['after'])) and
                not (self.replay and any(LIVE_WORD.search(x.get('t') or '') for x in s['lines']))]
         if not fit:
             return False
         own = [s for s in fit if s['when'] != 'any']     # (one made for this moment, more often than not)
-        pool = own if own and self.rnd.random() < 0.6 else fit
+        back = [s for s in fit if s.get('after') and not self.heard_scene(s['id'])]   # (a running joke, not heard yet)
+        pool = back if back and self.rnd.random() < CALLBACK_P else own if own and self.rnd.random() < 0.6 else fit
         first = pick([s['lines'][0] for s in pool], self.history, self.rnd)
         s = self.bank.scenes[first['sc']]
         self.last_scene = now
@@ -972,7 +1061,11 @@ def view_of(w, now):
     a = w.app
     fol = w.followed()
     view = {'tv': bool(getattr(w, 'tv', False)), 'ch': w.ch(), 'shot': getattr(w, 'shot', None), 'car': None,
-            'move': None, 'studio': None}
+            'move': None, 'studio': None, 'leader': None}
+    board = [e for e in ((w.held() or {}).get('board') or {}).get('entries') or () if e.get('totalMs') is not None]
+    if board:                                            # (the day's #1: the studio names them)
+        top = min(board, key=lambda e: e['totalMs'])
+        view['leader'] = {'sid': str(top.get('steamId') or ''), 'name': top.get('name') or ''}
     mv = ig_tv.notice(a) if view['tv'] else None
     if mv:
         view['move'] = mv.get('to')
@@ -1029,6 +1122,19 @@ def tick(ig, now=None):
     b = _booth
     on = (o['on'] and w is not None and w.on and not w.copilot() and not ig._in_menus() and _stage_up(a))
     if not on:
+        if b is not None and b.session == 'signoff':     # (their goodbye, and hers, to its end)
+            b.step(now, o['volume'])
+            if b.pending or b.speaking(now):
+                return
+            b.reset(None)
+        # WATCH left (not the game's menus over it) after a while: "That's all from us for now..."
+        if b is not None and b.session is not None and b.session != 'signoff' and o['on'] and \
+                (w is None or not w.on) and now - b.started >= SIGNOFF_AFTER_S and b.bank and b.bank.has('signoff'):
+            b.stop()
+            b.reset('signoff')
+            b.push('signoff', now, exp=3.0)
+            b.step(now, o['volume'])
+            return
         if b is not None and (b.session is not None or b.speaking(now)):
             b.stop()
             b.reset(None)
@@ -1040,8 +1146,12 @@ def tick(ig, now=None):
         return
     session = (w.kind, w.slot, getattr(w, 'since', None))
     if session != b.session:
+        fresh = b.session in (None, 'signoff')           # (TV's move to the other daily: still the same watching)
+        started = b.started
         b.stop()
         b.reset(session)
+        b.started = now if fresh else started
+    b.banter = o['banter']
     from . import broadcastfeed
     if broadcastfeed.talking(now):                       # (the stream overlay's own voice: it goes first)
         if b.speaking(now):

@@ -6,8 +6,10 @@ import json
 import os
 import random
 import tempfile
+import time
 import unittest
 from types import SimpleNamespace
+from unittest import mock
 
 from acr_daily import commentator as cm
 
@@ -22,7 +24,13 @@ def bank_of(events):
     return b
 
 
-ALL = list(cm.PRIO) + [ev for v in cm.FOLLOW.values() for ev, _c in v] + \
+def day(y, m, d):
+    return time.localtime(time.mktime((y, m, d, 12, 0, 0, 0, 0, -1)))
+
+
+PLAIN_DAY = day(2026, 11, 18)          # (a Wednesday in November: no season, no special day)
+
+ALL = ['laugh_lead', 'laugh_colour'] + list(cm.PRIO) + [ev for v in cm.FOLLOW.values() for ev, _c in v] + \
     ['filler_drive', 'colour_chat', 'colour_studio', 'colour_intro', 'colour_good', 'colour_bad', 'colour_finish',
      'pace_p1', 'pace_podium', 'pace_top5', 'pace_top10', 'pace_back', 'loc_wales', 'loc_generic', 'surf_gravel',
      'wx_rain', 'tod_night', 'car_groupb', 'funny_drive', 'colour_funny', 'stage_hafren_n'] + \
@@ -165,6 +173,7 @@ class Speaking(unittest.TestCase):
         self.player = FakePlayer()
         self.hist = cm.History(os.path.join(tempfile.mkdtemp(), 'h.json'))
         self.b = cm.Booth(bank_of(ALL), self.player, self.hist, clock=lambda: self.t[0], rnd=random.Random(5))
+        self.b.today = lambda: PLAIN_DAY
         self.b.reset(('daily', 1, 0))
         cm._welcomed_at = -1e9
 
@@ -245,6 +254,7 @@ class Speaking(unittest.TestCase):
                                      shuffle=random.shuffle)
         self.b.welcomed = True
         now = self.t[0]
+        self.b.last_said['scream_good'] = now                  # (no scream before it this time: Screams)
         view = {'car': car(id=1, ids=[1], sid='765', name='Németh Roland', progress=1.0, ms=299000, fin_ms=299000)}
         self.b.spotter.look(car(id=1, ids=[1], progress=0.9, ms=280000), now - 1)
         self.b.look(view, now)
@@ -293,6 +303,7 @@ class Together(unittest.TestCase):
         self.player = FakePlayer()
         self.bank = bank_of(ALL + ['cut_in', 'ask_chat', 'colour_ask', 'colour_fact'])
         self.b = cm.Booth(self.bank, self.player, None, clock=lambda: self.t[0], rnd=random.Random(5))
+        self.b.today = lambda: PLAIN_DAY
         self.b.reset(('daily', 1, 0))
         cm._welcomed_at = -1e9
 
@@ -398,9 +409,149 @@ class Together(unittest.TestCase):
         self.assertEqual(b.scenes['s']['when'], 'rain')
 
 
+class Moments(unittest.TestCase):
+    """Screams and laughs (the user, 30 Nov 2026: "make sure commentators scream sometimes when something happens or
+    laugh when it's funny"), the time of year, running jokes, the day's #1 by name, the goodbye, how often they chat."""
+    setUp, zero, run_out = Together.setUp, Together.zero, Together.run_out
+
+    def test_a_scream_then_the_call_straight_after(self):
+        self.zero()
+        self.b.welcomed = True
+        self.b.spotter.look(car(progress=0.95, ms=290000), self.t[0] - 1)
+        self.b.look({'ch': {}, 'car': car(progress=1.0, ms=299000, fin_ms=299000, times=[300000])}, self.t[0])
+        said = self.run_out(seconds=3)
+        self.assertEqual([e for e, _t in said][:2], ['scream_good', 'finish_fastest'])
+        # (never two screams close together)
+        self.b._scream('stop', self.t[0])
+        self.assertFalse(any(p['event'].startswith('scream') for p in self.b.pending))
+
+    def test_a_laugh_after_something_funny(self):
+        self.zero()
+        self.bank.by_event['funny_drive'][0]['fun'] = True
+        self.bank.by_event['funny_drive'] = self.bank.by_event['funny_drive'][:1]
+        self.b.push('funny_drive', self.t[0], prio=1)
+        self.assertEqual([e for e, _t in self.run_out(seconds=6)], ['funny_drive', 'laugh_colour'])
+        self.b.push('colour_chat', self.t[0], prio=1)            # (not a funny one: no laugh; her chat, his word back)
+        self.assertNotIn('laugh_lead', [e for e, _t in self.run_out(seconds=6)])
+
+    def test_a_laugh_at_a_chats_punchline(self):
+        self.bank.scenes = {'tea': scene_of('tea', 'any', 3)}
+        self.zero()
+        self.b.welcomed, self.b.last_end = True, self.t[0] - 100.0
+        self.b.look({'ch': {}, 'car': None}, self.t[0])
+        said = [e for e, _t in self.run_out(seconds=10)]
+        self.assertEqual(said, ['scene', 'scene', 'scene', 'laugh_colour'])   # (Davis said the last line: Sonia laughs)
+
+    def test_the_time_of_year_and_the_day(self):
+        self.assertEqual(cm.season_of(day(2026, 12, 1)), 'christmas')
+        self.assertEqual(cm.season_of(day(2026, 12, 31)), 'newyear')
+        self.assertEqual(cm.season_of(day(2027, 1, 3)), 'newyear')
+        self.assertEqual(cm.season_of(day(2026, 10, 31)), 'halloween')
+        self.assertIsNone(cm.season_of(day(2026, 11, 30)))
+        self.assertEqual(cm.day_of(day(2026, 11, 30)), 'monday')
+        self.assertEqual(cm.day_of(day(2026, 12, 4)), 'friday')
+        self.assertEqual(cm.day_of(day(2026, 12, 5)), 'weekend')
+        self.b.today = lambda: day(2026, 12, 4)
+        self.assertTrue({'christmas', 'friday'} <= self.b.when({'ch': {}, 'car': None}, self.t[0]))
+        self.zero()
+        self.b.look({'ch': {}, 'car': None}, self.t[0])
+        said = [e for e, _t in self.run_out(seconds=8)]
+        self.assertEqual(said[:2], ['welcome_christmas', 'intro_reply'])
+
+    def test_a_running_joke_only_after_the_first(self):
+        self.b.history = cm.History(os.path.join(tempfile.mkdtemp(), 'h.json'))
+        self.bank.scenes = {'plant': scene_of('plant', 'any'), 'plant_back': dict(scene_of('plant_back', 'any'),
+                                                                                 after='plant')}
+        self.zero()
+        view = {'ch': {}, 'car': None}
+        self.b.welcomed = True
+        firsts = []
+        for _k in range(2):
+            self.b.last_end, self.b.last_scene = self.t[0] - 100.0, -1e9
+            self.b.look(view, self.t[0])
+            firsts.append(self.b.pending[0]['line']['sc'])
+            self.run_out(seconds=16)                             # (the chat, and the laugh after it)
+        self.assertEqual(firsts, ['plant', 'plant_back'])      # (the callback: first once it can come)
+
+    def test_the_days_leader_by_name(self):
+        self.bank.names = {'765': {'name': 'Németh Roland', 'lines': {
+            'top': {'id': 'nt', 't': 'Németh Roland is top of the board today.', 'f': 'names/765-top.mp3', 'ms': 1800}}}}
+        self.zero()
+        self.b.welcomed = True
+        self.b.look({'ch': {}, 'car': None, 'studio': 'top', 'leader': {'sid': '765', 'name': 'Németh Roland'}},
+                    self.t[0])
+        self.assertEqual(self.run_out(seconds=3)[0], ('name_top', 'Németh Roland is top of the board today.'))
+
+    def test_banter_off_and_often(self):
+        self.bank.scenes = {'tea': scene_of('tea', 'any')}
+        self.zero()
+        self.b.welcomed = True
+        self.b.banter = 'off'
+        self.b.last_end = self.t[0] - 100.0
+        self.b.look({'ch': {}, 'car': None}, self.t[0])
+        self.assertFalse(self.b.chatting())
+        self.b.banter, self.b.pending = 'often', []
+        self.b.last_scene = self.t[0] - 100.0                  # (often: 90 s apart is enough)
+        self.b.last_end = self.t[0] - 100.0
+        self.b.look({'ch': {}, 'car': None}, self.t[0])
+        self.assertTrue(self.b.chatting())
+
+
+class Goodbye(unittest.TestCase):
+    def setUp(self):
+        self.player = FakePlayer()
+        self.b = cm.Booth(bank_of(ALL), self.player, None, clock=lambda: 0.0, rnd=random.Random(5))
+        self.b.today = lambda: PLAIN_DAY
+        self.addCleanup(setattr, cm, '_booth', None)
+        cm._booth = self.b
+        self.w = SimpleNamespace(on=True, kind='daily', slot=1, since=1.0, tv=False, copilot=lambda: False,
+                                 replay=None)
+        self.app = SimpleNamespace(s={}, watch=self.w, _on_stage=lambda: True,
+                                   _pulse=lambda: SimpleNamespace(alive=lambda: True, _mode='weekend'))
+        self.menus = False
+        self.ig = SimpleNamespace(app=self.app, _in_menus=lambda: self.menus)
+
+    def watch_for(self, seconds, t0=1000.0):
+        with mock.patch.object(cm, 'view_of', lambda w, now: {'ch': {}, 'car': None}):
+            t = t0
+            while t < t0 + seconds:
+                cm.tick(self.ig, now=t)
+                t += 0.5
+                self.player.busy = False
+        return t
+
+    def test_leaving_watch_after_a_while(self):
+        t = self.watch_for(130)
+        self.w.on = False
+        cm.tick(self.ig, now=t)
+        self.assertEqual(self.b.now_line['event'], 'signoff')
+        self.assertEqual(self.b.session, 'signoff')
+        for k in range(40):                                     # (hers, maybe, then done)
+            cm.tick(self.ig, now=t + 0.5 + k * 0.5)
+            self.player.busy = False
+        self.assertIsNone(self.b.session)
+
+    def test_no_goodbye_after_a_glance_or_in_the_menus(self):
+        t = self.watch_for(30)
+        self.w.on = False
+        cm.tick(self.ig, now=t)
+        self.assertNotEqual((self.b.now_line or {}).get('event'), 'signoff')
+        self.w.on = True
+        t = self.watch_for(130, t)
+        self.menus = True                                       # (the game's menus over WATCH: quiet, no goodbye)
+        cm.tick(self.ig, now=t)
+        self.assertNotEqual((self.b.now_line or {}).get('event'), 'signoff')
+
+
 class Settings(unittest.TestCase):
     def test_defaults_and_the_menu(self):
-        self.assertEqual(cm.opts({}), {'on': True, 'text': True, 'volume': 80})
+        self.assertEqual(cm.opts({}), {'on': True, 'text': True, 'volume': 80, 'banter': 'rare'})
+        self.assertEqual(cm.opts({'commentary': {'banter': 'lots'}})['banter'], 'rare')
+        from acr_daily import ig_settings                       # (SETTINGS > Commentary > Chat between them)
+        a = SimpleNamespace(s={}, save_settings=lambda: None)
+        ig_settings.click(SimpleNamespace(app=a), 'comm_banter', 'often')
+        self.assertEqual(cm.opts(a.s)['banter'], 'often')
+        self.assertIsNotNone(ig_settings.commentary_panel(a))
         from acr_daily.watch import Watch
         app = SimpleNamespace(s={}, save_settings=lambda: None)
         w = Watch(app)

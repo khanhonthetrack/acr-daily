@@ -31,6 +31,9 @@ KINDS = {
     'start': ['{n} is on the start line.', 'And here\'s {n}, ready to go.', '{n} is lined up at the start.'],
     'go': ['And {n} is away!', '{n} is off and running!', 'There goes {n}!'],
     'finish': ['Here comes {n} to the finish!', 'And here\'s {n} at the finish!', '{n}, bringing it home!'],
+    # (the day's #1 named on the studio's board: "the studio talking about the day's leader by name")
+    'top': ['{n} is top of the board today.', 'The time to beat today belongs to {n}.', '{n} sets the pace today.',
+            'Leading the way today, it\'s {n}.'],
 }
 LANGS = {'fr': 'fr-FR', 'be': 'fr-FR', 'it': 'it-IT', 'hu': 'hu-HU', 'pt': 'pt-PT', 'br': 'pt-BR', 'es': 'es-ES',
          'de': 'de-DE', 'at': 'de-DE', 'pl': 'pl-PL', 'cz': 'cs-CZ', 'ar': 'es-AR', 'cl': 'es-ES'}

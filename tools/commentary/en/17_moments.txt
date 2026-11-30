@@ -1,0 +1,156 @@
+# Screams and laughs (the user, 30 Nov 2026: "make sure commentators scream sometimes when something happens or laugh
+# when it's funny"), seasonal welcomes, and the goodbye when WATCH is left. Davis (lead) American, Sonia British.
+
+# ---- a scream first, then the call (commentator.SCREAM_OF picks which and how often)
+## scream_bad | lead | scream
+OHHHH NO!
+WHOA WHOA WHOA!
+NO! NO NO NO!
+OHHH! OH MY GOODNESS!
+AAAH! OH NO!
+OHHHHH!
+OH NO NO NO NO!
+WHOA! LOOK OUT!
+OH MY WORD!
+WHAT?! NO!
+UH OH! UH OH!
+OHHH, THAT'S NOT GOOD!
+OH DEAR, OH DEAR, OH DEAR!
+NOOOO!
+OH! OH! OH!
+YIKES!
+
+## scream_bad | colour | scream
+OH NO!
+OH MY WORD! NO!
+NO, NO, NO!
+OHHH! I can't look!
+AAAH!
+OH, GOODNESS ME!
+WHOA! OH NO!
+OH, CRIKEY!
+NOOO!
+OH! OH DEAR!
+
+## scream_good | lead | scream
+YES! YES! YES!
+OHHH, WHAT A TIME!
+UNBELIEVABLE!
+OH MY! LOOK AT THAT!
+WOOOOO!
+LET'S GO!
+ARE YOU KIDDING ME?!
+OH BABY!
+WOW! WOW! WOW!
+HOLY MOLY!
+INCREDIBLE!
+OH, YES!
+WHAT A RUN!
+GET IN!
+
+## scream_good | colour | scream
+YES! YES!
+OH, WOW!
+GET IN THERE!
+OH MY GOODNESS!
+BRILLIANT! BRILLIANT!
+WOW!
+YES!
+OH, THAT'S MAGIC!
+WHAT A TIME!
+
+## scream_air | lead | scream
+WHOA! LOOK AT THAT AIR!
+UP, UP AND AWAY!
+WHEEEE!
+THEY'RE FLYING!
+OHHH! BIG JUMP!
+AIRBORNE!
+SEND IT!
+WHOOOA!
+
+## scream_air | colour | scream
+WHEEE!
+OH, LOOK AT THAT!
+UP THEY GO!
+OOOH! AIRBORNE!
+WHOA!
+
+# ---- laughing at something funny (after a funny line of the other one's, a chat's punchline)
+## laugh_lead | lead | laugh
+Hahaha!
+Ha ha ha ha!
+Hahaha, oh dear.
+Ha! Hahaha, that's good.
+Hahahaha! Stop it!
+Heh heh. Ha ha ha!
+Hahaha! Oh, I love it.
+Ha ha! Oh man.
+Hahaha, oh my goodness.
+Bwahaha! Sorry. Sorry.
+Ha ha ha! Classic.
+Hahaha! Oh, that's priceless.
+Ha ha ha! You're killing me, Sonia.
+Hahaha! Oh, I needed that.
+
+## laugh_colour | colour | laugh
+Hahaha!
+Ha ha ha!
+Hahaha, oh dear.
+Ha! Oh, that's brilliant.
+Hahaha, stop it, Davis!
+Hehehe. Ha ha ha!
+Hahaha! Oh, I can't.
+Ha ha! Oh, bless them.
+Hahaha, oh my goodness.
+Ha ha ha! Priceless.
+Hahaha! You're terrible, Davis.
+Ha ha! Oh, Davis.
+Hahaha! I've got tears in my eyes.
+
+# ---- the welcome in its season (with their names; Sonia's hello after: intro_reply)
+## welcome_christmas | lead | high
+Merry Christmas, everybody, and welcome to ACR Daily! I'm Davis, and next to me, in a very festive jumper, is Sonia.
+Happy holidays and welcome to ACR Daily! I'm Davis, Sonia's here too, and Santa's watching the split times.
+Ho ho ho! Welcome to ACR Daily. I'm Davis, and alongside me, with a mince pie in hand, is Sonia.
+Welcome to a very festive ACR Daily! I'm Davis, and I'm joined by Sonia. The tree's up, the stage is open.
+Merry Christmas from the booth! I'm Davis, she's Sonia, and the only thing sliding today should be the cars.
+Season's greetings, everyone. Welcome to ACR Daily. I'm Davis, alongside the wonderful Sonia.
+Welcome to ACR Daily, everybody. I'm Davis, and Sonia is next to me, wearing reindeer antlers. I'm not kidding.
+Deck the halls and tighten the belts! Welcome to ACR Daily. I'm Davis, with Sonia.
+
+## welcome_newyear | lead | high
+Happy New Year, and welcome to ACR Daily! I'm Davis, and next to me, as always, is Sonia.
+A brand new year, a brand new stage! Welcome to ACR Daily. I'm Davis, with Sonia.
+Happy New Year, everybody! I'm Davis, Sonia's here, and our resolution is more rallying.
+Welcome to the first ACR Daily of the year. Well, one of them. I'm Davis, alongside Sonia.
+New year, same stopwatch. Welcome to ACR Daily. I'm Davis, and I'm joined by Sonia.
+
+## welcome_halloween | lead | high
+Happy Halloween, and welcome to a spooky ACR Daily! I'm Davis, and next to me is Sonia.
+Welcome to ACR Daily, if you dare! I'm Davis, and Sonia is here, dressed as a very scary stopwatch.
+Trick or treat! Welcome to ACR Daily. I'm Davis, alongside Sonia. Let's hope nobody gets a fright out there.
+Welcome to the Halloween edition of ACR Daily. I'm Davis, with Sonia, and the trees look extra spooky today.
+
+# ---- leaving WATCH after a while: the goodbye, and hers
+## signoff | lead | normal
+That's all from us for now. I'm Davis, she's Sonia, see you on the stages!
+And that's it from the booth. Thanks for watching, everybody.
+That's all for now. From Sonia and me, take care, and drive safe.
+Thanks for joining us. I'm Davis, that was Sonia, and we'll see you next time.
+And we're off air. See you tomorrow for another daily!
+That's a wrap from us. Thanks for watching, folks.
+Time for us to go. Thanks for your company, everybody.
+That's all from ACR Daily for now. Keep it on the road!
+Thanks for watching. Sonia and I will be right here next time.
+And that's the end of our coverage. Bye for now!
+
+## signoff_reply | colour | normal
+Bye, everyone!
+Bye bye! Drive safely.
+Cheerio, everyone!
+See you soon!
+Bye for now. Keep it on the road!
+Thanks for watching. Bye!
+Take care, everyone!
+Bye! And Davis, wash your mug.

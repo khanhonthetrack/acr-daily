@@ -52,14 +52,23 @@ ENERGY = {
     'normal': None,
     'high': ('+3%', '+2%'),
     'peak': ('+5%', '+4%'),
+    # (the user, 30 Nov 2026: "make sure commentators scream sometimes when something happens or laugh when it's
+    # funny"; samples measured: Davis's shouted words alone go up to ~300 Hz from his ~150, the shouting style the
+    # loudest; Sonia raised +30 % clipped, so hers stay at her own volume: SCREAM)
+    'scream': {'rate': '+6%', 'pitch': '+8%'},
+    'laugh': {'pitch': '+3%'},
 }
-HEAD = re.compile(r'^##\s*(\w+)\s*\|\s*(lead|colour)\s*\|\s*(calm|normal|high|peak)\s*$')
-# a conversation of the two (15_banter.txt): "## scene <id> | <when>", then "L: ..." / "C: ..." ("L!:" livelier)
-SCENE_HEAD = re.compile(r'^##\s*scene\s+(\w+)\s*\|\s*(\w+)\s*$')
-SCENE_LINE = re.compile(r'^([LC])(!?):\s*(.+)$')
+SCREAM = {'lead': {'volume': '+15%', 'style': 'shouting'}, 'colour': {}}   # (per voice, on top of ENERGY['scream'])
+HEAD = re.compile(r'^##\s*(\w+)\s*\|\s*(lead|colour)\s*\|\s*(calm|normal|high|peak|scream|laugh)\s*$')
+# a conversation of the two (15_banter.txt): "## scene <id> | <when> [| after <scene>]", then "L: ..." / "C: ..."
+# ("L!:" livelier, "L~:" laughing); after: a running joke, only once that scene has been heard
+SCENE_HEAD = re.compile(r'^##\s*scene\s+(\w+)\s*\|\s*(\w+)\s*(?:\|\s*after\s+(\w+)\s*)?$')
+SCENE_LINE = re.compile(r'^([LC])([!~]?):\s*(.+)$')
 WHEN = {'any', 'studio', 'car', 'slow', 'fast', 'crash', 'snow', 'rain', 'fog', 'night', 'morning', 'evening',
         'montecarlo', 'sweden', 'wales', 'greece', 'alsace', 'london', 'portugal', 'thierache', 'chile', 'spain',
-        'corsica', 'kenya', 'mexico', 'germany', 'italy', 'groupb', 'wrc', 'rally2', 'rally4', 'groupa', 'classic'}
+        'corsica', 'kenya', 'mexico', 'germany', 'italy', 'groupb', 'wrc', 'rally2', 'rally4', 'groupa', 'classic',
+        'christmas', 'newyear', 'halloween', 'monday', 'friday', 'weekend'}
+FUN_GROUPS = ('funny_drive', 'colour_funny')     # (and every line of a *funny* file: the other one may laugh after it)
 
 
 def parse(lang):
@@ -82,7 +91,7 @@ def parse(lang):
                         if sm.group(1) in scenes:
                             raise ValueError('%s:%d: scene %s twice' % (name, n, sm.group(1)))
                         scenes.add(sm.group(1))
-                        group, scene = None, {'sc': sm.group(1), 'when': sm.group(2), 'n': 0}
+                        group, scene = None, {'sc': sm.group(1), 'when': sm.group(2), 'n': 0, 'after': sm.group(3)}
                         continue
                     m = HEAD.match(line)
                     if not m:
@@ -95,9 +104,12 @@ def parse(lang):
                     lm = SCENE_LINE.match(line)
                     if not lm:
                         raise ValueError('%s:%d: a scene line is "L: ..." or "C: ...": %r' % (name, n, line))
-                    out.append({'e': 'scene', 'v': 'lead' if lm.group(1) == 'L' else 'colour',
-                                'energy': 'high' if lm.group(2) else 'normal', 't': lm.group(3).strip(),
-                                'sc': scene['sc'], 'n': scene['n'], 'when': scene['when']})
+                    x = {'e': 'scene', 'v': 'lead' if lm.group(1) == 'L' else 'colour',
+                         'energy': {'!': 'high', '~': 'laugh'}.get(lm.group(2), 'normal'), 't': lm.group(3).strip(),
+                         'sc': scene['sc'], 'n': scene['n'], 'when': scene['when']}
+                    if scene['after']:
+                        x['after'] = scene['after']
+                    out.append(x)
                     scene['n'] += 1
                     continue
                 if group is None:
@@ -106,7 +118,13 @@ def parse(lang):
                 if key in seen:
                     raise ValueError('%s:%d: said twice in %s: %r' % (name, n, group[0], line))
                 seen.add(key)
-                out.append({'e': group[0], 'v': group[1], 'energy': group[2], 't': line})
+                x = {'e': group[0], 'v': group[1], 'energy': group[2], 't': line}
+                if 'funny' in name or group[0] in FUN_GROUPS:
+                    x['fun'] = True
+                out.append(x)
+    for x in out:
+        if x.get('after') and x['after'] not in scenes:
+            raise ValueError('scene %s: after %s, no such scene' % (x['sc'], x['after']))
     return out
 
 
@@ -145,16 +163,24 @@ def spoken(text):
     return ''.join(out)
 
 
-def ssml(voice, energy, text, params=None):
+def ssml(voice, energy, text, params=None, role=None):
     body = spoken(text)
     p = ENERGY.get(energy)
-    if p:
+    if isinstance(p, dict):                       # (scream, laugh: prosody, a louder voice, a speaking style)
+        p = dict(p, **(SCREAM.get(role) or {})) if energy == 'scream' else dict(p)
+        style = p.pop('style', None)
+        attrs = ' '.join('%s="%s"' % (k, p[k]) for k in ('rate', 'pitch', 'volume') if p.get(k))
+        if attrs:
+            body = '<prosody %s>%s</prosody>' % (attrs, body)
+        if style:
+            body = '<mstts:express-as style="%s" styledegree="2">%s</mstts:express-as>' % (style, body)
+    elif p:
         attrs = ' '.join('%s="%s"' % (k, v) for k, v in (('rate', p[0]), ('pitch', p[1])) if v)
         body = '<prosody %s>%s</prosody>' % (attrs, body)
     lang = voice[:5]                              # (the voice's own: en-GB, en-US)
     extra = ' parameters="%s"' % escape(params) if params else ''
-    return ('<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="%s"><voice name="%s"%s>%s'
-            '</voice></speak>' % (lang, voice, extra, body))
+    return ('<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts="https://www.w3.org/2001/mstts"'
+            ' xml:lang="%s"><voice name="%s"%s>%s</voice></speak>' % (lang, voice, extra, body))
 
 
 def billable(doc):
@@ -233,6 +259,8 @@ def synth(key, doc, tries=6):
                 continue
             if e.code == 400 and '<lang ' in doc:          # (a language this voice can't switch to: said as written)
                 return synth(key, re.sub(r'</?lang[^>]*>', '', doc), tries)
+            if e.code == 400 and 'express-as' in doc:      # (a style this voice hasn't: without it)
+                return synth(key, re.sub(r'</?mstts:express-as[^>]*>', '', doc), tries)
             raise SystemExit('Azure said %d: %s' % (e.code, (e.read() or b'')[:300].decode('utf-8', 'replace')))
         except OSError as e:
             print('  network: %s, again in 10 s' % e, flush=True)
@@ -278,6 +306,10 @@ def write_bank(lang, lines, voices):
         y = {'id': line_id(x, voices), 'e': x['e'], 'v': x['v'], 't': shown(x['t']), 'f': f, 'ms': ms}
         if x.get('sc'):
             y.update(sc=x['sc'], n=x['n'], when=x['when'])
+            if x.get('after'):
+                y['after'] = x['after']
+        if x.get('fun'):
+            y['fun'] = True
         keep.append(y)
     bank = {'version': 1, 'lang': lang, 'voices': {k: {'label': v['label']} for k, v in voices.items()}, 'lines': keep,
             'names': names}
@@ -343,8 +375,8 @@ def main():
         docs = []
         for spec in a.sample_voices.split(','):
             if spec == 'booth':                           # (each line in its own commentator's voice, one file)
-                docs += [(spec, x, ssml(voices[x['v']]['name'], x['energy'], x['t'], voices[x['v']].get('params')))
-                         for x in picks]
+                docs += [(spec, x, ssml(voices[x['v']]['name'], x['energy'], x['t'], voices[x['v']].get('params'),
+                                        role=x['v'])) for x in picks]
                 continue
             name, params = voice_spec(spec)
             docs += [(spec, x, ssml(name, x['energy'], x['t'], params)) for x in picks]
@@ -373,7 +405,7 @@ def main():
         f = file_of(x, voices)
         if not os.path.exists(os.path.join(folder, f)):
             v = voices[x['v']]
-            todo.append((x, f, ssml(v['name'], x['energy'], x['t'], v.get('params'))))
+            todo.append((x, f, ssml(v['name'], x['energy'], x['t'], v.get('params'), role=x['v'])))
     if a.limit:
         todo = todo[:a.limit]
     chars = sum(billable(d) for _x, _f, d in todo)

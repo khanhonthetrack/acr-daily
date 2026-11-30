@@ -99,13 +99,15 @@ def commentary_panel(a):
     o = commentator.opts(a.s)
     vol = min(COMMENTARY_VOLUMES, key=lambda v: abs(v - o['volume']))
     return panel(_('Commentary'),
-                 setting(_('Commentators in WATCH'), _('Two British commentators call the stage while you watch '
-                                                      '(English).'),
+                 setting(_('Commentators in WATCH'), _('Davis and Sonia call the stage while you watch (English).'),
                          switch('comm_on', o['on'])),
                  setting(_('Words on screen'), _('What they say, at the bottom of the broadcast.'),
                          switch('comm_text', o['text'])),
                  setting(_('Volume'), None, under=choices('comm_vol', [(str(v), '%d%%' % v) for v in COMMENTARY_VOLUMES],
-                                                          str(vol))))
+                                                          str(vol))),
+                 setting(_('Chat between them'), _('Their little conversations in the quiet moments.'),
+                         under=choices('comm_banter', [('off', _('OFF')), ('rare', _('RARE')), ('often', _('OFTEN'))],
+                                       o['banter'])))
 
 
 def stream_panel(a):
@@ -373,10 +375,13 @@ def click(ig, action, arg):
         else:
             r['send'] = 'ask' if arg == 'ask' else 'auto'
         a.save_settings()
-    elif action in ('comm_on', 'comm_text', 'comm_vol'):   # (WATCH's commentators: commentator.py)
+    elif action in ('comm_on', 'comm_text', 'comm_vol', 'comm_banter'):   # (WATCH's commentators: commentator.py)
+        from . import commentator
         c = a.s.setdefault('commentary', {})
         if action == 'comm_vol':
             c['volume'] = max(0, min(100, int(arg)))
+        elif action == 'comm_banter':
+            c['banter'] = arg if arg in commentator.BANTER else commentator.DEFAULTS['banter']
         else:
             c['on' if action == 'comm_on' else 'text'] = on
         a.save_settings()
