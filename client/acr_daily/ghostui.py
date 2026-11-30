@@ -561,8 +561,12 @@ class GhostOverlay:
             if check and math.dist((f.x, f.y, f.z), pose[:3]) <= DRAW_OUT_M:   # (a label only near: sight only there)
                 path = []
                 if ahead is not None:
+                    # (the gap is kept GAP_S: their trace may have changed under it since, a new run, so that
+                    # passed() finds you nowhere on it. None into path() threw and the whole frame was lost, the mod's
+                    # cars not moved: 30 Nov 2026, in TV's half hour)
                     at = d.trace.passed(f.x, f.z)
-                    path = d.trace.path(at, d.clock_now(now) or at, 4.0)
+                    if at is not None:
+                        path = d.trace.path(at, d.clock_now(now) or at, 4.0)
                 sights[d.id] = gc.in_sight(cam.pos, pose[:3], path)
             cars.append((cid, pose, LIVE_COL, d.name, sights.get(d.id, True), (d.car, d.root)))
             country = getattr(d, 'country', None)
