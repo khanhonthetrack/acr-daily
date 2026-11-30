@@ -92,6 +92,8 @@ def acr(ov, pos=None, clock=False, logo=None):
     # run under way, where it is the gap to P1 (the timer window's own rule: app.Overlay._sync_line)
     noted = bool((ov.get('alert') or {}).get('head')) and ov.get('status') not in ('live', 'rec')
     if ov.get('line') and _t(ov['line'][0]) and not noted:
+        # (one line, however long: the strip is two rows, its chip and this, the box as wide as the words; the user,
+        # 29 Nov 2026: "I want only 2 rows, even if the second row is a bit longer. That's for all messages")
         out['line'], out['line_c'] = _t(ov['line'][0]), _c(ov['line'][1])
     if clock:
         t, tc = ov['time']
