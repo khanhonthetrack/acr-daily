@@ -1,4 +1,4 @@
-"""WATCH's built-in commentary: two commentators in the booth (Davis, American; Sonia, British), recorded lines played as things happen on the
+"""WATCH's built-in commentary: two commentators in the booth (David, American; Ava, British), recorded lines played as things happen on the
 stage watched (the user, 30 Nov 2026: "Work on the in-game built-in commentary (english first), just like in FIFA/ EA
 FC. Record as much variants of the commentary to be run ONLY IN THE WATCH MODE ... British commentary. Make it look
 nice and harmonic with the game").
@@ -6,11 +6,11 @@ nice and harmonic with the game").
 The lines are recorded once (tools/commentary/record.py, Azure's neural voices) and shipped with the app:
 commentary/<lang>/bank.json and one MP3 per line. Nothing is synthesised while watching, nothing is sent anywhere.
 
-    lead     Davis, the play-by-play voice: the welcome, the launch, the splits, a stop, the finish...
-    colour   Sonia, the analyst beside him: a word after his (a follow-up), the stage, the car, quiet-moment chat
+    lead     David, the play-by-play voice: the welcome, the launch, the splits, a stop, the finish...
+    colour   Ava, the analyst beside him: a word after his (a follow-up), the stage, the car, quiet-moment chat
 
 The two talk to each other, by name (the user, 30 Nov 2026: "synergy ... They refer to each other. They talk to each
-other"): they introduce themselves (welcome_named, intro_reply), Davis asks her (ASK) and she always answers a question
+other"): they introduce themselves (welcome_named, intro_reply), David asks her (ASK) and she always answers a question
 of his, he has a word back after hers (ack_*), she asks him (colour_ask, lead_answer), he cuts in when something
 happens mid-chat (cut_in); and now and then, in a quiet moment, a short conversation of theirs that fits it (a scene:
 coffee for a sleepy run, tape after a crash, cinnamon buns in Sweden).
@@ -35,9 +35,11 @@ import threading
 import time
 
 DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'commentary')
-DEFAULTS = {'on': True, 'text': False, 'music': True, 'volume': 80, 'banter': 'rare'}
+DEFAULTS = {'on': True, 'text': False, 'music': True, 'volume': 80, 'banter': 'often'}
 # how often the two chat (a scene) in a quiet moment, and the least time between two chats (s): SETTINGS > Commentary
-BANTER = {'off': (0.0, 1e12), 'rare': (0.3, 150.0), 'often': (0.55, 75.0)}   # (more talk between the two: 1 Dec)
+# (the user, 1 Dec 2026, the S0 recast: "I want 2X more banter, they should talk at most every 5 seconds ... People
+# talking back and forth": OFTEN the default, a chat about every half minute of quiet; RARE what OFTEN was)
+BANTER = {'off': (0.0, 1e12), 'rare': (0.55, 75.0), 'often': (0.8, 25.0)}
 
 # a test's own log of what is said and what the booth sees (a file named by ACR_DAILY_COMMENTARY_LOG; none: nothing)
 DEBUG_LOG = os.environ.get('ACR_DAILY_COMMENTARY_LOG') or None
@@ -70,7 +72,8 @@ PRIO = {
     'losing': 4, 'start_line': 4, 'switch_car': 3, 'hairpin': 3, 'halfway': 3, 'studio_top': 3, 'studio_lines': 3,
     'studio_sectors': 3, 'studio_stage': 3, 'waiting': 2, 'cam_heli': 2, 'cam_onboard': 2,
     # a driver's own line (names.py) in place of the generic one; their finish called before where it puts them
-    'name_join': 3, 'name_start': 4, 'name_go': 7, 'name_finish': 11,
+    'name_join': 3, 'name_start': 4, 'name_go': 7, 'name_finish': 11, 'name_drive': 3, 'name_cdrive': 3,
+    'name_cfinish': 6, 'name_rep': 6,
 }
 # their own names, more (the user, 1 Dec 2026: "I can't hear any driver names from commentators. Make it more often"):
 # on every change of car, at the start and away, at the finish; now and then in a quiet moment, and back from a replay
@@ -81,10 +84,17 @@ NAME_GAP_S = 90.0                 # ...the same driver's name not again within t
 NAME_QUIET_GAP_S = 300.0          # (a quiet moment's: one recorded line a driver, "Let's see how Gomafu is getting on"
 #                                   three times in five minutes in the TV test of 1 Dec 2026)
 NAME_AFTER_REPLAY_P = 0.5         # back from TV's replay: "Over to X now", this often
+# (the user, 1 Dec 2026: "I want commentators to refer to them once in a while (at least once while they are driving)"):
+# a car followed while it drives: its driver named this long after it was picked up (their own 'drive' line, David's,
+# or Ava's 'cdrive'), then again now and then while it drives on
+NAME_DRIVE_FIRST_S = (6.0, 18.0)
+NAME_DRIVE_EVERY_S = (40.0, 80.0)
+NAME_DRIVE_COLOUR_P = 0.35
+NAME_CFINISH_P = 0.35             # a finish: Ava's word on the driver by name, in place of her generic one, this often
 # quiet moments: (event, weight) with a car on the stage / between cars
 QUIET_CAR = (('filler_drive', 0.32), ('colour_chat', 0.25), ('funny_drive', 0.13), ('colour_funny', 0.15),
              ('carx', 0.08), ('colour_fact', 0.07),         # (carx: the followed car's own story)
-             ('colour_ask', 0.05))                           # (Sonia asking Davis how this run ends)
+             ('colour_ask', 0.05))                           # (Ava asking David how this run ends)
 CARX_GAP_S, CARX_FRESH_S = 300.0, 1800.0   # a car's own story: this far apart; skipped once all were heard this lately
 QUIET_STUDIO = (('colour_studio', 0.45), ('colour_chat', 0.2), ('colour_funny', 0.2), ('colour_fact', 0.15))
 CUTS = 8                          # an event this important cuts short a line under FILLER_MAX
@@ -104,7 +114,7 @@ FOLLOW = {
     'on_for_win': [('colour_good', 0.35)], 'studio_top': [('colour_studio', 0.4)],
     'studio_lines': [('colour_studio', 0.35)], 'studio_sectors': [('colour_studio', 0.35)],
     'studio_stage': [('colour_intro', 0.45)],
-    # the two by name (14_together.txt): Sonia's hello to Davis; Davis's word back after her chat, her joke; his
+    # the two by name (14_together.txt): Ava's hello to David; David's word back after her chat, her joke; his
     # answer to her question
     'welcome_named': [('intro_reply', 1.0)], 'welcome_tv_named': [('intro_reply', 1.0)],   # (named: she answers)
     'colour_chat': [('ack_colour', 0.15)], 'colour_fact': [('ack_colour', 0.15)], 'carx': [('ack_colour', 0.12)],
@@ -128,52 +138,52 @@ SEASON_WELCOME_P = 0.5            # in its season (Christmas, the new year, Hall
 CALLBACK_P = 0.5                  # a running joke that can come back now, before any other chat
 LEADER_P = 0.6                    # the studio's board: the day's #1 by name, when their line is recorded
 SIGNOFF_AFTER_S = 120.0           # WATCH left after this long: their goodbye
-# Davis asking Sonia first ("Sonia, what happened there?"), this often, before her word: the event she answers with ->
+# David asking Ava first ("Ava, what happened there?"), this often, before her word: the event she answers with ->
 # his question's
 ASK = {'colour_stop': 'ask_moment', 'colour_impact': 'ask_moment', 'colour_moment': 'ask_moment',
        'colour_reset': 'ask_moment', 'colour_finish': 'ask_finish', 'colour_fastest': 'ask_finish',
        'colour_studio': 'ask_studio', 'colour_chat': 'ask_chat', 'colour_fact': 'ask_chat', 'carx': 'ask_car'}
 ASK_P = 0.25
-# Davis's open questions: the only ones asked before an answer not written for a question (her chat, a fact). "Sonia, is
+# David's open questions: the only ones asked before an answer not written for a question (her chat, a fact). "Ava, is
 # this a stage for the brave or for the clever?" was answered with how many notes a co-driver reads (the TV test, 1 Dec
 # 2026). English lines only; the other languages ask as before.
 OPEN_ASKS = {
-    "Sonia, you've seen a few of these. What's going through your mind?",
-    "Sonia, give us a bit of wisdom while we watch.",
-    "What do you make of it all so far, Sonia?",
-    "Sonia, you've got that look. Something on your mind?",
-    "Sonia, what do people at home not realise about this?",
-    "Quiet moment here, Sonia. Tell us something we don't know.",
-    "What's your take, Sonia?",
-    "Sonia, educate me. I'm just the guy who shouts.",
-    "Over to you, Sonia. Anything catching your eye?",
-    "Sonia, what are you scribbling in that notebook?",
-    "I can see you thinking, Sonia. Go on.",
-    "Give me your thoughts, Sonia.",
-    "Sonia, you've been very quiet. That usually means you've spotted something.",
+    "Ava, you've seen a few of these. What's going through your mind?",
+    "Ava, give us a bit of wisdom while we watch.",
+    "What do you make of it all so far, Ava?",
+    "Ava, you've got that look. Something on your mind?",
+    "Ava, what do people at home not realize about this?",
+    "Quiet moment here, Ava. Tell us something we don't know.",
+    "What's your take, Ava?",
+    "Ava, educate me. I'm just the guy who shouts.",
+    "Over to you, Ava. Anything catching your eye?",
+    "Ava, what are you scribbling in that notebook?",
+    "I can see you thinking, Ava. Go on.",
+    "Give me your thoughts, Ava.",
+    "Ava, you've been very quiet. That usually means you've spotted something.",
 }
 OPEN_ASK_FOR = {'colour_chat', 'colour_fact', 'colour_funny'}
-# Sonia asking Davis (colour_ask -> lead_answer): his answers are "no predictions" ones, but for four questions that
-# have their own; the questions none of them answers ("Davis, would you be this quick?" -> "I'll keep my prediction to
+# Ava asking David (colour_ask -> lead_answer): his answers are "no predictions" ones, but for four questions that
+# have their own; the questions none of them answers ("David, would you be this quick?" -> "I'll keep my prediction to
 # myself!", the TV test of 1 Dec 2026) are not asked. English lines only.
 ASK_OWN_ANSWER = {
-    "Davis, who do you think will be top by the end of the day?": "The bravest one, Sonia!",
-    "Davis, would you rather drive this stage or watch it?": "Watch it, definitely! I like being alive!",
-    "Davis, what's your favourite moment so far today?": "That big jump earlier! Easily!",
-    "Davis, are you as nervous as I am?": "More nervous, Sonia! Much more!",
+    "David, who do you think will be top by the end of the day?": "The bravest one, Ava!",
+    "David, would you rather drive this stage or watch it?": "Watch it, definitely! I like being alive!",
+    "David, what's your favorite moment so far today?": "That big jump earlier! Easily!",
+    "David, are you as nervous as I am?": "More nervous, Ava! Much more!",
 }
 ASK_PREDICT = {
-    "What do you reckon, Davis, can they keep this pace to the end?", "Davis, honestly, how do you think this run ends?",
-    "So Davis, is this a top-ten run or not?", "What's your gut feeling on this one, Davis?",
-    "Davis, if you had to bet, where do they finish?", "Davis, how are you feeling about this run?",
-    "Davis, any predictions?", "Do you think they can find a bit more, Davis?",
-    "Go on then, Davis. Where's this one going to end up?", "Davis, do you think they can hold on to this?",
-    "Davis, what's your gut feeling here?", "Davis, top five or not?", "Davis, how do you think this one finishes?",
-    "Davis, do you think they'll go top?", "Davis, what's your prediction?",
+    "What do you think, David, can they keep this pace to the end?", "David, honestly, how do you think this run ends?",
+    "So David, is this a top-ten run or not?", "What's your gut feeling on this one, David?",
+    "David, if you had to bet, where do they finish?", "David, how are you feeling about this run?",
+    "David, any predictions?", "Do you think they can find a bit more, David?",
+    "Go on then, David. Where's this one going to end up?", "David, do you think they can hold on to this?",
+    "David, what's your gut feeling here?", "David, top five or not?", "David, how do you think this one finishes?",
+    "David, do you think they'll go top?", "David, what's your prediction?",
 }
-ANSWER_YES = {"I'd love to say yes!", "My heart says yes, my head says wait!", "I'd never bet against them, Sonia!"}
+ANSWER_YES = {"I'd love to say yes!", "My heart says yes, my head says wait!", "I'd never bet against them, Ava!"}
 YES_NO_ASK = re.compile(r'\b(can they|do you think they|is this|or not)\b', re.I)
-# a line of Davis's that asks Sonia by name ("Sonia, are you seeing this split?") always gets her answer: hers after
+# a line of David's that asks Ava by name ("Ava, are you seeing this split?") always gets her answer: hers after
 # the event's own (FOLLOW), else this
 REPLY_TO = {'split_fastest_big': 'colour_good', 'split_fastest_small': 'colour_good', 'split_close': 'colour_good',
             'jump': 'colour_jump', 'stop': 'colour_stop', 'impact': 'colour_impact', 'big_moment': 'colour_moment',
@@ -181,18 +191,20 @@ REPLY_TO = {'split_fastest_big': 'colour_good', 'split_fastest_small': 'colour_g
 # (what they call her when they talk to her: the user, 1 Dec 2026, 'calling someone "Zofio" is very weird, too formal.
 # "Zosiu" is better')
 CALLED = {'ZOFIA': ('Zosi',)}
-NAMED_P = 0.7                    # the welcome with their names ("I'm Davis, and alongside me is Sonia"), this often
+NAMED_P = 0.7                    # the welcome with their names ("I'm David, and alongside me is Ava"), this often
 # the two chatting (15_banter.txt...): now and then in a quiet moment, never two close together (BANTER: how often)
 SLOW_MS, FAST_MS = 4000.0, 500.0  # the car followed this far behind the day's #1: slow; this close or ahead: fast
 CRASH_S = 90.0                    # a stop, a reset, a hit this recent: the crash's banter fits
-CUT_IN_P, CUT_IN_GAP_S = 0.5, 60.0  # "Sorry Sonia, hold that thought!" before what cuts the chat short
+STUDIO_CHAT_GAP_X, STUDIO_PAGE_QUIET_S = 2.5, 10.0   # (_chat: the studio's chats further apart, not as a page comes)
+CUT_IN_P, CUT_IN_GAP_S = 0.5, 60.0  # "Sorry Ava, hold that thought!" before what cuts the chat short
 # what the stage is (scene_events) -> the banter that fits it
 WHEN_OF = {'wx_snow': 'snow', 'wx_lightsnow': 'snow', 'wx_blizzard': 'snow', 'wx_rain': 'rain', 'wx_lightrain': 'rain',
            'wx_storm': 'rain', 'wx_fog': 'fog', 'tod_night': 'night', 'tod_morning': 'morning',
            'tod_evening': 'evening', 'tod_dusk': 'evening'}
 GAP_S = {'chain': 0.35, 'high': 0.8, 'low': 2.2}   # silence before a line: a follow-up / an important one / the rest
 SAME_S = 14.0                     # the same event not again sooner (splits and finishes excepted)
-QUIET_S = (13.0, 22.0)            # a run with nothing said this long: chat
+QUIET_S = (2.5, 5.0)              # a run with nothing said this long: chat (the user, 1 Dec 2026: "talk at most every
+#                                   5 seconds"; was 13-22 s)
 CAPTION_LINGER_S = 0.9            # a caption stays this long after its line
 HOLD_PRIO = 5                     # a line this important holds WATCH's AUTO cut to another car while said
 REPLAY_END_S = 15.0               # a REPLAY held at its end (the finish line): still said this long (the finish call)
@@ -258,14 +270,20 @@ class Bank:
             s['lines'].sort(key=lambda x: x.get('n') or 0)
         self.names = data.get('names') if isinstance(data.get('names'), dict) else {}
 
-    def name_line(self, sid, name, kind):
-        """A driver's own line ('join', 'start', 'go', 'finish': names.py), as a line of the bank, or None: none
-        recorded for them, or they are called something else now (a name changed since: not the old one said)."""
+    def name_line(self, sid, name, kind, history=None, rnd=random):
+        """A driver's own line ('join', 'drive', 'start', 'go', 'finish', 'cdrive', 'rep'...: names.py), as a line of
+        the bank, or None: none recorded for them, or they are called something else now (a name changed since: not
+        the old one said). English has several of a kind (a list): the one heard least lately."""
         d = self.names.get(str(sid or '')) if sid else None
         x = (d or {}).get('lines', {}).get(kind)
         if not x or _norm(d.get('name')) != _norm(name):
             return None
-        return dict(x, e='name_' + kind, v='lead')
+        if isinstance(x, list):
+            history = history if history is not None else getattr(self, 'history', None)   # (booth() sets it)
+            x = pick([y for y in x if isinstance(y, dict) and y.get('f')], history, rnd)
+            if x is None:
+                return None
+        return dict(x, e='name_' + kind, v=x.get('v') or 'lead')
 
     def __bool__(self):
         return bool(self.by_event)
@@ -292,8 +310,10 @@ def _norm(name):
 CJK_TIMES = ('zh', 'ja')               # (the seconds' word after the seconds, the thousandths after it: 三分二十一秒四五六)
 
 
-def time_keys(lang, ms):
-    """A run's time, '3:21.456' -> the clips' keys: three minutes, twenty-one point four five six. None: too long."""
+def time_keys(lang, ms, style='full', rnd=random):
+    """A run's time, '3:21.456' -> the clips' keys: three minutes, twenty-one point four five six. None: too long.
+    English says it one of three ways (the user, 1 Dec 2026: "7:16:8"): 'full' as above, 'tenths' "seven minutes,
+    sixteen point eight", 'bare' "seven sixteen point eight" (the seconds as the clock's minutes: "seven oh five")."""
     ms = int(round(ms))
     m, s, k = ms // 60000, (ms // 1000) % 60, ms % 1000
     if ms < 0 or m >= 30:
@@ -302,17 +322,37 @@ def time_keys(lang, ms):
     head = ['m%d' % m] if m else []
     if lang in CJK_TIMES:
         return head + ['s%d' % s] + digits
+    if lang == 'en':
+        style = style or rnd.choice(('full', 'tenths', 'tenths', 'bare', 'bare'))
+        if style == 'bare' and m and s:
+            return ['n%d' % m, 'c%d' % s, 'pt', digits[0]]
+        if style in ('tenths', 'bare'):
+            return head + ['n%d' % s, 'pt', digits[0]]
     return head + ['n%d' % s, 'pt'] + digits
 
 
-def gap_keys(lang, ms):
-    """A gap, 2345 -> two point three seconds; under a second, two decimals: zero point four two seconds."""
+def gap_keys(lang, ms, rnd=None):
+    """A gap, 2345 -> two point three seconds; under a second, two decimals: zero point four two seconds. English as a
+    commentator says it: "three tenths", "four hundredths", "half a second", "one second", "two point three seconds",
+    "twenty-four seconds"."""
     ms = abs(int(round(ms)))
     s = ms // 1000
     if s >= 60:
         m, s = s // 60, s % 60
         return None if m >= 30 else ['m%d' % m, 'n%d' % s, 'sw']
     tenth, hundredth = ms // 100 % 10, ms // 10 % 10
+    if lang == 'en':
+        if ms < 95:
+            return ['hd%d' % max(1, min(9, int(round(ms / 10.0))))]
+        if ms < 1000:
+            if 450 <= ms < 550 and rnd is not None and rnd.random() < 0.5:
+                return ['hs']
+            return ['tn%d' % max(1, tenth)]
+        if s >= 20:
+            return ['n%d' % s, 'sw']
+        if tenth == 0:
+            return ['n%d' % s, 'sw1' if s == 1 else 'sw']
+        return ['n%d' % s, 'pt', 'n%d' % tenth, 'sw']
     return ['n%d' % s, 'pt', 'n%d' % tenth] + (['n%d' % hundredth] if s == 0 else []) + ['sw']
 
 
@@ -321,13 +361,14 @@ def clock_keys(lang, h, m):
     return ['h%d' % h, 'c%d' % m]
 
 
-def slot_keys(lang, slot, value):
+def slot_keys(lang, slot, value, rnd=None):
+    """rnd: the way it's said drawn (English: time_keys' styles, "half a second"); None: the full time, the plain gap."""
     if value is None:
         return None
     if slot == 'TIME':
-        return time_keys(lang, value)
+        return time_keys(lang, value, None if rnd else 'full', rnd or random)
     if slot == 'GAP':
-        return gap_keys(lang, value)
+        return gap_keys(lang, value, rnd)
     if slot == 'CLOCK':
         return clock_keys(lang, value[0], value[1])
     return None
@@ -337,9 +378,9 @@ SAY_DIR_N = 4                          # (the put-together files, in turn: the o
 _say_n = 0
 
 
-def compose(bank, line, vals):
+def compose(bank, line, vals, rnd=None):
     """A line with a number in it, said with these values ({'TIME': ms, 'GAP': ms, 'CLOCK': (h, m)}) -> (its MP3's
-    path, its length ms), or None: a value missing, or a clip of it not recorded."""
+    path, its length ms), or None: a value missing, or a clip of it not recorded. rnd: slot_keys'."""
     global _say_n
     nums = bank.nums.get(line.get('v') or 'lead') or {}
     files, ms = [], 0
@@ -348,7 +389,7 @@ def compose(bank, line, vals):
             files.append(os.path.join(bank.folder, p['f']))
             ms += p.get('ms') or 0
             continue
-        keys = slot_keys(bank.lang, p.get('slot'), (vals or {}).get(p.get('slot')))
+        keys = slot_keys(bank.lang, p.get('slot'), (vals or {}).get(p.get('slot')), rnd)
         if not keys:
             return None
         for k in keys:
@@ -620,7 +661,7 @@ def car_event(car, cls=''):
 
 
 def answers_for(asked, lines):
-    """Davis's answers (lead_answer lines) that fit what Sonia asked (ASK_OWN_ANSWER, ASK_PREDICT): its own answer, or
+    """David's answers (lead_answer lines) that fit what Ava asked (ASK_OWN_ANSWER, ASK_PREDICT): its own answer, or
     a "no predictions" one (a "yes" only to a yes-or-no question). A question not known (another language): all."""
     own = ASK_OWN_ANSWER.get(asked)
     if own:
@@ -974,7 +1015,7 @@ class Booth:
     def push(self, event, now, prio=None, chain=False, exp=None, line=None, then=None, rest=None, vals=None,
              rest_event='scene'):
         """An event waiting to be said (line: that very line, a driver's own, not one picked from the event's; then:
-        Sonia's event answering this question of Davis's; rest: the lines of a chat still to come after this one; vals:
+        Ava's event answering this question of David's; rest: the lines of a chat still to come after this one; vals:
         the numbers its line may say, {'TIME': ms, 'GAP': ms}, over the moment's own: self.vals)."""
         if line is None and self.bank is not None and not self.bank.has(event):
             return
@@ -1061,7 +1102,7 @@ class Booth:
             return False
         path, ms = line.get('path') or (self.bank.path(line) if self.bank is not None else None), line.get('ms') or 2500
         if line.get('parts') and self.bank is not None:
-            made = compose(self.bank, line, vals)
+            made = compose(self.bank, line, vals, self.rnd)
             if made is None:                                 # (its number can't be said now: another line of it)
                 if item.get('line') is not None or item.get('rest'):
                     return False
@@ -1100,14 +1141,20 @@ class Booth:
             if self.rnd.random() < SCENE_LAUGH_P:
                 self._laugh_at(line, now, item['prio'], exp)
             return True
-        if item.get('then'):                             # (Davis asked her: Sonia answers)
+        if item.get('then'):                             # (David asked her: Ava answers)
             self.push(item['then'], now, prio=item['prio'], chain=True, exp=exp)
             return True
         ev = item['event']
+        fin = getattr(self, '_fin_car', None)
+        if ev.startswith('finish_') and fin and self.bank is not None and self.rnd.random() < NAME_CFINISH_P:
+            own = self.bank.name_line(fin.get('sid'), fin.get('name'), 'cfinish')
+            if own is not None:                          # ("A solid run from X, David.")
+                self.push('name_cfinish', now, prio=max(1, item['prio'] - 1), chain=True, exp=exp, line=own)
+                return True
         follow = FOLLOW.get(ev) or (FOLLOW.get('carx') if ev.startswith('carx_') else None) or []
         if ev == 'studio_stage' and self.road and (self.bank is None or self.bank.has(self.road)):
             follow = [(self.road, 0.8)] + follow           # (the stage page: the analyst on this very road)
-        if self._asks_her(line):                         # ("Sonia, did you see that?": she always answers)
+        if self._asks_her(line):                         # ("Ava, did you see that?": she always answers)
             reply = follow[0][0] if follow else REPLY_TO.get(ev)
             if reply and not any(p['chain'] for p in self.pending):
                 self.push(reply, now, prio=max(1, item['prio'] - 1), chain=True, exp=exp)
@@ -1134,17 +1181,18 @@ class Booth:
                   exp=exp)
 
     def _asks_her(self, line):
-        """A line of Davis's asking Sonia something, by name."""
+        """A line of David's asking Ava something, by name."""
         t = line.get('t') or ''
         if line.get('v', 'lead') != 'lead' or not ('?' in t or '？' in t):
             return False
-        name = self.bank.label('colour').title() if self.bank is not None else 'Sonia'
+        name = self.bank.label('colour').title() if self.bank is not None else 'Ava'
         if name in ('Analysis', 'Commentary'):
             return False
         if not name.isascii():                           # (ナナミ: no word boundaries in Japanese)
             return name in t
         # the stem, so a name that changes its ending still counts; and what they call her (Polish "Zosiu?" for ZOFIA)
-        stems = (name[:-1],) + CALLED.get(name.upper(), ())
+        # (a short name whole: "Av" would be "available", "avoid")
+        stems = (name[:-1] if len(name) > 4 else name,) + CALLED.get(name.upper(), ())
         return any(re.search(r'\b%s\w*' % re.escape(s), t, re.I) for s in stems)
 
     def _next(self, now):
@@ -1167,7 +1215,7 @@ class Booth:
             cur['until'], cur['ended'] = now, True
             self.last_end = now
             self.pending.remove(top)
-            # Sonia (or the two chatting) cut off: "Sorry Sonia, hold that thought!", then what happened
+            # Ava (or the two chatting) cut off: "Sorry Ava, hold that thought!", then what happened
             if (cur['event'] == 'scene' or cur.get('voice') == 'colour') and not top['event'].startswith('scream') and \
                     self.rnd.random() < CUT_IN_P and \
                     now - self.last_said.get('cut_in', -1e9) > CUT_IN_GAP_S and \
@@ -1217,7 +1265,7 @@ class Booth:
                     ev = 'welcome_' + season             # ("Merry Christmas, everybody, and welcome...")
                 elif (self.bank is None or self.bank.has(ev + '_named')) and \
                         (self.named or self.rnd.random() < NAMED_P):     # (the titles' strip shows their names)
-                    ev += '_named'                       # ("I'm Davis, and alongside me is Sonia")
+                    ev += '_named'                       # ("I'm David, and alongside me is Ava")
                 self.push(ev, now)
             self.road = road_of(view.get('ch'))[0]
             facts = [e for e in scene_events(view.get('ch')) if self.bank is None or self.bank.has(e)]
@@ -1235,8 +1283,8 @@ class Booth:
         self.move_to = mv
         car = view.get('car') or {}
         for ev in self.spotter.look(view.get('car'), now):
-            if ev == 'switch_car' and self.replay:      # (a REPLAY moved on or back: the same car, seen afresh)
-                continue
+            if ev == 'switch_car' and (self.replay or now - getattr(self, '_clip_over_at', -1e9) < 6.0):
+                continue                                # (a REPLAY moved on or back, TV's replay just over: same car)
             if ev == 'switch_car' and self.rnd.random() > 0.6 and (
                     self.bank is None or self.bank.name_line(car.get('sid'), car.get('name'), 'join') is None):
                 continue                                # (a driver with their own line: always joined by name)
@@ -1256,6 +1304,8 @@ class Booth:
                 self.__dict__.setdefault('name_at', {})[str(car.get('sid') or car.get('name') or '')] = now
                 continue
             fin_vals = {'TIME': car.get('fin_ms')} if ev.startswith('finish_') and car.get('fin_ms') else None
+            if ev.startswith('finish_'):
+                self._fin_car = {'sid': car.get('sid'), 'name': car.get('name')}   # (Ava's word on them by name: _say)
             if fin_vals and self.rnd.random() < TIME_SAID_P:   # (their time said: "They stop the clock at 3:21.456")
                 self.push('finish_time' if self.rnd.random() < 0.65 else 'colour_finish_time', now + 0.002,
                           prio=PRIO['finish_mid'] - 1, chain=True, exp=EXPIRE['finish'] + 6.0, vals=fin_vals)
@@ -1289,6 +1339,7 @@ class Booth:
                 self.push(ev, now, vals=fin_vals)
         page = view.get('studio')
         if page != self.studio_page and page:
+            self._page_at = now
             ld = view.get('leader') or {}
             own = self.bank.name_line(ld.get('sid'), ld.get('name'), 'top') \
                 if page == 'top' and ld and self.bank is not None else None
@@ -1306,6 +1357,8 @@ class Booth:
             if ev and now - self.last_said.get(ev, -1e9) > 120.0 and self.rnd.random() < 0.3:
                 self.push(ev, now)
         self.shot = shot
+        if self._name_drive(view.get('car'), now):       # (their name while they drive: NAME_DRIVE_*)
+            return
         # nothing said a while: chat
         if not self.pending and not self.speaking(now) and now - self.last_end >= self.quiet_s:
             self.quiet_s = self.rnd.uniform(*QUIET_S)
@@ -1334,9 +1387,40 @@ class Booth:
             ask = ASK.get('carx' if ev and ev.startswith('carx_') else ev)
             if ev and ask and self.rnd.random() < ASK_P and (self.bank is None or self.bank.has(ask)) and \
                     (self.bank is None or self.bank.has(ev)):
-                self.push(ask, now, prio=1, then=ev)    # ("Sonia, what's the secret on a stage like this?")
+                self.push(ask, now, prio=1, then=ev)    # ("Ava, what's the secret on a stage like this?")
             elif ev:
                 self.push(ev, now, prio=1)
+
+    def _name_drive(self, car, now):
+        """The driver of the car followed named while it drives: once NAME_DRIVE_FIRST_S after it was picked up,
+        then every NAME_DRIVE_EVERY_S while it drives on; David's 'drive' line or Ava's 'cdrive' (names.py). Waits for
+        a quiet moment (nothing important waiting, no chat on), and never right after their name was said. -> pushed."""
+        if self.bank is None or not car or car.get('pre') or car.get('standing') or self.replay:
+            self._drive_key = None
+            return False
+        key = str(car.get('sid') or car.get('name') or '')
+        if key != getattr(self, '_drive_key', None):
+            self._drive_key, self._drive_next = key, now + self.rnd.uniform(*NAME_DRIVE_FIRST_S)
+            return False
+        if now < self._drive_next or self.chatting() or any(p['prio'] >= 5 for p in self.pending) or \
+                (self.speaking(now) and self.now_line['prio'] >= 5):
+            return False
+        said = self.__dict__.setdefault('name_at', {})
+        if now - said.get(key, -1e9) < 12.0:             # (just named: "Let's join X" then "X, pushing now")
+            self._drive_next = now + 12.0
+            return False
+        kinds = ('cdrive', 'drive') if self.rnd.random() < NAME_DRIVE_COLOUR_P else ('drive', 'cdrive')
+        own = None
+        for kind in kinds:
+            own = self.bank.name_line(car.get('sid'), car.get('name'), kind)
+            if own is not None:
+                break
+        self._drive_next = now + self.rnd.uniform(*NAME_DRIVE_EVERY_S)
+        if own is None:
+            return False
+        said[key] = now
+        self.push('name_' + kind, now, line=own, exp=6.0)
+        return True
 
     def _say_name(self, car, kind, now, prio=3, gap=NAME_GAP_S):
         """The driver's own recorded line of this kind ("Let's join Németh Roland on the stage."), if they have one and
@@ -1402,6 +1486,12 @@ class Booth:
     def _chat(self, view, now):
         """Now and then, a chat of the two that fits the moment (a scene). -> started."""
         chance, gap = BANTER.get(self.banter, BANTER['rare'])
+        if not view.get('car'):
+            # (the studio's pages between cars: each page called, so chats further apart there and never just as a
+            # page comes up; with chats every half minute the pages went unsaid, 1 Dec 2026)
+            gap *= STUDIO_CHAT_GAP_X
+            if now - getattr(self, '_page_at', -1e9) < STUDIO_PAGE_QUIET_S:
+                return False
         if self.bank is None or not getattr(self.bank, 'scenes', None) or now - self.last_scene < gap or \
                 self.rnd.random() >= chance:
             return False
@@ -1771,6 +1861,7 @@ def tick(ig, now=None):
             for k in ('gaps', 'kmh', 'vy'):
                 c[k].clear()
         b.pending = [p for p in b.pending if p['event'] not in ('retired', 'switch_car')]
+        b._clip_over_at = now                            # (the live car seen again soon after: not "another car", look)
         if view.get('car') and b.rnd.random() < NAME_AFTER_REPLAY_P:   # ("Over to Kalle now.")
             b._say_name(view['car'], 'join', now, prio=4, gap=30.0)
     b.replay = r is not None

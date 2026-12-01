@@ -116,7 +116,7 @@ They've beaten everyone!
 A brand new benchmark!
 
 ## finish_close | lead | peak
-Agonising! Just short!
+Agonizing! Just short!
 Painfully close to the top!
 A fraction away!
 Almost the fastest!
@@ -172,13 +172,12 @@ Time draining away.
 A tough section for them.
 
 ## final_km | lead | high
-Into the last kilometre!
 The final stretch!
 Nearly home now!
 The finish is calling!
 
 ## colour_good | colour | high
-They're driving out of their skin, Davis.
+They're driving out of their skin, David.
 That's a superb section.
 Absolutely on it.
 That's top-class driving.
@@ -198,7 +197,7 @@ A clean run, and that's worth a lot.
 They'll want to find a bit more next time.
 
 ## colour_fastest | colour | high
-That's a special run, Davis.
+That's a special run, David.
 Remarkable. Truly remarkable.
 They've set the standard today.
 Everybody else is chasing now.
@@ -217,9 +216,9 @@ They'll check the wheels after that.
 
 ## colour_moment | colour | high
 Incredible reflexes!
-That was a proper heart-stopper.
+That was a real heart-stopper.
 What a recovery.
-Nerves of steel, Davis.
+Nerves of steel, David.
 
 ## colour_reset | colour | normal
 They've lost time, but they're back on it.
@@ -275,14 +274,14 @@ Good to have you with us on ACR Daily TV!
 Welcome to ACR Daily TV! Let's find the action!
 
 ## welcome_tv_named | lead | high
-Welcome to ACR Daily TV! I'm Davis, with Sonia, and we're live on the stages!
-This is ACR Daily TV! Davis here, Sonia beside me, ready for some rally!
-Hello and welcome to ACR Daily TV! Davis and Sonia with you all day!
+Welcome to ACR Daily TV! I'm David, with Ava, and we're live on the stages!
+This is ACR Daily TV! David here, Ava beside me, ready for some rally!
+Hello and welcome to ACR Daily TV! David and Ava with you all day!
 
 ## intro_reply | colour | normal
-Hello, Davis. Hello, everyone. Let's enjoy this.
-Great to be here. It's a lovely stage today.
-Thanks, Davis. My notes are ready.
+Hello, David. Hello, everyone. Let's enjoy this.
+Great to be here. It's a beautiful stage today.
+Thanks, David. My notes are ready.
 Hi, everyone. Get comfortable, it's going to be good.
 
 ## stop_long | lead | normal
@@ -322,13 +321,13 @@ It's all about rhythm here.
 You need to trust the notes on this one.
 
 ## colour_ask | colour | normal
-Davis, do you think they'll go top?
-Davis, are they pushing too hard?
-Davis, would you take that risk?
-Davis, what's your prediction?
+David, do you think they'll go top?
+David, are they pushing too hard?
+David, would you take that risk?
+David, what's your prediction?
 
 ## lead_answer | lead | normal
-I'd never bet against them, Sonia!
+I'd never bet against them, Ava!
 I'll keep my prediction to myself!
 We'll find out together!
 Too early to tell!

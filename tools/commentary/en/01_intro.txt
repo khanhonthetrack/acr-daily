@@ -1,5 +1,5 @@
 # ACR DAILY in-game commentary, English (British). One line per line; "## event | voice | energy" starts a group.
-# voice: lead (play-by-play) or colour (the analyst beside them). energy: calm, normal, high, peak.
+# voice: lead (play-by-play) or color (the analyst beside them). energy: calm, normal, high, peak.
 # No driver names and no he/she: the lines must fit anyone. Written for WATCH only.
 
 ## welcome | lead | high
@@ -62,23 +62,23 @@ ACR Daily TV is on air. Let's go and find somebody driving flat out.
 Welcome to ACR Daily TV. Grab the snacks, this could run and run.
 
 ## intro_followup | colour | normal
-Lovely to be here. I've had a look at this stage, and it's a proper test.
+Great to be here. I've had a look at this stage, and it's a real test.
 Thanks. I've been looking forward to this one all day, honestly.
-Good to be here. I reckon we'll see a few brave runs, and a few very short ones.
+Good to be here. I think we'll see a few brave runs, and a few very short ones.
 Pleasure as always. The key today? Keep it on the road. Sounds simple, isn't.
-Thanks very much. If I had one bit of advice for the drivers, it'd be: don't be a hero in the first kilometre.
+Thanks very much. If I had one bit of advice for the drivers, it'd be: don't be a hero in the first kilometer.
 Great to be with you. There's time to be found out there, but there's time to be lost too.
-Cheers. I walked this stage in my head last night. Didn't sleep much.
+Thanks. I walked this stage in my head last night. Didn't sleep much.
 Delighted to be here. Whoever gets the rhythm early will be hard to beat.
 Thanks. I'll be honest, I wouldn't fancy this one myself.
 Good to be here. It's one run, so nerves will play a big part.
-Lovely. You can't win the daily in the first corner, but you can certainly lose it.
+Beautiful. You can't win the daily in the first corner, but you can certainly lose it.
 Thanks for having me. Watch the braking points, that's where it'll be won.
 Happy to be here. I've got my notepad, my stopwatch and a very strong coffee.
 Thank you. This is the kind of stage that rewards the patient and punishes the greedy.
 Good to be here. It's all about commitment today, and a bit of luck never hurts.
 Thanks. Every time I see this stage I get sweaty palms, and I'm only watching.
-Cheers. One run, no second chances. That's what makes the daily so special.
+Thanks. One run, no second chances. That's what makes the daily so special.
 Great to be here. The times so far tell us it's tricky, but there's more to come.
 Thanks very much. I've got a feeling somebody special is going to turn up today.
 Delighted. Let's hope the drivers have done their homework, because the stage certainly has.

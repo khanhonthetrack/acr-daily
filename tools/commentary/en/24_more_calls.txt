@@ -64,7 +64,7 @@ Pushing, pushing, pushing!
 
 ## colour_chat | colour | normal
 The best drivers make the car look like it's on rails.
-Rhythm is everything on a stage like this, Davis.
+Rhythm is everything on a stage like this, David.
 You can lose a second in one corner and never get it back.
 The trick is to be quick where it's easy to be quick.
 Most people lose time on the exits, not the entries.
@@ -77,7 +77,7 @@ A good recce makes a good run. A great recce makes a winner.
 Look how early they turn in. That's experience.
 Speed is easy. Knowing where not to use it is the hard part.
 The crests are where the brave ones gain time.
-The tyres will be getting hot by now.
+The tires will be getting hot by now.
 On gravel, you steer with the throttle as much as the wheel.
 On tarmac, it's all about precision. Centimetres.
 On snow, it's about patience. The car will go eventually.
@@ -86,15 +86,15 @@ The car is talking to them all the time through the wheel.
 A good rally driver listens to the car.
 You can tell a lot from the sound of the engine.
 The braking zones are where you separate the good from the great.
-Rally is the only sport where the arena changes every few metres.
+Rally is the only sport where the arena changes every few meters.
 Every stage has a corner that bites. The trick is knowing which one.
 Most crashes happen in the easy corners, not the hard ones.
-Fatigue is a real thing. The last kilometres are the hardest.
+Fatigue is a real thing. The last kilometers are the hardest.
 The best runs often feel slow from inside the car.
 I've seen drivers win by a tenth and lose by a tenth on the same stage.
 Weight transfer is the secret. Brake to turn, throttle to go.
 There's no such thing as a perfect run. Just a less imperfect one.
-Every metre of this road has been learned by somebody.
+Every meter of this road has been learned by somebody.
 The rear of the car is always trying to overtake the front.
 A rally car is a wonderful compromise between speed and survival.
 The notes have to match the driver's eyes. Otherwise it's guesswork.
@@ -109,7 +109,7 @@ The fastest drivers are often the ones who brake the least.
 Some corners you take on faith. The notes say flat, so you go flat.
 The difference between a great run and a crash is often one centimetre.
 Look at the line. They're straightening the road wherever they can.
-The car is almost floating through here. Lovely balance.
+The car is almost floating through here. Beautiful balance.
 I'd love to know how much they slept last night.
 This is a stage where the car setup makes a huge difference.
 It's all about carrying momentum through the corners.
@@ -122,7 +122,7 @@ They're reading the road ahead beautifully.
 Every bump on this road throws the car off its line.
 Some sections are about bravery, some about patience. This is patience.
 The braking markers here are tricky. A bit of shadow, a bit of sun.
-On a stage this long, the tyres matter as much as the driver.
+On a stage this long, the tires matter as much as the driver.
 I think they're saving something for the final section.
 Trust between driver and co-driver is everything. You can see it here.
 You can hear the turbo working hard through these corners.
@@ -326,7 +326,7 @@ So close to the top!
 Just short of the best!
 A whisker off the lead!
 Nearly the fastest!
-Agonisingly close!
+Agonizingly close!
 Within a second of the top!
 That close! Wow!
 Almost there!
@@ -450,7 +450,7 @@ Full throttle!
 Absolutely flat!
 
 ## final_km | lead | high
-Final kilometre!
+Final kilometer!
 Nearly there!
 The finish is in sight!
 Last stretch now!

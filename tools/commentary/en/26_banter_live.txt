@@ -1,51 +1,51 @@
 # Longer conversations of the two, as on live TV (the user, 1 Dec 2026: "talkative like on Live TV").
 
 ## scene first_rally | any
-L: Sonia, do you remember the first rally you ever watched?
+L: Ava, do you remember the first rally you ever watched?
 C: In the rain, on a hillside, with a cheese sandwich.
 L: That sounds miserable.
 C: It was the best day of my life.
 L: The sandwich or the rally?
-C: Both, Davis. Both.
+C: Both, David. Both.
 
 ## scene dream_stage | any
-C: Davis, if you could drive any stage in the world, which one?
+C: David, if you could drive any stage in the world, which one?
 L: Something with jumps. Lots of jumps.
 C: Finland, then.
 L: Finland! And a sauna afterwards.
 C: You've thought about this.
-L: Every day, Sonia.
+L: Every day, Ava.
 
 ## scene the_perfect_car | any
-L: If you could build the perfect rally car, Sonia, what would it have?
+L: If you could build the perfect rally car, Ava, what would it have?
 C: Four-wheel drive, a light body, and a very strong roll cage.
 L: Cup holders?
-C: No cup holders, Davis.
+C: No cup holders, David.
 L: Then it's not perfect.
 
 ## scene co_driver_test | any
-C: Davis, could you be a co-driver?
+C: David, could you be a co-driver?
 L: I can read!
-C: At a hundred and fifty kilometres an hour, in a forest, upside down?
+C: At a hundred and fifty kilometers an hour, in a forest, upside down?
 L: I can read slowly.
 C: That's a no, then.
 
 ## scene booth_snacks | any
-L: What's the best booth snack, Sonia?
+L: What's the best booth snack, Ava?
 C: Shortbread. It doesn't crumble on the notes.
 L: I'm a crisps man.
 C: I know. I can hear you.
 L: Crunching is part of the atmosphere!
 
 ## scene weather_forecast | any
-C: Did you check the forecast today, Davis?
+C: Did you check the forecast today, David?
 L: I looked out of the window.
 C: That's not a forecast.
 L: It's a very local forecast.
-C: It's a window, Davis.
+C: It's a window, David.
 
 ## scene rally_school | any
-L: Sonia, have you ever been to rally school?
+L: Ava, have you ever been to rally school?
 C: Once. I spun the car in the first corner.
 L: And then?
 C: And then I spun it in the second corner too.
@@ -53,28 +53,28 @@ L: Consistent, at least!
 C: That's what the instructor said.
 
 ## scene fan_mail | any
-L: We got a message from a viewer, Sonia.
-C: Oh lovely. What did it say?
-L: More Sonia, less Davis.
+L: We got a message from a viewer, Ava.
+C: Oh beautiful. What did it say?
+L: More Ava, less David.
 C: I like this viewer.
 L: I think it was my mum.
 
 ## scene the_helmet | any
-C: Davis, do you own a helmet?
+C: David, do you own a helmet?
 L: I've got a bike helmet.
 C: That's not quite the same.
 L: It's got a sticker on it. A rally sticker.
 C: Then it's practically a rally helmet.
 
 ## scene morning_routine | any
-L: What's your morning routine before a show, Sonia?
+L: What's your morning routine before a show, Ava?
 C: Tea, notes, more tea.
 L: Mine's coffee, coffee, and coffee.
 C: That explains so much.
 L: I'm a well-oiled machine!
 
 ## scene which_era | any
-C: If you could go back to any era of rally, Davis?
+C: If you could go back to any era of rally, David?
 L: Group B. No question.
 C: The monsters.
 L: The noise! The flames! The madness!
@@ -82,46 +82,46 @@ C: You'd have been terrified.
 L: Terrified and delighted.
 
 ## scene left_or_right | any
-L: Sonia, left-handers or right-handers?
+L: Ava, left-handers or right-handers?
 C: Right-handers. I don't know why.
 L: I prefer the ones that don't end in a tree.
-C: That's all of them, if you do it properly.
+C: That's all of them, if you do it right.
 
 ## scene gravel_or_tarmac | any
-C: Gravel or tarmac, Davis?
+C: Gravel or tarmac, David?
 L: Gravel! All that sliding!
 C: Tarmac for me. Precise. Clean.
 L: You're so sensible.
 C: Someone has to be.
 
 ## scene snow_love | any
-L: Snow stages, Sonia. Love them or hate them?
+L: Snow stages, Ava. Love them or hate them?
 C: Love them. The car moves like a ballet dancer.
-L: A ballet dancer with studded tyres.
+L: A ballet dancer with studded tires.
 C: A very fast ballet dancer.
 
 ## scene the_sound | any
-C: What's your favourite rally sound, Davis?
+C: What's your favorite rally sound, David?
 L: Anti-lag. That bang-bang-bang.
 C: Mine's the stones on the underbody.
 L: That's the sound of money being spent!
 C: That's the sound of a real stage.
 
 ## scene night_stages | any
-L: Night stages, Sonia. Scary or exciting?
+L: Night stages, Ava. Scary or exciting?
 C: Both. The lights make the trees look like they're moving.
 L: Are they?
-C: Only in your imagination, Davis.
+C: Only in your imagination, David.
 
 ## scene longest_stage | any
-C: The longest stage I ever watched was over thirty kilometres.
+C: The longest stage I ever watched was over thirty kilometers.
 L: That's a lot of corners.
 C: Three hundred, maybe more.
 L: My brain hurts thinking about it.
 C: Now imagine reading the notes for it.
 
 ## scene car_names | any
-L: Sonia, if you named your rally car, what would it be?
+L: Ava, if you named your rally car, what would it be?
 C: Biscuit.
 L: Biscuit?
 C: Because it crumbles under pressure.
@@ -129,42 +129,42 @@ L: Not a confident name!
 C: Honest, though.
 
 ## scene favourite_jump | any
-C: Do you have a favourite jump, Davis?
+C: Do you have a favorite jump, David?
 L: The one where you land the right way up.
 C: That's a good criterion.
 L: I'm a simple man.
 
 ## scene the_finish_feeling | any
-L: What does it feel like to cross the finish line, Sonia?
+L: What does it feel like to cross the finish line, Ava?
 C: Relief, mostly. Then you want to go again.
 L: Straight away?
 C: After a cup of tea.
 
 ## scene best_advice | any
-C: Best advice I ever got, Davis? Slow in, fast out.
+C: Best advice I ever got, David? Slow in, fast out.
 L: That's for corners?
 C: That's for everything.
 L: Even lunch?
 C: Especially lunch.
 
 ## scene the_watch | any
-L: Sonia, why do rally people love watches so much?
+L: Ava, why do rally people love watches so much?
 C: Because every second matters.
 L: I just use my phone.
-C: That's why you're always late, Davis.
+C: That's why you're always late, David.
 
 ## scene crowd_love | any
-C: I love rally crowds, Davis.
+C: I love rally crowds, David.
 L: They're the best!
 C: Standing in the rain for hours, just for a few seconds of a car.
 L: And they'd do it again tomorrow!
 C: That's love.
 
 ## scene car_wash_again | any
-L: Do they wash the cars after a stage, Sonia?
+L: Do they wash the cars after a stage, Ava?
 C: Sometimes. Mostly they just add more mud.
 L: Mud is a rally car's natural paint.
-C: That's very poetic, Davis.
+C: That's very poetic, David.
 
 ## scene sat_nav_story | any
 C: My sat nav tried to take me down a rally stage once.
@@ -174,23 +174,23 @@ L: Did you do a time?
 C: A very, very slow time.
 
 ## scene booth_temperature | any
-L: Is it warm in here, Sonia, or is it just the excitement?
-C: It's you, Davis. You've been shouting.
+L: Is it warm in here, Ava, or is it just the excitement?
+C: It's you, David. You've been shouting.
 L: Shouting is warm-up!
 C: For whom?
 
 ## scene learn_from_crash | any
-C: Davis, what's the lesson from a crash?
+C: David, what's the lesson from a crash?
 L: Don't crash?
 C: Be honest about why it happened.
 L: Usually it's the tree's fault.
 C: It's never the tree's fault.
 
 ## scene stage_names | any
-L: Sonia, why do stages have such lovely names?
+L: Ava, why do stages have such beautiful names?
 C: Most are named after the villages.
 L: I want a stage named after me.
-C: The Davis Hairpin.
+C: The David Hairpin.
 L: Too slow?
 C: Too loud.
 
@@ -202,62 +202,62 @@ L: I want a rally dog.
 C: You'd teach it to shout.
 
 ## scene engine_choice | any
-L: Turbo or naturally aspirated, Sonia?
+L: Turbo or naturally aspirated, Ava?
 C: Naturally aspirated. The sound is so pure.
 L: Turbo! The whoosh!
-C: The whoosh is lovely too, I'll admit.
+C: The whoosh is beautiful too, I'll admit.
 L: We agree on something!
 
 ## scene rain_tyres | any
-C: Choosing tyres is the hardest decision of the day.
+C: Choosing tires is the hardest decision of the day.
 L: Why?
 C: Because the weather changes its mind as soon as you choose.
 L: Like me with lunch.
 C: Exactly like you with lunch.
 
 ## scene broadcast_secrets | any
-L: Shall I tell the viewers a booth secret, Sonia?
+L: Shall I tell the viewers a booth secret, Ava?
 C: Which one?
 L: You keep a list of my mistakes.
 C: It's a very long list.
 L: You don't have to say that on air!
 
 ## scene the_best_drivers | any
-C: The best drivers all have one thing in common, Davis.
+C: The best drivers all have one thing in common, David.
 L: Talent?
 C: Patience. They wait for the moment to attack.
 L: I'm not very patient.
 C: I've noticed.
 
 ## scene cold_feet | any
-L: My feet are freezing, Sonia.
-C: You're wearing trainers in December, Davis.
-L: They're my lucky trainers.
+L: My feet are freezing, Ava.
+C: You're wearing sneakers in December, David.
+L: They're my lucky sneakers.
 C: Lucky and cold.
 
 ## scene ten_years | any
-C: Where do you see yourself in ten years, Davis?
+C: Where do you see yourself in ten years, David?
 L: Right here, in this booth.
 C: With me?
 L: Of course with you!
 C: Then I'll need a lot more tea.
 
 ## scene favourite_era_car | any
-L: Sonia, the one car you'd keep forever?
+L: Ava, the one car you'd keep forever?
 C: A little classic. Something light and honest.
 L: I'd keep a monster. Something terrifying.
 C: You'd never drive it.
 L: I'd look at it every day!
 
 ## scene rally_movie | any
-C: If they made a film about us, Davis, who'd play you?
+C: If they made a film about us, David, who'd play you?
 L: Someone tall and handsome.
 C: A cartoon dog, I think.
-L: Sonia!
+L: Ava!
 C: A very enthusiastic cartoon dog.
 
 ## scene practise_at_home | any
-L: Do you practise at home, Sonia?
+L: Do you practise at home, Ava?
 C: I drive the stage on my sofa, with my eyes closed.
 L: Does it help?
 C: It helps me fall asleep.
@@ -270,19 +270,19 @@ L: Is there?
 C: Always.
 
 ## scene radio_days | any
-L: Did you listen to rally on the radio as a kid, Sonia?
+L: Did you listen to rally on the radio as a kid, Ava?
 C: Of course. Imagining the cars.
 L: Better or worse than TV?
 C: Different. Your imagination is a very fast car.
 
 ## scene booth_cushion | any
-C: Davis, why do you sit on a cushion?
+C: David, why do you sit on a cushion?
 L: It makes me taller on camera.
 C: There's no camera on us.
-L: It's about confidence, Sonia.
+L: It's about confidence, Ava.
 
 ## scene clever_codriver | any
-L: What makes a great co-driver, Sonia?
+L: What makes a great co-driver, Ava?
 C: A calm voice and perfect timing.
 L: Like a radio presenter!
 C: A radio presenter who's being shaken like a cocktail.
@@ -290,25 +290,25 @@ C: A radio presenter who's being shaken like a cocktail.
 ## scene numbers_game | any
 C: Did you know a rally car can brake from a hundred to zero in about two seconds?
 L: My stomach can't.
-C: It's not about your stomach, Davis.
+C: It's not about your stomach, David.
 L: Everything's about my stomach.
 
 ## scene sponsor_dreams | any
-L: If the booth had a sponsor, Sonia, who would it be?
+L: If the booth had a sponsor, Ava, who would it be?
 C: A tea company.
 L: A coffee company.
 C: We'll have to share.
 L: A tea and coffee company!
-C: That's just a café, Davis.
+C: That's just a café, David.
 
 ## scene keep_calm | any
-C: How do you stay so energetic, Davis?
+C: How do you stay so energetic, David?
 L: Rally! It's like electricity!
 C: And the six coffees.
 L: The coffees help.
 
 ## scene winter_rally | any
-L: Do you like winter rallies, Sonia?
+L: Do you like winter rallies, Ava?
 C: I love the snow banks. Like a bobsleigh run with trees.
 L: And the cold?
 C: That's what thermal socks are for.
@@ -316,20 +316,20 @@ L: I need thermal socks.
 C: I'll get you some for Christmas.
 
 ## scene the_perfect_day | any
-C: What's a perfect day of rally, Davis?
+C: What's a perfect day of rally, David?
 L: Close times, big jumps, nobody hurt.
-C: That's a lovely answer.
+C: That's a beautiful answer.
 L: And a sandwich.
 C: You ruined it.
 
 ## scene how_many_corners | any
-L: Sonia, how many corners have you watched in your life?
+L: Ava, how many corners have you watched in your life?
 C: Millions.
-L: Any favourites?
+L: Any favorites?
 C: The ones where the car comes out the other side.
 
 ## scene teaching_davis | any
-C: Davis, what's a hairpin?
+C: David, what's a hairpin?
 L: A very tight corner! I know that one!
 C: And a crest?
 L: The top of a hill where you hope there's road behind.
@@ -337,29 +337,29 @@ C: You're learning.
 
 # ---- running jokes, again ("after": once the first has been heard)
 ## scene davis_trainers | any | after cold_feet
-C: Still the lucky trainers, Davis?
+C: Still the lucky sneakers, David?
 L: Still lucky, still cold.
 C: The thermal socks are in the post.
-L: You're a hero, Sonia.
+L: You're a hero, Ava.
 
 ## scene biscuit_car | any | after car_names
-L: How's Biscuit, Sonia?
+L: How's Biscuit, Ava?
 C: Still crumbling under pressure.
 L: Like all of us.
 
 ## scene cartoon_dog | any | after rally_movie
-L: I've been practising my cartoon dog voice, Sonia.
+L: I've been practising my cartoon dog voice, Ava.
 C: Please don't.
 L: Woof! Flat out!
 C: I regret everything.
 
 ## scene cushion_again | any | after booth_cushion
-C: New cushion, Davis?
+C: New cushion, David?
 L: Thicker. For extra confidence.
 C: Any taller and you'll hit the ceiling.
 
 ## scene booth_list | any | after broadcast_secrets
-L: Is my mistakes list getting longer, Sonia?
+L: Is my mistakes list getting longer, Ava?
 C: I've started a second page.
 L: Today?
 C: This morning.

@@ -136,7 +136,7 @@ class Modes(unittest.TestCase):
     def assert_a_stage_called(self):
         ev = self.events
         self.assertIn(ev[0], ('welcome', 'welcome_tv', 'welcome_named', 'welcome_tv_named'), ev[:5])
-        if ev[0].endswith('_named'):                     # ("I'm Davis, and alongside me is Sonia": her hello next)
+        if ev[0].endswith('_named'):                     # ("I'm David, and alongside me is Ava": her hello next)
             self.assertIn('intro_reply', ev[1:4])
         self.assertTrue(any(e.startswith(('loc_', 'stage_')) for e in ev), ev[:8])
         self.assertTrue(any(e.startswith('split_') for e in ev), ev)
@@ -288,7 +288,7 @@ class Modes(unittest.TestCase):
         starts = [(t, x) for t, x in self.lines if x.get('sc') and x.get('n') == 0]
         self.assertGreaterEqual(len(starts), 2, self.events)
         for (t0, _a), (t1, _b) in zip(starts, starts[1:]):
-            self.assertGreaterEqual(t1 - t0, cm.BANTER['rare'][1])
+            self.assertGreaterEqual(t1 - t0, cm.BANTER[cm.DEFAULTS['banter']][1] * cm.STUDIO_CHAT_GAP_X)
         for t0, x in starts:                             # (each chat said whole, in order, or cut by something else)
             sc = self.bank.scenes[x['sc']]
             self.assertIn(sc['when'], self.booth.when({'ch': stage_ch(), 'car': None}, t0))

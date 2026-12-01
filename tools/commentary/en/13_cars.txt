@@ -3,7 +3,7 @@
 
 ## carx_AlfaRomeoGTA1300 | colour | normal
 The Alfa Romeo GTA Junior. GTA stands for Gran Turismo Alleggerita. Lightened, in other words.
-Alfa built the GTA with aluminium body panels to save weight. Every kilo counts.
+Alfa built the GTA with aluminum body panels to save weight. Every kilo counts.
 A one point three litre twin-cam, revving its heart out. That engine note is pure Italian opera.
 The GTA was a giant-killer in touring car racing in the late sixties. Small car, huge spirit.
 
@@ -29,7 +29,7 @@ Five-cylinder turbo, permanent four-wheel drive, and a warble you'll never forge
 Hannu Mikkola took the world title in a Quattro in 1983. A legend of a car.
 
 ## carx_Fiat124Abarth | colour | normal
-The Fiat 124 Abarth. A little Italian spider, turned into a proper rally weapon.
+The Fiat 124 Abarth. A little Italian spider, turned into a real rally weapon.
 Abarth tuned the twin-cam engine and gave it a hardtop. Rear-wheel drive, of course.
 The 124 Abarth was Fiat's rally car in the early seventies, before the 131 came along.
 Light, nimble and loud. A real seventies rally hero.
@@ -90,7 +90,7 @@ The Impreza made rallying a household name in Britain in the nineties.
 
 ## carx_Peugeot306IIMaxiKitCar | colour | normal
 The Peugeot 306 Maxi. A front-wheel drive kit car that could beat four-wheel drive cars on tarmac.
-Two litres, revving to the moon, with huge brakes and wide arches. A proper giant-killer.
+Two litres, revving to the moon, with huge brakes and wide arches. A real giant-killer.
 On a twisty tarmac stage, the 306 Maxi could run with the World Rally Cars.
 Light, nimble and incredibly loud. The kit cars of the nineties were something special.
 
@@ -98,7 +98,7 @@ Light, nimble and incredibly loud. The kit cars of the nineties were something s
 The Peugeot 206 WRC. Three manufacturers' titles in a row, from 2000 to 2002.
 {Marcus Grönholm|sv-FI:Marcus Grönholm} won the world title in the 206 in 2000 and again in 2002.
 The road car was too short for the rules, so Peugeot built a version with longer bumpers. Problem solved.
-Small, agile and brilliant on gravel. The 206 was the car to beat at the turn of the century.
+Small, agile and fantastic on gravel. The 206 was the car to beat at the turn of the century.
 
 ## carx_CitroenXsaraWRC | colour | normal
 The Citroën Xsara WRC. The car that launched the {Sébastien Loeb|fr-FR:Sébastien Loeb} era.
@@ -128,7 +128,7 @@ The Fabia is the car most young rally drivers dream of getting their hands on.
 The Peugeot 208 Rally4. A three-cylinder turbo, front-wheel drive, and a whole lot of fun.
 The 208 Rally4 is where many young drivers start their careers.
 It's not about power in a Rally4. It's about keeping every bit of momentum.
-Small, light and cheeky. The 208 Rally4 punches well above its weight.
+Small, light and sneaky. The 208 Rally4 punches well above its weight.
 
 ## colour_fact | colour | normal
 The very first Monte Carlo Rally was held back in 1911.
@@ -144,15 +144,15 @@ In 2022, {Kalle Rovanperä|fi-FI:Kalle Rovanperä} became the youngest world cha
 Colin McRae became Britain's first world rally champion in 1995.
 Richard Burns won the world title in 2001. Two British champions in seven years.
 The Safari Rally in Kenya came back to the World Championship in 2021, after nearly twenty years away.
-Rally Finland is famous for its jumps. Some cars fly for more than forty metres.
+Rally Finland is famous for its jumps. Some cars fly for more than forty meters.
 Pace notes are written on a slow drive through the stage before the rally. Then you trust them at full speed.
 On a real rally, the stages are public roads, closed off just for the event.
 Many crews grade corners on a scale in their notes. In a lot of systems, a six is fast and a one is very slow.
 The Monte Carlo Rally can have dry tarmac, ice and snow, all on the same stage.
 The Col de Turini was famous for its night stages, with thousands of fans lining the hairpins.
 Wales Rally GB was the final round of the championship for many years. Cold, wet and decisive.
-The Swedish Rally is the championship's winter classic, on snow and ice. Studded tyres are a must.
-A modern rally tyre for snow can have hundreds of metal studs in it.
+The Swedish Rally is the championship's winter classic, on snow and ice. Studded tires are a must.
+A modern rally tire for snow can have hundreds of metal studs in it.
 Hannu Mikkola won the 1983 world title in the Audi Quattro, after years of trying.
 Lancia's Delta won six manufacturers' titles in a row. Nobody has matched that run.
 In the old days, rally cars were driven to the start on public roads. Many still are.

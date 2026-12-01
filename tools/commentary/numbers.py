@@ -215,9 +215,20 @@ SECONDS = {'en': 'seconds', 'de': 'Sekunden', 'fr': 'secondes', 'it': 'secondi',
 CJK = ('zh', 'ja')
 
 
+def en_extra():
+    """English's gaps as a commentator says them (the user, 1 Dec 2026: "I want commentators to be able to say numbers
+    (e.g. 7:16:8 but also 3 tenths of the leader)"): tn<k> "three tenths", hd<k> "four hundredths", hs "half a
+    second", sw1 "second" (one second)."""
+    out = [('tn1', 'a tenth')] + [('tn%d' % k, en(k) + ' tenths') for k in range(2, 10)]
+    out += [('hd1', 'a hundredth')] + [('hd%d' % k, en(k) + ' hundredths') for k in range(2, 10)]
+    return out + [('hs', 'half a second'), ('sw1', 'second')]
+
+
 def clips(lang):
     """-> [(key, words)] of this language."""
     out = [('n%d' % k, NUM[lang](k)) for k in range(60)]
+    if lang == 'en':
+        out += en_extra()
     out += [('m%d' % k, minutes(lang, k)) for k in range(1, 30)]
     if lang in CJK:
         out += [('s%d' % k, NUM[lang](k) + '秒') for k in range(60)]

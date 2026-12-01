@@ -292,7 +292,7 @@ class Speaking(unittest.TestCase):
         self.play_out()
         self.assertIsNone(self.b.step(self.t[0], 80))          # (a breath between them)
         self.t[0] += 0.4
-        # (every draw 0: Davis asks her first, "Sonia, your verdict?", then her word)
+        # (every draw 0: David asks her first, "Ava, your verdict?", then her word)
         self.assertEqual(self.b.step(self.t[0], 80), 'ask_finish')
         self.play_out()
         self.t[0] += 0.4
@@ -477,9 +477,9 @@ class Together(unittest.TestCase):
         self.assertEqual(said[:2], ['welcome_named', 'intro_reply'])
 
     def test_his_question_by_name_always_answered(self):
-        self.bank.voices['colour'] = {'label': 'SONIA'}
+        self.bank.voices['colour'] = {'label': 'AVA'}
         self.bank.by_event['split_fastest_big'] = [{'id': 'q', 'e': 'split_fastest_big', 'v': 'lead',
-                                                    't': 'Sonia, are you seeing this split?', 'f': 'q.mp3', 'ms': 1500}]
+                                                    't': 'Ava, are you seeing this split?', 'f': 'q.mp3', 'ms': 1500}]
         self.b.rnd = SimpleNamespace(random=lambda: 0.99, choice=lambda xs: xs[0], uniform=lambda a, b: a,
                                      shuffle=lambda xs: None)    # (no follow-up drawn: still answered)
         self.b.push('split_fastest_big', self.t[0])
@@ -516,7 +516,7 @@ class Together(unittest.TestCase):
         self.assertEqual(self.b.step(self.t[0], 80), 'scene')
         self.assertTrue(self.b.talking(self.t[0] + 0.5))        # (WATCH's AUTO cut waits for the chat)
         self.t[0] += 0.5
-        self.b.push('stop', self.t[0])                          # (something big: "Sorry Sonia, hold that thought!")
+        self.b.push('stop', self.t[0])                          # (something big: "Sorry Ava, hold that thought!")
         self.assertEqual(self.b.step(self.t[0], 80), 'cut_in')
         said = [e for e, _t in self.run_out(seconds=10)]
         self.assertEqual(said[0], 'stop')
@@ -587,7 +587,7 @@ class Moments(unittest.TestCase):
         self.b.welcomed, self.b.last_end = True, self.t[0] - 100.0
         self.b.look({'ch': {}, 'car': None}, self.t[0])
         said = [e for e, _t in self.run_out(seconds=10)]
-        self.assertEqual(said, ['scene', 'scene', 'scene', 'laugh_colour'])   # (Davis said the last line: Sonia laughs)
+        self.assertEqual(said, ['scene', 'scene', 'scene', 'laugh_colour'])   # (David said the last line: Ava laughs)
 
     def test_the_time_of_year_and_the_day(self):
         self.assertEqual(cm.season_of(day(2026, 12, 1)), 'christmas')
@@ -834,8 +834,8 @@ class Goodbye(unittest.TestCase):
 
 class Settings(unittest.TestCase):
     def test_defaults_and_the_menu(self):
-        self.assertEqual(cm.opts({}), {'on': True, 'text': False, 'music': True, 'volume': 80, 'banter': 'rare'})
-        self.assertEqual(cm.opts({'commentary': {'banter': 'lots'}})['banter'], 'rare')
+        self.assertEqual(cm.opts({}), {'on': True, 'text': False, 'music': True, 'volume': 80, 'banter': 'often'})
+        self.assertEqual(cm.opts({'commentary': {'banter': 'lots'}})['banter'], 'often')
         from acr_daily import ig_settings                       # (SETTINGS > Commentary > Chat between them)
         a = SimpleNamespace(s={}, save_settings=lambda: None)
         ig_settings.click(SimpleNamespace(app=a), 'comm_banter', 'often')
@@ -910,8 +910,16 @@ class Times(unittest.TestCase):
         self.assertEqual(cm.time_keys('zh', 201456), ['m3', 's21', 'n4', 'n5', 'n6'])
         self.assertEqual(cm.time_keys('en', 58012), ['n58', 'pt', 'n0', 'n1', 'n2'])
         self.assertIsNone(cm.time_keys('en', 31 * 60000))
+        # (English, 1 Dec 2026: "7:16:8 but also 3 tenths of the leader")
+        self.assertEqual(cm.time_keys('en', 436816, 'tenths'), ['m7', 'n16', 'pt', 'n8'])
+        self.assertEqual(cm.time_keys('en', 436816, 'bare'), ['n7', 'c16', 'pt', 'n8'])
+        self.assertEqual(cm.time_keys('en', 58012, 'bare'), ['n58', 'pt', 'n0'])      # (no minutes: as tenths)
         self.assertEqual(cm.gap_keys('en', 2345), ['n2', 'pt', 'n3', 'sw'])
-        self.assertEqual(cm.gap_keys('en', -420), ['n0', 'pt', 'n4', 'n2', 'sw'])
+        self.assertEqual(cm.gap_keys('en', -320), ['tn3'])
+        self.assertEqual(cm.gap_keys('en', 40), ['hd4'])
+        self.assertEqual(cm.gap_keys('en', 1000), ['n1', 'sw1'])
+        self.assertEqual(cm.gap_keys('en', 24800), ['n24', 'sw'])
+        self.assertEqual(cm.gap_keys('de', -420), ['n0', 'pt', 'n4', 'n2', 'sw'])
         self.assertEqual(cm.gap_keys('en', 75300), ['m1', 'n15', 'sw'])
         self.assertEqual(cm.clock_keys('en', 21, 5), ['h21', 'c5'])
 
@@ -1144,7 +1152,7 @@ KIT = {'box': _node, 'col': _node, 'row': _node, 'sp': _node, 'size': _node, 'st
 
 
 class LinesThatFit(unittest.TestCase):
-    """A line said only where it fits (the TV test, 1 Dec 2026): Davis's answer to what Sonia asked, an open question
+    """A line said only where it fits (the TV test, 1 Dec 2026): David's answer to what Ava asked, an open question
     before an answer not written for one, no "that car" over the studio, no dust on snow."""
 
     def booth(self, lines):
@@ -1165,21 +1173,21 @@ class LinesThatFit(unittest.TestCase):
         return out
 
     def test_his_answer_to_her_question(self):
-        own_q = "Davis, are you as nervous as I am?"
-        b = self.booth({'colour_ask': [own_q, "Davis, would you be this quick?", "Davis, any predictions?"],
-                        'lead_answer': ["More nervous, Sonia! Much more!", "Too early to tell!", "I'd love to say yes!",
-                                        "The bravest one, Sonia!"]})
-        self.assertNotIn("Davis, would you be this quick?", self.said(b, 'colour_ask'))
+        own_q = "David, are you as nervous as I am?"
+        b = self.booth({'colour_ask': [own_q, "David, would you be this quick?", "David, any predictions?"],
+                        'lead_answer': ["More nervous, Ava! Much more!", "Too early to tell!", "I'd love to say yes!",
+                                        "The bravest one, Ava!"]})
+        self.assertNotIn("David, would you be this quick?", self.said(b, 'colour_ask'))
         b.asked = own_q
-        self.assertEqual(self.said(b, 'lead_answer'), {"More nervous, Sonia! Much more!"})
-        b.asked = "Davis, any predictions?"                  # (not a yes-or-no question: no "I'd love to say yes!")
+        self.assertEqual(self.said(b, 'lead_answer'), {"More nervous, Ava! Much more!"})
+        b.asked = "David, any predictions?"                  # (not a yes-or-no question: no "I'd love to say yes!")
         self.assertEqual(self.said(b, 'lead_answer'), {"Too early to tell!"})
-        b.asked = "Davis, top five or not?"
+        b.asked = "David, top five or not?"
         self.assertEqual(self.said(b, 'lead_answer'), {"Too early to tell!", "I'd love to say yes!"})
 
     def test_an_open_question_before_a_fact(self):
-        b = self.booth({'ask_chat': ["Sonia, is this a stage for the brave or for the clever?", "What's your take, Sonia?"]})
-        self.assertEqual(self.said(b, 'ask_chat', then='colour_fact'), {"What's your take, Sonia?"})
+        b = self.booth({'ask_chat': ["Ava, is this a stage for the brave or for the clever?", "What's your take, Ava?"]})
+        self.assertEqual(self.said(b, 'ask_chat', then='colour_fact'), {"What's your take, Ava?"})
 
     def test_no_car_on_screen_no_that_car(self):
         b = self.booth({'colour_funny': ["The co-driver's notes probably just say \"help\" at this point.",

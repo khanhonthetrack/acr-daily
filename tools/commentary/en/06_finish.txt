@@ -50,7 +50,7 @@ New top time! They'll be celebrating in that car!
 Fastest of the day! That's how it's done!
 
 ## finish_close | lead | high
-Across the line, and agonisingly close to the top!
+Across the line, and Agonizingly close to the top!
 So nearly the fastest time! Just behind!
 Second, by a whisker! So close!
 Just missed out on the top spot! Fractions!
@@ -161,20 +161,20 @@ I've got goosebumps. That was something special.
 That's a masterclass. Commitment, precision, everything.
 Beautiful driving. The rest will need to find something extra.
 That's going to be very hard to beat.
-I tell you what, that was mega from start to finish.
+I tell you what, that was huge from start to finish.
 Pure class. That's a time to be proud of.
 That's the kind of run you dream about.
-Fair play. That was brilliant.
+Fair play. That was fantastic.
 The others will be looking at that time and swallowing hard.
 Just sensational. Not a wasted tenth.
 That's a statement run, right there.
 Wow. I'm lost for words. Nearly.
 That's the run of a driver in the zone.
-Absolutely mega. The leaderboard has a new boss.
+Absolutely huge. The leaderboard has a new boss.
 You don't see driving like that every day. Well, you do on the daily, but still.
 Huge respect. That was faultless.
 That's a gauntlet thrown down to everyone else.
-Brilliant. Just brilliant.
+Fantastic. Just fantastic.
 
 ## colour_finish | colour | normal
 A good effort. You can't ask for more than a clean run.
@@ -184,10 +184,10 @@ Good to see them home. That's the main thing.
 Solid. They'll have learned a lot about this stage.
 A finish on the board. That's always worth something.
 They'll look at the splits and see where it went.
-Tidy driving. Nothing flashy, but tidy.
+Clean driving. Nothing flashy, but clean.
 That's a fair result for a sensible run.
 I think they left a bit on the table, but it's a decent time.
-They'll be happy with that, I reckon.
+They'll be happy with that, I think.
 That's what the daily is about. Show up, drive, post a time.
 Respectable. Very respectable.
 I'd have taken that before the start.
@@ -195,7 +195,7 @@ They'll sleep well tonight, I think.
 Good, clean driving. Well done.
 A finish is a finish. No shame in that.
 That's a good, honest run.
-There was some lovely driving in there.
+There was some beautiful driving in there.
 Steady work. Tomorrow they'll be back for more.
 That's rallying. Sometimes it's all about getting to the end.
 They'll want to see the replay of that middle section, I bet.
@@ -205,21 +205,21 @@ They can hold their head up after that.
 
 ## colour_good | colour | high
 That's looking very promising.
-Lovely rhythm. They're really flowing.
+Beautiful rhythm. They're really flowing.
 I like what I'm seeing here. Confident driving.
-That's tidy. Really tidy.
+That's clean. Really clean.
 They're right on it today.
 That's a driver who knows exactly where they're going.
-You can see the commitment. Brilliant.
-If they keep that up, it's going to be a cracking time.
-That's proper pace. Proper pace.
+You can see the commitment. Fantastic.
+If they keep that up, it's going to be a great time.
+That's real pace. Real pace.
 They've clearly done their homework on this stage.
 Very smooth. That's where the time comes from.
-That's lovely driving. Every apex clipped.
+That's beautiful driving. Every apex clipped.
 They're in the zone, no question.
 Big commitment, and it's paying off.
 That's what I like to see. Attacking, but controlled.
-Lovely. Using every bit of the road.
+Beautiful. Using every bit of the road.
 That's a confident driver, no hesitation at all.
 This could be a very good run.
 They look completely at home out there.
@@ -262,20 +262,20 @@ Good start. You want to get into a rhythm early.
 The first few corners are all about settling down.
 Nice launch. Now don't overdrive the opening section.
 That's a clean getaway. Good.
-The first kilometre is always nervy. Settle in.
+The first kilometer is always nervy. Settle in.
 They'll be finding the grip level in these first corners.
 A good start is half the battle. Well, a quarter of it.
-Lovely getaway. Now find that rhythm.
+Beautiful getaway. Now find that rhythm.
 Calm hands now. Plenty of stage to go.
 Off to a decent start. Let's see the first split.
 The adrenaline will be pumping now.
 Start smooth, finish fast. That's the theory.
-Good launch. The tyres need a corner or two to come in.
+Good launch. The tires need a corner or two to come in.
 Steady start. That's how you build a good run.
 That's a confident start. I like it.
 
 ## colour_jump | colour | normal
-That's a lovely bit of air, but you've got to land it straight.
+That's a beautiful bit of air, but you've got to land it straight.
 The landing is the bit that matters.
 Beautifully balanced in the air. That's skill.
 The suspension will be feeling that.
@@ -285,5 +285,5 @@ They kept it straight. That's the key.
 Nice and level in the air. Textbook.
 You can't hesitate on a jump like that.
 That's the kind of crest that tests your nerve.
-Lovely. Flat over the top, perfect landing.
+Beautiful. Flat over the top, perfect landing.
 Every jump is a little leap of faith, isn't it?

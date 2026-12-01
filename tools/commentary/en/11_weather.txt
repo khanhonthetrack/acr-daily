@@ -18,7 +18,7 @@ It's cloudy, but it's dry. Nobody will complain about that.
 
 ## wx_fog | colour | normal
 The fog is sitting low over the stage. Visibility is down to a few car lengths in places.
-It's misty out there. The trees fade into grey after fifty metres.
+It's misty out there. The trees fade into gray after fifty meters.
 Fog today. You'll hear the co-driver more than you'll see the road.
 Patches of fog come and go. You go from clear to blind in a single corner.
 In this fog, the braking boards appear out of nowhere.
@@ -28,12 +28,12 @@ It's a real pea-souper in places. Trust the notes, and keep the faith.
 A little light rain falling. Just enough to make the road greasy.
 It's drizzling. The worst kind of wet, really. Slippery, but it looks dry.
 Light rain today. The grip comes and goes from corner to corner.
-A few spots of rain on the windscreen. The road's starting to shine.
+A few spots of rain on the windshield. The road's starting to shine.
 It's damp out there. Not soaking, just treacherous.
 Light rain. Enough to catch out anyone who thinks it's still dry.
 
 ## wx_rain | colour | normal
-It's properly raining now. Standing water, spray, and very little grip.
+It's really raining now. Standing water, spray, and very little grip.
 Heavy rain on the stage. The puddles could pull the car off line.
 It's pouring down. The wipers are working overtime in there.
 Rain, and plenty of it. This is a day for the brave, and the careful.
@@ -60,10 +60,10 @@ It's snowing hard now. The road is disappearing under a white blanket.
 Heavy snow on the stage. Finding the edge of the road is half the battle.
 Snow coming down thick and fast. The ruts will be filling in as we watch.
 In this snow, you can lose the road completely on a crest.
-Heavy snowfall today. Proper winter rallying.
+Heavy snowfall today. Real winter rallying.
 
 ## wx_blizzard | colour | high
-It's a blizzard out there! You can barely see the bonnet.
+It's a blizzard out there! You can barely see the hood.
 A full blizzard on the stage. This is madness, glorious madness.
 Snow blowing sideways, visibility almost zero. Only the brave, or the mad, will be quick.
 Blizzard conditions! Just keeping it on the road is a triumph.
@@ -79,7 +79,7 @@ Lunchtime. Well, for us. The drivers have other things on their minds.
 Afternoon on the stage. The sun's starting to dip behind the trees.
 It's mid-afternoon. The road has had all day to warm up.
 Afternoon light. Watch for the low sun in the westward corners.
-A lovely afternoon for it. Long shadows starting to creep across the road.
+A beautiful afternoon for it. Long shadows starting to creep across the road.
 
 ## tod_evening | colour | normal
 Evening now. The light is fading, and the headlights are coming on.
@@ -89,5 +89,5 @@ The sun's going down. Soon it'll be the headlights doing all the work.
 
 ## tod_morning | colour | normal
 Early morning, and there might still be a bit of frost in the shady corners.
-It's a fresh morning on the stage. Cold air, cold tyres.
+It's a fresh morning on the stage. Cold air, cold tires.
 Morning light, low and golden through the trees. Gorgeous, and blinding.

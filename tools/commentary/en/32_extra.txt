@@ -1,7 +1,7 @@
 # A last few: more chat for the quiet moments, more of their questions to each other, more running jokes.
 
 ## colour_chat | colour | normal
-I think this is one of the best stages in the game, Davis.
+I think this is one of the best stages in the game, David.
 The drivers who walk the stage in their heads always do better.
 A stage like this rewards people who keep learning it.
 Watch the shadows on the road. They hide the bumps.
@@ -55,32 +55,32 @@ They're digging deep now!
 Great commitment through there!
 
 ## ask_chat | lead | normal
-Sonia, what's your favourite part of this stage?
-Sonia, what separates the top ten from the rest today?
-Sonia, if you were in the co-driver's seat now, what would you say?
-Sonia, is this a car-stage or a driver-stage?
-Sonia, what's the biggest mistake people make here?
-Sonia, what are you watching for in this run?
+Ava, what's your favorite part of this stage?
+Ava, what separates the top ten from the rest today?
+Ava, if you were in the co-driver's seat now, what would you say?
+Ava, is this a car-stage or a driver-stage?
+Ava, what's the biggest mistake people make here?
+Ava, what are you watching for in this run?
 
 ## colour_ask | colour | normal
-Davis, who do you think will be top by the end of the day?
-Davis, would you rather drive this stage or watch it?
-Davis, what's your favourite moment so far today?
-Davis, are you as nervous as I am?
+David, who do you think will be top by the end of the day?
+David, would you rather drive this stage or watch it?
+David, what's your favorite moment so far today?
+David, are you as nervous as I am?
 
 ## lead_answer | lead | normal
-The bravest one, Sonia!
+The bravest one, Ava!
 Watch it, definitely! I like being alive!
 That big jump earlier! Easily!
-More nervous, Sonia! Much more!
+More nervous, Ava! Much more!
 
 ## ack_colour | lead | normal
-Wise words from Sonia, everybody!
-I could listen to you all day, Sonia.
-That's exactly the insight we need, Sonia.
+Wise words from Ava, everybody!
+I could listen to you all day, Ava.
+That's exactly the insight we need, Ava.
 You're absolutely right, as usual.
 That's the expert speaking!
-Couldn't agree more, Sonia!
+Couldn't agree more, Ava!
 
 ## waiting | lead | normal
 Nobody on the stage for now. Stick around!
@@ -98,182 +98,182 @@ The fastest of the day so far!
 The top three have something special today.
 I'd love to see a late surprise on the board.
 The times have been dropping all day.
-Some brilliant drives already today.
+Some fantastic drives already today.
 
 ## scene booth_birthday | any
-C: Davis, is it your birthday? You brought cake.
+C: David, is it your birthday? You brought cake.
 L: No, it's just a Tuesday.
 C: Cake on a Tuesday?
 L: Every day is cake day in the booth!
 
 ## scene lost_voice | any
-L: Sonia, I think I'm losing my voice.
+L: Ava, I think I'm losing my voice.
 C: From the shouting?
 L: From the excitement!
-C: Same thing, Davis.
+C: Same thing, David.
 
 ## scene paper_notes | any
-C: Do you still use paper notes, Davis?
+C: Do you still use paper notes, David?
 L: I write on my hand.
 C: That explains the ink on your face.
 L: It's a rally tattoo.
 
 ## scene booth_plant_name | any | after gerald_the_plant
-L: I've named the second plant, Sonia.
+L: I've named the second plant, Ava.
 C: There's a second plant?
 L: Gerald junior.
 C: Of course.
 
 ## scene water_bottle | any
-C: You should drink some water, Davis.
+C: You should drink some water, David.
 L: Coffee is mostly water!
 C: That's not how it works.
 L: It's how it works in the booth!
 
 ## scene how_long | any
-L: How long have we been doing this, Sonia?
+L: How long have we been doing this, Ava?
 C: Today, or in total?
 L: Today.
 C: Long enough for six coffees.
 
 ## scene new_word | any
-C: I learned a new rally word today, Davis.
+C: I learned a new rally word today, David.
 L: What's that?
 C: Yump. A jump and a bump at the same time.
 L: Yump! I love it!
 C: I knew you would.
 
 ## scene yump_again | any | after new_word
-L: Was that a yump, Sonia?
-C: A proper yump, Davis.
+L: Was that a yump, Ava?
+C: A real yump, David.
 L: Yump!
 C: You're going to say that all day now, aren't you?
 
 ## scene the_flag | any
-L: What does the yellow flag mean, Sonia?
+L: What does the yellow flag mean, Ava?
 C: Danger ahead. Slow down.
 L: And the red flag?
 C: Stop. Stage stopped.
 L: And the chequered flag?
-C: That's racing, Davis. Not rally.
+C: That's racing, David. Not rally.
 
 ## scene viewer_question | any
-C: A viewer asked how we stay so calm, Davis.
+C: A viewer asked how we stay so calm, David.
 L: Are we calm?
 C: I am.
 L: I'm calm on the inside!
 
 ## scene the_handbrake | any
-L: Sonia, could I learn to do a handbrake turn?
-C: In a car park, with permission, yes.
+L: Ava, could I learn to do a handbrake turn?
+C: In a parking lot, with permission, yes.
 L: With permission?
 C: With lots of permission. And no other cars.
 
 ## scene favourite_number | any
-C: What's your favourite number, Davis?
+C: What's your favorite number, David?
 L: Zero point zero zero one!
 C: The smallest gap there is.
 L: The most exciting gap there is!
 
 ## scene rally_breakfast | morning
-L: What's a rally driver's breakfast, Sonia?
+L: What's a rally driver's breakfast, Ava?
 C: Porridge. Slow energy for a long day.
 L: Not a croissant?
 C: Croissants are for co-drivers. Fewer crumbs on the notes.
 
 ## scene afternoon_slump | any
-C: It's the afternoon slump, Davis.
+C: It's the afternoon slump, David.
 L: Not for me!
 C: Not for anyone with that much coffee.
 
 ## scene good_teamwork | any
-L: We make a good team, Sonia.
+L: We make a good team, Ava.
 C: We do. You shout, I explain.
 L: The perfect balance!
 
 ## scene earplugs | any
-C: Do you want some earplugs, Davis?
+C: Do you want some earplugs, David?
 L: Why?
 C: For me. You're very loud today.
 L: That's love for the sport!
 
 ## scene the_trophy | any
-L: Should the booth have a trophy, Sonia?
+L: Should the booth have a trophy, Ava?
 C: For what?
 L: Best commentary of the day!
 C: We're the only ones here.
 L: Then we win every day!
 
 ## scene trophy_again | any | after the_trophy
-C: Did we win the booth trophy again today, Davis?
+C: Did we win the booth trophy again today, David?
 L: Unanimously!
 C: The vote was two people.
 L: Two out of two!
 
 ## scene sim_rig | any
-L: Sonia, what's your sim rig like at home?
+L: Ava, what's your sim rig like at home?
 C: A wheel, pedals, and a very old chair.
 L: Mine has a bucket seat!
 C: And you still can't do a handbrake turn.
 
 ## scene sim_rig_again | any | after sim_rig
-C: Still no handbrake turn on the sim, Davis?
+C: Still no handbrake turn on the sim, David?
 L: I did one! Into a wall!
 C: That counts, I suppose.
 
 ## scene world_tour | any
-C: If the dailies went to any country, Davis, where?
+C: If the dailies went to any country, David, where?
 L: Japan! Mountain roads and amazing food!
 C: Iceland for me. Volcano rally.
 L: Volcano rally!
-C: Very hot tyres.
+C: Very hot tires.
 
 ## scene coffee_or_rally | any
-L: Sonia, coffee or rally? You can only have one.
+L: Ava, coffee or rally? You can only have one.
 C: Rally, obviously.
 L: Coffee, obviously.
 C: You'd fall asleep without the coffee.
 L: I'd fall asleep without the rally too!
 
 ## scene the_wave | any
-C: The marshal just waved at the camera, Davis.
+C: The marshal just waved at the camera, David.
 L: Hello, marshal!
 C: They can't hear you.
 L: They can feel the love!
 
 ## scene rally_poet | any
-L: I've written a poem, Sonia.
+L: I've written a poem, Ava.
 C: Oh no.
 L: Gravel flies, the engine cries, the clock it never lies.
 C: That's actually not bad.
 L: I'm a rally poet!
 
 ## scene poem_again | any | after rally_poet
-C: Any new poems today, Davis?
+C: Any new poems today, David?
 L: Tarmac smooth, the car will move, nothing left to prove.
 C: You're getting better.
 L: Practice!
 
 ## scene nicknames | any
-C: Davis, do you have a nickname?
-L: Davis "Flat Out" Davis!
+C: David, do you have a nickname?
+L: David "Flat Out" David!
 C: Did someone give you that?
 L: I gave it to myself.
 
 ## scene name_debate | any | after nicknames
-L: Sonia, I need a nickname for you.
+L: Ava, I need a nickname for you.
 C: Please don't.
-L: Sonia "The Stopwatch"!
+L: Ava "The Stopwatch"!
 C: Actually, I quite like that.
 
 ## scene booth_window | studio
-C: I wish we could see the stage from here, Davis.
+C: I wish we could see the stage from here, David.
 L: We can! On the screens!
 C: It's not the same as being there.
 L: The screens are very big!
 
 ## scene weekend_drive | weekend
-L: Going for a drive this weekend, Sonia?
+L: Going for a drive this weekend, Ava?
 C: A very slow one, to the shops.
 L: No yumps?
 C: Not on the way to the shops.

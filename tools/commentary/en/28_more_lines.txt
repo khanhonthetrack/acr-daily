@@ -10,7 +10,7 @@ Sisteron's roads open up, and the speed climbs fast.
 A citadel watches over Sisteron, and over the drivers too.
 
 ## stage_munster | colour | normal
-Munster's roads run through vineyards and forests in a few kilometres.
+Munster's roads run through vineyards and forests in a few kilometers.
 The cheese is famous here. The corners should be too.
 
 ## stage_saverne | colour | normal
@@ -22,7 +22,7 @@ Elatia's rocks are as old as the mountains. And as hard.
 On Elatia, the car that finishes is often the winner.
 
 ## stage_loutraki | colour | normal
-The heat rises off the road at Loutraki. The tyres feel every degree.
+The heat rises off the road at Loutraki. The tires feel every degree.
 Loutraki looks gentle from far away. Up close, it's anything but.
 
 ## stage_hafren_n | colour | normal
@@ -34,7 +34,7 @@ Hafren South flows like a river. Fast and smooth, if you get it right.
 A long, demanding stage through the heart of the forest.
 
 ## stage_vargasen | colour | normal
-The snow here is packed hard. Studded tyres bite beautifully.
+The snow here is packed hard. Studded tires bite beautifully.
 Vargåsen is a high-speed stage on ice. Nerves of steel needed.
 
 ## stage_fredriksberg | colour | normal
@@ -100,7 +100,7 @@ The kind of weather drivers dream of.
 
 ## wx_cloud | colour | normal
 Grey skies, but the road's still dry.
-Overcast and cool. The tyres will like that.
+Overcast and cool. The tires will like that.
 Clouds overhead. Let's hope they stay dry.
 
 ## wx_fog | colour | normal
@@ -134,7 +134,7 @@ A blizzard! Visibility is almost zero.
 This is madness. Wonderful madness.
 
 ## tod_morning | colour | normal
-Early start today. Cold tyres, cold hands.
+Early start today. Cold tires, cold hands.
 Morning light, long shadows across the road.
 
 ## tod_midday | colour | normal
@@ -160,7 +160,7 @@ Driving in the dark. Pure trust in the notes.
 ## surf_gravel | colour | normal
 Gravel today. Loose, sliding, spectacular.
 On gravel, the car is always moving under you.
-Stones flying everywhere. Proper gravel rallying.
+Stones flying everywhere. Real gravel rallying.
 
 ## surf_tarmac | colour | normal
 Tarmac today. Grip, precision, and speed.
@@ -170,7 +170,7 @@ Fast and smooth. A tarmac specialist's dream.
 ## surf_snow | colour | normal
 Snow and ice today. Studs and courage.
 On snow, patience is the fastest way.
-A winter wonderland, at a hundred and sixty kilometres an hour.
+A winter wonderland, at a hundred and sixty kilometers an hour.
 
 ## car_classic | colour | normal
 A classic car. Pure, raw, and beautiful.
@@ -202,9 +202,9 @@ Rally drivers can lose up to two kilos in sweat on a long, hot stage.
 The co-driver often reads more than a hundred notes per minute on a fast stage.
 Rally stages are sometimes closed public roads, used by farmers the day before.
 Some of the oldest rallies in the world started over a hundred years ago.
-Studded snow tyres can have hundreds of tiny metal spikes each.
+Studded snow tires can have hundreds of tiny metal spikes each.
 A roll cage can make up a big part of a rally car's weight.
-The longest jumps in rally have gone over seventy metres.
+The longest jumps in rally have gone over seventy meters.
 Pacenotes started as simple sketches. Now they're a language of their own.
 Rally cars have extra-tough underbody plates to survive rocks.
 A rally car's suspension can travel far more than a road car's.
@@ -216,7 +216,7 @@ Rally drivers often walk the stage in their minds before they drive it.
 A good recce can take days for a long rally.
 Rally cars use sequential gearboxes for lightning-fast shifts.
 Anti-lag systems keep the turbo spinning, hence the bangs.
-In some rallies, the cars drive hundreds of kilometres between stages on normal roads.
+In some rallies, the cars drive hundreds of kilometers between stages on normal roads.
 
 ## colour_chat | colour | normal
 I always tell people: watch the exit of the corner, not the entry.

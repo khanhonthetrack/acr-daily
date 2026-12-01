@@ -25,18 +25,51 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = 'https://acrdaily.com'
+# English (1 Dec 2026, the S0 recast: "I want pronounciation of drivers on world ranking and 4 its different variation.
+# I want commentators to refer to them once in a while (at least once while they are driving)"; "Jimmie should also
+# record the world ranking and 3-4 different variations"): VARIANTS of each kind per driver, picked from many, in the
+# voice of KIND_VOICE ('drive' / 'cdrive': said while they drive, commentator.Booth._name_drive)
 KINDS = {
     'join': ['Let\'s join {n} on the stage.', 'Here\'s {n}, out on the stage now.', 'Over to {n} now.',
-             'Let\'s see how {n} is getting on.', 'And now, it\'s {n}.'],
-    'start': ['{n} is on the start line.', 'And here\'s {n}, ready to go.', '{n} is lined up at the start.'],
-    'go': ['And {n} is away!', '{n} is off and running!', 'There goes {n}!'],
-    'finish': ['Here comes {n} to the finish!', 'And here\'s {n} at the finish!', '{n}, bringing it home!'],
+             'Let\'s see how {n} is getting on.', 'And now, it\'s {n}.', 'Let\'s pick up {n} out on the stage.',
+             'We\'re with {n} now.', 'Time to check in on {n}.', 'Here\'s {n}, already out there.',
+             'Let\'s ride along with {n} for a bit.', 'Now we join {n}.', 'Our cameras are with {n} now.'],
+    'drive': ['{n}, really pushing now.', 'This is {n}, and it\'s looking committed.', '{n} is right on it here.',
+              'Look at {n} go!', 'Still flat out for {n}.', '{n} is having a real go at this stage.',
+              'Nice and smooth from {n} through here.', 'Come on, {n}, keep it going!',
+              '{n}, finding a rhythm now.', 'Plenty of speed from {n}.', '{n} is not hanging around!',
+              'That\'s {n}, attacking every corner.'],
+    'start': ['{n} is on the start line.', 'And here\'s {n}, ready to go.', '{n} is lined up at the start.',
+              '{n}, waiting for the lights.', 'Next up, it\'s {n}.', '{n} rolls up to the start.',
+              'At the start line now, {n}.', 'Deep breaths for {n} at the start.'],
+    'go': ['And {n} is away!', '{n} is off and running!', 'There goes {n}!', 'And we\'re off with {n}!',
+           'Away goes {n}!', '{n} launches off the line!', 'Go, go, go, {n}!', 'And {n} is on the way!'],
+    'finish': ['Here comes {n} to the finish!', 'And here\'s {n} at the finish!', '{n}, bringing it home!',
+               '{n} crosses the line!', 'Into the finish, it\'s {n}!', 'And that\'s {n} home!',
+               '{n} stops the clock!', 'Through the finish goes {n}!'],
     # (the day's #1 named on the studio's board: "the studio talking about the day's leader by name")
     'top': ['{n} is top of the board today.', 'The time to beat today belongs to {n}.', '{n} sets the pace today.',
-            'Leading the way today, it\'s {n}.'],
+            'Leading the way today, it\'s {n}.', 'Everybody\'s chasing {n} today.', 'Top of the pile today, {n}.'],
     # (TV's reporter: the booth hands over with the driver's name, tvshow.Reporter)
-    'interview': ['Our reporter has just spoken to {n}!', 'Down at the stage, our reporter has caught up with {n}!', "Our reporter's been chatting with {n}!"],
+    'interview': ['Our reporter has just spoken to {n}!', 'Down at the stage, Jimmie has caught up with {n}!',
+                  "Jimmie's been chatting with {n}!", 'Jimmie grabbed a word with {n}!',
+                  'Down at the stage, Jimmie is with {n}!'],
+    # Ava's (the analyst) while they drive, and after their finish
+    'cdrive': ['{n} is making this look easy.', 'I like what I\'m seeing from {n}.', 'Very clean so far from {n}.',
+               '{n} is reading the road really well.', 'Watch the hands on {n}. So calm.', '{n} is carrying great speed.',
+               'You can tell {n} has done some homework on this stage.', '{n} is being brave through here, David.',
+               'Smart driving from {n}. Not a wasted meter.', '{n} has found a real rhythm.'],
+    'cfinish': ['Good drive from {n}.', 'A solid run from {n}, David.', '{n} will be pleased with that.',
+                'That\'s a run {n} can be proud of.', 'Well driven, {n}.', '{n} gave it everything there.'],
+    # Jimmie's (the reporter) with the driver beside him
+    'rep': ['Thanks, David! I\'m here with {n}!', 'I\'ve just grabbed {n}, fresh out of the car!',
+            'Thanks, guys! {n} is right here with me!', 'I caught up with {n} at the finish!',
+            'Big smile on {n} down here!', 'I\'ve got {n} with me at the stage!', '{n} came straight over to see us!',
+            'Thanks, David! I\'ve just been speaking to {n}!'],
 }
+KIND_VOICE = {'cdrive': 'colour', 'cfinish': 'colour', 'rep': 'reporter'}
+VARIANTS = {'top': 2, 'interview': 2, 'cfinish': 2}      # (the rest: 4 each)
+VARIANTS_N = 4
 # the other languages' lines (record.LANG_VOICES); a name is never "he" or "she" (the lines fit anyone)
 KINDS_BY = {'en': KINDS, 'fr': {
     'join': ['Rejoignons {n} sur la spéciale.', 'Voici {n}, en pleine spéciale.', 'Direction {n} maintenant.',
@@ -220,6 +253,15 @@ def pick(sid, kind, lang='en'):
     return opts[int(hashlib.sha1(('%s|%s' % (sid, kind)).encode()).hexdigest(), 16) % len(opts)]
 
 
+def picks(sid, kind, lang='en'):
+    """English: the driver's VARIANTS of this kind, different lines, the same every run (by their Steam id)."""
+    if lang != 'en':
+        return [pick(sid, kind, lang)]
+    opts = KINDS_BY[lang][kind]
+    order = sorted(opts, key=lambda t: hashlib.sha1(('%s|%s|%s' % (sid, kind, t)).encode()).hexdigest())
+    return order[:min(len(opts), VARIANTS.get(kind, VARIANTS_N))]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--list', action='store_true')
@@ -237,8 +279,11 @@ def main():
         if not sp or not r.get('steamId'):
             continue
         token = '{%s|%s}' % (name.replace('{', '').replace('}', '').replace('|', '/'), sp)
-        out.append({'sid': str(r['steamId']), 'name': name,
-                    'lines': {k: pick(r['steamId'], k, a.lang).replace('{n}', token) for k in KINDS_BY[a.lang]}})
+        if a.lang == 'en':                     # (several of each kind: a list)
+            lines = {k: [t.replace('{n}', token) for t in picks(r['steamId'], k)] for k in KINDS}
+        else:
+            lines = {k: pick(r['steamId'], k, a.lang).replace('{n}', token) for k in KINDS_BY[a.lang]}
+        out.append({'sid': str(r['steamId']), 'name': name, 'lines': lines})
     if not a.list:
         os.makedirs(os.path.join(HERE, a.lang), exist_ok=True)
         p = os.path.join(HERE, a.lang, 'names.json')

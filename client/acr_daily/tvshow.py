@@ -468,7 +468,7 @@ POLL_EVERY_S = 60.0             # the daily's answers asked again this often
 REPORT_GAP_S = (150.0, 260.0)   # the reporter: at most this often (drawn between), not in the first minute
 POLL_SHOW_GAP_S = 240.0         # the poll's window: at most this often...
 POLL_SHOW_S = 15.0              # ...shown this long
-REPORTER_NAMES = {'en': 'Aria', 'fr': 'Denise', 'it': 'Elsa', 'ja': '葵', 'de': 'Katja', 'es': 'Elvira', 'pt': 'Francisca',
+REPORTER_NAMES = {'en': 'Jimmie','fr': 'Denise', 'it': 'Elsa', 'ja': '葵', 'de': 'Katja', 'es': 'Elvira', 'pt': 'Francisca',
                   'zh': '晓晓', 'pl': 'Agnieszka', 'hu': 'Emma'}
 
 
@@ -555,12 +555,17 @@ class Reporter:
             ok = [y for y in bank.by_event.get(ev) or () if not y.get('parts') or ms]
             return pick_line(ok, booth.history, booth.rnd)
         then = one('reporter_time') if ms else one('reporter_dnf')
-        if name is not None:              # ("She's just spoken to Kalle!", "They did 4:12.3!", her)
-            first, rest = name, [y for y in (then, hers) if y is not None]
-        else:                             # ("...a driver who did 4:12.3!" or "Over to the stage!", her)
+        # Jimmie's own line with the driver's name ("Thanks, David! I'm here with Kalle!", names.py 'rep': the user,
+        # 1 Dec 2026, "Jimmie should also record the world ranking")
+        jim = bank.name_line(x.get('steamId'), x.get('name'), 'rep')
+        if jim is not None and name is not None and booth.rnd.random() >= 0.7:
+            jim = None                    # (the booth named them already: his own only now and then)
+        if name is not None:              # ("Jimmie's just spoken to Kalle!", "They did 4:12.3!", his)
+            first, rest = name, [y for y in (then, jim, hers) if y is not None]
+        else:                             # ("...a driver who did 4:12.3!" or "Over to the stage!", his)
             first = one('reporter_anon_time') if ms else None
             first = first or one('reporter_call')
-            rest = [hers]
+            rest = [y for y in (jim, hers) if y is not None]
         if first is None:
             return False
         booth.push('reporter_call', now, prio=7, exp=8.0, line=first, rest=rest, rest_event='reporter',

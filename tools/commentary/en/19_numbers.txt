@@ -361,6 +361,126 @@ fifty-nine
 ## nc_n59 | colour | normal
 fifty-nine
 
+## nl_tn1 | lead | normal
+a tenth
+
+## nc_tn1 | colour | normal
+a tenth
+
+## nl_tn2 | lead | normal
+two tenths
+
+## nc_tn2 | colour | normal
+two tenths
+
+## nl_tn3 | lead | normal
+three tenths
+
+## nc_tn3 | colour | normal
+three tenths
+
+## nl_tn4 | lead | normal
+four tenths
+
+## nc_tn4 | colour | normal
+four tenths
+
+## nl_tn5 | lead | normal
+five tenths
+
+## nc_tn5 | colour | normal
+five tenths
+
+## nl_tn6 | lead | normal
+six tenths
+
+## nc_tn6 | colour | normal
+six tenths
+
+## nl_tn7 | lead | normal
+seven tenths
+
+## nc_tn7 | colour | normal
+seven tenths
+
+## nl_tn8 | lead | normal
+eight tenths
+
+## nc_tn8 | colour | normal
+eight tenths
+
+## nl_tn9 | lead | normal
+nine tenths
+
+## nc_tn9 | colour | normal
+nine tenths
+
+## nl_hd1 | lead | normal
+a hundredth
+
+## nc_hd1 | colour | normal
+a hundredth
+
+## nl_hd2 | lead | normal
+two hundredths
+
+## nc_hd2 | colour | normal
+two hundredths
+
+## nl_hd3 | lead | normal
+three hundredths
+
+## nc_hd3 | colour | normal
+three hundredths
+
+## nl_hd4 | lead | normal
+four hundredths
+
+## nc_hd4 | colour | normal
+four hundredths
+
+## nl_hd5 | lead | normal
+five hundredths
+
+## nc_hd5 | colour | normal
+five hundredths
+
+## nl_hd6 | lead | normal
+six hundredths
+
+## nc_hd6 | colour | normal
+six hundredths
+
+## nl_hd7 | lead | normal
+seven hundredths
+
+## nc_hd7 | colour | normal
+seven hundredths
+
+## nl_hd8 | lead | normal
+eight hundredths
+
+## nc_hd8 | colour | normal
+eight hundredths
+
+## nl_hd9 | lead | normal
+nine hundredths
+
+## nc_hd9 | colour | normal
+nine hundredths
+
+## nl_hs | lead | normal
+half a second
+
+## nc_hs | colour | normal
+half a second
+
+## nl_sw1 | lead | normal
+second
+
+## nc_sw1 | colour | normal
+second
+
 ## nl_m1 | lead | normal
 one minute
 

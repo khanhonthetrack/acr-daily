@@ -1,24 +1,24 @@
 # More of the two answering each other (the analyst after the lead, his questions, his word back).
 
 ## colour_good | colour | high
-That's exactly how you drive this section, Davis.
+That's exactly how you drive this section, David.
 Beautiful. No wasted movement at all.
 Now that's a split to be proud of.
 They're reading this road perfectly.
 I'm impressed. Really impressed.
 That's commitment you can't teach.
-Lovely. Just lovely.
+Beautiful. Just beautiful.
 They've found something special today.
 You don't see pace like that every day.
 That's the run of a driver in form.
-Every corner perfect, Davis.
+Every corner perfect, David.
 They're making it look far too easy.
 This is a very quick crew today.
-A proper statement, that.
+A real statement, that.
 That's a time that'll worry a few people.
 
 ## colour_bad | colour | calm
-That's going to sting a little, Davis.
+That's going to sting a little, David.
 They lost the rhythm there.
 Not the section they wanted.
 A bit too careful through there.
@@ -32,7 +32,7 @@ That's the hard part of this stage.
 Not quite in tune with the car today.
 
 ## colour_finish | colour | normal
-They'll learn a lot from that run, Davis.
+They'll learn a lot from that run, David.
 A good, clean finish. That's what counts.
 I think they'll be fairly pleased with that.
 There's more in it, but it's a solid result.
@@ -41,7 +41,7 @@ A respectable effort on a tough stage.
 Every finish here is a small victory.
 They kept it on the road. Well done.
 That'll do nicely for them.
-A tidy run from start to finish.
+A clean run from start to finish.
 They'll want another go, I'm sure.
 Not spectacular, but very consistent.
 That's a run full of good decisions.
@@ -49,7 +49,7 @@ I'd be happy with that, honestly.
 They brought it home. That's rally.
 
 ## colour_fastest | colour | high
-Davis, that's a wonderful run.
+David, that's a wonderful run.
 That's going to take some beating.
 Everything came together there.
 A masterclass, from start to finish.
@@ -57,7 +57,7 @@ I don't think I've seen this stage driven better.
 That's the best run of the day, and deserved.
 Remember this one, everybody.
 That's what happens when everything clicks.
-Simply brilliant, Davis.
+Simply fantastic, David.
 I'm almost speechless. Almost.
 They've raised the bar today.
 What a time. What a drive.
@@ -65,7 +65,7 @@ What a time. What a drive.
 ## colour_stop | colour | normal
 Oh dear. That's not where they wanted to be.
 Let's hope it's nothing serious.
-That's the cruel side of this sport, Davis.
+That's the cruel side of this sport, David.
 I can only imagine the words in that car right now.
 Every second stopped is a second gone.
 Something's not right there.
@@ -77,7 +77,7 @@ Hopefully just a stall.
 That's heartbreaking to watch.
 
 ## colour_impact | colour | normal
-That will have hurt the car, Davis.
+That will have hurt the car, David.
 Hopefully the suspension survived that.
 A big knock. Let's see if it's still straight.
 That sounded expensive.
@@ -89,9 +89,9 @@ Ouch. Poor car.
 That's one for the mechanics' list.
 
 ## colour_moment | colour | high
-That was so close to going wrong, Davis.
+That was so close to going wrong, David.
 Their heart rate must be through the roof.
-Brilliant save. Brilliant.
+Fantastic save. Fantastic.
 I genuinely thought that was the end.
 That's experience saving the day.
 What reactions!
@@ -103,7 +103,7 @@ Hold on to your seats, everybody.
 ## colour_reset | colour | normal
 Back on the road, and that's the main thing.
 They've lost time, but they're still going.
-Every rally driver has done that, Davis.
+Every rally driver has done that, David.
 Now they need to calm down and rebuild the rhythm.
 It's not over. Not by a long way.
 A bit of an excursion, but they're back.
@@ -116,12 +116,12 @@ Off the line with very little wheelspin.
 That's a well-practised launch.
 Good reaction time there.
 The first few corners will tell us a lot.
-A confident start, Davis.
+A confident start, David.
 They've done that before, clearly.
 Nice and calm off the line.
 
 ## colour_jump | colour | normal
-Lovely landing, Davis.
+Beautiful landing, David.
 That's a big one to keep flat.
 The car landed nicely balanced.
 Brave over the top.
@@ -131,7 +131,7 @@ The suspension earned its money there.
 Perfect height, perfect landing.
 
 ## colour_studio | colour | normal
-Look at the times, Davis. So close in the middle.
+Look at the times, David. So close in the middle.
 The top of the board hasn't changed in a while.
 The sectors tell a fascinating story today.
 Some very brave runs on the board already.
@@ -148,8 +148,8 @@ I love how open the board is.
 Every run is moving things around.
 
 ## colour_intro | colour | normal
-This stage asks a lot of questions, Davis.
-A lovely road, but it bites.
+This stage asks a lot of questions, David.
+A beautiful road, but it bites.
 It's a stage where rhythm is everything.
 A real test of the driver today.
 Fast, narrow, and full of surprises.
@@ -162,7 +162,7 @@ It'll reward the smooth drivers today.
 Not a stage for the faint-hearted.
 
 ## intro_followup | colour | normal
-It's going to be a great day of rally, Davis.
+It's going to be a great day of rally, David.
 I've been looking forward to this one all week.
 Plenty of brave drivers on the list today.
 The conditions look interesting.
@@ -170,103 +170,103 @@ Let's hope for clean runs and quick times.
 I think we'll see some surprises today.
 Get comfortable, everybody. It's a good one.
 A big day on the board, I think.
-I'm ready, Davis. Let's go.
+I'm ready, David. Let's go.
 Coffee's made, notes are ready. Let's go.
 
 ## ask_chat | lead | normal
-Sonia, what's going through the driver's head right now?
-Sonia, where would you be careful on this stage?
-Sonia, what makes a perfect run here?
-Sonia, what's the hardest thing about this road?
-Talk me through this bit, Sonia?
-Sonia, is this a stage for the brave or for the clever?
-Sonia, what would you change on the car for this?
-Sonia, how much does the co-driver matter here?
-Sonia, what are the fast drivers doing differently?
-Sonia, what's the one corner that matters most?
-Sonia, how do you stay calm on a stage like this?
-What should we watch for next, Sonia?
+Ava, what's going through the driver's head right now?
+Ava, where would you be careful on this stage?
+Ava, what makes a perfect run here?
+Ava, what's the hardest thing about this road?
+Talk me through this bit, Ava?
+Ava, is this a stage for the brave or for the clever?
+Ava, what would you change on the car for this?
+Ava, how much does the co-driver matter here?
+Ava, what are the fast drivers doing differently?
+Ava, what's the one corner that matters most?
+Ava, how do you stay calm on a stage like this?
+What should we watch for next, Ava?
 
 ## ask_moment | lead | high
-Sonia, how did they save that?
-Sonia, was that a mistake?
-Sonia, what caused that?
-Sonia, did you see what happened?
-Sonia, how bad was that?
-Sonia, could they have avoided it?
-Sonia, what on earth was that?
-Sonia, how much time did that cost?
+Ava, how did they save that?
+Ava, was that a mistake?
+Ava, what caused that?
+Ava, did you see what happened?
+Ava, how bad was that?
+Ava, could they have avoided it?
+Ava, what on earth was that?
+Ava, how much time did that cost?
 
 ## ask_finish | lead | high
-Sonia, how would you sum that up?
-Sonia, where did they lose time?
-Sonia, where did they gain the most?
-Sonia, were you impressed?
-Sonia, can they do better?
-What's your verdict, Sonia?
+Ava, how would you sum that up?
+Ava, where did they lose time?
+Ava, where did they gain the most?
+Ava, were you impressed?
+Ava, can they do better?
+What's your verdict, Ava?
 
 ## ask_car | lead | normal
-Sonia, what's special about this car?
-Sonia, is this car hard to drive?
-Sonia, what's the history of this one?
-Sonia, would you take this car on this stage?
+Ava, what's special about this car?
+Ava, is this car hard to drive?
+Ava, what's the history of this one?
+Ava, would you take this car on this stage?
 
 ## ask_studio | lead | normal
-Sonia, what are the numbers telling you?
-Sonia, who's looking strong on the board?
-Sonia, can anyone beat the top time?
-Sonia, where's the time being won and lost?
+Ava, what are the numbers telling you?
+Ava, who's looking strong on the board?
+Ava, can anyone beat the top time?
+Ava, where's the time being won and lost?
 
 ## ack_colour | lead | normal
-Brilliantly put, Sonia.
-That makes so much sense, Sonia.
-I'll remember that, Sonia.
+Brilliantly put, Ava.
+That makes so much sense, Ava.
+I'll remember that, Ava.
 Spot on, as always.
-You've done this before, haven't you, Sonia?
+You've done this before, haven't you, Ava?
 Couldn't have said it better.
-Sonia, you're a walking rally encyclopedia.
+Ava, you're a walking rally encyclopedia.
 Very true.
 I'm writing that down.
-That's why we have you here, Sonia!
+That's why we have you here, Ava!
 Well said.
-I learn something every time you talk, Sonia.
+I learn something every time you talk, Ava.
 
 ## ack_funny | lead | normal
-Ha! Brilliant, Sonia!
+Ha! Brilliant, Ava!
 Ha ha! Stop it!
-Sonia! You're killing me!
+Ava! You're killing me!
 Ha! That's going on a mug!
 Oh, that's good. Ha!
-Ha ha ha! Classic Sonia!
+Ha ha ha! Classic Ava!
 
 ## colour_ask | colour | normal
-Davis, do you think they can hold on to this?
-Davis, what's your gut feeling here?
-Davis, top five or not?
-Davis, are they being too brave?
-Davis, would you be this quick?
-Davis, how do you think this one finishes?
+David, do you think they can hold on to this?
+David, what's your gut feeling here?
+David, top five or not?
+David, are they being too brave?
+David, would you be this quick?
+David, how do you think this one finishes?
 
 ## lead_answer | lead | normal
-I'll tell you at the finish, Sonia!
+I'll tell you at the finish, Ava!
 My heart says yes, my head says wait!
-Too close to call, Sonia!
+Too close to call, Ava!
 I'd love to say yes!
-Let's not jinx it, Sonia!
+Let's not jinx it, Ava!
 Ask me in two minutes!
-I'm saying nothing, Sonia!
+I'm saying nothing, Ava!
 We'll know soon enough!
 
 ## cut_in | lead | high
-Sorry Sonia, look at this!
-Hold that thought, Sonia!
-Sonia, quick, look!
-Wait, wait, Sonia!
-Sonia, I have to stop you there!
-Sonia, something's happening!
+Sorry Ava, look at this!
+Hold that thought, Ava!
+Ava, quick, look!
+Wait, wait, Ava!
+Ava, I have to stop you there!
+Ava, something's happening!
 
 ## pace_p1 | colour | high
-That's winning pace, Davis.
+That's winning pace, David.
 On course for the top spot.
 Leading pace right now.
 That would put them first.
@@ -276,7 +276,7 @@ Quickest on course at the moment.
 On course for the podium.
 That's podium pace.
 Top three at this rate.
-A podium is on, Davis.
+A podium is on, David.
 They're in the podium places on course.
 
 ## pace_top5 | colour | normal
@@ -304,7 +304,7 @@ The trees are applauding. Or that's the wind.
 That co-driver is earning every penny today.
 That car's got more angle than my geometry homework!
 I think the car is enjoying this more than anyone.
-Somewhere, a set of tyres is crying.
+Somewhere, a set of tires is crying.
 That's not a racing line, that's a work of art!
 My car would fall apart just watching this.
 That bump nearly launched them into next week!
@@ -314,22 +314,22 @@ I once tried to slide a shopping trolley like that. Security had words.
 Rally drivers have two speeds: flat out and lunch.
 The co-driver's notes probably just say "help" at this point.
 That car has seen more trees than a forester.
-Davis drives like this. In car parks. Very slowly.
+David drives like this. In car parks. Very slowly.
 I think the car is braver than the driver.
 A rally car's natural habitat is a ditch, apparently.
-If those tyres could talk, they'd ask for a holiday.
+If those tires could talk, they'd ask for a vacation.
 That's the most expensive way to get through a forest.
 They're not lost. The road just moved.
 
 ## laugh_colour | colour | laugh
-Ha ha ha, oh Davis.
+Ha ha ha, oh David.
 Ha! You're ridiculous.
 Ha ha, stop it!
 Hee hee. Oh dear.
 Ha ha ha! That's terrible!
 
 ## laugh_lead | lead | laugh
-Ha ha ha! Oh, Sonia!
+Ha ha ha! Oh, Ava!
 Ha! Love it!
 Ha ha, that's brilliant!
 Ho ho! Oh, that's good!
@@ -348,25 +348,25 @@ Welcome, rally fans! Let's get started!
 Welcome! The clocks are ready!
 
 ## welcome_named | lead | high
-Hello and welcome to ACR Daily! I'm Davis, and with me as ever is Sonia. Let's get started!
-Welcome, everybody! Davis here, Sonia's next to me, and we've got a cracking stage for you!
-Good to see you! I'm Davis, this is Sonia, and this is ACR Daily!
-Welcome to the show! I'm Davis, alongside the wonderful Sonia!
-Hello, rally fans! Davis and Sonia with you for today's daily!
+Hello and welcome to ACR Daily! I'm David, and with me as ever is Ava. Let's get started!
+Welcome, everybody! David here, Ava's next to me, and we've got a cracking stage for you!
+Good to see you! I'm David, this is Ava, and this is ACR Daily!
+Welcome to the show! I'm David, alongside the wonderful Ava!
+Hello, rally fans! David and Ava with you for today's daily!
 
 ## intro_reply | colour | normal
-Thanks, Davis. Lovely to be here.
+Thanks, David. Great to be here.
 Hello, everyone. What a stage we have today.
-Thanks, Davis. I'm ready when you are.
-Hi, Davis. Let's see some brave driving today.
-Thank you, Davis. It's going to be a good one.
+Thanks, David. I'm ready when you are.
+Hi, David. Let's see some brave driving today.
+Thank you, David. It's going to be a good one.
 
 ## signoff | lead | normal
 That's all from the booth for now. See you on the stages!
 We're out of time! Thanks for watching ACR Daily!
 That's it from us. Drive safe, everybody!
 Thanks for joining us! Until next time!
-From Sonia and me, goodbye for now!
+From Ava and me, goodbye for now!
 
 ## signoff_reply | colour | normal
 Goodbye, everyone. See you next time!

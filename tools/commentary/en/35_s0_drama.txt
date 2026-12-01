@@ -1,0 +1,1102 @@
+# The S0 recast, 1 Dec 2026: David's splits, drama and finishes, the second set. American English, a driver "they".
+
+## split_fastest_big | lead | peak
+Massive time at the split! They're way up!
+Green at the split, and it's not even close!
+Huge gain at the split! Look at that!
+Way, way up at the split!
+That's a monster split time!
+Seconds up at the split! Incredible!
+The split is green, and by miles!
+They've smashed the split time!
+Enormous advantage at the split!
+Look at that split! Way ahead!
+Fastest at the split by a mile!
+That split is ridiculous! Way up!
+Big, big gain at the split!
+Destroying the split time!
+They're way ahead at the split! Wow!
+A huge chunk of time up at the split!
+The split's bright green! Massive!
+That's a statement at the split!
+Seconds clear at the split!
+Unreal split time!
+Way out in front at the split!
+Fastest at the split, and comfortably!
+That split time is huge!
+What a split! They're flying!
+Crushing it at the split!
+Miles up at the split!
+That's a big, big split!
+Huge margin at the split!
+They're way ahead of everybody!
+A giant gap in their favor at the split!
+Superb split! Way up!
+That split is out of this world!
+Way up at the split! Can they keep it going?
+The split says it all! Way ahead!
+Massive split! This could be a new benchmark!
+That split time is enormous!
+
+## split_fastest_small | lead | high
+Green at the split! Just ahead!
+A little bit up at the split!
+Fastest at the split, by a hair!
+Up at the split! Barely!
+Just ahead of the best at the split!
+Green split! Tiny margin!
+Fractionally up at the split!
+They're ahead at the split, only just!
+A sliver of time up at the split!
+Up at the split, and it's tight!
+Just quicker at the split!
+A whisker up at the split!
+The split is green, but only just!
+Just in front at the split!
+Up by a fraction at the split!
+Fastest so far, at the split!
+Narrowly ahead at the split!
+Green at the split, keep pushing!
+The smallest of margins, but it's green!
+Up at the split, by tenths!
+Just shading it at the split!
+Ahead at the split! Come on!
+They nick the split!
+A tiny bit faster at the split!
+Barely ahead at the split, but ahead!
+Split time green, and it's close!
+Up at the split, can they hold it?
+A fraction up at the split!
+They squeak ahead at the split!
+Just up at the split! Tense!
+They're ahead at the split, only a touch!
+Green! Just green!
+Ahead at the split by a nose!
+A little bit quicker at the split!
+Tenths up at the split!
+Just quicker than the best so far!
+Fastest at the split, barely!
+They're up, but it's so close!
+Green at the split! This could be close all the way!
+Up at the split by a whisker!
+A tiny lead at the split!
+Just edging it at the split!
+In front at the split! By the slimmest margin!
+Up at the split! Every tenth counts!
+Green split, but there's work to do!
+Just faster at the split! Keep going!
+That's green, just about!
+Up at the split, nothing in it!
+They're just ahead at the split!
+Ahead at the split, it's that close!
+Fastest at the split by a fingernail!
+
+## split_close | lead | high
+Just behind at the split!
+Close at the split! So close!
+A tiny bit down at the split!
+Tenths down at the split, still in it!
+Right on the pace at the split!
+Fractionally slower at the split!
+Within a second at the split!
+Just off the best at the split!
+A hair behind at the split!
+Very close at the split!
+Down a touch at the split!
+Not far off at the split!
+Just short at the split!
+Barely down at the split!
+Tight at the split, just behind!
+A few tenths down at the split!
+Hanging on to the best time at the split!
+Still in the hunt at the split!
+Close, close, close at the split!
+Just down at the split, plenty of stage left!
+A little slower at the split, it's tight!
+In the fight at the split!
+A tiny deficit at the split!
+Just behind at the split, come on!
+Right there at the split!
+Within a whisker at the split!
+Only just down at the split!
+A fraction off at the split!
+Close behind at the split!
+Hardly anything in it at the split!
+Down by tenths at the split, still on!
+Practically level at the split!
+Just slower at the split, it's still on!
+Close at the split, can they find a bit more?
+A tiny bit off at the split!
+Just behind the best, keep pushing!
+Very tight at the split!
+Only a sliver behind at the split!
+Close one at the split!
+Still right in it at the split!
+Neck and neck at the split, just down!
+A blink behind at the split!
+So near at the split!
+Just off it at the split, still fighting!
+Down, but only just!
+The split is close! Still a chance!
+Tenths behind at the split!
+A whisker down at the split, still on!
+
+## split_down_small | lead | normal
+A little behind at the split.
+A second or so down at the split.
+Down at the split, but in touch.
+Slightly off the pace at the split.
+A bit slower at the split.
+Couple of seconds down at the split.
+Down a little at the split.
+Not far behind at the split.
+Slower at the split, but still in it.
+A bit off at the split.
+Down at the split, nothing dramatic.
+A small deficit at the split.
+Just off the pace at the split.
+A second or two behind at the split.
+Down, but not out, at the split.
+A little time lost at the split.
+Slightly behind at the split.
+Not bad at the split, but behind.
+A few tenths over a second down at the split.
+Losing a little at the split.
+Down at the split, still a decent run.
+Behind at the split, but it's close enough.
+A small gap to make up at the split.
+Down a second or two.
+Not quite there at the split.
+A bit down at the split, still all to play for.
+Slower at the split, but respectable.
+A couple of seconds off at the split.
+Down at the split, but they can fix that.
+A small hole to climb out of.
+A touch slower at the split.
+Behind at the split by a little.
+A second or two to find.
+Down a bit at the split, keep going.
+Slightly off the leader at the split.
+A small amount of time lost.
+Off the pace by a bit at the split.
+Down at the split, nothing serious.
+A little behind the best at the split.
+A bit slower at the split. Still in it.
+A few seconds at most at the split.
+
+## split_down_med | lead | normal
+Several seconds off at the split.
+That's a fair gap at the split.
+Down by a few seconds at the split.
+Losing time at the split, a few seconds.
+A handful of seconds behind at the split.
+Noticeably slower at the split.
+A few seconds lost at the split.
+Behind at the split, and it's growing.
+Some work to do after that split.
+Down at the split, several seconds.
+That's a gap at the split.
+Seconds down at the split.
+Slower at the split, by a few seconds.
+A real deficit at the split.
+They'll need a strong second half.
+Several seconds behind at the split.
+That split is a few seconds down.
+Losing ground at the split.
+A few seconds off the best at the split.
+That's a chunk of time at the split.
+Behind at the split, by a few.
+A few seconds to make up.
+Down at the split, and it's a fair amount.
+Not the best split. A few seconds down.
+Seconds behind at the split.
+Down a handful at the split.
+That split isn't great. A few seconds down.
+A gap of several seconds at the split.
+Off the pace by a few seconds.
+The split shows a few seconds lost.
+A bit of a gap at the split.
+A few seconds behind, still time to recover.
+Down at the split. Time to push.
+Losing touch at the split.
+A few seconds off at the split, that's a lot in a daily.
+Several seconds down. Hmm.
+Not a great split, a few seconds down.
+A few seconds behind at the split. Come on.
+Behind at the split, but the stage is long.
+Down by several at the split.
+That's a few seconds gone at the split.
+A medium gap at the split.
+Off the leader by a few seconds.
+A few seconds down. Not ideal.
+Behind at the split, several seconds.
+Seconds lost at the split.
+
+## split_down_big | lead | normal
+Way down at the split.
+A lot of time lost at the split.
+That's a huge deficit at the split.
+Big time loss at the split.
+A long way behind at the split.
+That split is not good.
+Many seconds down at the split.
+They're well behind at the split.
+A big chunk of time gone at the split.
+Way off the best at the split.
+That's a lot of time at the split.
+Far behind at the split.
+A big hole at the split.
+The split's a long way down.
+That's a big gap to the leader.
+Down by a lot at the split.
+A massive gap at the split.
+Way behind at the split, something's not right.
+A tough split. Way down.
+That split isn't pretty.
+A big deficit at the split.
+They're a long way back at the split.
+A major gap at the split.
+That's a lot of seconds at the split.
+Well down at the split.
+The split shows a big loss.
+A big, big gap at the split.
+Far off the pace at the split.
+Down by plenty at the split.
+That split hurts.
+A long way off at the split.
+Way back at the split.
+
+## split_down_huge | lead | calm
+That split is a very long way down.
+A huge amount of time gone at the split.
+Way, way off at the split.
+That split says something went wrong.
+Enormous deficit at the split.
+That's a very big gap at the split.
+A long, long way down.
+The split is nowhere near.
+That split is miles off.
+Huge loss at the split. Trouble, maybe.
+That's a lot of time. Something happened.
+A massive hole at the split.
+Very far behind at the split.
+That split is way, way down.
+Something's gone wrong. A huge gap at the split.
+Way off the best. That's a tough day.
+That split is brutal.
+A huge time loss at the split.
+Very, very slow at the split.
+
+## big_moment | lead | peak
+Whoa! Big moment!
+Ooh, that was close!
+That was nearly it!
+Big slide there!
+Whoa, whoa! Caught it!
+Wow! That was a scare!
+That was so close to going off!
+Ooh! Right on the edge!
+Huge moment there!
+That was wild!
+Whoa! Saved it!
+Big moment, and they kept it on the road!
+That was hairy!
+Oh my! Nearly lost it!
+Ooh! Sideways!
+That was right on the limit!
+Big moment! Heart in the mouth!
+Whoa! Look at that!
+Ooh, that was nearly a big one!
+Scary moment there!
+Oh! That was a lot of angle!
+That was too close!
+Whoa! On the edge!
+Ooh! They nearly went in there!
+Big slide! Big save!
+Wow, that was a moment!
+Huge sideways moment!
+That was nearly the end!
+Whoa! Hang on!
+Oh, that was so close!
+Ooh! Massive moment!
+That was right on the edge of disaster!
+Whoa! Got away with that!
+Big wobble there!
+Ooh! The rear stepped out!
+That was a real scare!
+Oh my goodness, that was close!
+Wow! What a recovery!
+Whoa, nearly in the ditch!
+That's a moment they won't forget!
+Ooh! Big correction!
+That was nearly a disaster!
+Whoa! Two wheels off!
+Huge! They held on!
+Ooh, sideways, and saved!
+That was a big one! Wow!
+Oh! That nearly went wrong!
+Scary! Really scary!
+Whoa, whoa, whoa! Still going!
+Ooh! Hold on tight!
+Big moment! Still on the road!
+That was close to the edge!
+Whoa! Big, big moment!
+Oh, they nearly lost it there!
+Ooh! That was ugly, but they saved it!
+That was a moment and a half!
+Wow, a huge slide!
+Whoa! Lucky, lucky!
+Big moment! The heart rate just doubled!
+Ooh, wide! Very wide!
+Whoa! That was dramatic!
+That was so close to a big crash!
+What a moment! Unbelievable save!
+Ooh! Out of shape!
+
+## impact | lead | peak
+Ouch! That's a hit!
+Bang! Contact!
+Ooh, that hurt!
+Big contact there!
+That's going to leave a mark!
+Oh! That was a heavy hit!
+Ooh! Clipped it!
+Wham! Big hit!
+They've hit the bank!
+Smack! That was hard!
+That's a big impact!
+Ouch! Into the scenery!
+They clattered into that!
+Ooh! Something's broken, I bet!
+Bang! That was heavy!
+Ooh, right into it!
+They've thumped something there!
+That's damage, surely!
+Oof! Big hit!
+Hit! And hard!
+Ooh, that was a solid knock!
+They've found the scenery!
+That's a big whack!
+Bang! Right into it!
+Ooh! That's contact!
+Oh, they've hit hard!
+Ow! That one hurt!
+Smash! Big impact!
+Clipped it, and hard!
+That's a heavy knock!
+Bang! The car's taken a beating!
+Ooh! Off and into something!
+Thud! That's a big one!
+They've hit it! Hard!
+Wow, that was a big impact!
+Ooh! That's going to cost them!
+Ooh, ouch, ouch!
+That's a crunch! Big one!
+Oh! Big hit there!
+They smacked into that!
+Ooh! The bodywork won't like that!
+Bang! Something's gone!
+Contact! Ouch!
+That was a whack!
+Ooh! Clattered into the bank!
+Oh no! Big contact!
+That's a hit, and it looked hard!
+
+## stop | lead | peak
+Oh no! They're stopped!
+The car's stopped!
+They've come to a halt!
+Oh! Stopped dead!
+The car has stopped!
+Stopped on the road! Oh dear!
+Oh! They're stuck there!
+Stopped! That's bad news!
+They're not going anywhere!
+Uh oh! Stopped!
+Oh no! The run has stopped!
+Stopped! Disaster!
+They've stopped! Oh no!
+Stopped in the middle of the stage!
+Oh, they've stopped!
+Stuck! They're stuck!
+They're stopped! What a shame!
+Oh no, no, no! Stopped!
+Stopped! That's awful!
+Oh! The car's stuck!
+They've had to stop!
+Stopped on the stage! Oh no!
+They're going nowhere!
+Oh! The run's on hold!
+Stopped! Big trouble!
+They're stopped! Come on, get going!
+Oh! Stuck!
+They've stopped! That's heartbreaking!
+Oh no! That's a stop!
+Stopped! Something's wrong!
+They've stalled! Or stuck!
+Oh! Not moving!
+Stopped! Time's ticking away!
+They've stopped out there!
+Oh no! They're stuck on the stage!
+Stopped! What a moment!
+They're stopped! Come on, come on!
+Halted! Oh no!
+Oh! They're stopped on the road!
+Stuck! That's going to cost them!
+Stopped! Oh, the clock!
+They've stopped! Get going!
+Oh! The car has stopped!
+Stopped! That's not good!
+Not moving! Oh no!
+Oh no! Stopped on the stage!
+They're stopped! What happened?
+Stopped! Oh, that's rough!
+They're stuck! Oh dear!
+Stopped! This could be the end!
+Oh! They've stopped completely!
+Stopped! That's a big problem!
+The car's stuck! Oh no!
+Oh! Stopped right there!
+Stopped dead! Uh oh!
+They've stopped! What a pity!
+Oh, stopped!
+Stopped! The clock keeps running!
+They're stuck! This is bad!
+Stopped! Oh, the heartbreak!
+Oh no! They can't move!
+Stopped! Everything's on hold!
+
+## stop_long | lead | calm
+Still not moving.
+The clock keeps running, and they're still stopped.
+Still stuck, unfortunately.
+This is taking a long time.
+They're still there. Oh dear.
+No movement yet.
+Still waiting for them to move.
+This is serious now. Still stopped.
+Still stuck out there.
+Time is running out for this run.
+Still not going. Painful to watch.
+They're still stopped. Come on.
+Long stop. This run is in trouble.
+Still not moving. That's a lot of time.
+Still stopped on the stage.
+Still nothing. The daily is gone, I think.
+Still stuck. Every second hurts.
+They're still there. Not good.
+Still not going anywhere.
+A long stop. This is bad.
+Still stopped, and the time's ticking.
+Still waiting. Come on.
+This is a long, long stop.
+Still not moving. Oh no.
+Still stranded.
+Nothing yet. Still stuck.
+They're stuck for a while now.
+The car's still stopped.
+Still stopped, I'm afraid.
+Long delay out there.
+Still stuck. That's the run gone.
+
+## moving_again | lead | high
+Moving again!
+They're going again!
+They're rolling!
+Back in it!
+They've got going!
+And they're off again!
+Back underway!
+Going again! Let's go!
+Out of trouble and moving!
+Unstuck! Going again!
+They're moving! Phew!
+Off again!
+And they're away again!
+Going again! Never give up!
+They're moving! Good effort!
+Back in the game!
+Free! And off they go!
+Moving again! The run's not over!
+Rolling again, finally!
+There we go, moving again!
+On the go again!
+Back to it!
+Going again, and pushing!
+Moving! Come on!
+Back in action!
+They're off once more!
+Moving again, that's the spirit!
+They're unstuck!
+On the move! Let's see what's left!
+Away again!
+Rolling! Good stuff!
+Moving again, time to make up!
+Back up and running!
+Off they go, back on track!
+Going again! Brilliant fight!
+They're out and going!
+Moving again! The clock's still running!
+And off we go again!
+Back underway, finally!
+Moving! Head down, push on!
+They're rolling again! Great!
+Back moving!
+Away again, keep going!
+They're on the move once more!
+
+## reset | lead | high
+They've been put back on the road!
+A reset! Back in it!
+Reset, and back on track!
+That was an off! Back on now!
+They've been rescued!
+Back on the stage!
+A recovery, back on the road!
+Off, and back on!
+They've been dropped back on the road!
+Reset! That cost them!
+Back on track after that off!
+Returned to the road!
+They're back on the stage!
+Recovered! Let's go!
+Reset! Big time lost!
+Back on the road, and going!
+That was an off! Reset!
+Back in action after the off!
+On the road again!
+Put back on the stage!
+Reset, and the clock's still ticking!
+They went off! Back on now!
+Back on the road after a trip!
+A reset there! Ouch!
+Back on track! Push on!
+They're back on the road again!
+Off the road, back on the road!
+Reset, and away!
+That's a reset, time lost!
+They were off! Now back on!
+Recovered and back on the stage!
+Back on the stage! Go, go!
+A trip into the scenery, and back!
+Reset! Still in it!
+Back on the road, and that's expensive!
+They're back on track now!
+A reset, and they continue!
+Off the stage, back on the stage!
+Reset! Keep fighting!
+Back on the road! Never quit!
+That was an off, and they're back!
+They're reset, and moving!
+Back on track, carry on!
+Reset! The run continues!
+Back on the stage, phew!
+After that off, back on the road!
+Reset! Time to push again!
+
+## retired | lead | calm
+That car's out.
+That run's over, it seems.
+They've gone from the stage.
+I think that's the end of their run.
+We've lost that car.
+That's it for them today.
+The run's finished early.
+They're out of the stage.
+No more from that car, I'm afraid.
+That's a retirement.
+That run is over.
+They're gone from the stage.
+Out of the daily, it seems.
+Sadly, that's the end for them.
+They won't be finishing today.
+
+## finish_first | lead | high
+That's the first finish of the day!
+Across the line, and we have a benchmark!
+That's the opening time of the day!
+First finisher! The target is set!
+Through the finish, and the board has its first name!
+The first time is set! Now everybody chases it!
+First across the line today!
+We've got a time on the board!
+That's the first time! The daily is officially on!
+First home! The time to beat!
+The first finish! Let's see how long it lasts!
+Over the line, the first time of the day!
+That's the first one! The leaderboard is open!
+First time posted!
+There it is, the first time of the day!
+First across, and it's a target!
+The first time is set! Who's next?
+
+## finish_fastest | lead | peak
+Fastest time! New leader!
+Across the line, and that's the best time!
+New fastest time! Wow!
+Top of the board! Fantastic run!
+That's the new benchmark!
+Fastest of the day! Incredible!
+New leader! What a run!
+Across the line, fastest of all!
+That's the best time! Amazing!
+They've gone top! Unbelievable!
+Fastest time! What a drive!
+Number one! New fastest!
+Top of the leaderboard! Wow!
+The best time of the day! Fantastic!
+New fastest time! They nailed it!
+That's a new leader! Huge!
+Across the line, and it's fastest!
+Fastest! Absolutely fantastic!
+Top time! What a performance!
+New best time! Incredible stuff!
+They've topped the board!
+Fastest time! Everybody's chasing them now!
+Across the line, and straight to the top!
+That's the new time to beat!
+Fastest! What a moment!
+They're number one!
+New fastest! What a run!
+That's the best of the day! Superb!
+Fastest time! Yes!
+Top spot! What a drive!
+Across the line, new fastest! Amazing!
+That's the best time! The board has a new leader!
+They're fastest! Wow, wow, wow!
+New benchmark! What a performance!
+Across the line, quickest of all!
+Fastest! That's the one to beat now!
+New fastest time! Brilliant driving!
+Top of the pile!
+That's the fastest time today! Incredible!
+They've done it! New fastest!
+The best run of the day!
+Across the line, and that's a new record for today!
+Fastest! Unbelievable run!
+New top time!
+That's it! Fastest time of the day!
+Straight to the top of the board!
+The new leader! What a finish!
+Number one on the board!
+Fastest, and by a distance!
+That's the best! Amazing!
+The new fastest time! Brilliant!
+Top of the timesheet! Wow!
+Across the line, fastest of the day!
+Fastest time! The crowd goes wild!
+Number one, and deserved!
+Fastest! Unreal!
+New best time of the day!
+That's a winning time! Fastest!
+Across the line, and they've topped it!
+Fastest time! Spectacular!
+New leader of the daily!
+
+## finish_close | lead | high
+So close to the best time!
+Just short of the top!
+Nearly the fastest! So close!
+Just behind the leader!
+Fractions off the top!
+Just missed out on the best time!
+So close, so close!
+Barely behind the leader!
+A whisker off the fastest time!
+Just short! What a run, though!
+Almost the best time!
+Right behind the leader!
+Just off the pace of the leader!
+Second best, by a tiny margin!
+So near to the best!
+That's so close to the fastest!
+Just behind at the finish!
+Almost, almost!
+A tiny bit off the top time!
+Close, but not quite!
+Just behind the best time! Ouch!
+Missed it by a whisker!
+Right on the leader's heels!
+So close to the top spot!
+Tenths off the best!
+Almost the fastest of the day!
+Just short, by a fraction!
+
+## finish_podium | lead | high
+A podium time!
+Top three! Great run!
+That's on the podium!
+Into the top three today!
+Podium! Fantastic driving!
+Top three finish!
+That's a podium run!
+In the top three! Well done!
+A top-three time!
+Across the line, on the podium!
+Podium position! Superb!
+That's good enough for the top three!
+They're on the podium!
+Top three! Wow!
+Into the podium places!
+A podium-worthy run!
+That's a top-three finish!
+Podium! What a drive!
+Across the line, top three!
+Into the top three! Excellent!
+Top three! Great stuff!
+That's a podium! Fantastic!
+On the podium today!
+A podium finish! Well driven!
+Top three, and deserved!
+Podium time! Brilliant!
+Into the top three! Great job!
+That's a podium! Superb!
+Top three! What a run!
+On the podium! Fantastic!
+A top-three time! Wonderful!
+Across the line, and that's a podium!
+Podium! Great effort!
+Top three! Brilliant!
+Into the top three, great drive!
+That's on the podium! Wow!
+Podium run! Nicely done!
+Top three for them!
+Podium! Superb effort!
+That's a podium time! Great!
+Into the top three! Fantastic!
+
+## finish_top10 | lead | normal
+Across the line, and inside the top ten.
+A top-ten finish.
+That's a top-ten time.
+Into the top ten. Good run.
+Top ten! Nicely done.
+Inside the top ten.
+That's in the top ten today.
+A solid top-ten run.
+Top ten! Well driven.
+Into the top ten.
+That's a good one, top ten.
+Across the line, top ten.
+A top-ten effort.
+Top ten! That'll do.
+Inside the top ten, nice.
+A strong run, top ten.
+Into the top ten today.
+Top ten time. Good stuff.
+That's top-ten pace.
+A top-ten finish. Well done.
+Inside the top ten. Respectable.
+Across the line in the top ten.
+Top ten! Good work.
+A run good enough for the top ten.
+Into the top ten, nicely.
+That's a top-ten result.
+Inside the top ten, and happy with it.
+Top ten! A good, clean run.
+Top ten finish. Solid.
+That's a top-ten time today.
+Into the top ten, great job.
+Top ten, well done.
+A top-ten run, nicely driven.
+Inside the top ten. Very good.
+A good drive into the top ten.
+Top ten! Pleased with that, I'm sure.
+Across the line, and it's a top ten.
+That's good for the top ten.
+Into the top ten! Good effort.
+A top-ten time. Nice run.
+Top ten, and that's a good day.
+Inside the top ten! Great.
+
+## finish_mid | lead | normal
+Across the line. A decent run.
+Through the finish. A solid effort.
+That's a finish. Not bad.
+Across the line, mid-table.
+Through the finish. Middle of the pack.
+That's a decent effort.
+Across the line. Not the fastest, not the slowest.
+A middling time.
+Through to the finish. Okay run.
+That's a fair run.
+Across the line in the middle of the board.
+A steady finish.
+Through the finish line. Respectable.
+Finished. A decent time.
+That's a reasonable run.
+Across the line. Solid, if not spectacular.
+A finish in the middle of the pack.
+Through the finish. They'll take that.
+Across the line, mid-pack.
+A solid finish.
+That's a finish. Respectable effort.
+Through the line. Not bad at all.
+Across the line. A fair effort.
+That's an okay run.
+Finished, and in the middle of the board.
+Across the line. Decent driving.
+Through the finish, safely.
+A steady run to the finish.
+That's middle of the pack.
+Across the line. Room to improve.
+Finished. A fair time.
+Through the finish. Okay.
+A solid, steady run.
+Across the line. They'll be fine with that.
+A finish. Middle of the leaderboard.
+Through the finish. Not a bad day.
+A respectable finish.
+That's a decent, clean run.
+Finished in the middle of the pack.
+
+## finish_slow | lead | calm
+Across the line, finally.
+They made it to the finish.
+Through the finish. A tough day.
+At last, the finish.
+A slow one, but they're home.
+Across the line. Not their day.
+They got there in the end.
+Finished. A difficult run.
+Through the finish line, finally.
+That was a hard run. But it's done.
+Across the line. Better luck tomorrow.
+They made it. That's something.
+A slow time, but a finish.
+Through the finish. A long day.
+Finally across the line.
+That's a finish, at least.
+Across the line, a long way down.
+They're home. Tough run.
+A finish. Not a quick one.
+Made it to the end.
+Across the line. Something to build on.
+A slow run, but they never gave up.
+Through the finish. Tomorrow's another day.
+Finished, finally.
+At least they're across the line.
+Across the line. One to forget.
+The finish, at last.
+A tough run, but a finish.
+They got it home.
+Across the line, slowly.
+Done. Not the result they wanted.
+Finished. They'll learn from that.
+Across the line. Survival mode.
+Home, in the end.
+A finish is a finish.
+Across the line, battered but done.
+
+## waiting | lead | calm
+Nobody on the stage at the moment.
+We're waiting for the next car.
+A quiet moment on the stage.
+The road's empty right now.
+Nobody out there just yet.
+Waiting for someone to take on the stage.
+The stage is quiet.
+Nothing on the road at the moment.
+We'll wait for the next runner.
+An empty stage for now.
+Waiting for the next driver to go.
+It's quiet out there.
+No cars on the stage right now.
+We're waiting for the action to resume.
+The stage is clear for the moment.
+Nobody running right now.
+A pause in the action.
+The road's waiting for its next challenger.
+Still waiting on the next car.
+Quiet on the stage at the moment.
+The next car can't be far away.
+We're between runs right now.
+Nobody's out there. Let's wait.
+The stage is empty for now.
+A lull in the action.
+We're waiting. The stage isn't going anywhere.
+No one on the stage just now.
+Nothing happening out there at the moment.
+Waiting for the next brave soul.
+An empty road for the moment.
+Quiet time on the stage.
+Waiting for the next run.
+Nobody on track. Let's be patient.
+The stage is having a rest.
+Quiet out there, for now.
+The next car is coming, I'm sure.
+Waiting for more action.
+Nobody out on the road.
+A quiet spell on the stage.
+Let's wait for the next driver.
+Nothing moving on the stage.
+We're waiting for the next one.
+An empty stage, but not for long.
+Waiting, waiting.
+Nobody out there yet.
+The stage is quiet. The calm before the storm.
+We're waiting on the next starter.
+Nobody's racing right now.
+The road is clear.
+We'll be back to the action soon.
+No cars yet. Hang tight.
+Waiting for the next car to start.
+Quiet on the stage. Let's look around.
+A brief break in the action.
+The stage is waiting.
+Waiting for the next challenger.
+Nobody out there. Hmm.
+A quiet stage at the moment.
+Let's wait for the next run.
+We'll wait for the next car.
+Nothing on the stage. Stand by.
+Waiting on the next car, folks.
+Quiet out on the stage.
+The next driver is getting ready, I'm sure.
+A pause on the stage.
+Nobody on the road. Let's chat.
+Waiting for the next car to appear.
+The stage is clear right now.
+Nobody's out there for the moment.
+A quiet stage. It won't last.
+Waiting for the next one to go.
+Empty stage, full booth.
+We're waiting for the next car to roll up.
+
+## tv_move | lead | normal
+It's quiet here, so let's go to the other daily.
+Nothing on this stage, let's switch to the other one.
+Let's head over to the other daily, where there's action.
+Over to the other stage now.
+Let's check out the other daily.
+Quiet here. Let's go and see what's happening on the other stage.
+Time to switch stages.
+Let's go to the other daily for a while.
+Nobody here. Off to the other stage we go.
+Let's move over to the other daily.
+The other stage is busy. Let's go there.
+Switching over to the other daily now.
+Let's visit the other stage.
+There's action on the other daily. Let's go.
+Over we go, to the other daily.
+Let's take a trip to the other stage.
+Off to the other daily for some action.
+Let's swap stages.
+Quiet here, so over to the other daily.
+Let's see what's happening on the other stage.
+Change of scenery! Over to the other daily.
+To the other stage, where somebody is on the road.
+Let's leave this stage for a bit.
+Switching to the other daily, where things are happening.
+Off we go, to the other stage.
+The action is elsewhere. Let's follow it.
+Let's jump to the other daily.
+Over to the other stage, quickly.
+There's someone running on the other daily. Let's go.
+Let's head to the other stage.
+
+## studio_top | lead | normal
+Let's take a look at the leaderboard.
+Here's how the board looks right now.
+The leaderboard, as it stands.
+Let's check the standings.
+Here's the top of the leaderboard.
+Who's leading today? Let's see.
+Let's have a look at the times.
+The classification right now.
+Here are today's fastest drivers.
+Let's look at the top of the board.
+The current leaderboard.
+Let's see who's on top.
+Here's where everybody stands.
+Leaderboard time.
+Let's check who's leading the daily.
+Here are the times to beat.
+The standings, right now.
+Let's see the top times.
+Here's the leaderboard so far.
+Who's fastest today? Let's look.
+The leaderboard, let's take a look.
+Let's look at the top ten.
+Here's the board.
+Let's check the times.
+The fastest runs today.
+Here's how it looks at the top.
+Let's see the classification.
+The top of the leaderboard right now.
+Let's check in on the leaderboard.
+Here's the latest leaderboard.
+Who's where? Let's see.
+The leaderboard, as of now.
+
+## studio_lines | lead | normal
+Let's look at where the time is won and lost.
+Here's where the fast drivers make the difference.
+Let's look at the racing lines.
+This is where the top drivers differ.
+Let's compare the lines of the fastest drivers.
+Here's a key section of the stage.
+Where are the leaders finding time? Let's look.
+This section separates the best from the rest.
+Let's study the lines through here.
+Here's where the stage is won.
+Let's look at the different approaches through here.
+A key part of the stage. Let's look closely.
+Here's where the fastest drivers commit.
+Let's compare how they tackle this section.
+This is a crucial bit of road.
+Let's look at the lines through this complex.
+Here's where the daily is decided.
+Different drivers, different lines. Let's look.
+Let's look at where the gaps open up.
+This section is where it's at.
+Let's examine this part of the stage.
+Here's where the leaders are quick.
+
+## studio_sectors | lead | normal
+Let's look at the sector times.
+Who's fastest in each sector? Here's the answer.
+The sector breakdown.
+Let's see the best sectors today.
+Here's where everybody's quickest.
+Sector by sector, let's look.
+The fastest sectors of the day.
+Let's look at the splits, sector by sector.
+Here are the sector times.
+Who rules each sector? Let's see.
+Breaking it down by sector.
+The sector times tell a story.
+Let's look at each sector's best time.
+Sector times. Interesting.
+Here's who's fastest where.
+The sector analysis.
+Let's check the sectors.
+The fastest sectors, right here.
+Sectors, let's take a look.
+Here's the sector breakdown.
+Where's the time? Let's check the sectors.
+Sector by sector, here's the picture.
+
+## studio_stage | lead | normal
+Let's look at today's stage.
+Here's the stage map.
+This is today's stage.
+Let's have a look at the route.
+Here's the stage everybody's driving today.
+Let's look at the road ahead.
+Today's stage, in full.
+Here's what the drivers are up against.
+Let's study today's stage.
+This is the challenge today.
+The route for today's daily.
+Here's the stage. Lots of corners.
+Let's look at the map.
+Here's the full stage.
+Today's road. What a test.
+This is where the action happens today.
+Let's take a look at the stage layout.
+Here's today's test.
+The stage, from start to finish.
+Here it is, today's stage.
+Let's look at what the drivers face.
+The layout of today's stage.

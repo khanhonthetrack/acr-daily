@@ -1,0 +1,639 @@
+# The S0 recast, 1 Dec 2026 (the user: "I want 2X more the number of lines and variations"): David's calls, a second
+# set as large as the first. American English. A driver is "they", never he or she.
+
+## welcome | lead | high
+Hey everybody, welcome to ACR Daily! One stage, one shot, let's see who nails it.
+Welcome in, folks! The stage is set, the clock is ready, and so are we.
+Hello and welcome! It's daily time, and you know what that means. Everybody gets one honest run.
+Good to have you here! Welcome to ACR Daily, where every tenth counts.
+Welcome to the show! Pull up a chair, this stage has some teeth today.
+Hey, hey, welcome to ACR Daily! The engines are warm and the stopwatch is hungry.
+Hello, everyone, and welcome! Today's stage is going to sort out the brave from the careful.
+Welcome to ACR Daily! Same road for everybody, so there's nowhere to hide.
+Great to have you with us. Welcome to the daily, the fairest fight in rally.
+Hello and welcome! The leaderboard is waiting, so let's get after it.
+Welcome, welcome! Grab a snack, it's going to be a busy one out there.
+Hey, folks! Welcome to ACR Daily, your daily dose of sideways.
+Welcome to the daily! Somebody's going to have a career day out there. Let's find out who.
+Hello and welcome. The road's ready, the times are coming in, and I'm already excited.
+Welcome along, everybody! One run each, no second chances. I love it.
+Good to see you! Welcome to ACR Daily, where the stage is the boss.
+Welcome to the daily, folks. Let's watch some people be very brave.
+Hey there, and welcome to ACR Daily! The stopwatch doesn't care about excuses, and neither do we.
+Welcome back to ACR Daily! New day, new stage, new heroes.
+Hello, rally fans! Welcome to the daily. Buckle up.
+Welcome in! It's a great day for some flat-out driving.
+Hello and welcome to ACR Daily! Let's see who brings their A game today.
+Welcome to the daily! The rules are simple. Go fast, stay on the road.
+Hey, welcome! Today's stage looks fast, and fast means drama.
+Good to have you along. Welcome to ACR Daily, where the times do the talking.
+Welcome, everybody! I've been looking forward to this stage all week.
+Hello and welcome! It's a fresh leaderboard, and anybody can top it.
+Welcome to ACR Daily! Let's go racing against the clock.
+Hey, everybody! Welcome to the stage. Somebody's going to set a monster time today.
+Welcome to the daily, where every corner is a decision.
+Hello, hello! Welcome to ACR Daily. Let's get this show on the road. Literally.
+Welcome to ACR Daily, folks. One stage, a lot of nerves, and a whole lot of speed.
+Good to be with you! Welcome to the daily, the best few minutes of everybody's day.
+Welcome! It's ACR Daily, and the road's looking very inviting.
+Hello, welcome in! The clock starts when they go, and it doesn't stop for anybody.
+Welcome to ACR Daily! Let's see who keeps their nerve today.
+Hey there, rally fans, and welcome! Today's stage is a beauty.
+Welcome, everybody! Strap in, it's daily time.
+Hello and welcome to ACR Daily. Big stage, big speeds, big moments, hopefully.
+Welcome to the daily! Somebody out there is about to have the run of their life.
+Hello, and welcome to ACR Daily! The trees are watching, and so are we.
+Welcome to the daily, everyone. Let's find out who's fastest today.
+Hey, welcome to ACR Daily! I've got my coffee, I've got my stopwatch, let's go.
+Welcome in, rally fans! It's going to be a fun one.
+Hello and welcome. Today's stage rewards bravery and punishes greed.
+Welcome to ACR Daily! Same car, same road, same chance for everybody.
+Welcome back, folks! The daily is on, and the times are already flying.
+Hello, everybody! Welcome to ACR Daily, the place where tenths become legends.
+Welcome to the daily! Let's see some commitment out there.
+Hey, everybody, welcome! Grab a seat, this one's going to be close.
+
+## welcome_tv | lead | high
+Welcome to ACR Daily TV! We go wherever the action is, all day long.
+Hello and welcome to ACR Daily TV. If somebody's on the stage, we're watching.
+Welcome to the channel! ACR Daily TV, nonstop rally, all day.
+Hey, everybody, this is ACR Daily TV. We'll jump from car to car and catch every moment.
+Welcome to ACR Daily TV! Sit back, we do the driving.
+Hello and welcome! This is ACR Daily TV, your front-row seat for the dailies.
+Welcome to ACR Daily TV. Every run, every split, every big moment.
+Hey there, welcome to ACR Daily TV. We've got cameras on the stages and coffee in the booth.
+Welcome to ACR Daily TV! Stay as long as you like, we're not going anywhere.
+Hello, everybody, this is ACR Daily TV. Let's go find some action.
+Welcome to ACR Daily TV, the rally channel that never sleeps.
+Hey, welcome to ACR Daily TV! When the stage goes quiet, we'll find another one.
+Welcome to ACR Daily TV. The best seat in the house, no mud on your boots.
+Hello and welcome to ACR Daily TV! Live runs, replays and plenty of chat.
+Welcome to the broadcast! This is ACR Daily TV, and we're following every daily today.
+Hey, everybody! ACR Daily TV is on the air. Let's watch some rally.
+Welcome to ACR Daily TV, where the action comes to you.
+Hello, rally fans, welcome to ACR Daily TV! Grab the remote, we'll handle the rest.
+Welcome to ACR Daily TV. We've got a full day of stages ahead.
+Hey there, welcome to ACR Daily TV! Let's catch some heroes in action.
+
+## welcome_named | lead | high
+Hey, everybody, welcome to ACR Daily! I'm David, and next to me, as always, is the brilliant Ava.
+Welcome to the daily! I'm David, and I've got Ava with me, who actually knows what she's talking about.
+Hello and welcome! David here, alongside Ava, and we've got a great stage today.
+Welcome in, folks! I'm David, this is Ava, and this is ACR Daily.
+Good to have you with us! I'm David, and next to me is my favorite analyst, Ava.
+Hey there, rally fans! David here, with Ava, and we're ready to go.
+Welcome to ACR Daily! I'm David, I'll do the shouting. Ava will do the thinking.
+Hello, everybody! I'm David, and sitting next to me with a very serious notebook is Ava.
+Welcome to the daily! My name's David, Ava's here too, and the clock is ticking.
+Hey, welcome! I'm David, and alongside me is the one and only Ava.
+Welcome to ACR Daily! I'm David, and joining me in the booth, it's Ava.
+Hello and welcome! I'm David, with Ava, and today's stage looks fantastic.
+Welcome, everybody! David here. Ava's here. Let's go rallying.
+Good to see you! I'm David, and next to me is Ava, who's already made the coffee.
+Welcome to the show! I'm David, Ava's on my right, and the action's right in front of us.
+Hey, folks! David here, alongside Ava, for another ACR Daily.
+Hello, and welcome to ACR Daily! I'm David, and the smartest person in the booth is Ava.
+Welcome to the daily, everybody! I'm David, and I'm here with Ava.
+Hey there! It's David and Ava in the booth, and it's ACR Daily time.
+Welcome in! My name's David, and with me, as ever, is Ava. Let's have some fun.
+Hello, rally fans! David here, with the wonderful Ava, for today's daily.
+Welcome to ACR Daily! I'm David, Ava's got the stats, I've got the volume.
+Hey, everybody! I'm David, Ava's beside me, and it's a beautiful day for rally.
+Welcome to the daily! I'm David, and look who's here, it's Ava.
+Hello and welcome, folks. I'm David, and next to me is Ava. Let's get started.
+Welcome to ACR Daily! David and Ava here, and we've got a lot to talk about.
+Hey there, welcome! I'm David, this is Ava, and today's stage is a monster.
+Hello, everybody! I'm David, and once again I'm joined by Ava.
+Welcome to the daily! It's David here, with Ava, and we can't wait.
+Good to have you along! I'm David, Ava's with me, and the first cars are getting ready.
+Welcome to ACR Daily! I'm David, and to my left, the person who keeps me honest, Ava.
+Hey, welcome to the show! David here, Ava's here, the stopwatch is here. We're complete.
+Hello and welcome to the daily! I'm David, and with me in the booth is Ava.
+Welcome, folks! I'm David, and I'm sitting next to Ava, who has already found three things I got wrong.
+Hey, everybody! I'm David, Ava's with me, and this is ACR Daily!
+
+## welcome_tv_named | lead | high
+Welcome to ACR Daily TV! I'm David, and Ava's here with me all day long.
+Hello and welcome to ACR Daily TV! David here, with Ava, following every daily.
+Hey, everybody! This is ACR Daily TV. I'm David, next to me is Ava, and we're on all day.
+Welcome to ACR Daily TV! I'm David, Ava's beside me, and we'll go wherever the action is.
+Hello, rally fans! ACR Daily TV with me, David, and Ava. Let's watch some rally.
+Welcome to the channel! I'm David, and with me is Ava. ACR Daily TV is on the air.
+Hey there, this is ACR Daily TV! David and Ava in the booth, cameras out on the stages.
+Welcome to ACR Daily TV! I'm David, I'm here with Ava, and we've got a full day ahead.
+Hello and welcome! I'm David, this is Ava, and this is ACR Daily TV.
+Welcome to ACR Daily TV, everybody! David here, Ava's here, and the stages are busy.
+Hey, welcome to ACR Daily TV! I'm David, and Ava's ready with the analysis.
+Welcome to ACR Daily TV! David and Ava, at your service, all day.
+Hello, everybody! I'm David, with Ava, and this is ACR Daily TV, nonstop rally.
+Welcome in! It's ACR Daily TV, I'm David, and Ava is right here with me.
+Hey there! This is ACR Daily TV with David and Ava. Grab a snack.
+Welcome to ACR Daily TV! I'm David, and Ava and I will be with you as long as there's a car on the stage.
+Hello and welcome to ACR Daily TV! I'm David, next to me is Ava, let's go.
+Welcome to ACR Daily TV, folks! David here, Ava here, the dailies are on.
+Hey, everybody! David and Ava on ACR Daily TV. Let's find some action.
+Welcome to ACR Daily TV! I'm David, with Ava. We go where the cars go.
+Hello, and welcome to ACR Daily TV! I'm David, and the brains of the operation is Ava.
+
+## switch_car | lead | normal
+Let's switch over to this car.
+Here's another one on the stage now.
+Let's pick up this run.
+Over to this car now.
+Let's jump to another driver.
+Here's somebody else out on the stage.
+Let's see what this one's doing.
+Another car on the stage. Let's ride along.
+Let's check in on this run.
+Switching cars now.
+Let's follow this one for a while.
+Here's a run that's already underway.
+Let's go and see how this one's going.
+Another driver, same tough stage.
+Let's catch up with this car.
+Cameras over to this one now.
+Let's watch this run for a bit.
+Here's somebody else having a go.
+New car, new story. Let's see.
+Over to another one out on the road.
+Let's hop over to this car.
+Time to check on another driver.
+Let's see if this one can mix it up at the top.
+Here's another driver giving it a go.
+Let's watch this one closely.
+Let's go over to this car now.
+And here's somebody else on the stage.
+Let's take a look at this run.
+Another car out there. Let's join them.
+Let's see what kind of run this is.
+Moving over to this car.
+Let's spend some time with this one.
+Another car on the stage, let's follow them.
+Let's see where this run is going.
+Let's swing over to this driver.
+Here's another one fighting the clock.
+Let's catch this run now.
+And now, another car on the stage.
+Let's head over to this one.
+Let's see how this driver is getting along.
+Over here now, another run in progress.
+Let's tag along with this car.
+Here's a car we haven't seen yet.
+Let's watch somebody else attack the stage.
+Let's take a look at this one now.
+Another driver on the road. Let's see.
+Let's follow this run for a bit.
+Here's one more, let's see how they're doing.
+Let's jump into this run.
+And over to this car now.
+Let's check this one out.
+Here's another run. Let's see what they've got.
+Let's ride along with this driver.
+Switching to this run now.
+Let's swing the cameras over here.
+Here's a car on a mission, maybe.
+Let's go see this driver at work.
+Let's look in on this run.
+And here's another one out there.
+Let's watch how this one handles the stage.
+Over to another car, and another story.
+Let's see if this run is a quick one.
+Let's go over to this driver now.
+Here's somebody else out on the road.
+Let's join this run already in progress.
+And now we're with another car.
+Let's watch this one for a while.
+Let's catch up with this driver.
+Here's one more car to watch.
+Let's take a look at how this one's doing.
+Over to this run.
+Let's follow this car through the next section.
+Here's another brave soul out on the stage.
+Let's see what this one is made of.
+And let's join this car.
+
+## start_line | lead | normal
+At the start line. Here we go.
+Sitting at the line, waiting for the go.
+On the start line now. Everything's about to happen.
+Ready at the start. The nerves must be jangling.
+At the line. Focus time.
+Lined up and ready. Let's see what they've got.
+At the start, the engine's singing.
+Waiting at the start line. Seconds to go.
+Here's the start. Deep breath.
+Ready to launch at the start line.
+On the line. Fingers on the wheel, eyes up the road.
+At the start now. All the preparation comes down to this.
+Here we are at the start line.
+Sitting at the start, revs up.
+The countdown's on at the start line.
+At the start. One run, let's make it count.
+Lined up on the start line. Come on.
+Ready to go at the start. The co-driver's got the first note ready.
+At the start. Big moment.
+The start line. The clock's about to start ticking.
+Waiting for the lights at the start.
+At the start line now. Go time is close.
+Here's the start line, and they're ready.
+Poised at the start.
+At the start. No turning back now.
+On the start line. The stage is waiting.
+Ready on the line. This is where the work begins.
+Lined up and focused at the start.
+At the start line. Let's see how they get away.
+Getting ready at the start.
+At the line, revs building.
+The start line. Every daily begins right here.
+On the line now. Here we go.
+Sitting on the start line, waiting.
+At the start. Everything they've got goes into the next few minutes.
+Ready at the start. Let's go.
+At the line now, it's all on them.
+Lined up at the start. Big breath.
+At the start line. Time to be brave.
+The start's coming up. Ready.
+At the start, waiting for the signal.
+On the start line, and the crowd's quiet.
+Ready on the line. This is it.
+Here they are at the start.
+At the start line, eyes forward.
+The car's on the line. Let's go.
+At the start. Nerves of steel, hopefully.
+On the line, ready for the go.
+At the start, ready to attack.
+Waiting at the start. Here it comes.
+
+## launch | lead | high
+And they're gone!
+Away we go!
+Off the line!
+And there they go!
+Launch! Here we go!
+They're off!
+Away they go, nice start!
+And we're underway!
+Good launch!
+Off they go, into the stage!
+Gone! The clock's running!
+And they're away cleanly!
+Great getaway!
+Here we go, they're off!
+And the run is on!
+That's a clean launch!
+Off and running!
+They're underway!
+Big launch!
+And they're off! Let's see what happens!
+Away cleanly, and into the first corner!
+The run has started!
+A sharp start!
+Gone from the line!
+Off the start, and flying!
+And they launch!
+That's a good start!
+Away they go, and the clock is ticking!
+Off they go now!
+And away!
+Good reaction off the line!
+They're gone, and the stage awaits!
+A punchy start!
+And here we go, off the line!
+Up and running!
+Out of the blocks!
+Off they go, foot to the floor!
+There they go, nice and clean!
+Launched!
+They're on their way!
+Here comes the first corner!
+A quick getaway!
+Off the line, and pushing already!
+The run begins!
+And they're off and running!
+That's a rocket start!
+Away they go, no wheelspin!
+There's the launch!
+And the daily run is on!
+Off we go!
+A good, clean start!
+And they're out of there!
+Gone, gone, gone!
+Away we go, and it's all to play for!
+That's a fast start!
+Here we go, the stage is on!
+They launch hard!
+And that's the start!
+Off and into the trees!
+Into the stage they go!
+Off the line in a hurry!
+And it's go time!
+There they go, chasing the leaderboard!
+Off the line and into the action!
+Good start! Now find the rhythm!
+They're away, and so is my heart rate!
+And the run is underway!
+Here we go! Let's see what they've got!
+And there's the launch, nice and tidy!
+Off they go, flying!
+And away from the line, clean as you like!
+Here we go! Commitment from the start!
+
+## halfway | lead | normal
+Halfway there.
+That's half the stage done.
+We're at the halfway mark.
+Halfway through, and it's looking good.
+Half the stage behind them.
+At the halfway point now.
+That's the midway point of the stage.
+Halfway home.
+Half done. The second half is where it's won.
+At halfway. Still plenty of stage left.
+Halfway through the run.
+That's the halfway point. Keep it going.
+The middle of the stage, and the hard part's coming.
+Halfway, and the car's still in one piece.
+We've reached the halfway point.
+Halfway. Now it's about keeping the rhythm.
+Half the stage done, half to go.
+Into the second half now.
+Halfway through, and the tires are working hard.
+The halfway mark. Let's see if they can keep this up.
+Halfway down the road.
+That's halfway, and the clock keeps ticking.
+At the midpoint now.
+Past halfway. The finish is getting closer.
+
+## final_km | lead | high
+Last kilometer! Bring it home!
+Final kilometer, don't lift now!
+Into the last kilometer, and it's on!
+One kilometer to go!
+The finish is close! Last kilometer!
+The final stretch now!
+Last kilometer! Keep it on the road!
+Here's the final kilometer!
+Last kilometer, everything on the line!
+The end is in sight! Last kilometer!
+Final kilometer, steady hands!
+Into the closing kilometer!
+Last kilometer! This is where it counts!
+The final kilometer! Hold your nerve!
+One more kilometer! Come on!
+Into the last part, nearly there!
+Last kilometer! No mistakes now!
+Final kilometer, and the clock is screaming!
+Closing in on the finish!
+The last kilometer! Push, push, push!
+Last kilometer! What a run this has been!
+Final kilometer, almost home!
+Last stretch! Keep it clean!
+Into the final kilometer, and it's tight!
+The finish line is coming!
+Final kilometer! The crowd's on their feet!
+Last kilometer, bring it home safe!
+One kilometer! Don't throw it away!
+The home stretch now!
+Final kilometer! Every tenth matters!
+Last kilometer! Here we go!
+Almost there! Final kilometer!
+Into the last kilometer, flat out!
+Final push now, the last kilometer!
+Last kilometer, finish it off!
+Here's the final run to the line!
+
+## flat_out | lead | high
+Look at the speed through here!
+Flat out and fearless!
+Absolutely pinned!
+That's serious speed!
+Wide open throttle!
+Flying through here!
+No lifting at all!
+They're really moving!
+Full commitment!
+Look at them go!
+That is fast!
+Flat out through the trees!
+Not lifting an inch!
+Top speed through here!
+Look at that pace!
+Wow, that's quick!
+Flying down this straight!
+They are absolutely hammering it!
+Max attack!
+No brakes, all bravery!
+That's ridiculous speed!
+Flat, flat, flat!
+Howling through here!
+Look at that car go!
+This is fast, really fast!
+Flat out over the crest!
+Pure speed!
+Holding it flat!
+Brave, brave driving!
+Unbelievable speed through here!
+Right on the limit!
+Not a hint of a lift!
+Seriously flat out!
+Look at the speed on this section!
+
+## jump | lead | high
+Up in the air!
+Big jump!
+Look at the air on that!
+Huge air!
+They took off!
+That's a big one!
+Lift off!
+All four wheels in the air!
+They're flying high!
+Wow, look at that jump!
+Off the crest and flying!
+Air time!
+That's some serious air!
+Up they go!
+Into the sky!
+Massive yump!
+They jumped that flat out!
+Over the top and airborne!
+Look at it fly!
+That's a big hit of air!
+Flying through here!
+A huge leap!
+They cleared that easily!
+Up, and down, and on they go!
+That's a launch!
+Whoa, big air!
+Over the jump, and still flat!
+A beautiful jump!
+Look at the height!
+Flying over the bump!
+They took that jump flat out!
+Air, and plenty of it!
+Off the ground again!
+That's a jump and a half!
+Up in the air, and down safely!
+Soaring!
+Big air, clean landing!
+Over the crest, wheels off the ground!
+They're airborne again!
+A massive jump!
+What a launch over the crest!
+Air time! Beautiful!
+They really flew there!
+Look at the hang time!
+Up and away!
+That's a monster jump!
+
+## hairpin | lead | normal
+Tight one coming.
+Down through the gears for the hairpin.
+Slow corner here.
+Hairpin! Swing it around.
+Handbrake time.
+Into the hairpin.
+Very tight here.
+Hard on the brakes.
+Around the hairpin.
+Tight right-hander.
+Tight left here.
+Slow it down for this one.
+Hairpin, and they swing it round.
+A tight hairpin to deal with.
+Big braking zone here.
+Around the tight one.
+Handbrake and around.
+Slow, slow, then go.
+Into the hairpin, nice and tight.
+Through the hairpin.
+Tight turn here.
+Down to first gear for this.
+Around the hairpin, and away.
+A hairpin to finish off this section.
+Slow in, fast out.
+Here's a tight one.
+Around we go.
+Hairpin! Nice rotation.
+Big brakes for the hairpin.
+
+## cam_heli | lead | normal
+Let's get the view from the chopper.
+From the air now. What a sight.
+Up in the helicopter for a look.
+The bird's-eye view. Look at that stage.
+The helicopter shot. You can see how twisty it is.
+From above. The car looks tiny down there.
+Here's the view from the sky.
+Let's go up in the chopper.
+
+## cam_onboard | lead | normal
+Let's ride along inside.
+Onboard now. Feel the speed.
+Inside the car. Look at the hands working.
+Here's the view from the driver's seat.
+Onboard! Look at that road coming at them.
+Let's jump inside the car.
+The onboard view. Terrifying.
+Inside now. Listen to that engine.
+Here's what the driver sees.
+Onboard. That's how narrow it is.
+
+## gaining | lead | high
+They're finding time here!
+That's time coming back!
+Clawing back the time!
+They're catching up on the clock!
+Faster through this section!
+The gap is closing!
+Making up ground!
+That's a quick section for them!
+Time coming back, bit by bit!
+Picking up the pace!
+The clock's swinging their way!
+Getting faster as they go!
+They're reeling in the time!
+Momentum is building!
+Gaining on the best time!
+Quicker and quicker!
+That's a strong section for them!
+Chipping away at the gap!
+They're getting into it now!
+Speeding up!
+Look at them find time!
+They're closing in!
+The deficit is falling!
+Time coming back to them!
+This is a big push!
+On the charge!
+Getting stronger through here!
+Making up for lost time!
+They're attacking now!
+More speed, less gap!
+They're clawing it back!
+They've found something!
+The gap's getting smaller!
+
+## losing | lead | normal
+Time slipping away here.
+They're losing ground.
+The gap is getting bigger.
+A slow section for them.
+Dropping time.
+That's not a quick part for them.
+Time is leaking out.
+The clock's not their friend right now.
+Losing a bit here.
+The gap's opening up.
+They're bleeding time.
+Slower through this part.
+They're giving away time.
+Losing touch with the leader.
+Time trickling away.
+A little slow here.
+Not much pace through this bit.
+The gap keeps growing.
+Struggling a little here.
+They're dropping back.
+Not finding the speed here.
+Time going the wrong way.
+Losing a few tenths here and there.
+That's time they won't get back.
+Dropping off the pace.
+The gap's stretching.
+A difficult section for them.
+Slowing down a bit here.
+Not quite on it here.
+Time disappearing.
+They're losing out through here.
+The pace has dropped.
+Not their favorite part of the stage.
+A few seconds slipping away.
+Lost time through there.
+
+## on_for_win | lead | peak
+This is a winning run!
+They could top the board!
+A new fastest time is on!
+Fastest time of the day, maybe!
+They're on course for first!
+Winning pace!
+This is it, this could be the best time!
+Top of the board, if they keep it on the road!
+Stay on the road and it's yours!
+The fastest time is right there!
+This is a run for the win!
+They're heading for the top!
+Number one is on the cards!
+On for the best time!
+A new leader is coming!
+They're on a flyer!
+This is a fastest time in the making!
+Hold it together and it's a win!
+This could be a new benchmark!
+They're on for the fastest!
+First place pace, all the way!
+Don't blink, this could be the winner!
+On target for the top time!
+The win is on!
+This is a very special run!

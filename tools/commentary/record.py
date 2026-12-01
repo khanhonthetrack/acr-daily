@@ -42,8 +42,10 @@ VOICES = {                        # the two in the booth: a man calling it, a wo
     # expressiveness (higher: livelier, more varied); the lead lively ("I want the man to be lively")
     # (the lead American, the user's pick after hearing them: "Davis HD + sonia HD in the end")
     # (the caption's label: their names, as they introduce themselves: 14_together.txt)
-    'lead': {'name': 'en-US-Davis:DragonHDLatestNeural', 'label': 'DAVIS', 'params': 'temperature=0.95'},
-    'colour': {'name': 'en-GB-Sonia:DragonHDLatestNeural', 'label': 'SONIA', 'params': None},
+    # (1 Dec 2026, recast on the S0 key: "Keep Davis and Ava. Let them be "David" and "Ava""; the samples'
+    # tools/commentary/rehost.py did the lines)
+    'lead': {'name': 'en-US-Davis:DragonHDLatestNeural', 'label': 'DAVID', 'params': 'temperature=0.95'},
+    'colour': {'name': 'en-US-Ava:DragonHDLatestNeural', 'label': 'AVA', 'params': None},
 }
 # the other languages (the user, 30 Nov 2026: "Do a few languages first (HD). Remember, male lead should be
 # enthusiastic rally commentator, then female is more of analyst"): the languages most of the world ranking drives
@@ -75,7 +77,8 @@ LANG_VOICES = {
 # TV's reporter on the stage (the user, 1 Dec 2026: "very lively and loud and on the stage"; then "you can just put
 # predefined commentary without api"): a third voice, recorded with the stage's sound on (stagemic.py), her name on
 # screen as tvshow.REPORTER_NAMES. Hungarian has no third voice: a multilingual one speaking Hungarian ('lang').
-REPORTER = {'en': ('en-US-AriaNeural', 'ARIA'), 'fr': ('fr-FR-DeniseNeural', 'DENISE'),
+# (English, 1 Dec 2026: "Jimmie who will be the stage correspondent reporting results of the MCQ")
+REPORTER = {'en': ('en-US-Jimmie:DragonHDLatestNeural', 'JIMMIE'),'fr': ('fr-FR-DeniseNeural', 'DENISE'),
             'it': ('it-IT-ElsaNeural', 'ELSA'), 'ja': ('ja-JP-AoiNeural', '葵'), 'de': ('de-DE-KatjaNeural', 'KATJA'),
             'es': ('es-ES-ElviraNeural', 'ELVIRA'), 'pt': ('pt-BR-FranciscaNeural', 'FRANCISCA'),
             'zh': ('zh-CN-XiaoxiaoNeural', '晓晓'), 'pl': ('pl-PL-AgnieszkaNeural', 'AGNIESZKA'),
@@ -330,11 +333,16 @@ def names_lines(lang):
     if not os.path.exists(p):
         return []
     out = []
+    import names as names_mod
     with open(p, encoding='utf-8') as f:
         for d in json.load(f):
-            for kind, t in d['lines'].items():
-                out.append({'e': 'name_' + kind, 'v': 'lead', 'energy': 'high' if kind in ('go', 'finish', 'interview') else 'normal',
-                            't': t, 'sid': d['sid'], 'name': d['name'], 'kind': kind})
+            for kind, ts in d['lines'].items():
+                for t in (ts if isinstance(ts, list) else [ts]):     # (English: several of a kind, 1 Dec 2026)
+                    v = names_mod.KIND_VOICE.get(kind, 'lead') if lang == 'en' else 'lead'
+                    energy = 'high' if kind in ('go', 'finish', 'interview', 'rep') else \
+                        'high' if kind == 'drive' and t.rstrip().endswith('!') else 'normal'
+                    out.append({'e': 'name_' + kind, 'v': v, 'energy': energy, 't': t, 'sid': d['sid'],
+                                'name': d['name'], 'kind': kind})
     return out
 
 
@@ -408,9 +416,10 @@ def write_bank(lang, lines, voices):
             continue
         with open(p, 'rb') as fh:
             ms = mp3_ms(fh.read())
-        if x.get('sid'):
+        if x.get('sid'):                           # (a kind's lines: a list, English several; 'v' its voice)
             d = names.setdefault(x['sid'], {'name': x['name'], 'lines': {}})
-            d['lines'][x['kind']] = {'id': line_id(x, voices), 't': shown(x['t']), 'f': f, 'ms': ms}
+            d['lines'].setdefault(x['kind'], []).append({'id': line_id(x, voices), 't': shown(x['t']), 'f': f,
+                                                         'ms': ms, 'v': x['v']})
             continue
         y = {'id': line_id(x, voices), 'e': x['e'], 'v': x['v'], 't': shown(x['t']), 'f': f, 'ms': ms}
         if x.get('sc'):
@@ -425,7 +434,7 @@ def write_bank(lang, lines, voices):
     with open(os.path.join(folder, 'bank.json'), 'w', encoding='utf-8') as f:
         json.dump(bank, f, ensure_ascii=False, indent=0, separators=(',', ':'))
     # files of lines no longer in the bank: gone
-    wanted = {x['f'] for x in keep} | {x['f'] for d in names.values() for x in d['lines'].values()} | \
+    wanted = {x['f'] for x in keep} | {x['f'] for d in names.values() for xs in d['lines'].values() for x in xs} | \
         {p['f'] for x in keep for p in x.get('parts') or () if 'f' in p}
     for sub in ('', 'names'):
         d = os.path.join(folder, sub)
@@ -449,13 +458,15 @@ def main():
                     help='the lines read: the lead\'s, the analyst\'s, or two of each')
     ap.add_argument('--budget', type=int, default=400000, help='most characters this month, logged ones included')
     ap.add_argument('--limit', type=int, default=0, help='record at most this many lines (0: all)')
-    ap.add_argument('--key-file', default=r'D:\ACR-Daily\AZURE_SPEECH_KEY.txt')
+    # (the S0 key: F0's audio may not be shipped, the user, 1 Dec 2026)
+    ap.add_argument('--key-file', default=r'D:\ACR-Daily\AZURE_SPEECH_KEY_S0.txt')
     ap.add_argument('--lead')
     ap.add_argument('--colour')
     ap.add_argument('--workers', type=int, default=1, help='requests at once (the paid tier: 4 is fine)')
     ap.add_argument('--gap', type=float, default=GAP_S, help='seconds per request per worker (F0: 3.2)')
     ap.add_argument('--sample-events', help='comma-separated events to sample (name_join etc. too), instead of a role')
     ap.add_argument('--sample-count', type=int, default=1, help='lines of each sampled event')
+    ap.add_argument('--no-names', action='store_true', help='the lines only, not the drivers\' names (nor their bank)')
     a = ap.parse_args()
     voices = json.loads(json.dumps(LANG_VOICES[a.lang]))
     if a.lead:
@@ -507,7 +518,8 @@ def main():
         print('samples in', a.sample)
         return
 
-    lines += names_lines(a.lang)
+    if not a.no_names:
+        lines += names_lines(a.lang)
     # (a line with a number in it: its pieces are what is recorded)
     lines += [p for x in lines for p in (pieces(x) or ()) if 'slot' not in p]
     folder = out_folder(a.lang)

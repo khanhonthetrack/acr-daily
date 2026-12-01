@@ -1,20 +1,20 @@
 # More conversations for the moment: the place, the weather, the time of day, the kind of car, the day of the week.
 
 ## scene sweden_cold | sweden
-L: Sweden, Sonia! How cold is it out there?
+L: Sweden, Ava! How cold is it out there?
 C: Cold enough that the snow squeaks.
 L: Squeaky snow?
-C: Very cold snow. Perfect grip for studded tyres.
+C: Very cold snow. Perfect grip for studded tires.
 
 ## scene snow_banks_trick | sweden
-C: Watch the snow banks, Davis. The drivers use them.
+C: Watch the snow banks, David. The drivers use them.
 L: To bounce off?
 C: To lean on. It holds the car in the corner.
 L: Snow bank pinball!
 
 ## scene welsh_rain | wales
-L: Wales, Sonia. Is it raining?
-C: It's Wales, Davis. It's always about to rain.
+L: Wales, Ava. Is it raining?
+C: It's Wales, David. It's always about to rain.
 L: Good for the grass.
 C: Bad for the grip.
 
@@ -25,22 +25,22 @@ C: And full of sheep.
 L: Sheep don't do splits, though.
 
 ## scene monte_tradition | montecarlo
-L: Monte Carlo, Sonia! The oldest rally of them all!
-C: Over a hundred years, Davis.
+L: Monte Carlo, Ava! The oldest rally of them all!
+C: Over a hundred years, David.
 L: And still terrifying!
 C: Still the one every driver wants to win.
 
 ## scene turini_night | montecarlo
-C: The Turini at night is something else, Davis.
+C: The Turini at night is something else, David.
 L: Thousands of fans!
 C: And lights all the way up the mountain.
 L: I'd go just for the atmosphere.
 
 ## scene greek_heat | greece
-L: Greece, Sonia. Hot, rough, and dusty!
+L: Greece, Ava. Hot, rough, and dusty!
 C: The hardest on the cars.
 L: Why?
-C: Rocks everywhere. They eat tyres for breakfast.
+C: Rocks everywhere. They eat tires for breakfast.
 
 ## scene acropolis_story | greece
 C: The Acropolis Rally is famous for breaking cars.
@@ -50,30 +50,30 @@ L: Bring spares!
 C: Bring a whole second car.
 
 ## scene alsace_vineyards | alsace
-L: Look at those vineyards, Sonia!
-C: Lovely, but the walls next to the road aren't.
+L: Look at those vineyards, Ava!
+C: Beautiful, but the walls next to the road aren't.
 L: Stone walls?
 C: Very hard stone walls.
 
 ## scene alsace_rhythm | alsace
-C: Alsace is all about rhythm, Davis.
+C: Alsace is all about rhythm, David.
 L: Like a waltz?
 C: A very fast waltz, with walls.
 
 ## scene london_streets | london
-L: Rally through London, Sonia! Can you believe it?
+L: Rally through London, Ava! Can you believe it?
 C: I'd never have believed it.
 L: Past Big Ben!
 C: Mind the bollards.
 
 ## scene london_taxi | london
-C: Do you think the taxis are jealous, Davis?
+C: Do you think the taxis are jealous, David?
 L: Of the rally cars? Definitely.
 C: Imagine a taxi doing a handbrake turn.
 L: I'd pay double for that ride!
 
 ## scene portugal_fans | portugal
-L: The Portuguese fans are incredible, Sonia!
+L: The Portuguese fans are incredible, Ava!
 C: Standing right on the edge of the road.
 L: A bit too close sometimes!
 C: Much too close. But what passion.
@@ -84,89 +84,89 @@ L: Fast and flowing!
 C: And the dust just hangs in the air.
 
 ## scene thierache_quiet | thierache
-L: Lovely quiet countryside, Sonia.
+L: Beautiful quiet countryside, Ava.
 C: Until a rally car goes by.
 L: Then not so quiet!
 C: The cows will have something to talk about.
 
 ## scene kenya_wild | kenya
-C: The Safari Rally, Davis. A true adventure.
+C: The Safari Rally, David. A true adventure.
 L: Zebras on the stage!
 C: And fesh-fesh. Dust so fine it's like flour.
 L: Rally baking!
 
 ## scene mexico_altitude | mexico
-L: Mexico, Sonia! High up in the mountains!
+L: Mexico, Ava! High up in the mountains!
 C: The thin air steals power from the engines.
 L: And from me, I'm out of breath just watching.
 
 ## scene chile_forest | chile
-C: Chile's roads are so fast, Davis.
+C: Chile's roads are so fast, David.
 L: Through the forests!
-C: And the dust is a lovely red colour.
+C: And the dust is a beautiful red color.
 L: Very photogenic!
 
 ## scene spain_tarmac | spain
-L: Spain, Sonia. Smooth tarmac!
+L: Spain, Ava. Smooth tarmac!
 C: Like a racetrack, but narrower.
 L: And with more bumps!
 C: Fewer than you'd think.
 
 ## scene corsica_corners | corsica
-C: Corsica, Davis. Ten thousand corners.
+C: Corsica, David. Ten thousand corners.
 L: I've counted three hundred so far.
 C: Only nine thousand seven hundred to go.
 
 ## scene germany_hinkelstein | germany
-L: Those rocks next to the road, Sonia!
+L: Those rocks next to the road, Ava!
 C: The hinkelsteins. They don't move.
 L: Not even a little?
 C: Not even for a rally car.
 
 ## scene italy_passion | italy
-C: The Italian fans, Davis. Pure passion.
+C: The Italian fans, David. Pure passion.
 L: Flags everywhere!
 C: And they know every car by its sound.
 
 ## scene foggy_morning | fog
-L: The fog's thick today, Sonia.
+L: The fog's thick today, Ava.
 C: The co-driver's voice is everything now.
 L: Driving blind!
 C: Driving by trust.
 
 ## scene fog_lights | fog
-C: Fog lights won't help much in this, Davis.
+C: Fog lights won't help much in this, David.
 L: What does?
 C: Good notes and a calm head.
 L: I have neither.
 
 ## scene rain_drops | rain
-L: Raindrops on the camera, Sonia!
-C: And on the windscreen. They'll be busy with the wipers.
+L: Raindrops on the camera, Ava!
+C: And on the windshield. They'll be busy with the wipers.
 L: Wipers on full!
 C: And the grip on empty.
 
 ## scene rain_puddles | rain
-C: Watch the puddles, Davis. Aquaplaning is a real danger.
+C: Watch the puddles, David. Aquaplaning is a real danger.
 L: The car floats?
 C: For a moment. A very scary moment.
 
 ## scene snow_falling | snow
-L: It's snowing on the stage, Sonia!
+L: It's snowing on the stage, Ava!
 C: Beautiful, and very slippery.
 L: Like a Christmas card!
-C: A Christmas card with studded tyres.
+C: A Christmas card with studded tires.
 
 ## scene snow_tracks | snow
-C: The earlier cars have cut tracks in the snow, Davis.
+C: The earlier cars have cut tracks in the snow, David.
 L: Like rails?
 C: Exactly. Stay in them and you're fine.
 L: And if you don't?
 C: Snow bank.
 
 ## scene morning_mist | morning
-L: Early morning on the stage, Sonia.
-C: The roads are cold. The tyres need time.
+L: Early morning on the stage, Ava.
+C: The roads are cold. The tires need time.
 L: Like me in the morning.
 C: You need coffee, not time.
 
@@ -176,81 +176,81 @@ L: The light through the trees!
 C: And the dew on the grass. Slippery, but beautiful.
 
 ## scene evening_light | evening
-L: Lovely evening light, Sonia.
+L: Beautiful evening light, Ava.
 C: Golden. But the low sun is blinding in the corners.
 L: Sunglasses at the ready!
 
 ## scene dusk_drive | evening
-C: Driving at dusk is the hardest, Davis.
+C: Driving at dusk is the hardest, David.
 L: Why?
 C: Not dark enough for lights, not bright enough to see.
 
 ## scene night_lights | night
-L: The lights are on, Sonia!
+L: The lights are on, Ava!
 C: A rally car at night is a beautiful thing.
 L: Like a shooting star through the forest!
 C: A very loud shooting star.
 
 ## scene night_fans | night
-C: The fans love the night stages, Davis.
+C: The fans love the night stages, David.
 L: Flares and headlamps!
 C: And very cold hands.
 
 ## scene groupb_talk | groupb
-L: A Group B car, Sonia!
+L: A Group B car, Ava!
 C: The wildest cars rally ever had.
 L: How much power?
 C: Far more than was sensible.
 L: My kind of car!
 
 ## scene classic_charm | classic
-C: I love the classics, Davis.
+C: I love the classics, David.
 L: No electronics!
 C: Just the driver, the car, and the road.
 L: Pure rally!
 
 ## scene rally4_fun | rally4
-L: A little Rally4 car, Sonia!
+L: A little Rally4 car, Ava!
 C: They're so much fun to watch.
 L: Small but brave!
 C: You have to keep every bit of momentum in those.
 
 ## scene rally2_class | rally2
-C: The Rally2 cars are the heart of the sport, Davis.
+C: The Rally2 cars are the heart of the sport, David.
 L: Why's that?
 C: Most of the drivers in the world race them.
 L: The people's rally car!
 
 ## scene wrc_beast | wrc
-L: A World Rally Car, Sonia!
+L: A World Rally Car, Ava!
 C: The top of the sport. Incredible machines.
 L: How fast?
 C: Fast enough to make you dizzy.
 
 ## scene groupa_hero | groupa
-C: Group A, Davis. Where the legends were made.
+C: Group A, David. Where the legends were made.
 L: The nineties!
 C: Boxy cars, big wings, and huge talent.
 
 ## scene monday_mood | monday
-L: Monday, Sonia!
+L: Monday, Ava!
 C: The best day for rally.
 L: Is it?
 C: Every day is the best day for rally.
 
 ## scene friday_plans | friday
-C: Any plans for the weekend, Davis?
+C: Any plans for the weekend, David?
 L: Rally, rally, and more rally.
 C: Same as last weekend.
 L: And the weekend before!
 
 ## scene weekend_fans | weekend
-L: Lots of people driving the dailies this weekend, Sonia!
+L: Lots of people driving the dailies this weekend, Ava!
 C: Weekends are when the board really fills up.
 L: More runs, more drama!
 
 ## scene sunday_roast | weekend
-C: Sunday roast after the show, Davis?
+C: Sunday roast after the show, David?
 L: Only if there's gravy.
 C: There's always gravy.
 L: Then I'm in!
@@ -258,78 +258,78 @@ L: Then I'm in!
 # ---- after a crash, slow, fast, a car on screen, the studio
 ## scene shake_it_off | crash
 L: Shake it off, shake it off!
-C: That's easier said than done, Davis.
+C: That's easier said than done, David.
 L: What would you do?
 C: Breathe, slow down for a corner or two, then push again.
 
 ## scene the_dent | crash
-C: That's a dent the size of a dinner plate, Davis.
+C: That's a dent the size of a dinner plate, David.
 L: A small dinner plate?
 C: A big dinner plate.
 L: They'll call it character.
 
 ## scene bent_steering | crash
-L: Is the steering straight, Sonia?
+L: Is the steering straight, Ava?
 C: Look at the wheel on the straights. It's slightly off.
 L: So it pulls?
 C: To the left, now. They'll have to fight it.
 
 ## scene steady_pace | slow
-C: Steady, Davis. That's the word for this run.
+C: Steady, David. That's the word for this run.
 L: Steady wins the race?
 C: Steady finishes the race. Different thing.
 
 ## scene confidence_corner | slow
-L: Can they find more speed, Sonia?
+L: Can they find more speed, Ava?
 C: The next section is quicker. That might wake them up.
 L: Wake up, crew!
 
 ## scene flying_now | fast
-C: They're flying, Davis. Absolutely flying.
+C: They're flying, David. Absolutely flying.
 L: How?
 C: They're not braking for half the corners.
 L: Brave!
 C: Very brave.
 
 ## scene record_pace | fast
-L: Is this record pace, Sonia?
+L: Is this record pace, Ava?
 C: It's close. Very close.
 L: I can't watch!
-C: You're watching very hard, Davis.
+C: You're watching very hard, David.
 
 ## scene the_co_driver_shouts | car
-L: What's the co-driver saying right now, Sonia?
+L: What's the co-driver saying right now, Ava?
 C: Probably "flat, flat, flat, caution, flat".
 L: That sounds stressful.
 C: That sounds like a good day at the office.
 
 ## scene little_mistakes | car
-C: Little mistakes add up, Davis.
+C: Little mistakes add up, David.
 L: A tenth here, a tenth there?
 C: And suddenly it's a second.
 L: That's like my biscuits.
 C: A biscuit here, a biscuit there...
 
 ## scene watch_the_feet | car
-L: I wish we could see the feet, Sonia.
+L: I wish we could see the feet, Ava.
 C: The feet tell the whole story.
 L: Dancing on the pedals!
 C: Like a pianist. A very fast pianist.
 
 ## scene stage_layout | studio
-C: Let's talk about this stage's layout, Davis.
+C: Let's talk about this stage's layout, David.
 L: Go on!
 C: A fast start, a twisty middle, and a long run to the finish.
 L: Something for everyone!
 
 ## scene board_battle | studio
-L: Who's battling at the top, Sonia?
+L: Who's battling at the top, Ava?
 C: It's very tight between the top three.
-L: Any favourite?
+L: Any favorite?
 C: The one who drives last usually has the advantage.
 
 ## scene studio_tea | studio
-C: Time for a tea, Davis, while it's quiet.
+C: Time for a tea, David, while it's quiet.
 L: Coffee for me!
 C: You've had five.
 L: Six is my lucky number.

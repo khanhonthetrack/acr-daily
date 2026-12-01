@@ -55,7 +55,7 @@ For them it was the hairpins. Too much handbrake, not enough handbrake, they sai
 ## rep_hardest_2 | reporter | normal
 Thanks! The grip changing, they said. One corner it's there, the next it's gone!
 They told me the hardest part was the grip changing all the time. Never quite sure what's coming!
-The grip! They said it kept changing on them, and you have to read the road every single metre!
+The grip! They said it kept changing on them, and you have to read the road every single meter!
 
 ## rep_hardest_3 | reporter | normal
 Thanks! Interesting answer: staying focused. They said one lapse and it's all over!
@@ -78,7 +78,7 @@ They told me it was a real handful out there. Hard to drive, they said, and you 
 Hard to drive, that's their verdict. They said they were working the wheel the whole way!
 
 ## rep_car_3 | reporter | normal
-Thanks! They said the car fought them all the way. A proper wrestling match!
+Thanks! They said the car fought them all the way. A real wrestling match!
 Ha! It fought me all the way, they told me. Every corner was a battle!
 They looked exhausted! The car fought them from start to finish, they said!
 
@@ -104,7 +104,7 @@ Over the limit, that's what they said! Brave, very brave, maybe a bit too brave!
 
 ## rep_moment_0 | reporter | normal
 Thanks! No drama for this one. All under control, they said!
-They told me it was all under control. Nice and tidy, no scares at all!
+They told me it was all under control. Nice and clean, no scares at all!
 No big moments, they said! Everything under control, start to finish!
 
 ## rep_moment_1 | reporter | normal
@@ -143,24 +143,24 @@ Ha! By memory, they told me! They've driven it so many times, they don't need no
 They said they drove from memory! Every corner, stored in their head!
 
 ## rep_tyres_0 | reporter | normal
-Thanks! Still great at the end, they said. Lovely and smooth on the tyres!
-They told me the tyres were still great at the finish. That's tidy driving!
-The tyres? Still great, they said! Plenty of grip right to the end!
+Thanks! Still great at the end, they said. Nice and smooth on the tires!
+They told me the tires were still great at the finish. That's clean driving!
+The tires? Still great, they said! Plenty of grip right to the end!
 
 ## rep_tyres_1 | reporter | normal
-Thanks! They said the tyres were starting to go off near the end!
-They told me the tyres were fading in the last kilometres. You could feel it, they said!
+Thanks! They said the tires were starting to go off near the end!
+They told me the tires were fading in the last kilometers. You could feel it, they said!
 Starting to go off, they told me! The last section was a bit of a slide-fest!
 
 ## rep_tyres_2 | reporter | normal
 Thanks! Completely gone, they said! Nothing left at the end!
-They told me the tyres were completely finished by the end. Like driving on soap!
+They told me the tires were completely finished by the end. Like driving on soap!
 Ha! Gone, they said, completely gone! They were sliding into every corner by the finish!
 
 ## rep_tyres_3 | reporter | normal
 Thanks! They didn't notice, they said! Too busy driving!
-They told me they didn't even think about the tyres. Head down, flat out!
-I asked about the tyres, and they said, "I didn't notice!" Focused on other things!
+They told me they didn't even think about the tires. Head down, flat out!
+I asked about the tires, and they said, "I didn't notice!" Focused on other things!
 
 ## rep_again_0 | reporter | normal
 Thanks! Right now, they said! They'd go straight back to the start line!
@@ -230,7 +230,7 @@ More in it! That's what they said. A few corners they want to do again!
 ## rep_finish_3 | reporter | normal
 Thanks! Disappointed, they said. They wanted a lot more today!
 They told me they're disappointed with the time. Hard to hide it!
-Disappointed, they said. But the crowd's given them a lovely cheer!
+Disappointed, they said. But the crowd's given them a beautiful cheer!
 
 ## rep_brakes_0 | reporter | normal
 Thanks! As late as possible, they said! Brave, very brave!
@@ -268,13 +268,13 @@ They told me they're exhausted. Arms like jelly!
 Exhausted! They could barely lift their arms to wave at the crowd!
 
 ## rep_best_bit_0 | reporter | normal
-Thanks! Their favourite part was the start, they said! That rush off the line!
+Thanks! Their favorite part was the start, they said! That rush off the line!
 They told me they loved the start the most. The adrenaline!
-The start! That's their favourite part, they said. Nothing beats it!
+The start! That's their favorite part, they said. Nothing beats it!
 
 ## rep_best_bit_1 | reporter | normal
 Thanks! The middle section, they said! That's where they found their rhythm!
-They told me the middle was their favourite. Flowing, fast, perfect!
+They told me the middle was their favorite. Flowing, fast, perfect!
 The middle! They said that's where the stage really comes alive!
 
 ## rep_best_bit_2 | reporter | normal
@@ -284,7 +284,7 @@ The run to the finish! That's where they said they had the most fun!
 
 ## rep_best_bit_3 | reporter | normal
 Thanks! The finish line, they said! Ha! Just being done!
-They told me their favourite part was the finish line. I think they mean it!
+They told me their favorite part was the finish line. I think they mean it!
 The finish line! That's their answer, and I love the honesty!
 
 ## rep_risk_0 | reporter | normal
@@ -310,7 +310,7 @@ The leader! That's who they said they were racing. No fear!
 ## rep_rival_1 | reporter | normal
 Thanks! Racing a friend, they said! There's a little rivalry going on!
 They told me they were racing a friend today. Bragging rights at stake!
-A friend! They said they're racing a mate, and they want to win!
+A friend! They said they're racing a buddy, and they want to win!
 
 ## rep_rival_2 | reporter | normal
 Thanks! Their own best time, they said! Always improving!
@@ -358,7 +358,7 @@ They told me a co-driver would be begging, "Let me out!" by the second corner!
 Let me out! That's their answer, and the crowd loved it!
 
 ## rep_surface_0 | reporter | normal
-Thanks! Lots of grip, they said! The road was lovely today!
+Thanks! Lots of grip, they said! The road was beautiful today!
 They told me the surface had loads of grip. Perfect conditions for pushing!
 Lots of grip! That's what they said. The road was on their side!
 
@@ -379,7 +379,7 @@ A flat-out legend! That's their rally hero today, and it suited them!
 
 ## rep_hero_1 | reporter | normal
 Thanks! A smooth professor, they said! Calm, clean, precise!
-They told me they drove like a smooth professor today. Very tidy!
+They told me they drove like a smooth professor today. Very clean!
 The smooth professor! That's their style today, they said!
 
 ## rep_hero_2 | reporter | normal
@@ -430,7 +430,7 @@ Heavy metal! That's what they said. I can hear it already!
 ## rep_music_1 | reporter | normal
 Thanks! Something classical, they said! Smooth and elegant!
 They told me the soundtrack would be classical music. Very graceful!
-Something classical! That's their answer. A lovely run, then!
+Something classical! That's their answer. A beautiful run, then!
 
 ## rep_music_2 | reporter | normal
 Thanks! Circus music, they said! Ha! It was that kind of run!

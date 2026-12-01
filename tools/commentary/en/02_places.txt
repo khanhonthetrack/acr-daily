@@ -101,7 +101,7 @@ Loose surface today. Braking points come earlier than you'd think.
 Gravel, ruts and stones. Keep it out of the ditches and you'll be fine.
 On gravel, the line is everything. Find the clean bit and stay on it.
 It's a gravel day. You can slide it, but every slide costs a little bit of time.
-Gravel rallying. Proper old-school. Throw it in, catch it, go again.
+Gravel rallying. Real old-school. Throw it in, catch it, go again.
 On the loose today. Commitment yes, but not stupidity.
 
 ## surf_tarmac | colour | normal
@@ -114,7 +114,7 @@ On tarmac, the braking zones are where the time is. Late and hard, but not too l
 Asphalt today, so it's circuit-style precision in a very narrow space.
 On tarmac the car feels glued to the road. That's exactly when it bites.
 Tarmac rallying. Clean lines, big speeds, and very solid walls.
-It's a sealed surface today. Lovely grip, but those kerbs will launch you.
+It's a sealed surface today. Beautiful grip, but those curbs will launch you.
 On tarmac every tenth counts. You can't hide a mistake here.
 Tarmac. Brave on the brakes, smooth on the steering. Simple to say.
 
@@ -124,7 +124,7 @@ It's a snow stage. Use the banks, but don't trust them.
 On snow you're always sliding a little bit. The trick is sliding in the right direction.
 Snow today. Grip comes and goes, so the drivers will need soft hands.
 Ice and snow. One wrong input and you're a passenger.
-It's winter rallying. Lovely to watch, terrifying to drive.
+It's winter rallying. Beautiful to watch, terrifying to drive.
 On the snow the car's moving all the time. Stay calm and keep it pointed forward.
 Snow stages are all about momentum. Lose it and you'll never get it back.
 It's snowy out there. Brake early, turn early, and pray a little.
@@ -145,29 +145,29 @@ Wet weather. The braking points come much earlier, and so do the mistakes.
 ## wx_fog | colour | normal
 Fog today. The co-driver's notes will be worth their weight in gold.
 It's foggy out there. You can't see the corners, so you have to trust the notes.
-Fog on the stage. Driving into a white wall at a hundred miles an hour. Lovely.
+Fog on the stage. Driving into a white wall at a hundred miles an hour. Beautiful.
 Thick fog today. This is where the brave and the blind get very close together.
 It's murky. Visibility is poor, so trust and commitment are everything.
 Fog. You'll hear the corners before you see them.
 
 ## wx_snow | colour | normal
-It's snowing on the stage. Grip will change every single kilometre.
+It's snowing on the stage. Grip will change every single kilometer.
 Falling snow today. Visibility down and the road getting whiter by the minute.
 Snow coming down out there. Beautiful to look at, hard work behind the wheel.
 It's snowing. Drivers will need to be patient, very patient.
 Falling snow today. The road you see now won't be the road you find later.
-It's snowing. Proper winter conditions. I love it, but I'm not driving.
+It's snowing. Real winter conditions. I love it, but I'm not driving.
 
 ## wx_clear | colour | normal
 Clear skies today. Perfect conditions, so no excuses.
-Lovely weather for it. Dry and clear, the drivers can really push.
+Beautiful weather for it. Dry and clear, the drivers can really push.
 Clear conditions out there. The grip's good, so the times will be quick.
 Beautiful conditions today. If you're slow, you can't blame the weather.
 Clear and dry. This is a day for absolute commitment.
 Perfect weather. The road's in great shape, so it's down to the drivers now.
 
 ## wx_cloud | colour | normal
-A bit grey and overcast today, but the road should be consistent.
+A bit gray and overcast today, but the road should be consistent.
 Cloudy skies over the stage. Good conditions, nothing too dramatic.
 Overcast out there. Not pretty, but perfectly decent for flat-out driving.
 Grey skies, but a dry road. The drivers won't complain.
@@ -191,7 +191,7 @@ Evening light today. Watch out for the sun dipping in and out of the trees.
 It's twilight. Not quite day, not quite night, and not quite easy.
 
 ## tod_morning | colour | normal
-An early start today. Cold tyres, cold road, warm hearts.
+An early start today. Cold tires, cold road, warm hearts.
 Morning on the stage. The road may be a bit damp from the dew.
 Early in the day, so the grip might be low until things warm up.
 Morning rallying. There's nothing like it. Fresh air and full throttle.
@@ -214,14 +214,14 @@ A WRC car. Sophisticated, fast and very forgiving, until it isn't.
 World Rally Car machinery today. These things corner like they're on rails.
 The WRC era. Turbo, four-wheel drive and huge aero. Very fast indeed.
 These World Rally Cars are something else. The grip is astonishing.
-A proper World Rally Car. Brave drivers can carry ridiculous speed in these.
+A real World Rally Car. Brave drivers can carry ridiculous speed in these.
 
 ## car_rally2 | colour | normal
 Rally2 today. Modern, balanced and very quick. The workhorse of rallying.
 A Rally2 car. Not the most powerful, but beautifully balanced.
 Rally2 machinery. In these cars it's all about carrying corner speed.
 The Rally2 class, where the best young drivers prove themselves.
-A Rally2 car. Lovely to drive, but you have to be precise to be quick.
+A Rally2 car. Beautiful to drive, but you have to be precise to be quick.
 These Rally2 cars are fantastic. Four-wheel drive, sequential gearbox, pure fun.
 
 ## car_rally4 | colour | normal
@@ -235,7 +235,7 @@ Rally4. You've got to keep it flat everywhere, there's no power to bail you out.
 ## car_groupa | colour | normal
 Group A machinery today. The classic era of four-wheel drive rallying.
 A Group A car. These are the legends of the nineties.
-Group A, proper rally heroes. Turbo, four-wheel drive and a lot of character.
+Group A, real rally heroes. Turbo, four-wheel drive and a lot of character.
 The Group A era. Boxy, boosty, beautiful.
 These Group A cars are icons. Fast, raw and very, very loud.
 A Group A car today. If you grew up in the nineties, this is the dream.
@@ -245,7 +245,7 @@ A classic today. No driver aids, no fancy tricks. Pure driving.
 Old-school machinery. Rear-wheel drive and plenty of opposite lock.
 A historic car today. Low grip, low power, high skill.
 These classics are tricky. You've got to drive them with your fingertips.
-A proper old classic. Beautiful to watch, very hard to drive fast.
+A real old classic. Beautiful to watch, very hard to drive fast.
 Historic rallying today. These cars dance on the road. Gorgeous.
 Classic machinery. You don't drive these, you persuade them.
 A historic rally car. The skill it takes to go quickly in one of these is enormous.

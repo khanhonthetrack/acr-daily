@@ -1,323 +1,323 @@
 # The two in the booth together (the user, 30 Nov 2026: "introductions like 'welcome to ACR Daily TV, I'm XXX and next
 # to me is YYY' ... synergy between the two commentators. They refer to each other, talk to each other, call each other
-# by their name"). The lead is Davis (American), the analyst Sonia (British).
+# by their name"). The lead is David (American), the analyst Ava (British).
 
 ## welcome_named | lead | high
-Hello and welcome to ACR Daily! I'm Davis, and alongside me as always is Sonia.
-Welcome to ACR Daily, everybody. I'm Davis, and with me in the booth is the one and only Sonia.
-Good to have you with us. I'm Davis, Sonia's here too, and the stage is ready.
-Hello everyone, welcome along to today's daily. My name's Davis, and next to me is Sonia.
-Welcome to ACR Daily! Davis here, with Sonia beside me, and we've got a great stage for you.
-Hello and welcome. I'm Davis, she's Sonia, and together we'll get you through every corner of this one.
-Welcome to the coverage. I'm Davis, and sitting next to me, coffee in hand, is Sonia.
-Hello there! It's Davis and Sonia with you for today's daily. Let's go rallying.
-Welcome to ACR Daily. I'm Davis, and joining me once again is our resident expert, Sonia.
-Hi everybody, and welcome. Davis on the microphone, Sonia on the analysis, and the clock is already ticking.
-Welcome to ACR Daily, where the stopwatch never lies. I'm Davis, and I'm here with Sonia.
-Hello and a very warm welcome to the daily. I'm Davis, and as ever, I've got Sonia right here with me.
-Welcome along! I'm Davis, and next to me is the woman who knows every corner of every stage, Sonia.
-Good to see you. Welcome to ACR Daily. I'm Davis, Sonia is with me, and we are ready to go.
-Hello, hello! Welcome to the daily. Davis here, Sonia there, and a whole lot of rallying everywhere.
-Welcome to ACR Daily. I'm Davis, and with me today, the voice of reason, Sonia.
-Hey everybody, welcome to ACR Daily. I'm Davis, and Sonia's in the chair next to me. Big day ahead.
-Welcome to the broadcast. My name is Davis, and keeping me honest as always is Sonia.
-Hello and welcome to today's daily. I'm Davis, and alongside me is Sonia, who has already made the coffee.
-Welcome to ACR Daily! I'm Davis, Sonia is here, and the drivers are lining up. What more could you want?
-Good to have you with us. This is ACR Daily, I'm Davis, and I'm delighted to say Sonia is with me again.
-Hello and welcome! I'm Davis. To my left, the brains of the operation, Sonia.
-Welcome to ACR Daily. One stage, one run, and two very excited commentators. I'm Davis, and that's Sonia.
-Welcome, everybody. Davis and Sonia with you, and today's stage looks like a beauty.
-Hello and welcome to the daily. I'm Davis, Sonia's next to me, and we've both had far too much coffee.
-Welcome to ACR Daily. I'm Davis, alongside Sonia, and we'll be with you right to the finish line.
-Hi there, and welcome. It's ACR Daily, I'm Davis, and with me is my partner in crime, Sonia.
-Welcome to the stage, everybody. I'm Davis, and next to me, as sharp as ever, is Sonia.
-Hello and welcome to ACR Daily. I'm Davis, Sonia is with me, and the stopwatch is getting nervous.
-Welcome, welcome! Davis here, with the brilliant Sonia alongside, for another day of flat-out rallying.
+Hello and welcome to ACR Daily! I'm David, and alongside me as always is Ava.
+Welcome to ACR Daily, everybody. I'm David, and with me in the booth is the one and only Ava.
+Good to have you with us. I'm David, Ava's here too, and the stage is ready.
+Hello everyone, welcome along to today's daily. My name's David, and next to me is Ava.
+Welcome to ACR Daily! David here, with Ava beside me, and we've got a great stage for you.
+Hello and welcome. I'm David, she's Ava, and together we'll get you through every corner of this one.
+Welcome to the coverage. I'm David, and sitting next to me, coffee in hand, is Ava.
+Hello there! It's David and Ava with you for today's daily. Let's go rallying.
+Welcome to ACR Daily. I'm David, and joining me once again is our resident expert, Ava.
+Hi everybody, and welcome. David on the microphone, Ava on the analysis, and the clock is already ticking.
+Welcome to ACR Daily, where the stopwatch never lies. I'm David, and I'm here with Ava.
+Hello and a very warm welcome to the daily. I'm David, and as ever, I've got Ava right here with me.
+Welcome along! I'm David, and next to me is the woman who knows every corner of every stage, Ava.
+Good to see you. Welcome to ACR Daily. I'm David, Ava is with me, and we are ready to go.
+Hello, hello! Welcome to the daily. David here, Ava there, and a whole lot of rallying everywhere.
+Welcome to ACR Daily. I'm David, and with me today, the voice of reason, Ava.
+Hey everybody, welcome to ACR Daily. I'm David, and Ava's in the chair next to me. Big day ahead.
+Welcome to the broadcast. My name is David, and keeping me honest as always is Ava.
+Hello and welcome to today's daily. I'm David, and alongside me is Ava, who has already made the coffee.
+Welcome to ACR Daily! I'm David, Ava is here, and the drivers are lining up. What more could you want?
+Good to have you with us. This is ACR Daily, I'm David, and I'm delighted to say Ava is with me again.
+Hello and welcome! I'm David. To my left, the brains of the operation, Ava.
+Welcome to ACR Daily. One stage, one run, and two very excited commentators. I'm David, and that's Ava.
+Welcome, everybody. David and Ava with you, and today's stage looks like a beauty.
+Hello and welcome to the daily. I'm David, Ava's next to me, and we've both had far too much coffee.
+Welcome to ACR Daily. I'm David, alongside Ava, and we'll be with you right to the finish line.
+Hi there, and welcome. It's ACR Daily, I'm David, and with me is my partner in crime, Ava.
+Welcome to the stage, everybody. I'm David, and next to me, as sharp as ever, is Ava.
+Hello and welcome to ACR Daily. I'm David, Ava is with me, and the stopwatch is getting nervous.
+Welcome, welcome! David here, with the brilliant Ava alongside, for another day of flat-out rallying.
 
 ## welcome_tv_named | lead | high
-Welcome to ACR Daily TV! I'm Davis, and next to me is Sonia. We'll follow the action wherever it happens.
-Hello and welcome to ACR Daily TV. I'm Davis, Sonia's with me, and we're on air all day long.
-This is ACR Daily TV. I'm Davis, alongside me is Sonia, and if somebody's driving, we'll be there.
-Welcome to ACR Daily TV, your non-stop window on the dailies. I'm Davis, and I'm joined by Sonia.
-Hello everybody, and welcome to the channel. Davis and Sonia with you on ACR Daily TV.
-Welcome to ACR Daily TV. I'm Davis, Sonia's next to me, the director's got the remote, so just relax.
-Hello and welcome to ACR Daily TV. My name's Davis, and in the chair beside me is Sonia.
-ACR Daily TV is on air! I'm Davis, Sonia is here, and we're going to find you some flat-out driving.
-Welcome to ACR Daily TV, round-the-clock rallying. I'm Davis, and keeping me company today is Sonia.
-Hello and welcome to the TV coverage. I'm Davis, with Sonia, and we'll hop between the dailies so you don't miss a thing.
-Welcome to ACR Daily TV. I'm Davis, alongside the wonderful Sonia. Feet up, snacks out, let's watch some rally.
-Good to have you with us on ACR Daily TV. I'm Davis, Sonia's here, and the stages never sleep.
-Welcome to ACR Daily TV. Davis on the call, Sonia on the analysis. Let's find somebody driving.
-Hello and welcome. This is ACR Daily TV, I'm Davis, and Sonia is right here next to me.
-Welcome to ACR Daily TV, everybody. I'm Davis, she's Sonia, and together we're your guides for the day.
-Hi there, welcome to ACR Daily TV. I'm Davis, and I've got Sonia with me. Grab a seat.
-Welcome to ACR Daily TV! I'm Davis, and beside me, with a fresh notepad and a strong coffee, is Sonia.
-This is ACR Daily TV, and we are live. I'm Davis, joined as ever by Sonia.
+Welcome to ACR Daily TV! I'm David, and next to me is Ava. We'll follow the action wherever it happens.
+Hello and welcome to ACR Daily TV. I'm David, Ava's with me, and we're on air all day long.
+This is ACR Daily TV. I'm David, alongside me is Ava, and if somebody's driving, we'll be there.
+Welcome to ACR Daily TV, your non-stop window on the dailies. I'm David, and I'm joined by Ava.
+Hello everybody, and welcome to the channel. David and Ava with you on ACR Daily TV.
+Welcome to ACR Daily TV. I'm David, Ava's next to me, the director's got the remote, so just relax.
+Hello and welcome to ACR Daily TV. My name's David, and in the chair beside me is Ava.
+ACR Daily TV is on air! I'm David, Ava is here, and we're going to find you some flat-out driving.
+Welcome to ACR Daily TV, round-the-clock rallying. I'm David, and keeping me company today is Ava.
+Hello and welcome to the TV coverage. I'm David, with Ava, and we'll hop between the dailies so you don't miss a thing.
+Welcome to ACR Daily TV. I'm David, alongside the wonderful Ava. Feet up, snacks out, let's watch some rally.
+Good to have you with us on ACR Daily TV. I'm David, Ava's here, and the stages never sleep.
+Welcome to ACR Daily TV. David on the call, Ava on the analysis. Let's find somebody driving.
+Hello and welcome. This is ACR Daily TV, I'm David, and Ava is right here next to me.
+Welcome to ACR Daily TV, everybody. I'm David, she's Ava, and together we're your guides for the day.
+Hi there, welcome to ACR Daily TV. I'm David, and I've got Ava with me. Grab a seat.
+Welcome to ACR Daily TV! I'm David, and beside me, with a fresh notepad and a strong coffee, is Ava.
+This is ACR Daily TV, and we are live. I'm David, joined as ever by Ava.
 
 ## intro_reply | colour | normal
-Thanks, Davis. Lovely to be here, and what a stage we've got.
-Thank you, Davis. I've been looking forward to this one all day.
-Hello, Davis, hello everyone. I've had a good look at this stage, and it's a proper test.
-Thanks, Davis. And for the record, I only had two coffees. Maybe three.
-Good to be here, Davis. I think we'll see a few heroes today, and a few hedges.
-Thanks, Davis. One run, no second chances. I love it.
-Lovely to be with you again, Davis. Shall we get started?
-Thank you, Davis. The brains of the operation? I'll take that.
-Hello everybody. Thanks, Davis, it's always a pleasure sharing the booth with you.
-Thanks, Davis. My advice to the drivers today? Don't be a hero in the first kilometre.
-Good to be here, Davis. I've got my notepad, my stopwatch and a very strong tea.
-Thanks, Davis. I walked this stage in my head last night. Didn't sleep a wink.
-Cheers, Davis. Whoever finds the rhythm early will be very hard to beat today.
-Thank you, Davis. I have a feeling somebody special is going to turn up today.
-Hello, hello. Thanks, Davis. Let's hope the drivers have done their homework.
-Thanks, Davis. Partner in crime, yes. But I'm the one who reads the notes.
-Great to be back, Davis. The times so far tell us it's tricky, and there's more to come.
-Thanks, Davis. I'd say keep it on the road today. Sounds simple. It isn't.
-Lovely, Davis. And yes, I've already made the coffee. You're welcome.
-Thank you, Davis. Every time I see this stage, I get sweaty palms. And I'm only watching.
-Hello everyone. Thanks, Davis. This is the kind of stage that rewards the patient and punishes the greedy.
-Thanks, Davis. Honestly, I'd rather be in here with you than out there in those trees.
-Good to see you, Davis. Let's have some fun today.
-Thank you, Davis. Watch the braking points, everybody. That's where this one will be won.
-Thanks, Davis. Ready when you are.
-Hello, Davis. You sound like you've had more coffee than me today.
-Thanks, Davis, and hello everybody. Buckle up, it's going to be a good one.
-Lovely to be here, Davis. You can't win the daily in the first corner, but you can certainly lose it.
+Thanks, David. Great to be here, and what a stage we've got.
+Thank you, David. I've been looking forward to this one all day.
+Hello, David, hello everyone. I've had a good look at this stage, and it's a real test.
+Thanks, David. And for the record, I only had two coffees. Maybe three.
+Good to be here, David. I think we'll see a few heroes today, and a few hedges.
+Thanks, David. One run, no second chances. I love it.
+Great to be with you again, David. Shall we get started?
+Thank you, David. The brains of the operation? I'll take that.
+Hello everybody. Thanks, David, it's always a pleasure sharing the booth with you.
+Thanks, David. My advice to the drivers today? Don't be a hero in the first kilometer.
+Good to be here, David. I've got my notepad, my stopwatch and a very strong tea.
+Thanks, David. I walked this stage in my head last night. Didn't sleep a wink.
+Thanks, David. Whoever finds the rhythm early will be very hard to beat today.
+Thank you, David. I have a feeling somebody special is going to turn up today.
+Hello, hello. Thanks, David. Let's hope the drivers have done their homework.
+Thanks, David. Partner in crime, yes. But I'm the one who reads the notes.
+Great to be back, David. The times so far tell us it's tricky, and there's more to come.
+Thanks, David. I'd say keep it on the road today. Sounds simple. It isn't.
+Beautiful, David. And yes, I've already made the coffee. You're welcome.
+Thank you, David. Every time I see this stage, I get sweaty palms. And I'm only watching.
+Hello everyone. Thanks, David. This is the kind of stage that rewards the patient and punishes the greedy.
+Thanks, David. Honestly, I'd rather be in here with you than out there in those trees.
+Good to see you, David. Let's have some fun today.
+Thank you, David. Watch the braking points, everybody. That's where this one will be won.
+Thanks, David. Ready when you are.
+Hello, David. You sound like you've had more coffee than me today.
+Thanks, David, and hello everybody. Buckle up, it's going to be a good one.
+Great to be here, David. You can't win the daily in the first corner, but you can certainly lose it.
 
 ## ask_chat | lead | normal
-Sonia, you've seen a few of these. What's going through your mind?
-So Sonia, what's the secret on a stage like this?
-Sonia, give us a bit of wisdom while we watch.
-What do you make of it all so far, Sonia?
-Sonia, if you were sitting in that car right now, what would you be thinking?
-Talk to me, Sonia. What are you seeing out there?
-Sonia, you've got that look. Something on your mind?
-Sonia, what do people at home not realise about this?
-Quiet moment here, Sonia. Tell us something we don't know.
-Sonia, what's the one thing you'd tell a driver before this stage?
-What's your take, Sonia?
-Sonia, educate me. I'm just the guy who shouts.
-Sonia, what separates the good from the great out here?
-Over to you, Sonia. Anything catching your eye?
-Sonia, what are you scribbling in that notebook?
-I can see you thinking, Sonia. Go on.
-Sonia, help our viewers out. What should they be watching for?
-Sonia, what's it really like in the car on a stage like this?
-Give me your thoughts, Sonia.
-Sonia, you've been very quiet. That usually means you've spotted something.
+Ava, you've seen a few of these. What's going through your mind?
+So Ava, what's the secret on a stage like this?
+Ava, give us a bit of wisdom while we watch.
+What do you make of it all so far, Ava?
+Ava, if you were sitting in that car right now, what would you be thinking?
+Talk to me, Ava. What are you seeing out there?
+Ava, you've got that look. Something on your mind?
+Ava, what do people at home not realize about this?
+Quiet moment here, Ava. Tell us something we don't know.
+Ava, what's the one thing you'd tell a driver before this stage?
+What's your take, Ava?
+Ava, educate me. I'm just the guy who shouts.
+Ava, what separates the good from the great out here?
+Over to you, Ava. Anything catching your eye?
+Ava, what are you scribbling in that notebook?
+I can see you thinking, Ava. Go on.
+Ava, help our viewers out. What should they be watching for?
+Ava, what's it really like in the car on a stage like this?
+Give me your thoughts, Ava.
+Ava, you've been very quiet. That usually means you've spotted something.
 
 ## ask_car | lead | normal
-Sonia, tell us about this car.
-Sonia, what's the story with this machine?
-What do you think of the car, Sonia?
-Sonia, you know your cars. What makes this one special?
-Sonia, is this a car you'd want to drive here?
-Tell me about the car, Sonia. I just like the noise it makes.
-Sonia, what should we know about this one?
-Lovely car, this. Sonia, give us the history.
+Ava, tell us about this car.
+Ava, what's the story with this machine?
+What do you think of the car, Ava?
+Ava, you know your cars. What makes this one special?
+Ava, is this a car you'd want to drive here?
+Tell me about the car, Ava. I just like the noise it makes.
+Ava, what should we know about this one?
+Lovely car, this. Ava, give us the history.
 
 ## ask_moment | lead | high
-Sonia, what happened there?
-What did you see, Sonia?
-Sonia, talk us through that.
-Ooh. Sonia, how did that happen?
-Sonia, what's gone on there?
-Sonia, I need your expert eye on that one.
-What do you make of that, Sonia?
-Sonia, was that the driver or the road?
-Sonia, can you explain what we just saw?
-Help me out here, Sonia. What went on?
-Sonia, did you see that?
-Your verdict on that one, Sonia?
-Sonia, how much has that cost them?
-Sonia, I think we need the replay of that in your head.
-Oh dear. Sonia, what went wrong?
-Sonia, is that as bad as it looked?
+Ava, what happened there?
+What did you see, Ava?
+Ava, talk us through that.
+Ooh. Ava, how did that happen?
+Ava, what's gone on there?
+Ava, I need your expert eye on that one.
+What do you make of that, Ava?
+Ava, was that the driver or the road?
+Ava, can you explain what we just saw?
+Help me out here, Ava. What went on?
+Ava, did you see that?
+Your verdict on that one, Ava?
+Ava, how much has that cost them?
+Ava, I think we need the replay of that in your head.
+Oh dear. Ava, what went wrong?
+Ava, is that as bad as it looked?
 
 ## ask_finish | lead | high
-Sonia, what do you make of that run?
-Your verdict, Sonia?
-Sonia, how would you rate that one?
-What did you think of that, Sonia?
-Sonia, give us your thoughts on that run.
-Sonia, where was the time won and lost?
-Sonia, marks out of ten?
-Well, Sonia, what do we say about that?
-Sonia, talk us through that run.
-Sonia, happy with that if you're the driver?
-What's the story of that stage, Sonia?
-Sonia, sum that one up for us.
+Ava, what do you make of that run?
+Your verdict, Ava?
+Ava, how would you rate that one?
+What did you think of that, Ava?
+Ava, give us your thoughts on that run.
+Ava, where was the time won and lost?
+Ava, marks out of ten?
+Well, Ava, what do we say about that?
+Ava, talk us through that run.
+Ava, happy with that if you're the driver?
+What's the story of that stage, Ava?
+Ava, sum that one up for us.
 
 ## ask_studio | lead | normal
-Sonia, talk us through the times.
-What's the leaderboard telling you, Sonia?
-Sonia, anything jumping out at you on these numbers?
-Sonia, who's looking strong today?
-Sonia, you've been studying these times. What do you see?
-Over to you, Sonia. Make sense of all this for us.
-Sonia, where's the time being won on this stage?
-Sonia, is there a time up there that can be beaten?
+Ava, talk us through the times.
+What's the leaderboard telling you, Ava?
+Ava, anything jumping out at you on these numbers?
+Ava, who's looking strong today?
+Ava, you've been studying these times. What do you see?
+Over to you, Ava. Make sense of all this for us.
+Ava, where's the time being won on this stage?
+Ava, is there a time up there that can be beaten?
 
 ## ack_colour | lead | normal
-Well said, Sonia.
-Couldn't agree more, Sonia.
-Wise words, Sonia.
-That's a great point, Sonia.
+Well said, Ava.
+Couldn't agree more, Ava.
+Wise words, Ava.
+That's a great point, Ava.
 You heard it here first, folks.
-Very true, Sonia. Very true.
-Sonia, I learn something new every day with you.
-Spot on, Sonia.
-I'll write that one down, Sonia.
-And that's why you're the expert, Sonia.
-Absolutely, Sonia.
+Very true, Ava. Very true.
+Ava, I learn something new every day with you.
+Spot on, Ava.
+I'll write that one down, Ava.
+And that's why you're the expert, Ava.
+Absolutely, Ava.
 That's so true. I couldn't have put it better.
-Sonia, you should write a book.
-Great insight there, Sonia.
-Exactly what I was thinking, Sonia. Well, roughly.
-Thanks, Sonia. Fascinating stuff.
-I'll take your word for it, Sonia.
-Sonia knows. Sonia always knows.
-Good point, Sonia. Let's see if they agree.
-Right on the money, Sonia.
+Ava, you should write a book.
+Great insight there, Ava.
+Exactly what I was thinking, Ava. Well, roughly.
+Thanks, Ava. Fascinating stuff.
+I'll take your word for it, Ava.
+Ava knows. Ava always knows.
+Good point, Ava. Let's see if they agree.
+Right on the money, Ava.
 That's the voice of experience right there.
-Sonia, that's going on a t-shirt.
-Totally agree, Sonia.
-Nicely put, Sonia.
+Ava, that's going on a t-shirt.
+Totally agree, Ava.
+Nicely put, Ava.
 
 ## ack_funny | lead | normal
-Ha! Very good, Sonia.
-Ha ha! Sonia, you're on form today.
-Sonia! I nearly spat out my coffee.
-Ha! I'm stealing that one, Sonia.
-Oh, Sonia. You're terrible. I love it.
+Ha! Very good, Ava.
+Ha ha! Ava, you're on form today.
+Ava! I nearly spat out my coffee.
+Ha! I'm stealing that one, Ava.
+Oh, Ava. You're terrible. I love it.
 Ha! That's going in the highlights reel.
-Sonia, please, I'm trying to stay professional here.
+Ava, please, I'm trying to stay professional here.
 Ha ha. Folks, she's here all week.
-Ha! Brilliant, Sonia.
-Sonia, stop it! Ha!
+Ha! Brilliant, Ava.
+Ava, stop it! Ha!
 Ha! I'll pretend I didn't hear that.
-That's a good one, Sonia. Ha!
+That's a good one, Ava. Ha!
 
 ## colour_ask | colour | normal
-What do you reckon, Davis, can they keep this pace to the end?
-Davis, honestly, how do you think this run ends?
-Davis, would you take that pace right now if you were them?
-So Davis, is this a top-ten run or not?
-Davis, are they pushing too hard, do you think?
-What's your gut feeling on this one, Davis?
-Davis, if you had to bet, where do they finish?
-Davis, how are you feeling about this run?
-Davis, any predictions?
-Do you think they can find a bit more, Davis?
-Davis, would you be nervous in that car right now?
-Go on then, Davis. Where's this one going to end up?
+What do you think, David, can they keep this pace to the end?
+David, honestly, how do you think this run ends?
+David, would you take that pace right now if you were them?
+So David, is this a top-ten run or not?
+David, are they pushing too hard, do you think?
+What's your gut feeling on this one, David?
+David, if you had to bet, where do they finish?
+David, how are you feeling about this run?
+David, any predictions?
+Do you think they can find a bit more, David?
+David, would you be nervous in that car right now?
+Go on then, David. Where's this one going to end up?
 
 ## lead_answer | lead | normal
-Ask me at the finish line, Sonia. This stage has fooled me before.
-Too early to say, Sonia. But I'm watching closely.
-I never make predictions, Sonia. They always come back to bite me.
-Honestly? I have no idea, Sonia. That's what makes it fun.
-We'll find out soon enough, Sonia.
-Sonia, my gut says one thing, my head says another. Let's watch.
-I'll tell you when they've crossed the line, Sonia.
-Sonia, the clock will decide, and the clock doesn't care what I think.
-Ha, you're not getting a prediction out of me, Sonia.
-Good question, Sonia. The answer's somewhere in the next few corners.
-Let's not jinx it, Sonia.
-Sonia, you know the rule. Never predict a rally stage.
+Ask me at the finish line, Ava. This stage has fooled me before.
+Too early to say, Ava. But I'm watching closely.
+I never make predictions, Ava. They always come back to bite me.
+Honestly? I have no idea, Ava. That's what makes it fun.
+We'll find out soon enough, Ava.
+Ava, my gut says one thing, my head says another. Let's watch.
+I'll tell you when they've crossed the line, Ava.
+Ava, the clock will decide, and the clock doesn't care what I think.
+Ha, you're not getting a prediction out of me, Ava.
+Good question, Ava. The answer's somewhere in the next few corners.
+Let's not jinx it, Ava.
+Ava, you know the rule. Never predict a rally stage.
 
 ## cut_in | lead | high
-Sorry Sonia, hold that thought!
-Hang on, Sonia, look at this!
-Sorry to interrupt, Sonia!
-Wait, wait, Sonia, look!
-Sonia, sorry, we have to go to this!
-Hold on a second, Sonia!
-Oh, sorry Sonia, something's happening!
-Sonia, we'll come back to that. Look at this!
-Sorry Sonia, but you'll want to see this!
-Excuse me, Sonia!
+Sorry Ava, hold that thought!
+Hang on, Ava, look at this!
+Sorry to interrupt, Ava!
+Wait, wait, Ava, look!
+Ava, sorry, we have to go to this!
+Hold on a second, Ava!
+Oh, sorry Ava, something's happening!
+Ava, we'll come back to that. Look at this!
+Sorry Ava, but you'll want to see this!
+Excuse me, Ava!
 
 # ---- the two by name in the moment: the lead calls her in, she answers him
 ## split_fastest_big | lead | peak
-Sonia, are you seeing this split?
-Oh my word, Sonia, look at that time!
-Sonia! That's way under the best!
+Ava, are you seeing this split?
+Oh my word, Ava, look at that time!
+Ava! That's way under the best!
 
 ## split_fastest_small | lead | high
-Sonia, that's quicker than anyone at this point!
-Look at that, Sonia, they're ahead!
+Ava, that's quicker than anyone at this point!
+Look at that, Ava, they're ahead!
 
 ## stop | lead | peak
-Oh no! Sonia, they've stopped!
-Sonia, they're not moving!
+Oh no! Ava, they've stopped!
+Ava, they're not moving!
 
 ## impact | lead | peak
-Ooh, Sonia, that was a big hit!
-Oof! Sonia, did you hear that?
+Ooh, Ava, that was a big hit!
+Oof! Ava, did you hear that?
 
 ## big_moment | lead | peak
-Whoa! Sonia, did you see that?
-Sonia! That was very nearly a disaster!
+Whoa! Ava, did you see that?
+Ava! That was very nearly a disaster!
 
 ## jump | lead | high
-Sonia, look at the air on that!
-They're flying, Sonia!
+Ava, look at the air on that!
+They're flying, Ava!
 
 ## finish_fastest | lead | peak
-They've done it, Sonia! Fastest of the day!
-Sonia, that's the new benchmark! Unbelievable!
+They've done it, Ava! Fastest of the day!
+Ava, that's the new benchmark! Unbelievable!
 
 ## colour_good | colour | high
-Davis, that is seriously impressive.
-I told you, Davis. I said this one looked quick.
-Oh, I love that, Davis. Proper commitment.
-That's a statement, Davis.
-Davis, that's the kind of time that makes people sit up.
+David, that is seriously impressive.
+I told you, David. I said this one looked quick.
+Oh, I love that, David. Real commitment.
+That's a statement, David.
+David, that's the kind of time that makes people sit up.
 
 ## colour_bad | colour | calm
-Not ideal, Davis. Not ideal at all.
-That'll hurt, Davis. But there's still road left.
-Davis, I think they'll be quietly disappointed with that.
-Time to regroup, Davis. Stay calm, stay on the road.
+Not ideal, David. Not ideal at all.
+That'll hurt, David. But there's still road left.
+David, I think they'll be quietly disappointed with that.
+Time to regroup, David. Stay calm, stay on the road.
 
 ## colour_finish | colour | normal
-Well, Davis, they'll be fairly happy with that, I think.
-Davis, there's a lot to learn from a run like that.
-A solid effort, Davis. Nothing silly, and that counts for a lot.
-You know what, Davis? I'd have taken that before the start.
-Davis, they'll be back tomorrow, wiser and quicker.
+Well, David, they'll be fairly happy with that, I think.
+David, there's a lot to learn from a run like that.
+A solid effort, David. Nothing silly, and that counts for a lot.
+You know what, David? I'd have taken that before the start.
+David, they'll be back tomorrow, wiser and quicker.
 
 ## colour_fastest | colour | high
-Davis, that was magnificent. Absolutely magnificent.
-Oh, Davis, that is a special run. I've got goosebumps.
-Davis, that time is going to take some beating.
-That's the one, Davis. That's the one everybody has to chase now.
+David, that was magnificent. Absolutely magnificent.
+Oh, David, that is a special run. I've got goosebumps.
+David, that time is going to take some beating.
+That's the one, David. That's the one everybody has to chase now.
 
 ## colour_stop | colour | normal
-Oh dear, Davis. I think they've found the scenery.
-Well, Davis, that's the risk on a stage like this.
-Davis, I just hope they're both alright in there.
-That's heartbreaking, Davis. Let's see if they can get going again.
+Oh dear, David. I think they've found the scenery.
+Well, David, that's the risk on a stage like this.
+David, I just hope they're both alright in there.
+That's heartbreaking, David. Let's see if they can get going again.
 
 ## colour_impact | colour | normal
-Davis, I felt that one from here.
-That sounded expensive, Davis.
-Davis, that's the kind of hit you feel in your teeth.
+David, I felt that one from here.
+That sounded expensive, David.
+David, that's the kind of hit you feel in your teeth.
 
 ## colour_moment | colour | normal
-Davis, I think that took a few years off their life.
-Oh, Davis, I was holding my breath there.
-Davis, the co-driver will have something to say about that.
+David, I think that took a few years off their life.
+Oh, David, I was holding my breath there.
+David, the co-driver will have something to say about that.
 
 ## colour_reset | colour | normal
-Well, Davis, that's one way to get back on the road.
-Back on track, Davis. A bit of time lost, but they're still in it.
+Well, David, that's one way to get back on the road.
+Back on track, David. A bit of time lost, but they're still in it.
 
 ## colour_launch | colour | normal
-Good start, Davis. Clean off the line.
-Davis, the first few corners will tell us a lot.
+Good start, David. Clean off the line.
+David, the first few corners will tell us a lot.
 
 ## colour_jump | colour | normal
-Davis, I'd love to know what that landing felt like.
-Lovely bit of air, Davis. Landed straight too.
+David, I'd love to know what that landing felt like.
+Beautiful bit of air, David. Landed straight too.
