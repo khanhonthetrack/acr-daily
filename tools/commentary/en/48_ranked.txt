@@ -1,0 +1,268 @@
+# RANKED TV (the user, 1 Dec 2026: "a full tv mode for ranked ... entry list discussion, and put more lines related to
+# the ranked events ... there are special events so just call it special event ... When everything finishes ... conclude
+# the event"): a session of a ranked series, one car at a time on each stage, or a special event's.
+
+## welcome_ranked | lead | high
+Welcome to ACR Daily TV, and it's ranked time! I'm David, Ava's here, and the session is on!
+Hello and welcome to a ranked session on ACR Daily TV! Rating points on the line, folks!
+Welcome, everybody! This is ranked, one car at a time, every stage counts!
+It's a ranked session, and we're live! I'm David, with Ava, let's see who climbs the rankings!
+Welcome to ranked on ACR Daily TV! The queue is set, the stages are ready!
+Hello, rally fans! A ranked session is under way, and we'll follow every car!
+Welcome in! It's ranked, it's live, and the world ranking is about to move!
+Good to have you with us for a ranked session! David and Ava, here for every stage!
+Welcome to the ranked show! One driver on the stage at a time, nowhere to hide!
+Hello and welcome! Ranked session time, and somebody's rating is going up today!
+It's ranked on ACR Daily TV! Grab a seat, this session has a few stages to go!
+Welcome, everybody, to a ranked session! I'm David, this is Ava, let's go!
+Ranked is live! Welcome to ACR Daily TV, where every second is a rating point!
+Welcome to the session! A full ranked rally, and we're with you all the way!
+Hello, folks! Ranked time, and the drivers are lining up one by one!
+Welcome to ACR Daily TV! It's a ranked session, and the stakes are real!
+
+## welcome_special | lead | high
+Welcome to a special event on ACR Daily TV! This one's a little different, folks!
+Hello and welcome! It's a special event today, and we wouldn't miss it!
+Welcome, everybody, to a very special event! I'm David, Ava's here, let's go!
+It's a special event on ACR Daily TV! Something different, something fun!
+Welcome to the special event! Grab a seat, this is going to be good!
+Hello, rally fans! A special event, live, and we're following every car!
+Welcome in! Special event time, and the stages are waiting!
+Welcome to ACR Daily TV's special event coverage! David and Ava, here all the way!
+It's a special event, folks! Let's see who makes it their day!
+Hello and welcome to a special event! One of the highlights of the calendar!
+
+## intro_ranked | colour | normal
+Thanks, David. Ranked sessions are my favorite. Real pressure, real points.
+Great to be here. In ranked, consistency over every stage is what wins.
+Thanks, David. One car at a time, so we'll see every run in full.
+Hello, everyone. Ranked is where the world ranking really moves.
+Thanks, David. A clean session beats one heroic stage, every time.
+Good to be here. I've been looking at the entry list, and it's a strong field.
+Thanks. Every stage counts in a ranked session. No throwaway runs.
+Happy to be here, David. Let's see who handles the pressure best.
+Thanks, David. The queue keeps it fair. Everyone gets the stage to themselves.
+Hello, everyone. This is where reputations are made.
+
+## intro_special | colour | normal
+Thanks, David. Special events always bring out the best in people.
+Great to be here. A special event is a chance for a different kind of hero.
+Thanks, David. I love these. Anything can happen.
+Hello, everyone. A special event deserves special driving.
+Thanks. I've been looking forward to this one all week.
+Happy to be here, David. Let's enjoy this one.
+Thanks, David. Special events have their own atmosphere.
+Hello, everybody. This should be fun to watch.
+
+## studio_entry | lead | normal
+Let's take a look at the entry list for this session.
+Here's who's taking part today.
+The entry list. Some big names in here.
+Let's go through the drivers in this session.
+Here's the field for this session.
+Who's driving today? Here's the entry list.
+The drivers lining up for this session.
+Let's look at who's in the queue today.
+Here's everybody taking on these stages.
+The entry list, sorted by world ranking.
+Let's meet the drivers in this session.
+Here's the field, and it's a strong one.
+
+## colour_entry | colour | normal
+{COUNT} drivers in this session, David.
+{COUNT} on the entry list. A good field.
+There are {COUNT} drivers taking part. Every one of them wants those points.
+The top of that list is very strong, David.
+The favorites on paper are near the top, but ranked is never that simple.
+I'd watch the drivers in the middle of that list. They often surprise you.
+Some very experienced names in there, David.
+A few first-timers in this session too. Good to see.
+On paper it's close at the top. On the stage, we'll see.
+That's a well-matched field. It could come down to tenths.
+{COUNT} drivers, one car at a time. We'll see every run.
+The world ranking says one thing. The stopwatch might say another.
+
+## studio_session | lead | normal
+Let's look at the session standings.
+Here's how the session stands so far.
+The standings after the stages so far.
+Who's leading the session? Let's see.
+Here's the overall classification of the session.
+The session standings, stage by stage.
+Let's check the overall times.
+Here's the big picture for this session.
+The session so far. Let's take a look.
+Here's where everybody stands overall.
+
+## colour_session | colour | normal
+It's tight at the top of the session, David.
+Consistency is paying off in these standings.
+One clean stage can change everything in this table.
+The leader has a margin, but there are stages to go.
+A few drivers are still to finish their stages. This will change.
+That's what you get for staying clean on every stage.
+Some big gaps already. The stages are biting.
+I think the next stage will decide a lot of this.
+The ones near the top haven't made a mistake yet.
+Every second counts over a whole session, David.
+
+## ranked_stage | lead | high
+And we're on to stage {STAGE} of the session!
+Welcome to stage {STAGE}!
+On to stage {STAGE}, and the session goes on!
+Stage {STAGE} now, folks!
+Here we are on stage {STAGE} of the session!
+Stage {STAGE}, a new road, the same pressure!
+We move on to stage {STAGE}!
+It's stage {STAGE} now. Let's see who's on it!
+Next up, stage {STAGE}!
+Over to stage {STAGE}, where the action is!
+
+## ranked_final_stage | lead | high
+And we're on the final stage of the session!
+The last stage of the session! It all comes down to this!
+Final stage, folks! The session will be decided here!
+Here we are, the last stage! Everything's on the line!
+The final stage! No second chances now!
+It's the last stage of the session! Hold on to your seats!
+Final stage time! Who's going to finish it off?
+The last stage of the session, and it's all to play for!
+
+## colour_ranked_stage | colour | normal
+A different stage, a different challenge, David.
+This stage suits the brave ones, I think.
+The times on this one could be very different.
+Nobody's run this one yet today. A fresh road.
+A good stage for making up time, if you're behind.
+This is where the session can turn around.
+They'll need to reset their rhythm for this road.
+Stage by stage, the session takes shape.
+The tired drivers make mistakes on the later stages.
+This one rewards a clean, patient run.
+
+## ranked_over | lead | high
+And that's the session complete! What an event!
+Every driver has finished, and the session is over!
+That's it, folks! The session is done!
+And that concludes the session! What a show!
+All the runs are in! The session is over!
+That's the end of the session! Fantastic driving from everybody!
+The last car is home, and the session is complete!
+And that's a wrap on this session!
+Everyone's done! The session is over, and the rankings will move!
+That's the session finished! What a day of rally!
+
+## colour_ranked_over | colour | normal
+What a session, David. The consistency at the top was remarkable.
+A great event. Every stage had its story.
+That was hard work for everybody. Well done to all of them.
+The world ranking will look a little different after that.
+Clean runs won the day, as they usually do.
+Some brilliant moments, some painful ones. That's ranked.
+I loved that. Proper pressure, from the first car to the last. Sorry, real pressure.
+A deserved result. The fastest over all the stages.
+Every driver who finished should be proud of that.
+That's why ranked sessions are so special, David.
+
+## ranked_winner | lead | high
+And our session winner is at the top of the standings! Congratulations!
+A huge congratulations to the winner of this session!
+The session goes to the driver at the top of that table! Well driven!
+Congratulations to our winner! What a performance!
+The fastest over every stage takes the session! Brilliant!
+And there's our winner! Fantastic stuff!
+
+## ranked_thanks | lead | normal
+Thanks for joining us for the session, everybody.
+That's all for this session. Thanks for watching, folks.
+Thanks to every driver who took part. See you at the next session.
+Thanks for watching. The next ranked session isn't far away.
+That's the session. David and Ava, thanking you for watching.
+Thanks, everybody. What a session to be part of.
+See you at the next one, rally fans. Thanks for watching.
+That's it from us for this session. Take care, everybody.
+
+## scene rk_one_at_a_time | ranked
+C: I love the one-car-at-a-time format, David.
+L: Why's that?
+C: Every driver gets the stage to themselves. No traffic, no excuses.
+L: Just them and the clock.
+C: Just them and the clock. And a queue of very nervous people waiting.
+L: The waiting must be the worst part.
+C: The waiting is always the worst part.
+L: I'd be pacing up and down.
+C: You'd be eating everything in sight.
+L~: That's true.
+
+## scene rk_points_talk | ranked
+L: How many points are on the line here, Ava?
+C: Enough to move someone up or down the world ranking quite a bit.
+L: So every stage matters.
+C: Every stage, every corner. A DNF hurts a lot.
+L: So the smart play is a clean session?
+C: The smart play is a clean session that's still fast. That's the hard part.
+L: Fast and clean. Easy!
+C: Easy to say, David.
+
+## scene rk_queue_nerves | ranked
+L: Ava, imagine sitting in the queue, waiting for your turn.
+C: Watching everyone else's times come in.
+L: That would drive me crazy.
+C: Some drivers don't look at the times at all.
+L: Really?
+C: They just focus on their own run. Block it all out.
+L: I could never do that.
+C: I know, David. You check the leaderboard every thirty seconds.
+L~: Every twenty, actually.
+
+## scene rk_favourite | ranked
+L: Who's your favorite for this session, Ava?
+C: Whoever stays on the road the longest.
+L: That's not a name!
+C: It's the most accurate prediction I can make.
+L: You're avoiding the question again.
+C: In ranked, the favorite usually trips up. I'm not jinxing anyone.
+L: Very wise.
+C: Always.
+
+## scene rk_jimmie_queue | ranked
+L: Let's go down to Jimmie at the stage. Jimmie, what's it like in the queue?
+J: David, it's so tense down here! Everyone's checking their phones for the times!
+C: Are they talking to each other?
+J: A little! There's a lot of nervous laughing!
+L: Any predictions from the drivers?
+J: Nobody will predict anything! They're all too superstitious!
+C: Smart drivers.
+J: One of them is eating a whole bag of candy to calm down!
+L~: Whatever works!
+J: Back to you, guys!
+
+## scene rk_rating | ranked
+C: Did you know every finish in ranked moves your rating, David?
+L: Even a slow one?
+C: Even a slow one. Up or down, depending on who you beat.
+L: So beating a top driver is worth a lot.
+C: A lot. And losing to someone lower down costs you.
+L: That's harsh.
+C: That's fair. It's how the ranking stays honest.
+L: Okay, I'm convinced. Fair and harsh.
+
+## scene sp_special_feeling | special
+L: There's something different about a special event, isn't there, Ava?
+C: There is. It's a bit more relaxed, a bit more fun.
+L: But everyone still wants to win.
+C: Of course. Nobody turns up to lose.
+L: What makes it special for you?
+C: The atmosphere. People come back just for these.
+L: And the surprises.
+C: There are always surprises.
+
+## scene sp_jimmie_crowd | special
+L: Jimmie, how's the crowd for the special event?
+J: David, it's packed! People came from everywhere for this one!
+C: Are they in costume?
+J: Some of them! There's a guy in a giant Santa hat with flashing lights!
+L~: Of course there is!
+J: And a group with a banner that says "special event, special speed"!
+C: I love that.
+J: Back to you, guys! It's a party down here!

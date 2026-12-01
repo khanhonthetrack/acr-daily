@@ -75,6 +75,9 @@ PRIO = {
     # a driver's own line (names.py) in place of the generic one; their finish called before where it puts them
     'name_join': 3, 'name_start': 4, 'name_go': 7, 'name_finish': 11, 'name_drive': 3, 'name_cdrive': 3,
     'name_cfinish': 6, 'name_rep': 6,
+    # RANKED TV (ig_rtv): its welcome, the entry list and the standings on the studio, a new stage, its end
+    'welcome_ranked': 6, 'welcome_special': 6, 'studio_entry': 3, 'studio_session': 3, 'ranked_stage': 6,
+    'ranked_final_stage': 6, 'ranked_over': 10, 'name_winner': 9,
 }
 # their own names, more (the user, 1 Dec 2026: "I can't hear any driver names from commentators. Make it more often"):
 # on every change of car, at the start and away, at the finish; now and then in a quiet moment, and back from a replay
@@ -124,6 +127,9 @@ FOLLOW = {
     'welcome_christmas': [('intro_reply', 1.0)], 'welcome_newyear': [('intro_reply', 1.0)],
     'welcome_halloween': [('intro_reply', 1.0)], 'name_top': [('colour_studio', 0.4)],
     'signoff': [('signoff_reply', 0.7)],
+    'welcome_ranked': [('intro_ranked', 0.8)], 'welcome_special': [('intro_special', 0.8)],
+    'studio_entry': [('colour_entry', 0.7)], 'studio_session': [('colour_session', 0.6)],
+    'ranked_stage': [('colour_ranked_stage', 0.45)], 'ranked_final_stage': [('colour_ranked_stage', 0.6)],
 }
 # a scream before the call, sometimes (the user, 30 Nov 2026: "make sure commentators scream sometimes when something
 # happens or laugh when it's funny"): event -> (scream, chance); never two screams within SCREAM_GAP_S
@@ -422,7 +428,7 @@ def slot_keys(lang, slot, value, rnd=None):
         return gap_keys(lang, value, rnd)
     if slot == 'CLOCK':
         return clock_keys(lang, value[0], value[1])
-    if slot in ('RANK', 'RATING', 'RACES'):           # (a driver's facts from the world ranking: Facts)
+    if slot in ('RANK', 'RATING', 'RACES', 'COUNT', 'STAGE'):   # (a driver's facts; RANKED TV's entrants, stage)
         return number_keys(lang, value)
     if slot == 'COUNTRY':                             # (their country's name, a clip of its own: numbers.py co_<code>)
         return ['co_' + str(value).lower().replace('-', '_')]
@@ -1387,8 +1393,10 @@ class Booth:
         self.car_on = bool(car) and not car.get('standing') and not car.get('pre')   # (a car driving on screen)
         self.surface = str((view.get('ch') or {}).get('surface') or '').lower()
         c = self.spotter.cars.get(self.spotter.fol_id) or {}
+        rk = view.get('ranked') or {}
         self.vals = {'CLOCK': (t.tm_hour, t.tm_min), 'TIME': (view.get('leader') or {}).get('ms'),
-                     'GAP': (c.get('last_split') or {}).get('gap')}
+                     'GAP': (c.get('last_split') or {}).get('gap'),
+                     'COUNT': rk.get('entrants') or None, 'STAGE': rk.get('stage') or None}   # (RANKED TV's)
         if not self.welcomed:
             self.welcomed = True
             global _welcomed_at
@@ -1404,6 +1412,11 @@ class Booth:
                 elif (self.bank is None or self.bank.has(ev + '_named')) and \
                         (self.named or self.rnd.random() < NAMED_P):     # (the titles' strip shows their names)
                     ev += '_named'                       # ("I'm David, and alongside me is Ava")
+                rk = view.get('ranked')
+                if rk:                                   # (RANKED TV: the session's own welcome, a special event's)
+                    own = 'welcome_special' if rk.get('special') else 'welcome_ranked'
+                    if self.bank is None or self.bank.has(own):
+                        ev = own
                 self.push(ev, now)
             self.road = road_of(view.get('ch'))[0]
             facts = [e for e in scene_events(view.get('ch')) if self.bank is None or self.bank.has(e)]
@@ -1495,6 +1508,8 @@ class Booth:
             if ev and now - self.last_said.get(ev, -1e9) > 120.0 and self.rnd.random() < 0.3:
                 self.push(ev, now)
         self.shot = shot
+        if self._ranked(view, now):                     # (RANKED TV: its stages, its end)
+            return
         if self._battle(view.get('car'), now):          # (two on the stage close on the clock)
             return
         if self._tense(view.get('car')):
@@ -1561,6 +1576,41 @@ class Booth:
             return True
         for s in car.get('splits') or ():
             if s.get('ms') is None and s.get('km') is not None and 0.0 < s['km'] * 1000.0 - at < TENSE_SPLIT_M:
+                return True
+        return False
+
+    def _ranked(self, view, now):
+        """RANKED TV (ig_rtv): a new stage of the session called ("On to stage two of the session"), the last one as
+        such; the session over (every entrant with a time or out): concluded, once: David's word, Ava's, the winner by
+        name, the thanks. -> pushed."""
+        rk = view.get('ranked')
+        if not rk or self.bank is None:
+            return False
+        if rk.get('key') != getattr(self, '_rk_key', None):     # (another session: from its start)
+            self._rk_key, self._rk_stage, self._concluded = rk.get('key'), None, False
+        if rk.get('over'):
+            if getattr(self, '_concluded', False) or self.speaking(now) and self.now_line['prio'] >= CUTS:
+                return False
+            self._concluded = True
+            self.pending = [p for p in self.pending if p['prio'] >= CUTS]
+            self.push('ranked_over', now, prio=10, exp=20.0)
+            self.push('colour_ranked_over', now + 0.001, prio=9, chain=True, exp=30.0)
+            ld = rk.get('leader') or {}
+            own = self.bank.name_line(ld.get('sid'), ld.get('name'), 'winner') if ld else None
+            if own is not None:
+                self.push('name_winner', now + 0.002, prio=9, chain=True, exp=40.0, line=own)
+            elif self.bank.has('ranked_winner'):
+                self.push('ranked_winner', now + 0.002, prio=9, chain=True, exp=40.0)
+            self.push('ranked_thanks', now + 0.003, prio=8, chain=True, exp=50.0)
+            return True
+        st = rk.get('stage')
+        if st and st != getattr(self, '_rk_stage', None):
+            first = getattr(self, '_rk_stage', None) is None
+            self._rk_stage = st
+            if not first:                          # (not the first one: the welcome says where we are)
+                last = rk.get('stages') and st >= rk['stages']
+                ev = 'ranked_final_stage' if last and self.bank.has('ranked_final_stage') else 'ranked_stage'
+                self.push(ev, now, prio=6, exp=15.0, vals={'STAGE': st})
                 return True
         return False
 
@@ -1745,6 +1795,9 @@ class Booth:
                 out.add(WHEN_OF[e])
             elif e.startswith(('loc_', 'car_')):
                 out.add(e.split('_', 1)[1])
+        rk = view.get('ranked')
+        if rk:                                       # (RANKED TV: its own chats, a special event's)
+            out.add('special' if rk.get('special') else 'ranked')
         # (hot, cold: Jimmie's reports from the roadside, "it's hot here, it's cold here": the user, 1 Dec 2026)
         evs = set(scene_events(view.get('ch')))
         if out & {'snow', 'sweden'} or 'tod_night' in evs or evs & {'wx_blizzard', 'wx_lightsnow', 'wx_snow'}:
@@ -1848,12 +1901,22 @@ def view_of(w, now):
     if board:                                            # (the day's #1: the studio names them)
         top = min(board, key=lambda e: e['totalMs'])
         view['leader'] = {'sid': str(top.get('steamId') or ''), 'name': top.get('name') or '', 'ms': top['totalMs']}
-    mv = ig_tv.notice(a) if view['tv'] else None
+    from . import ig_rtv
+    mv = (ig_tv.notice(a) or ig_rtv.notice(a)) if view['tv'] else None
     if mv:
         view['move'] = mv.get('to')
+    rk = (w.held() or {}).get('ranked') if w.kind == 'event' else None
+    if rk and ig_rtv.on(a):            # (RANKED TV: the session, for the booth's ranked lines: Booth._ranked)
+        t = ig_rtv.state(a)
+        v = ig_rtv.view(a, t.get('key'))
+        ld = ig_rtv.leader(v)
+        view['ranked'] = dict(rk, key=t.get('key'), entrants=v.get('entrants') or len(v.get('standings') or ()),
+                              over=bool(t.get('over')),
+                              stage=int(w.slot), leader={'sid': str(ld.get('steamId') or ''), 'name': ld.get('name') or ''}
+                              if ld else None)
     if fol is None:
         page = (w.__dict__.get('_studio_now') or (None, None))[0]
-        view['studio'] = page if page in ('top', 'lines', 'sectors', 'stage') else None
+        view['studio'] = page if page in ('top', 'lines', 'sectors', 'stage', 'entry', 'session') else None
         return view
     at = w.where(fol, now) or {}
     j = w.judge()
@@ -2093,10 +2156,13 @@ def tick(ig, now=None):
     w = getattr(a, 'watch', None)
     o = opts(getattr(a, 's', {}))
     b = _booth
-    on = (o['on'] and w is not None and w.on and not w.copilot() and not ig._in_menus() and _stage_up(a))
+    # (only on TV: the dailies' (ig_tv) and a ranked session's (ig_rtv); the user, 1 Dec 2026, "commentary is only in tv
+    # mode for dailies and in ranked events": not a WATCH of one driver, a time trial, a replay, a league's stage)
+    on = (o['on'] and w is not None and w.on and tv_on(a, w) and not w.copilot() and not ig._in_menus() and
+          _stage_up(a))
     from .tvshow import show
     if not on:
-        watching = o['on'] and w is not None and w.on and not w.copilot() and not ig._in_menus()
+        watching = o['on'] and w is not None and w.on and tv_on(a, w) and not w.copilot() and not ig._in_menus()
         if watching:                                     # (WATCH on, its stage not up yet: the stand-by card)
             show.tick(a, (w.kind, w.slot, getattr(w, 'since', None)), False, b, o['music'], False, now)
         elif b is None or b.session != 'signoff':
@@ -2217,6 +2283,18 @@ def _replay_plays(b, r, now):
         b.spotter = Spotter()
         b.pending = []
     return True
+
+
+def tv_on(a, w):
+    """WATCH as TV: the dailies' (a daily, TV on) or a ranked session's (an event, RANKED TV on)."""
+    if not getattr(w, 'tv', False):
+        return False
+    if w.kind == 'daily':
+        return True
+    if w.kind == 'event':
+        from . import ig_rtv
+        return ig_rtv.on(a)
+    return False
 
 
 def _stage_up(a):

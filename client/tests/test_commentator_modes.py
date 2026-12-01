@@ -135,7 +135,8 @@ class Modes(unittest.TestCase):
 
     def assert_a_stage_called(self):
         ev = self.events
-        self.assertIn(ev[0], ('welcome', 'welcome_tv', 'welcome_named', 'welcome_tv_named'), ev[:5])
+        self.assertIn(ev[0], ('welcome', 'welcome_tv', 'welcome_named', 'welcome_tv_named', 'welcome_ranked',
+                              'welcome_special'), ev[:5])
         if ev[0].endswith('_named'):                     # ("I'm David, and alongside me is Ava": her hello next)
             self.assertIn('intro_reply', ev[1:4])
         self.assertTrue(any(e.startswith(('loc_', 'stage_')) for e in ev), ev[:8])
@@ -151,33 +152,50 @@ class Modes(unittest.TestCase):
         self.app.dailies[1] = held_of(stage_ch())
         self.cars.append(live_driver(self.clock))
         self.app.watch.start('daily', 1)
+        self.app.watch.tv = True                         # (commentary on TV only: the user, 1 Dec 2026)
         self.run_for(230)
         self.assert_a_stage_called()
 
     def test_watch_a_time_trial(self):
+        """Not TV: no commentary (the user, 1 Dec 2026: "commentary is only in tv mode for dailies and in ranked events")."""
         self.app.tt[2] = held_of(stage_ch('tt:55'))
         self.cars.append(live_driver(self.clock))
         self.app.watch.start('tt', 2)
         self.run_for(230)
-        self.assert_a_stage_called()
+        self.assertEqual(self.events, [])
 
     def test_watch_an_event_stage(self):
-        for kind in ('league', 'cup', 'live'):               # (a championship's, a cup's, a RANKED session's)
+        """A championship's or a cup's stage: no commentary; a ranked session on RANKED TV: its own welcome, the stage."""
+        for kind in ('league', 'cup'):
             with self.subTest(kind):
                 self.events.clear()
                 cm._welcomed_at = -1e9
                 ev = dict(held_of(stage_ch('ev:%s' % kind)), kind=kind, eventId=31, name='ACR WEEKLY')
                 self.cars[:] = [live_driver(self.clock)]
                 self.app.watch.start('event', 1, event=ev)
-                self.run_for(230)
-                self.assert_a_stage_called()
+                self.run_for(60)
+                self.assertEqual(self.events, [])
                 self.app.watch.stop()
                 self.run_for(1)
+        self.events.clear()
+        cm._welcomed_at = -1e9
+        key = ('junior', 1)
+        ev = dict(held_of(stage_ch('ev:live')), kind='live', eventId=31, name='Rally4 Junior Cup · Wales',
+                  session=key, ranked={'series': 'junior', 'special': False, 'stages': 3})
+        self.app.rtv = {'on': True, 'key': key, 'over': False}
+        self.app.lr_data = {key: {'entrants': 4, 'standings': []}}
+        self.cars[:] = [live_driver(self.clock)]
+        self.app.watch.start('event', 1, event=ev)
+        self.app.watch.tv = True
+        self.run_for(230)
+        self.assert_a_stage_called()
+        self.assertEqual(self.events[0], 'welcome_ranked')
 
     def test_a_driver_picked_on_the_list(self):
         self.app.dailies[1] = held_of(stage_ch())
         self.cars[:] = [live_driver(self.clock, 5, 'someone', '5'), live_driver(self.clock, 7)]
         self.app.watch.start('daily', 1, prefer='76561198000000007')
+        self.app.watch.tv = True
         self.run_for(230)
         self.assert_a_stage_called()
         self.assertEqual(self.app.watch.target, 7)
@@ -232,12 +250,13 @@ class Modes(unittest.TestCase):
     def test_the_studio_with_nobody_on_the_stage(self):
         self.app.dailies[1] = held_of(stage_ch())
         self.app.watch.start('daily', 1)
+        self.app.watch.tv = True
         pages = iter(['top', 'lines', 'sectors', 'stage'] * 10)
         for _k in range(8):
             self.app.watch._studio_now = (next(pages), self.clock.t)
             self.run_for(15)
         ev = self.events
-        self.assertIn(ev[0], ('welcome', 'welcome_tv'))
+        self.assertIn(ev[0], ('welcome', 'welcome_tv', 'welcome_tv_named', 'welcome_named'))
         self.assertTrue(any(e.startswith('studio_') for e in ev), ev)
         self.assertFalse(any(e.startswith(('split_', 'finish_', 'name_')) for e in ev), ev)
 
@@ -247,11 +266,7 @@ class Modes(unittest.TestCase):
         self.app.watch.start('event', 1, event=ev)
         self.app.watch.replay, self.app.watch.target = r, r.id
         self.run_for(230)
-        self.assert_a_stage_called()
-        said = [x for x in self.player.said]
-        live = {x['f'].split('/')[-1] for e in ('welcome', 'welcome_named') for x in self.bank.by_event.get(e, ())
-                if cm.LIVE_WORD.search(x['t'])}
-        self.assertFalse(live & set(said))                   # ("live from the stage": not over a replay)
+        self.assertEqual(self.events, [])                    # (not TV: no commentary, the user, 1 Dec 2026)
 
     def test_a_replay_paused_fast_or_moved_is_quiet(self):
         ev = dict(held_of(stage_ch('replay:x')), kind='replay', eventId=None)
@@ -280,11 +295,12 @@ class Modes(unittest.TestCase):
             self.skipTest('no chats recorded yet')
         self.app.dailies[1] = held_of(stage_ch())
         self.app.watch.start('daily', 1)
+        self.app.watch.tv = True
         pages = iter(['top', 'lines', 'sectors', 'stage'] * 100)
         for _k in range(80):
             self.app.watch._studio_now = (next(pages), self.clock.t)
             self.run_for(15)
-        self.assertIn(self.events[0], ('welcome', 'welcome_named'))
+        self.assertIn(self.events[0], ('welcome', 'welcome_named', 'welcome_tv', 'welcome_tv_named'))
         starts = [(t, x) for t, x in self.lines if x.get('sc') and x.get('n') == 0]
         self.assertGreaterEqual(len(starts), 2, self.events)
         for (t0, _a), (t1, _b) in zip(starts, starts[1:]):

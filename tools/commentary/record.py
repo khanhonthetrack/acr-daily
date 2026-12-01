@@ -113,7 +113,8 @@ SCENE_VOICE = {'L': 'lead', 'C': 'colour', 'J': 'reporter'}
 WHEN = {'any', 'studio', 'car', 'slow', 'fast', 'crash', 'snow', 'rain', 'fog', 'night', 'morning', 'evening',
         'montecarlo', 'sweden', 'wales', 'greece', 'alsace', 'london', 'portugal', 'thierache', 'chile', 'spain',
         'corsica', 'kenya', 'mexico', 'germany', 'italy', 'groupb', 'wrc', 'rally2', 'rally4', 'groupa', 'classic',
-        'christmas', 'newyear', 'halloween', 'monday', 'friday', 'weekend', 'hot', 'cold', 'nearsplit', 'aftersplit'}
+        'christmas', 'newyear', 'halloween', 'monday', 'friday', 'weekend', 'hot', 'cold', 'nearsplit', 'aftersplit',
+        'ranked', 'special'}
 FUN_GROUPS = ('funny_drive', 'colour_funny')     # (and every line of a *funny* file: the other one may laugh after it)
 
 
@@ -349,7 +350,7 @@ def names_lines(lang):
     return out
 
 
-SLOT = re.compile(r'\{(TIME|GAP|CLOCK|RANK|RATING|RACES|COUNTRY)\}')     # a number said in the line (numbers.py's clips, put in while watching)
+SLOT = re.compile(r'\{(TIME|GAP|CLOCK|RANK|RATING|RACES|COUNTRY|COUNT|STAGE)\}')     # a number said in the line (numbers.py's clips, put in while watching)
 
 
 def pieces(x):

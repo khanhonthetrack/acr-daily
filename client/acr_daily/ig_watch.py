@@ -17,7 +17,7 @@ import os
 import time
 
 from . import watch as watch_mod
-from .i18n import _
+from .i18n import _, n_
 from .ingamekit import (MUTED, SOFT, WHITE, box, col, conditions, fmt_ms, img, kicker, row, size, sp, stage_name, stack,
                         txt)
 
@@ -882,6 +882,12 @@ def _studio(w, entries, now, why=None):
     an = _analysis(w, entries)
     pages = (['top'] if entries else []) + (['lines'] if an and an['secs'] else []) + \
         (['sectors'] if an and an['sectors'] else []) + ['stage']
+    held = w.held() or {}
+    sv = None
+    if held.get('ranked') and held.get('session'):     # (RANKED TV: the entry list, the session's standings first)
+        sv = (getattr(w.app, 'lr_data', None) or {}).get(held['session']) or {}
+        if sv.get('standings'):
+            pages = ['entry', 'session'] + pages
     # (each page STUDIO_PAGE_S, the leaders' lines LINES_S: their cars played back in slow motion)
     lines_s = _lines_len(an)
     lens = [lines_s if p == 'lines' else STUDIO_PAGE_S for p in pages]
@@ -905,7 +911,8 @@ def _studio(w, entries, now, why=None):
     page = pages[k]
     w._studio_now = (page, an['secs'][turn % len(an['secs'])] if page == 'lines' else None)
     ch = w.ch() or {}
-    names = {'top': _('CLASSIFICATION'), 'lines': _('WHERE IT\'S WON'), 'sectors': _('SECTORS'), 'stage': _('THE STAGE')}
+    names = {'top': _('CLASSIFICATION'), 'lines': _('WHERE IT\'S WON'), 'sectors': _('SECTORS'), 'stage': _('THE STAGE'),
+             'entry': _('ENTRY LIST'), 'session': _('STANDINGS')}
     tabs = row(*[box(txt(names[p], 14, 'bold', WHITE if p == page else SOFT,
                          sp=140), bg=RED if p == page else NAVY2, a=1.0 if p == page else NA, p=[16, 6, 16, 6],
                      pad=[0, 0, 4, 0]) for p in pages], sp(fill=1),
@@ -943,6 +950,8 @@ def _studio(w, entries, now, why=None):
                                           SOFT, j=2, va='c'), w=100)),
                              bg=NAVY2 if i % 2 else NAVY, a=NA, p=[20, 5, 20, 5]))
         foot = _('%d drivers on the board') % len(entries)
+    elif page in ('entry', 'session'):
+        lines, foot = _ranked_page(w, sv, page)
     elif page == 'lines':
         sec = an['secs'][turn % len(an['secs'])]
         lines, foot = _lines_page(w, an, sec, pos, lines_s)
@@ -971,6 +980,63 @@ def _studio(w, entries, now, why=None):
     return size(col(tabs, sp(h=6), head, *lines, size(box(None, bg=RED), h=3), bottom), w=STUDIO_W)
 
 
+RANKED_ROWS = 12
+STATUS_WORDS = {'running': 'ON THE ROAD', 'finished': 'FINISHED', 'dnf': 'DNF', 'dsq': 'DSQ', 'out': 'OUT',
+                'retired': 'DNF', 'waiting': 'WAITING'}
+
+
+def _ranked_page(w, v, page):
+    """RANKED TV's studio pages (the user, 1 Dec 2026: "entry list discussion"): the ENTRY LIST (every driver of the
+    session: flag, name, team, car, world rank, how they stand) or the session's STANDINGS (stages done, the total,
+    the gap) -> (lines, foot)."""
+    from .commentator import facts
+    st = list(v.get('standings') or ())
+    n = len((v.get('event') or {}).get('stages') or []) or 1
+    lines = []
+    if page == 'entry':
+        rank = lambda s: (facts.of(s.get('steamId')) or {}).get('rank') or 99999
+        st.sort(key=rank)                                        # (the best-ranked first: the favourites)
+        lines.append(box(row(size(kicker(_('world')), w=103), kicker(_('driver'), fill=1), size(kicker(_('car')), w=260),
+                             size(kicker(_('status'), j=2), w=170)), bg=NAVY, a=NA, p=[20, 8, 20, 6]))
+        for i, s in enumerate(st[:RANKED_ROWS]):
+            r = rank(s)
+            f = _flag(s.get('country'), 33, 22)
+            status = STATUS_WORDS.get(s.get('status') or '', (s.get('status') or '').upper())
+            lines.append(box(row(size(txt('#%d' % r if r < 99999 else '–', 18, 'bold', WHITE, va='c'), w=103),
+                                 f if f is not None else sp(33), sp(14),
+                                 txt(_fit(s.get('name') or '', 26), 20, 'bold', WHITE, va='c', fill=1),
+                                 size(txt(_fit(s.get('car') or '', 24), 15, 'semi', SOFT, va='c'), w=260),
+                                 size(txt(status, 14, 'bold', SOFT, j=2, va='c'), w=170)),
+                             bg=NAVY2 if i % 2 else NAVY, a=NA, p=[20, 6, 20, 6]))
+        foot = n_('%d driver in this session', '%d drivers in this session', len(st)) % len(st)
+        return lines, foot
+    done = [s for s in st if (s.get('done') or 0) > 0 and s.get('status') not in ('dnf', 'dsq')]
+    done.sort(key=lambda s: (-(s.get('done') or 0), s.get('totalMs') or 0))
+    lines.append(box(row(size(kicker(_('pos')), w=103), kicker(_('driver'), fill=1), size(kicker(_('stages'), j=2), w=110),
+                         size(kicker(_('time'), j=2), w=150), size(kicker(_('gap'), j=2), w=110)),
+                     bg=NAVY, a=NA, p=[20, 8, 20, 6]))
+    lead = done[0] if done else None
+    for i, s in enumerate(done[:RANKED_ROWS]):
+        f = _flag(s.get('country'), 33, 22)
+        same = lead and (s.get('done') or 0) == (lead.get('done') or 0)
+        gap = '' if i == 0 else (_gap_s((s.get('totalMs') or 0) - (lead.get('totalMs') or 0), 1) if same else
+                                 _('%d stage(s) behind') % ((lead.get('done') or 0) - (s.get('done') or 0)))
+        lines.append(box(row(size(box(txt('%d' % (i + 1), 18, 'bold', NAVY if i else WHITE, j=1), bg=WHITE if i else RED,
+                                      al='c', va='c'), w=38, h=32, va='c'), sp(65),
+                             f if f is not None else sp(33), sp(14),
+                             txt(_fit(s.get('name') or '', 26), 20, 'bold', WHITE, va='c', fill=1),
+                             size(txt('%d / %d' % (s.get('done') or 0, n), 18, 'bold', SOFT, j=2, va='c'), w=110),
+                             size(txt(fmt_ms(s.get('totalMs') or 0, 1), 20, 'bold', WHITE, j=2, va='c'), w=150),
+                             size(txt(gap, 16, 'semi', SOFT, j=2, va='c'), w=110)),
+                         bg=NAVY2 if i % 2 else NAVY, a=NA, p=[20, 5, 20, 5]))
+    out = [s for s in st if s.get('status') in ('dnf', 'dsq', 'out', 'retired')]
+    foot = (_('Out: %s') % ', '.join(s.get('name') or '?' for s in out[:6])) if out else \
+        _('The session\'s standings after each driver\'s stages.')
+    if not done:
+        lines.append(box(txt(_('No stage finished yet.'), 18, 'semi', SOFT), bg=NAVY, a=NA, p=[20, 10, 20, 10]))
+    return lines, foot
+
+
 def _tv_notice(n):
     """TV moving to the other daily (ig_tv.notice): MOVING TO DAILY · SS2, who is driving there, in how long."""
     if not n:
@@ -981,7 +1047,8 @@ def _tv_notice(n):
                             txt(_('NOBODY DRIVING HERE'), 15, 'bold', WHITE, sp=140, va='c'), sp(fill=1),
                             txt(when, 15, 'bold', WHITE, va='c')), bg=GREY, p=[20, 8, 20, 8]),
                     box(row(txt(_('MOVING TO'), 18, 'bold', SOFT, sp=140, va='c'), _slash(WHITE, 26, 3),
-                            txt(_('DAILY · SS%d') % n['to'], 34, 'bold', WHITE, va='c')), bg=RED, p=[20, 12, 20, 12]),
+                            txt((_('STAGE · SS%d') if n.get('ranked') else _('DAILY · SS%d')) % n['to'], 34, 'bold',
+                                WHITE, va='c')), bg=RED, p=[20, 12, 20, 12]),
                     box(txt(sub, 18, 'semi', WHITE), bg=NAVY, a=NA, p=[20, 10, 20, 10])), w=640)
 
 
@@ -1212,7 +1279,8 @@ def overlay(ig):
         log_line(a, w, fol, now, rows)
     except Exception:
         pass
-    mv = ig_tv.notice(a) if getattr(w, 'tv', False) else None
+    from . import ig_rtv
+    mv = (ig_tv.notice(a) or ig_rtv.notice(a)) if getattr(w, 'tv', False) else None
     move = _tv_notice(mv)
     if mv:
         _tell_screen(a, w, {'kind': 'move', 'slot': w.slot, 'to': mv['to'], 'driver': mv.get('name') or ''})
@@ -1308,6 +1376,8 @@ def start(ig, kind, slot, prefer=None, tv=False):
     the camera goes to the others (watch.py). prefer: the Steam id of the driver to follow first (WATCH's list). tv:
     TV's (ig_tv.py): the director picks the driver; else TV is over (another WATCH picked by hand)."""
     a = ig.app
+    from . import ig_rtv
+    ig_rtv.stop(a)                                # (a daily or a time trial watched: RANKED TV over)
     if not tv:
         from . import ig_tv
         ig_tv.stop(a)
@@ -1317,7 +1387,10 @@ def start(ig, kind, slot, prefer=None, tv=False):
     if not ch:
         return
     try:
-        setup = watch_setup(ch, ch['carId'], ch.get('weekend'))
+        setup = None
+        if tv and kind == 'daily':                # (TV: both dailies in one rally, NEXT STAGE moves between them)
+            setup = tv_setup(a, slot)
+        setup = setup or watch_setup(ch, ch['carId'], ch.get('weekend'))
     except (saveslot.SaveError, KeyError):
         return
 
@@ -1337,6 +1410,39 @@ def watch_setup(ch, car_id, rules=None):
     from . import ingamedrive
     stages = [dict(s, service=False) for s in ingamedrive.daily_stages(ch)]
     return ingamedrive.setup_of(stages, car_id, rules, tail=True)
+
+
+TV_STAGES = 6                     # TV's rally: the dailies' stages in turn, this many (moves before the menu is needed)
+
+
+def tv_setup(a, slot):
+    """TV's set-up (the user, 1 Dec 2026: "learn how to switch dailies without going back to the menu"): one Rally
+    Weekend of the day's dailies in turn, the one to watch first (SS1 = daily `slot`, SS2 = the other, SS3 = `slot`...),
+    so TV goes from one daily to the other with the game's own NEXT STAGE (ig_tv: retire, the results, NEXT STAGE),
+    never through the main menu. a.tv['plan'] = the slot of each stage. None: only one daily, or the game can't take
+    them in one rally (TV then sets each up from the menu, as before)."""
+    from . import ingamedrive
+    slots = sorted(s for s, d in (a.dailies or {}).items() if (d or {}).get('ch'))
+    if slot not in slots or len(slots) < 2:
+        return None
+    other = next(s for s in slots if s != slot)
+    plan = [slot if k % 2 == 0 else other for k in range(TV_STAGES)]
+    stages = []
+    for s in plan:
+        ch = a.dailies[s]['ch']
+        got = ingamedrive.daily_stages(ch)
+        if len(got) != 1:
+            return None                           # (a daily of several stages: not this way)
+        stages.append(dict(got[0], service=False))
+    ch0 = a.dailies[slot]['ch']
+    try:
+        setup = ingamedrive.setup_of(stages, ch0['carId'], ch0.get('weekend'), tail=True)
+    except Exception:
+        return None
+    t = getattr(a, 'tv', None)
+    if isinstance(t, dict):
+        t['plan'], t['stage'] = plan, 0
+    return setup
 
 
 def _go(ig, setup, ch, begin):
@@ -1434,11 +1540,84 @@ def ranked_board(a, held, no):
     held['board'] = {'entries': rows}
 
 
+def _ranked_x(a, key, no):
+    """A ranked session's stage no (1..) as a line of WATCH's list (event_held's), from its session view."""
+    v = (getattr(a, 'lr_data', None) or {}).get(key) or {}
+    ev = v.get('event') or {}
+    stages = ev.get('stages') or []
+    if not (1 <= no <= len(stages)):
+        return None
+    qs = v.get('queues') or []
+    sid = next((x.get('steamId') for x in (qs[no - 1] if no - 1 < len(qs) else []) if x.get('state') == 'driving'),
+               None)
+    name = a._lr_series_name(key[0]) if hasattr(a, '_lr_series_name') else key[0]
+    return {'eventId': v.get('eventId') or ev.get('id'), 'kind': 'live', 'stageNo': no, 'stage': stages[no - 1],
+            'cars': ev.get('cars') or [], 'car': ev.get('car'), 'event': '%s · %s' % (name, v.get('rally') or ''),
+            'league': name, 'steamId': sid, 'session': key}
+
+
+def _ranked_held(a, key, no):
+    x = _ranked_x(a, key, no)
+    held = event_held(x) if x else None
+    if held is not None:
+        from . import ig_rtv
+        held['ranked'] = {'series': key[0], 'special': ig_rtv.special(key[0]),
+                          'stages': len(((a.lr_data.get(key) or {}).get('event') or {}).get('stages') or [])}
+    return held
+
+
+def start_ranked(ig, key, no):
+    """RANKED TV's WATCH (ig_rtv.py): session `key`'s stages from no on set up as one rally (NEXT STAGE moves on: drive.lua
+    next_stage), WATCH on stage no as TV (the director, AUTO cameras, the studio's pages, the booth)."""
+    a = ig.app
+    from . import ingamedrive, saveslot
+    held = _ranked_held(a, key, no)
+    if held is None:
+        ig.say(_('WATCH'), [_("This stage can't be watched from here.")])
+        return
+    stages = []
+    n = held['ranked']['stages'] or no
+    for k in range(no, n + 1):
+        h = _ranked_held(a, key, k)
+        if h is None:
+            break
+        stages.append(dict(ingamedrive.daily_stages(h['ch'])[0], service=False))
+    ch = held['ch']
+    try:
+        setup = ingamedrive.setup_of(stages, ch['carId'], None, tail=True)
+    except (saveslot.SaveError, KeyError, ValueError):
+        try:
+            setup = watch_setup(ch, ch['carId'], None)        # (one stage, then: moves through the menu)
+        except (saveslot.SaveError, KeyError, ValueError):
+            ig.say(_('WATCH'), [_("This stage can't be watched from here.")])
+            return
+
+    def begin():
+        _as_tv(a, 'event', no, held)
+    _when_ready(ig, lambda: _go(ig, setup, ch, begin))
+
+
+def _as_tv(a, kind, no, held):
+    a.watch.start(kind, no, event=held)
+    w = a.watch
+    w.tv = True
+    w.auto_driver, w._auto_at = True, 0.0
+    w.graphics, w.cam = 'full', 0
+
+
+def rewatch_ranked(a, key, no):
+    """RANKED TV on stage no now, the game going there by NEXT STAGE (no set-up: the rally has it)."""
+    held = _ranked_held(a, key, no)
+    if held is not None:
+        _as_tv(a, 'event', no, held)
+
+
 def start_event(ig, x):
     """WATCH on an event's stage (a line of WATCH's list), following that driver first."""
     a = ig.app
-    from . import ig_tv
+    from . import ig_rtv, ig_tv
     ig_tv.stop(a)
+    ig_rtv.stop(a)
     from . import ingamedrive, saveslot
     held = event_held(x)
     if held is None:

@@ -116,16 +116,18 @@ class WatchLive(unittest.TestCase):
         ig.ask = lambda t, lines, label, fn, safe=False, **k: asked.append((lines, fn, safe))
         # (a stage still to drive: WATCH all the same once asked, the question on CANCEL first; 28 Nov 2026)
         self.assertIn('live.watch:rally2|%d|2' % RUNNING[1], ids(ig_ranked.page(ig)))
-        with mock.patch.object(ig_watch, 'start_event') as go:
+        from acr_daily import ig_rtv
+        with mock.patch.object(ig_rtv, 'start') as go:     # (RANKED TV: the session from that stage on, 1 Dec 2026)
             ig_ranked.click(ig, 'watch', 'rally2|%d|2' % RUNNING[1])
             go.assert_not_called()
             self.assertEqual(len(asked), 1)
             self.assertTrue(asked[0][2])
             self.assertIn('DNF', ' '.join(asked[0][0]))
             asked[0][1]()                                  # (WATCH ANYWAY)
-            self.assertEqual(go.call_args[0][1]['stageNo'], 2)
+            self.assertEqual(go.call_args[0][1:], (RUNNING, 2))
             ig_ranked.click(ig, 'watch', 'rally2|%d|1' % RUNNING[1])
-        x = go.call_args[0][1]
+            self.assertEqual(go.call_args[0][1:], (RUNNING, 1))
+        x = ig_watch._ranked_x(a, RUNNING, 1)
         self.assertEqual([x['eventId'], x['kind'], x['stageNo'], x['stage']['stageId'], x['steamId'], x['session']],
                          [77, 'live', 1, 'MC1', '3', RUNNING])       # (following the car on it: Cat)
         held = ig_watch.event_held(x)

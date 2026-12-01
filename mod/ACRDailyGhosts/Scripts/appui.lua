@@ -1488,6 +1488,12 @@ function M.tick(t)
             local ok, e = pcall(drive.to_menu)
             if not ok then print("[ACRDailyApp] menu: " .. tostring(e) .. "\n") end
         end
+        -- "nextstage": the stage ended and NEXT STAGE pressed, the game straight on to the rally's next stage (TV's move
+        -- between the dailies, a ranked event's next stage: drive.next_stage)
+        if not first and cmd["do"] == "nextstage" and drive and drive.next_stage then
+            local ok, e = pcall(drive.next_stage)
+            if not ok then print("[ACRDailyApp] nextstage: " .. tostring(e) .. "\n") end
+        end
         -- "readsetup" / "putsetup": the car's setup read from the game, or a shared one put on it (SETUPS: drive.lua
         -- read_setup / put_setup, the answer in ingame-carsetup.json)
         if not first and cmd["do"] == "readsetup" and drive and drive.read_setup then

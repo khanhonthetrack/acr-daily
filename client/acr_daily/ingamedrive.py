@@ -176,6 +176,40 @@ def can_resume(app):
         return False
 
 
+WATCH_RALLY = 'watch-rally.json'     # the stages of the last set-up WATCH made (a set-up of the player's: none)
+
+
+def note_setup(setup, watching, path=None):
+    """A set-up sent to the game: WATCH's (TV's several stages in one rally, the stages retired one by one: left "in
+    progress" in the save, it was taken for the player's own rally, WATCH ANYWAY asked each time and DRIVE would have
+    set it aside, 1 Dec 2026) remembered by its stages; the player's own forgets it."""
+    import json
+    import os
+    from . import settings
+    path = path or os.path.join(settings.DIR, WATCH_RALLY)
+    try:
+        if watching:
+            with open(path, 'w', encoding='utf-8') as f:
+                json.dump([s.get('track') for s in setup.get('stages') or ()], f)
+        elif os.path.exists(path):
+            os.remove(path)
+    except (OSError, AttributeError, TypeError):
+        pass
+
+
+def watch_rally(p, path=None):
+    """Is the rally in progress (rallyweekend.progress) the one WATCH set up last? Its stages, in order."""
+    import json
+    import os
+    from . import settings
+    try:
+        with open(path or os.path.join(settings.DIR, WATCH_RALLY), encoding='utf-8') as f:
+            mine = json.load(f)
+    except (OSError, ValueError):
+        return False
+    return isinstance(mine, list) and bool(mine) and mine == [s.get('stage') for s in p.get('stages') or ()]
+
+
 def rally_in_progress():
     """A Rally Weekend of the player's in progress in the game's save with something to keep: some of its stages
     finished, some still to drive (the game writes its state after each stage; the game's own IsRallyInProgress says
@@ -191,6 +225,8 @@ def rally_in_progress():
         if not rallyweekend.has_weekend(b) or not rallyweekend.read_weekend(b)['in_progress']:
             return False
         p = rallyweekend.progress(b)
+        if p is not None and watch_rally(p):
+            return False                    # (WATCH's / TV's own rally: nothing of the player's in it)
         # (every stage done: a one-stage daily's rally left "in progress" when its results screen was left by MAIN
         # MENU, 21 Nov 2026: nothing left in it to drive either)
         return p is None or 0 < p['done'] < len(p['stages'])

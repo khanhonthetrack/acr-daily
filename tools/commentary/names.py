@@ -54,6 +54,9 @@ KINDS = {
     'interview': ['Our reporter has just spoken to {n}!', 'Down at the stage, Jimmie has caught up with {n}!',
                   "Jimmie's been chatting with {n}!", 'Jimmie grabbed a word with {n}!',
                   'Down at the stage, Jimmie is with {n}!'],
+    # RANKED TV's winner of a session (ig_rtv, commentator.Booth._ranked)
+    'winner': ['And the winner of the session is {n}!', '{n} takes the session!', '{n} wins it! What a session!',
+               'The session goes to {n}!', 'Congratulations, {n}! Session winner!'],
     # Ava's (the analyst) while they drive, and after their finish
     'cdrive': ['{n} is making this look easy.', 'I like what I\'m seeing from {n}.', 'Very clean so far from {n}.',
                '{n} is reading the road really well.', 'Watch the hands on {n}. So calm.', '{n} is carrying great speed.',
@@ -68,7 +71,7 @@ KINDS = {
             'Thanks, David! I\'ve just been speaking to {n}!'],
 }
 KIND_VOICE = {'cdrive': 'colour', 'cfinish': 'colour', 'rep': 'reporter'}
-VARIANTS = {'top': 2, 'interview': 2, 'cfinish': 2}      # (the rest: 4 each)
+VARIANTS = {'top': 2, 'interview': 2, 'cfinish': 2, 'winner': 2}      # (the rest: 4 each)
 VARIANTS_N = 4
 # the other languages' lines (record.LANG_VOICES); a name is never "he" or "she" (the lines fit anyone)
 KINDS_BY = {'en': KINDS, 'fr': {

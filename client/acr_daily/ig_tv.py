@@ -6,9 +6,12 @@ automated").
 TV picks the daily with the most drivers on its stage now (the server's live lists: only runs that count, index.js
 countingRun), WATCHes it with the director choosing the driver (watch.auto_driver) and the cameras (AUTO), and while
 nobody drives there for EMPTY_S and someone does on the other daily: MOVING TO DAILY · SS2 over the broadcast for
-NOTICE_S, the game back to its main menu (the mod's 'menu', as CODRIVER's), then that daily's stage set up as WATCH's.
+NOTICE_S, then the game's own NEXT STAGE: TV's rally is the dailies' stages in turn (ig_watch.tv_setup), the mod ends
+the stage and presses NEXT STAGE (cmd 'nextstage', drive.lua), never the main menu (the user, 1 Dec 2026). Its stages
+used up (TV_STAGES), or one daily only: the game back to its main menu and that daily's stage set up as before.
 Nobody on any daily: it stays, the studio's pages in turn (ig_watch._studio: the classification, the leaders' lines,
 the stage). Leaving the stage by hand ends TV."""
+import os
 import time
 
 from .i18n import _
@@ -19,6 +22,7 @@ LEAVE_MAX_S = 90.0          # the game not back in its menu this long after 'men
 DELAY_S = 8.0               # back in the menu: this long before WATCH's set-up (the menu settled)
 RETRY_S = 10.0              # a set-up the game refused ("not in its main menu": the menu not ready yet, seen in the game
 SETUP_TRIES = 5             # 29 Nov 2026 3 s after it came back): asked again this often, this many times
+ASK_S = 120.0               # TV started, WATCH not on yet (its WATCH ANYWAY question open): TV waits this long
 
 
 def state(a):
@@ -62,7 +66,7 @@ def start(ig):
     if slot is None:
         ig.say(_('TV'), [_('No daily today to watch.')])
         return
-    a.tv = {'on': True, 'slot': slot, 'empty_at': None, 'move': None}
+    a.tv = {'on': True, 'slot': slot, 'empty_at': None, 'move': None, 'asked': time.monotonic()}
     _watch(ig, slot)
     a.tv.pop('setup', None)                  # (by hand: a refusal is said, not asked again)
 
@@ -110,6 +114,7 @@ def tick(ig, now=None):
     """Every step of the in-game pages (ingameapp.step): the watched daily empty -> the other; a move carried on."""
     a = ig.app
     t = state(a)
+    _dev_log(a, t)
     if not t.get('on'):
         return
     now = time.monotonic() if now is None else now
@@ -121,14 +126,19 @@ def tick(ig, now=None):
         _move_on(ig, t, mv, now)
         return
     if w is None or not w.on:
+        if t.get('asked') and now - t['asked'] < ASK_S:
+            return                               # (WATCH ANYWAY? still asked: WATCH not on yet, 1 Dec 2026)
         if _setup_again(ig, t, now):
             return
         t['on'] = False                          # (WATCH left by hand: TV over)
         return
+    t.pop('asked', None)
     if getattr(w, 'on_stage', False):
         t.pop('setup', None)                     # (on the stage: set up)
     if w.kind != 'daily' or w.slot != t['slot']:
         t['on'] = False                          # (something else watched now)
+        return
+    if _dev_move(t, now):
         return
     if _someone_here(a, w, t['slot'], now):
         t['empty_at'] = None
@@ -163,18 +173,26 @@ def _move_on(ig, t, mv, now):
     a = ig.app
     if mv['phase'] == 'notice':
         w = getattr(a, 'watch', None)
-        if w is not None and w.on and _someone_here(a, w, t['slot'], now):
+        forced = mv.get('dev')
+        if not forced and w is not None and w.on and _someone_here(a, w, t['slot'], now):
             t['move'], t['empty_at'] = None, None   # (drivers here after all, a start meanwhile: stay)
             return
         if now - mv['at'] < NOTICE_S or _talking(now):
             return                               # (the notice held while the commentator says where we go)
-        if not driving(a, mv['to']):             # (gone meanwhile: stay)
+        if not forced and not driving(a, mv['to']):  # (gone meanwhile: stay)
             t['move'], t['empty_at'] = None, now
             return
         mv['phase'], mv['at'] = 'leaving', now
         cmd = getattr(ig, 'cmd', None)
         if _in_menus(a):
             mv['phase'] = 'menu'
+        elif _next_is(t, mv['to']) and isinstance(cmd, dict):
+            # (TV's rally has that daily next: the game's own NEXT STAGE, never the main menu: the user, 1 Dec 2026,
+            # "learn how to switch dailies without going back to the menu"; drive.lua next_stage)
+            ig.cmd = {'n': cmd['n'] + 1, 'do': 'nextstage'}
+            t['stage'] += 1
+            t['slot'], t['move'], t['empty_at'] = mv['to'], None, None
+            _rewatch(a, mv['to'])
         elif isinstance(cmd, dict):
             ig.cmd = {'n': cmd['n'] + 1, 'do': 'menu'}
         return
@@ -190,6 +208,54 @@ def _move_on(ig, t, mv, now):
         t['slot'], t['move'], t['empty_at'] = to, None, None
         t.pop('setup', None)
         _watch(ig, to, now)
+
+
+_dev_at = [0.0]
+
+
+def _dev_log(a, t):
+    """Testing: TV's state in the commentary log (ACR_DAILY_COMMENTARY_LOG) every 10 s."""
+    from . import commentator
+    if not commentator.DEBUG_LOG or time.monotonic() - _dev_at[0] < 10:
+        return
+    _dev_at[0] = time.monotonic()
+    w = getattr(a, 'watch', None)
+    commentator.debug_log('  ~ tv on=%s slot=%s plan=%s stage=%s move=%s empty_at=%s | watch on=%s kind=%s slot=%s' % (
+        t.get('on'), t.get('slot'), t.get('plan'), t.get('stage'), t.get('move'), t.get('empty_at'),
+        getattr(w, 'on', None), getattr(w, 'kind', None), getattr(w, 'slot', None)))
+
+
+def _dev_move(t, now):
+    """Testing only: %APPDATA%\\ACR Daily\\tv-next.on (next to app-dev.on) moves TV to its rally's next daily now,
+    drivers or not, then is deleted (the move by NEXT STAGE tried without waiting for someone on the other daily)."""
+    from . import settings
+    f = os.path.join(settings.DIR, 'tv-next.on')
+    if not (os.path.exists(f) and os.path.exists(os.path.join(settings.DIR, 'app-dev.on'))):
+        return False
+    try:
+        os.remove(f)
+    except OSError:
+        return False
+    plan, k = t.get('plan') or [], t.get('stage') or 0
+    if k + 1 >= len(plan):
+        return False
+    t['move'] = {'to': plan[k + 1], 'at': now, 'phase': 'notice', 'name': '', 'dev': True}
+    return True
+
+
+def _next_is(t, slot):
+    """TV's rally (ig_watch.tv_setup: the dailies' stages in turn) has daily `slot` as its next stage."""
+    plan, k = t.get('plan'), t.get('stage')
+    return bool(plan) and k is not None and k + 1 < len(plan) and plan[k + 1] == slot
+
+
+def _rewatch(a, slot):
+    """WATCH on daily `slot` now, the game going to its stage by NEXT STAGE (no set-up: TV's rally has it), TV's way."""
+    w = a.watch
+    w.start('daily', slot)
+    w.tv = True
+    w.auto_driver, w._auto_at = True, 0.0
+    w.graphics, w.cam = 'full', 0
 
 
 def _talking(now):

@@ -611,6 +611,47 @@ function D.to_menu()
     return true
 end
 
+-- NEXT STAGE from WATCH, never through the main menu (the user, 1 Dec 2026: "learn how to switch dailies without going
+-- back to the menu"; TV's rally is the dailies' stages in turn, the app's ig_watch.tv_setup). Probed in the game 1 Dec
+-- 2026, 3 stages in a row: the flow "EndSession" (what the pause menu's RETIRE sends, without its question) ends the
+-- stage, the game goes Results -> SaveSessionData -> ResultsHub in ~3.5 s, the player's DNF on it (WATCH: nothing of
+-- theirs counts); then the results screen's NEXT STAGE, the one visible WB_ConfirmationButton_C, pressed with
+-- HandleButtonClicked: RequestNextRace -> NextRace -> the next stage loads, start line ~25 s later. Not the flow
+-- RequestNextRace sent alone: that broke the game's UI (27 Nov 2026). The app's cmd "nextstage".
+local next_job = nil
+local NEXT_GIVE_UP_S = 30
+
+function D.next_stage()
+    if in_main_menu() or next_job then return false end
+    local flow = live("PlayerFlowComponent")
+    if not flow then error("no PlayerFlowComponent") end
+    flow:ServerExecuteFlow(FName("FSM.Flow.EndSession"))
+    next_job = {at = os.clock(), look = os.clock() + 2.5}
+    log("next stage: the stage ended (EndSession)")
+    return true
+end
+
+local function next_tick()
+    if not next_job then return end
+    local now = os.clock()
+    if now - next_job.at > NEXT_GIVE_UP_S then
+        log("next stage: no results screen to press NEXT STAGE on: given up")
+        next_job = nil
+        return
+    end
+    if now < next_job.look then return end
+    next_job.look = now + 0.5                  -- (looked for twice a second, not every frame)
+    for _, b in ipairs(FindAllOf("WB_ConfirmationButton_C") or {}) do
+        local okv, vis = pcall(function() return b:IsVisible() end)
+        if okv and vis then
+            b:HandleButtonClicked()
+            log("next stage: NEXT STAGE pressed")
+            next_job = nil
+            return
+        end
+    end
+end
+
 -- The game's list of the player's own liveries read again from Documents\My Games\acr\Liveries: one installed while it
 -- runs is there at once, no restart (probed 21 Nov 2026: LiveryCustomizationSubsystem:OnDbInited, then the new
 -- folder's "usergen_<name>" took on the car; without it, nothing).
@@ -1277,6 +1318,11 @@ function D.tick(t)
     if not okd then
         log("damage: %s", tostring(ed))
         car_damage = nil
+    end
+    local okn, en = pcall(next_tick)
+    if not okn then
+        log("next stage: %s", tostring(en))
+        next_job = nil
     end
     if not job then return end
     if job.wait > 0 then

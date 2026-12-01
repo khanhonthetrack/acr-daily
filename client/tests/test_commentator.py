@@ -844,8 +844,10 @@ class Goodbye(unittest.TestCase):
         self.b.today = lambda: PLAIN_DAY
         self.addCleanup(setattr, cm, '_booth', None)
         cm._booth = self.b
-        self.w = SimpleNamespace(on=True, kind='daily', slot=1, since=1.0, tv=False, copilot=lambda: False,
-                                 replay=None)
+        self.w = SimpleNamespace(on=True, kind='daily', slot=1, since=1.0, tv=True, copilot=lambda: False,
+                                 replay=None, drivers=lambda: [], rows=lambda now: [], held=lambda: {},
+                                 ch=lambda: {}, followed=lambda: None, where=lambda d, now=None: {},
+                                 target=None)                     # (TV: the only WATCH with commentary)
         self.app = SimpleNamespace(s={}, watch=self.w, _on_stage=lambda: True,
                                    _pulse=lambda: SimpleNamespace(alive=lambda: True, _mode='weekend'))
         self.menus = False

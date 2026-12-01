@@ -368,6 +368,12 @@ class InGameApp:
         except Exception as e:
             from . import waiting
             waiting.note('TV: %r' % (e,))
+        try:                                         # (RANKED TV: a ranked session watched on its own, ig_rtv.py)
+            from . import ig_rtv
+            ig_rtv.tick(self)
+        except Exception as e:
+            from . import waiting
+            waiting.note('RANKED TV: %r' % (e,))
         try:                                         # (WATCH's commentators: commentator.py)
             from . import commentator
             commentator.tick(self)
@@ -586,10 +592,13 @@ class InGameApp:
         self.drives.send(n, on_ok, on_fail)
         self.cmd = {'n': n, 'do': 'drive', 'setup': setup}
         w = getattr(self.app, 'watch', None)
-        if w is not None and w.on:
+        watching = w is not None and w.on
+        if watching:
             # (WATCH's stage: never one that counts, the mod not marking it ours; the app restarted while watching
             # forgot it was WATCH and called the start line's run one that counts, 22 Nov 2026)
             self.cmd['watch'] = True
+        from . import ingamedrive
+        ingamedrive.note_setup(setup, watching)
 
     def switch_tab(self, d):
         """The tab before (d -1) / after (+1) the one on screen: the game's tab keys and buttons (ingamenav.py)."""

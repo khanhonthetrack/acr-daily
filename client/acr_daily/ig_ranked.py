@@ -381,13 +381,10 @@ def start_watch(ig, key, no, sure=False):
                             _('Leave WATCH (Esc, then back to the menu) before your turn.')],
                _('WATCH ANYWAY'), lambda: start_watch(ig, key, no, sure=True), safe=True)
         return
-    from . import ig_watch
-    sid = next((x.get('steamId') for x in ((v.get('queues') or [])[no - 1] if no - 1 < len(v.get('queues') or []) else [])
-                if x.get('state') == 'driving'), None)
-    ig_watch.start_event(ig, {'eventId': v.get('eventId') or ev.get('id'), 'kind': 'live', 'stageNo': no, 'stage': stages[no - 1],
-                              'cars': ev.get('cars') or [], 'car': ev.get('car'), 'event': '%s · %s' % (
-                                  a._lr_series_name(key[0]), v.get('rally') or ''), 'league': a._lr_series_name(key[0]),
-                              'steamId': sid, 'session': key})
+    # (a full TV of the session: its stages in turn, the entry list, its conclusion: the user, 1 Dec 2026, "when people
+    # click watch on ranked i want a full tv mode for ranked", ig_rtv.py)
+    from . import ig_rtv
+    ig_rtv.start(ig, key, no)
 
 
 # ---- my session

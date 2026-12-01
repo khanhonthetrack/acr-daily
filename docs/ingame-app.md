@@ -263,6 +263,17 @@ set-up identical to a daily counted (the save was checked, not who made it).
   main menu is disabled while the pages are open (its hidden buttons took the wheel's presses); on a stage the app
   sends no page (85 KB a tick decoded on the game thread).
 - dev: with app-dev.on, %APPDATA%\ACR Daily\probe.lua is run once by appui (then deleted).
+- Moving between stages without the main menu (tried in the game 1 Dec 2026): TV sets up one Rally Weekend of
+  several stages (daily TV: the two dailies' stages in turn, ig_watch.tv_setup; RANKED TV: the session's stages from
+  the watched one on, ig_watch.start_ranked). A move = cmd `nextstage`: drive.lua sends the flow FSM.Flow.EndSession
+  (the pause menu's RETIRE: a DNF of a WATCH stage, which counts for nothing), then presses the results screen's
+  visible WB_ConfirmationButton_C (NEXT STAGE), and the game loads the next stage (about 25-35 s). Never the
+  RequestNextRace flow directly. The rally's stages are remembered (watch-rally.json): that rally left "in progress"
+  in the save is never taken for the player's own (no WATCH ANYWAY, DRIVE doesn't set it aside). dev: tv-next.on next
+  to app-dev.on moves daily TV to its next stage at once.
+- RANKED TV (ig_rtv.py): WATCH LIVE on RANKED starts it; the four series are ranked, any other a "special event";
+  every entrant with a time or out: the session concluded once (the booth: ranked_over ... ranked_thanks).
+  Commentary is only on TV: the dailies' and RANKED's.
 ## Next
 
 1. A game pad tried for real (A / D-pad through the game's UI navigation, B by XInput).
