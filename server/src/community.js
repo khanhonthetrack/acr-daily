@@ -315,8 +315,8 @@ export const COMMUNITY = [
         name: 'Lousã',
         subtitle: 'Hattori Rally · 6.7 km · gravel · Portugal',
         description: 'A Rally de Portugal gravel stage in the Serra da Lousã, made from Portugal\'s lidar terrain. '
-          + 'Hattori Rally\'s installer is free on his Patreon: INSTALL opens his post, download the zip there and '
-          + 'the app does the rest. Built on your PC from your own copy of the game: about 10 minutes, and about '
+          + 'Hattori Rally\'s installer is free on his Patreon: INSTALL downloads it from there and the app does the '
+          + 'rest. Built on your PC from your own copy of the game: about 10 minutes, and about '
           + '20 GB free on the game\'s drive while it builds.',
         author: 'Hattori Rally',
         location: 'Portugal',
@@ -337,7 +337,8 @@ export const COMMUNITY = [
           + 'host level, trees, rocks, road and ground are the game\'s own, from your copy of it. Full list: CREDITS.md '
           + 'in the download.',
         // its author's own page for it: a link on its card
-        // (its zip comes from there too: the manifest's zip `page`, the post with his installer; v0.3 from 29 Nov 2026)
+        // (its zip comes from there too: the manifest's zip `url`, Patreon's own link to the file in his v0.3 post
+        // (29 Nov 2026), downloaded by the app; `page`, the post, if that link stops working)
         support: { name: 'Patreon', url: 'https://www.patreon.com/FilipeFerreira/posts/lousa-v0-3-176730019' },
       },
       ...OXMOD_ITEMS,
