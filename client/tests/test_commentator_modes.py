@@ -197,6 +197,38 @@ class Modes(unittest.TestCase):
             self.run_for(10)
         self.assertIn('tv_move', self.events)
 
+    def test_tv_replay_over_is_not_a_lost_car(self):
+        """In game (1 Dec 2026) 'retired' ("We've lost that car") followed every TV replay: the replay's car gone, the live
+        one seen again. Back from the clip, the booth sees the live car afresh."""
+        from acr_daily import tvshow
+        self.app.dailies = {1: dict(held_of(stage_ch()), live=[])}
+        src = live_driver(self.clock)
+        self.cars.append(src)
+        self.app.watch.start('daily', 1)
+        self.app.watch.tv = True
+        self.app.tv = {'on': True, 'slot': 1, 'empty_at': None, 'move': None}
+        ending = []
+        real_tick = tvshow.director.tick
+
+        def tick(w, b, now):                               # (the clip ends inside director.tick, after the view was taken)
+            if ending:
+                ending.clear()
+                w.replay = None
+            real_tick(w, b, now)
+        with mock.patch.object(ig_tv, 'tick', lambda ig, now=None: None), \
+                mock.patch.object(tvshow.director, 'tick', tick):
+            self.run_for(60)
+            for _k in range(3):
+                clip = tvshow.clip_driver(src, 20000, 30000, 1.0)
+                self.assertIsNotNone(clip)
+                self.app.watch.replay = clip
+                self.run_for(8)
+                n = len(self.events)
+                ending.append(1)
+                self.run_for(12)
+                bad = [e for e in self.events[n:] if e in ('retired', 'switch_car', 'stop', 'impact', 'reset')]
+                self.assertEqual(bad, [], self.events[n:])
+
     def test_the_studio_with_nobody_on_the_stage(self):
         self.app.dailies[1] = held_of(stage_ch())
         self.app.watch.start('daily', 1)

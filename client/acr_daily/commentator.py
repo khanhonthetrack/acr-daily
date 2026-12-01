@@ -1530,8 +1530,18 @@ def tick(ig, now=None):
         reporter.tick(a, w, b, now)
     if r is not None and getattr(r, 'tv_clip', False):   # (a TV replay on: its own lines, said as it plays)
         b.replay = True
+        b._clip_on = True
         b.step(now, o['volume'])
         return
+    if getattr(b, '_clip_on', False):                    # (back from TV's replay, ended inside director.tick above: the
+        b._clip_on = False                               # view taken before it still showed the clip's car, whose
+        view = view_of(w, now)                           # going was called "we've lost that car"; in game, 1 Dec 2026.
+        for c in b.spotter.cars.values():                # The live car's motion starts afresh (a jump back to now is not
+            c['hist'].clear()                            # a crash); what was told stays told: no second "final km")
+            c['stop'] = None
+            for k in ('gaps', 'kmh', 'vy'):
+                c[k].clear()
+        b.pending = [p for p in b.pending if p['event'] not in ('retired', 'switch_car')]
     b.replay = r is not None
     if r is not None and not _replay_plays(b, r, now):
         return
