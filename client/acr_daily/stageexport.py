@@ -216,8 +216,10 @@ def zip_has_tool(path):
 def find_tool_zip(places=None):
     """The zip Sando's tool came in, left where downloads go (Downloads, Desktop, Documents and the folders right
     in them), the newest first and checked to have the tool in it; None without one."""
-    home = os.path.expanduser('~')
-    roots = places if places is not None else [(os.path.join(home, n), 2) for n in ('Downloads', 'Desktop', 'Documents')]
+    if places is None:
+        from .community import download_places
+        places = download_places()
+    roots = places
     found = []
     for root, depth in roots:
         stack = [(root, 0)]

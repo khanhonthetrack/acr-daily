@@ -571,6 +571,31 @@ class TestKit(Base):
             self.assertEqual(cm.download(man), got)
         cm.install(self.game, man, got)
         self.assertTrue(os.path.isfile(got))                                   # (the player's own download: left alone)
+        os.remove(got)                                         # (Chrome/Edge before Keep: not named .zip)
+        held = os.path.join(downloads, 'Unconfirmed 381022.crdownload')
+        with open(held, 'wb') as f:
+            f.write(zb)
+        self.assertEqual(cm.find_page_download(man, places), held)
+
+    def test_download_places_follow_moved_folders_and_browsers(self):
+        """Downloads moved to another drive (Windows' own setting) or set in a browser: looked in too, each once."""
+        moved, chrome_dl, ff_dl = (os.path.join(self.tmp, n) for n in ('D-Downloads', 'ChromeDL', 'Firefox DL'))
+        local, roaming = os.path.join(self.tmp, 'local'), os.path.join(self.tmp, 'roaming')
+        for d in (moved, chrome_dl, ff_dl):
+            os.makedirs(d)
+        pref = os.path.join(local, 'Google', 'Chrome', 'User Data', 'Default')
+        os.makedirs(pref)
+        with open(os.path.join(pref, 'Preferences'), 'w', encoding='utf-8') as f:
+            json.dump({'download': {'default_directory': chrome_dl}}, f)
+        prof = os.path.join(roaming, 'Mozilla', 'Firefox', 'Profiles', 'abc.default')
+        os.makedirs(prof)
+        with open(os.path.join(prof, 'prefs.js'), 'w', encoding='utf-8') as f:
+            f.write('user_pref("browser.download.dir", %s);\n' % json.dumps(ff_dl))
+        with mock.patch.dict(os.environ, {'LOCALAPPDATA': local, 'APPDATA': roaming}), \
+                mock.patch.object(cm, '_shell_folders', return_value=[moved, moved + os.sep]):
+            got = [d for d, _n in cm.download_places()]
+        for d in (moved, chrome_dl, ff_dl):
+            self.assertEqual(sum(os.path.normcase(os.path.normpath(g)) == os.path.normcase(d) for g in got), 1)
 
     def test_a_kit_needs_no_sums_other_packages_do(self):
         bad = dict(self.man, kit=None)

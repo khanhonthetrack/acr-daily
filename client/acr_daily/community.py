@@ -286,13 +286,79 @@ def manifest(item, timeout=30):
     return m
 
 
+_SHELL_FOLDERS = ('{374DE290-123F-4565-9164-39C4925E467B}', 'Desktop', 'Personal')   # Downloads, Desktop, Documents
+
+
+def _shell_folders():
+    """Where Windows keeps this player's Downloads, Desktop and Documents: moved to another drive or into OneDrive,
+    they are no longer under the home folder."""
+    out = []
+    try:
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER,
+                            r'Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders') as k:
+            for name in _SHELL_FOLDERS:
+                try:
+                    out.append(os.path.expandvars(winreg.QueryValueEx(k, name)[0]))
+                except OSError:
+                    pass
+    except (ImportError, OSError):
+        pass
+    return out
+
+
+def _browser_folders():
+    """The download folders set in the browsers (Chrome, Edge, Brave, Opera, Vivaldi, Firefox): a player may send
+    downloads anywhere."""
+    out = []
+    local, roaming = os.environ.get('LOCALAPPDATA') or '', os.environ.get('APPDATA') or ''
+    prefs = [os.path.join(local, p, 'User Data', 'Default', 'Preferences')
+             for p in (r'Google\Chrome', r'Microsoft\Edge', r'BraveSoftware\Brave-Browser', 'Vivaldi')]
+    prefs += [os.path.join(roaming, r'Opera Software\Opera Stable', 'Preferences'),
+              os.path.join(roaming, r'Opera Software\Opera GX Stable', 'Preferences')]
+    for p in prefs:
+        try:
+            with open(p, encoding='utf-8') as f:
+                d = (json.load(f).get('download') or {}).get('default_directory')
+            if isinstance(d, str) and d:
+                out.append(d)
+        except (OSError, ValueError, AttributeError):
+            pass
+    try:
+        ff = os.path.join(roaming, r'Mozilla\Firefox\Profiles')
+        for prof in os.listdir(ff):
+            try:
+                with open(os.path.join(ff, prof, 'prefs.js'), encoding='utf-8', errors='replace') as f:
+                    m = re.search(r'user_pref\("browser\.download\.dir",\s*"((?:[^"\\]|\\.)*)"\)', f.read())
+                if m:
+                    out.append(json.loads('"%s"' % m.group(1)))
+            except (OSError, ValueError):
+                pass
+    except OSError:
+        pass
+    return out
+
+
+def download_places(depth=2):
+    """Where a browser leaves a download: the home folder's Downloads, Desktop and Documents, the same folders where
+    Windows says they are (moved, OneDrive), and each browser's own download folder; each once. -> [(folder, depth)]"""
+    home = os.path.expanduser('~')
+    seen, out = set(), []
+    for d in [os.path.join(home, n) for n in ('Downloads', 'Desktop', 'Documents')] + _shell_folders() + _browser_folders():
+        key = os.path.normcase(os.path.normpath(d))
+        if key not in seen and os.path.isdir(d):
+            seen.add(key)
+            out.append((d, depth))
+    return out
+
+
 def find_page_download(man, places=None):
     """A zip downloaded by the player from its page (manifest zip 'page': a host only a browser downloads from, as
-    file.kiwi): where downloads go (Downloads, Desktop, Documents and the folders right in them), a .zip of exactly its
-    size and SHA-256, whatever the browser named it. -> its path, or None."""
+    file.kiwi): where downloads go (download_places: Downloads, Desktop, Documents, the browsers' download folders and
+    the folders right in them), a file of exactly its size and SHA-256, whatever the browser named it (also a download
+    Chrome or Edge keeps as 'Unconfirmed 123.crdownload' until the player says Keep). -> its path, or None."""
     size, want = int(man['zip'].get('size') or 0), man['zip']['sha256'].lower()
-    home = os.path.expanduser('~')
-    roots = places if places is not None else [(os.path.join(home, n), 2) for n in ('Downloads', 'Desktop', 'Documents')]
+    roots = places if places is not None else download_places()
     for root, depth in roots:
         stack = [(root, 0)]
         while stack:
@@ -300,9 +366,12 @@ def find_page_download(man, places=None):
             try:
                 with os.scandir(d) as it:
                     for e in it:
-                        if e.is_file() and e.name.lower().endswith('.zip') and (not size or e.stat().st_size == size):
-                            if _file_sha(e.path) == want:
-                                return e.path
+                        if e.is_file() and (e.stat().st_size == size if size else e.name.lower().endswith('.zip')):
+                            try:
+                                if _file_sha(e.path) == want:
+                                    return e.path
+                            except OSError:                 # (still held: the browser, or a virus check)
+                                pass
                         elif e.is_dir(follow_symlinks=False) and n < depth - 1 and not e.name.startswith('.'):
                             stack.append((e.path, n + 1))
             except OSError:
