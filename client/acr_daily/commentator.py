@@ -78,6 +78,7 @@ NAME_FINISH = 0.85                # a finish called with the driver's name first
 QUIET_CAR = (('filler_drive', 0.32), ('colour_chat', 0.25), ('funny_drive', 0.13), ('colour_funny', 0.15),
              ('carx', 0.08), ('colour_fact', 0.07),         # (carx: the followed car's own story)
              ('colour_ask', 0.05))                           # (Sonia asking Davis how this run ends)
+CARX_GAP_S, CARX_FRESH_S = 300.0, 1800.0   # a car's own story: this far apart; skipped once all were heard this lately
 QUIET_STUDIO = (('colour_studio', 0.45), ('colour_chat', 0.2), ('colour_funny', 0.2), ('colour_fact', 0.15))
 CUTS = 8                          # an event this important cuts short a line under FILLER_MAX
 FILLER_MAX = 3
@@ -431,6 +432,21 @@ def split_event(gap_ms):
     return 'split_down_huge'
 
 
+GLOOMY_SPLITS = ('split_down_big', 'split_down_huge')       # (their lines give the run up)
+GOOD_PACE = ('pace_p1', 'pace_podium', 'pace_top5')
+
+
+def split_follow(ev):
+    """The analyst's word after a split: good after the fastest / a close one, bad after a deficit, none after a
+    small one. Never a finish line mid-stage (it was: "That split is miles off." -> "They'll be happy with that, I
+    reckon.", 30 Nov 2026 live)."""
+    if ev.startswith('split_fastest') or ev == 'split_close':
+        return 'colour_good'
+    if ev in ('split_down_med', 'split_down_big', 'split_down_huge'):
+        return 'colour_bad'
+    return None
+
+
 def pace_event(place):
     if not place:
         return None
@@ -695,6 +711,12 @@ class Spotter:
         if prog is None or clock is None:
             return out
         c['prog'] = prog
+        if snap.get('held'):
+            # (just joined: its playback's clock still before the first sample that came, the car held on it a few
+            # seconds while the clock runs. Read as hardly moving with the clock running, it was called a stop at every
+            # TV start and move, and its 'moving again' never came: 30 Nov 2026, live)
+            c['hist'].clear()
+            return out
 
         pose = snap.get('pose')
         kmh = snap.get('kmh')
@@ -1227,22 +1249,28 @@ class Booth:
                     self.push('name_finish', now, line=own, exp=EXPIRE['finish'])
                     self.push(ev, now + 0.001, chain=True, exp=EXPIRE['finish'] + 4.0, vals=fin_vals)
                     continue
-            self.push(ev, now, vals=fin_vals)
             if ev.startswith('split_'):
                 c = self.spotter.cars.get(self.spotter.fol_id) or {}
                 gap = (c.get('last_split') or {}).get('gap')
+                pe = pace_event((c.get('last_split') or {}).get('place'))
+                if ev in GLOOMY_SPLITS and pe in GOOD_PACE:
+                    # (a big deficit to #1 that still projects to the top five on a spread-out board: its lines give
+                    # the run up, "Just bring it home now.", then "That would be a podium time." (30 Nov 2026 live,
+                    # three times in an hour): the analyst says where it puts them instead)
+                    self.push(pe, now, prio=PRIO[ev] - 1, exp=8.0)
+                    continue
+                self.push(ev, now)
                 if gap is not None and self.rnd.random() < TIME_SAID_P:     # ("Two point three seconds down here")
                     self.push(('split_time_up' if gap < 0 else 'split_time_down') if self.rnd.random() < 0.6 else
                               ('colour_split_up' if gap < 0 else 'colour_split_down'), now + 0.001,
                               prio=PRIO[ev] - 1, chain=True, exp=8.0, vals={'GAP': gap})
                     continue
-                pe = pace_event((c.get('last_split') or {}).get('place'))
                 if pe and self.rnd.random() < 0.5:
                     self.push(pe, now + 0.001, prio=PRIO[ev] - 1, chain=True, exp=8.0)
-                elif self.rnd.random() < 0.2:
-                    self.push('colour_good' if ev.startswith('split_fastest') or ev == 'split_close' else
-                              'colour_bad' if ev in ('split_down_med', 'split_down_big') else 'colour_finish',
-                              now + 0.001, prio=PRIO[ev] - 1, chain=True, exp=8.0)
+                elif split_follow(ev) and self.rnd.random() < 0.2:
+                    self.push(split_follow(ev), now + 0.001, prio=PRIO[ev] - 1, chain=True, exp=8.0)
+            else:
+                self.push(ev, now, vals=fin_vals)
         page = view.get('studio')
         if page != self.studio_page and page:
             ld = view.get('leader') or {}
@@ -1273,8 +1301,11 @@ class Booth:
                 return
             if car and not car.get('pre') and not car.get('standing'):
                 cid = car_id(car.get('car')) or car_id((view.get('ch') or {}).get('carId'))
+                cid = cid if cid and self._carx_ok('carx_' + cid, now) else None
                 ev = self.weighted(tuple((('carx_' + cid) if e == 'carx' and cid else e, w)
                                          for e, w in QUIET_CAR if e != 'carx' or cid))
+                if ev and ev.startswith('carx_'):
+                    self._carx_at = now
             elif car and car.get('pre'):
                 ev = 'colour_intro'
             elif view.get('studio'):
@@ -1356,6 +1387,33 @@ class Booth:
         self.push('scene', now, exp=8.0, line=s['lines'][0], rest=s['lines'][1:])
         return True
 
+    def _carx_ok(self, ev, now):
+        """A car's own story in a quiet moment: not within CARX_GAP_S of the last, and only while one of its lines
+        hasn't been heard in CARX_FRESH_S. A daily's drivers all drive the same car: its few stories came round every
+        10-15 minutes (30 Nov 2026 live: the S4's "spaceframe chassis" at 16:18 and 16:29)."""
+        if now - getattr(self, '_carx_at', -1e9) < CARX_GAP_S:
+            return False
+        lines = self.bank.by_event.get(ev) if self.bank is not None else None
+        if not lines:
+            return False
+        when = self.history.when if self.history is not None else {}
+        wall = time.time()
+        return any(wall - when.get(x['id'], 0.0) >= CARX_FRESH_S for x in lines)
+
+
+def _held_at_first(d, now):
+    """A car just joined, its playback's clock still before the first sample that came (livelink's broadcast delay
+    behind, with nothing older to play): drawn standing on that sample meanwhile. Not a REPLAY's (no trace)."""
+    tr = getattr(d, 'trace', None)
+    first = tr.ms[0] if tr is not None and getattr(tr, 'ms', None) else None
+    if first is None or not hasattr(d, 'play_clock'):
+        return False
+    try:
+        c = d.play_clock(now)
+    except Exception:
+        return False
+    return c is not None and c < first
+
 
 def view_of(w, now):
     """What WATCH shows this tick, for Booth.look: {'tv', 'ch', 'move', 'studio', 'shot', 'car': snapshot or None}."""
@@ -1397,6 +1455,7 @@ def view_of(w, now):
         'fin_ms': getattr(fol, 'fin_ms', None), 'times': times,
         'kmh': dash.get('kmh') if dash else None, 'dash_real': bool(dash) and not dash.get('guess'),
         'pose': m[0] if m else None, 'vy': m[1][1] if m else None,
+        'held': _held_at_first(fol, now),
         'splits': w.splits_of(fol, now), 'place_of': w.running_place,
     }
     return view

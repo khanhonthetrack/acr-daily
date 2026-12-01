@@ -188,6 +188,58 @@ class Spotting(unittest.TestCase):
         self.assertEqual(self.s.look(car(id=3, ids=[3], progress=0.2), 100.3), ['retired'])
 
 
+class SplitFollowUps(unittest.TestCase):
+    def test_no_finish_line_after_a_split(self):
+        """30 Nov 2026 live: "That split is miles off." then "They'll be happy with that, I reckon." (colour_finish)."""
+        self.assertEqual(cm.split_follow('split_down_huge'), 'colour_bad')
+        self.assertEqual(cm.split_follow('split_down_med'), 'colour_bad')
+        self.assertEqual(cm.split_follow('split_fastest_big'), 'colour_good')
+        self.assertEqual(cm.split_follow('split_close'), 'colour_good')
+        self.assertIsNone(cm.split_follow('split_down_small'))
+        for ev in ('split_fastest_big', 'split_fastest_small', 'split_close', 'split_down_small', 'split_down_med',
+                   'split_down_big', 'split_down_huge'):
+            self.assertNotEqual(cm.split_follow(ev), 'colour_finish')
+
+
+class JoinedMidStage(unittest.TestCase):
+    """30 Nov 2026, live: "Stopped!" at every TV start and move. A car joined mid-stage is played the broadcast delay
+    behind with nothing older: held on its first sample a few seconds while its clock runs, which read as a stop."""
+
+    def drive(self, stop_after_s=None, seconds=14.0, held=True):
+        from acr_daily import livelink
+        d = livelink.LiveDriver(7, 'blackjack04', 'Alpine', 1)
+        d.floor_ms = livelink.WATCH_DELAY_MS
+        sp = cm.Spotter()
+        t0, fed, said = 1000.0, 0, []
+        for k in range(int(seconds * 10)):
+            now = t0 + k * 0.1
+            while fed <= k // 5:                     # (a batch of 5 samples every 0.5 s, as the relay sends them)
+                base = 60000 + fed * 500
+                pts = []
+                for i in range(5):
+                    ms = base + i * 100
+                    run_s = (ms - 60000) / 1000.0
+                    x = 1800.0 + 30.0 * (min(run_s, stop_after_s) if stop_after_s is not None else run_s)
+                    pts.append([ms, x, 0.0, 0.0, 0, 0, 0])
+                d.add(pts, t0 + fed * 0.5)
+                fed += 1
+            c, m = d.play_clock(now), d.motion(now)
+            snap = {'id': 7, 'ids': [7], 'progress': 0.3, 'ms': c, 'length': 10000, 'pose': m[0] if m else None,
+                    'kmh': None, 'dash_real': False, 'splits': [], 'times': [],
+                    'held': cm._held_at_first(d, now) if held else False}
+            said += [(round(k * 0.1, 1), e) for e in sp.look(snap, now)]
+        return said
+
+    def test_no_stop_called_while_held_on_the_first_sample(self):
+        self.assertIn('stop', [e for _t, e in self.drive(held=False)], 'the bug, without the held flag')
+        self.assertEqual([e for _t, e in self.drive() if e == 'stop'], [])
+
+    def test_a_real_stop_after_joining_is_still_called(self):
+        said = self.drive(stop_after_s=3.0)          # (drives 3 s from the first sample, then stands)
+        self.assertIn('stop', [e for _t, e in said])
+        self.assertGreater(min(t for t, e in said if e == 'stop'), 6.0, 'called once it stood, not at the join')
+
+
 class Speaking(unittest.TestCase):
     def setUp(self):
         self.t = [1000.0]
@@ -265,6 +317,44 @@ class Speaking(unittest.TestCase):
         self.b.reset(('daily', 2, 1))
         self.b.look(view, self.t[0])
         self.assertFalse({'welcome', 'welcome_named'} & {p['event'] for p in self.b.pending})
+
+    def test_a_big_deficit_that_is_still_podium_pace(self):
+        """30 Nov 2026 live: "A long way back at the split. Just bring it home now." then "That would be a podium
+        time." A big deficit to #1 that projects to the top five: where it puts them is said, not the gloomy line."""
+        def split_said(gap, place):
+            self.setUp()
+            sp = self.b.spotter
+            snap = car(splits=[{'ms': 59000, 'gap': None}], place_of=lambda g: place, ms=59500)
+            self.b.look({'tv': True, 'ch': {}, 'car': snap, 'studio': None}, self.t[0])
+            self.b.pending = []
+            snap = car(splits=[{'ms': 59000, 'gap': gap}, {'ms': None}], place_of=lambda g: place, ms=60000)
+            sp.cars[1]['splits'] = set()
+            self.b.look({'tv': True, 'ch': {}, 'car': snap, 'studio': None}, self.t[0] + 0.1)
+            return [p['event'] for p in self.b.pending]
+        self.assertEqual(split_said(15000, 2), ['pace_podium'])
+        self.assertIn('split_down_big', split_said(15000, 25))     # (slow, and far down the board: said as it is)
+        self.assertIn('split_down_med', split_said(5000, 2))
+
+    def test_a_car_s_stories_dont_come_round_again_soon(self):
+        """30 Nov 2026 live: a daily's drivers all drive the S4; its few stories came round every 10-15 minutes. Now
+        5 minutes apart at least, and none again within half an hour."""
+        self.b.bank = bank_of(ALL + ['carx_LanciaDeltaS4'])
+        view = {'tv': True, 'ch': {'track': 'Wales'}, 'car': car(car='Lancia Delta S4'), 'studio': None}
+        said, wall0 = [], 1796050000.0
+        import unittest.mock as mock
+        for k in range(3600):                                   # (30 minutes, a look every 0.5 s)
+            with mock.patch.object(cm.time, 'time', return_value=wall0 + k * 0.5):
+                self.b.look(view, self.t[0])
+                e = self.b.step(self.t[0], 80)
+            if e == 'carx_LanciaDeltaS4':
+                said.append((self.t[0], self.b.now_line['line']['id']))
+            self.t[0] += 0.5
+            if self.b.now_line and self.t[0] > self.b.now_line['until']:
+                self.player.busy = False
+        self.assertTrue(said, 'its stories are still told')
+        self.assertTrue(all(b[0] - a[0] >= cm.CARX_GAP_S for a, b in zip(said, said[1:])), said)
+        ids = [i for _t, i in said]
+        self.assertEqual(len(ids), len(set(ids)), 'none of its lines twice in half an hour')
 
     def test_their_own_name(self):
         """A driver with recorded lines: their name in place of the generic line, their finish called first."""
