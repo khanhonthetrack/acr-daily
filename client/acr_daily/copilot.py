@@ -41,6 +41,11 @@ def is_cp(cid):
     return str(cid or '').startswith(('cp:', 'cx:'))     # (cx: CASUAL's: casual.py)
 
 
+# Where the co-driver's notes sit over the stage (a triple-screen player, 29 Nov 2026: on the right of the whole picture
+# they were on the right-hand screen, a 90° turn of the head). Enter over the stage goes to the next one (key()).
+NOTES_SIDES = ('right', 'middle', 'left')
+
+
 def settings_of(s):
     """The voice's settings (SETTINGS in the game): {'talk': ptt / open / off, 'key': a key name (voice.VK), 'button':
     a wheel's / pad's button id (cardbuttons.py) or None, 'gain': the other's voice, 0.5..3, 'radio': it through the rally
@@ -56,6 +61,7 @@ def settings_of(s):
         c['gain'] = 1.0
     c['radio'] = c.get('radio') is not False
     c['mic'] = c.get('mic') if isinstance(c.get('mic'), str) else ''          # (a microphone's name: voice.mic_devices; '' the default)
+    c['side'] = c.get('side') if c.get('side') in NOTES_SIDES else 'right'   # (where the co-driver's notes sit: ig_copilot)
     try:
         c['micgain'] = max(0.25, min(4.0, float(c.get('micgain', 1.0))))
     except (TypeError, ValueError):
@@ -561,7 +567,17 @@ class Copilot:
 
     # ---- the co-driver's notes
     def key(self, k):
-        """The co-driver's keys over the stage: up / down a note (left / right: five)."""
+        """The co-driver's keys over the stage: up / down a note (left / right: five); Enter moves the notes along
+        (right, middle, left: kept in the settings)."""
+        if k == 'select':
+            c = settings_of(self.app.s)
+            c['side'] = NOTES_SIDES[(NOTES_SIDES.index(c['side']) + 1) % len(NOTES_SIDES)]
+            try:
+                from . import settings
+                settings.save(self.app.s)
+            except Exception:
+                pass
+            return True
         if not self.notes:
             return False
         step = {'up': -1, 'down': 1, 'left': -5, 'right': 5}.get(k)

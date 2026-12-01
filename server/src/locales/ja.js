@@ -2613,5 +2613,10 @@ export default {
  "Pages in the game update in place instead of flashing, and many texts are shorter.": "ゲーム内のページはちらつかずにその場で更新され、多くの文が短くなりました。",
  "RANKED: click the chat to write, now in Japanese too. The WATCH broadcast fits 16:9 screens, and the WAIT board moves aside while you watch.": "RANKED: チャットをクリックして入力、日本語にも対応。WATCH の中継は16:9画面に収まり、観戦中は WAIT ボードが端に寄ります。",
  "Rally and championship organizers can turn on live splits, and post the opening and final standings to their own Discord channel.": "ラリーやチャンピオンシップの主催者は、ライブスプリットを有効にし、開始と最終順位を自分の Discord チャンネルに投稿できます。",
- "DRIVE no longer stops with \"unexpected day in the Rally Weekend calendar\" when your own Rally Weekend in the game skips a day.": "ゲーム内の自分の Rally Weekend で日付が飛んでいても、DRIVE が \"unexpected day in the Rally Weekend calendar\" で止まらなくなりました。"
+ "DRIVE no longer stops with \"unexpected day in the Rally Weekend calendar\" when your own Rally Weekend in the game skips a day.": "ゲーム内の自分の Rally Weekend で日付が飛んでいても、DRIVE が \"unexpected day in the Rally Weekend calendar\" で止まらなくなりました。",
+ "Next": "次へ",
+ "Jump": "現在地",
+ "{0} pacenotes": "{0} ペースノート",
+ "Pacenotes": "ペースノート",
+ "These pacenotes are no longer available. Ask the driver for a new lobby link.": "このペースノートはもう利用できません。ドライバーに新しいロビーのリンクをもらってください。"
 };

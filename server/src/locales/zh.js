@@ -2613,5 +2613,10 @@ export default {
  "Pages in the game update in place instead of flashing, and many texts are shorter.": "游戏内页面就地更新不再闪烁,许多文字也更简短。",
  "RANKED: click the chat to write, now in Japanese too. The WATCH broadcast fits 16:9 screens, and the WAIT board moves aside while you watch.": "RANKED:点击聊天即可输入,现已支持日语。WATCH 直播适配 16:9 屏幕,观看时 WAIT 面板会移到一旁。",
  "Rally and championship organizers can turn on live splits, and post the opening and final standings to their own Discord channel.": "拉力赛和锦标赛的组织者可以开启实时分段计时,并将开赛和最终排名发布到自己的 Discord 频道。",
- "DRIVE no longer stops with \"unexpected day in the Rally Weekend calendar\" when your own Rally Weekend in the game skips a day.": "当你在游戏中的 Rally Weekend 跳过某一天时,DRIVE 不再因 \"unexpected day in the Rally Weekend calendar\" 而停止。"
+ "DRIVE no longer stops with \"unexpected day in the Rally Weekend calendar\" when your own Rally Weekend in the game skips a day.": "当你在游戏中的 Rally Weekend 跳过某一天时,DRIVE 不再因 \"unexpected day in the Rally Weekend calendar\" 而停止。",
+ "Next": "下一条",
+ "Jump": "当前",
+ "{0} pacenotes": "{0} 路书",
+ "Pacenotes": "路书",
+ "These pacenotes are no longer available. Ask the driver for a new lobby link.": "这些路书已不可用。请向车手要一个新的大厅链接。"
 };

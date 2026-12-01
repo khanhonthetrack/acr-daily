@@ -4,7 +4,7 @@ public or private with a code); every lobby of the day (the lobby browser: publi
 ones with their code); today's results, one table: place, driver, co-driver, time (the user: "4 columns"). The voice's
 settings are in SETTINGS (settings_panel). Over the stage: the co-driver's notes to scroll, the rules (what is a DNF);
 for the driver, the co-driver's voice and the link."""
-from .copilot import CP_SLOT, ROLE_NAMES, TALK_MODES, TALK_NAMES, settings_of
+from .copilot import CP_SLOT, NOTES_SIDES, ROLE_NAMES, TALK_MODES, TALK_NAMES, settings_of
 from .i18n import _, n_
 from .ingamekit import (ACC, ACC_TEXT, BAD, BG, FG2, GOOD, LINE2, MUTED, PANEL, PANEL2, SLOW, SOFT, WHITE, box, btn, chip,
                         col, edit, empty, fmt_ms, kicker, line_row, primary, quiet, row, sheet, size, sp, tab_id, tabs, txt)
@@ -15,6 +15,7 @@ NOTES_SHOWN = 7                          # notes on screen over the stage (the o
 PANEL_W = 560                            # the notes' panel
 LOBBIES_SHOWN = 12
 NAVY = '0A1428'
+SIDE_NAMES = {'left': _('LEFT'), 'middle': _('MIDDLE'), 'right': _('RIGHT')}
 RULES = _('Changing the game\'s settings, driving aids, its co-driver or pacenotes during the stage is a DNF for the crew.')
 
 
@@ -293,6 +294,9 @@ def settings_panel(ig):
                  setting(_('Push to talk'), _('The key (click to change it), and a wheel or pad button (click, then press '
                                               'the button).'), under=keys) if c['talk'] == 'ptt' else None,
                  setting(_('Your partner\'s volume'), None, volume),
+                 setting(_('Pace notes on screen'), _('Where the co-driver\'s notes sit. Over the stage, Enter moves them too.'),
+                         under=row(*[col(choice('side', k, SIDE_NAMES[k], c['side'] == k), pad=[0 if i == 0 else 6, 0, 0, 0])
+                                     for i, k in enumerate(('left', 'middle', 'right'))])),
                  setting(_('Rally intercom'), _('Your partner sounds like a helmet intercom: a click to start, a hiss to stop.'),
                          under=row(choice('radio', 'on', _('ON'), c['radio']), sp(6), choice('radio', 'off', _('OFF'), not c['radio']))),
                  txt(_('Use headphones: your speakers in your partner\'s microphone come back as an echo.'), 15, 'medium',
@@ -319,6 +323,9 @@ def click(ig, action, arg):
         m['role'] = arg
     elif action == 'radio':
         cp.set_radio(arg == 'on')
+    elif action == 'side' and arg in NOTES_SIDES:
+        settings_of(ig.app.s)['side'] = arg
+        _save(ig)
     elif action == 'priv':
         m['private'] = arg == 'private'
     elif action == 'refresh':
@@ -518,7 +525,8 @@ def _notes(cp):
     parts = _broadcast(cp)
     moving = parts is not None and _car_running(cp) == 'running'
     mine_on = cp.game_codriver_off() is False
-    foot = None if moving else box(txt(_('UP / DOWN  one note   ·   LEFT / RIGHT  five'), 13, 'semi', 'D4D4D8'), bg=NAVY, a=0.85,
+    foot = None if moving else box(txt(_('UP / DOWN  one note   ·   LEFT / RIGHT  five   ·   ENTER  move the notes'), 13, 'semi',
+                                       'D4D4D8', wrap=True), bg=NAVY, a=0.85,
                                    p=[14, 4, 14, 4])
     warn = _warning(cp, mine_on) if mine_on or not moving else None
     dial, bar = parts if parts is not None else (None, None)
@@ -526,8 +534,12 @@ def _notes(cp):
                  w=PANEL_W)
     # (the driver's bar along the top, the dial bottom left: the user, 26 Nov 2026 "put at the top rather bottom")
     top = row(sp(30), _icons(cp), sp(20) if bar is not None else None, bar, sp(fill=1), va='t', pad=[0, 24, 0, 0])
-    # (the notes near the top, under the driver's bar: centred, their foot met the game's own dash, bottom right)
-    return col(top, sp(h=40), row(sp(fill=1), panel, sp(40)), sp(fill=1),
+    # (the notes near the top, under the driver's bar: centred, their foot met the game's own dash, bottom right;
+    # right, middle or left as set: Enter moves them, SETTINGS › CODRIVER VOICE has it too)
+    side = settings_of(getattr(cp.app, 's', None) or {})['side']
+    place = (row(sp(40), panel, sp(fill=1)) if side == 'left' else
+             row(sp(fill=1), panel, sp(fill=1)) if side == 'middle' else row(sp(fill=1), panel, sp(40)))
+    return col(top, sp(h=40), place, sp(fill=1),
                row(sp(30), dial, sp(fill=1), va='b') if dial is not None else None, sp(h=24) if dial is not None else None)
 
 
