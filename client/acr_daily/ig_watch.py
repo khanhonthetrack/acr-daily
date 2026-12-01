@@ -187,7 +187,10 @@ def _splits_panel(w, fol, now, leader_name, codes):
                                bg=(SLOW if (g_now or 0) > 0 else FAST) if g_now is not None else NAVY,
                                a=1.0 if g_now is not None else 0.0, p=[8, 1, 8, 1], lv=True), minw=64)),
                   bg=NAVY3, a=0.95, p=[12, 4, 12, 4])
-    lines = [head, now_row, box(row(size(kicker(_('split')), w=70), size(kicker(me), w=88), size(kicker(_('#1')), w=88),
+    # (the first column's word fits 70 px, six letters or so: "MIĘDZYCZAS" ran over the next one, the user's Polish
+    # screenshot of 1 Dec 2026; a longer word: KM, what the column lists)
+    split_word = _('split') if len(_('split')) <= 6 else 'km'
+    lines = [head, now_row, box(row(size(kicker(split_word), w=70), size(kicker(me), w=88), size(kicker(_('#1')), w=88),
                                     sp(fill=1), kicker(_('gap'))), bg=NAVY, a=NA, p=[12, 4, 12, 2])]
     for k, s in enumerate(sp_rows):
         last = k == len(sp_rows) - 1

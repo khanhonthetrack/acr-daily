@@ -236,7 +236,7 @@ CLIP_GAP_S = 70.0               # not two replays closer than this (35 s: one a 
 CLIP_SAME_S = 150.0             # test of 1 Dec 2026), nor the same driver's twice within this
 GHOST_GAP_S = 75.0              # a quiet stage: a run looked back at, at most this often
 GHOST_LEN_MS = 30000            # ...this much of it (around its moment if it had one, else from its start)
-WIPE_S = 0.6
+WIPE_S = 0.9                    # the wipe in or out: in, over the whole screen (the cut), out
 CUT_S = WIPE_S / 2              # the cut to the clip and back: under the wipe, as it covers the middle of the screen
 KEEP_RUNS = 10
 
@@ -636,12 +636,29 @@ def replay_bug(w, now, kit):
     wipe = None
     if k is not None:
         x = wipe_x(k)
-        wipe = row(sp(w=max(0, x)), size(box(None, bg=RED, sk=-20), w=WIPE_RED, h=1100),
-                   size(box(None, bg=NAVY, sk=-20), w=WIPE_NAVY, h=1100), va='f')
+        parts, left = [sp(w=max(0, x))], x
+        for band, bw in WIPE_BANDS:
+            a, b = max(left, 0), min(left + bw, SCREEN_W + 120)   # (a band off the screen's left edge: what is on it)
+            left += bw
+            if b - a < 2:
+                continue
+            if band == 'logo':                               # (the middle one: ACR DAILY on navy, as the cut is made)
+                inner = row(sp(fill=1), col(sp(fill=1), row(size(box(None, bg=RED), w=12, h=78, sk=-18, va='c'), sp(18),
+                                                            txt('ACR DAILY', 72, 'bold', WHITE, sp=60), va='c'),
+                                            sp(fill=1)), sp(fill=1)) if b - a > 900 else None
+                parts.append(size(box(inner, bg=NAVY, sk=-20), w=b - a, h=1100))
+            else:
+                parts.append(size(box(None, bg=RED, sk=-20), w=b - a, h=1100))
+        wipe = row(*parts, va='f')
     return bug, wipe
 
 
-WIPE_RED, WIPE_NAVY = 760, 340   # the wipe's two bands (the screen's units: 1920 across)
+# The wipe (the user, 1 Dec 2026: "the transition effect doesnt cover the whole screen!"): red, navy with ACR DAILY, red,
+# wider than the screen together, so that it covers all of it a moment either side of the cut (WIPE_HOLD of the wipe).
+SCREEN_W = 1920
+WIPE_BANDS = (('red', 520), ('logo', 1500), ('red', 260))
+WIPE_TOTAL = sum(bw for _b, bw in WIPE_BANDS)
+WIPE_HOLD = (0.38, 0.62)
 
 
 def wipe_at(c, now):
@@ -654,11 +671,16 @@ def wipe_at(c, now):
 
 
 def wipe_x(k):
-    """The wipe's left edge at k (0..1): off the left at 0, off the right at 1, its bands over the middle of the screen
-    at 0.5 (CUT_S: the cut happens there, hidden)."""
-    span = 1920 + WIPE_RED + WIPE_NAVY
-    s = k * k * (3 - 2 * k)                  # (smoothstep: as fast as can be at the cut, easing in and out at the edges)
-    return int(-(WIPE_RED + WIPE_NAVY) + span * s)
+    """The wipe's left edge at k (0..1): in from the left, then over the whole screen through WIPE_HOLD (the cut at 0.5,
+    CUT_S, hidden), then out to the right."""
+    cover = (SCREEN_W - WIPE_TOTAL) // 2      # (centred: wider than the screen on both sides)
+    h0, h1 = WIPE_HOLD
+    if k < h0:
+        return int(-WIPE_TOTAL + (cover + WIPE_TOTAL) * _ease(k / h0))
+    if k <= h1:
+        return cover
+    f = (k - h1) / (1.0 - h1)
+    return int(cover + (SCREEN_W - cover) * f * f * f)
 
 
 # ---------------------------------------------------------------------- the pictures of the two
@@ -667,6 +689,55 @@ HOSTS = {   # voice -> (the circle's colour, the jacket's, the hair's, long hair
     'colour': ((40, 110, 220), (30, 30, 36), (96, 58, 32), True),
     'reporter': ((255, 176, 32), (60, 64, 70), (30, 24, 20), False),
 }
+
+
+def backdrop(w=1920, h=1080):
+    """The stand-by card's and the titles' picture behind them: ACR DAILY's red on black (red slashes as the logo's, a
+    faint stripe, a dark fade) -> its PNG's path, made once in the settings folder; None without Pillow. (The user, 1 Dec
+    2026: "there could be some background image (even just red/black ACRDaily) instead of transparent".)"""
+    try:
+        from PIL import Image, ImageDraw, ImageFilter, ImageFont
+        from . import settings
+    except ImportError:
+        return None
+    folder = os.path.join(settings.DIR, 'hud', 'app')
+    out = os.path.join(folder, 'tv-backdrop-v1-%dx%d.png' % (w, h))
+    if os.path.exists(out):
+        return out
+    im = Image.new('RGB', (w, h), (8, 9, 12))
+    d = ImageDraw.Draw(im)
+    for y in range(h):                       # (black at the top to a dark navy at the bottom)
+        f = y / h
+        d.line([(0, y), (w, y)], fill=(int(8 + 10 * f), int(9 + 12 * f), int(12 + 22 * f)))
+    stripes = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(stripes)
+    for x in range(-h, w, 26):               # (a fine diagonal stripe, hardly there)
+        sd.line([(x, h), (x + h * 0.36, 0)], fill=(255, 255, 255, 7), width=2)
+    im.paste(stripes, (0, 0), stripes)
+    red = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    rd = ImageDraw.Draw(red)
+    skew = h * 0.36                          # (the logo's slant)
+    for x0, bw, a in ((-120, 300, 235), (250, 46, 200), (340, 18, 150), (w - 380, 22, 90), (w - 330, 120, 60)):
+        rd.polygon([(x0 + skew, 0), (x0 + skew + bw, 0), (x0 + bw, h), (x0, h)], fill=(225, 6, 0, a))
+    im.paste(red, (0, 0), red)
+    try:                                      # (ACR DAILY, big and faint, low on the right)
+        font = ImageFont.truetype('bahnschrift.ttf', int(h * 0.2))
+        mark = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+        ImageDraw.Draw(mark).text((w * 0.34, h * 0.68), 'ACR DAILY', font=font, fill=(255, 255, 255, 14))
+        im.paste(mark, (0, 0), mark)
+    except OSError:
+        pass
+    shade = Image.new('L', (w, h), 0)        # (darker at the edges)
+    ImageDraw.Draw(shade).ellipse([-w * 0.25, -h * 0.35, w * 1.25, h * 1.35], fill=255)
+    shade = shade.filter(ImageFilter.GaussianBlur(h // 6))
+    im = Image.composite(im, Image.new('RGB', (w, h), (0, 0, 0)), shade)
+    try:
+        os.makedirs(folder, exist_ok=True)
+        im.save(out + '.tmp', 'PNG')
+        os.replace(out + '.tmp', out)
+    except OSError:
+        return None
+    return out
 
 
 def portrait(voice, size_px=160):
@@ -761,8 +832,8 @@ def screen(w, ch, booth, now, kit):
                    va='c')
         # (each layer stretched over the screen: a stack's children keep their own size else, and the card sat small in
         # the top-left corner over the game's logo, no navy behind it: the TV test, 1 Dec 2026)
-        return stack(_fill(box(None, bg=NAVY)), _fill(col(sp(fill=1), row(sp(fill=1), mark, sp(fill=1)), sp(fill=1))),
-                     al='f', va='f')
+        return stack(_fill(box(None, bg=NAVY)), _back(kit),
+                     _fill(col(sp(fill=1), row(sp(fill=1), mark, sp(fill=1)), sp(fill=1))), al='f', va='f')
     # the titles: the red slash sweeps in, ACR DAILY, then what this is and where, then it all fades to the stage
     sweep = _ease(t / 0.9)
     word = _ease((t - 0.5) / 0.8)
@@ -779,13 +850,19 @@ def screen(w, ch, booth, now, kit):
                      title, sp(fill=1), va='c'),
                  sp(h=16), row(sp(fill=1), bar, sp(fill=1)), sp(h=18),
                  *[row(sp(fill=1), x, sp(fill=1)) for x in lines])
-    return stack(_fill(box(None, bg=NAVY, a=max(0.0, fade))),
+    return stack(_fill(box(None, bg=NAVY, a=max(0.0, fade))), _back(kit) if fade > 0.5 else None,
                  _fill(col(sp(fill=1), middle, sp(fill=1))) if fade > 0.25 else None, al='f', va='f')
 
 
 def _fill(node):
     """A layer of a stack stretched over all of it (as ig_watch's wipe is)."""
     return dict(node, al='f', va='f') if isinstance(node, dict) else node
+
+
+def _back(kit):
+    """The backdrop picture over the whole screen (scaled to fill it), or None (no Pillow, no 'img' in the kit)."""
+    pic = backdrop() if kit.get('img') else None
+    return _fill(kit['img'](pic, 1920, 1080, stretch=5)) if pic else None
 
 
 def strip(booth, now, kit):

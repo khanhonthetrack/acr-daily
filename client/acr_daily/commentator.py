@@ -72,8 +72,13 @@ PRIO = {
     # a driver's own line (names.py) in place of the generic one; their finish called before where it puts them
     'name_join': 3, 'name_start': 4, 'name_go': 7, 'name_finish': 11,
 }
-NAME_FOR = {'switch_car': ('join', 0.75), 'start_line': ('start', 0.75), 'launch': ('go', 0.5)}
-NAME_FINISH = 0.85                # a finish called with the driver's name first, this often
+# their own names, more (the user, 1 Dec 2026: "I can't hear any driver names from commentators. Make it more often"):
+# on every change of car, at the start and away, at the finish; now and then in a quiet moment, and back from a replay
+NAME_FOR = {'switch_car': ('join', 1.0), 'start_line': ('start', 0.9), 'launch': ('go', 0.8)}
+NAME_FINISH = 0.95                # a finish called with the driver's name first, this often
+NAME_QUIET_P = 0.3                # a quiet moment over a car: "Here's X, out on the stage now", this often...
+NAME_GAP_S = 90.0                 # ...the same driver's name not again within this (but for their start, away, finish)
+NAME_AFTER_REPLAY_P = 0.5         # back from TV's replay: "Over to X now", this often
 # quiet moments: (event, weight) with a car on the stage / between cars
 QUIET_CAR = (('filler_drive', 0.32), ('colour_chat', 0.25), ('funny_drive', 0.13), ('colour_funny', 0.15),
              ('carx', 0.08), ('colour_fact', 0.07),         # (carx: the followed car's own story)
@@ -99,11 +104,11 @@ FOLLOW = {
     'studio_stage': [('colour_intro', 0.45)],
     # the two by name (14_together.txt): Sonia's hello to Davis; Davis's word back after her chat, her joke; his
     # answer to her question
-    'welcome_named': [('intro_reply', 0.95)], 'welcome_tv_named': [('intro_reply', 0.9)],
+    'welcome_named': [('intro_reply', 1.0)], 'welcome_tv_named': [('intro_reply', 1.0)],   # (named: she answers)
     'colour_chat': [('ack_colour', 0.15)], 'colour_fact': [('ack_colour', 0.15)], 'carx': [('ack_colour', 0.12)],
     'colour_funny': [('ack_funny', 0.3)], 'colour_ask': [('lead_answer', 1.0)],
-    'welcome_christmas': [('intro_reply', 0.95)], 'welcome_newyear': [('intro_reply', 0.95)],
-    'welcome_halloween': [('intro_reply', 0.95)], 'name_top': [('colour_studio', 0.4)],
+    'welcome_christmas': [('intro_reply', 1.0)], 'welcome_newyear': [('intro_reply', 1.0)],
+    'welcome_halloween': [('intro_reply', 1.0)], 'name_top': [('colour_studio', 0.4)],
     'signoff': [('signoff_reply', 0.7)],
 }
 # a scream before the call, sometimes (the user, 30 Nov 2026: "make sure commentators scream sometimes when something
@@ -667,6 +672,8 @@ class Spotter:
                     out.append('retired')
                 else:
                     out.append('switch_car')
+            elif fid is not None and not snap.get('pre') and not snap.get('standing'):
+                out.append('switch_car')                 # (a car picked up from nobody: the studio, the start: its name)
             self.fol_id = fid
         if not snap:
             return out
@@ -1069,6 +1076,8 @@ class Booth:
         debug_log('%-22s %-8s %s' % (item['event'][:22], line.get('v') or '', line.get('t') or line.get('id')))
         if item['event'] == 'colour_ask':                # (what she asked: his answer to it, answers_for)
             self.asked = line.get('t')
+        if item['event'].startswith('carx_'):            # (a car's story: CARX_GAP_S from when it was said)
+            self._carx_at = now
         self.now_line = {'line': line, 'event': item['event'], 'prio': item['prio'], 'at': now,
                          'until': now + max(0.8, ms / 1000.0) + 0.15, 'voice': line.get('v')}
         self.last_said[item['event']] = now
@@ -1223,8 +1232,11 @@ class Booth:
         self.move_to = mv
         car = view.get('car') or {}
         for ev in self.spotter.look(view.get('car'), now):
-            if ev == 'switch_car' and self.rnd.random() > 0.6:
+            if ev == 'switch_car' and self.replay:      # (a REPLAY moved on or back: the same car, seen afresh)
                 continue
+            if ev == 'switch_car' and self.rnd.random() > 0.6 and (
+                    self.bank is None or self.bank.name_line(car.get('sid'), car.get('name'), 'join') is None):
+                continue                                # (a driver with their own line: always joined by name)
             if ev in ('gaining', 'losing') and (now - max(
                     (t for e, t in self.last_said.items() if e.startswith('split_')), default=-1e9) < TREND_AFTER_SPLIT_S
                     or any(p['event'].startswith('split_') for p in self.pending)):
@@ -1238,6 +1250,7 @@ class Booth:
             own = self.bank.name_line(car.get('sid'), car.get('name'), kind) if kind and self.bank is not None else None
             if own is not None and self.rnd.random() < chance:
                 self.push('name_' + kind, now, prio=PRIO[ev], line=own)
+                self.__dict__.setdefault('name_at', {})[str(car.get('sid') or car.get('name') or '')] = now
                 continue
             fin_vals = {'TIME': car.get('fin_ms')} if ev.startswith('finish_') and car.get('fin_ms') else None
             if fin_vals and self.rnd.random() < TIME_SAID_P:   # (their time said: "They stop the clock at 3:21.456")
@@ -1299,6 +1312,9 @@ class Booth:
             if self.rnd.random() < CLOCK_P and now - self.last_said.get('clock_now', -1e9) > 900.0:
                 self.push('clock_now' if self.rnd.random() < 0.6 else 'colour_clock_now', now, prio=1)
                 return
+            if car and not car.get('pre') and not car.get('standing') and self.rnd.random() < NAME_QUIET_P and \
+                    self._say_name(car, 'join', now, prio=1):     # ("Here's X, out on the stage now.")
+                return
             if car and not car.get('pre') and not car.get('standing'):
                 cid = car_id(car.get('car')) or car_id((view.get('ch') or {}).get('carId'))
                 cid = cid if cid and self._carx_ok('carx_' + cid, now) else None
@@ -1318,6 +1334,22 @@ class Booth:
                 self.push(ask, now, prio=1, then=ev)    # ("Sonia, what's the secret on a stage like this?")
             elif ev:
                 self.push(ev, now, prio=1)
+
+    def _say_name(self, car, kind, now, prio=3, gap=NAME_GAP_S):
+        """The driver's own recorded line of this kind ("Let's join Németh Roland on the stage."), if they have one and
+        their name wasn't said in the last `gap` s -> pushed."""
+        if self.bank is None or not car:
+            return False
+        key = str(car.get('sid') or car.get('name') or '')
+        said = self.__dict__.setdefault('name_at', {})
+        if now - said.get(key, -1e9) < gap:
+            return False
+        own = self.bank.name_line(car.get('sid'), car.get('name'), kind)
+        if own is None:
+            return False
+        said[key] = now
+        self.push('name_' + kind, now, prio=prio, line=own)
+        return True
 
     def _scream(self, ev, now):
         """Sometimes a scream first, for this event: said at once, the call straight after it (step)."""
@@ -1736,6 +1768,8 @@ def tick(ig, now=None):
             for k in ('gaps', 'kmh', 'vy'):
                 c[k].clear()
         b.pending = [p for p in b.pending if p['event'] not in ('retired', 'switch_car')]
+        if view.get('car') and b.rnd.random() < NAME_AFTER_REPLAY_P:   # ("Over to Kalle now.")
+            b._say_name(view['car'], 'join', now, prio=4, gap=30.0)
     b.replay = r is not None
     if r is not None and not _replay_plays(b, r, now):
         return

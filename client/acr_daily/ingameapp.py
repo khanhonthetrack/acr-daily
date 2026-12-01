@@ -532,7 +532,11 @@ class InGameApp:
             what, _sep2, n = arg.partition(':')
             if what == 'pick' and n.isdigit():
                 questionnaire.pick(self.app, int(n))
-            elif what == 'send':                  # (the answer picked: no line of the driver's own)
+            elif what == 'next':                  # (the answer picked: on to the comment box)
+                questionnaire.next_step(self.app)
+            elif what == 'back':
+                questionnaire.back(self.app)
+            elif what == 'send':                  # (the answer, and the comment typed)
                 from .app import ui
                 questionnaire.send(self.app, lambda fn, *x: ui(self.app.root, fn, *x))
             elif what == 'close':
@@ -550,6 +554,10 @@ class InGameApp:
     def text(self, id_, words):
         if id_ == 'card.words':                   # (the card's comment box on the pages)
             self._card_words = words
+            return
+        if id_ == 'quiz.words':                   # (the questionnaire's comment box: its second step)
+            from . import questionnaire
+            questionnaire.text(self.app, words)
             return
         if id_ == 'dialog.words':
             self._dialog_words = words

@@ -101,26 +101,62 @@ class Offers(unittest.TestCase):
         self.assertIn(a.quiz['q'], [q['id'] for q in questionnaire.pool()])
         self.assertEqual(questionnaire.question_for(DAY + '/1', '7')['id'], a.quiz['q'])
 
-    def test_the_questionnaire_sends_its_answer_alone(self):
-        """The answer only (the user, 1 Dec 2026: "Dont include the free text line"): no box for a line, nothing sent
-        before an answer is picked, and the API asked without any text (a line from before is kept on the server)."""
+    def test_the_questionnaire_then_the_comment(self):
+        """The user, 1 Dec 2026: "There should be a MCQ, AND THEN (by clicking next), write a comment". Nothing sent
+        before an answer is picked; NEXT only with one; the comment typed goes with the answer; the box left as it was
+        sends no text (a line from before is kept on the server)."""
         from acr_daily import questionnaire
         a = bare_app()
         a.api.comment = mock.Mock(return_value={'comment': {}})
-        questionnaire.offer(a, {'on': DAY + '/1', 'what': 'SS1', 'kind': 'daily', 'short': 'SS1'})
-        self.assertNotIn('text', a.quiz)
-        self.assertFalse(hasattr(questionnaire, 'typed'))
+        offer = {'on': DAY + '/1', 'what': 'SS1', 'kind': 'daily', 'short': 'SS1'}
+        questionnaire.offer(a, offer)
         q = questionnaire.by_id(a.quiz['q'])
+        questionnaire.next_step(a)
+        self.assertEqual(a.quiz['step'], 'answer')                   # (no answer yet: not on)
         with mock.patch('acr_daily.questionnaire.threading.Thread', **SYNC):
             questionnaire.send(a, lambda fn, *x: fn(*x))        # (nothing picked: nothing sent)
         a.api.comment.assert_not_called()
         questionnaire.pick(a, len(q['a']) - 1)
+        questionnaire.next_step(a)
+        self.assertEqual(a.quiz['step'], 'comment')
+        questionnaire.back(a)
+        self.assertEqual(a.quiz['step'], 'answer')
+        questionnaire.next_step(a)
+        questionnaire.text(a, '  Snow   everywhere,  loved it  ')
         with mock.patch('acr_daily.questionnaire.threading.Thread', **SYNC):
             questionnaire.send(a, lambda fn, *x: fn(*x))
-        a.api.comment.assert_called_once_with(DAY + '/1', None, q['id'], len(q['a']) - 1)
+        a.api.comment.assert_called_once_with(DAY + '/1', 'Snow everywhere, loved it', q['id'], len(q['a']) - 1)
         self.assertIsNone(questionnaire.pending(a))
-        questionnaire.offer(a, {'on': DAY + '/1', 'what': 'SS1', 'kind': 'daily', 'short': 'SS1'})
+        questionnaire.offer(a, offer)
         self.assertIsNone(questionnaire.pending(a))                  # (answered: not asked again)
+        # another run, the box left empty: the answer alone, no text
+        a.api.comment.reset_mock()
+        questionnaire.offer(a, dict(offer, on=DAY + '/2'))
+        questionnaire.pick(a, 0)
+        questionnaire.next_step(a)
+        with mock.patch('acr_daily.questionnaire.threading.Thread', **SYNC):
+            questionnaire.send(a, lambda fn, *x: fn(*x))
+        a.api.comment.assert_called_once_with(DAY + '/2', None, mock.ANY, 0)
+
+    def test_the_questionnaire_on_the_pages(self):
+        """Its two steps drawn: the choices with NEXT (once one is picked), then the comment box with SEND and BACK."""
+        from acr_daily import ingamekit as k, questionnaire
+        a = bare_app()
+        questionnaire.offer(a, {'on': DAY + '/1', 'what': 'SS1', 'kind': 'daily', 'short': 'SS1'})
+        kit = {'box': k.box, 'col': k.col, 'row': k.row, 'sp': k.sp, 'size': k.size, 'txt': k.txt, 'edit': k.edit,
+               'primary': k.primary, 'quiet': k.quiet, 'btn': k.btn,
+               'c': {n: 'FFFFFF' for n in ('WHITE', 'SOFT', 'PANEL', 'PANEL2', 'LINE2', 'ACC', 'BG', 'BAD')}}
+        import json
+        ids = lambda n: json.dumps(n)
+        page = ids(questionnaire.panel(a, kit))
+        self.assertNotIn('quiz:next', page)
+        self.assertNotIn('quiz.words', page)
+        questionnaire.pick(a, 0)
+        self.assertIn('quiz:next', ids(questionnaire.panel(a, kit)))
+        questionnaire.next_step(a)
+        page = ids(questionnaire.panel(a, kit))
+        for want in ('quiz.words', 'quiz:send', 'quiz:back', 'quiz:close'):
+            self.assertIn(want, page)
 
     def test_never_after_a_time_trial_run(self):
         from acr_daily import ttui

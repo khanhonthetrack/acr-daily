@@ -378,6 +378,40 @@ class Speaking(unittest.TestCase):
         self.assertIsNone(self.b.bank.name_line('765', 'Roland N', 'join'))
         self.assertIsNotNone(self.b.bank.name_line('765', 'németh roland', 'join'))
 
+    def test_their_name_more_often(self):
+        """The user, 1 Dec 2026: "I can't hear any driver names". A car picked up from nobody: joined by name; every
+        change of car to one with a name: by name (never dropped); a quiet moment: their name now and then, not twice
+        within NAME_GAP_S."""
+        self.b.bank.names = {'765': {'name': 'Kalle', 'lines': {
+            k: {'id': 'n' + k, 't': '%s Kalle' % k, 'f': 'names/765-%s.mp3' % k, 'ms': 1500}
+            for k in ('join', 'start', 'go', 'finish')}}}
+        self.b.welcomed = True
+        now = self.t[0]
+        kalle = car(id=1, ids=[1, 2], sid='765', name='Kalle')
+        self.b.look({'car': kalle}, now)                       # (picked up: nobody followed before)
+        self.assertIn('name_join', [p['event'] for p in self.b.pending])
+        for k in range(20):                                     # (from another car to Kalle: always by name)
+            self.setUp()
+            self.b.bank.names = {'765': {'name': 'Kalle', 'lines': {
+                'join': {'id': 'nj', 't': 'join Kalle', 'f': 'names/765-join.mp3', 'ms': 1500}}}}
+            self.b.welcomed = True
+            self.b.rnd = random.Random(k)
+            self.b.look({'car': car(id=2, ids=[1, 2], sid='9', name='Other')}, now)
+            self.b.pending = []
+            self.b.look({'car': kalle}, now + 1)
+            self.assertIn('name_join', [p['event'] for p in self.b.pending], k)
+        # a quiet moment: by name (at most every NAME_GAP_S)
+        self.b.pending, self.b.name_at = [], {}
+        self.b.rnd = SimpleNamespace(random=lambda: 0.0, choice=random.choice, uniform=lambda a, b: a,
+                                     shuffle=random.shuffle)
+        self.b.last_end, self.b.quiet_s = now - 100, 1.0
+        self.b.last_said['clock_now'] = now                    # (not the time in the booth this time)
+        self.b.look({'car': kalle}, now + 2)
+        self.assertEqual([p['event'] for p in self.b.pending], ['name_join'])
+        self.b.pending, self.b.last_end = [], now - 100
+        self.b.look({'car': kalle}, now + 3)
+        self.assertNotIn('name_join', [p['event'] for p in self.b.pending])
+
     def test_quiet_moments_include_the_funny_ones(self):
         seen = set()
         for _ in range(400):
@@ -462,6 +496,8 @@ class Together(unittest.TestCase):
         self.zero()
         self.b.welcomed, self.b.last_end = True, self.t[0] - 100.0
         view = {'ch': {}, 'car': car(gap=9000)}
+        self.b.look(view, self.t[0])                     # (the car picked up: its driver joined first)
+        self.b.pending = []
         self.b.look(view, self.t[0])
         self.assertTrue(self.b.chatting())
         said = self.run_out(seconds=14)
@@ -1016,9 +1052,12 @@ class TvReplayCut(unittest.TestCase):
         clip = d.clip.driver
         self.assertIs(w.replay, clip)                     # (the cut: the wipe over the middle of the screen)
         self.assertEqual(w.target, clip.id)
-        x = tvshow.wipe_x(tvshow.CUT_S / tvshow.WIPE_S)
-        self.assertLess(x, 960)
-        self.assertGreater(x + tvshow.WIPE_RED + tvshow.WIPE_NAVY, 960)
+        for k in (tvshow.WIPE_HOLD[0], tvshow.CUT_S / tvshow.WIPE_S, tvshow.WIPE_HOLD[1]):   # (the whole screen covered)
+            x = tvshow.wipe_x(k)
+            self.assertLessEqual(x, 0)
+            self.assertGreaterEqual(x + tvshow.WIPE_TOTAL, tvshow.SCREEN_W)
+        self.assertLessEqual(tvshow.wipe_x(0.0) + tvshow.WIPE_TOTAL, 0)        # (off the screen before and after)
+        self.assertGreaterEqual(tvshow.wipe_x(1.0), tvshow.SCREEN_W)
         self.assertLess(clip.clock(t + tvshow.CUT_S + 0.01), 5100)   # (played from its start as it comes on)
         end = t + tvshow.CUT_S + 2.5                      # (2 s of clip at 1x: its end)
         d.tick(w, None, end)
