@@ -164,7 +164,7 @@ Stones flying everywhere. Real gravel rallying.
 
 ## surf_tarmac | colour | normal
 Tarmac today. Grip, precision, and speed.
-On tarmac, every centimetre counts.
+On tarmac, every centimeter counts.
 Fast and smooth. A tarmac specialist's dream.
 
 ## surf_snow | colour | normal

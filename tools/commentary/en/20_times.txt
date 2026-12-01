@@ -216,9 +216,9 @@ C: Hopefully lots.
 
 ## scene milliseconds | studio
 L: Ava, how much is a thousandth of a second on a rally stage?
-C: About three centimetres at full speed.
-L: Three centimetres!
-C: Exactly. Today's best is {TIME}. Every centimetre counts.
+C: About three centimeters at full speed.
+L: Three centimeters!
+C: Exactly. Today's best is {TIME}. Every centimeter counts.
 
 ## scene breakfast_time | morning
 L: It's {CLOCK}. Rally for breakfast, Ava!

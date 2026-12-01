@@ -883,6 +883,20 @@ class Goodbye(unittest.TestCase):
         self.assertNotEqual((self.b.now_line or {}).get('event'), 'signoff')
 
 
+class JimmieWeather(unittest.TestCase):
+    """Jimmie's chats from the roadside fit the day (the user, 1 Dec 2026: "it's hot here, it's cold here")."""
+
+    def test_hot_and_cold(self):
+        b = cm.Booth(bank_of(ALL), FakePlayer(), None, clock=lambda: 0.0, rnd=random.Random(1))
+        b.today = lambda: PLAIN_DAY
+        snow = {'track': 'Sweden Vargasen', 'surface': 'Snow', 'weatherLabel': 'Light snow', 'startSeconds': 12 * 3600}
+        greece = {'track': 'Greece Loutraki', 'surface': 'Gravel', 'weatherLabel': 'Clear', 'startSeconds': 13 * 3600}
+        wet = dict(greece, weatherLabel='Heavy rain')
+        self.assertIn('cold', b.when({'ch': snow, 'car': None}, 0.0))
+        self.assertIn('hot', b.when({'ch': greece, 'car': None}, 0.0))
+        self.assertFalse({'hot', 'cold'} & b.when({'ch': wet, 'car': None}, 0.0))
+
+
 class Settings(unittest.TestCase):
     def test_defaults_and_the_menu(self):
         self.assertEqual(cm.opts({}), {'on': True, 'text': False, 'music': True, 'volume': 80, 'banter': 'often'})

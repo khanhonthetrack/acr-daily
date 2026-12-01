@@ -75,3 +75,4 @@ def main():
 if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
     main()
+# (1 Dec 2026, later: centimetre/litre -> centimeter/liter fixed by hand in 13/20/21/23/24/28.)

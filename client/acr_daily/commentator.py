@@ -88,15 +88,16 @@ NAME_AFTER_REPLAY_P = 0.5         # back from TV's replay: "Over to X now", this
 # a car followed while it drives: its driver named this long after it was picked up (their own 'drive' line, David's,
 # or Ava's 'cdrive'), then again now and then while it drives on
 NAME_DRIVE_FIRST_S = (6.0, 18.0)
-NAME_DRIVE_EVERY_S = (40.0, 80.0)
+NAME_DRIVE_EVERY_S = (60.0, 110.0)   # (40-80 s: six times in five minutes with the joins, in game 1 Dec 2026)
 NAME_DRIVE_COLOUR_P = 0.35
 NAME_CFINISH_P = 0.35             # a finish: Ava's word on the driver by name, in place of her generic one, this often
 # quiet moments: (event, weight) with a car on the stage / between cars
-QUIET_CAR = (('filler_drive', 0.32), ('colour_chat', 0.25), ('funny_drive', 0.13), ('colour_funny', 0.15),
+# (the jokes less often since quiet moments come every few seconds: seven in three minutes, in game 1 Dec 2026)
+QUIET_CAR = (('filler_drive', 0.38), ('colour_chat', 0.32), ('funny_drive', 0.06), ('colour_funny', 0.07),
              ('carx', 0.08), ('colour_fact', 0.07),         # (carx: the followed car's own story)
              ('colour_ask', 0.05))                           # (Ava asking David how this run ends)
 CARX_GAP_S, CARX_FRESH_S = 300.0, 1800.0   # a car's own story: this far apart; skipped once all were heard this lately
-QUIET_STUDIO = (('colour_studio', 0.45), ('colour_chat', 0.2), ('colour_funny', 0.2), ('colour_fact', 0.15))
+QUIET_STUDIO = (('colour_studio', 0.5), ('colour_chat', 0.25), ('colour_funny', 0.1), ('colour_fact', 0.15))
 CUTS = 8                          # an event this important cuts short a line under FILLER_MAX
 FILLER_MAX = 3
 # how long an event may wait to be said (s): after that it is no longer what the screen shows
@@ -132,10 +133,12 @@ SCREAM_OF = {'stop': ('scream_bad', 0.35), 'impact': ('scream_bad', 0.4), 'big_m
 SCREAM_GAP_S = 25.0
 # a laugh from the other one after a funny line (bank 'fun': 12_funny.txt, funny_drive, colour_funny), after a chat's
 # last line
-LAUGH_P, SCENE_LAUGH_P = 0.45, 0.4
+LAUGH_P, SCENE_LAUGH_P = 0.3, 0.22   # (fewer since the talk doubled: five laughs in three minutes, in game 1 Dec)
 LAUGHING = re.compile(r'^\W*(ha|he|bwa|ah|ih|ja|rs|kk|rá|あは|はは|ふふ|わは|へへ|哈|嘿|呵|嘻)', re.I)   # (a laugh already)
 SEASON_WELCOME_P = 0.5            # in its season (Christmas, the new year, Halloween), the welcome said for it
 CALLBACK_P = 0.5                  # a running joke that can come back now, before any other chat
+CALLBACK_AFTER_S = 600.0          # ...not sooner than this after its first part
+JIMMIE_P = 0.2                   # a chat that's Jimmie's report from the roadside (J: lines), this often
 LEADER_P = 0.6                    # the studio's board: the day's #1 by name, when their line is recorded
 SIGNOFF_AFTER_S = 120.0           # WATCH left after this long: their goodbye
 # David asking Ava first ("Ava, what happened there?"), this often, before her word: the event she answers with ->
@@ -210,6 +213,7 @@ NAMED_P = 0.7                    # the welcome with their names ("I'm David, and
 # the two chatting (15_banter.txt...): now and then in a quiet moment, never two close together (BANTER: how often)
 SLOW_MS, FAST_MS = 4000.0, 500.0  # the car followed this far behind the day's #1: slow; this close or ahead: fast
 CRASH_S = 90.0                    # a stop, a reset, a hit this recent: the crash's banter fits
+HOT_PLACES = {'greece', 'kenya', 'mexico', 'spain', 'corsica', 'portugal'}   # (Booth.when: 'hot')
 STUDIO_CHAT_GAP_X, STUDIO_PAGE_QUIET_S = 2.5, 10.0   # (_chat: the studio's chats further apart, not as a page comes)
 CUT_IN_P, CUT_IN_GAP_S = 0.5, 60.0  # "Sorry Ava, hold that thought!" before what cuts the chat short
 # what the stage is (scene_events) -> the banter that fits it
@@ -1008,6 +1012,8 @@ class Booth:
         self.bank = bank
         self.player = player
         self.history = history
+        if bank is not None:                     # (a driver's lines: the one heard least lately, Bank.name_line)
+            bank.history = history
         self.clock, self.rnd = clock, rnd
         self.last_scene = -1e9               # (kept from one WATCH to the next: never two chats close together)
         self.banter = DEFAULTS['banter']     # (SETTINGS > Commentary: tick)
@@ -1505,6 +1511,13 @@ class Booth:
                 out.add(WHEN_OF[e])
             elif e.startswith(('loc_', 'car_')):
                 out.add(e.split('_', 1)[1])
+        # (hot, cold: Jimmie's reports from the roadside, "it's hot here, it's cold here": the user, 1 Dec 2026)
+        evs = set(scene_events(view.get('ch')))
+        if out & {'snow', 'sweden'} or 'tod_night' in evs or evs & {'wx_blizzard', 'wx_lightsnow', 'wx_snow'}:
+            out.add('cold')
+        elif not out & {'rain', 'fog'} and (out & HOT_PLACES or (
+                'wx_clear' in evs and evs & {'tod_midday', 'tod_afternoon'})):
+            out.add('hot')
         t = self.today()
         out |= {x for x in (season_of(t), day_of(t)) if x}
         return out
@@ -1513,6 +1526,13 @@ class Booth:
         """That chat heard before (by anyone on this PC, any day): its running joke may come back."""
         s = self.bank.scenes.get(sc) if self.bank is not None and sc else None
         return bool(s and s['lines'] and self.history is not None and s['lines'][0]['id'] in self.history.when)
+
+    def _heard_at(self, sc):
+        """When that chat's first line was last heard (epoch s), or 0."""
+        s = self.bank.scenes.get(sc) if self.bank is not None and sc else None
+        if not (s and s['lines'] and self.history is not None):
+            return 0.0
+        return self.history.when.get(s['lines'][0]['id'], 0.0)
 
     def _chat(self, view, now):
         """Now and then, a chat of the two that fits the moment (a scene). -> started."""
@@ -1535,8 +1555,20 @@ class Booth:
         if not fit:
             return False
         own = [s for s in fit if s['when'] != 'any']     # (one made for this moment, more often than not)
-        back = [s for s in fit if s.get('after') and not self.heard_scene(s['id'])]   # (a running joke, not heard yet)
-        pool = back if back and self.rnd.random() < CALLBACK_P else own if own and self.rnd.random() < 0.6 else fit
+        # (a running joke, not heard yet, its first part a while ago: "Is my mistakes list getting longer?" came straight
+        # after the list was first told, in game 1 Dec 2026)
+        back = [s for s in fit if s.get('after') and not self.heard_scene(s['id']) and
+                time.time() - self._heard_at(s['after']) >= CALLBACK_AFTER_S]
+        # Jimmie at the roadside, now and then (the user, 1 Dec 2026: "sometimes you can call Jimmie to give a report"):
+        # his chats are few among hundreds, so a share of their own; the ones made for this moment first
+        jim = [s for s in fit if any(x.get('v') == 'reporter' for x in s['lines'])]
+        if jim and self.rnd.random() < JIMMIE_P:
+            jim_own = [s for s in jim if s['when'] != 'any']
+            pool = jim_own if jim_own and self.rnd.random() < 0.6 else jim
+        else:
+            fit = [s for s in fit if s not in jim] or fit
+            own = [s for s in own if s not in jim]
+            pool = back if back and self.rnd.random() < CALLBACK_P else own if own and self.rnd.random() < 0.6 else fit
         first = pick([s['lines'][0] for s in pool], self.history, self.rnd)
         s = self.bank.scenes[first['sc']]
         self.last_scene = now
@@ -1802,6 +1834,7 @@ def booth(a=None):
     if _booth is not None and _booth.bank is not None and _booth.bank.lang != code and not _booth.speaking():
         _booth.stop()                                    # (the app's language changed: the other pair in the booth)
         _booth.bank = Bank(code)
+        _booth.bank.history = _booth.history
         _booth.reset(None)
     if _booth is None:
         from . import settings

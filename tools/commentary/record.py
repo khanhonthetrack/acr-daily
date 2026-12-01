@@ -106,11 +106,14 @@ HEAD = re.compile(r'^##\s*(\w+)\s*\|\s*(lead|colour|reporter)\s*\|\s*(calm|norma
 # a conversation of the two (15_banter.txt): "## scene <id> | <when> [| after <scene>]", then "L: ..." / "C: ..."
 # ("L!:" livelier, "L~:" laughing); after: a running joke, only once that scene has been heard
 SCENE_HEAD = re.compile(r'^##\s*scene\s+(\w+)\s*\|\s*(\w+)\s*(?:\|\s*after\s+(\w+)\s*)?$')
-SCENE_LINE = re.compile(r'^([LC])([!~]?):\s*(.+)$')
+# ("J:" Jimmie, the reporter on the stage, in a chat with the two: the user, 1 Dec 2026, "sometimes you can call Jimmie
+# to give a report (like the crowd is going crazy, it's hot here, it's cold here, some banter between the three)")
+SCENE_LINE = re.compile(r'^([LCJ])([!~]?):\s*(.+)$')
+SCENE_VOICE = {'L': 'lead', 'C': 'colour', 'J': 'reporter'}
 WHEN = {'any', 'studio', 'car', 'slow', 'fast', 'crash', 'snow', 'rain', 'fog', 'night', 'morning', 'evening',
         'montecarlo', 'sweden', 'wales', 'greece', 'alsace', 'london', 'portugal', 'thierache', 'chile', 'spain',
         'corsica', 'kenya', 'mexico', 'germany', 'italy', 'groupb', 'wrc', 'rally2', 'rally4', 'groupa', 'classic',
-        'christmas', 'newyear', 'halloween', 'monday', 'friday', 'weekend'}
+        'christmas', 'newyear', 'halloween', 'monday', 'friday', 'weekend', 'hot', 'cold'}
 FUN_GROUPS = ('funny_drive', 'colour_funny')     # (and every line of a *funny* file: the other one may laugh after it)
 
 
@@ -147,7 +150,7 @@ def parse(lang):
                     lm = SCENE_LINE.match(line)
                     if not lm:
                         raise ValueError('%s:%d: a scene line is "L: ..." or "C: ...": %r' % (name, n, line))
-                    x = {'e': 'scene', 'v': 'lead' if lm.group(1) == 'L' else 'colour',
+                    x = {'e': 'scene', 'v': SCENE_VOICE[lm.group(1)],
                          'energy': {'!': 'high', '~': 'laugh'}.get(lm.group(2), 'normal'), 't': lm.group(3).strip(),
                          'sc': scene['sc'], 'n': scene['n'], 'when': scene['when']}
                     if scene['after']:

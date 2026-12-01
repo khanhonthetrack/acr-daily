@@ -85,7 +85,7 @@ C: That's rallying.
 ## scene right_line | car
 C: Watch the line here, David.
 L: Wide in?
-C: Wide in, clip the inside, use every centimetre on the way out.
+C: Wide in, clip the inside, use every centimeter on the way out.
 L: You make it sound easy.
 C: Saying it is easy.
 

@@ -4,7 +4,7 @@
 ## carx_AlfaRomeoGTA1300 | colour | normal
 The Alfa Romeo GTA Junior. GTA stands for Gran Turismo Alleggerita. Lightened, in other words.
 Alfa built the GTA with aluminum body panels to save weight. Every kilo counts.
-A one point three litre twin-cam, revving its heart out. That engine note is pure Italian opera.
+A one point three liter twin-cam, revving its heart out. That engine note is pure Italian opera.
 The GTA was a giant-killer in touring car racing in the late sixties. Small car, huge spirit.
 
 ## carx_MiniCooperS1275 | colour | normal
@@ -90,7 +90,7 @@ The Impreza made rallying a household name in Britain in the nineties.
 
 ## carx_Peugeot306IIMaxiKitCar | colour | normal
 The Peugeot 306 Maxi. A front-wheel drive kit car that could beat four-wheel drive cars on tarmac.
-Two litres, revving to the moon, with huge brakes and wide arches. A real giant-killer.
+Two liters, revving to the moon, with huge brakes and wide arches. A real giant-killer.
 On a twisty tarmac stage, the 306 Maxi could run with the World Rally Cars.
 Light, nimble and incredibly loud. The kit cars of the nineties were something special.
 

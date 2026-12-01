@@ -167,7 +167,7 @@ L: Mud is a rally car's natural paint.
 C: That's very poetic, David.
 
 ## scene sat_nav_story | any
-C: My sat nav tried to take me down a rally stage once.
+C: My GPS tried to take me down a rally stage once.
 L: Did you go?
 C: I went very slowly.
 L: Did you do a time?

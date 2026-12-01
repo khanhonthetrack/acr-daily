@@ -1,0 +1,618 @@
+# Jimmie at the roadside (the user, 1 Dec 2026: "sometimes you can call Jimmie to give a report (like the crowd is going
+# crazy, it's hot here, it's cold here, some banter between the three). Give jimmie more lines so it feels rich"):
+# chats of the three, "J:" Jimmie (recorded with the stage's sound on). Jimmie: young, loud, loves the fans, always
+# eating something, teases David and Ava about how well they get on. A driver is "they".
+
+## scene j_crowd_wild | any
+L: Let's go down to Jimmie at the stage. Jimmie, how's the atmosphere?
+J: David, it's unbelievable down here! The crowd is going absolutely crazy!
+C: What are they doing, Jimmie?
+J: There's a whole family with flags, a drum, and a guy dressed as a traffic cone!
+L~: A traffic cone?
+J: He says he's "part of the course." The marshals are not amused!
+C: As long as he stays behind the tape.
+J: He's behind the tape, Ava. Very well-behaved cone.
+L: Give him our love, Jimmie!
+J: Will do! Back to you, guys!
+
+## scene j_crowd_chant | any
+L: Jimmie, I can hear something behind you. What's going on?
+J: They've started a chant, David! Every time a car goes past, they shout "flat out!"
+C: That's lovely. Sorry. That's great.
+J: Ha! I heard that, Ava! Still saying lovely!
+C: Don't you start, Jimmie.
+J: I'm teaching them a new one. "Ava! Ava! Ava!"
+C: Please don't.
+L~: Do it, Jimmie!
+J: Too late! Listen!
+C: Oh my gosh. Back to the booth. Now.
+
+## scene j_hot_day | hot
+L: Jimmie, how are you holding up down there? It looks hot.
+J: David, it's boiling! I can feel my shoes melting!
+C: Are you drinking water, Jimmie?
+J: I'm drinking everything, Ava! Water, juice, a very kind lady gave me lemonade.
+L: And the drivers? How are they coping?
+J: The ones I talked to look like they've been in a sauna. Helmets off, faces bright red!
+C: It's brutal in the car on a day like this. It can get really hot inside.
+J: One of them asked if I had a fan. I gave them my clipboard to wave around!
+L~: That's real journalism, Jimmie!
+J: Service with a smile! Back to you, before I evaporate!
+
+## scene j_hot_ice_cream | hot
+L: Jimmie, are you eating ice cream on air?
+J: I am, David. It's for science.
+C: Science?
+J: I'm testing how fast it melts in this heat. Answer: very fast!
+L: What flavor?
+J: Pistachio! Ava recommended it.
+C: See? Jimmie has taste.
+L: I've been outnumbered.
+J: The crowd agrees with Ava too, by the way. Pistachio is winning!
+C~: Thank you, Jimmie.
+J: Back to you, guys! I have ice cream to finish!
+
+## scene j_hot_sunburn | hot
+C: Jimmie, are you wearing sunscreen?
+J: I forgot it, Ava. I'm turning into a tomato down here.
+L~: A tomato with a microphone!
+J: The fans are laughing at me. One of them lent me a hat.
+C: That's very kind. What kind of hat?
+J: It's a giant sombrero with a rally car on it.
+L: Please send us a picture.
+J: The camera's on me right now, David. Look!
+C: Oh, Jimmie. It suits you.
+J: Thank you! I'm keeping it! Back to the booth!
+
+## scene j_cold_freezing | cold
+L: Jimmie, are you warm enough down there?
+J: David, I can't feel my toes. Or my nose. Or my microphone hand.
+C: Did you bring gloves?
+J: I brought one glove, Ava. The other one is in the car. Somewhere.
+L~: One glove! Classic Jimmie!
+J: The fans are amazing though. Somebody gave me hot soup!
+C: What kind of soup?
+J: I don't know, but it's the best soup I've ever had!
+L: That's the rally spirit right there.
+J: Back to you! I'm going to stand next to that soup!
+
+## scene j_cold_snow | cold
+L: Jimmie, what's it like down by the snow banks?
+J: Beautiful, David! And freezing! Every car throws snow all over us!
+C: Are you standing too close?
+J: Probably! I just got hit by a wave of snow from the last car!
+L~: Live on air?
+J: Live on air! I look like a snowman now!
+C: Snowy McFlatout the Third.
+J: What?
+C: Long story, Jimmie. Ask David.
+L: Later, Jimmie. Go and warm up!
+J: Will do! Back to you, guys!
+
+## scene j_cold_breath | cold
+J: Ava, David, can you see my breath? It's like a little cloud!
+C: We can, Jimmie. You look frozen.
+J: I'm fine! I'm wearing three jackets!
+L: Three?
+J: One of them belongs to a marshal. He's very nice.
+C: Is the marshal cold now?
+J: He says he's tougher than me. He's probably right.
+L~: Give him his jacket back, Jimmie!
+J: After the next car! I promise!
+C: Back to the booth then, before you freeze.
+
+## scene j_rain_soaked | rain
+L: Jimmie, you look a little wet.
+J: A little, David? I'm completely soaked!
+C: Where's your umbrella?
+J: It blew away, Ava! It's somewhere in the next valley now.
+L~: You need one of Ava's British umbrellas.
+C: You can borrow my spare next time, Jimmie.
+J: You have a spare?
+C: I always have a spare.
+J: Ava, you're a hero.
+L: The fans must be soaked too.
+J: They don't care! They're dancing in the puddles!
+C: That's the spirit!
+J: Back to you! I'm going to dance too!
+
+## scene j_rain_splash | rain
+J: Guys! Guys! A car just went past and splashed the whole crowd!
+L~: Including you?
+J: Including me! I've got gravel in my ear!
+C: Are you okay?
+J: I'm great! Everyone's cheering!
+L: That's rally, Jimmie.
+J: That's rally, David! Muddy, wet, and amazing!
+C: Go and dry off, Jimmie.
+J: There's no such thing as dry today, Ava! Back to you!
+
+## scene j_night_lights | night
+L: Jimmie, what's it like at the stage at night?
+J: Magical, David. Everyone's holding flashlights and phones in the air.
+C: That sounds beautiful.
+J: And when the cars come, you see the lights in the trees long before you hear them.
+L: Like a spaceship.
+J: Exactly! Ava, you'd love it.
+C: I've always loved night stages.
+J: Somebody's grilling sausages too. The smell is incredible.
+L~: Of course you found the food, Jimmie.
+J: I always find the food, David! Back to you!
+
+## scene j_night_scare | night
+J: David, Ava, something just moved in the trees behind me!
+C: Jimmie, are you okay?
+J: Oh, it's fine. It's a fox! Just a fox!
+L~: You screamed, Jimmie!
+J: I did not scream. I made a surprised journalist noise.
+C: It was a scream, Jimmie.
+J: Okay, it was a small scream.
+L: Is the fox okay?
+J: The fox is fine. The fox is watching the rally. Very calm fox.
+C: Smarter than all of us.
+J: Back to you, guys!
+
+## scene j_morning_coffee | morning
+L: Good morning, Jimmie! You're up early.
+J: I've been here since five, David! I've had four coffees!
+C: Four? Before nine?
+J: The fans keep giving me coffee! I can't say no!
+L: Jimmie, you're vibrating.
+J: I'm fine! I'm great! I'm amazing! The sun is up! The cars are fast!
+C~: Somebody cut him off.
+J: Ava, I love you guys! Back to the booth!
+L: He's going to crash before lunch.
+
+## scene j_food_stall | any
+L: Jimmie, what are you eating?
+J: Ha! Caught me! It's a hot dog from the stand by the stage!
+C: Is it good?
+J: David, Ava, it's the best hot dog I've ever had.
+L: You say that every time.
+J: And every time it's true!
+C: Did you bring one for us?
+J: I brought two. They're in my bag. Somewhere. Probably a bit squashed.
+L~: A squashed hot dog. Romantic.
+J: Speaking of romantic, how are you two doing up there?
+C: Back to the booth, Jimmie!
+J: Ha ha! Back to you!
+
+## scene j_tease_couple | any
+J: Can I ask the booth a question?
+L: Go ahead, Jimmie.
+J: The fans want to know. Are you two a couple?
+C: Jimmie!
+L: We're colleagues, Jimmie.
+J: Very good colleagues, David says. The fans aren't convinced.
+C: The fans can watch the rally.
+J: One lady says you share snacks. That's a couple thing.
+L: He steals my... I mean, Ava steals... I mean, we share snacks.
+C~: David, stop talking.
+J: Ha! Back to you, lovebirds!
+L: Jimmie!
+
+## scene j_tease_again | any | after j_tease_couple
+J: Guys, the fans made a sign!
+C: Oh no. What does it say?
+J: It says "David and Ava forever."
+L~: Jimmie, did you make that sign?
+J: I helped with the spelling!
+C: You're impossible, Jimmie.
+J: There's a heart on it too. It's very nice.
+L: Tell the fans... thank you, I guess.
+C: David!
+L: What? It's a nice sign!
+J: Ha ha! Back to you, guys!
+
+## scene j_kid_fan | any
+L: Jimmie, who's that next to you?
+J: This is my new friend! They're eight, and they want to be a rally driver!
+C: Oh, that's wonderful!
+J: They asked me who the best commentator is.
+L: And what did you say?
+J: I said Ava, because she knows everything.
+C~: Good answer, Jimmie.
+L: Hey!
+J: And then I said David, because he's the loudest.
+L: I'll take it.
+J: They want to say hi! Say hi! ...They're shy. Back to you!
+
+## scene j_marshal_story | any
+L: Jimmie, have you talked to the marshals today?
+J: I have, David! They're legends. Some of them have done this for thirty years.
+C: The marshals are the heroes of rally.
+J: One of them told me they once caught a runaway wheel with their bare hands.
+L: No way!
+J: That's what he said! He showed me the scar!
+C: That's dangerous, Jimmie.
+J: He says don't try it at home. I said, I don't have a rally car at home.
+L~: Not yet!
+J: Not yet! Back to you!
+
+## scene j_car_passes | car
+L: Jimmie, is the car coming past you?
+J: Any second now, David! I can hear it in the trees!
+C: Stay behind the tape, Jimmie.
+J: I'm behind the tape! Here it comes!
+J: Whoa! Did you hear that? The ground shook!
+L~: We heard you scream again, Jimmie.
+J: That was an excited scream, David! Totally different!
+C: How fast was it?
+J: Faster than my eyes, Ava! Just a blur and a noise!
+L: That's rally!
+J: That's rally! Back to you!
+
+## scene j_car_gravel | car
+J: David! Ava! I just got hit by gravel from that car!
+C: Are you okay, Jimmie?
+J: I'm fine! A little stone hit my microphone!
+L: Is the microphone okay?
+J: It's tough! Like me!
+C~: Maybe move back a little, Jimmie.
+J: The marshal just moved me back two meters. He's very protective.
+L: Good man.
+J: Back to you, guys! From a safer spot!
+
+## scene j_car_crowd_reaction | car
+L: How are the fans reacting to this run, Jimmie?
+J: They're going wild, David! Everyone's on their feet!
+C: Can they see the times down there?
+J: Somebody's got the live timing on their phone, and they're shouting the splits!
+L~: You've got your own commentator down there!
+J: He's very good, David. You might be out of a job!
+C: Is he louder than David?
+J: Nobody's louder than David, Ava.
+L: Thank you, Jimmie.
+J: That wasn't a compliment! Back to you!
+
+## scene j_crash_watch | crash
+L: Jimmie, did you see what happened down there?
+J: I heard it more than I saw it, David. Everybody went quiet for a second.
+C: Is everyone okay?
+J: The marshals were straight there. It's all under control.
+L: Good. That's what matters.
+J: The crowd gave the driver a big round of applause when they got going again.
+C: That's lovely to hear. Really.
+J: Rally fans are the best fans, Ava. Back to you.
+
+## scene j_studio_quiet | studio
+L: It's quiet on the stage. Jimmie, what's happening down there?
+J: Everybody's taking a break, David! Picnic time!
+C: What's on the menu?
+J: Sandwiches, sausages, cakes, and one guy has a whole barbecue!
+L: A whole barbecue?
+J: He brought it in a wheelbarrow, David. A wheelbarrow!
+C~: That's dedication.
+J: He says rally isn't rally without burgers.
+L: I agree with this man completely.
+J: I'll tell him! Back to you, guys!
+
+## scene j_studio_interviews | studio
+L: Jimmie, while it's quiet, who have you been talking to?
+J: Everybody, David! A family drove six hours to be here!
+C: Six hours? That's amazing.
+J: They come every year. The grandparents, the kids, even the dog.
+L: The dog's a rally fan?
+J: The dog barks every time a car goes past. Very enthusiastic dog.
+C: Just like David.
+L~: Hey!
+J: Ha! I'll tell the dog it has a twin! Back to you!
+
+## scene j_studio_game | studio
+J: David, Ava, we're playing a game down here!
+L: What game, Jimmie?
+J: Guess the next car's time! Closest guess wins a cupcake!
+C: Who made the cupcakes?
+J: A lady from the village. They're incredible.
+L: Put me down for a guess.
+J: What's your guess, David?
+L: Very fast.
+J: That's not a time, David!
+C~: I'll guess for him. Somewhere near the leader's time, plus a few seconds.
+J: Ava's in the lead! Back to you!
+
+## scene j_dance | any
+L: Jimmie, why are you dancing?
+J: The fans put music on, David! I couldn't help it!
+C: Is that the Macarena?
+J: It is! Somebody told me David loves the Macarena!
+L~: I do love the Macarena!
+C: Jimmie, please don't encourage him.
+J: Too late, Ava! The whole crowd is doing it!
+L: I'm doing it in the booth too!
+C: He is. He really is.
+J: Ha ha! Back to you, dancers!
+
+## scene j_jacket | any
+C: Jimmie, nice jacket.
+J: Thanks, Ava! A fan gave it to me. It's covered in rally patches.
+L: Are you going to give it back?
+J: They said keep it! They said I'm part of the family now!
+C: That's lovely. Sorry. That's very sweet.
+J: Ha! There it is again! Lovely!
+L: She can't help it, Jimmie.
+J: I love it. It's very Ava.
+C: Thank you, Jimmie. I think.
+J: Back to you, guys!
+
+## scene j_fan_club | any
+J: David, you'll never believe it. I have a fan club!
+L: You do?
+J: Three people! They made t-shirts that say "Jimmie's Army"!
+C: That's adorable, Jimmie.
+L: Where's my fan club?
+J: They said they'd make one for you too, if you shout less.
+L~: That's never going to happen.
+C: I'd join Jimmie's Army.
+J: Ava! You're the first official member from the booth!
+L: Traitor!
+J: Back to you, guys!
+
+## scene j_donuts | any
+L: Jimmie, are there donuts down there?
+J: There were, David. There are fewer donuts now.
+C: How many did you eat?
+J: I'm a journalist. I don't reveal my sources.
+L~: That's not what that means!
+J: I had three. Four. Okay, five.
+C: Jimmie!
+J: They were small! And the marshals had the rest!
+L: Save one for the booth next time.
+J: I'll try, David. No promises. Back to you!
+
+## scene j_hat_lost | any
+J: Guys, has anyone seen my hat?
+C: Your hat?
+J: The wind took it! It went over the tape and onto the stage!
+L: Oh no. Is it in the way?
+J: The marshal is getting it now. They're very brave.
+C: Don't go after it, Jimmie.
+J: I'm staying right here, Ava. I promise.
+L~: Last time you chased a hat, you ended up in a ditch.
+J: That was one time! And it was a very nice hat!
+C: Back to the booth, Jimmie.
+J: Back to you! Hat update later!
+
+## scene j_hat_back | any | after j_hat_lost
+L: Jimmie, did you get your hat back?
+J: I did, David! With tire marks on it!
+C: Somebody drove over your hat?
+J: The last car! Right over it! Now it's a rally hat!
+L~: That's the most rally thing ever.
+J: I'm never washing it. It's a souvenir.
+C: That's slightly disgusting, Jimmie.
+J: It's history, Ava! History!
+L: Frame it next to my mailbox photo.
+C: What mailbox photo?
+L: Never mind. Back to you, Jimmie!
+
+## scene j_flags | any
+L: Jimmie, how many flags can you see?
+J: David, I've counted flags from at least twelve countries!
+C: That's amazing. Rally brings everyone together.
+J: There's a group from Japan, a group from Brazil, and a very loud group from Finland!
+L: The Finns are always loud.
+J: They're singing! I don't understand a word, but I love it!
+C: Hyvää huomenta, Jimmie!
+J: What does that mean?
+C: Good morning, in Finnish.
+J: Hyvää huomenta, Finland! They're cheering! Back to you!
+
+## scene j_noise | any
+L: Jimmie, how loud is it down there?
+J: When the cars come past, I can't hear myself think, David!
+C: Do you have ear protection?
+J: I have earplugs! But then I can't hear you guys!
+L~: That's the dream for Ava.
+C: Don't put words in my mouth, David.
+J: I'm keeping one earplug in. One ear for the cars, one ear for you!
+C: Very clever, Jimmie.
+J: Back to you, half-deaf but happy!
+
+## scene j_question_ava | any
+J: Ava, a fan wants to ask you something!
+C: Of course! Go ahead.
+J: They want to know what the hardest thing about rally driving is.
+C: Trust. Trusting the notes, the car, and yourself, all at once.
+J: Wow. They're nodding very seriously.
+L: That was a great answer, Ava.
+J: Now they want to ask David something.
+L: Fire away!
+J: They want to know why you shout so much.
+L~: Passion, Jimmie! Pure passion!
+J: They're laughing! Back to you!
+
+## scene j_question_david | any
+J: David, a young fan has a question for you!
+L: I love questions! Go ahead!
+J: They want to know your favorite rally car ever.
+L: That's easy. The Lancia Delta S4.
+C: Of course it is. Loud and wild.
+J: They say good choice! But Ava, what's yours?
+C: The Lancia Stratos. Elegant and clever.
+J: The kid says you're both wrong. It's the Mini.
+L~: The Mini!
+C: Actually, that's a very good answer.
+J: The kid wins! Back to you!
+
+## scene j_weather_forecast | any
+L: Jimmie, any weather news from the stage?
+J: The local farmer says rain is coming in an hour, David.
+C: How does he know?
+J: He says his knee hurts when it's going to rain.
+L~: That's very scientific.
+J: He says his knee has never been wrong in forty years!
+C: Better than most weather apps.
+J: I trust the knee, Ava.
+L: We'll keep an eye on the knee forecast. Back to you, Jimmie!
+J: Knee forecast, signing off!
+
+## scene j_quiz_booth | any
+J: Quick quiz for the booth, from the crowd!
+L: Bring it on, Jimmie!
+J: Which country is famous for the Safari Rally?
+L: Kenya!
+J: Correct! One point to David! Ava, which car won the first world manufacturers' title?
+C: The Alpine A110. Nineteen seventy-three.
+J: The crowd says correct! With the year too!
+L: Show-off.
+C~: It's called knowledge, David.
+J: Final score, one each! But Ava gets a bonus for the year!
+L: That's rigged!
+J: Back to you, guys!
+
+## scene j_pep_talk | slow
+L: Jimmie, the times are a bit slow right now. How are the fans feeling?
+J: They don't care, David! They're cheering for every car!
+C: That's what I love about rally fans.
+J: There's a guy here shouting "you can do it" at every single car.
+L: Every car?
+J: Every car! Fast ones, slow ones, the marshal's van!
+C~: The marshal's van?
+J: He says everyone deserves encouragement, Ava!
+L: I like this man.
+J: Back to you! Go, everyone, go!
+
+## scene j_fast_reaction | fast
+J: David! Ava! That last car was so fast, the crowd went silent!
+L: Silent?
+J: Like, jaws on the floor. Then everybody screamed at once!
+C: That's the best reaction you can get.
+J: One guy dropped his sandwich!
+L~: Oh no, the sandwich!
+J: A dog ate it. Everyone's happy. Except the guy.
+C: Poor guy.
+J: Back to you! That was incredible!
+
+## scene j_christmas | christmas
+L: Jimmie, are the fans getting into the Christmas spirit down there?
+J: David, there's a guy in a full Santa suit with a rally helmet!
+C: That's amazing!
+J: And his reindeer are three kids with antlers and checkered flags!
+L~: Rally Santa!
+J: He's giving out candy canes to the marshals!
+C: Did you get one?
+J: I got two, Ava. Santa says I've been very good this year.
+L: That's debatable.
+J: Ho ho ho! Back to you!
+
+## scene j_weekend_crowd | weekend
+L: Jimmie, it's the weekend. Is it busy down there?
+J: Busiest I've ever seen, David! People everywhere!
+C: Families?
+J: Families, friends, a group of grandmas with a giant banner!
+L: What does the banner say?
+J: "Grannies love sideways!" I'm not making that up!
+C~: That's brilliant. Fantastic, I mean.
+J: Ha! I heard the brilliant, Ava!
+L: Back to you, Jimmie. Say hi to the grannies!
+J: They say hi back! They love you, David!
+
+## scene j_monday | monday
+J: Happy Monday from the stage, guys!
+L: You sound very cheerful for a Monday, Jimmie.
+J: Why not? I'm at a rally! Best office in the world!
+C: That's a lovely way to see it.
+J: The fans here all took the day off work, by the way.
+L~: All of them?
+J: All of them! One guy says he has "a very bad cold." He looks very healthy.
+C: Don't tell his boss.
+J: I won't! Secret's safe! Back to you!
+
+## scene j_lunch_invite | any
+J: David, Ava, the fans have invited us all to a barbecue after the show!
+L: All of us?
+J: All three of us! They want to meet the booth!
+C: That's so kind.
+L: I'm in. Ava?
+C: I'll come. If someone saves me a veggie burger.
+J: I'll guard it with my life, Ava.
+L~: You'll eat it, Jimmie.
+J: I would never! Probably never!
+C: It's a date, then.
+J: A date? Ooh! Did you hear that, David?
+L: Back to you, Jimmie!
+
+## scene j_story_first_job | any
+C: Jimmie, how did you become a stage reporter?
+J: Ha! I used to sell programs at rallies when I was a teenager.
+L: No way!
+J: I talked to everyone. The fans, the marshals, the mechanics.
+C: And someone noticed?
+J: A producer heard me describing a crash to a crowd of tourists. Gave me a microphone the next week!
+L~: Born for it!
+J: And now I get to work with you two legends.
+C: That's very sweet, Jimmie.
+J: Don't tell anyone I said legends. Back to you!
+
+## scene j_compare_booth | any
+J: Can I say something, guys?
+L: Go ahead, Jimmie.
+J: I can hear you two from down here, on the speakers.
+C: Oh no. What did we say?
+J: Nothing bad! The fans just love when you laugh together.
+L: They do?
+J: Someone said it's like listening to friends at a kitchen table.
+C: That's really lovely. I'm keeping lovely for that one.
+J: Ha! I'll allow it, Ava!
+L: Thanks, Jimmie. That means a lot.
+J: Back to you, friends!
+
+## scene j_greece_heat | greece
+L: Jimmie, how is it in Greece?
+J: David, it's like standing inside an oven!
+C: The cars must be suffering too.
+J: The rocks are so hot, a fan fried an egg on one!
+L~: No way!
+J: I saw it with my own eyes! A perfect egg!
+C: Please don't eat it, Jimmie.
+J: Too late, Ava. Needed salt.
+L: Back to the booth, chef Jimmie!
+
+## scene j_sweden_cold | sweden
+L: Jimmie, how cold is it in Sweden?
+J: David, my microphone has frost on it!
+C: Are you dressed properly?
+J: I'm wearing two hats and a scarf that a Swedish grandma knitted for me.
+L: She knitted it for you?
+J: Just now! She said I looked sad and cold!
+C~: That's adorable.
+J: It has a little moose on it! I love it!
+L: Keep it, Jimmie!
+J: Forever! Back to you, guys!
+
+## scene j_wales_mud | wales
+J: Hello from Wales, where I am covered in mud!
+L: How did that happen, Jimmie?
+J: I slipped walking to the stage. Face first.
+C: Oh no! Are you hurt?
+J: Only my pride, Ava. The sheep were watching.
+L~: The sheep!
+C: Did you name any of them?
+J: There's one called Delta, apparently. The farmer told me.
+C: Wait. Really?
+J: Really! Black face, very fluffy.
+C: That's a sign, David.
+L: Back to you, Jimmie!
+
+## scene j_kenya_safari | kenya
+L: Jimmie, how's the Safari?
+J: David, I just saw a giraffe! A real giraffe!
+C: An elegant giraffe?
+J: The most elegant giraffe in the world, Ava!
+L~: Like Ava, apparently.
+C: David!
+J: Ooh, what's this? What did I miss?
+L: Nothing, Jimmie! Back to the giraffe!
+J: The giraffe is watching the cars! Back to you!
+
+## scene j_london_crowd | london
+J: David, Ava, London is packed today!
+L: How many people, Jimmie?
+J: Thousands! Tourists who didn't even know there was a rally!
+C: What do they think?
+J: One couple asked me if this is a new kind of taxi!
+L~: A very fast taxi!
+J: I told them yes. Five pounds to Big Ben, ten seconds flat!
+C: Jimmie!
+J: Back to you, guys!
