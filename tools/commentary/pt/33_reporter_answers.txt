@@ -1,0 +1,480 @@
+# A repórter na beira da especial, tudo gravado (en/33_reporter_answers.txt): a chamada da cabine (o nome:
+# names.py 'interview', depois o tempo), e depois a fala dela para aquela resposta.
+
+## reporter_time | lead | high
+Pararam o cronômetro em {TIME}! Com você!
+{TIME} no cronômetro pra eles! Pode falar!
+Um tempo de {TIME}! O que te disseram?
+Fizeram {TIME}! Conta aí!
+{TIME} pra eles hoje! Vamos pra beira da especial!
+Chegaram em {TIME}! Vamos ouvir!
+
+## reporter_dnf | lead | high
+A passagem não saiu como queriam, mas pararam pra conversar! Com você!
+Não foi o dia deles lá fora, mas bateram um papo com a gente! Pode falar!
+Sem chegada pra eles hoje, mas com muita coisa pra contar! Vai!
+
+## reporter_anon_time | lead | high
+Nossa repórter acabou de falar com alguém que fez {TIME}! Com você!
+Na beira da especial, alguém que parou o cronômetro em {TIME} falou com a gente! Pode falar!
+Nossa repórter pegou alguém saindo da especial, {TIME} no cronômetro! O que disseram?
+
+## rep_feel_0 | reporter | normal
+Obrigada! Aqui eles estão eufóricos. Pé embaixo, me disseram, e amaram cada segundo!
+Nossa, que sorriso! Pé embaixo do começo ao fim, e adoraram!
+Que reação! Pé embaixo o tempo todo, dizem, e não param de sorrir!
+
+## rep_feel_1 | reporter | normal
+Obrigada! Muito calmos, muito tranquilos. Constante e limpa, me disseram, e foi bem isso que se viu!
+Bem comedidos! Constante e limpa, sem drama, e estão felizes com isso!
+Muito frios! Foi constante e limpa, dizem, e assinam embaixo todo dia!
+
+## rep_feel_2 | reporter | normal
+Obrigada! Aqui tem um suspiro. Bagunçada, dizem, erros demais, e eles sabem!
+Resposta sincera! Foi bagunçada, alguns erros a mais. Já estão pensando na próxima!
+Estão balançando a cabeça! Erros demais, dizem, uma passagem bagunçada. Mas vão voltar!
+
+## rep_feel_3 | reporter | normal
+Ai, ai! Não esconderam nada. Uma palavra: desastre! Mas pelo menos estão rindo!
+Obrigada! Chamaram de desastre, e o público aplaudiu mesmo assim!
+Rá! Um desastre, um desastre total, me disseram. Mas sabe o quê? Querem ir de novo!
+
+## rep_hardest_0 | reporter | normal
+Obrigada! Pra eles, os trechos rápidos. Tem que segurar a respiração e confiar nas notas!
+Os trechos rápidos! Foi isso que pegou. Dá medo nessa velocidade, no bom sentido!
+Os trechos rápidos foram os mais difíceis. Palavras deles: meu coração ainda está disparado!
+
+## rep_hardest_1 | reporter | normal
+Obrigada! Os grampos! Os grampos fechados foram o verdadeiro teste hoje!
+Apontaram direto pros grampos! Fechados, lentos e fáceis de errar!
+Pra eles, foram os grampos. Freio de mão demais, de menos, é uma linha muito fina!
+
+## rep_hardest_2 | reporter | normal
+Obrigada! A aderência mudando, dizem. Numa curva tem, na outra some!
+O mais difícil foi a aderência mudando o tempo todo. Nunca dá pra saber o que vem!
+A aderência! Mudava sem parar, e tem que ler a estrada metro a metro!
+
+## rep_hardest_3 | reporter | normal
+Obrigada! Resposta interessante: manter o foco. Uma distração e acabou!
+O mais difícil não foi curva nenhuma, dizem. Foi manter o foco a especial inteira!
+A concentração! Nove minutos sem nenhum pensamento escapar!
+
+## rep_car_0 | reporter | normal
+Obrigada! Hoje estão apaixonados pelo carro. Perfeito, dizem, um sonho!
+Que felicidade! O carro estava perfeito, um sonho de pilotar!
+Não param de elogiar o carro! Um sonho, fez tudo o que pediram!
+
+## rep_car_1 | reporter | normal
+Obrigada! O carro estava bom, dizem, mas um pouco nervoso de traseira!
+O carro estava bom, mas meio nervoso. Tem que tomar cuidado com ele!
+Carro bom, só um pouquinho nervoso no rápido. Mas seguraram bem!
+
+## rep_car_2 | reporter | normal
+Obrigada! Uma difícil. O carro estava muito difícil de pilotar hoje!
+Uma verdadeira briga lá fora! Difícil de pilotar, dizem, e deu pra ver!
+Difícil de pilotar, esse é o veredito. Trabalharam no volante o tempo todo!
+
+## rep_car_3 | reporter | normal
+Obrigada! O carro brigou com eles a especial inteira, dizem. Uma luta livre!
+Rá! Brigou comigo o tempo todo, me disseram. Cada curva uma batalha!
+Estão exaustos! O carro lutou contra eles do começo ao fim!
+
+## rep_pace_0 | reporter | normal
+Obrigada! Estavam bem no limite, dizem, o tempo todo!
+No limite! Era lá que estavam. Não deixaram nada pra trás!
+O ritmo estava no fio da navalha. Um pouco mais e era árvore!
+
+## rep_pace_1 | reporter | normal
+Obrigada! Um pouco cautelosos, dizem. Primeiro uma passagem limpa!
+Admitem: um pouco cautelosos hoje. Tem mais tempo aí, eles sabem!
+Seguraram um pouco. Cautelosos, mas guardando algo pra próxima!
+
+## rep_pace_2 | reporter | normal
+Obrigada! Muito sinceros. Lentos demais, dizem, e eles sabem!
+Falaram na hora: lento demais, eu sei! Já estão planejando a próxima!
+Rá! Lentos demais, dizem, e não estão felizes. Vão voltar logo!
+
+## rep_pace_3 | reporter | normal
+Obrigada! Uau, acima do limite, dizem! Estavam se segurando na ponta dos dedos!
+Passaram do limite! Uns momentos que preferem esquecer!
+Acima do limite, é o que dizem! Corajosos, muito corajosos, talvez demais!
+
+## rep_moment_0 | reporter | normal
+Obrigada! Nada de drama pra eles. Tudo sob controle, dizem!
+Tudo sob controle. Bem limpinho, nenhum susto!
+Nenhum momento grande, dizem! Tudo sob controle do começo ao fim!
+
+## rep_moment_1 | reporter | normal
+Obrigada! Um sustinho, dizem. Só um momento, mas acordou eles!
+Teve um pequeno susto. Uma escorregada, uma balançada, e seguiram!
+Só um momento, dizem. Um sustinho, nada mais, mas o coração pulou!
+
+## rep_moment_2 | reporter | normal
+Obrigada! Nossa, um susto enorme, dizem! Aqui eles ainda estão tremendo!
+Tiveram um enorme lá fora! De lado, quase na beirada!
+Um susto grande, grande! Por um segundo acharam que tinha acabado!
+
+## rep_moment_3 | reporter | normal
+Obrigada! Saíram da pista, dizem! Mas voltaram e continuaram!
+Ah não, saíram da estrada! Mas estão rindo, e isso é bom sinal!
+Saíram, dizem! Um passeio pelo mato, mas estão bem!
+
+## rep_notes_0 | reporter | normal
+Obrigada! Confiança total nas notas, dizem. Se está escrito pé embaixo, é pé embaixo!
+Confiaram totalmente nas notas. Cada lombada, cada curva!
+Fé total nas notas! E deu pra ver!
+
+## rep_notes_1 | reporter | normal
+Obrigada! Na maior parte, dizem. Confiaram nas notas, com uma ou duas exceções!
+Na maior parte. Umas lombadas fizeram eles pensarem duas vezes!
+Na maior parte, essa é a resposta! Uma curva surpreendeu, com nota ou sem nota!
+
+## rep_notes_2 | reporter | normal
+Obrigada! Não muito, dizem! Pilotaram pelo que viam!
+Interessante! Hoje não confiaram muito nas notas. Olho na estrada e reagir!
+Não muito, dizem! Preferem ver a estrada com os próprios olhos!
+
+## rep_notes_3 | reporter | normal
+Obrigada! De memória, dizem! Sabem essa especial de cor!
+Rá! De memória, me disseram! Já fizeram tantas vezes que nem precisam de notas!
+Pilotaram de memória! Cada curva guardada na cabeça!
+
+## rep_tyres_0 | reporter | normal
+Obrigada! Ainda ótimos no fim, dizem. Muito suaves com os pneus!
+Os pneus ainda estavam bons na chegada. Isso é pilotagem limpa!
+Os pneus? Ainda ótimos! Aderência até o fim!
+
+## rep_tyres_1 | reporter | normal
+Obrigada! Os pneus começaram a cair no fim, dizem!
+Nos últimos quilômetros os pneus foram caindo. Deu pra sentir!
+Começando a acabar! O trecho final foi meio sabão!
+
+## rep_tyres_2 | reporter | normal
+Obrigada! Completamente acabados, dizem! Não sobrou nada no fim!
+Os pneus estavam totalmente acabados no fim. Como andar no sabão!
+Rá! Acabados, completamente acabados! Na chegada escorregavam em toda curva!
+
+## rep_tyres_3 | reporter | normal
+Obrigada! Nem repararam, dizem! Ocupados demais pilotando!
+Nem pensaram nos pneus. Cabeça baixa, pé embaixo!
+Perguntei dos pneus, e a resposta foi: nem reparei! Outras preocupações!
+
+## rep_again_0 | reporter | normal
+Obrigada! Agora mesmo, dizem! Voltariam direto pra largada!
+Fariam de novo agora mesmo! Amaram demais!
+Agora mesmo! Dá a chave e eles já foram!
+
+## rep_again_1 | reporter | normal
+Obrigada! Talvez amanhã, dizem. Primeiro um chá!
+Talvez amanhã. Um descanso e eles tentam de novo!
+Talvez amanhã! Por hoje já deu dessa estrada!
+
+## rep_again_2 | reporter | normal
+Obrigada! Nunca mais, dizem! Rá! Acho que não é sério!
+Nunca mais! Essa especial deixou marca!
+Nunca mais, e estão falando sério! Pelo menos por hoje!
+
+## rep_weather_0 | reporter | normal
+Obrigada! Perfeitas pra eles, dizem. As condições caíram como uma luva!
+As condições estavam perfeitas pra eles. Não dá pra pedir mais!
+Perfeito! Exatamente o tempo que queriam!
+
+## rep_weather_1 | reporter | normal
+Obrigada! Difícil mas divertido, dizem! As melhores condições!
+Estava complicado lá fora, mas muito divertido! Estão sorrindo!
+Difícil mas divertido, esse é o veredito! Um desafio de verdade, e curtiram!
+
+## rep_weather_2 | reporter | normal
+Obrigada! Assustador, dizem! As condições mexeram com eles!
+As condições estavam assustadoras. Difícil de ver, difícil de confiar!
+Assustador, essa foi a palavra! Cada curva parecia uma aposta!
+
+## rep_weather_3 | reporter | normal
+Obrigada! Horríveis, dizem! Não curtiram nada as condições!
+As condições estavam horríveis. Sobreviver, esse era o plano!
+Horríveis, absolutamente horríveis! Estão felizes que acabou!
+
+## rep_start_0 | reporter | normal
+Obrigada! Uma largada perfeita, dizem! Saíram feito foguete!
+A largada foi perfeita. Limpa, direto pra primeira curva!
+Largada perfeita! É o que dizem, e estão orgulhosos!
+
+## rep_start_1 | reporter | normal
+Obrigada! Uma patinada na largada, dizem, mas nada grave!
+Um pouco de patinada na linha. Um pouco de fumaça, muito barulho!
+Uma patinadinha! Não foi a largada mais limpa, mas saíram!
+
+## rep_start_2 | reporter | normal
+Obrigada! Lenta, dizem, estavam dormindo na largada! Rá!
+Dormiram na linha! Uma largada lenta, eles admitem!
+Rá! Lenta, eu estava dormindo, foi o que me disseram! Um café antes da próxima!
+
+## rep_finish_0 | reporter | normal
+Obrigada! Muito felizes com o tempo, dizem! Sorriso enorme aqui!
+Estão muito felizes com o tempo. E com razão!
+Muito felizes! Estão olhando a tabela desde cedo!
+
+## rep_finish_1 | reporter | normal
+Obrigada! Está ok, dizem. Nem ótimo, nem ruim, só ok!
+O tempo está ok. Razoável, mas querem mais!
+Está ok, essa é a resposta! Nem pulando de alegria, nem decepcionados!
+
+## rep_finish_2 | reporter | normal
+Obrigada! Tem mais aí, dizem! Sabem onde está o tempo!
+Com certeza tem mais tempo aí. Vão voltar pra buscar!
+Tem mais! Umas curvas que querem fazer de novo!
+
+## rep_finish_3 | reporter | normal
+Obrigada! Decepcionados, dizem. Queriam muito mais hoje!
+Estão decepcionados com o tempo. Difícil esconder!
+Decepcionados. Mas o público deu um aplauso lindo!
+
+## rep_brakes_0 | reporter | normal
+Obrigada! O mais tarde possível, dizem! Corajosos, muito corajosos!
+Frearam o mais tarde que tiveram coragem, toda vez!
+O mais tarde possível! Essa foi a resposta, com um sorrisão!
+
+## rep_brakes_1 | reporter | normal
+Obrigada! Com bom senso, dizem! Freia cedo, sai rápido!
+Frearam com bom senso. Entra devagar, sai rápido, a velha regra!
+Com bom senso! Nada de heroísmo nas freadas hoje!
+
+## rep_brakes_2 | reporter | normal
+Obrigada! Cedo demais, admitem! Rá! Eles sabem!
+Frearam cedo demais. Muito tempo pra ganhar ali, dizem!
+Cedo demais! Os pontos de frenagem deram um pouco de medo!
+
+## rep_mood_0 | reporter | normal
+Obrigada! Uma palavra: elétricos! Estão a mil!
+Estão a mil! Dá pra sentir a energia aqui!
+Elétricos! É a palavra deles, e dá pra ver!
+
+## rep_mood_1 | reporter | normal
+Obrigada! Aliviados, dizem! Felizes que acabou!
+Estão aliviados. Um suspiro na chegada!
+Aliviados! Esse é o humor agora. A pressão foi embora!
+
+## rep_mood_2 | reporter | normal
+Obrigada! Frustrados, dizem. Dava pra ouvir na voz!
+Estão frustrados. Sabem que tinham mais!
+Frustrados! Já estão revendo tudo na cabeça!
+
+## rep_mood_3 | reporter | normal
+Obrigada! Exaustos, dizem! Essa especial tirou tudo!
+Estão exaustos. Braços de gelatina!
+Exaustos! Mal conseguiam levantar os braços pra acenar pro público!
+
+## rep_best_bit_0 | reporter | normal
+Obrigada! A parte favorita foi a largada, dizem! Aquela adrenalina na linha!
+O que mais gostaram foi a largada. A adrenalina!
+A largada! É a parte favorita. Nada se compara!
+
+## rep_best_bit_1 | reporter | normal
+Obrigada! O trecho do meio, dizem! Foi ali que acharam o ritmo!
+O meio foi o favorito. Fluido, rápido, perfeito!
+O meio! É ali que a especial ganha vida de verdade!
+
+## rep_best_bit_2 | reporter | normal
+Obrigada! A reta final até a chegada, dizem! Forçando até o fim!
+A última parte foi a melhor. Tudo ou nada!
+O final da especial! Foi ali que mais se divertiram!
+
+## rep_best_bit_3 | reporter | normal
+Obrigada! A linha de chegada, dizem! Rá! Só ter terminado!
+A parte favorita foi a linha de chegada. Acho que é sério!
+A linha de chegada! Essa é a resposta, e adoro a sinceridade!
+
+## rep_risk_0 | reporter | normal
+Obrigada! Sim, um grande risco, e valeu a pena, dizem! Muito felizes!
+Arriscaram muito lá fora, e deu certo!
+Um risco que valeu a pena! Foram pra cima, e funcionou!
+
+## rep_risk_1 | reporter | normal
+Obrigada! Sim, um grande risco, dizem, e não deu certo! Rá!
+Arriscaram, e não deu. Lição aprendida!
+Foram pra cima, dizem, e não deu. Mas sem arrependimento!
+
+## rep_risk_2 | reporter | normal
+Obrigada! Não, jogaram seguro, dizem. Primeiro uma passagem limpa!
+Nenhum risco grande. Seguro e constante!
+Jogaram seguro! Outras chances virão!
+
+## rep_rival_0 | reporter | normal
+Obrigada! Estavam correndo contra o líder, dizem! Mirando alto!
+Hoje estavam caçando o líder. Grandes ambições!
+O líder! Era contra ele que corriam. Sem medo!
+
+## rep_rival_1 | reporter | normal
+Obrigada! Contra um amigo, dizem! Tem uma rivalidadezinha!
+Hoje correram contra um amigo. O orgulho está em jogo!
+Um amigo! Estão disputando com um parceiro, e querem ganhar!
+
+## rep_rival_2 | reporter | normal
+Obrigada! Contra o próprio melhor tempo, dizem! Sempre melhorando!
+Hoje correram contra si mesmos. O próprio recorde!
+O próprio melhor tempo! O único rival que importa, dizem!
+
+## rep_rival_3 | reporter | normal
+Obrigada! O cronômetro, mais ninguém, dizem! Bem rali!
+Corriam só contra o cronômetro. Rali puro!
+O cronômetro e mais ninguém! Adoro essa resposta!
+
+## rep_setup_0 | reporter | normal
+Obrigada! Nenhuma mudança, dizem! O acerto estava perfeito!
+O acerto estava perfeito. Não mexeriam em nada!
+Perfeito! É o que dizem do acerto. Muito felizes!
+
+## rep_setup_1 | reporter | normal
+Obrigada! Mais macio, por favor, dizem! O carro pulava pra todo lado!
+Da próxima vez, mais macio. Duro demais pra esses buracos!
+Mais macio, por favor! As costas deles concordam!
+
+## rep_setup_2 | reporter | normal
+Obrigada! Mais duro, por favor, dizem! O carro balançava demais!
+Deixariam mais duro. No rápido ficava meio solto!
+Mais duro, por favor! Querem o carro mais esperto na próxima!
+
+## rep_setup_3 | reporter | normal
+Obrigada! Nunca mexem no acerto, dizem! Rá! É só pilotar!
+Nunca mudam o acerto. O que o carro der, está bom!
+Nunca, dizem! Entra, pilota, e pronto!
+
+## rep_codriver_0 | reporter | normal
+Obrigada! O navegador deles diria: ótimo trabalho! Muito orgulhoso!
+Se tivessem navegador, ouviriam: ótimo trabalho! Acho que têm razão!
+Ótimo trabalho! É o que o navegador diria, segundo eles!
+
+## rep_codriver_1 | reporter | normal
+Obrigada! Vai mais devagar! Isso que o navegador diria, pelo jeito! Rá!
+Um navegador ia gritar "vai mais devagar!" a especial inteira!
+Mais devagar, dizem! O navegador imaginário estava muito nervoso!
+
+## rep_codriver_2 | reporter | normal
+Obrigada! Me deixa descer! Rá! Isso que o navegador diria!
+Um navegador ia implorar "me deixa descer!" já na segunda curva!
+Me deixa descer! Essa é a resposta, e o público adorou!
+
+## rep_surface_0 | reporter | normal
+Obrigada! Muita aderência, dizem! A estrada estava linda hoje!
+O piso tinha muita aderência. Perfeito pra acelerar!
+Muita aderência! A estrada estava do lado deles!
+
+## rep_surface_1 | reporter | normal
+Obrigada! Escorregadio em alguns pontos, dizem! Tinha que tomar cuidado!
+A estrada escorregava em alguns pontos. Pegou eles uma ou duas vezes!
+Escorregadio em alguns pontos! Algumas curvas pareciam vidro!
+
+## rep_surface_2 | reporter | normal
+Obrigada! Como gelo em todo lugar, dizem! Cada curva uma derrapada!
+Era como pilotar no gelo o tempo todo!
+Como gelo! Só de continuar já é coragem!
+
+## rep_hero_0 | reporter | normal
+Obrigada! Uma lenda do pé embaixo, dizem! Foi assim que pilotaram hoje!
+Pilotaram como uma lenda do pé embaixo! Eu acredito!
+Uma lenda do pé embaixo! É o herói deles hoje, e combinou!
+
+## rep_hero_1 | reporter | normal
+Obrigada! Um professor da suavidade, dizem! Calmo, limpo, preciso!
+Hoje pilotaram como um professor da suavidade. Muito limpo!
+O professor da suavidade! É o estilo deles hoje!
+
+## rep_hero_2 | reporter | normal
+Obrigada! Um maluco do Grupo B, dizem! Rá! Selvagem!
+Pilotaram como um maluco do Grupo B! O público foi à loucura!
+Um maluco do Grupo B! Essa é a resposta, e parece bem certa!
+
+## rep_hero_3 | reporter | normal
+Obrigada! Ninguém, só eu, dizem! O próprio estilo!
+Não pilotaram como ninguém. Só eles mesmos!
+Ninguém, só eu! Adorei!
+
+## rep_lines_0 | reporter | normal
+Obrigada! Todas que deu, dizem! Cortaram tudo!
+Cortaram todas as curvas possíveis. Muito agressivo!
+Todas que eu pude! Essa é a resposta sobre cortar curvas!
+
+## rep_lines_1 | reporter | normal
+Obrigada! Só as seguras, dizem! Pilotagem inteligente!
+Só cortaram as curvas seguras. Senão o risco não compensa!
+Só as seguras! Uma abordagem sensata!
+
+## rep_lines_2 | reporter | normal
+Obrigada! Nada de cortar, dizem! Ficaram na estrada!
+Ficaram na estrada o tempo todo. Nada de cortar!
+Não, fiquei na estrada! Muito limpo!
+
+## rep_jumps_0 | reporter | normal
+Obrigada! Pé embaixo em todas, dizem! Cada lombada!
+Passaram pé embaixo em todo salto! Corajosos!
+Pé embaixo em todas! Essa é a resposta sobre as lombadas!
+
+## rep_jumps_1 | reporter | normal
+Obrigada! Tiraram o pé algumas vezes, dizem. Nada de errado nisso!
+Tiraram o pé em algumas lombadas. Melhor prevenir!
+Umas tiradas de pé! Algumas lombadas dão medo!
+
+## rep_jumps_2 | reporter | normal
+Obrigada! Um salto quase acabou com tudo, dizem! Que aterrissagem!
+Um dos saltos quase acabou com a passagem deles!
+Um quase acabou com tudo! Coração na boca!
+
+## rep_music_0 | reporter | normal
+Obrigada! Heavy metal, dizem! É a trilha sonora dessa passagem!
+A trilha sonora seria heavy metal! Alto e rápido!
+Heavy metal! Já estou ouvindo!
+
+## rep_music_1 | reporter | normal
+Obrigada! Algo clássico, dizem! Suave e elegante!
+A trilha sonora seria música clássica. Muito elegante!
+Algo clássico! Então foi uma passagem bonita!
+
+## rep_music_2 | reporter | normal
+Obrigada! Música de circo, dizem! Rá! Foi esse tipo de passagem!
+A trilha sonora seria música de circo! Caos pra todo lado!
+Música de circo! Essa é a resposta, e estão rindo!
+
+## rep_music_3 | reporter | normal
+Obrigada! Uma balada triste, dizem. Não foi a passagem que queriam!
+A trilha sonora seria uma balada triste. Coitados!
+Uma balada triste! A gente vai animar eles!
+
+## rep_tomorrow_0 | reporter | normal
+Obrigada! Frear mais tarde na próxima, dizem!
+Na próxima vão frear mais tarde. Hora de ter coragem!
+Frear mais tarde! Esse é o plano pra próxima!
+
+## rep_tomorrow_1 | reporter | normal
+Obrigada! Ser mais suave na próxima, dizem!
+Querem ser mais suaves. Menos briga com o carro!
+Mais suave! Esse é o objetivo pra próxima!
+
+## rep_tomorrow_2 | reporter | normal
+Obrigada! Ficar na estrada na próxima, dizem! Rá!
+O plano é simples: ficar na estrada!
+Ficar na estrada! É o objetivo, e é um bom objetivo!
+
+## rep_tomorrow_3 | reporter | normal
+Obrigada! Nada, dizem, foi perfeito! Muito confiantes!
+Não mudariam nada. Foi perfeito!
+Nada! Foi perfeito! Adoro a confiança!
+
+## rep_fun_0 | reporter | normal
+Obrigada! Quatro de quatro, dizem! Incrível!
+Quatro de quatro de diversão! Sorrisão!
+Quatro, incrível! É a nota deles, e é pra valer!
+
+## rep_fun_1 | reporter | normal
+Obrigada! Três de quatro, dizem. Bem divertido!
+Foi um três. Divertido, mas não perfeito!
+Três, bem divertido! É a nota da passagem!
+
+## rep_fun_2 | reporter | normal
+Obrigada! Dois de quatro, dizem. Mais ou menos!
+Só um dois. Diversão pela metade hoje!
+Dois, mais ou menos! Não foi o melhor dia!
+
+## rep_fun_3 | reporter | normal
+Obrigada! Um de quatro, dizem. Sofrido!
+Um de quatro. Sofrido do começo ao fim!
+Um, sofrido! Mas agora já estão rindo!

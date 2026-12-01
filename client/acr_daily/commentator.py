@@ -928,7 +928,7 @@ class Booth:
         if item.get('rest'):                             # (the chat's next line, straight after)
             ev_next = item.get('rest_event') or 'scene'
             self.push(ev_next, now, prio=item['prio'], chain=True, exp=exp + 4.0, line=item['rest'][0],
-                      rest=item['rest'][1:], rest_event=ev_next)
+                      rest=item['rest'][1:], rest_event=ev_next, vals=item.get('vals'))
             return True
         if item['event'] == 'reporter':                  # (the reporter on the stage handed back: a word from the booth)
             if self.rnd.random() < 0.85:

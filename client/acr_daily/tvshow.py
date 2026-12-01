@@ -402,8 +402,11 @@ director = Director()
 # (the user, 1 Dec 2026: "the commentators can call the correspondent who is currently on the stage ... where that person
 # says they just interviewed XXXX, who just did a time XX:XX:XX ... and they said .... <the answer from questionare> and
 # elaborates ... The live results of the questionare should also be one of the windows sometimes"): the drivers' answers
-# after their runs (questionnaire.py) told by the reporter on the stage (the server writes and voices it:
-# src/tvreporter.js; her stage's sound put on here: stagemic.py), and the poll of the question most answered today.
+# after their runs (questionnaire.py) told by the reporter on the stage, all recorded (the user, 1 Dec 2026: "i thought
+# about MCQ as you can just put predefined commentary without api"): the booth hands over with the driver's name (their
+# own recorded line, names.py 'interview') and time (number clips), she answers with her line for that very answer
+# (rep_<question>_<answer>, recorded with the stage's sound on: tools/commentary/stagemic.py), the booth thanks her;
+# and the poll of the question most answered today.
 POLL_EVERY_S = 60.0             # the daily's answers asked again this often
 REPORT_GAP_S = (150.0, 260.0)   # the reporter: at most this often (drawn between), not in the first minute
 POLL_SHOW_GAP_S = 240.0         # the poll's window: at most this often...
@@ -418,20 +421,19 @@ class Reporter:
         self.live = {}             # comments_live's answer
         self.asked_at = -1e9
         self.next_report = None
-        self.told = []             # comment ids told already
+        self.told = set()          # answers told already: (id, updated)
         self.busy = False
-        self.ready = None          # a report fetched and made, waiting to be said: {'path', 'ms', 'name', ...}
-        self.now = None            # the report on screen: as ready, with 'until'
+        self.now = None            # the report on screen: the answer told ({name, ms, q, a, ...}), with 'until'
         self.poll_at = -1e9        # the poll's window last shown
         self.poll_until = -1e9
 
     def reset(self, on, now):
         if on != self.on:
-            self.on, self.live, self.ready, self.now = on, {}, None, None
+            self.on, self.live, self.now = on, {}, None
             self.asked_at, self.next_report = -1e9, now + 60.0
 
     def tick(self, a, w, booth, now):
-        """Every step of TV's WATCH (live, a daily): the answers asked, a report fetched, said when the moment allows."""
+        """Every step of TV's WATCH (live, a daily): the answers asked now and then, one told when the moment allows."""
         ch = w.ch() or {}
         on = ch.get('id')
         if w.kind != 'daily' or not on or not a.s.get('token'):
@@ -440,24 +442,12 @@ class Reporter:
         if now - self.asked_at >= POLL_EVERY_S and not self.busy:
             self.asked_at = now
             self._bg(self._ask_live, a, on)
-        if self.next_report is not None and now >= self.next_report and not self.busy and self.ready is None:
-            self.next_report = now + 30.0           # (asked again soon if nothing came)
-            self._bg(self._fetch, a, on, booth)
         if self.now is not None and now > self.now['until']:
             self.now = None
-        r = self.ready
-        if r is not None and booth is not None and director.clip is None and not booth.speaking(now) and \
-                not booth.pending:
-            self.ready = None
-            self.now = dict(r, until=now + 4.0 + r['ms'] / 1000.0 + 3.0)
-            line = {'id': 'rep-%s' % r['id'], 't': r['line'], 'v': 'reporter', 'ms': r['ms'], 'path': r['path'],
-                    'f': ''}
-            # ("Let's go down to the stage!", then her, then a word back from the booth)
-            if booth.bank is None or booth.bank.has('reporter_call'):
-                booth.push('reporter_call', now, prio=7, exp=8.0, rest=[line], rest_event='reporter')
-            else:                                   # (a language without the booth's handover yet: her alone)
-                booth.push('reporter', now, prio=7, exp=8.0, line=line)
-            self.next_report = now + booth.rnd.uniform(*REPORT_GAP_S)
+        if self.next_report is not None and now >= self.next_report and booth is not None and \
+                director.clip is None and not booth.speaking(now) and not booth.pending:
+            told = self.tell(booth, now)
+            self.next_report = now + (booth.rnd.uniform(*REPORT_GAP_S) if told else 30.0)
         # the poll: now and then, with enough answers, while nothing big is said
         p = self.live.get('poll') or {}
         if p.get('n', 0) >= 2 and now - self.poll_at >= POLL_SHOW_GAP_S and now - show.since > 45.0 and \
@@ -482,21 +472,49 @@ class Reporter:
     def _ask_live(self, a, on):
         self.live = a.api.comments_live(on) or {}
 
-    def _fetch(self, a, on, booth):
-        from . import i18n, settings, stagemic
-        lang = getattr(getattr(booth, 'bank', None), 'lang', None) or i18n.lang()
-        r = a.api.reporter(on, lang, self.told)
-        if not r or not r.get('audio') or not r.get('line'):
-            return
-        self.told.append(r['id'])
-        wav = stagemic.stage_mic(a.api.reporter_audio(r['audio']))
-        folder = os.path.join(settings.DIR, 'commentary-say')
-        os.makedirs(folder, exist_ok=True)
-        path = os.path.join(folder, 'reporter-%d.wav' % (len(self.told) % 3))
-        with open(path, 'wb') as f:
-            f.write(wav)
-        from . import stagemic as sm
-        self.ready = dict(r, path=path, ms=sm.length_ms(wav))
+    def pick(self, bank):
+        """The answer to tell next: the newest not told yet that her recorded lines cover (a finish first), or None."""
+        fresh = [x for x in self.live.get('answers') or () if (x.get('id'), x.get('updated')) not in self.told and
+                 x.get('q') is not None and x.get('a') is not None and bank.has(rep_event(x['q'], x['a']))]
+        done = [x for x in fresh if x.get('ms')]
+        return (done or fresh or [None])[0]
+
+    def tell(self, booth, now):
+        """An answer told: the booth's handover (the driver's name and time when it can say them), her line for that
+        answer, then a word back from the booth (commentator: 'reporter' -> reporter_thanks). -> told."""
+        from .commentator import pick as pick_line
+        bank = booth.bank
+        x = self.pick(bank) if bank is not None else None
+        if x is None:
+            return False
+        hers = pick_line(bank.by_event.get(rep_event(x['q'], x['a'])) or [], booth.history, booth.rnd)
+        if hers is None:
+            return False
+        self.told.add((x.get('id'), x.get('updated')))
+        name = bank.name_line(x.get('steamId'), x.get('name'), 'interview')
+        ms = x.get('ms')
+
+        def one(ev):
+            ok = [y for y in bank.by_event.get(ev) or () if not y.get('parts') or ms]
+            return pick_line(ok, booth.history, booth.rnd)
+        then = one('reporter_time') if ms else one('reporter_dnf')
+        if name is not None:              # ("She's just spoken to Kalle!", "They did 4:12.3!", her)
+            first, rest = name, [y for y in (then, hers) if y is not None]
+        else:                             # ("...a driver who did 4:12.3!" or "Over to the stage!", her)
+            first = one('reporter_anon_time') if ms else None
+            first = first or one('reporter_call')
+            rest = [hers]
+        if first is None:
+            return False
+        booth.push('reporter_call', now, prio=7, exp=8.0, line=first, rest=rest, rest_event='reporter',
+                   vals={'TIME': ms} if ms else None)
+        self.now = dict(x, until=now + 4.0 + sum((y.get('ms') or 2500) for y in [first] + rest) / 1000.0 + 3.0)
+        return True
+
+
+def rep_event(q, a):
+    """Her lines for this answer (tools/commentary/<lang>/33_reporter_answers.txt)."""
+    return 'rep_%s_%d' % (q, int(a))
 
 
 reporter = Reporter()
@@ -517,7 +535,7 @@ def middle(a, w, now, kit):
         lang = i18n.lang()
         q = questionnaire.by_id(r.get('q')) if r.get('q') else None
         ans = questionnaire.words(q['a'][r['a']]) if q and r.get('a') is not None and 0 <= r['a'] < len(q['a']) else ''
-        time_s = fmt_ms(r['ms']) if r.get('ms') is not None else _('DNF')
+        time_s = fmt_ms(r['ms']) if r.get('ms') else _('DNF')
         head = row(size(box(None, bg='FFB020'), w=5, h=88), sp(12), img(pic, 88, 88) if pic else None, sp(14),
                    col(txt(_('ON THE STAGE'), 13, 'bold', SOFT, sp=220),
                        txt(REPORTER_NAMES.get(lang, 'Aria').upper(), 30, 'bold', WHITE, sp=40), va='c'), va='c')

@@ -101,17 +101,23 @@ class Offers(unittest.TestCase):
         self.assertIn(a.quiz['q'], [q['id'] for q in questionnaire.pool()])
         self.assertEqual(questionnaire.question_for(DAY + '/1', '7')['id'], a.quiz['q'])
 
-    def test_the_questionnaire_sent_with_the_line(self):
+    def test_the_questionnaire_sends_its_answer_alone(self):
+        """The answer only (the user, 1 Dec 2026: "Dont include the free text line"): no box for a line, nothing sent
+        before an answer is picked, and the API asked without any text (a line from before is kept on the server)."""
         from acr_daily import questionnaire
         a = bare_app()
         a.api.comment = mock.Mock(return_value={'comment': {}})
         questionnaire.offer(a, {'on': DAY + '/1', 'what': 'SS1', 'kind': 'daily', 'short': 'SS1'})
+        self.assertNotIn('text', a.quiz)
+        self.assertFalse(hasattr(questionnaire, 'typed'))
         q = questionnaire.by_id(a.quiz['q'])
+        with mock.patch('acr_daily.questionnaire.threading.Thread', **SYNC):
+            questionnaire.send(a, lambda fn, *x: fn(*x))        # (nothing picked: nothing sent)
+        a.api.comment.assert_not_called()
         questionnaire.pick(a, len(q['a']) - 1)
-        questionnaire.typed(a, 'Lost the rear in the hairpin')
         with mock.patch('acr_daily.questionnaire.threading.Thread', **SYNC):
             questionnaire.send(a, lambda fn, *x: fn(*x))
-        a.api.comment.assert_called_once_with(DAY + '/1', 'Lost the rear in the hairpin', q['id'], len(q['a']) - 1)
+        a.api.comment.assert_called_once_with(DAY + '/1', None, q['id'], len(q['a']) - 1)
         self.assertIsNone(questionnaire.pending(a))
         questionnaire.offer(a, {'on': DAY + '/1', 'what': 'SS1', 'kind': 'daily', 'short': 'SS1'})
         self.assertIsNone(questionnaire.pending(a))                  # (answered: not asked again)

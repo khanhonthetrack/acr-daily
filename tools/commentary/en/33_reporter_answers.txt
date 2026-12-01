@@ -1,0 +1,483 @@
+# TV's reporter on the stage, all recorded (the user, 1 Dec 2026: "you can just put predefined commentary without api";
+# "Dont include the free text line"). The booth hands over: the driver's own line (names.py 'interview': "Our reporter
+# has just spoken to Kalle!"), then their time (reporter_time) or that their run went wrong (reporter_dnf); a driver
+# whose name isn't recorded: reporter_anon_time, or reporter_call (22_reporter.txt). Then hers: rep_<question>_<answer>
+# (client/acr_daily/questions.json, the answer's index from 0), recorded with the stage's sound on. "They": anyone.
+
+## reporter_time | lead | high
+They stopped the clock at {TIME}! Go ahead!
+{TIME} on the board for them! Over to you!
+A time of {TIME}! What did they tell you?
+They did {TIME}! Go on, what did they say?
+{TIME} for them today! Over to the stage!
+They came home in {TIME}! Let's hear it!
+
+## reporter_dnf | lead | high
+Their run didn't go to plan, but they stopped for a word! Go ahead!
+It wasn't their day out there, but they've had a chat with us! Over to you!
+No finish for them today, but plenty to say! Go on!
+
+## reporter_anon_time | lead | high
+Our reporter has just spoken to a driver who did {TIME}! Go ahead!
+Down at the stage, a driver who stopped the clock at {TIME} has had a word with us! Over to you!
+Our reporter's found a driver fresh off the stage, {TIME} on the clock! What did they say?
+
+## rep_feel_0 | reporter | normal
+Thanks! They're absolutely buzzing down here. Flat out, they said, and they loved every second of it!
+Oh, they had the biggest grin! Flat out from start to finish, and they told me they loved it!
+What a reaction! They said it was flat out all the way, and honestly, they couldn't stop smiling!
+
+## rep_feel_1 | reporter | normal
+Thanks! Very calm, very collected. Steady and clean, they told me, and that's exactly how it looked!
+They were really measured about it. Steady and clean, no drama, and they're happy with that!
+A very cool customer! They said it felt steady and clean, and they'd take that every day!
+
+## rep_feel_2 | reporter | normal
+Thanks! A bit of a sigh from this one. Messy, they said, too many mistakes, and they know it!
+Honest answer down here! They told me it was messy, a few too many mistakes. They're already thinking about the next one!
+They were shaking their head a little! Too many mistakes, they said, a messy run. But they'll be back!
+
+## rep_feel_3 | reporter | normal
+Oh dear! They didn't hold back. One word: disaster! But they were laughing about it, at least!
+Thanks! Well, they called it a disaster, and the crowd gave them a big cheer anyway!
+Ha! A disaster, they told me, a total disaster. But you know what? They want to go again!
+
+## rep_hardest_0 | reporter | normal
+Thanks! For them, it was the fast sections. They said you just have to hold your breath and trust the notes!
+The fast stuff! That's what got them. They told me it's terrifying at that speed, in the best way!
+They said the fast sections were the hardest. Their exact words were, "my heart's still racing"!
+
+## rep_hardest_1 | reporter | normal
+Thanks! The hairpins! They said the tight hairpins were the real test today!
+They pointed straight at the hairpins! Tight, slow, and so easy to get wrong, they told me!
+For them it was the hairpins. Too much handbrake, not enough handbrake, they said it's a fine line!
+
+## rep_hardest_2 | reporter | normal
+Thanks! The grip changing, they said. One corner it's there, the next it's gone!
+They told me the hardest part was the grip changing all the time. Never quite sure what's coming!
+The grip! They said it kept changing on them, and you have to read the road every single metre!
+
+## rep_hardest_3 | reporter | normal
+Thanks! Interesting answer: staying focused. They said one lapse and it's all over!
+They told me the hardest bit wasn't a corner at all. It was staying focused for the whole stage!
+Concentration! That's what they said was hardest. Nine minutes without a single wandering thought!
+
+## rep_car_0 | reporter | normal
+Thanks! They're in love with the car today. Perfect, they said, an absolute dream!
+What a happy driver! They told me the car was perfect, a dream to drive!
+They couldn't stop praising the car! A dream, they said, it did everything they asked!
+
+## rep_car_1 | reporter | normal
+Thanks! The car was good, they said, but a little nervous at the rear. Kept them on their toes!
+They told me the car felt good, but a bit nervous. You have to be careful with it!
+Good car, they said, just a touch nervous in the quick stuff. They managed it though!
+
+## rep_car_2 | reporter | normal
+Thanks! A tough one. They said the car was really hard to drive today!
+They told me it was a real handful out there. Hard to drive, they said, and you could see it!
+Hard to drive, that's their verdict. They said they were working the wheel the whole way!
+
+## rep_car_3 | reporter | normal
+Thanks! They said the car fought them all the way. A proper wrestling match!
+Ha! It fought me all the way, they told me. Every corner was a battle!
+They looked exhausted! The car fought them from start to finish, they said!
+
+## rep_pace_0 | reporter | normal
+Thanks! They told me they were right on the limit, the whole way through!
+On the limit! That's where they said they were. Nothing left on the table!
+They said the pace was right on the edge. Any faster and they'd have been in the trees!
+
+## rep_pace_1 | reporter | normal
+Thanks! A bit careful, they said. They wanted a clean run first!
+They admitted it, a bit careful today. There's more time in it, they know that!
+They told me they held back a little. A bit careful, but they're saving something for next time!
+
+## rep_pace_2 | reporter | normal
+Thanks! Very honest. Too slow, they said, and they know it!
+They said it straight away: too slow, I know! They're already planning the next run!
+Ha! Too slow, they told me, and they're not happy about it. Expect them back very soon!
+
+## rep_pace_3 | reporter | normal
+Thanks! Wow, over the limit, they said! They were hanging on by their fingertips!
+They told me they went over the limit! A few moments out there they'd rather forget!
+Over the limit, that's what they said! Brave, very brave, maybe a bit too brave!
+
+## rep_moment_0 | reporter | normal
+Thanks! No drama for this one. All under control, they said!
+They told me it was all under control. Nice and tidy, no scares at all!
+No big moments, they said! Everything under control, start to finish!
+
+## rep_moment_1 | reporter | normal
+Thanks! One small scare, they told me. Just a little moment, but it woke them up!
+They said there was one small scare out there. A little slide, a little wobble, and away again!
+Just the one moment, they told me. A small scare, nothing more, but their heart jumped!
+
+## rep_moment_2 | reporter | normal
+Thanks! Oh, a huge moment, they said! They're still shaking a bit down here!
+They told me they had a huge one out there! Sideways, very close to the edge!
+A big, big moment, they said! They thought it was all over for a second!
+
+## rep_moment_3 | reporter | normal
+Thanks! They went off, they told me! But they got back on and kept going!
+Oh no, they went off the road! They were laughing about it though, which is a good sign!
+They said they went off! A little trip into the scenery, but they're alright!
+
+## rep_notes_0 | reporter | normal
+Thanks! Complete trust in the notes, they said. If it says flat, they go flat!
+They told me they trusted the pacenotes completely. Every crest, every corner!
+Total faith in the notes! That's what they said. And it showed!
+
+## rep_notes_1 | reporter | normal
+Thanks! Mostly, they said. They trusted the notes, with one or two exceptions!
+They told me they mostly trusted the pacenotes. A couple of crests made them think twice!
+Mostly, that's their answer! They said one corner surprised them, notes or no notes!
+
+## rep_notes_2 | reporter | normal
+Thanks! Not really, they told me! They were driving by what they could see!
+Interesting! They said they didn't really trust the notes today. Eyes up, and react!
+Not really, they said! They prefer to see the road with their own eyes!
+
+## rep_notes_3 | reporter | normal
+Thanks! They drove by memory, they said! They know this stage by heart!
+Ha! By memory, they told me! They've driven it so many times, they don't need notes!
+They said they drove from memory! Every corner, stored in their head!
+
+## rep_tyres_0 | reporter | normal
+Thanks! Still great at the end, they said. Lovely and smooth on the tyres!
+They told me the tyres were still great at the finish. That's tidy driving!
+The tyres? Still great, they said! Plenty of grip right to the end!
+
+## rep_tyres_1 | reporter | normal
+Thanks! They said the tyres were starting to go off near the end!
+They told me the tyres were fading in the last kilometres. You could feel it, they said!
+Starting to go off, they told me! The last section was a bit of a slide-fest!
+
+## rep_tyres_2 | reporter | normal
+Thanks! Completely gone, they said! Nothing left at the end!
+They told me the tyres were completely finished by the end. Like driving on soap!
+Ha! Gone, they said, completely gone! They were sliding into every corner by the finish!
+
+## rep_tyres_3 | reporter | normal
+Thanks! They didn't notice, they said! Too busy driving!
+They told me they didn't even think about the tyres. Head down, flat out!
+I asked about the tyres, and they said, "I didn't notice!" Focused on other things!
+
+## rep_again_0 | reporter | normal
+Thanks! Right now, they said! They'd go straight back to the start line!
+They told me they'd drive it again right now! They loved it that much!
+Right now! That was their answer. Give them the keys and they're gone!
+
+## rep_again_1 | reporter | normal
+Thanks! Maybe tomorrow, they said. They need a cup of tea first!
+They told me maybe tomorrow. A little rest, and then they'll try again!
+Maybe tomorrow, they said! Today, they've had enough of this road!
+
+## rep_again_2 | reporter | normal
+Thanks! Never again, they told me! Ha! I don't think they mean it!
+Never again, they said! This stage has left its mark on them!
+They said never again, and they really meant it! For today, anyway!
+
+## rep_weather_0 | reporter | normal
+Thanks! Perfect for them, they said. The conditions suited them down to the ground!
+They told me the conditions were perfect for them. Couldn't ask for more!
+Perfect, they said! Exactly the weather they wanted!
+
+## rep_weather_1 | reporter | normal
+Thanks! Tricky but fun, they said! The best kind of conditions!
+They told me it was tricky out there, but great fun! They were smiling!
+Tricky but fun, that's their verdict! A real challenge, and they enjoyed it!
+
+## rep_weather_2 | reporter | normal
+Thanks! Scary, they said! The conditions really got to them!
+They told me the conditions were scary. Hard to see, hard to trust!
+Scary, that was the word! They said every corner felt like a gamble!
+
+## rep_weather_3 | reporter | normal
+Thanks! Awful, they said! They did not enjoy the conditions one bit!
+They told me the conditions were awful. Just survive, that was the plan!
+Awful, absolutely awful, they said! They're glad that one's over!
+
+## rep_start_0 | reporter | normal
+Thanks! A perfect launch, they said! Off the line like a rocket!
+They told me the start was perfect. Clean launch, straight into the first corner!
+Perfect launch! That's what they said, and they looked very proud of it!
+
+## rep_start_1 | reporter | normal
+Thanks! A bit of wheelspin at the start, they said, but nothing too bad!
+They told me they had a bit of wheelspin off the line. A little smoke, a lot of noise!
+A touch of wheelspin, they said! Not the cleanest getaway, but they got going!
+
+## rep_start_2 | reporter | normal
+Thanks! Slow, they said, they were asleep at the start! Ha!
+They told me they were asleep on the line! A slow start, they admitted it!
+Ha! Slow, I was asleep, that's what they told me! Coffee before the next one!
+
+## rep_finish_0 | reporter | normal
+Thanks! Very happy with the time, they said! Big smile down here!
+They told me they're very happy with their time. And so they should be!
+Very happy, they said! They've been looking at the board all morning!
+
+## rep_finish_1 | reporter | normal
+Thanks! It's okay, they said. Not great, not bad, just okay!
+They told me the time is okay. Fine, but they want more!
+It's okay, that's their answer! They're not jumping for joy, but they're not upset either!
+
+## rep_finish_2 | reporter | normal
+Thanks! There's more in it, they said! They know where the time is!
+They told me there's definitely more time in it. They'll be back to find it!
+More in it! That's what they said. A few corners they want to do again!
+
+## rep_finish_3 | reporter | normal
+Thanks! Disappointed, they said. They wanted a lot more today!
+They told me they're disappointed with the time. Hard to hide it!
+Disappointed, they said. But the crowd's given them a lovely cheer!
+
+## rep_brakes_0 | reporter | normal
+Thanks! As late as possible, they said! Brave, very brave!
+They told me they braked as late as they dared, every single time!
+As late as possible! That was their answer, with a big grin!
+
+## rep_brakes_1 | reporter | normal
+Thanks! Sensibly, they said! Brake early, carry the speed out!
+They told me they braked sensibly. Slow in, fast out, the old rule!
+Sensibly, they said! No heroics in the braking zones today!
+
+## rep_brakes_2 | reporter | normal
+Thanks! Way too early, they admitted! Ha! They know it!
+They told me they braked way too early. Lots of time to find there, they said!
+Way too early, that's what they said! The braking points scared them a bit!
+
+## rep_mood_0 | reporter | normal
+Thanks! One word: buzzing! They're absolutely buzzing!
+They told me they're buzzing! You can feel the energy down here!
+Buzzing! That's the word they chose, and it really shows!
+
+## rep_mood_1 | reporter | normal
+Thanks! Relieved, they said! Just glad it's done!
+They told me they're relieved. A big breath out at the finish!
+Relieved! That's their mood right now. The pressure's off!
+
+## rep_mood_2 | reporter | normal
+Thanks! Frustrated, they said. You could hear it in their voice!
+They told me they're frustrated. They know they had more!
+Frustrated, that's the mood! They're already replaying it in their head!
+
+## rep_mood_3 | reporter | normal
+Thanks! Exhausted, they said! That stage took everything!
+They told me they're exhausted. Arms like jelly!
+Exhausted! They could barely lift their arms to wave at the crowd!
+
+## rep_best_bit_0 | reporter | normal
+Thanks! Their favourite part was the start, they said! That rush off the line!
+They told me they loved the start the most. The adrenaline!
+The start! That's their favourite part, they said. Nothing beats it!
+
+## rep_best_bit_1 | reporter | normal
+Thanks! The middle section, they said! That's where they found their rhythm!
+They told me the middle was their favourite. Flowing, fast, perfect!
+The middle! They said that's where the stage really comes alive!
+
+## rep_best_bit_2 | reporter | normal
+Thanks! The run to the finish, they said! Pushing all the way home!
+They told me the last part was the best. Everything on the line!
+The run to the finish! That's where they said they had the most fun!
+
+## rep_best_bit_3 | reporter | normal
+Thanks! The finish line, they said! Ha! Just being done!
+They told me their favourite part was the finish line. I think they mean it!
+The finish line! That's their answer, and I love the honesty!
+
+## rep_risk_0 | reporter | normal
+Thanks! Yes, a big risk, and it paid off, they said! Very pleased!
+They told me they took a big risk out there, and it paid off!
+A risk that paid off! They said they went for it, and it worked!
+
+## rep_risk_1 | reporter | normal
+Thanks! Yes, a big risk, they said, and it didn't pay off! Ha!
+They told me they took a risk, and it didn't work out. Lesson learned!
+They went for it, they said, and it didn't pay off. But no regrets!
+
+## rep_risk_2 | reporter | normal
+Thanks! No, they played it safe, they said. A clean run first!
+They told me they didn't take any big risks. Safe and steady!
+Played it safe! That's what they said. Live to fight another day!
+
+## rep_rival_0 | reporter | normal
+Thanks! They were racing the leader, they said! Aiming high!
+They told me they were chasing the leader today. Big ambitions!
+The leader! That's who they said they were racing. No fear!
+
+## rep_rival_1 | reporter | normal
+Thanks! Racing a friend, they said! There's a little rivalry going on!
+They told me they were racing a friend today. Bragging rights at stake!
+A friend! They said they're racing a mate, and they want to win!
+
+## rep_rival_2 | reporter | normal
+Thanks! Their own best time, they said! Always improving!
+They told me they were racing themselves today. Their own best time!
+Their own best time! That's the only rival that matters, they said!
+
+## rep_rival_3 | reporter | normal
+Thanks! The clock, nobody else, they said! Very rally!
+They told me they were only racing the clock. Pure rally!
+The clock and nobody else! That's what they said. I love that answer!
+
+## rep_setup_0 | reporter | normal
+Thanks! No changes, they said! The setup was spot on!
+They told me the setup was perfect. They wouldn't touch a thing!
+Spot on! That's what they said about the setup. Very happy!
+
+## rep_setup_1 | reporter | normal
+Thanks! Softer, please, they said! The car was bouncing around!
+They told me they'd go softer next time. Too stiff for these bumps!
+Softer, please! That's their wish for the setup. Their back agrees!
+
+## rep_setup_2 | reporter | normal
+Thanks! Stiffer, please, they said! The car was rolling too much!
+They told me they'd go stiffer. It felt a bit wobbly in the fast stuff!
+Stiffer, please! They want the car a bit sharper next time!
+
+## rep_setup_3 | reporter | normal
+Thanks! They never touch the setup, they said! Ha! Just drive!
+They told me they never touch the setup. Whatever the car gives them!
+Never touch it, they said! Get in, drive, that's it!
+
+## rep_codriver_0 | reporter | normal
+Thanks! Their co-driver would say, great job, they told me! Very proud!
+They said if they had a co-driver, they'd hear, "Great job!" I think they're right!
+Great job! That's what their co-driver would say, they told me!
+
+## rep_codriver_1 | reporter | normal
+Thanks! Slow down! That's what the co-driver would say, apparently! Ha!
+They told me a co-driver would be shouting, "Slow down!" the whole way!
+Slow down, they said! Their imaginary co-driver was very nervous!
+
+## rep_codriver_2 | reporter | normal
+Thanks! Let me out! Ha! That's what their co-driver would say!
+They told me a co-driver would be begging, "Let me out!" by the second corner!
+Let me out! That's their answer, and the crowd loved it!
+
+## rep_surface_0 | reporter | normal
+Thanks! Lots of grip, they said! The road was lovely today!
+They told me the surface had loads of grip. Perfect conditions for pushing!
+Lots of grip! That's what they said. The road was on their side!
+
+## rep_surface_1 | reporter | normal
+Thanks! Slippery in places, they said! You had to be careful!
+They told me the road was slippery in a few places. Caught them out once or twice!
+Slippery in places, that's their verdict! Some corners were like glass!
+
+## rep_surface_2 | reporter | normal
+Thanks! Like ice everywhere, they said! Every corner a slide!
+They told me it was like driving on ice the whole way!
+Like ice! That's what they said. Brave just to keep going!
+
+## rep_hero_0 | reporter | normal
+Thanks! A flat-out legend, they said! That's how they drove today!
+They told me they drove like a flat-out legend! I can believe it!
+A flat-out legend! That's their rally hero today, and it suited them!
+
+## rep_hero_1 | reporter | normal
+Thanks! A smooth professor, they said! Calm, clean, precise!
+They told me they drove like a smooth professor today. Very tidy!
+The smooth professor! That's their style today, they said!
+
+## rep_hero_2 | reporter | normal
+Thanks! A Group B madman, they said! Ha! Wild!
+They told me they drove like a Group B madman! The crowd went crazy!
+A Group B madman! That's their answer, and it sounds about right!
+
+## rep_hero_3 | reporter | normal
+Thanks! Nobody, just me, they said! Their own style!
+They told me they didn't drive like anyone. Just themselves!
+Nobody, just me! That's what they said, and I love it!
+
+## rep_lines_0 | reporter | normal
+Thanks! Every corner they could, they said! Cutting everything!
+They told me they cut every corner they could. Very aggressive!
+Every one I could! That's their answer about cutting corners!
+
+## rep_lines_1 | reporter | normal
+Thanks! Only the safe ones, they said! Smart driving!
+They told me they only cut the safe corners. Not worth the risk otherwise!
+Only the safe ones, they said! A sensible approach!
+
+## rep_lines_2 | reporter | normal
+Thanks! No cutting, they said! They stayed on the road!
+They told me they stayed on the road the whole way. No cutting at all!
+No, I stayed on the road! That's what they said. Very clean!
+
+## rep_jumps_0 | reporter | normal
+Thanks! Flat over all of them, they said! Every single crest!
+They told me they went flat over every jump! Brave!
+Flat over all of them! That's their answer about the crests!
+
+## rep_jumps_1 | reporter | normal
+Thanks! They lifted a few times, they said. Nothing wrong with that!
+They told me they lifted over a few crests. Better safe than sorry!
+A few lifts, they said! Some of those crests are scary!
+
+## rep_jumps_2 | reporter | normal
+Thanks! One jump nearly ended it, they said! A big landing!
+They told me one of the jumps nearly ended their run!
+One nearly ended it! That's what they said. Heart in mouth!
+
+## rep_music_0 | reporter | normal
+Thanks! Heavy metal, they said! That's the soundtrack of that run!
+They told me the soundtrack would be heavy metal! Loud and fast!
+Heavy metal! That's what they said. I can hear it already!
+
+## rep_music_1 | reporter | normal
+Thanks! Something classical, they said! Smooth and elegant!
+They told me the soundtrack would be classical music. Very graceful!
+Something classical! That's their answer. A lovely run, then!
+
+## rep_music_2 | reporter | normal
+Thanks! Circus music, they said! Ha! It was that kind of run!
+They told me the soundtrack would be circus music! Chaos everywhere!
+Circus music! That's their answer, and they were laughing!
+
+## rep_music_3 | reporter | normal
+Thanks! A sad ballad, they said. Not the run they wanted!
+They told me the soundtrack would be a sad ballad. Poor thing!
+A sad ballad! That's their answer. We'll cheer them up!
+
+## rep_tomorrow_0 | reporter | normal
+Thanks! Brake later next time, they said!
+They told me they'll brake later next time. Time to be brave!
+Brake later! That's their plan for the next run!
+
+## rep_tomorrow_1 | reporter | normal
+Thanks! Be smoother next time, they said!
+They told me they want to be smoother. Less fighting with the car!
+Be smoother! That's their goal for next time!
+
+## rep_tomorrow_2 | reporter | normal
+Thanks! Stay on the road next time, they said! Ha!
+They told me the plan is simple: stay on the road!
+Stay on the road! That's their goal, and it's a good one!
+
+## rep_tomorrow_3 | reporter | normal
+Thanks! Nothing, they said, it was perfect! Very confident!
+They told me they wouldn't change a thing. It was perfect!
+Nothing! It was perfect! That's what they said. Love the confidence!
+
+## rep_fun_0 | reporter | normal
+Thanks! Four out of four, they said! Amazing!
+They told me it was four out of four for fun! Big smile!
+Four, amazing! That's their score, and they meant it!
+
+## rep_fun_1 | reporter | normal
+Thanks! Three out of four, they said. Good fun!
+They told me it was a three. Good fun, but not perfect!
+Three, good fun! That's their rating for the run!
+
+## rep_fun_2 | reporter | normal
+Thanks! Two out of four, they said. So-so!
+They told me it was only a two. Middling fun today!
+Two, so-so! That's their answer. Not their best day!
+
+## rep_fun_3 | reporter | normal
+Thanks! One out of four, they said. Painful!
+They told me it was one out of four. Painful from start to finish!
+One, painful! That's their score. But they're smiling about it now!

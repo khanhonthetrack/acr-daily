@@ -34,6 +34,8 @@ KINDS = {
     # (the day's #1 named on the studio's board: "the studio talking about the day's leader by name")
     'top': ['{n} is top of the board today.', 'The time to beat today belongs to {n}.', '{n} sets the pace today.',
             'Leading the way today, it\'s {n}.'],
+    # (TV's reporter: the booth hands over with the driver's name, tvshow.Reporter)
+    'interview': ['Our reporter has just spoken to {n}!', 'Down at the stage, our reporter has caught up with {n}!', "Our reporter's been chatting with {n}!"],
 }
 # the other languages' lines (record.LANG_VOICES); a name is never "he" or "she" (the lines fit anyone)
 KINDS_BY = {'en': KINDS, 'fr': {
@@ -44,6 +46,8 @@ KINDS_BY = {'en': KINDS, 'fr': {
     'finish': ['Voici {n} à l\'arrivée !', 'Et voilà {n} sur la ligne d\'arrivée !', '{n} boucle la spéciale !'],
     'top': ['{n} est en tête du classement aujourd\'hui.', 'Le temps à battre aujourd\'hui appartient à {n}.',
             '{n} donne le rythme aujourd\'hui.', 'En tête aujourd\'hui, c\'est {n}.'],
+    # (TV's reporter: the booth hands over with the driver's name, tvshow.Reporter)
+    'interview': ['Notre reporter vient de parler avec {n} !', 'Au bord de la spéciale, notre reporter a retrouvé {n} !', 'Notre reporter a discuté avec {n} !'],
 }, 'it': {
     'join': ['Andiamo da {n} sulla prova.', 'Ecco {n}, in piena prova speciale.', 'Passiamo a {n}.',
              'Vediamo come va per {n}.', 'E adesso tocca a {n}.'],
@@ -52,6 +56,8 @@ KINDS_BY = {'en': KINDS, 'fr': {
     'finish': ['Ecco {n} al traguardo!', 'Ed ecco {n} all\'arrivo!', '{n} porta a casa la prova!'],
     'top': ['{n} è in testa alla classifica oggi.', 'Il tempo da battere oggi è di {n}.', '{n} detta il ritmo oggi.',
             'Al comando oggi c\'è {n}.'],
+    # (TV's reporter: the booth hands over with the driver's name, tvshow.Reporter)
+    'interview': ['La nostra inviata ha appena parlato con {n}!', 'A bordo prova, la nostra inviata ha raggiunto {n}!', 'La nostra inviata ha fatto due chiacchiere con {n}!'],
 }, 'ja': {
     'join': ['{n}の走りを見てみましょう。', 'ステージ上の{n}です。', 'ここで{n}に切り替えます。',
              '{n}の様子はどうでしょうか。', 'さあ、{n}です。'],
@@ -60,6 +66,8 @@ KINDS_BY = {'en': KINDS, 'fr': {
     'finish': ['{n}がフィニッシュへ！', 'さあ{n}、ゴールです！', '{n}、フィニッシュラインに帰ってきた！'],
     'top': ['今日のトップは{n}です。', '今日のターゲットタイムは{n}。', '今日のペースを作っているのは{n}。',
             '首位に立つのは{n}です。'],
+    # (TV's reporter: the booth hands over with the driver's name, tvshow.Reporter)
+    'interview': ['リポーターが{n}に話を聞いてきました！', 'ステージ脇で、リポーターが{n}をつかまえました！', 'リポーターが{n}とお話ししてきました！'],
 }, 'de': {
     'join': ['Schauen wir zu {n} auf der Prüfung.', 'Hier ist {n}, gerade auf der Strecke.', 'Wir schalten zu {n}.',
              'Mal sehen, wie es bei {n} läuft.', 'Und jetzt: {n}.'],
@@ -68,6 +76,8 @@ KINDS_BY = {'en': KINDS, 'fr': {
     'finish': ['Hier kommt {n} ins Ziel!', 'Und da ist {n} im Ziel!', '{n} bringt sie nach Hause!'],
     'top': ['{n} führt heute die Wertung an.', 'Die Zeit, die es heute zu schlagen gilt, gehört {n}.',
             '{n} gibt heute das Tempo vor.', 'An der Spitze heute: {n}.'],
+    # (TV's reporter: the booth hands over with the driver's name, tvshow.Reporter)
+    'interview': ['Unsere Reporterin hat gerade mit {n} gesprochen!', 'An der Strecke hat unsere Reporterin {n} getroffen!', 'Unsere Reporterin hat sich mit {n} unterhalten!'],
 }, 'es': {
     'join': ['Vamos con {n} en el tramo.', 'Aquí está {n}, en pleno tramo.', 'Pasamos a {n}.',
              'Veamos cómo le va a {n}.', 'Y ahora, turno de {n}.'],
@@ -76,6 +86,8 @@ KINDS_BY = {'en': KINDS, 'fr': {
     'finish': ['¡Aquí llega {n} a meta!', '¡Y ahí está {n} en la llegada!', '¡{n} cruza la meta!'],
     'top': ['{n} lidera la clasificación hoy.', 'El tiempo a batir hoy es de {n}.', '{n} marca el ritmo hoy.',
             'En cabeza hoy, {n}.'],
+    # (TV's reporter: the booth hands over with the driver's name, tvshow.Reporter)
+    'interview': ['¡Nuestra reportera acaba de hablar con {n}!', '¡A pie de tramo, nuestra reportera ha pillado a {n}!', '¡Nuestra reportera ha charlado con {n}!'],
 }, 'pt': {
     'join': ['Vamos com {n} na especial.', 'Aqui está {n}, em plena especial.', 'Vamos para {n} agora.',
              'Vamos ver como está {n}.', 'E agora é a vez de {n}.'],
@@ -84,6 +96,8 @@ KINDS_BY = {'en': KINDS, 'fr': {
     'finish': ['Lá vem {n} para a chegada!', 'E aí está {n} na chegada!', '{n} cruza a linha de chegada!'],
     'top': ['{n} lidera a classificação hoje.', 'O tempo a ser batido hoje é de {n}.', '{n} dita o ritmo hoje.',
             'Na liderança hoje, {n}.'],
+    # (TV's reporter: the booth hands over with the driver's name, tvshow.Reporter)
+    'interview': ['Nossa repórter acabou de falar com {n}!', 'Na beira da especial, nossa repórter encontrou {n}!', 'Nossa repórter bateu um papo com {n}!'],
 }, 'zh': {
     'join': ['我们来看{n}在赛段上的表现。', '这是{n}，正在赛段上飞驰。', '镜头切换到{n}。', '看看{n}跑得怎么样。',
              '现在轮到{n}。'],
@@ -91,6 +105,8 @@ KINDS_BY = {'en': KINDS, 'fr': {
     'go': ['{n}出发了！', '{n}冲出去了！', '{n}，起步！'],
     'finish': ['{n}冲向终点！', '{n}到达终点！', '{n}冲过终点线！'],
     'top': ['今天领跑的是{n}。', '今天要挑战的目标时间属于{n}。', '{n}主导着今天的节奏。', '今天排名第一的是{n}。'],
+    # (TV's reporter: the booth hands over with the driver's name, tvshow.Reporter)
+    'interview': ['我们的记者刚刚采访了{n}！', '在赛段边，我们的记者找到了{n}！', '我们的记者刚和{n}聊了聊！'],
 }, 'pl': {
     'join': ['Na trasie: {n}.', 'Teraz zobaczmy, jak jedzie {n}.', 'Przełączamy się. Kierowca: {n}.',
              'Sprawdźmy, jak idzie. Na odcinku {n}.', 'A teraz {n}.'],
@@ -99,6 +115,8 @@ KINDS_BY = {'en': KINDS, 'fr': {
     'finish': ['Na mecie: {n}!', 'I jest na mecie {n}!', 'Linię mety przecina {n}!'],
     'top': ['Dziś prowadzi {n}.', 'Czas do pobicia dziś ustanowił {n}.', 'Tempo dziś dyktuje {n}.',
             'Na czele dzisiaj: {n}.'],
+    # (TV's reporter: the booth hands over with the driver's name, tvshow.Reporter)
+    'interview': ['Nasza reporterka właśnie rozmawiała z kierowcą. Oto {n}!', 'Przy trasie nasza reporterka złapała kierowcę: {n}!', 'Reporterka ma dla nas rozmowę. Kierowca: {n}!'],
 }, 'hu': {
     'join': ['Nézzük: {n} a gyorsaságin.', 'Itt van {n}, épp a pályán.', 'Kapcsoljuk: {n}.',
              'Lássuk, hogy halad. A pályán: {n}.', 'És most: {n}.'],
@@ -107,6 +125,8 @@ KINDS_BY = {'en': KINDS, 'fr': {
     'finish': ['Célba ér: {n}!', 'És itt van a célban: {n}!', 'Áthajt a célvonalon: {n}!'],
     'top': ['Ma az élen: {n}.', 'A mai megverendő idő tulajdonosa: {n}.', 'Ma {n} diktálja a tempót.',
             'Az első helyen ma: {n}.'],
+    # (TV's reporter: the booth hands over with the driver's name, tvshow.Reporter)
+    'interview': ['Riporterünk épp beszélt egy versenyzővel: {n}!', 'A pálya szélén riporterünk elcsípett valakit: {n}!', 'Riporterünk interjút készített. A versenyző: {n}!'],
 }}
 LANGS = {'fr': 'fr-FR', 'be': 'fr-FR', 'it': 'it-IT', 'hu': 'hu-HU', 'pt': 'pt-PT', 'br': 'pt-BR', 'es': 'es-ES',
          'de': 'de-DE', 'at': 'de-DE', 'pl': 'pl-PL', 'cz': 'cs-CZ', 'ar': 'es-AR', 'cl': 'es-ES'}

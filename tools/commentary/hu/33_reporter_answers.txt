@@ -1,0 +1,480 @@
+# A riporter a pálya szélén, minden felvéve (en/33_reporter_answers.txt): az átadás a fülkéből (a név: names.py
+# 'interview', aztán az idő), majd az ő mondata pontosan arra a válaszra. ({TIME} rag nélkül: kettőspont után.)
+
+## reporter_time | lead | high
+Az idejük: {TIME}! Tiéd a szó!
+Az órán: {TIME}! Hallgatunk!
+Idő: {TIME}! Mit mondtak neked?
+Az eredmény: {TIME}! Mesélj!
+Ma ennyi lett: {TIME}! Irány a pálya széle!
+Célba értek, az idő: {TIME}! Halljuk!
+
+## reporter_dnf | lead | high
+A menetük nem úgy sikerült, ahogy akarták, de megálltak egy szóra! Tiéd a szó!
+Nem az ő napjuk volt, de beszélgettek velünk! Hallgatunk!
+Ma nincs célba érés, de van mit mesélniük! Mondd!
+
+## reporter_anon_time | lead | high
+Riporterünk épp beszélt valakivel, az ideje: {TIME}! Tiéd a szó!
+A pálya szélén megállt nekünk valaki, az órán: {TIME}! Hallgatunk!
+Riporterünk elcsípett valakit, aki most jött ki a gyorsaságiról, az ideje: {TIME}! Mit mondott?
+
+## rep_feel_0 | reporter | normal
+Köszönöm! Itt mindenki csupa izgalom. Padlógáz, mondták, és minden másodpercét imádták!
+Ó, micsoda vigyor! Padlógáz az elejétől a végéig, és nagyon élvezték!
+Micsoda reakció! Végig padlógáz, mondják, és nem tudják abbahagyni a mosolygást!
+
+## rep_feel_1 | reporter | normal
+Köszönöm! Nagyon nyugodtak, nagyon higgadtak. Egyenletes és tiszta, mondják, és pont így is nézett ki!
+Nagyon megfontoltak! Egyenletes és tiszta, semmi dráma, és ezzel elégedettek!
+Igazi hidegvér! Egyenletesnek és tisztának érezték, és ezt bármikor aláírják!
+
+## rep_feel_2 | reporter | normal
+Köszönöm! Itt egy kis sóhaj. Kapkodós, mondják, túl sok hiba, és ezt ők is tudják!
+Őszinte válasz! Kapkodós volt, pár hibával több a kelleténél. Már a következőn jár az eszük!
+Kicsit csóválják a fejüket! Túl sok hiba, mondják, kapkodós menet. De visszajönnek!
+
+## rep_feel_3 | reporter | normal
+Jaj! Semmit sem szépítettek. Egy szó: katasztrófa! De legalább nevetnek rajta!
+Köszönöm! Katasztrófának nevezték, és a közönség így is megtapsolta őket!
+Ha! Katasztrófa, totális katasztrófa, mondták. De tudjátok, mit? Újra akarják!
+
+## rep_hardest_0 | reporter | normal
+Köszönöm! Nekik a gyors szakaszok voltak a legnehezebbek. Vissza kell tartani a lélegzetet, és bízni az itinerben!
+A gyors részek! Azok fogták meg őket. Ijesztő ilyen tempónál, a legjobb értelemben!
+A gyors szakaszok voltak a legnehezebbek. Szó szerint: még mindig kalapál a szívem!
+
+## rep_hardest_1 | reporter | normal
+Köszönöm! A hajtűk! A szűk hajtűk voltak ma az igazi próba!
+Rögtön a hajtűkre mutattak! Szűkek, lassúak, és nagyon könnyű elrontani őket!
+Nekik a hajtűk. Túl sok kézifék, túl kevés kézifék, nagyon vékony a határ!
+
+## rep_hardest_2 | reporter | normal
+Köszönöm! A változó tapadás, mondják. Az egyik kanyarban megvan, a következőben eltűnik!
+A legnehezebb a folyton változó tapadás volt. Sosem tudni, mi jön!
+A tapadás! Folyton változott, és minden méteren olvasni kell az utat!
+
+## rep_hardest_3 | reporter | normal
+Köszönöm! Érdekes válasz: koncentrálni. Egy pillanatnyi kihagyás, és vége!
+A legnehezebb nem egy kanyar volt, mondják. Hanem végig koncentrálni az egész gyorsaságin!
+A koncentráció! Kilenc perc egyetlen elkalandozó gondolat nélkül!
+
+## rep_car_0 | reporter | normal
+Köszönöm! Ma szerelmesek az autóba. Tökéletes, mondják, egy álom!
+De boldogok! Az autó tökéletes volt, álom vezetni!
+Nem győzik dicsérni az autót! Álom, mondják, mindent megcsinált, amit kértek!
+
+## rep_car_1 | reporter | normal
+Köszönöm! Az autó jó volt, mondják, de hátul kicsit ideges. Ébren tartotta őket!
+Jó volt az autó, de kicsit ideges. Vigyázni kell vele!
+Jó autó, mondják, csak a gyors részeken kicsit ideges. De megoldották!
+
+## rep_car_2 | reporter | normal
+Köszönöm! Nehéz menet. Az autót ma nagyon nehéz volt vezetni!
+Igazi küzdelem volt kint. Nehéz vezetni, mondják, és ez látszott is!
+Nehéz vezetni, ez az ítélet. Végig dolgoztak a kormánnyal!
+
+## rep_car_3 | reporter | normal
+Köszönöm! Az autó végig küzdött velük, mondják. Igazi birkózómeccs!
+Ha! Végig küzdött velem, mondták. Minden kanyar egy csata!
+Kimerültnek tűnnek! Az autó az elejétől a végéig ellenük harcolt!
+
+## rep_pace_0 | reporter | normal
+Köszönöm! Pont a határon voltak, mondják, végig!
+A határon! Ott voltak. Semmit sem hagytak benne!
+A tempó a kés élén táncolt. Még egy kicsit, és a fák között kötnek ki!
+
+## rep_pace_1 | reporter | normal
+Köszönöm! Kicsit óvatosan, mondják. Először egy tiszta menet!
+Bevallják: ma kicsit óvatosan. Van még benne idő, ezt tudják!
+Kicsit visszafogták magukat. Óvatosan, de tartogatnak valamit a következőre!
+
+## rep_pace_2 | reporter | normal
+Köszönöm! Nagyon őszinte. Túl lassú, mondják, és tudják!
+Rögtön jött a válasz: túl lassú, tudom! Már a következőt tervezik!
+Ha! Túl lassú, mondják, és nem örülnek neki. Hamarosan visszatérnek!
+
+## rep_pace_3 | reporter | normal
+Köszönöm! Hűha, a határon túl, mondják! Az ujjuk hegyével kapaszkodtak!
+Túlmentek a határon! Néhány pillanatot inkább elfelejtenének!
+A határon túl, ezt mondják! Bátor, nagyon bátor, talán kicsit túl bátor!
+
+## rep_moment_0 | reporter | normal
+Köszönöm! Semmi dráma. Minden kontroll alatt, mondják!
+Minden kontroll alatt. Szép tiszta, egyetlen ijedség sem!
+Nagy pillanatok nélkül, mondják! Minden kontroll alatt az elejétől a végéig!
+
+## rep_moment_1 | reporter | normal
+Köszönöm! Egy kis ijedség, mondják. Csak egy pillanat, de felébresztette őket!
+Volt egy kis ijedség. Egy kis csúszás, egy kis billegés, és tovább!
+Csak az az egy pillanat, mondják. Kis ijedség, semmi több, de nagyot dobbant a szív!
+
+## rep_moment_2 | reporter | normal
+Köszönöm! Ó, hatalmas pillanat, mondják! Még mindig remegnek egy kicsit!
+Volt kint egy hatalmas! Keresztben, egészen a szélén!
+Nagy, nagy pillanat, mondják! Egy másodpercig azt hitték, vége!
+
+## rep_moment_3 | reporter | normal
+Köszönöm! Kicsúsztak, mondják! De visszajöttek és mentek tovább!
+Jaj ne, letértek az útról! De nevetnek rajta, és ez jó jel!
+Kicsúsztak, mondják! Egy kis kirándulás a tájba, de minden rendben!
+
+## rep_notes_0 | reporter | normal
+Köszönöm! Teljes bizalom az itinerben, mondják. Ha padlót mond, padlóval mennek!
+Teljesen megbíztak az itinerben. Minden bukkanó, minden kanyar!
+Teljes hit az itinerben! És ez látszott is!
+
+## rep_notes_1 | reporter | normal
+Köszönöm! Többnyire, mondják. Megbíztak az itinerben, egy-két kivétellel!
+Többnyire. Néhány bukkanónál elgondolkodtak!
+Többnyire, ez a válasz! Egy kanyar meglepte őket, itiner ide vagy oda!
+
+## rep_notes_2 | reporter | normal
+Köszönöm! Nem igazán, mondják! Arra mentek, amit láttak!
+Érdekes! Ma nem nagyon bíztak az itinerben. Szem az úton, és reagálni!
+Nem igazán, mondják! Inkább a saját szemükkel látják az utat!
+
+## rep_notes_3 | reporter | normal
+Köszönöm! Fejből, mondják! Kívülről tudják ezt a gyorsaságit!
+Ha! Fejből, mondták! Annyiszor jártak itt, hogy nem kell itiner!
+Fejből vezettek! Minden kanyar a fejükben!
+
+## rep_tyres_0 | reporter | normal
+Köszönöm! A végén is remekek voltak, mondják. Nagyon kímélték a gumikat!
+A gumik a célban is jók voltak. Ez tiszta vezetés!
+A gumik? Még mindig remekek! Tapadás a végéig!
+
+## rep_tyres_1 | reporter | normal
+Köszönöm! A végére kezdtek elfáradni a gumik, mondják!
+Az utolsó kilométereken fáradtak a gumik. Érezni lehetett!
+Kezdtek elfogyni! Az utolsó rész egy kis korcsolyázás volt!
+
+## rep_tyres_2 | reporter | normal
+Köszönöm! Teljesen elfogytak, mondják! A végére semmi sem maradt!
+A gumik a végére teljesen kikészültek. Mint szappanon autózni!
+Ha! Elfogytak, teljesen elfogytak! A célnál minden kanyarban csúsztak!
+
+## rep_tyres_3 | reporter | normal
+Köszönöm! Nem figyeltek rá, mondják! Túlságosan el voltak foglalva a vezetéssel!
+Eszükbe sem jutottak a gumik. Fej le, padlógáz!
+Megkérdeztem a gumikról, és a válasz: észre sem vettem! Más volt a fontos!
+
+## rep_again_0 | reporter | normal
+Köszönöm! Most azonnal, mondják! Egyenesen mennének vissza a rajthoz!
+Azonnal újra mennének! Ennyire tetszett nekik!
+Most azonnal! Adjátok oda nekik a kulcsot, és már mennek is!
+
+## rep_again_1 | reporter | normal
+Köszönöm! Talán holnap, mondják. Előbb egy tea!
+Talán holnap. Egy kis pihenő, aztán újra próbálják!
+Talán holnap! Mára elegük van ebből az útból!
+
+## rep_again_2 | reporter | normal
+Köszönöm! Soha többé, mondják! Ha! Szerintem nem gondolják komolyan!
+Soha többé! Ez a gyorsasági nyomot hagyott bennük!
+Soha többé, és komolyan gondolják! Legalábbis mára!
+
+## rep_weather_0 | reporter | normal
+Köszönöm! Tökéletes nekik, mondják. A körülmények pont nekik valók!
+A körülmények tökéletesek voltak nekik. Ennél többet nem kérhetnek!
+Tökéletes! Pont az az idő, amit akartak!
+
+## rep_weather_1 | reporter | normal
+Köszönöm! Trükkös, de jó móka, mondják! A legjobb körülmények!
+Trükkös volt kint, de nagyon jó móka! Mosolyognak!
+Trükkös, de jó móka, ez az ítélet! Igazi kihívás, és élvezték!
+
+## rep_weather_2 | reporter | normal
+Köszönöm! Ijesztő, mondják! A körülmények nagyon megviselték őket!
+A körülmények ijesztőek voltak. Nehéz látni, nehéz bízni!
+Ijesztő, ez volt a szó! Minden kanyar szerencsejátéknak tűnt!
+
+## rep_weather_3 | reporter | normal
+Köszönöm! Borzalmas, mondják! Egyáltalán nem élvezték a körülményeket!
+A körülmények borzalmasak voltak. Túlélni, ez volt a terv!
+Borzalmas, teljesen borzalmas! Örülnek, hogy vége!
+
+## rep_start_0 | reporter | normal
+Köszönöm! Tökéletes rajt, mondják! Úgy lőttek ki, mint egy rakéta!
+A rajt tökéletes volt. Tisztán, egyenesen az első kanyarba!
+Tökéletes rajt! Ezt mondják, és nagyon büszkének tűnnek!
+
+## rep_start_1 | reporter | normal
+Köszönöm! Egy kis kerékpörgés a rajtnál, mondják, de semmi komoly!
+Egy kis kerékpörgés a vonalon. Egy kis füst, sok zaj!
+Egy leheletnyi kerékpörgés! Nem a legtisztább rajt, de elindultak!
+
+## rep_start_2 | reporter | normal
+Köszönöm! Lassú, mondják, elaludtak a rajtnál! Ha!
+Elaludtak a vonalon! Lassú rajt, bevallják!
+Ha! Lassú, aludtam, ezt mondták! A következő előtt egy kávé!
+
+## rep_finish_0 | reporter | normal
+Köszönöm! Nagyon elégedettek az idővel, mondják! Hatalmas mosoly!
+Nagyon elégedettek az idejükkel. És joggal!
+Nagyon elégedettek! Reggel óta nézik a tabellát!
+
+## rep_finish_1 | reporter | normal
+Köszönöm! Rendben van, mondják. Nem nagyszerű, nem rossz, egyszerűen rendben!
+Az idő rendben van. Elmegy, de többet akarnak!
+Rendben van, ez a válasz! Nem ugrálnak örömükben, de csalódottak sem!
+
+## rep_finish_2 | reporter | normal
+Köszönöm! Van még benne, mondják! Tudják, hol az idő!
+Biztosan van még benne idő. Visszajönnek megkeresni!
+Van még benne! Néhány kanyart újra akarnak menni!
+
+## rep_finish_3 | reporter | normal
+Köszönöm! Csalódottak, mondják. Ma sokkal többet akartak!
+Csalódottak az idővel. Nehéz elrejteni!
+Csalódottak. De a közönség szépen megtapsolta őket!
+
+## rep_brakes_0 | reporter | normal
+Köszönöm! Amilyen későn csak lehet, mondják! Bátor, nagyon bátor!
+Minden alkalommal olyan későn fékeztek, amennyire mertek!
+Amilyen későn csak lehet! Ez volt a válasz, egy nagy vigyorral!
+
+## rep_brakes_1 | reporter | normal
+Köszönöm! Észszerűen, mondják! Korán fékezni, gyorsan kijönni!
+Észszerűen fékeztek. Lassan be, gyorsan ki, a régi szabály!
+Észszerűen! Ma semmi hősködés a fékezési zónákban!
+
+## rep_brakes_2 | reporter | normal
+Köszönöm! Túl korán, vallják be! Ha! Tudják!
+Túl korán fékeztek. Sok idő van ott, mondják!
+Túl korán! A fékpontok kicsit megijesztették őket!
+
+## rep_mood_0 | reporter | normal
+Köszönöm! Egy szó: pörögnek! Teljesen pörögnek!
+Teljesen fel vannak pörögve! Érezni itt az energiát!
+Pörögnek! Ez az ő szavuk, és látszik is!
+
+## rep_mood_1 | reporter | normal
+Köszönöm! Megkönnyebbültek, mondják! Örülnek, hogy vége!
+Megkönnyebbültek. Egy nagy kifújás a célban!
+Megkönnyebbülés! Ez most a hangulatuk. Elmúlt a nyomás!
+
+## rep_mood_2 | reporter | normal
+Köszönöm! Bosszúsak, mondják. Hallani lehetett a hangjukon!
+Bosszúsak. Tudják, hogy több volt bennük!
+Bosszúsak! Már fejben újrajátsszák az egészet!
+
+## rep_mood_3 | reporter | normal
+Köszönöm! Kimerültek, mondják! Ez a gyorsasági mindent kivett belőlük!
+Kimerültek. A karjuk, mint a kocsonya!
+Kimerültek! Alig bírták felemelni a karjukat, hogy integessenek!
+
+## rep_best_bit_0 | reporter | normal
+Köszönöm! A kedvencük a rajt volt, mondják! Az az adrenalin a vonalon!
+A rajt tetszett nekik a legjobban. Az adrenalin!
+A rajt! Ez a kedvenc részük. Semmi sem múlja felül!
+
+## rep_best_bit_1 | reporter | normal
+Köszönöm! A középső rész, mondják! Ott találták meg a ritmust!
+A közepe volt a kedvencük. Folyamatos, gyors, tökéletes!
+A közepe! Ott kel igazán életre a gyorsasági!
+
+## rep_best_bit_2 | reporter | normal
+Köszönöm! A hajrá a célig, mondják! Végig nyomták!
+Az utolsó rész volt a legjobb. Mindent egy lapra!
+A hajrá! Ott szórakoztak a legjobban!
+
+## rep_best_bit_3 | reporter | normal
+Köszönöm! A célvonal, mondják! Ha! Csak hogy vége legyen!
+A kedvenc részük a célvonal volt. Szerintem komolyan gondolják!
+A célvonal! Ez a válasz, és imádom az őszinteséget!
+
+## rep_risk_0 | reporter | normal
+Köszönöm! Igen, nagy kockázat, és megérte, mondják! Nagyon elégedettek!
+Nagyot kockáztattak, és bejött!
+Kockázat, ami megérte! Mindent egy lapra tettek, és sikerült!
+
+## rep_risk_1 | reporter | normal
+Köszönöm! Igen, nagy kockázat, mondják, és nem jött be! Ha!
+Kockáztattak, és nem jött össze. Tanulság levonva!
+Mindent egy lapra tettek, mondják, és nem jött be. De nem bánnak semmit!
+
+## rep_risk_2 | reporter | normal
+Köszönöm! Nem, biztonságra mentek, mondják. Először egy tiszta menet!
+Semmi nagy kockázat. Biztosan és egyenletesen!
+Biztonságra mentek! Lesz még alkalom!
+
+## rep_rival_0 | reporter | normal
+Köszönöm! Az éllovas ellen versenyeztek, mondják! Magasra céloznak!
+Ma az éllovast üldözték. Nagy ambíciók!
+Az éllovas! Ellene versenyeztek. Félelem nélkül!
+
+## rep_rival_1 | reporter | normal
+Köszönöm! Egy barát ellen, mondják! Van egy kis rivalizálás!
+Ma egy barát ellen mentek. A becsület a tét!
+Egy barát! Egy haverral versenyeznek, és nyerni akarnak!
+
+## rep_rival_2 | reporter | normal
+Köszönöm! A saját legjobb idejük ellen, mondják! Mindig fejlődni!
+Ma önmaguk ellen versenyeztek. A saját rekordjuk!
+A saját legjobb idő! Az egyetlen ellenfél, ami számít, mondják!
+
+## rep_rival_3 | reporter | normal
+Köszönöm! Az óra ellen, senki más ellen, mondják! Nagyon rali!
+Csak az óra ellen versenyeztek. Tiszta rali!
+Az óra, és senki más! Imádom ezt a választ!
+
+## rep_setup_0 | reporter | normal
+Köszönöm! Semmi változtatás, mondják! A beállítás pont jó volt!
+A beállítás tökéletes volt. Semmihez sem nyúlnának!
+Pont jó! Ezt mondják a beállításról. Nagyon elégedettek!
+
+## rep_setup_1 | reporter | normal
+Köszönöm! Puhábbat, kérem, mondják! Az autó mindenfelé ugrált!
+Legközelebb puhábbra. Túl kemény ezekhez a huppanókhoz!
+Puhábbat, kérem! A hátuk is egyetért!
+
+## rep_setup_2 | reporter | normal
+Köszönöm! Keményebbet, kérem, mondják! Az autó túlságosan dőlt!
+Keményebbre állítanák. A gyors részeken kicsit lötyögött!
+Keményebbet, kérem! Legközelebb élénkebb autót akarnak!
+
+## rep_setup_3 | reporter | normal
+Köszönöm! Soha nem nyúlnak a beállításhoz, mondják! Ha! Csak vezetni!
+Soha nem változtatnak a beállításon. Amit az autó ad, az jó!
+Soha, mondják! Beülni, menni, ennyi!
+
+## rep_codriver_0 | reporter | normal
+Köszönöm! A navigátoruk azt mondaná: szép munka! Nagyon büszke!
+Ha lenne navigátoruk, azt hallanák: szép munka! Szerintem igazuk van!
+Szép munka! Ezt mondaná a navigátoruk, szerintük!
+
+## rep_codriver_1 | reporter | normal
+Köszönöm! Lassíts! Ezt mondaná a navigátor, állítólag! Ha!
+Egy navigátor végig azt kiabálná: lassíts!
+Lassíts, mondják! A képzeletbeli navigátoruk nagyon ideges volt!
+
+## rep_codriver_2 | reporter | normal
+Köszönöm! Engedj ki! Ha! Ezt mondaná a navigátoruk!
+Egy navigátor már a második kanyarnál könyörögne: engedj ki!
+Engedj ki! Ez a válasz, és a közönség imádta!
+
+## rep_surface_0 | reporter | normal
+Köszönöm! Sok tapadás, mondják! Ma gyönyörű volt az út!
+Az útburkolaton rengeteg volt a tapadás. Tökéletes a nyomáshoz!
+Sok tapadás! Az út az ő oldalukon állt!
+
+## rep_surface_1 | reporter | normal
+Köszönöm! Helyenként csúszós, mondják! Vigyázni kellett!
+Az út néhány helyen csúszós volt. Egyszer-kétszer meg is fogta őket!
+Helyenként csúszós! Néhány kanyar olyan volt, mint az üveg!
+
+## rep_surface_2 | reporter | normal
+Köszönöm! Mindenhol, mint a jég, mondják! Minden kanyar csúszás!
+Olyan volt, mintha végig jégen autóztak volna!
+Mint a jég! Már az is bátorság, hogy mentek tovább!
+
+## rep_hero_0 | reporter | normal
+Köszönöm! Egy padlógázas legenda, mondják! Így vezettek ma!
+Úgy vezettek, mint egy padlógázas legenda! Elhiszem!
+Egy padlógázas legenda! Ez a mai rali-hősük, és illett hozzájuk!
+
+## rep_hero_1 | reporter | normal
+Köszönöm! Egy finom professzor, mondják! Nyugodt, tiszta, precíz!
+Ma úgy vezettek, mint egy finom professzor. Nagyon rendezett!
+A finom professzor! Ez a mai stílusuk!
+
+## rep_hero_2 | reporter | normal
+Köszönöm! Egy B csoportos őrült, mondják! Ha! Vad!
+Úgy vezettek, mint egy B csoportos őrült! A közönség megvadult!
+Egy B csoportos őrült! Ez a válasz, és elég találónak hangzik!
+
+## rep_hero_3 | reporter | normal
+Köszönöm! Senki, csak én, mondják! A saját stílusuk!
+Senki máshoz nem hasonlítottak. Egyszerűen önmaguk!
+Senki, csak én! Imádom!
+
+## rep_lines_0 | reporter | normal
+Köszönöm! Minden kanyart, amit lehetett, mondják! Mindent levágtak!
+Minden kanyart levágtak, amit lehetett. Nagyon agresszív!
+Mindet, amit lehetett! Ez a válasz a kanyarvágásról!
+
+## rep_lines_1 | reporter | normal
+Köszönöm! Csak a biztonságosakat, mondják! Okos vezetés!
+Csak a biztonságos kanyarokat vágták le. Máskor nem éri meg a kockázatot!
+Csak a biztonságosakat! Józan hozzáállás!
+
+## rep_lines_2 | reporter | normal
+Köszönöm! Semmi vágás, mondják! Az úton maradtak!
+Végig az úton maradtak. Semmi vágás!
+Nem, az úton maradtam! Nagyon tiszta!
+
+## rep_jumps_0 | reporter | normal
+Köszönöm! Padlóval mindegyiken, mondják! Minden egyes bukkanón!
+Minden ugratón padlóval mentek át! Bátor!
+Padlóval mindegyiken! Ez a válasz a bukkanókról!
+
+## rep_jumps_1 | reporter | normal
+Köszönöm! Néhányszor elvették a gázt, mondják. Ebben nincs semmi rossz!
+Néhány bukkanón elvették a gázt. Jobb félni, mint megijedni!
+Néhány gázelvétel! Néhány bukkanó tényleg félelmetes!
+
+## rep_jumps_2 | reporter | normal
+Köszönöm! Egy ugrás majdnem véget vetett mindennek, mondják! Micsoda landolás!
+Az egyik ugrás majdnem véget vetett a menetüknek!
+Egy majdnem véget vetett mindennek! A szívük a torkukban!
+
+## rep_music_0 | reporter | normal
+Köszönöm! Heavy metal, mondják! Ez a menet zenéje!
+A filmzene heavy metal lenne! Hangos és gyors!
+Heavy metal! Már hallom is!
+
+## rep_music_1 | reporter | normal
+Köszönöm! Valami klasszikus, mondják! Finom és elegáns!
+A filmzene klasszikus zene lenne. Nagyon kecses!
+Valami klasszikus! Akkor ez egy szép menet volt!
+
+## rep_music_2 | reporter | normal
+Köszönöm! Cirkuszi zene, mondják! Ha! Ilyen menet volt!
+A filmzene cirkuszi zene lenne! Mindenhol káosz!
+Cirkuszi zene! Ez a válasz, és nevetnek!
+
+## rep_music_3 | reporter | normal
+Köszönöm! Egy szomorú ballada, mondják. Nem ilyen menetet akartak!
+A filmzene egy szomorú ballada lenne. Szegények!
+Egy szomorú ballada! Majd felvidítjuk őket!
+
+## rep_tomorrow_0 | reporter | normal
+Köszönöm! Legközelebb később fékezni, mondják!
+Legközelebb később fékeznek. Ideje bátornak lenni!
+Később fékezni! Ez a terv a következő menetre!
+
+## rep_tomorrow_1 | reporter | normal
+Köszönöm! Legközelebb finomabban, mondják!
+Finomabban akarnak vezetni. Kevesebb harc az autóval!
+Finomabban! Ez a cél legközelebbre!
+
+## rep_tomorrow_2 | reporter | normal
+Köszönöm! Legközelebb az úton maradni, mondják! Ha!
+A terv egyszerű: az úton maradni!
+Az úton maradni! Ez a cél, és jó cél!
+
+## rep_tomorrow_3 | reporter | normal
+Köszönöm! Semmit, mondják, tökéletes volt! Nagyon magabiztosak!
+Semmin sem változtatnának. Tökéletes volt!
+Semmit! Tökéletes volt! Imádom ezt az önbizalmat!
+
+## rep_fun_0 | reporter | normal
+Köszönöm! Négyből négy, mondják! Fantasztikus!
+Négyből négy a szórakozásra! Hatalmas mosoly!
+Négy, fantasztikus! Ez az értékelésük, és komolyan gondolják!
+
+## rep_fun_1 | reporter | normal
+Köszönöm! Négyből három, mondják. Jó móka!
+Hármas volt. Jó móka, de nem tökéletes!
+Három, jó móka! Ez az értékelés a menetre!
+
+## rep_fun_2 | reporter | normal
+Köszönöm! Négyből kettő, mondják. Olyan közepes!
+Csak kettes. Ma közepes szórakozás!
+Kettő, közepes! Nem a legjobb napjuk!
+
+## rep_fun_3 | reporter | normal
+Köszönöm! Négyből egy, mondják. Fájdalmas!
+Négyből egy. Fájdalmas az elejétől a végéig!
+Egy, fájdalmas! De most már nevetnek rajta!

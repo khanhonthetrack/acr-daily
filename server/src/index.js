@@ -96,7 +96,6 @@ import { LOOK_COLS, lookJoin, lookOfRow, shopApi, unlooked } from './shop.js';
 import { socialApi, trimMessages } from './social.js';
 import { reportsApi, trimReports } from './reports.js';
 import { boardComments, commentsApi } from './comments.js';
-import { reporterApi } from './tvreporter.js';
 import { testBuild, voidStart } from './voids.js';
 import { syncModscloud } from './liveryimport.js';
 import { commentsAt } from './commentboard.js';
@@ -1892,10 +1891,6 @@ async function route(req, env, ctx, L) {
     if (path.startsWith('/api/reports') || path.startsWith('/api/admin/reports')) {   // bug reports (src/reports.js)
       const res = await reportsApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url), Date.now(),
         { json, err, admin: isAdmin(req, env) || isReportsKey(req, env) });
-      if (res) return res;
-    }
-    if (path.startsWith('/api/tv/reporter')) {   // TV's reporter on the stage: the questionnaire's answers (src/tvreporter.js)
-      const res = await reporterApi(req, env, path, url, await playerFrom(req, env), Date.now(), { json, err });
       if (res) return res;
     }
     if (path.startsWith('/api/comments') || path.startsWith('/api/admin/comments')) {   // drivers' comments (src/comments.js)

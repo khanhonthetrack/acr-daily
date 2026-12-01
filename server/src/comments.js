@@ -40,16 +40,17 @@ export function answerOf(b) {
 
 /** A daily's latest answers, for TV (the reporter on the stage, its poll; the app's tvshow.py): the newest first, with
  *  each driver's time on that daily (their best finish) or how their run ended; and the poll of the question answered
- *  most there today. -> {answers: [{id, steamId, name, text, q, a, updated, ms, status}], poll: {q, counts, n} | null} */
+ *  most there today. -> {answers: [{id, steamId, name, q, a, updated, ms, status}], poll: {q, counts, n} | null} */
 export async function liveAnswers(env, t, now) {
-  const { results } = await env.DB.prepare(`SELECT c.id, c.steam_id, p.name, c.body, c.q, c.a, c.updated,
+  const { results } = await env.DB.prepare(`SELECT c.id, c.steam_id, p.name, c.q, c.a, c.updated,
       (SELECT MIN(r.total_ms) FROM runs r WHERE r.steam_id = c.steam_id AND r.date = ?2 AND r.slot = ?3 AND r.status = 'finished') AS ms,
       (SELECT r.status FROM runs r WHERE r.steam_id = c.steam_id AND r.date = ?2 AND r.slot = ?3 ORDER BY r.id DESC LIMIT 1) AS status
       FROM comments c JOIN players p ON p.steam_id = c.steam_id
-     WHERE c.target = ?1 AND c.hidden = 0 AND p.banned = 0 AND c.updated > ?4 AND (c.q IS NOT NULL OR c.body != '')
+     WHERE c.target = ?1 AND c.hidden = 0 AND p.banned = 0 AND c.updated > ?4 AND c.q IS NOT NULL
      ORDER BY c.updated DESC LIMIT ?5`).bind(t.target, t.date, t.slot, now - COMMENT.liveMs, COMMENT.liveList).all()
     .catch(() => ({ results: [] }));      // (no q / a yet: 0059)
-  const answers = results.map((r) => ({ id: r.id, steamId: r.steam_id, name: r.name, text: r.body, q: r.q, a: r.a,
+  // (only the answers: what a driver writes is never read out; the reporter's words are recorded in the app)
+  const answers = results.map((r) => ({ id: r.id, steamId: r.steam_id, name: r.name, q: r.q, a: r.a,
     updated: r.updated, ms: r.ms, status: r.status }));
   const { results: tally } = await env.DB.prepare(`SELECT q, a, COUNT(*) AS n FROM comments
      WHERE target = ? AND q IS NOT NULL AND hidden = 0 GROUP BY q, a`).bind(t.target).all().catch(() => ({ results: [] }));
@@ -148,14 +149,16 @@ async function setComment(env, me, t, body, now, { json, err, dropDaily }, qa = 
   const old = await env.DB.prepare('SELECT id FROM comments WHERE target = ? AND steam_id = ?').bind(t.target, me.steam_id).first();
   if (!old && !body && !qa) return json({ comment: null });
   const stmts = [];
-  if (old) {            // changed, or taken back (kept as '': written again later, nobody is told of it twice)
+  if (old && body === null) {   // the questionnaire's answer alone: a line written on this run before is kept
+    stmts.push(env.DB.prepare('UPDATE comments SET updated = ?, q = ?, a = ? WHERE id = ?').bind(now, qa.q, qa.a, old.id));
+  } else if (old) {     // changed, or taken back (kept as '': written again later, nobody is told of it twice)
     stmts.push(qa
       ? env.DB.prepare('UPDATE comments SET body = ?, updated = ?, q = ?, a = ? WHERE id = ?').bind(body, now, qa.q, qa.a, old.id)
       : env.DB.prepare('UPDATE comments SET body = ?, updated = ? WHERE id = ?').bind(body, now, old.id));
   } else if (qa) {      // (with the questionnaire's answer: src/questions.js; 0059)
     stmts.push(env.DB.prepare(`INSERT INTO comments (steam_id, target, event_id, body, created, updated, q, a) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
       ON CONFLICT (target, steam_id) DO UPDATE SET body = excluded.body, updated = excluded.updated, q = excluded.q, a = excluded.a`)
-      .bind(me.steam_id, t.target, t.kind === 'event' ? t.eventId : null, body, now, now, qa.q, qa.a));
+      .bind(me.steam_id, t.target, t.kind === 'event' ? t.eventId : null, body || '', now, now, qa.q, qa.a));
   } else {
     stmts.push(env.DB.prepare(`INSERT INTO comments (steam_id, target, event_id, body, created, updated) VALUES (?, ?, ?, ?, ?, ?)
       ON CONFLICT (target, steam_id) DO UPDATE SET body = excluded.body, updated = excluded.updated`)
@@ -171,7 +174,7 @@ async function setComment(env, me, t, body, now, { json, err, dropDaily }, qa = 
   }
   await env.DB.batch(stmts);
   await dropBoard(env, t, dropDaily);
-  return json({ comment: body || qa ? { on: t.target, text: body, updated: now, ...(qa || {}) } : null });
+  return json({ comment: body || qa ? { on: t.target, text: body || '', updated: now, ...(qa || {}) } : null });
 }
 
 async function adminComments(req, env, path, url, now, { json, err, dropDaily }) {
@@ -230,10 +233,13 @@ export async function commentsApi(req, env, path, url, me, sameOrigin, now, { js
     const b = await req.json().catch(() => null);
     const t = parseTarget(b && b.on);
     if (!t) return err('nothing to comment on: a daily, a time trial stage or a league stage');
+    const qa = answerOf(b);
+    // (the app's questionnaire sends its answer alone, no text: the driver's line, if any, stays as it was)
+    if (b.text == null && qa) return setComment(env, me, t, null, now, { json, err, dropDaily }, qa);
     const body = text(b.text, COMMENT.maxLen + 1);
     if (body.length > COMMENT.maxLen) return err(`a comment is ${COMMENT.maxLen} characters at most`);
     if (badWord(body)) return err('no swearing or slurs in a comment: say it another way', 422);   // (src/wordfilter.js)
-    return setComment(env, me, t, body, now, { json, err, dropDaily }, answerOf(b));
+    return setComment(env, me, t, body, now, { json, err, dropDaily }, qa);
   }
   return err('not found', 404);
 }

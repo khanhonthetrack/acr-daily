@@ -704,37 +704,18 @@ class Api:
     def comment(self, on, text, q=None, a=None):
         """My comment on a daily ('2026-11-15/1'), a time trial stage ('tt:2026-11-09/2') or a league event's stage
         ('event:12/0', 0 = SS1): {comment: {on, text, updated} | None}. '' takes it back. 409: not a run of mine, or
-        too late. q, a: the questionnaire's question (questions.json's id) and the answer picked (its index)."""
-        body = {'on': on, 'text': text}
+        too late. q, a: the questionnaire's question (questions.json's id) and the answer picked (its index); text None
+        with them: the answer alone (a line written on that run before stays as it was)."""
+        body = {'on': on} if text is None else {'on': on, 'text': text}
         if q is not None and a is not None:
             body.update(q=q, a=int(a))
         return self._req('POST', '/api/comments', body, auth=True)
 
     def comments_live(self, on):
         """The latest answers to the questionnaire on a daily (TV's reporter and its poll): {answers: [{id, name,
-        steamId, ms, status, q, a, text, updated}], poll: {q, counts, n} | None}."""
+        steamId, ms, status, q, a, updated}], poll: {q, counts, n} | None}."""
         q = urllib.parse.urlencode({'on': on})
         return self._req('GET', '/api/comments/live?' + q, auth=True) or {}
-
-    def reporter_audio(self, path):
-        """The reporter's voice (reporter()'s audio path) -> WAV bytes; ApiError when gone."""
-        if not self.base or not str(path).startswith('/api/tv/reporter/audio'):
-            raise ApiError(_('no server set'))
-        headers = {'User-Agent': USER_AGENT}
-        if self.s.get('token'):
-            headers['Authorization'] = 'Bearer ' + self.s['token']
-        try:
-            with urllib.request.urlopen(urllib.request.Request(self.base + path, headers=headers), timeout=30) as r:
-                return r.read(8 * 1024 * 1024)
-        except urllib.error.HTTPError as e:
-            raise ApiError(str(e), e.code) from None
-        except (urllib.error.URLError, OSError, ValueError) as e:
-            raise ApiError(_('server not reachable (%s)') % getattr(e, 'reason', e), unreachable=True) from None
-
-    def reporter(self, on, lang, skip=()):
-        """TV's reporter on the stage: a driver's answer told in `lang` -> {id, name, ms, status, line, audio} (audio: a
-        URL path of the WAV), or {} (none fresh)."""
-        return self._req('POST', '/api/tv/reporter', {'on': on, 'lang': lang, 'skip': list(skip)[-40:]}, auth=True) or {}
 
     def my_comments(self, ons):
         """What I wrote on these: {on: text}."""

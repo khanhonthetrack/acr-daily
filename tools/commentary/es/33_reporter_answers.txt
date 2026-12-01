@@ -1,0 +1,480 @@
+# La reportera a pie de tramo, todo grabado (en/33_reporter_answers.txt): el paso desde la cabina (el nombre:
+# names.py 'interview', luego el tiempo), y después su frase para esa respuesta en concreto.
+
+## reporter_time | lead | high
+¡Pararon el crono en {TIME}! ¡Adelante!
+¡{TIME} en el crono para ellos! ¡Te escuchamos!
+¡Un tiempo de {TIME}! ¿Qué te han dicho?
+¡Han hecho {TIME}! ¡Venga, cuéntanos!
+¡{TIME} para ellos hoy! ¡Vamos a pie de tramo!
+¡Llegaron en {TIME}! ¡Vamos a oírlo!
+
+## reporter_dnf | lead | high
+¡Su pasada no salió como querían, pero se han parado a hablar! ¡Adelante!
+¡No ha sido su día ahí fuera, pero han charlado con nosotros! ¡Te escuchamos!
+¡Hoy no llegan a meta, pero tienen mucho que contar! ¡Venga!
+
+## reporter_anon_time | lead | high
+¡Nuestra reportera acaba de hablar con alguien que ha hecho {TIME}! ¡Adelante!
+¡A pie de tramo, alguien que paró el crono en {TIME} ha hablado con nosotros! ¡Te escuchamos!
+¡Nuestra reportera ha pillado a alguien recién salido del tramo, {TIME} en el crono! ¿Qué ha dicho?
+
+## rep_feel_0 | reporter | normal
+¡Gracias! Aquí están eufóricos. A fondo, me han dicho, ¡y han disfrutado cada segundo!
+¡Ay, qué sonrisa! A fondo de principio a fin, ¡y les ha encantado!
+¡Qué reacción! A fondo todo el rato, dicen, ¡y no pueden dejar de sonreír!
+
+## rep_feel_1 | reporter | normal
+¡Gracias! Muy tranquilos, muy serenos. Constante y limpio, me dicen, ¡y así se ha visto!
+¡Muy comedidos! Constante y limpio, sin dramas, ¡y están contentos con eso!
+¡Muy templados! Se ha sentido constante y limpio, dicen, ¡y lo firman cada día!
+
+## rep_feel_2 | reporter | normal
+¡Gracias! Aquí hay un pequeño suspiro. Sucio, dicen, demasiados errores, ¡y lo saben!
+¡Respuesta sincera! Ha sido sucio, algún error de más. ¡Ya piensan en la siguiente!
+¡Mueven un poco la cabeza! Demasiados errores, dicen, una pasada sucia. ¡Pero volverán!
+
+## rep_feel_3 | reporter | normal
+¡Uy! No se han callado nada. Una palabra: ¡desastre! ¡Pero al menos se ríen!
+¡Gracias! Lo llaman un desastre, ¡y el público les ha aplaudido igual!
+¡Ja! Un desastre, un desastre total, me dicen. ¿Pero sabéis qué? ¡Quieren repetir!
+
+## rep_hardest_0 | reporter | normal
+¡Gracias! Para ellos, las zonas rápidas. ¡Hay que aguantar la respiración y fiarse de las notas!
+¡Lo rápido! Eso es lo que les ha costado. ¡Da miedo a esa velocidad, en el buen sentido!
+Las zonas rápidas fueron lo más difícil. Palabras textuales: ¡el corazón todavía me va a mil!
+
+## rep_hardest_1 | reporter | normal
+¡Gracias! ¡Las horquillas! ¡Las horquillas cerradas han sido la prueba de verdad hoy!
+¡Han señalado directamente las horquillas! ¡Cerradas, lentas y tan fáciles de fallar!
+Para ellos, las horquillas. Mucho freno de mano, poco freno de mano, ¡es una línea muy fina!
+
+## rep_hardest_2 | reporter | normal
+¡Gracias! El agarre cambiante, dicen. ¡En una curva está y en la siguiente desaparece!
+Lo más difícil fue el agarre cambiando todo el rato. ¡Nunca sabes qué viene!
+¡El agarre! Cambiaba sin parar, ¡y hay que leer la carretera metro a metro!
+
+## rep_hardest_3 | reporter | normal
+¡Gracias! Respuesta interesante: mantener la concentración. ¡Un despiste y se acabó!
+Lo más difícil no fue ninguna curva, dicen. ¡Fue mantener la concentración todo el tramo!
+¡La concentración! Nueve minutos sin un solo pensamiento que se escape!
+
+## rep_car_0 | reporter | normal
+¡Gracias! Hoy están enamorados del coche. ¡Perfecto, dicen, un sueño!
+¡Qué contentos! ¡El coche ha sido perfecto, un sueño de conducir!
+¡No paran de alabar el coche! ¡Un sueño, ha hecho todo lo que le pedían!
+
+## rep_car_1 | reporter | normal
+¡Gracias! El coche iba bien, dicen, pero un poco nervioso de atrás. ¡Les ha tenido alerta!
+El coche iba bien, pero algo nervioso. ¡Hay que tener cuidado con él!
+Buen coche, dicen, solo un pelín nervioso en lo rápido. ¡Aun así lo han controlado!
+
+## rep_car_2 | reporter | normal
+¡Gracias! Una dura. ¡El coche ha sido muy difícil de llevar hoy!
+¡Una auténtica pelea ahí fuera! Difícil de llevar, dicen, ¡y se notaba!
+Difícil de llevar, ese es el veredicto. ¡Han ido trabajando el volante todo el rato!
+
+## rep_car_3 | reporter | normal
+¡Gracias! El coche les ha peleado todo el tramo, dicen. ¡Un combate de lucha libre!
+¡Ja! Me ha peleado todo el rato, me dicen. ¡Cada curva una batalla!
+¡Se les ve agotados! ¡El coche ha luchado contra ellos de principio a fin!
+
+## rep_pace_0 | reporter | normal
+¡Gracias! Iban justo en el límite, dicen, ¡todo el rato!
+¡En el límite! Ahí es donde iban. ¡No se han dejado nada!
+El ritmo iba al filo. ¡Un poco más y acaban en los árboles!
+
+## rep_pace_1 | reporter | normal
+¡Gracias! Un poco prudentes, dicen. ¡Primero una pasada limpia!
+Lo admiten: hoy un poco prudentes. ¡Hay más tiempo ahí, lo saben!
+Se han guardado algo. Prudentes, ¡pero reservan algo para la próxima!
+
+## rep_pace_2 | reporter | normal
+¡Gracias! Muy sinceros. Demasiado lentos, dicen, ¡y lo saben!
+Lo han dicho enseguida: ¡demasiado lento, lo sé! ¡Ya planean la siguiente!
+¡Ja! Demasiado lentos, dicen, y no están contentos. ¡Volverán muy pronto!
+
+## rep_pace_3 | reporter | normal
+¡Gracias! ¡Uau, por encima del límite, dicen! ¡Iban agarrados con la punta de los dedos!
+¡Han ido por encima del límite! ¡Algún momento que prefieren olvidar!
+¡Por encima del límite, eso dicen! Valientes, muy valientes, ¡quizá demasiado!
+
+## rep_moment_0 | reporter | normal
+¡Gracias! Nada de dramas para este equipo. ¡Todo bajo control, dicen!
+Todo bajo control. ¡Muy limpio, ni un susto!
+¡Ningún momento grande, dicen! ¡Todo controlado de principio a fin!
+
+## rep_moment_1 | reporter | normal
+¡Gracias! Un pequeño susto, dicen. ¡Solo un momento, pero les ha despertado!
+Hubo un pequeño susto. ¡Un deslizamiento, un bailecito, y a seguir!
+Solo un momento, dicen. Un pequeño susto, nada más, ¡pero el corazón ha dado un salto!
+
+## rep_moment_2 | reporter | normal
+¡Gracias! ¡Ay, un susto enorme, dicen! ¡Aquí todavía tiemblan un poco!
+¡Han tenido uno gordísimo ahí fuera! ¡De lado, rozando el borde!
+¡Un susto grande, grande, dicen! ¡Por un segundo pensaron que se acababa!
+
+## rep_moment_3 | reporter | normal
+¡Gracias! ¡Se salieron, dicen! ¡Pero volvieron y siguieron!
+¡Ay, no, se salieron de la carretera! Pero se ríen, ¡y eso es buena señal!
+¡Se salieron, dicen! Una excursión por el campo, ¡pero están bien!
+
+## rep_notes_0 | reporter | normal
+¡Gracias! Confianza total en las notas, dicen. ¡Si pone a fondo, van a fondo!
+Se han fiado de las notas por completo. ¡Cada rasante, cada curva!
+¡Fe total en las notas! ¡Y se ha notado!
+
+## rep_notes_1 | reporter | normal
+¡Gracias! Casi siempre, dicen. ¡Confiaron en las notas, con una o dos excepciones!
+Casi siempre. ¡Un par de rasantes les hicieron dudar!
+¡Casi siempre, esa es la respuesta! ¡Una curva les sorprendió, con notas o sin ellas!
+
+## rep_notes_2 | reporter | normal
+¡Gracias! No mucho, dicen. ¡Han conducido por lo que veían!
+¡Interesante! Hoy no se han fiado mucho de las notas. ¡Ojos arriba y reaccionar!
+No mucho, dicen. ¡Prefieren ver la carretera con sus propios ojos!
+
+## rep_notes_3 | reporter | normal
+¡Gracias! ¡De memoria, dicen! ¡Se saben este tramo de memoria!
+¡Ja! De memoria, me dicen. ¡Lo han hecho tantas veces que no necesitan notas!
+¡Han conducido de memoria! ¡Cada curva guardada en la cabeza!
+
+## rep_tyres_0 | reporter | normal
+¡Gracias! Todavía perfectos al final, dicen. ¡Muy finos con los neumáticos!
+Los neumáticos seguían bien en meta. ¡Eso es conducir limpio!
+¿Los neumáticos? ¡Todavía perfectos! ¡Agarre hasta el final!
+
+## rep_tyres_1 | reporter | normal
+¡Gracias! Los neumáticos empezaban a caerse al final, dicen!
+En los últimos kilómetros los neumáticos bajaban. ¡Se notaba!
+¡Empezaban a irse! La última parte fue un poco de patinaje!
+
+## rep_tyres_2 | reporter | normal
+¡Gracias! Totalmente acabados, dicen. ¡No quedaba nada al final!
+Los neumáticos estaban completamente muertos al final. ¡Como ir sobre jabón!
+¡Ja! Acabados, totalmente acabados. ¡En meta derrapaban en cada curva!
+
+## rep_tyres_3 | reporter | normal
+¡Gracias! No se han fijado, dicen. ¡Demasiado ocupados conduciendo!
+Ni siquiera pensaron en los neumáticos. ¡Cabeza abajo y a fondo!
+Pregunté por los neumáticos y la respuesta fue: ¡ni me he fijado! ¡Otras preocupaciones!
+
+## rep_again_0 | reporter | normal
+¡Gracias! Ahora mismo, dicen. ¡Volverían directos a la salida!
+¡Lo repetirían ahora mismo! ¡Les ha encantado!
+¡Ahora mismo! Dadles las llaves ¡y se van!
+
+## rep_again_1 | reporter | normal
+¡Gracias! Quizá mañana, dicen. ¡Primero un té!
+Quizá mañana. ¡Un descanso y lo vuelven a intentar!
+¡Quizá mañana! ¡Por hoy ya han tenido bastante de esta carretera!
+
+## rep_again_2 | reporter | normal
+¡Gracias! Nunca más, dicen. ¡Ja! ¡No creo que lo digan en serio!
+¡Nunca más! ¡Este tramo les ha dejado huella!
+¡Nunca más, y lo dicen en serio! ¡Por hoy, al menos!
+
+## rep_weather_0 | reporter | normal
+¡Gracias! Perfectas para ellos, dicen. ¡Las condiciones les venían como anillo al dedo!
+Las condiciones han sido perfectas para ellos. ¡No se puede pedir más!
+¡Perfecto! ¡Justo el tiempo que querían!
+
+## rep_weather_1 | reporter | normal
+¡Gracias! Complicado pero divertido, dicen. ¡Las mejores condiciones!
+¡Ahí fuera estaba complicado, pero muy divertido! ¡Están sonriendo!
+¡Complicado pero divertido, ese es el veredicto! ¡Un reto de verdad, y lo han disfrutado!
+
+## rep_weather_2 | reporter | normal
+¡Gracias! Daba miedo, dicen. ¡Las condiciones les han superado un poco!
+Las condiciones daban miedo. ¡Difícil ver, difícil fiarse!
+¡Daba miedo, esa fue la palabra! ¡Cada curva parecía una apuesta!
+
+## rep_weather_3 | reporter | normal
+¡Gracias! Horribles, dicen. ¡No han disfrutado nada de las condiciones!
+Las condiciones eran horribles. ¡Sobrevivir, ese era el plan!
+¡Horribles, absolutamente horribles! ¡Se alegran de que haya terminado!
+
+## rep_start_0 | reporter | normal
+¡Gracias! Una salida perfecta, dicen. ¡Salieron como un cohete!
+La salida fue perfecta. ¡Limpia y directa a la primera curva!
+¡Salida perfecta! Eso dicen, ¡y se les ve muy orgullosos!
+
+## rep_start_1 | reporter | normal
+¡Gracias! Un poco de patinaje en la salida, dicen, ¡pero nada grave!
+Algo de patinaje en la línea. ¡Un poco de humo, mucho ruido!
+¡Un toque de patinaje! No la salida más limpia, ¡pero arrancaron!
+
+## rep_start_2 | reporter | normal
+¡Gracias! Lenta, dicen, ¡se quedaron dormidos en la salida! ¡Ja!
+¡Se durmieron en la línea! ¡Una salida lenta, lo admiten!
+¡Ja! Lenta, me quedé dormido, eso me han dicho. ¡Un café antes de la siguiente!
+
+## rep_finish_0 | reporter | normal
+¡Gracias! Muy contentos con el tiempo, dicen. ¡Aquí hay una sonrisa enorme!
+Están muy contentos con su tiempo. ¡Y con razón!
+¡Muy contentos! ¡Llevan toda la mañana mirando la tabla!
+
+## rep_finish_1 | reporter | normal
+¡Gracias! Está bien, dicen. Ni genial ni malo, ¡simplemente correcto!
+El tiempo está bien. ¡Correcto, pero quieren más!
+¡Está bien, esa es la respuesta! Ni saltan de alegría ni están decepcionados!
+
+## rep_finish_2 | reporter | normal
+¡Gracias! Hay más, dicen. ¡Saben dónde está el tiempo!
+Hay más tiempo ahí, seguro. ¡Volverán a buscarlo!
+¡Hay más! ¡Algunas curvas que quieren repetir!
+
+## rep_finish_3 | reporter | normal
+¡Gracias! Decepcionados, dicen. ¡Hoy querían mucho más!
+Están decepcionados con el tiempo. ¡Cuesta disimularlo!
+Decepcionados. ¡Pero el público les ha dado una ovación preciosa!
+
+## rep_brakes_0 | reporter | normal
+¡Gracias! Lo más tarde posible, dicen. ¡Valientes, muy valientes!
+¡Han frenado tan tarde como se atrevían, cada vez!
+¡Lo más tarde posible! ¡Esa fue la respuesta, con una sonrisa enorme!
+
+## rep_brakes_1 | reporter | normal
+¡Gracias! Con sensatez, dicen. ¡Frenar pronto y salir lanzado!
+Frenaron con sensatez. ¡Entrar despacio, salir rápido, la regla de siempre!
+¡Con sensatez! ¡Hoy nada de heroicidades en las frenadas!
+
+## rep_brakes_2 | reporter | normal
+¡Gracias! Demasiado pronto, admiten. ¡Ja! ¡Lo saben!
+Han frenado demasiado pronto. ¡Mucho tiempo que ganar ahí, dicen!
+¡Demasiado pronto! ¡Las frenadas les daban un poco de miedo!
+
+## rep_mood_0 | reporter | normal
+¡Gracias! Una palabra: ¡a tope! ¡Están a tope!
+¡Están eufóricos! ¡Aquí se nota la energía!
+¡A tope! Esa es su palabra, ¡y se nota!
+
+## rep_mood_1 | reporter | normal
+¡Gracias! Aliviados, dicen. ¡Contentos de que haya terminado!
+Están aliviados. ¡Un buen suspiro en meta!
+¡Aliviados! Ese es su estado ahora mismo. ¡Se acabó la presión!
+
+## rep_mood_2 | reporter | normal
+¡Gracias! Frustrados, dicen. ¡Se les notaba en la voz!
+Están frustrados. ¡Saben que tenían más!
+¡Frustrados! ¡Ya lo están repasando en la cabeza!
+
+## rep_mood_3 | reporter | normal
+¡Gracias! Agotados, dicen. ¡Ese tramo se lo ha llevado todo!
+Están agotados. ¡Los brazos como gelatina!
+¡Agotados! ¡Apenas podían levantar los brazos para saludar al público!
+
+## rep_best_bit_0 | reporter | normal
+¡Gracias! Su parte favorita fue la salida, dicen. ¡Ese subidón en la línea!
+Lo que más les gustó fue la salida. ¡La adrenalina!
+¡La salida! Esa es su parte favorita. ¡No hay nada igual!
+
+## rep_best_bit_1 | reporter | normal
+¡Gracias! La parte del medio, dicen. ¡Ahí encontraron su ritmo!
+El medio fue su favorito. ¡Fluido, rápido, perfecto!
+¡El medio! ¡Ahí es donde el tramo cobra vida de verdad!
+
+## rep_best_bit_2 | reporter | normal
+¡Gracias! El final hacia la meta, dicen. ¡Apretando hasta el final!
+La última parte fue la mejor. ¡Todo o nada!
+¡El tramo final! ¡Ahí es donde más se han divertido!
+
+## rep_best_bit_3 | reporter | normal
+¡Gracias! La línea de meta, dicen. ¡Ja! ¡Haber terminado!
+Su parte favorita fue la línea de meta. ¡Creo que lo dicen en serio!
+¡La línea de meta! ¡Esa es su respuesta, y me encanta la sinceridad!
+
+## rep_risk_0 | reporter | normal
+¡Gracias! Sí, un gran riesgo, y salió bien, dicen. ¡Muy contentos!
+¡Se arriesgaron mucho ahí fuera, y les salió bien!
+¡Un riesgo que salió bien! ¡Fueron a por todas y funcionó!
+
+## rep_risk_1 | reporter | normal
+¡Gracias! Sí, un gran riesgo, dicen, ¡y no salió bien! ¡Ja!
+Se arriesgaron y no les salió. ¡Lección aprendida!
+Fueron a por todas, dicen, y no salió. ¡Pero sin arrepentimientos!
+
+## rep_risk_2 | reporter | normal
+¡Gracias! No, fueron a lo seguro, dicen. ¡Primero una pasada limpia!
+Nada de grandes riesgos. ¡Seguro y constante!
+¡A lo seguro! ¡Ya habrá otras ocasiones!
+
+## rep_rival_0 | reporter | normal
+¡Gracias! Corrían contra el líder, dicen. ¡Apuntan alto!
+Hoy iban detrás del líder. ¡Grandes ambiciones!
+¡El líder! Contra él corrían. ¡Sin miedo!
+
+## rep_rival_1 | reporter | normal
+¡Gracias! Contra un amigo, dicen. ¡Hay un piquecito!
+Hoy corrían contra un amigo. ¡Está en juego el orgullo!
+¡Un amigo! Compiten contra un colega, ¡y quieren ganar!
+
+## rep_rival_2 | reporter | normal
+¡Gracias! Contra su propio mejor tiempo, dicen. ¡Siempre mejorando!
+Hoy corrían contra sí mismos. ¡Su propio récord!
+¡Su propio mejor tiempo! ¡El único rival que importa, dicen!
+
+## rep_rival_3 | reporter | normal
+¡Gracias! El crono, nadie más, dicen. ¡Muy de rally!
+Solo corrían contra el crono. ¡Rally en estado puro!
+¡El crono y nadie más! ¡Me encanta esa respuesta!
+
+## rep_setup_0 | reporter | normal
+¡Gracias! Ningún cambio, dicen. ¡El reglaje era perfecto!
+El reglaje era perfecto. ¡No tocarían nada!
+¡Perfecto! Eso dicen del reglaje. ¡Muy contentos!
+
+## rep_setup_1 | reporter | normal
+¡Gracias! Más blando, por favor, dicen. ¡El coche botaba por todas partes!
+La próxima vez, más blando. ¡Demasiado duro para estos baches!
+¡Más blando, por favor! ¡Su espalda está de acuerdo!
+
+## rep_setup_2 | reporter | normal
+¡Gracias! Más duro, por favor, dicen. ¡El coche balanceaba demasiado!
+Lo pondrían más duro. ¡En lo rápido se movía un poco!
+¡Más duro, por favor! ¡Quieren el coche más vivo la próxima vez!
+
+## rep_setup_3 | reporter | normal
+¡Gracias! Nunca tocan el reglaje, dicen. ¡Ja! ¡A conducir y ya está!
+Nunca cambian el reglaje. ¡Lo que dé el coche!
+¡Nunca, dicen! Subirse, conducir, ¡y listo!
+
+## rep_codriver_0 | reporter | normal
+¡Gracias! Su copiloto diría: ¡buen trabajo! ¡Muy orgulloso!
+Si tuvieran copiloto, oirían: ¡buen trabajo! ¡Creo que tienen razón!
+¡Buen trabajo! Eso diría su copiloto, según ellos!
+
+## rep_codriver_1 | reporter | normal
+¡Gracias! ¡Frena! Eso diría el copiloto, al parecer. ¡Ja!
+¡Un copiloto iría gritando «¡frena!» todo el tramo!
+¡Frena, dicen! ¡Su copiloto imaginario estaba muy nervioso!
+
+## rep_codriver_2 | reporter | normal
+¡Gracias! ¡Déjame bajar! ¡Ja! ¡Eso diría su copiloto!
+¡Un copiloto suplicaría «¡déjame bajar!» ya en la segunda curva!
+¡Déjame bajar! ¡Esa es su respuesta, y al público le ha encantado!
+
+## rep_surface_0 | reporter | normal
+¡Gracias! Mucho agarre, dicen. ¡La carretera estaba preciosa hoy!
+El firme tenía muchísimo agarre. ¡Perfecto para apretar!
+¡Mucho agarre! ¡La carretera estaba de su parte!
+
+## rep_surface_1 | reporter | normal
+¡Gracias! Resbaladizo en algunas zonas, dicen. ¡Había que tener cuidado!
+La carretera resbalaba en algunos puntos. ¡Les pilló una o dos veces!
+¡Resbaladizo en algunas zonas! ¡Algunas curvas eran de cristal!
+
+## rep_surface_2 | reporter | normal
+¡Gracias! Como hielo por todas partes, dicen. ¡Cada curva un derrape!
+¡Era como conducir sobre hielo todo el rato!
+¡Como hielo! ¡Mérito solo por haber seguido!
+
+## rep_hero_0 | reporter | normal
+¡Gracias! Una leyenda a fondo, dicen. ¡Así han conducido hoy!
+¡Han conducido como una leyenda a fondo! ¡Me lo creo!
+¡Una leyenda a fondo! ¡Ese es su héroe de hoy, y les pegaba!
+
+## rep_hero_1 | reporter | normal
+¡Gracias! Un profesor muy fino, dicen. ¡Tranquilo, limpio, preciso!
+Hoy han conducido como un profesor muy fino. ¡Muy limpio!
+¡El profesor fino! ¡Ese es su estilo de hoy!
+
+## rep_hero_2 | reporter | normal
+¡Gracias! Un loco del Grupo B, dicen. ¡Ja! ¡Salvaje!
+¡Han conducido como un loco del Grupo B! ¡El público se ha vuelto loco!
+¡Un loco del Grupo B! ¡Esa es su respuesta, y suena bastante bien!
+
+## rep_hero_3 | reporter | normal
+¡Gracias! Nadie, solo yo, dicen. ¡Su propio estilo!
+No han conducido como nadie. ¡Solo ellos mismos!
+¡Nadie, solo yo! ¡Me encanta!
+
+## rep_lines_0 | reporter | normal
+¡Gracias! Todas las que podían, dicen. ¡Lo han cortado todo!
+Han cortado todas las curvas posibles. ¡Muy agresivo!
+¡Todas las que pude! Esa es su respuesta sobre cortar curvas!
+
+## rep_lines_1 | reporter | normal
+¡Gracias! Solo las seguras, dicen. ¡Conducción inteligente!
+Solo cortaron las curvas seguras. ¡Si no, no compensa el riesgo!
+¡Solo las seguras! ¡Un enfoque sensato!
+
+## rep_lines_2 | reporter | normal
+¡Gracias! Nada de cortar, dicen. ¡Se quedaron en la carretera!
+Se quedaron en la carretera todo el rato. ¡Nada de cortar!
+¡No, me quedé en la carretera! ¡Muy limpio!
+
+## rep_jumps_0 | reporter | normal
+¡Gracias! A fondo en todos, dicen. ¡Cada rasante!
+¡Han pasado a fondo cada salto! ¡Valientes!
+¡A fondo en todos! ¡Esa es su respuesta sobre los rasantes!
+
+## rep_jumps_1 | reporter | normal
+¡Gracias! Levantaron unas cuantas veces, dicen. ¡Nada malo en eso!
+Levantaron en algunos rasantes. ¡Más vale prevenir!
+¡Algún levantón! ¡Algunos rasantes dan miedo!
+
+## rep_jumps_2 | reporter | normal
+¡Gracias! Un salto casi lo acaba todo, dicen. ¡Menudo aterrizaje!
+¡Uno de los saltos casi termina con su pasada!
+¡Uno casi lo acaba todo! ¡Con el corazón en la boca!
+
+## rep_music_0 | reporter | normal
+¡Gracias! Heavy metal, dicen. ¡Esa es la banda sonora de esta pasada!
+¡La banda sonora sería heavy metal! ¡Fuerte y rápido!
+¡Heavy metal! ¡Ya lo estoy oyendo!
+
+## rep_music_1 | reporter | normal
+¡Gracias! Algo clásico, dicen. ¡Suave y elegante!
+La banda sonora sería música clásica. ¡Muy elegante!
+¡Algo clásico! ¡Entonces ha sido una pasada preciosa!
+
+## rep_music_2 | reporter | normal
+¡Gracias! Música de circo, dicen. ¡Ja! ¡Ha sido ese tipo de pasada!
+¡La banda sonora sería música de circo! ¡Caos por todas partes!
+¡Música de circo! ¡Esa es su respuesta, y se están riendo!
+
+## rep_music_3 | reporter | normal
+¡Gracias! Una balada triste, dicen. ¡No era la pasada que querían!
+La banda sonora sería una balada triste. ¡Pobres!
+¡Una balada triste! ¡Ya les animaremos!
+
+## rep_tomorrow_0 | reporter | normal
+¡Gracias! Frenar más tarde la próxima vez, dicen!
+La próxima vez frenarán más tarde. ¡Hora de ser valientes!
+¡Frenar más tarde! ¡Ese es su plan para la siguiente!
+
+## rep_tomorrow_1 | reporter | normal
+¡Gracias! Ser más finos la próxima vez, dicen!
+Quieren ser más finos. ¡Menos pelea con el coche!
+¡Ser más finos! ¡Ese es su objetivo para la próxima!
+
+## rep_tomorrow_2 | reporter | normal
+¡Gracias! Quedarse en la carretera la próxima vez, dicen. ¡Ja!
+El plan es sencillo: ¡quedarse en la carretera!
+¡Quedarse en la carretera! ¡Ese es su objetivo, y es un buen objetivo!
+
+## rep_tomorrow_3 | reporter | normal
+¡Gracias! Nada, dicen, ¡ha sido perfecto! ¡Mucha confianza!
+No cambiarían nada. ¡Ha sido perfecto!
+¡Nada! ¡Ha sido perfecto! ¡Me encanta esa confianza!
+
+## rep_fun_0 | reporter | normal
+¡Gracias! Cuatro de cuatro, dicen. ¡Increíble!
+¡Cuatro de cuatro de diversión! ¡Sonrisa enorme!
+¡Cuatro, increíble! ¡Esa es su nota, y lo dicen en serio!
+
+## rep_fun_1 | reporter | normal
+¡Gracias! Tres de cuatro, dicen. ¡Muy divertido!
+Ha sido un tres. ¡Divertido, pero no perfecto!
+¡Tres, muy divertido! ¡Esa es su nota para la pasada!
+
+## rep_fun_2 | reporter | normal
+¡Gracias! Dos de cuatro, dicen. ¡Regular!
+Solo un dos. ¡Diversión a medias hoy!
+¡Dos, regular! ¡No ha sido su mejor día!
+
+## rep_fun_3 | reporter | normal
+¡Gracias! Uno de cuatro, dicen. ¡Doloroso!
+Uno de cuatro. ¡Doloroso de principio a fin!
+¡Uno, doloroso! ¡Pero ahora ya se ríen!

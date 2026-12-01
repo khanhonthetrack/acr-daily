@@ -1,74 +1,74 @@
 {
  "de": {
-  "file": "de-5cc1a542c3.zip",
-  "files": 7737,
+  "file": "de-c4c5f348d3.zip",
+  "files": 8699,
   "label": "FLORIAN",
-  "sha256": "0fcc28e8e3141eab280d229d97fc141f12bc6c79f43c3d636d49ddad3b239052",
-  "size": 120545004,
-  "version": "5cc1a542c3"
+  "sha256": "4ee319be40d78d10b4ab6809e758bc44296acc5155fd93807e7cc2c4399f1a6e",
+  "size": 144241611,
+  "version": "c4c5f348d3"
  },
  "es": {
-  "file": "es-3c9da6d2a5.zip",
-  "files": 7735,
+  "file": "es-3f7f24f7a6.zip",
+  "files": 8697,
   "label": "TRISTÁN",
-  "sha256": "05fc595c9a16c4bad4cc374fe42c047f41fe11a7a8dbf6e5c2cb2380122c471f",
-  "size": 124464605,
-  "version": "3c9da6d2a5"
+  "sha256": "fc7bed02ccb32db054610bf400367a9812d6b84af27f6d103a2e949b5f65b0e9",
+  "size": 148742971,
+  "version": "3f7f24f7a6"
  },
  "fr": {
-  "file": "fr-a625e625be.zip",
-  "files": 7999,
+  "file": "fr-cba3556b8f.zip",
+  "files": 8961,
   "label": "RÉMY",
-  "sha256": "4b9b2ebf93c809414774ee029be0b9635f0d4ea52d5e0ca5d9d5effe998c9ea3",
-  "size": 124843306,
-  "version": "a625e625be"
+  "sha256": "68cbc695df6130dc4d294f929491f33179fb24d962b8167d18a575d24087393f",
+  "size": 148302240,
+  "version": "cba3556b8f"
  },
  "hu": {
-  "file": "hu-462d12ec62.zip",
-  "files": 7734,
+  "file": "hu-c7629ecb42.zip",
+  "files": 8696,
   "label": "TAMÁS",
-  "sha256": "aa4989a8ae9e974d8f5d77963e2c5e18913beb06399a147a21eed2594866b9f6",
-  "size": 157796781,
-  "version": "462d12ec62"
+  "sha256": "3dcea2855379b8fed0fc00b470158d5ef1a522c295149fbeda49a7ecd1ebcd67",
+  "size": 185889736,
+  "version": "c7629ecb42"
  },
  "it": {
-  "file": "it-3df4977dec.zip",
-  "files": 8056,
+  "file": "it-cda5441c1c.zip",
+  "files": 9018,
   "label": "ALESSIO",
-  "sha256": "d1156fcfda990febbce5ef765fdb14fc2ab56769ef3e1e43dca9a9dce8414fc5",
-  "size": 131123351,
-  "version": "3df4977dec"
+  "sha256": "5aacb7c9db7d14bcef672e346181e78fdef3589b91c27c8fb70dc2858021d68d",
+  "size": 153723215,
+  "version": "cda5441c1c"
  },
  "ja": {
-  "file": "ja-edc4daab77.zip",
-  "files": 8120,
+  "file": "ja-1c3824e9ac.zip",
+  "files": 9081,
   "label": "マサル",
-  "sha256": "d1e130d87a34a445c9237bc7d7225abff6bb57ec2bb863e32ba3a41799d988c0",
-  "size": 146735989,
-  "version": "edc4daab77"
+  "sha256": "fa9bd7da2ed58cbf7d464328afca1e3e3359c5194b6701ba91c58d2f9cd2e18f",
+  "size": 174020590,
+  "version": "1c3824e9ac"
  },
  "pl": {
-  "file": "pl-35a2e30549.zip",
-  "files": 7715,
+  "file": "pl-c7b568e3db.zip",
+  "files": 8677,
   "label": "MAREK",
-  "sha256": "19bcfcc8c091c523a4b93458c3b86707c1500040aff05867dc7da580946278c4",
-  "size": 158270082,
-  "version": "35a2e30549"
+  "sha256": "ecc6a5176858ad767a9e7e1fc6ad7f257cb5221a1af69d05b777003b11ca4eb2",
+  "size": 189948241,
+  "version": "c7b568e3db"
  },
  "pt": {
-  "file": "pt-7115a8a841.zip",
-  "files": 7732,
+  "file": "pt-2381b48149.zip",
+  "files": 8694,
   "label": "MACÉRIO",
-  "sha256": "6cb2f993f0f5bdf3ee88430b3cac31d10f813f429a836f773165d0d02895bce4",
-  "size": 125042039,
-  "version": "7115a8a841"
+  "sha256": "e364dba60c4cef8515fac8f9cee6477b9feb0422a44454b72c9793371badf760",
+  "size": 147151763,
+  "version": "2381b48149"
  },
  "zh": {
-  "file": "zh-0056dac1cd.zip",
-  "files": 7824,
+  "file": "zh-c99adc5a68.zip",
+  "files": 8786,
   "label": "云帆",
-  "sha256": "25c0a12bbb7c4c43fbe632d359309486f572a0651d8cf1ea6d8736e5c2f4bc51",
-  "size": 119308394,
-  "version": "0056dac1cd"
+  "sha256": "d1771837b28eea864b03376e43922e2cbb4dbc76c22ff1d72e3fbebd7ea2cc20",
+  "size": 139755949,
+  "version": "c99adc5a68"
  }
 }

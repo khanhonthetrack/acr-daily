@@ -1,12 +1,11 @@
-"""After a run, on the game's menu pages only, a questionnaire: one multiple-choice question of many (questions.json),
-and a line of the driver's own (the user, 1 Dec 2026: "remove the window where people write comments, so that they just
-write in the menu. Also, instead of just asking for a single comment, make a questionare (1 multiple choice question
-and 1 single comment). This multiple choice question is a from a pool of a lot of question").
+"""After a run, on the game's menu pages only, a questionnaire: one multiple-choice question of many (questions.json)
+(the user, 1 Dec 2026: "make a questionare ... This multiple choice question is a from a pool of a lot of question";
+then, of a line of the driver's own: "Dont include the free text line. It wasnt my goal from the beginning").
 
-The question is picked by the run (the same one each time the pages open), in the app's language. SEND: the answer and
-the line go together as the run's comment (api.comment q, a; the server keeps both, src/comments.js); the line alone
-shows on the timing sheet as before. LATER: put away (it is not asked again for that run). TV's reporter tells the
-answers (tvshow.Reporter, server src/tvreporter.js)."""
+The question is picked by the run (the same one each time the pages open), in the app's language. SEND: the answer to
+the server (api.comment with q, a and no text: a line written on that run before stays as it was; src/comments.js).
+LATER: put away (it is not asked again for that run). TV's reporter tells the answers in recorded words
+(tvshow.Reporter: the booth's handover with the driver's name and time, then hers for that answer)."""
 import hashlib
 import json
 import os
@@ -61,7 +60,7 @@ def offer(app, o, title=None):
     if o['on'] in done:
         return
     app.quiz = {'on': o['on'], 'what': o['what'], 'kind': o['kind'], 'short': o['short'],
-                'title': title or _('%s · YOUR RUN') % o['short'], 'q': q['id'], 'a': None, 'text': '',
+                'title': title or _('%s · YOUR RUN') % o['short'], 'q': q['id'], 'a': None,
                 'state': 'ask', 'err': None}
 
 
@@ -77,12 +76,6 @@ def pick(app, i):
         z['a'] = i
 
 
-def typed(app, words_):
-    z = pending(app)
-    if z is not None:
-        z['text'] = (words_ or '')[:200]
-
-
 def later(app):
     z = getattr(app, 'quiz', None)
     if z:
@@ -92,9 +85,9 @@ def later(app):
 
 
 def send(app, ui):
-    """SEND: the answer and the line to the server (a thread); ui(fn, *args): back on the app's own thread."""
+    """SEND: the answer to the server (a thread); ui(fn, *args): back on the app's own thread."""
     z = pending(app)
-    if z is None or (z['a'] is None and not z['text'].strip()):
+    if z is None or z['a'] is None:
         return
     z['state'], z['err'] = 'sending', None
 
@@ -102,7 +95,7 @@ def send(app, ui):
         try:
             if z['on'].startswith('event:'):
                 app.flush_leagues()
-            app.api.comment(z['on'], z['text'].strip(), z['q'] if z['a'] is not None else None, z['a'])
+            app.api.comment(z['on'], None, z['q'], z['a'])
             err = None
         except Exception as e:                      # (ApiError, the network)
             err = str(e)
@@ -131,8 +124,8 @@ def panel(app, kit):
     q = by_id(z['q']) if z else None
     if q is None:
         return None
-    box, col, row, sp, size, txt, edit, primary, quiet, btn = (kit[k] for k in (
-        'box', 'col', 'row', 'sp', 'size', 'txt', 'edit', 'primary', 'quiet', 'btn'))
+    box, col, row, sp, txt, primary, quiet, btn = (kit[k] for k in (
+        'box', 'col', 'row', 'sp', 'txt', 'primary', 'quiet', 'btn'))
     c = kit['c']
     head = col(txt(z['title'], 20, 'bold', c['WHITE']), txt(z['what'], 16, 'medium', c['SOFT'], pad=[0, 2, 0, 0]))
     choices = []
@@ -141,13 +134,11 @@ def panel(app, kit):
         choices.append(btn('quiz:pick:%d' % i, words(a), bg=c['WHITE'] if on else c['PANEL2'], hov=c['ACC'],
                            foc=c['ACC'], fg=c['BG'] if on else c['SOFT'], hfg=c['WHITE'], sz=16, f='semi',
                            p=[14, 7, 14, 7], r=2, ol=c['LINE2'], pad=[0 if not choices else 8, 0, 0, 0]))
-    field = size(box(edit('quiz.words', z['text'], _('A line on your run (optional)'), fill=1), bg=c['PANEL2'],
-                     p=[12, 7, 12, 7], r=2, ol=c['LINE2']), w=560, va='c')
     sending = z['state'] == 'sending'
-    buttons = row(primary('quiz:send', _('SENDING…') if sending else _('SEND')), sp(8), quiet('quiz:close', _('LATER')),
-                  va='c')
+    send = primary('quiz:send', _('SENDING…') if sending else _('SEND')) if z['a'] is not None else None
+    buttons = row(send, sp(8) if send else None, quiet('quiz:close', _('LATER')), va='c')
     note = z['err'] and txt(_('Not sent: %s') % z['err'], 15, 'medium', c['BAD'], wrap=True, pad=[0, 6, 0, 0])
     return box(col(row(head, sp(fill=1), buttons, va='c'),
                    txt(words(q['q']), 19, 'semi', c['WHITE'], pad=[0, 12, 0, 8]),
-                   row(*choices, va='c'), sp(h=10), field, note),
+                   row(*choices, va='c'), note),
                bg=c['PANEL'], p=[18, 12, 18, 14], r=3, ol=c['ACC'], pad=[0, 12, 0, 0])

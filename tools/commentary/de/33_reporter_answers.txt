@@ -1,0 +1,480 @@
+# Die Reporterin an der Strecke, alles aufgenommen (en/33_reporter_answers.txt): die Übergabe aus der Kabine (Name:
+# names.py 'interview', dann die Zeit), dann ihre Zeile zu genau dieser Antwort.
+
+## reporter_time | lead | high
+Sie haben die Uhr bei {TIME} gestoppt! Bitte!
+{TIME} für sie auf der Uhr! Zu dir!
+Eine Zeit von {TIME}! Was haben sie gesagt?
+Sie sind {TIME} gefahren! Erzähl, was kam?
+{TIME} für sie heute! Rüber an die Strecke!
+Im Ziel nach {TIME}! Lass hören!
+
+## reporter_dnf | lead | high
+Ihr Lauf lief nicht nach Plan, aber sie hatten Zeit für ein Wort! Bitte!
+Nicht ihr Tag da draußen, aber sie haben mit uns geplaudert! Zu dir!
+Heute kein Ziel für sie, aber viel zu erzählen! Los geht's!
+
+## reporter_anon_time | lead | high
+Unsere Reporterin hat gerade mit jemandem gesprochen, der {TIME} gefahren ist! Bitte!
+An der Strecke hat sich jemand mit {TIME} auf der Uhr Zeit für uns genommen! Zu dir!
+Unsere Reporterin hat jemanden direkt aus der Prüfung erwischt, {TIME} auf der Uhr! Was wurde gesagt?
+
+## rep_feel_0 | reporter | normal
+Danke! Hier unten ist die Stimmung bestens. Vollgas, haben sie gesagt, und sie haben jede Sekunde geliebt!
+Oh, was für ein Grinsen! Vollgas von Anfang bis Ende, und es hat ihnen riesig Spaß gemacht!
+Was für eine Reaktion! Vollgas den ganzen Weg, sagen sie, und sie konnten nicht aufhören zu lächeln!
+
+## rep_feel_1 | reporter | normal
+Danke! Ganz ruhig, ganz gelassen. Ruhig und sauber, haben sie gesagt, und genau so sah es aus!
+Sehr besonnen! Ruhig und sauber, kein Drama, und damit sind sie zufrieden!
+Ganz cool! Es fühlte sich ruhig und sauber an, sagen sie, und das nehmen sie jeden Tag!
+
+## rep_feel_2 | reporter | normal
+Danke! Ein kleiner Seufzer hier. Unsauber, sagen sie, zu viele Fehler, und sie wissen es!
+Ehrliche Antwort! Es war unsauber, ein paar Fehler zu viel. Sie denken schon an den nächsten Lauf!
+Ein bisschen Kopfschütteln! Zu viele Fehler, sagen sie, ein unsauberer Lauf. Aber sie kommen wieder!
+
+## rep_feel_3 | reporter | normal
+Oje! Da wurde nichts beschönigt. Ein Wort: Katastrophe! Aber immerhin haben sie gelacht!
+Danke! Sie nennen es eine Katastrophe, und das Publikum hat trotzdem kräftig applaudiert!
+Ha! Eine Katastrophe, eine totale Katastrophe, sagen sie. Aber wissen Sie was? Sie wollen gleich noch mal!
+
+## rep_hardest_0 | reporter | normal
+Danke! Für sie waren es die schnellen Passagen. Da muss man die Luft anhalten und dem Aufschrieb vertrauen!
+Die schnellen Stücke! Die haben sie gefordert. Bei dem Tempo ist es beängstigend, im besten Sinne!
+Die schnellen Passagen waren das Schwerste. Wörtlich: Mein Herz rast immer noch!
+
+## rep_hardest_1 | reporter | normal
+Danke! Die Haarnadeln! Die engen Haarnadeln waren heute der echte Test!
+Sie zeigen sofort auf die Haarnadeln! Eng, langsam und so leicht zu vermasseln, sagen sie!
+Für sie waren es die Haarnadeln. Zu viel Handbremse, zu wenig Handbremse, ein schmaler Grat!
+
+## rep_hardest_2 | reporter | normal
+Danke! Der wechselnde Grip, sagen sie. In einer Kurve ist er da, in der nächsten weg!
+Am schwersten war der ständig wechselnde Grip. Nie ganz sicher, was als Nächstes kommt!
+Der Grip! Der hat sich ständig geändert, und man muss die Straße jeden Meter lesen!
+
+## rep_hardest_3 | reporter | normal
+Danke! Interessante Antwort: konzentriert bleiben. Ein Aussetzer, und alles ist vorbei!
+Das Schwerste war gar keine Kurve, sagen sie. Sondern die ganze Prüfung konzentriert zu bleiben!
+Konzentration! Das war am schwersten. Neun Minuten ohne einen einzigen abschweifenden Gedanken!
+
+## rep_car_0 | reporter | normal
+Danke! Sie sind heute verliebt ins Auto. Perfekt, sagen sie, ein absoluter Traum!
+So zufrieden! Das Auto war perfekt, ein Traum zu fahren!
+Sie hören gar nicht auf, das Auto zu loben! Ein Traum, sagen sie, es hat alles gemacht, was sie wollten!
+
+## rep_car_1 | reporter | normal
+Danke! Das Auto war gut, sagen sie, aber hinten etwas nervös. Hat sie wach gehalten!
+Das Auto fühlte sich gut an, aber ein bisschen nervös. Man muss aufpassen damit!
+Gutes Auto, sagen sie, nur in den schnellen Stücken etwas nervös. Sie haben es aber im Griff gehabt!
+
+## rep_car_2 | reporter | normal
+Danke! Ein harter Lauf. Das Auto war heute richtig schwer zu fahren, sagen sie!
+Eine echte Herausforderung da draußen. Schwer zu fahren, sagen sie, und das hat man gesehen!
+Schwer zu fahren, so das Urteil. Sie haben die ganze Zeit am Lenkrad gearbeitet!
+
+## rep_car_3 | reporter | normal
+Danke! Das Auto hat sich die ganze Zeit gewehrt, sagen sie. Ein richtiger Ringkampf!
+Ha! Es hat sich die ganze Zeit gewehrt, sagen sie. Jede Kurve ein Kampf!
+Sie sehen erschöpft aus! Das Auto hat von Anfang bis Ende gegen sie gekämpft!
+
+## rep_pace_0 | reporter | normal
+Danke! Sie waren genau am Limit, sagen sie, die ganze Zeit!
+Am Limit! Da waren sie, sagen sie. Nichts liegen gelassen!
+Das Tempo war genau an der Kante. Noch schneller, und sie wären in den Bäumen gelandet!
+
+## rep_pace_1 | reporter | normal
+Danke! Etwas vorsichtig, sagen sie. Erst einmal ein sauberer Lauf!
+Sie geben es zu: heute etwas vorsichtig. Da ist noch Zeit drin, das wissen sie!
+Sie haben sich etwas zurückgehalten. Etwas vorsichtig, aber sie heben sich etwas fürs nächste Mal auf!
+
+## rep_pace_2 | reporter | normal
+Danke! Sehr ehrlich. Zu langsam, sagen sie, und sie wissen es!
+Sofort kam die Antwort: zu langsam, ich weiß! Sie planen schon den nächsten Lauf!
+Ha! Zu langsam, sagen sie, und sie sind nicht glücklich damit. Die sind bald wieder da!
+
+## rep_pace_3 | reporter | normal
+Danke! Wow, über dem Limit, sagen sie! Sie haben sich mit den Fingerspitzen festgehalten!
+Sie waren über dem Limit, sagen sie! Ein paar Momente da draußen würden sie lieber vergessen!
+Über dem Limit, das sagen sie! Mutig, sehr mutig, vielleicht ein bisschen zu mutig!
+
+## rep_moment_0 | reporter | normal
+Danke! Kein Drama bei diesem Team. Alles unter Kontrolle, sagen sie!
+Alles unter Kontrolle, sagen sie. Schön sauber, kein einziger Schreck!
+Keine großen Momente, sagen sie! Alles unter Kontrolle, von Anfang bis Ende!
+
+## rep_moment_1 | reporter | normal
+Danke! Ein kleiner Schreck, sagen sie. Nur ein Moment, aber der hat sie aufgeweckt!
+Da war ein kleiner Schreck. Ein kleiner Rutscher, ein Wackler, und weiter!
+Nur der eine Moment, sagen sie. Ein kleiner Schreck, nicht mehr, aber das Herz hat gehüpft!
+
+## rep_moment_2 | reporter | normal
+Danke! Oh, ein riesiger Moment, sagen sie! Hier unten zittern sie noch ein bisschen!
+Sie hatten da draußen einen richtig großen! Quer, ganz nah am Rand!
+Ein großer, großer Moment, sagen sie! Für eine Sekunde dachten sie, das war's!
+
+## rep_moment_3 | reporter | normal
+Danke! Sie sind abgeflogen, sagen sie! Aber sie sind zurückgekommen und weitergefahren!
+Oh nein, sie sind von der Straße abgekommen! Aber sie lachen darüber, das ist ein gutes Zeichen!
+Sie sind abgeflogen, sagen sie! Ein kleiner Ausflug in die Landschaft, aber alles in Ordnung!
+
+## rep_notes_0 | reporter | normal
+Danke! Volles Vertrauen in den Aufschrieb, sagen sie. Steht da voll, fahren sie voll!
+Sie haben dem Aufschrieb komplett vertraut. Jede Kuppe, jede Kurve!
+Volles Vertrauen in den Aufschrieb! Das sagen sie. Und das hat man gesehen!
+
+## rep_notes_1 | reporter | normal
+Danke! Größtenteils, sagen sie. Sie haben dem Aufschrieb vertraut, mit ein, zwei Ausnahmen!
+Größtenteils vertraut. Ein paar Kuppen haben sie zweimal überlegen lassen!
+Größtenteils, so die Antwort! Eine Kurve hat sie überrascht, Aufschrieb hin oder her!
+
+## rep_notes_2 | reporter | normal
+Danke! Nicht wirklich, sagen sie! Sie sind nach Sicht gefahren!
+Interessant! Dem Aufschrieb haben sie heute nicht wirklich vertraut. Augen auf und reagieren!
+Nicht wirklich, sagen sie! Sie sehen die Straße lieber mit eigenen Augen!
+
+## rep_notes_3 | reporter | normal
+Danke! Sie sind aus dem Gedächtnis gefahren, sagen sie! Die kennen die Prüfung auswendig!
+Ha! Aus dem Gedächtnis, sagen sie! So oft gefahren, die brauchen keinen Aufschrieb!
+Aus dem Gedächtnis gefahren, sagen sie! Jede Kurve im Kopf gespeichert!
+
+## rep_tyres_0 | reporter | normal
+Danke! Am Ende immer noch top, sagen sie. Schön reifenschonend gefahren!
+Die Reifen waren im Ziel immer noch gut. Das ist saubere Fahrweise!
+Die Reifen? Immer noch top, sagen sie! Grip bis zum Schluss!
+
+## rep_tyres_1 | reporter | normal
+Danke! Die Reifen haben gegen Ende nachgelassen, sagen sie!
+Auf den letzten Kilometern ließen die Reifen nach. Das hat man gespürt!
+Langsam am Ende, sagen sie! Der letzte Abschnitt war eine kleine Rutschpartie!
+
+## rep_tyres_2 | reporter | normal
+Danke! Komplett hinüber, sagen sie! Am Ende nichts mehr übrig!
+Die Reifen waren am Ende völlig fertig. Wie auf Seife gefahren!
+Ha! Hinüber, sagen sie, komplett hinüber! Im Ziel in jede Kurve gerutscht!
+
+## rep_tyres_3 | reporter | normal
+Danke! Nicht bemerkt, sagen sie! Zu beschäftigt mit Fahren!
+An die Reifen haben sie gar nicht gedacht. Kopf runter, Vollgas!
+Ich habe nach den Reifen gefragt, und die Antwort war: nicht bemerkt! Andere Sorgen!
+
+## rep_again_0 | reporter | normal
+Danke! Sofort, sagen sie! Die würden direkt zurück an den Start!
+Sie würden sie sofort wieder fahren! So sehr hat es ihnen gefallen!
+Sofort! Das war die Antwort. Gebt ihnen den Schlüssel, und weg sind sie!
+
+## rep_again_1 | reporter | normal
+Danke! Vielleicht morgen, sagen sie. Erst mal einen Tee!
+Vielleicht morgen. Kurz ausruhen, dann wird es noch mal versucht!
+Vielleicht morgen, sagen sie! Für heute haben sie genug von dieser Straße!
+
+## rep_again_2 | reporter | normal
+Danke! Nie wieder, sagen sie! Ha! Ich glaube, das meinen sie nicht ernst!
+Nie wieder, sagen sie! Diese Prüfung hat Spuren hinterlassen!
+Nie wieder, und sie meinen es ernst! Zumindest für heute!
+
+## rep_weather_0 | reporter | normal
+Danke! Perfekt für sie, sagen sie. Die Bedingungen passten wie angegossen!
+Die Bedingungen waren perfekt für sie. Mehr kann man nicht verlangen!
+Perfekt, sagen sie! Genau das Wetter, das sie wollten!
+
+## rep_weather_1 | reporter | normal
+Danke! Knifflig, aber spaßig, sagen sie! Die besten Bedingungen!
+Knifflig da draußen, aber ein Riesenspaß! Sie lächeln!
+Knifflig, aber spaßig, so das Urteil! Eine echte Herausforderung, und sie haben sie genossen!
+
+## rep_weather_2 | reporter | normal
+Danke! Beängstigend, sagen sie! Die Bedingungen haben ihnen zugesetzt!
+Die Bedingungen waren beängstigend. Schwer zu sehen, schwer zu vertrauen!
+Beängstigend, das war das Wort! Jede Kurve fühlte sich wie ein Glücksspiel an!
+
+## rep_weather_3 | reporter | normal
+Danke! Furchtbar, sagen sie! Die Bedingungen haben überhaupt keinen Spaß gemacht!
+Die Bedingungen waren furchtbar. Einfach überleben, das war der Plan!
+Furchtbar, absolut furchtbar, sagen sie! Sie sind froh, dass es vorbei ist!
+
+## rep_start_0 | reporter | normal
+Danke! Ein perfekter Start, sagen sie! Weg von der Linie wie eine Rakete!
+Der Start war perfekt. Sauber weg, direkt in die erste Kurve!
+Perfekter Start! Das sagen sie, und sie sehen sehr stolz aus!
+
+## rep_start_1 | reporter | normal
+Danke! Ein bisschen Wheelspin am Start, sagen sie, aber nicht schlimm!
+Etwas Wheelspin an der Linie. Ein wenig Rauch, viel Lärm!
+Ein Hauch Wheelspin, sagen sie! Nicht der sauberste Start, aber es ging los!
+
+## rep_start_2 | reporter | normal
+Danke! Langsam, sagen sie, am Start haben sie geschlafen! Ha!
+Am Start haben sie geschlafen! Ein langsamer Start, geben sie zu!
+Ha! Langsam, ich habe geschlafen, so die Antwort! Vor dem nächsten erst mal Kaffee!
+
+## rep_finish_0 | reporter | normal
+Danke! Sehr zufrieden mit der Zeit, sagen sie! Großes Lächeln hier unten!
+Sie sind sehr zufrieden mit ihrer Zeit. Und das zu Recht!
+Sehr zufrieden, sagen sie! Den ganzen Morgen schon auf die Wertung geschaut!
+
+## rep_finish_1 | reporter | normal
+Danke! Geht so, sagen sie. Nicht toll, nicht schlecht, einfach okay!
+Die Zeit ist okay. In Ordnung, aber sie wollen mehr!
+Geht so, das ist die Antwort! Keine Freudensprünge, aber auch nicht enttäuscht!
+
+## rep_finish_2 | reporter | normal
+Danke! Da ist mehr drin, sagen sie! Die wissen, wo die Zeit liegt!
+Da ist definitiv mehr drin. Sie kommen wieder, um sie zu finden!
+Da ist mehr drin! Das sagen sie. Ein paar Kurven wollen sie noch mal fahren!
+
+## rep_finish_3 | reporter | normal
+Danke! Enttäuscht, sagen sie. Sie wollten heute viel mehr!
+Sie sind enttäuscht von der Zeit. Schwer zu verbergen!
+Enttäuscht, sagen sie. Aber das Publikum hat ihnen schön applaudiert!
+
+## rep_brakes_0 | reporter | normal
+Danke! So spät wie möglich, sagen sie! Mutig, sehr mutig!
+Sie haben jedes Mal so spät gebremst, wie sie sich getraut haben!
+So spät wie möglich! Das war die Antwort, mit einem breiten Grinsen!
+
+## rep_brakes_1 | reporter | normal
+Danke! Vernünftig, sagen sie! Früh bremsen, Tempo mit rausnehmen!
+Sie haben vernünftig gebremst. Langsam rein, schnell raus, die alte Regel!
+Vernünftig, sagen sie! Keine Heldentaten in den Bremszonen heute!
+
+## rep_brakes_2 | reporter | normal
+Danke! Viel zu früh, geben sie zu! Ha! Das wissen sie!
+Sie haben viel zu früh gebremst. Da ist viel Zeit zu holen, sagen sie!
+Viel zu früh, das sagen sie! Die Bremspunkte haben ihnen etwas Angst gemacht!
+
+## rep_mood_0 | reporter | normal
+Danke! Ein Wort: elektrisiert! Die sind total aufgedreht!
+Sie sind völlig aufgedreht! Man spürt die Energie hier unten!
+Elektrisiert! Das ist ihr Wort, und das sieht man!
+
+## rep_mood_1 | reporter | normal
+Danke! Erleichtert, sagen sie! Einfach froh, dass es vorbei ist!
+Sie sind erleichtert. Im Ziel einmal tief durchgeatmet!
+Erleichtert! Das ist ihre Stimmung gerade. Der Druck ist weg!
+
+## rep_mood_2 | reporter | normal
+Danke! Frustriert, sagen sie. Das hat man an der Stimme gehört!
+Sie sind frustriert. Sie wissen, dass mehr drin war!
+Frustriert, das ist die Stimmung! Sie spielen es schon im Kopf noch mal durch!
+
+## rep_mood_3 | reporter | normal
+Danke! Erschöpft, sagen sie! Die Prüfung hat alles gekostet!
+Sie sind erschöpft. Arme wie Wackelpudding!
+Erschöpft! Sie konnten kaum die Arme heben, um dem Publikum zu winken!
+
+## rep_best_bit_0 | reporter | normal
+Danke! Ihr Lieblingsteil war der Start, sagen sie! Dieser Rausch an der Linie!
+Am meisten hat ihnen der Start gefallen. Das Adrenalin!
+Der Start! Das ist ihr Lieblingsteil, sagen sie. Nichts geht darüber!
+
+## rep_best_bit_1 | reporter | normal
+Danke! Der Mittelteil, sagen sie! Da haben sie ihren Rhythmus gefunden!
+Der Mittelteil war ihr Favorit. Flüssig, schnell, perfekt!
+Die Mitte! Da wird die Prüfung erst richtig lebendig, sagen sie!
+
+## rep_best_bit_2 | reporter | normal
+Danke! Der Weg ins Ziel, sagen sie! Bis zum Schluss gepusht!
+Der letzte Teil war der beste. Alles auf eine Karte!
+Der Weg ins Ziel! Da hatten sie den meisten Spaß, sagen sie!
+
+## rep_best_bit_3 | reporter | normal
+Danke! Die Ziellinie, sagen sie! Ha! Einfach fertig sein!
+Ihr Lieblingsteil war die Ziellinie. Ich glaube, das meinen sie ernst!
+Die Ziellinie! Das ist ihre Antwort, und ich liebe die Ehrlichkeit!
+
+## rep_risk_0 | reporter | normal
+Danke! Ja, ein großes Risiko, und es hat sich gelohnt, sagen sie! Sehr zufrieden!
+Sie sind da draußen ein großes Risiko eingegangen, und es hat sich ausgezahlt!
+Ein Risiko, das sich gelohnt hat! Sie sind aufs Ganze gegangen, und es hat geklappt!
+
+## rep_risk_1 | reporter | normal
+Danke! Ja, ein großes Risiko, sagen sie, und es ging nicht auf! Ha!
+Sie haben etwas riskiert, und es hat nicht geklappt. Wieder was gelernt!
+Aufs Ganze gegangen, sagen sie, und es ging schief. Aber sie bereuen nichts!
+
+## rep_risk_2 | reporter | normal
+Danke! Nein, auf Nummer sicher, sagen sie. Erst mal ein sauberer Lauf!
+Keine großen Risiken. Sicher und gleichmäßig!
+Auf Nummer sicher! Das sagen sie. Morgen ist auch noch ein Tag!
+
+## rep_rival_0 | reporter | normal
+Danke! Sie sind gegen den Führenden gefahren, sagen sie! Hoch hinaus!
+Sie haben heute den Führenden gejagt. Große Ambitionen!
+Der Führende! Gegen den sind sie gefahren, sagen sie. Keine Angst!
+
+## rep_rival_1 | reporter | normal
+Danke! Gegen einen Freund, sagen sie! Da gibt es eine kleine Rivalität!
+Sie sind heute gegen einen Freund gefahren. Es geht um die Ehre!
+Ein Freund! Gegen einen Kumpel, sagen sie, und sie wollen gewinnen!
+
+## rep_rival_2 | reporter | normal
+Danke! Gegen die eigene Bestzeit, sagen sie! Immer besser werden!
+Heute ging es gegen sich selbst. Die eigene Bestzeit!
+Die eigene Bestzeit! Das ist der einzige Gegner, der zählt, sagen sie!
+
+## rep_rival_3 | reporter | normal
+Danke! Die Uhr, sonst niemand, sagen sie! Echte Rallye!
+Sie sind nur gegen die Uhr gefahren. Rallye pur!
+Die Uhr und sonst niemand! Das sagen sie. Ich liebe diese Antwort!
+
+## rep_setup_0 | reporter | normal
+Danke! Keine Änderungen, sagen sie! Die Abstimmung war genau richtig!
+Die Abstimmung war perfekt. Sie würden nichts anfassen!
+Genau richtig! Das sagen sie zur Abstimmung. Sehr zufrieden!
+
+## rep_setup_1 | reporter | normal
+Danke! Weicher, bitte, sagen sie! Das Auto ist überall herumgesprungen!
+Nächstes Mal weicher. Zu hart für diese Wellen!
+Weicher, bitte! Das ist ihr Wunsch für die Abstimmung. Ihr Rücken stimmt zu!
+
+## rep_setup_2 | reporter | normal
+Danke! Härter, bitte, sagen sie! Das Auto hat zu sehr geschaukelt!
+Sie würden es härter machen. In den schnellen Stücken fühlte es sich wackelig an!
+Härter, bitte! Das Auto soll nächstes Mal etwas direkter sein!
+
+## rep_setup_3 | reporter | normal
+Danke! Sie fassen die Abstimmung nie an, sagen sie! Ha! Einfach fahren!
+Sie ändern nie etwas an der Abstimmung. Was das Auto hergibt!
+Nie anfassen, sagen sie! Einsteigen, fahren, fertig!
+
+## rep_codriver_0 | reporter | normal
+Danke! Ihr Beifahrer würde sagen: Super gemacht! Sehr stolz!
+Hätten sie einen Beifahrer, würden sie hören: Super gemacht! Ich glaube, das stimmt!
+Super gemacht! Das würde ihr Beifahrer sagen, meinen sie!
+
+## rep_codriver_1 | reporter | normal
+Danke! Langsamer! Das würde der Beifahrer sagen, angeblich! Ha!
+Ein Beifahrer würde die ganze Zeit schreien: Langsamer!
+Langsamer, sagen sie! Ihr imaginärer Beifahrer war sehr nervös!
+
+## rep_codriver_2 | reporter | normal
+Danke! Lass mich raus! Ha! Das würde ihr Beifahrer sagen!
+Ein Beifahrer würde schon in der zweiten Kurve betteln: Lass mich raus!
+Lass mich raus! Das ist ihre Antwort, und das Publikum fand es großartig!
+
+## rep_surface_0 | reporter | normal
+Danke! Viel Grip, sagen sie! Die Straße war heute wunderbar!
+Der Belag hatte jede Menge Grip. Perfekt zum Pushen!
+Viel Grip! Das sagen sie. Die Straße war auf ihrer Seite!
+
+## rep_surface_1 | reporter | normal
+Danke! Stellenweise rutschig, sagen sie! Man musste aufpassen!
+Die Straße war an ein paar Stellen rutschig. Hat sie ein-, zweimal erwischt!
+Stellenweise rutschig, so das Urteil! Manche Kurven waren wie Glas!
+
+## rep_surface_2 | reporter | normal
+Danke! Wie Eis, überall, sagen sie! Jede Kurve ein Rutscher!
+Es war, als würden sie die ganze Zeit auf Eis fahren!
+Wie Eis! Das sagen sie. Mutig, da überhaupt weiterzufahren!
+
+## rep_hero_0 | reporter | normal
+Danke! Eine Vollgas-Legende, sagen sie! So sind sie heute gefahren!
+Sie sind gefahren wie eine Vollgas-Legende! Das glaube ich sofort!
+Eine Vollgas-Legende! Das ist heute ihr Rallyeheld, und es hat gepasst!
+
+## rep_hero_1 | reporter | normal
+Danke! Ein feiner Professor, sagen sie! Ruhig, sauber, präzise!
+Sie sind heute gefahren wie ein feiner Professor. Sehr ordentlich!
+Der feine Professor! Das ist heute ihr Stil, sagen sie!
+
+## rep_hero_2 | reporter | normal
+Danke! Ein Gruppe-B-Verrückter, sagen sie! Ha! Wild!
+Sie sind gefahren wie ein Gruppe-B-Verrückter! Das Publikum ist ausgerastet!
+Ein Gruppe-B-Verrückter! Das ist ihre Antwort, und das klingt ziemlich passend!
+
+## rep_hero_3 | reporter | normal
+Danke! Niemand, nur ich, sagen sie! Ihr eigener Stil!
+Sie sind wie niemand anderes gefahren. Einfach sie selbst!
+Niemand, nur ich! Das sagen sie, und ich liebe es!
+
+## rep_lines_0 | reporter | normal
+Danke! Jede Kurve, die ging, sagen sie! Alles abgekürzt!
+Sie haben jede Kurve geschnitten, die ging. Sehr aggressiv!
+Jede, die ging! Das ist ihre Antwort zum Kurvenschneiden!
+
+## rep_lines_1 | reporter | normal
+Danke! Nur die sicheren, sagen sie! Klug gefahren!
+Sie haben nur die sicheren Kurven geschnitten. Sonst lohnt sich das Risiko nicht!
+Nur die sicheren, sagen sie! Eine vernünftige Herangehensweise!
+
+## rep_lines_2 | reporter | normal
+Danke! Nichts geschnitten, sagen sie! Sie sind auf der Straße geblieben!
+Sie sind die ganze Zeit auf der Straße geblieben. Gar nicht geschnitten!
+Nein, ich bin auf der Straße geblieben! Das sagen sie. Sehr sauber!
+
+## rep_jumps_0 | reporter | normal
+Danke! Voll über alle, sagen sie! Jede einzelne Kuppe!
+Sie sind über jeden Sprung voll gegangen! Mutig!
+Voll über alle! Das ist ihre Antwort zu den Kuppen!
+
+## rep_jumps_1 | reporter | normal
+Danke! Ein paarmal gelupft, sagen sie. Daran ist nichts falsch!
+Sie haben über ein paar Kuppen gelupft. Sicher ist sicher!
+Ein paarmal gelupft, sagen sie! Manche Kuppen sind furchteinflößend!
+
+## rep_jumps_2 | reporter | normal
+Danke! Ein Sprung hätte fast alles beendet, sagen sie! Eine harte Landung!
+Einer der Sprünge hätte ihren Lauf fast beendet!
+Einer hätte fast alles beendet! Das sagen sie. Das Herz in der Hose!
+
+## rep_music_0 | reporter | normal
+Danke! Heavy Metal, sagen sie! Das ist der Soundtrack dieses Laufs!
+Der Soundtrack wäre Heavy Metal! Laut und schnell!
+Heavy Metal! Das sagen sie. Ich höre es schon!
+
+## rep_music_1 | reporter | normal
+Danke! Etwas Klassisches, sagen sie! Sanft und elegant!
+Der Soundtrack wäre klassische Musik. Sehr anmutig!
+Etwas Klassisches! Das ist ihre Antwort. Dann war es ein schöner Lauf!
+
+## rep_music_2 | reporter | normal
+Danke! Zirkusmusik, sagen sie! Ha! So ein Lauf war das!
+Der Soundtrack wäre Zirkusmusik! Überall Chaos!
+Zirkusmusik! Das ist ihre Antwort, und sie lachen!
+
+## rep_music_3 | reporter | normal
+Danke! Eine traurige Ballade, sagen sie. Nicht der Lauf, den sie wollten!
+Der Soundtrack wäre eine traurige Ballade. Die Armen!
+Eine traurige Ballade! Das ist ihre Antwort. Wir muntern sie auf!
+
+## rep_tomorrow_0 | reporter | normal
+Danke! Nächstes Mal später bremsen, sagen sie!
+Nächstes Mal wird später gebremst. Zeit, mutig zu sein!
+Später bremsen! Das ist ihr Plan für den nächsten Lauf!
+
+## rep_tomorrow_1 | reporter | normal
+Danke! Nächstes Mal flüssiger fahren, sagen sie!
+Sie wollen flüssiger werden. Weniger Kampf mit dem Auto!
+Flüssiger fahren! Das ist ihr Ziel fürs nächste Mal!
+
+## rep_tomorrow_2 | reporter | normal
+Danke! Nächstes Mal auf der Straße bleiben, sagen sie! Ha!
+Der Plan ist einfach: auf der Straße bleiben!
+Auf der Straße bleiben! Das ist ihr Ziel, und es ist ein gutes!
+
+## rep_tomorrow_3 | reporter | normal
+Danke! Nichts, sagen sie, es war perfekt! Sehr selbstbewusst!
+Sie würden nichts ändern. Es war perfekt!
+Nichts! Es war perfekt! Das sagen sie. Ich liebe das Selbstvertrauen!
+
+## rep_fun_0 | reporter | normal
+Danke! Vier von vier, sagen sie! Großartig!
+Vier von vier für den Spaß! Großes Lächeln!
+Vier, großartig! Das ist ihre Wertung, und sie meinen es so!
+
+## rep_fun_1 | reporter | normal
+Danke! Drei von vier, sagen sie. Guter Spaß!
+Es war eine Drei. Spaßig, aber nicht perfekt!
+Drei, guter Spaß! Das ist ihre Bewertung des Laufs!
+
+## rep_fun_2 | reporter | normal
+Danke! Zwei von vier, sagen sie. Geht so!
+Nur eine Zwei. Mittelmäßiger Spaß heute!
+Zwei, geht so! Das ist ihre Antwort. Nicht ihr bester Tag!
+
+## rep_fun_3 | reporter | normal
+Danke! Eins von vier, sagen sie. Schmerzhaft!
+Eins von vier. Schmerzhaft von Anfang bis Ende!
+Eins, schmerzhaft! Das ist ihre Wertung. Aber jetzt lachen sie darüber!

@@ -72,6 +72,19 @@ LANG_VOICES = {
     'hu': {'lead': {'name': 'hu-HU-TamasNeural', 'label': 'TAMÁS', 'params': None},
            'colour': {'name': 'hu-HU-NoemiNeural', 'label': 'NOÉMI', 'params': None}},
 }
+# TV's reporter on the stage (the user, 1 Dec 2026: "very lively and loud and on the stage"; then "you can just put
+# predefined commentary without api"): a third voice, recorded with the stage's sound on (stagemic.py), her name on
+# screen as tvshow.REPORTER_NAMES. Hungarian has no third voice: a multilingual one speaking Hungarian ('lang').
+REPORTER = {'en': ('en-US-AriaNeural', 'ARIA'), 'fr': ('fr-FR-DeniseNeural', 'DENISE'),
+            'it': ('it-IT-ElsaNeural', 'ELSA'), 'ja': ('ja-JP-AoiNeural', '葵'), 'de': ('de-DE-KatjaNeural', 'KATJA'),
+            'es': ('es-ES-ElviraNeural', 'ELVIRA'), 'pt': ('pt-BR-FranciscaNeural', 'FRANCISCA'),
+            'zh': ('zh-CN-XiaoxiaoNeural', '晓晓'), 'pl': ('pl-PL-AgnieszkaNeural', 'AGNIESZKA'),
+            'hu': ('en-US-EmmaMultilingualNeural', 'EMMA', 'hu-HU')}
+for _l, _r in REPORTER.items():
+    LANG_VOICES[_l]['reporter'] = {'name': _r[0], 'label': _r[1], 'params': None, 'lang': _r[2] if len(_r) > 2 else None}
+REPORTER_STYLE = {'rate': '+6%', 'pitch': '+4%', 'style': 'excited'}   # (lively: a style the voice hasn't is dropped)
+REPORTER_FORMAT = 'riff-24khz-16bit-mono-pcm'                          # (her WAV, the stage put on, then an MP3)
+REPORTER_LUFS = -23                                                    # (her loudness: the booth's is about -26)
 # energy -> prosody: a little quicker and higher as it gets exciting, never rushed (the user, 30 Nov 2026: "some
 # lines seem a bit too quickly pronounced": the first samples were +4..+13 %)
 ENERGY = {
@@ -86,7 +99,7 @@ ENERGY = {
     'laugh': {'pitch': '+3%'},
 }
 SCREAM = {'lead': {'volume': '+15%', 'style': 'shouting'}, 'colour': {}}   # (per voice, on top of ENERGY['scream'])
-HEAD = re.compile(r'^##\s*(\w+)\s*\|\s*(lead|colour)\s*\|\s*(calm|normal|high|peak|scream|laugh)\s*$')
+HEAD = re.compile(r'^##\s*(\w+)\s*\|\s*(lead|colour|reporter)\s*\|\s*(calm|normal|high|peak|scream|laugh)\s*$')
 # a conversation of the two (15_banter.txt): "## scene <id> | <when> [| after <scene>]", then "L: ..." / "C: ..."
 # ("L!:" livelier, "L~:" laughing); after: a running joke, only once that scene has been heard
 SCENE_HEAD = re.compile(r'^##\s*scene\s+(\w+)\s*\|\s*(\w+)\s*(?:\|\s*after\s+(\w+)\s*)?$')
@@ -190,9 +203,11 @@ def spoken(text):
     return ''.join(out)
 
 
-def ssml(voice, energy, text, params=None, role=None):
+def ssml(voice, energy, text, params=None, role=None, speak=None):
     body = spoken(text)
-    p = ENERGY.get(energy)
+    if speak:                                     # (a multilingual voice speaking this language: the reporter in hu)
+        body = '<lang xml:lang="%s">%s</lang>' % (speak, body)
+    p = dict(REPORTER_STYLE) if role == 'reporter' else ENERGY.get(energy)
     if isinstance(p, dict):                       # (scream, laugh: prosody, a louder voice, a speaking style)
         p = dict(p, **(SCREAM.get(role) or {})) if energy == 'scream' else dict(p)
         style = p.pop('style', None)
@@ -270,11 +285,23 @@ def key_of(path):
     return k
 
 
-def synth(key, doc, tries=6):
+def on_stage(wav, seed):
+    """The reporter's WAV -> an MP3 as the others, the stage's sound on (stagemic.py; ffmpeg encodes it)."""
+    import subprocess
+    import stagemic
+    # (levelled a little above the booth: the hosts are around -26 LUFS; stage_mic alone came out at -10, far too loud)
+    out = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'wav', '-i', 'pipe:0', '-af', 'loudnorm=I=%s:TP=-2:LRA=11'
+                          % REPORTER_LUFS, '-ac', '1', '-ar', '24000', '-b:a', '48k', '-f', 'mp3', 'pipe:1'],
+                         input=stagemic.stage_mic(wav, seed=seed),
+                         capture_output=True, check=True)
+    return out.stdout
+
+
+def synth(key, doc, tries=6, fmt=FORMAT):
     req = urllib.request.Request('https://%s.tts.speech.microsoft.com/cognitiveservices/v1' % REGION,
                                  data=doc.encode('utf-8'), method='POST',
                                  headers={'Ocp-Apim-Subscription-Key': key, 'Content-Type': 'application/ssml+xml',
-                                          'X-Microsoft-OutputFormat': FORMAT, 'User-Agent': 'acr-daily-commentary'})
+                                          'X-Microsoft-OutputFormat': fmt, 'User-Agent': 'acr-daily-commentary'})
     for k in range(tries):
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
@@ -285,10 +312,10 @@ def synth(key, doc, tries=6):
                 print('  Azure %d: waiting %.0f s' % (e.code, wait), flush=True)
                 time.sleep(wait)
                 continue
-            if e.code == 400 and '<lang ' in doc:          # (a language this voice can't switch to: said as written)
-                return synth(key, re.sub(r'</?lang[^>]*>', '', doc), tries)
             if e.code == 400 and 'express-as' in doc:      # (a style this voice hasn't: without it)
-                return synth(key, re.sub(r'</?mstts:express-as[^>]*>', '', doc), tries)
+                return synth(key, re.sub(r'</?mstts:express-as[^>]*>', '', doc), tries, fmt)
+            if e.code == 400 and '<lang ' in doc:          # (a language this voice can't switch to: said as written)
+                return synth(key, re.sub(r'</?lang[^>]*>', '', doc), tries, fmt)
             raise SystemExit('Azure said %d: %s' % (e.code, (e.read() or b'')[:300].decode('utf-8', 'replace')))
         except OSError as e:
             print('  network: %s, again in 10 s' % e, flush=True)
@@ -306,7 +333,7 @@ def names_lines(lang):
     with open(p, encoding='utf-8') as f:
         for d in json.load(f):
             for kind, t in d['lines'].items():
-                out.append({'e': 'name_' + kind, 'v': 'lead', 'energy': 'high' if kind in ('go', 'finish') else 'normal',
+                out.append({'e': 'name_' + kind, 'v': 'lead', 'energy': 'high' if kind in ('go', 'finish', 'interview') else 'normal',
                             't': t, 'sid': d['sid'], 'name': d['name'], 'kind': kind})
     return out
 
@@ -492,7 +519,7 @@ def main():
         f = file_of(x, voices)
         if not os.path.exists(os.path.join(folder, f)):
             v = voices[x['v']]
-            todo.append((x, f, ssml(v['name'], x['energy'], x['t'], v.get('params'), role=x['v'])))
+            todo.append((x, f, ssml(v['name'], x['energy'], x['t'], v.get('params'), role=x['v'], speak=v.get('lang'))))
     if a.limit:
         todo = todo[:a.limit]
     chars = sum(billable(d) for _x, _f, d in todo)
@@ -512,7 +539,10 @@ def main():
     def one(item):
         x, f, d = item
         t0 = time.monotonic()
-        data = synth(key, d)
+        if x['v'] == 'reporter':          # (her WAV, the stage's sound on, then an MP3 like the others)
+            data = on_stage(synth(key, d, fmt=REPORTER_FORMAT), seed=int(f.split('-')[-1][:6], 16))
+        else:
+            data = synth(key, d)
         with open(os.path.join(folder, f), 'wb') as fh:
             fh.write(data)
         with lock:

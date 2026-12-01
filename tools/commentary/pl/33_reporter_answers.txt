@@ -1,0 +1,480 @@
+# Reporterka przy trasie, wszystko nagrane (en/33_reporter_answers.txt): oddanie głosu z kabiny (nazwisko:
+# names.py 'interview', potem czas), a potem jej zdanie do tej konkretnej odpowiedzi.
+
+## reporter_time | lead | high
+Zatrzymali zegar na {TIME}! Oddaję ci głos!
+Ich czas: {TIME}! Słuchamy!
+Czas: {TIME}! Co ci powiedzieli?
+Wynik: {TIME}! No, opowiadaj!
+Dziś {TIME} dla nich! Łączymy się z trasą!
+Na mecie z czasem {TIME}! Posłuchajmy!
+
+## reporter_dnf | lead | high
+Przejazd nie poszedł po ich myśli, ale zatrzymali się na słówko! Oddaję ci głos!
+To nie był ich dzień, ale pogadali z nami! Słuchamy!
+Dziś bez mety, ale mają sporo do powiedzenia! Proszę!
+
+## reporter_anon_time | lead | high
+Nasza reporterka rozmawiała z kimś, kto ma czas {TIME}! Oddaję ci głos!
+Przy trasie zatrzymał się dla nas ktoś z czasem {TIME}! Słuchamy!
+Nasza reporterka złapała kogoś prosto z odcinka, na zegarze {TIME}! Co powiedział?
+
+## rep_feel_0 | reporter | normal
+Dzięki! Tu wszyscy aż buzują. Do dechy, mówią, i kochali każdą sekundę!
+Ojej, co za uśmiech! Do dechy od startu do mety, i bardzo im się podobało!
+Co za reakcja! Do dechy przez cały odcinek, mówią, i nie mogą przestać się uśmiechać!
+
+## rep_feel_1 | reporter | normal
+Dzięki! Bardzo spokojnie, bardzo opanowanie. Równo i czysto, mówią, i dokładnie tak to wyglądało!
+Bardzo wyważeni! Równo i czysto, bez dramatów, i są z tego zadowoleni!
+Pełen spokój! Było równo i czysto, mówią, i biorą to w ciemno!
+
+## rep_feel_2 | reporter | normal
+Dzięki! Tu słychać małe westchnienie. Chaotycznie, mówią, za dużo błędów, i dobrze o tym wiedzą!
+Szczera odpowiedź! Było chaotycznie, kilka błędów za dużo. Już myślą o następnym!
+Trochę kręcą głową! Za dużo błędów, mówią, chaotyczny przejazd. Ale wrócą!
+
+## rep_feel_3 | reporter | normal
+Ojej! Niczego nie ukrywali. Jedno słowo: katastrofa! Ale przynajmniej się śmieją!
+Dzięki! Mówią, że katastrofa, a kibice i tak im bili brawo!
+Ha! Katastrofa, totalna katastrofa, mówią. Ale wiecie co? Chcą jechać jeszcze raz!
+
+## rep_hardest_0 | reporter | normal
+Dzięki! Dla nich najtrudniejsze były szybkie fragmenty. Trzeba wstrzymać oddech i zaufać opisowi!
+Szybkie partie! To one dały im w kość. Przy tej prędkości to przerażające, w najlepszym sensie!
+Najtrudniejsze były szybkie fragmenty. Dosłownie: serce wciąż mi wali!
+
+## rep_hardest_1 | reporter | normal
+Dzięki! Nawroty! Ciasne nawroty były dziś prawdziwym sprawdzianem!
+Od razu wskazali nawroty! Ciasne, wolne i bardzo łatwo je zepsuć!
+Dla nich to nawroty. Za dużo ręcznego, za mało ręcznego, cienka granica!
+
+## rep_hardest_2 | reporter | normal
+Dzięki! Zmienna przyczepność, mówią. W jednym zakręcie jest, w następnym znika!
+Najtrudniejsza była przyczepność, która ciągle się zmieniała. Nigdy nie wiadomo, co dalej!
+Przyczepność! Ciągle się zmieniała, a drogę trzeba czytać metr po metrze!
+
+## rep_hardest_3 | reporter | normal
+Dzięki! Ciekawa odpowiedź: utrzymać koncentrację. Chwila nieuwagi i po wszystkim!
+Najtrudniejszy nie był żaden zakręt, mówią. Tylko koncentracja przez cały odcinek!
+Koncentracja! Dziewięć minut bez jednej uciekającej myśli!
+
+## rep_car_0 | reporter | normal
+Dzięki! Są dziś zakochani w aucie. Idealne, mówią, po prostu marzenie!
+Ale są zadowoleni! Auto było idealne, marzenie do prowadzenia!
+Nie przestają chwalić auta! Marzenie, mówią, robiło wszystko, czego chcieli!
+
+## rep_car_1 | reporter | normal
+Dzięki! Auto było dobre, mówią, ale trochę nerwowe z tyłu. Trzymało ich w napięciu!
+Auto było dobre, ale trochę nerwowe. Trzeba na nie uważać!
+Dobre auto, mówią, tylko odrobinę nerwowe w szybkich partiach. Ale dali radę!
+
+## rep_car_2 | reporter | normal
+Dzięki! Ciężki przejazd. Auto było dziś naprawdę trudne w prowadzeniu!
+Prawdziwa walka. Trudne w prowadzeniu, mówią, i było to widać!
+Trudne w prowadzeniu, taki werdykt. Cały czas pracowali kierownicą!
+
+## rep_car_3 | reporter | normal
+Dzięki! Auto walczyło z nimi przez cały odcinek, mówią. Prawdziwe zapasy!
+Ha! Walczyło ze mną cały czas, mówią. Każdy zakręt to bitwa!
+Wyglądają na wykończonych! Auto walczyło z nimi od startu do mety!
+
+## rep_pace_0 | reporter | normal
+Dzięki! Byli na samej granicy, mówią, przez cały czas!
+Na granicy! Tam właśnie byli. Nic nie zostawili!
+Tempo było na krawędzi. Jeszcze trochę i byliby w drzewach!
+
+## rep_pace_1 | reporter | normal
+Dzięki! Trochę ostrożnie, mówią. Najpierw czysty przejazd!
+Przyznają: dziś trochę ostrożnie. Jest jeszcze czas do znalezienia, wiedzą o tym!
+Trochę się powstrzymali. Ostrożnie, ale zostawili coś na następny raz!
+
+## rep_pace_2 | reporter | normal
+Dzięki! Bardzo szczerze. Za wolno, mówią, i wiedzą o tym!
+Od razu padło: za wolno, wiem! Już planują kolejny przejazd!
+Ha! Za wolno, mówią, i nie są zadowoleni. Szybko tu wrócą!
+
+## rep_pace_3 | reporter | normal
+Dzięki! Łał, ponad granicą, mówią! Trzymali się na samych opuszkach palców!
+Przekroczyli granicę! Kilka momentów wolą zapomnieć!
+Ponad granicą, tak mówią! Odważnie, bardzo odważnie, może aż za bardzo!
+
+## rep_moment_0 | reporter | normal
+Dzięki! Żadnych dramatów. Wszystko pod kontrolą, mówią!
+Wszystko pod kontrolą. Czysto, ani jednego strachu!
+Żadnych dużych momentów, mówią! Wszystko pod kontrolą od startu do mety!
+
+## rep_moment_1 | reporter | normal
+Dzięki! Jeden mały strach, mówią. Tylko chwila, ale ich obudziła!
+Był jeden mały strach. Mały poślizg, chwiejnie, i dalej!
+Tylko jedna chwila, mówią. Mały strach, nic więcej, ale serce podskoczyło!
+
+## rep_moment_2 | reporter | normal
+Dzięki! Ojej, ogromny moment, mówią! Jeszcze trochę się trzęsą!
+Mieli tam ogromny moment! Bokiem, tuż przy krawędzi!
+Wielki, wielki moment, mówią! Przez sekundę myśleli, że to koniec!
+
+## rep_moment_3 | reporter | normal
+Dzięki! Wypadli z drogi, mówią! Ale wrócili i pojechali dalej!
+O nie, wypadli z trasy! Ale się z tego śmieją, a to dobry znak!
+Wypadli, mówią! Mała wycieczka w krzaki, ale wszystko w porządku!
+
+## rep_notes_0 | reporter | normal
+Dzięki! Pełne zaufanie do opisu, mówią. Jak jest do dechy, to jadą do dechy!
+Całkowicie zaufali opisowi. Każda hopa, każdy zakręt!
+Pełna wiara w opis! I było to widać!
+
+## rep_notes_1 | reporter | normal
+Dzięki! W większości, mówią. Ufali opisowi, z jednym czy dwoma wyjątkami!
+W większości. Kilka hop kazało im się zastanowić!
+W większości, taka odpowiedź! Jeden zakręt ich zaskoczył, opis czy nie!
+
+## rep_notes_2 | reporter | normal
+Dzięki! Nie bardzo, mówią! Jechali na to, co widzieli!
+Ciekawe! Dziś nie bardzo ufali opisowi. Oczy w drogę i reagować!
+Nie bardzo, mówią! Wolą widzieć drogę na własne oczy!
+
+## rep_notes_3 | reporter | normal
+Dzięki! Z pamięci, mówią! Znają ten odcinek na pamięć!
+Ha! Z pamięci, mówią! Jechali tu tyle razy, że opis niepotrzebny!
+Jechali z pamięci! Każdy zakręt zapisany w głowie!
+
+## rep_tyres_0 | reporter | normal
+Dzięki! Wciąż świetne na końcu, mówią. Bardzo delikatnie z oponami!
+Opony na mecie wciąż były dobre. To jest czysta jazda!
+Opony? Wciąż świetne! Przyczepność do samego końca!
+
+## rep_tyres_1 | reporter | normal
+Dzięki! Pod koniec opony zaczęły słabnąć, mówią!
+Na ostatnich kilometrach opony słabły. Dało się to poczuć!
+Zaczynały się kończyć! Ostatni fragment to była mała ślizgawka!
+
+## rep_tyres_2 | reporter | normal
+Dzięki! Kompletnie zużyte, mówią! Nic nie zostało na końcu!
+Opony na końcu były całkiem wykończone. Jak jazda po mydle!
+Ha! Zużyte, kompletnie zużyte! Na mecie ślizgali się w każdym zakręcie!
+
+## rep_tyres_3 | reporter | normal
+Dzięki! Nie zauważyli, mówią! Byli zbyt zajęci jazdą!
+Nawet nie myśleli o oponach. Głowa w dół, do dechy!
+Zapytałam o opony, a odpowiedź brzmiała: nie zauważyłem! Inne zmartwienia!
+
+## rep_again_0 | reporter | normal
+Dzięki! Od razu, mówią! Wróciliby prosto na start!
+Pojechaliby jeszcze raz od razu! Tak bardzo im się podobało!
+Od razu! Dajcie im kluczyki i już ich nie ma!
+
+## rep_again_1 | reporter | normal
+Dzięki! Może jutro, mówią. Najpierw herbata!
+Może jutro. Chwila odpoczynku i spróbują jeszcze raz!
+Może jutro! Na dziś mają dość tej drogi!
+
+## rep_again_2 | reporter | normal
+Dzięki! Nigdy więcej, mówią! Ha! Chyba nie mówią poważnie!
+Nigdy więcej! Ten odcinek zostawił ślad!
+Nigdy więcej, i mówią serio! Przynajmniej na dziś!
+
+## rep_weather_0 | reporter | normal
+Dzięki! Idealne dla nich, mówią. Warunki pasowały jak ulał!
+Warunki były dla nich idealne. Więcej nie można chcieć!
+Idealne! Dokładnie taka pogoda, jakiej chcieli!
+
+## rep_weather_1 | reporter | normal
+Dzięki! Trudno, ale wesoło, mówią! Najlepsze warunki!
+Było tam trudno, ale świetna zabawa! Uśmiechają się!
+Trudno, ale wesoło, taki werdykt! Prawdziwe wyzwanie, i im się podobało!
+
+## rep_weather_2 | reporter | normal
+Dzięki! Strasznie, mówią! Warunki naprawdę dały im się we znaki!
+Warunki były straszne. Trudno widzieć, trudno zaufać!
+Strasznie, to było słowo! Każdy zakręt wydawał się zakładem!
+
+## rep_weather_3 | reporter | normal
+Dzięki! Okropne, mówią! Warunki zupełnie im nie pasowały!
+Warunki były okropne. Przetrwać, taki był plan!
+Okropne, absolutnie okropne! Cieszą się, że już po wszystkim!
+
+## rep_start_0 | reporter | normal
+Dzięki! Idealny start, mówią! Wystrzelili jak rakieta!
+Start był idealny. Czysto, prosto w pierwszy zakręt!
+Idealny start! Tak mówią, i wyglądają na bardzo dumnych!
+
+## rep_start_1 | reporter | normal
+Dzięki! Trochę buksowania na starcie, mówią, ale nic złego!
+Trochę buksowania na linii. Trochę dymu, dużo hałasu!
+Odrobina buksowania! Nie najczystszy start, ale ruszyli!
+
+## rep_start_2 | reporter | normal
+Dzięki! Wolno, mówią, przespali start! Ha!
+Przespali start! Wolny start, przyznają!
+Ha! Wolno, spałem, tak mi powiedzieli! Przed następnym kawa!
+
+## rep_finish_0 | reporter | normal
+Dzięki! Bardzo zadowoleni z czasu, mówią! Wielki uśmiech!
+Są bardzo zadowoleni ze swojego czasu. I słusznie!
+Bardzo zadowoleni! Od rana patrzą na tabelę!
+
+## rep_finish_1 | reporter | normal
+Dzięki! Jest w porządku, mówią. Nie świetnie, nie źle, po prostu w porządku!
+Czas jest w porządku. Może być, ale chcą więcej!
+Jest w porządku, taka odpowiedź! Nie skaczą z radości, ale nie są też zawiedzeni!
+
+## rep_finish_2 | reporter | normal
+Dzięki! Jest w tym więcej, mówią! Wiedzą, gdzie leży czas!
+Na pewno da się urwać więcej. Wrócą, żeby to znaleźć!
+Jest więcej! Kilka zakrętów chcą przejechać jeszcze raz!
+
+## rep_finish_3 | reporter | normal
+Dzięki! Rozczarowani, mówią. Dziś chcieli dużo więcej!
+Są rozczarowani czasem. Trudno to ukryć!
+Rozczarowani. Ale kibice zgotowali im piękne brawa!
+
+## rep_brakes_0 | reporter | normal
+Dzięki! Jak najpóźniej, mówią! Odważnie, bardzo odważnie!
+Hamowali tak późno, jak tylko się odważyli, za każdym razem!
+Jak najpóźniej! Taka odpowiedź, z szerokim uśmiechem!
+
+## rep_brakes_1 | reporter | normal
+Dzięki! Rozsądnie, mówią! Wcześnie hamować, szybko wychodzić!
+Hamowali rozsądnie. Wolno wejść, szybko wyjść, stara zasada!
+Rozsądnie! Dziś żadnego bohaterstwa w strefach hamowania!
+
+## rep_brakes_2 | reporter | normal
+Dzięki! Zdecydowanie za wcześnie, przyznają! Ha! Wiedzą o tym!
+Hamowali dużo za wcześnie. Tam jest mnóstwo czasu do zyskania, mówią!
+Za wcześnie! Punkty hamowania trochę ich przerażały!
+
+## rep_mood_0 | reporter | normal
+Dzięki! Jedno słowo: nakręceni! Są totalnie nakręceni!
+Są nakręceni! Czuć tu tę energię!
+Nakręceni! To ich słowo, i widać to!
+
+## rep_mood_1 | reporter | normal
+Dzięki! Ulga, mówią! Cieszą się, że już po wszystkim!
+Czują ulgę. Wielki wydech na mecie!
+Ulga! Taki mają teraz nastrój. Presja zeszła!
+
+## rep_mood_2 | reporter | normal
+Dzięki! Sfrustrowani, mówią. Słychać to było w głosie!
+Są sfrustrowani. Wiedzą, że stać ich było na więcej!
+Sfrustrowani! Już odtwarzają przejazd w głowie!
+
+## rep_mood_3 | reporter | normal
+Dzięki! Wykończeni, mówią! Ten odcinek zabrał wszystko!
+Są wykończeni. Ręce jak z waty!
+Wykończeni! Ledwo podnieśli ręce, żeby pomachać kibicom!
+
+## rep_best_bit_0 | reporter | normal
+Dzięki! Ulubiona część to start, mówią! Ten zastrzyk adrenaliny na linii!
+Najbardziej podobał im się start. Adrenalina!
+Start! To ich ulubiona część. Nic go nie przebije!
+
+## rep_best_bit_1 | reporter | normal
+Dzięki! Środkowa część, mówią! Tam złapali rytm!
+Środek był ich ulubiony. Płynnie, szybko, idealnie!
+Środek! Tam odcinek naprawdę ożywa!
+
+## rep_best_bit_2 | reporter | normal
+Dzięki! Finisz do mety, mówią! Cisnąć aż do końca!
+Ostatnia część była najlepsza. Wszystko albo nic!
+Finisz! Tam bawili się najlepiej!
+
+## rep_best_bit_3 | reporter | normal
+Dzięki! Linia mety, mówią! Ha! Po prostu skończyć!
+Ich ulubiona część to linia mety. Chyba mówią poważnie!
+Linia mety! Taka odpowiedź, i uwielbiam tę szczerość!
+
+## rep_risk_0 | reporter | normal
+Dzięki! Tak, duże ryzyko, i się opłaciło, mówią! Bardzo zadowoleni!
+Mocno zaryzykowali, i to się opłaciło!
+Ryzyko, które się opłaciło! Poszli na całość, i zadziałało!
+
+## rep_risk_1 | reporter | normal
+Dzięki! Tak, duże ryzyko, mówią, i się nie opłaciło! Ha!
+Zaryzykowali, i nie wyszło. Lekcja odrobiona!
+Poszli na całość, mówią, i nie wyszło. Ale niczego nie żałują!
+
+## rep_risk_2 | reporter | normal
+Dzięki! Nie, grali bezpiecznie, mówią. Najpierw czysty przejazd!
+Żadnego dużego ryzyka. Bezpiecznie i równo!
+Bezpiecznie! Będą jeszcze inne okazje!
+
+## rep_rival_0 | reporter | normal
+Dzięki! Ścigali się z liderem, mówią! Mierzą wysoko!
+Dziś gonili lidera. Wielkie ambicje!
+Lider! Z nim się ścigali. Bez strachu!
+
+## rep_rival_1 | reporter | normal
+Dzięki! Z przyjacielem, mówią! Jest mała rywalizacja!
+Dziś ścigali się z przyjacielem. Chodzi o honor!
+Przyjaciel! Ścigają się z kumplem, i chcą wygrać!
+
+## rep_rival_2 | reporter | normal
+Dzięki! Z własnym najlepszym czasem, mówią! Ciągle lepiej!
+Dziś ścigali się sami ze sobą. Własny rekord!
+Własny najlepszy czas! Jedyny rywal, który się liczy, mówią!
+
+## rep_rival_3 | reporter | normal
+Dzięki! Z zegarem i nikim więcej, mówią! Bardzo rajdowo!
+Ścigali się tylko z zegarem. Czyste rajdy!
+Zegar i nikt więcej! Uwielbiam tę odpowiedź!
+
+## rep_setup_0 | reporter | normal
+Dzięki! Żadnych zmian, mówią! Ustawienia były idealne!
+Ustawienia były idealne. Niczego by nie ruszali!
+Idealne! Tak mówią o ustawieniach. Bardzo zadowoleni!
+
+## rep_setup_1 | reporter | normal
+Dzięki! Miękciej, proszę, mówią! Auto skakało na wszystkie strony!
+Następnym razem miękciej. Za twardo na te garby!
+Miękciej, proszę! Ich plecy się zgadzają!
+
+## rep_setup_2 | reporter | normal
+Dzięki! Twardziej, proszę, mówią! Auto za bardzo się przechylało!
+Ustawiliby twardziej. W szybkich partiach trochę pływało!
+Twardziej, proszę! Następnym razem chcą żwawsze auto!
+
+## rep_setup_3 | reporter | normal
+Dzięki! Nigdy nie ruszają ustawień, mówią! Ha! Po prostu jazda!
+Nigdy nie zmieniają ustawień. Co auto da, to jest!
+Nigdy, mówią! Wsiąść, jechać, i tyle!
+
+## rep_codriver_0 | reporter | normal
+Dzięki! Ich pilot powiedziałby: świetna robota! Bardzo dumny!
+Gdyby mieli pilota, usłyszeliby: świetna robota! Chyba mają rację!
+Świetna robota! Tak powiedziałby ich pilot, mówią!
+
+## rep_codriver_1 | reporter | normal
+Dzięki! Zwolnij! Tak powiedziałby pilot, podobno! Ha!
+Pilot krzyczałby przez cały odcinek: zwolnij!
+Zwolnij, mówią! Ich wyobrażony pilot był bardzo zdenerwowany!
+
+## rep_codriver_2 | reporter | normal
+Dzięki! Wypuść mnie! Ha! Tak powiedziałby ich pilot!
+Pilot błagałby już w drugim zakręcie: wypuść mnie!
+Wypuść mnie! Taka odpowiedź, i kibice byli zachwyceni!
+
+## rep_surface_0 | reporter | normal
+Dzięki! Dużo przyczepności, mówią! Droga była dziś piękna!
+Nawierzchnia miała mnóstwo przyczepności. Idealnie, żeby cisnąć!
+Dużo przyczepności! Droga była po ich stronie!
+
+## rep_surface_1 | reporter | normal
+Dzięki! Miejscami ślisko, mówią! Trzeba było uważać!
+Droga była miejscami śliska. Raz czy dwa ich zaskoczyła!
+Miejscami ślisko! Niektóre zakręty były jak szkło!
+
+## rep_surface_2 | reporter | normal
+Dzięki! Jak lód wszędzie, mówią! Każdy zakręt w poślizgu!
+To była jazda jak po lodzie przez cały czas!
+Jak lód! Odwaga już za samo jechanie dalej!
+
+## rep_hero_0 | reporter | normal
+Dzięki! Legenda jazdy do dechy, mówią! Tak dziś jechali!
+Jechali jak legenda jazdy do dechy! Wierzę w to!
+Legenda jazdy do dechy! To ich dzisiejszy bohater, i pasowało!
+
+## rep_hero_1 | reporter | normal
+Dzięki! Płynny profesor, mówią! Spokojnie, czysto, precyzyjnie!
+Dziś jechali jak płynny profesor. Bardzo schludnie!
+Płynny profesor! To ich dzisiejszy styl!
+
+## rep_hero_2 | reporter | normal
+Dzięki! Szaleniec z grupy B, mówią! Ha! Dziko!
+Jechali jak szaleniec z grupy B! Kibice oszaleli!
+Szaleniec z grupy B! Taka odpowiedź, i brzmi całkiem trafnie!
+
+## rep_hero_3 | reporter | normal
+Dzięki! Nikt, tylko ja, mówią! Ich własny styl!
+Nie jechali jak nikt inny. Po prostu sobą!
+Nikt, tylko ja! Uwielbiam to!
+
+## rep_lines_0 | reporter | normal
+Dzięki! Każdy, jaki się dało, mówią! Wszystko ścięte!
+Ścinali każdy zakręt, jaki się dało. Bardzo agresywnie!
+Każdy, jaki mogłem! Taka odpowiedź o ścinaniu!
+
+## rep_lines_1 | reporter | normal
+Dzięki! Tylko te bezpieczne, mówią! Mądra jazda!
+Ścinali tylko bezpieczne zakręty. Inaczej ryzyko się nie opłaca!
+Tylko bezpieczne! Rozsądne podejście!
+
+## rep_lines_2 | reporter | normal
+Dzięki! Bez ścinania, mówią! Zostali na drodze!
+Zostali na drodze przez cały czas. Żadnego ścinania!
+Nie, zostałem na drodze! Bardzo czysto!
+
+## rep_jumps_0 | reporter | normal
+Dzięki! Do dechy przez wszystkie, mówią! Każda hopa!
+Przez każdy skok jechali do dechy! Odważnie!
+Do dechy przez wszystkie! Taka odpowiedź o hopach!
+
+## rep_jumps_1 | reporter | normal
+Dzięki! Kilka razy odpuścili, mówią. Nic w tym złego!
+Na kilku hopach odpuścili. Lepiej dmuchać na zimne!
+Kilka razy odpuścili! Niektóre hopy są straszne!
+
+## rep_jumps_2 | reporter | normal
+Dzięki! Jeden skok prawie wszystko zakończył, mówią! Co za lądowanie!
+Jeden ze skoków prawie zakończył ich przejazd!
+Jeden prawie wszystko zakończył! Serce w gardle!
+
+## rep_music_0 | reporter | normal
+Dzięki! Heavy metal, mówią! To ścieżka dźwiękowa tego przejazdu!
+Ścieżką dźwiękową byłby heavy metal! Głośno i szybko!
+Heavy metal! Już to słyszę!
+
+## rep_music_1 | reporter | normal
+Dzięki! Coś klasycznego, mówią! Płynnie i elegancko!
+Ścieżką dźwiękową byłaby muzyka klasyczna. Bardzo z wdziękiem!
+Coś klasycznego! To był piękny przejazd!
+
+## rep_music_2 | reporter | normal
+Dzięki! Muzyka cyrkowa, mówią! Ha! Taki to był przejazd!
+Ścieżką dźwiękową byłaby muzyka z cyrku! Wszędzie chaos!
+Muzyka cyrkowa! Taka odpowiedź, i się śmieją!
+
+## rep_music_3 | reporter | normal
+Dzięki! Smutna ballada, mówią. Nie taki przejazd, jakiego chcieli!
+Ścieżką dźwiękową byłaby smutna ballada. Biedacy!
+Smutna ballada! Rozweselimy ich!
+
+## rep_tomorrow_0 | reporter | normal
+Dzięki! Następnym razem hamować później, mówią!
+Następnym razem zahamują później. Czas na odwagę!
+Hamować później! To ich plan na kolejny przejazd!
+
+## rep_tomorrow_1 | reporter | normal
+Dzięki! Następnym razem płynniej, mówią!
+Chcą jechać płynniej. Mniej walki z autem!
+Płynniej! To ich cel na następny raz!
+
+## rep_tomorrow_2 | reporter | normal
+Dzięki! Następnym razem zostać na drodze, mówią! Ha!
+Plan jest prosty: zostać na drodze!
+Zostać na drodze! To ich cel, i to dobry cel!
+
+## rep_tomorrow_3 | reporter | normal
+Dzięki! Nic, mówią, było idealnie! Bardzo pewni siebie!
+Niczego by nie zmienili. Było idealnie!
+Nic! Było idealnie! Uwielbiam tę pewność siebie!
+
+## rep_fun_0 | reporter | normal
+Dzięki! Cztery na cztery, mówią! Niesamowicie!
+Cztery na cztery za zabawę! Wielki uśmiech!
+Cztery, niesamowicie! To ich ocena, i mówią serio!
+
+## rep_fun_1 | reporter | normal
+Dzięki! Trzy na cztery, mówią. Dobra zabawa!
+Była trójka. Wesoło, ale nie idealnie!
+Trzy, dobra zabawa! To ich ocena przejazdu!
+
+## rep_fun_2 | reporter | normal
+Dzięki! Dwa na cztery, mówią. Tak sobie!
+Tylko dwójka. Dziś średnia zabawa!
+Dwa, tak sobie! Nie ich najlepszy dzień!
+
+## rep_fun_3 | reporter | normal
+Dzięki! Jeden na cztery, mówią. Bolesne!
+Jeden na cztery. Bolesne od startu do mety!
+Jeden, bolesne! Ale teraz już się z tego śmieją!

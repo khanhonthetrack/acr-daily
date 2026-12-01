@@ -791,6 +791,53 @@ class Times(unittest.TestCase):
             self.assertNotIn('parts', bo.now_line['line'])              # (no gap known: the others)
 
 
+class Reporter(unittest.TestCase):
+    """TV's reporter, all recorded (the user, 1 Dec 2026: "you can just put predefined commentary without api"): the
+    booth's handover with the driver's own name line and their time, then her line for that very answer."""
+
+    def bank(self):
+        b = bank_of(['reporter_call', 'reporter_time', 'reporter_dnf', 'reporter_anon_time', 'reporter_thanks',
+                     'rep_feel_0', 'rep_feel_3'])
+        for x in b.by_event['rep_feel_0'] + b.by_event['rep_feel_3']:
+            x['v'] = 'reporter'
+        b.names = {'76561198000000001': {'name': 'Kalle', 'lines': {'interview': {
+            'id': 'iv1', 't': 'Our reporter has just spoken to Kalle!', 'f': 'names/iv1.mp3', 'ms': 1800}}}}
+        return b
+
+    def test_named_with_their_time_then_her_line_for_that_answer(self):
+        from acr_daily import tvshow
+        r = tvshow.Reporter()
+        b = cm.Booth(self.bank(), None, None, clock=lambda: 0.0, rnd=random.Random(3))
+        r.live = {'answers': [
+            {'id': 1, 'updated': 5, 'steamId': '76561198000000002', 'name': 'Nobody', 'q': 'nope', 'a': 0, 'ms': 1},
+            {'id': 2, 'updated': 6, 'steamId': '76561198000000001', 'name': 'Kalle', 'q': 'feel', 'a': 0,
+             'ms': 251300}]}
+        self.assertTrue(r.tell(b, 10.0))                 # (the first: no recorded lines for that question)
+        p = b.pending[-1]
+        self.assertEqual(p['line']['id'], 'iv1')
+        self.assertEqual([x['e'] for x in p['rest']], ['reporter_time', 'rep_feel_0'])
+        self.assertEqual(p['rest'][1]['v'], 'reporter')
+        self.assertEqual((p['vals'], p['rest_event']), ({'TIME': 251300}, 'reporter'))
+        self.assertEqual(r.now['name'], 'Kalle')
+        self.assertFalse(r.tell(b, 20.0))                # (told: not again)
+
+    def test_unknown_name_or_no_finish(self):
+        from acr_daily import tvshow
+        r = tvshow.Reporter()
+        b = cm.Booth(self.bank(), None, None, clock=lambda: 0.0, rnd=random.Random(3))
+        r.live = {'answers': [{'id': 3, 'updated': 1, 'steamId': '76561198000000009', 'name': 'Renamed', 'q': 'feel',
+                               'a': 3, 'ms': 300000}]}
+        r.tell(b, 1.0)
+        p = b.pending[-1]
+        self.assertEqual((p['line']['e'], [x['e'] for x in p['rest']]), ('reporter_anon_time', ['rep_feel_3']))
+        r.live = {'answers': [{'id': 4, 'updated': 1, 'steamId': '76561198000000001', 'name': 'Kalle', 'q': 'feel',
+                               'a': 3, 'ms': None, 'status': 'dnf'}]}
+        r.tell(b, 2.0)
+        p = b.pending[-1]
+        self.assertEqual((p['line']['id'], [x['e'] for x in p['rest']], p['vals']),
+                         ('iv1', ['reporter_dnf', 'rep_feel_3'], None))
+
+
 class Show(unittest.TestCase):
     """WATCH as a TV show (tvshow.py): silence while the stage loads, the titles, the welcome with their names."""
 
