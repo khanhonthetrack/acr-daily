@@ -78,6 +78,8 @@ NAME_FOR = {'switch_car': ('join', 1.0), 'start_line': ('start', 0.9), 'launch':
 NAME_FINISH = 0.95                # a finish called with the driver's name first, this often
 NAME_QUIET_P = 0.3                # a quiet moment over a car: "Here's X, out on the stage now", this often...
 NAME_GAP_S = 90.0                 # ...the same driver's name not again within this (but for their start, away, finish)
+NAME_QUIET_GAP_S = 300.0          # (a quiet moment's: one recorded line a driver, "Let's see how Gomafu is getting on"
+#                                   three times in five minutes in the TV test of 1 Dec 2026)
 NAME_AFTER_REPLAY_P = 0.5         # back from TV's replay: "Over to X now", this often
 # quiet moments: (event, weight) with a car on the stage / between cars
 QUIET_CAR = (('filler_drive', 0.32), ('colour_chat', 0.25), ('funny_drive', 0.13), ('colour_funny', 0.15),
@@ -643,7 +645,8 @@ class Spotter:
     TELEPORT_M, TELEPORT_MS = 12.0, 120.0                 # moved this far in a tick, at over 430 km/h: put back
     IMPACT_KMH, IMPACT_MS = 50.0, 600.0                   # this much speed gone this fast: hit something
     MOMENT_MS, MOMENT_WIN_MS = 3000.0, 10000.0            # this much more behind #1 within this much clock
-    MOMENT_GAP_S, TREND_GAP_S = 25.0, 60.0                # (s) a big moment, a trend: not again this soon
+    MOMENT_GAP_S, TREND_GAP_S = 25.0, 120.0               # (s) a big moment, a trend: not again this soon (a slow
+    #                                                       driver's "losing time" came every 60 s: TV test, 1 Dec 2026)
     TREND_WIN_MS, GAIN_MS, LOSE_MS = 20000.0, 1500.0, 2500.0
     FLAT_KMH, FLAT_S = 160.0, 2.0
     JUMP_DV, JUMP_FALL = 6.0, -3.0                        # m/s: rising to falling this much within 0.8 s: in the air
@@ -1313,7 +1316,7 @@ class Booth:
                 self.push('clock_now' if self.rnd.random() < 0.6 else 'colour_clock_now', now, prio=1)
                 return
             if car and not car.get('pre') and not car.get('standing') and self.rnd.random() < NAME_QUIET_P and \
-                    self._say_name(car, 'join', now, prio=1):     # ("Here's X, out on the stage now.")
+                    self._say_name(car, 'join', now, prio=1, gap=NAME_QUIET_GAP_S):   # ("Here's X, on the stage now.")
                 return
             if car and not car.get('pre') and not car.get('standing'):
                 cid = car_id(car.get('car')) or car_id((view.get('ch') or {}).get('carId'))

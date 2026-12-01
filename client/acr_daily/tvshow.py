@@ -635,10 +635,11 @@ def replay_bug(w, now, kit):
     k = wipe_at(c, now)
     wipe = None
     if k is not None:
-        x = wipe_x(k)
+        sw = screen_w(w)
+        x = wipe_x(k, sw)
         parts, left = [sp(w=max(0, x))], x
-        for band, bw in WIPE_BANDS:
-            a, b = max(left, 0), min(left + bw, SCREEN_W + 120)   # (a band off the screen's left edge: what is on it)
+        for band, bw in wipe_bands(sw):
+            a, b = max(left, 0), min(left + bw, sw + 120)   # (a band off the screen's left edge: what is on it)
             left += bw
             if b - a < 2:
                 continue
@@ -650,15 +651,37 @@ def replay_bug(w, now, kit):
             else:
                 parts.append(size(box(None, bg=RED, sk=-20), w=b - a, h=1100))
         wipe = row(*parts, va='f')
+        if WIPE_HOLD[0] <= k <= WIPE_HOLD[1]:
+            # (held over the cut: a plain navy under the slanted bands, whose corners the slant leaves open at the
+            # screen's edges: the tower showed through at the top left, the user's 3440 x 1440 screen, 1 Dec 2026)
+            wipe = stack(_fill(box(None, bg=NAVY)), _fill(wipe), al='f', va='f')
     return bug, wipe
 
 
 # The wipe (the user, 1 Dec 2026: "the transition effect doesnt cover the whole screen!"): red, navy with ACR DAILY, red,
 # wider than the screen together, so that it covers all of it a moment either side of the cut (WIPE_HOLD of the wipe).
+# The screen's width in the pages' units (1080 high): 1920 at 16:9, 2580 on a 3440 x 1440 one (the user's: 1920 left
+# its right eighth uncovered, 1 Dec 2026).
 SCREEN_W = 1920
-WIPE_BANDS = (('red', 520), ('logo', 1500), ('red', 260))
-WIPE_TOTAL = sum(bw for _b, bw in WIPE_BANDS)
+WIPE_RED, WIPE_RED2, WIPE_OVER = 520, 260, 600     # the two red bands; the whole this much wider than the screen
 WIPE_HOLD = (0.38, 0.62)
+
+
+def screen_w(w):
+    """The game's screen width in the pages' units (they are 1080 high), from its window (ghostui's); else 1920."""
+    r = getattr(getattr(getattr(w, 'app', None), 'ghostcars', None), 'rect', None)
+    try:
+        return max(SCREEN_W, int(round(1080.0 * r[2] / r[3])))
+    except (TypeError, IndexError, ZeroDivisionError):
+        return SCREEN_W
+
+
+def wipe_bands(sw=SCREEN_W):
+    return (('red', WIPE_RED), ('logo', sw + WIPE_OVER - WIPE_RED - WIPE_RED2), ('red', WIPE_RED2))
+
+
+def wipe_total(sw=SCREEN_W):
+    return sw + WIPE_OVER
 
 
 def wipe_at(c, now):
@@ -670,17 +693,18 @@ def wipe_at(c, now):
     return None
 
 
-def wipe_x(k):
-    """The wipe's left edge at k (0..1): in from the left, then over the whole screen through WIPE_HOLD (the cut at 0.5,
-    CUT_S, hidden), then out to the right."""
-    cover = (SCREEN_W - WIPE_TOTAL) // 2      # (centred: wider than the screen on both sides)
+def wipe_x(k, sw=SCREEN_W):
+    """The wipe's left edge at k (0..1) on a screen sw wide: in from the left, then over the whole screen through
+    WIPE_HOLD (the cut at 0.5, CUT_S, hidden), then out to the right."""
+    total = wipe_total(sw)
+    cover = (sw - total) // 2                 # (centred: wider than the screen on both sides)
     h0, h1 = WIPE_HOLD
     if k < h0:
-        return int(-WIPE_TOTAL + (cover + WIPE_TOTAL) * _ease(k / h0))
+        return int(-total + (cover + total) * _ease(k / h0))
     if k <= h1:
         return cover
     f = (k - h1) / (1.0 - h1)
-    return int(cover + (SCREEN_W - cover) * f * f * f)
+    return int(cover + (sw - cover) * f * f * f)
 
 
 # ---------------------------------------------------------------------- the pictures of the two
