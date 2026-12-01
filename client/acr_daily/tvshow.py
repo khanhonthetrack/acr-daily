@@ -765,19 +765,43 @@ def backdrop(w=1920, h=1080):
     return out
 
 
+HOSTS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'commentary', 'hosts')
+
+
 def portrait(voice, size_px=160):
-    """A drawn picture of a commentator (a head and shoulders with a headset, in their colour) -> its PNG's path, made
-    once in the settings folder; None without Pillow."""
+    """A commentator's picture, round, in a ring of their colour: their photo (commentary/hosts/<voice>.jpg, CC0 stock
+    photos: SOURCE.txt; the user, 1 Dec 2026: "I want real CC photos"), else a drawn head and shoulders with a headset
+    -> its PNG's path, made once in the settings folder; None without Pillow."""
     try:
         from PIL import Image, ImageDraw
         from . import settings
     except ImportError:
         return None
     folder = os.path.join(settings.DIR, 'hud', 'app')
-    out = os.path.join(folder, 'host-%s-v2-%d.png' % (voice, size_px))
+    photo = os.path.join(HOSTS_DIR, voice + '.jpg')
+    out = os.path.join(folder, 'host-%s-%s-%d.png' % (voice, 'photo1' if os.path.exists(photo) else 'v2', size_px))
     if os.path.exists(out):
         return out
     ring, jacket, hair, long_hair = HOSTS.get(voice, HOSTS['lead'])
+    if os.path.exists(photo):
+        try:
+            k = 2
+            s = size_px * k
+            pic = Image.open(photo).convert('RGB').resize((s, s), Image.LANCZOS).convert('RGBA')
+            im = Image.new('RGBA', (s, s), (0, 0, 0, 0))
+            d = ImageDraw.Draw(im)
+            d.ellipse([0, 0, s - 1, s - 1], fill=tuple(ring) + (255,))            # (the ring, their colour)
+            edge = int(s * 0.045)
+            mask = Image.new('L', (s, s), 0)
+            ImageDraw.Draw(mask).ellipse([edge, edge, s - 1 - edge, s - 1 - edge], fill=255)
+            im.paste(pic, (0, 0), mask)
+            im = im.resize((size_px, size_px), Image.LANCZOS)
+            os.makedirs(folder, exist_ok=True)
+            im.save(out + '.tmp', 'PNG')
+            os.replace(out + '.tmp', out)
+            return out
+        except (OSError, ValueError):
+            pass                                  # (the drawn one, then)
     k = 4                                   # (drawn big, then made small: smooth edges)
     s = size_px * k
     im = Image.new('RGBA', (s, s), (0, 0, 0, 0))
