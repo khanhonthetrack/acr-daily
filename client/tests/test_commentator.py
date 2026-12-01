@@ -13,6 +13,10 @@ from unittest import mock
 
 from acr_daily import commentator as cm
 
+# English as recorded on this PC (a pack since 1 Dec 2026, not in git: tools/commentary/recorded/en; absent: skipped)
+EN = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                  'tools', 'commentary', 'recorded', 'en')
+
 
 def bank_of(events):
     b = cm.Bank('xx', folder=tempfile.mkdtemp())
@@ -729,7 +733,9 @@ class Languages(unittest.TestCase):
         self.assertTrue(b._asks_her({'v': 'lead', 't': '晓辰，你看到了吗？'}))
 
     def test_recorded_languages_have_every_event_english_has(self):
-        en = cm.Bank('en')
+        en = cm.Bank('en', folder=EN)
+        if not en:
+            self.skipTest('English not recorded on this PC')
         recorded = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
                                 'tools', 'commentary', 'recorded')
         for code in ('fr', 'it', 'ja', 'de', 'es', 'pt', 'zh', 'pl', 'hu'):
@@ -822,6 +828,25 @@ class LanguagePacks(unittest.TestCase):
             self.assertEqual(cm.lang_of_app(), 'en')
         self.assertIsNone(cm.pack_note('en'))
 
+    def test_english_is_a_pack_too(self):
+        import shutil
+        shutil.rmtree(os.path.join(self.shipped, 'en'))                 # (nothing shipped: English downloaded)
+        cm.packs._manifest = {'en': dict(self.entry, file='en-v1.zip')}
+        from acr_daily import i18n
+        with mock.patch.object(i18n, 'lang', lambda: 'en'), \
+                mock.patch.object(threading_mod(), 'Thread') as t:
+            self.assertEqual(cm.lang_of_app(), 'en')
+            self.assertTrue(t.called)                                   # (fetching)
+            self.assertIn('downloading', cm.pack_note('en'))
+        cm.fetch_pack('en', cm.packs.manifest()['en'], opener=self.opener(self.zip))
+        cm.packs.jobs.pop('en', None)
+        self.assertEqual(cm.bank_folder('en'), os.path.join(self.root, 'en'))
+        self.assertIsNone(cm.pack_note('en'))                           # (here: nothing to say)
+        b = cm.Booth(cm.Bank('xx', folder=tempfile.mkdtemp()), FakePlayer(), None, clock=lambda: 0.0)
+        b.bank.lang = 'en'
+        with mock.patch.object(cm, '_booth', b), mock.patch.object(i18n, 'lang', lambda: 'en'):
+            self.assertTrue(cm.booth().bank)                            # (the pack arrived: its lines now)
+
     def test_a_failed_download_tried_again_later(self):
         cm.packs.jobs['fr'] = {'state': 'failed', 'at': 1000.0, 'error': 'no internet'}
         self.assertIn("couldn't download", cm.pack_note('fr').lower())
@@ -842,6 +867,7 @@ class Goodbye(unittest.TestCase):
         self.player = FakePlayer()
         self.b = cm.Booth(bank_of(ALL), self.player, None, clock=lambda: 0.0, rnd=random.Random(5))
         self.b.today = lambda: PLAIN_DAY
+        self.b.bank.lang = 'en'                         # (the app's language: these lines kept, not a real bank's)
         self.addCleanup(setattr, cm, '_booth', None)
         cm._booth = self.b
         self.w = SimpleNamespace(on=True, kind='daily', slot=1, since=1.0, tv=True, copilot=lambda: False,
@@ -1100,8 +1126,8 @@ class ReplayEnd(unittest.TestCase):
 
 
 class TheBank(unittest.TestCase):
-    def test_shipped_bank_matches_its_files(self):
-        b = cm.Bank('en')
+    def test_recorded_bank_matches_its_files(self):
+        b = cm.Bank('en', folder=EN)
         if not b:
             self.skipTest('not recorded yet')
         for lines in b.by_event.values():

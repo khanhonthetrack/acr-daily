@@ -97,7 +97,9 @@ class Modes(unittest.TestCase):
         p = mock.patch('time.monotonic', self.clock)
         p.start()
         self.addCleanup(p.stop)
-        self.bank = cm.Bank('en')
+        self.bank = cm.Bank('en', folder=os.path.join(
+            os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'tools', 'commentary',
+            'recorded', 'en'))                           # (English: a pack since 1 Dec 2026, recorded here, not in git)
         if not self.bank:
             self.skipTest('not recorded yet')
         self.player = Heard()

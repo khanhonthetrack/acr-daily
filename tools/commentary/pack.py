@@ -1,4 +1,5 @@
-"""The other languages' commentary as download-on-demand packs (the user, 30 Nov 2026: "Download on demand"): each
+"""The commentary as download-on-demand packs (the user, 30 Nov 2026: "Download on demand"; English too since 1 Dec
+2026, ~700 MB on S0 with every player's name, too big to ship in the app): each
 language's recorded folder (tools/commentary/recorded/<lang>/: bank.json, the MP3s, names/) zipped as
 <lang>-<version>.zip, the version a hash of its bank.json; client/acr_daily/commentary/packs.json lists each pack's
 version, size and SHA-256 and ships with the app (commentator.Packs reads it, downloads the pack for the app's language
@@ -34,8 +35,12 @@ def pack(lang):
         bank_raw = f.read()
     bank = json.loads(bank_raw)
     version = hashlib.sha256(bank_raw).hexdigest()[:10]
-    files = ['bank.json'] + sorted({x['f'] for x in bank['lines']} |
-                                   {x['f'] for d in (bank.get('names') or {}).values() for x in d['lines'].values()})
+    named = set()
+    for d in (bank.get('names') or {}).values():
+        for x in d['lines'].values():                  # (English: several of each kind, a list)
+            for y in (x if isinstance(x, list) else [x]):
+                named.add(y['f'])
+    files = ['bank.json'] + sorted({x['f'] for x in bank['lines']} | named)
     missing = [f for f in files if not os.path.exists(os.path.join(folder, f))]
     if missing:
         raise SystemExit('%s: %d files of bank.json missing, e.g. %s' % (lang, len(missing), missing[:3]))

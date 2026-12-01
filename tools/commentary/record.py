@@ -32,7 +32,6 @@ from xml.sax.saxutils import escape
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-OUT = os.path.join(ROOT, 'client', 'acr_daily', 'commentary')
 USAGE = os.path.join(HERE, 'usage.json')
 REGION = 'uksouth'
 FORMAT = 'audio-24khz-48kbitrate-mono-mp3'
@@ -380,9 +379,10 @@ def file_of(x, voices):
 
 
 def out_folder(lang):
-    """English ships in the app (client/acr_daily/commentary/en); the others are packs downloaded on demand (pack.py),
-    recorded into tools/commentary/recorded/<lang> (not in git, not in the app's build)."""
-    return os.path.join(OUT, lang) if lang == 'en' else os.path.join(HERE, 'recorded', lang)
+    """Every language, English too, is a pack downloaded on demand (pack.py), recorded into
+    tools/commentary/recorded/<lang> (not in git, not in the app's build). (English shipped in the app until 1 Dec 2026:
+    re-recorded on S0 it is ~700 MB with every player's name.)"""
+    return os.path.join(HERE, 'recorded', lang)
 
 
 def write_bank(lang, lines, voices):

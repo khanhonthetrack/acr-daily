@@ -18,7 +18,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FOLDER = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'client', 'acr_daily', 'commentary', 'en')
+FOLDER = os.path.join(HERE, 'recorded', 'en')          # (record.out_folder)
 DONE = os.path.join(HERE, 'polish.json')        # {file: voice}: clips done (a clip is never done twice)
 TARGET_LUFS = {'lead': -19.0, 'colour': -19.0, 'reporter': -20.0}   # (the reporter a touch under: he's on the stage)
 # each voice's gain (dB) to reach its target, measured once over a sample of its clips (--measure); fixed after that, so

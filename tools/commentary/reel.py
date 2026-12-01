@@ -9,8 +9,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LANG = next((a.split('=', 1)[1] for a in sys.argv if a.startswith('--lang=')), 'en')   # (--lang=fr: that language's)
-BANK = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'client', 'acr_daily', 'commentary', LANG) if LANG == 'en' \
-    else os.path.join(HERE, 'recorded', LANG)                # (record.out_folder)
+BANK = os.path.join(HERE, 'recorded', LANG)                  # (record.out_folder)
 EVENTS = ['welcome', 'intro_followup', 'loc_montecarlo', 'stage_turini', 'wx_storm', 'tod_dusk', 'launch',
           'split_fastest_small', 'pace_podium', 'big_moment', 'colour_moment', 'stop', 'colour_stop', 'moving_again',
           'jump', 'funny_drive', 'colour_funny', 'stage_hafren_n', 'stage_vargasen', 'stage_thierache', 'stage_london',

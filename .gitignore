@@ -36,6 +36,8 @@ tools/gamefiles/geo/routes_full.json
 tools/gamefiles/geo/geo_fits.json
 tools/gamefiles/geo/index.html
 
-# other languages' commentary (~100 MB each): recorded here, shipped as packs downloaded on demand (tools/commentary/pack.py)
+# the commentary (~100 MB a language, English ~700 MB): recorded here, shipped as packs downloaded on demand
+# (tools/commentary/pack.py); English too since 1 Dec 2026, never in the app's folder again
 tools/commentary/recorded/
 dist/commentary/
+client/acr_daily/commentary/en/

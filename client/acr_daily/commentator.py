@@ -1977,12 +1977,15 @@ def lang_of_app():
         return code
     if code in packs.manifest():
         packs.ensure(code)
+    if bank_folder('en') is None and 'en' in packs.manifest():
+        packs.ensure('en')                       # (English is a pack too since 1 Dec 2026: silent until it's here)
     return 'en'
 
 
 # ---------------------------------------------------------------------- the other languages, downloaded on demand
-# (the user, 30 Nov 2026: "Download on demand"): a language's recorded folder is ~90 MB, so only English ships in the
-# app; another is a pack (tools/commentary/pack.py) attached to the GitHub release PACK_TAG, listed with its version,
+# (the user, 30 Nov 2026: "Download on demand"): a language's recorded folder is ~90 MB (English, re-recorded on S0
+# with every player's name, ~700 MB: a pack too since 1 Dec 2026, none ships in the app); each is a pack
+# (tools/commentary/pack.py) attached to the GitHub release PACK_TAG, listed with its version,
 # size and SHA-256 in commentary/packs.json (shipped), fetched for the app's language only, checked, and unpacked into
 # the settings folder (commentary/<lang>/, its version in VERSION)
 PACK_TAG = 'commentary-packs'    # (a pre-release, so GitHub never shows it as the latest app release; the updater only
@@ -2120,10 +2123,20 @@ def pack_note(code=None):
     """For SETTINGS > Commentary: the app language's pack, said plainly; None if that language needs none."""
     from .i18n import _
     code = code or app_lang()
-    if code == 'en' or code not in packs.manifest() or os.path.exists(os.path.join(DIR, code, 'bank.json')):
-        return None
+    if code not in packs.manifest() or os.path.exists(os.path.join(DIR, code, 'bank.json')):
+        code = 'en'                              # (no pack of its own: English's, if that one isn't here yet)
+        if code not in packs.manifest() or os.path.exists(os.path.join(DIR, code, 'bank.json')):
+            return None
     s = packs.state(code)
     mb = packs.manifest()[code]['size'] / 1e6
+    if code == 'en':
+        if s['state'] == 'ready':
+            return None
+        if s['state'] == 'downloading':
+            return _('Commentary: downloading (%d%% of %d MB).') % (int(100 * (s.get('progress') or 0)), mb)
+        if s['state'] == 'failed':
+            return _("Commentary: couldn't download it (%s). Trying again later.") % (s.get('error') or '?')
+        return _('Commentary: downloaded the first time you watch TV (%d MB).') % mb
     if s['state'] == 'ready':
         return _('Commentary in your language: ready.')
     if s['state'] == 'downloading':
@@ -2138,8 +2151,10 @@ def pack_note(code=None):
 def booth(a=None):
     global _booth
     code = lang_of_app()
-    if _booth is not None and _booth.bank is not None and _booth.bank.lang != code and not _booth.speaking():
-        _booth.stop()                                    # (the app's language changed: the other pair in the booth)
+    if _booth is not None and _booth.bank is not None and not _booth.speaking() and (
+            _booth.bank.lang != code or (not _booth.bank and bank_folder(code) is not None)):
+        # (the app's language changed: the other pair in the booth; or its pack just arrived: its lines now)
+        _booth.stop()
         _booth.bank = Bank(code)
         _booth.bank.history = _booth.history
         _booth.reset(None)
