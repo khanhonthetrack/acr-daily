@@ -39,6 +39,23 @@ DEFAULTS = {'on': True, 'text': False, 'music': True, 'volume': 80, 'banter': 'r
 # how often the two chat (a scene) in a quiet moment, and the least time between two chats (s): SETTINGS > Commentary
 BANTER = {'off': (0.0, 1e12), 'rare': (0.3, 150.0), 'often': (0.55, 75.0)}   # (more talk between the two: 1 Dec)
 
+# a test's own log of what is said and what the booth sees (a file named by ACR_DAILY_COMMENTARY_LOG; none: nothing)
+DEBUG_LOG = os.environ.get('ACR_DAILY_COMMENTARY_LOG') or None
+
+
+def debug_log(text):
+    if not DEBUG_LOG:
+        return
+    try:
+        with open(DEBUG_LOG, 'a', encoding='utf-8') as fh:
+            fh.write('%s %s\n' % (time.strftime('%H:%M:%S'), text))
+    except OSError:
+        pass
+
+
+def _r(x, n):
+    return round(x, n) if isinstance(x, (int, float)) else x
+
 # how much an event matters: the highest waiting is said first; 8 and up cut a filler / intro line short
 PRIO = {
     'finish_first': 10, 'finish_fastest': 10, 'finish_close': 10, 'finish_podium': 10, 'finish_top10': 9,
@@ -109,6 +126,45 @@ ASK = {'colour_stop': 'ask_moment', 'colour_impact': 'ask_moment', 'colour_momen
        'colour_reset': 'ask_moment', 'colour_finish': 'ask_finish', 'colour_fastest': 'ask_finish',
        'colour_studio': 'ask_studio', 'colour_chat': 'ask_chat', 'colour_fact': 'ask_chat', 'carx': 'ask_car'}
 ASK_P = 0.25
+# Davis's open questions: the only ones asked before an answer not written for a question (her chat, a fact). "Sonia, is
+# this a stage for the brave or for the clever?" was answered with how many notes a co-driver reads (the TV test, 1 Dec
+# 2026). English lines only; the other languages ask as before.
+OPEN_ASKS = {
+    "Sonia, you've seen a few of these. What's going through your mind?",
+    "Sonia, give us a bit of wisdom while we watch.",
+    "What do you make of it all so far, Sonia?",
+    "Sonia, you've got that look. Something on your mind?",
+    "Sonia, what do people at home not realise about this?",
+    "Quiet moment here, Sonia. Tell us something we don't know.",
+    "What's your take, Sonia?",
+    "Sonia, educate me. I'm just the guy who shouts.",
+    "Over to you, Sonia. Anything catching your eye?",
+    "Sonia, what are you scribbling in that notebook?",
+    "I can see you thinking, Sonia. Go on.",
+    "Give me your thoughts, Sonia.",
+    "Sonia, you've been very quiet. That usually means you've spotted something.",
+}
+OPEN_ASK_FOR = {'colour_chat', 'colour_fact', 'colour_funny'}
+# Sonia asking Davis (colour_ask -> lead_answer): his answers are "no predictions" ones, but for four questions that
+# have their own; the questions none of them answers ("Davis, would you be this quick?" -> "I'll keep my prediction to
+# myself!", the TV test of 1 Dec 2026) are not asked. English lines only.
+ASK_OWN_ANSWER = {
+    "Davis, who do you think will be top by the end of the day?": "The bravest one, Sonia!",
+    "Davis, would you rather drive this stage or watch it?": "Watch it, definitely! I like being alive!",
+    "Davis, what's your favourite moment so far today?": "That big jump earlier! Easily!",
+    "Davis, are you as nervous as I am?": "More nervous, Sonia! Much more!",
+}
+ASK_PREDICT = {
+    "What do you reckon, Davis, can they keep this pace to the end?", "Davis, honestly, how do you think this run ends?",
+    "So Davis, is this a top-ten run or not?", "What's your gut feeling on this one, Davis?",
+    "Davis, if you had to bet, where do they finish?", "Davis, how are you feeling about this run?",
+    "Davis, any predictions?", "Do you think they can find a bit more, Davis?",
+    "Go on then, Davis. Where's this one going to end up?", "Davis, do you think they can hold on to this?",
+    "Davis, what's your gut feeling here?", "Davis, top five or not?", "Davis, how do you think this one finishes?",
+    "Davis, do you think they'll go top?", "Davis, what's your prediction?",
+}
+ANSWER_YES = {"I'd love to say yes!", "My heart says yes, my head says wait!", "I'd never bet against them, Sonia!"}
+YES_NO_ASK = re.compile(r'\b(can they|do you think they|is this|or not)\b', re.I)
 # a line of Davis's that asks Sonia by name ("Sonia, are you seeing this split?") always gets her answer: hers after
 # the event's own (FOLLOW), else this
 REPLY_TO = {'split_fastest_big': 'colour_good', 'split_fastest_small': 'colour_good', 'split_close': 'colour_good',
@@ -136,6 +192,16 @@ REPLAY_JUMP_MS = 1500.0           # a REPLAY's clock this far off the wall clock
 LIVE_WORD = re.compile(r'\blive\b|\ben direct\b|\bin diretta\b|生中継|生放送|ライブ|\ben directo\b|\bao vivo\b|直播|'
                        r'na żywo|\bélő', re.I)   # (a line that says
 #                                                                     it's live, in any language: not over a replay)
+# the analyst's chat and jokes said between cars (the studio) too: their lines about a car on screen are not said then
+# (the TV test, 1 Dec 2026: "The co-driver's notes probably just say 'help' at this point" over the studio's pages).
+# English words only: other languages' lines are said as before.
+ON_CAR_EVENTS = {'colour_chat', 'colour_funny'}
+ON_CAR_WORD = re.compile(r"\b(that car|this car|the car|those tyres|these tyres|like this|like that|keep up with this|"
+                         r"at this point|this bit|this corner|this section|these corners|right now|by now|here|out there|"
+                         r"calmer driving|they|they're|they've|their|them|he|she|his|her|look at|look how|watch|"
+                         r"watching|slide|this is|not today|that's the most|that line|that one)\b", re.I)
+DUST_WORD = re.compile(r'\bdust', re.I)   # (English: not on snow or tarmac)
+TREND_AFTER_SPLIT_S = 15.0       # no "losing time" / "gaining" this soon after a split's call (the TV test, 1 Dec 2026)
 WELCOME_AGAIN_S = 600.0          # welcomed this recently: a new WATCH (TV's move to the other daily) isn't again
 TIME_SAID_P = 0.55               # a finish, a split: the time or the gap said after the call, this often
 CLOCK_P = 0.08                   # a quiet moment: the time of day said ("It's twenty past nine here in the booth")
@@ -472,6 +538,18 @@ def season_of(t):
     return None
 
 
+CHRISTMAS_WELCOME_FROM = 18      # "Merry Christmas, everybody" from this day of December (the season's chats all month)
+
+
+def welcome_season(t):
+    """The season the welcome is for: season_of, but Christmas's ("Ho ho ho! ... the tree's up") only from
+    CHRISTMAS_WELCOME_FROM (heard on 1 Dec in the TV test, 1 Dec 2026: too early)."""
+    s = season_of(t)
+    if s == 'christmas' and t.tm_mday < CHRISTMAS_WELCOME_FROM:
+        return None
+    return s
+
+
 def day_of(t):
     """'monday', 'friday', 'weekend' or None."""
     return {0: 'monday', 4: 'friday', 5: 'weekend', 6: 'weekend'}.get(t.tm_wday)
@@ -518,6 +596,23 @@ def car_event(car, cls=''):
     return None
 
 
+def answers_for(asked, lines):
+    """Davis's answers (lead_answer lines) that fit what Sonia asked (ASK_OWN_ANSWER, ASK_PREDICT): its own answer, or
+    a "no predictions" one (a "yes" only to a yes-or-no question). A question not known (another language): all."""
+    own = ASK_OWN_ANSWER.get(asked)
+    if own:
+        return [x for x in lines if x.get('t') == own] or lines
+    if asked not in ASK_PREDICT:
+        return lines
+    special = set(ASK_OWN_ANSWER.values())
+    yes = bool(YES_NO_ASK.search(asked))
+    return [x for x in lines if x.get('t') not in special and (yes or x.get('t') not in ANSWER_YES)] or lines
+
+
+def fin_none(snap):
+    return snap.get('fin_ms') is None
+
+
 class Spotter:
     """Each tick's look at the car followed -> the events it makes (names of PRIO / the bank). State per driver (by
     the relay's id), so a driver followed again later isn't told twice what was told, nor late what was missed."""
@@ -527,6 +622,7 @@ class Spotter:
     TELEPORT_M, TELEPORT_MS = 12.0, 120.0                 # moved this far in a tick, at over 430 km/h: put back
     IMPACT_KMH, IMPACT_MS = 50.0, 600.0                   # this much speed gone this fast: hit something
     MOMENT_MS, MOMENT_WIN_MS = 3000.0, 10000.0            # this much more behind #1 within this much clock
+    MOMENT_GAP_S, TREND_GAP_S = 25.0, 60.0                # (s) a big moment, a trend: not again this soon
     TREND_WIN_MS, GAIN_MS, LOSE_MS = 20000.0, 1500.0, 2500.0
     FLAT_KMH, FLAT_S = 160.0, 2.0
     JUMP_DV, JUMP_FALL = 6.0, -3.0                        # m/s: rising to falling this much within 0.8 s: in the air
@@ -565,7 +661,14 @@ class Spotter:
         clock = snap.get('ms')
         length = snap.get('length') or 0.0
         pre = bool(snap.get('pre'))
-        c['standing'] = bool(snap.get('standing'))
+        standing = bool(snap.get('standing'))
+        # (standing mid-stage, no finish: their run is over, the relay keeps the car where it stopped; the TV test, 1 Dec
+        # 2026: a car stopped at 12 % then "No one on the stage", nothing about its end)
+        if standing and not c.get('standing') and not first and not c['fin'] and fin_none(snap) and \
+                0.02 < c['prog'] < 0.95 and not told.get('retired'):
+            told['retired'] = now
+            out.append('retired')
+        c['standing'] = standing
 
         # the start: standing at the line; away
         if pre:
@@ -665,17 +768,26 @@ class Spotter:
             gs.append((clock, gap))
             while gs and clock - gs[0][0] > self.TREND_WIN_MS + 1000.0:
                 gs.pop(0)
-            recent = [g for t, g in gs if clock - t <= self.MOMENT_WIN_MS]
-            if recent and gap - min(recent) >= self.MOMENT_MS and now - told.get('moment', -1e9) > 15.0 and \
+            recent = [(t, g) for t, g in gs if clock - t <= self.MOMENT_WIN_MS]
+            # (time lost beyond their own pace: a driver slower than #1 all the way lost 3 s every 10 s with nothing
+            # happening, "Big moment!" every 15 s in the TV test, 1 Dec 2026; their steady loss over the 10 s before
+            # is taken off)
+            lost = 0.0                       # (their pace before not known yet: none; a crash then is a stop, a hit)
+            older = [(t, g) for t, g in gs if clock - t > self.MOMENT_WIN_MS]
+            if recent and len(older) >= 2 and older[-1][0] - older[0][0] >= 5000.0:
+                t_min, g_min = min(recent, key=lambda x: x[1])
+                rate = max(0.0, (older[-1][1] - older[0][1]) / (older[-1][0] - older[0][0]))
+                lost = (gap - g_min) - rate * (clock - t_min)
+            if lost >= self.MOMENT_MS and now - told.get('moment', -1e9) > self.MOMENT_GAP_S and \
                     now - max(told.get('impact', -1e9), told.get('reset', -1e9)) > 8.0:
                 told['moment'] = now
                 out.append('big_moment')
             elif gs and clock - gs[0][0] >= self.TREND_WIN_MS - 500.0 and now - told.get('moment', -1e9) > 20.0:
                 d = gap - gs[0][1]
-                if d <= -self.GAIN_MS and now - told.get('trend', -1e9) > 40.0:
+                if d <= -self.GAIN_MS and now - told.get('trend', -1e9) > self.TREND_GAP_S:
                     told['trend'] = now
                     out.append('gaining')
-                elif d >= self.LOSE_MS and now - told.get('trend', -1e9) > 40.0:
+                elif d >= self.LOSE_MS and now - told.get('trend', -1e9) > self.TREND_GAP_S:
                     told['trend'] = now
                     out.append('losing')
             if gap < 0 and prog >= 0.6 and snap.get('times') and not told.get('win'):
@@ -897,6 +1009,19 @@ class Booth:
             lines = self.bank.by_event.get(item['event']) or []
             if self.replay:                                  # ("live from the stage": not over a replay)
                 lines = [x for x in lines if not LIVE_WORD.search(x.get('t') or '')] or lines
+            if item.get('then') in OPEN_ASK_FOR:            # (her answer not written for a question: an open one)
+                lines = [x for x in lines if x.get('t') in OPEN_ASKS] or lines
+            if item['event'] == 'colour_ask':
+                lines = [x for x in lines if x.get('t') in ASK_PREDICT or x.get('t') in ASK_OWN_ANSWER] or lines
+            elif item['event'] == 'lead_answer':
+                lines = answers_for(getattr(self, 'asked', None), lines)
+            surf = getattr(self, 'surface', '')
+            if item['event'] != 'scene' and any(k in surf for k in ('snow', 'ice', 'tarmac', 'asphalt')):
+                # ("Look at the dust hanging in the air behind them!" on Sweden's snow: the TV test, 1 Dec 2026)
+                lines = [x for x in lines if not DUST_WORD.search(x.get('t') or '')] or lines
+            if item['event'] in ON_CAR_EVENTS and not getattr(self, 'car_on', True):
+                # (no car driving on screen: not "the car is moving around a lot", "help at this point")
+                lines = [x for x in lines if not ON_CAR_WORD.search(x.get('t') or '')] or lines
             # (a line with a number: only with that number known, and its clips recorded)
             can = [x for x in lines if slots_of(x) <= {k for k, v in vals.items() if v is not None}]
             line = pick(can, self.history, self.rnd)
@@ -919,6 +1044,9 @@ class Booth:
             self.player.play(path, volume)
         if self.history is not None:
             self.history.heard(line['id'])
+        debug_log('%-22s %-8s %s' % (item['event'][:22], line.get('v') or '', line.get('t') or line.get('id')))
+        if item['event'] == 'colour_ask':                # (what she asked: his answer to it, answers_for)
+            self.asked = line.get('t')
         self.now_line = {'line': line, 'event': item['event'], 'prio': item['prio'], 'at': now,
                          'until': now + max(0.8, ms / 1000.0) + 0.15, 'voice': line.get('v')}
         self.last_said[item['event']] = now
@@ -1035,6 +1163,9 @@ class Booth:
     def look(self, view, now):
         """view: Booth.view_of()'s, this tick. Turns it into events waiting to be said."""
         t = self.today()
+        car = view.get('car') or {}
+        self.car_on = bool(car) and not car.get('standing') and not car.get('pre')   # (a car driving on screen)
+        self.surface = str((view.get('ch') or {}).get('surface') or '').lower()
         c = self.spotter.cars.get(self.spotter.fol_id) or {}
         self.vals = {'CLOCK': (t.tm_hour, t.tm_min), 'TIME': (view.get('leader') or {}).get('ms'),
                      'GAP': (c.get('last_split') or {}).get('gap')}
@@ -1046,7 +1177,7 @@ class Booth:
                 _welcomed_at = time.monotonic()
                 ev = 'welcome_tv' if view.get('tv') and self.bank is not None and self.bank.has('welcome_tv') \
                     else 'welcome'
-                season = season_of(self.today())
+                season = welcome_season(self.today())
                 if season and (self.bank is None or self.bank.has('welcome_' + season)) and \
                         self.rnd.random() < SEASON_WELCOME_P:
                     ev = 'welcome_' + season             # ("Merry Christmas, everybody, and welcome...")
@@ -1072,6 +1203,10 @@ class Booth:
         for ev in self.spotter.look(view.get('car'), now):
             if ev == 'switch_car' and self.rnd.random() > 0.6:
                 continue
+            if ev in ('gaining', 'losing') and (now - max(
+                    (t for e, t in self.last_said.items() if e.startswith('split_')), default=-1e9) < TREND_AFTER_SPLIT_S
+                    or any(p['event'].startswith('split_') for p in self.pending)):
+                continue                                # (the split just said it: "a long way down", then "time draining")
             if view.get('tv'):                           # (TV: a moment worth its replay, tvshow.director)
                 from .tvshow import director
                 director.note(ev, car.get('id'), car.get('ms'), now)
@@ -1144,8 +1279,8 @@ class Booth:
                 ev = 'colour_intro'
             elif view.get('studio'):
                 ev = self.weighted(QUIET_STUDIO)
-            else:
-                ev = 'waiting' if self.rnd.random() < 0.5 else self.weighted(QUIET_STUDIO)
+            else:                                       # ("No one on the stage": not over a car stood still on it)
+                ev = 'waiting' if not car and self.rnd.random() < 0.5 else self.weighted(QUIET_STUDIO)
             ask = ASK.get('carx' if ev and ev.startswith('carx_') else ev)
             if ev and ask and self.rnd.random() < ASK_P and (self.bank is None or self.bank.has(ask)) and \
                     (self.bank is None or self.bank.has(ev)):
@@ -1545,6 +1680,12 @@ def tick(ig, now=None):
     b.replay = r is not None
     if r is not None and not _replay_plays(b, r, now):
         return
+    if DEBUG_LOG and now - getattr(b, '_dbg_at', -1e9) >= 5.0:
+        b._dbg_at = now
+        c = view.get('car') or {}
+        debug_log('  . %s car=%s %s prog=%s kmh=%s ms=%s fin=%s standing=%s pending=%s' % (
+            show.phase, c.get('id'), (c.get('name') or '')[:16], _r(c.get('progress'), 3), _r(c.get('kmh'), 0),
+            c.get('ms'), c.get('fin_ms'), c.get('standing'), [p['event'] for p in b.pending][:4]))
     b.look(view, now)
     b.step(now, o['volume'])
     if b.history is not None:

@@ -17,6 +17,7 @@ thread of its own, its volume moved smoothly (fades, ducking under a voice). SET
 import ctypes
 import os
 import queue
+import random
 import threading
 import time
 
@@ -231,10 +232,12 @@ CLIP_P = {'impact': 0.9, 'stop': 0.8, 'reset': 0.8, 'big_moment': 0.85, 'jump': 
 CLIP_KIND = {'impact': 'crash', 'stop': 'crash', 'reset': 'crash', 'big_moment': 'moment', 'hairpin': 'moment',
              'jump': 'jump', 'split_fastest_big': 'purple', 'split_fastest_small': 'purple'}
 CLIP_WAIT_S = (2.5, 12.0)       # a moment's replay: this long after it at the soonest (its call said), at the latest
-CLIP_GAP_S = 35.0               # not two replays closer than this
+CLIP_GAP_S = 70.0               # not two replays closer than this (35 s: one a minute of a driver in trouble, the TV
+CLIP_SAME_S = 150.0             # test of 1 Dec 2026), nor the same driver's twice within this
 GHOST_GAP_S = 75.0              # a quiet stage: a run looked back at, at most this often
 GHOST_LEN_MS = 30000            # ...this much of it (around its moment if it had one, else from its start)
 WIPE_S = 0.6
+CUT_S = WIPE_S / 2              # the cut to the clip and back: under the wipe, as it covers the middle of the screen
 KEEP_RUNS = 10
 
 
@@ -260,6 +263,12 @@ class Clip:
     def __init__(self, driver, kind, name, now, back, rate):
         self.driver, self.kind, self.name, self.started, self.back, self.rate = driver, kind, name, now, back, rate
         self.ending = None
+        self.cut = False            # (on screen: from CUT_S into the wipe in to CUT_S into the wipe out)
+        self.cut_back = False
+        self.cam = 'chase'          # the mod's camera all through it, from outside the car (Director.start)
+
+
+REPLAY_CAMS = (('chase', 0.35), ('side', 0.25), ('far', 0.25), ('heli', 0.15))   # (a crash: seen from outside the car)
 
 
 def clip_driver(src, first, last, rate):
@@ -297,6 +306,7 @@ class Director:
         self.clip = None
         self.last_clip = -1e9
         self.last_ghost = -1e9
+        self.by_driver = {}         # driver's name -> their last moment's replay (CLIP_SAME_S)
 
     def note(self, ev, did, clock, now):
         if ev in CLIP_OF and clock is not None:
@@ -322,19 +332,38 @@ class Director:
     def tick(self, w, booth, now):
         """Every step of TV's WATCH (live): a clip started, played, ended."""
         if self.clip is not None:
+            # (the user, 1 Dec 2026: "The TV replay scene change is a bit lagging": the cut came at the start of the wipe
+            # in and after the wipe out had gone; now each is under the wipe, as it covers the middle of the screen)
             c = self.clip
             d = c.driver
+            if not c.cut:
+                if w.replay is not None and w.replay is not d:   # (a REPLAY of the viewer's own opened meanwhile)
+                    self.clip = None
+                    return
+                if now - c.started < CUT_S:
+                    return
+                c.cut = True
+                from .commentator import debug_log
+                debug_log('  >> TV replay in: %s %s, %d ms at %.1fx' % (c.kind, c.name, d.last - d.first, c.rate))
+                d._at_ms, d._at_wall = float(d.first), now      # (played from its start as it comes on screen)
+                w.replay = d
+                w.target = d.id
+                return
             done = d.clock(now) >= d.last - 1 or w.replay is not d
             if done and c.ending is None:
                 c.ending = now
-            if c.ending is not None and now - c.ending >= WIPE_S:
+            if c.ending is not None and not c.cut_back and now - c.ending >= CUT_S:
+                c.cut_back = True
+                from .commentator import debug_log
+                debug_log('  << TV replay out, back to %s' % c.back)
                 if w.replay is d:
                     w.replay = None
                     w.target = c.back
-                self.clip = None
-                self.last_clip = now
                 if booth is not None and c.kind != 'ghost' and booth.rnd.random() < 0.35:
                     booth.push('replay_out', now, prio=5)
+            if c.ending is not None and now - c.ending >= WIPE_S:
+                self.clip = None
+                self.last_clip = now
             return
         if not getattr(w, 'tv', False) or w.replay is not None:
             return
@@ -343,7 +372,11 @@ class Director:
         fol = w.followed()
         if now - self.last_clip < CLIP_GAP_S:
             return
-        talking = booth is not None and booth.speaking(now) and (booth.now_line or {}).get('prio', 0) >= 8
+        # (a big call being said, or still to come: the scream said, its call next; the replay's start cut it, so a crash
+        # was only "OH! OH! OH!" then the replay, the TV test of 1 Dec 2026)
+        talking = booth is not None and (
+            (booth.speaking(now) and (booth.now_line or {}).get('prio', 0) >= 8) or
+            any(p.get('prio', 0) >= 7 and not p.get('chain') for p in booth.pending))
         for m in list(self.moments):
             if now - m['at'] > CLIP_WAIT_S[1]:
                 self.moments.remove(m)
@@ -355,9 +388,21 @@ class Director:
             if src is None or not src.trace.ms or src.trace.ms[-1] < m['clock'] + after:
                 continue                      # (its poses after the moment not here yet)
             self.moments.remove(m)
+            name = getattr(src, 'name', '') or ''
+            if now - self.by_driver.get(name, -1e9) < CLIP_SAME_S:
+                continue
             if booth is not None and booth.rnd.random() >= CLIP_P[m['ev']]:
                 continue
-            self.start(w, booth, src, m['clock'] - before, m['clock'] + after, rate, CLIP_KIND[m['ev']], now,
+            self.by_driver[name] = now
+            # (the same incident noted twice, a time lost then the car stopped: a crash's replay, not "Not a centimetre
+            # wasted" over a car in a snow bank, the TV test of 1 Dec 2026; and not replayed again for its other note)
+            kind = CLIP_KIND[m['ev']]
+            near = [o for o in self.moments if o['did'] == m['did'] and abs(o['clock'] - m['clock']) < 8000]
+            if any(CLIP_KIND[o['ev']] == 'crash' for o in near):
+                kind = 'crash'
+            for o in near:
+                self.moments.remove(o)
+            self.start(w, booth, src, m['clock'] - before, m['clock'] + after, rate, kind, now,
                        fol.id if fol is not None else None)
             return
         # quiet: nobody driving on the stage (the studio's pages), a run seen earlier looked back at
@@ -375,9 +420,14 @@ class Director:
         d = clip_driver(src, first, last, rate)
         if d is None:
             return
-        self.clip = Clip(d, kind, getattr(src, 'name', '') or '', now, back, rate)
-        w.replay = d
-        w.target = d.id
+        self.clip = Clip(d, kind, getattr(src, 'name', '') or '', now, back, rate)   # (on screen at CUT_S: tick)
+        rnd = booth.rnd if booth is not None else random
+        x = rnd.random() * sum(p for _c, p in REPLAY_CAMS)
+        for cam, p in REPLAY_CAMS:
+            x -= p
+            if x <= 0:
+                self.clip.cam = cam
+                break
         if booth is not None:                 # ("Let's have another look at that!", then the analyst on it)
             booth.stop()
             if kind == 'ghost':
@@ -570,28 +620,45 @@ def middle(a, w, now, kit):
 def replay_bug(w, now, kit):
     """A TV replay on: the REPLAY bug at the top (its speed, whose run), and the wipe in and out -> (bug, wipe) nodes."""
     c = director.clip
-    if c is None or getattr(w, 'replay', None) is not c.driver:
+    if c is None:
         return None, None
     box, col, row, sp, size, stack, txt = kit['box'], kit['col'], kit['row'], kit['sp'], kit['size'], kit['stack'], \
         kit['txt']
     NAVY, RED, WHITE, SOFT = kit['NAVY'], kit['RED'], kit['WHITE'], kit['SOFT']
-    t = now - c.started
-    what = _('LOOKING BACK') if c.kind == 'ghost' else _('SLOW MOTION') if c.rate < 1.0 else ''
-    bug = row(box(txt(_('REPLAY'), 30, 'bold', WHITE, sp=200), bg=RED, p=[22, 6, 22, 6], sk=-12),
-              box(row(txt(what, 16, 'bold', SOFT, sp=200) if what else None, sp(14) if what else None,
-                      txt((c.name or '').upper(), 18, 'bold', WHITE, sp=60), va='c'),
-                  bg=NAVY, a=0.9, p=[16, 10, 18, 10]) if (what or c.name) else None, va='c')
+    bug = None
+    if getattr(w, 'replay', None) is c.driver:
+        what = _('LOOKING BACK') if c.kind == 'ghost' else _('SLOW MOTION') if c.rate < 1.0 else ''
+        bug = row(box(txt(_('REPLAY'), 30, 'bold', WHITE, sp=200), bg=RED, p=[22, 6, 22, 6], sk=-12),
+                  box(row(txt(what, 16, 'bold', SOFT, sp=200) if what else None, sp(14) if what else None,
+                          txt((c.name or '').upper(), 18, 'bold', WHITE, sp=60), va='c'),
+                      bg=NAVY, a=0.9, p=[16, 10, 18, 10]) if (what or c.name) else None, va='c')
+    k = wipe_at(c, now)
     wipe = None
-    k = None
-    if t < WIPE_S:
-        k = t / WIPE_S
-    elif c.ending is not None and now - c.ending < WIPE_S:
-        k = (now - c.ending) / WIPE_S
     if k is not None:
-        x = int(-600 + 2700 * _ease(k))
-        wipe = row(sp(w=max(0, x)), size(box(None, bg=RED, sk=-20), w=520, h=1100),
-                   size(box(None, bg=NAVY, sk=-20), w=260, h=1100), va='f')
+        x = wipe_x(k)
+        wipe = row(sp(w=max(0, x)), size(box(None, bg=RED, sk=-20), w=WIPE_RED, h=1100),
+                   size(box(None, bg=NAVY, sk=-20), w=WIPE_NAVY, h=1100), va='f')
     return bug, wipe
+
+
+WIPE_RED, WIPE_NAVY = 760, 340   # the wipe's two bands (the screen's units: 1920 across)
+
+
+def wipe_at(c, now):
+    """How far the wipe in or out of clip c has gone (0..1), or None (no wipe now)."""
+    if now - c.started < WIPE_S:
+        return (now - c.started) / WIPE_S
+    if c.ending is not None and now - c.ending < WIPE_S:
+        return (now - c.ending) / WIPE_S
+    return None
+
+
+def wipe_x(k):
+    """The wipe's left edge at k (0..1): off the left at 0, off the right at 1, its bands over the middle of the screen
+    at 0.5 (CUT_S: the cut happens there, hidden)."""
+    span = 1920 + WIPE_RED + WIPE_NAVY
+    s = k * k * (3 - 2 * k)                  # (smoothstep: as fast as can be at the cut, easing in and out at the edges)
+    return int(-(WIPE_RED + WIPE_NAVY) + span * s)
 
 
 # ---------------------------------------------------------------------- the pictures of the two
@@ -692,7 +759,9 @@ def screen(w, ch, booth, now, kit):
         mark = row(size(box(None, bg=RED), w=10, h=70, sk=-18, va='c'), sp(18),
                    col(txt('ACR DAILY', 64, 'bold', WHITE, sp=60), txt(_('STAND BY') + dots, 18, 'bold', SOFT, sp=220)),
                    va='c')
-        return stack(box(None, bg=NAVY), col(sp(fill=1), row(sp(fill=1), mark, sp(fill=1)), sp(fill=1)),
+        # (each layer stretched over the screen: a stack's children keep their own size else, and the card sat small in
+        # the top-left corner over the game's logo, no navy behind it: the TV test, 1 Dec 2026)
+        return stack(_fill(box(None, bg=NAVY)), _fill(col(sp(fill=1), row(sp(fill=1), mark, sp(fill=1)), sp(fill=1))),
                      al='f', va='f')
     # the titles: the red slash sweeps in, ACR DAILY, then what this is and where, then it all fades to the stage
     sweep = _ease(t / 0.9)
@@ -710,8 +779,13 @@ def screen(w, ch, booth, now, kit):
                      title, sp(fill=1), va='c'),
                  sp(h=16), row(sp(fill=1), bar, sp(fill=1)), sp(h=18),
                  *[row(sp(fill=1), x, sp(fill=1)) for x in lines])
-    return stack(box(None, bg=NAVY, a=max(0.0, fade)), col(sp(fill=1), middle, sp(fill=1)) if fade > 0.25 else None,
-                 al='f', va='f')
+    return stack(_fill(box(None, bg=NAVY, a=max(0.0, fade))),
+                 _fill(col(sp(fill=1), middle, sp(fill=1))) if fade > 0.25 else None, al='f', va='f')
+
+
+def _fill(node):
+    """A layer of a stack stretched over all of it (as ig_watch's wipe is)."""
+    return dict(node, al='f', va='f') if isinstance(node, dict) else node
 
 
 def strip(booth, now, kit):

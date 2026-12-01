@@ -859,7 +859,14 @@ local function take(cls, me_at)
 end
 
 local function empty_pool(keep_s, t)
-    -- the kept cars removed: all (keep_s nil), or those unused for longer than keep_s
+    -- the kept cars removed: all (keep_s nil), or those unused for longer than keep_s (a held one: after a minute, or
+    -- WATCH off)
+    for id, c in pairs(held_cars) do
+        if not keep_s or not watching or t - c.held_t > 60 or not c.actor:IsValid() then
+            held_cars[id] = nil
+            destroy(c)
+        end
+    end
     for _, list in pairs(pool) do
         for i = #list, 1, -1 do
             local c = list[i]
@@ -872,12 +879,23 @@ local function empty_pool(keep_s, t)
     end
 end
 
+-- (WATCH: the car followed, in its driver's paint, is kept hidden for that driver alone (a global: main.lua is at Lua's
+-- 200 locals). TV's replay takes the live car off for a few seconds and puts it back; destroyed as it went, it was made
+-- and painted again at each cut back, a hitch there: the user, 1 Dec 2026, "The TV replay scene change is a bit lagging")
+held_cars = {}                   -- id -> car: painted, hidden, for the same driver's return
 local function remove(id, t, gone)
     -- a ghost goes: kept for the next of its model (gone: removed for good)
     local c = cars[id]
     cars[id] = nil
     if not c then return end
-    if gone then destroy(c) else park(c, t) end
+    if gone then destroy(c) return end
+    if c.painted and watching and c.actor:IsValid() then
+        c.actor:SetActorHiddenInGame(true)
+        c.held_t = t
+        held_cars[id] = c
+        return
+    end
+    park(c, t)
 end
 
 local function warm_up(me, me_at, t)
@@ -1534,9 +1552,19 @@ local function livery_tick(c, me, t)
     local name = watch_livery
     if name == "-" then name = nil end
     if LIV.ghost ~= c or LIV.name ~= name then
+        local worn = LIV.worn                          -- (your car in this paint already, copied from: "<name>@<car>")
         livery_restore()
         LIV.ghost, LIV.name = c, name
         if not name or not (me and me:IsValid()) then return end
+        -- (TV's replay of the same driver, and back: this car in it already, or your car wearing it: copied at once,
+        -- nothing painted again; painting again was a hitch and the car unpainted for LIVERY_BAKE_S, 1 Dec 2026)
+        if c.painted == name then return end
+        local here = name .. "@" .. tostring(me:GetAddress())
+        if worn == here then
+            LIV.worn, LIV.copy_at = worn, t
+            return
+        end
+        LIV.worn = nil
         local pcc = nil
         for _, x in ipairs(FindAllOf("PlayerCustomizationComponent") or {}) do
             local n = x:GetFullName()
@@ -1570,7 +1598,10 @@ local function livery_tick(c, me, t)
             end
         end
         LIV.saved = n > 0 and saved or nil
-        if n > 0 then c.painted = true end                -- (never kept for another driver: park)
+        if n > 0 then                                     -- (never kept for another driver: park)
+            c.painted = LIV.name
+            LIV.worn = LIV.name .. "@" .. tostring(me:GetAddress())
+        end
         log("watch: livery on the car followed (%d paints)", n)
     end
 end
@@ -1687,6 +1718,7 @@ function watch_off(pc, me)
     W.drv_car = nil
     pcall(livery_restore)
     LIV.name = nil
+    if not watching then LIV.worn = nil end             -- (WATCH over: the game may paint your car its own again)
     sound_off()
     if not W.on then return end
     W.on, W.yaw, W.loc, W.shot, W.aim, W.fov, W.heli, W.fp = false, nil, nil, nil, nil, nil, nil, nil
@@ -2059,6 +2091,12 @@ function watch_tick(pc, me, t)
     -- updates are ironed out, a real change of course followed within a fraction of a second. A jump (a reset, another
     -- car): taken at once.
     local raw = c.shown
+    if W.fp_car ~= watching.id then
+        -- another car (TV's replay and back, another driver): a cut, every eased part of the shot starting there; the
+        -- way it goes, the helicopter, the aim and the zoom eased over from the last car swung the camera across for a
+        -- second or two (the user, 1 Dec 2026: "The TV replay scene change is a bit lagging")
+        W.yaw, W.heli, W.aim, W.fov = nil, nil, nil, nil
+    end
     local fp = W.fp
     if not fp or W.fp_car ~= watching.id or (raw[1] - fp[1]) ^ 2 + (raw[2] - fp[2]) ^ 2 + (raw[3] - fp[3]) ^ 2 > 400 ^ 2 then
         fp = {raw[1], raw[2], raw[3], raw[4], raw[5], raw[6]}
@@ -2099,11 +2137,15 @@ function watch_tick(pc, me, t)
     -- the shot: kept until its time is up (a TV camera: until the car has gone past), then the director's next
     local mode = watching.cam or "auto"
     local s = W.shot
+    -- (another car: its first shot not the roadside camera, which waits for the car to come; back from TV's replay that
+    -- was an empty road for seconds, the TV test of 1 Dec 2026)
+    local other_car = s ~= nil and s.car ~= watching.id
     if s and (s.mode ~= mode or s.car ~= watching.id) then s = nil end
     if s and t >= s.ends then s = nil end
     if not s then
         for _ = 1, 3 do
             local name = pick_shot(mode, t)
+            if other_car and name == "tv" then name = "chase" end
             s = new_shot(name, t, c, world)
             if s then break end
             if mode ~= "auto" then break end
@@ -2367,6 +2409,18 @@ local function tick()
             if c and (not c.actor:IsValid() or c.leader ~= me_at or c.cls ~= g.cls) then
                 remove(id, t, c.leader ~= me_at)       -- (your car was replaced: a restart; or they changed car)
                 c = nil
+            end
+            if not c and held_cars[id] then            -- (back from TV's replay: their own car, painted, at once)
+                local h = held_cars[id]
+                held_cars[id] = nil
+                if h.actor:IsValid() and h.leader == me_at and h.cls == g.cls then
+                    h.actor:SetActorHiddenInGame(false)
+                    h.near = false
+                    c = h
+                    cars[id] = c
+                else
+                    destroy(h)
+                end
             end
             if not c then
                 c = take(g.cls, me_at)                 -- (one kept: at once, no hitch)

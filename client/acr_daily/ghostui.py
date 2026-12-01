@@ -560,9 +560,10 @@ class GhostOverlay:
             ahead = self._gap(d, f, now)
             if check and math.dist((f.x, f.y, f.z), pose[:3]) <= DRAW_OUT_M:   # (a label only near: sight only there)
                 path = []
-                if ahead is not None:
-                    at = d.trace.passed(f.x, f.z)
-                    path = d.trace.path(at, d.clock_now(now) or at, 4.0)
+                at = d.trace.passed(f.x, f.z) if ahead is not None else None
+                if at is not None:                      # (a TV replay's car: the gap kept for its id from the last
+                    c = d.clock_now(now)                # one, its own line not found: a TypeError, 1 Dec 2026)
+                    path = d.trace.path(at, c if c is not None else at, 4.0)
                 sights[d.id] = gc.in_sight(cam.pos, pose[:3], path)
             cars.append((cid, pose, LIVE_COL, d.name, sights.get(d.id, True), (d.car, d.root)))
             country = getattr(d, 'country', None)
@@ -588,6 +589,10 @@ class GhostOverlay:
                 cls = gc.car_class(d.car)
                 if cls:
                     warm[cls] = min(MAX_REAL, warm.get(cls, 0) + 1)
+            if self._watching() and getattr(self.app.watch, 'tv', False):
+                # (TV: one more of each made ahead, for its replay's car: a car made at the cut was a hitch there; the
+                # user, 1 Dec 2026: "The TV replay scene change is a bit lagging")
+                warm = {cls: min(MAX_REAL + 1, n + 1) for cls, n in warm.items()}
             # ... and their names, for the game to draw over them (whether one is in sight: the stretch of road
             # between, gc.in_sight; "show through trees and hills" shows them all; near and in front: the mod's)
             names = {cid: (label, colour, bool(seen or cfg.get('always')), self._flag_png(countries.get(cid)))
@@ -800,12 +805,23 @@ class GhostOverlay:
         link = getattr(self, 'live', None)
         if link is not None and hasattr(link, 'set_follow'):
             fol = w.followed() if w is not None and w.on else None
-            link.set_follow(fol.id if fol is not None else None)   # (the relay: all of theirs, however far: livelink)
+            fid = fol.id if fol is not None else None
+            if getattr(fol, 'tv_clip', False):          # (TV's replay: still the live car it goes back to; told to
+                from . import tvshow                    # follow the replay's id, the relay sent that driver one message
+                clip = tvshow.director.clip             # in ten, and back from the replay the car could not be drawn
+                fid = clip.back if clip is not None and clip.driver is fol else None   # for 2 s: 1 Dec 2026)
+            link.set_follow(fid)                        # (the relay: all of theirs, however far: livelink)
         if w is not None and w.on:
             target = w.ghost_id()
             if not (target and any(c[0] == target for c in cars)):
                 target = '-'                            # (nobody to follow yet: the game's race display away all the same)
-            lines.append('watch %s %s %d' % (target, w.cam_name(), seq))
+            cam = w.cam_name()
+            if cam == 'auto':                           # (TV's replay: one camera from outside the car, all through it;
+                from . import tvshow                    # AUTO picked the bonnet over a car stuck in a snow bank: the
+                clip = tvshow.director.clip             # replay showed a snow bank, 1 Dec 2026)
+                if clip is not None and getattr(w, 'replay', None) is clip.driver:
+                    cam = clip.cam
+            lines.append('watch %s %s %d' % (target, cam, seq))
             # (its path ahead, as it will be drawn: the mod moves it along it on its own clock, whatever this thread
             # does meanwhile: a late update made it stop and jump, 22 Nov 2026)
             if target != '-' and now is not None:

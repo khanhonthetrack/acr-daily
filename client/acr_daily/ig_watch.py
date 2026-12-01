@@ -1257,8 +1257,11 @@ def overlay(ig):
             page, sec = w.__dict__.get('_studio_now') or (None, None)
             if page:
                 _tell_screen(a, w, screen_studio(w, page, entries, _analysis(w, entries), sec))
-            return col(row(sp(fill=1), _bug(w, now, False, bool(rows))), sp(fill=1), mid, sp(fill=1),
-                       row(corner, sp(fill=1), va='b'))
+            studio = col(row(sp(fill=1), _bug(w, now, False, bool(rows))), sp(fill=1), mid, sp(fill=1),
+                         row(corner, sp(fill=1), va='b'))
+            if wipe is not None:                   # (a run looked back at: its wipe in, before the cut; out, after)
+                return stack(dict(studio, al='f', va='f'), dict(wipe, al='f', va='f'))
+            return studio
         wait_box = box(row(size(box(None, bg=RED, r=5), w=10, h=10, va='c'), sp(10), txt(waiting, 20, 'semi', WHITE, va='c')),
                        bg=NAVY, a=NA, p=[22, 14, 22, 14], va='b')
         # (in the middle of the screen, the corner beside it not pushing it over)

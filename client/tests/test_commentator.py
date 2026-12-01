@@ -150,9 +150,30 @@ class Spotting(unittest.TestCase):
         self.assertEqual(self.run_ticks([car(progress=1.0, ms=299000, fin_ms=299000)], t0=102.0), [])
 
     def test_a_big_moment(self):
-        frames = [car(ms=60000 + i * 500, gap=1000 + (0 if i < 10 else 3500), pose=(i * 10.0, 0, 0, 0, 0, 0))
-                  for i in range(14)]
+        frames = [car(ms=60000 + i * 500, gap=1000 + (0 if i < 30 else 3500), pose=(i * 10.0, 0, 0, 0, 0, 0))
+                  for i in range(34)]                    # (15 s of their pace first: what's lost is beyond it)
         self.assertIn('big_moment', self.run_ticks(frames, dt=0.5))
+
+    def test_slow_all_the_way_is_not_a_big_moment(self):
+        """A driver losing 0.35 s a second to #1, all the way (3.5 s every 10 s): no "Big moment!" every 15 s (the TV
+        test, 1 Dec 2026); the same loss all at once, after that steady pace: one."""
+        frames = [car(ms=60000 + i * 500, gap=1000 + i * 175, pose=(i * 10.0, 0, 0, 0, 0, 0)) for i in range(120)]
+        self.assertNotIn('big_moment', self.run_ticks(frames, dt=0.5))
+        self.s = cm.Spotter()
+        jump = [car(ms=60000 + i * 500, gap=1000 + i * 175 + (0 if i < 50 else 3500), pose=(i * 10.0, 0, 0, 0, 0, 0))
+                for i in range(56)]
+        self.assertEqual(self.run_ticks(jump, dt=0.5).count('big_moment'), 1)
+
+    def test_left_standing_mid_stage_is_the_end_of_the_run(self):
+        """The relay keeps a car that stopped mid-stage there, standing: "that run's over", once (the TV test, 1 Dec
+        2026: "No one on the stage" instead); not for a car standing at the finish."""
+        frames = [car(progress=0.12 + i * 0.0001, ms=60000 + i * 100, pose=(i * 2.0, 0, 0, 0, 0, 0)) for i in range(5)]
+        frames += [car(progress=0.1205, ms=60500, standing=True)] * 5
+        self.assertEqual(self.run_ticks(frames).count('retired'), 1)
+        self.s = cm.Spotter()
+        done = [car(progress=0.99, ms=298000, fin_ms=299000), car(progress=1.0, ms=299000, fin_ms=299000),
+                car(progress=1.0, ms=299000, fin_ms=299000, standing=True)]
+        self.assertNotIn('retired', self.run_ticks(done))
 
     def test_in_the_air(self):
         vys = [2.0, 2.0, 1.0, -1.0, -3.0, -4.5]
@@ -453,6 +474,11 @@ class Moments(unittest.TestCase):
         self.assertEqual(cm.day_of(day(2026, 12, 5)), 'weekend')
         self.b.today = lambda: day(2026, 12, 4)
         self.assertTrue({'christmas', 'friday'} <= self.b.when({'ch': {}, 'car': None}, self.t[0]))
+        # (the season's chats all December; "Merry Christmas" in the welcome only from the 18th: heard on 1 Dec)
+        self.assertIsNone(cm.welcome_season(day(2026, 12, 4)))
+        self.assertEqual(cm.welcome_season(day(2026, 12, 18)), 'christmas')
+        self.assertEqual(cm.welcome_season(day(2026, 12, 31)), 'newyear')
+        self.b.today = lambda: day(2026, 12, 18)
         self.zero()
         self.b.look({'ch': {}, 'car': None}, self.t[0])
         said = [e for e, _t in self.run_out(seconds=8)]
@@ -873,3 +899,156 @@ class Show(unittest.TestCase):
             frame.packet += 3
             s.tick(a, ('daily', 2, 2), True, b, True, True, t + 30)
         self.assertEqual(s.phase, 'live')
+
+
+class TvReplayCut(unittest.TestCase):
+    """TV's replay cut under its wipe (the user, 1 Dec 2026: "The TV replay scene change is a bit lagging"): the car
+    switched as the wipe covers the middle of the screen, in and out, not before it nor after it has gone."""
+
+    def test_the_cut_in_and_out_under_the_wipe(self):
+        from acr_daily import tvshow
+        src = SimpleNamespace(id=7, name='Kalle', car='Lancia Delta S4', sid='1', fin_ms=None, rpm_top=7000, dash=[],
+                              trace=SimpleNamespace(s=[(ms, ms / 30.0, 0.0, 0.0, 0.0, 0.0, 0.0)
+                                                       for ms in range(0, 20001, 100)]))
+        d = tvshow.Director()
+        p = mock.patch.object(tvshow, 'director', d)        # (replay_bug draws the module's own)
+        p.start()
+        self.addCleanup(p.stop)
+        w = SimpleNamespace(tv=True, replay=None, target=7)
+        t = 100.0
+        d.start(w, None, src, 5000, 7000, 1.0, 'moment', t, 7)
+        self.assertIsNone(w.replay)                       # (the wipe comes in first)
+        _bug, wipe = tvshow.replay_bug(w, t + 0.1, KIT)
+        self.assertIsNotNone(wipe)
+        d.tick(w, None, t + tvshow.CUT_S - 0.01)
+        self.assertIsNone(w.replay)
+        d.tick(w, None, t + tvshow.CUT_S + 0.001)
+        clip = d.clip.driver
+        self.assertIs(w.replay, clip)                     # (the cut: the wipe over the middle of the screen)
+        self.assertEqual(w.target, clip.id)
+        x = tvshow.wipe_x(tvshow.CUT_S / tvshow.WIPE_S)
+        self.assertLess(x, 960)
+        self.assertGreater(x + tvshow.WIPE_RED + tvshow.WIPE_NAVY, 960)
+        self.assertLess(clip.clock(t + tvshow.CUT_S + 0.01), 5100)   # (played from its start as it comes on)
+        end = t + tvshow.CUT_S + 2.5                      # (2 s of clip at 1x: its end)
+        d.tick(w, None, end)
+        self.assertIs(w.replay, clip)                     # (the wipe out first...)
+        d.tick(w, None, end + tvshow.CUT_S + 0.001)
+        self.assertIsNone(w.replay)                       # (...the cut back under it)
+        self.assertEqual(w.target, 7)
+        self.assertIsNotNone(d.clip)                      # (its wipe still going out)
+        _bug, wipe = tvshow.replay_bug(w, end + tvshow.CUT_S + 0.1, KIT)
+        self.assertIsNotNone(wipe)
+        d.tick(w, None, end + tvshow.WIPE_S + 0.001)
+        self.assertIsNone(d.clip)
+        self.assertEqual(tvshow.replay_bug(w, end + tvshow.WIPE_S + 0.001, KIT), (None, None))
+
+
+class TvReplayChoice(unittest.TestCase):
+    """Which moment TV replays, and when (the TV test, 1 Dec 2026): not over the call still to come after a scream, not
+    the same driver's again within CLIP_SAME_S, a stop in it makes it a crash's replay."""
+
+    def setUp(self):
+        from acr_daily import tvshow
+        self.tv = tvshow
+        self.src = SimpleNamespace(id=7, name='Kalle', car='Lancia Delta S4', sid='1', fin_ms=None, rpm_top=7000, dash=[],
+                                   standing=False,
+                                   trace=SimpleNamespace(s=[(ms, ms / 30.0, 0.0, 0.0, 0.0, 0.0, 0.0)
+                                                            for ms in range(0, 120001, 100)],
+                                                         ms=list(range(0, 120001, 100))))
+        self.w = SimpleNamespace(tv=True, replay=None, target=7, drivers=lambda: [self.src], followed=lambda: self.src)
+        self.booth = SimpleNamespace(rnd=SimpleNamespace(random=lambda: 0.0, uniform=lambda a, b: a, choice=lambda x: x[0]),
+                                     pending=[], now_line=None, speaking=lambda now: False,
+                                     stop=lambda: None, push=lambda *a, **k: None)
+        self.d = tvshow.Director()
+        self.d.keep = lambda drivers: None
+
+    def test_waits_for_the_call(self):
+        self.d.note('big_moment', 7, 30000, 100.0)
+        self.booth.pending = [{'event': 'big_moment', 'prio': 7, 'chain': False}]   # (the scream said, its call next)
+        self.d.tick(self.w, self.booth, 103.0)
+        self.assertIsNone(self.d.clip)
+        self.booth.pending = []
+        self.d.tick(self.w, self.booth, 104.0)
+        self.assertIsNotNone(self.d.clip)
+
+    def test_a_stop_in_it_is_a_crash_and_one_replay_of_it(self):
+        self.d.note('big_moment', 7, 30000, 100.0)
+        self.d.note('stop', 7, 33000, 101.0)
+        self.d.tick(self.w, self.booth, 104.0)
+        self.assertEqual(self.d.clip.kind, 'crash')
+        self.assertEqual(self.d.moments, [])
+
+    def test_not_the_same_driver_again_soon(self):
+        self.d.note('big_moment', 7, 30000, 100.0)
+        self.d.tick(self.w, self.booth, 104.0)
+        self.d.clip = None
+        self.d.last_clip = -1e9                          # (the gap between any two replays: not what's tested)
+        self.d.note('big_moment', 7, 90000, 160.0)
+        self.d.tick(self.w, self.booth, 164.0)
+        self.assertIsNone(self.d.clip)
+        self.d.note('big_moment', 7, 100000, 100.0 + self.tv.CLIP_SAME_S + 5)
+        self.d.tick(self.w, self.booth, 100.0 + self.tv.CLIP_SAME_S + 9)
+        self.assertIsNotNone(self.d.clip)
+
+
+def _node(*a, **k):
+    return {'a': a, 'k': k}
+
+
+KIT = {'box': _node, 'col': _node, 'row': _node, 'sp': _node, 'size': _node, 'stack': _node, 'txt': _node,
+       'NAVY': 1, 'RED': 2, 'WHITE': 3, 'SOFT': 4}
+
+
+class LinesThatFit(unittest.TestCase):
+    """A line said only where it fits (the TV test, 1 Dec 2026): Davis's answer to what Sonia asked, an open question
+    before an answer not written for one, no "that car" over the studio, no dust on snow."""
+
+    def booth(self, lines):
+        b = cm.Bank('xx', folder=tempfile.mkdtemp())
+        for ev, texts in lines.items():
+            b.by_event[ev] = [{'id': '%s%d' % (ev, i), 'e': ev, 'v': 'lead', 't': t, 'f': '%s%d.mp3' % (ev, i),
+                               'ms': 2000} for i, t in enumerate(texts)]
+        b.voices = {'lead': {'label': 'COMMENTARY'}, 'colour': {'label': 'ANALYSIS'}}
+        return cm.Booth(b, FakePlayer(), None, clock=lambda: 0.0, rnd=random.Random(2))
+
+    def said(self, booth, ev, n=30, **item):
+        out = set()
+        for k in range(n):
+            booth.history = None
+            booth.now_line = None
+            self.assertTrue(booth._say(dict({'event': ev, 'prio': 3}, **item), float(k), 1.0))
+            out.add(booth.now_line['line']['t'])
+        return out
+
+    def test_his_answer_to_her_question(self):
+        own_q = "Davis, are you as nervous as I am?"
+        b = self.booth({'colour_ask': [own_q, "Davis, would you be this quick?", "Davis, any predictions?"],
+                        'lead_answer': ["More nervous, Sonia! Much more!", "Too early to tell!", "I'd love to say yes!",
+                                        "The bravest one, Sonia!"]})
+        self.assertNotIn("Davis, would you be this quick?", self.said(b, 'colour_ask'))
+        b.asked = own_q
+        self.assertEqual(self.said(b, 'lead_answer'), {"More nervous, Sonia! Much more!"})
+        b.asked = "Davis, any predictions?"                  # (not a yes-or-no question: no "I'd love to say yes!")
+        self.assertEqual(self.said(b, 'lead_answer'), {"Too early to tell!"})
+        b.asked = "Davis, top five or not?"
+        self.assertEqual(self.said(b, 'lead_answer'), {"Too early to tell!", "I'd love to say yes!"})
+
+    def test_an_open_question_before_a_fact(self):
+        b = self.booth({'ask_chat': ["Sonia, is this a stage for the brave or for the clever?", "What's your take, Sonia?"]})
+        self.assertEqual(self.said(b, 'ask_chat', then='colour_fact'), {"What's your take, Sonia?"})
+
+    def test_no_car_on_screen_no_that_car(self):
+        b = self.booth({'colour_funny': ["The co-driver's notes probably just say \"help\" at this point.",
+                                         "My mother still thinks rallying is a kind of protest march."]})
+        b.car_on = False
+        self.assertEqual(self.said(b, 'colour_funny'), {"My mother still thinks rallying is a kind of protest march."})
+        b.car_on = True
+        self.assertEqual(len(self.said(b, 'colour_funny')), 2)
+
+    def test_no_dust_on_snow(self):
+        b = self.booth({'filler_drive': ["Look at the dust hanging in the air behind them!", "Sideways and flat out!"]})
+        b.surface = 'snow'
+        self.assertEqual(self.said(b, 'filler_drive'), {"Sideways and flat out!"})
+        b.surface = 'gravel'
+        self.assertEqual(len(self.said(b, 'filler_drive')), 2)
