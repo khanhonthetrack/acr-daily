@@ -35,7 +35,7 @@ import threading
 import time
 
 DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'commentary')
-DEFAULTS = {'on': True, 'text': True, 'volume': 80, 'banter': 'rare'}
+DEFAULTS = {'on': True, 'text': False, 'music': True, 'volume': 80, 'banter': 'rare'}
 # how often the two chat (a scene) in a quiet moment, and the least time between two chats (s): SETTINGS > Commentary
 BANTER = {'off': (0.0, 1e12), 'rare': (0.15, 180.0), 'often': (0.35, 90.0)}
 
@@ -114,7 +114,10 @@ ASK_P = 0.25
 REPLY_TO = {'split_fastest_big': 'colour_good', 'split_fastest_small': 'colour_good', 'split_close': 'colour_good',
             'jump': 'colour_jump', 'stop': 'colour_stop', 'impact': 'colour_impact', 'big_moment': 'colour_moment',
             'finish_fastest': 'colour_fastest', 'reset': 'colour_reset'}
-NAMED_P = 0.7                     # the welcome with their names ("I'm Davis, and alongside me is Sonia"), this often
+# (what they call her when they talk to her: the user, 1 Dec 2026, 'calling someone "Zofio" is very weird, too formal.
+# "Zosiu" is better')
+CALLED = {'ZOFIA': ('Zosi',)}
+NAMED_P = 0.7                    # the welcome with their names ("I'm Davis, and alongside me is Sonia"), this often
 # the two chatting (15_banter.txt...): now and then in a quiet moment, never two close together (BANTER: how often)
 SLOW_MS, FAST_MS = 4000.0, 500.0  # the car followed this far behind the day's #1: slow; this close or ahead: fast
 CRASH_S = 90.0                    # a stop, a reset, a hit this recent: the crash's banter fits
@@ -134,6 +137,8 @@ LIVE_WORD = re.compile(r'\blive\b|\ben direct\b|\bin diretta\b|生中継|生放�
                        r'na żywo|\bélő', re.I)   # (a line that says
 #                                                                     it's live, in any language: not over a replay)
 WELCOME_AGAIN_S = 600.0          # welcomed this recently: a new WATCH (TV's move to the other daily) isn't again
+TIME_SAID_P = 0.55               # a finish, a split: the time or the gap said after the call, this often
+CLOCK_P = 0.08                   # a quiet moment: the time of day said ("It's twenty past nine here in the booth")
 _welcomed_at = -1e9
 
 
@@ -163,8 +168,12 @@ class Bank:
             data = {}
         self.voices = data.get('voices') or {}
         self.scenes = {}                     # id -> {'id', 'when', 'lines': in order}: the two chatting
+        self.nums = {'lead': {}, 'colour': {}}   # voice -> numbers.py's key ('n21', 'm3', 'pt'...) -> its clip
         for x in data.get('lines') or ():
             if not (isinstance(x, dict) and x.get('e') and x.get('f')):
+                continue
+            if x['e'].startswith(('nl_', 'nc_')):
+                self.nums['lead' if x['e'][1] == 'l' else 'colour'][x['e'][3:]] = x
                 continue
             if x.get('sc'):
                 self.scenes.setdefault(x['sc'], {'id': x['sc'], 'when': x.get('when') or 'any', 'lines': [],
@@ -200,6 +209,101 @@ class Bank:
 def _norm(name):
     import html
     return html.unescape(str(name or '')).strip().lower()
+
+
+# ---------------------------------------------------------------------- times said aloud
+# (the user, 1 Dec 2026: "discuss times, by mentioning times (minutes, seconds, miliseconds, what time it is etc.)"):
+# a line with {TIME} / {GAP} / {CLOCK} in it was recorded in pieces (record.py); the number between them is put together
+# from numbers.py's clips in the same voice, all of it one MP3 (MP3 frames follow each other: reel.py does the same)
+CJK_TIMES = ('zh', 'ja')               # (the seconds' word after the seconds, the thousandths after it: 三分二十一秒四五六)
+
+
+def time_keys(lang, ms):
+    """A run's time, '3:21.456' -> the clips' keys: three minutes, twenty-one point four five six. None: too long."""
+    ms = int(round(ms))
+    m, s, k = ms // 60000, (ms // 1000) % 60, ms % 1000
+    if ms < 0 or m >= 30:
+        return None
+    digits = ['n%d' % d for d in (k // 100, k // 10 % 10, k % 10)]
+    head = ['m%d' % m] if m else []
+    if lang in CJK_TIMES:
+        return head + ['s%d' % s] + digits
+    return head + ['n%d' % s, 'pt'] + digits
+
+
+def gap_keys(lang, ms):
+    """A gap, 2345 -> two point three seconds; under a second, two decimals: zero point four two seconds."""
+    ms = abs(int(round(ms)))
+    s = ms // 1000
+    if s >= 60:
+        m, s = s // 60, s % 60
+        return None if m >= 30 else ['m%d' % m, 'n%d' % s, 'sw']
+    tenth, hundredth = ms // 100 % 10, ms // 10 % 10
+    return ['n%d' % s, 'pt', 'n%d' % tenth] + (['n%d' % hundredth] if s == 0 else []) + ['sw']
+
+
+def clock_keys(lang, h, m):
+    """The time of day, 21:05 -> nine oh five ('c<m>' not recorded: nothing said for the minutes, on the hour)."""
+    return ['h%d' % h, 'c%d' % m]
+
+
+def slot_keys(lang, slot, value):
+    if value is None:
+        return None
+    if slot == 'TIME':
+        return time_keys(lang, value)
+    if slot == 'GAP':
+        return gap_keys(lang, value)
+    if slot == 'CLOCK':
+        return clock_keys(lang, value[0], value[1])
+    return None
+
+
+SAY_DIR_N = 4                          # (the put-together files, in turn: the one playing is never written over)
+_say_n = 0
+
+
+def compose(bank, line, vals):
+    """A line with a number in it, said with these values ({'TIME': ms, 'GAP': ms, 'CLOCK': (h, m)}) -> (its MP3's
+    path, its length ms), or None: a value missing, or a clip of it not recorded."""
+    global _say_n
+    nums = bank.nums.get(line.get('v') or 'lead') or {}
+    files, ms = [], 0
+    for p in line.get('parts') or ():
+        if 'f' in p:
+            files.append(os.path.join(bank.folder, p['f']))
+            ms += p.get('ms') or 0
+            continue
+        keys = slot_keys(bank.lang, p.get('slot'), (vals or {}).get(p.get('slot')))
+        if not keys:
+            return None
+        for k in keys:
+            clip = nums.get(k)
+            if clip is None:
+                if k.startswith('c'):            # (the clock on the hour: no minutes said)
+                    continue
+                return None
+            files.append(os.path.join(bank.folder, clip['f']))
+            ms += clip.get('ms') or 0
+    if not files:
+        return None
+    try:
+        from . import settings
+        folder = os.path.join(settings.DIR, 'commentary-say')
+        os.makedirs(folder, exist_ok=True)
+        _say_n = (_say_n + 1) % SAY_DIR_N
+        out = os.path.join(folder, 'say%d.mp3' % _say_n)
+        with open(out, 'wb') as f:
+            for p in files:
+                with open(p, 'rb') as g:
+                    f.write(g.read())
+    except (OSError, ImportError):
+        return None
+    return out, ms
+
+
+def slots_of(line):
+    return {p['slot'] for p in line.get('parts') or () if 'slot' in p}
 
 
 class History:
@@ -718,17 +822,23 @@ class Booth:
         self.road = None                     # the stage's road (stage_<road>), once known
         self.replay = False                  # a REPLAY watched (tick): no line that says it's live
         self.started = self.clock()          # (watched this long: their goodbye when it's left, tick)
+        # the numbers a line can say now (look): the time of day, the time to beat, the car's last gap at a split
+        self.vals = {'CLOCK': None, 'TIME': None, 'GAP': None}
+        self.named = False                   # (tvshow: the titles' strip is up, the welcome says their names)
 
     # ---- what is heard
-    def push(self, event, now, prio=None, chain=False, exp=None, line=None, then=None, rest=None):
+    def push(self, event, now, prio=None, chain=False, exp=None, line=None, then=None, rest=None, vals=None,
+             rest_event='scene'):
         """An event waiting to be said (line: that very line, a driver's own, not one picked from the event's; then:
-        Sonia's event answering this question of Davis's; rest: the lines of a chat still to come after this one)."""
+        Sonia's event answering this question of Davis's; rest: the lines of a chat still to come after this one; vals:
+        the numbers its line may say, {'TIME': ms, 'GAP': ms}, over the moment's own: self.vals)."""
         if line is None and self.bank is not None and not self.bank.has(event):
             return
         kind = event.split('_')[0]
         exp = exp if exp is not None else EXPIRE.get(event, EXPIRE.get(kind, EXPIRE_S))
         self.pending.append({'event': event, 'prio': PRIO.get(event, 1) if prio is None else prio, 'at': now,
-                             'exp': now + exp, 'chain': chain, 'line': line, 'then': then, 'rest': rest})
+                             'exp': now + exp, 'chain': chain, 'line': line, 'then': then, 'rest': rest,
+                             'vals': vals, 'rest_event': rest_event})
 
     def chatting(self):
         """The two in the middle of a chat (a scene): its line on now, or its next one waiting."""
@@ -782,25 +892,47 @@ class Booth:
 
     def _say(self, item, now, volume):
         line = item.get('line')
+        vals = dict(self.vals, **(item.get('vals') or {}))
         if line is None and self.bank is not None:
             lines = self.bank.by_event.get(item['event']) or []
             if self.replay:                                  # ("live from the stage": not over a replay)
                 lines = [x for x in lines if not LIVE_WORD.search(x.get('t') or '')] or lines
-            line = pick(lines, self.history, self.rnd)
+            # (a line with a number: only with that number known, and its clips recorded)
+            can = [x for x in lines if slots_of(x) <= {k for k, v in vals.items() if v is not None}]
+            line = pick(can, self.history, self.rnd)
         if line is None:
             return False
-        if self.player is not None:
-            self.player.play(self.bank.path(line), volume)
+        path, ms = line.get('path') or (self.bank.path(line) if self.bank is not None else None), line.get('ms') or 2500
+        if line.get('parts') and self.bank is not None:
+            made = compose(self.bank, line, vals)
+            if made is None:                                 # (its number can't be said now: another line of it)
+                if item.get('line') is not None or item.get('rest'):
+                    return False
+                rest = [x for x in self.bank.by_event.get(item['event']) or () if not x.get('parts')]
+                line = pick(rest, self.history, self.rnd)
+                if line is None:
+                    return False
+                path, ms = self.bank.path(line), line.get('ms') or 2500
+            else:
+                path, ms = made
+        if self.player is not None and path:
+            self.player.play(path, volume)
         if self.history is not None:
             self.history.heard(line['id'])
         self.now_line = {'line': line, 'event': item['event'], 'prio': item['prio'], 'at': now,
-                         'until': now + max(0.8, (line.get('ms') or 2500) / 1000.0) + 0.15, 'voice': line.get('v')}
+                         'until': now + max(0.8, ms / 1000.0) + 0.15, 'voice': line.get('v')}
         self.last_said[item['event']] = now
         exp = (line.get('ms') or 2500) / 1000.0 + 5.0
         if item['event'] != 'scene':                     # (something else said: the chat is over)
             self.pending = [p for p in self.pending if p['event'] != 'scene']
         if item.get('rest'):                             # (the chat's next line, straight after)
-            self.push('scene', now, prio=item['prio'], chain=True, exp=exp, line=item['rest'][0], rest=item['rest'][1:])
+            ev_next = item.get('rest_event') or 'scene'
+            self.push(ev_next, now, prio=item['prio'], chain=True, exp=exp + 4.0, line=item['rest'][0],
+                      rest=item['rest'][1:], rest_event=ev_next)
+            return True
+        if item['event'] == 'reporter':                  # (the reporter on the stage handed back: a word from the booth)
+            if self.rnd.random() < 0.85:
+                self.push('reporter_thanks', now, prio=item['prio'], chain=True, exp=exp)
             return True
         if item['event'] == 'scene':                     # (its last line: the other one laughs, now and then)
             if self.rnd.random() < SCENE_LAUGH_P:
@@ -849,8 +981,9 @@ class Booth:
             return False
         if not name.isascii():                           # (ナナミ: no word boundaries in Japanese)
             return name in t
-        # the stem, so a name that changes its ending still counts (Polish "Zofio?" for ZOFIA)
-        return re.search(r'\b%s\w*' % re.escape(name[:-1]), t, re.I) is not None
+        # the stem, so a name that changes its ending still counts; and what they call her (Polish "Zosiu?" for ZOFIA)
+        stems = (name[:-1],) + CALLED.get(name.upper(), ())
+        return any(re.search(r'\b%s\w*' % re.escape(s), t, re.I) for s in stems)
 
     def _next(self, now):
         self.pending = [p for p in self.pending if p['exp'] > now]
@@ -901,6 +1034,10 @@ class Booth:
     # ---- what WATCH shows
     def look(self, view, now):
         """view: Booth.view_of()'s, this tick. Turns it into events waiting to be said."""
+        t = self.today()
+        c = self.spotter.cars.get(self.spotter.fol_id) or {}
+        self.vals = {'CLOCK': (t.tm_hour, t.tm_min), 'TIME': (view.get('leader') or {}).get('ms'),
+                     'GAP': (c.get('last_split') or {}).get('gap')}
         if not self.welcomed:
             self.welcomed = True
             global _welcomed_at
@@ -913,7 +1050,8 @@ class Booth:
                 if season and (self.bank is None or self.bank.has('welcome_' + season)) and \
                         self.rnd.random() < SEASON_WELCOME_P:
                     ev = 'welcome_' + season             # ("Merry Christmas, everybody, and welcome...")
-                elif (self.bank is None or self.bank.has(ev + '_named')) and self.rnd.random() < NAMED_P:
+                elif (self.bank is None or self.bank.has(ev + '_named')) and \
+                        (self.named or self.rnd.random() < NAMED_P):     # (the titles' strip shows their names)
                     ev += '_named'                       # ("I'm Davis, and alongside me is Sonia")
                 self.push(ev, now)
             self.road = road_of(view.get('ch'))[0]
@@ -934,6 +1072,9 @@ class Booth:
         for ev in self.spotter.look(view.get('car'), now):
             if ev == 'switch_car' and self.rnd.random() > 0.6:
                 continue
+            if view.get('tv'):                           # (TV: a moment worth its replay, tvshow.director)
+                from .tvshow import director
+                director.note(ev, car.get('id'), car.get('ms'), now)
             self._scream(ev, now)                        # ("OHHHH NO!", then the call)
             # their own name, recorded: "Let's join Németh Roland" in place of the line for anyone
             kind, chance = NAME_FOR.get(ev, (None, 0))
@@ -941,15 +1082,25 @@ class Booth:
             if own is not None and self.rnd.random() < chance:
                 self.push('name_' + kind, now, prio=PRIO[ev], line=own)
                 continue
+            fin_vals = {'TIME': car.get('fin_ms')} if ev.startswith('finish_') and car.get('fin_ms') else None
+            if fin_vals and self.rnd.random() < TIME_SAID_P:   # (their time said: "They stop the clock at 3:21.456")
+                self.push('finish_time' if self.rnd.random() < 0.65 else 'colour_finish_time', now + 0.002,
+                          prio=PRIO['finish_mid'] - 1, chain=True, exp=EXPIRE['finish'] + 6.0, vals=fin_vals)
             if ev.startswith('finish_') and self.bank is not None and self.rnd.random() < NAME_FINISH:
                 own = self.bank.name_line(car.get('sid'), car.get('name'), 'finish')
                 if own is not None:                       # ("Here comes X to the finish!", then where it puts them)
                     self.push('name_finish', now, line=own, exp=EXPIRE['finish'])
-                    self.push(ev, now + 0.001, chain=True, exp=EXPIRE['finish'] + 4.0)
+                    self.push(ev, now + 0.001, chain=True, exp=EXPIRE['finish'] + 4.0, vals=fin_vals)
                     continue
-            self.push(ev, now)
+            self.push(ev, now, vals=fin_vals)
             if ev.startswith('split_'):
                 c = self.spotter.cars.get(self.spotter.fol_id) or {}
+                gap = (c.get('last_split') or {}).get('gap')
+                if gap is not None and self.rnd.random() < TIME_SAID_P:     # ("Two point three seconds down here")
+                    self.push(('split_time_up' if gap < 0 else 'split_time_down') if self.rnd.random() < 0.6 else
+                              ('colour_split_up' if gap < 0 else 'colour_split_down'), now + 0.001,
+                              prio=PRIO[ev] - 1, chain=True, exp=8.0, vals={'GAP': gap})
+                    continue
                 pe = pace_event((c.get('last_split') or {}).get('place'))
                 if pe and self.rnd.random() < 0.5:
                     self.push(pe, now + 0.001, prio=PRIO[ev] - 1, chain=True, exp=8.0)
@@ -966,6 +1117,9 @@ class Booth:
                 self.push('name_top', now, prio=PRIO['studio_top'], line=own)
             elif self.rnd.random() < 0.8:
                 self.push('studio_' + page, now)
+            if page == 'top' and self.vals.get('TIME') and self.rnd.random() < TIME_SAID_P:   # ("The time to beat: ...")
+                self.push('leader_time' if self.rnd.random() < 0.5 else 'colour_leader_time', now + 0.001,
+                          prio=PRIO['studio_top'], chain=True, exp=12.0)
         self.studio_page = page
         shot = view.get('shot')
         if shot != self.shot and shot and view.get('car'):
@@ -978,6 +1132,9 @@ class Booth:
             self.quiet_s = self.rnd.uniform(*QUIET_S)
             car = view.get('car')
             if not (car and car.get('pre')) and self._chat(view, now):
+                return
+            if self.rnd.random() < CLOCK_P and now - self.last_said.get('clock_now', -1e9) > 900.0:
+                self.push('clock_now' if self.rnd.random() < 0.6 else 'colour_clock_now', now, prio=1)
                 return
             if car and not car.get('pre') and not car.get('standing'):
                 cid = car_id(car.get('car')) or car_id((view.get('ch') or {}).get('carId'))
@@ -1048,8 +1205,10 @@ class Booth:
                 self.rnd.random() >= chance:
             return False
         ctx = self.when(view, now)
+        known = {k for k, v in self.vals.items() if v is not None}
         fit = [s for s in self.bank.scenes.values() if s['when'] in ctx and s['lines'] and
                (not s.get('after') or self.heard_scene(s['after'])) and
+               all(slots_of(x) <= known for x in s['lines']) and      # (a chat saying a time: only with it known)
                not (self.replay and any(LIVE_WORD.search(x.get('t') or '') for x in s['lines']))]
         if not fit:
             return False
@@ -1073,7 +1232,7 @@ def view_of(w, now):
     board = [e for e in ((w.held() or {}).get('board') or {}).get('entries') or () if e.get('totalMs') is not None]
     if board:                                            # (the day's #1: the studio names them)
         top = min(board, key=lambda e: e['totalMs'])
-        view['leader'] = {'sid': str(top.get('steamId') or ''), 'name': top.get('name') or ''}
+        view['leader'] = {'sid': str(top.get('steamId') or ''), 'name': top.get('name') or '', 'ms': top['totalMs']}
     mv = ig_tv.notice(a) if view['tv'] else None
     if mv:
         view['move'] = mv.get('to')
@@ -1308,7 +1467,13 @@ def tick(ig, now=None):
     o = opts(getattr(a, 's', {}))
     b = _booth
     on = (o['on'] and w is not None and w.on and not w.copilot() and not ig._in_menus() and _stage_up(a))
+    from .tvshow import show
     if not on:
+        watching = o['on'] and w is not None and w.on and not w.copilot() and not ig._in_menus()
+        if watching:                                     # (WATCH on, its stage not up yet: the stand-by card)
+            show.tick(a, (w.kind, w.slot, getattr(w, 'since', None)), False, b, o['music'], False, now)
+        elif b is None or b.session != 'signoff':
+            show.tick(a, None, False, b, o['music'], False, now)
         if b is not None and b.session == 'signoff':     # (their goodbye, and hers, to its end)
             b.step(now, o['volume'])
             if b.pending or b.speaking(now):
@@ -1321,6 +1486,8 @@ def tick(ig, now=None):
             b.reset('signoff')
             b.push('signoff', now, exp=3.0)
             b.step(now, o['volume'])
+            if o['music']:                               # (the closing music under their goodbye)
+                show.music.play('outro', 30, fade_s=1.0)
             return
         if b is not None and (b.session is not None or b.speaking(now)):
             b.stop()
@@ -1337,18 +1504,38 @@ def tick(ig, now=None):
         started = b.started
         b.stop()
         b.reset(session)
+        from .tvshow import director                     # (another stage: its own replays, its own runs)
+        director.stop(None)
+        director.runs.clear()
         b.started = now if fresh else started
     b.banter = o['banter']
+    r = getattr(w, 'replay', None)
+    view = view_of(w, now)
+    # the show: nothing said while the stage loads, nor over the titles (tvshow.py); a REPLAY opened is its own
+    show.tick(a, session, True, b, o['music'] and r is None, view.get('car') is None, now)
+    if show.quiet() and r is None:
+        if b.speaking(now) or b.pending:
+            b.stop()
+        return
     from . import broadcastfeed
     if broadcastfeed.talking(now):                       # (the stream overlay's own voice: it goes first)
         if b.speaking(now):
             b.stop()
         return
-    r = getattr(w, 'replay', None)
+    from .tvshow import director
+    if getattr(w, 'tv', False):                          # (TV's replays: a moment again, slowed down; a run looked back at)
+        director.tick(w, b, now)
+        r = getattr(w, 'replay', None)
+        from .tvshow import reporter                     # (the reporter on the stage; the drivers' poll)
+        reporter.tick(a, w, b, now)
+    if r is not None and getattr(r, 'tv_clip', False):   # (a TV replay on: its own lines, said as it plays)
+        b.replay = True
+        b.step(now, o['volume'])
+        return
     b.replay = r is not None
     if r is not None and not _replay_plays(b, r, now):
         return
-    b.look(view_of(w, now), now)
+    b.look(view, now)
     b.step(now, o['volume'])
     if b.history is not None:
         b.history.save()

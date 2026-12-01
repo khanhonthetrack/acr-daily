@@ -8,7 +8,7 @@ L: Och, ja bym się napił kawy. Latte, poproszę.
 C: Ha! Daj dwie. Dobra, jedziemy dalej.
 
 ## scene extra_shot | slow
-L: Wygląda, jakby dopiero wstali z łóżka, Zofio.
+L: Wygląda, jakby dopiero wstali z łóżka, Zosiu.
 C: Niech ktoś im zaniesie kawę.
 L: Dużą. Mocną.
 C: Podwójne espresso, Marku. A potem oglądamy.
@@ -20,7 +20,7 @@ C: Chleb, ser, wszystko, co trzeba.
 L: Teraz jestem głodny. Lepiej patrzmy na zegar.
 
 ## scene sightseeing | slow
-L: Zofio, chyba zwiedzają.
+L: Zosiu, chyba zwiedzają.
 C: Podziwiają widoki, Marku. Trudno ich winić.
 L: Myślisz, że zatrzymali się na zdjęcia?
 C: Jeszcze nie. Daj im zakręt albo dwa.
@@ -35,10 +35,10 @@ C: Czysty dowiezie cię do mety, Marku. Szybki dowiezie cię do klasyfikacji.
 C: Grają bezpiecznie, Marku.
 L: Bezpieczeństwo przede wszystkim. Prędkość... trochę później.
 C: Dużo później, jak widać.
-L: Zofio! Ostro. Sprawiedliwie, ale ostro.
+L: Zosiu! Ostro. Sprawiedliwie, ale ostro.
 
 ## scene grandma | slow
-L: Moja babcia byłaby dumna z tego tempa, Zofio.
+L: Moja babcia byłaby dumna z tego tempa, Zosiu.
 C: Twoja babcia jeździ szybko?
 L: Szczerze mówiąc, jest przerażająca.
 C: To chyba nie jest komplement, Marku.
@@ -50,7 +50,7 @@ C: Jak my wszyscy, Marku.
 L: Niektórzy więcej niż raz.
 
 ## scene lullaby | slow
-L: Gdyby ten przejazd miał ścieżkę dźwiękową, Zofio, jaka by to była?
+L: Gdyby ten przejazd miał ścieżkę dźwiękową, Zosiu, jaka by to była?
 C: Coś łagodnego. Kołysanka?
 L: Ha! Niech cię nie usłyszą.
 C: Są zbyt zajęci, żeby słuchać. Mam nadzieję.
@@ -62,7 +62,7 @@ C: Nie, Marku.
 L: To jestem po stronie kierowcy.
 
 ## scene scenic_route | slow
-L: Wybrali trasę widokową, Zofio.
+L: Wybrali trasę widokową, Zosiu.
 C: Jest tylko jedna trasa, Marku.
 L: No to jadą nią widokowo.
 C: Można to tak ująć.
@@ -80,7 +80,7 @@ L: Ja też. Prawie spadłem.
 C: Spokojnie. Ktoś z nas musi zachować profesjonalizm.
 
 ## scene tell_your_friends | fast
-L: Zofio, to jest naprawdę szybkie.
+L: Zosiu, to jest naprawdę szybkie.
 C: To taki przejazd, o którym opowiadasz znajomym.
 L: Piszę do nich od razu.
 C: Marku, odłóż telefon.
@@ -92,12 +92,12 @@ C: I?
 L: Porozmawiajmy o czymś innym.
 
 ## scene breathe | fast
-L: Serce mi wali, Zofio.
+L: Serce mi wali, Zosiu.
 C: Oddychaj, Marku. Wdech, wydech.
 L: Nie mogę oddychać. Jadą za szybko!
 
 ## scene rocket | fast
-L: To auto to rakieta, Zofio.
+L: To auto to rakieta, Zosiu.
 C: Z bardzo odważnym kierowcą.
 L: Houston, mamy szybki czas.
 C: Nie zapeszaj, Marku.
@@ -110,7 +110,7 @@ L: Trochę przez jedno i drugie.
 
 # ---- po wypadnięciu
 ## scene the_trees_win | crash
-L: Mam nadzieję, że to auto jest ubezpieczone, Zofio.
+L: Mam nadzieję, że to auto jest ubezpieczone, Zosiu.
 C: Mam nadzieję, że drzewa są, Marku.
 L: Drzewa zawsze wygrywają.
 C: Za każdym razem.
@@ -122,18 +122,18 @@ C: Ciastka i bardzo duży młotek.
 L: I dużo taśmy.
 
 ## scene tape | crash
-L: Myślisz, że trochę taśmy to naprawi, Zofio?
+L: Myślisz, że trochę taśmy to naprawi, Zosiu?
 C: Marku, taśma w rajdach naprawia wszystko.
 L: Wszystko?
 C: Prawie. Taśma i optymizm.
 
 ## scene not_on_air | crash
-L: Co twoim zdaniem pilot powiedział po czymś takim, Zofio?
+L: Co twoim zdaniem pilot powiedział po czymś takim, Zosiu?
 C: Nic, co można powtórzyć na antenie, Marku.
 L: Słusznie. Bardzo słusznie.
 
 ## scene three_times | crash
-L: Zofio, zdarzyło ci się kiedyś coś takiego?
+L: Zosiu, zdarzyło ci się kiedyś coś takiego?
 C: Raz. No, może trzy razy.
 L: Tylko trzy?
 C: Trzy, które ktoś nagrał, Marku.
@@ -141,18 +141,18 @@ C: Trzy, które ktoś nagrał, Marku.
 ## scene character | crash
 L: Żegnaj, piękny lakierze.
 C: To był piękny lakier, Marku.
-L: Rysy to charakter, Zofio.
+L: Rysy to charakter, Zosiu.
 C: To to auto ma teraz bardzo dużo charakteru.
 
 ## scene deep_breath | crash
 C: Głęboki oddech, wszyscy w tym aucie.
 L: I wszyscy w tej kabinie.
 C: Mów za siebie, Marku. Ja jestem zupełnie spokojna.
-L: Wylałaś herbatę, Zofio.
+L: Wylałaś herbatę, Zosiu.
 
 # ---- pogoda
 ## scene snowman | snow
-L: Zofio, bałwan po programie?
+L: Zosiu, bałwan po programie?
 C: Tylko jeśli dostanie kask.
 L: Umowa stoi. I małą kierownicę.
 C: Jesteś uroczy, Marku.
@@ -164,13 +164,13 @@ C: Oczywiście, Marku.
 L: Wpiszę to w koszty.
 
 ## scene studded_sneakers | snow
-L: Jak oni się z tym trzymają drogi, Zofio?
+L: Jak oni się z tym trzymają drogi, Zosiu?
 C: Opony z kolcami, Marku. Małe metalowe szpilki.
 L: Mogę takie mieć w trampkach?
 C: Proszę, nie.
 
 ## scene soggy_sandwich | rain
-L: Cieszę się, że siedzimy w środku, Zofio.
+L: Cieszę się, że siedzimy w środku, Zosiu.
 C: Pomyśl o sędziach na zewnątrz z parasolami.
 L: I ich rozmokłych kanapkach.
 C: Nie ma nic gorszego niż rozmokła kanapka, Marku.
@@ -181,13 +181,13 @@ L: Jak mój mózg, żeby nadążyć za tym odcinkiem.
 C: Twój mózg ma się dobrze, Marku. Ogólnie rzecz biorąc.
 
 ## scene paris_rain | rain
-L: Deszcz! Zofio, czujesz się jak w Warszawie w listopadzie.
+L: Deszcz! Zosiu, czujesz się jak w Warszawie w listopadzie.
 C: Bardzo śmieszne, Marku.
 L: Herbatka do tego?
 C: Właściwie... tak, dziękuję.
 
 ## scene fog_summer | fog
-L: Ledwo widzę auto w tej mgle, Zofio.
+L: Ledwo widzę auto w tej mgle, Zosiu.
 C: Wyobraź sobie, że jesteś kierowcą.
 L: Zatrzymałbym się i poczekał do lata.
 C: Dlatego siedzisz tutaj, Marku.
@@ -200,7 +200,7 @@ L: Auta rajdowe są straszniejsze.
 
 # ---- pora dnia
 ## scene you_snore | night
-L: Kończymy dziś późno, Zofio.
+L: Kończymy dziś późno, Zosiu.
 C: Jestem całkiem rozbudzona, Marku. Rajd tak działa.
 L: Ja zdrzemnąłem się w południe.
 C: Wiem. Chrapiesz.
@@ -212,32 +212,32 @@ C: Film, w którym bohater jedzie bardzo szybko w ciemności.
 L: Mój ulubiony gatunek.
 
 ## scene three_breakfasts | morning
-L: Poranny odcinek, Zofio. Jadłaś śniadanie?
+L: Poranny odcinek, Zosiu. Jadłaś śniadanie?
 C: Tost i herbatę, Marku.
 L: Ja jajecznicę. I obwarzanka. I drożdżówkę.
 C: To trzy śniadania, Marku.
 
 ## scene apero | evening
-L: Zofio, już prawie pora na kolację.
+L: Zosiu, już prawie pora na kolację.
 C: Po programie, Marku.
 L: Kilka pierogów?
 C: Po programie.
 
 # ---- miejsce
 ## scene cinnamon_buns | sweden
-L: Szwecja, Zofio. Próbowałaś bułeczek cynamonowych?
+L: Szwecja, Zosiu. Próbowałaś bułeczek cynamonowych?
 C: O wiele za dużo, Marku. O wiele za dużo.
 L: Istnieje coś takiego jak za dużo?
 C: Właściwie nie.
 
 ## scene sheep | wales
-L: Zofio, jak myślisz, ile owiec ogląda ten odcinek?
+L: Zosiu, jak myślisz, ile owiec ogląda ten odcinek?
 C: W Walii? Tysiące, Marku.
 L: Klaszczą?
 C: Głównie przeżuwają.
 
 ## scene casino | montecarlo
-L: Monte Carlo, Zofio! Krótka wizyta w kasynie po programie?
+L: Monte Carlo, Zosiu! Krótka wizyta w kasynie po programie?
 C: Wolę obstawiać rajd.
 L: Na kogo byś postawiła?
 C: Na tego, kto wybrał dobre opony, Marku.
@@ -248,13 +248,13 @@ L: Myślisz, że by nam pożyczył?
 C: Tobie? Absolutnie nie.
 
 ## scene gyros | greece
-L: Grecja, Zofio. Pomyśl o jedzeniu.
+L: Grecja, Zosiu. Pomyśl o jedzeniu.
 C: Ryba z grilla, oliwki, sałatka nad morzem.
 L: I wielki talerz gyrosa.
 C: Marku, ty zawsze wracasz do jedzenia.
 
 ## scene wine_later | alsace
-L: Alzacja, Zofio. Słynie z wina.
+L: Alzacja, Zosiu. Słynie z wina.
 C: Nie dla kierowców. Nie przed wieczorem.
 L: Oczywiście. Na razie woda.
 C: Bardzo rozsądnie, Marku.
@@ -266,19 +266,19 @@ C: Babka kugelhopf.
 L: Przestańmy, jestem głodny.
 
 ## scene sights | london
-L: Rajd w Londynie, Zofio! Kto by pomyślał?
+L: Rajd w Londynie, Zosiu! Kto by pomyślał?
 C: Ciekawe, czy kierowcy odhaczają zabytki.
 L: Big Ben, Tamiza, żywopłot.
 C: Mam nadzieję, że nie żywopłot, Marku.
 
 ## scene custard_tarts | portugal
-L: Portugalia, Zofio. Próbowałaś pastéis de nata?
+L: Portugalia, Zosiu. Próbowałaś pastéis de nata?
 C: Oczywiście. Pyszne.
 L: Mógłbym zjeść tuzin.
 C: Potem musiałbyś je spalić na odcinku, Marku.
 
 ## scene giraffe | kenya
-L: Kenia, Zofio. Myślisz, że zobaczymy żyrafę?
+L: Kenia, Zosiu. Myślisz, że zobaczymy żyrafę?
 C: Może. Są wysokie. Zobaczą nas pierwsze.
 L: Wyobraź sobie żyrafę oglądającą rajd.
 C: Miałaby najlepsze miejsce.
@@ -301,20 +301,20 @@ C: W tej kolejności?
 L: Najpierw rajd. Potem makaron. Potem znowu rajd.
 
 ## scene maroilles | thierache
-L: Północ Francji, Zofio. Piękna wieś.
+L: Północ Francji, Zosiu. Piękna wieś.
 C: I ser maroilles, Marku.
 L: Gdziekolwiek jesteśmy, ty mówisz o jedzeniu.
 C: Tak właśnie wybieram, dokąd pojechać, Marku.
 
 # ---- auto
 ## scene monsters | groupb
-L: Grupa B, Zofio. Te auta były szalone.
+L: Grupa B, Zosiu. Te auta były szalone.
 C: Potwory, Marku. Prawdziwe potwory.
 L: Pojechałabyś którymś?
 C: Raz. Bardzo ostrożnie. Z szeroko otwartymi oczami.
 
 ## scene go_kart | rally4
-L: Małe auto, wielkie serce, Zofio.
+L: Małe auto, wielkie serce, Zosiu.
 C: Te maluchy dają tyle frajdy.
 L: To gokart z drzwiami.
 C: To właściwie idealny opis.

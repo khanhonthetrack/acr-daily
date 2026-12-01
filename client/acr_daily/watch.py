@@ -36,7 +36,7 @@ AUTO_DRIVER_S = 40.0              # AUTO driver: another driver at most this oft
 # the spectator menu's lines (Up / Down between them, Left / Right change them, Select / Back close it)
 MENU = ('driver', 'camera', 'auto_driver', 'graphics', 'splits', 'commentary')
 # the commentators (commentator.py): voice and words, voice only, off (SETTINGS > Commentary keeps the same)
-COMMENTARY = ('on', 'voice', 'off')
+COMMENTARY = ('on', 'off')
 REPLAY_MENU = ('play', 'speed', 'camera', 'graphics', 'splits')   # (a REPLAY watched: replayplay.py)
 
 
@@ -81,6 +81,7 @@ class Watch:
         self.target, self.cam, self.since, self._lost_at = None, 0, time.monotonic(), None
         self.on_stage = False
         self.menu, self.shot = None, None
+        self.replay = None                    # (a TV replay left from the stage before: not on this one)
         self.tv = False                       # (TV's: ig_tv.py, set by ig_watch.start)
         if self.copilot():                    # (COPILOT's co-driver: in the car, beside the driver, as the real one)
             self.cam = CAMS.index('seat')     # (the passenger seat: next to the driver, not between the headrests)
@@ -97,7 +98,8 @@ class Watch:
     def want_ids(self):
         """The Steam ids WATCH asks the relay for from any room (livelink.set_want): everyone on the watched event's
         live list as the server has it (driving, and just finished: standing a minute), and the driver picked."""
-        if not self.on or getattr(self, 'replay', None) is not None:
+        r = getattr(self, 'replay', None)
+        if not self.on or (r is not None and not getattr(r, 'tv_clip', False)):   # (TV's replay: the stage goes on)
             return set()
         out = {str(x['steamId']) for x in (self.held().get('live') or ())
                if isinstance(x, dict) and x.get('steamId')}
@@ -505,7 +507,7 @@ class Watch:
                 s = getattr(self.app, 's', None)
                 if isinstance(s, dict):
                     c = s.setdefault('commentary', {})
-                    c['on'], c['text'] = now != 'off', now == 'on'
+                    c['on'] = now != 'off'
                     if hasattr(self.app, 'save_settings'):
                         self.app.save_settings()
         else:
@@ -513,10 +515,10 @@ class Watch:
         return True
 
     def commentary_mode(self):
-        """The commentators as the spectator menu says them: 'on' (voice and words), 'voice' or 'off'."""
+        """The commentators as the spectator menu says them: 'on' or 'off' (no words on screen any more: the user,
+        1 Dec 2026)."""
         from .commentator import opts
-        o = opts(getattr(self.app, 's', {}))
-        return 'off' if not o['on'] else 'on' if o['text'] else 'voice'
+        return 'on' if opts(getattr(self.app, 's', {}))['on'] else 'off'
 
     def menu_lines(self):
         """The spectator menu's lines: a REPLAY's (play / pause, its speed) or WATCH's."""

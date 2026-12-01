@@ -1200,6 +1200,12 @@ def overlay(ig):
         _tell_screen(a, w, screen_car(w, fol, now, entries))
     else:
         _tell_screen(a, w, None)                  # (the studio's page, below, when it shows)
+    from . import commentator, tvshow
+    kit = {'box': box, 'col': col, 'row': row, 'sp': sp, 'size': size, 'stack': stack, 'txt': txt, 'img': img,
+           'NAVY': NAVY, 'RED': RED, 'WHITE': WHITE, 'SOFT': SOFT, 'stage_name': stage_name}
+    whole = tvshow.screen(w, w.ch(), commentator._booth, now, kit)   # (the stage loading: stand-by; the titles)
+    if whole is not None and getattr(w, 'replay', None) is None:
+        return whole
     if move is not None:                          # (TV moving to the other daily: over everything, whatever the graphics)
         return col(sp(fill=1), row(sp(fill=1), move, sp(fill=1)), sp(fill=1))
     if g == 'off':
@@ -1214,7 +1220,8 @@ def overlay(ig):
                 _splits_panel(w, fol, now, entries[0].get('name') if entries else '', codes)
                 if full and w.splits else None,
                 sp(h=12) if pop else None, pop, al='r')
-    top = row(left, sp(fill=1), right)
+    bug, wipe = tvshow.replay_bug(w, now, kit)      # (TV's replay: the REPLAY bug, the wipe in and out)
+    top = row(left, sp(fill=1), bug, sp(fill=1), right) if bug else row(left, sp(fill=1), right)
     # bottom left: the spectator menu when open (the user, 21 Nov 2026: "bottom left with a X to close"), and the
     # ACR DAILY mark, as a TV channel's in its corner
     mark = row(size(box(None, bg=RED), w=6, h=40, sk=-18, va='c'), sp(10),
@@ -1227,11 +1234,13 @@ def overlay(ig):
     # 2026: "is it possible to switch to another driver directly from the live view?"). Not for a COPILOT's co-driver
     # (his keys are the notes'); the spectator menu says its own when open.
     hint = None
-    if menu is None and not w.copilot():
+    if menu is None and not w.copilot() and bug is None:
         hint = txt(_('LEFT / RIGHT: replay 10 s  ·  ENTER: menu') if getattr(w, 'replay', None) is not None else
                    _('LEFT / RIGHT: driver  ·  UP / DOWN: camera  ·  ENTER: menu'), 12, 'semi', SOFT, pad=[0, 6, 0, 0])
-    cap = _caption(a, now) if menu is None else None     # (the commentators' words: not over the spectator menu)
-    corner = col(menu, sp(h=14) if menu else None, cap, sp(h=12) if cap else None, mark, hint, va='b')
+    # (no words of the commentators on screen: the user, 1 Dec 2026: "you don't need to write transcripts of what
+    # commentators say. It's annoying")
+    hosts = tvshow.strip(commentator._booth, now, kit) if menu is None else None   # (the welcome: who the two are)
+    corner = col(menu, sp(h=14) if menu else None, hosts, sp(h=14) if hosts else None, mark, hint, va='b')
     if fol is not None:
         dash = w and fol.dash_at(now)
         car_id = (w.ch() or {}).get('carId')
@@ -1254,7 +1263,10 @@ def overlay(ig):
                        bg=NAVY, a=NA, p=[22, 14, 22, 14], va='b')
         # (in the middle of the screen, the corner beside it not pushing it over)
         bottom = stack(row(corner, sp(fill=1), va='b', al='f'), row(sp(fill=1), wait_box, sp(fill=1), va='b', al='f'))
-    return col(top, sp(fill=1), bottom)
+    whole = col(top, sp(fill=1), tvshow.middle(a, w, now, kit), bottom)
+    if wipe is not None:
+        return stack(dict(whole, al='f', va='f'), dict(wipe, al='f', va='f'))
+    return whole
 
 def start(ig, kind, slot, prefer=None, tv=False):
     """WATCH on a daily / a time trial: its stage set up in the game, the game on to the Service Park; at the start line

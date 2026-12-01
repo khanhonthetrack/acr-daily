@@ -311,6 +311,29 @@ def names_lines(lang):
     return out
 
 
+SLOT = re.compile(r'\{(TIME|GAP|CLOCK)\}')     # a number said in the line (numbers.py's clips, put in while watching)
+
+
+def pieces(x):
+    """A line with a number in it ("They stop the clock at {TIME}."): its words around the number, each recorded on its
+    own -> [piece line or {'slot': 'TIME'}]; a piece with no word in it (".", "!") is left out. None: no number."""
+    if not SLOT.search(x['t']):
+        return None
+    out, at = [], 0
+    for m in SLOT.finditer(x['t']):
+        out.append(x['t'][at:m.start()])
+        out.append({'slot': m.group(1)})
+        at = m.end()
+    out.append(x['t'][at:])
+    parts = []
+    for p in out:
+        if isinstance(p, dict):
+            parts.append(p)
+        elif re.search(r'\w', p):
+            parts.append(dict(x, t=p.strip(' ,;:'), piece=True))
+    return parts
+
+
 def file_of(x, voices):
     if x.get('sid'):
         return 'names/%s-%s-%s.mp3' % (x['sid'], x['kind'], line_id(x, voices))
@@ -327,6 +350,31 @@ def write_bank(lang, lines, voices):
     folder = out_folder(lang)
     keep, names = [], {}
     for x in lines:
+        if x.get('piece'):
+            continue
+        parts = pieces(x)
+        if parts is not None:                      # (a line with a number: its pieces, the number's slot between)
+            got = []
+            for p in parts:
+                if 'slot' in p:
+                    got.append(p)
+                    continue
+                pf = file_of(p, voices)
+                if not os.path.exists(os.path.join(folder, pf)):
+                    got = None
+                    break
+                with open(os.path.join(folder, pf), 'rb') as fh:
+                    got.append({'f': pf, 'ms': mp3_ms(fh.read())})
+            if not got or not any('f' in p for p in got):
+                continue
+            y = {'id': line_id(x, voices), 'e': x['e'], 'v': x['v'], 't': shown(x['t']),
+                 'f': next(p['f'] for p in got if 'f' in p), 'ms': sum(p.get('ms', 0) for p in got), 'parts': got}
+            if x.get('sc'):
+                y.update(sc=x['sc'], n=x['n'], when=x['when'])
+                if x.get('after'):
+                    y['after'] = x['after']
+            keep.append(y)
+            continue
         f = file_of(x, voices)
         p = os.path.join(folder, f)
         if not os.path.exists(p):
@@ -350,7 +398,8 @@ def write_bank(lang, lines, voices):
     with open(os.path.join(folder, 'bank.json'), 'w', encoding='utf-8') as f:
         json.dump(bank, f, ensure_ascii=False, indent=0, separators=(',', ':'))
     # files of lines no longer in the bank: gone
-    wanted = {x['f'] for x in keep} | {x['f'] for d in names.values() for x in d['lines'].values()}
+    wanted = {x['f'] for x in keep} | {x['f'] for d in names.values() for x in d['lines'].values()} | \
+        {p['f'] for x in keep for p in x.get('parts') or () if 'f' in p}
     for sub in ('', 'names'):
         d = os.path.join(folder, sub)
         for name in os.listdir(d) if os.path.isdir(d) else ():
@@ -432,10 +481,14 @@ def main():
         return
 
     lines += names_lines(a.lang)
+    # (a line with a number in it: its pieces are what is recorded)
+    lines += [p for x in lines for p in (pieces(x) or ()) if 'slot' not in p]
     folder = out_folder(a.lang)
     os.makedirs(os.path.join(folder, 'names'), exist_ok=True)
     todo = []
     for x in lines:
+        if not x.get('piece') and SLOT.search(x['t']):   # (its pieces are recorded instead)
+            continue
         f = file_of(x, voices)
         if not os.path.exists(os.path.join(folder, f)):
             v = voices[x['v']]

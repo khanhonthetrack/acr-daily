@@ -527,6 +527,16 @@ class InGameApp:
                 self.run(fn)                      # (a question it asks: in the game too)
         elif kind == 'cancel':
             self.dialog = None
+        elif kind == 'quiz':                      # the questionnaire after a run (questionnaire.py)
+            from . import questionnaire
+            what, _sep2, n = arg.partition(':')
+            if what == 'pick' and n.isdigit():
+                questionnaire.pick(self.app, int(n))
+            elif what == 'send':                  # (its line came with the box left: text 'quiz.words')
+                from .app import ui
+                questionnaire.send(self.app, lambda fn, *x: ui(self.app.root, fn, *x))
+            elif what == 'close':
+                questionnaire.later(self.app)
         elif kind == 'card':                      # the card up, on the pages (card_bar): SEND, DRIVE, CLOSE
             card = self._card()
             if card is not None and arg in ('comment', 'drive', 'close'):
@@ -540,6 +550,10 @@ class InGameApp:
     def text(self, id_, words):
         if id_ == 'card.words':                   # (the card's comment box on the pages)
             self._card_words = words
+            return
+        if id_ == 'quiz.words':                   # (the questionnaire's line)
+            from . import questionnaire
+            questionnaire.typed(self.app, words)
             return
         if id_ == 'dialog.words':
             self._dialog_words = words
@@ -826,10 +840,20 @@ class InGameApp:
         """The card up (the comment on a run...) on the pages too: the game's own card is drawn under them, and the
         pages open by themselves back in the game's menus after a stage, so it was gone from sight there (the user,
         29 Nov 2026: "the comment box shouldn't disappear after the scene changes"). Its box and buttons work here."""
+        from . import questionnaire                       # (the questionnaire after a run: here only)
+        quiz = questionnaire.panel(self.app, {
+            'box': box, 'col': col, 'row': row, 'sp': sp, 'size': size, 'txt': txt, 'edit': edit, 'primary': primary,
+            'quiet': quiet, 'btn': btn, 'c': {'WHITE': WHITE, 'SOFT': SOFT, 'PANEL': PANEL, 'PANEL2': PANEL2, 'LINE2': LINE2,
+                                             'ACC': ACC, 'BG': BG, 'BAD': 'FF453A'}})
         card = self._card()
         s = card.snapshot() if card is not None else None
         if not s:
-            return None
+            return quiz
+        if quiz is not None:
+            return col(quiz, self._card_panel(s))
+        return self._card_panel(s)
+
+    def _card_panel(self, s):
         if s.get('id') != self._card_id:                  # (another card: its own words)
             self._card_id, self._card_words = s.get('id'), s.get('text') or ''
         title_c = s.get('title_c')

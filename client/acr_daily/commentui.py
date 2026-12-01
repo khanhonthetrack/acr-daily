@@ -308,8 +308,10 @@ class CommentUI:
         short: its name ('SS1'); title: the card's top line; show: False when the next-daily card shows it
         (app.py _offer_next)."""
         self.comment_offer = {'on': on, 'what': what, 'kind': kind, 'short': short}
-        if show:
-            self.open_comment(title=title)
+        # (no window over the game any more: the questionnaire waits on the menu's pages, the user, 1 Dec 2026:
+        # "remove the window where people write comments, so that they just write in the menu": questionnaire.py)
+        from . import questionnaire
+        questionnaire.offer(self, self.comment_offer, title)
 
     def _card_at(self):
         """Under the timer (where the next-daily card goes), or the screen's top left."""
@@ -322,31 +324,13 @@ class CommentUI:
         return 60, 60
 
     def open_comment(self, offer=None, title=None, drive=None, title_fg=WHITE):
-        """The card for the run offered: its box, SEND, DRIVE on the other daily (drive: (label, fn)), CLOSE."""
+        """The card for the run offered: its box, SEND, DRIVE on the other daily (drive: (label, fn)), CLOSE. Not any more
+        (questionnaire.py: on the menu's pages): None, and the card with DRIVE alone is shown instead (app._offer_next)."""
         o = offer or self.comment_offer
-        if not o or not self.s.get('token'):
-            return None
-        for card in (self.comment_card, getattr(self, 'next_card', None)):
-            if card is not None and card.alive:
-                card.close()
-        said = self._comment_said = self._comment_said or {}
-        try:
-            card = self.comment_card = CommentCard(
-                self.root, self._card_at(), title or _('%s · YOUR RUN') % o['short'], o['what'],
-                NOTE.get(o['kind'], NOTE['league']), said.get(o['on'], ''), lambda text: self._send_comment(o, text, card),
-                drive=drive, title_fg=title_fg, close_s=None)   # (up until SEND / CLOSE: the user, 28 Nov 2026)
-        except (tk.TclError, AttributeError, TypeError):
-            return None                      # (no window to put it on: the tests' bare apps)
-        if o['on'] not in said:              # what I sent before (another time, another PC)
-            def ask():
-                try:
-                    text = self.api.my_comments([o['on']]).get(o['on'])
-                except ApiError:
-                    return
-                if text:
-                    _c().ui(self.root, card.prefill, text)
-            threading.Thread(target=ask, daemon=True).start()
-        return card
+        if o is not None:
+            from . import questionnaire
+            questionnaire.offer(self, o, title)
+        return None
 
     def _send_comment(self, o, text, card):
         def go():

@@ -9,13 +9,13 @@ C: Było w niej bardzo dużo mleka, Marku.
 L: To wyjaśnia minę, którą zrobiłem. W każdym razie!
 
 ## scene cookies | any
-L: Zofio, podasz mi obwarzanka?
+L: Zosiu, podasz mi obwarzanka?
 C: Precla, Marku.
 L: Obwarzanka, i jest pyszny.
 C: Dobrze. Ale liczę.
 
 ## scene football | any
-L: Widziałaś wczoraj mecz, Zofio?
+L: Widziałaś wczoraj mecz, Zosiu?
 C: Tak, i nie chcę o tym rozmawiać.
 L: Aż tak źle?
 C: Gorzej. Wracajmy do rajdu.
@@ -27,7 +27,7 @@ C: Marku!
 L: Potraktuj to jako solidarność z sędziami trasy.
 
 ## scene too_loud | any
-L: Zofio, dobrze mnie słyszysz?
+L: Zosiu, dobrze mnie słyszysz?
 C: Doskonale, Marku. Nawet za dobrze.
 L: Przepraszam. Daję się ponieść.
 C: Zauważyliśmy.
@@ -36,10 +36,10 @@ C: Zauważyliśmy.
 C: Marku, czy to kanapka pod twoim biurkiem?
 L: To na wypadek awarii.
 C: Jaka awaria wymaga kanapki?
-L: Długi odcinek, Zofio. Bardzo długi odcinek.
+L: Długi odcinek, Zosiu. Bardzo długi odcinek.
 
 ## scene gravel_vacation | any
-L: Myślę w tym roku o rajdowych wakacjach, Zofio.
+L: Myślę w tym roku o rajdowych wakacjach, Zosiu.
 C: Rajdowe wakacje? Gdzie?
 L: Gdziekolwiek, byle był szuter.
 C: Bardzo romantyczne, Marku.
@@ -51,25 +51,25 @@ C: Co się stało?
 L: Możliwe, że zaciągnąłem ręczny na parkingu. Idźmy dalej!
 
 ## scene singing | any
-L: Zofio, śpiewałaś dziś rano na parkingu.
+L: Zosiu, śpiewałaś dziś rano na parkingu.
 C: Nieprawda.
 L: Prawda. Było bardzo ładnie.
 C: Nigdy więcej o tym nie rozmawiamy, Marku.
 
 ## scene handwriting | any
-L: Zofio, nie mogę odczytać twojego pisma.
+L: Zosiu, nie mogę odczytać twojego pisma.
 C: Tu jest napisane: najlepszy czas do tej pory.
 L: Wygląda jak lista zakupów.
 C: No cóż, jest na odwrocie listy zakupów.
 
 ## scene viewer_letter | any
-L: Dostaliśmy list od widza, Zofio.
+L: Dostaliśmy list od widza, Zosiu.
 C: Och, jak miło. Co pisze?
 L: Pisze: mniej gadania, więcej rajdu.
 C: Uczciwie. Wracamy do akcji!
 
 ## scene mom_watching | any
-L: Moja mama dziś ogląda, Zofio.
+L: Moja mama dziś ogląda, Zosiu.
 C: Dzień dobry, mamo Marka!
 L: Mówi, że jesteś jej ulubienicą.
 C: Ma bardzo dobry gust.
@@ -81,32 +81,32 @@ C: Jest bardzo... rzucająca się w oczy.
 L: Sędziowie widzą mnie z kosmosu. O to chodzi.
 
 ## scene second_lunch | any
-L: Zofio, co dziś na obiad?
+L: Zosiu, co dziś na obiad?
 C: Jedliśmy godzinę temu, Marku.
 L: Serio? To musiało być śniadanie.
 C: Zjadłeś dwa.
 
 ## scene five_am | any
-L: Wstałem dziś o piątej, żeby tu być, Zofio.
+L: Wstałem dziś o piątej, żeby tu być, Zosiu.
 C: O piątej? Czemu?
 L: Byłem zbyt podekscytowany, żeby spać.
 C: Biedny Marek.
 
 ## scene kettle | any
-L: Zofio, jak długo już jesteśmy na antenie?
+L: Zosiu, jak długo już jesteśmy na antenie?
 C: Na tyle długo, że potrzebuję kolejnej herbaty.
 L: Nastawię czajnik.
 C: Ty nie umiesz obsługiwać czajnika, Marku.
 
 ## scene accent | any
-L: Zofio, ładnie dziś na polu, co?
+L: Zosiu, ładnie dziś na polu, co?
 C: Na dworze, Marku. Na dworze.
 L: U nas w Krakowie jest na polu.
 C: No cóż, tu jesteś w mojej kabinie.
-L: Naszej kabinie, Zofio. Naszej kabinie.
+L: Naszej kabinie, Zosiu. Naszej kabinie.
 
 ## scene joke_school | any
-L: Zofio, czemu auto rajdowe wróciło do szkoły?
+L: Zosiu, czemu auto rajdowe wróciło do szkoły?
 C: No dawaj.
 L: Żeby nauczyć się czytać opis.
 C: To słabe, Marku. Naprawdę słabe.
@@ -124,7 +124,7 @@ C: Nadałeś imię roślinie?
 L: Uspokaja mnie na dużych odcinkach.
 
 ## scene warmup_music | any
-L: Zofio, czego słuchasz przed programem?
+L: Zosiu, czego słuchasz przed programem?
 C: Czegoś spokojnego. Zwykle klasyki.
 L: Ja słucham silników rajdowych. W kółko.
 C: No jasne.
@@ -136,7 +136,7 @@ C: To jest ekran, Marku.
 L: Bardzo jasny ekran.
 
 ## scene first_job | any
-L: Zofio, jaka była twoja pierwsza praca przy rajdach?
+L: Zosiu, jaka była twoja pierwsza praca przy rajdach?
 C: Trzymanie stopera na polu. W deszczu.
 L: Na polu! Widzisz? Nawet ty tak mówisz.
 C: Każdy gdzieś zaczyna, Marku.
@@ -148,7 +148,7 @@ C: Od kiedy?
 L: Odkąd moja jest pełna.
 
 ## scene my_cake | any
-L: Ktoś ma urodziny, Zofio? W kuchni stoi ciasto.
+L: Ktoś ma urodziny, Zosiu? W kuchni stoi ciasto.
 C: To moje ciasto, Marku.
 L: Masz urodziny?
 C: Nie. To po prostu moje ciasto. Ręce precz.
@@ -166,7 +166,7 @@ C: Mniej więcej długość odcinka.
 L: Szpanerka. Ja raz przejechałem autem obok siłowni.
 
 ## scene swap_places | any
-L: Zofio, gdybyśmy zamienili się z kierowcami, ile byśmy wytrzymali?
+L: Zosiu, gdybyśmy zamienili się z kierowcami, ile byśmy wytrzymali?
 C: Ja dojechałabym do pierwszego zakrętu.
 L: Ja do auta.
 C: To uczciwe, Marku.
@@ -175,7 +175,7 @@ C: To uczciwe, Marku.
 C: Zaczęłam używać opisu w domu, Marku.
 L: Na przykład?
 C: Korytarz, prawy trzy do kuchni, czajnik, nie tnij.
-L: Zofio, to genialne.
+L: Zosiu, to genialne.
 
 ## scene nose_print | any
 C: Marku, na ekranie jest ślad. Na samym środku.
@@ -184,12 +184,12 @@ C: Twój nos?
 L: Ostatni finisz był bardzo emocjonujący.
 
 ## scene back_to_you | any
-L: Oddaję ci głos, Zofio.
+L: Oddaję ci głos, Zosiu.
 C: Marku, to ty mówiłeś.
-L: Tak? To oddaję sobie. Dzięki, Zofio.
+L: Tak? To oddaję sobie. Dzięki, Zosiu.
 
 ## scene favorite_word | any
-L: Zofio, jakie jest twoje ulubione rajdowe słowo?
+L: Zosiu, jakie jest twoje ulubione rajdowe słowo?
 C: Hopa. Kiedy auto odlatuje na garbie.
 L: Moje to „do dechy”.
 C: To dwa słowa, Marku.
@@ -202,19 +202,19 @@ C: Minivanem?
 L: Jest świetny na szutrze. Tak sądzę. Nigdy nie próbowałem.
 
 ## scene wash_the_car | any
-L: Ktoś musi dziś wieczorem umyć to auto, Zofio.
+L: Ktoś musi dziś wieczorem umyć to auto, Zosiu.
 C: Nie ja.
 L: Nie ja!
 C: Za wolno, Marku. Ty.
 
 ## scene new_headphones | any
-L: Zofio, podobają ci się moje nowe słuchawki?
+L: Zosiu, podobają ci się moje nowe słuchawki?
 C: Są ogromne, Marku.
 L: Są profesjonalne.
 C: Wyglądasz jak malutki pilot samolotu.
 
 ## scene the_bet | any
-L: Zofio, zakład o kawę, że ktoś dziś wyleci z drogi.
+L: Zosiu, zakład o kawę, że ktoś dziś wyleci z drogi.
 C: To nie zakład, Marku. To pewność.
 L: To jesteś mi winna kawę.
 C: Niezła próba.
@@ -226,13 +226,13 @@ C: Ile ci to zajęło?
 L: Trzy godziny. To było dziesięć minut stąd. Potrzebuję pilota.
 
 ## scene fast_gloves | any
-L: Zofio, to są rękawice wyścigowe?
+L: Zosiu, to są rękawice wyścigowe?
 C: To zwykłe rękawiczki, Marku. Jest zimno.
 L: Wyglądają na bardzo szybkie.
 C: Dzięki. To bardzo szybkie rękawiczki.
 
 ## scene pizza_debate | any
-L: Ananas na pizzy, Zofio. Tak czy nie?
+L: Ananas na pizzy, Zosiu. Tak czy nie?
 C: Absolutnie nie, Marku.
 L: Ojej. Myślałem, że jesteśmy przyjaciółmi.
 C: Jesteśmy. Dlatego mówię ci prawdę.
@@ -244,20 +244,20 @@ C: Właśnie usiadła na twoich notatkach.
 L: To najlepiej poinformowana mucha w całym rajdzie.
 
 ## scene pastis | any
-L: Zofio, po programie, kieliszek nalewki?
+L: Zosiu, po programie, kieliszek nalewki?
 C: Jest jedenasta rano, Marku.
 L: Gdzieś na świecie jest już wieczór.
 C: Nie w tej kabinie.
 
 # ---- nikogo na odcinku
 ## scene quiet_out_there | studio
-L: Zrobiło się tam bardzo cicho, Zofio.
+L: Zrobiło się tam bardzo cicho, Zosiu.
 C: Cisza przed burzą, Marku.
 L: Albo wszyscy są na obiedzie.
 C: Pewnie na obiedzie.
 
 ## scene crossword | studio
-L: Zofio, rozwiązujesz krzyżówkę?
+L: Zosiu, rozwiązujesz krzyżówkę?
 C: Tylko jak jest spokojnie.
 L: Pięć liter, ślizga się po szutrze.
 C: Drift. Chwila, tego tu w ogóle nie ma, prawda?
@@ -271,7 +271,7 @@ C: Marku, to odcinek rajdowy. Zawsze jest drzewo.
 
 ## scene split_dreams | studio
 C: Tak długo patrzyłam na te czasy, że widzę je, jak zamykam oczy.
-L: O czym śnisz, Zofio?
+L: O czym śnisz, Zosiu?
 C: O międzyczasach, Marku. Głównie o międzyczasach.
 
 # ---- auto na odcinku
@@ -288,7 +288,7 @@ C: Silnik to muzyka.
 L: Dobra, to było piękne.
 
 ## scene can_they_hear | car
-L: Myślisz, że nas słyszą, Zofio?
+L: Myślisz, że nas słyszą, Zosiu?
 C: Mam nadzieję, że nie. Muszą się skupić.
 L: Cześć! Tak trzymać!
 C: Marku, oni cię nie słyszą.
@@ -307,7 +307,7 @@ C: To jazda na czas, Marku. Nikogo za nimi nie ma.
 L: Dlatego nigdy nie patrzą!
 
 ## scene nervous_chair | car
-L: Jestem bardziej zdenerwowany niż oni, Zofio.
+L: Jestem bardziej zdenerwowany niż oni, Zosiu.
 C: Siedzisz w wygodnym fotelu, Marku.
 L: To bardzo nerwowy fotel.
 
@@ -331,7 +331,7 @@ C: Krzyczałam przez dwa kilometry, a potem śmiałam się przez kolejne dwa.
 L: Brzmi jak idealny dzień.
 
 ## scene alarm_clock | car
-L: Posłuchaj tego silnika, Zofio.
+L: Posłuchaj tego silnika, Zosiu.
 C: Piękny, prawda?
 L: Ustawiłbym go jako budzik.
 C: Już nigdy byś się nie spóźnił.

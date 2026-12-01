@@ -1,0 +1,721 @@
+"""WATCH as a TV show (the user, 1 Dec 2026: "For all WATCH, during loading there should be no commentary yet (as it
+stutters as game loads). There should always be like a short intro video of "ACR DAILY", turning into welcome,
+introduction of commentators (you can put a brief strip at the bottom to say who commentators are (names), pictures of
+them) - with brief music ... You can use parts of this music, e.g. when there is a break or analysis").
+
+    loading   the stage up in the game but still loading (the game drawing in fits): a stand-by card over it, nothing
+              said, no music
+    opening   the titles: ACR DAILY coming in over the opening music (commentary/music/opening.mp3), OPEN_S
+    intro     the welcome: the two say hello, their names and pictures on a strip at the bottom (INTRO_S at most)
+    live      the coverage: music under the studio's pages only (a bed, quieter while they talk), none over a car
+
+WATCH again soon after (TV's move to the other daily, a second WATCH): the stand-by card while it loads, then live: the
+titles once in a while (AGAIN_S), not at every move.
+
+The music: commentary/music/*.mp3 (SOURCE.txt: a Pixabay track, cut), played by Windows' MCI as the voices are, in a
+thread of its own, its volume moved smoothly (fades, ducking under a voice). SETTINGS > Commentary > Music: off, none."""
+import ctypes
+import os
+import queue
+import threading
+import time
+
+from .i18n import _
+
+MUSIC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'commentary', 'music')
+SETTLE_S = 3.0          # the game drawing smoothly this long, the stage up: loaded
+FPS_MIN = 24.0          # (its frames a second, from the telemetry's packet id: stutters while it loads)
+LOAD_MAX_S = 45.0       # never stuck on the stand-by card: on after this long whatever
+OPEN_S = 6.5            # the titles
+INTRO_MIN_S, INTRO_S = 6.0, 16.0    # the strip with the two: at least, at most (gone once their hello is said)
+AGAIN_S = 600.0         # the titles again only after this long
+BED_VOL, BED_DUCK = 26, 11          # the studio's music: its volume, and under a voice (0..100)
+OPEN_VOL = 70
+
+
+# ---------------------------------------------------------------------- the music
+class Music:
+    """One track at a time through MCI (an alias of its own, so it plays under the voices), its volume moved to a
+    target smoothly; a bed starts again from the top when it ends (loop)."""
+
+    STEP_S = 0.05
+
+    def __init__(self):
+        self.q = queue.Queue()
+        self._thread = None
+        self.track = None            # the track playing (its name), None: none
+        self.n = 0
+
+    def _mci(self, cmd, want=False):
+        try:
+            winmm = ctypes.windll.winmm
+        except (AttributeError, OSError):
+            return None
+        buf = ctypes.create_unicode_buffer(128)
+        if winmm.mciSendStringW(cmd, buf, 127, 0):
+            return None
+        return buf.value if want else ''
+
+    def play(self, name, volume, loop=False, fade_s=0.3):
+        if self.track == name:
+            self.volume(volume, fade_s)
+            return
+        self.track = name
+        self._start()
+        self.q.put(('play', os.path.join(MUSIC_DIR, name + '.mp3'), volume, loop, fade_s))
+
+    def volume(self, volume, fade_s=0.4):
+        if self._thread is not None:
+            self.q.put(('vol', volume, fade_s))
+
+    def stop(self, fade_s=1.2):
+        if self._thread is not None and self.track is not None:
+            self.q.put(('stop', fade_s))
+        self.track = None
+
+    def _start(self):
+        if self._thread is None:
+            self._thread = threading.Thread(target=self._loop, daemon=True, name='tvmusic')
+            self._thread.start()
+
+    def _loop(self):
+        alias, vol, target, rate, loop, path, ending = None, 0.0, 0.0, 0.0, False, None, False
+        while True:
+            try:
+                cmd = self.q.get(timeout=self.STEP_S)
+            except queue.Empty:
+                cmd = None
+            if cmd is not None:
+                if cmd[0] == 'play':
+                    if alias:
+                        self._mci('close %s' % alias)
+                    self.n += 1
+                    alias, path, loop, ending = 'acrmusic%d' % self.n, cmd[1], cmd[3], False
+                    if self._mci('open "%s" type mpegvideo alias %s' % (path, alias)) is None:
+                        alias = None
+                        continue
+                    vol, target = 0.0, float(cmd[2])
+                    rate = target / max(0.05, cmd[4]) * self.STEP_S
+                    self._mci('setaudio %s volume to 0' % alias)
+                    self._mci('play %s' % alias)
+                elif cmd[0] == 'vol':
+                    target, ending = float(cmd[1]), False
+                    rate = max(abs(target - vol), 1.0) / max(0.05, cmd[2]) * self.STEP_S
+                elif cmd[0] == 'stop':
+                    target, ending = 0.0, True
+                    rate = max(vol, 1.0) / max(0.05, cmd[1]) * self.STEP_S
+                continue
+            if not alias:
+                continue
+            if vol != target:
+                vol = min(target, vol + rate) if vol < target else max(target, vol - rate)
+                self._mci('setaudio %s volume to %d' % (alias, int(vol * 10)))
+            if ending and vol <= 0.0:
+                self._mci('close %s' % alias)
+                alias, ending = None, False
+                continue
+            mode = self._mci('status %s mode' % alias, want=True)
+            if mode == 'stopped':
+                if loop:
+                    self._mci('seek %s to start' % alias)
+                    self._mci('play %s' % alias)
+                else:
+                    self._mci('close %s' % alias)
+                    alias = None
+
+
+# ---------------------------------------------------------------------- the show
+class Show:
+    def __init__(self):
+        self.music = Music()
+        self.session = None
+        self.last_open = -1e9           # (the titles last shown: not again within AGAIN_S)
+        self.reset(None, 0.0)
+
+    def reset(self, session, now):
+        self.session = session
+        self.phase = 'loading' if session is not None else None
+        self.since = now                # (this phase since)
+        self.stage_at = None            # the stage up since
+        self.smooth_at = None           # the game drawing smoothly since
+        self.frames = []                # (time, packet id) of the telemetry, the last 1.5 s
+        self.bed = 0
+
+    def fps(self, a, now):
+        f = getattr(a, 'last_frame', None)
+        p = getattr(f, 'packet', None)
+        if p is None:
+            self.frames = []
+            return 0.0
+        if not self.frames or self.frames[-1][1] != p:
+            self.frames.append((now, p))
+        while self.frames and now - self.frames[0][0] > 1.5:
+            self.frames.pop(0)
+        if len(self.frames) < 2:
+            return 0.0
+        dt = now - self.frames[0][0]
+        return (self.frames[-1][1] - self.frames[0][1]) / dt if dt > 0.4 else 0.0
+
+    def go(self, phase, now):
+        self.phase, self.since = phase, now
+
+    def tick(self, a, session, stage_up, booth, music_on, studio, now):
+        """Every step while WATCH is on (commentator.tick): the phase moved on; the music. -> the phase."""
+        if session != self.session:
+            self.reset(session, now)
+        if session is None:
+            self.music.stop()
+            return None
+        if self.phase == 'loading':
+            if not stage_up:
+                self.stage_at = self.smooth_at = None
+                return self.phase
+            self.stage_at = self.stage_at or now
+            smooth = self.fps(a, now) >= FPS_MIN
+            self.smooth_at = (self.smooth_at or now) if smooth else None
+            if (self.smooth_at is not None and now - self.smooth_at >= SETTLE_S) or now - self.stage_at >= LOAD_MAX_S:
+                if now - self.last_open >= AGAIN_S:
+                    self.last_open = now
+                    self.go('opening', now)
+                    if music_on:
+                        self.music.play('opening', OPEN_VOL, fade_s=0.05)
+                else:
+                    self.go('live', now)
+            return self.phase
+        if self.phase == 'opening':
+            if now - self.since >= OPEN_S:
+                self.go('intro', now)
+                if booth is not None:
+                    booth.named = True          # (their names said in the hello: the strip shows them)
+                self.music.volume(BED_VOL + 6, 2.0)
+            return self.phase
+        if self.phase == 'intro':
+            talking = booth is not None and (booth.speaking(now) or bool(booth.pending))
+            if now - self.since >= INTRO_S or (now - self.since >= INTRO_MIN_S and not talking):
+                self.go('live', now)
+            return self.phase
+        # live: a bed under the studio's pages (no car on screen), quieter under a voice; none over a car
+        if music_on and studio:
+            talking = booth is not None and booth.speaking(now)
+            if self.music.track not in ('bed', 'bed2', 'opening'):
+                self.bed += 1
+                self.music.play('bed' if self.bed % 2 else 'bed2', BED_DUCK if talking else BED_VOL, loop=True,
+                                fade_s=2.5)
+            elif self.music.track != 'opening':
+                self.music.volume(BED_DUCK if talking else BED_VOL, 0.5)
+        elif self.music.track is not None and (not music_on or self.music.track != 'opening' or
+                                               now - self.since > 6.0):
+            self.music.stop(2.0)
+        return self.phase
+
+    def quiet(self):
+        """Nothing to be said yet (the stage loading, the titles)."""
+        return self.phase in ('loading', 'opening')
+
+
+show = Show()
+
+
+# ---------------------------------------------------------------------- TV's replays
+# (the user, 1 Dec 2026: "For TV mode only, learn to cut and play a REPLAY of a spectacular moment ... for example if
+# someone crashed or did a perfect drift, or just got purple/best sector. There should be a replay overlay, like in TV.
+# Similarly when it's quiet, they could play some ghosts replays as REPLAY and comment on them"): a clip of a run is a
+# REPLAY of its own (replayplay.ReplayDriver: WATCH's only car meanwhile, slowed down), cut from the poses the relay sent
+# of that driver (livelink.LiveDriver keeps them all), then straight back to the live stage.
+#   event -> (from this long before it, to this long after, the speed), ms
+CLIP_OF = {'impact': (5000, 1500, 0.5), 'stop': (5500, 800, 0.5), 'reset': (6500, 0, 0.5),
+           'big_moment': (4500, 1500, 0.5), 'jump': (3000, 2200, 0.4), 'hairpin': (4000, 1500, 0.6),
+           'split_fastest_big': (6000, 1200, 0.6), 'split_fastest_small': (5000, 1200, 0.6)}
+CLIP_P = {'impact': 0.9, 'stop': 0.8, 'reset': 0.8, 'big_moment': 0.85, 'jump': 0.7, 'hairpin': 0.25,
+          'split_fastest_big': 0.7, 'split_fastest_small': 0.45}
+CLIP_KIND = {'impact': 'crash', 'stop': 'crash', 'reset': 'crash', 'big_moment': 'moment', 'hairpin': 'moment',
+             'jump': 'jump', 'split_fastest_big': 'purple', 'split_fastest_small': 'purple'}
+CLIP_WAIT_S = (2.5, 12.0)       # a moment's replay: this long after it at the soonest (its call said), at the latest
+CLIP_GAP_S = 35.0               # not two replays closer than this
+GHOST_GAP_S = 75.0              # a quiet stage: a run looked back at, at most this often
+GHOST_LEN_MS = 30000            # ...this much of it (around its moment if it had one, else from its start)
+WIPE_S = 0.6
+KEEP_RUNS = 10
+
+
+class Kept:
+    """A copy of a driver's run so far: their poses and dash, name, car (as a LiveDriver has them)."""
+
+    class _Trace:
+        def __init__(self, s):
+            self.s = s
+            self.ms = [x[0] for x in s]
+
+    def __init__(self, d):
+        self.id = d.id
+        self.name, self.car, self.sid = getattr(d, 'name', ''), getattr(d, 'car', ''), getattr(d, 'sid', None)
+        self.fin_ms, self.rpm_top = getattr(d, 'fin_ms', None), getattr(d, 'rpm_top', 6000)
+        self.trace = Kept._Trace(list(d.trace.s))
+        self.dash = list(getattr(d, 'dash', ()) or ())
+
+
+class Clip:
+    """A clip played as WATCH's REPLAY: {'driver', 'kind', 'name', 'started', 'back', 'rate'}."""
+
+    def __init__(self, driver, kind, name, now, back, rate):
+        self.driver, self.kind, self.name, self.started, self.back, self.rate = driver, kind, name, now, back, rate
+        self.ending = None
+
+
+def clip_driver(src, first, last, rate):
+    """A REPLAY's car playing `src`'s poses (a LiveDriver) from `first` to `last` (their clock, ms) at `rate`."""
+    from . import ghostcars as gc, livelink, replayplay
+    samples = [s for s in src.trace.s if first - 400 <= s[0] <= last + 400]
+    if len(samples) < 4:
+        return None
+    d = replayplay.ReplayDriver.__new__(replayplay.ReplayDriver)
+    livelink.LiveDriver.__init__(d, replayplay.REPLAY_ID, getattr(src, 'name', '') or '', getattr(src, 'car', '') or '', 1)
+    d.trace = gc.GhostTrace({'samples': samples})
+    import collections
+    dash = [x for x in getattr(src, 'dash', ()) if first - 400 <= x[0] <= last + 400]
+    if dash:
+        d.dash = collections.deque(dash, maxlen=len(dash) + 1)
+    d.looks, d.rpm_top, d.doc = [], getattr(src, 'rpm_top', 6000), None
+    d.sid = getattr(src, 'sid', None)
+    d.first, d.last = max(first, samples[0][0]), min(last, samples[-1][0])
+    d.fin_ms = getattr(src, 'fin_ms', None)
+    d.start_wall = time.monotonic()
+    d.rate, d.paused = rate, False
+    d._at_ms, d._at_wall = float(d.first), time.monotonic()
+    d.track, d.waiting, d._there_at = '', False, None
+    d.tv_clip = True
+    return d
+
+
+class Director:
+    """TV's replays: the moments the booth calls (their car, their clock), the runs seen (kept to look back at when it is
+    quiet), the clip on now."""
+
+    def __init__(self):
+        self.moments = []           # [{'ev', 'did', 'clock', 'at'}]
+        self.runs = {}              # (name, run id) -> the LiveDriver: its poses kept after it has gone
+        self.clip = None
+        self.last_clip = -1e9
+        self.last_ghost = -1e9
+
+    def note(self, ev, did, clock, now):
+        if ev in CLIP_OF and clock is not None:
+            self.moments.append({'ev': ev, 'did': did, 'clock': clock, 'at': now})
+            self.moments = self.moments[-12:]
+
+    def keep(self, drivers):
+        """A copy of each driving car's poses, renewed as they grow (a car standing after its finish keeps one pose
+        only: livelink.LiveDriver.stand)."""
+        for d in drivers:
+            tr = getattr(d, 'trace', None)
+            if getattr(d, 'tv_clip', False) or tr is None or len(tr.s) < 50 or getattr(d, 'standing', False):
+                continue
+            key = (getattr(d, 'name', ''), getattr(d, 'run', None))
+            k = self.runs.get(key)
+            if k is not None and len(tr.s) - len(k.trace.s) < 150 and getattr(d, 'fin_ms', None) == k.fin_ms:
+                continue
+            self.runs[key] = Kept(d)
+        if len(self.runs) > KEEP_RUNS:
+            for k in list(self.runs)[:len(self.runs) - KEEP_RUNS]:
+                del self.runs[k]
+
+    def tick(self, w, booth, now):
+        """Every step of TV's WATCH (live): a clip started, played, ended."""
+        if self.clip is not None:
+            c = self.clip
+            d = c.driver
+            done = d.clock(now) >= d.last - 1 or w.replay is not d
+            if done and c.ending is None:
+                c.ending = now
+            if c.ending is not None and now - c.ending >= WIPE_S:
+                if w.replay is d:
+                    w.replay = None
+                    w.target = c.back
+                self.clip = None
+                self.last_clip = now
+                if booth is not None and c.kind != 'ghost' and booth.rnd.random() < 0.35:
+                    booth.push('replay_out', now, prio=5)
+            return
+        if not getattr(w, 'tv', False) or w.replay is not None:
+            return
+        drivers = w.drivers()
+        self.keep(drivers)
+        fol = w.followed()
+        if now - self.last_clip < CLIP_GAP_S:
+            return
+        talking = booth is not None and booth.speaking(now) and (booth.now_line or {}).get('prio', 0) >= 8
+        for m in list(self.moments):
+            if now - m['at'] > CLIP_WAIT_S[1]:
+                self.moments.remove(m)
+                continue
+            if now - m['at'] < CLIP_WAIT_S[0] or talking:
+                continue
+            src = next((d for d in drivers if d.id == m['did']), None)
+            before, after, rate = CLIP_OF[m['ev']]
+            if src is None or not src.trace.ms or src.trace.ms[-1] < m['clock'] + after:
+                continue                      # (its poses after the moment not here yet)
+            self.moments.remove(m)
+            if booth is not None and booth.rnd.random() >= CLIP_P[m['ev']]:
+                continue
+            self.start(w, booth, src, m['clock'] - before, m['clock'] + after, rate, CLIP_KIND[m['ev']], now,
+                       fol.id if fol is not None else None)
+            return
+        # quiet: nobody driving on the stage (the studio's pages), a run seen earlier looked back at
+        if fol is None and not any(not getattr(d, 'standing', False) for d in drivers) and \
+                now - self.last_ghost >= GHOST_GAP_S and now - show.since > 20.0 and self.runs and \
+                not (booth is not None and booth.speaking(now)):
+            runs = sorted(self.runs.values(), key=lambda d: (d.fin_ms is None, d.fin_ms or 0))
+            src = runs[0] if booth is None or booth.rnd.random() < 0.6 else booth.rnd.choice(runs)
+            ms = src.trace.ms
+            start = ms[0] + (booth.rnd.uniform(0, max(0, (ms[-1] - ms[0]) - GHOST_LEN_MS)) if booth else 0)
+            self.last_ghost = now
+            self.start(w, booth, src, start, start + GHOST_LEN_MS, 1.0, 'ghost', now, None)
+
+    def start(self, w, booth, src, first, last, rate, kind, now, back):
+        d = clip_driver(src, first, last, rate)
+        if d is None:
+            return
+        self.clip = Clip(d, kind, getattr(src, 'name', '') or '', now, back, rate)
+        w.replay = d
+        w.target = d.id
+        if booth is not None:                 # ("Let's have another look at that!", then the analyst on it)
+            booth.stop()
+            if kind == 'ghost':
+                booth.push('ghost_intro', now, prio=9, exp=6.0)
+                booth.push('ghost_talk', now + 0.001, prio=8, chain=True, exp=20.0)
+            else:
+                booth.push('replay_intro', now, prio=9, exp=4.0)
+                booth.push('replay_' + kind, now + 0.001, prio=8, chain=True, exp=10.0)
+
+    def stop(self, w):
+        if self.clip is not None and w is not None and w.replay is self.clip.driver:
+            w.replay = None
+            w.target = self.clip.back
+        self.clip = None
+        self.moments = []
+
+
+director = Director()
+
+
+# ---------------------------------------------------------------------- TV's reporter and the drivers' poll
+# (the user, 1 Dec 2026: "the commentators can call the correspondent who is currently on the stage ... where that person
+# says they just interviewed XXXX, who just did a time XX:XX:XX ... and they said .... <the answer from questionare> and
+# elaborates ... The live results of the questionare should also be one of the windows sometimes"): the drivers' answers
+# after their runs (questionnaire.py) told by the reporter on the stage (the server writes and voices it:
+# src/tvreporter.js; her stage's sound put on here: stagemic.py), and the poll of the question most answered today.
+POLL_EVERY_S = 60.0             # the daily's answers asked again this often
+REPORT_GAP_S = (150.0, 260.0)   # the reporter: at most this often (drawn between), not in the first minute
+POLL_SHOW_GAP_S = 240.0         # the poll's window: at most this often...
+POLL_SHOW_S = 15.0              # ...shown this long
+REPORTER_NAMES = {'en': 'Aria', 'fr': 'Denise', 'it': 'Elsa', 'ja': '葵', 'de': 'Katja', 'es': 'Elvira', 'pt': 'Francisca',
+                  'zh': '晓晓', 'pl': 'Agnieszka', 'hu': 'Emma'}
+
+
+class Reporter:
+    def __init__(self):
+        self.on = None             # the daily's challenge id answered for ('2026-12-01/1')
+        self.live = {}             # comments_live's answer
+        self.asked_at = -1e9
+        self.next_report = None
+        self.told = []             # comment ids told already
+        self.busy = False
+        self.ready = None          # a report fetched and made, waiting to be said: {'path', 'ms', 'name', ...}
+        self.now = None            # the report on screen: as ready, with 'until'
+        self.poll_at = -1e9        # the poll's window last shown
+        self.poll_until = -1e9
+
+    def reset(self, on, now):
+        if on != self.on:
+            self.on, self.live, self.ready, self.now = on, {}, None, None
+            self.asked_at, self.next_report = -1e9, now + 60.0
+
+    def tick(self, a, w, booth, now):
+        """Every step of TV's WATCH (live, a daily): the answers asked, a report fetched, said when the moment allows."""
+        ch = w.ch() or {}
+        on = ch.get('id')
+        if w.kind != 'daily' or not on or not a.s.get('token'):
+            return
+        self.reset(on, now)
+        if now - self.asked_at >= POLL_EVERY_S and not self.busy:
+            self.asked_at = now
+            self._bg(self._ask_live, a, on)
+        if self.next_report is not None and now >= self.next_report and not self.busy and self.ready is None:
+            self.next_report = now + 30.0           # (asked again soon if nothing came)
+            self._bg(self._fetch, a, on, booth)
+        if self.now is not None and now > self.now['until']:
+            self.now = None
+        r = self.ready
+        if r is not None and booth is not None and director.clip is None and not booth.speaking(now) and \
+                not booth.pending:
+            self.ready = None
+            self.now = dict(r, until=now + 4.0 + r['ms'] / 1000.0 + 3.0)
+            line = {'id': 'rep-%s' % r['id'], 't': r['line'], 'v': 'reporter', 'ms': r['ms'], 'path': r['path'],
+                    'f': ''}
+            # ("Let's go down to the stage!", then her, then a word back from the booth)
+            if booth.bank is None or booth.bank.has('reporter_call'):
+                booth.push('reporter_call', now, prio=7, exp=8.0, rest=[line], rest_event='reporter')
+            else:                                   # (a language without the booth's handover yet: her alone)
+                booth.push('reporter', now, prio=7, exp=8.0, line=line)
+            self.next_report = now + booth.rnd.uniform(*REPORT_GAP_S)
+        # the poll: now and then, with enough answers, while nothing big is said
+        p = self.live.get('poll') or {}
+        if p.get('n', 0) >= 2 and now - self.poll_at >= POLL_SHOW_GAP_S and now - show.since > 45.0 and \
+                director.clip is None and self.now is None and booth is not None and not booth.speaking(now):
+            self.poll_at, self.poll_until = now, now + POLL_SHOW_S
+            booth.push('poll_intro', now, prio=6, exp=5.0)
+            booth.push('poll_talk', now + 0.001, prio=5, chain=True, exp=14.0)
+
+    def _bg(self, fn, *args):
+        import threading
+        self.busy = True
+
+        def go():
+            try:
+                fn(*args)
+            except Exception:
+                pass
+            finally:
+                self.busy = False
+        threading.Thread(target=go, daemon=True, name='tvreporter').start()
+
+    def _ask_live(self, a, on):
+        self.live = a.api.comments_live(on) or {}
+
+    def _fetch(self, a, on, booth):
+        from . import i18n, settings, stagemic
+        lang = getattr(getattr(booth, 'bank', None), 'lang', None) or i18n.lang()
+        r = a.api.reporter(on, lang, self.told)
+        if not r or not r.get('audio') or not r.get('line'):
+            return
+        self.told.append(r['id'])
+        wav = stagemic.stage_mic(a.api.reporter_audio(r['audio']))
+        folder = os.path.join(settings.DIR, 'commentary-say')
+        os.makedirs(folder, exist_ok=True)
+        path = os.path.join(folder, 'reporter-%d.wav' % (len(self.told) % 3))
+        with open(path, 'wb') as f:
+            f.write(wav)
+        from . import stagemic as sm
+        self.ready = dict(r, path=path, ms=sm.length_ms(wav))
+
+
+reporter = Reporter()
+
+
+def middle(a, w, now, kit):
+    """TV's windows in the middle right: the reporter on the stage while she talks, the drivers' poll -> node or None."""
+    if not getattr(w, 'tv', False):
+        return None
+    box, col, row, sp, size, txt, img = kit['box'], kit['col'], kit['row'], kit['sp'], kit['size'], kit['txt'], \
+        kit['img']
+    NAVY, RED, WHITE, SOFT = kit['NAVY'], kit['RED'], kit['WHITE'], kit['SOFT']
+    from . import i18n, questionnaire
+    from .judge import fmt_ms
+    r = reporter.now
+    if r is not None:
+        pic = portrait('reporter', 88)
+        lang = i18n.lang()
+        q = questionnaire.by_id(r.get('q')) if r.get('q') else None
+        ans = questionnaire.words(q['a'][r['a']]) if q and r.get('a') is not None and 0 <= r['a'] < len(q['a']) else ''
+        time_s = fmt_ms(r['ms']) if r.get('ms') is not None else _('DNF')
+        head = row(size(box(None, bg='FFB020'), w=5, h=88), sp(12), img(pic, 88, 88) if pic else None, sp(14),
+                   col(txt(_('ON THE STAGE'), 13, 'bold', SOFT, sp=220),
+                       txt(REPORTER_NAMES.get(lang, 'Aria').upper(), 30, 'bold', WHITE, sp=40), va='c'), va='c')
+        who = row(txt((r.get('name') or '').upper(), 22, 'bold', WHITE), sp(fill=1), txt(time_s, 22, 'bold', 'FFB020'),
+                  va='c')
+        said = col(txt(questionnaire.words(q['q']) if q else '', 15, 'semi', SOFT, wrap=True),
+                   txt(ans, 20, 'bold', WHITE, wrap=True, pad=[0, 2, 0, 0]) if ans else None)
+        return row(sp(fill=1), size(box(col(head, sp(h=12), who, sp(h=6), said), bg=NAVY, a=0.9, p=[0, 10, 18, 14],
+                                        r=4), w=520), sp(w=30))
+    if now < reporter.poll_until:
+        p = reporter.live.get('poll') or {}
+        q = questionnaire.by_id(p.get('q'))
+        if not q or not p.get('n'):
+            return None
+        bars = []
+        for i, a_ in enumerate(q['a']):
+            n = p['counts'][i] if i < len(p['counts']) else 0
+            pct = int(round(100.0 * n / p['n']))
+            bars.append(col(row(txt(questionnaire.words(a_), 17, 'semi', WHITE), sp(fill=1),
+                                txt('%d%%' % pct, 17, 'bold', WHITE), va='c'),
+                            row(size(box(None, bg=RED if n == max(p['counts']) else '5C6A84'), w=max(4, 4 * pct), h=8),
+                                sp(fill=1)), pad=[0, 8, 0, 0]))
+        return row(sp(fill=1), size(box(col(txt(_('THE DRIVERS SAY'), 13, 'bold', SOFT, sp=220),
+                                            txt(questionnaire.words(q['q']), 22, 'bold', WHITE, wrap=True,
+                                                pad=[0, 4, 0, 6]),
+                                            *bars,
+                                            txt(_('%d answers today') % p['n'], 13, 'semi', SOFT, pad=[0, 10, 0, 0])),
+                                        bg=NAVY, a=0.9, p=[18, 14, 18, 14], r=4), w=470), sp(w=30))
+    return None
+
+
+def replay_bug(w, now, kit):
+    """A TV replay on: the REPLAY bug at the top (its speed, whose run), and the wipe in and out -> (bug, wipe) nodes."""
+    c = director.clip
+    if c is None or getattr(w, 'replay', None) is not c.driver:
+        return None, None
+    box, col, row, sp, size, stack, txt = kit['box'], kit['col'], kit['row'], kit['sp'], kit['size'], kit['stack'], \
+        kit['txt']
+    NAVY, RED, WHITE, SOFT = kit['NAVY'], kit['RED'], kit['WHITE'], kit['SOFT']
+    t = now - c.started
+    what = _('LOOKING BACK') if c.kind == 'ghost' else _('SLOW MOTION') if c.rate < 1.0 else ''
+    bug = row(box(txt(_('REPLAY'), 30, 'bold', WHITE, sp=200), bg=RED, p=[22, 6, 22, 6], sk=-12),
+              box(row(txt(what, 16, 'bold', SOFT, sp=200) if what else None, sp(14) if what else None,
+                      txt((c.name or '').upper(), 18, 'bold', WHITE, sp=60), va='c'),
+                  bg=NAVY, a=0.9, p=[16, 10, 18, 10]) if (what or c.name) else None, va='c')
+    wipe = None
+    k = None
+    if t < WIPE_S:
+        k = t / WIPE_S
+    elif c.ending is not None and now - c.ending < WIPE_S:
+        k = (now - c.ending) / WIPE_S
+    if k is not None:
+        x = int(-600 + 2700 * _ease(k))
+        wipe = row(sp(w=max(0, x)), size(box(None, bg=RED, sk=-20), w=520, h=1100),
+                   size(box(None, bg=NAVY, sk=-20), w=260, h=1100), va='f')
+    return bug, wipe
+
+
+# ---------------------------------------------------------------------- the pictures of the two
+HOSTS = {   # voice -> (the circle's colour, the jacket's, the hair's, long hair)
+    'lead': ((227, 6, 19), (24, 34, 58), (52, 36, 28), False),
+    'colour': ((40, 110, 220), (30, 30, 36), (96, 58, 32), True),
+    'reporter': ((255, 176, 32), (60, 64, 70), (30, 24, 20), False),
+}
+
+
+def portrait(voice, size_px=160):
+    """A drawn picture of a commentator (a head and shoulders with a headset, in their colour) -> its PNG's path, made
+    once in the settings folder; None without Pillow."""
+    try:
+        from PIL import Image, ImageDraw
+        from . import settings
+    except ImportError:
+        return None
+    folder = os.path.join(settings.DIR, 'hud', 'app')
+    out = os.path.join(folder, 'host-%s-v2-%d.png' % (voice, size_px))
+    if os.path.exists(out):
+        return out
+    ring, jacket, hair, long_hair = HOSTS.get(voice, HOSTS['lead'])
+    k = 4                                   # (drawn big, then made small: smooth edges)
+    s = size_px * k
+    im = Image.new('RGBA', (s, s), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for i in range(s // 2, 0, -2):          # (the circle: its colour fading to dark navy outwards)
+        f = i / (s / 2)
+        c = tuple(int(ring[j] * (1 - f) * 0.85 + (10, 20, 40)[j] * f) for j in range(3))
+        d.ellipse([s / 2 - i, s / 2 - i, s / 2 + i, s / 2 + i], fill=c + (255,))
+    mask = Image.new('L', (s, s), 0)
+    ImageDraw.Draw(mask).ellipse([0, 0, s - 1, s - 1], fill=255)
+    fig = Image.new('RGBA', (s, s), (0, 0, 0, 0))
+    g = ImageDraw.Draw(fig)
+    skin = (232, 190, 160)
+    cx = s / 2
+    if long_hair:                           # (behind the head, down to the shoulders)
+        g.rounded_rectangle([cx - s * 0.21, s * 0.2, cx + s * 0.21, s * 0.66], radius=s * 0.12, fill=hair)
+    g.ellipse([cx - s * 0.38, s * 0.68, cx + s * 0.38, s * 1.2], fill=jacket)               # shoulders
+    g.polygon([(cx - s * 0.07, s * 0.7), (cx + s * 0.07, s * 0.7), (cx, s * 0.84)], fill=(235, 235, 240))   # collar
+    g.rectangle([cx - s * 0.06, s * 0.55, cx + s * 0.06, s * 0.71], fill=skin)              # neck
+    g.ellipse([cx - s * 0.155, s * 0.25, cx + s * 0.155, s * 0.63], fill=skin)             # head
+    if long_hair:
+        g.chord([cx - s * 0.17, s * 0.21, cx + s * 0.17, s * 0.47], 180, 360, fill=hair)
+    else:
+        g.chord([cx - s * 0.165, s * 0.22, cx + s * 0.165, s * 0.46], 180, 360, fill=hair)
+    for ex in (cx - s * 0.06, cx + s * 0.06):   # (a face: eyes, a smile)
+        g.ellipse([ex - s * 0.016, s * 0.41, ex + s * 0.016, s * 0.445], fill=(40, 32, 30))
+    g.arc([cx - s * 0.06, s * 0.45, cx + s * 0.06, s * 0.54], 20, 160, fill=(150, 70, 60), width=int(s * 0.012))
+    w = int(s * 0.022)                      # the headset: the band, the cups, the mic
+    g.arc([cx - s * 0.19, s * 0.2, cx + s * 0.19, s * 0.6], 195, 345, fill=(20, 20, 24), width=w)
+    for x in (cx - s * 0.2, cx + s * 0.155):
+        g.rounded_rectangle([x, s * 0.38, x + s * 0.045, s * 0.5], radius=s * 0.015, fill=(20, 20, 24))
+    g.line([(cx + s * 0.17, s * 0.48), (cx + s * 0.06, s * 0.56)], fill=(20, 20, 24), width=w)
+    g.ellipse([cx + s * 0.035, s * 0.54, cx + s * 0.075, s * 0.58], fill=(40, 40, 46))
+    im.alpha_composite(fig)
+    im.putalpha(Image.composite(im.getchannel('A'), Image.new('L', (s, s), 0), mask))
+    im = im.resize((size_px, size_px), Image.LANCZOS)
+    try:
+        os.makedirs(folder, exist_ok=True)
+        im.save(out + '.tmp', 'PNG')
+        os.replace(out + '.tmp', out)
+    except OSError:
+        return None
+    return out
+
+
+# ---------------------------------------------------------------------- what it looks like
+def names(booth):
+    """(lead's name, analyst's name): as they say them ('Davis', 'Sonia')."""
+    b = getattr(booth, 'bank', None)
+    lead = b.label('lead') if b is not None else 'DAVIS'
+    colour = b.label('colour') if b is not None else 'SONIA'
+    fix = lambda n: n if not n.isascii() else n.title()
+    return fix(lead), fix(colour)
+
+
+def _ease(x):
+    x = max(0.0, min(1.0, x))
+    return 1 - (1 - x) ** 3
+
+
+def screen(w, ch, booth, now, kit):
+    """The whole screen while the stage loads (the stand-by card) and during the titles -> node or None (the coverage
+    as usual). kit: ig_watch's (its colours and nodes)."""
+    ph = show.phase
+    if ph not in ('loading', 'opening'):
+        return None
+    box, col, row, sp, size, stack, txt = kit['box'], kit['col'], kit['row'], kit['sp'], kit['size'], kit['stack'], \
+        kit['txt']
+    NAVY, RED, WHITE, SOFT = kit['NAVY'], kit['RED'], kit['WHITE'], kit['SOFT']
+    t = now - show.since
+    tv = bool(getattr(w, 'tv', False))
+    what = _('TV · LIVE COVERAGE') if tv else _('LIVE COVERAGE')
+    if ph == 'loading':
+        dots = '.' * (1 + int(t * 2) % 3)
+        mark = row(size(box(None, bg=RED), w=10, h=70, sk=-18, va='c'), sp(18),
+                   col(txt('ACR DAILY', 64, 'bold', WHITE, sp=60), txt(_('STAND BY') + dots, 18, 'bold', SOFT, sp=220)),
+                   va='c')
+        return stack(box(None, bg=NAVY), col(sp(fill=1), row(sp(fill=1), mark, sp(fill=1)), sp(fill=1)),
+                     al='f', va='f')
+    # the titles: the red slash sweeps in, ACR DAILY, then what this is and where, then it all fades to the stage
+    sweep = _ease(t / 0.9)
+    word = _ease((t - 0.5) / 0.8)
+    sub = _ease((t - 1.6) / 0.7)
+    where = _ease((t - 2.6) / 0.7)
+    fade = 1.0 - _ease((t - (OPEN_S - 1.4)) / 1.4)
+    bar = size(box(None, bg=RED, a=fade), w=max(1, int(1400 * sweep)), h=8, va='c')
+    title = txt('ACR DAILY', int(60 + 50 * word), 'bold', WHITE, sp=int(260 - 200 * word)) if word > 0 else sp(h=110)
+    lines = [txt(what, 24, 'bold', SOFT, sp=300) if sub > 0.05 else sp(h=30)]
+    stage = kit['stage_name'](ch) if ch else ''
+    if stage and where > 0.05:
+        lines.append(txt(stage.upper(), 30, 'semi', WHITE, sp=120, pad=[0, 10, 0, 0]))
+    middle = col(row(sp(fill=1), size(box(None, bg=RED, a=fade), w=14, h=int(30 + 90 * word), sk=-18, va='c'), sp(22),
+                     title, sp(fill=1), va='c'),
+                 sp(h=16), row(sp(fill=1), bar, sp(fill=1)), sp(h=18),
+                 *[row(sp(fill=1), x, sp(fill=1)) for x in lines])
+    return stack(box(None, bg=NAVY, a=max(0.0, fade)), col(sp(fill=1), middle, sp(fill=1)) if fade > 0.25 else None,
+                 al='f', va='f')
+
+
+def strip(booth, now, kit):
+    """During the welcome: who the two are, at the bottom (their pictures, names, roles) -> node or None."""
+    if show.phase != 'intro':
+        return None
+    box, col, row, sp, size, txt, img = kit['box'], kit['col'], kit['row'], kit['sp'], kit['size'], kit['txt'], \
+        kit['img']
+    NAVY, RED, WHITE, SOFT = kit['NAVY'], kit['RED'], kit['WHITE'], kit['SOFT']
+    t = now - show.since
+    slide = _ease(t / 0.7) * (1.0 - _ease((t - (INTRO_S - 0.8)) / 0.8))
+    if slide <= 0.02:
+        return None
+    lead, colour = names(booth)
+
+    def card(voice, name, role, colour_bar):
+        pic = portrait(voice, 96)
+        return box(row(size(box(None, bg=colour_bar), w=5, h=96), sp(12),
+                       img(pic, 96, 96) if pic else None, sp(14) if pic else None,
+                       col(txt(role, 13, 'bold', SOFT, sp=200), txt(name.upper(), 34, 'bold', WHITE, sp=40), va='c'),
+                       sp(22), va='c'),
+                   bg=NAVY, a=0.9 * slide, p=[0, 8, 8, 8], r=4)
+    return col(txt(_('YOUR COMMENTATORS'), 14, 'bold', SOFT, sp=260, pad=[2, 0, 0, 6]),
+               row(card('lead', lead, _('COMMENTARY'), RED), sp(14), card('colour', colour, _('ANALYSIS'), WHITE)),
+               pad=[0, 0, 0, int(14 * (1 - slide))])

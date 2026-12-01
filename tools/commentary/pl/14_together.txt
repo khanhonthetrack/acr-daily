@@ -58,98 +58,98 @@ Dziękuję, Marku, i cześć wszystkim. Zapnijcie pasy, to będzie piękny dzie�
 Z przyjemnością, Marku. Daily nie wygrywa się w pierwszym zakręcie, ale można je tam przegrać.
 
 ## ask_chat | lead | normal
-Zofio, widziałaś już wiele takich. Co ci chodzi po głowie?
-No to Zofio, jaki jest sekret na takim odcinku?
-Zofio, trochę mądrości, póki patrzymy.
-Co o tym na razie myślisz, Zofio?
-Zofio, gdybyś teraz siedziała w tym aucie, o czym byś myślała?
-Opowiadaj, Zofio. Co tam widzisz?
-Zofio, masz to spojrzenie. Coś ci chodzi po głowie?
-Zofio, czego ludzie w domu sobie nie uświadamiają?
-Spokojna chwila, Zofio. Naucz nas czegoś.
-Zofio, jaką radę dałabyś kierowcy przed tym odcinkiem?
-Twoje zdanie, Zofio?
-Zofio, oświeć mnie. Ja tylko krzyczę.
-Zofio, co tu oddziela dobrych od bardzo dobrych?
-Twoja kolej, Zofio. Coś przykuło twoją uwagę?
-Zofio, co tam bazgrzesz w tym notesie?
-Widzę, że myślisz, Zofio. Śmiało.
-Zofio, jak to jest naprawdę, w aucie na takim odcinku?
-Zofio, jesteś bardzo cicho. Zwykle to znaczy, że coś zauważyłaś.
+Zosiu, widziałaś już wiele takich. Co ci chodzi po głowie?
+No to Zosiu, jaki jest sekret na takim odcinku?
+Zosiu, trochę mądrości, póki patrzymy.
+Co o tym na razie myślisz, Zosiu?
+Zosiu, gdybyś teraz siedziała w tym aucie, o czym byś myślała?
+Opowiadaj, Zosiu. Co tam widzisz?
+Zosiu, masz to spojrzenie. Coś ci chodzi po głowie?
+Zosiu, czego ludzie w domu sobie nie uświadamiają?
+Spokojna chwila, Zosiu. Naucz nas czegoś.
+Zosiu, jaką radę dałabyś kierowcy przed tym odcinkiem?
+Twoje zdanie, Zosiu?
+Zosiu, oświeć mnie. Ja tylko krzyczę.
+Zosiu, co tu oddziela dobrych od bardzo dobrych?
+Twoja kolej, Zosiu. Coś przykuło twoją uwagę?
+Zosiu, co tam bazgrzesz w tym notesie?
+Widzę, że myślisz, Zosiu. Śmiało.
+Zosiu, jak to jest naprawdę, w aucie na takim odcinku?
+Zosiu, jesteś bardzo cicho. Zwykle to znaczy, że coś zauważyłaś.
 
 ## ask_car | lead | normal
-Zofio, opowiedz nam o tym aucie.
-Zofio, jaka jest historia tej maszyny?
-Co myślisz o tym aucie, Zofio?
-Zofio, znasz się na autach. Co w tym jest wyjątkowego?
-Zofio, chciałabyś pojechać tym tutaj?
-Opowiedz mi o aucie, Zofio. Ja po prostu lubię, jak brzmi.
+Zosiu, opowiedz nam o tym aucie.
+Zosiu, jaka jest historia tej maszyny?
+Co myślisz o tym aucie, Zosiu?
+Zosiu, znasz się na autach. Co w tym jest wyjątkowego?
+Zosiu, chciałabyś pojechać tym tutaj?
+Opowiedz mi o aucie, Zosiu. Ja po prostu lubię, jak brzmi.
 
 ## ask_moment | lead | high
-Zofio, co się stało?
-Co widziałaś, Zofio?
-Zofio, wytłumacz nam to.
-Ojej. Zofio, jak do tego doszło?
-Zofio, co tam się wydarzyło?
-Zofio, potrzebuję twojego eksperckiego oka.
-Co o tym myślisz, Zofio?
-Zofio, to kierowca czy droga?
-Zofio, widziałaś to?
-Twój werdykt w tej sprawie, Zofio?
-Zofio, ile ich to kosztowało?
-O rety. Zofio, co poszło nie tak?
-Zofio, czy to tak poważne, jak wyglądało?
+Zosiu, co się stało?
+Co widziałaś, Zosiu?
+Zosiu, wytłumacz nam to.
+Ojej. Zosiu, jak do tego doszło?
+Zosiu, co tam się wydarzyło?
+Zosiu, potrzebuję twojego eksperckiego oka.
+Co o tym myślisz, Zosiu?
+Zosiu, to kierowca czy droga?
+Zosiu, widziałaś to?
+Twój werdykt w tej sprawie, Zosiu?
+Zosiu, ile ich to kosztowało?
+O rety. Zosiu, co poszło nie tak?
+Zosiu, czy to tak poważne, jak wyglądało?
 
 ## ask_finish | lead | high
-Zofio, co sądzisz o tym przejeździe?
-Twój werdykt, Zofio?
-Zofio, jak to oceniasz?
-Co o tym myślisz, Zofio, po całym przejeździe?
-Zofio, gdzie zrobili ten czas?
-Zofio, ocena w skali do dziesięciu?
-No to Zofio, co mówimy?
-Zofio, opowiedz nam o tym przejeździe.
-Zofio, byłabyś zadowolona na ich miejscu?
-Zofio, podsumuj nam ten przejazd.
+Zosiu, co sądzisz o tym przejeździe?
+Twój werdykt, Zosiu?
+Zosiu, jak to oceniasz?
+Co o tym myślisz, Zosiu, po całym przejeździe?
+Zosiu, gdzie zrobili ten czas?
+Zosiu, ocena w skali do dziesięciu?
+No to Zosiu, co mówimy?
+Zosiu, opowiedz nam o tym przejeździe.
+Zosiu, byłabyś zadowolona na ich miejscu?
+Zosiu, podsumuj nam ten przejazd.
 
 ## ask_studio | lead | normal
-Zofio, wytłumacz nam czasy.
-Co mówi ci klasyfikacja, Zofio?
-Zofio, coś w tych liczbach rzuca ci się w oczy?
-Zofio, kto jest dziś mocny?
-Twoja kolej, Zofio. Pomóż nam to wszystko zrozumieć.
-Zofio, gdzie na tym odcinku zyskuje się czas?
-Zofio, czy ten czas na górze da się pobić?
+Zosiu, wytłumacz nam czasy.
+Co mówi ci klasyfikacja, Zosiu?
+Zosiu, coś w tych liczbach rzuca ci się w oczy?
+Zosiu, kto jest dziś mocny?
+Twoja kolej, Zosiu. Pomóż nam to wszystko zrozumieć.
+Zosiu, gdzie na tym odcinku zyskuje się czas?
+Zosiu, czy ten czas na górze da się pobić?
 
 ## ack_colour | lead | normal
-Dobrze powiedziane, Zofio.
-Nie mógłbym się bardziej zgodzić, Zofio.
-Mądre słowa, Zofio.
-Świetna uwaga, Zofio.
+Dobrze powiedziane, Zosiu.
+Nie mógłbym się bardziej zgodzić, Zosiu.
+Mądre słowa, Zosiu.
+Świetna uwaga, Zosiu.
 Usłyszeliście to tu pierwsi.
-Bardzo prawdziwe, Zofio. Bardzo prawdziwe.
-Zofio, z tobą codziennie czegoś się uczę.
-Dokładnie, Zofio.
-Zapisuję to sobie, Zofio.
-I dlatego to ty jesteś ekspertką, Zofio.
-Absolutnie, Zofio.
-Zofio, powinnaś napisać książkę.
-Dokładnie to samo pomyślałem, Zofio. No, mniej więcej.
-Dziękuję, Zofio. Fascynujące.
+Bardzo prawdziwe, Zosiu. Bardzo prawdziwe.
+Zosiu, z tobą codziennie czegoś się uczę.
+Dokładnie, Zosiu.
+Zapisuję to sobie, Zosiu.
+I dlatego to ty jesteś ekspertką, Zosiu.
+Absolutnie, Zosiu.
+Zosiu, powinnaś napisać książkę.
+Dokładnie to samo pomyślałem, Zosiu. No, mniej więcej.
+Dziękuję, Zosiu. Fascynujące.
 Zofia wie. Zofia zawsze wie.
-Zofio, to trafi na koszulkę.
-Całkowicie się zgadzam, Zofio.
+Zosiu, to trafi na koszulkę.
+Całkowicie się zgadzam, Zosiu.
 
 ## ack_funny | lead | normal
-Ha! Bardzo dobre, Zofio.
-Ha ha! Zofio, jesteś dziś w formie.
-Zofio! Prawie wyplułem kawę.
-Ha! Ten ci ukradnę, Zofio.
-Och, Zofio. Jesteś okropna. Uwielbiam to.
+Ha! Bardzo dobre, Zosiu.
+Ha ha! Zosiu, jesteś dziś w formie.
+Zosiu! Prawie wyplułem kawę.
+Ha! Ten ci ukradnę, Zosiu.
+Och, Zosiu. Jesteś okropna. Uwielbiam to.
 Ha! To idzie do wpadek.
-Zofio, proszę, próbuję zachować profesjonalizm.
-Ha! Genialne, Zofio.
-Zofio, przestań! Ha!
+Zosiu, proszę, próbuję zachować profesjonalizm.
+Ha! Genialne, Zosiu.
+Zosiu, przestań! Ha!
 Ha! Udam, że tego nie słyszałem.
 
 ## colour_ask | colour | normal
@@ -165,55 +165,55 @@ Myślisz, że znajdą jeszcze trochę, Marku?
 No dalej, Marku. Gdzie ten skończy?
 
 ## lead_answer | lead | normal
-Zapytaj mnie na mecie, Zofio. Ten odcinek już raz mnie oszukał.
-Za wcześnie, żeby powiedzieć, Zofio. Ale patrzę bardzo uważnie.
-Nigdy nie typuję, Zofio. Zawsze obraca się to przeciwko mnie.
-Szczerze? Nie mam pojęcia, Zofio. I właśnie to jest piękne.
-Dowiemy się wystarczająco szybko, Zofio.
-Zofio, intuicja mówi jedno, głowa drugie. Popatrzmy.
-Powiem ci, jak przekroczą linię, Zofio.
-Zofio, decyduje zegar, a zegar ma w nosie moje zdanie.
-Ha, ode mnie typu nie dostaniesz, Zofio.
-Nie zapeszajmy, Zofio.
+Zapytaj mnie na mecie, Zosiu. Ten odcinek już raz mnie oszukał.
+Za wcześnie, żeby powiedzieć, Zosiu. Ale patrzę bardzo uważnie.
+Nigdy nie typuję, Zosiu. Zawsze obraca się to przeciwko mnie.
+Szczerze? Nie mam pojęcia, Zosiu. I właśnie to jest piękne.
+Dowiemy się wystarczająco szybko, Zosiu.
+Zosiu, intuicja mówi jedno, głowa drugie. Popatrzmy.
+Powiem ci, jak przekroczą linię, Zosiu.
+Zosiu, decyduje zegar, a zegar ma w nosie moje zdanie.
+Ha, ode mnie typu nie dostaniesz, Zosiu.
+Nie zapeszajmy, Zosiu.
 
 ## cut_in | lead | high
-Przepraszam, Zofio, zapamiętaj tę myśl!
-Czekaj, Zofio, zobacz to!
-Przepraszam, że przerywam, Zofio!
-Czekaj, czekaj, Zofio, patrz!
-Zofio, przepraszam, musimy to zobaczyć!
-Sekundkę, Zofio!
-Och, przepraszam, Zofio, coś się dzieje!
-Zofio, do tego wrócimy. Patrz na to!
+Przepraszam, Zosiu, zapamiętaj tę myśl!
+Czekaj, Zosiu, zobacz to!
+Przepraszam, że przerywam, Zosiu!
+Czekaj, czekaj, Zosiu, patrz!
+Zosiu, przepraszam, musimy to zobaczyć!
+Sekundkę, Zosiu!
+Och, przepraszam, Zosiu, coś się dzieje!
+Zosiu, do tego wrócimy. Patrz na to!
 
 ## split_fastest_big | lead | peak
-Zofio, widzisz ten międzyczas?
-O rety, Zofio, popatrz na ten czas!
-Zofio! To jest daleko poniżej najlepszego!
+Zosiu, widzisz ten międzyczas?
+O rety, Zosiu, popatrz na ten czas!
+Zosiu! To jest daleko poniżej najlepszego!
 
 ## split_fastest_small | lead | high
-Zofio, to szybciej niż wszyscy w tym punkcie!
-Patrz, Zofio, są z przodu!
+Zosiu, to szybciej niż wszyscy w tym punkcie!
+Patrz, Zosiu, są z przodu!
 
 ## stop | lead | peak
-O nie! Zofio, stoją!
-Zofio, już się nie ruszają!
+O nie! Zosiu, stoją!
+Zosiu, już się nie ruszają!
 
 ## impact | lead | peak
-Ojej, Zofio, mocne uderzenie!
-Au! Zofio, słyszałaś to?
+Ojej, Zosiu, mocne uderzenie!
+Au! Zosiu, słyszałaś to?
 
 ## big_moment | lead | peak
-Ojej! Zofio, widziałaś to?
-Zofio! To prawie skończyło się katastrofą!
+Ojej! Zosiu, widziałaś to?
+Zosiu! To prawie skończyło się katastrofą!
 
 ## jump | lead | high
-Zofio, patrz na ten skok!
-Lecą, Zofio!
+Zosiu, patrz na ten skok!
+Lecą, Zosiu!
 
 ## finish_fastest | lead | peak
-Zrobili to, Zofio! Najlepszy czas dnia!
-Zofio, to nowy punkt odniesienia! Niewiarygodne!
+Zrobili to, Zosiu! Najlepszy czas dnia!
+Zosiu, to nowy punkt odniesienia! Niewiarygodne!
 
 ## colour_good | colour | high
 Marku, to naprawdę robi wrażenie.

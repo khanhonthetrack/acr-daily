@@ -519,9 +519,9 @@ class Languages(unittest.TestCase):
         self.assertFalse(b._asks_her({'v': 'lead', 't': 'ナナミさん、見てください！'}))
         b.bank.voices['colour'] = {'label': 'VIVIENNE'}
         self.assertTrue(b._asks_her({'v': 'lead', 't': 'Vivienne, tu as vu ça ?'}))
-        b.bank.voices['colour'] = {'label': 'ZOFIA'}                # (Polish speaks to her as "Zofio")
-        self.assertTrue(b._asks_her({'v': 'lead', 't': 'Zofio, widziałaś to?'}))
-        self.assertFalse(b._asks_her({'v': 'lead', 't': 'Zofio, patrz na ten skok!'}))
+        b.bank.voices['colour'] = {'label': 'ZOFIA'}                # (Polish speaks to her as "Zosiu")
+        self.assertTrue(b._asks_her({'v': 'lead', 't': 'Zosiu, widziałaś to?'}))
+        self.assertFalse(b._asks_her({'v': 'lead', 't': 'Zosiu, patrz na ten skok!'}))
         b.bank.voices['colour'] = {'label': '晓辰'}
         self.assertTrue(b._asks_her({'v': 'lead', 't': '晓辰，你看到了吗？'}))
 
@@ -682,7 +682,7 @@ class Goodbye(unittest.TestCase):
 
 class Settings(unittest.TestCase):
     def test_defaults_and_the_menu(self):
-        self.assertEqual(cm.opts({}), {'on': True, 'text': True, 'volume': 80, 'banter': 'rare'})
+        self.assertEqual(cm.opts({}), {'on': True, 'text': False, 'music': True, 'volume': 80, 'banter': 'rare'})
         self.assertEqual(cm.opts({'commentary': {'banter': 'lots'}})['banter'], 'rare')
         from acr_daily import ig_settings                       # (SETTINGS > Commentary > Chat between them)
         a = SimpleNamespace(s={}, save_settings=lambda: None)
@@ -696,9 +696,9 @@ class Settings(unittest.TestCase):
         w.menu = list(w.menu_lines()).index('commentary')
         self.assertEqual(w.commentary_mode(), 'on')
         w.key('right')
-        self.assertEqual((w.commentary_mode(), app.s['commentary']), ('voice', {'on': True, 'text': False}))
+        self.assertEqual((w.commentary_mode(), app.s['commentary']), ('off', {'on': False}))
         w.key('right')
-        self.assertEqual(w.commentary_mode(), 'off')
+        self.assertEqual(w.commentary_mode(), 'on')
         self.assertIsNone(cm.caption(app))
 
     def test_a_stage_while_your_car_stands_parked(self):
@@ -747,3 +747,82 @@ class TheBank(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class Times(unittest.TestCase):
+    """Times said aloud (the user, 1 Dec 2026: "discuss times, by mentioning times (minutes, seconds, miliseconds, what
+    time it is etc.)"): numbers.py's clips put together in the line's own voice."""
+
+    def test_the_clips_of_a_time_a_gap_the_clock(self):
+        self.assertEqual(cm.time_keys('en', 201456), ['m3', 'n21', 'pt', 'n4', 'n5', 'n6'])
+        self.assertEqual(cm.time_keys('zh', 201456), ['m3', 's21', 'n4', 'n5', 'n6'])
+        self.assertEqual(cm.time_keys('en', 58012), ['n58', 'pt', 'n0', 'n1', 'n2'])
+        self.assertIsNone(cm.time_keys('en', 31 * 60000))
+        self.assertEqual(cm.gap_keys('en', 2345), ['n2', 'pt', 'n3', 'sw'])
+        self.assertEqual(cm.gap_keys('en', -420), ['n0', 'pt', 'n4', 'n2', 'sw'])
+        self.assertEqual(cm.gap_keys('en', 75300), ['m1', 'n15', 'sw'])
+        self.assertEqual(cm.clock_keys('en', 21, 5), ['h21', 'c5'])
+
+    def test_a_line_with_a_time_put_together(self):
+        d = tempfile.mkdtemp()
+        b = cm.Bank('en', folder=d)
+        for name in ('a.mp3', 'm3.mp3', 'n21.mp3', 'pt.mp3', 'n4.mp3', 'n5.mp3', 'n6.mp3'):
+            with open(os.path.join(d, name), 'wb') as f:
+                f.write(name.encode())
+        for k in ('m3', 'n21', 'pt', 'n4', 'n5', 'n6'):
+            b.nums['lead'][k] = {'f': k + '.mp3', 'ms': 300}
+        line = {'id': 'x', 'e': 'finish_time', 'v': 'lead', 't': 'The clock stops at {TIME}.',
+                'parts': [{'f': 'a.mp3', 'ms': 1000}, {'slot': 'TIME'}]}
+        with mock.patch('acr_daily.settings.DIR', d):
+            path, ms = cm.compose(b, line, {'TIME': 201456})
+            self.assertEqual(ms, 1000 + 6 * 300)
+            with open(path, 'rb') as f:
+                self.assertEqual(f.read(), b'a.mp3m3.mp3n21.mp3pt.mp3n4.mp3n5.mp3n6.mp3')
+            self.assertIsNone(cm.compose(b, line, {'TIME': None}))          # (not known: not this line)
+        self.assertEqual(cm.slots_of(line), {'TIME'})
+
+    def test_a_line_with_a_number_only_when_it_is_known(self):
+        b = bank_of(['finish_time'])
+        b.by_event['finish_time'][0]['parts'] = [{'f': 'x.mp3'}, {'slot': 'GAP'}]
+        bo = cm.Booth(b, None, None, clock=lambda: 0.0, rnd=random.Random(1))
+        for _k in range(20):
+            bo.now_line = None
+            self.assertTrue(bo._say({'event': 'finish_time', 'prio': 5}, 0.0, 80))
+            self.assertNotIn('parts', bo.now_line['line'])              # (no gap known: the others)
+
+
+class Show(unittest.TestCase):
+    """WATCH as a TV show (tvshow.py): silence while the stage loads, the titles, the welcome with their names."""
+
+    def test_loading_then_the_titles_then_the_welcome(self):
+        from acr_daily import tvshow
+        s = tvshow.Show()
+        s.music = mock.Mock(track=None)
+        frame = SimpleNamespace(packet=0)
+        a = SimpleNamespace(last_frame=frame)
+        b = cm.Booth(bank_of(['welcome_named', 'intro_reply']), None, None, clock=lambda: 0.0, rnd=random.Random(1))
+        t = 100.0
+        self.assertEqual(s.tick(a, ('daily', 1, 1), True, b, True, True, t), 'loading')
+        for _k in range(20):                     # (stuttering: a few frames a second)
+            t += 0.5
+            frame.packet += 3
+            s.tick(a, ('daily', 1, 1), True, b, True, True, t)
+        self.assertTrue(s.quiet())
+        for _k in range(100):                    # (smooth: 60 frames a second)
+            t += 0.05
+            frame.packet += 3
+            if s.tick(a, ('daily', 1, 1), True, b, True, True, t) != 'loading':
+                break
+        self.assertEqual(s.phase, 'opening')
+        s.music.play.assert_called_with('opening', tvshow.OPEN_VOL, fade_s=0.05)
+        self.assertEqual(s.tick(a, ('daily', 1, 1), True, b, True, True, t + tvshow.OPEN_S), 'intro')
+        self.assertTrue(b.named)
+        self.assertFalse(s.quiet())
+        self.assertEqual(s.tick(a, ('daily', 1, 1), True, b, True, True, t + tvshow.OPEN_S + tvshow.INTRO_S), 'live')
+        # watched again soon after: no titles
+        self.assertEqual(s.tick(a, ('daily', 2, 2), True, b, True, True, t + 30), 'loading')
+        for _k in range(100):
+            t += 0.05
+            frame.packet += 3
+            s.tick(a, ('daily', 2, 2), True, b, True, True, t + 30)
+        self.assertEqual(s.phase, 'live')

@@ -728,6 +728,8 @@ CREATE TABLE IF NOT EXISTS comments (
   created  INTEGER NOT NULL,
   updated  INTEGER NOT NULL,
   hidden   INTEGER NOT NULL DEFAULT 0,  -- taken down by the site's admin: shown to nobody but its driver
+  q        TEXT,                        -- the questionnaire's question (src/questions.js id), NULL: none (0059)
+  a        INTEGER,                     -- the answer picked: its index
   UNIQUE (target, steam_id)
 );
 CREATE INDEX IF NOT EXISTS comments_event ON comments (event_id);

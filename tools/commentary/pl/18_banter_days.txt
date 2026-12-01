@@ -2,7 +2,7 @@
 
 # ---- Boże Narodzenie
 ## scene festive_jumper | christmas
-L: Zofio, uwielbiam twój świąteczny sweter.
+L: Zosiu, uwielbiam twój świąteczny sweter.
 C: Dzięki, Marku. Świeci.
 L: Świeci?
 C: Tylko kiedy ktoś robi najlepszy czas.
@@ -15,7 +15,7 @@ C: Bardzo praktyczne.
 L: I makowiec w kształcie rowu. Żeby pamiętali.
 
 ## scene santa_sleigh | christmas
-L: Zofio, myślisz, że Mikołaj dałby radę przejechać odcinek?
+L: Zosiu, myślisz, że Mikołaj dałby radę przejechać odcinek?
 C: Z reniferami? Technicznie napęd na cztery koła.
 L: I sanie pełne prezentów jako balast.
 C: Świetnie na śniegu, Marku. Fatalnie na asfalcie.
@@ -24,10 +24,10 @@ C: Świetnie na śniegu, Marku. Fatalnie na asfalcie.
 C: Przyniosłam do kabiny makowiec, Marku.
 L: Domowy?
 C: Domowy.
-L: Zofio, jesteś najlepszą koleżanką na świecie.
+L: Zosiu, jesteś najlepszą koleżanką na świecie.
 
 ## scene secret_santa | christmas
-L: Zofio, kupiłaś już prezent na Mikołajki?
+L: Zosiu, kupiłaś już prezent na Mikołajki?
 C: Tak. Nie powiem ci, kogo wylosowałam.
 L: To ja?
 C: To tajemnica, Marku. Taka jest zasada.
@@ -41,7 +41,7 @@ C: Bo zatrzymuje się przy każdym domu.
 L~: Ha ha ha! Okropne! Uwielbiam.
 
 ## scene christmas_songs | christmas
-L: Cały tydzień mam w głowie kolędy, Zofio.
+L: Cały tydzień mam w głowie kolędy, Zosiu.
 C: Którą?
 L: Wśród nocnej ciszy. Ale ze zmianą biegów.
 C: Wśród nocnej ciszy, na trójce do dechy.
@@ -57,11 +57,11 @@ L: Rudolf z czerwoną flagą. Idealnie.
 C: Co masz w liście do Mikołaja, Marku?
 L: Przejażdżkę prawdziwym autem rajdowym.
 C: Z pilotem?
-L: Z tobą, Zofio. Oczywiście.
+L: Z tobą, Zosiu. Oczywiście.
 C: To urocze. Przyniosę opis.
 
 ## scene snow_for_christmas | christmas
-L: Myślisz, że będą białe święta, Zofio?
+L: Myślisz, że będą białe święta, Zosiu?
 C: Na odcinkach mam nadzieję, że tak.
 L: Dla kierowców?
 C: Dla widzów, Marku. Rajd na śniegu to najlepsza telewizja.
@@ -74,7 +74,7 @@ L: Będę potrzebował całego odcinka, żeby to strawić.
 
 # ---- Nowy Rok
 ## scene resolutions | newyear
-L: Postanowienia noworoczne, Zofio?
+L: Postanowienia noworoczne, Zosiu?
 C: Pić mniej herbaty.
 L: Naprawdę?
 C: Nie, Marku. Więcej herbaty. Dużo więcej herbaty.
@@ -83,7 +83,7 @@ C: Nie, Marku. Więcej herbaty. Dużo więcej herbaty.
 C: A ty, Marku?
 L: Mniej mówić, więcej słuchać.
 C: I jak idzie?
-L: Źle, Zofio. Idzie źle.
+L: Źle, Zosiu. Idzie źle.
 
 ## scene new_calendar | newyear
 C: Cały nowy rok daily, Marku.
@@ -93,7 +93,7 @@ L: Odcinek bonusowy!
 
 # ---- Halloween
 ## scene ghost_car | halloween
-L: Zofio, mówią, że na tym odcinku jeździ auto widmo.
+L: Zosiu, mówią, że na tym odcinku jeździ auto widmo.
 C: Auto widmo?
 L: Słychać je, ale nigdy go nie widać.
 C: Marku, to po prostu szybkie auto we mgle.
@@ -106,19 +106,19 @@ L: Dla mechaników absolutnie przerażające.
 
 # ---- dzień tygodnia
 ## scene monday_coffee | monday
-L: Poniedziałek, Zofio.
+L: Poniedziałek, Zosiu.
 C: Poniedziałek, Marku.
 L: Kawa?
 C: Duża, poproszę.
 
 ## scene monday_weekend | monday
-L: Jak weekend, Zofio?
+L: Jak weekend, Zosiu?
 C: Za krótki.
 L: Mój też. Cały czas oglądałem rajdy.
 C: Ja też, Marku. Mamy problem.
 
 ## scene friday_feeling | friday
-L: Jest piątek, Zofio!
+L: Jest piątek, Zosiu!
 C: Wiem. Mówiłeś mi cztery razy.
 L: Po prostu cieszę się na weekend.
 C: Więcej rajdów?
@@ -128,7 +128,7 @@ L: Więcej rajdów.
 C: Piątkowy wieczór, Marku. Pizza?
 L: Pierogi.
 C: Znowu pierogi?
-L: Pierogi są przez cały rok, Zofio.
+L: Pierogi są przez cały rok, Zosiu.
 
 ## scene weekend_lie_in | weekend
 C: Weekendowy odcinek. Wyspałeś się, Marku?
@@ -162,13 +162,13 @@ C: Szczęśliwa dla kogo?
 L: Dla sędziów. Zawsze wiedzą, gdzie jestem.
 
 ## scene minivan_gravel | any | after minivan
-L: Zofio, w zeszły weekend zabrałem minivana na szuter.
+L: Zosiu, w zeszły weekend zabrałem minivana na szuter.
 C: I?
 L: Potrzebuję nowego minivana.
 C: Mogłam ci to powiedzieć, Marku.
 
 ## scene cake_again | any | after my_cake
-L: Zofio, w kuchni znowu stoi ciasto.
+L: Zosiu, w kuchni znowu stoi ciasto.
 C: Znowu moje.
 L: Ile ty masz tych ciast?
 C: Wystarczająco dużo, żebyś zgadywał, Marku.
@@ -181,11 +181,11 @@ L: Gęba na kłódkę. Prawie.
 
 ## scene bet_paid | any | after the_bet
 C: Proszę, twoja kawa, Marku. Wygrałeś zakład.
-L: Wiedziałem! Dzięki, Zofio.
+L: Wiedziałem! Dzięki, Zosiu.
 C: Nie przyzwyczajaj się.
 
 ## scene kettle_learned | any | after kettle
-L: Zofio, nauczyłem się obsługiwać czajnik.
+L: Zosiu, nauczyłem się obsługiwać czajnik.
 C: Tak?
 L: Ma przycisk!
 C: Jestem z ciebie dumna, Marku.
@@ -194,7 +194,7 @@ C: Jestem z ciebie dumna, Marku.
 C: Znowu na nogach o piątej, Marku?
 L: Tym razem o wpół do piątej.
 C: Czemu?
-L: Rajd na nikogo nie czeka, Zofio.
+L: Rajd na nikogo nie czeka, Zosiu.
 
 ## scene captain_davis | any | after new_headphones
 C: Dalej w słuchawkach pilota, Marku?
@@ -202,13 +202,13 @@ L: Mówi kapitan. Proszę zapiąć pasy.
 C~: Ha ha. Proszę, nie.
 
 ## scene pineapple_again | any | after pizza_debate
-L: Jadłem wczoraj pizzę z ananasem, Zofio.
+L: Jadłem wczoraj pizzę z ananasem, Zosiu.
 C: Jestem rozczarowana, Marku.
 L: Była pyszna.
 C: Dalej jesteśmy przyjaciółmi. Ledwo.
 
 ## scene mom_called | any | after mom_watching
-L: Dzwoniła moja mama, Zofio. Pozdrawia cię.
+L: Dzwoniła moja mama, Zosiu. Pozdrawia cię.
 C: Dzień dobry jeszcze raz, mamo Marka!
 L: Mówi też, że za dużo gadam.
 C: Coraz bardziej ją lubię.
@@ -220,7 +220,7 @@ C: Przywiozłeś mi coś?
 L: Kamień. Bardzo szybki kamień.
 
 ## scene shopping_notes | any | after handwriting
-L: Zofio, w twoich notatkach jest: mleko, jajka i najlepszy czas.
+L: Zosiu, w twoich notatkach jest: mleko, jajka i najlepszy czas.
 C: Dwie z tych rzeczy są na później, Marku.
 
 ## scene sunglasses_lost | any | after sunglasses
@@ -235,13 +235,13 @@ L: Zostawiłem ci jednego. Robię postępy.
 C: To... właściwie całkiem miłe.
 
 ## scene fly_returns | any | after the_fly
-L: Zofio, mucha wróciła.
+L: Zosiu, mucha wróciła.
 C: Najlepiej poinformowana mucha w rajdzie?
 L: Teraz robi notatki.
 C: Do świąt zabierze ci pracę, Marku.
 
 ## scene classical_try | any | after warmup_music
-L: Spróbowałem przed programem muzyki klasycznej, Zofio.
+L: Spróbowałem przed programem muzyki klasycznej, Zosiu.
 C: I?
 L: Zasnąłem.
 C: O to chodzi, Marku. Ona uspokaja.
@@ -263,7 +263,7 @@ L: Ostatni międzyczas był bardzo emocjonujący.
 C: Kupię ci folię ochronną.
 
 ## scene teacup_corner | car | after corner_names
-L: Zofio, od ostatniego razu nazwałem kilka zakrętów.
+L: Zosiu, od ostatniego razu nazwałem kilka zakrętów.
 C: O nie.
 L: Ten tam to był Herbatnik. Rozkruszyli się.
 C~: Ha ha ha. Nieźle, Marku. Całkiem nieźle.

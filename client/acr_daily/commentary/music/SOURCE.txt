@@ -1,0 +1,12 @@
+The music of WATCH's opening titles and studio (tvshow.py), cut from one track:
+
+  "Cinematic Orchestral" by atlasaudio, Pixabay (track 635578), under the Pixabay Content License: free to use and
+  to modify, no attribution required (https://pixabay.com/service/license-summary/). Not sold or given out on its own:
+  here it is part of the app's broadcast.
+
+  opening.mp3   60.6 s - 74.6 s, faded out over its last 3 s       the titles (ACR DAILY)
+  bed.mp3        0.0 s - 20.0 s, faded in and out                   under the studio, quiet
+  bed2.mp3      22.2 s - 58.2 s, faded in and out                   under the studio, a little more going on
+  outro.mp3    103.4 s - 126.4 s, faded out over its last 4 s       the goodbye
+
+All loudness-normalised to -16 LUFS (ffmpeg loudnorm); played under the voices, quieter while they talk.

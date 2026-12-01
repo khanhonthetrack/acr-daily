@@ -89,16 +89,32 @@ class Offers(unittest.TestCase):
         self.submit(a, None)
         self.assertIsNone(a.comment_offer)
 
-    def test_its_card_pops_up_unless_the_next_daily_card_carries_it(self):
+    def test_no_window_the_questionnaire_waits_on_the_menu(self):
+        """The user, 1 Dec 2026: no comment window after the finish, a questionnaire on the menu's pages."""
+        from acr_daily import questionnaire
         a = bare_app()
         a.open_comment = mock.Mock()
         self.submit(a, {'ok': True, 'counted': True, 'status': 'finished', 'totalMs': 201456, 'rank': 3})
-        self.assertEqual(a.open_comment.call_args.kwargs['title'], 'SS1 FINISHED')   # (the both dailies driven: alone)
-        a.open_comment.reset_mock()
-        a._next_pending.add(1)                                       # the next-daily card to come: it carries it
-        self.submit(a, {'ok': True, 'counted': True, 'status': 'finished', 'totalMs': 201456, 'rank': 3})
         a.open_comment.assert_not_called()
         self.assertEqual(a.comment_offer['on'], DAY + '/1')
+        self.assertEqual((a.quiz['on'], a.quiz['title']), (DAY + '/1', 'SS1 FINISHED'))
+        self.assertIn(a.quiz['q'], [q['id'] for q in questionnaire.pool()])
+        self.assertEqual(questionnaire.question_for(DAY + '/1', '7')['id'], a.quiz['q'])
+
+    def test_the_questionnaire_sent_with_the_line(self):
+        from acr_daily import questionnaire
+        a = bare_app()
+        a.api.comment = mock.Mock(return_value={'comment': {}})
+        questionnaire.offer(a, {'on': DAY + '/1', 'what': 'SS1', 'kind': 'daily', 'short': 'SS1'})
+        q = questionnaire.by_id(a.quiz['q'])
+        questionnaire.pick(a, len(q['a']) - 1)
+        questionnaire.typed(a, 'Lost the rear in the hairpin')
+        with mock.patch('acr_daily.questionnaire.threading.Thread', **SYNC):
+            questionnaire.send(a, lambda fn, *x: fn(*x))
+        a.api.comment.assert_called_once_with(DAY + '/1', 'Lost the rear in the hairpin', q['id'], len(q['a']) - 1)
+        self.assertIsNone(questionnaire.pending(a))
+        questionnaire.offer(a, {'on': DAY + '/1', 'what': 'SS1', 'kind': 'daily', 'short': 'SS1'})
+        self.assertIsNone(questionnaire.pending(a))                  # (answered: not asked again)
 
     def test_never_after_a_time_trial_run(self):
         from acr_daily import ttui
@@ -153,13 +169,14 @@ class Sending(unittest.TestCase):
         box.failed.assert_called_once_with('too late to comment on that daily')
         box.sent.assert_not_called()
 
-    def test_the_card_stays_until_send_or_close(self):
-        """The user, 28 Nov 2026: the comment's window never goes by itself."""
+    def test_no_window_any_more(self):
+        """The user, 1 Dec 2026: "remove the window where people write comments": the questionnaire instead."""
         a = bare_app()
         a.comment_offer = {'on': DAY + '/1', 'what': 'SS1', 'kind': 'daily', 'short': 'SS1'}
-        with mock.patch('acr_daily.commentui.CommentCard') as card, mock.patch('acr_daily.commentui.threading'):
-            a.open_comment()
-        self.assertIsNone(card.call_args.kwargs['close_s'])
+        with mock.patch('acr_daily.commentui.CommentCard') as card:
+            self.assertIsNone(a.open_comment())
+        card.assert_not_called()
+        self.assertEqual(a.quiz['on'], DAY + '/1')
 
     def test_signed_out_no_card(self):
         a = bare_app()
