@@ -374,6 +374,12 @@ class InGameApp:
         except Exception as e:
             from . import waiting
             waiting.note('commentary: %r' % (e,))
+        try:                                         # (a motion rig's seat with the car watched: motion.py)
+            from . import motion
+            motion.tick(self.app)
+        except Exception as e:
+            from . import waiting
+            waiting.note('motion: %r' % (e,))
         if self.shown and not self.game_up():
             # the game gone (closed for a restart, crashed) with the pages on: they are not, and the app's questions go
             # to its window again (a review, 21 Nov 2026: they went to pages nobody saw and the set-up stopped)

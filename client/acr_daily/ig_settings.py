@@ -70,7 +70,7 @@ def page(ig):
     # game; the user, 20 Nov 2026: "most settings are outdated")
     from . import ig_copilot
     left = col(language_panel(a), timer_panel(a, o), ig_copilot.settings_panel(ig), commentary_panel(a),
-               fill=1)   # (COPILOT's voice; WATCH's commentators)
+               motion_panel(a), fill=1)   # (COPILOT's voice; WATCH's commentators; a motion rig)
     right = col(displays_panel(a), replays_panel(a), stream_panel(a), account_panel(a), save_panel(), about_panel(a, m),
                 admin_panel(a), fill=1)
     return row(left, sp(GAP), right)
@@ -106,6 +106,29 @@ def commentary_panel(a):
                          switch('comm_text', o['text'])),
                  setting(_('Volume'), None, under=choices('comm_vol', [(str(v), '%d%%' % v) for v in COMMENTARY_VOLUMES],
                                                           str(vol))))
+
+
+def motion_panel(a):
+    """A motion rig (motion.py): its seat moves with the car you WATCH, and with your driver's in COPILOT."""
+    from . import motion
+    o = motion.opts(a.s)
+    strength = min(motion.STRENGTHS, key=lambda v: abs(v - o['strength']))
+    words = _('Your seat moves with the car you watch, and with your driver\'s car in COPILOT. Set your motion '
+              'software to DiRT Rally 2.0 while you watch (UDP port %d).') % o['port']
+    if o['on'] and motion.sending():
+        words += ' ' + _('Sending now.')
+    return panel(_('Motion rig'),
+                 setting(_('Motion in WATCH and COPILOT'), words, switch('mot_on', o['on'])),
+                 setting(_('When'), _('WATCH only moves the seat with the camera in the car, or always. COPILOT always.'),
+                         under=choices('mot_when', [('incar', _('CAMERA IN THE CAR')), ('always', _('ALWAYS'))],
+                                       o['when'])),
+                 setting(_('Strength'), None, under=choices('mot_str', [(str(v), '%d%%' % v) for v in motion.STRENGTHS],
+                                                            str(strength))),
+                 setting(_('Turn around'), _('A movement the wrong way round on your rig? Turn it here.'),
+                         under=row(*[choice('mot_flip', f, label, f in o['flip'], pad=[0 if i == 0 else 6, 0, 0, 0])
+                                     for i, (f, label) in enumerate((('pitch', _('PITCH')), ('roll', _('ROLL')),
+                                                                     ('surge', _('SURGE')), ('sway', _('SWAY')),
+                                                                     ('heave', _('HEAVE'))))])))
 
 
 def stream_panel(a):
@@ -379,6 +402,19 @@ def click(ig, action, arg):
             c['volume'] = max(0, min(100, int(arg)))
         else:
             c['on' if action == 'comm_on' else 'text'] = on
+        a.save_settings()
+    elif action in ('mot_on', 'mot_when', 'mot_str', 'mot_flip'):   # (a motion rig: motion.py)
+        mo = a.s.setdefault('motion', {})
+        if action == 'mot_on':
+            mo['on'] = on
+        elif action == 'mot_when':
+            mo['when'] = 'always' if arg == 'always' else 'incar'
+        elif action == 'mot_str':
+            mo['strength'] = max(0, min(100, int(arg)))
+        else:
+            from . import motion
+            flips = [f for f in (mo.get('flip') or []) if f in motion.FLIPS]
+            mo['flip'] = [f for f in flips if f != arg] if arg in flips else flips + [arg] if arg in motion.FLIPS else flips
         a.save_settings()
     elif action == 'stream':                         # (broadcastfeed.py: the overlay for OBS)
         from . import broadcastfeed

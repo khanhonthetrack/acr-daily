@@ -8,7 +8,10 @@ What the game actually fills in (checked on real runs):
   physics  +0    int    physics packet id: ~333 per second of game time, a clock of its own
   physics  +4/+8 float  throttle / brake 0..1;  +16 int gear;  +20 int rpm;  +24 float steering -1..1
   physics  +28   float  speed km/h
-  physics  +72   float  wheel loads x4 (N): all near 0 = the car is in the air
+  physics  +44   float  g-forces x3, in g (1 Dec 2026, against a recorded run: [0] + = toward the car's LEFT, [1] + = up,
+                        gravity left out, landings up to 24, [2] + = speeding up). The game's every physics step: read 20
+                        times a second they carry the road's bumps too (motion.py: a motion rig's heave)
+  physics  +72  float  wheel loads x4 (N): all near 0 = the car is in the air
   physics  +208  float  heading, pitch, roll (radians). Checked on a recorded run against the tyre contact points:
                         forward = (-sin h, 0, cos h), right = (-cos h, 0, -sin h), y up; pitch > 0 = nose up,
                         roll > 0 = the right side up
@@ -50,6 +53,7 @@ class Frame:
     heading: float = 0.0    # radians (see the top of this file)
     pitch: float = 0.0
     roll: float = 0.0
+    acc: tuple = (0.0, 0.0, 0.0)  # g-forces (see the top of this file: left, up, forward), in g
 
 
 def steam_account():
@@ -94,8 +98,9 @@ def frame_from_bytes(t, graphics, physics, static):
     air = struct.unpack_from('<f', physics, 288)[0] if physics and len(physics) >= 292 else 0.0
     loads = struct.unpack_from('<4f', physics, 72) if physics and len(physics) >= 88 else (1000.0,) * 4
     hpr = struct.unpack_from('<3f', physics, 208) if physics and len(physics) >= 220 else (0.0, 0.0, 0.0)
+    acc = struct.unpack_from('<3f', physics, 44) if physics and len(physics) >= 56 else (0.0, 0.0, 0.0)
     return Frame(t, packet, clock, x, z, speed, _wstr(static[68:134]), _wstr(static[134:200]),
-                 pp, gas, brake, steer, gear, rpm, air, max(loads) < 50.0, y, *hpr)
+                 pp, gas, brake, steer, gear, rpm, air, max(loads) < 50.0, y, *hpr, acc=acc)
 
 
 class _Block:

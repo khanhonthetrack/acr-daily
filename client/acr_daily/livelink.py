@@ -12,6 +12,7 @@ that distance rather than jumping. motion() gives the speed along the curve too:
 the car on with it every frame, between the app's updates (ghostui.py).
 """
 import base64
+import bisect
 import collections
 import json
 import math
@@ -72,6 +73,29 @@ ROLL_M = 0.5             # ...moved further than this since: moving
 
 def _wrap(a):
     return (a + math.pi) % (2 * math.pi) - math.pi
+
+
+G_MAX = 50.0             # (a sample's g-forces: plain numbers within this, else none sent)
+G_NEAR_MS = 150          # g_at: from a sample at most this far away (a little over two samples' gap)
+
+
+def _acc_of(f):
+    """A frame's g-forces as sent beside its sample ([left, up, forward] in g, telemetry.py), or None (not known)."""
+    acc = getattr(f, 'acc', None)
+    try:
+        out = [round(float(v), 2) for v in acc]
+    except (TypeError, ValueError):
+        return None
+    if len(out) != 3 or not all(math.isfinite(v) and abs(v) <= G_MAX for v in out):
+        return None
+    return out
+
+
+def good_g(x):
+    """One sample's g-forces as they come: [left, up, forward], plain numbers within G_MAX."""
+    return (isinstance(x, (list, tuple)) and len(x) == 3 and
+            all(isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) and abs(v) <= G_MAX
+                for v in x))
 
 
 def _hermite(p0, p1, m0, m1, h, u):
@@ -214,16 +238,25 @@ class LiveDriver:
         self.fin_ms = None           # their stage clock as it stopped at the finish (their samples' clock runs on after it)
         self.pre = False             # driving before the start: their samples on a clock of their own (time shown 0)
 
-    def add(self, samples, now):
+    def add(self, samples, now, g=None):
+        """Their samples as they come; g: the g-forces at each (their app's from 1 Dec 2026, the 's' message's 'g':
+        one per sample, in the same order), or None."""
         if self.trace.ms and self.start_wall is not None:
             # just before this batch, their newest sample was this much older than the best case (ms): playing back
             # at least this far behind it, there is always a sample after the one being drawn
             self._late.append((now - self.start_wall) * 1000.0 - self.trace.ms[-1])
-        for s in samples:
+        if not (isinstance(g, list) and len(g) == len(samples)):
+            g = None
+        for i, s in enumerate(samples):
             if self.trace.ms and s[0] <= self.trace.ms[-1]:
                 continue
             self.trace.s.append(tuple(s))
             self.trace.ms.append(s[0])
+            if g is not None and good_g(g[i]):
+                gs = self.__dict__.setdefault('gs', ([], []))       # (their clocks, their g-forces)
+                if not gs[0] or s[0] > gs[0][-1]:
+                    gs[0].append(s[0])
+                    gs[1].append(tuple(float(v) for v in g[i]))
         if self.trace.ms:
             w = now - self.trace.ms[-1] / 1000.0
             self.start_wall = w if self.start_wall is None else min(self.start_wall, w)
@@ -366,6 +399,25 @@ class LiveDriver:
         if c is None:
             return None
         return smooth_at(self.trace.s, c)
+
+    def g_at(self, ms):
+        """Their g-forces at their clock ms ([left, up, forward] in g, telemetry.py), eased between the two samples
+        either side; None when their app sends none, or none near (G_NEAR_MS)."""
+        gs = getattr(self, 'gs', None)
+        if not gs or not gs[0]:
+            return None
+        clocks, vals = gs
+        n = len(clocks)                                  # (another thread may be adding to them: read as far as known)
+        i = bisect.bisect_right(clocks, ms, 0, n) - 1
+        if i < 0:
+            return vals[0] if clocks[0] - ms <= G_NEAR_MS else None
+        if i >= n - 1:
+            return vals[n - 1] if ms - clocks[n - 1] <= G_NEAR_MS else None
+        a, b = clocks[i], clocks[i + 1]
+        if b - a > G_NEAR_MS * 2:
+            return None                                  # (a gap in them: none rather than one made up)
+        u = (ms - a) / float(b - a)
+        return tuple(p + (q - p) * u for p, q in zip(vals[i], vals[i + 1]))
 
     def pose(self, now):
         """Where they are drawn now (x, y, z, heading, pitch, roll), or None."""
@@ -661,7 +713,7 @@ class LiveLink:
             if f.clock_ms >= self._last_sample + SAMPLE_MS:
                 self._last_sample, self._sample_wall = f.clock_ms, now
                 self._batch.append([f.clock_ms, round(f.x, 2), round(f.y, 2), round(f.z, 2), round(f.heading, 4),
-                                    round(f.pitch, 4), round(f.roll, 4)])
+                                    round(f.pitch, 4), round(f.roll, 4), _acc_of(f)])
         elif now - self._clock_wall >= FROZEN_S:
             # The clock stopped (the finish, or the game paused). Still moving: the run goes on, on a clock that keeps
             # counting from the last sample (the car rolling on past the finish line, seen by the others; the user,
@@ -674,7 +726,7 @@ class LiveLink:
                 if virt >= self._last_sample + SAMPLE_MS and virt < 3 * 3600 * 1000:
                     self._last_sample, self._sample_wall = int(virt), now
                     self._batch.append([self._last_sample, round(f.x, 2), round(f.y, 2), round(f.z, 2),
-                                        round(f.heading, 4), round(f.pitch, 4), round(f.roll, 4)])
+                                        round(f.heading, 4), round(f.pitch, 4), round(f.roll, 4), _acc_of(f)])
             elif now - self._clock_wall < STAND_MAX_S:
                 self._batch = []
                 self._stand(f, now, -int(run_id or 1))
@@ -682,7 +734,12 @@ class LiveLink:
         every = CREW_SEND_S if str(room or '').startswith('cp:') else SEND_S   # (a COPILOT crew's: sooner)
         if self._batch and now - self._last_send >= every:
             self._last_send = now
-            m = {'t': 's', 'track': f.track, 'at': self._at, 'run': int(run_id or 0), 's': self._batch}
+            m = {'t': 's', 'track': f.track, 'at': self._at, 'run': int(run_id or 0), 's': [x[:7] for x in self._batch]}
+            # (the g-forces at each sample, beside them: a motion rig's seat moves with the car watched, motion.py.
+            # Their own list, not in the samples: an app or relay from before takes samples of 7 numbers only)
+            gs = [x[7] for x in self._batch]
+            if all(gs):
+                m['g'] = gs
             if room:
                 m['room'] = room
             if self.root:
@@ -903,7 +960,7 @@ class LiveLink:
                 r = m.get('root')
                 if isinstance(r, list) and len(r) == 2 and all(isinstance(v, (int, float)) for v in r):
                     d.root = (float(r[0]), float(r[1]))
-                d.add(m.get('s') or [], now)
+                d.add(m.get('s') or [], now, m.get('g'))
                 d.add_dash(m.get('d'))
             elif t == 'bye':
                 d = self.drivers.get(m.get('id'))
