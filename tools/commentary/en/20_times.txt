@@ -1,0 +1,240 @@
+# Times said aloud (the user, 1 Dec 2026: "discuss times, by mentioning times (minutes, seconds, miliseconds, what time
+# it is etc.)"). {TIME}: a run's time (a finish: theirs; the studio: the time to beat), {GAP}: a gap at a split,
+# {CLOCK}: the time of day. Each piece around them is recorded on its own (record.py), the number put in while watching.
+
+## finish_time | lead | high
+They stop the clock at {TIME}!
+{TIME}! That's their time!
+And the time is {TIME}!
+On the clock: {TIME}!
+They're home in {TIME}!
+{TIME} for this crew! Let's see where that puts them!
+A time of {TIME}!
+The clock says {TIME}!
+That's {TIME} on the board!
+They bring it home in {TIME}!
+Finished, in {TIME}!
+{TIME}! Not bad at all!
+And it's {TIME} for them!
+There's the time: {TIME}!
+Across the line in {TIME}!
+{TIME}, and they'll take that!
+Stopwatch says {TIME}!
+They did it in {TIME}!
+Official time: {TIME}!
+{TIME} on a stage like this. Respect!
+
+## colour_finish_time | colour | normal
+{TIME}. That's a solid effort, Davis.
+{TIME}. Not perfect, but very respectable.
+They'll look at that {TIME} and think there's more in it.
+{TIME} on this stage. I'd sign for that.
+A {TIME}. Tidy, if not spectacular.
+That {TIME} will be hard to forget.
+{TIME}. That's the reward for staying on the road.
+I've got them down for {TIME}. A good, honest run.
+{TIME}. Somewhere in there is a few tenths they'll want back.
+{TIME}, Davis. They'll be happy with most of that.
+{TIME}. That's a time with real commitment in it.
+A {TIME} today. On these roads, that's not nothing.
+{TIME}. The splits told the story, and the finish confirms it.
+So, {TIME}. Let's see who can beat it.
+{TIME}. That's what a clean run looks like.
+{TIME}. A brave one, that.
+
+## split_time_up | lead | high
+{GAP} up on the best at this split!
+They're {GAP} quicker than anyone here!
+{GAP} ahead of the fastest time!
+Up by {GAP}! This is on!
+That's {GAP} under the best split!
+{GAP} faster at this point! Wow!
+Look at that, {GAP} in hand!
+Green split! {GAP} up!
+They've found {GAP}! Incredible!
+{GAP} better than the leader here!
+{GAP} up, and they're not slowing down!
+Quicker by {GAP}! Keep it going!
+{GAP} up on the day's best!
+That split is {GAP} quicker! Purple!
+
+## split_time_down | lead | normal
+{GAP} down at the split.
+They're {GAP} behind the best here.
+Down by {GAP} at this point.
+{GAP} off the pace at the split.
+That's {GAP} slower than the leader.
+{GAP} adrift at this split.
+{GAP} down, but plenty of road left.
+They've lost {GAP} so far.
+{GAP} behind. They'll need to find it somewhere.
+At the split, {GAP} down.
+{GAP} slower here. Not over yet.
+Behind by {GAP} at this marker.
+{GAP} down on the fastest.
+That's {GAP} to make up.
+{GAP}. A lot to claw back.
+{GAP} down. Come on, push!
+
+## colour_split_up | colour | high
+{GAP} up, Davis. That is serious pace.
+{GAP} ahead. They're carrying so much speed.
+That's {GAP} found. Where is it coming from?
+{GAP} up. If they hold it, that's a new benchmark.
+{GAP} in hand. Now don't throw it away.
+{GAP} quicker. Every corner perfect so far.
+{GAP} up at the split. I'm impressed.
+{GAP}. That's a huge margin on a stage like this.
+{GAP} ahead, Davis. Keep breathing, everybody.
+{GAP} up. The leader won't enjoy watching this.
+{GAP}. That's the commitment we talked about.
+{GAP} up. Let's not jinx it.
+
+## colour_split_down | colour | normal
+{GAP} down, Davis. Not the end of the world.
+{GAP} behind. They're being careful, I think.
+That's {GAP}. A small mistake, maybe.
+{GAP} down. The second half suits them better.
+{GAP}. Too cautious through the first part.
+{GAP} behind at the split. They'll want that back.
+{GAP} down. Not a disaster on a stage this long.
+{GAP} lost. I think they overslowed a couple of corners.
+{GAP} down. The grip just isn't there for them.
+{GAP}, Davis. They'll need a perfect finish.
+{GAP} behind. Steady, but not quick enough yet.
+{GAP} down. Still very much in the game.
+{GAP}. That's a lot to find in a few kilometres.
+{GAP} adrift. Patience will be key now.
+
+## leader_time | lead | normal
+The time to beat today: {TIME}!
+Top of the board: {TIME}!
+The best time so far is {TIME}.
+{TIME}. That's the target!
+Everybody's chasing {TIME} today.
+The benchmark stands at {TIME}.
+{TIME} sits at the top of the board.
+If you want to win today, you'll need to beat {TIME}.
+The fastest run of the day: {TIME}.
+{TIME}. Can anyone go quicker?
+Leading the way with {TIME}!
+That top time of {TIME} still stands.
+{TIME} is the number everybody's looking at.
+The clock to beat says {TIME}.
+
+## colour_leader_time | colour | normal
+{TIME} at the top, Davis. That's a very quick run.
+The best time is {TIME}. I'm not sure it'll fall today.
+{TIME}. That's a time with no mistakes in it.
+{TIME} is the target. It'll take a brave run to beat it.
+The leading time, {TIME}. Remarkable on these roads.
+{TIME}. I keep looking at the sectors. It's just clean everywhere.
+At the top: {TIME}. Somebody had a very good morning.
+{TIME}, Davis. That's going to be hard to touch.
+{TIME} leads. There's maybe a tenth in it. Maybe.
+{TIME}. Don't look too long at that time, it'll scare you.
+The fastest so far is {TIME}. It's beatable, but only just.
+{TIME}. That's the benchmark for everybody else today.
+
+## clock_now | lead | normal
+It's {CLOCK} here in the booth, and we're still going!
+{CLOCK} on my watch, and plenty more rally to come!
+For those just joining us, it's {CLOCK} and we're live on ACR Daily!
+It's {CLOCK}. Coffee number four, Sonia?
+{CLOCK} here, and the stage is still open!
+Just gone {CLOCK}. Stay with us!
+It's {CLOCK}. Time flies when you're watching rally!
+The time is {CLOCK}, and the action keeps coming!
+{CLOCK} in the booth. Anybody else hungry?
+It's {CLOCK}, everybody. Thanks for keeping us company!
+We're at {CLOCK}, and nobody wants to go home!
+{CLOCK} on the booth clock. Let's keep it rolling!
+It's {CLOCK}. Plenty of daylight on the stage, I hope!
+Checking the clock: {CLOCK}. Perfect time for some rally!
+
+## colour_clock_now | colour | normal
+It's {CLOCK}, Davis. We've been here a while.
+{CLOCK} already. Where did the time go?
+It's {CLOCK}. I should have brought a sandwich.
+{CLOCK} on my watch. Still plenty of time to drive today's dailies.
+It's {CLOCK}. Perfect time for another cup of tea.
+For anyone at home, it's {CLOCK}. Still time to set a run of your own.
+{CLOCK}. The stage doesn't care what time it is.
+It's {CLOCK}, and the board is still moving.
+{CLOCK}. Somebody's going to drive this stage tonight, I'm sure of it.
+It's {CLOCK}. Davis has been excited for hours.
+{CLOCK}. Every minute, a new chance to go top.
+It's {CLOCK}. Not too late for a brave run.
+
+# ---- the two talking times over (scenes); {TIME} is the time to beat, {GAP} the last gap, {CLOCK} the time of day
+## scene the_target | studio
+L: Sonia, what's the time to beat today?
+C: {TIME}, Davis.
+L: Is that beatable?
+C: Everything's beatable. That one just needs a perfect run.
+
+## scene what_time_is_it | any
+C: Davis, what time is it?
+L: It's {CLOCK}.
+C: Then I've been watching you drink coffee for far too long.
+L: And I'm not stopping now!
+
+## scene late_shift | studio
+L: It's {CLOCK}, Sonia. Who's still driving at this hour?
+C: Rally people, Davis. They never sleep.
+L: Neither do we, apparently.
+
+## scene gap_talk | car
+L: What was the gap at that last split, Sonia?
+C: {GAP}.
+L: Can they turn that around?
+C: On this stage? Stranger things have happened.
+
+## scene the_number | studio
+C: I keep staring at that top time, Davis.
+L: {TIME}. It's a big number. Well, a small number.
+C: A small number that everyone wants to be smaller.
+L: That's rally in one sentence!
+
+## scene beat_the_clock | any
+L: You know what the best thing about this sport is, Sonia?
+C: Go on.
+L: The clock never lies. {TIME} is {TIME}.
+C: And everybody's trying to make it a bit smaller.
+
+## scene tenths | car
+C: People don't realise how small the margins are, Davis.
+L: Tenths of a second!
+C: That last gap was {GAP}. That's a couple of corners, nothing more.
+L: A couple of corners and a lot of nerve.
+
+## scene clock_watch | any
+L: Sonia, you keep looking at your watch.
+C: It's {CLOCK}, Davis. I'm counting the runs still to come today.
+L: How many?
+C: Hopefully lots.
+
+## scene milliseconds | studio
+L: Sonia, how much is a thousandth of a second on a rally stage?
+C: About three centimetres at full speed.
+L: Three centimetres!
+C: Exactly. Today's best is {TIME}. Every centimetre counts.
+
+## scene breakfast_time | morning
+L: It's {CLOCK}. Rally for breakfast, Sonia!
+C: I'd rather have toast, Davis.
+L: Rally and toast, then.
+C: Now you're talking.
+
+## scene night_owls | night
+C: It's {CLOCK}, Davis. Are you sure people are still watching?
+L: Night owls, Sonia! The best audience there is!
+C: Hello, night owls.
+L: Stay with us!
+
+## scene the_math | studio
+C: Let me do the maths, Davis. The best time is {TIME}.
+L: Uh huh.
+C: Split that over the stage and you get more than a hundred kilometres an hour on average.
+L: On these roads? That's mad!
+C: That's why it's at the top.

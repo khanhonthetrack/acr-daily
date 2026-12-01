@@ -1,0 +1,486 @@
+# Mehr von allem, was sie ansagen (doppelt so viele Zeilen, gesprächig wie im Live-TV).
+
+## filler_drive | lead | normal
+Sie finden jetzt einen schönen Rhythmus.
+Schau, wie dieses Auto die Richtung wechselt!
+Vollgas durch die Bäume hier!
+Sie greifen diesen Abschnitt richtig an!
+Hart in die Eisen, und weiter!
+Das ist eine Menge Tempo hier durch!
+Rein in den Wald, und die Straße wird schmal!
+Schön sauber durch diese Kombination!
+Der Motor schreit, und ich auch!
+Schau, wie der Staub hinter ihnen in der Luft hängt!
+Sie nutzen jeden Zentimeter dieser Straße!
+Mutig über diese Kuppe!
+Runterschalten, und um die Haarnadel!
+Das Auto tanzt hier am Limit!
+Präzise, schnell, kontrolliert. Herrlich!
+Was für ein Stück Straße!
+Sauber bleiben, sauber bleiben!
+Sie tragen richtig viel Tempo hier durch!
+Der Beifahrer redet hier ohne Pause!
+Rein in die nächste Kurvenfolge!
+Sie haben einen Rhythmus gefunden und lassen ihn nicht los!
+Jede Kurve ein bisschen schneller!
+Die Straße windet sich, und sie winden sich mit!
+Quer, und wieder gerade!
+Ganz eng innen in dieser Linkskurve!
+Hier ist kein Platz für Fehler!
+Das war ganz knapp an der Böschung!
+Ein sanfter Drift durch diese hier!
+Voll bremsen für die Kreuzung, und weg!
+Früh hochgeschaltet aus der Kurve, schön sanft!
+Das Auto arbeitet hart auf dieser holprigen Straße!
+Volles Risiko durch die schnellen Passagen!
+Sie bremsen so spät!
+Schau, wie sie das Auto genau an die Kante setzen!
+Über die Welle, und das Auto wird leicht!
+Das ist echtes Rallyefahren!
+Jetzt durch die Ortsdurchfahrt!
+Eine lange Gerade, und der Motor singt!
+Ganz eng am Scheitelpunkt!
+Das Heck kommt, und sie fangen es!
+Gas, Bremse, Gas! Was für ein Tanz!
+Dieser Teil der Prüfung ist so schnell!
+Jetzt in den engen, kurvigen Teil!
+Sie fädeln hier durchs Nadelöhr!
+Schau dir das Tempo vor dieser Kurve an!
+Sie sind hier genau am Limit!
+Ruhig durch die enge Stelle!
+Das Auto bockt über die Spurrillen!
+Ein schneller Schwenk, und durch!
+Traumhafte Fahrzeugbeherrschung!
+Sie geben keinen Zentimeter her!
+Jetzt bergauf, hoch in die Hügel!
+Bergab, und das Tempo steigt!
+Ruhige Hände am Lenkrad!
+Bisher ein sehr selbstbewusster Lauf!
+Rein in den Schatten der Bäume!
+Und wieder raus ins Offene!
+Sie greifen jede Kurve an!
+Was für ein Sound durch den Wald!
+Pushen, pushen, pushen!
+
+## colour_chat | colour | normal
+Die Besten lassen das Auto aussehen, als fahre es auf Schienen.
+Rhythmus ist auf so einer Prüfung alles, Florian.
+In einer Kurve verlierst du eine Sekunde und holst sie nie wieder.
+Der Trick ist, schnell zu sein, wo es leicht ist, schnell zu sein.
+Die meisten verlieren Zeit am Kurvenausgang, nicht am Eingang.
+Der Belag ändert sich von Abschnitt zu Abschnitt so stark.
+Konzentration ist das Schwerste. Neun Minuten ohne einen einzigen Aussetzer.
+Ich schaue immer auf die Hände. Ruhige Hände, schneller Lauf.
+In der ersten Kurve gewinnt man keine Rallye, aber man kann sie verlieren.
+Die Stimme des Beifahrers ist das wichtigste Geräusch in diesem Auto.
+Eine gute Besichtigung macht einen guten Lauf. Eine großartige macht einen Sieger.
+Schau, wie früh sie einlenken. Das ist Erfahrung.
+Tempo ist leicht. Zu wissen, wo man es nicht nutzt, ist das Schwere.
+Auf den Kuppen holen die Mutigen Zeit.
+Die Reifen werden jetzt langsam heiß.
+Auf Schotter lenkt man mit dem Gas genauso wie mit dem Lenkrad.
+Auf Asphalt geht es um Präzision. Zentimeter.
+Auf Schnee geht es um Geduld. Das Auto fährt irgendwann.
+Ich sage immer: Ein sauberer Fahrer ist ein schneller Fahrer.
+Das Auto spricht die ganze Zeit über das Lenkrad mit ihnen.
+Ein guter Rallyefahrer hört dem Auto zu.
+Am Motorklang kann man viel ablesen.
+In den Bremszonen trennt sich das Gute vom Großartigen.
+Rallye ist der einzige Sport, bei dem sich die Arena alle paar Meter ändert.
+Jede Prüfung hat eine Kurve, die beißt. Der Trick ist, zu wissen, welche.
+Die meisten Unfälle passieren in den leichten Kurven, nicht in den schweren.
+Müdigkeit ist real. Die letzten Kilometer sind die härtesten.
+Die besten Läufe fühlen sich im Auto oft langsam an.
+Ich habe Fahrer auf derselben Prüfung um eine Zehntel gewinnen und verlieren sehen.
+Gewichtsverlagerung ist das Geheimnis. Bremsen zum Einlenken, Gas zum Rausfahren.
+Den perfekten Lauf gibt es nicht. Nur einen weniger unperfekten.
+Jeden Meter dieser Straße hat irgendwer auswendig gelernt.
+Das Heck will immer die Front überholen.
+Ein Rallyeauto ist ein wunderbarer Kompromiss aus Tempo und Überleben.
+Der Aufschrieb muss zu den Augen des Fahrers passen. Sonst ist es Raterei.
+Ich liebe es, wenn jemand mitten in der Prüfung seinen Rhythmus findet.
+Selbstvertrauen wächst Kurve für Kurve. Man kann zusehen.
+Einsatz kann man nicht vortäuschen. Die Uhr weiß es immer.
+Die Linie, die langsam aussieht, ist oft die schnelle.
+Die Straße wird mit jedem Auto abgefahrener.
+Diese Prüfung belohnt Mut und bestraft Gier.
+Ein kleines Lupfen hier und da kann einen ganzen Lauf retten.
+Die Schnellsten bremsen oft am wenigsten.
+Manche Kurven nimmt man im Glauben. Der Aufschrieb sagt voll, also voll.
+Zwischen einem großartigen Lauf und einem Unfall liegt oft ein Zentimeter.
+Schau auf die Linie. Sie machen die Straße gerade, wo es nur geht.
+Das Auto schwebt hier fast. Wunderschöne Balance.
+Ich wüsste gern, wie viel sie letzte Nacht geschlafen haben.
+Auf dieser Prüfung macht die Abstimmung einen riesigen Unterschied.
+Es geht darum, den Schwung durch die Kurven zu tragen.
+Auf Schotter kämpft man nicht mit dem Auto. Man tanzt mit ihm.
+Schau, wie sie die Querneigung nutzen, um das Auto zu drehen.
+Ruhige Hände, schnelle Füße. Das ist die Formel.
+Das Schwerste an der Rallye ist, im richtigen Moment mutig zu sein.
+Ein guter Beifahrer beruhigt den Fahrer mit einem einzigen Wort.
+Sie lesen die Straße vor sich wunderbar.
+Jede Welle auf dieser Straße wirft das Auto aus der Linie.
+Manche Abschnitte brauchen Mut, manche Geduld. Hier ist es Geduld.
+Die Bremspunkte sind hier knifflig. Ein bisschen Schatten, ein bisschen Sonne.
+Auf so einer langen Prüfung zählen die Reifen so viel wie der Fahrer.
+Ich glaube, sie heben sich etwas für den Schlussabschnitt auf.
+Vertrauen zwischen Fahrer und Beifahrer ist alles. Hier sieht man es.
+Man hört den Turbo durch diese Kurven richtig arbeiten.
+Ich liebe eine Prüfung mit allem: schnell, langsam, rauf und runter.
+Diese Straße verzeiht keinen faulen Moment.
+Die Besten wirken nie gehetzt, selbst bei Vollgas.
+Jede Zehntel kommt irgendwoher. Meistens aus dem Mut.
+Schau, wie ruhig das Auto auf den Geraden liegt. Gute Abstimmung.
+Das sind die Momente, die den Tag entscheiden.
+Auf dieser Prüfung wirkt die Ziellinie immer meilenweit weg.
+
+## launch | lead | high
+Weg von der Linie, und weg sind sie!
+Los, los, los!
+Ein sauberer Start!
+Die Ampel springt, und sie springen mit!
+Sauber weg von der Linie!
+Da ist der Start! Los geht's!
+Ein Raketenstart!
+Sie schießen von der Linie!
+Weg! Die Prüfung hat begonnen!
+Und die Uhr läuft!
+Los, mit ein bisschen Wheelspin!
+Perfekter Start!
+In die Prüfung, Vollgas!
+Und sie sind unterwegs!
+Ein starker Start!
+Launch Control, und ab!
+Sie sind los, und jetzt gilt's!
+Weg von der Linie, in die erste Kurve!
+
+## switch_car | lead | normal
+Gehen wir jetzt zu einem anderen Auto!
+Rüber zu einem anderen Team auf der Prüfung!
+Mal sehen, wie es bei diesen hier läuft!
+Autowechsel! Hier ist ein anderer Lauf!
+Schalten wir uns bei diesem Team zu!
+Hier ist noch jemand auf der Prüfung!
+Schauen wir mal bei diesem Auto rein!
+Rüber zu einer anderen Crew!
+Noch ein Auto auf der Prüfung, schauen wir zu!
+Mal sehen, was dieses Team kann!
+Hier ist noch jemand unterwegs!
+Folgen wir diesem eine Weile!
+Noch ein Lauf zum Genießen!
+Holen wir dieses Auto ein!
+Mal sehen, wie dieser Lauf läuft!
+Wir nehmen jetzt ein anderes Team auf!
+Bei diesem läuft es gut, schauen wir zu!
+Springen wir zu dieser Crew!
+Und hier ist noch ein Auto!
+Fahren wir mit diesem hier mit!
+
+## start_line | lead | normal
+Jetzt an der Startlinie, bereit!
+Der Countdown läuft!
+Warten auf die Ampel!
+Tief durchatmen an der Startlinie!
+Letzte Checks, und bereit!
+Sie stehen bereit und warten!
+Jeden Moment geht es los!
+Der Startposten zählt sie runter!
+Fünf, vier, drei...
+Der Motor brüllt an der Linie!
+Alles bereit am Start!
+Hier kommt der nächste Lauf!
+An der Linie, voll konzentriert!
+Die Ruhe vor dem Sturm!
+Warten auf den Start!
+
+## waiting | lead | normal
+Gerade niemand auf der Prüfung. Wir bleiben dran.
+Auf der Prüfung ist es im Moment ruhig.
+Wir warten auf das nächste Team.
+Eine kurze Pause im Geschehen.
+Es ist ruhig, aber sicher nicht lange.
+Wir warten auf den nächsten Fahrer.
+Im Moment ist niemand draußen.
+Ein Moment zum Durchatmen vor dem nächsten Lauf.
+Wir warten auf jemand Mutigen.
+Die Straße ist leer, fürs Erste.
+Immer noch warten wir auf das nächste Auto.
+Eine kleine Flaute im Geschehen.
+Jede Minute startet jemand.
+Ruhig auf der Prüfung. Bleiben Sie bei uns.
+Gerade fährt kein Auto.
+Die Streckenposten warten auch.
+Eine Pause im Fahrbetrieb.
+Die Prüfung ist bereit für die nächste Crew.
+Warten, warten, warten!
+
+## split_fastest_small | lead | high
+Knapp vorn bei der Zwischenzeit!
+Ein, zwei Zehntel vorn!
+Vorn, aber ganz knapp!
+Schneller, um Haaresbreite!
+Grün bei der Zwischenzeit, gerade so!
+Einen Hauch schneller!
+Ein winziger Vorsprung, aber vorn!
+Sie liegen vorn bei der Zwischenzeit!
+Gerade so vorn!
+Vorn, mit dem kleinsten Vorsprung!
+
+## split_fastest_big | lead | peak
+Weit vorn bei der Zwischenzeit!
+Massiv schneller!
+Ein riesiges Stück Zeit gut!
+Sie fliegen! Sekunden vorn!
+Das ist eine gigantische Zwischenzeit!
+Meilenweit vor der Bestzeit!
+Ein enormer Vorsprung!
+Schau dir diese Zeit an! Weit vorn!
+
+## split_close | lead | high
+So knapp bei der Zwischenzeit!
+Fast gleichauf!
+Um Haaresbreite!
+Nichts dazwischen bei der Zwischenzeit!
+Kopf an Kopf hier!
+Knapp dahinter, um ein Haar!
+Einen Hauch dahinter!
+Voll im Tempo!
+Praktisch dieselbe Zeit!
+Eng, so eng!
+
+## split_down_small | lead | normal
+Ein bisschen zurück bei der Zwischenzeit.
+Knapp neben dem Tempo.
+Ein paar Sekunden dahinter.
+Hier etwas langsamer.
+Nicht weit weg, aber dahinter.
+Ein kleiner Abstand bei der Zwischenzeit.
+Zurück, aber noch dabei.
+Da ist noch etwas zu holen.
+
+## split_down_med | lead | normal
+Sie verlieren Zeit.
+Ein ordentliches Stück dahinter.
+Mehrere Sekunden zurück.
+Nicht im Tempo bei der Zwischenzeit.
+Da ist Zeit verloren gegangen.
+Sie brauchen ein starkes Finish.
+Dahinter, und es wird mehr.
+Sie verlieren Boden.
+
+## split_down_big | lead | normal
+Weit zurück bei der Zwischenzeit.
+Da ist viel Zeit verloren gegangen.
+Das ist eine Menge Zeit.
+Sie sind weit weg vom Tempo.
+Eine harte Prüfung für sie.
+Weit zurück an dieser Stelle.
+
+## finish_fastest | lead | peak
+Die Schnellsten von allen! Was für ein Lauf!
+Das ist eine neue Bestzeit! Unglaublich!
+Ganz oben in der Wertung! Unfassbar!
+Sie sind die Schnellsten! Wow!
+Die neuen Spitzenreiter! Was für eine Fahrt!
+Bestzeit des Tages! Fantastisch!
+Das ist jetzt die Zeit, die es zu schlagen gilt!
+Die Schnellsten! Absolut die Schnellsten!
+Nummer eins! Was für ein Moment!
+Das ist der schnellste Lauf, den wir gesehen haben!
+
+## finish_podium | lead | high
+Das ist eine Podiumszeit!
+In die Top drei!
+Ein Podiumslauf! Großartig!
+Top drei, und verdient!
+Fürs Erste auf dem Podium!
+Das bringt sie in die Top drei!
+Ein Podium für dieses Team!
+Dritter oder besser! Toller Lauf!
+
+## finish_top10 | lead | high
+In den Top zehn!
+Eine Top-zehn-Zeit!
+Solide, und in die Top zehn!
+Das ist ein Top-zehn-Lauf!
+Klar in den Top zehn!
+Top zehn! Sehr schön!
+Eine gute Zeit, Top-zehn-Niveau!
+Und rein in die Top zehn!
+
+## finish_mid | lead | normal
+Eine Zeit im Mittelfeld.
+Sicher im Ziel, mitten im Feld.
+Ein solider Lauf, Mittelfeld.
+Mitte der Wertung für sie.
+Eine respektable Zeit.
+Rein ins Mittelfeld der Wertung.
+Sicher angekommen, im Mittelfeld.
+Nicht schlecht, Mitte des Feldes.
+
+## finish_close | lead | peak
+So nah an der Spitze!
+Knapp an der Bestzeit vorbei!
+Um Haaresbreite an der Führung vorbei!
+Fast die Schnellsten!
+Quälend knapp!
+Keine Sekunde hinter der Spitze!
+So knapp! Wow!
+Fast geschafft!
+
+## finish_slow | lead | calm
+Im Ziel, und das zählt.
+Wenigstens sind sie durch.
+Ein langsamer Lauf, aber sie haben es geschafft.
+Nicht die Schnellsten, aber im Ziel.
+Über die Linie, heil und gesund.
+Den werden sie vergessen wollen.
+Wenigstens sind sie angekommen.
+
+## stop | lead | peak
+Sie stehen!
+Das Auto steht still!
+Oh nein, sie bewegen sich nicht!
+Stillstand auf der Prüfung!
+Oh oh! Sie haben angehalten!
+Das Auto ist zum Stehen gekommen!
+Sie stecken fest!
+Gestoppt! Was ist passiert?
+Keine Bewegung vom Auto!
+Fürs Erste sind sie raus!
+
+## stop_long | lead | normal
+Immer noch gestoppt.
+Sie bewegen sich immer noch nicht.
+Ein langer Halt, das.
+Immer noch Stillstand da draußen.
+Das dauert eine Weile.
+Immer noch keine Bewegung.
+Sie verlieren viel Zeit.
+Immer noch fest.
+
+## impact | lead | peak
+Großer Einschlag!
+Sie haben etwas getroffen!
+Kontakt! Das war hart!
+Autsch! Ein heftiger Einschlag!
+Rums! Das gibt eine Delle!
+Da haben sie etwas gestreift!
+Ein schwerer Treffer!
+Zack! In die Böschung!
+Das war ein ordentlicher Rumpler!
+Getroffen! Hoffentlich ist alles okay!
+
+## big_moment | lead | peak
+Riesiger Moment!
+Whoa! Das war wild!
+Fast hätten sie es verloren!
+Gewaltiger Rutscher!
+Das war so knapp!
+Festhalten!
+Was für eine Rettung!
+Quer! Halten!
+Fast draußen!
+Großer, großer Moment!
+
+## jump | lead | high
+Riesig in der Luft!
+Sie fliegen!
+Hoch und drüber!
+In der Luft!
+Was für ein Satz!
+Abgehoben!
+Lift-off!
+Schau, wie sie fliegen!
+Hoch in der Luft!
+Gewaltiger Sprung!
+
+## reset | lead | high
+Zurück auf der Straße!
+Sie sind wieder dabei!
+Gefangen!
+Wieder auf Kurs!
+Sie rollen wieder!
+Wieder im Spiel!
+Und sie sind zurück!
+Und weiter geht's!
+
+## moving_again | lead | high
+Sie fahren wieder!
+Es geht weiter!
+Endlich wieder in Bewegung!
+Und los geht's wieder!
+In Bewegung! Gut!
+Motor läuft, und ab!
+Sie rollen wieder an!
+Wieder unterwegs!
+
+## gaining | lead | normal
+Sie holen auf!
+Jetzt gewinnen sie Zeit!
+Sie ziehen es heran!
+Hier finden sie Zeit!
+Sie werden schneller!
+Die Lücke schließt sich!
+Sie kämpfen sich zurück!
+
+## losing | lead | normal
+Hier verlieren sie Zeit.
+Sie fallen zurück.
+Sie lassen Zeit liegen.
+Sie verlieren den Anschluss.
+Das Tempo lässt nach.
+Nicht ihr bester Abschnitt.
+Wieder Zeit weg.
+
+## flat_out | lead | high
+Voll auf dem Gas!
+Fuß aufs Bodenblech!
+Maximaler Angriff!
+Bis zum Anschlag!
+Kein Lupfen!
+Alles rein!
+Volles Gas!
+Absolut voll!
+
+## final_km | lead | high
+Letzter Kilometer!
+Fast geschafft, nur noch ein Stück!
+Das Ziel ist in Sicht!
+Jetzt die Schlussgerade!
+Bringt es nach Hause!
+Die letzten Kurven!
+Fast an der Linie!
+Ein letztes Mal pushen!
+
+## halfway | lead | normal
+Halbzeit!
+Die halbe Prüfung ist geschafft!
+An der Halbzeitmarke!
+Fünfzig Prozent geschafft!
+Halbzeit, und es läuft gut!
+Jetzt die Mitte der Prüfung!
+
+## hairpin | lead | normal
+Enge Haarnadel!
+Um die Haarnadel!
+Voll in die Eisen für die Haarnadel!
+Handbremse rein!
+Herum um die Haarnadel!
+Langsam, langsam, und rum!
+
+## on_for_win | lead | high
+Die könnten das gewinnen!
+Das ist Siegertempo!
+Sie gehen auf die Spitze!
+Auf Kurs zur Bestzeit!
+Das könnte der Lauf sein!
+Hier entsteht ein Siegerlauf!
+
+## tv_move | lead | normal
+Wir wechseln zur anderen Daily!
+Gehen wir rüber zur anderen Prüfung!
+Zeit, die Prüfung zu wechseln!
+Ab zur anderen Daily!
+Mal sehen, was auf der anderen Prüfung los ist!
+Jetzt rüber zur anderen Daily!

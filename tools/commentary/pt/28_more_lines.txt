@@ -1,0 +1,339 @@
+# Mais sobre as especiais, os carros, o clima, a conversa e a narração.
+
+## stage_turini | colour | normal
+O Turini faz parte do Rali de Monte Carlo há décadas.
+Neve lá em cima, seco lá embaixo: o Turini adora surpreender.
+Cada grampo do Turini tem uma história.
+
+## stage_sisteron | colour | normal
+As estradas de Sisteron se abrem, e a velocidade sobe rápido.
+Uma cidadela vigia Sisteron, e os pilotos também.
+
+## stage_munster | colour | normal
+As estradas de Munster passam por vinhedos e florestas em poucos quilômetros.
+O queijo daqui é famoso. As curvas também deveriam ser.
+
+## stage_saverne | colour | normal
+Saverne castiga quem corta demais. As valetas são fundas.
+Uma especial que premia mais a precisão do que a coragem.
+
+## stage_elatia | colour | normal
+As pedras de Elatia são tão velhas quanto as montanhas. E tão duras quanto.
+Em Elatia, o carro que termina muitas vezes é o que vence.
+
+## stage_loutraki | colour | normal
+Em Loutraki o calor sobe do asfalto. Os pneus sentem cada grau.
+De longe, Loutraki parece tranquila. De perto, nem um pouco.
+
+## stage_hafren_n | colour | normal
+As lombadas de Hafren vêm uma atrás da outra. As notas têm que ser perfeitas.
+As florestas galesas no seu melhor, bem aqui.
+
+## stage_hafren_s | colour | normal
+Hafren Sul corre como um rio. Rápida e suave, se você acertar.
+Uma especial longa e exigente no coração da floresta.
+
+## stage_vargasen | colour | normal
+A neve aqui é bem compactada. Os cravos mordem que é uma beleza.
+Vargåsen é uma especial de alta velocidade no gelo. Precisa de nervos de aço.
+
+## stage_fredriksberg | colour | normal
+As lombadas de Fredriksberg na neve estão entre os saltos mais assustadores do rali.
+A floresta é densa e a estrada é estreita. Entrega o tempo todo.
+
+## stage_london | colour | high
+Westminster nunca ouviu nada parecido.
+O Tâmisa, o Parlamento, e um carro de rali passando de lado. Só no ACR.
+
+## stage_lousa | colour | normal
+As montanhas da Lousã já viram os maiores pilotos da história.
+A torcida aqui sabe cada curva de cor.
+
+## stage_thierache | colour | normal
+Na Thiérache, as cercas vivas escondem as curvas até o último segundo.
+Um campo tranquilo, até o rali passar.
+
+## stage_erables | colour | normal
+Uma estradinha com muita personalidade.
+Os bordos ladeiam a estrada como se fossem espectadores.
+
+## stage_chile | colour | normal
+A terra chilena é rápida e solta. Os carros flutuam por cima.
+Uma velocidade enorme pelos pinheirais.
+
+## stage_catalunya | colour | normal
+O asfalto catalão é liso, mas as curvas chegam rápido.
+Uma especial pros pilotos precisos.
+
+## stage_corsica | colour | normal
+A Córsega nunca te dá uma reta longa o bastante pra relaxar.
+Grampo, grampo, grampo. E depois mais um grampo.
+
+## stage_greece_wrc | colour | normal
+Aqui as pedras podem acabar com um rali num instante.
+Nessa terra grega, primeiro sobreviver, depois ser rápido.
+
+## stage_kenya | colour | normal
+As grandes planícies do Quênia parecem fáceis. Escondem buracos e pedras.
+Uma especial em que o carro precisa ser feito pra durar.
+
+## stage_mexico | colour | normal
+Lá no alto dos morros, as estradas se retorcem e sobem.
+Aqui em cima o motor fica sem fôlego.
+
+## stage_panzerplatte | colour | normal
+Placas de concreto com juntas que sacodem o carro até desmontar.
+Uma das especiais mais temidas do esporte.
+
+## stage_arganil | colour | normal
+A terra de Arganil é lendária. Rápida, fluida e poeirenta.
+O público de Arganil faz parte da lenda.
+
+## stage_umea | colour | normal
+Em Umeå a neve é funda e os dias são curtos.
+Aurora boreal, estradas do norte, velocidade do norte.
+
+## wx_clear | colour | normal
+Sol e estradas secas. Hoje não tem desculpa.
+Um dia perfeito pra um tempo rápido.
+O tempo com que todo piloto sonha.
+
+## wx_cloud | colour | normal
+Céu cinza, mas a estrada continua seca.
+Nublado e fresco. Os pneus vão gostar.
+Nuvens lá em cima. Tomara que não chova.
+
+## wx_fog | colour | normal
+Neblina entre as árvores. Agora as notas são tudo.
+Visibilidade ruim. Confiança e coragem.
+Uma especial com neblina hoje. Assustadora e escorregadia.
+
+## wx_lightrain | colour | normal
+Uma garoa. Só o bastante pra deixar todo mundo na dúvida.
+Estradas úmidas, e uma aderência que vem e vai.
+
+## wx_rain | colour | normal
+Chuva forte. Um verdadeiro teste de nervos.
+Água pra todo lado. Só movimentos suaves.
+Está caindo um temporal. Cuidado agora.
+
+## wx_storm | colour | high
+Uma tempestade sobre a especial. Agora é sobrevivência.
+Trovão e chuva. Hoje terminar já é uma vitória.
+
+## wx_lightsnow | colour | normal
+Uma camadinha de neve. Bonito, e traiçoeiro.
+Uma neve fraca caindo. A estrada vai ficando branca.
+
+## wx_snow | colour | normal
+Neve pra todo lado. Rali de inverno no seu melhor.
+Neve funda na estrada. Fica nos sulcos.
+
+## wx_blizzard | colour | high
+Uma nevasca! A visibilidade é quase zero.
+Isso é loucura. Uma loucura maravilhosa.
+
+## tod_morning | colour | normal
+Largada cedo hoje. Pneus frios, mãos frias.
+Luz da manhã, sombras compridas na estrada.
+
+## tod_midday | colour | normal
+Sol do meio-dia, lá no alto.
+Meio do dia. Claro e limpo.
+
+## tod_afternoon | colour | normal
+Tarde na especial. A estrada esquentou o dia inteiro.
+O sol está baixando. Cuidado com as sombras.
+
+## tod_evening | colour | normal
+A noite está chegando. A luz está indo embora.
+Os faróis acendem com a chegada da noite.
+
+## tod_dusk | colour | normal
+O entardecer. A luz mais difícil pra pilotar.
+O sol quase sumiu. As árvores ficam mais escuras.
+
+## tod_night | colour | normal
+Especial noturna. Só os faróis e a estrada.
+Pilotar no escuro. Confiança total nas notas.
+
+## surf_gravel | colour | normal
+Terra hoje. Solta, escorregadia, espetacular.
+Na terra, o carro está sempre se mexendo embaixo de você.
+Pedra voando pra todo lado. Rali na terra de verdade.
+
+## surf_tarmac | colour | normal
+Asfalto hoje. Aderência, precisão e velocidade.
+No asfalto, cada centímetro conta.
+Rápido e suave. O sonho de quem é especialista em asfalto.
+
+## surf_snow | colour | normal
+Neve e gelo hoje. Cravos e coragem.
+Na neve, a paciência é o caminho mais rápido.
+Um conto de inverno, a cento e sessenta por hora.
+
+## car_classic | colour | normal
+Um clássico. Puro, bruto e lindo.
+Rali raiz. Nenhuma eletrônica pra ajudar.
+
+## car_groupb | colour | high
+Um monstro do Grupo B. Segurem-se.
+Os carros de rali mais potentes já construídos.
+
+## car_groupa | colour | normal
+Um Grupo A. Os anos noventa no seu melhor.
+Quadradão, resistente e rápido.
+
+## car_wrc | colour | normal
+Um World Rally Car. O topo do esporte.
+Feito pra velocidade, feito pra tudo.
+
+## car_rally2 | colour | normal
+Um Rally2. Rápido, equilibrado e confiável.
+A espinha dorsal do rali no mundo inteiro.
+
+## car_rally4 | colour | normal
+Um Rally4. Pequeno, leve e muito divertido.
+Num Rally4, o embalo é tudo.
+
+## colour_fact | colour | normal
+Um carro de rali moderno vai de zero a cem em menos de três segundos na terra.
+Os pilotos podem perder até dois quilos de suor numa especial longa e quente.
+Numa especial rápida, o navegador muitas vezes lê mais de cem notas por minuto.
+As especiais às vezes são estradas públicas fechadas, usadas por agricultores no dia anterior.
+Alguns dos ralis mais antigos do mundo começaram há mais de cem anos.
+Pneus de neve com cravos têm centenas de pequenas pontas de metal cada um.
+A gaiola de proteção é uma boa parte do peso de um carro de rali.
+Os saltos mais longos do rali já passaram dos setenta metros.
+As notas começaram como simples desenhos. Hoje são uma língua própria.
+Os carros de rali têm proteções extra fortes embaixo pra aguentar as pedras.
+A suspensão de um carro de rali tem muito mais curso que a de um carro de rua.
+Os primeiros ralis eram mais testes de resistência do que de velocidade.
+Em alguns países, a torcida se espreme em dez fileiras na beira da especial.
+Toda equipe de rali leva peças de reposição pra quase o carro inteiro.
+O freio de mão de um carro de rali é hidráulico, feito pros grampos fechados.
+Os pilotos muitas vezes percorrem a especial de cabeça antes de pilotar.
+Um bom reconhecimento pode levar dias num rali longo.
+Os carros de rali usam câmbio sequencial pra trocas relâmpago.
+O anti-lag mantém o turbo girando, por isso os estouros.
+Em alguns ralis, os carros rodam centenas de quilômetros em estrada comum entre as especiais.
+
+## colour_chat | colour | normal
+Eu sempre digo: olhem a saída da curva, não a entrada.
+O piso te conta quantos carros já passaram.
+Nessa especial é preciso ter coragem duas vezes: pra entrar e pra se manter.
+Olhem as marcas na terra. É por ali que os rápidos passam.
+Tem piloto que odeia essa especial. Os rápidos adoram.
+O carro fica mais leve à medida que queima combustível. Eles vão sentir isso no fim.
+Dá pra ver quando o piloto confia nas notas. Ele não tira o pé.
+É incrível o quanto dá pra ver daquele banco, e o pouco também.
+Eu adoraria ouvir o rádio dessa passagem.
+As passagens mais rápidas muitas vezes parecem as mais calmas.
+É tudo questão de equilíbrio. Frente e traseira trabalhando juntas.
+Olha a poeira. Ela te diz pra onde está o vento.
+É nesse trecho que se ganha a especial.
+Estou olhando as mãos de novo. Muito calmas.
+Aqui eles fazem uma trajetória um pouco diferente da dos líderes.
+Na sombra tem muita aderência, no sol tem menos.
+O piso aqui parece bolinha de gude.
+Leva anos pra aprender a ler uma estrada assim.
+Nessa especial, a trajetória mais corajosa nem sempre é a mais rápida.
+A velocidade que eles levam nas curvas rápidas dá medo.
+Aqui precisa de um carro que vire rápido.
+A inclinação ajuda nesse trecho. Dá pra se apoiar nela.
+O navegador está fazendo por merecer agora.
+É aqui que as longas horas de treino compensam.
+Repara como eles nunca hesitam. Decidiu, vai.
+Uma especial dessas é uma conversa entre o carro e o piloto.
+Eles estão esterçando com o acelerador. Que técnica linda.
+Acho que hoje o carro está funcionando muito bem pra eles.
+Isso é pilotagem de precisão no seu melhor.
+Cada curva aqui é um pequeno quebra-cabeça.
+Eles parecem estar em casa nessa estrada.
+No meio da especial é onde a concentração cai. Hoje não.
+A frenagem aqui pede um toque de pluma.
+Atenção na lombada que está chegando. Ela esconde uma curva que fecha.
+Dá pra ver que fizeram a lição de casa nessa especial.
+Gosto de como eles se posicionam cedo pra próxima curva.
+A estrada estreita aqui. Nenhum espaço pra erro.
+Essa derrapadinha na saída da curva foi muito bem dosada.
+Esse trecho pegou muita gente hoje.
+O ritmo aqui é o que separa os melhores.
+
+## filler_drive | lead | normal
+Entre as árvores numa velocidade incrível!
+O carro está flutuando sobre essas ondulações!
+Olha essa entrega!
+Mais uma curva, mais uma derrapada!
+Eles estão voando de verdade!
+Na longa curva à esquerda!
+Freada forte de novo!
+Que bela trajetória!
+Na dobra rápida, de pé embaixo!
+Subindo o morro, motor rugindo!
+A estrada serpenteia na frente deles!
+Isso prende a atenção!
+De lado no meio da poeira!
+Uma retinha, e freio!
+Que precisão!
+Colados em cada tangência!
+O carro está trabalhando demais!
+Esse carro está numa missão!
+Saindo da inclinação, e lá vão!
+Muita entrega na lombada!
+Agora eles estão ligados de verdade!
+De volta pras árvores!
+Olha essa velocidade!
+Nenhuma hesitação!
+Perfeito naquela chicane!
+A traseira escapou, e eles estão adorando!
+Uma troca de direção brilhante!
+Empurrando até o limite absoluto!
+Ladeira abaixo, e acelerando!
+Que passagem está virando essa!
+Eles passam pelos espaços!
+O carro dança nos sulcos!
+Uma sequência limpa e rápida!
+Pelo cruzamento, e foram!
+Estão no limite da aderência!
+Entrega, entrega, entrega!
+Uma pilotagem de tirar o fôlego!
+Rápido, mais rápido, rapidíssimo!
+Atacando o próximo trecho!
+Aqui não sobra um centímetro!
+
+## waiting | lead | normal
+A especial está tirando um descansinho.
+Ninguém lá fora agora, mas a tabela continua interessante.
+Um momento de calma na estrada.
+Esperando a próxima dupla corajosa.
+Uma pausa na especial. Os fiscais estão esticando as pernas.
+O próximo carro pode largar a qualquer minuto.
+Uma especial vazia. A calma entre as tempestades.
+A gente vai estar aqui quando o próximo carro largar.
+A estrada espera o próximo desafiante.
+Continua calmo lá fora.
+
+## colour_studio | colour | normal
+Os líderes foram muito consistentes hoje.
+Uns sustos na tabela, mas o topo está limpo.
+Olha como o top cinco está apertado.
+Uns nomes surpreendentes no top dez hoje.
+O tempo a ser batido é muito bom.
+Ainda tem bastante tempo pra correr a daily.
+A tabela está ficando cheia.
+Adoro ver nomes novos perto do topo.
+
+## start_line | lead | normal
+Estão na linha, esperando o sinal!
+Motores quentes, dupla pronta!
+Respira fundo, e vamos lá!
+Alinhados na largada, prontos pra atacar!
+O fiscal levanta a mão!
+
+## switch_car | lead | normal
+Vamos pra outra dupla lá na especial!
+Aqui tem outro carro indo bem!
+Vamos trocar pra essa dupla agora!
+Mais um em movimento, vamos com eles!
+Vamos ver como está esse carro!

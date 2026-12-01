@@ -1,0 +1,387 @@
+# Encore les deux qui se parlent pendant l'action : la voiture à l'écran, le rythme, une sortie, le studio.
+
+## scene reading_the_road | car
+L: Vivienne, qu'est-ce que tu vois chez cet équipage ?
+C: Des mains très propres. Ils ne se battent pas avec la voiture.
+L: C'est toujours bon signe.
+C: Les rapides ont toujours l'air lents, Rémy.
+
+## scene notes_rhythm | car
+C: Écoute le rythme de ça, Rémy.
+L: Le moteur ?
+C: Tout. Frein, virage, accélérateur. C'est de la musique.
+L: De la musique de rallye. Ma préférée.
+
+## scene inside_the_car | car
+L: C'est comment dans la voiture en ce moment, Vivienne ?
+C: Bruyant. Chaud. Et très, très chargé.
+L: Et le copilote ?
+C: Il lit les trois prochains virages pendant que le pilote prend celui-là.
+
+## scene commitment_talk | car
+C: On voit l'engagement sur ces bosses.
+L: À fond, Vivienne ?
+C: À fond, en faisant entièrement confiance aux notes.
+L: Moi, je lèverais le pied. À chaque fois.
+
+## scene the_trees_again | car
+L: Les arbres sont tellement près ici, Vivienne.
+C: Assez près pour les toucher, Rémy.
+L: S'il te plaît, non.
+C: C'est un peu l'idée, oui.
+
+## scene braking_point | car
+C: Regarde le point de freinage qui arrive, Rémy.
+L: Tard, plus tard...
+C: Maintenant.
+L: C'était tard !
+C: C'était parfait.
+
+## scene the_surface | car
+L: Comment tient le revêtement, Vivienne ?
+C: Il se dégrade. Les voitures suivantes ont moins d'adhérence.
+L: Donc les premiers avaient la vie facile ?
+C: Plus facile. Rien n'est facile sur cette spéciale.
+
+## scene smooth_operator | car
+C: J'adore la fluidité de ce pilote.
+L: Aucun drame.
+C: Aucun drame, et aucun temps perdu.
+L: Être fluide, c'est être rapide, comme on dit !
+C: On le dit. Parce que c'est vrai.
+
+## scene the_engine_note | car
+L: Tu entends ce moteur, Vivienne ?
+C: Au rupteur avant chaque passage de rapport.
+L: C'est bien ?
+C: C'est courageux. Le moteur n'est peut-être pas d'accord.
+
+## scene gear_count | car
+L: Combien de changements de rapport sur une spéciale comme ça, Vivienne ?
+C: Des centaines. Peut-être plus.
+L: J'ai mal à la main rien qu'en y pensant.
+C: Ta main tient une tasse de café toute la journée, Rémy.
+
+## scene hold_breath | car
+L: Je retiens mon souffle, Vivienne.
+C: Respire, Rémy. Ils s'en sortent bien.
+L: Je respirerai à l'arrivée.
+C: Ça fait long sans air.
+
+## scene the_dust_cloud | car
+C: Regarde la poussière qu'ils soulèvent.
+L: Un signal de fumée !
+C: Ça veut dire que la route est sèche. Beaucoup d'adhérence dessous.
+L: Et beaucoup de poussière dans les sandwichs des spectateurs.
+
+## scene trusting_notes | car
+L: Tu crois qu'ils font totalement confiance aux notes, Vivienne ?
+C: Ils n'ont pas le choix. À cette vitesse, on ne voit pas assez loin.
+L: C'est terrifiant.
+C: C'est le rallye.
+
+## scene right_line | car
+C: Regarde la trajectoire ici, Rémy.
+L: Large à l'entrée ?
+C: Large à l'entrée, on coupe la corde, et on utilise chaque centimètre en sortie.
+L: Tu fais paraître ça facile.
+C: Le dire, c'est facile.
+
+## scene compare_pace | car
+L: C'est plus rapide que le leader, Vivienne ?
+C: Par endroits. Ils perdent un peu dans les virages lents.
+L: Et les rapides ?
+C: Dans les rapides, ils volent.
+
+## scene the_watchers | car
+C: Imagine être à ce virage, Rémy.
+L: Avec un thermos de thé !
+C: Et la voiture qui arrive en travers vers toi.
+L: Je lâcherais le thé.
+
+## scene suspension | car
+L: La voiture rebondit dans tous les sens, Vivienne !
+C: Les suspensions travaillent dur. La route est cassante.
+L: Ça fait mal ?
+C: Demande au copilote demain matin.
+
+## scene good_momentum | car
+C: Ils ont de l'élan maintenant, Rémy.
+L: Ça se sent, hein ?
+C: Chaque virage un peu mieux que le précédent.
+L: Ne vous arrêtez pas !
+
+## scene so_close | car
+L: C'est à quelle distance du bord, ça, Vivienne ?
+C: Quelques centimètres.
+L: Quelques centimètres !
+C: Les pilotes de rallye mesurent en centimètres. Les autres en mètres.
+
+## scene camera_love | car
+L: J'adore cet angle de caméra, Vivienne.
+C: On sent vraiment la vitesse d'ici.
+L: Et les arbres qui défilent !
+C: À une allure effrayante.
+
+## scene in_the_zone | car
+C: Ce pilote est dans sa bulle, Rémy.
+L: Comment tu le sais ?
+C: Aucune hésitation. Aucun doute. Juste du pilotage.
+L: J'aimerais bien être dans ma bulle.
+C: Tu es dans ta bulle de café.
+
+## scene corner_names_2 | car
+L: Vivienne, chaque virage a un nom ?
+C: Seulement les célèbres.
+L: Alors celui-là devrait s'appeler « Oh non ».
+C: Ça, c'est tous les virages, Rémy.
+
+## scene left_foot | car
+C: Ils freinent du pied gauche ici. Regarde les feux stop.
+L: Tout en restant sur l'accélérateur ?
+C: Les deux à la fois. Ça stabilise la voiture.
+L: Mes pieds arrivent à peine à gérer une pédale.
+
+## scene co_driver_hero | car
+L: Un ban pour les copilotes, Vivienne !
+C: Les héros méconnus du rallye.
+L: Lire des notes à cette vitesse !
+C: Sans être malade. Voilà le vrai talent.
+
+## scene sun_in_eyes | car
+C: Le soleil est bas entre les arbres ici, Rémy.
+L: Ça doit être aveuglant.
+C: C'est là qu'on fait encore plus confiance aux notes.
+L: Les notes et les lunettes de soleil.
+
+## scene halfway_chat | car
+L: À mi-parcours, Vivienne. Tu en penses quoi ?
+C: La deuxième moitié est plus piégeuse.
+L: Donc ça devient plus dur ?
+C: Ça devient toujours plus dur, Rémy. C'est la règle.
+
+## scene the_noise | car
+L: C'est bruyant là-dedans, Vivienne ?
+C: On ne s'entend pas penser.
+L: Comment ils se parlent ?
+C: À l'intercom. Et en criant beaucoup.
+
+## scene tyre_talk | car
+C: J'aimerais bien savoir sur quels pneus ils sont.
+L: Des ronds ?
+C: Merci, Rémy. Très utile.
+L: Toujours là pour aider !
+
+## scene speed_trap | car
+L: Ils sont à combien ici, Vivienne ? Cent cinquante ?
+C: Plutôt cent soixante-dix.
+L: Entre les arbres !
+C: Entre les arbres.
+
+## scene nervous_viewer | car
+C: Tu as l'air nerveux, Rémy.
+L: Je suis toujours nerveux quand ils vont aussi vite.
+C: Tu n'es même pas dans la voiture.
+L: J'y suis en esprit !
+
+## scene careful_today | slow
+L: Ils y vont prudemment aujourd'hui, Vivienne.
+C: Parfois, le chrono n'est pas la seule chose qui compte.
+L: Arriver au bout ?
+C: Arriver au bout avec les quatre roues.
+
+## scene learning_stage | slow
+C: Je crois qu'ils apprennent la spéciale, Rémy.
+L: Un passage d'entraînement ?
+C: Plutôt une reconnaissance rapide. La prochaine fois, ils iront plus vite.
+L: J'aime la patience.
+
+## scene not_their_day | slow
+L: Pas leur jour, peut-être ?
+C: Certains jours, la voiture et la route ne s'entendent pas.
+L: Comme moi et les lundis.
+C: Exactement comme toi et les lundis.
+
+## scene cruise_control | slow
+L: C'est le régulateur de vitesse, Vivienne ?
+C: Rémy.
+L: Je demande, c'est tout !
+C: Ils sont malins. C'est une longue spéciale.
+
+## scene confidence_matters | slow
+C: La confiance, c'est tout sur une spéciale comme ça.
+L: Et ils ne l'ont pas aujourd'hui ?
+C: Pas encore. Elle vient avec chaque virage.
+L: Allez, vous pouvez le faire !
+
+## scene the_long_game | slow
+L: Il y a une stratégie, Vivienne ?
+C: Une arrivée propre vaut mieux qu'une sortie.
+L: Le lièvre et la tortue !
+C: La tortue finit souvent les rallyes, Rémy.
+
+## scene scenic_again | slow
+L: Ils profitent vraiment de la vue, Vivienne.
+C: C'est une jolie vue.
+L: On doit s'inquiéter ?
+C: Seulement s'ils s'arrêtent pour une photo.
+
+## scene everybody_starts | slow
+C: Tout le monde commence quelque part, Rémy.
+L: Même les rapides ?
+C: Les rapides ont commencé plus lentement que ça, je te le promets.
+L: C'est encourageant !
+
+## scene on_a_flyer | fast
+L: Ils sont lancés, Vivienne !
+C: Regarde les intermédiaires. Tout est vert.
+L: Ils peuvent tenir ?
+C: S'ils restent calmes. Gros si.
+
+## scene new_benchmark | fast
+C: Ça pourrait être la nouvelle référence, Rémy.
+L: Ne le dis pas à voix haute !
+C: Pourquoi ?
+L: Tu vas porter la poisse !
+
+## scene top_three_pace | fast
+L: Un rythme de podium, Vivienne ?
+C: Au moins. Peut-être plus.
+L: Peut-être la tête ?
+C: Attendons le prochain intermédiaire avant de s'emballer.
+L: Trop tard, je suis déjà emballé !
+
+## scene pure_speed | fast
+C: C'est de la vitesse pure, Rémy. Rien d'autre.
+L: Où est-ce qu'ils la trouvent ?
+C: Partout. Freinage, virage, sortie.
+L: Apprends-moi !
+
+## scene ice_cool | fast
+L: Ils ont l'air tellement calmes, Vivienne !
+C: Des mains calmes, une voiture rapide.
+L: Moi, je hurlerais.
+C: Tu hurles, Rémy. Toutes les cinq minutes.
+
+## scene the_leader_watching | fast
+C: Quelque part, le leader du jour regarde ça.
+L: En se rongeant les ongles ?
+C: Sûrement. C'est un rythme effrayant.
+L: Désolé, leader !
+
+## scene risk_reward | fast
+L: Ils prennent des risques, Vivienne ?
+C: Des risques calculés.
+L: C'est quoi la différence ?
+C: Les calculés, on y survit.
+
+## scene flying_finish | fast
+C: S'ils tiennent ça jusqu'au bout, c'est exceptionnel.
+L: Exceptionnel comment ?
+C: En tête du classement.
+L: Tenez ! Tenez !
+
+## scene cold_sweat | crash
+L: Ça a dû leur donner des sueurs froides, Vivienne.
+C: Leurs mains vont trembler un moment.
+L: Les miennes tremblent et je suis dans un fauteuil.
+C: Tu as renversé ton café, Rémy.
+
+## scene check_the_car | crash
+C: J'aimerais bien savoir dans quel état est la voiture après ça.
+L: C'est grave ?
+C: Le parallélisme est peut-être un peu créatif maintenant.
+L: Une direction créative. Intéressant.
+
+## scene keep_going | crash
+L: Ils continuent, Vivienne !
+C: C'est l'esprit du rallye. Ne jamais abandonner.
+L: Même avec une voiture tordue ?
+C: Surtout avec une voiture tordue.
+
+## scene mechanics_tonight | crash
+C: Les mécanos vont passer une soirée amusante.
+L: Pizza et clés à molette !
+C: Et une très longue liste.
+L: Qui commence par « tout ».
+
+## scene lessons_learnt | crash
+L: Qu'est-ce qu'ils retiennent de ça, Vivienne ?
+C: Que ce virage se referme. Ils ne l'oublieront jamais.
+L: Écrit dans les notes ?
+C: En lettres capitales.
+
+## scene could_happen | crash
+C: Ça arrive aux meilleurs, Rémy.
+L: Même à toi ?
+C: Surtout à moi. J'ai toute une collection.
+L: De quoi ?
+C: De pare-chocs tordus.
+
+## scene time_lost_crash | crash
+L: Combien de temps ça leur a coûté, Vivienne ?
+C: Dix secondes, peut-être quinze.
+L: C'est la fin de leur journée ?
+C: Pas si tout le monde a aussi un moment.
+
+## scene studio_waiting | studio
+L: C'est calme là-dehors, Vivienne.
+C: Le calme avant le prochain passage.
+L: J'ai des symptômes de manque.
+C: Ça fait deux minutes, Rémy.
+
+## scene the_board_talk | studio
+C: Regarde le classement, Rémy. Tellement serré au milieu.
+L: Serré comment ?
+C: Une demi-seconde couvre cinq places.
+L: Une demi-seconde ! C'est un virage !
+
+## scene who_next | studio
+L: Qui sera le prochain sur la spéciale, à ton avis, Vivienne ?
+C: Quelqu'un de courageux, j'espère.
+L: Et de rapide !
+C: Courageux d'abord. Le rapide suit.
+
+## scene studio_sectors_talk | studio
+C: J'adore les temps par secteur, Rémy.
+L: Pourquoi ?
+C: Ils montrent où les gens sont courageux et où ils sont prudents.
+L: Et moi, je suis prudent où ?
+C: Près de la boîte à biscuits, jamais.
+
+## scene studio_predictions | studio
+L: Des pronostics pour le reste de la journée, Vivienne ?
+C: Le meilleur temps ne tiendra pas.
+L: Audacieux !
+C: Quelqu'un trouve toujours quelques dixièmes le soir.
+
+## scene stage_secrets | studio
+C: Tu veux connaître le secret de cette spéciale, Rémy ?
+L: Dis-moi !
+C: La partie centrale. On gagne là, ou on perd là.
+L: Noté. Pas que je la pilote.
+
+## scene studio_maps | studio
+L: Regarde la carte de cette spéciale, Vivienne. Ça tourne tellement !
+C: Comme une assiette de spaghettis.
+L: Maintenant j'ai faim.
+C: Évidemment.
+
+## scene studio_crowd | studio
+C: Le public doit avoir froid là-dehors.
+L: À attendre la prochaine voiture !
+C: Des boissons chaudes pour tout le monde, j'espère.
+L: Et des couvertures !
+
+## scene empty_stage_rest | studio
+L: Je n'aime pas une spéciale vide, Vivienne.
+C: Elle se repose, Rémy.
+L: Elle se repose pour quoi ?
+C: Pour la prochaine âme courageuse.
+
+## scene studio_history | studio
+C: Tu savais que cette spéciale a une longue histoire ?
+L: Raconte !
+C: Les meilleurs pilotes du monde sont passés par ici.
+L: Et maintenant nos pilotes !
+C: La tradition continue.

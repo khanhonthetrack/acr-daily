@@ -1,0 +1,1412 @@
+# The numbers the two say times with (numbers.py writes this file: change it there). Each its own clip,
+# put together while watching: commentator.say_time.
+
+## nl_n0 | lead | normal
+零
+
+## nc_n0 | colour | normal
+零
+
+## nl_n1 | lead | normal
+一
+
+## nc_n1 | colour | normal
+一
+
+## nl_n2 | lead | normal
+二
+
+## nc_n2 | colour | normal
+二
+
+## nl_n3 | lead | normal
+三
+
+## nc_n3 | colour | normal
+三
+
+## nl_n4 | lead | normal
+四
+
+## nc_n4 | colour | normal
+四
+
+## nl_n5 | lead | normal
+五
+
+## nc_n5 | colour | normal
+五
+
+## nl_n6 | lead | normal
+六
+
+## nc_n6 | colour | normal
+六
+
+## nl_n7 | lead | normal
+七
+
+## nc_n7 | colour | normal
+七
+
+## nl_n8 | lead | normal
+八
+
+## nc_n8 | colour | normal
+八
+
+## nl_n9 | lead | normal
+九
+
+## nc_n9 | colour | normal
+九
+
+## nl_n10 | lead | normal
+十
+
+## nc_n10 | colour | normal
+十
+
+## nl_n11 | lead | normal
+十一
+
+## nc_n11 | colour | normal
+十一
+
+## nl_n12 | lead | normal
+十二
+
+## nc_n12 | colour | normal
+十二
+
+## nl_n13 | lead | normal
+十三
+
+## nc_n13 | colour | normal
+十三
+
+## nl_n14 | lead | normal
+十四
+
+## nc_n14 | colour | normal
+十四
+
+## nl_n15 | lead | normal
+十五
+
+## nc_n15 | colour | normal
+十五
+
+## nl_n16 | lead | normal
+十六
+
+## nc_n16 | colour | normal
+十六
+
+## nl_n17 | lead | normal
+十七
+
+## nc_n17 | colour | normal
+十七
+
+## nl_n18 | lead | normal
+十八
+
+## nc_n18 | colour | normal
+十八
+
+## nl_n19 | lead | normal
+十九
+
+## nc_n19 | colour | normal
+十九
+
+## nl_n20 | lead | normal
+二十
+
+## nc_n20 | colour | normal
+二十
+
+## nl_n21 | lead | normal
+二十一
+
+## nc_n21 | colour | normal
+二十一
+
+## nl_n22 | lead | normal
+二十二
+
+## nc_n22 | colour | normal
+二十二
+
+## nl_n23 | lead | normal
+二十三
+
+## nc_n23 | colour | normal
+二十三
+
+## nl_n24 | lead | normal
+二十四
+
+## nc_n24 | colour | normal
+二十四
+
+## nl_n25 | lead | normal
+二十五
+
+## nc_n25 | colour | normal
+二十五
+
+## nl_n26 | lead | normal
+二十六
+
+## nc_n26 | colour | normal
+二十六
+
+## nl_n27 | lead | normal
+二十七
+
+## nc_n27 | colour | normal
+二十七
+
+## nl_n28 | lead | normal
+二十八
+
+## nc_n28 | colour | normal
+二十八
+
+## nl_n29 | lead | normal
+二十九
+
+## nc_n29 | colour | normal
+二十九
+
+## nl_n30 | lead | normal
+三十
+
+## nc_n30 | colour | normal
+三十
+
+## nl_n31 | lead | normal
+三十一
+
+## nc_n31 | colour | normal
+三十一
+
+## nl_n32 | lead | normal
+三十二
+
+## nc_n32 | colour | normal
+三十二
+
+## nl_n33 | lead | normal
+三十三
+
+## nc_n33 | colour | normal
+三十三
+
+## nl_n34 | lead | normal
+三十四
+
+## nc_n34 | colour | normal
+三十四
+
+## nl_n35 | lead | normal
+三十五
+
+## nc_n35 | colour | normal
+三十五
+
+## nl_n36 | lead | normal
+三十六
+
+## nc_n36 | colour | normal
+三十六
+
+## nl_n37 | lead | normal
+三十七
+
+## nc_n37 | colour | normal
+三十七
+
+## nl_n38 | lead | normal
+三十八
+
+## nc_n38 | colour | normal
+三十八
+
+## nl_n39 | lead | normal
+三十九
+
+## nc_n39 | colour | normal
+三十九
+
+## nl_n40 | lead | normal
+四十
+
+## nc_n40 | colour | normal
+四十
+
+## nl_n41 | lead | normal
+四十一
+
+## nc_n41 | colour | normal
+四十一
+
+## nl_n42 | lead | normal
+四十二
+
+## nc_n42 | colour | normal
+四十二
+
+## nl_n43 | lead | normal
+四十三
+
+## nc_n43 | colour | normal
+四十三
+
+## nl_n44 | lead | normal
+四十四
+
+## nc_n44 | colour | normal
+四十四
+
+## nl_n45 | lead | normal
+四十五
+
+## nc_n45 | colour | normal
+四十五
+
+## nl_n46 | lead | normal
+四十六
+
+## nc_n46 | colour | normal
+四十六
+
+## nl_n47 | lead | normal
+四十七
+
+## nc_n47 | colour | normal
+四十七
+
+## nl_n48 | lead | normal
+四十八
+
+## nc_n48 | colour | normal
+四十八
+
+## nl_n49 | lead | normal
+四十九
+
+## nc_n49 | colour | normal
+四十九
+
+## nl_n50 | lead | normal
+五十
+
+## nc_n50 | colour | normal
+五十
+
+## nl_n51 | lead | normal
+五十一
+
+## nc_n51 | colour | normal
+五十一
+
+## nl_n52 | lead | normal
+五十二
+
+## nc_n52 | colour | normal
+五十二
+
+## nl_n53 | lead | normal
+五十三
+
+## nc_n53 | colour | normal
+五十三
+
+## nl_n54 | lead | normal
+五十四
+
+## nc_n54 | colour | normal
+五十四
+
+## nl_n55 | lead | normal
+五十五
+
+## nc_n55 | colour | normal
+五十五
+
+## nl_n56 | lead | normal
+五十六
+
+## nc_n56 | colour | normal
+五十六
+
+## nl_n57 | lead | normal
+五十七
+
+## nc_n57 | colour | normal
+五十七
+
+## nl_n58 | lead | normal
+五十八
+
+## nc_n58 | colour | normal
+五十八
+
+## nl_n59 | lead | normal
+五十九
+
+## nc_n59 | colour | normal
+五十九
+
+## nl_m1 | lead | normal
+一分
+
+## nc_m1 | colour | normal
+一分
+
+## nl_m2 | lead | normal
+两分
+
+## nc_m2 | colour | normal
+两分
+
+## nl_m3 | lead | normal
+三分
+
+## nc_m3 | colour | normal
+三分
+
+## nl_m4 | lead | normal
+四分
+
+## nc_m4 | colour | normal
+四分
+
+## nl_m5 | lead | normal
+五分
+
+## nc_m5 | colour | normal
+五分
+
+## nl_m6 | lead | normal
+六分
+
+## nc_m6 | colour | normal
+六分
+
+## nl_m7 | lead | normal
+七分
+
+## nc_m7 | colour | normal
+七分
+
+## nl_m8 | lead | normal
+八分
+
+## nc_m8 | colour | normal
+八分
+
+## nl_m9 | lead | normal
+九分
+
+## nc_m9 | colour | normal
+九分
+
+## nl_m10 | lead | normal
+十分
+
+## nc_m10 | colour | normal
+十分
+
+## nl_m11 | lead | normal
+十一分
+
+## nc_m11 | colour | normal
+十一分
+
+## nl_m12 | lead | normal
+十二分
+
+## nc_m12 | colour | normal
+十二分
+
+## nl_m13 | lead | normal
+十三分
+
+## nc_m13 | colour | normal
+十三分
+
+## nl_m14 | lead | normal
+十四分
+
+## nc_m14 | colour | normal
+十四分
+
+## nl_m15 | lead | normal
+十五分
+
+## nc_m15 | colour | normal
+十五分
+
+## nl_m16 | lead | normal
+十六分
+
+## nc_m16 | colour | normal
+十六分
+
+## nl_m17 | lead | normal
+十七分
+
+## nc_m17 | colour | normal
+十七分
+
+## nl_m18 | lead | normal
+十八分
+
+## nc_m18 | colour | normal
+十八分
+
+## nl_m19 | lead | normal
+十九分
+
+## nc_m19 | colour | normal
+十九分
+
+## nl_m20 | lead | normal
+二十分
+
+## nc_m20 | colour | normal
+二十分
+
+## nl_m21 | lead | normal
+二十一分
+
+## nc_m21 | colour | normal
+二十一分
+
+## nl_m22 | lead | normal
+二十二分
+
+## nc_m22 | colour | normal
+二十二分
+
+## nl_m23 | lead | normal
+二十三分
+
+## nc_m23 | colour | normal
+二十三分
+
+## nl_m24 | lead | normal
+二十四分
+
+## nc_m24 | colour | normal
+二十四分
+
+## nl_m25 | lead | normal
+二十五分
+
+## nc_m25 | colour | normal
+二十五分
+
+## nl_m26 | lead | normal
+二十六分
+
+## nc_m26 | colour | normal
+二十六分
+
+## nl_m27 | lead | normal
+二十七分
+
+## nc_m27 | colour | normal
+二十七分
+
+## nl_m28 | lead | normal
+二十八分
+
+## nc_m28 | colour | normal
+二十八分
+
+## nl_m29 | lead | normal
+二十九分
+
+## nc_m29 | colour | normal
+二十九分
+
+## nl_s0 | lead | normal
+零秒
+
+## nc_s0 | colour | normal
+零秒
+
+## nl_s1 | lead | normal
+一秒
+
+## nc_s1 | colour | normal
+一秒
+
+## nl_s2 | lead | normal
+二秒
+
+## nc_s2 | colour | normal
+二秒
+
+## nl_s3 | lead | normal
+三秒
+
+## nc_s3 | colour | normal
+三秒
+
+## nl_s4 | lead | normal
+四秒
+
+## nc_s4 | colour | normal
+四秒
+
+## nl_s5 | lead | normal
+五秒
+
+## nc_s5 | colour | normal
+五秒
+
+## nl_s6 | lead | normal
+六秒
+
+## nc_s6 | colour | normal
+六秒
+
+## nl_s7 | lead | normal
+七秒
+
+## nc_s7 | colour | normal
+七秒
+
+## nl_s8 | lead | normal
+八秒
+
+## nc_s8 | colour | normal
+八秒
+
+## nl_s9 | lead | normal
+九秒
+
+## nc_s9 | colour | normal
+九秒
+
+## nl_s10 | lead | normal
+十秒
+
+## nc_s10 | colour | normal
+十秒
+
+## nl_s11 | lead | normal
+十一秒
+
+## nc_s11 | colour | normal
+十一秒
+
+## nl_s12 | lead | normal
+十二秒
+
+## nc_s12 | colour | normal
+十二秒
+
+## nl_s13 | lead | normal
+十三秒
+
+## nc_s13 | colour | normal
+十三秒
+
+## nl_s14 | lead | normal
+十四秒
+
+## nc_s14 | colour | normal
+十四秒
+
+## nl_s15 | lead | normal
+十五秒
+
+## nc_s15 | colour | normal
+十五秒
+
+## nl_s16 | lead | normal
+十六秒
+
+## nc_s16 | colour | normal
+十六秒
+
+## nl_s17 | lead | normal
+十七秒
+
+## nc_s17 | colour | normal
+十七秒
+
+## nl_s18 | lead | normal
+十八秒
+
+## nc_s18 | colour | normal
+十八秒
+
+## nl_s19 | lead | normal
+十九秒
+
+## nc_s19 | colour | normal
+十九秒
+
+## nl_s20 | lead | normal
+二十秒
+
+## nc_s20 | colour | normal
+二十秒
+
+## nl_s21 | lead | normal
+二十一秒
+
+## nc_s21 | colour | normal
+二十一秒
+
+## nl_s22 | lead | normal
+二十二秒
+
+## nc_s22 | colour | normal
+二十二秒
+
+## nl_s23 | lead | normal
+二十三秒
+
+## nc_s23 | colour | normal
+二十三秒
+
+## nl_s24 | lead | normal
+二十四秒
+
+## nc_s24 | colour | normal
+二十四秒
+
+## nl_s25 | lead | normal
+二十五秒
+
+## nc_s25 | colour | normal
+二十五秒
+
+## nl_s26 | lead | normal
+二十六秒
+
+## nc_s26 | colour | normal
+二十六秒
+
+## nl_s27 | lead | normal
+二十七秒
+
+## nc_s27 | colour | normal
+二十七秒
+
+## nl_s28 | lead | normal
+二十八秒
+
+## nc_s28 | colour | normal
+二十八秒
+
+## nl_s29 | lead | normal
+二十九秒
+
+## nc_s29 | colour | normal
+二十九秒
+
+## nl_s30 | lead | normal
+三十秒
+
+## nc_s30 | colour | normal
+三十秒
+
+## nl_s31 | lead | normal
+三十一秒
+
+## nc_s31 | colour | normal
+三十一秒
+
+## nl_s32 | lead | normal
+三十二秒
+
+## nc_s32 | colour | normal
+三十二秒
+
+## nl_s33 | lead | normal
+三十三秒
+
+## nc_s33 | colour | normal
+三十三秒
+
+## nl_s34 | lead | normal
+三十四秒
+
+## nc_s34 | colour | normal
+三十四秒
+
+## nl_s35 | lead | normal
+三十五秒
+
+## nc_s35 | colour | normal
+三十五秒
+
+## nl_s36 | lead | normal
+三十六秒
+
+## nc_s36 | colour | normal
+三十六秒
+
+## nl_s37 | lead | normal
+三十七秒
+
+## nc_s37 | colour | normal
+三十七秒
+
+## nl_s38 | lead | normal
+三十八秒
+
+## nc_s38 | colour | normal
+三十八秒
+
+## nl_s39 | lead | normal
+三十九秒
+
+## nc_s39 | colour | normal
+三十九秒
+
+## nl_s40 | lead | normal
+四十秒
+
+## nc_s40 | colour | normal
+四十秒
+
+## nl_s41 | lead | normal
+四十一秒
+
+## nc_s41 | colour | normal
+四十一秒
+
+## nl_s42 | lead | normal
+四十二秒
+
+## nc_s42 | colour | normal
+四十二秒
+
+## nl_s43 | lead | normal
+四十三秒
+
+## nc_s43 | colour | normal
+四十三秒
+
+## nl_s44 | lead | normal
+四十四秒
+
+## nc_s44 | colour | normal
+四十四秒
+
+## nl_s45 | lead | normal
+四十五秒
+
+## nc_s45 | colour | normal
+四十五秒
+
+## nl_s46 | lead | normal
+四十六秒
+
+## nc_s46 | colour | normal
+四十六秒
+
+## nl_s47 | lead | normal
+四十七秒
+
+## nc_s47 | colour | normal
+四十七秒
+
+## nl_s48 | lead | normal
+四十八秒
+
+## nc_s48 | colour | normal
+四十八秒
+
+## nl_s49 | lead | normal
+四十九秒
+
+## nc_s49 | colour | normal
+四十九秒
+
+## nl_s50 | lead | normal
+五十秒
+
+## nc_s50 | colour | normal
+五十秒
+
+## nl_s51 | lead | normal
+五十一秒
+
+## nc_s51 | colour | normal
+五十一秒
+
+## nl_s52 | lead | normal
+五十二秒
+
+## nc_s52 | colour | normal
+五十二秒
+
+## nl_s53 | lead | normal
+五十三秒
+
+## nc_s53 | colour | normal
+五十三秒
+
+## nl_s54 | lead | normal
+五十四秒
+
+## nc_s54 | colour | normal
+五十四秒
+
+## nl_s55 | lead | normal
+五十五秒
+
+## nc_s55 | colour | normal
+五十五秒
+
+## nl_s56 | lead | normal
+五十六秒
+
+## nc_s56 | colour | normal
+五十六秒
+
+## nl_s57 | lead | normal
+五十七秒
+
+## nc_s57 | colour | normal
+五十七秒
+
+## nl_s58 | lead | normal
+五十八秒
+
+## nc_s58 | colour | normal
+五十八秒
+
+## nl_s59 | lead | normal
+五十九秒
+
+## nc_s59 | colour | normal
+五十九秒
+
+## nl_pt | lead | normal
+点
+
+## nc_pt | colour | normal
+点
+
+## nl_sw | lead | normal
+秒
+
+## nc_sw | colour | normal
+秒
+
+## nl_h0 | lead | normal
+零点
+
+## nc_h0 | colour | normal
+零点
+
+## nl_h1 | lead | normal
+一点
+
+## nc_h1 | colour | normal
+一点
+
+## nl_h2 | lead | normal
+两点
+
+## nc_h2 | colour | normal
+两点
+
+## nl_h3 | lead | normal
+三点
+
+## nc_h3 | colour | normal
+三点
+
+## nl_h4 | lead | normal
+四点
+
+## nc_h4 | colour | normal
+四点
+
+## nl_h5 | lead | normal
+五点
+
+## nc_h5 | colour | normal
+五点
+
+## nl_h6 | lead | normal
+六点
+
+## nc_h6 | colour | normal
+六点
+
+## nl_h7 | lead | normal
+七点
+
+## nc_h7 | colour | normal
+七点
+
+## nl_h8 | lead | normal
+八点
+
+## nc_h8 | colour | normal
+八点
+
+## nl_h9 | lead | normal
+九点
+
+## nc_h9 | colour | normal
+九点
+
+## nl_h10 | lead | normal
+十点
+
+## nc_h10 | colour | normal
+十点
+
+## nl_h11 | lead | normal
+十一点
+
+## nc_h11 | colour | normal
+十一点
+
+## nl_h12 | lead | normal
+十二点
+
+## nc_h12 | colour | normal
+十二点
+
+## nl_h13 | lead | normal
+十三点
+
+## nc_h13 | colour | normal
+十三点
+
+## nl_h14 | lead | normal
+十四点
+
+## nc_h14 | colour | normal
+十四点
+
+## nl_h15 | lead | normal
+十五点
+
+## nc_h15 | colour | normal
+十五点
+
+## nl_h16 | lead | normal
+十六点
+
+## nc_h16 | colour | normal
+十六点
+
+## nl_h17 | lead | normal
+十七点
+
+## nc_h17 | colour | normal
+十七点
+
+## nl_h18 | lead | normal
+十八点
+
+## nc_h18 | colour | normal
+十八点
+
+## nl_h19 | lead | normal
+十九点
+
+## nc_h19 | colour | normal
+十九点
+
+## nl_h20 | lead | normal
+二十点
+
+## nc_h20 | colour | normal
+二十点
+
+## nl_h21 | lead | normal
+二十一点
+
+## nc_h21 | colour | normal
+二十一点
+
+## nl_h22 | lead | normal
+二十二点
+
+## nc_h22 | colour | normal
+二十二点
+
+## nl_h23 | lead | normal
+二十三点
+
+## nc_h23 | colour | normal
+二十三点
+
+## nl_c0 | lead | normal
+整
+
+## nc_c0 | colour | normal
+整
+
+## nl_c1 | lead | normal
+零一分
+
+## nc_c1 | colour | normal
+零一分
+
+## nl_c2 | lead | normal
+零二分
+
+## nc_c2 | colour | normal
+零二分
+
+## nl_c3 | lead | normal
+零三分
+
+## nc_c3 | colour | normal
+零三分
+
+## nl_c4 | lead | normal
+零四分
+
+## nc_c4 | colour | normal
+零四分
+
+## nl_c5 | lead | normal
+零五分
+
+## nc_c5 | colour | normal
+零五分
+
+## nl_c6 | lead | normal
+零六分
+
+## nc_c6 | colour | normal
+零六分
+
+## nl_c7 | lead | normal
+零七分
+
+## nc_c7 | colour | normal
+零七分
+
+## nl_c8 | lead | normal
+零八分
+
+## nc_c8 | colour | normal
+零八分
+
+## nl_c9 | lead | normal
+零九分
+
+## nc_c9 | colour | normal
+零九分
+
+## nl_c10 | lead | normal
+十分
+
+## nc_c10 | colour | normal
+十分
+
+## nl_c11 | lead | normal
+十一分
+
+## nc_c11 | colour | normal
+十一分
+
+## nl_c12 | lead | normal
+十二分
+
+## nc_c12 | colour | normal
+十二分
+
+## nl_c13 | lead | normal
+十三分
+
+## nc_c13 | colour | normal
+十三分
+
+## nl_c14 | lead | normal
+十四分
+
+## nc_c14 | colour | normal
+十四分
+
+## nl_c15 | lead | normal
+十五分
+
+## nc_c15 | colour | normal
+十五分
+
+## nl_c16 | lead | normal
+十六分
+
+## nc_c16 | colour | normal
+十六分
+
+## nl_c17 | lead | normal
+十七分
+
+## nc_c17 | colour | normal
+十七分
+
+## nl_c18 | lead | normal
+十八分
+
+## nc_c18 | colour | normal
+十八分
+
+## nl_c19 | lead | normal
+十九分
+
+## nc_c19 | colour | normal
+十九分
+
+## nl_c20 | lead | normal
+二十分
+
+## nc_c20 | colour | normal
+二十分
+
+## nl_c21 | lead | normal
+二十一分
+
+## nc_c21 | colour | normal
+二十一分
+
+## nl_c22 | lead | normal
+二十二分
+
+## nc_c22 | colour | normal
+二十二分
+
+## nl_c23 | lead | normal
+二十三分
+
+## nc_c23 | colour | normal
+二十三分
+
+## nl_c24 | lead | normal
+二十四分
+
+## nc_c24 | colour | normal
+二十四分
+
+## nl_c25 | lead | normal
+二十五分
+
+## nc_c25 | colour | normal
+二十五分
+
+## nl_c26 | lead | normal
+二十六分
+
+## nc_c26 | colour | normal
+二十六分
+
+## nl_c27 | lead | normal
+二十七分
+
+## nc_c27 | colour | normal
+二十七分
+
+## nl_c28 | lead | normal
+二十八分
+
+## nc_c28 | colour | normal
+二十八分
+
+## nl_c29 | lead | normal
+二十九分
+
+## nc_c29 | colour | normal
+二十九分
+
+## nl_c30 | lead | normal
+三十分
+
+## nc_c30 | colour | normal
+三十分
+
+## nl_c31 | lead | normal
+三十一分
+
+## nc_c31 | colour | normal
+三十一分
+
+## nl_c32 | lead | normal
+三十二分
+
+## nc_c32 | colour | normal
+三十二分
+
+## nl_c33 | lead | normal
+三十三分
+
+## nc_c33 | colour | normal
+三十三分
+
+## nl_c34 | lead | normal
+三十四分
+
+## nc_c34 | colour | normal
+三十四分
+
+## nl_c35 | lead | normal
+三十五分
+
+## nc_c35 | colour | normal
+三十五分
+
+## nl_c36 | lead | normal
+三十六分
+
+## nc_c36 | colour | normal
+三十六分
+
+## nl_c37 | lead | normal
+三十七分
+
+## nc_c37 | colour | normal
+三十七分
+
+## nl_c38 | lead | normal
+三十八分
+
+## nc_c38 | colour | normal
+三十八分
+
+## nl_c39 | lead | normal
+三十九分
+
+## nc_c39 | colour | normal
+三十九分
+
+## nl_c40 | lead | normal
+四十分
+
+## nc_c40 | colour | normal
+四十分
+
+## nl_c41 | lead | normal
+四十一分
+
+## nc_c41 | colour | normal
+四十一分
+
+## nl_c42 | lead | normal
+四十二分
+
+## nc_c42 | colour | normal
+四十二分
+
+## nl_c43 | lead | normal
+四十三分
+
+## nc_c43 | colour | normal
+四十三分
+
+## nl_c44 | lead | normal
+四十四分
+
+## nc_c44 | colour | normal
+四十四分
+
+## nl_c45 | lead | normal
+四十五分
+
+## nc_c45 | colour | normal
+四十五分
+
+## nl_c46 | lead | normal
+四十六分
+
+## nc_c46 | colour | normal
+四十六分
+
+## nl_c47 | lead | normal
+四十七分
+
+## nc_c47 | colour | normal
+四十七分
+
+## nl_c48 | lead | normal
+四十八分
+
+## nc_c48 | colour | normal
+四十八分
+
+## nl_c49 | lead | normal
+四十九分
+
+## nc_c49 | colour | normal
+四十九分
+
+## nl_c50 | lead | normal
+五十分
+
+## nc_c50 | colour | normal
+五十分
+
+## nl_c51 | lead | normal
+五十一分
+
+## nc_c51 | colour | normal
+五十一分
+
+## nl_c52 | lead | normal
+五十二分
+
+## nc_c52 | colour | normal
+五十二分
+
+## nl_c53 | lead | normal
+五十三分
+
+## nc_c53 | colour | normal
+五十三分
+
+## nl_c54 | lead | normal
+五十四分
+
+## nc_c54 | colour | normal
+五十四分
+
+## nl_c55 | lead | normal
+五十五分
+
+## nc_c55 | colour | normal
+五十五分
+
+## nl_c56 | lead | normal
+五十六分
+
+## nc_c56 | colour | normal
+五十六分
+
+## nl_c57 | lead | normal
+五十七分
+
+## nc_c57 | colour | normal
+五十七分
+
+## nl_c58 | lead | normal
+五十八分
+
+## nc_c58 | colour | normal
+五十八分
+
+## nl_c59 | lead | normal
+五十九分
+
+## nc_c59 | colour | normal
+五十九分

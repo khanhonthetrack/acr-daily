@@ -1,0 +1,1046 @@
+# The numbers the two say times with (numbers.py writes this file: change it there). Each its own clip,
+# put together while watching: commentator.say_time.
+
+## nl_n0 | lead | normal
+zéro
+
+## nc_n0 | colour | normal
+zéro
+
+## nl_n1 | lead | normal
+un
+
+## nc_n1 | colour | normal
+un
+
+## nl_n2 | lead | normal
+deux
+
+## nc_n2 | colour | normal
+deux
+
+## nl_n3 | lead | normal
+trois
+
+## nc_n3 | colour | normal
+trois
+
+## nl_n4 | lead | normal
+quatre
+
+## nc_n4 | colour | normal
+quatre
+
+## nl_n5 | lead | normal
+cinq
+
+## nc_n5 | colour | normal
+cinq
+
+## nl_n6 | lead | normal
+six
+
+## nc_n6 | colour | normal
+six
+
+## nl_n7 | lead | normal
+sept
+
+## nc_n7 | colour | normal
+sept
+
+## nl_n8 | lead | normal
+huit
+
+## nc_n8 | colour | normal
+huit
+
+## nl_n9 | lead | normal
+neuf
+
+## nc_n9 | colour | normal
+neuf
+
+## nl_n10 | lead | normal
+dix
+
+## nc_n10 | colour | normal
+dix
+
+## nl_n11 | lead | normal
+onze
+
+## nc_n11 | colour | normal
+onze
+
+## nl_n12 | lead | normal
+douze
+
+## nc_n12 | colour | normal
+douze
+
+## nl_n13 | lead | normal
+treize
+
+## nc_n13 | colour | normal
+treize
+
+## nl_n14 | lead | normal
+quatorze
+
+## nc_n14 | colour | normal
+quatorze
+
+## nl_n15 | lead | normal
+quinze
+
+## nc_n15 | colour | normal
+quinze
+
+## nl_n16 | lead | normal
+seize
+
+## nc_n16 | colour | normal
+seize
+
+## nl_n17 | lead | normal
+dix-sept
+
+## nc_n17 | colour | normal
+dix-sept
+
+## nl_n18 | lead | normal
+dix-huit
+
+## nc_n18 | colour | normal
+dix-huit
+
+## nl_n19 | lead | normal
+dix-neuf
+
+## nc_n19 | colour | normal
+dix-neuf
+
+## nl_n20 | lead | normal
+vingt
+
+## nc_n20 | colour | normal
+vingt
+
+## nl_n21 | lead | normal
+vingt et un
+
+## nc_n21 | colour | normal
+vingt et un
+
+## nl_n22 | lead | normal
+vingt-deux
+
+## nc_n22 | colour | normal
+vingt-deux
+
+## nl_n23 | lead | normal
+vingt-trois
+
+## nc_n23 | colour | normal
+vingt-trois
+
+## nl_n24 | lead | normal
+vingt-quatre
+
+## nc_n24 | colour | normal
+vingt-quatre
+
+## nl_n25 | lead | normal
+vingt-cinq
+
+## nc_n25 | colour | normal
+vingt-cinq
+
+## nl_n26 | lead | normal
+vingt-six
+
+## nc_n26 | colour | normal
+vingt-six
+
+## nl_n27 | lead | normal
+vingt-sept
+
+## nc_n27 | colour | normal
+vingt-sept
+
+## nl_n28 | lead | normal
+vingt-huit
+
+## nc_n28 | colour | normal
+vingt-huit
+
+## nl_n29 | lead | normal
+vingt-neuf
+
+## nc_n29 | colour | normal
+vingt-neuf
+
+## nl_n30 | lead | normal
+trente
+
+## nc_n30 | colour | normal
+trente
+
+## nl_n31 | lead | normal
+trente et un
+
+## nc_n31 | colour | normal
+trente et un
+
+## nl_n32 | lead | normal
+trente-deux
+
+## nc_n32 | colour | normal
+trente-deux
+
+## nl_n33 | lead | normal
+trente-trois
+
+## nc_n33 | colour | normal
+trente-trois
+
+## nl_n34 | lead | normal
+trente-quatre
+
+## nc_n34 | colour | normal
+trente-quatre
+
+## nl_n35 | lead | normal
+trente-cinq
+
+## nc_n35 | colour | normal
+trente-cinq
+
+## nl_n36 | lead | normal
+trente-six
+
+## nc_n36 | colour | normal
+trente-six
+
+## nl_n37 | lead | normal
+trente-sept
+
+## nc_n37 | colour | normal
+trente-sept
+
+## nl_n38 | lead | normal
+trente-huit
+
+## nc_n38 | colour | normal
+trente-huit
+
+## nl_n39 | lead | normal
+trente-neuf
+
+## nc_n39 | colour | normal
+trente-neuf
+
+## nl_n40 | lead | normal
+quarante
+
+## nc_n40 | colour | normal
+quarante
+
+## nl_n41 | lead | normal
+quarante et un
+
+## nc_n41 | colour | normal
+quarante et un
+
+## nl_n42 | lead | normal
+quarante-deux
+
+## nc_n42 | colour | normal
+quarante-deux
+
+## nl_n43 | lead | normal
+quarante-trois
+
+## nc_n43 | colour | normal
+quarante-trois
+
+## nl_n44 | lead | normal
+quarante-quatre
+
+## nc_n44 | colour | normal
+quarante-quatre
+
+## nl_n45 | lead | normal
+quarante-cinq
+
+## nc_n45 | colour | normal
+quarante-cinq
+
+## nl_n46 | lead | normal
+quarante-six
+
+## nc_n46 | colour | normal
+quarante-six
+
+## nl_n47 | lead | normal
+quarante-sept
+
+## nc_n47 | colour | normal
+quarante-sept
+
+## nl_n48 | lead | normal
+quarante-huit
+
+## nc_n48 | colour | normal
+quarante-huit
+
+## nl_n49 | lead | normal
+quarante-neuf
+
+## nc_n49 | colour | normal
+quarante-neuf
+
+## nl_n50 | lead | normal
+cinquante
+
+## nc_n50 | colour | normal
+cinquante
+
+## nl_n51 | lead | normal
+cinquante et un
+
+## nc_n51 | colour | normal
+cinquante et un
+
+## nl_n52 | lead | normal
+cinquante-deux
+
+## nc_n52 | colour | normal
+cinquante-deux
+
+## nl_n53 | lead | normal
+cinquante-trois
+
+## nc_n53 | colour | normal
+cinquante-trois
+
+## nl_n54 | lead | normal
+cinquante-quatre
+
+## nc_n54 | colour | normal
+cinquante-quatre
+
+## nl_n55 | lead | normal
+cinquante-cinq
+
+## nc_n55 | colour | normal
+cinquante-cinq
+
+## nl_n56 | lead | normal
+cinquante-six
+
+## nc_n56 | colour | normal
+cinquante-six
+
+## nl_n57 | lead | normal
+cinquante-sept
+
+## nc_n57 | colour | normal
+cinquante-sept
+
+## nl_n58 | lead | normal
+cinquante-huit
+
+## nc_n58 | colour | normal
+cinquante-huit
+
+## nl_n59 | lead | normal
+cinquante-neuf
+
+## nc_n59 | colour | normal
+cinquante-neuf
+
+## nl_m1 | lead | normal
+une minute
+
+## nc_m1 | colour | normal
+une minute
+
+## nl_m2 | lead | normal
+deux minutes
+
+## nc_m2 | colour | normal
+deux minutes
+
+## nl_m3 | lead | normal
+trois minutes
+
+## nc_m3 | colour | normal
+trois minutes
+
+## nl_m4 | lead | normal
+quatre minutes
+
+## nc_m4 | colour | normal
+quatre minutes
+
+## nl_m5 | lead | normal
+cinq minutes
+
+## nc_m5 | colour | normal
+cinq minutes
+
+## nl_m6 | lead | normal
+six minutes
+
+## nc_m6 | colour | normal
+six minutes
+
+## nl_m7 | lead | normal
+sept minutes
+
+## nc_m7 | colour | normal
+sept minutes
+
+## nl_m8 | lead | normal
+huit minutes
+
+## nc_m8 | colour | normal
+huit minutes
+
+## nl_m9 | lead | normal
+neuf minutes
+
+## nc_m9 | colour | normal
+neuf minutes
+
+## nl_m10 | lead | normal
+dix minutes
+
+## nc_m10 | colour | normal
+dix minutes
+
+## nl_m11 | lead | normal
+onze minutes
+
+## nc_m11 | colour | normal
+onze minutes
+
+## nl_m12 | lead | normal
+douze minutes
+
+## nc_m12 | colour | normal
+douze minutes
+
+## nl_m13 | lead | normal
+treize minutes
+
+## nc_m13 | colour | normal
+treize minutes
+
+## nl_m14 | lead | normal
+quatorze minutes
+
+## nc_m14 | colour | normal
+quatorze minutes
+
+## nl_m15 | lead | normal
+quinze minutes
+
+## nc_m15 | colour | normal
+quinze minutes
+
+## nl_m16 | lead | normal
+seize minutes
+
+## nc_m16 | colour | normal
+seize minutes
+
+## nl_m17 | lead | normal
+dix-sept minutes
+
+## nc_m17 | colour | normal
+dix-sept minutes
+
+## nl_m18 | lead | normal
+dix-huit minutes
+
+## nc_m18 | colour | normal
+dix-huit minutes
+
+## nl_m19 | lead | normal
+dix-neuf minutes
+
+## nc_m19 | colour | normal
+dix-neuf minutes
+
+## nl_m20 | lead | normal
+vingt minutes
+
+## nc_m20 | colour | normal
+vingt minutes
+
+## nl_m21 | lead | normal
+vingt et un minutes
+
+## nc_m21 | colour | normal
+vingt et un minutes
+
+## nl_m22 | lead | normal
+vingt-deux minutes
+
+## nc_m22 | colour | normal
+vingt-deux minutes
+
+## nl_m23 | lead | normal
+vingt-trois minutes
+
+## nc_m23 | colour | normal
+vingt-trois minutes
+
+## nl_m24 | lead | normal
+vingt-quatre minutes
+
+## nc_m24 | colour | normal
+vingt-quatre minutes
+
+## nl_m25 | lead | normal
+vingt-cinq minutes
+
+## nc_m25 | colour | normal
+vingt-cinq minutes
+
+## nl_m26 | lead | normal
+vingt-six minutes
+
+## nc_m26 | colour | normal
+vingt-six minutes
+
+## nl_m27 | lead | normal
+vingt-sept minutes
+
+## nc_m27 | colour | normal
+vingt-sept minutes
+
+## nl_m28 | lead | normal
+vingt-huit minutes
+
+## nc_m28 | colour | normal
+vingt-huit minutes
+
+## nl_m29 | lead | normal
+vingt-neuf minutes
+
+## nc_m29 | colour | normal
+vingt-neuf minutes
+
+## nl_pt | lead | normal
+virgule
+
+## nc_pt | colour | normal
+virgule
+
+## nl_sw | lead | normal
+secondes
+
+## nc_sw | colour | normal
+secondes
+
+## nl_h0 | lead | normal
+minuit
+
+## nc_h0 | colour | normal
+minuit
+
+## nl_h1 | lead | normal
+une heure
+
+## nc_h1 | colour | normal
+une heure
+
+## nl_h2 | lead | normal
+deux heures
+
+## nc_h2 | colour | normal
+deux heures
+
+## nl_h3 | lead | normal
+trois heures
+
+## nc_h3 | colour | normal
+trois heures
+
+## nl_h4 | lead | normal
+quatre heures
+
+## nc_h4 | colour | normal
+quatre heures
+
+## nl_h5 | lead | normal
+cinq heures
+
+## nc_h5 | colour | normal
+cinq heures
+
+## nl_h6 | lead | normal
+six heures
+
+## nc_h6 | colour | normal
+six heures
+
+## nl_h7 | lead | normal
+sept heures
+
+## nc_h7 | colour | normal
+sept heures
+
+## nl_h8 | lead | normal
+huit heures
+
+## nc_h8 | colour | normal
+huit heures
+
+## nl_h9 | lead | normal
+neuf heures
+
+## nc_h9 | colour | normal
+neuf heures
+
+## nl_h10 | lead | normal
+dix heures
+
+## nc_h10 | colour | normal
+dix heures
+
+## nl_h11 | lead | normal
+onze heures
+
+## nc_h11 | colour | normal
+onze heures
+
+## nl_h12 | lead | normal
+douze heures
+
+## nc_h12 | colour | normal
+douze heures
+
+## nl_h13 | lead | normal
+treize heures
+
+## nc_h13 | colour | normal
+treize heures
+
+## nl_h14 | lead | normal
+quatorze heures
+
+## nc_h14 | colour | normal
+quatorze heures
+
+## nl_h15 | lead | normal
+quinze heures
+
+## nc_h15 | colour | normal
+quinze heures
+
+## nl_h16 | lead | normal
+seize heures
+
+## nc_h16 | colour | normal
+seize heures
+
+## nl_h17 | lead | normal
+dix-sept heures
+
+## nc_h17 | colour | normal
+dix-sept heures
+
+## nl_h18 | lead | normal
+dix-huit heures
+
+## nc_h18 | colour | normal
+dix-huit heures
+
+## nl_h19 | lead | normal
+dix-neuf heures
+
+## nc_h19 | colour | normal
+dix-neuf heures
+
+## nl_h20 | lead | normal
+vingt heures
+
+## nc_h20 | colour | normal
+vingt heures
+
+## nl_h21 | lead | normal
+vingt et une heures
+
+## nc_h21 | colour | normal
+vingt et une heures
+
+## nl_h22 | lead | normal
+vingt-deux heures
+
+## nc_h22 | colour | normal
+vingt-deux heures
+
+## nl_h23 | lead | normal
+vingt-trois heures
+
+## nc_h23 | colour | normal
+vingt-trois heures
+
+## nl_c1 | lead | normal
+un
+
+## nc_c1 | colour | normal
+un
+
+## nl_c2 | lead | normal
+deux
+
+## nc_c2 | colour | normal
+deux
+
+## nl_c3 | lead | normal
+trois
+
+## nc_c3 | colour | normal
+trois
+
+## nl_c4 | lead | normal
+quatre
+
+## nc_c4 | colour | normal
+quatre
+
+## nl_c5 | lead | normal
+cinq
+
+## nc_c5 | colour | normal
+cinq
+
+## nl_c6 | lead | normal
+six
+
+## nc_c6 | colour | normal
+six
+
+## nl_c7 | lead | normal
+sept
+
+## nc_c7 | colour | normal
+sept
+
+## nl_c8 | lead | normal
+huit
+
+## nc_c8 | colour | normal
+huit
+
+## nl_c9 | lead | normal
+neuf
+
+## nc_c9 | colour | normal
+neuf
+
+## nl_c10 | lead | normal
+dix
+
+## nc_c10 | colour | normal
+dix
+
+## nl_c11 | lead | normal
+onze
+
+## nc_c11 | colour | normal
+onze
+
+## nl_c12 | lead | normal
+douze
+
+## nc_c12 | colour | normal
+douze
+
+## nl_c13 | lead | normal
+treize
+
+## nc_c13 | colour | normal
+treize
+
+## nl_c14 | lead | normal
+quatorze
+
+## nc_c14 | colour | normal
+quatorze
+
+## nl_c15 | lead | normal
+quinze
+
+## nc_c15 | colour | normal
+quinze
+
+## nl_c16 | lead | normal
+seize
+
+## nc_c16 | colour | normal
+seize
+
+## nl_c17 | lead | normal
+dix-sept
+
+## nc_c17 | colour | normal
+dix-sept
+
+## nl_c18 | lead | normal
+dix-huit
+
+## nc_c18 | colour | normal
+dix-huit
+
+## nl_c19 | lead | normal
+dix-neuf
+
+## nc_c19 | colour | normal
+dix-neuf
+
+## nl_c20 | lead | normal
+vingt
+
+## nc_c20 | colour | normal
+vingt
+
+## nl_c21 | lead | normal
+vingt et un
+
+## nc_c21 | colour | normal
+vingt et un
+
+## nl_c22 | lead | normal
+vingt-deux
+
+## nc_c22 | colour | normal
+vingt-deux
+
+## nl_c23 | lead | normal
+vingt-trois
+
+## nc_c23 | colour | normal
+vingt-trois
+
+## nl_c24 | lead | normal
+vingt-quatre
+
+## nc_c24 | colour | normal
+vingt-quatre
+
+## nl_c25 | lead | normal
+vingt-cinq
+
+## nc_c25 | colour | normal
+vingt-cinq
+
+## nl_c26 | lead | normal
+vingt-six
+
+## nc_c26 | colour | normal
+vingt-six
+
+## nl_c27 | lead | normal
+vingt-sept
+
+## nc_c27 | colour | normal
+vingt-sept
+
+## nl_c28 | lead | normal
+vingt-huit
+
+## nc_c28 | colour | normal
+vingt-huit
+
+## nl_c29 | lead | normal
+vingt-neuf
+
+## nc_c29 | colour | normal
+vingt-neuf
+
+## nl_c30 | lead | normal
+trente
+
+## nc_c30 | colour | normal
+trente
+
+## nl_c31 | lead | normal
+trente et un
+
+## nc_c31 | colour | normal
+trente et un
+
+## nl_c32 | lead | normal
+trente-deux
+
+## nc_c32 | colour | normal
+trente-deux
+
+## nl_c33 | lead | normal
+trente-trois
+
+## nc_c33 | colour | normal
+trente-trois
+
+## nl_c34 | lead | normal
+trente-quatre
+
+## nc_c34 | colour | normal
+trente-quatre
+
+## nl_c35 | lead | normal
+trente-cinq
+
+## nc_c35 | colour | normal
+trente-cinq
+
+## nl_c36 | lead | normal
+trente-six
+
+## nc_c36 | colour | normal
+trente-six
+
+## nl_c37 | lead | normal
+trente-sept
+
+## nc_c37 | colour | normal
+trente-sept
+
+## nl_c38 | lead | normal
+trente-huit
+
+## nc_c38 | colour | normal
+trente-huit
+
+## nl_c39 | lead | normal
+trente-neuf
+
+## nc_c39 | colour | normal
+trente-neuf
+
+## nl_c40 | lead | normal
+quarante
+
+## nc_c40 | colour | normal
+quarante
+
+## nl_c41 | lead | normal
+quarante et un
+
+## nc_c41 | colour | normal
+quarante et un
+
+## nl_c42 | lead | normal
+quarante-deux
+
+## nc_c42 | colour | normal
+quarante-deux
+
+## nl_c43 | lead | normal
+quarante-trois
+
+## nc_c43 | colour | normal
+quarante-trois
+
+## nl_c44 | lead | normal
+quarante-quatre
+
+## nc_c44 | colour | normal
+quarante-quatre
+
+## nl_c45 | lead | normal
+quarante-cinq
+
+## nc_c45 | colour | normal
+quarante-cinq
+
+## nl_c46 | lead | normal
+quarante-six
+
+## nc_c46 | colour | normal
+quarante-six
+
+## nl_c47 | lead | normal
+quarante-sept
+
+## nc_c47 | colour | normal
+quarante-sept
+
+## nl_c48 | lead | normal
+quarante-huit
+
+## nc_c48 | colour | normal
+quarante-huit
+
+## nl_c49 | lead | normal
+quarante-neuf
+
+## nc_c49 | colour | normal
+quarante-neuf
+
+## nl_c50 | lead | normal
+cinquante
+
+## nc_c50 | colour | normal
+cinquante
+
+## nl_c51 | lead | normal
+cinquante et un
+
+## nc_c51 | colour | normal
+cinquante et un
+
+## nl_c52 | lead | normal
+cinquante-deux
+
+## nc_c52 | colour | normal
+cinquante-deux
+
+## nl_c53 | lead | normal
+cinquante-trois
+
+## nc_c53 | colour | normal
+cinquante-trois
+
+## nl_c54 | lead | normal
+cinquante-quatre
+
+## nc_c54 | colour | normal
+cinquante-quatre
+
+## nl_c55 | lead | normal
+cinquante-cinq
+
+## nc_c55 | colour | normal
+cinquante-cinq
+
+## nl_c56 | lead | normal
+cinquante-six
+
+## nc_c56 | colour | normal
+cinquante-six
+
+## nl_c57 | lead | normal
+cinquante-sept
+
+## nc_c57 | colour | normal
+cinquante-sept
+
+## nl_c58 | lead | normal
+cinquante-huit
+
+## nc_c58 | colour | normal
+cinquante-huit
+
+## nl_c59 | lead | normal
+cinquante-neuf
+
+## nc_c59 | colour | normal
+cinquante-neuf

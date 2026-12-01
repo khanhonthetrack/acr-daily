@@ -1,0 +1,332 @@
+# Altre chiacchiere: conversazioni più lunghe in cabina, luoghi, meteo, auto e battute che ritornano.
+
+## scene first_rally | any
+L: Isabella, ti ricordi il primo rally che hai visto?
+C: Sotto la pioggia, su una scarpata, con un panino al formaggio.
+L: Sembra terribile.
+C: È stato il giorno più bello della mia vita.
+L: Il panino o il rally?
+C: Tutti e due, Alessio. Tutti e due.
+
+## scene dream_stage | any
+C: Alessio, se potessi guidare qualsiasi prova al mondo?
+L: Una con i salti. Tanti salti.
+C: Allora Finlandia.
+L: Finlandia! E dopo la sauna.
+C: Ci avevi già pensato.
+L: Ogni giorno, Isabella.
+
+## scene co_driver_test | any
+C: Alessio, saresti un buon navigatore?
+L: So leggere!
+C: A centocinquanta, in un bosco, a testa in giù?
+L: So leggere piano.
+C: Quindi no.
+
+## scene booth_snacks | any
+L: Qual è lo spuntino migliore in cabina, Isabella?
+C: I grissini. Non fanno briciole sulle note.
+L: Io sono da patatine.
+C: Lo so. Ti sento.
+L: Lo scrocchio fa parte dell'atmosfera!
+
+## scene weather_forecast | any
+C: Hai guardato le previsioni oggi, Alessio?
+L: Ho guardato fuori dalla finestra.
+C: Quelle non sono previsioni.
+L: Sono previsioni molto locali.
+C: È una finestra, Alessio.
+
+## scene rally_school | any
+L: Isabella, sei mai stata a una scuola di guida rally?
+C: Una volta. Testacoda alla prima curva.
+L: E poi?
+C: Poi testacoda anche alla seconda.
+L: Almeno coerente!
+C: L'ha detto anche l'istruttore.
+
+## scene fan_mail | any
+L: Ci è arrivato un messaggio da uno spettatore, Isabella.
+C: Oh, che carino. Cosa dice?
+L: Più Isabella, meno Alessio.
+C: Mi piace questo spettatore.
+L: Credo fosse mia madre.
+
+## scene morning_routine | any
+L: Qual è la tua routine prima della diretta, Isabella?
+C: Tè, appunti, ancora tè.
+L: La mia è caffè, caffè e caffè.
+C: Questo spiega molte cose.
+
+## scene which_era | any
+C: Se potessi tornare in un'epoca qualsiasi del rally, Alessio?
+L: Il Gruppo B. Senza esitare.
+C: I mostri.
+L: Il rumore! Le fiamme! La follia!
+C: Saresti morto di paura.
+L: Di paura e di gioia.
+
+## scene gravel_or_tarmac | any
+C: Terra o asfalto, Alessio?
+L: Terra! Tutte quelle derapate!
+C: Per me asfalto. Precisione. Pulizia.
+L: Sei così giudiziosa.
+C: Qualcuno deve pur esserlo.
+
+## scene the_sound | any
+C: Qual è il tuo suono preferito nel rally, Alessio?
+L: L'anti-lag. Quel bang-bang-bang.
+C: Il mio sono i sassi che picchiano sotto la macchina.
+L: È il suono dei soldi che se ne vanno!
+C: È il suono di una prova vera.
+
+## scene car_names | any
+L: Isabella, che nome daresti alla tua macchina da rally?
+C: Biscotto.
+L: Biscotto?
+C: Perché si sbriciola sotto pressione.
+L: Non è un nome molto sicuro di sé!
+C: Però è sincero.
+
+## scene best_advice | any
+C: Il consiglio migliore che ho ricevuto, Alessio? Entra piano, esci forte.
+L: Parla delle curve?
+C: Parla di tutto.
+L: Anche del pranzo?
+C: Soprattutto del pranzo.
+
+## scene crowd_love | any
+C: Adoro il pubblico dei rally, Alessio.
+L: Il migliore che ci sia!
+C: Ore sotto la pioggia per pochi secondi di macchina.
+L: E domani lo rifarebbero!
+C: Questo è amore.
+
+## scene learn_from_crash | any
+C: Alessio, qual è la lezione di un'uscita di strada?
+L: Non uscire di strada?
+C: Essere onesti sul perché è successo.
+L: Di solito è colpa dell'albero.
+C: Non è mai colpa dell'albero.
+
+## scene the_best_drivers | any
+C: I piloti migliori hanno una cosa in comune, Alessio.
+L: Il talento?
+C: La pazienza. Aspettano il momento giusto per attaccare.
+L: Io non sono molto paziente.
+C: Me n'ero accorta.
+
+## scene cold_feet | any
+L: Mi si stanno congelando i piedi, Isabella.
+C: Hai le scarpe da ginnastica a dicembre, Alessio.
+L: Sono le mie scarpe portafortuna.
+C: Portafortuna e gelate.
+
+## scene rally_movie | any
+C: Se facessero un film su di noi, Alessio, chi ti interpreterebbe?
+L: Qualcuno alto e bello.
+C: Secondo me un cane dei cartoni animati.
+L: Isabella!
+C: Un cane dei cartoni molto entusiasta.
+
+## scene the_finish_line_lie | any
+C: Ogni pilota al traguardo dice la stessa cosa.
+L: Cosa?
+C: "C'è ancora del tempo da trovare."
+L: E c'è?
+C: Sempre.
+
+## scene keep_calm | any
+C: Come fai ad avere tutta questa energia, Alessio?
+L: Il rally! È come l'elettricità!
+C: E sei caffè.
+L: I caffè aiutano.
+
+## scene the_perfect_day | any
+C: Com'è la giornata di rally perfetta, Alessio?
+L: Tempi vicini, salti grandi, nessuno si fa male.
+C: Che bella risposta.
+L: E un panino.
+C: L'hai rovinata.
+
+## scene teaching_davis | any
+C: Alessio, cos'è un tornante?
+L: Una curva strettissima! Questa la so!
+C: E un dosso?
+L: La cima di una collina, dove speri che dietro ci sia ancora strada.
+C: Stai migliorando.
+
+## scene sweden_cold | sweden
+L: Svezia, Isabella! Quanto fa freddo lassù?
+C: Così freddo che la neve scricchiola.
+L: Neve che scricchiola?
+C: Neve freddissima. Perfetta per le gomme chiodate.
+
+## scene welsh_rain | wales
+L: Galles, Isabella. Piove?
+C: È il Galles, Alessio. Sta sempre per piovere.
+L: Fa bene all'erba.
+C: Fa male all'aderenza.
+
+## scene monte_tradition | montecarlo
+L: Montecarlo, Isabella! Il rally più antico di tutti!
+C: Più di cent'anni, Alessio.
+L: E fa ancora paura!
+C: Ed è ancora quello che ogni pilota vuole vincere.
+
+## scene greek_heat | greece
+L: Grecia, Isabella. Caldo, sassi e polvere!
+C: La più dura per le macchine.
+L: Perché?
+C: Sassi dappertutto. Si mangiano le gomme a colazione.
+
+## scene london_streets | london
+L: Un rally per Londra, Isabella! Ci credi?
+C: Non l'avrei mai detto.
+L: Passando davanti al Big Ben!
+C: Attenzione ai paracarri.
+
+## scene portugal_fans | portugal
+L: I tifosi portoghesi sono incredibili, Isabella!
+C: Stanno proprio sul bordo della strada.
+L: A volte un po' troppo vicini!
+C: Molto troppo vicini. Ma che passione.
+
+## scene kenya_wild | kenya
+C: Il Safari Rally, Alessio. Una vera avventura.
+L: Zebre sulla prova!
+C: E il fesh-fesh. Polvere fine come farina.
+L: Rally da pasticceria!
+
+## scene foggy_morning | fog
+L: Nebbia fitta oggi, Isabella.
+C: Adesso la voce del navigatore è tutto.
+L: Guidare alla cieca!
+C: Guidare sulla fiducia.
+
+## scene snow_falling | snow
+L: Nevica sulla prova, Isabella!
+C: Bellissimo, e scivolosissimo.
+L: Come un biglietto di Natale!
+C: Un biglietto di Natale con le gomme chiodate.
+
+## scene night_lights | night
+L: Fari accesi, Isabella!
+C: Una macchina da rally di notte è una cosa meravigliosa.
+L: Come una stella cadente nel bosco!
+C: Una stella cadente molto rumorosa.
+
+## scene groupb_talk | groupb
+L: Una Gruppo B, Isabella!
+C: Le macchine più selvagge che il rally abbia mai visto.
+L: Quanti cavalli?
+C: Molti più del ragionevole.
+L: Proprio come piace a me!
+
+## scene shake_it_off | crash
+L: Scrollatevela di dosso, forza!
+C: Facile a dirsi, Alessio.
+L: Tu cosa faresti?
+C: Respirare, rallentare per una o due curve, poi tornare ad attaccare.
+
+## scene split_analysis | car
+L: Isabella, dove guadagnano tempo?
+C: Nelle curve veloci. Alzano il piede pochissimo.
+L: E dove lo perdono?
+C: Nei tornanti. Un po' troppo freno a mano.
+L: Tu vedi tutto!
+
+## scene crest_trust | car
+C: Quel dosso nasconde una destra, Alessio.
+L: Come fanno a saperlo?
+C: Dalle note. "Dosso, destra quattro, non tagliare."
+L: E non hanno tagliato!
+C: Hanno ascoltato.
+
+## scene momentum_matters | car
+C: Su questa strada lo slancio è tutto, Alessio.
+L: Non perdere velocità!
+C: Mai fermare la macchina. Portarla sempre avanti.
+L: Come una palla di neve giù dalla collina!
+C: Una palla di neve molto costosa.
+
+## scene the_last_corner | car
+L: Com'è l'ultima curva, Isabella?
+C: Ingannevole. Sembra facile e si chiude.
+L: Una trappola!
+C: Una trappola molto famosa.
+
+## scene coffee_count | any
+L: Isabella, indovina quanti caffè ho bevuto oggi.
+C: Quattro.
+L: Cinque!
+C: Sono stata gentile.
+
+## scene lucky_socks | any
+C: Sono i tuoi calzini portafortuna, Alessio?
+L: Come lo sai?
+C: Hanno sopra delle macchinine da rally.
+L: Portano fortuna!
+C: Attirano l'attenzione.
+
+## scene the_notebook | any
+C: Alessio, hai visto il mio quaderno?
+L: Quello con la macchia di caffè?
+C: Stamattina non aveva nessuna macchia di caffè.
+L: Allora non l'ho visto.
+
+## scene new_word | any
+C: Oggi ho imparato una parola nuova del rally, Alessio.
+L: Quale?
+C: "Yump". Salto e dosso nello stesso momento.
+L: Yump! Bellissima!
+C: Sapevo che ti sarebbe piaciuta.
+
+## scene the_trophy | any
+L: La cabina dovrebbe avere un trofeo, Isabella?
+C: Per cosa?
+L: Per il miglior commento della giornata!
+C: Ci siamo solo noi due.
+L: Allora vinciamo ogni giorno!
+
+# ---- battute che ritornano
+## scene davis_trainers | any | after cold_feet
+C: Ancora le scarpe portafortuna, Alessio?
+L: Ancora fortunate, ancora gelate.
+C: I calzini termici sono in arrivo.
+L: Sei un'eroina, Isabella.
+
+## scene biscuit_car | any | after car_names
+L: Come sta Biscotto, Isabella?
+C: Si sbriciola ancora sotto pressione.
+L: Come tutti noi.
+
+## scene cartoon_dog | any | after rally_movie
+L: Ho provato la mia voce da cane dei cartoni, Isabella.
+C: Ti prego, no.
+L: Bau! In pieno!
+C: Mi pento di tutto.
+
+## scene socks_again | any | after lucky_socks
+L: Calzini portafortuna nuovi oggi, Isabella.
+C: Di nuovo le macchinine?
+L: Macchinine che saltano!
+C: Ti sei superato.
+
+## scene notebook_found | any | after the_notebook
+C: Ho trovato il quaderno, Alessio.
+L: Dov'era?
+C: Sotto il tuo panino.
+L: Ah. Questo spiega la macchia.
+
+## scene yump_again | any | after new_word
+L: Quello era uno yump, Isabella?
+C: Uno yump vero, Alessio.
+L: Yump!
+C: Adesso lo dirai tutto il giorno, vero?
+
+## scene trophy_again | any | after the_trophy
+C: Abbiamo vinto di nuovo il trofeo della cabina oggi, Alessio?
+L: All'unanimità!
+C: Votavamo in due.
+L: Due su due!

@@ -1,0 +1,486 @@
+# Más de todo lo que cantan (el doble de líneas, habladores como en la tele en directo).
+
+## filler_drive | lead | normal
+Ahora están cogiendo un ritmo precioso.
+¡Mira cómo cambia de dirección este coche!
+¡A fondo entre los árboles!
+¡Están atacando de verdad esta zona!
+¡Frenada fuerte, y otra vez fuera!
+¡Pasan muy rápido por aquí!
+¡Se meten en el bosque, y la carretera se estrecha!
+¡Muy limpio en esa secuencia!
+¡El motor grita, y yo también!
+¡Mira el polvo suspendido detrás de ellos!
+¡Están usando cada centímetro de esta carretera!
+¡Valientes en ese cambio de rasante!
+¡Reduciendo, y a por la horquilla!
+¡El coche baila en el límite aquí!
+Preciso, rápido, controlado. ¡Precioso!
+¡Qué tramo de carretera!
+¡Limpio, limpio!
+¡Llevan muchísima velocidad por aquí!
+¡El copiloto no para de hablar aquí!
+¡Entramos en la siguiente secuencia de curvas!
+¡Han encontrado un ritmo y no lo sueltan!
+¡Cada curva un poquito más rápido!
+¡La carretera se retuerce y ellos se retuercen con ella!
+¡De lado, y otra vez rectos!
+¡Pegados al interior de esta izquierda!
+¡Aquí no hay margen de error!
+¡Eso ha pasado muy cerca del talud!
+¡Una derrapada suave en esa!
+¡Frenazo para el cruce, y fuera!
+¡Cambiando pronto a la salida, muy fino!
+¡El coche trabaja mucho en esta carretera llena de baches!
+¡Compromiso total en la parte rápida!
+¡Frenan tardísimo!
+¡Mira cómo ponen el coche justo en el borde!
+¡Sobre el bache, y el coche se aligera!
+¡Esto es conducir un rally de verdad!
+¡Ahora por el paso del pueblo!
+¡Una recta larga, y el motor canta!
+¡Bien metidos en el vértice!
+¡Se le va la trasera, y la sujetan!
+¡Gas, freno, gas! ¡Qué baile!
+¡Esta parte del tramo es rapidísima!
+¡Ahora a la zona revirada y estrecha!
+¡Están enhebrando la aguja aquí!
+¡Mira la velocidad a la que llegan a esta curva!
+¡Van justo al límite aquí!
+¡Con calma por la parte estrecha!
+¡El coche brinca sobre las roderas!
+¡Un golpe de volante, y pasan!
+¡Qué control del coche!
+¡No ceden ni un centímetro!
+¡Ahora subiendo, hacia las colinas!
+¡Cuesta abajo, y la velocidad sube!
+¡Manos suaves al volante!
+¡Una pasada con mucha confianza hasta ahora!
+¡A la sombra de los árboles!
+¡Y otra vez a campo abierto!
+¡Atacan cada curva!
+¡Qué sonido en el bosque!
+¡Empujando, empujando, empujando!
+
+## colour_chat | colour | normal
+Los mejores hacen que parezca que el coche va sobre raíles.
+El ritmo lo es todo en un tramo como este, Tristán.
+Puedes perder un segundo en una curva y no recuperarlo nunca.
+El truco es ser rápido donde es fácil serlo.
+La mayoría pierde tiempo en las salidas, no en las entradas.
+El firme cambia muchísimo de una zona a otra.
+La concentración es lo más difícil. Nueve minutos sin un solo despiste.
+Yo siempre miro las manos. Manos tranquilas, pasada rápida.
+Un rally no se gana en la primera curva, pero se puede perder.
+La voz del copiloto es el sonido más importante de ese coche.
+Un buen reconocimiento hace una buena pasada. Uno excelente hace un ganador.
+Mira qué pronto giran. Eso es experiencia.
+La velocidad es fácil. Saber dónde no usarla es lo difícil.
+En los cambios de rasante es donde los valientes ganan tiempo.
+Los neumáticos ya se estarán calentando.
+En tierra se gira tanto con el gas como con el volante.
+En asfalto todo es precisión. Centímetros.
+En nieve todo es paciencia. El coche acaba girando.
+Siempre digo que un piloto fino es un piloto rápido.
+El coche les está hablando todo el rato a través del volante.
+Un buen piloto de rally escucha al coche.
+Se puede saber mucho por el sonido del motor.
+En las frenadas es donde se separan los buenos de los grandes.
+El rally es el único deporte en el que el estadio cambia cada pocos metros.
+Todos los tramos tienen una curva que muerde. El truco es saber cuál.
+La mayoría de los accidentes pasan en las curvas fáciles, no en las difíciles.
+El cansancio existe. Los últimos kilómetros son los más duros.
+Las mejores pasadas a menudo parecen lentas desde dentro del coche.
+He visto pilotos ganar por una décima y perder por una décima en el mismo tramo.
+La transferencia de pesos es el secreto. Frenar para girar, acelerar para salir.
+La pasada perfecta no existe. Solo una menos imperfecta.
+Cada metro de esta carretera se lo ha aprendido alguien.
+La trasera del coche siempre intenta adelantar a la delantera.
+Un coche de rally es un compromiso maravilloso entre velocidad y supervivencia.
+Las notas tienen que encajar con los ojos del piloto. Si no, es adivinar.
+Me encanta ver a alguien encontrar su ritmo a mitad de tramo.
+La confianza se construye curva a curva. Se ve cómo llega.
+El compromiso no se puede fingir. El crono siempre lo sabe.
+La trazada que parece lenta suele ser la rápida.
+La carretera se va rompiendo con cada coche que pasa.
+Es un tramo que premia la valentía y castiga la avaricia.
+Levantar un poquito aquí y allá puede salvar una pasada entera.
+Los más rápidos a menudo son los que menos frenan.
+Algunas curvas se toman a ciegas. Las notas dicen a fondo, y vas a fondo.
+La diferencia entre una gran pasada y un accidente suele ser un centímetro.
+Mira la trazada. Están enderezando la carretera donde pueden.
+El coche casi flota por aquí. Qué equilibrio.
+Me encantaría saber cuánto durmieron anoche.
+En este tramo el reglaje del coche marca una diferencia enorme.
+Todo consiste en llevar la inercia a través de las curvas.
+En tierra no se pelea con el coche. Se baila con él.
+Mira cómo usan el peralte para girar el coche.
+Manos tranquilas, pies rápidos. Esa es la fórmula.
+Lo más difícil del rally es ser valiente en el momento justo.
+Un buen copiloto puede calmar al piloto con una sola palabra.
+Están leyendo la carretera de maravilla.
+Cada bache de esta carretera saca el coche de su trazada.
+Hay zonas de valentía y zonas de paciencia. Esta es de paciencia.
+Las referencias de frenada aquí son traicioneras. Un poco de sombra, un poco de sol.
+En un tramo tan largo, los neumáticos importan tanto como el piloto.
+Creo que se están guardando algo para la parte final.
+La confianza entre piloto y copiloto lo es todo. Aquí se nota.
+Se oye el turbo trabajando a tope en estas curvas.
+Me encanta un tramo que tenga de todo: rápido, lento, subidas y bajadas.
+Esta carretera no perdona ni un momento de pereza.
+Los mejores nunca parecen tener prisa, ni siquiera a fondo.
+Cada décima sale de algún sitio. Normalmente, del valor.
+Mira qué quieto va el coche en las rectas. Buen reglaje.
+Estos son los momentos que deciden el día.
+En este tramo la meta siempre parece estar lejísimos.
+
+## launch | lead | high
+¡Y allá van!
+¡Salen de la línea, y se van!
+¡Vamos, vamos, vamos!
+¡Una salida limpia!
+¡Se pone verde, y salen disparados!
+¡Allá van, al tramo!
+¡Salen limpios de la línea!
+¡Ahí está la salida! ¡Vamos allá!
+¡Una salida de cohete!
+¡Saltan de la línea!
+¡Se van! ¡Ha empezado el tramo!
+¡Y el crono empieza a correr!
+¡Fuera, con un poco de patinaje!
+¡Salida perfecta!
+¡Al tramo, a fondo!
+¡Y ya están en camino!
+¡Una salida potente!
+¡Launch control, y fuera!
+¡Ya han salido, y empieza lo bueno!
+¡Fuera de la línea, a la primera curva!
+
+## switch_car | lead | normal
+¡Vamos ahora con otro coche!
+¡Pasamos a otro equipo en el tramo!
+¡A ver qué tal le va a este!
+¡Cambio de coche! ¡Aquí hay otra pasada!
+¡Vamos con este equipo ahora!
+¡Aquí hay otro en el tramo!
+¡Vamos a ver cómo va este coche!
+¡Pasamos a otro equipo!
+¡Otro coche en el tramo, vamos a verlo!
+¡A ver qué sabe hacer este equipo!
+¡Aquí hay alguien más en el tramo!
+¡Sigamos a este un rato!
+¡Otra pasada para disfrutar!
+¡Vamos a alcanzar a este coche!
+¡A ver cómo va esta pasada!
+¡Cogemos ahora a otro equipo!
+¡Este va bien, vamos a verlo!
+¡Subamos con este equipo!
+¡Y aquí tenemos otro coche!
+¡Vamos de copilotos con este!
+
+## start_line | lead | normal
+¡Ya en la línea de salida, listos!
+¡Empieza la cuenta atrás!
+¡Esperando el semáforo!
+¡Respiración profunda en la salida!
+¡Últimas comprobaciones, y listos!
+¡Están en posición y esperando!
+¡Salen en cualquier momento!
+¡El comisario de salida está contando!
+Cinco, cuatro, tres...
+¡El motor ruge en la línea!
+¡Todo listo en la salida!
+¡Aquí llega otra pasada!
+¡En la línea, concentrados!
+¡La calma antes de la tormenta!
+¡Esperando para salir!
+
+## waiting | lead | normal
+Ahora mismo no hay nadie en el tramo. Aquí seguimos.
+El tramo está tranquilo de momento.
+Esperando al siguiente equipo.
+Una pequeña pausa en la acción.
+Está tranquilo, pero seguro que no por mucho tiempo.
+Esperamos al siguiente piloto.
+El tramo está despejado. ¿Quién va ahora?
+No hay nadie ahí fuera de momento.
+Un momento para respirar antes de la siguiente pasada.
+Esperando a que salga algún valiente.
+La carretera está vacía, por ahora.
+Seguimos esperando el siguiente coche.
+Un pequeño respiro en la acción.
+En cualquier momento sale alguien.
+Hay calma en el tramo. Quédense con nosotros.
+Ahora mismo no corre ningún coche.
+Los comisarios también esperan.
+Una pausa en las pasadas.
+El tramo está listo para el siguiente equipo.
+¡Esperando, esperando, esperando!
+
+## split_fastest_small | lead | high
+¡Justo por delante en el parcial!
+¡Una o dos décimas por delante!
+¡Por delante, pero por muy poco!
+¡Más rápidos, por un pelo!
+¡En verde en el parcial, por poco!
+¡Un pelín más rápidos!
+¡Un margen mínimo, pero delante!
+¡Van por delante en el parcial!
+¡Por los pelos!
+¡Delante, por el margen más pequeño!
+
+## split_fastest_big | lead | peak
+¡Muy por delante en el parcial!
+¡Muchísimo más rápidos!
+¡Un buen pedazo de tiempo a favor!
+¡Vuelan! ¡Segundos por delante!
+¡Eso es un parcial gigante!
+¡A años luz del mejor!
+¡Un margen enorme!
+¡Mira ese tiempo! ¡Muy por delante!
+
+## split_close | lead | high
+¡Qué igualado en el parcial!
+¡Casi empatados!
+¡Por un pelo!
+¡No hay nada entre ellos en el parcial!
+¡Codo con codo aquí!
+¡Justo detrás, por un pelo!
+¡Una fracción por detrás!
+¡Justo en el ritmo!
+¡Prácticamente el mismo tiempo!
+¡Ajustado, muy ajustado!
+
+## split_down_small | lead | normal
+Un poco por detrás en el parcial.
+Justo fuera del ritmo.
+Un par de segundos por detrás.
+Un poco más lentos aquí.
+No muy lejos, pero detrás.
+Una pequeña diferencia en el parcial.
+Por detrás, pero en la pelea.
+Todavía hay algo que buscar.
+
+## split_down_med | lead | normal
+Están perdiendo tiempo.
+Un buen trozo por detrás aquí.
+Varios segundos por detrás.
+Fuera del ritmo en el parcial.
+Ahí se ha perdido tiempo.
+Van a necesitar un gran final.
+Están perdiendo terreno.
+
+## split_down_big | lead | normal
+Muy lejos en el parcial.
+Mucho tiempo perdido ahí.
+Eso es mucho tiempo.
+Están muy lejos del ritmo.
+Un tramo duro para ellos.
+Muy por detrás a estas alturas.
+
+## finish_fastest | lead | peak
+¡Los más rápidos de todos! ¡Qué pasada!
+¡Es un nuevo mejor tiempo! ¡Increíble!
+¡Lo más alto de la clasificación! ¡Inaudito!
+¡Han sido los más rápidos! ¡Guau!
+¡Los nuevos líderes! ¡Qué manera de conducir!
+¡El mejor del día! ¡Fantástico!
+¡Ese es ahora el tiempo a batir!
+¡Los más rápidos! ¡Absolutamente los más rápidos!
+¡Número uno! ¡Qué momento!
+¡Es la pasada más rápida que hemos visto!
+
+## finish_podium | lead | high
+¡Es un tiempo de podio!
+¡Entre los tres primeros!
+¡Una pasada de podio! ¡Brillante!
+¡Top tres, y bien merecido!
+¡En el podio, de momento!
+¡Eso les mete entre los tres primeros!
+¡Un podio para este equipo!
+¡Terceros o mejor! ¡Gran pasada!
+
+## finish_top10 | lead | high
+¡Dentro del top diez!
+¡Un tiempo de top diez!
+¡Sólido, y al top diez!
+¡Es una pasada de top diez!
+¡Bien dentro del top diez!
+¡Top diez! ¡Muy bien!
+¡Un buen tiempo, de top diez!
+¡Y se meten en el top diez!
+
+## finish_mid | lead | normal
+Un tiempo de mitad de tabla.
+Llegan sin problemas, en mitad del grupo.
+Una pasada sólida, mitad de tabla.
+Mitad de la clasificación para ellos.
+Un tiempo respetable.
+Se meten en la mitad de la clasificación.
+Llegan bien, en el pelotón.
+No está mal, mitad de la parrilla.
+
+## finish_close | lead | peak
+¡Qué cerca de lo más alto!
+¡Justo por detrás del mejor!
+¡A un pelo del liderato!
+¡Casi los más rápidos!
+¡Cerquísima!
+¡A menos de un segundo del mejor!
+¡Así de cerca! ¡Guau!
+¡Casi lo consiguen!
+
+## finish_slow | lead | calm
+En meta, y eso es lo que cuenta.
+Al menos han pasado.
+Una lenta, pero han llegado.
+No los más rápidos, pero han terminado.
+Cruzan la línea, sanos y salvos.
+Esa la querrán olvidar.
+Por lo menos han llegado.
+Un día difícil en la oficina.
+
+## stop | lead | peak
+¡Se han parado!
+¡El coche está parado!
+¡Oh, no, no se mueven!
+¡Parados en el tramo!
+¡Uy, uy! ¡Se han detenido!
+¡El coche se ha quedado quieto!
+¡Están atascados!
+¡Parados! ¿Qué ha pasado?
+¡El coche no se mueve!
+¡De momento están fuera de la pelea!
+
+## stop_long | lead | normal
+Siguen parados.
+Todavía no se mueven.
+Una parada larga, esta.
+Siguen quietos ahí fuera.
+Esto está tardando.
+Sigue sin haber movimiento.
+Están perdiendo mucho tiempo.
+Siguen atascados.
+
+## impact | lead | peak
+¡Golpe fuerte!
+¡Han tocado algo!
+¡Contacto! ¡Ha sido duro!
+¡Ay! ¡Un buen impacto!
+¡Bum! ¡Eso deja marca!
+¡Han rozado algo ahí!
+¡Un golpe serio!
+¡Zas! ¡Contra el talud!
+¡Eso ha sido un buen golpe!
+¡Golpe! ¡Espero que estén bien!
+
+## big_moment | lead | peak
+¡Susto enorme!
+¡Uau! ¡Eso ha sido salvaje!
+¡Casi lo pierden!
+¡Un derrapaje tremendo!
+¡Ha estado cerquísima!
+¡Aguanta!
+¡Qué salvada!
+¡De lado! ¡Sujétalo!
+¡Casi se salen!
+¡Un susto grande, grande!
+
+## jump | lead | high
+¡Qué vuelo!
+¡Están volando!
+¡Arriba y por encima!
+¡En el aire!
+¡Qué brinco!
+¡Despegan del suelo!
+¡Despegue!
+¡Míralos volar!
+¡Altísimos!
+¡Salto enorme!
+
+## reset | lead | high
+¡Vuelven a estar en la pelea!
+¡Recuperados!
+¡De vuelta a la trazada!
+¡Vuelven a rodar!
+¡De nuevo en juego!
+¡Y ya están de vuelta!
+¡Y vuelven a salir!
+
+## moving_again | lead | high
+¡Se vuelven a mover!
+¡Otra vez en marcha!
+¡En movimiento, por fin!
+¡Se mueven! ¡Bien!
+¡Arranca el motor, y fuera!
+¡Ruedan otra vez!
+¡De nuevo en camino!
+
+## gaining | lead | normal
+¡Están recortando!
+¡Ahora ganan tiempo!
+¡Están recuperando!
+¡Aquí encuentran tiempo!
+¡Cada vez más rápidos!
+¡Cerrando el hueco!
+¡Arañando tiempo!
+
+## losing | lead | normal
+Aquí pierden tiempo.
+Van quedándose atrás.
+Se les escapa el tiempo.
+Se descuelgan.
+El ritmo baja.
+No es su mejor zona.
+Más tiempo perdido.
+
+## flat_out | lead | high
+¡Pie a fondo!
+¡Pisando hasta el suelo!
+¡Ataque máximo!
+¡Acelerador al fondo!
+¡Sin levantar!
+¡Todo o nada!
+¡Gas a tope!
+¡Absolutamente a fondo!
+
+## final_km | lead | high
+¡Último kilómetro!
+¡Ya casi están!
+¡La meta a la vista!
+¡Ahora el último tramo!
+¡Llevadlo a casa!
+¡Las últimas curvas!
+¡Casi en la línea!
+¡Un último esfuerzo!
+
+## halfway | lead | normal
+¡A mitad de tramo!
+¡Medio tramo hecho!
+¡En el ecuador del tramo!
+¡Cincuenta por ciento!
+¡A mitad, y va bien!
+¡Ahora el centro del tramo!
+
+## hairpin | lead | normal
+¡Horquilla cerrada!
+¡A por la horquilla!
+¡Frenada fuerte para la horquilla!
+¡Golpe de freno de mano!
+¡Girando en la horquilla!
+¡Despacio, despacio, y vuelta!
+
+## on_for_win | lead | high
+¡Podrían ganar esto!
+¡Esto es ritmo de ganador!
+¡Van a por lo más alto!
+¡En camino al mejor tiempo!
+¡Esta podría ser la buena!
+¡Se está fraguando una pasada ganadora!
+
+## tv_move | lead | normal
+¡Nos vamos a la otra daily!
+¡Vamos al otro tramo!
+¡Toca cambiar de tramo!
+¡A ver qué pasa en el otro tramo!
+¡Ahora a la otra daily!

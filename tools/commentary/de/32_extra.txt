@@ -1,0 +1,247 @@
+# Ein paar letzte: mehr Gespräch für die ruhigen Momente, mehr Fragen aneinander, mehr wiederkehrende Witze.
+
+## colour_chat | colour | normal
+Ich finde, das ist eine der besten Prüfungen im Spiel, Florian.
+Fahrer, die die Prüfung im Kopf abfahren, sind immer besser.
+So eine Prüfung belohnt die, die sie immer weiter lernen.
+Achtet auf die Schatten auf der Straße. Sie verstecken die Wellen.
+Ich liebe das Geräusch von Schotter in den Radkästen.
+Bremsen auf losem Untergrund ist eine echte Kunst.
+Manche Kurven brauchen ein Lupfen, manche einen Tipp auf die Bremse, manche gar nichts.
+Wenn alles stimmt, fühlt es sich an, als fahre das Auto von allein.
+Das Geheimnis ist, weiter vorauszuschauen, als man denkt.
+Die Hände folgen den Augen. Schau dahin, wo du hinwillst.
+Jeder Rallyefahrer erinnert sich an seinen ersten großen Schreckmoment.
+Die schnellsten Fahrer sind meistens die ruhigsten Menschen, die ich kenne.
+Ein sauberer Lauf auf einer harten Prüfung verdient eine Feier.
+Ich mag Fahrer, die keine Angst haben, die ganze Straße zu nutzen.
+Auf einer schmalen Straße geht es darum, das Auto perfekt zu platzieren.
+Die Prüfung sieht jedes Mal anders aus, wenn man zuschaut.
+Ich könnte das den ganzen Tag schauen. Und das tue ich auch.
+Ein guter Beifahrer ist wie ein guter Freund: ehrlich und immer pünktlich.
+Der größte Feind in der Rallye ist die Ungeduld.
+Rallye lehrt dich, dass am Ende immer die Straße gewinnt.
+Die malen da draußen mit dem Auto.
+Ich sage immer, die Stoppuhr ist das Ehrlichste im Sport.
+Ein perfekt dosierter Drift hat etwas Schönes.
+Zeit gewinnt man, indem man an den richtigen Stellen mutig ist, nicht überall.
+Ich liebe es, wie Rallye Erfahrung belohnt.
+Das Auto ist nur so gut wie das Vertrauen, das der Fahrer in es hat.
+Ein guter Lauf sind hundert kleine Entscheidungen, alle richtig getroffen.
+Der Wald ist so nah, man riecht fast die Kiefern.
+Niemand fährt diese Prüfung perfekt. Manche kommen nur näher heran.
+Jeder Fahrer hat eine andere Schwachstelle. Diese Prüfung findet sie.
+
+## filler_drive | lead | normal
+Schau, wie sie fliegen!
+Jetzt in den kurvigen Teil!
+Das ist echtes Tempo durch den Wald!
+Sie sind voll dabei, richtig voll dabei!
+Hoch über die Kuppe, und wieder runter!
+Eine traumhaft flüssige Passage!
+Sauber durch das Enge!
+Bis an den Straßenrand!
+Sie sind in ihrem Element!
+Der Motor heult!
+Kurze Gerade, große Bremse!
+Spektakulär da durch!
+Was für ein aufregender Lauf!
+Weiter so, weiter so!
+Das Auto liegt wie ein Brett!
+Rutschen, fangen, und weiter!
+Wie eine Rakete durch die Bäume!
+Die trödeln nicht!
+Jetzt holen sie alles raus!
+Großer Einsatz da durch!
+
+## ask_chat | lead | normal
+Seraphina, was ist dein Lieblingsteil dieser Prüfung?
+Seraphina, was unterscheidet heute die Top zehn vom Rest?
+Seraphina, wenn du jetzt auf dem Beifahrersitz wärst, was würdest du sagen?
+Seraphina, ist das eher eine Auto-Prüfung oder eine Fahrer-Prüfung?
+Seraphina, was ist hier der größte Fehler, den Leute machen?
+Seraphina, worauf achtest du bei diesem Lauf?
+
+## colour_ask | colour | normal
+Florian, wer steht deiner Meinung nach am Ende des Tages oben?
+Florian, würdest du diese Prüfung lieber fahren oder anschauen?
+Florian, was war bisher dein Lieblingsmoment heute?
+Florian, bist du so nervös wie ich?
+
+## lead_answer | lead | normal
+Der Mutigste, Seraphina!
+Anschauen, ganz klar! Ich lebe gern!
+Der große Sprung vorhin! Ganz klar!
+Nervöser, Seraphina! Viel nervöser!
+
+## ack_colour | lead | normal
+Weise Worte von Seraphina, liebe Leute!
+Dir könnte ich den ganzen Tag zuhören, Seraphina.
+Genau diese Einschätzung brauchen wir, Seraphina.
+Du hast völlig recht, wie immer.
+Da spricht die Expertin!
+Kann ich nur unterschreiben, Seraphina!
+
+## waiting | lead | normal
+Gerade niemand auf der Prüfung. Bleiben Sie dran!
+Gleich gibt es wieder mehr Action.
+Eine kleine ruhige Phase. Perfekt für ein Pläuschchen.
+Die Prüfung ist frei. Wir warten.
+Jeden Moment startet das nächste Auto.
+
+## studio_top | lead | normal
+Heute ganz oben in der Wertung!
+Das sind die Fahrer, die es zu schlagen gilt!
+Die Schnellsten des Tages bisher!
+
+## colour_studio | colour | normal
+Die Top drei haben heute etwas Besonderes.
+Ich würde gern noch eine späte Überraschung in der Wertung sehen.
+Die Zeiten sind den ganzen Tag gefallen.
+Heute schon einige brillante Fahrten.
+
+## scene booth_birthday | any
+C: Florian, hast du Geburtstag? Du hast Kuchen mitgebracht.
+L: Nein, es ist einfach Dienstag.
+C: Kuchen an einem Dienstag?
+L: In der Kabine ist jeder Tag Kuchentag!
+
+## scene lost_voice | any
+L: Seraphina, ich glaube, ich verliere meine Stimme.
+C: Vom Schreien?
+L: Von der Aufregung!
+C: Das ist dasselbe, Florian.
+
+## scene paper_notes | any
+C: Benutzt du noch Notizen auf Papier, Florian?
+L: Ich schreibe auf meine Hand.
+C: Das erklärt die Tinte in deinem Gesicht.
+L: Das ist ein Rallye-Tattoo.
+
+## scene water_bottle | any
+C: Du solltest etwas Wasser trinken, Florian.
+L: Kaffee ist doch hauptsächlich Wasser!
+C: So funktioniert das nicht.
+L: In der Kabine schon!
+
+## scene how_long | any
+L: Wie lange machen wir das schon, Seraphina?
+C: Heute oder insgesamt?
+L: Heute.
+C: Lange genug für sechs Kaffee.
+
+## scene the_flag | any
+L: Was bedeutet die gelbe Flagge, Seraphina?
+C: Gefahr voraus. Langsamer fahren.
+L: Und die rote?
+C: Stopp. Die Prüfung ist abgebrochen.
+L: Und die Zielflagge mit den Karos?
+C: Das ist Rundstrecke, Florian. Keine Rallye.
+
+## scene viewer_question | any
+C: Ein Zuschauer hat gefragt, wie wir so ruhig bleiben, Florian.
+L: Sind wir ruhig?
+C: Ich schon.
+L: Ich bin innerlich ruhig!
+
+## scene the_handbrake | any
+L: Seraphina, könnte ich lernen, eine Handbremswende zu machen?
+C: Auf einem Parkplatz, mit Erlaubnis, ja.
+L: Mit Erlaubnis?
+C: Mit sehr viel Erlaubnis. Und ohne andere Autos.
+
+## scene favourite_number | any
+C: Was ist deine Lieblingszahl, Florian?
+L: Null Komma null null eins!
+C: Der kleinste Abstand, den es gibt.
+L: Der spannendste Abstand, den es gibt!
+
+## scene rally_breakfast | morning
+L: Was frühstückt ein Rallyefahrer, Seraphina?
+C: Haferbrei. Langsame Energie für einen langen Tag.
+L: Kein Croissant?
+C: Croissants sind für Beifahrer. Weniger Krümel auf dem Aufschrieb.
+
+## scene afternoon_slump | any
+C: Das Nachmittagstief, Florian.
+L: Nicht bei mir!
+C: Bei niemandem mit so viel Kaffee.
+
+## scene good_teamwork | any
+L: Wir sind ein gutes Team, Seraphina.
+C: Sind wir. Du schreist, ich erkläre.
+L: Die perfekte Balance!
+
+## scene earplugs | any
+C: Willst du Ohrstöpsel, Florian?
+L: Wieso?
+C: Für mich. Du bist heute sehr laut.
+L: Das ist die Liebe zum Sport!
+
+## scene sim_rig | any
+L: Seraphina, wie sieht dein Sim-Rig zu Hause aus?
+C: Ein Lenkrad, Pedale und ein sehr alter Stuhl.
+L: Meins hat einen Schalensitz!
+C: Und trotzdem kriegst du keine Handbremswende hin.
+
+## scene sim_rig_again | any | after sim_rig
+C: Immer noch keine Handbremswende im Simulator, Florian?
+L: Ich hab eine geschafft! In eine Wand!
+C: Das zählt wohl.
+
+## scene world_tour | any
+C: Wenn die Dailies in jedes Land gehen könnten, Florian, wohin?
+L: Japan! Bergstraßen und fantastisches Essen!
+C: Für mich Island. Vulkan-Rallye.
+L: Vulkan-Rallye!
+C: Sehr heiße Reifen.
+
+## scene coffee_or_rally | any
+L: Seraphina, Kaffee oder Rallye? Du darfst nur eins haben.
+C: Rallye, natürlich.
+L: Kaffee, natürlich.
+C: Ohne Kaffee würdest du einschlafen.
+L: Ohne Rallye auch!
+
+## scene the_wave | any
+C: Der Streckenposten hat gerade in die Kamera gewunken, Florian.
+L: Hallo, Streckenposten!
+C: Er kann dich nicht hören.
+L: Aber er spürt die Liebe!
+
+## scene rally_poet | any
+L: Ich habe ein Gedicht geschrieben, Seraphina.
+C: Oh nein.
+L: Der Schotter fliegt, der Motor singt, die Uhr, die nie die Wahrheit biegt.
+C: Das ist eigentlich gar nicht schlecht.
+L: Ich bin ein Rallye-Dichter!
+
+## scene poem_again | any | after rally_poet
+C: Neue Gedichte heute, Florian?
+L: Asphalt so glatt, das Auto rollt satt, wer bremst, der hat's satt.
+C: Du wirst besser.
+L: Übung!
+
+## scene nicknames | any
+C: Florian, hast du einen Spitznamen?
+L: Florian "Vollgas" Florian!
+C: Hat dir den jemand gegeben?
+L: Den habe ich mir selbst gegeben.
+
+## scene name_debate | any | after nicknames
+L: Seraphina, ich brauche einen Spitznamen für dich.
+C: Bitte nicht.
+L: Seraphina "Die Stoppuhr"!
+C: Eigentlich gefällt mir das ziemlich gut.
+
+## scene booth_window | studio
+C: Ich wünschte, wir könnten die Prüfung von hier sehen, Florian.
+L: Können wir doch! Auf den Bildschirmen!
+C: Das ist nicht dasselbe wie dort zu sein.
+L: Die Bildschirme sind sehr groß!
+
+## scene weekend_drive | weekend
+L: Fährst du am Wochenende eine Runde, Seraphina?
+C: Eine sehr langsame, zum Einkaufen.
+L: Keine Yumps?
+C: Nicht auf dem Weg zum Einkaufen.

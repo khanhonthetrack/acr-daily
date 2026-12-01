@@ -1,0 +1,338 @@
+# Mehr über die Prüfungen, die Autos, das Wetter, das Gespräch und die Ansagen.
+
+## stage_turini | colour | normal
+Der Turini ist seit Jahrzehnten Teil der Rallye Monte Carlo.
+Oben Schnee, unten trocken: Der Turini liebt Überraschungen.
+Jede Haarnadel am Turini hat ihre eigene Geschichte.
+
+## stage_sisteron | colour | normal
+Die Straßen um Sisteron öffnen sich, und das Tempo steigt schnell.
+Eine Zitadelle wacht über Sisteron, und auch über die Fahrer.
+
+## stage_munster | colour | normal
+Die Straßen um Munster führen auf wenigen Kilometern durch Weinberge und Wälder.
+Der Käse ist hier berühmt. Die Kurven sollten es auch sein.
+
+## stage_saverne | colour | normal
+Saverne bestraft jeden, der zu viel schneidet. Die Gräben sind tief.
+Eine Prüfung, die Präzision mehr belohnt als Mut.
+
+## stage_elatia | colour | normal
+Die Felsen von Elatia sind so alt wie die Berge. Und genauso hart.
+In Elatia ist das Auto, das ankommt, oft der Sieger.
+
+## stage_loutraki | colour | normal
+In Loutraki flimmert die Hitze über der Straße. Die Reifen spüren jedes Grad.
+Von Weitem sieht Loutraki sanft aus. Von Nahem ganz und gar nicht.
+
+## stage_hafren_n | colour | normal
+Hafrens Kuppen kommen Schlag auf Schlag. Der Aufschrieb muss perfekt sein.
+Die walisischen Wälder von ihrer besten Seite, genau hier.
+
+## stage_hafren_s | colour | normal
+Hafren Süd fließt wie ein Fluss. Schnell und flüssig, wenn man es richtig macht.
+Eine lange, fordernde Prüfung mitten durch den Wald.
+
+## stage_vargasen | colour | normal
+Der Schnee ist hier hart gepresst. Die Spikes beißen wunderbar.
+Vargåsen ist eine Hochgeschwindigkeitsprüfung auf Eis. Nerven aus Stahl gefragt.
+
+## stage_fredriksberg | colour | normal
+Die Kuppen von Fredriksberg im Schnee gehören zu den gruseligsten Sprüngen der Rallye.
+Der Wald ist dicht, die Straße schmal. Überall voller Einsatz.
+
+## stage_london | colour | high
+So etwas hat Westminster noch nie gehört.
+Die Themse, das Parlament, und ein Rallyeauto, das quer vorbeirutscht. Nur bei ACR.
+
+## stage_lousa | colour | normal
+Die Berge von Lousã haben die größten Rallyefahrer der Geschichte gesehen.
+Die Fans hier kennen jede Kurve auswendig.
+
+## stage_thierache | colour | normal
+In der Thiérache verstecken die Hecken die Kurven bis zum letzten Moment.
+Ruhiges Bauernland, bis die Rallye durchkommt.
+
+## stage_erables | colour | normal
+Eine kleine Straße mit großer Persönlichkeit.
+Die Ahornbäume säumen die Straße wie Zuschauer.
+
+## stage_chile | colour | normal
+Der Schotter in Chile ist schnell und lose. Die Autos schweben darüber.
+Riesiges Tempo durch die Kiefernwälder hier.
+
+## stage_catalunya | colour | normal
+Der katalanische Asphalt ist glatt, aber die Kurven kommen schnell.
+Eine Prüfung für die präzisen Fahrer.
+
+## stage_corsica | colour | normal
+Korsika gibt dir nie eine Gerade, die lang genug zum Entspannen ist.
+Haarnadel, Haarnadel, Haarnadel. Dann noch eine Haarnadel.
+
+## stage_greece_wrc | colour | normal
+Die Felsen hier können eine Rallye im Nu beenden.
+Auf diesem griechischen Schotter gilt: erst überleben, dann schnell sein.
+
+## stage_kenya | colour | normal
+Die weiten Ebenen Kenias sehen leicht aus. Sie verstecken Löcher und Steine.
+Eine Prüfung, für die das Auto robust gebaut sein muss.
+
+## stage_mexico | colour | normal
+Hoch oben in den Bergen winden und steigen die Straßen.
+Der Motor schnappt hier oben nach Luft.
+
+## stage_panzerplatte | colour | normal
+Betonplatten mit Fugen, die das Auto in Stücke schütteln.
+Eine der gefürchtetsten Prüfungen in diesem Sport.
+
+## stage_arganil | colour | normal
+Der Schotter von Arganil ist legendär. Schnell, flüssig und staubig.
+Die Zuschauermassen in Arganil sind Teil der Legende.
+
+## stage_umea | colour | normal
+In Umeå ist der Schnee tief und die Tage sind kurz.
+Nordlichter, nordische Straßen, nordisches Tempo.
+
+## wx_clear | colour | normal
+Sonnenschein und trockene Straßen. Heute gibt es keine Ausreden.
+Ein perfekter Tag für eine schnelle Zeit.
+Das Wetter, von dem Fahrer träumen.
+
+## wx_cloud | colour | normal
+Grauer Himmel, aber die Straße ist noch trocken.
+Bewölkt und kühl. Das mögen die Reifen.
+Wolken über uns. Hoffen wir, dass sie dicht halten.
+
+## wx_fog | colour | normal
+Nebel zwischen den Bäumen. Jetzt ist der Aufschrieb alles.
+Schlechte Sicht. Vertrauen und Mut.
+Heute eine neblige Prüfung. Gespenstisch und rutschig.
+
+## wx_lightrain | colour | normal
+Ein leichter Nieselregen. Gerade genug, damit alle rätseln.
+Feuchte Straßen, und Grip, der kommt und geht.
+
+## wx_rain | colour | normal
+Starker Regen. Ein echter Nervenkitzel.
+Überall Wasser. Nur sanfte Bewegungen jetzt.
+Es schüttet. Jetzt vorsichtig.
+
+## wx_storm | colour | high
+Ein Sturm über der Prüfung. Jetzt geht es ums Überleben.
+Donner und Regen. Heute ist ankommen ein Sieg.
+
+## wx_lightsnow | colour | normal
+Ein Hauch Schnee. Hübsch, und tückisch.
+Leichter Schneefall. Die Straße wird weißer.
+
+## wx_snow | colour | normal
+Überall Schnee. Winterrallye vom Feinsten.
+Tiefer Schnee auf der Straße. In der Spur bleiben.
+
+## wx_blizzard | colour | high
+Ein Schneesturm! Die Sicht ist fast null.
+Das ist Wahnsinn. Wunderbarer Wahnsinn.
+
+## tod_morning | colour | normal
+Früher Start heute. Kalte Reifen, kalte Hände.
+Morgenlicht, lange Schatten über der Straße.
+
+## tod_midday | colour | normal
+Mittagssonne, hoch am Himmel.
+Mitten am Tag. Hell und klar.
+
+## tod_afternoon | colour | normal
+Nachmittag auf der Prüfung. Die Straße hat sich den ganzen Tag aufgewärmt.
+Die Sonne sinkt. Achtung auf die Schatten.
+
+## tod_evening | colour | normal
+Der Abend bricht herein. Das Licht schwindet.
+Die Scheinwerfer gehen an, während es Abend wird.
+
+## tod_dusk | colour | normal
+Dämmerung. Das schwierigste Licht zum Fahren.
+Die Sonne ist fast weg. Die Bäume werden dunkler.
+
+## tod_night | colour | normal
+Nachtprüfung. Nur die Scheinwerfer und die Straße.
+Fahren im Dunkeln. Reines Vertrauen in den Aufschrieb.
+
+## surf_gravel | colour | normal
+Heute Schotter. Lose, rutschig, spektakulär.
+Auf Schotter bewegt sich das Auto immer unter dir.
+Überall fliegen Steine. Echte Schotterrallye.
+
+## surf_tarmac | colour | normal
+Heute Asphalt. Grip, Präzision und Tempo.
+Auf Asphalt zählt jeder Zentimeter.
+Schnell und flüssig. Ein Traum für Asphaltspezialisten.
+
+## surf_snow | colour | normal
+Heute Schnee und Eis. Spikes und Mut.
+Auf Schnee ist Geduld der schnellste Weg.
+Ein Winterwunderland, mit hundertsechzig Stundenkilometern.
+
+## car_classic | colour | normal
+Ein Klassiker. Pur, roh und wunderschön.
+Rallye der alten Schule. Keine Elektronik als Hilfe.
+
+## car_groupb | colour | high
+Ein Gruppe-B-Monster. Gut festhalten.
+Die stärksten Rallyeautos, die je gebaut wurden.
+
+## car_groupa | colour | normal
+Ein Gruppe-A-Auto. Die Neunziger von ihrer besten Seite.
+Kantig, zäh und schnell.
+
+## car_wrc | colour | normal
+Ein World Rally Car. Die Spitze des Sports.
+Gebaut für Tempo, gebaut für alles.
+
+## car_rally2 | colour | normal
+Ein Rally2-Auto. Schnell, ausgewogen und zuverlässig.
+Das Rückgrat der Rallye auf der ganzen Welt.
+
+## car_rally4 | colour | normal
+Ein Rally4-Auto. Klein, leicht und ein Riesenspaß.
+In einem Rally4 ist Schwung alles.
+
+## colour_fact | colour | normal
+Ein modernes Rallyeauto schafft auf Schotter null auf hundert in unter drei Sekunden.
+Rallyefahrer können auf einer langen, heißen Prüfung bis zu zwei Kilo ausschwitzen.
+Der Beifahrer liest auf einer schnellen Prüfung oft mehr als hundert Ansagen pro Minute.
+Rallyeprüfungen sind manchmal gesperrte öffentliche Straßen, auf denen am Tag davor noch Bauern fuhren.
+Einige der ältesten Rallyes der Welt begannen vor über hundert Jahren.
+Spike-Reifen für Schnee haben jeweils Hunderte kleiner Metallstifte.
+Der Überrollkäfig macht einen großen Teil des Gewichts eines Rallyeautos aus.
+Die längsten Sprünge in der Rallye gingen über siebzig Meter.
+Der Aufschrieb begann als einfache Skizze. Heute ist er eine eigene Sprache.
+Rallyeautos haben extra starke Unterfahrschutzplatten gegen Steine.
+Das Fahrwerk eines Rallyeautos hat viel mehr Federweg als ein Straßenauto.
+Die ersten Rallyes waren eher Ausdauertests als Tempotests.
+In manchen Ländern stehen die Fans in zehn Reihen an der Strecke.
+Jedes Rallyeteam hat Ersatzteile für fast das ganze Auto dabei.
+Die Handbremse im Rallyeauto ist hydraulisch, gebaut für enge Haarnadeln.
+Rallyefahrer fahren die Prüfung oft im Kopf ab, bevor sie sie fahren.
+Eine gute Besichtigung kann bei einer langen Rallye Tage dauern.
+Rallyeautos haben sequenzielle Getriebe für blitzschnelle Gangwechsel.
+Anti-Lag-Systeme halten den Turbo auf Drehzahl, daher das Knallen.
+Bei manchen Rallyes fahren die Autos Hunderte Kilometer auf normalen Straßen zwischen den Prüfungen.
+
+## colour_chat | colour | normal
+Ich sage immer: Achtet auf den Kurvenausgang, nicht auf den Eingang.
+Der Belag verrät, wie viele Autos schon durch sind.
+Auf dieser Prüfung muss man zweimal mutig sein: beim Reinfahren und beim Drinbleiben.
+Achtet auf die Spuren im Schotter. Da fahren die Schnellen.
+Manche Fahrer hassen diese Prüfung. Die Schnellen lieben sie.
+Das Auto wird leichter, während der Sprit verbrennt. Gegen Ende spüren sie das.
+Man merkt, wenn ein Fahrer seinem Aufschrieb vertraut. Er lupft nicht.
+Erstaunlich, wie viel man von diesem Sitz aus sieht, und wie wenig.
+Den Funk bei diesem Lauf würde ich zu gern hören.
+Die schnellsten Läufe wirken oft am ruhigsten.
+Es geht um die Balance. Vorne und hinten arbeiten zusammen.
+Schau auf den Staub. Der verrät den Wind.
+In diesem Abschnitt wird die Prüfung gewonnen.
+Ich schaue wieder auf die Hände. Sehr ruhig.
+Sie fahren hier eine etwas andere Linie als die Führenden.
+Im Schatten ist viel Grip, in der Sonne weniger.
+Der Belag hier ist wie Murmeln.
+Es dauert Jahre, eine Straße so lesen zu lernen.
+Auf dieser Prüfung ist die mutigste Linie nicht immer die schnellste.
+Das Tempo, das sie durch die schnellen Kurven tragen, ist beängstigend.
+Hier braucht man ein Auto, das scharf einlenkt.
+Die Querneigung hilft hier. Man lehnt sich hinein.
+Der Beifahrer verdient sich gerade sein Geld.
+Hier zahlen sich die langen Trainingsstunden aus.
+Achte darauf, wie sie nie zögern. Entscheidung getroffen, durchziehen.
+So eine Prüfung ist ein Gespräch zwischen Auto und Fahrer.
+Sie lenken mit dem Gas. Wunderschöne Technik.
+Ich glaube, das Auto funktioniert heute richtig gut für sie.
+Das ist Präzisionsfahren vom Feinsten.
+Jede Kurve hier ist ein kleines Rätsel.
+Sie wirken auf dieser Straße völlig zu Hause.
+In der Mitte der Prüfung lässt die Konzentration nach. Heute nicht.
+Beim Bremsen braucht es hier ein Federgewicht.
+Achtung, gleich kommt die Kuppe. Dahinter macht eine Kurve zu.
+Sie haben ihre Hausaufgaben für diese Prüfung eindeutig gemacht.
+Mir gefällt, wie früh sie sich für die nächste Kurve aufstellen.
+Die Straße wird hier schmal. Überhaupt kein Platz für Fehler.
+Dieser kleine Rutscher aus der Kurve ist perfekt dosiert.
+Dieser Abschnitt hat heute schon so viele erwischt.
+Der Rhythmus hier trennt die Besten vom Rest.
+
+## filler_drive | lead | normal
+Mit unglaublichem Tempo durch die Bäume!
+Das Auto schwebt einfach über diese Wellen!
+Schau dir diesen Einsatz an!
+Noch eine Kurve, noch ein Drift!
+Sie fliegen förmlich!
+Durch die lange Linkskurve!
+Wieder hart in die Eisen!
+Das war eine schöne Linie!
+Durch den schnellen Knick, voll!
+Den Hügel hoch, der Motor brüllt!
+Die Straße schlängelt sich vor ihnen!
+Das ist packend!
+Quer durch den Staub!
+Eine kurze Gerade, und auf die Bremse!
+Schöne Präzision!
+Sie treffen jeden Scheitelpunkt!
+Das Auto arbeitet so hart!
+Dieses Auto hat eine Mission!
+Von der Querneigung und weg!
+Großer Einsatz über die Kuppe!
+Jetzt sind sie voll dabei!
+Wieder rein in die Bäume!
+Schau dir das Tempo an!
+Überhaupt kein Zögern!
+Perfekt durch diese Schikane!
+Das Heck ist draußen, und sie genießen es!
+Ein brillanter Richtungswechsel!
+Bis ans absolute Limit!
+Was für ein Lauf das wird!
+Sie fädeln sich durch die Lücken!
+Das Auto tanzt über die Rillen!
+Eine saubere, schnelle Passage!
+Durch die Kreuzung, und weg!
+Sie sind am Rand der Haftung!
+Einsatz, Einsatz, Einsatz!
+Ein atemberaubendes Stück Fahrkunst!
+Schnell, schneller, am schnellsten!
+Sie greifen den nächsten Abschnitt an!
+Hier ist kein Zentimeter übrig!
+
+## waiting | lead | normal
+Die Prüfung macht eine kleine Pause.
+Gerade niemand draußen, aber die Wertung ist trotzdem spannend.
+Für einen Moment ruhig auf der Straße.
+Wir warten auf die nächste mutige Crew.
+Eine Pause auf der Prüfung. Die Streckenposten vertreten sich die Beine.
+Das nächste Auto kann jede Minute starten.
+Eine leere Prüfung. Die Ruhe zwischen den Stürmen.
+Wir sind da, wenn das nächste Auto losfährt.
+Die Straße wartet auf ihren nächsten Herausforderer.
+Immer noch ruhig da draußen.
+
+## colour_studio | colour | normal
+Die Führenden waren heute sehr konstant.
+Ein paar große Momente in der Wertung, aber die Spitze ist sauber.
+Schau, wie eng die Top fünf beieinanderliegen.
+Ein paar überraschende Namen in den Top zehn heute.
+Die Zeit, die es zu schlagen gilt, ist eine sehr gute.
+Es ist noch reichlich Zeit, die Daily zu fahren.
+Die Wertung wird voll.
+Ich liebe es, neue Namen weit oben zu sehen.
+
+## start_line | lead | normal
+Sie stehen an der Linie und warten auf das Signal!
+Motoren warm, Crew bereit!
+Tief durchatmen, und los geht's!
+Aufgestellt am Start, bereit zum Angriff!
+Der Startposten hebt die Hand!
+
+## switch_car | lead | normal
+Gehen wir zu einer anderen Crew draußen auf der Prüfung!
+Hier ist noch ein Auto, bei dem es gut läuft!
+Wechseln wir jetzt zu dieser Crew!
+Noch einer unterwegs, schließen wir uns an!
+Schauen wir, wie weit dieses Auto ist!

@@ -37,7 +37,7 @@ import time
 DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'commentary')
 DEFAULTS = {'on': True, 'text': False, 'music': True, 'volume': 80, 'banter': 'rare'}
 # how often the two chat (a scene) in a quiet moment, and the least time between two chats (s): SETTINGS > Commentary
-BANTER = {'off': (0.0, 1e12), 'rare': (0.15, 180.0), 'often': (0.35, 90.0)}
+BANTER = {'off': (0.0, 1e12), 'rare': (0.3, 150.0), 'often': (0.55, 75.0)}   # (more talk between the two: 1 Dec)
 
 # how much an event matters: the highest waiting is said first; 8 and up cut a filler / intro line short
 PRIO = {

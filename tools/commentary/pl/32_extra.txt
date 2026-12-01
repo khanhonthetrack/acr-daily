@@ -1,0 +1,247 @@
+# Ostatnie: więcej rozmów na spokojne chwile, więcej pytań do siebie nawzajem, więcej powracających żartów.
+
+## colour_chat | colour | normal
+Myślę, że to jeden z najlepszych odcinków w grze, Marku.
+Kierowcy, którzy przejeżdżają odcinek w głowie, zawsze radzą sobie lepiej.
+Taki odcinek nagradza tych, którzy wciąż się go uczą.
+Patrzcie na cienie na drodze. Kryją garby.
+Uwielbiam dźwięk szutru uderzającego w nadkola.
+Hamowanie na luźnej nawierzchni to prawdziwa sztuka.
+Niektóre zakręty wymagają odpuszczenia, niektóre muśnięcia hamulca, a niektóre niczego.
+Kiedy wszystko się zgadza, auto jakby jechało samo.
+Sekret polega na tym, żeby patrzeć dalej, niż ci się wydaje.
+Ręce idą za oczami. Patrz tam, dokąd chcesz jechać.
+Każdy kierowca rajdowy pamięta swój pierwszy wielki moment grozy.
+Najszybsi kierowcy to zwykle najspokojniejsi ludzie, jakich znam.
+Czysty przejazd na trudnym odcinku to powód do świętowania.
+Lubię kierowców, którzy nie boją się użyć całej drogi.
+Na wąskiej drodze chodzi o idealne ustawienie auta.
+Odcinek wygląda inaczej za każdym razem, kiedy się go ogląda.
+Mogłabym to oglądać cały dzień. I oglądam.
+Dobry pilot jest jak dobry przyjaciel: szczery i zawsze punktualny.
+Największym wrogiem w rajdach jest niecierpliwość.
+Rajdy uczą, że na końcu zawsze wygrywa droga.
+Oni tam malują autem.
+Zawsze mówię, że stoper to najuczciwsza rzecz w sporcie.
+W idealnie wyczutym poślizgu jest piękno.
+Czas zyskuje się odwagą we właściwych miejscach, a nie wszędzie.
+Uwielbiam to, jak rajdy nagradzają doświadczenie.
+Auto jest tak dobre, jak zaufanie, które ma do niego kierowca.
+Dobry przejazd to sto małych decyzji, wszystkie podjęte dobrze.
+Las jest tak blisko, że prawie czuć zapach sosen.
+Nikt nie jedzie tego odcinka idealnie. Niektórzy są tylko bliżej.
+Każdy kierowca ma inny słaby punkt. Ten odcinek go znajduje.
+
+## filler_drive | lead | normal
+Patrz, jak jadą!
+Teraz w kręty fragment!
+To jest prawdziwa prędkość w lesie!
+Są w gazie, naprawdę w gazie!
+Pod górkę, i znowu w dół!
+Piękna, płynna sekwencja!
+Czysto w ciasnym!
+Aż do krawędzi drogi!
+Są w swoim żywiole!
+Silnik wyje!
+Krótka prosta, mocne hamowanie!
+Widowiskowo w tym miejscu!
+Co za emocjonujący przejazd!
+Tak trzymać, tak trzymać!
+Auto jest przyklejone do drogi!
+Poślizg, złapane, i dalej!
+Między drzewami jak rakieta!
+Nie marnują czasu!
+Teraz dają z siebie wszystko!
+Wielkie zaangażowanie w tym miejscu!
+
+## ask_chat | lead | normal
+Zosiu, jaka jest twoja ulubiona część tego odcinka?
+Zosiu, co dziś oddziela pierwszą dziesiątkę od reszty?
+Zosiu, gdybyś teraz siedziała na fotelu pilota, co byś powiedziała?
+Zosiu, to odcinek dla auta czy dla kierowcy?
+Zosiu, jaki jest tu największy błąd, który ludzie popełniają?
+Zosiu, na co patrzysz w tym przejeździe?
+
+## colour_ask | colour | normal
+Marku, kto twoim zdaniem będzie na górze pod koniec dnia?
+Marku, wolałbyś pojechać ten odcinek czy go oglądać?
+Marku, jaki był twój ulubiony moment dzisiaj?
+Marku, denerwujesz się tak jak ja?
+
+## lead_answer | lead | normal
+Najodważniejszy, Zosiu!
+Oglądać, zdecydowanie! Lubię żyć!
+Ten wielki skok wcześniej! Bez dwóch zdań!
+Bardziej, Zosiu! Dużo bardziej!
+
+## ack_colour | lead | normal
+Mądre słowa Zosi, kochani!
+Mógłbym cię słuchać cały dzień, Zosiu.
+Dokładnie takiej analizy potrzebujemy, Zosiu.
+Masz całkowitą rację, jak zwykle.
+Przemawia ekspertka!
+Nie mogę się bardziej zgodzić, Zosiu!
+
+## waiting | lead | normal
+Na razie nikogo na odcinku. Zostańcie z nami!
+Już niedługo będzie więcej akcji.
+Mała spokojna chwila. W sam raz na pogawędkę.
+Odcinek jest wolny. Czekamy.
+Lada chwila ruszy kolejne auto.
+
+## studio_top | lead | normal
+Dziś na szczycie tabeli!
+To są kierowcy do pokonania!
+Najszybsi dnia jak dotąd!
+
+## colour_studio | colour | normal
+Pierwsza trójka ma dziś w sobie coś wyjątkowego.
+Chciałabym zobaczyć późną niespodziankę w tabeli.
+Czasy spadały przez cały dzień.
+Dziś było już kilka genialnych przejazdów.
+
+## scene booth_birthday | any
+C: Marku, masz urodziny? Przyniosłeś ciasto.
+L: Nie, to po prostu wtorek.
+C: Ciasto we wtorek?
+L: W kabinie każdy dzień to dzień ciasta!
+
+## scene lost_voice | any
+L: Zosiu, chyba tracę głos.
+C: Od krzyczenia?
+L: Od emocji!
+C: To to samo, Marku.
+
+## scene paper_notes | any
+C: Nadal używasz papierowych notatek, Marku?
+L: Piszę na ręce.
+C: To wyjaśnia atrament na twarzy.
+L: To rajdowy tatuaż.
+
+## scene water_bottle | any
+C: Powinieneś napić się wody, Marku.
+L: Kawa to przecież głównie woda!
+C: To tak nie działa.
+L: W kabinie działa!
+
+## scene how_long | any
+L: Jak długo już to robimy, Zosiu?
+C: Dzisiaj czy w ogóle?
+L: Dzisiaj.
+C: Wystarczająco długo na sześć kaw.
+
+## scene the_flag | any
+L: Co oznacza żółta flaga, Zosiu?
+C: Niebezpieczeństwo przed nami. Zwolnić.
+L: A czerwona?
+C: Stop. Odcinek przerwany.
+L: A ta w szachownicę?
+C: To wyścigi na torze, Marku. Nie rajdy.
+
+## scene viewer_question | any
+C: Widz pyta, jak udaje nam się zachować taki spokój, Marku.
+L: Jesteśmy spokojni?
+C: Ja jestem.
+L: Ja jestem spokojny w środku!
+
+## scene the_handbrake | any
+L: Zosiu, mógłbym nauczyć się robić nawrót na ręcznym?
+C: Na parkingu, za pozwoleniem, tak.
+L: Za pozwoleniem?
+C: Za bardzo wieloma pozwoleniami. I bez innych aut.
+
+## scene favourite_number | any
+C: Jaka jest twoja ulubiona liczba, Marku?
+L: Zero przecinek zero zero jeden!
+C: Najmniejsza różnica, jaka istnieje.
+L: Najbardziej emocjonująca różnica, jaka istnieje!
+
+## scene rally_breakfast | morning
+L: Co je na śniadanie kierowca rajdowy, Zosiu?
+C: Owsiankę. Powolna energia na długi dzień.
+L: Nie rogalika?
+C: Rogaliki są dla pilotów. Mniej okruchów na opisie. W teorii.
+
+## scene afternoon_slump | any
+C: To popołudniowy spadek formy, Marku.
+L: Nie u mnie!
+C: Nie u kogoś, kto pije tyle kawy.
+
+## scene good_teamwork | any
+L: Tworzymy dobry zespół, Zosiu.
+C: To prawda. Ty krzyczysz, ja tłumaczę.
+L: Idealna równowaga!
+
+## scene earplugs | any
+C: Chcesz zatyczki do uszu, Marku?
+L: Dlaczego?
+C: Dla mnie. Jesteś dziś bardzo głośny.
+L: To miłość do sportu!
+
+## scene sim_rig | any
+L: Zosiu, jaki masz symulator w domu?
+C: Kierownicę, pedały i bardzo stare krzesło.
+L: Mój ma kubełkowy fotel!
+C: A i tak nie umiesz zrobić nawrotu na ręcznym.
+
+## scene sim_rig_again | any | after sim_rig
+C: Dalej nic z nawrotem na ręcznym w symulatorze, Marku?
+L: Zrobiłem jeden! W ścianę!
+C: No, chyba się liczy.
+
+## scene world_tour | any
+C: Gdyby daily mogły pojechać do dowolnego kraju, Marku, to dokąd?
+L: Do Japonii! Górskie drogi i niesamowite jedzenie!
+C: Dla mnie Islandia. Rajd po wulkanach.
+L: Rajd po wulkanach!
+C: Bardzo gorące opony.
+
+## scene coffee_or_rally | any
+L: Zosiu, kawa czy rajdy? Możesz mieć tylko jedno.
+C: Rajdy, oczywiście.
+L: Kawa, oczywiście.
+C: Bez kawy byś zasnął.
+L: Bez rajdów też!
+
+## scene the_wave | any
+C: Sędzia właśnie pomachał do kamery, Marku.
+L: Cześć, panie sędzio!
+C: On cię nie słyszy.
+L: Ale czuje miłość!
+
+## scene rally_poet | any
+L: Napisałem wiersz, Zosiu.
+C: O nie.
+L: Szuter fruwa, silnik sunie, a stoper nigdy nie kłamie, bo umie.
+C: W sumie nie jest zły.
+L: Jestem rajdowym poetą!
+
+## scene poem_again | any | after rally_poet
+C: Jakieś nowe wiersze dzisiaj, Marku?
+L: Asfalt gładki, auto mknie, a zegar tyka, wszystko wie.
+C: Robisz postępy.
+L: Praktyka!
+
+## scene nicknames | any
+C: Marku, masz jakiś przydomek?
+L: Marek "Do Dechy" Marek!
+C: Ktoś ci go nadał?
+L: Sam go sobie nadałem.
+
+## scene name_debate | any | after nicknames
+L: Zosiu, potrzebuję przydomka dla ciebie.
+C: Proszę, nie.
+L: Zosia "Stoper"!
+C: Właściwie całkiem mi się to podoba.
+
+## scene booth_window | studio
+C: Szkoda, że nie widzimy odcinka stąd, Marku.
+L: Widzimy! Na ekranach!
+C: To nie to samo, co być tam.
+L: Ekrany są bardzo duże!
+
+## scene weekend_drive | weekend
+L: Jedziesz gdzieś w weekend, Zosiu?
+C: Bardzo powoli, do sklepu.
+L: Żadnych yumpów?
+C: Nie w drodze do sklepu.

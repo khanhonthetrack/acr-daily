@@ -1,0 +1,339 @@
+# Még több a gyorsaságikról, az autókról, az időjárásról, a beszélgetésről és a bemondásokról.
+
+## stage_turini | colour | normal
+A Turini évtizedek óta a Monte-Carlo Rali része.
+Fent hó, lent száraz: a Turini imád meglepetést okozni.
+A Turini minden hajtűjének megvan a maga története.
+
+## stage_sisteron | colour | normal
+Sisteron útjai kinyílnak, és gyorsan nő a tempó.
+Egy fellegvár vigyáz Sisteronra, és a versenyzőkre is.
+
+## stage_munster | colour | normal
+Munster útjai néhány kilométeren belül szőlőkön és erdőkön vezetnek át.
+Itt híres a sajt. A kanyaroknak is annak kellene lenniük.
+
+## stage_saverne | colour | normal
+Saverne megbünteti, aki túl sokat vág. Mélyek az árkok.
+Ez a gyorsasági a precizitást jobban jutalmazza, mint a bátorságot.
+
+## stage_elatia | colour | normal
+Elatia sziklái olyan öregek, mint a hegyek. És olyan kemények is.
+Elatián gyakran az az autó nyer, amelyik célba ér.
+
+## stage_loutraki | colour | normal
+Loutrakiban izzik a levegő az út felett. A gumik minden fokot éreznek.
+Messziről Loutraki szelídnek tűnik. Közelről egyáltalán nem.
+
+## stage_hafren_n | colour | normal
+Hafren bukkanói sűrűn jönnek egymás után. Az itinernek tökéletesnek kell lennie.
+A walesi erdők a legszebb formájukban, pont itt.
+
+## stage_hafren_s | colour | normal
+Hafren Dél úgy folyik, mint egy folyó. Gyors és sima, ha jól csinálod.
+Hosszú, megterhelő gyorsasági az erdő szívében.
+
+## stage_vargasen | colour | normal
+Itt keményre tömörödött a hó. A szögek gyönyörűen harapnak.
+Vargåsen nagy sebességű gyorsasági jégen. Acélidegek kellenek.
+
+## stage_fredriksberg | colour | normal
+Fredriksberg havas bukkanói a rali legijesztőbb ugratói közé tartoznak.
+Sűrű az erdő, keskeny az út. Mindenhol teljes elszántság.
+
+## stage_london | colour | high
+Westminster még sosem hallott ilyet.
+A Temze, a Parlament, és egy keresztben elcsúszó raliautó. Csak az ACR-ben.
+
+## stage_lousa | colour | normal
+Lousã hegyei a történelem legnagyobb raliversenyzőit látták.
+Az itteni szurkolók fejből tudják az összes kanyart.
+
+## stage_thierache | colour | normal
+A Thiérache-ban a sövények az utolsó pillanatig rejtik a kanyarokat.
+Csendes mezőgazdasági vidék, amíg át nem halad a rali.
+
+## stage_erables | colour | normal
+Egy kis út nagy személyiséggel.
+A juharfák úgy szegélyezik az utat, mint a nézők.
+
+## stage_chile | colour | normal
+A chilei murva gyors és laza. Az autók lebegnek rajta.
+Óriási tempó a fenyőerdőkön át.
+
+## stage_catalunya | colour | normal
+A katalán aszfalt sima, de a kanyarok gyorsan jönnek.
+Gyorsasági a precíz versenyzőknek.
+
+## stage_corsica | colour | normal
+Korzika soha nem ad olyan hosszú egyenest, hogy kifújhasd magad.
+Hajtű, hajtű, hajtű. Aztán még egy hajtű.
+
+## stage_greece_wrc | colour | normal
+Itt a sziklák egy pillanat alatt véget vethetnek egy ralinak.
+Ezen a görög murván előbb túlélni kell, aztán gyorsnak lenni.
+
+## stage_kenya | colour | normal
+Kenya széles síkságai könnyűnek tűnnek. Lyukakat és köveket rejtenek.
+Gyorsasági, amire az autót tartósra kell építeni.
+
+## stage_mexico | colour | normal
+Fent a dombokon kanyarognak és kapaszkodnak az utak.
+Itt fent a motor levegő után kapkod.
+
+## stage_panzerplatte | colour | normal
+Betonlapok olyan illesztésekkel, amik darabokra rázzák az autót.
+A sportág egyik legrettegettebb gyorsaságija.
+
+## stage_arganil | colour | normal
+Arganil murvája legendás. Gyors, folyamatos és poros.
+Arganil tömegei is a legenda részei.
+
+## stage_umea | colour | normal
+Umeåban mély a hó és rövidek a nappalok.
+Északi fény, északi utak, északi tempó.
+
+## wx_clear | colour | normal
+Napsütés és száraz utak. Ma nincs kifogás.
+Tökéletes nap egy gyors időhöz.
+Olyan idő, amiről a versenyzők álmodnak.
+
+## wx_cloud | colour | normal
+Szürke az ég, de az út még száraz.
+Borult és hűvös. A gumik szeretni fogják.
+Felhők felettünk. Reméljük, nem esik.
+
+## wx_fog | colour | normal
+Köd a fák között. Most az itiner minden.
+Rossz a látótávolság. Bizalom és bátorság.
+Ma ködös gyorsasági. Kísérteties és csúszós.
+
+## wx_lightrain | colour | normal
+Egy kis szitálás. Épp elég, hogy mindenki találgasson.
+Nyirkos utak, és jövő-menő tapadás.
+
+## wx_rain | colour | normal
+Szakadó eső. Igazi idegpróba.
+Mindenhol víz. Csak finom mozdulatok.
+Zuhog az eső. Most óvatosan.
+
+## wx_storm | colour | high
+Vihar a gyorsasági felett. Ez már túlélés.
+Mennydörgés és eső. Ma a célba érés is győzelem.
+
+## wx_lightsnow | colour | normal
+Egy kis hószitálás. Szép, és alattomos.
+Gyengén havazik. Egyre fehérebb az út.
+
+## wx_snow | colour | normal
+Mindenhol hó. Téli rali a legjavából.
+Mély hó az úton. Maradjatok a nyomban.
+
+## wx_blizzard | colour | high
+Hóvihar! A látótávolság szinte nulla.
+Ez őrület. Csodálatos őrület.
+
+## tod_morning | colour | normal
+Ma korai rajt. Hideg gumik, hideg kezek.
+Reggeli fény, hosszú árnyékok az úton.
+
+## tod_midday | colour | normal
+Déli nap, magasan az égen.
+A nap közepe. Világos és tiszta.
+
+## tod_afternoon | colour | normal
+Délután a gyorsaságin. Az út egész nap melegedett.
+Lemenőben a nap. Figyelem az árnyékokra.
+
+## tod_evening | colour | normal
+Leszáll az este. Fogy a fény.
+Az estével felkapcsolnak a fényszórók.
+
+## tod_dusk | colour | normal
+Szürkület. A legnehezebb fény a vezetéshez.
+A nap már majdnem eltűnt. Sötétednek a fák.
+
+## tod_night | colour | normal
+Éjszakai gyorsasági. Csak a fények és az út.
+Vezetés a sötétben. Teljes bizalom az itinerben.
+
+## surf_gravel | colour | normal
+Ma murva. Laza, csúszós, látványos.
+Murván az autó mindig mozog alattad.
+Mindenfelé repkednek a kövek. Igazi murvás rali.
+
+## surf_tarmac | colour | normal
+Ma aszfalt. Tapadás, precizitás és tempó.
+Aszfalton minden centiméter számít.
+Gyors és sima. Az aszfaltspecialisták álma.
+
+## surf_snow | colour | normal
+Ma hó és jég. Szögek és bátorság.
+Havon a türelem a leggyorsabb út.
+Téli csodaország, százhatvan kilométer per órával.
+
+## car_classic | colour | normal
+Egy klasszikus. Tiszta, nyers és gyönyörű.
+Régi iskolás rali. Semmi elektronika segítségnek.
+
+## car_groupb | colour | high
+Egy B csoportos szörny. Kapaszkodjatok.
+A valaha épített legerősebb raliautók.
+
+## car_groupa | colour | normal
+Egy A csoportos autó. A kilencvenes évek a legjavából.
+Szögletes, szívós és gyors.
+
+## car_wrc | colour | normal
+Egy World Rally Car. A sportág csúcsa.
+Sebességre építve, mindenre építve.
+
+## car_rally2 | colour | normal
+Egy Rally2-es autó. Gyors, kiegyensúlyozott és megbízható.
+A rali gerince az egész világon.
+
+## car_rally4 | colour | normal
+Egy Rally4-es autó. Kicsi, könnyű és nagyon szórakoztató.
+Egy Rally4-ben a lendület minden.
+
+## colour_fact | colour | normal
+Egy modern raliautó murván három másodperc alatt gyorsul nulláról százra.
+A versenyzők egy hosszú, forró gyorsaságin akár két kilót is leizzadhatnak.
+Egy gyors gyorsaságin a navigátor gyakran percenként több mint száz utasítást olvas.
+A gyorsaságik néha lezárt közutak, amiket előző nap még gazdák használtak.
+A világ legrégebbi ralijai közül néhány több mint száz éve kezdődött.
+A szöges hógumikon egyenként több száz apró fémszög van.
+A bukócső az autó tömegének jelentős része.
+A rali leghosszabb ugrásai hetven méter fölött voltak.
+Az itiner egyszerű vázlatként indult. Mára saját nyelv lett.
+A raliautók extra erős alsó védőlemezt kapnak a kövek ellen.
+A raliautó futóművének sokkal nagyobb a rugóútja, mint egy utcai autóénak.
+Az első ralik inkább állóképességi próbák voltak, mint sebességiek.
+Egyes országokban tíz sorban állnak a szurkolók a pálya mentén.
+Minden raliscsapat szinte az egész autóhoz visz pótalkatrészt.
+A raliautó kéziféke hidraulikus, szűk hajtűkhöz készült.
+A versenyzők gyakran fejben végigmennek a gyorsaságin, mielőtt vezetik.
+Egy hosszú ralin a jó bejárás napokig is tarthat.
+A raliautók szekvenciális váltóval villámgyorsan váltanak.
+Az anti-lag pörgésben tartja a turbót, innen a durranások.
+Egyes raliken az autók több száz kilométert tesznek meg közúton a gyorsaságik között.
+
+## colour_chat | colour | normal
+Mindig mondom: a kanyar kijáratát figyeljétek, ne a bejáratát.
+Az útburkolat elárulja, hány autó ment már át rajta.
+Ezen a gyorsaságin kétszer kell bátornak lenni: bemenni és bent maradni.
+Figyeljétek a nyomokat a murvában. Ott mennek a gyorsak.
+Néhány versenyző utálja ezt a gyorsaságit. A gyorsak imádják.
+Az autó könnyebb lesz, ahogy fogy az üzemanyag. A végére érezni fogják.
+Látszik, amikor egy versenyző bízik az itinerében. Nem veszi el a gázt.
+Elképesztő, mennyit látni abból az ülésből, és mennyire keveset.
+Szívesen hallgatnám a sisakrádiót ennél a menetnél.
+A leggyorsabb menetek gyakran a legnyugodtabbnak tűnnek.
+Minden az egyensúlyról szól. Az eleje és a hátulja együtt dolgozik.
+Nézd a port. Elárulja, merre fúj a szél.
+Ezen a szakaszon dől el a gyorsasági.
+Megint a kezeket nézem. Nagyon nyugodtak.
+Itt kicsit más ívet mennek, mint az élen állók.
+Árnyékban sok a tapadás, napon kevesebb.
+Az útburkolat itt olyan, mint a golyók.
+Évekig tart megtanulni így olvasni egy utat.
+Ezen a gyorsaságin a legbátrabb ív nem mindig a leggyorsabb.
+Ijesztő, milyen tempót visznek át a gyors kanyarokon.
+Ide olyan autó kell, ami élesen fordul be.
+Itt segít az út dőlése. Rá lehet támaszkodni.
+A navigátor most keresi meg a fizetését.
+Itt térül meg a sok gyakorlással töltött óra.
+Figyeld, hogy sosem haboznak. Döntöttek, és mennek.
+Egy ilyen gyorsasági párbeszéd az autó és a versenyző között.
+A gázzal kormányoznak. Gyönyörű technika.
+Szerintem ma nagyon jól működik nekik az autó.
+Ez a precíziós vezetés a legjavából.
+Itt minden kanyar egy kis fejtörő.
+Teljesen otthon érzik magukat ezen az úton.
+A gyorsasági közepén lankad a figyelem. Ma nem.
+Itt nagyon finoman kell fékezni.
+Figyelem, jön a bukkanó. Egy záródó kanyart rejt.
+Látszik, hogy alaposan felkészültek erre a gyorsaságira.
+Tetszik, hogy már korán beállnak a következő kanyarra.
+Itt keskenyedik az út. Semmi hely a hibára.
+Az a kis csúszás a kanyar kijáratánál tökéletesen adagolt.
+Ez a szakasz ma rengeteg embert megfogott.
+Az itteni ritmus választja el a legjobbakat.
+
+## filler_drive | lead | normal
+Hihetetlen tempóval a fák között!
+Az autó egyszerűen lebeg ezek felett a huppanók felett!
+Nézd ezt az elszántságot!
+Még egy kanyar, még egy csúszás!
+Szó szerint repülnek!
+Át a hosszú balosban!
+Megint nagy fékezés!
+Ez szép ív volt!
+Át a gyors törésen, padlógázzal!
+Fel a dombra, bőg a motor!
+Kígyózik előttük az út!
+Ez lebilincselő!
+Keresztben a porban!
+Egy rövid egyenes, és fék!
+Szép precizitás!
+Minden ívcsúcsot elkapnak!
+Olyan keményen dolgozik az autó!
+Ez az autó küldetésen van!
+Le a dőlésről, és tovább!
+Nagy elszántság a bukkanón!
+Most aztán tényleg benne vannak!
+Megint be a fák közé!
+Nézd ezt a tempót!
+Semmi habozás!
+Tökéletesen a sikánon át!
+Kint a hátulja, és élvezik!
+Briliáns irányváltás!
+Az abszolút határig nyomják!
+Lejtőn, és gyorsulnak!
+Micsoda menet kerekedik ebből!
+Átbújnak a réseken!
+Táncol az autó a nyomvályúkon!
+Tiszta, gyors kombináció!
+Át a kereszteződésen, és már ott sincsenek!
+A tapadás határán vannak!
+Elszántság, elszántság, elszántság!
+Lélegzetelállító vezetés!
+Gyors, gyorsabb, leggyorsabb!
+Támadják a következő szakaszt!
+Itt egy centi sincs tartalék!
+
+## waiting | lead | normal
+A gyorsasági pihen egy kicsit.
+Most senki sincs kint, de a tabella attól még érdekes.
+Egy pillanatnyi csend az úton.
+Várjuk a következő bátor párost.
+Szünet a gyorsaságin. A pályabírók kinyújtóztatják a lábukat.
+A következő autó bármelyik percben indulhat.
+Egy üres gyorsasági. Csend két vihar között.
+Itt leszünk, amikor indul a következő autó.
+Az út várja a következő kihívót.
+Még mindig csend van kint.
+
+## colour_studio | colour | normal
+Az élen állók ma nagyon egyenletesek voltak.
+Volt néhány nagy pillanat a tabellán, de az eleje tiszta.
+Nézd, milyen közel van egymáshoz az első öt.
+Ma néhány meglepő név is van az első tízben.
+A megverendő idő nagyon jó idő.
+Még bőven van idő megmenni a daily-t.
+Kezd zsúfolt lenni a tabella.
+Imádom, amikor új neveket látok a csúcs közelében.
+
+## start_line | lead | normal
+A vonalon vannak, várják a jelet!
+Meleg motorok, kész páros!
+Mély levegő, és indulás!
+Felálltak a rajtnál, támadásra készen!
+A rajtbíró felemeli a kezét!
+
+## switch_car | lead | normal
+Menjünk egy másik pároshoz kint a gyorsaságin!
+Itt egy másik autó, aminek jól megy!
+Váltsunk most erre a párosra!
+Még egy úton, csatlakozzunk hozzájuk!
+Nézzük, hol tart ez az autó!

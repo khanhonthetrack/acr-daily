@@ -1,0 +1,398 @@
+# Mehr davon, wie die beiden einander antworten (die Expertin nach dem Kommentator, seine Fragen, sein Wort zurück).
+
+## colour_good | colour | high
+Genau so fährt man diesen Abschnitt, Florian.
+Wunderschön. Keine einzige überflüssige Bewegung.
+Auf diese Zwischenzeit kann man stolz sein.
+Sie lesen diese Straße perfekt.
+Ich bin beeindruckt. Wirklich beeindruckt.
+Diesen Einsatz kann man nicht lernen.
+Herrlich. Einfach herrlich.
+Sie haben heute etwas Besonderes gefunden.
+So ein Tempo sieht man nicht jeden Tag.
+Das ist der Lauf von jemandem in Topform.
+Jede Kurve perfekt, Florian.
+Sie lassen es viel zu leicht aussehen.
+Das ist heute ein sehr schnelles Team.
+Das war eine echte Ansage.
+Diese Zeit wird einigen Leuten Sorgen machen.
+
+## colour_bad | colour | calm
+Das wird ein bisschen wehtun, Florian.
+Da haben sie den Rhythmus verloren.
+Nicht der Abschnitt, den sie wollten.
+Etwas zu vorsichtig da durch.
+Diese Zeit bekommen sie nicht zurück.
+Die Straße hat zurückgebissen, glaube ich.
+Nicht ideal. Gar nicht ideal.
+Darüber werden sie sich ärgern.
+Ein kleiner Fehler, aber er kostet.
+Sie kämpfen hier um Grip.
+Das ist der schwere Teil dieser Prüfung.
+Heute nicht ganz im Einklang mit dem Auto.
+
+## colour_finish | colour | normal
+Aus diesem Lauf werden sie viel lernen, Florian.
+Ein gutes, sauberes Ziel. Das zählt.
+Ich glaube, damit sind sie ganz zufrieden.
+Da ist mehr drin, aber es ist ein solides Ergebnis.
+Auf dieser Zeit lässt sich aufbauen.
+Eine respektable Leistung auf einer harten Prüfung.
+Jede Zielankunft hier ist ein kleiner Sieg.
+Sie sind auf der Straße geblieben. Gut gemacht.
+Das passt ganz gut für sie.
+Ein sauberer Lauf von Anfang bis Ende.
+Sie wollen bestimmt noch einen Versuch.
+Nicht spektakulär, aber sehr konstant.
+Ein Lauf voller guter Entscheidungen.
+Ehrlich gesagt wäre ich damit zufrieden.
+Sie haben es nach Hause gebracht. Das ist Rallye.
+
+## colour_fastest | colour | high
+Florian, das ist ein wunderbarer Lauf.
+Das wird schwer zu schlagen.
+Da hat alles zusammengepasst.
+Eine Meisterklasse, von Anfang bis Ende.
+Ich glaube, ich habe diese Prüfung nie besser gefahren gesehen.
+Der beste Lauf des Tages, und verdient.
+Merkt euch diesen hier, alle zusammen.
+Das passiert, wenn alles klickt.
+Einfach brillant, Florian.
+Mir fehlen fast die Worte. Fast.
+Sie haben heute die Messlatte höher gelegt.
+Was für eine Zeit. Was für eine Fahrt.
+
+## colour_stop | colour | normal
+Oje. Da wollten sie nicht sein.
+Hoffen wir, dass es nichts Ernstes ist.
+Das ist die grausame Seite dieses Sports, Florian.
+Ich kann mir die Worte in dem Auto gerade nur vorstellen.
+Jede Sekunde Stillstand ist eine verlorene Sekunde.
+Da stimmt etwas nicht.
+Komm schon, bring ihn wieder zum Laufen.
+Das wird sie teuer zu stehen kommen.
+Die prüfen gerade alles durch.
+Rallye kann so unbarmherzig sein.
+Hoffentlich nur abgewürgt.
+Das tut beim Zuschauen weh.
+
+## colour_impact | colour | normal
+Das hat dem Auto wehgetan, Florian.
+Hoffentlich hat das Fahrwerk das überlebt.
+Ein ordentlicher Schlag. Mal sehen, ob es noch geradeaus fährt.
+Das klang teuer.
+Das habe ich durch den Bildschirm gespürt.
+Jetzt horchen sie auf seltsame Geräusche.
+Das war viel Kraft auf das Rad.
+Die Böschung wollte nicht ausweichen.
+Autsch. Armes Auto.
+Das kommt auf die Liste der Mechaniker.
+
+## colour_moment | colour | high
+Das war so kurz davor, schiefzugehen, Florian.
+Der Puls muss durch die Decke gehen.
+Brillante Rettung. Brillant.
+Ich dachte wirklich, das war's.
+Da hat die Erfahrung den Tag gerettet.
+Was für Reflexe!
+Genau solche Momente machen die Rallye besonders.
+Darüber reden sie heute Abend noch.
+Reiner Instinkt.
+Festhalten, alle zusammen.
+
+## colour_reset | colour | normal
+Zurück auf der Straße, und das ist die Hauptsache.
+Sie haben Zeit verloren, aber sie fahren weiter.
+Das hat jeder Rallyefahrer schon erlebt, Florian.
+Jetzt müssen sie sich beruhigen und den Rhythmus neu aufbauen.
+Es ist nicht vorbei. Noch lange nicht.
+Ein kleiner Ausflug, aber sie sind zurück.
+Die nächsten Kurven zittern sie noch.
+Sich zu fangen ist auch eine Kunst.
+
+## colour_launch | colour | normal
+Weg von der Linie mit ganz wenig Wheelspin.
+Das ist ein gut geübter Start.
+Gute Reaktionszeit.
+Die ersten Kurven werden uns viel verraten.
+Ein selbstbewusster Start, Florian.
+Das haben sie eindeutig schon mal gemacht.
+Schön ruhig von der Linie.
+
+## colour_jump | colour | normal
+Schöne Landung, Florian.
+Ein großer, den man voll nehmen muss.
+Das Auto ist schön ausbalanciert gelandet.
+Mutig über die Kuppe.
+Ein guter Sprung ist eine leise Landung.
+Sie haben es in der Luft gerade gehalten.
+Da hat sich das Fahrwerk sein Geld verdient.
+Perfekte Höhe, perfekte Landung.
+
+## colour_studio | colour | normal
+Schau auf die Zeiten, Florian. In der Mitte so eng.
+Die Spitze der Wertung hat sich eine Weile nicht verändert.
+Die Sektoren erzählen heute eine faszinierende Geschichte.
+Schon einige sehr mutige Läufe in der Wertung.
+Ein paar Namen da oben hätte ich nicht erwartet.
+Ich glaube, die Wertung sieht heute Abend ganz anders aus.
+Die Abstände an der Spitze sind winzig.
+In den Top zehn gibt es viel Konstanz.
+Der zweite Sektor scheint der entscheidende zu sein.
+Die Führenden trennen nur hauchdünne Abstände.
+Noch genug Zeit, dass jemand an die Spitze fährt.
+Bisher ein toller Rallyetag.
+Das Mittelfeld ist heute dicht gedrängt.
+Ich liebe, wie offen die Wertung ist.
+Jeder Lauf wirbelt alles durcheinander.
+
+## colour_intro | colour | normal
+Diese Prüfung stellt viele Fragen, Florian.
+Eine schöne Straße, aber sie beißt.
+Eine Prüfung, bei der Rhythmus alles ist.
+Heute ein echter Test für die Fahrer.
+Schnell, schmal und voller Überraschungen.
+Ich habe diese Prüfung immer geliebt. Und gefürchtet.
+Hier braucht man ein mutiges Herz.
+Viele Kuppen, viel Vertrauen nötig.
+Der Belag wird sich im Laufe des Tages verändern.
+Ein Klassiker, diese Prüfung.
+Heute werden die flüssigen Fahrer belohnt.
+Nichts für schwache Nerven.
+
+## intro_followup | colour | normal
+Das wird ein großartiger Rallyetag, Florian.
+Ich habe mich die ganze Woche darauf gefreut.
+Heute stehen viele mutige Fahrer auf der Liste.
+Die Bedingungen sehen interessant aus.
+Hoffen wir auf saubere Läufe und schnelle Zeiten.
+Ich glaube, wir erleben heute ein paar Überraschungen.
+Machen Sie es sich bequem. Das wird gut.
+Ein großer Tag in der Wertung, glaube ich.
+Ich bin bereit, Florian. Los geht's.
+Kaffee ist fertig, Notizen liegen bereit. Los geht's.
+
+## ask_chat | lead | normal
+Seraphina, was geht dem Fahrer gerade durch den Kopf?
+Seraphina, wo wärst du auf dieser Prüfung vorsichtig?
+Seraphina, was macht hier einen perfekten Lauf aus?
+Seraphina, was ist das Schwerste an dieser Straße?
+Erklär mir diesen Teil, Seraphina?
+Seraphina, ist das eine Prüfung für Mutige oder für Schlaue?
+Seraphina, was würdest du dafür am Auto ändern?
+Seraphina, wie wichtig ist hier der Beifahrer?
+Seraphina, was machen die Schnellen anders?
+Seraphina, welche Kurve ist die wichtigste?
+Seraphina, wie bleibt man auf so einer Prüfung ruhig?
+Worauf sollen wir als Nächstes achten, Seraphina?
+
+## ask_moment | lead | high
+Seraphina, wie haben sie das gerettet?
+Seraphina, war das ein Fehler?
+Seraphina, was war die Ursache?
+Seraphina, hast du gesehen, was passiert ist?
+Seraphina, wie schlimm war das?
+Seraphina, hätten sie das vermeiden können?
+Seraphina, was um Himmels willen war das?
+Seraphina, wie viel Zeit hat das gekostet?
+
+## ask_finish | lead | high
+Seraphina, wie würdest du das zusammenfassen?
+Seraphina, wo haben sie Zeit verloren?
+Seraphina, wo haben sie am meisten gewonnen?
+Seraphina, warst du beeindruckt?
+Seraphina, geht da noch mehr?
+
+## ask_car | lead | normal
+Seraphina, was ist besonders an diesem Auto?
+Seraphina, ist dieses Auto schwer zu fahren?
+Seraphina, was ist die Geschichte von diesem hier?
+Seraphina, würdest du dieses Auto auf dieser Prüfung nehmen?
+
+## ask_studio | lead | normal
+Seraphina, was sagen dir die Zahlen?
+Seraphina, wer sieht in der Wertung stark aus?
+Seraphina, kann jemand die Bestzeit schlagen?
+Seraphina, wo wird die Zeit gewonnen und verloren?
+
+## ack_colour | lead | normal
+Brillant formuliert, Seraphina.
+Das ergibt so viel Sinn, Seraphina.
+Genau richtig, wie immer.
+Du hast das schon mal gemacht, oder, Seraphina?
+Hätte ich nicht besser sagen können.
+Seraphina, du bist ein wandelndes Rallye-Lexikon.
+Sehr wahr.
+Das schreibe ich mir auf.
+Genau deshalb haben wir dich hier, Seraphina!
+Gut gesagt.
+Jedes Mal, wenn du redest, lerne ich etwas, Seraphina.
+
+## ack_funny | lead | normal
+Ha! Brillant, Seraphina!
+Haha! Hör auf!
+Seraphina! Du bringst mich um!
+Ha! Das kommt auf eine Tasse!
+Oh, der ist gut. Ha!
+Hahaha! Typisch Seraphina!
+
+## colour_ask | colour | normal
+Florian, glaubst du, sie halten das?
+Florian, was sagt dein Bauchgefühl?
+Florian, Top fünf oder nicht?
+Florian, sind sie zu mutig?
+Florian, wärst du so schnell?
+Florian, wie endet dieser hier, was meinst du?
+
+## lead_answer | lead | normal
+Das sage ich dir im Ziel, Seraphina!
+Mein Herz sagt ja, mein Kopf sagt abwarten!
+Zu knapp, um es zu sagen, Seraphina!
+Ich würde so gern ja sagen!
+Verschreien wir es nicht, Seraphina!
+Frag mich in zwei Minuten!
+Ich sage gar nichts, Seraphina!
+Wir wissen es bald!
+
+## cut_in | lead | high
+Entschuldige, Seraphina, schau dir das an!
+Halt den Gedanken fest, Seraphina!
+Seraphina, schnell, schau!
+Warte, warte, Seraphina!
+Seraphina, da muss ich dich unterbrechen!
+Seraphina, da passiert was!
+
+## pace_p1 | colour | high
+Das ist Siegertempo, Florian.
+Auf Kurs zur Spitze.
+Im Moment Tempo der Führung.
+Das würde sie auf Platz eins bringen.
+Aktuell die Schnellsten auf der Strecke.
+
+## pace_podium | colour | normal
+Auf Kurs zum Podium.
+Das ist Podiumstempo.
+Top drei bei diesem Tempo.
+Ein Podium ist drin, Florian.
+Auf der Strecke liegen sie auf Podiumsplätzen.
+
+## pace_top5 | colour | normal
+Gerade Tempo für die Top fünf.
+Unterwegs zu einem Platz in den Top fünf.
+Bisher ein Top-fünf-Lauf.
+Fünfter oder besser bei diesem Tempo.
+
+## pace_top10 | colour | normal
+Tempo für die Top zehn.
+Unterwegs in die Top zehn.
+Bei diesem Tempo in den Top zehn.
+Bisher ein Top-zehn-Lauf.
+
+## pace_back | colour | calm
+Bei diesem Tempo weiter hinten in der Wertung.
+Bisher kein schneller Lauf.
+Fürs Erste weg von den Spitzenzeiten.
+Bei diesem Tempo weiter hinten.
+
+## funny_drive | lead | normal
+Dieser Fahrer bremst später, als ich montags aufwache.
+Wenn ich so zum Einkaufen fahren würde, hätte ich lebenslang Fahrverbot!
+Die Bäume applaudieren. Oder es ist der Wind.
+Dieser Beifahrer verdient sich heute jeden Cent.
+Das Auto hat mehr Winkel als meine Geometrie-Hausaufgaben!
+Ich glaube, das Auto hat mehr Spaß als alle anderen.
+Irgendwo weint gerade ein Satz Reifen.
+Das ist keine Ideallinie, das ist ein Kunstwerk!
+Mein Auto würde schon beim Zuschauen auseinanderfallen.
+Die Welle hätte sie fast in die nächste Woche katapultiert!
+
+## colour_funny | colour | normal
+Ich habe mal versucht, einen Einkaufswagen so quer zu fahren. Der Sicherheitsdienst hatte Fragen.
+Rallyefahrer haben zwei Geschwindigkeiten: Vollgas und Mittagspause.
+Im Aufschrieb steht inzwischen wahrscheinlich nur noch "Hilfe".
+Dieses Auto hat mehr Bäume gesehen als ein Förster.
+Florian fährt auch so. Auf Parkplätzen. Ganz langsam.
+Ich glaube, das Auto ist mutiger als der Fahrer.
+Der natürliche Lebensraum eines Rallyeautos ist anscheinend der Graben.
+Wenn diese Reifen reden könnten, würden sie um Urlaub bitten.
+Das ist die teuerste Art, durch einen Wald zu kommen.
+Sie haben sich nicht verfahren. Die Straße hat sich bewegt.
+
+## laugh_colour | colour | laugh
+Hahaha, ach Florian.
+Ha! Du bist unmöglich.
+Haha, hör auf!
+Hihi. Oje.
+Hahaha! Das ist furchtbar!
+
+## laugh_lead | lead | laugh
+Hahaha! Ach, Seraphina!
+Ha! Herrlich!
+Haha, das ist genial!
+Hoho! Oh, der ist gut!
+Hahaha! Aufhören!
+
+## welcome | lead | high
+Willkommen bei ACR Daily! Auf geht's zur Rallye!
+Hallo und willkommen! Die Prüfung ist offen!
+Willkommen, alle zusammen! Ein großer Rallyetag liegt vor uns!
+Willkommen zur Übertragung! Es ist Daily-Zeit!
+Willkommen bei ACR Daily! Nehmen Sie Platz!
+Hallo zusammen! Die heutige Prüfung wartet!
+Willkommen zurück bei ACR Daily!
+Schön, dass Sie dabei sind! Willkommen!
+Willkommen, Rallyefans! Fangen wir an!
+Willkommen! Die Uhren sind bereit!
+
+## welcome_named | lead | high
+Hallo und willkommen bei ACR Daily! Ich bin Florian, und wie immer an meiner Seite: Seraphina. Fangen wir an!
+Willkommen, alle zusammen! Hier ist Florian, neben mir sitzt Seraphina, und wir haben eine klasse Prüfung für Sie!
+Schön, Sie zu sehen! Ich bin Florian, das ist Seraphina, und das ist ACR Daily!
+Willkommen zur Sendung! Ich bin Florian, zusammen mit der wunderbaren Seraphina!
+Hallo, Rallyefans! Florian und Seraphina begleiten Sie durch die heutige Daily!
+
+## intro_reply | colour | normal
+Danke, Florian. Schön, hier zu sein.
+Hallo zusammen. Was für eine Prüfung wir heute haben.
+Danke, Florian. Ich bin bereit, wenn du es bist.
+Hallo, Florian. Hoffen wir heute auf mutiges Fahren.
+Danke dir, Florian. Das wird ein guter Tag.
+
+## signoff | lead | normal
+Das war's fürs Erste aus der Kabine. Wir sehen uns auf den Prüfungen!
+Die Zeit ist um! Danke, dass Sie ACR Daily geschaut haben!
+Das war's von uns. Fahren Sie vorsichtig!
+Danke, dass Sie dabei waren! Bis zum nächsten Mal!
+Von Seraphina und mir: Auf Wiedersehen!
+
+## signoff_reply | colour | normal
+Tschüss, alle zusammen. Bis zum nächsten Mal!
+Bis bald! Bleibt auf der Straße!
+Danke fürs Zuschauen! Passt auf euch auf!
+Bis bald, alle zusammen!
+
+## studio_top | lead | normal
+Hier ist die Spitze der Wertung im Moment!
+Schauen wir auf die Führenden!
+Die Spitze der heutigen Wertung!
+Hier sind die, die vorne liegen!
+Das sind die Schnellsten des Tages!
+Die Rangliste, wie sie aktuell steht!
+
+## studio_lines | lead | normal
+Schauen wir uns die Linien der Führenden an!
+So fahren die Schnellsten den kniffligen Abschnitt!
+Die Linien der Führenden durch den schwersten Teil!
+Schau, wie die Topfahrer dieses Stück nehmen!
+
+## studio_sectors | lead | normal
+Schlüsseln wir es nach Sektoren auf!
+Hier sind die Sektorzeiten!
+Wo wird die Zeit gemacht? In den Sektoren!
+Sektor für Sektor, hier ist die Geschichte!
+
+## studio_stage | lead | normal
+Werfen wir einen Blick auf die heutige Prüfung!
+Das ist die Prüfung, die heute alle fahren!
+Die Strecke für heute!
+Lernen wir die heutige Prüfung kennen!

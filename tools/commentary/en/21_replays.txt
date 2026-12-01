@@ -1,0 +1,161 @@
+# TV's replays (tvshow.Director): a moment again, slowed down (a crash, a big moment, a jump, a purple split), and when
+# it's quiet a run seen earlier looked back at. replay_intro: the lead cuts to it; replay_<kind>: the analyst over it;
+# replay_out: back to the live stage; ghost_intro / ghost_talk: a run looked back at.
+
+## replay_intro | lead | high
+Let's have another look at that!
+Here it is again, in slow motion!
+Let's see that one more time!
+Roll the replay!
+You have to see this again!
+Here's the replay. Watch closely!
+Let's slow it right down!
+One more time, from the start of the corner!
+Let's take another look!
+Replay time! Watch this!
+Look at this again!
+Let's break that down!
+Once more, in slow motion!
+Here it comes again!
+We've got the replay!
+Again, again! Let's see it!
+Watch this, slowed down!
+Let's look at that one more time, frame by frame!
+Here's how it happened!
+Let's see what went on there!
+Back to that moment!
+Freeze-frame fans, this one's for you!
+Take a look at this again!
+Let's go back a few seconds!
+
+## replay_crash | colour | normal
+Watch the rear here. It steps out, and there's no road left to catch it.
+See how they turn in just a little early? That's all it takes.
+The car lands slightly crossed up, and from there it's a passenger.
+There. The left wheels drop off the edge and it pulls them in.
+Look at the speed going in. Too much, by maybe ten kilometres an hour.
+They brake, but the car doesn't want to stop on this surface.
+You can see the moment they realise. Hands everywhere.
+Right there, the bank catches the front corner. Nothing they could do.
+Watch the line. They're a metre wide, and a metre is a lot here.
+The weight shifts, the rear goes light, and that's that.
+Look how late they commit to the corner. A gamble that didn't pay.
+See the dust? That's the car finding the ditch before they do.
+It's a tiny correction, but at this speed it's enough to unsettle everything.
+Watch the front wheels. Locked. No steering at all for a moment.
+The road tightens here, and the notes probably didn't warn enough.
+That's the kind of moment you replay in your head all night.
+Look at the angle. They almost had it, almost.
+Painful to watch again, but there's a lesson in it.
+A crest, a slight bend over it, and the car goes straight on.
+From here you can see it coming. From the seat, they couldn't.
+
+## replay_moment | colour | high
+Watch the angle here! That's huge!
+Look at the hands. Opposite lock, then back, all in half a second.
+See how the rear comes round? And they just hold it there. Beautiful.
+That's car control. Pure and simple.
+Look how calm the inputs are, even at that angle.
+The car's almost sideways, and they're still on the throttle!
+Watch the slide. They let it run, then catch it at the last moment.
+Look at that drift. Textbook, absolutely textbook.
+There. The moment where it could all go wrong. And it doesn't.
+They're using the whole road, and a bit more.
+Watch the weight transfer into the corner. That's what sets it up.
+That's not luck. That's years of practice.
+See the little lift? That's what saves it.
+A tank slapper, caught in mid-air. Remarkable.
+Watch the line through here. Not a centimetre wasted.
+Look at the dust. They're right on the edge of the road.
+Perfect. That's how you do it.
+Slowed down, it looks easy. At full speed, it's anything but.
+
+## replay_jump | colour | high
+Look at the height on that!
+Watch how flat it lands. That's a perfect jump.
+They're in the air for so long. Look at that!
+See the nose come up? A touch of throttle keeps it level.
+And the landing. Straight, on all four wheels. Lovely.
+Watch the suspension take that landing. Brutal.
+Look at the distance! That has to be thirty metres!
+They kept it flat over the top. Brave, very brave.
+Watch the car twist in the air. That's the rear wanting to come round.
+A big landing, and straight back on the power.
+That's the kind of jump that makes the crowd go wild.
+Look at the daylight under the wheels!
+They come off the crest slightly sideways. Watch the correction.
+Clean take-off, clean landing. Couldn't ask for more.
+
+## replay_purple | colour | normal
+This is where the time comes from. Watch the line.
+Look at the exit speed out of this corner. That's the difference.
+See how early they're back on the throttle? That's a purple sector.
+They're braking later than anybody else here. Watch.
+Smooth in, fast out. Every single corner.
+Look how little they slide. All the speed goes forward.
+That's the perfect line through here. Inside, then wide, then gone.
+Watch them carry speed over the crest. No lift at all.
+This is a masterclass in this section.
+Look at how they use the camber. Clever driving.
+They're right on the edge of the grip, and never over it.
+That's why the split went purple. Pure commitment.
+Notice how straight the car is. No wasted angle.
+They let the car flow through here. Beautiful rhythm.
+Every input is tiny. That's the secret of speed.
+Watch closely. You won't see a better run through this bit today.
+
+## replay_out | lead | normal
+And back to the live action!
+Back to the stage, live!
+Let's get back to the live coverage!
+Right, back to live!
+And we're back live on the stage!
+Back to the action!
+Enough replays, back to live rally!
+Let's rejoin the stage!
+And back to it, live!
+Live again! Here we go!
+Let's see what's happening right now!
+Back on the stage, live!
+And now, back to live coverage!
+Back to the road!
+
+## ghost_intro | lead | normal
+While it's quiet out there, let's look back at one of today's runs!
+Nobody on the stage right now, so here's a run from earlier!
+Let's relive one of today's runs while we wait!
+A quiet moment, so let's look back at a run from earlier!
+Let's look at a replay from earlier today!
+While we wait for the next car, here's one from earlier!
+Time for a look back! Here's a run from today!
+Let's rewind to earlier in the day!
+A run worth seeing again. Here it is!
+From the archive of today's runs, this one!
+Nothing live right now, so let's enjoy this one again!
+Let's look back while the stage is empty!
+Let's watch a run from earlier again!
+Here's one of the runs we saw earlier!
+Remember this one? Let's watch it again!
+A look back at earlier today!
+
+## ghost_talk | colour | normal
+This is a lovely run to study. Look at the rhythm.
+Watch how they set the car up before every corner.
+You can see they're not taking any silly risks. Smart driving.
+This section is where most people lose time. Not this crew.
+Look at the commitment over the crests here.
+I love how smooth this is. Nothing rushed.
+Watch the braking points. Very consistent all the way through.
+See how they use the whole width of the road?
+This is the kind of run you learn from.
+They're a little cautious here, but it's very tidy.
+Watch the car settle before the turn. Patience pays.
+There's a lot of confidence in this run.
+They're carrying speed everywhere. Very impressive.
+I think they could find a few tenths here, but it's a fine run.
+Watch the line through this complex. That's lovely.
+Every gear change is right on time. You can hear it.
+This is a stage where rhythm is everything, and they've got it.
+They're right on the limit here. Look at the slide.
+Watch the exit of this corner. That's where the time comes from.
+A really enjoyable run to watch again.

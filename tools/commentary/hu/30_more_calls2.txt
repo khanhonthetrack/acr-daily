@@ -1,0 +1,336 @@
+# Még több bemondás és válasz: a pillanatok, a részidők, a célba érések, a stúdió.
+
+## big_moment | lead | peak
+Te jó ég! Micsoda pillanat!
+Ez pont a határon volt!
+Majdnem a fák között kötöttek ki!
+Fogd meg! Fogd meg! Megvan!
+Ez félelmetes volt!
+Vad, vad, vad!
+Hogy tudták ezt az úton tartani?
+Megállt a szívem!
+Tartsd! Tartsd!
+Keresztben teljes sebességgel!
+Valaki adjon érmet ennek a párosnak!
+Hihetetlen mentés!
+
+## impact | lead | peak
+Elkapták a rézsűt!
+Keményen az árok szélének!
+Ez nagyot puffant!
+Kontakt a díszlettel!
+Megcsókolták a falat!
+Ettől összekoccannak a fogak!
+Reccs!
+Puff! Bele a rézsűbe!
+
+## stop | lead | peak
+Beragadtak a gyorsaságin!
+Állnak!
+Jaj, ez egy megállás!
+Katasztrófa! Megálltak!
+
+## reset | lead | high
+Vissza az aszfaltra!
+Összeszedték, és tovább!
+Visszatették az autót az ívre!
+Újra versenyben!
+És vissza a gyorsaságin!
+
+## moving_again | lead | high
+Újra elindulnak!
+Ismét gurulnak!
+Az autó újra mozog!
+Újra tempóban!
+Megint mennek, hú!
+
+## jump | lead | high
+Repülnek a bukkanó felett!
+Nagy elrugaszkodás!
+Szállnak a levegőben!
+Ismét a levegőben!
+Sok ég látszik a kerekek alatt!
+Fel, fel, és el!
+
+## launch | lead | high
+Indulnak!
+Berontanak a gyorsaságira!
+Porfelhőben le a vonalról!
+Már mennek is!
+Ketyeg az óra, és már el is tűntek!
+
+## split_fastest_small | lead | high
+A leggyorsabbak a részidőnél, épp csak!
+Elöl a lehető legszűkebb előnnyel!
+Lila részidő, épphogy!
+Elcsípték a legjobb részidőt!
+Mindenkinél gyorsabbak, egy hajszállal!
+
+## split_fastest_big | lead | peak
+Óriási tempó a részidőnél!
+Ez hatalmas különbség!
+Másodpercekkel előrébb vannak!
+Szétzúzzák a részidőket!
+Micsoda részidő!
+
+## split_close | lead | high
+Centikkel lemaradva a részidőnél!
+Alig van különbség!
+Pont az éllovas tempójában!
+Nagyon-nagyon szoros a részidőnél!
+Apró különbség!
+
+## split_down_small | lead | normal
+Csak egy kicsit lemaradva a részidőnél.
+Kis hátrány.
+Kicsit az éllovas mögött.
+Egyáltalán nincsenek messze.
+Karnyújtásnyira.
+
+## split_down_med | lead | normal
+Itt nincsenek meg a tempóval.
+Néhány másodperccel mögötte.
+Fogy az idő.
+Ma nem egészen megy.
+Lemaradva, de küzdenek.
+
+## split_down_big | lead | normal
+Nagy hátrány ennél a részidőnél.
+Ezen nagyon küszködnek.
+Ezen a ponton messze lemaradva.
+Nagyon messze az éltől.
+
+## split_down_huge | lead | calm
+Rengeteg idő elment.
+Valami biztosan elromlott.
+Nagyon-nagyon lemaradva a részidőnél.
+Ez komoly probléma.
+
+## finish_fastest | lead | peak
+Az új legjobb idő! Hihetetlen!
+A csúcson! Hihetetlen menet!
+A leggyorsabbak! Micsoda teljesítmény!
+Mindenkit megvertek!
+Vadonatúj mérce!
+
+## finish_close | lead | peak
+Gyötrelmes! Épp csak lemaradtak!
+Fájdalmasan közel a csúcshoz!
+Egy töredéknyire!
+Majdnem a legjobb idő!
+Szívszorítóan közel!
+
+## finish_podium | lead | high
+Dobogós idő, szép munka!
+Első három! Remek!
+És fel a dobogóra!
+Fantasztikus dobogós menet!
+
+## finish_top10 | lead | high
+Első tízes célba érés!
+Be az első tízbe, szép munka!
+Ez egy szilárd első tízes idő!
+Jó eredmény, első tíz!
+
+## finish_mid | lead | normal
+Szilárd, ha nem is látványos.
+Valahol a tabella közepén.
+Tisztességes menet a célig.
+
+## finish_slow | lead | calm
+Nem az ő napjuk, de épen beértek.
+Lassan, de egyenletesen a végéig.
+Célba értek. Az is valami.
+Nehéz volt, de átjutottak.
+
+## finish_first | lead | high
+Ma ők érnek célba elsőként!
+Az első idő a tabellán!
+Ők az elsők a célban!
+Megvan az első idő!
+
+## retired | lead | normal
+Sajnos kiestek.
+Ezzel vége a menetüknek.
+Kiálltak a gyorsaságin.
+Szomorú vége ennek a menetnek.
+Ezt már nem fejezik be.
+
+## gaining | lead | normal
+Időt találnak!
+Olvad a különbség!
+Visszahúzzák a másodperceket!
+Erős szakasz nekik!
+
+## losing | lead | normal
+Elveszítik a kapcsolatot az éllel.
+Pereg el az idő.
+Nehéz szakasz nekik.
+
+## final_km | lead | high
+Be az utolsó kilométerre!
+Az utolsó szakasz!
+Már majdnem otthon!
+Hív a cél!
+
+## colour_good | colour | high
+Önmagukat múlják felül, Tamás.
+Ez egy kiváló szakasz.
+Teljesen ott vannak.
+Ez legmagasabb szintű vezetés.
+Nagyon jól olvassák az utat.
+
+## colour_bad | colour | calm
+Csalódottak lesznek emiatt.
+Ez a szakasz nem nekik kedvezett.
+Ott kicsit pontatlan volt.
+Kicsit elveszítették a fonalat.
+
+## colour_finish | colour | normal
+Mindent egybevetve jó teljesítmény.
+Szerintem elégedettek lesznek vele.
+Ez elég hűen tükrözi a tempójukat.
+Tiszta menet, és az sokat ér.
+Legközelebb még egy kicsit többet akarnak majd találni.
+
+## colour_fastest | colour | high
+Ez egy különleges menet, Tamás.
+Figyelemre méltó. Tényleg figyelemre méltó.
+Ma ők állították fel a mércét.
+Most mindenki más őket üldözi.
+
+## colour_stop | colour | normal
+Ez nem jó hír.
+Szorítsunk, hogy csak valami apróság legyen.
+Minden másodperc számít, és ők sokat veszítenek.
+Remélem, az autó még menthető.
+
+## colour_impact | colour | normal
+Remélem, ez csak kozmetikai volt.
+Ez nyomot hagy az autón.
+Súlyos ütés az autónak.
+Ezek után ellenőrzik a kerekeket.
+
+## colour_moment | colour | high
+Hihetetlen reflexek!
+Ez tényleg szívmegállító volt.
+Micsoda visszatérés.
+Acélidegek, Tamás.
+
+## colour_reset | colour | normal
+Időt vesztettek, de újra benne vannak.
+Most a nyugalom a kulcs.
+Vissza az úton. Mély levegő.
+Ebből később sztori lesz.
+
+## colour_launch | colour | normal
+Erős rajt.
+Jó rajt, semmi dráma.
+Tisztán a vonalról.
+Szépen elmentek.
+
+## colour_jump | colour | normal
+Ez egy gyönyörű ugrás.
+Remek kontroll a levegőben.
+Tökéletesen landoltak.
+Az autó jól bírta.
+
+## studio_top | lead | normal
+A tabella, ahogy épp most áll!
+Itt van, ki ül a csúcson!
+A mai leggyorsabbak egy pillantásra!
+
+## studio_lines | lead | normal
+Hasonlítsuk össze a leggyorsabb íveket!
+Így veszik az élen állók a trükkös részt!
+Egy pillantás az élen állók íveire!
+
+## studio_sectors | lead | normal
+A szektoridők, egyenként!
+Merüljünk el a szektorokban!
+Ahol a másodpercek születtek!
+
+## studio_stage | lead | normal
+Íme maga a gyorsasági!
+A mai út, rajttól célig!
+Tanulmányozzuk a gyorsaságit!
+
+## colour_studio | colour | normal
+Kíméletlen a tempó az élen.
+Ma lenyűgözőek a szektoridők.
+Szerintem a legjobb idő nagyon is megverhető.
+Igazi harc folyik a dobogóért.
+A tabella közepe hihetetlenül szoros.
+Szívesen látnék ma valaki újat a csúcson.
+
+## welcome_tv | lead | high
+Üdv az ACR Daily TV-n! Élőben a gyorsaságikról!
+Ez az ACR Daily TV, és élőben vagyunk!
+Üdv a csatornán! Rali egész nap!
+Jó, hogy velünk vagytok az ACR Daily TV-n!
+Üdv az ACR Daily TV-n! Keressük meg az akciót!
+
+## welcome_tv_named | lead | high
+Üdv az ACR Daily TV-n! Tamás vagyok, Noémivel, és élőben vagyunk a gyorsaságikról!
+Ez az ACR Daily TV! Itt Tamás, mellettem Noémi, készen a ralira!
+Sziasztok, és üdv az ACR Daily TV-n! Tamás és Noémi veletek egész nap!
+
+## intro_reply | colour | normal
+Szia, Tamás. Sziasztok, mindenki. Élvezzük.
+Jó itt lenni. Ma gyönyörű gyorsasági vár ránk.
+Köszönöm, Tamás. Kész a jegyzetem.
+Sziasztok, mindenki. Helyezkedjetek el, jó lesz.
+
+## stop_long | lead | normal
+Még mindig beragadtak.
+Már hosszú ideje állnak.
+Még mindig semmi jele mozgásnak.
+Ez nagyon sokba kerül nekik.
+
+## halfway | lead | normal
+Túl a félúton!
+Félig kész, fele még hátravan!
+Kezdődik a második fele!
+
+## hairpin | lead | normal
+Be a hajtűbe!
+Egy szűk, és körbe!
+Kézifék, és megfordul!
+Lassan, lassan, körbe a hajtűn!
+
+## flat_out | lead | high
+Láb le!
+Padlóig nyomva!
+Semmi visszafogás!
+Végig!
+
+## on_for_win | lead | high
+Ez lehet a győztes menet!
+Az első helyre mennek!
+Itt egy lehetséges győztes!
+Figyeljetek, ez lehet az!
+
+## colour_intro | colour | normal
+Szerintem ma gyors időket fogunk látni.
+A korán indulóknak lesz a legtisztább az út.
+Egy gyorsasági, ami a nap folyamán sokat változik.
+Itt minden a ritmusról szól.
+Ezen bízni kell az itinerben.
+
+## colour_ask | colour | normal
+Tamás, szerinted az élre állnak?
+Tamás, nem nyomják túl?
+Tamás, te vállalnád ezt a kockázatot?
+Tamás, mi a tipped?
+
+## lead_answer | lead | normal
+Ellenük sosem fogadnék, Noémi!
+A tippemet megtartom magamnak!
+Együtt fogjuk megtudni!
+Ezt még korai megmondani!
+
+## tv_move | lead | normal
+Ideje meglátogatni a másik gyorsaságit!
+Át a másik dailyre!
+Nézzük, ki megy a másik gyorsaságin!
+Most váltunk a másik dailyre!

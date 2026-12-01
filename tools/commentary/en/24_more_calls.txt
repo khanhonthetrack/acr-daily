@@ -1,0 +1,492 @@
+# More of everything they call (the user, 1 Dec 2026: "I want DOUBLE the lines ... talkative like on Live TV").
+
+## filler_drive | lead | normal
+They're settling into a lovely rhythm now.
+Look at the way this car changes direction!
+Flat out through the trees here!
+They're really attacking this section!
+Hard on the brakes, and away again!
+That's a lot of speed through here!
+Into the forest they go, and the road narrows!
+Nice and tidy through that sequence!
+The engine's screaming, and so am I!
+Look at the dust hanging in the air behind them!
+They're using every bit of this road!
+Brave over that crest!
+Down through the gears, and round the hairpin!
+The car's dancing on the edge here!
+Precise, quick, controlled. Lovely!
+What a section of road this is!
+Keep it clean, keep it clean!
+They're carrying real speed through here!
+The co-driver will be talking non-stop here!
+Into the next sequence of corners!
+They've found a rhythm, and they're not letting go!
+Every corner a little bit faster!
+The road twists, and they twist with it!
+Sideways, and straight again!
+Hugging the inside of this left-hander!
+No room for error through here!
+That was very close to the bank!
+A gentle drift through that one!
+Big stop for the junction, and away!
+Short-shifting out of that corner, nice and smooth!
+The car's working hard on this bumpy road!
+Full commitment through the fast stuff!
+They're braking so late!
+Watch them place the car right on the edge!
+Over the bump, and the car goes light!
+This is proper rally driving!
+Through the village section now!
+A long straight, and the engine sings!
+Tucked in tight to the apex!
+The tail steps out, and they hold it!
+Throttle, brake, throttle! What a dance!
+This part of the stage is so fast!
+Into the tight and twisty bit now!
+They're threading the needle here!
+Look at the speed on the approach to this corner!
+They're right on the limit here!
+Steady through the narrow bit!
+The car's bucking over the ruts!
+A quick flick, and through!
+Gorgeous car control!
+They're not giving an inch!
+Climbing now, up through the hills!
+Downhill, and the speed builds!
+Smooth hands on the wheel!
+That's a confident run so far!
+Into the shade of the trees!
+Out into the open again!
+They're attacking every corner!
+What a sound through the forest!
+Pushing, pushing, pushing!
+
+## colour_chat | colour | normal
+The best drivers make the car look like it's on rails.
+Rhythm is everything on a stage like this, Davis.
+You can lose a second in one corner and never get it back.
+The trick is to be quick where it's easy to be quick.
+Most people lose time on the exits, not the entries.
+The surface changes so much from one section to the next.
+Concentration is the hardest part. Nine minutes without a single lapse.
+I always watch the hands. Calm hands mean a fast run.
+You can't win a rally in the first corner, but you can lose it.
+The co-driver's voice is the most important sound in that car.
+A good recce makes a good run. A great recce makes a winner.
+Look how early they turn in. That's experience.
+Speed is easy. Knowing where not to use it is the hard part.
+The crests are where the brave ones gain time.
+The tyres will be getting hot by now.
+On gravel, you steer with the throttle as much as the wheel.
+On tarmac, it's all about precision. Centimetres.
+On snow, it's about patience. The car will go eventually.
+I always say a smooth driver is a fast driver.
+The car is talking to them all the time through the wheel.
+A good rally driver listens to the car.
+You can tell a lot from the sound of the engine.
+The braking zones are where you separate the good from the great.
+Rally is the only sport where the arena changes every few metres.
+Every stage has a corner that bites. The trick is knowing which one.
+Most crashes happen in the easy corners, not the hard ones.
+Fatigue is a real thing. The last kilometres are the hardest.
+The best runs often feel slow from inside the car.
+I've seen drivers win by a tenth and lose by a tenth on the same stage.
+Weight transfer is the secret. Brake to turn, throttle to go.
+There's no such thing as a perfect run. Just a less imperfect one.
+Every metre of this road has been learned by somebody.
+The rear of the car is always trying to overtake the front.
+A rally car is a wonderful compromise between speed and survival.
+The notes have to match the driver's eyes. Otherwise it's guesswork.
+I love watching people find their rhythm halfway through a stage.
+Confidence builds corner by corner. You can see it happen.
+You can't fake commitment. The clock always knows.
+The line that looks slow is often the quick one.
+The road's getting more worn with every car that goes through.
+It's a stage that rewards bravery and punishes greed.
+A little lift here and there can save a whole run.
+The fastest drivers are often the ones who brake the least.
+Some corners you take on faith. The notes say flat, so you go flat.
+The difference between a great run and a crash is often one centimetre.
+Look at the line. They're straightening the road wherever they can.
+The car is almost floating through here. Lovely balance.
+I'd love to know how much they slept last night.
+This is a stage where the car setup makes a huge difference.
+It's all about carrying momentum through the corners.
+You can't fight the car on gravel. You have to dance with it.
+Watch how they use the camber to turn the car.
+Steady hands, quick feet. That's the formula.
+The hardest thing in rally is being brave at the right time.
+A good co-driver can calm a driver down with one word.
+They're reading the road ahead beautifully.
+Every bump on this road throws the car off its line.
+Some sections are about bravery, some about patience. This is patience.
+The braking markers here are tricky. A bit of shadow, a bit of sun.
+On a stage this long, the tyres matter as much as the driver.
+I think they're saving something for the final section.
+Trust between driver and co-driver is everything. You can see it here.
+You can hear the turbo working hard through these corners.
+I love a stage with a bit of everything: fast, slow, up and down.
+This is a road that doesn't forgive a lazy moment.
+The best drivers never look rushed, even when they're flat out.
+Every tenth comes from somewhere. Usually from courage.
+Look at how still the car is on the straights. That's a good setup.
+These are the moments that decide the day.
+I always think the finish line feels a mile away on this stage.
+
+## launch | lead | high
+And away they go!
+Off the line, and gone!
+Go, go, go!
+A clean launch!
+The lights go, and so do they!
+Off they go into the stage!
+Away cleanly from the line!
+There's the start! Here we go!
+A rocket start!
+They leap off the line!
+Gone! The stage has begun!
+And the clock starts ticking!
+Away, with a little wheelspin!
+Perfect getaway!
+Into the stage, flat out!
+And they're on their way!
+A strong start!
+Launch control, and off!
+They're away, and it's game on!
+Off the line, into the first corner!
+
+## switch_car | lead | normal
+Let's go to another car now!
+Over to another crew on the stage!
+Let's see how this one's getting on!
+Switching cars! Here's another run!
+Let's join this crew now!
+Here's another one on the stage!
+Let's check in with this car!
+Over to a different crew!
+Another car on the stage, let's watch!
+Let's see what this crew can do!
+Here's someone else on the stage!
+Let's follow this one for a while!
+Another run to enjoy now!
+Let's catch up with this car!
+Let's see how this run's going!
+Picking up another crew now!
+This one's going well, let's watch!
+Let's jump in with this crew!
+And here's another car!
+Let's ride along with this one!
+
+## start_line | lead | normal
+On the start line now, ready to go!
+The countdown's on!
+Waiting for the lights!
+Deep breaths on the start line!
+Final checks, and ready!
+They're lined up and waiting!
+Ready to go any second!
+The start marshal is counting them down!
+Five, four, three...
+Engine revving on the line!
+All set at the start!
+Here comes another run!
+On the line, focused!
+The calm before the storm!
+Waiting to go!
+
+## waiting | lead | normal
+Nobody on the stage right now. We'll be right here.
+The stage is quiet for the moment.
+Waiting for the next crew to start.
+A short break in the action.
+It's quiet, but not for long, I'm sure.
+We're waiting on the next driver.
+The stage is clear. Who's next?
+Nobody out there at the moment.
+A moment to breathe before the next run.
+Waiting for someone brave to start.
+The road is empty, for now.
+Still waiting for the next car.
+A little lull in the action.
+Any minute now, someone will start.
+It's quiet on the stage. Stay with us.
+No cars running right now.
+The marshals are waiting too.
+A pause in the running.
+The stage is ready for the next crew.
+Waiting, waiting, waiting!
+
+## split_fastest_small | lead | high
+Just ahead at the split!
+A tenth or two up!
+Ahead, but only just!
+Quicker, by a whisker!
+Green at the split, just!
+Fractionally quicker!
+A tiny margin, but ahead!
+They're in front at the split!
+Just edging it!
+Ahead, by the smallest margin!
+
+## split_fastest_big | lead | peak
+Way ahead at the split!
+Massively quicker!
+A huge chunk of time up!
+Flying! Seconds ahead!
+That's a giant split!
+Miles ahead of the best!
+An enormous margin!
+Look at that time! Way up!
+
+## split_close | lead | high
+So close at the split!
+Almost dead level!
+Within a whisker!
+Nothing in it at the split!
+Neck and neck here!
+Just behind, by a hair!
+A fraction behind!
+Right on the pace!
+Practically the same time!
+Tight, so tight!
+
+## split_down_small | lead | normal
+A little down at the split.
+Just off the pace.
+A couple of seconds behind.
+Slightly slower here.
+Not far off, but behind.
+A small gap at the split.
+Down, but in the hunt.
+A bit to find still.
+
+## split_down_med | lead | normal
+They're losing time.
+A decent chunk behind here.
+Several seconds down.
+Off the pace at the split.
+Some time lost there.
+They'll need a big finish.
+Behind, and it's growing.
+Losing ground.
+
+## split_down_big | lead | normal
+A long way down at the split.
+Big time lost there.
+That's a lot of time.
+They're well off the pace.
+A tough stage for them.
+Way behind at this point.
+
+## finish_fastest | lead | peak
+Fastest of all! What a run!
+That's a new best time! Incredible!
+Top of the board! Unbelievable!
+They've gone quickest! Wow!
+The new leaders! What a drive!
+Best of the day! Fantastic!
+That's the time to beat now!
+Quickest! Absolutely quickest!
+Number one! What a moment!
+That's the fastest run we've seen!
+
+## finish_podium | lead | high
+That's a podium time!
+Into the top three!
+A podium run! Brilliant!
+Top three, and well deserved!
+On the podium for now!
+That puts them in the top three!
+A podium for this crew!
+Third or better! Great run!
+
+## finish_top10 | lead | high
+Inside the top ten!
+A top-ten time!
+Solid, and into the top ten!
+That's a top-ten run!
+Well inside the top ten!
+Top ten! Very nice!
+A good time, top-ten material!
+Into the top ten they go!
+
+## finish_mid | lead | normal
+A mid-table time.
+Safely home, in the middle of the pack.
+That's a solid run, mid-table.
+Middle of the board for them.
+A respectable time.
+Into the middle of the classification.
+Home safely, mid-pack.
+Not bad, middle of the field.
+
+## finish_close | lead | peak
+So close to the top!
+Just short of the best!
+A whisker off the lead!
+Nearly the fastest!
+Agonisingly close!
+Within a second of the top!
+That close! Wow!
+Almost there!
+
+## finish_slow | lead | calm
+Home, and that's what matters.
+They're through, at least.
+A slow one, but they made it.
+Not the quickest, but they finished.
+Over the line, safe and sound.
+They'll want to forget that one.
+At least they got there.
+A tough day at the office.
+
+## stop | lead | peak
+They've stopped!
+The car's stationary!
+Oh no, they're not moving!
+Stopped on the stage!
+Uh oh! They've stopped!
+The car's come to a halt!
+They're stuck!
+Stopped! What's happened?
+No movement from the car!
+They're out of the running for now!
+
+## stop_long | lead | normal
+Still stopped.
+They're still not moving.
+A long stop, this.
+Still stationary out there.
+This is taking a while.
+Still no movement.
+They're losing a lot of time.
+Still stuck.
+
+## impact | lead | peak
+Big hit!
+They've hit something!
+Contact! That was hard!
+Ouch! A big impact!
+Bang! That'll leave a mark!
+They clipped something there!
+A heavy hit!
+Smack! Into the bank!
+That was a solid knock!
+Hit! Hope they're alright!
+
+## big_moment | lead | peak
+Huge moment!
+Whoa! That was wild!
+They nearly lost it!
+Massive slide!
+That was so close!
+Hold on to it!
+What a save!
+Sideways! Hold it!
+Nearly off!
+Big, big moment!
+
+## jump | lead | high
+Massive air!
+They're flying!
+Up and over!
+Airborne!
+What a leap!
+Off the ground!
+Lift-off!
+Look at them fly!
+High in the air!
+Huge jump!
+
+## reset | lead | high
+Back on the road!
+They're back in it!
+Recovered!
+Back on track!
+They're rolling again!
+Back in the game!
+And they're back!
+Off they go again!
+
+## moving_again | lead | high
+They're moving again!
+Going again!
+Moving again, at last!
+And off they go!
+Moving! Good!
+Engine fired, and off they go!
+Rolling again!
+On their way again!
+
+## gaining | lead | normal
+They're catching up!
+Gaining time now!
+The gap's coming down!
+They're reeling it in!
+Finding time here!
+Getting quicker!
+Closing the gap!
+Clawing it back!
+
+## losing | lead | normal
+Losing time here.
+The gap's growing.
+Slipping back.
+They're dropping time.
+Falling behind.
+The pace is fading.
+Not their best section.
+More time gone.
+
+## flat_out | lead | high
+Flat out!
+Foot to the floor!
+Maximum attack!
+Pedal to the metal!
+No lifting!
+All in!
+Full throttle!
+Absolutely flat!
+
+## final_km | lead | high
+Final kilometre!
+Nearly there!
+The finish is in sight!
+Last stretch now!
+Bring it home!
+The last few corners!
+Almost at the line!
+One last push!
+
+## halfway | lead | normal
+Halfway through!
+Half the stage done!
+At the halfway mark!
+Fifty percent done!
+Halfway, and going well!
+The middle of the stage now!
+
+## hairpin | lead | normal
+Tight hairpin!
+Round the hairpin!
+Hard on the brakes for the hairpin!
+Handbrake turn!
+Spinning round the hairpin!
+Slow, slow, and round!
+
+## on_for_win | lead | high
+They could win this!
+This is a winning pace!
+They're going for the top!
+On course for the best time!
+This could be the one!
+A winning run in the making!
+
+## tv_move | lead | normal
+We're moving to the other daily!
+Let's head over to the other stage!
+Time to switch stages!
+Off to the other daily we go!
+Let's see what's happening on the other stage!
+Over to the other daily now!

@@ -1,0 +1,313 @@
+# I tempi detti a voce ({TIME}: un tempo, {GAP}: un distacco, {CLOCK}: l'ora), i replay della TV, l'inviata a bordo
+# prova e il sondaggio dei piloti. Alessio (lead), Isabella (colour).
+
+## finish_time | lead | high
+Fermano il cronometro in {TIME}!
+{TIME}! È il loro tempo!
+E il tempo è {TIME}!
+Al cronometro: {TIME}!
+Arrivano in {TIME}!
+{TIME} per questo equipaggio! Vediamo dove li mette!
+Un tempo di {TIME}!
+Il cronometro dice {TIME}!
+{TIME} in classifica!
+Chiudono in {TIME}!
+Finito, in {TIME}!
+{TIME}! Niente male!
+Ecco il tempo: {TIME}!
+Traguardo in {TIME}!
+{TIME}, e se lo prendono!
+Tempo ufficiale: {TIME}!
+{TIME} su una prova così. Rispetto!
+
+## colour_finish_time | colour | normal
+{TIME}. È una prova solida, Alessio.
+{TIME}. Non perfetto, ma molto rispettabile.
+Guarderanno quel {TIME} e penseranno che c'era di più.
+{TIME} su questa prova. Avrei firmato subito.
+{TIME}. Pulito, anche se non spettacolare.
+{TIME}. È il premio per essere rimasti in strada.
+{TIME}. Ci sono un paio di decimi lì dentro che vorranno indietro.
+{TIME}, Alessio. Saranno contenti di gran parte.
+{TIME}. Un tempo con tanto coraggio dentro.
+Allora, {TIME}. Vediamo chi riesce a batterlo.
+{TIME}. Ecco com'è una prova pulita.
+
+## split_time_up | lead | high
+{GAP} di vantaggio sul migliore a questo intertempo!
+Sono {GAP} più veloci di tutti qui!
+{GAP} davanti al miglior tempo!
+{GAP} di vantaggio! Si fa sul serio!
+{GAP} sotto il miglior intertempo!
+{GAP} più veloci a questo punto! Wow!
+Guardate, {GAP} di margine!
+Intertempo verde! {GAP} di vantaggio!
+Hanno trovato {GAP}! Incredibile!
+{GAP} meglio del leader qui!
+{GAP} di vantaggio, e non rallentano!
+Intertempo viola! {GAP} più veloci!
+
+## split_time_down | lead | normal
+{GAP} di ritardo all'intertempo.
+Sono {GAP} dietro al migliore qui.
+{GAP} di ritardo a questo punto.
+{GAP} più lenti all'intertempo.
+{GAP} di ritardo, ma c'è ancora strada.
+Hanno perso {GAP} finora.
+{GAP} dietro. Dovranno trovarli da qualche parte.
+All'intertempo, {GAP} di ritardo.
+{GAP} più lenti qui. Non è finita.
+Sono {GAP} da recuperare.
+{GAP}. Tanto da recuperare.
+{GAP} di ritardo. Forza, spingete!
+
+## colour_split_up | colour | high
+{GAP} di vantaggio, Alessio. È un ritmo serissimo.
+{GAP} davanti. Portano tantissima velocità.
+{GAP} trovati. Da dove arrivano?
+{GAP} di vantaggio. Se tengono, è un nuovo riferimento.
+{GAP} in tasca. Adesso non bisogna sprecarli.
+{GAP} più veloci. Ogni curva perfetta finora.
+{GAP}. È un margine enorme su una prova così.
+{GAP} di vantaggio. Al leader non piacerà guardare.
+{GAP}. È l'impegno di cui parlavamo.
+{GAP} di vantaggio. Non portiamo sfortuna.
+
+## colour_split_down | colour | normal
+{GAP} di ritardo, Alessio. Non è la fine del mondo.
+{GAP} dietro. Stanno andando cauti, credo.
+{GAP}. Un piccolo errore, forse.
+{GAP} di ritardo. La seconda metà gli si addice di più.
+{GAP}. Troppo prudenti nella prima parte.
+{GAP} di ritardo. Non è un dramma su una prova così lunga.
+{GAP} persi. Credo che abbiano rallentato troppo in un paio di curve.
+{GAP}, Alessio. Servirà un finale perfetto.
+{GAP} di ritardo. Ancora in gara.
+{GAP}. Tanto da trovare in pochi chilometri.
+
+## leader_time | lead | normal
+Il tempo da battere oggi: {TIME}!
+In testa alla classifica: {TIME}!
+Il miglior tempo finora è {TIME}.
+{TIME}. Ecco l'obiettivo!
+Tutti inseguono {TIME} oggi.
+Il riferimento è {TIME}.
+Per vincere oggi bisognerà battere {TIME}.
+La prova più veloce della giornata: {TIME}.
+{TIME}. Qualcuno può fare meglio?
+{TIME} è il numero che tutti guardano.
+
+## colour_leader_time | colour | normal
+{TIME} in testa, Alessio. È una prova velocissima.
+Il miglior tempo è {TIME}. Non sono sicura che cadrà oggi.
+{TIME}. Un tempo senza nessun errore.
+{TIME} è l'obiettivo. Servirà coraggio per batterlo.
+{TIME}. Guardo i settori: è pulito ovunque.
+{TIME}, Alessio. Sarà difficile da avvicinare.
+{TIME} in testa. Forse c'è un decimo lì dentro. Forse.
+{TIME}. È il riferimento per tutti gli altri oggi.
+
+## clock_now | lead | normal
+Sono {CLOCK} qui in cabina, e siamo ancora qui!
+{CLOCK} al mio orologio, e c'è ancora tanto rally!
+Per chi si collega ora, sono {CLOCK} e siamo in diretta su ACR Daily!
+Sono {CLOCK}. Quarto caffè, Isabella?
+{CLOCK} qui, e la prova è ancora aperta!
+Sono {CLOCK}. Il tempo vola quando si guarda il rally!
+Sono {CLOCK}, e l'azione continua!
+{CLOCK} in cabina. Qualcun altro ha fame?
+Sono {CLOCK}, a tutti. Grazie per la compagnia!
+Guardo l'ora: {CLOCK}. Perfetto per un po' di rally!
+
+## colour_clock_now | colour | normal
+Sono {CLOCK}, Alessio. Siamo qui da un bel po'.
+Già {CLOCK}. Dov'è finito il tempo?
+Sono {CLOCK}. Avrei dovuto portare un panino.
+{CLOCK} al mio orologio. C'è ancora tempo per le daily di oggi.
+Sono {CLOCK}. Perfetto per un altro tè.
+Per chi è a casa, sono {CLOCK}. C'è ancora tempo per una vostra prova.
+{CLOCK}. Alla prova non importa che ore sono.
+Sono {CLOCK}, e la classifica si muove ancora.
+
+## scene the_target | studio
+L: Isabella, qual è il tempo da battere oggi?
+C: {TIME}, Alessio.
+L: Si può battere?
+C: Tutto si può battere. Quello serve solo una prova perfetta.
+
+## scene what_time_is_it | any
+C: Alessio, che ore sono?
+L: Sono {CLOCK}.
+C: Allora ti guardo bere caffè da troppo tempo.
+L: E non ho intenzione di smettere!
+
+## scene gap_talk | car
+L: Quant'era il distacco all'ultimo intertempo, Isabella?
+C: {GAP}.
+L: Possono ribaltarla?
+C: Su questa prova? Si sono viste cose più strane.
+
+## scene milliseconds | studio
+L: Isabella, un millesimo di secondo cos'è in un rally?
+C: Circa tre centimetri a piena velocità.
+L: Tre centimetri!
+C: Esatto. Il miglior tempo è {TIME}. Ogni centimetro conta.
+
+## scene late_shift | studio
+L: Sono {CLOCK}, Isabella. Chi guida ancora a quest'ora?
+C: La gente del rally, Alessio. Non dorme mai.
+L: Nemmeno noi, a quanto pare.
+
+## scene tenths | car
+C: La gente non si rende conto di quanto siano piccoli i margini, Alessio.
+L: Decimi di secondo!
+C: L'ultimo distacco era {GAP}. Un paio di curve, niente di più.
+L: Un paio di curve e tanto coraggio.
+
+# ---- i replay della TV
+## replay_intro | lead | high
+Rivediamolo!
+Eccolo di nuovo, al rallentatore!
+Guardiamolo ancora una volta!
+Mandate il replay!
+Dovete rivederlo!
+Ecco il replay. Guardate bene!
+Rallentiamo tutto!
+Ancora una volta, dall'ingresso della curva!
+Diamo un'altra occhiata!
+È l'ora del replay! Guardate qua!
+Vediamo com'è successo!
+Torniamo indietro di qualche secondo!
+Analizziamolo!
+Eccolo di nuovo!
+
+## replay_crash | colour | normal
+Guardate il posteriore qui. Parte, e non c'è più strada per riprenderlo.
+Vedete come girano un pelo troppo presto? Basta quello.
+La macchina atterra leggermente di traverso, e da lì sono passeggeri.
+Lì. Le ruote di sinistra cadono dal bordo e la macchina viene risucchiata.
+Guardate la velocità d'ingresso. Troppa, di una decina di chilometri orari.
+Frenano, ma su questo fondo la macchina non vuole fermarsi.
+Si vede il momento in cui capiscono. Mani dappertutto.
+Lì, la scarpata aggancia l'angolo anteriore. Non potevano fare nulla.
+Guardate la traiettoria. Un metro troppo larghi, e qui un metro è tanto.
+Il peso si sposta, il posteriore si alleggerisce, ed è finita.
+Da qui lo si vede arrivare. Dal sedile, impossibile.
+Un dosso, una leggera curva dietro, e la macchina va dritta.
+
+## replay_moment | colour | high
+Guardate l'angolo qui! Enorme!
+Guardate le mani. Controsterzo, e ritorno, in mezzo secondo.
+Vedete il posteriore che arriva? E lo tengono lì. Splendido.
+Questo è controllo della macchina. Semplice.
+La macchina è quasi di traverso, e restano sul gas!
+Lasciano scivolare, poi riprendono all'ultimo momento.
+Guardate che derapata. Da manuale.
+Il momento in cui poteva andare tutto storto. E invece no.
+Non è fortuna. Sono anni di allenamento.
+Al rallentatore sembra facile. A piena velocità non lo è affatto.
+
+## replay_jump | colour | high
+Guardate che altezza!
+Guardate come atterra piatta. Un salto perfetto.
+Restano in aria così a lungo. Guardate!
+E l'atterraggio. Dritti, su quattro ruote. Bellissimo.
+Guardate le sospensioni assorbire quell'atterraggio. Brutale.
+Sono rimasti in pieno sul dosso. Coraggiosi, molto coraggiosi.
+Un grande atterraggio, e subito di nuovo in potenza.
+Guardate la luce sotto le ruote!
+
+## replay_purple | colour | normal
+È qui che si fa il tempo. Guardate la traiettoria.
+Guardate la velocità in uscita da questa curva. Ecco la differenza.
+Vedete come riaprono presto il gas? È un settore viola.
+Frenano più tardi di tutti qui. Guardate.
+Entrare piano, uscire forte. Ogni curva.
+Guardate quanto poco scivolano. Tutta la velocità va in avanti.
+Sono al limite dell'aderenza, senza mai superarlo.
+Ecco perché l'intertempo è diventato viola. Impegno puro.
+Ogni gesto è minimo. È il segreto della velocità.
+Guardate bene. Oggi non vedrete un passaggio migliore qui.
+
+## replay_out | lead | normal
+E torniamo alla diretta!
+Di nuovo sulla prova, in diretta!
+Torniamo alla diretta!
+Bene, di nuovo in diretta!
+Ed eccoci di nuovo in diretta sulla prova!
+Torniamo all'azione!
+Basta replay, torniamo al rally in diretta!
+Di nuovo in diretta! Si riparte!
+
+## ghost_intro | lead | normal
+Mentre c'è calma, rivediamo una delle prove di oggi!
+Nessuno sulla prova adesso, quindi ecco una prova di prima!
+Riviviamo una delle prove di oggi mentre aspettiamo!
+Un momento tranquillo, rivediamo una prova di stamattina!
+Aspettando la prossima macchina, eccone una di prima!
+È l'ora di guardarsi indietro! Una prova di oggi!
+Una prova che merita di essere rivista. Eccola!
+Niente in diretta per ora, godiamoci questa di nuovo!
+
+## ghost_talk | colour | normal
+È una prova bellissima da studiare. Guardate il ritmo.
+Guardate come impostano la macchina prima di ogni curva.
+Si vede che non prendono rischi inutili. Guida intelligente.
+È in questa parte che quasi tutti perdono tempo. Loro no.
+Guardate l'impegno sui dossi qui.
+Adoro la fluidità. Niente di frettoloso.
+Guardate i punti di frenata. Molto costanti dall'inizio alla fine.
+È il tipo di prova da cui si impara.
+Portano velocità ovunque. Molto impressionante.
+Guardate l'uscita di questa curva. È lì che arriva il tempo.
+
+# ---- l'inviata a bordo prova; il sondaggio dei piloti
+## reporter_call | lead | high
+Andiamo a bordo prova, dove la nostra inviata ha delle notizie!
+Colleghiamoci con la nostra inviata sulla prova!
+La nostra inviata ha parlato con i piloti. Sentiamo!
+Linea alla prova! Cosa hai per noi?
+In diretta da bordo strada!
+La nostra inviata è pronta sulla prova. A te!
+Sentiamo cosa succede sulla prova!
+La nostra inviata ha intercettato uno dei piloti. A te!
+Notizie dalla prova! Andiamo subito!
+Andiamo a bordo strada, dove la nostra inviata è tra il pubblico!
+Sentiamo cosa dicono i piloti! Linea alla prova!
+La nostra inviata è stata impegnatissima. Andiamo sulla prova!
+
+## reporter_thanks | lead | normal
+Grazie! Grande, dalla prova!
+Fantastico, grazie! Torniamo in cabina!
+Grazie mille! Adoro sentire i piloti!
+Fantastico! Grazie, e goditi il pubblico!
+Gran servizio, grazie!
+Grazie! Torniamo da te più tardi!
+Grazie! Copriti bene lì!
+Grazie! È sempre bello sentirlo dai piloti!
+Grazie per questo! Che atmosfera lì!
+Grazie! E ora, di nuovo sulla prova!
+
+## poll_intro | lead | normal
+Vediamo cosa ci hanno detto i piloti dopo la loro prova!
+Abbiamo fatto una domanda ai piloti dopo la prova. Ecco le risposte!
+Ecco il nostro sondaggio tra i piloti di oggi!
+Cosa ne pensano i piloti? Guardiamo le risposte!
+Ecco cosa dicono i piloti di oggi!
+I piloti hanno parlato! Ecco il sondaggio!
+Abbiamo chiesto, hanno risposto! Eccolo!
+È l'ora del sondaggio dei piloti!
+
+## poll_talk | colour | normal
+Interessante. Non me lo aspettavo, Alessio.
+È più o meno quello che pensavo.
+Risposte sincere. Mi piace.
+C'è un favorito chiaro, no?
+Dice molto su questa prova.
+Avrei risposto lo stesso, a essere sincera.
+Ah, non nascondono niente, eh?
+È diviso esattamente a metà. Affascinante.
+Si vede che per qualcuno è stata una giornata dura.
+Non sorprende, visto quello che abbiamo visto oggi.
+Risposte molto coraggiose lì dentro.
+C'è sempre qualcuno, eh?

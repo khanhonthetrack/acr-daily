@@ -1,0 +1,398 @@
+# Más de los dos respondiéndose (la analista tras el narrador, sus preguntas, su respuesta).
+
+## colour_good | colour | high
+Así es exactamente como se conduce esta zona, Tristán.
+Precioso. Ni un movimiento de sobra.
+Ese parcial es para estar orgulloso.
+Están leyendo esta carretera a la perfección.
+Estoy impresionada. Muy impresionada.
+Ese compromiso no se enseña.
+Precioso. Simplemente precioso.
+Hoy han encontrado algo especial.
+Un ritmo así no se ve todos los días.
+Es la pasada de alguien en plena forma.
+Cada curva perfecta, Tristán.
+Lo están haciendo parecer demasiado fácil.
+Hoy es un equipo muy rápido.
+Eso ha sido toda una declaración.
+Ese tiempo va a preocupar a más de uno.
+
+## colour_bad | colour | calm
+Eso va a escocer un poco, Tristán.
+Ahí han perdido el ritmo.
+No es la zona que querían.
+Un poco demasiado prudentes ahí.
+Ese tiempo ya no lo recuperan.
+La carretera les ha devuelto el golpe, creo.
+No es lo ideal. Nada ideal.
+Se van a quedar con mal sabor de boca.
+Un error pequeño, pero cuesta.
+Aquí les falta agarre.
+Esta es la parte difícil del tramo.
+Hoy no terminan de entenderse con el coche.
+
+## colour_finish | colour | normal
+De esta pasada van a aprender mucho, Tristán.
+Una llegada buena y limpia. Eso es lo que cuenta.
+Creo que estarán bastante contentos.
+Hay más, pero es un resultado sólido.
+Es un tiempo sobre el que construir.
+Un esfuerzo respetable en un tramo duro.
+Cada llegada aquí es una pequeña victoria.
+Lo han mantenido en la carretera. Bien hecho.
+Eso les viene bastante bien.
+Una pasada limpia de principio a fin.
+Seguro que quieren otro intento.
+No espectacular, pero muy regular.
+Una pasada llena de buenas decisiones.
+Yo estaría contenta con eso, la verdad.
+Lo han llevado a meta. Eso es el rally.
+
+## colour_fastest | colour | high
+Tristán, qué pasada tan maravillosa.
+Eso va a costar batirlo.
+Ahí ha encajado todo.
+Una clase magistral, de principio a fin.
+Creo que nunca he visto este tramo mejor conducido.
+La mejor pasada del día, y merecida.
+Acordaos de esta, todos.
+Eso pasa cuando todo encaja.
+Simplemente brillante, Tristán.
+Casi me quedo sin palabras. Casi.
+Hoy han subido el listón.
+Qué tiempo. Qué manera de conducir.
+
+## colour_stop | colour | normal
+Vaya. Ahí no querían estar.
+Esperemos que no sea nada grave.
+Es el lado cruel de este deporte, Tristán.
+Solo puedo imaginar lo que se están diciendo ahí dentro.
+Cada segundo parado es un segundo perdido.
+Algo no va bien ahí.
+Venga, arrancadlo otra vez.
+Eso les va a costar caro.
+Estarán revisándolo todo ahora mismo.
+El rally puede ser muy cruel.
+Ojalá sea solo un calado.
+Da pena verlo.
+
+## colour_impact | colour | normal
+Eso le habrá hecho daño al coche, Tristán.
+Espero que la suspensión haya sobrevivido.
+Un buen golpe. A ver si sigue yendo recto.
+Eso ha sonado caro.
+Lo he notado a través de la pantalla.
+Ahora estarán atentos a ruidos raros.
+Ha llegado mucha fuerza a esa rueda.
+El talud no se iba a apartar.
+Ay. Pobre coche.
+Eso va a la lista de los mecánicos.
+
+## colour_moment | colour | high
+Eso ha estado a punto de salir mal, Tristán.
+Tendrán las pulsaciones por las nubes.
+Qué salvada. Brillante.
+De verdad pensaba que se acababa ahí.
+Ahí la experiencia ha salvado el día.
+¡Qué reflejos!
+Estos momentos son los que hacen especial el rally.
+De eso se hablará esta noche.
+Puro instinto.
+Agarraos a la silla, todos.
+
+## colour_reset | colour | normal
+De vuelta a la carretera, que es lo principal.
+Han perdido tiempo, pero siguen.
+Eso le ha pasado a todo piloto de rally, Tristán.
+Ahora toca calmarse y reconstruir el ritmo.
+No ha terminado. Ni mucho menos.
+Una pequeña excursión, pero están de vuelta.
+Les temblarán las manos un par de curvas.
+Recuperarse también es una habilidad.
+
+## colour_launch | colour | normal
+Fuera de la línea casi sin patinar.
+Esa salida está muy ensayada.
+Buen tiempo de reacción.
+Las primeras curvas nos van a decir mucho.
+Una salida con confianza, Tristán.
+Está claro que no es la primera vez.
+Muy tranquilos al salir.
+
+## colour_jump | colour | normal
+Buen aterrizaje, Tristán.
+Ese es grande para cogerlo a fondo.
+El coche ha aterrizado bien equilibrado.
+Valientes por arriba.
+Un buen salto es un aterrizaje silencioso.
+Lo han mantenido recto en el aire.
+Ahí la suspensión se ha ganado el sueldo.
+Altura perfecta, aterrizaje perfecto.
+
+## colour_studio | colour | normal
+Mira los tiempos, Tristán. Qué apretado en medio.
+Lo alto de la tabla no cambia desde hace rato.
+Los sectores cuentan hoy una historia fascinante.
+Ya hay pasadas muy valientes en la tabla.
+Hay algunos nombres arriba que no esperaba.
+Creo que esta noche la tabla será muy distinta.
+Las diferencias arriba son mínimas.
+Hay mucha regularidad en el top diez.
+El segundo sector parece ser el que decide.
+A los líderes los separan márgenes mínimos.
+Hay tiempo de sobra para que alguien se ponga primero.
+Un gran día de rally hasta ahora.
+El grupo de en medio va muy apretado hoy.
+Me encanta lo abierta que está la tabla.
+Cada pasada lo cambia todo.
+
+## colour_intro | colour | normal
+Este tramo hace muchas preguntas, Tristán.
+Una carretera preciosa, pero muerde.
+Es un tramo donde el ritmo lo es todo.
+Hoy es una prueba de verdad para los pilotos.
+Rápido, estrecho y lleno de sorpresas.
+Siempre me ha encantado este tramo. Y me ha dado miedo.
+Aquí hace falta un corazón valiente.
+Muchos cambios de rasante, mucha confianza.
+El firme irá cambiando a lo largo del día.
+Un tramo clásico.
+Hoy premiará a los pilotos finos.
+No es un tramo para cobardes.
+
+## intro_followup | colour | normal
+Va a ser un gran día de rally, Tristán.
+Llevo toda la semana esperando este.
+Hoy hay muchos pilotos valientes en la lista.
+Las condiciones pintan interesantes.
+Ojalá veamos pasadas limpias y tiempos rápidos.
+Creo que hoy veremos alguna sorpresa.
+Pónganse cómodos. Este promete.
+Un gran día en la tabla, creo.
+Estoy lista, Tristán. Vamos allá.
+El café está hecho, las notas preparadas. Vamos allá.
+
+## ask_chat | lead | normal
+Ximena, ¿qué se le pasa ahora mismo por la cabeza al piloto?
+Ximena, ¿dónde tendrías cuidado en este tramo?
+Ximena, ¿qué hace falta aquí para una pasada perfecta?
+Ximena, ¿qué es lo más difícil de esta carretera?
+¿Me explicas esta parte, Ximena?
+Ximena, ¿es un tramo para valientes o para listos?
+Ximena, ¿qué le cambiarías al coche para esto?
+Ximena, ¿cuánto importa aquí el copiloto?
+Ximena, ¿qué hacen distinto los rápidos?
+Ximena, ¿cuál es la curva que más importa?
+Ximena, ¿cómo se mantiene la calma en un tramo así?
+¿Qué deberíamos mirar ahora, Ximena?
+
+## ask_moment | lead | high
+Ximena, ¿cómo lo han salvado?
+Ximena, ¿ha sido un error?
+Ximena, ¿qué lo ha provocado?
+Ximena, ¿has visto qué ha pasado?
+Ximena, ¿cómo de grave ha sido?
+Ximena, ¿podían haberlo evitado?
+Ximena, ¿qué demonios ha sido eso?
+Ximena, ¿cuánto tiempo les ha costado?
+
+## ask_finish | lead | high
+Ximena, ¿cómo lo resumirías?
+Ximena, ¿dónde han perdido tiempo?
+Ximena, ¿dónde han ganado más?
+Ximena, ¿te ha impresionado?
+Ximena, ¿pueden hacerlo mejor?
+
+## ask_car | lead | normal
+Ximena, ¿qué tiene de especial este coche?
+Ximena, ¿es difícil de conducir este coche?
+Ximena, ¿cuál es la historia de este?
+Ximena, ¿te llevarías este coche a este tramo?
+
+## ask_studio | lead | normal
+Ximena, ¿qué te dicen los números?
+Ximena, ¿quién se ve fuerte en la tabla?
+Ximena, ¿alguien puede batir el mejor tiempo?
+Ximena, ¿dónde se gana y se pierde el tiempo?
+
+## ack_colour | lead | normal
+Muy bien dicho, Ximena.
+Eso tiene todo el sentido, Ximena.
+Exacto, como siempre.
+Esto ya lo has hecho antes, ¿eh, Ximena?
+No podría haberlo dicho mejor.
+Ximena, eres una enciclopedia del rally con patas.
+Muy cierto.
+Lo estoy apuntando.
+¡Por eso te tenemos aquí, Ximena!
+Bien dicho.
+Cada vez que hablas aprendo algo, Ximena.
+
+## ack_funny | lead | normal
+¡Ja! ¡Genial, Ximena!
+¡Ja, ja! ¡Para!
+¡Ximena! ¡Me matas!
+¡Ja! ¡Eso va a una taza!
+Ay, qué buena. ¡Ja!
+¡Ja, ja, ja! ¡Ximena en estado puro!
+
+## colour_ask | colour | normal
+Tristán, ¿crees que pueden aguantar esto?
+Tristán, ¿qué te dice el instinto?
+Tristán, ¿top cinco o no?
+Tristán, ¿están siendo demasiado valientes?
+Tristán, ¿tú irías así de rápido?
+Tristán, ¿cómo crees que acaba esta?
+
+## lead_answer | lead | normal
+¡Te lo digo en la meta, Ximena!
+¡El corazón dice que sí, la cabeza dice que esperemos!
+¡Está demasiado igualado, Ximena!
+¡Me encantaría decir que sí!
+¡No lo gafemos, Ximena!
+¡Pregúntame en dos minutos!
+¡Yo no digo nada, Ximena!
+¡Pronto lo sabremos!
+
+## cut_in | lead | high
+¡Perdona, Ximena, mira esto!
+¡Guárdate esa idea, Ximena!
+¡Ximena, rápido, mira!
+¡Espera, espera, Ximena!
+¡Ximena, tengo que cortarte!
+¡Ximena, está pasando algo!
+
+## pace_p1 | colour | high
+Eso es ritmo de ganador, Tristán.
+En camino al primer puesto.
+Ahora mismo, ritmo de líder.
+Eso les pondría primeros.
+Los más rápidos en pista ahora mismo.
+
+## pace_podium | colour | normal
+En camino al podio.
+Eso es ritmo de podio.
+Top tres a este ritmo.
+Hay podio a la vista, Tristán.
+En pista van en puestos de podio.
+
+## pace_top5 | colour | normal
+Ritmo de top cinco ahora mismo.
+Van hacia un top cinco.
+De momento, una pasada de top cinco.
+Quintos o mejor a este ritmo.
+
+## pace_top10 | colour | normal
+Ritmo de top diez.
+Van hacia el top diez.
+Dentro del top diez a este ritmo.
+De momento, una pasada de top diez.
+
+## pace_back | colour | calm
+Más atrás en la tabla a este ritmo.
+De momento no es una pasada rápida.
+Lejos de los mejores tiempos, por ahora.
+Más abajo en la clasificación a este ritmo.
+
+## funny_drive | lead | normal
+Ese piloto frena más tarde de lo que yo me despierto un lunes.
+¡Si yo condujera así para ir a la compra, me quitarían el carné de por vida!
+Los árboles aplauden. O es el viento.
+Ese copiloto se está ganando cada céntimo hoy.
+¡Ese coche tiene más ángulos que mis deberes de geometría!
+Creo que el coche se lo está pasando mejor que nadie.
+En algún sitio, un juego de neumáticos está llorando.
+¡Eso no es una trazada, es una obra de arte!
+Mi coche se desmontaría solo con ver esto.
+¡Ese bache casi los manda a la semana que viene!
+
+## colour_funny | colour | normal
+Una vez intenté derrapar así con un carrito del súper. Seguridad vino a hablar conmigo.
+Los pilotos de rally tienen dos velocidades: a fondo y la hora de comer.
+Las notas del copiloto a estas alturas probablemente solo dicen "socorro".
+Ese coche ha visto más árboles que un guarda forestal.
+Tristán conduce así. En los aparcamientos. Muy despacio.
+Creo que el coche es más valiente que el piloto.
+Al parecer, el hábitat natural de un coche de rally es la cuneta.
+Si esos neumáticos hablaran, pedirían vacaciones.
+Es la forma más cara de atravesar un bosque.
+No se han perdido. Es que la carretera se ha movido.
+
+## laugh_colour | colour | laugh
+Ja, ja, ja, ay, Tristán.
+¡Ja! Eres ridículo.
+¡Ja, ja, para!
+Ji, ji. Madre mía.
+¡Ja, ja, ja! ¡Qué malo!
+
+## laugh_lead | lead | laugh
+¡Ja, ja, ja! ¡Ay, Ximena!
+¡Ja! ¡Me encanta!
+¡Ja, ja, qué bueno!
+¡Jo, jo! ¡Qué buena!
+¡Ja, ja, ja! ¡Para ya!
+
+## welcome | lead | high
+¡Bienvenidos a ACR Daily! ¡Vamos de rally!
+¡Hola y bienvenidos! ¡El tramo está abierto!
+¡Bienvenidos todos! ¡Nos espera un gran día de rally!
+¡Bienvenidos a la retransmisión! ¡Es la hora de la daily!
+¡Bienvenidos a ACR Daily! ¡Pónganse cómodos!
+¡Hola a todos! ¡El tramo de hoy nos espera!
+¡Bienvenidos de nuevo a ACR Daily!
+¡Qué bien tenerles con nosotros! ¡Bienvenidos!
+¡Bienvenidos, aficionados al rally! ¡Empezamos!
+¡Bienvenidos! ¡Los cronos están listos!
+
+## welcome_named | lead | high
+¡Hola y bienvenidos a ACR Daily! Soy Tristán y, como siempre, me acompaña Ximena. ¡Empezamos!
+¡Bienvenidos todos! Aquí Tristán, a mi lado Ximena, ¡y tenemos un tramo estupendo para ustedes!
+¡Qué alegría verles! Soy Tristán, ella es Ximena, ¡y esto es ACR Daily!
+¡Bienvenidos al programa! Soy Tristán, junto a la maravillosa Ximena.
+¡Hola, aficionados al rally! Tristán y Ximena con ustedes en la daily de hoy.
+
+## intro_reply | colour | normal
+Gracias, Tristán. Encantada de estar aquí.
+Hola a todos. Menudo tramo tenemos hoy.
+Gracias, Tristán. Cuando quieras.
+Hola, Tristán. A ver si hoy vemos conducción valiente.
+Gracias, Tristán. Va a ser un buen día.
+
+## signoff | lead | normal
+Esto es todo desde la cabina por ahora. ¡Nos vemos en los tramos!
+¡Se nos acaba el tiempo! ¡Gracias por ver ACR Daily!
+Esto es todo por nuestra parte. ¡Conduzcan con cuidado!
+¡Gracias por acompañarnos! ¡Hasta la próxima!
+¡De parte de Ximena y mía, hasta pronto!
+
+## signoff_reply | colour | normal
+Adiós a todos. ¡Hasta la próxima!
+¡Hasta luego! ¡Mantenedlo en la carretera!
+¡Gracias por vernos! ¡Cuidaos!
+¡Hasta pronto, a todos!
+
+## studio_top | lead | normal
+¡Así está ahora mismo lo alto de la tabla!
+¡Veamos a los líderes!
+¡Lo más alto de la clasificación de hoy!
+¡Estos son los que mandan!
+¡Estos son los más rápidos de hoy!
+¡La clasificación tal y como está!
+
+## studio_lines | lead | normal
+¡Veamos las trazadas de los líderes!
+¡Así conducen los más rápidos la zona complicada!
+¡Las trazadas de los líderes por la parte más difícil!
+¡Mirad cómo cogen este tramo los mejores!
+
+## studio_sectors | lead | normal
+¡Vamos a desglosarlo por sectores!
+¡Aquí están los tiempos por sector!
+¿Dónde se hace el tiempo? ¡En los sectores!
+¡Sector a sector, esta es la historia!
+
+## studio_stage | lead | normal
+¡Echemos un vistazo al tramo de hoy!
+¡Este es el tramo que todos corren hoy!
+¡El recorrido de hoy!
+¡Conozcamos el tramo de hoy!

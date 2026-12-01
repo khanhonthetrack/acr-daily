@@ -1,0 +1,332 @@
+# Más charla: conversaciones largas en la cabina, lugares, tiempo, coches y bromas que vuelven.
+
+## scene first_rally | any
+L: Ximena, ¿te acuerdas del primer rally que viste?
+C: Bajo la lluvia, en un terraplén, con un bocadillo de queso.
+L: Suena fatal.
+C: Fue el mejor día de mi vida.
+L: ¿El bocadillo o el rally?
+C: Las dos cosas, Tristán. Las dos.
+
+## scene dream_stage | any
+C: Tristán, si pudieras correr cualquier tramo del mundo, ¿cuál sería?
+L: Uno con saltos. Muchos saltos.
+C: Entonces Finlandia.
+L: ¡Finlandia! Y luego sauna.
+C: Ya lo tenías pensado.
+L: Todos los días, Ximena.
+
+## scene co_driver_test | any
+C: Tristán, ¿tú valdrías de copiloto?
+L: ¡Sé leer!
+C: ¿A ciento cincuenta, en un bosque, boca abajo?
+L: Sé leer despacio.
+C: O sea, que no.
+
+## scene booth_snacks | any
+L: ¿Cuál es el mejor picoteo de la cabina, Ximena?
+C: Los picos de pan. No dejan migas en las notas.
+L: Yo soy de patatas fritas.
+C: Lo sé. Te oigo.
+L: ¡El crujido es parte del ambiente!
+
+## scene weather_forecast | any
+C: ¿Has mirado hoy el parte del tiempo, Tristán?
+L: He mirado por la ventana.
+C: Eso no es un parte.
+L: Es un parte muy local.
+C: Es una ventana, Tristán.
+
+## scene rally_school | any
+L: Ximena, ¿has ido alguna vez a una escuela de pilotaje de rally?
+C: Una vez. Trompo en la primera curva.
+L: ¿Y luego?
+C: Luego trompo en la segunda también.
+L: ¡Por lo menos eres constante!
+C: Eso dijo el instructor.
+
+## scene fan_mail | any
+L: Nos ha llegado un mensaje de un espectador, Ximena.
+C: Ay, qué majo. ¿Qué dice?
+L: Más Ximena, menos Tristán.
+C: Me cae bien este espectador.
+L: Creo que era mi madre.
+
+## scene morning_routine | any
+L: ¿Cuál es tu rutina antes del programa, Ximena?
+C: Té, notas, más té.
+L: La mía es café, café y café.
+C: Eso explica muchas cosas.
+
+## scene which_era | any
+C: Si pudieras volver a cualquier época del rally, Tristán, ¿cuál?
+L: El Grupo B. Sin dudarlo.
+C: Los monstruos.
+L: ¡El ruido! ¡Las llamas! ¡La locura!
+C: Te habrías muerto de miedo.
+L: De miedo y de felicidad.
+
+## scene gravel_or_tarmac | any
+C: ¿Tierra o asfalto, Tristán?
+L: ¡Tierra! ¡Tanto derrapar!
+C: Para mí, asfalto. Precisión. Limpieza.
+L: Eres muy sensata.
+C: Alguien tiene que serlo.
+
+## scene the_sound | any
+C: ¿Cuál es tu sonido favorito del rally, Tristán?
+L: El antilag. Ese pum-pum-pum.
+C: El mío, las piedras golpeando los bajos.
+L: ¡Es el sonido del dinero yéndose!
+C: Es el sonido de un tramo de verdad.
+
+## scene car_names | any
+L: Ximena, ¿qué nombre le pondrías a tu coche de rally?
+C: Galleta.
+L: ¿Galleta?
+C: Porque se rompe bajo presión.
+L: ¡No es un nombre muy seguro de sí mismo!
+C: Pero es sincero.
+
+## scene best_advice | any
+C: ¿El mejor consejo que me han dado, Tristán? Entra despacio, sal rápido.
+L: ¿Es sobre las curvas?
+C: Es sobre todo.
+L: ¿Hasta sobre la comida?
+C: Sobre todo sobre la comida.
+
+## scene crowd_love | any
+C: Me encanta el público del rally, Tristán.
+L: ¡El mejor que hay!
+C: Horas bajo la lluvia por unos segundos de coche.
+L: ¡Y mañana volverían!
+C: Eso es amor.
+
+## scene learn_from_crash | any
+C: Tristán, ¿qué se aprende de una salida de pista?
+L: ¿A no salirse?
+C: A ser sincero sobre por qué ha pasado.
+L: Normalmente la culpa es del árbol.
+C: La culpa nunca es del árbol.
+
+## scene the_best_drivers | any
+C: Los mejores pilotos tienen una cosa en común, Tristán.
+L: ¿Talento?
+C: Paciencia. Esperan el momento justo para atacar.
+L: Yo no soy muy paciente.
+C: Ya me había dado cuenta.
+
+## scene cold_feet | any
+L: Se me están congelando los pies, Ximena.
+C: Llevas zapatillas en diciembre, Tristán.
+L: Son mis zapatillas de la suerte.
+C: De la suerte y heladas.
+
+## scene rally_movie | any
+C: Si hicieran una película sobre nosotros, Tristán, ¿quién te interpretaría?
+L: Alguien alto y guapo.
+C: Yo creo que un perro de dibujos animados.
+L: ¡Ximena!
+C: Un perro de dibujos muy entusiasta.
+
+## scene the_finish_line_lie | any
+C: Todos los pilotos dicen lo mismo en la meta.
+L: ¿El qué?
+C: "Todavía hay tiempo que sacar."
+L: ¿Y lo hay?
+C: Siempre.
+
+## scene keep_calm | any
+C: ¿De dónde sacas tanta energía, Tristán?
+L: ¡El rally! ¡Es pura electricidad!
+C: Y seis cafés.
+L: Los cafés ayudan.
+
+## scene the_perfect_day | any
+C: ¿Cómo es el día de rally perfecto, Tristán?
+L: Tiempos apretados, saltos grandes, nadie se hace daño.
+C: Qué respuesta tan bonita.
+L: Y un bocadillo.
+C: Lo has estropeado.
+
+## scene teaching_davis | any
+C: Tristán, ¿qué es una horquilla?
+L: ¡Una curva muy cerrada! ¡Esa me la sé!
+C: ¿Y un cambio de rasante?
+L: Lo alto de una colina, donde esperas que siga habiendo carretera.
+C: Vas mejorando.
+
+## scene sweden_cold | sweden
+L: ¡Suecia, Ximena! ¿Cuánto frío hace allí?
+C: Tanto que la nieve cruje.
+L: ¿Nieve que cruje?
+C: Nieve muy fría. Perfecta para los neumáticos de clavos.
+
+## scene welsh_rain | wales
+L: Gales, Ximena. ¿Llueve?
+C: Es Gales, Tristán. Siempre está a punto de llover.
+L: Bueno para la hierba.
+C: Malo para el agarre.
+
+## scene monte_tradition | montecarlo
+L: ¡Montecarlo, Ximena! ¡El rally más antiguo de todos!
+C: Más de cien años, Tristán.
+L: ¡Y sigue dando miedo!
+C: Y sigue siendo el que todos los pilotos quieren ganar.
+
+## scene greek_heat | greece
+L: Grecia, Ximena. ¡Calor, piedras y polvo!
+C: El más duro para los coches.
+L: ¿Por qué?
+C: Piedras por todas partes. Se comen los neumáticos para desayunar.
+
+## scene london_streets | london
+L: ¡Un rally por Londres, Ximena! ¿Te lo puedes creer?
+C: Nunca lo habría creído.
+L: ¡Pasando por el Big Ben!
+C: Cuidado con los bolardos.
+
+## scene portugal_fans | portugal
+L: ¡La afición portuguesa es increíble, Ximena!
+C: Se ponen justo al borde de la carretera.
+L: ¡A veces demasiado cerca!
+C: Muchísimo más cerca de lo debido. Pero qué pasión.
+
+## scene kenya_wild | kenya
+C: El Safari Rally, Tristán. Una aventura de verdad.
+L: ¡Cebras en el tramo!
+C: Y el fesh-fesh. Polvo fino como la harina.
+L: ¡Rally de repostería!
+
+## scene foggy_morning | fog
+L: Mucha niebla hoy, Ximena.
+C: Ahora la voz del copiloto lo es todo.
+L: ¡Conducir a ciegas!
+C: Conducir a base de confianza.
+
+## scene snow_falling | snow
+L: ¡Está nevando en el tramo, Ximena!
+C: Precioso, y muy resbaladizo.
+L: ¡Como una postal de Navidad!
+C: Una postal de Navidad con neumáticos de clavos.
+
+## scene night_lights | night
+L: ¡Faros encendidos, Ximena!
+C: Un coche de rally de noche es una preciosidad.
+L: ¡Como una estrella fugaz en el bosque!
+C: Una estrella fugaz muy ruidosa.
+
+## scene groupb_talk | groupb
+L: ¡Un Grupo B, Ximena!
+C: Los coches más salvajes que ha visto el rally.
+L: ¿Cuántos caballos?
+C: Muchos más de lo razonable.
+L: ¡Como a mí me gusta!
+
+## scene shake_it_off | crash
+L: ¡Olvidadlo, olvidadlo!
+C: Del dicho al hecho hay mucho trecho, Tristán.
+L: ¿Tú qué harías?
+C: Respirar, aflojar una o dos curvas y luego volver a atacar.
+
+## scene split_analysis | car
+L: Ximena, ¿dónde ganan tiempo?
+C: En las curvas rápidas. Apenas levantan el pie.
+L: ¿Y dónde lo pierden?
+C: En las horquillas. Un poco demasiado freno de mano.
+L: ¡Lo ves todo!
+
+## scene crest_trust | car
+C: Ese cambio de rasante esconde una derecha, Tristán.
+L: ¿Cómo lo saben?
+C: Por las notas. "Rasante, derecha cuatro, no cortar."
+L: ¡Y no han cortado!
+C: Han hecho caso.
+
+## scene momentum_matters | car
+C: En esta carretera, la inercia lo es todo, Tristán.
+L: ¡No hay que perder velocidad!
+C: Nunca dejar que el coche se pare. Llevarlo siempre lanzado.
+L: ¡Como una bola de nieve cuesta abajo!
+C: Una bola de nieve muy cara.
+
+## scene the_last_corner | car
+L: ¿Cómo es la última curva, Ximena?
+C: Engañosa. Parece fácil y se cierra.
+L: ¡Una trampa!
+C: Una trampa muy famosa.
+
+## scene coffee_count | any
+L: Ximena, adivina cuántos cafés llevo hoy.
+C: Cuatro.
+L: ¡Cinco!
+C: He sido amable.
+
+## scene lucky_socks | any
+C: ¿Son esos tus calcetines de la suerte, Tristán?
+L: ¿Cómo lo sabes?
+C: Llevan cochecitos de rally.
+L: ¡Dan suerte!
+C: Llaman la atención.
+
+## scene the_notebook | any
+C: Tristán, ¿has visto mi libreta?
+L: ¿La de la mancha de café?
+C: Esta mañana no tenía ninguna mancha de café.
+L: Entonces no la he visto.
+
+## scene new_word | any
+C: Hoy he aprendido una palabra nueva de rally, Tristán.
+L: ¿Cuál?
+C: "Yump". Salto y bache a la vez.
+L: ¡Yump! ¡Me encanta!
+C: Sabía que te iba a gustar.
+
+## scene the_trophy | any
+L: ¿La cabina debería tener un trofeo, Ximena?
+C: ¿Para qué?
+L: ¡Para el mejor comentario del día!
+C: Aquí solo estamos nosotros.
+L: ¡Entonces ganamos todos los días!
+
+# ---- bromas que vuelven
+## scene davis_trainers | any | after cold_feet
+C: ¿Sigues con las zapatillas de la suerte, Tristán?
+L: Siguen dando suerte, siguen heladas.
+C: Los calcetines térmicos están en camino.
+L: Eres una heroína, Ximena.
+
+## scene biscuit_car | any | after car_names
+L: ¿Qué tal está Galleta, Ximena?
+C: Sigue rompiéndose bajo presión.
+L: Como todos.
+
+## scene cartoon_dog | any | after rally_movie
+L: He practicado mi voz de perro de dibujos, Ximena.
+C: Por favor, no.
+L: ¡Guau! ¡A fondo!
+C: Me arrepiento de todo.
+
+## scene socks_again | any | after lucky_socks
+L: Calcetines de la suerte nuevos hoy, Ximena.
+C: ¿Otra vez cochecitos?
+L: ¡Cochecitos saltando!
+C: Te has superado.
+
+## scene notebook_found | any | after the_notebook
+C: He encontrado mi libreta, Tristán.
+L: ¿Dónde estaba?
+C: Debajo de tu bocadillo.
+L: Ah. Eso explica la mancha.
+
+## scene yump_again | any | after new_word
+L: ¿Eso ha sido un yump, Ximena?
+C: Un yump de los buenos, Tristán.
+L: ¡Yump!
+C: Ahora vas a estar diciéndolo todo el día, ¿verdad?
+
+## scene trophy_again | any | after the_trophy
+C: ¿Hemos vuelto a ganar el trofeo de la cabina hoy, Tristán?
+L: ¡Por unanimidad!
+C: Votábamos dos.
+L: ¡Dos de dos!

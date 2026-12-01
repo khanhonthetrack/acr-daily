@@ -1,0 +1,339 @@
+# More of the stages, the cars, the weather, the chat and the calls.
+
+## stage_turini | colour | normal
+The Turini has hosted the Monte Carlo Rally for decades.
+Snow at the top, dry at the bottom: the Turini loves to surprise.
+Every hairpin on the Turini has a story.
+
+## stage_sisteron | colour | normal
+Sisteron's roads open up, and the speed climbs fast.
+A citadel watches over Sisteron, and over the drivers too.
+
+## stage_munster | colour | normal
+Munster's roads run through vineyards and forests in a few kilometres.
+The cheese is famous here. The corners should be too.
+
+## stage_saverne | colour | normal
+Saverne punishes anyone who cuts too much. The ditches are deep.
+A stage that rewards precision over bravery.
+
+## stage_elatia | colour | normal
+Elatia's rocks are as old as the mountains. And as hard.
+On Elatia, the car that finishes is often the winner.
+
+## stage_loutraki | colour | normal
+The heat rises off the road at Loutraki. The tyres feel every degree.
+Loutraki looks gentle from far away. Up close, it's anything but.
+
+## stage_hafren_n | colour | normal
+Hafren's crests come thick and fast. The notes have to be perfect.
+The Welsh forests at their best, right here.
+
+## stage_hafren_s | colour | normal
+Hafren South flows like a river. Fast and smooth, if you get it right.
+A long, demanding stage through the heart of the forest.
+
+## stage_vargasen | colour | normal
+The snow here is packed hard. Studded tyres bite beautifully.
+Vargåsen is a high-speed stage on ice. Nerves of steel needed.
+
+## stage_fredriksberg | colour | normal
+Fredriksberg's crests on snow are some of the scariest jumps in rally.
+The forest is dense, and the road is narrow. Commitment everywhere.
+
+## stage_london | colour | high
+Westminster has never heard anything quite like this.
+The Thames, the Parliament, and a rally car sliding past. Only in ACR.
+
+## stage_lousa | colour | normal
+Lousã's mountains have seen the greatest rally drivers in history.
+The fans here know every corner by heart.
+
+## stage_thierache | colour | normal
+In the Thiérache, the hedges hide the corners until the last moment.
+Quiet farmland, until the rally comes through.
+
+## stage_erables | colour | normal
+A little road with a big personality.
+The maples line the road like spectators.
+
+## stage_chile | colour | normal
+Chile's gravel is fast and loose. The cars float across it.
+Huge speed through the pine forests here.
+
+## stage_catalunya | colour | normal
+Catalan tarmac is smooth, but the corners come quickly.
+A stage for the precise drivers.
+
+## stage_corsica | colour | normal
+Corsica never gives you a straight long enough to relax.
+Hairpin, hairpin, hairpin. Then another hairpin.
+
+## stage_greece_wrc | colour | normal
+The rocks here can end a rally in an instant.
+Survival first, speed second, on this Greek gravel.
+
+## stage_kenya | colour | normal
+The wide plains of Kenya look easy. They hide holes and rocks.
+A stage where the car must be built to last.
+
+## stage_mexico | colour | normal
+High in the hills, the roads twist and climb.
+The engine gasps for air up here.
+
+## stage_panzerplatte | colour | normal
+Concrete slabs with joints that shake the car to pieces.
+One of the most feared stages in the sport.
+
+## stage_arganil | colour | normal
+Arganil's gravel is legendary. Fast, flowing, and dusty.
+The crowds at Arganil are part of the legend.
+
+## stage_umea | colour | normal
+Umeå's snow is deep and the days are short.
+Northern lights, northern roads, northern speed.
+
+## wx_clear | colour | normal
+Sunshine and dry roads. No excuses today.
+A perfect day for a fast time.
+The kind of weather drivers dream of.
+
+## wx_cloud | colour | normal
+Grey skies, but the road's still dry.
+Overcast and cool. The tyres will like that.
+Clouds overhead. Let's hope they stay dry.
+
+## wx_fog | colour | normal
+Fog in the trees. The notes are everything now.
+The visibility's poor. Trust and bravery.
+A misty stage today. Spooky and slippery.
+
+## wx_lightrain | colour | normal
+A light drizzle. Just enough to keep everyone guessing.
+Damp roads, and grip that comes and goes.
+
+## wx_rain | colour | normal
+Heavy rain. A real test of nerve.
+Water everywhere. Smooth inputs only.
+The rain is coming down hard. Careful now.
+
+## wx_storm | colour | high
+A storm over the stage. This is survival.
+Thunder and rain. Finishing is a victory today.
+
+## wx_lightsnow | colour | normal
+A dusting of snow. Pretty, and treacherous.
+Light snow falling. The road's getting whiter.
+
+## wx_snow | colour | normal
+Snow everywhere. Winter rallying at its best.
+Deep snow on the road. Keep it in the tracks.
+
+## wx_blizzard | colour | high
+A blizzard! Visibility is almost zero.
+This is madness. Wonderful madness.
+
+## tod_morning | colour | normal
+Early start today. Cold tyres, cold hands.
+Morning light, long shadows across the road.
+
+## tod_midday | colour | normal
+Midday sun, high in the sky.
+The middle of the day. Bright and clear.
+
+## tod_afternoon | colour | normal
+Afternoon on the stage. The road's been warming up all day.
+The sun's dropping. Watch the shadows.
+
+## tod_evening | colour | normal
+Evening falling. The light is fading.
+The headlights come on as the evening sets in.
+
+## tod_dusk | colour | normal
+Dusk. The hardest light to drive in.
+The sun's almost gone. The trees grow darker.
+
+## tod_night | colour | normal
+Night stage. Just the lights and the road.
+Driving in the dark. Pure trust in the notes.
+
+## surf_gravel | colour | normal
+Gravel today. Loose, sliding, spectacular.
+On gravel, the car is always moving under you.
+Stones flying everywhere. Proper gravel rallying.
+
+## surf_tarmac | colour | normal
+Tarmac today. Grip, precision, and speed.
+On tarmac, every centimetre counts.
+Fast and smooth. A tarmac specialist's dream.
+
+## surf_snow | colour | normal
+Snow and ice today. Studs and courage.
+On snow, patience is the fastest way.
+A winter wonderland, at a hundred and sixty kilometres an hour.
+
+## car_classic | colour | normal
+A classic car. Pure, raw, and beautiful.
+Old-school rally. No electronics to help.
+
+## car_groupb | colour | high
+A Group B monster. Hold on tight.
+The most powerful rally cars ever made.
+
+## car_groupa | colour | normal
+A Group A car. The nineties at their best.
+Boxy, tough, and fast.
+
+## car_wrc | colour | normal
+A World Rally Car. The top of the sport.
+Built for speed, built for everything.
+
+## car_rally2 | colour | normal
+A Rally2 car. Quick, balanced, and reliable.
+The backbone of rallying around the world.
+
+## car_rally4 | colour | normal
+A Rally4 car. Small, light, and great fun.
+Momentum is everything in a Rally4 car.
+
+## colour_fact | colour | normal
+A modern rally car can go from nought to a hundred in under three seconds on gravel.
+Rally drivers can lose up to two kilos in sweat on a long, hot stage.
+The co-driver often reads more than a hundred notes per minute on a fast stage.
+Rally stages are sometimes closed public roads, used by farmers the day before.
+Some of the oldest rallies in the world started over a hundred years ago.
+Studded snow tyres can have hundreds of tiny metal spikes each.
+A roll cage can make up a big part of a rally car's weight.
+The longest jumps in rally have gone over seventy metres.
+Pacenotes started as simple sketches. Now they're a language of their own.
+Rally cars have extra-tough underbody plates to survive rocks.
+A rally car's suspension can travel far more than a road car's.
+The first rallies were tests of endurance more than speed.
+Fans in some countries line the stages ten deep.
+Every rally team carries spare parts for almost the whole car.
+The handbrake in a rally car is hydraulic, built for tight hairpins.
+Rally drivers often walk the stage in their minds before they drive it.
+A good recce can take days for a long rally.
+Rally cars use sequential gearboxes for lightning-fast shifts.
+Anti-lag systems keep the turbo spinning, hence the bangs.
+In some rallies, the cars drive hundreds of kilometres between stages on normal roads.
+
+## colour_chat | colour | normal
+I always tell people: watch the exit of the corner, not the entry.
+The road surface tells you how many cars have been through.
+This is a stage where you have to be brave twice: going in, and staying in.
+Look for the lines in the gravel. That's where the fast cars go.
+Some drivers hate this stage. The fast ones love it.
+The car gets lighter as the fuel burns. They'll feel that by the end.
+You can tell when a driver trusts their notes. They don't lift.
+It's amazing how much they can see from that seat, and how little.
+I'd love to hear the intercom on this one.
+The fastest runs often look the calmest.
+It's all about the balance. Front and rear working together.
+Look at the dust. That tells you about the wind.
+This section is where the stage is won.
+I'm watching the hands again. Very calm.
+They're taking a slightly different line from the leaders here.
+There's a lot of grip in the shade, less in the sun.
+The surface here is like marbles.
+It takes years to learn to read a road like this.
+On this stage, the bravest line isn't always the quickest.
+The speed they carry through the fast corners is frightening.
+You need a car that turns in sharply here.
+The camber helps through this bit. Lean on it.
+The co-driver is earning their money right now.
+This is where the long hours of practice pay off.
+Notice how they never hesitate. Decision made, commit.
+A stage like this is a conversation between car and driver.
+They're using the throttle to steer. Beautiful technique.
+I think the car's working really well for them today.
+This is precision driving at its finest.
+Every corner here is a little puzzle.
+They look completely at home on this road.
+The middle of the stage is where concentration slips. Not today.
+The braking here needs a feather touch.
+Watch for the crest coming up. It hides a tightening corner.
+They've clearly done their homework on this stage.
+I like how they set up for the next corner early.
+The road narrows here. No room for error at all.
+That little slide out of the corner is perfectly judged.
+This section has caught out so many people today.
+The rhythm through here is what separates the best.
+
+## filler_drive | lead | normal
+Through the trees at incredible speed!
+The car's just floating over these bumps!
+Look at that commitment!
+Another corner, another slide!
+They're absolutely flying!
+Round the long left-hander!
+Hard on the brakes again!
+That was a nice line!
+Through the fast kink, flat out!
+Up the hill, engine roaring!
+The road snakes ahead of them!
+This is gripping stuff!
+Sideways through the dust!
+A short straight, and on the brakes!
+Lovely precision there!
+They're hugging every apex!
+The car's working so hard!
+That's a car on a mission!
+Off the camber and away!
+Big commitment over the crest!
+They're right on it now!
+Into the trees again!
+Look at that speed!
+No hesitation at all!
+Perfect through that chicane!
+The tail's out, and they're loving it!
+A brilliant change of direction!
+Pushing to the absolute limit!
+Downhill, and accelerating!
+What a run this is turning into!
+They're threading through the gaps!
+The car's dancing over the ruts!
+A clean, fast sequence!
+Through the junction, and gone!
+They're on the edge of the grip!
+Commitment, commitment, commitment!
+A stunning piece of driving!
+Fast, faster, fastest!
+They're attacking the next section!
+Not an inch to spare here!
+
+## waiting | lead | normal
+The stage is having a little rest.
+Nobody out there right now, but the board's still interesting.
+Quiet on the road for a moment.
+We're waiting for the next brave crew.
+A pause on the stage. The marshals are stretching their legs.
+The next car could start any minute.
+An empty stage. The calm between storms.
+We'll be right here when the next car goes.
+The road is waiting for its next challenger.
+Still quiet out there.
+
+## colour_studio | colour | normal
+The leaders have been very consistent today.
+A few big moments on the board, but the top is clean.
+Look at how close the top five are.
+Some surprising names in the top ten today.
+The time to beat is a very good one.
+There's still plenty of time to drive the daily.
+The board is getting crowded.
+I love seeing new names near the top.
+
+## start_line | lead | normal
+They're on the line, waiting for the signal!
+Engines warm, crew ready!
+A deep breath, and here we go!
+Lined up at the start, ready to attack!
+The marshal raises a hand!
+
+## switch_car | lead | normal
+Let's go to another crew out on the stage!
+Here's another car going well!
+Let's swap to this crew now!
+Another one on the move, let's join them!
+Let's check this car's progress!

@@ -1,0 +1,325 @@
+# Noch mehr Live-Gespräch zwischen den beiden: das Auto im Bild, der Rhythmus, Abflüge, das Studio. Florian (lead), Seraphina (colour).
+
+## scene reading_the_road | car
+L: Seraphina, was siehst du bei diesem Team?
+C: Sehr saubere Hände. Die kämpfen nicht mit dem Auto.
+L: Das ist immer ein gutes Zeichen.
+C: Die Schnellen sehen immer langsam aus, Florian.
+
+## scene notes_rhythm | car
+C: Hör dir diesen Rhythmus an, Florian.
+L: Vom Motor?
+C: Von allem. Bremse, Lenkung, Gas. Wie Musik.
+L: Rallye-Musik. Meine liebste.
+
+## scene inside_the_car | car
+L: Wie ist es gerade im Auto, Seraphina?
+C: Laut. Heiß. Und sehr, sehr viel zu tun.
+L: Und der Beifahrer?
+C: Liest schon die nächsten drei Kurven vor, während der Fahrer diese hier nimmt.
+
+## scene commitment_talk | car
+C: Über diese Kuppen sieht man den Mut.
+L: Vollgas, Seraphina?
+C: Vollgas, mit vollem Vertrauen in den Aufschrieb.
+L: Ich würde lupfen. Jedes Mal.
+
+## scene the_trees_again | car
+L: Die Bäume sind hier so nah, Seraphina.
+C: Zum Anfassen nah, Florian.
+L: Bitte nicht.
+C: Na ja, darum geht es ja.
+
+## scene braking_point | car
+C: Achte auf den Bremspunkt, Florian.
+L: Spät, später...
+C: Jetzt.
+L: Das war spät!
+C: Das war perfekt.
+
+## scene the_surface | car
+L: Wie hält der Belag, Seraphina?
+C: Er wird immer kaputter. Die Späteren haben weniger Grip.
+L: Die Ersten hatten es also leichter?
+C: Leichter. Auf dieser Prüfung ist nichts leicht.
+
+## scene smooth_operator | car
+C: Ich liebe, wie flüssig dieser Fahrer unterwegs ist.
+L: Null Drama.
+C: Null Drama und null verlorene Zeit.
+L: Flüssig ist schnell, wie man so sagt!
+C: Man sagt es, weil es stimmt.
+
+## scene the_engine_note | car
+L: Hörst du diesen Motor, Seraphina?
+C: Vor jedem Gangwechsel im Begrenzer.
+L: Ist das gut?
+C: Das ist mutig. Der Motor sieht das vielleicht anders.
+
+## scene gear_count | car
+L: Wie viele Gangwechsel auf so einer Prüfung, Seraphina?
+C: Hunderte. Vielleicht mehr.
+L: Mir tut die Hand schon beim Gedanken weh.
+C: Deine Hand hält den ganzen Tag eine Kaffeetasse, Florian.
+
+## scene hold_breath | car
+L: Ich halte die Luft an, Seraphina.
+C: Atme, Florian. Es läuft gut für sie.
+L: Ich atme im Ziel.
+C: Das ist lange ohne Luft.
+
+## scene the_dust_cloud | car
+C: Schau, wie viel Staub sie aufwirbeln.
+L: Wie Rauchzeichen!
+C: Heißt, die Straße ist trocken. Viel Grip darunter.
+L: Und viel Staub in den Brötchen der Zuschauer.
+
+## scene trusting_notes | car
+L: Glaubst du, sie vertrauen dem Aufschrieb hundertprozentig, Seraphina?
+C: Müssen sie. Bei dem Tempo sieht man nicht weit genug.
+L: Furchterregend.
+C: Das ist Rallye.
+
+## scene right_line | car
+C: Schau dir die Linie hier an, Florian.
+L: Weit beim Einlenken?
+C: Weit rein, Scheitelpunkt treffen und am Ausgang jeden Zentimeter nutzen.
+L: Du sagst das, als wäre es einfach.
+C: Sagen ist einfach.
+
+## scene compare_pace | car
+L: Ist das schneller als der Führende, Seraphina?
+C: Stellenweise. In den langsamen Kurven verlieren sie ein bisschen.
+L: Und in den schnellen?
+C: In den schnellen fliegen sie.
+
+## scene the_watchers | car
+C: Stell dir vor, du stehst an dieser Kurve, Florian.
+L: Mit einer Thermoskanne Tee!
+C: Und das Auto kommt quer auf dich zu.
+L: Ich würde den Tee fallen lassen.
+
+## scene suspension | car
+L: Das Auto springt überall herum, Seraphina!
+C: Das Fahrwerk arbeitet hart. Die Straße ist voller Löcher.
+L: Tut das weh?
+C: Frag den Beifahrer morgen früh.
+
+## scene good_momentum | car
+C: Sie haben jetzt Schwung, Florian.
+L: Das spürt man, oder?
+C: Jede Kurve ein bisschen besser als die davor.
+L: Bloß nicht aufhören!
+
+## scene so_close | car
+L: Wie knapp war das am Rand, Seraphina?
+C: Zentimeter.
+L: Zentimeter!
+C: Rallyefahrer messen in Zentimetern. Der Rest der Welt in Metern.
+
+## scene in_the_zone | car
+C: Dieser Fahrer ist voll im Tunnel, Florian.
+L: Woran erkennst du das?
+C: Kein Zögern. Kein Zweifel. Nur Fahren.
+L: Da wäre ich auch gern.
+C: Du bist im Kaffeetunnel.
+
+## scene left_foot | car
+C: Sie bremsen hier mit links. Schau auf die Bremslichter.
+L: Und bleiben dabei auf dem Gas?
+C: Beides gleichzeitig. Das stabilisiert das Auto.
+L: Meine Füße schaffen kaum ein Pedal.
+
+## scene co_driver_hero | car
+L: Applaus für die Beifahrer, Seraphina!
+C: Die stillen Helden der Rallye.
+L: Bei dem Tempo den Aufschrieb lesen!
+C: Und dabei nicht seekrank werden. Das ist die wahre Kunst.
+
+## scene sun_in_eyes | car
+C: Die Sonne steht hier tief zwischen den Bäumen, Florian.
+L: Das muss blenden.
+C: Dann vertraut man dem Aufschrieb noch mehr.
+L: Aufschrieb und Sonnenbrille.
+
+## scene halfway_chat | car
+L: Halbzeit, Seraphina. Was meinst du?
+C: Die zweite Hälfte ist tückischer.
+L: Es wird also schwerer?
+C: Es wird immer schwerer, Florian. Das ist die Regel.
+
+## scene the_noise | car
+L: Ist es laut da drin, Seraphina?
+C: Man hört sich selbst nicht denken.
+L: Wie reden die dann miteinander?
+C: Über die Gegensprechanlage. Und mit viel Geschrei.
+
+## scene speed_trap | car
+L: Wie schnell sind sie hier, Seraphina? Hundertfünfzig?
+C: Eher hundertsiebzig.
+L: Zwischen den Bäumen!
+C: Zwischen den Bäumen.
+
+## scene nervous_viewer | car
+C: Du wirkst nervös, Florian.
+L: Ich werde immer nervös, wenn sie so schnell fahren.
+C: Du sitzt nicht mal im Auto.
+L: Mein Herz schon!
+
+## scene careful_today | slow
+L: Heute fahren sie vorsichtig, Seraphina.
+C: Manchmal ist die Uhr nicht das Einzige, was zählt.
+L: Ankommen?
+C: Auf allen vier Rädern ankommen.
+
+## scene learning_stage | slow
+C: Ich glaube, sie lernen die Prüfung gerade kennen, Florian.
+L: Eine Trainingsfahrt?
+C: Eher eine schnelle Besichtigung. Nächstes Mal geht es schneller.
+L: Diese Geduld gefällt mir.
+
+## scene not_their_day | slow
+L: Vielleicht nicht ihr Tag?
+C: Es gibt Tage, da verstehen sich Auto und Straße einfach nicht.
+L: Wie ich und Montage.
+C: Genau wie du und Montage.
+
+## scene confidence_matters | slow
+C: Auf so einer Prüfung ist Selbstvertrauen alles.
+L: Und das fehlt heute?
+C: Noch. Es kommt Kurve für Kurve.
+L: Los, ihr schafft das!
+
+## scene the_long_game | slow
+L: Steckt da eine Strategie dahinter, Seraphina?
+C: Sauber ins Ziel ist mehr wert als ein Abflug.
+L: Hase und Igel!
+C: Bei Rallyes kommt meistens der Igel an, Florian.
+
+## scene everybody_starts | slow
+C: Jeder fängt irgendwo an, Florian.
+L: Auch die Schnellen?
+C: Die Schnellen haben langsamer angefangen als das hier, versprochen.
+L: Wie ermutigend!
+
+## scene on_a_flyer | fast
+L: Die sind richtig flott unterwegs, Seraphina!
+C: Schau auf die Zwischenzeiten. Alles grün.
+L: Halten sie das durch?
+C: Wenn sie ruhig bleiben. Ein großes Wenn.
+
+## scene new_benchmark | fast
+C: Das könnte die neue Bestmarke werden, Florian.
+L: Sag das nicht laut!
+C: Warum?
+L: Du verschreist es!
+
+## scene top_three_pace | fast
+L: Tempo fürs Podium, Seraphina?
+C: Mindestens. Vielleicht mehr.
+L: Vielleicht die Führung?
+C: Warten wir die nächste Zwischenzeit ab, bevor wir uns freuen.
+L: Zu spät, ich freue mich schon!
+
+## scene ice_cool | fast
+L: Die wirken so ruhig, Seraphina!
+C: Ruhige Hände, schnelles Auto.
+L: Ich würde schreien.
+C: Du schreist, Florian. Alle fünf Minuten.
+
+## scene the_leader_watching | fast
+C: Irgendwo schaut der Führende des Tages gerade zu.
+L: Und kaut Fingernägel?
+C: Wahrscheinlich. Das ist ein beängstigendes Tempo.
+L: Tut mir leid, Spitzenreiter!
+
+## scene risk_reward | fast
+L: Gehen sie Risiken ein, Seraphina?
+C: Kalkulierte.
+L: Was ist der Unterschied?
+C: Kalkulierte überlebt man.
+
+## scene cold_sweat | crash
+L: Das hat ihnen sicher den Angstschweiß auf die Stirn getrieben, Seraphina.
+C: Die Hände zittern bestimmt noch eine Weile.
+L: Meine zittern, und ich sitze im Sessel.
+C: Du hast deinen Kaffee verschüttet, Florian.
+
+## scene keep_going | crash
+L: Sie fahren weiter, Seraphina!
+C: Das ist Rallye-Geist. Niemals aufgeben.
+L: Auch mit schiefem Auto?
+C: Gerade mit schiefem Auto.
+
+## scene mechanics_tonight | crash
+C: Die Mechaniker haben heute Abend einiges zu tun.
+L: Pizza und Schraubenschlüssel!
+C: Und eine sehr lange Liste.
+L: Die mit "alles" anfängt.
+
+## scene lessons_learnt | crash
+L: Was lernen sie daraus, Seraphina?
+C: Dass diese Kurve zumacht. Das vergessen sie nie wieder.
+L: Kommt in den Aufschrieb?
+C: In Großbuchstaben.
+
+## scene could_happen | crash
+C: Das passiert den Besten, Florian.
+L: Auch dir?
+C: Gerade mir. Ich habe eine Sammlung.
+L: Wovon?
+C: Von verbeulten Stoßstangen.
+
+## scene time_lost_crash | crash
+L: Wie viel hat sie das gekostet, Seraphina?
+C: Zehn Sekunden, vielleicht fünfzehn.
+L: Ist ihr Tag damit gelaufen?
+C: Nicht, wenn die anderen auch ihre Momente haben.
+
+## scene studio_waiting | studio
+L: So still da draußen, Seraphina.
+C: Die Ruhe vor dem nächsten Lauf.
+L: Ich habe Entzugserscheinungen.
+C: Es sind zwei Minuten vergangen, Florian.
+
+## scene the_board_talk | studio
+C: Schau auf die Wertung, Florian. In der Mitte ist es extrem eng.
+L: Wie eng?
+C: Eine halbe Sekunde für fünf Plätze.
+L: Eine halbe Sekunde! Das ist eine Kurve!
+
+## scene who_next | studio
+L: Wer kommt wohl als Nächstes, Seraphina?
+C: Hoffentlich jemand Mutiges.
+L: Und Schnelles!
+C: Erst mutig. Das Tempo kommt dann.
+
+## scene studio_predictions | studio
+L: Eine Prognose für den Rest des Tages, Seraphina?
+C: Die Bestzeit hält nicht.
+L: Gewagt!
+C: Abends findet immer jemand ein paar Zehntel.
+
+## scene stage_secrets | studio
+C: Willst du das Geheimnis dieser Prüfung wissen, Florian?
+L: Raus damit!
+C: Der Mittelteil. Da gewinnt oder verliert man.
+L: Notiert. Nicht dass ich da fahren würde.
+
+## scene studio_maps | studio
+L: Schau dir die Karte dieser Prüfung an, Seraphina. So viele Kurven!
+C: Wie ein Teller Spaghetti.
+L: Jetzt habe ich Hunger.
+C: Natürlich.
+
+## scene studio_crowd | studio
+C: Den Zuschauern draußen muss kalt sein.
+L: Sie warten auf das nächste Auto!
+C: Ich hoffe, alle haben was Warmes zu trinken.
+L: Und Decken!
+
+## scene empty_stage_rest | studio
+L: Ich mag keine leere Prüfung, Seraphina.
+C: Sie ruht sich nur aus, Florian.
+L: Wofür?
+C: Für die nächste mutige Seele.

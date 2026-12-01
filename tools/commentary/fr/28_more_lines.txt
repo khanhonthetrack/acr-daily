@@ -1,0 +1,339 @@
+# Encore plus sur les spéciales, les voitures, la météo, la discussion et les annonces.
+
+## stage_turini | colour | normal
+Le Turini accueille le Rallye Monte-Carlo depuis des décennies.
+De la neige en haut, du sec en bas : le Turini adore surprendre.
+Chaque épingle du Turini a son histoire.
+
+## stage_sisteron | colour | normal
+Les routes de Sisteron s'ouvrent, et la vitesse grimpe vite.
+Une citadelle veille sur Sisteron, et sur les pilotes aussi.
+
+## stage_munster | colour | normal
+Les routes de Munster traversent vignes et forêts en quelques kilomètres.
+Le fromage est célèbre ici. Les virages devraient l'être aussi.
+
+## stage_saverne | colour | normal
+Saverne punit ceux qui coupent trop. Les fossés sont profonds.
+Une spéciale qui récompense la précision plus que le courage.
+
+## stage_elatia | colour | normal
+Les rochers d'Elatia sont aussi vieux que les montagnes. Et aussi durs.
+À Elatia, la voiture qui finit est souvent celle qui gagne.
+
+## stage_loutraki | colour | normal
+La chaleur monte de la route à Loutraki. Les pneus sentent chaque degré.
+De loin, Loutraki a l'air douce. De près, pas du tout.
+
+## stage_hafren_n | colour | normal
+Les bosses d'Hafren s'enchaînent sans répit. Les notes doivent être parfaites.
+Les forêts galloises sous leur meilleur jour, juste ici.
+
+## stage_hafren_s | colour | normal
+Hafren Sud coule comme une rivière. Rapide et fluide, si on s'y prend bien.
+Une longue spéciale exigeante au cœur de la forêt.
+
+## stage_vargasen | colour | normal
+La neige ici est bien tassée. Les clous mordent à merveille.
+Vargåsen, c'est une spéciale à haute vitesse sur la glace. Il faut des nerfs d'acier.
+
+## stage_fredriksberg | colour | normal
+Les bosses de Fredriksberg sur la neige sont parmi les sauts les plus effrayants du rallye.
+La forêt est dense, la route étroite. De l'engagement partout.
+
+## stage_london | colour | high
+Westminster n'a jamais rien entendu de pareil.
+La Tamise, le Parlement, et une voiture de rallye qui passe en glissade. Seulement dans ACR.
+
+## stage_lousa | colour | normal
+Les montagnes de Lousã ont vu passer les plus grands pilotes de l'histoire.
+Ici, les fans connaissent chaque virage par cœur.
+
+## stage_thierache | colour | normal
+En Thiérache, les haies cachent les virages jusqu'au dernier moment.
+Une campagne tranquille, jusqu'au passage du rallye.
+
+## stage_erables | colour | normal
+Une petite route avec une grande personnalité.
+Les érables bordent la route comme des spectateurs.
+
+## stage_chile | colour | normal
+La terre chilienne est rapide et meuble. Les voitures flottent dessus.
+Une vitesse énorme à travers les forêts de pins.
+
+## stage_catalunya | colour | normal
+L'asphalte catalan est lisse, mais les virages arrivent vite.
+Une spéciale pour les pilotes précis.
+
+## stage_corsica | colour | normal
+La Corse ne vous laisse jamais une ligne droite assez longue pour souffler.
+Épingle, épingle, épingle. Puis encore une épingle.
+
+## stage_greece_wrc | colour | normal
+Ici, les rochers peuvent mettre fin à un rallye en un instant.
+Sur cette terre grecque : d'abord survivre, ensuite aller vite.
+
+## stage_kenya | colour | normal
+Les grandes plaines du Kenya ont l'air faciles. Elles cachent trous et cailloux.
+Une spéciale où la voiture doit être construite pour durer.
+
+## stage_mexico | colour | normal
+Haut dans les collines, les routes serpentent et grimpent.
+Ici, le moteur manque d'air.
+
+## stage_panzerplatte | colour | normal
+Des dalles de béton avec des joints qui secouent la voiture à la démolir.
+L'une des spéciales les plus redoutées de ce sport.
+
+## stage_arganil | colour | normal
+La terre d'Arganil est légendaire. Rapide, fluide et poussiéreuse.
+La foule d'Arganil fait partie de la légende.
+
+## stage_umea | colour | normal
+À Umeå, la neige est profonde et les jours sont courts.
+Aurores boréales, routes du Nord, vitesse du Nord.
+
+## wx_clear | colour | normal
+Du soleil et des routes sèches. Pas d'excuses aujourd'hui.
+Une journée parfaite pour un temps rapide.
+Le temps dont rêvent les pilotes.
+
+## wx_cloud | colour | normal
+Ciel gris, mais la route est encore sèche.
+Couvert et frais. Les pneus vont aimer ça.
+Des nuages au-dessus de nous. Espérons qu'ils restent secs.
+
+## wx_fog | colour | normal
+Du brouillard dans les arbres. Les notes sont tout maintenant.
+Mauvaise visibilité. Confiance et courage.
+Une spéciale dans la brume aujourd'hui. Inquiétante et glissante.
+
+## wx_lightrain | colour | normal
+Une petite bruine. Juste assez pour que tout le monde hésite.
+Routes humides, et une adhérence qui va et vient.
+
+## wx_rain | colour | normal
+Forte pluie. Un vrai test pour les nerfs.
+De l'eau partout. Que des gestes doux.
+Il pleut très fort. Prudence maintenant.
+
+## wx_storm | colour | high
+Un orage sur la spéciale. C'est de la survie.
+Tonnerre et pluie. Finir, c'est déjà une victoire aujourd'hui.
+
+## wx_lightsnow | colour | normal
+Une fine couche de neige. Joli, et traître.
+Un peu de neige qui tombe. La route blanchit.
+
+## wx_snow | colour | normal
+De la neige partout. Le rallye d'hiver à son meilleur.
+Neige profonde sur la route. Restez dans les traces.
+
+## wx_blizzard | colour | high
+Un blizzard ! La visibilité est presque nulle.
+C'est de la folie. Une folie merveilleuse.
+
+## tod_morning | colour | normal
+Départ matinal aujourd'hui. Pneus froids, mains froides.
+Lumière du matin, longues ombres sur la route.
+
+## tod_midday | colour | normal
+Le soleil de midi, haut dans le ciel.
+Le milieu de la journée. Lumineux et clair.
+
+## tod_afternoon | colour | normal
+L'après-midi sur la spéciale. La route a chauffé toute la journée.
+Le soleil descend. Attention aux ombres.
+
+## tod_evening | colour | normal
+Le soir tombe. La lumière baisse.
+Les phares s'allument à l'approche du soir.
+
+## tod_dusk | colour | normal
+Le crépuscule. La lumière la plus difficile pour piloter.
+Le soleil a presque disparu. Les arbres s'assombrissent.
+
+## tod_night | colour | normal
+Spéciale de nuit. Juste les phares et la route.
+Piloter dans le noir. Une confiance totale dans les notes.
+
+## surf_gravel | colour | normal
+De la terre aujourd'hui. Meuble, glissante, spectaculaire.
+Sur la terre, la voiture bouge sans arrêt sous vous.
+Des cailloux qui volent partout. Du vrai rallye sur terre.
+
+## surf_tarmac | colour | normal
+De l'asphalte aujourd'hui. Adhérence, précision et vitesse.
+Sur l'asphalte, chaque centimètre compte.
+Rapide et fluide. Le rêve des spécialistes de l'asphalte.
+
+## surf_snow | colour | normal
+Neige et glace aujourd'hui. Des clous et du courage.
+Sur la neige, la patience est le chemin le plus rapide.
+Un paysage d'hiver féerique, à cent soixante kilomètres à l'heure.
+
+## car_classic | colour | normal
+Une voiture classique. Pure, brute et magnifique.
+Le rallye à l'ancienne. Aucune électronique pour aider.
+
+## car_groupb | colour | high
+Un monstre du Groupe B. Accrochez-vous.
+Les voitures de rallye les plus puissantes jamais construites.
+
+## car_groupa | colour | normal
+Une Groupe A. Les années quatre-vingt-dix à leur meilleur.
+Carrée, robuste et rapide.
+
+## car_wrc | colour | normal
+Une World Rally Car. Le sommet de ce sport.
+Construite pour la vitesse, construite pour tout.
+
+## car_rally2 | colour | normal
+Une Rally2. Rapide, équilibrée et fiable.
+La colonne vertébrale du rallye dans le monde entier.
+
+## car_rally4 | colour | normal
+Une Rally4. Petite, légère et très amusante.
+Dans une Rally4, l'élan, c'est tout.
+
+## colour_fact | colour | normal
+Une voiture de rallye moderne passe de zéro à cent en moins de trois secondes sur la terre.
+Les pilotes peuvent perdre jusqu'à deux kilos de sueur sur une longue spéciale chaude.
+Le copilote lit souvent plus de cent notes par minute sur une spéciale rapide.
+Les spéciales sont parfois des routes fermées, empruntées par des agriculteurs la veille.
+Certains des plus vieux rallyes du monde ont commencé il y a plus de cent ans.
+Les pneus neige à clous ont chacun des centaines de petites pointes en métal.
+L'arceau de sécurité représente une grosse partie du poids d'une voiture de rallye.
+Les plus longs sauts en rallye ont dépassé soixante-dix mètres.
+Les notes ont commencé comme de simples croquis. Aujourd'hui, c'est une langue à part entière.
+Les voitures de rallye ont des plaques de protection sous la caisse pour résister aux rochers.
+La suspension d'une voiture de rallye a beaucoup plus de débattement que celle d'une voiture de route.
+Les premiers rallyes étaient plus des épreuves d'endurance que de vitesse.
+Dans certains pays, les fans se massent sur dix rangs au bord des spéciales.
+Chaque équipe de rallye transporte des pièces de rechange pour presque toute la voiture.
+Le frein à main d'une voiture de rallye est hydraulique, conçu pour les épingles serrées.
+Les pilotes parcourent souvent la spéciale dans leur tête avant de la piloter.
+Une bonne reconnaissance peut prendre plusieurs jours sur un long rallye.
+Les voitures de rallye ont des boîtes séquentielles pour des passages de rapport éclair.
+L'anti-lag garde le turbo en rotation, d'où les détonations.
+Dans certains rallyes, les voitures roulent des centaines de kilomètres sur route ouverte entre les spéciales.
+
+## colour_chat | colour | normal
+Je le dis toujours : regardez la sortie du virage, pas l'entrée.
+Le revêtement vous dit combien de voitures sont déjà passées.
+Sur cette spéciale, il faut être courageux deux fois : en entrant, et en restant dedans.
+Regardez les traces dans la terre. C'est là que passent les rapides.
+Certains pilotes détestent cette spéciale. Les rapides l'adorent.
+La voiture s'allège à mesure que l'essence brûle. Ils le sentiront à la fin.
+On voit quand un pilote fait confiance à ses notes. Il ne lève pas le pied.
+C'est fou ce qu'on voit depuis ce siège, et ce qu'on ne voit pas.
+J'aimerais tellement entendre l'intercom sur celui-là.
+Les passages les plus rapides ont souvent l'air les plus calmes.
+Tout est une question d'équilibre. L'avant et l'arrière qui travaillent ensemble.
+Regardez la poussière. Elle vous renseigne sur le vent.
+C'est dans ce passage que la spéciale se gagne.
+Je regarde encore les mains. Très calmes.
+Ils prennent une trajectoire un peu différente des leaders ici.
+Il y a beaucoup d'adhérence à l'ombre, moins au soleil.
+Le revêtement ici, c'est comme des billes.
+Il faut des années pour apprendre à lire une route comme celle-ci.
+Sur cette spéciale, la trajectoire la plus courageuse n'est pas toujours la plus rapide.
+La vitesse qu'ils emmènent dans les virages rapides fait peur.
+Il faut une voiture qui tourne vivement ici.
+Le dévers aide dans ce passage. On s'appuie dessus.
+Le copilote mérite son salaire en ce moment.
+C'est ici que les longues heures d'entraînement paient.
+Regardez comme ils n'hésitent jamais. Décision prise, on s'engage.
+Une spéciale comme celle-ci, c'est une conversation entre la voiture et le pilote.
+Ils dirigent avec l'accélérateur. Une technique superbe.
+Je pense que la voiture marche vraiment bien pour eux aujourd'hui.
+C'est du pilotage de précision dans ce qu'il a de plus beau.
+Chaque virage ici est un petit casse-tête.
+Ils ont l'air complètement chez eux sur cette route.
+C'est au milieu de la spéciale que la concentration flanche. Pas aujourd'hui.
+Le freinage ici demande une touche toute légère.
+Attention à la bosse qui arrive. Elle cache un virage qui se referme.
+Ils ont clairement bien préparé cette spéciale.
+J'aime comme ils se placent tôt pour le virage suivant.
+La route se resserre ici. Aucune marge d'erreur.
+Cette petite glissade en sortie de virage est parfaitement dosée.
+Ce passage a piégé tellement de monde aujourd'hui.
+Le rythme ici, c'est ce qui sépare les meilleurs.
+
+## filler_drive | lead | normal
+À travers les arbres à une vitesse incroyable !
+La voiture flotte au-dessus de ces bosses !
+Regardez cet engagement !
+Encore un virage, encore une glissade !
+Ils volent littéralement !
+Dans le long gauche !
+Encore un gros freinage !
+C'était une belle trajectoire !
+Dans le petit coude rapide, à fond !
+Ça grimpe, le moteur rugit !
+La route serpente devant eux !
+C'est passionnant !
+En travers dans la poussière !
+Une petite ligne droite, et on freine !
+Quelle précision !
+Ils prennent chaque corde !
+La voiture travaille tellement !
+Cette voiture est en mission !
+Ils sortent du dévers et repartent !
+Gros engagement sur la bosse !
+Ils sont vraiment dedans maintenant !
+On replonge dans les arbres !
+Regardez cette vitesse !
+Aucune hésitation !
+Parfait dans cette chicane !
+L'arrière est sorti, et ils adorent ça !
+Un superbe changement de direction !
+Ils poussent jusqu'à la limite absolue !
+Ça descend, et ça accélère !
+Quel passage ça devient !
+Ils se faufilent dans les trous !
+La voiture danse sur les ornières !
+Une séquence propre et rapide !
+Le carrefour, et ils sont partis !
+Ils sont à la limite de l'adhérence !
+De l'engagement, de l'engagement, de l'engagement !
+Un pilotage époustouflant !
+Vite, plus vite, encore plus vite !
+Ils attaquent la section suivante !
+Pas un centimètre de marge ici !
+
+## waiting | lead | normal
+La spéciale fait une petite pause.
+Personne en piste pour l'instant, mais le classement reste intéressant.
+Calme sur la route pour un moment.
+On attend le prochain équipage courageux.
+Une pause sur la spéciale. Les commissaires se dégourdissent les jambes.
+La prochaine voiture peut partir d'une minute à l'autre.
+Une spéciale vide. Le calme entre deux tempêtes.
+On sera là quand la prochaine voiture s'élancera.
+La route attend son prochain challenger.
+Toujours calme là-bas.
+
+## colour_studio | colour | normal
+Les leaders ont été très réguliers aujourd'hui.
+Quelques grosses frayeurs au classement, mais le haut est propre.
+Regardez comme le top cinq est serré.
+Quelques noms surprenants dans le top dix aujourd'hui.
+Le temps à battre est un très bon temps.
+Il reste largement le temps de faire la daily.
+Le classement se remplit.
+J'adore voir de nouveaux noms près du sommet.
+
+## start_line | lead | normal
+Ils sont sur la ligne, ils attendent le signal !
+Moteurs chauds, équipage prêt !
+Une grande inspiration, et c'est parti !
+Alignés au départ, prêts à attaquer !
+Le commissaire lève la main !
+
+## switch_car | lead | normal
+Allons voir un autre équipage sur la spéciale !
+Voici une autre voiture qui marche bien !
+Passons à cet équipage maintenant !
+Un autre en mouvement, rejoignons-les !
+Voyons où en est cette voiture !

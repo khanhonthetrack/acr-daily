@@ -1,0 +1,307 @@
+# Os tempos ditos em voz alta ({TIME}: um tempo, {GAP}: uma diferença, {CLOCK}: a hora), os replays da TV, a repórter
+# na beira da especial e a enquete dos pilotos. Macério (lead), Thalita (colour).
+
+## finish_time | lead | high
+Eles param o cronômetro em {TIME}!
+{TIME}! Esse é o tempo deles!
+E o tempo é {TIME}!
+No cronômetro: {TIME}!
+Chegaram em {TIME}!
+{TIME} para essa dupla! Vamos ver onde isso coloca eles!
+Um tempo de {TIME}!
+O cronômetro marca {TIME}!
+{TIME} na tabela!
+Fecharam em {TIME}!
+Terminou, em {TIME}!
+{TIME}! Nada mal!
+Aí está o tempo: {TIME}!
+Cruzaram a linha em {TIME}!
+Tempo oficial: {TIME}!
+{TIME} numa especial dessas. Respeito!
+
+## colour_finish_time | colour | normal
+{TIME}. É um esforço sólido, Macério.
+{TIME}. Não é perfeito, mas é muito respeitável.
+Eles vão olhar esse {TIME} e pensar que dava para mais.
+{TIME} nessa especial. Eu assinaria embaixo.
+{TIME}. Limpo, mesmo sem ser espetacular.
+{TIME}. É a recompensa por ficar na estrada.
+{TIME}. Tem uns décimos aí que eles vão querer de volta.
+{TIME}, Macério. Eles vão ficar contentes com quase tudo.
+{TIME}. Um tempo com muita entrega.
+Então, {TIME}. Vamos ver quem bate.
+{TIME}. É assim que é uma passagem limpa.
+
+## split_time_up | lead | high
+{GAP} na frente do melhor nesse parcial!
+Eles estão {GAP} mais rápidos que todo mundo aqui!
+{GAP} à frente do melhor tempo!
+{GAP} de vantagem! Agora é sério!
+{GAP} abaixo do melhor parcial!
+{GAP} mais rápidos nesse ponto! Uau!
+Olha isso, {GAP} de folga!
+Parcial verde! {GAP} de vantagem!
+Eles acharam {GAP}! Inacreditável!
+{GAP} melhor que o líder aqui!
+{GAP} de vantagem, e não aliviam!
+Parcial roxo! {GAP} mais rápidos!
+
+## split_time_down | lead | normal
+{GAP} atrás no parcial.
+Eles estão {GAP} atrás do melhor aqui.
+{GAP} de atraso nesse ponto.
+{GAP} mais lentos no parcial.
+{GAP} atrás, mas ainda tem estrada.
+Eles perderam {GAP} até agora.
+{GAP} atrás. Vão ter que achar em algum lugar.
+No parcial, {GAP} de atraso.
+{GAP} mais lentos aqui. Não acabou.
+São {GAP} para recuperar.
+{GAP}. Muito para tirar.
+{GAP} atrás. Vai, acelera!
+
+## colour_split_up | colour | high
+{GAP} de vantagem, Macério. É um ritmo muito sério.
+{GAP} na frente. Eles levam muita velocidade.
+{GAP} encontrados. De onde vem isso?
+{GAP} de vantagem. Se segurarem, é uma nova referência.
+{GAP} no bolso. Agora não pode jogar fora.
+{GAP} mais rápidos. Cada curva perfeita até agora.
+{GAP}. É uma margem enorme numa especial dessas.
+{GAP} de vantagem. O líder não vai gostar de ver isso.
+{GAP}. É a entrega de que a gente falou.
+{GAP} de vantagem. Não vamos dar azar.
+
+## colour_split_down | colour | normal
+{GAP} atrás, Macério. Não é o fim do mundo.
+{GAP} atrás. Estão indo com cuidado, eu acho.
+{GAP}. Um errinho, talvez.
+{GAP} de atraso. A segunda metade combina mais com eles.
+{GAP}. Cautelosos demais na primeira parte.
+{GAP} atrás. Não é drama numa especial tão longa.
+{GAP} perdidos. Acho que eles frearam demais em umas curvas.
+{GAP}, Macério. Vão precisar de um final perfeito.
+{GAP} atrás. Ainda na briga.
+{GAP}. Muito para achar em poucos quilômetros.
+
+## leader_time | lead | normal
+O tempo a ser batido hoje: {TIME}!
+No topo da tabela: {TIME}!
+O melhor tempo até agora é {TIME}.
+{TIME}. Esse é o alvo!
+Todo mundo está correndo atrás de {TIME} hoje.
+A referência está em {TIME}.
+Para ganhar hoje, vai ter que bater {TIME}.
+A passagem mais rápida do dia: {TIME}.
+{TIME}. Alguém consegue ir mais rápido?
+{TIME} é o número que todo mundo está olhando.
+
+## colour_leader_time | colour | normal
+{TIME} no topo, Macério. É uma passagem muito rápida.
+O melhor tempo é {TIME}. Não sei se cai hoje.
+{TIME}. Um tempo sem nenhum erro.
+{TIME} é o alvo. Vai precisar de coragem para bater.
+{TIME}. Olho os setores: limpo em todo lugar.
+{TIME}, Macério. Vai ser difícil chegar perto.
+{TIME} na frente. Talvez tenha um décimo aí. Talvez.
+{TIME}. A referência para todo mundo hoje.
+
+## clock_now | lead | normal
+São {CLOCK} aqui na cabine, e a gente continua!
+{CLOCK} no meu relógio, e ainda tem muito rali!
+Para quem está chegando agora: são {CLOCK} e estamos ao vivo no ACR Daily!
+São {CLOCK}. Quarto café, Thalita?
+{CLOCK} aqui, e a especial continua aberta!
+São {CLOCK}. O tempo voa vendo rali!
+São {CLOCK}, e a ação continua!
+{CLOCK} na cabine. Mais alguém com fome?
+São {CLOCK}, pessoal. Obrigado pela companhia!
+Olhando o relógio: {CLOCK}. Hora perfeita para um rali!
+
+## colour_clock_now | colour | normal
+São {CLOCK}, Macério. Faz tempo que a gente está aqui.
+Já são {CLOCK}. Para onde foi o tempo?
+São {CLOCK}. Eu devia ter trazido um sanduíche.
+{CLOCK} no meu relógio. Ainda dá tempo de correr as dailies de hoje.
+São {CLOCK}. Hora perfeita para mais um chá.
+Para quem está em casa, são {CLOCK}. Ainda dá tempo de fazer sua passagem.
+{CLOCK}. A especial não liga para a hora.
+São {CLOCK}, e a tabela continua mexendo.
+
+## scene the_target | studio
+L: Thalita, qual é o tempo a ser batido hoje?
+C: {TIME}, Macério.
+L: Dá para bater?
+C: Tudo dá para bater. Esse só precisa de uma passagem perfeita.
+
+## scene what_time_is_it | any
+C: Macério, que horas são?
+L: São {CLOCK}.
+C: Então faz tempo demais que eu vejo você tomar café.
+L: E eu não vou parar!
+
+## scene gap_talk | car
+L: Quanto era a diferença no último parcial, Thalita?
+C: {GAP}.
+L: Dá para virar?
+C: Nessa especial? Já vi coisa mais estranha.
+
+## scene milliseconds | studio
+L: Thalita, quanto é um milésimo de segundo numa especial?
+C: Uns três centímetros a toda velocidade.
+L: Três centímetros!
+C: Exato. O melhor tempo é {TIME}. Cada centímetro conta.
+
+## scene late_shift | studio
+L: São {CLOCK}, Thalita. Quem ainda está correndo a essa hora?
+C: O pessoal do rali, Macério. Eles nunca dormem.
+L: Nem a gente, pelo visto.
+
+## scene tenths | car
+C: As pessoas não percebem como as margens são pequenas, Macério.
+L: Décimos de segundo!
+C: A última diferença foi {GAP}. Umas duas curvas, nada mais.
+L: Duas curvas e muita coragem.
+
+# ---- os replays da TV
+## replay_intro | lead | high
+Vamos ver isso de novo!
+Aí está de novo, em câmera lenta!
+Mais uma vez!
+Solta o replay!
+Vocês têm que ver isso de novo!
+Aqui está o replay. Olhem bem!
+Bem devagar agora!
+De novo, desde a entrada da curva!
+Mais uma olhada!
+Hora do replay! Olha isso!
+Vamos ver como aconteceu!
+Vamos voltar uns segundos!
+
+## replay_crash | colour | normal
+Olhem a traseira aqui. Ela sai, e não tem mais estrada para segurar.
+Veem como eles viram um tiquinho cedo demais? É só isso que precisa.
+O carro aterrissa meio atravessado, e dali eles são passageiros.
+Ali. As rodas da esquerda caem da beirada e o carro é puxado.
+Olhem a velocidade de entrada. Uns dez quilômetros por hora a mais.
+Eles freiam, mas nesse piso o carro não quer parar.
+Dá para ver o momento em que eles percebem. Mãos para todo lado.
+Ali o barranco pega a quina da frente. Não tinha o que fazer.
+Olhem a trajetória. Um metro aberto demais, e aqui um metro é muito.
+O peso passa, a traseira fica leve, e pronto.
+Daqui dá para ver chegando. Do banco, impossível.
+
+## replay_moment | colour | high
+Olhem o ângulo aqui! Enorme!
+Olhem as mãos. Contraesterço, e volta, em meio segundo.
+Veem a traseira vindo? E eles seguram ali. Lindo.
+Isso é controle de carro. Simples assim.
+O carro está quase de lado, e eles seguem acelerando!
+Eles deixam deslizar e seguram no último momento.
+Olhem essa derrapada. De livro.
+O momento em que tudo podia dar errado. E não dá.
+Não é sorte. São anos de treino.
+Em câmera lenta parece fácil. Na velocidade real, nem um pouco.
+
+## replay_jump | colour | high
+Olhem essa altura!
+Olhem como pousa reto. Um salto perfeito.
+Tanto tempo no ar! Olhem isso!
+E o pouso. Reto, nas quatro rodas. Lindo.
+Olhem a suspensão engolindo esse pouso. Brutal.
+Eles ficaram de pé embaixo na lombada. Corajosos, muito corajosos.
+Um pouso enorme, e já acelerando de novo.
+Olhem a luz embaixo das rodas!
+
+## replay_purple | colour | normal
+É aqui que vem o tempo. Olhem a trajetória.
+Olhem a velocidade de saída dessa curva. Essa é a diferença.
+Veem como eles voltam cedo para o acelerador? Isso é um setor roxo.
+Eles freiam mais tarde que todo mundo aqui. Olhem.
+Entrar devagar, sair rápido. Em cada curva.
+Olhem como eles derrapam pouco. Toda a velocidade vai para frente.
+Bem no limite da aderência, sem nunca passar.
+Por isso o parcial ficou roxo. Entrega pura.
+Cada movimento é mínimo. Esse é o segredo da velocidade.
+Olhem bem. Vocês não vão ver uma passagem melhor aqui hoje.
+
+## replay_out | lead | normal
+E de volta ao vivo!
+De volta à especial, ao vivo!
+Voltamos para a transmissão ao vivo!
+Bom, de volta ao vivo!
+E estamos de novo ao vivo na especial!
+De volta à ação!
+Chega de replay, de volta ao rali ao vivo!
+Ao vivo de novo! Vamos lá!
+
+## ghost_intro | lead | normal
+Enquanto está calmo, vamos rever uma passagem de hoje!
+Ninguém na especial agora, então aqui vai uma passagem de mais cedo!
+Vamos reviver uma das passagens de hoje enquanto esperamos!
+Um momento tranquilo, vamos relembrar uma passagem de antes!
+Esperando o próximo carro, aqui vai um de mais cedo!
+Hora de olhar para trás! Uma passagem de hoje!
+Uma passagem que vale a pena ver de novo. Aqui está!
+
+## ghost_talk | colour | normal
+É uma passagem linda para estudar. Olhem o ritmo.
+Olhem como eles preparam o carro antes de cada curva.
+Dá para ver que não correm riscos à toa. Pilotagem inteligente.
+É aqui que quase todo mundo perde tempo. Essa dupla não.
+Olhem a entrega nas lombadas aqui.
+Eu adoro como isso é fluido. Nada apressado.
+Os pontos de frenagem são muito constantes do começo ao fim.
+Dá para aprender muito com uma passagem dessas.
+Eles levam velocidade em todo lugar. Muito impressionante.
+Olhem a saída dessa curva. É ali que está o tempo.
+
+# ---- a repórter na beira da especial; a enquete dos pilotos
+## reporter_call | lead | high
+Vamos para a beira da especial, onde nossa repórter tem novidades!
+Vamos chamar nossa repórter na especial!
+Nossa repórter conversou com os pilotos. Vamos ouvir!
+Com você, especial! O que você tem para a gente?
+Ao vivo da beira da estrada!
+Nossa repórter está a postos na especial. Com você!
+Vamos ouvir o que está acontecendo na especial!
+Nossa repórter pegou um dos pilotos. Com você!
+Novidades da especial! Vamos já!
+Vamos para a beira da estrada, onde nossa repórter está com a torcida!
+Vamos ver o que os pilotos estão dizendo! Com você, especial!
+
+## reporter_thanks | lead | normal
+Valeu! Ótimo, direto da especial!
+Fantástico, obrigado! De volta à cabine!
+Muito obrigado! Adoro ouvir os pilotos!
+Demais! Obrigado, e aproveita a torcida!
+Ótima reportagem, obrigado!
+Obrigado! A gente volta com você mais tarde!
+Obrigado! Se agasalha aí!
+Obrigado! É sempre bom ouvir dos próprios pilotos!
+Obrigado! Que clima aí!
+Obrigado! E agora, de volta à especial!
+
+## poll_intro | lead | normal
+Vamos ver o que os pilotos disseram depois da passagem!
+A gente fez uma pergunta aos pilotos depois da passagem. Aqui estão as respostas!
+Aqui está a nossa enquete com os pilotos de hoje!
+O que os pilotos acham? Vamos ver as respostas!
+Isso é o que os pilotos de hoje estão dizendo!
+Os pilotos falaram! Aqui está a enquete!
+A gente perguntou, eles responderam!
+Hora da enquete dos pilotos!
+
+## poll_talk | colour | normal
+Interessante. Não esperava isso, Macério.
+Mais ou menos o que eu imaginava.
+Respostas sinceras. Gosto disso.
+Tem um favorito claro, né?
+Isso diz muito sobre essa especial.
+Eu teria respondido igual, para ser sincera.
+Rá, eles não escondem nada, né?
+Dividido bem no meio. Fascinante.
+Dá para ver que foi um dia difícil para alguns.
+Nada surpreendente, pelo que a gente viu hoje.
+Tem umas respostas bem corajosas aí.
+Sempre tem um, né?

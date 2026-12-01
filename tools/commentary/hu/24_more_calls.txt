@@ -1,0 +1,487 @@
+# Még több mindenből, amit bemondanak (kétszer annyi mondat, beszédesen, mint az élő tévében).
+
+## filler_drive | lead | normal
+Most nagyon szép ritmust találnak.
+Nézd, hogy vált irányt ez az autó!
+Padlógáz a fák között!
+Tényleg támadják ezt a részt!
+Kemény fékezés, és újra gáz!
+Micsoda tempó itt!
+Be az erdőbe, és szűkül az út!
+Nagyon tisztán ebben a kombinációban!
+Üvölt a motor, és én is!
+Nézd, ahogy a por ott lóg mögöttük a levegőben!
+Az út minden centiméterét kihasználják!
+Bátran a bukkanón!
+Visszaváltás, és be a hajtűbe!
+Az autó a határon táncol!
+Precíz, gyors, kontrollált. Gyönyörű!
+Micsoda útszakasz ez!
+Tisztán, csak tisztán!
+Nagy tempót visznek át itt!
+A navigátor itt megállás nélkül beszél!
+Jön a következő kanyarsor!
+Megtalálták a ritmust, és nem engedik el!
+Minden kanyar egy kicsit gyorsabb!
+Kanyarog az út, és ők is vele kanyarognak!
+Keresztben, aztán újra egyenesen!
+Szorosan a balos belső ívén!
+Itt nincs hely hibára!
+Az nagyon közel volt a rézsűhöz!
+Egy finom csúszás abban a kanyarban!
+Nagy fékezés a kereszteződéshez, és tovább!
+Korai váltás a kanyar után, szép finoman!
+Az autó keményen dolgozik ezen a göröngyös úton!
+Teljes elszántság a gyors részeken!
+Olyan későn fékeznek!
+Nézd, hogy teszik az autót pont a szélére!
+Át a hupán, és könnyű lesz az autó!
+Ez az igazi raliautózás!
+Most a falun át!
+Egy hosszú egyenes, és dalol a motor!
+Szorosan az ív csúcsán!
+Kicsúszik a hátulja, és megfogják!
+Gáz, fék, gáz! Micsoda tánc!
+A gyorsasági ezen része nagyon gyors!
+Most jön a szűk, kanyargós rész!
+Itt a tű fokán bújnak át!
+Nézd a tempót ennek a kanyarnak a bejáratánál!
+Itt pont a határon vannak!
+Nyugodtan a szűk részen!
+Ugrál az autó a nyomvályúkban!
+Egy gyors kormánymozdulat, és át!
+Gyönyörű autóuralás!
+Egy centit sem adnak!
+Most emelkedő, fel a dombokra!
+Lejtő, és nő a tempó!
+Finom kezek a kormányon!
+Eddig nagyon magabiztos menet!
+Be a fák árnyékába!
+És újra ki a nyílt terepre!
+Minden kanyart támadnak!
+Micsoda hang az erdőben!
+Nyomják, nyomják, nyomják!
+
+## colour_chat | colour | normal
+A legjobbaknál úgy néz ki az autó, mintha síneken menne.
+Egy ilyen gyorsaságin a ritmus minden, Tamás.
+Egy kanyarban elveszíthetsz egy másodpercet, és soha nem kapod vissza.
+A trükk az, hogy ott légy gyors, ahol könnyű gyorsnak lenni.
+A legtöbben a kanyarkijáratnál veszítenek időt, nem a bejáratnál.
+Az útburkolat nagyon változik szakaszról szakaszra.
+A koncentráció a legnehezebb. Kilenc perc egyetlen kihagyás nélkül.
+Én mindig a kezeket figyelem. Nyugodt kezek, gyors menet.
+Az első kanyarban nem lehet megnyerni egy ralit, de el lehet veszíteni.
+A navigátor hangja a legfontosabb hang abban az autóban.
+Egy jó bejárás jó menetet hoz. Egy kiváló győztest.
+Nézd, milyen korán fordulnak be. Ez a tapasztalat.
+A tempó könnyű. Az a nehéz, hogy tudd, hol ne használd.
+A bukkanókon nyernek időt a bátrak.
+A gumik mostanra már melegszenek.
+Murván ugyanúgy kormányzol a gázzal, mint a kormánnyal.
+Aszfalton minden a precizitásról szól. Centiméterekről.
+Havon minden a türelemről szól. Az autó előbb-utóbb befordul.
+Mindig mondom, hogy a finom versenyző gyors versenyző.
+Az autó végig beszél hozzájuk a kormányon keresztül.
+Egy jó raliversenyző hallgat az autóra.
+A motor hangjából sok mindent ki lehet olvasni.
+A fékezési zónákban válik el a jó a kiválótól.
+A rali az egyetlen sport, ahol néhány méterenként változik az aréna.
+Minden gyorsaságin van egy kanyar, ami harap. A trükk, hogy tudd, melyik.
+A legtöbb baleset a könnyű kanyarokban történik, nem a nehezekben.
+A fáradtság valós. Az utolsó kilométerek a legnehezebbek.
+A legjobb menetek belülről gyakran lassúnak tűnnek.
+Láttam már versenyzőt egy tizeddel nyerni és egy tizeddel veszíteni ugyanazon a gyorsaságin.
+A súlyáthelyezés a titok. Fék a befordulásra, gáz a kigyorsításra.
+Tökéletes menet nincs. Csak kevésbé tökéletlen.
+Ennek az útnak minden méterét valaki megtanulta.
+Az autó hátulja mindig meg akarja előzni az elejét.
+A raliautó csodálatos kompromisszum a sebesség és a túlélés között.
+Az itinernek egyeznie kell a versenyző szemével. Különben csak találgatás.
+Imádom látni, ahogy valaki a gyorsasági közepén megtalálja a ritmusát.
+Az önbizalom kanyarról kanyarra épül. Látni, ahogy jön.
+Az elszántságot nem lehet megjátszani. Az óra mindig tudja.
+Az ív, ami lassúnak tűnik, gyakran a gyors.
+Az út minden autóval egyre jobban kopik.
+Ez a gyorsasági jutalmazza a bátorságot és bünteti a mohóságot.
+Egy kis gázelvétel itt-ott megmenthet egy egész menetet.
+A leggyorsabbak gyakran azok, akik a legkevesebbet fékeznek.
+Néhány kanyart hitből veszel. Az itiner szerint padló, hát padló.
+Egy nagyszerű menet és egy baleset között gyakran egy centi a különbség.
+Nézd az ívet. Ahol csak lehet, kiegyenesítik az utat.
+Az autó itt szinte lebeg. Gyönyörű egyensúly.
+Kíváncsi lennék, mennyit aludtak az éjjel.
+Ezen a gyorsaságin a beállítás óriási különbséget jelent.
+Az egész arról szól, hogy a lendületet átvidd a kanyarokon.
+Murván nem harcolsz az autóval. Táncolsz vele.
+Nézd, hogyan használják az út dőlését, hogy befordítsák az autót.
+Nyugodt kezek, gyors lábak. Ez a recept.
+A raliban az a legnehezebb, hogy a megfelelő pillanatban légy bátor.
+Egy jó navigátor egyetlen szóval megnyugtatja a versenyzőt.
+Gyönyörűen olvassák az előttük lévő utat.
+Ezen az úton minden huppanó kiveti az autót az ívből.
+Vannak szakaszok bátorságra és szakaszok türelemre. Ez türelemre való.
+A fékpontok itt trükkösek. Egy kis árnyék, egy kis napfény.
+Egy ilyen hosszú gyorsaságin a gumik annyit számítanak, mint a versenyző.
+Szerintem tartogatnak valamit az utolsó szakaszra.
+A versenyző és a navigátor közti bizalom minden. Itt látszik.
+Hallani, ahogy a turbó keményen dolgozik ezekben a kanyarokban.
+Imádom az olyan gyorsaságit, amiben minden van: gyors, lassú, fel és le.
+Ez az út egyetlen lusta pillanatot sem bocsát meg.
+A legjobbak sosem tűnnek kapkodónak, még padlógázon sem.
+Minden tized jön valahonnan. Általában a bátorságból.
+Nézd, milyen nyugodt az autó az egyeneseken. Jó beállítás.
+Ezek a pillanatok döntik el a napot.
+Ezen a gyorsaságin mindig úgy érzem, a cél kilométerekre van.
+
+## launch | lead | high
+És indulnak!
+Le a vonalról, és már ott sincsenek!
+Rajta, rajta, rajta!
+Tiszta rajt!
+Vált a lámpa, és ők is lőnek!
+Be a gyorsaságira!
+Tisztán el a vonalról!
+Itt a rajt! Indulás!
+Rakétarajt!
+Kilőnek a vonalról!
+Elmentek! Elkezdődött a gyorsasági!
+És ketyeg az óra!
+Indulnak, egy kis kerékpörgéssel!
+Tökéletes rajt!
+Be a gyorsaságira, padlógázzal!
+És úton vannak!
+Erős rajt!
+Launch control, és mennek!
+Elrajtoltak, és most kezdődik!
+Le a vonalról, irány az első kanyar!
+
+## switch_car | lead | normal
+Menjünk most egy másik autóhoz!
+Át egy másik párosra a gyorsaságin!
+Nézzük, hogy megy ezeknek!
+Autóváltás! Itt egy másik menet!
+Csatlakozzunk most ehhez a pároshoz!
+Itt egy másik a gyorsaságin!
+Nézzünk rá erre az autóra!
+Át egy másik párosra!
+Még egy autó a gyorsaságin, nézzük!
+Lássuk, mit tud ez a páros!
+Itt van még valaki a gyorsaságin!
+Kövessük ezt egy darabig!
+Még egy menet, amit élvezhetünk!
+Érjük utol ezt az autót!
+Nézzük, hogy alakul ez a menet!
+Most egy másik párost veszünk fel!
+Ennek jól megy, nézzük!
+Ugorjunk be ehhez a pároshoz!
+És itt egy másik autó!
+Utazzunk ezzel egy kicsit!
+
+## start_line | lead | normal
+Most a rajtvonalon, indulásra készen!
+Megy a visszaszámlálás!
+Várják a lámpát!
+Mély levegő a rajtvonalon!
+Utolsó ellenőrzés, és kész!
+Felálltak és várnak!
+Bármelyik pillanatban indulhatnak!
+A rajtbíró számol vissza!
+Öt, négy, három...
+Bőg a motor a vonalon!
+Minden kész a rajtnál!
+Jön a következő menet!
+A vonalon, koncentráltan!
+Csend a vihar előtt!
+Várják az indulást!
+
+## waiting | lead | normal
+Most senki sincs a gyorsaságin. Mi itt maradunk.
+Egyelőre csend van a gyorsaságin.
+Várjuk a következő párost.
+Egy rövid szünet az akcióban.
+Csend van, de biztosan nem sokáig.
+Várjuk a következő versenyzőt.
+Szabad az út. Ki jön most?
+Most senki sincs kint.
+Egy pillanat levegővételre a következő menet előtt.
+Várjuk, hogy elinduljon valaki bátor.
+Üres az út, egyelőre.
+Még mindig várunk a következő autóra.
+Egy kis szélcsend az akcióban.
+Bármelyik percben elindulhat valaki.
+Csend van a gyorsaságin. Maradjanak velünk.
+Most egy autó sem megy.
+A pályabírók is várnak.
+Szünet a menetek között.
+A gyorsasági készen áll a következő párosra.
+Várunk, várunk, várunk!
+
+## split_fastest_small | lead | high
+Épp csak előrébb a részidőnél!
+Egy-két tizeddel előrébb!
+Elöl, de csak éppen!
+Gyorsabbak, egy hajszállal!
+Zöld a részidő, épp csak!
+Egy leheletnyivel gyorsabbak!
+Apró előny, de elöl!
+Elöl vannak a részidőnél!
+Épp hogy elöl!
+Elöl, a lehető legkisebb előnnyel!
+
+## split_fastest_big | lead | peak
+Messze elöl a részidőnél!
+Sokkal gyorsabbak!
+Hatalmas időelőny!
+Repülnek! Másodpercekkel elöl!
+Ez óriási részidő!
+Mérföldekkel a legjobb előtt!
+Óriási előny!
+Nézd ezt az időt! Messze elöl!
+
+## split_close | lead | high
+Nagyon szoros a részidőnél!
+Szinte holtverseny!
+Egy hajszálon múlik!
+Semmi különbség a részidőnél!
+Fej fej mellett!
+Épp mögötte, egy hajszállal!
+Egy leheletnyivel mögötte!
+Pont a tempóban!
+Gyakorlatilag ugyanaz az idő!
+Szoros, nagyon szoros!
+
+## split_down_small | lead | normal
+Kicsit lemaradva a részidőnél.
+Épp a tempó alatt.
+Pár másodperccel mögötte.
+Itt kicsit lassabbak.
+Nincsenek messze, de mögötte.
+Kis különbség a részidőnél.
+Lemaradva, de még versenyben.
+Van még benne egy kis idő.
+
+## split_down_med | lead | normal
+Időt veszítenek.
+Itt egy jó darabbal mögötte.
+Több másodperces hátrány.
+Nincsenek a tempóban a részidőnél.
+Ott elment egy kis idő.
+Nagy hajrá kell nekik.
+Lemaradva, és nő a különbség.
+Teret veszítenek.
+
+## split_down_big | lead | normal
+Nagyon lemaradva a részidőnél.
+Ott sok idő elment.
+Ez rengeteg idő.
+Messze vannak a tempótól.
+Nehéz gyorsasági ez nekik.
+Messze lemaradva ezen a ponton.
+
+## finish_fastest | lead | peak
+Mindenkinél gyorsabbak! Micsoda menet!
+Ez új legjobb idő! Hihetetlen!
+A tabella élén! Elképesztő!
+Ők a leggyorsabbak! Hűha!
+Az új élen állók! Micsoda vezetés!
+A nap legjobbja! Fantasztikus!
+Most ez a megverendő idő!
+A leggyorsabbak! Abszolút a leggyorsabbak!
+Első hely! Micsoda pillanat!
+Ez a leggyorsabb menet, amit láttunk!
+
+## finish_podium | lead | high
+Ez dobogós idő!
+Az első háromban!
+Dobogós menet! Briliáns!
+Első három, és megérdemelten!
+Egyelőre a dobogón!
+Ezzel az első háromba kerülnek!
+Dobogó ennek a párosnak!
+Harmadik vagy jobb! Nagyszerű menet!
+
+## finish_top10 | lead | high
+Az első tízben!
+Első tízes idő!
+Stabil, és az első tízben!
+Ez első tízes menet!
+Bőven az első tízben!
+Első tíz! Nagyon szép!
+Jó idő, első tízes!
+És bekerülnek az első tízbe!
+
+## finish_mid | lead | normal
+Középmezőnyös idő.
+Biztonságban célba értek, a mezőny közepén.
+Stabil menet, középmezőny.
+A tabella közepe nekik.
+Tisztes idő.
+Be a tabella közepére.
+Épségben beértek, a középmezőnyben.
+Nem rossz, a mezőny közepe.
+
+## finish_close | lead | peak
+Olyan közel a csúcshoz!
+Épp a legjobb mögött!
+Egy hajszálra az éltől!
+Majdnem a leggyorsabbak!
+Fájdalmasan közel!
+Egy másodpercen belül a legjobbhoz!
+Ilyen közel! Hűha!
+Majdnem!
+
+## finish_slow | lead | calm
+Célban vannak, és ez számít.
+Legalább átértek.
+Lassú menet, de beértek.
+Nem a leggyorsabbak, de befejezték.
+Át a vonalon, épen és egészségesen.
+Ezt el akarják majd felejteni.
+Legalább odaértek.
+
+## stop | lead | peak
+Megálltak!
+Áll az autó!
+Jaj ne, nem mozdulnak!
+Megálltak a gyorsaságin!
+Hoppá! Megálltak!
+Megállt az autó!
+Elakadtak!
+Megálltak! Mi történt?
+Nem mozdul az autó!
+Egyelőre kiestek a harcból!
+
+## stop_long | lead | normal
+Még mindig állnak.
+Még mindig nem mozdulnak.
+Hosszú megállás ez.
+Még mindig mozdulatlanok.
+Ez eltart egy darabig.
+Még mindig semmi mozgás.
+Sok időt veszítenek.
+Még mindig elakadva.
+
+## impact | lead | peak
+Nagy ütközés!
+Nekimentek valaminek!
+Kontakt! Ez kemény volt!
+Au! Nagy becsapódás!
+Bumm! Ez nyomot hagy!
+Ott elkaptak valamit!
+Súlyos ütés!
+Csatt! Bele a rézsűbe!
+Ez egy alapos koccanás volt!
+Ütés! Remélem, jól vannak!
+
+## big_moment | lead | peak
+Hatalmas pillanat!
+Hűha! Ez vad volt!
+Majdnem elvesztették!
+Óriási csúszás!
+Ez nagyon közel volt!
+Tartsd meg!
+Micsoda mentés!
+Keresztben! Tartsd!
+Majdnem kint!
+Nagy, nagy pillanat!
+
+## jump | lead | high
+Hatalmas repülés!
+Repülnek!
+Fel és át!
+A levegőben!
+Elemelkedtek!
+Felszállás!
+Nézd, hogy repülnek!
+Magasan a levegőben!
+Óriási ugrás!
+
+## reset | lead | high
+Vissza az úton!
+Újra versenyben vannak!
+Összeszedték!
+Vissza a pályára!
+Újra gurulnak!
+Újra játékban!
+És visszatértek!
+És újra mennek!
+
+## moving_again | lead | high
+Újra mennek!
+Végre mozognak!
+És újra elindulnak!
+Mozognak! Jó!
+Beindult a motor, és mennek!
+Újra gurulnak tovább!
+Újra úton!
+
+## gaining | lead | normal
+Felzárkóznak!
+Most időt nyernek!
+Behúzzák!
+Itt találnak időt!
+Egyre gyorsabbak!
+Zárják a rést!
+Visszakaparják!
+
+## losing | lead | normal
+Itt időt veszítenek.
+Csúsznak hátrafelé.
+Időt hagynak az úton.
+Leszakadnak.
+Csökken a tempó.
+Nem a legjobb szakaszuk.
+Megint elment egy kis idő.
+
+## flat_out | lead | high
+Tövig nyomva!
+Láb a padlón!
+Maximális támadás!
+Gáz tövig!
+Semmi gázelvétel!
+Mindent bele!
+Teljes gáz!
+Abszolút padlón!
+
+## final_km | lead | high
+Utolsó kilométer!
+Már majdnem!
+Látszik a cél!
+Most az utolsó szakasz!
+Hozzátok haza!
+Az utolsó kanyarok!
+Majdnem a vonalon!
+Még egy utolsó erőfeszítés!
+
+## halfway | lead | normal
+Félúton!
+A gyorsasági fele megvan!
+A félútnál!
+Ötven százalék!
+Félúton, és jól megy!
+Most a gyorsasági közepe!
+
+## hairpin | lead | normal
+Szűk hajtű!
+Körbe a hajtűn!
+Nagy fékezés a hajtűhöz!
+Kézifék!
+Fordulás a hajtűben!
+Lassan, lassan, és körbe!
+
+## on_for_win | lead | high
+Ezt megnyerhetik!
+Ez győztes tempó!
+A csúcsra mennek!
+Úton a legjobb idő felé!
+Ez lehet az a menet!
+Készül egy győztes menet!
+
+## tv_move | lead | normal
+Átmegyünk a másik dailyre!
+Menjünk át a másik gyorsaságira!
+Ideje gyorsaságit váltani!
+Irány a másik daily!
+Nézzük, mi történik a másik gyorsaságin!
+Most át a másik dailyre!

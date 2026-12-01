@@ -1,0 +1,345 @@
+# The last of the new conversations: analysis between the two, and a little more of their life in the booth.
+
+## scene split_analysis | car
+L: Sonia, where are they gaining time?
+C: The fast corners. They're barely lifting.
+L: And losing?
+C: The hairpins. A bit too much handbrake.
+L: You see everything!
+
+## scene brake_bias | car
+C: I think they've moved the brake balance forward, Davis.
+L: Can you tell from here?
+C: Watch the front dip on the brakes. Very stable.
+L: Amazing what you notice.
+
+## scene throttle_control | car
+L: Look at the throttle control, Sonia!
+C: Feathering it out of the corners. No wheelspin.
+L: Smooth operator!
+C: Fast operator.
+
+## scene crest_trust | car
+C: That crest hides a right-hander, Davis.
+L: How do they know?
+C: The notes. "Crest, right four, don't cut."
+L: And they didn't cut!
+C: They listened.
+
+## scene drift_angle | car
+L: How much angle is that, Sonia?
+C: Thirty degrees, maybe more.
+L: Is that fast?
+C: It's fun. Fast is a bit less.
+
+## scene momentum_matters | car
+C: Momentum is everything on this road, Davis.
+L: Don't lose speed!
+C: Never stop the car rolling. Carry it through.
+L: Like a snowball down a hill!
+C: A very expensive snowball.
+
+## scene road_reading | car
+L: How do they read the road so quickly, Sonia?
+C: Years of practice. They see a corner and know its speed.
+L: I see a corner and think "oh no".
+C: That's why you're in the booth.
+
+## scene grip_levels | car
+C: The grip changes every hundred metres here.
+L: How do they cope?
+C: They feel it through the seat. The car tells them.
+L: The car talks?
+C: All the time.
+
+## scene the_brave_line | car
+L: That was the brave line, Sonia!
+C: Inside the ditch, right on the edge.
+L: Worth it?
+C: If it comes off. It did.
+
+## scene smooth_vs_aggressive | car
+C: Some drivers are smooth, some are aggressive.
+L: Which is this one?
+C: Aggressive, but in control. The best combination.
+L: Like me with a sandwich!
+C: Not like that at all.
+
+## scene engine_braking | car
+L: Why are they changing down so early, Sonia?
+C: Engine braking. Helps slow the car and keeps it stable.
+L: Clever!
+C: Rally drivers are very clever people. Mostly.
+
+## scene save_the_tyres | car
+C: They're looking after the tyres here, Davis.
+L: Taking it easy?
+C: Not easy. Smart. There's a long section still to come.
+
+## scene the_last_corner | car
+L: What's the last corner like, Sonia?
+C: Deceptive. It looks easy and it tightens.
+L: A trap!
+C: A very famous trap.
+
+## scene good_rhythm_talk | car
+C: You can hear the rhythm in the engine, Davis.
+L: Up, down, up, down!
+C: Every gear change in the right place. Lovely.
+
+## scene risk_assessment | car
+L: Are they taking too many risks, Sonia?
+C: Not yet. But they're close to the edge.
+L: How close?
+C: One more tenth and they'd be over it.
+
+## scene wheel_spin | car
+C: A bit of wheelspin there, Davis.
+L: Is that bad?
+C: Wasted power. A tiny bit of time lost.
+L: Every tenth!
+
+## scene rear_wheel_drive | car
+L: Rear-wheel drive on this road, Sonia?
+C: Lively. The tail wants to swap places with the front.
+L: That's exciting!
+C: For us. For them it's very hard work.
+
+## scene four_wheel_drive | car
+C: Four-wheel drive gives them so much traction out of corners.
+L: Like a launch every time!
+C: Exactly. That's why they're so quick out of the hairpins.
+
+## scene the_wet_patch | car
+L: That looked slippery, Sonia!
+C: A wet patch under the trees. The sun never reaches it.
+L: Sneaky!
+C: Every stage has its sneaky bits.
+
+## scene watching_the_mirrors | car
+C: They just checked the dashboard, Davis.
+L: Something wrong?
+C: Probably checking temperatures. Everything looks fine.
+
+## scene cornering_speed | car
+L: How fast do you think that corner was, Sonia?
+C: Ninety, maybe ninety-five.
+L: I take that corner at thirty in my car.
+C: Your car isn't a rally car, Davis.
+L: Not yet.
+
+## scene the_brave_ones | fast
+C: You have to be brave to be quick here, Davis.
+L: And this one's brave!
+C: Very brave. And very, very good.
+L: A deadly combination!
+
+## scene green_splits | fast
+L: Green split after green split, Sonia!
+C: They've barely put a foot wrong.
+L: Can they keep it up?
+C: If anyone can, it's this crew.
+
+## scene on_fire | fast
+C: They're on fire today, Davis.
+L: Hopefully not literally!
+C: Figuratively on fire. The car is fine.
+L: Phew!
+
+## scene pacing_themselves | slow
+L: Are they pacing themselves, Sonia?
+C: I think so. Saving the car for later.
+L: Wise or slow?
+C: A bit of both.
+
+## scene little_by_little | slow
+C: They're getting faster as they go, Davis.
+L: Warming up?
+C: Building confidence. Corner by corner.
+L: Go on, you can do it!
+
+## scene not_pushing | slow
+L: They're not pushing very hard, Sonia.
+C: Sometimes it's not the day. You feel it in the car.
+L: Can you feel it from here?
+C: I can see it in the lines.
+
+## scene crash_reaction | crash
+L: What goes through your head in a moment like that, Sonia?
+C: Nothing. It happens too fast.
+L: And after?
+C: Lots of things. Most of them unrepeatable.
+
+## scene back_on_track_talk | crash
+C: The hardest part is the next corner after a crash.
+L: Why?
+C: Your confidence is gone. You have to rebuild it.
+L: Like falling off a bike!
+C: A very fast bike.
+
+## scene damage_check | crash
+L: Is the car damaged, Sonia?
+C: The bumper's hanging off. The rest looks okay.
+L: Can they drive like that?
+C: They'll have to. No choice on a stage.
+
+## scene the_marshals | crash
+C: The marshals will be on their way, just in case.
+L: Rally's real heroes!
+C: Standing out there all day. Absolutely.
+
+## scene studio_board_talk2 | studio
+L: Sonia, what does the board tell us today?
+C: It's a day for the tarmac specialists.
+L: Or the gravel ones?
+C: Not today. Smooth and precise wins.
+
+## scene studio_fastest_sector | studio
+C: The fastest sector today was incredible, Davis.
+L: How fast?
+C: A whole second quicker than anyone else.
+L: In one sector!
+C: That's commitment.
+
+## scene studio_comeback | studio
+L: Can anyone still win today, Sonia?
+C: Absolutely. One great run changes everything.
+L: That's the beauty of the daily!
+C: Everyone gets a chance.
+
+## scene studio_waiting_game | studio
+C: The waiting is the hardest part, Davis.
+L: For us or for them?
+C: For the leader. Watching everyone try to beat them.
+L: Nail-biting!
+
+## scene studio_time_gaps | studio
+L: How big are the gaps today, Sonia?
+C: Tiny at the top. Huge further down.
+L: Why?
+C: The top drivers all found the same rhythm. Others are still searching.
+
+## scene studio_road | studio
+C: Look at this road, Davis. So narrow in the middle section.
+L: Barely wider than the car!
+C: That's where you need to trust your car.
+L: And your co-driver!
+
+## scene studio_cars_today | studio
+L: What do you think of today's car, Sonia?
+C: It suits this stage very well.
+L: Fast?
+C: Fast, and forgiving. A good choice.
+
+## scene studio_best_run | studio
+C: My favourite run today so far? The leader's.
+L: Why?
+C: Not one moment of drama. Just speed.
+L: I like drama!
+C: I know you do, Davis.
+
+## scene studio_evening | evening
+L: The evening runs are coming, Sonia!
+C: The light changes everything.
+L: Faster or slower?
+C: Trickier. But some love it.
+
+## scene places_portugal_talk | portugal
+L: Portugal, Sonia! Have you been?
+C: Many times. The food, the fans, the roads.
+L: In that order?
+C: The roads first. Always the roads.
+
+## scene places_wales_talk | wales
+C: Wales is my home stage, in my heart, Davis.
+L: The rain, the forests!
+C: The rain mostly.
+
+## scene places_sweden_talk | sweden
+L: Have you driven on snow, Sonia?
+C: Once. Very slowly.
+L: How slowly?
+C: The snowman overtook me.
+
+## scene places_greece_talk | greece
+C: Greek gravel is the toughest in the world, Davis.
+L: Tougher than Wales?
+C: Rockier. Wales is slippery, Greece is brutal.
+
+## scene places_monte_talk | montecarlo
+L: Monte Carlo, Sonia! The glamour!
+C: The yachts, the casino, and the snow on the Turini.
+L: All in one rally!
+C: That's what makes it special.
+
+## scene places_alsace_talk | alsace
+C: Alsace has the best food, Davis.
+L: Better than the rally?
+C: Equal. A perfect day: rally, then dinner.
+
+## scene places_london_talk | london
+L: London, Sonia! Rally in the capital!
+C: Past all the famous sights.
+L: Do you think the tourists can believe it?
+C: I can't believe it, Davis.
+
+## scene places_kenya_talk | kenya
+C: Imagine driving past a giraffe, Davis.
+L: I'd stop and take a photo!
+C: That's why you're not a rally driver.
+
+## scene places_mexico_talk | mexico
+L: Mexico, Sonia! The colours, the crowds!
+C: And the altitude. The engines hate it.
+L: And the drivers?
+C: The drivers love the tacos afterwards.
+
+## scene places_corsica_talk | corsica
+C: Corsica, the island of ten thousand corners.
+L: Has anyone counted?
+C: I don't think anyone's brave enough.
+
+## scene places_italy_talk | italy
+L: Italy, Sonia! Pasta and rally!
+C: And the passion of the fans.
+L: Pasta first?
+C: Rally first, Davis. Then pasta.
+
+## scene places_germany_talk | germany
+C: The Panzerplatte, Davis. Built for tanks.
+L: Now used for rally cars!
+C: The tanks were slower.
+
+## scene places_chile_talk | chile
+L: Chile looks beautiful, Sonia.
+C: The forests are stunning. And the gravel is fast.
+L: A beautiful, fast country!
+
+## scene places_spain_talk | spain
+C: Spain's tarmac is like a billiard table, Davis.
+L: Smooth and fast!
+C: Until you meet the barriers.
+
+## scene places_thierache_talk | thierache
+L: Where's the Thiérache, Sonia?
+C: Northern France. Fields, hedges, and fast little roads.
+L: And cheese?
+C: Of course there's cheese.
+
+# ---- running jokes
+## scene snowman_again | snow | after places_sweden_talk
+L: Did the snowman overtake you again, Sonia?
+C: He set a new record, Davis.
+L: Snowman's on the board!
+
+## scene giraffe_photo | kenya | after places_kenya_talk
+C: Did you take that giraffe photo, Davis?
+L: Blurry. It was moving.
+C: The giraffe or you?
+L: Me. I was too excited.
+
+## scene corner_count | corsica | after places_corsica_talk
+L: I've started counting the corners, Sonia.
+C: How many?
+L: Forty-two. Then I lost count.
+C: Only nine thousand nine hundred and fifty-eight to go.

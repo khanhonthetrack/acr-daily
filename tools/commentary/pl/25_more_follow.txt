@@ -1,0 +1,398 @@
+# Jeszcze więcej odpowiadania sobie nawzajem (ekspertka po komentatorze, jego pytania, jego odpowiedź).
+
+## colour_good | colour | high
+Dokładnie tak jedzie się ten fragment, Marku.
+Pięknie. Ani jednego zbędnego ruchu.
+Z takiego międzyczasu można być dumnym.
+Czytają tę drogę perfekcyjnie.
+Jestem pod wrażeniem. Naprawdę pod wrażeniem.
+Takiego zaangażowania nie da się nauczyć.
+Pięknie. Po prostu pięknie.
+Dziś znaleźli coś wyjątkowego.
+Takiego tempa nie widzi się codziennie.
+To przejazd kogoś w wysokiej formie.
+Każdy zakręt idealny, Marku.
+Wygląda to u nich zdecydowanie za łatwo.
+To dziś bardzo szybka załoga.
+To była mocna deklaracja.
+Ten czas zmartwi kilka osób.
+
+## colour_bad | colour | calm
+To trochę zaboli, Marku.
+Tam stracili rytm.
+Nie ten fragment, którego chcieli.
+Trochę za ostrożnie w tym miejscu.
+Tego czasu już nie odzyskają.
+Chyba droga im się odgryzła.
+Nie idealnie. Zupełnie nie idealnie.
+Będą tym sfrustrowani.
+Mały błąd, ale kosztuje.
+Walczą tu o przyczepność.
+To jest trudna część tego odcinka.
+Dziś nie do końca dogadują się z autem.
+
+## colour_finish | colour | normal
+Z tego przejazdu dużo się nauczą, Marku.
+Dobra, czysta meta. To się liczy.
+Myślę, że będą z tego całkiem zadowoleni.
+Jest w tym więcej, ale to solidny wynik.
+Na tym czasie można budować.
+Przyzwoity wysiłek na trudnym odcinku.
+Każda meta tutaj to małe zwycięstwo.
+Utrzymali auto na drodze. Brawo.
+To im całkiem dobrze wystarczy.
+Czysty przejazd od startu do mety.
+Na pewno będą chcieli jeszcze jednej próby.
+Nie spektakularnie, ale bardzo równo.
+Przejazd pełen dobrych decyzji.
+Szczerze, ja byłabym zadowolona.
+Dowieźli to. To są rajdy.
+
+## colour_fastest | colour | high
+Marku, to wspaniały przejazd.
+Trudno będzie to pobić.
+Tam wszystko się złożyło.
+Lekcja jazdy, od startu do mety.
+Chyba nie widziałam, żeby ktoś lepiej pojechał ten odcinek.
+Najlepszy przejazd dnia, i zasłużony.
+Zapamiętajcie ten przejazd, wszyscy.
+Tak to wygląda, kiedy wszystko zaskoczy.
+Po prostu genialnie, Marku.
+Prawie brak mi słów. Prawie.
+Dziś podnieśli poprzeczkę.
+Co za czas. Co za jazda.
+
+## colour_stop | colour | normal
+Ojej. Nie tam chcieli być.
+Miejmy nadzieję, że to nic poważnego.
+To okrutna strona tego sportu, Marku.
+Mogę sobie tylko wyobrazić, co się teraz mówi w tym aucie.
+Każda sekunda postoju to stracona sekunda.
+Coś tam jest nie tak.
+No dalej, odpalcie go.
+To ich drogo będzie kosztować.
+Pewnie wszystko teraz sprawdzają.
+Rajdy potrafią być bezlitosne.
+Oby tylko zgasł silnik.
+Aż przykro patrzeć.
+
+## colour_impact | colour | normal
+To musiało zaboleć auto, Marku.
+Mam nadzieję, że zawieszenie to przeżyło.
+Mocne uderzenie. Zobaczmy, czy dalej jedzie prosto.
+To zabrzmiało drogo.
+Poczułam to przez ekran.
+Teraz będą nasłuchiwać dziwnych dźwięków.
+Ogromna siła na koło.
+Skarpa nie miała zamiaru się przesunąć.
+Auć. Biedne auto.
+Kolejna pozycja na liście mechaników.
+
+## colour_moment | colour | high
+To było o włos od katastrofy, Marku.
+Tętno musi im szaleć.
+Genialny ratunek. Genialny.
+Naprawdę myślałam, że to koniec.
+Tam doświadczenie uratowało dzień.
+Co za refleks!
+Takie momenty sprawiają, że rajdy są wyjątkowe.
+Będą o tym mówić wieczorem.
+Czysty instynkt.
+Trzymajcie się foteli, wszyscy.
+
+## colour_reset | colour | normal
+Z powrotem na drodze, i to jest najważniejsze.
+Stracili czas, ale jadą dalej.
+Każdemu kierowcy rajdowemu to się zdarzyło, Marku.
+Teraz muszą się uspokoić i odbudować rytm.
+To nie koniec. Daleko do końca.
+Mała wycieczka poza drogę, ale wrócili.
+Przez kilka zakrętów będą się trzęśli.
+Umiejętność pozbierania się to też sztuka.
+
+## colour_launch | colour | normal
+Z linii praktycznie bez buksowania.
+To dobrze wyćwiczony start.
+Dobry czas reakcji.
+Pierwsze zakręty dużo nam powiedzą.
+Pewny start, Marku.
+Widać, że robili to już wcześniej.
+Spokojnie spod linii.
+
+## colour_jump | colour | normal
+Ładne lądowanie, Marku.
+Duży skok, żeby go wziąć do dechy.
+Auto wylądowało ładnie wyważone.
+Odważnie przez szczyt.
+Dobry skok to ciche lądowanie.
+Utrzymali auto prosto w powietrzu.
+Tam zawieszenie zapracowało na swoje.
+Idealna wysokość, idealne lądowanie.
+
+## colour_studio | colour | normal
+Patrz na czasy, Marku. W środku bardzo ciasno.
+Czołówka tabeli od dawna się nie zmienia.
+Sektory opowiadają dziś fascynującą historię.
+W tabeli już kilka bardzo odważnych przejazdów.
+Kilka nazwisk na górze, których się nie spodziewałam.
+Myślę, że wieczorem tabela będzie wyglądać zupełnie inaczej.
+Różnice na czele są malutkie.
+W pierwszej dziesiątce jest dużo równej jazdy.
+Drugi sektor wydaje się decydujący.
+Liderów dzielą minimalne różnice.
+Jest jeszcze mnóstwo czasu, żeby ktoś wskoczył na pierwsze miejsce.
+Na razie świetny dzień rajdowy.
+Środek stawki jest dziś bardzo ciasny.
+Uwielbiam, jak otwarta jest tabela.
+Każdy przejazd coś zmienia.
+
+## colour_intro | colour | normal
+Ten odcinek zadaje dużo pytań, Marku.
+Piękna droga, ale gryzie.
+To odcinek, na którym rytm to wszystko.
+Dziś prawdziwy sprawdzian dla kierowców.
+Szybko, wąsko i pełno niespodzianek.
+Zawsze kochałam ten odcinek. I bałam się go.
+Tu potrzeba odważnego serca.
+Dużo hop, dużo zaufania.
+Nawierzchnia będzie się zmieniać w ciągu dnia.
+Klasyczny odcinek.
+Dziś nagrodzi tych, którzy jadą płynnie.
+To nie odcinek dla ludzi o słabych nerwach.
+
+## intro_followup | colour | normal
+To będzie wspaniały dzień rajdowy, Marku.
+Czekałam na to cały tydzień.
+Dziś na liście jest wielu odważnych kierowców.
+Warunki wyglądają ciekawie.
+Oby były czyste przejazdy i szybkie czasy.
+Myślę, że dziś zobaczymy kilka niespodzianek.
+Rozgośćcie się, wszyscy. Będzie dobrze.
+Wielki dzień w tabeli, tak myślę.
+Jestem gotowa, Marku. Zaczynamy.
+Kawa zrobiona, notatki gotowe. Zaczynamy.
+
+## ask_chat | lead | normal
+Zosiu, co teraz chodzi kierowcy po głowie?
+Zosiu, gdzie byłabyś ostrożna na tym odcinku?
+Zosiu, co składa się tu na idealny przejazd?
+Zosiu, co jest najtrudniejsze na tej drodze?
+Wytłumaczysz mi ten fragment, Zosiu?
+Zosiu, to odcinek dla odważnych czy dla sprytnych?
+Zosiu, co zmieniłabyś w aucie na ten odcinek?
+Zosiu, jak ważny jest tu pilot?
+Zosiu, co szybcy robią inaczej?
+Zosiu, który zakręt jest najważniejszy?
+Zosiu, jak zachować spokój na takim odcinku?
+Na co mamy teraz patrzeć, Zosiu?
+
+## ask_moment | lead | high
+Zosiu, jak oni to uratowali?
+Zosiu, to był błąd?
+Zosiu, co to spowodowało?
+Zosiu, widziałaś, co się stało?
+Zosiu, jak poważne to było?
+Zosiu, mogli tego uniknąć?
+Zosiu, co to w ogóle było?
+
+## ask_finish | lead | high
+Zosiu, jak byś to podsumowała?
+Zosiu, gdzie stracili czas?
+Zosiu, gdzie zyskali najwięcej?
+Zosiu, zrobili na tobie wrażenie?
+Zosiu, mogą pojechać lepiej?
+
+## ask_car | lead | normal
+Zosiu, co jest wyjątkowego w tym aucie?
+Zosiu, czy to auto jest trudne w prowadzeniu?
+Zosiu, jaka jest historia tego auta?
+Zosiu, wzięłabyś to auto na ten odcinek?
+
+## ask_studio | lead | normal
+Zosiu, co mówią ci liczby?
+Zosiu, kto wygląda mocno w tabeli?
+Zosiu, czy ktoś pobije najlepszy czas?
+Zosiu, gdzie wygrywa się i przegrywa czas?
+
+## ack_colour | lead | normal
+Świetnie powiedziane, Zosiu.
+To ma tyle sensu, Zosiu.
+Zapamiętam to, Zosiu.
+W punkt, jak zawsze.
+Ty już to robiłaś, prawda, Zosiu?
+Lepiej bym tego nie ujął.
+Zosiu, jesteś chodzącą encyklopedią rajdów.
+Święta prawda.
+Zapisuję to sobie.
+Właśnie dlatego cię tu mamy, Zosiu!
+Dobrze powiedziane.
+Za każdym razem, kiedy mówisz, czegoś się uczę, Zosiu.
+
+## ack_funny | lead | normal
+Ha! Genialne, Zosiu!
+Ha, ha! Przestań!
+Zosiu! Zabijasz mnie!
+Ha! To trzeba wydrukować na kubku!
+Och, dobre. Ha!
+Ha, ha, ha! Cała Zosia!
+
+## colour_ask | colour | normal
+Marku, myślisz, że to utrzymają?
+Marku, co ci mówi przeczucie?
+Marku, pierwsza piątka czy nie?
+Marku, czy nie są zbyt odważni?
+Marku, ty byłbyś tak szybki?
+Marku, jak myślisz, jak to się skończy?
+
+## lead_answer | lead | normal
+Powiem ci na mecie, Zosiu!
+Serce mówi tak, głowa mówi poczekaj!
+Za blisko, żeby przesądzać, Zosiu!
+Bardzo chciałbym powiedzieć tak!
+Nie zapeszajmy, Zosiu!
+Zapytaj mnie za dwie minuty!
+Nic nie mówię, Zosiu!
+Wkrótce się dowiemy!
+
+## cut_in | lead | high
+Przepraszam, Zosiu, patrz na to!
+Zatrzymaj tę myśl, Zosiu!
+Zosiu, szybko, patrz!
+Czekaj, czekaj, Zosiu!
+Zosiu, muszę ci przerwać!
+Zosiu, coś się dzieje!
+
+## pace_p1 | colour | high
+To tempo na zwycięstwo, Marku.
+Na kursie po pierwsze miejsce.
+W tej chwili tempo lidera.
+To dałoby im pierwsze miejsce.
+Obecnie najszybsi na trasie.
+
+## pace_podium | colour | normal
+Na kursie po podium.
+To tempo na podium.
+Pierwsza trójka w tym tempie.
+Podium jest w zasięgu, Marku.
+Na trasie są na miejscach na podium.
+
+## pace_top5 | colour | normal
+W tej chwili tempo na pierwszą piątkę.
+Zmierzają do pierwszej piątki.
+Na razie przejazd na pierwszą piątkę.
+Piąte miejsce albo lepiej w tym tempie.
+
+## pace_top10 | colour | normal
+Tempo na pierwszą dziesiątkę.
+Zmierzają do pierwszej dziesiątki.
+W tym tempie w pierwszej dziesiątce.
+Na razie przejazd na pierwszą dziesiątkę.
+
+## pace_back | colour | calm
+W tym tempie dalej w tabeli.
+Na razie to nie jest szybki przejazd.
+Na razie daleko od najlepszych czasów.
+W tym tempie niżej w klasyfikacji.
+
+## funny_drive | lead | normal
+Ten kierowca hamuje później, niż ja wstaję w poniedziałek.
+Gdybym tak jeździł do sklepu, zabraliby mi prawo jazdy dożywotnio!
+Drzewa biją brawo. Albo to wiatr.
+Ten pilot zarabia dziś na każdy grosz.
+To auto ma więcej kątów niż moje zadanie z geometrii!
+Myślę, że auto bawi się lepiej niż ktokolwiek.
+Gdzieś płacze komplet opon.
+To nie jest tor jazdy, to dzieło sztuki!
+Moje auto rozpadłoby się od samego patrzenia.
+Ten garb prawie wysłał ich do przyszłego tygodnia!
+
+## colour_funny | colour | normal
+Kiedyś próbowałam tak wprowadzić w poślizg wózek w supermarkecie. Ochrona chciała porozmawiać.
+Kierowcy rajdowi mają dwie prędkości: do dechy i przerwa na obiad.
+W opisie pilota pewnie jest teraz tylko "ratunku".
+To auto widziało więcej drzew niż leśniczy.
+Marek też tak jeździ. Na parkingach. Bardzo powoli.
+Myślę, że auto jest odważniejsze niż kierowca.
+Podobno naturalnym środowiskiem auta rajdowego jest rów.
+Gdyby te opony mogły mówić, poprosiłyby o urlop.
+To najdroższy sposób na przejazd przez las.
+Nie zgubili się. To droga się przesunęła.
+
+## laugh_colour | colour | laugh
+Ha, ha, ha, och, Marku.
+Ha! Jesteś niemożliwy.
+Ha, ha, przestań!
+Hi, hi. Ojej.
+Ha, ha, ha! To okropne!
+
+## laugh_lead | lead | laugh
+Ha, ha, ha! Och, Zosiu!
+Ha! Uwielbiam!
+Ha, ha, to genialne!
+Ho, ho! Och, to dobre!
+Ha, ha, ha! Dość!
+
+## welcome | lead | high
+Witamy w ACR Daily! Ruszamy na rajd!
+Cześć i witamy! Odcinek jest otwarty!
+Witamy wszystkich! Przed nami wielki dzień rajdowy!
+Witamy na transmisji! Czas na daily!
+Witamy w ACR Daily! Rozgośćcie się!
+Cześć wszystkim! Dzisiejszy odcinek czeka!
+Witamy ponownie w ACR Daily!
+Dobrze, że jesteście z nami! Witamy!
+Witamy, fani rajdów! Zaczynamy!
+Witamy! Zegary są gotowe!
+
+## welcome_named | lead | high
+Cześć i witamy w ACR Daily! Jestem Marek, a obok mnie jak zawsze Zosia. Zaczynamy!
+Witamy wszystkich! Tu Marek, obok mnie Zosia, i mamy dla was świetny odcinek!
+Miło was widzieć! Jestem Marek, to jest Zosia, a to jest ACR Daily!
+Witamy w programie! Jestem Marek, razem ze wspaniałą Zosią!
+Cześć, fani rajdów! Marek i Zosia z wami przy dzisiejszym daily!
+
+## intro_reply | colour | normal
+Dzięki, Marku. Miło tu być.
+Cześć wszystkim. Co za odcinek mamy dzisiaj.
+Dzięki, Marku. Jestem gotowa, kiedy ty jesteś.
+Cześć, Marku. Zobaczmy dziś trochę odważnej jazdy.
+Dziękuję, Marku. To będzie dobry dzień.
+
+## signoff | lead | normal
+To na razie wszystko z kabiny. Do zobaczenia na odcinkach!
+Skończył nam się czas! Dzięki za oglądanie ACR Daily!
+To wszystko od nas. Jedźcie ostrożnie!
+Dzięki, że byliście z nami! Do następnego razu!
+Od Zosi i ode mnie: do zobaczenia!
+
+## signoff_reply | colour | normal
+Do widzenia wszystkim. Do następnego razu!
+Na razie! Trzymajcie się drogi!
+Dzięki za oglądanie! Uważajcie na siebie!
+Do zobaczenia, wszyscy!
+
+## studio_top | lead | normal
+Oto czołówka tabeli w tej chwili!
+Spójrzmy na liderów!
+Czołówka dzisiejszej klasyfikacji!
+Oto ci, którzy prowadzą!
+To są dzisiejsi najszybsi!
+Tabela w obecnej postaci!
+
+## studio_lines | lead | normal
+Spójrzmy na tory jazdy liderów!
+Tak najszybsi jadą trudny fragment!
+Tory jazdy liderów przez najtrudniejszą część!
+Patrz, jak najlepsi biorą ten fragment!
+
+## studio_sectors | lead | normal
+Rozbijmy to na sektory!
+Oto czasy sektorów!
+Gdzie robi się czas? W sektorach!
+Sektor po sektorze, oto historia!
+
+## studio_stage | lead | normal
+Rzućmy okiem na dzisiejszy odcinek!
+Oto odcinek, który wszyscy dziś jadą!
+Dzisiejsza trasa!
+Poznajmy dzisiejszy odcinek!

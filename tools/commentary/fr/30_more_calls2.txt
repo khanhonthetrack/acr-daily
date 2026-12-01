@@ -1,0 +1,336 @@
+# Encore des annonces et des réponses : les frayeurs, les pointages, les arrivées, le studio.
+
+## big_moment | lead | peak
+Oh là là ! Quel moment !
+C'était tout au bord !
+Ils ont failli finir dans les arbres !
+Rattrape-la ! Rattrape-la ! Rattrapée !
+C'était terrifiant !
+Sauvage, sauvage, sauvage !
+Comment ils l'ont gardée sur la route ?
+Mon cœur s'est arrêté !
+Tiens bon ! Tiens bon !
+En travers à pleine vitesse !
+Qu'on donne une médaille à cet équipage !
+Un sauvetage incroyable !
+
+## impact | lead | peak
+Ils ont accroché le talus !
+Fort contre le bord du fossé !
+Ça, c'est un gros boum !
+Contact avec le décor !
+Ils ont embrassé le mur !
+Ça va secouer les dents !
+Crac !
+Vlan ! Dans le talus !
+
+## stop | lead | peak
+Ils s'immobilisent !
+La voiture ne bouge pas !
+Bloqués sur la spéciale !
+Ils sont à l'arrêt !
+Oh non, c'est un arrêt !
+Catastrophe ! Ils sont arrêtés !
+
+## reset | lead | high
+Retour sur la route !
+Rattrapé, et c'est reparti !
+Ils ont remis la voiture sur la bonne trajectoire !
+De nouveau dans la course !
+Et de retour sur la spéciale !
+
+## moving_again | lead | high
+Ils repartent de plus belle !
+Ça roule à nouveau !
+La voiture se remet en mouvement !
+De nouveau à pleine vitesse !
+Ça repart, ouf !
+
+## jump | lead | high
+Ils s'envolent sur la bosse !
+Gros décollage !
+Ils planent dans les airs !
+Encore une fois en l'air !
+Il y a du jour sous les roues !
+En haut, en haut, et loin !
+
+## launch | lead | high
+Ils s'élancent dans la spéciale !
+Départ dans un nuage de poussière !
+Ils sont lancés !
+Le chrono tourne, et ils sont partis !
+
+## split_fastest_small | lead | high
+Les plus rapides au pointage, de justesse !
+Devant avec la plus fine des marges !
+Un temps violet, tout juste !
+Ils chipent le meilleur intermédiaire !
+Plus rapides que tout le monde, d'un cheveu !
+
+## split_fastest_big | lead | peak
+Un rythme énorme au pointage !
+C'est un écart énorme !
+Ils ont des secondes d'avance !
+Ils pulvérisent les intermédiaires !
+Quel intermédiaire !
+
+## split_close | lead | high
+À quelques centimètres au pointage !
+Presque rien entre eux !
+Pile dans le rythme du leader !
+Si, si serré au pointage !
+Un écart minuscule !
+
+## split_down_small | lead | normal
+Juste un petit peu derrière au pointage.
+Un petit retard.
+Légèrement derrière le leader.
+Pas loin du tout.
+À portée de main.
+
+## split_down_med | lead | normal
+Ils ne sont pas dans le rythme ici.
+Quelques secondes derrière.
+Le temps file.
+Pas tout à fait au rendez-vous aujourd'hui.
+En retard, mais ils se battent.
+
+## split_down_big | lead | normal
+Un gros retard à ce pointage.
+Ils peinent sur celle-ci.
+Très loin de la tête.
+
+## split_down_huge | lead | calm
+Énormément de temps perdu.
+Quelque chose a dû mal se passer.
+Très, très loin au pointage.
+C'est un gros problème.
+
+## finish_fastest | lead | peak
+Le nouveau meilleur temps ! Incroyable !
+Tout en haut ! Un passage incroyable !
+Les plus rapides ! Quelle performance !
+Ils ont battu tout le monde !
+Une toute nouvelle référence !
+
+## finish_close | lead | peak
+Rageant ! Juste derrière !
+Douloureusement près du sommet !
+À une fraction !
+Presque le meilleur temps !
+Si près que ça fait mal !
+
+## finish_podium | lead | high
+Un temps de podium, bravo !
+Top trois ! Superbe !
+Et les voilà sur le podium !
+Un passage de podium fantastique !
+
+## finish_top10 | lead | high
+Une arrivée dans le top dix !
+Dans le top dix, beau travail !
+C'est un temps solide dans le top dix !
+Un bon résultat, top dix !
+
+## finish_mid | lead | normal
+Un temps dans le peloton.
+Solide, à défaut d'être spectaculaire.
+Quelque part au milieu du classement.
+Un passage correct jusqu'à l'arrivée.
+
+## finish_slow | lead | calm
+Pas leur jour, mais arrivés sans casse.
+Lent, mais régulier jusqu'au bout.
+Ils sont arrivés au bout. C'est déjà ça.
+Une dure, mais ils sont passés.
+
+## finish_first | lead | high
+Les premiers à l'arrivée aujourd'hui !
+Le premier temps au classement !
+Ils sont les premiers rentrés !
+Le premier temps est tombé !
+
+## retired | lead | normal
+Ils abandonnent, malheureusement.
+C'est la fin de leur passage.
+Abandon sur la spéciale.
+Une triste fin pour ce passage.
+Ils ne finiront pas celle-là.
+
+## gaining | lead | normal
+Ils trouvent du temps !
+L'écart fond !
+Ils reprennent des secondes !
+Un passage solide pour eux !
+
+## losing | lead | normal
+Ils perdent le contact avec la tête.
+Le temps leur file entre les doigts.
+Un passage difficile pour eux.
+
+## final_km | lead | high
+La dernière portion !
+Presque à la maison !
+L'arrivée les appelle !
+
+## colour_good | colour | high
+Ils se surpassent, Rémy.
+C'est un passage superbe.
+Absolument dedans.
+C'est du pilotage de très haut niveau.
+Ils lisent si bien la route.
+
+## colour_bad | colour | calm
+Ils seront déçus de ça.
+Ce passage ne leur a pas souri.
+Un peu brouillon par là.
+Ils se sont un peu égarés.
+
+## colour_finish | colour | normal
+Un bon effort, tout compte fait.
+Je pense qu'ils en seront satisfaits.
+C'est un reflet assez juste de leur rythme.
+Un passage propre, et ça vaut beaucoup.
+Ils voudront trouver un peu plus la prochaine fois.
+
+## colour_fastest | colour | high
+C'est un passage spécial, Rémy.
+Remarquable. Vraiment remarquable.
+Ils ont fixé la référence aujourd'hui.
+Tous les autres sont à la poursuite maintenant.
+
+## colour_stop | colour | normal
+Ce n'est pas une bonne nouvelle.
+Croisons les doigts pour que ce soit une petite chose.
+Chaque seconde compte, et ils en perdent beaucoup.
+J'espère que la voiture pourra être sauvée.
+
+## colour_impact | colour | normal
+J'espère que ce n'était que de la carrosserie.
+Ça va laisser une trace sur la voiture.
+Un rude coup pour la voiture.
+Ils vérifieront les roues après ça.
+
+## colour_moment | colour | high
+Des réflexes incroyables !
+Ça, c'était à vous arrêter le cœur.
+Quel rétablissement.
+Des nerfs d'acier, Rémy.
+
+## colour_reset | colour | normal
+Ils ont perdu du temps, mais ils sont repartis.
+Le calme, maintenant, c'est la clé.
+De retour sur la route. On respire.
+Ça fera une histoire à raconter plus tard.
+
+## colour_launch | colour | normal
+Un départ solide.
+Bon départ, sans drame.
+Propre en quittant la ligne.
+Ils sont bien partis.
+
+## colour_jump | colour | normal
+C'est un magnifique saut.
+Très bon contrôle en l'air.
+Réception parfaite.
+La voiture a bien encaissé.
+
+## studio_top | lead | normal
+Le classement, tel qu'il est en ce moment !
+Voici qui est en tête !
+Les plus rapides du jour, en un coup d'œil !
+
+## studio_lines | lead | normal
+Comparons les trajectoires les plus rapides !
+Comment les leaders abordent le passage piégeux !
+Un regard sur les trajectoires des leaders !
+
+## studio_sectors | lead | normal
+Les temps par secteur, un par un !
+Plongeons dans les secteurs !
+Là où les secondes se sont gagnées !
+
+## studio_stage | lead | normal
+Voici la spéciale elle-même !
+La route du jour, du départ à l'arrivée !
+Étudions la spéciale !
+
+## colour_studio | colour | normal
+Le rythme en tête est implacable.
+Les temps par secteur sont fascinants aujourd'hui.
+Je pense que le meilleur temps est tout à fait battable.
+Il y a une vraie bataille pour le podium.
+Le milieu du classement est incroyablement serré.
+J'aimerais voir quelqu'un de nouveau en tête aujourd'hui.
+
+## welcome_tv | lead | high
+Bienvenue sur ACR Daily TV ! En direct des spéciales !
+Ici ACR Daily TV, et nous sommes en direct !
+Bienvenue sur la chaîne ! Du rallye toute la journée !
+Ravis de vous avoir avec nous sur ACR Daily TV !
+Bienvenue sur ACR Daily TV ! Allons trouver l'action !
+
+## welcome_tv_named | lead | high
+Bienvenue sur ACR Daily TV ! Je suis Rémy, avec Vivienne, et nous sommes en direct des spéciales !
+Ici ACR Daily TV ! Rémy au micro, Vivienne à côté de moi, prêts pour du rallye !
+Bonjour et bienvenue sur ACR Daily TV ! Rémy et Vivienne avec vous toute la journée !
+
+## intro_reply | colour | normal
+Bonjour, Rémy. Bonjour à tous. Profitons-en.
+Ravie d'être là. C'est une belle spéciale aujourd'hui.
+Merci, Rémy. Mes notes sont prêtes.
+Bonjour à tous. Installez-vous, ça va être bien.
+
+## stop_long | lead | normal
+Ils sont toujours coincés.
+Ça fait longtemps qu'ils sont arrêtés maintenant.
+Toujours aucun signe de mouvement.
+Ça leur coûte très cher.
+
+## halfway | lead | normal
+La mi-parcours est passée !
+La moitié de faite, la moitié à faire !
+La seconde moitié commence !
+
+## hairpin | lead | normal
+On entre dans l'épingle !
+Une serrée, et ils tournent !
+Frein à main, et demi-tour !
+Doucement, doucement, autour de l'épingle !
+
+## flat_out | lead | high
+Pied au fond !
+À fond, plancher !
+Rien de retenu !
+Jusqu'au bout !
+
+## on_for_win | lead | high
+Ça pourrait être le passage gagnant !
+Ils sont partis pour la première place !
+Un vainqueur potentiel ici !
+Regardez bien, ça pourrait être le bon !
+
+## colour_intro | colour | normal
+Je pense qu'on va voir des temps rapides aujourd'hui.
+Les premiers partis auront la route la plus propre.
+Une spéciale qui change beaucoup au fil de la journée.
+Ici, tout est une question de rythme.
+Sur celle-ci, il faut faire confiance aux notes.
+
+## colour_ask | colour | normal
+Rémy, tu crois qu'ils vont prendre la tête ?
+Rémy, ils poussent trop ?
+Rémy, tu prendrais ce risque ?
+Rémy, ton pronostic ?
+
+## lead_answer | lead | normal
+Je ne parierais jamais contre eux, Vivienne !
+Je garde mon pronostic pour moi !
+On va le découvrir ensemble !
+Trop tôt pour le dire !
+
+## tv_move | lead | normal
+On va faire un tour sur l'autre spéciale !
+On passe à l'autre daily !
+Voyons qui roule sur l'autre spéciale !
+On bascule sur l'autre daily maintenant !

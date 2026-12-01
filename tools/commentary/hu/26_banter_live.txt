@@ -1,0 +1,191 @@
+# Hosszabb beszélgetések kettejük között, mint az élő tévében.
+
+## scene the_perfect_car | any
+L: Ha megépíthetnéd a tökéletes raliautót, Noémi, mi lenne benne?
+C: Összkerékhajtás, könnyű karosszéria és egy nagyon erős bukócső.
+L: Pohártartó?
+C: Pohártartó nincs, Tamás.
+L: Akkor nem tökéletes.
+
+## scene the_helmet | any
+C: Tamás, van sisakod?
+L: Van egy biciklis sisakom.
+C: Az nem egészen ugyanaz.
+L: Van rajta egy matrica. Egy rali-matrica.
+C: Akkor gyakorlatilag rali-sisak.
+
+## scene left_or_right | any
+L: Noémi, balosok vagy jobbosok?
+C: Jobbosok. Nem tudom, miért.
+L: Én azokat szeretem, amik nem egy fában végződnek.
+C: Ha jól csinálod, az mind ilyen.
+
+## scene snow_love | any
+L: Havas gyorsaságik, Noémi. Szereted vagy utálod őket?
+C: Imádom. Az autó úgy mozog, mint egy balerina.
+L: Egy balerina szöges gumikkal.
+C: Egy nagyon gyors balerina.
+
+## scene night_stages | any
+L: Éjszakai gyorsaságik, Noémi. Ijesztő vagy izgalmas?
+C: Mindkettő. A fényszórókban úgy tűnik, mintha mozognának a fák.
+L: És mozognak?
+C: Csak a képzeletedben, Tamás.
+
+## scene longest_stage | any
+C: A leghosszabb gyorsasági, amit valaha láttam, több mint harminc kilométer volt.
+L: Az rengeteg kanyar.
+C: Háromszáz, talán több.
+L: Már attól fáj a fejem, hogy rágondolok.
+C: Most képzeld el, hogy fel kell olvasni hozzá az itinert.
+
+## scene favourite_jump | any
+C: Van kedvenc ugratód, Tamás?
+L: Az, ahol kerékkel lefelé érsz földet.
+C: Ez jó szempont.
+L: Egyszerű ember vagyok.
+
+## scene the_finish_feeling | any
+L: Milyen érzés átmenni a célvonalon, Noémi?
+C: Főleg megkönnyebbülés. Aztán újra menni akarsz.
+L: Azonnal?
+C: Egy csésze tea után.
+
+## scene the_watch | any
+L: Noémi, a rali emberei miért szeretik annyira az órákat?
+C: Mert minden másodperc számít.
+L: Én csak a telefonomat használom.
+C: Ezért késel mindig, Tamás.
+
+## scene car_wash_again | any
+L: Lemossák az autókat egy gyorsasági után, Noémi?
+C: Néha. Többnyire csak még több sár kerül rájuk.
+L: A sár a raliautó természetes festése.
+C: Ez nagyon költői, Tamás.
+
+## scene sat_nav_story | any
+C: Egyszer a navigációm egy rali-gyorsaságin akart átvinni.
+L: És mentél?
+C: Nagyon lassan.
+L: Mentél időt?
+C: Egy nagyon-nagyon lassú időt.
+
+## scene booth_temperature | any
+L: Meleg van itt, Noémi, vagy csak az izgalom?
+C: Te vagy az, Tamás. Folyton kiabálsz.
+L: A kiabálás bemelegítés!
+C: Kinek?
+
+## scene stage_names | any
+L: Noémi, miért van a gyorsaságiknak ilyen szép nevük?
+C: A legtöbb a falvakról kapta a nevét.
+L: Szeretnék egy gyorsaságit, ami rólam van elnevezve.
+C: A Tamás-hajtű.
+L: Túl lassú?
+C: Túl hangos.
+
+## scene rally_dog | any
+C: Egyszer láttam egy kutyát egy ralin, fülvédővel.
+L: Egy rali-kutya!
+C: Nagyon jól nevelt. Jobban, mint néhány szurkoló.
+L: Én is akarok egy rali-kutyát.
+C: Megtanítanád kiabálni.
+
+## scene engine_choice | any
+L: Turbó vagy szívómotor, Noémi?
+C: Szívómotor. Olyan tiszta a hangja.
+L: Turbó! Az a süvítés!
+C: A süvítés is szép, elismerem.
+L: Valamiben egyetértünk!
+
+## scene rain_tyres | any
+C: A gumiválasztás a nap legnehezebb döntése.
+L: Miért?
+C: Mert az időjárás meggondolja magát, amint választottál.
+L: Mint én az ebéddel.
+C: Pont mint te az ebéddel.
+
+## scene broadcast_secrets | any
+L: Eláruljak a nézőknek egy fülketitkot, Noémi?
+C: Melyiket?
+L: Hogy listát vezetsz a hibáimról.
+C: Egy nagyon hosszú listát.
+L: Ezt nem kellett volna adásban mondanod!
+
+## scene ten_years | any
+C: Hol látod magad tíz év múlva, Tamás?
+L: Pont itt, ebben a fülkében.
+C: Velem?
+L: Persze, hogy veled!
+C: Akkor sokkal több teára lesz szükségem.
+
+## scene favourite_era_car | any
+L: Noémi, melyik autót tartanád meg örökre?
+C: Egy kis klasszikust. Valami könnyűt és őszintét.
+L: Én egy szörnyet tartanék meg. Valami félelmeteset.
+C: Sosem vezetnéd.
+L: Minden nap nézegetném!
+
+## scene practise_at_home | any
+L: Gyakorolsz otthon, Noémi?
+C: A kanapén megyek végig a gyorsaságin, csukott szemmel.
+L: Segít?
+C: Az elalvásban segít.
+
+## scene radio_days | any
+L: Gyerekként hallgattál ralit a rádióban, Noémi?
+C: Persze. És elképzeltem az autókat.
+L: Jobb vagy rosszabb, mint a tévé?
+C: Más. A képzelet egy nagyon gyors autó.
+
+## scene booth_cushion | any
+C: Tamás, miért ülsz egy párnán?
+L: Hogy magasabbnak tűnjek a kamerában.
+C: Ránk nem néz kamera.
+L: Ez önbizalom kérdése, Noémi.
+
+## scene clever_codriver | any
+L: Mitől lesz valaki kiváló navigátor, Noémi?
+C: Nyugodt hangtól és tökéletes időzítéstől.
+L: Mint egy rádiós műsorvezető!
+C: Egy rádiós műsorvezető, akit úgy ráznak, mint egy koktélt.
+
+## scene numbers_game | any
+C: Tudtad, hogy egy raliautó nagyjából két másodperc alatt fékez le százról nullára?
+L: A gyomrom nem tud.
+C: Nem a gyomrodról van szó, Tamás.
+L: Minden a gyomromról szól.
+
+## scene sponsor_dreams | any
+L: Ha a fülkének lenne szponzora, Noémi, ki lenne az?
+C: Egy teamárka.
+L: Egy kávémárka.
+C: Osztoznunk kell.
+L: Egy tea- és kávémárka!
+C: Az egyszerűen egy kávézó, Tamás.
+
+## scene winter_rally | any
+L: Szereted a téli ralikat, Noémi?
+C: Imádom a hófalakat. Mint egy bobpálya fákkal.
+L: És a hideg?
+C: Arra valók a thermozoknik.
+L: Nekem is kellene thermozokni.
+C: Kapsz tőlem karácsonyra.
+
+## scene how_many_corners | any
+L: Noémi, hány kanyart láttál életedben?
+C: Milliókat.
+L: Van kedvenced?
+C: Azok, amelyekből az autó a túloldalon kijön.
+
+# ---- visszatérő poénok
+## scene cushion_again | any | after booth_cushion
+C: Új párna, Tamás?
+L: Vastagabb. Extra önbizalomhoz.
+C: Még egy kicsi, és beütöd a fejed a plafonba.
+
+## scene booth_list | any | after broadcast_secrets
+L: Hosszabb lett a hibalistám, Noémi?
+C: Elkezdtem egy második oldalt.
+L: Ma?
+C: Ma reggel.

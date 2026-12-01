@@ -1,0 +1,490 @@
+# Encore plus de tout ce qu'ils annoncent (deux fois plus de lignes, bavards comme à la télé en direct).
+
+## filler_drive | lead | normal
+Ils trouvent un très joli rythme maintenant.
+Regardez comme cette voiture change de direction !
+À fond entre les arbres ici !
+Ils attaquent vraiment ce passage !
+Gros freinage, et c'est reparti !
+Ça passe très vite par ici !
+Ils entrent dans la forêt, et la route se resserre !
+Bien propre dans cet enchaînement !
+Le moteur hurle, et moi aussi !
+Regardez la poussière qui reste suspendue derrière eux !
+Ils utilisent chaque centimètre de cette route !
+Courageux sur cette bosse !
+On rétrograde, et on passe l'épingle !
+La voiture danse sur le fil ici !
+Précis, rapide, maîtrisé. Superbe !
+Quel tronçon de route !
+Reste propre, reste propre !
+Ils emmènent une vitesse folle par ici !
+Le copilote doit parler sans arrêt ici !
+On entre dans la série de virages suivante !
+Ils ont trouvé un rythme, et ils ne le lâchent plus !
+Chaque virage un peu plus vite !
+La route serpente, et ils serpentent avec elle !
+En travers, et de nouveau droits !
+Bien serré à la corde de ce gauche !
+Aucune marge d'erreur ici !
+C'était tout près du talus !
+Une petite dérive tout en douceur dans celui-là !
+Gros freinage pour le carrefour, et c'est reparti !
+On passe les rapports tôt en sortie, tout en douceur !
+La voiture travaille dur sur cette route bosselée !
+Engagement total dans les parties rapides !
+Ils freinent tellement tard !
+Regardez comme ils posent la voiture pile au bord !
+Sur la bosse, et la voiture s'allège !
+Ça, c'est du vrai pilotage de rallye !
+On traverse le village maintenant !
+Une longue ligne droite, et le moteur chante !
+Collé à la corde !
+L'arrière décroche, et ils le rattrapent !
+Gaz, frein, gaz ! Quelle danse !
+Cette partie de la spéciale est tellement rapide !
+On entre dans la partie sinueuse et serrée !
+Ils passent par le chas de l'aiguille ici !
+Regardez la vitesse à l'approche de ce virage !
+Ils sont pile à la limite ici !
+Tout en calme dans le passage étroit !
+La voiture rue dans les ornières !
+Un petit coup de volant, et ça passe !
+Une maîtrise magnifique !
+Ils ne lâchent pas un centimètre !
+Ça grimpe maintenant, dans les collines !
+Ça descend, et la vitesse monte !
+Des mains bien calmes sur le volant !
+Un passage très confiant jusqu'ici !
+On passe à l'ombre des arbres !
+Et on ressort à découvert !
+Ils attaquent chaque virage !
+Quel son dans la forêt !
+Ça pousse, ça pousse, ça pousse !
+
+## colour_chat | colour | normal
+Les meilleurs donnent l'impression que la voiture est sur des rails.
+Le rythme, c'est tout sur une spéciale comme celle-ci, Rémy.
+On peut perdre une seconde dans un seul virage et ne jamais la récupérer.
+L'astuce, c'est d'être rapide là où c'est facile de l'être.
+La plupart perdent du temps en sortie, pas en entrée.
+Le revêtement change énormément d'un passage à l'autre.
+La concentration, c'est le plus dur. Neuf minutes sans le moindre relâchement.
+Je regarde toujours les mains. Des mains calmes, c'est un passage rapide.
+On ne gagne pas un rallye dans le premier virage, mais on peut le perdre.
+La voix du copilote, c'est le son le plus important dans cette voiture.
+Une bonne reconnaissance fait un bon passage. Une excellente fait un vainqueur.
+Regardez comme ils tournent tôt. Ça, c'est l'expérience.
+La vitesse, c'est facile. Savoir où ne pas l'utiliser, c'est ça le plus dur.
+C'est sur les bosses que les courageux gagnent du temps.
+Les pneus doivent commencer à chauffer maintenant.
+Sur la terre, on braque autant avec l'accélérateur qu'avec le volant.
+Sur l'asphalte, tout est question de précision. De centimètres.
+Sur la neige, c'est une question de patience. La voiture finira par tourner.
+Je dis toujours qu'un pilote coulé est un pilote rapide.
+La voiture leur parle en permanence à travers le volant.
+Un bon pilote de rallye écoute sa voiture.
+On peut deviner beaucoup de choses au bruit du moteur.
+C'est dans les zones de freinage qu'on sépare les bons des grands.
+Le rallye est le seul sport où l'arène change tous les dix mètres.
+Chaque spéciale a un virage qui mord. Tout l'art, c'est de savoir lequel.
+La plupart des accidents arrivent dans les virages faciles, pas dans les difficiles.
+La fatigue, ça existe. Les derniers kilomètres sont les plus durs.
+Les meilleurs passages paraissent souvent lents depuis l'intérieur.
+J'ai vu des pilotes gagner d'un dixième et perdre d'un dixième sur la même spéciale.
+Le transfert de masse, c'est le secret. Freiner pour tourner, accélérer pour sortir.
+Le passage parfait n'existe pas. Seulement un passage un peu moins imparfait.
+Chaque mètre de cette route a été appris par quelqu'un.
+L'arrière de la voiture essaie toujours de doubler l'avant.
+Une voiture de rallye, c'est un merveilleux compromis entre vitesse et survie.
+Les notes doivent correspondre aux yeux du pilote. Sinon, c'est de la devinette.
+J'adore voir quelqu'un trouver son rythme au milieu d'une spéciale.
+La confiance se construit virage après virage. On la voit venir.
+On ne peut pas simuler l'engagement. Le chrono le sait toujours.
+La trajectoire qui a l'air lente est souvent la plus rapide.
+La route s'use un peu plus à chaque voiture.
+C'est une spéciale qui récompense le courage et punit la gourmandise.
+Un petit lever de pied par-ci par-là peut sauver tout un passage.
+Les plus rapides sont souvent ceux qui freinent le moins.
+Certains virages se prennent à la foi. Les notes disent à fond, alors on y va à fond.
+Entre un grand passage et un accident, il y a souvent un centimètre.
+Regardez la trajectoire. Ils redressent la route partout où ils peuvent.
+La voiture flotte presque ici. Un équilibre superbe.
+J'aimerais bien savoir combien d'heures ils ont dormi cette nuit.
+Sur cette spéciale, les réglages font une énorme différence.
+Tout est question d'élan à emmener dans les virages.
+Sur la terre, on ne se bat pas avec la voiture. On danse avec elle.
+Regardez comme ils se servent du dévers pour faire tourner la voiture.
+Des mains calmes, des pieds rapides. Voilà la formule.
+Le plus dur en rallye, c'est d'être courageux au bon moment.
+Un bon copilote peut calmer son pilote en un seul mot.
+Ils lisent magnifiquement la route devant eux.
+Chaque bosse de cette route fait sortir la voiture de sa trajectoire.
+Certains passages demandent du courage, d'autres de la patience. Ici, c'est la patience.
+Les repères de freinage sont piégeux ici. Un peu d'ombre, un peu de soleil.
+Sur une spéciale aussi longue, les pneus comptent autant que le pilote.
+Je pense qu'ils gardent quelque chose pour la dernière partie.
+La confiance entre pilote et copilote, c'est tout. On le voit bien ici.
+On entend le turbo travailler dur dans ces virages.
+J'adore une spéciale qui a un peu de tout : rapide, lent, montée, descente.
+C'est une route qui ne pardonne aucun moment de paresse.
+Les meilleurs n'ont jamais l'air pressés, même à fond.
+Chaque dixième vient de quelque part. Souvent du courage.
+Regardez comme la voiture est stable dans les lignes droites. Bon réglage.
+Ce sont ces moments-là qui décident de la journée.
+Sur cette spéciale, j'ai toujours l'impression que l'arrivée est à des kilomètres.
+
+## launch | lead | high
+Ils quittent la ligne, et ils sont partis !
+Allez, allez, allez !
+Un départ propre !
+Le feu passe, et ils s'élancent !
+Les voilà lancés dans la spéciale !
+Partis proprement de la ligne !
+Voilà le départ ! C'est parti !
+Un départ canon !
+Ils bondissent de la ligne !
+Partis ! La spéciale a commencé !
+Et le chrono tourne !
+C'est parti, avec un petit patinage !
+Un envol parfait !
+Dans la spéciale, à fond !
+Et les voilà en route !
+Un départ solide !
+Launch control, et partis !
+Ils sont partis, et la course est lancée !
+Ils quittent la ligne, direction le premier virage !
+
+## switch_car | lead | normal
+Allons voir une autre voiture maintenant !
+Direction un autre équipage sur la spéciale !
+Voyons comment ça se passe pour eux !
+Changement de voiture ! Voici un autre passage !
+Rejoignons cet équipage maintenant !
+En voici un autre sur la spéciale !
+Allons prendre des nouvelles de cette voiture !
+Place à un autre équipage !
+Une autre voiture sur la spéciale, regardons !
+Voyons ce que cet équipage sait faire !
+Voici quelqu'un d'autre sur la spéciale !
+Suivons celui-ci un moment !
+Un autre passage à savourer !
+Rattrapons cette voiture !
+Voyons comment se passe ce passage !
+On récupère un autre équipage !
+Celui-ci marche bien, regardons !
+Sautons à bord avec cet équipage !
+Et voici une autre voiture !
+Embarquons avec celui-ci !
+
+## start_line | lead | normal
+Sur la ligne de départ maintenant, prêts à partir !
+Le compte à rebours est lancé !
+On attend le feu !
+Grande respiration sur la ligne !
+Dernières vérifications, et prêts !
+Ils sont en place et attendent !
+Ça peut partir d'une seconde à l'autre !
+Le commissaire fait le décompte !
+Cinq, quatre, trois...
+Le moteur rugit sur la ligne !
+Tout est prêt au départ !
+Voici un nouveau passage !
+Sur la ligne, concentrés !
+Le calme avant la tempête !
+On attend le départ !
+
+## waiting | lead | normal
+Personne sur la spéciale en ce moment. On reste là.
+C'est calme sur la spéciale pour l'instant.
+On attend le prochain équipage.
+Une petite pause dans l'action.
+C'est calme, mais pas pour longtemps, j'en suis sûr.
+On attend le prochain pilote.
+La route est libre. Qui sera le suivant ?
+Personne là-bas pour le moment.
+Un moment pour souffler avant le prochain passage.
+On attend un courageux pour partir.
+La route est vide, pour l'instant.
+Toujours en attente de la prochaine voiture.
+Un petit creux dans l'action.
+D'une minute à l'autre, quelqu'un va partir.
+C'est calme sur la spéciale. Restez avec nous.
+Aucune voiture en course en ce moment.
+Les commissaires attendent aussi.
+Une pause dans les passages.
+La spéciale est prête pour le prochain équipage.
+On attend, on attend, on attend !
+
+## split_fastest_small | lead | high
+Juste devant au pointage !
+Un ou deux dixièmes d'avance !
+Devant, mais de justesse !
+Plus rapides, d'un cheveu !
+Vert au pointage, de justesse !
+Un poil plus rapides !
+Une marge minuscule, mais devant !
+Ils sont devant au pointage !
+Ça passe tout juste !
+Devant, avec la plus petite des marges !
+
+## split_fastest_big | lead | peak
+Largement devant au pointage !
+Énormément plus rapides !
+Une grosse avance au chrono !
+Ils volent ! Des secondes d'avance !
+C'est un intermédiaire énorme !
+Loin devant la référence !
+Une marge énorme !
+Regardez ce temps ! Largement devant !
+
+## split_close | lead | high
+Si serré au pointage !
+Presque à égalité !
+À un cheveu !
+Rien ne les sépare au pointage !
+Coude à coude ici !
+Juste derrière, d'un cheveu !
+Une fraction derrière !
+Pile dans le rythme !
+Pratiquement le même temps !
+Serré, tellement serré !
+
+## split_down_small | lead | normal
+Un peu en retard au pointage.
+Juste un peu hors du rythme.
+Deux ou trois secondes derrière.
+Légèrement plus lents ici.
+Pas loin, mais derrière.
+Un petit écart au pointage.
+En retard, mais toujours dans le coup.
+Encore un peu de temps à trouver.
+
+## split_down_med | lead | normal
+Ils perdent du temps.
+Un bon morceau de retard ici.
+Plusieurs secondes de retard.
+Pas dans le rythme au pointage.
+Du temps perdu là.
+Il leur faudra une grosse fin de spéciale.
+Derrière, et l'écart grandit.
+Ils perdent du terrain.
+
+## split_down_big | lead | normal
+Très loin au pointage.
+Beaucoup de temps perdu là.
+Ça fait beaucoup de temps.
+Ils sont bien loin du rythme.
+Une spéciale difficile pour eux.
+Loin derrière à ce stade.
+
+## finish_fastest | lead | peak
+Les plus rapides de tous ! Quel passage !
+C'est un nouveau meilleur temps ! Incroyable !
+En tête du classement ! Inouï !
+Ils sont les plus rapides ! Waouh !
+Les nouveaux leaders ! Quel pilotage !
+Meilleur temps du jour ! Fantastique !
+C'est désormais le temps à battre !
+Les plus rapides ! Absolument les plus rapides !
+Numéro un ! Quel moment !
+C'est le passage le plus rapide qu'on ait vu !
+
+## finish_podium | lead | high
+C'est un temps de podium !
+Dans le top trois !
+Un passage de podium ! Brillant !
+Top trois, et bien mérité !
+Sur le podium pour l'instant !
+Ça les place dans le top trois !
+Un podium pour cet équipage !
+Troisièmes ou mieux ! Superbe passage !
+
+## finish_top10 | lead | high
+Dans le top dix !
+Un temps de top dix !
+Solide, et dans le top dix !
+C'est un passage de top dix !
+Bien installés dans le top dix !
+Top dix ! Très joli !
+Un bon temps, digne du top dix !
+Et les voilà dans le top dix !
+
+## finish_mid | lead | normal
+Un temps de milieu de tableau.
+Arrivés sans encombre, au milieu du peloton.
+C'est un passage solide, milieu de tableau.
+Au milieu du classement pour eux.
+Un temps respectable.
+Ils se glissent au milieu du classement.
+Arrivés sans casse, dans le peloton.
+Pas mal, au milieu du plateau.
+
+## finish_close | lead | peak
+Si près du sommet !
+Juste derrière le meilleur temps !
+À un cheveu de la tête !
+Presque les plus rapides !
+Terriblement près !
+À moins d'une seconde du meilleur !
+Si près ! Waouh !
+Presque !
+
+## finish_slow | lead | calm
+Arrivés, et c'est ce qui compte.
+Au moins, ils sont passés.
+Un passage lent, mais ils sont au bout.
+Pas les plus rapides, mais ils ont fini.
+La ligne est franchie, sains et saufs.
+Ils voudront oublier celle-là.
+Au moins, ils sont arrivés.
+Une journée difficile au bureau.
+
+## stop | lead | peak
+Ils sont arrêtés !
+La voiture est immobile !
+Oh non, ils ne bougent plus !
+Arrêtés sur la spéciale !
+Oh oh ! Ils se sont arrêtés !
+La voiture s'est immobilisée !
+Ils sont coincés !
+Arrêtés ! Que s'est-il passé ?
+Plus aucun mouvement de la voiture !
+Ils sont hors course pour l'instant !
+
+## stop_long | lead | normal
+Toujours arrêtés.
+Ils ne bougent toujours pas.
+Un long arrêt, celui-là.
+Toujours immobiles là-bas.
+Ça prend du temps.
+Toujours aucun mouvement.
+Ils perdent beaucoup de temps.
+Toujours coincés.
+
+## impact | lead | peak
+Gros choc !
+Ils ont touché quelque chose !
+Contact ! C'était violent !
+Aïe ! Un gros impact !
+Bang ! Ça va laisser des traces !
+Ils ont accroché quelque chose là !
+Un choc sévère !
+Paf ! Dans le talus !
+C'était un sacré coup !
+Touché ! J'espère que ça va !
+
+## big_moment | lead | peak
+Énorme frayeur !
+Waouh ! C'était sauvage !
+Ils ont failli la perdre !
+Une glissade énorme !
+C'était si près !
+Accroche-toi !
+Quel sauvetage !
+En travers ! Tiens-la !
+Presque dehors !
+Grosse, grosse chaleur !
+
+## jump | lead | high
+Un envol énorme !
+Ils volent !
+Ça monte et ça passe !
+En l'air !
+Quel bond !
+Ils décollent !
+Décollage !
+Regardez-les voler !
+Haut dans les airs !
+Un saut énorme !
+
+## reset | lead | high
+De retour sur la route !
+Ils sont de nouveau dans le coup !
+Ils récupèrent !
+De retour sur la trajectoire !
+Ils roulent à nouveau !
+De retour dans la partie !
+Et les revoilà !
+Et c'est reparti pour eux !
+
+## moving_again | lead | high
+Ça repart !
+Ils bougent enfin !
+Et les voilà repartis !
+Ça bouge ! Bien !
+Le moteur démarre, et c'est reparti !
+Ils roulent de nouveau !
+De nouveau en route !
+
+## gaining | lead | normal
+Ils reviennent !
+Ils gagnent du temps maintenant !
+L'écart se réduit !
+Ils grignotent !
+Ils trouvent du temps ici !
+Ils accélèrent !
+Ils comblent l'écart !
+Ils récupèrent du terrain !
+
+## losing | lead | normal
+Ils perdent du temps ici.
+L'écart grandit.
+Ils reculent.
+Ils laissent filer du temps.
+Ils décrochent.
+Le rythme baisse.
+Pas leur meilleur passage.
+Encore du temps perdu.
+
+## flat_out | lead | high
+À fond !
+Pied au plancher !
+Attaque maximale !
+Accélérateur écrasé !
+Pas de lever de pied !
+Tout pour tout !
+Plein gaz !
+Absolument à fond !
+
+## final_km | lead | high
+Dernier kilomètre !
+On y est presque !
+L'arrivée est en vue !
+La dernière ligne droite maintenant !
+Ramenez-la à la maison !
+Les tout derniers virages !
+Presque sur la ligne !
+Un dernier effort !
+
+## halfway | lead | normal
+À mi-parcours !
+La moitié de la spéciale est faite !
+Au point de mi-course !
+Cinquante pour cent !
+À mi-chemin, et ça se passe bien !
+Le milieu de la spéciale maintenant !
+
+## hairpin | lead | normal
+Épingle serrée !
+On contourne l'épingle !
+Gros freinage pour l'épingle !
+Coup de frein à main !
+Ça pivote autour de l'épingle !
+Doucement, doucement, et on tourne !
+
+## on_for_win | lead | high
+Ils pourraient gagner celle-là !
+C'est un rythme de vainqueur !
+Ils visent la première place !
+En route pour le meilleur temps !
+Ça pourrait être le bon !
+Un passage gagnant se prépare !
+
+## tv_move | lead | normal
+On part sur l'autre daily !
+Direction l'autre spéciale !
+On change de spéciale !
+En route pour l'autre daily !
+Voyons ce qui se passe sur l'autre spéciale !
+Place à l'autre daily maintenant !

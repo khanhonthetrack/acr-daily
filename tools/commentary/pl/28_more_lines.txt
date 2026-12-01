@@ -1,0 +1,339 @@
+# Jeszcze więcej o odcinkach, autach, pogodzie, rozmowie i komentarzu.
+
+## stage_turini | colour | normal
+Turini od dziesięcioleci jest częścią Rajdu Monte Carlo.
+Na górze śnieg, na dole sucho: Turini uwielbia zaskakiwać.
+Każdy nawrót na Turini ma swoją historię.
+
+## stage_sisteron | colour | normal
+Drogi wokół Sisteron się otwierają, a prędkość szybko rośnie.
+Nad Sisteron czuwa cytadela, i nad kierowcami też.
+
+## stage_munster | colour | normal
+Drogi wokół Munster na kilku kilometrach prowadzą przez winnice i lasy.
+Ser jest tu słynny. Zakręty też powinny być.
+
+## stage_saverne | colour | normal
+Saverne karze każdego, kto za bardzo ścina. Rowy są głębokie.
+Odcinek, który bardziej nagradza precyzję niż odwagę.
+
+## stage_elatia | colour | normal
+Skały w Elatii są stare jak góry. I tak samo twarde.
+W Elatii auto, które dojedzie, często wygrywa.
+
+## stage_loutraki | colour | normal
+W Loutraki żar bije od drogi. Opony czują każdy stopień.
+Z daleka Loutraki wygląda łagodnie. Z bliska wcale.
+
+## stage_hafren_n | colour | normal
+Hopy na Hafren idą jedna za drugą. Opis musi być idealny.
+Walijskie lasy w najlepszym wydaniu, właśnie tutaj.
+
+## stage_hafren_s | colour | normal
+Hafren Południe płynie jak rzeka. Szybko i płynnie, jeśli zrobisz to dobrze.
+Długi, wymagający odcinek przez samo serce lasu.
+
+## stage_vargasen | colour | normal
+Śnieg jest tu mocno ubity. Kolce gryzą pięknie.
+Vargåsen to bardzo szybki odcinek na lodzie. Trzeba mieć nerwy ze stali.
+
+## stage_fredriksberg | colour | normal
+Hopy we Fredriksbergu na śniegu to jedne z najstraszniejszych skoków w rajdach.
+Las jest gęsty, a droga wąska. Wszędzie pełne zaangażowanie.
+
+## stage_london | colour | high
+Westminster nigdy czegoś takiego nie słyszał.
+Tamiza, Parlament i auto rajdowe przejeżdżające bokiem. Tylko w ACR.
+
+## stage_lousa | colour | normal
+Góry Lousã widziały najwybitniejszych kierowców w historii.
+Kibice znają tu każdy zakręt na pamięć.
+
+## stage_thierache | colour | normal
+W Thiérache żywopłoty chowają zakręty do ostatniej chwili.
+Spokojna wieś, dopóki nie przejedzie rajd.
+
+## stage_erables | colour | normal
+Mała droga z wielką osobowością.
+Klony stoją wzdłuż drogi jak widzowie.
+
+## stage_chile | colour | normal
+Chilijski szuter jest szybki i luźny. Auta po nim płyną.
+Ogromna prędkość przez sosnowe lasy.
+
+## stage_catalunya | colour | normal
+Kataloński asfalt jest gładki, ale zakręty przychodzą szybko.
+Odcinek dla precyzyjnych kierowców.
+
+## stage_corsica | colour | normal
+Korsyka nigdy nie daje ci prostej na tyle długiej, żeby odpocząć.
+Nawrót, nawrót, nawrót. A potem jeszcze jeden nawrót.
+
+## stage_greece_wrc | colour | normal
+Te skały potrafią w jednej chwili zakończyć rajd.
+Na tym greckim szutrze najpierw przetrwać, potem być szybkim.
+
+## stage_kenya | colour | normal
+Szerokie równiny Kenii wyglądają na łatwe. Kryją dziury i kamienie.
+Odcinek, na który auto musi być zbudowane tak, żeby wytrzymało.
+
+## stage_mexico | colour | normal
+Wysoko na wzgórzach drogi wiją się i wspinają.
+Silnikowi brakuje tu na górze powietrza.
+
+## stage_panzerplatte | colour | normal
+Betonowe płyty ze szczelinami, które trzęsą autem, aż się rozpada.
+Jeden z najbardziej przerażających odcinków w tym sporcie.
+
+## stage_arganil | colour | normal
+Szuter w Arganil to legenda. Szybko, płynnie i w kurzu.
+Tłumy w Arganil są częścią tej legendy.
+
+## stage_umea | colour | normal
+W Umeå śnieg jest głęboki, a dni krótkie.
+Zorza polarna, północne drogi, północna prędkość.
+
+## wx_clear | colour | normal
+Słońce i suche drogi. Dziś nie ma wymówek.
+Idealny dzień na szybki czas.
+Pogoda, o jakiej marzą kierowcy.
+
+## wx_cloud | colour | normal
+Szare niebo, ale droga wciąż sucha.
+Pochmurno i chłodno. Opony to polubią.
+Chmury nad nami. Oby nie spadł deszcz.
+
+## wx_fog | colour | normal
+Mgła między drzewami. Teraz opis to wszystko.
+Słaba widoczność. Zaufanie i odwaga.
+Dziś odcinek we mgle. Upiornie i ślisko.
+
+## wx_lightrain | colour | normal
+Lekka mżawka. Akurat tyle, żeby wszyscy się zastanawiali.
+Wilgotne drogi i przyczepność, która raz jest, a raz jej nie ma.
+
+## wx_rain | colour | normal
+Ulewny deszcz. Prawdziwy test nerwów.
+Wszędzie woda. Tylko delikatne ruchy.
+Leje jak z cebra. Teraz ostrożnie.
+
+## wx_storm | colour | high
+Burza nad odcinkiem. Teraz chodzi o przetrwanie.
+Grzmoty i deszcz. Dziś dojechanie to zwycięstwo.
+
+## wx_lightsnow | colour | normal
+Lekko przyprószone śniegiem. Ładnie, i zdradliwie.
+Pada lekki śnieg. Droga robi się coraz bielsza.
+
+## wx_snow | colour | normal
+Wszędzie śnieg. Zimowy rajd w najlepszym wydaniu.
+Głęboki śnieg na drodze. Trzymać się kolein.
+
+## wx_blizzard | colour | high
+Zamieć! Widoczność prawie zero.
+To szaleństwo. Cudowne szaleństwo.
+
+## tod_morning | colour | normal
+Dziś wczesny start. Zimne opony, zimne ręce.
+Poranne światło, długie cienie na drodze.
+
+## tod_midday | colour | normal
+Południowe słońce, wysoko na niebie.
+Środek dnia. Jasno i przejrzyście.
+
+## tod_afternoon | colour | normal
+Popołudnie na odcinku. Droga nagrzewała się cały dzień.
+Słońce się obniża. Uwaga na cienie.
+
+## tod_evening | colour | normal
+Zapada wieczór. Światło słabnie.
+Wraz z wieczorem zapalają się reflektory.
+
+## tod_dusk | colour | normal
+Zmierzch. Najtrudniejsze światło do jazdy.
+Słońca prawie już nie ma. Drzewa robią się ciemniejsze.
+
+## tod_night | colour | normal
+Nocny odcinek. Tylko światła i droga.
+Jazda w ciemności. Pełne zaufanie do opisu.
+
+## surf_gravel | colour | normal
+Dziś szuter. Luźno, ślisko, widowiskowo.
+Na szutrze auto cały czas pracuje pod tobą.
+Kamienie latają wszędzie. Prawdziwy szutrowy rajd.
+
+## surf_tarmac | colour | normal
+Dziś asfalt. Przyczepność, precyzja i prędkość.
+Na asfalcie liczy się każdy centymetr.
+Szybko i płynnie. Marzenie specjalisty od asfaltu.
+
+## surf_snow | colour | normal
+Dziś śnieg i lód. Kolce i odwaga.
+Na śniegu cierpliwość to najszybsza droga.
+Zimowa kraina czarów, przy stu sześćdziesięciu na godzinę.
+
+## car_classic | colour | normal
+Klasyk. Czysty, surowy i piękny.
+Rajdy starej szkoły. Żadnej elektroniki do pomocy.
+
+## car_groupb | colour | high
+Potwór z grupy B. Trzymajcie się mocno.
+Najmocniejsze auta rajdowe, jakie kiedykolwiek zbudowano.
+
+## car_groupa | colour | normal
+Auto grupy A. Lata dziewięćdziesiąte w najlepszym wydaniu.
+Kanciaste, twarde i szybkie.
+
+## car_wrc | colour | normal
+World Rally Car. Szczyt tego sportu.
+Zbudowane do prędkości, zbudowane do wszystkiego.
+
+## car_rally2 | colour | normal
+Auto Rally2. Szybkie, wyważone i niezawodne.
+Kręgosłup rajdów na całym świecie.
+
+## car_rally4 | colour | normal
+Auto Rally4. Małe, lekkie i świetna zabawa.
+W Rally4 rozpęd to wszystko.
+
+## colour_fact | colour | normal
+Nowoczesne auto rajdowe rozpędza się na szutrze od zera do setki w mniej niż trzy sekundy.
+Kierowcy potrafią wypocić nawet dwa kilo na długim, gorącym odcinku.
+Na szybkim odcinku pilot czyta często ponad sto komend na minutę.
+Odcinki to czasem zamknięte drogi publiczne, którymi dzień wcześniej jeździli rolnicy.
+Niektóre z najstarszych rajdów świata zaczęły się ponad sto lat temu.
+Opony z kolcami na śnieg mają każda setki małych metalowych kolców.
+Klatka bezpieczeństwa to spora część masy auta rajdowego.
+Najdłuższe skoki w rajdach przekraczały siedemdziesiąt metrów.
+Opis zaczynał się od prostych szkiców. Dziś to osobny język.
+Auta rajdowe mają wzmocnione osłony podwozia, żeby przetrwać kamienie.
+Zawieszenie auta rajdowego ma dużo większy skok niż w zwykłym samochodzie.
+Pierwsze rajdy były bardziej próbą wytrzymałości niż prędkości.
+W niektórych krajach kibice stoją przy trasie w dziesięciu rzędach.
+Każdy zespół rajdowy wozi części zamienne prawie do całego auta.
+Hamulec ręczny w aucie rajdowym jest hydrauliczny, stworzony do ciasnych nawrotów.
+Kierowcy często przejeżdżają odcinek w głowie, zanim go pojadą.
+Dobry zapoznawczy na długim rajdzie może trwać kilka dni.
+Auta rajdowe mają sekwencyjne skrzynie do błyskawicznej zmiany biegów.
+Anti-lag utrzymuje obroty turbiny, stąd te wystrzały.
+Na niektórych rajdach auta pokonują setki kilometrów zwykłymi drogami między odcinkami.
+
+## colour_chat | colour | normal
+Zawsze powtarzam: patrzcie na wyjście z zakrętu, nie na wejście.
+Nawierzchnia mówi, ile aut już przejechało.
+Na tym odcinku trzeba być odważnym dwa razy: przy wejściu i żeby w nim zostać.
+Patrzcie na ślady w szutrze. Tamtędy jeżdżą szybcy.
+Niektórzy kierowcy nienawidzą tego odcinka. Szybcy go kochają.
+Auto robi się lżejsze, gdy spala paliwo. Pod koniec to poczują.
+Widać, kiedy kierowca ufa opisowi. Nie odpuszcza gazu.
+To niesamowite, jak dużo widać z tego fotela, i jak mało.
+Bardzo chciałabym usłyszeć interkom w tym przejeździe.
+Najszybsze przejazdy często wyglądają najspokojniej.
+Wszystko jest kwestią balansu. Przód i tył pracują razem.
+Patrz na kurz. Mówi, jak wieje wiatr.
+W tym fragmencie wygrywa się odcinek.
+Znowu patrzę na ręce. Bardzo spokojne.
+Jadą tu trochę inną linią niż liderzy.
+W cieniu jest dużo przyczepności, w słońcu mniej.
+Nawierzchnia jest tu jak kulki.
+Latami uczy się czytać taką drogę.
+Na tym odcinku najodważniejsza linia nie zawsze jest najszybsza.
+Prędkość, jaką niosą przez szybkie zakręty, jest przerażająca.
+Tu potrzeba auta, które ostro skręca.
+Przechył drogi pomaga w tym miejscu. Można się na nim oprzeć.
+Pilot właśnie zarabia na swoją pensję.
+Tu zwracają się długie godziny treningu.
+Zwróć uwagę, że nigdy się nie wahają. Decyzja podjęta, jadą.
+Taki odcinek to rozmowa między autem a kierowcą.
+Skręcają gazem. Piękna technika.
+Myślę, że auto spisuje się dziś u nich naprawdę dobrze.
+To precyzyjna jazda w najlepszym wydaniu.
+Każdy zakręt tutaj to mała łamigłówka.
+Wyglądają na tej drodze jak u siebie w domu.
+W środku odcinka koncentracja spada. Dziś nie.
+Hamowanie wymaga tu delikatnego dotyku.
+Uwaga na nadchodzącą hopę. Kryje się za nią zacieśniający zakręt.
+Widać, że odrobili lekcję z tego odcinka.
+Podoba mi się, jak wcześnie ustawiają się do kolejnego zakrętu.
+Droga się tu zwęża. Zero miejsca na błąd.
+Ten mały poślizg na wyjściu jest idealnie wyczuty.
+Ten fragment złapał dziś mnóstwo osób.
+Rytm w tym miejscu oddziela najlepszych.
+
+## filler_drive | lead | normal
+Między drzewami z niesamowitą prędkością!
+Auto po prostu płynie nad tymi garbami!
+Patrz na to zaangażowanie!
+Kolejny zakręt, kolejny poślizg!
+Oni dosłownie lecą!
+Przez długi lewy!
+Znowu mocno po hamulcach!
+To była ładna linia!
+Przez szybkie załamanie, do dechy!
+Pod górę, silnik ryczy!
+Droga wije się przed nimi!
+To trzyma w napięciu!
+Bokiem przez kurz!
+Krótka prosta, i hamowanie!
+Piękna precyzja!
+Trzymają się każdego wierzchołka!
+Auto tak ciężko pracuje!
+To auto jest na misji!
+Z przechyłu i dalej!
+Duże zaangażowanie na hopie!
+Teraz są naprawdę w gazie!
+Znowu między drzewa!
+Patrz na tę prędkość!
+Ani chwili wahania!
+Idealnie przez tę szykanę!
+Tył wyjechał, a oni są zachwyceni!
+Świetna zmiana kierunku!
+Cisną do absolutnej granicy!
+W dół, i przyspieszają!
+Co to się robi za przejazd!
+Przeciskają się przez luki!
+Auto tańczy po koleinach!
+Czysta, szybka sekwencja!
+Przez skrzyżowanie, i już ich nie ma!
+Są na granicy przyczepności!
+Zaangażowanie, zaangażowanie, zaangażowanie!
+Zachwycający kawałek jazdy!
+Szybko, szybciej, najszybciej!
+Atakują kolejny fragment!
+Tu nie ma ani centymetra zapasu!
+
+## waiting | lead | normal
+Odcinek robi sobie małą przerwę.
+Teraz nikogo tam nie ma, ale tabela wciąż jest ciekawa.
+Na drodze chwila spokoju.
+Czekamy na kolejną odważną załogę.
+Przerwa na odcinku. Sędziowie rozprostowują nogi.
+Kolejne auto może ruszyć w każdej chwili.
+Pusty odcinek. Cisza między burzami.
+Będziemy tu, kiedy ruszy kolejne auto.
+Droga czeka na kolejnego śmiałka.
+Wciąż spokojnie na trasie.
+
+## colour_studio | colour | normal
+Liderzy byli dziś bardzo równi.
+Kilka dużych momentów w tabeli, ale czołówka jest czysta.
+Patrz, jak blisko jest pierwsza piątka.
+Kilka zaskakujących nazwisk w pierwszej dziesiątce dzisiaj.
+Czas do pobicia jest bardzo dobry.
+Jest jeszcze mnóstwo czasu, żeby pojechać daily.
+W tabeli robi się tłoczno.
+Uwielbiam widzieć nowe nazwiska blisko szczytu.
+
+## start_line | lead | normal
+Są na linii, czekają na sygnał!
+Silniki ciepłe, załoga gotowa!
+Głęboki oddech, i jazda!
+Ustawieni na starcie, gotowi do ataku!
+Sędzia podnosi rękę!
+
+## switch_car | lead | normal
+Przejdźmy do innej załogi na odcinku!
+Oto kolejne auto, któremu dobrze idzie!
+Przełączmy się teraz na tę załogę!
+Kolejny w ruchu, dołączmy do nich!
+Sprawdźmy, gdzie jest to auto!

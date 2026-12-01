@@ -1,0 +1,315 @@
+# Les temps dits à voix haute ({TIME} : un temps, {GAP} : un écart, {CLOCK} : l'heure), les ralentis de la TV, la
+# reporter au bord de la spéciale et le sondage des pilotes. Rémy (lead), Vivienne (colour).
+
+## finish_time | lead | high
+Ils arrêtent le chrono en {TIME} !
+{TIME} ! C'est leur temps !
+Et le temps, c'est {TIME} !
+Au chrono : {TIME} !
+Ils rentrent en {TIME} !
+{TIME} pour cet équipage ! Voyons où ça les place !
+Un temps de {TIME} !
+Le chrono affiche {TIME} !
+{TIME} au tableau !
+Ils bouclent ça en {TIME} !
+Terminé, en {TIME} !
+{TIME} ! Pas mal du tout !
+C'est {TIME} pour eux !
+Voilà le temps : {TIME} !
+La ligne franchie en {TIME} !
+{TIME}, et ils le prennent !
+Temps officiel : {TIME} !
+{TIME} sur une spéciale pareille. Respect !
+
+## colour_finish_time | colour | normal
+{TIME}. C'est un effort solide, Rémy.
+{TIME}. Pas parfait, mais très respectable.
+Ils vont regarder ce {TIME} et se dire qu'il y avait mieux.
+{TIME} sur cette spéciale. J'aurais signé tout de suite.
+Un {TIME}. Propre, à défaut d'être spectaculaire.
+{TIME}. C'est la récompense pour être restés sur la route.
+{TIME}. Il y a quelques dixièmes là-dedans qu'ils voudront récupérer.
+{TIME}, Rémy. Ils seront contents de la plus grande partie.
+{TIME}. Un temps avec beaucoup d'engagement dedans.
+{TIME}. Les intermédiaires racontaient l'histoire, l'arrivée la confirme.
+Alors, {TIME}. Voyons qui peut le battre.
+{TIME}. Voilà à quoi ressemble un passage propre.
+
+## split_time_up | lead | high
+{GAP} d'avance sur le meilleur à cet intermédiaire !
+Ils sont {GAP} plus rapides que tout le monde ici !
+{GAP} devant le meilleur temps !
+{GAP} d'avance ! Ça devient sérieux !
+{GAP} sous le meilleur intermédiaire !
+{GAP} plus vite à ce point ! Waouh !
+Regardez ça, {GAP} d'avance !
+Intermédiaire vert ! {GAP} d'avance !
+Ils ont trouvé {GAP} ! Incroyable !
+{GAP} mieux que le leader ici !
+{GAP} d'avance, et ils ne ralentissent pas !
+Intermédiaire violet ! {GAP} plus vite !
+
+## split_time_down | lead | normal
+{GAP} de retard à l'intermédiaire.
+Ils sont {GAP} derrière le meilleur ici.
+{GAP} de retard à ce point.
+{GAP} plus lents à l'intermédiaire.
+{GAP} de retard, mais il reste de la route.
+Ils ont perdu {GAP} jusqu'ici.
+{GAP} derrière. Il faudra les retrouver quelque part.
+À l'intermédiaire, {GAP} de retard.
+{GAP} plus lents ici. Ce n'est pas fini.
+Ça fait {GAP} à rattraper.
+{GAP}. Beaucoup à reprendre.
+{GAP} de retard. Allez, on pousse !
+
+## colour_split_up | colour | high
+{GAP} d'avance, Rémy. C'est un rythme très sérieux.
+{GAP} devant. Ils portent tellement de vitesse.
+{GAP} de trouvés. D'où ça vient ?
+{GAP} d'avance. S'ils tiennent, c'est une nouvelle référence.
+{GAP} en poche. Maintenant, il ne faut pas tout gâcher.
+{GAP} plus vite. Chaque virage parfait jusqu'ici.
+{GAP}. C'est une marge énorme sur une spéciale pareille.
+{GAP} d'avance. Le leader ne va pas aimer regarder ça.
+{GAP}. C'est l'engagement dont on parlait.
+{GAP} d'avance. Ne portons pas la poisse.
+
+## colour_split_down | colour | normal
+{GAP} de retard, Rémy. Ce n'est pas la fin du monde.
+{GAP} derrière. Ils sont prudents, je pense.
+{GAP}. Une petite erreur, peut-être.
+{GAP} de retard. La deuxième moitié leur convient mieux.
+{GAP}. Trop prudents dans la première partie.
+{GAP} de retard. Pas un drame sur une spéciale aussi longue.
+{GAP} perdus. Je crois qu'ils ont trop ralenti dans deux virages.
+{GAP}, Rémy. Il leur faudra une fin parfaite.
+{GAP} de retard. Toujours dans le coup.
+{GAP}. C'est beaucoup à trouver en quelques kilomètres.
+
+## leader_time | lead | normal
+Le temps à battre aujourd'hui : {TIME} !
+En tête du classement : {TIME} !
+Le meilleur temps jusqu'ici, c'est {TIME}.
+{TIME}. Voilà la cible !
+Tout le monde court après {TIME} aujourd'hui.
+La référence est à {TIME}.
+Pour gagner aujourd'hui, il faudra battre {TIME}.
+Le passage le plus rapide de la journée : {TIME}.
+{TIME}. Quelqu'un peut-il aller plus vite ?
+{TIME}, c'est le chiffre que tout le monde regarde.
+
+## colour_leader_time | colour | normal
+{TIME} en tête, Rémy. C'est un passage très rapide.
+Le meilleur temps, c'est {TIME}. Je ne suis pas sûre qu'il tombe aujourd'hui.
+{TIME}. Un temps sans aucune erreur dedans.
+{TIME}, c'est la cible. Il faudra un passage courageux pour le battre.
+{TIME}. Je regarde les secteurs : c'est propre partout.
+{TIME}, Rémy. Ça va être difficile à toucher.
+{TIME} en tête. Il y a peut-être un dixième dedans. Peut-être.
+{TIME}. C'est la référence pour tous les autres aujourd'hui.
+
+## clock_now | lead | normal
+Il est {CLOCK} ici en cabine, et on est toujours là !
+{CLOCK} à ma montre, et encore plein de rallye à venir !
+Pour ceux qui nous rejoignent, il est {CLOCK} et on est en direct sur ACR Daily !
+Il est {CLOCK}. Quatrième café, Vivienne ?
+{CLOCK} ici, et la spéciale est toujours ouverte !
+Il est {CLOCK}. Le temps passe vite quand on regarde du rallye !
+Il est {CLOCK}, et l'action continue !
+{CLOCK} en cabine. Quelqu'un d'autre a faim ?
+Il est {CLOCK}, tout le monde. Merci de nous tenir compagnie !
+Je regarde l'heure : {CLOCK}. Parfait pour un peu de rallye !
+
+## colour_clock_now | colour | normal
+Il est {CLOCK}, Rémy. Ça fait un moment qu'on est là.
+{CLOCK} déjà. Où est passé le temps ?
+Il est {CLOCK}. J'aurais dû apporter un sandwich.
+{CLOCK} à ma montre. Encore le temps de faire les dailies du jour.
+Il est {CLOCK}. Parfait pour un autre thé.
+Pour ceux à la maison, il est {CLOCK}. Encore le temps de faire votre propre passage.
+{CLOCK}. La spéciale se moque de l'heure qu'il est.
+Il est {CLOCK}, et le classement bouge encore.
+
+## scene the_target | studio
+L: Vivienne, c'est quoi le temps à battre aujourd'hui ?
+C: {TIME}, Rémy.
+L: C'est battable ?
+C: Tout est battable. Celui-là demande juste un passage parfait.
+
+## scene what_time_is_it | any
+C: Rémy, il est quelle heure ?
+L: Il est {CLOCK}.
+C: Alors ça fait beaucoup trop longtemps que je te regarde boire du café.
+L: Et je ne compte pas m'arrêter !
+
+## scene gap_talk | car
+L: C'était combien l'écart au dernier intermédiaire, Vivienne ?
+C: {GAP}.
+L: Ils peuvent renverser ça ?
+C: Sur cette spéciale ? On a vu plus étrange.
+
+## scene milliseconds | studio
+L: Vivienne, un millième de seconde, ça représente quoi en rallye ?
+C: Environ trois centimètres à pleine vitesse.
+L: Trois centimètres !
+C: Exactement. Le meilleur temps est de {TIME}. Chaque centimètre compte.
+
+## scene late_shift | studio
+L: Il est {CLOCK}, Vivienne. Qui roule encore à cette heure-ci ?
+C: Les gens du rallye, Rémy. Ils ne dorment jamais.
+L: Nous non plus, apparemment.
+
+## scene tenths | car
+C: Les gens ne réalisent pas à quel point les marges sont petites, Rémy.
+L: Des dixièmes de seconde !
+C: Le dernier écart était de {GAP}. Ça fait deux virages, pas plus.
+L: Deux virages et beaucoup de cran.
+
+# ---- les ralentis de la TV
+## replay_intro | lead | high
+Revoyons ça !
+Le revoilà, au ralenti !
+Regardons ça encore une fois !
+Envoyez le ralenti !
+Il faut absolument revoir ça !
+Voici le ralenti. Regardez bien !
+On ralentit tout ça !
+Encore une fois, depuis l'entrée du virage !
+Un autre regard !
+L'heure du ralenti ! Regardez ça !
+Revoyons comment c'est arrivé !
+Revenons quelques secondes en arrière !
+On décortique ça !
+Le voici de nouveau !
+
+## replay_crash | colour | normal
+Regardez l'arrière ici. Il décroche, et il n'y a plus de route pour le rattraper.
+Vous voyez comme ils tournent un tout petit peu trop tôt ? C'est tout ce qu'il faut.
+La voiture se pose légèrement en travers, et à partir de là, ils sont passagers.
+Là. Les roues gauches tombent du bord et la voiture est aspirée.
+Regardez la vitesse en entrée. Trop, d'une dizaine de kilomètres-heure.
+Ils freinent, mais la voiture ne veut pas s'arrêter sur ce revêtement.
+On voit le moment où ils comprennent. Les mains partout.
+Là, le talus accroche le coin avant. Ils ne pouvaient rien faire.
+Regardez la trajectoire. Un mètre trop large, et un mètre, c'est beaucoup ici.
+Le poids bascule, l'arrière s'allège, et voilà.
+D'ici, on le voit venir. Depuis le baquet, impossible.
+Une bosse, un léger virage derrière, et la voiture file tout droit.
+
+## replay_moment | colour | high
+Regardez l'angle ici ! C'est énorme !
+Regardez les mains. Contre-braquage, puis retour, en une demi-seconde.
+Vous voyez l'arrière qui arrive ? Et ils le tiennent là. Magnifique.
+Ça, c'est du contrôle de voiture. Tout simplement.
+La voiture est presque en travers, et ils restent sur l'accélérateur !
+Ils laissent glisser, puis rattrapent au dernier moment.
+Regardez cette glisse. Un cas d'école.
+Le moment où tout aurait pu mal tourner. Et non.
+Ce n'est pas de la chance. Ce sont des années d'entraînement.
+Au ralenti, ça a l'air facile. À pleine vitesse, ça ne l'est pas du tout.
+
+## replay_jump | colour | high
+Regardez la hauteur !
+Regardez comme elle se pose à plat. Un saut parfait.
+Ils restent en l'air si longtemps. Regardez ça !
+Et la réception. Droite, sur les quatre roues. Superbe.
+Regardez les suspensions encaisser cette réception. Brutal.
+Ils sont restés à fond au sommet. Courageux, très courageux.
+Une grosse réception, et tout de suite remis en puissance.
+Regardez le jour sous les roues !
+
+## replay_purple | colour | normal
+C'est là que le temps se gagne. Regardez la trajectoire.
+Regardez la vitesse de sortie de ce virage. Voilà la différence.
+Vous voyez comme ils remettent les gaz tôt ? C'est un secteur violet.
+Ils freinent plus tard que tout le monde ici. Regardez.
+Rentrer doucement, sortir vite. Chaque virage.
+Regardez comme ils glissent peu. Toute la vitesse part vers l'avant.
+Ils sont pile à la limite de l'adhérence, sans jamais la dépasser.
+Voilà pourquoi l'intermédiaire est passé au violet. De l'engagement pur.
+Chaque geste est minuscule. C'est le secret de la vitesse.
+Regardez bien. Vous ne verrez pas un meilleur passage ici aujourd'hui.
+
+## replay_out | lead | normal
+Et retour au direct !
+Retour sur la spéciale, en direct !
+On retourne au direct !
+Bon, retour au direct !
+Et nous revoilà en direct sur la spéciale !
+Retour à l'action !
+Assez de ralentis, retour au rallye en direct !
+En direct à nouveau ! C'est reparti !
+
+## ghost_intro | lead | normal
+Pendant que c'est calme, revoyons un des passages du jour !
+Personne sur la spéciale pour l'instant, alors voici un passage de tout à l'heure !
+Revivons un des passages du jour en attendant !
+Un moment calme, alors revoyons un passage de plus tôt !
+En attendant la prochaine voiture, en voici une de tout à l'heure !
+L'heure du retour en arrière ! Un passage du jour !
+Un passage qui mérite d'être revu. Le voici !
+Rien en direct pour le moment, profitons de celui-là à nouveau !
+
+## ghost_talk | colour | normal
+C'est un très beau passage à étudier. Regardez le rythme.
+Regardez comme ils placent la voiture avant chaque virage.
+On voit qu'ils ne prennent aucun risque inutile. Pilotage intelligent.
+C'est dans cette partie que la plupart des gens perdent du temps. Pas eux.
+Regardez l'engagement sur les bosses ici.
+J'adore la fluidité. Rien de précipité.
+Regardez les points de freinage. Très réguliers du début à la fin.
+C'est le genre de passage dont on apprend.
+Ils portent de la vitesse partout. Très impressionnant.
+Regardez la sortie de ce virage. C'est là que le temps se gagne.
+
+# ---- la reporter au bord de la spéciale ; le sondage des pilotes
+## reporter_call | lead | high
+Allons au bord de la spéciale, où notre reporter a des nouvelles !
+On file voir notre reporter sur la spéciale !
+Notre reporter a parlé aux pilotes. Écoutons ça !
+À toi la spéciale ! Qu'est-ce que tu as pour nous ?
+En direct du bord de la route !
+Notre reporter est en place sur la spéciale. À toi !
+Écoutons ce qui se passe sur la spéciale !
+Notre reporter a attrapé un des pilotes. À toi !
+Des nouvelles de la spéciale ! On y va tout de suite !
+Allons au bord de la route, où notre reporter est avec le public !
+Voyons ce que disent les pilotes ! À toi la spéciale !
+Notre reporter n'a pas chômé. Direction la spéciale !
+
+## reporter_thanks | lead | normal
+Merci ! Super, depuis la spéciale !
+Génial, merci ! Retour en cabine !
+Merci beaucoup ! J'adore entendre les pilotes !
+Fantastique ! Merci, et profite du public !
+Super reportage, merci !
+Merci ! On revient vers toi tout à l'heure !
+Merci bien ! Couvre-toi bien là-bas !
+Merci ! Toujours bon de l'entendre de la bouche des pilotes !
+Merci pour ça ! Quelle ambiance là-bas !
+Merci ! Et maintenant, retour sur la spéciale !
+
+## poll_intro | lead | normal
+Voyons ce que les pilotes nous ont dit après leur passage !
+On a posé une question aux pilotes après leur passage. Voici leurs réponses !
+Voici notre sondage des pilotes du jour !
+Qu'en pensent les pilotes ? Regardons les réponses !
+Voici ce que disent les pilotes du jour !
+Les pilotes ont parlé ! Voici le sondage !
+On a demandé, ils ont répondu ! Le voici !
+C'est l'heure du sondage des pilotes !
+
+## poll_talk | colour | normal
+Intéressant. Je ne m'y attendais pas, Rémy.
+C'est à peu près ce que je pensais.
+Des réponses honnêtes. J'aime ça.
+Il y a un favori clair, non ?
+Ça en dit long sur cette spéciale.
+J'aurais répondu pareil, pour être honnête.
+Ha, ils ne cachent rien, hein ?
+C'est partagé pile au milieu. Fascinant.
+On sent que la journée a été dure pour certains.
+Pas étonnant, vu ce qu'on a vu aujourd'hui.
+Des réponses très courageuses là-dedans.
+Il y en a toujours un, hein ?

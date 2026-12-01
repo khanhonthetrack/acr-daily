@@ -1,0 +1,191 @@
+# Längere Gespräche der beiden, wie im Live-TV.
+
+## scene the_perfect_car | any
+L: Wenn du das perfekte Rallyeauto bauen könntest, Seraphina, was hätte es?
+C: Allradantrieb, eine leichte Karosserie und einen sehr stabilen Käfig.
+L: Getränkehalter?
+C: Keine Getränkehalter, Florian.
+L: Dann ist es nicht perfekt.
+
+## scene the_helmet | any
+C: Florian, besitzt du einen Helm?
+L: Ich hab einen Fahrradhelm.
+C: Das ist nicht ganz dasselbe.
+L: Da klebt ein Aufkleber drauf. Ein Rallye-Aufkleber.
+C: Dann ist es praktisch ein Rallyehelm.
+
+## scene left_or_right | any
+L: Seraphina, Linkskurven oder Rechtskurven?
+C: Rechtskurven. Ich weiß auch nicht, warum.
+L: Ich mag die, die nicht in einem Baum enden.
+C: Das sind alle, wenn man es richtig macht.
+
+## scene snow_love | any
+L: Schneeprüfungen, Seraphina. Liebst du sie oder hasst du sie?
+C: Ich liebe sie. Das Auto bewegt sich wie eine Balletttänzerin.
+L: Eine Balletttänzerin mit Spikereifen.
+C: Eine sehr schnelle Balletttänzerin.
+
+## scene night_stages | any
+L: Nachtprüfungen, Seraphina. Gruselig oder aufregend?
+C: Beides. Durch die Scheinwerfer sieht es aus, als würden sich die Bäume bewegen.
+L: Tun sie das?
+C: Nur in deiner Fantasie, Florian.
+
+## scene longest_stage | any
+C: Die längste Prüfung, die ich je gesehen habe, war über dreißig Kilometer lang.
+L: Das sind viele Kurven.
+C: Dreihundert, vielleicht mehr.
+L: Mir tut schon beim Gedanken der Kopf weh.
+C: Jetzt stell dir vor, du liest den Aufschrieb dafür.
+
+## scene favourite_jump | any
+C: Hast du einen Lieblingssprung, Florian?
+L: Den, bei dem man richtig herum landet.
+C: Das ist ein gutes Kriterium.
+L: Ich bin ein einfacher Mensch.
+
+## scene the_finish_feeling | any
+L: Wie fühlt es sich an, über die Ziellinie zu fahren, Seraphina?
+C: Vor allem Erleichterung. Dann will man gleich noch mal.
+L: Sofort?
+C: Nach einer Tasse Tee.
+
+## scene the_watch | any
+L: Seraphina, warum lieben Rallyeleute Uhren so sehr?
+C: Weil jede Sekunde zählt.
+L: Ich nehme einfach mein Handy.
+C: Deshalb kommst du auch immer zu spät, Florian.
+
+## scene car_wash_again | any
+L: Werden die Autos nach einer Prüfung gewaschen, Seraphina?
+C: Manchmal. Meistens kommt einfach noch mehr Schlamm drauf.
+L: Schlamm ist die natürliche Lackierung eines Rallyeautos.
+C: Das ist sehr poetisch, Florian.
+
+## scene sat_nav_story | any
+C: Mein Navi wollte mich mal über eine Rallyeprüfung schicken.
+L: Bist du gefahren?
+C: Sehr langsam.
+L: Hast du eine Zeit gefahren?
+C: Eine sehr, sehr langsame Zeit.
+
+## scene booth_temperature | any
+L: Ist es warm hier drin, Seraphina, oder ist das nur die Aufregung?
+C: Das bist du, Florian. Du hast die ganze Zeit geschrien.
+L: Schreien ist Aufwärmen!
+C: Für wen?
+
+## scene stage_names | any
+L: Seraphina, warum haben Prüfungen so schöne Namen?
+C: Die meisten heißen wie die Dörfer.
+L: Ich will eine Prüfung, die nach mir benannt ist.
+C: Die Florian-Haarnadel.
+L: Zu langsam?
+C: Zu laut.
+
+## scene rally_dog | any
+C: Ich habe mal einen Hund bei einer Rallye gesehen, mit Gehörschutz.
+L: Ein Rallyehund!
+C: Sehr brav. Braver als manche Fans.
+L: Ich will einen Rallyehund.
+C: Du würdest ihm das Schreien beibringen.
+
+## scene engine_choice | any
+L: Turbo oder Sauger, Seraphina?
+C: Sauger. Der Klang ist so rein.
+L: Turbo! Das Zischen!
+C: Das Zischen ist auch schön, gebe ich zu.
+L: Wir sind uns mal einig!
+
+## scene rain_tyres | any
+C: Die Reifenwahl ist die schwerste Entscheidung des Tages.
+L: Warum?
+C: Weil das Wetter seine Meinung ändert, sobald man sich entschieden hat.
+L: Wie ich beim Mittagessen.
+C: Genau wie du beim Mittagessen.
+
+## scene broadcast_secrets | any
+L: Soll ich den Zuschauern ein Kabinengeheimnis verraten, Seraphina?
+C: Welches?
+L: Du führst eine Liste meiner Fehler.
+C: Eine sehr lange Liste.
+L: Das musst du doch nicht auf Sendung sagen!
+
+## scene ten_years | any
+C: Wo siehst du dich in zehn Jahren, Florian?
+L: Genau hier, in dieser Kabine.
+C: Mit mir?
+L: Natürlich mit dir!
+C: Dann brauche ich sehr viel mehr Tee.
+
+## scene favourite_era_car | any
+L: Seraphina, das eine Auto, das du für immer behalten würdest?
+C: Einen kleinen Klassiker. Etwas Leichtes und Ehrliches.
+L: Ich würde ein Monster behalten. Etwas Furchterregendes.
+C: Du würdest es nie fahren.
+L: Ich würde es jeden Tag anschauen!
+
+## scene practise_at_home | any
+L: Übst du zu Hause, Seraphina?
+C: Ich fahre die Prüfung auf meinem Sofa ab, mit geschlossenen Augen.
+L: Hilft das?
+C: Es hilft mir beim Einschlafen.
+
+## scene radio_days | any
+L: Hast du als Kind Rallye im Radio gehört, Seraphina?
+C: Natürlich. Und mir die Autos vorgestellt.
+L: Besser oder schlechter als Fernsehen?
+C: Anders. Die Fantasie ist ein sehr schnelles Auto.
+
+## scene booth_cushion | any
+C: Florian, warum sitzt du auf einem Kissen?
+L: Damit ich vor der Kamera größer wirke.
+C: Uns filmt keine Kamera.
+L: Es geht ums Selbstbewusstsein, Seraphina.
+
+## scene clever_codriver | any
+L: Was macht einen großartigen Beifahrer aus, Seraphina?
+C: Eine ruhige Stimme und perfektes Timing.
+L: Wie ein Radiomoderator!
+C: Ein Radiomoderator, der geschüttelt wird wie ein Cocktail.
+
+## scene numbers_game | any
+C: Wusstest du, dass ein Rallyeauto in etwa zwei Sekunden von hundert auf null bremsen kann?
+L: Mein Magen nicht.
+C: Es geht nicht um deinen Magen, Florian.
+L: Bei mir geht es immer um meinen Magen.
+
+## scene sponsor_dreams | any
+L: Wenn die Kabine einen Sponsor hätte, Seraphina, wer wäre das?
+C: Eine Teefirma.
+L: Eine Kaffeefirma.
+C: Wir müssen uns einigen.
+L: Eine Tee- und Kaffeefirma!
+C: Das ist einfach ein Café, Florian.
+
+## scene winter_rally | any
+L: Magst du Winterrallyes, Seraphina?
+C: Ich liebe die Schneewände. Wie eine Bobbahn mit Bäumen.
+L: Und die Kälte?
+C: Dafür gibt es Thermosocken.
+L: Ich brauche Thermosocken.
+C: Ich schenke dir welche zu Weihnachten.
+
+## scene how_many_corners | any
+L: Seraphina, wie viele Kurven hast du in deinem Leben schon gesehen?
+C: Millionen.
+L: Lieblingskurven?
+C: Die, aus denen das Auto auf der anderen Seite wieder herauskommt.
+
+# ---- wiederkehrende Witze
+## scene cushion_again | any | after booth_cushion
+C: Neues Kissen, Florian?
+L: Dicker. Für extra Selbstbewusstsein.
+C: Noch größer, und du stößt an die Decke.
+
+## scene booth_list | any | after broadcast_secrets
+L: Wird meine Fehlerliste länger, Seraphina?
+C: Ich habe eine zweite Seite angefangen.
+L: Heute?
+C: Heute Morgen.

@@ -1,0 +1,332 @@
+# 更多对话：解说间里的长聊、地点、天气、赛车，以及反复出现的梗。
+
+## scene first_rally | any
+L: 晓辰，你还记得你看的第一场拉力赛吗？
+C: 下着雨，在山坡上，拿着一个奶酪三明治。
+L: 听起来好惨。
+C: 那是我人生中最美好的一天。
+L: 三明治还是拉力赛？
+C: 都是，云帆。都是。
+
+## scene dream_stage | any
+C: 云帆，如果你能开世界上任何一个赛段，你选哪个？
+L: 有飞坡的，很多飞坡的。
+C: 那就是芬兰了。
+L: 芬兰！完了再蒸个桑拿。
+C: 你想过这件事。
+L: 每天都想，晓辰。
+
+## scene co_driver_test | any
+C: 云帆，你能当领航员吗？
+L: 我识字！
+C: 时速一百五，在森林里，还是倒过来的？
+L: 我识字，就是念得慢。
+C: 那就是不能。
+
+## scene booth_snacks | any
+L: 解说间最好的零食是什么，晓辰？
+C: 苏打饼干。不会掉渣在路书上。
+L: 我是薯片派。
+C: 我知道，我听得见。
+L: 嘎吱声也是气氛的一部分！
+
+## scene weather_forecast | any
+C: 你今天看天气预报了吗，云帆？
+L: 我看了窗外。
+C: 那不叫预报。
+L: 那是非常本地的预报。
+C: 那是一扇窗户，云帆。
+
+## scene rally_school | any
+L: 晓辰，你上过拉力驾驶学校吗？
+C: 上过一次。第一个弯就转圈了。
+L: 然后呢？
+C: 然后第二个弯也转了。
+L: 至少很稳定！
+C: 教练也是这么说的。
+
+## scene fan_mail | any
+L: 我们收到一位观众的留言，晓辰。
+C: 哦，真好。写了什么？
+L: 多一点晓辰，少一点云帆。
+C: 我喜欢这位观众。
+L: 我觉得那是我妈写的。
+
+## scene morning_routine | any
+L: 节目开始前你有什么习惯，晓辰？
+C: 喝茶，看笔记，再喝茶。
+L: 我的是咖啡、咖啡、还是咖啡。
+C: 这解释了很多事情。
+
+## scene which_era | any
+C: 如果能回到拉力赛的任何年代，云帆，你选哪个？
+L: B组，毫不犹豫。
+C: 那些怪兽。
+L: 那声音！那火焰！那种疯狂！
+C: 你会吓坏的。
+L: 又害怕又开心。
+
+## scene gravel_or_tarmac | any
+C: 砂石还是柏油，云帆？
+L: 砂石！那么多漂移！
+C: 我选柏油。精准，干净。
+L: 你太理智了。
+C: 总得有人理智。
+
+## scene the_sound | any
+C: 你最喜欢的拉力赛声音是什么，云帆？
+L: 防迟滞系统，那种砰砰砰。
+C: 我喜欢石子打在车底的声音。
+L: 那是钱花出去的声音！
+C: 那是真正赛段的声音。
+
+## scene car_names | any
+L: 晓辰，如果给你的拉力车起名字？
+C: 饼干。
+L: 饼干？
+C: 因为一有压力就碎。
+L: 不是个自信的名字！
+C: 但很诚实。
+
+## scene best_advice | any
+C: 我听过最好的建议，云帆？慢进快出。
+L: 是说过弯吗？
+C: 说的是一切。
+L: 吃午饭也是？
+C: 尤其是吃午饭。
+
+## scene crowd_love | any
+C: 我很喜欢拉力赛的观众，云帆。
+L: 最棒的观众！
+C: 在雨里站几个小时，只为看车经过的几秒钟。
+L: 明天他们还会再来！
+C: 这就是爱。
+
+## scene learn_from_crash | any
+C: 云帆，冲出赛道的教训是什么？
+L: 不要冲出赛道？
+C: 诚实面对它为什么会发生。
+L: 一般都是树的错。
+C: 从来不是树的错。
+
+## scene the_best_drivers | any
+C: 最好的车手都有一个共同点，云帆。
+L: 天赋？
+C: 耐心。他们会等待进攻的时机。
+L: 我不太有耐心。
+C: 我注意到了。
+
+## scene cold_feet | any
+L: 我的脚冻僵了，晓辰。
+C: 你十二月还穿运动鞋，云帆。
+L: 这是我的幸运鞋。
+C: 又幸运又冷。
+
+## scene rally_movie | any
+C: 如果拍一部关于我们的电影，云帆，谁来演你？
+L: 一个又高又帅的人。
+C: 我觉得是一只卡通小狗。
+L: 晓辰！
+C: 一只非常热情的卡通小狗。
+
+## scene the_finish_line_lie | any
+C: 每个车手到终点都说同一句话。
+L: 什么话？
+C: “还能更快。”
+L: 真的能吗？
+C: 永远能。
+
+## scene keep_calm | any
+C: 你怎么一直这么有活力，云帆？
+L: 拉力赛！它就像电一样！
+C: 还有那六杯咖啡。
+L: 咖啡也有帮助。
+
+## scene the_perfect_day | any
+C: 完美的拉力日是什么样的，云帆？
+L: 成绩接近，飞坡够大，没人受伤。
+C: 这个回答真好。
+L: 再加一个三明治。
+C: 你毁了它。
+
+## scene teaching_davis | any
+C: 云帆，什么是发卡弯？
+L: 一个非常急的弯！这个我知道！
+C: 那坡顶呢？
+L: 山顶，你希望它后面还有路。
+C: 你有进步。
+
+## scene sweden_cold | sweden
+L: 瑞典，晓辰！那边有多冷？
+C: 冷到雪都在咯吱作响。
+L: 咯吱响的雪？
+C: 非常冷的雪，最适合雪钉胎。
+
+## scene welsh_rain | wales
+L: 威尔士，晓辰。下雨吗？
+C: 那是威尔士，云帆。永远都快要下雨了。
+L: 对草地好。
+C: 对抓地力不好。
+
+## scene monte_tradition | montecarlo
+L: 蒙特卡洛，晓辰！最古老的拉力赛！
+C: 一百多年了，云帆。
+L: 依然那么吓人！
+C: 依然是每个车手最想赢的那一场。
+
+## scene greek_heat | greece
+L: 希腊，晓辰。炎热、崎岖、尘土飞扬！
+C: 对赛车来说最艰苦。
+L: 为什么？
+C: 到处是石头。它们早餐就吃轮胎。
+
+## scene london_streets | london
+L: 在伦敦跑拉力赛，晓辰！你敢信吗？
+C: 我从没想过。
+L: 经过大本钟！
+C: 小心路桩。
+
+## scene portugal_fans | portugal
+L: 葡萄牙车迷太疯狂了，晓辰！
+C: 就站在路边上。
+L: 有时候太近了！
+C: 太太近了。但是多么热情。
+
+## scene kenya_wild | kenya
+C: 野生动物拉力赛，云帆。真正的冒险。
+L: 赛段上有斑马！
+C: 还有细粉尘，细得像面粉。
+L: 烘焙版拉力赛！
+
+## scene foggy_morning | fog
+L: 今天雾好大，晓辰。
+C: 现在领航员的声音就是一切。
+L: 盲开！
+C: 靠信任开。
+
+## scene snow_falling | snow
+L: 赛段上下雪了，晓辰！
+C: 很美，也很滑。
+L: 像一张圣诞卡！
+C: 一张装着雪钉胎的圣诞卡。
+
+## scene night_lights | night
+L: 车灯亮起来了，晓辰！
+C: 夜里的拉力赛车真美。
+L: 像森林里的流星！
+C: 一颗非常吵的流星。
+
+## scene groupb_talk | groupb
+L: 一辆B组赛车，晓辰！
+C: 拉力史上最狂野的车。
+L: 多少马力？
+C: 远远超出合理的范围。
+L: 正合我意！
+
+## scene shake_it_off | crash
+L: 甩掉它，甩掉它！
+C: 说起来容易做起来难，云帆。
+L: 你会怎么做？
+C: 深呼吸，一两个弯放慢，然后再进攻。
+
+## scene split_analysis | car
+L: 晓辰，他们在哪里赢时间？
+C: 快弯里。几乎不松油门。
+L: 在哪里丢时间？
+C: 发卡弯。手刹拉得有点多。
+L: 你什么都看得到！
+
+## scene crest_trust | car
+C: 那个坡顶后面藏着一个右弯，云帆。
+L: 他们怎么知道？
+C: 路书。“坡顶，右四，别切。”
+L: 他们没切！
+C: 他们听了。
+
+## scene momentum_matters | car
+C: 在这条路上，惯性就是一切，云帆。
+L: 不能掉速！
+C: 永远别让车停下来，一直带着走。
+L: 就像雪球滚下山！
+C: 一个非常昂贵的雪球。
+
+## scene the_last_corner | car
+L: 最后一个弯怎么样，晓辰？
+C: 有迷惑性。看起来简单，其实会收紧。
+L: 陷阱！
+C: 一个非常有名的陷阱。
+
+## scene coffee_count | any
+L: 晓辰，猜猜我今天喝了几杯咖啡。
+C: 四杯。
+L: 五杯！
+C: 我已经很客气了。
+
+## scene lucky_socks | any
+C: 这是你的幸运袜子吗，云帆？
+L: 你怎么知道？
+C: 上面有小拉力车。
+L: 它们会带来好运！
+C: 它们会吸引目光。
+
+## scene the_notebook | any
+C: 云帆，你看到我的笔记本了吗？
+L: 是那本有咖啡渍的吗？
+C: 今天早上它还没有咖啡渍。
+L: 那我没看到。
+
+## scene new_word | any
+C: 我今天学了一个新的拉力词，云帆。
+L: 什么词？
+C: “Yump”。飞跃和颠簸同时发生。
+L: Yump！我喜欢！
+C: 我就知道你会喜欢。
+
+## scene the_trophy | any
+L: 解说间应该有个奖杯吗，晓辰？
+C: 为了什么？
+L: 当天最佳解说！
+C: 这里只有我们俩。
+L: 那我们每天都赢！
+
+# ---- 反复出现的梗
+## scene davis_trainers | any | after cold_feet
+C: 还穿着幸运鞋吗，云帆？
+L: 还是幸运的，还是冷的。
+C: 保暖袜已经在路上了。
+L: 你是英雄，晓辰。
+
+## scene biscuit_car | any | after car_names
+L: 饼干最近怎么样，晓辰？
+C: 一有压力还是会碎。
+L: 我们都一样。
+
+## scene cartoon_dog | any | after rally_movie
+L: 我练习了卡通小狗的声音，晓辰。
+C: 求你别。
+L: 汪！全油门！
+C: 我后悔了。
+
+## scene socks_again | any | after lucky_socks
+L: 今天换了新的幸运袜，晓辰。
+C: 又是小车？
+L: 会跳的小车！
+C: 你超越了自己。
+
+## scene notebook_found | any | after the_notebook
+C: 我找到笔记本了，云帆。
+L: 在哪里？
+C: 在你的三明治下面。
+L: 哦，这就解释了那个污渍。
+
+## scene yump_again | any | after new_word
+L: 刚才那是个yump吗，晓辰？
+C: 一个真正的yump，云帆。
+L: Yump！
+C: 你今天会一直说这个词了，对吧？
+
+## scene trophy_again | any | after the_trophy
+C: 我们今天又赢了解说间奖杯吗，云帆？
+L: 全票通过！
+C: 投票的只有两个人。
+L: 二比零！

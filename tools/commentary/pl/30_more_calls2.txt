@@ -1,0 +1,336 @@
+# Jeszcze więcej komentarza i odpowiedzi: momenty, międzyczasy, mety, studio.
+
+## big_moment | lead | peak
+O matko! Co za moment!
+To było na samej krawędzi!
+Prawie wylądowali w drzewach!
+Łap! Łap! Złapane!
+To było przerażające!
+Dziko, dziko, dziko!
+Jak oni to utrzymali na drodze?
+Serce mi stanęło!
+Trzymaj! Trzymaj!
+Bokiem przy pełnej prędkości!
+Niech ktoś da tej załodze medal!
+Niewiarygodny ratunek!
+
+## impact | lead | peak
+Zahaczyli o skarpę!
+Mocno w krawędź rowu!
+Ale łupnęło!
+Kontakt z otoczeniem!
+Pocałowali ścianę!
+Aż zęby zadzwoniły!
+Chrup!
+Łup! W skarpę!
+
+## stop | lead | peak
+Zatrzymują się!
+Utknęli na odcinku!
+Stoją w miejscu!
+Ojej, to jest postój!
+Katastrofa! Stoją!
+
+## reset | lead | high
+Z powrotem na asfalt!
+Złapane, i dalej!
+Wrócili na właściwy tor!
+Znowu w walce!
+I z powrotem na odcinku!
+
+## moving_again | lead | high
+Znowu się toczą!
+Auto znowu się porusza!
+Z powrotem na pełnej prędkości!
+Jadą dalej, uff!
+
+## jump | lead | high
+Lecą nad hopą!
+Potężne wybicie!
+Szybują w powietrzu!
+Znowu w powietrzu!
+Pod kołami widać mnóstwo nieba!
+W górę, w górę, i lecą!
+
+## launch | lead | high
+Ruszyli!
+Wpadają w odcinek!
+Spod linii w chmurze kurzu!
+Już jadą!
+Zegar tyka, a ich już nie ma!
+
+## split_fastest_small | lead | high
+Najszybsi na pomiarze, ledwo!
+Z przodu o najcieńszą różnicę!
+Fioletowy międzyczas, ledwo, ledwo!
+Wyrwali najlepszy międzyczas!
+Szybsi od wszystkich, o włos!
+
+## split_fastest_big | lead | peak
+Ogromne tempo na pomiarze!
+To potężna przewaga!
+Są sekundy do przodu!
+Rozbijają międzyczasy!
+Co za międzyczas!
+
+## split_close | lead | high
+Centymetry z tyłu na pomiarze!
+Prawie żadnej różnicy!
+Dokładnie w tempie lidera!
+Bardzo, bardzo blisko na pomiarze!
+Malutka różnica!
+
+## split_down_small | lead | normal
+Tylko odrobinę z tyłu na pomiarze.
+Niewielka strata.
+Trochę za liderem.
+Wcale nie daleko.
+W zasięgu ręki.
+
+## split_down_med | lead | normal
+Tu brakuje im tempa.
+Kilka sekund z tyłu.
+Czas ucieka.
+Dziś nie do końca to jest.
+Z tyłu, ale walczą.
+
+## split_down_big | lead | normal
+Duża strata na tym pomiarze.
+Męczą się na tym odcinku.
+Daleko z tyłu w tym miejscu.
+Daleko od prowadzenia.
+
+## split_down_huge | lead | calm
+Ogromna strata czasu.
+Coś musiało pójść nie tak.
+Bardzo, bardzo daleko na pomiarze.
+To poważny problem.
+
+## finish_fastest | lead | peak
+Nowy najlepszy czas! Niesamowite!
+Na samym szczycie! Niewiarygodny przejazd!
+Najszybsi! Co za występ!
+Pobili wszystkich!
+Zupełnie nowy punkt odniesienia!
+
+## finish_close | lead | peak
+Co za męka! Minimalnie!
+Boleśnie blisko szczytu!
+O ułamek!
+Prawie najlepszy czas!
+Tak blisko, że aż serce pęka!
+
+## finish_podium | lead | high
+Czas na podium, brawo!
+Pierwsza trójka! Świetnie!
+I wskakują na podium!
+Fantastyczny przejazd na podium!
+
+## finish_top10 | lead | high
+Meta w pierwszej dziesiątce!
+W pierwszej dziesiątce, dobra robota!
+To solidny czas na pierwszą dziesiątkę!
+Dobry wynik, pierwsza dziesiątka!
+
+## finish_mid | lead | normal
+Czas ze środka stawki.
+Solidnie, choć nie spektakularnie.
+Gdzieś w środku tabeli.
+Przyzwoity przejazd do mety.
+
+## finish_slow | lead | calm
+Nie ich dzień, ale cali na mecie.
+Powoli, ale równo do samego końca.
+Dojechali do mety. To już coś.
+Ciężki przejazd, ale przejechali.
+
+## finish_first | lead | high
+Pierwsza załoga na mecie dzisiaj!
+Pierwszy czas w tabeli!
+Są pierwsi w domu!
+Pierwszy czas wpadł!
+
+## retired | lead | normal
+Niestety, odpadają.
+To koniec ich przejazdu.
+Wycofani z odcinka.
+Smutny koniec tego przejazdu.
+Tego nie ukończą.
+
+## gaining | lead | normal
+Znajdują czas!
+Różnica topnieje!
+Odbierają sekundy!
+Mocny fragment w ich wykonaniu!
+
+## losing | lead | normal
+Różnica się powiększa.
+Tracą kontakt z czołówką.
+Czas im ucieka.
+Trudny fragment dla nich.
+
+## final_km | lead | high
+Wjeżdżają w ostatni kilometr!
+Ostatni odcinek trasy!
+Już prawie w domu!
+
+## colour_good | colour | high
+Jadą ponad swoje możliwości, Marku.
+To znakomity fragment.
+Absolutnie w formie.
+To jazda na najwyższym poziomie.
+Tak dobrze czytają drogę.
+
+## colour_bad | colour | calm
+Będą tym rozczarowani.
+Ten fragment im nie wyszedł.
+Trochę nieczysto w tym miejscu.
+Trochę się pogubili.
+
+## colour_finish | colour | normal
+Ogólnie rzecz biorąc, dobry wysiłek.
+Myślę, że będą z tego zadowoleni.
+To całkiem uczciwe odbicie ich tempa.
+Czysty przejazd, a to jest dużo warte.
+Następnym razem będą chcieli znaleźć jeszcze trochę.
+
+## colour_fastest | colour | high
+To wyjątkowy przejazd, Marku.
+Niezwykłe. Naprawdę niezwykłe.
+Dziś wyznaczyli standard.
+Teraz wszyscy inni ich gonią.
+
+## colour_stop | colour | normal
+To nie są dobre wieści.
+Trzymajmy kciuki, żeby to było coś drobnego.
+Każda sekunda się liczy, a oni tracą ich mnóstwo.
+Mam nadzieję, że auto da się uratować.
+
+## colour_impact | colour | normal
+Mam nadzieję, że to tylko kosmetyka.
+To zostawi ślad na aucie.
+Ciężki cios dla auta.
+Po czymś takim sprawdzą koła.
+
+## colour_moment | colour | high
+Niesamowity refleks!
+To było naprawdę na zawał serca.
+Co za powrót.
+Nerwy ze stali, Marku.
+
+## colour_reset | colour | normal
+Stracili czas, ale znowu są w rytmie.
+Teraz kluczowy jest spokój.
+Z powrotem na drodze. Głęboki oddech.
+To będzie historia na później.
+
+## colour_launch | colour | normal
+Mocny start.
+Dobry start, bez dramatu.
+Czysto spod linii.
+Ładnie ruszyli.
+
+## colour_jump | colour | normal
+To piękny skok.
+Świetna kontrola w powietrzu.
+Wylądowali idealnie.
+Auto dobrze to zniosło.
+
+## studio_top | lead | normal
+Tabela w tej chwili!
+Oto kto jest na szczycie!
+Dzisiejsi najszybsi w pigułce!
+
+## studio_lines | lead | normal
+Porównajmy najszybsze tory jazdy!
+Jak liderzy radzą sobie z trudnym fragmentem!
+Rzut oka na tory jazdy liderów!
+
+## studio_sectors | lead | normal
+Czasy sektorów, jeden po drugim!
+Zanurzmy się w sektory!
+Gdzie wygrano sekundy!
+
+## studio_stage | lead | normal
+Oto sam odcinek!
+Dzisiejsza droga, od startu do mety!
+Przyjrzyjmy się odcinkowi!
+
+## colour_studio | colour | normal
+Tempo na czele jest bezlitosne.
+Czasy sektorów są dziś fascynujące.
+Myślę, że najlepszy czas da się pobić.
+Toczy się prawdziwa walka o podium.
+Środek tabeli jest niewiarygodnie ciasny.
+Chciałabym dziś zobaczyć kogoś nowego na szczycie.
+
+## welcome_tv | lead | high
+Witamy w ACR Daily TV! Na żywo z odcinków!
+To jest ACR Daily TV, i jesteśmy na żywo!
+Witamy na kanale! Rajdy przez cały dzień!
+Dobrze, że jesteście z nami w ACR Daily TV!
+Witamy w ACR Daily TV! Poszukajmy akcji!
+
+## welcome_tv_named | lead | high
+Witamy w ACR Daily TV! Jestem Marek, obok Zosia, i jesteśmy na żywo z odcinków!
+To jest ACR Daily TV! Tu Marek, Zosia obok mnie, gotowi na rajd!
+Cześć i witamy w ACR Daily TV! Marek i Zosia z wami przez cały dzień!
+
+## intro_reply | colour | normal
+Cześć, Marku. Cześć wszystkim. Cieszmy się tym.
+Świetnie tu być. Dziś jest piękny odcinek.
+Dzięki, Marku. Moje notatki są gotowe.
+Cześć wszystkim. Rozgośćcie się, będzie dobrze.
+
+## stop_long | lead | normal
+Stoją już od dłuższego czasu.
+Wciąż ani śladu ruchu.
+To ich bardzo drogo kosztuje.
+
+## halfway | lead | normal
+Za półmetkiem!
+Połowa za nimi, połowa przed nimi!
+Zaczyna się druga połowa!
+
+## hairpin | lead | normal
+W nawrót!
+Ciasny, i dookoła!
+Ręczny, i obrót!
+Powoli, powoli, dookoła nawrotu!
+
+## flat_out | lead | high
+Noga w dół!
+Do dechy, do samej podłogi!
+Nic nie oszczędzają!
+Na całego!
+
+## on_for_win | lead | high
+To może być zwycięski przejazd!
+Jadą po pierwsze miejsce!
+Potencjalny zwycięzca!
+Patrzcie, to może być to!
+
+## colour_intro | colour | normal
+Myślę, że dziś zobaczymy szybkie czasy.
+Ci, którzy ruszą wcześnie, będą mieli najczystszą drogę.
+Odcinek, który bardzo zmienia się w ciągu dnia.
+Tu chodzi przede wszystkim o rytm.
+Na tym trzeba zaufać opisowi.
+
+## colour_ask | colour | normal
+Marku, myślisz, że wskoczą na pierwsze miejsce?
+Marku, czy nie cisną za mocno?
+Marku, podjąłbyś takie ryzyko?
+Marku, jaka twoja prognoza?
+
+## lead_answer | lead | normal
+Nigdy bym przeciwko nim nie postawił, Zosiu!
+Swoją prognozę zachowam dla siebie!
+Przekonamy się razem!
+Za wcześnie, żeby powiedzieć!
+
+## tv_move | lead | normal
+Czas zajrzeć na drugi odcinek!
+Przechodzimy do drugiego daily!
+Zobaczmy, kto jedzie na drugim odcinku!
+Teraz przełączamy na drugie daily!

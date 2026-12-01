@@ -1,0 +1,240 @@
+# Quelques dernières : plus de discussion pour les moments calmes, plus de questions, plus de blagues qui reviennent.
+
+## colour_chat | colour | normal
+Je trouve que c'est l'une des meilleures spéciales du jeu, Rémy.
+Les pilotes qui parcourent la spéciale dans leur tête font toujours mieux.
+Une spéciale comme celle-ci récompense ceux qui continuent à l'apprendre.
+Regardez les ombres sur la route. Elles cachent les bosses.
+J'adore le bruit des graviers dans les passages de roue.
+Freiner sur un sol meuble, c'est un vrai art.
+Certains virages demandent un lever de pied, d'autres une touche de frein, d'autres rien du tout.
+Quand tout est juste, on a l'impression que la voiture conduit toute seule.
+Le secret, c'est de regarder plus loin qu'on ne le pense.
+Les mains suivent les yeux. Regardez là où vous voulez aller.
+Chaque pilote de rallye se souvient de sa première grosse frayeur.
+Les pilotes les plus rapides sont souvent les gens les plus calmes que je connaisse.
+Un passage propre sur une spéciale difficile, ça se fête.
+J'aime les pilotes qui n'ont pas peur d'utiliser toute la route.
+Sur une route étroite, tout est question de placer la voiture parfaitement.
+La spéciale a l'air différente à chaque fois qu'on la regarde.
+Je pourrais regarder ça toute la journée. Et c'est ce que je fais.
+Un bon copilote, c'est comme un bon ami : honnête, et toujours à l'heure.
+Le plus grand ennemi en rallye, c'est l'impatience.
+Le rallye vous apprend que c'est toujours la route qui gagne à la fin.
+Ils peignent avec la voiture là-bas.
+Je dis toujours que le chrono est ce qu'il y a de plus honnête dans le sport.
+Il y a de la beauté dans une glissade parfaitement dosée.
+On gagne du temps en étant courageux aux bons endroits, pas partout.
+J'adore la façon dont le rallye récompense l'expérience.
+La voiture ne vaut que la confiance que le pilote lui accorde.
+Un bon passage, c'est cent petites décisions, toutes bien prises.
+La forêt est si proche qu'on sent presque les pins.
+Personne ne réussit cette spéciale parfaitement. Certains s'en approchent, c'est tout.
+Chaque pilote a un point faible différent. Cette spéciale le trouve.
+
+## filler_drive | lead | normal
+Regardez-les filer !
+On entre dans la partie sinueuse !
+Ça, c'est de la vraie vitesse en forêt !
+Ils sont dedans, vraiment dedans !
+On monte sur la crête, et on redescend !
+Un enchaînement superbe et fluide !
+Propre dans le serré !
+Jusqu'au bord de la route !
+Ils sont dans leur élément !
+Le moteur hurle !
+Courte ligne droite, gros freinage !
+Spectaculaire par là !
+Quel passage passionnant !
+Continuez comme ça, continuez !
+La voiture a l'air scotchée à la route !
+Glisse, rattrape, et repart !
+Comme une fusée entre les arbres !
+Ils ne traînent pas !
+Ils vont puiser au fond d'eux-mêmes !
+Un engagement énorme par là !
+
+## ask_chat | lead | normal
+Vivienne, quel est ton passage préféré de cette spéciale ?
+Vivienne, qu'est-ce qui sépare le top dix des autres aujourd'hui ?
+Vivienne, si tu étais dans le siège du copilote, tu dirais quoi ?
+Vivienne, c'est une spéciale de voiture ou une spéciale de pilote ?
+Vivienne, quelle est la plus grosse erreur que les gens font ici ?
+Vivienne, tu regardes quoi sur ce passage ?
+
+## colour_ask | colour | normal
+Rémy, qui sera en tête à la fin de la journée, à ton avis ?
+Rémy, tu préférerais piloter cette spéciale ou la regarder ?
+Rémy, ton moment préféré jusqu'ici aujourd'hui ?
+Rémy, tu es aussi nerveux que moi ?
+
+## lead_answer | lead | normal
+Le plus courageux, Vivienne !
+La regarder, sans hésiter ! J'aime être en vie !
+Le grand saut de tout à l'heure ! Sans hésiter !
+Plus nerveux, Vivienne ! Bien plus !
+
+## ack_colour | lead | normal
+De sages paroles de Vivienne, tout le monde !
+Je pourrais t'écouter toute la journée, Vivienne.
+C'est exactement l'analyse qu'il nous faut, Vivienne.
+Tu as tout à fait raison, comme d'habitude.
+C'est l'experte qui parle !
+Je ne pourrais pas être plus d'accord, Vivienne !
+
+## waiting | lead | normal
+Personne sur la spéciale pour l'instant. Restez avec nous !
+Il y aura plus d'action très bientôt.
+Un petit moment calme. Parfait pour discuter.
+La route est dégagée. On attend.
+D'un instant à l'autre, une autre voiture va s'élancer.
+
+## studio_top | lead | normal
+En haut du classement aujourd'hui !
+Voilà les pilotes à battre !
+Les plus rapides de la journée jusqu'ici !
+
+## colour_studio | colour | normal
+Le top trois a quelque chose de spécial aujourd'hui.
+J'aimerais bien voir une surprise tardive au classement.
+Les temps n'ont pas arrêté de baisser de toute la journée.
+Déjà quelques pilotages brillants aujourd'hui.
+
+## scene booth_birthday | any
+C: Rémy, c'est ton anniversaire ? Tu as apporté un gâteau.
+L: Non, c'est juste mardi.
+C: Un gâteau un mardi ?
+L: Dans la cabine, tous les jours sont des jours de gâteau !
+
+## scene lost_voice | any
+L: Vivienne, je crois que je perds ma voix.
+C: À force de crier ?
+L: À force d'émotion !
+C: C'est la même chose, Rémy.
+
+## scene paper_notes | any
+C: Tu utilises encore des notes papier, Rémy ?
+L: J'écris sur ma main.
+C: Ça explique l'encre sur ton visage.
+L: C'est un tatouage de rallye.
+
+## scene water_bottle | any
+C: Tu devrais boire de l'eau, Rémy.
+L: Le café, c'est surtout de l'eau !
+C: Ça ne marche pas comme ça.
+L: Dans la cabine, si !
+
+## scene how_long | any
+L: Ça fait combien de temps qu'on fait ça, Vivienne ?
+C: Aujourd'hui, ou en tout ?
+L: Aujourd'hui.
+C: Assez longtemps pour six cafés.
+
+## scene the_flag | any
+L: Que veut dire le drapeau jaune, Vivienne ?
+C: Danger devant. On ralentit.
+L: Et le drapeau rouge ?
+C: Stop. Spéciale arrêtée.
+L: Et le drapeau à damier ?
+C: Ça, c'est le circuit, Rémy. Pas le rallye.
+
+## scene viewer_question | any
+C: Un spectateur demande comment on reste aussi calmes, Rémy.
+L: On est calmes ?
+C: Moi, oui.
+L: Moi, je suis calme à l'intérieur !
+
+## scene the_handbrake | any
+L: Vivienne, je pourrais apprendre à faire un demi-tour au frein à main ?
+C: Sur un parking, avec autorisation, oui.
+L: Avec autorisation ?
+C: Avec beaucoup d'autorisations. Et aucune autre voiture.
+
+## scene favourite_number | any
+C: C'est quoi ton nombre préféré, Rémy ?
+L: Zéro virgule zéro zéro un !
+C: Le plus petit écart qui existe.
+L: Le plus palpitant qui existe !
+
+## scene rally_breakfast | morning
+L: Que mange un pilote de rallye au petit-déjeuner, Vivienne ?
+C: Du porridge. De l'énergie lente pour une longue journée.
+L: Pas un croissant ?
+C: Les croissants, c'est pour les copilotes. Moins de miettes sur les notes. Enfin, en théorie.
+
+## scene afternoon_slump | any
+C: C'est le coup de barre de l'après-midi, Rémy.
+L: Pas pour moi !
+C: Pas pour quelqu'un qui boit autant de café.
+
+## scene good_teamwork | any
+L: On fait une bonne équipe, Vivienne.
+C: C'est vrai. Toi tu cries, moi j'explique.
+L: L'équilibre parfait !
+
+## scene earplugs | any
+C: Tu veux des bouchons d'oreilles, Rémy ?
+L: Pourquoi ?
+C: Pour moi. Tu es très bruyant aujourd'hui.
+L: C'est l'amour du sport !
+
+## scene sim_rig | any
+L: Vivienne, c'est comment ton simulateur à la maison ?
+C: Un volant, un pédalier, et une très vieille chaise.
+L: Le mien a un baquet !
+C: Et tu n'arrives toujours pas à faire un demi-tour au frein à main.
+
+## scene sim_rig_again | any | after sim_rig
+C: Toujours pas de demi-tour au frein à main sur le simulateur, Rémy ?
+L: J'en ai fait un ! Dans un mur !
+C: Bon, j'imagine que ça compte.
+
+## scene world_tour | any
+C: Si les dailies pouvaient aller dans n'importe quel pays, Rémy, ce serait où ?
+L: Le Japon ! Des routes de montagne et une cuisine incroyable !
+C: L'Islande pour moi. Un rallye sur les volcans.
+L: Un rallye sur les volcans !
+C: Des pneus très chauds.
+
+## scene coffee_or_rally | any
+L: Vivienne, café ou rallye ? Tu n'as droit qu'à un seul.
+C: Le rallye, évidemment.
+L: Le café, évidemment.
+C: Sans café, tu t'endormirais.
+L: Sans rallye aussi !
+
+## scene the_wave | any
+C: Le commissaire vient de faire coucou à la caméra, Rémy.
+L: Bonjour, monsieur le commissaire !
+C: Il ne peut pas t'entendre.
+L: Mais il sent tout l'amour !
+
+## scene poem_again | any | after rally_poet
+C: De nouveaux poèmes aujourd'hui, Rémy ?
+L: Asphalte lisse, la voiture glisse, et le chrono fait son office.
+C: Tu progresses.
+L: C'est l'entraînement !
+
+## scene nicknames | any
+C: Rémy, tu as un surnom ?
+L: Rémy "À fond" Rémy !
+C: Quelqu'un te l'a donné ?
+L: Je me le suis donné tout seul.
+
+## scene name_debate | any | after nicknames
+L: Vivienne, il me faut un surnom pour toi.
+C: S'il te plaît, non.
+L: Vivienne "Le Chrono" !
+C: En fait, j'aime plutôt bien.
+
+## scene booth_window | studio
+C: J'aimerais qu'on puisse voir la spéciale d'ici, Rémy.
+L: On peut ! Sur les écrans !
+C: Ce n'est pas pareil que d'y être.
+L: Les écrans sont très grands !
+
+## scene weekend_drive | weekend
+L: Tu vas faire un tour en voiture ce week-end, Vivienne ?
+C: Un tour très lent, jusqu'aux magasins.
+L: Pas de yumps ?
+C: Pas sur la route des magasins.

@@ -1,0 +1,339 @@
+# Más sobre los tramos, los coches, el tiempo, la charla y lo que cantan.
+
+## stage_turini | colour | normal
+El Turini lleva décadas formando parte del Rally de Montecarlo.
+Nieve arriba, seco abajo: al Turini le encanta sorprender.
+Cada horquilla del Turini tiene su historia.
+
+## stage_sisteron | colour | normal
+Las carreteras de Sisteron se abren, y la velocidad sube rápido.
+Una ciudadela vigila Sisteron, y también a los pilotos.
+
+## stage_munster | colour | normal
+Las carreteras de Munster cruzan viñedos y bosques en pocos kilómetros.
+Aquí el queso es famoso. Las curvas también deberían serlo.
+
+## stage_saverne | colour | normal
+Saverne castiga a quien corta demasiado. Las cunetas son profundas.
+Un tramo que premia la precisión más que la valentía.
+
+## stage_elatia | colour | normal
+Las rocas de Elatia son tan viejas como las montañas. Y tan duras.
+En Elatia, el coche que termina suele ser el que gana.
+
+## stage_loutraki | colour | normal
+En Loutraki el calor sube del asfalto. Los neumáticos notan cada grado.
+De lejos, Loutraki parece suave. De cerca, nada de eso.
+
+## stage_hafren_n | colour | normal
+Los cambios de rasante de Hafren llegan uno tras otro. Las notas tienen que ser perfectas.
+Los bosques galeses en su mejor versión, justo aquí.
+
+## stage_hafren_s | colour | normal
+Hafren Sur fluye como un río. Rápido y suave, si se hace bien.
+Un tramo largo y exigente por el corazón del bosque.
+
+## stage_vargasen | colour | normal
+Aquí la nieve está muy compactada. Los clavos muerden de maravilla.
+Vargåsen es un tramo de alta velocidad sobre hielo. Hacen falta nervios de acero.
+
+## stage_fredriksberg | colour | normal
+Los cambios de rasante de Fredriksberg sobre nieve son de los saltos más temibles del rally.
+El bosque es denso y la carretera estrecha. Compromiso en todas partes.
+
+## stage_london | colour | high
+Westminster nunca había oído nada igual.
+El Támesis, el Parlamento y un coche de rally pasando de lado. Solo en ACR.
+
+## stage_lousa | colour | normal
+Las montañas de Lousã han visto a los mejores pilotos de la historia.
+Aquí la afición se sabe cada curva de memoria.
+
+## stage_thierache | colour | normal
+En la Thiérache, los setos esconden las curvas hasta el último momento.
+Campo tranquilo, hasta que llega el rally.
+
+## stage_erables | colour | normal
+Una carretera pequeña con mucha personalidad.
+Los arces bordean la carretera como espectadores.
+
+## stage_chile | colour | normal
+La tierra chilena es rápida y suelta. Los coches flotan sobre ella.
+Una velocidad enorme entre los pinares.
+
+## stage_catalunya | colour | normal
+El asfalto catalán es liso, pero las curvas llegan rápido.
+Un tramo para pilotos precisos.
+
+## stage_corsica | colour | normal
+Córcega nunca te da una recta lo bastante larga para relajarte.
+Horquilla, horquilla, horquilla. Y luego otra horquilla.
+
+## stage_greece_wrc | colour | normal
+Aquí las rocas pueden acabar con un rally en un instante.
+En esta tierra griega, primero sobrevivir, después ir rápido.
+
+## stage_kenya | colour | normal
+Las grandes llanuras de Kenia parecen fáciles. Esconden agujeros y piedras.
+Un tramo donde el coche tiene que estar hecho para durar.
+
+## stage_mexico | colour | normal
+En lo alto de los cerros, las carreteras se retuercen y suben.
+Aquí arriba al motor le falta el aire.
+
+## stage_panzerplatte | colour | normal
+Losas de hormigón con juntas que sacuden el coche hasta romperlo.
+Uno de los tramos más temidos de este deporte.
+
+## stage_arganil | colour | normal
+La tierra de Arganil es legendaria. Rápida, fluida y polvorienta.
+El público de Arganil es parte de la leyenda.
+
+## stage_umea | colour | normal
+En Umeå la nieve es profunda y los días son cortos.
+Auroras boreales, carreteras del norte, velocidad del norte.
+
+## wx_clear | colour | normal
+Sol y carreteras secas. Hoy no hay excusas.
+Un día perfecto para un tiempo rápido.
+El tiempo con el que sueñan los pilotos.
+
+## wx_cloud | colour | normal
+Cielo gris, pero la carretera sigue seca.
+Nublado y fresco. A los neumáticos les gustará.
+Nubes encima. Esperemos que no descarguen.
+
+## wx_fog | colour | normal
+Niebla entre los árboles. Ahora las notas lo son todo.
+Poca visibilidad. Confianza y valentía.
+Hoy un tramo con bruma. Inquietante y resbaladizo.
+
+## wx_lightrain | colour | normal
+Un poco de llovizna. Lo justo para tener a todos dudando.
+Carreteras húmedas, y un agarre que va y viene.
+
+## wx_rain | colour | normal
+Lluvia fuerte. Una prueba de nervios de verdad.
+Agua por todas partes. Solo movimientos suaves.
+Está diluviando. Cuidado ahora.
+
+## wx_storm | colour | high
+Una tormenta sobre el tramo. Esto es sobrevivir.
+Truenos y lluvia. Hoy terminar ya es una victoria.
+
+## wx_lightsnow | colour | normal
+Una capa fina de nieve. Bonito, y traicionero.
+Cae un poco de nieve. La carretera se va poniendo blanca.
+
+## wx_snow | colour | normal
+Nieve por todas partes. El rally de invierno en estado puro.
+Nieve profunda en la carretera. Hay que seguir las roderas.
+
+## wx_blizzard | colour | high
+¡Una ventisca! La visibilidad es casi nula.
+Esto es una locura. Una locura maravillosa.
+
+## tod_morning | colour | normal
+Hoy se sale temprano. Neumáticos fríos, manos frías.
+Luz de mañana, sombras largas sobre la carretera.
+
+## tod_midday | colour | normal
+Sol de mediodía, alto en el cielo.
+Mitad del día. Luminoso y despejado.
+
+## tod_afternoon | colour | normal
+La tarde en el tramo. La carretera lleva todo el día calentándose.
+El sol baja. Cuidado con las sombras.
+
+## tod_evening | colour | normal
+Cae la tarde. La luz se va.
+Se encienden los faros al llegar la noche.
+
+## tod_dusk | colour | normal
+Anochecer. La luz más difícil para conducir.
+El sol casi se ha ido. Los árboles se oscurecen.
+
+## tod_night | colour | normal
+Tramo nocturno. Solo los faros y la carretera.
+Conducir a oscuras. Confianza total en las notas.
+
+## surf_gravel | colour | normal
+Hoy tierra. Suelta, deslizante, espectacular.
+En tierra, el coche siempre se mueve debajo de ti.
+Piedras volando por todas partes. Rally de tierra de verdad.
+
+## surf_tarmac | colour | normal
+Hoy asfalto. Agarre, precisión y velocidad.
+En asfalto, cada centímetro cuenta.
+Rápido y fino. El sueño de un especialista en asfalto.
+
+## surf_snow | colour | normal
+Hoy nieve y hielo. Clavos y valor.
+En nieve, la paciencia es el camino más rápido.
+Un paisaje de invierno de cuento, a ciento sesenta kilómetros por hora.
+
+## car_classic | colour | normal
+Un clásico. Puro, crudo y precioso.
+Rally a la antigua. Sin electrónica que ayude.
+
+## car_groupb | colour | high
+Un monstruo del Grupo B. Agárrense fuerte.
+Los coches de rally más potentes jamás construidos.
+
+## car_groupa | colour | normal
+Un Grupo A. Los noventa en su mejor momento.
+Cuadrado, duro y rápido.
+
+## car_wrc | colour | normal
+Un World Rally Car. Lo más alto de este deporte.
+Hecho para la velocidad, hecho para todo.
+
+## car_rally2 | colour | normal
+Un Rally2. Rápido, equilibrado y fiable.
+La columna vertebral del rally en todo el mundo.
+
+## car_rally4 | colour | normal
+Un Rally4. Pequeño, ligero y muy divertido.
+En un Rally4, la inercia lo es todo.
+
+## colour_fact | colour | normal
+Un coche de rally moderno puede ir de cero a cien en menos de tres segundos sobre tierra.
+Los pilotos pueden perder hasta dos kilos de sudor en un tramo largo y caluroso.
+En un tramo rápido, el copiloto suele cantar más de cien notas por minuto.
+Los tramos a veces son carreteras públicas cortadas, que el día antes usaban los agricultores.
+Algunos de los rallies más antiguos del mundo empezaron hace más de cien años.
+Los neumáticos de nieve con clavos tienen cientos de pequeñas puntas de metal cada uno.
+La jaula antivuelco supone buena parte del peso de un coche de rally.
+Los saltos más largos del rally han superado los setenta metros.
+Las notas empezaron como simples dibujos. Ahora son un idioma propio.
+Los coches de rally llevan protecciones de bajos extra resistentes contra las piedras.
+La suspensión de un coche de rally tiene mucho más recorrido que la de un coche de calle.
+Los primeros rallies eran pruebas de resistencia más que de velocidad.
+En algunos países, la afición se agolpa en diez filas junto al tramo.
+Cada equipo de rally lleva recambios para casi todo el coche.
+El freno de mano de un coche de rally es hidráulico, pensado para horquillas cerradas.
+Los pilotos suelen recorrer el tramo de memoria antes de correrlo.
+Un buen reconocimiento puede llevar días en un rally largo.
+Los coches de rally usan cajas secuenciales para cambios rapidísimos.
+El antilag mantiene el turbo girando, de ahí las explosiones.
+En algunos rallies, los coches recorren cientos de kilómetros por carretera abierta entre tramos.
+
+## colour_chat | colour | normal
+Siempre lo digo: fíjense en la salida de la curva, no en la entrada.
+El firme te dice cuántos coches han pasado ya.
+En este tramo hay que ser valiente dos veces: al entrar y al mantenerse.
+Fíjense en las marcas en la tierra. Por ahí van los rápidos.
+Hay pilotos que odian este tramo. Los rápidos lo adoran.
+El coche se aligera a medida que gasta gasolina. Lo notarán al final.
+Se nota cuando un piloto confía en sus notas. No levanta.
+Es increíble lo mucho que se ve desde ese asiento, y lo poco.
+Me encantaría oír el intercomunicador en esta.
+Las pasadas más rápidas suelen parecer las más tranquilas.
+Todo es cuestión de equilibrio. Delante y detrás trabajando juntos.
+Mira el polvo. Te dice cómo sopla el viento.
+En esta zona es donde se gana el tramo.
+Vuelvo a mirar las manos. Muy tranquilas.
+Aquí llevan una trazada un poco distinta a la de los líderes.
+A la sombra hay mucho agarre, al sol menos.
+Aquí el firme es como si fueran canicas.
+Se tarda años en aprender a leer una carretera así.
+En este tramo, la trazada más valiente no siempre es la más rápida.
+La velocidad que llevan en las curvas rápidas da miedo.
+Aquí hace falta un coche que gire con viveza.
+El peralte ayuda en esta parte. Hay que apoyarse en él.
+El copiloto se está ganando el sueldo ahora mismo.
+Aquí es donde las largas horas de práctica dan su fruto.
+Fíjense en que nunca dudan. Decisión tomada, a por ello.
+Un tramo así es una conversación entre el coche y el piloto.
+Están girando con el gas. Qué técnica tan bonita.
+Creo que hoy el coche les está funcionando de maravilla.
+Esto es conducción de precisión en estado puro.
+Cada curva aquí es un pequeño rompecabezas.
+Parecen completamente en casa en esta carretera.
+A mitad de tramo es donde falla la concentración. Hoy no.
+Aquí la frenada pide un toque de pluma.
+Atención al cambio de rasante que viene. Esconde una curva que se cierra.
+Está claro que se han preparado bien este tramo.
+Me gusta cómo se colocan pronto para la siguiente curva.
+Aquí la carretera se estrecha. Cero margen de error.
+Esa pequeña derrapada a la salida está perfectamente medida.
+Esta zona ha pillado a muchísima gente hoy.
+El ritmo por aquí es lo que separa a los mejores.
+
+## filler_drive | lead | normal
+¡Entre los árboles a una velocidad increíble!
+¡El coche flota sobre estos baches!
+¡Mira qué compromiso!
+¡Otra curva, otra derrapada!
+¡Van volando de verdad!
+¡Por la larga izquierda!
+¡Otra frenada fuerte!
+¡Qué buena trazada!
+¡Por la curva rápida, a fondo!
+¡Cuesta arriba, el motor rugiendo!
+¡La carretera serpentea delante de ellos!
+¡Esto engancha!
+¡De lado entre el polvo!
+¡Una recta corta, y a frenar!
+¡Qué precisión!
+¡Pegados a cada vértice!
+¡El coche trabaja muchísimo!
+¡Ese coche va en misión!
+¡Salen del peralte y fuera!
+¡Mucho compromiso en el cambio de rasante!
+¡Ahora sí que van a tope!
+¡Otra vez entre los árboles!
+¡Mira esa velocidad!
+¡Ni una duda!
+¡Perfecto en esa chicane!
+¡La trasera fuera, y están disfrutando!
+¡Un cambio de dirección brillante!
+¡Empujando hasta el límite absoluto!
+¡Cuesta abajo, y acelerando!
+¡Qué pasada se está convirtiendo esta!
+¡Se cuelan por los huecos!
+¡El coche baila sobre las roderas!
+¡Una secuencia limpia y rápida!
+¡Por el cruce, y se van!
+¡Van al límite del agarre!
+¡Compromiso, compromiso, compromiso!
+¡Una conducción impresionante!
+¡Rápido, más rápido, rapidísimo!
+¡Atacan la siguiente zona!
+¡Aquí no sobra ni un centímetro!
+
+## waiting | lead | normal
+El tramo se está tomando un pequeño descanso.
+Ahora no hay nadie ahí fuera, pero la tabla sigue siendo interesante.
+Un momento de calma en la carretera.
+Esperamos al siguiente equipo valiente.
+Una pausa en el tramo. Los comisarios estiran las piernas.
+El siguiente coche puede salir en cualquier momento.
+Un tramo vacío. La calma entre tormentas.
+Aquí estaremos cuando salga el siguiente coche.
+La carretera espera a su próximo aspirante.
+Sigue la calma ahí fuera.
+
+## colour_studio | colour | normal
+Los líderes han sido muy regulares hoy.
+Algún susto en la tabla, pero arriba está todo limpio.
+Mira qué juntos están los cinco primeros.
+Hay nombres sorprendentes en el top diez hoy.
+El tiempo a batir es muy bueno.
+Todavía queda mucho tiempo para correr la daily.
+La tabla se está llenando.
+Me encanta ver nombres nuevos cerca de lo más alto.
+
+## start_line | lead | normal
+¡Están en la línea, esperando la señal!
+¡Motores calientes, equipo listo!
+¡Una respiración profunda, y allá vamos!
+¡Alineados en la salida, listos para atacar!
+¡El comisario levanta la mano!
+
+## switch_car | lead | normal
+¡Vamos con otro equipo que está en el tramo!
+¡Aquí hay otro coche que va bien!
+¡Cambiamos ahora a este equipo!
+¡Otro en marcha, vamos con ellos!
+¡Veamos cómo va este coche!

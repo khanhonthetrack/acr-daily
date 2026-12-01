@@ -1,0 +1,307 @@
+# Zeiten laut gesagt ({TIME}: eine Zeit, {GAP}: ein Abstand, {CLOCK}: die Uhrzeit), die Zeitlupen im TV, die
+# Reporterin an der Strecke und die Fahrerumfrage. Florian (lead), Seraphina (colour).
+
+## finish_time | lead | high
+Sie stoppen die Uhr bei {TIME}!
+{TIME}! Das ist ihre Zeit!
+Und die Zeit lautet {TIME}!
+Auf der Uhr: {TIME}!
+Sie sind im Ziel in {TIME}!
+{TIME} für dieses Team! Mal sehen, wo sie das hinbringt!
+Eine Zeit von {TIME}!
+Die Uhr zeigt {TIME}!
+{TIME} auf der Tafel!
+Sie bringen es in {TIME} nach Hause!
+Im Ziel, in {TIME}!
+{TIME}! Gar nicht schlecht!
+Da ist die Zeit: {TIME}!
+Über die Linie in {TIME}!
+Offizielle Zeit: {TIME}!
+{TIME} auf so einer Prüfung. Respekt!
+
+## colour_finish_time | colour | normal
+{TIME}. Das ist eine solide Leistung, Florian.
+{TIME}. Nicht perfekt, aber sehr respektabel.
+Sie werden auf die {TIME} schauen und denken, da wäre mehr drin gewesen.
+{TIME} auf dieser Prüfung. Dafür hätte ich unterschrieben.
+{TIME}. Sauber, wenn auch nicht spektakulär.
+{TIME}. Das ist der Lohn dafür, auf der Straße geblieben zu sein.
+{TIME}. Da stecken ein paar Zehntel drin, die sie zurückwollen.
+{TIME}, Florian. Mit dem meisten davon werden sie zufrieden sein.
+{TIME}. Eine Zeit mit viel Mut darin.
+Also, {TIME}. Mal sehen, wer das schlägt.
+{TIME}. So sieht ein sauberer Lauf aus.
+
+## split_time_up | lead | high
+{GAP} vor der Bestzeit an dieser Zwischenzeit!
+Sie sind hier {GAP} schneller als alle anderen!
+{GAP} vor der schnellsten Zeit!
+{GAP} vorne! Jetzt wird es ernst!
+{GAP} unter der besten Zwischenzeit!
+{GAP} schneller an diesem Punkt! Wahnsinn!
+Schaut euch das an, {GAP} Vorsprung!
+Grüne Zwischenzeit! {GAP} vorne!
+Sie haben {GAP} gefunden! Unglaublich!
+{GAP} besser als der Führende hier!
+{GAP} vorne, und sie werden nicht langsamer!
+Lila Zwischenzeit! {GAP} schneller!
+
+## split_time_down | lead | normal
+{GAP} zurück an der Zwischenzeit.
+Sie liegen hier {GAP} hinter der Bestzeit.
+{GAP} Rückstand an diesem Punkt.
+{GAP} langsamer an der Zwischenzeit.
+{GAP} zurück, aber es ist noch Straße übrig.
+Sie haben bisher {GAP} verloren.
+{GAP} dahinter. Die müssen sie irgendwo finden.
+An der Zwischenzeit {GAP} zurück.
+{GAP} langsamer hier. Noch ist nichts vorbei.
+Das sind {GAP} zum Aufholen.
+{GAP}. Viel aufzuholen.
+{GAP} zurück. Komm schon, pushen!
+
+## colour_split_up | colour | high
+{GAP} vorne, Florian. Das ist ein richtig ernstes Tempo.
+{GAP} voraus. Sie tragen so viel Geschwindigkeit.
+{GAP} gefunden. Wo kommt das her?
+{GAP} vorne. Wenn sie das halten, ist das eine neue Messlatte.
+{GAP} in der Tasche. Jetzt bloß nicht verschenken.
+{GAP} schneller. Bisher jede Kurve perfekt.
+{GAP}. Auf so einer Prüfung ist das ein riesiger Abstand.
+{GAP} vorne. Der Führende wird das nicht gern sehen.
+{GAP}. Das ist der Mut, über den wir gesprochen haben.
+{GAP} vorne. Lass es uns nicht verschreien.
+
+## colour_split_down | colour | normal
+{GAP} zurück, Florian. Kein Weltuntergang.
+{GAP} dahinter. Sie fahren vorsichtig, glaube ich.
+{GAP}. Ein kleiner Fehler vielleicht.
+{GAP} zurück. Die zweite Hälfte liegt ihnen besser.
+{GAP}. Im ersten Teil zu vorsichtig.
+{GAP} zurück. Auf einer so langen Prüfung kein Drama.
+{GAP} verloren. Ich glaube, sie haben ein paar Kurven zu stark angebremst.
+{GAP}, Florian. Sie brauchen ein perfektes Ende.
+{GAP} zurück. Immer noch voll im Rennen.
+{GAP}. Viel zu finden auf ein paar Kilometern.
+
+## leader_time | lead | normal
+Die Zeit, die es heute zu schlagen gilt: {TIME}!
+Ganz oben auf der Tafel: {TIME}!
+Die bisher beste Zeit ist {TIME}.
+{TIME}. Das ist das Ziel!
+Alle jagen heute {TIME}.
+Die Messlatte liegt bei {TIME}.
+Wer heute gewinnen will, muss {TIME} schlagen.
+Der schnellste Lauf des Tages: {TIME}.
+{TIME}. Kann das jemand toppen?
+{TIME} ist die Zahl, auf die alle schauen.
+
+## colour_leader_time | colour | normal
+{TIME} an der Spitze, Florian. Ein sehr schneller Lauf.
+Die Bestzeit ist {TIME}. Ich bin nicht sicher, ob sie heute fällt.
+{TIME}. Eine Zeit ganz ohne Fehler.
+{TIME} ist das Ziel. Es braucht einen mutigen Lauf, um das zu schlagen.
+{TIME}. Ich schaue auf die Sektoren: überall sauber.
+{TIME}, Florian. Da wird schwer heranzukommen sein.
+{TIME} führt. Vielleicht steckt da ein Zehntel drin. Vielleicht.
+{TIME}. Die Messlatte für alle anderen heute.
+
+## clock_now | lead | normal
+Es ist {CLOCK} hier in der Kabine, und wir sind immer noch dabei!
+{CLOCK} auf meiner Uhr, und es kommt noch jede Menge Rallye!
+Für alle, die gerade einschalten: Es ist {CLOCK}, und wir sind live bei ACR Daily!
+Es ist {CLOCK}. Vierter Kaffee, Seraphina?
+{CLOCK} hier, und die Prüfung ist noch offen!
+Es ist {CLOCK}. Die Zeit vergeht wie im Flug, wenn man Rallye schaut!
+Es ist {CLOCK}, und die Action geht weiter!
+{CLOCK} in der Kabine. Hat sonst noch jemand Hunger?
+Es ist {CLOCK}, alle zusammen. Danke, dass ihr dabei seid!
+Ein Blick auf die Uhr: {CLOCK}. Perfekte Zeit für Rallye!
+
+## colour_clock_now | colour | normal
+Es ist {CLOCK}, Florian. Wir sind schon eine Weile hier.
+Schon {CLOCK}. Wo ist die Zeit hin?
+Es ist {CLOCK}. Ich hätte ein Brot mitbringen sollen.
+{CLOCK} auf meiner Uhr. Noch genug Zeit für die Dailies von heute.
+Es ist {CLOCK}. Perfekte Zeit für noch einen Tee.
+Für alle zu Hause: Es ist {CLOCK}. Noch Zeit für einen eigenen Lauf.
+{CLOCK}. Der Prüfung ist egal, wie spät es ist.
+Es ist {CLOCK}, und die Tafel bewegt sich immer noch.
+
+## scene the_target | studio
+L: Seraphina, was ist heute die Zeit, die es zu schlagen gilt?
+C: {TIME}, Florian.
+L: Ist die zu schlagen?
+C: Alles ist zu schlagen. Die braucht nur einen perfekten Lauf.
+
+## scene what_time_is_it | any
+C: Florian, wie spät ist es?
+L: Es ist {CLOCK}.
+C: Dann schaue ich dir schon viel zu lange beim Kaffeetrinken zu.
+L: Und ich höre nicht auf!
+
+## scene gap_talk | car
+L: Wie groß war der Abstand an der letzten Zwischenzeit, Seraphina?
+C: {GAP}.
+L: Können sie das noch drehen?
+C: Auf dieser Prüfung? Es ist schon Seltsameres passiert.
+
+## scene milliseconds | studio
+L: Seraphina, wie viel ist eine Tausendstelsekunde auf einer Rallyeprüfung?
+C: Ungefähr drei Zentimeter bei voller Fahrt.
+L: Drei Zentimeter!
+C: Genau. Die Bestzeit ist {TIME}. Jeder Zentimeter zählt.
+
+## scene late_shift | studio
+L: Es ist {CLOCK}, Seraphina. Wer fährt um diese Zeit noch?
+C: Rallyeleute, Florian. Die schlafen nie.
+L: Wir offenbar auch nicht.
+
+## scene tenths | car
+C: Die Leute ahnen nicht, wie klein die Abstände sind, Florian.
+L: Zehntelsekunden!
+C: Der letzte Abstand waren {GAP}. Ein paar Kurven, mehr nicht.
+L: Ein paar Kurven und eine Menge Mut.
+
+# ---- die Zeitlupen im TV
+## replay_intro | lead | high
+Das schauen wir uns nochmal an!
+Hier nochmal, in Zeitlupe!
+Noch einmal, bitte!
+Die Wiederholung!
+Das müsst ihr nochmal sehen!
+Hier ist die Wiederholung. Genau hinschauen!
+Ganz langsam jetzt!
+Noch einmal, ab dem Kurveneingang!
+Noch ein Blick darauf!
+Zeit für die Wiederholung! Schaut euch das an!
+Wie ist das passiert? Schauen wir!
+Ein paar Sekunden zurück!
+
+## replay_crash | colour | normal
+Schaut aufs Heck. Es bricht aus, und es ist keine Straße mehr da, um es abzufangen.
+Seht ihr, wie sie einen Hauch zu früh einlenken? Mehr braucht es nicht.
+Das Auto landet leicht quer, und ab da sind sie nur noch Passagiere.
+Da. Die linken Räder fallen über die Kante, und das Auto wird hineingezogen.
+Schaut auf das Tempo beim Einlenken. Zehn km/h zu viel.
+Sie bremsen, aber auf diesem Belag will das Auto nicht stehen bleiben.
+Man sieht den Moment, in dem sie es merken. Hände überall.
+Da erwischt die Böschung die Frontecke. Nichts zu machen.
+Schaut auf die Linie. Ein Meter zu weit, und ein Meter ist hier viel.
+Das Gewicht verlagert sich, das Heck wird leicht, und das war's.
+Von hier sieht man es kommen. Vom Sitz aus nicht.
+
+## replay_moment | colour | high
+Schaut euch den Winkel an! Riesig!
+Schaut auf die Hände. Gegenlenken und zurück, in einer halben Sekunde.
+Seht ihr, wie das Heck kommt? Und sie halten es einfach da. Herrlich.
+Das ist Fahrzeugbeherrschung. Ganz einfach.
+Das Auto ist fast quer, und sie bleiben auf dem Gas!
+Sie lassen es rutschen und fangen es im letzten Moment.
+Schaut euch diesen Drift an. Wie aus dem Lehrbuch.
+Der Moment, in dem alles hätte schiefgehen können. Und es geht nicht schief.
+Das ist kein Glück. Das sind Jahre an Übung.
+In Zeitlupe sieht es leicht aus. In voller Fahrt ist es alles andere.
+
+## replay_jump | colour | high
+Schaut euch die Höhe an!
+Wie flach es landet. Ein perfekter Sprung.
+So lange in der Luft. Schaut euch das an!
+Und die Landung. Gerade, auf allen vieren. Wunderschön.
+Schaut, wie das Fahrwerk diese Landung schluckt. Brutal.
+Sie sind über der Kuppe voll geblieben. Mutig, sehr mutig.
+Eine große Landung, und sofort wieder am Gas.
+Schaut auf das Tageslicht unter den Rädern!
+
+## replay_purple | colour | normal
+Hier kommt die Zeit her. Schaut auf die Linie.
+Schaut auf das Tempo am Kurvenausgang. Das ist der Unterschied.
+Seht ihr, wie früh sie wieder am Gas sind? Das ist ein lila Sektor.
+Sie bremsen hier später als alle anderen. Schaut.
+Langsam rein, schnell raus. Jede einzelne Kurve.
+Schaut, wie wenig sie rutschen. Die ganze Geschwindigkeit geht nach vorne.
+Genau am Limit des Grips, und nie darüber.
+Deshalb wurde die Zwischenzeit lila. Purer Einsatz.
+Jede Bewegung ist winzig. Das ist das Geheimnis des Tempos.
+Schaut genau hin. Einen besseren Lauf durch dieses Stück seht ihr heute nicht.
+
+## replay_out | lead | normal
+Und zurück zum Live-Geschehen!
+Zurück auf die Prüfung, live!
+Zurück zur Live-Übertragung!
+So, zurück live!
+Und wir sind wieder live auf der Prüfung!
+Zurück zur Action!
+Genug Wiederholungen, zurück zur Live-Rallye!
+Wieder live! Weiter geht's!
+
+## ghost_intro | lead | normal
+Während es ruhig ist, schauen wir uns einen Lauf von heute nochmal an!
+Gerade niemand auf der Prüfung, also hier ein Lauf von vorhin!
+Erleben wir einen Lauf von heute nochmal, während wir warten!
+Ein ruhiger Moment, schauen wir auf einen Lauf von vorhin zurück!
+Bis zum nächsten Auto: hier eines von vorhin!
+Zeit für einen Rückblick! Ein Lauf von heute!
+Ein Lauf, der es wert ist, nochmal gesehen zu werden. Bitte schön!
+
+## ghost_talk | colour | normal
+Ein wunderbarer Lauf zum Studieren. Schaut auf den Rhythmus.
+Schaut, wie sie das Auto vor jeder Kurve vorbereiten.
+Man sieht, dass sie keine unnötigen Risiken eingehen. Kluges Fahren.
+Hier verlieren die meisten Zeit. Dieses Team nicht.
+Schaut auf den Einsatz über die Kuppen hier.
+Ich liebe, wie flüssig das ist. Nichts gehetzt.
+Die Bremspunkte sind von Anfang bis Ende sehr konstant.
+Aus so einem Lauf kann man lernen.
+Sie tragen überall Geschwindigkeit. Sehr beeindruckend.
+Schaut auf den Ausgang dieser Kurve. Da kommt die Zeit her.
+
+# ---- die Reporterin an der Strecke; die Fahrerumfrage
+## reporter_call | lead | high
+Gehen wir runter an die Strecke, unsere Reporterin hat Neuigkeiten!
+Schalten wir zu unserer Reporterin an der Prüfung!
+Unsere Reporterin hat mit den Fahrern gesprochen. Hören wir rein!
+Ab an die Strecke! Was hast du für uns?
+Live vom Straßenrand!
+Unsere Reporterin steht an der Prüfung bereit. Bitte!
+Hören wir, was an der Prüfung los ist!
+Unsere Reporterin hat einen der Fahrer erwischt. Bitte!
+Neuigkeiten von der Prüfung! Wir schalten sofort hin!
+Ab an den Straßenrand, wo unsere Reporterin bei den Fans steht!
+Was sagen die Fahrer? Ab an die Strecke!
+
+## reporter_thanks | lead | normal
+Danke! Klasse, von der Strecke!
+Großartig, danke! Zurück in die Kabine!
+Vielen Dank! Ich höre die Fahrer so gern!
+Fantastisch! Danke, und viel Spaß mit den Fans!
+Toller Bericht, danke!
+Danke! Wir melden uns später wieder bei dir!
+Danke! Zieh dich warm an da draußen!
+Danke! Immer schön, es von den Fahrern selbst zu hören!
+Danke dafür! Was für eine Stimmung da draußen!
+Danke! Und jetzt zurück auf die Prüfung!
+
+## poll_intro | lead | normal
+Schauen wir, was uns die Fahrer nach ihrem Lauf gesagt haben!
+Wir haben den Fahrern nach ihrem Lauf eine Frage gestellt. Hier die Antworten!
+Hier ist unsere Umfrage unter den Fahrern von heute!
+Was denken die Fahrer? Schauen wir auf die Antworten!
+Das sagen die Fahrer von heute!
+Die Fahrer haben gesprochen! Hier die Umfrage!
+Wir haben gefragt, sie haben geantwortet!
+Zeit für die Fahrerumfrage!
+
+## poll_talk | colour | normal
+Interessant. Das hätte ich nicht erwartet, Florian.
+Ungefähr das, was ich gedacht habe.
+Ehrliche Antworten. Das mag ich.
+Da gibt es einen klaren Favoriten, oder?
+Das sagt viel über diese Prüfung.
+Ich hätte ehrlich gesagt dasselbe geantwortet.
+Ha, die verstecken nichts, was?
+Genau in der Mitte geteilt. Faszinierend.
+Für manche war es offenbar ein harter Tag.
+Nicht überraschend nach dem, was wir heute gesehen haben.
+Da sind ein paar sehr mutige Antworten dabei.
+Einer ist immer dabei, oder?

@@ -1,0 +1,400 @@
+# Mais dos dois respondendo um ao outro (a comentarista depois do narrador, as perguntas dele, a resposta dele).
+
+## colour_good | colour | high
+É exatamente assim que se pilota esse trecho, Macério.
+Lindo. Nenhum movimento desperdiçado.
+Essa parcial é de dar orgulho.
+Eles estão lendo essa estrada com perfeição.
+Estou impressionada. Muito impressionada.
+Essa entrega não se ensina.
+Lindo. Simplesmente lindo.
+Hoje eles acharam algo especial.
+Não é todo dia que se vê um ritmo desses.
+É a passagem de quem está em grande fase.
+Cada curva perfeita, Macério.
+Eles estão fazendo parecer fácil demais.
+Hoje essa dupla está muito rápida.
+Isso foi um recado e tanto.
+Esse tempo vai preocupar muita gente.
+
+## colour_bad | colour | calm
+Essa vai doer um pouquinho, Macério.
+Ali eles perderam o ritmo.
+Não é o trecho que eles queriam.
+Um pouco cautelosos demais ali.
+Esse tempo não volta mais.
+A estrada mordeu de volta, eu acho.
+Não é o ideal. Nada ideal.
+Eles vão ficar frustrados com isso.
+Um errinho, mas custa caro.
+Eles estão sofrendo com a aderência aqui.
+Essa é a parte difícil da especial.
+Hoje não estão muito em sintonia com o carro.
+
+## colour_finish | colour | normal
+Eles vão aprender muito com essa passagem, Macério.
+Uma chegada boa e limpa. É isso que conta.
+Acho que vão ficar bem satisfeitos com isso.
+Tem mais pra tirar, mas é um resultado sólido.
+É um tempo pra construir em cima.
+Um esforço respeitável numa especial dura.
+Cada chegada aqui é uma pequena vitória.
+Mantiveram o carro na estrada. Muito bem.
+Isso serve muito bem pra eles.
+Uma passagem limpa do começo ao fim.
+Com certeza vão querer mais uma tentativa.
+Nada espetacular, mas muito consistente.
+Uma passagem cheia de boas decisões.
+Eu ficaria feliz com isso, sinceramente.
+Trouxeram pra casa. Isso é rali.
+
+## colour_fastest | colour | high
+Macério, que passagem maravilhosa.
+Vai ser difícil bater essa.
+Ali tudo se encaixou.
+Uma aula, do começo ao fim.
+Acho que nunca vi essa especial pilotada melhor.
+A melhor passagem do dia, e merecida.
+Guardem essa na memória, pessoal.
+É isso que acontece quando tudo encaixa.
+Simplesmente brilhante, Macério.
+Estou quase sem palavras. Quase.
+Hoje eles subiram o nível.
+Que tempo. Que pilotagem.
+
+## colour_stop | colour | normal
+Ai, ai. Não era ali que eles queriam estar.
+Tomara que não seja nada grave.
+É o lado cruel desse esporte, Macério.
+Só posso imaginar o que estão falando dentro daquele carro.
+Cada segundo parado é um segundo perdido.
+Alguma coisa não está certa ali.
+Vai, faz pegar de novo.
+Isso vai custar caro pra eles.
+Devem estar checando tudo agora.
+O rali pode ser muito impiedoso.
+Tomara que tenha sido só o motor que morreu.
+Dá dó de ver.
+
+## colour_impact | colour | normal
+Isso deve ter machucado o carro, Macério.
+Tomara que a suspensão tenha aguentado.
+Uma pancada forte. Vamos ver se ainda anda reto.
+Isso soou caro.
+Senti isso pela tela.
+Agora eles vão ficar atentos a barulhos estranhos.
+Foi muita força na roda.
+O barranco não ia sair do lugar.
+Ai. Coitado do carro.
+Mais um item pra lista dos mecânicos.
+
+## colour_moment | colour | high
+Essa foi por muito pouco, Macério.
+O coração deles deve estar a mil.
+Que salvada. Brilhante.
+Eu realmente achei que tinha acabado.
+Ali a experiência salvou o dia.
+Que reflexo!
+É esse tipo de momento que faz o rali ser especial.
+Vão falar disso a noite toda.
+Puro instinto.
+Segurem-se nas cadeiras, pessoal.
+
+## colour_reset | colour | normal
+De volta à estrada, e isso é o principal.
+Perderam tempo, mas seguem na disputa.
+Todo piloto de rali já passou por isso, Macério.
+Agora precisam se acalmar e reconstruir o ritmo.
+Não acabou. Longe disso.
+Um passeio fora da estrada, mas voltaram.
+Vão ficar tremendo nas próximas curvas.
+Saber se recuperar também é uma habilidade.
+
+## colour_launch | colour | normal
+Uma largada limpa. Bom.
+Saíram da linha quase sem patinar.
+Essa largada é bem treinada.
+Bom tempo de reação.
+As primeiras curvas vão dizer muita coisa.
+Uma largada confiante, Macério.
+Dá pra ver que já fizeram isso antes.
+Bem calmos na largada.
+
+## colour_jump | colour | normal
+Bela aterrissagem, Macério.
+Esse é um salto grande pra fazer de pé embaixo.
+O carro aterrissou bem equilibrado.
+Corajosos lá em cima.
+Um bom salto é uma aterrissagem silenciosa.
+Mantiveram o carro reto no ar.
+Ali a suspensão fez por merecer.
+Altura perfeita, aterrissagem perfeita.
+
+## colour_studio | colour | normal
+Olha os tempos, Macério. Muito apertado no meio.
+O topo da tabela não muda faz tempo.
+Os setores contam uma história fascinante hoje.
+Já tem passagens muito corajosas na tabela.
+Tem uns nomes lá em cima que eu não esperava.
+Acho que a tabela vai estar bem diferente à noite.
+As diferenças no topo são mínimas.
+Tem muita consistência no top dez.
+O segundo setor parece ser o que decide.
+Os líderes estão separados por margens mínimas.
+Ainda dá tempo de alguém ir pro topo.
+Um grande dia de rali até agora.
+O meio da tabela está lotado hoje.
+Adoro como a tabela está aberta.
+Cada passagem mexe em tudo.
+
+## colour_intro | colour | normal
+Essa especial faz muitas perguntas, Macério.
+Uma estrada linda, mas que morde.
+É uma especial em que o ritmo é tudo.
+Hoje é um teste de verdade pros pilotos.
+Rápida, estreita e cheia de surpresas.
+Sempre amei essa especial. E sempre tive medo dela.
+Aqui precisa de um coração corajoso.
+Muitas lombadas, muita confiança.
+O piso vai mudando ao longo do dia.
+Uma especial clássica.
+Hoje ela vai premiar os pilotos mais suaves.
+Não é especial pra quem tem coração fraco.
+
+## intro_followup | colour | normal
+Vai ser um grande dia de rali, Macério.
+Estou esperando por essa a semana inteira.
+Tem muito piloto corajoso na lista hoje.
+As condições parecem interessantes.
+Tomara que a gente veja passagens limpas e tempos rápidos.
+Acho que hoje vamos ter umas surpresas.
+Fiquem à vontade, pessoal. Essa promete.
+Um grande dia na tabela, eu acho.
+Estou pronta, Macério. Vamos lá.
+O café está pronto, as anotações também. Vamos lá.
+
+## ask_chat | lead | normal
+Thalita, o que está passando na cabeça do piloto agora?
+Thalita, onde você teria cuidado nessa especial?
+Thalita, o que faz uma passagem perfeita aqui?
+Thalita, qual é a coisa mais difícil dessa estrada?
+Me explica esse trecho, Thalita?
+Thalita, é uma especial pra corajosos ou pra espertos?
+Thalita, o que você mudaria no carro pra essa?
+Thalita, quanto o navegador importa aqui?
+Thalita, o que os mais rápidos fazem de diferente?
+Thalita, qual é a curva que mais importa?
+Thalita, como se mantém a calma numa especial dessas?
+O que a gente deve observar agora, Thalita?
+
+## ask_moment | lead | high
+Thalita, como eles salvaram isso?
+Thalita, foi um erro?
+Thalita, o que causou isso?
+Thalita, você viu o que aconteceu?
+Thalita, foi muito grave?
+Thalita, dava pra evitar?
+Thalita, quanto tempo isso custou?
+
+## ask_finish | lead | high
+Thalita, como você resumiria isso?
+Thalita, onde eles perderam tempo?
+Thalita, onde eles ganharam mais?
+Thalita, você ficou impressionada?
+Thalita, dá pra fazer melhor?
+Qual é o seu veredito, Thalita?
+
+## ask_car | lead | normal
+Thalita, o que esse carro tem de especial?
+Thalita, esse carro é difícil de pilotar?
+Thalita, qual é a história desse aqui?
+Thalita, você levaria esse carro nessa especial?
+
+## ask_studio | lead | normal
+Thalita, o que os números estão dizendo?
+Thalita, quem está forte na tabela?
+Thalita, alguém consegue bater o melhor tempo?
+Thalita, onde está se ganhando e perdendo tempo?
+
+## ack_colour | lead | normal
+Muito bem colocado, Thalita.
+Faz todo o sentido, Thalita.
+Vou guardar essa, Thalita.
+Na mosca, como sempre.
+Você já fez isso antes, né, Thalita?
+Eu não diria melhor.
+Thalita, você é uma enciclopédia ambulante de rali.
+Verdade pura.
+Estou anotando.
+É por isso que você está aqui, Thalita!
+Bem dito.
+Toda vez que você fala eu aprendo alguma coisa, Thalita.
+
+## ack_funny | lead | normal
+Rá! Genial, Thalita!
+Rá, rá! Para!
+Thalita! Você me mata!
+Rá! Essa vai pra uma caneca!
+Ah, essa foi boa. Rá!
+Rá, rá, rá! A Thalita de sempre!
+
+## colour_ask | colour | normal
+Macério, você acha que eles seguram isso?
+Macério, o que seu instinto diz?
+Macério, top cinco ou não?
+Macério, eles estão ousando demais?
+Macério, você andaria rápido assim?
+Macério, como você acha que essa termina?
+
+## lead_answer | lead | normal
+Te conto na chegada, Thalita!
+O coração diz sim, a cabeça diz espera!
+Apertado demais pra dizer, Thalita!
+Eu adoraria dizer que sim!
+Não vamos dar azar, Thalita!
+Me pergunta daqui a dois minutos!
+Não falo nada, Thalita!
+Logo a gente vai saber!
+
+## cut_in | lead | high
+Desculpa, Thalita, olha isso!
+Segura esse pensamento, Thalita!
+Thalita, rápido, olha!
+Espera, espera, Thalita!
+Thalita, preciso te interromper!
+Thalita, está acontecendo alguma coisa!
+
+## pace_p1 | colour | high
+Isso é ritmo de vencedor, Macério.
+Rumo ao primeiro lugar.
+Ritmo de líder agora.
+Isso colocaria eles em primeiro.
+Os mais rápidos na pista no momento.
+
+## pace_podium | colour | normal
+Rumo ao pódio.
+Isso é ritmo de pódio.
+Top três nesse ritmo.
+O pódio está ao alcance, Macério.
+Na pista, estão em posição de pódio.
+
+## pace_top5 | colour | normal
+Ritmo de top cinco agora.
+Indo pra um top cinco.
+Até agora, uma passagem de top cinco.
+Quinto ou melhor nesse ritmo.
+
+## pace_top10 | colour | normal
+Ritmo de top dez.
+Indo pro top dez.
+Dentro do top dez nesse ritmo.
+Até agora, uma passagem de top dez.
+
+## pace_back | colour | calm
+Mais pra trás na tabela nesse ritmo.
+Até agora não é uma passagem rápida.
+Longe dos melhores tempos, por enquanto.
+Mais pra baixo na classificação nesse ritmo.
+
+## funny_drive | lead | normal
+Esse piloto freia mais tarde do que eu acordo numa segunda-feira.
+Se eu dirigisse assim pra ir ao mercado, perdia a carteira pra sempre!
+As árvores estão aplaudindo. Ou é o vento.
+Esse navegador está fazendo por merecer cada centavo hoje.
+Esse carro tem mais ângulo que minha lição de geometria!
+Acho que o carro está se divertindo mais que todo mundo.
+Em algum lugar, um jogo de pneus está chorando.
+Isso não é trajetória, é obra de arte!
+Meu carro desmontaria só de assistir isso.
+Essa lombada quase mandou eles pra semana que vem!
+
+## colour_funny | colour | normal
+Uma vez tentei derrapar com um carrinho de supermercado assim. O segurança veio conversar comigo.
+Piloto de rali tem duas velocidades: pé embaixo e hora do almoço.
+A essa altura, as notas do navegador devem dizer só "socorro".
+Esse carro já viu mais árvore que guarda florestal.
+O Macério pilota assim. No estacionamento. Bem devagar.
+Acho que o carro é mais corajoso que o piloto.
+Pelo jeito, o habitat natural de um carro de rali é a valeta.
+Se esses pneus falassem, iam pedir férias.
+É o jeito mais caro de atravessar uma floresta.
+Eles não se perderam. A estrada é que mudou de lugar.
+
+## laugh_colour | colour | laugh
+Rá, rá, rá, ai, Macério.
+Rá! Você é ridículo.
+Rá, rá, para!
+Hi, hi. Ai, ai.
+Rá, rá, rá! Que horrível!
+
+## laugh_lead | lead | laugh
+Rá, rá, rá! Ai, Thalita!
+Rá! Adorei!
+Rá, rá, essa foi genial!
+Ho, ho! Essa foi boa!
+Rá, rá, rá! Para!
+
+## welcome | lead | high
+Bem-vindos ao ACR Daily! Vamos pro rali!
+Olá e bem-vindos! A especial está aberta!
+Bem-vindos, pessoal! Um grande dia de rali pela frente!
+Bem-vindos à transmissão! É hora da daily!
+Bem-vindos ao ACR Daily! Pega um lugar!
+Olá, pessoal! A especial de hoje está esperando!
+Bem-vindos de volta ao ACR Daily!
+Que bom ter vocês com a gente! Bem-vindos!
+Bem-vindos, fãs de rali! Vamos começar!
+Bem-vindos! Os cronômetros estão prontos!
+
+## welcome_named | lead | high
+Olá e bem-vindos ao ACR Daily! Eu sou o Macério e, como sempre, comigo está a Thalita. Vamos começar!
+Bem-vindos, pessoal! Aqui é o Macério, do meu lado a Thalita, e a gente tem uma especial incrível pra vocês!
+Que bom ver vocês! Eu sou o Macério, essa é a Thalita, e isso é o ACR Daily!
+Bem-vindos ao programa! Eu sou o Macério, ao lado da maravilhosa Thalita!
+Olá, fãs de rali! Macério e Thalita com vocês na daily de hoje!
+
+## intro_reply | colour | normal
+Obrigada, Macério. Que bom estar aqui.
+Olá, pessoal. Que especial a gente tem hoje.
+Obrigada, Macério. Estou pronta quando você quiser.
+Oi, Macério. Vamos ver pilotagem corajosa hoje.
+Obrigada, Macério. Vai ser um ótimo dia.
+
+## signoff | lead | normal
+Por enquanto é só da cabine. Até a próxima nas especiais!
+Acabou o nosso tempo! Obrigado por assistir o ACR Daily!
+Por hoje é isso. Dirijam com cuidado, pessoal!
+Obrigado pela companhia! Até a próxima!
+Da Thalita e de mim, até logo!
+
+## signoff_reply | colour | normal
+Tchau, pessoal. Até a próxima!
+Até logo! Mantenham o carro na estrada!
+Obrigada por assistir! Se cuidem!
+Até breve, pessoal!
+
+## studio_top | lead | normal
+Aqui está o topo da tabela agora!
+Vamos ver os líderes!
+O topo da classificação de hoje!
+Aqui estão os que mandam!
+Esses são os mais rápidos de hoje!
+A tabela do jeito que está!
+
+## studio_lines | lead | normal
+Vamos ver as trajetórias dos líderes!
+É assim que os mais rápidos fazem o trecho difícil!
+As trajetórias dos líderes na parte mais dura!
+Olha como os melhores fazem esse trecho!
+
+## studio_sectors | lead | normal
+Vamos ver setor por setor!
+Aqui estão os tempos por setor!
+Onde está se fazendo o tempo? Nos setores!
+Setor por setor, essa é a história!
+
+## studio_stage | lead | normal
+Vamos dar uma olhada na especial de hoje!
+Essa é a especial que todo mundo está fazendo hoje!
+O percurso de hoje!
+Vamos conhecer a especial de hoje!

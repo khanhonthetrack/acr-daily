@@ -1,0 +1,247 @@
+# As últimas: mais conversa pros momentos calmos, mais perguntas entre eles, mais piadas que voltam.
+
+## colour_chat | colour | normal
+Acho que essa é uma das melhores especiais do jogo, Macério.
+Os pilotos que percorrem a especial de cabeça sempre se saem melhor.
+Uma especial dessas premia quem continua aprendendo.
+Olhem as sombras na estrada. Elas escondem os buracos.
+Adoro o barulho do cascalho batendo nos para-lamas.
+Frear em piso solto é uma arte de verdade.
+Tem curva que pede tirar o pé, tem curva que pede um toque no freio, e tem curva que não pede nada.
+Quando está tudo certo, parece que o carro dirige sozinho.
+O segredo é olhar mais longe do que você imagina.
+As mãos seguem os olhos. Olha pra onde você quer ir.
+Todo piloto de rali lembra do primeiro grande susto.
+Os pilotos mais rápidos costumam ser as pessoas mais calmas que eu conheço.
+Uma passagem limpa numa especial difícil merece comemoração.
+Gosto de piloto que não tem medo de usar a estrada inteira.
+Numa estrada estreita, é tudo questão de posicionar o carro com perfeição.
+A especial parece diferente toda vez que a gente assiste.
+Eu assistiria isso o dia inteiro. E assisto.
+Um bom navegador é como um bom amigo: sincero e sempre pontual.
+O maior inimigo no rali é a impaciência.
+O rali te ensina que no fim a estrada sempre vence.
+Eles estão pintando com o carro lá fora.
+Eu sempre digo que o cronômetro é a coisa mais honesta do esporte.
+Tem beleza numa derrapada dosada na medida.
+Você ganha tempo sendo corajoso nos lugares certos, não em todo lugar.
+Adoro como o rali premia a experiência.
+O carro só vale a confiança que o piloto tem nele.
+Uma boa passagem são cem pequenas decisões, todas certas.
+A floresta está tão perto que dá quase pra sentir o cheiro dos pinheiros.
+Ninguém faz essa especial perfeita. Alguns só chegam mais perto.
+Cada piloto tem um ponto fraco diferente. Essa especial encontra.
+
+## filler_drive | lead | normal
+Olha eles indo!
+Agora no trecho sinuoso!
+Isso é velocidade de verdade na floresta!
+Eles estão ligados, muito ligados!
+Sobe a lombada, e desce de novo!
+Uma sequência linda e fluida!
+Limpinhos no trecho travado!
+Até a beira da estrada!
+Eles estão em casa!
+O motor está uivando!
+Reta curta, freada forte!
+Espetacular ali!
+Que passagem emocionante!
+Continua assim, continua assim!
+O carro está grudado no chão!
+Derrapa, segura, e vai!
+Entre as árvores feito um foguete!
+Não estão pra brincadeira!
+Agora estão tirando tudo de si!
+Muita entrega ali!
+
+## ask_chat | lead | normal
+Thalita, qual é a sua parte favorita dessa especial?
+Thalita, o que separa hoje o top dez do resto?
+Thalita, se você estivesse no banco do navegador agora, o que você diria?
+Thalita, é uma especial de carro ou de piloto?
+Thalita, qual é o maior erro que as pessoas cometem aqui?
+Thalita, o que você está observando nessa passagem?
+
+## colour_ask | colour | normal
+Macério, quem você acha que vai estar no topo no fim do dia?
+Macério, você prefere pilotar essa especial ou assistir?
+Macério, qual foi seu momento favorito até agora hoje?
+Macério, você está tão nervoso quanto eu?
+
+## lead_answer | lead | normal
+O mais corajoso, Thalita!
+Assistir, com certeza! Eu gosto de estar vivo!
+Aquele salto enorme de antes! Fácil!
+Mais nervoso, Thalita! Muito mais!
+
+## ack_colour | lead | normal
+Palavras sábias da Thalita, pessoal!
+Eu ficaria te ouvindo o dia inteiro, Thalita.
+É exatamente essa a análise que a gente precisa, Thalita.
+Você tem toda a razão, como sempre.
+Falou a especialista!
+Não podia concordar mais, Thalita!
+
+## waiting | lead | normal
+Ninguém na especial por enquanto. Fiquem com a gente!
+Daqui a pouco tem mais ação.
+Um momentinho calmo. Perfeito pra um papo.
+A especial está livre. A gente espera.
+A qualquer momento outro carro larga.
+
+## studio_top | lead | normal
+No topo da tabela hoje!
+Esses são os pilotos a serem batidos!
+Os mais rápidos do dia até agora!
+
+## colour_studio | colour | normal
+O top três tem algo especial hoje.
+Adoraria ver uma surpresa de última hora na tabela.
+Os tempos caíram o dia inteiro.
+Já teve pilotagem brilhante hoje.
+
+## scene booth_birthday | any
+C: Macério, é seu aniversário? Você trouxe bolo.
+L: Não, é só terça-feira.
+C: Bolo numa terça?
+L: Na cabine todo dia é dia de bolo!
+
+## scene lost_voice | any
+L: Thalita, acho que estou perdendo a voz.
+C: De tanto gritar?
+L: De tanta emoção!
+C: É a mesma coisa, Macério.
+
+## scene paper_notes | any
+C: Você ainda usa anotação no papel, Macério?
+L: Eu escrevo na mão.
+C: Isso explica a tinta no seu rosto.
+L: É uma tatuagem de rali.
+
+## scene water_bottle | any
+C: Você devia beber água, Macério.
+L: Café é praticamente água!
+C: Não é assim que funciona.
+L: Na cabine é!
+
+## scene how_long | any
+L: Há quanto tempo a gente está fazendo isso, Thalita?
+C: Hoje, ou no total?
+L: Hoje.
+C: O suficiente pra seis cafés.
+
+## scene the_flag | any
+L: O que significa a bandeira amarela, Thalita?
+C: Perigo à frente. Diminui a velocidade.
+L: E a vermelha?
+C: Para. Especial interrompida.
+L: E a quadriculada?
+C: Isso é autódromo, Macério. Não é rali.
+
+## scene viewer_question | any
+C: Um espectador perguntou como a gente fica tão calmo, Macério.
+L: A gente é calmo?
+C: Eu sou.
+L: Eu sou calmo por dentro!
+
+## scene the_handbrake | any
+L: Thalita, será que eu aprenderia a fazer um cavalo de pau no freio de mão?
+C: Num estacionamento, com autorização, sim.
+L: Com autorização?
+C: Com muita autorização. E sem nenhum outro carro.
+
+## scene favourite_number | any
+C: Qual é o seu número favorito, Macério?
+L: Zero vírgula zero zero um!
+C: A menor diferença que existe.
+L: A diferença mais emocionante que existe!
+
+## scene rally_breakfast | morning
+L: O que piloto de rali come no café da manhã, Thalita?
+C: Mingau de aveia. Energia lenta pra um dia longo.
+L: Não é pão de queijo?
+C: Pão de queijo é pro navegador. Menos farelo nas notas. Na teoria.
+
+## scene afternoon_slump | any
+C: É aquela moleza da tarde, Macério.
+L: Não pra mim!
+C: Não pra quem toma tanto café.
+
+## scene good_teamwork | any
+L: A gente forma uma boa dupla, Thalita.
+C: Forma mesmo. Você grita, eu explico.
+L: O equilíbrio perfeito!
+
+## scene earplugs | any
+C: Quer um protetor de ouvido, Macério?
+L: Por quê?
+C: É pra mim. Você está muito barulhento hoje.
+L: É amor pelo esporte!
+
+## scene sim_rig | any
+L: Thalita, como é o seu simulador em casa?
+C: Um volante, os pedais e uma cadeira muito velha.
+L: O meu tem banco concha!
+C: E mesmo assim você não consegue fazer um cavalo de pau.
+
+## scene sim_rig_again | any | after sim_rig
+C: Ainda nada de cavalo de pau no simulador, Macério?
+L: Fiz um! Num muro!
+C: Acho que conta.
+
+## scene world_tour | any
+C: Se as dailies pudessem ir pra qualquer país, Macério, qual seria?
+L: Japão! Estradas de montanha e comida incrível!
+C: Pra mim, Islândia. Rali de vulcão.
+L: Rali de vulcão!
+C: Pneus bem quentes.
+
+## scene coffee_or_rally | any
+L: Thalita, café ou rali? Você só pode ficar com um.
+C: Rali, é claro.
+L: Café, é claro.
+C: Sem café você ia dormir.
+L: Sem rali também!
+
+## scene the_wave | any
+C: O fiscal acabou de acenar pra câmera, Macério.
+L: Oi, fiscal!
+C: Ele não consegue te ouvir.
+L: Mas sente o carinho!
+
+## scene rally_poet | any
+L: Escrevi um poema, Thalita.
+C: Ai, não.
+L: Voa o cascalho, ruge o carro no atalho, e o cronômetro nunca falha.
+C: Até que não é ruim.
+L: Sou um poeta do rali!
+
+## scene poem_again | any | after rally_poet
+C: Algum poema novo hoje, Macério?
+L: Asfalto liso, o carro decidido, e o tempo não dá aviso.
+C: Você está melhorando.
+L: Treino!
+
+## scene nicknames | any
+C: Macério, você tem apelido?
+L: Macério "Pé Embaixo" Macério!
+C: Alguém te deu esse apelido?
+L: Eu mesmo dei.
+
+## scene name_debate | any | after nicknames
+L: Thalita, preciso de um apelido pra você.
+C: Por favor, não.
+L: Thalita "O Cronômetro"!
+C: Na verdade, até que eu gostei.
+
+## scene booth_window | studio
+C: Queria que a gente pudesse ver a especial daqui, Macério.
+L: A gente pode! Nas telas!
+C: Não é a mesma coisa que estar lá.
+L: As telas são enormes!
+
+## scene weekend_drive | weekend
+L: Vai dar uma volta de carro no fim de semana, Thalita?
+C: Uma bem devagar, até o mercado.
+L: Nenhum yump?
+C: Não no caminho do mercado.

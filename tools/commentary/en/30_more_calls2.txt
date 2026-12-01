@@ -1,0 +1,340 @@
+# Still more of the calls and the answers: the moments, the splits, the finishes, the studio.
+
+## big_moment | lead | peak
+Oh my word! What a moment!
+That was right on the edge!
+They were nearly in the trees!
+Catch it! Catch it! Caught!
+That was terrifying!
+Wild, wild, wild!
+How did they keep that on the road?
+My heart just stopped!
+Hold on! Hold on!
+Sideways at full speed!
+Somebody give that crew a medal!
+Unbelievable save!
+
+## impact | lead | peak
+They've clipped the bank!
+Hard into the ditch edge!
+That's a big thump!
+Contact with the scenery!
+They've kissed the wall!
+That'll rattle some teeth!
+Crunch!
+Whack! Into the bank!
+
+## stop | lead | peak
+They've come to a stop!
+The car's not moving!
+Stuck on the stage!
+They're stationary!
+Oh dear, that's a stop!
+Disaster! They've stopped!
+
+## reset | lead | high
+Back onto the road!
+Recovered, and away!
+They've got it back on track!
+Back in the running!
+And back on the stage!
+
+## moving_again | lead | high
+They're off again!
+Rolling once more!
+The car's moving again!
+Back up to speed!
+Going again, phew!
+
+## jump | lead | high
+Flying over the crest!
+Big lift-off!
+Soaring through the air!
+Airborne once again!
+That's a lot of daylight!
+Up, up, and away!
+
+## launch | lead | high
+Here they go!
+Into the stage they charge!
+Off the line in a cloud of dust!
+They're up and running!
+The clock's ticking, and they're gone!
+
+## split_fastest_small | lead | high
+Quickest at the split, just!
+Ahead by the narrowest of margins!
+A purple split, just about!
+They've nicked the fastest split!
+Faster than anyone, by a hair!
+
+## split_fastest_big | lead | peak
+Huge pace at the split!
+That's a massive gap!
+They're seconds up!
+Smashing the split times!
+What a split!
+
+## split_close | lead | high
+Inches behind at the split!
+Barely anything in it!
+Right on the leader's pace!
+So, so close at the split!
+A tiny gap!
+
+## split_down_small | lead | normal
+Just a little behind at the split.
+A small deficit.
+Slightly off the leader.
+Not far away at all.
+Within touching distance.
+
+## split_down_med | lead | normal
+They're off the pace here.
+A few seconds behind.
+Time slipping away.
+Not quite there today.
+Down, but still fighting.
+
+## split_down_big | lead | normal
+A big deficit at this split.
+Struggling on this one.
+Well down at this point.
+A long way off the lead.
+
+## split_down_huge | lead | calm
+A huge amount of time lost.
+Something must have gone wrong.
+Way, way down at the split.
+That's a big problem.
+
+## finish_fastest | lead | peak
+The new fastest time! Incredible!
+Top of the pile! Unbelievable run!
+Fastest! What a performance!
+They've beaten everyone!
+A brand new benchmark!
+
+## finish_close | lead | peak
+Agonising! Just short!
+Painfully close to the top!
+A fraction away!
+Almost the fastest!
+Heartbreakingly close!
+
+## finish_podium | lead | high
+A podium time, well done!
+Top three! Brilliant stuff!
+Onto the podium they go!
+A fantastic podium run!
+
+## finish_top10 | lead | high
+A top-ten finish!
+Into the top ten, nice work!
+That's a solid top-ten time!
+A good result, top ten!
+
+## finish_mid | lead | normal
+A mid-pack time.
+Solid, if not spectacular.
+Somewhere in the middle of the board.
+A decent run to the finish.
+
+## finish_slow | lead | calm
+Not their day, but home safe.
+Slow, but steady to the end.
+They made it to the finish. That's something.
+A tough one, but they're through.
+
+## finish_first | lead | high
+The first finisher of the day!
+First time on the board!
+They're the first ones home!
+The first time is in!
+
+## retired | lead | normal
+They're out, sadly.
+That's the end of their run.
+Retired from the stage.
+A sad end to that run.
+Not going to finish this one.
+
+## gaining | lead | normal
+They're finding time!
+The gap is shrinking!
+Pulling back the seconds!
+A strong section for them!
+
+## losing | lead | normal
+The gap's getting bigger.
+Losing touch with the lead.
+Time draining away.
+A tough section for them.
+
+## final_km | lead | high
+Into the last kilometre!
+The final stretch!
+Nearly home now!
+The finish is calling!
+
+## colour_good | colour | high
+They're driving out of their skin, Davis.
+That's a superb section.
+Absolutely on it.
+That's top-class driving.
+They're reading the road so well.
+
+## colour_bad | colour | calm
+They'll be disappointed with that.
+That section didn't go their way.
+A little untidy there.
+They lost their way a bit.
+
+## colour_finish | colour | normal
+A good effort, all told.
+They'll be satisfied with that, I think.
+That's a fair reflection of their pace.
+A clean run, and that's worth a lot.
+They'll want to find a bit more next time.
+
+## colour_fastest | colour | high
+That's a special run, Davis.
+Remarkable. Truly remarkable.
+They've set the standard today.
+Everybody else is chasing now.
+
+## colour_stop | colour | normal
+That's not good news.
+Fingers crossed it's something small.
+Every second counts, and they're losing a lot.
+I hope the car can be saved.
+
+## colour_impact | colour | normal
+I hope that was just cosmetic.
+That'll leave a mark on the car.
+A heavy blow for the car.
+They'll check the wheels after that.
+
+## colour_moment | colour | high
+Incredible reflexes!
+That was a proper heart-stopper.
+What a recovery.
+Nerves of steel, Davis.
+
+## colour_reset | colour | normal
+They've lost time, but they're back on it.
+Composure now is key.
+Back on the road. Deep breaths.
+That'll be a story for later.
+
+## colour_launch | colour | normal
+A strong launch.
+Good start, no drama.
+Clean off the line.
+They're away nicely.
+
+## colour_jump | colour | normal
+That's a beautiful jump.
+Great control in the air.
+Landed it perfectly.
+The car took that well.
+
+## studio_top | lead | normal
+The leaderboard, as it stands right now!
+Here's who sits at the top!
+Today's quickest, at a glance!
+
+## studio_lines | lead | normal
+Let's compare the fastest lines!
+How the leaders tackle the tricky bit!
+A look at the leaders' racing lines!
+
+## studio_sectors | lead | normal
+The sector times, one by one!
+Let's dig into the sectors!
+Where the seconds were won!
+
+## studio_stage | lead | normal
+Here's a look at the stage itself!
+Today's road, from start to finish!
+Let's study the stage!
+
+## colour_studio | colour | normal
+The pace at the top is relentless.
+The sector times are fascinating today.
+I think the top time is very beatable.
+There's a real fight for the podium.
+The middle of the board is incredibly tight.
+I'd love to see someone new at the top today.
+
+## welcome_tv | lead | high
+Welcome to ACR Daily TV! Live from the stages!
+This is ACR Daily TV, and we're live!
+Welcome to the channel! Rally all day long!
+Good to have you with us on ACR Daily TV!
+Welcome to ACR Daily TV! Let's find the action!
+
+## welcome_tv_named | lead | high
+Welcome to ACR Daily TV! I'm Davis, with Sonia, and we're live on the stages!
+This is ACR Daily TV! Davis here, Sonia beside me, ready for some rally!
+Hello and welcome to ACR Daily TV! Davis and Sonia with you all day!
+
+## intro_reply | colour | normal
+Hello, Davis. Hello, everyone. Let's enjoy this.
+Great to be here. It's a lovely stage today.
+Thanks, Davis. My notes are ready.
+Hi, everyone. Get comfortable, it's going to be good.
+
+## stop_long | lead | normal
+They're still stuck.
+A long time stopped now.
+Still no sign of them moving.
+This is costing them dearly.
+
+## halfway | lead | normal
+Past the halfway point!
+Half done, half to go!
+The second half begins!
+
+## hairpin | lead | normal
+Into the hairpin!
+A tight one, round they go!
+Handbrake, and spin round!
+Slowly, slowly, round the hairpin!
+
+## flat_out | lead | high
+Foot down!
+Flat to the floor!
+Nothing held back!
+All the way!
+
+## on_for_win | lead | high
+This could be the winning run!
+They're on for the top spot!
+A potential winner here!
+Watch this, it could be the one!
+
+## colour_intro | colour | normal
+I think we'll see some quick times today.
+The early runners will have the cleanest road.
+A stage that changes a lot through the day.
+It's all about rhythm here.
+You need to trust the notes on this one.
+
+## colour_ask | colour | normal
+Davis, do you think they'll go top?
+Davis, are they pushing too hard?
+Davis, would you take that risk?
+Davis, what's your prediction?
+
+## lead_answer | lead | normal
+I'd never bet against them, Sonia!
+I'll keep my prediction to myself!
+We'll find out together!
+Too early to tell!
+
+## tv_move | lead | normal
+Time to visit the other stage!
+Over to the other daily!
+Let's see who's driving on the other stage!
+Switching to the other daily now!

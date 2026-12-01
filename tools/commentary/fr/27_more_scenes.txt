@@ -1,0 +1,370 @@
+# Encore des conversations pour le moment : le lieu, la météo, l'heure, la voiture, le jour.
+
+## scene sweden_cold | sweden
+L: La Suède, Vivienne ! Il fait froid comment là-bas ?
+C: Assez froid pour que la neige crisse.
+L: De la neige qui crisse ?
+C: De la neige très froide. Parfaite pour les pneus cloutés.
+
+## scene snow_banks_trick | sweden
+C: Regarde les murs de neige, Rémy. Les pilotes s'en servent.
+L: Pour rebondir ?
+C: Pour s'appuyer. Ça tient la voiture dans le virage.
+L: Un flipper de neige !
+
+## scene welsh_rain | wales
+L: Le pays de Galles, Vivienne. Il pleut ?
+C: C'est le pays de Galles, Rémy. Il va toujours pleuvoir.
+L: Bon pour l'herbe.
+C: Mauvais pour l'adhérence.
+
+## scene monte_tradition | montecarlo
+L: Monte-Carlo, Vivienne ! Le plus vieux rallye de tous !
+C: Plus de cent ans, Rémy.
+L: Et toujours aussi terrifiant !
+C: Toujours celui que tous les pilotes veulent gagner.
+
+## scene turini_night | montecarlo
+C: Le Turini de nuit, c'est autre chose, Rémy.
+L: Des milliers de fans !
+C: Et des lumières tout le long de la montagne.
+L: J'irais rien que pour l'ambiance.
+
+## scene greek_heat | greece
+L: La Grèce, Vivienne. Chaude, cassante et poussiéreuse !
+C: La plus dure pour les voitures.
+L: Pourquoi ?
+C: Des cailloux partout. Ils mangent les pneus au petit-déjeuner.
+
+## scene alsace_vineyards | alsace
+L: Regarde ces vignes, Vivienne !
+C: Jolies, mais les murets au bord de la route le sont moins.
+L: Des murets en pierre ?
+C: En pierre très dure.
+
+## scene london_streets | london
+L: Du rallye dans Londres, Vivienne ! Tu y crois ?
+C: Jamais je ne l'aurais cru.
+L: Devant Big Ben !
+C: Attention aux bornes.
+
+## scene portugal_fans | portugal
+L: Les fans portugais sont incroyables, Vivienne !
+C: Juste au bord de la route.
+L: Un peu trop près parfois !
+C: Beaucoup trop près. Mais quelle passion.
+
+## scene thierache_quiet | thierache
+L: Une jolie campagne tranquille, Vivienne.
+C: Jusqu'à ce qu'une voiture de rallye passe.
+L: Alors là, plus si tranquille !
+C: Les vaches auront de quoi parler.
+
+## scene kenya_wild | kenya
+C: Le Safari Rally, Rémy. Une vraie aventure.
+L: Des zèbres sur la spéciale !
+C: Et le fesh-fesh. Une poussière fine comme de la farine.
+L: Du rallye pâtissier !
+
+## scene mexico_altitude | mexico
+L: Le Mexique, Vivienne ! Haut dans les montagnes !
+C: L'air raréfié vole de la puissance aux moteurs.
+L: Et à moi, je suis essoufflé rien qu'en regardant.
+
+## scene chile_forest | chile
+C: Les routes chiliennes sont tellement rapides, Rémy.
+L: À travers les forêts !
+C: Et la poussière est d'un joli rouge.
+L: Très photogénique !
+
+## scene spain_tarmac | spain
+L: L'Espagne, Vivienne. Un asphalte lisse !
+C: Comme un circuit, mais plus étroit.
+L: Et avec plus de bosses !
+C: Moins qu'on ne croit.
+
+## scene corsica_corners | corsica
+C: La Corse, Rémy. Dix mille virages.
+L: J'en ai compté trois cents pour l'instant.
+C: Plus que neuf mille sept cents.
+
+## scene germany_hinkelstein | germany
+L: Ces rochers au bord de la route, Vivienne !
+C: Les hinkelsteins. Ils ne bougent pas.
+L: Même pas un peu ?
+C: Même pas pour une voiture de rallye.
+
+## scene italy_passion | italy
+C: Les fans italiens, Rémy. De la passion pure.
+L: Des drapeaux partout !
+C: Et ils reconnaissent chaque voiture à son bruit.
+
+## scene foggy_morning | fog
+L: Le brouillard est épais aujourd'hui, Vivienne.
+C: La voix du copilote est tout maintenant.
+L: Piloter à l'aveugle !
+C: Piloter à la confiance.
+
+## scene rain_puddles | rain
+C: Attention aux flaques, Rémy. L'aquaplaning est un vrai danger.
+L: La voiture flotte ?
+C: Un instant. Un instant très effrayant.
+
+## scene snow_falling | snow
+L: Il neige sur la spéciale, Vivienne !
+C: Magnifique, et très glissant.
+L: Comme une carte de Noël !
+C: Une carte de Noël avec des pneus cloutés.
+
+## scene snow_tracks | snow
+C: Les voitures d'avant ont creusé des traces dans la neige, Rémy.
+L: Comme des rails ?
+C: Exactement. Reste dedans et ça va.
+L: Et sinon ?
+C: Mur de neige.
+
+## scene morning_mist | morning
+L: Tôt le matin sur la spéciale, Vivienne.
+C: Les routes sont froides. Les pneus ont besoin de temps.
+L: Comme moi le matin.
+C: Toi, tu as besoin de café, pas de temps.
+
+## scene evening_light | evening
+L: Une jolie lumière du soir, Vivienne.
+C: Dorée. Mais le soleil bas aveugle dans les virages.
+L: Lunettes de soleil prêtes !
+
+## scene night_lights | night
+L: Les phares sont allumés, Vivienne !
+C: Une voiture de rallye la nuit, c'est magnifique.
+L: Comme une étoile filante dans la forêt !
+C: Une étoile filante très bruyante.
+
+## scene groupb_talk | groupb
+L: Une Groupe B, Vivienne !
+C: Les voitures les plus folles que le rallye ait connues.
+L: Combien de chevaux ?
+C: Bien plus que raisonnable.
+L: Mon genre de voiture !
+
+## scene classic_charm | classic
+C: J'adore les classiques, Rémy.
+L: Pas d'électronique !
+C: Juste le pilote, la voiture et la route.
+L: Du rallye pur !
+
+## scene rally4_fun | rally4
+L: Une petite Rally4, Vivienne !
+C: Elles sont tellement amusantes à regarder.
+L: Petite mais courageuse !
+C: Il faut garder chaque gramme d'élan avec celles-là.
+
+## scene monday_mood | monday
+L: Lundi, Vivienne !
+C: Le meilleur jour pour le rallye.
+L: Ah bon ?
+C: Tous les jours sont le meilleur jour pour le rallye.
+
+## scene friday_plans | friday
+C: Des projets pour le week-end, Rémy ?
+L: Rallye, rallye et encore du rallye.
+C: Comme le week-end dernier.
+L: Et celui d'avant !
+
+## scene shake_it_off | crash
+L: On oublie, on oublie !
+C: Plus facile à dire qu'à faire, Rémy.
+L: Tu ferais quoi, toi ?
+C: Respirer, ralentir pour un virage ou deux, puis attaquer à nouveau.
+
+## scene the_dent | crash
+C: C'est une bosse de la taille d'une assiette, Rémy.
+L: Une petite assiette ?
+C: Une grande assiette.
+L: Ils appelleront ça du caractère.
+
+## scene steady_pace | slow
+C: Régulier, Rémy. C'est le mot pour ce passage.
+L: La régularité gagne ?
+C: La régularité termine. Ce n'est pas pareil.
+
+## scene flying_now | fast
+C: Ils volent, Rémy. Ils volent littéralement.
+L: Comment ?
+C: Ils ne freinent pas pour la moitié des virages.
+L: Courageux !
+C: Très courageux.
+
+## scene the_co_driver_shouts | car
+L: Qu'est-ce que le copilote dit en ce moment, Vivienne ?
+C: Sûrement « à fond, à fond, à fond, attention, à fond ».
+L: Ça a l'air stressant.
+C: Ça a l'air d'une bonne journée au bureau.
+
+## scene little_mistakes | car
+C: Les petites erreurs s'additionnent, Rémy.
+L: Un dixième par-ci, un dixième par-là ?
+C: Et soudain, c'est une seconde.
+L: Comme mes biscuits.
+C: Un biscuit par-ci, un biscuit par-là...
+
+## scene split_analysis | car
+L: Vivienne, où est-ce qu'ils gagnent du temps ?
+C: Dans les virages rapides. Ils lèvent à peine le pied.
+L: Et où ils en perdent ?
+C: Dans les épingles. Un peu trop de frein à main.
+L: Tu vois tout !
+
+## scene crest_trust | car
+C: Cette bosse cache un droite, Rémy.
+L: Comment ils le savent ?
+C: Les notes. « Bosse, droite quatre, ne coupe pas. »
+L: Et ils n'ont pas coupé !
+C: Ils ont écouté.
+
+## scene drift_angle | car
+L: C'est combien d'angle, ça, Vivienne ?
+C: Trente degrés, peut-être plus.
+L: C'est rapide ?
+C: C'est amusant. Le rapide, c'est un peu moins.
+
+## scene momentum_matters | car
+C: L'élan, c'est tout sur cette route, Rémy.
+L: Ne pas perdre de vitesse !
+C: Ne jamais arrêter la voiture. La porter jusqu'au bout.
+L: Comme une boule de neige qui dévale une colline !
+C: Une boule de neige très chère.
+
+## scene road_reading | car
+L: Comment ils lisent la route aussi vite, Vivienne ?
+C: Des années de pratique. Ils voient un virage et connaissent sa vitesse.
+L: Moi, je vois un virage et je pense « oh non ».
+C: C'est pour ça que tu es en cabine.
+
+## scene the_last_corner | car
+L: Il est comment, le dernier virage, Vivienne ?
+C: Trompeur. Il a l'air facile et il se referme.
+L: Un piège !
+C: Un piège très célèbre.
+
+## scene cornering_speed | car
+L: À combien ils ont pris ce virage, à ton avis, Vivienne ?
+C: Quatre-vingt-dix, peut-être quatre-vingt-quinze.
+L: Moi, je le prends à trente dans ma voiture.
+C: Ta voiture n'est pas une voiture de rallye, Rémy.
+L: Pas encore.
+
+## scene green_splits | fast
+L: Intermédiaire vert après intermédiaire vert, Vivienne !
+C: Ils n'ont presque pas commis d'erreur.
+L: Ils peuvent tenir ?
+C: Si quelqu'un le peut, c'est cet équipage.
+
+## scene crash_reaction | crash
+L: Qu'est-ce qui te passe par la tête dans un moment pareil, Vivienne ?
+C: Rien. Ça va trop vite.
+L: Et après ?
+C: Beaucoup de choses. La plupart pas répétables.
+
+## scene studio_board_talk2 | studio
+L: Vivienne, que nous dit le classement aujourd'hui ?
+C: C'est une journée pour les spécialistes de l'asphalte.
+L: Ou de la terre ?
+C: Pas aujourd'hui. La précision gagne.
+
+## scene studio_comeback | studio
+L: Quelqu'un peut encore gagner aujourd'hui, Vivienne ?
+C: Absolument. Un grand passage change tout.
+L: C'est la beauté de la daily !
+C: Tout le monde a sa chance.
+
+## scene good_morning | morning
+C: Bonjour, Rémy. Bien dormi ?
+L: J'ai rêvé de sauts toute la nuit.
+C: Évidemment.
+L: Des gros !
+
+## scene coffee_count | any
+L: Vivienne, devine combien de cafés j'ai bus aujourd'hui.
+C: Quatre.
+L: Cinq !
+C: J'étais gentille.
+
+## scene tea_ritual | any
+C: Rémy, tu sais faire une vraie tasse de thé ?
+L: Sachet, eau, fini !
+C: On le laisse infuser.
+L: Qui a le temps d'infuser ?
+C: Les gens civilisés.
+
+## scene microphone_check | any
+C: Rémy, ton micro est très près de ta bouche.
+L: Pour la clarté !
+C: Pour le volume.
+L: Pour la clarté ET le volume !
+
+## scene lucky_socks | any
+C: Ce sont tes chaussettes porte-bonheur, Rémy ?
+L: Comment tu sais ?
+C: Elles ont des petites voitures de rallye dessus.
+L: Elles portent bonheur !
+C: Elles attirent l'attention.
+
+## scene the_notebook | any
+C: Rémy, tu as vu mon carnet ?
+L: C'est celui avec la tache de café ?
+C: Il n'avait pas de tache de café ce matin.
+L: Alors je ne l'ai pas vu.
+
+## scene compliments | any
+C: Tu t'en sors bien aujourd'hui, Rémy.
+L: Merci, Vivienne !
+C: Seulement quatre erreurs jusqu'ici.
+L: Quatre ? Déjà ?
+C: Il est tôt.
+
+## scene new_word | any
+C: J'ai appris un nouveau mot de rallye aujourd'hui, Rémy.
+L: Lequel ?
+C: « Yump ». Un saut et une bosse en même temps.
+L: Yump ! J'adore !
+C: Je savais que ça te plairait.
+
+## scene rally_poet | any
+L: J'ai écrit un poème, Vivienne.
+C: Oh non.
+L: Les graviers volent, le moteur chante, le chrono ne ment jamais.
+C: Ce n'est pas si mal, en fait.
+L: Je suis un poète du rallye !
+
+## scene the_trophy | any
+L: La cabine devrait avoir un trophée, Vivienne ?
+C: Pour quoi ?
+L: Le meilleur commentaire du jour !
+C: On est les seuls ici.
+L: Alors on gagne tous les jours !
+
+# ---- les blagues à répétition
+## scene socks_again | any | after lucky_socks
+L: Nouvelles chaussettes porte-bonheur aujourd'hui, Vivienne.
+C: Encore des petites voitures ?
+L: Des petites voitures qui sautent !
+C: Tu t'es surpassé.
+
+## scene notebook_found | any | after the_notebook
+C: J'ai retrouvé mon carnet, Rémy.
+L: Il était où ?
+C: Sous ton sandwich.
+L: Ah. Ça explique la tache.
+
+## scene yump_again | any | after new_word
+L: C'était un yump, ça, Vivienne ?
+C: Un vrai yump, Rémy.
+L: Yump !
+C: Tu vas le dire toute la journée maintenant, hein ?
+
+## scene trophy_again | any | after the_trophy
+C: On a encore gagné le trophée de la cabine aujourd'hui, Rémy ?
+L: À l'unanimité !
+C: Le vote, c'était deux personnes.
+L: Deux sur deux !

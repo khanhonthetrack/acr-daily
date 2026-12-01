@@ -1,0 +1,247 @@
+# Az utolsók: több beszélgetés a csendes pillanatokra, több kérdés egymásnak, több visszatérő poén.
+
+## colour_chat | colour | normal
+Szerintem ez a játék egyik legjobb gyorsaságija, Tamás.
+Azok a versenyzők, akik fejben végigmennek a gyorsaságin, mindig jobban teljesítenek.
+Egy ilyen gyorsasági azokat jutalmazza, akik folyamatosan tanulják.
+Figyeljétek az árnyékokat az úton. Elrejtik a huppanókat.
+Imádom a murva hangját a kerékjáratokban.
+Laza talajon fékezni igazi művészet.
+Van kanyar, ami gázelvételt kér, van, ami egy kis féket, és van, ami semmit.
+Amikor minden stimmel, olyan, mintha az autó magától menne.
+A titok az, hogy messzebbre nézz, mint gondolnád.
+A kezek a szemet követik. Oda nézz, ahová menni akarsz.
+Minden raliversenyző emlékszik az első nagy ijedelmére.
+A leggyorsabb versenyzők általában a legnyugodtabb emberek, akiket ismerek.
+Egy tiszta menet egy nehéz gyorsaságin megérdemli az ünneplést.
+Szeretem azokat a versenyzőket, akik nem félnek az egész utat használni.
+Keskeny úton minden arról szól, hogy tökéletesen helyezd el az autót.
+A gyorsasági minden alkalommal másnak tűnik, amikor nézed.
+Egész nap el tudnám nézni. És el is nézem.
+Egy jó navigátor olyan, mint egy jó barát: őszinte, és mindig pontos.
+A rali legnagyobb ellensége a türelmetlenség.
+A rali megtanítja, hogy a végén mindig az út nyer.
+Ott kint az autóval festenek.
+Mindig mondom, hogy a stopper a legőszintébb dolog a sportban.
+Van valami szép egy tökéletesen adagolt csúszásban.
+Időt úgy nyersz, hogy a megfelelő helyeken vagy bátor, nem mindenhol.
+Imádom, ahogy a rali jutalmazza a tapasztalatot.
+Az autó csak annyit ér, amennyire a versenyző megbízik benne.
+Egy jó menet száz apró döntés, mind jól meghozva.
+Olyan közel van az erdő, hogy szinte érezni a fenyőillatot.
+Ezt a gyorsaságit senki sem csinálja tökéletesen. Néhányan csak közelebb kerülnek.
+Minden versenyzőnek más a gyenge pontja. Ez a gyorsasági megtalálja.
+
+## filler_drive | lead | normal
+Nézd, hogy mennek!
+Most a kanyargós részen!
+Ez igazi tempó az erdőben!
+Benne vannak, nagyon benne vannak!
+Fel a dombtetőre, és újra le!
+Gyönyörű, folyamatos kombináció!
+Tisztán a szűk részen!
+Egészen az út széléig!
+Elemükben vannak!
+Üvölt a motor!
+Rövid egyenes, nagy fék!
+Látványos volt ott!
+Micsoda izgalmas menet!
+Csak így tovább, csak így tovább!
+Úgy fekszik az autó, mint a deszka!
+Csúszás, elkapás, és tovább!
+Mint egy rakéta a fák között!
+Nem tökölnek!
+Most mindent beleadnak!
+Nagy elszántság ott!
+
+## ask_chat | lead | normal
+Noémi, mi a kedvenc részed ezen a gyorsaságin?
+Noémi, mi választja el ma az első tízet a többiektől?
+Noémi, ha most a navigátorülésben ülnél, mit mondanál?
+Noémi, ez inkább az autó vagy a versenyző gyorsaságija?
+Noémi, mi a legnagyobb hiba, amit itt elkövetnek?
+Noémi, mit figyelsz ebben a menetben?
+
+## colour_ask | colour | normal
+Tamás, szerinted ki lesz az élen a nap végére?
+Tamás, inkább vezetnéd ezt a gyorsaságit, vagy néznéd?
+Tamás, mi volt eddig a kedvenc pillanatod ma?
+Tamás, te is olyan ideges vagy, mint én?
+
+## lead_answer | lead | normal
+A legbátrabb, Noémi!
+Nézném, egyértelműen! Szeretek élni!
+Az a nagy ugrás korábban! Simán!
+Még idegesebb, Noémi! Sokkal!
+
+## ack_colour | lead | normal
+Bölcs szavak Noémitől, emberek!
+Egész nap tudnálak hallgatni, Noémi.
+Pontosan erre a meglátásra van szükségünk, Noémi.
+Teljesen igazad van, mint mindig.
+A szakértő beszél!
+Nem is érthetnék jobban egyet, Noémi!
+
+## waiting | lead | normal
+Most senki sincs a gyorsaságin. Maradjatok velünk!
+Hamarosan lesz még akció.
+Egy kis csendes időszak. Tökéletes egy kis beszélgetésre.
+Szabad a gyorsasági. Várunk.
+Bármelyik pillanatban indulhat egy újabb autó.
+
+## studio_top | lead | normal
+Ma a tabella élén!
+Ők azok, akiket meg kell verni!
+A nap eddigi leggyorsabbjai!
+
+## colour_studio | colour | normal
+Az első háromban ma van valami különleges.
+Szívesen látnék még egy késői meglepetést a tabellán.
+Egész nap egyre jobbak lettek az idők.
+Ma már láttunk néhány briliáns menetet.
+
+## scene booth_birthday | any
+C: Tamás, születésnapod van? Tortát hoztál.
+L: Nem, csak kedd van.
+C: Torta kedden?
+L: A fülkében minden nap tortanap!
+
+## scene lost_voice | any
+L: Noémi, azt hiszem, elmegy a hangom.
+C: A kiabálástól?
+L: Az izgalomtól!
+C: Az ugyanaz, Tamás.
+
+## scene paper_notes | any
+C: Még mindig papírra jegyzetelsz, Tamás?
+L: A kezemre írok.
+C: Ez megmagyarázza a tintát az arcodon.
+L: Ez egy rali-tetoválás.
+
+## scene water_bottle | any
+C: Igyál egy kis vizet, Tamás.
+L: A kávé is nagyrészt víz!
+C: Ez nem így működik.
+L: A fülkében így működik!
+
+## scene how_long | any
+L: Mióta csináljuk ezt, Noémi?
+C: Ma, vagy összesen?
+L: Ma.
+C: Elég régóta ahhoz, hogy hat kávé elfogyjon.
+
+## scene the_flag | any
+L: Mit jelent a sárga zászló, Noémi?
+C: Veszély elöl. Lassítani kell.
+L: És a piros?
+C: Megállás. Leállították a gyorsaságit.
+L: És a kockás?
+C: Az a pályaverseny, Tamás. Nem a rali.
+
+## scene viewer_question | any
+C: Egy néző azt kérdezi, hogy maradunk ilyen nyugodtak, Tamás.
+L: Nyugodtak vagyunk?
+C: Én az vagyok.
+L: Én belül vagyok nyugodt!
+
+## scene the_handbrake | any
+L: Noémi, meg tudnám tanulni a kéziféket fordulást?
+C: Egy parkolóban, engedéllyel, igen.
+L: Engedéllyel?
+C: Rengeteg engedéllyel. És más autók nélkül.
+
+## scene favourite_number | any
+C: Mi a kedvenc számod, Tamás?
+L: Nulla egész ezred!
+C: A létező legkisebb különbség.
+L: A létező legizgalmasabb különbség!
+
+## scene rally_breakfast | morning
+L: Mit reggelizik egy raliversenyző, Noémi?
+C: Zabkását. Lassú energia egy hosszú napra.
+L: Nem kiflit?
+C: A kifli a navigátoroké. Kevesebb morzsa az itineren. Elméletben.
+
+## scene afternoon_slump | any
+C: Itt a délutáni holtpont, Tamás.
+L: Nálam nem!
+C: Senkinél, aki ennyi kávét iszik.
+
+## scene good_teamwork | any
+L: Jó csapat vagyunk, Noémi.
+C: Azok vagyunk. Te kiabálsz, én magyarázok.
+L: A tökéletes egyensúly!
+
+## scene earplugs | any
+C: Kérsz füldugót, Tamás?
+L: Miért?
+C: Nekem kell. Ma nagyon hangos vagy.
+L: Ez a sport szeretete!
+
+## scene sim_rig | any
+L: Noémi, milyen a szimulátorod otthon?
+C: Egy kormány, pedálok és egy nagyon öreg szék.
+L: Az enyémben kagylóülés van!
+C: És még mindig nem megy a kéziféke fordulás.
+
+## scene sim_rig_again | any | after sim_rig
+C: Még mindig nincs kéziféke fordulás a szimulátorban, Tamás?
+L: Csináltam egyet! A falba!
+C: Az gondolom, számít.
+
+## scene world_tour | any
+C: Ha a daily-k bármelyik országba mehetnének, Tamás, hová?
+L: Japánba! Hegyi utak és fantasztikus kaja!
+C: Nekem Izland. Vulkánrali.
+L: Vulkánrali!
+C: Nagyon forró gumik.
+
+## scene coffee_or_rally | any
+L: Noémi, kávé vagy rali? Csak egyet választhatsz.
+C: Rali, nyilván.
+L: Kávé, nyilván.
+C: Kávé nélkül elaludnál.
+L: Rali nélkül is!
+
+## scene the_wave | any
+C: A pályabíró épp beintegetett a kamerába, Tamás.
+L: Szia, pályabíró!
+C: Nem hall téged.
+L: De érzi a szeretetet!
+
+## scene rally_poet | any
+L: Írtam egy verset, Noémi.
+C: Jaj, ne.
+L: Repül a murva, bőg a motor, a stopper sosem hazudik, ez a sor.
+C: Igazából nem is rossz.
+L: Rali-költő vagyok!
+
+## scene poem_again | any | after rally_poet
+C: Van új vers ma, Tamás?
+L: Sima az aszfalt, száll az autó, ez a menet mindenkinek való.
+C: Fejlődsz.
+L: Gyakorlás!
+
+## scene nicknames | any
+C: Tamás, van beceneved?
+L: Tamás "Padlógáz" Tamás!
+C: Valaki adta neked?
+L: Én adtam magamnak.
+
+## scene name_debate | any | after nicknames
+L: Noémi, kell egy becenév neked is.
+C: Kérlek, ne.
+L: Noémi, "a Stopper"!
+C: Igazából elég jól tetszik.
+
+## scene booth_window | studio
+C: Bárcsak innen láthatnánk a gyorsaságit, Tamás.
+L: Látjuk! A képernyőkön!
+C: Az nem ugyanaz, mint ott lenni.
+L: Nagyon nagyok a képernyők!
+
+## scene weekend_drive | weekend
+L: Mész egy kört a hétvégén, Noémi?
+C: Egy nagyon lassút, a boltba.
+L: Semmi yump?
+C: A bolt felé vezető úton nem.

@@ -1,0 +1,369 @@
+# Still more of the two talking, for any moment and for the car on screen.
+
+## scene ask_the_expert | car
+L: Sonia, rate this driver's technique out of ten.
+C: An eight. Maybe a nine through the fast stuff.
+L: What's missing?
+C: A little more patience in the hairpins.
+L: Harsh but fair!
+
+## scene listening_for_trouble | car
+C: Listen, Davis. Hear that?
+L: The engine?
+C: It's fine. Just checking. A misfire would be bad news.
+L: You've got very good ears.
+C: Years of listening to rally cars. And to you.
+
+## scene what_would_you_do | car
+L: Sonia, what would you do differently here?
+C: Brake a touch earlier, and get on the power sooner.
+L: Slower in, faster out!
+C: You've been listening!
+
+## scene the_lean | car
+C: You're leaning again, Davis.
+L: Am I?
+C: Into every corner. Like a passenger.
+L: It helps me concentrate!
+
+## scene so_much_grip | car
+L: How much grip have they got, Sonia?
+C: More than you'd think. Less than they'd like.
+L: That's very wise.
+C: That's rally.
+
+## scene time_check_car | car
+C: Davis, they've been on the stage for about four minutes now.
+L: Feels like forty seconds!
+C: Time flies at a hundred and fifty an hour.
+
+## scene feel_the_bumps | car
+L: Look at the car bouncing, Sonia!
+C: Every bump goes straight into the driver's back.
+L: Ouch.
+C: Rally drivers have very strong backs. And sore ones.
+
+## scene rearview | car
+C: You know what they never look at, Davis?
+L: The view?
+C: The mirror. Nobody's chasing them. Only the clock.
+
+## scene line_choice | car
+L: Inside or outside line here, Sonia?
+C: Outside, then cut back in late.
+L: And they did!
+C: Textbook.
+
+## scene keep_it_tidy | car
+C: Tidy, tidy, tidy. That's how you win.
+L: Not by being flashy?
+C: Flashy looks good on camera. Tidy looks good on the clock.
+
+## scene apex_hunters | car
+L: Sonia, what's an apex again?
+C: The inside point of the corner. Where you clip the inside.
+L: And they clip it every time?
+C: The good ones do. Watch.
+
+## scene pacenote_language | car
+C: Did you know every driver writes notes differently, Davis?
+L: Their own language?
+C: Numbers, words, little symbols. Nobody else can read them.
+L: Secret rally code!
+
+## scene the_hands | car
+L: Sonia, why do you always watch the hands?
+C: Busy hands mean a nervous car.
+L: And calm hands?
+C: A happy car. And a fast time.
+
+## scene gearbox_talk | car
+C: Hear that gearbox, Davis? Every shift like a gunshot.
+L: Is that good?
+C: It's a sequential box. Brutal, but fast.
+
+## scene feeling_brave | car
+L: Sonia, would you go flat over that crest?
+C: In my dreams, yes.
+L: And in real life?
+C: In real life, I'd lift. A lot.
+L: Me too!
+
+## scene almost_there_car | car
+C: They're nearly at the last split, Davis.
+L: Will they be up or down?
+C: I think up. They've been flying.
+L: Fingers crossed!
+
+## scene into_the_sun | car
+L: They're driving straight into the sun, Sonia!
+C: That's when you trust your co-driver completely.
+L: Eyes closed?
+C: Not quite. Squinting very hard.
+
+## scene that_was_close_talk | car
+C: That rock on the inside, Davis. Did you see it?
+L: They missed it by a whisker!
+C: Hit that, and it's a puncture.
+L: Lucky!
+C: Skilful. A bit of both.
+
+## scene dust_trail | car
+L: Look at the dust trail, Sonia! You can see where they've been!
+C: Like a comet's tail.
+L: A very fast comet.
+
+## scene sliding_talk | car
+C: That's a beautiful slide, Davis.
+L: On purpose?
+C: Absolutely. It points the car where it needs to go.
+L: I slide on purpose too. Usually on ice. In my kitchen.
+
+## scene wide_open | car
+L: Throttle wide open here, Sonia?
+C: Pinned. All the way to the next corner.
+L: That's commitment!
+C: That's trust in the notes.
+
+## scene good_crew | car
+C: This crew works well together, Davis.
+L: How can you tell?
+C: The calls and the driving match perfectly. No surprises.
+L: Like us in the booth!
+C: Mostly.
+
+# ---- any moment
+## scene favourite_snack_debate | any
+L: Sonia, sweet or savoury in the booth?
+C: Sweet. Always sweet.
+L: Savoury! Crisps!
+C: You're a crisp person through and through, Davis.
+L: And proud of it!
+
+## scene good_morning | morning
+C: Good morning, Davis. Sleep well?
+L: Dreamt about jumps all night.
+C: Of course you did.
+L: Big ones!
+
+## scene coffee_count | any
+L: Sonia, guess how many coffees I've had today.
+C: Four.
+L: Five!
+C: I was being kind.
+
+## scene tea_ritual | any
+C: Davis, do you know how to make a proper cup of tea?
+L: Teabag, water, done!
+C: Milk after, and let it brew.
+L: Who has time to brew?
+C: Civilised people.
+
+## scene best_seat | any
+L: Sonia, is this the best seat in the house?
+C: Second best.
+L: What's the best?
+C: The co-driver's seat. Right in the action.
+L: And the most terrifying!
+
+## scene microphone_check | any
+C: Davis, your microphone's very close to your mouth.
+L: For clarity!
+C: For volume.
+L: For clarity AND volume!
+
+## scene learning_names | any
+L: Sonia, how do you remember all the corner names?
+C: Practice. And a notebook.
+L: I just call them all "the tricky one".
+C: That's not very helpful for the viewers.
+
+## scene booth_view | any
+C: I wish we had a window in the booth, Davis.
+L: To see the trees?
+C: To see the weather.
+L: We've got screens!
+C: Screens don't tell you if you need a coat.
+
+## scene rally_quiz | any
+L: Quiz time, Sonia! What's the most important part of a rally car?
+C: The driver.
+L: I was going to say the steering wheel.
+C: The driver holds the steering wheel, Davis.
+L: Fair point.
+
+## scene bad_singing | any
+C: Davis, were you humming just now?
+L: Maybe.
+C: It sounded like a gearbox.
+L: It was a gearbox! I was humming a gearbox!
+
+## scene davis_sneezes | any
+L: Sorry, Sonia, I need to sneeze.
+C: Away from the microphone, please!
+L: Achoo!
+C: Bless you. And everyone at home, bless your ears.
+
+## scene lucky_socks | any
+C: Are those your lucky socks, Davis?
+L: How did you know?
+C: They have little rally cars on them.
+L: They bring good luck!
+C: They bring attention.
+
+## scene booth_light | any
+L: Is it dark in here, Sonia?
+C: You switched off the light with your elbow.
+L: Ah.
+C: It's on now. Carry on.
+
+## scene the_old_days | any
+C: In the old days, Davis, they had paper maps and stopwatches.
+L: No screens?
+C: No screens. Just a pencil and a lot of guessing.
+L: Romantic!
+C: Exhausting.
+
+## scene viewers_count | any
+L: I wonder how many people are watching us right now, Sonia.
+C: Enough to notice if you spill your coffee again.
+L: It was one time!
+C: It was this morning.
+
+## scene rally_fashion_two | any
+C: Davis, what do you think of the drivers' overalls?
+L: Fireproof and fabulous!
+C: Very colourful this year.
+L: I want one in gold.
+C: Of course you do.
+
+## scene engine_impressions | any
+L: Sonia, can you do a rally car impression?
+C: No.
+L: Go on!
+C: Vrrr... no. I'll leave that to you.
+L: Vroooooom! Bang bang!
+C: Thank you, Davis. Lovely.
+
+## scene the_notebook | any
+C: Davis, have you seen my notebook?
+L: Is it the one with the coffee stain?
+C: It didn't have a coffee stain this morning.
+L: Then I haven't seen it.
+
+## scene keeping_warm | any
+L: How do the marshals keep warm out there, Sonia?
+C: Flasks, layers, and jumping up and down.
+L: I'd jump up and down for every car!
+C: You do that in the booth anyway.
+
+## scene ask_the_viewers | any
+C: Davis, what do you think the viewers want to see?
+L: Jumps!
+C: And close times.
+L: And jumps!
+C: You said jumps.
+L: It's worth saying twice!
+
+## scene rally_dreams | any
+L: Do you ever dream about rally, Sonia?
+C: Every night before a big day.
+L: Good dreams?
+C: Mostly. Except the one where I'm late for the start.
+
+## scene compliments | any
+C: You're doing well today, Davis.
+L: Thank you, Sonia!
+C: Only four mistakes so far.
+L: Four? Already?
+C: It's early.
+
+## scene the_stopwatch | any
+L: Sonia, why do you carry a stopwatch?
+C: Habit. From the old days.
+L: We have computers!
+C: Computers can't fit in your pocket. Well, phones can.
+L: So the stopwatch is retired?
+C: The stopwatch is a classic.
+
+## scene ears_ringing | any
+C: My ears are still ringing from that last car, Davis.
+L: Rally music!
+C: Very loud music.
+L: The best kind!
+
+## scene broadcast_nerves | any
+L: Do you still get nervous before a show, Sonia?
+C: A little. It's a good sign.
+L: I get excited!
+C: You get excited before breakfast, Davis.
+
+## scene davis_hair | any
+C: Davis, your hair's sticking up.
+L: It's the headset.
+C: It's very rally.
+L: Rally hair!
+
+## scene lunch_order | any
+L: What are we having for lunch, Sonia?
+C: Whatever you haven't eaten already.
+L: So, nothing?
+C: So, nothing.
+
+## scene the_scoreboard | any
+C: You know what I love most, Davis? The board at the end of the day.
+L: All those times!
+C: Every one of them a story.
+L: That's beautiful, Sonia.
+
+## scene pen_pal | any
+L: Sonia, do you have a rally pen pal?
+C: I write to a marshal in Wales.
+L: What do you write about?
+C: The weather, mostly. It's Wales.
+
+## scene photo_finish | any
+C: I love a close finish, Davis.
+L: A tenth between them!
+C: Or a hundredth.
+L: Or a thousandth!
+C: Now you're just showing off.
+
+## scene radio_check | any
+L: Radio check, Sonia! Can you hear me?
+C: I'm sitting right next to you, Davis.
+L: Radio check complete!
+
+## scene left_handed | any
+C: Davis, are you left-handed?
+L: I'm everything-handed!
+C: That's not a thing.
+L: It is in the booth!
+
+# ---- running jokes, again
+## scene socks_again | any | after lucky_socks
+L: New lucky socks today, Sonia.
+C: Little rally cars again?
+L: Little rally cars, jumping!
+C: You've outdone yourself.
+
+## scene notebook_found | any | after the_notebook
+C: I found my notebook, Davis.
+L: Where was it?
+C: Under your sandwich.
+L: Ah. That explains the stain.
+
+## scene gearbox_hum | any | after bad_singing
+C: No gearbox humming today, please, Davis.
+L: Not even third gear?
+C: Not even neutral.
+
+## scene light_again | any | after booth_light
+L: Sonia, it's dark again.
+C: Elbow, Davis.
+L: Sorry!
+
+## scene stopwatch_lives | any | after the_stopwatch
+C: The stopwatch came out again today, Davis.
+L: The classic!
+C: It's still faster than my phone.

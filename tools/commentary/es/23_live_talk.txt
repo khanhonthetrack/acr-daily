@@ -1,0 +1,325 @@
+# Más charla en directo entre los dos: el coche en pantalla, el ritmo, las salidas, el estudio. Tristán (lead), Ximena (colour).
+
+## scene reading_the_road | car
+L: Ximena, ¿qué ves en este equipo?
+C: Unas manos muy limpias. No están peleándose con el coche.
+L: Eso siempre es buena señal.
+C: Los rápidos siempre parecen lentos, Tristán.
+
+## scene notes_rhythm | car
+C: Escucha ese ritmo, Tristán.
+L: ¿El del motor?
+C: El de todo. Freno, giro, gas. Es como música.
+L: Música de rally. Mi favorita.
+
+## scene inside_the_car | car
+L: ¿Cómo se está ahí dentro ahora, Ximena?
+C: Ruido. Calor. Y muchísimo trabajo.
+L: ¿Y el copiloto?
+C: Ya va cantando las tres curvas siguientes mientras el piloto hace esta.
+
+## scene commitment_talk | car
+C: Se nota el compromiso en estos cambios de rasante.
+L: ¿A fondo, Ximena?
+C: A fondo, con plena confianza en las notas.
+L: Yo levantaría. Cada vez.
+
+## scene the_trees_again | car
+L: Qué cerca están los árboles aquí, Ximena.
+C: Se pueden tocar con la mano, Tristán.
+L: Por favor, que no.
+C: Bueno, esa es la idea.
+
+## scene braking_point | car
+C: Mira el punto de frenada, Tristán.
+L: Tarde, más tarde...
+C: Ahora.
+L: ¡Eso ha sido tarde!
+C: Eso ha sido perfecto.
+
+## scene the_surface | car
+L: ¿Cómo aguanta el firme, Ximena?
+C: Cada vez más roto. Los que vienen detrás tienen menos agarre.
+L: ¿Así que los primeros lo tuvieron más fácil?
+C: Más fácil. En este tramo nada es fácil.
+
+## scene smooth_operator | car
+C: Me encanta lo fino que va este piloto.
+L: Cero dramas.
+C: Cero dramas y cero tiempo perdido.
+L: ¡Fino es rápido, como dicen!
+C: Lo dicen porque es verdad.
+
+## scene the_engine_note | car
+L: ¿Oyes ese motor, Ximena?
+C: Tocando el corte antes de cada cambio.
+L: ¿Eso es bueno?
+C: Es valiente. El motor igual no opina lo mismo.
+
+## scene gear_count | car
+L: ¿Cuántos cambios de marcha en un tramo así, Ximena?
+C: Cientos. Quizá más.
+L: Me duele la mano solo de pensarlo.
+C: Tu mano se pasa el día sujetando una taza de café, Tristán.
+
+## scene hold_breath | car
+L: Estoy aguantando la respiración, Ximena.
+C: Respira, Tristán. Les está saliendo bien.
+L: Respiraré en la meta.
+C: Es mucho rato sin aire.
+
+## scene the_dust_cloud | car
+C: Mira cuánto polvo levantan.
+L: ¡Como señales de humo!
+C: Significa que la pista está seca. Mucho agarre debajo.
+L: Y mucho polvo en los bocadillos del público.
+
+## scene trusting_notes | car
+L: ¿Crees que confían al cien por cien en las notas, Ximena?
+C: Tienen que hacerlo. A esta velocidad no se ve lo bastante lejos.
+L: Qué miedo.
+C: Esto es el rally.
+
+## scene right_line | car
+C: Mira la trazada aquí, Tristán.
+L: ¿Abierto a la entrada?
+C: Abierto a la entrada, pisa el vértice y aprovecha cada centímetro a la salida.
+L: Lo dices como si fuera fácil.
+C: Decirlo es fácil.
+
+## scene compare_pace | car
+L: ¿Esto es más rápido que el líder, Ximena?
+C: A ratos. Pierden un poco en las curvas lentas.
+L: ¿Y en las rápidas?
+C: En las rápidas vuelan.
+
+## scene the_watchers | car
+C: Imagínate estar en esa curva, Tristán.
+L: ¡Con un termo de café!
+C: Y el coche viniendo de lado hacia ti.
+L: Se me caería el café.
+
+## scene suspension | car
+L: ¡El coche salta por todas partes, Ximena!
+C: La suspensión está trabajando mucho. La pista está llena de baches.
+L: ¿Eso duele?
+C: Pregúntale al copiloto mañana por la mañana.
+
+## scene good_momentum | car
+C: Han cogido inercia, Tristán.
+L: Se nota, ¿verdad?
+C: Cada curva un poquito mejor que la anterior.
+L: ¡No paréis ahora!
+
+## scene so_close | car
+L: ¿Cuánto les ha faltado para salirse, Ximena?
+C: Centímetros.
+L: ¡Centímetros!
+C: Los pilotos de rally miden en centímetros. El resto del mundo, en metros.
+
+## scene in_the_zone | car
+C: Este piloto está en su burbuja, Tristán.
+L: ¿Cómo lo sabes?
+C: Ni una duda. Ni una vacilación. Solo conducir.
+L: Ojalá estuviera yo así.
+C: Tú estás en la burbuja del café.
+
+## scene left_foot | car
+C: Aquí frenan con el pie izquierdo. Mira las luces de freno.
+L: ¿Y sin soltar el gas?
+C: Las dos cosas a la vez. Así el coche va estable.
+L: Mis pies apenas pueden con un pedal.
+
+## scene co_driver_hero | car
+L: ¡Un aplauso para los copilotos, Ximena!
+C: Los héroes silenciosos del rally.
+L: ¡Leer las notas a esta velocidad!
+C: Y sin marearse. Eso sí que tiene mérito.
+
+## scene sun_in_eyes | car
+C: Aquí el sol está bajo entre los árboles, Tristán.
+L: Tiene que deslumbrar.
+C: Ahí es cuando confías todavía más en las notas.
+L: Notas y gafas de sol.
+
+## scene halfway_chat | car
+L: Mitad del tramo, Ximena. ¿Qué te parece?
+C: La segunda mitad es más traicionera.
+L: ¿O sea que se pone más difícil?
+C: Siempre se pone más difícil, Tristán. Es la norma.
+
+## scene the_noise | car
+L: ¿Hay mucho ruido ahí dentro, Ximena?
+C: No te oyes ni pensar.
+L: ¿Y cómo se hablan?
+C: Por el intercomunicador. Y a gritos.
+
+## scene speed_trap | car
+L: ¿A cuánto van aquí, Ximena? ¿A ciento cincuenta?
+C: Más bien a ciento setenta.
+L: ¡Entre los árboles!
+C: Entre los árboles.
+
+## scene nervous_viewer | car
+C: Te veo nervioso, Tristán.
+L: Siempre me pongo nervioso cuando van así de rápido.
+C: Si ni siquiera vas en el coche.
+L: ¡Mi corazón sí!
+
+## scene careful_today | slow
+L: Hoy van con cuidado, Ximena.
+C: A veces el crono no es lo único que importa.
+L: ¿Llegar al final?
+C: Llegar al final con las cuatro ruedas.
+
+## scene learning_stage | slow
+C: Creo que están aprendiéndose el tramo, Tristán.
+L: ¿Una pasada de práctica?
+C: Más bien un reconocimiento rápido. La próxima irán más fuerte.
+L: Me gusta esa paciencia.
+
+## scene not_their_day | slow
+L: ¿Quizá no es su día?
+C: Hay días en que el coche y la carretera no se entienden.
+L: Como yo con los lunes.
+C: Exactamente como tú con los lunes.
+
+## scene confidence_matters | slow
+C: En un tramo así, la confianza lo es todo.
+L: ¿Y hoy no la tienen?
+C: Todavía no. Llega curva a curva.
+L: ¡Venga, que podéis!
+
+## scene the_long_game | slow
+L: ¿Hay alguna estrategia en esto, Ximena?
+C: Llegar limpio vale más que salirse.
+L: ¡La liebre y la tortuga!
+C: Los rallies los suele terminar la tortuga, Tristán.
+
+## scene everybody_starts | slow
+C: Todo el mundo empieza en algún sitio, Tristán.
+L: ¿Hasta los rápidos?
+C: Los rápidos empezaron más lentos que esto, te lo prometo.
+L: ¡Qué ánimo da eso!
+
+## scene on_a_flyer | fast
+L: ¡Van volando, Ximena!
+C: Mira los parciales. Todo en verde.
+L: ¿Lo aguantarán?
+C: Si mantienen la calma. Es un gran si.
+
+## scene new_benchmark | fast
+C: Esto podría ser la nueva referencia, Tristán.
+L: ¡No lo digas en voz alta!
+C: ¿Por qué?
+L: ¡Que lo gafas!
+
+## scene top_three_pace | fast
+L: ¿Ritmo de podio, Ximena?
+C: Como mínimo. Quizá más.
+L: ¿Quizá el liderato?
+C: Esperemos al siguiente parcial antes de emocionarnos.
+L: ¡Tarde, ya estoy emocionado!
+
+## scene ice_cool | fast
+L: ¡Parecen tan tranquilos, Ximena!
+C: Manos tranquilas, coche rápido.
+L: Yo estaría gritando.
+C: Tú gritas, Tristán. Cada cinco minutos.
+
+## scene the_leader_watching | fast
+C: En algún sitio, el líder del día está viendo esto.
+L: ¿Mordiéndose las uñas?
+C: Seguramente. Es un ritmo que asusta.
+L: ¡Lo siento, líder!
+
+## scene risk_reward | fast
+L: ¿Se están arriesgando, Ximena?
+C: Riesgo calculado.
+L: ¿Y qué diferencia hay?
+C: Del riesgo calculado se sale entero.
+
+## scene cold_sweat | crash
+L: Eso les habrá dado un sudor frío, Ximena.
+C: Les van a temblar las manos un buen rato.
+L: A mí me tiemblan y estoy sentado en la silla.
+C: Se te ha caído el café, Tristán.
+
+## scene keep_going | crash
+L: ¡Siguen adelante, Ximena!
+C: Ese es el espíritu del rally. No rendirse nunca.
+L: ¿Ni con el coche torcido?
+C: Sobre todo con el coche torcido.
+
+## scene mechanics_tonight | crash
+C: Los mecánicos van a tener una noche entretenida.
+L: ¡Pizza y llaves inglesas!
+C: Y una lista muy larga.
+L: Que empieza por "todo".
+
+## scene lessons_learnt | crash
+L: ¿Qué aprenden de esto, Ximena?
+C: Que esa curva se cierra. No lo olvidarán nunca.
+L: ¿A las notas?
+C: En mayúsculas.
+
+## scene could_happen | crash
+C: Les pasa a los mejores, Tristán.
+L: ¿Hasta a ti?
+C: Sobre todo a mí. Tengo una colección.
+L: ¿De qué?
+C: De parachoques abollados.
+
+## scene time_lost_crash | crash
+L: ¿Cuánto les ha costado eso, Ximena?
+C: Diez segundos, quizá quince.
+L: ¿Se acabó su día?
+C: No, si los demás también tienen sus momentos.
+
+## scene studio_waiting | studio
+L: Qué tranquilo está todo ahí fuera, Ximena.
+C: La calma antes de la siguiente pasada.
+L: Tengo síndrome de abstinencia.
+C: Han pasado dos minutos, Tristán.
+
+## scene the_board_talk | studio
+C: Mira la clasificación, Tristán. En medio está apretadísima.
+L: ¿Cómo de apretada?
+C: Medio segundo para cinco puestos.
+L: ¡Medio segundo! ¡Eso es una curva!
+
+## scene who_next | studio
+L: ¿Quién crees que sale ahora, Ximena?
+C: Alguien valiente, espero.
+L: ¡Y rápido!
+C: Primero valiente. La velocidad ya llegará.
+
+## scene studio_predictions | studio
+L: ¿Alguna predicción para el resto del día, Ximena?
+C: El mejor tiempo no aguanta.
+L: ¡Qué atrevida!
+C: Por la noche siempre aparece alguien que encuentra unas décimas.
+
+## scene stage_secrets | studio
+C: ¿Quieres saber el secreto de este tramo, Tristán?
+L: ¡Cuenta!
+C: La parte del medio. Ahí se gana o se pierde.
+L: Apuntado. Tampoco es que lo vaya a conducir yo.
+
+## scene studio_maps | studio
+L: Mira el mapa de este tramo, Ximena. ¡Cuántas curvas!
+C: Parece un plato de espaguetis.
+L: Ahora tengo hambre.
+C: Cómo no.
+
+## scene studio_crowd | studio
+C: El público tiene que estar pasando frío ahí fuera.
+L: ¡Esperando al siguiente coche!
+C: Espero que todos tengan algo caliente para beber.
+L: ¡Y mantas!
+
+## scene empty_stage_rest | studio
+L: No me gusta ver el tramo vacío, Ximena.
+C: Solo está descansando, Tristán.
+L: ¿Descansando para qué?
+C: Para el siguiente valiente.

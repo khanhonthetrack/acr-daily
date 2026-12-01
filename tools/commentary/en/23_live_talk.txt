@@ -1,0 +1,393 @@
+# More of the two talking as it happens (the user, 1 Dec 2026: "more communication with each other. There is
+# dialogue ... talkative like on Live TV"): short exchanges about the car on screen, the pace, a crash, the studio.
+
+# ---- a car on the stage
+## scene reading_the_road | car
+L: Sonia, what are you seeing from this crew?
+C: Very tidy hands. They're not fighting the car.
+L: That's always a good sign.
+C: The quick ones always look slow, Davis.
+
+## scene notes_rhythm | car
+C: Listen to the rhythm of this, Davis.
+L: The engine?
+C: Everything. Brake, turn, throttle. It's like music.
+L: Rally music. My favourite kind.
+
+## scene inside_the_car | car
+L: What's it like inside the car right now, Sonia?
+C: Loud. Hot. And very, very busy.
+L: And the co-driver?
+C: Reading the next three corners while the driver takes this one.
+
+## scene commitment_talk | car
+C: You can see the commitment over these crests.
+L: Flat out, Sonia?
+C: Flat out, and trusting the notes completely.
+L: I'd be lifting. Every single time.
+
+## scene the_trees_again | car
+L: The trees are so close here, Sonia.
+C: Close enough to touch, Davis.
+L: Please don't.
+C: That's the general idea, yes.
+
+## scene braking_point | car
+C: Watch the braking point coming up, Davis.
+L: Late, later...
+C: Now.
+L: That was late!
+C: That was perfect.
+
+## scene the_surface | car
+L: How's the surface holding up, Sonia?
+C: It's getting cut up. The later cars get less grip.
+L: So the early runners had it easy?
+C: Easier. Nothing about this stage is easy.
+
+## scene smooth_operator | car
+C: I love how smooth this driver is.
+L: No drama at all.
+C: No drama, and no time lost.
+L: Smooth is fast, as they say!
+C: They do say that. Because it's true.
+
+## scene the_engine_note | car
+L: Hear that engine, Sonia?
+C: Right on the limiter before every shift.
+L: Is that good?
+C: It's brave. The engine might disagree.
+
+## scene gear_count | car
+L: How many gear changes on a stage like this, Sonia?
+C: Hundreds. Maybe more.
+L: My left hand hurts just thinking about it.
+C: Your left hand holds a coffee cup all day, Davis.
+
+## scene hold_breath | car
+L: I'm holding my breath here, Sonia.
+C: Breathe, Davis. They're doing fine.
+L: I'll breathe at the finish.
+C: That's a long time without air.
+
+## scene the_dust_cloud | car
+C: Look at the dust they're kicking up.
+L: Like a smoke signal!
+C: It means the road's dry. Plenty of grip under there.
+L: And plenty of dust in the spectators' sandwiches.
+
+## scene trusting_notes | car
+L: Do you think they trust the notes completely, Sonia?
+C: They have to. At this speed you can't see far enough.
+L: That's terrifying.
+C: That's rallying.
+
+## scene right_line | car
+C: Watch the line here, Davis.
+L: Wide in?
+C: Wide in, clip the inside, use every centimetre on the way out.
+L: You make it sound easy.
+C: Saying it is easy.
+
+## scene compare_pace | car
+L: Is this quicker than the leader, Sonia?
+C: In places. They're losing a bit in the slow corners.
+L: And the fast ones?
+C: In the fast ones, they're flying.
+
+## scene the_watchers | car
+C: Imagine standing at that corner, Davis.
+L: With a flask of tea!
+C: And the car coming at you sideways.
+L: I'd drop the tea.
+
+## scene suspension | car
+L: The car's bouncing all over the place, Sonia!
+C: That's the suspension working hard. It's a rough road.
+L: Does it hurt?
+C: Ask the co-driver tomorrow morning.
+
+## scene good_momentum | car
+C: They've got momentum now, Davis.
+L: You can feel it, can't you?
+C: Every corner a little better than the last.
+L: Don't stop now!
+
+## scene so_close | car
+L: How close is that to the edge, Sonia?
+C: Inches.
+L: Inches!
+C: Rally drivers measure in inches. Everyone else measures in metres.
+
+## scene camera_love | car
+L: I love this camera angle, Sonia.
+C: You can really see the speed from here.
+L: And the trees going by!
+C: At a frightening rate.
+
+## scene in_the_zone | car
+C: This driver's in the zone, Davis.
+L: How can you tell?
+C: No hesitation. No second thoughts. Just driving.
+L: I wish I could get in the zone.
+C: You're in the coffee zone.
+
+## scene corner_names_2 | car
+L: Sonia, does every corner have a name?
+C: Only the famous ones.
+L: Then this one should be called "Oh no".
+C: That's every corner, Davis.
+
+## scene left_foot | car
+C: They're left-foot braking here. Watch the brake lights.
+L: While still on the throttle?
+C: Both at once. Keeps the car settled.
+L: My feet can barely manage one pedal.
+
+## scene co_driver_hero | car
+L: Let's hear it for the co-drivers, Sonia!
+C: The unsung heroes of rallying.
+L: Reading notes at this speed!
+C: Without being sick. That's the real skill.
+
+## scene sun_in_eyes | car
+C: The sun's low through the trees here, Davis.
+L: Must be blinding.
+C: That's when you trust the notes even more.
+L: Notes and sunglasses.
+
+## scene halfway_chat | car
+L: Halfway there, Sonia. What do you think?
+C: The second half is trickier.
+L: So it gets harder?
+C: It always gets harder, Davis. That's the rule.
+
+## scene the_noise | car
+L: Is it loud in there, Sonia?
+C: You can't hear yourself think.
+L: How do they talk?
+C: Intercom. And a lot of shouting.
+
+## scene tyre_talk | car
+C: I'd love to know what tyres they're on.
+L: Round ones?
+C: Thank you, Davis. Very helpful.
+L: Always here to help!
+
+## scene speed_trap | car
+L: What do you think they're doing here, Sonia? A hundred and fifty?
+C: More like a hundred and seventy.
+L: Between the trees!
+C: Between the trees.
+
+## scene nervous_viewer | car
+C: You look nervous, Davis.
+L: I'm always nervous when they're this quick.
+C: You're not even in the car.
+L: I'm in the car in spirit!
+
+# ---- a quiet run
+## scene careful_today | slow
+L: They're taking it carefully today, Sonia.
+C: Sometimes the clock isn't the only thing that matters.
+L: Getting to the finish?
+C: Getting to the finish with all four wheels on.
+
+## scene learning_stage | slow
+C: I think they're learning the stage, Davis.
+L: A practice run?
+C: More like a recce at speed. Next time they'll be quicker.
+L: I like the patience.
+
+## scene not_their_day | slow
+L: Not their day, maybe?
+C: Some days the car and the road just don't agree.
+L: Like me and Mondays.
+C: Exactly like you and Mondays.
+
+## scene cruise_control | slow
+L: Is that cruise control, Sonia?
+C: Davis.
+L: Just asking!
+C: They're being smart. It's a long stage.
+
+## scene confidence_matters | slow
+C: Confidence is everything on a stage like this.
+L: And they haven't got it today?
+C: Not yet. It comes with every corner.
+L: Come on, you can do it!
+
+## scene the_long_game | slow
+L: Is there a strategy here, Sonia?
+C: A clean finish is worth more than a crash.
+L: The tortoise and the hare!
+C: The tortoise usually finishes rallies, Davis.
+
+## scene scenic_again | slow
+L: They're really enjoying the view, Sonia.
+C: It is a lovely view.
+L: Should we be worried?
+C: Only if they stop for a photo.
+
+## scene everybody_starts | slow
+C: Everybody starts somewhere, Davis.
+L: Even the fast ones?
+C: The fast ones started slower than this, I promise you.
+L: That's encouraging!
+
+# ---- a quick run
+## scene on_a_flyer | fast
+L: They're on a flyer, Sonia!
+C: Look at the splits. Everything's green.
+L: Can they keep it up?
+C: If they stay calm. Big if.
+
+## scene new_benchmark | fast
+C: This could be the new benchmark, Davis.
+L: Don't say it out loud!
+C: Why not?
+L: You'll jinx it!
+
+## scene top_three_pace | fast
+L: Podium pace, Sonia?
+C: At least. Maybe more.
+L: Maybe the top?
+C: Let's see the next split before we get excited.
+L: Too late, I'm already excited!
+
+## scene pure_speed | fast
+C: That's pure speed, Davis. Nothing else.
+L: Where are they finding it?
+C: Everywhere. Braking, turning, exits.
+L: Teach me your ways!
+
+## scene ice_cool | fast
+L: They look so calm, Sonia!
+C: Calm hands, quick car.
+L: I'd be screaming.
+C: You do scream, Davis. Every five minutes.
+
+## scene the_leader_watching | fast
+C: Somewhere, today's leader is watching this.
+L: Biting their nails?
+C: Probably. That's a scary pace.
+L: Sorry, leader!
+
+## scene risk_reward | fast
+L: Are they taking risks, Sonia?
+C: Calculated ones.
+L: What's the difference?
+C: The calculated ones you survive.
+
+## scene flying_finish | fast
+C: If they hold this to the end, it's special.
+L: How special?
+C: Top of the board special.
+L: Hold it! Hold it!
+
+# ---- after a crash
+## scene cold_sweat | crash
+L: That'll have given them a cold sweat, Sonia.
+C: Their hands will be shaking for a while.
+L: Mine are shaking and I'm in a chair.
+C: You spilled your coffee, Davis.
+
+## scene check_the_car | crash
+C: I'd love to know how the car is after that.
+L: Is it bad?
+C: The wheel alignment might be a bit creative now.
+L: Creative steering. Interesting.
+
+## scene keep_going | crash
+L: They're carrying on, Sonia!
+C: That's the spirit of rally. Never give up.
+L: Even with a bent car?
+C: Especially with a bent car.
+
+## scene mechanics_tonight | crash
+C: The mechanics are going to have a fun evening.
+L: Pizza and spanners!
+C: And a very long list.
+L: Starting with "everything".
+
+## scene lessons_learnt | crash
+L: What do they learn from that, Sonia?
+C: That corner tightens. They'll never forget it.
+L: Written in the notes?
+C: In capital letters.
+
+## scene could_happen | crash
+C: It happens to the best of them, Davis.
+L: Even to you?
+C: Especially to me. I've got a whole collection.
+L: Of what?
+C: Bent bumpers.
+
+## scene time_lost_crash | crash
+L: How much time has that cost, Sonia?
+C: Ten seconds, maybe fifteen.
+L: Is that the end of their day?
+C: Not if everyone else has a moment too.
+
+# ---- the studio, nobody on the stage
+## scene studio_waiting | studio
+L: It's quiet out there, Sonia.
+C: The calm before the next run.
+L: I'm getting withdrawal symptoms.
+C: It's been two minutes, Davis.
+
+## scene the_board_talk | studio
+C: Look at the board, Davis. So tight in the middle.
+L: How tight?
+C: Half a second covers five places.
+L: Half a second! That's one corner!
+
+## scene who_next | studio
+L: Who do you think's next on the stage, Sonia?
+C: Someone brave, I hope.
+L: And fast!
+C: Brave first. Fast follows.
+
+## scene studio_sectors_talk | studio
+C: I love the sector times, Davis.
+L: Why's that?
+C: They tell you where people are brave and where they're careful.
+L: And where am I careful?
+C: Near the biscuit tin, never.
+
+## scene studio_predictions | studio
+L: Any predictions for the rest of the day, Sonia?
+C: The top time won't last.
+L: Bold!
+C: Somebody always finds a few tenths in the evening.
+
+## scene stage_secrets | studio
+C: Want to know the secret of this stage, Davis?
+L: Tell me!
+C: The middle section. Win it there or lose it there.
+L: Noted. Not that I'm driving it.
+
+## scene studio_maps | studio
+L: Look at the map of this stage, Sonia. So twisty!
+C: Like a plate of spaghetti.
+L: Now I'm hungry.
+C: Of course you are.
+
+## scene studio_crowd | studio
+C: The crowd will be getting cold out there.
+L: Waiting for the next car!
+C: Hot drinks all round, I hope.
+L: And blankets!
+
+## scene empty_stage_rest | studio
+L: I don't like an empty stage, Sonia.
+C: It's just resting, Davis.
+L: Resting for what?
+C: For the next brave soul.
+
+## scene studio_history | studio
+C: Did you know this stage has a long history?
+L: Tell me more!
+C: The best drivers in the world have been here.
+L: And now our drivers!
+C: The tradition continues.

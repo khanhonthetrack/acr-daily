@@ -1,0 +1,78 @@
+# TV's reporter on the stage (tvshow.Reporter): the booth hands over to her (reporter_call), she tells a driver's answer
+# (the server writes and voices it), the booth thanks her (reporter_thanks). The drivers' poll (poll_intro, poll_talk).
+
+## reporter_call | lead | high
+Let's go down to the stage, where our reporter has some news!
+Let's cross to our reporter at the stage!
+Our reporter has been talking to the drivers. Let's hear it!
+Over to the stage! What have you got for us?
+Let's go live to the stage side!
+We've got our reporter standing by at the stage. Go ahead!
+Let's hear from the stage!
+Our reporter's caught up with one of the drivers. Over to you!
+News from the stage! Let's go there now!
+Let's go to the roadside, where our reporter is with the crowd!
+Down at the stage, our reporter has a word from a driver. Go ahead!
+Let's hear what the drivers are saying! Over to the stage!
+Our reporter has been busy. Let's go to the stage!
+To the stage we go! What's the word down there?
+Live from the stage, our reporter! Go ahead!
+Let's check in with our reporter at the stage!
+The crowd's buzzing down there. Let's go to our reporter!
+Let's find out what the drivers are telling us. Over to the stage!
+Over to the stage, where a driver has just been talking to us!
+Let's go to the stage for the latest!
+
+## reporter_thanks | lead | normal
+Thanks for that! Great stuff from the stage!
+Brilliant, thanks! Back here in the booth!
+Thanks very much! Love hearing from the drivers!
+Fantastic! Thank you, and enjoy the crowd!
+Great report, thank you!
+Thanks! We'll come back to you later!
+Wonderful, thanks for that!
+Thanks a lot! Stay warm down there!
+Brilliant stuff, thanks!
+Thank you! Always good to hear it from the drivers themselves!
+Thanks for that! What a great atmosphere down there!
+Lovely, thanks! Keep them coming!
+Thanks! And now back to the stage!
+Thank you! We'll be back with you soon!
+Great to hear that, thank you!
+Thanks for that! You can hear the crowd behind!
+
+## poll_intro | lead | normal
+Let's see what the drivers told us after their runs!
+We asked the drivers a question after their runs. Here's what they said!
+Here's our poll of today's drivers!
+What do the drivers think? Let's look at the answers!
+The drivers have been answering our questions. Have a look!
+Here's what today's drivers are saying!
+Let's look at the drivers' answers!
+Our question of the day, and the drivers' answers!
+The drivers have spoken! Here's the poll!
+Here's the latest from our drivers' poll!
+Let's check the drivers' poll!
+We asked, they answered! Here it is!
+Time for the drivers' poll!
+What are the drivers saying today? Let's see!
+
+## poll_talk | colour | normal
+Interesting. I didn't expect that, Davis.
+That's pretty much what I thought.
+Honest answers there. I like that.
+There's a clear favourite, isn't there?
+That tells you a lot about this stage.
+I'd have answered the same, to be honest.
+Ha, they don't hide anything, do they?
+It's split right down the middle. Fascinating.
+That's a very rally-driver answer.
+You can tell it's been a tough day for some.
+I love that the drivers answer these. It's a window into the car.
+Not surprising, given what we've seen today.
+Some very brave answers in there.
+They're a confident bunch today.
+That's the stage talking, right there.
+Davis, I think you'd have picked the same as most of them.
+I think those answers will change as the day goes on.
+There's always one, isn't there?

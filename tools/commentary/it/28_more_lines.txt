@@ -1,0 +1,339 @@
+# Ancora sulle prove, le auto, il meteo, le chiacchiere e gli annunci.
+
+## stage_turini | colour | normal
+Il Turini ospita il Rally di Montecarlo da decenni.
+Neve in cima, asciutto in basso: il Turini adora sorprendere.
+Ogni tornante del Turini ha la sua storia.
+
+## stage_sisteron | colour | normal
+Le strade di Sisteron si aprono, e la velocità sale in fretta.
+Una cittadella veglia su Sisteron, e anche sui piloti.
+
+## stage_munster | colour | normal
+Le strade di Munster attraversano vigneti e boschi in pochi chilometri.
+Qui il formaggio è famoso. Le curve dovrebbero esserlo altrettanto.
+
+## stage_saverne | colour | normal
+Saverne punisce chi taglia troppo. I fossi sono profondi.
+Una prova che premia la precisione più del coraggio.
+
+## stage_elatia | colour | normal
+Le rocce di Elatia sono vecchie come le montagne. E altrettanto dure.
+A Elatia, la macchina che arriva in fondo spesso è quella che vince.
+
+## stage_loutraki | colour | normal
+A Loutraki il caldo sale dalla strada. Le gomme sentono ogni grado.
+Da lontano Loutraki sembra dolce. Da vicino, tutt'altro.
+
+## stage_hafren_n | colour | normal
+I dossi di Hafren arrivano uno dopo l'altro. Le note devono essere perfette.
+I boschi gallesi al loro meglio, proprio qui.
+
+## stage_hafren_s | colour | normal
+Hafren Sud scorre come un fiume. Veloce e fluida, se la fai bene.
+Una prova lunga e impegnativa nel cuore del bosco.
+
+## stage_vargasen | colour | normal
+Qui la neve è ben compatta. I chiodi mordono a meraviglia.
+Vargåsen è una prova velocissima sul ghiaccio. Servono nervi d'acciaio.
+
+## stage_fredriksberg | colour | normal
+I dossi di Fredriksberg sulla neve sono tra i salti più spaventosi del rally.
+Il bosco è fitto e la strada stretta. Impegno ovunque.
+
+## stage_london | colour | high
+Westminster non aveva mai sentito niente del genere.
+Il Tamigi, il Parlamento, e una macchina da rally che passa di traverso. Solo in ACR.
+
+## stage_lousa | colour | normal
+Le montagne di Lousã hanno visto i più grandi piloti della storia.
+Qui i tifosi conoscono ogni curva a memoria.
+
+## stage_thierache | colour | normal
+In Thiérache le siepi nascondono le curve fino all'ultimo momento.
+Campagna tranquilla, finché non passa il rally.
+
+## stage_erables | colour | normal
+Una stradina con una grande personalità.
+Gli aceri fiancheggiano la strada come spettatori.
+
+## stage_chile | colour | normal
+La terra cilena è veloce e smossa. Le macchine ci galleggiano sopra.
+Velocità enorme tra le pinete.
+
+## stage_catalunya | colour | normal
+L'asfalto catalano è liscio, ma le curve arrivano in fretta.
+Una prova per piloti precisi.
+
+## stage_corsica | colour | normal
+La Corsica non ti dà mai un rettilineo abbastanza lungo per rilassarti.
+Tornante, tornante, tornante. Poi un altro tornante.
+
+## stage_greece_wrc | colour | normal
+Qui le rocce possono chiudere un rally in un istante.
+Su questa terra greca, prima sopravvivere, poi andare forte.
+
+## stage_kenya | colour | normal
+Le grandi pianure del Kenya sembrano facili. Nascondono buche e sassi.
+Una prova in cui la macchina dev'essere costruita per durare.
+
+## stage_mexico | colour | normal
+In alto tra le colline, le strade si attorcigliano e salgono.
+Quassù il motore fatica a respirare.
+
+## stage_panzerplatte | colour | normal
+Lastre di cemento con giunture che scuotono la macchina fino a smontarla.
+Una delle prove più temute di questo sport.
+
+## stage_arganil | colour | normal
+La terra di Arganil è leggendaria. Veloce, fluida e polverosa.
+La folla di Arganil fa parte della leggenda.
+
+## stage_umea | colour | normal
+A Umeå la neve è alta e le giornate sono corte.
+Aurore boreali, strade del nord, velocità del nord.
+
+## wx_clear | colour | normal
+Sole e strade asciutte. Oggi niente scuse.
+Una giornata perfetta per un tempo veloce.
+Il meteo che i piloti sognano.
+
+## wx_cloud | colour | normal
+Cielo grigio, ma la strada è ancora asciutta.
+Coperto e fresco. Alle gomme piacerà.
+Nuvole sopra di noi. Speriamo che tengano.
+
+## wx_fog | colour | normal
+Nebbia tra gli alberi. Adesso le note sono tutto.
+Visibilità scarsa. Fiducia e coraggio.
+Una prova nella foschia oggi. Inquietante e scivolosa.
+
+## wx_lightrain | colour | normal
+Una pioggerellina. Giusto quanto basta per far dubitare tutti.
+Strade umide, e un'aderenza che va e viene.
+
+## wx_rain | colour | normal
+Pioggia forte. Una vera prova di nervi.
+Acqua dappertutto. Solo movimenti dolci.
+Piove a dirotto. Attenzione adesso.
+
+## wx_storm | colour | high
+Un temporale sulla prova. Qui si tratta di sopravvivere.
+Tuoni e pioggia. Oggi arrivare in fondo è una vittoria.
+
+## wx_lightsnow | colour | normal
+Una spolverata di neve. Bella, e traditrice.
+Cade un po' di neve. La strada si fa più bianca.
+
+## wx_snow | colour | normal
+Neve ovunque. Il rally invernale al suo meglio.
+Neve alta sulla strada. Restate nei solchi.
+
+## wx_blizzard | colour | high
+Una bufera! La visibilità è quasi zero.
+È una follia. Una follia meravigliosa.
+
+## tod_morning | colour | normal
+Partenza presto oggi. Gomme fredde, mani fredde.
+Luce del mattino, ombre lunghe sulla strada.
+
+## tod_midday | colour | normal
+Sole di mezzogiorno, alto nel cielo.
+Metà giornata. Luminoso e limpido.
+
+## tod_afternoon | colour | normal
+Pomeriggio sulla prova. La strada si scalda da tutto il giorno.
+Il sole scende. Attenzione alle ombre.
+
+## tod_evening | colour | normal
+Scende la sera. La luce cala.
+Si accendono i fari mentre arriva la sera.
+
+## tod_dusk | colour | normal
+Il crepuscolo. La luce più difficile per guidare.
+Il sole è quasi sparito. Gli alberi si fanno più scuri.
+
+## tod_night | colour | normal
+Prova notturna. Solo i fari e la strada.
+Guidare al buio. Fiducia totale nelle note.
+
+## surf_gravel | colour | normal
+Oggi terra. Smossa, scivolosa, spettacolare.
+Sulla terra la macchina si muove sempre sotto di te.
+Sassi che volano dappertutto. Vero rally su terra.
+
+## surf_tarmac | colour | normal
+Oggi asfalto. Aderenza, precisione e velocità.
+Sull'asfalto ogni centimetro conta.
+Veloce e fluido. Il sogno di uno specialista dell'asfalto.
+
+## surf_snow | colour | normal
+Oggi neve e ghiaccio. Chiodi e coraggio.
+Sulla neve la pazienza è la via più veloce.
+Un paese delle meraviglie invernale, a centosessanta all'ora.
+
+## car_classic | colour | normal
+Una classica. Pura, ruvida e bellissima.
+Rally vecchia scuola. Nessuna elettronica ad aiutare.
+
+## car_groupb | colour | high
+Un mostro del Gruppo B. Tenetevi forte.
+Le macchine da rally più potenti mai costruite.
+
+## car_groupa | colour | normal
+Una Gruppo A. Gli anni Novanta al loro meglio.
+Squadrata, robusta e veloce.
+
+## car_wrc | colour | normal
+Una World Rally Car. Il vertice di questo sport.
+Costruita per la velocità, costruita per tutto.
+
+## car_rally2 | colour | normal
+Una Rally2. Veloce, equilibrata e affidabile.
+La spina dorsale del rally in tutto il mondo.
+
+## car_rally4 | colour | normal
+Una Rally4. Piccola, leggera e divertentissima.
+Su una Rally4 lo slancio è tutto.
+
+## colour_fact | colour | normal
+Una moderna macchina da rally può andare da zero a cento in meno di tre secondi sulla terra.
+I piloti possono perdere fino a due chili di sudore in una prova lunga e calda.
+Su una prova veloce il navigatore legge spesso più di cento note al minuto.
+Le prove a volte sono strade pubbliche chiuse, usate dagli agricoltori il giorno prima.
+Alcuni dei rally più antichi del mondo sono nati più di cent'anni fa.
+Le gomme chiodate da neve hanno centinaia di piccole punte di metallo ciascuna.
+Il roll-bar è una bella fetta del peso di una macchina da rally.
+I salti più lunghi del rally hanno superato i settanta metri.
+Le note sono nate come semplici schizzi. Oggi sono una lingua a sé.
+Le macchine da rally hanno protezioni sottoscocca rinforzate contro i sassi.
+Le sospensioni di una macchina da rally hanno molta più escursione di quelle di un'auto stradale.
+I primi rally erano prove di resistenza più che di velocità.
+In certi paesi i tifosi si accalcano in dieci file lungo le prove.
+Ogni squadra di rally porta ricambi per quasi tutta la macchina.
+Il freno a mano di una macchina da rally è idraulico, fatto per i tornanti stretti.
+I piloti spesso ripercorrono la prova a mente prima di guidarla.
+Una buona ricognizione può richiedere giorni su un rally lungo.
+Le macchine da rally hanno cambi sequenziali per cambiate fulminee.
+L'anti-lag tiene in rotazione il turbo, da qui i botti.
+In alcuni rally le macchine percorrono centinaia di chilometri su strade normali tra una prova e l'altra.
+
+## colour_chat | colour | normal
+Lo dico sempre: guardate l'uscita della curva, non l'ingresso.
+Il fondo ti dice quante macchine sono già passate.
+Su questa prova bisogna essere coraggiosi due volte: entrando, e restando dentro.
+Guardate i segni sulla terra. È lì che passano i veloci.
+Certi piloti odiano questa prova. Quelli veloci la adorano.
+La macchina si alleggerisce man mano che brucia benzina. Lo sentiranno verso la fine.
+Si capisce quando un pilota si fida delle note. Non alza il piede.
+È incredibile quanto si veda da quel sedile, e quanto poco.
+Mi piacerebbe tanto sentire l'interfono in questa.
+Le prove più veloci spesso sembrano le più calme.
+È tutta una questione di equilibrio. Davanti e dietro che lavorano insieme.
+Guarda la polvere. Ti dice come tira il vento.
+È in questo tratto che si vince la prova.
+Guardo di nuovo le mani. Calmissime.
+Qui fanno una traiettoria un po' diversa da quella dei leader.
+All'ombra c'è tanta aderenza, al sole meno.
+Qui il fondo è come una distesa di biglie.
+Ci vogliono anni per imparare a leggere una strada così.
+Su questa prova la traiettoria più coraggiosa non è sempre la più veloce.
+La velocità che portano nelle curve veloci fa paura.
+Qui serve una macchina che inserisca bene.
+La pendenza aiuta in questo tratto. Ci si appoggia sopra.
+Il navigatore si sta guadagnando lo stipendio in questo momento.
+È qui che le lunghe ore di allenamento ripagano.
+Notate come non esitano mai. Decisione presa, si va.
+Una prova così è una conversazione tra macchina e pilota.
+Sterzano con il gas. Una tecnica bellissima.
+Credo che oggi la macchina stia funzionando benissimo per loro.
+Questa è guida di precisione al suo meglio.
+Ogni curva qui è un piccolo rompicapo.
+Sembrano completamente a casa su questa strada.
+A metà prova la concentrazione cala. Oggi no.
+Qui la frenata vuole un tocco leggerissimo.
+Attenzione al dosso in arrivo. Nasconde una curva che si chiude.
+Si vede che hanno studiato bene questa prova.
+Mi piace come si preparano presto per la curva dopo.
+Qui la strada si stringe. Nessun margine d'errore.
+Quella piccola scivolata in uscita è dosata alla perfezione.
+Questo tratto oggi ha fregato un sacco di gente.
+Il ritmo qui è ciò che separa i migliori.
+
+## filler_drive | lead | normal
+Tra gli alberi a una velocità incredibile!
+La macchina galleggia su questi dossi!
+Guarda che impegno!
+Un'altra curva, un'altra derapata!
+Stanno letteralmente volando!
+Nella lunga sinistra!
+Di nuovo gran frenata!
+Bella traiettoria!
+Nella piega veloce, in pieno!
+Su per la collina, il motore ruggisce!
+La strada serpeggia davanti a loro!
+Roba da tenere col fiato sospeso!
+Di traverso nella polvere!
+Un breve rettilineo, e sui freni!
+Che precisione!
+Prendono ogni corda!
+La macchina lavora tantissimo!
+È una macchina in missione!
+Fuori dalla pendenza, e via!
+Grande impegno sul dosso!
+Adesso ci sono davvero dentro!
+Di nuovo tra gli alberi!
+Guarda che velocità!
+Nessuna esitazione!
+Perfetti in quella chicane!
+Il posteriore è fuori, e se la godono!
+Un cambio di direzione brillante!
+Spingono fino al limite assoluto!
+In discesa, e accelerano!
+Che prova sta diventando!
+Si infilano negli spazi!
+La macchina balla sui solchi!
+Una sequenza pulita e veloce!
+Attraverso l'incrocio, e via!
+Sono al limite dell'aderenza!
+Impegno, impegno, impegno!
+Un pezzo di guida da togliere il fiato!
+Veloci, più veloci, velocissimi!
+Attaccano il tratto successivo!
+Qui non avanza un centimetro!
+
+## waiting | lead | normal
+La prova si prende un piccolo riposo.
+Nessuno là fuori adesso, ma la classifica resta interessante.
+Un momento di calma sulla strada.
+Aspettiamo il prossimo equipaggio coraggioso.
+Una pausa in prova. I commissari si sgranchiscono le gambe.
+La prossima macchina può partire da un minuto all'altro.
+Una prova vuota. La calma tra una tempesta e l'altra.
+Saremo qui quando partirà la prossima macchina.
+La strada aspetta il suo prossimo sfidante.
+Ancora calma là fuori.
+
+## colour_studio | colour | normal
+I leader oggi sono stati molto costanti.
+Qualche spavento in classifica, ma in testa è tutto pulito.
+Guarda quanto sono vicini i primi cinque.
+Qualche nome a sorpresa nella top ten oggi.
+Il tempo da battere è davvero buono.
+C'è ancora un sacco di tempo per correre la daily.
+La classifica si sta affollando.
+Adoro vedere nomi nuovi vicino alla vetta.
+
+## start_line | lead | normal
+Sono sulla linea, aspettano il segnale!
+Motori caldi, equipaggio pronto!
+Un bel respiro, e si parte!
+Schierati alla partenza, pronti ad attaccare!
+Il commissario alza la mano!
+
+## switch_car | lead | normal
+Andiamo da un altro equipaggio in prova!
+Ecco un'altra macchina che va forte!
+Passiamo adesso a questo equipaggio!
+Un altro in movimento, raggiungiamoli!
+Vediamo a che punto è questa macchina!

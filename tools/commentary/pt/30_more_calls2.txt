@@ -1,0 +1,336 @@
+# Ainda mais narração e respostas: os sustos, as parciais, as chegadas, o estúdio.
+
+## big_moment | lead | peak
+Meu Deus! Que momento!
+Foi bem no limite!
+Quase foram parar nas árvores!
+Segura! Segura! Segurou!
+Que medo!
+Selvagem, selvagem, selvagem!
+Como eles mantiveram isso na estrada?
+Meu coração parou!
+Aguenta! Aguenta!
+De lado em velocidade máxima!
+Alguém dá uma medalha pra essa dupla!
+Que salvada inacreditável!
+
+## impact | lead | peak
+Eles pegaram o barranco!
+Forte na beira da valeta!
+Que pancada!
+Contato com o cenário!
+Eles beijaram o muro!
+Essa sacudiu até os dentes!
+Créc!
+Pá! No barranco!
+
+## stop | lead | peak
+Eles pararam de vez!
+Presos na especial!
+Estão parados!
+Ih, isso é uma parada!
+Desastre! Eles pararam!
+
+## reset | lead | high
+De volta pro asfalto!
+Recuperou, e lá vão!
+Colocaram o carro de volta na linha!
+De volta à disputa!
+E de volta à especial!
+
+## moving_again | lead | high
+Lá vão eles de novo!
+Rodando mais uma vez!
+O carro voltou a andar!
+De volta à velocidade!
+Andando de novo, ufa!
+
+## jump | lead | high
+Voando sobre a lombada!
+Uma decolagem e tanto!
+Planando no ar!
+No ar mais uma vez!
+Dá pra ver o céu embaixo das rodas!
+Pra cima, pra cima, e lá vão!
+
+## launch | lead | high
+Partem pra cima da especial!
+Saem da linha numa nuvem de poeira!
+Estão andando!
+O cronômetro corre, e eles se foram!
+
+## split_fastest_small | lead | high
+Os mais rápidos na parcial, por pouco!
+Na frente pela margem mais fina!
+Uma parcial roxa, por um triz!
+Eles roubaram a melhor parcial!
+Mais rápidos que todos, por um fio de cabelo!
+
+## split_fastest_big | lead | peak
+Um ritmo enorme na parcial!
+Que diferença gigante!
+Estão segundos na frente!
+Estão destruindo as parciais!
+Que parcial!
+
+## split_close | lead | high
+Centímetros atrás na parcial!
+Quase nenhuma diferença!
+Bem no ritmo do líder!
+Muito, muito perto na parcial!
+Uma diferença mínima!
+
+## split_down_small | lead | normal
+Só um pouquinho atrás na parcial.
+Um pequeno atraso.
+Um pouco atrás do líder.
+Nada longe.
+Ao alcance.
+
+## split_down_med | lead | normal
+Aqui falta ritmo.
+Alguns segundos atrás.
+O tempo está escapando.
+Hoje não está saindo.
+Atrás, mas lutando.
+
+## split_down_big | lead | normal
+Um atraso grande nessa parcial.
+Estão sofrendo nessa.
+Bem atrás a essa altura.
+Bem longe da liderança.
+
+## split_down_huge | lead | calm
+Um tempo enorme perdido.
+Alguma coisa deve ter dado errado.
+Muito, muito atrás na parcial.
+Isso é um problema sério.
+
+## finish_fastest | lead | peak
+O novo melhor tempo! Inacreditável!
+No topo! Uma passagem inacreditável!
+Os mais rápidos! Que atuação!
+Eles bateram todo mundo!
+Uma referência novinha em folha!
+
+## finish_close | lead | peak
+Que agonia! Por pouco!
+Dolorosamente perto do topo!
+Por uma fração!
+Quase o melhor tempo!
+Perto de partir o coração!
+
+## finish_podium | lead | high
+Tempo de pódio, muito bem!
+Top três! Que beleza!
+E sobem pro pódio!
+Uma passagem de pódio fantástica!
+
+## finish_top10 | lead | high
+Uma chegada no top dez!
+No top dez, belo trabalho!
+É um tempo sólido de top dez!
+Um bom resultado, top dez!
+
+## finish_mid | lead | normal
+Um tempo do meio do pelotão.
+Sólido, mesmo que não seja espetacular.
+Em algum lugar no meio da tabela.
+Uma passagem decente até a chegada.
+
+## finish_slow | lead | calm
+Não é o dia deles, mas chegaram inteiros.
+Devagar, mas constantes até o fim.
+Chegaram ao fim. Já é alguma coisa.
+Foi dura, mas passaram.
+
+## finish_first | lead | high
+Os primeiros a chegar hoje!
+O primeiro tempo na tabela!
+Eles são os primeiros em casa!
+Saiu o primeiro tempo!
+
+## retired | lead | normal
+Estão fora, infelizmente.
+É o fim da passagem deles.
+Abandonaram a especial.
+Um fim triste pra essa passagem.
+Essa eles não vão terminar.
+
+## gaining | lead | normal
+Estão achando tempo!
+A diferença está diminuindo!
+Tirando os segundos de volta!
+Um trecho forte pra eles!
+
+## losing | lead | normal
+A diferença está aumentando.
+Perdendo contato com a liderança.
+Um trecho difícil pra eles.
+
+## final_km | lead | high
+Entrando no último quilômetro!
+A reta final!
+Quase em casa agora!
+A chegada está chamando!
+
+## colour_good | colour | high
+Eles estão pilotando muito acima do normal, Macério.
+Esse trecho foi soberbo.
+Totalmente ligados.
+Isso é pilotagem de altíssimo nível.
+Eles leem a estrada muito bem.
+
+## colour_bad | colour | calm
+Eles vão ficar decepcionados com isso.
+Esse trecho não deu certo pra eles.
+Um pouco bagunçado ali.
+Eles se perderam um pouco.
+
+## colour_finish | colour | normal
+Um bom esforço, no geral.
+Acho que vão ficar satisfeitos com isso.
+É um retrato bem justo do ritmo deles.
+Uma passagem limpa, e isso vale muito.
+Da próxima vez vão querer achar um pouco mais.
+
+## colour_fastest | colour | high
+É uma passagem especial, Macério.
+Notável. Realmente notável.
+Hoje eles definiram o padrão.
+Agora todo mundo está correndo atrás.
+
+## colour_stop | colour | normal
+Não é uma boa notícia.
+Vamos torcer pra que seja algo pequeno.
+Cada segundo conta, e eles estão perdendo muitos.
+Espero que dê pra salvar o carro.
+
+## colour_impact | colour | normal
+Tomara que tenha sido só estética.
+Isso vai deixar marca no carro.
+Um golpe pesado pro carro.
+Depois dessa vão checar as rodas.
+
+## colour_moment | colour | high
+Que reflexo incrível!
+Essa foi de parar o coração.
+Que recuperação.
+Nervos de aço, Macério.
+
+## colour_reset | colour | normal
+Perderam tempo, mas estão de volta.
+Agora a calma é fundamental.
+De volta à estrada. Respira fundo.
+Isso vai virar história pra contar depois.
+
+## colour_launch | colour | normal
+Uma largada forte.
+Boa largada, sem drama.
+Limpos saindo da linha.
+Saíram bem.
+
+## colour_jump | colour | normal
+Que salto lindo.
+Ótimo controle no ar.
+Aterrissou perfeitamente.
+O carro aguentou bem.
+
+## studio_top | lead | normal
+A classificação, do jeito que está agora!
+Aqui está quem está lá em cima!
+Os mais rápidos de hoje, num relance!
+
+## studio_lines | lead | normal
+Vamos comparar as trajetórias mais rápidas!
+Como os líderes encaram o trecho difícil!
+Uma olhada nas trajetórias dos líderes!
+
+## studio_sectors | lead | normal
+Os tempos por setor, um por um!
+Vamos mergulhar nos setores!
+Onde os segundos foram ganhos!
+
+## studio_stage | lead | normal
+Aqui está a especial em si!
+A estrada de hoje, da largada à chegada!
+Vamos estudar a especial!
+
+## colour_studio | colour | normal
+O ritmo lá no topo é implacável.
+Os tempos por setor estão fascinantes hoje.
+Acho que dá perfeitamente pra bater o melhor tempo.
+Tem uma briga de verdade pelo pódio.
+O meio da tabela está incrivelmente apertado.
+Adoraria ver alguém novo no topo hoje.
+
+## welcome_tv | lead | high
+Bem-vindos ao ACR Daily TV! Ao vivo das especiais!
+Aqui é o ACR Daily TV, e estamos ao vivo!
+Bem-vindos ao canal! Rali o dia inteiro!
+Que bom ter vocês com a gente no ACR Daily TV!
+Bem-vindos ao ACR Daily TV! Vamos achar a ação!
+
+## welcome_tv_named | lead | high
+Bem-vindos ao ACR Daily TV! Eu sou o Macério, com a Thalita, e estamos ao vivo nas especiais!
+Aqui é o ACR Daily TV! Macério falando, Thalita do meu lado, prontos pro rali!
+Olá e bem-vindos ao ACR Daily TV! Macério e Thalita com vocês o dia inteiro!
+
+## intro_reply | colour | normal
+Oi, Macério. Oi, pessoal. Vamos curtir.
+Que bom estar aqui. Hoje a especial está linda.
+Obrigada, Macério. Minhas anotações estão prontas.
+Oi, pessoal. Fiquem à vontade, vai ser bom.
+
+## stop_long | lead | normal
+Continuam presos.
+Já faz um tempão que estão parados.
+Ainda nenhum sinal de movimento.
+Isso está custando caríssimo pra eles.
+
+## halfway | lead | normal
+Passou da metade!
+Metade feita, metade pela frente!
+Começa a segunda metade!
+
+## hairpin | lead | normal
+Entrando no grampo!
+Um fechado, e lá vão eles!
+Freio de mão, e gira!
+Devagar, devagar, contornando o grampo!
+
+## flat_out | lead | high
+Pé embaixo!
+No talo, até o fundo!
+Sem guardar nada!
+Até o fim!
+
+## on_for_win | lead | high
+Essa pode ser a passagem vencedora!
+Eles estão indo pro primeiro lugar!
+Um possível vencedor aqui!
+Olha isso, pode ser essa!
+
+## colour_intro | colour | normal
+Acho que hoje vamos ver tempos rápidos.
+Quem larga cedo pega a estrada mais limpa.
+Uma especial que muda muito ao longo do dia.
+Aqui é tudo questão de ritmo.
+Nessa tem que confiar nas notas.
+
+## colour_ask | colour | normal
+Macério, você acha que eles vão pro topo?
+Macério, eles estão forçando demais?
+Macério, você correria esse risco?
+Macério, qual é o seu palpite?
+
+## lead_answer | lead | normal
+Eu nunca apostaria contra eles, Thalita!
+Vou guardar meu palpite pra mim!
+A gente vai descobrir junto!
+Cedo demais pra dizer!
+
+## tv_move | lead | normal
+Hora de visitar a outra especial!
+Vamos ver quem está correndo na outra especial!
+Trocando agora pra outra daily!

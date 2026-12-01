@@ -1,0 +1,247 @@
+# Le ultime: più chiacchiere per i momenti tranquilli, più domande tra loro, più battute che ritornano.
+
+## colour_chat | colour | normal
+Secondo me è una delle prove più belle del gioco, Alessio.
+I piloti che ripercorrono la prova a mente vanno sempre meglio.
+Una prova così premia chi continua a impararla.
+Guardate le ombre sulla strada. Nascondono i dossi.
+Adoro il rumore della ghiaia contro i passaruota.
+Frenare su un fondo smosso è una vera arte.
+Certe curve vogliono un'alzata, altre un tocco di freno, altre niente.
+Quando tutto è giusto, sembra che la macchina guidi da sola.
+Il segreto è guardare più lontano di quanto pensi.
+Le mani seguono gli occhi. Guarda dove vuoi andare.
+Ogni pilota di rally si ricorda il suo primo grande spavento.
+I piloti più veloci di solito sono le persone più calme che conosco.
+Una prova pulita su una prova dura va festeggiata.
+Mi piacciono i piloti che non hanno paura di usare tutta la strada.
+Su una strada stretta è tutto questione di piazzare la macchina alla perfezione.
+La prova sembra diversa ogni volta che la guardi.
+Potrei guardarla tutto il giorno. E infatti lo faccio.
+Un buon navigatore è come un buon amico: sincero e sempre puntuale.
+Il nemico più grande nel rally è l'impazienza.
+Il rally ti insegna che alla fine vince sempre la strada.
+Là fuori stanno dipingendo con la macchina.
+Lo dico sempre: il cronometro è la cosa più onesta dello sport.
+C'è bellezza in una derapata dosata alla perfezione.
+Il tempo si guadagna essendo coraggiosi nei punti giusti, non dappertutto.
+Adoro come il rally premia l'esperienza.
+La macchina vale quanto la fiducia che il pilota ha in lei.
+Una buona prova sono cento piccole decisioni, tutte giuste.
+Il bosco è così vicino che quasi si sente l'odore dei pini.
+Nessuno fa questa prova perfetta. Qualcuno ci si avvicina e basta.
+Ogni pilota ha un punto debole diverso. Questa prova lo trova.
+
+## filler_drive | lead | normal
+Guardali come vanno!
+Adesso nel tratto tortuoso!
+Questa è velocità vera nel bosco!
+Ci sono dentro, davvero dentro!
+Su per il dosso, e di nuovo giù!
+Una sequenza splendida e fluida!
+Puliti nello stretto!
+Fino al bordo della strada!
+Sono nel loro elemento!
+Il motore ulula!
+Breve rettilineo, gran frenata!
+Spettacolari lì in mezzo!
+Che prova emozionante!
+Continuate così, continuate così!
+La macchina sembra incollata a terra!
+Scivola, riprendi, e via!
+Tra gli alberi come un razzo!
+Non perdono tempo!
+Adesso tirano fuori tutto!
+Grande impegno lì in mezzo!
+
+## ask_chat | lead | normal
+Isabella, qual è la tua parte preferita di questa prova?
+Isabella, cosa separa oggi la top ten dagli altri?
+Isabella, se adesso fossi sul sedile del navigatore, cosa diresti?
+Isabella, è una prova da macchina o una prova da pilota?
+Isabella, qual è l'errore più grosso che si fa qui?
+Isabella, cosa stai guardando in questa prova?
+
+## colour_ask | colour | normal
+Alessio, chi pensi che sarà in testa a fine giornata?
+Alessio, preferiresti guidare questa prova o guardarla?
+Alessio, qual è il tuo momento preferito di oggi finora?
+Alessio, sei nervoso quanto me?
+
+## lead_answer | lead | normal
+Il più coraggioso, Isabella!
+Guardarla, sicuramente! Mi piace essere vivo!
+Quel salto enorme di prima! Senza dubbio!
+Più nervoso, Isabella! Molto di più!
+
+## ack_colour | lead | normal
+Parole sagge da Isabella, amici!
+Potrei ascoltarti tutto il giorno, Isabella.
+È proprio l'analisi che ci serve, Isabella.
+Hai perfettamente ragione, come al solito.
+Parla l'esperta!
+Non potrei essere più d'accordo, Isabella!
+
+## waiting | lead | normal
+Per ora nessuno in prova. Restate con noi!
+Fra pochissimo ci sarà altra azione.
+Un momentino tranquillo. Perfetto per due chiacchiere.
+La prova è libera. Aspettiamo.
+Da un momento all'altro partirà un'altra macchina.
+
+## studio_top | lead | normal
+In cima alla classifica oggi!
+Questi sono i piloti da battere!
+I più veloci della giornata finora!
+
+## colour_studio | colour | normal
+I primi tre oggi hanno qualcosa di speciale.
+Mi piacerebbe vedere una sorpresa dell'ultimo minuto in classifica.
+I tempi sono scesi per tutto il giorno.
+Già qualche guida brillante oggi.
+
+## scene booth_birthday | any
+C: Alessio, è il tuo compleanno? Hai portato la torta.
+L: No, è solo martedì.
+C: La torta di martedì?
+L: In cabina ogni giorno è il giorno della torta!
+
+## scene lost_voice | any
+L: Isabella, credo di perdere la voce.
+C: A forza di urlare?
+L: A forza di emozioni!
+C: È la stessa cosa, Alessio.
+
+## scene paper_notes | any
+C: Usi ancora gli appunti su carta, Alessio?
+L: Scrivo sulla mano.
+C: Questo spiega l'inchiostro sulla faccia.
+L: È un tatuaggio da rally.
+
+## scene water_bottle | any
+C: Dovresti bere un po' d'acqua, Alessio.
+L: Il caffè è quasi tutto acqua!
+C: Non funziona così.
+L: In cabina sì!
+
+## scene how_long | any
+L: Da quanto tempo lo stiamo facendo, Isabella?
+C: Oggi, o in tutto?
+L: Oggi.
+C: Abbastanza per sei caffè.
+
+## scene the_flag | any
+L: Cosa vuol dire la bandiera gialla, Isabella?
+C: Pericolo più avanti. Rallentare.
+L: E quella rossa?
+C: Stop. Prova sospesa.
+L: E quella a scacchi?
+C: Quella è la pista, Alessio. Non il rally.
+
+## scene viewer_question | any
+C: Uno spettatore ha chiesto come facciamo a restare così calmi, Alessio.
+L: Siamo calmi?
+C: Io sì.
+L: Io sono calmo dentro!
+
+## scene the_handbrake | any
+L: Isabella, potrei imparare a fare un testacoda col freno a mano?
+C: In un parcheggio, con il permesso, sì.
+L: Con il permesso?
+C: Con tantissimi permessi. E senza altre macchine.
+
+## scene favourite_number | any
+C: Qual è il tuo numero preferito, Alessio?
+L: Zero virgola zero zero uno!
+C: Il distacco più piccolo che esista.
+L: Il distacco più emozionante che esista!
+
+## scene rally_breakfast | morning
+L: Cosa mangia a colazione un pilota di rally, Isabella?
+C: Il porridge. Energia lenta per una giornata lunga.
+L: Non un cornetto?
+C: I cornetti sono per i navigatori. Meno briciole sulle note. In teoria.
+
+## scene afternoon_slump | any
+C: È il calo del pomeriggio, Alessio.
+L: Non per me!
+C: Non per chi beve tutto quel caffè.
+
+## scene good_teamwork | any
+L: Siamo una bella squadra, Isabella.
+C: È vero. Tu urli, io spiego.
+L: L'equilibrio perfetto!
+
+## scene earplugs | any
+C: Vuoi dei tappi per le orecchie, Alessio?
+L: Perché?
+C: Per me. Oggi sei rumorosissimo.
+L: È amore per lo sport!
+
+## scene sim_rig | any
+L: Isabella, com'è la tua postazione di guida a casa?
+C: Un volante, una pedaliera e una sedia vecchissima.
+L: La mia ha un sedile da corsa!
+C: E ancora non ti riesce il testacoda col freno a mano.
+
+## scene sim_rig_again | any | after sim_rig
+C: Ancora niente testacoda col freno a mano al simulatore, Alessio?
+L: Ne ho fatto uno! Contro un muro!
+C: Immagino che valga.
+
+## scene world_tour | any
+C: Se le daily potessero andare in qualsiasi paese, Alessio, dove?
+L: In Giappone! Strade di montagna e cibo incredibile!
+C: Io in Islanda. Rally sui vulcani.
+L: Rally sui vulcani!
+C: Gomme caldissime.
+
+## scene coffee_or_rally | any
+L: Isabella, caffè o rally? Puoi averne solo uno.
+C: Rally, ovviamente.
+L: Caffè, ovviamente.
+C: Senza caffè ti addormenteresti.
+L: Anche senza rally!
+
+## scene the_wave | any
+C: Il commissario ha appena salutato la telecamera, Alessio.
+L: Ciao, commissario!
+C: Non può sentirti.
+L: Ma sente tutto l'affetto!
+
+## scene rally_poet | any
+L: Ho scritto una poesia, Isabella.
+C: Oh no.
+L: La ghiaia vola, il motore si consola, e il cronometro non mente mai, parola.
+C: In effetti non è male.
+L: Sono un poeta del rally!
+
+## scene poem_again | any | after rally_poet
+C: Poesie nuove oggi, Alessio?
+L: Asfalto liscio, la macchina sfreccia, e il tempo non perdona nemmeno una breccia.
+C: Stai migliorando.
+L: Esercizio!
+
+## scene nicknames | any
+C: Alessio, hai un soprannome?
+L: Alessio "In Pieno" Alessio!
+C: Te l'ha dato qualcuno?
+L: Me lo sono dato da solo.
+
+## scene name_debate | any | after nicknames
+L: Isabella, mi serve un soprannome per te.
+C: Ti prego, no.
+L: Isabella "Il Cronometro"!
+C: In effetti mi piace parecchio.
+
+## scene booth_window | studio
+C: Vorrei che potessimo vedere la prova da qui, Alessio.
+L: Ma possiamo! Sugli schermi!
+C: Non è come esserci.
+L: Gli schermi sono grandissimi!
+
+## scene weekend_drive | weekend
+L: Fai un giro in macchina questo fine settimana, Isabella?
+C: Uno lentissimo, fino al supermercato.
+L: Niente yump?
+C: Non sulla strada per il supermercato.

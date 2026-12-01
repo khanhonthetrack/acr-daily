@@ -1,0 +1,325 @@
+# Mais conversa ao vivo entre os dois: o carro na tela, o ritmo, as saídas de pista, o estúdio. Macério (lead), Thalita (colour).
+
+## scene reading_the_road | car
+L: Thalita, o que você está vendo nessa dupla?
+C: Mãos muito limpas. Eles não estão brigando com o carro.
+L: Isso é sempre bom sinal.
+C: Quem é rápido sempre parece devagar, Macério.
+
+## scene notes_rhythm | car
+C: Escuta esse ritmo, Macério.
+L: Do motor?
+C: De tudo. Freio, volante, acelerador. Parece música.
+L: Música de rali. A minha preferida.
+
+## scene inside_the_car | car
+L: Como está lá dentro agora, Thalita?
+C: Barulhento. Quente. E muito, muito corrido.
+L: E o navegador?
+C: Já está lendo as próximas três curvas enquanto o piloto faz essa.
+
+## scene commitment_talk | car
+C: Dá pra ver a coragem nessas lombadas.
+L: Pé embaixo, Thalita?
+C: Pé embaixo, com confiança total nas notas.
+L: Eu tirava o pé. Toda vez.
+
+## scene the_trees_again | car
+L: As árvores estão tão perto aqui, Thalita.
+C: Dá pra encostar a mão, Macério.
+L: Por favor, não.
+C: Pois é, essa é a ideia.
+
+## scene braking_point | car
+C: Olha o ponto de frenagem, Macério.
+L: Tarde, mais tarde...
+C: Agora.
+L: Foi tarde!
+C: Foi perfeito.
+
+## scene the_surface | car
+L: Como está o piso, Thalita?
+C: Cada vez mais destruído. Quem vem depois tem menos aderência.
+L: Então os primeiros tiveram vida mais fácil?
+C: Mais fácil. Nada é fácil nessa especial.
+
+## scene smooth_operator | car
+C: Adoro como esse piloto é suave.
+L: Zero drama.
+C: Zero drama e zero tempo perdido.
+L: Suave é rápido, como dizem!
+C: Dizem isso porque é verdade.
+
+## scene the_engine_note | car
+L: Ouviu esse motor, Thalita?
+C: Batendo no limitador antes de cada troca de marcha.
+L: Isso é bom?
+C: É corajoso. O motor talvez discorde.
+
+## scene gear_count | car
+L: Quantas trocas de marcha numa especial dessas, Thalita?
+C: Centenas. Talvez mais.
+L: Minha mão dói só de pensar.
+C: Sua mão passa o dia segurando xícara de café, Macério.
+
+## scene hold_breath | car
+L: Estou prendendo a respiração, Thalita.
+C: Respira, Macério. Eles estão indo bem.
+L: Eu respiro na chegada.
+C: É muito tempo sem ar.
+
+## scene the_dust_cloud | car
+C: Olha a poeira que eles levantam.
+L: Parece sinal de fumaça!
+C: Quer dizer que a estrada está seca. Muita aderência por baixo.
+L: E muita poeira no sanduíche do público.
+
+## scene trusting_notes | car
+L: Você acha que eles confiam cem por cento nas notas, Thalita?
+C: Precisam. Nessa velocidade não dá pra enxergar tão longe.
+L: Que medo.
+C: Isso é rali.
+
+## scene right_line | car
+C: Olha a trajetória aqui, Macério.
+L: Aberto na entrada?
+C: Aberto na entrada, pega a tangência e usa cada centímetro na saída.
+L: Você fala como se fosse fácil.
+C: Falar é fácil.
+
+## scene compare_pace | car
+L: Isso é mais rápido que o líder, Thalita?
+C: Em alguns trechos. Perdem um pouquinho nas curvas lentas.
+L: E nas rápidas?
+C: Nas rápidas eles voam.
+
+## scene the_watchers | car
+C: Imagina estar naquela curva, Macério.
+L: Com uma garrafa térmica de café!
+C: E o carro vindo de lado na sua direção.
+L: Eu derrubava o café.
+
+## scene suspension | car
+L: O carro está pulando pra todo lado, Thalita!
+C: A suspensão está trabalhando muito. A estrada é cheia de buraco.
+L: Isso dói?
+C: Pergunta pro navegador amanhã de manhã.
+
+## scene good_momentum | car
+C: Eles pegaram embalo, Macério.
+L: Dá pra sentir, né?
+C: Cada curva um pouco melhor que a anterior.
+L: Não para agora!
+
+## scene so_close | car
+L: Quão perto da beirada foi isso, Thalita?
+C: Centímetros.
+L: Centímetros!
+C: Piloto de rali mede em centímetros. O resto do mundo mede em metros.
+
+## scene in_the_zone | car
+C: Esse piloto está concentradíssimo, Macério.
+L: Como você sabe?
+C: Nenhuma hesitação. Nenhuma dúvida. Só pilotagem.
+L: Queria estar assim.
+C: Você está na zona do cafezinho.
+
+## scene left_foot | car
+C: Eles freiam com o pé esquerdo aqui. Olha a luz de freio.
+L: E acelerando ao mesmo tempo?
+C: Os dois juntos. Isso deixa o carro estável.
+L: Meus pés mal dão conta de um pedal.
+
+## scene co_driver_hero | car
+L: Palmas para os navegadores, Thalita!
+C: Os heróis silenciosos do rali.
+L: Ler as notas nessa velocidade!
+C: E não ficar enjoado. Isso sim é talento.
+
+## scene sun_in_eyes | car
+C: O sol está baixo entre as árvores aqui, Macério.
+L: Deve estar cegando.
+C: Aí você confia ainda mais nas notas.
+L: Notas e óculos escuros.
+
+## scene halfway_chat | car
+L: Metade do caminho, Thalita. O que você acha?
+C: A segunda metade é mais traiçoeira.
+L: Então vai ficar mais difícil?
+C: Sempre fica mais difícil, Macério. É a regra.
+
+## scene the_noise | car
+L: É barulhento lá dentro, Thalita?
+C: Não dá pra ouvir nem o próprio pensamento.
+L: Como eles conversam?
+C: Pelo intercomunicador. E com muito grito.
+
+## scene speed_trap | car
+L: Quanto eles estão andando aqui, Thalita? Cento e cinquenta?
+C: Mais pra cento e setenta.
+L: No meio das árvores!
+C: No meio das árvores.
+
+## scene nervous_viewer | car
+C: Você parece nervoso, Macério.
+L: Eu sempre fico nervoso quando eles andam rápido assim.
+C: Você nem está no carro.
+L: Meu coração está!
+
+## scene careful_today | slow
+L: Eles estão indo com cuidado hoje, Thalita.
+C: Às vezes o cronômetro não é a única coisa que importa.
+L: Chegar ao fim?
+C: Chegar ao fim com as quatro rodas.
+
+## scene learning_stage | slow
+C: Acho que eles estão aprendendo a especial, Macério.
+L: Uma passada de treino?
+C: Mais um reconhecimento rápido. Da próxima vão mais forte.
+L: Gosto dessa paciência.
+
+## scene not_their_day | slow
+L: Talvez não seja o dia deles?
+C: Tem dia que o carro e a estrada não se entendem.
+L: Tipo eu e segunda-feira.
+C: Igualzinho você e segunda-feira.
+
+## scene confidence_matters | slow
+C: Numa especial dessas, confiança é tudo.
+L: E hoje eles não têm?
+C: Ainda não. Ela vem curva a curva.
+L: Vai, vocês conseguem!
+
+## scene the_long_game | slow
+L: Tem alguma estratégia nisso, Thalita?
+C: Chegar limpo vale mais que sair da pista.
+L: A tartaruga e a lebre!
+C: Quem termina rali costuma ser a tartaruga, Macério.
+
+## scene everybody_starts | slow
+C: Todo mundo começa em algum lugar, Macério.
+L: Até os rápidos?
+C: Os rápidos começaram mais devagar que isso, eu garanto.
+L: Que animador!
+
+## scene on_a_flyer | fast
+L: Eles estão voando, Thalita!
+C: Olha as parciais. Tudo verde.
+L: Será que aguentam?
+C: Se mantiverem a calma. É um grande se.
+
+## scene new_benchmark | fast
+C: Pode ser a nova referência, Macério.
+L: Não fala isso em voz alta!
+C: Por quê?
+L: Vai dar azar!
+
+## scene top_three_pace | fast
+L: Ritmo de pódio, Thalita?
+C: No mínimo. Talvez mais.
+L: Talvez a liderança?
+C: Vamos esperar a próxima parcial antes de empolgar.
+L: Tarde demais, já empolguei!
+
+## scene ice_cool | fast
+L: Eles parecem tão calmos, Thalita!
+C: Mãos calmas, carro rápido.
+L: Eu estaria gritando.
+C: Você grita, Macério. A cada cinco minutos.
+
+## scene the_leader_watching | fast
+C: Em algum lugar, o líder do dia está assistindo isso.
+L: Roendo as unhas?
+C: Provavelmente. É um ritmo assustador.
+L: Desculpa, líder!
+
+## scene risk_reward | fast
+L: Eles estão arriscando, Thalita?
+C: Risco calculado.
+L: Qual a diferença?
+C: Do risco calculado você sai inteiro.
+
+## scene cold_sweat | crash
+L: Isso deve ter dado um frio na espinha, Thalita.
+C: As mãos vão tremer por um bom tempo.
+L: As minhas estão tremendo e eu estou sentado na cadeira.
+C: Você derramou o café, Macério.
+
+## scene keep_going | crash
+L: Eles seguem em frente, Thalita!
+C: Esse é o espírito do rali. Nunca desistir.
+L: Nem com o carro torto?
+C: Principalmente com o carro torto.
+
+## scene mechanics_tonight | crash
+C: Os mecânicos vão ter uma noite animada.
+L: Pizza e chave inglesa!
+C: E uma lista bem comprida.
+L: Que começa com "tudo".
+
+## scene lessons_learnt | crash
+L: O que eles aprendem com isso, Thalita?
+C: Que essa curva fecha. Nunca mais vão esquecer.
+L: Vai pras notas?
+C: Em letra maiúscula.
+
+## scene could_happen | crash
+C: Acontece com os melhores, Macério.
+L: Até com você?
+C: Principalmente comigo. Tenho uma coleção.
+L: De quê?
+C: De para-choques amassados.
+
+## scene time_lost_crash | crash
+L: Quanto isso custou pra eles, Thalita?
+C: Dez segundos, talvez quinze.
+L: Acabou o dia deles?
+C: Não se os outros também tiverem seus momentos.
+
+## scene studio_waiting | studio
+L: Está tão quieto lá fora, Thalita.
+C: A calmaria antes da próxima passagem.
+L: Estou em abstinência.
+C: Faz dois minutos, Macério.
+
+## scene the_board_talk | studio
+C: Olha a classificação, Macério. Muito apertada no meio.
+L: Apertada quanto?
+C: Meio segundo cobre cinco posições.
+L: Meio segundo! É uma curva só!
+
+## scene who_next | studio
+L: Quem você acha que vem agora, Thalita?
+C: Alguém corajoso, espero.
+L: E rápido!
+C: Primeiro corajoso. A velocidade vem depois.
+
+## scene studio_predictions | studio
+L: Algum palpite pro resto do dia, Thalita?
+C: O melhor tempo não sobrevive.
+L: Que ousadia!
+C: À noite sempre aparece alguém que acha uns décimos.
+
+## scene stage_secrets | studio
+C: Quer saber o segredo dessa especial, Macério?
+L: Fala!
+C: O trecho do meio. É lá que se ganha ou se perde.
+L: Anotado. Não que eu vá pilotar.
+
+## scene studio_maps | studio
+L: Olha o mapa dessa especial, Thalita. Quanta curva!
+C: Parece um prato de espaguete.
+L: Agora fiquei com fome.
+C: Claro que ficou.
+
+## scene studio_crowd | studio
+C: O público deve estar com frio lá fora.
+L: Esperando o próximo carro!
+C: Espero que todo mundo tenha uma bebida quente.
+L: E cobertor!
+
+## scene empty_stage_rest | studio
+L: Não gosto de especial vazia, Thalita.
+C: Ela só está descansando, Macério.
+L: Descansando pra quê?
+C: Pra próxima alma corajosa.
