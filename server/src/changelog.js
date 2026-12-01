@@ -79,20 +79,24 @@ export const CHANGELOG = [
     // NEXT STAGE save on the results screen (af000be), times sent with the game's save (6919f92), the tyres (c302150),
     // dynamic weather + rallies' Discord (f7271a2), the in-game displays (8e5ad7f, 27a2a22), CODRIVER (2176771, a9369c2),
     // RANKED / WATCH (13b2144, 4150a11, 50e441d, d191962, 2548b81), live splits (ed5ebe9), Santa + Nations Cup
-    // (c8c18af, 0d1e5da); its test builds (0.2.3.X) show it under their own number
-    version: '0.2.4', date: '2026-11-29', title: N_("Car setups, changing weather, results you keep"), photo: 'monte-carlo',
+    // (c8c18af, 0d1e5da); then (a9369c2..a4518f5): WATCH TV (c026c88..a39a0f0, 332b6eb, dd78331..a3e4a1b, 1e37c9f,
+    // 8532329), the commentary (33f5f24..2ee77e6, 0d0c3a9: English as a download pack), the post-race interview and
+    // team radio (dd78331, fc52b91, 7bdf5da, c95f1bb), hidden rallies (a18f1cb), cup round results (1cb7d91, c5fa991),
+    // ONLINE RALLIES filters (f9cc353), CODRIVER on triple screens (de7cdd0) and the phone notes' language (80bb397);
+    // its test builds (0.2.3.X) show it under their own number
+    version: '0.2.4', date: '2026-12-02', title: N_("WATCH TV with commentary, car setups, changing weather"), photo: 'monte-carlo',
     changes: [
+      NEW(N_("WATCH TV: a live show of the dailies and RANKED that picks the cars itself, with titles, replays of the big moments, a studio and aerial views.")),
+      NEW(N_("Commentary on WATCH TV: David and Ava call the stage, Jimmie reports from the roadside. English for now, downloaded the first time you watch TV.")),
+      NEW(N_("After a daily, a short post-race interview: answer a question, add a comment or a 20-second team radio message that WATCH TV may play that day.")),
       NEW(N_("SETUPS in COMMUNITY: share your setup for a car and stage, use someone else's, or send it as a file. DRIVE puts the one you pick on your car.")),
       NEW(N_("Changing weather: a rally or championship stage can turn to rain or snow during the stage, at the same moment of everyone's run.")),
       NEW(N_("Two special events: Secret Santa (5 Dec, a secret car, a Santa badge) and the Nations Cup, where countries race on their drivers' average time.")),
-      BETTER(N_("Your time is sent with the game's own result, so penalties given after the finish line count. A game frozen after the finish still gets its time in.")),
-      BETTER(N_("Events: your rally and your car are saved on the results screen, so a crash or a freeze there no longer loses the stage you just drove.")),
+      BETTER(N_("Your time goes with the game's own result, penalties after the line included, and a crash or freeze on the results screen no longer loses the stage.")),
       FIX(N_("Tyres: the picker counts to the rally's real total (16, 24 or 36), and the tyres you pick are on the car even when DRIVE has to start the game.")),
-      BETTER(N_("CODRIVER: a cleaner pacenote panel, the crew stays together after the finish, and the comment card stays until you send or close it.")),
-      BETTER(N_("Tidier displays in the game: no line said twice, the cards lined up with the rest, and the start-line check only lists what you can change.")),
-      BETTER(N_("Pages in the game update in place instead of flashing, and many texts are shorter.")),
-      BETTER(N_("RANKED: click the chat to write, now in Japanese too. The WATCH broadcast fits 16:9 screens, and the WAIT board moves aside while you watch.")),
-      NEW(N_("Rally and championship organizers can turn on live splits, and post the opening and final standings to their own Discord channel.")),
+      BETTER(N_("CODRIVER: a cleaner pacenote panel (Enter moves it on triple screens), the crew stays together after the finish, and the phone notes are in your language.")),
+      BETTER(N_("Pages in the game update in place instead of flashing. ONLINE RALLIES can be sorted and filtered, and a cup round's results show once the round is over.")),
+      NEW(N_("Organizers can turn on live splits, post the standings to their own Discord channel, and hide a rally or championship from the lists (joined by code).")),
       FIX(N_("DRIVE no longer stops with \"unexpected day in the Rally Weekend calendar\" when your own Rally Weekend in the game skips a day.")),
     ],
   },
