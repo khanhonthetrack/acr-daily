@@ -337,8 +337,8 @@ export const COMMUNITY = [
           + 'host level, trees, rocks, road and ground are the game\'s own, from your copy of it. Full list: CREDITS.md '
           + 'in the download.',
         // its author's own page for it: a link on its card
-        // (its zip comes from there too: the manifest's zip `page`, the post with his installer for the game's 0.7)
-        support: { name: 'Patreon', url: 'https://www.patreon.com/FilipeFerreira/posts/rally-de-lousa-0-175817665' },
+        // (its zip comes from there too: the manifest's zip `page`, the post with his installer; v0.3 from 29 Nov 2026)
+        support: { name: 'Patreon', url: 'https://www.patreon.com/FilipeFerreira/posts/lousa-v0-3-176730019' },
       },
       ...OXMOD_ITEMS,
       SANDO_CHILE_BIOBIO,
