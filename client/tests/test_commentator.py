@@ -930,7 +930,6 @@ class TvPlus(unittest.TestCase):
         c = car(id=1, name='Kalle', gap=1200, rivals=[{'id': 2, 'name': 'Ott', 'gap': 900, 'progress': 0.4}])
         self.assertTrue(b._battle(c, 100.0))
         self.assertEqual((b.pending[0]['event'], b.pending[0]['vals']), ('battle_behind', {'GAP': 300}))
-        self.assertEqual((b.battle['a'], b.battle['b']), ('Kalle', 'Ott'))
         b.pending = []
         self.assertFalse(b._battle(c, 110.0))                          # (not again so soon)
         self.assertFalse(self.booth()._battle(dict(c, rivals=[dict(c['rivals'][0], gap=-4000)]), 100.0))   # (far)
@@ -945,7 +944,6 @@ class TvPlus(unittest.TestCase):
             self.assertTrue(b._fact(c, 100.0))
             self.assertIn(b.pending[0]['event'], ('fact_rank', 'colour_fact_rank'))
             self.assertEqual(b.pending[0]['vals']['RANK'], 34)
-            self.assertEqual(b.card['sid'], '765')                      # (their card on TV meanwhile)
 
 
 class InterviewAndRadio(unittest.TestCase):
@@ -990,6 +988,46 @@ class InterviewAndRadio(unittest.TestCase):
         done.wait(5)
         self.assertEqual([s[0] for s in sent], ['comment', 'voice'])
         self.assertIsNone(app.quiz)
+
+
+class HearYourself(unittest.TestCase):
+    def test_your_own_message_played_when_you_come_to_tv_soon(self):
+        """The user, 1 Dec 2026: "if a driver submits a voice message, then if they join tv mode somewhat soon (say within
+        10 minutes) then this is played (so basically a chance for them to hear themselves)"."""
+        import array
+        import wave
+        from acr_daily import tvshow
+        d = tempfile.mkdtemp()
+        path = os.path.join(d, 'mine.wav')
+        with wave.open(path, 'wb') as w:
+            w.setnchannels(1)
+            w.setsampwidth(2)
+            w.setframerate(8000)
+            w.writeframes(array.array('h', [0] * 16000).tobytes())
+        bank = bank_of(['radio_self', 'radio_react', 'reporter_thanks'])
+        for x in bank.by_event['radio_self']:
+            x['v'] = 'reporter'
+        b = cm.Booth(bank, FakePlayer(), None, clock=lambda: 0.0, rnd=random.Random(1))
+        app = SimpleNamespace(s={'name': 'Kalle', 'steamId': '765'},
+                              _my_voice={'on': '2026-12-01/1', 'path': path, 'at': time.monotonic(), 'played': False})
+        r = tvshow.Reporter()
+        with mock.patch.object(tvshow.show, 'phase', 'on'), mock.patch.object(tvshow.show, 'since', -100.0):
+            self.assertFalse(r._mine(app, b, 50.0))                 # (made team radio first, in a thread)
+            for _k in range(100):
+                if app._my_voice.get('radio'):
+                    break
+                time.sleep(0.05)
+            self.assertTrue(r._mine(app, b, 51.0))
+        p = b.pending[0]
+        self.assertEqual(p['line']['e'], 'radio_self')                # (Jimmie: "Here's the message you just sent us!")
+        self.assertEqual(p['rest'][0]['v'], 'radio')                  # (then theirs, as team radio)
+        self.assertEqual(p['rest'][0]['who'], 'Kalle')
+        self.assertTrue(app._my_voice['played'])
+        b.pending = []
+        with mock.patch.object(tvshow.show, 'phase', 'on'), mock.patch.object(tvshow.show, 'since', -100.0):
+            self.assertFalse(r._mine(app, b, 60.0))                 # (once)
+            app._my_voice = dict(app._my_voice, played=False, at=time.monotonic() - 700)
+            self.assertFalse(r._mine(app, b, 61.0))                 # (more than ten minutes later: not)
 
 
 class JimmieWeather(unittest.TestCase):

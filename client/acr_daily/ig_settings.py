@@ -97,22 +97,14 @@ def commentary_panel(a):
     """WATCH's commentators (commentator.py): on / off, their words on the broadcast, how loud."""
     from . import commentator
     o = commentator.opts(a.s)
-    vol = min(COMMENTARY_VOLUMES, key=lambda v: abs(v - o['volume']))
+    # (on or off, nothing else: the user, 1 Dec 2026, "In settings just have settings to turn off or on commentary. Dont
+    # make it complicated with banter etc."; music, volume, chats and team radio keep their defaults)
     return panel(_('Commentary'),
                  setting(_('Commentators in WATCH'), ' '.join(x for x in (
                      # (English only for now: the S0 recast of 1 Dec 2026, packs.json empty)
                      _('Two American commentators call the stage while you watch (English).'),
                      commentator.pack_note()) if x),     # (another language: its download, said: commentator.packs)
-                         switch('comm_on', o['on'])),
-                 setting(_('Music'), _('The opening titles and the music under the studio.'),
-                         switch('comm_music', o['music'])),
-                 setting(_('Volume'), None, under=choices('comm_vol', [(str(v), '%d%%' % v) for v in COMMENTARY_VOLUMES],
-                                                          str(vol))),
-                 setting(_('Chat between them'), _('Their little conversations in the quiet moments.'),
-                         under=choices('comm_banter', [('off', _('OFF')), ('rare', _('RARE')), ('often', _('OFTEN'))],
-                                       o['banter'])),
-                 setting(_('Team radio'), _('Other drivers\' voice messages from their post-race interview, played on TV.'),
-                         switch('comm_radio', o['radio'])))
+                         switch('comm_on', o['on'])))
 
 
 def motion_panel(a):

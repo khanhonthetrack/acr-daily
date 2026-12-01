@@ -95,7 +95,7 @@ import { creditsPage } from './creditspage.js';
 import { LOOK_COLS, lookJoin, lookOfRow, shopApi, unlooked } from './shop.js';
 import { socialApi, trimMessages } from './social.js';
 import { reportsApi, trimReports } from './reports.js';
-import { boardComments, commentsApi } from './comments.js';
+import { boardComments, commentsApi, voiceCleanup } from './comments.js';
 import { testBuild, voidStart } from './voids.js';
 import { syncModscloud } from './liveryimport.js';
 import { commentsAt } from './commentboard.js';
@@ -2179,6 +2179,9 @@ export default {
       env.DB.prepare('DELETE FROM event_live WHERE updated < ?').bind(t - 2 * 60000),   // (the league events' too: one query)
       env.DB.prepare('DELETE FROM tt_live WHERE updated < ?').bind(t - 2 * 60000)])     // (and the time trial's)
       .catch((e) => console.error('live cleanup', e)));
+    // the post-race interview's voice messages: deleted as soon as their daily is over (src/comments.js voiceCleanup;
+    // its own query: before 0060 the table isn't there, and that mustn't stop the live cleanup above)
+    ctx.waitUntil(voiceCleanup(env, t).run().catch((e) => console.error('voice cleanup', e)));
     if (at.getUTCMinutes() === 30) ctx.waitUntil(dropExpired(env, t).catch((e) => console.error('cache cleanup', e)));
     if (at.getUTCHours() === 3 && at.getUTCMinutes() === 20) ctx.waitUntil(trimTraces(env, t).catch((e) => console.error('trace trim', e)));
     // ModsCloud's newest liveries, with their authors' credits (src/liveryimport.js): once an hour

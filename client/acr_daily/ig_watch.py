@@ -470,7 +470,24 @@ def _driver_bar(w, fol, now, codes, country, team=None, car_id=None, pop_below=F
                size(box(txt(_clock(at.get('ms')), 34, 'bold', WHITE, j=1), bg=RED, p=[14, 0, 14, 0], va='c', al='c', sk=-8),
                     w=190, h=50),
                pad=[16, 8, 16, 10])
-    bar = box(col(top, name), bg=NAVY, a=NA, r=4)
+    # their world ranking's facts, a line under their name in the same bar (the user, 1 Dec 2026: "The player card with
+    # world ranking and stats should be integrated with the card which already shows player name, team, country")
+    stats = None
+    try:
+        from .commentator import facts
+        facts.ensure(w.app.api.base)                 # (fetched now and then, commentary on or off)
+        f = facts.of(getattr(fol, 'sid', None)) or {}
+    except Exception:
+        f = {}
+    parts = [(label, val) for label, val in ((_('WORLD'), '#%d' % f['rank'] if f.get('rank') else None),
+                                             (_('RATING'), str(f['rating']) if f.get('rating') else None),
+                                             (_('RACES'), str(f['races']) if f.get('races') else None)) if val]
+    if parts:
+        cells = []
+        for label, val in parts:
+            cells += [txt(label, 12, 'bold', SOFT, sp=160, va='c'), sp(6), txt(val, 16, 'bold', WHITE, va='c'), sp(22)]
+        stats = row(sp(38), *cells[:-1], va='c', pad=[16, 0, 16, 10])
+    bar = box(col(top, name, stats), bg=NAVY, a=NA, r=4)
     # a split just passed: its time a moment over the bar
     pop = None
     for k, s in enumerate(splits):
@@ -1228,11 +1245,14 @@ def overlay(ig):
         pop = _tricky(w, fol, now, entries, codes) if full else None
     except Exception:
         pop = None
+    # (TV: no splits window; a driver's team radio under the tricky stage window while it plays: the user, 1 Dec 2026,
+    # "I only need this for voice commentary of players ... lined up below the tricky stage window")
+    radio_card = tvshow.speaker_card(a, w, commentator._booth, now, kit) if getattr(w, 'tv', False) else None
     right = col(_bug(w, now, fol is not None, bool(rows)), sp(h=14),
                 _splits_panel(w, fol, now, entries[0].get('name') if entries else '', codes)
-                if full and w.splits and not getattr(w, 'tv', False) else None,   # (not on TV: the user, 1 Dec 2026)
-                tvshow.speaker_card(a, w, commentator._booth, now, kit) if getattr(w, 'tv', False) else None,
-                sp(h=12) if pop else None, pop, al='r')
+                if full and w.splits and not getattr(w, 'tv', False) else None,
+                sp(h=12) if pop else None, pop,
+                sp(h=12) if radio_card is not None else None, radio_card, al='r')
     top = row(left, sp(fill=1), right)
     # bottom left: the spectator menu when open (the user, 21 Nov 2026: "bottom left with a X to close"), and the
     # ACR DAILY mark, as a TV channel's in its corner

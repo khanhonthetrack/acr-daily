@@ -277,3 +277,20 @@ test('the post-race interview\'s voice message: who drove it only, 30 s at most,
     Authorization: 'Bearer ' + tokenOf(BEN), 'User-Agent': 'ACR-Daily/0.1.6 public' } }), env, { waitUntil() {} });
   assert.equal(gone.status, 404);
 });
+
+test('a voice message is gone as soon as its daily is over', async () => {
+  const { env, db } = world();
+  dailyRun(db, ANN, 'finished', 200000, yesterday());
+  dailyRun(db, BEN, 'finished', 200000);
+  // yesterday's daily: comments still allowed until today ends, voice messages not
+  const late = await call(env, 'POST', '/api/comments/voice', ANN, { on: `${yesterday()}/1`, wav: wav(3000) });
+  assert.equal(late.status, 409);
+  assert.match(late.body.error, /deleted when it ends/);
+  assert.equal((await call(env, 'POST', '/api/comments/voice', BEN, { on: `${today()}/1`, wav: wav(3000) })).status, 200);
+  // one put in by hand as if left from yesterday: the cron's cleanup deletes it, today's stays
+  db.prepare("INSERT INTO comment_voice (target, steam_id, ms, data, created) VALUES (?, ?, 3000, x'00', ?)")
+    .run(`${yesterday()}/1`, ANN, Date.now() - 3600000);
+  const { voiceCleanup } = await import('../src/comments.js');
+  await voiceCleanup(env, Date.now()).run();
+  assert.deepEqual(db.prepare('SELECT target FROM comment_voice').all().map((r) => r.target), [`${today()}/1`]);
+});

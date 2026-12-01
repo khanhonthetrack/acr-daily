@@ -1,19 +1,18 @@
 """The post-race interview's voice message (the user, 1 Dec 2026: "use microphone for any comments to the interviewer (max
 30secs) ... Then the recording can be played (and introduced by Jimmie) with a radio sound just like in F1"):
 
-  Mic        records from Windows' default microphone with winmm's MCI (no extra library), 8 kHz mono 16-bit, MAX_S at
-             most, into a WAV (its own thread: MCI's device belongs to the thread that opened it)
+  Mic        records from the microphone picked in SETTINGS (voice.Mic, the CODRIVER intercom's), 8 kHz mono 16-bit,
+             MAX_S at most, into a WAV (its own thread)
   team_radio a WAV made to sound like F1's team radio: a telephone's band (300 Hz - 3.2 kHz), a little drive and hiss,
              the radio's beep and a click of static at each end -> another WAV (pure Python: a 30 s message takes a second
              or two, done in a thread)
 
-What a driver says is theirs: it is sent only when they press SEND, kept three days on the server (src/comments.js),
-played on TV to who watches, taken down with their comment by the site's admin."""
+What a driver says is theirs: it is sent only when they press SEND, played on TV to who watches the daily, and deleted
+from the server as soon as that daily is over (a time trial's: its week; a league stage's: three days at most;
+src/comments.js), taken down with their comment by the site's admin."""
 import array
-import ctypes
 import math
 import os
-import queue
 import random
 import threading
 import time
@@ -23,24 +22,16 @@ MAX_S = 30.0
 RATE = 8000
 
 
-def _mci(cmd, want=False):
-    buf = ctypes.create_unicode_buffer(256)
-    try:
-        err = ctypes.windll.winmm.mciSendStringW(cmd, buf, 255, None)
-    except (AttributeError, OSError):
-        return None if want else 1
-    return buf.value if want else err
-
-
 class Mic:
-    """One recording at a time: start() -> recording; stop() -> the WAV saved (path) and its length; or MAX_S and it
-    stops itself. state: 'idle' | 'recording' | 'saved' | 'failed'; err: why it failed."""
+    """One recording at a time, from the microphone picked in SETTINGS (the CODRIVER intercom's: copilot.settings_of
+    'mic', with its gain 'micgain'; the user, 1 Dec 2026: "For voice you use the mic specified in settings"):
+    start() -> recording; stop() -> the WAV saved (path) and its length; or MAX_S and it stops itself.
+    state: 'idle' | 'recording' | 'saved' | 'failed'; err: why it failed."""
 
-    def __init__(self, folder):
-        self.folder = folder
+    def __init__(self, folder, name='', gain=1.0):
+        self.folder, self.name, self.gain = folder, name or '', gain
         self.state, self.err, self.path, self.ms, self.started = 'idle', None, None, 0, None
-        self._q = queue.Queue()
-        self._t = None
+        self._stop = threading.Event()
 
     def elapsed(self):
         return 0.0 if self.started is None or self.state != 'recording' else time.monotonic() - self.started
@@ -48,51 +39,46 @@ class Mic:
     def start(self):
         if self.state == 'recording':
             return
-        if self._t is None or not self._t.is_alive():
-            self._t = threading.Thread(target=self._loop, daemon=True, name='mic')
-            self._t.start()
+        self._stop.clear()
         self.state, self.err, self.path, self.ms, self.started = 'recording', None, None, 0, time.monotonic()
-        self._q.put('start')
+        threading.Thread(target=self._run, daemon=True, name='mic').start()
 
     def stop(self):
-        if self.state == 'recording':
-            self._q.put('stop')
+        self._stop.set()
 
-    def _loop(self):
-        while True:
-            cmd = self._q.get()
-            if cmd != 'start':
-                continue
-            _mci('close acrmic')
-            if _mci('open new type waveaudio alias acrmic') != 0:
-                self.state, self.err = 'failed', 'no microphone'
-                continue
-            _mci('set acrmic time format ms bitspersample 16 channels 1 samplespersec %d bytespersec %d alignment 2'
-                 % (RATE, RATE * 2))
-            if _mci('record acrmic') != 0:
-                _mci('close acrmic')
-                self.state, self.err = 'failed', 'the microphone could not record'
-                continue
+    def _run(self):
+        from . import voice
+        m = voice.Mic(self.name)
+        if not m.ok:
+            self.state, self.err = 'failed', 'no microphone'
+            return
+        pcm = bytearray()
+        try:
             t0 = time.monotonic()
-            while time.monotonic() - t0 < MAX_S:            # (until STOP, or MAX_S)
-                try:
-                    if self._q.get(timeout=0.1) == 'stop':
-                        break
-                except queue.Empty:
-                    pass
-            _mci('stop acrmic')
-            os.makedirs(self.folder, exist_ok=True)
-            path = os.path.join(self.folder, 'interview-voice.wav')
-            try:
-                os.remove(path)
-            except OSError:
-                pass
-            ok = _mci('save acrmic "%s"' % path) == 0
-            _mci('close acrmic')
-            if not ok or not os.path.exists(path):
-                self.state, self.err = 'failed', 'the recording could not be saved'
-                continue
-            self.path, self.ms, self.state = path, wav_ms(path), 'saved'
+            while not self._stop.is_set() and time.monotonic() - t0 < MAX_S:   # (until STOP, or MAX_S)
+                got = m.read()
+                if got is None:
+                    time.sleep(0.01)
+                    continue
+                pcm += voice.scale(got, self.gain)
+        finally:
+            m.close()
+        # 16 kHz to 8 kHz (two samples' mean): the radio's band is under 3.2 kHz, half the size to send
+        a = array.array('h')
+        a.frombytes(bytes(pcm[:len(pcm) - len(pcm) % 4]))
+        half = array.array('h', ((a[i] + a[i + 1]) // 2 for i in range(0, len(a) - 1, 2)))
+        os.makedirs(self.folder, exist_ok=True)
+        path = os.path.join(self.folder, 'interview-voice.wav')
+        try:
+            with wave.open(path, 'wb') as w:
+                w.setnchannels(1)
+                w.setsampwidth(2)
+                w.setframerate(RATE)
+                w.writeframes(half.tobytes())
+        except OSError:
+            self.state, self.err = 'failed', 'the recording could not be saved'
+            return
+        self.path, self.ms, self.state = path, wav_ms(path), 'saved'
 
 
 def wav_ms(path):

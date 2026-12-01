@@ -173,6 +173,16 @@ Let's play their message! Team radio!
 I love this bit! Here's their team radio!
 They recorded something for us! Here it is!
 
+## radio_self | reporter | high
+Hey, I think you're watching! Here's the message you just sent us!
+Oh, look who's tuned in! Here's your team radio from earlier!
+Welcome to the show! We've got your message right here! Have a listen!
+You made it to TV! Here's what you told us after your run!
+Hey, that's you on the radio! Listen to this!
+I saved your message for you! Here it is, team radio!
+Look who's here! Let's play your message!
+Here's your moment! Your team radio, live on ACR Daily TV!
+
 ## radio_react | lead | normal
 Ha! Love that!
 Thanks for the message!

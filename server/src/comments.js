@@ -16,6 +16,8 @@
 //   GET  /api/comments/mine?on=a,b       -> {comments: {<on>: text}}: mine on these (the app's box starts from it)
 //   POST /api/comments/voice {on, wav}   the post-race interview's voice message (base64 WAV, 30 s at most; 0060)
 //   GET  /api/comments/voice/:id         -> audio/wav: one, for TV's team radio (its comment hidden: not found)
+// A voice message is DELETED as soon as its daily is over (midnight UTC: refused and not served from then, removed by
+// the cron within 5 minutes: voiceCleanup); a time trial stage's when its week is over; any other after three days.
 // Admin (Bearer ADMIN_KEY):
 //   GET  /api/admin/comments?days=7      the latest of every kind, with who wrote them and where
 //   POST /api/admin/comments/:id         {action: 'hide' | 'show'}
@@ -24,7 +26,7 @@
 
 import { noticesStmt } from './social.js';
 import { text } from './leagues.js';
-import { boardKey as ttBoardKey, isWeek, weekStart } from './timetrial.js';
+import { boardKey as ttBoardKey, isWeek, weekStart, weekOf } from './timetrial.js';
 import { dropCached } from './cache.js';
 import { badWord } from './wordfilter.js';
 import { QUESTIONS } from './questions.js';
@@ -50,6 +52,23 @@ export function wavInfo(bytes) {
   }
   if (!fmt || data == null || fmt.tag !== 1 || fmt.ch !== 1 || fmt.bits !== 16 || fmt.rate < 8000 || fmt.rate > 22050) return null;
   return { rate: fmt.rate, ms: Math.round(data / 2 / fmt.rate * 1000) };
+}
+
+/** The voice messages to delete now (the user, 1 Dec 2026: "voice recordings are removed immediately after daily
+ *  finishes"): a daily's once its day (UTC) is over; a time trial stage's once its week is; any older than keepMs.
+ *  -> a DELETE statement (run every 5 minutes by the cron, src/index.js; and refused / not served meanwhile). */
+export function voiceCleanup(env, now) {
+  return env.DB.prepare(`DELETE FROM comment_voice WHERE created < ?1
+      OR (target GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]/*' AND substr(target, 1, 10) < ?2)
+      OR (target GLOB 'tt:*' AND substr(target, 4, 10) < ?3)`)
+    .bind(now - COMMENT_VOICE.keepMs, dayOf(now), weekOf(now));
+}
+
+/** Is a voice message on `t` still to be kept now (its daily not over, its time trial's week not over)? */
+function voiceLive(t, now) {
+  if (t.kind === 'daily') return t.date >= dayOf(now);
+  if (t.kind === 'tt') return t.week >= weekOf(now);
+  return true;
 }
 
 function b64bytes(s) {
@@ -258,12 +277,13 @@ export async function commentsApi(req, env, path, url, me, sameOrigin, now, { js
   if (!sameOrigin) return err('not allowed', 403);
 
   if (voiceGet && req.method === 'GET') {        // a voice message, for TV (the app plays it as team radio)
-    const r = await env.DB.prepare(`SELECT v.data FROM comment_voice v
+    const r = await env.DB.prepare(`SELECT v.data, v.target FROM comment_voice v
         JOIN comments c ON c.target = v.target AND c.steam_id = v.steam_id
         JOIN players p ON p.steam_id = v.steam_id
        WHERE v.id = ? AND v.created > ? AND c.hidden = 0 AND p.banned = 0`).bind(+voiceGet[1], now - COMMENT_VOICE.keepMs)
       .first().catch(() => null);
-    if (!r) return err('not found', 404);
+    const vt = r && parseTarget(r.target);
+    if (!r || !vt || !voiceLive(vt, now)) return err('not found', 404);   // (its daily over: gone, the cron deletes it)
     const bytes = r.data instanceof Uint8Array ? r.data : new Uint8Array(r.data);
     return new Response(bytes, { headers: { 'content-type': 'audio/wav', 'cache-control': 'private, max-age=3600' } });
   }
@@ -271,6 +291,7 @@ export async function commentsApi(req, env, path, url, me, sameOrigin, now, { js
     const b = await req.json().catch(() => null);
     const t = parseTarget(b && b.on);
     if (!t) return err('nothing to comment on: a daily, a time trial stage or a league stage');
+    if (!voiceLive(t, now)) return err('that daily is over: voice messages are deleted when it ends', 409);
     const bytes = b64bytes(b.wav);
     if (!bytes || bytes.length > COMMENT_VOICE.maxBytes) return err('a voice message is 30 seconds at most', 413);
     const info = wavInfo(bytes);
@@ -281,7 +302,7 @@ export async function commentsApi(req, env, path, url, me, sameOrigin, now, { js
     if (ok.error) return err(ok.error, ok.status);
     const old = await env.DB.prepare('SELECT id FROM comments WHERE target = ? AND steam_id = ?').bind(t.target, me.steam_id).first();
     await env.DB.batch([
-      env.DB.prepare('DELETE FROM comment_voice WHERE created < ?').bind(now - COMMENT_VOICE.keepMs),
+      voiceCleanup(env, now),
       env.DB.prepare(`INSERT INTO comment_voice (target, steam_id, ms, data, created) VALUES (?, ?, ?, ?, ?)
           ON CONFLICT (target, steam_id) DO UPDATE SET ms = excluded.ms, data = excluded.data, created = excluded.created`)
         .bind(t.target, me.steam_id, info.ms, bytes, now),

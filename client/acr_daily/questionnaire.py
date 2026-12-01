@@ -107,9 +107,10 @@ def tab(app, t):
 
 def mic(app):
     m = getattr(app, '_mic', None)
-    if m is None:
-        from . import radio, settings
-        m = app._mic = radio.Mic(os.path.join(settings.DIR, 'interview'))
+    from . import copilot, radio, settings
+    c = copilot.settings_of(getattr(app, 's', {}) or {})      # (the microphone picked in SETTINGS, and its gain)
+    if m is None or (m.state != 'recording' and (m.name, m.gain) != (c['mic'], c['micgain'])):
+        m = app._mic = radio.Mic(os.path.join(settings.DIR, 'interview'), c['mic'], c['micgain'])
     return m
 
 
@@ -207,6 +208,9 @@ def send(app, ui):
             z['state'], z['err'] = 'failed', err
             return
         z['state'] = 'sent'
+        if vo:                                      # (theirs played back on TV if they watch soon: tvshow.Reporter)
+            import time
+            app._my_voice = {'on': z['on'], 'path': vo['path'], 'at': time.monotonic(), 'played': False}
         app.quiz_done = getattr(app, 'quiz_done', None) or set()
         app.quiz_done.add(z['on'])
         app.quiz = None
@@ -300,8 +304,9 @@ def _interview(app, z, q, kit):
                        quiet('quiz:play', _('▶  LISTEN AS TEAM RADIO')) if z.get('voice') and not rec else None,
                        sp(8) if z.get('voice') and not rec else None,
                        quiet('quiz:redo', _('DELETE')) if z.get('voice') and not rec else None, va='c')
-        body = col(txt(_('Say a few words to Jimmie, our reporter at the stage: 30 seconds at most. Your message may be '
-                         'played as team radio on ACR DAILY TV, for everyone watching. Keep it friendly.'),
+        body = col(txt(_('Say a few words to Jimmie, our reporter at the stage: 30 seconds at most, with the microphone '
+                         'picked in SETTINGS. Your message may be played as team radio on ACR DAILY TV, for everyone '
+                         'watching, and is deleted as soon as the daily is over. Keep it friendly.'),
                        16, 'semi', c['WHITE'], wrap=True, pad=[0, 0, 0, 10]),
                    row(controls, sp(16), status, va='c'))
     elif z['tab'] == 'text':

@@ -219,11 +219,10 @@ TENSE_SPLIT_M, TENSE_FINAL_M = 250.0, 350.0
 NEAR_SPLIT_M = 1500.0             # (Booth.when 'nearsplit': a split this close ahead, but not yet within TENSE_SPLIT_M)
 # a chat cut short: gone back to (Booth._resume) after this much quiet, if no older than this, with this many lines left
 RESUME_QUIET_S, RESUME_WITHIN_S, RESUME_MIN_LINES, RESUME_GAP_S = 1.5, 45.0, 3, 90.0
-CARD_S = 6.0                      # the driver's card on TV while their name is said
 # the driver's facts (Booth._fact): within this long of their name, not again for them within, any driver's within
 FACT_AFTER_NAME_S, FACT_GAP_S, FACT_ANY_GAP_S, FACT_P = 40.0, 300.0, 45.0, 0.35
-# a battle on the clock (Booth._battle): this close (ms), not again within, its panel on TV this long
-BATTLE_MS, BATTLE_GAP_S, BATTLE_SHOW_S = 1500.0, 75.0, 10.0
+# a battle on the clock (Booth._battle): this close (ms), not again within
+BATTLE_MS, BATTLE_GAP_S = 1500.0, 75.0
 HOT_PLACES = {'greece', 'kenya', 'mexico', 'spain', 'corsica', 'portugal'}   # (Booth.when: 'hot')
 STUDIO_CHAT_GAP_X, STUDIO_PAGE_QUIET_S = 2.5, 10.0   # (_chat: the studio's chats further apart, not as a page comes)
 CUT_IN_P, CUT_IN_GAP_S = 0.5, 60.0  # "Sorry Ava, hold that thought!" before what cuts the chat short
@@ -1146,8 +1145,6 @@ class Booth:
         # the numbers a line can say now (look): the time of day, the time to beat, the car's last gap at a split
         self.vals = {'CLOCK': None, 'TIME': None, 'GAP': None}
         self.named = False                   # (tvshow: the titles' strip is up, the welcome says their names)
-        self.card = None                     # (tvshow.driver_card: {'sid', 'name', 'until'} while their name is said)
-        self.battle = None                   # (tvshow: the battle panel, {'a', 'b', 'gap', 'until'})
         self._cut = None                     # (a chat cut short, to go back to: _resume)
 
     # ---- what is heard
@@ -1441,7 +1438,6 @@ class Booth:
             kind, chance = NAME_FOR.get(ev, (None, 0))
             own = self.bank.name_line(car.get('sid'), car.get('name'), kind) if kind and self.bank is not None else None
             if own is not None and self.rnd.random() < chance:
-                self._show_card(car, now)
                 self.push('name_' + kind, now, prio=PRIO[ev], line=own)
                 self.__dict__.setdefault('name_at', {})[str(car.get('sid') or car.get('name') or '')] = now
                 continue
@@ -1601,11 +1597,6 @@ class Booth:
             self.push('scene', now, prio=4, exp=6.0, line=cut['lines'][0], rest=cut['lines'][1:])
         return True
 
-    def _show_card(self, car, now):
-        """The driver's card on TV while their name is said (tvshow.driver_card)."""
-        if car and (car.get('sid') or car.get('name')):
-            self.card = {'sid': car.get('sid'), 'name': car.get('name'), 'until': now + CARD_S}
-
     def _fact(self, car, now):
         """Who the driver followed is, from the world ranking, soon after their name was said: their rank, their country,
         their rating, their races (Facts). -> pushed."""
@@ -1634,14 +1625,13 @@ class Booth:
         if ev is None:
             return False
         said[key] = self._any_fact_at = now
-        self._show_card(car, now)
         self.push(ev, now, prio=3, exp=6.0, vals={'RANK': rank, 'RATING': f.get('rating'), 'RACES': f.get('races'),
                                                    'COUNTRY': f.get('country')})
         return True
 
     def _battle(self, car, now):
         """Another car on the stage close to the one followed on the clock (each against the day's #1 where they are):
-        "They're three tenths up on the car behind them!", and its panel on TV. -> pushed."""
+        "They're three tenths up on the car behind them!" -> pushed."""
         if not car or car.get('pre') or car.get('standing') or car.get('gap') is None or self.bank is None:
             return False
         if self.pending or self.speaking(now) or now - getattr(self, '_battle_at', -1e9) < BATTLE_GAP_S:
@@ -1657,7 +1647,6 @@ class Booth:
             return False
         r, diff = best
         self._battle_at = now
-        self.battle = {'a': car.get('name') or '', 'b': r.get('name') or '', 'gap': diff, 'until': now + BATTLE_SHOW_S}
         ev = 'battle_ahead' if diff < 0 else 'battle_behind'
         self.push(ev, now, prio=5, exp=6.0, vals={'GAP': abs(diff)})
         if self.rnd.random() < 0.4:
@@ -1692,7 +1681,6 @@ class Booth:
         if own is None:
             return False
         said[key] = now
-        self._show_card(car, now)
         self.push('name_' + kind, now, line=own, exp=6.0)
         return True
 
@@ -1709,7 +1697,6 @@ class Booth:
         if own is None:
             return False
         said[key] = now
-        self._show_card(car, now)
         self.push('name_' + kind, now, prio=prio, line=own)
         return True
 
