@@ -1483,8 +1483,16 @@ local function sound_on(c)
 end
 local function sound_tick(c, id, t, dt)
     local d = watch_dash
+    -- (an update of the app's without their dash, a moment's gap in their data: the sound kept on the last one, not
+    -- stopped and started again; a few seconds of the car not heard under the commentary, the user 1 Dec 2026)
+    if d then
+        SND.last_d, SND.last_t = d, t
+    elseif SND.car == id and SND.last_d and t - (SND.last_t or -1e9) < 2.5 then
+        d = SND.last_d
+    end
     if not d then
         if SND.car then sound_off() end
+        SND.last_d = nil
         return
     end
     if SND.car ~= id or (SND.parts[1] and not SND.parts[1]:IsValid()) then
