@@ -116,7 +116,7 @@ class Modes(unittest.TestCase):
             return ok
         self.booth._say = said
         cm._booth = self.booth
-        cm._welcomed_at = -1e9
+        cm._welcomed_at = cm._tv_seen_at = -1e9
         self.addCleanup(setattr, cm, '_booth', None)
         self.cars = []
         self.app = SimpleNamespace(
@@ -171,7 +171,7 @@ class Modes(unittest.TestCase):
         for kind in ('league', 'cup'):
             with self.subTest(kind):
                 self.events.clear()
-                cm._welcomed_at = -1e9
+                cm._welcomed_at = cm._tv_seen_at = -1e9
                 ev = dict(held_of(stage_ch('ev:%s' % kind)), kind=kind, eventId=31, name='ACR WEEKLY')
                 self.cars[:] = [live_driver(self.clock)]
                 self.app.watch.start('event', 1, event=ev)
@@ -180,7 +180,7 @@ class Modes(unittest.TestCase):
                 self.app.watch.stop()
                 self.run_for(1)
         self.events.clear()
-        cm._welcomed_at = -1e9
+        cm._welcomed_at = cm._tv_seen_at = -1e9
         key = ('junior', 1)
         ev = dict(held_of(stage_ch('ev:live')), kind='live', eventId=31, name='Rally4 Junior Cup · Wales',
                   session=key, ranked={'series': 'junior', 'special': False, 'stages': 3})

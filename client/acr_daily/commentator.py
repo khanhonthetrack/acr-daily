@@ -256,6 +256,10 @@ ON_CAR_WORD = re.compile(r"\b(that car|this car|the car|those tyres|these tyres|
                          r"calmer driving|they|they're|they've|their|them|he|she|his|her|look at|look how|watch|"
                          r"watching|slide|this is|not today|that's the most|that line|that one)\b", re.I)
 DUST_WORD = re.compile(r'\bdust', re.I)   # (English: not on snow or tarmac)
+# a line about the dailies (not the show's own name, "ACR Daily TV"): never on RANKED TV (the user, 1 Dec 2026: "the
+# commentators still mention DAILY even though it's a ranked"; 171 English lines, 10 chats)
+DAILY_WORD = re.compile(r"(?<!ACR )\bdail(?:y|ies)\b|\bquotidien|\bgiornalier|デイリー|\btägliche|\bdiari[ao]s?\b|"
+                        r"每日|\bcodzienn|\bnapi\b", re.I)
 TREND_AFTER_SPLIT_S = 15.0       # no "losing time" / "gaining" this soon after a split's call (the TV test, 1 Dec 2026)
 WELCOME_AGAIN_S = 600.0          # welcomed this recently: a new WATCH (TV's move to the other daily) isn't again
 TIME_SAID_P = 0.55               # a finish, a split: the time or the gap said after the call, this often
@@ -265,6 +269,8 @@ GAP_LEADER_P, GAP_LEADER_GAP_S = 0.15, 30.0
 GAP_EVENTS = ('gap_leader', 'gap_leader_up', 'colour_gap_leader', 'split_time_up', 'split_time_down',
               'colour_split_up', 'colour_split_down')
 _welcomed_at = -1e9
+_tv_seen_at = -1e9                   # TV last looked at (Booth.look): a new watch this soon after is TV moving on
+TV_GAP_S = 120.0                     # (a stage loads in ~30 s; TV left and started again later: welcomed again)
 
 
 def opts(s):
@@ -1234,6 +1240,8 @@ class Booth:
             if item['event'] != 'scene' and any(k in surf for k in ('snow', 'ice', 'tarmac', 'asphalt')):
                 # ("Look at the dust hanging in the air behind them!" on Sweden's snow: the TV test, 1 Dec 2026)
                 lines = [x for x in lines if not DUST_WORD.search(x.get('t') or '')] or lines
+            if getattr(self, 'ranked_on', False):         # (RANKED TV: nothing about the dailies, nor a fallback to it)
+                lines = [x for x in lines if not DAILY_WORD.search(x.get('t') or '')]
             if item['event'] in ON_CAR_EVENTS and not getattr(self, 'car_on', True):
                 # (no car driving on screen: not "the car is moving around a lot", "help at this point")
                 lines = [x for x in lines if not ON_CAR_WORD.search(x.get('t') or '')] or lines
@@ -1394,14 +1402,20 @@ class Booth:
         self.surface = str((view.get('ch') or {}).get('surface') or '').lower()
         c = self.spotter.cars.get(self.spotter.fol_id) or {}
         rk = view.get('ranked') or {}
+        self.ranked_on = bool(rk)
         self.vals = {'CLOCK': (t.tm_hour, t.tm_min), 'TIME': (view.get('leader') or {}).get('ms'),
                      'GAP': (c.get('last_split') or {}).get('gap'),
                      'COUNT': rk.get('entrants') or None, 'STAGE': rk.get('stage') or None}   # (RANKED TV's)
+        global _tv_seen_at
+        tv_went_on = bool(view.get('tv')) and time.monotonic() - _tv_seen_at < TV_GAP_S
+        if view.get('tv'):
+            _tv_seen_at = time.monotonic()
         if not self.welcomed:
             self.welcomed = True
             global _welcomed_at
-            # (welcomed once: TV going to the other daily, or another WATCH soon after, is not welcomed again)
-            if time.monotonic() - _welcomed_at > WELCOME_AGAIN_S:
+            # (welcomed once: TV going to the other daily, or another WATCH soon after, is not welcomed again; nor TV's
+            # own move to another stage however long it has been on: "Hello and welcome!" again on SS3, 1 Dec 2026)
+            if time.monotonic() - _welcomed_at > WELCOME_AGAIN_S and not tv_went_on:
                 _welcomed_at = time.monotonic()
                 ev = 'welcome_tv' if view.get('tv') and self.bank is not None and self.bank.has('welcome_tv') \
                     else 'welcome'
@@ -1606,12 +1620,17 @@ class Booth:
         st = rk.get('stage')
         if st and st != getattr(self, '_rk_stage', None):
             first = getattr(self, '_rk_stage', None) is None
+            if first:                              # (the first one: the welcome says where we are)
+                self._rk_stage = st
+                return False
+            if not (view.get('car') or view.get('studio')):
+                return False                       # (the next stage still loading: called once it's on screen; the
+                #                                    call made at NEXT STAGE was lost in the loading, in game 1 Dec 2026)
             self._rk_stage = st
-            if not first:                          # (not the first one: the welcome says where we are)
-                last = rk.get('stages') and st >= rk['stages']
-                ev = 'ranked_final_stage' if last and self.bank.has('ranked_final_stage') else 'ranked_stage'
-                self.push(ev, now, prio=6, exp=15.0, vals={'STAGE': st})
-                return True
+            last = rk.get('stages') and st >= rk['stages']
+            ev = 'ranked_final_stage' if last and self.bank.has('ranked_final_stage') else 'ranked_stage'
+            self.push(ev, now, prio=6, exp=40.0, vals={'STAGE': st})
+            return True
         return False
 
     def _keep_cut(self, now):
@@ -1838,7 +1857,8 @@ class Booth:
         fit = [s for s in self.bank.scenes.values() if s['when'] in ctx and s['lines'] and
                (not s.get('after') or self.heard_scene(s['after'])) and
                all(slots_of(x) <= known for x in s['lines']) and      # (a chat saying a time: only with it known)
-               not (self.replay and any(LIVE_WORD.search(x.get('t') or '') for x in s['lines']))]
+               not (self.replay and any(LIVE_WORD.search(x.get('t') or '') for x in s['lines'])) and
+               not (getattr(self, 'ranked_on', False) and any(DAILY_WORD.search(x.get('t') or '') for x in s['lines']))]
         if not fit:
             return False
         own = [s for s in fit if s['when'] != 'any']     # (one made for this moment, more often than not)

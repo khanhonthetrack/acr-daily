@@ -69,6 +69,32 @@ class RankedTv(unittest.TestCase):
         return {'event': {'stages': [{}] * n}, 'standings': standings, 'queues': queues or [[], [], []],
                 'phase': 'running', 'now': 0}
 
+    def test_the_stages_routes_fetched_before_watching(self):
+        from unittest import mock
+        from acr_daily import ig_watch
+        key = ('sixties', 1)
+        got = []
+        a = SimpleNamespace(root=None, lr_data={key: {'event': {'stages': [{'track': 'A'}, {'track': 'B'}, {'track': 'C'}],
+                                                                 'id': 9, 'cars': [{'id': 'X', 'name': 'X'}]}}},
+                            api=SimpleNamespace(route=lambda t: got.append(t) or [[0, 0], [1, 1]]))
+        ig = SimpleNamespace(app=a)
+        again = []
+
+        class Now:                                                          # (the thread run at once)
+            def __init__(self, target, **k):
+                self.t = target
+
+            def start(self):
+                self.t()
+        with mock.patch('threading.Thread', Now), \
+                mock.patch.object(ig_watch, '_c', lambda: SimpleNamespace(ui=lambda w, fn: fn())), \
+                mock.patch.object(ig_watch, 'start_ranked', lambda ig, k, no, routes_ready=False: again.append(no)):
+            self.assertTrue(ig_watch._fetch_routes(ig, key, 2))
+        self.assertEqual((got, again), (['B', 'C'], [2]))                  # (from the watched stage on)
+        self.assertFalse(ig_watch._fetch_routes(ig, key, 2))               # (here now)
+        x = ig_watch._ranked_x(a, key, 2)
+        self.assertEqual(x['stage']['route'], [[0, 0], [1, 1]])
+
     def test_over_when_everyone_has_a_time_or_is_out(self):
         self.assertFalse(ig_rtv.over(self.view([{'status': 'running', 'done': 2}, {'status': 'finished', 'done': 3}])))
         self.assertTrue(ig_rtv.over(self.view([{'status': 'dnf', 'done': 1}, {'status': 'finished', 'done': 3}])))
@@ -97,10 +123,12 @@ class RankedTv(unittest.TestCase):
         b = self.booth(['ranked_stage', 'ranked_final_stage', 'ranked_over', 'colour_ranked_over', 'ranked_winner',
                         'ranked_thanks'])
         rk = {'key': ('junior', 1), 'stage': 1, 'stages': 3, 'over': False, 'leader': None}
-        self.assertFalse(b._ranked({'ranked': rk}, 0.0))                 # (the first stage: the welcome says it)
-        self.assertTrue(b._ranked({'ranked': dict(rk, stage=2)}, 1.0))
+        car = {'id': 7}
+        self.assertFalse(b._ranked({'ranked': rk, 'car': car}, 0.0))     # (the first stage: the welcome says it)
+        self.assertFalse(b._ranked({'ranked': dict(rk, stage=2)}, 0.5))  # (still loading: not yet)
+        self.assertTrue(b._ranked({'ranked': dict(rk, stage=2), 'car': car}, 1.0))
         self.assertEqual((b.pending[-1]['event'], b.pending[-1]['vals']), ('ranked_stage', {'STAGE': 2}))
-        self.assertTrue(b._ranked({'ranked': dict(rk, stage=3)}, 2.0))
+        self.assertTrue(b._ranked({'ranked': dict(rk, stage=3), 'studio': 'entry'}, 2.0))
         self.assertEqual(b.pending[-1]['event'], 'ranked_final_stage')
         b.pending = []
         self.assertTrue(b._ranked({'ranked': dict(rk, stage=3, over=True)}, 3.0))
@@ -110,6 +138,37 @@ class RankedTv(unittest.TestCase):
         self.assertFalse(b._ranked({'ranked': dict(rk, stage=3, over=True)}, 4.0))   # (once)
         self.assertFalse(b._ranked({'ranked': dict(rk, key=('junior', 2), stage=1, over=False)}, 5.0))
         self.assertFalse(b._concluded)                                    # (another session: from its start)
+
+    def test_no_word_of_the_dailies_on_ranked(self):
+        b = self.booth([])
+        b.bank.by_event['tv_move'] = [
+            {'id': 'd', 'e': 'tv_move', 'v': 'lead', 't': "Let's head over to the other daily.", 'f': 'd.mp3', 'ms': 900},
+            {'id': 's', 'e': 'tv_move', 'v': 'lead', 't': 'Time to switch stages!', 'f': 's.mp3', 'ms': 900}]
+        b.bank.by_event['welcome'] = [
+            {'id': 'w', 'e': 'welcome', 'v': 'lead', 't': "Welcome to today's daily.", 'f': 'w.mp3', 'ms': 900}]
+        b.bank.scenes = {'sd': {'id': 'sd', 'when': 'any', 'lines': [
+            {'id': 'a', 'v': 'lead', 't': 'Predict the winner.', 'f': 'a.mp3', 'sc': 'sd'},
+            {'id': 'b', 'v': 'colour', 't': "Of today's daily?", 'f': 'b.mp3', 'sc': 'sd'}]}}
+        b.player = SimpleNamespace(play=lambda path, volume: None, stop=lambda: None, busy=False)
+        b.ranked_on = True
+        said = []
+        b.history = None
+        for _k in range(20):
+            if b._say({'event': 'tv_move', 'prio': 5, 'at': 0.0}, 0.0, 1.0):
+                said.append(b.now_line['line']['t'])
+            b.now_line = None
+        self.assertEqual(set(said), {'Time to switch stages!'})
+        self.assertFalse(b._say({'event': 'welcome', 'prio': 5, 'at': 0.0}, 0.0, 1.0))   # (none left: nothing)
+        b.last_scene, b.rnd = -1e9, SimpleNamespace(random=lambda: 0.0, choice=random.choice, uniform=random.uniform,
+                                                    shuffle=random.shuffle)
+        b.when = lambda view, now: {'any'}
+        view = {'car': {'id': 7}, 'ranked': {'key': 1}}
+        self.assertFalse(b._chat(view, 1000.0))                           # (its only chat speaks of the daily)
+        b.ranked_on = False
+        self.assertTrue(b._chat(view, 1000.0))
+        self.assertTrue(b._say({'event': 'welcome', 'prio': 5, 'at': 0.0}, 0.0, 1.0))      # (a daily's TV: said)
+        self.assertIn('ACR Daily TV', 'Welcome to ACR Daily TV!' if cm.DAILY_WORD.search('Welcome to ACR Daily TV!')
+                      is None else '')                                       # (the show's own name isn't "a daily")
 
 
 if __name__ == '__main__':

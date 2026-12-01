@@ -252,7 +252,7 @@ class Speaking(unittest.TestCase):
         self.b = cm.Booth(bank_of(ALL), self.player, self.hist, clock=lambda: self.t[0], rnd=random.Random(5))
         self.b.today = lambda: PLAIN_DAY
         self.b.reset(('daily', 1, 0))
-        cm._welcomed_at = -1e9
+        cm._welcomed_at = cm._tv_seen_at = -1e9
 
     def play_out(self):
         """The line on now heard to its end."""
@@ -505,7 +505,7 @@ class Together(unittest.TestCase):
         self.b = cm.Booth(self.bank, self.player, None, clock=lambda: self.t[0], rnd=random.Random(5))
         self.b.today = lambda: PLAIN_DAY
         self.b.reset(('daily', 1, 0))
-        cm._welcomed_at = -1e9
+        cm._welcomed_at = cm._tv_seen_at = -1e9
 
     def zero(self):
         self.b.rnd = SimpleNamespace(random=lambda: 0.0, choice=lambda xs: xs[0], uniform=lambda a, b: a,

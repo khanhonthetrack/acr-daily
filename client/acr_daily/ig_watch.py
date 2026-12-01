@@ -1551,7 +1551,11 @@ def _ranked_x(a, key, no):
     sid = next((x.get('steamId') for x in (qs[no - 1] if no - 1 < len(qs) else []) if x.get('state') == 'driving'),
                None)
     name = a._lr_series_name(key[0]) if hasattr(a, '_lr_series_name') else key[0]
-    return {'eventId': v.get('eventId') or ev.get('id'), 'kind': 'live', 'stageNo': no, 'stage': stages[no - 1],
+    st = stages[no - 1]
+    route = (getattr(a, '_route_cache', None) or {}).get(st.get('track')) if isinstance(st, dict) else None
+    if route and not st.get('route'):
+        st = dict(st, route=route)       # (the session's view has none: fetched by start_ranked, the car on its road)
+    return {'eventId': v.get('eventId') or ev.get('id'), 'kind': 'live', 'stageNo': no, 'stage': st,
             'cars': ev.get('cars') or [], 'car': ev.get('car'), 'event': '%s · %s' % (name, v.get('rally') or ''),
             'league': name, 'steamId': sid, 'session': key}
 
@@ -1566,11 +1570,42 @@ def _ranked_held(a, key, no):
     return held
 
 
-def start_ranked(ig, key, no):
+def _fetch_routes(ig, key, no):
+    """The routes of a ranked session's stages from `no` on, not fetched yet (its view has none; without one WATCH
+    can't tell where the car is: no stage clock, no splits, no finish call, ranked TV 1 Dec 2026), fetched in a thread,
+    then start_ranked again. -> True when that is under way."""
+    a = ig.app
+    cache = a.__dict__.setdefault('_route_cache', {})
+    stages = (((getattr(a, 'lr_data', None) or {}).get(key) or {}).get('event') or {}).get('stages') or []
+    need = [s['track'] for s in stages[no - 1:] if isinstance(s, dict) and s.get('track') and s['track'] not in cache]
+    api = getattr(a, 'api', None)
+    if not need or api is None:
+        return False
+
+    def go():
+        for track in need:
+            try:
+                cache[track] = api.route(track)
+            except Exception:
+                cache[track] = None              # (none: watched without it, as before)
+        _c().ui(a.root, lambda: start_ranked(ig, key, no, routes_ready=True))
+    import threading
+    threading.Thread(target=go, daemon=True, name='ranked-routes').start()
+    return True
+
+
+def _c():
+    from . import app
+    return app
+
+
+def start_ranked(ig, key, no, routes_ready=False):
     """RANKED TV's WATCH (ig_rtv.py): session `key`'s stages from no on set up as one rally (NEXT STAGE moves on: drive.lua
     next_stage), WATCH on stage no as TV (the director, AUTO cameras, the studio's pages, the booth)."""
     a = ig.app
     from . import ingamedrive, saveslot
+    if not routes_ready and _fetch_routes(ig, key, no):
+        return                            # (its stages' routes on their way: this again once they're here)
     held = _ranked_held(a, key, no)
     if held is None:
         ig.say(_('WATCH'), [_("This stage can't be watched from here.")])
