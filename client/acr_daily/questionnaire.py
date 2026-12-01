@@ -381,7 +381,8 @@ def _interview(app, z, q, kit):
     if z['tab'] == 'voice':
         rec = m is not None and m.state == 'recording'
         if rec:
-            left = int(max(0, 30 - m.elapsed()))
+            from .radio import MAX_S
+            left = int(max(0, MAX_S - m.elapsed()))
             status = txt(_('Recording… %d s left') % left, 18, 'bold', 'FF453A')
         elif z.get('voice'):
             status = txt(_('Your message: %d s') % max(1, round(z['voice']['ms'] / 1000.0)), 18, 'bold', c['WHITE'])
@@ -395,7 +396,7 @@ def _interview(app, z, q, kit):
                        quiet('quiz:redo', _('DELETE')) if z.get('voice') and not rec else None, va='c')
         # (a line, no more: the user, 1 Dec 2026, "For voice, don't put too much text, just record your impressions
         # for TV"; how messages are played and deleted: docs/voice-messages.md)
-        body = col(txt(_('Record your impressions for TV. 30 seconds at most.'),
+        body = col(txt(_('Record your impressions for TV. 20 seconds at most.'),
                        16, 'semi', c['WHITE'], wrap=True, pad=[0, 0, 0, 10]),
                    row(controls, sp(16), status, va='c'))
     elif z['tab'] == 'text' and stage:

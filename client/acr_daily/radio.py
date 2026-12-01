@@ -18,7 +18,7 @@ import threading
 import time
 import wave
 
-MAX_S = 30.0
+MAX_S = 20.0                  # (20 s at most: the user, 1 Dec 2026; 30 before)
 RATE = 8000
 
 

@@ -2672,7 +2672,7 @@ export default {
  "Country": "国",
  "needs {0}": "{0} 必要",
  "that daily is over: voice messages are deleted when it ends": "そのデイリーは終了しました: ボイスメッセージは終了時に削除されます",
- "a voice message is 30 seconds at most": "ボイスメッセージは最大30秒です",
+ "a voice message is 20 seconds at most": "ボイスメッセージは最大20秒です",
  "a voice message is a mono 16-bit WAV": "ボイスメッセージはモノラル 16 ビットの WAV です",
  "that recording is empty": "その録音は空です",
  "a daily: on=YYYY-MM-DD/slot": "デイリー: on=YYYY-MM-DD/slot",

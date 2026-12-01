@@ -827,10 +827,8 @@ def radio_facts(a, w, line):
         pass
     d = (getattr(a, 'dailies', None) or {}).get(slot) or {}
     ch = d.get('ch') or {}
-    if slot is not None:
-        from .ingamekit import stage_name
-        name = stage_name(ch, short=True).upper() if ch.get('id') == on else ''
-        out['daily'] = (_('DAILY %d') % slot) + ((' · ' + name) if name else '')
+    if slot is not None:                            # (the daily alone, no stage name: the user, 1 Dec 2026)
+        out['daily'] = _('DAILY %d') % slot
     entries = list(((d.get('board') or {}).get('entries') or [])) if ch.get('id') == on else []
     held = w.held() if hasattr(w, 'held') else {}
     if (w.ch() or {}).get('id') == on:

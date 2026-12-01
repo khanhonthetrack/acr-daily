@@ -2702,7 +2702,7 @@ export default {
  "Country": "Paese",
  "needs {0}": "servono {0}",
  "that daily is over: voice messages are deleted when it ends": "quella prova del giorno è finita: i messaggi vocali vengono cancellati alla chiusura",
- "a voice message is 30 seconds at most": "un messaggio vocale dura al massimo 30 secondi",
+ "a voice message is 20 seconds at most": "un messaggio vocale dura al massimo 20 secondi",
  "a voice message is a mono 16-bit WAV": "un messaggio vocale è un WAV mono a 16 bit",
  "that recording is empty": "quella registrazione è vuota",
  "a daily: on=YYYY-MM-DD/slot": "una prova del giorno: on=YYYY-MM-DD/slot",

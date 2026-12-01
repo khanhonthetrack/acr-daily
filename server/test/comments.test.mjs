@@ -248,7 +248,7 @@ function wav(ms, rate = 8000) {
   return b.toString('base64');
 }
 
-test('the post-race interview\'s voice message: who drove it only, 30 s at most, on TV with the answers, hidden with its comment', async () => {
+test('the post-race interview\'s voice message: who drove it only, 20 s at most, on TV with the answers, hidden with its comment', async () => {
   const { env, db } = world();
   dailyRun(db, ANN, 'finished', 200000);
   const on = `${today()}/1`;
@@ -257,6 +257,7 @@ test('the post-race interview\'s voice message: who drove it only, 30 s at most,
   assert.deepEqual(r.body.voice, { on, ms: 12000 });
   assert.equal((await call(env, 'POST', '/api/comments/voice', CAL, { on, wav: wav(5000) })).status, 409);   // not driven
   assert.equal((await call(env, 'POST', '/api/comments/voice', ANN, { on, wav: wav(32000) })).status, 413);
+  assert.equal((await call(env, 'POST', '/api/comments/voice', ANN, { on, wav: wav(22000) })).status, 413);   // (20 s at most)
   assert.equal((await call(env, 'POST', '/api/comments/voice', ANN, { on, wav: wav(200) })).status, 400);
   assert.equal((await call(env, 'POST', '/api/comments/voice', ANN, { on, wav: 'bm90IGEgd2F2' })).status, 400);
   // TV: the answer with it (a voice alone counts as one), its file to play

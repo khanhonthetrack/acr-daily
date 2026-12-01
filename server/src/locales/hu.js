@@ -2672,7 +2672,7 @@ export default {
  "Country": "Ország",
  "needs {0}": "kell: {0}",
  "that daily is over: voice messages are deleted when it ends": "ez a napi szakasz véget ért: a hangüzenetek a végén törlődnek",
- "a voice message is 30 seconds at most": "egy hangüzenet legfeljebb 30 másodperces",
+ "a voice message is 20 seconds at most": "egy hangüzenet legfeljebb 20 másodperces",
  "a voice message is a mono 16-bit WAV": "a hangüzenet mono, 16 bites WAV",
  "that recording is empty": "ez a felvétel üres",
  "a daily: on=YYYY-MM-DD/slot": "napi szakasz: on=YYYY-MM-DD/slot",

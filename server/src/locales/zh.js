@@ -2672,7 +2672,7 @@ export default {
  "Country": "国家",
  "needs {0}": "需要 {0}",
  "that daily is over: voice messages are deleted when it ends": "该每日赛段已结束：语音留言会在结束时删除",
- "a voice message is 30 seconds at most": "语音留言最长 30 秒",
+ "a voice message is 20 seconds at most": "语音留言最长 20 秒",
  "a voice message is a mono 16-bit WAV": "语音留言须为单声道 16 位 WAV",
  "that recording is empty": "这段录音是空的",
  "a daily: on=YYYY-MM-DD/slot": "每日赛段：on=YYYY-MM-DD/slot",

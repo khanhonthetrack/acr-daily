@@ -2702,7 +2702,7 @@ export default {
  "Country": "País",
  "needs {0}": "necesita {0}",
  "that daily is over: voice messages are deleted when it ends": "ese tramo del día terminó: los mensajes de voz se borran cuando acaba",
- "a voice message is 30 seconds at most": "un mensaje de voz dura 30 segundos como máximo",
+ "a voice message is 20 seconds at most": "un mensaje de voz dura 20 segundos como máximo",
  "a voice message is a mono 16-bit WAV": "un mensaje de voz es un WAV mono de 16 bits",
  "that recording is empty": "esa grabación está vacía",
  "a daily: on=YYYY-MM-DD/slot": "un tramo del día: on=YYYY-MM-DD/slot",

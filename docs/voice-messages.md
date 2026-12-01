@@ -6,7 +6,7 @@ says what happens to the voice message. The app's voice tab only says "Record yo
 ## Recording
 
 - The microphone is the one picked in SETTINGS › Microphone (the same one CODRIVER uses), at its volume.
-- 30 seconds at most. LISTEN AS TEAM RADIO plays it back the way TV will. DELETE throws it away.
+- 20 seconds at most. LISTEN AS TEAM RADIO plays it back the way TV will. DELETE throws it away.
 - It is kept on your PC (`%APPDATA%\ACR Daily\interview`) until it is sent, and nothing leaves your PC before you press
   SEND.
 

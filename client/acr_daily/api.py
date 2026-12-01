@@ -712,7 +712,7 @@ class Api:
         return self._req('POST', '/api/comments', body, auth=True)
 
     def comment_voice(self, on, wav_bytes):
-        """The post-race interview's voice message on a run (a mono 16-bit WAV, 30 s at most: radio.py records it):
+        """The post-race interview's voice message on a run (a mono 16-bit WAV, 20 s at most: radio.py records it):
         {voice: {on, ms}}. Sent again: the new one in its place."""
         import base64
         return self._req('POST', '/api/comments/voice', {'on': on, 'wav': base64.b64encode(wav_bytes).decode('ascii')},

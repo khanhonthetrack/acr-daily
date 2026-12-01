@@ -914,7 +914,7 @@ def _studio(w, entries, now, why=None):
     page = pages[k]
     w._studio_now = (page, an['secs'][turn % len(an['secs'])] if page == 'lines' else None)
     ch = w.ch() or {}
-    names = {'top': _('CLASSIFICATION'), 'lines': _('KEY STRETCH'), 'sectors': _('SECTORS'), 'stage': _('THE STAGE'),
+    names = {'top': _('CLASSIFICATION'), 'lines': _('KEY MOMENTS'), 'sectors': _('SECTORS'), 'stage': _('THE STAGE'),
              'entry': _('ENTRY LIST'), 'session': _('STANDINGS')}
     tabs = row(*[box(txt(names[p], 14, 'bold', WHITE if p == page else SOFT,
                          sp=140), bg=RED if p == page else NAVY2, a=1.0 if p == page else NA, p=[16, 6, 16, 6],

@@ -14,7 +14,7 @@
 //
 //   POST /api/comments {on, text}        -> {comment: {on, text, updated} | null}
 //   GET  /api/comments/mine?on=a,b       -> {comments: {<on>: text}}: mine on these (the app's box starts from it)
-//   POST /api/comments/voice {on, wav}   the post-race interview's voice message (base64 WAV, 30 s at most; 0060)
+//   POST /api/comments/voice {on, wav}   the post-race interview's voice message (base64 WAV, 20 s at most; 0060)
 //   GET  /api/comments/voice/:id         -> audio/wav: one, for TV's team radio (its comment hidden: not found)
 // A voice message is DELETED as soon as its daily is over (midnight UTC: refused and not served from then, removed by
 // the cron within 5 minutes: voiceCleanup); a time trial stage's when its week is over; any other after three days.
@@ -32,9 +32,9 @@ import { badWord } from './wordfilter.js';
 import { QUESTIONS } from './questions.js';
 
 export const COMMENT = { maxLen: 200, eventDays: 7, mine: 20, adminDays: 7, adminList: 200, liveMs: 6 * 3600000, liveList: 40 };
-// The post-race interview's voice message (0060): a WAV, mono 16-bit, 8 to 22.05 kHz, 30 s at most (a little over
-// allowed: the app stops at 30), kept three days
-export const COMMENT_VOICE = { maxMs: 31000, maxBytes: 1_400_000, keepMs: 3 * 86400000 };
+// The post-race interview's voice message (0060): a WAV, mono 16-bit, 8 to 22.05 kHz, 20 s at most (a little over
+// allowed: the app stops at 20; the user, 1 Dec 2026, 30 before), kept three days
+export const COMMENT_VOICE = { maxMs: 21000, maxBytes: 1_000_000, keepMs: 3 * 86400000 };
 
 /** A WAV's facts from its header: {rate, ms} for mono 16-bit PCM at 8..22.05 kHz, else null. */
 export function wavInfo(bytes) {
@@ -293,10 +293,10 @@ export async function commentsApi(req, env, path, url, me, sameOrigin, now, { js
     if (!t) return err('nothing to comment on: a daily, a time trial stage or a league stage');
     if (!voiceLive(t, now)) return err('that daily is over: voice messages are deleted when it ends', 409);
     const bytes = b64bytes(b.wav);
-    if (!bytes || bytes.length > COMMENT_VOICE.maxBytes) return err('a voice message is 30 seconds at most', 413);
+    if (!bytes || bytes.length > COMMENT_VOICE.maxBytes) return err('a voice message is 20 seconds at most', 413);
     const info = wavInfo(bytes);
     if (!info) return err('a voice message is a mono 16-bit WAV');
-    if (info.ms > COMMENT_VOICE.maxMs) return err('a voice message is 30 seconds at most', 413);
+    if (info.ms > COMMENT_VOICE.maxMs) return err('a voice message is 20 seconds at most', 413);
     if (info.ms < 500) return err('that recording is empty');
     const ok = await mayComment(env, t, me.steam_id, now);
     if (ok.error) return err(ok.error, ok.status);
