@@ -272,6 +272,20 @@ test('the notes page: token, content, escaping, expiry', async () => {
   const first = api.data.notes[0];
   assert.ok(pg.body.includes(String(first.text).toUpperCase().replace(/&/g, '&amp;').replace(/</g, '&lt;')));
   for (const s of [...pg.body.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1])) assert.doesNotThrow(() => new Function(s));
+  // in the app's language (its QR: ?lang=xx): the notes in that language's co-driver words, the buttons too
+  const { noteText } = await import('../src/copilot.js');
+  for (const code of ['fr', 'de', 'ja', 'pl']) {
+    const p = await casualPage(w.env, token, T0, code);
+    assert.equal(p.status, 200);
+    const want = noteText(first.k, code);
+    assert.ok(want && want !== first.text, `${code}: the first note has its own words`);
+    assert.ok(p.body.includes(want.toUpperCase().replace(/&/g, '&amp;').replace(/'/g, '&#39;')), `${code}: ${want}`);
+    assert.ok(!p.body.includes('>Next<'), `${code}: the buttons in ${code}`);
+    assert.match(p.body, new RegExp(`<option value="${code}" selected>`));
+    for (const s of [...p.body.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1])) assert.doesNotThrow(() => new Function(s));
+  }
+  assert.match((await casualPage(w.env, token, T0, 'de')).body, /<html lang="de"/);
+  assert.match((await casualPage(w.env, 'aaaaaaaaaaaa', T0, 'fr')).body, /ne sont plus disponibles/);
   // markup in a name never gets through
   const xss = await import('../src/casualpage.js');
   const hostile = xss.notesPage('abcdefghijkl', { stage: { menuName: '<img src=x onerror=alert(1)>' }, car: { name: '"><script>x</script>' },

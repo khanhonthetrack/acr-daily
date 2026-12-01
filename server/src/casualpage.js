@@ -2,6 +2,11 @@
 // dark, big text: the lobby's stage's notes in a list, NEXT / BACK buttons, a tap on a note sets the current one, the place
 // kept in localStorage. No login: the link (token) is the key. The script is a plain string (wrangler bundles with
 // keepNames: a function stringified from server code would carry a helper that is not there in the browser).
+// Its language (ZZT_eremo33, 29 Nov 2026: "in english only, not matching the user ACR configuration"): the app's QR adds
+// ?lang=<the app's language>; else the cookie / the phone's own (src/i18n.js pickLang). Made inside inLang(): the notes
+// from their tokens in that language's co-driver words (copilot.js noteText), the buttons and words by t().
+import { LANGS, PICK_JS, lang, langTag, t } from './i18n.js';
+import { noteText } from './copilot.js';
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -19,7 +24,7 @@ header .t span{display:block;color:var(--fg2);font-size:15px;white-space:nowrap;
 ol{list-style:none;margin:0;padding:34vh 0 42vh}
 li.n{display:flex;align-items:baseline;gap:14px;padding:16px;border-bottom:1px solid var(--line);cursor:pointer;opacity:.55}
 li.n .num{width:2.2em;color:var(--fg2);font-size:20px;text-align:right}
-li.n .tx{flex:1;font-size:34px;font-weight:700;line-height:1.1;letter-spacing:.02em;text-transform:uppercase}
+li.n .tx{flex:1;min-width:0;overflow-wrap:anywhere;hyphens:auto;font-size:34px;font-weight:700;line-height:1.1;letter-spacing:.02em;text-transform:uppercase}
 li.n .d{color:var(--fg2);font-size:20px;white-space:nowrap}
 li.n.past{opacity:.3}
 li.n.cur{opacity:1;background:#FF9F0A;color:#0b0b0d}
@@ -27,10 +32,16 @@ li.n.cur .num,li.n.cur .d{color:#0b0b0d}
 li.n.cur .tx{font-size:44px}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));
   background:var(--bg2);border-top:1px solid var(--line)}
-nav button{flex:1;min-height:64px;border:0;border-radius:6px;background:#26262e;color:var(--fg);font:800 26px 'Barlow Condensed',Arial,sans-serif;
-  letter-spacing:.08em;cursor:pointer}
-nav button.next{flex:2;background:var(--acc)}
-nav button.jump{flex:0 0 72px;font-size:18px}
+/* (the buttons' words in every language: 'Indietro', 'Aktuális'... sized by their words, smaller on a narrow phone) */
+nav button{flex:1 1 auto;min-width:0;min-height:64px;border:0;border-radius:6px;background:#26262e;color:var(--fg);
+  font:800 clamp(16px,5vw,26px) 'Barlow Condensed','Arial Narrow',Arial,sans-serif;letter-spacing:.03em;text-transform:uppercase;cursor:pointer;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 8px}
+header .lp{position:relative;flex:0 0 auto;color:var(--fg2);font:600 15px 'Barlow Condensed',Arial,sans-serif;letter-spacing:.08em;
+  text-transform:uppercase;padding:6px 4px}
+header .lp select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
+header .lp select option{background:#15151a;color:#f4f4f6}
+nav button.next{flex:2 1 auto;background:var(--acc)}
+nav button.jump{min-width:72px;font-size:clamp(14px,4.2vw,18px)}
 nav button:active{filter:brightness(1.25)}
 .gone{max-width:420px;margin:18vh auto;padding:0 24px;text-align:center}
 .gone b{display:block;color:var(--fg);letter-spacing:.12em;font-size:18px;margin-bottom:12px}
@@ -73,30 +84,37 @@ const SCRIPT = `
 })();
 `;
 
-const head = (title) => `<!doctype html><html lang="en"><head><meta charset="utf-8">
+const head = (title) => `<!doctype html><html lang="${langTag()}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0b0b0d">
 <title>${esc(title)}</title><style>${CSS}</style></head>`;
 
-/** The notes page for a lobby's stage. info: {stage: {stageName, menuName, rally}, car: {name}, notes: [{n, at, text}]}. */
+/** The languages, for a co-driver who reads another than the driver's app (a link shared on Discord): the code shown, the
+ *  languages by name when opened (a cookie, then the page again without ?lang=: src/i18n.js PICK_JS). */
+const picker = () => `<label class="lp" title="Language"><span aria-hidden="true">${esc(lang())}</span><select aria-label="Language" onchange="${PICK_JS}">${
+  LANGS.map(([c, n]) => `<option value="${c}"${c === lang() ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>`;
+
+/** The notes page for a lobby's stage, in the language being made (inLang). info: {stage: {stageName, menuName, rally},
+ *  car: {name}, notes: [{n, at, text, k (the game's tokens)}]}. */
 export function notesPage(token, info) {
   const notes = info.notes || [];
   const name = info.stage.menuName || info.stage.stageName || info.stage.track || '';
-  const sub = [info.stage.rally, info.car && info.car.name].filter(Boolean).join(' · ');
+  const sub = [info.stage.rally && t(info.stage.rally), info.car && info.car.name].filter(Boolean).join(' · ');
   const rows = notes.map((x, i) => {
     const next = notes[i + 1];
     const d = next ? Math.max(0, Math.round(next.at - x.at)) : null;
-    return `<li class="n"><span class="num">${esc(x.n)}</span><span class="tx">${esc(String(x.text).toUpperCase())}</span>` +
+    const text = (typeof x.k === 'string' && noteText(x.k, lang())) || x.text;
+    return `<li class="n"><span class="num">${esc(x.n)}</span><span class="tx">${esc(String(text).toUpperCase())}</span>` +
       `<span class="d">${d == null ? '' : esc(d) + ' m'}</span></li>`;
   }).join('');
-  return `${head(name + ' pacenotes')}<body data-t="${esc(token)}">
-<header><span class="mark">ACR DAILY</span><div class="t"><b>${esc(name)}</b><span>${esc(sub)}</span></div></header>
+  return `${head(t('{0} pacenotes', name))}<body data-t="${esc(token)}">
+<header><span class="mark">ACR DAILY</span><div class="t"><b>${esc(name)}</b><span>${esc(sub)}</span></div>${picker()}</header>
 <ol>${rows}</ol>
-<nav><button id="back" type="button">BACK</button><button id="jump" type="button">JUMP</button><button id="next" class="next" type="button">NEXT</button></nav>
+<nav><button id="back" type="button">${esc(t('Back'))}</button><button id="jump" type="button">${esc(t('Jump'))}</button><button id="next" class="next" type="button">${esc(t('Next'))}</button></nav>
 <script>${SCRIPT}</script></body></html>`;
 }
 
 /** The friendly page for a token that is unknown or past its time. */
 export function notesGonePage() {
-  return `${head('Pacenotes')}<body><div class="gone"><b>ACR DAILY</b><p>These pacenotes are no longer available. Ask the driver for a new lobby link.</p></div></body></html>`;
+  return `${head(t('Pacenotes'))}<body><div class="gone"><b>ACR DAILY</b><p>${esc(t('These pacenotes are no longer available. Ask the driver for a new lobby link.'))}</p></div></body></html>`;
 }

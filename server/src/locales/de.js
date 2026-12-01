@@ -2643,5 +2643,10 @@ export default {
  "Pages in the game update in place instead of flashing, and many texts are shorter.": "Die Seiten im Spiel aktualisieren sich, statt zu flackern, und viele Texte sind kürzer.",
  "RANKED: click the chat to write, now in Japanese too. The WATCH broadcast fits 16:9 screens, and the WAIT board moves aside while you watch.": "RANKED: Klick in den Chat, um zu schreiben, jetzt auch auf Japanisch. Die WATCH-Übertragung passt auf 16:9 und die WAIT-Tafel rückt beim Zuschauen zur Seite.",
  "Rally and championship organizers can turn on live splits, and post the opening and final standings to their own Discord channel.": "Veranstalter von Rallyes und Meisterschaften können Live-Splits einschalten und Start und Endstand in ihren eigenen Discord-Kanal posten.",
- "DRIVE no longer stops with \"unexpected day in the Rally Weekend calendar\" when your own Rally Weekend in the game skips a day.": "DRIVE stoppt nicht mehr mit \"unexpected day in the Rally Weekend calendar\", wenn dein eigenes Rally Weekend im Spiel einen Tag überspringt."
+ "DRIVE no longer stops with \"unexpected day in the Rally Weekend calendar\" when your own Rally Weekend in the game skips a day.": "DRIVE stoppt nicht mehr mit \"unexpected day in the Rally Weekend calendar\", wenn dein eigenes Rally Weekend im Spiel einen Tag überspringt.",
+ "Next": "Weiter",
+ "Jump": "Aktuell",
+ "{0} pacenotes": "{0} – Aufschrieb",
+ "Pacenotes": "Aufschrieb",
+ "These pacenotes are no longer available. Ask the driver for a new lobby link.": "Dieser Aufschrieb ist nicht mehr verfügbar. Bitte den Fahrer um einen neuen Lobby-Link."
 };

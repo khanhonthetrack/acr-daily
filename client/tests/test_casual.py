@@ -227,6 +227,13 @@ class Pages(unittest.TestCase):
         a.api.base = 'http://127.0.0.1:8790'                            # (a local test server: its own)
         self.assertEqual(cs.notes_url(), 'http://127.0.0.1:8790/n/abcdefghijkl')
         a.api.base = 'https://acrdaily.com'
+        from acr_daily import i18n                                       # the page in the app's language (a QR for a phone)
+        try:
+            i18n.load('fr')
+            self.assertEqual(cs.notes_url(), 'https://acrdaily.com/n/abcdefghijkl?lang=fr')
+            self.assertTrue(qrcode_min.matrix(cs.notes_url()))
+        finally:
+            i18n.load('en')
         # a co-driver: READY, not START; the driver's started stage: TO THE CAR
         cs.lobby = lobby('2')
         words = json.dumps(ig_casual.page(ig))

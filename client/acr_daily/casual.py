@@ -83,7 +83,14 @@ class Casual(Copilot):
         base = str(base).rstrip('/')
         if base.endswith('.workers.dev') or base.endswith('acrdaily.com'):
             base = 'https://acrdaily.com'          # (the released apps talk to the workers.dev address: the phone gets the short one)
-        return path if path.startswith('http') else base + path
+        url = path if path.startswith('http') else base + path
+        # the page in the app's language (ZZT_eremo33, 29 Nov 2026: "in english only, not matching the user ACR
+        # configuration"); English: no ?lang=, the phone's own language then
+        from . import i18n
+        code = i18n.lang()
+        if code and code != 'en' and 'lang=' not in url:
+            url += ('&' if '?' in url else '?') + 'lang=' + code
+        return url
 
     # ---- the server
     def refresh(self, force=False):

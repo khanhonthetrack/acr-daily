@@ -2613,5 +2613,10 @@ export default {
  "Pages in the game update in place instead of flashing, and many texts are shorter.": "A játékbeli oldalak villogás helyett helyben frissülnek, és sok szöveg rövidebb lett.",
  "RANKED: click the chat to write, now in Japanese too. The WATCH broadcast fits 16:9 screens, and the WAIT board moves aside while you watch.": "RANKED: kattints a chatbe az íráshoz, mostantól japánul is. A WATCH közvetítés elfér 16:9-es képernyőn, és a WAIT tábla félrehúzódik, amíg nézed.",
  "Rally and championship organizers can turn on live splits, and post the opening and final standings to their own Discord channel.": "A ralik és bajnokságok szervezői bekapcsolhatják az élő részidőket, és a rajtot meg a végeredményt a saját Discord-csatornájukra küldhetik.",
- "DRIVE no longer stops with \"unexpected day in the Rally Weekend calendar\" when your own Rally Weekend in the game skips a day.": "A DRIVE már nem áll le a \"unexpected day in the Rally Weekend calendar\" hibával, ha a saját Rally Weekended a játékban kihagy egy napot."
+ "DRIVE no longer stops with \"unexpected day in the Rally Weekend calendar\" when your own Rally Weekend in the game skips a day.": "A DRIVE már nem áll le a \"unexpected day in the Rally Weekend calendar\" hibával, ha a saját Rally Weekended a játékban kihagy egy napot.",
+ "Next": "Tovább",
+ "Jump": "Aktuális",
+ "{0} pacenotes": "{0} – itiner",
+ "Pacenotes": "Itiner",
+ "These pacenotes are no longer available. Ask the driver for a new lobby link.": "Ez az itiner már nem érhető el. Kérj a pilótától új lobbylinket."
 };

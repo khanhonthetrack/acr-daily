@@ -28,6 +28,7 @@ import { PACENOTES } from './pacenotes.js';
 import { WEEKEND_RULES } from './weekend.js';
 import { CP, copilotOn, firstDay, notesOf, parseLangs, stageOut } from './copilot.js';
 import { notesGonePage, notesPage } from './casualpage.js';
+import { inLang } from './i18n.js';
 
 export const CX = {
   max: 4,                       // people in a lobby, the host included
@@ -297,10 +298,10 @@ export async function notesFor(env, token, now) {
   return { stage: stageShort(l.track, route), car: carOut(l.car), notes: (route && notesOf(route.stage_id)) || [] };
 }
 
-/** /n/<token> -> {status, body}: the page, or a small friendly one (404). */
-export async function casualPage(env, token, now = Date.now()) {
+/** /n/<token> -> {status, body}: the page, or a small friendly one (404), in language L (the app's QR: ?lang=). */
+export async function casualPage(env, token, now = Date.now(), L = 'en') {
   const info = firstDay(env) && copilotOn(env, new Date(now).toISOString().slice(0, 10)) ? await notesFor(env, token, now) : null;
-  return info ? { status: 200, body: notesPage(token, info) } : { status: 404, body: notesGonePage() };
+  return info ? { status: 200, body: inLang(L, () => notesPage(token, info)) } : { status: 404, body: inLang(L, () => notesGonePage()) };
 }
 
 // ------------------------------------------------------------------ the API
