@@ -136,7 +136,7 @@ test('Lousã: Hattori Rally\'s kit, built on the player\'s PC, apps from 0.1.6, 
   assert.equal(it.minApp, '0.1.6');
   assert.equal(it.group, 'lousa');
   assert.equal(it.install, undefined);                                    // (the app's own install: a package with a kit)
-  assert.match(it.manifest, /\/releases\/download\/hattori-lousa\/manifest\.json$/);
+  assert.match(it.manifest, /\/releases\/download\/hattori-lousa\/manifest\.json(\?v=[\w.]+)?$/);
   assert.equal(itemOfStage('acrxsptlousafullforward').id, 'hattori-lousa');
   assert.match(it.credits, /^By Hattori Rally \(on Patreon: patreon\.com\/FilipeFerreira\), downloaded from his Patreon\. Built with ACR Extra Stages and acr-rewind \(cherrymcgerry\)/);
   assert.match(it.credits, /Direção-Geral do Território.*CC BY 4\.0.*rally-maps\.com.*the game's own/);

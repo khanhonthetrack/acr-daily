@@ -325,7 +325,8 @@ export const COMMUNITY = [
         // its release: the card's picture and the manifest (a package its author's kit builds on the player's PC:
         // the app's community.py build_kit)
         image: `${REPO}/releases/download/hattori-lousa/card.jpg`,
-        manifest: `${REPO}/releases/download/hattori-lousa/manifest.json`,
+        // (?v=: GitHub's download CDN kept the replaced manifest.json for hours, 1 Dec 2026; a new address reads the new one)
+        manifest: `${REPO}/releases/download/hattori-lousa/manifest.json?v=0.3`,
         group: 'lousa',                          // (its own stage list: the stage switch shows it or London)
         tool: 'ACR Daily',
         terms: 'Free for offline single-player play. Share the download, never the stage files it builds in your game. '
