@@ -904,14 +904,22 @@ local function chat_input(pc, ui)
     end)
 end
 
+-- The same box writes the post-race interview's line on the stage (the app's questionnaire.py, its TYPE button: the
+-- user, 1 Dec 2026, "Design such a window also in the results menu"): its words go to the app as the pages' own box's
+-- ("text quiz.words ..."), and are kept when the box goes for any reason (a level loading took them before).
 local function chat_close(t)
+    if chatbox and chatbox.target == "quiz" then
+        local ok, words = pcall(function() return chatbox.e:GetText():ToString() end)
+        if ok and words then tell("text", "quiz.words " .. words) end
+    end
+    local was = chatbox and chatbox.target
     if chatbox and chatbox.w and chatbox.w:IsValid() then chatbox.w:RemoveFromParent() end
     chatbox = nil
     chat_input(UEHelpers.GetPlayerController(), nil)
-    tell("chatkey", "idle")
+    if was ~= "quiz" then tell("chatkey", "idle") end
 end
 
-local function chat_open(t)
+local function chat_open(t, target, words, hint)
     local gi = UEHelpers.GetGameInstance()
     if not (gi and gi:IsValid()) then return end
     local w = K.new("UserWidget", gi)
@@ -922,8 +930,8 @@ local function chat_open(t)
     w:AddToViewport(Z + 20)
     local P = {w = w, tree = tree, canvas = canvas, buttons = {}, scrolls = {}, edits = {}, texts = {}, lives = {}}
     local body = build(P, {t = "box", bg = "0A1428", a = 0.94, p = {14, 10, 14, 10}, ol = "FF2D3A", olw = 2,
-                           c = {t = "size", w = 492, c = {t = "edit", id = "chat", s = "", sz = 17,
-                                                          hint = "Write to the others, Enter to send"}}})
+                           c = {t = "size", w = 492, c = {t = "edit", id = target or "chat", s = words or "", sz = 17,
+                                                          hint = hint or "Write to the others, Enter to send"}}})
     if not body then w:RemoveFromParent() return end
     local s = canvas:AddChildToCanvas(body)
     s:SetAutoSize(true)
@@ -933,11 +941,11 @@ local function chat_open(t)
     s:SetPosition({X = sx + 36.0, Y = -250.0})
     local e = P.edits[1]
     if not e then w:RemoveFromParent() return end
-    chatbox = {w = w, e = e.w, had = false, t = t}
+    chatbox = {w = w, e = e.w, had = false, t = t, target = target}
     pcall(function() w:SetIsFocusable(true) end)
     chat_input(UEHelpers.GetPlayerController(), e.w)
     pcall(function() e.w:SetKeyboardFocus() end)
-    tell("chatkey", "typing")
+    if target ~= "quiz" then tell("chatkey", "typing") end
 end
 
 -- Is the mouse over that widget now? (the user, 28 Nov 2026: a click on the chat didn't open it. On a stage the game
@@ -954,9 +962,10 @@ local function mouse_over(w)
     return hit
 end
 
-local function chat_tick(t, key, on_stage)
+local function chat_tick(t, key, on_stage, quiz_on)
     if chatbox then
-        if not on_stage or not (chatbox.w and chatbox.w:IsValid()) then chat_close(t) return end
+        local alive = chatbox.target == "quiz" and quiz_on or chatbox.target ~= "quiz" and on_stage
+        if not alive or not (chatbox.w and chatbox.w:IsValid()) then chat_close(t) return end
         if key == "ESCAPE" then
             chatbox.esc_t = t
             if not chatbox.had then chat_close(t) return end
@@ -965,11 +974,11 @@ local function chat_tick(t, key, on_stage)
         pcall(function() f = chatbox.e:HasKeyboardFocus() end)
         if f then chatbox.had = true end
         if chatbox.had and not f then                   -- (Enter, or the box left: sent unless Esc left it)
-            if not (chatbox.esc_t and t - chatbox.esc_t < 0.4) then
+            if chatbox.target ~= "quiz" and not (chatbox.esc_t and t - chatbox.esc_t < 0.4) then
                 local ok, words = pcall(function() return chatbox.e:GetText():ToString() end)
                 if ok and words and words:gsub("%s", "") ~= "" then tell("chat", words) end
             end
-            chat_close(t)
+            chat_close(t)                               -- (the interview's line: kept by chat_close, Esc or Enter)
         elseif not chatbox.had and t - chatbox.t > 1.0 then
             pcall(function() chatbox.e:SetKeyboardFocus() end)   -- (the keyboard not on it yet: once more)
         end
@@ -1530,6 +1539,8 @@ function M.tick(t)
     -- RANKED's chat on the stage: T to write, Page Up / Down to scroll back (chat_tick); or a click on it (its button
     -- "chat:open" in the overlay: the overlay then lets the mouse through to its buttons alone)
     local chat_on = on_stage and not shown and not menu.paused and state.data.chat == true
+    -- (the post-race interview over the stage, after the finish: the app's data.quiz = {text, hint} while it is up)
+    local quiz = on_stage and not shown and not menu.paused and type(state.data.quiz) == "table" and state.data.quiz or nil
     local click = rawget(_G, "ACRDAILY_APPCLICK") == true
     _G.ACRDAILY_APPCLICK = nil
     if ov and ov.w and ov.w:IsValid() and #(ov.buttons or {}) > 0 then
@@ -1539,6 +1550,15 @@ function M.tick(t)
             -- (or a click caught as a key, the mouse over it: mouse_over)
             local hit = click and not p and not b.pressed and b.btn:IsValid() and mouse_over(b.btn)
             if hit then click = false end                -- (one button per click: TURN OFF is inside the panel's head)
+            if (hit or (p and not b.pressed)) and quiz and type(b.id) == "string" and b.id:sub(1, 5) == "quiz:" then
+                if b.id == "quiz:type" then
+                    if not chatbox and not rawget(_G, "ACRDAILY_TYPING") then
+                        pcall(chat_open, t, "quiz", tostring(quiz.text or ""), tostring(quiz.hint or ""))
+                    end
+                else
+                    tell("click", b.id)                  -- (its answers, tabs, RECORD, SEND, LATER: the app's)
+                end
+            end
             if hit and b.id == "chat:open" and chat_on and not chatbox and not rawget(_G, "ACRDAILY_TYPING") then
                 pcall(chat_open, t)
             elseif hit and b.id == "chat:off" then
@@ -1556,7 +1576,7 @@ function M.tick(t)
             b.pressed = p
         end
     end
-    pcall(chat_tick, t, key, chat_on)
+    pcall(chat_tick, t, key, chat_on, quiz ~= nil)
     -- ... and its keys (the keyboard's arrows: the driver before / after, the camera; Enter: the spectator menu)
     if want_ov and not chatbox and (key == "LEFT_ARROW" or key == "RIGHT_ARROW" or key == "UP_ARROW" or
                                     key == "DOWN_ARROW" or key == "RETURN") then

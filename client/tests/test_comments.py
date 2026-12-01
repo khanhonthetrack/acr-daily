@@ -163,6 +163,70 @@ class Offers(unittest.TestCase):
         questionnaire.tab(a, 'text')
         self.assertIn('quiz.words', ids(questionnaire.panel(a, kit)))
 
+    def test_offered_at_the_finish_line_sent_once_the_run_is_in(self):
+        """The user, 1 Dec 2026: "I didn't see it at the stage, only back in main menu". Offered at the finish line
+        (early), answered there; SEND waits until the server has the run (it refuses a comment before), then goes by
+        itself when the run's offer comes; that offer keeps what was done."""
+        from acr_daily import questionnaire
+        a = bare_app()
+        a.api.comment = mock.Mock(return_value={'comment': {}})
+        offer = {'on': DAY + '/2', 'what': 'SS2 · 4:57.5', 'kind': 'daily', 'short': 'SS2'}
+        questionnaire.offer(a, offer, early=True)
+        questionnaire.pick(a, 1)
+        questionnaire.text(a, 'Stratos!')
+        with mock.patch('acr_daily.questionnaire.threading.Thread', **SYNC):
+            questionnaire.send(a, lambda fn, *x: fn(*x))
+        a.api.comment.assert_not_called()
+        self.assertEqual(a.quiz['state'], 'queued')
+        self.assertIsNotNone(questionnaire.pending(a))
+        with mock.patch('acr_daily.questionnaire.threading.Thread', **SYNC):
+            questionnaire.offer(a, dict(offer, what='SS2 · 4:57.531'))
+        a.api.comment.assert_called_once_with(DAY + '/2', 'Stratos!', mock.ANY, 1)
+        self.assertIsNone(questionnaire.pending(a))
+
+    def test_the_next_stages_interview_does_not_lose_one_answered(self):
+        """An event's next stage: a new run's interview while the last one is answered and not sent: that one is sent."""
+        from acr_daily import questionnaire
+        a = bare_app()
+        a.api.comment = mock.Mock(return_value={'comment': {}})
+        a.flush_leagues = mock.Mock()
+        questionnaire.offer(a, {'on': 'event:7/0', 'what': 'SS1', 'kind': 'league', 'short': 'SS1'})
+        questionnaire.pick(a, 0)
+        with mock.patch('acr_daily.questionnaire.threading.Thread', **SYNC), \
+                mock.patch('acr_daily.questionnaire._app_ui', return_value=lambda fn, *x: fn(*x)):
+            questionnaire.offer(a, {'on': 'event:7/1', 'what': 'SS2', 'kind': 'league', 'short': 'SS2'}, early=True)
+        a.api.comment.assert_called_once_with('event:7/0', None, mock.ANY, 0)
+        self.assertEqual(a.quiz['on'], 'event:7/1')
+
+    def test_over_the_stage_after_the_finish_not_while_driving(self):
+        """Over the results screen (the stage overlay), with the line typed in the mod's box (TYPE); never while a run
+        is on, nor in WATCH."""
+        from acr_daily import ingamekit as k, questionnaire
+        import json
+        a = bare_app()
+        a._on_stage = lambda: True
+        a.watch = None
+        judge = mock.Mock(state='finished')
+        a.dailies = {2: {'judge': judge}}
+        kit = {'box': k.box, 'col': k.col, 'row': k.row, 'sp': k.sp, 'size': k.size, 'txt': k.txt, 'edit': k.edit,
+               'primary': k.primary, 'quiet': k.quiet, 'btn': k.btn,
+               'c': {n: 'FFFFFF' for n in ('WHITE', 'SOFT', 'PANEL', 'PANEL2', 'LINE2', 'ACC', 'BG', 'BAD')}}
+        self.assertIsNone(questionnaire.stage_panel(a, kit))           # (nothing to answer)
+        questionnaire.offer(a, {'on': DAY + '/2', 'what': 'SS2', 'kind': 'daily', 'short': 'SS2'}, early=True)
+        page = json.dumps(questionnaire.stage_panel(a, kit))
+        self.assertIn('POST-RACE INTERVIEW', page)
+        questionnaire.tab(a, 'text')
+        page = json.dumps(questionnaire.stage_panel(a, kit))
+        self.assertIn('quiz:type', page)
+        self.assertNotIn('quiz.words', page)                          # (no box of the pages' over the stage)
+        self.assertEqual(questionnaire.stage_state(a)['text'], '')
+        judge.state = 'running'
+        self.assertIsNone(questionnaire.stage_panel(a, kit))
+        self.assertIsNone(questionnaire.stage_state(a))
+        judge.state = 'finished'
+        a.watch = mock.Mock(on=True)
+        self.assertIsNone(questionnaire.stage_panel(a, kit))
+
     def test_never_after_a_time_trial_run(self):
         from acr_daily import ttui
         self.assertFalse(hasattr(ttui.TimeTrialUI, '_offer_tt_comment'))

@@ -256,26 +256,21 @@ def _standings(ig, cp):
     return box(col(head, cols, sheet(lines, 14, 'copilot:board')), bg=PANEL, p=[22, 16, 22, 20])
 
 
-# ---------------------------------------------------------------------- SETTINGS › COPILOT VOICE
-def settings_panel(ig):
-    """The voice's settings, in SETTINGS (ig_settings.py): how to talk, its key or wheel / pad button, the volume."""
-    from .cardbuttons import name as button_name
+# ---------------------------------------------------------------------- SETTINGS › MICROPHONE, CODRIVER VOICE
+def _choice(action, arg, label, on):
+    return btn(tab_id(TAB, action, arg), label, bg=WHITE if on else '-', hov=WHITE if on else PANEL2,
+               fg=BG if on else FG2, hfg=BG if on else WHITE, sz=16, f='bold', sp=60, p=[12, 6, 12, 6], r=2,
+               ol=None if on else LINE2)
+
+
+def mic_panel(ig):
+    """The microphone, in SETTINGS (ig_settings.py), a panel of its own: CODRIVER's voice and the post-race interview's
+    message both use it (the user, 1 Dec 2026: "we need mic not only for codriver"). Kept where it always was, in
+    CODRIVER's settings (copilot.settings_of 'mic', 'micgain'): its buttons are CODRIVER's (click)."""
     from .ig_settings import panel, setting
     cp = _cp(ig)
     c = settings_of(ig.app.s)
-
-    def choice(action, arg, label, on):
-        return btn(tab_id(TAB, action, arg), label, bg=WHITE if on else '-', hov=WHITE if on else PANEL2,
-                   fg=BG if on else FG2, hfg=BG if on else WHITE, sz=16, f='bold', sp=60, p=[12, 6, 12, 6], r=2,
-                   ol=None if on else LINE2)
-    modes = row(*[col(choice('talk', k, TALK_NAMES[k], c['talk'] == k), pad=[0 if i == 0 else 6, 0, 0, 0])
-                  for i, k in enumerate(TALK_MODES)])
-    capturing = cp is not None and cp.capturing
-    keys = row(choice('key', 'next', c['key'], True), sp(16),
-               choice('setbtn', None, _('PRESS IT NOW…') if capturing else button_name(c['button']), bool(capturing)),
-               sp(6), choice('clearbtn', None, _('CLEAR'), False) if c['button'] else None, va='c')
-    volume = row(choice('gain', '-', '-', False), size(txt('%d %%' % round(c['gain'] * 100), 18, 'bold', WHITE, j=1), w=80,
-                                                         va='c'), choice('gain', '+', '+', False))
+    choice = _choice
     mic_name = c['mic'] or _('DEFAULT')
     microw = row(choice('mic', 'next', mic_name + '  ›', False), sp(10),
                  choice('mictest', None, _('STOP TEST') if cp is not None and cp.mic_test is not None else _('TEST'),
@@ -285,10 +280,30 @@ def settings_panel(ig):
                      bg=LINE2, r=2), w=380, h=14, va='c')
     mgain = row(choice('micgain', '-', '-', False), size(txt('%d %%' % round(c['micgain'] * 100), 18, 'bold', WHITE, j=1), w=80,
                                                          va='c'), choice('micgain', '+', '+', False), sp(20), meter, va='c')
-    return panel(_('CODRIVER voice'),
+    return panel(_('Microphone'),
+                 txt(_('For CODRIVER and your post-race message on TV.'), 15, 'medium', FG2, wrap=True, pad=[0, 12, 0, 0]),
                  setting(_('Microphone'), _('Click to go through the microphones; TEST shows its level.'), under=microw),
-                 setting(_('My volume'), _('How loud your voice goes out. The bar moves when the microphone hears you.'),
-                         under=mgain),
+                 setting(_('My volume'), _('How loud your voice is. The bar moves when the microphone hears you.'),
+                         under=mgain))
+
+
+def settings_panel(ig):
+    """The voice's settings, in SETTINGS (ig_settings.py): how to talk, its key or wheel / pad button, the volume (the
+    microphone: mic_panel)."""
+    from .cardbuttons import name as button_name
+    from .ig_settings import panel, setting
+    cp = _cp(ig)
+    c = settings_of(ig.app.s)
+    choice = _choice
+    modes = row(*[col(choice('talk', k, TALK_NAMES[k], c['talk'] == k), pad=[0 if i == 0 else 6, 0, 0, 0])
+                  for i, k in enumerate(TALK_MODES)])
+    capturing = cp is not None and cp.capturing
+    keys = row(choice('key', 'next', c['key'], True), sp(16),
+               choice('setbtn', None, _('PRESS IT NOW…') if capturing else button_name(c['button']), bool(capturing)),
+               sp(6), choice('clearbtn', None, _('CLEAR'), False) if c['button'] else None, va='c')
+    volume = row(choice('gain', '-', '-', False), size(txt('%d %%' % round(c['gain'] * 100), 18, 'bold', WHITE, j=1), w=80,
+                                                         va='c'), choice('gain', '+', '+', False))
+    return panel(_('CODRIVER voice'),
                  setting(_('Talk'), _('Push to talk: hold the key or the button. Open mic: sent whenever you speak.'),
                          under=modes),
                  setting(_('Push to talk'), _('The key (click to change it), and a wheel or pad button (click, then press '

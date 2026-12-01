@@ -302,16 +302,18 @@ class CommentUI:
     comment_card = None
     _comment_said = None          # on -> what I sent (the box starts from it)
 
-    def offer_comment(self, on, what, kind, short, title=None, show=True):
+    def offer_comment(self, on, what, kind, short, title=None, show=True, early=False):
         """A run whose result is on the server: a comment on it offered. on: what it is on ('2026-11-15/1',
         'event:12/0'); what: the run in a few words ('SS1 · Peïra Cava · 3:21.456'); kind: a key of NOTE (who sees it);
         short: its name ('SS1'); title: the card's top line; show: False when the next-daily card shows it
-        (app.py _offer_next)."""
-        self.comment_offer = {'on': on, 'what': what, 'kind': kind, 'short': short}
-        # (no window over the game any more: the questionnaire waits on the menu's pages, the user, 1 Dec 2026:
-        # "remove the window where people write comments, so that they just write in the menu": questionnaire.py)
+        (app.py _offer_next); early: at the finish line, the result not on the server yet (questionnaire.offer)."""
+        o = {'on': on, 'what': what, 'kind': kind, 'short': short}
+        if not early:
+            self.comment_offer = o
+        # (no window over the game any more: the post-race interview, over the stage after the finish and on the
+        # menu's pages: questionnaire.py)
         from . import questionnaire
-        questionnaire.offer(self, self.comment_offer, title)
+        questionnaire.offer(self, o, title, early=early)
 
     def _card_at(self):
         """Under the timer (where the next-daily card goes), or the screen's top left."""

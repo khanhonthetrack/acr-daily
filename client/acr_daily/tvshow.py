@@ -553,7 +553,8 @@ class Reporter:
                           booth.history, booth.rnd)
         react = pick_line(booth.bank.by_event.get('radio_react') or [], booth.history, booth.rnd)
         clip = {'id': 'radio-mine', 'e': 'radio', 'v': 'radio', 't': '', 'path': made[0], 'ms': made[1],
-                'who': (a.s.get('name') or a.s.get('steamName') or '').strip()}
+                'who': (a.s.get('name') or a.s.get('steamName') or '').strip(), 'sid': str(a.s.get('steamId') or ''),
+                'on': mine.get('on')}
         lines = [y for y in (clip, react) if y is not None]
         if intro is not None:
             booth.push('reporter_call', now, prio=7, exp=8.0, line=intro, rest=lines, rest_event='reporter')
@@ -629,7 +630,7 @@ class Reporter:
             intro = pick_line(bank.by_event.get('radio_intro') or [], booth.history, booth.rnd)
             react = pick_line(bank.by_event.get('radio_react') or [], booth.history, booth.rnd)
             clip = {'id': 'radio-%s' % x.get('voice'), 'e': 'radio', 'v': 'radio', 't': '', 'path': got[0],
-                    'ms': got[1], 'who': x.get('name') or ''}
+                    'ms': got[1], 'who': x.get('name') or '', 'sid': str(x.get('steamId') or ''), 'on': self.on}
             hers = [y for y in ((hers if booth.rnd.random() < 0.5 else None), intro, clip, react) if y is not None]
         elif hers is not None:
             hers = [hers]
@@ -785,9 +786,65 @@ def speaker_card(a, w, booth, now, kit):
                    size(box(None, bg=c, r=5), w=10, h=10, va='c'), va='c'), bg='0B1222', p=[14, 6, 12, 6])
     mid = row(sp(fill=1), _wave(now, c, kit, seed=seed), sp(6), img(pic, 76, 76) if pic else sp(76), sp(6),
               _wave(now + 0.37, c, kit, seed=seed + 2), sp(fill=1), va='c')
-    foot = row(size(box(None, bg=c), w=6, h=26, va='c'), sp(10), txt(name.upper(), 26, 'bold', WHITE, sp=60), va='c')
+    # the driver: their flag and team by the name, and the daily the message is about under it (the user, 1 Dec 2026:
+    # "it should state: nickname, country, team, and most importantly WHAT DAILY you did")
+    f = radio_facts(a, w, line) if v == 'radio' else {}
+    team = f.get('team')
+    tb = None
+    if team and team.get('text'):
+        from .ig_watch import tag_colours, team_text
+        tbg, tfg = tag_colours(team)
+        tb = box(txt(team_text(team), 15, 'bold', tfg, sp=40), bg=tbg, p=[8, 2, 8, 2], va='c', pad=[0, 0, 10, 0])
+    flag = _flag_img(f.get('country'), img)
+    foot = row(size(box(None, bg=c), w=6, h=26, va='c'), sp(10), tb,
+               txt(name.upper(), 26 if len(name) <= 14 else 20, 'bold', WHITE, sp=60, va='c'), sp(10), flag, va='c')
+    daily = box(txt(f['daily'], 15, 'bold', SOFT, sp=60, wrap=True), bg='05080F', a=0.92, p=[28, 0, 12, 8]) \
+        if f.get('daily') else None
     return size(col(size(box(None, bg='E30613'), h=4), head, box(mid, bg=NAVY, a=0.88, p=[6, 8, 6, 8]),
-                    box(foot, bg='05080F', a=0.92, p=[12, 7, 12, 7])), w=380)
+                    box(foot, bg='05080F', a=0.92, p=[12, 7, 12, 7]), daily), w=380)
+
+
+def _flag_img(code, img):
+    if not code:
+        return None
+    try:
+        from .ig_ranked import flag_png
+        p = flag_png(code)
+    except Exception:
+        p = None
+    return img(p, 33, 22, va='c') if p else None
+
+
+def radio_facts(a, w, line):
+    """A team radio's driver as its card shows them: {'country', 'team' (their tag), 'daily' ('DAILY 2 · YXTJÄRNSHÖJDEN
+    WEST')}. From the board of the daily the message is about (its 'on', '2026-12-01/2'), else their driver page."""
+    sid, on = str(line.get('sid') or ''), str(line.get('on') or '')
+    out = {}
+    slot = None
+    try:
+        slot = int(on.rsplit('/', 1)[1]) if '/' in on else None
+    except ValueError:
+        pass
+    d = (getattr(a, 'dailies', None) or {}).get(slot) or {}
+    ch = d.get('ch') or {}
+    if slot is not None:
+        from .ingamekit import stage_name
+        name = stage_name(ch, short=True).upper() if ch.get('id') == on else ''
+        out['daily'] = (_('DAILY %d') % slot) + ((' · ' + name) if name else '')
+    entries = list(((d.get('board') or {}).get('entries') or [])) if ch.get('id') == on else []
+    held = w.held() if hasattr(w, 'held') else {}
+    if (w.ch() or {}).get('id') == on:
+        entries += list(((held or {}).get('board') or {}).get('entries') or [])
+    e = next((x for x in entries if sid and str(x.get('steamId') or '') == sid), None) or {}
+    out['country'] = e.get('country')
+    out['team'] = (e.get('look') or {}).get('tag') or None
+    if sid and (not out['country'] or not out['team']) and hasattr(w, 'profile'):
+        prof = w.profile(sid) or {}                 # (their driver page, fetched once)
+        out['country'] = out['country'] or prof.get('country')
+        out['team'] = out['team'] or ((prof.get('look') or {}).get('tag')) or None
+    if sid and sid == str(getattr(a, 's', {}).get('steamId') or '') and not out['country']:
+        out['country'] = a.s.get('country')
+    return out
 
 
 def replay_bug(w, now, kit):

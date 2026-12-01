@@ -99,10 +99,13 @@ def _tower(w, rows, fol, now, board_entries, codes):
     best = {'daily': _("TODAY'S BEST"), 'tt': _("THIS WEEK'S BEST")}.get(w.kind) or _('STAGE BEST')
     lines = [head, box(txt(best, 13, 'bold', SOFT, sp=140, j=1), bg=NAVY, a=NA, p=[8, 5, 8, 4])] if board_entries else [head]
     lead = board_entries[0]['totalMs'] if board_entries else None
+    # (the place's box wide enough for three digits, the same in every row: P104 ran out of 28, the user 1 Dec 2026)
+    places = [w.running_place((r['at'] or {}).get('gap')) or 0 for r in (rows or [])[:TOWER_LIVE]]
+    pw = 40 if any(p >= 100 for p in places) else 28
     for i, e in enumerate(board_entries[:TOWER_TOP]):
         code = codes.get(('b', i)) or '???'
         right = fmt_ms(e['totalMs'], 1) if i == 0 else _gap_s(e['totalMs'] - lead, 1)
-        lines.append(box(row(size(box(txt('%d' % (i + 1), 16, 'bold', NAVY, j=1), bg=WHITE, al='c', va='c'), w=28, h=26,
+        lines.append(box(row(size(box(txt('%d' % (i + 1), 16, 'bold', NAVY, j=1), bg=WHITE, al='c', va='c'), w=pw, h=26,
                                   va='c'),
                              _slash(RED, 24, 4),
                              _tower_flag(e.get('country')),
@@ -118,7 +121,7 @@ def _tower(w, rows, fol, now, board_entries, codes):
             place = w.running_place(at.get('gap'))
             g = at.get('gap')
             lines.append(box(row(size(box(txt('%d' % place if place else '–', 16, 'bold', WHITE if on else NAVY, j=1),
-                                          bg=NAVY if on else 'C9D1E0', al='c', va='c'), w=28, h=26, va='c'),
+                                          bg=NAVY if on else 'C9D1E0', al='c', va='c'), w=pw, h=26, va='c'),
                                  _slash(WHITE if on else RED, 24, 4),
                                  _tower_flag(r.get('country')),
                                  txt(codes.get(('l', k)) or '???', 19, 'bold', WHITE, va='c', sp=40), sp(fill=1),
@@ -911,7 +914,7 @@ def _studio(w, entries, now, why=None):
     page = pages[k]
     w._studio_now = (page, an['secs'][turn % len(an['secs'])] if page == 'lines' else None)
     ch = w.ch() or {}
-    names = {'top': _('CLASSIFICATION'), 'lines': _('WHERE IT\'S WON'), 'sectors': _('SECTORS'), 'stage': _('THE STAGE'),
+    names = {'top': _('CLASSIFICATION'), 'lines': _('KEY STRETCH'), 'sectors': _('SECTORS'), 'stage': _('THE STAGE'),
              'entry': _('ENTRY LIST'), 'session': _('STANDINGS')}
     tabs = row(*[box(txt(names[p], 14, 'bold', WHITE if p == page else SOFT,
                          sp=140), bg=RED if p == page else NAVY2, a=1.0 if p == page else NA, p=[16, 6, 16, 6],

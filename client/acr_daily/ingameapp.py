@@ -44,6 +44,8 @@ TICK_MS = 100
 NAV_MS = 30                             # the wheel / pad looked at this often while the pages are on screen
 KEY_LATER_MS = 60                       # a wheel's arrow sent as a key this long after its press (appui.lua focus_guard)
 STATUS_S = 15.0                         # the app's status line shown over the pages this long after it changed
+QUIZ_W, QUIZ_BOTTOM = 860, 120          # the post-race interview over the stage: its width, its bottom off the screen's
+                                        # (bottom right: the game's results table is on the left, its buttons under it)
 
 # the app's own nav (tabsui.NAV: RANKED in the builds that have it), then its icons as words
 # (the user, 22 Nov 2026: EVENTS (the dailies and the time trials, two sub-tabs: ig_events.py), RANKED, ONLINE RALLIES
@@ -451,12 +453,24 @@ class InGameApp:
                     from . import waiting
                     waiting.note('copilot overlay: %r' % (e,))
         self._chat_on_stage = chat is not None
-        if watch is None or chat is None:
-            return watch or chat
+        # the post-race interview over the stage after the finish (the results screen; an event's next stage before its
+        # start): the user, 1 Dec 2026, "Design such a window also in the results menu"
+        quiz = None
+        try:
+            from . import questionnaire
+            q = questionnaire.stage_panel(self.app, self._quiz_kit()) if not self._in_menus() else None
+            if q is not None:
+                quiz = col(sp(fill=1), row(sp(fill=1), size(q, w=QUIZ_W), sp(w=24)), sp(h=QUIZ_BOTTOM), fill=1)
+        except Exception as e:
+            from . import waiting
+            waiting.note('interview overlay: %r' % (e,))
+        layers = [x for x in (watch, chat, quiz) if x is not None]
+        if len(layers) <= 1:
+            return layers[0] if layers else None
         # (each across the whole screen: a stack's layers sit top left at their smallest otherwise, and the broadcast's
         # bottom row, the dash and the driver bar, came up to the middle of the screen with the chat on: the user's
         # screenshot, 28 Nov 2026)
-        return stack(dict(watch, al='f', va='f'), dict(chat, al='f', va='f'))
+        return stack(*[dict(x, al='f', va='f') for x in layers])
 
     # ---- WATCH (watch.py, ig_watch.py)
     def watch_overlay(self):
@@ -825,6 +839,7 @@ class InGameApp:
                 # (COPILOT: a crew's stage on, the game's own co-driver kept off: main.lua codriver_off)
                 'copilot': 1 if any(getattr(getattr(self.app, n, None), 'mod_on', lambda: False)() for n in ('copilot', 'casual')) else 0,
                 'chat': self._chat_on_stage,       # (RANKED's chat over the stage: T opens the mod's box to write)
+                'quiz': self._quiz_state(),        # (the interview over the stage: its TYPE opens that box for it)
                 # (an event without driving aids, its run on the start line: the mod switches them off, main.lua)
                 'aidsOff': 1 if self._aids_off() else 0,
                 # (the game started by the app with its set-up in the save: its stages count, appui.lua's own)
@@ -859,16 +874,26 @@ class InGameApp:
             return None
         return cards[0] if cards else None
 
+    @staticmethod
+    def _quiz_kit():
+        return {'box': box, 'col': col, 'row': row, 'sp': sp, 'size': size, 'txt': txt, 'edit': edit,
+                'primary': primary, 'quiet': quiet, 'btn': btn, 'kicker': kicker,
+                'c': {'WHITE': WHITE, 'SOFT': SOFT, 'PANEL': PANEL, 'PANEL2': PANEL2, 'LINE2': LINE2,
+                      'ACC': ACC, 'BG': BG, 'BAD': 'FF453A'}}
+
+    def _quiz_state(self):
+        try:
+            from . import questionnaire
+            return questionnaire.stage_state(self.app) if not self._in_menus() else None
+        except Exception:
+            return None
+
     def card_bar(self):
         """The card up (the comment on a run...) on the pages too: the game's own card is drawn under them, and the
         pages open by themselves back in the game's menus after a stage, so it was gone from sight there (the user,
         29 Nov 2026: "the comment box shouldn't disappear after the scene changes"). Its box and buttons work here."""
-        from . import questionnaire                       # (the questionnaire after a run: here only)
-        quiz = questionnaire.panel(self.app, {
-            'box': box, 'col': col, 'row': row, 'sp': sp, 'size': size, 'txt': txt, 'edit': edit, 'primary': primary,
-            'quiet': quiet, 'btn': btn, 'kicker': kicker,
-            'c': {'WHITE': WHITE, 'SOFT': SOFT, 'PANEL': PANEL, 'PANEL2': PANEL2, 'LINE2': LINE2,
-                                             'ACC': ACC, 'BG': BG, 'BAD': 'FF453A'}})
+        from . import questionnaire                       # (the interview after a run; over the stage: stage_overlay)
+        quiz = questionnaire.panel(self.app, self._quiz_kit())
         card = self._card()
         s = card.snapshot() if card is not None else None
         if not s:

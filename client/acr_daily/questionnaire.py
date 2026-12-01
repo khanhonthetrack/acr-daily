@@ -50,9 +50,22 @@ def by_id(qid):
     return next((q for q in pool() if q['id'] == qid), None)
 
 
-def offer(app, o, title=None):
-    """A run that can be answered on (commentui.offer_comment's offer: {on, what, kind, short}): the questionnaire,
-    waiting on the menu's pages."""
+def offer(app, o, title=None, early=False):
+    """A run that can be answered on (commentui.offer_comment's offer: {on, what, kind, short}): the post-race
+    interview, on the stage after the finish (stage_panel) and on the menu's pages. early: offered at the finish line,
+    before the server has the run (the user, 1 Dec 2026: "I didn't see it at the stage, only back in main menu"); its
+    SEND waits until the run is in (the server refuses a comment on a run it hasn't: 'drive that daily first'), the
+    offer made then (early False) is the same interview, its answers kept."""
+    z = getattr(app, 'quiz', None)
+    if z and z.get('on') == o['on']:                  # (the same run: its words updated, what was done kept)
+        z['what'], z['short'] = o['what'], o['short']
+        if title:
+            z['title'] = title
+        if not early:
+            z['ready'] = True
+            if z.get('state') == 'queued':            # (SEND pressed before the run was in: sent now)
+                pump(app)
+        return
     q = question_for(o['on'], app.s.get('steamId') or '')
     if q is None:
         return
@@ -61,16 +74,60 @@ def offer(app, o, title=None):
         done = app.quiz_done = set()
     if o['on'] in done:
         return
+    if z and z.get('state') in ('ask', 'failed') and z.get('ready') and _filled(z):
+        # (another run's interview, answered and not sent, the next stage of an event on its way: sent, not lost)
+        send(app, z.get('_ui') or _app_ui(app))
     before = (getattr(app, '_comment_said', None) or {}).get(o['on']) or ''
     app.quiz = {'on': o['on'], 'what': o['what'], 'kind': o['kind'], 'short': o['short'],
                 'title': title or _('%s · YOUR RUN') % o['short'], 'q': q['id'], 'a': None,
                 'state': 'ask', 'err': None, 'step': 'answer', 'text': before, 'before': before,
-                'tab': 'question', 'voice': None}
+                'tab': 'question', 'voice': None, 'ready': not early}
+
+
+def _filled(z):
+    words = (z.get('text') or '').strip()
+    return z.get('a') is not None or bool(z.get('voice')) or (bool(words) and words != (z.get('before') or '').strip())
+
+
+def _app_ui(app):
+    def ui_(fn, *args):
+        from .app import ui
+        ui(app.root, fn, *args)
+    return ui_
 
 
 def pending(app):
     z = getattr(app, 'quiz', None)
-    return z if z and z.get('state') in ('ask', 'sending', 'failed') else None
+    return z if z and z.get('state') in ('ask', 'sending', 'failed', 'queued') else None
+
+
+def running(app):
+    """A run of mine going on now (a daily's, a league stage's, a time trial's): no interview over it."""
+    try:
+        if any(d.get('judge') is not None and d['judge'].state == 'running'
+               for d in (getattr(app, 'dailies', None) or {}).values()):
+            return True
+        run = getattr(app, 'league_run', None)
+        if run and not run.get('over') and run.get('judge') is not None and run['judge'].state == 'running':
+            return True
+        tt = getattr(app, '_tt_running', None)
+        return bool(tt and tt())
+    except Exception:
+        return False
+
+
+def on_stage(app):
+    """The interview over the stage now: one to answer, the game on a stage (the results screen after the finish line,
+    the next stage of an event before its start), not while driving, nor while watching."""
+    if pending(app) is None or running(app):
+        return False
+    w = getattr(app, 'watch', None)
+    if w is not None and getattr(w, 'on', False):
+        return False
+    try:
+        return bool(app._on_stage())
+    except Exception:
+        return False
 
 
 def pick(app, i):
@@ -186,6 +243,36 @@ def send(app, ui):
     if z['a'] is None and line is None and not vo:   # (nothing to send yet)
         z['err'] = _('Answer the question, record a message or write a line first.')
         return
+    z['_ui'] = ui
+    m = getattr(app, '_mic', None)
+    if m is not None and m.state == 'recording':     # (SEND while recording: the message as it is, once saved)
+        m.stop()
+        z['state'], z['err'] = 'queued', None
+        return
+    if not z.get('ready', True):                     # (the run not on the server yet: sent once it is, offer)
+        z['state'], z['err'] = 'queued', None
+        return
+    _go(app, z)
+
+
+def pump(app):
+    """A SEND waiting (state 'queued'): sent once the recording is saved and the run is on the server. Called as the
+    interview is drawn (its panels, a few times a second)."""
+    z = getattr(app, 'quiz', None)
+    if not z or z.get('state') != 'queued' or not z.get('ready', True):
+        return
+    m = getattr(app, '_mic', None)
+    if m is not None and m.state == 'recording':
+        return
+    _go(app, z)
+
+
+def _go(app, z):
+    ui = z.get('_ui') or _app_ui(app)
+    words = (z.get('text') or '').strip()
+    line = None if words == (z.get('before') or '').strip() else words
+    _voice_state(app, z)
+    vo = z.get('voice')
     z['state'], z['err'] = 'sending', None
 
     def go():
@@ -228,6 +315,7 @@ def send(app, ui):
 
 def panel(app, kit):
     """The questionnaire on the menu's pages (ingameapp.card_bar) -> node, or None: nothing to answer."""
+    pump(app)
     z = pending(app)
     q = by_id(z['q']) if z else None
     if q is None:
@@ -275,7 +363,8 @@ def _interview(app, z, q, kit):
     box, col, row, sp, txt, primary, quiet, btn, size = (kit[k] for k in (
         'box', 'col', 'row', 'sp', 'txt', 'primary', 'quiet', 'btn', 'size'))
     c = kit['c']
-    sending = z['state'] == 'sending'
+    stage = kit.get('stage')                           # (over the stage: stage_panel)
+    sending = z['state'] in ('sending', 'queued')
     m = _voice_state(app, z)
     head = col(txt(_('POST-RACE INTERVIEW'), 20, 'bold', c['WHITE']),
                txt(z['what'], 16, 'medium', c['SOFT'], pad=[0, 2, 0, 0]))
@@ -304,11 +393,20 @@ def _interview(app, z, q, kit):
                        quiet('quiz:play', _('▶  LISTEN AS TEAM RADIO')) if z.get('voice') and not rec else None,
                        sp(8) if z.get('voice') and not rec else None,
                        quiet('quiz:redo', _('DELETE')) if z.get('voice') and not rec else None, va='c')
-        body = col(txt(_('Say a few words to Jimmie, our reporter at the stage: 30 seconds at most, with the microphone '
-                         'picked in SETTINGS. Your message may be played as team radio on ACR DAILY TV, for everyone '
-                         'watching, and is deleted as soon as the daily is over. Keep it friendly.'),
+        # (a line, no more: the user, 1 Dec 2026, "For voice, don't put too much text, just record your impressions
+        # for TV"; how messages are played and deleted: docs/voice-messages.md)
+        body = col(txt(_('Record your impressions for TV. 30 seconds at most.'),
                        16, 'semi', c['WHITE'], wrap=True, pad=[0, 0, 0, 10]),
                    row(controls, sp(16), status, va='c'))
+    elif z['tab'] == 'text' and stage:
+        # (over the stage: the line typed in the mod's box, appui.lua chat_open; kept when the game loads the menu)
+        typed = (z.get('text') or '').strip()
+        body = col(txt(_('Your comment on the run (optional): everyone sees it on the results.'), 17, 'semi',
+                       c['WHITE'], pad=[0, 0, 0, 8]),
+                   row(size(box(txt(typed or _('How did it go? One line.'), 16, 'medium',
+                                    c['WHITE'] if typed else c['SOFT'], wrap=True),
+                                bg=c['PANEL2'], p=[12, 7, 12, 7], r=2, ol=c['LINE2']), w=520, va='c'), sp(8),
+                       quiet('quiz:type', _('EDIT') if typed else _('TYPE')), va='c'))
     elif z['tab'] == 'text':
         edit = kit['edit']
         body = col(txt(_('Your comment on the run (optional): everyone sees it on the results.'), 17, 'semi',
@@ -326,5 +424,29 @@ def _interview(app, z, q, kit):
         body = col(txt(words(q['q']), 19, 'semi', c['WHITE'], pad=[0, 0, 0, 8]),
                    row(*choices, sp(12) if nxt else None, nxt, va='c'))
     note = z['err'] and txt(_('Not sent: %s') % z['err'], 15, 'medium', c['BAD'], wrap=True, pad=[0, 6, 0, 0])
+    if z['state'] == 'queued':
+        note = txt(_('Sent as soon as your time is in.'), 15, 'medium', c['SOFT'], wrap=True, pad=[0, 6, 0, 0])
     return box(col(row(head, sp(fill=1), buttons, va='c'), row(*tabs, va='c', pad=[0, 12, 0, 12]), body, note),
-               bg=c['PANEL'], p=[18, 12, 18, 14], r=3, ol=c['ACC'], pad=[0, 12, 0, 0])
+               bg=c['PANEL'], p=[18, 12, 18, 14], r=3, ol=c['ACC'], pad=[0, 0 if stage else 12, 0, 0])
+
+
+def stage_panel(app, kit):
+    """The post-race interview over the stage (ingameapp.stage_overlay): the same three tabs, its line typed in the
+    mod's box (quiz:type). -> node, or None (none to answer, or not now: on_stage)."""
+    if not on_stage(app):
+        return None
+    pump(app)
+    z = pending(app)
+    q = by_id(z['q']) if z else None
+    if q is None:
+        return None
+    return _interview(app, z, q, dict(kit, stage=True))
+
+
+def stage_state(app):
+    """What the mod needs for the interview's box over the stage (appui.lua data.quiz): its words, its hint; None while
+    it isn't up."""
+    z = pending(app) if on_stage(app) else None
+    if z is None:
+        return None
+    return {'text': z.get('text') or '', 'hint': _('How did it go? One line. Enter to keep it.')}

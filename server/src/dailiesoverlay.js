@@ -88,14 +88,14 @@ export function dailiesOverlayPage(q, site) {
 .rows{position:relative;transition:opacity .35s}.rows.out{opacity:0}
 .r{display:flex;align-items:center;gap:9px;height:27px;padding:0 12px 0 8px;font-size:20px;font-weight:600}
 .r:nth-child(odd){background:rgba(19,33,61,.6)}
-.r .ps{width:30px;height:22px;display:flex;align-items:center;justify-content:center;background:#fff;color:var(--navy);font-weight:800;font-size:16px;flex:none}
+.r .ps{min-width:30px;padding:0 4px;box-sizing:border-box;height:22px;display:flex;align-items:center;justify-content:center;background:#fff;color:var(--navy);font-weight:800;font-size:16px;flex:none}
 .r.p1 .ps{background:var(--red);color:#fff}
 .r .fl{width:24px;height:16px;object-fit:cover;flex:none;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.15)}.r .fl0{width:24px;flex:none}
 .r .dn{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
 .tag{font-weight:700;font-size:14px;padding:1px 6px;letter-spacing:.05em;flex:none}
 .r .tm{width:96px;text-align:right;font-weight:700}.r .gp{color:var(--soft);font-weight:600}
 .r.lv{background:rgba(227,6,19,.22)!important;box-shadow:inset 4px 0 0 var(--red)}
-.r.lv .ps{background:var(--red);color:#fff;width:44px;font-size:14px}
+.r.lv .ps{background:var(--red);color:#fff;min-width:44px;font-size:14px}
 .r.lv .tm{color:#fff}
 .r.fresh{animation:fresh 1.2s ease-out 4}
 @keyframes fresh{0%{background:rgba(43,217,107,.45)}100%{background:transparent}}

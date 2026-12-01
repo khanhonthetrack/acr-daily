@@ -2915,9 +2915,10 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             ui(self.root, self.refresh_board)
         threading.Thread(target=go, daemon=True).start()
 
-    def _offer_daily_comment(self, result, r):
+    def _offer_daily_comment(self, result, r, early=False):
         """A daily's counted run is on the server: a comment on it offered, for its timing sheet (commentui.py). Its card
-        pops up now, unless the next-daily card is to come (it carries the comment: _offer_next) or a run is on."""
+        pops up now, unless the next-daily card is to come (it carries the comment: _offer_next) or a run is on.
+        early: at the finish line, before the server has it (_await_official)."""
         cid = str(result.get('challengeId') or '')
         try:
             slot = int(cid.rsplit('/', 1)[1])
@@ -2929,7 +2930,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         driving = any(x.get('judge') and x['judge'].state == 'running' for x in self.dailies.values())
         self.offer_comment(cid, ' · '.join(x for x in ('SS%d' % slot, stage_name(ch, short=True), t) if x), 'daily', 'SS%d' % slot,
                            title=self._run_title(slot, 'finished' if done else 'dnf'),
-                           show=slot not in getattr(self, '_next_pending', ()) and not driving)
+                           show=slot not in getattr(self, '_next_pending', ()) and not driving, early=early)
 
     def _run_title(self, slot, ev):
         """A daily's run as its card says it: 'SS1 FINISHED · P3 today', 'SS1 DNF'."""
@@ -3027,6 +3028,14 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             'no save read' if known is None else len(known)))
         if not practice:
             self.sub_l.configure(text=(_('Finished.') + ' ') + waiting.HINT)
+        if kind == 'daily' and not practice and result.get('status') in ('finished', 'dnf'):
+            # the post-race interview from the finish line, over the game's results screen (questionnaire.py: its SEND
+            # waits for the run on the server; the user, 1 Dec 2026, "I didn't see it at the stage")
+            try:
+                self._offer_daily_comment(dict(result, challengeId=ch.get('id') or result.get('challengeId')),
+                                          {'status': result.get('status'), 'totalMs': result.get('totalMs')}, early=True)
+            except Exception:
+                pass
         if len(self.awaiting) == 1:
             self._official_watch = saveslot.SaveWatch()
             self.root.after(OFFICIAL_CHECK_MS, self._check_official)
