@@ -243,3 +243,11 @@ Goblin racing	Goblin Racing
 blah_walt	Blah Walt
 The_Rally_Rig	The Rally Rig
 Hs autosport	H S Autosport
+
+# 1 Dec 2026 (the user: every player's name said; Japanese script read out): by Steam id
+76561198245429854	Four four four plus two two two Gobun
+76561198058562683	Rahmu
+76561198369646288	Eeyemon
+76561198385530482	Three Fifty-Two
+76561198300758022	Hikoh Rino
+76561198268539274	Zee-way

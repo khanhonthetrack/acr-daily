@@ -244,7 +244,9 @@ def rule_say(name, country, lang='en'):
 def say_of(row, say, lang='en'):
     sid, name = str(row.get('steamId') or ''), row.get('name') or ''
     if is_default(name):
-        return None
+        # (no name of their own: "Driver 66534" said digit by digit, the way it shows; the user, 1 Dec 2026: every
+        # player's name said)
+        return ('Driver ' + ' '.join(re.sub(r'\D', '', name))) if lang == 'en' else None
     v = say.get(sid) or say.get(name)
     if v is not None and not (lang == 'ja' and re.search(r'[぀-ヿ一-鿿]', name)):
         return v or None                                          # (an empty override: no lines)
