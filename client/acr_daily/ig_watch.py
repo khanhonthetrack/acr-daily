@@ -1213,6 +1213,15 @@ def overlay(ig):
         return col(sp(fill=1), row(sp(fill=1), move, sp(fill=1)), sp(fill=1))
     if g == 'off':
         return col(sp(fill=1), row(menu, sp(fill=1)) if menu else None)
+    bug, wipe = tvshow.replay_bug(w, now, kit)      # (TV's replay: the REPLAY bug, the wipe in and out)
+    if bug is not None:
+        # TV's replay on screen: REPLAY alone, nothing else over it, the times, the splits and the tower back with the
+        # live stage (the user, 1 Dec 2026: "During replay maybe lets remove all overlays ... bring back when it goes
+        # back to live")
+        clean = col(row(sp(fill=1), bug, sp(fill=1)), sp(fill=1))
+        if wipe is not None:
+            return stack(dict(clean, al='f', va='f'), dict(wipe, al='f', va='f'))
+        return clean
     full = g == 'full'
     left = _tower(w, rows, fol, now, entries, codes) if full else None
     try:
@@ -1223,8 +1232,7 @@ def overlay(ig):
                 _splits_panel(w, fol, now, entries[0].get('name') if entries else '', codes)
                 if full and w.splits else None,
                 sp(h=12) if pop else None, pop, al='r')
-    bug, wipe = tvshow.replay_bug(w, now, kit)      # (TV's replay: the REPLAY bug, the wipe in and out)
-    top = row(left, sp(fill=1), bug, sp(fill=1), right) if bug else row(left, sp(fill=1), right)
+    top = row(left, sp(fill=1), right)
     # bottom left: the spectator menu when open (the user, 21 Nov 2026: "bottom left with a X to close"), and the
     # ACR DAILY mark, as a TV channel's in its corner
     mark = row(size(box(None, bg=RED), w=6, h=40, sk=-18, va='c'), sp(10),
@@ -1237,13 +1245,13 @@ def overlay(ig):
     # 2026: "is it possible to switch to another driver directly from the live view?"). Not for a COPILOT's co-driver
     # (his keys are the notes'); the spectator menu says its own when open.
     hint = None
-    if menu is None and not w.copilot() and bug is None:
+    if menu is None and not w.copilot():
         hint = txt(_('LEFT / RIGHT: replay 10 s  ·  ENTER: menu') if getattr(w, 'replay', None) is not None else
                    _('LEFT / RIGHT: driver  ·  UP / DOWN: camera  ·  ENTER: menu'), 12, 'semi', SOFT, pad=[0, 6, 0, 0])
     # (no words of the commentators on screen: the user, 1 Dec 2026: "you don't need to write transcripts of what
     # commentators say. It's annoying")
-    hosts = tvshow.strip(commentator._booth, now, kit) if menu is None else None   # (the welcome: who the two are)
-    corner = col(menu, sp(h=14) if menu else None, hosts, sp(h=14) if hosts else None, mark, hint, va='b')
+    # (who the two are: on the titles now, not over the coverage; tvshow.hosts_cards)
+    corner = col(menu, sp(h=14) if menu else None, mark, hint, va='b')
     if fol is not None:
         dash = w and fol.dash_at(now)
         car_id = (w.ch() or {}).get('carId')

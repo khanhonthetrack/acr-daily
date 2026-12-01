@@ -5,8 +5,8 @@ them) - with brief music ... You can use parts of this music, e.g. when there is
 
     loading   the stage up in the game but still loading (the game drawing in fits): a stand-by card over it, nothing
               said, no music
-    opening   the titles: ACR DAILY coming in over the opening music (commentary/music/opening.mp3), OPEN_S
-    intro     the welcome: the two say hello, their names and pictures on a strip at the bottom (INTRO_S at most)
+    opening   the titles: ACR DAILY coming in over the opening music (commentary/music/opening.mp3), the two
+              commentators' pictures and names on them as they say hello; OPEN_S, ENTER skips them
     live      the coverage: music under the studio's pages only (a bed, quieter while they talk), none over a car
 
 WATCH again soon after (TV's move to the other daily, a second WATCH): the stand-by card while it loads, then live: the
@@ -27,11 +27,12 @@ MUSIC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'commentary
 SETTLE_S = 3.0          # the game drawing smoothly this long, the stage up: loaded
 FPS_MIN = 24.0          # (its frames a second, from the telemetry's packet id: stutters while it loads)
 LOAD_MAX_S = 45.0       # never stuck on the stand-by card: on after this long whatever
-OPEN_S = 6.5            # the titles
-INTRO_MIN_S, INTRO_S = 6.0, 16.0    # the strip with the two: at least, at most (gone once their hello is said)
+OPEN_S = 5.0            # the titles (ENTER skips them), the two introduced on them: they cover the camera looking for a
+#                         car (the user, 1 Dec 2026: "Make intro (which can be skipped) 5 seconds ... put introductions of
+#                         commentators on the intro. Not on overlay")
 AGAIN_S = 600.0         # the titles again only after this long
 BED_VOL, BED_DUCK = 26, 11          # the studio's music: its volume, and under a voice (0..100)
-OPEN_VOL = 70
+OPEN_VOL, OPEN_DUCK = 70, 34        # the titles' music; under the hello
 
 
 # ---------------------------------------------------------------------- the music
@@ -141,6 +142,7 @@ class Show:
         self.smooth_at = None           # the game drawing smoothly since
         self.frames = []                # (time, packet id) of the telemetry, the last 1.5 s
         self.bed = 0
+        self.skipped = False            # (ENTER pressed during the titles)
 
     def fps(self, a, now):
         f = getattr(a, 'last_frame', None)
@@ -178,22 +180,20 @@ class Show:
                 if now - self.last_open >= AGAIN_S:
                     self.last_open = now
                     self.go('opening', now)
+                    if booth is not None:
+                        booth.named = True      # (their names said in the hello: the titles show them)
                     if music_on:
                         self.music.play('opening', OPEN_VOL, fade_s=0.05)
                 else:
                     self.go('live', now)
             return self.phase
         if self.phase == 'opening':
-            if now - self.since >= OPEN_S:
-                self.go('intro', now)
-                if booth is not None:
-                    booth.named = True          # (their names said in the hello: the strip shows them)
-                self.music.volume(BED_VOL + 6, 2.0)
-            return self.phase
-        if self.phase == 'intro':
-            talking = booth is not None and (booth.speaking(now) or bool(booth.pending))
-            if now - self.since >= INTRO_S or (now - self.since >= INTRO_MIN_S and not talking):
+            if now - self.since >= OPEN_S or self.skipped:
+                self.skipped = False
                 self.go('live', now)
+                self.music.volume(BED_VOL + 6, 1.5)
+            elif booth is not None and booth.speaking(now):   # (their hello over the titles: the music under it)
+                self.music.volume(OPEN_DUCK, 0.4)
             return self.phase
         # live: a bed under the studio's pages (no car on screen), quieter under a voice; none over a car
         if music_on and studio:
@@ -210,8 +210,15 @@ class Show:
         return self.phase
 
     def quiet(self):
-        """Nothing to be said yet (the stage loading, the titles)."""
-        return self.phase in ('loading', 'opening')
+        """Nothing to be said yet (the stage loading)."""
+        return self.phase == 'loading'
+
+    def skip(self):
+        """ENTER during the titles: on to the coverage (Watch.key)."""
+        if self.phase == 'opening':
+            self.skipped = True
+            return True
+        return False
 
 
 show = Show()
@@ -626,12 +633,8 @@ def replay_bug(w, now, kit):
         kit['txt']
     NAVY, RED, WHITE, SOFT = kit['NAVY'], kit['RED'], kit['WHITE'], kit['SOFT']
     bug = None
-    if getattr(w, 'replay', None) is c.driver:
-        what = _('LOOKING BACK') if c.kind == 'ghost' else _('SLOW MOTION') if c.rate < 1.0 else ''
-        bug = row(box(txt(_('REPLAY'), 30, 'bold', WHITE, sp=200), bg=RED, p=[22, 6, 22, 6], sk=-12),
-                  box(row(txt(what, 16, 'bold', SOFT, sp=200) if what else None, sp(14) if what else None,
-                          txt((c.name or '').upper(), 18, 'bold', WHITE, sp=60), va='c'),
-                      bg=NAVY, a=0.9, p=[16, 10, 18, 10]) if (what or c.name) else None, va='c')
+    if getattr(w, 'replay', None) is c.driver:      # (the word alone: the user, 1 Dec 2026, "just write REPLAY")
+        bug = box(txt(_('REPLAY'), 30, 'bold', WHITE, sp=200), bg=RED, p=[22, 6, 22, 6], sk=-12)
     k = wipe_at(c, now)
     wipe = None
     if k is not None:
@@ -647,14 +650,15 @@ def replay_bug(w, now, kit):
                 inner = row(sp(fill=1), col(sp(fill=1), row(size(box(None, bg=RED), w=12, h=78, sk=-18, va='c'), sp(18),
                                                             txt('ACR DAILY', 72, 'bold', WHITE, sp=60), va='c'),
                                             sp(fill=1)), sp(fill=1)) if b - a > 900 else None
-                parts.append(size(box(inner, bg=NAVY, sk=-20), w=b - a, h=1100))
+                parts.append(size(box(inner, bg=NAVY, sk=-20), w=b - a, va='f'))
             else:
-                parts.append(size(box(None, bg=RED, sk=-20), w=b - a, h=1100))
+                parts.append(size(box(None, bg=RED, sk=-20), w=b - a, va='f'))
         wipe = row(*parts, va='f')
         if WIPE_HOLD[0] <= k <= WIPE_HOLD[1]:
             # (held over the cut: a plain navy under the slanted bands, whose corners the slant leaves open at the
             # screen's edges: the tower showed through at the top left, the user's 3440 x 1440 screen, 1 Dec 2026)
             wipe = stack(_fill(box(None, bg=NAVY)), _fill(wipe), al='f', va='f')
+        wipe = dict(wipe, pad=BLEED)                # (past the broadcast's margin: the screen's very edges)
     return bug, wipe
 
 
@@ -668,12 +672,16 @@ WIPE_HOLD = (0.38, 0.62)
 
 
 def screen_w(w):
-    """The game's screen width in the pages' units (they are 1080 high), from its window (ghostui's); else 1920."""
+    """The wipe's width to cover, in the broadcast's units: the game's screen (from its window, ghostui's) as the mod
+    lays the broadcast out (appui.lua ov_scale: 1080 high, inside a 36-unit margin each side, drawn smaller by k under
+    21:9), plus the bleed past that margin. 16:9 or no window known: 1920 wide."""
     r = getattr(getattr(getattr(w, 'app', None), 'ghostcars', None), 'rect', None)
     try:
-        return max(SCREEN_W, int(round(1080.0 * r[2] / r[3])))
-    except (TypeError, IndexError, ZeroDivisionError):
-        return SCREEN_W
+        aspect = float(r[2]) / float(r[3])
+    except (TypeError, IndexError, ValueError, ZeroDivisionError):
+        aspect = 16.0 / 9.0
+    k = max(0.8, min(1.0, aspect / (21.0 / 9.0)))
+    return int(round((1080.0 * aspect - 72.0) / k)) - BLEED[0] - BLEED[2]
 
 
 def wipe_bands(sw=SCREEN_W):
@@ -717,15 +725,15 @@ HOSTS = {   # voice -> (the circle's colour, the jacket's, the hair's, long hair
 
 def backdrop(w=1920, h=1080):
     """The stand-by card's and the titles' picture behind them: ACR DAILY's red on black (red slashes as the logo's, a
-    faint stripe, a dark fade) -> its PNG's path, made once in the settings folder; None without Pillow. (The user, 1 Dec
+    faint stripe, a dark fade; no words) -> its PNG's path, made once in the settings folder; None without Pillow. (The user, 1 Dec
     2026: "there could be some background image (even just red/black ACRDaily) instead of transparent".)"""
     try:
-        from PIL import Image, ImageDraw, ImageFilter, ImageFont
+        from PIL import Image, ImageDraw, ImageFilter
         from . import settings
     except ImportError:
         return None
     folder = os.path.join(settings.DIR, 'hud', 'app')
-    out = os.path.join(folder, 'tv-backdrop-v1-%dx%d.png' % (w, h))
+    out = os.path.join(folder, 'tv-backdrop-v2-%dx%d.png' % (w, h))
     if os.path.exists(out):
         return out
     im = Image.new('RGB', (w, h), (8, 9, 12))
@@ -743,14 +751,7 @@ def backdrop(w=1920, h=1080):
     skew = h * 0.36                          # (the logo's slant)
     for x0, bw, a in ((-120, 300, 235), (250, 46, 200), (340, 18, 150), (w - 380, 22, 90), (w - 330, 120, 60)):
         rd.polygon([(x0 + skew, 0), (x0 + skew + bw, 0), (x0 + bw, h), (x0, h)], fill=(225, 6, 0, a))
-    im.paste(red, (0, 0), red)
-    try:                                      # (ACR DAILY, big and faint, low on the right)
-        font = ImageFont.truetype('bahnschrift.ttf', int(h * 0.2))
-        mark = Image.new('RGBA', (w, h), (0, 0, 0, 0))
-        ImageDraw.Draw(mark).text((w * 0.34, h * 0.68), 'ACR DAILY', font=font, fill=(255, 255, 255, 14))
-        im.paste(mark, (0, 0), mark)
-    except OSError:
-        pass
+    im.paste(red, (0, 0), red)                # (no words on it: the user, 1 Dec 2026, "why is there some ACR DAILY")
     shade = Image.new('L', (w, h), 0)        # (darker at the edges)
     ImageDraw.Draw(shade).ellipse([-w * 0.25, -h * 0.35, w * 1.25, h * 1.35], fill=255)
     shade = shade.filter(ImageFilter.GaussianBlur(h // 6))
@@ -856,59 +857,68 @@ def screen(w, ch, booth, now, kit):
                    va='c')
         # (each layer stretched over the screen: a stack's children keep their own size else, and the card sat small in
         # the top-left corner over the game's logo, no navy behind it: the TV test, 1 Dec 2026)
-        return stack(_fill(box(None, bg=NAVY)), _back(kit),
+        return stack(_fill(box(None, bg=NAVY), bleed=True), _back(kit),
                      _fill(col(sp(fill=1), row(sp(fill=1), mark, sp(fill=1)), sp(fill=1))), al='f', va='f')
-    # the titles: the red slash sweeps in, ACR DAILY, then what this is and where, then it all fades to the stage
-    sweep = _ease(t / 0.9)
-    word = _ease((t - 0.5) / 0.8)
-    sub = _ease((t - 1.6) / 0.7)
-    where = _ease((t - 2.6) / 0.7)
-    fade = 1.0 - _ease((t - (OPEN_S - 1.4)) / 1.4)
+    # the titles (OPEN_S, 5 s): the red slash sweeps in, ACR DAILY, what this is and where, then the two who'll talk
+    # (their pictures, names, roles) as they say hello; then it all fades to the stage
+    sweep = _ease(t / 0.7)
+    word = _ease((t - 0.3) / 0.6)
+    sub = _ease((t - 0.9) / 0.5)
+    where = _ease((t - 1.3) / 0.5)
+    hosts = _ease((t - 1.8) / 0.6)
+    fade = 1.0 - _ease((t - (OPEN_S - 0.8)) / 0.8)
     bar = size(box(None, bg=RED, a=fade), w=max(1, int(1400 * sweep)), h=8, va='c')
-    title = txt('ACR DAILY', int(60 + 50 * word), 'bold', WHITE, sp=int(260 - 200 * word)) if word > 0 else sp(h=110)
+    title = txt('ACR DAILY', int(60 + 40 * word), 'bold', WHITE, sp=int(260 - 200 * word)) if word > 0 else sp(h=100)
     lines = [txt(what, 24, 'bold', SOFT, sp=300) if sub > 0.05 else sp(h=30)]
     stage = kit['stage_name'](ch) if ch else ''
     if stage and where > 0.05:
         lines.append(txt(stage.upper(), 30, 'semi', WHITE, sp=120, pad=[0, 10, 0, 0]))
-    middle = col(row(sp(fill=1), size(box(None, bg=RED, a=fade), w=14, h=int(30 + 90 * word), sk=-18, va='c'), sp(22),
+    middle = col(row(sp(fill=1), size(box(None, bg=RED, a=fade), w=14, h=int(30 + 80 * word), sk=-18, va='c'), sp(22),
                      title, sp(fill=1), va='c'),
                  sp(h=16), row(sp(fill=1), bar, sp(fill=1)), sp(h=18),
                  *[row(sp(fill=1), x, sp(fill=1)) for x in lines])
-    return stack(_fill(box(None, bg=NAVY, a=max(0.0, fade))), _back(kit) if fade > 0.5 else None,
-                 _fill(col(sp(fill=1), middle, sp(fill=1))) if fade > 0.25 else None, al='f', va='f')
+    two = hosts_cards(booth, kit, hosts) if hosts > 0.02 else sp(h=HOST_PIC + 70)
+    skip = txt(_('ENTER: skip'), 14, 'semi', SOFT, sp=120)
+    page = col(sp(fill=1), middle, sp(h=56), row(sp(fill=1), two, sp(fill=1)), sp(fill=1),
+               row(sp(fill=1), skip, pad=[0, 0, 24, 18]))
+    return stack(_fill(box(None, bg=NAVY, a=max(0.0, fade)), bleed=True), _back(kit) if fade > 0.5 else None,
+                 _fill(page) if fade > 0.25 else None, al='f', va='f')
 
 
-def _fill(node):
-    """A layer of a stack stretched over all of it (as ig_watch's wipe is)."""
-    return dict(node, al='f', va='f') if isinstance(node, dict) else node
+HOST_PIC = 150
+
+
+def hosts_cards(booth, kit, k=1.0):
+    """The two commentators on the titles: their pictures, names, roles (k: how far in, 0..1) -> node."""
+    box, col, row, sp, size, txt, img = kit['box'], kit['col'], kit['row'], kit['sp'], kit['size'], kit['txt'], \
+        kit['img']
+    NAVY, RED, WHITE, SOFT = kit['NAVY'], kit['RED'], kit['WHITE'], kit['SOFT']
+    lead, colour = names(booth)
+
+    def card(voice, name, role, colour_bar):
+        pic = portrait(voice, HOST_PIC)
+        return box(row(size(box(None, bg=colour_bar), w=6, h=HOST_PIC), sp(16),
+                       img(pic, HOST_PIC, HOST_PIC) if pic else None, sp(20) if pic else None,
+                       col(txt(role, 15, 'bold', SOFT, sp=220), txt(name.upper(), 46, 'bold', WHITE, sp=40), va='c'),
+                       sp(30), va='c'),
+                   bg=NAVY, a=0.92 * k, p=[0, 10, 10, 10], r=4)
+    return col(row(sp(fill=1), txt(_('YOUR COMMENTATORS'), 15, 'bold', SOFT, sp=260), sp(fill=1), pad=[0, 0, 0, 10]),
+               row(card('lead', lead, _('COMMENTARY'), RED), sp(24), card('colour', colour, _('ANALYSIS'), WHITE)),
+               pad=[0, int(30 * (1 - k)), 0, 0])
+
+
+BLEED = [-64, -54, -64, -54]    # (past the mod's margin round the broadcast, 36 x 30 units: to the screen's very edges)
+
+
+def _fill(node, bleed=False):
+    """A layer of a stack stretched over all of it (as ig_watch's wipe is); bleed: past the broadcast's margin, over
+    the whole screen (the user, 1 Dec 2026: "it doesnt cover the whole screen! I can see some borders still")."""
+    if not isinstance(node, dict):
+        return node
+    return dict(node, al='f', va='f', pad=BLEED) if bleed else dict(node, al='f', va='f')
 
 
 def _back(kit):
     """The backdrop picture over the whole screen (scaled to fill it), or None (no Pillow, no 'img' in the kit)."""
     pic = backdrop() if kit.get('img') else None
-    return _fill(kit['img'](pic, 1920, 1080, stretch=5)) if pic else None
-
-
-def strip(booth, now, kit):
-    """During the welcome: who the two are, at the bottom (their pictures, names, roles) -> node or None."""
-    if show.phase != 'intro':
-        return None
-    box, col, row, sp, size, txt, img = kit['box'], kit['col'], kit['row'], kit['sp'], kit['size'], kit['txt'], \
-        kit['img']
-    NAVY, RED, WHITE, SOFT = kit['NAVY'], kit['RED'], kit['WHITE'], kit['SOFT']
-    t = now - show.since
-    slide = _ease(t / 0.7) * (1.0 - _ease((t - (INTRO_S - 0.8)) / 0.8))
-    if slide <= 0.02:
-        return None
-    lead, colour = names(booth)
-
-    def card(voice, name, role, colour_bar):
-        pic = portrait(voice, 96)
-        return box(row(size(box(None, bg=colour_bar), w=5, h=96), sp(12),
-                       img(pic, 96, 96) if pic else None, sp(14) if pic else None,
-                       col(txt(role, 13, 'bold', SOFT, sp=200), txt(name.upper(), 34, 'bold', WHITE, sp=40), va='c'),
-                       sp(22), va='c'),
-                   bg=NAVY, a=0.9 * slide, p=[0, 8, 8, 8], r=4)
-    return col(txt(_('YOUR COMMENTATORS'), 14, 'bold', SOFT, sp=260, pad=[2, 0, 0, 6]),
-               row(card('lead', lead, _('COMMENTARY'), RED), sp(14), card('colour', colour, _('ANALYSIS'), WHITE)),
-               pad=[0, 0, 0, int(14 * (1 - slide))])
+    return _fill(kit['img'](pic, 1920, 1080, stretch=5), bleed=True) if pic else None

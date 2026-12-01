@@ -471,6 +471,10 @@ class Watch:
         if self.copilot():
             cp = self.app.crew_owner() if hasattr(self.app, 'crew_owner') else getattr(self.app, 'copilot', None)
             return bool(cp is not None and cp.key(k))
+        if k == 'select':                            # (the titles on: ENTER skips them, the user, 1 Dec 2026)
+            from .tvshow import show
+            if show.skip():
+                return True
         rp = getattr(self, 'replay', None)
         if rp is not None and self.menu is None and k in ('left', 'right'):
             rp.jump(-1 if k == 'left' else 1)        # (a REPLAY: 10 s back / on; its menu plays / pauses, its speed)
