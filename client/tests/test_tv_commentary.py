@@ -106,6 +106,24 @@ class Holds(unittest.TestCase):
             ig_watch._studio(w, entries, 1000.0 + p * 1.5 + 61)
             self.assertEqual(w._studio_now[0], was)
 
+    def test_the_studio_page_waits_for_its_names_but_not_for_ever(self):
+        w = SimpleNamespace(kind='daily', slot=1, ch=lambda: {}, judge=lambda: None, held=lambda: {})
+        entries = [{'name': 'Ann', 'steamId': 1, 'totalMs': 520000}, {'name': 'Bob', 'steamId': 2, 'totalMs': 520400}]
+        p = ig_watch.STUDIO_PAGE_S
+        self.assertGreaterEqual(p, 20.0, 'slow enough to talk a page through')
+        with mock.patch.object(ig_watch, '_stage_map', lambda w: None), \
+                mock.patch.object(ig_watch, '_studio_talk', lambda: True):
+            ig_watch._studio(w, entries, 1000.0)
+            self.assertEqual(w._studio_now[0], 'top')
+            self.assertEqual([(c['name'], c['role'], c['gap']) for c in w._studio_cast],
+                             [('Ann', 'top', None), ('Bob', 'second', 400)])
+            for k in range(1, int(p + ig_watch.STUDIO_HOLD_MAX_S) - 1):
+                ig_watch._studio(w, entries, 1000.0 + k)
+            self.assertEqual(w._studio_now[0], 'top', 'held while its names are said')
+            for k in range(int(p + ig_watch.STUDIO_HOLD_MAX_S), int(p + ig_watch.STUDIO_HOLD_MAX_S) + 3):
+                ig_watch._studio(w, entries, 1000.0 + k)
+            self.assertEqual(w._studio_now[0], 'stage', 'never stuck on one page')
+
     def test_tv_moves_after_the_line(self):
         a = SimpleNamespace(dailies={1: {'live': []}, 2: {'live': [{'state': 'live', 'name': 'Ann'}]}})
         a.watch = SimpleNamespace(on=True, kind='daily', slot=1, rows=lambda now: [])

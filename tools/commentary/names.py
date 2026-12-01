@@ -51,7 +51,22 @@ KINDS = {
     'top': ['{n} is top of the board today.', 'The time to beat today belongs to {n}.', '{n} sets the pace today.',
             'Leading the way today, it\'s {n}.', 'Everybody\'s chasing {n} today.', 'Top of the pile today, {n}.'],
     # (TV's reporter: the booth hands over with the driver's name, tvshow.Reporter)
-    'interview': ['Our reporter has just spoken to {n}!', 'Down at the stage, Jimmie has caught up with {n}!',
+    # (the studio's pages between cars, talked through by name: commentator.Booth._studio_page; the user, 1 Dec 2026:
+    # "why dont commentators mention player names at all? There is a leaderboard and stuff"): the board's 2nd and 3rd
+    # (David), one more of the top ten, a sector's quickest, the quickest through the key stretch shown (Ava)
+    'second': ['{n} is second.', 'In second place, {n}.', 'Then it\'s {n} in second.', '{n} sits second for now.',
+               'Second on the board, {n}.'],
+    'third': ['{n} is third.', 'Rounding out the top three, {n}.', 'Third place belongs to {n}.',
+              'And {n} completes the podium.', 'In third, it\'s {n}.'],
+    'board': ['Don\'t forget {n}, right up there too.', 'Keep an eye on {n} on this board.',
+              '{n} has a very tidy time in there.', 'A strong run from {n} as well.',
+              'I like the time {n} has set.'],
+    'sector': ['{n} owns that sector.', 'Fastest through there, {n}.', 'Nobody beats {n} in that sector.',
+               'That sector belongs to {n}.', '{n} is the quickest there.'],
+    'stretch': ['{n} is quickest through this bit.', 'Look at the line {n} takes here.',
+                '{n} carries the most speed through here.', 'This is where {n} makes the difference.',
+                'Watch {n} through this part. So committed.'],
+    'interview': ['Our reporter has just spoken to {n}!','Down at the stage, Jimmie has caught up with {n}!',
                   "Jimmie's been chatting with {n}!", 'Jimmie grabbed a word with {n}!',
                   'Down at the stage, Jimmie is with {n}!'],
     # RANKED TV's winner of a session (ig_rtv, commentator.Booth._ranked)
@@ -70,8 +85,10 @@ KINDS = {
             'Big smile on {n} down here!', 'I\'ve got {n} with me at the stage!', '{n} came straight over to see us!',
             'Thanks, David! I\'ve just been speaking to {n}!'],
 }
-KIND_VOICE = {'cdrive': 'colour', 'cfinish': 'colour', 'rep': 'reporter'}
-VARIANTS = {'top': 2, 'interview': 2, 'cfinish': 2, 'winner': 2}      # (the rest: 4 each)
+KIND_VOICE = {'cdrive': 'colour', 'cfinish': 'colour', 'rep': 'reporter', 'board': 'colour', 'sector': 'colour',
+              'stretch': 'colour'}
+VARIANTS = {'top': 2, 'interview': 2, 'cfinish': 2, 'winner': 2, 'second': 3, 'third': 3, 'board': 2, 'sector': 2,
+            'stretch': 2}      # (the rest: 4 each)
 VARIANTS_N = 4
 # the other languages' lines (record.LANG_VOICES); a name is never "he" or "she" (the lines fit anyone)
 KINDS_BY = {'en': KINDS, 'fr': {

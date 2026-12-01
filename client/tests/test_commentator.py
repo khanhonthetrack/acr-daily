@@ -689,6 +689,33 @@ class Moments(unittest.TestCase):
                     self.t[0])
         self.assertEqual(self.run_out(seconds=3)[0], ('name_top', 'Németh Roland is top of the board today.'))
 
+    def test_the_studio_page_talked_through_by_name(self):
+        # (the user, 1 Dec 2026: "when there is noone, 'between cars' state - why dont commentators mention player
+        # names at all? There is a leaderboard and stuff")
+        def own(sid, n, kind, t):
+            return {'id': '%s-%s' % (sid, kind), 't': t, 'f': 'names/%s-%s.mp3' % (sid, kind), 'ms': 1500}
+        self.bank.names = {
+            '1': {'name': 'Ann', 'lines': {'top': own(1, 'Ann', 'top', 'Ann is top of the board today.'),
+                                           'sector': own(1, 'Ann', 'sector', 'Ann owns that sector.')}},
+            '2': {'name': 'Bob', 'lines': {'second': own(2, 'Bob', 'second', 'Bob is second.')}},
+            '3': {'name': 'Cy', 'lines': {'third': own(3, 'Cy', 'third', 'Cy is third.')}},
+            '9': {'name': 'Dee', 'lines': {}}}                   # (no line of the kind: left out, nothing broken)
+        self.zero()
+        self.b.welcomed = True
+        cast = [{'sid': '1', 'name': 'Ann', 'role': 'top', 'gap': None},
+                {'sid': '2', 'name': 'Bob', 'role': 'second', 'gap': 400},
+                {'sid': '3', 'name': 'Cy', 'role': 'third', 'gap': 1200},
+                {'sid': '9', 'name': 'Dee', 'role': 'board', 'gap': None}]
+        self.b.look({'ch': {}, 'car': None, 'studio': 'top', 'cast': cast}, self.t[0])
+        self.assertTrue(self.b.studio_talk(self.t[0]), 'the page is held while its names wait')
+        said = [t for e, t in self.run_out(seconds=15) if e.startswith('name_')]
+        self.assertEqual(said, ['Ann is top of the board today.', 'Bob is second.', 'Cy is third.'])
+        self.assertFalse(self.b.studio_talk(self.t[0]), 'all said: the page may go')
+        # the sectors' page: each sector's quickest by name
+        self.b.look({'ch': {}, 'car': None, 'studio': 'sectors',
+                     'cast': [{'sid': '1', 'name': 'Ann', 'role': 'sector', 'gap': None}]}, self.t[0])
+        self.assertIn('Ann owns that sector.', [t for _e, t in self.run_out(seconds=8)])
+
     def test_banter_off_and_often(self):
         self.bank.scenes = {'tea': scene_of('tea', 'any')}
         self.zero()

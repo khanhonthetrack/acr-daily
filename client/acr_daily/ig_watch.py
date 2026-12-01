@@ -620,7 +620,11 @@ def _stage_map(w):
 
 
 # ---------------------------------------------------------------------- nobody on the stage: the studio
-STUDIO_PAGE_S = 10.0               # the studio's pages: each this long, in turn
+# the studio's pages: each at least this long, in turn, and held while the booth still talks it through (the user,
+# 1 Dec 2026: "change tabs of that a bit slower, so that commentators have time to talk and analyse what's on the
+# screen"; 10 s before: the page had gone before its names were said)
+STUDIO_PAGE_S = 20.0
+STUDIO_HOLD_MAX_S = 25.0           # (held past its length while they talk: this much more at most)
 STUDIO_W = 1040
 SEC_W, SEC_H = 1000, 430           # a key section's whiteboard (watchstudio.section_png)
 
@@ -907,12 +911,21 @@ def _studio(w, entries, now, why=None):
     # (not shown a while, a car followed meanwhile: on from where it was)
     last, vt = w.__dict__.get('_st_last'), w.__dict__.get('_st_vt')
     t = now if vt is None else vt + (now - last if now - last <= 5.0 else 0.0)
-    if vt is not None and _talking() and at(t)[:2] != at(vt)[:2]:
-        t = vt
+    hf = w.__dict__.get('_st_hold_from')
+    if vt is not None and at(t)[:2] != at(vt)[:2] and (_talking() or _studio_talk()) and \
+            (hf is None or now - hf < STUDIO_HOLD_MAX_S):
+        if hf is None:
+            w._st_hold_from = now
+        t = vt                                           # (the page stays while they talk it through)
+    else:
+        w._st_hold_from = None
     w._st_last, w._st_vt = now, t
     turn, k, pos = at(t)
     page = pages[k]
-    w._studio_now = (page, an['secs'][turn % len(an['secs'])] if page == 'lines' else None)
+    sec = an['secs'][turn % len(an['secs'])] if page == 'lines' else None
+    w._studio_now = (page, sec)
+    if w.__dict__.get('_studio_cast_of') != (turn, k):     # (once a page: its one name of 4th-10th kept)
+        w._studio_cast_of, w._studio_cast = (turn, k), studio_cast(page, entries, an, sec, sv)
     ch = w.ch() or {}
     names = {'top': _('CLASSIFICATION'), 'lines': _('KEY MOMENTS'), 'sectors': _('SECTORS'), 'stage': _('THE STAGE'),
              'entry': _('ENTRY LIST'), 'session': _('STANDINGS')}
@@ -1164,6 +1177,60 @@ def _caption(a, now=None):
 def _talking():
     from . import broadcastfeed, commentator
     return broadcastfeed.talking() or commentator.talking()
+
+
+def _studio_talk():
+    from . import commentator
+    return commentator.studio_talk()
+
+
+def studio_cast(page, entries, an, sec, sv=None):
+    """Who the studio's page shows, for the booth to name (the user, 1 Dec 2026: "when there is noone, 'between cars'
+    state - why dont commentators mention player names at all? There is a leaderboard and stuff"):
+    [{'sid', 'name', 'role', 'gap': ms behind the first or None}], in the order they are talked through.
+      top       the first three ('top', 'second', 'third', with their gaps), then one of 4th to 10th ('board')
+      lines     the quickest through the key stretch shown ('stretch')
+      sectors   each sector's quickest, each driver once ('sector')
+      stage     the day's #1 ('top')
+      entry     two of RANKED's entry list ('board');  session: its first three, as 'top'"""
+    import random as _r
+
+    def who(e, role, gap=None):
+        e = e or {}
+        return {'sid': str(e.get('steamId') or e.get('sid') or ''), 'name': e.get('name') or '', 'role': role,
+                'gap': gap}
+    out = []
+    try:
+        if page == 'top' and entries:
+            lead = entries[0].get('totalMs')
+            for e, role in zip(entries[:3], ('top', 'second', 'third')):
+                out.append(who(e, role, (e['totalMs'] - lead) if role != 'top' and lead is not None and
+                                         e.get('totalMs') is not None else None))
+            if len(entries) > 3:
+                out.append(who(_r.choice(entries[3:10]), 'board'))
+        elif page == 'lines' and an and sec:
+            times = [(t, r[0]) for r, t in zip(an['runs'], sec.get('times') or ()) if t is not None]
+            if times:
+                out.append(who(min(times, key=lambda x: x[0])[1], 'stretch'))
+        elif page == 'sectors' and an:
+            seen = set()
+            for i in an.get('best') or ():
+                e = (an['sectors'][i] or {}).get('entry') or {}
+                key = str(e.get('steamId') or e.get('name') or '')
+                if key and key not in seen:
+                    seen.add(key)
+                    out.append(who(e, 'sector'))
+        elif page == 'stage' and entries:
+            out.append(who(entries[0], 'top'))
+        elif page == 'entry' and sv:
+            ents = list(sv.get('entrants') or sv.get('standings') or ())
+            out += [who(e, 'board') for e in _r.sample(ents, min(2, len(ents)))]
+        elif page == 'session' and sv:
+            st = list(sv.get('standings') or ())
+            out += [who(e, r) for e, r in zip(st[:3], ('top', 'second', 'third'))]
+    except (KeyError, IndexError, TypeError, ValueError):
+        pass
+    return [x for x in out if x['name']]
 
 
 LOG_EVERY_S = 5.0
