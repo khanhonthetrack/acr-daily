@@ -87,6 +87,35 @@ class Overlay(unittest.TestCase):
             on = words(ig_copilot._notes(CP(codriver_off=False)), [])     # (the game's co-driver on: said always)
             self.assertTrue(any("CO-DRIVER IS ON" in x for x in on))
 
+    def test_notes_right_middle_or_left_as_set(self):
+        """A triple-screen player (29 Nov 2026): the notes on the right were on the right-hand screen. The side set puts
+        them on the right (the default), in the middle or on the left: the gaps either side of the panel."""
+        def gaps(side):
+            cp = CP()
+            cp.app = type('A', (), {'watch': None, 's': {'copilot': {'side': side}} if side else {}})()
+            tree = ig_copilot._notes(cp)
+            place = tree['c'][2]                               # (top, the gap, the notes' row, ...)
+            first, last = place['c'][0], place['c'][-1]
+            return [('fill' if x.get('fill') else x.get('w')) for x in (first, last)]
+        self.assertEqual(gaps(None), ['fill', 40])
+        self.assertEqual(gaps('right'), ['fill', 40])
+        self.assertEqual(gaps('middle'), ['fill', 'fill'])
+        self.assertEqual(gaps('left'), [40, 'fill'])
+        self.assertTrue(any('ENTER' in x for x in words(ig_copilot._notes(CP()), [])))
+
+    def test_enter_moves_the_notes_along_and_keeps_it(self):
+        from acr_daily import copilot
+        cp = copilot.Copilot.__new__(copilot.Copilot)
+        cp.app = type('A', (), {'s': {}})()
+        cp.notes = []
+        with mock.patch('acr_daily.settings.save') as save:
+            seen = []
+            for _i in range(4):
+                self.assertTrue(cp.key('select'))
+                seen.append(cp.app.s['copilot']['side'])
+        self.assertEqual(seen, ['middle', 'left', 'right', 'middle'])
+        self.assertEqual(save.call_count, 4)
+
 
 if __name__ == '__main__':
     unittest.main()

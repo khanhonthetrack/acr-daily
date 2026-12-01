@@ -414,7 +414,8 @@ class Crew(unittest.TestCase):
         for _ in range(20):
             cp.key('left')
         self.assertEqual(cp.cursor, 0)
-        self.assertFalse(cp.key('select'))
+        self.assertFalse(cp.key('back'))
+        self.assertEqual(cp.cursor, 0)          # (Enter moves the notes on screen: test_copilot_overlay)
 
     def test_the_voice_is_on_in_the_lobby_once_the_partner_is_in(self):
         """The user, 27 Nov 2026: no microphone in the CODRIVER daily lobby (CASUAL had one)."""

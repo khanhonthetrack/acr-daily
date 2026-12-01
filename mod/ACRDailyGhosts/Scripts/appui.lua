@@ -806,20 +806,24 @@ local ov = nil             -- {w, tree, texts, buttons, scrolls, edits, shape, k
 
 -- The broadcast's size for this screen: its panels are laid out in 1080-tall units, so on a narrower screen than 21:9
 -- they take more of its width (the user's players at 16:9, 27 Nov 2026: "a bit too big compared to the screen").
--- Full size from 21:9 up, smaller with a narrower screen, never under 80 %. -> k, the screen's {w, h} in units
+-- Full size from 21:9 up, smaller with a narrower screen, never under 80 %. Triple screens (one picture 4:1 or wider:
+-- three 4:3 / 16:10 / 16:9 / 21:9 screens) get it on the middle screen alone (a triple-screen player, 29 Nov 2026: the
+-- co-driver's notes were on the right-hand screen, a 90° turn of the head away). -> k, the area's {w, h} in units, the
+-- area's left edge x (0, or a third of the picture)
 local WLL = nil
 local function ov_scale()
-    local k, w, h = 1.0, 1920.0, 1080.0
+    local k, w, h, x = 1.0, 1920.0, 1080.0, 0.0
     pcall(function()
         if not (WLL and WLL:IsValid()) then WLL = StaticFindObject("/Script/UMG.Default__WidgetLayoutLibrary") end
         local world = UEHelpers.GetWorld()
         local size, sc = WLL:GetViewportSize(world), WLL:GetViewportScale(world)
         if size and sc and sc > 0 and size.X > 0 and size.Y > 0 then
             w, h = size.X / sc, size.Y / sc
+            if w / h >= 3.9 then x, w = w / 3.0, w / 3.0 end
             k = math.max(0.8, math.min(1.0, (w / h) / (21 / 9)))
         end
     end)
-    return k, w, h
+    return k, w, h, x
 end
 
 local function drop_overlay()
@@ -833,8 +837,8 @@ local function overlay(node)
         return
     end
     local sh = table.concat(shape(node, {}))
-    local k, sw, shh = ov_scale()
-    if ov and ov.shape == sh and ov.k == k and ov.w:IsValid() and ov.w:IsInViewport() then
+    local k, sw, shh, sx = ov_scale()
+    if ov and ov.shape == sh and ov.k == k and ov.sx == sx and ov.w:IsValid() and ov.w:IsInViewport() then
         local words = texts_of(node, {})
         if #words == #ov.texts and set_lives(ov, node) then
             for i, s in ipairs(words) do
@@ -860,11 +864,12 @@ local function overlay(node)
     local body = build(P, node)
     if body then
         local s = canvas:AddChildToCanvas(body)
-        if k < 1.0 then
-            -- laid out over a screen 1/k as big, then drawn k as big from the top left: the same layout, smaller
+        if k < 1.0 or sx > 0 then
+            -- laid out over a screen 1/k as big, then drawn k as big from the top left: the same layout, smaller (on
+            -- triple screens: over the middle screen, from its top left)
             s:SetAnchors({Minimum = {X = 0.0, Y = 0.0}, Maximum = {X = 0.0, Y = 0.0}})
             s:SetAlignment({X = 0.0, Y = 0.0})
-            s:SetPosition({X = 36.0, Y = 30.0})
+            s:SetPosition({X = sx + 36.0, Y = 30.0})
             s:SetSize({X = (sw - 72.0) / k, Y = (shh - 60.0) / k})
             body:SetRenderTransformPivot({X = 0.0, Y = 0.0})
             body:SetRenderScale({X = k, Y = k})
@@ -875,7 +880,7 @@ local function overlay(node)
     end
     -- (with a button in it, RANKED's chat: the mouse reaches it; anything else over the stage never takes a click)
     w:SetVisibility(#P.buttons > 0 and K.SELF_HIT or K.NOT_HIT)
-    P.shape, P.k = sh, k
+    P.shape, P.k, P.sx = sh, k, sx
     ov = P
 end
 
@@ -924,7 +929,8 @@ local function chat_open(t)
     s:SetAutoSize(true)
     s:SetAnchors({Minimum = {X = 0.0, Y = 1.0}, Maximum = {X = 0.0, Y = 1.0}})
     s:SetAlignment({X = 0.0, Y = 1.0})
-    s:SetPosition({X = 36.0, Y = -250.0})
+    local _k, _w, _h, sx = ov_scale()                     -- (triple screens: on the middle one, as the overlay)
+    s:SetPosition({X = sx + 36.0, Y = -250.0})
     local e = P.edits[1]
     if not e then w:RemoveFromParent() return end
     chatbox = {w = w, e = e.w, had = false, t = t}
