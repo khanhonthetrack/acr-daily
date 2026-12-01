@@ -238,3 +238,42 @@ test('a run the admin rejected is no result to comment on', async () => {
   db.prepare("UPDATE runs SET status = 'rejected' WHERE steam_id = ?").run(ANN);
   assert.equal((await say(env, ANN, `${today()}/1`, 'hello')).status, 409);
 });
+
+// a WAV of `ms` of silence, mono 16-bit at `rate` (the app's post-race interview records 8 kHz)
+function wav(ms, rate = 8000) {
+  const n = Math.round(rate * ms / 1000), b = Buffer.alloc(44 + n * 2);
+  b.write('RIFF', 0); b.writeUInt32LE(36 + n * 2, 4); b.write('WAVE', 8); b.write('fmt ', 12); b.writeUInt32LE(16, 16);
+  b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(rate, 24); b.writeUInt32LE(rate * 2, 28);
+  b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(n * 2, 40);
+  return b.toString('base64');
+}
+
+test('the post-race interview\'s voice message: who drove it only, 30 s at most, on TV with the answers, hidden with its comment', async () => {
+  const { env, db } = world();
+  dailyRun(db, ANN, 'finished', 200000);
+  const on = `${today()}/1`;
+  let r = await call(env, 'POST', '/api/comments/voice', ANN, { on, wav: wav(12000) });
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  assert.deepEqual(r.body.voice, { on, ms: 12000 });
+  assert.equal((await call(env, 'POST', '/api/comments/voice', CAL, { on, wav: wav(5000) })).status, 409);   // not driven
+  assert.equal((await call(env, 'POST', '/api/comments/voice', ANN, { on, wav: wav(32000) })).status, 413);
+  assert.equal((await call(env, 'POST', '/api/comments/voice', ANN, { on, wav: wav(200) })).status, 400);
+  assert.equal((await call(env, 'POST', '/api/comments/voice', ANN, { on, wav: 'bm90IGEgd2F2' })).status, 400);
+  // TV: the answer with it (a voice alone counts as one), its file to play
+  const live = (await call(env, 'GET', `/api/comments/live?on=${encodeURIComponent(on)}`, BEN)).body;
+  assert.equal(live.answers.length, 1);
+  assert.equal(live.answers[0].voiceMs, 12000);
+  const id = live.answers[0].voice;
+  const get = await worker.fetch(new Request('https://acrdaily.com/api/comments/voice/' + id, { headers: {
+    Authorization: 'Bearer ' + tokenOf(BEN), 'User-Agent': 'ACR-Daily/0.1.6 public' } }), env, { waitUntil() {} });
+  assert.equal(get.status, 200);
+  assert.equal(get.headers.get('content-type'), 'audio/wav');
+  assert.equal((await get.arrayBuffer()).byteLength, 44 + 8000 * 12 * 2);
+  // sent again: the new one in its place; the comment taken down: no voice either
+  await call(env, 'POST', '/api/comments/voice', ANN, { on, wav: wav(3000) });
+  assert.equal((await call(env, 'GET', `/api/comments/live?on=${encodeURIComponent(on)}`, BEN)).body.answers[0].voiceMs, 3000);
+  db.prepare('UPDATE comments SET hidden = 1').run();
+  const gone = await worker.fetch(new Request('https://acrdaily.com/api/comments/voice/' + id, { headers: {
+    Authorization: 'Bearer ' + tokenOf(BEN), 'User-Agent': 'ACR-Daily/0.1.6 public' } }), env, { waitUntil() {} });
+  assert.equal(gone.status, 404);
+});

@@ -113,7 +113,7 @@ SCENE_VOICE = {'L': 'lead', 'C': 'colour', 'J': 'reporter'}
 WHEN = {'any', 'studio', 'car', 'slow', 'fast', 'crash', 'snow', 'rain', 'fog', 'night', 'morning', 'evening',
         'montecarlo', 'sweden', 'wales', 'greece', 'alsace', 'london', 'portugal', 'thierache', 'chile', 'spain',
         'corsica', 'kenya', 'mexico', 'germany', 'italy', 'groupb', 'wrc', 'rally2', 'rally4', 'groupa', 'classic',
-        'christmas', 'newyear', 'halloween', 'monday', 'friday', 'weekend', 'hot', 'cold'}
+        'christmas', 'newyear', 'halloween', 'monday', 'friday', 'weekend', 'hot', 'cold', 'nearsplit', 'aftersplit'}
 FUN_GROUPS = ('funny_drive', 'colour_funny')     # (and every line of a *funny* file: the other one may laugh after it)
 
 
@@ -349,7 +349,7 @@ def names_lines(lang):
     return out
 
 
-SLOT = re.compile(r'\{(TIME|GAP|CLOCK)\}')     # a number said in the line (numbers.py's clips, put in while watching)
+SLOT = re.compile(r'\{(TIME|GAP|CLOCK|RANK|RATING|RACES|COUNTRY)\}')     # a number said in the line (numbers.py's clips, put in while watching)
 
 
 def pieces(x):
@@ -550,6 +550,7 @@ def main():
     import threading
     from concurrent.futures import ThreadPoolExecutor
     lock, done = threading.Lock(), [0]
+    polished = {}
 
     def one(item):
         x, f, d = item
@@ -560,6 +561,14 @@ def main():
             data = synth(key, d)
         with open(os.path.join(folder, f), 'wb') as fh:
             fh.write(data)
+        if a.lang == 'en':                # (trimmed and levelled as all the others: polish.py)
+            try:
+                import polish
+                if polish.clip(os.path.join(folder, f), x['v']):
+                    with lock:
+                        polished[f] = x['v']
+            except Exception as e:        # (no ffmpeg: as recorded; polish.py later)
+                print('  polish: %s' % e, flush=True)
         with lock:
             add_usage(billable(d))
             done[0] += 1
@@ -570,6 +579,12 @@ def main():
     with ThreadPoolExecutor(max_workers=max(1, a.workers)) as pool:
         for r in pool.map(one, todo):
             pass
+    if polished:                          # (polish.py's record of what is done: these too)
+        import polish
+        got = polish.load_done()
+        got.update(polished)
+        with open(polish.DONE, 'w', encoding='utf-8') as fh:
+            json.dump(got, fh, separators=(',', ':'))
     keep = write_bank(a.lang, lines, voices)
     print('bank.json: %d lines, %.1f min of speech' % (len(keep), sum(x['ms'] for x in keep) / 60000.0))
 

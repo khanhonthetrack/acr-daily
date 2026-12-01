@@ -1230,7 +1230,8 @@ def overlay(ig):
         pop = None
     right = col(_bug(w, now, fol is not None, bool(rows)), sp(h=14),
                 _splits_panel(w, fol, now, entries[0].get('name') if entries else '', codes)
-                if full and w.splits else None,
+                if full and w.splits and not getattr(w, 'tv', False) else None,   # (not on TV: the user, 1 Dec 2026)
+                tvshow.speaker_card(a, w, commentator._booth, now, kit) if getattr(w, 'tv', False) else None,
                 sp(h=12) if pop else None, pop, al='r')
     top = row(left, sp(fill=1), right)
     # bottom left: the spectator menu when open (the user, 21 Nov 2026: "bottom left with a X to close"), and the

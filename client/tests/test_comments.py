@@ -139,7 +139,8 @@ class Offers(unittest.TestCase):
         a.api.comment.assert_called_once_with(DAY + '/2', None, mock.ANY, 0)
 
     def test_the_questionnaire_on_the_pages(self):
-        """Its two steps drawn: the choices with NEXT (once one is picked), then the comment box with SEND and BACK."""
+        """POST-RACE INTERVIEW (the user, 1 Dec 2026): three tabs; the choices with NEXT (once one is picked) on to the
+        voice message (RECORD), the comment box on the TEXT tab; SEND and LATER always."""
         from acr_daily import ingamekit as k, questionnaire
         a = bare_app()
         questionnaire.offer(a, {'on': DAY + '/1', 'what': 'SS1', 'kind': 'daily', 'short': 'SS1'})
@@ -149,14 +150,18 @@ class Offers(unittest.TestCase):
         import json
         ids = lambda n: json.dumps(n)
         page = ids(questionnaire.panel(a, kit))
+        self.assertIn('POST-RACE INTERVIEW', page)
+        for want in ('quiz:tab:question', 'quiz:tab:voice', 'quiz:tab:text', 'quiz:send', 'quiz:close'):
+            self.assertIn(want, page)
         self.assertNotIn('quiz:next', page)
         self.assertNotIn('quiz.words', page)
         questionnaire.pick(a, 0)
         self.assertIn('quiz:next', ids(questionnaire.panel(a, kit)))
         questionnaire.next_step(a)
         page = ids(questionnaire.panel(a, kit))
-        for want in ('quiz.words', 'quiz:send', 'quiz:back', 'quiz:close'):
-            self.assertIn(want, page)
+        self.assertIn('quiz:rec', page)                          # (the voice message: RECORD)
+        questionnaire.tab(a, 'text')
+        self.assertIn('quiz.words', ids(questionnaire.panel(a, kit)))
 
     def test_never_after_a_time_trial_run(self):
         from acr_daily import ttui

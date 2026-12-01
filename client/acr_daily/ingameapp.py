@@ -547,6 +547,10 @@ class InGameApp:
                 questionnaire.send(self.app, lambda fn, *x: ui(self.app.root, fn, *x))
             elif what == 'close':
                 questionnaire.later(self.app)
+            elif what == 'tab':                   # (the post-race interview's tabs: question / voice / text)
+                questionnaire.tab(self.app, n)
+            elif what in ('rec', 'play', 'redo'):  # (its voice message: record / stop, listen as team radio, again)
+                questionnaire.voice(self.app, what)
         elif kind == 'card':                      # the card up, on the pages (card_bar): SEND, DRIVE, CLOSE
             card = self._card()
             if card is not None and arg in ('comment', 'drive', 'close'):
@@ -853,7 +857,8 @@ class InGameApp:
         from . import questionnaire                       # (the questionnaire after a run: here only)
         quiz = questionnaire.panel(self.app, {
             'box': box, 'col': col, 'row': row, 'sp': sp, 'size': size, 'txt': txt, 'edit': edit, 'primary': primary,
-            'quiet': quiet, 'btn': btn, 'c': {'WHITE': WHITE, 'SOFT': SOFT, 'PANEL': PANEL, 'PANEL2': PANEL2, 'LINE2': LINE2,
+            'quiet': quiet, 'btn': btn, 'kicker': kicker,
+            'c': {'WHITE': WHITE, 'SOFT': SOFT, 'PANEL': PANEL, 'PANEL2': PANEL2, 'LINE2': LINE2,
                                              'ACC': ACC, 'BG': BG, 'BAD': 'FF453A'}})
         card = self._card()
         s = card.snapshot() if card is not None else None

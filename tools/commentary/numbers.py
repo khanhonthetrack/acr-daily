@@ -221,7 +221,28 @@ def en_extra():
     second", sw1 "second" (one second)."""
     out = [('tn1', 'a tenth')] + [('tn%d' % k, en(k) + ' tenths') for k in range(2, 10)]
     out += [('hd1', 'a hundredth')] + [('hd%d' % k, en(k) + ' hundredths') for k in range(2, 10)]
-    return out + [('hs', 'half a second'), ('sw1', 'second')]
+    out += [('hs', 'half a second'), ('sw1', 'second')]
+    # a driver's world rank, rating, races (commentator.number_keys): 60..99, the hundreds, the thousands
+    tens = {6: 'sixty', 7: 'seventy', 8: 'eighty', 9: 'ninety'}
+    out += [('n%d' % k, tens[k // 10] + ('-' + en(k % 10) if k % 10 else '')) for k in range(60, 100)]
+    out += [('hn%d' % k, en(k) + ' hundred') for k in range(1, 10)]
+    out += [('th%d' % k, en(k) + ' thousand') for k in range(1, 10)]
+    # their country, said (commentator slot COUNTRY): every country in the world ranking on 1 Dec 2026
+    out += [('co_' + code.replace('-', '_'), name) for code, name in sorted(COUNTRIES.items())]
+    return out
+
+
+COUNTRIES = {'jp': 'Japan', 'fr': 'France', 'it': 'Italy', 'hu': 'Hungary', 'pl': 'Poland', 'be': 'Belgium',
+             'gb': 'Great Britain', 'br': 'Brazil', 'pt': 'Portugal', 'us': 'the United States', 'se': 'Sweden',
+             'ee': 'Estonia', 'nz': 'New Zealand', 'fi': 'Finland', 'ca': 'Canada', 'ch': 'Switzerland',
+             'nl': 'the Netherlands', 'cz': 'the Czech Republic', 'ru': 'Russia', 'gb-nir': 'Northern Ireland',
+             'gb-sct': 'Scotland', 'ar': 'Argentina', 'de': 'Germany', 'at': 'Austria', 'th': 'Thailand',
+             'rs': 'Serbia', 'sk': 'Slovakia', 'sg': 'Singapore', 'ro': 'Romania', 'my': 'Malaysia', 'pk': 'Pakistan',
+             'mg': 'Madagascar', 'hr': 'Croatia', 'li': 'Liechtenstein', 'kr': 'South Korea', 'jm': 'Jamaica',
+             'ir': 'Iran', 'gr': 'Greece', 'ge': 'Georgia', 'gb-eng': 'England', 'es': 'Spain', 'cy': 'Cyprus',
+             'cn': 'China', 'cl': 'Chile', 'au': 'Australia', 'al': 'Albania', 'lr': 'Liberia', 'za': 'South Africa',
+             'gb-wls': 'Wales', 'ie': 'Ireland', 'dk': 'Denmark', 'no': 'Norway', 'mx': 'Mexico', 'in': 'India',
+             'tr': 'Turkey', 'ua': 'Ukraine', 'lt': 'Lithuania', 'lv': 'Latvia', 'si': 'Slovenia', 'bg': 'Bulgaria'}
 
 
 def clips(lang):

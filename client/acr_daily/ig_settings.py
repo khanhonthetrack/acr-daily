@@ -110,7 +110,9 @@ def commentary_panel(a):
                                                           str(vol))),
                  setting(_('Chat between them'), _('Their little conversations in the quiet moments.'),
                          under=choices('comm_banter', [('off', _('OFF')), ('rare', _('RARE')), ('often', _('OFTEN'))],
-                                       o['banter'])))
+                                       o['banter'])),
+                 setting(_('Team radio'), _('Other drivers\' voice messages from their post-race interview, played on TV.'),
+                         switch('comm_radio', o['radio'])))
 
 
 def motion_panel(a):
@@ -401,7 +403,7 @@ def click(ig, action, arg):
         else:
             r['send'] = 'ask' if arg == 'ask' else 'auto'
         a.save_settings()
-    elif action in ('comm_on', 'comm_music', 'comm_vol', 'comm_banter'):   # (WATCH's commentators: commentator.py)
+    elif action in ('comm_on', 'comm_music', 'comm_vol', 'comm_banter', 'comm_radio'):   # (WATCH's commentators)
         from . import commentator
         c = a.s.setdefault('commentary', {})
         if action == 'comm_vol':
@@ -409,7 +411,7 @@ def click(ig, action, arg):
         elif action == 'comm_banter':
             c['banter'] = arg if arg in commentator.BANTER else commentator.DEFAULTS['banter']
         else:
-            c['on' if action == 'comm_on' else 'music'] = on
+            c[{'comm_on': 'on', 'comm_music': 'music', 'comm_radio': 'radio'}[action]] = on
         a.save_settings()
     elif action in ('mot_on', 'mot_when', 'mot_str', 'mot_flip'):   # (a motion rig: motion.py)
         mo = a.s.setdefault('motion', {})

@@ -883,6 +883,115 @@ class Goodbye(unittest.TestCase):
         self.assertNotEqual((self.b.now_line or {}).get('event'), 'signoff')
 
 
+class TvPlus(unittest.TestCase):
+    """The TV test's suggestions (the user, 1 Dec 2026: "Apply suggestions 1 to 9"): quiet before a split and the finish,
+    back to a chat cut short, who the drivers are, battles on the clock, numbers up to 9999."""
+
+    def booth(self, events=()):
+        b = cm.Booth(bank_of(ALL + list(events)), FakePlayer(), None, clock=lambda: 0.0, rnd=random.Random(3))
+        b.today = lambda: PLAIN_DAY
+        b.welcomed = True
+        return b
+
+    def test_numbers_and_countries(self):
+        self.assertEqual(cm.number_keys('en', 34), ['n34'])
+        self.assertEqual(cm.number_keys('en', 312), ['hn3', 'n12'])
+        self.assertEqual(cm.number_keys('en', 300), ['hn3'])
+        self.assertEqual(cm.number_keys('en', 3465), ['th3', 'hn4', 'n65'])
+        self.assertEqual(cm.number_keys('en', 2005), ['th2', 'n5'])
+        self.assertEqual(cm.slot_keys('en', 'COUNTRY', 'gb-sct'), ['co_gb_sct'])
+
+    def test_quiet_before_a_split_and_the_finish(self):
+        b = self.booth()
+        c = car(progress=0.5, length=10000.0, splits=[{'km': 5.2, 'ms': None}])
+        self.assertTrue(b._tense(c))                                  # (200 m before a split)
+        self.assertFalse(b._tense(dict(c, splits=[{'km': 5.2, 'ms': 123}])))   # (passed already)
+        self.assertTrue(b._tense(car(progress=0.97, length=10000.0)))   # (the last 300 m)
+        self.assertFalse(b._tense(car(progress=0.4, length=10000.0, splits=[{'km': 6.0, 'ms': None}])))
+
+    def test_back_to_a_chat_cut_short(self):
+        b = self.booth(['resume_colour'])
+        lines = [{'id': 's%d' % i, 'e': 'scene', 'v': 'colour' if i % 2 else 'lead', 't': 'x', 'f': 's.mp3', 'ms': 1000,
+                  'sc': 'z', 'n': i} for i in range(5)]
+        b.push('scene', 0.0, line=lines[1], rest=lines[2:])          # (a chat, its next lines waiting)
+        b.push('stop', 0.0)
+        self.assertEqual(b.step(0.0, 80), 'stop')                    # (something happened: said, the chat put aside)
+        self.assertEqual([x['id'] for x in b._cut['lines']], ['s1', 's2', 's3', 's4'])
+        b.now_line['until'] = 1.0
+        b.step(1.0, 80)
+        b.pending = []
+        self.assertTrue(b._resume(5.0))
+        self.assertEqual(b.pending[0]['event'], 'resume_colour')       # ("As I was saying, David", then the rest)
+        self.assertEqual([x['id'] for x in b.pending[0]['rest']], ['s1', 's2', 's3', 's4'])
+        self.assertFalse(b._resume(6.0))
+
+    def test_a_battle_on_the_clock(self):
+        b = self.booth(['battle_ahead', 'battle_behind', 'colour_battle'])
+        c = car(id=1, name='Kalle', gap=1200, rivals=[{'id': 2, 'name': 'Ott', 'gap': 900, 'progress': 0.4}])
+        self.assertTrue(b._battle(c, 100.0))
+        self.assertEqual((b.pending[0]['event'], b.pending[0]['vals']), ('battle_behind', {'GAP': 300}))
+        self.assertEqual((b.battle['a'], b.battle['b']), ('Kalle', 'Ott'))
+        b.pending = []
+        self.assertFalse(b._battle(c, 110.0))                          # (not again so soon)
+        self.assertFalse(self.booth()._battle(dict(c, rivals=[dict(c['rivals'][0], gap=-4000)]), 100.0))   # (far)
+
+    def test_who_they_are_after_their_name(self):
+        b = self.booth(['fact_rank', 'colour_fact_rank', 'fact_top'])
+        with mock.patch.object(cm.facts, 'of', return_value={'rank': 34, 'rating': 2400, 'races': 1, 'country': ''}):
+            c = car(sid='765', name='Kalle')
+            self.assertFalse(b._fact(c, 100.0))                         # (their name not said yet)
+            b.name_at = {'765': 95.0}
+            b.rnd = SimpleNamespace(random=lambda: 0.0, choice=random.choice, uniform=random.uniform)
+            self.assertTrue(b._fact(c, 100.0))
+            self.assertIn(b.pending[0]['event'], ('fact_rank', 'colour_fact_rank'))
+            self.assertEqual(b.pending[0]['vals']['RANK'], 34)
+            self.assertEqual(b.card['sid'], '765')                      # (their card on TV meanwhile)
+
+
+class InterviewAndRadio(unittest.TestCase):
+    """The post-race interview (the user, 1 Dec 2026): three tabs, a voice message, played on TV as team radio."""
+
+    def test_team_radio_effect(self):
+        import array
+        import wave
+        from acr_daily import radio
+        d = tempfile.mkdtemp()
+        src, dst = os.path.join(d, 'in.wav'), os.path.join(d, 'out.wav')
+        with wave.open(src, 'wb') as w:
+            w.setnchannels(1)
+            w.setsampwidth(2)
+            w.setframerate(8000)
+            w.writeframes(array.array('h', (int(9000 * ((i // 20) % 2 * 2 - 1)) for i in range(16000))).tobytes())
+        ms = radio.team_radio(src, dst)
+        self.assertGreater(ms, 2000)                                    # (the beeps and static either end)
+        self.assertEqual(radio.wav_ms(dst), ms)
+
+    def test_tabs_and_sending_what_was_done(self):
+        from acr_daily import questionnaire
+        sent = []
+        app = SimpleNamespace(s={}, api=SimpleNamespace(comment=lambda *a: sent.append(('comment',) + a),
+                                                        comment_voice=lambda on, b: sent.append(('voice', on, len(b)))),
+                              sub_l=SimpleNamespace(configure=lambda **k: None))
+        questionnaire.offer(app, {'on': '2026-12-01/1', 'what': 'SS1', 'kind': 'daily', 'short': 'SS1'})
+        z = app.quiz
+        self.assertEqual(z['tab'], 'question')
+        questionnaire.tab(app, 'voice')
+        self.assertEqual(z['tab'], 'voice')
+        questionnaire.send(app, lambda fn, *x: fn(*x))
+        self.assertIn('first', z['err'])                                # (nothing done yet)
+        path = os.path.join(tempfile.mkdtemp(), 'v.wav')
+        with open(path, 'wb') as f:
+            f.write(b'RIFF' + b'\0' * 100)
+        z['voice'] = {'path': path, 'ms': 4000}
+        questionnaire.pick(app, 1)
+        import threading
+        done = threading.Event()
+        questionnaire.send(app, lambda fn, *x: (fn(*x), done.set()))
+        done.wait(5)
+        self.assertEqual([s[0] for s in sent], ['comment', 'voice'])
+        self.assertIsNone(app.quiz)
+
+
 class JimmieWeather(unittest.TestCase):
     """Jimmie's chats from the roadside fit the day (the user, 1 Dec 2026: "it's hot here, it's cold here")."""
 
@@ -899,7 +1008,8 @@ class JimmieWeather(unittest.TestCase):
 
 class Settings(unittest.TestCase):
     def test_defaults_and_the_menu(self):
-        self.assertEqual(cm.opts({}), {'on': True, 'text': False, 'music': True, 'volume': 80, 'banter': 'often'})
+        self.assertEqual(cm.opts({}), {'on': True, 'text': False, 'music': True, 'volume': 80, 'banter': 'often',
+                                       'radio': True})
         self.assertEqual(cm.opts({'commentary': {'banter': 'lots'}})['banter'], 'often')
         from acr_daily import ig_settings                       # (SETTINGS > Commentary > Chat between them)
         a = SimpleNamespace(s={}, save_settings=lambda: None)

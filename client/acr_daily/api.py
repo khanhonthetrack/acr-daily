@@ -711,6 +711,29 @@ class Api:
             body.update(q=q, a=int(a))
         return self._req('POST', '/api/comments', body, auth=True)
 
+    def comment_voice(self, on, wav_bytes):
+        """The post-race interview's voice message on a run (a mono 16-bit WAV, 30 s at most: radio.py records it):
+        {voice: {on, ms}}. Sent again: the new one in its place."""
+        import base64
+        return self._req('POST', '/api/comments/voice', {'on': on, 'wav': base64.b64encode(wav_bytes).decode('ascii')},
+                         auth=True, timeout=30)
+
+    def voice_file(self, vid):
+        """A driver's voice message (TV's team radio) -> the WAV's bytes; ApiError when gone or hidden."""
+        if not self.base:
+            raise ApiError(_('no server set'))
+        headers = {'User-Agent': USER_AGENT}
+        if self.s.get('token'):
+            headers['Authorization'] = 'Bearer ' + self.s['token']
+        req = urllib.request.Request(self.base + '/api/comments/voice/%d' % int(vid), headers=headers)
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                return r.read(2 * 1024 * 1024)
+        except urllib.error.HTTPError as e:
+            raise ApiError(str(e), e.code) from None
+        except (urllib.error.URLError, OSError, ValueError) as e:
+            raise ApiError(_('server not reachable (%s)') % getattr(e, 'reason', e), unreachable=True) from None
+
     def comments_live(self, on):
         """The latest answers to the questionnaire on a daily (TV's reporter and its poll): {answers: [{id, name,
         steamId, ms, status, q, a, updated}], poll: {q, counts, n} | None}."""

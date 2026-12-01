@@ -15,6 +15,7 @@ titles once in a while (AGAIN_S), not at every move.
 The music: commentary/music/*.mp3 (SOURCE.txt: a Pixabay track, cut), played by Windows' MCI as the voices are, in a
 thread of its own, its volume moved smoothly (fades, ducking under a voice). SETTINGS > Commentary > Music: off, none."""
 import ctypes
+import math
 import os
 import queue
 import random
@@ -483,6 +484,7 @@ class Reporter:
         self.now = None            # the report on screen: the answer told ({name, ms, q, a, ...}), with 'until'
         self.poll_at = -1e9        # the poll's window last shown
         self.poll_until = -1e9
+        self.radio = {}            # a voice message's id -> (its team radio WAV, ms), None while made, False: failed
 
     def reset(self, on, now):
         if on != self.on:
@@ -528,13 +530,36 @@ class Reporter:
 
     def _ask_live(self, a, on):
         self.live = a.api.comments_live(on) or {}
+        # the drivers' voice messages (the post-race interview: questionnaire.py) fetched and made team radio ahead of
+        # being played (radio.team_radio), one at a time, the newest first; not with SETTINGS' team radio off
+        from .commentator import opts
+        if not opts(getattr(a, 's', {})).get('radio', True):
+            return
+        for x in self.live.get('answers') or ():
+            vid = x.get('voice')
+            if vid and vid not in self.radio:
+                self.radio[vid] = None
+                try:
+                    from . import radio, settings
+                    folder = os.path.join(settings.DIR, 'commentary-radio')
+                    os.makedirs(folder, exist_ok=True)
+                    src = os.path.join(folder, 'v%d.wav' % int(vid))
+                    with open(src, 'wb') as f:
+                        f.write(a.api.voice_file(vid))
+                    dst = os.path.join(folder, 'r%d.wav' % int(vid))
+                    self.radio[vid] = (dst, radio.team_radio(src, dst, seed=int(vid)))
+                except Exception:
+                    self.radio[vid] = False
+                break
 
     def pick(self, bank):
         """The answer to tell next: the newest not told yet that her recorded lines cover (a finish first), or None."""
         fresh = [x for x in self.live.get('answers') or () if (x.get('id'), x.get('updated')) not in self.told and
-                 x.get('q') is not None and x.get('a') is not None and bank.has(rep_event(x['q'], x['a']))]
+                 ((x.get('q') is not None and x.get('a') is not None and bank.has(rep_event(x['q'], x['a']))) or
+                  self.radio.get(x.get('voice')))]
+        radio = [x for x in fresh if self.radio.get(x.get('voice'))]   # (a team radio ready: those first)
         done = [x for x in fresh if x.get('ms')]
-        return (done or fresh or [None])[0]
+        return (radio or done or fresh or [None])[0]
 
     def tell(self, booth, now):
         """An answer told: the booth's handover (the driver's name and time when it can say them), her line for that
@@ -544,8 +569,20 @@ class Reporter:
         x = self.pick(bank) if bank is not None else None
         if x is None:
             return False
-        hers = pick_line(bank.by_event.get(rep_event(x['q'], x['a'])) or [], booth.history, booth.rnd)
-        if hers is None:
+        hers = pick_line(bank.by_event.get(rep_event(x['q'], x['a'])) or [], booth.history, booth.rnd) \
+            if x.get('q') is not None and x.get('a') is not None else None
+        # their voice message as team radio (the user, 1 Dec 2026: "the recording can be played (and introduced by
+        # Jimmie) with a radio sound just like in F1"): Jimmie's intro, the radio, the booth's word on it
+        got = self.radio.get(x.get('voice'))
+        if got:
+            intro = pick_line(bank.by_event.get('radio_intro') or [], booth.history, booth.rnd)
+            react = pick_line(bank.by_event.get('radio_react') or [], booth.history, booth.rnd)
+            clip = {'id': 'radio-%s' % x.get('voice'), 'e': 'radio', 'v': 'radio', 't': '', 'path': got[0],
+                    'ms': got[1], 'who': x.get('name') or ''}
+            hers = [y for y in ((hers if booth.rnd.random() < 0.5 else None), intro, clip, react) if y is not None]
+        elif hers is not None:
+            hers = [hers]
+        if not hers:
             return False
         self.told.add((x.get('id'), x.get('updated')))
         name = bank.name_line(x.get('steamId'), x.get('name'), 'interview')
@@ -561,11 +598,11 @@ class Reporter:
         if jim is not None and name is not None and booth.rnd.random() >= 0.7:
             jim = None                    # (the booth named them already: his own only now and then)
         if name is not None:              # ("Jimmie's just spoken to Kalle!", "They did 4:12.3!", his)
-            first, rest = name, [y for y in (then, jim, hers) if y is not None]
+            first, rest = name, [y for y in (then, jim) if y is not None] + hers
         else:                             # ("...a driver who did 4:12.3!" or "Over to the stage!", his)
             first = one('reporter_anon_time') if ms else None
             first = first or one('reporter_call')
-            rest = [y for y in (jim, hers) if y is not None]
+            rest = [y for y in (jim,) if y is not None] + hers
         if first is None:
             return False
         booth.push('reporter_call', now, prio=7, exp=8.0, line=first, rest=rest, rest_event='reporter',
@@ -591,6 +628,24 @@ def middle(a, w, now, kit):
     NAVY, RED, WHITE, SOFT = kit['NAVY'], kit['RED'], kit['WHITE'], kit['SOFT']
     from . import i18n, questionnaire
     from .judge import fmt_ms
+    from . import commentator
+    booth = commentator._booth
+    # left: the driver's card while their name is said, or two in a battle on the clock; right: Jimmie in the crowd while
+    # he talks, else the reporter's window / the poll below
+    left = battle_panel(w, booth, now, kit) or driver_card(w, booth, now, kit)
+    jim = jimmie_panel(w, booth, now, kit)
+    right = jim if jim is not None else _middle_right(a, w, now, kit)
+    if left is None and right is None:
+        return None
+    return row(sp(w=30), left, sp(fill=1), right, sp(w=30) if right is not None else None, va='b')
+
+
+def _middle_right(a, w, now, kit):
+    box, col, row, sp, size, txt, img = kit['box'], kit['col'], kit['row'], kit['sp'], kit['size'], kit['txt'], \
+        kit['img']
+    NAVY, RED, WHITE, SOFT = kit['NAVY'], kit['RED'], kit['WHITE'], kit['SOFT']
+    from . import i18n, questionnaire
+    from .judge import fmt_ms
     r = reporter.now
     if r is not None:
         pic = portrait('reporter', 88)
@@ -605,8 +660,7 @@ def middle(a, w, now, kit):
                   va='c')
         said = col(txt(questionnaire.words(q['q']) if q else '', 15, 'semi', SOFT, wrap=True),
                    txt(ans, 20, 'bold', WHITE, wrap=True, pad=[0, 2, 0, 0]) if ans else None)
-        return row(sp(fill=1), size(box(col(head, sp(h=12), who, sp(h=6), said), bg=NAVY, a=0.9, p=[0, 10, 18, 14],
-                                        r=4), w=520), sp(w=30))
+        return size(box(col(head, sp(h=12), who, sp(h=6), said), bg=NAVY, a=0.9, p=[0, 10, 18, 14], r=4), w=520)
     if now < reporter.poll_until:
         p = reporter.live.get('poll') or {}
         q = questionnaire.by_id(p.get('q'))
@@ -620,13 +674,224 @@ def middle(a, w, now, kit):
                                 txt('%d%%' % pct, 17, 'bold', WHITE), va='c'),
                             row(size(box(None, bg=RED if n == max(p['counts']) else '5C6A84'), w=max(4, 4 * pct), h=8),
                                 sp(fill=1)), pad=[0, 8, 0, 0]))
-        return row(sp(fill=1), size(box(col(txt(_('THE DRIVERS SAY'), 13, 'bold', SOFT, sp=220),
-                                            txt(questionnaire.words(q['q']), 22, 'bold', WHITE, wrap=True,
-                                                pad=[0, 4, 0, 6]),
-                                            *bars,
-                                            txt(_('%d answers today') % p['n'], 13, 'semi', SOFT, pad=[0, 10, 0, 0])),
-                                        bg=NAVY, a=0.9, p=[18, 14, 18, 14], r=4), w=470), sp(w=30))
+        return size(box(col(txt(_('THE DRIVERS SAY'), 13, 'bold', SOFT, sp=220),
+                            txt(questionnaire.words(q['q']), 22, 'bold', WHITE, wrap=True, pad=[0, 4, 0, 6]),
+                            *bars,
+                            txt(_('%d answers today') % p['n'], 13, 'semi', SOFT, pad=[0, 10, 0, 0])),
+                        bg=NAVY, a=0.9, p=[18, 14, 18, 14], r=4), w=470)
     return None
+
+
+# ---------------------------------------------------------------------- who is talking, who is driving
+# (the user, 1 Dec 2026, with a picture of F1's radio cards: "Apply suggestions 1 to 9. For suggestion 7, can you sometimes
+# put an animation of a crowd person and let them be Jimmie? With a microphone?")
+VOICE_COLOUR = {'lead': 'E30613', 'colour': '3AA0FF', 'reporter': 'FFB020'}
+WAVE_BARS = 9                     # bars each side of the picture
+JIMMIE_BIG_P = 0.5                # a chat or a report of Jimmie's shown with him in the crowd (else his card), this often
+
+
+def _voice_now(booth, now):
+    """(voice, line) of what is being said now, or (None, None)."""
+    if booth is None or not booth.speaking(now):
+        return None, None
+    n = booth.now_line or {}
+    return (n.get('voice') or (n.get('line') or {}).get('v') or 'lead'), n.get('line') or {}
+
+
+def jimmie_big(booth, now):
+    """Jimmie talking now, and this chat or report of his shown with him in the crowd (one in two, the same for all its
+    lines: by its id)."""
+    v, line = _voice_now(booth, now)
+    if v != 'reporter':
+        return False
+    key = line.get('sc') or (booth.now_line or {}).get('event') or ''
+    return (sum(ord(ch) for ch in key) % 100) < JIMMIE_BIG_P * 100
+
+
+def _wave(now, colour, kit, n=WAVE_BARS, seed=0, quiet=False):
+    """A voice's bars, moving while it talks (the user's picture: F1's radio card)."""
+    box, row, sp, size = kit['box'], kit['row'], kit['sp'], kit['size']
+    out = []
+    for i in range(n):
+        if quiet:
+            h = 3
+        else:
+            k = math.sin(now * (7.1 + 1.7 * ((i * 5 + seed) % 7)) + i * 1.3 + seed) * 0.5 + 0.5
+            env = 0.35 + 0.65 * (math.sin(now * 2.3 + seed) * 0.5 + 0.5)
+            h = max(3, int(4 + 46 * k * env * (1.0 - abs(i - n / 2.0) / (n * 0.9))))
+        out.append(size(box(None, bg=colour), w=6, h=h, va='c'))
+        out.append(sp(5))
+    return row(*out, va='c')
+
+
+def speaker_card(a, w, booth, now, kit):
+    """Who is talking, in the top right on TV: their role, their picture between their voice's bars, their name (F1's
+    radio card). None while nobody talks, or while Jimmie talks in the crowd (jimmie_panel)."""
+    if not getattr(w, 'tv', False):
+        return None
+    v, line = _voice_now(booth, now)
+    if v is None or (v == 'reporter' and jimmie_big(booth, now)):
+        return None
+    box, col, row, sp, size, txt, img = kit['box'], kit['col'], kit['row'], kit['sp'], kit['size'], kit['txt'], \
+        kit['img']
+    NAVY, WHITE, SOFT = kit['NAVY'], kit['WHITE'], kit['SOFT']
+    from . import i18n
+    lead, colour = names(booth)
+    if v == 'radio':                                  # (a driver's voice message, played as team radio)
+        name, role, c, pic = line.get('who') or '', _('TEAM RADIO'), 'FFFFFF', None
+    else:
+        name = {'lead': lead, 'colour': colour}.get(v) or REPORTER_NAMES.get(i18n.lang(), 'Jimmie')
+        role = {'lead': _('COMMENTARY'), 'colour': _('ANALYSIS')}.get(v, _('AT THE STAGE'))
+        c = VOICE_COLOUR.get(v, 'E30613')
+        pic = portrait(v, 76)
+    seed = {'lead': 1, 'colour': 3, 'reporter': 5}.get(v, 0)
+    head = box(row(txt(role, 13, 'bold', WHITE, sp=180), sp(fill=1),
+                   size(box(None, bg=c, r=5), w=10, h=10, va='c'), va='c'), bg='0B1222', p=[14, 6, 12, 6])
+    mid = row(sp(fill=1), _wave(now, c, kit, seed=seed), sp(6), img(pic, 76, 76) if pic else sp(76), sp(6),
+              _wave(now + 0.37, c, kit, seed=seed + 2), sp(fill=1), va='c')
+    foot = row(size(box(None, bg=c), w=6, h=26, va='c'), sp(10), txt(name.upper(), 26, 'bold', WHITE, sp=60), va='c')
+    return size(col(size(box(None, bg='E30613'), h=4), head, box(mid, bg=NAVY, a=0.88, p=[6, 8, 6, 8]),
+                    box(foot, bg='05080F', a=0.92, p=[12, 7, 12, 7])), w=380)
+
+
+def jimmie_frame(mouth, crowd, size_px=300):
+    """Jimmie in the crowd with his microphone (the user, 1 Dec 2026: "an animation of a crowd person and let them be
+    Jimmie? With a microphone?"): a drawn picture, one of four (mouth open or not, the crowd's arms up or not) -> its
+    PNG's path, made once in the settings folder; None without Pillow."""
+    try:
+        from PIL import Image, ImageDraw
+        from . import settings
+    except ImportError:
+        return None
+    folder = os.path.join(settings.DIR, 'hud', 'app')
+    out = os.path.join(folder, 'jimmie-v2-%d%d-%d.png' % (mouth, crowd, size_px))
+    if os.path.exists(out):
+        return out
+    k = 3
+    W, H = size_px * k, int(size_px * 0.8) * k
+    im = Image.new('RGBA', (W, H), (14, 20, 34, 255))
+    d = ImageDraw.Draw(im)
+    for y in range(H):                                    # (a dusk sky behind the crowd)
+        f = y / H
+        d.line([(0, y), (W, y)], fill=(int(30 + 30 * (1 - f)), int(40 + 22 * (1 - f)), int(70 + 30 * (1 - f)), 255))
+    rnd = random.Random(7)
+    for row_i, (y0, s, shade) in enumerate(((0.52, 0.16, 66), (0.62, 0.2, 96))):   # (two rows of people)
+        x = -0.05 * W
+        while x < W * 1.05:
+            hw = s * W * (0.32 + 0.12 * rnd.random())
+            cy = y0 * H + (rnd.random() - 0.5) * 0.04 * H - (0.03 * H if crowd and rnd.random() < 0.6 else 0)
+            col_ = (shade + rnd.randint(-8, 8), shade + rnd.randint(-6, 6), shade + 14 + rnd.randint(-6, 6), 255)
+            d.ellipse([x - hw * 0.3, cy - hw * 0.62, x + hw * 0.3, cy - hw * 0.02], fill=col_)         # head
+            d.rounded_rectangle([x - hw * 0.5, cy, x + hw * 0.5, H], radius=hw * 0.3, fill=col_)      # body
+            if crowd and rnd.random() < 0.5:                                                         # an arm up
+                side = 1 if rnd.random() < 0.5 else -1
+                d.line([(x + side * hw * 0.4, cy + hw * 0.2), (x + side * hw * 0.65, cy - hw * 0.9)], fill=col_,
+                       width=int(hw * 0.18))
+                if rnd.random() < 0.4:                                                                 # a flag
+                    fx, fy = x + side * hw * 0.65, cy - hw * 0.9
+                    d.polygon([(fx, fy), (fx + side * hw * 0.7, fy + hw * 0.1), (fx, fy + hw * 0.4)],
+                              fill=rnd.choice([(227, 6, 19, 255), (255, 255, 255, 255), (58, 160, 255, 255),
+                                               (255, 176, 32, 255)]))
+            x += hw * (0.85 + 0.3 * rnd.random())
+    # Jimmie, in front: amber jacket, a cap, the microphone up to his mouth
+    cx, top = W * 0.5, H * 0.18
+    skin, jacket, cap = (226, 184, 150, 255), (255, 176, 32, 255), (24, 30, 46, 255)
+    d.rounded_rectangle([cx - W * 0.2, top + H * 0.5, cx + W * 0.2, H + 20], radius=W * 0.08, fill=jacket)   # body
+    d.polygon([(cx - W * 0.05, top + H * 0.5), (cx + W * 0.05, top + H * 0.5), (cx, top + H * 0.6)],
+              fill=(240, 240, 245, 255))                                                                   # collar
+    d.rectangle([cx - W * 0.035, top + H * 0.42, cx + W * 0.035, top + H * 0.52], fill=skin)                 # neck
+    d.ellipse([cx - W * 0.1, top + H * 0.08, cx + W * 0.1, top + H * 0.47], fill=skin)                      # head
+    d.chord([cx - W * 0.108, top + H * 0.03, cx + W * 0.108, top + H * 0.3], 180, 360, fill=cap)            # cap
+    d.rectangle([cx - W * 0.108, top + H * 0.155, cx + W * 0.16, top + H * 0.185], fill=cap)                 # its peak
+    for ex in (cx - W * 0.04, cx + W * 0.04):                                                                # eyes
+        d.ellipse([ex - W * 0.011, top + H * 0.235, ex + W * 0.011, top + H * 0.265], fill=(40, 30, 28, 255))
+    if mouth:                                                                                                # talking
+        d.ellipse([cx - W * 0.03, top + H * 0.33, cx + W * 0.03, top + H * 0.4], fill=(110, 36, 36, 255))
+    else:
+        d.arc([cx - W * 0.035, top + H * 0.3, cx + W * 0.035, top + H * 0.37], 20, 160, fill=(120, 50, 45, 255),
+              width=int(W * 0.008))
+    # the arm and the microphone (red foam, ACR DAILY's) held to the chin
+    d.line([(cx + W * 0.17, top + H * 0.62), (cx + W * 0.11, top + H * 0.47)], fill=jacket, width=int(W * 0.05))
+    d.ellipse([cx + W * 0.085, top + H * 0.44, cx + W * 0.135, top + H * 0.5], fill=skin)                  # hand
+    d.line([(cx + W * 0.105, top + H * 0.45), (cx + W * 0.065, top + H * 0.38)], fill=(30, 30, 34, 255),
+           width=int(W * 0.018))                                                                           # handle
+    d.ellipse([cx + W * 0.04, top + H * 0.335, cx + W * 0.085, top + H * 0.39], fill=(227, 6, 19, 255))      # foam
+    im = im.resize((size_px, int(size_px * 0.8)), Image.LANCZOS)
+    try:
+        os.makedirs(folder, exist_ok=True)
+        im.save(out + '.tmp', 'PNG')
+        os.replace(out + '.tmp', out)
+    except OSError:
+        return None
+    return out
+
+
+def jimmie_panel(w, booth, now, kit):
+    """Jimmie at the roadside, in the crowd with his microphone, while he talks (jimmie_big): the crowd bouncing, his
+    mouth moving -> node or None."""
+    if not getattr(w, 'tv', False) or not jimmie_big(booth, now):
+        return None
+    box, col, row, sp, size, txt, img = kit['box'], kit['col'], kit['row'], kit['sp'], kit['size'], kit['txt'], \
+        kit['img']
+    NAVY, WHITE, SOFT = kit['NAVY'], kit['WHITE'], kit['SOFT']
+    from . import i18n
+    frame = jimmie_frame(int(now * 6) % 2, int(now * 2.2) % 2, 300)
+    name = REPORTER_NAMES.get(i18n.lang(), 'Jimmie').upper()
+    foot = row(size(box(None, bg=VOICE_COLOUR['reporter']), w=6, h=26, va='c'), sp(10),
+               col(txt(_('AT THE STAGE'), 12, 'bold', SOFT, sp=200), txt(name, 26, 'bold', WHITE, sp=60)),
+               sp(fill=1), _wave(now, VOICE_COLOUR['reporter'], kit, n=6, seed=5), va='c')
+    return size(col(size(box(None, bg='E30613'), h=4), img(frame, 300, 240) if frame else size(sp(), h=240),
+                    box(foot, bg='05080F', a=0.92, p=[12, 8, 12, 8])), w=300)
+
+
+def driver_card(w, booth, now, kit):
+    """The driver's card while their name is said (Booth.card): their flag, name, world rank, rating, races, team (the
+    world ranking: commentator.facts) -> node or None."""
+    c = getattr(booth, 'card', None) if booth is not None else None
+    if not getattr(w, 'tv', False) or not c or now > c.get('until', 0):
+        return None
+    box, col, row, sp, size, txt, img = kit['box'], kit['col'], kit['row'], kit['sp'], kit['size'], kit['txt'], \
+        kit['img']
+    NAVY, RED, WHITE, SOFT = kit['NAVY'], kit['RED'], kit['WHITE'], kit['SOFT']
+    from .commentator import facts
+    f = facts.of(c.get('sid')) or {}
+    flag = None
+    if f.get('country') and len(f['country']) == 2:
+        try:
+            from .ig_profile import flag_png
+            flag = flag_png(f['country'], 42, 28)
+        except Exception:
+            flag = None
+    stats = []
+    for label, val in ((_('WORLD'), '#%d' % f['rank'] if f.get('rank') else None),
+                       (_('RATING'), str(f['rating']) if f.get('rating') else None),
+                       (_('RACES'), str(f['races']) if f.get('races') else None)):
+        if val:
+            stats += [col(txt(label, 11, 'bold', SOFT, sp=200), txt(val, 24, 'bold', WHITE)), sp(22)]
+    team = f.get('team')
+    head = row(img(flag, 42, 28) if flag else None, sp(12) if flag else None,
+               txt((c.get('name') or '').upper(), 30, 'bold', WHITE, sp=40),
+               sp(10) if team else None, box(txt(team, 13, 'bold', WHITE), bg=RED, p=[6, 2, 6, 2]) if team else None,
+               va='c')
+    k = min(1.0, (now - (c['until'] - 6.0)) / 0.35)                    # (in quickly)
+    return box(col(head, sp(h=8), row(*stats) if stats else None), bg=NAVY, a=0.9 * max(0.0, k), p=[18, 12, 22, 12],
+               r=4)
+
+
+def battle_panel(w, booth, now, kit):
+    """Two on the stage close on the clock (Booth.battle): both names and the gap between them -> node or None."""
+    bt = getattr(booth, 'battle', None) if booth is not None else None
+    if not getattr(w, 'tv', False) or not bt or now > bt.get('until', 0):
+        return None
+    box, col, row, sp, size, txt = kit['box'], kit['col'], kit['row'], kit['sp'], kit['size'], kit['txt']
+    NAVY, RED, WHITE, SOFT = kit['NAVY'], kit['RED'], kit['WHITE'], kit['SOFT']
+    gap = abs(bt['gap']) / 1000.0
+    ahead, behind = (bt['a'], bt['b']) if bt['gap'] < 0 else (bt['b'], bt['a'])
+    return box(col(txt(_('BATTLE ON THE CLOCK'), 13, 'bold', SOFT, sp=220),
+                   row(txt(ahead.upper(), 24, 'bold', WHITE), sp(14), box(txt('-%.1f' % gap, 20, 'bold', WHITE),
+                                                                          bg=RED, p=[8, 2, 8, 2]), sp(14),
+                       txt(behind.upper(), 24, 'bold', SOFT), va='c', pad=[0, 6, 0, 0])),
+               bg=NAVY, a=0.9, p=[18, 12, 18, 12], r=4)
 
 
 def replay_bug(w, now, kit):

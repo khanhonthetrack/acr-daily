@@ -64,7 +64,8 @@ def offer(app, o, title=None):
     before = (getattr(app, '_comment_said', None) or {}).get(o['on']) or ''
     app.quiz = {'on': o['on'], 'what': o['what'], 'kind': o['kind'], 'short': o['short'],
                 'title': title or _('%s · YOUR RUN') % o['short'], 'q': q['id'], 'a': None,
-                'state': 'ask', 'err': None, 'step': 'answer', 'text': before, 'before': before}
+                'state': 'ask', 'err': None, 'step': 'answer', 'text': before, 'before': before,
+                'tab': 'question', 'voice': None}
 
 
 def pending(app):
@@ -80,17 +81,77 @@ def pick(app, i):
 
 
 def next_step(app):
-    """NEXT: the answer picked, on to the comment box."""
+    """NEXT: the answer picked, on to the voice message."""
     z = pending(app)
     if z and z['a'] is not None:
-        z['step'], z['err'] = 'comment', None
+        z['step'], z['err'], z['tab'] = 'comment', None, 'voice'
 
 
 def back(app):
     """BACK: the question again (the words typed kept)."""
     z = pending(app)
     if z:
-        z['step'], z['err'] = 'answer', None
+        z['step'], z['err'], z['tab'] = 'answer', None, 'question'
+
+
+TABS = ('question', 'voice', 'text')
+
+
+def tab(app, t):
+    """The post-race interview's tab (the user, 1 Dec 2026: "3 tabs, first one is multiple choice question, second is use
+    microphone for any comments to the interviewer (max 30secs). Third is text comments")."""
+    z = pending(app)
+    if z and t in TABS:
+        z['tab'], z['err'] = t, None
+
+
+def mic(app):
+    m = getattr(app, '_mic', None)
+    if m is None:
+        from . import radio, settings
+        m = app._mic = radio.Mic(os.path.join(settings.DIR, 'interview'))
+    return m
+
+
+def voice(app, what):
+    """The voice tab's buttons: 'rec' (record, or stop), 'play' (listen to it as TV will play it: team radio), 'redo'
+    (put it away)."""
+    z = pending(app)
+    if z is None:
+        return
+    m = mic(app)
+    if what == 'rec':
+        if m.state == 'recording':
+            m.stop()
+        else:
+            z['voice'] = None
+            m.start()
+    elif what == 'redo':
+        m.stop()
+        z['voice'] = None
+    elif what == 'play' and z.get('voice'):
+        def go(path=z['voice']['path']):
+            from . import radio
+            out = path[:-4] + '-radio.wav'
+            try:
+                radio.team_radio(path, out)
+                from . import commentator
+                p = commentator.booth(app).player
+                if p is not None:
+                    p.play(out, 90)
+            except Exception:
+                pass
+        threading.Thread(target=go, daemon=True).start()
+
+
+def _voice_state(app, z):
+    """The recording just saved: kept as the message to send."""
+    m = getattr(app, '_mic', None)
+    if m is not None and m.state == 'saved' and m.path and (z.get('voice') or {}).get('path') != m.path and \
+            not z.get('_voice_taken') == m.path:
+        z['voice'] = {'path': m.path, 'ms': m.ms}
+        z['_voice_taken'] = m.path
+    return m
 
 
 def text(app, words):
@@ -103,6 +164,9 @@ def text(app, words):
 
 def later(app):
     z = getattr(app, 'quiz', None)
+    m = getattr(app, '_mic', None)
+    if m is not None:                               # (put away while recording: the microphone off)
+        m.stop()
     if z:
         app.quiz_done = getattr(app, 'quiz_done', None) or set()
         app.quiz_done.add(z['on'])
@@ -112,18 +176,27 @@ def later(app):
 def send(app, ui):
     """SEND: the answer to the server (a thread); ui(fn, *args): back on the app's own thread."""
     z = pending(app)
-    if z is None or z['a'] is None:
+    if z is None:
         return
-    z['state'], z['err'] = 'sending', None
     # (the box as it was: nothing sent for the line, the one written before stays; changed, or emptied: that is sent)
     words = (z.get('text') or '').strip()
     line = None if words == (z.get('before') or '').strip() else words
+    vo = z.get('voice')
+    if z['a'] is None and line is None and not vo:   # (nothing to send yet)
+        z['err'] = _('Answer the question, record a message or write a line first.')
+        return
+    z['state'], z['err'] = 'sending', None
 
     def go():
         try:
             if z['on'].startswith('event:'):
                 app.flush_leagues()
-            app.api.comment(z['on'], line, z['q'], z['a'])
+            if z['a'] is not None or line is not None:
+                app.api.comment(z['on'], line if line is not None or z['a'] is None else None,
+                                z['q'] if z['a'] is not None else None, z['a'])
+            if vo:                                  # (the voice message, as recorded: TV makes it team radio)
+                with open(vo['path'], 'rb') as f:
+                    app.api.comment_voice(z['on'], f.read())
             err = None
         except Exception as e:                      # (ApiError, the network)
             err = str(e)
@@ -158,6 +231,8 @@ def panel(app, kit):
     box, col, row, sp, txt, primary, quiet, btn = (kit[k] for k in (
         'box', 'col', 'row', 'sp', 'txt', 'primary', 'quiet', 'btn'))
     c = kit['c']
+    if 'tab' in z:                                     # (the post-race interview: three tabs)
+        return _interview(app, z, q, kit)
     head = col(txt(z['title'], 20, 'bold', c['WHITE']), txt(z['what'], 16, 'medium', c['SOFT'], pad=[0, 2, 0, 0]))
     sending = z['state'] == 'sending'
     note = z['err'] and txt(_('Not sent: %s') % z['err'], 15, 'medium', c['BAD'], wrap=True, pad=[0, 6, 0, 0])
@@ -186,4 +261,65 @@ def panel(app, kit):
     return box(col(row(head, sp(fill=1), buttons, va='c'),
                    txt(words(q['q']), 19, 'semi', c['WHITE'], pad=[0, 12, 0, 8]),
                    row(*choices, va='c'), note),
+               bg=c['PANEL'], p=[18, 12, 18, 14], r=3, ol=c['ACC'], pad=[0, 12, 0, 0])
+
+
+def _interview(app, z, q, kit):
+    """POST-RACE INTERVIEW (the user, 1 Dec 2026): QUESTION (the multiple choice), VOICE (a message to Jimmie, 30 s at
+    most, played on TV as team radio), TEXT (the line on the run, on the results). SEND sends what was done of the
+    three; LATER puts it away."""
+    box, col, row, sp, txt, primary, quiet, btn, size = (kit[k] for k in (
+        'box', 'col', 'row', 'sp', 'txt', 'primary', 'quiet', 'btn', 'size'))
+    c = kit['c']
+    sending = z['state'] == 'sending'
+    m = _voice_state(app, z)
+    head = col(txt(_('POST-RACE INTERVIEW'), 20, 'bold', c['WHITE']),
+               txt(z['what'], 16, 'medium', c['SOFT'], pad=[0, 2, 0, 0]))
+    done = {'question': z['a'] is not None, 'voice': bool(z.get('voice')),
+            'text': bool((z.get('text') or '').strip()) and (z.get('text') or '').strip() != (z.get('before') or '').strip()}
+    tabs = []
+    for t, label in (('question', _('QUESTION')), ('voice', _('VOICE')), ('text', _('TEXT'))):
+        on = z['tab'] == t
+        tabs.append(btn('quiz:tab:' + t, (label + '  ✓') if done[t] else label, bg=c['WHITE'] if on else c['PANEL2'],
+                        hov=c['ACC'], foc=c['ACC'], fg=c['BG'] if on else c['SOFT'], hfg=c['WHITE'], sz=15, f='bold',
+                        p=[16, 6, 16, 6], r=2, ol=c['LINE2'], pad=[0 if not tabs else 6, 0, 0, 0]))
+    buttons = row(primary('quiz:send', _('SENDING…') if sending else _('SEND')), sp(8),
+                  quiet('quiz:close', _('LATER')), va='c')
+    if z['tab'] == 'voice':
+        rec = m is not None and m.state == 'recording'
+        if rec:
+            left = int(max(0, 30 - m.elapsed()))
+            status = txt(_('Recording… %d s left') % left, 18, 'bold', 'FF453A')
+        elif z.get('voice'):
+            status = txt(_('Your message: %d s') % max(1, round(z['voice']['ms'] / 1000.0)), 18, 'bold', c['WHITE'])
+        elif m is not None and m.state == 'failed':
+            status = txt(_('Could not record: %s') % (m.err or ''), 16, 'semi', c['BAD'], wrap=True)
+        else:
+            status = txt(_('Nothing recorded yet.'), 16, 'semi', c['SOFT'])
+        controls = row(primary('quiz:rec', _('■  STOP') if rec else _('●  RECORD')), sp(8),
+                       quiet('quiz:play', _('▶  LISTEN AS TEAM RADIO')) if z.get('voice') and not rec else None,
+                       sp(8) if z.get('voice') and not rec else None,
+                       quiet('quiz:redo', _('DELETE')) if z.get('voice') and not rec else None, va='c')
+        body = col(txt(_('Say a few words to Jimmie, our reporter at the stage: 30 seconds at most. Your message may be '
+                         'played as team radio on ACR DAILY TV, for everyone watching. Keep it friendly.'),
+                       16, 'semi', c['WHITE'], wrap=True, pad=[0, 0, 0, 10]),
+                   row(controls, sp(16), status, va='c'))
+    elif z['tab'] == 'text':
+        edit = kit['edit']
+        body = col(txt(_('Your comment on the run (optional): everyone sees it on the results.'), 17, 'semi',
+                       c['WHITE'], pad=[0, 0, 0, 8]),
+                   size(box(edit('quiz.words', z.get('text') or '', _('How did it go? One line.'), fill=1),
+                            bg=c['PANEL2'], p=[12, 7, 12, 7], r=2, ol=c['LINE2']), w=640, va='c'))
+    else:
+        choices = []
+        for i, a in enumerate(q['a']):
+            on = z['a'] == i
+            choices.append(btn('quiz:pick:%d' % i, words(a), bg=c['WHITE'] if on else c['PANEL2'], hov=c['ACC'],
+                               foc=c['ACC'], fg=c['BG'] if on else c['SOFT'], hfg=c['WHITE'], sz=16, f='semi',
+                               p=[14, 7, 14, 7], r=2, ol=c['LINE2'], pad=[0 if not choices else 8, 0, 0, 0]))
+        nxt = quiet('quiz:next', _('NEXT')) if z['a'] is not None else None     # (on to the voice message)
+        body = col(txt(words(q['q']), 19, 'semi', c['WHITE'], pad=[0, 0, 0, 8]),
+                   row(*choices, sp(12) if nxt else None, nxt, va='c'))
+    note = z['err'] and txt(_('Not sent: %s') % z['err'], 15, 'medium', c['BAD'], wrap=True, pad=[0, 6, 0, 0])
+    return box(col(row(head, sp(fill=1), buttons, va='c'), row(*tabs, va='c', pad=[0, 12, 0, 12]), body, note),
                bg=c['PANEL'], p=[18, 12, 18, 14], r=3, ol=c['ACC'], pad=[0, 12, 0, 0])

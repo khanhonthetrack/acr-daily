@@ -1,0 +1,198 @@
+# The TV suggestions, 1 Dec 2026 (the user: "Apply suggestions 1 to 9 ... Record more commentary lines to accommodate all
+# the changes"): back to a chat cut short, who the drivers are (the world ranking), battles on the clock, team radio.
+
+## resume_lead | lead | normal
+Anyway, Ava, where were we?
+Sorry, Ava, you were saying?
+Okay, back to our chat. Go on, Ava.
+Right, where was I?
+Anyway, as I was saying.
+Where were we? Oh yes.
+Sorry about that, Ava. Carry on.
+Okay, panic over. Where were we?
+Anyway, back to the important stuff.
+Right, sorry, go on.
+So, as I was saying, Ava.
+Back to it. Where were we, Ava?
+Okay, that settled, where were we?
+Anyway. Ava, you were telling me something.
+Let's pick that up again.
+Sorry, where was I going with that?
+
+## resume_colour | colour | normal
+Anyway, as I was saying.
+Right, where was I? Oh yes.
+As I was saying, David.
+Back to our little chat.
+Where were we? Ah, yes.
+Okay. Back to it.
+Anyway, David, before all that.
+So, where was I?
+Right, as I was saying.
+Okay, before we were so rudely interrupted.
+Anyway, I was saying.
+Let's get back to it, David.
+Where did we leave it? Oh, right.
+As I was about to say.
+Right. Picking up where we left off.
+Okay, where were we, David?
+
+## resume_reporter | reporter | normal
+Anyway, where was I? Oh yes!
+Back to me, guys! As I was saying!
+Okay, back at the stage! Where were we?
+Right, as I was saying, down here!
+Sorry, the crowd got loud! Where was I?
+Okay, picking it up again from the stage!
+Anyway! As I was saying!
+Right, back to the roadside!
+
+## fact_rank | lead | normal
+They're ranked {RANK} in the world.
+Number {RANK} in the world rankings.
+A world ranking of {RANK}, folks.
+That's the world number {RANK}.
+Ranked {RANK} in the world on ACR Daily.
+They come into this at {RANK} in the world.
+Currently {RANK} in the world rankings.
+That's a driver ranked {RANK} in the world.
+World number {RANK}, out on the stage now.
+They sit {RANK} in the world.
+
+## fact_top | lead | high
+One of the top ten drivers in the world, folks!
+A top-ten driver in the world rankings!
+This is one of the very best in the world!
+A real heavy hitter, top ten in the world!
+Top ten in the world. This should be quick!
+One of the world's elite, right here!
+This is world-class, top ten in the rankings!
+A top-ten driver in the world. Watch closely!
+
+## colour_fact_rank | colour | normal
+{RANK} in the world, David. They know what they're doing.
+They're {RANK} in the world rankings. Very respectable.
+Ranked {RANK} in the world. Let's see if they drive like it.
+{RANK} in the world, David. That's a lot of good runs behind them.
+World number {RANK}. I'd expect a clean run.
+{RANK} in the rankings, and climbing, I'd guess.
+They're {RANK} in the world, David. Interesting to watch.
+A world ranking of {RANK}. Solid.
+
+## fact_country | lead | normal
+Flying the flag for {COUNTRY}!
+All the way from {COUNTRY}.
+Representing {COUNTRY} today.
+Our driver from {COUNTRY}.
+The pride of {COUNTRY}, out on the stage.
+Waving the flag for {COUNTRY}.
+Hello to everyone watching in {COUNTRY}!
+They're driving for {COUNTRY}.
+From {COUNTRY}, and looking quick.
+A big cheer for {COUNTRY}!
+
+## colour_fact_country | colour | normal
+Representing {COUNTRY}, David.
+A driver from {COUNTRY}. Lovely. Sorry. Wonderful.
+From {COUNTRY}. They'll have fans watching back home.
+{COUNTRY} has some quick drivers on the board.
+Flying the flag for {COUNTRY}, David.
+Somebody in {COUNTRY} is cheering right now.
+
+## fact_rating | lead | normal
+A driver rating of {RATING}.
+They carry a rating of {RATING} into this run.
+Rated {RATING}, folks.
+Their rating: {RATING}.
+That's a rating of {RATING}.
+A rating of {RATING}. Let's see them earn it.
+
+## fact_races | lead | normal
+{RACES} races on their record.
+They've done {RACES} races on ACR Daily.
+That's {RACES} races of experience.
+{RACES} races so far, and counting.
+A veteran of {RACES} races.
+{RACES} races under their belt.
+
+## colour_fact_races | colour | normal
+{RACES} races, David. That's experience.
+They've driven {RACES} races. They know these dailies.
+{RACES} races on the record. That shows in the lines.
+{RACES} races in. That's a lot of stages learned.
+With {RACES} races behind them, nothing should surprise them.
+{RACES} races, David. A regular.
+
+## battle_ahead | lead | high
+They're {GAP} up on another car out on the stage right now!
+{GAP} ahead of another driver on the road! What a fight!
+There's another car on the stage, and they're {GAP} up on it!
+A battle on the clock, and they're {GAP} in front!
+They're {GAP} ahead of a rival out there right now!
+Two cars on the stage, and this one's {GAP} up!
+It's close! They're {GAP} ahead on the clock!
+{GAP} up in the battle on the clock!
+Another car out there, {GAP} behind them on the clock!
+They lead that fight by {GAP}!
+
+## battle_behind | lead | high
+They're {GAP} behind another car on the stage! It's a fight!
+{GAP} down on a rival out there right now!
+Another car on the road is {GAP} quicker on the clock!
+A battle on the clock, and they're {GAP} behind!
+Two cars on the stage, and this one's {GAP} down!
+They're chasing! {GAP} behind on the clock!
+{GAP} behind another driver right now! Can they catch up?
+It's tight! {GAP} down in the battle on the clock!
+A rival out there has {GAP} on them!
+They're {GAP} back in that fight!
+
+## colour_battle | colour | normal
+Two of them on the stage at once, David. This is what I love.
+A battle on the clock. Neither of them knows the other is that close.
+They can't see each other, but the clock can.
+It's a duel without a single overtake.
+I love this. Two runs, one fight, nobody on the same piece of road.
+Whoever is braver in the last sector takes this one.
+Imagine if they knew. They'd both find another tenth.
+This is going to come down to the final kilometer.
+That's a real fight on the stopwatch, David.
+Two drivers, the same stage, a heartbeat apart.
+
+## radio_intro | reporter | high
+And we've got their team radio! Have a listen!
+They left us a message! Here it is, straight from the car!
+Let's hear it from them! Team radio, coming up!
+I've got their radio message right here! Listen to this!
+Straight from the cockpit! Here's their message!
+They sent us a voice message! Have a listen, guys!
+Team radio, live from the stage! Here we go!
+Here's what they had to say on the radio!
+Listen to this one, David! Their radio message!
+Let's play their message! Team radio!
+I love this bit! Here's their team radio!
+They recorded something for us! Here it is!
+
+## radio_react | lead | normal
+Ha! Love that!
+Thanks for the message!
+Straight from the heart!
+Great to hear from the drivers themselves!
+That's the spirit!
+Love hearing the drivers' voices!
+Brilliant. I mean, fantastic! Thanks for that!
+That's what this is all about!
+You can hear the adrenaline in that!
+Thanks for sending that in!
+What a message!
+Keep them coming, folks!
+
+## radio_react | colour | normal
+That's lovely to hear. Really.
+Thank you for that! Great message.
+I love hearing it in their own words.
+You can tell they enjoyed that.
+That's what makes this special, David.
+Honest and straight from the car. I love it.
+Thanks for taking the time to send that.
+That's the best part of the show, the drivers' own voices.

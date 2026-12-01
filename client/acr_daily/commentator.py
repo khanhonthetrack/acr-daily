@@ -35,7 +35,8 @@ import threading
 import time
 
 DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'commentary')
-DEFAULTS = {'on': True, 'text': False, 'music': True, 'volume': 80, 'banter': 'often'}
+DEFAULTS = {'on': True, 'text': False, 'music': True, 'volume': 80, 'banter': 'often',
+            'radio': True}               # (radio: the drivers' voice messages played on TV as team radio: tvshow.Reporter)
 # how often the two chat (a scene) in a quiet moment, and the least time between two chats (s): SETTINGS > Commentary
 # (the user, 1 Dec 2026, the S0 recast: "I want 2X more banter, they should talk at most every 5 seconds ... People
 # talking back and forth": OFTEN the default, a chat about every half minute of quiet; RARE what OFTEN was)
@@ -213,6 +214,16 @@ NAMED_P = 0.7                    # the welcome with their names ("I'm David, and
 # the two chatting (15_banter.txt...): now and then in a quiet moment, never two close together (BANTER: how often)
 SLOW_MS, FAST_MS = 4000.0, 500.0  # the car followed this far behind the day's #1: slow; this close or ahead: fast
 CRASH_S = 90.0                    # a stop, a reset, a hit this recent: the crash's banter fits
+# let it breathe (Booth._tense): no chat this close before a split not reached yet, nor in the last this many meters
+TENSE_SPLIT_M, TENSE_FINAL_M = 250.0, 350.0
+NEAR_SPLIT_M = 1500.0             # (Booth.when 'nearsplit': a split this close ahead, but not yet within TENSE_SPLIT_M)
+# a chat cut short: gone back to (Booth._resume) after this much quiet, if no older than this, with this many lines left
+RESUME_QUIET_S, RESUME_WITHIN_S, RESUME_MIN_LINES, RESUME_GAP_S = 1.5, 45.0, 3, 90.0
+CARD_S = 6.0                      # the driver's card on TV while their name is said
+# the driver's facts (Booth._fact): within this long of their name, not again for them within, any driver's within
+FACT_AFTER_NAME_S, FACT_GAP_S, FACT_ANY_GAP_S, FACT_P = 40.0, 300.0, 45.0, 0.35
+# a battle on the clock (Booth._battle): this close (ms), not again within, its panel on TV this long
+BATTLE_MS, BATTLE_GAP_S, BATTLE_SHOW_S = 1500.0, 75.0, 10.0
 HOT_PLACES = {'greece', 'kenya', 'mexico', 'spain', 'corsica', 'portugal'}   # (Booth.when: 'hot')
 STUDIO_CHAT_GAP_X, STUDIO_PAGE_QUIET_S = 2.5, 10.0   # (_chat: the studio's chats further apart, not as a page comes)
 CUT_IN_P, CUT_IN_GAP_S = 0.5, 60.0  # "Sorry Ava, hold that thought!" before what cuts the chat short
@@ -384,6 +395,24 @@ def clock_keys(lang, h, m):
     return ['h%d' % h, 'c%d' % m]
 
 
+def number_keys(lang, n):
+    """A whole number 0..9999 as English says it, from numbers.py's clips: 34 -> thirty-four, 312 -> three hundred
+    twelve, 3465 -> three thousand four hundred sixty-five. None: out of range or not English."""
+    n = int(n)
+    if lang != 'en' or n < 0 or n > 9999:
+        return None
+    out = []
+    if n >= 1000:
+        out.append('th%d' % (n // 1000))
+        n %= 1000
+    if n >= 100:
+        out.append('hn%d' % (n // 100))
+        n %= 100
+    if n or not out:
+        out.append('n%d' % n)
+    return out
+
+
 def slot_keys(lang, slot, value, rnd=None):
     """rnd: the way it's said drawn (English: time_keys' styles, "half a second"); None: the full time, the plain gap."""
     if value is None:
@@ -394,7 +423,86 @@ def slot_keys(lang, slot, value, rnd=None):
         return gap_keys(lang, value, rnd)
     if slot == 'CLOCK':
         return clock_keys(lang, value[0], value[1])
+    if slot in ('RANK', 'RATING', 'RACES'):           # (a driver's facts from the world ranking: Facts)
+        return number_keys(lang, value)
+    if slot == 'COUNTRY':                             # (their country's name, a clip of its own: numbers.py co_<code>)
+        return ['co_' + str(value).lower().replace('-', '_')]
     return None
+
+
+# ---------------------------------------------------------------------- who the drivers are
+# (the paper's background commentary, grounded in real data: GameCommBench, Oct 2026, found models' background lines the
+# most factual when retrieved; the user, 1 Dec 2026: "Apply suggestions 1 to 9": the world ranking's facts said)
+RANKING_TTL_S = 3 * 3600.0
+
+
+class Facts:
+    """The world ranking (the public /api/v1/ranking), fetched in the background now and then and kept in the settings
+    folder: of(sid) -> {'rank', 'rating', 'races', 'country', 'team'} or None."""
+
+    def __init__(self):
+        self.by_sid, self.at, self.busy = {}, -1e9, False
+        self._loaded = False
+
+    def _path(self):
+        from . import settings
+        return os.path.join(settings.DIR, 'commentary-ranking.json')
+
+    def _load(self):
+        self._loaded = True
+        try:
+            with open(self._path(), encoding='utf-8') as f:
+                d = json.load(f)
+            self.by_sid = d.get('by_sid') or {}
+            self.at = float(d.get('at') or 0)
+        except (OSError, ValueError, TypeError, ImportError):
+            pass
+
+    def ensure(self, base):
+        """Fetched again when older than RANKING_TTL_S (a thread; nothing waits for it)."""
+        if not self._loaded:
+            self._load()
+        if self.busy or not base or time.time() - self.at < RANKING_TTL_S:
+            return
+        self.busy = True
+        threading.Thread(target=self._fetch, args=(base,), daemon=True, name='ranking').start()
+
+    def _fetch(self, base):
+        import urllib.request
+        try:
+            got, page = {}, 1
+            while page < 20:
+                req = urllib.request.Request('%s/api/v1/ranking?page=%d' % (base.rstrip('/'), page),
+                                             headers={'User-Agent': 'acr-daily-commentary'})
+                with urllib.request.urlopen(req, timeout=20) as r:
+                    rows = json.load(r).get('rows') or []
+                for x in rows:
+                    if x.get('steamId'):
+                        got[str(x['steamId'])] = {'rank': x.get('rank'), 'rating': x.get('rating'),
+                                                  'races': x.get('races'), 'country': x.get('country') or '',
+                                                  'team': ((x.get('team') or {}).get('tag') or '')}
+                if len(rows) < 100:
+                    break
+                page += 1
+            if got:
+                self.by_sid, self.at = got, time.time()
+                path = self._path()
+                os.makedirs(os.path.dirname(path), exist_ok=True)
+                with open(path + '.tmp', 'w', encoding='utf-8') as f:
+                    json.dump({'at': self.at, 'by_sid': got}, f, separators=(',', ':'))
+                os.replace(path + '.tmp', path)
+        except (OSError, ValueError):
+            self.at = time.time() - RANKING_TTL_S + 600.0     # (failed: again in ten minutes)
+        finally:
+            self.busy = False
+
+    def of(self, sid):
+        if not self._loaded:
+            self._load()
+        return self.by_sid.get(str(sid or '')) if sid else None
+
+
+facts = Facts()
 
 
 SAY_DIR_N = 4                          # (the put-together files, in turn: the one playing is never written over)
@@ -1038,6 +1146,9 @@ class Booth:
         # the numbers a line can say now (look): the time of day, the time to beat, the car's last gap at a split
         self.vals = {'CLOCK': None, 'TIME': None, 'GAP': None}
         self.named = False                   # (tvshow: the titles' strip is up, the welcome says their names)
+        self.card = None                     # (tvshow.driver_card: {'sid', 'name', 'until'} while their name is said)
+        self.battle = None                   # (tvshow: the battle panel, {'a', 'b', 'gap', 'until'})
+        self._cut = None                     # (a chat cut short, to go back to: _resume)
 
     # ---- what is heard
     def push(self, event, now, prio=None, chain=False, exp=None, line=None, then=None, rest=None, vals=None,
@@ -1154,7 +1265,9 @@ class Booth:
                          'until': now + max(0.8, ms / 1000.0) + 0.15, 'voice': line.get('v')}
         self.last_said[item['event']] = now
         exp = (line.get('ms') or 2500) / 1000.0 + 5.0
-        if item['event'] != 'scene':                     # (something else said: the chat is over)
+        if item['event'] != 'scene':                     # (something else said: the chat is over, for now)
+            if item['event'] not in ('cut_in',) and not item['event'].startswith(('resume_', 'laugh_')):
+                self._keep_cut(now)                      # (gone back to after: _resume)
             self.pending = [p for p in self.pending if p['event'] != 'scene']
         if item.get('rest'):                             # (the chat's next line, straight after)
             ev_next = item.get('rest_event') or 'scene'
@@ -1328,6 +1441,7 @@ class Booth:
             kind, chance = NAME_FOR.get(ev, (None, 0))
             own = self.bank.name_line(car.get('sid'), car.get('name'), kind) if kind and self.bank is not None else None
             if own is not None and self.rnd.random() < chance:
+                self._show_card(car, now)
                 self.push('name_' + kind, now, prio=PRIO[ev], line=own)
                 self.__dict__.setdefault('name_at', {})[str(car.get('sid') or car.get('name') or '')] = now
                 continue
@@ -1385,7 +1499,17 @@ class Booth:
             if ev and now - self.last_said.get(ev, -1e9) > 120.0 and self.rnd.random() < 0.3:
                 self.push(ev, now)
         self.shot = shot
+        if self._battle(view.get('car'), now):          # (two on the stage close on the clock)
+            return
+        if self._tense(view.get('car')):
+            # (let it breathe: no chat, no filler, no name just before a split or in the last few hundred meters; the
+            # engine builds it, the call lands harder. Real broadcasts go quiet there: the TV test's suggestion 3)
+            return
+        if self._resume(now):                            # (a chat cut short by what happened: back to it)
+            return
         if self._name_drive(view.get('car'), now):       # (their name while they drive: NAME_DRIVE_*)
+            return
+        if self._fact(view.get('car'), now):             # (who they are: world rank, country, rating)
             return
         # nothing said a while: chat
         if not self.pending and not self.speaking(now) and now - self.last_end >= self.quiet_s:
@@ -1428,6 +1552,118 @@ class Booth:
             elif ev:
                 self.push(ev, now, prio=1)
 
+    # ---- pacing, who they are, battles (the user, 1 Dec 2026: "Apply suggestions 1 to 9")
+    def _tense(self, car):
+        """The car followed just before a split it hasn't reached, or in its last few hundred meters: no chat then."""
+        if not car or car.get('pre') or car.get('standing') or car.get('fin_ms'):
+            return False
+        prog, length = car.get('progress'), car.get('length') or 0.0
+        if prog is None or not length:
+            return False
+        at = prog * length
+        if length - at < TENSE_FINAL_M:
+            return True
+        for s in car.get('splits') or ():
+            if s.get('ms') is None and s.get('km') is not None and 0.0 < s['km'] * 1000.0 - at < TENSE_SPLIT_M:
+                return True
+        return False
+
+    def _keep_cut(self, now):
+        """A chat cut short by what happened (its lines still to come): kept, to go back to (_resume)."""
+        for p in self.pending:
+            if p['event'] == 'scene' and p.get('line') is not None:
+                lines = [p['line']] + list(p.get('rest') or ())
+                sc = lines[0].get('sc')
+                resumed = self.__dict__.setdefault('_resumed', set())
+                # (once a chat, a few lines of it left, not again soon: five "where were we"s in six minutes, and one
+                # chat of Jimmie's cut and gone back to twice, in game 1 Dec 2026)
+                if len(lines) >= RESUME_MIN_LINES and sc not in resumed and \
+                        now - getattr(self, '_resume_at', -1e9) >= RESUME_GAP_S:
+                    self._cut = {'lines': lines, 'at': now}
+                    resumed.add(sc)
+                    self._resume_at = now
+                return
+
+    def _resume(self, now):
+        """Back to the chat that was cut short, a moment later: "Anyway, as I was saying..." by whoever speaks next in it,
+        then the rest of it. -> pushed."""
+        cut = getattr(self, '_cut', None)
+        if not cut or self.pending or self.speaking(now) or now - self.last_end < RESUME_QUIET_S:
+            return False
+        self._cut = None
+        if now - cut['at'] > RESUME_WITHIN_S:
+            return False
+        v = cut['lines'][0].get('v') or 'lead'
+        ev = {'colour': 'resume_colour', 'reporter': 'resume_reporter'}.get(v, 'resume_lead')
+        if self.bank is not None and self.bank.has(ev):
+            self.push(ev, now, prio=4, exp=6.0, rest=cut['lines'], rest_event='scene')
+        else:
+            self.push('scene', now, prio=4, exp=6.0, line=cut['lines'][0], rest=cut['lines'][1:])
+        return True
+
+    def _show_card(self, car, now):
+        """The driver's card on TV while their name is said (tvshow.driver_card)."""
+        if car and (car.get('sid') or car.get('name')):
+            self.card = {'sid': car.get('sid'), 'name': car.get('name'), 'until': now + CARD_S}
+
+    def _fact(self, car, now):
+        """Who the driver followed is, from the world ranking, soon after their name was said: their rank, their country,
+        their rating, their races (Facts). -> pushed."""
+        if not car or car.get('pre') or car.get('standing') or self.bank is None or self.pending or self.speaking(now):
+            return False
+        if now - self.last_end < GAP_S['low']:
+            return False
+        key = str(car.get('sid') or car.get('name') or '')
+        f = facts.of(car.get('sid'))
+        said = self.__dict__.setdefault('fact_at', {})
+        named = self.__dict__.setdefault('name_at', {}).get(key, -1e9)
+        if not f or not (0.0 < now - named < FACT_AFTER_NAME_S) or now - said.get(key, -1e9) < FACT_GAP_S or \
+                now - getattr(self, '_any_fact_at', -1e9) < FACT_ANY_GAP_S or self.rnd.random() >= FACT_P:
+            return False
+        rank = f.get('rank')
+        choices = []
+        if rank:
+            choices += [('fact_top' if rank <= 10 else 'fact_rank', 3), ('colour_fact_rank', 1)]
+        if f.get('country') and self.bank.nums['lead'].get('co_' + f['country'].replace('-', '_')):
+            choices += [('fact_country', 2), ('colour_fact_country', 1)]
+        if f.get('rating'):
+            choices += [('fact_rating', 1)]
+        if (f.get('races') or 0) >= 2:              # (never "one races")
+            choices += [('fact_races', 1), ('colour_fact_races', 1)]
+        ev = self.weighted(tuple(choices))
+        if ev is None:
+            return False
+        said[key] = self._any_fact_at = now
+        self._show_card(car, now)
+        self.push(ev, now, prio=3, exp=6.0, vals={'RANK': rank, 'RATING': f.get('rating'), 'RACES': f.get('races'),
+                                                   'COUNTRY': f.get('country')})
+        return True
+
+    def _battle(self, car, now):
+        """Another car on the stage close to the one followed on the clock (each against the day's #1 where they are):
+        "They're three tenths up on the car behind them!", and its panel on TV. -> pushed."""
+        if not car or car.get('pre') or car.get('standing') or car.get('gap') is None or self.bank is None:
+            return False
+        if self.pending or self.speaking(now) or now - getattr(self, '_battle_at', -1e9) < BATTLE_GAP_S:
+            return False
+        best = None
+        for r in car.get('rivals') or ():
+            if r.get('id') == car.get('id'):
+                continue
+            diff = car['gap'] - r['gap']               # (minus: the one followed is ahead on the clock)
+            if abs(diff) <= BATTLE_MS and (best is None or abs(diff) < abs(best[1])):
+                best = (r, diff)
+        if best is None:
+            return False
+        r, diff = best
+        self._battle_at = now
+        self.battle = {'a': car.get('name') or '', 'b': r.get('name') or '', 'gap': diff, 'until': now + BATTLE_SHOW_S}
+        ev = 'battle_ahead' if diff < 0 else 'battle_behind'
+        self.push(ev, now, prio=5, exp=6.0, vals={'GAP': abs(diff)})
+        if self.rnd.random() < 0.4:
+            self.push('colour_battle', now + 0.001, prio=4, chain=True, exp=10.0)
+        return True
+
     def _name_drive(self, car, now):
         """The driver of the car followed named while it drives: once NAME_DRIVE_FIRST_S after it was picked up,
         then every NAME_DRIVE_EVERY_S while it drives on; David's 'drive' line or Ava's 'cdrive' (names.py). Waits for
@@ -1456,6 +1692,7 @@ class Booth:
         if own is None:
             return False
         said[key] = now
+        self._show_card(car, now)
         self.push('name_' + kind, now, line=own, exp=6.0)
         return True
 
@@ -1472,6 +1709,7 @@ class Booth:
         if own is None:
             return False
         said[key] = now
+        self._show_card(car, now)
         self.push('name_' + kind, now, prio=prio, line=own)
         return True
 
@@ -1504,6 +1742,15 @@ class Booth:
             if c.get('stop') is not None or \
                     now - max(told.get(k, -1e9) for k in ('reset', 'impact', 'moving')) < CRASH_S:
                 out.add('crash')
+            # (a chat about the split coming, or the one just passed: only then. "They're nearly at the last split,
+            # David" was said anywhere: the TV test's suggestion 9)
+            at = (car.get('progress') or 0.0) * (car.get('length') or 0.0)
+            for s in car.get('splits') or ():
+                d = (s.get('km') or 0.0) * 1000.0 - at
+                if s.get('ms') is None and TENSE_SPLIT_M < d < NEAR_SPLIT_M:
+                    out.add('nearsplit')
+            if now - max((t for e, t in self.last_said.items() if e.startswith('split_')), default=-1e9) < 60.0:
+                out.add('aftersplit')
         elif not car:
             out.add('studio')
         for e in scene_events(view.get('ch')):
@@ -1646,6 +1893,16 @@ def view_of(w, now):
         'held': _held_at_first(fol, now),
         'splits': w.splits_of(fol, now), 'place_of': w.running_place,
     }
+    # the others on the stage now, for a battle on the clock (Booth._battle): their gap to the day's #1 where they are
+    rivals = []
+    for d in w.drivers():
+        if d is fol or watch_mod.before_start(d) or getattr(d, 'fin_ms', None) or getattr(d, 'standing', False):
+            continue
+        da = w.where(d, now) or {}
+        if da.get('gap') is not None and 0.05 < (da.get('progress') or 0) < 0.98:
+            rivals.append({'id': d.id, 'name': d.name or '', 'sid': str(getattr(d, 'sid', '') or ''),
+                           'gap': da['gap'], 'progress': da['progress']})
+    view['car']['rivals'] = rivals
     return view
 
 
@@ -1881,6 +2138,10 @@ def tick(ig, now=None):
     b = booth(a)
     if not b.bank:
         return
+    try:                                                 # (the drivers' facts: the world ranking, now and then)
+        facts.ensure(a.api.base)
+    except Exception:
+        pass
     session = (w.kind, w.slot, getattr(w, 'since', None))
     if session != b.session:
         fresh = b.session in (None, 'signoff')           # (TV's move to the other daily: still the same watching)

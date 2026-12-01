@@ -734,6 +734,17 @@ CREATE TABLE IF NOT EXISTS comments (
 );
 CREATE INDEX IF NOT EXISTS comments_event ON comments (event_id);
 CREATE INDEX IF NOT EXISTS comments_updated ON comments (updated);
+-- the post-race interview's voice message (0060, src/comments.js): one per driver and run, kept three days
+CREATE TABLE IF NOT EXISTS comment_voice (
+  id        INTEGER PRIMARY KEY AUTOINCREMENT,
+  target    TEXT    NOT NULL,
+  steam_id  TEXT    NOT NULL,
+  ms        INTEGER NOT NULL,
+  data      BLOB    NOT NULL,
+  created   INTEGER NOT NULL
+);
+CREATE UNIQUE INDEX IF NOT EXISTS comment_voice_one ON comment_voice (target, steam_id);
+CREATE INDEX IF NOT EXISTS comment_voice_created ON comment_voice (created);
 
 -- Liveries (src/liveries.js, /liveries, the app's COMMUNITY > LIVERIES; migration 0035)
 CREATE TABLE IF NOT EXISTS liveries (
