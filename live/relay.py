@@ -177,6 +177,12 @@ def good_dash(x):
             and all(-1.5 <= v <= 1.5 for v in x[4:7]))
 
 
+def good_g(x):
+    """One sample's g-forces (an app from 1 Dec 2026): [left, up, forward] in g, plain numbers within 50."""
+    return (isinstance(x, list) and len(x) == 3 and all(isinstance(v, (int, float)) and not isinstance(v, bool)
+                                                         and math.isfinite(v) and abs(v) <= 50 for v in x))
+
+
 class ShadowDriver:
     """A driver connected to another regional relay node, represented in this node's stage room for nearest/follow."""
 
@@ -1097,7 +1103,8 @@ class Relay:
                     'pos': c.pos,
                 }, critical=True)
                 return
-            samples = [x for x in (m.get('s') or [])[:MAX_SAMPLES] if good_sample(x)]
+            raw = (m.get('s') or [])[:MAX_SAMPLES]
+            samples = [x for x in raw if good_sample(x)]
             run = m.get('run') if isinstance(m.get('run'), int) else 0
             root = m.get('root')                 # (their car's root from its car point: where its model goes)
             root = root if good_at(root) and all(abs(v) < 3 for v in root) else None
@@ -1109,6 +1116,11 @@ class Relay:
                     out['root'] = root
                 if good_dash(m.get('d')):            # (their dash: speed, gear, revs, pedals, for WATCH's broadcast)
                     out['d'] = m['d']
+                # (their g-forces, one per sample: a motion rig's seat moves with the car watched. Only when every
+                # sample was kept, so the two lists still line up)
+                g = m.get('g')
+                if len(samples) == len(raw) and isinstance(g, list) and len(g) == len(raw) and all(good_g(x) for x in g):
+                    out['g'] = g
                 if getattr(c, 'livery', ''):
                     out['livery'] = c.livery
                     if getattr(c, 'livery_id', None):
