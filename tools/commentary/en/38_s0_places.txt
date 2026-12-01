@@ -1,0 +1,751 @@
+# The S0 recast, 1 Dec 2026: places, stages, weather, surfaces, cars, and lines with a number in them, the second set.
+
+## loc_montecarlo | lead | normal
+We're in Monte Carlo today! Mountain passes, hairpins and maybe some ice.
+Welcome to the Alps above Monaco. This is where rally legends are made.
+It's Monte Carlo! The oldest rally of them all.
+Monte Carlo today. Expect anything, from dry tarmac to sheet ice.
+We're in the French Alps, Monte Carlo country. Tight, twisty and treacherous.
+The Monte! Hairpins stacked on top of each other, all the way up the mountain.
+Welcome to the Monte. Glamour at the bottom of the hill, terror at the top.
+It's a Monte Carlo stage today. Every corner is a story.
+We're up in the mountains behind Monaco. Narrow roads, big drops.
+Monte Carlo! The road changes from one valley to the next.
+It's the Monte today, the one every driver wants to win.
+Monte Carlo, folks. Bring your nerves and your snow tires.
+
+## loc_sweden | lead | normal
+We're in Sweden today! Snow, ice and big speed.
+Welcome to Sweden, where the snow banks are your best friend.
+It's Sweden! Studded tires and frozen forests.
+Swedish winter today. Fast, white and beautiful.
+We're in the land of snow banks and flat-out corners.
+Welcome to the frozen roads of Sweden.
+Sweden, folks! Flat out on ice. It still sounds crazy.
+It's a Swedish stage today. Lean on the banks, but not too hard.
+We're up north in Sweden, and it's freezing out there.
+Sweden! Where rally cars go fastest on the slipperiest roads.
+
+## loc_wales | lead | normal
+We're in Wales today! Forests, gravel and probably some rain.
+Welcome to the Welsh forests. Fast, narrow and slippery.
+It's Wales! A classic rally country.
+Welsh gravel today. Green trees, gray skies, fast roads.
+We're in the forests of mid-Wales.
+Wales today. The road goes up and down like a roller coaster.
+Welcome to Wales, where the mud is legendary.
+It's a Welsh forest stage. Expect plenty of grip, until there isn't.
+We're deep in the Welsh forest.
+Wales, folks! Gravel, trees and a whole lot of character.
+
+## loc_greece | lead | normal
+We're in Greece today! Rough gravel and searing heat.
+Welcome to Greece, the toughest stages for cars and crews.
+It's Greece! Big rocks, big ruts, big challenge.
+Greek gravel today. The car is going to take a pounding.
+We're in the Greek mountains. Rocky, rough and beautiful.
+Welcome to the Acropolis country. Bring spare tires.
+It's a Greek stage today. Survival first, speed second.
+Greece! Where the stages eat cars for breakfast.
+We're in Greece, and the road is as hard as the scenery is pretty.
+Welcome to Greece. It's hot, it's rough, it's rally.
+
+## loc_alsace | lead | normal
+We're in Alsace today! Tarmac through the vineyards and forests.
+Welcome to Alsace, in eastern France. Narrow and fast.
+It's Alsace! Tight lanes and fast sweepers.
+French tarmac today, in the hills of Alsace.
+We're in Alsace. Beautiful villages, scary corners.
+Welcome to the Vosges mountains. Precision is everything here.
+It's an Alsace stage today. One mistake and you're in the vines.
+Alsace, folks! Tarmac, trees, and very little room.
+We're in the east of France today. Fast, smooth roads.
+Welcome to Alsace, where the roads are as twisty as the wine is good.
+
+## loc_london | lead | high
+We're in London! Rally right through the city!
+Welcome to London! Barriers, curbs and some very famous landmarks!
+It's London! I still can't believe we're rallying here!
+A city stage today, in the heart of London!
+We're downtown London! Watch out for the double-decker buses! Just kidding.
+London, folks! Tarmac, walls and history at every turn!
+It's a London stage! Big city, tiny margins!
+Welcome to the streets of London!
+
+## loc_generic | lead | normal
+Let's see what this stage has in store.
+Here's today's stage. Let's go.
+A brand new stage to explore today.
+Here's where the action is today.
+Today's road looks like a real test.
+Let's get a feel for today's stage.
+Another day, another stage.
+Here's the road for today's daily.
+
+## loc_portugal | lead | normal
+We're in Portugal today! Fast gravel through the hills.
+Welcome to Portugal, true rally country.
+It's Portugal! The fans here are the best in the world.
+Portuguese gravel today. Fast, flowing and fun.
+We're in the hills of central Portugal.
+Welcome to Portugal, where rally is a religion.
+
+## loc_thierache | lead | normal
+We're in northern France today, in the Thiérache.
+It's the Thiérache! Fast farm lanes and big ditches.
+Welcome to the Thiérache, where the hedgerows are close and the roads are quick.
+We're in the far north of France today. Narrow lanes, lots of speed.
+
+## loc_chile | lead | normal
+We're in Chile! Fast gravel through the forests.
+Welcome to Chile, and some of the fastest gravel in the world.
+It's Chile today! Pine trees and big speeds.
+
+## loc_spain | lead | normal
+We're in Spain today! Catalan tarmac, smooth and fast.
+Welcome to Catalunya, where the roads are like race tracks.
+It's Spain! Sweeping tarmac corners all day.
+
+## loc_corsica | lead | normal
+Corsica today! Mountains, cliffs and endless corners.
+Welcome to Corsica, the island that never runs out of corners.
+It's Corsica! Tarmac hugging the mountainside.
+
+## loc_kenya | lead | high
+It's Kenya! The Safari Rally! Wild doesn't begin to describe it!
+Welcome to the Safari! Rocks, ruts and wildlife!
+We're in Africa! The legendary Safari Rally!
+
+## loc_mexico | lead | normal
+We're in Mexico! High in the mountains, hot and dusty.
+Welcome to Mexico. Thin air, loose gravel, big speed.
+It's Mexico today! Altitude makes everything harder.
+
+## loc_germany | lead | normal
+We're in Germany today, on the fearsome Panzerplatte.
+Welcome to Germany. Concrete, rocks and very little forgiveness.
+It's Germany! The army ranges, and some of the scariest stages around.
+
+## loc_italy | lead | normal
+We're in Italy today! Passion, history and great roads.
+Welcome to Italy, home of so many rally legends.
+It's Italy! Beautiful roads, beautiful cars.
+
+## surf_gravel | colour | normal
+Gravel today. The grip level will change with every car that goes through.
+Loose gravel means the car is always moving around. You have to go with it.
+On gravel, the line gets cleaner and faster as the day goes on.
+Gravel stages reward a driver who's happy to be a little bit sideways.
+The stones on the edge of the road are like marbles. Stay off them.
+Gravel today, so the tires will wear quickly on the rough parts.
+It's a gravel stage. Commit to the corner and let the car slide.
+On gravel, braking distances are much longer. Plan ahead.
+The gravel here is quite hard-packed. More grip than you'd think.
+Gravel roads punish anyone who's too greedy with the throttle.
+It's gravel, so a little bit of angle into the corners helps.
+Loose surface today. Smooth inputs are the key.
+Gravel stages are where rally really shows its character.
+On gravel, the car talks to you through every bump.
+Gravel today. Expect stones flying everywhere.
+
+## surf_tarmac | colour | normal
+Tarmac today. High grip, high speed, and very little forgiveness.
+On tarmac, precision is everything. One meter wide and you're in trouble.
+Tarmac stages are about braking late and carrying speed.
+It's a sealed road, so the car will feel like it's on rails. Until it isn't.
+On tarmac, tire temperature makes a big difference.
+Tarmac today. Watch for gravel pulled onto the road by corner cutters.
+It's a tarmac stage, so expect very small gaps between the drivers.
+On tarmac, the curbs and ditches are the danger.
+Tarmac rewards a smooth, precise driving style.
+It's tarmac today. Speeds will be very high.
+On a sealed road, the car is set up low and stiff.
+Tarmac means grip, and grip means speed. And bigger crashes.
+It's a tarmac stage. Every apex matters.
+Tarmac today. If it's damp in places, watch out.
+On tarmac, you can see the drivers really attacking the corners.
+
+## surf_snow | colour | normal
+Snow and ice today. The studs are doing all the work.
+On snow, the banks can help you around a corner. But they can also grab you.
+Snow stages are surprisingly fast. The studs give more grip than you'd think.
+It's white everywhere. Reading the road is very hard.
+On snow, you have to be gentle. Any sudden input and the car slides.
+The snow banks are like a safety net. A cold, hard safety net.
+It's a snow stage. Visibility can drop in an instant.
+On ice, it's all about momentum. Lose it, and it's hard to get back.
+Snow today. Driving on it is like dancing on a frozen lake.
+The studded tires bite into the ice. It's an amazing feeling.
+On snow, braking early is the safest bet.
+Snow stages look gentle, but they're incredibly fast.
+It's snowy and icy. Grip changes from one meter to the next.
+On snow, the car is always slightly sideways. It's normal.
+Snow today, so the drivers will lean on the banks a lot.
+
+## wx_rain | colour | normal
+Rain today. Every corner is a little bit of a gamble.
+The rain makes the road shiny, and shiny means slippery.
+It's raining out there. Visibility and grip are both down.
+Wet roads today. The drivers will need to be very smooth.
+In the rain, braking points move a long way back.
+It's a wet stage. Puddles can grab the car without warning.
+Rain today. The fastest drivers will be the most careful ones.
+The rain's coming down. That changes everything.
+Wet conditions today. The windshield wipers are working overtime.
+In the rain, the margin for error is almost zero.
+It's raining, so the tires will struggle to find grip.
+Wet and slippery today. A real test of skill.
+Rain falling, and the road getting greasier by the minute.
+The wet makes it hard to judge grip. Every corner is different.
+It's a rainy day. Drivers will be very wary of standing water.
+Rain on the stage. Careful does it.
+Wet roads mean big slides. Expect some drama.
+
+## wx_fog | colour | normal
+Fog today. You can barely see the next corner.
+It's foggy out there. Trust the notes, not your eyes.
+The fog makes everything feel faster and scarier.
+Visibility is terrible in this fog.
+Fog on the stage. The co-driver is working overtime.
+In the fog, you have to drive from memory and notes.
+It's a foggy stage. Corners appear out of nowhere.
+Fog today. Headlights won't help much in this.
+The fog is thick. This is a real test of trust.
+In this fog, every crest is a leap of faith.
+Foggy conditions today. Very hard to judge speed.
+The fog makes the road feel narrower.
+It's misty and murky out there.
+Fog on the stage. Brave drivers only.
+Low visibility today. The notes are everything.
+
+## wx_snow | colour | normal
+It's snowing! The road is getting whiter by the minute.
+Snow falling on the stage. Grip is disappearing.
+Fresh snow today. The first cars will be clearing the road.
+It's snowing out there. Visibility is down.
+Snow coming down, and the road is changing all the time.
+Falling snow today. Very tricky conditions.
+The snow is falling steadily. The ruts will fill up.
+It's a snowy stage. The drivers will need to be patient.
+Snow today, and it's settling on the road.
+It's snowing hard. This will be a real challenge.
+Snowflakes everywhere. Beautiful, but treacherous.
+The snow is making the road very slippery.
+Fresh snow means fresh challenges.
+
+## wx_clear | colour | normal
+Clear skies today. Perfect rally weather.
+It's a beautiful day. No excuses for anybody.
+Sunshine on the stage today. Great conditions.
+Clear weather today. The road should be very consistent.
+Blue skies, dry road. Time to push.
+Perfect conditions today. Expect fast times.
+It's dry and clear. The drivers can really attack.
+Beautiful weather. The grip should be good everywhere.
+Clear skies today. Great visibility.
+A lovely day for rally. Sorry. A great day for rally.
+Sunny and dry. It doesn't get better than this.
+Clear and bright today. Ideal conditions.
+No rain, no fog, no excuses.
+Great weather today. The leaderboard will be tight.
+Clear skies. The fastest times of the season could come today.
+
+## wx_cloud | colour | normal
+Cloudy today, but the road should be dry.
+Overcast skies today. Consistent conditions.
+A gray day, but no rain. Good for consistency.
+Cloudy skies over the stage today.
+It's overcast. The light is flat, which makes the road harder to read.
+Clouds today. Nothing too dramatic.
+A bit gloomy, but good driving conditions.
+Overcast today, so no sun in the drivers' eyes.
+Gray skies, but the road looks good.
+A cloudy day. Grip should be fine.
+It's overcast, but dry. Good conditions.
+Cloud cover today. Steady conditions.
+Some cloud around, but nothing to worry about.
+It's dull and gray out there, but dry.
+Overcast and cool. The tires will take a little longer to warm up.
+
+## wx_lightrain | colour | normal
+Light rain today. Just enough to make it slippery.
+A bit of drizzle on the stage.
+It's spitting with rain. Sorry, it's sprinkling. Tricky conditions.
+Light rain falling. The road is getting greasy.
+A little bit of rain. Damp, but not soaking.
+Drizzle today. The worst kind for grip.
+Light rain, and the road is shiny in places.
+Just a light shower. Enough to keep the drivers honest.
+
+## wx_storm | colour | high
+A storm on the stage! This is wild!
+Thunder and lightning! Visibility is terrible!
+It's a storm out there! Rivers of water on the road!
+Stormy weather! This is going to be chaos!
+A huge storm! The drivers will need all their skill!
+Heavy rain and wind! This is extreme!
+The storm is raging! Hold on tight!
+What a storm! This is survival!
+
+## wx_lightsnow | colour | normal
+A few snowflakes in the air today.
+Light snow falling. The road is getting a white dusting.
+It's snowing lightly. Pretty, but slippery.
+A bit of snow today. Just enough to make it tricky.
+Light snow on the stage. Grip is patchy.
+Some snow drifting down. Very atmospheric.
+A light snowfall. The road is changing.
+
+## wx_blizzard | colour | high
+It's a blizzard! You can't see a thing!
+A full blizzard on the stage! This is crazy!
+Snow everywhere! The drivers can barely see!
+It's a whiteout! Pure survival mode!
+A blizzard! This is extreme rally!
+Heavy snow and wind! What a challenge!
+Blizzard conditions! Hold on!
+
+## tod_morning | colour | normal
+Early morning today. Cold air, cold tires.
+It's morning on the stage. The road might still be damp.
+A morning stage. The low sun could be a problem.
+Bright and early today. The drivers will need to wake up fast.
+Morning light on the stage. Beautiful.
+It's an early start. Coffee for everyone.
+Morning on the stage. The air is crisp.
+The sun is just coming up. Long shadows everywhere.
+Early in the day, the grip can be a bit lower.
+A fresh morning for a daily.
+It's morning, and the stage is waking up.
+
+## tod_night | colour | normal
+It's a night stage! The headlights are doing all the work.
+Night rally. Pure concentration.
+Darkness all around. The corners appear out of nowhere.
+It's nighttime. The co-driver's voice is the only guide.
+A night stage. One of the toughest challenges in rally.
+In the dark, everything feels faster.
+Night on the stage. The lights cut through the trees.
+It's pitch black out there. Brave drivers only.
+
+## tod_dusk | colour | normal
+It's dusk. The light is fading fast.
+Twilight on the stage. Very tricky to see the road.
+The sun is setting. Long shadows across the road.
+Dusk today. The changing light makes it hard to judge corners.
+It's getting dark. The headlights are coming on.
+Sunset on the stage. Beautiful and dangerous.
+Twilight. The worst light for driving.
+The light is going. Every corner gets harder.
+
+## tod_midday | colour | normal
+It's midday. Bright sun, short shadows.
+Noon on the stage. The road is fully warmed up.
+Middle of the day. Great visibility.
+It's lunchtime, and the drivers are hungry for speed.
+Midday sun on the stage. Good conditions.
+The sun is high. No shadows to hide the corners.
+
+## tod_afternoon | colour | normal
+Afternoon on the stage. The road has warmed up nicely.
+It's the afternoon. The light is starting to soften.
+Mid-afternoon. The grip should be at its best.
+Afternoon sun on the stage. Lovely. Sorry, gorgeous.
+It's afternoon, and the stage is in great shape.
+The afternoon light is perfect for driving.
+
+## tod_evening | colour | normal
+It's evening. The light is fading.
+Evening on the stage. The temperature is dropping.
+The evening is setting in. Headlights on soon.
+It's getting late. The shadows are long.
+Evening now. The road is cooling down.
+The sun is going down on another daily.
+
+## car_groupb | colour | high
+A Group B car today! The wildest rally cars ever built!
+Group B! Huge power, tiny margins!
+These Group B monsters are legendary!
+A Group B machine! Brave drivers only!
+Group B today! These cars are terrifying to drive!
+The Group B era! Pure madness on wheels!
+Group B power! Hold on to your seats!
+A Group B beast! What a sound!
+Group B! The fastest, scariest era of rally!
+These cars were so fast they were banned!
+
+## car_wrc | colour | normal
+World Rally Cars today. Incredible grip and power.
+A WRC car. The most advanced rally cars of their time.
+WRC machinery today. Precision engineering.
+These World Rally Cars are fast and forgiving.
+A WRC car. Active differentials and huge grip.
+World Rally Cars. The top class of the sport.
+WRC today. These cars can do things that seem impossible.
+A World Rally Car. Fast everywhere.
+
+## car_rally2 | colour | normal
+A Rally2 car today. Balanced and quick.
+Rally2. The heart of modern rally.
+These Rally2 cars are fantastic all-rounders.
+A Rally2 machine. Four-wheel drive and plenty of grip.
+Rally2 today. Fast, but you have to be precise.
+A Rally2 car. Very popular, very competitive.
+Rally2. A great car for close battles.
+These Rally2 cars reward a smooth driver.
+
+## car_rally4 | colour | normal
+A Rally4 car today. Front-wheel drive and a lot of fun.
+Rally4. Momentum is everything in these.
+These Rally4 cars are light and nimble.
+A Rally4 machine. Low power, so carry your speed.
+Rally4 today. You can't afford to scrub speed.
+A front-wheel drive Rally4. A great learning car.
+Rally4. Small car, big fun.
+These little Rally4 cars punch above their weight.
+
+## car_groupa | colour | normal
+Group A today. The classic era.
+A Group A car. Turbo and four-wheel drive.
+Group A machinery. The cars of the nineties.
+These Group A cars are legends.
+A Group A car. Heavy, powerful, and full of character.
+Group A today. A beautiful era for rally.
+These Group A cars were based on road cars you could buy.
+Group A. Iconic liveries, iconic sounds.
+
+## car_classic | colour | normal
+A classic car today. No electronics, just skill.
+Old-school machinery. Rear-wheel drive and plenty of slides.
+A classic rally car. Pure driving.
+These classics are a joy to watch.
+A classic today. You have to work for every tenth.
+Old-school rally. Big steering, big slides.
+A classic machine. Light, simple and fun.
+These old cars need a delicate touch.
+A classic today. No safety net.
+Vintage rally. Beautiful.
+
+## carx_LanciaStratosHF | colour | high
+The Lancia Stratos! That wedge shape is pure seventies magic!
+The Stratos was built from the ground up just to win rallies. And it did!
+A Ferrari engine in a tiny rally car. What could go wrong?
+The Stratos won three world titles in a row in the seventies!
+Short wheelbase, huge power. The Stratos is a handful!
+
+## carx_MiniCooperS1275 | colour | normal
+The Mini Cooper S. Tiny, nimble and a giant killer.
+The Mini beat much bigger cars at Monte Carlo in the sixties.
+Front-wheel drive and a tiny engine, but so much charm.
+The Mini is light enough to dance through the tight stuff.
+You almost sit on the road in a Mini. What a feeling.
+
+## carx_AlpineA110 | colour | normal
+The Alpine A110. Light, low and very French.
+The Alpine won the first ever manufacturers' world title in 1973.
+Rear-engined and featherlight. The Alpine dances through corners.
+The A110 is a car that loves twisty mountain roads.
+The Alpine is so light, it feels like it could fly.
+
+## carx_AudiQuattroGr4 | colour | high
+The Audi Quattro! The car that changed rally forever!
+Four-wheel drive arrived with the Quattro, and nothing was the same!
+Listen to that five-cylinder! What a sound!
+The Quattro made two-wheel drive cars look old overnight!
+An icon! The Audi Quattro!
+
+## carx_Fiat124Abarth | colour | normal
+The Fiat 124 Abarth. A little Italian roadster, built for rally.
+The 124 is nimble and fun, a real driver's car.
+Rear-wheel drive and a revvy engine. Lovely. Sorry, wonderful.
+The 124 Abarth was a strong rally car in the seventies.
+
+## carx_Fiat131Abarth | colour | normal
+The Fiat 131 Abarth. A family sedan turned world champion.
+The 131 won three manufacturers' titles for Fiat.
+It looks like a normal car, but it's a rally weapon.
+The 131 Abarth is rear-wheel drive and very playful.
+Fiat's champion of the late seventies.
+
+## carx_LanciaFulviaHF | colour | normal
+The Lancia Fulvia HF. Small, front-wheel drive, and full of character.
+The Fulvia was one of the first great Lancia rally cars.
+A narrow-angle V4 engine. Very unusual, very Lancia.
+The Fulvia is light and agile through the tight stuff.
+
+## carx_LanciaRally037Evo2 | colour | normal
+The Lancia 037. The last rear-wheel drive car to win the manufacturers' title.
+The 037 beat the four-wheel drive Audis in 1983. Incredible.
+Supercharged and mid-engined. A gorgeous rally car.
+The 037 is one of the most beautiful rally cars ever made.
+A rear-wheel drive Group B car. Brave drivers only.
+
+## carx_LanciaDeltaS4 | colour | high
+The Lancia Delta S4! Turbocharged and supercharged!
+The S4 had more power than it knew what to do with!
+A Group B monster! The Delta S4!
+The S4 could accelerate faster than a Formula 1 car of its time on gravel!
+Lancia's ultimate Group B weapon!
+
+## carx_LanciaDeltaS4Evo2 | colour | high
+An evolution of the Delta S4! Even more extreme!
+The S4 Evo two. Imagine Group B never ended!
+More power, more downforce, more terror!
+The ultimate Lancia, in a world where Group B went on!
+
+## carx_LanciaDeltaIntegraleEvo | colour | normal
+The Lancia Delta Integrale. Six manufacturers' titles in a row.
+The Integrale is a true icon of Group A.
+Boxy, beautiful and incredibly fast.
+The Integrale made Lancia the most successful brand in rally history.
+Those flared wheel arches are instantly recognizable.
+
+## carx_SubaruImprezaS3 | colour | normal
+The Subaru Impreza. Blue and yellow, and a legend of the nineties.
+The Impreza made a whole generation fall in love with rally.
+That flat-four rumble. You can hear an Impreza from miles away.
+The Impreza is grippy and quick on any surface.
+Subaru's Impreza won world titles in the nineties.
+
+## carx_Peugeot306IIMaxiKitCar | colour | normal
+The Peugeot 306 Maxi. A front-wheel drive kit car that embarrassed the big boys on tarmac.
+The 306 Maxi revs to the moon and sounds incredible.
+A kit car with huge brakes and wide arches. A tarmac specialist.
+On a twisty tarmac stage, the 306 Maxi is a giant killer.
+
+## carx_Peugeot206 | colour | normal
+The Peugeot 206 WRC. Small, agile and a world champion.
+The 206 won the manufacturers' title three years running.
+Short and nimble, the 206 loves twisty roads.
+The 206 brought Peugeot back to the top of rally.
+
+## carx_CitroenXsaraWRC | colour | normal
+The Citroen Xsara WRC. The start of a dynasty.
+The Xsara won several world titles in the early two-thousands.
+A brilliant all-rounder, on tarmac and gravel.
+The Xsara was one of the most successful World Rally Cars.
+
+## carx_VWPoloGTIR5 | colour | normal
+The Volkswagen Polo GTI R5. Quick, modern and well balanced.
+The Polo R5 is a favorite in the Rally2 class.
+Four-wheel drive and a turbo engine in a compact body.
+The Polo is a very competitive customer rally car.
+
+## carx_HyundaiI20NRally2 | colour | normal
+The Hyundai i20 N Rally2. Modern and very quick.
+The i20 is a strong car in the Rally2 class.
+A turbocharged four-wheel drive package. Very competitive.
+The i20 N rewards an aggressive driving style.
+
+## carx_SkodaFabiaRSRally2 | colour | normal
+The Skoda Fabia RS Rally2. The most successful Rally2 car around.
+The Fabia is famous for being easy to drive fast.
+Skoda's Fabia has won championships all over the world.
+A reliable, quick and well-balanced car.
+
+## carx_Peugeot208Rally4 | colour | normal
+The Peugeot 208 Rally4. Small, front-wheel drive, and a lot of fun.
+The 208 is a great car for young drivers.
+Momentum is everything in the 208.
+A nimble little car that loves twisty roads.
+
+## finish_time | lead | high
+{TIME}! That's the time!
+They stop the clock on {TIME}!
+{TIME} on the clock!
+It's a {TIME}!
+That's {TIME} for them!
+The clock reads {TIME}!
+{TIME}! What a run!
+Through the finish in {TIME}!
+They post a {TIME}!
+That's a {TIME}! Let's see where it puts them!
+{TIME}, and they're home!
+Finished in {TIME}!
+They've done {TIME}!
+The time is {TIME}!
+{TIME}, across the line!
+Their time is {TIME}!
+A {TIME} to finish!
+
+## colour_finish_time | colour | normal
+{TIME}. That's a respectable run, David.
+{TIME}. They'll be happy with that.
+A {TIME}. Solid.
+{TIME}. Room for improvement, but decent.
+{TIME}. That's a clean run.
+{TIME}. Very respectable on a stage like this.
+{TIME}. That's a good time today.
+{TIME}. They'll want a bit more next time.
+{TIME}. Not bad at all.
+{TIME}. That's a strong effort.
+{TIME}. Steady stuff.
+{TIME}. That'll put them in a decent spot.
+{TIME}. I think they left a little out there.
+{TIME}. That's fair.
+{TIME}. A good, honest time.
+{TIME}. Pretty good, David.
+
+## split_time_up | lead | high
+{GAP} up at the split!
+They're {GAP} ahead!
+{GAP} faster than the leader here!
+That's {GAP} in hand!
+Up by {GAP}!
+{GAP} quicker at the split!
+{GAP} up on the best!
+Ahead by {GAP}!
+{GAP} up! Fantastic!
+They've found {GAP}!
+{GAP} faster than anyone so far!
+That's {GAP} up on the leader!
+{GAP} ahead of the best time!
+Look at that, {GAP} up!
+
+## split_time_down | lead | normal
+They're {GAP} behind.
+{GAP} off the leader here.
+That's {GAP} down.
+Down by {GAP}.
+{GAP} slower at the split.
+{GAP} behind the best.
+They're {GAP} off the pace.
+{GAP} down on the leader.
+{GAP} off the best time here.
+Behind by {GAP}.
+{GAP} down. Still plenty of stage.
+{GAP} off the leader at this point.
+That's {GAP} behind the fastest.
+{GAP} down, and the clock keeps ticking.
+
+## colour_split_up | colour | high
+{GAP} up, David. Very impressive.
+{GAP} ahead of the leader. That's quick.
+{GAP} up. They're really pushing.
+{GAP} faster. Lovely. Sorry, wonderful driving.
+{GAP} up on the best. Can they hold it?
+{GAP} ahead. That's a strong split.
+{GAP} up, and the car looks good.
+{GAP} quicker than the leader here. Superb.
+{GAP} up. That's serious speed.
+That's {GAP} up on the leader, David.
+{GAP} ahead. Keep it clean and it's a new best time.
+{GAP} up. Fantastic.
+
+## colour_split_down | colour | normal
+{GAP} down, David. Not a disaster.
+{GAP} off the leader. Plenty of time to recover.
+{GAP} behind. Hmm.
+{GAP} down. They'll need a strong finish.
+{GAP} off the pace here.
+{GAP} down on the leader. A bit cautious, maybe.
+{GAP} behind. The second half suits some drivers better.
+{GAP} down. That's a fair gap.
+{GAP} off the best. Still in the fight.
+That's {GAP} off the leader, David.
+{GAP} down. They'll be looking for time.
+{GAP} behind. Not their best split.
+{GAP} down. It's not over yet.
+{GAP} off. A small mistake, maybe.
+
+## leader_time | lead | normal
+The leading time is {TIME}!
+{TIME} is the time to beat!
+Top of the board, {TIME}!
+The best time so far: {TIME}!
+{TIME} leads the way!
+The benchmark is {TIME}!
+Everyone's chasing {TIME}!
+The fastest run today: {TIME}!
+{TIME} is the number to beat!
+At the top, it's {TIME}!
+The leader has {TIME}!
+{TIME}! That's the target!
+The time everyone wants to beat: {TIME}!
+{TIME} at the top of the board!
+
+## colour_leader_time | colour | normal
+{TIME} at the top, David. That's quick.
+The leader's on {TIME}. I think it can be beaten.
+{TIME} is the target. It's a strong time.
+{TIME} leads. That's a very clean run.
+The best is {TIME}. It'll take something special.
+{TIME} at the top. Impressive.
+{TIME}. I'd love to see somebody beat that.
+The time to beat is {TIME}. Good luck, everyone.
+{TIME} leads the board. Very strong.
+{TIME} is fast, David. Really fast.
+{TIME}. That's going to be hard to beat.
+The leader has {TIME}. I think there's more out there.
+
+## clock_now | lead | normal
+It's {CLOCK}, and the action keeps coming!
+{CLOCK} here in the booth! Still going strong!
+Just after {CLOCK}, and plenty more rally to come!
+It's {CLOCK}! Time flies when you're having fun!
+{CLOCK} on the clock, and the stages are busy!
+It's {CLOCK}. Ava, have we been here that long?
+{CLOCK}, and we're not going anywhere!
+It's {CLOCK} here. Keep the runs coming!
+The time is {CLOCK}, and the leaderboard is heating up!
+{CLOCK} in the booth. Coffee number four for me.
+It's {CLOCK}, rally fans!
+{CLOCK}, and the stopwatch never sleeps!
+It's {CLOCK}. Plenty of time to set a fast time!
+{CLOCK} now, and the daily goes on!
+
+## colour_clock_now | colour | normal
+It's {CLOCK}, David. Time for another coffee.
+{CLOCK} already. The day's flying by.
+It's {CLOCK}. We've seen some great runs so far.
+{CLOCK}. Still plenty of time for the leaderboard to change.
+It's {CLOCK}, and I'm still learning things about this stage.
+{CLOCK}. My notebook is nearly full.
+It's {CLOCK}, David. Shall we order lunch?
+{CLOCK}. Time for tea. Yes, I know, David. Tea.
+It's {CLOCK}, and the stage is still beautiful.
+{CLOCK}. I could do this all day.
+It's {CLOCK}. Time flies in the booth.
+{CLOCK} already, David. Where did the time go?
+
+## gap_leader | lead | normal
+They're {GAP} off the leader right now.
+{GAP} off the leader at the moment.
+That's {GAP} behind the leader.
+They're running {GAP} off the leader.
+{GAP} adrift of the leader.
+{GAP} behind the top time, as it stands.
+At the moment, {GAP} off the leader.
+{GAP} off the fastest time so far.
+They're {GAP} behind the leader's pace.
+{GAP} off the leader, and fighting.
+They sit {GAP} off the leader.
+{GAP} down on the leader right now.
+That's {GAP} off the leader. Let's see if they can find it.
+{GAP} behind the leader, still in the hunt.
+{GAP} off the top time.
+Currently {GAP} off the leader.
+
+## gap_leader_up | lead | high
+They're {GAP} ahead of the leader!
+{GAP} up on the leader right now!
+That's {GAP} quicker than the leader!
+They're {GAP} faster than the leading time!
+{GAP} up on the best time, as it stands!
+They're running {GAP} ahead of the leader!
+{GAP} in front of the leader!
+That's {GAP} up! New leader on the road!
+{GAP} ahead of the top time!
+Currently {GAP} up on the leader!
+
+## colour_gap_leader | colour | normal
+They're {GAP} off the leader, David.
+{GAP} off the leader. That's within reach.
+{GAP} behind the leader. They'll need a clean second half.
+{GAP} off the top time. It's not over.
+They sit {GAP} behind the leader.
+{GAP} off the leader. Close enough to dream.
+{GAP} adrift. They're going to have to push.
+{GAP} off the leader. It could still swing their way.
+{GAP} behind the top time. Respectable.
+They're {GAP} off. I think there's more speed there.

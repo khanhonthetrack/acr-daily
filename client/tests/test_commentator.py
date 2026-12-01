@@ -412,6 +412,57 @@ class Speaking(unittest.TestCase):
         self.b.look({'car': kalle}, now + 3)
         self.assertNotIn('name_join', [p['event'] for p in self.b.pending])
 
+    def test_several_lines_of_a_kind_the_least_heard(self):
+        """The S0 recast (the user, 1 Dec 2026: "4 its different variation"): a driver's kind is a list; the one heard
+        least lately is said, in its own voice (Ava's 'cdrive')."""
+        self.b.bank.names = {'765': {'name': 'Kalle', 'lines': {
+            'join': [{'id': 'j%d' % i, 't': 'join %d Kalle' % i, 'f': 'names/j%d.mp3' % i, 'ms': 1500, 'v': 'lead'}
+                     for i in range(4)],
+            'cdrive': [{'id': 'c0', 't': 'Kalle is calm', 'f': 'names/c0.mp3', 'ms': 1500, 'v': 'colour'}]}}}
+        self.b.bank.history = self.hist
+        seen = set()
+        for k in range(4):
+            x = self.b.bank.name_line('765', 'Kalle', 'join', rnd=random.Random(k))
+            self.hist.heard(x['id'], now=1000 + k)
+            seen.add(x['id'])
+        self.assertEqual(seen, {'j0', 'j1', 'j2', 'j3'})                # (each once before any again)
+        self.assertEqual(self.b.bank.name_line('765', 'Kalle', 'cdrive')['v'], 'colour')
+        self.assertIsNone(self.b.bank.name_line('765', 'Kalle', 'drive'))
+
+    def test_their_name_while_they_drive(self):
+        """The user, 1 Dec 2026: "I want commentators to refer to them once in a while (at least once while they are
+        driving)": a followed car driving is named by NAME_DRIVE_FIRST_S, and again within NAME_DRIVE_EVERY_S."""
+        self.b.bank.names = {'765': {'name': 'Kalle', 'lines': {
+            'drive': [{'id': 'd%d' % i, 't': 'Kalle, pushing %d' % i, 'f': 'names/d%d.mp3' % i, 'ms': 1500,
+                       'v': 'lead'} for i in range(4)]}}}
+        self.b.welcomed = True
+        kalle = car(id=1, ids=[1], sid='765', name='Kalle')
+        named, t = [], self.t[0]
+        while t < self.t[0] + 200:
+            self.b.look({'car': kalle}, t)
+            named += [t for p in self.b.pending if p['event'] == 'name_drive']
+            self.b.pending = []
+            t += 1.0
+        self.assertTrue(named and named[0] - self.t[0] <= cm.NAME_DRIVE_FIRST_S[1] + 1, named)
+        gaps = [b - a for a, b in zip(named, named[1:])]
+        self.assertTrue(len(named) >= 2 and all(g >= cm.NAME_DRIVE_EVERY_S[0] - 1 for g in gaps), named)
+        self.assertTrue(all(g <= cm.NAME_DRIVE_EVERY_S[1] + 13 for g in gaps), named)
+
+    def test_the_gap_to_the_leader_in_a_quiet_moment(self):
+        """ "Three tenths off the leader right now" (the user, 1 Dec 2026), the gap said with the car's own."""
+        self.b.welcomed = True
+        self.b.rnd = SimpleNamespace(random=lambda: 0.0, choice=random.choice, uniform=lambda a, b: a,
+                                     shuffle=random.shuffle)
+        self.b.last_end, self.b.quiet_s = self.t[0] - 100, 1.0
+        for ev in ('gap_leader', 'colour_gap_leader'):
+            self.b.bank.by_event[ev] = [{'id': ev, 'e': ev, 'v': 'lead', 't': '{GAP} off the leader', 'f': 'g.mp3',
+                                         'ms': 1500}]
+        self.b.look({'car': car(sid='765', name='Kalle', gap=320)}, self.t[0])   # (picked up: "another car")
+        self.b.pending, self.b.last_end = [], self.t[0] - 100
+        self.b._drive_key, self.b._drive_next = '765', 1e12        # (not their name this time)
+        self.b.look({'car': car(sid='765', name='Kalle', gap=320)}, self.t[0] + 1)
+        self.assertEqual([(p['event'], p['vals']) for p in self.b.pending], [('colour_gap_leader', {'GAP': 320})])
+
     def test_quiet_moments_include_the_funny_ones(self):
         seen = set()
         for _ in range(400):

@@ -100,7 +100,8 @@ def commentary_panel(a):
     vol = min(COMMENTARY_VOLUMES, key=lambda v: abs(v - o['volume']))
     return panel(_('Commentary'),
                  setting(_('Commentators in WATCH'), ' '.join(x for x in (
-                     _('Two commentators call the stage while you watch, in your language.'),
+                     # (English only for now: the S0 recast of 1 Dec 2026, packs.json empty)
+                     _('Two American commentators call the stage while you watch (English).'),
                      commentator.pack_note()) if x),     # (another language: its download, said: commentator.packs)
                          switch('comm_on', o['on'])),
                  setting(_('Music'), _('The opening titles and the music under the studio.'),

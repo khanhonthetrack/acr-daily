@@ -854,7 +854,7 @@ def portrait(voice, size_px=160):
 
 # ---------------------------------------------------------------------- what it looks like
 def names(booth):
-    """(lead's name, analyst's name): as they say them ('Davis', 'Sonia')."""
+    """(lead's name, analyst's name): as they say them ('David', 'Ava')."""
     b = getattr(booth, 'bank', None)
     lead = b.label('lead') if b is not None else 'DAVIS'
     colour = b.label('colour') if b is not None else 'SONIA'

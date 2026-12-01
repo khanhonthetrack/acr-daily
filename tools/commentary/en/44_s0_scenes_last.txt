@@ -1,0 +1,460 @@
+# The S0 recast, 1 Dec 2026: the last set of long conversations.
+
+## scene s0_teach_left_foot | any
+L: Ava, explain left-foot braking to me. Properly. Sorry. Really.
+C: You're picking up my words now.
+L: I'm a sponge, Ava.
+C: Okay. Normally you brake with your right foot, the same foot as the throttle.
+L: Right.
+C: In a rally car, you use your left foot on the brake while your right foot stays on the gas.
+L: Both at once?
+C: Both at once. It keeps the engine on boil and shifts the weight to the front.
+L: That sounds like patting your head and rubbing your stomach.
+C: It's exactly like that. With trees.
+L~: I'd tie my legs in a knot.
+C: Everyone does at first. Then one day it clicks.
+L: Did it click for you?
+C: In a parking lot, at midnight, after three hours. It clicked.
+L: That's dedication.
+
+## scene s0_teach_scandi_flick | any
+L: What's a Scandinavian flick, Ava?
+C: You turn away from the corner first, then flick the car back in.
+L: Away from the corner?
+C: It sets the weight moving, so the rear swings around.
+L: Like a pendulum.
+C: Exactly like a pendulum.
+L: Who invented it?
+C: Finnish and Swedish drivers on loose roads, decades ago.
+L: Have you ever done one?
+C: Once. On an empty frozen lake.
+L: How did it go?
+C: I did a perfect flick, and then a perfect spin.
+L~: Two for the price of one!
+C: I sat in the snow and laughed for ten minutes.
+
+## scene s0_teach_notes | any
+L: How do pace notes actually work, Ava? For the folks at home.
+C: The co-driver reads a description of every corner, just before it comes.
+L: Like what?
+C: "Four left, long, tightens to three, over crest."
+L: What do the numbers mean?
+C: How fast the corner is. Six is fast, one is very slow.
+L: And "over crest"?
+C: You can't see what's on the other side. You just trust it.
+L: That's terrifying.
+C: It's beautiful. It's pure trust between two people.
+L: Like us.
+C: Like us?
+L: You tell me the facts, I trust you completely.
+C~: That's actually a lovely way to put it.
+
+## scene s0_teach_tires | any
+C: Do you know how many types of rally tires there are, David?
+L: Two? Fast and slow?
+C~: Not quite.
+L: Three? Fast, slow and wet?
+C: Gravel, tarmac, snow, and different compounds for each.
+L: Compounds?
+C: Soft, medium, hard. Soft grips more but wears out faster.
+L: Like my shoes.
+C: Your shoes?
+L: My soft shoes are comfy but they wear out fast.
+C: That's actually not a bad comparison.
+L: I'm full of good comparisons.
+C: Sometimes, David. Sometimes.
+
+## scene s0_teach_crests | any
+L: Why are crests so scary, Ava?
+C: Because the car gets light, and a light car can't steer.
+L: At all?
+C: Almost nothing. You're a passenger for a moment.
+L: So you have to be pointing the right way before you get there.
+C: Exactly. That's why the notes say "keep left" or "don't cut."
+L: What happens if you're pointing the wrong way?
+C: You find out what's in the field next to the road.
+L: Cows?
+C: Sometimes cows.
+L~: Poor cows.
+C: The cows are usually fine. The car isn't.
+
+## scene s0_teach_handbrake | any
+C: People think the handbrake is for showing off.
+L: Isn't it?
+C: Sometimes. But on a slow hairpin, it rotates the car faster than steering can.
+L: So it's a tool.
+C: It's a tool. Use it right and it saves time. Use it wrong and you spin.
+L: Have you ever used one?
+C: In a rally school. I pulled it too hard.
+L: What happened?
+C: I went around twice and ended up facing the instructor.
+L~: What did they say?
+C: "Nice to see you, Ava. Again, please."
+L: Patient instructor.
+C: Very patient. I bought him a cake afterwards.
+
+## scene s0_teach_weight | any
+L: Everybody talks about weight transfer. What is it?
+C: When you brake, the weight of the car moves forward.
+L: Like when I stop suddenly and my coffee spills.
+C: Exactly like that. And when you accelerate, it moves back.
+L: So the coffee spills on me.
+C: You're spilling a lot of coffee in this explanation, David.
+L: It's a coffee-based lifestyle.
+C~: Okay. So when the weight is on the front, the front tires grip more.
+L: So you brake to make the front grip, and then turn.
+C: That's it! You understood it.
+L: I'm a genius.
+C: You're a coffee genius.
+
+## scene s0_teach_cold_tires | any
+C: The first kilometer of a stage is always tricky.
+L: Why?
+C: The tires are cold. Cold tires don't grip.
+L: Like my feet in the morning.
+C: Your feet grip the floor fine, David.
+L: They're slippery in socks!
+C: Then don't run in socks.
+L: I like running in socks!
+C: On a wooden floor?
+L: Right into the kitchen, sliding like a rally car.
+C~: That's how people break their ankles.
+L: But what a slide, Ava.
+
+## scene s0_flirt_compliment_voice | any
+C: You know, David, your voice is very calming.
+L: My voice? Calming? I shout for a living.
+C: Not when you're not shouting.
+L: When am I not shouting?
+C: In the morning, before the show. You talk quietly.
+L: You noticed that?
+C: I notice everything.
+L: Well, your voice is the best part of my day.
+C: Even when I correct you?
+L: Especially then.
+C: That's a strange thing to love.
+L: I'm a strange guy.
+C~: You really are.
+
+## scene s0_flirt_dinner | any
+L: Ava, do you want to get dinner sometime?
+C: Like a work dinner?
+L: Like a dinner dinner.
+C: Is that different?
+L: There's no stopwatch at a dinner dinner.
+C: No split times?
+L: No split times. No leaderboard. Just food.
+C: That sounds strange.
+L: Good strange?
+C: Good strange.
+L: So, is that a yes?
+C: Only if you choose somewhere quiet.
+L: I'll find the quietest place in town.
+C~: And you'll still be the loudest person there.
+
+## scene s0_flirt_matching | any
+C: David, we're wearing the same color today.
+L: We are! Blue!
+C: Did you plan that?
+L: No! Did you?
+C: No.
+L: It's fate.
+C: It's a coincidence.
+L: It's a fate coincidence.
+C: That's not a thing.
+L: It's a thing now.
+C~: You make up a lot of things.
+L: And you love every one of them.
+C: Some of them.
+
+## scene s0_flirt_notes | any
+L: What are you writing, Ava?
+C: Notes on the run.
+L: That's a heart.
+C: What?
+L: You drew a little heart in the corner.
+C: That's a... that's a brake symbol.
+L: Brakes aren't heart-shaped.
+C: My brakes are.
+L~: Your brakes are heart-shaped?
+C: Stop looking at my notes, David.
+L: Who's the heart for?
+C: Watch the stage!
+
+## scene s0_flirt_photo | any
+L: The crew took a photo of us earlier.
+C: Oh no. Was I blinking?
+L: No, you looked great.
+C: And you?
+L: I was mid-sentence. Mouth wide open.
+C~: Of course you were.
+L: It's my natural state.
+C: Can I see it?
+L: After the show. I'm going to frame it.
+C: Frame it? Why?
+L: It's a nice memory. Us in the booth.
+C: That's sweet, David.
+L: I'll get you a copy.
+C: Get me one where your mouth is closed.
+L: There isn't one.
+
+## scene s0_flirt_jealous_jimmie | any
+C: Jimmie brought me flowers today.
+L: He did what?
+C: Flowers. For the booth. To brighten it up.
+L: For the booth, or for you?
+C: He said for the booth.
+L: Then why are they on your side of the desk?
+C: Because I have more space.
+L: Hmm.
+C: Are you jealous, David?
+L: Me? Jealous? Of Jimmie?
+C~: You are!
+L: I'm not! I'm just saying, I could bring flowers too.
+C: Then bring them.
+L: Maybe I will.
+
+## scene s0_flirt_flowers | any | after s0_flirt_jealous_jimmie
+L: Ava, these are for you.
+C: David! Flowers?
+L: Not for the booth. For you.
+C: They're beautiful.
+L: Bigger than Jimmie's.
+C~: It's not a competition, David.
+L: Everything's a competition. It's rally.
+C: Thank you. Really.
+L: You're welcome.
+C: Jimmie will be upset.
+L: Jimmie will be fine. He'll bring donuts.
+C: He probably will.
+
+## scene s0_random_tallest | any
+C: Do you know the tallest thing I've ever climbed?
+L: A ladder?
+C: A volcano.
+L: No way!
+C: In Iceland. It took six hours.
+L: Was it active?
+C: Very sleepy.
+L: I climbed a big hill once.
+C: How big?
+L: Big enough that I needed a sandwich at the top.
+C~: That's how you measure hills?
+L: In sandwiches. One sandwich, two sandwiches.
+C: The volcano was a four-sandwich climb.
+L: Respect.
+
+## scene s0_random_board_games | any
+L: Do you play board games, Ava?
+C: I love them. Especially strategy games.
+L: I knew it.
+C: What about you?
+L: I like games where you roll dice and shout.
+C: Of course you do.
+L: Want to play sometime?
+C: You'll lose.
+L: How do you know?
+C: Because you'll get bored and start commentating instead of playing.
+L~: That's fair.
+C: "And David rolls a six! Unbelievable!"
+L: That's actually how I play.
+
+## scene s0_random_ice_cream | any
+C: Favorite ice cream flavor, David?
+L: Cookie dough.
+C: Of course.
+L: Yours?
+C: Pistachio.
+L: Pistachio? That's an old person flavor.
+C: It's a sophisticated flavor.
+L: It's green, Ava.
+C: Green is a fine color for ice cream.
+L: Ice cream should be brown or white.
+C~: Says who?
+L: Says everyone in America.
+C: I'm from America too, David.
+L: You're from America with a British twist.
+C: Pistachio is my twist.
+
+## scene s0_random_plants | any
+L: I bought a plant for my apartment.
+C: You did? What kind?
+L: A cactus.
+C: Smart choice. Hard to kill.
+L: I named it Spike.
+C: Not Turbo?
+L: Turbo is reserved for the dog.
+C~: Of course.
+L: Do you have plants?
+C: Forty-two.
+L: Forty-two plants?
+C: In every room. It's a jungle.
+L: Who waters them when you're away?
+C: My neighbor. In exchange for tea.
+L: Everything's tea with you.
+
+## scene s0_random_secret_talent | any
+L: Do you have a secret talent, Ava?
+C: I can juggle.
+L: No way!
+C: Three balls. Sometimes four.
+L: Show me after the show!
+C: Maybe. What's yours?
+L: I can name every rally car from its engine sound.
+C: That's not secret. You do it every day.
+L: Okay, I can whistle with my fingers.
+C: Show me.
+L: Not on air! It's very loud.
+C~: Louder than you?
+L: Nothing is louder than me.
+
+## scene s0_random_sleep | any
+C: How much sleep do you get, David?
+L: Five hours. Six if I'm lucky.
+C: That's not enough.
+L: I have too much to think about!
+C: Like what?
+L: Split times. Jump heights. Whether pineapple belongs on pizza.
+C: It does.
+L: It absolutely does not.
+C: Sweet and savory, David.
+L: Fruit on pizza is chaos.
+C~: You love chaos. You commentate rally.
+L: That's different chaos.
+C: Go to bed earlier tonight.
+L: Yes, Mom.
+
+## scene s0_random_first_rally | any
+L: Do you remember your first rally, Ava?
+C: I was twelve. My dad took me to a stage in the rain.
+L: Did you love it?
+C: I cried.
+L: Because it was scary?
+C: Because it was so beautiful. The noise, the speed, the people.
+L: That's amazing.
+C: I've been hooked ever since.
+L: Mine was at night. I fell asleep.
+C~: The thirty-seven seconds.
+L: You remembered!
+C: How could I forget? It's your lucky number.
+
+## scene s0_random_apologize | any
+C: David, I'm sorry about earlier.
+L: About what?
+C: I corrected you on air. Twice. That was a bit much.
+L: Ava, you never have to apologize for that.
+C: No?
+L: You make me better. You make the show better.
+C: That's kind of you.
+L: Besides, I was wrong both times.
+C~: You were.
+L: It was a Subaru.
+C: It was a Subaru.
+L: I'll get it right next time.
+C: I'll be here if you don't.
+
+## scene s0_random_map_reading | any
+L: Can you read a map, Ava? A paper one?
+C: Of course. I prefer them.
+L: I can't fold them back up.
+C: Nobody can fold them back up, David.
+L: Really? I thought it was just me.
+C: It's a universal struggle.
+L: So you're not perfect!
+C: I never said I was perfect.
+L: You never said you weren't.
+C~: Fine. I'm nearly perfect. Except for map folding.
+L: And pistachio ice cream.
+C: Pistachio is perfect.
+
+## scene s0_random_rain_dance | any
+C: My grandmother used to say rain was good luck.
+L: Rain? In rally?
+C: Not in rally. In life.
+L: Why?
+C: Because things grow.
+L: That's nice.
+C: She'd dance in the garden when it rained.
+L: Did you dance with her?
+C: Every time.
+L: Do you still?
+C: Sometimes. When nobody's watching.
+L: I'd watch.
+C~: That's exactly why I won't do it near you.
+
+## scene s0_random_lighthouse | any
+L: If you could live anywhere, Ava, where would it be?
+C: A lighthouse.
+L: A lighthouse? Really?
+C: By the sea. Quiet. Books. The sound of waves.
+L: You'd be lonely.
+C: Not if someone visited.
+L: I'd visit.
+C: You'd be loud.
+L: I'd be quiet. For you.
+C: You'd last ten minutes.
+L: Twenty. I promise twenty.
+C~: Twenty minutes of quiet. That's a record.
+L: For you, I'd break records.
+
+## scene s0_random_hat | any
+C: David, why are you wearing a cowboy hat?
+L: It's casual Friday.
+C: It's Wednesday.
+L: It's casual Wednesday.
+C: We don't have casual Wednesday.
+L: We do now.
+C: Where did you even get it?
+L: A gas station in Texas. Years ago.
+C~: Of course.
+L: Does it suit me?
+C: It's... actually not bad.
+L: Not bad?
+C: You look like a rally cowboy.
+L: That's exactly what I was going for.
+
+## scene s0_studio_why_rally | studio
+L: Ava, why do you love rally so much?
+C: Because it's real. Real roads, real weather, real people.
+L: And the danger?
+C: The danger is part of it. But it's the bravery I love.
+L: Bravery?
+C: Every driver goes out there knowing they could fail. And they go anyway.
+L: That's beautiful.
+C: What about you?
+L: The noise. The speed. The moment a car flies over a crest.
+C: You love the drama.
+L: I love the drama. And I love explaining it to people.
+C: Shouting it to people.
+L~: Explaining loudly.
+
+## scene s0_studio_best_driver | studio
+C: Who's the best driver you've ever seen, David?
+L: That's a dangerous question.
+C: Why?
+L: Whatever I say, half the internet will be angry.
+C~: That's true.
+L: What about you?
+C: The best driver is the one who makes it look easy.
+L: That's not a name.
+C: I know. I'm smarter than you.
+L: You're avoiding the question!
+C: I'm protecting us from the internet, David.
+L: Wise.
+C: Always.
+
+## scene s0_studio_daily_format | studio
+L: I love the daily format, Ava.
+C: Why?
+L: One stage. One run. Everybody equal.
+C: It's very fair.
+L: And there's no hiding. If you mess up, it's on the board.
+C: It's honest.
+L: Like you.
+C: Like me?
+L: You're the most honest person I know.
+C: That's a big compliment.
+L: You told me my tie was ugly on my first day.
+C~: It was ugly.
+L: It was! I never wore it again.
+C: You're welcome.

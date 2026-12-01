@@ -1,4 +1,4 @@
-"""WATCH's built-in commentary: two commentators in the booth (David, American; Ava, British), recorded lines played as things happen on the
+"""WATCH's built-in commentary: two commentators in the booth (David and Ava, both American since the S0 recast of 1 Dec 2026; Jimmie the stage reporter), recorded lines played as things happen on the
 stage watched (the user, 30 Nov 2026: "Work on the in-game built-in commentary (english first), just like in FIFA/ EA
 FC. Record as much variants of the commentary to be run ONLY IN THE WATCH MODE ... British commentary. Make it look
 nice and harmonic with the game").
@@ -161,6 +161,12 @@ OPEN_ASKS = {
     "I can see you thinking, Ava. Go on.",
     "Give me your thoughts, Ava.",
     "Ava, you've been very quiet. That usually means you've spotted something.",
+    # (the S0 recast's, 1 Dec 2026: 37_s0_follow.txt)
+    "Ava, what are you seeing out there?", "Talk to me, Ava. What's catching your eye?", "Any thoughts on this run, Ava?",
+    "Okay, Ava, teach me something.", "What's going on out there, Ava?", "Ava, help me out. What should I be watching for?",
+    "Give me the inside scoop, Ava.", "Ava, you've got that thinking face on. What is it?",
+    "What should our viewers be looking for, Ava?", "Ava, anything we're missing?", "So Ava, what's on your mind?",
+    "Your thoughts, Ava?", "Tell us something, Ava. You've got the notes.", "Ava, what's impressing you so far today?",
 }
 OPEN_ASK_FOR = {'colour_chat', 'colour_fact', 'colour_funny'}
 # Ava asking David (colour_ask -> lead_answer): his answers are "no predictions" ones, but for four questions that
@@ -180,6 +186,15 @@ ASK_PREDICT = {
     "Go on then, David. Where's this one going to end up?", "David, do you think they can hold on to this?",
     "David, what's your gut feeling here?", "David, top five or not?", "David, how do you think this one finishes?",
     "David, do you think they'll go top?", "David, what's your prediction?",
+    # (the S0 recast's, 1 Dec 2026: 37_s0_follow.txt)
+    "David, how do you think this run will end?", "What's your gut telling you, David?", "David, can they keep this up?",
+    "So David, where do you think they'll finish?", "David, are you feeling good about this run?",
+    "David, any guesses on the final time?", "David, top ten or not?", "What do you think, David, is this a podium run?",
+    "David, how's this one looking to you?", "Be honest, David. Where does this one end up?",
+    "David, care to make a prediction?", "What's your feeling, David?", "David, are they going to go top?",
+    "David, would you bet on this one?", "How do you see this ending, David?",
+    "David, what do you reckon? Sorry, what do you think? Britain again.", "David, is this the one?",
+    "David, can they beat the leader?", "David, honest opinion. Where do they finish?", "David, what's your hunch?",
 }
 ANSWER_YES = {"I'd love to say yes!", "My heart says yes, my head says wait!", "I'd never bet against them, Ava!"}
 YES_NO_ASK = re.compile(r'\b(can they|do you think they|is this|or not)\b', re.I)
@@ -225,6 +240,10 @@ TREND_AFTER_SPLIT_S = 15.0       # no "losing time" / "gaining" this soon after 
 WELCOME_AGAIN_S = 600.0          # welcomed this recently: a new WATCH (TV's move to the other daily) isn't again
 TIME_SAID_P = 0.55               # a finish, a split: the time or the gap said after the call, this often
 CLOCK_P = 0.08                   # a quiet moment: the time of day said ("It's twenty past nine here in the booth")
+# a quiet moment over a car driving: its gap to the day's #1 at this point said ("Three tenths off the leader right now")
+GAP_LEADER_P, GAP_LEADER_GAP_S = 0.15, 30.0
+GAP_EVENTS = ('gap_leader', 'gap_leader_up', 'colour_gap_leader', 'split_time_up', 'split_time_down',
+              'colour_split_up', 'colour_split_down')
 _welcomed_at = -1e9
 
 
@@ -457,6 +476,9 @@ def pick(lines, history, rnd=random):
     if not lines:
         return None
     when = history.when if history is not None else {}
+    fresh = [x for x in lines if not when.get(x['id'])]
+    if fresh:                                    # (a line never heard first, always: none again while one is left)
+        return rnd.choice(fresh)
     order = sorted(lines, key=lambda x: (when.get(x['id'], 0.0), rnd.random()))
     pool = order[:max(1, int(len(order) * 0.4))]
     return rnd.choice(pool)
@@ -1365,6 +1387,15 @@ class Booth:
             car = view.get('car')
             if not (car and car.get('pre')) and self._chat(view, now):
                 return
+            gap = (car or {}).get('gap')
+            if car and not car.get('standing') and gap is not None and abs(gap) < 30 * 60000 and \
+                    self.rnd.random() < GAP_LEADER_P and \
+                    now - max(self.last_said.get(e, -1e9) for e in GAP_EVENTS) > GAP_LEADER_GAP_S:
+                # ("Three tenths off the leader right now": the user, 1 Dec 2026)
+                ev = 'gap_leader_up' if gap < 0 else 'colour_gap_leader' if self.rnd.random() < 0.35 else 'gap_leader'
+                if self.bank is None or self.bank.has(ev):
+                    self.push(ev, now, prio=2, vals={'GAP': gap})
+                    return
             if self.rnd.random() < CLOCK_P and now - self.last_said.get('clock_now', -1e9) > 900.0:
                 self.push('clock_now' if self.rnd.random() < 0.6 else 'colour_clock_now', now, prio=1)
                 return

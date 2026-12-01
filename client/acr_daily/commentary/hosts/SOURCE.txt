@@ -2,10 +2,11 @@ The commentators' pictures on WATCH's TV titles (tvshow.portrait), chosen by the
 photos"). Both CC0 (public domain dedication, no attribution required; credited here anyway). Cropped to a square
 head and shoulders, 400 x 400, from Wikimedia Commons' 960 px renditions.
 
-lead.jpg   (Davis)  "Gray-haired man portrait (Unsplash).jpg" by Foto Sushi (fotosushi), CC0
+lead.jpg   (David)  "Gray-haired man portrait (Unsplash).jpg" by Foto Sushi (fotosushi), CC0
                     https://commons.wikimedia.org/wiki/File:Gray-haired_man_portrait_(Unsplash).jpg
-colour.jpg (Sonia)  "I Love Portraits (Unsplash).jpg" by Clarisse Meyer (clarissemeyer), CC0
+colour.jpg (Ava)    "I Love Portraits (Unsplash).jpg" by Clarisse Meyer (clarissemeyer), CC0
                     https://commons.wikimedia.org/wiki/File:I_Love_Portraits_(Unsplash).jpg
 
-The people shown are not the commentators' voices and have no link to ACR DAILY: the names Davis and Sonia are the
-voices' (Azure neural voices), the faces stock photos.
+The people shown are not the commentators' voices and have no link to ACR DAILY: the names David, Ava and Jimmie are
+the characters the voices play (Azure neural voices Davis, Ava and Jimmie, recorded on the paid S0 tier), the faces
+stock photos.

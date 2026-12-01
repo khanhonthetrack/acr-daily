@@ -1,0 +1,702 @@
+# The S0 recast, 1 Dec 2026: long conversations that fit the moment: a car on the stage (car), slow or fast against
+# the day's #1, after a crash, the studio between cars, the weather, the time of day, the place, the car's kind.
+
+## scene s0_car_brave | car
+L: Ava, would you ever drive a stage like this flat out?
+C: In my dreams, maybe.
+L: What stops you?
+C: The trees. Mostly the trees.
+L: The trees don't move, though.
+C: That's exactly the problem, David. They don't move out of the way.
+L~: Fair point.
+C: Look at this driver, though. No fear at all.
+L: Or a lot of fear, and they're just hiding it.
+C: That's the secret. Everyone's scared. The fast ones just commit anyway.
+L: That's deep, Ava.
+C: I have my moments.
+
+## scene s0_car_hands | car
+C: Watch the hands on this one, David.
+L: What about them?
+C: They're barely moving. Tiny corrections.
+L: Is that good?
+C: That's very good. It means the car is balanced.
+L: When I drive, my hands go everywhere.
+C: I've seen you parallel park. I know.
+L: That was one time!
+C: You hit a mailbox, David.
+L: The mailbox was in a weird spot.
+C~: It was at the end of a driveway. That's where mailboxes live.
+L: Okay, okay. Watch the driver, not my history.
+
+## scene s0_car_codriver_job | car
+L: I couldn't be a co-driver, Ava.
+C: Why not?
+L: Reading while the car's bouncing around? I'd be sick in two corners.
+C: You'd get used to it.
+L: Would you do it?
+C: In a heartbeat.
+L: You'd be great. Calm voice, perfect timing.
+C: And I'd never lose my place in the notes.
+L: You'd lose your tea, though.
+C: I'd have a lid on it, David. I'm not an amateur.
+L~: Of course you would.
+C: Listen to this driver's rhythm. The co-driver must be fantastic.
+
+## scene s0_car_line_debate | car
+C: That line was interesting.
+L: Interesting good or interesting bad?
+C: Interesting brave. They cut that corner really tight.
+L: I love a tight line.
+C: Of course you do. You'd cut every corner.
+L: It's faster!
+C: Until there's a rock on the inside.
+L: That's what the co-driver is for. "Don't cut."
+C: And do people listen?
+L: Sometimes.
+C~: Sometimes.
+L: Okay, rarely. But this one seems to be listening.
+
+## scene s0_car_onboard_sound | car
+L: Can you hear that engine, Ava?
+C: Beautiful, isn't it?
+L: It gives me goosebumps every time.
+C: Me too. Even after all these years.
+L: What's your favorite engine sound?
+C: A five-cylinder Audi. Nothing else comes close.
+L: I'm more of a V6 guy.
+C: Of course you are. Loud and showy.
+L: Is that how you see me?
+C: Loud, showy, and very reliable.
+L: I'll take that.
+C: This one sounds pretty good too. Listen to it rev.
+
+## scene s0_car_crowd | car
+C: Imagine standing out there in the crowd, David.
+L: I used to, as a kid.
+C: Really?
+L: My dad took me to stages every year. We'd stand on the outside of a corner.
+C: The outside? That's the dangerous side.
+L: We didn't know that back then.
+C: What do you remember most?
+L: The smell. Hot brakes and pine trees.
+C: That's a beautiful memory.
+L: And my dad pulling me back from the road every time.
+C: Smart dad.
+L: He'd love watching this one. Look at it go.
+
+## scene s0_car_tire_talk | car
+L: How are the tires holding up, do you think?
+C: They'll be getting hot by now.
+L: Is that bad?
+C: Hot is good, too hot is bad.
+L: Like coffee.
+C~: Like coffee, yes.
+L: Everything in life is like coffee.
+C: Only in your life, David.
+L: So these tires are like a perfect latte right now?
+C: I'd say a slightly overheated latte.
+L: Still drinkable.
+C: Still drivable. Let's see if they last to the finish.
+
+## scene s0_car_patience | car
+C: This driver is being very patient.
+L: Patient is boring, Ava.
+C: Patient wins dailies, David.
+L: Patient finishes tenth.
+C: Patient finishes. Impatient goes in the ditch.
+L: But where's the drama?
+C: You want drama? Wait for the next big crest.
+L: Ooh. Is it a big one?
+C: The biggest on the stage.
+L: Now I'm excited.
+C: I know. Your foot is tapping.
+L: It does that!
+
+## scene s0_slow_tough_day | slow
+L: It's not going their way today, is it?
+C: No. Everything looks like hard work.
+L: What would you tell them?
+C: Breathe. Forget the clock. Find the rhythm again.
+L: Easier said than done.
+C: Much easier said than done.
+L: Have you ever had a day like that?
+C: Every day I tried to bake bread.
+L~: Bread?
+C: I've never made a good loaf. Not once.
+L: So you just keep trying?
+C: Every weekend. Just like these drivers.
+L: There's a lesson in that.
+C: There's a lesson in everything. Even bad bread.
+
+## scene s0_slow_coffee_break | slow
+L: This run is giving us time to chat, Ava.
+C: It's a steady one.
+L: Steady. That's a nice word for it.
+C: I'm being kind.
+L: You're always kind.
+C: Not always. Ask your parking.
+L: My parking is fine!
+C: You parked across two spaces this morning.
+L: I was giving the car room to breathe.
+C~: That's the best excuse I've ever heard.
+L: Thank you.
+C: It wasn't a compliment.
+
+## scene s0_slow_encourage | slow
+C: Come on, you can still salvage this.
+L: Do you think they can hear us?
+C: No, but it makes me feel better.
+L: I talk to the TV all the time.
+C: I know. You told me you commentate to your neighbor's dog.
+L: He's a great listener.
+C: Better than me?
+L: Never. But he doesn't correct my facts.
+C: That's because he doesn't know them.
+L~: Fair.
+C: Okay, focus. They're picking up speed again.
+
+## scene s0_slow_long_stage | slow
+L: This stage feels long today.
+C: It's the same length as always, David.
+L: It feels longer when the times are slow.
+C: Time is relative.
+L: Did you just quote Einstein?
+C: Einstein would have loved rally.
+L: Would he?
+C: All that physics. Grip, momentum, weight transfer.
+L: I can picture him with a stopwatch.
+C: And messy hair under a helmet.
+L~: That's a great image.
+C: I'm full of great images today.
+
+## scene s0_fast_excited | fast
+L: Ava, this is quick! Really quick!
+C: It is. This could be special.
+L: My heart's racing.
+C: Sit down, David.
+L: I'm not standing!
+C: You're half standing.
+L: Okay, I'm half standing.
+C: Breathe. Watch the next section.
+L: What happens in the next section?
+C: A tight left over a crest. That's where they'll win or lose it.
+L: Come on, come on!
+C: Here it comes.
+
+## scene s0_fast_no_jinx | fast
+C: Don't say anything, David.
+L: About what?
+C: About how fast this is.
+L: Why not?
+C: You'll jinx it. Every time you say "this could be the one," they crash.
+L: That's not true!
+C: Three times this week.
+L: That's a coincidence.
+C: I keep a list.
+L: Of course you do.
+C: So stay quiet and watch.
+L: I can be quiet.
+C: Starting now?
+L: Starting... now.
+
+## scene s0_fast_pure_speed | fast
+L: Ava, what does it feel like to drive this fast?
+C: Like everything slows down.
+L: Really?
+C: The best drivers say it feels like slow motion when it's going right.
+L: For me, it would feel like a horror movie.
+C~: That's because you'd be screaming.
+L: I'd be screaming the whole way.
+C: And your co-driver would be screaming too.
+L: Two screamers in one car.
+C: That's not a rally crew, that's a roller coaster.
+L: Look at this driver, though. Calm as a lake.
+C: That's the difference.
+
+## scene s0_fast_record | fast
+C: If they keep this up, it's a new fastest time.
+L: Don't say that out loud!
+C: You said I could jinx it?
+L: Only I jinx things. You're immune.
+C: That's not how jinxes work, David.
+L: It's my rule. I made it up.
+C: You make up a lot of rules.
+L: And they're all excellent.
+C: The no-tea-in-the-booth rule was not excellent.
+L: That was for safety!
+C: You spilled your coffee, not my tea.
+L~: Fine. Watch the run.
+
+## scene s0_crash_ouch | crash
+C: That's going to hurt their time.
+L: And their pride.
+C: Pride heals faster than a broken car.
+L: Have you ever crashed, Ava?
+C: Once. In a car park, sorry, parking lot.
+L: Into what?
+C: A shopping cart.
+L: That doesn't count!
+C: It counted for the shopping cart.
+L~: Was it okay?
+C: It had a dent. I left a note.
+L: Of course you left a note.
+C: It's the polite thing to do, David.
+
+## scene s0_crash_recovery | crash
+L: How do you come back from something like that?
+C: You take a breath. You focus on the next corner.
+L: Just the next one?
+C: Just the next one. You can't fix the last one.
+L: That's good life advice.
+C: It's good everything advice.
+L: What else have you got?
+C: Don't drive angry. And always pack snacks.
+L: The snacks part is very you.
+C: The snacks part is universal, David.
+L: Okay, they're going again. Next corner.
+C: Next corner. That's all.
+
+## scene s0_crash_mechanic | crash
+C: The mechanics are going to have a long night after that.
+L: Do you know any mechanics?
+C: My uncle. He fixed rally cars for years.
+L: Really? You never told me.
+C: You never asked.
+L: I'm asking now!
+C: He worked on the old Group A cars. He said the Integrale was a nightmare to work on.
+L: Why?
+C: Everything was packed so tight. You needed tiny hands.
+L: Do you have tiny hands?
+C: Tiny, precise hands.
+L: You'd have been a great mechanic.
+C: I'd have been a great everything, David.
+L~: No argument here.
+
+## scene s0_crash_insurance | crash
+L: I wonder what the insurance claim looks like for that.
+C: "Hit a tree while going extremely fast."
+L: "On purpose?" "Not exactly."
+C~: "Was anyone else involved?" "A very surprised sheep."
+L: "Damage to the vehicle?" "Yes."
+C: "Damage to the tree?" "The tree is fine."
+L: "Damage to your ego?" "Total loss."
+C: You've thought about this a lot.
+L: I've filed a few claims.
+C: For what?
+L: That mailbox.
+C: The mailbox again!
+
+## scene s0_studio_board | studio
+L: Let's talk about this leaderboard, Ava.
+C: It's tight at the top.
+L: Who's your favorite to stay there?
+C: I don't have favorites. I'm a professional.
+L: Come on. Everybody has favorites.
+C: Okay. I like drivers who are smooth.
+L: And I like drivers who are loud.
+C: Cars aren't loud by choice, David.
+L: Some are louder than others.
+C: Like you.
+L: Like me.
+C~: Let's look at the sectors. That's where the real story is.
+
+## scene s0_studio_quiet | studio
+C: It's quiet out there.
+L: A good time to get to know each other better.
+C: We've worked together for years, David.
+L: But do I really know you?
+C: You know my tea order.
+L: Earl Grey, milk, no sugar.
+C: Impressive.
+L: And you like chocolate with sea salt.
+C: Okay, now I'm worried.
+L: I pay attention!
+C: To snacks.
+L: To you. And snacks.
+C~: In that order?
+L: Usually.
+
+## scene s0_studio_predictions | studio
+L: Ava, predict the winner.
+C: Of today's daily?
+L: Of today's daily.
+C: I'd say the current leader holds on.
+L: Boring prediction.
+C: Accurate prediction.
+L: I'm going to say somebody new comes from nowhere.
+C: Who?
+L: Somebody who hasn't driven yet.
+C: That's not a prediction, that's a hope.
+L: Hope is a prediction with feelings.
+C: Write that one down, David.
+L: Already did.
+
+## scene s0_studio_snack_break | studio
+L: Is it snack time?
+C: It's always snack time for you.
+L: What have we got?
+C: Apples, granola bars, and the chocolate you haven't found yet.
+L: There's more chocolate?
+C: I'm not telling you where.
+L: I'll find it.
+C: You won't.
+L: I found the last stash.
+C: That was a decoy, David.
+L: A decoy?
+C~: I knew you'd look. The real stash is somewhere else.
+L: You're a genius.
+C: I know.
+
+## scene s0_studio_rally_quiz | studio
+C: Pop quiz, David.
+L: Oh no.
+C: Which car won the first manufacturers' world title?
+L: Easy. The Alpine A110.
+C: Correct! What year?
+L: Nineteen seventy... something.
+C: Seventy-three.
+L: I was close!
+C: You said "something."
+L: Something is close!
+C~: Okay, half a point.
+L: I'll take half a point. Ask me another.
+C: Later. The next car's coming.
+
+## scene s0_studio_stats_nerd | studio
+L: Do you dream about split times, Ava?
+C: Sometimes.
+L: Seriously?
+C: Once I dreamed the whole leaderboard was in the wrong order and I had to fix it.
+L: That's a nightmare, not a dream.
+C: It was very stressful.
+L: I dream about jumps.
+C: Of course you do.
+L: Big jumps. Flying over a lake.
+C: Do you land?
+L: I always wake up before landing.
+C: That's probably for the best.
+
+## scene s0_snow_snowman | snow
+L: Have you ever built a snowman, Ava?
+C: Many. In Ohio, it snowed all winter.
+L: What was your best one?
+C: A snowman with a rally helmet.
+L: No way!
+C: My brother's old bike helmet. And a cardboard steering wheel.
+L: That's the most you thing I've ever heard.
+C: He was called Snowy McFlatout.
+L~: Snowy McFlatout!
+C: He lasted three days before the sun got him.
+L: A short career.
+C: A glorious one, though.
+
+## scene s0_snow_cold_hands | snow
+C: Imagine the cold in that car right now.
+L: Don't they have heaters?
+C: They do, but on a stage like this, nobody's thinking about the heater.
+L: I'd be thinking about the heater.
+C: You'd be thinking about the heater, the seat warmer, and hot chocolate.
+L: Is there hot chocolate?
+C: Not in a rally car, David.
+L: That's a design flaw.
+C: Write to the manufacturers.
+L: I will. "Dear rally car makers, cup holder, please."
+C~: They'll get right on that.
+
+## scene s0_rain_puddles | rain
+L: All this rain, Ava.
+C: Puddles everywhere. Very dangerous for aquaplaning.
+L: I used to jump in puddles as a kid.
+C: Didn't we all.
+L: I still do, sometimes.
+C: You don't.
+L: In rain boots. When nobody's looking.
+C: I'm going to look now.
+L: You won't catch me.
+C: I'll catch you, David. I always do.
+L: Is that a threat or a promise?
+C: Watch the stage.
+
+## scene s0_rain_wipers | rain
+C: The wipers must be going crazy in that car.
+L: Do rally cars have fast wipers?
+C: Very fast. And big ones.
+L: I need those wipers for my car.
+C: Your wipers are fine.
+L: They squeak!
+C: Because you never replace them.
+L: How do you know?
+C: I was in your car last month, David. They sounded like a dying bird.
+L~: That's a little harsh.
+C: It was a very sad bird.
+
+## scene s0_fog_mystery | fog
+L: This fog makes it look like a horror movie.
+C: A very fast horror movie.
+L: I keep expecting a monster to come out of the trees.
+C: The only monster is that next hairpin.
+L: Spooky.
+C: Are you scared, David?
+L: A little. Hold my hand.
+C: Here.
+L: Wait, really?
+C: For one corner.
+L: That's the best corner of the day.
+C~: Okay, that's enough. Back to work.
+
+## scene s0_night_stars | night
+C: Night stages are so beautiful.
+L: You can see the stars from the stage, I bet.
+C: Not when you're driving. But the marshals see them.
+L: That would be a nice job. Stargazing and rally.
+C: Very cold, though.
+L: I'd bring a blanket.
+C: And a flask of coffee.
+L: And you, with a flask of tea.
+C: You're inviting me to stargaze on a rally stage?
+L: Is that weird?
+C: It's very weird. And I'd love to.
+L: Really?
+C: Bring two blankets.
+
+## scene s0_night_lights | night
+L: Look at those headlights cutting through the dark.
+C: It's like a spaceship coming through the forest.
+L: I love night stages.
+C: Me too. They feel more dangerous, more alive.
+L: And you can't see the trees until the last second.
+C: That's what makes it scary.
+L: Would you drive at night?
+C: Only with a very good co-driver.
+L: I'd be your co-driver.
+C: You'd fall asleep.
+L: I would not!
+C: You fell asleep in the booth last week. During a night stage.
+L~: I was resting my eyes.
+
+## scene s0_morning_breakfast | morning
+L: It's early, Ava.
+C: It is. Did you have breakfast?
+L: Coffee.
+C: That's not breakfast, David.
+L: It's liquid breakfast.
+C: I brought you a muffin.
+L: You did?
+C: Blueberry. Your favorite.
+L: You know my favorite muffin?
+C: You told me. Four times.
+L: You're the best, Ava.
+C: I know. Eat it before you get loud.
+L: Too late.
+
+## scene s0_evening_plans | evening
+C: It's getting late, David.
+L: Any plans tonight?
+C: A bath, a book, and an early night.
+L: That sounds wonderful.
+C: What about you?
+L: Pizza and rally replays.
+C: More rally? After a whole day of rally?
+L: I can't help it.
+C: You need a hobby.
+L: Rally is my hobby.
+C: A different hobby.
+L: Want to join me for pizza and replays?
+C: Only if you let me pick the toppings.
+L: Deal. As long as it's not pineapple.
+C~: We'll see.
+
+## scene s0_sweden_saunas | sweden
+L: Sweden, Ava! Have you been?
+C: Twice. The rally and a holiday.
+L: What's it like?
+C: Cold, beautiful, and everyone's very polite.
+L: Like you.
+C: Like me. But taller.
+L: Did you try a sauna?
+C: I did. Then they made me roll in the snow.
+L: In the snow?
+C: It's tradition!
+L~: I'd scream.
+C: Everyone screams. That's part of it.
+L: Rally and saunas. Sweden has it all.
+
+## scene s0_wales_rain | wales
+C: Wales. My second home, for a while.
+L: Did it rain the whole time?
+C: Not the whole time. Just most of it.
+L: How did you cope?
+C: Good boots, a good coat, and a thermos.
+L: Of tea?
+C: Of course.
+L: Did you like it?
+C: I loved it. The forests, the people, the sheep.
+L: The sheep?
+C: There are more sheep than people in some parts.
+L: Did you name any?
+C: Just one. I called her Delta.
+L~: Like the Lancia?
+C: Like the Lancia.
+
+## scene s0_greece_heat | greece
+L: It looks hot out there in Greece.
+C: Very hot. The cars suffer, the drivers suffer.
+L: Have you been?
+C: Once. I got sunburned on the first day.
+L: Didn't you bring sunscreen?
+C: I brought an umbrella.
+L: For the sun?
+C: Habit, David. I carry an umbrella everywhere.
+L~: The British years strike again.
+C: It was useful, actually. Instant shade.
+L: Smart.
+C: I'm always smart.
+
+## scene s0_monte_glamour | montecarlo
+C: Monte Carlo. The most glamorous rally of all.
+L: Have you ever been to the casino?
+C: Once. I lost ten euros in four minutes.
+L: Four minutes?
+C: I played roulette. I picked number seven.
+L: Your lucky number!
+C: Not that night.
+L: I'd have bet everything on red.
+C: Of course you would.
+L: Red is fast!
+C: Red is a color, David.
+L~: A fast color.
+
+## scene s0_london_tourist | london
+L: London! Have you been to the big sights, Ava?
+C: All of them. I lived in London for two years.
+L: What's your favorite?
+C: The little cafes, honestly. Not the big sights.
+L: Tea shops?
+C: Tea shops, bookshops, and parks.
+L: That sounds lovely.
+C: You said lovely again.
+L: I've been infected.
+C: It's not a disease, David.
+L: It's spreading, though!
+C~: Watch out, next you'll be saying "brilliant."
+
+## scene s0_groupb_madness | groupb
+L: Group B, Ava! The best era!
+C: The most dangerous era.
+L: The most exciting era!
+C: You'd have loved it.
+L: I would have. The noise, the speed.
+C: The spectators standing in the road.
+L: Okay, that part was crazy.
+C: It was terrifying.
+L: Would you have gone?
+C: To watch? Absolutely. From a very safe distance.
+L: How far?
+C: Another country.
+L~: Ha!
+
+## scene s0_classic_charm | classic
+C: I love these classic cars.
+L: They look so fragile.
+C: They're tough, actually. Simple and strong.
+L: No electronics.
+C: No electronics. Just a steering wheel and courage.
+L: I'd break one in a day.
+C: You'd break one in an hour.
+L~: Thanks for the confidence.
+C: You'd love it, though.
+L: I would. Something about that old engine sound.
+C: Like an old record player.
+L: That's beautiful, Ava.
+C: I'm feeling poetic.
+
+## scene s0_christmas_gifts | christmas
+L: Ava, have you done your Christmas shopping?
+C: All done. Wrapped and labeled.
+L: Already? It's only December!
+C: It's December, David. That's when Christmas is.
+L: I usually shop on the twenty-fourth.
+C: Of course you do.
+L: It's exciting! Like a rally stage. Against the clock.
+C: What are you getting me?
+L: That's a secret.
+C: Is it chocolate?
+L: Maybe.
+C: Is it the chocolate you stole from me?
+L~: I'm buying new chocolate! Better chocolate!
+C: That's all I ask.
+
+## scene s0_christmas_sweater | christmas
+C: Are you wearing a Christmas sweater, David?
+L: It's got a reindeer driving a rally car.
+C: That's amazing.
+L: Thank you. I had it made.
+C: Of course you did.
+L: I got you one too.
+C: You didn't.
+L: It's got a snowman holding a stopwatch.
+C~: Snowy McFlatout!
+L: Exactly. I remembered.
+C: David, that's really thoughtful.
+L: Will you wear it?
+C: Every day until New Year's.
+
+## scene s0_christmas_carols | christmas
+L: Do you sing Christmas carols, Ava?
+C: Only in the car.
+L: Same! What's your favorite?
+C: Silent Night.
+L: Mine's Jingle Bells.
+C: Of course. The loudest one.
+L: It's the most fun!
+C: Silent Night is beautiful.
+L: Silent night is impossible for me.
+C~: You've never had a silent night in your life, David.
+L: True. But I'd try one with you.
+C: That's... actually quite sweet.
+L: I have my moments.
+
+## scene s0_friday_feeling | friday
+L: It's Friday, Ava!
+C: Thank goodness.
+L: What are you doing this weekend?
+C: Farmers' market, a long walk, maybe a movie.
+L: That sounds perfect.
+C: What about you?
+L: I was hoping someone would invite me to a farmers' market.
+C: Was that a hint?
+L: It was a very big hint.
+C: Fine. Saturday, nine o'clock.
+L: Nine? On a Saturday?
+C: The best tomatoes go early, David.
+L~: For tomatoes, I'll be there.
+
+## scene s0_monday_blues | monday
+C: Happy Monday, David.
+L: Is it, though?
+C: You sound grumpy.
+L: Mondays are hard.
+C: We're watching rally. That's a great Monday.
+L: That's true. Not many people get to do this on a Monday.
+C: Exactly. Most people are in meetings.
+L: This is kind of a meeting.
+C: A very fun meeting.
+L: With snacks.
+C: With snacks.
+L: Okay, Monday's not so bad.
+
+## scene s0_weekend_lazy | weekend
+L: It's the weekend! Lots of people watching today.
+C: Hello, everyone!
+L: What does Ava do on a weekend morning?
+C: Pancakes, the newspaper, and quiet.
+L: Pancakes? You judged me for pancakes!
+C: Weekend pancakes are different from show-day pancakes.
+L: How?
+C: There's no shouting after weekend pancakes.
+L~: Fair.
+C: What about you?
+L: I'm here. With you. Which is better than pancakes.
+C: That's a strong statement.
+L: I stand by it.

@@ -1,0 +1,131 @@
+# The S0 recast, 1 Dec 2026: Ava on each road (stage_<road>: commentator.ROADS), more of them.
+
+## stage_turini | colour | normal
+The Turini at night is one of the great sights in motorsport. Headlights snaking up the mountain.
+Up here, there can be ice on one side of a hairpin and dry tarmac on the other.
+The crowds on the Turini are famous. Legend says they'd shovel snow onto the road.
+Every hairpin on the Turini looks the same, and that's exactly what makes it so hard.
+The road climbs through the forest, then breaks out onto the bare mountainside.
+This is the stage every driver wants on their record.
+
+## stage_sisteron | colour | normal
+Sisteron sits right where the Alps meet Provence. The roads are dry, fast and rocky at the edges.
+There's a lot of exposure up here. Big drops and not much in the way of barriers.
+The rock walls on the inside of the corners are very unforgiving.
+These are quick, flowing roads. A brave driver will love it.
+
+## stage_munster | colour | normal
+The Munster valley is famous for its cheese, and for some very twisty roads.
+It's a climb through the forest, with hairpins stacked on top of each other.
+The road surface changes a lot up here. Some patches are very slippery.
+High pastures, cows, and a rally car at full speed. Only in Alsace.
+
+## stage_saverne | colour | normal
+The forests around Saverne are dark and damp. The road stays slippery under the trees.
+It's a narrow road with lots of crests. You have to trust the notes.
+This one rewards a smooth, flowing driving style.
+Fast through the trees, with very little room either side.
+
+## stage_elatia | colour | normal
+The rocks here are sharp enough to slice a tire open.
+Elatia is high and exposed. It can get very hot up here.
+It's a slow, rough stage. Survival matters more than speed.
+The car will take a real beating through these mountains.
+
+## stage_loutraki | colour | normal
+You can see the Gulf of Corinth from up here. Not that the drivers have time to look.
+The surface is hard and rocky, with loose gravel on top.
+It's a hillside road with plenty of drops. Be careful.
+Loutraki is famous for its spa water. The drivers will need a long soak after this.
+
+## stage_hafren_n | colour | normal
+Hafren is a fast forest stage with lots of crests. Commitment is everything.
+The pine trees line the road like walls. Very little margin.
+In the rain, these Welsh forest roads get incredibly slippery.
+This is classic British forest rally. Fast, narrow and demanding.
+
+## stage_hafren_s | colour | normal
+The southern loop of Hafren is long and relentless.
+It's a stage where concentration is tested right to the end.
+Lots of fast, open sections, then suddenly it tightens up.
+The river Severn runs nearby. Hopefully nobody ends up in it.
+
+## stage_vargasen | colour | normal
+In Värmland, the snow banks are high and very hard.
+Vargåsen is fast. Really fast. Studded tires and big commitment.
+Lean on the banks here, but not too much. They can grab you.
+The forests here are silent, apart from the rally cars.
+
+## stage_fredriksberg | colour | normal
+Fredriksberg is a classic Swedish stage. Snow, trees and crests.
+Up over the hill, the road drops away and you can't see what's coming.
+It's a mix of fast straights and tight corners. Very demanding.
+The cold here is serious. The tires take a long time to warm up.
+
+## stage_london | colour | high
+Rally in the middle of London! Past landmarks I've only ever walked past!
+The walls here are close and there's no gravel to slow you down!
+Tight city corners! Precision is everything!
+The sound echoing off those buildings is incredible!
+
+## stage_lousa | colour | normal
+Lousã is all about the steep, twisty mountain roads.
+The schist villages up here are beautiful, but the drivers won't see them.
+The crowds in Portugal are passionate. They'll be on every bank.
+It's a stage with big climbs and big drops. The brakes will be smoking.
+
+## stage_thierache | colour | normal
+The roads in the Thiérache are narrow and lined with hedges.
+It's flat country, but the lanes twist and turn like crazy.
+The ditches here are deep and the grip can be low.
+It's quick, rural and very French. I love it.
+
+## stage_erables | colour | normal
+The maple trees here are beautiful, but they're very close to the road.
+It's a narrow lane, barely wider than the car.
+The ruts here will grab the wheels and pull the car around.
+
+## stage_chile | colour | normal
+The Chilean forests are thick and green. Fast gravel roads through the middle.
+It's a quick stage with long, flowing corners.
+The surface here is loose on top and hard underneath.
+
+## stage_catalunya | colour | normal
+Catalan tarmac is smooth and grippy. Speeds are very high.
+These are wide, sweeping roads. A precise driver will love them.
+The barriers and walls come up very quickly at these speeds.
+
+## stage_corsica | colour | normal
+Corsica's roads cling to the mountainsides above the sea.
+Corner after corner after corner. It never ends.
+The views are spectacular, if you dare to look.
+
+## stage_greece_wrc | colour | normal
+This stage is famous for breaking cars.
+The rocks are big and sharp. Keep the wheels on the clean line.
+It's rough, hot and very demanding.
+
+## stage_kenya | colour | normal
+The Safari is unlike anything else in rally.
+The fesh-fesh is a fine powder that hides big holes.
+You might see zebras or giraffes by the side of the road.
+
+## stage_mexico | colour | normal
+At this altitude, the engines lose a lot of power.
+The gravel in Mexico is loose and slippery.
+It's hot, dry and high up. A tough stage for everyone.
+
+## stage_panzerplatte | colour | normal
+Concrete slabs, built for tanks. Rally cars hate them.
+The hinkelsteins, the huge rocks at the side of the road, are terrifying.
+One mistake on Panzerplatte and the stage is over.
+
+## stage_arganil | colour | normal
+Arganil is a classic Portuguese stage with a lot of history.
+Fast, flowing gravel through the hills.
+The crowds here are legendary.
+
+## stage_umea | colour | normal
+Up near Umeå, the snow is deep and the cold is intense.
+The roads here are fast and lined with snow banks.
+It's a beautiful, frozen landscape.

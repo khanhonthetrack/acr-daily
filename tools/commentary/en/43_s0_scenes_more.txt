@@ -1,0 +1,773 @@
+# The S0 recast, 1 Dec 2026: more long conversations, and running jokes that come back ("| after <scene>": only once
+# that first chat has been heard on this PC).
+
+## scene s0_back_turbo | any | after s0_dog
+C: So, David. Did you get the dog?
+L: Not yet. But I've bought a lead.
+C: A leash, David. You're American.
+L: You've got me saying lead now!
+C: And is it called Turbo?
+L: The leash is called Turbo, yes.
+C~: You named the leash?
+L: It's practice!
+C: You're going to be a wonderful dog dad.
+L: You still promise to walk with us?
+C: I promised. I keep my promises.
+L: Turbo will be thrilled.
+
+## scene s0_back_karaoke | any | after s0_karaoke
+L: Ava, about that karaoke duet.
+C: Oh no. You remembered.
+L: I picked a song.
+C: Please don't say Bon Jovi.
+L: It's not Bon Jovi.
+C: Thank goodness.
+L: It's "Islands in the Stream."
+C: David!
+L: Dolly and Kenny! It's a classic!
+C: That's a love song.
+L: Is it? I never noticed.
+C~: You absolutely noticed.
+L: Maybe a little.
+C: Fine. But I'm Dolly.
+
+## scene s0_back_chocolate | any | after s0_snacks
+C: David, my chocolate is gone again.
+L: That wasn't me.
+C: There's a wrapper in your jacket pocket.
+L: That's an old wrapper.
+C: It's still warm, David.
+L: Chocolate doesn't stay warm.
+C: Then why is there chocolate on your chin?
+L~: Okay. That was me.
+C: You owe me a whole box now.
+L: I bought you a box! It's in my car.
+C: Is it in the fridge with your keys?
+L: Very funny.
+
+## scene s0_back_mailbox | any | after s0_car_hands
+L: Ava, I have news about the mailbox.
+C: Which mailbox?
+L: The one I hit.
+C: Oh, that mailbox.
+L: The neighbor painted it bright orange.
+C~: So you can see it?
+L: So I can see it.
+C: That's a very wise neighbor.
+L: It's the ugliest mailbox in the street now.
+C: But it's still standing.
+L: Because I haven't hit it again!
+C: Progress, David.
+L: Small steps.
+
+## scene s0_back_market | any | after s0_friday_feeling
+C: You came to the farmers' market, David.
+L: I said I would!
+C: You were twenty minutes late.
+L: The tomatoes were still there.
+C: The good ones weren't.
+L: I bought the ugliest tomato in the market.
+C: Why?
+L: It looked lonely.
+C~: You adopted a tomato?
+L: I named it Turbo the Second.
+C: Everything is called Turbo with you.
+L: It made a great sandwich, though.
+C: You ate Turbo the Second?
+L: It was his destiny.
+
+## scene s0_back_finnish | any | after s0_language_lessons
+L: Hyvää huomenta, Ava!
+C: David! You learned it!
+L: I practiced all week.
+C: Your accent is actually not bad.
+L: Teach me another one.
+C: Kiitos. It means thank you.
+L: Kiitos, Ava.
+C: You're welcome.
+L: How do you say "you're amazing" in Finnish?
+C: Sinä olet ihana.
+L: Sinä olet ihana, Ava.
+C: ...You can't just say that on air, David.
+L: I just did. Kiitos.
+
+## scene s0_back_professor | any | after s0_nickname
+L: Morning, Professor.
+C: I told you not to call me that, Big Dave.
+L: You called me Big Dave!
+C: Only in self-defense.
+L: I think it suits you, though.
+C: Professor?
+L: You know everything, you correct everyone, you've got the glasses.
+C: I wear glasses for reading.
+L: Exactly. Professor glasses.
+C~: Fine. Then you're Big Dave forever.
+L: I'm okay with that.
+C: Of course you are.
+
+## scene s0_back_bread | any | after s0_slow_tough_day
+C: David, I made a good loaf.
+L: No way! The bread?
+C: The bread. After two years of trying.
+L: Did you bring some?
+C: I brought you a slice.
+L: Ava! That's amazing.
+C: Try it.
+L: Mm! That's actually fantastic.
+C: Really?
+L: Really. Better than my toast.
+C: Everything is better than your toast, David.
+L~: Rude, but true.
+C: I'm so proud of that loaf.
+
+## scene s0_back_snowy | any | after s0_snow_snowman
+L: I built a snowman this weekend, Ava.
+C: You did?
+L: With a rally helmet. Like yours.
+C: You built a Snowy McFlatout?
+L: I built Snowy McFlatout the Second.
+C~: David, that's adorable.
+L: He has a cardboard steering wheel too.
+C: Did you take a picture?
+L: I'll show you after the show.
+C: I want to meet him.
+L: He's melting, though. He might not make it.
+C: A short career.
+L: A glorious one.
+
+## scene s0_back_gym | any | after s0_gym
+C: Did you go to the gym this week, David?
+L: I did! Twice!
+C: Without watching rally on the bike?
+L: Without watching rally on the bike.
+C: I'm impressed.
+L: I watched rally on the treadmill instead.
+C: David!
+L: The rule was about the bike!
+C~: You found a loophole.
+L: I'm a loophole expert.
+C: Next week, I'm coming with you.
+L: Is that a threat?
+C: It's a gym date. There's a difference.
+
+## scene s0_back_stargazing | night | after s0_night_stars
+L: Ava, I bought two blankets.
+C: For what?
+L: For stargazing on a rally stage. You said bring two.
+C: You remembered.
+L: I always remember the important things.
+C: You forget your keys every day.
+L: Keys aren't important. Stars are.
+C: That's surprisingly profound.
+L: I'm a surprisingly profound guy.
+C: When?
+L: Next night stage. I'll bring the coffee.
+C: And I'll bring the tea.
+L: It's a date. Sorry. It's a plan.
+C~: It's a date, David.
+
+## scene s0_car_wheelspin | car
+C: Did you hear that wheelspin?
+L: It sounded angry.
+C: It's the car saying "too much throttle."
+L: Cars talk?
+C: Cars talk all the time. You just have to listen.
+L: What's my car saying?
+C: "Please replace my wipers."
+L~: Not this again.
+C: And "please stop hitting mailboxes."
+L: One mailbox!
+C: The car remembers, David.
+L: Look at this driver, though. Smooth on the throttle now.
+C: They listened.
+
+## scene s0_car_line_of_sight | car
+L: How far ahead do you think they're looking?
+C: Probably two or three corners.
+L: How? There are trees everywhere.
+C: That's why they need the notes. The notes see further.
+L: Like a superpower.
+C: Exactly like a superpower.
+L: I want a superpower.
+C: You have one already.
+L: What is it?
+C: You can talk for twelve hours without a break.
+L~: That is a superpower.
+C: Not always a useful one.
+
+## scene s0_car_seat | car
+C: Rally seats are really tight. You can barely move.
+L: Is that comfortable?
+C: Not at all. But it keeps you in place.
+L: My office chair is very comfortable.
+C: Your office chair has a cup holder and a massage setting.
+L: It's a good chair!
+C: It's a throne, David.
+L: Every king needs a throne.
+C: You're not a king.
+L: King of commentary.
+C~: King of volume, maybe.
+L: I'll take it.
+
+## scene s0_car_cutting_corners | car
+L: Do you cut corners in everyday life, Ava?
+C: Never. I follow the recipe exactly.
+L: Even with tea?
+C: Especially with tea. Three minutes, not a second more.
+L: I cut every corner.
+C: I know. I've seen your cooking.
+L: It's efficient!
+C: You put frozen pizza in the toaster.
+L: It fit!
+C~: It did not fit, David.
+L: It fit after I folded it.
+C: That's not cutting corners, that's a crime.
+
+## scene s0_car_flowing | car
+C: This driver has a lovely flow. Sorry. A beautiful flow.
+L: Is "lovely" banned now?
+C: You told me I say it too much.
+L: I never said that.
+C: You did. You said it was "very British."
+L: I said it was very cute.
+C: You said cute?
+L: I might have said cute.
+C~: Okay. I'll keep saying lovely.
+L: Please do.
+C: This is a lovely run, then.
+L: It really is.
+
+## scene s0_car_tension | car
+L: I'm nervous, Ava.
+C: Why?
+L: I don't know. This run feels important.
+C: Every run is important to the driver.
+L: How do you stay so calm?
+C: Practice. And breathing.
+L: Teach me.
+C: In for four, hold for four, out for four.
+L: In... hold... out.
+C: Better?
+L: A bit.
+C: Good. Now watch the next corner.
+L: In... hold... oh, that's a big slide!
+C~: So much for breathing.
+
+## scene s0_car_scenery | car
+C: The scenery here is gorgeous.
+L: The drivers can't see any of it.
+C: That's the sad part.
+L: Do you think they'd stop if they could?
+C: Never. They'd see a beautiful lake and think "slippery."
+L~: That's very true.
+C: Everything is a hazard to a rally driver.
+L: Even a sunset?
+C: Especially a sunset. Sun in the eyes.
+L: So rally drivers can't be romantic?
+C: Oh, they can. Just not on a stage.
+L: What about commentators?
+C: Commentators can be very romantic. Off air.
+
+## scene s0_slow_backup_plan | slow
+C: What would you do if you weren't a commentator, David?
+L: Honestly? I'd be a weather man.
+C: A weather man?
+L: Think about it. I'd shout about storms.
+C: "A huge cloud is coming! Unbelievable!"
+L: Exactly!
+C~: The viewers would panic.
+L: What about you?
+C: A librarian.
+L: Of course.
+C: Quiet, organized, surrounded by books.
+L: I'd visit every day and be loud.
+C: And I'd shush you.
+L: That sounds perfect.
+
+## scene s0_slow_tire_pressure | slow
+L: Do you check your tire pressure, Ava?
+C: Every month.
+L: Every month?
+C: It's important for safety and fuel economy.
+L: I check mine when the light comes on.
+C: That's too late, David.
+L: The light is very helpful.
+C: The light means something is already wrong.
+L: Is that why it's orange?
+C~: That's why it's orange.
+L: I'll check it this weekend.
+C: I'll check it for you. I don't trust you.
+L: That's fair.
+
+## scene s0_slow_jokes | slow
+L: Want to hear a joke, Ava?
+C: Is it a rally joke?
+L: It's a rally joke.
+C: Go on then.
+L: Why did the rally car go to therapy?
+C: Why?
+L: It had too many issues with its drive.
+C: ...
+L: Its drive! Like four-wheel drive!
+C~: That's terrible, David.
+L: You laughed!
+C: I laughed at you, not the joke.
+L: I'll take it.
+
+## scene s0_slow_tea_ritual | slow
+C: Time for a cup of tea, I think.
+L: Again?
+C: It's been an hour.
+L: How many cups do you drink a day?
+C: Six. Maybe seven.
+L: Seven cups of tea?
+C: You drink five coffees.
+L: That's different!
+C: How is it different?
+L: Coffee is fuel. Tea is... leaves.
+C: Tea is comfort, David.
+L: Can I have some comfort?
+C~: I'll make you one. With honey.
+
+## scene s0_fast_flat_out | fast
+L: They're flying, Ava!
+C: This is a great run.
+L: How fast are they going, do you think?
+C: Very fast. Faster than you on the highway.
+L: I drive at the speed limit!
+C: You drive at the speed limit plus ten.
+L: That's within the margin of error!
+C: Not the police's margin, David.
+L~: Fair.
+C: Watch the next section. This is where it gets tricky.
+L: I'm watching! I'm watching!
+C: Stop bouncing.
+
+## scene s0_fast_heartbeat | fast
+C: Feel your pulse, David.
+L: Why?
+C: I bet it's racing.
+L: It's... okay, it's racing.
+C: This run does that to people.
+L: What's yours?
+C: Steady as a rock.
+L: How?
+C: I've seen ten thousand runs. My heart is calm.
+L: But you're smiling.
+C: Because it's a great run.
+L: So your heart is excited, just quietly?
+C~: Exactly. Quietly excited.
+
+## scene s0_fast_fan_mail | fast
+L: You know, Ava, we get fan mail about runs like this.
+C: We do?
+L: People write in. "Remember that run on the snowy stage?"
+C: That's lovely.
+L: And people write about you.
+C: About me?
+L: "Ava explains things so well."
+C: Really?
+L: And one said, "Ava's laugh is the best part of the show."
+C: Oh, stop.
+L: It's true. I agree with them.
+C~: David, watch the run.
+L: I'm watching! But I agree.
+
+## scene s0_crash_bad_luck | crash
+C: That's just bad luck.
+L: Do you believe in luck, Ava?
+C: In rally? Absolutely.
+L: But you're so logical.
+C: Logic says luck matters. A stone in the wrong place, a puddle you didn't expect.
+L: So you can't control everything.
+C: Nobody can. Not even me.
+L: Wow. Ava admits she can't control everything.
+C: Don't tell anyone.
+L: I'm telling everyone.
+C~: Please don't.
+L: Too late. We're on air.
+
+## scene s0_crash_shaken | crash
+L: That was scary to watch.
+C: It always is.
+L: Do you ever look away?
+C: Never. It's my job to watch.
+L: I look away sometimes.
+C: You cover your eyes like a kid at a horror movie.
+L: I do not!
+C: You did it ten minutes ago.
+L: I was rubbing my eye!
+C~: Both eyes, with both hands?
+L: It was a big itch.
+C: Sure, David.
+
+## scene s0_crash_comeback | crash
+C: They're going again. That's the spirit.
+L: Never give up!
+C: You love a comeback, don't you?
+L: Comebacks are the best part of sports.
+C: Even when they don't win?
+L: Especially when they don't win. It's about the fight.
+C: That's a nice way to see it.
+L: What's your favorite comeback?
+C: The time you came back from losing your voice.
+L: That was a great comeback.
+C: You sounded like a frog for a week.
+L: A heroic frog.
+
+## scene s0_studio_dream_team | studio
+L: If you could have any driver in history drive this stage, who would it be?
+C: That's hard. Probably a legend from the seventies.
+L: Why?
+C: No electronics. Pure talent.
+L: I'd pick someone from Group B. Just for the show.
+C: Of course.
+L: And who would be the co-driver?
+C: Me.
+L: You?
+C: I told you, it's on my bucket list.
+L: Then I'd pick myself as the driver.
+C~: Absolutely not.
+L: Why not?
+C: I want to survive, David.
+
+## scene s0_studio_awards | studio
+C: If we gave out awards today, what would they be?
+L: Biggest jump. Biggest slide. Biggest crash.
+C: You only think in "biggest."
+L: Okay, what would yours be?
+C: Smoothest line. Best braking. Most improved.
+L: That's very professional.
+C: I'm a very professional person.
+L: Can we have one fun award?
+C: Like what?
+L: Best commentator.
+C: That's not a fun award.
+L: It is if I win it.
+C~: You'd have to beat me first.
+
+## scene s0_studio_timing | studio
+L: How do you keep track of all these times, Ava?
+C: I have a system.
+L: What kind of system?
+C: Colors. Green for fast, red for slow, blue for interesting.
+L: Interesting?
+C: Something I want to look at later. A strange sector, a big moment.
+L: What color am I?
+C: You?
+L: If I were a time.
+C: You'd be all three colors at once.
+L: Fast, slow and interesting?
+C~: Loud, distracting and interesting.
+L: I'll take interesting.
+
+## scene s0_studio_window | studio
+C: It's quiet. Look outside, David. The sun's coming out.
+L: Beautiful.
+C: You could almost go for a walk.
+L: Want to go for a walk after the show?
+C: Where?
+L: Along the river. There's a cafe that does good tea.
+C: You looked up a tea cafe?
+L: I might have.
+C: For me?
+L: For you. And their coffee is good too.
+C: David, that's very thoughtful.
+L: So is that a yes?
+C~: That's a yes.
+
+## scene s0_studio_retirement_tv | studio
+L: Do you think there'll be AI commentators one day, Ava?
+C: Probably.
+L: Would they be better than us?
+C: They'd know more facts.
+L: Than you? Impossible.
+C: But they wouldn't have your energy.
+L: Or your laugh.
+C: Or your terrible jokes.
+L: My jokes are great!
+C: Your jokes are a national treasure. A terrible one.
+L~: That's the nicest insult I've ever had.
+C: I mean it with love.
+
+## scene s0_snow_studs | snow
+L: How many studs are in those tires, Ava?
+C: Hundreds per tire.
+L: Hundreds? That's a lot of tiny spikes.
+C: Like a hedgehog on wheels.
+L~: A hedgehog rally car!
+C: The fastest hedgehog in the world.
+L: I want a hedgehog car.
+C: For your commute?
+L: For the winter. Ohio-style.
+C: You've never been to Ohio.
+L: You'll take me. In winter. In a hedgehog car.
+C: Deal. You drive, I'll read the notes.
+
+## scene s0_rain_umbrella | rain
+C: I hope everyone has their umbrellas today.
+L: You always have yours.
+C: Always. Rain or shine.
+L: Even in the booth?
+C: It's under my desk.
+L: Why do you need an umbrella in the booth?
+C: In case you spill your coffee from above.
+L: That happened once!
+C: Twice, David.
+L~: Okay, twice.
+C: So the umbrella stays.
+L: Can I share it on the way out?
+C: If you carry my bag.
+L: Deal.
+
+## scene s0_fog_lost | fog
+L: I'd get lost in this fog.
+C: You get lost in sunshine, David.
+L: That's not true.
+C: You got lost going to the bathroom yesterday.
+L: The building has a very confusing layout!
+C: It's a straight corridor.
+L: With many identical doors!
+C~: Two doors. One says "Men."
+L: I'm not great with signs.
+C: You need a co-driver for the hallway.
+L: Will you be my hallway co-driver?
+C: "Twenty meters, door on the right, caution, mop."
+L: Perfect.
+
+## scene s0_night_ghost_story | night
+L: Want to hear a ghost story, Ava?
+C: Is it a rally ghost story?
+L: Of course.
+C: Go on.
+L: They say on night stages, sometimes you see headlights behind you.
+C: Another car?
+L: No car. Just headlights. Following you through the forest.
+C: Oh, stop it.
+L: And when you reach the finish, the headlights disappear.
+C: David, I don't like this one.
+L: It's the ghost of a driver who never finished.
+C~: Okay, that gave me goosebumps.
+L: Want me to hold your hand?
+C: Just watch the stage.
+
+## scene s0_morning_sleepy | morning
+C: You look half asleep, David.
+L: I'm awake. I'm very awake.
+C: Your eyes are closed.
+L: I'm resting them.
+C: How much coffee have you had?
+L: Two cups. Not enough.
+C: I'll get you another one.
+L: Ava, you're an angel.
+C: I'm doing it for the viewers.
+L: Not for me?
+C~: Maybe a little bit for you.
+L: I'll take a little bit.
+
+## scene s0_evening_sunset | evening
+L: Look at that sunset over the stage.
+C: It's gorgeous.
+L: It's even prettier with you here.
+C: David.
+L: What? It's true.
+C: You're being cheesy.
+L: Cheesy is my brand.
+C: Your brand is loud.
+L: Loud and cheesy.
+C~: Like a pizza.
+L: Exactly like a pizza.
+C: Watch the stage, Romeo.
+
+## scene s0_portugal_fans | portugal
+C: The fans in Portugal are incredible.
+L: They stand so close to the road!
+C: They used to stand right on it.
+L: Have you been?
+C: Once. A family let me watch from their garden.
+L: That's so kind!
+C: They gave me grilled sardines and wine.
+L: At a rally?
+C: At a rally, at nine in the morning.
+L~: That's the best rally ever.
+C: It really was.
+
+## scene s0_alsace_wine | alsace
+L: Alsace, Ava! Wine country.
+C: Beautiful villages, beautiful roads.
+L: Have you been?
+C: I did a wine tour there after a rally once.
+L: How was it?
+C: I came home with twelve bottles.
+L: Twelve?
+C: They were very persuasive.
+L: Do you still have them?
+C: Two left. I'm saving them.
+L: For what?
+C: A special occasion.
+L: Like a dinner?
+C~: Maybe. If someone learns to cook.
+
+## scene s0_kenya_wildlife | kenya
+L: The Safari Rally! Have you seen any animals today, Ava?
+C: I saw a zebra on the camera earlier.
+L: No way!
+C: Just standing by the road, watching the cars.
+L: The zebra's a rally fan!
+C: Everybody's a rally fan in Kenya.
+L: What's your favorite animal?
+C: Giraffes. They're so elegant.
+L: Like you.
+C: Did you just compare me to a giraffe?
+L: An elegant giraffe!
+C~: I'll allow it.
+
+## scene s0_groupa_nostalgia | groupa
+C: These Group A cars bring back memories.
+L: Of what?
+C: My bedroom wall had posters of them.
+L: Really? Which ones?
+C: The Integrale. The Impreza. The Celica.
+L: Mine had Group B posters.
+C: Of course they did.
+L: And a poster of a monster truck.
+C~: A monster truck?
+L: I was eight!
+C: That explains so much about you.
+L: I still think monster trucks are cool.
+C: I know you do, David.
+
+## scene s0_wrc_tech | wrc
+L: These World Rally Cars are so advanced.
+C: Incredible technology.
+L: Could you explain it all?
+C: Differentials, aero, suspension... I could talk for hours.
+L: Please don't.
+C~: Rude!
+L: I mean, please do, but slowly.
+C: The short version? They grip like glue and they're very fast.
+L: That I understand.
+C: That's why I gave you the short version.
+L: You know me too well.
+
+## scene s0_halloween_costume | any
+L: Ava, what would you dress up as for Halloween?
+C: A stopwatch.
+L: You already did that.
+C: It was a big success.
+L: I'd go as a Group B car.
+C: How?
+L: Cardboard boxes, lots of paint, and a speaker playing engine noises.
+C: That sounds amazing, actually.
+L: You could be my co-driver costume.
+C: With a helmet and a notebook?
+L: Exactly.
+C~: A couples costume, David?
+L: A crew costume.
+C: Sure. A crew costume.
+
+## scene s0_snowball_fight | snow
+L: Ava, when was your last snowball fight?
+C: Last winter. With my nephews.
+L: Who won?
+C: Me. Obviously.
+L: You beat children?
+C: They're teenagers! And they cheated.
+L: How did they cheat?
+C: They put ice in the snowballs.
+L: That's dirty!
+C: So I built a fort.
+L~: Of course you built a fort.
+C: With a roof and two windows.
+L: Engineering genius.
+C: I'm very competitive, David.
+
+## scene s0_coffee_order | any
+C: David, what's your coffee order?
+L: Large, black, two sugars.
+C: Two sugars?
+L: I need the energy!
+C: You have plenty of energy.
+L: I need more energy.
+C: More energy would be dangerous.
+L: For who?
+C: For my ears.
+L~: Fair.
+C: I'm switching you to decaf.
+L: You wouldn't dare.
+C: Try me.
+
+## scene s0_favorite_season | any
+L: What's your favorite season, Ava?
+C: Autumn. Leaves changing, cozy sweaters, warm tea.
+L: That's so you.
+C: What's yours?
+L: Rally season.
+C: That's not a season.
+L: It is! It's the best season.
+C: When does rally season start?
+L: January.
+C: And when does it end?
+L: Never. It's always rally season.
+C~: So it's not a season, it's a lifestyle.
+L: Exactly.
+
+## scene s0_pen_pal | any
+C: I got a letter from a viewer today.
+L: Really? What did it say?
+C: They said they started rally because of our show.
+L: That's amazing!
+C: They said my explanations helped them understand braking.
+L: And me?
+C: They said you made them excited about it.
+L: So we're a team!
+C: We're a team, David.
+L: I'm going to frame that letter.
+C: It was addressed to me.
+L: Then you frame it, and I'll look at it.
+C~: Deal.
+
+## scene s0_road_signs | any
+L: Have you ever noticed road signs look like pace notes?
+C: How?
+L: "Sharp bend ahead." That's basically "hairpin."
+C: And "slippery when wet" is "caution, wet."
+L: "Speed limit fifty" is...
+C: "Lift," for you.
+L~: Ha!
+C: "Deer crossing" is "caution, wildlife."
+L: "Road works" is "go around."
+C: "Dead end" is "you went the wrong way, David."
+L: Why is that one about me?
+C: Because I've seen you drive.
+
+## scene s0_lunch_order | any
+C: What do you want for lunch?
+L: Burger and fries.
+C: Again?
+L: It's a classic!
+C: You had that yesterday.
+L: And it was perfect yesterday.
+C: How about a salad?
+L: A salad? Ava, I'm a commentator, not a rabbit.
+C~: A salad doesn't make you a rabbit.
+L: It's a slippery slope.
+C: Fine. A burger, but with a salad on the side.
+L: Compromise. I like it.
+C: You'll eat the fries and ignore the salad.
+L: You know me too well.
+
+## scene s0_social_media | any
+L: Ava, someone made a video of you laughing on the show.
+C: Oh no.
+L: It has thousands of views.
+C: Which laugh?
+L: The one where you snorted.
+C: I don't snort.
+L: You snorted, Ava. When I told the joke about the tractor.
+C~: That joke was ridiculous.
+L: And you snorted.
+C: I'm never laughing again.
+L: Please don't stop. It's the best sound on the show.
+C: Better than the engines?
+L: Way better than the engines.
