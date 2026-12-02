@@ -31,15 +31,23 @@ class Mic:
     def __init__(self, folder, name='', gain=1.0):
         self.folder, self.name, self.gain = folder, name or '', gain
         self.state, self.err, self.path, self.ms, self.started = 'idle', None, None, 0, None
+        self.on, self.file = None, 'interview-voice.wav'
         self._stop = threading.Event()
 
     def elapsed(self):
         return 0.0 if self.started is None or self.state != 'recording' else time.monotonic() - self.started
 
-    def start(self):
+    def start(self, on=None):
+        """on: what the recording is for (a daily, a ranked or league stage): kept with it, in a file of its own, so the
+        next run's interview starts with none (the user, 2 Dec 2026: "if i record a voice message for daily 1 and drive
+        daily 2 then when i want to record a message it already remembers my previous message")."""
         if self.state == 'recording':
             return
         self._stop.clear()
+        self.on = on
+        if on:
+            import hashlib
+            self.file = 'interview-voice-%s.wav' % hashlib.sha1(str(on).encode('utf-8')).hexdigest()[:10]
         self.state, self.err, self.path, self.ms, self.started = 'recording', None, None, 0, time.monotonic()
         threading.Thread(target=self._run, daemon=True, name='mic').start()
 
@@ -68,7 +76,7 @@ class Mic:
         a.frombytes(bytes(pcm[:len(pcm) - len(pcm) % 4]))
         half = array.array('h', ((a[i] + a[i + 1]) // 2 for i in range(0, len(a) - 1, 2)))
         os.makedirs(self.folder, exist_ok=True)
-        path = os.path.join(self.folder, 'interview-voice.wav')
+        path = os.path.join(self.folder, self.file)
         try:
             with wave.open(path, 'wb') as w:
                 w.setnchannels(1)

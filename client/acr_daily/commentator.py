@@ -240,6 +240,8 @@ WHEN_OF = {'wx_snow': 'snow', 'wx_lightsnow': 'snow', 'wx_blizzard': 'snow', 'wx
            'wx_storm': 'rain', 'wx_fog': 'fog', 'tod_night': 'night', 'tod_morning': 'morning',
            'tod_evening': 'evening', 'tod_dusk': 'evening'}
 GAP_S = {'chain': 0.35, 'high': 0.8, 'low': 2.2}   # silence before a line: a follow-up / an important one / the rest
+# a line with a number that can't be said, and none of its own kind can: one of these said instead (Booth._instead)
+INSTEAD = {'reporter_anon_time': 'reporter_call', 'reporter_time': 'reporter_call'}
 SAME_S = 14.0                     # the same event not again sooner (splits and finishes excepted)
 QUIET_S = (2.5, 5.0)              # a run with nothing said this long: chat (the user, 1 Dec 2026: "talk at most every
 #                                   5 seconds"; was 13-22 s)
@@ -1252,20 +1254,15 @@ class Booth:
             can = [x for x in lines if slots_of(x) <= {k for k, v in vals.items() if v is not None}]
             line = pick(can, self.history, self.rnd)
         if line is None:
-            return False
+            return self._skip(item, now)
         path, ms = line.get('path') or (self.bank.path(line) if self.bank is not None else None), line.get('ms') or 2500
         if line.get('parts') and self.bank is not None:
             made = compose(self.bank, line, vals, self.rnd)
             if made is None:                                 # (its number can't be said now: another line of it)
-                if item.get('line') is not None or item.get('rest'):
-                    return False
-                rest = [x for x in self.bank.by_event.get(item['event']) or () if not x.get('parts')]
-                line = pick(rest, self.history, self.rnd)
+                line, made = self._instead(line, item, vals)
                 if line is None:
-                    return False
-                path, ms = self.bank.path(line), line.get('ms') or 2500
-            else:
-                path, ms = made
+                    return self._skip(item, now)
+            path, ms = made
         if self.player is not None and path:
             self.player.play(path, volume)
         if self.history is not None:
@@ -1328,6 +1325,34 @@ class Booth:
             if line.get('fun') and self.rnd.random() < LAUGH_P:     # (a funny one: the other one laughs)
                 self._laugh_at(line, now, p, exp)
         return True
+
+    def _instead(self, line, item, vals):
+        """A line with a number that can't be said now (the number unknown, or a clip of it missing): another line of
+        the same kind that can, else of INSTEAD's kind ("Jimmie's found a driver who did {TIME}!" -> "Over to Jimmie!").
+        -> (line, (path, ms)) or (None, None)."""
+        for ev in (line.get('e'), item['event'], INSTEAD.get(line.get('e'))):
+            others = [x for x in (self.bank.by_event.get(ev) or ()) if x.get('id') != line.get('id')] if ev else []
+            self.rnd.shuffle(others)
+            others.sort(key=lambda x: self.history.when.get(x['id'], 0) if self.history is not None and
+                        hasattr(self.history, 'when') else 0)
+            for x in others[:12]:
+                if not x.get('parts'):
+                    return x, (self.bank.path(x), x.get('ms') or 2500)
+                made = compose(self.bank, x, vals, self.rnd)
+                if made is not None:
+                    return x, made
+        return None, None
+
+    def _skip(self, item, now):
+        """A line of a chain that can't be said (its number not sayable now, none left to pick): the rest of the chain
+        goes on without it (it was dropped with it: Jimmie named a driver, then nothing, their voice message never
+        played, the user, 2 Dec 2026). -> False (nothing said now)."""
+        rest = item.get('rest')
+        if rest:
+            ev_next = item.get('rest_event') or 'scene'
+            self.push(ev_next, now, prio=item['prio'], chain=True, exp=12.0, line=rest[0], rest=rest[1:],
+                      rest_event=ev_next, vals=item.get('vals'))
+        return False
 
     def _laugh_at(self, line, now, prio, exp):
         """The other one laughing at this line (not at a laugh)."""

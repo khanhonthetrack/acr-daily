@@ -183,7 +183,7 @@ def voice(app, what):
             m.stop()
         else:
             z['voice'] = None
-            m.start()
+            m.start(z.get('on'))
     elif what == 'redo':
         m.stop()
         z['voice'] = None
@@ -203,10 +203,10 @@ def voice(app, what):
 
 
 def _voice_state(app, z):
-    """The recording just saved: kept as the message to send."""
+    """The recording just saved: kept as the message to send (only one made for this interview: not the last run's)."""
     m = getattr(app, '_mic', None)
     if m is not None and m.state == 'saved' and m.path and (z.get('voice') or {}).get('path') != m.path and \
-            not z.get('_voice_taken') == m.path:
+            not z.get('_voice_taken') == m.path and getattr(m, 'on', None) == z.get('on'):
         z['voice'] = {'path': m.path, 'ms': m.ms}
         z['_voice_taken'] = m.path
     return m

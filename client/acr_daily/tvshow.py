@@ -384,7 +384,7 @@ class Director:
         # was only "OH! OH! OH!" then the replay, the TV test of 1 Dec 2026)
         talking = booth is not None and (
             (booth.speaking(now) and (booth.now_line or {}).get('prio', 0) >= 8) or
-            any(p.get('prio', 0) >= 7 and not p.get('chain') for p in booth.pending))
+            any(p.get('prio', 0) >= 7 and not p.get('chain') for p in booth.pending) or reporting(booth, now))
         for m in list(self.moments):
             if now - m['at'] > CLIP_WAIT_S[1]:
                 self.moments.remove(m)
@@ -416,7 +416,7 @@ class Director:
         # quiet: nobody driving on the stage (the studio's pages), a run seen earlier looked back at
         if fol is None and not any(not getattr(d, 'standing', False) for d in drivers) and \
                 now - self.last_ghost >= GHOST_GAP_S and now - show.since > 20.0 and self.runs and \
-                not (booth is not None and booth.speaking(now)):
+                not (booth is not None and (booth.speaking(now) or booth.pending)):
             runs = sorted(self.runs.values(), key=lambda d: (d.fin_ms is None, d.fin_ms or 0))
             src = runs[0] if booth is None or booth.rnd.random() < 0.6 else booth.rnd.choice(runs)
             ms = src.trace.ms
@@ -456,6 +456,18 @@ class Director:
 director = Director()
 
 
+def reporting(booth, now):
+    """Jimmie's segment on (his call, a driver's answer, their team radio, still said or still to come): no replay cuts
+    in (its start stops the booth, and the rest of the segment with it: "Jimmie is with some driver xxx but then nothing
+    happens. I cant hear any voice message", the user, 2 Dec 2026)."""
+    if booth is None:
+        return False
+    n = booth.now_line or {}
+    if n.get('event', '').startswith('reporter') and booth.speaking(now):
+        return True
+    return any(p.get('event', '').startswith('reporter') for p in booth.pending)
+
+
 # ---------------------------------------------------------------------- TV's reporter and the drivers' poll
 # (the user, 1 Dec 2026: "the commentators can call the correspondent who is currently on the stage ... where that person
 # says they just interviewed XXXX, who just did a time XX:XX:XX ... and they said .... <the answer from questionare> and
@@ -471,6 +483,7 @@ POLL_SHOW_GAP_S = 240.0         # the poll's window: at most this often...
 POLL_SHOW_S = 15.0              # ...shown this long
 MINE_WITHIN_S = 600.0           # a driver's own voice message played back on TV if they come within this of sending it
 MINE_AFTER_S = 20.0             # ...this long into the coverage (after the welcome)
+RADIO_AGAIN_S = 900.0           # a driver's team radio played again (no new answer to tell) at most this often
 REPORTER_NAMES = {'en': 'Jimmie','fr': 'Denise', 'it': 'Elsa', 'ja': '葵', 'de': 'Katja', 'es': 'Elvira', 'pt': 'Francisca',
                   'zh': '晓晓', 'pl': 'Agnieszka', 'hu': 'Emma'}
 
@@ -487,6 +500,7 @@ class Reporter:
         self.poll_at = -1e9        # the poll's window last shown
         self.poll_until = -1e9
         self.radio = {}            # a voice message's id -> (its team radio WAV, ms), None while made, False: failed
+        self.radio_at = {}         # a voice message's id -> when it was last put on (played again: RADIO_AGAIN_S)
 
     def reset(self, on, now):
         if on != self.on:
@@ -602,21 +616,34 @@ class Reporter:
                     self.radio[vid] = False
                 break
 
-    def pick(self, bank):
-        """The answer to tell next: the newest not told yet that her recorded lines cover (a finish first), or None."""
-        fresh = [x for x in self.live.get('answers') or () if (x.get('id'), x.get('updated')) not in self.told and
+    def pick(self, bank, now=None):
+        """The answer to tell next: the newest not told yet that her recorded lines cover (a finish first); none left,
+        a team radio played over RADIO_AGAIN_S ago, again (the user, 2 Dec 2026: "For other recordings of today, you
+        can sometimes replay the voice messages from time to time"); or None."""
+        mine = getattr(self, 'mine_sid', None)
+
+        def ready(x):                     # (someone else's team radio, made: the viewer's own was heard on arrival)
+            return bool(self.radio.get(x.get('voice'))) and str(x.get('steamId') or '') != mine
+        answers = self.live.get('answers') or ()
+        fresh = [x for x in answers if (x.get('id'), x.get('updated')) not in self.told and
                  ((x.get('q') is not None and x.get('a') is not None and bank.has(rep_event(x['q'], x['a']))) or
-                  self.radio.get(x.get('voice')))]
-        radio = [x for x in fresh if self.radio.get(x.get('voice'))]   # (a team radio ready: those first)
+                  ready(x))]
+        radio = [x for x in fresh if ready(x)]              # (a team radio ready: those first)
         done = [x for x in fresh if x.get('ms')]
-        return (radio or done or fresh or [None])[0]
+        x = (radio or done or fresh or [None])[0]
+        if x is None and now is not None:
+            played = self.radio_at
+            again = [y for y in answers if ready(y) and now - played.get(y.get('voice'), -1e9) >= RADIO_AGAIN_S]
+            if again:
+                x = min(again, key=lambda y: played.get(y.get('voice'), -1e9))   # (the one heard longest ago)
+        return x
 
     def tell(self, booth, now):
         """An answer told: the booth's handover (the driver's name and time when it can say them), her line for that
         answer, then a word back from the booth (commentator: 'reporter' -> reporter_thanks). -> told."""
         from .commentator import pick as pick_line
         bank = booth.bank
-        x = self.pick(bank) if bank is not None else None
+        x = self.pick(bank, now) if bank is not None else None
         if x is None:
             return False
         hers = pick_line(bank.by_event.get(rep_event(x['q'], x['a'])) or [], booth.history, booth.rnd) \
@@ -632,6 +659,7 @@ class Reporter:
             clip = {'id': 'radio-%s' % x.get('voice'), 'e': 'radio', 'v': 'radio', 't': '', 'path': got[0],
                     'ms': got[1], 'who': x.get('name') or '', 'sid': str(x.get('steamId') or ''), 'on': self.on}
             hers = [y for y in ((hers if booth.rnd.random() < 0.5 else None), intro, clip, react) if y is not None]
+            self.radio_at[x.get('voice')] = now
         elif hers is not None:
             hers = [hers]
         if not hers:

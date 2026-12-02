@@ -93,5 +93,137 @@ class Holds(unittest.TestCase):
             igd.refresh_live = old
 
 
+class ReporterSegment(unittest.TestCase):
+    """Jimmie's segment said to its end, the driver's team radio in it (the user, 2 Dec 2026: "jimmie is with some
+    driver xxx but then nothing happens. I cant hear any voice message"): a line whose number can't be said (the words
+    after the number missing from the pack) is replaced, not the end of it; no replay cuts in."""
+
+    def booth(self, events=('reporter_call', 'reporter_thanks', 'replay_intro', 'replay_crash')):
+        import os
+        import random
+        import tempfile
+        bank = commentator.Bank('xx', folder=tempfile.mkdtemp())
+        for e in events:
+            bank.by_event[e] = [{'id': '%s%d' % (e, i), 'e': e, 'v': 'lead', 't': e, 'f': '%s%d.mp3' % (e, i),
+                                 'ms': 2000} for i in range(3)]
+        bank.voices = {'lead': {'label': 'COMMENTARY'}, 'colour': {'label': 'ANALYSIS'}}
+
+        class Player:
+            def __init__(self):
+                self.busy, self.played = False, []
+
+            def play(self, path, volume):
+                self.played.append(os.path.basename(path))
+
+            def stop(self):
+                pass
+        return commentator.Booth(bank, Player(), None, clock=lambda: 0.0, rnd=random.Random(1))
+
+    RADIO = {'id': 'radio-9', 'e': 'radio', 'v': 'radio', 't': '', 'path': 'r9.wav', 'ms': 4000}
+    # ("Jimmie's found a driver who did {TIME}!": its words after the number not in the pack)
+    ANON = {'id': 'anon', 'e': 'reporter_anon_time', 'v': 'lead', 't': 'A driver who did {TIME}! Go ahead!',
+            'f': 'a1.mp3', 'parts': [{'f': 'a1.mp3', 'ms': 900}, {'slot': 'TIME'}, {'f': 'gone.mp3', 'ms': 700}]}
+
+    def say_all(self, b, t=0.0, n=12):
+        for _ in range(n):
+            t += 3.0
+            b.step(t, 80)
+        return b.player.played
+
+    def test_a_line_it_cannot_say_is_replaced_and_the_radio_still_plays(self):
+        b = self.booth()
+        b.push('reporter_call', 0.0, prio=7, exp=8.0, line=self.ANON, rest=[self.RADIO], rest_event='reporter',
+               vals={'TIME': 295396})
+        played = self.say_all(b)
+        self.assertTrue(played[0].startswith('reporter_call'), played)
+        self.assertIn('r9.wav', played)
+
+    def test_none_to_say_instead_the_rest_goes_on(self):
+        b = self.booth(events=('reporter_thanks',))
+        b.push('reporter_call', 0.0, prio=7, exp=8.0, line=self.ANON, rest=[self.RADIO], rest_event='reporter',
+               vals={'TIME': 295396})
+        self.assertIn('r9.wav', self.say_all(b))
+
+    def test_no_replay_starts_in_the_middle_of_it(self):
+        from acr_daily import tvshow
+        b = self.booth()
+        self.assertFalse(tvshow.reporting(b, 0.0))
+        b.push('reporter', 0.0, prio=7, chain=True, exp=12.0, line=self.RADIO, rest_event='reporter')
+        self.assertTrue(tvshow.reporting(b, 0.0))
+
+
+class RadioPick(unittest.TestCase):
+    """Which answer Jimmie tells: someone else's team radio first (the viewer's own was played when they came), and
+    with nothing new, a team radio again now and then (the user, 2 Dec 2026)."""
+
+    def reporter(self):
+        from acr_daily import tvshow
+        r = tvshow.Reporter()
+        r.mine_sid = '1'
+        r.live = {'answers': [dict(id=11, steamId='1', name='me', q=None, a=None, updated=5, ms=1, voice=2),
+                              dict(id=12, steamId='2', name='them', q=None, a=None, updated=4, ms=1, voice=3)]}
+        r.radio = {2: ('r2.wav', 4000), 3: ('r3.wav', 4000)}
+        return r
+
+    def test_someone_else_s_first_and_not_mine(self):
+        r = self.reporter()
+        bank = commentator.Bank('xx', folder='.')
+        self.assertEqual(r.pick(bank, 0.0)['name'], 'them')
+        r.told.add((12, 4))
+        self.assertIsNone(r.pick(bank, None))
+
+    def test_played_again_after_a_while(self):
+        from acr_daily import tvshow
+        r = self.reporter()
+        bank = commentator.Bank('xx', folder='.')
+        r.told.add((12, 4))
+        r.radio_at[3] = 100.0
+        self.assertIsNone(r.pick(bank, 100.0 + tvshow.RADIO_AGAIN_S - 1))
+        self.assertEqual(r.pick(bank, 100.0 + tvshow.RADIO_AGAIN_S + 1)['name'], 'them')
+
+
+class VoicePerRun(unittest.TestCase):
+    """A voice message recorded for daily 1 is not daily 2's (the user, 2 Dec 2026)."""
+
+    def test_the_last_run_s_recording_is_not_taken(self):
+        from acr_daily import questionnaire, radio
+        m = radio.Mic('.', '', 1.0)
+        m.on, m.state, m.path, m.ms = '2026-12-02/1', 'saved', 'a.wav', 3000
+        app = SimpleNamespace(_mic=m)
+        z = {'on': '2026-12-02/2', 'voice': None}
+        questionnaire._voice_state(app, z)
+        self.assertIsNone(z['voice'])
+        z1 = {'on': '2026-12-02/1', 'voice': None}
+        questionnaire._voice_state(app, z1)
+        self.assertEqual(z1['voice']['path'], 'a.wav')
+
+    def test_each_run_records_into_its_own_file(self):
+        from acr_daily import radio
+        m = radio.Mic('.', '', 1.0)
+        with mock.patch('threading.Thread'):
+            m.start('2026-12-02/1')
+            f1 = m.file
+            m.state = 'idle'
+            m.start('2026-12-02/2')
+        self.assertNotEqual(f1, m.file)
+
+
+class PackFiles(unittest.TestCase):
+    """The commentary pack carries every piece of a line with a number in it (tools/commentary/pack.py)."""
+
+    def test_the_words_after_the_number_go_in(self):
+        import importlib.util
+        import os
+        path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                            'tools', 'commentary', 'pack.py')
+        spec = importlib.util.spec_from_file_location('pack', path)
+        pack = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(pack)
+        bank = {'lines': [{'f': 'a.mp3', 'parts': [{'f': 'a.mp3'}, {'slot': 'TIME'}, {'f': 'b.mp3'}]}],
+                'nums': {'lead': {'m5': {'f': 'n5.mp3'}}},
+                'names': {'7': {'lines': {'rep': [{'f': 'x.mp3'}], 'go': {'f': 'y.mp3'}}}}}
+        self.assertEqual(pack.bank_files(bank), {'a.mp3', 'b.mp3', 'n5.mp3', 'x.mp3', 'y.mp3'})
+
+
 if __name__ == '__main__':
     unittest.main()
