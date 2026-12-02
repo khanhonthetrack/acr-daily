@@ -152,7 +152,12 @@ async function readBody(req) {
 }
 
 export async function routesRows(env) {
-  const { results } = await env.DB.prepare('SELECT track, stage_id, length, remix FROM routes WHERE stage_id IS NOT NULL').all();
+  // (a database without routes.remix yet, migration 0063: the routes as before, none remixed; never the leagues' pages
+  // down for a server deployed before its migration)
+  const got = await env.DB.prepare('SELECT track, stage_id, length, remix FROM routes WHERE stage_id IS NOT NULL').all()
+    .catch(() => null);
+  if (got) return got.results;
+  const { results } = await env.DB.prepare('SELECT track, stage_id, length FROM routes WHERE stage_id IS NOT NULL').all();
   return results;
 }
 

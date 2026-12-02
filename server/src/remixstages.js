@@ -1,7 +1,7 @@
 // Remixed stages in anything an organizer makes (the user, 2 Dec 2026: "include stage remixer in events and championships
 // and cups 1v1 and others. Organizers e.g. could just put a seed/random number and thats it"): a stage ACR Remixer makes
-// on each driver's PC (as WIDOWMAKER's, src/hardcore.js), named by three numbers: the game's stage it is cut from, a
-// seed (any 6 digits, or one drawn) and a length. It becomes a route of its own (routes.remix, migration 0062): its
+// on each driver's PC (as REMIX's, src/hardcore.js), named by three numbers: the game's stage it is cut from, a
+// seed (any 6 digits, or one drawn) and a length. It becomes a route of its own (routes.remix, migration 0063): its
 // track one of ACR DAILY's ('Greece Elatia · remix 418302 · 6.0 km'), its stage id the remixer's
 // (SG418302L6000ElatiaFullForward), no points (each app makes the route with the stage). From then on every event,
 // cup, 1V1, rally or time trial takes it as any other stage; the app makes it before DRIVE (client remix.py).

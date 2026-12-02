@@ -92,3 +92,12 @@ test('GET /api/remix: the levels and the version; POST: signed in', async () => 
   assert.equal((await post(null)).status, 401);
   assert.equal((await post({ steam_id: BEN })).data.track, 'Greece Elatia · remix 100005 · 5.3 km');
 });
+
+test('a database without routes.remix yet (its migration not applied): the routes as before, nothing broken', async () => {
+  const { routesRows } = await import('../src/leaguesapi.js');
+  const w = world();
+  w.db.exec('ALTER TABLE routes DROP COLUMN remix');
+  const rows = await routesRows(w.env);
+  assert.deepEqual(rows.map((r) => r.track), ['Wales Afon Biga']);
+  assert.equal(rows[0].remix, undefined);
+});

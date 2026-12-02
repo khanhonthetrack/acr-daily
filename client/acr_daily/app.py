@@ -90,7 +90,8 @@ CHECK_HEAD_COUNT = _("THIS RUN WON'T COUNT")
 CHECK_HEAD_DNF = _('THIS RUN WILL BE A DNF')
 CHECK_TITLE = _('PRE-START CHECK · CHANGE BEFORE THE START')
 CHECK_FIX_SETTINGS = _("Settings: quit to the game's main menu, then DRIVE or CONTINUE in ACR DAILY sets them for you")
-CHECK_FIX_AIDS = _("Driving aids: switch them off in the game's Driving Assists")
+CHECK_FIX_AIDS = _("Switch ABS, traction control and starting handbrake assist off in the game's Driving Assists "
+                   "(gearbox and clutch assist are allowed)")
 CHECK_OK = _('Pre-start check: settings and driving aids as the event says')
 CHECK_OK_RULES = _('Checked: %s')       # (the event's conditions named: leagues.conditions, App.check_ok_line)
 CHECK_ROWS = 8                # rows the check shows at most (7 settings and 3 aids can't all be wrong at once)
@@ -3178,13 +3179,13 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         """A COPILOT crew's run (kind 'tt', CP_SLOT) without a time that counts: the crew's DNF on its board
         (copilot.py; a time trial's run would just not be sent). -> True when it was one."""
         slot = a.get('slot')
-        if slot not in (CP_SLOT, HC_SLOT):          # (WIDOWMAKER's one go too: hardcore.py)
+        if slot not in (CP_SLOT, HC_SLOT):          # (REMIX's one go too: hardcore.py)
             return False
         cp = self.crew_for((a.get('result') or {}).get('challengeId') or ((self.tt.get(slot) or {}).get('ch') or {}).get('id'))
         if cp is None:
             return False
         cp.on_result(dict(a.get('result') or {}, status='dnf', reason=str(why), totalMs=None))
-        self.sub_l.configure(text=(_('CODRIVER: DNF (%s).') if slot == CP_SLOT else _('WIDOWMAKER: DNF (%s).')) % local(why))
+        self.sub_l.configure(text=(_('CODRIVER: DNF (%s).') if slot == CP_SLOT else _('REMIX: DNF (%s).')) % local(why))
         return True
 
     def _held_by(self, kind):

@@ -1,5 +1,6 @@
 // ja: the website's and the API's words (tools/i18n/extract.py check). English -> ja.
 export default {
+ "No ABS, traction control or starting handbrake assist": "ABS・トラクションコントロール・スタート時のハンドブレーキ補助なし",
  "{0}h {1}m {2}s": "{0}時間{1}分{2}秒",
  "First finish": "初完走",
  "Finish a daily.": "デイリーを完走する。",

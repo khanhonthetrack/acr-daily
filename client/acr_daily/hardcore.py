@@ -1,6 +1,6 @@
-"""WIDOWMAKER (server src/hardcore.js): the community's hardcore daily, a third one beside the two official dailies (the
+"""REMIX (server src/hardcore.js): the community's hardcore daily, a third one beside the two official dailies (the
 user, 2 Dec 2026). Every day a stage nobody has driven, made on this PC by ACR Remixer (remix.py) from the game's own
-roads; Hardcore Mode, no driving aids, no manual respawn, one go. A finish pays 50 credits.
+roads; Hardcore Mode, no ABS, traction control or starting handbrake assist (gearbox and clutch assist allowed), no manual respawn, one go. A finish pays 50 credits.
 
 DRIVE (the in-game DAILIES page's third card, ig_daily.py):
   1. the go is asked for (POST /api/hardcore/start): it is mine from then on, and only then does the server say which
@@ -17,8 +17,8 @@ import time
 
 from .i18n import _
 
-HC_SLOT = 91                     # WIDOWMAKER's stage in the app's tt (ttui.py: never shown, never fetched as a time trial's)
-NAME = 'WIDOWMAKER'
+HC_SLOT = 91                     # REMIX's stage in the app's tt (ttui.py: never shown, never fetched as a time trial's)
+NAME = 'REMIX'
 DAY_S = 60.0                     # the day and its board, this often while a page shows them
 
 
@@ -97,7 +97,7 @@ class Hardcore:
         if self.phase in ('starting', 'fetching', 'building', 'installing'):
             return
         if not a.s.get('token'):
-            self.msg = _('Sign in with Steam first: WIDOWMAKER is one go, on the board.')
+            self.msg = _('Sign in with Steam first: REMIX is one go, on the board.')
             self.phase = 'failed'
             return
         game = _game()
@@ -147,7 +147,7 @@ class Hardcore:
         put = remix.installed_at(rx['name'])
         mounted = remix.installed(game, rx['name']) and started is not None and put is not None and started > put
         if mounted:                                  # (the game runs with it: straight there, as a time trial stage)
-            self.phase, self.msg = 'driving', _('WIDOWMAKER: setting up your stage...')
+            self.phase, self.msg = 'driving', _('REMIX: setting up your stage...')
             a._tt_drive_go(self.SLOT)
             return
 
@@ -167,7 +167,7 @@ class Hardcore:
             threading.Thread(target=go, daemon=True).start()
 
         def launch():
-            self.phase, self.msg = 'driving', _('WIDOWMAKER: one go. Hardcore, no aids, no respawns. Good luck.')
+            self.phase, self.msg = 'driving', _('REMIX: one go. Hardcore, no ABS, traction control or starting handbrake assist, no respawns. Good luck.')
             a._tt_setup_and_launch(self.SLOT)
         if saveslot.game_running():
             self.msg = _('Closing the game: it takes in the new stage as it starts again.')
@@ -200,13 +200,13 @@ class Hardcore:
 
     # ---- on the stage (ttui's hooks for a one-go stage)
     def start_alert(self):
-        return (_('WIDOWMAKER · ONE GO'),
-                (_('Hardcore Mode, no driving aids, no respawns. A stage nobody has seen.'),
+        return (_('REMIX · ONE GO'),
+                (_('Hardcore Mode, no ABS, traction control or starting handbrake assist, no respawns. A stage nobody has seen.'),
                  _('Restart, retire or change a setting and it is a DNF.')), 'warn')
 
     def armed_line(self):
         from .ttui import _c
-        return _('One go · no aids · no respawns'), _c().SLOW
+        return _('One go · no ABS, TC or start assist · no respawns'), _c().SLOW
 
     def watch_run(self, t, j, evs):
         return []
@@ -215,21 +215,21 @@ class Hardcore:
         """My run with the game's official result (or a DNF): to the server. There is no second go."""
         a = self.app
         if not a.api.configured or not a.s.get('token'):
-            self.final = _('WIDOWMAKER: not sent: sign in with Steam.')
+            self.final = _('REMIX: not sent: sign in with Steam.')
             return
 
         def go():
             try:
                 r = a.api.hardcore_run(result)
                 if r.get('status') == 'finished':
-                    text = _('WIDOWMAKER: you survived. P%s of %s.') % (r.get('rank'), r.get('drivers'))
+                    text = _('REMIX: you made it. P%s of %s.') % (r.get('rank'), r.get('drivers'))
                     if r.get('credits'):
                         text += ' ' + _('+%d credits.') % r['credits']
                     said = _('P%s OF %s') % (r.get('rank'), r.get('drivers'))
                 else:
-                    text, said = _("WIDOWMAKER: DNF. It's over until tomorrow."), _('DNF')
+                    text, said = _("REMIX: DNF. It's over until tomorrow."), _('DNF')
             except Exception as e:
-                text, said = _('WIDOWMAKER: not sent: %s') % e, _('NOT SENT')
+                text, said = _('REMIX: not sent: %s') % e, _('NOT SENT')
 
             def shown():
                 t = (getattr(a, 'tt', None) or {}).get(self.SLOT)

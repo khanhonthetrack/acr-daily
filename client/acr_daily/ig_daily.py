@@ -27,27 +27,27 @@ def page(ig):
     hc = getattr(a, 'hardcore', None)
     if hc is not None:
         hc.refresh()
-    cards = slots + (['hc'] if hc is not None and hc.on else [])     # (WIDOWMAKER: the third, the user 2 Dec 2026)
+    cards = slots + (['hc'] if hc is not None and hc.on else [])     # (REMIX: the third, the user 2 Dec 2026)
     gap = 28
     w = int((PAGE_W - gap * (len(cards) - 1)) / len(cards))
     return row(*[(hc_card(ig, w, pad=[gap, 0, 0, 0]) if s == 'hc' else card(ig, s, w, pad=[0 if i == 0 else gap, 0, 0, 0]))
                  for i, s in enumerate(cards)])
 
 
-HC_RED = '8B0A14'                       # WIDOWMAKER's colour (the website's #C8102E, darker on the game's pictures)
+HC_RED = '8B0A14'                       # REMIX's colour (the website's #C8102E, darker on the game's pictures)
 
 
 def hc_card(ig, w, **o):
-    """WIDOWMAKER (hardcore.py): a stage nobody has driven, made on this PC by ACR Remixer; one go. The stage, car and
+    """REMIX (hardcore.py): a stage nobody has driven, made on this PC by ACR Remixer; one go. The stage, car and
     weather stay a '?' until I have driven it (the server says)."""
     a = ig.app
     hc = a.hardcore
     day = hc.day or {}
     st = day.get('stage') if day.get('revealed') else None
-    rules = ' · '.join((_('HARDCORE'), _('NO AIDS'), _('NO RESPAWNS'), _('ONE GO')))
+    rules = ' · '.join((_('HARDCORE'), _('NO ABS · TC · START ASSIST'), _('NO RESPAWNS'), _('ONE GO')))
     name = (_('%s, REMIXED') % ('%s %s' % (st.get('rally') or '', st.get('stageName') or '')).strip().upper() if st
             else _('A STAGE NOBODY HAS DRIVEN'))
-    top = col(row(chip('WIDOWMAKER', bg=HC_RED)),
+    top = col(row(chip('REMIX', bg=HC_RED)),
               sp(h=1, fill=1),
               txt(name, 30, 'bold', WHITE, sh=True, wrap=True),
               txt(rules, 16, 'semi', SOFT, sp=60, sh=True),
@@ -159,12 +159,12 @@ def mine(d, me):
 
 
 def click(ig, action, arg):
-    if action == 'hcdrive':                    # WIDOWMAKER: asked first (it closes the game), then hardcore.drive
+    if action == 'hcdrive':                    # REMIX: asked first (it closes the game), then hardcore.drive
         a = ig.app
-        ig.ask('WIDOWMAKER',
+        ig.ask('REMIX',
                [_('One go. ACR Remixer makes today\'s stage on your PC (a minute or two), then the game starts again on '
                   'it.'),
-                _('Hardcore Mode, no driving aids, no respawns. Restart, retire or change a setting: DNF.'),
+                _('Hardcore Mode, no ABS, traction control or starting handbrake assist, no respawns. Restart, retire or change a setting: DNF.'),
                 _('Your go counts from now: the stage is yours to drive today, once.')],
                _('DRIVE'), a.hardcore.drive, safe=True)
         return

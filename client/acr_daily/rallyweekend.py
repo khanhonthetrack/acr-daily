@@ -121,7 +121,7 @@ WRCG_LOCATIONS = {'Es': 'WrcgSpain', 'Fr': 'WrcgFrance', 'Gr': 'WrcgGreece', 'It
 ACRXS_RE = re.compile(r'^AcrXs([A-Z][a-z]{1,2})(?=[A-Z0-9])[A-Za-z0-9]*$')
 
 
-# A stage ACR Remixer made (WIDOWMAKER, hardcore.py: SG418302L6000ElatiaFullForward, remix.py) is listed under the
+# A stage ACR Remixer made (REMIX, hardcore.py: SG418302L6000ElatiaFullForward, remix.py) is listed under the
 # location of the stage it was cut from: that location's calendar (checked in the game 2 Dec 2026).
 REMIX_RE = re.compile(r'^SG[A-Za-z0-9]*?(HafrenSouth|HafrenNorth|Elatia|Loutraki|Munster|Saverne|Bollene|Sisteron|'
                       r'Vargasen|Fredriksberg)(?:Full)?(?:Forward|Reverse)$')

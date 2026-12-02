@@ -699,7 +699,7 @@ class NoButtonToPress(unittest.TestCase):
         head, points, kind, rows = App.problems_alert(['ABS', 'traction control'])
         self.assertEqual((head, kind, rows), ("THIS RUN WON'T COUNT", 'stop', ()))
         self.assertEqual(points, ('Not allowed here: ABS, traction control',
-                                  "Driving aids: switch them off in the game's Driving Assists"))
+                                  app_mod.CHECK_FIX_AIDS))
         head, points, _k, _r = App.problems_alert(['damage', 'ABS'], dnf=True)
         self.assertEqual(head, 'THIS RUN WILL BE A DNF')
         self.assertEqual(len(points), 3)
@@ -814,12 +814,13 @@ class NoButtonToPress(unittest.TestCase):
         a.settings_changed = lambda rules: []
         # (all as it must be: the conditions named, so the driver knows what a change would cost)
         # (only what can still change there: the game's pause menu offers driving assists, never its race settings)
-        ok = 'Checked: driving aids Off'
+        ok = ('Checked: ABS Off · traction control Off · starting handbrake assist Off · '
+              'gearbox and clutch assist allowed')   # (each one checked named: the user, 2 Dec 2026)
         self.assertEqual(a._league_rules_alert(), (app_mod.STAGE_HEAD, (ok,) + app_mod.STAGE_RULES, 'warn'))
         a.league_run['ev']['rules'] = {'hardcore': True}
         self.assertEqual(a._league_rules_alert()[1][0], 'Checked: driving aids allowed')
         a.league_run['ev']['rules'] = {'damage': False, 'assists': 'off'}
-        self.assertEqual(a._league_rules_alert()[1][0], 'Checked: driving aids Off')
+        self.assertEqual(a._league_rules_alert()[1][0], ok)
         a.league_run['ev']['rules'] = {'damageIntensity': 'nonsense'}     # (rules it can't read: the plain line)
         self.assertEqual(a._league_rules_alert()[1][0], app_mod.CHECK_OK)
         a.league_run['ev']['rules'] = {'assists': 'off'}

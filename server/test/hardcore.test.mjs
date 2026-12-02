@@ -1,4 +1,4 @@
-// WIDOWMAKER (src/hardcore.js): the day's remixed stage, its names in the game, and a whole day on a real SQLite
+// REMIX (src/hardcore.js): the day's remixed stage, its names in the game, and a whole day on a real SQLite
 // (schema.sql, node:sqlite) through the D1 stand-in: hidden until driven, one go, the stage's numbers only with the go,
 // a go given back, a run, the board, the credits, a go with no result a DNF.
 // node --test test/*.test.mjs
@@ -14,7 +14,7 @@ const DAY = '2026-12-03', T0 = Date.parse(DAY + 'T00:00:00Z');
 const hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; return h; };
 
 test('the rules: Hardcore, no aids, no respawns; 50 credits a finish', () => {
-  assert.equal(NAME, 'WIDOWMAKER');
+  assert.equal(NAME, 'REMIX');
   assert.equal(HC_RULES.hardcore, true);
   assert.equal(HC_RULES.assists, 'off');
   assert.equal(HC_RULES.respawn, false);
@@ -89,7 +89,7 @@ test('a day: hidden, my go with the stage\'s numbers, the run, the board, the cr
   assert.equal((await w.call('GET', '/api/hardcore', { now: T0 - 2 * D })).data.on, false, 'off before its first day');
   let day = (await w.call('GET', '/api/hardcore', { who: 1 })).data;
   assert.equal(day.on, true);
-  assert.equal(day.name, 'WIDOWMAKER');
+  assert.equal(day.name, 'REMIX');
   assert.equal(day.ready, true);
   assert.equal(day.revealed, false);
   assert.equal(day.stage, undefined, 'hidden');

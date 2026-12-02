@@ -22,7 +22,7 @@
 import { N_ } from './i18n.js';
 // ttFinish: each time trial stage (TT1-TT4, community ones too) finished, once per driver, stage and week (user,
 // 2026-11-26: "more incentives in participation vs money"); copilotFinish: a finished CODRIVER daily, to each crew member
-// hcFinish: a finished WIDOWMAKER (the hardcore daily on a remixed stage, src/hardcore.js; the user, 2 Dec 2026: "50 credits
+// hcFinish: a finished REMIX (the hardcore daily on a remixed stage, src/hardcore.js; the user, 2 Dec 2026: "50 credits
 // for finish")
 export const CREDITS = { welcome: 50, daily: 50, finish: 50, ttFinish: 50, copilotFinish: 100, hcFinish: 50 };
 export const WAGER = { slot: 2, stake: 100 };
@@ -175,7 +175,7 @@ export const LABELS = { welcome: N_('Welcome bonus'), daily: N_('Daily bonus'), 
   'cup-fee': N_('Cup entry'), 'cup-refund': N_('Cup entry back'), 'cup-prize': N_('Cup prize'), 'daily-set': N_('A daily of your own'),
   'tt-fee': N_('Time trial entry'), 'tt-prize': N_('Time trial prize'), 'tt-refund': N_('Time trial entry back'),
   'special-prize': N_('Special event finished'), 'tt-finish': N_('Time trial finished'), 'cp-finish': N_('CODRIVER daily finished'),
-  'hc-finish': N_('WIDOWMAKER finished') };
+  'hc-finish': N_('REMIX finished') };
 
 /** A participation prize, once per driver and ref (kind 'tt-finish' / 'cp-finish'): `amount` when nothing of that kind
  *  and ref was paid to the driver yet. Credits off: nothing. -> what was paid (0: paid before, or off). */

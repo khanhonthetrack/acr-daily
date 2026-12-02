@@ -8,7 +8,7 @@ CREATE TABLE IF NOT EXISTS routes (
   updated INTEGER NOT NULL,
   stage_id TEXT,                  -- the game's id of the stage variant, e.g. AlsaceS4SaverneFullForward
   contributed_by TEXT,            -- steam id when recorded automatically by a player's app
-  remix TEXT                      -- a stage ACR Remixer makes: JSON {level, seed, length, version} (0062, src/remixstages.js)
+  remix TEXT                      -- a stage ACR Remixer makes: JSON {level, seed, length, version} (0063, src/remixstages.js)
 );
 
 -- stages the dailies rotate through; car '*' = a random car (src/cars.js) each time, or a fixed car name
@@ -1235,7 +1235,7 @@ CREATE TABLE IF NOT EXISTS setup_votes (
   PRIMARY KEY (code, steam_id)
 );
 
--- WIDOWMAKER (src/hardcore.js; the user, 2 Dec 2026: "a community hardcore daily ... every day a new stage is picked by
+-- REMIX (src/hardcore.js; the user, 2 Dec 2026: "a community hardcore daily ... every day a new stage is picked by
 -- remixer, random"): a third daily on a stage nobody has seen, made on each driver's PC by ACR Remixer from their own
 -- game files. Hardcore Mode on, assists off, no respawns, one go a day.
 --

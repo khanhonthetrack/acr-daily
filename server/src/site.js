@@ -193,7 +193,7 @@ footer p{color:var(--fg2);font-size:14px;max-width:34ch}
 .cphide b{display:block;font:700 22px/1.15 'Barlow Condensed',sans-serif;letter-spacing:.04em;text-transform:uppercase}
 .cphide p{margin:6px 0 0;color:var(--fg2);max-width:60ch}
 .cptab td.drv{width:38%}.cptab td.drv.co{color:var(--fg2)}
-/* WIDOWMAKER (src/hardcore.js): the hardcore daily on a stage nobody has seen; blood red, the stage a black box until driven */
+/* REMIX (src/hardcore.js): the hardcore daily on a stage nobody has seen; blood red, the stage a black box until driven */
 .dtabs button.hct.on{border-bottom-color:#C8102E}.dtabs button.hct:hover,.dtabs button.hct.on{color:#ff5a6e}
 .hc .plate .ss{background:#C8102E;color:#fff}
 .hc .plate .rules{font:700 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#ff5a6e}
@@ -225,7 +225,7 @@ ${siteHeader(env)}
 <a class="cupstrip tw" id="twstrip" hidden target="_blank" rel="noopener"></a>
   <a class="cupstrip" id="tcupstrip" hidden></a>
   <div class="dayline"><nav class="datenav"><button id="prev" aria-label="${t('Previous day')}" title="${t('The day before')}">‹</button><h1 id="dayname">${t("Today's stages")}</h1><button id="next" aria-label="${t('Next day')}" title="${t('The day after')}">›</button></nav><div id="ends"></div></div>
-  <nav class="dtabs" id="dtabs" hidden><button id="tab-official" class="on">${t('Official')}</button><button id="tab-widowmaker" class="hct" hidden>${t('Widowmaker')}</button><button id="tab-codriver" hidden>${t('Codriver')}</button></nav>
+  <nav class="dtabs" id="dtabs" hidden><button id="tab-official" class="on">${t('Official')}</button><button id="tab-remix" class="hct" hidden>${t('Remix')}</button><button id="tab-codriver" hidden>${t('Codriver')}</button></nav>
   <div class="stages" id="stages"></div>
   <div id="hcday" hidden></div>
   <div id="cpday" hidden></div>
@@ -414,20 +414,20 @@ ${STAGE_MAP_JS()}
   // (the day's heading: the day before / after go through the CODRIVER days too, as the official ones: the user, 26 Nov
   // 2026 "we should be able to see the history, like yesterday, just like normal daily")
   function dayHead(){$('dayname').textContent=tab==='official'?(cur===today?${tq("Today's stages")}:F(${tq('Stages of {0}')},dayLabel(cur))):
-    tab==='widowmaker'?(cur===today?${tq("Today's WIDOWMAKER")}:${tq('WIDOWMAKER')}+' · '+dayLabel(cur)):
+    tab==='remix'?(cur===today?${tq("Today's REMIX")}:${tq('REMIX')}+' · '+dayLabel(cur)):
     (cur===today?${tq("Today's CODRIVER DAILY")}:${tq('CODRIVER')}+' · '+dayLabel(cur))}
-  // (the tabs: OFFICIAL, WIDOWMAKER, CODRIVER; the user, 2 Dec 2026: the hardcore daily "between official and codriver")
+  // (the tabs: OFFICIAL, REMIX, CODRIVER; the user, 2 Dec 2026: the hardcore daily "between official and codriver")
   function setTab(t){tab=t;$('tab-official').className=t==='official'?'on':'';$('tab-codriver').className=t==='codriver'?'on':'';
-    $('tab-widowmaker').className='hct'+(t==='widowmaker'?' on':'');
-    $('stages').hidden=t!=='official';$('cpday').hidden=t!=='codriver';$('hcday').hidden=t!=='widowmaker';dayHead();
+    $('tab-remix').className='hct'+(t==='remix'?' on':'');
+    $('stages').hidden=t!=='official';$('cpday').hidden=t!=='codriver';$('hcday').hidden=t!=='remix';dayHead();
     try{history.replaceState(null,'',t==='official'?location.pathname:'#'+t)}catch(e){}
-    if(t==='codriver')cpLoad();if(t==='widowmaker')hcLoad()}
+    if(t==='codriver')cpLoad();if(t==='remix')hcLoad()}
   $('tab-official').onclick=function(){setTab('official')};
   $('tab-codriver').onclick=function(){setTab('codriver')};
-  $('tab-widowmaker').onclick=function(){setTab('widowmaker')};
+  $('tab-remix').onclick=function(){setTab('remix')};
   get('/api/copilot').then(function(d){if(!d||!d.on)return;cpOn=true;$('dtabs').hidden=false;$('tab-codriver').hidden=false;if(location.hash==='#codriver')setTab('codriver')}).catch(function(){});
-  get('/api/hardcore').then(function(d){if(!d||!d.on)return;$('dtabs').hidden=false;$('tab-widowmaker').hidden=false;if(location.hash==='#widowmaker')setTab('widowmaker')}).catch(function(){});
-  // ---- WIDOWMAKER (src/hardcore.js): a stage made each day by ACR Remixer, on nobody's map before; Hardcore, no aids, no
+  get('/api/hardcore').then(function(d){if(!d||!d.on)return;$('dtabs').hidden=false;$('tab-remix').hidden=false;if(location.hash==='#remix')setTab('remix')}).catch(function(){});
+  // ---- REMIX (src/hardcore.js): a stage made each day by ACR Remixer, on nobody's map before; Hardcore, no aids, no
   // respawns, one go. The standings to everyone; the stage itself only to who has driven it (or once the day is over).
   function hcLoad(){
     var day=cur;
@@ -435,8 +435,8 @@ ${STAGE_MAP_JS()}
       if(day!==cur)return;
       var d=a[0]||{},b=a[1]||{},box=$('hcday');box.innerHTML='';
       if(d.on===false||d.error){box.appendChild(el('p','empty',${tq('No stages for this day.')}));return}
-      var s=el('section','stage hc');var plate=el('div','plate');plate.appendChild(el('span','ss',${tq('WIDOWMAKER')}));
-      plate.appendChild(el('span','rules',[${tq('Hardcore')},${tq('No aids')},${tq('No respawns')},${tq('One go')}].join('  ·  ')));
+      var s=el('section','stage hc');var plate=el('div','plate');plate.appendChild(el('span','ss',${tq('REMIX')}));
+      plate.appendChild(el('span','rules',[${tq('Hardcore')},${tq('No ABS, TC or start assist')},${tq('No respawns')},${tq('One go')}].join('  ·  ')));
       if(d.reward){var rw=el('span','reward');coined(rw,'+'+d.reward);rw.title=${tq('Credits for a finish')};plate.appendChild(rw)}
       s.appendChild(plate);
       var st=d.revealed&&d.stage?d.stage:(b.stage||null);
@@ -467,7 +467,7 @@ ${STAGE_MAP_JS()}
           tr.appendChild(el('td','gap r',dnf||e.rank===1||e.gapMs==null?'':'+'+(e.gapMs/1000).toFixed(3)));tb.appendChild(tr)});
         paginate(tb,'hc'+(b.date||''),tb.parentNode)});
     }).catch(function(){})}
-  setInterval(function(){if(tab==='widowmaker'&&cur===today&&!document.hidden)hcLoad()},60000);
+  setInterval(function(){if(tab==='remix'&&cur===today&&!document.hidden)hcLoad()},60000);
   function cpLoad(){
     var day=cur;   // (the day on screen: today's, or one before it)
     Promise.all([get('/api/copilot?date='+day),get('/api/copilot/board?date='+day)]).then(function(a){
@@ -516,8 +516,8 @@ ${STAGE_MAP_JS()}
     get('/api/copilot/live').then(function(d){if(d&&d.drivers&&maps.cp)drawLive(maps.cp,{drivers:d.drivers},d.now)}).catch(function(){})}
   setInterval(cpPoll,1000);
   setInterval(function(){if(tab==='codriver'&&cur===today&&!document.hidden)cpLoad()},60000);
-  $('prev').onclick=function(){cur=shift(cur,-1);load();if(tab==='codriver'){dayHead();cpLoad()}if(tab==='widowmaker'){dayHead();hcLoad()}};
-  $('next').onclick=function(){if(cur<today){cur=shift(cur,1);load();if(tab==='codriver'){dayHead();cpLoad()}if(tab==='widowmaker'){dayHead();hcLoad()}}};
+  $('prev').onclick=function(){cur=shift(cur,-1);load();if(tab==='codriver'){dayHead();cpLoad()}if(tab==='remix'){dayHead();hcLoad()}};
+  $('next').onclick=function(){if(cur<today){cur=shift(cur,1);load();if(tab==='codriver'){dayHead();cpLoad()}if(tab==='remix'){dayHead();hcLoad()}}};
   load();tick();setInterval(tick,1000);setInterval(pollLive,1000);setInterval(refresh,60000);
 })();
 </script>

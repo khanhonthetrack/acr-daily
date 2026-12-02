@@ -1,4 +1,4 @@
-"""WIDOWMAKER (hardcore.py, remix.py): the remixed stage's route in the game's coordinates, the remixer's program out
+"""REMIX (hardcore.py, remix.py): the remixed stage's route in the game's coordinates, the remixer's program out
 of its window, the stage's calendar, the judge's start line, and its one-go slot beside COPILOT's."""
 import json
 import os
@@ -120,7 +120,9 @@ class AnyEvent(Remix):
         self.assertEqual([x['name'] for x in remix.needed(ids, game)], ['SG418302L6000Elatia'])
         self._build('SG418302L6000Elatia', [[0, 0, 0]] * 12, [0, 0, 0])
         open(os.path.join(game, 'acr', 'Content', 'Paks', '~mods', remix.container('SG418302L6000Elatia') + '.utoc'), 'w').close()
-        self.assertEqual(remix.needed(ids, game), [], 'made and in the game (no game running)')
+        from unittest import mock
+        with mock.patch('acr_daily.saveslot.game_started_at', return_value=None):   # (not this PC's own game, if open)
+            self.assertEqual(remix.needed(ids, game), [], 'made and in the game (no game running)')
 
 
 class Calendar(unittest.TestCase):
@@ -164,7 +166,7 @@ class Slot(unittest.TestCase):
         self.assertTrue(is_hc('hc:2026-12-02'))
         self.assertFalse(is_hc('cp:2026-12-02/1'))
         self.assertEqual(ttui.parse_id('hc:2026-12-02'), HC_SLOT)
-        self.assertEqual(ttui.label(HC_SLOT), 'WIDOWMAKER')
+        self.assertEqual(ttui.label(HC_SLOT), 'REMIX')
         self.assertIn(HC_SLOT, ttui.ONE_GO)
         self.assertEqual(ttui.listed({1: {}, 2: {}, HC_SLOT: {}, ttui.CP_SLOT: {}}), {1: {}, 2: {}})
 

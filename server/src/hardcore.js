@@ -1,4 +1,4 @@
-// WIDOWMAKER (HARDCORE_FROM in wrangler.toml, the first day; empty = off): the community's hardcore daily, a third one
+// REMIX (HARDCORE_FROM in wrangler.toml, the first day; empty = off): the community's hardcore daily, a third one
 // beside the two official dailies (the user, 2 Dec 2026: "every day a new stage is picked by remixer, random ... hardcore
 // on enforced, assists are OFF, manual respawn is off. 50 credits for finish").
 //
@@ -31,7 +31,7 @@ import { validateRun } from './validate.js';
 import { cached, dropCached } from './cache.js';
 import { CREDITS, payOnce } from './credits.js';
 
-export const NAME = 'WIDOWMAKER';
+export const NAME = 'REMIX';
 export const HC = {
   driveMs: 90 * 60000,          // a go with no result this long after its start: a DNF
   lateMs: 30 * 60000,           // a run finished just before midnight may arrive a bit after
@@ -55,7 +55,7 @@ const dayOf = (ms) => new Date(ms).toISOString().slice(0, 10);
 const dayStart = (date) => Date.parse(date + 'T00:00:00Z');
 const isDate = (d) => /^\d{4}-\d{2}-\d{2}$/.test(String(d)) && dayOf(dayStart(d) || 0) === d;
 
-/** WIDOWMAKER's first day (HARDCORE_FROM), or null: off. */
+/** REMIX's first day (HARDCORE_FROM), or null: off. */
 export const firstDay = (env) => (env && isDate(env.HARDCORE_FROM) ? env.HARDCORE_FROM : null);
 export const hardcoreOn = (env, date) => !!firstDay(env) && date >= firstDay(env);
 export const remixerOf = (env) => (env && /^\d+\.\d+\.\d+$/.test(String(env.HC_REMIXER || '')) ? env.HC_REMIXER : HC.remixer);

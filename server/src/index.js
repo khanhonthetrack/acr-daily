@@ -1941,7 +1941,7 @@ async function route(req, env, ctx, L) {
       const res = await remixApi(req, env, path, await playerFrom(req, env), Date.now(), ttDeps(env));
       if (res) return res;
     }
-    if (path === '/api/hardcore' || path.startsWith('/api/hardcore/')) {   // WIDOWMAKER: the hardcore daily (src/hardcore.js)
+    if (path === '/api/hardcore' || path.startsWith('/api/hardcore/')) {   // REMIX: the hardcore daily (src/hardcore.js)
       const res = await hardcoreApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url), Date.now(), ttDeps(env));
       if (res) return res;
     }
@@ -2201,7 +2201,7 @@ export default {
       ctx.waitUntil(ttTick(env, t, ttDeps(env)).catch((e) => console.error('time trial', e)));
       // COPILOT: today's stage picked, lobbies left open closed, starts that never sent a run made DNFs (src/copilot.js)
       ctx.waitUntil(copilotTick(env, t, ttDeps(env)).catch((e) => console.error('copilot', e)));
-      // WIDOWMAKER: today's remixed stage picked, goes that never sent a run made DNFs (src/hardcore.js)
+      // REMIX: today's remixed stage picked, goes that never sent a run made DNFs (src/hardcore.js)
       ctx.waitUntil(hardcoreTick(env, t, ttDeps(env)).catch((e) => console.error('hardcore', e)));
       // CASUAL: stale lobbies closed (src/casual.js)
       ctx.waitUntil(casualTick(env, t).catch((e) => console.error('casual', e)));

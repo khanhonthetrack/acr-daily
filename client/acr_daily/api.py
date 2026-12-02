@@ -516,7 +516,7 @@ class Api:
     def copilot_signal(self, lobby_id, data):
         """My side's details for the direct link between the two apps (copilotlink.py)."""
         return self._req('POST', '/api/copilot/lobbies/%d/signal' % int(lobby_id), {'data': data}, auth=True, timeout=6)
-    # ---------------------------------------------------------------- WIDOWMAKER (server src/hardcore.js)
+    # ---------------------------------------------------------------- REMIX (server src/hardcore.js)
     def hardcore(self, date=None):
         """The day: {on, name, rules, reward, ready, remixer, go (mine), revealed, stage (once revealed), drivers}."""
         return self._req('GET', '/api/hardcore' + ('?date=' + date if date else ''), auth=True, timeout=8)

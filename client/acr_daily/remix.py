@@ -1,4 +1,4 @@
-"""ACR Remixer (github.com/vale981/acr-remixer, GPL-3.0-or-later, by hiro98 and its contributors), for WIDOWMAKER
+"""ACR Remixer (github.com/vale981/acr-remixer, GPL-3.0-or-later, by hiro98 and its contributors), for REMIX
 (hardcore.py): it makes a stage nobody has driven by cutting one of the game's stages into pieces and joining them in a
 new order, on this PC from this PC's own game files (nothing of the game's comes from or goes anywhere).
 

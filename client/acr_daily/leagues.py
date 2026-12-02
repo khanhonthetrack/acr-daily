@@ -508,7 +508,10 @@ def conditions(rules):
     # nothing of the race's settings (Hardcore Mode, damage, weather: locked since START RALLY; the user, 29 Nov 2026)
     rallyweekend.rule_values(rules)                # (rules it can't read: SaveError, as before)
     aids_off = dict(rallyweekend.RULES, **(rules or {})).get('assists') == 'off'
-    return [(N_('driving aids'), N_('Off') if aids_off else N_('allowed'))]
+    if not aids_off:
+        return [(N_('driving aids'), N_('allowed'))]
+    # (each one checked named, and what stays the driver's: "no aids" said nothing of which, the user, 2 Dec 2026)
+    return [(AID_NAMES[k], N_('Off')) for k in OFF_AIDS] + [(N_('gearbox and clutch assist'), N_('allowed'))]
 
 
 def plausible(s):

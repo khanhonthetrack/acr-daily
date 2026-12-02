@@ -261,7 +261,7 @@ class InGameApp:
         if getattr(app, 'casual', None) is None:     # CASUAL, up to four (casual.py, ig_casual.py)
             from .casual import Casual
             app.casual = Casual(app)
-        if getattr(app, 'hardcore', None) is None:   # WIDOWMAKER, the hardcore daily (hardcore.py, ig_daily.py's 3rd card)
+        if getattr(app, 'hardcore', None) is None:   # REMIX, the hardcore daily (hardcore.py, ig_daily.py's 3rd card)
             from .hardcore import Hardcore
             app.hardcore = Hardcore(app)
 
