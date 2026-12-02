@@ -75,6 +75,20 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
+    // since 0.2.5 (9a86d0d1..2446d5cd): the English commentary twice as long, two voices at once (8213419b, ae36beba),
+    // both dailies' team radio on TV and the card between cars (2446d5cd), a voice message recorded again after DELETE
+    // (3e557ed0), league runs that don't count (4049a495). English only for the test builds (0.2.5.X): translated at
+    // the release.
+    version: '0.2.6', date: '2026-12-03', title: N_("Twice the commentary, team radio from both dailies"), photo: 'monte-carlo',
+    changes: [
+      NEW(N_("David, Ava and Jimmie have twice as much to say: hundreds of new chats, stories, jokes and arguments, sometimes both talking at once.")),
+      NEW(N_("WATCH TV plays the drivers' team radio from both dailies, whichever one is on screen, and says when a message is from the other daily.")),
+      FIX(N_("The team radio card now shows between cars too, when a message from earlier is played again.")),
+      FIX(N_("Your post-race voice message is kept when you delete it and record it again.")),
+      BETTER(N_("A league run that doesn't count now tells you why.")),
+    ],
+  },
+  {
     // everything since 0.2.4 (735114f7..146a303c): the stream overlay without its AI voice (36741a4b), TV's poll, cameras
     // and finish times (293c6a22), Jimmie's segments and team radio (939ba2b2, 7181c988), the interview (a4f6a87b,
     // 52c26547), recalled team radios and the time left in hours and minutes (5a13dad2); its test builds (0.2.4.X)
