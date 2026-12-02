@@ -225,12 +225,15 @@ def voice(app, what):
 
 
 def _voice_state(app, z):
-    """The recording just saved: kept as the message to send (only one made for this interview: not the last run's)."""
+    """The recording just saved: kept as the message to send (only one made for this interview: not the last run's).
+    Taken once per recording (its take, not its path: every recording of a run is saved to the same file), so a
+    deleted one doesn't come back, and one recorded after a DELETE is kept."""
     m = getattr(app, '_mic', None)
-    if m is not None and m.state == 'saved' and m.path and (z.get('voice') or {}).get('path') != m.path and \
-            not z.get('_voice_taken') == m.path and getattr(m, 'on', None) == z.get('on'):
+    took = (m.path, getattr(m, 'take', 0)) if m is not None else None
+    if m is not None and m.state == 'saved' and m.path and z.get('_voice_taken') != took and \
+            getattr(m, 'on', None) == z.get('on'):
         z['voice'] = {'path': m.path, 'ms': m.ms}
-        z['_voice_taken'] = m.path
+        z['_voice_taken'] = took
     return m
 
 
