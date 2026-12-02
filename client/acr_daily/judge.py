@@ -126,7 +126,8 @@ class Judge:
         self.message = _('Waiting for Assetto Corsa Rally')
         self.result = None          # dict of the last finished/dnf/invalid run
         self.ghost = None
-        self._track_alias = None    # the game's name for the stage, when it was recognised by its start line
+        # the game's name for the stage, when it was recognised by its start line (or known: a remixed stage's, remix.py)
+        self._track_alias = challenge.get('trackAlias') or None
         self.approaching = False    # the daily's car on its way to the start line of a stage known only by its start
         self.gap_ms = None          # live gap to the ghost (+ = slower)
         self._reset_run()

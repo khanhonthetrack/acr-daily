@@ -33,6 +33,7 @@ from .liverallyui import LiveRallyUI
 from .replayui import ReplayUI
 from .tabsui import DRIVER_EVERY_MIN, EXTRAS_EVERY_MIN, TabsUI
 from .ttui import TT_EVERY_MIN, TimeTrialUI
+from .remixui import RemixUI
 from .commentui import CommentUI
 from .names import norm, same_car, same_track
 from .recorder import RouteRecorder
@@ -928,7 +929,7 @@ class Overlay:
 # ---------------------------------------------------------------------- main window
 
 class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI, TimeTrialUI, SettingsUI, ProfileUI,
-          CommentUI, CommunityUI, LiveRallyUI, ReplayUI):
+          CommentUI, CommunityUI, LiveRallyUI, ReplayUI, RemixUI):
     credits = None                 # (before __init__ sets it: the tests build bare apps)
     layout_narrow = False          # the window narrower than NARROW_W (_layout)
     _nav_extra = None              # (_layout) the header's words in this language: so much wider than in English
@@ -2028,6 +2029,9 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             return
         if self.community_missing(ch, 'SS%d' % slot):   # a community track not installed yet (communityui.py)
             return
+        if self.remix_missing([ch.get('stageId')], 'SS%d' % slot, lambda: self.drive_click(slot, confirm=False, agreed=agreed),
+                              {ch.get('stageId'): ch.get('remix')}):
+            return                                 # (a stage ACR Remixer makes: made first, remixui.py)
         told = self._league_before_daily(is_weekend(ch))   # a league stage or rally in progress (leagueui.py)
         if told is None:
             return
@@ -2406,6 +2410,8 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             if d and d.get('judge') and d['judge'].state == 'running':
                 self.root.after(5000, lambda: self._set_challenges(chs))   # never swap a daily mid-run
                 return
+            from . import remix                   # (a stage ACR Remixer made on this PC: its own route, remixui.py)
+            ch.update(remix.judge_extras(ch.get('stageId'), ch.get('rally')))
             judge = Judge(ch) if ch.get('route') else None
             self.dailies[slot] = {'ch': ch, 'judge': judge, 'board': None, 'ghost_for': None, 'ghost_name': None,
                                   'ghosts': GhostSet(judge.route, judge.penalty_ms) if judge else None,

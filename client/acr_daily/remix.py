@@ -45,6 +45,7 @@ SETTING = 'remix'                         # settings: {'installed': [stage names
 OFFSET_RE = re.compile(r'placed at offset \(([-\d.]+), ([-\d.]+), ([-\d.]+)\) m')
 PROGRESS_RE = re.compile(r'^@progress ([\d.]+) (.*)$')
 NO_WINDOW = 0x08000000 if os.name == 'nt' else 0
+KEEP = 3                                  # remixed stages kept in the game at most (plus what's being set up)
 
 
 class RemixError(Exception):
@@ -272,7 +273,11 @@ def install(name, game, cmd, keep=()):
     if not d:
         raise RemixError('build', 'the stage %s is not made yet' % name)
     s, st = _state()
-    gone = [x for x in st['installed'] if x != name and x not in keep]
+    # (the stages this app put in before: the newest KEEP of them stay, and the ones an event being set up needs; each
+    # is ~1 GB, and taken out its build goes too)
+    at = st.get('at') or {}
+    older = sorted((x for x in st['installed'] if x != name and x not in keep), key=lambda x: at.get(x, 0), reverse=True)
+    gone = older[KEEP - 1:] if KEEP > 1 else older
     for old in gone:
         try:
             _run(cmd, ['uninstall', '--stage', old, '--paks', paks(game)])
@@ -335,6 +340,72 @@ def relist(game):
             stagelist.build(game)
     except stagelist.ListError:
         pass
+
+
+# ---------------------------------------------------------------------- a remixed stage anywhere (events, cups, 1V1s...)
+# An organizer's remixed stage (server src/remixstages.js) is known by its stage id alone: SG<seed>L<length><stage>
+# FullForward says all the remixer needs. Its version: the one the event names (stage 'remix'), else the app's own.
+DEFAULT_VERSION = '0.4.3'
+LEVELS = {'HafrenSouth': 'WalesS4HafrenSouth', 'HafrenNorth': 'WalesS3HafrenNorth', 'Elatia': 'GreeceS3Elatia',
+          'Loutraki': 'GreeceS4Loutraki', 'Munster': 'AlsaceS2Munster', 'Saverne': 'AlsaceS4Saverne',
+          'Bollene': 'MonteCarloS1Bollene', 'Sisteron': 'MonteCarloS2Sisteron', 'Vargasen': 'SwedenS1Vargasen',
+          'Fredriksberg': 'SwedenS3Fredriksberg'}
+LOCATIONS = {'Wales': ('HafrenSouth', 'HafrenNorth'), 'Greece': ('Elatia', 'Loutraki'), 'Alsace': ('Munster', 'Saverne'),
+             'Monte Carlo': ('Bollene', 'Sisteron'), 'Sweden': ('Vargasen', 'Fredriksberg')}
+STAGE_ID_RE = re.compile(r'^SG(\d{1,9})L(\d{3,6})(%s)FullForward$' % '|'.join(LEVELS))
+
+
+def spec_of(stage_id, remix=None):
+    """A remixed stage's recipe from its stage id (and the event's `remix`, for its version): {level, seed, length,
+    name, version}, or None for any other stage."""
+    m = STAGE_ID_RE.match(str(stage_id or ''))
+    if not m:
+        return None
+    version = (remix or {}).get('version') or DEFAULT_VERSION
+    return {'level': LEVELS[m.group(3)], 'seed': int(m.group(1)), 'length': int(m.group(2)),
+            'name': 'SG%sL%s%s' % m.groups(), 'version': version}
+
+
+def game_name(name, rally=None):
+    """The stage's name as the game's telemetry reports it: its location, then the remixer's menu name, cut at 32
+    characters ('Greece Elatia · seed 418302 · 6.'), or None before it is made."""
+    shown = display(name)
+    if not shown:
+        return None
+    short = next((k for k in LEVELS if name.endswith(k)), '')
+    loc = rally or next((loc for loc, shorts in LOCATIONS.items() if short in shorts), '')
+    return ('%s %s' % (loc, shown)).strip()[:32]
+
+
+def judge_extras(stage_id, rally=None):
+    """What the judge needs for a remixed stage made on this PC: its route (the build's), anchored at the start line,
+    and the game's name for it (the track stays the server's: the app sends that back). {} for any other stage, or one
+    not made yet."""
+    sp = spec_of(stage_id)
+    if not sp or not built(sp['name']):
+        return {}
+    try:
+        pts, length = route(sp['name'])
+    except RemixError:
+        return {}
+    return {'route': pts, 'anchorStart': True, 'trackAlias': game_name(sp['name'], rally), 'lengthM': round(length)}
+
+
+def needed(stage_ids, game, remixes=None):
+    """The remixed stages among these (and their events' `remix`, by stage id) not ready to drive: not made, not in the
+    game, or in it since the running game started (the game reads its mods as it starts). -> [spec]."""
+    from .saveslot import game_started_at
+    started = game_started_at()
+    out = []
+    for sid in stage_ids:
+        sp = spec_of(sid, (remixes or {}).get(sid))
+        if not sp or any(x['name'] == sp['name'] for x in out):
+            continue
+        at = installed_at(sp['name'])
+        mounted = installed(game, sp['name']) and (started is None or (at is not None and started > at))
+        if not (built(sp['name']) and mounted):
+            out.append(sp)
+    return out
 
 
 def short_name(level):

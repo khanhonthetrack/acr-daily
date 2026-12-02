@@ -86,6 +86,43 @@ class Remix(unittest.TestCase):
         self.assertEqual(len(remix.VERSIONS['0.4.3']['sha256']), 64)
 
 
+class AnyEvent(Remix):
+    """An organizer's remixed stage (server src/remixstages.js), known by its stage id alone."""
+
+    def test_the_recipe_from_the_stage_id(self):
+        self.assertEqual(remix.spec_of('SG418302L6000ElatiaFullForward'),
+                         {'level': 'GreeceS3Elatia', 'seed': 418302, 'length': 6000, 'name': 'SG418302L6000Elatia',
+                          'version': remix.DEFAULT_VERSION})
+        self.assertEqual(remix.spec_of('SG123456L4000HafrenSouthFullForward', {'version': '0.5.0'})['version'], '0.5.0')
+        self.assertIsNone(remix.spec_of('WelesS4HafrenSouthFullForward'))
+        self.assertIsNone(remix.spec_of('SGCab12HafrenSouthFullForward'), 'a share-code stage: not one an event names')
+        self.assertIsNone(remix.spec_of(None))
+
+    def test_the_judge_gets_the_route_start_and_the_games_name_once_made(self):
+        self.assertEqual(remix.judge_extras('SG418302L6000ElatiaFullForward'), {}, 'not made yet: nothing')
+        self._build('SG418302L6000Elatia', [[i * 10.0, 0.0, 0.0] for i in range(30)], [100.0, -50.0, 0.0])
+        x = remix.judge_extras('SG418302L6000ElatiaFullForward', 'Greece')
+        self.assertTrue(x['anchorStart'])
+        self.assertEqual(x['route'][0], [100.0, -50.0])
+        self.assertEqual(x['trackAlias'], 'Greece Elatia · seed 418302 · 6.')
+        self.assertEqual(remix.game_name('SG418302L6000Elatia'), 'Greece Elatia · seed 418302 · 6.', 'its rally from its stage')
+        # the judge knows it by that name, though the event's track is ACR DAILY's own
+        ch = dict(x, id='league:1:0', track='Greece Elatia · remix 418302 · 6.0 km', car='Lancia Stratos HF', penaltyMs=0)
+        j = Judge(ch, clock=lambda: 0.0)
+        j.feed(_f(100.0, -48.0, 0, 0.0))
+        self.assertEqual(j.state, 'armed', j.message)
+        self.assertEqual(j.ch['track'], 'Greece Elatia · remix 418302 · 6.0 km', 'sent back as the server named it')
+
+    def test_needed_until_made_and_in_the_game(self):
+        game = os.path.join(self.tmp, 'game')
+        os.makedirs(os.path.join(game, 'acr', 'Content', 'Paks', '~mods'))
+        ids = ['SG418302L6000ElatiaFullForward', 'WelesS4HafrenSouthFullForward', 'SG418302L6000ElatiaFullForward']
+        self.assertEqual([x['name'] for x in remix.needed(ids, game)], ['SG418302L6000Elatia'])
+        self._build('SG418302L6000Elatia', [[0, 0, 0]] * 12, [0, 0, 0])
+        open(os.path.join(game, 'acr', 'Content', 'Paks', '~mods', remix.container('SG418302L6000Elatia') + '.utoc'), 'w').close()
+        self.assertEqual(remix.needed(ids, game), [], 'made and in the game (no game running)')
+
+
 class Calendar(unittest.TestCase):
     def test_a_remixed_stage_in_its_rallys_calendar(self):
         self.assertEqual(rallyweekend.location_preset('SG418302L6000ElatiaFullForward'), 'GreeceWeekendShort')

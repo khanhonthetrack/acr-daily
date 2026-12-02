@@ -29,6 +29,7 @@ import { N_ } from './i18n.js';
 import { CARS, carByName } from './cars.js';
 import { stageParts, SURFACE, WEATHER } from './conditions.js';
 import { menuName } from './stages.js';
+import { HC_LEVELS } from './hardcore.js';
 
 export const RALLIES = ['Alsace', 'Greece', 'Monte Carlo', 'Wales'];
 /** The locations a rally or championship event can be made in: the four above (the ranked series' weekly rotation and the
@@ -90,19 +91,26 @@ export const text = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u00
  *  routes: [{track, stage_id, length}]. */
 export function catalog(routes) {
   const byRally = new Map(EVENT_RALLIES.map((r) => [r, []]));
+  // stages ACR Remixer makes (src/remixstages.js): known, so an event may have them, but listed apart (`remix`): the
+  // builders' stage lists stay the game's own (an organizer makes one by its seed instead)
+  const remixed = new Map(EVENT_RALLIES.map((r) => [r, []]));
   for (const r of routes) {
     const { rally } = stageParts(r.track);
     if (!r.stage_id || !byRally.has(rally)) continue;
-    byRally.get(rally).push({ track: r.track, stageId: r.stage_id, name: menuName(r.stage_id) || stageParts(r.track).stageName,
-      lengthM: Math.round(r.length || 0) });
+    let remix = null;
+    try { remix = r.remix ? JSON.parse(r.remix) : null; } catch { remix = null; }
+    (remix ? remixed : byRally).get(rally).push({ track: r.track, stageId: r.stage_id,
+      name: menuName(r.stage_id) || stageParts(r.track).stageName, lengthM: Math.round(r.length || 0), ...(remix ? { remix } : {}) });
   }
   const classes = [];
   for (const c of CARS) if (!classes.some((k) => k.cls === c.cls)) classes.push({ cls: c.cls, group: c.group });
   return {
     rallies: EVENT_RALLIES.map((name) => ({ name, surface: SURFACE[name] || null,
-      stages: byRally.get(name).sort((a, b) => a.name.localeCompare(b.name)) })),
+      stages: byRally.get(name).sort((a, b) => a.name.localeCompare(b.name)), remix: remixed.get(name) })),
     cars: CARS.map((c) => ({ name: c.name, id: c.id, cls: c.cls, group: c.group })),
     classes,
+    // the stages ACR Remixer can cut up for an event (src/remixstages.js: a seed makes a new stage of one; m: lengths)
+    remixLevels: HC_LEVELS.map((l) => ({ level: l.level, rally: l.rally, name: l.name, min: l.min, max: l.max })),
     weathers: Object.entries(WEATHER).map(([id, w]) => ({ id, label: w.label, game: w.game })),
     rules: { penalty: PENALTIES, levels: LEVELS, assists: ASSISTS, defaults: DEFAULT_RULES },
     points: { presets: POINTS_PRESETS, power: POWER_PRESET, defaults: DEFAULT_SEASON },
@@ -147,15 +155,17 @@ export function checkDivisions(v) {
  *  leagues.legs / carried). b.rally: the location the builder starts from (any stage of any location is taken); the
  *  event's rally is its locations in the order driven, ' · ' between them (placesOf). */
 export const PLACES_SEP = ' · ';
+/** A rally's stages, the game's and the remixed ones an event may have (catalog). */
+const stagesOf = (r) => (r.remix && r.remix.length ? r.stages.concat(r.remix) : r.stages);
 export const placesOf = (stages, cat) => [...new Set(stages.map((s) =>
-  (cat.rallies.find((r) => r.stages.some((x) => x.track === s.track)) || {}).name).filter(Boolean))];
+  (cat.rallies.find((r) => stagesOf(r).some((x) => x.track === s.track)) || {}).name).filter(Boolean))];
 export function checkEvent(b, cat, now = Date.now()) {
   if (!b || typeof b !== 'object') return { error: 'nothing sent' };
   const name = text(b.name, LIMITS.name);
   if (name.length < 3) return { error: 'give the event a name (3 to 60 characters)' };
   const list0 = Array.isArray(b.stages) ? b.stages : [];
   const rally = cat.rallies.find((r) => r.name === b.rally) ||
-    cat.rallies.find((r) => r.stages.some((x) => x.track === (list0[0] && list0[0].track)));
+    cat.rallies.find((r) => stagesOf(r).some((x) => x.track === (list0[0] && list0[0].track)));
   if (!rally) return { error: 'pick a location' };
   let car = null, carClass = null, carClasses = null;
   const several = Array.isArray(b.carClasses) ? [...new Set(b.carClasses.map(String))] : [];
@@ -204,8 +214,8 @@ export function checkEvent(b, cat, now = Date.now()) {
   if (list.length > LIMITS.stages) return { error: `at most ${LIMITS.stages} stages` };
   const stages = [];
   for (const [k, s] of list.entries()) {
-    const st = rally.stages.find((x) => x.track === (s && s.track)) ||
-      cat.rallies.map((r) => r.stages.find((x) => x.track === (s && s.track))).find(Boolean);
+    const st = stagesOf(rally).find((x) => x.track === (s && s.track)) ||
+      cat.rallies.map((r) => stagesOf(r).find((x) => x.track === (s && s.track))).find(Boolean);
     if (!st) return { error: `SS${k + 1}: pick a stage of ${rally.name}` };
     const day = Number.isInteger(s.day) ? s.day : NaN;
     const prev = stages[k - 1];

@@ -7,7 +7,8 @@ CREATE TABLE IF NOT EXISTS routes (
   length  REAL NOT NULL,          -- metres
   updated INTEGER NOT NULL,
   stage_id TEXT,                  -- the game's id of the stage variant, e.g. AlsaceS4SaverneFullForward
-  contributed_by TEXT             -- steam id when recorded automatically by a player's app
+  contributed_by TEXT,            -- steam id when recorded automatically by a player's app
+  remix TEXT                      -- a stage ACR Remixer makes: JSON {level, seed, length, version} (0062, src/remixstages.js)
 );
 
 -- stages the dailies rotate through; car '*' = a random car (src/cars.js) each time, or a fixed car name

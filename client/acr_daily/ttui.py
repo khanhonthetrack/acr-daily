@@ -353,6 +353,8 @@ class TimeTrialUI:
                 if t and t.get('judge') and t['judge'].state == 'running':
                     self.root.after(5000, lambda: self._set_tt(info, msg, lite))   # never swap a stage mid-run
                     return
+                from . import remix               # (a stage ACR Remixer made on this PC: its own route, remixui.py)
+                ch.update(remix.judge_extras(ch.get('stageId'), ch.get('rally')))
                 judge = Judge(ch) if ch.get('route') else None
                 self.tt[slot] = {'ch': ch, 'judge': judge, 'board': None, 'ghost_for': None, 'ghost_name': None,
                                  'ghosts': GhostSet(judge.route, 0) if judge else None, 'ghost_loading': set()}
@@ -447,6 +449,9 @@ class TimeTrialUI:
         if self._waiting_text():
             messagebox.showinfo('ACR Daily', self._waiting_text())
             return
+        if self.remix_missing([ch.get('stageId')], 'TT%d' % slot, lambda: self.tt_drive(slot, confirm=False),
+                              {ch.get('stageId'): ch.get('remix')}):
+            return                                 # (a stage ACR Remixer makes: made first, remixui.py)
         if not t.get('judge'):
             messagebox.showinfo('ACR Daily', _('TT%d has no route yet: check back later.') % slot)
             return

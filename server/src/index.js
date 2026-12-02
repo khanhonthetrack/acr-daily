@@ -119,6 +119,7 @@ import { isPrivateWeek, privateListed, rejectTtRun, setTtPrivate, setTtSlot, ttA
 import { timeTrialPage } from './timetrialpage.js';
 import { copilotApi, copilotTick } from './copilot.js';
 import { hardcoreApi, hardcoreTick } from './hardcore.js';
+import { remixApi } from './remixstages.js';
 import { casualApi, casualPage, casualTick } from './casual.js';
 
 /** 1V1s and cups (the cron, every 5 minutes): challenges expire, matches open and are settled, rounds move on.
@@ -1964,6 +1965,10 @@ async function route(req, env, ctx, L) {
     if (path === '/live') return Response.redirect(url.origin + '/', 302);   // (the LIVE page is gone: the stage maps show who drives)
     if (path === '/api/tt' || path.startsWith('/api/tt/')) {   // the weekly time trial (src/timetrial.js)
       const res = await ttApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url), Date.now(), ttDeps(env));
+      if (res) return res;
+    }
+    if (path === '/api/remix') {                         // remixed stages for organizers (src/remixstages.js)
+      const res = await remixApi(req, env, path, await playerFrom(req, env), Date.now(), ttDeps(env));
       if (res) return res;
     }
     if (path === '/api/hardcore' || path.startsWith('/api/hardcore/')) {   // WIDOWMAKER: the hardcore daily (src/hardcore.js)
