@@ -99,12 +99,22 @@ def commentary_panel(a):
     o = commentator.opts(a.s)
     # (on or off, nothing else: the user, 1 Dec 2026, "In settings just have settings to turn off or on commentary. Dont
     # make it complicated with banter etc."; music, volume, chats and team radio keep their defaults)
+    # (the language picked here, downloaded when picked: the user, 2 Dec 2026, "Make some way for user to pick commentary
+    # (and thus download)"; David, Ava and Jimmie in every language)
+    langs = [('auto', _('APP LANGUAGE'))]
+    for code, name in commentator.LANG_NAMES.items():
+        entry = commentator.packs.manifest().get(code)
+        if entry is None and commentator.bank_folder(code) is None:
+            continue                                   # (not recorded yet: not offered)
+        ready = commentator.bank_folder(code) is not None
+        langs.append((code, name if ready or not entry else '%s · %d MB' % (name, round(entry['size'] / 1e6))))
     return panel(_('Commentary'),
                  setting(_('Commentators in WATCH'), ' '.join(x for x in (
-                     # (English only for now: the S0 recast of 1 Dec 2026, packs.json empty)
-                     _('Two American commentators call the stage while you watch (English).'),
-                     commentator.pack_note()) if x),     # (another language: its download, said: commentator.packs)
-                         switch('comm_on', o['on'])))
+                     _('David and Ava call the stage while you watch TV, with Jimmie out on the stage.'),
+                     commentator.pack_note(s=a.s)) if x),   # (its download, said: commentator.packs)
+                         switch('comm_on', o['on'])),
+                 setting(_('Language'), _('Downloaded the first time you pick it. Until then: English.'),
+                         under=choices('comm_lang', langs, o['lang'], per_row=4)))
 
 
 def motion_panel(a):
@@ -395,10 +405,13 @@ def click(ig, action, arg):
         else:
             r['send'] = 'ask' if arg == 'ask' else 'auto'
         a.save_settings()
-    elif action in ('comm_on', 'comm_music', 'comm_vol', 'comm_banter', 'comm_radio'):   # (WATCH's commentators)
+    elif action in ('comm_on', 'comm_music', 'comm_vol', 'comm_banter', 'comm_radio', 'comm_lang'):   # (WATCH's commentators)
         from . import commentator
         c = a.s.setdefault('commentary', {})
-        if action == 'comm_vol':
+        if action == 'comm_lang':                    # (its pack fetched now; the booth takes it once it is here)
+            c['lang'] = arg if arg in commentator.LANG_NAMES else 'auto'
+            commentator.packs.ensure(commentator.wanted_lang(a.s))
+        elif action == 'comm_vol':
             c['volume'] = max(0, min(100, int(arg)))
         elif action == 'comm_banter':
             c['banter'] = arg if arg in commentator.BANTER else commentator.DEFAULTS['banter']

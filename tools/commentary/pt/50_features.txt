@@ -1,0 +1,441 @@
+# O que o inglês ganhou no jogo desde 1º de dezembro de 2026 (TV, ranked, rádio da equipe, estúdio, dados dos
+# pilotos), em português do Brasil (o usuário, 2 dez. 2026: "a mesma qualidade do inglês"). Os mesmos grupos.
+# Números e países ({GAP}, {RANK}, {COUNTRY}...) são clipes à parte (numbers.py); países com artigo: "Representando {COUNTRY}".
+
+## gap_leader | lead | normal
+Agora, {GAP} atrás do líder.
+{GAP} do líder por enquanto.
+São {GAP} de desvantagem para o líder.
+A diferença para o líder: {GAP}.
+{GAP} perdidos para o líder.
+{GAP} do melhor tempo, por enquanto.
+No momento, {GAP} da ponta.
+{GAP} do melhor tempo até agora.
+O ritmo do líder é {GAP} mais rápido.
+{GAP} de desvantagem, e brigando.
+Andando a {GAP} do líder.
+{GAP} perdidos para o líder neste momento.
+São {GAP} de desvantagem. Vamos ver se dá para recuperar.
+{GAP} do líder, ainda na briga.
+{GAP} do melhor tempo.
+Atualmente a {GAP} do líder.
+
+## gap_leader_up | lead | high
+{GAP} de vantagem sobre o líder!
+{GAP} melhor que o líder agora!
+São {GAP} mais rápido que o líder!
+{GAP} melhor que o tempo de referência!
+{GAP} à frente do melhor tempo, por enquanto!
+Andando com {GAP} de vantagem sobre o líder!
+{GAP} à frente do líder!
+{GAP} melhor! Novo líder na estrada!
+{GAP} à frente do melhor tempo!
+Neste momento, {GAP} à frente do líder!
+
+## colour_gap_leader | colour | normal
+{GAP} do líder, Macério.
+{GAP} da ponta. Dá para buscar.
+{GAP} atrás. Vai precisar de uma segunda metade limpa.
+{GAP} do melhor tempo. Não acabou.
+A diferença é de {GAP}.
+{GAP} do líder. Perto o bastante para sonhar.
+{GAP} de desvantagem. Vai ter que acelerar.
+{GAP} do líder. Ainda pode virar.
+{GAP} do melhor tempo. Respeitável.
+{GAP} de desvantagem. Acho que ainda tem velocidade aí.
+
+## resume_lead | lead | normal
+Enfim, Thalita, onde a gente estava?
+Desculpa, Thalita, você estava dizendo?
+Beleza, voltando ao nosso papo. Vai, Thalita.
+Então, onde eu estava?
+Enfim, como eu dizia.
+Onde a gente estava? Ah, sim.
+Desculpa, Thalita. Continua.
+Beleza, alarme falso. Onde a gente estava?
+Enfim, de volta ao que importa.
+Tá bom, desculpa, continua.
+Então, como eu dizia, Thalita.
+Voltando. Onde a gente estava, Thalita?
+Beleza, resolvido. Onde a gente estava?
+Enfim. Thalita, você estava me contando uma coisa.
+Vamos retomar.
+Desculpa, onde eu queria chegar mesmo?
+
+## resume_colour | colour | normal
+Enfim, como eu dizia.
+Então, onde eu estava? Ah, sim.
+Como eu dizia, Macério.
+Voltando ao nosso papinho.
+Onde a gente estava? Ah, é.
+Beleza. Voltando.
+Enfim, Macério, antes disso tudo.
+Então, onde eu estava?
+Tá, como eu dizia.
+Beleza, antes de sermos interrompidos tão grosseiramente.
+Enfim, eu estava dizendo.
+Vamos voltar, Macério.
+Onde a gente parou? Ah, é verdade.
+Como eu ia dizer.
+Tá. Retomando de onde paramos.
+Beleza, onde a gente estava, Macério?
+
+## resume_reporter | reporter | normal
+Enfim, onde eu estava? Ah, sim!
+De volta comigo, pessoal! Como eu dizia!
+Beleza, de volta à especial! Onde a gente estava?
+Então, como eu dizia, aqui embaixo!
+Desculpa, a torcida fez barulho! Onde eu estava?
+Beleza, retomando direto da especial!
+Enfim! Como eu dizia!
+Então, de volta à beira da estrada!
+
+## fact_rank | lead | normal
+Número {RANK} do mundo.
+Número {RANK} do ranking mundial.
+Ranking mundial: número {RANK}, pessoal.
+É o número {RANK} do mundo.
+Número {RANK} do mundo no ACR Daily.
+Chega aqui como número {RANK} do mundo.
+Atualmente número {RANK} do ranking mundial.
+Um piloto número {RANK} do mundo.
+O número {RANK} do mundo, agora na especial.
+Posição {RANK} no mundo.
+
+## fact_top | lead | high
+Um dos dez melhores pilotos do mundo, pessoal!
+Um piloto do top dez mundial!
+Esse é um dos melhores do mundo!
+Um peso-pesado de verdade, top dez mundial!
+Top dez mundial! Isso vai ser rapidíssimo!
+A elite mundial, bem aqui!
+Classe mundial, entre os dez primeiros do ranking!
+Um piloto top dez do mundo! Prestem atenção!
+
+## colour_fact_rank | colour | normal
+Número {RANK} do mundo, Macério. Sabe o que está fazendo.
+Número {RANK} do ranking mundial. Muito respeitável.
+Número {RANK} do mundo. Vamos ver se pilota à altura.
+Número {RANK} do mundo, Macério. Tem muita especial boa por trás disso.
+Número {RANK} do mundo. Espero uma especial limpa.
+Número {RANK} no ranking, e subindo, aposto.
+Número {RANK} do mundo, Macério. Interessante de acompanhar.
+Posição {RANK} no mundo. Sólido.
+
+## fact_country | lead | normal
+Representando {COUNTRY}!
+Hoje correndo, representando {COUNTRY}.
+Representando {COUNTRY} hoje.
+Nosso piloto está representando {COUNTRY}.
+O orgulho da nação, na especial, representando {COUNTRY}.
+Bandeira lá no alto, representando {COUNTRY}.
+Um alô para quem está assistindo! {COUNTRY} está na torcida!
+Esse piloto está representando {COUNTRY}.
+Representando {COUNTRY}, e parece rápido.
+Um aplauso enorme! {COUNTRY} está na torcida!
+
+## colour_fact_country | colour | normal
+Representando {COUNTRY}, Macério.
+Um piloto representando {COUNTRY}. Que lindo.
+Representando {COUNTRY}. Deve ter fãs assistindo em casa.
+Tem pilotos rápidos no ranking representando {COUNTRY}.
+Bandeira no alto, representando {COUNTRY}, Macério.
+Alguém está torcendo agora mesmo, e é {COUNTRY}.
+
+## fact_rating | lead | normal
+Um rating de piloto de {RATING}.
+Chega nessa especial com um rating de {RATING}.
+Rating {RATING}, pessoal.
+O rating: {RATING}.
+É um rating de {RATING}.
+Um rating de {RATING}. Vamos ver se ele faz por merecer.
+
+## fact_races | lead | normal
+{RACES} corridas no currículo.
+Já disputou {RACES} corridas no ACR Daily.
+São {RACES} corridas de experiência.
+{RACES} corridas até agora, e contando.
+Um veterano de {RACES} corridas.
+{RACES} corridas nas costas.
+
+## colour_fact_races | colour | normal
+{RACES} corridas, Macério. Isso é experiência.
+Já disputou {RACES} corridas. Conhece bem essas dailies.
+{RACES} corridas no currículo. Dá para ver nas trajetórias.
+{RACES} corridas. São muitas especiais aprendidas.
+Com {RACES} corridas nas costas, nada deveria surpreender.
+{RACES} corridas, Macério. Figurinha carimbada.
+
+## battle_ahead | lead | high
+{GAP} de vantagem sobre outro carro na especial agora!
+{GAP} à frente de outro piloto na estrada! Que briga!
+Tem outro carro na especial, e aqui são {GAP} de vantagem!
+Uma briga contra o relógio, e aqui está {GAP} à frente!
+{GAP} à frente de um rival lá fora!
+Dois carros na especial, e este está {GAP} à frente!
+Está apertado! {GAP} à frente no relógio!
+{GAP} à frente na briga contra o relógio!
+Outro carro lá fora, {GAP} atrás no relógio!
+Lidera esse duelo por {GAP}!
+
+## battle_behind | lead | high
+{GAP} atrás de outro carro na especial! Tem briga!
+{GAP} de desvantagem para um rival lá fora!
+Outro carro na estrada está {GAP} mais rápido no relógio!
+Uma briga contra o relógio, e aqui está {GAP} atrás!
+Dois carros na especial, e este está {GAP} atrás!
+Está na caça! {GAP} atrás no relógio!
+{GAP} atrás de outro piloto! Será que alcança?
+Está apertado! {GAP} de desvantagem no duelo contra o relógio!
+Um rival lá fora tem {GAP} de vantagem!
+{GAP} atrás nesse duelo!
+
+## colour_battle | colour | normal
+Dois ao mesmo tempo na especial, Macério. É disso que eu gosto.
+Uma briga contra o relógio. Nenhum dos dois sabe o quanto o outro está perto.
+Eles não se veem, mas o relógio vê os dois.
+É um duelo sem uma única ultrapassagem.
+Adoro isso. Duas especiais, uma briga, e ninguém no mesmo pedaço de estrada.
+Quem tiver mais coragem no último setor leva essa.
+Imagina se eles soubessem. Os dois achariam mais um décimo.
+Isso vai ser decidido no último quilômetro.
+Uma briga de verdade contra o cronômetro, Macério.
+Dois pilotos, a mesma especial, a uma batida de coração.
+
+## radio_intro | reporter | high
+E temos o rádio da equipe! Escutem!
+Deixaram uma mensagem para a gente! Aqui está, direto do carro!
+Vamos ouvir! Rádio da equipe, agora!
+Tenho a mensagem de rádio aqui! Escutem isso!
+Direto do cockpit! Aqui está a mensagem!
+Mandaram uma mensagem de voz para a gente! Escutem, pessoal!
+Rádio da equipe, ao vivo da especial! Lá vai!
+Foi isso que disseram no rádio!
+Escuta essa, Macério! A mensagem de rádio!
+Vamos soltar a mensagem! Rádio da equipe!
+Adoro essa parte! Aqui está o rádio da equipe!
+Gravaram algo para a gente! Aqui está!
+
+## radio_self | reporter | high
+Ei, acho que você está assistindo! Aqui está a mensagem que você acabou de mandar!
+Olha só quem sintonizou! Aqui está o seu rádio de mais cedo!
+Bem-vindo ao programa! A sua mensagem está aqui! Escuta!
+Você está na TV! Isso foi o que você disse depois da sua especial!
+Ei, é você no rádio! Escuta essa!
+Guardei a sua mensagem! Aqui está, rádio da equipe!
+Olha quem está aqui! Vamos soltar a sua mensagem!
+Esse é o seu momento! O seu rádio da equipe, ao vivo no ACR Daily TV!
+
+## radio_react | lead | normal
+Ha! Adorei!
+Valeu pela mensagem!
+Direto do coração!
+Que bom ouvir os próprios pilotos!
+Esse é o espírito!
+Adoro ouvir a voz dos pilotos!
+Demais. Valeu!
+É disso que se trata tudo isso!
+Dá para ouvir a adrenalina!
+Valeu por mandar!
+Que mensagem!
+Continuem mandando, pessoal!
+
+## radio_react | colour | normal
+Que lindo de ouvir. De verdade.
+Obrigada! Ótima mensagem.
+Adoro ouvir com as palavras deles.
+Dá para ver que curtiram.
+É isso que torna o programa especial, Macério.
+Sincero e direto do carro. Adoro.
+Obrigada por tirar um tempo para mandar.
+A melhor parte do programa: a voz dos pilotos.
+
+## welcome_ranked | lead | high
+Bem-vindos ao ACR Daily TV, e é hora do ranked! Eu sou o Macério, a Thalita está aqui, e a sessão começou!
+Olá e bem-vindos a uma sessão ranked no ACR Daily TV! Pontos de rating em jogo, pessoal!
+Bem-vindos, todo mundo! É ranked, um carro de cada vez, cada especial conta!
+É uma sessão ranked, e estamos ao vivo! Eu sou o Macério, com a Thalita, vamos ver quem sobe no ranking!
+Bem-vindos ao ranked no ACR Daily TV! A fila está pronta, as especiais também!
+Olá, fãs de rali! Tem uma sessão ranked rolando, e vamos acompanhar cada carro!
+Bem-vindos! É ranked, é ao vivo, e o ranking mundial vai mexer!
+Que bom ter vocês com a gente numa sessão ranked! Macério e Thalita, aqui em cada especial!
+Bem-vindos ao show do ranked! Um piloto de cada vez na especial, sem onde se esconder!
+Olá e bem-vindos! Hora da sessão ranked, e o rating de alguém vai subir hoje!
+É ranked no ACR Daily TV! Fiquem à vontade, a sessão ainda tem algumas especiais!
+Bem-vindos, todo mundo, a uma sessão ranked! Eu sou o Macério, essa é a Thalita, vamos lá!
+O ranked está no ar! Bem-vindos ao ACR Daily TV, onde cada segundo vale pontos de rating!
+Bem-vindos à sessão! Um rali ranked completo, e estamos com vocês até o fim!
+Olá, pessoal! Hora do ranked, e os pilotos fazem fila um por um!
+Bem-vindos ao ACR Daily TV! É uma sessão ranked, e tem muita coisa em jogo!
+
+## welcome_special | lead | high
+Bem-vindos a um evento especial no ACR Daily TV! Esse aqui é um pouco diferente, pessoal!
+Olá e bem-vindos! Hoje tem evento especial, e a gente não perderia por nada!
+Bem-vindos, todo mundo, a um evento muito especial! Eu sou o Macério, a Thalita está aqui, vamos lá!
+É um evento especial no ACR Daily TV! Algo diferente, algo divertido!
+Bem-vindos ao evento especial! Fiquem à vontade, vai ser bom!
+Olá, fãs de rali! Um evento especial, ao vivo, e acompanhamos cada carro!
+Bem-vindos! Hora do evento especial, e as especiais nos esperam!
+Bem-vindos à cobertura do evento especial do ACR Daily TV! Macério e Thalita, até o fim!
+É um evento especial, pessoal! Vamos ver quem faz desse o seu dia!
+Olá e bem-vindos a um evento especial! Um dos destaques do calendário!
+
+## intro_ranked | colour | normal
+Obrigada, Macério. As sessões ranked são as minhas favoritas. Pressão de verdade, pontos de verdade.
+Que bom estar aqui. No ranked, vence a regularidade em cada especial.
+Obrigada, Macério. Um carro de cada vez, então vamos ver cada especial inteira.
+Olá, pessoal. É no ranked que o ranking mundial mexe de verdade.
+Obrigada, Macério. Uma sessão limpa vale mais que uma especial heroica, sempre.
+Que bom estar aqui. Olhei a lista de inscritos, e o nível está alto.
+Obrigada. Numa sessão ranked cada especial conta. Nada de especial jogada fora.
+Feliz de estar aqui, Macério. Vamos ver quem aguenta melhor a pressão.
+Obrigada, Macério. A fila deixa tudo justo. Cada um tem a especial só para si.
+Olá, pessoal. É aqui que se fazem as reputações.
+
+## intro_special | colour | normal
+Obrigada, Macério. Eventos especiais sempre tiram o melhor das pessoas.
+Que bom estar aqui. Um evento especial é a chance de um outro tipo de herói.
+Obrigada, Macério. Adoro esses. Tudo pode acontecer.
+Olá, pessoal. Um evento especial merece uma pilotagem especial.
+Obrigada. Estava esperando por esse a semana toda.
+Feliz de estar aqui, Macério. Vamos curtir.
+Obrigada, Macério. Os eventos especiais têm um clima próprio.
+Olá, pessoal. Isso vai ser divertido de assistir.
+
+## studio_entry | lead | normal
+Vamos dar uma olhada na lista de inscritos dessa sessão.
+Esses são os participantes de hoje.
+A lista de inscritos. Tem nomes de peso aqui.
+Vamos passar pelos pilotos dessa sessão.
+Esse é o grid dessa sessão.
+Quem corre hoje? Aqui está a lista de inscritos.
+Os pilotos na fila para essa sessão.
+Vamos ver quem está na fila hoje.
+Aqui estão todos que encaram essas especiais.
+A lista de inscritos, por ordem do ranking mundial.
+Vamos conhecer os pilotos dessa sessão.
+Esse é o grid, e é forte.
+
+## colour_entry | colour | normal
+{COUNT} pilotos nessa sessão, Macério.
+{COUNT} na lista de inscritos. Um bom grid.
+São {COUNT} pilotos participando. Todos querem esses pontos.
+O topo dessa lista é muito forte, Macério.
+Os favoritos no papel estão em cima, mas o ranked nunca é tão simples.
+Eu ficaria de olho nos pilotos do meio da lista. Eles costumam surpreender.
+Tem nomes muito experientes aí, Macério.
+Alguns estreantes nessa sessão também. Que bom.
+No papel está apertado lá em cima. Na especial, a gente vê.
+Um grid bem equilibrado. Pode ser decidido nos décimos.
+{COUNT} pilotos, um carro de cada vez. Vamos ver cada especial.
+O ranking mundial diz uma coisa. O cronômetro pode dizer outra.
+
+## studio_session | lead | normal
+Vamos ver a classificação da sessão.
+É assim que está a sessão até agora.
+A classificação depois das especiais disputadas.
+Quem lidera a sessão? Vamos ver.
+Aqui está a classificação geral da sessão.
+A classificação da sessão, especial por especial.
+Vamos conferir os tempos acumulados.
+Esse é o panorama geral da sessão.
+A sessão até agora. Vamos dar uma olhada.
+É assim que todo mundo está na geral.
+
+## colour_session | colour | normal
+Está apertado na ponta da sessão, Macério.
+A regularidade está compensando nessa classificação.
+Uma única especial limpa pode mudar tudo nessa tabela.
+O líder tem margem, mas ainda tem especiais pela frente.
+Alguns pilotos ainda não terminaram as suas especiais. Isso vai mudar.
+É isso que você ganha ficando limpo em cada especial.
+Já tem diferenças grandes. As especiais estão cobrando.
+Acho que a próxima especial vai decidir muita coisa.
+Os de cima ainda não cometeram nenhum erro.
+Numa sessão inteira cada segundo conta, Macério.
+
+## ranked_stage | lead | high
+E vamos para a especial número {STAGE} da sessão!
+Bem-vindos à especial número {STAGE}!
+Rumo à especial número {STAGE}, a sessão continua!
+Agora a especial número {STAGE}, pessoal!
+Aqui estamos, especial número {STAGE} da sessão!
+Especial número {STAGE}, uma estrada nova, a mesma pressão!
+Vamos para a especial número {STAGE}!
+É a especial número {STAGE}! Vamos ver quem está nela!
+Na sequência, a especial número {STAGE}!
+Indo para a especial número {STAGE}, onde está a ação!
+
+## ranked_final_stage | lead | high
+E estamos na última especial da sessão!
+A última especial da sessão! Tudo se decide agora!
+Última especial, pessoal! A sessão vai ser decidida aqui!
+Chegamos, a última especial! Está tudo em jogo!
+A última especial! Não tem mais segunda chance!
+É a última especial da sessão! Segurem-se!
+Hora da última especial! Quem vai fechar?
+A última especial da sessão, e está tudo aberto!
+
+## colour_ranked_stage | colour | normal
+Outra especial, outro desafio, Macério.
+Essa especial favorece os corajosos, acho.
+Os tempos aqui podem ser bem diferentes.
+Ninguém fez essa ainda hoje. Uma estrada nova.
+Uma boa especial para recuperar tempo, se você está atrás.
+É aqui que a sessão pode virar.
+Vai ser preciso reencontrar o ritmo nessa estrada.
+Especial por especial, a sessão vai tomando forma.
+Pilotos cansados erram nas últimas especiais.
+Essa premia uma especial limpa e paciente.
+
+## ranked_over | lead | high
+E a sessão acabou! Que evento!
+Todos os pilotos terminaram, e a sessão chegou ao fim!
+Acabou, pessoal! A sessão está feita!
+E com isso fecha a sessão! Que espetáculo!
+Todos os tempos chegaram! A sessão acabou!
+É o fim da sessão! Pilotagem fantástica de todo mundo!
+O último carro chegou, e a sessão está completa!
+E encerramos essa sessão!
+Todo mundo terminou! A sessão acabou, e o ranking vai mexer!
+A sessão terminou! Que dia de rali!
+
+## colour_ranked_over | colour | normal
+Que sessão, Macério. A regularidade na ponta foi impressionante.
+Um grande evento. Cada especial teve a sua história.
+Foi pesado para todo mundo. Parabéns a todos.
+O ranking mundial vai ficar um pouco diferente depois dessa.
+As especiais limpas decidiram o dia, como sempre.
+Momentos brilhantes, momentos doloridos. Isso é o ranked.
+Adorei. Pressão de verdade, do primeiro carro ao último.
+Um resultado merecido. O mais rápido em todas as especiais.
+Todo piloto que terminou pode se orgulhar.
+É por isso que as sessões ranked são tão especiais, Macério.
+
+## ranked_winner | lead | high
+E o vencedor da sessão está no topo da classificação! Parabéns!
+Parabéns enormes ao vencedor dessa sessão!
+A sessão fica com o piloto no topo dessa tabela! Que pilotagem!
+Parabéns ao nosso vencedor! Que atuação!
+O mais rápido em todas as especiais leva a sessão! Brilhante!
+E aí está o nosso vencedor! Fantástico!
+
+## ranked_thanks | lead | normal
+Obrigado a todos por acompanharem essa sessão com a gente.
+Isso é tudo nessa sessão. Obrigado por assistirem, pessoal.
+Obrigado a cada piloto que participou. Até a próxima sessão.
+Obrigado por assistirem. A próxima sessão ranked está chegando.
+Essa foi a sessão. Macério e Thalita agradecem pela audiência.
+Valeu, pessoal. Que sessão.
+Até a próxima, fãs de rali. Obrigado por assistirem.
+É tudo da nossa parte nessa sessão. Se cuidem.
+
+## studio_gap | lead | normal
+A {GAP}.
+{GAP} da ponta.
+Só {GAP} atrás.
+{GAP} de desvantagem.
+São {GAP} para o líder.
+A {GAP} do primeiro lugar.
+Só {GAP} de diferença.
+A {GAP} do primeiro.

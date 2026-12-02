@@ -956,6 +956,45 @@ class TvPlus(unittest.TestCase):
         self.assertEqual(cm.number_keys('en', 2005), ['th2', 'n5'])
         self.assertEqual(cm.slot_keys('en', 'COUNTRY', 'gb-sct'), ['co_gb_sct'])
 
+    def test_numbers_in_every_language(self):
+        """(2 Dec 2026: ranks, ratings, races in the 9 other languages, each its own way: tools/commentary/numbers.py)"""
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('commentary_numbers', os.path.join(
+            os.path.dirname(__file__), '..', '..', 'tools', 'commentary', 'numbers.py'))
+        nm = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(nm)
+
+        def said(lang, n):
+            clips = dict(nm.clips(lang))
+            return ' '.join(clips[k] for k in cm.number_keys(lang, n))
+        self.assertEqual(said('fr', 71), 'soixante et onze')
+        self.assertEqual(said('fr', 200), 'deux cents')
+        self.assertEqual(said('fr', 245), 'deux cent quarante-cinq')
+        self.assertEqual(said('fr', 2300), 'deux mille trois cents')
+        self.assertEqual(said('es', 100), 'cien')
+        self.assertEqual(said('es', 115), 'ciento quince')
+        self.assertEqual(said('pt', 1005), 'mil e cinco')
+        self.assertEqual(said('pt', 1245), 'mil duzentos e quarenta e cinco')
+        self.assertEqual(said('pl', 5000), 'pięć tysięcy')
+        self.assertEqual(said('de', 1234), 'eintausend zweihundert vierunddreißig')
+        self.assertEqual(said('hu', 2345), 'kétezer háromszáz negyvenöt')
+        self.assertEqual(said('zh', 2015), '两千 零 一十五')
+        self.assertEqual(said('ja', 1234), '千 二百 三十四')
+        for lang in ('fr', 'de', 'it', 'es', 'pt', 'pl', 'hu', 'ja', 'zh'):
+            clips = dict(nm.clips(lang))
+            for n in list(range(0, 100)) + [100, 101, 110, 199, 200, 999, 1000, 1001, 1010, 1100, 1999, 2000, 9999]:
+                for k in cm.number_keys(lang, n):
+                    self.assertIn(k, clips, '%s %d: no clip %s' % (lang, n, k))
+            self.assertIn('co_gb_sct', clips)
+
+    def test_the_language_picked_in_settings(self):
+        self.assertEqual(cm.opts({'commentary': {'lang': 'fr'}})['lang'], 'fr')
+        self.assertEqual(cm.opts({'commentary': {'lang': 'xx'}})['lang'], 'auto')
+        self.assertEqual(cm.opts({})['lang'], 'auto')
+        self.assertEqual(cm.wanted_lang({'commentary': {'lang': 'ja'}}), 'ja')
+        self.assertEqual(cm.wanted_lang({'commentary': {'lang': 'auto'}}), cm.app_lang())
+        self.assertEqual(len(cm.LANG_NAMES), 10)
+
     def test_quiet_before_a_split_and_the_finish(self):
         b = self.booth()
         c = car(progress=0.5, length=10000.0, splits=[{'km': 5.2, 'ms': None}])
@@ -1102,7 +1141,7 @@ class JimmieWeather(unittest.TestCase):
 class Settings(unittest.TestCase):
     def test_defaults_and_the_menu(self):
         self.assertEqual(cm.opts({}), {'on': True, 'text': False, 'music': True, 'volume': 80, 'banter': 'often',
-                                       'radio': True})
+                                       'radio': True, 'lang': 'auto'})
         self.assertEqual(cm.opts({'commentary': {'banter': 'lots'}})['banter'], 'often')
         from acr_daily import ig_settings                       # (SETTINGS > Commentary > Chat between them)
         a = SimpleNamespace(s={}, save_settings=lambda: None)

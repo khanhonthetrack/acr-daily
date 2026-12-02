@@ -2,38 +2,38 @@
 
 # ---- Noël
 ## scene festive_jumper | christmas
-L: Vivienne, j'adore ton pull de Noël.
-C: Merci, Rémy. Il s'allume.
+L: Ava, j'adore ton pull de Noël.
+C: Merci, David. Il s'allume.
 L: Il s'allume ?
 C: Seulement quand quelqu'un fait le meilleur temps.
 L: Alors espérons qu'il clignote toute la journée.
 
 ## scene presents | christmas
-C: Tu offrirais quoi à un pilote de rallye pour Noël, Rémy ?
+C: Tu offrirais quoi à un pilote de rallye pour Noël, David ?
 L: Des pneus neufs. Avec un nœud.
 C: Très pratique.
 L: Et une bûche en forme de fossé. Pour qu'ils s'en souviennent.
 
 ## scene santa_sleigh | christmas
-L: Vivienne, tu crois que le père Noël pourrait faire une spéciale ?
+L: Ava, tu crois que le père Noël pourrait faire une spéciale ?
 C: Avec des rennes ? Quatre roues motrices, techniquement.
 L: Et un traîneau plein de cadeaux comme lest.
-C: Génial sur la neige, Rémy. Nul sur l'asphalte.
+C: Génial sur la neige, David. Nul sur l'asphalte.
 
 ## scene buche | christmas
-C: J'ai apporté une bûche de Noël en cabine, Rémy.
+C: J'ai apporté une bûche de Noël en cabine, David.
 L: Au chocolat ?
 C: Au chocolat.
-L: Vivienne, tu es la meilleure collègue du monde.
+L: Ava, tu es la meilleure collègue du monde.
 
 ## scene secret_santa | christmas
-L: Vivienne, tu as fait ton Secret Santa ?
+L: Ava, tu as fait ton Secret Santa ?
 C: Oui. Je ne te dirai pas qui j'ai tiré.
 L: C'est moi ?
-C: C'est un secret, Rémy. C'est dans le nom.
+C: C'est un secret, David. C'est dans le nom.
 
 ## scene cracker_joke | christmas
-C: Rémy, j'ai une blague de papillote pour toi.
+C: David, j'ai une blague de papillote pour toi.
 L: Vas-y.
 C: Pourquoi le père Noël ne fait pas de rallye ?
 L: Pourquoi ?
@@ -41,7 +41,7 @@ C: Parce qu'il passe toujours par la cheminée, jamais par la corde.
 L~: Ha ha ha ! C'est nul ! J'adore.
 
 ## scene christmas_songs | christmas
-L: J'ai des chants de Noël dans la tête toute la semaine, Vivienne.
+L: J'ai des chants de Noël dans la tête toute la semaine, Ava.
 C: Lequel ?
 L: Vive le vent. Mais avec des changements de rapport.
 C: Vive le vent d'hiver, à fond en troisième.
@@ -54,84 +54,84 @@ C: Et très doués sur la neige.
 L: Rudolph au drapeau rouge. Parfait.
 
 ## scene christmas_wish | christmas
-C: Qu'est-ce qu'il y a sur ta liste au père Noël, Rémy ?
+C: Qu'est-ce qu'il y a sur ta liste au père Noël, David ?
 L: Un tour dans une vraie voiture de rallye.
 C: Avec un copilote ?
-L: Toi, Vivienne. Évidemment.
+L: Toi, Ava. Évidemment.
 C: C'est adorable. J'apporterai les notes.
 
 ## scene snow_for_christmas | christmas
-L: Tu crois qu'on aura un Noël blanc, Vivienne ?
+L: Tu crois qu'on aura un Noël blanc, Ava ?
 C: Sur les spéciales, j'espère bien.
 L: Pour les pilotes ?
-C: Pour les téléspectateurs, Rémy. Le rallye sur neige, c'est la meilleure télé.
+C: Pour les téléspectateurs, David. Le rallye sur neige, c'est la meilleure télé.
 
 ## scene foie_gras | christmas
-C: Le repas de Noël, Rémy. Tu fais quoi ?
+C: Le repas de Noël, David. Tu fais quoi ?
 L: Foie gras, huîtres, chapon, et la bûche.
 C: Ça fait beaucoup.
 L: Il me faudra un tour de spéciale pour digérer.
 
 # ---- le Nouvel An
 ## scene resolutions | newyear
-L: Des bonnes résolutions, Vivienne ?
+L: Des bonnes résolutions, Ava ?
 C: Boire moins de thé.
 L: Vraiment ?
-C: Non, Rémy. Plus de thé. Beaucoup plus de thé.
+C: Non, David. Plus de thé. Beaucoup plus de thé.
 
 ## scene davis_resolution | newyear
-C: Et toi, Rémy ?
+C: Et toi, David ?
 L: Moins parler, plus écouter.
 C: Et ça se passe comment ?
-L: Mal, Vivienne. Ça se passe mal.
+L: Mal, Ava. Ça se passe mal.
 
 ## scene new_calendar | newyear
-C: Une toute nouvelle année de dailies, Rémy.
+C: Une toute nouvelle année de dailies, David.
 L: Trois cent soixante-cinq spéciales.
 C: Trois cent soixante-six les années bissextiles.
 L: Spéciale bonus !
 
 # ---- Halloween
 ## scene ghost_car | halloween
-L: Vivienne, on dit qu'il y a une voiture fantôme sur cette spéciale.
+L: Ava, on dit qu'il y a une voiture fantôme sur cette spéciale.
 C: Une voiture fantôme ?
 L: On l'entend, mais on ne la voit jamais.
-C: Rémy, c'est juste une voiture rapide dans le brouillard.
+C: David, c'est juste une voiture rapide dans le brouillard.
 
 ## scene costume | halloween
-C: Tu te déguises en quoi cette année, Rémy ?
+C: Tu te déguises en quoi cette année, David ?
 L: En boîte de vitesses cassée.
 C: Effrayant.
 L: Pour les mécanos, absolument terrifiant.
 
 # ---- le jour de la semaine
 ## scene monday_coffee | monday
-L: Le lundi, Vivienne.
-C: Le lundi, Rémy.
+L: Le lundi, Ava.
+C: Le lundi, David.
 L: Un café ?
 C: Un grand, s'il te plaît.
 
 ## scene monday_weekend | monday
-L: Ton week-end, Vivienne ?
+L: Ton week-end, Ava ?
 C: Trop court.
 L: Le mien aussi. J'ai regardé du rallye tout le temps.
-C: Moi aussi, Rémy. On a un problème.
+C: Moi aussi, David. On a un problème.
 
 ## scene friday_feeling | friday
-L: C'est vendredi, Vivienne !
+L: C'est vendredi, Ava !
 C: Je sais. Tu me l'as dit quatre fois.
 L: Je suis juste content pour le week-end.
 C: Encore du rallye ?
 L: Encore du rallye.
 
 ## scene friday_dinner | friday
-C: Vendredi soir, Rémy. Soirée pizza ?
+C: Vendredi soir, David. Soirée pizza ?
 L: Raclette.
 C: En décembre, d'accord.
-L: La raclette, c'est toute l'année, Vivienne.
+L: La raclette, c'est toute l'année, Ava.
 
 ## scene weekend_lie_in | weekend
-C: Spéciale du week-end. Tu as fait la grasse matinée, Rémy ?
+C: Spéciale du week-end. Tu as fait la grasse matinée, David ?
 L: Une quoi ?
 C: Rester au lit tard.
 L: Ah, ça ! Non. J'étais trop excité.
@@ -147,123 +147,123 @@ L: Le jardin peut attendre. Le rallye, non.
 L: Gérard te dit bonjour, au fait.
 C: Ta plante ?
 L: Il a pris deux centimètres depuis la dernière fois.
-C: C'est le seul dans cette cabine qui grandit, Rémy.
+C: C'est le seul dans cette cabine qui grandit, David.
 
 ## scene gerald_watered | any | after gerald_back
-C: Tu as arrosé Gérard aujourd'hui, Rémy ?
+C: Tu as arrosé Gérard aujourd'hui, David ?
 L: Il préfère le café.
 C: On ne donne pas de café à une plante.
 L: Ça explique beaucoup de choses sur Gérard.
 
 ## scene jacket_again | any | after bright_jacket
-C: La veste est de retour, Rémy.
+C: La veste est de retour, David.
 L: C'est ma veste porte-bonheur.
 C: Porte-bonheur pour qui ?
 L: Pour les commissaires. Ils savent toujours où je suis.
 
 ## scene minivan_gravel | any | after minivan
-L: Vivienne, j'ai emmené le monospace sur de la terre le week-end dernier.
+L: Ava, j'ai emmené le monospace sur de la terre le week-end dernier.
 C: Et ?
 L: Il me faut un nouveau monospace.
-C: J'aurais pu te le dire, Rémy.
+C: J'aurais pu te le dire, David.
 
 ## scene cake_again | any | after my_cake
-L: Vivienne, il y a encore un gâteau dans la cuisine.
+L: Ava, il y a encore un gâteau dans la cuisine.
 C: Encore le mien.
 L: Tu as combien de gâteaux ?
-C: Assez pour te faire deviner, Rémy.
+C: Assez pour te faire deviner, David.
 
 ## scene humming | any | after singing
-C: Tu fredonnais, là, Rémy ?
+C: Tu fredonnais, là, David ?
 L: C'est toi qui as commencé. Sur le parking.
 C: On avait dit qu'on n'en reparlerait jamais.
 L: Motus et bouche cousue. Presque.
 
 ## scene bet_paid | any | after the_bet
-C: Voilà ton café, Rémy. Tu as gagné le pari.
-L: Je le savais ! Merci, Vivienne.
+C: Voilà ton café, David. Tu as gagné le pari.
+L: Je le savais ! Merci, Ava.
 C: Ne t'y habitue pas.
 
 ## scene kettle_learned | any | after kettle
-L: Vivienne, j'ai appris à me servir de la bouilloire.
+L: Ava, j'ai appris à me servir de la bouilloire.
 C: Ah bon ?
 L: Il y a un bouton !
-C: Je suis fière de toi, Rémy.
+C: Je suis fière de toi, David.
 
 ## scene four_thirty | any | after five_am
-C: Encore debout à cinq heures, Rémy ?
+C: Encore debout à cinq heures, David ?
 L: Quatre heures et demie cette fois.
 C: Pourquoi ?
-L: Le rallye n'attend personne, Vivienne.
+L: Le rallye n'attend personne, Ava.
 
 ## scene captain_davis | any | after new_headphones
-C: Toujours le casque de pilote de ligne, Rémy ?
+C: Toujours le casque de pilote de ligne, David ?
 L: Ici votre commandant. Veuillez attacher vos ceintures.
 C~: Ha ha. S'il te plaît, non.
 
 ## scene pineapple_again | any | after pizza_debate
-L: J'ai mangé une pizza à l'ananas hier soir, Vivienne.
-C: Je suis déçue, Rémy.
+L: J'ai mangé une pizza à l'ananas hier soir, Ava.
+C: Je suis déçue, David.
 L: C'était délicieux.
 C: On est toujours amis. De justesse.
 
 ## scene mom_called | any | after mom_watching
-L: Ma mère a appelé, Vivienne. Elle te dit bonjour.
-C: Rebonjour, maman de Rémy !
+L: Ma mère a appelé, Ava. Elle te dit bonjour.
+C: Rebonjour, maman de David !
 L: Elle dit aussi que je parle trop.
 C: Je l'aime de plus en plus.
 
 ## scene gravel_holiday_back | any | after gravel_vacation
-C: Alors, ces vacances sur terre, Rémy ?
+C: Alors, ces vacances sur terre, David ?
 L: Poussiéreuses. Merveilleuses. Poussiéreuses.
 C: Tu m'as rapporté quelque chose ?
 L: Un caillou. Un caillou très rapide.
 
 ## scene shopping_notes | any | after handwriting
-L: Vivienne, tes notes disent : lait, œufs et meilleur temps.
-C: Deux de ces choses sont pour plus tard, Rémy.
+L: Ava, tes notes disent : lait, œufs et meilleur temps.
+C: Deux de ces choses sont pour plus tard, David.
 
 ## scene sunglasses_lost | any | after sunglasses
-C: Pas de lunettes de soleil aujourd'hui, Rémy ?
+C: Pas de lunettes de soleil aujourd'hui, David ?
 L: Le classement est moins lumineux aujourd'hui.
 C: Ou tu les as perdues.
 L: ...ou je les ai perdues.
 
 ## scene crisps_learned | any | after snack_drawer
-C: Rémy, mon tiroir est encore plein de chips.
+C: David, mon tiroir est encore plein de chips.
 L: Je t'en ai laissé une. Je progresse.
 C: C'est... plutôt gentil, en fait.
 
 ## scene fly_returns | any | after the_fly
-L: Vivienne, la mouche est revenue.
+L: Ava, la mouche est revenue.
 C: La mouche la mieux informée du rallye ?
 L: Elle prend des notes maintenant.
-C: Elle aura ton poste avant Noël, Rémy.
+C: Elle aura ton poste avant Noël, David.
 
 ## scene classical_try | any | after warmup_music
-L: J'ai essayé la musique classique avant l'émission, Vivienne.
+L: J'ai essayé la musique classique avant l'émission, Ava.
 C: Et ?
 L: Je me suis endormi.
-C: C'est le but, Rémy. C'est apaisant.
+C: C'est le but, David. C'est apaisant.
 
 ## scene pace_note_gps | any | after gps
-C: Le GPS s'est bien comporté ce matin, Rémy ?
+C: Le GPS s'est bien comporté ce matin, David ?
 L: Je ne l'ai pas utilisé. J'ai utilisé des notes.
 C: Et ?
 L: Gauche trois, mauvais bâtiment.
 
 ## scene gloves_again | any | after fast_gloves
 L: Les gants rapides sont de retour !
-C: Mêmes gants, Rémy. Toujours froid.
+C: Mêmes gants, David. Toujours froid.
 L: Toujours très rapides.
 
 ## scene nose_print_again | any | after nose_print
-C: Encore une trace de nez sur l'écran, Rémy.
+C: Encore une trace de nez sur l'écran, David.
 L: Le dernier intermédiaire était très excitant.
 C: Je t'achète une protection d'écran.
 
 ## scene teacup_corner | car | after corner_names
-L: Vivienne, j'ai nommé des virages depuis la dernière fois.
+L: Ava, j'ai nommé des virages depuis la dernière fois.
 C: Oh non.
 L: Celui-là, c'était Le Biscuit. Ils se sont émiettés.
-C~: Ha ha ha. Pas mal, Rémy. Pas mal du tout.
+C~: Ha ha ha. Pas mal, David. Pas mal du tout.

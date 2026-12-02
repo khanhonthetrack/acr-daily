@@ -1,7 +1,7 @@
 # Encore plus des deux qui se répondent, et leurs longues conversations, comme à la télé en direct.
 
 ## colour_good | colour | high
-C'est exactement comme ça qu'on pilote cette partie, Rémy.
+C'est exactement comme ça qu'on pilote cette partie, David.
 Magnifique. Aucun geste perdu.
 Ça, c'est un intermédiaire dont on peut être fier.
 Ils lisent cette route à la perfection.
@@ -9,11 +9,11 @@ Je suis impressionnée. Vraiment.
 Un engagement qui ne s'apprend pas.
 Ils ont trouvé quelque chose de spécial aujourd'hui.
 On ne voit pas un rythme pareil tous les jours.
-Chaque virage parfait, Rémy.
+Chaque virage parfait, David.
 Ils rendent ça bien trop facile.
 
 ## colour_bad | colour | calm
-Ça va piquer un peu, Rémy.
+Ça va piquer un peu, David.
 Ils ont perdu le rythme là.
 Pas la partie qu'ils voulaient.
 Un peu trop prudents par là.
@@ -23,7 +23,7 @@ Ils manquent d'adhérence ici.
 Pas tout à fait en phase avec la voiture aujourd'hui.
 
 ## colour_finish | colour | normal
-Ils vont beaucoup apprendre de ce passage, Rémy.
+Ils vont beaucoup apprendre de ce passage, David.
 Une arrivée propre. C'est ce qui compte.
 Il y a mieux, mais c'est un résultat solide.
 Un temps sur lequel ils peuvent construire.
@@ -33,7 +33,7 @@ Pas spectaculaire, mais très régulier.
 Ils l'ont ramenée. C'est ça, le rallye.
 
 ## colour_fastest | colour | high
-Rémy, c'est un passage merveilleux.
+David, c'est un passage merveilleux.
 Ça va être difficile à battre.
 Tout s'est assemblé là.
 Une leçon de pilotage, du début à la fin.
@@ -43,104 +43,104 @@ Ils ont placé la barre très haut aujourd'hui.
 ## colour_stop | colour | normal
 Oh là là. Ce n'est pas là qu'ils voulaient être.
 Espérons que ce n'est rien de grave.
-C'est le côté cruel de ce sport, Rémy.
+C'est le côté cruel de ce sport, David.
 J'imagine les mots dans cette voiture en ce moment.
 Chaque seconde arrêtée est une seconde perdue.
 Allez, repartez !
 
 ## colour_impact | colour | normal
-Ça a dû faire mal à la voiture, Rémy.
+Ça a dû faire mal à la voiture, David.
 Espérons que les suspensions ont tenu.
 Ça avait l'air cher.
 Je l'ai senti à travers l'écran.
 Le talus n'allait pas bouger.
 
 ## colour_moment | colour | high
-C'est passé tout près, Rémy.
+C'est passé tout près, David.
 Leur rythme cardiaque doit crever le plafond.
 Sauvetage brillant. Brillant.
 J'ai vraiment cru que c'était fini.
 Quels réflexes !
 
 ## ask_chat | lead | normal
-Vivienne, qu'est-ce qui passe par la tête du pilote en ce moment ?
-Vivienne, où serais-tu prudente sur cette spéciale ?
-Vivienne, qu'est-ce qui fait un passage parfait ici ?
-Vivienne, c'est quoi le plus dur sur cette route ?
-Vivienne, c'est une spéciale pour les courageux ou pour les malins ?
-Vivienne, que font les rapides différemment ?
+Ava, qu'est-ce qui passe par la tête du pilote en ce moment ?
+Ava, où serais-tu prudente sur cette spéciale ?
+Ava, qu'est-ce qui fait un passage parfait ici ?
+Ava, c'est quoi le plus dur sur cette route ?
+Ava, c'est une spéciale pour les courageux ou pour les malins ?
+Ava, que font les rapides différemment ?
 
 ## ask_moment | lead | high
-Vivienne, comment ils ont rattrapé ça ?
-Vivienne, c'était une erreur ?
-Vivienne, qu'est-ce qui a causé ça ?
-Vivienne, ça leur a coûté combien de temps ?
+Ava, comment ils ont rattrapé ça ?
+Ava, c'était une erreur ?
+Ava, qu'est-ce qui a causé ça ?
+Ava, ça leur a coûté combien de temps ?
 
 ## ack_colour | lead | normal
-Parfaitement dit, Vivienne.
-Ça a tellement de sens, Vivienne.
-Je m'en souviendrai, Vivienne.
-Vivienne, tu es une encyclopédie du rallye.
-C'est pour ça qu'on t'a, Vivienne !
+Parfaitement dit, Ava.
+Ça a tellement de sens, Ava.
+Je m'en souviendrai, Ava.
+Ava, tu es une encyclopédie du rallye.
+C'est pour ça qu'on t'a, Ava !
 
 ## colour_ask | colour | normal
-Rémy, tu crois qu'ils peuvent tenir ?
-Rémy, c'est quoi ton instinct ici ?
-Rémy, top cinq ou pas ?
-Rémy, tu irais aussi vite ?
+David, tu crois qu'ils peuvent tenir ?
+David, c'est quoi ton instinct ici ?
+David, top cinq ou pas ?
+David, tu irais aussi vite ?
 
 ## lead_answer | lead | normal
-Je te dis ça à l'arrivée, Vivienne !
+Je te dis ça à l'arrivée, Ava !
 Mon cœur dit oui, ma tête dit attends !
-Trop serré pour le dire, Vivienne !
+Trop serré pour le dire, Ava !
 Demande-moi dans deux minutes !
 
 ## scene first_rally | any
-L: Vivienne, tu te souviens du premier rallye que tu as vu ?
+L: Ava, tu te souviens du premier rallye que tu as vu ?
 C: Sous la pluie, sur une colline, avec un sandwich au fromage.
 L: Ça a l'air misérable.
 C: C'était le plus beau jour de ma vie.
 L: Le sandwich ou le rallye ?
-C: Les deux, Rémy. Les deux.
+C: Les deux, David. Les deux.
 
 ## scene dream_stage | any
-C: Rémy, si tu pouvais piloter n'importe quelle spéciale au monde ?
+C: David, si tu pouvais piloter n'importe quelle spéciale au monde ?
 L: Une avec des sauts. Plein de sauts.
 C: La Finlande, alors.
 L: La Finlande ! Et un sauna après.
 C: Tu y as réfléchi.
-L: Tous les jours, Vivienne.
+L: Tous les jours, Ava.
 
 ## scene the_perfect_car | any
-L: Si tu construisais la voiture de rallye parfaite, Vivienne, elle aurait quoi ?
+L: Si tu construisais la voiture de rallye parfaite, Ava, elle aurait quoi ?
 C: Quatre roues motrices, une caisse légère et un arceau très solide.
 L: Des porte-gobelets ?
-C: Pas de porte-gobelets, Rémy.
+C: Pas de porte-gobelets, David.
 L: Alors elle n'est pas parfaite.
 
 ## scene co_driver_test | any
-C: Rémy, tu pourrais être copilote ?
+C: David, tu pourrais être copilote ?
 L: Je sais lire !
 C: À cent cinquante à l'heure, dans une forêt, la tête en bas ?
 L: Je sais lire lentement.
 C: C'est un non, alors.
 
 ## scene booth_snacks | any
-L: C'est quoi le meilleur en-cas de cabine, Vivienne ?
+L: C'est quoi le meilleur en-cas de cabine, Ava ?
 C: Les sablés. Ils ne s'émiettent pas sur les notes.
 L: Moi, je suis chips.
 C: Je sais. Je t'entends.
 L: Le croustillant fait partie de l'ambiance !
 
 ## scene weather_forecast | any
-C: Tu as regardé la météo aujourd'hui, Rémy ?
+C: Tu as regardé la météo aujourd'hui, David ?
 L: J'ai regardé par la fenêtre.
 C: Ce n'est pas une prévision.
 L: C'est une prévision très locale.
-C: C'est une fenêtre, Rémy.
+C: C'est une fenêtre, David.
 
 ## scene rally_school | any
-L: Vivienne, tu es déjà allée dans une école de pilotage rallye ?
+L: Ava, tu es déjà allée dans une école de pilotage rallye ?
 C: Une fois. J'ai fait un tête-à-queue au premier virage.
 L: Et après ?
 C: Et après, au deuxième virage aussi.
@@ -148,20 +148,20 @@ L: Régulière, au moins !
 C: C'est ce qu'a dit l'instructeur.
 
 ## scene fan_mail | any
-L: On a reçu un message d'un téléspectateur, Vivienne.
+L: On a reçu un message d'un téléspectateur, Ava.
 C: Oh, c'est gentil. Ça dit quoi ?
-L: Plus de Vivienne, moins de Rémy.
+L: Plus d'Ava, moins de David.
 C: Il me plaît, ce téléspectateur.
 L: Je crois que c'était ma mère.
 
 ## scene morning_routine | any
-L: C'est quoi ta routine avant une émission, Vivienne ?
+L: C'est quoi ta routine avant une émission, Ava ?
 C: Thé, notes, encore du thé.
 L: Moi, café, café et café.
 C: Ça explique tellement de choses.
 
 ## scene which_era | any
-C: Si tu pouvais retourner à n'importe quelle époque du rallye, Rémy ?
+C: Si tu pouvais retourner à n'importe quelle époque du rallye, David ?
 L: Le Groupe B. Sans hésiter.
 C: Les monstres.
 L: Le bruit ! Les flammes ! La folie !
@@ -169,21 +169,21 @@ C: Tu aurais été terrifié.
 L: Terrifié et ravi.
 
 ## scene gravel_or_tarmac | any
-C: Terre ou asphalte, Rémy ?
+C: Terre ou asphalte, David ?
 L: Terre ! Toutes ces glisses !
 C: L'asphalte pour moi. Précis. Propre.
 L: Tu es tellement raisonnable.
 C: Il faut bien que quelqu'un le soit.
 
 ## scene the_sound | any
-C: C'est quoi ton bruit de rallye préféré, Rémy ?
+C: C'est quoi ton bruit de rallye préféré, David ?
 L: L'anti-lag. Ce bang-bang-bang.
 C: Moi, les cailloux sous la caisse.
 L: C'est le bruit de l'argent qui part !
 C: C'est le bruit d'une vraie spéciale.
 
 ## scene car_names | any
-L: Vivienne, si tu donnais un nom à ta voiture de rallye ?
+L: Ava, si tu donnais un nom à ta voiture de rallye ?
 C: Biscotte.
 L: Biscotte ?
 C: Parce qu'elle s'effrite sous la pression.
@@ -191,52 +191,52 @@ L: Pas un nom très rassurant !
 C: Honnête, au moins.
 
 ## scene best_advice | any
-C: Le meilleur conseil qu'on m'ait donné, Rémy ? Entrer lentement, sortir vite.
+C: Le meilleur conseil qu'on m'ait donné, David ? Entrer lentement, sortir vite.
 L: C'est pour les virages ?
 C: C'est pour tout.
 L: Même le déjeuner ?
 C: Surtout le déjeuner.
 
 ## scene crowd_love | any
-C: J'adore le public des rallyes, Rémy.
+C: J'adore le public des rallyes, David.
 L: Le meilleur !
 C: Des heures sous la pluie pour quelques secondes de voiture.
 L: Et ils recommenceraient demain !
 C: C'est de l'amour.
 
 ## scene learn_from_crash | any
-C: Rémy, c'est quoi la leçon d'une sortie de route ?
+C: David, c'est quoi la leçon d'une sortie de route ?
 L: Ne pas sortir ?
 C: Être honnête sur la raison.
 L: En général, c'est la faute de l'arbre.
 C: Ce n'est jamais la faute de l'arbre.
 
 ## scene stage_names | any
-L: Vivienne, pourquoi les spéciales ont de si jolis noms ?
+L: Ava, pourquoi les spéciales ont de si jolis noms ?
 C: La plupart portent le nom des villages.
 L: Je veux une spéciale à mon nom.
-C: L'épingle Rémy.
+C: L'épingle David.
 L: Trop lente ?
 C: Trop bruyante.
 
 ## scene the_best_drivers | any
-C: Les meilleurs pilotes ont tous un point commun, Rémy.
+C: Les meilleurs pilotes ont tous un point commun, David.
 L: Le talent ?
 C: La patience. Ils attendent le bon moment pour attaquer.
 L: Je ne suis pas très patient.
 C: J'ai remarqué.
 
 ## scene cold_feet | any
-L: J'ai les pieds gelés, Vivienne.
-C: Tu portes des baskets en décembre, Rémy.
+L: J'ai les pieds gelés, Ava.
+C: Tu portes des baskets en décembre, David.
 L: Ce sont mes baskets porte-bonheur.
 C: Porte-bonheur et froides.
 
 ## scene rally_movie | any
-C: Si on faisait un film sur nous, Rémy, qui jouerait ton rôle ?
+C: Si on faisait un film sur nous, David, qui jouerait ton rôle ?
 L: Quelqu'un de grand et beau.
 C: Un chien de dessin animé, je pense.
-L: Vivienne !
+L: Ava !
 C: Un chien de dessin animé très enthousiaste.
 
 ## scene the_finish_line_lie | any
@@ -247,20 +247,20 @@ L: Et c'est vrai ?
 C: Toujours.
 
 ## scene keep_calm | any
-C: Comment tu gardes autant d'énergie, Rémy ?
+C: Comment tu gardes autant d'énergie, David ?
 L: Le rallye ! C'est de l'électricité !
 C: Et les six cafés.
 L: Les cafés aident.
 
 ## scene the_perfect_day | any
-C: C'est quoi une journée de rallye parfaite, Rémy ?
+C: C'est quoi une journée de rallye parfaite, David ?
 L: Des temps serrés, de gros sauts, personne de blessé.
 C: C'est une jolie réponse.
 L: Et un sandwich.
 C: Tu as tout gâché.
 
 ## scene teaching_davis | any
-C: Rémy, c'est quoi une épingle ?
+C: David, c'est quoi une épingle ?
 L: Un virage très serré ! Celle-là, je la connais !
 C: Et une bosse ?
 L: Le haut d'une colline où on espère qu'il y a une route derrière.
@@ -268,18 +268,18 @@ C: Tu progresses.
 
 # ---- les blagues à répétition
 ## scene davis_trainers | any | after cold_feet
-C: Toujours les baskets porte-bonheur, Rémy ?
+C: Toujours les baskets porte-bonheur, David ?
 L: Toujours porte-bonheur, toujours froides.
 C: Les chaussettes thermiques sont en route.
-L: Tu es une héroïne, Vivienne.
+L: Tu es une héroïne, Ava.
 
 ## scene biscuit_car | any | after car_names
-L: Comment va Biscotte, Vivienne ?
+L: Comment va Biscotte, Ava ?
 C: Elle s'effrite toujours sous la pression.
 L: Comme nous tous.
 
 ## scene cartoon_dog | any | after rally_movie
-L: Je me suis entraîné à ma voix de chien de dessin animé, Vivienne.
+L: Je me suis entraîné à ma voix de chien de dessin animé, Ava.
 C: S'il te plaît, non.
 L: Ouaf ! À fond !
 C: Je regrette tout.

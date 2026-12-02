@@ -1,0 +1,441 @@
+# Amit az angol 2026. december 1. óta kapott a játékban (TV, ranked, csapatrádió, stúdió, versenyzői adatok), magyarul
+# (a felhasználó, 2026. dec. 2.: "ugyanaz a minőség, mint az angol"). Ugyanazok a csoportok, mint az angolban.
+# A számok és országok ({GAP}, {RANK}, {COUNTRY}...) külön klipek (numbers.py): rag nélkül, "{COUNTRY} színeiben".
+
+## gap_leader | lead | normal
+Ebben a pillanatban {GAP} a hátrány az élen állóhoz képest.
+{GAP} hátrány a vezetőhöz képest egyelőre.
+Ez {GAP} lemaradás az élhez képest.
+A hátrány a vezetőhöz képest: {GAP}.
+{GAP} hátrány az éllovastól.
+{GAP} lemaradás a legjobb időhöz képest, jelenleg.
+Egyelőre {GAP} hátrány az élhez képest.
+{GAP} lemaradás az eddigi legjobb időhöz képest.
+A vezető tempója {GAP} különbséggel gyorsabb.
+{GAP} hátrány, de folyik a harc.
+{GAP} a hátrány az éllovashoz képest.
+{GAP} lemaradás a vezetőtől most.
+Ez {GAP} hátrány. Meglátjuk, sikerül-e behozni.
+{GAP} hátrány, de még versenyben.
+{GAP} a legjobb időhöz képest.
+Jelenleg {GAP} hátrány a vezetőtől.
+
+## gap_leader_up | lead | high
+{GAP} előny a vezetővel szemben!
+{GAP} különbséggel jobb, mint a vezető!
+Ez {GAP} különbséggel gyorsabb a vezetőnél!
+{GAP} különbséggel jobb a referenciaidőnél!
+{GAP} előny a legjobb időhöz képest, egyelőre!
+{GAP} előnnyel halad a vezető előtt!
+{GAP} előny a vezető előtt!
+{GAP} különbséggel jobb! Új vezető az úton!
+{GAP} előny a legjobb idő előtt!
+Jelenleg {GAP} előny a vezető előtt!
+
+## colour_gap_leader | colour | normal
+{GAP} hátrány a vezetőtől, Tamás.
+{GAP} hátrány az éltől. Ez még behozható.
+{GAP} hátrány. Kell egy tiszta második fél.
+{GAP} a legjobb időtől. Még nincs vége.
+A hátrány {GAP}.
+{GAP} a vezetőtől. Elég közel ahhoz, hogy álmodjon.
+{GAP} hátrány. Rá kell taposni.
+{GAP} a vezetőtől. Még megfordulhat a dolog.
+{GAP} a legjobb időtől. Tisztességes.
+{GAP} hátrány. Szerintem van még benne tempó.
+
+## resume_lead | lead | normal
+Na mindegy, Noémi, hol is tartottunk?
+Bocsánat, Noémi, mit is mondtál?
+Jó, vissza a beszélgetésünkhöz. Folytasd, Noémi.
+Na, hol is tartottam?
+Mindegy, ahogy mondtam.
+Hol tartottunk? Ja, igen.
+Bocsánat, Noémi. Folytasd csak.
+Jó, vaklárma. Hol tartottunk?
+Mindegy, vissza a fontos dolgokhoz.
+Jó, bocsánat, folytasd.
+Szóval, ahogy mondtam, Noémi.
+Folytassuk. Hol tartottunk, Noémi?
+Jó, ez megvan. Hol tartottunk?
+Na mindegy. Noémi, meséltél valamit.
+Folytassuk onnan.
+Bocsánat, mit is akartam mondani?
+
+## resume_colour | colour | normal
+Na mindegy, ahogy mondtam.
+Na, hol is tartottam? Ja, igen.
+Ahogy mondtam, Tamás.
+Vissza a kis beszélgetésünkhöz.
+Hol tartottunk? Ah, igen.
+Jó. Folytassuk.
+Mindegy, Tamás, mindez előtt.
+Szóval, hol is tartottam?
+Jó, ahogy mondtam.
+Jó, mielőtt ilyen udvariatlanul félbeszakítottak minket.
+Mindegy, épp azt mondtam.
+Folytassuk, Tamás.
+Hol hagytuk abba? Ja, persze.
+Ahogy épp mondani akartam.
+Jó. Folytassuk ott, ahol abbahagytuk.
+Jó, hol tartottunk, Tamás?
+
+## resume_reporter | reporter | normal
+Na mindegy, hol is tartottam? Ja, igen!
+Vissza hozzám! Ahogy mondtam!
+Jó, újra a szakasznál! Hol tartottunk?
+Szóval, ahogy mondtam, itt lent!
+Bocsánat, hangos volt a közönség! Hol tartottam?
+Jó, folytatom a szakaszról!
+Mindegy! Ahogy mondtam!
+Szóval, vissza az út szélére!
+
+## fact_rank | lead | normal
+Világranglista-helyezés: {RANK}.
+A világranglistán elfoglalt hely: {RANK}.
+Világranglista: {RANK}, hölgyeim és uraim.
+Világranglista-helyezés: {RANK}. Ez nem semmi.
+Helyezés az ACR Daily világranglistáján: {RANK}.
+Ezzel a helyezéssel érkezik: {RANK}.
+Jelenlegi világranglista-helyezés: {RANK}.
+Egy versenyző a világranglistán, helyezés: {RANK}.
+Világranglista-helyezés: {RANK}, most a szakaszon.
+A világban elfoglalt hely: {RANK}.
+
+## fact_top | lead | high
+A világ tíz legjobb versenyzőjének egyike, hölgyeim és uraim!
+Egy világranglista-top tízes versenyző!
+Ez a világ egyik legjobbja!
+Igazi nehézsúlyú, világ top tíz!
+Világ top tíz. Ez nagyon gyors lesz!
+A világ elitje, itt és most!
+Világklasszis, a ranglista első tízében!
+Egy top tízes versenyző a világon. Figyeljenek!
+
+## colour_fact_rank | colour | normal
+Világranglista-helyezés: {RANK}, Tamás. Tudja, mit csinál.
+Helyezés a világranglistán: {RANK}. Nagyon tisztességes.
+Világranglista-helyezés: {RANK}. Lássuk, így is vezet-e.
+Helyezés: {RANK}, Tamás. Sok jó futam áll mögötte.
+Világranglista-helyezés: {RANK}. Tiszta futamot várok.
+Helyezés a ranglistán: {RANK}, és szerintem még javul.
+Világranglista-helyezés: {RANK}, Tamás. Érdekes lesz figyelni.
+A világban elfoglalt hely: {RANK}. Stabil.
+
+## fact_country | lead | normal
+{COUNTRY} színeiben!
+Egyenesen {COUNTRY} színeiben.
+Ma {COUNTRY} színeiben áll rajthoz.
+A versenyzőnk {COUNTRY} színeiben.
+A nemzet büszkesége a szakaszon, {COUNTRY} színeiben.
+Magasan a zászló, {COUNTRY} színeiben.
+Üdvözlünk mindenkit, aki néz minket! Ország: {COUNTRY}!
+Ez a versenyző {COUNTRY} színeiben indul.
+{COUNTRY} színeiben, és gyorsnak tűnik.
+Nagy taps! Ország: {COUNTRY}!
+
+## colour_fact_country | colour | normal
+{COUNTRY} színeiben, Tamás.
+Egy versenyző {COUNTRY} színeiben. Csodás.
+{COUNTRY} színeiben. Biztos otthon is nézik a szurkolók.
+Ország: {COUNTRY}. Van ott néhány gyors versenyző a ranglistán.
+{COUNTRY} színeiben, Tamás. Magasan a zászló.
+Most valaki éppen szurkol. Ország: {COUNTRY}.
+
+## fact_rating | lead | normal
+Versenyzői értékszám: {RATING}.
+Értékszám a futam előtt: {RATING}.
+Értékszám: {RATING}, hölgyeim és uraim.
+Az értékszám: {RATING}.
+Ez egy {RATING} értékszám.
+Értékszám: {RATING}. Lássuk, rászolgál-e.
+
+## fact_races | lead | normal
+{RACES} verseny van mögötte.
+{RACES} versenyen indult az ACR Daily-n.
+Ez {RACES} verseny tapasztalata.
+Eddig {RACES} verseny, és a szám nő.
+Egy {RACES} versenyes veterán.
+{RACES} verseny a lábában.
+
+## colour_fact_races | colour | normal
+{RACES} verseny, Tamás. Ez tapasztalat.
+{RACES} versenyen indult. Ismeri ezeket a dailyket.
+{RACES} verseny van mögötte. Látszik az íveken.
+{RACES} verseny. Rengeteg megtanult szakasz.
+{RACES} versennyel a háta mögött semmi sem lepheti meg.
+{RACES} verseny, Tamás. Törzsvendég.
+
+## battle_ahead | lead | high
+{GAP} előny egy másik autóval szemben a szakaszon, épp most!
+{GAP} előny egy másik versenyzővel szemben! Micsoda csata!
+Van még egy autó a szakaszon, és itt {GAP} az előny!
+Csata az órával, és {GAP} az előny!
+{GAP} előny egy riválissal szemben odakint!
+Két autó a szakaszon, és ez {GAP} előnyben van!
+Szoros! {GAP} előny az órán!
+{GAP} előny az órával vívott csatában!
+Egy másik autó odakint, {GAP} hátránnyal az órán!
+{GAP} előnnyel vezeti ezt a párharcot!
+
+## battle_behind | lead | high
+{GAP} hátrány egy másik autóval szemben a szakaszon! Csata van!
+{GAP} hátrány egy riválissal szemben odakint!
+Egy másik autó az úton {GAP} különbséggel gyorsabb az órán!
+Csata az órával, és {GAP} a hátrány!
+Két autó a szakaszon, és ez {GAP} hátrányban van!
+Üldözés! {GAP} hátrány az órán!
+{GAP} hátrány egy másik versenyzővel szemben! Utolérheti?
+Szoros! {GAP} hátrány az órával vívott párharcban!
+Egy rivális odakint {GAP} előnyben van!
+{GAP} hátrány ebben a párharcban!
+
+## colour_battle | colour | normal
+Ketten egyszerre a szakaszon, Tamás. Ezt imádom.
+Csata az órával. Egyikük sem tudja, milyen közel van a másik.
+Nem látják egymást, de az óra mindkettőjüket látja.
+Ez egy párharc egyetlen előzés nélkül.
+Imádom ezt. Két futam, egy csata, és senki sincs ugyanazon az útszakaszon.
+Aki bátrabb az utolsó szektorban, az viszi.
+Képzeld, ha tudnák. Mindketten találnának még egy tizedet.
+Ez az utolsó kilométeren dől el.
+Igazi csata a stopperrel, Tamás.
+Két versenyző, ugyanaz a szakasz, egy szívdobbanásnyira.
+
+## radio_intro | reporter | high
+És megvan a csapatrádió! Hallgassák!
+Üzenetet hagytak nekünk! Itt van, egyenesen az autóból!
+Hallgassuk meg! Csapatrádió, most!
+Itt van nálam a rádióüzenet! Ezt hallgassák!
+Egyenesen a pilótafülkéből! Itt az üzenet!
+Hangüzenetet küldtek nekünk! Hallgassák, srácok!
+Csapatrádió, élőben a szakaszról! Indul!
+Ezt mondták a rádióban!
+Ezt hallgasd, Tamás! A rádióüzenet!
+Lejátsszuk az üzenetet! Csapatrádió!
+Imádom ezt a részt! Itt a csapatrádió!
+Felvettek nekünk valamit! Itt van!
+
+## radio_self | reporter | high
+Hé, azt hiszem, nézel minket! Itt az üzenet, amit az előbb küldtél!
+Nézzék, ki kapcsolódott be! Itt a csapatrádiód korábbról!
+Üdv a műsorban! Itt van az üzeneted! Hallgasd!
+Bekerültél a tévébe! Ezt mondtad nekünk a futamod után!
+Hé, te vagy a rádióban! Ezt hallgasd!
+Eltettem neked az üzenetedet! Itt van, csapatrádió!
+Nézzék, ki van itt! Lejátsszuk az üzenetedet!
+Itt a te pillanatod! A csapatrádiód, élőben az ACR Daily TV-n!
+
+## radio_react | lead | normal
+Ha! Imádom!
+Köszönjük az üzenetet!
+Szívből jött!
+Nagyszerű magukat a versenyzőket hallani!
+Ez a beszéd!
+Imádom hallani a versenyzők hangját!
+Remek. Köszönjük!
+Pont erről szól ez az egész!
+Hallani benne az adrenalint!
+Köszönjük, hogy beküldted!
+Micsoda üzenet!
+Küldjenek még, hölgyeim és uraim!
+
+## radio_react | colour | normal
+Ez nagyon szép. Tényleg.
+Köszönjük! Remek üzenet.
+Imádom a saját szavaikkal hallani.
+Hallatszik, hogy élvezték.
+Ez teszi különlegessé a műsort, Tamás.
+Őszinte és egyenesen az autóból. Imádom.
+Köszönjük, hogy időt szántak rá.
+A műsor legjobb része: a versenyzők saját hangja.
+
+## welcome_ranked | lead | high
+Üdvözlöm az ACR Daily TV-n, és itt a ranked ideje! Tamás vagyok, itt van Noémi, és elindult a session!
+Jó napot és üdvözlöm egy ranked sessionön az ACR Daily TV-n! Értékszám-pontok a tét, hölgyeim és uraim!
+Üdvözlök mindenkit! Ez ranked, egyszerre egy autó, minden szakasz számít!
+Ez egy ranked session, és élőben vagyunk! Tamás vagyok, Noémivel, lássuk, ki lép előre a ranglistán!
+Üdv a rankedben az ACR Daily TV-n! A sor kész, a szakaszok is!
+Szia, rallyrajongók! Zajlik egy ranked session, és minden autót követünk!
+Üdvözlöm! Ez ranked, élőben, és mindjárt megmozdul a világranglista!
+Jó, hogy velünk vannak egy ranked sessionön! Tamás és Noémi, minden szakasznál!
+Üdv a ranked műsorban! Egyszerre egy versenyző a szakaszon, nincs hová bújni!
+Jó napot és üdvözlöm! Ranked session van, és ma valakinek nő az értékszáma!
+Ranked az ACR Daily TV-n! Helyezkedjenek el, van még néhány szakasz a sessionben!
+Üdvözlök mindenkit egy ranked sessionön! Tamás vagyok, ő Noémi, indulás!
+Élőben a ranked! Üdv az ACR Daily TV-n, ahol minden másodperc értékszám-pont!
+Üdv a sessionön! Egy teljes ranked rally, és végig önökkel vagyunk!
+Sziasztok! Ranked idő, és a versenyzők egyenként sorakoznak!
+Üdv az ACR Daily TV-n! Ez egy ranked session, és komoly a tét!
+
+## welcome_special | lead | high
+Üdvözlöm egy különleges eseményen az ACR Daily TV-n! Ez egy kicsit más, hölgyeim és uraim!
+Jó napot és üdvözlöm! Ma különleges esemény van, és semmiért ki nem hagynánk!
+Üdvözlök mindenkit egy nagyon különleges eseményen! Tamás vagyok, itt van Noémi, indulás!
+Különleges esemény az ACR Daily TV-n! Valami más, valami szórakoztató!
+Üdv a különleges eseményen! Helyezkedjenek el, jó lesz!
+Szia, rallyrajongók! Különleges esemény, élőben, és minden autót követünk!
+Üdvözlöm! Itt a különleges esemény ideje, és várnak a szakaszok!
+Üdv az ACR Daily TV különleges eseményének közvetítésén! Tamás és Noémi, végig!
+Különleges esemény, hölgyeim és uraim! Lássuk, kinek lesz ez a nagy napja!
+Jó napot és üdvözlöm egy különleges eseményen! A naptár egyik csúcspontja!
+
+## intro_ranked | colour | normal
+Köszönöm, Tamás. A ranked sessionök a kedvenceim. Valódi nyomás, valódi pontok.
+Örülök, hogy itt lehetek. A rankedben a minden szakaszon mutatott egyenletesség nyer.
+Köszönöm, Tamás. Egyszerre egy autó, így minden futamot végig láthatunk.
+Jó napot mindenkinek. A rankedben mozdul meg igazán a világranglista.
+Köszönöm, Tamás. Egy tiszta session mindig többet ér egy hősies szakasznál.
+Örülök, hogy itt lehetek. Megnéztem a nevezési listát, erős a mezőny.
+Köszönöm. Egy ranked sessionben minden szakasz számít. Nincs elengedett futam.
+Örülök, hogy itt vagyok, Tamás. Lássuk, ki bírja legjobban a nyomást.
+Köszönöm, Tamás. A sor igazságossá teszi. Mindenkinek csak az övé a szakasz.
+Jó napot mindenkinek. Itt születnek a hírnevek.
+
+## intro_special | colour | normal
+Köszönöm, Tamás. A különleges események mindig a legjobbat hozzák ki az emberekből.
+Örülök, hogy itt lehetek. Egy különleges esemény egy másfajta hős esélye.
+Köszönöm, Tamás. Imádom ezeket. Bármi megtörténhet.
+Jó napot mindenkinek. Egy különleges esemény különleges vezetést érdemel.
+Köszönöm. Egész héten erre vártam.
+Örülök, hogy itt vagyok, Tamás. Élvezzük ki.
+Köszönöm, Tamás. A különleges eseményeknek saját hangulatuk van.
+Jó napot mindenkinek. Ezt jó lesz nézni.
+
+## studio_entry | lead | normal
+Nézzük meg a session nevezési listáját.
+Íme, kik vesznek részt ma.
+A nevezési lista. Van benne néhány nagy név.
+Nézzük végig a session versenyzőit.
+Íme a session mezőnye.
+Ki vezet ma? Íme a nevezési lista.
+A sessionre felsorakozott versenyzők.
+Nézzük, ki van ma a sorban.
+Íme mindenki, aki nekivág ezeknek a szakaszoknak.
+A nevezési lista, világranglista szerint.
+Ismerjük meg a session versenyzőit.
+Íme a mezőny, és erős.
+
+## colour_entry | colour | normal
+{COUNT} versenyző ebben a sessionben, Tamás.
+{COUNT} nevező a listán. Jó mezőny.
+{COUNT} versenyző indul. Mindegyikük akarja azokat a pontokat.
+A lista eleje nagyon erős, Tamás.
+A papírforma szerinti favoritok fent vannak, de a ranked sosem ilyen egyszerű.
+Én a lista közepén lévőket figyelném. Gyakran meglepetést okoznak.
+Van benne néhány nagyon tapasztalt név, Tamás.
+Néhány újonc is van ebben a sessionben. Jó látni.
+Papíron szoros az eleje. A szakaszon majd meglátjuk.
+Kiegyensúlyozott mezőny. Tizedeken múlhat.
+{COUNT} versenyző, egyszerre egy autó. Minden futamot látunk.
+A világranglista mond valamit. A stopper mást mondhat.
+
+## studio_session | lead | normal
+Nézzük a session állását.
+Így áll a session eddig.
+Az állás az eddigi szakaszok után.
+Ki vezeti a sessiont? Lássuk.
+Íme a session összetett állása.
+A session állása, szakaszról szakaszra.
+Nézzük az összesített időket.
+Íme a session nagy képe.
+A session eddig. Vessünk rá egy pillantást.
+Így áll mindenki összetettben.
+
+## colour_session | colour | normal
+Szoros a session élén, Tamás.
+Az egyenletesség kifizetődik ebben az állásban.
+Egyetlen tiszta szakasz mindent megváltoztathat ebben a táblázatban.
+A vezetőnek van előnye, de még vannak szakaszok.
+Néhány versenyző még nem fejezte be a szakaszait. Ez változni fog.
+Ezt kapod, ha minden szakaszon tiszta maradsz.
+Már nagyok a különbségek. A szakaszok harapnak.
+Szerintem a következő szakasz sok mindent eldönt.
+Az elöl lévők még nem hibáztak.
+Egy egész sessionben minden másodperc számít, Tamás.
+
+## ranked_stage | lead | high
+És jön a következő szakasz! A sorszáma: {STAGE}!
+Üdv a szakaszon! Sorszám: {STAGE}!
+Tovább a következő szakaszra, sorszám: {STAGE}! Folytatódik a session!
+Most a szakasz, sorszám: {STAGE}, hölgyeim és uraim!
+Itt vagyunk! A session szakasza, sorszám: {STAGE}!
+Szakasz, sorszám: {STAGE}! Új út, ugyanaz a nyomás!
+Megyünk tovább! Szakasz sorszáma: {STAGE}!
+A szakasz sorszáma: {STAGE}. Lássuk, ki van rajta!
+Következik a szakasz, sorszám: {STAGE}!
+Át a szakaszra, sorszám: {STAGE}, ahol az akció van!
+
+## ranked_final_stage | lead | high
+És itt az utolsó szakasza a sessionnek!
+A session utolsó szakasza! Most minden eldől!
+Utolsó szakasz, hölgyeim és uraim! Itt dől el a session!
+Itt vagyunk, az utolsó szakasz! Minden a tét!
+Az utolsó szakasz! Nincs több második esély!
+Ez a session utolsó szakasza! Kapaszkodjanak!
+Itt az utolsó szakasz ideje! Ki fogja lezárni?
+A session utolsó szakasza, és minden nyitott!
+
+## colour_ranked_stage | colour | normal
+Másik szakasz, másik kihívás, Tamás.
+Ez a szakasz a bátraknak kedvez, szerintem.
+Az idők itt nagyon mások lehetnek.
+Ma még senki nem ment rajta. Friss út.
+Jó szakasz időt hozni, ha valaki le van maradva.
+Itt fordulhat meg a session.
+Új ritmust kell találni ezen az úton.
+Szakaszról szakaszra formálódik a session.
+A fáradt versenyzők hibáznak a későbbi szakaszokon.
+Ez a tiszta, türelmes futamot jutalmazza.
+
+## ranked_over | lead | high
+És vége a sessionnek! Micsoda esemény!
+Minden versenyző célba ért, vége a sessionnek!
+Ennyi volt, hölgyeim és uraim! A session lezárult!
+És ezzel véget ért a session! Micsoda show!
+Megvan az összes idő! Vége a sessionnek!
+Ez a session vége! Fantasztikus vezetés mindenkitől!
+Az utolsó autó is beért, a session teljes!
+És ezzel lezárjuk ezt a sessiont!
+Mindenki végzett! Vége a sessionnek, és megmozdul a ranglista!
+Vége a sessionnek! Micsoda rallynap!
+
+## colour_ranked_over | colour | normal
+Micsoda session, Tamás. Figyelemre méltó volt az egyenletesség az élen.
+Nagyszerű esemény. Minden szakasznak megvolt a maga története.
+Mindenkinek kemény munka volt. Gratulálok mindenkinek.
+A világranglista ezután kicsit másképp fog kinézni.
+A tiszta futamok döntöttek, ahogy általában.
+Ragyogó pillanatok, fájdalmas pillanatok. Ez a ranked.
+Imádtam. Valódi nyomás, az első autótól az utolsóig.
+Megérdemelt eredmény. A leggyorsabb az összes szakaszon.
+Minden versenyző, aki célba ért, büszke lehet.
+Ezért olyan különlegesek a ranked sessionök, Tamás.
+
+## ranked_winner | lead | high
+És a session győztese a tabella élén! Gratulálunk!
+Hatalmas gratuláció a session győztesének!
+A session a tabella élén állóé! Szép vezetés!
+Gratulálunk a győztesünknek! Micsoda teljesítmény!
+Az összes szakaszon leggyorsabb viszi a sessiont! Ragyogó!
+És itt a győztesünk! Fantasztikus!
+
+## ranked_thanks | lead | normal
+Köszönjük mindenkinek, hogy velünk tartott ebben a sessionben.
+Ennyi volt ebben a sessionben. Köszönjük, hogy néztek minket.
+Köszönjük minden versenyzőnek, aki részt vett. Találkozunk a következő sessionön.
+Köszönjük, hogy néztek. A következő ranked session nincs messze.
+Ez volt a session. Tamás és Noémi köszöni a figyelmet.
+Köszönjük mindenkinek. Micsoda session.
+A következő alkalomig, rallyrajongók. Köszönjük, hogy néztek.
+Ennyi volt tőlünk ebben a sessionben. Vigyázzanak magukra.
+
+## studio_gap | lead | normal
+{GAP} hátrány.
+{GAP} az éltől.
+Csak {GAP} lemaradás.
+{GAP} hátrányban.
+Ez {GAP} hátrány a vezetőtől.
+{GAP} az első helytől.
+Csak {GAP} a különbség.
+{GAP} az elsőtől.

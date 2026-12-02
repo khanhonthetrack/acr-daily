@@ -361,6 +361,768 @@ pięćdziesiąt dziewięć
 ## nc_n59 | colour | normal
 pięćdziesiąt dziewięć
 
+## nl_n60 | lead | normal
+sześćdziesiąt
+
+## nc_n60 | colour | normal
+sześćdziesiąt
+
+## nl_n61 | lead | normal
+sześćdziesiąt jeden
+
+## nc_n61 | colour | normal
+sześćdziesiąt jeden
+
+## nl_n62 | lead | normal
+sześćdziesiąt dwa
+
+## nc_n62 | colour | normal
+sześćdziesiąt dwa
+
+## nl_n63 | lead | normal
+sześćdziesiąt trzy
+
+## nc_n63 | colour | normal
+sześćdziesiąt trzy
+
+## nl_n64 | lead | normal
+sześćdziesiąt cztery
+
+## nc_n64 | colour | normal
+sześćdziesiąt cztery
+
+## nl_n65 | lead | normal
+sześćdziesiąt pięć
+
+## nc_n65 | colour | normal
+sześćdziesiąt pięć
+
+## nl_n66 | lead | normal
+sześćdziesiąt sześć
+
+## nc_n66 | colour | normal
+sześćdziesiąt sześć
+
+## nl_n67 | lead | normal
+sześćdziesiąt siedem
+
+## nc_n67 | colour | normal
+sześćdziesiąt siedem
+
+## nl_n68 | lead | normal
+sześćdziesiąt osiem
+
+## nc_n68 | colour | normal
+sześćdziesiąt osiem
+
+## nl_n69 | lead | normal
+sześćdziesiąt dziewięć
+
+## nc_n69 | colour | normal
+sześćdziesiąt dziewięć
+
+## nl_n70 | lead | normal
+siedemdziesiąt
+
+## nc_n70 | colour | normal
+siedemdziesiąt
+
+## nl_n71 | lead | normal
+siedemdziesiąt jeden
+
+## nc_n71 | colour | normal
+siedemdziesiąt jeden
+
+## nl_n72 | lead | normal
+siedemdziesiąt dwa
+
+## nc_n72 | colour | normal
+siedemdziesiąt dwa
+
+## nl_n73 | lead | normal
+siedemdziesiąt trzy
+
+## nc_n73 | colour | normal
+siedemdziesiąt trzy
+
+## nl_n74 | lead | normal
+siedemdziesiąt cztery
+
+## nc_n74 | colour | normal
+siedemdziesiąt cztery
+
+## nl_n75 | lead | normal
+siedemdziesiąt pięć
+
+## nc_n75 | colour | normal
+siedemdziesiąt pięć
+
+## nl_n76 | lead | normal
+siedemdziesiąt sześć
+
+## nc_n76 | colour | normal
+siedemdziesiąt sześć
+
+## nl_n77 | lead | normal
+siedemdziesiąt siedem
+
+## nc_n77 | colour | normal
+siedemdziesiąt siedem
+
+## nl_n78 | lead | normal
+siedemdziesiąt osiem
+
+## nc_n78 | colour | normal
+siedemdziesiąt osiem
+
+## nl_n79 | lead | normal
+siedemdziesiąt dziewięć
+
+## nc_n79 | colour | normal
+siedemdziesiąt dziewięć
+
+## nl_n80 | lead | normal
+osiemdziesiąt
+
+## nc_n80 | colour | normal
+osiemdziesiąt
+
+## nl_n81 | lead | normal
+osiemdziesiąt jeden
+
+## nc_n81 | colour | normal
+osiemdziesiąt jeden
+
+## nl_n82 | lead | normal
+osiemdziesiąt dwa
+
+## nc_n82 | colour | normal
+osiemdziesiąt dwa
+
+## nl_n83 | lead | normal
+osiemdziesiąt trzy
+
+## nc_n83 | colour | normal
+osiemdziesiąt trzy
+
+## nl_n84 | lead | normal
+osiemdziesiąt cztery
+
+## nc_n84 | colour | normal
+osiemdziesiąt cztery
+
+## nl_n85 | lead | normal
+osiemdziesiąt pięć
+
+## nc_n85 | colour | normal
+osiemdziesiąt pięć
+
+## nl_n86 | lead | normal
+osiemdziesiąt sześć
+
+## nc_n86 | colour | normal
+osiemdziesiąt sześć
+
+## nl_n87 | lead | normal
+osiemdziesiąt siedem
+
+## nc_n87 | colour | normal
+osiemdziesiąt siedem
+
+## nl_n88 | lead | normal
+osiemdziesiąt osiem
+
+## nc_n88 | colour | normal
+osiemdziesiąt osiem
+
+## nl_n89 | lead | normal
+osiemdziesiąt dziewięć
+
+## nc_n89 | colour | normal
+osiemdziesiąt dziewięć
+
+## nl_n90 | lead | normal
+dziewięćdziesiąt
+
+## nc_n90 | colour | normal
+dziewięćdziesiąt
+
+## nl_n91 | lead | normal
+dziewięćdziesiąt jeden
+
+## nc_n91 | colour | normal
+dziewięćdziesiąt jeden
+
+## nl_n92 | lead | normal
+dziewięćdziesiąt dwa
+
+## nc_n92 | colour | normal
+dziewięćdziesiąt dwa
+
+## nl_n93 | lead | normal
+dziewięćdziesiąt trzy
+
+## nc_n93 | colour | normal
+dziewięćdziesiąt trzy
+
+## nl_n94 | lead | normal
+dziewięćdziesiąt cztery
+
+## nc_n94 | colour | normal
+dziewięćdziesiąt cztery
+
+## nl_n95 | lead | normal
+dziewięćdziesiąt pięć
+
+## nc_n95 | colour | normal
+dziewięćdziesiąt pięć
+
+## nl_n96 | lead | normal
+dziewięćdziesiąt sześć
+
+## nc_n96 | colour | normal
+dziewięćdziesiąt sześć
+
+## nl_n97 | lead | normal
+dziewięćdziesiąt siedem
+
+## nc_n97 | colour | normal
+dziewięćdziesiąt siedem
+
+## nl_n98 | lead | normal
+dziewięćdziesiąt osiem
+
+## nc_n98 | colour | normal
+dziewięćdziesiąt osiem
+
+## nl_n99 | lead | normal
+dziewięćdziesiąt dziewięć
+
+## nc_n99 | colour | normal
+dziewięćdziesiąt dziewięć
+
+## nl_hn1 | lead | normal
+sto
+
+## nc_hn1 | colour | normal
+sto
+
+## nl_hn2 | lead | normal
+dwieście
+
+## nc_hn2 | colour | normal
+dwieście
+
+## nl_hn3 | lead | normal
+trzysta
+
+## nc_hn3 | colour | normal
+trzysta
+
+## nl_hn4 | lead | normal
+czterysta
+
+## nc_hn4 | colour | normal
+czterysta
+
+## nl_hn5 | lead | normal
+pięćset
+
+## nc_hn5 | colour | normal
+pięćset
+
+## nl_hn6 | lead | normal
+sześćset
+
+## nc_hn6 | colour | normal
+sześćset
+
+## nl_hn7 | lead | normal
+siedemset
+
+## nc_hn7 | colour | normal
+siedemset
+
+## nl_hn8 | lead | normal
+osiemset
+
+## nc_hn8 | colour | normal
+osiemset
+
+## nl_hn9 | lead | normal
+dziewięćset
+
+## nc_hn9 | colour | normal
+dziewięćset
+
+## nl_hx1 | lead | normal
+sto
+
+## nc_hx1 | colour | normal
+sto
+
+## nl_hx2 | lead | normal
+dwieście
+
+## nc_hx2 | colour | normal
+dwieście
+
+## nl_hx3 | lead | normal
+trzysta
+
+## nc_hx3 | colour | normal
+trzysta
+
+## nl_hx4 | lead | normal
+czterysta
+
+## nc_hx4 | colour | normal
+czterysta
+
+## nl_hx5 | lead | normal
+pięćset
+
+## nc_hx5 | colour | normal
+pięćset
+
+## nl_hx6 | lead | normal
+sześćset
+
+## nc_hx6 | colour | normal
+sześćset
+
+## nl_hx7 | lead | normal
+siedemset
+
+## nc_hx7 | colour | normal
+siedemset
+
+## nl_hx8 | lead | normal
+osiemset
+
+## nc_hx8 | colour | normal
+osiemset
+
+## nl_hx9 | lead | normal
+dziewięćset
+
+## nc_hx9 | colour | normal
+dziewięćset
+
+## nl_th1 | lead | normal
+tysiąc
+
+## nc_th1 | colour | normal
+tysiąc
+
+## nl_th2 | lead | normal
+dwa tysiące
+
+## nc_th2 | colour | normal
+dwa tysiące
+
+## nl_th3 | lead | normal
+trzy tysiące
+
+## nc_th3 | colour | normal
+trzy tysiące
+
+## nl_th4 | lead | normal
+cztery tysiące
+
+## nc_th4 | colour | normal
+cztery tysiące
+
+## nl_th5 | lead | normal
+pięć tysięcy
+
+## nc_th5 | colour | normal
+pięć tysięcy
+
+## nl_th6 | lead | normal
+sześć tysięcy
+
+## nc_th6 | colour | normal
+sześć tysięcy
+
+## nl_th7 | lead | normal
+siedem tysięcy
+
+## nc_th7 | colour | normal
+siedem tysięcy
+
+## nl_th8 | lead | normal
+osiem tysięcy
+
+## nc_th8 | colour | normal
+osiem tysięcy
+
+## nl_th9 | lead | normal
+dziewięć tysięcy
+
+## nc_th9 | colour | normal
+dziewięć tysięcy
+
+## nl_co_al | lead | normal
+Albania
+
+## nc_co_al | colour | normal
+Albania
+
+## nl_co_ar | lead | normal
+Argentyna
+
+## nc_co_ar | colour | normal
+Argentyna
+
+## nl_co_at | lead | normal
+Austria
+
+## nc_co_at | colour | normal
+Austria
+
+## nl_co_au | lead | normal
+Australia
+
+## nc_co_au | colour | normal
+Australia
+
+## nl_co_be | lead | normal
+Belgia
+
+## nc_co_be | colour | normal
+Belgia
+
+## nl_co_bg | lead | normal
+Bułgaria
+
+## nc_co_bg | colour | normal
+Bułgaria
+
+## nl_co_br | lead | normal
+Brazylia
+
+## nc_co_br | colour | normal
+Brazylia
+
+## nl_co_ca | lead | normal
+Kanada
+
+## nc_co_ca | colour | normal
+Kanada
+
+## nl_co_ch | lead | normal
+Szwajcaria
+
+## nc_co_ch | colour | normal
+Szwajcaria
+
+## nl_co_cl | lead | normal
+Chile
+
+## nc_co_cl | colour | normal
+Chile
+
+## nl_co_cn | lead | normal
+Chiny
+
+## nc_co_cn | colour | normal
+Chiny
+
+## nl_co_cy | lead | normal
+Cypr
+
+## nc_co_cy | colour | normal
+Cypr
+
+## nl_co_cz | lead | normal
+Czechy
+
+## nc_co_cz | colour | normal
+Czechy
+
+## nl_co_de | lead | normal
+Niemcy
+
+## nc_co_de | colour | normal
+Niemcy
+
+## nl_co_dk | lead | normal
+Dania
+
+## nc_co_dk | colour | normal
+Dania
+
+## nl_co_ee | lead | normal
+Estonia
+
+## nc_co_ee | colour | normal
+Estonia
+
+## nl_co_es | lead | normal
+Hiszpania
+
+## nc_co_es | colour | normal
+Hiszpania
+
+## nl_co_fi | lead | normal
+Finlandia
+
+## nc_co_fi | colour | normal
+Finlandia
+
+## nl_co_fr | lead | normal
+Francja
+
+## nc_co_fr | colour | normal
+Francja
+
+## nl_co_gb | lead | normal
+Wielka Brytania
+
+## nc_co_gb | colour | normal
+Wielka Brytania
+
+## nl_co_gb_eng | lead | normal
+Anglia
+
+## nc_co_gb_eng | colour | normal
+Anglia
+
+## nl_co_gb_nir | lead | normal
+Irlandia Północna
+
+## nc_co_gb_nir | colour | normal
+Irlandia Północna
+
+## nl_co_gb_sct | lead | normal
+Szkocja
+
+## nc_co_gb_sct | colour | normal
+Szkocja
+
+## nl_co_gb_wls | lead | normal
+Walia
+
+## nc_co_gb_wls | colour | normal
+Walia
+
+## nl_co_ge | lead | normal
+Gruzja
+
+## nc_co_ge | colour | normal
+Gruzja
+
+## nl_co_gr | lead | normal
+Grecja
+
+## nc_co_gr | colour | normal
+Grecja
+
+## nl_co_hr | lead | normal
+Chorwacja
+
+## nc_co_hr | colour | normal
+Chorwacja
+
+## nl_co_hu | lead | normal
+Węgry
+
+## nc_co_hu | colour | normal
+Węgry
+
+## nl_co_ie | lead | normal
+Irlandia
+
+## nc_co_ie | colour | normal
+Irlandia
+
+## nl_co_in | lead | normal
+Indie
+
+## nc_co_in | colour | normal
+Indie
+
+## nl_co_ir | lead | normal
+Iran
+
+## nc_co_ir | colour | normal
+Iran
+
+## nl_co_it | lead | normal
+Włochy
+
+## nc_co_it | colour | normal
+Włochy
+
+## nl_co_jm | lead | normal
+Jamajka
+
+## nc_co_jm | colour | normal
+Jamajka
+
+## nl_co_jp | lead | normal
+Japonia
+
+## nc_co_jp | colour | normal
+Japonia
+
+## nl_co_kr | lead | normal
+Korea Południowa
+
+## nc_co_kr | colour | normal
+Korea Południowa
+
+## nl_co_li | lead | normal
+Liechtenstein
+
+## nc_co_li | colour | normal
+Liechtenstein
+
+## nl_co_lr | lead | normal
+Liberia
+
+## nc_co_lr | colour | normal
+Liberia
+
+## nl_co_lt | lead | normal
+Litwa
+
+## nc_co_lt | colour | normal
+Litwa
+
+## nl_co_lv | lead | normal
+Łotwa
+
+## nc_co_lv | colour | normal
+Łotwa
+
+## nl_co_mg | lead | normal
+Madagaskar
+
+## nc_co_mg | colour | normal
+Madagaskar
+
+## nl_co_mx | lead | normal
+Meksyk
+
+## nc_co_mx | colour | normal
+Meksyk
+
+## nl_co_my | lead | normal
+Malezja
+
+## nc_co_my | colour | normal
+Malezja
+
+## nl_co_nl | lead | normal
+Holandia
+
+## nc_co_nl | colour | normal
+Holandia
+
+## nl_co_no | lead | normal
+Norwegia
+
+## nc_co_no | colour | normal
+Norwegia
+
+## nl_co_nz | lead | normal
+Nowa Zelandia
+
+## nc_co_nz | colour | normal
+Nowa Zelandia
+
+## nl_co_pk | lead | normal
+Pakistan
+
+## nc_co_pk | colour | normal
+Pakistan
+
+## nl_co_pl | lead | normal
+Polska
+
+## nc_co_pl | colour | normal
+Polska
+
+## nl_co_pt | lead | normal
+Portugalia
+
+## nc_co_pt | colour | normal
+Portugalia
+
+## nl_co_ro | lead | normal
+Rumunia
+
+## nc_co_ro | colour | normal
+Rumunia
+
+## nl_co_rs | lead | normal
+Serbia
+
+## nc_co_rs | colour | normal
+Serbia
+
+## nl_co_ru | lead | normal
+Rosja
+
+## nc_co_ru | colour | normal
+Rosja
+
+## nl_co_se | lead | normal
+Szwecja
+
+## nc_co_se | colour | normal
+Szwecja
+
+## nl_co_sg | lead | normal
+Singapur
+
+## nc_co_sg | colour | normal
+Singapur
+
+## nl_co_si | lead | normal
+Słowenia
+
+## nc_co_si | colour | normal
+Słowenia
+
+## nl_co_sk | lead | normal
+Słowacja
+
+## nc_co_sk | colour | normal
+Słowacja
+
+## nl_co_th | lead | normal
+Tajlandia
+
+## nc_co_th | colour | normal
+Tajlandia
+
+## nl_co_tr | lead | normal
+Turcja
+
+## nc_co_tr | colour | normal
+Turcja
+
+## nl_co_ua | lead | normal
+Ukraina
+
+## nc_co_ua | colour | normal
+Ukraina
+
+## nl_co_us | lead | normal
+Stany Zjednoczone
+
+## nc_co_us | colour | normal
+Stany Zjednoczone
+
+## nl_co_za | lead | normal
+Republika Południowej Afryki
+
+## nc_co_za | colour | normal
+Republika Południowej Afryki
+
 ## nl_m1 | lead | normal
 jedna minuta
 

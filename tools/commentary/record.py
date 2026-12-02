@@ -52,8 +52,12 @@ VOICES = {                        # the two in the booth: a man calling it, a wo
 # woman the analyst. Each language's lines: tools/commentary/<lang>/*.txt, its names there too (names.py --lang).
 LANG_VOICES = {
     'en': VOICES,
-    'fr': {'lead': {'name': 'fr-FR-Remy:DragonHDLatestNeural', 'label': 'RÉMY', 'params': 'temperature=0.95'},
-           'colour': {'name': 'fr-FR-Vivienne:DragonHDLatestNeural', 'label': 'VIVIENNE', 'params': None}},
+    # (2 Dec 2026, the user: "Its ava and david and jamie now" -> "David, Ava, Jimmie everywhere": the English booth's
+    # three HD voices speaking each language (their accents kept), recast one language at a time on the F0 key, French
+    # first; the others keep their own pair until their turn)
+    'fr': {'lead': {'name': 'en-US-Davis:DragonHDLatestNeural', 'label': 'DAVID', 'params': 'temperature=0.95',
+                    'lang': 'fr-FR'},
+           'colour': {'name': 'en-US-Ava:DragonHDLatestNeural', 'label': 'AVA', 'params': None, 'lang': 'fr-FR'}},
     'it': {'lead': {'name': 'it-IT-Alessio:DragonHDLatestNeural', 'label': 'ALESSIO', 'params': 'temperature=0.95'},
            'colour': {'name': 'it-IT-Isabella:DragonHDLatestNeural', 'label': 'ISABELLA', 'params': None}},
     'ja': {'lead': {'name': 'ja-JP-Masaru:DragonHDLatestNeural', 'label': 'マサル', 'params': 'temperature=0.95'},
@@ -77,7 +81,8 @@ LANG_VOICES = {
 # predefined commentary without api"): a third voice, recorded with the stage's sound on (stagemic.py), her name on
 # screen as tvshow.REPORTER_NAMES. Hungarian has no third voice: a multilingual one speaking Hungarian ('lang').
 # (English, 1 Dec 2026: "Jimmie who will be the stage correspondent reporting results of the MCQ")
-REPORTER = {'en': ('en-US-Jimmie:DragonHDLatestNeural', 'JIMMIE'),'fr': ('fr-FR-DeniseNeural', 'DENISE'),
+REPORTER = {'en': ('en-US-Jimmie:DragonHDLatestNeural', 'JIMMIE'),
+            'fr': ('en-US-Jimmie:DragonHDLatestNeural', 'JIMMIE', 'fr-FR'),   # (recast 2 Dec 2026: Jimmie, in French)
             'it': ('it-IT-ElsaNeural', 'ELSA'), 'ja': ('ja-JP-AoiNeural', '葵'), 'de': ('de-DE-KatjaNeural', 'KATJA'),
             'es': ('es-ES-ElviraNeural', 'ELVIRA'), 'pt': ('pt-BR-FranciscaNeural', 'FRANCISCA'),
             'zh': ('zh-CN-XiaoxiaoNeural', '晓晓'), 'pl': ('pl-PL-AgnieszkaNeural', 'AGNIESZKA'),
@@ -211,8 +216,10 @@ def spoken(text):
 
 def ssml(voice, energy, text, params=None, role=None, speak=None):
     body = spoken(text)
-    if speak:                                     # (a multilingual voice speaking this language: the reporter in hu)
-        body = '<lang xml:lang="%s">%s</lang>' % (speak, body)
+    # (a multilingual voice speaking this language: the reporter in hu, David, Ava and Jimmie in a recast language:
+    # said on the <speak> itself, as the F0 probe of 2 Dec 2026 did; a <lang> around every line cost ~30 billable
+    # characters a line)
+    root_lang = speak or None
     p = dict(REPORTER_STYLE) if role == 'reporter' else ENERGY.get(energy)
     if isinstance(p, dict):                       # (scream, laugh: prosody, a louder voice, a speaking style)
         p = dict(p, **(SCREAM.get(role) or {})) if energy == 'scream' else dict(p)
@@ -225,16 +232,20 @@ def ssml(voice, energy, text, params=None, role=None, speak=None):
     elif p:
         attrs = ' '.join('%s="%s"' % (k, v) for k, v in (('rate', p[0]), ('pitch', p[1])) if v)
         body = '<prosody %s>%s</prosody>' % (attrs, body)
-    lang = voice[:5]                              # (the voice's own: en-GB, en-US)
+    lang = root_lang or voice[:5]                 # (the voice's own: en-GB, en-US; or the language it speaks)
     extra = ' parameters="%s"' % escape(params) if params else ''
     return ('<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts="https://www.w3.org/2001/mstts"'
             ' xml:lang="%s"><voice name="%s"%s>%s</voice></speak>' % (lang, voice, extra, body))
 
 
+CJK_CHAR = re.compile(r'[぀-ヿ㐀-䶿一-鿿豈-﫿＀-￯]')
+
+
 def billable(doc):
-    """Azure bills the SSML's characters but its <speak> and <voice> tags: counted high (all the rest)."""
+    """Azure bills the SSML's characters but its <speak> and <voice> tags: counted high (all the rest); a Chinese or
+    Japanese character counts twice (as Azure bills them: the F0 key's monthly 500,000 must not be overrun)."""
     inner = re.sub(r'</?speak[^>]*>|</?voice[^>]*>', '', doc)
-    return len(inner)
+    return len(inner) + len(CJK_CHAR.findall(inner))
 
 
 def mp3_ms(data):
@@ -279,6 +290,12 @@ def add_usage(chars):
     u[m] = u.get(m, 0) + chars
     with open(USAGE, 'w', encoding='utf-8') as f:
         json.dump(u, f, indent=1, sort_keys=True)
+
+
+F0_KEY = r'D:\ACR-Daily\AZURE_SPEECH_KEY_F0.txt'
+F0_USAGE = os.path.join(HERE, 'usage-f0.json')
+F0_BUDGET = 490000                 # (F0's 500,000 characters a month, a little kept back: the user, 2 Dec 2026, "ONLY USE
+                                   # MY F0 FREE PRICING. Only F0")
 
 
 def key_of(path):
@@ -471,7 +488,16 @@ def main():
     ap.add_argument('--sample-events', help='comma-separated events to sample (name_join etc. too), instead of a role')
     ap.add_argument('--sample-count', type=int, default=1, help='lines of each sampled event')
     ap.add_argument('--no-names', action='store_true', help='the lines only, not the drivers\' names (nor their bank)')
+    ap.add_argument('--f0', action='store_true', help='the F0 (free) key, its own monthly count (usage-f0.json) and '
+                                                     'budget (%d), 20 requests a minute' % F0_BUDGET)
+    ap.add_argument('--names-limit', type=int, default=0, help='names of at most this many drivers (the first in '
+                                                                'names.json: the most active), 0: all')
     a = ap.parse_args()
+    if a.f0:
+        global USAGE
+        USAGE = F0_USAGE
+        a.key_file, a.workers, a.gap = F0_KEY, 1, max(a.gap, GAP_S)
+        a.budget = min(a.budget, F0_BUDGET) if a.budget != 400000 else F0_BUDGET
     voices = json.loads(json.dumps(LANG_VOICES[a.lang]))
     if a.lead:
         voices['lead']['name'], voices['lead']['params'] = voice_spec(a.lead)
@@ -523,7 +549,15 @@ def main():
         return
 
     if not a.no_names:
-        lines += names_lines(a.lang)
+        nl = names_lines(a.lang)
+        if a.names_limit:
+            keep_sids = []
+            for x in nl:
+                if x['sid'] not in keep_sids:
+                    keep_sids.append(x['sid'])
+            keep_sids = set(keep_sids[:a.names_limit])
+            nl = [x for x in nl if x['sid'] in keep_sids]
+        lines += nl
     # (a line with a number in it: its pieces are what is recorded)
     lines += [p for x in lines for p in (pieces(x) or ()) if 'slot' not in p]
     folder = out_folder(a.lang)

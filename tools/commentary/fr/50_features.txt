@@ -1,0 +1,441 @@
+# Ce que l'anglais a reçu en jeu depuis le 1er décembre 2026 (TV, classé, radio des équipes, studio, faits des pilotes),
+# en français (l'utilisateur, 2 déc. 2026 : « la même qualité que l'anglais »). Mêmes groupes que l'anglais.
+# Les nombres et les pays ({GAP}, {RANK}, {COUNTRY}...) sont des clips à part (numbers.py) : les phrases les entourent.
+
+## gap_leader | lead | normal
+Il y a {GAP} de retard sur le leader en ce moment.
+{GAP} de retard sur le leader pour l'instant.
+Ça fait {GAP} derrière le leader.
+Le pilote est à {GAP} du leader.
+{GAP} concédées au leader.
+{GAP} derrière le meilleur temps, à l'heure actuelle.
+Pour l'instant, {GAP} de retard sur la tête.
+{GAP} de retard sur le meilleur temps jusqu'ici.
+Le rythme du leader est {GAP} plus rapide.
+{GAP} de retard, et ça se bat.
+On pointe à {GAP} du leader.
+{GAP} perdues sur le leader en ce moment.
+Ça fait {GAP} de retard. Voyons s'il peut les retrouver.
+{GAP} derrière le leader, toujours dans la course.
+{GAP} du meilleur temps.
+Actuellement à {GAP} du leader.
+
+## gap_leader_up | lead | high
+{GAP} d'avance sur le leader !
+{GAP} de mieux que le leader en ce moment !
+C'est {GAP} plus rapide que le leader !
+Le rythme est {GAP} meilleur que le temps de référence !
+{GAP} d'avance sur le meilleur temps, pour l'instant !
+On roule avec {GAP} d'avance sur le leader !
+{GAP} devant le leader !
+C'est {GAP} de mieux ! Nouveau leader sur la route !
+{GAP} d'avance sur le meilleur temps !
+Actuellement {GAP} devant le leader !
+
+## colour_gap_leader | colour | normal
+{GAP} de retard sur le leader, David.
+{GAP} du leader. C'est jouable.
+{GAP} derrière le leader. Il faudra une deuxième partie propre.
+{GAP} du meilleur temps. Rien n'est fini.
+On est à {GAP} du leader.
+{GAP} du leader. Assez près pour y croire.
+{GAP} de retard. Il va falloir attaquer.
+{GAP} du leader. Ça peut encore basculer.
+{GAP} derrière le meilleur temps. Respectable.
+{GAP} de retard. Je crois qu'il reste de la vitesse sous le pied.
+
+## resume_lead | lead | normal
+Bref, Ava, on en était où ?
+Pardon, Ava, tu disais ?
+Bon, revenons à notre discussion. Vas-y, Ava.
+Bon, où j'en étais ?
+Bref, comme je disais.
+On en était où ? Ah oui.
+Désolé, Ava. Continue.
+Bon, fausse alerte. On en était où ?
+Bref, revenons aux choses sérieuses.
+Bon, pardon, vas-y.
+Donc, comme je le disais, Ava.
+On reprend. On en était où, Ava ?
+Bon, ça c'est réglé. On en était où ?
+Bref. Ava, tu me racontais quelque chose.
+Reprenons là où on s'était arrêtés.
+Pardon, je voulais en venir où, déjà ?
+
+## resume_colour | colour | normal
+Bref, comme je disais.
+Bon, où j'en étais ? Ah oui.
+Comme je le disais, David.
+Revenons à notre petite discussion.
+On en était où ? Ah, oui.
+Bon. On reprend.
+Bref, David, avant tout ça.
+Alors, où j'en étais ?
+Bon, comme je disais.
+Bon, avant qu'on soit si grossièrement interrompus.
+Bref, je disais.
+Reprenons, David.
+On s'était arrêtés où ? Ah, c'est vrai.
+Comme j'allais le dire.
+Bon. Reprenons là où on en était.
+Bon, on en était où, David ?
+
+## resume_reporter | reporter | normal
+Bref, où j'en étais ? Ah oui !
+Retour vers moi ! Comme je disais !
+Bon, retour sur la spéciale ! On en était où ?
+Voilà, comme je disais, ici en bord de route !
+Pardon, le public a fait du bruit ! J'en étais où ?
+Bon, je reprends depuis la spéciale !
+Bref ! Comme je disais !
+Voilà, retour au bord de la route !
+
+## fact_rank | lead | normal
+Numéro {RANK} au classement mondial.
+Le voilà, numéro {RANK} mondial.
+Un classement mondial : numéro {RANK}, les amis.
+C'est le numéro {RANK} mondial.
+Numéro {RANK} mondial sur ACR Daily.
+Il arrive ici en tant que numéro {RANK} mondial.
+Actuellement numéro {RANK} au classement mondial.
+Un pilote classé numéro {RANK} mondial.
+Le numéro {RANK} mondial, en piste maintenant.
+Il pointe au rang {RANK} mondial.
+
+## fact_top | lead | high
+L'un des dix meilleurs pilotes du monde, les amis !
+Un pilote du top dix mondial !
+C'est l'un des tout meilleurs au monde !
+Un vrai poids lourd, top dix mondial !
+Top dix mondial. Ça devrait aller très vite !
+L'élite mondiale, juste là !
+Classe mondiale, dans le top dix du classement !
+Un pilote du top dix mondial. Regardez bien !
+
+## colour_fact_rank | colour | normal
+Numéro {RANK} mondial, David. Il sait ce qu'il fait.
+Numéro {RANK} au classement mondial. Très respectable.
+Numéro {RANK} mondial. Voyons s'il roule comme tel.
+Numéro {RANK} mondial, David. Ça fait beaucoup de bonnes spéciales derrière lui.
+Numéro {RANK} mondial. J'attends une spéciale propre.
+Numéro {RANK} au classement, et en progression, je parie.
+Numéro {RANK} mondial, David. Intéressant à suivre.
+Un classement mondial au rang {RANK}. Solide.
+
+## fact_country | lead | normal
+Il roule pour {COUNTRY} !
+Tout un pays derrière lui : {COUNTRY} !
+On représente {COUNTRY} aujourd'hui.
+Notre pilote roule pour {COUNTRY}.
+La fierté nationale, en piste, pour {COUNTRY}.
+Le drapeau est levé pour {COUNTRY}.
+Un grand bonjour à tous ceux qui regardent, direction {COUNTRY} !
+Ce pilote roule pour {COUNTRY}.
+Il roule pour {COUNTRY}, et il a l'air rapide.
+Une grosse ovation pour {COUNTRY} !
+
+## colour_fact_country | colour | normal
+Il représente {COUNTRY}, David.
+Un pilote qui roule pour {COUNTRY}. Charmant.
+Il roule pour {COUNTRY}. Il doit avoir des fans qui regardent à la maison.
+Il y a des pilotes rapides au classement, pour {COUNTRY}.
+Il porte les couleurs, pour {COUNTRY}, David.
+Quelqu'un, quelque part, applaudit pour {COUNTRY} en ce moment.
+
+## fact_rating | lead | normal
+Une cote de pilote de {RATING}.
+Il aborde cette spéciale avec une cote de {RATING}.
+Une cote de {RATING}, les amis.
+Sa cote : {RATING}.
+Ça fait une cote de {RATING}.
+Une cote de {RATING}. Voyons s'il la mérite.
+
+## fact_races | lead | normal
+{RACES} courses à son actif.
+Il a disputé {RACES} courses sur ACR Daily.
+Ça fait {RACES} courses d'expérience.
+{RACES} courses jusqu'ici, et ce n'est pas fini.
+Un vétéran de {RACES} courses.
+{RACES} courses dans les jambes.
+
+## colour_fact_races | colour | normal
+{RACES} courses, David. Ça, c'est de l'expérience.
+Il a disputé {RACES} courses. Il connaît ces dailies par cœur.
+{RACES} courses au compteur. Ça se voit dans les trajectoires.
+{RACES} courses. Ça fait beaucoup de spéciales apprises.
+Avec {RACES} courses derrière lui, plus rien ne devrait le surprendre.
+{RACES} courses, David. Un habitué.
+
+## battle_ahead | lead | high
+{GAP} d'avance sur une autre voiture en piste en ce moment !
+{GAP} devant un autre pilote sur la route ! Quelle bagarre !
+Il y a une autre voiture sur la spéciale, et il a {GAP} d'avance sur elle !
+Une bataille au chrono, et il est {GAP} devant !
+{GAP} d'avance sur un rival en ce moment même !
+Deux voitures sur la spéciale, et celle-ci a {GAP} d'avance !
+C'est serré ! {GAP} d'avance au chrono !
+{GAP} d'avance dans cette bataille au chrono !
+Une autre voiture là-bas, à {GAP} derrière au chrono !
+Il mène ce duel avec {GAP} d'avance !
+
+## battle_behind | lead | high
+{GAP} derrière une autre voiture sur la spéciale ! Ça se bat !
+{GAP} de retard sur un rival en ce moment !
+Une autre voiture sur la route est {GAP} plus rapide au chrono !
+Une bataille au chrono, et il est {GAP} derrière !
+Deux voitures sur la spéciale, et celle-ci a {GAP} de retard !
+Il est en chasse ! {GAP} derrière au chrono !
+{GAP} de retard sur un autre pilote ! Peut-il revenir ?
+C'est serré ! {GAP} de retard dans ce duel au chrono !
+Un rival là-bas lui prend {GAP} !
+Il est {GAP} derrière dans ce duel !
+
+## colour_battle | colour | normal
+Deux pilotes sur la spéciale en même temps, David. C'est ça que j'adore.
+Une bataille au chrono. Aucun des deux ne sait que l'autre est si proche.
+Ils ne se voient pas, mais le chrono, lui, les voit.
+C'est un duel sans un seul dépassement.
+J'adore ça. Deux spéciales, un seul combat, et personne sur le même bout de route.
+Le plus courageux dans le dernier secteur l'emportera.
+Imagine s'ils savaient. Ils trouveraient chacun un dixième de plus.
+Ça va se jouer au dernier kilomètre.
+Un vrai combat au chronomètre, David.
+Deux pilotes, la même spéciale, à un battement de cœur.
+
+## radio_intro | reporter | high
+Et on a leur radio d'équipe ! Écoutez !
+Ils nous ont laissé un message ! Le voici, en direct de la voiture !
+Écoutons-les ! La radio d'équipe, tout de suite !
+J'ai leur message radio juste ici ! Écoutez ça !
+Tout droit du cockpit ! Voici leur message !
+Ils nous ont envoyé un message vocal ! Écoutez, les amis !
+La radio d'équipe, en direct de la spéciale ! C'est parti !
+Voici ce qu'ils avaient à dire à la radio !
+Écoute celle-là, David ! Leur message radio !
+On lance leur message ! Radio d'équipe !
+J'adore ce moment ! Voici leur radio d'équipe !
+Ils ont enregistré quelque chose pour nous ! Le voici !
+
+## radio_self | reporter | high
+Hé, je crois que tu nous regardes ! Voici le message que tu viens de nous envoyer !
+Oh, regardez qui est là ! Voici ta radio d'équipe de tout à l'heure !
+Bienvenue dans l'émission ! On a ton message juste ici ! Écoute !
+Tu passes à la télé ! Voici ce que tu nous as dit après ta spéciale !
+Hé, c'est toi à la radio ! Écoute ça !
+J'ai gardé ton message pour toi ! Le voici, radio d'équipe !
+Regardez qui est là ! On lance ton message !
+Voici ton moment ! Ta radio d'équipe, en direct sur ACR Daily TV !
+
+## radio_react | lead | normal
+Ha ! J'adore !
+Merci pour le message !
+Ça vient du cœur !
+Génial d'entendre les pilotes eux-mêmes !
+Voilà l'esprit !
+J'adore entendre la voix des pilotes !
+Génial. Merci pour ça !
+C'est tout l'esprit de l'émission !
+On entend l'adrénaline là-dedans !
+Merci de nous l'avoir envoyé !
+Quel message !
+Continuez à nous en envoyer, les amis !
+
+## radio_react | colour | normal
+C'est adorable à entendre. Vraiment.
+Merci pour ça ! Super message.
+J'adore l'entendre avec leurs propres mots.
+On sent qu'ils se sont régalés.
+C'est ce qui rend l'émission spéciale, David.
+Sincère, et tout droit de la voiture. J'adore.
+Merci d'avoir pris le temps de l'envoyer.
+C'est le meilleur moment de l'émission, la voix des pilotes.
+
+## welcome_ranked | lead | high
+Bienvenue sur ACR Daily TV, et c'est l'heure du classé ! Je suis David, Ava est là, et la session est lancée !
+Bonjour et bienvenue pour une session classée sur ACR Daily TV ! Des points de cote en jeu, les amis !
+Bienvenue à tous ! C'est du classé, une voiture à la fois, chaque spéciale compte !
+C'est une session classée, et on est en direct ! Je suis David, avec Ava, voyons qui grimpe au classement !
+Bienvenue dans le classé sur ACR Daily TV ! La file est prête, les spéciales aussi !
+Bonjour, les fans de rallye ! Une session classée est en cours, et on va suivre chaque voiture !
+Bienvenue ! C'est du classé, c'est en direct, et le classement mondial va bouger !
+Ravi de vous retrouver pour une session classée ! David et Ava, là pour chaque spéciale !
+Bienvenue dans l'émission du classé ! Un pilote à la fois sur la spéciale, impossible de se cacher !
+Bonjour et bienvenue ! C'est l'heure de la session classée, et quelqu'un va voir sa cote grimper aujourd'hui !
+C'est le classé sur ACR Daily TV ! Installez-vous, il reste quelques spéciales dans cette session !
+Bienvenue à tous dans une session classée ! Je suis David, voici Ava, c'est parti !
+Le classé est en direct ! Bienvenue sur ACR Daily TV, où chaque seconde vaut des points !
+Bienvenue dans la session ! Un rallye classé complet, et on est avec vous jusqu'au bout !
+Bonjour à tous ! C'est l'heure du classé, et les pilotes s'alignent un par un !
+Bienvenue sur ACR Daily TV ! C'est une session classée, et l'enjeu est bien réel !
+
+## welcome_special | lead | high
+Bienvenue pour un événement spécial sur ACR Daily TV ! Celui-ci est un peu différent, les amis !
+Bonjour et bienvenue ! C'est un événement spécial aujourd'hui, et on ne le raterait pour rien au monde !
+Bienvenue à tous pour un événement très spécial ! Je suis David, Ava est là, c'est parti !
+C'est un événement spécial sur ACR Daily TV ! Quelque chose de différent, quelque chose de fun !
+Bienvenue à l'événement spécial ! Installez-vous, ça va être bon !
+Bonjour, les fans de rallye ! Un événement spécial, en direct, et on suit chaque voiture !
+Bienvenue ! C'est l'heure de l'événement spécial, et les spéciales nous attendent !
+Bienvenue sur la couverture de l'événement spécial d'ACR Daily TV ! David et Ava, avec vous jusqu'au bout !
+C'est un événement spécial, les amis ! Voyons qui va en faire sa journée !
+Bonjour et bienvenue pour un événement spécial ! L'un des temps forts du calendrier !
+
+## intro_ranked | colour | normal
+Merci, David. Les sessions classées, ce sont mes préférées. Une vraie pression, de vrais points.
+Ravie d'être là. En classé, c'est la régularité sur chaque spéciale qui fait gagner.
+Merci, David. Une voiture à la fois, donc on verra chaque spéciale en entier.
+Bonjour à tous. C'est en classé que le classement mondial bouge vraiment.
+Merci, David. Une session propre vaut mieux qu'une seule spéciale héroïque, à chaque fois.
+Ravie d'être là. J'ai regardé la liste des engagés, et le plateau est solide.
+Merci. Chaque spéciale compte dans une session classée. Pas de spéciale pour rien.
+Contente d'être là, David. Voyons qui gère le mieux la pression.
+Merci, David. La file d'attente rend ça équitable. Chacun a la spéciale pour lui tout seul.
+Bonjour à tous. C'est ici que les réputations se font.
+
+## intro_special | colour | normal
+Merci, David. Les événements spéciaux font toujours ressortir le meilleur des gens.
+Ravie d'être là. Un événement spécial, c'est l'occasion de voir un autre genre de héros.
+Merci, David. J'adore ça. Tout peut arriver.
+Bonjour à tous. Un événement spécial mérite un pilotage spécial.
+Merci. J'attendais celui-ci toute la semaine.
+Contente d'être là, David. Profitons-en.
+Merci, David. Les événements spéciaux ont leur propre ambiance.
+Bonjour à tous. Ça devrait être sympa à regarder.
+
+## studio_entry | lead | normal
+Jetons un œil à la liste des engagés de cette session.
+Voici ceux qui participent aujourd'hui.
+La liste des engagés. Quelques grands noms là-dedans.
+Passons en revue les pilotes de cette session.
+Voici le plateau de cette session.
+Qui roule aujourd'hui ? Voici la liste des engagés.
+Les pilotes alignés pour cette session.
+Regardons qui est dans la file aujourd'hui.
+Voici tous ceux qui s'attaquent à ces spéciales.
+La liste des engagés, classée par rang mondial.
+Faisons connaissance avec les pilotes de cette session.
+Voici le plateau, et il est solide.
+
+## colour_entry | colour | normal
+{COUNT} pilotes dans cette session, David.
+{COUNT} engagés sur la liste. Un bon plateau.
+{COUNT} pilotes au départ. Chacun d'eux veut ces points.
+Le haut de cette liste est très solide, David.
+Les favoris sur le papier sont en haut, mais le classé n'est jamais si simple.
+Je surveillerais les pilotes du milieu de la liste. Ils surprennent souvent.
+Il y a des noms très expérimentés là-dedans, David.
+Quelques premières participations dans cette session aussi. Ça fait plaisir.
+Sur le papier, c'est serré en haut. Sur la spéciale, on verra.
+Un plateau bien équilibré. Ça pourrait se jouer aux dixièmes.
+{COUNT} pilotes, une voiture à la fois. On verra chaque spéciale.
+Le classement mondial dit une chose. Le chrono pourrait en dire une autre.
+
+## studio_session | lead | normal
+Regardons le classement de la session.
+Voici où en est la session pour l'instant.
+Le classement après les spéciales disputées.
+Qui mène la session ? Voyons ça.
+Voici le classement général de la session.
+Le classement de la session, spéciale après spéciale.
+Vérifions les temps cumulés.
+Voici la vue d'ensemble de cette session.
+La session jusqu'ici. Jetons un œil.
+Voici où tout le monde se situe au général.
+
+## colour_session | colour | normal
+C'est serré en tête de la session, David.
+La régularité paie dans ce classement.
+Une seule spéciale propre peut tout changer dans ce tableau.
+Le leader a de la marge, mais il reste des spéciales.
+Quelques pilotes n'ont pas encore fini leurs spéciales. Ça va bouger.
+Voilà ce que ça rapporte de rester propre sur chaque spéciale.
+Déjà de gros écarts. Les spéciales font mal.
+Je pense que la prochaine spéciale va décider de beaucoup de choses.
+Ceux du haut n'ont encore commis aucune erreur.
+Chaque seconde compte sur une session entière, David.
+
+## ranked_stage | lead | high
+Et on passe à la spéciale numéro {STAGE} de la session !
+Bienvenue sur la spéciale numéro {STAGE} !
+En route pour la spéciale numéro {STAGE}, la session continue !
+Spéciale numéro {STAGE} maintenant, les amis !
+Nous voilà sur la spéciale numéro {STAGE} de la session !
+Spéciale numéro {STAGE}, une nouvelle route, la même pression !
+On passe à la spéciale numéro {STAGE} !
+C'est la spéciale numéro {STAGE}. Voyons qui est dessus !
+Ensuite, la spéciale numéro {STAGE} !
+Direction la spéciale numéro {STAGE}, là où ça se passe !
+
+## ranked_final_stage | lead | high
+Et on attaque la dernière spéciale de la session !
+La dernière spéciale de la session ! Tout se joue maintenant !
+Dernière spéciale, les amis ! La session va se décider ici !
+Nous y voilà, la dernière spéciale ! Tout est en jeu !
+La dernière spéciale ! Plus de deuxième chance !
+C'est la dernière spéciale de la session ! Accrochez-vous !
+L'heure de la dernière spéciale ! Qui va conclure ?
+La dernière spéciale de la session, et tout reste à jouer !
+
+## colour_ranked_stage | colour | normal
+Une autre spéciale, un autre défi, David.
+Cette spéciale réussit aux courageux, je crois.
+Les temps sur celle-ci pourraient être très différents.
+Personne ne l'a encore courue aujourd'hui. Une route neuve.
+Une bonne spéciale pour reprendre du temps, si on est derrière.
+C'est ici que la session peut basculer.
+Il va falloir retrouver le rythme sur cette route.
+Spéciale après spéciale, la session prend forme.
+Les pilotes fatigués font des erreurs dans les dernières spéciales.
+Celle-ci récompense une spéciale propre et patiente.
+
+## ranked_over | lead | high
+Et la session est terminée ! Quel événement !
+Tous les pilotes ont fini, et la session est bouclée !
+C'est fini, les amis ! La session est terminée !
+Et voilà qui conclut la session ! Quel spectacle !
+Tous les temps sont tombés ! La session est terminée !
+C'est la fin de la session ! Un pilotage fantastique de la part de tous !
+La dernière voiture est rentrée, et la session est complète !
+Et c'est dans la boîte pour cette session !
+Tout le monde a fini ! La session est terminée, et le classement va bouger !
+La session est finie ! Quelle journée de rallye !
+
+## colour_ranked_over | colour | normal
+Quelle session, David. La régularité en tête a été remarquable.
+Un super événement. Chaque spéciale a eu son histoire.
+C'était dur pour tout le monde. Bravo à tous.
+Le classement mondial va avoir une tête un peu différente après ça.
+Les spéciales propres ont fait la différence, comme souvent.
+Des moments brillants, d'autres douloureux. C'est ça, le classé.
+J'ai adoré. Une vraie pression, de la première voiture à la dernière.
+Un résultat mérité. Le plus rapide sur l'ensemble des spéciales.
+Chaque pilote qui a fini peut en être fier.
+C'est pour ça que les sessions classées sont si spéciales, David.
+
+## ranked_winner | lead | high
+Et notre vainqueur de la session est en tête du classement ! Félicitations !
+D'énormes félicitations au vainqueur de cette session !
+La session revient au pilote en tête de ce tableau ! Bien joué !
+Félicitations à notre vainqueur ! Quelle performance !
+Le plus rapide sur toutes les spéciales remporte la session ! Brillant !
+Et voilà notre vainqueur ! Fantastique !
+
+## ranked_thanks | lead | normal
+Merci de nous avoir suivis pour cette session, tout le monde.
+C'est tout pour cette session. Merci d'avoir regardé, les amis.
+Merci à chaque pilote qui a participé. On se retrouve à la prochaine session.
+Merci d'avoir regardé. La prochaine session classée n'est pas loin.
+C'était la session. David et Ava vous remercient de nous avoir suivis.
+Merci à tous. Quelle session !
+À la prochaine, les fans de rallye. Merci d'avoir regardé.
+C'est tout de notre part pour cette session. Prenez soin de vous.
+
+## studio_gap | lead | normal
+À {GAP}.
+{GAP} du meilleur temps.
+Juste {GAP} derrière.
+{GAP} de retard.
+Ça fait {GAP} de retard sur le leader.
+À {GAP} de la première place.
+Seulement {GAP} d'écart.
+À {GAP} de la tête.

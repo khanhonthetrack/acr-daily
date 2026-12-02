@@ -361,6 +361,768 @@ negyvenkilenc
 ## nc_n59 | colour | normal
 ötvenkilenc
 
+## nl_n60 | lead | normal
+hatvan
+
+## nc_n60 | colour | normal
+hatvan
+
+## nl_n61 | lead | normal
+hatvanegy
+
+## nc_n61 | colour | normal
+hatvanegy
+
+## nl_n62 | lead | normal
+hatvankettő
+
+## nc_n62 | colour | normal
+hatvankettő
+
+## nl_n63 | lead | normal
+hatvanhárom
+
+## nc_n63 | colour | normal
+hatvanhárom
+
+## nl_n64 | lead | normal
+hatvannégy
+
+## nc_n64 | colour | normal
+hatvannégy
+
+## nl_n65 | lead | normal
+hatvanöt
+
+## nc_n65 | colour | normal
+hatvanöt
+
+## nl_n66 | lead | normal
+hatvanhat
+
+## nc_n66 | colour | normal
+hatvanhat
+
+## nl_n67 | lead | normal
+hatvanhét
+
+## nc_n67 | colour | normal
+hatvanhét
+
+## nl_n68 | lead | normal
+hatvannyolc
+
+## nc_n68 | colour | normal
+hatvannyolc
+
+## nl_n69 | lead | normal
+hatvankilenc
+
+## nc_n69 | colour | normal
+hatvankilenc
+
+## nl_n70 | lead | normal
+hetven
+
+## nc_n70 | colour | normal
+hetven
+
+## nl_n71 | lead | normal
+hetvenegy
+
+## nc_n71 | colour | normal
+hetvenegy
+
+## nl_n72 | lead | normal
+hetvenkettő
+
+## nc_n72 | colour | normal
+hetvenkettő
+
+## nl_n73 | lead | normal
+hetvenhárom
+
+## nc_n73 | colour | normal
+hetvenhárom
+
+## nl_n74 | lead | normal
+hetvennégy
+
+## nc_n74 | colour | normal
+hetvennégy
+
+## nl_n75 | lead | normal
+hetvenöt
+
+## nc_n75 | colour | normal
+hetvenöt
+
+## nl_n76 | lead | normal
+hetvenhat
+
+## nc_n76 | colour | normal
+hetvenhat
+
+## nl_n77 | lead | normal
+hetvenhét
+
+## nc_n77 | colour | normal
+hetvenhét
+
+## nl_n78 | lead | normal
+hetvennyolc
+
+## nc_n78 | colour | normal
+hetvennyolc
+
+## nl_n79 | lead | normal
+hetvenkilenc
+
+## nc_n79 | colour | normal
+hetvenkilenc
+
+## nl_n80 | lead | normal
+nyolcvan
+
+## nc_n80 | colour | normal
+nyolcvan
+
+## nl_n81 | lead | normal
+nyolcvanegy
+
+## nc_n81 | colour | normal
+nyolcvanegy
+
+## nl_n82 | lead | normal
+nyolcvankettő
+
+## nc_n82 | colour | normal
+nyolcvankettő
+
+## nl_n83 | lead | normal
+nyolcvanhárom
+
+## nc_n83 | colour | normal
+nyolcvanhárom
+
+## nl_n84 | lead | normal
+nyolcvannégy
+
+## nc_n84 | colour | normal
+nyolcvannégy
+
+## nl_n85 | lead | normal
+nyolcvanöt
+
+## nc_n85 | colour | normal
+nyolcvanöt
+
+## nl_n86 | lead | normal
+nyolcvanhat
+
+## nc_n86 | colour | normal
+nyolcvanhat
+
+## nl_n87 | lead | normal
+nyolcvanhét
+
+## nc_n87 | colour | normal
+nyolcvanhét
+
+## nl_n88 | lead | normal
+nyolcvannyolc
+
+## nc_n88 | colour | normal
+nyolcvannyolc
+
+## nl_n89 | lead | normal
+nyolcvankilenc
+
+## nc_n89 | colour | normal
+nyolcvankilenc
+
+## nl_n90 | lead | normal
+kilencven
+
+## nc_n90 | colour | normal
+kilencven
+
+## nl_n91 | lead | normal
+kilencvenegy
+
+## nc_n91 | colour | normal
+kilencvenegy
+
+## nl_n92 | lead | normal
+kilencvenkettő
+
+## nc_n92 | colour | normal
+kilencvenkettő
+
+## nl_n93 | lead | normal
+kilencvenhárom
+
+## nc_n93 | colour | normal
+kilencvenhárom
+
+## nl_n94 | lead | normal
+kilencvennégy
+
+## nc_n94 | colour | normal
+kilencvennégy
+
+## nl_n95 | lead | normal
+kilencvenöt
+
+## nc_n95 | colour | normal
+kilencvenöt
+
+## nl_n96 | lead | normal
+kilencvenhat
+
+## nc_n96 | colour | normal
+kilencvenhat
+
+## nl_n97 | lead | normal
+kilencvenhét
+
+## nc_n97 | colour | normal
+kilencvenhét
+
+## nl_n98 | lead | normal
+kilencvennyolc
+
+## nc_n98 | colour | normal
+kilencvennyolc
+
+## nl_n99 | lead | normal
+kilencvenkilenc
+
+## nc_n99 | colour | normal
+kilencvenkilenc
+
+## nl_hn1 | lead | normal
+száz
+
+## nc_hn1 | colour | normal
+száz
+
+## nl_hn2 | lead | normal
+kétszáz
+
+## nc_hn2 | colour | normal
+kétszáz
+
+## nl_hn3 | lead | normal
+háromszáz
+
+## nc_hn3 | colour | normal
+háromszáz
+
+## nl_hn4 | lead | normal
+négyszáz
+
+## nc_hn4 | colour | normal
+négyszáz
+
+## nl_hn5 | lead | normal
+ötszáz
+
+## nc_hn5 | colour | normal
+ötszáz
+
+## nl_hn6 | lead | normal
+hatszáz
+
+## nc_hn6 | colour | normal
+hatszáz
+
+## nl_hn7 | lead | normal
+hétszáz
+
+## nc_hn7 | colour | normal
+hétszáz
+
+## nl_hn8 | lead | normal
+nyolcszáz
+
+## nc_hn8 | colour | normal
+nyolcszáz
+
+## nl_hn9 | lead | normal
+kilencszáz
+
+## nc_hn9 | colour | normal
+kilencszáz
+
+## nl_hx1 | lead | normal
+száz
+
+## nc_hx1 | colour | normal
+száz
+
+## nl_hx2 | lead | normal
+kétszáz
+
+## nc_hx2 | colour | normal
+kétszáz
+
+## nl_hx3 | lead | normal
+háromszáz
+
+## nc_hx3 | colour | normal
+háromszáz
+
+## nl_hx4 | lead | normal
+négyszáz
+
+## nc_hx4 | colour | normal
+négyszáz
+
+## nl_hx5 | lead | normal
+ötszáz
+
+## nc_hx5 | colour | normal
+ötszáz
+
+## nl_hx6 | lead | normal
+hatszáz
+
+## nc_hx6 | colour | normal
+hatszáz
+
+## nl_hx7 | lead | normal
+hétszáz
+
+## nc_hx7 | colour | normal
+hétszáz
+
+## nl_hx8 | lead | normal
+nyolcszáz
+
+## nc_hx8 | colour | normal
+nyolcszáz
+
+## nl_hx9 | lead | normal
+kilencszáz
+
+## nc_hx9 | colour | normal
+kilencszáz
+
+## nl_th1 | lead | normal
+ezer
+
+## nc_th1 | colour | normal
+ezer
+
+## nl_th2 | lead | normal
+kétezer
+
+## nc_th2 | colour | normal
+kétezer
+
+## nl_th3 | lead | normal
+háromezer
+
+## nc_th3 | colour | normal
+háromezer
+
+## nl_th4 | lead | normal
+négyezer
+
+## nc_th4 | colour | normal
+négyezer
+
+## nl_th5 | lead | normal
+ötezer
+
+## nc_th5 | colour | normal
+ötezer
+
+## nl_th6 | lead | normal
+hatezer
+
+## nc_th6 | colour | normal
+hatezer
+
+## nl_th7 | lead | normal
+hétezer
+
+## nc_th7 | colour | normal
+hétezer
+
+## nl_th8 | lead | normal
+nyolcezer
+
+## nc_th8 | colour | normal
+nyolcezer
+
+## nl_th9 | lead | normal
+kilencezer
+
+## nc_th9 | colour | normal
+kilencezer
+
+## nl_co_al | lead | normal
+Albánia
+
+## nc_co_al | colour | normal
+Albánia
+
+## nl_co_ar | lead | normal
+Argentína
+
+## nc_co_ar | colour | normal
+Argentína
+
+## nl_co_at | lead | normal
+Ausztria
+
+## nc_co_at | colour | normal
+Ausztria
+
+## nl_co_au | lead | normal
+Ausztrália
+
+## nc_co_au | colour | normal
+Ausztrália
+
+## nl_co_be | lead | normal
+Belgium
+
+## nc_co_be | colour | normal
+Belgium
+
+## nl_co_bg | lead | normal
+Bulgária
+
+## nc_co_bg | colour | normal
+Bulgária
+
+## nl_co_br | lead | normal
+Brazília
+
+## nc_co_br | colour | normal
+Brazília
+
+## nl_co_ca | lead | normal
+Kanada
+
+## nc_co_ca | colour | normal
+Kanada
+
+## nl_co_ch | lead | normal
+Svájc
+
+## nc_co_ch | colour | normal
+Svájc
+
+## nl_co_cl | lead | normal
+Chile
+
+## nc_co_cl | colour | normal
+Chile
+
+## nl_co_cn | lead | normal
+Kína
+
+## nc_co_cn | colour | normal
+Kína
+
+## nl_co_cy | lead | normal
+Ciprus
+
+## nc_co_cy | colour | normal
+Ciprus
+
+## nl_co_cz | lead | normal
+Csehország
+
+## nc_co_cz | colour | normal
+Csehország
+
+## nl_co_de | lead | normal
+Németország
+
+## nc_co_de | colour | normal
+Németország
+
+## nl_co_dk | lead | normal
+Dánia
+
+## nc_co_dk | colour | normal
+Dánia
+
+## nl_co_ee | lead | normal
+Észtország
+
+## nc_co_ee | colour | normal
+Észtország
+
+## nl_co_es | lead | normal
+Spanyolország
+
+## nc_co_es | colour | normal
+Spanyolország
+
+## nl_co_fi | lead | normal
+Finnország
+
+## nc_co_fi | colour | normal
+Finnország
+
+## nl_co_fr | lead | normal
+Franciaország
+
+## nc_co_fr | colour | normal
+Franciaország
+
+## nl_co_gb | lead | normal
+Nagy-Britannia
+
+## nc_co_gb | colour | normal
+Nagy-Britannia
+
+## nl_co_gb_eng | lead | normal
+Anglia
+
+## nc_co_gb_eng | colour | normal
+Anglia
+
+## nl_co_gb_nir | lead | normal
+Észak-Írország
+
+## nc_co_gb_nir | colour | normal
+Észak-Írország
+
+## nl_co_gb_sct | lead | normal
+Skócia
+
+## nc_co_gb_sct | colour | normal
+Skócia
+
+## nl_co_gb_wls | lead | normal
+Wales
+
+## nc_co_gb_wls | colour | normal
+Wales
+
+## nl_co_ge | lead | normal
+Grúzia
+
+## nc_co_ge | colour | normal
+Grúzia
+
+## nl_co_gr | lead | normal
+Görögország
+
+## nc_co_gr | colour | normal
+Görögország
+
+## nl_co_hr | lead | normal
+Horvátország
+
+## nc_co_hr | colour | normal
+Horvátország
+
+## nl_co_hu | lead | normal
+Magyarország
+
+## nc_co_hu | colour | normal
+Magyarország
+
+## nl_co_ie | lead | normal
+Írország
+
+## nc_co_ie | colour | normal
+Írország
+
+## nl_co_in | lead | normal
+India
+
+## nc_co_in | colour | normal
+India
+
+## nl_co_ir | lead | normal
+Irán
+
+## nc_co_ir | colour | normal
+Irán
+
+## nl_co_it | lead | normal
+Olaszország
+
+## nc_co_it | colour | normal
+Olaszország
+
+## nl_co_jm | lead | normal
+Jamaica
+
+## nc_co_jm | colour | normal
+Jamaica
+
+## nl_co_jp | lead | normal
+Japán
+
+## nc_co_jp | colour | normal
+Japán
+
+## nl_co_kr | lead | normal
+Dél-Korea
+
+## nc_co_kr | colour | normal
+Dél-Korea
+
+## nl_co_li | lead | normal
+Liechtenstein
+
+## nc_co_li | colour | normal
+Liechtenstein
+
+## nl_co_lr | lead | normal
+Libéria
+
+## nc_co_lr | colour | normal
+Libéria
+
+## nl_co_lt | lead | normal
+Litvánia
+
+## nc_co_lt | colour | normal
+Litvánia
+
+## nl_co_lv | lead | normal
+Lettország
+
+## nc_co_lv | colour | normal
+Lettország
+
+## nl_co_mg | lead | normal
+Madagaszkár
+
+## nc_co_mg | colour | normal
+Madagaszkár
+
+## nl_co_mx | lead | normal
+Mexikó
+
+## nc_co_mx | colour | normal
+Mexikó
+
+## nl_co_my | lead | normal
+Malajzia
+
+## nc_co_my | colour | normal
+Malajzia
+
+## nl_co_nl | lead | normal
+Hollandia
+
+## nc_co_nl | colour | normal
+Hollandia
+
+## nl_co_no | lead | normal
+Norvégia
+
+## nc_co_no | colour | normal
+Norvégia
+
+## nl_co_nz | lead | normal
+Új-Zéland
+
+## nc_co_nz | colour | normal
+Új-Zéland
+
+## nl_co_pk | lead | normal
+Pakisztán
+
+## nc_co_pk | colour | normal
+Pakisztán
+
+## nl_co_pl | lead | normal
+Lengyelország
+
+## nc_co_pl | colour | normal
+Lengyelország
+
+## nl_co_pt | lead | normal
+Portugália
+
+## nc_co_pt | colour | normal
+Portugália
+
+## nl_co_ro | lead | normal
+Románia
+
+## nc_co_ro | colour | normal
+Románia
+
+## nl_co_rs | lead | normal
+Szerbia
+
+## nc_co_rs | colour | normal
+Szerbia
+
+## nl_co_ru | lead | normal
+Oroszország
+
+## nc_co_ru | colour | normal
+Oroszország
+
+## nl_co_se | lead | normal
+Svédország
+
+## nc_co_se | colour | normal
+Svédország
+
+## nl_co_sg | lead | normal
+Szingapúr
+
+## nc_co_sg | colour | normal
+Szingapúr
+
+## nl_co_si | lead | normal
+Szlovénia
+
+## nc_co_si | colour | normal
+Szlovénia
+
+## nl_co_sk | lead | normal
+Szlovákia
+
+## nc_co_sk | colour | normal
+Szlovákia
+
+## nl_co_th | lead | normal
+Thaiföld
+
+## nc_co_th | colour | normal
+Thaiföld
+
+## nl_co_tr | lead | normal
+Törökország
+
+## nc_co_tr | colour | normal
+Törökország
+
+## nl_co_ua | lead | normal
+Ukrajna
+
+## nc_co_ua | colour | normal
+Ukrajna
+
+## nl_co_us | lead | normal
+az Egyesült Államok
+
+## nc_co_us | colour | normal
+az Egyesült Államok
+
+## nl_co_za | lead | normal
+Dél-Afrika
+
+## nc_co_za | colour | normal
+Dél-Afrika
+
 ## nl_m1 | lead | normal
 egy perc
 

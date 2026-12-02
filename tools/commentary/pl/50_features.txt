@@ -1,0 +1,441 @@
+# To, co angielski dostał w grze od 1 grudnia 2026 (TV, ranked, radio zespołu, studio, dane kierowców), po polsku
+# (użytkownik, 2 gru 2026: "ta sama jakość co angielski"). Te same grupy co w angielskim.
+# Liczby i kraje ({GAP}, {RANK}, {COUNTRY}...) to osobne klipy (numbers.py): liczba po dwukropku, kraj w mianowniku.
+
+## gap_leader | lead | normal
+W tej chwili {GAP} straty do lidera.
+{GAP} straty do lidera na ten moment.
+To {GAP} straty do prowadzącego.
+Strata do lidera: {GAP}.
+{GAP} oddane liderowi.
+{GAP} straty do najlepszego czasu, na razie.
+Na ten moment {GAP} straty do czołówki.
+{GAP} straty do najlepszego czasu do tej pory.
+Lider jedzie szybciej o {GAP}.
+{GAP} straty, ale walka trwa.
+Strata do lidera wynosi {GAP}.
+{GAP} straty do lidera w tym momencie.
+To {GAP} straty. Zobaczymy, czy da się to odrobić.
+{GAP} za liderem, wciąż w grze.
+{GAP} do najlepszego czasu.
+Obecnie {GAP} straty do lidera.
+
+## gap_leader_up | lead | high
+{GAP} przewagi nad liderem!
+{GAP} lepiej niż lider w tej chwili!
+To {GAP} szybciej niż lider!
+{GAP} lepiej niż czas odniesienia!
+{GAP} przed najlepszym czasem, na razie!
+Jazda z przewagą {GAP} nad liderem!
+{GAP} przed liderem!
+{GAP} lepiej! Nowy lider na trasie!
+{GAP} przed najlepszym czasem!
+Obecnie {GAP} przed liderem!
+
+## colour_gap_leader | colour | normal
+{GAP} straty do lidera, Marku.
+{GAP} do czołówki. To jest do odrobienia.
+{GAP} straty. Potrzebna będzie czysta druga połowa.
+{GAP} do najlepszego czasu. To jeszcze nie koniec.
+Strata wynosi {GAP}.
+{GAP} do lidera. Na tyle blisko, żeby marzyć.
+{GAP} straty. Trzeba będzie mocniej docisnąć.
+{GAP} do lidera. Wszystko się jeszcze może odwrócić.
+{GAP} do najlepszego czasu. Przyzwoicie.
+{GAP} straty. Myślę, że jest tam jeszcze trochę prędkości.
+
+## resume_lead | lead | normal
+W każdym razie, Zosiu, na czym skończyliśmy?
+Przepraszam, Zosiu, co mówiłaś?
+Dobra, wracamy do naszej rozmowy. Mów dalej, Zosiu.
+No dobra, na czym stanąłem?
+W każdym razie, jak mówiłem.
+Na czym skończyliśmy? A, tak.
+Przepraszam, Zosiu. Kontynuuj.
+Dobra, fałszywy alarm. Na czym skończyliśmy?
+W każdym razie, wracamy do rzeczy ważnych.
+Dobra, przepraszam, mów dalej.
+No więc, jak mówiłem, Zosiu.
+Wracamy. Na czym skończyliśmy, Zosiu?
+Dobra, to załatwione. Na czym skończyliśmy?
+W każdym razie. Zosiu, coś mi opowiadałaś.
+Wróćmy do tego.
+Przepraszam, do czego zmierzałem?
+
+## resume_colour | colour | normal
+W każdym razie, jak mówiłam.
+No dobrze, na czym stanęłam? A, tak.
+Jak mówiłam, Marku.
+Wróćmy do naszej pogawędki.
+Na czym skończyliśmy? A, tak.
+Dobrze. Wracamy.
+W każdym razie, Marku, zanim to wszystko się stało.
+To na czym stanęłam?
+Dobrze, jak mówiłam.
+Dobrze, zanim nam tak brutalnie przerwano.
+W każdym razie, mówiłam.
+Wracajmy do tego, Marku.
+Gdzie skończyliśmy? A, racja.
+Jak właśnie miałam powiedzieć.
+Dobrze. Wracamy tam, gdzie skończyliśmy.
+Dobrze, na czym skończyliśmy, Marku?
+
+## resume_reporter | reporter | normal
+W każdym razie, na czym stanęłam? A, tak!
+Wracamy do mnie! Jak mówiłam!
+Dobra, z powrotem na odcinku! Na czym skończyliśmy?
+No więc, jak mówiłam, tutaj na dole!
+Przepraszam, kibice hałasowali! Na czym stanęłam?
+Dobra, wracam z odcinka!
+W każdym razie! Jak mówiłam!
+No to wracamy na pobocze!
+
+## fact_rank | lead | normal
+Numer {RANK} na świecie.
+Numer {RANK} w światowym rankingu.
+Ranking światowy: numer {RANK}, proszę państwa.
+To numer {RANK} na świecie.
+Numer {RANK} na świecie w ACR Daily.
+Przyjeżdża tu jako numer {RANK} na świecie.
+Obecnie numer {RANK} w światowym rankingu.
+Kierowca z numerem {RANK} na świecie.
+Numer {RANK} na świecie, teraz na odcinku.
+Miejsce w rankingu światowym: {RANK}.
+
+## fact_top | lead | high
+Jeden z dziesięciu najlepszych kierowców na świecie, proszę państwa!
+Kierowca z pierwszej dziesiątki światowego rankingu!
+To jeden z najlepszych na świecie!
+Prawdziwa ciężka artyleria, światowa dziesiątka!
+Pierwsza dziesiątka świata. To będzie szybko!
+Światowa elita, właśnie tutaj!
+Światowa klasa, pierwsza dziesiątka rankingu!
+Kierowca z pierwszej dziesiątki świata. Patrzcie uważnie!
+
+## colour_fact_rank | colour | normal
+Numer {RANK} na świecie, Marku. Wie, co robi.
+Numer {RANK} w światowym rankingu. Bardzo przyzwoicie.
+Numer {RANK} na świecie. Zobaczymy, czy tak pojedzie.
+Numer {RANK} na świecie, Marku. To dużo dobrych przejazdów za plecami.
+Numer {RANK} na świecie. Spodziewam się czystego przejazdu.
+Numer {RANK} w rankingu, i pewnie jeszcze w górę.
+Numer {RANK} na świecie, Marku. Ciekawie będzie to oglądać.
+Miejsce w rankingu: {RANK}. Solidnie.
+
+## fact_country | lead | normal
+Kraj: {COUNTRY}!
+Barwy narodowe! Kraj: {COUNTRY}.
+Reprezentowany dziś kraj: {COUNTRY}.
+Nasz kierowca, kraj: {COUNTRY}.
+Duma narodowa na odcinku! Kraj: {COUNTRY}.
+Flaga w górę! {COUNTRY} trzyma kciuki.
+Pozdrawiamy wszystkich widzów! {COUNTRY} kibicuje!
+Ten kierowca reprezentuje kraj: {COUNTRY}.
+Kraj: {COUNTRY}, i wygląda to szybko.
+Wielkie brawa! {COUNTRY} kibicuje!
+
+## colour_fact_country | colour | normal
+Kraj: {COUNTRY}, Marku.
+Kierowca, którego kraj to {COUNTRY}. Pięknie.
+{COUNTRY} na pewno ogląda. Kibice w domu przed ekranami.
+{COUNTRY} ma szybkich kierowców w rankingu.
+Barwy narodowe, Marku: {COUNTRY}.
+Ktoś właśnie kibicuje. {COUNTRY} trzyma kciuki.
+
+## fact_rating | lead | normal
+Rating kierowcy: {RATING}.
+Rating przed tym przejazdem: {RATING}.
+Rating: {RATING}, proszę państwa.
+Jego rating: {RATING}.
+To rating na poziomie: {RATING}.
+Rating: {RATING}. Zobaczymy, czy na niego zasłuży.
+
+## fact_races | lead | normal
+Liczba startów: {RACES}.
+Starty w ACR Daily: {RACES}.
+Doświadczenie, liczba startów: {RACES}.
+Starty do tej pory: {RACES}, i to nie koniec.
+Weteran! Liczba startów: {RACES}.
+Ma już za sobą tyle startów: {RACES}.
+
+## colour_fact_races | colour | normal
+Liczba startów: {RACES}, Marku. To jest doświadczenie.
+Startów: {RACES}. Zna te daily jak własną kieszeń.
+Startów w historii: {RACES}. Widać to po liniach jazdy.
+Startów: {RACES}. To mnóstwo przyswojonych odcinków.
+Po tylu startach, a jest ich {RACES}, nic nie powinno zaskoczyć.
+Startów: {RACES}, Marku. Stały bywalec.
+
+## battle_ahead | lead | high
+{GAP} przewagi nad innym autem na odcinku w tej chwili!
+{GAP} przed innym kierowcą na trasie! Co za walka!
+Na odcinku jest inne auto, a tu jest {GAP} przewagi!
+Walka z czasem, a przewaga to {GAP}!
+{GAP} przed rywalem na trasie!
+Dwa auta na odcinku, a to jest {GAP} z przodu!
+Jest ciasno! {GAP} z przodu na zegarze!
+{GAP} z przodu w walce z czasem!
+Inne auto na trasie, {GAP} z tyłu na zegarze!
+Prowadzi w tym pojedynku o {GAP}!
+
+## battle_behind | lead | high
+{GAP} za innym autem na odcinku! Jest walka!
+{GAP} straty do rywala na trasie!
+Inne auto na trasie jest szybsze o {GAP}!
+Walka z czasem, a strata to {GAP}!
+Dwa auta na odcinku, a to jest {GAP} z tyłu!
+Pościg trwa! {GAP} z tyłu na zegarze!
+{GAP} za innym kierowcą! Czy uda się dogonić?
+Jest ciasno! {GAP} straty w pojedynku z czasem!
+Rywal na trasie ma {GAP} przewagi!
+{GAP} z tyłu w tym pojedynku!
+
+## colour_battle | colour | normal
+Dwoje naraz na odcinku, Marku. To właśnie uwielbiam.
+Walka z czasem. Żadne z nich nie wie, jak blisko jest drugie.
+Nie widzą się, ale zegar widzi oboje.
+To pojedynek bez ani jednego wyprzedzania.
+Uwielbiam to. Dwa przejazdy, jedna walka, a nikt na tym samym kawałku drogi.
+Kto będzie odważniejszy w ostatnim sektorze, ten to weźmie.
+Wyobraź sobie, że by wiedzieli. Oboje znaleźliby jeszcze dziesiątą.
+To się rozstrzygnie na ostatnim kilometrze.
+Prawdziwa walka ze stoperem, Marku.
+Dwoje kierowców, ten sam odcinek, o uderzenie serca od siebie.
+
+## radio_intro | reporter | high
+I mamy radio zespołu! Posłuchajcie!
+Zostawili nam wiadomość! Oto ona, prosto z auta!
+Posłuchajmy! Radio zespołu, już teraz!
+Mam tu ich wiadomość radiową! Posłuchajcie tego!
+Prosto z kokpitu! Oto wiadomość!
+Przysłali nam wiadomość głosową! Posłuchajcie!
+Radio zespołu, na żywo z odcinka! Lecimy!
+Oto co powiedzieli przez radio!
+Posłuchaj tego, Marku! Wiadomość radiowa!
+Puszczamy wiadomość! Radio zespołu!
+Uwielbiam ten moment! Oto radio zespołu!
+Nagrali coś dla nas! Oto jest!
+
+## radio_self | reporter | high
+Hej, chyba nas oglądasz! Oto wiadomość, którą właśnie nam wysłałeś!
+Patrzcie, kto się dołączył! Oto twoje radio z wcześniej!
+Witaj w programie! Mamy tu twoją wiadomość! Posłuchaj!
+Jesteś w telewizji! Oto, co nam powiedziałeś po przejeździe!
+Hej, to ty w radiu! Posłuchaj tego!
+Zachowałam twoją wiadomość! Oto ona, radio zespołu!
+Patrzcie, kto tu jest! Puszczamy twoją wiadomość!
+Twój moment! Twoje radio zespołu, na żywo w ACR Daily TV!
+
+## radio_react | lead | normal
+Ha! Uwielbiam!
+Dzięki za wiadomość!
+Prosto z serca!
+Świetnie usłyszeć samych kierowców!
+To jest właściwy duch!
+Uwielbiam słyszeć głosy kierowców!
+Świetnie. Dzięki!
+O to właśnie w tym wszystkim chodzi!
+Słychać w tym adrenalinę!
+Dzięki za przesłanie!
+Co za wiadomość!
+Przysyłajcie dalej, proszę państwa!
+
+## radio_react | colour | normal
+Pięknie się tego słucha. Naprawdę.
+Dziękuję! Świetna wiadomość.
+Uwielbiam to słyszeć ich własnymi słowami.
+Słychać, że mieli frajdę.
+To właśnie czyni ten program wyjątkowym, Marku.
+Szczerze i prosto z auta. Uwielbiam.
+Dzięki, że znaleźliście czas, żeby to wysłać.
+Najlepsza część programu: głosy samych kierowców.
+
+## welcome_ranked | lead | high
+Witamy w ACR Daily TV, czas na ranked! Jestem Marek, jest ze mną Zosia, sesja trwa!
+Dzień dobry i witamy na sesji ranked w ACR Daily TV! Punkty ratingu do zdobycia, proszę państwa!
+Witamy wszystkich! To ranked, jedno auto naraz, każdy odcinek się liczy!
+To sesja ranked, i jesteśmy na żywo! Jestem Marek, z Zosią, zobaczmy, kto pójdzie w górę rankingu!
+Witamy w ranked w ACR Daily TV! Kolejka gotowa, odcinki też!
+Witajcie, fani rajdów! Trwa sesja ranked, a my śledzimy każde auto!
+Witamy! To ranked, na żywo, a ranking światowy zaraz się poruszy!
+Dobrze was widzieć na sesji ranked! Marek i Zosia, przy każdym odcinku!
+Witamy w programie ranked! Jeden kierowca naraz na odcinku, nie ma się gdzie schować!
+Dzień dobry i witamy! Czas na sesję ranked, a czyjś rating dziś pójdzie w górę!
+To ranked w ACR Daily TV! Rozgośćcie się, sesja ma jeszcze kilka odcinków!
+Witamy wszystkich na sesji ranked! Jestem Marek, to jest Zosia, jedziemy!
+Ranked na żywo! Witamy w ACR Daily TV, gdzie każda sekunda to punkty ratingu!
+Witamy na sesji! Cały rajd ranked, a my jesteśmy z wami do końca!
+Witajcie! Czas na ranked, a kierowcy ustawiają się jeden po drugim!
+Witamy w ACR Daily TV! To sesja ranked, a stawka jest prawdziwa!
+
+## welcome_special | lead | high
+Witamy na wydarzeniu specjalnym w ACR Daily TV! To jest trochę inne, proszę państwa!
+Dzień dobry i witamy! Dziś wydarzenie specjalne, i za nic byśmy go nie przegapili!
+Witamy wszystkich na bardzo specjalnym wydarzeniu! Jestem Marek, jest Zosia, jedziemy!
+Wydarzenie specjalne w ACR Daily TV! Coś innego, coś zabawnego!
+Witamy na wydarzeniu specjalnym! Rozgośćcie się, będzie dobrze!
+Witajcie, fani rajdów! Wydarzenie specjalne, na żywo, a my śledzimy każde auto!
+Witamy! Czas na wydarzenie specjalne, a odcinki czekają!
+Witamy na relacji z wydarzenia specjalnego ACR Daily TV! Marek i Zosia, do samego końca!
+To wydarzenie specjalne, proszę państwa! Zobaczmy, kto uczyni z niego swój dzień!
+Dzień dobry i witamy na wydarzeniu specjalnym! Jeden z najważniejszych punktów kalendarza!
+
+## intro_ranked | colour | normal
+Dzięki, Marku. Sesje ranked to moje ulubione. Prawdziwa presja, prawdziwe punkty.
+Miło tu być. W ranked wygrywa regularność na każdym odcinku.
+Dzięki, Marku. Jedno auto naraz, więc zobaczymy każdy przejazd w całości.
+Dzień dobry wszystkim. To w ranked naprawdę porusza się ranking światowy.
+Dzięki, Marku. Czysta sesja zawsze wygrywa z jednym bohaterskim odcinkiem.
+Miło tu być. Przejrzałam listę zgłoszeń, stawka jest mocna.
+Dzięki. W sesji ranked liczy się każdy odcinek. Nie ma przejazdów na odczepnego.
+Cieszę się, że tu jestem, Marku. Zobaczmy, kto najlepiej zniesie presję.
+Dzięki, Marku. Kolejka sprawia, że jest uczciwie. Każdy ma odcinek dla siebie.
+Dzień dobry wszystkim. Tu buduje się reputację.
+
+## intro_special | colour | normal
+Dzięki, Marku. Wydarzenia specjalne zawsze wydobywają z ludzi to, co najlepsze.
+Miło tu być. Wydarzenie specjalne to szansa dla innego rodzaju bohatera.
+Dzięki, Marku. Uwielbiam je. Wszystko może się zdarzyć.
+Dzień dobry wszystkim. Specjalne wydarzenie zasługuje na specjalną jazdę.
+Dzięki. Czekałam na to cały tydzień.
+Cieszę się, że tu jestem, Marku. Cieszmy się tym.
+Dzięki, Marku. Wydarzenia specjalne mają swoją atmosferę.
+Dzień dobry wszystkim. To będzie fajnie oglądać.
+
+## studio_entry | lead | normal
+Spójrzmy na listę zgłoszeń tej sesji.
+Oto, kto dziś startuje.
+Lista zgłoszeń. Kilka wielkich nazwisk.
+Przejdźmy przez kierowców tej sesji.
+Oto stawka tej sesji.
+Kto dziś jedzie? Oto lista zgłoszeń.
+Kierowcy ustawieni do tej sesji.
+Zobaczmy, kto dziś jest w kolejce.
+Oto wszyscy, którzy zmierzą się z tymi odcinkami.
+Lista zgłoszeń, według rankingu światowego.
+Poznajmy kierowców tej sesji.
+Oto stawka, i to mocna.
+
+## colour_entry | colour | normal
+Kierowców w tej sesji: {COUNT}, Marku.
+Na liście zgłoszeń: {COUNT}. Dobra stawka.
+Startujących: {COUNT}. Każdy chce tych punktów.
+Czołówka tej listy jest bardzo mocna, Marku.
+Faworyci na papierze są na górze, ale ranked nigdy nie jest taki prosty.
+Obserwowałabym kierowców ze środka listy. Często zaskakują.
+Kilka bardzo doświadczonych nazwisk, Marku.
+W tej sesji też kilku debiutantów. Miło to widzieć.
+Na papierze jest ciasno na górze. Na odcinku zobaczymy.
+Bardzo wyrównana stawka. Może rozstrzygnąć się o dziesiąte części.
+Startujących: {COUNT}, jedno auto naraz. Zobaczymy każdy przejazd.
+Ranking światowy mówi jedno. Stoper może powiedzieć coś innego.
+
+## studio_session | lead | normal
+Spójrzmy na klasyfikację sesji.
+Tak wygląda sesja do tej pory.
+Klasyfikacja po dotychczasowych odcinkach.
+Kto prowadzi w sesji? Zobaczmy.
+Oto klasyfikacja generalna sesji.
+Klasyfikacja sesji, odcinek po odcinku.
+Sprawdźmy łączne czasy.
+Oto pełny obraz tej sesji.
+Sesja do tej pory. Rzućmy okiem.
+Tak wszyscy wyglądają w generalce.
+
+## colour_session | colour | normal
+Na czele sesji jest ciasno, Marku.
+Regularność się opłaca w tej klasyfikacji.
+Jeden czysty odcinek może zmienić wszystko w tej tabeli.
+Lider ma zapas, ale zostały jeszcze odcinki.
+Kilku kierowców jeszcze nie skończyło swoich odcinków. To się zmieni.
+Tak to wygląda, gdy jedzie się czysto na każdym odcinku.
+Już są duże różnice. Odcinki dają w kość.
+Myślę, że następny odcinek wiele rozstrzygnie.
+Ci na górze nie popełnili jeszcze żadnego błędu.
+W całej sesji liczy się każda sekunda, Marku.
+
+## ranked_stage | lead | high
+I przechodzimy do odcinka numer {STAGE} tej sesji!
+Witamy na odcinku numer {STAGE}!
+Jedziemy na odcinek numer {STAGE}, sesja trwa!
+Teraz odcinek numer {STAGE}, proszę państwa!
+Oto jesteśmy, odcinek numer {STAGE} tej sesji!
+Odcinek numer {STAGE}, nowa droga, ta sama presja!
+Przechodzimy do odcinka numer {STAGE}!
+To odcinek numer {STAGE}. Zobaczmy, kto na nim jest!
+Następny: odcinek numer {STAGE}!
+Przenosimy się na odcinek numer {STAGE}, tam gdzie akcja!
+
+## ranked_final_stage | lead | high
+I jesteśmy na ostatnim odcinku sesji!
+Ostatni odcinek sesji! Teraz wszystko się rozstrzygnie!
+Ostatni odcinek, proszę państwa! Tu zdecyduje się sesja!
+Oto on, ostatni odcinek! Wszystko na szali!
+Ostatni odcinek! Nie ma już drugiej szansy!
+To ostatni odcinek sesji! Trzymajcie się mocno!
+Czas na ostatni odcinek! Kto to zamknie?
+Ostatni odcinek sesji, i wszystko jest otwarte!
+
+## colour_ranked_stage | colour | normal
+Inny odcinek, inne wyzwanie, Marku.
+Ten odcinek sprzyja odważnym, tak myślę.
+Czasy tutaj mogą być zupełnie inne.
+Nikt go jeszcze dziś nie jechał. Świeża droga.
+Dobry odcinek, żeby odrobić straty, jeśli jest się z tyłu.
+Tu sesja może się odwrócić.
+Trzeba będzie złapać nowy rytm na tej drodze.
+Odcinek po odcinku sesja nabiera kształtu.
+Zmęczeni kierowcy popełniają błędy na późniejszych odcinkach.
+Ten nagradza czysty, cierpliwy przejazd.
+
+## ranked_over | lead | high
+I sesja zakończona! Co za wydarzenie!
+Wszyscy kierowcy na mecie, sesja dobiegła końca!
+To koniec, proszę państwa! Sesja zakończona!
+I na tym kończymy sesję! Co za widowisko!
+Wszystkie czasy są! Sesja zakończona!
+To koniec sesji! Fantastyczna jazda wszystkich!
+Ostatnie auto na mecie, sesja kompletna!
+I to wszystko w tej sesji!
+Wszyscy skończyli! Sesja zakończona, a ranking się poruszy!
+Sesja skończona! Co za rajdowy dzień!
+
+## colour_ranked_over | colour | normal
+Co za sesja, Marku. Regularność na czele była niesamowita.
+Świetne wydarzenie. Każdy odcinek miał swoją historię.
+To była ciężka praca dla wszystkich. Brawo dla każdego.
+Ranking światowy będzie po tym wyglądał trochę inaczej.
+Czyste przejazdy wygrały dzień, jak zwykle.
+Piękne chwile, bolesne chwile. To jest ranked.
+Bardzo mi się podobało. Prawdziwa presja, od pierwszego auta do ostatniego.
+Zasłużony wynik. Najszybszy na wszystkich odcinkach.
+Każdy kierowca, który dojechał, może być dumny.
+Właśnie dlatego sesje ranked są takie wyjątkowe, Marku.
+
+## ranked_winner | lead | high
+I zwycięzca sesji jest na szczycie klasyfikacji! Gratulacje!
+Ogromne gratulacje dla zwycięzcy tej sesji!
+Sesja dla kierowcy na szczycie tej tabeli! Świetna jazda!
+Gratulacje dla naszego zwycięzcy! Co za występ!
+Najszybszy na wszystkich odcinkach wygrywa sesję! Znakomicie!
+I oto nasz zwycięzca! Fantastycznie!
+
+## ranked_thanks | lead | normal
+Dziękujemy wszystkim, że byliście z nami w tej sesji.
+To wszystko w tej sesji. Dzięki za oglądanie, proszę państwa.
+Dziękujemy każdemu kierowcy, który wziął udział. Do zobaczenia na następnej sesji.
+Dzięki za oglądanie. Następna sesja ranked już niedługo.
+To była sesja. Marek i Zosia dziękują za oglądanie.
+Dzięki wszystkim. Co za sesja.
+Do następnego razu, fani rajdów. Dzięki za oglądanie.
+To wszystko od nas w tej sesji. Trzymajcie się.
+
+## studio_gap | lead | normal
+Strata: {GAP}.
+{GAP} do czołówki.
+Tylko {GAP} z tyłu.
+{GAP} straty.
+To {GAP} straty do lidera.
+{GAP} do pierwszego miejsca.
+Tylko {GAP} różnicy.
+{GAP} za prowadzącym.

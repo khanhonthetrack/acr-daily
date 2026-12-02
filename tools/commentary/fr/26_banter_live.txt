@@ -1,29 +1,29 @@
 # Des conversations plus longues entre les deux, comme à la télé en direct.
 
 ## scene the_helmet | any
-C: Rémy, tu as un casque ?
+C: David, tu as un casque ?
 L: J'ai un casque de vélo.
 C: Ce n'est pas tout à fait pareil.
 L: Il y a un autocollant dessus. Un autocollant de rallye.
 C: Alors c'est pratiquement un casque de rallye.
 
 ## scene left_or_right | any
-L: Vivienne, virages à gauche ou virages à droite ?
+L: Ava, virages à gauche ou virages à droite ?
 C: À droite. Je ne sais pas pourquoi.
 L: Moi, je préfère ceux qui ne finissent pas dans un arbre.
 C: C'est le cas de tous, si on s'y prend bien.
 
 ## scene snow_love | any
-L: Les spéciales sur neige, Vivienne. Tu adores ou tu détestes ?
+L: Les spéciales sur neige, Ava. Tu adores ou tu détestes ?
 C: J'adore. La voiture bouge comme une danseuse étoile.
 L: Une danseuse étoile avec des pneus à clous.
 C: Une danseuse étoile très rapide.
 
 ## scene night_stages | any
-L: Les spéciales de nuit, Vivienne. Effrayantes ou excitantes ?
+L: Les spéciales de nuit, Ava. Effrayantes ou excitantes ?
 C: Les deux. Avec les phares, on dirait que les arbres bougent.
 L: Ils bougent ?
-C: Seulement dans ton imagination, Rémy.
+C: Seulement dans ton imagination, David.
 
 ## scene longest_stage | any
 C: La plus longue spéciale que j'aie vue faisait plus de trente kilomètres.
@@ -33,28 +33,28 @@ L: Rien que d'y penser, j'ai mal à la tête.
 C: Maintenant, imagine lire les notes de tout ça.
 
 ## scene favourite_jump | any
-C: Tu as un saut préféré, Rémy ?
+C: Tu as un saut préféré, David ?
 L: Celui où on atterrit dans le bon sens.
 C: C'est un bon critère.
 L: Je suis un homme simple.
 
 ## scene the_finish_feeling | any
-L: Qu'est-ce qu'on ressent en passant la ligne d'arrivée, Vivienne ?
+L: Qu'est-ce qu'on ressent en passant la ligne d'arrivée, Ava ?
 C: Du soulagement, surtout. Et puis on a envie de repartir.
 L: Tout de suite ?
 C: Après une tasse de thé.
 
 ## scene the_watch | any
-L: Vivienne, pourquoi les gens du rallye adorent autant les montres ?
+L: Ava, pourquoi les gens du rallye adorent autant les montres ?
 C: Parce que chaque seconde compte.
 L: Moi, j'utilise mon téléphone.
-C: C'est pour ça que tu es toujours en retard, Rémy.
+C: C'est pour ça que tu es toujours en retard, David.
 
 ## scene car_wash_again | any
-L: On lave les voitures après une spéciale, Vivienne ?
+L: On lave les voitures après une spéciale, Ava ?
 C: Parfois. La plupart du temps, on rajoute juste de la boue.
 L: La boue, c'est la peinture naturelle d'une voiture de rallye.
-C: C'est très poétique, Rémy.
+C: C'est très poétique, David.
 
 ## scene sat_nav_story | any
 C: Mon GPS a voulu me faire passer par une spéciale de rallye, un jour.
@@ -64,8 +64,8 @@ L: Tu as fait un temps ?
 C: Un temps très, très lent.
 
 ## scene booth_temperature | any
-L: Il fait chaud ici, Vivienne, ou c'est juste l'excitation ?
-C: C'est toi, Rémy. Tu n'arrêtes pas de crier.
+L: Il fait chaud ici, Ava, ou c'est juste l'excitation ?
+C: C'est toi, David. Tu n'arrêtes pas de crier.
 L: Crier, c'est l'échauffement !
 C: Pour qui ?
 
@@ -77,7 +77,7 @@ L: Je veux un chien de rallye.
 C: Tu lui apprendrais à crier.
 
 ## scene engine_choice | any
-L: Turbo ou atmosphérique, Vivienne ?
+L: Turbo ou atmosphérique, Ava ?
 C: Atmosphérique. Le son est tellement pur.
 L: Turbo ! Le sifflement !
 C: Le sifflement est joli aussi, je l'avoue.
@@ -91,46 +91,46 @@ L: Comme moi avec le déjeuner.
 C: Exactement comme toi avec le déjeuner.
 
 ## scene broadcast_secrets | any
-L: Je dévoile un secret de la cabine aux spectateurs, Vivienne ?
+L: Je dévoile un secret de la cabine aux spectateurs, Ava ?
 C: Lequel ?
 L: Tu tiens une liste de mes erreurs.
 C: Une très longue liste.
 L: Tu n'étais pas obligée de le dire à l'antenne !
 
 ## scene ten_years | any
-C: Où te vois-tu dans dix ans, Rémy ?
+C: Où te vois-tu dans dix ans, David ?
 L: Ici même, dans cette cabine.
 C: Avec moi ?
 L: Bien sûr, avec toi !
 C: Alors il me faudra beaucoup plus de thé.
 
 ## scene favourite_era_car | any
-L: Vivienne, la voiture que tu garderais pour toujours ?
+L: Ava, la voiture que tu garderais pour toujours ?
 C: Une petite classique. Quelque chose de léger et d'honnête.
 L: Moi, je garderais un monstre. Quelque chose de terrifiant.
 C: Tu ne la conduirais jamais.
 L: Je la regarderais tous les jours !
 
 ## scene practise_at_home | any
-L: Tu t'entraînes à la maison, Vivienne ?
+L: Tu t'entraînes à la maison, Ava ?
 C: Je fais la spéciale sur mon canapé, les yeux fermés.
 L: Ça aide ?
 C: Ça m'aide à m'endormir.
 
 ## scene radio_days | any
-L: Tu écoutais le rallye à la radio quand tu étais petite, Vivienne ?
+L: Tu écoutais le rallye à la radio quand tu étais petite, Ava ?
 C: Bien sûr. J'imaginais les voitures.
 L: Mieux ou moins bien que la télé ?
 C: Différent. L'imagination est une voiture très rapide.
 
 ## scene booth_cushion | any
-C: Rémy, pourquoi tu es assis sur un coussin ?
+C: David, pourquoi tu es assis sur un coussin ?
 L: Ça me rend plus grand à la caméra.
 C: Il n'y a pas de caméra sur nous.
-L: C'est une question de confiance, Vivienne.
+L: C'est une question de confiance, Ava.
 
 ## scene clever_codriver | any
-L: Qu'est-ce qui fait un grand copilote, Vivienne ?
+L: Qu'est-ce qui fait un grand copilote, Ava ?
 C: Une voix calme et un timing parfait.
 L: Comme un animateur radio !
 C: Un animateur radio qu'on secoue comme un cocktail.
@@ -138,19 +138,19 @@ C: Un animateur radio qu'on secoue comme un cocktail.
 ## scene numbers_game | any
 C: Tu savais qu'une voiture de rallye peut freiner de cent à zéro en environ deux secondes ?
 L: Mon estomac, non.
-C: Il ne s'agit pas de ton estomac, Rémy.
+C: Il ne s'agit pas de ton estomac, David.
 L: Tout tourne autour de mon estomac.
 
 ## scene sponsor_dreams | any
-L: Si la cabine avait un sponsor, Vivienne, ce serait qui ?
+L: Si la cabine avait un sponsor, Ava, ce serait qui ?
 C: Une marque de thé.
 L: Une marque de café.
 C: Il faudra partager.
 L: Une marque de thé et de café !
-C: Ça s'appelle un café, Rémy.
+C: Ça s'appelle un café, David.
 
 ## scene winter_rally | any
-L: Tu aimes les rallyes d'hiver, Vivienne ?
+L: Tu aimes les rallyes d'hiver, Ava ?
 C: J'adore les murs de neige. Comme une piste de bobsleigh avec des arbres.
 L: Et le froid ?
 C: C'est à ça que servent les chaussettes thermiques.
@@ -158,19 +158,19 @@ L: Il me faut des chaussettes thermiques.
 C: Je t'en offrirai pour Noël.
 
 ## scene how_many_corners | any
-L: Vivienne, combien de virages as-tu regardés dans ta vie ?
+L: Ava, combien de virages as-tu regardés dans ta vie ?
 C: Des millions.
 L: Des préférés ?
 C: Ceux dont la voiture ressort de l'autre côté.
 
 # ---- les blagues qui reviennent
 ## scene cushion_again | any | after booth_cushion
-C: Nouveau coussin, Rémy ?
+C: Nouveau coussin, David ?
 L: Plus épais. Pour encore plus de confiance.
 C: Encore un peu plus et tu touches le plafond.
 
 ## scene booth_list | any | after broadcast_secrets
-L: Ma liste d'erreurs s'allonge, Vivienne ?
+L: Ma liste d'erreurs s'allonge, Ava ?
 C: J'ai commencé une deuxième page.
 L: Aujourd'hui ?
 C: Ce matin.

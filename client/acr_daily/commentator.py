@@ -36,7 +36,12 @@ import time
 
 DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'commentary')
 DEFAULTS = {'on': True, 'text': False, 'music': True, 'volume': 80, 'banter': 'often',
-            'radio': True}               # (radio: the drivers' voice messages played on TV as team radio: tvshow.Reporter)
+            'radio': True,               # (radio: the drivers' voice messages played on TV as team radio: tvshow.Reporter)
+            'lang': 'auto'}              # (the commentary's language: 'auto' the app's, else one picked in SETTINGS)
+# The languages the booth speaks, as SETTINGS names them (each its own: a player picks the one they read). The user,
+# 2 Dec 2026: "Make some way for user to pick commentary (and thus download)"; David, Ava and Jimmie in every one.
+LANG_NAMES = {'en': 'ENGLISH', 'fr': 'FRANÇAIS', 'de': 'DEUTSCH', 'es': 'ESPAÑOL', 'it': 'ITALIANO', 'pt': 'PORTUGUÊS',
+              'pl': 'POLSKI', 'hu': 'MAGYAR', 'ja': '日本語', 'zh': '中文'}
 # how often the two chat (a scene) in a quiet moment, and the least time between two chats (s): SETTINGS > Commentary
 # (the user, 1 Dec 2026, the S0 recast: "I want 2X more banter, they should talk at most every 5 seconds ... People
 # talking back and forth": OFTEN the default, a chat about every half minute of quiet; RARE what OFTEN was)
@@ -284,6 +289,8 @@ def opts(s):
     o['volume'] = max(0, min(100, int(o.get('volume') or 0)))
     if o.get('banter') not in BANTER:
         o['banter'] = DEFAULTS['banter']
+    if o.get('lang') != 'auto' and o.get('lang') not in LANG_NAMES:
+        o['lang'] = 'auto'
     return o
 
 
@@ -410,20 +417,45 @@ def clock_keys(lang, h, m):
 
 
 def number_keys(lang, n):
-    """A whole number 0..9999 as English says it, from numbers.py's clips: 34 -> thirty-four, 312 -> three hundred
-    twelve, 3465 -> three thousand four hundred sixty-five. None: out of range or not English."""
+    """A whole number 0..9999 as the language says it, from numbers.py's clips: 34 -> thirty-four, 312 -> three
+    hundred twelve, 3465 -> three thousand four hundred sixty-five. Each language its own way (numbers.py other_extra,
+    the user 2 Dec 2026: every language as rich as English): a hundred alone where it is said otherwise (hx: fr "deux
+    cents", es "cien", pt "cem"), Portuguese's "e" between the parts, Chinese's 零 for a gap and 一十 after a hundred.
+    None: out of range."""
     n = int(n)
-    if lang != 'en' or n < 0 or n > 9999:
+    if n < 0 or n > 9999:
         return None
+    th, rest = divmod(n, 1000)
+    hu_, low = divmod(rest, 100)
     out = []
-    if n >= 1000:
-        out.append('th%d' % (n // 1000))
-        n %= 1000
-    if n >= 100:
-        out.append('hn%d' % (n // 100))
-        n %= 100
-    if n or not out:
-        out.append('n%d' % n)
+    if lang == 'en':
+        if th:
+            out.append('th%d' % th)
+        if hu_:
+            out.append('hn%d' % hu_)
+        if low or not out:
+            out.append('n%d' % low)
+        return out
+    if th:
+        out.append('th%d' % th)
+    if hu_:
+        out.append(('hn%d' if low else 'hx%d') % hu_)
+    if lang == 'pt':
+        # (mil e cinco, mil e duzentos, duzentos e quarenta e cinco: "e" before the last part, and between the hundreds
+        # and what follows them)
+        if th and (low and not hu_ or hu_ and not low):
+            out.insert(1, 'and')
+        if hu_ and low:
+            out.append('and')
+    if lang == 'zh':
+        if low and (th or hu_):
+            if (th and not hu_) or low < 10:
+                out.append('z0')                    # (两千零五, 二百零五, 两千零三十)
+            if 10 <= low < 20 and (hu_ or th):
+                out.append('nt%d' % low)            # (二百一十五)
+                return out
+    if low or not out:
+        out.append('n%d' % low)
     return out
 
 
@@ -2035,11 +2067,18 @@ def app_lang():
         return 'en'
 
 
-def lang_of_app():
-    """The commentary's language: the app's own, when it has been recorded (shipped in commentary/<lang>/, or its pack
-    downloaded: packs), else English (the user, 30 Nov 2026: "the same style commentary for all remaining languages ...
-    a few languages first"). A pack the app's language has, not here yet: fetched in the background meanwhile."""
-    code = app_lang()
+def wanted_lang(s=None):
+    """The language the player wants the booth in: the one picked in SETTINGS, else ('auto') the app's."""
+    code = opts(s)['lang'] if s is not None else 'auto'
+    return app_lang() if code == 'auto' else code
+
+
+def lang_of_app(s=None):
+    """The commentary's language: the one picked in SETTINGS (s: the app's settings), else the app's own, when it has
+    been recorded (shipped in commentary/<lang>/, or its pack downloaded: packs), else English (the user, 30 Nov 2026:
+    "the same style commentary for all remaining languages ... a few languages first"). A pack it has, not here yet:
+    fetched in the background meanwhile (English until it lands)."""
+    code = wanted_lang(s)
     if bank_folder(code) is not None:
         return code
     if code in packs.manifest():
@@ -2186,10 +2225,11 @@ def fetch_pack(code, entry, progress=None, url=None, opener=None):
 packs = Packs()
 
 
-def pack_note(code=None):
-    """For SETTINGS > Commentary: the app language's pack, said plainly; None if that language needs none."""
+def pack_note(code=None, s=None):
+    """For SETTINGS > Commentary: the chosen language's pack (s: the app's settings; else the app's language), said
+    plainly; None if that language needs none."""
     from .i18n import _
-    code = code or app_lang()
+    code = code or wanted_lang(s)
     if code not in packs.manifest() or os.path.exists(os.path.join(DIR, code, 'bank.json')):
         code = 'en'                              # (no pack of its own: English's, if that one isn't here yet)
         if code not in packs.manifest() or os.path.exists(os.path.join(DIR, code, 'bank.json')):
@@ -2217,7 +2257,7 @@ def pack_note(code=None):
 
 def booth(a=None):
     global _booth
-    code = lang_of_app()
+    code = lang_of_app(getattr(a, 's', None) if a is not None else None)
     if _booth is not None and _booth.bank is not None and not _booth.speaking() and (
             _booth.bank.lang != code or (not _booth.bank and bank_folder(code) is not None)):
         # (the app's language changed: the other pair in the booth; or its pack just arrived: its lines now)

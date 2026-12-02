@@ -174,7 +174,7 @@ Presque à la maison !
 L'arrivée les appelle !
 
 ## colour_good | colour | high
-Ils se surpassent, Rémy.
+Ils se surpassent, David.
 C'est un passage superbe.
 Absolument dedans.
 C'est du pilotage de très haut niveau.
@@ -194,7 +194,7 @@ Un passage propre, et ça vaut beaucoup.
 Ils voudront trouver un peu plus la prochaine fois.
 
 ## colour_fastest | colour | high
-C'est un passage spécial, Rémy.
+C'est un passage spécial, David.
 Remarquable. Vraiment remarquable.
 Ils ont fixé la référence aujourd'hui.
 Tous les autres sont à la poursuite maintenant.
@@ -215,7 +215,7 @@ Ils vérifieront les roues après ça.
 Des réflexes incroyables !
 Ça, c'était à vous arrêter le cœur.
 Quel rétablissement.
-Des nerfs d'acier, Rémy.
+Des nerfs d'acier, David.
 
 ## colour_reset | colour | normal
 Ils ont perdu du temps, mais ils sont repartis.
@@ -271,14 +271,14 @@ Ravis de vous avoir avec nous sur ACR Daily TV !
 Bienvenue sur ACR Daily TV ! Allons trouver l'action !
 
 ## welcome_tv_named | lead | high
-Bienvenue sur ACR Daily TV ! Je suis Rémy, avec Vivienne, et nous sommes en direct des spéciales !
-Ici ACR Daily TV ! Rémy au micro, Vivienne à côté de moi, prêts pour du rallye !
-Bonjour et bienvenue sur ACR Daily TV ! Rémy et Vivienne avec vous toute la journée !
+Bienvenue sur ACR Daily TV ! Je suis David, avec Ava, et nous sommes en direct des spéciales !
+Ici ACR Daily TV ! David au micro, Ava à côté de moi, prêts pour du rallye !
+Bonjour et bienvenue sur ACR Daily TV ! David et Ava avec vous toute la journée !
 
 ## intro_reply | colour | normal
-Bonjour, Rémy. Bonjour à tous. Profitons-en.
+Bonjour, David. Bonjour à tous. Profitons-en.
 Ravie d'être là. C'est une belle spéciale aujourd'hui.
-Merci, Rémy. Mes notes sont prêtes.
+Merci, David. Mes notes sont prêtes.
 Bonjour à tous. Installez-vous, ça va être bien.
 
 ## stop_long | lead | normal
@@ -318,13 +318,13 @@ Ici, tout est une question de rythme.
 Sur celle-ci, il faut faire confiance aux notes.
 
 ## colour_ask | colour | normal
-Rémy, tu crois qu'ils vont prendre la tête ?
-Rémy, ils poussent trop ?
-Rémy, tu prendrais ce risque ?
-Rémy, ton pronostic ?
+David, tu crois qu'ils vont prendre la tête ?
+David, ils poussent trop ?
+David, tu prendrais ce risque ?
+David, ton pronostic ?
 
 ## lead_answer | lead | normal
-Je ne parierais jamais contre eux, Vivienne !
+Je ne parierais jamais contre eux, Ava !
 Je garde mon pronostic pour moi !
 On va le découvrir ensemble !
 Trop tôt pour le dire !

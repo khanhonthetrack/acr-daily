@@ -471,7 +471,7 @@ POLL_SHOW_GAP_S = 240.0         # the poll's window: at most this often...
 POLL_SHOW_S = 15.0              # ...shown this long
 MINE_WITHIN_S = 600.0           # a driver's own voice message played back on TV if they come within this of sending it
 MINE_AFTER_S = 20.0             # ...this long into the coverage (after the welcome)
-REPORTER_NAMES = {'en': 'Jimmie','fr': 'Denise', 'it': 'Elsa', 'ja': '葵', 'de': 'Katja', 'es': 'Elvira', 'pt': 'Francisca',
+REPORTER_NAMES = {'en': 'Jimmie', 'fr': 'Jimmie',      # (French recast as English's three, 2 Dec 2026: record.py) 'it': 'Elsa', 'ja': '葵', 'de': 'Katja', 'es': 'Elvira', 'pt': 'Francisca',
                   'zh': '晓晓', 'pl': 'Agnieszka', 'hu': 'Emma'}
 
 

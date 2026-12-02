@@ -361,6 +361,768 @@
 ## nc_n59 | colour | normal
 五十九
 
+## nl_n60 | lead | normal
+六十
+
+## nc_n60 | colour | normal
+六十
+
+## nl_n61 | lead | normal
+六十一
+
+## nc_n61 | colour | normal
+六十一
+
+## nl_n62 | lead | normal
+六十二
+
+## nc_n62 | colour | normal
+六十二
+
+## nl_n63 | lead | normal
+六十三
+
+## nc_n63 | colour | normal
+六十三
+
+## nl_n64 | lead | normal
+六十四
+
+## nc_n64 | colour | normal
+六十四
+
+## nl_n65 | lead | normal
+六十五
+
+## nc_n65 | colour | normal
+六十五
+
+## nl_n66 | lead | normal
+六十六
+
+## nc_n66 | colour | normal
+六十六
+
+## nl_n67 | lead | normal
+六十七
+
+## nc_n67 | colour | normal
+六十七
+
+## nl_n68 | lead | normal
+六十八
+
+## nc_n68 | colour | normal
+六十八
+
+## nl_n69 | lead | normal
+六十九
+
+## nc_n69 | colour | normal
+六十九
+
+## nl_n70 | lead | normal
+七十
+
+## nc_n70 | colour | normal
+七十
+
+## nl_n71 | lead | normal
+七十一
+
+## nc_n71 | colour | normal
+七十一
+
+## nl_n72 | lead | normal
+七十二
+
+## nc_n72 | colour | normal
+七十二
+
+## nl_n73 | lead | normal
+七十三
+
+## nc_n73 | colour | normal
+七十三
+
+## nl_n74 | lead | normal
+七十四
+
+## nc_n74 | colour | normal
+七十四
+
+## nl_n75 | lead | normal
+七十五
+
+## nc_n75 | colour | normal
+七十五
+
+## nl_n76 | lead | normal
+七十六
+
+## nc_n76 | colour | normal
+七十六
+
+## nl_n77 | lead | normal
+七十七
+
+## nc_n77 | colour | normal
+七十七
+
+## nl_n78 | lead | normal
+七十八
+
+## nc_n78 | colour | normal
+七十八
+
+## nl_n79 | lead | normal
+七十九
+
+## nc_n79 | colour | normal
+七十九
+
+## nl_n80 | lead | normal
+八十
+
+## nc_n80 | colour | normal
+八十
+
+## nl_n81 | lead | normal
+八十一
+
+## nc_n81 | colour | normal
+八十一
+
+## nl_n82 | lead | normal
+八十二
+
+## nc_n82 | colour | normal
+八十二
+
+## nl_n83 | lead | normal
+八十三
+
+## nc_n83 | colour | normal
+八十三
+
+## nl_n84 | lead | normal
+八十四
+
+## nc_n84 | colour | normal
+八十四
+
+## nl_n85 | lead | normal
+八十五
+
+## nc_n85 | colour | normal
+八十五
+
+## nl_n86 | lead | normal
+八十六
+
+## nc_n86 | colour | normal
+八十六
+
+## nl_n87 | lead | normal
+八十七
+
+## nc_n87 | colour | normal
+八十七
+
+## nl_n88 | lead | normal
+八十八
+
+## nc_n88 | colour | normal
+八十八
+
+## nl_n89 | lead | normal
+八十九
+
+## nc_n89 | colour | normal
+八十九
+
+## nl_n90 | lead | normal
+九十
+
+## nc_n90 | colour | normal
+九十
+
+## nl_n91 | lead | normal
+九十一
+
+## nc_n91 | colour | normal
+九十一
+
+## nl_n92 | lead | normal
+九十二
+
+## nc_n92 | colour | normal
+九十二
+
+## nl_n93 | lead | normal
+九十三
+
+## nc_n93 | colour | normal
+九十三
+
+## nl_n94 | lead | normal
+九十四
+
+## nc_n94 | colour | normal
+九十四
+
+## nl_n95 | lead | normal
+九十五
+
+## nc_n95 | colour | normal
+九十五
+
+## nl_n96 | lead | normal
+九十六
+
+## nc_n96 | colour | normal
+九十六
+
+## nl_n97 | lead | normal
+九十七
+
+## nc_n97 | colour | normal
+九十七
+
+## nl_n98 | lead | normal
+九十八
+
+## nc_n98 | colour | normal
+九十八
+
+## nl_n99 | lead | normal
+九十九
+
+## nc_n99 | colour | normal
+九十九
+
+## nl_hn1 | lead | normal
+百
+
+## nc_hn1 | colour | normal
+百
+
+## nl_hn2 | lead | normal
+二百
+
+## nc_hn2 | colour | normal
+二百
+
+## nl_hn3 | lead | normal
+三百
+
+## nc_hn3 | colour | normal
+三百
+
+## nl_hn4 | lead | normal
+四百
+
+## nc_hn4 | colour | normal
+四百
+
+## nl_hn5 | lead | normal
+五百
+
+## nc_hn5 | colour | normal
+五百
+
+## nl_hn6 | lead | normal
+六百
+
+## nc_hn6 | colour | normal
+六百
+
+## nl_hn7 | lead | normal
+七百
+
+## nc_hn7 | colour | normal
+七百
+
+## nl_hn8 | lead | normal
+八百
+
+## nc_hn8 | colour | normal
+八百
+
+## nl_hn9 | lead | normal
+九百
+
+## nc_hn9 | colour | normal
+九百
+
+## nl_hx1 | lead | normal
+百
+
+## nc_hx1 | colour | normal
+百
+
+## nl_hx2 | lead | normal
+二百
+
+## nc_hx2 | colour | normal
+二百
+
+## nl_hx3 | lead | normal
+三百
+
+## nc_hx3 | colour | normal
+三百
+
+## nl_hx4 | lead | normal
+四百
+
+## nc_hx4 | colour | normal
+四百
+
+## nl_hx5 | lead | normal
+五百
+
+## nc_hx5 | colour | normal
+五百
+
+## nl_hx6 | lead | normal
+六百
+
+## nc_hx6 | colour | normal
+六百
+
+## nl_hx7 | lead | normal
+七百
+
+## nc_hx7 | colour | normal
+七百
+
+## nl_hx8 | lead | normal
+八百
+
+## nc_hx8 | colour | normal
+八百
+
+## nl_hx9 | lead | normal
+九百
+
+## nc_hx9 | colour | normal
+九百
+
+## nl_th1 | lead | normal
+千
+
+## nc_th1 | colour | normal
+千
+
+## nl_th2 | lead | normal
+二千
+
+## nc_th2 | colour | normal
+二千
+
+## nl_th3 | lead | normal
+三千
+
+## nc_th3 | colour | normal
+三千
+
+## nl_th4 | lead | normal
+四千
+
+## nc_th4 | colour | normal
+四千
+
+## nl_th5 | lead | normal
+五千
+
+## nc_th5 | colour | normal
+五千
+
+## nl_th6 | lead | normal
+六千
+
+## nc_th6 | colour | normal
+六千
+
+## nl_th7 | lead | normal
+七千
+
+## nc_th7 | colour | normal
+七千
+
+## nl_th8 | lead | normal
+八千
+
+## nc_th8 | colour | normal
+八千
+
+## nl_th9 | lead | normal
+九千
+
+## nc_th9 | colour | normal
+九千
+
+## nl_co_al | lead | normal
+アルバニア
+
+## nc_co_al | colour | normal
+アルバニア
+
+## nl_co_ar | lead | normal
+アルゼンチン
+
+## nc_co_ar | colour | normal
+アルゼンチン
+
+## nl_co_at | lead | normal
+オーストリア
+
+## nc_co_at | colour | normal
+オーストリア
+
+## nl_co_au | lead | normal
+オーストラリア
+
+## nc_co_au | colour | normal
+オーストラリア
+
+## nl_co_be | lead | normal
+ベルギー
+
+## nc_co_be | colour | normal
+ベルギー
+
+## nl_co_bg | lead | normal
+ブルガリア
+
+## nc_co_bg | colour | normal
+ブルガリア
+
+## nl_co_br | lead | normal
+ブラジル
+
+## nc_co_br | colour | normal
+ブラジル
+
+## nl_co_ca | lead | normal
+カナダ
+
+## nc_co_ca | colour | normal
+カナダ
+
+## nl_co_ch | lead | normal
+スイス
+
+## nc_co_ch | colour | normal
+スイス
+
+## nl_co_cl | lead | normal
+チリ
+
+## nc_co_cl | colour | normal
+チリ
+
+## nl_co_cn | lead | normal
+中国
+
+## nc_co_cn | colour | normal
+中国
+
+## nl_co_cy | lead | normal
+キプロス
+
+## nc_co_cy | colour | normal
+キプロス
+
+## nl_co_cz | lead | normal
+チェコ
+
+## nc_co_cz | colour | normal
+チェコ
+
+## nl_co_de | lead | normal
+ドイツ
+
+## nc_co_de | colour | normal
+ドイツ
+
+## nl_co_dk | lead | normal
+デンマーク
+
+## nc_co_dk | colour | normal
+デンマーク
+
+## nl_co_ee | lead | normal
+エストニア
+
+## nc_co_ee | colour | normal
+エストニア
+
+## nl_co_es | lead | normal
+スペイン
+
+## nc_co_es | colour | normal
+スペイン
+
+## nl_co_fi | lead | normal
+フィンランド
+
+## nc_co_fi | colour | normal
+フィンランド
+
+## nl_co_fr | lead | normal
+フランス
+
+## nc_co_fr | colour | normal
+フランス
+
+## nl_co_gb | lead | normal
+イギリス
+
+## nc_co_gb | colour | normal
+イギリス
+
+## nl_co_gb_eng | lead | normal
+イングランド
+
+## nc_co_gb_eng | colour | normal
+イングランド
+
+## nl_co_gb_nir | lead | normal
+北アイルランド
+
+## nc_co_gb_nir | colour | normal
+北アイルランド
+
+## nl_co_gb_sct | lead | normal
+スコットランド
+
+## nc_co_gb_sct | colour | normal
+スコットランド
+
+## nl_co_gb_wls | lead | normal
+ウェールズ
+
+## nc_co_gb_wls | colour | normal
+ウェールズ
+
+## nl_co_ge | lead | normal
+ジョージア
+
+## nc_co_ge | colour | normal
+ジョージア
+
+## nl_co_gr | lead | normal
+ギリシャ
+
+## nc_co_gr | colour | normal
+ギリシャ
+
+## nl_co_hr | lead | normal
+クロアチア
+
+## nc_co_hr | colour | normal
+クロアチア
+
+## nl_co_hu | lead | normal
+ハンガリー
+
+## nc_co_hu | colour | normal
+ハンガリー
+
+## nl_co_ie | lead | normal
+アイルランド
+
+## nc_co_ie | colour | normal
+アイルランド
+
+## nl_co_in | lead | normal
+インド
+
+## nc_co_in | colour | normal
+インド
+
+## nl_co_ir | lead | normal
+イラン
+
+## nc_co_ir | colour | normal
+イラン
+
+## nl_co_it | lead | normal
+イタリア
+
+## nc_co_it | colour | normal
+イタリア
+
+## nl_co_jm | lead | normal
+ジャマイカ
+
+## nc_co_jm | colour | normal
+ジャマイカ
+
+## nl_co_jp | lead | normal
+日本
+
+## nc_co_jp | colour | normal
+日本
+
+## nl_co_kr | lead | normal
+韓国
+
+## nc_co_kr | colour | normal
+韓国
+
+## nl_co_li | lead | normal
+リヒテンシュタイン
+
+## nc_co_li | colour | normal
+リヒテンシュタイン
+
+## nl_co_lr | lead | normal
+リベリア
+
+## nc_co_lr | colour | normal
+リベリア
+
+## nl_co_lt | lead | normal
+リトアニア
+
+## nc_co_lt | colour | normal
+リトアニア
+
+## nl_co_lv | lead | normal
+ラトビア
+
+## nc_co_lv | colour | normal
+ラトビア
+
+## nl_co_mg | lead | normal
+マダガスカル
+
+## nc_co_mg | colour | normal
+マダガスカル
+
+## nl_co_mx | lead | normal
+メキシコ
+
+## nc_co_mx | colour | normal
+メキシコ
+
+## nl_co_my | lead | normal
+マレーシア
+
+## nc_co_my | colour | normal
+マレーシア
+
+## nl_co_nl | lead | normal
+オランダ
+
+## nc_co_nl | colour | normal
+オランダ
+
+## nl_co_no | lead | normal
+ノルウェー
+
+## nc_co_no | colour | normal
+ノルウェー
+
+## nl_co_nz | lead | normal
+ニュージーランド
+
+## nc_co_nz | colour | normal
+ニュージーランド
+
+## nl_co_pk | lead | normal
+パキスタン
+
+## nc_co_pk | colour | normal
+パキスタン
+
+## nl_co_pl | lead | normal
+ポーランド
+
+## nc_co_pl | colour | normal
+ポーランド
+
+## nl_co_pt | lead | normal
+ポルトガル
+
+## nc_co_pt | colour | normal
+ポルトガル
+
+## nl_co_ro | lead | normal
+ルーマニア
+
+## nc_co_ro | colour | normal
+ルーマニア
+
+## nl_co_rs | lead | normal
+セルビア
+
+## nc_co_rs | colour | normal
+セルビア
+
+## nl_co_ru | lead | normal
+ロシア
+
+## nc_co_ru | colour | normal
+ロシア
+
+## nl_co_se | lead | normal
+スウェーデン
+
+## nc_co_se | colour | normal
+スウェーデン
+
+## nl_co_sg | lead | normal
+シンガポール
+
+## nc_co_sg | colour | normal
+シンガポール
+
+## nl_co_si | lead | normal
+スロベニア
+
+## nc_co_si | colour | normal
+スロベニア
+
+## nl_co_sk | lead | normal
+スロバキア
+
+## nc_co_sk | colour | normal
+スロバキア
+
+## nl_co_th | lead | normal
+タイ
+
+## nc_co_th | colour | normal
+タイ
+
+## nl_co_tr | lead | normal
+トルコ
+
+## nc_co_tr | colour | normal
+トルコ
+
+## nl_co_ua | lead | normal
+ウクライナ
+
+## nc_co_ua | colour | normal
+ウクライナ
+
+## nl_co_us | lead | normal
+アメリカ
+
+## nc_co_us | colour | normal
+アメリカ
+
+## nl_co_za | lead | normal
+南アフリカ
+
+## nc_co_za | colour | normal
+南アフリカ
+
 ## nl_m1 | lead | normal
 一分
 

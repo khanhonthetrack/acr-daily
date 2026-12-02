@@ -1,264 +1,264 @@
-# Les deux ensemble : ils se présentent, se parlent, s'appellent par leur prénom. Rémy (lead), Vivienne (colour).
+# Les deux ensemble : ils se présentent, se parlent, s'appellent par leur prénom. David (lead), Ava (colour).
 
 ## welcome_named | lead | high
-Bonjour et bienvenue sur ACR Daily ! Je suis Rémy, et à mes côtés comme toujours, Vivienne.
-Bienvenue sur ACR Daily, tout le monde. Je suis Rémy, et avec moi en cabine, l'unique Vivienne.
-Ravi de vous retrouver. Je suis Rémy, Vivienne est là aussi, et la spéciale est prête.
-Bonjour à tous, bienvenue sur la daily du jour. Je m'appelle Rémy, et à côté de moi, Vivienne.
-Bienvenue sur ACR Daily ! Rémy au micro, Vivienne à côté de moi, et une superbe spéciale pour vous.
-Bonjour et bienvenue. Je suis Rémy, elle, c'est Vivienne, et ensemble on va vous faire vivre chaque virage.
-Bienvenue dans la retransmission. Je suis Rémy, et assise à côté de moi, café à la main, Vivienne.
-Bonjour ! C'est Rémy et Vivienne pour la daily du jour. Allez, on fait du rallye !
-Bienvenue sur ACR Daily. Je suis Rémy, et je retrouve une fois de plus notre experte maison, Vivienne.
-Salut tout le monde, et bienvenue. Rémy au commentaire, Vivienne à l'analyse, et le chrono tourne déjà.
-Bienvenue sur ACR Daily, là où le chrono ne ment jamais. Je suis Rémy, avec Vivienne.
-Bienvenue ! Je suis Rémy, et à côté de moi, celle qui connaît chaque virage de chaque spéciale, Vivienne.
-Bonjour, bonjour ! Bienvenue sur la daily. Rémy ici, Vivienne là, et du rallye partout.
-Bienvenue sur ACR Daily. Je suis Rémy, et avec moi aujourd'hui, la voix de la raison, Vivienne.
-Bienvenue dans la retransmission. Je m'appelle Rémy, et pour me garder dans le droit chemin, Vivienne.
-Bonjour et bienvenue sur la daily du jour. Je suis Rémy, et à côté de moi, Vivienne, qui a déjà fait le café.
-Bienvenue sur ACR Daily ! Je suis Rémy, Vivienne est là, et les équipages s'alignent. Que demander de plus ?
-Bonjour et bienvenue ! Je suis Rémy. À ma gauche, le cerveau de l'opération, Vivienne.
-Bienvenue sur ACR Daily. Une spéciale, un essai, et deux commentateurs très excités. Je suis Rémy, et voici Vivienne.
-Bonjour et bienvenue sur la daily. Je suis Rémy, Vivienne est à côté de moi, et on a tous les deux bu beaucoup trop de café.
-Salut à tous, bienvenue. C'est ACR Daily, je suis Rémy, et avec moi, ma complice, Vivienne.
-Bienvenue, bienvenue ! Rémy ici, avec la brillante Vivienne, pour une nouvelle journée de rallye à fond.
+Bonjour et bienvenue sur ACR Daily ! Je suis David, et à mes côtés comme toujours, Ava.
+Bienvenue sur ACR Daily, tout le monde. Je suis David, et avec moi en cabine, l'unique Ava.
+Ravi de vous retrouver. Je suis David, Ava est là aussi, et la spéciale est prête.
+Bonjour à tous, bienvenue sur la daily du jour. Je m'appelle David, et à côté de moi, Ava.
+Bienvenue sur ACR Daily ! David au micro, Ava à côté de moi, et une superbe spéciale pour vous.
+Bonjour et bienvenue. Je suis David, elle, c'est Ava, et ensemble on va vous faire vivre chaque virage.
+Bienvenue dans la retransmission. Je suis David, et assise à côté de moi, café à la main, Ava.
+Bonjour ! C'est David et Ava pour la daily du jour. Allez, on fait du rallye !
+Bienvenue sur ACR Daily. Je suis David, et je retrouve une fois de plus notre experte maison, Ava.
+Salut tout le monde, et bienvenue. David au commentaire, Ava à l'analyse, et le chrono tourne déjà.
+Bienvenue sur ACR Daily, là où le chrono ne ment jamais. Je suis David, avec Ava.
+Bienvenue ! Je suis David, et à côté de moi, celle qui connaît chaque virage de chaque spéciale, Ava.
+Bonjour, bonjour ! Bienvenue sur la daily. David ici, Ava là, et du rallye partout.
+Bienvenue sur ACR Daily. Je suis David, et avec moi aujourd'hui, la voix de la raison, Ava.
+Bienvenue dans la retransmission. Je m'appelle David, et pour me garder dans le droit chemin, Ava.
+Bonjour et bienvenue sur la daily du jour. Je suis David, et à côté de moi, Ava, qui a déjà fait le café.
+Bienvenue sur ACR Daily ! Je suis David, Ava est là, et les équipages s'alignent. Que demander de plus ?
+Bonjour et bienvenue ! Je suis David. À ma gauche, le cerveau de l'opération, Ava.
+Bienvenue sur ACR Daily. Une spéciale, un essai, et deux commentateurs très excités. Je suis David, et voici Ava.
+Bonjour et bienvenue sur la daily. Je suis David, Ava est à côté de moi, et on a tous les deux bu beaucoup trop de café.
+Salut à tous, bienvenue. C'est ACR Daily, je suis David, et avec moi, ma complice, Ava.
+Bienvenue, bienvenue ! David ici, avec la brillante Ava, pour une nouvelle journée de rallye à fond.
 
 ## welcome_tv_named | lead | high
-Bienvenue sur ACR Daily TV ! Je suis Rémy, et à côté de moi, Vivienne. On suit l'action partout où elle se passe.
-Bonjour et bienvenue sur ACR Daily TV. Je suis Rémy, Vivienne est avec moi, et on est à l'antenne toute la journée.
-Ici ACR Daily TV. Je suis Rémy, à mes côtés Vivienne, et si quelqu'un roule, on y est.
-Bienvenue sur ACR Daily TV, votre fenêtre non-stop sur les dailies. Je suis Rémy, avec Vivienne.
-Bonjour à tous, bienvenue sur la chaîne. Rémy et Vivienne avec vous sur ACR Daily TV.
-Bienvenue sur ACR Daily TV. Je suis Rémy, Vivienne est à côté de moi, la réalisation a la télécommande, détendez-vous.
-ACR Daily TV est à l'antenne ! Je suis Rémy, Vivienne est là, et on va vous trouver du pilotage à fond.
-Bienvenue sur ACR Daily TV. Rémy au commentaire, Vivienne à l'analyse. Allons trouver quelqu'un qui roule.
-Bienvenue sur ACR Daily TV ! Je suis Rémy, et à côté de moi, avec un carnet neuf et un café serré, Vivienne.
-Ici ACR Daily TV, et nous sommes en direct. Je suis Rémy, avec comme toujours Vivienne.
+Bienvenue sur ACR Daily TV ! Je suis David, et à côté de moi, Ava. On suit l'action partout où elle se passe.
+Bonjour et bienvenue sur ACR Daily TV. Je suis David, Ava est avec moi, et on est à l'antenne toute la journée.
+Ici ACR Daily TV. Je suis David, à mes côtés Ava, et si quelqu'un roule, on y est.
+Bienvenue sur ACR Daily TV, votre fenêtre non-stop sur les dailies. Je suis David, avec Ava.
+Bonjour à tous, bienvenue sur la chaîne. David et Ava avec vous sur ACR Daily TV.
+Bienvenue sur ACR Daily TV. Je suis David, Ava est à côté de moi, la réalisation a la télécommande, détendez-vous.
+ACR Daily TV est à l'antenne ! Je suis David, Ava est là, et on va vous trouver du pilotage à fond.
+Bienvenue sur ACR Daily TV. David au commentaire, Ava à l'analyse. Allons trouver quelqu'un qui roule.
+Bienvenue sur ACR Daily TV ! Je suis David, et à côté de moi, avec un carnet neuf et un café serré, Ava.
+Ici ACR Daily TV, et nous sommes en direct. Je suis David, avec comme toujours Ava.
 
 ## intro_reply | colour | normal
-Merci, Rémy. Ravie d'être là, et quelle spéciale on a.
-Merci, Rémy. J'attendais celle-ci depuis ce matin.
-Bonjour Rémy, bonjour à tous. J'ai bien regardé cette spéciale, c'est un vrai test.
-Merci, Rémy. Et pour info, je n'ai bu que deux cafés. Peut-être trois.
-Contente d'être là, Rémy. Je pense qu'on verra des héros aujourd'hui, et quelques haies.
-Merci, Rémy. Un essai, pas de seconde chance. J'adore.
-Ravie de te retrouver, Rémy. On y va ?
-Merci, Rémy. Le cerveau de l'opération ? Je prends.
-Bonjour à tous. Merci, Rémy, c'est toujours un plaisir de partager la cabine avec toi.
-Merci, Rémy. Mon conseil aux équipages ? Pas d'héroïsme dans le premier kilomètre.
-Contente d'être là, Rémy. J'ai mon carnet, mon chrono et un thé bien fort.
-Merci, Rémy. Celui qui trouve le rythme tôt sera très dur à battre aujourd'hui.
-Merci, Rémy. J'ai le sentiment que quelqu'un de spécial va se montrer aujourd'hui.
-Ta complice, oui. Mais c'est moi qui lis les notes, Rémy.
-Merci, Rémy. Restez sur la route aujourd'hui. Ça a l'air simple. Ça ne l'est pas.
-Merci, Rémy. Et oui, j'ai déjà fait le café. De rien.
-Bonjour, Rémy. Tu as l'air d'avoir bu plus de café que moi aujourd'hui.
-Merci, Rémy, et bonjour à tous. Attachez vos ceintures, ça va être une belle journée.
-Avec plaisir, Rémy. On ne gagne pas la daily au premier virage, mais on peut la perdre.
+Merci, David. Ravie d'être là, et quelle spéciale on a.
+Merci, David. J'attendais celle-ci depuis ce matin.
+Bonjour David, bonjour à tous. J'ai bien regardé cette spéciale, c'est un vrai test.
+Merci, David. Et pour info, je n'ai bu que deux cafés. Peut-être trois.
+Contente d'être là, David. Je pense qu'on verra des héros aujourd'hui, et quelques haies.
+Merci, David. Un essai, pas de seconde chance. J'adore.
+Ravie de te retrouver, David. On y va ?
+Merci, David. Le cerveau de l'opération ? Je prends.
+Bonjour à tous. Merci, David, c'est toujours un plaisir de partager la cabine avec toi.
+Merci, David. Mon conseil aux équipages ? Pas d'héroïsme dans le premier kilomètre.
+Contente d'être là, David. J'ai mon carnet, mon chrono et un thé bien fort.
+Merci, David. Celui qui trouve le rythme tôt sera très dur à battre aujourd'hui.
+Merci, David. J'ai le sentiment que quelqu'un de spécial va se montrer aujourd'hui.
+Ta complice, oui. Mais c'est moi qui lis les notes, David.
+Merci, David. Restez sur la route aujourd'hui. Ça a l'air simple. Ça ne l'est pas.
+Merci, David. Et oui, j'ai déjà fait le café. De rien.
+Bonjour, David. Tu as l'air d'avoir bu plus de café que moi aujourd'hui.
+Merci, David, et bonjour à tous. Attachez vos ceintures, ça va être une belle journée.
+Avec plaisir, David. On ne gagne pas la daily au premier virage, mais on peut la perdre.
 
 ## ask_chat | lead | normal
-Vivienne, tu en as vu plein, des comme ça. Qu'est-ce qui te passe par la tête ?
-Alors Vivienne, c'est quoi le secret sur une spéciale pareille ?
-Vivienne, un peu de sagesse pendant qu'on regarde.
-Qu'est-ce que tu en penses jusqu'ici, Vivienne ?
-Vivienne, si tu étais dans cette voiture maintenant, tu penserais à quoi ?
-Parle-moi, Vivienne. Qu'est-ce que tu vois là-dehors ?
-Vivienne, tu as ce regard. Quelque chose en tête ?
-Vivienne, qu'est-ce que les gens à la maison ne réalisent pas ?
-Un moment calme, Vivienne. Apprends-nous quelque chose.
-Vivienne, c'est quoi le conseil que tu donnerais à un pilote avant cette spéciale ?
-Ton avis, Vivienne ?
-Vivienne, éclaire-moi. Moi, je ne fais que crier.
-Vivienne, qu'est-ce qui sépare les bons des très bons ici ?
-À toi, Vivienne. Quelque chose qui t'accroche l'œil ?
-Vivienne, qu'est-ce que tu griffonnes dans ce carnet ?
-Je te vois réfléchir, Vivienne. Vas-y.
-Vivienne, c'est comment, vraiment, dans la voiture sur une spéciale comme ça ?
-Vivienne, tu es bien silencieuse. D'habitude, ça veut dire que tu as repéré quelque chose.
+Ava, tu en as vu plein, des comme ça. Qu'est-ce qui te passe par la tête ?
+Alors Ava, c'est quoi le secret sur une spéciale pareille ?
+Ava, un peu de sagesse pendant qu'on regarde.
+Qu'est-ce que tu en penses jusqu'ici, Ava ?
+Ava, si tu étais dans cette voiture maintenant, tu penserais à quoi ?
+Parle-moi, Ava. Qu'est-ce que tu vois là-dehors ?
+Ava, tu as ce regard. Quelque chose en tête ?
+Ava, qu'est-ce que les gens à la maison ne réalisent pas ?
+Un moment calme, Ava. Apprends-nous quelque chose.
+Ava, c'est quoi le conseil que tu donnerais à un pilote avant cette spéciale ?
+Ton avis, Ava ?
+Ava, éclaire-moi. Moi, je ne fais que crier.
+Ava, qu'est-ce qui sépare les bons des très bons ici ?
+À toi, Ava. Quelque chose qui t'accroche l'œil ?
+Ava, qu'est-ce que tu griffonnes dans ce carnet ?
+Je te vois réfléchir, Ava. Vas-y.
+Ava, c'est comment, vraiment, dans la voiture sur une spéciale comme ça ?
+Ava, tu es bien silencieuse. D'habitude, ça veut dire que tu as repéré quelque chose.
 
 ## ask_car | lead | normal
-Vivienne, parle-nous de cette voiture.
-Vivienne, c'est quoi l'histoire de cette machine ?
-Tu en penses quoi, de la voiture, Vivienne ?
-Vivienne, tu connais tes voitures. Qu'est-ce qu'elle a de spécial, celle-là ?
-Vivienne, tu aimerais piloter celle-ci ici ?
-Raconte-moi la voiture, Vivienne. Moi, j'aime juste le bruit qu'elle fait.
+Ava, parle-nous de cette voiture.
+Ava, c'est quoi l'histoire de cette machine ?
+Tu en penses quoi, de la voiture, Ava ?
+Ava, tu connais tes voitures. Qu'est-ce qu'elle a de spécial, celle-là ?
+Ava, tu aimerais piloter celle-ci ici ?
+Raconte-moi la voiture, Ava. Moi, j'aime juste le bruit qu'elle fait.
 
 ## ask_moment | lead | high
-Vivienne, qu'est-ce qui s'est passé ?
-Tu as vu quoi, Vivienne ?
-Vivienne, explique-nous ça.
-Ooh. Vivienne, comment c'est arrivé ?
-Vivienne, il s'est passé quoi, là ?
-Vivienne, j'ai besoin de ton œil d'experte.
-Tu en penses quoi, Vivienne ?
-Vivienne, c'est le pilote ou la route ?
-Vivienne, tu as vu ça ?
-Ton verdict sur celle-là, Vivienne ?
-Vivienne, ça leur a coûté combien ?
-Oh là là. Vivienne, qu'est-ce qui a cloché ?
-Vivienne, c'est aussi grave que ça en avait l'air ?
+Ava, qu'est-ce qui s'est passé ?
+Tu as vu quoi, Ava ?
+Ava, explique-nous ça.
+Ooh. Ava, comment c'est arrivé ?
+Ava, il s'est passé quoi, là ?
+Ava, j'ai besoin de ton œil d'experte.
+Tu en penses quoi, Ava ?
+Ava, c'est le pilote ou la route ?
+Ava, tu as vu ça ?
+Ton verdict sur celle-là, Ava ?
+Ava, ça leur a coûté combien ?
+Oh là là. Ava, qu'est-ce qui a cloché ?
+Ava, c'est aussi grave que ça en avait l'air ?
 
 ## ask_finish | lead | high
-Vivienne, tu en penses quoi, de ce passage ?
-Ton verdict, Vivienne ?
-Vivienne, tu notes ça comment ?
-Qu'est-ce que tu as pensé de ça, Vivienne ?
-Vivienne, où s'est joué le temps ?
-Vivienne, une note sur dix ?
-Alors, Vivienne, on dit quoi ?
-Vivienne, raconte-nous ce passage.
-Vivienne, tu serais contente à leur place ?
-Vivienne, résume-nous celle-là.
+Ava, tu en penses quoi, de ce passage ?
+Ton verdict, Ava ?
+Ava, tu notes ça comment ?
+Qu'est-ce que tu as pensé de ça, Ava ?
+Ava, où s'est joué le temps ?
+Ava, une note sur dix ?
+Alors, Ava, on dit quoi ?
+Ava, raconte-nous ce passage.
+Ava, tu serais contente à leur place ?
+Ava, résume-nous celle-là.
 
 ## ask_studio | lead | normal
-Vivienne, explique-nous les temps.
-Qu'est-ce que te dit le classement, Vivienne ?
-Vivienne, quelque chose te saute aux yeux dans ces chiffres ?
-Vivienne, qui est fort aujourd'hui ?
-À toi, Vivienne. Fais-nous comprendre tout ça.
-Vivienne, où se gagne le temps sur cette spéciale ?
-Vivienne, il y a un temps là-haut qui peut être battu ?
+Ava, explique-nous les temps.
+Qu'est-ce que te dit le classement, Ava ?
+Ava, quelque chose te saute aux yeux dans ces chiffres ?
+Ava, qui est fort aujourd'hui ?
+À toi, Ava. Fais-nous comprendre tout ça.
+Ava, où se gagne le temps sur cette spéciale ?
+Ava, il y a un temps là-haut qui peut être battu ?
 
 ## ack_colour | lead | normal
-Bien dit, Vivienne.
-Je ne pourrais pas être plus d'accord, Vivienne.
-Sages paroles, Vivienne.
-Excellent point, Vivienne.
+Bien dit, Ava.
+Je ne pourrais pas être plus d'accord, Ava.
+Sages paroles, Ava.
+Excellent point, Ava.
 Vous l'avez entendu ici en premier.
-Très vrai, Vivienne. Très vrai.
-Vivienne, j'apprends quelque chose tous les jours avec toi.
-Exactement, Vivienne.
-Je note ça, Vivienne.
-Et c'est pour ça que c'est toi l'experte, Vivienne.
-Absolument, Vivienne.
-Vivienne, tu devrais écrire un livre.
-C'est exactement ce que je pensais, Vivienne. Enfin, à peu près.
-Merci, Vivienne. Passionnant.
-Vivienne sait. Vivienne sait toujours.
-Vivienne, ça va finir sur un t-shirt.
-Tout à fait d'accord, Vivienne.
+Très vrai, Ava. Très vrai.
+Ava, j'apprends quelque chose tous les jours avec toi.
+Exactement, Ava.
+Je note ça, Ava.
+Et c'est pour ça que c'est toi l'experte, Ava.
+Absolument, Ava.
+Ava, tu devrais écrire un livre.
+C'est exactement ce que je pensais, Ava. Enfin, à peu près.
+Merci, Ava. Passionnant.
+Ava sait. Ava sait toujours.
+Ava, ça va finir sur un t-shirt.
+Tout à fait d'accord, Ava.
 
 ## ack_funny | lead | normal
-Ha ! Très bonne, Vivienne.
-Ha ha ! Vivienne, tu es en forme aujourd'hui.
-Vivienne ! J'ai failli recracher mon café.
-Ha ! Je te la vole, celle-là, Vivienne.
-Oh, Vivienne. Tu es terrible. J'adore.
+Ha ! Très bonne, Ava.
+Ha ha ! Ava, tu es en forme aujourd'hui.
+Ava ! J'ai failli recracher mon café.
+Ha ! Je te la vole, celle-là, Ava.
+Oh, Ava. Tu es terrible. J'adore.
 Ha ! Celle-là va dans le bêtisier.
-Vivienne, s'il te plaît, j'essaie de rester professionnel.
-Ha ! Génial, Vivienne.
-Vivienne, arrête ! Ha !
+Ava, s'il te plaît, j'essaie de rester professionnel.
+Ha ! Génial, Ava.
+Ava, arrête ! Ha !
 Ha ! Je vais faire comme si je n'avais rien entendu.
 
 ## colour_ask | colour | normal
-Tu en penses quoi, Rémy, ils peuvent tenir ce rythme jusqu'au bout ?
-Rémy, honnêtement, comment tu vois la fin de ce passage ?
-Rémy, tu signerais pour ce rythme si tu étais à leur place ?
-Alors Rémy, c'est un passage de top dix ou pas ?
-Rémy, ils poussent trop, tu crois ?
-C'est quoi ton instinct sur celui-là, Rémy ?
-Rémy, si tu devais parier, ils finissent où ?
-Rémy, des pronostics ?
-Tu crois qu'ils peuvent trouver encore un peu, Rémy ?
-Allez, Rémy. Il va finir où, celui-là ?
+Tu en penses quoi, David, ils peuvent tenir ce rythme jusqu'au bout ?
+David, honnêtement, comment tu vois la fin de ce passage ?
+David, tu signerais pour ce rythme si tu étais à leur place ?
+Alors David, c'est un passage de top dix ou pas ?
+David, ils poussent trop, tu crois ?
+C'est quoi ton instinct sur celui-là, David ?
+David, si tu devais parier, ils finissent où ?
+David, des pronostics ?
+Tu crois qu'ils peuvent trouver encore un peu, David ?
+Allez, David. Il va finir où, celui-là ?
 
 ## lead_answer | lead | normal
-Demande-moi à l'arrivée, Vivienne. Cette spéciale m'a déjà eu.
-Trop tôt pour le dire, Vivienne. Mais je regarde de près.
-Je ne fais jamais de pronostics, Vivienne. Ça se retourne toujours contre moi.
-Honnêtement ? Aucune idée, Vivienne. C'est ça qui est bien.
-On le saura bien assez tôt, Vivienne.
-Vivienne, mon instinct dit une chose, ma tête en dit une autre. Regardons.
-Je te dirai quand ils auront franchi la ligne, Vivienne.
-Vivienne, c'est le chrono qui décide, et le chrono se fiche de mon avis.
-Ha, tu n'auras pas de pronostic de ma part, Vivienne.
-Ne portons pas la poisse, Vivienne.
+Demande-moi à l'arrivée, Ava. Cette spéciale m'a déjà eu.
+Trop tôt pour le dire, Ava. Mais je regarde de près.
+Je ne fais jamais de pronostics, Ava. Ça se retourne toujours contre moi.
+Honnêtement ? Aucune idée, Ava. C'est ça qui est bien.
+On le saura bien assez tôt, Ava.
+Ava, mon instinct dit une chose, ma tête en dit une autre. Regardons.
+Je te dirai quand ils auront franchi la ligne, Ava.
+Ava, c'est le chrono qui décide, et le chrono se fiche de mon avis.
+Ha, tu n'auras pas de pronostic de ma part, Ava.
+Ne portons pas la poisse, Ava.
 
 ## cut_in | lead | high
-Pardon Vivienne, garde cette idée !
-Attends, Vivienne, regarde ça !
-Désolé de t'interrompre, Vivienne !
-Attends, attends, Vivienne, regarde !
-Vivienne, pardon, il faut qu'on aille voir ça !
-Une seconde, Vivienne !
-Oh, pardon Vivienne, il se passe quelque chose !
-Vivienne, on y reviendra. Regarde ça !
+Pardon Ava, garde cette idée !
+Attends, Ava, regarde ça !
+Désolé de t'interrompre, Ava !
+Attends, attends, Ava, regarde !
+Ava, pardon, il faut qu'on aille voir ça !
+Une seconde, Ava !
+Oh, pardon Ava, il se passe quelque chose !
+Ava, on y reviendra. Regarde ça !
 
 ## split_fastest_big | lead | peak
-Vivienne, tu vois cet intermédiaire ?
-Oh là là, Vivienne, regarde ce temps !
-Vivienne ! C'est bien en dessous du meilleur !
+Ava, tu vois cet intermédiaire ?
+Oh là là, Ava, regarde ce temps !
+Ava ! C'est bien en dessous du meilleur !
 
 ## split_fastest_small | lead | high
-Vivienne, c'est plus rapide que tout le monde à ce point !
-Regarde ça, Vivienne, ils sont devant !
+Ava, c'est plus rapide que tout le monde à ce point !
+Regarde ça, Ava, ils sont devant !
 
 ## stop | lead | peak
-Oh non ! Vivienne, ils sont arrêtés !
-Vivienne, ils ne bougent plus !
+Oh non ! Ava, ils sont arrêtés !
+Ava, ils ne bougent plus !
 
 ## impact | lead | peak
-Ooh, Vivienne, gros choc !
-Ouille ! Vivienne, tu as entendu ça ?
+Ooh, Ava, gros choc !
+Ouille ! Ava, tu as entendu ça ?
 
 ## big_moment | lead | peak
-Whoa ! Vivienne, tu as vu ça ?
-Vivienne ! C'était presque la catastrophe !
+Whoa ! Ava, tu as vu ça ?
+Ava ! C'était presque la catastrophe !
 
 ## jump | lead | high
-Vivienne, regarde ce saut !
-Ils volent, Vivienne !
+Ava, regarde ce saut !
+Ils volent, Ava !
 
 ## finish_fastest | lead | peak
-Ils l'ont fait, Vivienne ! Meilleur temps du jour !
-Vivienne, c'est la nouvelle référence ! Incroyable !
+Ils l'ont fait, Ava ! Meilleur temps du jour !
+Ava, c'est la nouvelle référence ! Incroyable !
 
 ## colour_good | colour | high
-Rémy, c'est vraiment impressionnant.
-Je te l'avais dit, Rémy. Celui-là avait l'air rapide.
-Oh, j'adore ça, Rémy. Un vrai engagement.
-C'est une déclaration, Rémy.
+David, c'est vraiment impressionnant.
+Je te l'avais dit, David. Celui-là avait l'air rapide.
+Oh, j'adore ça, David. Un vrai engagement.
+C'est une déclaration, David.
 
 ## colour_bad | colour | calm
-Pas idéal, Rémy. Pas idéal du tout.
-Ça va faire mal, Rémy. Mais il reste de la route.
-Rémy, je pense qu'ils seront un peu déçus de ça.
+Pas idéal, David. Pas idéal du tout.
+Ça va faire mal, David. Mais il reste de la route.
+David, je pense qu'ils seront un peu déçus de ça.
 
 ## colour_finish | colour | normal
-Eh bien, Rémy, ils seront plutôt contents de ça, je pense.
-Rémy, il y a beaucoup à apprendre d'un passage comme ça.
-Un effort solide, Rémy. Rien de bête, et ça compte beaucoup.
-Tu sais quoi, Rémy ? J'aurais signé pour ça avant le départ.
+Eh bien, David, ils seront plutôt contents de ça, je pense.
+David, il y a beaucoup à apprendre d'un passage comme ça.
+Un effort solide, David. Rien de bête, et ça compte beaucoup.
+Tu sais quoi, David ? J'aurais signé pour ça avant le départ.
 
 ## colour_fastest | colour | high
-Rémy, c'était magnifique. Absolument magnifique.
-Oh, Rémy, c'est un passage spécial. J'ai la chair de poule.
-Rémy, ce temps va être très dur à battre.
+David, c'était magnifique. Absolument magnifique.
+Oh, David, c'est un passage spécial. J'ai la chair de poule.
+David, ce temps va être très dur à battre.
 
 ## colour_stop | colour | normal
-Oh là là, Rémy. Je crois qu'ils ont trouvé le décor.
-Eh bien, Rémy, c'est le risque sur une spéciale comme ça.
-C'est déchirant, Rémy. Voyons s'ils peuvent repartir.
+Oh là là, David. Je crois qu'ils ont trouvé le décor.
+Eh bien, David, c'est le risque sur une spéciale comme ça.
+C'est déchirant, David. Voyons s'ils peuvent repartir.
 
 ## colour_impact | colour | normal
-Rémy, je l'ai senti d'ici.
-Ça avait l'air coûteux, Rémy.
+David, je l'ai senti d'ici.
+Ça avait l'air coûteux, David.
 
 ## colour_moment | colour | normal
-Rémy, je crois que ça leur a coûté quelques années de vie.
-Oh, Rémy, je retenais mon souffle.
-Rémy, le copilote aura quelque chose à dire là-dessus.
+David, je crois que ça leur a coûté quelques années de vie.
+Oh, David, je retenais mon souffle.
+David, le copilote aura quelque chose à dire là-dessus.
 
 ## colour_reset | colour | normal
-Eh bien, Rémy, c'est une façon de revenir sur la route.
-De retour en piste, Rémy. Du temps perdu, mais ils sont toujours dans le coup.
+Eh bien, David, c'est une façon de revenir sur la route.
+De retour en piste, David. Du temps perdu, mais ils sont toujours dans le coup.
 
 ## colour_launch | colour | normal
-Bon départ, Rémy. Net sur la ligne.
-Rémy, les premiers virages vont nous en dire beaucoup.
+Bon départ, David. Net sur la ligne.
+David, les premiers virages vont nous en dire beaucoup.
 
 ## colour_jump | colour | normal
-Rémy, j'aimerais bien savoir ce que cet atterrissage leur a fait.
-Joli saut, Rémy. Et atterrissage bien droit.
+David, j'aimerais bien savoir ce que cet atterrissage leur a fait.
+Joli saut, David. Et atterrissage bien droit.

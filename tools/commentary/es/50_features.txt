@@ -1,0 +1,441 @@
+# Lo que el inglés recibió en el juego desde el 1 de diciembre de 2026 (TV, ranked, radio del equipo, estudio, datos
+# de los pilotos), en español (el usuario, 2 dic. 2026: "la misma calidad que el inglés"). Los mismos grupos.
+# Números y países ({GAP}, {RANK}, {COUNTRY}...) son clips aparte (numbers.py): "por {COUNTRY}", "desde {COUNTRY}".
+
+## gap_leader | lead | normal
+Ahora mismo, {GAP} por detrás del líder.
+{GAP} del líder de momento.
+Son {GAP} de desventaja con el líder.
+La diferencia con el líder: {GAP}.
+{GAP} cedidos al líder.
+{GAP} del mejor tiempo, por ahora.
+De momento, {GAP} de la cabeza.
+{GAP} del mejor tiempo hasta ahora.
+El ritmo del líder es {GAP} más rápido.
+{GAP} de desventaja, y peleando.
+Se mueve a {GAP} del líder.
+{GAP} perdidos con el líder ahora mismo.
+Son {GAP} de desventaja. A ver si se pueden recuperar.
+{GAP} del líder, todavía en la pelea.
+{GAP} del mejor tiempo.
+Actualmente a {GAP} del líder.
+
+## gap_leader_up | lead | high
+¡{GAP} de ventaja sobre el líder!
+¡{GAP} mejor que el líder ahora mismo!
+¡Son {GAP} más rápido que el líder!
+¡{GAP} mejor que el tiempo de referencia!
+¡{GAP} por delante del mejor tiempo, de momento!
+¡Va con {GAP} de ventaja sobre el líder!
+¡{GAP} por delante del líder!
+¡{GAP} mejor! ¡Nuevo líder en la carretera!
+¡{GAP} por delante del mejor tiempo!
+¡Ahora mismo, {GAP} por delante del líder!
+
+## colour_gap_leader | colour | normal
+{GAP} del líder, Tristán.
+{GAP} de la cabeza. Está a tiro.
+{GAP} por detrás. Necesitará una segunda mitad limpia.
+{GAP} del mejor tiempo. Esto no se ha acabado.
+La diferencia es de {GAP}.
+{GAP} del líder. Lo bastante cerca para soñar.
+{GAP} de desventaja. Habrá que apretar.
+{GAP} del líder. Todavía puede darse la vuelta.
+{GAP} del mejor tiempo. Respetable.
+{GAP} de desventaja. Creo que todavía queda velocidad ahí.
+
+## resume_lead | lead | normal
+En fin, Ximena, ¿dónde estábamos?
+Perdona, Ximena, ¿qué decías?
+Vale, volvamos a lo nuestro. Sigue, Ximena.
+A ver, ¿por dónde iba?
+En fin, como decía.
+¿Dónde estábamos? Ah, sí.
+Perdona, Ximena. Continúa.
+Vale, falsa alarma. ¿Dónde estábamos?
+En fin, volvamos a lo importante.
+Bueno, perdona, sigue.
+Pues como te decía, Ximena.
+Seguimos. ¿Dónde estábamos, Ximena?
+Vale, solucionado. ¿Dónde estábamos?
+En fin. Ximena, me estabas contando algo.
+Retomemos eso.
+Perdona, ¿a dónde quería llegar?
+
+## resume_colour | colour | normal
+En fin, como decía.
+A ver, ¿por dónde iba? Ah, sí.
+Como te decía, Tristán.
+Volvamos a nuestra charla.
+¿Dónde estábamos? Ah, sí.
+Bueno. Seguimos.
+En fin, Tristán, antes de todo eso.
+Entonces, ¿por dónde iba?
+Bueno, como decía.
+Vale, antes de que nos interrumpieran tan groseramente.
+En fin, estaba diciendo.
+Sigamos, Tristán.
+¿Dónde lo habíamos dejado? Ah, claro.
+Como iba a decir.
+Bueno. Seguimos donde lo dejamos.
+Vale, ¿dónde estábamos, Tristán?
+
+## resume_reporter | reporter | normal
+En fin, ¿por dónde iba? ¡Ah, sí!
+¡Conmigo otra vez! ¡Como decía!
+¡Vale, de vuelta en el tramo! ¿Dónde estábamos?
+¡Pues como decía, aquí abajo!
+¡Perdón, el público hacía ruido! ¿Por dónde iba?
+¡Vale, sigo desde el tramo!
+¡En fin! ¡Como decía!
+¡Bueno, de vuelta a la cuneta!
+
+## fact_rank | lead | normal
+Número {RANK} del mundo.
+Número {RANK} del ranking mundial.
+Ranking mundial: número {RANK}, amigos.
+Es el número {RANK} del mundo.
+Número {RANK} del mundo en ACR Daily.
+Llega aquí como número {RANK} del mundo.
+Actualmente número {RANK} del ranking mundial.
+Un piloto número {RANK} del mundo.
+El número {RANK} del mundo, ahora en el tramo.
+Puesto {RANK} en el mundo.
+
+## fact_top | lead | high
+¡Uno de los diez mejores pilotos del mundo, amigos!
+¡Un piloto del top diez mundial!
+¡Este es uno de los mejores del mundo!
+¡Un auténtico peso pesado, top diez mundial!
+¡Top diez mundial! ¡Esto tiene que ir rapidísimo!
+¡La élite mundial, aquí mismo!
+¡Clase mundial, entre los diez primeros del ranking!
+¡Un piloto del top diez del mundo! ¡Atentos!
+
+## colour_fact_rank | colour | normal
+Número {RANK} del mundo, Tristán. Sabe lo que hace.
+Número {RANK} del ranking mundial. Muy respetable.
+Número {RANK} del mundo. A ver si pilota como tal.
+Número {RANK} del mundo, Tristán. Detrás hay muchos buenos tramos.
+Número {RANK} del mundo. Espero un tramo limpio.
+Número {RANK} del ranking, y subiendo, apuesto.
+Número {RANK} del mundo, Tristán. Interesante de ver.
+Puesto {RANK} en el mundo. Sólido.
+
+## fact_country | lead | normal
+¡Corriendo por {COUNTRY}!
+Llegado desde {COUNTRY}.
+Representando a {COUNTRY} hoy.
+Nuestro piloto corre por {COUNTRY}.
+El orgullo de su país, en el tramo, por {COUNTRY}.
+Con la bandera bien alta, por {COUNTRY}.
+¡Un saludo a todos los que nos ven desde {COUNTRY}!
+Este piloto corre por {COUNTRY}.
+Desde {COUNTRY}, y parece rápido.
+¡Un gran aplauso para {COUNTRY}!
+
+## colour_fact_country | colour | normal
+Representando a {COUNTRY}, Tristán.
+Un piloto que corre por {COUNTRY}. Precioso.
+Corre por {COUNTRY}. Seguro que hay fans viéndolo en casa.
+Hay pilotos rápidos en el ranking que corren por {COUNTRY}.
+Con la bandera bien alta, por {COUNTRY}, Tristán.
+Alguien está animando ahora mismo desde {COUNTRY}.
+
+## fact_rating | lead | normal
+Un rating de piloto de {RATING}.
+Llega a este tramo con un rating de {RATING}.
+Rating {RATING}, amigos.
+Su rating: {RATING}.
+Es un rating de {RATING}.
+Un rating de {RATING}. A ver si se lo gana.
+
+## fact_races | lead | normal
+{RACES} carreras en su historial.
+Ha disputado {RACES} carreras en ACR Daily.
+Son {RACES} carreras de experiencia.
+{RACES} carreras hasta ahora, y contando.
+Un veterano de {RACES} carreras.
+{RACES} carreras a sus espaldas.
+
+## colour_fact_races | colour | normal
+{RACES} carreras, Tristán. Eso es experiencia.
+Ha disputado {RACES} carreras. Conoce bien estas dailies.
+{RACES} carreras en el historial. Se nota en las trazadas.
+{RACES} carreras. Son muchos tramos aprendidos.
+Con {RACES} carreras a sus espaldas, nada debería sorprenderle.
+{RACES} carreras, Tristán. Un habitual.
+
+## battle_ahead | lead | high
+¡{GAP} de ventaja sobre otro coche en el tramo ahora mismo!
+¡{GAP} por delante de otro piloto en la carretera! ¡Qué pelea!
+¡Hay otro coche en el tramo, y aquí van {GAP} por delante!
+¡Una batalla contra el crono, y van {GAP} por delante!
+¡{GAP} por delante de un rival ahí fuera!
+¡Dos coches en el tramo, y este va {GAP} por delante!
+¡Está apretado! ¡{GAP} por delante en el crono!
+¡{GAP} por delante en la batalla contra el crono!
+¡Otro coche ahí fuera, {GAP} por detrás en el crono!
+¡Lidera ese duelo por {GAP}!
+
+## battle_behind | lead | high
+¡{GAP} por detrás de otro coche en el tramo! ¡Hay pelea!
+¡{GAP} de desventaja con un rival ahí fuera!
+¡Otro coche en la carretera es {GAP} más rápido en el crono!
+¡Una batalla contra el crono, y van {GAP} por detrás!
+¡Dos coches en el tramo, y este va {GAP} por detrás!
+¡Va a la caza! ¡{GAP} por detrás en el crono!
+¡{GAP} por detrás de otro piloto! ¿Podrá alcanzarle?
+¡Está apretado! ¡{GAP} de desventaja en el duelo contra el crono!
+¡Un rival ahí fuera le saca {GAP}!
+¡{GAP} por detrás en ese duelo!
+
+## colour_battle | colour | normal
+Dos a la vez en el tramo, Tristán. Esto es lo que me encanta.
+Una batalla contra el crono. Ninguno sabe lo cerca que está el otro.
+No se ven, pero el crono los ve a los dos.
+Es un duelo sin un solo adelantamiento.
+Me encanta esto. Dos tramos, una pelea, y nadie en el mismo trozo de carretera.
+El más valiente en el último sector se lo lleva.
+Imagínate si lo supieran. Los dos encontrarían otra décima.
+Esto se va a decidir en el último kilómetro.
+Una auténtica pelea contra el cronómetro, Tristán.
+Dos pilotos, el mismo tramo, a un latido de distancia.
+
+## radio_intro | reporter | high
+¡Y tenemos su radio del equipo! ¡Escuchad!
+¡Nos han dejado un mensaje! ¡Aquí está, directo desde el coche!
+¡Escuchémosles! ¡Radio del equipo, ya!
+¡Tengo su mensaje de radio aquí mismo! ¡Escuchad esto!
+¡Directo desde la cabina! ¡Aquí está su mensaje!
+¡Nos han mandado un mensaje de voz! ¡Escuchad, chicos!
+¡Radio del equipo, en directo desde el tramo! ¡Vamos allá!
+¡Esto es lo que dijeron por radio!
+¡Escucha este, Tristán! ¡Su mensaje de radio!
+¡Ponemos su mensaje! ¡Radio del equipo!
+¡Me encanta este momento! ¡Aquí está su radio!
+¡Han grabado algo para nosotros! ¡Aquí está!
+
+## radio_self | reporter | high
+¡Eh, creo que nos estás viendo! ¡Aquí está el mensaje que nos acabas de mandar!
+¡Oh, mirad quién se ha conectado! ¡Aquí está tu radio de antes!
+¡Bienvenido al programa! ¡Tenemos tu mensaje aquí mismo! ¡Escucha!
+¡Sales en la tele! ¡Esto es lo que nos dijiste después de tu tramo!
+¡Eh, eres tú en la radio! ¡Escucha esto!
+¡Te he guardado el mensaje! ¡Aquí está, radio del equipo!
+¡Mirad quién está aquí! ¡Ponemos tu mensaje!
+¡Este es tu momento! ¡Tu radio del equipo, en directo en ACR Daily TV!
+
+## radio_react | lead | normal
+¡Ja! ¡Me encanta!
+¡Gracias por el mensaje!
+¡Directo del corazón!
+¡Qué bueno oír a los propios pilotos!
+¡Ese es el espíritu!
+¡Me encanta oír las voces de los pilotos!
+Genial. ¡Gracias por eso!
+¡De eso se trata todo esto!
+¡Se nota la adrenalina!
+¡Gracias por mandarlo!
+¡Vaya mensaje!
+¡Seguid mandándolos, amigos!
+
+## radio_react | colour | normal
+Qué bonito de escuchar. De verdad.
+¡Gracias! Gran mensaje.
+Me encanta oírlo con sus propias palabras.
+Se nota que lo han disfrutado.
+Eso es lo que hace especial el programa, Tristán.
+Sincero y directo desde el coche. Me encanta.
+Gracias por tomaros el tiempo de mandarlo.
+Lo mejor del programa: las voces de los pilotos.
+
+## welcome_ranked | lead | high
+¡Bienvenidos a ACR Daily TV, y es hora de ranked! ¡Soy Tristán, Ximena está aquí, y la sesión está en marcha!
+¡Hola y bienvenidos a una sesión ranked en ACR Daily TV! ¡Puntos de rating en juego, amigos!
+¡Bienvenidos a todos! ¡Es ranked, un coche cada vez, cada tramo cuenta!
+¡Es una sesión ranked, y estamos en directo! ¡Soy Tristán, con Ximena, a ver quién sube en el ranking!
+¡Bienvenidos al ranked en ACR Daily TV! ¡La cola está lista, los tramos también!
+¡Hola, aficionados al rally! ¡Hay una sesión ranked en marcha, y seguiremos cada coche!
+¡Bienvenidos! ¡Es ranked, es en directo, y el ranking mundial está a punto de moverse!
+¡Qué bien teneros con nosotros en una sesión ranked! ¡Tristán y Ximena, aquí en cada tramo!
+¡Bienvenidos al show del ranked! ¡Un piloto cada vez en el tramo, sin dónde esconderse!
+¡Hola y bienvenidos! ¡Hora de la sesión ranked, y hoy el rating de alguien va a subir!
+¡Es ranked en ACR Daily TV! ¡Poneos cómodos, a la sesión le quedan unos cuantos tramos!
+¡Bienvenidos a todos a una sesión ranked! ¡Soy Tristán, esta es Ximena, vamos allá!
+¡El ranked está en directo! ¡Bienvenidos a ACR Daily TV, donde cada segundo son puntos de rating!
+¡Bienvenidos a la sesión! ¡Un rally ranked completo, y estamos con vosotros hasta el final!
+¡Hola a todos! ¡Hora de ranked, y los pilotos se ponen en fila uno a uno!
+¡Bienvenidos a ACR Daily TV! ¡Es una sesión ranked, y hay mucho en juego!
+
+## welcome_special | lead | high
+¡Bienvenidos a un evento especial en ACR Daily TV! ¡Este es un poco diferente, amigos!
+¡Hola y bienvenidos! ¡Hoy hay un evento especial, y no nos lo perderíamos por nada!
+¡Bienvenidos a todos a un evento muy especial! ¡Soy Tristán, Ximena está aquí, vamos allá!
+¡Es un evento especial en ACR Daily TV! ¡Algo diferente, algo divertido!
+¡Bienvenidos al evento especial! ¡Poneos cómodos, esto va a estar bien!
+¡Hola, aficionados al rally! ¡Un evento especial, en directo, y seguimos cada coche!
+¡Bienvenidos! ¡Hora del evento especial, y los tramos nos esperan!
+¡Bienvenidos a la retransmisión del evento especial de ACR Daily TV! ¡Tristán y Ximena, hasta el final!
+¡Es un evento especial, amigos! ¡A ver quién lo convierte en su día!
+¡Hola y bienvenidos a un evento especial! ¡Uno de los grandes momentos del calendario!
+
+## intro_ranked | colour | normal
+Gracias, Tristán. Las sesiones ranked son mis favoritas. Presión de verdad, puntos de verdad.
+Encantada de estar aquí. En ranked gana la regularidad en cada tramo.
+Gracias, Tristán. Un coche cada vez, así que veremos cada tramo entero.
+Hola a todos. En ranked es donde el ranking mundial se mueve de verdad.
+Gracias, Tristán. Una sesión limpia vale más que un tramo heroico, siempre.
+Encantada de estar aquí. He mirado la lista de inscritos, y el nivel es alto.
+Gracias. En una sesión ranked cuenta cada tramo. No hay tramos de relleno.
+Encantada, Tristán. A ver quién gestiona mejor la presión.
+Gracias, Tristán. La cola lo hace justo. Cada uno tiene el tramo para sí solo.
+Hola a todos. Aquí es donde se hacen las reputaciones.
+
+## intro_special | colour | normal
+Gracias, Tristán. Los eventos especiales siempre sacan lo mejor de la gente.
+Encantada de estar aquí. Un evento especial es la ocasión para otro tipo de héroe.
+Gracias, Tristán. Me encantan. Puede pasar cualquier cosa.
+Hola a todos. Un evento especial merece un pilotaje especial.
+Gracias. Llevaba toda la semana esperando este.
+Encantada, Tristán. Disfrutemos de este.
+Gracias, Tristán. Los eventos especiales tienen su propio ambiente.
+Hola a todos. Esto va a ser divertido de ver.
+
+## studio_entry | lead | normal
+Echemos un vistazo a la lista de inscritos de esta sesión.
+Estos son los que participan hoy.
+La lista de inscritos. Hay nombres importantes aquí.
+Repasemos los pilotos de esta sesión.
+Este es el plantel de esta sesión.
+¿Quién corre hoy? Aquí está la lista de inscritos.
+Los pilotos que se alinean para esta sesión.
+Veamos quién está en la cola hoy.
+Aquí están todos los que se enfrentan a estos tramos.
+La lista de inscritos, ordenada por ranking mundial.
+Conozcamos a los pilotos de esta sesión.
+Aquí está el plantel, y es fuerte.
+
+## colour_entry | colour | normal
+{COUNT} pilotos en esta sesión, Tristán.
+{COUNT} en la lista de inscritos. Buen plantel.
+Toman parte {COUNT} pilotos. Todos quieren esos puntos.
+La parte alta de esa lista es muy fuerte, Tristán.
+Los favoritos sobre el papel están arriba, pero el ranked nunca es tan sencillo.
+Yo vigilaría a los pilotos de la mitad de la lista. Suelen sorprender.
+Hay nombres con mucha experiencia ahí, Tristán.
+También algunos debutantes en esta sesión. Qué bien.
+Sobre el papel está apretado arriba. En el tramo, ya veremos.
+Un plantel muy igualado. Podría decidirse por décimas.
+{COUNT} pilotos, un coche cada vez. Veremos cada tramo.
+El ranking mundial dice una cosa. El cronómetro puede decir otra.
+
+## studio_session | lead | normal
+Veamos la clasificación de la sesión.
+Así va la sesión hasta ahora.
+La clasificación tras los tramos disputados.
+¿Quién lidera la sesión? Veamos.
+Aquí está la clasificación general de la sesión.
+La clasificación de la sesión, tramo a tramo.
+Revisemos los tiempos acumulados.
+Esta es la foto general de la sesión.
+La sesión hasta ahora. Echemos un vistazo.
+Así están todos en la general.
+
+## colour_session | colour | normal
+Está apretado en cabeza de la sesión, Tristán.
+La regularidad está dando sus frutos en esta clasificación.
+Un solo tramo limpio puede cambiarlo todo en esta tabla.
+El líder tiene margen, pero quedan tramos.
+Algunos pilotos aún no han terminado sus tramos. Esto va a cambiar.
+Eso es lo que se consigue siendo limpio en cada tramo.
+Ya hay diferencias grandes. Los tramos castigan.
+Creo que el próximo tramo va a decidir mucho.
+Los de arriba todavía no han cometido ningún error.
+En una sesión entera cuenta cada segundo, Tristán.
+
+## ranked_stage | lead | high
+¡Y pasamos al tramo número {STAGE} de la sesión!
+¡Bienvenidos al tramo número {STAGE}!
+¡Al tramo número {STAGE}, la sesión sigue!
+¡Ahora el tramo número {STAGE}, amigos!
+¡Aquí estamos, tramo número {STAGE} de la sesión!
+¡Tramo número {STAGE}, una carretera nueva, la misma presión!
+¡Pasamos al tramo número {STAGE}!
+¡Es el tramo número {STAGE}! ¡A ver quién está en él!
+¡A continuación, el tramo número {STAGE}!
+¡Vamos al tramo número {STAGE}, donde está la acción!
+
+## ranked_final_stage | lead | high
+¡Y estamos en el último tramo de la sesión!
+¡El último tramo de la sesión! ¡Todo se decide ahora!
+¡Último tramo, amigos! ¡La sesión se decide aquí!
+¡Aquí estamos, el último tramo! ¡Todo está en juego!
+¡El último tramo! ¡Ya no hay segundas oportunidades!
+¡Es el último tramo de la sesión! ¡Agarraos!
+¡Hora del último tramo! ¿Quién la va a cerrar?
+¡El último tramo de la sesión, y todo está abierto!
+
+## colour_ranked_stage | colour | normal
+Otro tramo, otro desafío, Tristán.
+Este tramo premia a los valientes, creo.
+Los tiempos aquí podrían ser muy distintos.
+Nadie lo ha corrido todavía hoy. Una carretera nueva.
+Un buen tramo para recuperar tiempo, si vas por detrás.
+Aquí es donde la sesión puede darse la vuelta.
+Habrá que reencontrar el ritmo en esta carretera.
+Tramo a tramo, la sesión va tomando forma.
+Los pilotos cansados fallan en los últimos tramos.
+Este premia un tramo limpio y paciente.
+
+## ranked_over | lead | high
+¡Y la sesión ha terminado! ¡Qué evento!
+¡Todos los pilotos han terminado, y la sesión ha acabado!
+¡Se acabó, amigos! ¡La sesión está hecha!
+¡Y con esto se cierra la sesión! ¡Qué espectáculo!
+¡Ya están todos los tiempos! ¡La sesión ha terminado!
+¡Es el final de la sesión! ¡Un pilotaje fantástico de todos!
+¡El último coche ha llegado, y la sesión está completa!
+¡Y esto es todo en esta sesión!
+¡Han terminado todos! ¡La sesión ha acabado, y el ranking se moverá!
+¡La sesión ha terminado! ¡Qué día de rally!
+
+## colour_ranked_over | colour | normal
+Qué sesión, Tristán. La regularidad en cabeza ha sido extraordinaria.
+Un gran evento. Cada tramo ha tenido su historia.
+Ha sido duro para todos. Enhorabuena a todos.
+El ranking mundial va a verse un poco distinto después de esto.
+Los tramos limpios decidieron el día, como suele pasar.
+Momentos brillantes, momentos dolorosos. Eso es el ranked.
+Me ha encantado. Presión de verdad, del primer coche al último.
+Un resultado merecido. El más rápido en todos los tramos.
+Cada piloto que ha terminado puede estar orgulloso.
+Por eso las sesiones ranked son tan especiales, Tristán.
+
+## ranked_winner | lead | high
+¡Y nuestro ganador de la sesión está en lo más alto de la clasificación! ¡Enhorabuena!
+¡Una enorme enhorabuena al ganador de esta sesión!
+¡La sesión es para el piloto que encabeza esa tabla! ¡Bien pilotado!
+¡Enhorabuena a nuestro ganador! ¡Qué actuación!
+¡El más rápido en todos los tramos se lleva la sesión! ¡Brillante!
+¡Y ahí está nuestro ganador! ¡Fantástico!
+
+## ranked_thanks | lead | normal
+Gracias a todos por acompañarnos en esta sesión.
+Esto es todo en esta sesión. Gracias por vernos, amigos.
+Gracias a cada piloto que ha participado. Nos vemos en la próxima sesión.
+Gracias por vernos. La próxima sesión ranked no está lejos.
+Esta ha sido la sesión. Tristán y Ximena os dan las gracias por vernos.
+Gracias a todos. Qué sesión.
+Hasta la próxima, aficionados al rally. Gracias por vernos.
+Esto es todo por nuestra parte en esta sesión. Cuidaos.
+
+## studio_gap | lead | normal
+A {GAP}.
+{GAP} de la cabeza.
+Solo {GAP} por detrás.
+{GAP} de desventaja.
+Son {GAP} con el líder.
+A {GAP} del primer puesto.
+Solo {GAP} de diferencia.
+A {GAP} del primero.

@@ -1,5 +1,5 @@
 # Les temps dits à voix haute ({TIME} : un temps, {GAP} : un écart, {CLOCK} : l'heure), les ralentis de la TV, la
-# reporter au bord de la spéciale et le sondage des pilotes. Rémy (lead), Vivienne (colour).
+# reporter au bord de la spéciale et le sondage des pilotes. David (lead), Ava (colour).
 
 ## finish_time | lead | high
 Ils arrêtent le chrono en {TIME} !
@@ -22,14 +22,14 @@ Temps officiel : {TIME} !
 {TIME} sur une spéciale pareille. Respect !
 
 ## colour_finish_time | colour | normal
-{TIME}. C'est un effort solide, Rémy.
+{TIME}. C'est un effort solide, David.
 {TIME}. Pas parfait, mais très respectable.
 Ils vont regarder ce {TIME} et se dire qu'il y avait mieux.
 {TIME} sur cette spéciale. J'aurais signé tout de suite.
 Un {TIME}. Propre, à défaut d'être spectaculaire.
 {TIME}. C'est la récompense pour être restés sur la route.
 {TIME}. Il y a quelques dixièmes là-dedans qu'ils voudront récupérer.
-{TIME}, Rémy. Ils seront contents de la plus grande partie.
+{TIME}, David. Ils seront contents de la plus grande partie.
 {TIME}. Un temps avec beaucoup d'engagement dedans.
 {TIME}. Les intermédiaires racontaient l'histoire, l'arrivée la confirme.
 Alors, {TIME}. Voyons qui peut le battre.
@@ -64,7 +64,7 @@ Ils ont perdu {GAP} jusqu'ici.
 {GAP} de retard. Allez, on pousse !
 
 ## colour_split_up | colour | high
-{GAP} d'avance, Rémy. C'est un rythme très sérieux.
+{GAP} d'avance, David. C'est un rythme très sérieux.
 {GAP} devant. Ils portent tellement de vitesse.
 {GAP} de trouvés. D'où ça vient ?
 {GAP} d'avance. S'ils tiennent, c'est une nouvelle référence.
@@ -76,14 +76,14 @@ Ils ont perdu {GAP} jusqu'ici.
 {GAP} d'avance. Ne portons pas la poisse.
 
 ## colour_split_down | colour | normal
-{GAP} de retard, Rémy. Ce n'est pas la fin du monde.
+{GAP} de retard, David. Ce n'est pas la fin du monde.
 {GAP} derrière. Ils sont prudents, je pense.
 {GAP}. Une petite erreur, peut-être.
 {GAP} de retard. La deuxième moitié leur convient mieux.
 {GAP}. Trop prudents dans la première partie.
 {GAP} de retard. Pas un drame sur une spéciale aussi longue.
 {GAP} perdus. Je crois qu'ils ont trop ralenti dans deux virages.
-{GAP}, Rémy. Il leur faudra une fin parfaite.
+{GAP}, David. Il leur faudra une fin parfaite.
 {GAP} de retard. Toujours dans le coup.
 {GAP}. C'est beaucoup à trouver en quelques kilomètres.
 
@@ -100,12 +100,12 @@ Le passage le plus rapide de la journée : {TIME}.
 {TIME}, c'est le chiffre que tout le monde regarde.
 
 ## colour_leader_time | colour | normal
-{TIME} en tête, Rémy. C'est un passage très rapide.
+{TIME} en tête, David. C'est un passage très rapide.
 Le meilleur temps, c'est {TIME}. Je ne suis pas sûre qu'il tombe aujourd'hui.
 {TIME}. Un temps sans aucune erreur dedans.
 {TIME}, c'est la cible. Il faudra un passage courageux pour le battre.
 {TIME}. Je regarde les secteurs : c'est propre partout.
-{TIME}, Rémy. Ça va être difficile à toucher.
+{TIME}, David. Ça va être difficile à toucher.
 {TIME} en tête. Il y a peut-être un dixième dedans. Peut-être.
 {TIME}. C'est la référence pour tous les autres aujourd'hui.
 
@@ -113,7 +113,7 @@ Le meilleur temps, c'est {TIME}. Je ne suis pas sûre qu'il tombe aujourd'hui.
 Il est {CLOCK} ici en cabine, et on est toujours là !
 {CLOCK} à ma montre, et encore plein de rallye à venir !
 Pour ceux qui nous rejoignent, il est {CLOCK} et on est en direct sur ACR Daily !
-Il est {CLOCK}. Quatrième café, Vivienne ?
+Il est {CLOCK}. Quatrième café, Ava ?
 {CLOCK} ici, et la spéciale est toujours ouverte !
 Il est {CLOCK}. Le temps passe vite quand on regarde du rallye !
 Il est {CLOCK}, et l'action continue !
@@ -122,7 +122,7 @@ Il est {CLOCK}, tout le monde. Merci de nous tenir compagnie !
 Je regarde l'heure : {CLOCK}. Parfait pour un peu de rallye !
 
 ## colour_clock_now | colour | normal
-Il est {CLOCK}, Rémy. Ça fait un moment qu'on est là.
+Il est {CLOCK}, David. Ça fait un moment qu'on est là.
 {CLOCK} déjà. Où est passé le temps ?
 Il est {CLOCK}. J'aurais dû apporter un sandwich.
 {CLOCK} à ma montre. Encore le temps de faire les dailies du jour.
@@ -132,36 +132,36 @@ Pour ceux à la maison, il est {CLOCK}. Encore le temps de faire votre propre pa
 Il est {CLOCK}, et le classement bouge encore.
 
 ## scene the_target | studio
-L: Vivienne, c'est quoi le temps à battre aujourd'hui ?
-C: {TIME}, Rémy.
+L: Ava, c'est quoi le temps à battre aujourd'hui ?
+C: {TIME}, David.
 L: C'est battable ?
 C: Tout est battable. Celui-là demande juste un passage parfait.
 
 ## scene what_time_is_it | any
-C: Rémy, il est quelle heure ?
+C: David, il est quelle heure ?
 L: Il est {CLOCK}.
 C: Alors ça fait beaucoup trop longtemps que je te regarde boire du café.
 L: Et je ne compte pas m'arrêter !
 
 ## scene gap_talk | car
-L: C'était combien l'écart au dernier intermédiaire, Vivienne ?
+L: C'était combien l'écart au dernier intermédiaire, Ava ?
 C: {GAP}.
 L: Ils peuvent renverser ça ?
 C: Sur cette spéciale ? On a vu plus étrange.
 
 ## scene milliseconds | studio
-L: Vivienne, un millième de seconde, ça représente quoi en rallye ?
+L: Ava, un millième de seconde, ça représente quoi en rallye ?
 C: Environ trois centimètres à pleine vitesse.
 L: Trois centimètres !
 C: Exactement. Le meilleur temps est de {TIME}. Chaque centimètre compte.
 
 ## scene late_shift | studio
-L: Il est {CLOCK}, Vivienne. Qui roule encore à cette heure-ci ?
-C: Les gens du rallye, Rémy. Ils ne dorment jamais.
+L: Il est {CLOCK}, Ava. Qui roule encore à cette heure-ci ?
+C: Les gens du rallye, David. Ils ne dorment jamais.
 L: Nous non plus, apparemment.
 
 ## scene tenths | car
-C: Les gens ne réalisent pas à quel point les marges sont petites, Rémy.
+C: Les gens ne réalisent pas à quel point les marges sont petites, David.
 L: Des dixièmes de seconde !
 C: Le dernier écart était de {GAP}. Ça fait deux virages, pas plus.
 L: Deux virages et beaucoup de cran.
@@ -301,7 +301,7 @@ On a demandé, ils ont répondu ! Le voici !
 C'est l'heure du sondage des pilotes !
 
 ## poll_talk | colour | normal
-Intéressant. Je ne m'y attendais pas, Rémy.
+Intéressant. Je ne m'y attendais pas, David.
 C'est à peu près ce que je pensais.
 Des réponses honnêtes. J'aime ça.
 Il y a un favori clair, non ?

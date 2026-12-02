@@ -1,0 +1,441 @@
+# Was das Englische seit dem 1. Dezember 2026 im Spiel bekommen hat (TV, Ranked, Teamfunk, Studio, Fahrerfakten), auf
+# Deutsch (der Nutzer, 2. Dez. 2026: "die gleiche Qualität wie Englisch"). Dieselben Gruppen wie im Englischen.
+# Zahlen und Länder ({GAP}, {RANK}, {COUNTRY} ...) sind eigene Clips (numbers.py); Länder im Dativ: "aus {COUNTRY}".
+
+## gap_leader | lead | normal
+Gerade {GAP} Rückstand auf die Spitze.
+{GAP} hinter dem Führenden im Moment.
+Das sind {GAP} auf den Führenden.
+Der Rückstand auf die Spitze: {GAP}.
+{GAP} zurück auf den Führenden.
+{GAP} hinter der Bestzeit, Stand jetzt.
+Im Moment {GAP} Rückstand auf Platz eins.
+{GAP} hinter der bisher schnellsten Zeit.
+Das Tempo des Führenden ist {GAP} schneller.
+{GAP} zurück, und es wird gekämpft.
+Da stehen {GAP} auf den Führenden.
+Gerade {GAP} langsamer als der Führende.
+Das sind {GAP} Rückstand. Mal sehen, ob das noch aufzuholen ist.
+{GAP} hinter dem Führenden, aber noch voll dabei.
+{GAP} auf die Bestzeit.
+Aktuell {GAP} hinter der Spitze.
+
+## gap_leader_up | lead | high
+{GAP} vor dem Führenden!
+Gerade {GAP} schneller als der Führende!
+Das sind {GAP} Vorsprung auf die Spitze!
+{GAP} schneller als die Referenzzeit!
+{GAP} vor der Bestzeit, Stand jetzt!
+Hier wird mit {GAP} Vorsprung gefahren!
+{GAP} Vorsprung auf die Nummer eins!
+{GAP} schneller! Neue Spitze auf der Strecke!
+{GAP} vor der Bestzeit!
+Aktuell {GAP} vor dem Führenden!
+
+## colour_gap_leader | colour | normal
+{GAP} Rückstand auf die Spitze, Florian.
+{GAP} auf den Führenden. Das ist noch drin.
+{GAP} zurück. Da braucht es eine saubere zweite Hälfte.
+{GAP} auf die Bestzeit. Noch ist nichts entschieden.
+Der Rückstand liegt bei {GAP}.
+{GAP} auf die Spitze. Nah genug, um zu träumen.
+{GAP} zurück. Jetzt muss gepusht werden.
+{GAP} auf den Führenden. Das kann noch kippen.
+{GAP} hinter der Bestzeit. Respektabel.
+{GAP} Rückstand. Ich glaube, da ist noch mehr Speed drin.
+
+## resume_lead | lead | normal
+Jedenfalls, Seraphina, wo waren wir?
+Entschuldige, Seraphina, du wolltest sagen?
+Okay, zurück zu unserem Gespräch. Erzähl weiter, Seraphina.
+So, wo war ich?
+Jedenfalls, wie gesagt.
+Wo waren wir? Ach ja.
+Tut mir leid, Seraphina. Mach weiter.
+Okay, Entwarnung. Wo waren wir?
+Jedenfalls, zurück zum Wesentlichen.
+So, entschuldige, erzähl weiter.
+Also, wie ich schon sagte, Seraphina.
+Weiter geht's. Wo waren wir, Seraphina?
+Okay, das wäre geklärt. Wo waren wir?
+Jedenfalls. Seraphina, du hast mir gerade etwas erzählt.
+Machen wir da weiter.
+Entschuldigung, worauf wollte ich hinaus?
+
+## resume_colour | colour | normal
+Jedenfalls, wie ich schon sagte.
+So, wo war ich? Ach ja.
+Wie ich schon sagte, Florian.
+Zurück zu unserem kleinen Plausch.
+Wo waren wir? Ah, ja.
+Okay. Weiter geht's.
+Jedenfalls, Florian, vor all dem.
+Also, wo war ich?
+Gut, wie gesagt.
+Okay, bevor wir so unhöflich unterbrochen wurden.
+Jedenfalls, ich sagte gerade.
+Machen wir weiter, Florian.
+Wo hatten wir aufgehört? Ach, richtig.
+Wie ich gerade sagen wollte.
+So. Wir machen da weiter, wo wir aufgehört haben.
+Okay, wo waren wir, Florian?
+
+## resume_reporter | reporter | normal
+Jedenfalls, wo war ich? Ach ja!
+Zurück zu mir, Leute! Wie gesagt!
+Okay, zurück an der Strecke! Wo waren wir?
+So, wie ich schon sagte, hier unten!
+Entschuldigung, die Fans waren laut! Wo war ich?
+Okay, ich mache an der Strecke weiter!
+Jedenfalls! Wie gesagt!
+So, zurück am Streckenrand!
+
+## fact_rank | lead | normal
+Nummer {RANK} der Weltrangliste.
+Platz {RANK} in der Welt.
+Weltrangliste: Platz {RANK}, Leute.
+Das ist die Nummer {RANK} der Welt.
+Nummer {RANK} der Welt auf ACR Daily.
+Als Nummer {RANK} der Welt geht es hier rein.
+Aktuell Platz {RANK} der Weltrangliste.
+Ein Fahrer auf Platz {RANK} der Welt.
+Die Nummer {RANK} der Welt, jetzt auf der Strecke.
+Platz {RANK} weltweit.
+
+## fact_top | lead | high
+Einer der zehn besten Fahrer der Welt, Leute!
+Ein Top-Ten-Fahrer der Weltrangliste!
+Das ist einer der Allerbesten der Welt!
+Ein echtes Schwergewicht, Top Ten der Welt!
+Top Ten der Welt. Das sollte schnell werden!
+Weltklasse, genau hier!
+Weltklasse, unter den ersten zehn der Rangliste!
+Ein Top-Ten-Fahrer der Welt. Genau hinsehen!
+
+## colour_fact_rank | colour | normal
+Nummer {RANK} der Welt, Florian. Da weiß jemand, was er tut.
+Platz {RANK} der Weltrangliste. Sehr respektabel.
+Nummer {RANK} der Welt. Mal sehen, ob auch so gefahren wird.
+Nummer {RANK} der Welt, Florian. Da stecken viele gute Läufe dahinter.
+Platz {RANK} der Welt. Ich erwarte einen sauberen Lauf.
+Platz {RANK} der Rangliste, und es geht bestimmt noch nach oben.
+Nummer {RANK} der Welt, Florian. Spannend zu beobachten.
+Weltranglistenplatz {RANK}. Solide.
+
+## fact_country | lead | normal
+Hier kommt jemand aus {COUNTRY}!
+Den ganzen Weg aus {COUNTRY}.
+Heute am Start für die Fans in {COUNTRY}.
+Unser Fahrer aus {COUNTRY}.
+Der Stolz aus {COUNTRY}, auf der Strecke.
+Die Fahne weht heute für die Fans in {COUNTRY}.
+Hallo an alle, die in {COUNTRY} zuschauen!
+Hier fährt jemand aus {COUNTRY}.
+Aus {COUNTRY}, und das sieht schnell aus.
+Ein großer Jubel für alle Fans in {COUNTRY}!
+
+## colour_fact_country | colour | normal
+Jemand aus {COUNTRY}, Florian.
+Ein Fahrer aus {COUNTRY}. Wunderbar.
+Aus {COUNTRY}. Da schauen bestimmt Fans zu Hause zu.
+Aus {COUNTRY} kommen ein paar schnelle Leute in der Rangliste.
+Grüße an die Fans in {COUNTRY}, Florian.
+Irgendwo in {COUNTRY} jubelt gerade jemand.
+
+## fact_rating | lead | normal
+Ein Fahrer-Rating von {RATING}.
+Mit einem Rating von {RATING} in diesen Lauf.
+Rating {RATING}, Leute.
+Das Rating: {RATING}.
+Das ist ein Rating von {RATING}.
+Ein Rating von {RATING}. Mal sehen, ob das bestätigt wird.
+
+## fact_races | lead | normal
+{RACES} Rennen auf dem Konto.
+{RACES} Rennen auf ACR Daily gefahren.
+Das sind {RACES} Rennen Erfahrung.
+{RACES} Rennen bisher, Tendenz steigend.
+Ein Veteran mit {RACES} Rennen.
+{RACES} Rennen in den Knochen.
+
+## colour_fact_races | colour | normal
+{RACES} Rennen, Florian. Das ist Erfahrung.
+{RACES} Rennen gefahren. Diese Dailies sind bekanntes Terrain.
+{RACES} Rennen auf dem Konto. Das sieht man an den Linien.
+{RACES} Rennen. Das sind viele gelernte Prüfungen.
+Nach {RACES} Rennen sollte hier nichts mehr überraschen.
+{RACES} Rennen, Florian. Ein Stammgast.
+
+## battle_ahead | lead | high
+{GAP} vor einem anderen Auto auf der Strecke, genau jetzt!
+{GAP} vor einem anderen Fahrer! Was für ein Kampf!
+Da ist noch ein Auto auf der Prüfung, und hier liegen {GAP} Vorsprung!
+Ein Duell gegen die Uhr, und hier sind es {GAP} vorne!
+{GAP} vor einem Rivalen da draußen!
+Zwei Autos auf der Prüfung, und dieses hier liegt {GAP} vorne!
+Es ist eng! {GAP} vorne auf der Uhr!
+{GAP} vorne im Duell gegen die Uhr!
+Noch ein Auto da draußen, {GAP} dahinter auf der Uhr!
+Dieses Duell wird mit {GAP} angeführt!
+
+## battle_behind | lead | high
+{GAP} hinter einem anderen Auto auf der Prüfung! Es wird gekämpft!
+{GAP} Rückstand auf einen Rivalen da draußen!
+Ein anderes Auto auf der Strecke ist {GAP} schneller auf der Uhr!
+Ein Duell gegen die Uhr, und hier sind es {GAP} zurück!
+Zwei Autos auf der Prüfung, und dieses hier liegt {GAP} hinten!
+Die Jagd läuft! {GAP} zurück auf der Uhr!
+{GAP} hinter einem anderen Fahrer! Geht da noch was?
+Es ist eng! {GAP} zurück im Duell gegen die Uhr!
+Ein Rivale da draußen hat {GAP} Vorsprung!
+{GAP} zurück in diesem Duell!
+
+## colour_battle | colour | normal
+Zwei gleichzeitig auf der Prüfung, Florian. Genau das liebe ich.
+Ein Duell gegen die Uhr. Keiner weiß, wie nah der andere ist.
+Sie sehen sich nicht, aber die Uhr sieht beide.
+Ein Duell ganz ohne Überholmanöver.
+Herrlich. Zwei Läufe, ein Kampf, und keiner auf demselben Stück Straße.
+Wer im letzten Sektor mutiger ist, gewinnt das hier.
+Stell dir vor, die wüssten das. Jeder fände noch eine Zehntel.
+Das entscheidet sich auf dem letzten Kilometer.
+Ein echter Kampf gegen die Stoppuhr, Florian.
+Zwei Fahrer, dieselbe Prüfung, nur einen Herzschlag auseinander.
+
+## radio_intro | reporter | high
+Und wir haben den Teamfunk! Hört mal rein!
+Eine Nachricht für uns! Hier ist sie, direkt aus dem Auto!
+Hören wir rein! Teamfunk, jetzt gleich!
+Ich habe die Funknachricht hier! Hört euch das an!
+Direkt aus dem Cockpit! Hier ist die Nachricht!
+Eine Sprachnachricht für uns! Hört mal rein, Leute!
+Teamfunk, live von der Strecke! Los geht's!
+Das war die Ansage am Funk!
+Hör dir das an, Florian! Die Funknachricht!
+Spielen wir die Nachricht ab! Teamfunk!
+Das liebe ich! Hier ist der Teamfunk!
+Da wurde extra etwas für uns aufgenommen! Hier ist es!
+
+## radio_self | reporter | high
+Hey, ich glaube, du schaust gerade zu! Hier ist die Nachricht, die du uns geschickt hast!
+Oh, schaut mal, wer eingeschaltet hat! Hier ist dein Teamfunk von vorhin!
+Willkommen in der Show! Wir haben deine Nachricht! Hör mal rein!
+Du bist im Fernsehen! Hier ist, was du uns nach deinem Lauf gesagt hast!
+Hey, das bist du am Funk! Hör dir das an!
+Ich habe deine Nachricht für dich aufgehoben! Hier ist sie, Teamfunk!
+Schaut mal, wer da ist! Wir spielen deine Nachricht!
+Dein großer Moment! Dein Teamfunk, live bei ACR Daily TV!
+
+## radio_react | lead | normal
+Ha! Herrlich!
+Danke für die Nachricht!
+Direkt von Herzen!
+Toll, die Fahrer selbst zu hören!
+So muss das sein!
+Ich liebe es, die Stimmen der Fahrer zu hören!
+Klasse. Danke dafür!
+Genau darum geht es hier!
+Da hört man das Adrenalin!
+Danke fürs Einschicken!
+Was für eine Nachricht!
+Schickt uns mehr davon, Leute!
+
+## radio_react | colour | normal
+Das ist schön zu hören. Wirklich.
+Danke dafür! Tolle Nachricht.
+Ich höre es so gern in ihren eigenen Worten.
+Man merkt, dass das Spaß gemacht hat.
+Genau das macht diese Show besonders, Florian.
+Ehrlich und direkt aus dem Auto. Wunderbar.
+Danke, dass ihr euch die Zeit genommen habt.
+Das Beste an der Show: die eigenen Stimmen der Fahrer.
+
+## welcome_ranked | lead | high
+Willkommen bei ACR Daily TV, und es ist Ranked-Zeit! Ich bin Florian, Seraphina ist da, und die Session läuft!
+Hallo und willkommen zu einer Ranked-Session bei ACR Daily TV! Es geht um Ratingpunkte, Leute!
+Willkommen, alle zusammen! Das ist Ranked, ein Auto nach dem anderen, jede Prüfung zählt!
+Eine Ranked-Session, und wir sind live! Ich bin Florian, mit Seraphina, mal sehen, wer in der Rangliste klettert!
+Willkommen zu Ranked bei ACR Daily TV! Die Warteschlange steht, die Prüfungen sind bereit!
+Hallo, Rallyefans! Eine Ranked-Session läuft, und wir verfolgen jedes Auto!
+Herzlich willkommen! Es ist Ranked, es ist live, und gleich bewegt sich die Weltrangliste!
+Schön, dass ihr bei einer Ranked-Session dabei seid! Florian und Seraphina, für jede Prüfung da!
+Willkommen zur Ranked-Show! Ein Fahrer nach dem anderen auf der Prüfung, keine Ausreden!
+Hallo und willkommen! Ranked-Session, und irgendein Rating geht heute nach oben!
+Ranked bei ACR Daily TV! Macht es euch bequem, die Session hat noch ein paar Prüfungen!
+Willkommen zur Ranked-Session! Ich bin Florian, das ist Seraphina, los geht's!
+Ranked ist live! Willkommen bei ACR Daily TV, wo jede Sekunde Ratingpunkte bedeutet!
+Willkommen zur Session! Eine ganze Ranked-Rallye, und wir sind bis zum Ende dabei!
+Hallo, Leute! Ranked-Zeit, und die Fahrer stellen sich einer nach dem anderen an!
+Willkommen bei ACR Daily TV! Eine Ranked-Session, und es geht um etwas!
+
+## welcome_special | lead | high
+Willkommen zu einem Special Event bei ACR Daily TV! Das hier ist ein bisschen anders, Leute!
+Hallo und willkommen! Heute gibt es ein Special Event, und das lassen wir uns nicht entgehen!
+Willkommen, alle zusammen, zu einem ganz besonderen Event! Ich bin Florian, Seraphina ist da, los geht's!
+Ein Special Event bei ACR Daily TV! Mal was anderes, mal was Lustiges!
+Willkommen zum Special Event! Macht es euch bequem, das wird gut!
+Hallo, Rallyefans! Ein Special Event, live, und wir verfolgen jedes Auto!
+Herzlich willkommen! Special-Event-Zeit, und die Prüfungen warten!
+Willkommen zur Special-Event-Übertragung von ACR Daily TV! Florian und Seraphina, bis zum Schluss!
+Ein Special Event, Leute! Mal sehen, wer daraus seinen Tag macht!
+Hallo und willkommen zu einem Special Event! Eines der Highlights im Kalender!
+
+## intro_ranked | colour | normal
+Danke, Florian. Ranked-Sessions sind meine Lieblingssessions. Echter Druck, echte Punkte.
+Schön, hier zu sein. Bei Ranked gewinnt die Konstanz über alle Prüfungen.
+Danke, Florian. Ein Auto nach dem anderen, also sehen wir jeden Lauf komplett.
+Hallo zusammen. Bei Ranked bewegt sich die Weltrangliste wirklich.
+Danke, Florian. Eine saubere Session schlägt eine einzelne Heldenprüfung, jedes Mal.
+Schön, hier zu sein. Ich habe mir die Startliste angesehen, das Feld ist stark.
+Danke. Bei einer Ranked-Session zählt jede Prüfung. Kein Lauf ist egal.
+Ich freue mich, Florian. Mal sehen, wer am besten mit dem Druck umgeht.
+Danke, Florian. Die Warteschlange macht es fair. Jeder hat die Prüfung für sich allein.
+Hallo zusammen. Hier werden Ruf und Namen gemacht.
+
+## intro_special | colour | normal
+Danke, Florian. Special Events bringen immer das Beste in den Leuten hervor.
+Schön, hier zu sein. Ein Special Event ist die Chance für eine andere Art von Held.
+Danke, Florian. Ich liebe die. Alles kann passieren.
+Hallo zusammen. Ein besonderes Event verdient besonderes Fahren.
+Danke. Darauf habe ich mich die ganze Woche gefreut.
+Ich freue mich, Florian. Genießen wir das.
+Danke, Florian. Special Events haben ihre eigene Atmosphäre.
+Hallo zusammen. Das sollte Spaß machen.
+
+## studio_entry | lead | normal
+Schauen wir uns die Startliste dieser Session an.
+Hier ist, wer heute dabei ist.
+Die Startliste. Ein paar große Namen dabei.
+Gehen wir die Fahrer dieser Session durch.
+Hier ist das Feld dieser Session.
+Wer fährt heute? Hier ist die Startliste.
+Die Fahrer, die für diese Session anstehen.
+Schauen wir, wer heute in der Warteschlange ist.
+Hier sind alle, die sich diese Prüfungen vornehmen.
+Die Startliste, sortiert nach Weltrangliste.
+Lernen wir die Fahrer dieser Session kennen.
+Hier ist das Feld, und es ist stark.
+
+## colour_entry | colour | normal
+Fahrer in dieser Session: {COUNT}, Florian.
+{COUNT} auf der Startliste. Ein gutes Feld.
+Am Start sind {COUNT}. Jeder einzelne will diese Punkte.
+Die Spitze dieser Liste ist sehr stark, Florian.
+Die Favoriten auf dem Papier stehen oben, aber Ranked ist nie so einfach.
+Ich würde die Fahrer in der Mitte der Liste im Auge behalten. Die überraschen oft.
+Ein paar sehr erfahrene Namen dabei, Florian.
+Auch ein paar Neulinge in dieser Session. Schön zu sehen.
+Auf dem Papier ist es oben eng. Auf der Prüfung werden wir sehen.
+Ein ausgeglichenes Feld. Das könnte um Zehntel gehen.
+{COUNT} am Start, ein Auto nach dem anderen. Wir sehen jeden Lauf.
+Die Weltrangliste sagt das eine. Die Stoppuhr vielleicht etwas anderes.
+
+## studio_session | lead | normal
+Schauen wir auf den Stand der Session.
+So steht die Session bisher.
+Der Stand nach den bisherigen Prüfungen.
+Wer führt die Session an? Schauen wir mal.
+Hier ist die Gesamtwertung der Session.
+Der Stand der Session, Prüfung für Prüfung.
+Schauen wir auf die Gesamtzeiten.
+Hier ist das große Bild dieser Session.
+Die Session bisher. Werfen wir einen Blick darauf.
+So stehen alle in der Gesamtwertung.
+
+## colour_session | colour | normal
+An der Spitze der Session ist es eng, Florian.
+Konstanz zahlt sich in dieser Wertung aus.
+Eine saubere Prüfung kann diese Tabelle komplett ändern.
+Der Führende hat einen Vorsprung, aber es kommen noch Prüfungen.
+Ein paar Fahrer sind mit ihren Prüfungen noch nicht fertig. Da tut sich noch was.
+Das bekommt man, wenn man auf jeder Prüfung sauber bleibt.
+Schon große Abstände. Die Prüfungen fordern ihren Tribut.
+Ich glaube, die nächste Prüfung entscheidet vieles.
+Die oben haben noch keinen Fehler gemacht.
+Über eine ganze Session zählt jede Sekunde, Florian.
+
+## ranked_stage | lead | high
+Und weiter geht's mit Prüfung {STAGE} der Session!
+Willkommen zu Prüfung {STAGE}!
+Weiter zu Prüfung {STAGE}, die Session geht weiter!
+Jetzt Prüfung {STAGE}, Leute!
+Da sind wir, Prüfung {STAGE} der Session!
+Prüfung {STAGE}, eine neue Straße, derselbe Druck!
+Wir gehen weiter zu Prüfung {STAGE}!
+Das ist jetzt Prüfung {STAGE}. Mal sehen, wer unterwegs ist!
+Als Nächstes Prüfung {STAGE}!
+Rüber zu Prüfung {STAGE}, wo die Action ist!
+
+## ranked_final_stage | lead | high
+Und wir sind auf der letzten Prüfung der Session!
+Die letzte Prüfung der Session! Jetzt geht es um alles!
+Letzte Prüfung, Leute! Hier wird die Session entschieden!
+Da sind wir, die letzte Prüfung! Alles steht auf dem Spiel!
+Die letzte Prüfung! Keine zweite Chance mehr!
+Die letzte Prüfung der Session! Festhalten!
+Zeit für die letzte Prüfung! Wer macht den Sack zu?
+Die letzte Prüfung der Session, und alles ist offen!
+
+## colour_ranked_stage | colour | normal
+Eine andere Prüfung, eine andere Herausforderung, Florian.
+Diese Prüfung liegt den Mutigen, glaube ich.
+Die Zeiten hier könnten ganz anders aussehen.
+Die ist heute noch niemand gefahren. Eine frische Straße.
+Eine gute Prüfung, um Zeit gutzumachen, wenn man hinten liegt.
+Hier kann sich die Session drehen.
+Für diese Straße muss der Rhythmus neu gefunden werden.
+Prüfung für Prüfung nimmt die Session Gestalt an.
+Müde Fahrer machen auf den späten Prüfungen Fehler.
+Die hier belohnt einen sauberen, geduldigen Lauf.
+
+## ranked_over | lead | high
+Und die Session ist beendet! Was für ein Event!
+Alle Fahrer sind im Ziel, und die Session ist vorbei!
+Das war's, Leute! Die Session ist durch!
+Und damit ist die Session abgeschlossen! Was für eine Show!
+Alle Läufe sind drin! Die Session ist vorbei!
+Das ist das Ende der Session! Fantastisches Fahren von allen!
+Das letzte Auto ist im Ziel, die Session ist komplett!
+Und das war's für diese Session!
+Alle sind durch! Die Session ist vorbei, und die Rangliste bewegt sich!
+Die Session ist zu Ende! Was für ein Rallyetag!
+
+## colour_ranked_over | colour | normal
+Was für eine Session, Florian. Die Konstanz an der Spitze war bemerkenswert.
+Ein tolles Event. Jede Prüfung hatte ihre Geschichte.
+Das war harte Arbeit für alle. Gut gemacht, alle zusammen.
+Die Weltrangliste sieht danach ein bisschen anders aus.
+Saubere Läufe haben den Tag entschieden, wie meistens.
+Ein paar brillante Momente, ein paar schmerzhafte. Das ist Ranked.
+Das hat mir gefallen. Echter Druck, vom ersten Auto bis zum letzten.
+Ein verdientes Ergebnis. Der Schnellste über alle Prüfungen.
+Jeder, der ins Ziel gekommen ist, kann stolz sein.
+Genau deshalb sind Ranked-Sessions so besonders, Florian.
+
+## ranked_winner | lead | high
+Und unser Sessionsieger steht ganz oben in der Wertung! Glückwunsch!
+Herzlichen Glückwunsch an den Sieger dieser Session!
+Die Session geht an die Spitze dieser Tabelle! Stark gefahren!
+Glückwunsch an unseren Sieger! Was für eine Leistung!
+Der Schnellste über alle Prüfungen gewinnt die Session! Brillant!
+Und da ist unser Sieger! Fantastisch!
+
+## ranked_thanks | lead | normal
+Danke, dass ihr bei dieser Session dabei wart, alle zusammen.
+Das war's für diese Session. Danke fürs Zuschauen, Leute.
+Danke an jeden Fahrer, der mitgemacht hat. Bis zur nächsten Session.
+Danke fürs Zuschauen. Die nächste Ranked-Session kommt bald.
+Das war die Session. Florian und Seraphina sagen danke fürs Zuschauen.
+Danke, alle zusammen. Was für eine Session.
+Bis zum nächsten Mal, Rallyefans. Danke fürs Zuschauen.
+Das war's von uns für diese Session. Macht's gut.
+
+## studio_gap | lead | normal
+{GAP} zurück.
+{GAP} auf die Spitze.
+Nur {GAP} dahinter.
+{GAP} Rückstand.
+Das sind {GAP} auf den Führenden.
+{GAP} vom ersten Platz entfernt.
+Nur {GAP} Unterschied.
+{GAP} hinter Platz eins.
