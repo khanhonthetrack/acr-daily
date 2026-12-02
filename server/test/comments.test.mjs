@@ -284,6 +284,34 @@ test('the post-race interview\'s voice message: who drove it only, 20 s at most,
   assert.equal(gone.status, 404);
 });
 
+test('TV gets a voice message all day, not only within the answers\' 6 hours', async () => {
+  const { env, db } = world();
+  dailyRun(db, ANN, 'finished', 200000);
+  dailyRun(db, BEN, 'finished', 210000);
+  const on = `${today()}/1`;
+  assert.equal((await call(env, 'POST', '/api/comments/voice', ANN, { on, wav: wav(4000) })).status, 200);
+  assert.equal((await call(env, 'POST', '/api/comments', BEN, { on, q: 'feel', a: 1 })).status, 200);
+  // both sent 7 hours ago (the user, 2 Dec 2026: the morning's two voice messages unheard on TV in the evening)
+  const old = Date.now() - 7 * 3600000;
+  db.prepare('UPDATE comments SET updated = ?, created = ?').run(old, old);
+  db.prepare('UPDATE comment_voice SET created = ?').run(old);
+  const live = (await call(env, 'GET', `/api/comments/live?on=${encodeURIComponent(on)}`, CAL)).body;
+  assert.deepEqual(live.answers.map((x) => [x.name, x.voiceMs]), [['Ann', 4000]]);
+  // ahead of a busy day's newest answers
+  const { COMMENT } = await import('../src/comments.js');
+  const ins = db.prepare("INSERT INTO players (steam_id, name, created) VALUES (?, ?, 0)");
+  const ans = db.prepare("INSERT INTO comments (target, steam_id, body, q, a, created, updated) VALUES (?, ?, '', 'feel', 0, ?, ?)");
+  for (let i = 0; i < COMMENT.liveList + 5; i++) {
+    const sid = String(76561190000000000n + BigInt(i));
+    ins.run(sid, 'D' + i);
+    ans.run(on, sid, Date.now() - i * 1000, Date.now() - i * 1000);
+  }
+  const busy = (await call(env, 'GET', `/api/comments/live?on=${encodeURIComponent(on)}`, CAL)).body.answers;
+  assert.equal(busy[0].name, 'Ann');
+  assert.equal(busy[1].name, 'D0');
+  assert.equal(busy.length, COMMENT.liveList + 5 + 1);
+});
+
 test('a voice message is gone as soon as its daily is over', async () => {
   const { env, db } = world();
   dailyRun(db, ANN, 'finished', 200000, yesterday());

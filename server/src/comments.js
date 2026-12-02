@@ -31,7 +31,11 @@ import { dropCached } from './cache.js';
 import { badWord } from './wordfilter.js';
 import { QUESTIONS } from './questions.js';
 
-export const COMMENT = { maxLen: 200, eventDays: 7, mine: 20, adminDays: 7, adminList: 200, liveMs: 6 * 3600000, liveList: 40 };
+// (liveMs: how far back TV takes the drivers' answers; a voice message, for as long as it is kept, up to liveVoices of
+// them ahead of the liveList newest answers: the user, 2 Dec 2026, none heard on TV all evening, the day's two from the
+// morning were over 6 h old)
+export const COMMENT = { maxLen: 200, eventDays: 7, mine: 20, adminDays: 7, adminList: 200, liveMs: 6 * 3600000, liveList: 40,
+  liveVoices: 20 };
 // The post-race interview's voice message (0060): a WAV, mono 16-bit, 8 to 22.05 kHz, 20 s at most (a little over
 // allowed: the app stops at 20; the user, 1 Dec 2026, 30 before), kept three days
 export const COMMENT_VOICE = { maxMs: 21000, maxBytes: 1_000_000, keepMs: 3 * 86400000, minPeak: 328 };   // (minPeak: -40 dBFS)
@@ -110,11 +114,12 @@ export async function liveAnswers(env, t, now) {
       ${voice ? `, (SELECT v.id FROM comment_voice v WHERE v.target = c.target AND v.steam_id = c.steam_id AND v.created > ?6) AS voice,
       (SELECT v.ms FROM comment_voice v WHERE v.target = c.target AND v.steam_id = c.steam_id AND v.created > ?6) AS voice_ms` : ''}
       FROM comments c JOIN players p ON p.steam_id = c.steam_id
-     WHERE c.target = ?1 AND c.hidden = 0 AND p.banned = 0 AND c.updated > ?4 AND (c.q IS NOT NULL${voice
-       ? ' OR EXISTS (SELECT 1 FROM comment_voice v WHERE v.target = c.target AND v.steam_id = c.steam_id AND v.created > ?6)' : ''})
-     ORDER BY c.updated DESC LIMIT ?5`;
+     WHERE c.target = ?1 AND c.hidden = 0 AND p.banned = 0 AND ${voice
+       ? `((c.updated > ?4 AND c.q IS NOT NULL) OR EXISTS (SELECT 1 FROM comment_voice v WHERE v.target = c.target AND v.steam_id = c.steam_id AND v.created > ?6))
+     ORDER BY voice IS NOT NULL DESC, c.updated DESC LIMIT ?5 + ?7`
+       : 'c.updated > ?4 AND c.q IS NOT NULL ORDER BY c.updated DESC LIMIT ?5'}`;
   const binds = [t.target, t.kind === 'event' ? t.eventId : t.date, t.kind === 'event' ? t.no : t.slot,
-    now - COMMENT.liveMs, COMMENT.liveList, now - COMMENT_VOICE.keepMs];
+    now - COMMENT.liveMs, COMMENT.liveList, now - COMMENT_VOICE.keepMs, COMMENT.liveVoices];
   let { results } = await env.DB.prepare(sql(true)).bind(...binds).all().catch(() => ({ results: null }));
   if (!results) {           // (no voice table yet: 0060; no q / a yet: 0059)
     ({ results } = await env.DB.prepare(sql(false)).bind(...binds.slice(0, 5)).all().catch(() => ({ results: [] })));
