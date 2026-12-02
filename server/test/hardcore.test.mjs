@@ -196,6 +196,27 @@ test('a go given back a few times a day at most; off: 404', async () => {
   assert.equal((await off.call('POST', '/api/hardcore/start', { who: 1, body: {} })).status, 404);
 });
 
+test('testers: REMIX for them before its first day, for nobody else', async () => {
+  const w = world({ HARDCORE_FROM: '', HARDCORE_TESTERS: ` ${sid(1)}, ${sid(9)}`, HARDCORE_TESTERS_FROM: DAY });
+  assert.deepEqual((await w.call('GET', '/api/hardcore')).data, { on: false }, 'signed out: nothing');
+  assert.deepEqual((await w.call('GET', '/api/hardcore', { who: 2 })).data, { on: false }, 'not a tester: nothing');
+  assert.equal((await w.call('POST', '/api/hardcore/start', { who: 2, body: {} })).status, 404);
+  assert.equal((await w.call('GET', '/api/hardcore/board', { who: 2 })).status, 404);
+  assert.equal((await w.call('GET', '/api/hardcore', { who: 1, now: T0 - 2 * D })).data.on, false, 'before the testers\' day');
+  const day = (await w.call('GET', '/api/hardcore', { who: 1 })).data;
+  assert.equal(day.on, true);
+  assert.equal(day.ready, true);
+  const s = await w.call('POST', '/api/hardcore/start', { who: 1, body: {} });
+  assert.equal(s.status, 200);
+  const r = await w.call('POST', '/api/hardcore/runs', { who: 1, body: run(s.data.ch, 300000) });
+  assert.equal(r.data.status, 'finished');
+  assert.equal(r.data.rank, 1);
+  assert.equal((await w.call('GET', '/api/hardcore/board', { who: 1 })).data.finished, 1);
+  assert.equal((await w.call('GET', '/api/hardcore', { who: 2 })).data.on, false, 'still nothing for the rest');
+  const none = world({ HARDCORE_FROM: '', HARDCORE_TESTERS: sid(1), HARDCORE_TESTERS_FROM: '' });
+  assert.equal((await none.call('GET', '/api/hardcore', { who: 1 })).data.on, false, 'no first day: no testers');
+});
+
 test('a version of the remixer of its own (HC_REMIXER) for new days', async () => {
   const w = world({ HC_REMIXER: '0.5.0' });
   const s = (await w.call('POST', '/api/hardcore/start', { who: 1, body: {} })).data;

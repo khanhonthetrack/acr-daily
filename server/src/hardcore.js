@@ -57,7 +57,15 @@ const isDate = (d) => /^\d{4}-\d{2}-\d{2}$/.test(String(d)) && dayOf(dayStart(d)
 
 /** REMIX's first day (HARDCORE_FROM), or null: off. */
 export const firstDay = (env) => (env && isDate(env.HARDCORE_FROM) ? env.HARDCORE_FROM : null);
-export const hardcoreOn = (env, date) => !!firstDay(env) && date >= firstDay(env);
+/** Testers (HARDCORE_TESTERS: Steam ids, commas; HARDCORE_TESTERS_FROM: their first day; the user, 2 Dec 2026: REMIX
+ *  tried on the live site by a few before everyone): they see and drive REMIX from that day, the rest only from
+ *  HARDCORE_FROM. */
+const testersFrom = (env) => (env && isDate(env.HARDCORE_TESTERS_FROM) ? env.HARDCORE_TESTERS_FROM : null);
+export const isTester = (env, sid) => !!sid && !!testersFrom(env)
+  && String(env.HARDCORE_TESTERS || '').split(',').map((s) => s.trim()).includes(String(sid));
+/** REMIX on that day: for everyone, or (with `sid`) for a tester. */
+export const hardcoreOn = (env, date, sid = null) => (!!firstDay(env) && date >= firstDay(env))
+  || (isTester(env, sid) && date >= testersFrom(env));
 export const remixerOf = (env) => (env && /^\d+\.\d+\.\d+$/.test(String(env.HC_REMIXER || '')) ? env.HC_REMIXER : HC.remixer);
 
 /** 'hc:2026-12-02' -> {date}, else null. */
@@ -101,9 +109,9 @@ export function pickHardcore(date, hash, remixer = HC.remixer) {
 const DAY_COLS = 'date, level, seed, length, car, weather, time, remixer';
 
 /** The day's stage as stored; today's (or an earlier day's) picked and stored the first time it is asked for. */
-export async function dayPick(env, date, deps, now = Date.now()) {
+export async function dayPick(env, date, deps, now = Date.now(), sid = null) {
   const row = await env.DB.prepare(`SELECT ${DAY_COLS} FROM hc_days WHERE date = ?`).bind(date).first();
-  if (row || date > dayOf(now) || !hardcoreOn(env, date)) return row || null;
+  if (row || date > dayOf(now) || !hardcoreOn(env, date, sid)) return row || null;
   const p = pickHardcore(date, deps.hash, remixerOf(env));
   await env.DB.prepare(`INSERT OR IGNORE INTO hc_days (${DAY_COLS}, created) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`)
     .bind(date, p.level, p.seed, p.length, p.car, p.weather, p.time, p.remixer, now).run();
@@ -157,8 +165,8 @@ export async function tidy(env, now) {
 async function start(env, me, now, deps) {
   const { json, err } = deps;
   const date = dayOf(now);
-  if (!hardcoreOn(env, date)) return err(`no ${NAME} today`, 409);
-  const p = await dayPick(env, date, deps, now);
+  if (!hardcoreOn(env, date, me.steam_id)) return err(`no ${NAME} today`, 409);
+  const p = await dayPick(env, date, deps, now, me.steam_id);
   if (!p) return err(`no ${NAME} stage today`, 409);
   const had = await runOf(env, date, me.steam_id);
   if (had && (had.state === 'finished' || had.state === 'dnf')) return err(`you have driven today's ${NAME} already`, 409);
@@ -251,15 +259,16 @@ export async function hardcoreApi(req, env, path, url, me, sameOrigin, now, deps
   const { json, err } = deps;
   const post = req.method === 'POST';
   const today = dayOf(now);
-  if (!firstDay(env)) return path === '/api/hardcore' && !post ? json({ on: false }) : err(`${NAME} is off on this server`, 404);
+  const sid = me ? me.steam_id : null;
+  if (!firstDay(env) && !isTester(env, sid)) return path === '/api/hardcore' && !post ? json({ on: false }) : err(`${NAME} is off on this server`, 404);
 
   if (path === '/api/hardcore' && !post) {
     const date = url.searchParams.get('date') || today;
     if (!isDate(date)) return err('bad date');
     if (date > today) return err('no peeking', 403);
-    if (!hardcoreOn(env, date)) return json({ on: false, date, name: NAME, startsAt: dayStart(firstDay(env)) });
+    if (!hardcoreOn(env, date, sid)) return json({ on: false, date, name: NAME, startsAt: dayStart(firstDay(env) || testersFrom(env)) });
     await tidy(env, now);
-    const p = await dayPick(env, date, deps, now);
+    const p = await dayPick(env, date, deps, now, sid);
     const go = me ? await runOf(env, date, me.steam_id) : null;
     const revealed = !!p && (date < today || !!(go && (go.state === 'finished' || go.state === 'dnf')));
     const b = await board(env, date, now);
@@ -293,7 +302,7 @@ export async function hardcoreApi(req, env, path, url, me, sameOrigin, now, deps
 /** The cron: today's stage picked, goes that never sent a result made DNFs. */
 export async function hardcoreTick(env, now, deps) {
   const date = dayOf(now);
-  if (!hardcoreOn(env, date)) return;
-  await dayPick(env, date, deps, now);
-  await tidy(env, now);
+  if (hardcoreOn(env, date)) await dayPick(env, date, deps, now);
+  else if (!testersFrom(env)) return;
+  await tidy(env, now);   // (testers only: the day is picked at their first look)
 }
