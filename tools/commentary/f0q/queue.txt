@@ -1,0 +1,11 @@
+--lang fr --f0 --no-names --budget 999999999
+--lang fr --f0 --budget 999999999
+--lang ja --f0 --budget 999999999
+--lang pl --f0 --budget 999999999
+--lang it --f0 --budget 999999999
+--lang de --f0 --budget 999999999
+--lang es --f0 --budget 999999999
+--lang pt --f0 --budget 999999999
+--lang hu --f0 --budget 999999999
+--lang zh --f0 --budget 999999999
+END
