@@ -1,5 +1,6 @@
 // hu: the website's and the API's words (tools/i18n/extract.py check). English -> hu.
 export default {
+ "No ABS, traction control or starting handbrake assist": "ABS, kipörgésgátló és kézifékes rajtsegéd nélkül",
  "{0}h {1}m {2}s": "{0} ó {1} p {2} mp",
  "First finish": "Első célba érés",
  "Finish a daily.": "Teljesíts egy napi szakaszt.",

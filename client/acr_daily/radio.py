@@ -20,6 +20,10 @@ import wave
 
 MAX_S = 20.0                  # (20 s at most: the user, 1 Dec 2026; 30 before)
 RATE = 8000
+# each recording saved gets a number of its own (Mic.take): a run's recordings all go to the same file, so its path
+# can't tell the one deleted from a new one (the user, 2 Dec 2026: "record a voice message, then delete and record
+# again, it doesnt work"); one counter for every Mic, as SETTINGS' microphone change makes a new one
+_takes = iter(range(1, 1 << 62))
 
 
 class Mic:
@@ -31,7 +35,7 @@ class Mic:
     def __init__(self, folder, name='', gain=1.0):
         self.folder, self.name, self.gain = folder, name or '', gain
         self.state, self.err, self.path, self.ms, self.started = 'idle', None, None, 0, None
-        self.on, self.file = None, 'interview-voice.wav'
+        self.on, self.file, self.take = None, 'interview-voice.wav', 0
         self._stop = threading.Event()
 
     def elapsed(self):
@@ -90,7 +94,7 @@ class Mic:
             from .i18n import _
             self.state, self.err = 'failed', _("we couldn't hear you. Check the microphone in SETTINGS › Microphone.")
             return
-        self.path, self.ms, self.state = path, wav_ms(path), 'saved'
+        self.path, self.ms, self.take, self.state = path, wav_ms(path), next(_takes), 'saved'
 
 
 def wav_ms(path):

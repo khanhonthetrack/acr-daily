@@ -1,5 +1,6 @@
 // pt: the website's and the API's words (tools/i18n/extract.py check). English -> pt.
 export default {
+ "No ABS, traction control or starting handbrake assist": "Sem ABS, controlo de tração nem ajuda de travão de mão na partida",
  "{0}h {1}m {2}s": "{0} h {1} min {2} s",
  "First finish": "Primeira chegada",
  "Finish a daily.": "Termine uma especial do dia.",

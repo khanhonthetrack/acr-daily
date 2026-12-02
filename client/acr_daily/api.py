@@ -516,6 +516,26 @@ class Api:
     def copilot_signal(self, lobby_id, data):
         """My side's details for the direct link between the two apps (copilotlink.py)."""
         return self._req('POST', '/api/copilot/lobbies/%d/signal' % int(lobby_id), {'data': data}, auth=True, timeout=6)
+    # ---------------------------------------------------------------- REMIX (server src/hardcore.js)
+    def hardcore(self, date=None):
+        """The day: {on, name, rules, reward, ready, remixer, go (mine), revealed, stage (once revealed), drivers}."""
+        return self._req('GET', '/api/hardcore' + ('?date=' + date if date else ''), auth=True, timeout=8)
+
+    def hardcore_board(self, date=None):
+        """{entries: [{rank, status, totalMs, gapMs, steamId, name...}], drivers, finished, dnfs, stage?}."""
+        return self._req('GET', '/api/hardcore/board' + ('?date=' + date if date else ''), auth=True, timeout=8)
+
+    def hardcore_start(self):
+        """My one go: -> {go, ch (the stage: its remixer numbers in ch.remix)}."""
+        return self._req('POST', '/api/hardcore/start', {}, auth=True, timeout=10)
+
+    def hardcore_release(self, reason):
+        """The stage couldn't be made here: my go back."""
+        return self._req('POST', '/api/hardcore/release', {'reason': str(reason)[:200]}, auth=True, timeout=10)
+
+    def hardcore_run(self, result):
+        return self._req('POST', '/api/hardcore/runs', dict(result, appVersion=__version__), auth=True, timeout=15)
+
     # ---------------------------------------------------------------- CASUAL (server src/casual.js)
     def casual(self):
         """Open lobbies and mine: {'on', 'lobbies', 'lobby'}."""

@@ -182,7 +182,7 @@ footer p{color:var(--fg2);font-size:14px;max-width:34ch}
 
 /* the dailies' two tabs: the official ones, and CODRIVER DAILY (src/copilot.js) */
 .dtabs{display:flex;gap:4px;margin:0 0 18px;border-bottom:1px solid var(--line)}
-.dtabs[hidden],#stages[hidden],#cpday[hidden],.datenav button[hidden]{display:none!important}   /* (.stages is a grid: its own display beat [hidden]) */
+.dtabs[hidden],.dtabs button[hidden],#stages[hidden],#cpday[hidden],#hcday[hidden],.datenav button[hidden]{display:none!important}   /* (.stages is a grid: its own display beat [hidden]) */
 .dtabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--fg2);cursor:pointer;margin-bottom:-1px;
   font:700 14px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:12px 14px}
 .dtabs button:hover{color:var(--fg)}
@@ -193,6 +193,15 @@ footer p{color:var(--fg2);font-size:14px;max-width:34ch}
 .cphide b{display:block;font:700 22px/1.15 'Barlow Condensed',sans-serif;letter-spacing:.04em;text-transform:uppercase}
 .cphide p{margin:6px 0 0;color:var(--fg2);max-width:60ch}
 .cptab td.drv{width:38%}.cptab td.drv.co{color:var(--fg2)}
+/* REMIX (src/hardcore.js): the hardcore daily on a stage nobody has seen; blood red, the stage a black box until driven */
+.dtabs button.hct.on{border-bottom-color:#C8102E}.dtabs button.hct:hover,.dtabs button.hct.on{color:#ff5a6e}
+.hc .plate .ss{background:#C8102E;color:#fff}
+.hc .plate .rules{font:700 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#ff5a6e}
+.hc .cphide .q{background:#0b0b0d;color:#C8102E;border:2px solid #C8102E}
+.hc .lore{margin:14px 0 4px;color:var(--fg2);max-width:70ch}
+.hc .lore b{color:var(--fg)}
+.hc .reward{display:inline-flex;align-items:center;gap:4px;margin-left:auto;font:700 13px/1 'Barlow Condensed',sans-serif;letter-spacing:.1em}
+.hc .reward .coin{width:1.1em;height:1.1em}
 @media (max-width:860px){
   .stages,.spots{grid-template-columns:1fr}
   .spec{grid-template-columns:1fr 1fr}
@@ -216,8 +225,9 @@ ${siteHeader(env)}
 <a class="cupstrip tw" id="twstrip" hidden target="_blank" rel="noopener"></a>
   <a class="cupstrip" id="tcupstrip" hidden></a>
   <div class="dayline"><nav class="datenav"><button id="prev" aria-label="${t('Previous day')}" title="${t('The day before')}">‹</button><h1 id="dayname">${t("Today's stages")}</h1><button id="next" aria-label="${t('Next day')}" title="${t('The day after')}">›</button></nav><div id="ends"></div></div>
-  <nav class="dtabs" id="dtabs" hidden><button id="tab-official" class="on">${t('Official')}</button><button id="tab-codriver">${t('Codriver')}</button></nav>
+  <nav class="dtabs" id="dtabs" hidden><button id="tab-official" class="on">${t('Official')}</button><button id="tab-remix" class="hct" hidden>${t('Remix')}</button><button id="tab-codriver" hidden>${t('Codriver')}</button></nav>
   <div class="stages" id="stages"></div>
+  <div id="hcday" hidden></div>
   <div id="cpday" hidden></div>
   ${spotlight()}
 </main>
@@ -404,14 +414,60 @@ ${STAGE_MAP_JS()}
   // (the day's heading: the day before / after go through the CODRIVER days too, as the official ones: the user, 26 Nov
   // 2026 "we should be able to see the history, like yesterday, just like normal daily")
   function dayHead(){$('dayname').textContent=tab==='official'?(cur===today?${tq("Today's stages")}:F(${tq('Stages of {0}')},dayLabel(cur))):
+    tab==='remix'?(cur===today?${tq("Today's REMIX")}:${tq('REMIX')}+' · '+dayLabel(cur)):
     (cur===today?${tq("Today's CODRIVER DAILY")}:${tq('CODRIVER')}+' · '+dayLabel(cur))}
+  // (the tabs: OFFICIAL, REMIX, CODRIVER; the user, 2 Dec 2026: the hardcore daily "between official and codriver")
   function setTab(t){tab=t;$('tab-official').className=t==='official'?'on':'';$('tab-codriver').className=t==='codriver'?'on':'';
-    $('stages').hidden=t!=='official';$('cpday').hidden=t!=='codriver';dayHead();
-    try{history.replaceState(null,'',t==='codriver'?'#codriver':location.pathname)}catch(e){}
-    if(t==='codriver')cpLoad()}
+    $('tab-remix').className='hct'+(t==='remix'?' on':'');
+    $('stages').hidden=t!=='official';$('cpday').hidden=t!=='codriver';$('hcday').hidden=t!=='remix';dayHead();
+    try{history.replaceState(null,'',t==='official'?location.pathname:'#'+t)}catch(e){}
+    if(t==='codriver')cpLoad();if(t==='remix')hcLoad()}
   $('tab-official').onclick=function(){setTab('official')};
   $('tab-codriver').onclick=function(){setTab('codriver')};
-  get('/api/copilot').then(function(d){if(!d||!d.on)return;cpOn=true;$('dtabs').hidden=false;if(location.hash==='#codriver')setTab('codriver')}).catch(function(){});
+  $('tab-remix').onclick=function(){setTab('remix')};
+  get('/api/copilot').then(function(d){if(!d||!d.on)return;cpOn=true;$('dtabs').hidden=false;$('tab-codriver').hidden=false;if(location.hash==='#codriver')setTab('codriver')}).catch(function(){});
+  get('/api/hardcore').then(function(d){if(!d||!d.on)return;$('dtabs').hidden=false;$('tab-remix').hidden=false;if(location.hash==='#remix')setTab('remix')}).catch(function(){});
+  // ---- REMIX (src/hardcore.js): a stage made each day by ACR Remixer, on nobody's map before; Hardcore, no aids, no
+  // respawns, one go. The standings to everyone; the stage itself only to who has driven it (or once the day is over).
+  function hcLoad(){
+    var day=cur;
+    Promise.all([get('/api/hardcore?date='+day),get('/api/hardcore/board?date='+day)]).then(function(a){
+      if(day!==cur)return;
+      var d=a[0]||{},b=a[1]||{},box=$('hcday');box.innerHTML='';
+      if(d.on===false||d.error){box.appendChild(el('p','empty',${tq('No stages for this day.')}));return}
+      var s=el('section','stage hc');var plate=el('div','plate');plate.appendChild(el('span','ss',${tq('REMIX')}));
+      plate.appendChild(el('span','rules',[${tq('Hardcore')},${tq('No ABS, TC or start assist')},${tq('No respawns')},${tq('One go')}].join('  ·  ')));
+      if(d.reward){var rw=el('span','reward');coined(rw,'+'+d.reward);rw.title=${tq('Credits for a finish')};plate.appendChild(rw)}
+      s.appendChild(plate);
+      var st=d.revealed&&d.stage?d.stage:(b.stage||null);
+      if(st){
+        s.appendChild(el('h2','name',F(${tq('{0}, remixed')},TD(st.rally)+' '+st.stageName)));
+        var spec=el('div','spec');
+        [[${tq('Car')},st.car||'–'],[${tq('Length')},km(st.lengthM)||'–'],[${tq('Weather')},TD(st.weatherLabel)||'–'],[${tq('Start')},(st.timeLabel||'').replace(/^.*\\((.*)\\)$/,'$1')||'–']].forEach(function(p){
+          var x=el('div');x.appendChild(el('div','k',p[0]));x.appendChild(el('div','v',p[1]));spec.appendChild(x)});
+        s.appendChild(spec);
+      }else{
+        var h=el('div','cphide');h.appendChild(el('div','q','?'));var w=el('div');
+        w.appendChild(el('b',null,${tq('A stage nobody has driven')}));
+        w.appendChild(el('p',null,${tq("Made today by ACR Remixer from pieces of the game's own roads, in an order no one has seen. Your app builds it on your PC when you start your one go. The stage, car and weather show here once you have driven it.")}));
+        h.appendChild(w);s.appendChild(h);
+      }
+      s.appendChild(el('p','lore',${tq("No pacenotes you know, no second try. Crash out and it's over until tomorrow.")}));
+      var sh=el('div','sheet');var hd=el('div','sheethead');hd.appendChild(el('div','k',${tq('Standings')}));
+      var stats=el('div','stats');stats.textContent=P(${tqp('{0} driver','{0} drivers')},b.finished||0)+'  ·  '+(b.dnfs||0)+' '+${tq('DNF')};hd.appendChild(stats);sh.appendChild(hd);
+      var t=el('table');t.innerHTML='<thead><tr><th>${ts('Pos')}</th><th>${ts('Driver')}</th><th class="r">${ts('Time')}</th><th class="r gaph">${ts('Gap')}</th></tr></thead>';
+      var tb=el('tbody');t.appendChild(tb);sh.appendChild(t);s.appendChild(sh);box.appendChild(s);
+      if(!b.entries||!b.entries.length){var tr=el('tr');var td=el('td','empty',${tq('Nobody has survived it yet.')});td.colSpan=4;tr.appendChild(td);tb.appendChild(tr);return}
+      MEP.then(function(me){var mid=me&&me.signedIn?me.steamId:null;
+        b.entries.forEach(function(e){var dnf=e.status!=='finished';var tr=el('tr',e.rank===1?'p1':(dnf?'dnf':''));
+          if(mid&&e.steamId===mid)tr.classList.add('me');
+          tr.appendChild(el('td','pos',dnf?'–':String(e.rank)));
+          var c=el('td','drv');flag(c,e.country);tagEl(c,e.look);var an=el('a',null,e.name||'?');an.href='/d/'+e.steamId;c.appendChild(an);tr.appendChild(c);
+          var tt=el('td','t r',dnf?${tq('DNF')}:fmt(e.totalMs));if(dnf)tt.title=e.reason||'';tr.appendChild(tt);
+          tr.appendChild(el('td','gap r',dnf||e.rank===1||e.gapMs==null?'':'+'+(e.gapMs/1000).toFixed(3)));tb.appendChild(tr)});
+        paginate(tb,'hc'+(b.date||''),tb.parentNode)});
+    }).catch(function(){})}
+  setInterval(function(){if(tab==='remix'&&cur===today&&!document.hidden)hcLoad()},60000);
   function cpLoad(){
     var day=cur;   // (the day on screen: today's, or one before it)
     Promise.all([get('/api/copilot?date='+day),get('/api/copilot/board?date='+day)]).then(function(a){
@@ -460,8 +516,8 @@ ${STAGE_MAP_JS()}
     get('/api/copilot/live').then(function(d){if(d&&d.drivers&&maps.cp)drawLive(maps.cp,{drivers:d.drivers},d.now)}).catch(function(){})}
   setInterval(cpPoll,1000);
   setInterval(function(){if(tab==='codriver'&&cur===today&&!document.hidden)cpLoad()},60000);
-  $('prev').onclick=function(){cur=shift(cur,-1);load();if(tab==='codriver'){dayHead();cpLoad()}};
-  $('next').onclick=function(){if(cur<today){cur=shift(cur,1);load();if(tab==='codriver'){dayHead();cpLoad()}}};
+  $('prev').onclick=function(){cur=shift(cur,-1);load();if(tab==='codriver'){dayHead();cpLoad()}if(tab==='remix'){dayHead();hcLoad()}};
+  $('next').onclick=function(){if(cur<today){cur=shift(cur,1);load();if(tab==='codriver'){dayHead();cpLoad()}if(tab==='remix'){dayHead();hcLoad()}}};
   load();tick();setInterval(tick,1000);setInterval(pollLive,1000);setInterval(refresh,60000);
 })();
 </script>

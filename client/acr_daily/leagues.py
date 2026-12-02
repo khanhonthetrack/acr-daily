@@ -393,11 +393,14 @@ def car_of(ev, name):
 def stage_ch(ev, k, car):
     """Stage k (0 = SS1) of an event as the judge takes a daily (judge.py, names.same_track / same_car)."""
     st = ev['stages'][k]
-    return {'id': 'league:%d:%d' % (ev['id'], k), 'track': st['track'], 'menuName': st['name'], 'stageId': st['stageId'],
-            'car': car['name'], 'carId': car['id'], 'carAliases': car.get('aliases') or [], 'route': st.get('route'),
-            'penaltyMs': 0, 'splits': SPLITS, 'mode': 'weekend', 'eventId': ev['id'], 'stageNo': k,
-            'weatherGame': st['weatherGame'], 'startSeconds': st['startSeconds'], 'weatherLabel': st.get('weatherLabel'),
-            'timeLabel': st.get('time')}
+    ch = {'id': 'league:%d:%d' % (ev['id'], k), 'track': st['track'], 'menuName': st['name'], 'stageId': st['stageId'],
+          'car': car['name'], 'carId': car['id'], 'carAliases': car.get('aliases') or [], 'route': st.get('route'),
+          'penaltyMs': 0, 'splits': SPLITS, 'mode': 'weekend', 'eventId': ev['id'], 'stageNo': k,
+          'weatherGame': st['weatherGame'], 'startSeconds': st['startSeconds'], 'weatherLabel': st.get('weatherLabel'),
+          'timeLabel': st.get('time')}
+    from . import remix                          # (a stage ACR Remixer made on this PC: its route, start and name)
+    ch.update(remix.judge_extras(st.get('stageId'), st.get('rally')))
+    return ch
 
 
 # (in English: what changed goes to the server with the DNF; the app shows them in its language: N_ marks them)
@@ -505,7 +508,10 @@ def conditions(rules):
     # nothing of the race's settings (Hardcore Mode, damage, weather: locked since START RALLY; the user, 29 Nov 2026)
     rallyweekend.rule_values(rules)                # (rules it can't read: SaveError, as before)
     aids_off = dict(rallyweekend.RULES, **(rules or {})).get('assists') == 'off'
-    return [(N_('driving aids'), N_('Off') if aids_off else N_('allowed'))]
+    if not aids_off:
+        return [(N_('driving aids'), N_('allowed'))]
+    # (each one checked named, and what stays the driver's: "no aids" said nothing of which, the user, 2 Dec 2026)
+    return [(AID_NAMES[k], N_('Off')) for k in OFF_AIDS] + [(N_('gearbox and clutch assist'), N_('allowed'))]
 
 
 def plausible(s):

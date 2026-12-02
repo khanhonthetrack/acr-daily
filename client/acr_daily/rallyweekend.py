@@ -121,10 +121,22 @@ WRCG_LOCATIONS = {'Es': 'WrcgSpain', 'Fr': 'WrcgFrance', 'Gr': 'WrcgGreece', 'It
 ACRXS_RE = re.compile(r'^AcrXs([A-Z][a-z]{1,2})(?=[A-Z0-9])[A-Za-z0-9]*$')
 
 
+# A stage ACR Remixer made (REMIX, hardcore.py: SG418302L6000ElatiaFullForward, remix.py) is listed under the
+# location of the stage it was cut from: that location's calendar (checked in the game 2 Dec 2026).
+REMIX_RE = re.compile(r'^SG[A-Za-z0-9]*?(HafrenSouth|HafrenNorth|Elatia|Loutraki|Munster|Saverne|Bollene|Sisteron|'
+                      r'Vargasen|Fredriksberg)(?:Full)?(?:Forward|Reverse)$')
+REMIX_LOCATIONS = {'HafrenSouth': 'Wales', 'HafrenNorth': 'Wales', 'Elatia': 'Greece', 'Loutraki': 'Greece',
+                   'Munster': 'Alsace', 'Saverne': 'Alsace', 'Bollene': 'MonteCarlo', 'Sisteron': 'MonteCarlo',
+                   'Vargasen': 'Sweden', 'Fredriksberg': 'Sweden'}
+
+
 def location_preset(stage_id):
     """A stage's location's 1-day calendar, the preset of its Rally Weekend ('WalesWeekendShort'), or None for a stage
     the app doesn't set up."""
     s = str(stage_id or '')
+    m = REMIX_RE.match(s)
+    if m:
+        return PRESETS[REMIX_LOCATIONS[m.group(1)]]
     m = ACRXS_RE.match(s)
     if m:
         return 'AcrXs%sWeekendShort' % m.group(1)

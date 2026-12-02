@@ -1,6 +1,7 @@
 """TV holding its cut while WATCH's commentators say a line (commentator.talking): the director's next driver, the
 studio's next page, the move to the other daily. (The stream overlay's own AI voice is gone: the user, 2 Dec 2026,
 "remove the AI commentary from the stream overlay, i will only use the one in game".)"""
+import array
 import os
 import time
 import unittest
@@ -197,6 +198,54 @@ class VoicePerRun(unittest.TestCase):
         z1 = {'on': '2026-12-02/1', 'voice': None}
         questionnaire._voice_state(app, z1)
         self.assertEqual(z1['voice']['path'], 'a.wav')
+
+    def test_recorded_again_after_delete_is_kept(self):
+        """RECORD, DELETE, RECORD again: the second recording is the message (it was "Nothing recorded yet": both
+        saved to the run's one file, the path already taken; the user, 2 Dec 2026)."""
+        import tempfile
+        from acr_daily import questionnaire, radio
+        # (a second of a loud 2 kHz tone at 16 kHz; samples in pairs: the recorder halves the rate by their mean)
+        loud = array.array('h', [9000, 9000, -9000, -9000] * 4000).tobytes()
+
+        class FakeMic:                                                    # (voice.Mic: one read, then STOP)
+            ok = True
+
+            def __init__(self, name):
+                self.n = 0
+
+            def read(self):
+                self.n += 1
+                if self.n > 1:
+                    m._stop.set()
+                    return None
+                return loud
+
+            def close(self):
+                pass
+
+        class Now:                                                        # (the mic thread run there and then)
+            def __init__(self, target=None, **kw):
+                self.target = target
+
+            def start(self):
+                self.target()
+
+        with tempfile.TemporaryDirectory() as d, mock.patch('acr_daily.voice.Mic', FakeMic), \
+                mock.patch('acr_daily.radio.threading.Thread', Now):
+            m = radio.Mic(d, '', 1.0)
+            app = SimpleNamespace(_mic=m, quiz={'on': '2026-12-02/1', 'state': 'ask', 'voice': None})
+            with mock.patch.object(questionnaire, 'mic', lambda app_: m):
+                questionnaire.voice(app, 'rec')                          # (recorded and saved at once)
+                questionnaire._voice_state(app, app.quiz)
+                self.assertIsNotNone(app.quiz['voice'])
+                questionnaire.voice(app, 'redo')                         # DELETE
+                questionnaire._voice_state(app, app.quiz)
+                self.assertIsNone(app.quiz['voice'])                     # (the deleted one doesn't come back)
+                questionnaire.voice(app, 'rec')                          # RECORD again
+                self.assertEqual(m.state, 'saved')
+                questionnaire._voice_state(app, app.quiz)
+                self.assertIsNotNone(app.quiz['voice'])                  # (kept: SEND sends it)
+                self.assertEqual(app.quiz['voice']['path'], m.path)
 
     def test_each_run_records_into_its_own_file(self):
         from acr_daily import radio

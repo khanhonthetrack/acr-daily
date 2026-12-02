@@ -2477,5 +2477,7 @@
  "Write a line first.": "Najpierw napisz jedną linijkę.",
  "Commentary in your language: downloaded when ACR Daily starts, with commentary on (%d MB).": "Komentarz w twoim języku: pobierany przy starcie ACR Daily, gdy komentarz jest włączony (%d MB).",
  "Commentary: downloaded when ACR Daily starts, with commentary on (%d MB).": "Komentarz: pobierany przy starcie ACR Daily, gdy komentarz jest włączony (%d MB).",
- "we couldn't hear you. Check the microphone in SETTINGS › Microphone.": "nie słychać cię. Sprawdź mikrofon w USTAWIENIA › Mikrofon."
+ "we couldn't hear you. Check the microphone in SETTINGS › Microphone.": "nie słychać cię. Sprawdź mikrofon w USTAWIENIA › Mikrofon.",
+ "gearbox and clutch assist": "skrzynia biegów i asysta sprzęgła",
+ "Switch ABS, traction control and starting handbrake assist off in the game's Driving Assists (gearbox and clutch assist are allowed)": "Wyłącz ABS, kontrolę trakcji i asystę startu z hamulcem ręcznym w Asystach jazdy w grze (skrzynia biegów i asysta sprzęgła są dozwolone)"
 }
