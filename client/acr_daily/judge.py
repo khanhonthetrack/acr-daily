@@ -233,6 +233,7 @@ class Judge:
             self.state, self.message = 'armed', _('Ready. The run starts when the stage clock starts.')
             return
         if self.state == 'armed' and prev is not None and prev.clock_ms <= 0:
+            self._anchor(f)
             d = math.dist((f.x, f.z), self.route.start)
             self._reset_run()
             self.state = 'running'
@@ -248,6 +249,22 @@ class Judge:
             return
         self.state = 'waiting'
         self.message = _('A run is already going: restart the stage to take part')
+
+    ANCHOR_WITHIN_M = 40.0      # (anchorStart) the car this close to the route as the clock starts...
+    ANCHOR_FIRST_M = 600.0      # ...within its first metres: the route starts there
+
+    def _anchor(self, f):
+        """A route that begins before the start line (ch 'anchorStart': a stage ACR Remixer made, remix.py: its centre
+        line runs from where the car is put, ~100 m before the line): cut to start where the car is as the stage clock
+        starts, which is the start line. Once: a route already cut stays (a restart starts there too)."""
+        if not self.ch.get('anchorStart') or getattr(self, '_anchored', False):
+            return
+        i, d = self.route.nearest(f.x, f.z)
+        if d <= self.ANCHOR_WITHIN_M and self.route.cum[i] <= self.ANCHOR_FIRST_M and i < len(self.route.points) - 10:
+            if i > 0:
+                self.route = Route(self.route.points[i:])
+                self.ghost = None
+            self._anchored = True
 
     def _running(self, f, right, now, ev):
         prev = self._last

@@ -118,6 +118,7 @@ import { resultsTick } from './rating.js';
 import { isPrivateWeek, privateListed, rejectTtRun, setTtPrivate, setTtSlot, ttApi, ttTick } from './timetrial.js';
 import { timeTrialPage } from './timetrialpage.js';
 import { copilotApi, copilotTick } from './copilot.js';
+import { hardcoreApi, hardcoreTick } from './hardcore.js';
 import { casualApi, casualPage, casualTick } from './casual.js';
 
 /** 1V1s and cups (the cron, every 5 minutes): challenges expire, matches open and are settled, rounds move on.
@@ -1965,6 +1966,10 @@ async function route(req, env, ctx, L) {
       const res = await ttApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url), Date.now(), ttDeps(env));
       if (res) return res;
     }
+    if (path === '/api/hardcore' || path.startsWith('/api/hardcore/')) {   // WIDOWMAKER: the hardcore daily (src/hardcore.js)
+      const res = await hardcoreApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url), Date.now(), ttDeps(env));
+      if (res) return res;
+    }
     if (path === '/api/copilot' || path.startsWith('/api/copilot/')) {   // COPILOT: the daily for two (src/copilot.js)
       const res = await copilotApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url), Date.now(), ttDeps(env));
       if (res) return res;
@@ -2221,6 +2226,8 @@ export default {
       ctx.waitUntil(ttTick(env, t, ttDeps(env)).catch((e) => console.error('time trial', e)));
       // COPILOT: today's stage picked, lobbies left open closed, starts that never sent a run made DNFs (src/copilot.js)
       ctx.waitUntil(copilotTick(env, t, ttDeps(env)).catch((e) => console.error('copilot', e)));
+      // WIDOWMAKER: today's remixed stage picked, goes that never sent a run made DNFs (src/hardcore.js)
+      ctx.waitUntil(hardcoreTick(env, t, ttDeps(env)).catch((e) => console.error('hardcore', e)));
       // CASUAL: stale lobbies closed (src/casual.js)
       ctx.waitUntil(casualTick(env, t).catch((e) => console.error('casual', e)));
       // achievements: the drivers who did something since their last check (src/achievements.js)
