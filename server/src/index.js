@@ -85,8 +85,10 @@ import { dailiesOverlayPage } from './dailiesoverlay.js';
 import { rankedPage, specialPage } from './rankedpage.js';
 import { SPECIALS } from './liverallies.js';
 import { twitchStatus } from './twitch.js';
-import { adminTwitch, alertsCleanupStmt, connectStart, eventSubHook, linkStart, recentAlerts, twitchCallback,
-  unlink as unlinkTwitch } from './twitchsubs.js';
+import { adminTwitch, alertsCleanupStmt, connectStart, eventSubHook, linkStart, recentAlerts, setSounds, testAlert,
+  twitchCallback, unlink as unlinkTwitch } from './twitchsubs.js';
+import { alertsPage } from './twitchalerts.js';
+import { startingSoonPage } from './startingsoon.js';
 import { syncStream } from './twitchdiscord.js';
 import { adminSupporterAdd, adminSupporterRemove, adminSupporters, bmcWebhook, currentSupporters } from './supporters.js';
 import { SERIES_IMAGES } from './seriesimages.js';
@@ -1467,6 +1469,14 @@ async function adminCall(req, env, path) {
     const r = await connectStart(env, new URL(req.url).origin);
     return r.error ? err(r.error, 409) : json(r);
   }
+  if (path === '/api/admin/twitch/sounds' && req.method === 'POST') {
+    const r = await setSounds(env, body);
+    return r.error ? err(r.error, 409) : json(r);
+  }
+  if (path === '/api/admin/twitch/test' && req.method === 'POST') {
+    const r = await testAlert(env, body);
+    return r.error ? err(r.error) : json(r);
+  }
   const rs = path.match(/^\/api\/admin\/supporters\/(.{1,80})\/remove$/);
   if (rs && req.method === 'POST') {
     const r = await adminSupporterRemove(env, decodeURIComponent(rs[1]));
@@ -1727,6 +1737,14 @@ async function route(req, env, ctx, L) {
     if (req.method === 'GET' && path === '/broadcast/dailies') {
       return new Response(inLang(L, () => dailiesOverlayPage(url.searchParams, env.SITE_URL || url.origin)), { headers: BROADCAST_HEADERS });
     }
+    // ...the Twitch alerts layer, over any scene (src/twitchalerts.js), and the Starting soon / Be right back / Ending
+    // scenes (src/startingsoon.js)
+    if (req.method === 'GET' && path === '/broadcast/alerts') {
+      return new Response(inLang(L, () => alertsPage(url.searchParams)), { headers: BROADCAST_HEADERS });
+    }
+    if (req.method === 'GET' && path === '/broadcast/soon') {
+      return new Response(inLang(L, () => startingSoonPage(url.searchParams, env.SITE_URL || url.origin)), { headers: BROADCAST_HEADERS });
+    }
     // ...a ranked session (one, or a series' / a special event's session under way or next: /broadcast/ranked/skoda),
     // and a championship's event open now (/broadcast/championship/<id>)
     const brm = req.method === 'GET' && path.match(/^\/broadcast\/ranked\/([a-z0-9]+)(?:\/(\d{13}))?$/);
@@ -1785,8 +1803,8 @@ async function route(req, env, ctx, L) {
     }
     // Twitch subs and the overlay's alerts (src/twitchsubs.js)
     if (path === '/api/twitch/eventsub' && req.method === 'POST') return eventSubHook(req, env, { lookChanged: looksChanged(env) });
-    if (path === '/api/twitch/alerts' && req.method === 'GET') {
-      return new Response(JSON.stringify(await recentAlerts(env, url.searchParams.get('after'))), { headers: {
+    if ((path === '/api/broadcast/twitch' || path === '/api/twitch/alerts') && req.method === 'GET') {   // (the overlays')
+      return new Response(JSON.stringify(await recentAlerts(env, url.searchParams.get('since'))), { headers: {
         'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': '*' } });
     }
     if (path === '/api/me/twitch/unlink' && req.method === 'POST') {

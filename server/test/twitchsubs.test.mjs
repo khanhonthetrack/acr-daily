@@ -5,8 +5,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHmac } from 'node:crypto';
 import { fakeD1 } from './faked1.mjs';
-import { alertName, eventSubHook, eventSubs, linkStart, connectStart, readTwitchTicket, recentAlerts, twitchCallback,
-  twitchOfDriver, unlink } from '../src/twitchsubs.js';
+import { alertName, cleanSounds, eventSubHook, eventSubs, linkStart, connectStart, openToken, pickSound, readTwitchTicket,
+  recentAlerts, setSounds, SOUND_GAP_MS, testAlert, twitchCallback, twitchOfDriver, unlink } from '../src/twitchsubs.js';
+import { alertsPage } from '../src/twitchalerts.js';
+import { startingSoonPage } from '../src/startingsoon.js';
 import { lookOf, lookOfRow, LOOK_COLS, lookJoin, SUB_MARK } from '../src/shop.js';
 
 const SECRET = 'eventsub-secret-123';
@@ -81,15 +83,17 @@ test('looks: the mark for a subscriber, Twitch looks only while subscribed', () 
 });
 
 /** A stand-in for Twitch: users by token, subscriber pages, EventSub. */
-function fakeTwitch({ user = { id: '900', login: 'speedy', display_name: 'Speedy' }, subs = [], have = [] } = {}) {
-  const calls = [];
+function fakeTwitch({ user = { id: '900', login: 'speedy', display_name: 'Speedy' }, subs = [], have = [], rewards = [] } = {}) {
+  const calls = [], tokens = [], settled = [];
   const fetcher = async (u, init = {}) => {
     calls.push([init.method || 'GET', String(u)]);
     const url = new URL(u);
     const ok = (j) => new Response(JSON.stringify(j), { status: 200 });
     if (url.pathname === '/oauth2/token') {
       const p = new URLSearchParams(init.body);
-      return ok({ access_token: p.get('grant_type') === 'client_credentials' ? 'app-token' : 'user-token', expires_in: 3600 });
+      tokens.push(p.get('grant_type'));
+      return ok({ access_token: p.get('grant_type') === 'client_credentials' ? 'app-token' : 'user-token', expires_in: 3600,
+        ...(p.get('grant_type') === 'client_credentials' ? {} : { refresh_token: 'refresh-1' }) });
     }
     if (url.pathname === '/oauth2/revoke') return new Response(null, { status: 200 });
     if (url.pathname === '/helix/users') return ok({ data: [user] });
@@ -98,12 +102,22 @@ function fakeTwitch({ user = { id: '900', login: 'speedy', display_name: 'Speedy
       return ok({ data: subs.slice(page * 2, page * 2 + 2), pagination: page === 0 && subs.length > 2 ? { cursor: 'next' } : {} });
     }
     if (url.pathname === '/helix/eventsub/subscriptions') {
-      if ((init.method || 'GET') === 'GET') return ok({ data: have.map((type) => ({ type, status: 'enabled', transport: { callback: 'https://acrdaily.com/api/twitch/eventsub' } })) });
+      if ((init.method || 'GET') === 'GET') return ok({ data: have.map((type) => ({ id: type, type, status: 'enabled', transport: { callback: 'https://acrdaily.com/api/twitch/eventsub' } })) });
       return new Response('{}', { status: 202 });
+    }
+    if (url.pathname === '/helix/channel_points/custom_rewards') {
+      const m = init.method || 'GET';
+      if (m === 'GET') return ok({ data: rewards.filter((r) => r.id === url.searchParams.get('id')) });
+      if (m === 'POST') { const r = { id: `reward-${rewards.length + 1}`, ...JSON.parse(init.body) }; rewards.push(r); return ok({ data: [r] }); }
+      if (m === 'PATCH') { Object.assign(rewards.find((r) => r.id === url.searchParams.get('id')) || {}, JSON.parse(init.body)); return ok({ data: [] }); }
+    }
+    if (url.pathname === '/helix/channel_points/custom_rewards/redemptions') {
+      settled.push([url.searchParams.get('id'), JSON.parse(init.body).status]);
+      return ok({ data: [] });
     }
     return new Response('{}', { status: 404 });
   };
-  return { fetcher, calls };
+  return { fetcher, calls, tokens, settled, rewards };
 }
 async function callback(env, me, start, fetcher, extra = '') {
   const state = new URL(start.url).searchParams.get('state');
@@ -156,7 +170,7 @@ test('the channel connects: subscribers read afresh, EventSub set up, the wrong 
   db.prepare("INSERT INTO twitch_subs (twitch_id, login, tier, gift, updated) VALUES ('old', 'gone', 1, 0, 0)").run();
   db.prepare("INSERT INTO twitch_links (steam_id, twitch_id, login, name, linked) VALUES (?, 's2', 'b', 'B', 0)").run(SID);
   const start = await connectStart(env, 'https://acrdaily.com', NOW);
-  assert.match(start.url, /scope=channel%3Aread%3Asubscriptions\+bits%3Aread\+moderator%3Aread%3Afollowers/);
+  assert.match(start.url, /scope=channel%3Aread%3Asubscriptions\+bits%3Aread\+moderator%3Aread%3Afollowers\+channel%3Amanage%3Aredemptions/);
   const wrong = await callback(env, null, start, fakeTwitch().fetcher);
   assert.equal(wrong.title, 'Not the channel');
   const subs = [{ user_id: 's1', user_login: 'a', tier: '1000', is_gift: false }, { user_id: 's2', user_login: 'b', tier: '3000', is_gift: true },
@@ -167,8 +181,87 @@ test('the channel connects: subscribers read afresh, EventSub set up, the wrong 
   assert.deepEqual(db.prepare('SELECT twitch_id, tier, gift FROM twitch_subs ORDER BY twitch_id').all().map((x) => ({ ...x })),
     [{ twitch_id: 's1', tier: 1, gift: 0 }, { twitch_id: 's2', tier: 3, gift: 1 }, { twitch_id: 's3', tier: 2, gift: 0 }]);
   const made = calls.filter(([m, u]) => m === 'POST' && u.endsWith('/helix/eventsub/subscriptions')).length;
-  assert.equal(made, eventSubs('1').length - 1);                         // (the one already there not made again)
+  assert.equal(made, eventSubs('1', 'reward-1').length - 1);             // (the one already there not made again)
+  // the channel's sign-in kept, never revoked (that would end EventSub); its refresh token encrypted
+  assert.ok(!calls.some(([m, u]) => u.endsWith('/oauth2/revoke')), 'the channel\'s token kept');
+  const ch = db.prepare('SELECT * FROM twitch_channel').get();
+  assert.equal(ch.reward_id, 'reward-1');
+  assert.notEqual(ch.refresh, 'refresh-1');
+  assert.equal(await openToken(env, ch.refresh), 'refresh-1');
+  assert.equal(await openToken({ ...env, TWITCH_CLIENT_SECRET: 'other' }, ch.refresh), null);
   assert.equal(db.prepare("SELECT COUNT(*) n FROM achievements WHERE steam_id = ? AND id = 'twitch-supporter'").get(SID).n, 1);
   const { env: noSecret } = fakeD1({ ...VARS, TWITCH_EVENTSUB_SECRET: '' });
   assert.match((await connectStart(noSecret, 'https://acrdaily.com', NOW)).error, /TWITCH_EVENTSUB_SECRET/);
+});
+
+/** The channel connected (as above): -> {env, db, tw} with its reward made. */
+async function connected(vars = VARS) {
+  const { env, db } = fakeD1(vars);
+  const tw = fakeTwitch({ user: { id: '1', login: 'acrdaily', display_name: 'ACRDaily' } });
+  const r = await callback(env, null, await connectStart(env, 'https://acrdaily.com', NOW), tw.fetcher);
+  assert.equal(r.redirect, '/admin?twitch=connected&subs=0');
+  return { env, db, tw };
+}
+const redeem = (input, { id, reward = 'reward-1', at = NOW } = {}) => delivery('channel.channel_points_custom_reward_redemption.add',
+  { id: id || `r${++n}`, user_name: 'Viewer', user_login: 'viewer', user_input: input, reward: { id: reward, title: 'Play a sound', cost: 300 } }, { at });
+
+test('sound names: cleaned, and what a viewer types matched', () => {
+  assert.deepEqual(cleanSounds('Air Horn, bruh,\nBRUH, <x>, wow'), ['air horn', 'bruh', 'wow']);
+  const s = ['air horn', 'bruh', 'wow', 'wowza'];
+  assert.equal(pickSound(s, 'AIRHORN'), 'air horn');
+  assert.equal(pickSound(s, 'br'), 'bruh');
+  assert.equal(pickSound(s, 'wo'), null);                   // (two start with it)
+  assert.equal(pickSound(s, 'play bruh please'), 'bruh');
+  assert.equal(pickSound(s, 'nothing'), null);
+});
+
+test('Channel Points sounds: played one after another, refunded when unknown or the wait is long', async () => {
+  const { env, db, tw } = await connected();
+  const saved = await setSounds(env, { sounds: 'airhorn, bruh, wow', cost: 250 }, { fetcher: tw.fetcher, now: NOW });
+  assert.equal(saved.reward, 'changed on Twitch');
+  assert.equal(tw.rewards[0].cost, 250);
+  assert.match(tw.rewards[0].prompt, /airhorn, bruh, wow/);
+  const go = (req, now = NOW) => eventSubHook(req, env, { now, fetcher: tw.fetcher });
+  await go(redeem('Airhorn', { id: 'a' }));
+  await go(redeem('bruh', { id: 'b' }));
+  await go(redeem('bruh', { id: 'b' }));                  // (sent twice: once)
+  await go(redeem('no such', { id: 'c' }));
+  await go(redeem('wow', { id: 'other', reward: 'someone-elses' }));   // not our reward: left alone
+  for (let i = 0; i < 6; i++) await go(redeem('wow', { id: `w${i}` }));
+  const rows = db.prepare("SELECT sound, at FROM twitch_alerts WHERE kind = 'sound' ORDER BY seq").all();
+  assert.deepEqual(rows.map((r) => r.sound).slice(0, 2), ['airhorn', 'bruh']);
+  assert.deepEqual(rows.map((r) => r.at - NOW), rows.map((_, i) => i * SOUND_GAP_MS));
+  assert.ok(rows.every((r) => r.at - NOW <= 60000));
+  const st = Object.fromEntries(tw.settled);
+  assert.equal(st.a, 'FULFILLED');
+  assert.equal(st.c, 'CANCELED');
+  assert.equal(st.other, undefined);
+  assert.equal(tw.settled.filter(([id]) => id === 'b').length, 1);
+  assert.ok(tw.settled.some(([id, s]) => /^w/.test(id) && s === 'CANCELED'), 'a long wait refunded');
+  assert.ok(tw.tokens.includes('refresh_token'), 'settled with the kept sign-in');
+  // the overlays' feed: newest seq first look, then only what is new
+  const first = await recentAlerts(env, null, NOW);
+  assert.equal(first.seq, rows.length);
+  assert.equal((await recentAlerts(env, first.seq - 1, NOW)).alerts.length, 1);
+});
+
+test('a revocation shows on the admin page; a test alert reaches the feed', async () => {
+  const { env, db } = await connected();
+  await hook(env, delivery('channel.follow', null, { kind: 'revocation', body: JSON.stringify({ subscription: { type: 'channel.follow', status: 'authorization_revoked' } }) }));
+  assert.match(db.prepare('SELECT revoked FROM twitch_channel').get().revoked, /authorization_revoked/);
+  assert.match((await testAlert(env, { kind: 'nope' })).error, /kind/);
+  assert.equal((await testAlert(env, { kind: 'cheer' }, NOW)).ok, true);
+  assert.equal((await recentAlerts(env, 0, NOW)).alerts[0].kind, 'cheer');
+});
+
+test('the pages: alerts and the starting soon / be right back / ending scenes', () => {
+  const a = alertsPage(new URLSearchParams('vol=30&follows=0'));
+  assert.match(a, /\/api\/broadcast\/twitch/);
+  assert.match(a, /"vol":0\.3/);
+  assert.match(a, /"follows":false/);
+  assert.match(startingSoonPage(new URLSearchParams(''), 'https://acrdaily.com'), /STARTING/);
+  assert.match(startingSoonPage(new URLSearchParams('scene=brb&in=5'), 'https://acrdaily.com'), /BE<\/span><span>RIGHT BACK/);
+  const end = startingSoonPage(new URLSearchParams('scene=end&in=5'), 'https://acrdaily.com');
+  assert.match(end, /THANKS/);
+  assert.match(end, /"inMin":0/);
 });
