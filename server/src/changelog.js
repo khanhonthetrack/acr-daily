@@ -75,6 +75,21 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
+    // everything since 0.2.4 (735114f7..146a303c): the stream overlay without its AI voice (36741a4b), TV's poll, cameras
+    // and finish times (293c6a22), Jimmie's segments and team radio (939ba2b2, 7181c988), the interview (a4f6a87b,
+    // 52c26547), recalled team radios and the time left in hours and minutes (5a13dad2); its test builds (0.2.4.X)
+    // show it under their own number. English only until the release (translated then, as 0.2.4's).
+    version: '0.2.5', date: '2026-12-02', title: N_("Team radio on TV, a fairer post-race interview"), photo: 'wales',
+    changes: [
+      NEW(N_("Your team radio message on RANKED too: after a ranked stage, record one and everyone watching RANKED TV can hear it.")),
+      BETTER(N_("The post-race interview comes once your time is in, never at the finish line, and sits top left. Your comment key (F9) records or opens the box.")),
+      BETTER(N_("Everyone on a daily, or on a ranked stage, gets the same question, so TV's poll adds up. Other events ask only for a comment.")),
+      FIX(N_("Jimmie no longer goes silent after naming a driver: their team radio plays to the end, and earlier messages come back for viewers just tuning in.")),
+      FIX(N_("WATCH TV: the poll no longer pushes the speed dial off the screen, the roadside cameras see the car, and a finish shows the time with penalties.")),
+      BETTER(N_("The time left for the dailies reads 7h 40m, not 7:40.")),
+    ],
+  },
+  {
     // everything since 0.2.3 (68bad80..a9369c2): the calendar-day fix (1dfd80d), SETUPS (35eb5af, 5244587, f7271a2), the
     // NEXT STAGE save on the results screen (af000be), times sent with the game's save (6919f92), the tyres (c302150),
     // dynamic weather + rallies' Discord (f7271a2), the in-game displays (8e5ad7f, 27a2a22), CODRIVER (2176771, a9369c2),
