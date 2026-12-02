@@ -1,17 +1,20 @@
 """Two lines of a chat said at once (the user, 2 Dec 2026: "some arguing (sometimes with both parties saying at the
 same time)"): "L&:" / "L>:" in a scene (tools/commentary/record.py parse), the two clips mixed into one by ffmpeg
 (record.mix), one line of the bank with both texts ('t', 't2') and both voices ('v', 'v2')."""
+import importlib.util
 import os
 import shutil
 import subprocess
-import sys
 import tempfile
 import unittest
 from unittest import mock
 
 TOOLS = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'tools', 'commentary')
-sys.path.insert(0, TOOLS)
-import record  # noqa: E402
+# (record.py by its path, not tools/commentary on sys.path: its numbers.py would hide Python's own module from every
+# test after this one)
+_spec = importlib.util.spec_from_file_location('commentary_record', os.path.join(TOOLS, 'record.py'))
+record = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(record)
 
 
 class Parse(unittest.TestCase):

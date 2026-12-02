@@ -306,7 +306,9 @@ class Modes(unittest.TestCase):
         starts = [(t, x) for t, x in self.lines if x.get('sc') and x.get('n') == 0]
         self.assertGreaterEqual(len(starts), 2, self.events)
         for (t0, _a), (t1, _b) in zip(starts, starts[1:]):
-            self.assertGreaterEqual(t1 - t0, cm.BANTER[cm.DEFAULTS['banter']][1] * cm.STUDIO_CHAT_GAP_X)
+            # (the gap is from when a chat is started; its first line may wait behind the line on, up to its 8 s
+            # expiry: 60.7 s heard apart with the 2x bank's longer lines, 2 Dec 2026)
+            self.assertGreaterEqual(t1 - t0, cm.BANTER[cm.DEFAULTS['banter']][1] * cm.STUDIO_CHAT_GAP_X - 8.0)
         for t0, x in starts:                             # (each chat said whole, in order, or cut by something else)
             sc = self.bank.scenes[x['sc']]
             self.assertIn(sc['when'], self.booth.when({'ch': stage_ch(), 'car': None}, t0))
