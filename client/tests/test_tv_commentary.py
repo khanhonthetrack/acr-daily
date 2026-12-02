@@ -291,6 +291,50 @@ class RankedAnswers(unittest.TestCase):
         self.assertIsNone(tvshow.answers_on(club))                  # (a club's comments: for whoever runs it)
         self.assertIsNone(tvshow.answers_on(self.w('tt', {'id': 'tt:2026-11-30/1'})))
 
+    def test_daily_tv_hears_both_dailies(self):
+        # (the user, 2 Dec 2026: "i want to hear both dailies, there is description already": the card says DAILY 2)
+        from acr_daily import tvshow
+        a = SimpleNamespace(dailies={1: {'ch': {'id': '2026-12-02/1'}}, 2: {'ch': {'id': '2026-12-02/2'}}})
+        self.assertEqual(tvshow.answers_ons(a, self.w('daily', {'id': '2026-12-02/2'})), ['2026-12-02/2', '2026-12-02/1'])
+        ranked = self.w('event', {'id': 'league:41:2', 'eventId': 41, 'stageNo': 2}, {'kind': 'live', 'session': ('x', 1)})
+        self.assertEqual(tvshow.answers_ons(a, ranked), ['event:41/2'])          # (RANKED TV: its stage only)
+        live = {'2026-12-02/1': {'answers': [{'id': 1, 'updated': 100}], 'poll': {'n': 3}},
+                '2026-12-02/2': {'answers': [{'id': 2, 'updated': 200}], 'poll': {'n': 5}}}
+        a.api = SimpleNamespace(comments_live=lambda on: live[on])
+        r = tvshow.Reporter()
+        a.s = {}
+        r._ask_live(a, ['2026-12-02/1', '2026-12-02/2'])
+        self.assertEqual([(x['id'], x['on']) for x in r.live['answers']], [(2, '2026-12-02/2'), (1, '2026-12-02/1')])
+        self.assertEqual(r.live['poll'], {'n': 3})                               # (the poll: the daily on screen)
+
+        def down(on):
+            raise OSError('offline')
+        a.api.comments_live = down
+        r._ask_live(a, ['2026-12-02/1', '2026-12-02/2'])
+        self.assertEqual(len(r.live['answers']), 2)                              # (none answered: the list kept)
+
+    def test_the_other_dailys_message_is_said_so(self):
+        import random
+        import tempfile
+        import time as t_
+        from acr_daily import tvshow
+        bank = commentator.Bank('xx', folder=tempfile.mkdtemp())
+        for e, v in (('radio_recall', 'lead'), ('radio_react', 'lead'), ('radio_intro', 'reporter'),
+                     ('radio_other_intro', 'reporter'), ('radio_other_recall', 'lead'), ('reporter_other', 'lead'),
+                     ('reporter_call', 'lead'), ('reporter_time', 'lead')):
+            bank.by_event[e] = [{'id': '%s%d' % (e, i), 'e': e, 'v': v, 't': e, 'f': '%s%d.mp3' % (e, i), 'ms': 2000}
+                                for i in range(3)]
+        b = commentator.Booth(bank, None, None, clock=lambda: 0.0, rnd=random.Random(2))
+        r = tvshow.Reporter()
+        r.on, r.here = ('2026-12-02/1', '2026-12-02/2'), '2026-12-02/1'
+        r.live = {'answers': [{'id': 5, 'steamId': '7', 'name': 'Kalle', 'q': None, 'a': None, 'ms': 250000,
+                               'voice': 9, 'on': '2026-12-02/2', 'updated': t_.time() * 1000 - 3600 * 1000}]}
+        r.radio[9] = ('r9.wav', 4000)
+        self.assertTrue(r.tell(b, 100.0))
+        p = b.pending[0]
+        self.assertEqual(p['line']['e'], 'radio_other_recall')
+        self.assertEqual(p['rest'][0]['on'], '2026-12-02/2')                # (its card: DAILY 2)
+
     def test_no_daily_words_on_ranked_tv(self):
         from acr_daily import tvshow
         bank = SimpleNamespace(by_event={'radio_intro': [{'t': "Here's a message from today's daily!"},

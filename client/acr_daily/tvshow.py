@@ -503,6 +503,16 @@ class Reporter:
         self.radio = {}            # a voice message's id -> (its team radio WAV, ms), None while made, False: failed
         self.radio_at = {}         # a voice message's id -> when it was last put on (played again: RADIO_AGAIN_S)
         self.ranked = False        # (RANKED TV: a ranked stage's answers, no line about "the daily")
+        self.here = None           # (the daily on screen; an answer on the other one: radio_other_*, reporter_other)
+
+    def other(self, x):
+        """That answer is about the other daily, not the one on screen (daily TV hears both)."""
+        return bool(self.here and x.get('on') and x.get('on') != self.here)
+
+    def _other_or(self, bank, booth, ev, fallback):
+        """The other daily's own line for ev ("I talked to a driver from the other daily!"), else fallback."""
+        from .commentator import pick as pick_line
+        return pick_line(self._lines(bank, ev), booth.history, booth.rnd) or fallback
 
     def _lines(self, bank, ev):
         """An event's recorded lines; on RANKED TV, not those about the dailies (commentator.DAILY_WORD)."""
@@ -520,11 +530,14 @@ class Reporter:
     def tick(self, a, w, booth, now):
         """Every step of TV's WATCH (live, a daily; RANKED TV, a ranked stage): the answers asked now and then, one told
         when the moment allows."""
-        on = answers_on(w)
-        if not on or not a.s.get('token'):
+        ons = answers_ons(a, w)
+        if not ons or not a.s.get('token'):
             return
         self.ranked = w.kind == 'event'
-        self.reset(on, now)
+        # (daily TV: both dailies' answers, one list whichever daily is on screen, so moving between them keeps it)
+        self.reset(ons[0] if len(ons) == 1 else tuple(sorted(ons)), now)
+        self.here = ons[0]                              # (the daily on screen: an answer on the other is said so)
+        on = ons
         if self._mine(a, booth, now):                   # (their own message, heard back: before anyone's)
             return
         if now - self.asked_at >= POLL_EVERY_S and not self.busy:
@@ -604,7 +617,25 @@ class Reporter:
         threading.Thread(target=go, daemon=True, name='tvreporter').start()
 
     def _ask_live(self, a, on):
-        self.live = a.api.comments_live(on) or {}
+        # the answers on each daily asked (on: one, or a list: the daily on screen first), each marked with the daily
+        # it's about (its card says "DAILY 2"), all of them newest first; the poll the one of the daily on screen (the
+        # user, 2 Dec 2026: "i want to hear both dailies, there is description already")
+        ons = [on] if isinstance(on, str) else list(on)
+        answers, poll, got = [], None, False
+        for i, o in enumerate(ons):
+            try:
+                live = a.api.comments_live(o) or {}
+            except Exception:
+                continue
+            got = True
+            answers += [dict(x, on=x.get('on') or o) for x in live.get('answers') or ()]
+            if i == 0:
+                poll = live.get('poll')
+        if not got:
+            return
+        if len(ons) > 1:
+            answers.sort(key=lambda x: -(x.get('updated') if isinstance(x.get('updated'), (int, float)) else 0))
+        self.live = {'answers': answers, 'poll': poll}
         # the drivers' voice messages (the post-race interview: questionnaire.py) fetched and made team radio ahead of
         # being played (radio.team_radio), one at a time, the newest first; not with SETTINGS' team radio off
         from .commentator import opts
@@ -673,17 +704,23 @@ class Reporter:
         got = self.radio.get(x.get('voice'))
         if got and str(x.get('steamId') or '') == getattr(self, 'mine_sid', None):
             got = None                    # (theirs, heard already when they came to TV: _mine)
+        other = self.other(x)
         if got:
             intro = pick_line(self._lines(bank, 'radio_intro'), booth.history, booth.rnd)
+            if other:                     # ("I talked to a driver from the other daily, here's what they said!")
+                intro = self._other_or(bank, booth, 'radio_other_intro', intro)
             react = pick_line(self._lines(bank, 'radio_react'), booth.history, booth.rnd)
             clip = {'id': 'radio-%s' % x.get('voice'), 'e': 'radio', 'v': 'radio', 't': '', 'path': got[0],
-                    'ms': got[1], 'who': x.get('name') or '', 'sid': str(x.get('steamId') or ''), 'on': self.on}
+                    'ms': got[1], 'who': x.get('name') or '', 'sid': str(x.get('steamId') or ''),
+                    'on': x.get('on') or self.on}
             if self.recall(x, now):
                 # played before, or sent a while ago: the booth recalls it for those just tuned in ("For those just
                 # joining us, here's a message one of the drivers left Jimmie earlier!"), the radio with its card, a
                 # word back; not "Jimmie's just spoken to..." (the user, 2 Dec 2026: "let commentators recall or replay
                 # the answer for those tuning in")
                 back = pick_line(self._lines(bank, 'radio_recall'), booth.history, booth.rnd) or intro
+                if other:
+                    back = self._other_or(bank, booth, 'radio_other_recall', back)
                 self.radio_at[x.get('voice')] = now
                 self.told.add((x.get('id'), x.get('updated')))
                 rest = [y for y in (clip, react) if y is not None]
@@ -719,6 +756,10 @@ class Reporter:
             rest = [y for y in (jim,) if y is not None] + hers
         if first is None:
             return False
+        if other:                         # ("Jimmie's been over at the other daily!" before the rest)
+            ahead = self._other_or(bank, booth, 'reporter_other', None)
+            if ahead is not None:
+                first, rest = ahead, [first] + rest
         booth.push('reporter_call', now, prio=7, exp=8.0, line=first, rest=rest, rest_event='reporter',
                    vals={'TIME': ms} if ms else None)
         self.now = dict(x, until=now + 4.0 + sum((y.get('ms') or 2500) for y in [first] + rest) / 1000.0 + 3.0)
@@ -737,6 +778,21 @@ def answers_on(w):
             and ch.get('stageNo') is not None:
         return 'event:%d/%d' % (int(ch['eventId']), int(ch['stageNo']))
     return None
+
+
+def answers_ons(a, w):
+    """What TV's reporter takes answers on: answers_on(w), and on a daily's TV the other daily too (its challenge id from
+    the app's dailies), the one on screen first. -> [] when none."""
+    on = answers_on(w)
+    if not on:
+        return []
+    out = [on]
+    if w.kind == 'daily':
+        for _slot, d in sorted((getattr(a, 'dailies', None) or {}).items(), key=lambda kv: str(kv[0])):
+            i = ((d or {}).get('ch') or {}).get('id') if isinstance(d, dict) else None
+            if i and i not in out and not str(i).startswith('event:'):
+                out.append(i)
+    return out
 
 
 def rep_event(q, a):

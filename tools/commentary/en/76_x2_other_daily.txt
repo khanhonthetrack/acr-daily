@@ -1,0 +1,38 @@
+# Daily TV hears the drivers' answers and voice messages from both dailies (the user, 2 Dec 2026: "i want to hear both
+# dailies ... you can add commentary lines like "I talked to the guy from another daily, here it says""). An answer on
+# the daily not on screen: Jimmie's intro to its team radio (radio_other_intro), the booth's recall of it
+# (radio_other_recall), and the booth before Jimmie's report on it (reporter_other). The card says which daily.
+
+## radio_other_intro | reporter | high
+I've been over at the other daily! Here's what one of their drivers told me!
+I popped over to the other daily for this one! Have a listen!
+This one's from the other daily! I caught them right after their run!
+A message from the other stage today! Here it is!
+I ran over to the other daily, and look what I got! Team radio!
+Not from this stage, but too good to miss! A message from the other daily!
+I've been chatting to the drivers on the other daily too! Listen to this!
+Straight from the other daily! Here's their radio!
+I talked to someone from the other daily! Here's what they said!
+Quick detour to the other stage! This driver left us a message!
+From the other daily, everybody! Have a listen!
+The other daily's drivers have been talking to me too! Here's one!
+
+## radio_other_recall | lead | normal
+Here's one from the other daily today. Have a listen!
+Let's hear a message from the other stage, from earlier on.
+This one's from the other daily. Jimmie caught them earlier!
+For those just joining us, a team radio from the other daily!
+Over on the other daily, a driver left us this message.
+A message from the other stage today. Here it is again!
+Jimmie got this one on the other daily earlier. Let's play it!
+From the other daily, one of today's messages!
+
+## reporter_other | lead | high
+Jimmie's been over at the other daily!
+News from the other daily! Jimmie's got it!
+Jimmie's been visiting the other stage!
+Let's hear from the other daily! Jimmie?
+Jimmie's got a story from the other daily!
+Over to Jimmie, who's been at the other stage!
+Jimmie's just back from the other daily!
+A driver from the other daily has been talking to Jimmie!

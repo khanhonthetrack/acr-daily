@@ -1335,8 +1335,11 @@ def overlay(ig):
         if not any(r.get('driver') for r in rows) and g == 'full':
             # (nobody to show: the studio in the middle of the screen, the classification and the stage in turn)
             mid = row(sp(fill=1), _studio(w, entries, now, waiting), sp(fill=1))
-            studio = col(row(sp(fill=1), _bug(w, now, False, bool(rows))), sp(fill=1), mid, sp(fill=1),
-                         row(corner, sp(fill=1), va='b'))
+            # (a driver's team radio over the studio too: a message recalled in a quiet moment had no card, the user,
+            # 2 Dec 2026: "if commentars recall a voice message, let it show team radio - it doesnt show yet")
+            studio = col(row(sp(fill=1), col(_bug(w, now, False, bool(rows)),
+                                             sp(h=12) if radio_card is not None else None, radio_card, al='r')),
+                         sp(fill=1), mid, sp(fill=1), row(corner, sp(fill=1), va='b'))
             if wipe is not None:                   # (a run looked back at: its wipe in, before the cut; out, after)
                 return stack(dict(studio, al='f', va='f'), dict(wipe, al='f', va='f'))
             return studio
