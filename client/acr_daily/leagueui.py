@@ -1650,15 +1650,8 @@ class LeaguesUI:
         w = run['wait'] = {'id': 'league:%d:%d:%s' % (ev['id'], k, r.get('startedAt')), 'result': r, 'no': k,
                            'until': time.time() + OFFICIAL_WAIT_S, 'closed': 0, 'other': None,
                            'watch': saveslot.SaveWatch()}
-        if r.get('status') == 'finished':
-            # the post-race interview from the finish line: over the results screen, and on to the next stage's start
-            # line (questionnaire.py; sent once the stage's result is in: _league_stage_done offers it again)
-            try:
-                self.offer_comment('event:%d/%d' % (ev['id'], k), '%s · SS%d · %s' % (
-                    ev['name'], k + 1, fmt_ms(r.get('totalMs') or r.get('clockMs') or 0)),
-                    ev.get('kind') or 'league', 'SS%d' % (k + 1), title=_('SS%d FINISHED') % (k + 1), early=True)
-            except Exception:
-                pass
+        # (the post-race interview: not from the finish line any more, a penalty can still come after it, the user,
+        # 2 Dec 2026; offered once the stage's result is on the server: _league_stage_done)
         ig = run.get('ingame')                     # (set up in the running game: judged on the stage as it ran)
         live = ingamedrive.live_setup() if ig else None
         i = k - ig['first'] if ig else -1

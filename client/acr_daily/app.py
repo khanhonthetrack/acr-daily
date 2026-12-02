@@ -3035,14 +3035,8 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             'no save read' if known is None else len(known)))
         if not practice:
             self.sub_l.configure(text=(_('Finished.') + ' ') + waiting.HINT)
-        if kind == 'daily' and not practice and result.get('status') in ('finished', 'dnf'):
-            # the post-race interview from the finish line, over the game's results screen (questionnaire.py: its SEND
-            # waits for the run on the server; the user, 1 Dec 2026, "I didn't see it at the stage")
-            try:
-                self._offer_daily_comment(dict(result, challengeId=ch.get('id') or result.get('challengeId')),
-                                          {'status': result.get('status'), 'totalMs': result.get('totalMs')}, early=True)
-            except Exception:
-                pass
+        # (no post-race interview from the finish line any more: it distracted drivers who can still get a penalty after
+        # crossing it, the user, 2 Dec 2026; it comes once the run is on the server: _offer_daily_comment)
         if len(self.awaiting) == 1:
             self._official_watch = saveslot.SaveWatch()
             self.root.after(OFFICIAL_CHECK_MS, self._check_official)

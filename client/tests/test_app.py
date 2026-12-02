@@ -1210,6 +1210,16 @@ class OfficialResult(unittest.TestCase):
         with mock.patch('acr_daily.saveslot.game_running', return_value=running):
             self.a._check_official()
 
+    def test_no_interview_at_the_finish_line(self):
+        """The user, 2 Dec 2026: a window after the finish line distracts drivers who can still get a penalty: the
+        post-race interview comes only once the run is on the server (on_result -> _offer_daily_comment)."""
+        self.a.offer_comment = mock.Mock()
+        self.a._offer_daily_comment = mock.Mock()
+        self.finish()
+        self.a.offer_comment.assert_not_called()
+        self.a._offer_daily_comment.assert_not_called()
+        self.assertIsNone(getattr(self.a, 'quiz', None))
+
     def test_sent_with_the_games_time_and_penalty(self):
         self.finish()
         self.check()
