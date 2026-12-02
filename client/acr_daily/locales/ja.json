@@ -2362,6 +2362,7 @@
  "QUESTION": "質問",
  "VOICE": "音声",
  "TEXT": "テキスト",
+ "%d OF %d": "%d / %d",
  "Sent as soon as your time is in.": "タイムが届き次第送信されます。",
  "Record your impressions for TV. 20 seconds at most.": "TV 向けに感想を録音してください。最大20秒。",
  "Recording… %d s left": "録音中… 残り %d 秒",

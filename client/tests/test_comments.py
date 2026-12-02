@@ -139,8 +139,9 @@ class Offers(unittest.TestCase):
         a.api.comment.assert_called_once_with(DAY + '/2', None, mock.ANY, 0)
 
     def test_the_questionnaire_on_the_pages(self):
-        """POST-RACE INTERVIEW (the user, 1 Dec 2026): three tabs; the choices with NEXT (once one is picked) on to the
-        voice message (RECORD), the comment box on the TEXT tab; SEND and LATER always."""
+        """POST-RACE INTERVIEW as one window of steps (the user, 2 Dec 2026: "question 1 of 3 ... NEXT, the second 2 of
+        3 it's record NEXT, 3 of 3 is text message ... press SEND. Instead of having 3 tabs"): no tabs; NEXT once an
+        answer is picked; NEXT on the voice step with or without a message; SEND on the last step only; BACK."""
         from acr_daily import ingamekit as k, questionnaire
         a = bare_app()
         questionnaire.offer(a, {'on': DAY + '/1', 'what': 'SS1', 'kind': 'daily', 'short': 'SS1'})
@@ -151,17 +152,40 @@ class Offers(unittest.TestCase):
         ids = lambda n: json.dumps(n)
         page = ids(questionnaire.panel(a, kit))
         self.assertIn('POST-RACE INTERVIEW', page)
-        for want in ('quiz:tab:question', 'quiz:tab:voice', 'quiz:tab:text', 'quiz:send', 'quiz:close'):
-            self.assertIn(want, page)
-        self.assertNotIn('quiz:next', page)
-        self.assertNotIn('quiz.words', page)
+        self.assertIn('QUESTION  \\u00b7  1 OF 3', page)
+        self.assertIn('quiz:pick:0', page)
+        for no in ('quiz:tab:', 'quiz:next', 'quiz:send', 'quiz:back', 'quiz:rec', 'quiz.words'):
+            self.assertNotIn(no, page)
+        self.assertIn('quiz:close', page)
         questionnaire.pick(a, 0)
         self.assertIn('quiz:next', ids(questionnaire.panel(a, kit)))
         questionnaire.next_step(a)
         page = ids(questionnaire.panel(a, kit))
-        self.assertIn('quiz:rec', page)                          # (the voice message: RECORD)
-        questionnaire.tab(a, 'text')
-        self.assertIn('quiz.words', ids(questionnaire.panel(a, kit)))
+        self.assertIn('VOICE  \\u00b7  2 OF 3', page)
+        for want in ('quiz:rec', 'quiz:next', 'quiz:back', 'quiz:close'):   # (NEXT with nothing recorded)
+            self.assertIn(want, page)
+        self.assertNotIn('quiz:send', page)
+        questionnaire.next_step(a)
+        page = ids(questionnaire.panel(a, kit))
+        self.assertIn('TEXT  \\u00b7  3 OF 3', page)
+        for want in ('quiz.words', 'quiz:send', 'quiz:back', 'quiz:close'):
+            self.assertIn(want, page)
+        self.assertNotIn('quiz:next', page)
+        questionnaire.back(a)
+        self.assertEqual(a.quiz['tab'], 'voice')
+        questionnaire.back(a)
+        self.assertEqual((a.quiz['tab'], a.quiz['a']), ('question', 0))   # (the answer kept)
+
+    def test_next_on_the_voice_step_stops_a_recording(self):
+        from acr_daily import questionnaire
+        a = bare_app()
+        questionnaire.offer(a, {'on': DAY + '/1', 'what': 'SS1', 'kind': 'daily', 'short': 'SS1'})
+        questionnaire.pick(a, 0)
+        questionnaire.next_step(a)
+        a._mic = mock.Mock(state='recording')
+        questionnaire.next_step(a)
+        a._mic.stop.assert_called_once_with()
+        self.assertEqual(a.quiz['tab'], 'text')
 
     def test_offered_at_the_finish_line_sent_once_the_run_is_in(self):
         """The user, 1 Dec 2026: "I didn't see it at the stage, only back in main menu". Offered at the finish line
@@ -278,7 +302,7 @@ class Offers(unittest.TestCase):
         # a ranked stage's: all three
         questionnaire.offer(a, {'on': 'event:8/0', 'what': 'SS1', 'kind': 'live', 'short': 'SS1'})
         self.assertEqual((a.quiz['full'], a.quiz['tab']), (True, 'question'))
-        self.assertIn('quiz:tab:voice', json.dumps(questionnaire.panel(a, self.kit())))
+        self.assertIn('1 OF 3', json.dumps(questionnaire.panel(a, self.kit())))
 
     def test_the_comment_key_records_or_opens_the_box(self):
         """The user, 2 Dec 2026: "for comment or record use also the old key binding (like F9 in my case)": the mod is

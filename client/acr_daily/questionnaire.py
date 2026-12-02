@@ -144,29 +144,52 @@ def pick(app, i):
         z['a'] = i
 
 
+TABS = ('question', 'voice', 'text')   # the interview's steps, in order (1 of 3, 2 of 3, 3 of 3)
+
+
+def _to(z, t):
+    z['tab'], z['err'] = t, None
+    z['step'] = 'answer' if t == 'question' else 'comment'
+
+
 def next_step(app):
-    """NEXT: the answer picked, on to the voice message."""
+    """NEXT (the user, 2 Dec 2026: "question 1 of 3, it's a multiple choice question, then there is a button NEXT, the
+    second 2 of 3 it's record NEXT, 3 of 3 is text message. the users can then press SEND. Instead of having 3 tabs"):
+    the question (an answer picked) -> the voice message (optional; a recording going on is stopped and kept) -> the
+    text."""
     z = pending(app)
-    if z and z['a'] is not None:
-        z['step'], z['err'], z['tab'] = 'comment', None, 'voice'
+    if not z or not z.get('full', True):
+        return
+    t = z.get('tab', 'question')
+    if t == 'question' and z['a'] is not None:
+        _to(z, 'voice')
+    elif t == 'voice':
+        m = getattr(app, '_mic', None)
+        if m is not None and m.state == 'recording':
+            m.stop()
+        _to(z, 'text')
 
 
 def back(app):
-    """BACK: the question again (the words typed kept)."""
+    """BACK: the step before (what was done kept)."""
     z = pending(app)
-    if z:
-        z['step'], z['err'], z['tab'] = 'answer', None, 'question'
-
-
-TABS = ('question', 'voice', 'text')
+    if not z or not z.get('full', True):
+        return
+    t = z.get('tab', 'question')
+    if t == 'text':
+        _to(z, 'voice')
+    elif t == 'voice':
+        m = getattr(app, '_mic', None)
+        if m is not None and m.state == 'recording':
+            m.stop()
+        _to(z, 'question')
 
 
 def tab(app, t):
-    """The post-race interview's tab (the user, 1 Dec 2026: "3 tabs, first one is multiple choice question, second is use
-    microphone for any comments to the interviewer (max 30secs). Third is text comments")."""
+    """A step of the post-race interview by name (no tabs drawn any more: NEXT / BACK; kept for the comment key)."""
     z = pending(app)
     if z and t in TABS and (z.get('full', True) or t == 'text'):
-        z['tab'], z['err'] = t, None
+        _to(z, t)
 
 
 def hotkey(app):
@@ -179,7 +202,7 @@ def hotkey(app):
         return None
     if not z.get('full', True) or z.get('tab') == 'text':
         return 'type'
-    z['tab'], z['err'] = 'voice', None
+    _to(z, 'voice')
     voice(app, 'rec')
     return 'rec'
 
@@ -385,9 +408,10 @@ def panel(app, kit):
 
 
 def _interview(app, z, q, kit):
-    """POST-RACE INTERVIEW (the user, 1 Dec 2026): QUESTION (the multiple choice), VOICE (a message to Jimmie, 30 s at
-    most, played on TV as team radio), TEXT (the line on the run, on the results). SEND sends what was done of the
-    three; LATER puts it away."""
+    """POST-RACE INTERVIEW: one window, three steps one after the other (the user, 2 Dec 2026, instead of 3 tabs):
+    1 OF 3 the multiple choice (NEXT once one is picked), 2 OF 3 the voice message (20 s at most, played on TV as team
+    radio; NEXT with or without one), 3 OF 3 the line on the run (on the results) and SEND, which sends what was done of
+    the three. BACK: the step before; LATER puts it away. Another event's: the text alone, SEND."""
     box, col, row, sp, txt, primary, quiet, btn, size = (kit[k] for k in (
         'box', 'col', 'row', 'sp', 'txt', 'primary', 'quiet', 'btn', 'size'))
     c = kit['c']
@@ -401,16 +425,24 @@ def _interview(app, z, q, kit):
     m = _voice_state(app, z)
     head = col(txt(_('POST-RACE INTERVIEW') if full else z.get('title') or _('YOUR COMMENT'), 20, 'bold', c['WHITE']),
                txt(z['what'], 16, 'medium', c['SOFT'], pad=[0, 2, 0, 0]))
-    done = {'question': z['a'] is not None, 'voice': bool(z.get('voice')),
-            'text': bool((z.get('text') or '').strip()) and (z.get('text') or '').strip() != (z.get('before') or '').strip()}
-    tabs = []
-    for t, label in (('question', _('QUESTION')), ('voice', _('VOICE')), ('text', _('TEXT'))):
-        on = z['tab'] == t
-        tabs.append(btn('quiz:tab:' + t, (label + '  ✓') if done[t] else label, bg=c['WHITE'] if on else c['PANEL2'],
-                        hov=c['ACC'], foc=c['ACC'], fg=c['BG'] if on else c['SOFT'], hfg=c['WHITE'], sz=15, f='bold',
-                        p=[16, 6, 16, 6], r=2, ol=c['LINE2'], pad=[0 if not tabs else 6, 0, 0, 0]))
-    buttons = row(primary('quiz:send', _('SENDING…') if sending else _('SEND')), sp(8),
-                  quiet('quiz:close', _('LATER')), va='c')
+    step = TABS.index(z['tab']) if full and z.get('tab') in TABS else len(TABS) - 1
+    last = step == len(TABS) - 1
+    if last:                                           # (3 OF 3, or the text alone: SEND)
+        go = primary('quiz:send', _('SENDING…') if sending else _('SEND'))
+    elif z['tab'] == 'question':                       # (1 OF 3: NEXT once an answer is picked)
+        go = primary('quiz:next', _('NEXT')) if z['a'] is not None else None
+    else:                                              # (2 OF 3: NEXT, a message recorded or not)
+        go = primary('quiz:next', _('NEXT'))
+    buttons = row(quiet('quiz:back', _('BACK')) if full and step > 0 else None, sp(8) if full and step > 0 else None,
+                  go, sp(8) if go else None, quiet('quiz:close', _('LATER')), va='c')
+    if full:                                           # ('QUESTION  ·  1 OF 3' and three marks, the step's lit)
+        label = (_('QUESTION'), _('VOICE'), _('TEXT'))[step]
+        marks = [box(sp(w=28, h=4), bg=c['WHITE'] if i <= step else c['PANEL2'], r=2,
+                     pad=[0 if not i else 4, 0, 0, 0]) for i in range(len(TABS))]
+        steps = row(txt('%s  ·  %s' % (label, _('%d OF %d') % (step + 1, len(TABS))), 15, 'bold', c['SOFT']),
+                    sp(12), *marks, va='c', pad=[0, 12, 0, 12])
+    else:
+        steps = sp(h=12)
     if z['tab'] == 'voice':
         rec = m is not None and m.state == 'recording'
         if rec:
@@ -452,14 +484,11 @@ def _interview(app, z, q, kit):
             choices.append(btn('quiz:pick:%d' % i, words(a), bg=c['WHITE'] if on else c['PANEL2'], hov=c['ACC'],
                                foc=c['ACC'], fg=c['BG'] if on else c['SOFT'], hfg=c['WHITE'], sz=16, f='semi',
                                p=[14, 7, 14, 7], r=2, ol=c['LINE2'], pad=[0 if not choices else 8, 0, 0, 0]))
-        nxt = quiet('quiz:next', _('NEXT')) if z['a'] is not None else None     # (on to the voice message)
-        body = col(txt(words(q['q']), 19, 'semi', c['WHITE'], pad=[0, 0, 0, 8]),
-                   row(*choices, sp(12) if nxt else None, nxt, va='c'))
+        body = col(txt(words(q['q']), 19, 'semi', c['WHITE'], pad=[0, 0, 0, 8]), row(*choices, va='c'))
     note = z['err'] and txt(_('Not sent: %s') % z['err'], 15, 'medium', c['BAD'], wrap=True, pad=[0, 6, 0, 0])
     if z['state'] == 'queued':
         note = txt(_('Sent as soon as your time is in.'), 15, 'medium', c['SOFT'], wrap=True, pad=[0, 6, 0, 0])
-    return box(col(row(head, sp(fill=1), buttons, va='c'),
-                   row(*tabs, va='c', pad=[0, 12, 0, 12]) if full else sp(h=12), body, note),
+    return box(col(row(head, sp(fill=1), buttons, va='c'), steps, body, note),
                bg=c['PANEL'], p=[18, 12, 18, 14], r=3, ol=c['ACC'], pad=[0, 0 if stage else 12, 0, 0])
 
 

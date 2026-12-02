@@ -2412,6 +2412,7 @@
  "QUESTION": "DOMANDA",
  "VOICE": "VOCE",
  "TEXT": "TESTO",
+ "%d OF %d": "%d DI %d",
  "Sent as soon as your time is in.": "Inviato appena arriva il tuo tempo.",
  "Record your impressions for TV. 20 seconds at most.": "Registra le tue impressioni per la TV. Al massimo 20 secondi.",
  "Recording… %d s left": "Registrazione… mancano %d s",

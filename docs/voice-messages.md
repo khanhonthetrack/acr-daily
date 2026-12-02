@@ -1,9 +1,10 @@
 # Voice messages (the post-race interview)
 
-After a daily or a ranked stage, the app's POST-RACE INTERVIEW has three tabs: a question, a voice message and a line
-of text. Every driver of the same daily (or the same ranked stage) gets the same question, so TV's poll adds them up.
+After a daily or a ranked stage, the app's POST-RACE INTERVIEW is one window with three steps, one after
+the other: 1 OF 3 a question (NEXT), 2 OF 3 a voice message (NEXT, recorded or not), 3 OF 3 a line of text (SEND).
+Every driver of the same daily (or the same ranked stage) gets the same question, so TV's poll adds them up.
 After any other event's stage there is only the line of text. This page says what happens to the voice message. The
-app's voice tab only says "Record your impressions for TV".
+app's voice step only says "Record your impressions for TV".
 
 Over the stage the interview sits top left, under the timer. The comment key (F9, or the one picked in SETTINGS › Timer
 › Keys in the game; a wheel's COMMENT button too) records or stops the voice message, or, on the text tab, opens the box

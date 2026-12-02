@@ -2362,6 +2362,7 @@
  "QUESTION": "KÉRDÉS",
  "VOICE": "HANG",
  "TEXT": "SZÖVEG",
+ "%d OF %d": "%d / %d",
  "Sent as soon as your time is in.": "Elküldjük, amint beérkezik az időd.",
  "Record your impressions for TV. 20 seconds at most.": "Vedd fel a benyomásaidat a TV-nek. Legfeljebb 20 másodperc.",
  "Recording… %d s left": "Felvétel… még %d mp",

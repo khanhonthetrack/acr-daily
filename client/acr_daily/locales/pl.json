@@ -2456,6 +2456,7 @@
  "QUESTION": "PYTANIE",
  "VOICE": "GŁOS",
  "TEXT": "TEKST",
+ "%d OF %d": "%d Z %d",
  "Sent as soon as your time is in.": "Wysyłane, gdy tylko twój czas wpłynie.",
  "Record your impressions for TV. 20 seconds at most.": "Nagraj swoje wrażenia dla TV. Najwyżej 20 sekund.",
  "Recording… %d s left": "Nagrywam… zostało %d s",

@@ -2412,6 +2412,7 @@
  "QUESTION": "PREGUNTA",
  "VOICE": "VOZ",
  "TEXT": "TEXTO",
+ "%d OF %d": "%d DE %d",
  "Sent as soon as your time is in.": "Se envía en cuanto entre tu tiempo.",
  "Record your impressions for TV. 20 seconds at most.": "Graba tus impresiones para la TV. 20 segundos como máximo.",
  "Recording… %d s left": "Grabando… quedan %d s",
