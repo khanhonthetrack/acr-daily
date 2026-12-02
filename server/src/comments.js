@@ -93,16 +93,23 @@ export function answerOf(b) {
  *  each driver's time on that daily (their best finish) or how their run ended; and the poll of the question answered
  *  most there today. -> {answers: [{id, steamId, name, q, a, updated, ms, status}], poll: {q, counts, n} | null} */
 export async function liveAnswers(env, t, now) {
-  const sql = (voice) => `SELECT c.id, c.steam_id, p.name, c.q, c.a, c.updated,
-      (SELECT MIN(r.total_ms) FROM runs r WHERE r.steam_id = c.steam_id AND r.date = ?2 AND r.slot = ?3 AND r.status = 'finished') AS ms,
-      (SELECT r.status FROM runs r WHERE r.steam_id = c.steam_id AND r.date = ?2 AND r.slot = ?3 ORDER BY r.id DESC LIMIT 1) AS status
+  // (a daily's time: their best finish there; a ranked stage's (t.kind 'event', the user, 2 Dec 2026: "Players should be
+  // able to record and upload message for each (daily or ranked) event. And everyone else should be able to hear it"):
+  // its stage time with the game's penalties, retired: a DNF)
+  const timeSql = t.kind === 'event'
+    ? `(SELECT s.time_ms + s.penalty_ms FROM league_stage_times s WHERE s.event_id = ?2 AND s.steam_id = c.steam_id AND s.stage_no = ?3 AND s.retired IS NULL) AS ms,
+      (SELECT CASE WHEN s.retired IS NULL THEN 'finished' ELSE 'dnf' END FROM league_stage_times s WHERE s.event_id = ?2 AND s.steam_id = c.steam_id AND s.stage_no = ?3) AS status`
+    : `(SELECT MIN(r.total_ms) FROM runs r WHERE r.steam_id = c.steam_id AND r.date = ?2 AND r.slot = ?3 AND r.status = 'finished') AS ms,
+      (SELECT r.status FROM runs r WHERE r.steam_id = c.steam_id AND r.date = ?2 AND r.slot = ?3 ORDER BY r.id DESC LIMIT 1) AS status`;
+  const sql = (voice) => `SELECT c.id, c.steam_id, p.name, c.q, c.a, c.updated, ${timeSql}
       ${voice ? `, (SELECT v.id FROM comment_voice v WHERE v.target = c.target AND v.steam_id = c.steam_id AND v.created > ?6) AS voice,
       (SELECT v.ms FROM comment_voice v WHERE v.target = c.target AND v.steam_id = c.steam_id AND v.created > ?6) AS voice_ms` : ''}
       FROM comments c JOIN players p ON p.steam_id = c.steam_id
      WHERE c.target = ?1 AND c.hidden = 0 AND p.banned = 0 AND c.updated > ?4 AND (c.q IS NOT NULL${voice
        ? ' OR EXISTS (SELECT 1 FROM comment_voice v WHERE v.target = c.target AND v.steam_id = c.steam_id AND v.created > ?6)' : ''})
      ORDER BY c.updated DESC LIMIT ?5`;
-  const binds = [t.target, t.date, t.slot, now - COMMENT.liveMs, COMMENT.liveList, now - COMMENT_VOICE.keepMs];
+  const binds = [t.target, t.kind === 'event' ? t.eventId : t.date, t.kind === 'event' ? t.no : t.slot,
+    now - COMMENT.liveMs, COMMENT.liveList, now - COMMENT_VOICE.keepMs];
   let { results } = await env.DB.prepare(sql(true)).bind(...binds).all().catch(() => ({ results: null }));
   if (!results) {           // (no voice table yet: 0060; no q / a yet: 0059)
     ({ results } = await env.DB.prepare(sql(false)).bind(...binds.slice(0, 5)).all().catch(() => ({ results: [] })));
@@ -314,7 +321,12 @@ export async function commentsApi(req, env, path, url, me, sameOrigin, now, { js
 
   if (path === '/api/comments/live' && req.method === 'GET') {   // TV's reporter and poll (liveAnswers)
     const t = parseTarget(url.searchParams.get('on'));
-    if (!t || t.kind !== 'daily') return err('a daily: on=YYYY-MM-DD/slot');
+    if (!t || (t.kind !== 'daily' && t.kind !== 'event')) return err('a daily (on=YYYY-MM-DD/slot) or a ranked stage (on=event:id/no)');
+    if (t.kind === 'event') {     // (a ranked rally's stage only: other events' comments are for whoever runs them)
+      const l = await env.DB.prepare('SELECT l.kind FROM league_events e JOIN leagues l ON l.id = e.league_id WHERE e.id = ?')
+        .bind(t.eventId).first();
+      if (!l || l.kind !== 'live') return err('a ranked stage only', 404);
+    }
     return json(await liveAnswers(env, t, now));
   }
 

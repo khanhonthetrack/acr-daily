@@ -1739,11 +1739,18 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         if cb is None:
             from . import cardbuttons
             cb = self._card_buttons = cardbuttons.CardButtons(self)
-        pressed = cb.tick() if (drawn and cards) or cb.capturing else []
+        from . import questionnaire
+        quiz_up = not cards and questionnaire.stage_state(self) is not None   # (the interview over the stage)
+        pressed = cb.tick() if (drawn and (cards or quiz_up)) or cb.capturing else []
         if not cards:
             self._card_typing = False
         for action in pressed:
             from . import ingamenav
+            if quiz_up:                                # (COMMENT: the comment key, as F9 does it there: appui.lua)
+                if action == 'comment':
+                    k = self.ingame_keys().get('comment', 'F9')
+                    ingamenav.press_key(0x6F + int(k[1:]))
+                continue
             typing = getattr(self, '_card_typing', False)
             if action == 'close':
                 if typing:

@@ -37,12 +37,19 @@ def words(d, lang=None):
     return (d or {}).get(lang) or (d or {}).get('en') or ''
 
 
+FULL_KINDS = ('daily', 'live')    # the whole interview (question, voice, text): a daily and a ranked stage only (the user,
+                                  # 2 Dec 2026: "only daily and ranked get 3 questions. The rest gets only 1 question (text
+                                  # a comment about the stage)")
+
+
 def question_for(on, sid=''):
-    """The question asked on this run: one of the pool, always the same for it."""
+    """The question asked on a daily / a ranked stage: one of the pool, the same for every driver of it (the user,
+    2 Dec 2026: "The same MCQ question should be asked on the daily. So, there is one global mcq for daily 1, global mcq
+    for daily 2. Similar for ranked. Then survey makes sense"). sid: not used any more (it made one each)."""
     qs = pool()
     if not qs:
         return None
-    k = int(hashlib.sha1(('%s|%s' % (on, sid)).encode('utf-8')).hexdigest()[:8], 16)
+    k = int(hashlib.sha1(str(on).encode('utf-8')).hexdigest()[:8], 16)
     return qs[k % len(qs)]
 
 
@@ -66,9 +73,9 @@ def offer(app, o, title=None, early=False):
             if z.get('state') == 'queued':            # (SEND pressed before the run was in: sent now)
                 pump(app)
         return
-    q = question_for(o['on'], app.s.get('steamId') or '')
-    if q is None:
-        return
+    full = o.get('kind') in FULL_KINDS
+    q = question_for(o['on']) if full else None
+    full = full and q is not None
     done = getattr(app, 'quiz_done', None)
     if done is None:
         done = app.quiz_done = set()
@@ -79,9 +86,9 @@ def offer(app, o, title=None, early=False):
         send(app, z.get('_ui') or _app_ui(app))
     before = (getattr(app, '_comment_said', None) or {}).get(o['on']) or ''
     app.quiz = {'on': o['on'], 'what': o['what'], 'kind': o['kind'], 'short': o['short'],
-                'title': title or _('%s · YOUR RUN') % o['short'], 'q': q['id'], 'a': None,
+                'title': title or _('%s · YOUR RUN') % o['short'], 'q': q['id'] if full else None, 'a': None,
                 'state': 'ask', 'err': None, 'step': 'answer', 'text': before, 'before': before,
-                'tab': 'question', 'voice': None, 'ready': not early}
+                'tab': 'question' if full else 'text', 'full': full, 'voice': None, 'ready': not early}
 
 
 def _filled(z):
@@ -158,8 +165,23 @@ def tab(app, t):
     """The post-race interview's tab (the user, 1 Dec 2026: "3 tabs, first one is multiple choice question, second is use
     microphone for any comments to the interviewer (max 30secs). Third is text comments")."""
     z = pending(app)
-    if z and t in TABS:
+    if z and t in TABS and (z.get('full', True) or t == 'text'):
         z['tab'], z['err'] = t, None
+
+
+def hotkey(app):
+    """The comment key (F9, or the one picked in SETTINGS › Timer › Keys in the game; a wheel's COMMENT button) with the
+    interview up, as the old comment card had it (the user, 2 Dec 2026: "for comment or record use also the old key
+    binding (like F9 in my case)"): on the text, or a text-only interview, the box to type in (opened by the mod:
+    stage_state's 'act'); else the voice message, recorded or stopped. -> 'type', 'rec' or None (none up)."""
+    z = pending(app)
+    if z is None:
+        return None
+    if not z.get('full', True) or z.get('tab') == 'text':
+        return 'type'
+    z['tab'], z['err'] = 'voice', None
+    voice(app, 'rec')
+    return 'rec'
 
 
 def mic(app):
@@ -241,7 +263,8 @@ def send(app, ui):
     line = None if words == (z.get('before') or '').strip() else words
     vo = z.get('voice')
     if z['a'] is None and line is None and not vo:   # (nothing to send yet)
-        z['err'] = _('Answer the question, record a message or write a line first.')
+        z['err'] = _('Answer the question, record a message or write a line first.') if z.get('full', True) else \
+            _('Write a line first.')
         return
     z['_ui'] = ui
     m = getattr(app, '_mic', None)
@@ -317,14 +340,16 @@ def panel(app, kit):
     """The questionnaire on the menu's pages (ingameapp.card_bar) -> node, or None: nothing to answer."""
     pump(app)
     z = pending(app)
-    q = by_id(z['q']) if z else None
+    if z is None:
+        return None
+    q = by_id(z['q']) if z.get('q') else None
+    if 'tab' in z:                                     # (the post-race interview: three tabs, or its text alone)
+        return _interview(app, z, q, kit)
     if q is None:
         return None
     box, col, row, sp, txt, primary, quiet, btn = (kit[k] for k in (
         'box', 'col', 'row', 'sp', 'txt', 'primary', 'quiet', 'btn'))
     c = kit['c']
-    if 'tab' in z:                                     # (the post-race interview: three tabs)
-        return _interview(app, z, q, kit)
     head = col(txt(z['title'], 20, 'bold', c['WHITE']), txt(z['what'], 16, 'medium', c['SOFT'], pad=[0, 2, 0, 0]))
     sending = z['state'] == 'sending'
     note = z['err'] and txt(_('Not sent: %s') % z['err'], 15, 'medium', c['BAD'], wrap=True, pad=[0, 6, 0, 0])
@@ -364,9 +389,14 @@ def _interview(app, z, q, kit):
         'box', 'col', 'row', 'sp', 'txt', 'primary', 'quiet', 'btn', 'size'))
     c = kit['c']
     stage = kit.get('stage')                           # (over the stage: stage_panel)
+    full = z.get('full', True)                         # (a daily, a ranked stage: the three tabs; else the text alone)
+    key = kit.get('key')                               # (over the stage: the comment key does TYPE / RECORD, hotkey)
+
+    def keyed(words_):
+        return '%s  ·  %s' % (words_, key) if key else words_
     sending = z['state'] in ('sending', 'queued')
     m = _voice_state(app, z)
-    head = col(txt(_('POST-RACE INTERVIEW'), 20, 'bold', c['WHITE']),
+    head = col(txt(_('POST-RACE INTERVIEW') if full else z.get('title') or _('YOUR COMMENT'), 20, 'bold', c['WHITE']),
                txt(z['what'], 16, 'medium', c['SOFT'], pad=[0, 2, 0, 0]))
     done = {'question': z['a'] is not None, 'voice': bool(z.get('voice')),
             'text': bool((z.get('text') or '').strip()) and (z.get('text') or '').strip() != (z.get('before') or '').strip()}
@@ -390,7 +420,7 @@ def _interview(app, z, q, kit):
             status = txt(_('Could not record: %s') % (m.err or ''), 16, 'semi', c['BAD'], wrap=True)
         else:
             status = txt(_('Nothing recorded yet.'), 16, 'semi', c['SOFT'])
-        controls = row(primary('quiz:rec', _('■  STOP') if rec else _('●  RECORD')), sp(8),
+        controls = row(primary('quiz:rec', keyed(_('■  STOP') if rec else _('●  RECORD'))), sp(8),
                        quiet('quiz:play', _('▶  LISTEN AS TEAM RADIO')) if z.get('voice') and not rec else None,
                        sp(8) if z.get('voice') and not rec else None,
                        quiet('quiz:redo', _('DELETE')) if z.get('voice') and not rec else None, va='c')
@@ -402,16 +432,14 @@ def _interview(app, z, q, kit):
     elif z['tab'] == 'text' and stage:
         # (over the stage: the line typed in the mod's box, appui.lua chat_open; kept when the game loads the menu)
         typed = (z.get('text') or '').strip()
-        body = col(txt(_('Your comment on the run (optional): everyone sees it on the results.'), 17, 'semi',
-                       c['WHITE'], pad=[0, 0, 0, 8]),
+        body = col(txt(_text_note(z), 17, 'semi', c['WHITE'], wrap=True, pad=[0, 0, 0, 8]),
                    row(size(box(txt(typed or _('How did it go? One line.'), 16, 'medium',
                                     c['WHITE'] if typed else c['SOFT'], wrap=True),
-                                bg=c['PANEL2'], p=[12, 7, 12, 7], r=2, ol=c['LINE2']), w=520, va='c'), sp(8),
-                       quiet('quiz:type', _('EDIT') if typed else _('TYPE')), va='c'))
+                                bg=c['PANEL2'], p=[12, 7, 12, 7], r=2, ol=c['LINE2']), w=400, va='c'), sp(8),
+                       quiet('quiz:type', keyed(_('EDIT') if typed else _('TYPE'))), va='c'))
     elif z['tab'] == 'text':
         edit = kit['edit']
-        body = col(txt(_('Your comment on the run (optional): everyone sees it on the results.'), 17, 'semi',
-                       c['WHITE'], pad=[0, 0, 0, 8]),
+        body = col(txt(_text_note(z), 17, 'semi', c['WHITE'], wrap=True, pad=[0, 0, 0, 8]),
                    size(box(edit('quiz.words', z.get('text') or '', _('How did it go? One line.'), fill=1),
                             bg=c['PANEL2'], p=[12, 7, 12, 7], r=2, ol=c['LINE2']), w=640, va='c'))
     else:
@@ -427,8 +455,17 @@ def _interview(app, z, q, kit):
     note = z['err'] and txt(_('Not sent: %s') % z['err'], 15, 'medium', c['BAD'], wrap=True, pad=[0, 6, 0, 0])
     if z['state'] == 'queued':
         note = txt(_('Sent as soon as your time is in.'), 15, 'medium', c['SOFT'], wrap=True, pad=[0, 6, 0, 0])
-    return box(col(row(head, sp(fill=1), buttons, va='c'), row(*tabs, va='c', pad=[0, 12, 0, 12]), body, note),
+    return box(col(row(head, sp(fill=1), buttons, va='c'),
+                   row(*tabs, va='c', pad=[0, 12, 0, 12]) if full else sp(h=12), body, note),
                bg=c['PANEL'], p=[18, 12, 18, 14], r=3, ol=c['ACC'], pad=[0, 0 if stage else 12, 0, 0])
+
+
+def _text_note(z):
+    """Who sees the line: everyone on a daily's results; an event's, whoever runs it (commentui.NOTE)."""
+    if z.get('kind') == 'daily':
+        return _('Your comment on the run (optional): everyone sees it on the results.')
+    from .commentui import NOTE
+    return NOTE.get(z.get('kind')) or (NOTE['h2h'] if z.get('kind') == 'live' else NOTE['league'])
 
 
 def stage_panel(app, kit):
@@ -438,16 +475,25 @@ def stage_panel(app, kit):
         return None
     pump(app)
     z = pending(app)
-    q = by_id(z['q']) if z else None
-    if q is None:
+    if z is None or (z.get('full', True) and by_id(z.get('q')) is None):
         return None
-    return _interview(app, z, q, dict(kit, stage=True))
+    return _interview(app, z, by_id(z.get('q')), dict(kit, stage=True, key=comment_key(app)))
+
+
+def comment_key(app):
+    """The comment key the old card had (F9, or the one picked in SETTINGS › Timer › Keys in the game)."""
+    try:
+        return app.ingame_keys().get('comment') or 'F9'
+    except Exception:
+        return 'F9'
 
 
 def stage_state(app):
-    """What the mod needs for the interview's box over the stage (appui.lua data.quiz): its words, its hint; None while
-    it isn't up."""
+    """What the mod needs for the interview's box over the stage (appui.lua data.quiz): its words, its hint, the comment
+    key and what it does now ('type': the mod opens the box itself; 'rec': it tells the app, quiz:hot -> hotkey); None
+    while it isn't up."""
     z = pending(app) if on_stage(app) else None
     if z is None:
         return None
-    return {'text': z.get('text') or '', 'hint': _('How did it go? One line. Enter to keep it.')}
+    return {'text': z.get('text') or '', 'hint': _('How did it go? One line. Enter to keep it.'),
+            'key': comment_key(app), 'act': 'type' if not z.get('full', True) or z.get('tab') == 'text' else 'rec'}

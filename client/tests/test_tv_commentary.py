@@ -225,5 +225,30 @@ class PackFiles(unittest.TestCase):
         self.assertEqual(pack.bank_files(bank), {'a.mp3', 'b.mp3', 'n5.mp3', 'x.mp3', 'y.mp3'})
 
 
+class RankedAnswers(unittest.TestCase):
+    """RANKED TV's reporter: the ranked stage watched, its drivers' answers and voice messages (the user, 2 Dec 2026:
+    "Players should be able to record and upload message for each (daily or ranked) event. And everyone else should be
+    able to hear it")."""
+    def w(self, kind, ch, held=None):
+        return SimpleNamespace(kind=kind, ch=lambda: ch, held=lambda: held or {})
+
+    def test_what_the_answers_are_on(self):
+        from acr_daily import tvshow
+        self.assertEqual(tvshow.answers_on(self.w('daily', {'id': '2026-12-02/1'})), '2026-12-02/1')
+        ranked = self.w('event', {'id': 'league:41:2', 'eventId': 41, 'stageNo': 2}, {'kind': 'live', 'session': ('x', 1)})
+        self.assertEqual(tvshow.answers_on(ranked), 'event:41/2')
+        club = self.w('event', {'id': 'league:5:0', 'eventId': 5, 'stageNo': 0}, {'kind': 'league'})
+        self.assertIsNone(tvshow.answers_on(club))                  # (a club's comments: for whoever runs it)
+        self.assertIsNone(tvshow.answers_on(self.w('tt', {'id': 'tt:2026-11-30/1'})))
+
+    def test_no_daily_words_on_ranked_tv(self):
+        from acr_daily import tvshow
+        bank = SimpleNamespace(by_event={'radio_intro': [{'t': "Here's a message from today's daily!"},
+                                                         {'t': 'A word from the stage!'}]})
+        r = tvshow.Reporter()
+        self.assertEqual(len(r._lines(bank, 'radio_intro')), 2)
+        r.ranked = True
+        self.assertEqual([x['t'] for x in r._lines(bank, 'radio_intro')], ['A word from the stage!'])
+
 if __name__ == '__main__':
     unittest.main()
