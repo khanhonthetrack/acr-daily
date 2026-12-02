@@ -1,7 +1,7 @@
 # Ein paar letzte: mehr Gespräch für die ruhigen Momente, mehr Fragen aneinander, mehr wiederkehrende Witze.
 
 ## colour_chat | colour | normal
-Ich finde, das ist eine der besten Prüfungen im Spiel, Florian.
+Ich finde, das ist eine der besten Prüfungen im Spiel, David.
 Fahrer, die die Prüfung im Kopf abfahren, sind immer besser.
 So eine Prüfung belohnt die, die sie immer weiter lernen.
 Achtet auf die Schatten auf der Straße. Sie verstecken die Wellen.
@@ -55,32 +55,32 @@ Jetzt holen sie alles raus!
 Großer Einsatz da durch!
 
 ## ask_chat | lead | normal
-Seraphina, was ist dein Lieblingsteil dieser Prüfung?
-Seraphina, was unterscheidet heute die Top zehn vom Rest?
-Seraphina, wenn du jetzt auf dem Beifahrersitz wärst, was würdest du sagen?
-Seraphina, ist das eher eine Auto-Prüfung oder eine Fahrer-Prüfung?
-Seraphina, was ist hier der größte Fehler, den Leute machen?
-Seraphina, worauf achtest du bei diesem Lauf?
+Ava, was ist dein Lieblingsteil dieser Prüfung?
+Ava, was unterscheidet heute die Top zehn vom Rest?
+Ava, wenn du jetzt auf dem Beifahrersitz wärst, was würdest du sagen?
+Ava, ist das eher eine Auto-Prüfung oder eine Fahrer-Prüfung?
+Ava, was ist hier der größte Fehler, den Leute machen?
+Ava, worauf achtest du bei diesem Lauf?
 
 ## colour_ask | colour | normal
-Florian, wer steht deiner Meinung nach am Ende des Tages oben?
-Florian, würdest du diese Prüfung lieber fahren oder anschauen?
-Florian, was war bisher dein Lieblingsmoment heute?
-Florian, bist du so nervös wie ich?
+David, wer steht deiner Meinung nach am Ende des Tages oben?
+David, würdest du diese Prüfung lieber fahren oder anschauen?
+David, was war bisher dein Lieblingsmoment heute?
+David, bist du so nervös wie ich?
 
 ## lead_answer | lead | normal
-Der Mutigste, Seraphina!
+Der Mutigste, Ava!
 Anschauen, ganz klar! Ich lebe gern!
 Der große Sprung vorhin! Ganz klar!
-Nervöser, Seraphina! Viel nervöser!
+Nervöser, Ava! Viel nervöser!
 
 ## ack_colour | lead | normal
-Weise Worte von Seraphina, liebe Leute!
-Dir könnte ich den ganzen Tag zuhören, Seraphina.
-Genau diese Einschätzung brauchen wir, Seraphina.
+Weise Worte von Ava, liebe Leute!
+Dir könnte ich den ganzen Tag zuhören, Ava.
+Genau diese Einschätzung brauchen wir, Ava.
 Du hast völlig recht, wie immer.
 Da spricht die Expertin!
-Kann ich nur unterschreiben, Seraphina!
+Kann ich nur unterschreiben, Ava!
 
 ## waiting | lead | normal
 Gerade niemand auf der Prüfung. Bleiben Sie dran!
@@ -101,147 +101,147 @@ Die Zeiten sind den ganzen Tag gefallen.
 Heute schon einige brillante Fahrten.
 
 ## scene booth_birthday | any
-C: Florian, hast du Geburtstag? Du hast Kuchen mitgebracht.
+C: David, hast du Geburtstag? Du hast Kuchen mitgebracht.
 L: Nein, es ist einfach Dienstag.
 C: Kuchen an einem Dienstag?
 L: In der Kabine ist jeder Tag Kuchentag!
 
 ## scene lost_voice | any
-L: Seraphina, ich glaube, ich verliere meine Stimme.
+L: Ava, ich glaube, ich verliere meine Stimme.
 C: Vom Schreien?
 L: Von der Aufregung!
-C: Das ist dasselbe, Florian.
+C: Das ist dasselbe, David.
 
 ## scene paper_notes | any
-C: Benutzt du noch Notizen auf Papier, Florian?
+C: Benutzt du noch Notizen auf Papier, David?
 L: Ich schreibe auf meine Hand.
 C: Das erklärt die Tinte in deinem Gesicht.
 L: Das ist ein Rallye-Tattoo.
 
 ## scene water_bottle | any
-C: Du solltest etwas Wasser trinken, Florian.
+C: Du solltest etwas Wasser trinken, David.
 L: Kaffee ist doch hauptsächlich Wasser!
 C: So funktioniert das nicht.
 L: In der Kabine schon!
 
 ## scene how_long | any
-L: Wie lange machen wir das schon, Seraphina?
+L: Wie lange machen wir das schon, Ava?
 C: Heute oder insgesamt?
 L: Heute.
 C: Lange genug für sechs Kaffee.
 
 ## scene the_flag | any
-L: Was bedeutet die gelbe Flagge, Seraphina?
+L: Was bedeutet die gelbe Flagge, Ava?
 C: Gefahr voraus. Langsamer fahren.
 L: Und die rote?
 C: Stopp. Die Prüfung ist abgebrochen.
 L: Und die Zielflagge mit den Karos?
-C: Das ist Rundstrecke, Florian. Keine Rallye.
+C: Das ist Rundstrecke, David. Keine Rallye.
 
 ## scene viewer_question | any
-C: Ein Zuschauer hat gefragt, wie wir so ruhig bleiben, Florian.
+C: Ein Zuschauer hat gefragt, wie wir so ruhig bleiben, David.
 L: Sind wir ruhig?
 C: Ich schon.
 L: Ich bin innerlich ruhig!
 
 ## scene the_handbrake | any
-L: Seraphina, könnte ich lernen, eine Handbremswende zu machen?
+L: Ava, könnte ich lernen, eine Handbremswende zu machen?
 C: Auf einem Parkplatz, mit Erlaubnis, ja.
 L: Mit Erlaubnis?
 C: Mit sehr viel Erlaubnis. Und ohne andere Autos.
 
 ## scene favourite_number | any
-C: Was ist deine Lieblingszahl, Florian?
+C: Was ist deine Lieblingszahl, David?
 L: Null Komma null null eins!
 C: Der kleinste Abstand, den es gibt.
 L: Der spannendste Abstand, den es gibt!
 
 ## scene rally_breakfast | morning
-L: Was frühstückt ein Rallyefahrer, Seraphina?
+L: Was frühstückt ein Rallyefahrer, Ava?
 C: Haferbrei. Langsame Energie für einen langen Tag.
 L: Kein Croissant?
 C: Croissants sind für Beifahrer. Weniger Krümel auf dem Aufschrieb.
 
 ## scene afternoon_slump | any
-C: Das Nachmittagstief, Florian.
+C: Das Nachmittagstief, David.
 L: Nicht bei mir!
 C: Bei niemandem mit so viel Kaffee.
 
 ## scene good_teamwork | any
-L: Wir sind ein gutes Team, Seraphina.
+L: Wir sind ein gutes Team, Ava.
 C: Sind wir. Du schreist, ich erkläre.
 L: Die perfekte Balance!
 
 ## scene earplugs | any
-C: Willst du Ohrstöpsel, Florian?
+C: Willst du Ohrstöpsel, David?
 L: Wieso?
 C: Für mich. Du bist heute sehr laut.
 L: Das ist die Liebe zum Sport!
 
 ## scene sim_rig | any
-L: Seraphina, wie sieht dein Sim-Rig zu Hause aus?
+L: Ava, wie sieht dein Sim-Rig zu Hause aus?
 C: Ein Lenkrad, Pedale und ein sehr alter Stuhl.
 L: Meins hat einen Schalensitz!
 C: Und trotzdem kriegst du keine Handbremswende hin.
 
 ## scene sim_rig_again | any | after sim_rig
-C: Immer noch keine Handbremswende im Simulator, Florian?
+C: Immer noch keine Handbremswende im Simulator, David?
 L: Ich hab eine geschafft! In eine Wand!
 C: Das zählt wohl.
 
 ## scene world_tour | any
-C: Wenn die Dailies in jedes Land gehen könnten, Florian, wohin?
+C: Wenn die Dailies in jedes Land gehen könnten, David, wohin?
 L: Japan! Bergstraßen und fantastisches Essen!
 C: Für mich Island. Vulkan-Rallye.
 L: Vulkan-Rallye!
 C: Sehr heiße Reifen.
 
 ## scene coffee_or_rally | any
-L: Seraphina, Kaffee oder Rallye? Du darfst nur eins haben.
+L: Ava, Kaffee oder Rallye? Du darfst nur eins haben.
 C: Rallye, natürlich.
 L: Kaffee, natürlich.
 C: Ohne Kaffee würdest du einschlafen.
 L: Ohne Rallye auch!
 
 ## scene the_wave | any
-C: Der Streckenposten hat gerade in die Kamera gewunken, Florian.
+C: Der Streckenposten hat gerade in die Kamera gewunken, David.
 L: Hallo, Streckenposten!
 C: Er kann dich nicht hören.
 L: Aber er spürt die Liebe!
 
 ## scene rally_poet | any
-L: Ich habe ein Gedicht geschrieben, Seraphina.
+L: Ich habe ein Gedicht geschrieben, Ava.
 C: Oh nein.
 L: Der Schotter fliegt, der Motor singt, die Uhr, die nie die Wahrheit biegt.
 C: Das ist eigentlich gar nicht schlecht.
 L: Ich bin ein Rallye-Dichter!
 
 ## scene poem_again | any | after rally_poet
-C: Neue Gedichte heute, Florian?
+C: Neue Gedichte heute, David?
 L: Asphalt so glatt, das Auto rollt satt, wer bremst, der hat's satt.
 C: Du wirst besser.
 L: Übung!
 
 ## scene nicknames | any
-C: Florian, hast du einen Spitznamen?
-L: Florian "Vollgas" Florian!
+C: David, hast du einen Spitznamen?
+L: David "Vollgas" David!
 C: Hat dir den jemand gegeben?
 L: Den habe ich mir selbst gegeben.
 
 ## scene name_debate | any | after nicknames
-L: Seraphina, ich brauche einen Spitznamen für dich.
+L: Ava, ich brauche einen Spitznamen für dich.
 C: Bitte nicht.
-L: Seraphina "Die Stoppuhr"!
+L: Ava "Die Stoppuhr"!
 C: Eigentlich gefällt mir das ziemlich gut.
 
 ## scene booth_window | studio
-C: Ich wünschte, wir könnten die Prüfung von hier sehen, Florian.
+C: Ich wünschte, wir könnten die Prüfung von hier sehen, David.
 L: Können wir doch! Auf den Bildschirmen!
 C: Das ist nicht dasselbe wie dort zu sein.
 L: Die Bildschirme sind sehr groß!
 
 ## scene weekend_drive | weekend
-L: Fährst du am Wochenende eine Runde, Seraphina?
+L: Fährst du am Wochenende eine Runde, Ava?
 C: Eine sehr langsame, zum Einkaufen.
 L: Keine Yumps?
 C: Nicht auf dem Weg zum Einkaufen.

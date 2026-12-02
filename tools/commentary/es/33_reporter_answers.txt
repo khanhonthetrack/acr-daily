@@ -15,9 +15,9 @@
 ¡Hoy no llegan a meta, pero tienen mucho que contar! ¡Venga!
 
 ## reporter_anon_time | lead | high
-¡Nuestra reportera acaba de hablar con alguien que ha hecho {TIME}! ¡Adelante!
+¡Nuestro reportero acaba de hablar con alguien que ha hecho {TIME}! ¡Adelante!
 ¡A pie de tramo, alguien que paró el crono en {TIME} ha hablado con nosotros! ¡Te escuchamos!
-¡Nuestra reportera ha pillado a alguien recién salido del tramo, {TIME} en el crono! ¿Qué ha dicho?
+¡Nuestro reportero ha pillado a alguien recién salido del tramo, {TIME} en el crono! ¿Qué ha dicho?
 
 ## rep_feel_0 | reporter | normal
 ¡Gracias! Aquí están eufóricos. A fondo, me han dicho, ¡y han disfrutado cada segundo!

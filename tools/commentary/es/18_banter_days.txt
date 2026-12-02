@@ -2,38 +2,38 @@
 
 # ---- Navidad
 ## scene festive_jumper | christmas
-L: Ximena, me encanta tu jersey navideño.
-C: Gracias, Tristán. Se ilumina.
+L: Ava, me encanta tu jersey navideño.
+C: Gracias, David. Se ilumina.
 L: ¿Se ilumina?
 C: Solo cuando alguien marca el mejor tiempo.
 L: Entonces ojalá parpadee todo el día.
 
 ## scene presents | christmas
-C: ¿Qué le regalarías a un piloto de rally por Navidad, Tristán?
+C: ¿Qué le regalarías a un piloto de rally por Navidad, David?
 L: Neumáticos nuevos. Con lazo.
 C: Muy práctico.
 L: Y un turrón con forma de cuneta. Para que se acuerden.
 
 ## scene santa_sleigh | christmas
-L: Ximena, ¿crees que Papá Noel podría correr un tramo?
+L: Ava, ¿crees que Papá Noel podría correr un tramo?
 C: ¿Con renos? Tracción total, técnicamente.
 L: Y un trineo lleno de regalos como lastre.
-C: Genial en nieve, Tristán. Fatal en asfalto.
+C: Genial en nieve, David. Fatal en asfalto.
 
 ## scene buche | christmas
-C: He traído turrón a la cabina, Tristán.
+C: He traído turrón a la cabina, David.
 L: ¿Del duro o del blando?
 C: De los dos.
-L: Ximena, eres la mejor compañera del mundo.
+L: Ava, eres la mejor compañera del mundo.
 
 ## scene secret_santa | christmas
-L: Ximena, ¿ya has hecho el amigo invisible?
+L: Ava, ¿ya has hecho el amigo invisible?
 C: Sí. No te voy a decir a quién me ha tocado.
 L: ¿Soy yo?
-C: Es invisible, Tristán. Está en el nombre.
+C: Es invisible, David. Está en el nombre.
 
 ## scene cracker_joke | christmas
-C: Tristán, tengo un chiste navideño para ti.
+C: David, tengo un chiste navideño para ti.
 L: A ver.
 C: ¿Por qué Papá Noel nunca gana un rally?
 L: ¿Por qué?
@@ -41,7 +41,7 @@ C: Porque para en todas las casas.
 L~: ¡Ja ja ja! ¡Qué malo! Me encanta.
 
 ## scene christmas_songs | christmas
-L: Llevo toda la semana con villancicos en la cabeza, Ximena.
+L: Llevo toda la semana con villancicos en la cabeza, Ava.
 C: ¿Cuál?
 L: Los peces en el río. Pero con cambios de marcha.
 C: Pero mira cómo beben, a fondo en tercera.
@@ -54,84 +54,84 @@ C: Y muy buenos en la nieve.
 L: Rudolph con la bandera roja. Perfecto.
 
 ## scene christmas_wish | christmas
-C: ¿Qué has pedido a los Reyes Magos, Tristán?
+C: ¿Qué has pedido a los Reyes Magos, David?
 L: Una vuelta en un coche de rally de verdad.
 C: ¿Con copiloto?
-L: Tú, Ximena. Por supuesto.
+L: Tú, Ava. Por supuesto.
 C: Qué bonito. Yo llevo las notas.
 
 ## scene snow_for_christmas | christmas
-L: ¿Crees que tendremos una Navidad blanca, Ximena?
+L: ¿Crees que tendremos una Navidad blanca, Ava?
 C: En los tramos, eso espero.
 L: ¿Por los pilotos?
-C: Por los espectadores, Tristán. El rally en nieve es la mejor tele.
+C: Por los espectadores, David. El rally en nieve es la mejor tele.
 
 ## scene foie_gras | christmas
-C: La cena de Nochebuena, Tristán. ¿Qué preparas?
+C: La cena de Nochebuena, David. ¿Qué preparas?
 L: Langostinos, cordero asado, y luego turrón y polvorones.
 C: Eso es mucho.
 L: Voy a necesitar un tramo entero para bajarlo.
 
 # ---- Año Nuevo
 ## scene resolutions | newyear
-L: ¿Propósitos de año nuevo, Ximena?
+L: ¿Propósitos de año nuevo, Ava?
 C: Beber menos té.
 L: ¿En serio?
-C: No, Tristán. Más té. Muchísimo más té.
+C: No, David. Más té. Muchísimo más té.
 
 ## scene davis_resolution | newyear
-C: ¿Y tú, Tristán?
+C: ¿Y tú, David?
 L: Hablar menos, escuchar más.
 C: ¿Y qué tal va?
-L: Mal, Ximena. Va mal.
+L: Mal, Ava. Va mal.
 
 ## scene new_calendar | newyear
-C: Un año entero nuevo de dailies, Tristán.
+C: Un año entero nuevo de dailies, David.
 L: Trescientos sesenta y cinco tramos.
 C: Trescientos sesenta y seis en año bisiesto.
 L: ¡Tramo extra!
 
 # ---- Halloween
 ## scene ghost_car | halloween
-L: Ximena, dicen que en este tramo hay un coche fantasma.
+L: Ava, dicen que en este tramo hay un coche fantasma.
 C: ¿Un coche fantasma?
 L: Se le oye, pero nunca se le ve.
-C: Tristán, es solo un coche rápido en la niebla.
+C: David, es solo un coche rápido en la niebla.
 
 ## scene costume | halloween
-C: ¿De qué te disfrazas este año, Tristán?
+C: ¿De qué te disfrazas este año, David?
 L: De caja de cambios rota.
 C: Qué miedo.
 L: Para los mecánicos, absolutamente aterrador.
 
 # ---- el día de la semana
 ## scene monday_coffee | monday
-L: Lunes, Ximena.
-C: Lunes, Tristán.
+L: Lunes, Ava.
+C: Lunes, David.
 L: ¿Un café?
 C: Uno grande, por favor.
 
 ## scene monday_weekend | monday
-L: ¿Qué tal el fin de semana, Ximena?
+L: ¿Qué tal el fin de semana, Ava?
 C: Demasiado corto.
 L: El mío también. Me lo pasé viendo rally.
-C: Yo también, Tristán. Tenemos un problema.
+C: Yo también, David. Tenemos un problema.
 
 ## scene friday_feeling | friday
-L: ¡Es viernes, Ximena!
+L: ¡Es viernes, Ava!
 C: Lo sé. Me lo has dicho cuatro veces.
 L: Es que estoy contento por el fin de semana.
 C: ¿Más rally?
 L: Más rally.
 
 ## scene friday_dinner | friday
-C: Viernes por la noche, Tristán. ¿Noche de pizza?
+C: Viernes por la noche, David. ¿Noche de pizza?
 L: Tortilla. Con cebolla.
-C: Ni en viernes, Tristán.
-L: La cebolla es para todos los días, Ximena.
+C: Ni en viernes, David.
+L: La cebolla es para todos los días, Ava.
 
 ## scene weekend_lie_in | weekend
-C: Tramo de fin de semana. ¿Has dormido hasta tarde, Tristán?
+C: Tramo de fin de semana. ¿Has dormido hasta tarde, David?
 L: ¿Hasta qué?
 C: Quedarte en la cama hasta tarde.
 L: ¡Ah, eso! No. Estaba demasiado emocionado.
@@ -147,123 +147,123 @@ L: El jardín puede esperar. El rally, no.
 L: Por cierto, Gerardo te manda saludos.
 C: ¿Tu planta?
 L: Ha crecido dos centímetros desde la última vez.
-C: Es el único en esta cabina que sigue creciendo, Tristán.
+C: Es el único en esta cabina que sigue creciendo, David.
 
 ## scene gerald_watered | any | after gerald_back
-C: ¿Has regado a Gerardo hoy, Tristán?
+C: ¿Has regado a Gerardo hoy, David?
 L: Prefiere el café.
 C: A una planta no se le da café.
 L: Eso explica muchas cosas de Gerardo.
 
 ## scene jacket_again | any | after bright_jacket
-C: Ha vuelto la chaqueta, Tristán.
+C: Ha vuelto la chaqueta, David.
 L: Es mi chaqueta de la suerte.
 C: ¿De la suerte para quién?
 L: Para los comisarios. Siempre saben dónde estoy.
 
 ## scene minivan_gravel | any | after minivan
-L: Ximena, el fin de semana pasado llevé el monovolumen por tierra.
+L: Ava, el fin de semana pasado llevé el monovolumen por tierra.
 C: ¿Y?
 L: Necesito un monovolumen nuevo.
-C: Te lo podría haber dicho yo, Tristán.
+C: Te lo podría haber dicho yo, David.
 
 ## scene cake_again | any | after my_cake
-L: Ximena, hay otra tarta en la cocina.
+L: Ava, hay otra tarta en la cocina.
 C: Otra vez la mía.
 L: ¿Cuántas tartas tienes?
-C: Las suficientes para tenerte adivinando, Tristán.
+C: Las suficientes para tenerte adivinando, David.
 
 ## scene humming | any | after singing
-C: ¿Estabas tarareando, Tristán?
+C: ¿Estabas tarareando, David?
 L: Empezaste tú. En el aparcamiento.
 C: Dijimos que no volveríamos a hablar de eso.
 L: Soy una tumba. Casi.
 
 ## scene bet_paid | any | after the_bet
-C: Aquí tienes tu café, Tristán. Has ganado la apuesta.
-L: ¡Lo sabía! Gracias, Ximena.
+C: Aquí tienes tu café, David. Has ganado la apuesta.
+L: ¡Lo sabía! Gracias, Ava.
 C: No te acostumbres.
 
 ## scene kettle_learned | any | after kettle
-L: Ximena, he aprendido a usar el hervidor.
+L: Ava, he aprendido a usar el hervidor.
 C: ¿Ah, sí?
 L: ¡Tiene un botón!
-C: Estoy orgullosa de ti, Tristán.
+C: Estoy orgullosa de ti, David.
 
 ## scene four_thirty | any | after five_am
-C: ¿Otra vez en pie a las cinco, Tristán?
+C: ¿Otra vez en pie a las cinco, David?
 L: A las cuatro y media esta vez.
 C: ¿Por qué?
-L: El rally no espera a nadie, Ximena.
+L: El rally no espera a nadie, Ava.
 
 ## scene captain_davis | any | after new_headphones
-C: ¿Sigues con los cascos de piloto de avión, Tristán?
+C: ¿Sigues con los cascos de piloto de avión, David?
 L: Les habla su comandante. Abróchense los cinturones.
 C~: Ja ja. Por favor, no.
 
 ## scene pineapple_again | any | after pizza_debate
-L: Anoche cené pizza con piña, Ximena.
-C: Estoy decepcionada, Tristán.
+L: Anoche cené pizza con piña, Ava.
+C: Estoy decepcionada, David.
 L: Estaba buenísima.
 C: Seguimos siendo amigos. Por los pelos.
 
 ## scene mom_called | any | after mom_watching
-L: Ha llamado mi madre, Ximena. Te manda saludos.
-C: ¡Hola otra vez, mamá de Tristán!
+L: Ha llamado mi madre, Ava. Te manda saludos.
+C: ¡Hola otra vez, mamá de David!
 L: También dice que hablo demasiado.
 C: Cada vez me cae mejor.
 
 ## scene gravel_holiday_back | any | after gravel_vacation
-C: ¿Qué tal esas vacaciones de tierra, Tristán?
+C: ¿Qué tal esas vacaciones de tierra, David?
 L: Polvorientas. Maravillosas. Polvorientas.
 C: ¿Me has traído algo?
 L: Una piedra. Una piedra muy rápida.
 
 ## scene shopping_notes | any | after handwriting
-L: Ximena, tus notas dicen: leche, huevos y mejor tiempo.
-C: Dos de esas cosas son para luego, Tristán.
+L: Ava, tus notas dicen: leche, huevos y mejor tiempo.
+C: Dos de esas cosas son para luego, David.
 
 ## scene sunglasses_lost | any | after sunglasses
-C: ¿Hoy sin gafas de sol, Tristán?
+C: ¿Hoy sin gafas de sol, David?
 L: La clasificación brilla menos hoy.
 C: O las has perdido.
 L: ...o las he perdido.
 
 ## scene crisps_learned | any | after snack_drawer
-C: Tristán, mi cajón vuelve a estar lleno de patatas fritas.
+C: David, mi cajón vuelve a estar lleno de patatas fritas.
 L: Te he dejado una. Estoy mejorando.
 C: Eso es... bastante tierno, la verdad.
 
 ## scene fly_returns | any | after the_fly
-L: Ximena, ha vuelto la mosca.
+L: Ava, ha vuelto la mosca.
 C: ¿La mosca mejor informada del rally?
 L: Ahora toma apuntes.
-C: Te quitará el puesto antes de Navidad, Tristán.
+C: Te quitará el puesto antes de Navidad, David.
 
 ## scene classical_try | any | after warmup_music
-L: Probé con música clásica antes del programa, Ximena.
+L: Probé con música clásica antes del programa, Ava.
 C: ¿Y?
 L: Me quedé dormido.
-C: Esa es la idea, Tristán. Es relajante.
+C: Esa es la idea, David. Es relajante.
 
 ## scene pace_note_gps | any | after gps
-C: ¿Se ha portado bien el GPS esta mañana, Tristán?
+C: ¿Se ha portado bien el GPS esta mañana, David?
 L: No lo he usado. He usado notas.
 C: ¿Y?
 L: Izquierda tres, edificio equivocado.
 
 ## scene gloves_again | any | after fast_gloves
 L: ¡Han vuelto los guantes rápidos!
-C: Los mismos guantes, Tristán. Sigue haciendo frío.
+C: Los mismos guantes, David. Sigue haciendo frío.
 L: Siguen siendo muy rápidos.
 
 ## scene nose_print_again | any | after nose_print
-C: Otra marca de nariz en la pantalla, Tristán.
+C: Otra marca de nariz en la pantalla, David.
 L: El último parcial fue muy emocionante.
 C: Te voy a comprar un protector de pantalla.
 
 ## scene teacup_corner | car | after corner_names
-L: Ximena, he estado poniendo nombre a curvas desde la última vez.
+L: Ava, he estado poniendo nombre a curvas desde la última vez.
 C: Ay, no.
 L: Esa era La Galleta. Se han desmigado.
-C~: Ja ja ja. No está mal, Tristán. Nada mal.
+C~: Ja ja ja. No está mal, David. Nada mal.

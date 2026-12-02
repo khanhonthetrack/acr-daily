@@ -3,19 +3,19 @@
 
 # ---- bármikor
 ## scene tea_or_coffee | any
-C: Tamás, te megitad a teámat?
+C: David, te megitad a teámat?
 L: A teádat? Azt hittem, az az én kávém.
-C: Nagyon sok tej volt benne, Tamás.
+C: Nagyon sok tej volt benne, David.
 L: Ez megmagyarázza a fejemet. Mindegy!
 
 ## scene cookies | any
-L: Noémi, adsz egy lángost?
-C: Fokhagyma nélkül, Tamás.
+L: Ava, adsz egy lángost?
+C: Fokhagyma nélkül, David.
 L: Fokhagyma nélkül? Az nem lángos, az egy szomorú palacsinta.
 C: Jó. De számolom.
 
 ## scene football | any
-L: Láttad tegnap este a meccset, Noémi?
+L: Láttad tegnap este a meccset, Ava?
 C: Igen, és nem akarok róla beszélni.
 L: Ennyire rossz volt?
 C: Rosszabb. Vissza a ralihoz.
@@ -23,95 +23,95 @@ C: Rosszabb. Vissza a ralihoz.
 ## scene cold_booth | any
 C: Csak nekem tűnik, vagy jéghideg van ebben a fülkében?
 L: Reggel elromlott a fűtés. Nem akartalak aggasztani.
-C: Tamás!
+C: David!
 L: Fogd fel szolidaritásnak a pályabírókkal.
 
 ## scene too_loud | any
-L: Noémi, jól hallasz?
-C: Tökéletesen, Tamás. Kicsit túl jól is.
+L: Ava, jól hallasz?
+C: Tökéletesen, David. Kicsit túl jól is.
 L: Bocsánat. Elragadtatom magam.
 C: Feltűnt.
 
 ## scene emergency_sandwich | any
-C: Tamás, az ott egy szendvics az asztalod alatt?
+C: David, az ott egy szendvics az asztalod alatt?
 L: Vészhelyzetre van.
 C: Milyen vészhelyzethez kell szendvics?
-L: Egy hosszú gyorsaságihoz, Noémi. Egy nagyon hosszú gyorsaságihoz.
+L: Egy hosszú gyorsaságihoz, Ava. Egy nagyon hosszú gyorsaságihoz.
 
 ## scene gravel_vacation | any
-L: Idén ralis nyaraláson gondolkodom, Noémi.
+L: Idén ralis nyaraláson gondolkodom, Ava.
 C: Ralis nyaralás? Hová?
 L: Mindegy, csak legyen murva.
-C: Nagyon romantikus, Tamás.
+C: Nagyon romantikus, David.
 
 ## scene driving_test | any
-C: Tamás, elsőre megvolt a jogsid?
+C: David, elsőre megvolt a jogsid?
 L: Harmadszorra. Az első két vizsgabiztos nagyon szigorú volt.
 C: Mi történt?
 L: Lehet, hogy behúztam a kéziféket egy parkolóban. Lépjünk tovább!
 
 ## scene singing | any
-L: Noémi, ma reggel énekeltél a parkolóban.
+L: Ava, ma reggel énekeltél a parkolóban.
 C: Nem is.
 L: De igen. Nagyon szép volt.
-C: Erről soha többé nem beszélünk, Tamás.
+C: Erről soha többé nem beszélünk, David.
 
 ## scene handwriting | any
-L: Noémi, nem tudom elolvasni az írásodat.
+L: Ava, nem tudom elolvasni az írásodat.
 C: Az áll ott: eddigi legjobb idő.
 L: Úgy néz ki, mint egy bevásárlólista.
 C: Hát, egy bevásárlólista hátuljára írtam.
 
 ## scene viewer_letter | any
-L: Levelet kaptunk egy nézőtől, Noémi.
+L: Levelet kaptunk egy nézőtől, Ava.
 C: Ó, de kedves. Mi áll benne?
 L: Az áll benne: kevesebb duma, több rali.
 C: Jogos. Vissza az akcióhoz!
 
 ## scene mom_watching | any
-L: Anyukám ma néz minket, Noémi.
-C: Csókolom, Tamás anyukája!
+L: Anyukám ma néz minket, Ava.
+C: Csókolom, David anyukája!
 L: Azt mondja, te vagy a kedvence.
 C: Nagyon jó ízlése van.
 
 ## scene bright_jacket | any
-C: Új kabát, Tamás?
+C: Új kabát, David?
 L: Észrevetted! Tetszik?
 C: Nagyon... feltűnő.
 L: A pályabírók az űrből is látnak. Ez a lényeg.
 
 ## scene second_lunch | any
-L: Noémi, mi lesz ma ebédre?
-C: Egy órája ebédeltünk, Tamás.
+L: Ava, mi lesz ma ebédre?
+C: Egy órája ebédeltünk, David.
 L: Tényleg? Akkor az biztos a reggeli volt.
 C: Kettőt ettél.
 
 ## scene five_am | any
-L: Ma hajnali ötkor keltem emiatt, Noémi.
+L: Ma hajnali ötkor keltem emiatt, Ava.
 C: Ötkor? Miért?
 L: Túl izgatott voltam az alváshoz.
-C: Szegény Tamás.
+C: Szegény David.
 
 ## scene kettle | any
-L: Noémi, mióta vagyunk adásban?
+L: Ava, mióta vagyunk adásban?
 C: Elég régóta ahhoz, hogy kelljen még egy tea.
 L: Felteszem a vízforralót.
-C: Te nem tudod kezelni a vízforralót, Tamás.
+C: Te nem tudod kezelni a vízforralót, David.
 
 ## scene accent | any
-C: Tamás, azt mondják, kenyér, nem könyér.
+C: David, azt mondják, kenyér, nem könyér.
 L: Szögedön könyér.
 C: Hát, itt az én fülkémben vagy.
-L: A mi fülkénkben, Noémi. A mi fülkénkben.
+L: A mi fülkénkben, Ava. A mi fülkénkben.
 
 ## scene joke_school | any
-L: Noémi, miért ment vissza a raliautó az iskolába?
+L: Ava, miért ment vissza a raliautó az iskolába?
 C: Na mondd.
 L: Mert rosszak voltak a jegyei.
-C: Ez rossz, Tamás. Nagyon rossz.
+C: Ez rossz, David. Nagyon rossz.
 
 ## scene joke_codriver | any
-C: Tamás, van egy viccem. Hogy hívják azt a raliautót, amelyik sosem hallgat el?
+C: David, van egy viccem. Hogy hívják azt a raliautót, amelyik sosem hallgat el?
 L: Nem tudom. Hogy?
 C: Navigátor.
 L: Ha! Ezt ne hallják meg.
@@ -123,140 +123,140 @@ C: Nevet adtál egy növénynek?
 L: Megnyugtat a nagy gyorsaságiknál.
 
 ## scene warmup_music | any
-L: Noémi, mit hallgatsz adás előtt?
+L: Ava, mit hallgatsz adás előtt?
 C: Valami nyugodtat. Általában klasszikust.
 L: Én raliautók motorhangját. Végtelenítve.
 C: Hát persze.
 
 ## scene sunglasses | any
-C: Tamás, miért vagy napszemüvegben bent?
+C: David, miért vagy napszemüvegben bent?
 L: Nagyon világít az eredménylista.
-C: Az egy képernyő, Tamás.
+C: Az egy képernyő, David.
 L: Egy nagyon világos képernyő.
 
 ## scene first_job | any
-L: Noémi, mi volt az első munkád a raliban?
+L: Ava, mi volt az első munkád a raliban?
 C: Stoppert tartottam egy mezőn. Esőben.
 L: Csillogó.
-C: Mindenki valahol kezdi, Tamás.
+C: Mindenki valahol kezdi, David.
 
 ## scene snack_drawer | any
-C: Tamás, miért van tele a fiókom chipsszel?
+C: David, miért van tele a fiókom chipsszel?
 L: Az most már az én fiókom.
 C: Mióta?
 L: Amióta az enyém megtelt.
 
 ## scene my_cake | any
-L: Valakinek születésnapja van, Noémi? Van egy torta a konyhában.
-C: Az az én tortám, Tamás.
+L: Valakinek születésnapja van, Ava? Van egy torta a konyhában.
+C: Az az én tortám, David.
 L: Születésnapod van?
 C: Nem. Egyszerűen az én tortám. Hozzá ne nyúlj.
 
 ## scene the_director | any
-C: Tamás, rezeg a telefonod.
+C: David, rezeg a telefonod.
 L: Hagyd. Biztos a rendező.
-C: Tamás, a rendező integet neked.
+C: David, a rendező integet neked.
 L: Ó. Mindenki viselkedjen.
 
 ## scene morning_run | any
-C: Ma reggel futni voltam, Tamás.
+C: Ma reggel futni voltam, David.
 L: Mennyit?
 C: Nagyjából egy gyorsaságinyit.
 L: Nagyzoló. Én egyszer elautóztam egy edzőterem mellett.
 
 ## scene swap_places | any
-L: Noémi, ha helyet cserélnénk a versenyzőkkel, meddig bírnánk?
+L: Ava, ha helyet cserélnénk a versenyzőkkel, meddig bírnánk?
 C: Én az első kanyarig jutnék.
 L: Én az autóig.
-C: Ez őszinte, Tamás.
+C: Ez őszinte, David.
 
 ## scene kitchen_notes | any
-C: Otthon is itinert kezdtem használni, Tamás.
+C: Otthon is itinert kezdtem használni, David.
 L: Például?
 C: Előszoba, jobb három a konyhába, vízforraló, ne vágd le.
-L: Noémi, ez zseniális.
+L: Ava, ez zseniális.
 
 ## scene nose_print | any
-C: Tamás, van egy folt a képernyőn. Pont középen.
+C: David, van egy folt a képernyőn. Pont középen.
 L: Az nem folt. Az az orrom.
 C: Az orrod?
 L: Az utolsó célba érkezés nagyon izgalmas volt.
 
 ## scene back_to_you | any
-L: Vissza hozzád, Noémi.
-C: Tamás, te beszéltél.
-L: Tényleg? Akkor vissza hozzám. Köszönöm, Noémi.
+L: Vissza hozzád, Ava.
+C: David, te beszéltél.
+L: Tényleg? Akkor vissza hozzám. Köszönöm, Ava.
 
 ## scene favorite_word | any
-L: Noémi, mi a kedvenc rali szavad?
+L: Ava, mi a kedvenc rali szavad?
 C: Ugrató. Amikor az autó elemelkedik.
 L: Az enyém a „padlógáz”.
-C: Az egy összetett szó, Tamás.
+C: Az egy összetett szó, David.
 L: Mint a jó rali. Összetett.
 
 ## scene minivan | any
-C: Tamás, mit vezetsz otthon?
+C: David, mit vezetsz otthon?
 L: Egy egyterűt.
 C: Egy egyterűt?
 L: Murván nagyszerű. Gondolom. Sosem próbáltam.
 
 ## scene wash_the_car | any
-L: Ma este valakinek le kell mosnia ezt az autót, Noémi.
+L: Ma este valakinek le kell mosnia ezt az autót, Ava.
 C: Nem én.
 L: Nem én!
-C: Túl lassú voltál, Tamás. Te.
+C: Túl lassú voltál, David. Te.
 
 ## scene new_headphones | any
-L: Noémi, tetszik az új fejhallgatóm?
-C: Hatalmas, Tamás.
+L: Ava, tetszik az új fejhallgatóm?
+C: Hatalmas, David.
 L: Profi.
 C: Úgy nézel ki, mint egy pici pilóta.
 
 ## scene the_bet | any
-L: Noémi, fogadok egy kávéba, hogy ma valaki lerepül az útról.
-C: Ez nem fogadás, Tamás. Ez biztos.
+L: Ava, fogadok egy kávéba, hogy ma valaki lerepül az útról.
+C: Ez nem fogadás, David. Ez biztos.
 L: Akkor tartozol egy kávéval.
 C: Szép próbálkozás.
 
 ## scene gps | any
-C: Tamás, hogy jöttél ma reggel?
+C: David, hogy jöttél ma reggel?
 L: Követtem a navigációt.
 C: Mennyi ideig tartott?
 L: Három óra. Tíz percre volt. Kell egy navigátor.
 
 ## scene fast_gloves | any
-L: Noémi, az versenykesztyű?
-C: Az csak egy kesztyű, Tamás. Hideg van.
+L: Ava, az versenykesztyű?
+C: Az csak egy kesztyű, David. Hideg van.
 L: Nagyon gyorsnak tűnik.
 C: Köszönöm. Ez egy nagyon gyors kesztyű.
 
 ## scene pizza_debate | any
-L: Ananász a pizzán, Noémi. Igen vagy nem?
-C: Szó sem lehet róla, Tamás.
+L: Ananász a pizzán, Ava. Igen vagy nem?
+C: Szó sem lehet róla, David.
 L: Hű. Azt hittem, barátok vagyunk.
 C: Azok vagyunk. Ezért mondom meg az igazat.
 
 ## scene the_fly | any
-C: Van egy légy a fülkében, Tamás.
+C: Van egy légy a fülkében, David.
 L: Hol?
 C: Most szállt le a jegyzeteidre.
 L: Akkor ez a rali legjobban informált legye.
 
 ## scene pastis | any
-L: Noémi, adás után egy kis pálinka?
-C: Délelőtt tizenegy van, Tamás.
+L: Ava, adás után egy kis pálinka?
+C: Délelőtt tizenegy van, David.
 L: Valahol már dél van.
 C: Ebben a fülkében nem.
 
 # ---- senki sincs a gyorsaságin
 ## scene quiet_out_there | studio
-L: Nagyon csendes lett odakint, Noémi.
-C: Vihar előtti csend, Tamás.
+L: Nagyon csendes lett odakint, Ava.
+C: Vihar előtti csend, David.
 L: Vagy mindenki ebédel.
 C: Valószínűleg ebédel.
 
 ## scene crossword | studio
-L: Noémi, keresztrejtvényt fejtesz?
+L: Ava, keresztrejtvényt fejtesz?
 C: Csak ha csend van.
 L: Öt betű, csúszik a murván.
 C: Drift. Várj, ez nincs is benne, ugye?
@@ -266,35 +266,35 @@ L: Nincs. Kitaláltam.
 L: Látok valamit, ami F betűvel kezdődik.
 C: Fa.
 L: Honnan tudtad?
-C: Tamás, ez egy ralis gyorsasági. Mindig fa.
+C: David, ez egy ralis gyorsasági. Mindig fa.
 
 ## scene split_dreams | studio
 C: Olyan sokáig néztem ezeket az időket, hogy csukott szemmel is látom őket.
-L: Miről álmodsz, Noémi?
-C: Részidőkről, Tamás. Főleg részidőkről.
+L: Miről álmodsz, Ava?
+C: Részidőkről, David. Főleg részidőkről.
 
 # ---- egy autó a gyorsaságin
 ## scene codriver_says | car
 C: Kíváncsi vagyok, mit mond most a navigátor.
 L: Bal négy, ne vágd le, kérlek, ne repülj ki.
-C: Ez nagyjából az egész itiner, Tamás.
+C: Ez nagyjából az egész itiner, David.
 
 ## scene no_radio | car
 L: Szerinted van bent rádió?
-C: Tamás, ez egy raliautó. Nincs rádió.
+C: David, ez egy raliautó. Nincs rádió.
 L: Semmi zene?
 C: A motor a zene.
 L: Jó, ez szép volt.
 
 ## scene can_they_hear | car
-L: Szerinted hallanak minket, Noémi?
+L: Szerinted hallanak minket, Ava?
 C: Remélem, nem. Koncentrálniuk kell.
 L: Hahó! Csak így tovább!
-C: Tamás, nem hallanak téged.
+C: David, nem hallanak téged.
 L: Szeretem azt hinni, hogy igen.
 
 ## scene dont_blink | car
-C: Ne pislogj, Tamás.
+C: Ne pislogj, David.
 L: Miért?
 C: Lemaradsz három kanyarról.
 L: A gyorsasági végéig nem pislogok. Könnyezik a szemem.
@@ -302,23 +302,23 @@ L: A gyorsasági végéig nem pislogok. Könnyezik a szemem.
 ## scene mirrors | car
 C: Szerinted néznek a tükörbe?
 L: Csak hogy lássák, utoléri-e őket valaki.
-C: Ez időfutam, Tamás. Nincs mögöttük senki.
+C: Ez időfutam, David. Nincs mögöttük senki.
 L: Ezért nem néznek soha!
 
 ## scene nervous_chair | car
-L: Idegesebb vagyok, mint ők, Noémi.
-C: Egy kényelmes fotelben ülsz, Tamás.
+L: Idegesebb vagyok, mint ők, Ava.
+C: Egy kényelmes fotelben ülsz, David.
 L: Ez egy nagyon ideges fotel.
 
 ## scene corner_names | car
-C: Minden gyorsaságin nevük kellene legyen a kanyaroknak, Tamás.
+C: Minden gyorsaságin nevük kellene legyen a kanyaroknak, David.
 L: Hogy neveznéd az utolsót?
 C: Teáscsésze.
 L: Miért?
 C: Mert majdnem kiborultak.
 
 ## scene backseat | car
-C: Tamás, te kormányzol a fotelben?
+C: David, te kormányzol a fotelben?
 L: Nem.
 C: Minden kanyarba bedőlsz.
 L: Segít nekik. Biztos vagyok benne.
@@ -330,7 +330,7 @@ C: Két kilométert sikítottam, aztán kettőt nevettem.
 L: Tökéletes napnak hangzik.
 
 ## scene alarm_clock | car
-L: Hallgasd ezt a motort, Noémi.
+L: Hallgasd ezt a motort, Ava.
 C: Szép, nem?
 L: Ébresztőnek állítanám be.
 C: Soha többé nem késnél el.

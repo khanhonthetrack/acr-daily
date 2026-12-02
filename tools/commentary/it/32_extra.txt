@@ -1,7 +1,7 @@
 # Le ultime: più chiacchiere per i momenti tranquilli, più domande tra loro, più battute che ritornano.
 
 ## colour_chat | colour | normal
-Secondo me è una delle prove più belle del gioco, Alessio.
+Secondo me è una delle prove più belle del gioco, David.
 I piloti che ripercorrono la prova a mente vanno sempre meglio.
 Una prova così premia chi continua a impararla.
 Guardate le ombre sulla strada. Nascondono i dossi.
@@ -55,32 +55,32 @@ Adesso tirano fuori tutto!
 Grande impegno lì in mezzo!
 
 ## ask_chat | lead | normal
-Isabella, qual è la tua parte preferita di questa prova?
-Isabella, cosa separa oggi la top ten dagli altri?
-Isabella, se adesso fossi sul sedile del navigatore, cosa diresti?
-Isabella, è una prova da macchina o una prova da pilota?
-Isabella, qual è l'errore più grosso che si fa qui?
-Isabella, cosa stai guardando in questa prova?
+Ava, qual è la tua parte preferita di questa prova?
+Ava, cosa separa oggi la top ten dagli altri?
+Ava, se adesso fossi sul sedile del navigatore, cosa diresti?
+Ava, è una prova da macchina o una prova da pilota?
+Ava, qual è l'errore più grosso che si fa qui?
+Ava, cosa stai guardando in questa prova?
 
 ## colour_ask | colour | normal
-Alessio, chi pensi che sarà in testa a fine giornata?
-Alessio, preferiresti guidare questa prova o guardarla?
-Alessio, qual è il tuo momento preferito di oggi finora?
-Alessio, sei nervoso quanto me?
+David, chi pensi che sarà in testa a fine giornata?
+David, preferiresti guidare questa prova o guardarla?
+David, qual è il tuo momento preferito di oggi finora?
+David, sei nervoso quanto me?
 
 ## lead_answer | lead | normal
-Il più coraggioso, Isabella!
+Il più coraggioso, Ava!
 Guardarla, sicuramente! Mi piace essere vivo!
 Quel salto enorme di prima! Senza dubbio!
-Più nervoso, Isabella! Molto di più!
+Più nervoso, Ava! Molto di più!
 
 ## ack_colour | lead | normal
-Parole sagge da Isabella, amici!
-Potrei ascoltarti tutto il giorno, Isabella.
-È proprio l'analisi che ci serve, Isabella.
+Parole sagge da Ava, amici!
+Potrei ascoltarti tutto il giorno, Ava.
+È proprio l'analisi che ci serve, Ava.
 Hai perfettamente ragione, come al solito.
 Parla l'esperta!
-Non potrei essere più d'accordo, Isabella!
+Non potrei essere più d'accordo, Ava!
 
 ## waiting | lead | normal
 Per ora nessuno in prova. Restate con noi!
@@ -101,147 +101,147 @@ I tempi sono scesi per tutto il giorno.
 Già qualche guida brillante oggi.
 
 ## scene booth_birthday | any
-C: Alessio, è il tuo compleanno? Hai portato la torta.
+C: David, è il tuo compleanno? Hai portato la torta.
 L: No, è solo martedì.
 C: La torta di martedì?
 L: In cabina ogni giorno è il giorno della torta!
 
 ## scene lost_voice | any
-L: Isabella, credo di perdere la voce.
+L: Ava, credo di perdere la voce.
 C: A forza di urlare?
 L: A forza di emozioni!
-C: È la stessa cosa, Alessio.
+C: È la stessa cosa, David.
 
 ## scene paper_notes | any
-C: Usi ancora gli appunti su carta, Alessio?
+C: Usi ancora gli appunti su carta, David?
 L: Scrivo sulla mano.
 C: Questo spiega l'inchiostro sulla faccia.
 L: È un tatuaggio da rally.
 
 ## scene water_bottle | any
-C: Dovresti bere un po' d'acqua, Alessio.
+C: Dovresti bere un po' d'acqua, David.
 L: Il caffè è quasi tutto acqua!
 C: Non funziona così.
 L: In cabina sì!
 
 ## scene how_long | any
-L: Da quanto tempo lo stiamo facendo, Isabella?
+L: Da quanto tempo lo stiamo facendo, Ava?
 C: Oggi, o in tutto?
 L: Oggi.
 C: Abbastanza per sei caffè.
 
 ## scene the_flag | any
-L: Cosa vuol dire la bandiera gialla, Isabella?
+L: Cosa vuol dire la bandiera gialla, Ava?
 C: Pericolo più avanti. Rallentare.
 L: E quella rossa?
 C: Stop. Prova sospesa.
 L: E quella a scacchi?
-C: Quella è la pista, Alessio. Non il rally.
+C: Quella è la pista, David. Non il rally.
 
 ## scene viewer_question | any
-C: Uno spettatore ha chiesto come facciamo a restare così calmi, Alessio.
+C: Uno spettatore ha chiesto come facciamo a restare così calmi, David.
 L: Siamo calmi?
 C: Io sì.
 L: Io sono calmo dentro!
 
 ## scene the_handbrake | any
-L: Isabella, potrei imparare a fare un testacoda col freno a mano?
+L: Ava, potrei imparare a fare un testacoda col freno a mano?
 C: In un parcheggio, con il permesso, sì.
 L: Con il permesso?
 C: Con tantissimi permessi. E senza altre macchine.
 
 ## scene favourite_number | any
-C: Qual è il tuo numero preferito, Alessio?
+C: Qual è il tuo numero preferito, David?
 L: Zero virgola zero zero uno!
 C: Il distacco più piccolo che esista.
 L: Il distacco più emozionante che esista!
 
 ## scene rally_breakfast | morning
-L: Cosa mangia a colazione un pilota di rally, Isabella?
+L: Cosa mangia a colazione un pilota di rally, Ava?
 C: Il porridge. Energia lenta per una giornata lunga.
 L: Non un cornetto?
 C: I cornetti sono per i navigatori. Meno briciole sulle note. In teoria.
 
 ## scene afternoon_slump | any
-C: È il calo del pomeriggio, Alessio.
+C: È il calo del pomeriggio, David.
 L: Non per me!
 C: Non per chi beve tutto quel caffè.
 
 ## scene good_teamwork | any
-L: Siamo una bella squadra, Isabella.
+L: Siamo una bella squadra, Ava.
 C: È vero. Tu urli, io spiego.
 L: L'equilibrio perfetto!
 
 ## scene earplugs | any
-C: Vuoi dei tappi per le orecchie, Alessio?
+C: Vuoi dei tappi per le orecchie, David?
 L: Perché?
 C: Per me. Oggi sei rumorosissimo.
 L: È amore per lo sport!
 
 ## scene sim_rig | any
-L: Isabella, com'è la tua postazione di guida a casa?
+L: Ava, com'è la tua postazione di guida a casa?
 C: Un volante, una pedaliera e una sedia vecchissima.
 L: La mia ha un sedile da corsa!
 C: E ancora non ti riesce il testacoda col freno a mano.
 
 ## scene sim_rig_again | any | after sim_rig
-C: Ancora niente testacoda col freno a mano al simulatore, Alessio?
+C: Ancora niente testacoda col freno a mano al simulatore, David?
 L: Ne ho fatto uno! Contro un muro!
 C: Immagino che valga.
 
 ## scene world_tour | any
-C: Se le daily potessero andare in qualsiasi paese, Alessio, dove?
+C: Se le daily potessero andare in qualsiasi paese, David, dove?
 L: In Giappone! Strade di montagna e cibo incredibile!
 C: Io in Islanda. Rally sui vulcani.
 L: Rally sui vulcani!
 C: Gomme caldissime.
 
 ## scene coffee_or_rally | any
-L: Isabella, caffè o rally? Puoi averne solo uno.
+L: Ava, caffè o rally? Puoi averne solo uno.
 C: Rally, ovviamente.
 L: Caffè, ovviamente.
 C: Senza caffè ti addormenteresti.
 L: Anche senza rally!
 
 ## scene the_wave | any
-C: Il commissario ha appena salutato la telecamera, Alessio.
+C: Il commissario ha appena salutato la telecamera, David.
 L: Ciao, commissario!
 C: Non può sentirti.
 L: Ma sente tutto l'affetto!
 
 ## scene rally_poet | any
-L: Ho scritto una poesia, Isabella.
+L: Ho scritto una poesia, Ava.
 C: Oh no.
 L: La ghiaia vola, il motore si consola, e il cronometro non mente mai, parola.
 C: In effetti non è male.
 L: Sono un poeta del rally!
 
 ## scene poem_again | any | after rally_poet
-C: Poesie nuove oggi, Alessio?
+C: Poesie nuove oggi, David?
 L: Asfalto liscio, la macchina sfreccia, e il tempo non perdona nemmeno una breccia.
 C: Stai migliorando.
 L: Esercizio!
 
 ## scene nicknames | any
-C: Alessio, hai un soprannome?
-L: Alessio "In Pieno" Alessio!
+C: David, hai un soprannome?
+L: David "In Pieno" David!
 C: Te l'ha dato qualcuno?
 L: Me lo sono dato da solo.
 
 ## scene name_debate | any | after nicknames
-L: Isabella, mi serve un soprannome per te.
+L: Ava, mi serve un soprannome per te.
 C: Ti prego, no.
-L: Isabella "Il Cronometro"!
+L: Ava "Il Cronometro"!
 C: In effetti mi piace parecchio.
 
 ## scene booth_window | studio
-C: Vorrei che potessimo vedere la prova da qui, Alessio.
+C: Vorrei che potessimo vedere la prova da qui, David.
 L: Ma possiamo! Sugli schermi!
 C: Non è come esserci.
 L: Gli schermi sono grandissimi!
 
 ## scene weekend_drive | weekend
-L: Fai un giro in macchina questo fine settimana, Isabella?
+L: Fai un giro in macchina questo fine settimana, Ava?
 C: Uno lentissimo, fino al supermercato.
 L: Niente yump?
 C: Non sulla strada per il supermercato.

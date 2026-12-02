@@ -1,264 +1,264 @@
 # Los dos juntos: se presentan, hablan entre ellos, se llaman por su nombre. Tristán (lead), Ximena (colour).
 
 ## welcome_named | lead | high
-¡Hola y bienvenidos a ACR Daily! Soy Tristán, y a mi lado, como siempre, Ximena.
-Bienvenidos a ACR Daily, amigos. Soy Tristán, y conmigo en la cabina, la única e inigualable Ximena.
-Qué alegría volver a verlos. Soy Tristán, Ximena también está aquí, y el tramo está listo.
-Hola a todos, bienvenidos a la daily de hoy. Me llamo Tristán, y a mi lado está Ximena.
-¡Bienvenidos a ACR Daily! Tristán al micrófono, Ximena a mi lado, y un tramo espectacular para ustedes.
-Hola y bienvenidos. Soy Tristán, ella es Ximena, y juntos les vamos a contar cada curva.
-Bienvenidos a la retransmisión. Soy Tristán, y sentada a mi lado, café en mano, Ximena.
-¡Hola! Son Tristán y Ximena con la daily de hoy. ¡Vamos, a hacer rally!
-Bienvenidos a ACR Daily. Soy Tristán, y una vez más con nuestra experta de la casa, Ximena.
-Hola a todos, y bienvenidos. Tristán en la narración, Ximena en el análisis, y el crono ya está corriendo.
-Bienvenidos a ACR Daily, donde el crono nunca miente. Soy Tristán, con Ximena.
-¡Bienvenidos! Soy Tristán, y a mi lado, la que se sabe cada curva de cada tramo, Ximena.
-¡Hola, hola! Bienvenidos a la daily. Tristán aquí, Ximena allá, y rally por todas partes.
-Bienvenidos a ACR Daily. Soy Tristán, y hoy conmigo, la voz de la razón, Ximena.
-Bienvenidos a la retransmisión. Me llamo Tristán, y para mantenerme en el buen camino, Ximena.
-Hola y bienvenidos a la daily de hoy. Soy Tristán, y a mi lado Ximena, que ya ha hecho el café.
-¡Bienvenidos a ACR Daily! Soy Tristán, Ximena está aquí, y los equipos se ponen en fila. ¿Qué más se puede pedir?
-¡Hola y bienvenidos! Soy Tristán. A mi izquierda, el cerebro de la operación, Ximena.
-Bienvenidos a ACR Daily. Un tramo, un intento y dos comentaristas muy emocionados. Soy Tristán, y ella es Ximena.
-Hola y bienvenidos a la daily. Soy Tristán, Ximena está a mi lado, y los dos hemos tomado demasiado café.
-Hola a todos, bienvenidos. Esto es ACR Daily, soy Tristán, y conmigo mi cómplice, Ximena.
-¡Bienvenidos, bienvenidos! Aquí Tristán, con la brillante Ximena, para otro día de rally a fondo.
+¡Hola y bienvenidos a ACR Daily! Soy David, y a mi lado, como siempre, Ava.
+Bienvenidos a ACR Daily, amigos. Soy David, y conmigo en la cabina, la única e inigualable Ava.
+Qué alegría volver a verlos. Soy David, Ava también está aquí, y el tramo está listo.
+Hola a todos, bienvenidos a la daily de hoy. Me llamo David, y a mi lado está Ava.
+¡Bienvenidos a ACR Daily! David al micrófono, Ava a mi lado, y un tramo espectacular para ustedes.
+Hola y bienvenidos. Soy David, ella es Ava, y juntos les vamos a contar cada curva.
+Bienvenidos a la retransmisión. Soy David, y sentada a mi lado, café en mano, Ava.
+¡Hola! Son David y Ava con la daily de hoy. ¡Vamos, a hacer rally!
+Bienvenidos a ACR Daily. Soy David, y una vez más con nuestra experta de la casa, Ava.
+Hola a todos, y bienvenidos. David en la narración, Ava en el análisis, y el crono ya está corriendo.
+Bienvenidos a ACR Daily, donde el crono nunca miente. Soy David, con Ava.
+¡Bienvenidos! Soy David, y a mi lado, la que se sabe cada curva de cada tramo, Ava.
+¡Hola, hola! Bienvenidos a la daily. David aquí, Ava allá, y rally por todas partes.
+Bienvenidos a ACR Daily. Soy David, y hoy conmigo, la voz de la razón, Ava.
+Bienvenidos a la retransmisión. Me llamo David, y para mantenerme en el buen camino, Ava.
+Hola y bienvenidos a la daily de hoy. Soy David, y a mi lado Ava, que ya ha hecho el café.
+¡Bienvenidos a ACR Daily! Soy David, Ava está aquí, y los equipos se ponen en fila. ¿Qué más se puede pedir?
+¡Hola y bienvenidos! Soy David. A mi izquierda, el cerebro de la operación, Ava.
+Bienvenidos a ACR Daily. Un tramo, un intento y dos comentaristas muy emocionados. Soy David, y ella es Ava.
+Hola y bienvenidos a la daily. Soy David, Ava está a mi lado, y los dos hemos tomado demasiado café.
+Hola a todos, bienvenidos. Esto es ACR Daily, soy David, y conmigo mi cómplice, Ava.
+¡Bienvenidos, bienvenidos! Aquí David, con la brillante Ava, para otro día de rally a fondo.
 
 ## welcome_tv_named | lead | high
-¡Bienvenidos a ACR Daily TV! Soy Tristán, y a mi lado, Ximena. Seguimos la acción allí donde esté.
-Hola y bienvenidos a ACR Daily TV. Soy Tristán, Ximena está conmigo, y estamos en antena todo el día.
-Esto es ACR Daily TV. Soy Tristán, a mi lado Ximena, y si alguien está rodando, allí estamos.
-Bienvenidos a ACR Daily TV, su ventana sin pausa a las dailies. Soy Tristán, con Ximena.
-Hola a todos, bienvenidos al canal. Tristán y Ximena con ustedes en ACR Daily TV.
-Bienvenidos a ACR Daily TV. Soy Tristán, Ximena está a mi lado, la realización tiene el mando, relájense.
-¡ACR Daily TV está en antena! Soy Tristán, Ximena está aquí, y les vamos a buscar conducción a fondo.
-Bienvenidos a ACR Daily TV. Tristán en la narración, Ximena en el análisis. Vamos a buscar a alguien que esté rodando.
-¡Bienvenidos a ACR Daily TV! Soy Tristán, y a mi lado, con una libreta nueva y un café bien cargado, Ximena.
-Esto es ACR Daily TV, y estamos en directo. Soy Tristán, como siempre con Ximena.
+¡Bienvenidos a ACR Daily TV! Soy David, y a mi lado, Ava. Seguimos la acción allí donde esté.
+Hola y bienvenidos a ACR Daily TV. Soy David, Ava está conmigo, y estamos en antena todo el día.
+Esto es ACR Daily TV. Soy David, a mi lado Ava, y si alguien está rodando, allí estamos.
+Bienvenidos a ACR Daily TV, su ventana sin pausa a las dailies. Soy David, con Ava.
+Hola a todos, bienvenidos al canal. David y Ava con ustedes en ACR Daily TV.
+Bienvenidos a ACR Daily TV. Soy David, Ava está a mi lado, la realización tiene el mando, relájense.
+¡ACR Daily TV está en antena! Soy David, Ava está aquí, y les vamos a buscar conducción a fondo.
+Bienvenidos a ACR Daily TV. David en la narración, Ava en el análisis. Vamos a buscar a alguien que esté rodando.
+¡Bienvenidos a ACR Daily TV! Soy David, y a mi lado, con una libreta nueva y un café bien cargado, Ava.
+Esto es ACR Daily TV, y estamos en directo. Soy David, como siempre con Ava.
 
 ## intro_reply | colour | normal
-Gracias, Tristán. Encantada de estar aquí, y vaya tramo tenemos.
-Gracias, Tristán. Llevo esperando este desde esta mañana.
-Hola Tristán, hola a todos. Me he mirado bien este tramo, es una auténtica prueba.
-Gracias, Tristán. Y que conste, solo he tomado dos cafés. Quizás tres.
-Encantada de estar aquí, Tristán. Creo que hoy veremos héroes, y algún que otro seto.
-Gracias, Tristán. Un intento, sin segunda oportunidad. Me encanta.
-Qué bien volver a verte, Tristán. ¿Empezamos?
-Gracias, Tristán. ¿El cerebro de la operación? Me lo quedo.
-Hola a todos. Gracias, Tristán, siempre es un placer compartir cabina contigo.
-Gracias, Tristán. ¿Mi consejo a los equipos? Nada de heroicidades en el primer kilómetro.
-Encantada de estar aquí, Tristán. Tengo mi libreta, mi crono y un té bien fuerte.
-Gracias, Tristán. Quien encuentre el ritmo pronto va a ser muy difícil de batir hoy.
-Gracias, Tristán. Tengo la sensación de que hoy va a aparecer alguien especial.
-Tu cómplice, sí. Pero las notas las leo yo, Tristán.
-Gracias, Tristán. Sigan en la carretera hoy. Parece fácil. No lo es.
-Gracias, Tristán. Y sí, ya he hecho el café. De nada.
-Hola, Tristán. Tienes pinta de haber tomado más café que yo hoy.
-Gracias, Tristán, y hola a todos. Abróchense los cinturones, va a ser un gran día.
-Con mucho gusto, Tristán. La daily no se gana en la primera curva, pero se puede perder.
+Gracias, David. Encantada de estar aquí, y vaya tramo tenemos.
+Gracias, David. Llevo esperando este desde esta mañana.
+Hola David, hola a todos. Me he mirado bien este tramo, es una auténtica prueba.
+Gracias, David. Y que conste, solo he tomado dos cafés. Quizás tres.
+Encantada de estar aquí, David. Creo que hoy veremos héroes, y algún que otro seto.
+Gracias, David. Un intento, sin segunda oportunidad. Me encanta.
+Qué bien volver a verte, David. ¿Empezamos?
+Gracias, David. ¿El cerebro de la operación? Me lo quedo.
+Hola a todos. Gracias, David, siempre es un placer compartir cabina contigo.
+Gracias, David. ¿Mi consejo a los equipos? Nada de heroicidades en el primer kilómetro.
+Encantada de estar aquí, David. Tengo mi libreta, mi crono y un té bien fuerte.
+Gracias, David. Quien encuentre el ritmo pronto va a ser muy difícil de batir hoy.
+Gracias, David. Tengo la sensación de que hoy va a aparecer alguien especial.
+Tu cómplice, sí. Pero las notas las leo yo, David.
+Gracias, David. Sigan en la carretera hoy. Parece fácil. No lo es.
+Gracias, David. Y sí, ya he hecho el café. De nada.
+Hola, David. Tienes pinta de haber tomado más café que yo hoy.
+Gracias, David, y hola a todos. Abróchense los cinturones, va a ser un gran día.
+Con mucho gusto, David. La daily no se gana en la primera curva, pero se puede perder.
 
 ## ask_chat | lead | normal
-Ximena, tú has visto muchos como este. ¿Qué se te pasa por la cabeza?
-A ver, Ximena, ¿cuál es el secreto en un tramo así?
-Ximena, un poco de sabiduría mientras miramos.
-¿Qué te parece hasta ahora, Ximena?
-Ximena, si estuvieras ahora en ese coche, ¿en qué estarías pensando?
-Cuéntame, Ximena. ¿Qué ves ahí fuera?
-Ximena, tienes esa mirada. ¿Algo en mente?
-Ximena, ¿qué es lo que la gente en casa no se imagina?
-Un momento tranquilo, Ximena. Enséñanos algo.
-Ximena, ¿qué consejo le darías a un piloto antes de este tramo?
-¿Tu opinión, Ximena?
-Ximena, ilumíname. Yo solo grito.
-Ximena, ¿qué separa aquí a los buenos de los muy buenos?
-Te toca, Ximena. ¿Algo que te llame la atención?
-Ximena, ¿qué estás garabateando en esa libreta?
-Te veo pensando, Ximena. Venga, dilo.
-Ximena, ¿cómo es de verdad ir dentro del coche en un tramo así?
-Ximena, estás muy callada. Normalmente eso significa que has visto algo.
+Ava, tú has visto muchos como este. ¿Qué se te pasa por la cabeza?
+A ver, Ava, ¿cuál es el secreto en un tramo así?
+Ava, un poco de sabiduría mientras miramos.
+¿Qué te parece hasta ahora, Ava?
+Ava, si estuvieras ahora en ese coche, ¿en qué estarías pensando?
+Cuéntame, Ava. ¿Qué ves ahí fuera?
+Ava, tienes esa mirada. ¿Algo en mente?
+Ava, ¿qué es lo que la gente en casa no se imagina?
+Un momento tranquilo, Ava. Enséñanos algo.
+Ava, ¿qué consejo le darías a un piloto antes de este tramo?
+¿Tu opinión, Ava?
+Ava, ilumíname. Yo solo grito.
+Ava, ¿qué separa aquí a los buenos de los muy buenos?
+Te toca, Ava. ¿Algo que te llame la atención?
+Ava, ¿qué estás garabateando en esa libreta?
+Te veo pensando, Ava. Venga, dilo.
+Ava, ¿cómo es de verdad ir dentro del coche en un tramo así?
+Ava, estás muy callada. Normalmente eso significa que has visto algo.
 
 ## ask_car | lead | normal
-Ximena, háblanos de este coche.
-Ximena, ¿cuál es la historia de esta máquina?
-¿Qué te parece el coche, Ximena?
-Ximena, tú sabes de coches. ¿Qué tiene de especial este?
-Ximena, ¿te gustaría conducir este aquí?
-Cuéntame del coche, Ximena. A mí solo me gusta cómo suena.
+Ava, háblanos de este coche.
+Ava, ¿cuál es la historia de esta máquina?
+¿Qué te parece el coche, Ava?
+Ava, tú sabes de coches. ¿Qué tiene de especial este?
+Ava, ¿te gustaría conducir este aquí?
+Cuéntame del coche, Ava. A mí solo me gusta cómo suena.
 
 ## ask_moment | lead | high
-Ximena, ¿qué ha pasado?
-¿Qué has visto, Ximena?
-Ximena, explícanos eso.
-Uf. Ximena, ¿cómo ha pasado eso?
-Ximena, ¿qué ha pasado ahí?
-Ximena, necesito tu ojo de experta.
-¿Qué te parece, Ximena?
-Ximena, ¿ha sido el piloto o la carretera?
-Ximena, ¿has visto eso?
-¿Tu veredicto sobre esa, Ximena?
-Ximena, ¿cuánto les ha costado?
-Madre mía. Ximena, ¿qué ha fallado?
-Ximena, ¿es tan grave como parecía?
+Ava, ¿qué ha pasado?
+¿Qué has visto, Ava?
+Ava, explícanos eso.
+Uf. Ava, ¿cómo ha pasado eso?
+Ava, ¿qué ha pasado ahí?
+Ava, necesito tu ojo de experta.
+¿Qué te parece, Ava?
+Ava, ¿ha sido el piloto o la carretera?
+Ava, ¿has visto eso?
+¿Tu veredicto sobre esa, Ava?
+Ava, ¿cuánto les ha costado?
+Madre mía. Ava, ¿qué ha fallado?
+Ava, ¿es tan grave como parecía?
 
 ## ask_finish | lead | high
-Ximena, ¿qué te ha parecido esa pasada?
-¿Tu veredicto, Ximena?
-Ximena, ¿qué nota le pones?
-¿Qué te ha parecido eso, Ximena?
-Ximena, ¿dónde se ha hecho el tiempo?
-Ximena, ¿una nota del uno al diez?
-Bueno, Ximena, ¿qué decimos?
-Ximena, cuéntanos esa pasada.
-Ximena, ¿estarías contenta en su lugar?
-Ximena, resúmenos esa.
+Ava, ¿qué te ha parecido esa pasada?
+¿Tu veredicto, Ava?
+Ava, ¿qué nota le pones?
+¿Qué te ha parecido eso, Ava?
+Ava, ¿dónde se ha hecho el tiempo?
+Ava, ¿una nota del uno al diez?
+Bueno, Ava, ¿qué decimos?
+Ava, cuéntanos esa pasada.
+Ava, ¿estarías contenta en su lugar?
+Ava, resúmenos esa.
 
 ## ask_studio | lead | normal
-Ximena, explícanos los tiempos.
-¿Qué te dice la clasificación, Ximena?
-Ximena, ¿hay algo en estas cifras que te salte a la vista?
-Ximena, ¿quién está fuerte hoy?
-Te toca, Ximena. Ayúdanos a entender todo esto.
-Ximena, ¿dónde se gana tiempo en este tramo?
-Ximena, ¿se puede batir el tiempo que hay arriba?
+Ava, explícanos los tiempos.
+¿Qué te dice la clasificación, Ava?
+Ava, ¿hay algo en estas cifras que te salte a la vista?
+Ava, ¿quién está fuerte hoy?
+Te toca, Ava. Ayúdanos a entender todo esto.
+Ava, ¿dónde se gana tiempo en este tramo?
+Ava, ¿se puede batir el tiempo que hay arriba?
 
 ## ack_colour | lead | normal
-Bien dicho, Ximena.
-No podría estar más de acuerdo, Ximena.
-Sabias palabras, Ximena.
-Excelente apunte, Ximena.
+Bien dicho, Ava.
+No podría estar más de acuerdo, Ava.
+Sabias palabras, Ava.
+Excelente apunte, Ava.
 Lo han oído aquí primero.
-Muy cierto, Ximena. Muy cierto.
-Ximena, contigo aprendo algo cada día.
-Exacto, Ximena.
-Me lo apunto, Ximena.
-Y por eso tú eres la experta, Ximena.
-Totalmente, Ximena.
-Ximena, deberías escribir un libro.
-Es justo lo que yo pensaba, Ximena. Bueno, más o menos.
-Gracias, Ximena. Fascinante.
-Ximena lo sabe. Ximena siempre lo sabe.
-Ximena, eso va a acabar en una camiseta.
-Completamente de acuerdo, Ximena.
+Muy cierto, Ava. Muy cierto.
+Ava, contigo aprendo algo cada día.
+Exacto, Ava.
+Me lo apunto, Ava.
+Y por eso tú eres la experta, Ava.
+Totalmente, Ava.
+Ava, deberías escribir un libro.
+Es justo lo que yo pensaba, Ava. Bueno, más o menos.
+Gracias, Ava. Fascinante.
+Ava lo sabe. Ava siempre lo sabe.
+Ava, eso va a acabar en una camiseta.
+Completamente de acuerdo, Ava.
 
 ## ack_funny | lead | normal
-¡Ja! Muy buena, Ximena.
-¡Ja, ja! Ximena, hoy estás inspirada.
-¡Ximena! Casi escupo el café.
-¡Ja! Esa te la robo, Ximena.
-Ay, Ximena. Eres terrible. Me encanta.
+¡Ja! Muy buena, Ava.
+¡Ja, ja! Ava, hoy estás inspirada.
+¡Ava! Casi escupo el café.
+¡Ja! Esa te la robo, Ava.
+Ay, Ava. Eres terrible. Me encanta.
 ¡Ja! Esa va directa al de las tomas falsas.
-Ximena, por favor, que intento ser profesional.
-¡Ja! Genial, Ximena.
-¡Ximena, para! ¡Ja!
+Ava, por favor, que intento ser profesional.
+¡Ja! Genial, Ava.
+¡Ava, para! ¡Ja!
 ¡Ja! Voy a hacer como que no he oído nada.
 
 ## colour_ask | colour | normal
-¿Qué te parece, Tristán, pueden aguantar este ritmo hasta el final?
-Tristán, sinceramente, ¿cómo ves el final de esta pasada?
-Tristán, ¿firmarías este ritmo si estuvieras en su lugar?
-A ver, Tristán, ¿es una pasada de top diez o no?
-Tristán, ¿crees que están apretando demasiado?
-¿Qué te dice el instinto con este, Tristán?
-Tristán, si tuvieras que apostar, ¿dónde acaban?
-Tristán, ¿algún pronóstico?
-¿Crees que pueden encontrar algo más, Tristán?
-Venga, Tristán. ¿Dónde va a acabar este?
+¿Qué te parece, David, pueden aguantar este ritmo hasta el final?
+David, sinceramente, ¿cómo ves el final de esta pasada?
+David, ¿firmarías este ritmo si estuvieras en su lugar?
+A ver, David, ¿es una pasada de top diez o no?
+David, ¿crees que están apretando demasiado?
+¿Qué te dice el instinto con este, David?
+David, si tuvieras que apostar, ¿dónde acaban?
+David, ¿algún pronóstico?
+¿Crees que pueden encontrar algo más, David?
+Venga, David. ¿Dónde va a acabar este?
 
 ## lead_answer | lead | normal
-Pregúntamelo en meta, Ximena. Este tramo ya me ha engañado una vez.
-Demasiado pronto para decirlo, Ximena. Pero lo estoy mirando de cerca.
-Yo nunca hago pronósticos, Ximena. Siempre me salen al revés.
-¿Sinceramente? Ni idea, Ximena. Eso es lo bonito.
-Lo sabremos muy pronto, Ximena.
-Ximena, el instinto me dice una cosa y la cabeza otra. Vamos a mirar.
-Te lo digo cuando crucen la línea, Ximena.
-Ximena, el crono decide, y al crono le da igual mi opinión.
-Ja, de mí no vas a sacar un pronóstico, Ximena.
-No lo gafemos, Ximena.
+Pregúntamelo en meta, Ava. Este tramo ya me ha engañado una vez.
+Demasiado pronto para decirlo, Ava. Pero lo estoy mirando de cerca.
+Yo nunca hago pronósticos, Ava. Siempre me salen al revés.
+¿Sinceramente? Ni idea, Ava. Eso es lo bonito.
+Lo sabremos muy pronto, Ava.
+Ava, el instinto me dice una cosa y la cabeza otra. Vamos a mirar.
+Te lo digo cuando crucen la línea, Ava.
+Ava, el crono decide, y al crono le da igual mi opinión.
+Ja, de mí no vas a sacar un pronóstico, Ava.
+No lo gafemos, Ava.
 
 ## cut_in | lead | high
-¡Perdona, Ximena, guarda esa idea!
-¡Espera, Ximena, mira esto!
-¡Perdona que te interrumpa, Ximena!
-¡Espera, espera, Ximena, mira!
-¡Ximena, perdona, tenemos que ir a ver esto!
-¡Un segundo, Ximena!
-¡Oh, perdona, Ximena, está pasando algo!
-Ximena, ahora volvemos a eso. ¡Mira esto!
+¡Perdona, Ava, guarda esa idea!
+¡Espera, Ava, mira esto!
+¡Perdona que te interrumpa, Ava!
+¡Espera, espera, Ava, mira!
+¡Ava, perdona, tenemos que ir a ver esto!
+¡Un segundo, Ava!
+¡Oh, perdona, Ava, está pasando algo!
+Ava, ahora volvemos a eso. ¡Mira esto!
 
 ## split_fastest_big | lead | peak
-Ximena, ¿ves ese parcial?
-¡Madre mía, Ximena, mira ese tiempo!
-¡Ximena! ¡Eso está muy por debajo del mejor!
+Ava, ¿ves ese parcial?
+¡Madre mía, Ava, mira ese tiempo!
+¡Ava! ¡Eso está muy por debajo del mejor!
 
 ## split_fastest_small | lead | high
-¡Ximena, eso es más rápido que todos en este punto!
-¡Mira eso, Ximena, van por delante!
+¡Ava, eso es más rápido que todos en este punto!
+¡Mira eso, Ava, van por delante!
 
 ## stop | lead | peak
-¡Oh, no! ¡Ximena, están parados!
-¡Ximena, ya no se mueven!
+¡Oh, no! ¡Ava, están parados!
+¡Ava, ya no se mueven!
 
 ## impact | lead | peak
-¡Uf, Ximena, golpe fuerte!
-¡Ay! Ximena, ¿has oído eso?
+¡Uf, Ava, golpe fuerte!
+¡Ay! Ava, ¿has oído eso?
 
 ## big_moment | lead | peak
-¡Madre mía! Ximena, ¿has visto eso?
-¡Ximena! ¡Eso casi acaba en desastre!
+¡Madre mía! Ava, ¿has visto eso?
+¡Ava! ¡Eso casi acaba en desastre!
 
 ## jump | lead | high
-¡Ximena, mira ese salto!
-¡Van volando, Ximena!
+¡Ava, mira ese salto!
+¡Van volando, Ava!
 
 ## finish_fastest | lead | peak
-¡Lo han conseguido, Ximena! ¡Mejor tiempo del día!
-¡Ximena, es la nueva referencia! ¡Increíble!
+¡Lo han conseguido, Ava! ¡Mejor tiempo del día!
+¡Ava, es la nueva referencia! ¡Increíble!
 
 ## colour_good | colour | high
-Tristán, eso es realmente impresionante.
-Te lo dije, Tristán. Este tenía pinta de rápido.
-Ay, me encanta esto, Tristán. Compromiso de verdad.
-Eso es toda una declaración, Tristán.
+David, eso es realmente impresionante.
+Te lo dije, David. Este tenía pinta de rápido.
+Ay, me encanta esto, David. Compromiso de verdad.
+Eso es toda una declaración, David.
 
 ## colour_bad | colour | calm
-No es lo ideal, Tristán. Nada ideal.
-Eso va a doler, Tristán. Pero aún queda carretera.
-Tristán, creo que se van a llevar una pequeña decepción con eso.
+No es lo ideal, David. Nada ideal.
+Eso va a doler, David. Pero aún queda carretera.
+David, creo que se van a llevar una pequeña decepción con eso.
 
 ## colour_finish | colour | normal
-Bueno, Tristán, creo que van a estar bastante contentos con eso.
-Tristán, de una pasada así se aprende mucho.
-Un esfuerzo sólido, Tristán. Nada tonto, y eso cuenta mucho.
-¿Sabes qué, Tristán? Yo habría firmado esto antes de la salida.
+Bueno, David, creo que van a estar bastante contentos con eso.
+David, de una pasada así se aprende mucho.
+Un esfuerzo sólido, David. Nada tonto, y eso cuenta mucho.
+¿Sabes qué, David? Yo habría firmado esto antes de la salida.
 
 ## colour_fastest | colour | high
-Tristán, eso ha sido precioso. Absolutamente precioso.
-Ay, Tristán, es una pasada especial. Se me pone la piel de gallina.
-Tristán, ese tiempo va a ser muy difícil de batir.
+David, eso ha sido precioso. Absolutamente precioso.
+Ay, David, es una pasada especial. Se me pone la piel de gallina.
+David, ese tiempo va a ser muy difícil de batir.
 
 ## colour_stop | colour | normal
-Ay, Tristán. Creo que han encontrado el paisaje.
-Bueno, Tristán, ese es el riesgo en un tramo así.
-Es desgarrador, Tristán. A ver si pueden seguir.
+Ay, David. Creo que han encontrado el paisaje.
+Bueno, David, ese es el riesgo en un tramo así.
+Es desgarrador, David. A ver si pueden seguir.
 
 ## colour_impact | colour | normal
-Tristán, lo he notado desde aquí.
-Eso ha tenido pinta de caro, Tristán.
+David, lo he notado desde aquí.
+Eso ha tenido pinta de caro, David.
 
 ## colour_moment | colour | normal
-Tristán, creo que eso les ha quitado unos cuantos años de vida.
-Ay, Tristán, estaba conteniendo la respiración.
-Tristán, el copiloto va a tener algo que decir sobre eso.
+David, creo que eso les ha quitado unos cuantos años de vida.
+Ay, David, estaba conteniendo la respiración.
+David, el copiloto va a tener algo que decir sobre eso.
 
 ## colour_reset | colour | normal
-Bueno, Tristán, es una forma de volver a la carretera.
-De vuelta en pista, Tristán. Tiempo perdido, pero siguen en la pelea.
+Bueno, David, es una forma de volver a la carretera.
+De vuelta en pista, David. Tiempo perdido, pero siguen en la pelea.
 
 ## colour_launch | colour | normal
-Buena salida, Tristán. Limpia desde la línea.
-Tristán, las primeras curvas nos van a decir mucho.
+Buena salida, David. Limpia desde la línea.
+David, las primeras curvas nos van a decir mucho.
 
 ## colour_jump | colour | normal
-Tristán, me gustaría saber qué les ha hecho ese aterrizaje.
-Buen salto, Tristán. Y aterrizaje bien recto.
+David, me gustaría saber qué les ha hecho ese aterrizaje.
+Buen salto, David. Y aterrizaje bien recto.

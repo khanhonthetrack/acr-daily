@@ -174,7 +174,7 @@ L'ultimo tratto!
 Quasi a casa adesso!
 
 ## colour_good | colour | high
-Stanno guidando oltre i loro limiti, Alessio.
+Stanno guidando oltre i loro limiti, David.
 È un tratto superbo.
 Assolutamente sul pezzo.
 Questa è guida di altissimo livello.
@@ -194,7 +194,7 @@ Una prova pulita, e vale tanto.
 La prossima volta vorranno trovare qualcosa in più.
 
 ## colour_fastest | colour | high
-È una prova speciale, Alessio.
+È una prova speciale, David.
 Notevole. Davvero notevole.
 Oggi hanno fissato lo standard.
 Adesso tutti gli altri inseguono.
@@ -215,7 +215,7 @@ Dopo questa controlleranno le ruote.
 Riflessi incredibili!
 Quello sì che ti ferma il cuore.
 Che recupero.
-Nervi d'acciaio, Alessio.
+Nervi d'acciaio, David.
 
 ## colour_reset | colour | normal
 Hanno perso tempo, ma sono di nuovo in ritmo.
@@ -271,14 +271,14 @@ Che bello avervi con noi su ACR Daily TV!
 Benvenuti ad ACR Daily TV! Andiamo a cercare l'azione!
 
 ## welcome_tv_named | lead | high
-Benvenuti ad ACR Daily TV! Sono Alessio, con Isabella, e siamo in diretta dalle prove!
-Questa è ACR Daily TV! Qui Alessio, Isabella accanto a me, pronti per il rally!
-Ciao e benvenuti ad ACR Daily TV! Alessio e Isabella con voi tutto il giorno!
+Benvenuti ad ACR Daily TV! Sono David, con Ava, e siamo in diretta dalle prove!
+Questa è ACR Daily TV! Qui David, Ava accanto a me, pronti per il rally!
+Ciao e benvenuti ad ACR Daily TV! David e Ava con voi tutto il giorno!
 
 ## intro_reply | colour | normal
-Ciao, Alessio. Ciao a tutti. Godiamocela.
+Ciao, David. Ciao a tutti. Godiamocela.
 Che bello essere qui. Oggi c'è una prova bellissima.
-Grazie, Alessio. I miei appunti sono pronti.
+Grazie, David. I miei appunti sono pronti.
 Ciao a tutti. Mettetevi comodi, sarà bello.
 
 ## stop_long | lead | normal
@@ -318,13 +318,13 @@ Qui è tutta una questione di ritmo.
 Su questa bisogna fidarsi delle note.
 
 ## colour_ask | colour | normal
-Alessio, pensi che andranno in testa?
-Alessio, stanno spingendo troppo?
-Alessio, tu correresti quel rischio?
-Alessio, il tuo pronostico?
+David, pensi che andranno in testa?
+David, stanno spingendo troppo?
+David, tu correresti quel rischio?
+David, il tuo pronostico?
 
 ## lead_answer | lead | normal
-Non scommetterei mai contro di loro, Isabella!
+Non scommetterei mai contro di loro, Ava!
 Il mio pronostico me lo tengo per me!
 Lo scopriremo insieme!
 Troppo presto per dirlo!

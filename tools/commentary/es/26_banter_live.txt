@@ -1,36 +1,36 @@
 # Conversaciones más largas de los dos, como en la tele en directo.
 
 ## scene the_perfect_car | any
-L: Si pudieras construir el coche de rally perfecto, Ximena, ¿qué tendría?
+L: Si pudieras construir el coche de rally perfecto, Ava, ¿qué tendría?
 C: Tracción total, una carrocería ligera y una jaula muy resistente.
 L: ¿Portavasos?
-C: Sin portavasos, Tristán.
+C: Sin portavasos, David.
 L: Entonces no es perfecto.
 
 ## scene the_helmet | any
-C: Tristán, ¿tienes casco?
+C: David, ¿tienes casco?
 L: Tengo un casco de bici.
 C: No es exactamente lo mismo.
 L: Tiene una pegatina. Una pegatina de rally.
 C: Entonces es prácticamente un casco de rally.
 
 ## scene left_or_right | any
-L: Ximena, ¿curvas a izquierdas o a derechas?
+L: Ava, ¿curvas a izquierdas o a derechas?
 C: A derechas. No sé por qué.
 L: Yo prefiero las que no acaban en un árbol.
 C: Son todas, si se hacen bien.
 
 ## scene snow_love | any
-L: Tramos de nieve, Ximena. ¿Los amas o los odias?
+L: Tramos de nieve, Ava. ¿Los amas o los odias?
 C: Los amo. El coche se mueve como una bailarina.
 L: Una bailarina con neumáticos de clavos.
 C: Una bailarina muy rápida.
 
 ## scene night_stages | any
-L: Tramos de noche, Ximena. ¿Dan miedo o emocionan?
+L: Tramos de noche, Ava. ¿Dan miedo o emocionan?
 C: Las dos cosas. Con los faros parece que los árboles se mueven.
 L: ¿Y se mueven?
-C: Solo en tu imaginación, Tristán.
+C: Solo en tu imaginación, David.
 
 ## scene longest_stage | any
 C: El tramo más largo que he visto tenía más de treinta kilómetros.
@@ -40,28 +40,28 @@ L: Me duele la cabeza solo de pensarlo.
 C: Ahora imagínate cantar las notas de todo eso.
 
 ## scene favourite_jump | any
-C: ¿Tienes un salto favorito, Tristán?
+C: ¿Tienes un salto favorito, David?
 L: El que aterrizas del derecho.
 C: Es un buen criterio.
 L: Soy un hombre sencillo.
 
 ## scene the_finish_feeling | any
-L: ¿Qué se siente al cruzar la meta, Ximena?
+L: ¿Qué se siente al cruzar la meta, Ava?
 C: Alivio, sobre todo. Y luego quieres volver a salir.
 L: ¿Enseguida?
 C: Después de un té.
 
 ## scene the_watch | any
-L: Ximena, ¿por qué a la gente del rally le gustan tanto los relojes?
+L: Ava, ¿por qué a la gente del rally le gustan tanto los relojes?
 C: Porque cada segundo cuenta.
 L: Yo uso el móvil.
-C: Por eso siempre llegas tarde, Tristán.
+C: Por eso siempre llegas tarde, David.
 
 ## scene car_wash_again | any
-L: ¿Lavan los coches después de un tramo, Ximena?
+L: ¿Lavan los coches después de un tramo, Ava?
 C: A veces. Casi siempre solo les echan más barro.
 L: El barro es la pintura natural de un coche de rally.
-C: Qué poético, Tristán.
+C: Qué poético, David.
 
 ## scene sat_nav_story | any
 C: Una vez el GPS quiso llevarme por un tramo de rally.
@@ -71,16 +71,16 @@ L: ¿Hiciste tiempo?
 C: Un tiempo muy, muy lento.
 
 ## scene booth_temperature | any
-L: ¿Hace calor aquí, Ximena, o es la emoción?
-C: Eres tú, Tristán. No paras de gritar.
+L: ¿Hace calor aquí, Ava, o es la emoción?
+C: Eres tú, David. No paras de gritar.
 L: ¡Gritar es calentar!
 C: ¿Para quién?
 
 ## scene stage_names | any
-L: Ximena, ¿por qué los tramos tienen nombres tan bonitos?
+L: Ava, ¿por qué los tramos tienen nombres tan bonitos?
 C: La mayoría se llaman como los pueblos.
 L: Quiero un tramo con mi nombre.
-C: La horquilla de Tristán.
+C: La horquilla de David.
 L: ¿Demasiado lenta?
 C: Demasiado ruidosa.
 
@@ -92,7 +92,7 @@ L: Quiero un perro rallístico.
 C: Le enseñarías a gritar.
 
 ## scene engine_choice | any
-L: ¿Turbo o atmosférico, Ximena?
+L: ¿Turbo o atmosférico, Ava?
 C: Atmosférico. El sonido es tan puro.
 L: ¡Turbo! ¡Ese soplido!
 C: El soplido también es bonito, lo reconozco.
@@ -106,46 +106,46 @@ L: Como yo con la comida.
 C: Exactamente como tú con la comida.
 
 ## scene broadcast_secrets | any
-L: ¿Les cuento a los espectadores un secreto de la cabina, Ximena?
+L: ¿Les cuento a los espectadores un secreto de la cabina, Ava?
 C: ¿Cuál?
 L: Llevas una lista de mis errores.
 C: Una lista muy larga.
 L: ¡No hacía falta decirlo en antena!
 
 ## scene ten_years | any
-C: ¿Dónde te ves dentro de diez años, Tristán?
+C: ¿Dónde te ves dentro de diez años, David?
 L: Aquí mismo, en esta cabina.
 C: ¿Conmigo?
 L: ¡Pues claro que contigo!
 C: Entonces voy a necesitar mucho más té.
 
 ## scene favourite_era_car | any
-L: Ximena, ¿el coche que te quedarías para siempre?
+L: Ava, ¿el coche que te quedarías para siempre?
 C: Un clásico pequeñito. Algo ligero y honesto.
 L: Yo me quedaría un monstruo. Algo que dé miedo.
 C: No lo conducirías nunca.
 L: ¡Lo miraría todos los días!
 
 ## scene practise_at_home | any
-L: ¿Practicas en casa, Ximena?
+L: ¿Practicas en casa, Ava?
 C: Recorro el tramo en el sofá, con los ojos cerrados.
 L: ¿Y ayuda?
 C: Me ayuda a dormirme.
 
 ## scene radio_days | any
-L: ¿De pequeña escuchabas el rally por la radio, Ximena?
+L: ¿De pequeña escuchabas el rally por la radio, Ava?
 C: Claro. Imaginándome los coches.
 L: ¿Mejor o peor que la tele?
 C: Distinto. La imaginación es un coche muy rápido.
 
 ## scene booth_cushion | any
-C: Tristán, ¿por qué te sientas en un cojín?
+C: David, ¿por qué te sientas en un cojín?
 L: Así parezco más alto en cámara.
 C: No nos enfoca ninguna cámara.
-L: Es cuestión de confianza, Ximena.
+L: Es cuestión de confianza, Ava.
 
 ## scene clever_codriver | any
-L: ¿Qué hace grande a un copiloto, Ximena?
+L: ¿Qué hace grande a un copiloto, Ava?
 C: Una voz tranquila y un ritmo perfecto.
 L: ¡Como un locutor de radio!
 C: Un locutor de radio al que agitan como un cóctel.
@@ -153,19 +153,19 @@ C: Un locutor de radio al que agitan como un cóctel.
 ## scene numbers_game | any
 C: ¿Sabías que un coche de rally puede frenar de cien a cero en unos dos segundos?
 L: Mi estómago no.
-C: No se trata de tu estómago, Tristán.
+C: No se trata de tu estómago, David.
 L: Todo se trata de mi estómago.
 
 ## scene sponsor_dreams | any
-L: Si la cabina tuviera patrocinador, Ximena, ¿cuál sería?
+L: Si la cabina tuviera patrocinador, Ava, ¿cuál sería?
 C: Una marca de té.
 L: Una marca de café.
 C: Tendremos que compartir.
 L: ¡Una marca de té y café!
-C: Eso es una cafetería, Tristán.
+C: Eso es una cafetería, David.
 
 ## scene winter_rally | any
-L: ¿Te gustan los rallies de invierno, Ximena?
+L: ¿Te gustan los rallies de invierno, Ava?
 C: Me encantan los muros de nieve. Como una pista de bobsleigh con árboles.
 L: ¿Y el frío?
 C: Para eso están los calcetines térmicos.
@@ -173,19 +173,19 @@ L: Necesito calcetines térmicos.
 C: Te los regalo por Navidad.
 
 ## scene how_many_corners | any
-L: Ximena, ¿cuántas curvas has visto en tu vida?
+L: Ava, ¿cuántas curvas has visto en tu vida?
 C: Millones.
 L: ¿Alguna favorita?
 C: Las que el coche sale por el otro lado.
 
 # ---- las bromas que vuelven
 ## scene cushion_again | any | after booth_cushion
-C: ¿Cojín nuevo, Tristán?
+C: ¿Cojín nuevo, David?
 L: Más gordo. Para más confianza.
 C: Un poco más y das con el techo.
 
 ## scene booth_list | any | after broadcast_secrets
-L: ¿Se está alargando mi lista de errores, Ximena?
+L: ¿Se está alargando mi lista de errores, Ava?
 C: He empezado una segunda página.
 L: ¿Hoy?
 C: Esta mañana.

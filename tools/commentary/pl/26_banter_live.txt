@@ -1,36 +1,36 @@
 # Dłuższe rozmowy obojga, jak w telewizji na żywo.
 
 ## scene the_perfect_car | any
-L: Gdybyś mogła zbudować idealne auto rajdowe, Zosiu, co by miało?
+L: Gdybyś mogła zbudować idealne auto rajdowe, Avo, co by miało?
 C: Napęd na cztery koła, lekkie nadwozie i bardzo mocną klatkę.
 L: Uchwyty na kubki?
-C: Bez uchwytów na kubki, Marku.
+C: Bez uchwytów na kubki, Davidzie.
 L: To nie jest idealne.
 
 ## scene the_helmet | any
-C: Marku, masz kask?
+C: Davidzie, masz kask?
 L: Mam kask rowerowy.
 C: To nie do końca to samo.
 L: Jest na nim naklejka. Rajdowa naklejka.
 C: To praktycznie kask rajdowy.
 
 ## scene left_or_right | any
-L: Zosiu, lewe zakręty czy prawe?
+L: Avo, lewe zakręty czy prawe?
 C: Prawe. Nie wiem dlaczego.
 L: Ja wolę te, które nie kończą się na drzewie.
 C: Takie są wszystkie, jeśli jedzie się dobrze.
 
 ## scene snow_love | any
-L: Odcinki na śniegu, Zosiu. Kochasz czy nienawidzisz?
+L: Odcinki na śniegu, Avo. Kochasz czy nienawidzisz?
 C: Kocham. Auto porusza się jak baletnica.
 L: Baletnica na oponach z kolcami.
 C: Bardzo szybka baletnica.
 
 ## scene night_stages | any
-L: Odcinki nocne, Zosiu. Straszne czy ekscytujące?
+L: Odcinki nocne, Avo. Straszne czy ekscytujące?
 C: Jedno i drugie. W światłach wygląda, jakby drzewa się ruszały.
 L: A ruszają się?
-C: Tylko w twojej wyobraźni, Marku.
+C: Tylko w twojej wyobraźni, Davidzie.
 
 ## scene longest_stage | any
 C: Najdłuższy odcinek, jaki widziałam, miał ponad trzydzieści kilometrów.
@@ -40,28 +40,28 @@ L: Głowa mnie boli od samego myślenia.
 C: A teraz wyobraź sobie czytanie do tego opisu.
 
 ## scene favourite_jump | any
-C: Masz ulubiony skok, Marku?
+C: Masz ulubiony skok, Davidzie?
 L: Taki, po którym ląduje się kołami w dół.
 C: To dobre kryterium.
 L: Jestem prostym człowiekiem.
 
 ## scene the_finish_feeling | any
-L: Jak to jest przejechać linię mety, Zosiu?
+L: Jak to jest przejechać linię mety, Avo?
 C: Przede wszystkim ulga. Potem chce się jechać jeszcze raz.
 L: Od razu?
 C: Po filiżance herbaty.
 
 ## scene the_watch | any
-L: Zosiu, dlaczego ludzie od rajdów tak kochają zegarki?
+L: Avo, dlaczego ludzie od rajdów tak kochają zegarki?
 C: Bo liczy się każda sekunda.
 L: Ja używam telefonu.
-C: Dlatego zawsze się spóźniasz, Marku.
+C: Dlatego zawsze się spóźniasz, Davidzie.
 
 ## scene car_wash_again | any
-L: Myją auta po odcinku, Zosiu?
+L: Myją auta po odcinku, Avo?
 C: Czasem. Zwykle tylko dokładają błota.
 L: Błoto to naturalny lakier auta rajdowego.
-C: Bardzo poetycko, Marku.
+C: Bardzo poetycko, Davidzie.
 
 ## scene sat_nav_story | any
 C: Moja nawigacja chciała mnie kiedyś poprowadzić odcinkiem rajdowym.
@@ -71,16 +71,16 @@ L: Zrobiłaś czas?
 C: Bardzo, bardzo wolny czas.
 
 ## scene booth_temperature | any
-L: Gorąco tu, Zosiu, czy to tylko emocje?
-C: To ty, Marku. Ciągle krzyczysz.
+L: Gorąco tu, Avo, czy to tylko emocje?
+C: To ty, Davidzie. Ciągle krzyczysz.
 L: Krzyk to rozgrzewka!
 C: Dla kogo?
 
 ## scene stage_names | any
-L: Zosiu, dlaczego odcinki mają takie piękne nazwy?
+L: Avo, dlaczego odcinki mają takie piękne nazwy?
 C: Większość nazywa się tak jak wioski.
 L: Chcę odcinek nazwany moim imieniem.
-C: Nawrót Marka.
+C: Nawrót Davida.
 L: Za wolny?
 C: Za głośny.
 
@@ -92,7 +92,7 @@ L: Chcę rajdowego psa.
 C: Nauczyłbyś go krzyczeć.
 
 ## scene engine_choice | any
-L: Turbo czy wolnossący, Zosiu?
+L: Turbo czy wolnossący, Avo?
 C: Wolnossący. Dźwięk jest taki czysty.
 L: Turbo! To świszczenie!
 C: Świszczenie też jest ładne, przyznaję.
@@ -106,46 +106,46 @@ L: Jak ja z obiadem.
 C: Dokładnie jak ty z obiadem.
 
 ## scene broadcast_secrets | any
-L: Zdradzić widzom sekret kabiny, Zosiu?
+L: Zdradzić widzom sekret kabiny, Avo?
 C: Który?
 L: Prowadzisz listę moich błędów.
 C: Bardzo długą listę.
 L: Nie musiałaś mówić tego na antenie!
 
 ## scene ten_years | any
-C: Gdzie widzisz siebie za dziesięć lat, Marku?
+C: Gdzie widzisz siebie za dziesięć lat, Davidzie?
 L: Właśnie tutaj, w tej kabinie.
 C: Ze mną?
 L: Oczywiście, że z tobą!
 C: To będę potrzebowała dużo więcej herbaty.
 
 ## scene favourite_era_car | any
-L: Zosiu, jedno auto, które zatrzymałabyś na zawsze?
+L: Avo, jedno auto, które zatrzymałabyś na zawsze?
 C: Małego klasyka. Coś lekkiego i uczciwego.
 L: Ja bym zatrzymał potwora. Coś przerażającego.
 C: Nigdy byś nim nie jeździł.
 L: Patrzyłbym na niego codziennie!
 
 ## scene practise_at_home | any
-L: Ćwiczysz w domu, Zosiu?
+L: Ćwiczysz w domu, Avo?
 C: Przejeżdżam odcinek na kanapie, z zamkniętymi oczami.
 L: Pomaga?
 C: Pomaga mi zasnąć.
 
 ## scene radio_days | any
-L: Słuchałaś jako dziecko rajdów w radiu, Zosiu?
+L: Słuchałaś jako dziecko rajdów w radiu, Avo?
 C: Oczywiście. Wyobrażając sobie auta.
 L: Lepiej czy gorzej niż telewizja?
 C: Inaczej. Wyobraźnia to bardzo szybkie auto.
 
 ## scene booth_cushion | any
-C: Marku, dlaczego siedzisz na poduszce?
+C: Davidzie, dlaczego siedzisz na poduszce?
 L: Żeby wyglądać wyżej na kamerze.
 C: Nikt nas nie filmuje.
-L: Chodzi o pewność siebie, Zosiu.
+L: Chodzi o pewność siebie, Avo.
 
 ## scene clever_codriver | any
-L: Co sprawia, że pilot jest świetny, Zosiu?
+L: Co sprawia, że pilot jest świetny, Avo?
 C: Spokojny głos i idealne wyczucie czasu.
 L: Jak prezenter radiowy!
 C: Prezenter radiowy, którym trzęsie się jak koktajlem.
@@ -153,19 +153,19 @@ C: Prezenter radiowy, którym trzęsie się jak koktajlem.
 ## scene numbers_game | any
 C: Wiedziałeś, że auto rajdowe może wyhamować od stu do zera w jakieś dwie sekundy?
 L: Mój żołądek nie może.
-C: Nie chodzi o twój żołądek, Marku.
+C: Nie chodzi o twój żołądek, Davidzie.
 L: Wszystko kręci się wokół mojego żołądka.
 
 ## scene sponsor_dreams | any
-L: Gdyby kabina miała sponsora, Zosiu, kto by to był?
+L: Gdyby kabina miała sponsora, Avo, kto by to był?
 C: Firma herbaciana.
 L: Firma kawowa.
 C: Będziemy musieli się podzielić.
 L: Firma od herbaty i kawy!
-C: To po prostu kawiarnia, Marku.
+C: To po prostu kawiarnia, Davidzie.
 
 ## scene winter_rally | any
-L: Lubisz zimowe rajdy, Zosiu?
+L: Lubisz zimowe rajdy, Avo?
 C: Uwielbiam śnieżne bandy. Jak tor bobslejowy z drzewami.
 L: A zimno?
 C: Od tego są skarpetki termiczne.
@@ -173,19 +173,19 @@ L: Potrzebuję skarpetek termicznych.
 C: Kupię ci na święta.
 
 ## scene how_many_corners | any
-L: Zosiu, ile zakrętów widziałaś w życiu?
+L: Avo, ile zakrętów widziałaś w życiu?
 C: Miliony.
 L: Masz ulubione?
 C: Te, z których auto wyjeżdża po drugiej stronie.
 
 # ---- powracające żarty
 ## scene cushion_again | any | after booth_cushion
-C: Nowa poduszka, Marku?
+C: Nowa poduszka, Davidzie?
 L: Grubsza. Dla większej pewności siebie.
 C: Jeszcze trochę i uderzysz w sufit.
 
 ## scene booth_list | any | after broadcast_secrets
-L: Moja lista błędów się wydłuża, Zosiu?
+L: Moja lista błędów się wydłuża, Avo?
 C: Zaczęłam drugą stronę.
 L: Dzisiaj?
 C: Dziś rano.

@@ -33,7 +33,7 @@ Andando com {GAP} de vantagem sobre o líder!
 Neste momento, {GAP} à frente do líder!
 
 ## colour_gap_leader | colour | normal
-{GAP} do líder, Macério.
+{GAP} do líder, David.
 {GAP} da ponta. Dá para buscar.
 {GAP} atrás. Vai precisar de uma segunda metade limpa.
 {GAP} do melhor tempo. Não acabou.
@@ -45,40 +45,40 @@ A diferença é de {GAP}.
 {GAP} de desvantagem. Acho que ainda tem velocidade aí.
 
 ## resume_lead | lead | normal
-Enfim, Thalita, onde a gente estava?
-Desculpa, Thalita, você estava dizendo?
-Beleza, voltando ao nosso papo. Vai, Thalita.
+Enfim, Ava, onde a gente estava?
+Desculpa, Ava, você estava dizendo?
+Beleza, voltando ao nosso papo. Vai, Ava.
 Então, onde eu estava?
 Enfim, como eu dizia.
 Onde a gente estava? Ah, sim.
-Desculpa, Thalita. Continua.
+Desculpa, Ava. Continua.
 Beleza, alarme falso. Onde a gente estava?
 Enfim, de volta ao que importa.
 Tá bom, desculpa, continua.
-Então, como eu dizia, Thalita.
-Voltando. Onde a gente estava, Thalita?
+Então, como eu dizia, Ava.
+Voltando. Onde a gente estava, Ava?
 Beleza, resolvido. Onde a gente estava?
-Enfim. Thalita, você estava me contando uma coisa.
+Enfim. Ava, você estava me contando uma coisa.
 Vamos retomar.
 Desculpa, onde eu queria chegar mesmo?
 
 ## resume_colour | colour | normal
 Enfim, como eu dizia.
 Então, onde eu estava? Ah, sim.
-Como eu dizia, Macério.
+Como eu dizia, David.
 Voltando ao nosso papinho.
 Onde a gente estava? Ah, é.
 Beleza. Voltando.
-Enfim, Macério, antes disso tudo.
+Enfim, David, antes disso tudo.
 Então, onde eu estava?
 Tá, como eu dizia.
 Beleza, antes de sermos interrompidos tão grosseiramente.
 Enfim, eu estava dizendo.
-Vamos voltar, Macério.
+Vamos voltar, David.
 Onde a gente parou? Ah, é verdade.
 Como eu ia dizer.
 Tá. Retomando de onde paramos.
-Beleza, onde a gente estava, Macério?
+Beleza, onde a gente estava, David?
 
 ## resume_reporter | reporter | normal
 Enfim, onde eu estava? Ah, sim!
@@ -113,13 +113,13 @@ Classe mundial, entre os dez primeiros do ranking!
 Um piloto top dez do mundo! Prestem atenção!
 
 ## colour_fact_rank | colour | normal
-Número {RANK} do mundo, Macério. Sabe o que está fazendo.
+Número {RANK} do mundo, David. Sabe o que está fazendo.
 Número {RANK} do ranking mundial. Muito respeitável.
 Número {RANK} do mundo. Vamos ver se pilota à altura.
-Número {RANK} do mundo, Macério. Tem muita especial boa por trás disso.
+Número {RANK} do mundo, David. Tem muita especial boa por trás disso.
 Número {RANK} do mundo. Espero uma especial limpa.
 Número {RANK} no ranking, e subindo, aposto.
-Número {RANK} do mundo, Macério. Interessante de acompanhar.
+Número {RANK} do mundo, David. Interessante de acompanhar.
 Posição {RANK} no mundo. Sólido.
 
 ## fact_country | lead | normal
@@ -135,11 +135,11 @@ Representando {COUNTRY}, e parece rápido.
 Um aplauso enorme! {COUNTRY} está na torcida!
 
 ## colour_fact_country | colour | normal
-Representando {COUNTRY}, Macério.
+Representando {COUNTRY}, David.
 Um piloto representando {COUNTRY}. Que lindo.
 Representando {COUNTRY}. Deve ter fãs assistindo em casa.
 Tem pilotos rápidos no ranking representando {COUNTRY}.
-Bandeira no alto, representando {COUNTRY}, Macério.
+Bandeira no alto, representando {COUNTRY}, David.
 Alguém está torcendo agora mesmo, e é {COUNTRY}.
 
 ## fact_rating | lead | normal
@@ -159,12 +159,12 @@ Um veterano de {RACES} corridas.
 {RACES} corridas nas costas.
 
 ## colour_fact_races | colour | normal
-{RACES} corridas, Macério. Isso é experiência.
+{RACES} corridas, David. Isso é experiência.
 Já disputou {RACES} corridas. Conhece bem essas dailies.
 {RACES} corridas no currículo. Dá para ver nas trajetórias.
 {RACES} corridas. São muitas especiais aprendidas.
 Com {RACES} corridas nas costas, nada deveria surpreender.
-{RACES} corridas, Macério. Figurinha carimbada.
+{RACES} corridas, David. Figurinha carimbada.
 
 ## battle_ahead | lead | high
 {GAP} de vantagem sobre outro carro na especial agora!
@@ -191,7 +191,7 @@ Um rival lá fora tem {GAP} de vantagem!
 {GAP} atrás nesse duelo!
 
 ## colour_battle | colour | normal
-Dois ao mesmo tempo na especial, Macério. É disso que eu gosto.
+Dois ao mesmo tempo na especial, David. É disso que eu gosto.
 Uma briga contra o relógio. Nenhum dos dois sabe o quanto o outro está perto.
 Eles não se veem, mas o relógio vê os dois.
 É um duelo sem uma única ultrapassagem.
@@ -199,7 +199,7 @@ Adoro isso. Duas especiais, uma briga, e ninguém no mesmo pedaço de estrada.
 Quem tiver mais coragem no último setor leva essa.
 Imagina se eles soubessem. Os dois achariam mais um décimo.
 Isso vai ser decidido no último quilômetro.
-Uma briga de verdade contra o cronômetro, Macério.
+Uma briga de verdade contra o cronômetro, David.
 Dois pilotos, a mesma especial, a uma batida de coração.
 
 ## radio_intro | reporter | high
@@ -211,7 +211,7 @@ Direto do cockpit! Aqui está a mensagem!
 Mandaram uma mensagem de voz para a gente! Escutem, pessoal!
 Rádio da equipe, ao vivo da especial! Lá vai!
 Foi isso que disseram no rádio!
-Escuta essa, Macério! A mensagem de rádio!
+Escuta essa, David! A mensagem de rádio!
 Vamos soltar a mensagem! Rádio da equipe!
 Adoro essa parte! Aqui está o rádio da equipe!
 Gravaram algo para a gente! Aqui está!
@@ -245,24 +245,24 @@ Que lindo de ouvir. De verdade.
 Obrigada! Ótima mensagem.
 Adoro ouvir com as palavras deles.
 Dá para ver que curtiram.
-É isso que torna o programa especial, Macério.
+É isso que torna o programa especial, David.
 Sincero e direto do carro. Adoro.
 Obrigada por tirar um tempo para mandar.
 A melhor parte do programa: a voz dos pilotos.
 
 ## welcome_ranked | lead | high
-Bem-vindos ao ACR Daily TV, e é hora do ranked! Eu sou o Macério, a Thalita está aqui, e a sessão começou!
+Bem-vindos ao ACR Daily TV, e é hora do ranked! Eu sou o David, a Ava está aqui, e a sessão começou!
 Olá e bem-vindos a uma sessão ranked no ACR Daily TV! Pontos de rating em jogo, pessoal!
 Bem-vindos, todo mundo! É ranked, um carro de cada vez, cada especial conta!
-É uma sessão ranked, e estamos ao vivo! Eu sou o Macério, com a Thalita, vamos ver quem sobe no ranking!
+É uma sessão ranked, e estamos ao vivo! Eu sou o David, com a Ava, vamos ver quem sobe no ranking!
 Bem-vindos ao ranked no ACR Daily TV! A fila está pronta, as especiais também!
 Olá, fãs de rali! Tem uma sessão ranked rolando, e vamos acompanhar cada carro!
 Bem-vindos! É ranked, é ao vivo, e o ranking mundial vai mexer!
-Que bom ter vocês com a gente numa sessão ranked! Macério e Thalita, aqui em cada especial!
+Que bom ter vocês com a gente numa sessão ranked! David e Ava, aqui em cada especial!
 Bem-vindos ao show do ranked! Um piloto de cada vez na especial, sem onde se esconder!
 Olá e bem-vindos! Hora da sessão ranked, e o rating de alguém vai subir hoje!
 É ranked no ACR Daily TV! Fiquem à vontade, a sessão ainda tem algumas especiais!
-Bem-vindos, todo mundo, a uma sessão ranked! Eu sou o Macério, essa é a Thalita, vamos lá!
+Bem-vindos, todo mundo, a uma sessão ranked! Eu sou o David, essa é a Ava, vamos lá!
 O ranked está no ar! Bem-vindos ao ACR Daily TV, onde cada segundo vale pontos de rating!
 Bem-vindos à sessão! Um rali ranked completo, e estamos com vocês até o fim!
 Olá, pessoal! Hora do ranked, e os pilotos fazem fila um por um!
@@ -271,35 +271,35 @@ Bem-vindos ao ACR Daily TV! É uma sessão ranked, e tem muita coisa em jogo!
 ## welcome_special | lead | high
 Bem-vindos a um evento especial no ACR Daily TV! Esse aqui é um pouco diferente, pessoal!
 Olá e bem-vindos! Hoje tem evento especial, e a gente não perderia por nada!
-Bem-vindos, todo mundo, a um evento muito especial! Eu sou o Macério, a Thalita está aqui, vamos lá!
+Bem-vindos, todo mundo, a um evento muito especial! Eu sou o David, a Ava está aqui, vamos lá!
 É um evento especial no ACR Daily TV! Algo diferente, algo divertido!
 Bem-vindos ao evento especial! Fiquem à vontade, vai ser bom!
 Olá, fãs de rali! Um evento especial, ao vivo, e acompanhamos cada carro!
 Bem-vindos! Hora do evento especial, e as especiais nos esperam!
-Bem-vindos à cobertura do evento especial do ACR Daily TV! Macério e Thalita, até o fim!
+Bem-vindos à cobertura do evento especial do ACR Daily TV! David e Ava, até o fim!
 É um evento especial, pessoal! Vamos ver quem faz desse o seu dia!
 Olá e bem-vindos a um evento especial! Um dos destaques do calendário!
 
 ## intro_ranked | colour | normal
-Obrigada, Macério. As sessões ranked são as minhas favoritas. Pressão de verdade, pontos de verdade.
+Obrigada, David. As sessões ranked são as minhas favoritas. Pressão de verdade, pontos de verdade.
 Que bom estar aqui. No ranked, vence a regularidade em cada especial.
-Obrigada, Macério. Um carro de cada vez, então vamos ver cada especial inteira.
+Obrigada, David. Um carro de cada vez, então vamos ver cada especial inteira.
 Olá, pessoal. É no ranked que o ranking mundial mexe de verdade.
-Obrigada, Macério. Uma sessão limpa vale mais que uma especial heroica, sempre.
+Obrigada, David. Uma sessão limpa vale mais que uma especial heroica, sempre.
 Que bom estar aqui. Olhei a lista de inscritos, e o nível está alto.
 Obrigada. Numa sessão ranked cada especial conta. Nada de especial jogada fora.
-Feliz de estar aqui, Macério. Vamos ver quem aguenta melhor a pressão.
-Obrigada, Macério. A fila deixa tudo justo. Cada um tem a especial só para si.
+Feliz de estar aqui, David. Vamos ver quem aguenta melhor a pressão.
+Obrigada, David. A fila deixa tudo justo. Cada um tem a especial só para si.
 Olá, pessoal. É aqui que se fazem as reputações.
 
 ## intro_special | colour | normal
-Obrigada, Macério. Eventos especiais sempre tiram o melhor das pessoas.
+Obrigada, David. Eventos especiais sempre tiram o melhor das pessoas.
 Que bom estar aqui. Um evento especial é a chance de um outro tipo de herói.
-Obrigada, Macério. Adoro esses. Tudo pode acontecer.
+Obrigada, David. Adoro esses. Tudo pode acontecer.
 Olá, pessoal. Um evento especial merece uma pilotagem especial.
 Obrigada. Estava esperando por esse a semana toda.
-Feliz de estar aqui, Macério. Vamos curtir.
-Obrigada, Macério. Os eventos especiais têm um clima próprio.
+Feliz de estar aqui, David. Vamos curtir.
+Obrigada, David. Os eventos especiais têm um clima próprio.
 Olá, pessoal. Isso vai ser divertido de assistir.
 
 ## studio_entry | lead | normal
@@ -317,13 +317,13 @@ Vamos conhecer os pilotos dessa sessão.
 Esse é o grid, e é forte.
 
 ## colour_entry | colour | normal
-{COUNT} pilotos nessa sessão, Macério.
+{COUNT} pilotos nessa sessão, David.
 {COUNT} na lista de inscritos. Um bom grid.
 São {COUNT} pilotos participando. Todos querem esses pontos.
-O topo dessa lista é muito forte, Macério.
+O topo dessa lista é muito forte, David.
 Os favoritos no papel estão em cima, mas o ranked nunca é tão simples.
 Eu ficaria de olho nos pilotos do meio da lista. Eles costumam surpreender.
-Tem nomes muito experientes aí, Macério.
+Tem nomes muito experientes aí, David.
 Alguns estreantes nessa sessão também. Que bom.
 No papel está apertado lá em cima. Na especial, a gente vê.
 Um grid bem equilibrado. Pode ser decidido nos décimos.
@@ -343,7 +343,7 @@ A sessão até agora. Vamos dar uma olhada.
 É assim que todo mundo está na geral.
 
 ## colour_session | colour | normal
-Está apertado na ponta da sessão, Macério.
+Está apertado na ponta da sessão, David.
 A regularidade está compensando nessa classificação.
 Uma única especial limpa pode mudar tudo nessa tabela.
 O líder tem margem, mas ainda tem especiais pela frente.
@@ -352,7 +352,7 @@ Alguns pilotos ainda não terminaram as suas especiais. Isso vai mudar.
 Já tem diferenças grandes. As especiais estão cobrando.
 Acho que a próxima especial vai decidir muita coisa.
 Os de cima ainda não cometeram nenhum erro.
-Numa sessão inteira cada segundo conta, Macério.
+Numa sessão inteira cada segundo conta, David.
 
 ## ranked_stage | lead | high
 E vamos para a especial número {STAGE} da sessão!
@@ -377,7 +377,7 @@ Hora da última especial! Quem vai fechar?
 A última especial da sessão, e está tudo aberto!
 
 ## colour_ranked_stage | colour | normal
-Outra especial, outro desafio, Macério.
+Outra especial, outro desafio, David.
 Essa especial favorece os corajosos, acho.
 Os tempos aqui podem ser bem diferentes.
 Ninguém fez essa ainda hoje. Uma estrada nova.
@@ -401,7 +401,7 @@ Todo mundo terminou! A sessão acabou, e o ranking vai mexer!
 A sessão terminou! Que dia de rali!
 
 ## colour_ranked_over | colour | normal
-Que sessão, Macério. A regularidade na ponta foi impressionante.
+Que sessão, David. A regularidade na ponta foi impressionante.
 Um grande evento. Cada especial teve a sua história.
 Foi pesado para todo mundo. Parabéns a todos.
 O ranking mundial vai ficar um pouco diferente depois dessa.
@@ -410,7 +410,7 @@ Momentos brilhantes, momentos doloridos. Isso é o ranked.
 Adorei. Pressão de verdade, do primeiro carro ao último.
 Um resultado merecido. O mais rápido em todas as especiais.
 Todo piloto que terminou pode se orgulhar.
-É por isso que as sessões ranked são tão especiais, Macério.
+É por isso que as sessões ranked são tão especiais, David.
 
 ## ranked_winner | lead | high
 E o vencedor da sessão está no topo da classificação! Parabéns!
@@ -425,7 +425,7 @@ Obrigado a todos por acompanharem essa sessão com a gente.
 Isso é tudo nessa sessão. Obrigado por assistirem, pessoal.
 Obrigado a cada piloto que participou. Até a próxima sessão.
 Obrigado por assistirem. A próxima sessão ranked está chegando.
-Essa foi a sessão. Macério e Thalita agradecem pela audiência.
+Essa foi a sessão. David e Ava agradecem pela audiência.
 Valeu, pessoal. Que sessão.
 Até a próxima, fãs de rali. Obrigado por assistirem.
 É tudo da nossa parte nessa sessão. Se cuidem.

@@ -21,14 +21,14 @@ Tempo ufficiale: {TIME}!
 {TIME} su una prova così. Rispetto!
 
 ## colour_finish_time | colour | normal
-{TIME}. È una prova solida, Alessio.
+{TIME}. È una prova solida, David.
 {TIME}. Non perfetto, ma molto rispettabile.
 Guarderanno quel {TIME} e penseranno che c'era di più.
 {TIME} su questa prova. Avrei firmato subito.
 {TIME}. Pulito, anche se non spettacolare.
 {TIME}. È il premio per essere rimasti in strada.
 {TIME}. Ci sono un paio di decimi lì dentro che vorranno indietro.
-{TIME}, Alessio. Saranno contenti di gran parte.
+{TIME}, David. Saranno contenti di gran parte.
 {TIME}. Un tempo con tanto coraggio dentro.
 Allora, {TIME}. Vediamo chi riesce a batterlo.
 {TIME}. Ecco com'è una prova pulita.
@@ -62,7 +62,7 @@ Sono {GAP} da recuperare.
 {GAP} di ritardo. Forza, spingete!
 
 ## colour_split_up | colour | high
-{GAP} di vantaggio, Alessio. È un ritmo serissimo.
+{GAP} di vantaggio, David. È un ritmo serissimo.
 {GAP} davanti. Portano tantissima velocità.
 {GAP} trovati. Da dove arrivano?
 {GAP} di vantaggio. Se tengono, è un nuovo riferimento.
@@ -74,14 +74,14 @@ Sono {GAP} da recuperare.
 {GAP} di vantaggio. Non portiamo sfortuna.
 
 ## colour_split_down | colour | normal
-{GAP} di ritardo, Alessio. Non è la fine del mondo.
+{GAP} di ritardo, David. Non è la fine del mondo.
 {GAP} dietro. Stanno andando cauti, credo.
 {GAP}. Un piccolo errore, forse.
 {GAP} di ritardo. La seconda metà gli si addice di più.
 {GAP}. Troppo prudenti nella prima parte.
 {GAP} di ritardo. Non è un dramma su una prova così lunga.
 {GAP} persi. Credo che abbiano rallentato troppo in un paio di curve.
-{GAP}, Alessio. Servirà un finale perfetto.
+{GAP}, David. Servirà un finale perfetto.
 {GAP} di ritardo. Ancora in gara.
 {GAP}. Tanto da trovare in pochi chilometri.
 
@@ -98,12 +98,12 @@ La prova più veloce della giornata: {TIME}.
 {TIME} è il numero che tutti guardano.
 
 ## colour_leader_time | colour | normal
-{TIME} in testa, Alessio. È una prova velocissima.
+{TIME} in testa, David. È una prova velocissima.
 Il miglior tempo è {TIME}. Non sono sicura che cadrà oggi.
 {TIME}. Un tempo senza nessun errore.
 {TIME} è l'obiettivo. Servirà coraggio per batterlo.
 {TIME}. Guardo i settori: è pulito ovunque.
-{TIME}, Alessio. Sarà difficile da avvicinare.
+{TIME}, David. Sarà difficile da avvicinare.
 {TIME} in testa. Forse c'è un decimo lì dentro. Forse.
 {TIME}. È il riferimento per tutti gli altri oggi.
 
@@ -111,7 +111,7 @@ Il miglior tempo è {TIME}. Non sono sicura che cadrà oggi.
 Sono {CLOCK} qui in cabina, e siamo ancora qui!
 {CLOCK} al mio orologio, e c'è ancora tanto rally!
 Per chi si collega ora, sono {CLOCK} e siamo in diretta su ACR Daily!
-Sono {CLOCK}. Quarto caffè, Isabella?
+Sono {CLOCK}. Quarto caffè, Ava?
 {CLOCK} qui, e la prova è ancora aperta!
 Sono {CLOCK}. Il tempo vola quando si guarda il rally!
 Sono {CLOCK}, e l'azione continua!
@@ -120,7 +120,7 @@ Sono {CLOCK}, a tutti. Grazie per la compagnia!
 Guardo l'ora: {CLOCK}. Perfetto per un po' di rally!
 
 ## colour_clock_now | colour | normal
-Sono {CLOCK}, Alessio. Siamo qui da un bel po'.
+Sono {CLOCK}, David. Siamo qui da un bel po'.
 Già {CLOCK}. Dov'è finito il tempo?
 Sono {CLOCK}. Avrei dovuto portare un panino.
 {CLOCK} al mio orologio. C'è ancora tempo per le daily di oggi.
@@ -130,36 +130,36 @@ Per chi è a casa, sono {CLOCK}. C'è ancora tempo per una vostra prova.
 Sono {CLOCK}, e la classifica si muove ancora.
 
 ## scene the_target | studio
-L: Isabella, qual è il tempo da battere oggi?
-C: {TIME}, Alessio.
+L: Ava, qual è il tempo da battere oggi?
+C: {TIME}, David.
 L: Si può battere?
 C: Tutto si può battere. Quello serve solo una prova perfetta.
 
 ## scene what_time_is_it | any
-C: Alessio, che ore sono?
+C: David, che ore sono?
 L: Sono {CLOCK}.
 C: Allora ti guardo bere caffè da troppo tempo.
 L: E non ho intenzione di smettere!
 
 ## scene gap_talk | car
-L: Quant'era il distacco all'ultimo intertempo, Isabella?
+L: Quant'era il distacco all'ultimo intertempo, Ava?
 C: {GAP}.
 L: Possono ribaltarla?
 C: Su questa prova? Si sono viste cose più strane.
 
 ## scene milliseconds | studio
-L: Isabella, un millesimo di secondo cos'è in un rally?
+L: Ava, un millesimo di secondo cos'è in un rally?
 C: Circa tre centimetri a piena velocità.
 L: Tre centimetri!
 C: Esatto. Il miglior tempo è {TIME}. Ogni centimetro conta.
 
 ## scene late_shift | studio
-L: Sono {CLOCK}, Isabella. Chi guida ancora a quest'ora?
-C: La gente del rally, Alessio. Non dorme mai.
+L: Sono {CLOCK}, Ava. Chi guida ancora a quest'ora?
+C: La gente del rally, David. Non dorme mai.
 L: Nemmeno noi, a quanto pare.
 
 ## scene tenths | car
-C: La gente non si rende conto di quanto siano piccoli i margini, Alessio.
+C: La gente non si rende conto di quanto siano piccoli i margini, David.
 L: Decimi di secondo!
 C: L'ultimo distacco era {GAP}. Un paio di curve, niente di più.
 L: Un paio di curve e tanto coraggio.
@@ -263,18 +263,18 @@ Guardate l'uscita di questa curva. È lì che arriva il tempo.
 
 # ---- l'inviata a bordo prova; il sondaggio dei piloti
 ## reporter_call | lead | high
-Andiamo a bordo prova, dove la nostra inviata ha delle notizie!
-Colleghiamoci con la nostra inviata sulla prova!
-La nostra inviata ha parlato con i piloti. Sentiamo!
+Andiamo a bordo prova, dove il nostro inviato ha delle notizie!
+Colleghiamoci con il nostro inviato sulla prova!
+Il nostro inviato ha parlato con i piloti. Sentiamo!
 Linea alla prova! Cosa hai per noi?
 In diretta da bordo strada!
-La nostra inviata è pronta sulla prova. A te!
+Il nostro inviato è pronto sulla prova. A te!
 Sentiamo cosa succede sulla prova!
-La nostra inviata ha intercettato uno dei piloti. A te!
+Il nostro inviato ha intercettato uno dei piloti. A te!
 Notizie dalla prova! Andiamo subito!
-Andiamo a bordo strada, dove la nostra inviata è tra il pubblico!
+Andiamo a bordo strada, dove il nostro inviato è tra il pubblico!
 Sentiamo cosa dicono i piloti! Linea alla prova!
-La nostra inviata è stata impegnatissima. Andiamo sulla prova!
+Il nostro inviato è stato impegnatissimo. Andiamo sulla prova!
 
 ## reporter_thanks | lead | normal
 Grazie! Grande, dalla prova!
@@ -299,7 +299,7 @@ Abbiamo chiesto, hanno risposto! Eccolo!
 È l'ora del sondaggio dei piloti!
 
 ## poll_talk | colour | normal
-Interessante. Non me lo aspettavo, Alessio.
+Interessante. Non me lo aspettavo, David.
 È più o meno quello che pensavo.
 Risposte sincere. Mi piace.
 C'è un favorito chiaro, no?

@@ -20,14 +20,14 @@
 ¡{TIME} en un tramo así! ¡Respeto!
 
 ## colour_finish_time | colour | normal
-{TIME}. Es un esfuerzo sólido, Tristán.
+{TIME}. Es un esfuerzo sólido, David.
 {TIME}. No es perfecto, pero es muy respetable.
 Mirarán ese {TIME} y pensarán que había más.
 {TIME} en este tramo. Yo lo habría firmado.
 {TIME}. Limpio, aunque no espectacular.
 {TIME}. Es el premio por seguir en la carretera.
 {TIME}. Ahí dentro hay unas décimas que querrán recuperar.
-{TIME}, Tristán. Estarán contentos con casi todo.
+{TIME}, David. Estarán contentos con casi todo.
 {TIME}. Un tiempo con mucho compromiso.
 Bueno, {TIME}. A ver quién lo bate.
 {TIME}. Así es una pasada limpia.
@@ -61,7 +61,7 @@ Son {GAP} que recuperar.
 {GAP} perdidos. ¡Vamos, a empujar!
 
 ## colour_split_up | colour | high
-{GAP} de ventaja, Tristán. Es un ritmo muy serio.
+{GAP} de ventaja, David. Es un ritmo muy serio.
 {GAP} por delante. Llevan muchísima velocidad.
 {GAP} encontrados. ¿De dónde salen?
 {GAP} de ventaja. Si lo mantienen, es una nueva referencia.
@@ -73,14 +73,14 @@ Son {GAP} que recuperar.
 {GAP} de ventaja. No lo gafemos.
 
 ## colour_split_down | colour | normal
-{GAP} perdidos, Tristán. No es el fin del mundo.
+{GAP} perdidos, David. No es el fin del mundo.
 {GAP} por detrás. Van con cuidado, creo.
 {GAP}. Un pequeño error, quizás.
 {GAP} de retraso. La segunda mitad les va mejor.
 {GAP}. Demasiado prudentes en la primera parte.
 {GAP} perdidos. No es un drama en un tramo tan largo.
 {GAP} perdidos. Creo que frenaron de más en un par de curvas.
-{GAP}, Tristán. Necesitan un final perfecto.
+{GAP}, David. Necesitan un final perfecto.
 {GAP} de retraso. Siguen en la pelea.
 {GAP}. Mucho que encontrar en pocos kilómetros.
 
@@ -97,12 +97,12 @@ La pasada más rápida del día: {TIME}.
 {TIME} es la cifra que todos miran.
 
 ## colour_leader_time | colour | normal
-{TIME} en cabeza, Tristán. Es una pasada muy rápida.
+{TIME} en cabeza, David. Es una pasada muy rápida.
 El mejor tiempo es {TIME}. No estoy segura de que caiga hoy.
 {TIME}. Un tiempo sin ni un solo error.
 {TIME} es el objetivo. Hará falta una pasada valiente para batirlo.
 {TIME}. Miro los sectores: limpio en todas partes.
-{TIME}, Tristán. Va a ser difícil acercarse.
+{TIME}, David. Va a ser difícil acercarse.
 {TIME} en cabeza. Quizás haya una décima ahí dentro. Quizás.
 {TIME}. La referencia para todos los demás hoy.
 
@@ -110,7 +110,7 @@ El mejor tiempo es {TIME}. No estoy segura de que caiga hoy.
 ¡Aquí en la cabina son {CLOCK}, y seguimos!
 ¡{CLOCK} en mi reloj, y queda mucho rally!
 ¡Para los que se acaban de unir: son {CLOCK} y estamos en directo en ACR Daily!
-Son {CLOCK}. ¿Cuarto café, Ximena?
+Son {CLOCK}. ¿Cuarto café, Ava?
 ¡{CLOCK} aquí, y el tramo sigue abierto!
 ¡Son {CLOCK}! ¡El tiempo vuela viendo rally!
 ¡Son {CLOCK}, y la acción sigue!
@@ -119,7 +119,7 @@ Son {CLOCK}. ¿Cuarto café, Ximena?
 Miro el reloj: {CLOCK}. ¡Perfecto para un poco de rally!
 
 ## colour_clock_now | colour | normal
-Son {CLOCK}, Tristán. Llevamos un buen rato aquí.
+Son {CLOCK}, David. Llevamos un buen rato aquí.
 Ya son {CLOCK}. ¿Dónde se ha ido el tiempo?
 Son {CLOCK}. Debería haber traído un bocadillo.
 {CLOCK} en mi reloj. Aún hay tiempo para las dailies de hoy.
@@ -129,36 +129,36 @@ Para los que están en casa, son {CLOCK}. Aún hay tiempo para su propia pasada.
 Son {CLOCK}, y la tabla sigue moviéndose.
 
 ## scene the_target | studio
-L: Ximena, ¿cuál es el tiempo a batir hoy?
-C: {TIME}, Tristán.
+L: Ava, ¿cuál es el tiempo a batir hoy?
+C: {TIME}, David.
 L: ¿Se puede batir?
 C: Todo se puede batir. Ese solo necesita una pasada perfecta.
 
 ## scene what_time_is_it | any
-C: Tristán, ¿qué hora es?
+C: David, ¿qué hora es?
 L: Son {CLOCK}.
 C: Entonces llevo demasiado tiempo viéndote beber café.
 L: ¡Y no pienso parar!
 
 ## scene gap_talk | car
-L: ¿Cuánto era la diferencia en el último parcial, Ximena?
+L: ¿Cuánto era la diferencia en el último parcial, Ava?
 C: {GAP}.
 L: ¿Pueden darle la vuelta?
 C: ¿En este tramo? Se han visto cosas más raras.
 
 ## scene milliseconds | studio
-L: Ximena, ¿cuánto es una milésima de segundo en un tramo?
+L: Ava, ¿cuánto es una milésima de segundo en un tramo?
 C: Unos tres centímetros a toda velocidad.
 L: ¡Tres centímetros!
 C: Exacto. El mejor tiempo es {TIME}. Cada centímetro cuenta.
 
 ## scene late_shift | studio
-L: Son {CLOCK}, Ximena. ¿Quién conduce todavía a estas horas?
-C: La gente del rally, Tristán. No duermen nunca.
+L: Son {CLOCK}, Ava. ¿Quién conduce todavía a estas horas?
+C: La gente del rally, David. No duermen nunca.
 L: Nosotros tampoco, por lo visto.
 
 ## scene tenths | car
-C: La gente no se da cuenta de lo pequeños que son los márgenes, Tristán.
+C: La gente no se da cuenta de lo pequeños que son los márgenes, David.
 L: ¡Décimas de segundo!
 C: La última diferencia era {GAP}. Un par de curvas, nada más.
 L: Un par de curvas y mucho valor.
@@ -258,16 +258,16 @@ Miren la salida de esta curva. Ahí está el tiempo.
 
 # ---- la reportera a pie de tramo; la encuesta de los pilotos
 ## reporter_call | lead | high
-¡Vamos a pie de tramo, donde nuestra reportera tiene noticias!
-¡Conectamos con nuestra reportera en el tramo!
-Nuestra reportera ha hablado con los pilotos. ¡Escuchemos!
+¡Vamos a pie de tramo, donde nuestro reportero tiene noticias!
+¡Conectamos con nuestro reportero en el tramo!
+Nuestro reportero ha hablado con los pilotos. ¡Escuchemos!
 ¡Adelante, tramo! ¿Qué tienes para nosotros?
 ¡En directo desde la cuneta!
-Nuestra reportera está lista en el tramo. ¡Adelante!
+Nuestro reportero está listo en el tramo. ¡Adelante!
 ¡Escuchemos qué pasa en el tramo!
-Nuestra reportera ha pillado a uno de los pilotos. ¡Adelante!
+Nuestro reportero ha pillado a uno de los pilotos. ¡Adelante!
 ¡Noticias desde el tramo! ¡Vamos ahora mismo!
-¡Vamos a la cuneta, donde nuestra reportera está con el público!
+¡Vamos a la cuneta, donde nuestro reportero está con el público!
 ¡A ver qué dicen los pilotos! ¡Adelante, tramo!
 
 ## reporter_thanks | lead | normal
@@ -293,7 +293,7 @@ Hicimos una pregunta a los pilotos tras su pasada. ¡Estas son las respuestas!
 ¡Hora de la encuesta de los pilotos!
 
 ## poll_talk | colour | normal
-Interesante. No me lo esperaba, Tristán.
+Interesante. No me lo esperaba, David.
 Más o menos lo que pensaba.
 Respuestas sinceras. Me gusta.
 Hay un favorito claro, ¿no?

@@ -1,44 +1,44 @@
 # Még több beszélgetés: hosszabb csevegések a fülkéből, helyszínek, időjárás, autók, visszatérő poénok.
 
 ## scene first_rally | any
-L: Noémi, emlékszel az első ralira, amit láttál?
+L: Ava, emlékszel az első ralira, amit láttál?
 C: Esőben, egy domboldalon, egy sajtos szendviccsel.
 L: Ez nyomorúságosan hangzik.
 C: Életem legszebb napja volt.
 L: A szendvics vagy a rali?
-C: Mindkettő, Tamás. Mindkettő.
+C: Mindkettő, David. Mindkettő.
 
 ## scene dream_stage | any
-C: Tamás, ha bármelyik gyorsaságit vezethetnéd a világon?
+C: David, ha bármelyik gyorsaságit vezethetnéd a világon?
 L: Valamit ugratókkal. Sok ugratóval.
 C: Akkor Finnország.
 L: Finnország! És utána szauna.
 C: Ezen már gondolkodtál.
-L: Minden nap, Noémi.
+L: Minden nap, Ava.
 
 ## scene co_driver_test | any
-C: Tamás, te lehetnél navigátor?
+C: David, te lehetnél navigátor?
 L: Tudok olvasni!
 C: Százötvennel, egy erdőben, fejjel lefelé?
 L: Lassan tudok olvasni.
 C: Akkor ez nem.
 
 ## scene booth_snacks | any
-L: Mi a legjobb fülkebeli nasi, Noémi?
+L: Mi a legjobb fülkebeli nasi, Ava?
 C: A pogácsa. Nem morzsál az itinerre.
 L: Én chipses vagyok.
 C: Tudom. Hallom.
 L: A ropogás a hangulat része!
 
 ## scene weather_forecast | any
-C: Megnézted ma az időjárás-jelentést, Tamás?
+C: Megnézted ma az időjárás-jelentést, David?
 L: Kinéztem az ablakon.
 C: Az nem előrejelzés.
 L: Nagyon helyi előrejelzés.
-C: Az egy ablak, Tamás.
+C: Az egy ablak, David.
 
 ## scene rally_school | any
-L: Noémi, voltál már raliiskolában?
+L: Ava, voltál már raliiskolában?
 C: Egyszer. Az első kanyarban megpördültem.
 L: És aztán?
 C: Aztán a másodikban is.
@@ -46,20 +46,20 @@ L: Legalább következetes!
 C: Ezt mondta az oktató is.
 
 ## scene fan_mail | any
-L: Üzenetet kaptunk egy nézőtől, Noémi.
+L: Üzenetet kaptunk egy nézőtől, Ava.
 C: Ó, de kedves. Mit ír?
-L: Több Noémit, kevesebb Tamást.
+L: Több Avát, kevesebb Davidot.
 C: Tetszik ez a néző.
 L: Szerintem az anyukám volt.
 
 ## scene morning_routine | any
-L: Mi a reggeli rutinod adás előtt, Noémi?
+L: Mi a reggeli rutinod adás előtt, Ava?
 C: Tea, jegyzetek, még több tea.
 L: Az enyém kávé, kávé és kávé.
 C: Ez sok mindent megmagyaráz.
 
 ## scene which_era | any
-C: Ha visszamehetnél a rali bármelyik korszakába, Tamás?
+C: Ha visszamehetnél a rali bármelyik korszakába, David?
 L: A B csoport. Habozás nélkül.
 C: A szörnyek.
 L: A hang! A lángok! Az őrület!
@@ -67,21 +67,21 @@ C: Halálra rémültél volna.
 L: Rémült és boldog lettem volna.
 
 ## scene gravel_or_tarmac | any
-C: Murva vagy aszfalt, Tamás?
+C: Murva vagy aszfalt, David?
 L: Murva! A sok csúszkálás!
 C: Nekem aszfalt. Precíz. Tiszta.
 L: Te olyan józan vagy.
 C: Valakinek annak kell lennie.
 
 ## scene the_sound | any
-C: Mi a kedvenc rali hangod, Tamás?
+C: Mi a kedvenc rali hangod, David?
 L: Az anti-lag. Az a bumm-bumm-bumm.
 C: Nekem a kövek az autó alján.
 L: Az a pénz hangja, ahogy elfogy!
 C: Az egy igazi gyorsasági hangja.
 
 ## scene car_names | any
-L: Noémi, ha elneveznéd a raliautódat?
+L: Ava, ha elneveznéd a raliautódat?
 C: Ropi.
 L: Ropi?
 C: Mert nyomás alatt eltörik.
@@ -89,44 +89,44 @@ L: Nem túl magabiztos név!
 C: De őszinte.
 
 ## scene best_advice | any
-C: A legjobb tanács, amit kaptam, Tamás? Lassan be, gyorsan ki.
+C: A legjobb tanács, amit kaptam, David? Lassan be, gyorsan ki.
 L: Ez a kanyarokra vonatkozik?
 C: Mindenre.
 L: Még az ebédre is?
 C: Főleg az ebédre.
 
 ## scene crowd_love | any
-C: Imádom a rali közönségét, Tamás.
+C: Imádom a rali közönségét, David.
 L: A legjobbak!
 C: Órákig állnak az esőben néhány másodpercnyi autóért.
 L: És holnap újra csinálnák!
 C: Ez a szerelem.
 
 ## scene learn_from_crash | any
-C: Tamás, mi a tanulság egy kicsúszásból?
+C: David, mi a tanulság egy kicsúszásból?
 L: Hogy ne csússz ki?
 C: Hogy őszinte legyél, miért történt.
 L: Általában a fa a hibás.
 C: Sosem a fa a hibás.
 
 ## scene the_best_drivers | any
-C: A legjobb versenyzőkben van egy közös, Tamás.
+C: A legjobb versenyzőkben van egy közös, David.
 L: A tehetség?
 C: A türelem. Kivárják a pillanatot a támadásra.
 L: Én nem vagyok túl türelmes.
 C: Feltűnt.
 
 ## scene cold_feet | any
-L: Fagynak a lábaim, Noémi.
-C: Sportcipőben vagy decemberben, Tamás.
+L: Fagynak a lábaim, Ava.
+C: Sportcipőben vagy decemberben, David.
 L: Ez a szerencsecipőm.
 C: Szerencsés és hideg.
 
 ## scene rally_movie | any
-C: Ha filmet csinálnának rólunk, Tamás, ki játszana téged?
+C: Ha filmet csinálnának rólunk, David, ki játszana téged?
 L: Valaki magas és jóképű.
 C: Szerintem egy rajzfilmkutya.
-L: Noémi!
+L: Ava!
 C: Egy nagyon lelkes rajzfilmkutya.
 
 ## scene the_finish_line_lie | any
@@ -137,87 +137,87 @@ L: És van?
 C: Mindig.
 
 ## scene keep_calm | any
-C: Hogy tudsz ilyen energikus lenni, Tamás?
+C: Hogy tudsz ilyen energikus lenni, David?
 L: A rali! Olyan, mint az áram!
 C: És a hat kávé.
 L: A kávék segítenek.
 
 ## scene the_perfect_day | any
-C: Milyen egy tökéletes ralinap, Tamás?
+C: Milyen egy tökéletes ralinap, David?
 L: Szoros idők, nagy ugrások, senki sem sérül meg.
 C: Ez szép válasz.
 L: És egy szendvics.
 C: Elrontottad.
 
 ## scene teaching_davis | any
-C: Tamás, mi az a hajtű?
+C: David, mi az a hajtű?
 L: Egy nagyon szűk kanyar! Ezt tudom!
 C: És a bukkanó?
 L: Egy domb teteje, ahol reméled, hogy mögötte is van út.
 C: Fejlődsz.
 
 ## scene sweden_cold | sweden
-L: Svédország, Noémi! Mennyire hideg van ott?
+L: Svédország, Ava! Mennyire hideg van ott?
 C: Annyira, hogy csikorog a hó.
 L: Csikorgó hó?
 C: Nagyon hideg hó. Tökéletes a szöges gumiknak.
 
 ## scene welsh_rain | wales
-L: Wales, Noémi. Esik?
-C: Ez Wales, Tamás. Mindig mindjárt esni fog.
+L: Wales, Ava. Esik?
+C: Ez Wales, David. Mindig mindjárt esni fog.
 L: Jót tesz a fűnek.
 C: Rosszat tesz a tapadásnak.
 
 ## scene monte_tradition | montecarlo
-L: Monte-Carlo, Noémi! A legrégebbi rali!
-C: Több mint száz éves, Tamás.
+L: Monte-Carlo, Ava! A legrégebbi rali!
+C: Több mint száz éves, David.
 L: És még mindig rémisztő!
 C: Még mindig ezt akarja megnyerni minden versenyző.
 
 ## scene greek_heat | greece
-L: Görögország, Noémi. Forró, durva és poros!
+L: Görögország, Ava. Forró, durva és poros!
 C: Ez a legkeményebb az autóknak.
 L: Miért?
 C: Mindenhol kövek. Reggelire eszik a gumikat.
 
 ## scene london_streets | london
-L: Rali Londonban, Noémi! Hihetetlen, nem?
+L: Rali Londonban, Ava! Hihetetlen, nem?
 C: Sosem hittem volna.
 L: A Big Ben előtt!
 C: Vigyázat a terelőoszlopokkal.
 
 ## scene portugal_fans | portugal
-L: A portugál szurkolók hihetetlenek, Noémi!
+L: A portugál szurkolók hihetetlenek, Ava!
 C: Pont az út szélén állnak.
 L: Néha kicsit túl közel!
 C: Sokkal túl közel. De micsoda szenvedély.
 
 ## scene kenya_wild | kenya
-C: A Safari Rali, Tamás. Igazi kaland.
+C: A Safari Rali, David. Igazi kaland.
 L: Zebrák a gyorsaságin!
 C: És a fesh-fesh. Olyan finom por, mint a liszt.
 L: Sütögetős rali!
 
 ## scene foggy_morning | fog
-L: Sűrű ma a köd, Noémi.
+L: Sűrű ma a köd, Ava.
 C: Most a navigátor hangja minden.
 L: Vakon vezetni!
 C: Bizalomra vezetni.
 
 ## scene snow_falling | snow
-L: Havazik a gyorsaságin, Noémi!
+L: Havazik a gyorsaságin, Ava!
 C: Gyönyörű, és nagyon csúszós.
 L: Mint egy karácsonyi képeslap!
 C: Egy képeslap szöges gumikkal.
 
 ## scene night_lights | night
-L: Égnek a fényszórók, Noémi!
+L: Égnek a fényszórók, Ava!
 C: Egy raliautó éjjel gyönyörű látvány.
 L: Mint egy hullócsillag az erdőben!
 C: Egy nagyon hangos hullócsillag.
 
 ## scene groupb_talk | groupb
-L: Egy B csoportos autó, Noémi!
+L: Egy B csoportos autó, Ava!
 C: A legvadabb autók, amik valaha ralin voltak.
 L: Mennyi lóerő?
 C: Sokkal több, mint ami észszerű.
@@ -225,65 +225,65 @@ L: Az én autóm!
 
 ## scene shake_it_off | crash
 L: Rázzák le, rázzák le!
-C: Könnyebb mondani, mint csinálni, Tamás.
+C: Könnyebb mondani, mint csinálni, David.
 L: Te mit csinálnál?
 C: Levegőt vennék, egy-két kanyarban lassítanék, aztán újra támadnék.
 
 ## scene split_analysis | car
-L: Noémi, hol nyernek időt?
+L: Ava, hol nyernek időt?
 C: A gyors kanyarokban. Alig veszik le a gázt.
 L: És hol veszítenek?
 C: A hajtűkben. Kicsit túl sok kézifék.
 L: Te mindent látsz!
 
 ## scene crest_trust | car
-C: Az a bukkanó egy jobbost rejt, Tamás.
+C: Az a bukkanó egy jobbost rejt, David.
 L: Honnan tudják?
 C: Az itinerből. „Bukkanó, jobb négy, ne vágd.”
 L: És nem vágták le!
 C: Figyeltek.
 
 ## scene momentum_matters | car
-C: Ezen az úton a lendület minden, Tamás.
+C: Ezen az úton a lendület minden, David.
 L: Nem szabad sebességet veszíteni!
 C: Sosem szabad megállítani az autót. Vinni kell végig.
 L: Mint egy hógolyót lefelé a dombon!
 C: Egy nagyon drága hógolyót.
 
 ## scene the_last_corner | car
-L: Milyen az utolsó kanyar, Noémi?
+L: Milyen az utolsó kanyar, Ava?
 C: Csalóka. Könnyűnek tűnik, aztán zárul.
 L: Csapda!
 C: Egy nagyon híres csapda.
 
 ## scene coffee_count | any
-L: Noémi, találd ki, hány kávét ittam ma.
+L: Ava, találd ki, hány kávét ittam ma.
 C: Négyet.
 L: Ötöt!
 C: Kedves voltam.
 
 ## scene lucky_socks | any
-C: Ez a szerencsezoknid, Tamás?
+C: Ez a szerencsezoknid, David?
 L: Honnan tudod?
 C: Kis raliautók vannak rajta.
 L: Szerencsét hoz!
 C: Feltűnést hoz.
 
 ## scene the_notebook | any
-C: Tamás, láttad a jegyzetfüzetemet?
+C: David, láttad a jegyzetfüzetemet?
 L: Az, amelyiken kávéfolt van?
 C: Ma reggel még nem volt rajta kávéfolt.
 L: Akkor nem láttam.
 
 ## scene new_word | any
-C: Ma tanultam egy új rali szót, Tamás.
+C: Ma tanultam egy új rali szót, David.
 L: Melyiket?
 C: „Yump”. Ugrás és bukkanó egyszerre.
 L: Yump! Imádom!
 C: Tudtam, hogy tetszeni fog.
 
 ## scene the_trophy | any
-L: Kellene a fülkének egy trófea, Noémi?
+L: Kellene a fülkének egy trófea, Ava?
 C: Miért?
 L: A nap legjobb kommentárjáért!
 C: Csak mi vagyunk itt.
@@ -291,42 +291,42 @@ L: Akkor minden nap mi nyerünk!
 
 # ---- visszatérő poénok
 ## scene davis_trainers | any | after cold_feet
-C: Még mindig a szerencsecipő, Tamás?
+C: Még mindig a szerencsecipő, David?
 L: Még mindig szerencsés, még mindig hideg.
 C: A thermozokni úton van.
-L: Hős vagy, Noémi.
+L: Hős vagy, Ava.
 
 ## scene biscuit_car | any | after car_names
-L: Hogy van Ropi, Noémi?
+L: Hogy van Ropi, Ava?
 C: Még mindig eltörik nyomás alatt.
 L: Mint mindannyian.
 
 ## scene cartoon_dog | any | after rally_movie
-L: Gyakoroltam a rajzfilmkutya-hangomat, Noémi.
+L: Gyakoroltam a rajzfilmkutya-hangomat, Ava.
 C: Kérlek, ne.
 L: Vau! Padlógáz!
 C: Mindent megbántam.
 
 ## scene socks_again | any | after lucky_socks
-L: Új szerencsezokni ma, Noémi.
+L: Új szerencsezokni ma, Ava.
 C: Megint kis autók?
 L: Ugráló kis autók!
 C: Felülmúltad magad.
 
 ## scene notebook_found | any | after the_notebook
-C: Megtaláltam a jegyzetfüzetemet, Tamás.
+C: Megtaláltam a jegyzetfüzetemet, David.
 L: Hol volt?
 C: A szendvicsed alatt.
 L: Ó. Ez megmagyarázza a foltot.
 
 ## scene yump_again | any | after new_word
-L: Ez egy yump volt, Noémi?
-C: Igazi yump, Tamás.
+L: Ez egy yump volt, Ava?
+C: Igazi yump, David.
 L: Yump!
 C: Most már egész nap ezt fogod mondani, ugye?
 
 ## scene trophy_again | any | after the_trophy
-C: Megint mi nyertük ma a fülke trófeáját, Tamás?
+C: Megint mi nyertük ma a fülke trófeáját, David?
 L: Egyhangúlag!
 C: A szavazók ketten voltunk.
 L: Kettőből kettő!

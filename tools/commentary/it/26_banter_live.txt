@@ -1,36 +1,36 @@
 # Conversazioni più lunghe tra i due, come in diretta TV.
 
 ## scene the_perfect_car | any
-L: Se potessi costruire la macchina da rally perfetta, Isabella, cosa avrebbe?
+L: Se potessi costruire la macchina da rally perfetta, Ava, cosa avrebbe?
 C: Trazione integrale, una scocca leggera e un roll-bar robustissimo.
 L: Portabicchieri?
-C: Niente portabicchieri, Alessio.
+C: Niente portabicchieri, David.
 L: Allora non è perfetta.
 
 ## scene the_helmet | any
-C: Alessio, hai un casco?
+C: David, hai un casco?
 L: Ho un casco da bici.
 C: Non è proprio la stessa cosa.
 L: Ha un adesivo sopra. Un adesivo da rally.
 C: Allora è praticamente un casco da rally.
 
 ## scene left_or_right | any
-L: Isabella, curve a sinistra o a destra?
+L: Ava, curve a sinistra o a destra?
 C: A destra. Non so perché.
 L: Io preferisco quelle che non finiscono contro un albero.
 C: Sono tutte così, se le fai bene.
 
 ## scene snow_love | any
-L: Prove sulla neve, Isabella. Le ami o le odi?
+L: Prove sulla neve, Ava. Le ami o le odi?
 C: Le amo. La macchina si muove come una ballerina.
 L: Una ballerina con le gomme chiodate.
 C: Una ballerina velocissima.
 
 ## scene night_stages | any
-L: Prove notturne, Isabella. Fanno paura o emozionano?
+L: Prove notturne, Ava. Fanno paura o emozionano?
 C: Tutte e due. Con i fari sembra che gli alberi si muovano.
 L: E si muovono?
-C: Solo nella tua fantasia, Alessio.
+C: Solo nella tua fantasia, David.
 
 ## scene longest_stage | any
 C: La prova più lunga che abbia mai visto superava i trenta chilometri.
@@ -40,28 +40,28 @@ L: Mi fa male la testa solo a pensarci.
 C: Adesso immagina di leggerne le note.
 
 ## scene favourite_jump | any
-C: Hai un salto preferito, Alessio?
+C: Hai un salto preferito, David?
 L: Quello in cui atterri dal verso giusto.
 C: È un buon criterio.
 L: Sono un uomo semplice.
 
 ## scene the_finish_feeling | any
-L: Cosa si prova a tagliare il traguardo, Isabella?
+L: Cosa si prova a tagliare il traguardo, Ava?
 C: Sollievo, soprattutto. Poi vuoi ripartire.
 L: Subito?
 C: Dopo una tazza di tè.
 
 ## scene the_watch | any
-L: Isabella, perché la gente del rally ama così tanto gli orologi?
+L: Ava, perché la gente del rally ama così tanto gli orologi?
 C: Perché ogni secondo conta.
 L: Io uso il telefono.
-C: Ecco perché arrivi sempre in ritardo, Alessio.
+C: Ecco perché arrivi sempre in ritardo, David.
 
 ## scene car_wash_again | any
-L: Le lavano le macchine dopo una prova, Isabella?
+L: Le lavano le macchine dopo una prova, Ava?
 C: A volte. Più che altro ci aggiungono altro fango.
 L: Il fango è la vernice naturale di una macchina da rally.
-C: Molto poetico, Alessio.
+C: Molto poetico, David.
 
 ## scene sat_nav_story | any
 C: Una volta il navigatore voleva mandarmi su una prova speciale.
@@ -71,16 +71,16 @@ L: Hai fatto un tempo?
 C: Un tempo molto, molto lento.
 
 ## scene booth_temperature | any
-L: Fa caldo qui, Isabella, o è solo l'emozione?
-C: Sei tu, Alessio. Non hai smesso di urlare.
+L: Fa caldo qui, Ava, o è solo l'emozione?
+C: Sei tu, David. Non hai smesso di urlare.
 L: Urlare è riscaldamento!
 C: Per chi?
 
 ## scene stage_names | any
-L: Isabella, perché le prove hanno nomi così belli?
+L: Ava, perché le prove hanno nomi così belli?
 C: Quasi tutte prendono il nome dai paesi.
 L: Voglio una prova con il mio nome.
-C: Il tornante Alessio.
+C: Il tornante David.
 L: Troppo lento?
 C: Troppo rumoroso.
 
@@ -92,7 +92,7 @@ L: Voglio un cane da rally.
 C: Gli insegneresti a urlare.
 
 ## scene engine_choice | any
-L: Turbo o aspirato, Isabella?
+L: Turbo o aspirato, Ava?
 C: Aspirato. Il suono è così puro.
 L: Turbo! Quel soffio!
 C: Anche il soffio è bello, lo ammetto.
@@ -106,46 +106,46 @@ L: Come me con il pranzo.
 C: Esattamente come te con il pranzo.
 
 ## scene broadcast_secrets | any
-L: Racconto agli spettatori un segreto della cabina, Isabella?
+L: Racconto agli spettatori un segreto della cabina, Ava?
 C: Quale?
 L: Tieni una lista dei miei errori.
 C: Una lista lunghissima.
 L: Non dovevi dirlo in diretta!
 
 ## scene ten_years | any
-C: Dove ti vedi tra dieci anni, Alessio?
+C: Dove ti vedi tra dieci anni, David?
 L: Proprio qui, in questa cabina.
 C: Con me?
 L: Certo che con te!
 C: Allora mi servirà molto più tè.
 
 ## scene favourite_era_car | any
-L: Isabella, la macchina che terresti per sempre?
+L: Ava, la macchina che terresti per sempre?
 C: Una piccola classica. Qualcosa di leggero e sincero.
 L: Io terrei un mostro. Qualcosa di terrificante.
 C: Non la guideresti mai.
 L: La guarderei tutti i giorni!
 
 ## scene practise_at_home | any
-L: Ti alleni a casa, Isabella?
+L: Ti alleni a casa, Ava?
 C: Ripercorro la prova sul divano, a occhi chiusi.
 L: Aiuta?
 C: Mi aiuta ad addormentarmi.
 
 ## scene radio_days | any
-L: Da piccola ascoltavi il rally alla radio, Isabella?
+L: Da piccola ascoltavi il rally alla radio, Ava?
 C: Certo. Immaginando le macchine.
 L: Meglio o peggio della TV?
 C: Diverso. L'immaginazione è una macchina velocissima.
 
 ## scene booth_cushion | any
-C: Alessio, perché ti siedi su un cuscino?
+C: David, perché ti siedi su un cuscino?
 L: Così sembro più alto in camera.
 C: Non c'è nessuna telecamera su di noi.
-L: È una questione di sicurezza in se stessi, Isabella.
+L: È una questione di sicurezza in se stessi, Ava.
 
 ## scene clever_codriver | any
-L: Cosa rende grande un navigatore, Isabella?
+L: Cosa rende grande un navigatore, Ava?
 C: Una voce calma e un tempismo perfetto.
 L: Come un conduttore radiofonico!
 C: Un conduttore radiofonico shakerato come un cocktail.
@@ -153,19 +153,19 @@ C: Un conduttore radiofonico shakerato come un cocktail.
 ## scene numbers_game | any
 C: Lo sapevi che una macchina da rally può frenare da cento a zero in circa due secondi?
 L: Il mio stomaco no.
-C: Non si parla del tuo stomaco, Alessio.
+C: Non si parla del tuo stomaco, David.
 L: Si parla sempre del mio stomaco.
 
 ## scene sponsor_dreams | any
-L: Se la cabina avesse uno sponsor, Isabella, chi sarebbe?
+L: Se la cabina avesse uno sponsor, Ava, chi sarebbe?
 C: Una marca di tè.
 L: Una marca di caffè.
 C: Dovremo dividerci.
 L: Una marca di tè e caffè!
-C: Quello è un bar, Alessio.
+C: Quello è un bar, David.
 
 ## scene winter_rally | any
-L: Ti piacciono i rally invernali, Isabella?
+L: Ti piacciono i rally invernali, Ava?
 C: Adoro i muri di neve. Come una pista da bob con gli alberi.
 L: E il freddo?
 C: Per quello ci sono i calzini termici.
@@ -173,19 +173,19 @@ L: Mi servono dei calzini termici.
 C: Te li regalo per Natale.
 
 ## scene how_many_corners | any
-L: Isabella, quante curve hai visto nella tua vita?
+L: Ava, quante curve hai visto nella tua vita?
 C: Milioni.
 L: Qualche preferita?
 C: Quelle da cui la macchina esce dall'altra parte.
 
 # ---- battute che ritornano
 ## scene cushion_again | any | after booth_cushion
-C: Cuscino nuovo, Alessio?
+C: Cuscino nuovo, David?
 L: Più spesso. Per ancora più sicurezza.
 C: Ancora un po' e tocchi il soffitto.
 
 ## scene booth_list | any | after broadcast_secrets
-L: La lista dei miei errori si allunga, Isabella?
+L: La lista dei miei errori si allunga, Ava?
 C: Ho cominciato una seconda pagina.
 L: Oggi?
 C: Stamattina.

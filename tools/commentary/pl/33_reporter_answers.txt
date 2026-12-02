@@ -15,9 +15,9 @@ To nie był ich dzień, ale pogadali z nami! Słuchamy!
 Dziś bez mety, ale mają sporo do powiedzenia! Proszę!
 
 ## reporter_anon_time | lead | high
-Nasza reporterka rozmawiała z kimś, kto ma czas {TIME}! Oddaję ci głos!
+Nasz reporter rozmawiał z kimś, kto ma czas {TIME}! Oddaję ci głos!
 Przy trasie zatrzymał się dla nas ktoś z czasem {TIME}! Słuchamy!
-Nasza reporterka złapała kogoś prosto z odcinka, na zegarze {TIME}! Co powiedział?
+Nasz reporter złapał kogoś prosto z odcinka, na zegarze {TIME}! Co powiedział?
 
 ## rep_feel_0 | reporter | normal
 Dzięki! Tu wszyscy aż buzują. Do dechy, mówią, i kochali każdą sekundę!
@@ -157,7 +157,7 @@ Ha! Zużyte, kompletnie zużyte! Na mecie ślizgali się w każdym zakręcie!
 ## rep_tyres_3 | reporter | normal
 Dzięki! Nie zauważyli, mówią! Byli zbyt zajęci jazdą!
 Nawet nie myśleli o oponach. Głowa w dół, do dechy!
-Zapytałam o opony, a odpowiedź brzmiała: nie zauważyłem! Inne zmartwienia!
+Zapytałem o opony, a odpowiedź brzmiała: nie zauważyłem! Inne zmartwienia!
 
 ## rep_again_0 | reporter | normal
 Dzięki! Od razu, mówią! Wróciliby prosto na start!

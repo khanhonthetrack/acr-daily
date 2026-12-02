@@ -3,25 +3,25 @@
 # ---- ritmo tranquilo
 ## scene not_woken_up | slow
 L: Eles estão andando como se ainda não tivessem acordado.
-C: Talvez eles precisem de um café, Macério.
+C: Talvez eles precisem de um café, David.
 L: Ah, eu tomaria um café. Um pingado, por favor.
 C: Rá! Faz dois. Bom, vamos em frente.
 
 ## scene extra_shot | slow
-L: Parece que eles acabaram de sair da cama, Thalita.
+L: Parece que eles acabaram de sair da cama, Ava.
 C: Alguém leva um café para eles.
 L: Um grande. Bem forte.
-C: Um espresso duplo, Macério. E depois a gente assiste.
+C: Um espresso duplo, David. E depois a gente assiste.
 
 ## scene sunday_drive | slow
-C: É um passeio de domingo, Macério.
+C: É um passeio de domingo, David.
 L: Um passeiozinho de domingo. Cesta de piquenique no banco de trás.
 C: Pão, queijo, tudo a que tem direito.
 L: Agora fiquei com fome. Melhor olhar o cronômetro.
 
 ## scene sightseeing | slow
-L: Thalita, acho que eles estão fazendo turismo.
-C: Estão aproveitando a vista, Macério. Não dá para culpar.
+L: Ava, acho que eles estão fazendo turismo.
+C: Estão aproveitando a vista, David. Não dá para culpar.
 L: Você acha que eles pararam para tirar foto?
 C: Ainda não. Dá uma ou duas curvas para eles.
 
@@ -29,28 +29,28 @@ C: Ainda não. Dá uma ou duas curvas para eles.
 L: Não é a passagem mais rápida que a gente viu hoje.
 C: Não, mas é limpa.
 L: Limpa é bom.
-C: Limpa te leva até a chegada, Macério. Rápida te leva para a classificação.
+C: Limpa te leva até a chegada, David. Rápida te leva para a classificação.
 
 ## scene safety_first | slow
-C: Eles estão jogando seguro, Macério.
+C: Eles estão jogando seguro, David.
 L: Segurança em primeiro lugar. Velocidade... um pouco depois.
 C: Bem depois, pelo visto.
-L: Thalita! Pesado. Justo, mas pesado.
+L: Ava! Pesado. Justo, mas pesado.
 
 ## scene grandma | slow
-L: Minha avó ficaria orgulhosa desse ritmo, Thalita.
+L: Minha avó ficaria orgulhosa desse ritmo, Ava.
 C: Sua avó dirige rápido?
 L: Na verdade, ela é assustadora.
-C: Então acho que não é um elogio, Macério.
+C: Então acho que não é um elogio, David.
 
 ## scene start_somewhere | slow
 C: Sabe, todo mundo começa em algum lugar.
 L: Eu comecei numa valeta.
-C: Como todos nós, Macério.
+C: Como todos nós, David.
 L: Alguns mais de uma vez.
 
 ## scene lullaby | slow
-L: Se essa passagem tivesse trilha sonora, Thalita, qual seria?
+L: Se essa passagem tivesse trilha sonora, Ava, qual seria?
 C: Alguma coisa suave. Uma canção de ninar?
 L: Rá! Não deixa eles ouvirem.
 C: Eles estão ocupados demais para ouvir. Espero.
@@ -58,32 +58,32 @@ C: Eles estão ocupados demais para ouvir. Espero.
 ## scene made_tea | slow
 C: Deu tempo de fazer um chá desde o último parcial.
 L: Fez um para mim?
-C: Não, Macério.
+C: Não, David.
 L: Então eu estou do lado do piloto.
 
 ## scene scenic_route | slow
-L: Eles pegaram o caminho panorâmico, Thalita.
-C: Só tem um caminho, Macério.
+L: Eles pegaram o caminho panorâmico, Ava.
+C: Só tem um caminho, David.
 L: Então eles estão pegando ele de um jeito panorâmico.
 C: É um jeito de dizer.
 
 # ---- rápido
 ## scene had_their_coffee | fast
 L: Alguém tomou o café hoje de manhã!
-C: Vários, pelo visto, Macério.
+C: Vários, pelo visto, David.
 L: Eu quero o mesmo que eles.
 C: Você já tomou quatro.
 
 ## scene edge_of_seat | fast
-C: Estou na beirada da cadeira, Macério.
+C: Estou na beirada da cadeira, David.
 L: Eu também. Quase caí.
 C: Calma. Um de nós precisa continuar profissional.
 
 ## scene tell_your_friends | fast
-L: Thalita, isso está muito rápido.
+L: Ava, isso está muito rápido.
 C: É o tipo de passagem que você conta para os amigos.
 L: Vou mandar mensagem para eles agora.
-C: Macério, larga o celular.
+C: David, larga o celular.
 
 ## scene i_said_so | fast
 C: Eu disse hoje de manhã que alguém ia andar rápido hoje.
@@ -92,26 +92,26 @@ C: E?
 L: Vamos mudar de assunto.
 
 ## scene breathe | fast
-L: Meu coração está disparado, Thalita.
-C: Respira, Macério. Inspira, expira.
+L: Meu coração está disparado, Ava.
+C: Respira, David. Inspira, expira.
 L: Não consigo respirar. Eles estão rápidos demais!
 
 ## scene rocket | fast
-L: Esse carro é um foguete, Thalita.
+L: Esse carro é um foguete, Ava.
 C: Com um piloto muito corajoso.
 L: Houston, temos um tempo rápido.
-C: Não vamos dar azar, Macério.
+C: Não vamos dar azar, David.
 
 ## scene goosebumps | fast
-C: Estou arrepiada, Macério.
+C: Estou arrepiada, David.
 L: É a cabine gelada.
-C: É a pilotagem, Macério.
+C: É a pilotagem, David.
 L: Um pouco dos dois.
 
 # ---- depois de uma saída
 ## scene the_trees_win | crash
-L: Espero que esse carro tenha seguro, Thalita.
-C: Espero que as árvores tenham, Macério.
+L: Espero que esse carro tenha seguro, Ava.
+C: Espero que as árvores tenham, David.
 L: As árvores sempre ganham.
 C: Toda vez.
 
@@ -122,75 +122,75 @@ C: Biscoito e um martelo bem grande.
 L: E muita silver tape.
 
 ## scene tape | crash
-L: Você acha que um pouco de silver tape resolve isso, Thalita?
-C: Macério, silver tape resolve tudo no rali.
+L: Você acha que um pouco de silver tape resolve isso, Ava?
+C: David, silver tape resolve tudo no rali.
 L: Tudo?
 C: Quase. Silver tape e otimismo.
 
 ## scene not_on_air | crash
-L: O que você acha que o navegador falou depois dessa, Thalita?
-C: Nada que dê para repetir ao vivo, Macério.
+L: O que você acha que o navegador falou depois dessa, Ava?
+C: Nada que dê para repetir ao vivo, David.
 L: Justo. Muito justo.
 
 ## scene three_times | crash
-L: Thalita, já aconteceu algo assim com você?
+L: Ava, já aconteceu algo assim com você?
 C: Uma vez. Bom, talvez três.
 L: Só três?
-C: Três que foram filmadas, Macério.
+C: Três que foram filmadas, David.
 
 ## scene character | crash
 L: Lá se vai aquela pintura bonita.
-C: Era uma pintura bonita, Macério.
-L: Arranhão é personalidade, Thalita.
+C: Era uma pintura bonita, David.
+L: Arranhão é personalidade, Ava.
 C: Então esse carro agora tem muita personalidade.
 
 ## scene deep_breath | crash
 C: Respirem fundo, todo mundo nesse carro.
 L: E todo mundo nessa cabine.
-C: Fala por você, Macério. Eu estou perfeitamente calma.
-L: Você derramou seu chá, Thalita.
+C: Fala por você, David. Eu estou perfeitamente calma.
+L: Você derramou seu chá, Ava.
 
 # ---- o tempo
 ## scene snowman | snow
-L: Thalita, um boneco de neve depois do programa?
+L: Ava, um boneco de neve depois do programa?
 C: Só se ele usar capacete.
 L: Fechado. E um volantinho.
-C: Você é um fofo, Macério.
+C: Você é um fofo, David.
 
 ## scene hot_chocolate | snow
 C: Com esse tempo, eu quero um chocolate quente.
 L: Com chantilly?
-C: Claro, Macério.
+C: Claro, David.
 L: Vou colocar no reembolso.
 
 ## scene studded_sneakers | snow
-L: Como eles se seguram na estrada com isso, Thalita?
-C: Pneus com cravos, Macério. Pininhos de metal.
+L: Como eles se seguram na estrada com isso, Ava?
+C: Pneus com cravos, David. Pininhos de metal.
 L: Dá para colocar no meu tênis?
 C: Por favor, não.
 
 ## scene soggy_sandwich | rain
-L: Que bom que a gente está aqui dentro, Thalita.
+L: Que bom que a gente está aqui dentro, Ava.
 C: Pensa nos fiscais lá fora com os guarda-chuvas.
 L: E os sanduíches encharcados.
-C: Não tem nada pior que sanduíche encharcado, Macério.
+C: Não tem nada pior que sanduíche encharcado, David.
 
 ## scene wipers | rain
 C: Os limpadores devem estar fazendo hora extra.
 L: Igual ao meu cérebro para acompanhar essa especial.
-C: Seu cérebro está ótimo, Macério. No geral.
+C: Seu cérebro está ótimo, David. No geral.
 
 ## scene paris_rain | rain
-L: Garoa! Thalita, você deve estar se sentindo em São Paulo.
-C: A terra da garoa, Macério. Muito engraçado.
+L: Garoa! Ava, você deve estar se sentindo em São Paulo.
+C: A terra da garoa, David. Muito engraçado.
 L: Um chazinho para acompanhar?
 C: Na verdade... sim, obrigada.
 
 ## scene fog_summer | fog
-L: Mal consigo ver o carro nessa neblina, Thalita.
+L: Mal consigo ver o carro nessa neblina, Ava.
 C: Imagina ser o piloto.
 L: Eu pararia e esperaria o verão.
-C: É por isso que você está aqui, Macério.
+C: É por isso que você está aqui, David.
 
 ## scene horror_movie | fog
 C: Essa neblina dá um pouco de medo.
@@ -200,8 +200,8 @@ L: Carro de rali dá mais medo.
 
 # ---- a hora do dia
 ## scene you_snore | night
-L: Hoje a gente vai terminar tarde, Thalita.
-C: Estou bem acordada, Macério. O rali faz isso.
+L: Hoje a gente vai terminar tarde, Ava.
+C: Estou bem acordada, David. O rali faz isso.
 L: Eu tirei um cochilo depois do almoço.
 C: Eu sei. Você ronca.
 
@@ -212,79 +212,79 @@ C: Um filme em que o herói anda muito rápido no escuro.
 L: Meu gênero favorito.
 
 ## scene three_breakfasts | morning
-L: Especial de manhã, Thalita. Tomou café da manhã?
-C: Uma torrada e um chá, Macério.
+L: Especial de manhã, Ava. Tomou café da manhã?
+C: Uma torrada e um chá, David.
 L: Eu comi um pão na chapa. E um pão de queijo. E uma tapioca.
-C: Isso são três cafés da manhã, Macério.
+C: Isso são três cafés da manhã, David.
 
 ## scene apero | evening
-L: Thalita, já está quase na hora do happy hour.
-C: Depois do programa, Macério.
+L: Ava, já está quase na hora do happy hour.
+C: Depois do programa, David.
 L: Uns petiscos?
 C: Depois do programa.
 
 # ---- o lugar
 ## scene cinnamon_buns | sweden
-L: Suécia, Thalita. Já provou os pãezinhos de canela?
-C: Muitos demais, Macério. Muitos demais.
+L: Suécia, Ava. Já provou os pãezinhos de canela?
+C: Muitos demais, David. Muitos demais.
 L: Existe isso, muitos demais?
 C: Na verdade, não.
 
 ## scene sheep | wales
-L: Thalita, quantas ovelhas você acha que estão assistindo a essa especial?
-C: No País de Gales? Milhares, Macério.
+L: Ava, quantas ovelhas você acha que estão assistindo a essa especial?
+C: No País de Gales? Milhares, David.
 L: Elas aplaudem?
 C: Principalmente, elas mastigam.
 
 ## scene casino | montecarlo
-L: Monte Carlo, Thalita! Uma passadinha no cassino depois do programa?
+L: Monte Carlo, Ava! Uma passadinha no cassino depois do programa?
 C: Prefiro apostar no rali.
 L: Você apostaria em quem?
-C: Em quem escolheu os pneus certos, Macério.
+C: Em quem escolheu os pneus certos, David.
 
 ## scene yacht | montecarlo
-C: Alguém nesse porto tem um iate muito, muito grande, Macério.
+C: Alguém nesse porto tem um iate muito, muito grande, David.
 L: Você acha que ele emprestaria para a gente?
 C: Para você? De jeito nenhum.
 
 ## scene gyros | greece
-L: Grécia, Thalita. Pensa na comida.
+L: Grécia, Ava. Pensa na comida.
 C: Peixe grelhado, azeitona, uma salada na beira do mar.
 L: E um pratão de gyros.
-C: Macério, você sempre volta para a comida.
+C: David, você sempre volta para a comida.
 
 ## scene wine_later | alsace
-L: A Alsácia, Thalita. Famosa pelo vinho.
+L: A Alsácia, Ava. Famosa pelo vinho.
 C: Não para os pilotos. Não antes da noite.
 L: Claro. Água por enquanto.
-C: Muito sensato, Macério.
+C: Muito sensato, David.
 
 ## scene choucroute | alsace
-C: A Alsácia, Macério. O chucrute.
+C: A Alsácia, David. O chucrute.
 L: A tarte flambée!
 C: O kouglof.
 L: Vamos parar, fiquei com fome.
 
 ## scene sights | london
-L: Rali em Londres, Thalita! Quem diria?
+L: Rali em Londres, Ava! Quem diria?
 C: Fico pensando se os pilotos vão marcando os pontos turísticos.
 L: Big Ben, o Tâmisa, uma cerca viva.
-C: A cerca viva não, espero, Macério.
+C: A cerca viva não, espero, David.
 
 ## scene custard_tarts | portugal
-L: Portugal, Thalita. Já provou pastel de nata?
+L: Portugal, Ava. Já provou pastel de nata?
 C: Com certeza. Uma delícia.
 L: Eu comeria uma dúzia.
-C: Aí ia ter que queimar tudo na especial, Macério.
+C: Aí ia ter que queimar tudo na especial, David.
 
 ## scene giraffe | kenya
-L: Quênia, Thalita. Você acha que a gente vai ver uma girafa?
+L: Quênia, Ava. Você acha que a gente vai ver uma girafa?
 C: Talvez. Elas são altas. Vão ver a gente primeiro.
 L: Imagina uma girafa assistindo a um rali.
 C: Ela teria o melhor lugar.
 
 ## scene tacos | mexico
-C: México, Macério. Eu sei no que você está pensando.
+C: México, David. Eu sei no que você está pensando.
 L: Tacos.
 C: Tacos.
 L: Depois do programa. Prometo.
@@ -295,32 +295,32 @@ L: Alguém contou?
 C: Alguém tentou. Ficou tonto.
 
 ## scene in_that_order | italy
-C: Itália, Macério. Massa, pizza, sorvete.
+C: Itália, David. Massa, pizza, sorvete.
 L: E rali!
 C: Nessa ordem?
 L: Rali primeiro. Depois massa. Depois mais rali.
 
 ## scene maroilles | thierache
-L: O norte da França, Thalita. Um interior lindo.
-C: E o queijo maroilles, Macério.
+L: O norte da França, Ava. Um interior lindo.
+C: E o queijo maroilles, David.
 L: Todo lugar que a gente vai, você fala de comida.
-C: É assim que eu escolho para onde ir, Macério.
+C: É assim que eu escolho para onde ir, David.
 
 # ---- o carro
 ## scene monsters | groupb
-L: O Grupo B, Thalita. Esses carros eram uma loucura.
-C: Monstros, Macério. Monstros de verdade.
+L: O Grupo B, Ava. Esses carros eram uma loucura.
+C: Monstros, David. Monstros de verdade.
 L: Você pilotaria um?
 C: Uma vez. Com muito cuidado. De olhos bem abertos.
 
 ## scene go_kart | rally4
-L: Carro pequeno, coração grande, Thalita.
+L: Carro pequeno, coração grande, Ava.
 C: Esses pequenininhos são muito divertidos.
 L: É um kart com portas.
 C: Na verdade, é a descrição perfeita.
 
 ## scene alpine_pride | classic
-C: Os clássicos antigos, Macério. Eu adoro.
+C: Os clássicos antigos, David. Eu adoro.
 L: Sem eletrônica. Só um piloto e um volante.
 C: E muita coragem.
 L: E uma caixa de ferramentas no porta-malas.

@@ -1,7 +1,7 @@
 # Jeszcze więcej odpowiadania sobie nawzajem (ekspertka po komentatorze, jego pytania, jego odpowiedź).
 
 ## colour_good | colour | high
-Dokładnie tak jedzie się ten fragment, Marku.
+Dokładnie tak jedzie się ten fragment, Davidzie.
 Pięknie. Ani jednego zbędnego ruchu.
 Z takiego międzyczasu można być dumnym.
 Czytają tę drogę perfekcyjnie.
@@ -11,14 +11,14 @@ Pięknie. Po prostu pięknie.
 Dziś znaleźli coś wyjątkowego.
 Takiego tempa nie widzi się codziennie.
 To przejazd kogoś w wysokiej formie.
-Każdy zakręt idealny, Marku.
+Każdy zakręt idealny, Davidzie.
 Wygląda to u nich zdecydowanie za łatwo.
 To dziś bardzo szybka załoga.
 To była mocna deklaracja.
 Ten czas zmartwi kilka osób.
 
 ## colour_bad | colour | calm
-To trochę zaboli, Marku.
+To trochę zaboli, Davidzie.
 Tam stracili rytm.
 Nie ten fragment, którego chcieli.
 Trochę za ostrożnie w tym miejscu.
@@ -32,7 +32,7 @@ To jest trudna część tego odcinka.
 Dziś nie do końca dogadują się z autem.
 
 ## colour_finish | colour | normal
-Z tego przejazdu dużo się nauczą, Marku.
+Z tego przejazdu dużo się nauczą, Davidzie.
 Dobra, czysta meta. To się liczy.
 Myślę, że będą z tego całkiem zadowoleni.
 Jest w tym więcej, ale to solidny wynik.
@@ -49,7 +49,7 @@ Szczerze, ja byłabym zadowolona.
 Dowieźli to. To są rajdy.
 
 ## colour_fastest | colour | high
-Marku, to wspaniały przejazd.
+Davidzie, to wspaniały przejazd.
 Trudno będzie to pobić.
 Tam wszystko się złożyło.
 Lekcja jazdy, od startu do mety.
@@ -57,7 +57,7 @@ Chyba nie widziałam, żeby ktoś lepiej pojechał ten odcinek.
 Najlepszy przejazd dnia, i zasłużony.
 Zapamiętajcie ten przejazd, wszyscy.
 Tak to wygląda, kiedy wszystko zaskoczy.
-Po prostu genialnie, Marku.
+Po prostu genialnie, Davidzie.
 Prawie brak mi słów. Prawie.
 Dziś podnieśli poprzeczkę.
 Co za czas. Co za jazda.
@@ -65,7 +65,7 @@ Co za czas. Co za jazda.
 ## colour_stop | colour | normal
 Ojej. Nie tam chcieli być.
 Miejmy nadzieję, że to nic poważnego.
-To okrutna strona tego sportu, Marku.
+To okrutna strona tego sportu, Davidzie.
 Mogę sobie tylko wyobrazić, co się teraz mówi w tym aucie.
 Każda sekunda postoju to stracona sekunda.
 Coś tam jest nie tak.
@@ -77,7 +77,7 @@ Oby tylko zgasł silnik.
 Aż przykro patrzeć.
 
 ## colour_impact | colour | normal
-To musiało zaboleć auto, Marku.
+To musiało zaboleć auto, Davidzie.
 Mam nadzieję, że zawieszenie to przeżyło.
 Mocne uderzenie. Zobaczmy, czy dalej jedzie prosto.
 To zabrzmiało drogo.
@@ -89,7 +89,7 @@ Auć. Biedne auto.
 Kolejna pozycja na liście mechaników.
 
 ## colour_moment | colour | high
-To było o włos od katastrofy, Marku.
+To było o włos od katastrofy, Davidzie.
 Tętno musi im szaleć.
 Genialny ratunek. Genialny.
 Naprawdę myślałam, że to koniec.
@@ -103,7 +103,7 @@ Trzymajcie się foteli, wszyscy.
 ## colour_reset | colour | normal
 Z powrotem na drodze, i to jest najważniejsze.
 Stracili czas, ale jadą dalej.
-Każdemu kierowcy rajdowemu to się zdarzyło, Marku.
+Każdemu kierowcy rajdowemu to się zdarzyło, Davidzie.
 Teraz muszą się uspokoić i odbudować rytm.
 To nie koniec. Daleko do końca.
 Mała wycieczka poza drogę, ale wrócili.
@@ -115,12 +115,12 @@ Z linii praktycznie bez buksowania.
 To dobrze wyćwiczony start.
 Dobry czas reakcji.
 Pierwsze zakręty dużo nam powiedzą.
-Pewny start, Marku.
+Pewny start, Davidzie.
 Widać, że robili to już wcześniej.
 Spokojnie spod linii.
 
 ## colour_jump | colour | normal
-Ładne lądowanie, Marku.
+Ładne lądowanie, Davidzie.
 Duży skok, żeby go wziąć do dechy.
 Auto wylądowało ładnie wyważone.
 Odważnie przez szczyt.
@@ -130,7 +130,7 @@ Tam zawieszenie zapracowało na swoje.
 Idealna wysokość, idealne lądowanie.
 
 ## colour_studio | colour | normal
-Patrz na czasy, Marku. W środku bardzo ciasno.
+Patrz na czasy, Davidzie. W środku bardzo ciasno.
 Czołówka tabeli od dawna się nie zmienia.
 Sektory opowiadają dziś fascynującą historię.
 W tabeli już kilka bardzo odważnych przejazdów.
@@ -147,7 +147,7 @@ Uwielbiam, jak otwarta jest tabela.
 Każdy przejazd coś zmienia.
 
 ## colour_intro | colour | normal
-Ten odcinek zadaje dużo pytań, Marku.
+Ten odcinek zadaje dużo pytań, Davidzie.
 Piękna droga, ale gryzie.
 To odcinek, na którym rytm to wszystko.
 Dziś prawdziwy sprawdzian dla kierowców.
@@ -161,7 +161,7 @@ Dziś nagrodzi tych, którzy jadą płynnie.
 To nie odcinek dla ludzi o słabych nerwach.
 
 ## intro_followup | colour | normal
-To będzie wspaniały dzień rajdowy, Marku.
+To będzie wspaniały dzień rajdowy, Davidzie.
 Czekałam na to cały tydzień.
 Dziś na liście jest wielu odważnych kierowców.
 Warunki wyglądają ciekawie.
@@ -169,101 +169,101 @@ Oby były czyste przejazdy i szybkie czasy.
 Myślę, że dziś zobaczymy kilka niespodzianek.
 Rozgośćcie się, wszyscy. Będzie dobrze.
 Wielki dzień w tabeli, tak myślę.
-Jestem gotowa, Marku. Zaczynamy.
+Jestem gotowa, Davidzie. Zaczynamy.
 Kawa zrobiona, notatki gotowe. Zaczynamy.
 
 ## ask_chat | lead | normal
-Zosiu, co teraz chodzi kierowcy po głowie?
-Zosiu, gdzie byłabyś ostrożna na tym odcinku?
-Zosiu, co składa się tu na idealny przejazd?
-Zosiu, co jest najtrudniejsze na tej drodze?
-Wytłumaczysz mi ten fragment, Zosiu?
-Zosiu, to odcinek dla odważnych czy dla sprytnych?
-Zosiu, co zmieniłabyś w aucie na ten odcinek?
-Zosiu, jak ważny jest tu pilot?
-Zosiu, co szybcy robią inaczej?
-Zosiu, który zakręt jest najważniejszy?
-Zosiu, jak zachować spokój na takim odcinku?
-Na co mamy teraz patrzeć, Zosiu?
+Avo, co teraz chodzi kierowcy po głowie?
+Avo, gdzie byłabyś ostrożna na tym odcinku?
+Avo, co składa się tu na idealny przejazd?
+Avo, co jest najtrudniejsze na tej drodze?
+Wytłumaczysz mi ten fragment, Avo?
+Avo, to odcinek dla odważnych czy dla sprytnych?
+Avo, co zmieniłabyś w aucie na ten odcinek?
+Avo, jak ważny jest tu pilot?
+Avo, co szybcy robią inaczej?
+Avo, który zakręt jest najważniejszy?
+Avo, jak zachować spokój na takim odcinku?
+Na co mamy teraz patrzeć, Avo?
 
 ## ask_moment | lead | high
-Zosiu, jak oni to uratowali?
-Zosiu, to był błąd?
-Zosiu, co to spowodowało?
-Zosiu, widziałaś, co się stało?
-Zosiu, jak poważne to było?
-Zosiu, mogli tego uniknąć?
-Zosiu, co to w ogóle było?
+Avo, jak oni to uratowali?
+Avo, to był błąd?
+Avo, co to spowodowało?
+Avo, widziałaś, co się stało?
+Avo, jak poważne to było?
+Avo, mogli tego uniknąć?
+Avo, co to w ogóle było?
 
 ## ask_finish | lead | high
-Zosiu, jak byś to podsumowała?
-Zosiu, gdzie stracili czas?
-Zosiu, gdzie zyskali najwięcej?
-Zosiu, zrobili na tobie wrażenie?
-Zosiu, mogą pojechać lepiej?
+Avo, jak byś to podsumowała?
+Avo, gdzie stracili czas?
+Avo, gdzie zyskali najwięcej?
+Avo, zrobili na tobie wrażenie?
+Avo, mogą pojechać lepiej?
 
 ## ask_car | lead | normal
-Zosiu, co jest wyjątkowego w tym aucie?
-Zosiu, czy to auto jest trudne w prowadzeniu?
-Zosiu, jaka jest historia tego auta?
-Zosiu, wzięłabyś to auto na ten odcinek?
+Avo, co jest wyjątkowego w tym aucie?
+Avo, czy to auto jest trudne w prowadzeniu?
+Avo, jaka jest historia tego auta?
+Avo, wzięłabyś to auto na ten odcinek?
 
 ## ask_studio | lead | normal
-Zosiu, co mówią ci liczby?
-Zosiu, kto wygląda mocno w tabeli?
-Zosiu, czy ktoś pobije najlepszy czas?
-Zosiu, gdzie wygrywa się i przegrywa czas?
+Avo, co mówią ci liczby?
+Avo, kto wygląda mocno w tabeli?
+Avo, czy ktoś pobije najlepszy czas?
+Avo, gdzie wygrywa się i przegrywa czas?
 
 ## ack_colour | lead | normal
-Świetnie powiedziane, Zosiu.
-To ma tyle sensu, Zosiu.
-Zapamiętam to, Zosiu.
+Świetnie powiedziane, Avo.
+To ma tyle sensu, Avo.
+Zapamiętam to, Avo.
 W punkt, jak zawsze.
-Ty już to robiłaś, prawda, Zosiu?
+Ty już to robiłaś, prawda, Avo?
 Lepiej bym tego nie ujął.
-Zosiu, jesteś chodzącą encyklopedią rajdów.
+Avo, jesteś chodzącą encyklopedią rajdów.
 Święta prawda.
 Zapisuję to sobie.
-Właśnie dlatego cię tu mamy, Zosiu!
+Właśnie dlatego cię tu mamy, Avo!
 Dobrze powiedziane.
-Za każdym razem, kiedy mówisz, czegoś się uczę, Zosiu.
+Za każdym razem, kiedy mówisz, czegoś się uczę, Avo.
 
 ## ack_funny | lead | normal
-Ha! Genialne, Zosiu!
+Ha! Genialne, Avo!
 Ha, ha! Przestań!
-Zosiu! Zabijasz mnie!
+Avo! Zabijasz mnie!
 Ha! To trzeba wydrukować na kubku!
 Och, dobre. Ha!
-Ha, ha, ha! Cała Zosia!
+Ha, ha, ha! Cała Ava!
 
 ## colour_ask | colour | normal
-Marku, myślisz, że to utrzymają?
-Marku, co ci mówi przeczucie?
-Marku, pierwsza piątka czy nie?
-Marku, czy nie są zbyt odważni?
-Marku, ty byłbyś tak szybki?
-Marku, jak myślisz, jak to się skończy?
+Davidzie, myślisz, że to utrzymają?
+Davidzie, co ci mówi przeczucie?
+Davidzie, pierwsza piątka czy nie?
+Davidzie, czy nie są zbyt odważni?
+Davidzie, ty byłbyś tak szybki?
+Davidzie, jak myślisz, jak to się skończy?
 
 ## lead_answer | lead | normal
-Powiem ci na mecie, Zosiu!
+Powiem ci na mecie, Avo!
 Serce mówi tak, głowa mówi poczekaj!
-Za blisko, żeby przesądzać, Zosiu!
+Za blisko, żeby przesądzać, Avo!
 Bardzo chciałbym powiedzieć tak!
-Nie zapeszajmy, Zosiu!
+Nie zapeszajmy, Avo!
 Zapytaj mnie za dwie minuty!
-Nic nie mówię, Zosiu!
+Nic nie mówię, Avo!
 Wkrótce się dowiemy!
 
 ## cut_in | lead | high
-Przepraszam, Zosiu, patrz na to!
-Zatrzymaj tę myśl, Zosiu!
-Zosiu, szybko, patrz!
-Czekaj, czekaj, Zosiu!
-Zosiu, muszę ci przerwać!
-Zosiu, coś się dzieje!
+Przepraszam, Avo, patrz na to!
+Zatrzymaj tę myśl, Avo!
+Avo, szybko, patrz!
+Czekaj, czekaj, Avo!
+Avo, muszę ci przerwać!
+Avo, coś się dzieje!
 
 ## pace_p1 | colour | high
-To tempo na zwycięstwo, Marku.
+To tempo na zwycięstwo, Davidzie.
 Na kursie po pierwsze miejsce.
 W tej chwili tempo lidera.
 To dałoby im pierwsze miejsce.
@@ -273,7 +273,7 @@ Obecnie najszybsi na trasie.
 Na kursie po podium.
 To tempo na podium.
 Pierwsza trójka w tym tempie.
-Podium jest w zasięgu, Marku.
+Podium jest w zasięgu, Davidzie.
 Na trasie są na miejscach na podium.
 
 ## pace_top5 | colour | normal
@@ -311,7 +311,7 @@ Kiedyś próbowałam tak wprowadzić w poślizg wózek w supermarkecie. Ochrona 
 Kierowcy rajdowi mają dwie prędkości: do dechy i przerwa na obiad.
 W opisie pilota pewnie jest teraz tylko "ratunku".
 To auto widziało więcej drzew niż leśniczy.
-Marek też tak jeździ. Na parkingach. Bardzo powoli.
+David też tak jeździ. Na parkingach. Bardzo powoli.
 Myślę, że auto jest odważniejsze niż kierowca.
 Podobno naturalnym środowiskiem auta rajdowego jest rów.
 Gdyby te opony mogły mówić, poprosiłyby o urlop.
@@ -319,14 +319,14 @@ To najdroższy sposób na przejazd przez las.
 Nie zgubili się. To droga się przesunęła.
 
 ## laugh_colour | colour | laugh
-Ha, ha, ha, och, Marku.
+Ha, ha, ha, och, Davidzie.
 Ha! Jesteś niemożliwy.
 Ha, ha, przestań!
 Hi, hi. Ojej.
 Ha, ha, ha! To okropne!
 
 ## laugh_lead | lead | laugh
-Ha, ha, ha! Och, Zosiu!
+Ha, ha, ha! Och, Avo!
 Ha! Uwielbiam!
 Ha, ha, to genialne!
 Ho, ho! Och, to dobre!
@@ -345,25 +345,25 @@ Witamy, fani rajdów! Zaczynamy!
 Witamy! Zegary są gotowe!
 
 ## welcome_named | lead | high
-Cześć i witamy w ACR Daily! Jestem Marek, a obok mnie jak zawsze Zosia. Zaczynamy!
-Witamy wszystkich! Tu Marek, obok mnie Zosia, i mamy dla was świetny odcinek!
-Miło was widzieć! Jestem Marek, to jest Zosia, a to jest ACR Daily!
-Witamy w programie! Jestem Marek, razem ze wspaniałą Zosią!
-Cześć, fani rajdów! Marek i Zosia z wami przy dzisiejszym daily!
+Cześć i witamy w ACR Daily! Jestem David, a obok mnie jak zawsze Ava. Zaczynamy!
+Witamy wszystkich! Tu David, obok mnie Ava, i mamy dla was świetny odcinek!
+Miło was widzieć! Jestem David, to jest Ava, a to jest ACR Daily!
+Witamy w programie! Jestem David, razem ze wspaniałą Avą!
+Cześć, fani rajdów! David i Ava z wami przy dzisiejszym daily!
 
 ## intro_reply | colour | normal
-Dzięki, Marku. Miło tu być.
+Dzięki, Davidzie. Miło tu być.
 Cześć wszystkim. Co za odcinek mamy dzisiaj.
-Dzięki, Marku. Jestem gotowa, kiedy ty jesteś.
-Cześć, Marku. Zobaczmy dziś trochę odważnej jazdy.
-Dziękuję, Marku. To będzie dobry dzień.
+Dzięki, Davidzie. Jestem gotowa, kiedy ty jesteś.
+Cześć, Davidzie. Zobaczmy dziś trochę odważnej jazdy.
+Dziękuję, Davidzie. To będzie dobry dzień.
 
 ## signoff | lead | normal
 To na razie wszystko z kabiny. Do zobaczenia na odcinkach!
 Skończył nam się czas! Dzięki za oglądanie ACR Daily!
 To wszystko od nas. Jedźcie ostrożnie!
 Dzięki, że byliście z nami! Do następnego razu!
-Od Zosi i ode mnie: do zobaczenia!
+Od Avy i ode mnie: do zobaczenia!
 
 ## signoff_reply | colour | normal
 Do widzenia wszystkim. Do następnego razu!

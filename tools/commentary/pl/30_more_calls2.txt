@@ -175,7 +175,7 @@ Ostatni odcinek trasy!
 Już prawie w domu!
 
 ## colour_good | colour | high
-Jadą ponad swoje możliwości, Marku.
+Jadą ponad swoje możliwości, Davidzie.
 To znakomity fragment.
 Absolutnie w formie.
 To jazda na najwyższym poziomie.
@@ -195,7 +195,7 @@ Czysty przejazd, a to jest dużo warte.
 Następnym razem będą chcieli znaleźć jeszcze trochę.
 
 ## colour_fastest | colour | high
-To wyjątkowy przejazd, Marku.
+To wyjątkowy przejazd, Davidzie.
 Niezwykłe. Naprawdę niezwykłe.
 Dziś wyznaczyli standard.
 Teraz wszyscy inni ich gonią.
@@ -216,7 +216,7 @@ Po czymś takim sprawdzą koła.
 Niesamowity refleks!
 To było naprawdę na zawał serca.
 Co za powrót.
-Nerwy ze stali, Marku.
+Nerwy ze stali, Davidzie.
 
 ## colour_reset | colour | normal
 Stracili czas, ale znowu są w rytmie.
@@ -272,14 +272,14 @@ Dobrze, że jesteście z nami w ACR Daily TV!
 Witamy w ACR Daily TV! Poszukajmy akcji!
 
 ## welcome_tv_named | lead | high
-Witamy w ACR Daily TV! Jestem Marek, obok Zosia, i jesteśmy na żywo z odcinków!
-To jest ACR Daily TV! Tu Marek, Zosia obok mnie, gotowi na rajd!
-Cześć i witamy w ACR Daily TV! Marek i Zosia z wami przez cały dzień!
+Witamy w ACR Daily TV! Jestem David, obok Ava, i jesteśmy na żywo z odcinków!
+To jest ACR Daily TV! Tu David, Ava obok mnie, gotowi na rajd!
+Cześć i witamy w ACR Daily TV! David i Ava z wami przez cały dzień!
 
 ## intro_reply | colour | normal
-Cześć, Marku. Cześć wszystkim. Cieszmy się tym.
+Cześć, Davidzie. Cześć wszystkim. Cieszmy się tym.
 Świetnie tu być. Dziś jest piękny odcinek.
-Dzięki, Marku. Moje notatki są gotowe.
+Dzięki, Davidzie. Moje notatki są gotowe.
 Cześć wszystkim. Rozgośćcie się, będzie dobrze.
 
 ## stop_long | lead | normal
@@ -318,13 +318,13 @@ Tu chodzi przede wszystkim o rytm.
 Na tym trzeba zaufać opisowi.
 
 ## colour_ask | colour | normal
-Marku, myślisz, że wskoczą na pierwsze miejsce?
-Marku, czy nie cisną za mocno?
-Marku, podjąłbyś takie ryzyko?
-Marku, jaka twoja prognoza?
+Davidzie, myślisz, że wskoczą na pierwsze miejsce?
+Davidzie, czy nie cisną za mocno?
+Davidzie, podjąłbyś takie ryzyko?
+Davidzie, jaka twoja prognoza?
 
 ## lead_answer | lead | normal
-Nigdy bym przeciwko nim nie postawił, Zosiu!
+Nigdy bym przeciwko nim nie postawił, Avo!
 Swoją prognozę zachowam dla siebie!
 Przekonamy się razem!
 Za wcześnie, żeby powiedzieć!

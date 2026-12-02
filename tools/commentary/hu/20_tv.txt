@@ -18,14 +18,14 @@ Hivatalos idő: {TIME}!
 {TIME} egy ilyen gyorsaságin. Le a kalappal!
 
 ## colour_finish_time | colour | normal
-{TIME}. Szilárd teljesítmény, Tamás.
+{TIME}. Szilárd teljesítmény, David.
 {TIME}. Nem tökéletes, de nagyon tisztes.
 Ránéznek majd erre: {TIME}, és arra gondolnak, hogy volt benne több.
 {TIME} ezen a gyorsaságin. Én aláírtam volna.
 {TIME}. Tiszta, ha nem is látványos.
 {TIME}. Ez a jutalom azért, hogy az úton maradtak.
 {TIME}. Van benne pár tized, amit vissza akarnak majd.
-{TIME}, Tamás. A nagy részével elégedettek lesznek.
+{TIME}, David. A nagy részével elégedettek lesznek.
 {TIME}. Sok elszántság van ebben az időben.
 Szóval, {TIME}. Lássuk, ki tudja megverni.
 {TIME}. Így néz ki egy tiszta menet.
@@ -55,7 +55,7 @@ Itt lassabbak, {GAP} a hátrány. Még nincs vége.
 {GAP} hátrány. Gyerünk, nyomás!
 
 ## colour_split_up | colour | high
-{GAP} előny, Tamás. Ez nagyon komoly tempó.
+{GAP} előny, David. Ez nagyon komoly tempó.
 {GAP} előnyben. Rengeteg sebességet visznek.
 {GAP}. Honnan jön ez?
 {GAP} előny. Ha megtartják, ez új mérce.
@@ -66,14 +66,14 @@ Itt lassabbak, {GAP} a hátrány. Még nincs vége.
 {GAP}. Ez az elszántság, amiről beszéltünk.
 
 ## colour_split_down | colour | normal
-{GAP} hátrány, Tamás. Nem a világ vége.
+{GAP} hátrány, David. Nem a világ vége.
 {GAP} hátrány. Szerintem óvatosan mennek.
 {GAP}. Talán egy kis hiba.
 {GAP} hátrány. A második fele jobban fekszik nekik.
 {GAP}. Az első részben túl óvatosak voltak.
 {GAP} hátrány. Egy ilyen hosszú gyorsaságin ez nem dráma.
 {GAP} veszteség. Szerintem néhány kanyarban túlfékeztek.
-{GAP}, Tamás. Tökéletes befejezés kell nekik.
+{GAP}, David. Tökéletes befejezés kell nekik.
 {GAP} hátrány. Még mindig versenyben vannak.
 
 ## leader_time | lead | normal
@@ -88,19 +88,19 @@ A nap leggyorsabb menete: {TIME}.
 {TIME}. Tud valaki gyorsabbat?
 
 ## colour_leader_time | colour | normal
-{TIME} az élen, Tamás. Nagyon gyors menet.
+{TIME} az élen, David. Nagyon gyors menet.
 A legjobb idő {TIME}. Nem vagyok benne biztos, hogy ma megdől.
 {TIME}. Egy idő egyetlen hiba nélkül.
 {TIME} a cél. Bátor menet kell a megdöntéséhez.
 {TIME}. Nézem a szektorokat: mindenhol tiszta.
-{TIME}, Tamás. Nehéz lesz megközelíteni.
+{TIME}, David. Nehéz lesz megközelíteni.
 {TIME}. Ez a mérce ma mindenki más számára.
 
 ## clock_now | lead | normal
 Itt a fülkében {CLOCK} van, és még mindig itt vagyunk!
 {CLOCK} az órámon, és még rengeteg rali jön!
 Akik most kapcsolódtak be: {CLOCK} van, élőben vagyunk az ACR Daily-n!
-{CLOCK} van. Negyedik kávé, Noémi?
+{CLOCK} van. Negyedik kávé, Ava?
 {CLOCK} van, és a gyorsasági még nyitva!
 {CLOCK} van. Repül az idő, ha ralit néz az ember!
 {CLOCK} van, és az akció folytatódik!
@@ -109,7 +109,7 @@ Akik most kapcsolódtak be: {CLOCK} van, élőben vagyunk az ACR Daily-n!
 Egy pillantás az órára: {CLOCK}. Tökéletes idő a ralihoz!
 
 ## colour_clock_now | colour | normal
-{CLOCK} van, Tamás. Már jó ideje itt vagyunk.
+{CLOCK} van, David. Már jó ideje itt vagyunk.
 Már {CLOCK}. Hová lett az idő?
 {CLOCK} van. Hoznom kellett volna egy szendvicset.
 Az órámon {CLOCK}. Még van idő a mai daily-kre.
@@ -118,36 +118,36 @@ Az otthon nézőknek: {CLOCK} van. Még belefér egy saját menet.
 {CLOCK} van, és az eredménylista még mindig mozog.
 
 ## scene the_target | studio
-L: Noémi, mi a mai megverendő idő?
-C: {TIME}, Tamás.
+L: Ava, mi a mai megverendő idő?
+C: {TIME}, David.
 L: Megverhető?
 C: Minden megverhető. Ehhez csak egy tökéletes menet kell.
 
 ## scene what_time_is_it | any
-C: Tamás, hány óra van?
+C: David, hány óra van?
 L: {CLOCK}.
 C: Akkor túl régóta nézem, ahogy kávét iszol.
 L: És nem is hagyom abba!
 
 ## scene gap_talk | car
-L: Mekkora volt a különbség az utolsó részidőnél, Noémi?
+L: Mekkora volt a különbség az utolsó részidőnél, Ava?
 C: {GAP}.
 L: Megfordíthatják?
 C: Ezen a gyorsaságin? Láttunk már furcsább dolgokat.
 
 ## scene milliseconds | studio
-L: Noémi, mennyi egy ezredmásodperc egy gyorsaságin?
+L: Ava, mennyi egy ezredmásodperc egy gyorsaságin?
 C: Teljes sebességnél nagyjából három centi.
 L: Három centi!
 C: Pontosan. A legjobb idő {TIME}. Minden centi számít.
 
 ## scene late_shift | studio
-L: {CLOCK} van, Noémi. Ki vezet még ilyenkor?
-C: A ralisok, Tamás. Ők sosem alszanak.
+L: {CLOCK} van, Ava. Ki vezet még ilyenkor?
+C: A ralisok, David. Ők sosem alszanak.
 L: Úgy tűnik, mi sem.
 
 ## scene tenths | car
-C: Az emberek nem is sejtik, milyen kicsik a különbségek, Tamás.
+C: Az emberek nem is sejtik, milyen kicsik a különbségek, David.
 L: Tizedmásodpercek!
 C: Az utolsó különbség {GAP} volt. Két kanyar, nem több.
 L: Két kanyar és rengeteg bátorság.
@@ -281,7 +281,7 @@ A versenyzők megszólaltak! Itt a szavazás!
 Itt az ideje a versenyzők szavazásának!
 
 ## poll_talk | colour | normal
-Érdekes. Erre nem számítottam, Tamás.
+Érdekes. Erre nem számítottam, David.
 Nagyjából erre gondoltam.
 Őszinte válaszok. Tetszik.
 Van egy egyértelmű kedvenc, nem?

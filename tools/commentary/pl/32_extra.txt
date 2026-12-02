@@ -1,7 +1,7 @@
 # Ostatnie: więcej rozmów na spokojne chwile, więcej pytań do siebie nawzajem, więcej powracających żartów.
 
 ## colour_chat | colour | normal
-Myślę, że to jeden z najlepszych odcinków w grze, Marku.
+Myślę, że to jeden z najlepszych odcinków w grze, Davidzie.
 Kierowcy, którzy przejeżdżają odcinek w głowie, zawsze radzą sobie lepiej.
 Taki odcinek nagradza tych, którzy wciąż się go uczą.
 Patrzcie na cienie na drodze. Kryją garby.
@@ -55,32 +55,32 @@ Teraz dają z siebie wszystko!
 Wielkie zaangażowanie w tym miejscu!
 
 ## ask_chat | lead | normal
-Zosiu, jaka jest twoja ulubiona część tego odcinka?
-Zosiu, co dziś oddziela pierwszą dziesiątkę od reszty?
-Zosiu, gdybyś teraz siedziała na fotelu pilota, co byś powiedziała?
-Zosiu, to odcinek dla auta czy dla kierowcy?
-Zosiu, jaki jest tu największy błąd, który ludzie popełniają?
-Zosiu, na co patrzysz w tym przejeździe?
+Avo, jaka jest twoja ulubiona część tego odcinka?
+Avo, co dziś oddziela pierwszą dziesiątkę od reszty?
+Avo, gdybyś teraz siedziała na fotelu pilota, co byś powiedziała?
+Avo, to odcinek dla auta czy dla kierowcy?
+Avo, jaki jest tu największy błąd, który ludzie popełniają?
+Avo, na co patrzysz w tym przejeździe?
 
 ## colour_ask | colour | normal
-Marku, kto twoim zdaniem będzie na górze pod koniec dnia?
-Marku, wolałbyś pojechać ten odcinek czy go oglądać?
-Marku, jaki był twój ulubiony moment dzisiaj?
-Marku, denerwujesz się tak jak ja?
+Davidzie, kto twoim zdaniem będzie na górze pod koniec dnia?
+Davidzie, wolałbyś pojechać ten odcinek czy go oglądać?
+Davidzie, jaki był twój ulubiony moment dzisiaj?
+Davidzie, denerwujesz się tak jak ja?
 
 ## lead_answer | lead | normal
-Najodważniejszy, Zosiu!
+Najodważniejszy, Avo!
 Oglądać, zdecydowanie! Lubię żyć!
 Ten wielki skok wcześniej! Bez dwóch zdań!
-Bardziej, Zosiu! Dużo bardziej!
+Bardziej, Avo! Dużo bardziej!
 
 ## ack_colour | lead | normal
-Mądre słowa Zosi, kochani!
-Mógłbym cię słuchać cały dzień, Zosiu.
-Dokładnie takiej analizy potrzebujemy, Zosiu.
+Mądre słowa Avy, kochani!
+Mógłbym cię słuchać cały dzień, Avo.
+Dokładnie takiej analizy potrzebujemy, Avo.
 Masz całkowitą rację, jak zwykle.
 Przemawia ekspertka!
-Nie mogę się bardziej zgodzić, Zosiu!
+Nie mogę się bardziej zgodzić, Avo!
 
 ## waiting | lead | normal
 Na razie nikogo na odcinku. Zostańcie z nami!
@@ -101,147 +101,147 @@ Czasy spadały przez cały dzień.
 Dziś było już kilka genialnych przejazdów.
 
 ## scene booth_birthday | any
-C: Marku, masz urodziny? Przyniosłeś ciasto.
+C: Davidzie, masz urodziny? Przyniosłeś ciasto.
 L: Nie, to po prostu wtorek.
 C: Ciasto we wtorek?
 L: W kabinie każdy dzień to dzień ciasta!
 
 ## scene lost_voice | any
-L: Zosiu, chyba tracę głos.
+L: Avo, chyba tracę głos.
 C: Od krzyczenia?
 L: Od emocji!
-C: To to samo, Marku.
+C: To to samo, Davidzie.
 
 ## scene paper_notes | any
-C: Nadal używasz papierowych notatek, Marku?
+C: Nadal używasz papierowych notatek, Davidzie?
 L: Piszę na ręce.
 C: To wyjaśnia atrament na twarzy.
 L: To rajdowy tatuaż.
 
 ## scene water_bottle | any
-C: Powinieneś napić się wody, Marku.
+C: Powinieneś napić się wody, Davidzie.
 L: Kawa to przecież głównie woda!
 C: To tak nie działa.
 L: W kabinie działa!
 
 ## scene how_long | any
-L: Jak długo już to robimy, Zosiu?
+L: Jak długo już to robimy, Avo?
 C: Dzisiaj czy w ogóle?
 L: Dzisiaj.
 C: Wystarczająco długo na sześć kaw.
 
 ## scene the_flag | any
-L: Co oznacza żółta flaga, Zosiu?
+L: Co oznacza żółta flaga, Avo?
 C: Niebezpieczeństwo przed nami. Zwolnić.
 L: A czerwona?
 C: Stop. Odcinek przerwany.
 L: A ta w szachownicę?
-C: To wyścigi na torze, Marku. Nie rajdy.
+C: To wyścigi na torze, Davidzie. Nie rajdy.
 
 ## scene viewer_question | any
-C: Widz pyta, jak udaje nam się zachować taki spokój, Marku.
+C: Widz pyta, jak udaje nam się zachować taki spokój, Davidzie.
 L: Jesteśmy spokojni?
 C: Ja jestem.
 L: Ja jestem spokojny w środku!
 
 ## scene the_handbrake | any
-L: Zosiu, mógłbym nauczyć się robić nawrót na ręcznym?
+L: Avo, mógłbym nauczyć się robić nawrót na ręcznym?
 C: Na parkingu, za pozwoleniem, tak.
 L: Za pozwoleniem?
 C: Za bardzo wieloma pozwoleniami. I bez innych aut.
 
 ## scene favourite_number | any
-C: Jaka jest twoja ulubiona liczba, Marku?
+C: Jaka jest twoja ulubiona liczba, Davidzie?
 L: Zero przecinek zero zero jeden!
 C: Najmniejsza różnica, jaka istnieje.
 L: Najbardziej emocjonująca różnica, jaka istnieje!
 
 ## scene rally_breakfast | morning
-L: Co je na śniadanie kierowca rajdowy, Zosiu?
+L: Co je na śniadanie kierowca rajdowy, Avo?
 C: Owsiankę. Powolna energia na długi dzień.
 L: Nie rogalika?
 C: Rogaliki są dla pilotów. Mniej okruchów na opisie. W teorii.
 
 ## scene afternoon_slump | any
-C: To popołudniowy spadek formy, Marku.
+C: To popołudniowy spadek formy, Davidzie.
 L: Nie u mnie!
 C: Nie u kogoś, kto pije tyle kawy.
 
 ## scene good_teamwork | any
-L: Tworzymy dobry zespół, Zosiu.
+L: Tworzymy dobry zespół, Avo.
 C: To prawda. Ty krzyczysz, ja tłumaczę.
 L: Idealna równowaga!
 
 ## scene earplugs | any
-C: Chcesz zatyczki do uszu, Marku?
+C: Chcesz zatyczki do uszu, Davidzie?
 L: Dlaczego?
 C: Dla mnie. Jesteś dziś bardzo głośny.
 L: To miłość do sportu!
 
 ## scene sim_rig | any
-L: Zosiu, jaki masz symulator w domu?
+L: Avo, jaki masz symulator w domu?
 C: Kierownicę, pedały i bardzo stare krzesło.
 L: Mój ma kubełkowy fotel!
 C: A i tak nie umiesz zrobić nawrotu na ręcznym.
 
 ## scene sim_rig_again | any | after sim_rig
-C: Dalej nic z nawrotem na ręcznym w symulatorze, Marku?
+C: Dalej nic z nawrotem na ręcznym w symulatorze, Davidzie?
 L: Zrobiłem jeden! W ścianę!
 C: No, chyba się liczy.
 
 ## scene world_tour | any
-C: Gdyby daily mogły pojechać do dowolnego kraju, Marku, to dokąd?
+C: Gdyby daily mogły pojechać do dowolnego kraju, Davidzie, to dokąd?
 L: Do Japonii! Górskie drogi i niesamowite jedzenie!
 C: Dla mnie Islandia. Rajd po wulkanach.
 L: Rajd po wulkanach!
 C: Bardzo gorące opony.
 
 ## scene coffee_or_rally | any
-L: Zosiu, kawa czy rajdy? Możesz mieć tylko jedno.
+L: Avo, kawa czy rajdy? Możesz mieć tylko jedno.
 C: Rajdy, oczywiście.
 L: Kawa, oczywiście.
 C: Bez kawy byś zasnął.
 L: Bez rajdów też!
 
 ## scene the_wave | any
-C: Sędzia właśnie pomachał do kamery, Marku.
+C: Sędzia właśnie pomachał do kamery, Davidzie.
 L: Cześć, panie sędzio!
 C: On cię nie słyszy.
 L: Ale czuje miłość!
 
 ## scene rally_poet | any
-L: Napisałem wiersz, Zosiu.
+L: Napisałem wiersz, Avo.
 C: O nie.
 L: Szuter fruwa, silnik sunie, a stoper nigdy nie kłamie, bo umie.
 C: W sumie nie jest zły.
 L: Jestem rajdowym poetą!
 
 ## scene poem_again | any | after rally_poet
-C: Jakieś nowe wiersze dzisiaj, Marku?
+C: Jakieś nowe wiersze dzisiaj, Davidzie?
 L: Asfalt gładki, auto mknie, a zegar tyka, wszystko wie.
 C: Robisz postępy.
 L: Praktyka!
 
 ## scene nicknames | any
-C: Marku, masz jakiś przydomek?
-L: Marek "Do Dechy" Marek!
+C: Davidzie, masz jakiś przydomek?
+L: David "Do Dechy" David!
 C: Ktoś ci go nadał?
 L: Sam go sobie nadałem.
 
 ## scene name_debate | any | after nicknames
-L: Zosiu, potrzebuję przydomka dla ciebie.
+L: Avo, potrzebuję przydomka dla ciebie.
 C: Proszę, nie.
-L: Zosia "Stoper"!
+L: Ava "Stoper"!
 C: Właściwie całkiem mi się to podoba.
 
 ## scene booth_window | studio
-C: Szkoda, że nie widzimy odcinka stąd, Marku.
+C: Szkoda, że nie widzimy odcinka stąd, Davidzie.
 L: Widzimy! Na ekranach!
 C: To nie to samo, co być tam.
 L: Ekrany są bardzo duże!
 
 ## scene weekend_drive | weekend
-L: Jedziesz gdzieś w weekend, Zosiu?
+L: Jedziesz gdzieś w weekend, Avo?
 C: Bardzo powoli, do sklepu.
 L: Żadnych yumpów?
 C: Nie w drodze do sklepu.

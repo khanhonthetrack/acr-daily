@@ -110,7 +110,7 @@ KINDS_BY = {'en': KINDS, 'fr': {
     'top': ['{n} è in testa alla classifica oggi.', 'Il tempo da battere oggi è di {n}.', '{n} detta il ritmo oggi.',
             'Al comando oggi c\'è {n}.'],
     # (TV's reporter: the booth hands over with the driver's name, tvshow.Reporter)
-    'interview': ['La nostra inviata ha appena parlato con {n}!', 'A bordo prova, la nostra inviata ha raggiunto {n}!', 'La nostra inviata ha fatto due chiacchiere con {n}!'],
+    'interview': ['Il nostro inviato ha appena parlato con {n}!', 'A bordo prova, il nostro inviato ha raggiunto {n}!', 'Il nostro inviato ha fatto due chiacchiere con {n}!'],
 }, 'ja': {
     'join': ['{n}の走りを見てみましょう。', 'ステージ上の{n}です。', 'ここで{n}に切り替えます。',
              '{n}の様子はどうでしょうか。', 'さあ、{n}です。'],
@@ -130,7 +130,7 @@ KINDS_BY = {'en': KINDS, 'fr': {
     'top': ['{n} führt heute die Wertung an.', 'Die Zeit, die es heute zu schlagen gilt, gehört {n}.',
             '{n} gibt heute das Tempo vor.', 'An der Spitze heute: {n}.'],
     # (TV's reporter: the booth hands over with the driver's name, tvshow.Reporter)
-    'interview': ['Unsere Reporterin hat gerade mit {n} gesprochen!', 'An der Strecke hat unsere Reporterin {n} getroffen!', 'Unsere Reporterin hat sich mit {n} unterhalten!'],
+    'interview': ['Unser Reporter hat gerade mit {n} gesprochen!', 'An der Strecke hat unser Reporter {n} getroffen!', 'Unser Reporter hat sich mit {n} unterhalten!'],
 }, 'es': {
     'join': ['Vamos con {n} en el tramo.', 'Aquí está {n}, en pleno tramo.', 'Pasamos a {n}.',
              'Veamos cómo le va a {n}.', 'Y ahora, turno de {n}.'],
@@ -140,7 +140,7 @@ KINDS_BY = {'en': KINDS, 'fr': {
     'top': ['{n} lidera la clasificación hoy.', 'El tiempo a batir hoy es de {n}.', '{n} marca el ritmo hoy.',
             'En cabeza hoy, {n}.'],
     # (TV's reporter: the booth hands over with the driver's name, tvshow.Reporter)
-    'interview': ['¡Nuestra reportera acaba de hablar con {n}!', '¡A pie de tramo, nuestra reportera ha pillado a {n}!', '¡Nuestra reportera ha charlado con {n}!'],
+    'interview': ['¡Nuestro reportero acaba de hablar con {n}!', '¡A pie de tramo, nuestro reportero ha pillado a {n}!', '¡Nuestro reportero ha charlado con {n}!'],
 }, 'pt': {
     'join': ['Vamos com {n} na especial.', 'Aqui está {n}, em plena especial.', 'Vamos para {n} agora.',
              'Vamos ver como está {n}.', 'E agora é a vez de {n}.'],
@@ -150,7 +150,7 @@ KINDS_BY = {'en': KINDS, 'fr': {
     'top': ['{n} lidera a classificação hoje.', 'O tempo a ser batido hoje é de {n}.', '{n} dita o ritmo hoje.',
             'Na liderança hoje, {n}.'],
     # (TV's reporter: the booth hands over with the driver's name, tvshow.Reporter)
-    'interview': ['Nossa repórter acabou de falar com {n}!', 'Na beira da especial, nossa repórter encontrou {n}!', 'Nossa repórter bateu um papo com {n}!'],
+    'interview': ['Nosso repórter acabou de falar com {n}!', 'Na beira da especial, nosso repórter encontrou {n}!', 'Nosso repórter bateu um papo com {n}!'],
 }, 'zh': {
     'join': ['我们来看{n}在赛段上的表现。', '这是{n}，正在赛段上飞驰。', '镜头切换到{n}。', '看看{n}跑得怎么样。',
              '现在轮到{n}。'],
@@ -181,6 +181,141 @@ KINDS_BY = {'en': KINDS, 'fr': {
     # (TV's reporter: the booth hands over with the driver's name, tvshow.Reporter)
     'interview': ['Riporterünk épp beszélt egy versenyzővel: {n}!', 'A pálya szélén riporterünk elcsípett valakit: {n}!', 'Riporterünk interjút készített. A versenyző: {n}!'],
 }}
+# The languages recast as English's three (record.LANG_VOICES: David, Ava and Jimmie; the user, 2 Dec 2026, "Do fully
+# language by language"): every kind English has, several of each per driver (picks), each said by its own voice
+# (KIND_VOICE: Ava's while they drive and at the finish, Jimmie's beside them). DEFAULT: how a default name ("Driver
+# 66534") is said, its digits one by one.
+KINDS_FULL = {'fr': {
+    'join': ['Rejoignons {n} sur la spéciale.', 'Voici {n}, en pleine spéciale.', 'Direction {n} maintenant.',
+             'Voyons comment ça se passe pour {n}.', 'Et maintenant, place à {n}.', 'Allons retrouver {n} sur la spéciale.',
+             'On est avec {n} maintenant.', 'Petit tour du côté de {n}.', 'Voici {n}, déjà lancé.',
+             'Faisons un bout de route avec {n}.', 'On rejoint {n}.', 'Nos caméras sont avec {n} maintenant.'],
+    'drive': ['{n} attaque fort maintenant.', 'C\'est {n}, et ça a l\'air engagé.', '{n} est à fond ici.',
+              'Regardez-moi {n} !', 'Toujours à fond pour {n}.', '{n} se donne vraiment sur cette spéciale.',
+              'Tout en douceur de la part de {n} ici.', 'Allez, {n}, continue !', '{n} trouve son rythme.',
+              'Beaucoup de vitesse pour {n}.', '{n} ne traîne pas !', 'C\'est {n}, qui attaque chaque virage.'],
+    'start': ['{n} attend le départ.', '{n} est en place sur la ligne de départ.', 'Au départ maintenant, {n}.',
+              '{n} attend le signal.', 'Le prochain, c\'est {n}.', '{n} s\'avance jusqu\'au départ.',
+              'Sur la ligne de départ, {n}.', 'On respire un grand coup pour {n} au départ.'],
+    'go': ['Et c\'est parti pour {n} !', '{n} s\'élance !', 'Top départ pour {n} !', 'Et voilà {n} lancé !',
+           'Ça y est, {n} est parti !', '{n} jaillit de la ligne !', 'Allez, allez, {n} !', 'Et {n} est en route !'],
+    'finish': ['Voici {n} à l\'arrivée !', 'Et voilà {n} sur la ligne d\'arrivée !', '{n} boucle la spéciale !',
+               '{n} franchit la ligne !', 'À l\'arrivée, c\'est {n} !', 'Et {n} est rentré !', '{n} arrête le chrono !',
+               'Et {n} passe l\'arrivée !'],
+    'top': ['{n} est en tête du classement aujourd\'hui.', 'Le temps à battre aujourd\'hui appartient à {n}.',
+            '{n} donne le rythme aujourd\'hui.', 'En tête aujourd\'hui, c\'est {n}.',
+            'Tout le monde court après {n} aujourd\'hui.', 'Tout en haut aujourd\'hui, {n}.'],
+    'second': ['{n} est deuxième.', 'En deuxième position, {n}.', 'Ensuite, c\'est {n}, deuxième.',
+               '{n} est deuxième pour l\'instant.', 'Deuxième au classement, {n}.'],
+    'third': ['{n} est troisième.', 'Pour compléter le top trois, {n}.', 'La troisième place est pour {n}.',
+              'Et {n} complète le podium.', 'En troisième, c\'est {n}.'],
+    'board': ['N\'oublions pas {n}, tout là-haut aussi.', 'Gardez un œil sur {n} dans ce classement.',
+              '{n} a un temps très propre là-dedans.', 'Une belle spéciale de {n} aussi.',
+              'J\'aime bien le temps de {n}.'],
+    'sector': ['Ce secteur appartient à {n}.', 'Le plus rapide là-dedans, {n}.', 'Personne ne bat {n} dans ce secteur.',
+               'Ce secteur, c\'est {n}.', '{n} est le plus rapide à cet endroit.'],
+    'stretch': ['{n} est le plus rapide sur ce passage.', 'Regardez la trajectoire de {n} ici.',
+                '{n} passe ici avec le plus de vitesse.', 'C\'est ici que {n} fait la différence.',
+                'Regardez {n} dans ce passage. Tellement engagé.'],
+    'interview': ['Notre reporter vient de parler avec {n} !', 'Au bord de la spéciale, Jimmie a retrouvé {n} !',
+                  'Jimmie a discuté avec {n} !', 'Jimmie a pu dire un mot à {n} !', 'Au bord de la spéciale, Jimmie est avec {n} !'],
+    'winner': ['Et le vainqueur de la session, c\'est {n} !', '{n} remporte la session !', '{n} gagne ! Quelle session !',
+               'La session revient à {n} !', 'Félicitations, {n} ! Vainqueur de la session !'],
+    'cdrive': ['{n} rend ça facile.', 'J\'aime ce que je vois de {n}.', 'Très propre jusqu\'ici pour {n}.',
+               '{n} lit vraiment bien la route.', 'Regardez les mains de {n}. Tellement calme.', '{n} porte beaucoup de vitesse.',
+               'On sent que {n} a bien préparé cette spéciale.', '{n} est courageux ici, David.',
+               'Un pilotage intelligent de {n}. Pas un mètre de perdu.', '{n} a trouvé un vrai rythme.'],
+    'cfinish': ['Belle spéciale de {n}.', 'Une spéciale solide de {n}, David.', '{n} sera content de ça.',
+                'Une spéciale dont {n} peut être fier.', 'Bien piloté, {n}.', '{n} a tout donné là.'],
+    'rep': ['Merci, David ! Je suis avec {n} !', 'Je viens d\'attraper {n}, tout juste sorti de la voiture !',
+            'Merci, les amis ! {n} est juste là avec moi !', 'J\'ai retrouvé {n} à l\'arrivée !',
+            'Un grand sourire pour {n} ici !', 'J\'ai {n} avec moi sur la spéciale !', '{n} est venu tout droit nous voir !',
+            'Merci, David ! Je viens de parler avec {n} !'],
+}}
+KINDS_FULL['ja'] = {
+    'join': ['{n}の走りを見てみましょう。', 'ステージ上の{n}です。', 'ここで{n}に切り替えます。', '{n}の様子はどうでしょうか。',
+             'さあ、{n}です。', 'ステージ上の{n}を追いましょう。', '今は{n}と一緒です。', '{n}をチェックしましょう。',
+             'すでに走っている{n}です。', 'しばらく{n}の走りに同行しましょう。', '{n}に合流します。', 'カメラは{n}をとらえています。'],
+    'drive': ['{n}、攻めています！', 'これが{n}、気合いが入っています。', '{n}、ここは全開です。', '見てください、{n}！',
+              '{n}、まだ全開！', '{n}、このステージに全力です。', '{n}、ここはスムーズ。', 'いけ、{n}、その調子！',
+              '{n}、リズムをつかんできました。', '{n}、スピードがあります。', '{n}、ためらいがありません！',
+              '{n}、すべてのコーナーを攻めています。'],
+    'start': ['{n}がスタートラインにつきました。', 'さあ、{n}、スタートを待ちます。', 'スタート地点には{n}。',
+              '{n}、合図を待っています。', '次は{n}です。', '{n}がスタートへ進みます。', 'スタートラインに{n}。',
+              'スタートで深呼吸、{n}。'],
+    'go': ['{n}、スタート！', '{n}、行ったー！', '{n}が飛び出していきました！', 'そして{n}、出発！', 'さあ{n}、走り出した！',
+           '{n}、ラインから飛び出す！', 'いけいけ、{n}！', '{n}、走り出しました！'],
+    'finish': ['{n}がフィニッシュへ！', 'さあ{n}、ゴールです！', '{n}、フィニッシュラインに帰ってきた！', '{n}がラインを越えた！',
+               'フィニッシュに飛び込んだのは{n}！', '{n}、帰ってきました！', '{n}、タイムを止めた！', '{n}がフィニッシュを通過！'],
+    'top': ['今日のトップは{n}です。', '今日のターゲットタイムは{n}。', '今日のペースを作っているのは{n}。', '首位に立つのは{n}です。',
+            'みんなが今日追いかけているのは{n}。', '今日の一番上は{n}。'],
+    'second': ['2位は{n}。', '2番手に{n}。', '続いて2位、{n}。', '{n}が今のところ2位。', '順位表の2位は{n}。'],
+    'third': ['3位は{n}。', 'トップスリーを締めくくるのは{n}。', '3位は{n}のもの。', 'そして{n}が表彰台を完成させます。',
+              '3位には{n}。'],
+    'board': ['{n}も忘れてはいけません。', 'この順位表では{n}に注目です。', '{n}はとてもきれいなタイムです。',
+              '{n}もいい走りでした。', '{n}のタイム、好きですね。'],
+    'sector': ['そのセクターは{n}のものです。', 'そこで最速は{n}。', 'そのセクターで{n}に勝てる人はいません。',
+               'あのセクターは{n}。', 'そこでは{n}が一番速いです。'],
+    'stretch': ['この区間は{n}が最速です。', 'ここでの{n}のラインを見てください。', 'ここを一番速く抜けるのは{n}です。',
+                'ここで{n}が差をつけます。', 'この区間の{n}を見てください。思い切りがいい。'],
+    'interview': ['リポーターが{n}に話を聞いてきました！', 'ステージ脇で、ジミーが{n}をつかまえました！',
+                  'ジミーが{n}とお話ししてきました！', 'ジミーが{n}に一言もらいました！', 'ステージ脇で、ジミーが{n}と一緒です！'],
+    'winner': ['セッションの勝者は{n}！', '{n}がセッションを制しました！', '{n}の勝利！なんというセッション！',
+               'セッションは{n}のもの！', 'おめでとう、{n}！セッション優勝！'],
+    'cdrive': ['{n}、簡単そうに見せますね。', '{n}の走り、いいですね。', 'ここまで{n}はとてもクリーン。',
+               '{n}は道をよく読んでいます。', '{n}の手元を見てください。とても落ち着いています。', '{n}、いいスピードを保っています。',
+               '{n}はこのステージをよく研究してきましたね。', '{n}、ここは勇敢です、デイビッドさん。',
+               '{n}の賢い走り。1メートルも無駄がありません。', '{n}、本当のリズムを見つけました。'],
+    'cfinish': ['{n}、いい走りでした。', '{n}の堅実な走りですね、デイビッドさん。', '{n}も満足でしょう。',
+                '{n}が誇れる走りです。', 'よく走りました、{n}。', '{n}、全部出し切りました。'],
+    'rep': ['ありがとう、デイビッド！{n}と一緒です！', '車から降りたばかりの{n}をつかまえました！',
+            'ありがとう！{n}がここにいます！', 'フィニッシュで{n}に会えました！', 'こちら、{n}が満面の笑みです！',
+            'ステージで{n}と一緒です！', '{n}がまっすぐ会いに来てくれました！', 'ありがとう、デイビッド！今{n}と話しました！'],
+}
+KINDS_FULL['pl'] = {        # (the name in the nominative: after a colon, or as the subject)
+    'join': ['Na trasie: {n}.', 'Teraz zobaczmy, jak jedzie {n}.', 'Przełączamy się. Kierowca: {n}.',
+             'Sprawdźmy, jak idzie. Na odcinku {n}.', 'A teraz {n}.', 'Na odcinku jest już {n}.', 'Jesteśmy z kierowcą: {n}.',
+             'Zaglądamy na trasę. Jedzie {n}.', 'Już na trasie: {n}.', 'Przejedźmy się kawałek. Za kierownicą {n}.',
+             'Dołączamy. Na trasie {n}.', 'Nasze kamery pokazują: {n}.'],
+    'drive': ['Mocno atakuje {n}.', 'To {n}, i widać zaangażowanie.', 'Pełny gaz! To {n}.', 'Patrzcie, jak jedzie {n}!',
+              'Wciąż na pełnym gazie: {n}.', 'Daje z siebie wszystko na tym odcinku {n}.', 'Płynnie tutaj jedzie {n}.',
+              'Dawaj, dawaj! Jedzie {n}!', 'Łapie rytm {n}.', 'Dużo prędkości! To {n}.', 'Nie zwalnia {n}!',
+              'Atakuje każdy zakręt {n}.'],
+    'start': ['Na starcie: {n}.', 'Przy linii startu stoi {n}.', 'Czeka na start: {n}.', 'Czeka na sygnał {n}.',
+              'Następny: {n}.', 'Podjeżdża do startu {n}.', 'Na linii startu teraz: {n}.', 'Głęboki oddech na starcie. To {n}.'],
+    'go': ['Rusza {n}!', 'I startuje {n}!', 'Pojechał! {n} na trasie!', 'Jedzie {n}!', 'I ruszył! To {n}!',
+           'Wystrzelił z linii startu {n}!', 'Dawaj, dawaj! Jedzie {n}!', 'Już w drodze: {n}!'],
+    'finish': ['Na mecie: {n}!', 'I jest na mecie {n}!', 'Linię mety przecina {n}!', 'Dojeżdża do mety {n}!',
+               'Na metę wpada {n}!', 'Jest w domu! {n}!', 'Zatrzymuje zegar {n}!', 'Przez metę przejeżdża {n}!'],
+    'top': ['Dziś prowadzi {n}.', 'Czas do pobicia dziś ustanowił {n}.', 'Tempo dziś dyktuje {n}.', 'Na czele dzisiaj: {n}.',
+            'Dziś wszyscy gonią tego kierowcę: {n}.', 'Na samej górze dzisiaj: {n}.'],
+    'second': ['Drugie miejsce: {n}.', 'Na drugiej pozycji {n}.', 'Dalej, na drugim miejscu, {n}.',
+               'Na razie drugi jest {n}.', 'Drugi w tabeli: {n}.'],
+    'third': ['Trzecie miejsce: {n}.', 'Pierwszą trójkę zamyka {n}.', 'Trzecie miejsce zajmuje {n}.',
+              'I podium uzupełnia {n}.', 'Na trzecim miejscu {n}.'],
+    'board': ['Nie zapominajmy, wysoko jest też {n}.', 'W tej tabeli warto obserwować kierowcę: {n}.',
+              'Bardzo czysty czas ma tu {n}.', 'Mocny przejazd zaliczył też {n}.', 'Podoba mi się czas, który ustanowił {n}.'],
+    'sector': ['Ten sektor należy do kierowcy: {n}.', 'Najszybszy tam: {n}.', 'Nikt nie pokonał w tym sektorze kierowcy: {n}.',
+               'Ten sektor wygrał {n}.', 'Najszybszy w tym miejscu jest {n}.'],
+    'stretch': ['Najszybszy na tym fragmencie jest {n}.', 'Zobaczcie, jaką linię jedzie tu {n}.',
+                'Najwięcej prędkości przenosi tu {n}.', 'Tutaj różnicę robi {n}.',
+                'Patrzcie na ten fragment. Jedzie {n}. Pełne zaangażowanie.'],
+    'interview': ['Nasz reporter właśnie rozmawiał z kierowcą. Oto {n}!', 'Przy trasie Jimmie złapał kierowcę: {n}!',
+                  'Jimmie ma dla nas rozmowę. Kierowca: {n}!', 'Jimmie zamienił słowo z kierowcą: {n}!',
+                  'Przy odcinku jest z Jimmiem kierowca: {n}!'],
+    'winner': ['A zwycięzca sesji to {n}!', 'Sesję wygrywa {n}!', 'Wygrywa {n}! Co za sesja!', 'Sesja dla kierowcy: {n}!',
+               'Gratulacje! Zwycięzca sesji: {n}!'],
+    'cdrive': ['Sprawia, że to wygląda łatwo: {n}.', 'Podoba mi się, jak jedzie {n}.', 'Bardzo czysto do tej pory jedzie {n}.',
+               'Świetnie czyta drogę {n}.', 'Spójrzcie na ręce. To {n}. Pełen spokój.', 'Świetną prędkość niesie {n}.',
+               'Widać, że odrobił lekcje z tego odcinka {n}.', 'Odważnie tu jedzie {n}, Davidzie.',
+               'Mądra jazda. To {n}. Ani metra straty.', 'Prawdziwy rytm złapał {n}.'],
+    'cfinish': ['Dobry przejazd. To był {n}.', 'Solidny przejazd, Davidzie. Za kierownicą {n}.', 'Będzie zadowolony {n}.',
+                'Z tego przejazdu może być dumny {n}.', 'Dobrze pojechane. Brawo, {n}.', 'Dał z siebie wszystko {n}.'],
+    'rep': ['Dzięki, Davidzie! Jest ze mną {n}!', 'Właśnie złapałem kierowcę prosto z auta: {n}!',
+            'Dzięki! Tuż obok mnie stoi {n}!', 'Na mecie spotkałem kierowcę: {n}!', 'Wielki uśmiech tutaj na dole! To {n}!',
+            'Jest ze mną na odcinku {n}!', 'Prosto do nas przyszedł {n}!', 'Dzięki, Davidzie! Właśnie rozmawiałem z kierowcą: {n}!'],
+}
+DEFAULT = {'en': 'Driver', 'fr': 'Pilote', 'ja': 'ドライバー', 'pl': 'Kierowca'}
 LANGS = {'fr': 'fr-FR', 'be': 'fr-FR', 'it': 'it-IT', 'hu': 'hu-HU', 'pt': 'pt-PT', 'br': 'pt-BR', 'es': 'es-ES',
          'de': 'de-DE', 'at': 'de-DE', 'pl': 'pl-PL', 'cz': 'cs-CZ', 'ar': 'es-AR', 'cl': 'es-ES'}
 PREFIX = re.compile(r'^(?:VBR|TNG|EXR|ZZT|BVR|MSC|GFnR|BP|LBR|3 TS|SRR|RFRO|NTF|CQS)(?:[ _.\-]+|(?=[A-Z]))', re.I)
@@ -263,7 +398,7 @@ def say_of(row, say, lang='en'):
     if is_default(name):
         # (no name of their own: "Driver 66534" said digit by digit, the way it shows; the user, 1 Dec 2026: every
         # player's name said)
-        return ('Driver ' + ' '.join(re.sub(r'\D', '', name))) if lang == 'en' else None
+        return (DEFAULT[lang] + ' ' + ' '.join(re.sub(r'\D', '', name))) if lang in DEFAULT else None
     v = say.get(sid) or say.get(name)
     if v is not None and not (lang == 'ja' and re.search(r'[぀-ヿ一-鿿]', name)):
         return v or None                                          # (an empty override: no lines)
@@ -276,10 +411,11 @@ def pick(sid, kind, lang='en'):
 
 
 def picks(sid, kind, lang='en'):
-    """English: the driver's VARIANTS of this kind, different lines, the same every run (by their Steam id)."""
-    if lang != 'en':
+    """English (and a recast language, KINDS_FULL): the driver's VARIANTS of this kind, different lines, the same every
+    run (by their Steam id)."""
+    if lang != 'en' and lang not in KINDS_FULL:
         return [pick(sid, kind, lang)]
-    opts = KINDS_BY[lang][kind]
+    opts = (KINDS_FULL.get(lang) or KINDS_BY[lang])[kind]
     order = sorted(opts, key=lambda t: hashlib.sha1(('%s|%s|%s' % (sid, kind, t)).encode()).hexdigest())
     return order[:min(len(opts), VARIANTS.get(kind, VARIANTS_N))]
 
@@ -301,8 +437,9 @@ def main():
         if not sp or not r.get('steamId'):
             continue
         token = '{%s|%s}' % (name.replace('{', '').replace('}', '').replace('|', '/'), sp)
-        if a.lang == 'en':                     # (several of each kind: a list)
-            lines = {k: [t.replace('{n}', token) for t in picks(r['steamId'], k)] for k in KINDS}
+        if a.lang == 'en' or a.lang in KINDS_FULL:   # (several of each kind: a list)
+            kinds = KINDS if a.lang == 'en' else KINDS_FULL[a.lang]
+            lines = {k: [t.replace('{n}', token) for t in picks(r['steamId'], k, a.lang)] for k in kinds}
         else:
             lines = {k: pick(r['steamId'], k, a.lang).replace('{n}', token) for k in KINDS_BY[a.lang]}
         out.append({'sid': str(r['steamId']), 'name': name, 'lines': lines})

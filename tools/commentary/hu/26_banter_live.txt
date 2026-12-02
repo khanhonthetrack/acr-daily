@@ -1,36 +1,36 @@
 # Hosszabb beszélgetések kettejük között, mint az élő tévében.
 
 ## scene the_perfect_car | any
-L: Ha megépíthetnéd a tökéletes raliautót, Noémi, mi lenne benne?
+L: Ha megépíthetnéd a tökéletes raliautót, Ava, mi lenne benne?
 C: Összkerékhajtás, könnyű karosszéria és egy nagyon erős bukócső.
 L: Pohártartó?
-C: Pohártartó nincs, Tamás.
+C: Pohártartó nincs, David.
 L: Akkor nem tökéletes.
 
 ## scene the_helmet | any
-C: Tamás, van sisakod?
+C: David, van sisakod?
 L: Van egy biciklis sisakom.
 C: Az nem egészen ugyanaz.
 L: Van rajta egy matrica. Egy rali-matrica.
 C: Akkor gyakorlatilag rali-sisak.
 
 ## scene left_or_right | any
-L: Noémi, balosok vagy jobbosok?
+L: Ava, balosok vagy jobbosok?
 C: Jobbosok. Nem tudom, miért.
 L: Én azokat szeretem, amik nem egy fában végződnek.
 C: Ha jól csinálod, az mind ilyen.
 
 ## scene snow_love | any
-L: Havas gyorsaságik, Noémi. Szereted vagy utálod őket?
+L: Havas gyorsaságik, Ava. Szereted vagy utálod őket?
 C: Imádom. Az autó úgy mozog, mint egy balerina.
 L: Egy balerina szöges gumikkal.
 C: Egy nagyon gyors balerina.
 
 ## scene night_stages | any
-L: Éjszakai gyorsaságik, Noémi. Ijesztő vagy izgalmas?
+L: Éjszakai gyorsaságik, Ava. Ijesztő vagy izgalmas?
 C: Mindkettő. A fényszórókban úgy tűnik, mintha mozognának a fák.
 L: És mozognak?
-C: Csak a képzeletedben, Tamás.
+C: Csak a képzeletedben, David.
 
 ## scene longest_stage | any
 C: A leghosszabb gyorsasági, amit valaha láttam, több mint harminc kilométer volt.
@@ -40,28 +40,28 @@ L: Már attól fáj a fejem, hogy rágondolok.
 C: Most képzeld el, hogy fel kell olvasni hozzá az itinert.
 
 ## scene favourite_jump | any
-C: Van kedvenc ugratód, Tamás?
+C: Van kedvenc ugratód, David?
 L: Az, ahol kerékkel lefelé érsz földet.
 C: Ez jó szempont.
 L: Egyszerű ember vagyok.
 
 ## scene the_finish_feeling | any
-L: Milyen érzés átmenni a célvonalon, Noémi?
+L: Milyen érzés átmenni a célvonalon, Ava?
 C: Főleg megkönnyebbülés. Aztán újra menni akarsz.
 L: Azonnal?
 C: Egy csésze tea után.
 
 ## scene the_watch | any
-L: Noémi, a rali emberei miért szeretik annyira az órákat?
+L: Ava, a rali emberei miért szeretik annyira az órákat?
 C: Mert minden másodperc számít.
 L: Én csak a telefonomat használom.
-C: Ezért késel mindig, Tamás.
+C: Ezért késel mindig, David.
 
 ## scene car_wash_again | any
-L: Lemossák az autókat egy gyorsasági után, Noémi?
+L: Lemossák az autókat egy gyorsasági után, Ava?
 C: Néha. Többnyire csak még több sár kerül rájuk.
 L: A sár a raliautó természetes festése.
-C: Ez nagyon költői, Tamás.
+C: Ez nagyon költői, David.
 
 ## scene sat_nav_story | any
 C: Egyszer a navigációm egy rali-gyorsaságin akart átvinni.
@@ -71,16 +71,16 @@ L: Mentél időt?
 C: Egy nagyon-nagyon lassú időt.
 
 ## scene booth_temperature | any
-L: Meleg van itt, Noémi, vagy csak az izgalom?
-C: Te vagy az, Tamás. Folyton kiabálsz.
+L: Meleg van itt, Ava, vagy csak az izgalom?
+C: Te vagy az, David. Folyton kiabálsz.
 L: A kiabálás bemelegítés!
 C: Kinek?
 
 ## scene stage_names | any
-L: Noémi, miért van a gyorsaságiknak ilyen szép nevük?
+L: Ava, miért van a gyorsaságiknak ilyen szép nevük?
 C: A legtöbb a falvakról kapta a nevét.
 L: Szeretnék egy gyorsaságit, ami rólam van elnevezve.
-C: A Tamás-hajtű.
+C: A David-hajtű.
 L: Túl lassú?
 C: Túl hangos.
 
@@ -92,7 +92,7 @@ L: Én is akarok egy rali-kutyát.
 C: Megtanítanád kiabálni.
 
 ## scene engine_choice | any
-L: Turbó vagy szívómotor, Noémi?
+L: Turbó vagy szívómotor, Ava?
 C: Szívómotor. Olyan tiszta a hangja.
 L: Turbó! Az a süvítés!
 C: A süvítés is szép, elismerem.
@@ -106,46 +106,46 @@ L: Mint én az ebéddel.
 C: Pont mint te az ebéddel.
 
 ## scene broadcast_secrets | any
-L: Eláruljak a nézőknek egy fülketitkot, Noémi?
+L: Eláruljak a nézőknek egy fülketitkot, Ava?
 C: Melyiket?
 L: Hogy listát vezetsz a hibáimról.
 C: Egy nagyon hosszú listát.
 L: Ezt nem kellett volna adásban mondanod!
 
 ## scene ten_years | any
-C: Hol látod magad tíz év múlva, Tamás?
+C: Hol látod magad tíz év múlva, David?
 L: Pont itt, ebben a fülkében.
 C: Velem?
 L: Persze, hogy veled!
 C: Akkor sokkal több teára lesz szükségem.
 
 ## scene favourite_era_car | any
-L: Noémi, melyik autót tartanád meg örökre?
+L: Ava, melyik autót tartanád meg örökre?
 C: Egy kis klasszikust. Valami könnyűt és őszintét.
 L: Én egy szörnyet tartanék meg. Valami félelmeteset.
 C: Sosem vezetnéd.
 L: Minden nap nézegetném!
 
 ## scene practise_at_home | any
-L: Gyakorolsz otthon, Noémi?
+L: Gyakorolsz otthon, Ava?
 C: A kanapén megyek végig a gyorsaságin, csukott szemmel.
 L: Segít?
 C: Az elalvásban segít.
 
 ## scene radio_days | any
-L: Gyerekként hallgattál ralit a rádióban, Noémi?
+L: Gyerekként hallgattál ralit a rádióban, Ava?
 C: Persze. És elképzeltem az autókat.
 L: Jobb vagy rosszabb, mint a tévé?
 C: Más. A képzelet egy nagyon gyors autó.
 
 ## scene booth_cushion | any
-C: Tamás, miért ülsz egy párnán?
+C: David, miért ülsz egy párnán?
 L: Hogy magasabbnak tűnjek a kamerában.
 C: Ránk nem néz kamera.
-L: Ez önbizalom kérdése, Noémi.
+L: Ez önbizalom kérdése, Ava.
 
 ## scene clever_codriver | any
-L: Mitől lesz valaki kiváló navigátor, Noémi?
+L: Mitől lesz valaki kiváló navigátor, Ava?
 C: Nyugodt hangtól és tökéletes időzítéstől.
 L: Mint egy rádiós műsorvezető!
 C: Egy rádiós műsorvezető, akit úgy ráznak, mint egy koktélt.
@@ -153,19 +153,19 @@ C: Egy rádiós műsorvezető, akit úgy ráznak, mint egy koktélt.
 ## scene numbers_game | any
 C: Tudtad, hogy egy raliautó nagyjából két másodperc alatt fékez le százról nullára?
 L: A gyomrom nem tud.
-C: Nem a gyomrodról van szó, Tamás.
+C: Nem a gyomrodról van szó, David.
 L: Minden a gyomromról szól.
 
 ## scene sponsor_dreams | any
-L: Ha a fülkének lenne szponzora, Noémi, ki lenne az?
+L: Ha a fülkének lenne szponzora, Ava, ki lenne az?
 C: Egy teamárka.
 L: Egy kávémárka.
 C: Osztoznunk kell.
 L: Egy tea- és kávémárka!
-C: Az egyszerűen egy kávézó, Tamás.
+C: Az egyszerűen egy kávézó, David.
 
 ## scene winter_rally | any
-L: Szereted a téli ralikat, Noémi?
+L: Szereted a téli ralikat, Ava?
 C: Imádom a hófalakat. Mint egy bobpálya fákkal.
 L: És a hideg?
 C: Arra valók a thermozoknik.
@@ -173,19 +173,19 @@ L: Nekem is kellene thermozokni.
 C: Kapsz tőlem karácsonyra.
 
 ## scene how_many_corners | any
-L: Noémi, hány kanyart láttál életedben?
+L: Ava, hány kanyart láttál életedben?
 C: Milliókat.
 L: Van kedvenced?
 C: Azok, amelyekből az autó a túloldalon kijön.
 
 # ---- visszatérő poénok
 ## scene cushion_again | any | after booth_cushion
-C: Új párna, Tamás?
+C: Új párna, David?
 L: Vastagabb. Extra önbizalomhoz.
 C: Még egy kicsi, és beütöd a fejed a plafonba.
 
 ## scene booth_list | any | after broadcast_secrets
-L: Hosszabb lett a hibalistám, Noémi?
+L: Hosszabb lett a hibalistám, Ava?
 C: Elkezdtem egy második oldalt.
 L: Ma?
 C: Ma reggel.

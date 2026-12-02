@@ -3,19 +3,19 @@
 
 # ---- en cualquier momento
 ## scene tea_or_coffee | any
-C: Tristán, ¿te has bebido mi té?
+C: David, ¿te has bebido mi té?
 L: ¿Tu té? Creía que era mi café.
-C: Tenía muchísima leche, Tristán.
+C: Tenía muchísima leche, David.
 L: Eso explica la cara que he puesto. ¡En fin!
 
 ## scene cookies | any
-L: Ximena, ¿me pasas un trozo de tortilla?
-C: Es sin cebolla, Tristán.
+L: Ava, ¿me pasas un trozo de tortilla?
+C: Es sin cebolla, David.
 L: ¿Sin cebolla? ¿Pero tú qué clase de persona eres?
 C: Una persona con buen gusto. Y los trozos los cuento.
 
 ## scene football | any
-L: ¿Viste el partido anoche, Ximena?
+L: ¿Viste el partido anoche, Ava?
 C: Sí, y no quiero hablar de ello.
 L: ¿Tan malo fue?
 C: Peor. Volvamos al rally.
@@ -23,95 +23,95 @@ C: Peor. Volvamos al rally.
 ## scene cold_booth | any
 C: ¿Soy yo, o hace un frío que pela en esta cabina?
 L: La calefacción se estropeó esta mañana. No quería preocuparte.
-C: ¡Tristán!
+C: ¡David!
 L: Tómatelo como solidaridad con los comisarios.
 
 ## scene too_loud | any
-L: Ximena, ¿me oyes bien?
-C: Perfectamente, Tristán. Casi demasiado.
+L: Ava, ¿me oyes bien?
+C: Perfectamente, David. Casi demasiado.
 L: Perdón. Me emociono.
 C: Ya nos hemos dado cuenta.
 
 ## scene emergency_sandwich | any
-C: Tristán, ¿eso es un bocadillo debajo de tu mesa?
+C: David, ¿eso es un bocadillo debajo de tu mesa?
 L: Es para emergencias.
 C: ¿Qué tipo de emergencia necesita un bocadillo?
-L: Un tramo largo, Ximena. Un tramo muy largo.
+L: Un tramo largo, Ava. Un tramo muy largo.
 
 ## scene gravel_vacation | any
-L: Este año estoy pensando en unas vacaciones de rally, Ximena.
+L: Este año estoy pensando en unas vacaciones de rally, Ava.
 C: ¿Vacaciones de rally? ¿Dónde?
 L: Me da igual, mientras haya tierra.
-C: Muy romántico, Tristán.
+C: Muy romántico, David.
 
 ## scene driving_test | any
-C: Tristán, ¿aprobaste el carnet a la primera?
+C: David, ¿aprobaste el carnet a la primera?
 L: A la tercera. Los dos primeros examinadores eran muy estrictos.
 C: ¿Qué pasó?
 L: Puede que tirara del freno de mano en un aparcamiento. ¡Sigamos!
 
 ## scene singing | any
-L: Ximena, esta mañana estabas cantando en el aparcamiento.
+L: Ava, esta mañana estabas cantando en el aparcamiento.
 C: Qué va.
 L: Sí. Sonaba muy bonito.
-C: No vamos a volver a hablar de esto, Tristán.
+C: No vamos a volver a hablar de esto, David.
 
 ## scene handwriting | any
-L: Ximena, no entiendo tu letra.
+L: Ava, no entiendo tu letra.
 C: Pone: mejor tiempo hasta ahora.
 L: Parece una lista de la compra.
 C: Bueno, está en el dorso de una lista de la compra.
 
 ## scene viewer_letter | any
-L: Nos ha llegado una carta de un espectador, Ximena.
+L: Nos ha llegado una carta de un espectador, Ava.
 C: Ay, qué detalle. ¿Qué dice?
 L: Dice: menos charla y más rally.
 C: Es justo. ¡Volvemos!
 
 ## scene mom_watching | any
-L: Mi madre nos está viendo hoy, Ximena.
-C: ¡Hola, mamá de Tristán!
+L: Mi madre nos está viendo hoy, Ava.
+C: ¡Hola, mamá de David!
 L: Dice que eres su favorita.
 C: Tiene muy buen gusto.
 
 ## scene bright_jacket | any
-C: ¿Chaqueta nueva, Tristán?
+C: ¿Chaqueta nueva, David?
 L: ¡Te has dado cuenta! ¿Te gusta?
 C: Es muy... llamativa.
 L: Los comisarios me ven desde el espacio. Esa es la idea.
 
 ## scene second_lunch | any
-L: Ximena, ¿qué comemos hoy?
-C: Comimos hace una hora, Tristán.
+L: Ava, ¿qué comemos hoy?
+C: Comimos hace una hora, David.
 L: ¿Ah, sí? Eso debió de ser el almuerzo.
 C: Te tomaste dos.
 
 ## scene five_am | any
-L: Me he levantado a las cinco para esto, Ximena.
+L: Me he levantado a las cinco para esto, Ava.
 C: ¿A las cinco? ¿Por qué?
 L: Demasiado emocionado para dormir.
-C: Pobrecito Tristán.
+C: Pobrecito David.
 
 ## scene kettle | any
-L: Ximena, ¿cuánto llevamos en antena?
+L: Ava, ¿cuánto llevamos en antena?
 C: Lo suficiente como para necesitar otro té.
 L: Pongo el hervidor.
-C: Tú no sabes usar el hervidor, Tristán.
+C: Tú no sabes usar el hervidor, David.
 
 ## scene accent | any
-C: Tristán, ¿le has puesto cebolla a mi bocadillo de tortilla?
+C: David, ¿le has puesto cebolla a mi bocadillo de tortilla?
 L: Un poquito. Para darle alegría.
 C: Mi tortilla, mis reglas.
-L: Nuestra cabina, Ximena. Nuestras reglas.
+L: Nuestra cabina, Ava. Nuestras reglas.
 
 ## scene joke_school | any
-L: Ximena, ¿por qué volvió el coche de rally al colegio?
+L: Ava, ¿por qué volvió el coche de rally al colegio?
 C: A ver.
 L: Para mejorar sus notas.
-C: Qué malo, Tristán. Malísimo.
+C: Qué malo, David. Malísimo.
 
 ## scene joke_codriver | any
-C: Tristán, tengo uno para ti. ¿Cómo se llama un coche de rally que no para de hablar?
+C: David, tengo uno para ti. ¿Cómo se llama un coche de rally que no para de hablar?
 L: No sé. ¿Cómo?
 C: Un copiloto.
 L: ¡Ja! Que no te oigan decir eso.
@@ -123,140 +123,140 @@ C: ¿Le has puesto nombre a una planta?
 L: Me mantiene tranquilo en los tramos grandes.
 
 ## scene warmup_music | any
-L: Ximena, ¿qué escuchas antes de un programa?
+L: Ava, ¿qué escuchas antes de un programa?
 C: Algo tranquilo. Clásica, normalmente.
 L: Yo escucho motores de rally. En bucle.
 C: Claro que sí.
 
 ## scene sunglasses | any
-C: Tristán, ¿por qué llevas gafas de sol bajo techo?
+C: David, ¿por qué llevas gafas de sol bajo techo?
 L: La clasificación brilla mucho.
-C: Es una pantalla, Tristán.
+C: Es una pantalla, David.
 L: Una pantalla que brilla mucho.
 
 ## scene first_job | any
-L: Ximena, ¿cuál fue tu primer trabajo en el rally?
+L: Ava, ¿cuál fue tu primer trabajo en el rally?
 C: Sujetar un cronómetro en un campo. Bajo la lluvia.
 L: Glamuroso.
-C: Todo el mundo empieza en algún sitio, Tristán.
+C: Todo el mundo empieza en algún sitio, David.
 
 ## scene snack_drawer | any
-C: Tristán, ¿por qué mi cajón está lleno de patatas fritas?
+C: David, ¿por qué mi cajón está lleno de patatas fritas?
 L: Ahora es mi cajón.
 C: ¿Desde cuándo?
 L: Desde que el mío está lleno.
 
 ## scene my_cake | any
-L: ¿Es el cumpleaños de alguien, Ximena? Hay una tarta en la cocina.
-C: Es mi tarta, Tristán.
+L: ¿Es el cumpleaños de alguien, Ava? Hay una tarta en la cocina.
+C: Es mi tarta, David.
 L: ¿Es tu cumpleaños?
 C: No. Es solo mi tarta. Ni la toques.
 
 ## scene the_director | any
-C: Tristán, te vibra el móvil.
+C: David, te vibra el móvil.
 L: Déjalo. Será la realizadora.
-C: Tristán, la realizadora te está haciendo señas.
+C: David, la realizadora te está haciendo señas.
 L: Ah. Todo el mundo a portarse bien.
 
 ## scene morning_run | any
-C: Esta mañana he salido a correr, Tristán.
+C: Esta mañana he salido a correr, David.
 L: ¿Cuánto?
 C: Más o menos lo que mide un tramo.
 L: Fanfarrona. Yo una vez pasé en coche por delante de un gimnasio.
 
 ## scene swap_places | any
-L: Ximena, si nos cambiáramos por los pilotos, ¿cuánto aguantaríamos?
+L: Ava, si nos cambiáramos por los pilotos, ¿cuánto aguantaríamos?
 C: Yo llegaría a la primera curva.
 L: Yo, hasta el coche.
-C: Eso es ser sincero, Tristán.
+C: Eso es ser sincero, David.
 
 ## scene kitchen_notes | any
-C: He empezado a usar notas en casa, Tristán.
+C: He empezado a usar notas en casa, David.
 L: ¿Como qué?
 C: Pasillo, derecha tres a la cocina, hervidor, no cortes.
-L: Ximena, eso es genial.
+L: Ava, eso es genial.
 
 ## scene nose_print | any
-C: Tristán, hay una mancha en la pantalla. Justo en el centro.
+C: David, hay una mancha en la pantalla. Justo en el centro.
 L: No es una mancha. Es mi nariz.
 C: ¿Tu nariz?
 L: La última llegada fue muy emocionante.
 
 ## scene back_to_you | any
-L: Te devuelvo la palabra, Ximena.
-C: Tristán, estabas hablando tú.
-L: ¿Ah, sí? Pues me la devuelvo. Gracias, Ximena.
+L: Te devuelvo la palabra, Ava.
+C: David, estabas hablando tú.
+L: ¿Ah, sí? Pues me la devuelvo. Gracias, Ava.
 
 ## scene favorite_word | any
-L: Ximena, ¿cuál es tu palabra de rally favorita?
+L: Ava, ¿cuál es tu palabra de rally favorita?
 C: Rasante. Cuando el coche despega en un cambio de rasante.
 L: La mía es «a fondo».
-C: Eso son dos palabras, Tristán.
+C: Eso son dos palabras, David.
 L: No si lo dices lo bastante rápido.
 
 ## scene minivan | any
-C: Tristán, ¿qué coche tienes en casa?
+C: David, ¿qué coche tienes en casa?
 L: Un monovolumen.
 C: ¿Un monovolumen?
 L: Es buenísimo en tierra. Supongo. Nunca lo he probado.
 
 ## scene wash_the_car | any
-L: Esta noche hay que lavar este coche, Ximena.
+L: Esta noche hay que lavar este coche, Ava.
 C: Yo no.
 L: ¡Yo no!
-C: Demasiado lento, Tristán. Te toca.
+C: Demasiado lento, David. Te toca.
 
 ## scene new_headphones | any
-L: Ximena, ¿te gustan mis cascos nuevos?
-C: Son enormes, Tristán.
+L: Ava, ¿te gustan mis cascos nuevos?
+C: Son enormes, David.
 L: Son profesionales.
 C: Pareces un piloto de avión diminuto.
 
 ## scene the_bet | any
-L: Ximena, te apuesto un café a que hoy alguien se sale.
-C: Eso no es una apuesta, Tristán. Es una certeza.
+L: Ava, te apuesto un café a que hoy alguien se sale.
+C: Eso no es una apuesta, David. Es una certeza.
 L: Entonces me debes un café.
 C: Buen intento.
 
 ## scene gps | any
-C: Tristán, ¿cómo has venido esta mañana?
+C: David, ¿cómo has venido esta mañana?
 L: He seguido el GPS.
 C: ¿Cuánto has tardado?
 L: Tres horas. Estaba a diez minutos. Necesito un copiloto.
 
 ## scene fast_gloves | any
-L: Ximena, ¿son guantes de piloto?
-C: Son guantes normales, Tristán. Hace frío.
+L: Ava, ¿son guantes de piloto?
+C: Son guantes normales, David. Hace frío.
 L: Parecen muy rápidos.
 C: Gracias. Son unos guantes muy rápidos.
 
 ## scene pizza_debate | any
-L: Piña en la pizza, Ximena. ¿Sí o no?
-C: Ni hablar, Tristán.
+L: Piña en la pizza, Ava. ¿Sí o no?
+C: Ni hablar, David.
 L: Vaya. Creía que éramos amigos.
 C: Lo somos. Por eso te digo la verdad.
 
 ## scene the_fly | any
-C: Hay una mosca en la cabina, Tristán.
+C: Hay una mosca en la cabina, David.
 L: ¿Dónde?
 C: Acaba de posarse en tus notas.
 L: Entonces es la mosca mejor informada del rally.
 
 ## scene pastis | any
-L: Ximena, después del programa, ¿un vermut?
-C: Son las once de la mañana, Tristán.
+L: Ava, después del programa, ¿un vermut?
+C: Son las once de la mañana, David.
 L: En algún sitio es la hora del vermut.
 C: En esta cabina, no.
 
 # ---- nadie en el tramo
 ## scene quiet_out_there | studio
-L: Se ha quedado muy tranquilo ahí fuera, Ximena.
-C: La calma antes de la tormenta, Tristán.
+L: Se ha quedado muy tranquilo ahí fuera, Ava.
+C: La calma antes de la tormenta, David.
 L: O todo el mundo está comiendo.
 C: Seguramente comiendo.
 
 ## scene crossword | studio
-L: Ximena, ¿estás haciendo un crucigrama?
+L: Ava, ¿estás haciendo un crucigrama?
 C: Solo cuando hay calma.
 L: Cinco letras, se desliza sobre tierra.
 C: Drift. Espera, eso no sale, ¿no?
@@ -266,35 +266,35 @@ L: No. Me lo he inventado.
 L: Veo, veo, una cosita que empieza por la A.
 C: Árbol.
 L: ¿Cómo lo has sabido?
-C: Tristán, es un tramo de rally. Siempre es árbol.
+C: David, es un tramo de rally. Siempre es árbol.
 
 ## scene split_dreams | studio
 C: He mirado tanto estos tiempos que los veo al cerrar los ojos.
-L: ¿Con qué sueñas, Ximena?
-C: Con parciales, Tristán. Sobre todo con parciales.
+L: ¿Con qué sueñas, Ava?
+C: Con parciales, David. Sobre todo con parciales.
 
 # ---- un coche en el tramo
 ## scene codriver_says | car
 C: Me pregunto qué estará diciendo el copiloto ahora mismo.
 L: Izquierda cuatro, no cortes, por favor no te salgas.
-C: Eso son casi todas las notas, Tristán.
+C: Eso son casi todas las notas, David.
 
 ## scene no_radio | car
 L: ¿Crees que llevan radio ahí dentro?
-C: Tristán, es un coche de rally. No hay radio.
+C: David, es un coche de rally. No hay radio.
 L: ¿Nada de música?
 C: El motor es la música.
 L: Vale, eso ha sido bonito.
 
 ## scene can_they_hear | car
-L: ¿Crees que nos oyen, Ximena?
+L: ¿Crees que nos oyen, Ava?
 C: Espero que no. Tienen que concentrarse.
 L: ¡Hola! ¡Seguid así!
-C: Tristán, no te oyen.
+C: David, no te oyen.
 L: Me gusta pensar que sí.
 
 ## scene dont_blink | car
-C: No parpadees, Tristán.
+C: No parpadees, David.
 L: ¿Por qué?
 C: Te perderás tres curvas.
 L: No vuelvo a parpadear hasta el final del tramo. Me lloran los ojos.
@@ -302,23 +302,23 @@ L: No vuelvo a parpadear hasta el final del tramo. Me lloran los ojos.
 ## scene mirrors | car
 C: ¿Crees que miran por los retrovisores?
 L: Solo para ver si alguien les alcanza.
-C: Es una contrarreloj, Tristán. No hay nadie detrás.
+C: Es una contrarreloj, David. No hay nadie detrás.
 L: ¡Por eso no miran nunca!
 
 ## scene nervous_chair | car
-L: Estoy más nervioso que ellos, Ximena.
-C: Estás sentado en un sillón cómodo, Tristán.
+L: Estoy más nervioso que ellos, Ava.
+C: Estás sentado en un sillón cómodo, David.
 L: Es un sillón muy nervioso.
 
 ## scene corner_names | car
-C: Cada tramo debería tener curvas con nombre, Tristán.
+C: Cada tramo debería tener curvas con nombre, David.
 L: ¿Cómo llamarías a la última?
 C: La Taza de Té.
 L: ¿Por qué?
 C: Porque casi se derraman.
 
 ## scene backseat | car
-C: Tristán, ¿estás girando el volante desde tu sillón?
+C: David, ¿estás girando el volante desde tu sillón?
 L: No.
 C: Te inclinas en cada curva.
 L: Les ayuda. Estoy seguro.
@@ -330,7 +330,7 @@ C: Grité durante dos kilómetros, y luego me reí durante otros dos.
 L: Suena a un día perfecto.
 
 ## scene alarm_clock | car
-L: Escucha ese motor, Ximena.
+L: Escucha ese motor, Ava.
 C: Precioso, ¿verdad?
 L: Lo pondría de despertador.
 C: No volverías a llegar tarde nunca.

@@ -175,7 +175,7 @@ Quase em casa agora!
 A chegada está chamando!
 
 ## colour_good | colour | high
-Eles estão pilotando muito acima do normal, Macério.
+Eles estão pilotando muito acima do normal, David.
 Esse trecho foi soberbo.
 Totalmente ligados.
 Isso é pilotagem de altíssimo nível.
@@ -195,7 +195,7 @@ Uma passagem limpa, e isso vale muito.
 Da próxima vez vão querer achar um pouco mais.
 
 ## colour_fastest | colour | high
-É uma passagem especial, Macério.
+É uma passagem especial, David.
 Notável. Realmente notável.
 Hoje eles definiram o padrão.
 Agora todo mundo está correndo atrás.
@@ -216,7 +216,7 @@ Depois dessa vão checar as rodas.
 Que reflexo incrível!
 Essa foi de parar o coração.
 Que recuperação.
-Nervos de aço, Macério.
+Nervos de aço, David.
 
 ## colour_reset | colour | normal
 Perderam tempo, mas estão de volta.
@@ -272,14 +272,14 @@ Que bom ter vocês com a gente no ACR Daily TV!
 Bem-vindos ao ACR Daily TV! Vamos achar a ação!
 
 ## welcome_tv_named | lead | high
-Bem-vindos ao ACR Daily TV! Eu sou o Macério, com a Thalita, e estamos ao vivo nas especiais!
-Aqui é o ACR Daily TV! Macério falando, Thalita do meu lado, prontos pro rali!
-Olá e bem-vindos ao ACR Daily TV! Macério e Thalita com vocês o dia inteiro!
+Bem-vindos ao ACR Daily TV! Eu sou o David, com a Ava, e estamos ao vivo nas especiais!
+Aqui é o ACR Daily TV! David falando, Ava do meu lado, prontos pro rali!
+Olá e bem-vindos ao ACR Daily TV! David e Ava com vocês o dia inteiro!
 
 ## intro_reply | colour | normal
-Oi, Macério. Oi, pessoal. Vamos curtir.
+Oi, David. Oi, pessoal. Vamos curtir.
 Que bom estar aqui. Hoje a especial está linda.
-Obrigada, Macério. Minhas anotações estão prontas.
+Obrigada, David. Minhas anotações estão prontas.
 Oi, pessoal. Fiquem à vontade, vai ser bom.
 
 ## stop_long | lead | normal
@@ -319,13 +319,13 @@ Aqui é tudo questão de ritmo.
 Nessa tem que confiar nas notas.
 
 ## colour_ask | colour | normal
-Macério, você acha que eles vão pro topo?
-Macério, eles estão forçando demais?
-Macério, você correria esse risco?
-Macério, qual é o seu palpite?
+David, você acha que eles vão pro topo?
+David, eles estão forçando demais?
+David, você correria esse risco?
+David, qual é o seu palpite?
 
 ## lead_answer | lead | normal
-Eu nunca apostaria contra eles, Thalita!
+Eu nunca apostaria contra eles, Ava!
 Vou guardar meu palpite pra mim!
 A gente vai descobrir junto!
 Cedo demais pra dizer!

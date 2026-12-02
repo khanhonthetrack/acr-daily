@@ -1,264 +1,264 @@
 # I due insieme: si presentano, si parlano, si chiamano per nome. Alessio (lead), Isabella (colour).
 
 ## welcome_named | lead | high
-Buongiorno e benvenuti ad ACR Daily! Sono Alessio, e accanto a me come sempre c'è Isabella.
-Benvenuti ad ACR Daily, a tutti. Sono Alessio, e con me in cabina c'è l'unica e inimitabile Isabella.
-Che piacere avervi qui. Sono Alessio, c'è anche Isabella, e la prova è pronta.
-Ciao a tutti, benvenuti alla daily di oggi. Mi chiamo Alessio, e accanto a me c'è Isabella.
-Benvenuti ad ACR Daily! Alessio al microfono, Isabella al mio fianco, e una prova bellissima per voi.
-Buongiorno e benvenuti. Io sono Alessio, lei è Isabella, e insieme vi faremo vivere ogni curva.
-Benvenuti alla telecronaca. Sono Alessio, e seduta accanto a me, caffè in mano, c'è Isabella.
-Ciao! Alessio e Isabella con voi per la daily di oggi. Forza, facciamo rally!
-Benvenuti ad ACR Daily. Sono Alessio, e ritrovo ancora una volta la nostra esperta di casa, Isabella.
-Ciao a tutti, e benvenuti. Alessio al commento, Isabella all'analisi, e il cronometro sta già correndo.
-Benvenuti ad ACR Daily, dove il cronometro non mente mai. Sono Alessio, insieme a Isabella.
-Benvenuti! Sono Alessio, e accanto a me la donna che conosce ogni curva di ogni prova, Isabella.
-Ciao, ciao! Benvenuti alla daily. Alessio qui, Isabella là, e rally dappertutto.
-Benvenuti ad ACR Daily. Sono Alessio, e con me oggi la voce della ragione, Isabella.
-Benvenuti alla telecronaca. Mi chiamo Alessio, e a tenermi sulla retta via c'è Isabella.
-Buongiorno e benvenuti alla daily. Sono Alessio, e accanto a me Isabella, che ha già preparato il caffè.
-Benvenuti ad ACR Daily! Sono Alessio, c'è Isabella, e gli equipaggi si schierano. Cosa volete di più?
-Buongiorno e benvenuti! Sono Alessio. Alla mia sinistra, il cervello dell'operazione, Isabella.
-Benvenuti ad ACR Daily. Una prova, un tentativo, e due telecronisti emozionatissimi. Io sono Alessio, e lei è Isabella.
-Buongiorno e benvenuti alla daily. Sono Alessio, Isabella è qui, e abbiamo bevuto entrambi troppo caffè.
-Ciao a tutti, benvenuti. È ACR Daily, sono Alessio, e con me la mia complice, Isabella.
-Benvenuti, benvenuti! Alessio qui, con la bravissima Isabella, per un'altra giornata di rally a tutto gas.
+Buongiorno e benvenuti ad ACR Daily! Sono David, e accanto a me come sempre c'è Ava.
+Benvenuti ad ACR Daily, a tutti. Sono David, e con me in cabina c'è l'unica e inimitabile Ava.
+Che piacere avervi qui. Sono David, c'è anche Ava, e la prova è pronta.
+Ciao a tutti, benvenuti alla daily di oggi. Mi chiamo David, e accanto a me c'è Ava.
+Benvenuti ad ACR Daily! David al microfono, Ava al mio fianco, e una prova bellissima per voi.
+Buongiorno e benvenuti. Io sono David, lei è Ava, e insieme vi faremo vivere ogni curva.
+Benvenuti alla telecronaca. Sono David, e seduta accanto a me, caffè in mano, c'è Ava.
+Ciao! David e Ava con voi per la daily di oggi. Forza, facciamo rally!
+Benvenuti ad ACR Daily. Sono David, e ritrovo ancora una volta la nostra esperta di casa, Ava.
+Ciao a tutti, e benvenuti. David al commento, Ava all'analisi, e il cronometro sta già correndo.
+Benvenuti ad ACR Daily, dove il cronometro non mente mai. Sono David, insieme a Ava.
+Benvenuti! Sono David, e accanto a me la donna che conosce ogni curva di ogni prova, Ava.
+Ciao, ciao! Benvenuti alla daily. David qui, Ava là, e rally dappertutto.
+Benvenuti ad ACR Daily. Sono David, e con me oggi la voce della ragione, Ava.
+Benvenuti alla telecronaca. Mi chiamo David, e a tenermi sulla retta via c'è Ava.
+Buongiorno e benvenuti alla daily. Sono David, e accanto a me Ava, che ha già preparato il caffè.
+Benvenuti ad ACR Daily! Sono David, c'è Ava, e gli equipaggi si schierano. Cosa volete di più?
+Buongiorno e benvenuti! Sono David. Alla mia sinistra, il cervello dell'operazione, Ava.
+Benvenuti ad ACR Daily. Una prova, un tentativo, e due telecronisti emozionatissimi. Io sono David, e lei è Ava.
+Buongiorno e benvenuti alla daily. Sono David, Ava è qui, e abbiamo bevuto entrambi troppo caffè.
+Ciao a tutti, benvenuti. È ACR Daily, sono David, e con me la mia complice, Ava.
+Benvenuti, benvenuti! David qui, con la bravissima Ava, per un'altra giornata di rally a tutto gas.
 
 ## welcome_tv_named | lead | high
-Benvenuti su ACR Daily TV! Sono Alessio, e accanto a me c'è Isabella. Seguiamo l'azione ovunque accada.
-Buongiorno e benvenuti su ACR Daily TV. Sono Alessio, Isabella è con me, e siamo in onda tutto il giorno.
-Questo è ACR Daily TV. Sono Alessio, al mio fianco Isabella, e se qualcuno guida, noi ci siamo.
-Benvenuti su ACR Daily TV, la vostra finestra sempre aperta sulle daily. Sono Alessio, insieme a Isabella.
-Ciao a tutti, benvenuti sul canale. Alessio e Isabella con voi su ACR Daily TV.
-Benvenuti su ACR Daily TV. Sono Alessio, Isabella è accanto a me, la regia ha il telecomando, rilassatevi.
-ACR Daily TV è in onda! Sono Alessio, c'è Isabella, e vi troveremo un po' di guida a tutta.
-Benvenuti su ACR Daily TV. Alessio al commento, Isabella all'analisi. Andiamo a trovare qualcuno che guida.
-Benvenuti su ACR Daily TV! Sono Alessio, e accanto a me, con un taccuino nuovo e un caffè ristretto, c'è Isabella.
-Questo è ACR Daily TV, e siamo in diretta. Sono Alessio, insieme come sempre a Isabella.
+Benvenuti su ACR Daily TV! Sono David, e accanto a me c'è Ava. Seguiamo l'azione ovunque accada.
+Buongiorno e benvenuti su ACR Daily TV. Sono David, Ava è con me, e siamo in onda tutto il giorno.
+Questo è ACR Daily TV. Sono David, al mio fianco Ava, e se qualcuno guida, noi ci siamo.
+Benvenuti su ACR Daily TV, la vostra finestra sempre aperta sulle daily. Sono David, insieme a Ava.
+Ciao a tutti, benvenuti sul canale. David e Ava con voi su ACR Daily TV.
+Benvenuti su ACR Daily TV. Sono David, Ava è accanto a me, la regia ha il telecomando, rilassatevi.
+ACR Daily TV è in onda! Sono David, c'è Ava, e vi troveremo un po' di guida a tutta.
+Benvenuti su ACR Daily TV. David al commento, Ava all'analisi. Andiamo a trovare qualcuno che guida.
+Benvenuti su ACR Daily TV! Sono David, e accanto a me, con un taccuino nuovo e un caffè ristretto, c'è Ava.
+Questo è ACR Daily TV, e siamo in diretta. Sono David, insieme come sempre a Ava.
 
 ## intro_reply | colour | normal
-Grazie, Alessio. Felice di essere qui, e che prova abbiamo.
-Grazie, Alessio. Aspettavo questa da stamattina.
-Ciao Alessio, ciao a tutti. Ho studiato questa prova, è un vero esame.
-Grazie, Alessio. E per la cronaca, ho bevuto solo due caffè. Forse tre.
-Contenta di esserci, Alessio. Credo che oggi vedremo degli eroi, e qualche siepe.
-Grazie, Alessio. Un tentativo, nessuna seconda possibilità. Lo adoro.
-Che bello ritrovarti, Alessio. Cominciamo?
-Grazie, Alessio. Il cervello dell'operazione? Accetto volentieri.
-Ciao a tutti. Grazie, Alessio, è sempre un piacere condividere la cabina con te.
-Grazie, Alessio. Il mio consiglio agli equipaggi? Niente eroismi nel primo chilometro.
-Contenta di esserci, Alessio. Ho il taccuino, il cronometro e un tè bello forte.
-Grazie, Alessio. Chi trova il ritmo presto oggi sarà difficilissimo da battere.
-Grazie, Alessio. Ho la sensazione che oggi qualcuno farà qualcosa di speciale.
-Complice, sì. Ma le note le leggo io, Alessio.
-Grazie, Alessio. Restate in strada oggi. Sembra facile. Non lo è.
-Grazie, Alessio. E sì, il caffè l'ho già fatto io. Prego.
-Ciao, Alessio. Mi sembri uno che ha bevuto più caffè di me oggi.
-Grazie, Alessio, e ciao a tutti. Allacciate le cinture, sarà una bella giornata.
-Con piacere, Alessio. La daily non si vince alla prima curva, ma si può perdere.
+Grazie, David. Felice di essere qui, e che prova abbiamo.
+Grazie, David. Aspettavo questa da stamattina.
+Ciao David, ciao a tutti. Ho studiato questa prova, è un vero esame.
+Grazie, David. E per la cronaca, ho bevuto solo due caffè. Forse tre.
+Contenta di esserci, David. Credo che oggi vedremo degli eroi, e qualche siepe.
+Grazie, David. Un tentativo, nessuna seconda possibilità. Lo adoro.
+Che bello ritrovarti, David. Cominciamo?
+Grazie, David. Il cervello dell'operazione? Accetto volentieri.
+Ciao a tutti. Grazie, David, è sempre un piacere condividere la cabina con te.
+Grazie, David. Il mio consiglio agli equipaggi? Niente eroismi nel primo chilometro.
+Contenta di esserci, David. Ho il taccuino, il cronometro e un tè bello forte.
+Grazie, David. Chi trova il ritmo presto oggi sarà difficilissimo da battere.
+Grazie, David. Ho la sensazione che oggi qualcuno farà qualcosa di speciale.
+Complice, sì. Ma le note le leggo io, David.
+Grazie, David. Restate in strada oggi. Sembra facile. Non lo è.
+Grazie, David. E sì, il caffè l'ho già fatto io. Prego.
+Ciao, David. Mi sembri uno che ha bevuto più caffè di me oggi.
+Grazie, David, e ciao a tutti. Allacciate le cinture, sarà una bella giornata.
+Con piacere, David. La daily non si vince alla prima curva, ma si può perdere.
 
 ## ask_chat | lead | normal
-Isabella, ne hai viste tante così. Cosa ti passa per la testa?
-Allora Isabella, qual è il segreto su una prova come questa?
-Isabella, un po' di saggezza mentre guardiamo.
-Cosa ne pensi finora, Isabella?
-Isabella, se fossi in quella macchina adesso, a cosa penseresti?
-Parlami, Isabella. Cosa vedi là fuori?
-Isabella, hai quello sguardo. Qualcosa in mente?
-Isabella, cosa non capisce la gente a casa?
-Un momento tranquillo, Isabella. Insegnaci qualcosa.
-Isabella, qual è il consiglio che daresti a un pilota prima di questa prova?
-Il tuo parere, Isabella?
-Isabella, illuminami. Io sono solo quello che urla.
-Isabella, cosa separa i bravi dai bravissimi qui?
-A te, Isabella. Qualcosa che ti colpisce?
-Isabella, cosa stai scribacchiando su quel taccuino?
-Ti vedo pensare, Isabella. Dai.
-Isabella, com'è davvero stare in macchina su una prova così?
-Isabella, sei molto silenziosa. Di solito vuol dire che hai notato qualcosa.
+Ava, ne hai viste tante così. Cosa ti passa per la testa?
+Allora Ava, qual è il segreto su una prova come questa?
+Ava, un po' di saggezza mentre guardiamo.
+Cosa ne pensi finora, Ava?
+Ava, se fossi in quella macchina adesso, a cosa penseresti?
+Parlami, Ava. Cosa vedi là fuori?
+Ava, hai quello sguardo. Qualcosa in mente?
+Ava, cosa non capisce la gente a casa?
+Un momento tranquillo, Ava. Insegnaci qualcosa.
+Ava, qual è il consiglio che daresti a un pilota prima di questa prova?
+Il tuo parere, Ava?
+Ava, illuminami. Io sono solo quello che urla.
+Ava, cosa separa i bravi dai bravissimi qui?
+A te, Ava. Qualcosa che ti colpisce?
+Ava, cosa stai scribacchiando su quel taccuino?
+Ti vedo pensare, Ava. Dai.
+Ava, com'è davvero stare in macchina su una prova così?
+Ava, sei molto silenziosa. Di solito vuol dire che hai notato qualcosa.
 
 ## ask_car | lead | normal
-Isabella, parlaci di questa macchina.
-Isabella, qual è la storia di questo gioiello?
-Cosa pensi della macchina, Isabella?
-Isabella, tu le macchine le conosci. Cos'ha di speciale questa?
-Isabella, la guideresti volentieri qui?
-Raccontami la macchina, Isabella. A me piace solo il rumore che fa.
+Ava, parlaci di questa macchina.
+Ava, qual è la storia di questo gioiello?
+Cosa pensi della macchina, Ava?
+Ava, tu le macchine le conosci. Cos'ha di speciale questa?
+Ava, la guideresti volentieri qui?
+Raccontami la macchina, Ava. A me piace solo il rumore che fa.
 
 ## ask_moment | lead | high
-Isabella, cos'è successo?
-Cos'hai visto, Isabella?
-Isabella, spiegaci.
-Ooh. Isabella, com'è successo?
-Isabella, cos'è successo lì?
-Isabella, mi serve il tuo occhio esperto.
-Cosa ne pensi, Isabella?
-Isabella, è stato il pilota o la strada?
-Isabella, hai visto?
-Il tuo verdetto su questa, Isabella?
-Isabella, quanto gli è costato?
-Mamma mia. Isabella, cos'è andato storto?
-Isabella, è grave come sembrava?
+Ava, cos'è successo?
+Cos'hai visto, Ava?
+Ava, spiegaci.
+Ooh. Ava, com'è successo?
+Ava, cos'è successo lì?
+Ava, mi serve il tuo occhio esperto.
+Cosa ne pensi, Ava?
+Ava, è stato il pilota o la strada?
+Ava, hai visto?
+Il tuo verdetto su questa, Ava?
+Ava, quanto gli è costato?
+Mamma mia. Ava, cos'è andato storto?
+Ava, è grave come sembrava?
 
 ## ask_finish | lead | high
-Isabella, cosa pensi di questo passaggio?
-Il tuo verdetto, Isabella?
-Isabella, che voto gli dai?
-Cosa ne hai pensato, Isabella?
-Isabella, dove si è vinto e perso il tempo?
-Isabella, un voto da uno a dieci?
-Allora, Isabella, cosa diciamo?
-Isabella, raccontaci questo passaggio.
-Isabella, saresti contenta al loro posto?
-Isabella, riassumicelo.
+Ava, cosa pensi di questo passaggio?
+Il tuo verdetto, Ava?
+Ava, che voto gli dai?
+Cosa ne hai pensato, Ava?
+Ava, dove si è vinto e perso il tempo?
+Ava, un voto da uno a dieci?
+Allora, Ava, cosa diciamo?
+Ava, raccontaci questo passaggio.
+Ava, saresti contenta al loro posto?
+Ava, riassumicelo.
 
 ## ask_studio | lead | normal
-Isabella, spiegaci i tempi.
-Cosa ti dice la classifica, Isabella?
-Isabella, qualcosa ti salta all'occhio in questi numeri?
-Isabella, chi è forte oggi?
-A te, Isabella. Facci capire tutto questo.
-Isabella, dove si guadagna il tempo su questa prova?
-Isabella, c'è un tempo lassù che si può battere?
+Ava, spiegaci i tempi.
+Cosa ti dice la classifica, Ava?
+Ava, qualcosa ti salta all'occhio in questi numeri?
+Ava, chi è forte oggi?
+A te, Ava. Facci capire tutto questo.
+Ava, dove si guadagna il tempo su questa prova?
+Ava, c'è un tempo lassù che si può battere?
 
 ## ack_colour | lead | normal
-Ben detto, Isabella.
-Non potrei essere più d'accordo, Isabella.
-Parole sagge, Isabella.
-Ottima osservazione, Isabella.
+Ben detto, Ava.
+Non potrei essere più d'accordo, Ava.
+Parole sagge, Ava.
+Ottima osservazione, Ava.
 L'avete sentito qui per primi.
-Verissimo, Isabella. Verissimo.
-Isabella, con te imparo qualcosa ogni giorno.
-Esatto, Isabella.
-Me lo segno, Isabella.
-Ed è per questo che l'esperta sei tu, Isabella.
-Assolutamente, Isabella.
-Isabella, dovresti scrivere un libro.
-È esattamente quello che pensavo, Isabella. Più o meno.
-Grazie, Isabella. Affascinante.
-Isabella lo sa. Isabella lo sa sempre.
-Isabella, questa finisce su una maglietta.
-D'accordissimo, Isabella.
+Verissimo, Ava. Verissimo.
+Ava, con te imparo qualcosa ogni giorno.
+Esatto, Ava.
+Me lo segno, Ava.
+Ed è per questo che l'esperta sei tu, Ava.
+Assolutamente, Ava.
+Ava, dovresti scrivere un libro.
+È esattamente quello che pensavo, Ava. Più o meno.
+Grazie, Ava. Affascinante.
+Ava lo sa. Ava lo sa sempre.
+Ava, questa finisce su una maglietta.
+D'accordissimo, Ava.
 
 ## ack_funny | lead | normal
-Ah! Bellissima, Isabella.
-Ah ah! Isabella, oggi sei in forma.
-Isabella! Mi è quasi andato il caffè di traverso.
-Ah! Questa te la rubo, Isabella.
-Oh, Isabella. Sei terribile. La adoro.
+Ah! Bellissima, Ava.
+Ah ah! Ava, oggi sei in forma.
+Ava! Mi è quasi andato il caffè di traverso.
+Ah! Questa te la rubo, Ava.
+Oh, Ava. Sei terribile. La adoro.
 Ah! Questa va dritta tra le papere.
-Isabella, per favore, cerco di restare professionale.
-Ah! Fantastica, Isabella.
-Isabella, smettila! Ah!
+Ava, per favore, cerco di restare professionale.
+Ah! Fantastica, Ava.
+Ava, smettila! Ah!
 Ah! Farò finta di non aver sentito.
 
 ## colour_ask | colour | normal
-Cosa dici, Alessio, riescono a tenere questo ritmo fino alla fine?
-Alessio, sinceramente, come finisce secondo te questo passaggio?
-Alessio, firmeresti per questo ritmo se fossi al loro posto?
-Allora Alessio, è un passaggio da primi dieci o no?
-Alessio, stanno spingendo troppo, secondo te?
-Cosa ti dice l'istinto su questo, Alessio?
-Alessio, se dovessi scommettere, dove arrivano?
-Alessio, pronostici?
-Credi che possano trovare ancora qualcosa, Alessio?
-Dai, Alessio. Dove finirà questo?
+Cosa dici, David, riescono a tenere questo ritmo fino alla fine?
+David, sinceramente, come finisce secondo te questo passaggio?
+David, firmeresti per questo ritmo se fossi al loro posto?
+Allora David, è un passaggio da primi dieci o no?
+David, stanno spingendo troppo, secondo te?
+Cosa ti dice l'istinto su questo, David?
+David, se dovessi scommettere, dove arrivano?
+David, pronostici?
+Credi che possano trovare ancora qualcosa, David?
+Dai, David. Dove finirà questo?
 
 ## lead_answer | lead | normal
-Chiedimelo al traguardo, Isabella. Questa prova mi ha già fregato.
-Troppo presto per dirlo, Isabella. Ma sto guardando bene.
-Non faccio mai pronostici, Isabella. Mi si ritorcono sempre contro.
-Sinceramente? Non ne ho idea, Isabella. È questo il bello.
-Lo scopriremo presto, Isabella.
-Isabella, l'istinto mi dice una cosa, la testa un'altra. Guardiamo.
-Te lo dico quando avranno tagliato il traguardo, Isabella.
-Isabella, decide il cronometro, e al cronometro non importa cosa penso io.
-Ah, da me un pronostico non lo avrai, Isabella.
-Non portiamo sfortuna, Isabella.
+Chiedimelo al traguardo, Ava. Questa prova mi ha già fregato.
+Troppo presto per dirlo, Ava. Ma sto guardando bene.
+Non faccio mai pronostici, Ava. Mi si ritorcono sempre contro.
+Sinceramente? Non ne ho idea, Ava. È questo il bello.
+Lo scopriremo presto, Ava.
+Ava, l'istinto mi dice una cosa, la testa un'altra. Guardiamo.
+Te lo dico quando avranno tagliato il traguardo, Ava.
+Ava, decide il cronometro, e al cronometro non importa cosa penso io.
+Ah, da me un pronostico non lo avrai, Ava.
+Non portiamo sfortuna, Ava.
 
 ## cut_in | lead | high
-Scusa Isabella, tieni quel pensiero!
-Aspetta, Isabella, guarda qui!
-Scusa se ti interrompo, Isabella!
-Aspetta, aspetta, Isabella, guarda!
-Isabella, scusa, dobbiamo andare qui!
-Un secondo, Isabella!
-Oh, scusa Isabella, sta succedendo qualcosa!
-Isabella, ci torniamo dopo. Guarda qui!
+Scusa Ava, tieni quel pensiero!
+Aspetta, Ava, guarda qui!
+Scusa se ti interrompo, Ava!
+Aspetta, aspetta, Ava, guarda!
+Ava, scusa, dobbiamo andare qui!
+Un secondo, Ava!
+Oh, scusa Ava, sta succedendo qualcosa!
+Ava, ci torniamo dopo. Guarda qui!
 
 ## split_fastest_big | lead | peak
-Isabella, vedi questo intermedio?
-Mamma mia, Isabella, guarda che tempo!
-Isabella! È molto sotto il migliore!
+Ava, vedi questo intermedio?
+Mamma mia, Ava, guarda che tempo!
+Ava! È molto sotto il migliore!
 
 ## split_fastest_small | lead | high
-Isabella, è più veloce di tutti a questo punto!
-Guarda qui, Isabella, sono davanti!
+Ava, è più veloce di tutti a questo punto!
+Guarda qui, Ava, sono davanti!
 
 ## stop | lead | peak
-Oh no! Isabella, si sono fermati!
-Isabella, non si muovono!
+Oh no! Ava, si sono fermati!
+Ava, non si muovono!
 
 ## impact | lead | peak
-Ooh, Isabella, che botta!
-Ahi! Isabella, hai sentito?
+Ooh, Ava, che botta!
+Ahi! Ava, hai sentito?
 
 ## big_moment | lead | peak
-Whoa! Isabella, hai visto?
-Isabella! Per poco non era un disastro!
+Whoa! Ava, hai visto?
+Ava! Per poco non era un disastro!
 
 ## jump | lead | high
-Isabella, guarda che salto!
-Volano, Isabella!
+Ava, guarda che salto!
+Volano, Ava!
 
 ## finish_fastest | lead | peak
-Ce l'hanno fatta, Isabella! Miglior tempo di giornata!
-Isabella, è il nuovo riferimento! Incredibile!
+Ce l'hanno fatta, Ava! Miglior tempo di giornata!
+Ava, è il nuovo riferimento! Incredibile!
 
 ## colour_good | colour | high
-Alessio, è davvero impressionante.
-Te l'avevo detto, Alessio. Questo sembrava veloce.
-Oh, mi piace, Alessio. Impegno vero.
-È una dichiarazione d'intenti, Alessio.
+David, è davvero impressionante.
+Te l'avevo detto, David. Questo sembrava veloce.
+Oh, mi piace, David. Impegno vero.
+È una dichiarazione d'intenti, David.
 
 ## colour_bad | colour | calm
-Non ideale, Alessio. Per niente.
-Farà male, Alessio. Ma c'è ancora strada.
-Alessio, credo che saranno un po' delusi.
+Non ideale, David. Per niente.
+Farà male, David. Ma c'è ancora strada.
+David, credo che saranno un po' delusi.
 
 ## colour_finish | colour | normal
-Beh, Alessio, credo che saranno abbastanza contenti.
-Alessio, c'è tanto da imparare da un passaggio così.
-Uno sforzo solido, Alessio. Niente di stupido, e conta tanto.
-Sai una cosa, Alessio? Avrei firmato prima del via.
+Beh, David, credo che saranno abbastanza contenti.
+David, c'è tanto da imparare da un passaggio così.
+Uno sforzo solido, David. Niente di stupido, e conta tanto.
+Sai una cosa, David? Avrei firmato prima del via.
 
 ## colour_fastest | colour | high
-Alessio, è stato magnifico. Assolutamente magnifico.
-Oh, Alessio, è un passaggio speciale. Ho la pelle d'oca.
-Alessio, quel tempo sarà durissimo da battere.
+David, è stato magnifico. Assolutamente magnifico.
+Oh, David, è un passaggio speciale. Ho la pelle d'oca.
+David, quel tempo sarà durissimo da battere.
 
 ## colour_stop | colour | normal
-Oh mamma, Alessio. Credo abbiano trovato il paesaggio.
-Beh, Alessio, è il rischio su una prova così.
-È straziante, Alessio. Vediamo se riescono a ripartire.
+Oh mamma, David. Credo abbiano trovato il paesaggio.
+Beh, David, è il rischio su una prova così.
+È straziante, David. Vediamo se riescono a ripartire.
 
 ## colour_impact | colour | normal
-Alessio, l'ho sentito fin qui.
-Sembrava costoso, Alessio.
+David, l'ho sentito fin qui.
+Sembrava costoso, David.
 
 ## colour_moment | colour | normal
-Alessio, credo che gli sia costato qualche anno di vita.
-Oh, Alessio, trattenevo il fiato.
-Alessio, il navigatore avrà qualcosa da dire.
+David, credo che gli sia costato qualche anno di vita.
+Oh, David, trattenevo il fiato.
+David, il navigatore avrà qualcosa da dire.
 
 ## colour_reset | colour | normal
-Beh, Alessio, è un modo per tornare in strada.
-Di nuovo in strada, Alessio. Tempo perso, ma sono ancora in gioco.
+Beh, David, è un modo per tornare in strada.
+Di nuovo in strada, David. Tempo perso, ma sono ancora in gioco.
 
 ## colour_launch | colour | normal
-Bella partenza, Alessio. Pulita al via.
-Alessio, le prime curve ci diranno tanto.
+Bella partenza, David. Pulita al via.
+David, le prime curve ci diranno tanto.
 
 ## colour_jump | colour | normal
-Alessio, mi piacerebbe sapere com'è stato quell'atterraggio.
-Bel salto, Alessio. E atterraggio dritto.
+David, mi piacerebbe sapere com'è stato quell'atterraggio.
+Bel salto, David. E atterraggio dritto.

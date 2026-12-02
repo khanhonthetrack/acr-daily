@@ -3,25 +3,25 @@
 # ---- un ritmo tranquillo
 ## scene not_woken_up | slow
 L: Guidano come se non si fossero ancora svegliati.
-C: Forse hanno bisogno di un caffè, Alessio.
+C: Forse hanno bisogno di un caffè, David.
 L: Oh, un caffè lo prenderei anch'io. Un cappuccino, per favore.
 C: Ah! Facciamo due. Bene, andiamo avanti.
 
 ## scene extra_shot | slow
-L: Sembra che siano appena usciti dal letto, Isabella.
+L: Sembra che siano appena usciti dal letto, Ava.
 C: Qualcuno gli porti un caffè.
 L: Un doppio. Bello ristretto.
-C: Un doppio ristretto, Alessio. E poi guardiamo.
+C: Un doppio ristretto, David. E poi guardiamo.
 
 ## scene sunday_drive | slow
-C: È una gita della domenica, Alessio.
+C: È una gita della domenica, David.
 L: Una bella gita della domenica. Cestino da picnic dietro.
 C: Pane, salame, tutto quanto.
 L: Adesso ho fame. Guardiamo il cronometro, va'.
 
 ## scene sightseeing | slow
-L: Isabella, credo che stiano facendo i turisti.
-C: Si godono il panorama, Alessio. Non possiamo biasimarli.
+L: Ava, credo che stiano facendo i turisti.
+C: Si godono il panorama, David. Non possiamo biasimarli.
 L: Credi che si siano fermati per le foto?
 C: Non ancora. Dagli una curva o due.
 
@@ -29,28 +29,28 @@ C: Non ancora. Dagli una curva o due.
 L: Non il passaggio più veloce che abbiamo visto oggi.
 C: No, ma è pulito.
 L: Pulito va bene.
-C: Pulito ti porta al traguardo, Alessio. Veloce ti porta in classifica.
+C: Pulito ti porta al traguardo, David. Veloce ti porta in classifica.
 
 ## scene safety_first | slow
-C: Stanno giocando sul sicuro, Alessio.
+C: Stanno giocando sul sicuro, David.
 L: Prima la sicurezza. La velocità... dopo.
 C: Molto dopo, a quanto pare.
-L: Isabella! Cattiva. Giusta, ma cattiva.
+L: Ava! Cattiva. Giusta, ma cattiva.
 
 ## scene grandma | slow
-L: Mia nonna sarebbe fiera di questo ritmo, Isabella.
+L: Mia nonna sarebbe fiera di questo ritmo, Ava.
 C: Tua nonna va forte?
 L: È terrificante, in realtà.
-C: Allora non credo sia un complimento, Alessio.
+C: Allora non credo sia un complimento, David.
 
 ## scene start_somewhere | slow
 C: Sai, tutti cominciano da qualche parte.
 L: Io ho cominciato in un fosso.
-C: Come tutti noi, Alessio.
+C: Come tutti noi, David.
 L: Alcuni più di una volta.
 
 ## scene lullaby | slow
-L: Se questo passaggio avesse una colonna sonora, Isabella, quale sarebbe?
+L: Se questo passaggio avesse una colonna sonora, Ava, quale sarebbe?
 C: Qualcosa di dolce. Una ninna nanna?
 L: Ah! Non farti sentire.
 C: Sono troppo impegnati per ascoltare. Spero.
@@ -58,32 +58,32 @@ C: Sono troppo impegnati per ascoltare. Spero.
 ## scene made_tea | slow
 C: Dall'ultimo intermedio ho avuto il tempo di farmi un caffè.
 L: Ne hai fatto uno anche per me?
-C: No, Alessio.
+C: No, David.
 L: Allora sto dalla parte del pilota.
 
 ## scene scenic_route | slow
-L: Hanno preso la strada panoramica, Isabella.
-C: C'è una sola strada, Alessio.
+L: Hanno preso la strada panoramica, Ava.
+C: C'è una sola strada, David.
 L: Allora la stanno prendendo in modo panoramico.
 C: È un modo di dirlo.
 
 # ---- veloce
 ## scene had_their_coffee | fast
 L: Qualcuno stamattina ha preso il caffè!
-C: Più di uno, a quanto pare, Alessio.
+C: Più di uno, a quanto pare, David.
 L: Voglio quello che hanno preso loro.
 C: Tu ne hai già bevuti quattro.
 
 ## scene edge_of_seat | fast
-C: Sono sul bordo della sedia, Alessio.
+C: Sono sul bordo della sedia, David.
 L: Anch'io. Per poco non cadevo.
 C: Calma. Uno di noi deve restare professionale.
 
 ## scene tell_your_friends | fast
-L: Isabella, questo va fortissimo.
+L: Ava, questo va fortissimo.
 C: È il tipo di passaggio che racconti agli amici.
 L: Gli sto scrivendo adesso.
-C: Alessio, metti giù il telefono.
+C: David, metti giù il telefono.
 
 ## scene i_said_so | fast
 C: Stamattina avevo detto che oggi qualcuno sarebbe andato forte.
@@ -92,26 +92,26 @@ C: E?
 L: Parliamo d'altro.
 
 ## scene breathe | fast
-L: Mi batte forte il cuore, Isabella.
-C: Respira, Alessio. Dentro e fuori.
+L: Mi batte forte il cuore, Ava.
+C: Respira, David. Dentro e fuori.
 L: Non riesco a respirare. Sono troppo veloci!
 
 ## scene rocket | fast
-L: Quella macchina è un razzo, Isabella.
+L: Quella macchina è un razzo, Ava.
 C: Con un pilota molto coraggioso.
 L: Houston, abbiamo un tempo veloce.
-C: Non portiamo sfortuna, Alessio.
+C: Non portiamo sfortuna, David.
 
 ## scene goosebumps | fast
-C: Ho la pelle d'oca, Alessio.
+C: Ho la pelle d'oca, David.
 L: È la cabina fredda.
-C: È la guida, Alessio.
+C: È la guida, David.
 L: Un po' tutte e due.
 
 # ---- dopo un'uscita
 ## scene the_trees_win | crash
-L: Spero che quella macchina sia assicurata, Isabella.
-C: Io spero che lo siano gli alberi, Alessio.
+L: Spero che quella macchina sia assicurata, Ava.
+C: Io spero che lo siano gli alberi, David.
 L: Gli alberi vincono sempre.
 C: Ogni singola volta.
 
@@ -122,67 +122,67 @@ C: Biscotti e un martello molto grande.
 L: E tanto nastro adesivo.
 
 ## scene tape | crash
-L: Secondo te un po' di nastro adesivo lo sistema, Isabella?
-C: Alessio, nel rally il nastro adesivo sistema tutto.
+L: Secondo te un po' di nastro adesivo lo sistema, Ava?
+C: David, nel rally il nastro adesivo sistema tutto.
 L: Tutto?
 C: Quasi. Nastro adesivo e ottimismo.
 
 ## scene not_on_air | crash
-L: Cosa avrà detto il navigatore dopo questa, Isabella?
-C: Niente che si possa ripetere in diretta, Alessio.
+L: Cosa avrà detto il navigatore dopo questa, Ava?
+C: Niente che si possa ripetere in diretta, David.
 L: Giusto. Giustissimo.
 
 ## scene three_times | crash
-L: Isabella, ti è mai successa una cosa così?
+L: Ava, ti è mai successa una cosa così?
 C: Una volta. Beh, forse tre.
 L: Solo tre?
-C: Tre filmate, Alessio.
+C: Tre filmate, David.
 
 ## scene character | crash
 L: Addio a quella bella vernice.
-C: Era una bella vernice, Alessio.
-L: I graffi sono carattere, Isabella.
+C: Era una bella vernice, David.
+L: I graffi sono carattere, Ava.
 C: Allora adesso quella macchina ha un sacco di carattere.
 
 ## scene deep_breath | crash
 C: Respiro profondo, tutti in quella macchina.
 L: E tutti in questa cabina.
-C: Parla per te, Alessio. Io sono calmissima.
-L: Hai rovesciato il caffè, Isabella.
+C: Parla per te, David. Io sono calmissima.
+L: Hai rovesciato il caffè, Ava.
 
 # ---- il meteo
 ## scene snowman | snow
-L: Isabella, facciamo un pupazzo di neve dopo la diretta?
+L: Ava, facciamo un pupazzo di neve dopo la diretta?
 C: Solo se gli mettiamo il casco.
 L: Affare fatto. E un piccolo volante.
-C: Sei adorabile, Alessio.
+C: Sei adorabile, David.
 
 ## scene hot_chocolate | snow
 C: Con questo tempo voglio una cioccolata calda.
 L: Con la panna?
-C: Ovviamente, Alessio.
+C: Ovviamente, David.
 L: La metto in nota spese.
 
 ## scene studded_sneakers | snow
-L: Ma come fanno a stare in strada con questo, Isabella?
-C: Gomme chiodate, Alessio. Piccole punte di metallo.
+L: Ma come fanno a stare in strada con questo, Ava?
+C: Gomme chiodate, David. Piccole punte di metallo.
 L: Le posso avere per le scarpe da ginnastica?
 C: Per favore, no.
 
 ## scene soggy_sandwich | rain
-L: Sono contento che siamo al chiuso, Isabella.
+L: Sono contento che siamo al chiuso, Ava.
 C: Pensa ai commissari là fuori con gli ombrelli.
 L: E i loro panini fradici.
-C: Niente di peggio di un panino fradicio, Alessio.
+C: Niente di peggio di un panino fradicio, David.
 
 ## scene wipers | rain
 C: I tergicristalli faranno gli straordinari.
 L: Come il mio cervello per stare dietro a questa prova.
-C: Il tuo cervello sta bene, Alessio. Più o meno.
+C: Il tuo cervello sta bene, David. Più o meno.
 
 ## scene milan_fog | fog
-C: Nebbia, Alessio. Ti sentirai a casa.
-L: La nebbia di Milano è diversa, Isabella.
+C: Nebbia, David. Ti sentirai a casa.
+L: La nebbia di Milano è diversa, Ava.
 C: In che senso?
 L: È più elegante.
 
@@ -194,8 +194,8 @@ L: Le macchine da rally fanno più paura.
 
 # ---- l'ora del giorno
 ## scene you_snore | night
-L: Si fa tardi stasera, Isabella.
-C: Sono sveglissima, Alessio. Il rally fa questo effetto.
+L: Si fa tardi stasera, Ava.
+C: Sono sveglissima, David. Il rally fa questo effetto.
 L: Io ho fatto un pisolino a pranzo.
 C: Lo so. Russi.
 
@@ -206,62 +206,62 @@ C: Un film dove l'eroe guida fortissimo al buio.
 L: Il mio genere preferito.
 
 ## scene three_breakfasts | morning
-L: Prova del mattino, Isabella. Hai fatto colazione?
-C: Caffè e cornetto, Alessio.
+L: Prova del mattino, Ava. Hai fatto colazione?
+C: Caffè e cornetto, David.
 L: Io un cornetto. E una brioche. E un cappuccino.
-C: Sono tre colazioni, Alessio.
+C: Sono tre colazioni, David.
 
 ## scene aperitivo | evening
-L: Isabella, è quasi l'ora dell'aperitivo.
-C: Dopo la diretta, Alessio.
+L: Ava, è quasi l'ora dell'aperitivo.
+C: Dopo la diretta, David.
 L: Due olive?
 C: Dopo la diretta.
 
 # ---- il luogo
 ## scene cinnamon_buns | sweden
-L: La Svezia, Isabella. Hai assaggiato le girelle alla cannella?
-C: Troppe, Alessio. Davvero troppe.
+L: La Svezia, Ava. Hai assaggiato le girelle alla cannella?
+C: Troppe, David. Davvero troppe.
 L: Esiste "troppe"?
 C: Non proprio, no.
 
 ## scene sheep | wales
-L: Isabella, quante pecore staranno guardando questa prova?
-C: In Galles? Migliaia, Alessio.
+L: Ava, quante pecore staranno guardando questa prova?
+C: In Galles? Migliaia, David.
 L: Fanno il tifo?
 C: Più che altro masticano.
 
 ## scene casino | montecarlo
-L: Monte Carlo, Isabella! Un giro al casinò dopo la diretta?
+L: Monte Carlo, Ava! Un giro al casinò dopo la diretta?
 C: Preferisco scommettere sul rally.
 L: Su chi scommetteresti?
-C: Su chi ha scelto le gomme giuste, Alessio.
+C: Su chi ha scelto le gomme giuste, David.
 
 ## scene gyros | greece
-L: La Grecia, Isabella. Pensa al cibo.
+L: La Grecia, Ava. Pensa al cibo.
 C: Pesce alla griglia, olive, un'insalata in riva al mare.
 L: E un bel piatto di gyros.
-C: Alessio, torni sempre al cibo.
+C: David, torni sempre al cibo.
 
 ## scene sights | london
-L: Rally a Londra, Isabella! Chi l'avrebbe mai detto?
+L: Rally a Londra, Ava! Chi l'avrebbe mai detto?
 C: Chissà se i piloti stanno spuntando i monumenti.
 L: Big Ben, il Tamigi, una siepe.
-C: Speriamo non la siepe, Alessio.
+C: Speriamo non la siepe, David.
 
 ## scene custard_tarts | portugal
-L: Il Portogallo, Isabella. Hai assaggiato i pastéis de nata?
+L: Il Portogallo, Ava. Hai assaggiato i pastéis de nata?
 C: Assolutamente. Una delizia.
 L: Ne mangerei una dozzina.
-C: Dovresti smaltirli in prova, Alessio.
+C: Dovresti smaltirli in prova, David.
 
 ## scene giraffe | kenya
-L: Il Kenya, Isabella. Vedremo una giraffa?
+L: Il Kenya, Ava. Vedremo una giraffa?
 C: Forse. Sono alte. Ci vedranno prima loro.
 L: Immagina una giraffa che guarda un rally.
 C: Avrebbe il posto migliore.
 
 ## scene tacos | mexico
-C: Il Messico, Alessio. So a cosa stai pensando.
+C: Il Messico, David. So a cosa stai pensando.
 L: Tacos.
 C: Tacos.
 L: Dopo la diretta. Promesso.
@@ -272,33 +272,33 @@ L: Qualcuno le ha contate?
 C: Qualcuno ci ha provato. Gli è girata la testa.
 
 ## scene casa_nostra | italy
-L: Si corre in Italia, Isabella! Siamo a casa!
+L: Si corre in Italia, Ava! Siamo a casa!
 C: Pasta, pizza, gelato.
 L: E rally!
 C: In quest'ordine?
 L: Prima il rally. Poi la pasta. Poi ancora rally.
 
 ## scene alsace_wine | alsace
-L: L'Alsazia, Isabella. Famosa per il vino.
+L: L'Alsazia, Ava. Famosa per il vino.
 C: Non per i piloti. Non prima di stasera.
 L: Certo. Per ora solo acqua.
-C: Molto saggio, Alessio.
+C: Molto saggio, David.
 
 # ---- la macchina
 ## scene monsters | groupb
-L: Il Gruppo B, Isabella. Queste macchine erano pazze.
-C: Mostri, Alessio. Veri mostri.
+L: Il Gruppo B, Ava. Queste macchine erano pazze.
+C: Mostri, David. Veri mostri.
 L: Ne guideresti una?
 C: Una volta. Con molta attenzione. Con gli occhi ben aperti.
 
 ## scene lancia_pride | groupa
-C: La Delta, Alessio. Mi vengono i brividi.
+C: La Delta, David. Mi vengono i brividi.
 L: I poster in camera?
-C: Tutti quanti, Alessio.
+C: Tutti quanti, David.
 L: Anch'io. Proprio accanto ai dinosauri.
 
 ## scene go_kart | rally4
-L: Piccola macchina, grande cuore, Isabella.
+L: Piccola macchina, grande cuore, Ava.
 C: Queste piccole sono così divertenti.
 L: È un kart con le portiere.
 C: È davvero la descrizione perfetta.

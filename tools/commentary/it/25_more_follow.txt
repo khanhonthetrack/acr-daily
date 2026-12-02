@@ -1,7 +1,7 @@
 # Ancora i due che si rispondono (l'esperta dopo il telecronista, le sue domande, la sua risposta).
 
 ## colour_good | colour | high
-È proprio così che si guida questo tratto, Alessio.
+È proprio così che si guida questo tratto, David.
 Bellissimo. Nessun movimento sprecato.
 Di questo intermedio si può essere fieri.
 Stanno leggendo questa strada alla perfezione.
@@ -11,14 +11,14 @@ Splendido. Semplicemente splendido.
 Oggi hanno trovato qualcosa di speciale.
 Un ritmo così non si vede tutti i giorni.
 È la prova di un pilota in gran forma.
-Ogni curva perfetta, Alessio.
+Ogni curva perfetta, David.
 Lo fanno sembrare fin troppo facile.
 Oggi è un equipaggio velocissimo.
 Questa è una vera dichiarazione d'intenti.
 Questo tempo farà preoccupare parecchi.
 
 ## colour_bad | colour | calm
-Questa brucerà un po', Alessio.
+Questa brucerà un po', David.
 Lì hanno perso il ritmo.
 Non è il tratto che volevano.
 Un po' troppo prudenti lì.
@@ -32,7 +32,7 @@ Questa è la parte dura della prova.
 Oggi non sono del tutto in sintonia con la macchina.
 
 ## colour_finish | colour | normal
-Da questa prova impareranno molto, Alessio.
+Da questa prova impareranno molto, David.
 Un arrivo buono e pulito. È questo che conta.
 Credo che ne saranno abbastanza contenti.
 C'è dell'altro, ma è un risultato solido.
@@ -49,7 +49,7 @@ Io ne sarei contenta, sinceramente.
 L'hanno portata a casa. Questo è il rally.
 
 ## colour_fastest | colour | high
-Alessio, è una prova meravigliosa.
+David, è una prova meravigliosa.
 Sarà dura da battere.
 Lì è andato tutto al suo posto.
 Una lezione di guida, dall'inizio alla fine.
@@ -57,7 +57,7 @@ Non credo di aver mai visto questa prova guidata meglio.
 La miglior prova della giornata, e meritata.
 Ricordatevi di questa, tutti quanti.
 Ecco cosa succede quando tutto torna.
-Semplicemente brillante, Alessio.
+Semplicemente brillante, David.
 Sono quasi senza parole. Quasi.
 Oggi hanno alzato l'asticella.
 Che tempo. Che guida.
@@ -65,7 +65,7 @@ Che tempo. Che guida.
 ## colour_stop | colour | normal
 Oh no. Non è lì che volevano essere.
 Speriamo non sia niente di grave.
-È il lato crudele di questo sport, Alessio.
+È il lato crudele di questo sport, David.
 Posso solo immaginare le parole in quella macchina adesso.
 Ogni secondo fermi è un secondo perso.
 Lì c'è qualcosa che non va.
@@ -77,7 +77,7 @@ Speriamo sia solo spento il motore.
 Fa male guardarlo.
 
 ## colour_impact | colour | normal
-Alla macchina avrà fatto male, Alessio.
+Alla macchina avrà fatto male, David.
 Speriamo che le sospensioni abbiano retto.
 Una bella botta. Vediamo se va ancora dritta.
 Quello è sembrato costoso.
@@ -89,7 +89,7 @@ Ahi. Povera macchina.
 Un'altra voce per la lista dei meccanici.
 
 ## colour_moment | colour | high
-È mancato pochissimo, Alessio.
+È mancato pochissimo, David.
 Avranno il battito alle stelle.
 Salvataggio brillante. Brillante.
 Pensavo davvero che fosse finita.
@@ -103,7 +103,7 @@ Tenetevi forte, tutti.
 ## colour_reset | colour | normal
 Di nuovo in strada, ed è questo l'importante.
 Hanno perso tempo, ma sono ancora in gara.
-È successo a tutti i piloti di rally, Alessio.
+È successo a tutti i piloti di rally, David.
 Adesso devono calmarsi e ricostruire il ritmo.
 Non è finita. Tutt'altro.
 Una piccola gita fuori strada, ma sono tornati.
@@ -115,12 +115,12 @@ Via dalla linea con pochissimo pattinamento.
 Una partenza ben provata.
 Buon tempo di reazione.
 Le prime curve ci diranno molto.
-Una partenza sicura, Alessio.
+Una partenza sicura, David.
 Chiaramente l'hanno già fatto.
 Belli calmi alla partenza.
 
 ## colour_jump | colour | normal
-Bell'atterraggio, Alessio.
+Bell'atterraggio, David.
 È un salto grosso da fare in pieno.
 La macchina è atterrata ben bilanciata.
 Coraggiosi sopra il dosso.
@@ -130,7 +130,7 @@ Lì le sospensioni si sono guadagnate lo stipendio.
 Altezza perfetta, atterraggio perfetto.
 
 ## colour_studio | colour | normal
-Guarda i tempi, Alessio. Nel mezzo sono vicinissimi.
+Guarda i tempi, David. Nel mezzo sono vicinissimi.
 La testa della classifica non cambia da un po'.
 I settori oggi raccontano una storia affascinante.
 Già alcune prove molto coraggiose in classifica.
@@ -147,7 +147,7 @@ Adoro quanto è aperta la classifica.
 Ogni prova rimescola tutto.
 
 ## colour_intro | colour | normal
-Questa prova fa tante domande, Alessio.
+Questa prova fa tante domande, David.
 Una strada bellissima, ma morde.
 È una prova dove il ritmo è tutto.
 Oggi è un vero test per i piloti.
@@ -161,7 +161,7 @@ Oggi premierà i piloti più fluidi.
 Non è una prova per deboli di cuore.
 
 ## intro_followup | colour | normal
-Sarà una grande giornata di rally, Alessio.
+Sarà una grande giornata di rally, David.
 Aspettavo questa da tutta la settimana.
 Oggi ci sono tanti piloti coraggiosi in lista.
 Le condizioni sembrano interessanti.
@@ -169,102 +169,102 @@ Speriamo in prove pulite e tempi veloci.
 Credo che oggi vedremo qualche sorpresa.
 Mettetevi comodi. Sarà bella.
 Una grande giornata in classifica, credo.
-Sono pronta, Alessio. Andiamo.
+Sono pronta, David. Andiamo.
 Il caffè è fatto, gli appunti sono pronti. Andiamo.
 
 ## ask_chat | lead | normal
-Isabella, cosa passa adesso per la testa del pilota?
-Isabella, dove staresti attenta su questa prova?
-Isabella, cosa serve qui per una prova perfetta?
-Isabella, qual è la cosa più difficile di questa strada?
-Mi spieghi questo tratto, Isabella?
-Isabella, è una prova per coraggiosi o per furbi?
-Isabella, cosa cambieresti sulla macchina per questa prova?
-Isabella, quanto conta qui il navigatore?
-Isabella, cosa fanno di diverso i più veloci?
-Isabella, qual è la curva che conta di più?
-Isabella, come si resta calmi su una prova così?
-Cosa dobbiamo guardare adesso, Isabella?
+Ava, cosa passa adesso per la testa del pilota?
+Ava, dove staresti attenta su questa prova?
+Ava, cosa serve qui per una prova perfetta?
+Ava, qual è la cosa più difficile di questa strada?
+Mi spieghi questo tratto, Ava?
+Ava, è una prova per coraggiosi o per furbi?
+Ava, cosa cambieresti sulla macchina per questa prova?
+Ava, quanto conta qui il navigatore?
+Ava, cosa fanno di diverso i più veloci?
+Ava, qual è la curva che conta di più?
+Ava, come si resta calmi su una prova così?
+Cosa dobbiamo guardare adesso, Ava?
 
 ## ask_moment | lead | high
-Isabella, come l'hanno salvata?
-Isabella, è stato un errore?
-Isabella, cosa l'ha causato?
-Isabella, hai visto cos'è successo?
-Isabella, quanto è stato grave?
-Isabella, potevano evitarlo?
-Isabella, ma cosa diavolo era?
-Isabella, quanto tempo gli è costato?
+Ava, come l'hanno salvata?
+Ava, è stato un errore?
+Ava, cosa l'ha causato?
+Ava, hai visto cos'è successo?
+Ava, quanto è stato grave?
+Ava, potevano evitarlo?
+Ava, ma cosa diavolo era?
+Ava, quanto tempo gli è costato?
 
 ## ask_finish | lead | high
-Isabella, come la riassumeresti?
-Isabella, dove hanno perso tempo?
-Isabella, dove hanno guadagnato di più?
-Isabella, ti hanno colpita?
-Isabella, possono fare meglio?
+Ava, come la riassumeresti?
+Ava, dove hanno perso tempo?
+Ava, dove hanno guadagnato di più?
+Ava, ti hanno colpita?
+Ava, possono fare meglio?
 
 ## ask_car | lead | normal
-Isabella, cos'ha di speciale questa macchina?
-Isabella, è difficile da guidare questa macchina?
-Isabella, qual è la storia di questa?
-Isabella, porteresti questa macchina su questa prova?
+Ava, cos'ha di speciale questa macchina?
+Ava, è difficile da guidare questa macchina?
+Ava, qual è la storia di questa?
+Ava, porteresti questa macchina su questa prova?
 
 ## ask_studio | lead | normal
-Isabella, cosa ti dicono i numeri?
-Isabella, chi sembra forte in classifica?
-Isabella, qualcuno può battere il miglior tempo?
-Isabella, dove si vince e dove si perde il tempo?
+Ava, cosa ti dicono i numeri?
+Ava, chi sembra forte in classifica?
+Ava, qualcuno può battere il miglior tempo?
+Ava, dove si vince e dove si perde il tempo?
 
 ## ack_colour | lead | normal
-Detto benissimo, Isabella.
-Ha perfettamente senso, Isabella.
-Me lo ricorderò, Isabella.
+Detto benissimo, Ava.
+Ha perfettamente senso, Ava.
+Me lo ricorderò, Ava.
 Perfetto, come sempre.
-L'hai già fatto, vero, Isabella?
+L'hai già fatto, vero, Ava?
 Non avrei potuto dirlo meglio.
-Isabella, sei un'enciclopedia del rally ambulante.
+Ava, sei un'enciclopedia del rally ambulante.
 Verissimo.
 Me lo sto scrivendo.
-Ecco perché ti abbiamo qui, Isabella!
+Ecco perché ti abbiamo qui, Ava!
 Ben detto.
-Ogni volta che parli imparo qualcosa, Isabella.
+Ogni volta che parli imparo qualcosa, Ava.
 
 ## ack_funny | lead | normal
-Ah! Geniale, Isabella!
+Ah! Geniale, Ava!
 Ah ah! Smettila!
-Isabella! Mi fai morire!
+Ava! Mi fai morire!
 Ah! Questa va stampata su una tazza!
 Oh, questa è bella. Ah!
-Ah ah ah! Isabella al cento per cento!
+Ah ah ah! Ava al cento per cento!
 
 ## colour_ask | colour | normal
-Alessio, secondo te reggono?
-Alessio, cosa ti dice l'istinto?
-Alessio, top five o no?
-Alessio, stanno osando troppo?
-Alessio, tu andresti così forte?
-Alessio, come pensi che finisca questa?
+David, secondo te reggono?
+David, cosa ti dice l'istinto?
+David, top five o no?
+David, stanno osando troppo?
+David, tu andresti così forte?
+David, come pensi che finisca questa?
 
 ## lead_answer | lead | normal
-Te lo dico al traguardo, Isabella!
+Te lo dico al traguardo, Ava!
 Il cuore dice sì, la testa dice aspetta!
-Troppo vicino per dirlo, Isabella!
+Troppo vicino per dirlo, Ava!
 Mi piacerebbe tanto dire di sì!
-Non portiamo sfortuna, Isabella!
+Non portiamo sfortuna, Ava!
 Chiedimelo tra due minuti!
-Io non dico niente, Isabella!
+Io non dico niente, Ava!
 Lo sapremo presto!
 
 ## cut_in | lead | high
-Scusa, Isabella, guarda qui!
-Tieni a mente quel pensiero, Isabella!
-Isabella, presto, guarda!
-Aspetta, aspetta, Isabella!
-Isabella, devo interromperti!
-Isabella, sta succedendo qualcosa!
+Scusa, Ava, guarda qui!
+Tieni a mente quel pensiero, Ava!
+Ava, presto, guarda!
+Aspetta, aspetta, Ava!
+Ava, devo interromperti!
+Ava, sta succedendo qualcosa!
 
 ## pace_p1 | colour | high
-Questo è ritmo da vittoria, Alessio.
+Questo è ritmo da vittoria, David.
 In rotta verso il primo posto.
 Ritmo da leader in questo momento.
 Questo li metterebbe primi.
@@ -274,7 +274,7 @@ I più veloci in prova in questo momento.
 In rotta verso il podio.
 Questo è ritmo da podio.
 Primi tre a questo ritmo.
-Il podio è possibile, Alessio.
+Il podio è possibile, David.
 In prova sono in zona podio.
 
 ## pace_top5 | colour | normal
@@ -312,7 +312,7 @@ Una volta ho provato a far derapare così un carrello della spesa. La sicurezza 
 I piloti di rally hanno due velocità: in pieno e pausa pranzo.
 A questo punto le note del navigatore probabilmente dicono solo "aiuto".
 Quella macchina ha visto più alberi di una guardia forestale.
-Alessio guida così. Nei parcheggi. Molto piano.
+David guida così. Nei parcheggi. Molto piano.
 Credo che la macchina sia più coraggiosa del pilota.
 A quanto pare l'habitat naturale di una macchina da rally è il fosso.
 Se quelle gomme potessero parlare, chiederebbero le ferie.
@@ -320,14 +320,14 @@ Se quelle gomme potessero parlare, chiederebbero le ferie.
 Non si sono persi. È la strada che si è spostata.
 
 ## laugh_colour | colour | laugh
-Ah ah ah, oh Alessio.
+Ah ah ah, oh David.
 Ah! Sei ridicolo.
 Ah ah, smettila!
 Ih ih. Oddio.
 Ah ah ah! Che terribile!
 
 ## laugh_lead | lead | laugh
-Ah ah ah! Oh, Isabella!
+Ah ah ah! Oh, Ava!
 Ah! Bellissima!
 Ah ah, questa è geniale!
 Oh oh! Questa è buona!
@@ -346,25 +346,25 @@ Benvenuti, appassionati di rally! Cominciamo!
 Benvenuti! I cronometri sono pronti!
 
 ## welcome_named | lead | high
-Ciao e benvenuti ad ACR Daily! Sono Alessio e, come sempre, con me c'è Isabella. Cominciamo!
-Benvenuti a tutti! Qui Alessio, accanto a me Isabella, e abbiamo una prova fantastica per voi!
-Che piacere vedervi! Sono Alessio, lei è Isabella, e questa è ACR Daily!
-Benvenuti al programma! Sono Alessio, insieme alla splendida Isabella!
-Ciao, appassionati di rally! Alessio e Isabella con voi per la daily di oggi!
+Ciao e benvenuti ad ACR Daily! Sono David e, come sempre, con me c'è Ava. Cominciamo!
+Benvenuti a tutti! Qui David, accanto a me Ava, e abbiamo una prova fantastica per voi!
+Che piacere vedervi! Sono David, lei è Ava, e questa è ACR Daily!
+Benvenuti al programma! Sono David, insieme alla splendida Ava!
+Ciao, appassionati di rally! David e Ava con voi per la daily di oggi!
 
 ## intro_reply | colour | normal
-Grazie, Alessio. Che bello essere qui.
+Grazie, David. Che bello essere qui.
 Ciao a tutti. Che prova abbiamo oggi.
-Grazie, Alessio. Io sono pronta quando vuoi.
-Ciao, Alessio. Vediamo un po' di guida coraggiosa oggi.
-Grazie, Alessio. Sarà una bella giornata.
+Grazie, David. Io sono pronta quando vuoi.
+Ciao, David. Vediamo un po' di guida coraggiosa oggi.
+Grazie, David. Sarà una bella giornata.
 
 ## signoff | lead | normal
 Per ora è tutto dalla cabina. Ci vediamo sulle prove!
 Il tempo è finito! Grazie per aver seguito ACR Daily!
 È tutto da parte nostra. Guidate con prudenza!
 Grazie per essere stati con noi! Alla prossima!
-Da Isabella e da me, a presto!
+Da Ava e da me, a presto!
 
 ## signoff_reply | colour | normal
 Ciao a tutti. Alla prossima!

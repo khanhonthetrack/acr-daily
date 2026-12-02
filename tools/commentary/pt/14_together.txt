@@ -1,264 +1,264 @@
 # Os dois juntos: se apresentam, conversam, se chamam pelo nome. Macério (lead), Thalita (colour).
 
 ## welcome_named | lead | high
-Olá e bem-vindos ao ACR Daily! Eu sou o Macério, e do meu lado, como sempre, a Thalita.
-Bem-vindos ao ACR Daily, pessoal. Eu sou o Macério, e comigo na cabine, a única e inigualável Thalita.
-Que bom ter vocês de volta. Eu sou o Macério, a Thalita também está aqui, e a especial está pronta.
-Olá a todos, bem-vindos à daily de hoje. Meu nome é Macério, e do meu lado está a Thalita.
-Bem-vindos ao ACR Daily! Macério no microfone, Thalita do meu lado, e uma especial linda para vocês.
-Olá e bem-vindos. Eu sou o Macério, essa é a Thalita, e juntos vamos contar cada curva para vocês.
-Bem-vindos à transmissão. Eu sou o Macério, e sentada do meu lado, de café na mão, a Thalita.
-Olá! Aqui são o Macério e a Thalita com a daily de hoje. Vamos lá, é hora de rali!
-Bem-vindos ao ACR Daily. Eu sou o Macério, e mais uma vez com a nossa especialista da casa, a Thalita.
-Olá pessoal, e bem-vindos. Macério na narração, Thalita nos comentários, e o cronômetro já está rodando.
-Bem-vindos ao ACR Daily, onde o cronômetro nunca mente. Eu sou o Macério, com a Thalita.
-Bem-vindos! Eu sou o Macério, e do meu lado, a pessoa que conhece cada curva de cada especial, a Thalita.
-Olá, olá! Bem-vindos à daily. Macério aqui, Thalita ali, e rali para todo lado.
-Bem-vindos ao ACR Daily. Eu sou o Macério, e hoje comigo, a voz da razão, a Thalita.
-Bem-vindos à transmissão. Meu nome é Macério, e para me manter na linha, a Thalita.
-Olá e bem-vindos à daily de hoje. Eu sou o Macério, e do meu lado a Thalita, que já passou o café.
-Bem-vindos ao ACR Daily! Eu sou o Macério, a Thalita está aqui, e as duplas estão na fila. Precisa de mais?
-Olá e bem-vindos! Eu sou o Macério. À minha esquerda, o cérebro da operação, a Thalita.
-Bem-vindos ao ACR Daily. Uma especial, uma tentativa e dois comentaristas muito empolgados. Eu sou o Macério, e essa é a Thalita.
-Olá e bem-vindos à daily. Eu sou o Macério, a Thalita está do meu lado, e nós dois tomamos café demais.
-Olá a todos, bem-vindos. Esse é o ACR Daily, eu sou o Macério, e comigo, minha parceira de crime, a Thalita.
-Bem-vindos, bem-vindos! Macério aqui, com a brilhante Thalita, para mais um dia de rali de pé embaixo.
+Olá e bem-vindos ao ACR Daily! Eu sou o David, e do meu lado, como sempre, a Ava.
+Bem-vindos ao ACR Daily, pessoal. Eu sou o David, e comigo na cabine, a única e inigualável Ava.
+Que bom ter vocês de volta. Eu sou o David, a Ava também está aqui, e a especial está pronta.
+Olá a todos, bem-vindos à daily de hoje. Meu nome é David, e do meu lado está a Ava.
+Bem-vindos ao ACR Daily! David no microfone, Ava do meu lado, e uma especial linda para vocês.
+Olá e bem-vindos. Eu sou o David, essa é a Ava, e juntos vamos contar cada curva para vocês.
+Bem-vindos à transmissão. Eu sou o David, e sentada do meu lado, de café na mão, a Ava.
+Olá! Aqui são o David e a Ava com a daily de hoje. Vamos lá, é hora de rali!
+Bem-vindos ao ACR Daily. Eu sou o David, e mais uma vez com a nossa especialista da casa, a Ava.
+Olá pessoal, e bem-vindos. David na narração, Ava nos comentários, e o cronômetro já está rodando.
+Bem-vindos ao ACR Daily, onde o cronômetro nunca mente. Eu sou o David, com a Ava.
+Bem-vindos! Eu sou o David, e do meu lado, a pessoa que conhece cada curva de cada especial, a Ava.
+Olá, olá! Bem-vindos à daily. David aqui, Ava ali, e rali para todo lado.
+Bem-vindos ao ACR Daily. Eu sou o David, e hoje comigo, a voz da razão, a Ava.
+Bem-vindos à transmissão. Meu nome é David, e para me manter na linha, a Ava.
+Olá e bem-vindos à daily de hoje. Eu sou o David, e do meu lado a Ava, que já passou o café.
+Bem-vindos ao ACR Daily! Eu sou o David, a Ava está aqui, e as duplas estão na fila. Precisa de mais?
+Olá e bem-vindos! Eu sou o David. À minha esquerda, o cérebro da operação, a Ava.
+Bem-vindos ao ACR Daily. Uma especial, uma tentativa e dois comentaristas muito empolgados. Eu sou o David, e essa é a Ava.
+Olá e bem-vindos à daily. Eu sou o David, a Ava está do meu lado, e nós dois tomamos café demais.
+Olá a todos, bem-vindos. Esse é o ACR Daily, eu sou o David, e comigo, minha parceira de crime, a Ava.
+Bem-vindos, bem-vindos! David aqui, com a brilhante Ava, para mais um dia de rali de pé embaixo.
 
 ## welcome_tv_named | lead | high
-Bem-vindos ao ACR Daily TV! Eu sou o Macério, e do meu lado, a Thalita. A gente segue a ação onde ela estiver.
-Olá e bem-vindos ao ACR Daily TV. Eu sou o Macério, a Thalita está comigo, e estamos no ar o dia inteiro.
-Aqui é o ACR Daily TV. Eu sou o Macério, do meu lado a Thalita, e se tem alguém andando, a gente está lá.
-Bem-vindos ao ACR Daily TV, a sua janela sem parar para as dailies. Eu sou o Macério, com a Thalita.
-Olá a todos, bem-vindos ao canal. Macério e Thalita com vocês no ACR Daily TV.
-Bem-vindos ao ACR Daily TV. Eu sou o Macério, a Thalita está do meu lado, a direção está com o controle, relaxem.
-O ACR Daily TV está no ar! Eu sou o Macério, a Thalita está aqui, e a gente vai achar pilotagem de pé embaixo para vocês.
-Bem-vindos ao ACR Daily TV. Macério na narração, Thalita nos comentários. Vamos achar alguém andando.
-Bem-vindos ao ACR Daily TV! Eu sou o Macério, e do meu lado, com um caderno novo e um café bem forte, a Thalita.
-Aqui é o ACR Daily TV, e estamos ao vivo. Eu sou o Macério, como sempre com a Thalita.
+Bem-vindos ao ACR Daily TV! Eu sou o David, e do meu lado, a Ava. A gente segue a ação onde ela estiver.
+Olá e bem-vindos ao ACR Daily TV. Eu sou o David, a Ava está comigo, e estamos no ar o dia inteiro.
+Aqui é o ACR Daily TV. Eu sou o David, do meu lado a Ava, e se tem alguém andando, a gente está lá.
+Bem-vindos ao ACR Daily TV, a sua janela sem parar para as dailies. Eu sou o David, com a Ava.
+Olá a todos, bem-vindos ao canal. David e Ava com vocês no ACR Daily TV.
+Bem-vindos ao ACR Daily TV. Eu sou o David, a Ava está do meu lado, a direção está com o controle, relaxem.
+O ACR Daily TV está no ar! Eu sou o David, a Ava está aqui, e a gente vai achar pilotagem de pé embaixo para vocês.
+Bem-vindos ao ACR Daily TV. David na narração, Ava nos comentários. Vamos achar alguém andando.
+Bem-vindos ao ACR Daily TV! Eu sou o David, e do meu lado, com um caderno novo e um café bem forte, a Ava.
+Aqui é o ACR Daily TV, e estamos ao vivo. Eu sou o David, como sempre com a Ava.
 
 ## intro_reply | colour | normal
-Obrigada, Macério. Que bom estar aqui, e que especial a gente tem.
-Obrigada, Macério. Estou esperando por essa desde hoje cedo.
-Oi Macério, oi pessoal. Eu estudei bem essa especial, é um teste de verdade.
-Obrigada, Macério. E para constar, eu só tomei dois cafés. Talvez três.
-Que bom estar aqui, Macério. Acho que hoje vamos ver heróis, e algumas cercas vivas.
-Obrigada, Macério. Uma tentativa, sem segunda chance. Eu adoro.
-Que bom te ver de novo, Macério. Vamos nessa?
-Obrigada, Macério. O cérebro da operação? Eu aceito.
-Oi pessoal. Obrigada, Macério, é sempre um prazer dividir a cabine com você.
-Obrigada, Macério. Meu conselho para as duplas? Nada de heroísmo no primeiro quilômetro.
-Que bom estar aqui, Macério. Estou com meu caderno, meu cronômetro e um chá bem forte.
-Obrigada, Macério. Quem achar o ritmo cedo vai ser muito difícil de bater hoje.
-Obrigada, Macério. Tenho a sensação de que alguém especial vai aparecer hoje.
-Sua parceira de crime, sim. Mas quem lê as notas sou eu, Macério.
-Obrigada, Macério. Fiquem na estrada hoje. Parece fácil. Não é.
-Obrigada, Macério. E sim, eu já passei o café. De nada.
-Oi, Macério. Você está com cara de quem tomou mais café do que eu hoje.
-Obrigada, Macério, e oi pessoal. Apertem os cintos, vai ser um belo dia.
-Com prazer, Macério. Ninguém ganha a daily na primeira curva, mas dá para perder.
+Obrigada, David. Que bom estar aqui, e que especial a gente tem.
+Obrigada, David. Estou esperando por essa desde hoje cedo.
+Oi David, oi pessoal. Eu estudei bem essa especial, é um teste de verdade.
+Obrigada, David. E para constar, eu só tomei dois cafés. Talvez três.
+Que bom estar aqui, David. Acho que hoje vamos ver heróis, e algumas cercas vivas.
+Obrigada, David. Uma tentativa, sem segunda chance. Eu adoro.
+Que bom te ver de novo, David. Vamos nessa?
+Obrigada, David. O cérebro da operação? Eu aceito.
+Oi pessoal. Obrigada, David, é sempre um prazer dividir a cabine com você.
+Obrigada, David. Meu conselho para as duplas? Nada de heroísmo no primeiro quilômetro.
+Que bom estar aqui, David. Estou com meu caderno, meu cronômetro e um chá bem forte.
+Obrigada, David. Quem achar o ritmo cedo vai ser muito difícil de bater hoje.
+Obrigada, David. Tenho a sensação de que alguém especial vai aparecer hoje.
+Sua parceira de crime, sim. Mas quem lê as notas sou eu, David.
+Obrigada, David. Fiquem na estrada hoje. Parece fácil. Não é.
+Obrigada, David. E sim, eu já passei o café. De nada.
+Oi, David. Você está com cara de quem tomou mais café do que eu hoje.
+Obrigada, David, e oi pessoal. Apertem os cintos, vai ser um belo dia.
+Com prazer, David. Ninguém ganha a daily na primeira curva, mas dá para perder.
 
 ## ask_chat | lead | normal
-Thalita, você já viu muitas dessas. O que passa pela sua cabeça?
-E aí, Thalita, qual é o segredo numa especial dessas?
-Thalita, um pouco de sabedoria enquanto a gente assiste.
-O que você está achando até agora, Thalita?
-Thalita, se você estivesse nesse carro agora, estaria pensando em quê?
-Fala comigo, Thalita. O que você está vendo lá fora?
-Thalita, você está com aquele olhar. Alguma coisa na cabeça?
-Thalita, o que o pessoal em casa não percebe?
-Um momento calmo, Thalita. Ensina alguma coisa para a gente.
-Thalita, que conselho você daria para um piloto antes dessa especial?
-Sua opinião, Thalita?
-Thalita, me ilumina. Eu só sei gritar.
-Thalita, o que separa os bons dos muito bons aqui?
-Com você, Thalita. Alguma coisa chamou sua atenção?
-Thalita, o que você está rabiscando nesse caderno?
-Estou te vendo pensar, Thalita. Fala.
-Thalita, como é de verdade dentro do carro numa especial dessas?
-Thalita, você está bem quietinha. Normalmente isso quer dizer que você viu alguma coisa.
+Ava, você já viu muitas dessas. O que passa pela sua cabeça?
+E aí, Ava, qual é o segredo numa especial dessas?
+Ava, um pouco de sabedoria enquanto a gente assiste.
+O que você está achando até agora, Ava?
+Ava, se você estivesse nesse carro agora, estaria pensando em quê?
+Fala comigo, Ava. O que você está vendo lá fora?
+Ava, você está com aquele olhar. Alguma coisa na cabeça?
+Ava, o que o pessoal em casa não percebe?
+Um momento calmo, Ava. Ensina alguma coisa para a gente.
+Ava, que conselho você daria para um piloto antes dessa especial?
+Sua opinião, Ava?
+Ava, me ilumina. Eu só sei gritar.
+Ava, o que separa os bons dos muito bons aqui?
+Com você, Ava. Alguma coisa chamou sua atenção?
+Ava, o que você está rabiscando nesse caderno?
+Estou te vendo pensar, Ava. Fala.
+Ava, como é de verdade dentro do carro numa especial dessas?
+Ava, você está bem quietinha. Normalmente isso quer dizer que você viu alguma coisa.
 
 ## ask_car | lead | normal
-Thalita, fala para a gente desse carro.
-Thalita, qual é a história dessa máquina?
-O que você acha do carro, Thalita?
-Thalita, você entende de carro. O que esse tem de especial?
-Thalita, você gostaria de pilotar esse aqui?
-Me conta do carro, Thalita. Eu só gosto do barulho que ele faz.
+Ava, fala para a gente desse carro.
+Ava, qual é a história dessa máquina?
+O que você acha do carro, Ava?
+Ava, você entende de carro. O que esse tem de especial?
+Ava, você gostaria de pilotar esse aqui?
+Me conta do carro, Ava. Eu só gosto do barulho que ele faz.
 
 ## ask_moment | lead | high
-Thalita, o que aconteceu?
-O que você viu, Thalita?
-Thalita, explica isso para a gente.
-Eita. Thalita, como isso aconteceu?
-Thalita, o que foi aquilo?
-Thalita, preciso do seu olho de especialista.
-O que você acha, Thalita?
-Thalita, foi o piloto ou a estrada?
-Thalita, você viu isso?
-Seu veredito sobre essa, Thalita?
-Thalita, quanto isso custou para eles?
-Nossa. Thalita, o que deu errado?
-Thalita, é tão grave quanto pareceu?
+Ava, o que aconteceu?
+O que você viu, Ava?
+Ava, explica isso para a gente.
+Eita. Ava, como isso aconteceu?
+Ava, o que foi aquilo?
+Ava, preciso do seu olho de especialista.
+O que você acha, Ava?
+Ava, foi o piloto ou a estrada?
+Ava, você viu isso?
+Seu veredito sobre essa, Ava?
+Ava, quanto isso custou para eles?
+Nossa. Ava, o que deu errado?
+Ava, é tão grave quanto pareceu?
 
 ## ask_finish | lead | high
-Thalita, o que você achou dessa passagem?
-Seu veredito, Thalita?
-Thalita, que nota você dá?
-O que você achou disso, Thalita?
-Thalita, onde o tempo foi feito?
-Thalita, uma nota de zero a dez?
-E aí, Thalita, o que a gente diz?
-Thalita, conta para a gente essa passagem.
-Thalita, você estaria feliz no lugar deles?
-Thalita, resume essa para a gente.
+Ava, o que você achou dessa passagem?
+Seu veredito, Ava?
+Ava, que nota você dá?
+O que você achou disso, Ava?
+Ava, onde o tempo foi feito?
+Ava, uma nota de zero a dez?
+E aí, Ava, o que a gente diz?
+Ava, conta para a gente essa passagem.
+Ava, você estaria feliz no lugar deles?
+Ava, resume essa para a gente.
 
 ## ask_studio | lead | normal
-Thalita, explica os tempos para a gente.
-O que a classificação te diz, Thalita?
-Thalita, alguma coisa nesses números salta aos olhos?
-Thalita, quem está forte hoje?
-Com você, Thalita. Ajuda a gente a entender tudo isso.
-Thalita, onde se ganha tempo nessa especial?
-Thalita, dá para bater o tempo lá de cima?
+Ava, explica os tempos para a gente.
+O que a classificação te diz, Ava?
+Ava, alguma coisa nesses números salta aos olhos?
+Ava, quem está forte hoje?
+Com você, Ava. Ajuda a gente a entender tudo isso.
+Ava, onde se ganha tempo nessa especial?
+Ava, dá para bater o tempo lá de cima?
 
 ## ack_colour | lead | normal
-Bem colocado, Thalita.
-Não poderia concordar mais, Thalita.
-Sábias palavras, Thalita.
-Ótimo ponto, Thalita.
+Bem colocado, Ava.
+Não poderia concordar mais, Ava.
+Sábias palavras, Ava.
+Ótimo ponto, Ava.
 Vocês ouviram aqui primeiro.
-Verdade, Thalita. Pura verdade.
-Thalita, com você eu aprendo alguma coisa todo dia.
-Exatamente, Thalita.
-Vou anotar essa, Thalita.
-E é por isso que a especialista é você, Thalita.
-Com certeza, Thalita.
-Thalita, você devia escrever um livro.
-Era exatamente o que eu estava pensando, Thalita. Bom, mais ou menos.
-Obrigado, Thalita. Fascinante.
-A Thalita sabe. A Thalita sempre sabe.
-Thalita, isso vai virar camiseta.
-Concordo totalmente, Thalita.
+Verdade, Ava. Pura verdade.
+Ava, com você eu aprendo alguma coisa todo dia.
+Exatamente, Ava.
+Vou anotar essa, Ava.
+E é por isso que a especialista é você, Ava.
+Com certeza, Ava.
+Ava, você devia escrever um livro.
+Era exatamente o que eu estava pensando, Ava. Bom, mais ou menos.
+Obrigado, Ava. Fascinante.
+A Ava sabe. A Ava sempre sabe.
+Ava, isso vai virar camiseta.
+Concordo totalmente, Ava.
 
 ## ack_funny | lead | normal
-Rá! Muito boa, Thalita.
-Ha ha! Thalita, você está inspirada hoje.
-Thalita! Quase cuspi meu café.
-Rá! Essa eu vou roubar, Thalita.
-Ah, Thalita. Você não presta. Eu adoro.
+Rá! Muito boa, Ava.
+Ha ha! Ava, você está inspirada hoje.
+Ava! Quase cuspi meu café.
+Rá! Essa eu vou roubar, Ava.
+Ah, Ava. Você não presta. Eu adoro.
 Rá! Essa vai para os erros de gravação.
-Thalita, por favor, estou tentando ser profissional.
-Rá! Genial, Thalita.
-Thalita, para! Rá!
+Ava, por favor, estou tentando ser profissional.
+Rá! Genial, Ava.
+Ava, para! Rá!
 Rá! Vou fingir que não ouvi isso.
 
 ## colour_ask | colour | normal
-O que você acha, Macério, eles conseguem segurar esse ritmo até o fim?
-Macério, sinceramente, como você vê o final dessa passagem?
-Macério, você assinaria embaixo desse ritmo se estivesse no lugar deles?
-E aí, Macério, é uma passagem de top dez ou não?
-Macério, você acha que eles estão forçando demais?
-O que o seu instinto diz sobre esse, Macério?
-Macério, se você tivesse que apostar, onde eles terminam?
-Macério, algum palpite?
-Você acha que eles conseguem achar mais um pouco, Macério?
-Vai, Macério. Onde esse aí vai terminar?
+O que você acha, David, eles conseguem segurar esse ritmo até o fim?
+David, sinceramente, como você vê o final dessa passagem?
+David, você assinaria embaixo desse ritmo se estivesse no lugar deles?
+E aí, David, é uma passagem de top dez ou não?
+David, você acha que eles estão forçando demais?
+O que o seu instinto diz sobre esse, David?
+David, se você tivesse que apostar, onde eles terminam?
+David, algum palpite?
+Você acha que eles conseguem achar mais um pouco, David?
+Vai, David. Onde esse aí vai terminar?
 
 ## lead_answer | lead | normal
-Me pergunta na chegada, Thalita. Essa especial já me enganou uma vez.
-Cedo demais para dizer, Thalita. Mas estou olhando de perto.
-Eu nunca dou palpite, Thalita. Sempre dá errado.
-Sinceramente? Não faço ideia, Thalita. É isso que é bom.
-A gente vai saber logo, Thalita.
-Thalita, meu instinto diz uma coisa, minha cabeça diz outra. Vamos ver.
-Te falo quando eles cruzarem a linha, Thalita.
-Thalita, quem decide é o cronômetro, e o cronômetro não liga para a minha opinião.
-Rá, palpite meu você não vai ter, Thalita.
-Não vamos dar azar, Thalita.
+Me pergunta na chegada, Ava. Essa especial já me enganou uma vez.
+Cedo demais para dizer, Ava. Mas estou olhando de perto.
+Eu nunca dou palpite, Ava. Sempre dá errado.
+Sinceramente? Não faço ideia, Ava. É isso que é bom.
+A gente vai saber logo, Ava.
+Ava, meu instinto diz uma coisa, minha cabeça diz outra. Vamos ver.
+Te falo quando eles cruzarem a linha, Ava.
+Ava, quem decide é o cronômetro, e o cronômetro não liga para a minha opinião.
+Rá, palpite meu você não vai ter, Ava.
+Não vamos dar azar, Ava.
 
 ## cut_in | lead | high
-Desculpa, Thalita, guarda essa ideia!
-Espera, Thalita, olha isso!
-Desculpa te interromper, Thalita!
-Espera, espera, Thalita, olha!
-Thalita, desculpa, a gente precisa ver isso!
-Um segundo, Thalita!
-Opa, desculpa, Thalita, está acontecendo alguma coisa!
-Thalita, a gente volta nisso. Olha isso!
+Desculpa, Ava, guarda essa ideia!
+Espera, Ava, olha isso!
+Desculpa te interromper, Ava!
+Espera, espera, Ava, olha!
+Ava, desculpa, a gente precisa ver isso!
+Um segundo, Ava!
+Opa, desculpa, Ava, está acontecendo alguma coisa!
+Ava, a gente volta nisso. Olha isso!
 
 ## split_fastest_big | lead | peak
-Thalita, você está vendo esse parcial?
-Nossa, Thalita, olha esse tempo!
-Thalita! Isso está bem abaixo do melhor!
+Ava, você está vendo esse parcial?
+Nossa, Ava, olha esse tempo!
+Ava! Isso está bem abaixo do melhor!
 
 ## split_fastest_small | lead | high
-Thalita, isso é mais rápido que todo mundo nesse ponto!
-Olha isso, Thalita, eles estão na frente!
+Ava, isso é mais rápido que todo mundo nesse ponto!
+Olha isso, Ava, eles estão na frente!
 
 ## stop | lead | peak
-Ah, não! Thalita, eles pararam!
-Thalita, eles não estão mais se mexendo!
+Ah, não! Ava, eles pararam!
+Ava, eles não estão mais se mexendo!
 
 ## impact | lead | peak
-Eita, Thalita, pancada forte!
-Ai! Thalita, você ouviu isso?
+Eita, Ava, pancada forte!
+Ai! Ava, você ouviu isso?
 
 ## big_moment | lead | peak
-Nossa! Thalita, você viu isso?
-Thalita! Isso quase virou desastre!
+Nossa! Ava, você viu isso?
+Ava! Isso quase virou desastre!
 
 ## jump | lead | high
-Thalita, olha esse salto!
-Eles estão voando, Thalita!
+Ava, olha esse salto!
+Eles estão voando, Ava!
 
 ## finish_fastest | lead | peak
-Eles conseguiram, Thalita! Melhor tempo do dia!
-Thalita, é a nova referência! Inacreditável!
+Eles conseguiram, Ava! Melhor tempo do dia!
+Ava, é a nova referência! Inacreditável!
 
 ## colour_good | colour | high
-Macério, isso é realmente impressionante.
-Eu te disse, Macério. Esse aí parecia rápido.
-Ah, eu adoro isso, Macério. Entrega de verdade.
-Isso é um recado, Macério.
+David, isso é realmente impressionante.
+Eu te disse, David. Esse aí parecia rápido.
+Ah, eu adoro isso, David. Entrega de verdade.
+Isso é um recado, David.
 
 ## colour_bad | colour | calm
-Não é o ideal, Macério. Nada ideal.
-Isso vai doer, Macério. Mas ainda tem estrada pela frente.
-Macério, acho que eles vão ficar um pouco decepcionados com isso.
+Não é o ideal, David. Nada ideal.
+Isso vai doer, David. Mas ainda tem estrada pela frente.
+David, acho que eles vão ficar um pouco decepcionados com isso.
 
 ## colour_finish | colour | normal
-Bom, Macério, acho que eles vão ficar bem satisfeitos com isso.
-Macério, dá para aprender muito com uma passagem dessas.
-Um esforço sólido, Macério. Nada de bobeira, e isso conta muito.
-Sabe de uma coisa, Macério? Eu teria assinado embaixo antes da largada.
+Bom, David, acho que eles vão ficar bem satisfeitos com isso.
+David, dá para aprender muito com uma passagem dessas.
+Um esforço sólido, David. Nada de bobeira, e isso conta muito.
+Sabe de uma coisa, David? Eu teria assinado embaixo antes da largada.
 
 ## colour_fastest | colour | high
-Macério, isso foi lindo. Absolutamente lindo.
-Ah, Macério, é uma passagem especial. Estou arrepiada.
-Macério, esse tempo vai ser muito difícil de bater.
+David, isso foi lindo. Absolutamente lindo.
+Ah, David, é uma passagem especial. Estou arrepiada.
+David, esse tempo vai ser muito difícil de bater.
 
 ## colour_stop | colour | normal
-Ai, Macério. Acho que eles acharam o cenário.
-Bom, Macério, esse é o risco numa especial dessas.
-É de partir o coração, Macério. Vamos ver se eles conseguem seguir.
+Ai, David. Acho que eles acharam o cenário.
+Bom, David, esse é o risco numa especial dessas.
+É de partir o coração, David. Vamos ver se eles conseguem seguir.
 
 ## colour_impact | colour | normal
-Macério, eu senti daqui.
-Isso pareceu caro, Macério.
+David, eu senti daqui.
+Isso pareceu caro, David.
 
 ## colour_moment | colour | normal
-Macério, acho que isso custou alguns anos de vida para eles.
-Ah, Macério, eu estava prendendo a respiração.
-Macério, o navegador vai ter algo a dizer sobre isso.
+David, acho que isso custou alguns anos de vida para eles.
+Ah, David, eu estava prendendo a respiração.
+David, o navegador vai ter algo a dizer sobre isso.
 
 ## colour_reset | colour | normal
-Bom, Macério, é um jeito de voltar para a estrada.
-De volta à pista, Macério. Tempo perdido, mas eles continuam na briga.
+Bom, David, é um jeito de voltar para a estrada.
+De volta à pista, David. Tempo perdido, mas eles continuam na briga.
 
 ## colour_launch | colour | normal
-Boa largada, Macério. Limpa na linha.
-Macério, as primeiras curvas vão dizer muita coisa.
+Boa largada, David. Limpa na linha.
+David, as primeiras curvas vão dizer muita coisa.
 
 ## colour_jump | colour | normal
-Macério, eu queria saber o que esse pouso fez com eles.
-Belo salto, Macério. E pousou bem retinho.
+David, eu queria saber o que esse pouso fez com eles.
+Belo salto, David. E pousou bem retinho.

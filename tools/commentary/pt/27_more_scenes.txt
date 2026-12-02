@@ -1,44 +1,44 @@
 # Mais conversa: papos mais longos na cabine, lugares, clima, carros e piadas que voltam.
 
 ## scene first_rally | any
-L: Thalita, você lembra do primeiro rali que você viu?
+L: Ava, você lembra do primeiro rali que você viu?
 C: Na chuva, num barranco, com um sanduíche de queijo.
 L: Parece horrível.
 C: Foi o melhor dia da minha vida.
 L: O sanduíche ou o rali?
-C: Os dois, Macério. Os dois.
+C: Os dois, David. Os dois.
 
 ## scene dream_stage | any
-C: Macério, se você pudesse fazer qualquer especial do mundo?
+C: David, se você pudesse fazer qualquer especial do mundo?
 L: Alguma com saltos. Muitos saltos.
 C: Então Finlândia.
 L: Finlândia! E sauna depois.
 C: Você já pensou nisso.
-L: Todo dia, Thalita.
+L: Todo dia, Ava.
 
 ## scene co_driver_test | any
-C: Macério, você seria um bom navegador?
+C: David, você seria um bom navegador?
 L: Eu sei ler!
 C: A cento e cinquenta, numa floresta, de cabeça pra baixo?
 L: Eu sei ler devagar.
 C: Então não.
 
 ## scene booth_snacks | any
-L: Qual é o melhor lanche da cabine, Thalita?
+L: Qual é o melhor lanche da cabine, Ava?
 C: Biscoito de polvilho. Não suja as notas.
 L: Eu sou do time da batata frita.
 C: Eu sei. Estou ouvindo.
 L: O crocante faz parte do clima!
 
 ## scene weather_forecast | any
-C: Você viu a previsão do tempo hoje, Macério?
+C: Você viu a previsão do tempo hoje, David?
 L: Olhei pela janela.
 C: Isso não é previsão.
 L: É uma previsão bem local.
-C: É uma janela, Macério.
+C: É uma janela, David.
 
 ## scene rally_school | any
-L: Thalita, você já fez escola de pilotagem de rali?
+L: Ava, você já fez escola de pilotagem de rali?
 C: Uma vez. Rodei na primeira curva.
 L: E depois?
 C: Depois rodei na segunda também.
@@ -46,20 +46,20 @@ L: Pelo menos foi coerente!
 C: Foi o que o instrutor disse.
 
 ## scene fan_mail | any
-L: Chegou uma mensagem de um espectador, Thalita.
+L: Chegou uma mensagem de um espectador, Ava.
 C: Ah, que fofo. O que diz?
-L: Mais Thalita, menos Macério.
+L: Mais Ava, menos David.
 C: Gostei desse espectador.
 L: Acho que foi minha mãe.
 
 ## scene morning_routine | any
-L: Qual é a sua rotina antes do programa, Thalita?
+L: Qual é a sua rotina antes do programa, Ava?
 C: Chá, anotações, mais chá.
 L: A minha é café, café e café.
 C: Isso explica muita coisa.
 
 ## scene which_era | any
-C: Se você pudesse voltar pra qualquer época do rali, Macério?
+C: Se você pudesse voltar pra qualquer época do rali, David?
 L: Grupo B. Sem pensar duas vezes.
 C: Os monstros.
 L: O barulho! As chamas! A loucura!
@@ -67,21 +67,21 @@ C: Você ia morrer de medo.
 L: Morrer de medo e de alegria.
 
 ## scene gravel_or_tarmac | any
-C: Terra ou asfalto, Macério?
+C: Terra ou asfalto, David?
 L: Terra! Aquelas derrapagens todas!
 C: Pra mim, asfalto. Precisão. Limpeza.
 L: Você é tão sensata.
 C: Alguém tem que ser.
 
 ## scene the_sound | any
-C: Qual é o seu som preferido no rali, Macério?
+C: Qual é o seu som preferido no rali, David?
 L: O anti-lag. Aquele pá-pá-pá.
 C: O meu é a pedra batendo embaixo do carro.
 L: É o som do dinheiro indo embora!
 C: É o som de uma especial de verdade.
 
 ## scene car_names | any
-L: Thalita, que nome você daria pro seu carro de rali?
+L: Ava, que nome você daria pro seu carro de rali?
 C: Bolacha.
 L: Bolacha?
 C: Porque quebra sob pressão.
@@ -89,44 +89,44 @@ L: Não é um nome muito confiante!
 C: Mas é honesto.
 
 ## scene best_advice | any
-C: O melhor conselho que já me deram, Macério? Entra devagar, sai rápido.
+C: O melhor conselho que já me deram, David? Entra devagar, sai rápido.
 L: É sobre curvas?
 C: É sobre tudo.
 L: Até sobre o almoço?
 C: Principalmente sobre o almoço.
 
 ## scene crowd_love | any
-C: Eu amo o público do rali, Macério.
+C: Eu amo o público do rali, David.
 L: O melhor que existe!
 C: Horas na chuva por alguns segundos de carro.
 L: E amanhã fariam de novo!
 C: Isso é amor.
 
 ## scene learn_from_crash | any
-C: Macério, qual é a lição de uma saída de pista?
+C: David, qual é a lição de uma saída de pista?
 L: Não sair da pista?
 C: Ser honesto sobre por que aconteceu.
 L: Geralmente a culpa é da árvore.
 C: A culpa nunca é da árvore.
 
 ## scene the_best_drivers | any
-C: Os melhores pilotos têm uma coisa em comum, Macério.
+C: Os melhores pilotos têm uma coisa em comum, David.
 L: Talento?
 C: Paciência. Eles esperam o momento certo pra atacar.
 L: Eu não sou muito paciente.
 C: Eu percebi.
 
 ## scene cold_feet | any
-L: Meus pés estão congelando, Thalita.
-C: Você está de tênis em dezembro, Macério.
+L: Meus pés estão congelando, Ava.
+C: Você está de tênis em dezembro, David.
 L: É o meu tênis da sorte.
 C: Da sorte e gelado.
 
 ## scene rally_movie | any
-C: Se fizessem um filme sobre a gente, Macério, quem faria você?
+C: Se fizessem um filme sobre a gente, David, quem faria você?
 L: Alguém alto e bonito.
 C: Eu acho que um cachorro de desenho animado.
-L: Thalita!
+L: Ava!
 C: Um cachorro de desenho muito empolgado.
 
 ## scene the_finish_line_lie | any
@@ -137,87 +137,87 @@ L: E tem?
 C: Sempre.
 
 ## scene keep_calm | any
-C: Como você tem tanta energia, Macério?
+C: Como você tem tanta energia, David?
 L: Rali! É pura eletricidade!
 C: E seis cafés.
 L: Os cafés ajudam.
 
 ## scene the_perfect_day | any
-C: Como é o dia perfeito de rali, Macério?
+C: Como é o dia perfeito de rali, David?
 L: Tempos apertados, saltos grandes, ninguém se machuca.
 C: Que resposta bonita.
 L: E um sanduíche.
 C: Estragou tudo.
 
 ## scene teaching_davis | any
-C: Macério, o que é um grampo?
+C: David, o que é um grampo?
 L: Uma curva bem fechada! Essa eu sei!
 C: E uma lombada cega?
 L: O alto de um morro, onde você torce pra ter estrada do outro lado.
 C: Você está evoluindo.
 
 ## scene sweden_cold | sweden
-L: Suécia, Thalita! Qual o tamanho do frio lá?
+L: Suécia, Ava! Qual o tamanho do frio lá?
 C: Tão frio que a neve range.
 L: Neve que range?
 C: Neve muito fria. Perfeita pros pneus com cravos.
 
 ## scene welsh_rain | wales
-L: País de Gales, Thalita. Está chovendo?
-C: É Gales, Macério. Sempre está quase chovendo.
+L: País de Gales, Ava. Está chovendo?
+C: É Gales, David. Sempre está quase chovendo.
 L: Bom pra grama.
 C: Ruim pra aderência.
 
 ## scene monte_tradition | montecarlo
-L: Monte Carlo, Thalita! O rali mais antigo de todos!
-C: Mais de cem anos, Macério.
+L: Monte Carlo, Ava! O rali mais antigo de todos!
+C: Mais de cem anos, David.
 L: E continua assustador!
 C: E continua sendo o que todo piloto quer ganhar.
 
 ## scene greek_heat | greece
-L: Grécia, Thalita. Calor, pedra e poeira!
+L: Grécia, Ava. Calor, pedra e poeira!
 C: O mais duro pros carros.
 L: Por quê?
 C: Pedra pra todo lado. Comem pneu no café da manhã.
 
 ## scene london_streets | london
-L: Rali em Londres, Thalita! Dá pra acreditar?
+L: Rali em Londres, Ava! Dá pra acreditar?
 C: Eu nunca teria acreditado.
 L: Passando pelo Big Ben!
 C: Cuidado com os balizadores.
 
 ## scene portugal_fans | portugal
-L: A torcida portuguesa é inacreditável, Thalita!
+L: A torcida portuguesa é inacreditável, Ava!
 C: Ficam bem na beira da estrada.
 L: Às vezes perto demais!
 C: Muito perto demais. Mas que paixão.
 
 ## scene kenya_wild | kenya
-C: O Safari Rally, Macério. Uma aventura de verdade.
+C: O Safari Rally, David. Uma aventura de verdade.
 L: Zebras na especial!
 C: E o fesh-fesh. Poeira fina feito farinha.
 L: Rali de padaria!
 
 ## scene foggy_morning | fog
-L: Neblina forte hoje, Thalita.
+L: Neblina forte hoje, Ava.
 C: Agora a voz do navegador é tudo.
 L: Pilotar às cegas!
 C: Pilotar na confiança.
 
 ## scene snow_falling | snow
-L: Está nevando na especial, Thalita!
+L: Está nevando na especial, Ava!
 C: Lindo, e muito escorregadio.
 L: Parece cartão de Natal!
 C: Um cartão de Natal com pneu de cravo.
 
 ## scene night_lights | night
-L: Faróis acesos, Thalita!
+L: Faróis acesos, Ava!
 C: Carro de rali à noite é uma coisa linda.
 L: Parece estrela cadente na floresta!
 C: Uma estrela cadente bem barulhenta.
 
 ## scene groupb_talk | groupb
-L: Um carro do Grupo B, Thalita!
+L: Um carro do Grupo B, Ava!
 C: Os carros mais selvagens que o rali já viu.
 L: Quantos cavalos?
 C: Muito mais do que seria sensato.
@@ -225,65 +225,65 @@ L: Do jeito que eu gosto!
 
 ## scene shake_it_off | crash
 L: Esquece isso, esquece!
-C: Falar é fácil, fazer é difícil, Macério.
+C: Falar é fácil, fazer é difícil, David.
 L: O que você faria?
 C: Respirar, aliviar uma ou duas curvas, depois atacar de novo.
 
 ## scene split_analysis | car
-L: Thalita, onde eles ganham tempo?
+L: Ava, onde eles ganham tempo?
 C: Nas curvas rápidas. Quase não tiram o pé.
 L: E onde perdem?
 C: Nos grampos. Um pouco de freio de mão demais.
 L: Você vê tudo!
 
 ## scene crest_trust | car
-C: Essa lombada esconde uma direita, Macério.
+C: Essa lombada esconde uma direita, David.
 L: Como eles sabem?
 C: Pelas notas. "Lombada, direita quatro, não corta."
 L: E não cortaram!
 C: Eles escutaram.
 
 ## scene momentum_matters | car
-C: Nessa estrada, embalo é tudo, Macério.
+C: Nessa estrada, embalo é tudo, David.
 L: Não pode perder velocidade!
 C: Nunca deixar o carro parar. Carregar a velocidade o tempo todo.
 L: Que nem bola de neve descendo o morro!
 C: Uma bola de neve bem cara.
 
 ## scene the_last_corner | car
-L: Como é a última curva, Thalita?
+L: Como é a última curva, Ava?
 C: Traiçoeira. Parece fácil e fecha.
 L: Uma armadilha!
 C: Uma armadilha bem famosa.
 
 ## scene coffee_count | any
-L: Thalita, adivinha quantos cafés eu tomei hoje.
+L: Ava, adivinha quantos cafés eu tomei hoje.
 C: Quatro.
 L: Cinco!
 C: Eu fui gentil.
 
 ## scene lucky_socks | any
-C: Essas são suas meias da sorte, Macério?
+C: Essas são suas meias da sorte, David?
 L: Como você sabe?
 C: Elas têm carrinhos de rali.
 L: Elas dão sorte!
 C: Elas chamam atenção.
 
 ## scene the_notebook | any
-C: Macério, você viu meu caderno?
+C: David, você viu meu caderno?
 L: Aquele com mancha de café?
 C: Hoje de manhã ele não tinha mancha de café.
 L: Então não vi.
 
 ## scene new_word | any
-C: Aprendi uma palavra nova de rali hoje, Macério.
+C: Aprendi uma palavra nova de rali hoje, David.
 L: Qual?
 C: "Yump". Salto e lombada ao mesmo tempo.
 L: Yump! Adorei!
 C: Eu sabia que você ia gostar.
 
 ## scene the_trophy | any
-L: A cabine devia ter um troféu, Thalita?
+L: A cabine devia ter um troféu, Ava?
 C: Pra quê?
 L: Pro melhor comentário do dia!
 C: Só tem a gente aqui.
@@ -291,42 +291,42 @@ L: Então a gente ganha todo dia!
 
 # ---- piadas que voltam
 ## scene davis_trainers | any | after cold_feet
-C: Ainda com o tênis da sorte, Macério?
+C: Ainda com o tênis da sorte, David?
 L: Ainda da sorte, ainda gelado.
 C: As meias térmicas estão a caminho.
-L: Você é uma heroína, Thalita.
+L: Você é uma heroína, Ava.
 
 ## scene biscuit_car | any | after car_names
-L: Como vai a Bolacha, Thalita?
+L: Como vai a Bolacha, Ava?
 C: Continua quebrando sob pressão.
 L: Como todos nós.
 
 ## scene cartoon_dog | any | after rally_movie
-L: Treinei a minha voz de cachorro de desenho, Thalita.
+L: Treinei a minha voz de cachorro de desenho, Ava.
 C: Por favor, não.
 L: Au! Pé embaixo!
 C: Me arrependi de tudo.
 
 ## scene socks_again | any | after lucky_socks
-L: Meias da sorte novas hoje, Thalita.
+L: Meias da sorte novas hoje, Ava.
 C: De novo os carrinhos?
 L: Carrinhos pulando!
 C: Você se superou.
 
 ## scene notebook_found | any | after the_notebook
-C: Achei meu caderno, Macério.
+C: Achei meu caderno, David.
 L: Onde estava?
 C: Embaixo do seu sanduíche.
 L: Ah. Isso explica a mancha.
 
 ## scene yump_again | any | after new_word
-L: Isso foi um yump, Thalita?
-C: Um yump de verdade, Macério.
+L: Isso foi um yump, Ava?
+C: Um yump de verdade, David.
 L: Yump!
 C: Agora você vai falar isso o dia inteiro, né?
 
 ## scene trophy_again | any | after the_trophy
-C: A gente ganhou o troféu da cabine de novo hoje, Macério?
+C: A gente ganhou o troféu da cabine de novo hoje, David?
 L: Por unanimidade!
 C: Eram dois votando.
 L: Dois de dois!

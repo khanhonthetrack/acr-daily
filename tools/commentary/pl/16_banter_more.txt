@@ -3,25 +3,25 @@
 # ---- spokojne tempo
 ## scene not_woken_up | slow
 L: Jadą, jakby jeszcze się nie obudzili.
-C: Może potrzebują kawy, Marku.
+C: Może potrzebują kawy, Davidzie.
 L: Och, ja bym się napił kawy. Latte, poproszę.
 C: Ha! Daj dwie. Dobra, jedziemy dalej.
 
 ## scene extra_shot | slow
-L: Wygląda, jakby dopiero wstali z łóżka, Zosiu.
+L: Wygląda, jakby dopiero wstali z łóżka, Avo.
 C: Niech ktoś im zaniesie kawę.
 L: Dużą. Mocną.
-C: Podwójne espresso, Marku. A potem oglądamy.
+C: Podwójne espresso, Davidzie. A potem oglądamy.
 
 ## scene sunday_drive | slow
-C: To niedzielna przejażdżka, Marku.
+C: To niedzielna przejażdżka, Davidzie.
 L: Miła niedzielna przejażdżka. Kosz piknikowy na tylnym siedzeniu.
 C: Chleb, ser, wszystko, co trzeba.
 L: Teraz jestem głodny. Lepiej patrzmy na zegar.
 
 ## scene sightseeing | slow
-L: Zosiu, chyba zwiedzają.
-C: Podziwiają widoki, Marku. Trudno ich winić.
+L: Avo, chyba zwiedzają.
+C: Podziwiają widoki, Davidzie. Trudno ich winić.
 L: Myślisz, że zatrzymali się na zdjęcia?
 C: Jeszcze nie. Daj im zakręt albo dwa.
 
@@ -29,28 +29,28 @@ C: Jeszcze nie. Daj im zakręt albo dwa.
 L: To nie najszybszy przejazd, jaki dziś widzieliśmy.
 C: Nie, ale jest czysty.
 L: Czysty to dobrze.
-C: Czysty dowiezie cię do mety, Marku. Szybki dowiezie cię do klasyfikacji.
+C: Czysty dowiezie cię do mety, Davidzie. Szybki dowiezie cię do klasyfikacji.
 
 ## scene safety_first | slow
-C: Grają bezpiecznie, Marku.
+C: Grają bezpiecznie, Davidzie.
 L: Bezpieczeństwo przede wszystkim. Prędkość... trochę później.
 C: Dużo później, jak widać.
-L: Zosiu! Ostro. Sprawiedliwie, ale ostro.
+L: Avo! Ostro. Sprawiedliwie, ale ostro.
 
 ## scene grandma | slow
-L: Moja babcia byłaby dumna z tego tempa, Zosiu.
+L: Moja babcia byłaby dumna z tego tempa, Avo.
 C: Twoja babcia jeździ szybko?
 L: Szczerze mówiąc, jest przerażająca.
-C: To chyba nie jest komplement, Marku.
+C: To chyba nie jest komplement, Davidzie.
 
 ## scene start_somewhere | slow
 C: Wiesz, każdy gdzieś zaczyna.
 L: Ja zacząłem w rowie.
-C: Jak my wszyscy, Marku.
+C: Jak my wszyscy, Davidzie.
 L: Niektórzy więcej niż raz.
 
 ## scene lullaby | slow
-L: Gdyby ten przejazd miał ścieżkę dźwiękową, Zosiu, jaka by to była?
+L: Gdyby ten przejazd miał ścieżkę dźwiękową, Avo, jaka by to była?
 C: Coś łagodnego. Kołysanka?
 L: Ha! Niech cię nie usłyszą.
 C: Są zbyt zajęci, żeby słuchać. Mam nadzieję.
@@ -58,32 +58,32 @@ C: Są zbyt zajęci, żeby słuchać. Mam nadzieję.
 ## scene made_tea | slow
 C: Zdążyłam zrobić sobie herbatę od ostatniego międzyczasu.
 L: Mnie też zrobiłaś?
-C: Nie, Marku.
+C: Nie, Davidzie.
 L: To jestem po stronie kierowcy.
 
 ## scene scenic_route | slow
-L: Wybrali trasę widokową, Zosiu.
-C: Jest tylko jedna trasa, Marku.
+L: Wybrali trasę widokową, Avo.
+C: Jest tylko jedna trasa, Davidzie.
 L: No to jadą nią widokowo.
 C: Można to tak ująć.
 
 # ---- szybko
 ## scene had_their_coffee | fast
 L: Ktoś dziś rano wypił swoją kawę!
-C: Kilka, jak widać, Marku.
+C: Kilka, jak widać, Davidzie.
 L: Chcę to samo, co oni.
 C: Wypiłeś już cztery.
 
 ## scene edge_of_seat | fast
-C: Siedzę na samym brzegu krzesła, Marku.
+C: Siedzę na samym brzegu krzesła, Davidzie.
 L: Ja też. Prawie spadłem.
 C: Spokojnie. Ktoś z nas musi zachować profesjonalizm.
 
 ## scene tell_your_friends | fast
-L: Zosiu, to jest naprawdę szybkie.
+L: Avo, to jest naprawdę szybkie.
 C: To taki przejazd, o którym opowiadasz znajomym.
 L: Piszę do nich od razu.
-C: Marku, odłóż telefon.
+C: Davidzie, odłóż telefon.
 
 ## scene i_said_so | fast
 C: Mówiłam dziś rano, że ktoś dziś pojedzie szybko.
@@ -92,26 +92,26 @@ C: I?
 L: Porozmawiajmy o czymś innym.
 
 ## scene breathe | fast
-L: Serce mi wali, Zosiu.
-C: Oddychaj, Marku. Wdech, wydech.
+L: Serce mi wali, Avo.
+C: Oddychaj, Davidzie. Wdech, wydech.
 L: Nie mogę oddychać. Jadą za szybko!
 
 ## scene rocket | fast
-L: To auto to rakieta, Zosiu.
+L: To auto to rakieta, Avo.
 C: Z bardzo odważnym kierowcą.
 L: Houston, mamy szybki czas.
-C: Nie zapeszaj, Marku.
+C: Nie zapeszaj, Davidzie.
 
 ## scene goosebumps | fast
-C: Mam gęsią skórkę, Marku.
+C: Mam gęsią skórkę, Davidzie.
 L: To przez zimną kabinę.
-C: To przez jazdę, Marku.
+C: To przez jazdę, Davidzie.
 L: Trochę przez jedno i drugie.
 
 # ---- po wypadnięciu
 ## scene the_trees_win | crash
-L: Mam nadzieję, że to auto jest ubezpieczone, Zosiu.
-C: Mam nadzieję, że drzewa są, Marku.
+L: Mam nadzieję, że to auto jest ubezpieczone, Avo.
+C: Mam nadzieję, że drzewa są, Davidzie.
 L: Drzewa zawsze wygrywają.
 C: Za każdym razem.
 
@@ -122,75 +122,75 @@ C: Ciastka i bardzo duży młotek.
 L: I dużo taśmy.
 
 ## scene tape | crash
-L: Myślisz, że trochę taśmy to naprawi, Zosiu?
-C: Marku, taśma w rajdach naprawia wszystko.
+L: Myślisz, że trochę taśmy to naprawi, Avo?
+C: Davidzie, taśma w rajdach naprawia wszystko.
 L: Wszystko?
 C: Prawie. Taśma i optymizm.
 
 ## scene not_on_air | crash
-L: Co twoim zdaniem pilot powiedział po czymś takim, Zosiu?
-C: Nic, co można powtórzyć na antenie, Marku.
+L: Co twoim zdaniem pilot powiedział po czymś takim, Avo?
+C: Nic, co można powtórzyć na antenie, Davidzie.
 L: Słusznie. Bardzo słusznie.
 
 ## scene three_times | crash
-L: Zosiu, zdarzyło ci się kiedyś coś takiego?
+L: Avo, zdarzyło ci się kiedyś coś takiego?
 C: Raz. No, może trzy razy.
 L: Tylko trzy?
-C: Trzy, które ktoś nagrał, Marku.
+C: Trzy, które ktoś nagrał, Davidzie.
 
 ## scene character | crash
 L: Żegnaj, piękny lakierze.
-C: To był piękny lakier, Marku.
-L: Rysy to charakter, Zosiu.
+C: To był piękny lakier, Davidzie.
+L: Rysy to charakter, Avo.
 C: To to auto ma teraz bardzo dużo charakteru.
 
 ## scene deep_breath | crash
 C: Głęboki oddech, wszyscy w tym aucie.
 L: I wszyscy w tej kabinie.
-C: Mów za siebie, Marku. Ja jestem zupełnie spokojna.
-L: Wylałaś herbatę, Zosiu.
+C: Mów za siebie, Davidzie. Ja jestem zupełnie spokojna.
+L: Wylałaś herbatę, Avo.
 
 # ---- pogoda
 ## scene snowman | snow
-L: Zosiu, bałwan po programie?
+L: Avo, bałwan po programie?
 C: Tylko jeśli dostanie kask.
 L: Umowa stoi. I małą kierownicę.
-C: Jesteś uroczy, Marku.
+C: Jesteś uroczy, Davidzie.
 
 ## scene hot_chocolate | snow
 C: W taką pogodę chcę gorącej czekolady.
 L: Z bitą śmietaną?
-C: Oczywiście, Marku.
+C: Oczywiście, Davidzie.
 L: Wpiszę to w koszty.
 
 ## scene studded_sneakers | snow
-L: Jak oni się z tym trzymają drogi, Zosiu?
-C: Opony z kolcami, Marku. Małe metalowe szpilki.
+L: Jak oni się z tym trzymają drogi, Avo?
+C: Opony z kolcami, Davidzie. Małe metalowe szpilki.
 L: Mogę takie mieć w trampkach?
 C: Proszę, nie.
 
 ## scene soggy_sandwich | rain
-L: Cieszę się, że siedzimy w środku, Zosiu.
+L: Cieszę się, że siedzimy w środku, Avo.
 C: Pomyśl o sędziach na zewnątrz z parasolami.
 L: I ich rozmokłych kanapkach.
-C: Nie ma nic gorszego niż rozmokła kanapka, Marku.
+C: Nie ma nic gorszego niż rozmokła kanapka, Davidzie.
 
 ## scene wipers | rain
 C: Wycieraczki muszą robić nadgodziny.
 L: Jak mój mózg, żeby nadążyć za tym odcinkiem.
-C: Twój mózg ma się dobrze, Marku. Ogólnie rzecz biorąc.
+C: Twój mózg ma się dobrze, Davidzie. Ogólnie rzecz biorąc.
 
 ## scene paris_rain | rain
-L: Deszcz! Zosiu, czujesz się jak w Warszawie w listopadzie.
-C: Bardzo śmieszne, Marku.
+L: Deszcz! Avo, czujesz się jak w Warszawie w listopadzie.
+C: Bardzo śmieszne, Davidzie.
 L: Herbatka do tego?
 C: Właściwie... tak, dziękuję.
 
 ## scene fog_summer | fog
-L: Ledwo widzę auto w tej mgle, Zosiu.
+L: Ledwo widzę auto w tej mgle, Avo.
 C: Wyobraź sobie, że jesteś kierowcą.
 L: Zatrzymałbym się i poczekał do lata.
-C: Dlatego siedzisz tutaj, Marku.
+C: Dlatego siedzisz tutaj, Davidzie.
 
 ## scene horror_movie | fog
 C: Trochę straszna ta mgła.
@@ -200,8 +200,8 @@ L: Auta rajdowe są straszniejsze.
 
 # ---- pora dnia
 ## scene you_snore | night
-L: Kończymy dziś późno, Zosiu.
-C: Jestem całkiem rozbudzona, Marku. Rajd tak działa.
+L: Kończymy dziś późno, Avo.
+C: Jestem całkiem rozbudzona, Davidzie. Rajd tak działa.
 L: Ja zdrzemnąłem się w południe.
 C: Wiem. Chrapiesz.
 
@@ -212,79 +212,79 @@ C: Film, w którym bohater jedzie bardzo szybko w ciemności.
 L: Mój ulubiony gatunek.
 
 ## scene three_breakfasts | morning
-L: Poranny odcinek, Zosiu. Jadłaś śniadanie?
-C: Tost i herbatę, Marku.
+L: Poranny odcinek, Avo. Jadłaś śniadanie?
+C: Tost i herbatę, Davidzie.
 L: Ja jajecznicę. I obwarzanka. I drożdżówkę.
-C: To trzy śniadania, Marku.
+C: To trzy śniadania, Davidzie.
 
 ## scene apero | evening
-L: Zosiu, już prawie pora na kolację.
-C: Po programie, Marku.
+L: Avo, już prawie pora na kolację.
+C: Po programie, Davidzie.
 L: Kilka pierogów?
 C: Po programie.
 
 # ---- miejsce
 ## scene cinnamon_buns | sweden
-L: Szwecja, Zosiu. Próbowałaś bułeczek cynamonowych?
-C: O wiele za dużo, Marku. O wiele za dużo.
+L: Szwecja, Avo. Próbowałaś bułeczek cynamonowych?
+C: O wiele za dużo, Davidzie. O wiele za dużo.
 L: Istnieje coś takiego jak za dużo?
 C: Właściwie nie.
 
 ## scene sheep | wales
-L: Zosiu, jak myślisz, ile owiec ogląda ten odcinek?
-C: W Walii? Tysiące, Marku.
+L: Avo, jak myślisz, ile owiec ogląda ten odcinek?
+C: W Walii? Tysiące, Davidzie.
 L: Klaszczą?
 C: Głównie przeżuwają.
 
 ## scene casino | montecarlo
-L: Monte Carlo, Zosiu! Krótka wizyta w kasynie po programie?
+L: Monte Carlo, Avo! Krótka wizyta w kasynie po programie?
 C: Wolę obstawiać rajd.
 L: Na kogo byś postawiła?
-C: Na tego, kto wybrał dobre opony, Marku.
+C: Na tego, kto wybrał dobre opony, Davidzie.
 
 ## scene yacht | montecarlo
-C: Ktoś w tym porcie ma bardzo, bardzo duży jacht, Marku.
+C: Ktoś w tym porcie ma bardzo, bardzo duży jacht, Davidzie.
 L: Myślisz, że by nam pożyczył?
 C: Tobie? Absolutnie nie.
 
 ## scene gyros | greece
-L: Grecja, Zosiu. Pomyśl o jedzeniu.
+L: Grecja, Avo. Pomyśl o jedzeniu.
 C: Ryba z grilla, oliwki, sałatka nad morzem.
 L: I wielki talerz gyrosa.
-C: Marku, ty zawsze wracasz do jedzenia.
+C: Davidzie, ty zawsze wracasz do jedzenia.
 
 ## scene wine_later | alsace
-L: Alzacja, Zosiu. Słynie z wina.
+L: Alzacja, Avo. Słynie z wina.
 C: Nie dla kierowców. Nie przed wieczorem.
 L: Oczywiście. Na razie woda.
-C: Bardzo rozsądnie, Marku.
+C: Bardzo rozsądnie, Davidzie.
 
 ## scene choucroute | alsace
-C: Alzacja, Marku. Kapusta kiszona.
+C: Alzacja, Davidzie. Kapusta kiszona.
 L: Tarte flambée!
 C: Babka kugelhopf.
 L: Przestańmy, jestem głodny.
 
 ## scene sights | london
-L: Rajd w Londynie, Zosiu! Kto by pomyślał?
+L: Rajd w Londynie, Avo! Kto by pomyślał?
 C: Ciekawe, czy kierowcy odhaczają zabytki.
 L: Big Ben, Tamiza, żywopłot.
-C: Mam nadzieję, że nie żywopłot, Marku.
+C: Mam nadzieję, że nie żywopłot, Davidzie.
 
 ## scene custard_tarts | portugal
-L: Portugalia, Zosiu. Próbowałaś pastéis de nata?
+L: Portugalia, Avo. Próbowałaś pastéis de nata?
 C: Oczywiście. Pyszne.
 L: Mógłbym zjeść tuzin.
-C: Potem musiałbyś je spalić na odcinku, Marku.
+C: Potem musiałbyś je spalić na odcinku, Davidzie.
 
 ## scene giraffe | kenya
-L: Kenia, Zosiu. Myślisz, że zobaczymy żyrafę?
+L: Kenia, Avo. Myślisz, że zobaczymy żyrafę?
 C: Może. Są wysokie. Zobaczą nas pierwsze.
 L: Wyobraź sobie żyrafę oglądającą rajd.
 C: Miałaby najlepsze miejsce.
 
 ## scene tacos | mexico
-C: Meksyk, Marku. Wiem, o czym myślisz.
+C: Meksyk, Davidzie. Wiem, o czym myślisz.
 L: Tacos.
 C: Tacos.
 L: Po programie. Obiecuję.
@@ -295,32 +295,32 @@ L: Ktoś je policzył?
 C: Ktoś próbował. Zakręciło mu się w głowie.
 
 ## scene in_that_order | italy
-C: Włochy, Marku. Makaron, pizza, lody.
+C: Włochy, Davidzie. Makaron, pizza, lody.
 L: I rajd!
 C: W tej kolejności?
 L: Najpierw rajd. Potem makaron. Potem znowu rajd.
 
 ## scene maroilles | thierache
-L: Północ Francji, Zosiu. Piękna wieś.
-C: I ser maroilles, Marku.
+L: Północ Francji, Avo. Piękna wieś.
+C: I ser maroilles, Davidzie.
 L: Gdziekolwiek jesteśmy, ty mówisz o jedzeniu.
-C: Tak właśnie wybieram, dokąd pojechać, Marku.
+C: Tak właśnie wybieram, dokąd pojechać, Davidzie.
 
 # ---- auto
 ## scene monsters | groupb
-L: Grupa B, Zosiu. Te auta były szalone.
-C: Potwory, Marku. Prawdziwe potwory.
+L: Grupa B, Avo. Te auta były szalone.
+C: Potwory, Davidzie. Prawdziwe potwory.
 L: Pojechałabyś którymś?
 C: Raz. Bardzo ostrożnie. Z szeroko otwartymi oczami.
 
 ## scene go_kart | rally4
-L: Małe auto, wielkie serce, Zosiu.
+L: Małe auto, wielkie serce, Avo.
 C: Te maluchy dają tyle frajdy.
 L: To gokart z drzwiami.
 C: To właściwie idealny opis.
 
 ## scene alpine_pride | classic
-C: Stare klasyki, Marku. Uwielbiam je.
+C: Stare klasyki, Davidzie. Uwielbiam je.
 L: Żadnej elektroniki. Tylko kierowca i kierownica.
 C: I mnóstwo odwagi.
 L: I skrzynka z narzędziami w bagażniku.

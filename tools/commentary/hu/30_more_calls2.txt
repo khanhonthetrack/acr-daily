@@ -174,7 +174,7 @@ Már majdnem otthon!
 Hív a cél!
 
 ## colour_good | colour | high
-Önmagukat múlják felül, Tamás.
+Önmagukat múlják felül, David.
 Ez egy kiváló szakasz.
 Teljesen ott vannak.
 Ez legmagasabb szintű vezetés.
@@ -194,7 +194,7 @@ Tiszta menet, és az sokat ér.
 Legközelebb még egy kicsit többet akarnak majd találni.
 
 ## colour_fastest | colour | high
-Ez egy különleges menet, Tamás.
+Ez egy különleges menet, David.
 Figyelemre méltó. Tényleg figyelemre méltó.
 Ma ők állították fel a mércét.
 Most mindenki más őket üldözi.
@@ -215,7 +215,7 @@ Ezek után ellenőrzik a kerekeket.
 Hihetetlen reflexek!
 Ez tényleg szívmegállító volt.
 Micsoda visszatérés.
-Acélidegek, Tamás.
+Acélidegek, David.
 
 ## colour_reset | colour | normal
 Időt vesztettek, de újra benne vannak.
@@ -271,14 +271,14 @@ Jó, hogy velünk vagytok az ACR Daily TV-n!
 Üdv az ACR Daily TV-n! Keressük meg az akciót!
 
 ## welcome_tv_named | lead | high
-Üdv az ACR Daily TV-n! Tamás vagyok, Noémivel, és élőben vagyunk a gyorsaságikról!
-Ez az ACR Daily TV! Itt Tamás, mellettem Noémi, készen a ralira!
-Sziasztok, és üdv az ACR Daily TV-n! Tamás és Noémi veletek egész nap!
+Üdv az ACR Daily TV-n! David vagyok, Avával, és élőben vagyunk a gyorsaságikról!
+Ez az ACR Daily TV! Itt David, mellettem Ava, készen a ralira!
+Sziasztok, és üdv az ACR Daily TV-n! David és Ava veletek egész nap!
 
 ## intro_reply | colour | normal
-Szia, Tamás. Sziasztok, mindenki. Élvezzük.
+Szia, David. Sziasztok, mindenki. Élvezzük.
 Jó itt lenni. Ma gyönyörű gyorsasági vár ránk.
-Köszönöm, Tamás. Kész a jegyzetem.
+Köszönöm, David. Kész a jegyzetem.
 Sziasztok, mindenki. Helyezkedjetek el, jó lesz.
 
 ## stop_long | lead | normal
@@ -318,13 +318,13 @@ Itt minden a ritmusról szól.
 Ezen bízni kell az itinerben.
 
 ## colour_ask | colour | normal
-Tamás, szerinted az élre állnak?
-Tamás, nem nyomják túl?
-Tamás, te vállalnád ezt a kockázatot?
-Tamás, mi a tipped?
+David, szerinted az élre állnak?
+David, nem nyomják túl?
+David, te vállalnád ezt a kockázatot?
+David, mi a tipped?
 
 ## lead_answer | lead | normal
-Ellenük sosem fogadnék, Noémi!
+Ellenük sosem fogadnék, Ava!
 A tippemet megtartom magamnak!
 Együtt fogjuk megtudni!
 Ezt még korai megmondani!

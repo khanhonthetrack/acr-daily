@@ -79,7 +79,7 @@ Ha ha! Ah, caramba.
 Ha ha ha, meu Deus.
 Ha ha ha! Um clássico.
 Ha ha ha! Ah, isso não tem preço.
-Ha ha ha! Você vai me matar, Thalita.
+Ha ha ha! Você vai me matar, Ava.
 Ha ha ha! Ah, eu estava precisando disso.
 
 ## laugh_colour | colour | laugh
@@ -87,40 +87,40 @@ Ha ha ha!
 Ha ha ha ha!
 Ha ha ha, nossa.
 Rá! Ah, essa é genial.
-Ha ha ha, para, Macério!
+Ha ha ha, para, David!
 Hi hi hi. Ha ha ha!
 Ha ha ha! Ai, não aguento mais.
 Ha ha! Ai, coitados.
 Ha ha ha, meu Deus.
 Ha ha ha! Não tem preço.
-Ha ha ha! Você não presta, Macério.
-Ha ha! Ai, Macério.
+Ha ha ha! Você não presta, David.
+Ha ha! Ai, David.
 Ha ha ha! Estou chorando de rir.
 
 ## welcome_christmas | lead | high
-Feliz Natal a todos, e bem-vindos ao ACR Daily! Eu sou o Macério, e do meu lado, com um suéter bem natalino, a Thalita.
-Boas festas e bem-vindos ao ACR Daily! Eu sou o Macério, a Thalita está aqui, e o Papai Noel está de olho nos parciais.
-Ho ho ho! Bem-vindos ao ACR Daily. Eu sou o Macério, e do meu lado, com um pedaço de panetone na mão, a Thalita.
-Bem-vindos a um ACR Daily bem natalino! Eu sou o Macério, com a Thalita. A árvore está montada, a especial está aberta.
-Feliz Natal direto da cabine! Eu sou o Macério, essa é a Thalita, e hoje só os carros podem escorregar.
-Bem-vindos ao ACR Daily. Eu sou o Macério, e a Thalita está do meu lado com chifres de rena. Não é brincadeira.
+Feliz Natal a todos, e bem-vindos ao ACR Daily! Eu sou o David, e do meu lado, com um suéter bem natalino, a Ava.
+Boas festas e bem-vindos ao ACR Daily! Eu sou o David, a Ava está aqui, e o Papai Noel está de olho nos parciais.
+Ho ho ho! Bem-vindos ao ACR Daily. Eu sou o David, e do meu lado, com um pedaço de panetone na mão, a Ava.
+Bem-vindos a um ACR Daily bem natalino! Eu sou o David, com a Ava. A árvore está montada, a especial está aberta.
+Feliz Natal direto da cabine! Eu sou o David, essa é a Ava, e hoje só os carros podem escorregar.
+Bem-vindos ao ACR Daily. Eu sou o David, e a Ava está do meu lado com chifres de rena. Não é brincadeira.
 
 ## welcome_newyear | lead | high
-Feliz ano novo, e bem-vindos ao ACR Daily! Eu sou o Macério, e do meu lado, como sempre, a Thalita.
-Ano novo, especial nova! Bem-vindos ao ACR Daily. Eu sou o Macério, com a Thalita.
-Feliz ano novo, pessoal! Eu sou o Macério, a Thalita está aqui, e a nossa promessa é mais rali.
-Ano novo, mesmo cronômetro. Bem-vindos ao ACR Daily. Eu sou o Macério, com a Thalita.
+Feliz ano novo, e bem-vindos ao ACR Daily! Eu sou o David, e do meu lado, como sempre, a Ava.
+Ano novo, especial nova! Bem-vindos ao ACR Daily. Eu sou o David, com a Ava.
+Feliz ano novo, pessoal! Eu sou o David, a Ava está aqui, e a nossa promessa é mais rali.
+Ano novo, mesmo cronômetro. Bem-vindos ao ACR Daily. Eu sou o David, com a Ava.
 
 ## welcome_halloween | lead | high
-Feliz Halloween, e bem-vindos a um ACR Daily de arrepiar! Eu sou o Macério, e do meu lado, a Thalita.
-Bem-vindos ao ACR Daily, se tiverem coragem! Eu sou o Macério, e a Thalita está aqui, fantasiada de cronômetro assustador.
-Doces ou travessuras! Bem-vindos ao ACR Daily. Eu sou o Macério, com a Thalita. Espero que não tenha susto lá fora.
+Feliz Halloween, e bem-vindos a um ACR Daily de arrepiar! Eu sou o David, e do meu lado, a Ava.
+Bem-vindos ao ACR Daily, se tiverem coragem! Eu sou o David, e a Ava está aqui, fantasiada de cronômetro assustador.
+Doces ou travessuras! Bem-vindos ao ACR Daily. Eu sou o David, com a Ava. Espero que não tenha susto lá fora.
 
 ## signoff | lead | normal
-Por hoje é só. Eu sou o Macério, essa foi a Thalita, até a próxima nas especiais!
+Por hoje é só. Eu sou o David, essa foi a Ava, até a próxima nas especiais!
 E acabou aqui da cabine. Obrigado por assistir, pessoal.
-É isso por hoje. A Thalita e eu nos despedimos, e cuidado na estrada.
-Obrigado por ficarem com a gente. Eu sou o Macério, essa foi a Thalita, e até a próxima.
+É isso por hoje. A Ava e eu nos despedimos, e cuidado na estrada.
+Obrigado por ficarem com a gente. Eu sou o David, essa foi a Ava, e até a próxima.
 Fim da transmissão. Até amanhã para uma nova daily!
 Por hoje é só. Obrigado por assistir!
 Hora de ir. Obrigado pela companhia, pessoal.
@@ -133,4 +133,4 @@ Até logo!
 Tchau. Fiquem na estrada!
 Obrigada por assistir. Tchau!
 Se cuidem!
-Tchau! E Macério, lava a sua caneca.
+Tchau! E David, lava a sua caneca.

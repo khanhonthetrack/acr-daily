@@ -15,9 +15,9 @@ Nicht ihr Tag da draußen, aber sie haben mit uns geplaudert! Zu dir!
 Heute kein Ziel für sie, aber viel zu erzählen! Los geht's!
 
 ## reporter_anon_time | lead | high
-Unsere Reporterin hat gerade mit jemandem gesprochen, der {TIME} gefahren ist! Bitte!
+Unser Reporter hat gerade mit jemandem gesprochen, der {TIME} gefahren ist! Bitte!
 An der Strecke hat sich jemand mit {TIME} auf der Uhr Zeit für uns genommen! Zu dir!
-Unsere Reporterin hat jemanden direkt aus der Prüfung erwischt, {TIME} auf der Uhr! Was wurde gesagt?
+Unser Reporter hat jemanden direkt aus der Prüfung erwischt, {TIME} auf der Uhr! Was wurde gesagt?
 
 ## rep_feel_0 | reporter | normal
 Danke! Hier unten ist die Stimmung bestens. Vollgas, haben sie gesagt, und sie haben jede Sekunde geliebt!

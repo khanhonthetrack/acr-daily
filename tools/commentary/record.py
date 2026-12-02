@@ -58,24 +58,32 @@ LANG_VOICES = {
     'fr': {'lead': {'name': 'en-US-Davis:DragonHDLatestNeural', 'label': 'DAVID', 'params': 'temperature=0.95',
                     'lang': 'fr-FR'},
            'colour': {'name': 'en-US-Ava:DragonHDLatestNeural', 'label': 'AVA', 'params': None, 'lang': 'fr-FR'}},
-    'it': {'lead': {'name': 'it-IT-Alessio:DragonHDLatestNeural', 'label': 'ALESSIO', 'params': 'temperature=0.95'},
-           'colour': {'name': 'it-IT-Isabella:DragonHDLatestNeural', 'label': 'ISABELLA', 'params': None}},
-    'ja': {'lead': {'name': 'ja-JP-Masaru:DragonHDLatestNeural', 'label': 'マサル', 'params': 'temperature=0.95'},
-           'colour': {'name': 'ja-JP-Nanami:DragonHDLatestNeural', 'label': 'ナナミ', 'params': None}},
+    'it': {'lead': {'name': 'en-US-Davis:DragonHDLatestNeural', 'label': 'DAVID', 'params': 'temperature=0.95',
+                    'lang': 'it-IT'},
+           'colour': {'name': 'en-US-Ava:DragonHDLatestNeural', 'label': 'AVA', 'params': None, 'lang': 'it-IT'}},
+    'ja': {'lead': {'name': 'en-US-Davis:DragonHDLatestNeural', 'label': 'デイビッド', 'params': 'temperature=0.95',
+                    'lang': 'ja-JP'},
+           'colour': {'name': 'en-US-Ava:DragonHDLatestNeural', 'label': 'エヴァ', 'params': None, 'lang': 'ja-JP'}},
     # (the user, 30 Nov 2026: "Continue working for all languages": the rest of the app's languages)
-    'de': {'lead': {'name': 'de-DE-Florian:DragonHDLatestNeural', 'label': 'FLORIAN', 'params': 'temperature=0.95'},
-           'colour': {'name': 'de-DE-Seraphina:DragonHDLatestNeural', 'label': 'SERAPHINA', 'params': None}},
-    'es': {'lead': {'name': 'es-ES-Tristan:DragonHDLatestNeural', 'label': 'TRISTÁN', 'params': 'temperature=0.95'},
-           'colour': {'name': 'es-ES-Ximena:DragonHDLatestNeural', 'label': 'XIMENA', 'params': None}},
-    'pt': {'lead': {'name': 'pt-BR-Macerio:DragonHDLatestNeural', 'label': 'MACÉRIO', 'params': 'temperature=0.95'},
-           'colour': {'name': 'pt-BR-Thalita:DragonHDLatestNeural', 'label': 'THALITA', 'params': None}},
-    'zh': {'lead': {'name': 'zh-CN-Yunfan:DragonHDLatestNeural', 'label': '云帆', 'params': 'temperature=0.95'},
-           'colour': {'name': 'zh-CN-Xiaochen:DragonHDLatestNeural', 'label': '晓辰', 'params': None}},
+    'de': {'lead': {'name': 'en-US-Davis:DragonHDLatestNeural', 'label': 'DAVID', 'params': 'temperature=0.95',
+                    'lang': 'de-DE'},
+           'colour': {'name': 'en-US-Ava:DragonHDLatestNeural', 'label': 'AVA', 'params': None, 'lang': 'de-DE'}},
+    'es': {'lead': {'name': 'en-US-Davis:DragonHDLatestNeural', 'label': 'DAVID', 'params': 'temperature=0.95',
+                    'lang': 'es-ES'},
+           'colour': {'name': 'en-US-Ava:DragonHDLatestNeural', 'label': 'AVA', 'params': None, 'lang': 'es-ES'}},
+    'pt': {'lead': {'name': 'en-US-Davis:DragonHDLatestNeural', 'label': 'DAVID', 'params': 'temperature=0.95',
+                    'lang': 'pt-BR'},
+           'colour': {'name': 'en-US-Ava:DragonHDLatestNeural', 'label': 'AVA', 'params': None, 'lang': 'pt-BR'}},
+    'zh': {'lead': {'name': 'en-US-Davis:DragonHDLatestNeural', 'label': '大卫', 'params': 'temperature=0.95',
+                    'lang': 'zh-CN'},
+           'colour': {'name': 'en-US-Ava:DragonHDLatestNeural', 'label': '艾娃', 'params': None, 'lang': 'zh-CN'}},
     # (no HD voice in Polish or Hungarian: the standard neural ones, flatter; no HD parameters for them)
-    'pl': {'lead': {'name': 'pl-PL-MarekNeural', 'label': 'MAREK', 'params': None},
-           'colour': {'name': 'pl-PL-ZofiaNeural', 'label': 'ZOFIA', 'params': None}},
-    'hu': {'lead': {'name': 'hu-HU-TamasNeural', 'label': 'TAMÁS', 'params': None},
-           'colour': {'name': 'hu-HU-NoemiNeural', 'label': 'NOÉMI', 'params': None}},
+    'pl': {'lead': {'name': 'en-US-Davis:DragonHDLatestNeural', 'label': 'DAVID', 'params': 'temperature=0.95',
+                    'lang': 'pl-PL'},
+           'colour': {'name': 'en-US-Ava:DragonHDLatestNeural', 'label': 'AVA', 'params': None, 'lang': 'pl-PL'}},
+    'hu': {'lead': {'name': 'en-US-Davis:DragonHDLatestNeural', 'label': 'DAVID', 'params': 'temperature=0.95',
+                    'lang': 'hu-HU'},
+           'colour': {'name': 'en-US-Ava:DragonHDLatestNeural', 'label': 'AVA', 'params': None, 'lang': 'hu-HU'}},
 }
 # TV's reporter on the stage (the user, 1 Dec 2026: "very lively and loud and on the stage"; then "you can just put
 # predefined commentary without api"): a third voice, recorded with the stage's sound on (stagemic.py), her name on
@@ -83,10 +91,10 @@ LANG_VOICES = {
 # (English, 1 Dec 2026: "Jimmie who will be the stage correspondent reporting results of the MCQ")
 REPORTER = {'en': ('en-US-Jimmie:DragonHDLatestNeural', 'JIMMIE'),
             'fr': ('en-US-Jimmie:DragonHDLatestNeural', 'JIMMIE', 'fr-FR'),   # (recast 2 Dec 2026: Jimmie, in French)
-            'it': ('it-IT-ElsaNeural', 'ELSA'), 'ja': ('ja-JP-AoiNeural', '葵'), 'de': ('de-DE-KatjaNeural', 'KATJA'),
-            'es': ('es-ES-ElviraNeural', 'ELVIRA'), 'pt': ('pt-BR-FranciscaNeural', 'FRANCISCA'),
-            'zh': ('zh-CN-XiaoxiaoNeural', '晓晓'), 'pl': ('pl-PL-AgnieszkaNeural', 'AGNIESZKA'),
-            'hu': ('en-US-EmmaMultilingualNeural', 'EMMA', 'hu-HU')}
+            'it': ('en-US-Jimmie:DragonHDLatestNeural', 'JIMMIE', 'it-IT'), 'ja': ('en-US-Jimmie:DragonHDLatestNeural', 'ジミー', 'ja-JP'), 'de': ('en-US-Jimmie:DragonHDLatestNeural', 'JIMMIE', 'de-DE'),
+            'es': ('en-US-Jimmie:DragonHDLatestNeural', 'JIMMIE', 'es-ES'), 'pt': ('en-US-Jimmie:DragonHDLatestNeural', 'JIMMIE', 'pt-BR'),
+            'zh': ('en-US-Jimmie:DragonHDLatestNeural', '吉米', 'zh-CN'), 'pl': ('en-US-Jimmie:DragonHDLatestNeural', 'JIMMIE', 'pl-PL'),
+            'hu': ('en-US-Jimmie:DragonHDLatestNeural', 'JIMMIE', 'hu-HU')}
 for _l, _r in REPORTER.items():
     LANG_VOICES[_l]['reporter'] = {'name': _r[0], 'label': _r[1], 'params': None, 'lang': _r[2] if len(_r) > 2 else None}
 REPORTER_STYLE = {'rate': '+6%', 'pitch': '+4%', 'style': 'excited'}   # (lively: a style the voice hasn't is dropped)
@@ -330,8 +338,18 @@ def synth(key, doc, tries=6, fmt=FORMAT):
             with urllib.request.urlopen(req, timeout=60) as r:
                 return r.read()
         except urllib.error.HTTPError as e:
+            body = b''
+            if e.code in (401, 403, 429):
+                try:
+                    body = e.read() or b''
+                except OSError:
+                    body = b''
+            wait_h = float(e.headers.get('Retry-After') or 0)
+            if e.code in (401, 403) or (e.code == 429 and (b'uota' in body or wait_h > 600)):
+                # (F0's month used up: Azure refuses until the next one; never waited for)
+                raise SystemExit('AZURE QUOTA: %d %s' % (e.code, body[:300].decode('utf-8', 'replace')))
             if e.code == 429 or e.code >= 500:
-                wait = float(e.headers.get('Retry-After') or 0) or 10.0 * (k + 1)
+                wait = wait_h or 10.0 * (k + 1)
                 print('  Azure %d: waiting %.0f s' % (e.code, wait), flush=True)
                 time.sleep(wait)
                 continue
@@ -358,7 +376,7 @@ def names_lines(lang):
         for d in json.load(f):
             for kind, ts in d['lines'].items():
                 for t in (ts if isinstance(ts, list) else [ts]):     # (English: several of a kind, 1 Dec 2026)
-                    v = names_mod.KIND_VOICE.get(kind, 'lead') if lang == 'en' else 'lead'
+                    v = names_mod.KIND_VOICE.get(kind, 'lead') if lang == 'en' or lang in names_mod.KINDS_FULL else 'lead'
                     energy = 'high' if kind in ('go', 'finish', 'interview', 'rep') else \
                         'high' if kind == 'drive' and t.rstrip().endswith('!') else 'normal'
                     out.append({'e': 'name_' + kind, 'v': v, 'energy': energy, 't': t, 'sid': d['sid'],
@@ -497,7 +515,9 @@ def main():
         global USAGE
         USAGE = F0_USAGE
         a.key_file, a.workers, a.gap = F0_KEY, 1, max(a.gap, GAP_S)
-        a.budget = min(a.budget, F0_BUDGET) if a.budget != 400000 else F0_BUDGET
+        # (an explicit --budget is taken as given: the user, 2 Dec 2026, "Just do it until you get error from the API
+        # key": F0 refuses when its month is used up, it never bills)
+        a.budget = a.budget if a.budget != 400000 else F0_BUDGET
     voices = json.loads(json.dumps(LANG_VOICES[a.lang]))
     if a.lead:
         voices['lead']['name'], voices['lead']['params'] = voice_spec(a.lead)

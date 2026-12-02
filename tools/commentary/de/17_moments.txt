@@ -79,7 +79,7 @@ Ha ha! Oh, Mist.
 Ha ha ha, mein Gott.
 Ha ha ha! Ein Klassiker.
 Ha ha ha! Oh, das ist unbezahlbar.
-Ha ha ha! Du bringst mich um, Seraphina.
+Ha ha ha! Du bringst mich um, Ava.
 Ha ha ha! Oh, das habe ich gebraucht.
 
 ## laugh_colour | colour | laugh
@@ -87,40 +87,40 @@ Ha ha ha!
 Ha ha ha ha!
 Ha ha ha, oh je.
 Ha! Oh, der ist genial.
-Ha ha ha, hör auf, Florian!
+Ha ha ha, hör auf, David!
 Hi hi hi. Ha ha ha!
 Ha ha ha! Oh, ich kann nicht mehr.
 Ha ha! Oh, die Armen.
 Ha ha ha, mein Gott.
 Ha ha ha! Unbezahlbar.
-Ha ha ha! Du bist schrecklich, Florian.
-Ha ha! Oh, Florian.
+Ha ha ha! Du bist schrecklich, David.
+Ha ha! Oh, David.
 Ha ha ha! Mir kommen die Tränen.
 
 ## welcome_christmas | lead | high
-Frohe Weihnachten allerseits, und willkommen bei ACR Daily! Ich bin Florian, und neben mir, in einem sehr festlichen Pullover, Seraphina.
-Frohe Festtage und willkommen bei ACR Daily! Ich bin Florian, Seraphina ist da, und der Weihnachtsmann schaut auf die Zwischenzeiten.
-Ho ho ho! Willkommen bei ACR Daily. Ich bin Florian, und an meiner Seite, mit einem Lebkuchen in der Hand, Seraphina.
-Willkommen zu einer sehr festlichen Ausgabe von ACR Daily! Ich bin Florian, mit Seraphina. Der Baum ist geschmückt, die Prüfung ist offen.
-Frohe Weihnachten aus der Kabine! Ich bin Florian, das ist Seraphina, und heute dürfen nur die Autos rutschen.
-Willkommen bei ACR Daily. Ich bin Florian, und Seraphina sitzt neben mir mit einem Rentiergeweih. Kein Witz.
+Frohe Weihnachten allerseits, und willkommen bei ACR Daily! Ich bin David, und neben mir, in einem sehr festlichen Pullover, Ava.
+Frohe Festtage und willkommen bei ACR Daily! Ich bin David, Ava ist da, und der Weihnachtsmann schaut auf die Zwischenzeiten.
+Ho ho ho! Willkommen bei ACR Daily. Ich bin David, und an meiner Seite, mit einem Lebkuchen in der Hand, Ava.
+Willkommen zu einer sehr festlichen Ausgabe von ACR Daily! Ich bin David, mit Ava. Der Baum ist geschmückt, die Prüfung ist offen.
+Frohe Weihnachten aus der Kabine! Ich bin David, das ist Ava, und heute dürfen nur die Autos rutschen.
+Willkommen bei ACR Daily. Ich bin David, und Ava sitzt neben mir mit einem Rentiergeweih. Kein Witz.
 
 ## welcome_newyear | lead | high
-Frohes neues Jahr, und willkommen bei ACR Daily! Ich bin Florian, und neben mir, wie immer, Seraphina.
-Ein neues Jahr, eine neue Prüfung! Willkommen bei ACR Daily. Ich bin Florian, mit Seraphina.
-Frohes neues Jahr allerseits! Ich bin Florian, Seraphina ist da, und unser Vorsatz lautet: mehr Rallye.
-Neues Jahr, dieselbe Uhr. Willkommen bei ACR Daily. Ich bin Florian, mit Seraphina.
+Frohes neues Jahr, und willkommen bei ACR Daily! Ich bin David, und neben mir, wie immer, Ava.
+Ein neues Jahr, eine neue Prüfung! Willkommen bei ACR Daily. Ich bin David, mit Ava.
+Frohes neues Jahr allerseits! Ich bin David, Ava ist da, und unser Vorsatz lautet: mehr Rallye.
+Neues Jahr, dieselbe Uhr. Willkommen bei ACR Daily. Ich bin David, mit Ava.
 
 ## welcome_halloween | lead | high
-Fröhliches Halloween, und willkommen zu einem gruseligen ACR Daily! Ich bin Florian, und neben mir Seraphina.
-Willkommen bei ACR Daily, wenn ihr euch traut! Ich bin Florian, und Seraphina ist da, verkleidet als gruselige Stoppuhr.
-Süßes oder Saures! Willkommen bei ACR Daily. Ich bin Florian, mit Seraphina. Hoffentlich keine Schrecken da draußen.
+Fröhliches Halloween, und willkommen zu einem gruseligen ACR Daily! Ich bin David, und neben mir Ava.
+Willkommen bei ACR Daily, wenn ihr euch traut! Ich bin David, und Ava ist da, verkleidet als gruselige Stoppuhr.
+Süßes oder Saures! Willkommen bei ACR Daily. Ich bin David, mit Ava. Hoffentlich keine Schrecken da draußen.
 
 ## signoff | lead | normal
-Das war's von uns. Ich bin Florian, das war Seraphina, wir sehen uns auf den Prüfungen!
+Das war's von uns. Ich bin David, das war Ava, wir sehen uns auf den Prüfungen!
 Und das war's aus der Kabine. Danke fürs Zuschauen, alle zusammen.
-Das war's für heute. Seraphina und ich sagen tschüss, und fahrt vorsichtig.
-Danke, dass ihr dabei wart. Ich bin Florian, das war Seraphina, bis zum nächsten Mal.
+Das war's für heute. Ava und ich sagen tschüss, und fahrt vorsichtig.
+Danke, dass ihr dabei wart. Ich bin David, das war Ava, bis zum nächsten Mal.
 Sendeschluss. Wir sehen uns morgen zur nächsten Daily!
 Das war's von uns. Danke fürs Zuschauen!
 Zeit, Schluss zu machen. Danke für eure Gesellschaft, alle zusammen.
@@ -133,4 +133,4 @@ Bis ganz bald!
 Tschüss. Bleibt auf der Straße!
 Danke fürs Zuschauen. Tschüss!
 Passt auf euch auf!
-Tschüss! Und Florian, spül deine Tasse.
+Tschüss! Und David, spül deine Tasse.
