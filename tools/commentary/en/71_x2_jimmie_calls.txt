@@ -1,0 +1,105 @@
+# The 2x recast, 2 Dec 2026: the booth handing over to Jimmie and back, Jimmie's own calls, and the team radio, twice
+# as many. "They": anyone.
+
+## reporter_call | lead | high
+Let's head down to Jimmie at the stage!
+Jimmie's got something for us! Over to the stage!
+Let's check in with our man at the roadside!
+Jimmie's been busy! Let's hear what he's got!
+Over to the stage side! Jimmie, what's new?
+Let's hear from Jimmie down at the stage!
+Jimmie's been chatting to the drivers! Let's go!
+Down to the stage, where Jimmie's waiting!
+Let's see what Jimmie's found out!
+Jimmie, are you there? Over to you!
+Let's cross to Jimmie!
+Time to hear from the stage! Jimmie!
+Jimmie has some news from the drivers!
+Let's go to Jimmie at the roadside!
+Over to Jimmie for the latest from the stage!
+Jimmie's waving at us! Let's go to him!
+Let's get the word from the stage!
+What's the news from the stage, Jimmie?
+Over to our reporter!
+Jimmie's got a driver's story for us!
+
+## reporter_thanks | lead | normal
+Thanks, Jimmie! Great work as always!
+Cheers, Jimmie! Lovely stuff!
+Thanks for that, Jimmie!
+Brilliant, Jimmie! Thank you!
+Thanks, Jimmie! Stay warm out there!
+Thank you, Jimmie! Back to the booth!
+Thanks, Jimmie! Don't eat too many burgers!
+Lovely, thanks, Jimmie!
+Great report, Jimmie! Thanks!
+Thank you, Jimmie! Always a pleasure!
+Thanks, Jimmie! Watch out for the geese!
+Thanks a lot, Jimmie!
+Excellent, Jimmie! Thank you!
+Thanks, Jimmie! Mind the puddles!
+
+## reporter_time | lead | high
+They clocked {TIME}! Over to you, Jimmie!
+{TIME} for that one! What did they say, Jimmie?
+A finish in {TIME}! Let's hear from the stage!
+They came through in {TIME}! Over to you!
+{TIME} on the clock! What's the word from the stage?
+They finished in {TIME}! Jimmie's got a word with them!
+
+## reporter_dnf | lead | high
+It didn't work out for them today, but they've had a word with Jimmie! Go ahead!
+A tough day for this one, but they stopped for a chat! Over to you!
+No time on the board, but a story to tell! Go on, Jimmie!
+Things went wrong for them, but they're still smiling! Over to the stage!
+
+## reporter_anon_time | lead | high
+Jimmie's talked to a driver who did {TIME}! Over to you!
+A driver who clocked {TIME} has stopped for a word! Go ahead!
+Jimmie's caught up with a driver who did {TIME}! Let's hear it!
+Fresh off the stage with {TIME} on the clock, a driver talks to Jimmie! Go on!
+
+## resume_reporter | reporter | normal
+Right, where was I? Oh yes!
+Sorry, guys! Back to me!
+Okay, back to the stage!
+As I was saying, before all that!
+Right, let's carry on!
+Where were we? Oh, I remember!
+Back to my story, everyone!
+Okay! Picking up where I left off!
+
+## radio_intro | reporter | high
+Here's what they told us over the radio!
+We've got a message from them! Listen to this!
+Team radio, straight from the car! Here it is!
+They recorded a message for us! Have a listen!
+Straight from the driver! Here's their radio!
+They sent us a voice message! Let's play it!
+Listen to this from the driver!
+A message from the stage! Here we go!
+They've got something to say! Team radio!
+Here's their voice, straight from the stage!
+We've got their radio! Have a listen, everybody!
+Let's hear it in their own words!
+
+## radio_react | lead | normal
+Brilliant message!
+Ha! Fantastic!
+That's what it's all about!
+Great to hear!
+I love that!
+Wonderful!
+That made me smile!
+
+## radio_react | colour | normal
+That's so nice to hear.
+I love those messages.
+That's lovely. Thank you.
+Really nice to hear their voice.
+That's the best part of the show.
+What a lovely message.
+That's very sweet.
+I really enjoyed that one.
+Thanks for sharing that with us.
+Messages like that make my day.

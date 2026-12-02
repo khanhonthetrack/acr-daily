@@ -1,0 +1,556 @@
+# The 2x recast, 2 Dec 2026: chats while a car is on the stage (when 'car'), about the run on screen and a little
+# banter. Any car, any stage, any surface (no dust, no snow, no tarmac said). No driver named: "they".
+
+## scene x2_car_hands_busy | car
+C: Look how busy their hands are in there.
+L: Never stop moving, do they?
+C: Steering, handbrake, gears. All at once.
+L: I can't pat my head and rub my stomach at the same time.
+C~: I've seen you try.
+L: It was for a charity video!
+C: It was for nobody, David. You did it at lunch.
+
+## scene x2_car_trust_codriver | car
+L: Imagine trusting someone that much. Every word they say, you just go.
+C: That's the whole relationship. Blind trust.
+L: I don't even trust my sat nav.
+C: You don't trust your sat nav because you argue with it.
+L: It argues with me!
+C: It's a machine, David. It doesn't argue. It recalculates.
+L~: In a very passive-aggressive voice.
+
+## scene x2_car_line_choice | car
+C: Interesting line through there. Very tight on the inside.
+L: I'd have gone wider.
+C: You'd have gone into the trees.
+L: Wider and into the trees. Very committed.
+C: That's not how commitment works.
+L: That's exactly how commitment works for me.
+C~: That's why you're in the booth.
+
+## scene x2_car_smooth_hands | car
+L: So smooth. You barely see the wheel move.
+C: That's the sign of a good driver. Small inputs.
+L: My inputs are all big inputs.
+C: I've been in your car. I know.
+L: You held the door handle the whole time.
+C: The handle above the door. The one they call the "oh no" handle.
+L~: It's a perfectly good handle!
+
+## scene x2_car_engine_note | car
+C: Listen to that engine note. It's singing.
+L: Opera.
+C: More like a choir.
+L&: Opera!
+C: Choir!
+L: Okay, a choir that does opera.
+C~: That's just an opera, David.
+L: An opera with extra people.
+
+## scene x2_car_breathing | car
+L: Do you think they're breathing in there?
+C: Barely. Little sips of air between the corners.
+L: I'd be holding my breath the whole way.
+C: You'd pass out at the second split.
+L: I'd pass out at the start line, honestly.
+C~: At least you'd be stationary.
+
+## scene x2_car_rhythm_found | car
+C: They've found a rhythm now. Corner, corner, corner.
+L: Like a song.
+C: Like a good song. Not your shower song.
+L: My shower song has rhythm!
+C: Your shower song has volume.
+L: You keep saying that like they're different things.
+C~: They are very different things!
+
+## scene x2_car_brave_braking | car
+L: Late on the brakes there!
+C: Very late. Brave.
+L: I brake for amber lights a block away.
+C: I know. The car behind you hates it.
+L: Safety first, Ava.
+C: Safety first, everybody else's patience second.
+L~: My patience is excellent. It's other people's that's the problem.
+
+## scene x2_car_little_correction | car
+C: A little correction there. Hardly anything.
+L: You'd miss it if you blinked.
+C: But it saved a lot. That's the difference between a good run and a great one.
+L: The little things.
+C: The little things add up.
+L: Like your little biscuits.
+C~: My biscuits are a separate topic, David.
+
+## scene x2_car_no_mistakes | car
+L: Not a mistake yet in this run.
+C: Don't say that.
+L: Why not?
+C: You'll jinx it.
+L: I don't believe in jinxes.
+C: You knocked on the desk three times when you said that.
+L~: That's just a habit!
+C: Superstitious habit.
+
+## scene x2_car_onboard_view | car
+C: Would you want to be in that seat right now?
+L: The driver's seat or the co-driver's seat?
+C: Either.
+L: Co-driver. I'd read the notes with feeling.
+C: "Left four, beautiful, into the sunset."
+L~: Exactly! Poetry!
+C: The driver would throw you out at the first split.
+L: Through the window. Gracefully.
+
+## scene x2_car_mirror_check | car
+L: Do they ever check the mirrors?
+C: Not much. There's nobody behind them on a stage.
+L: Except time.
+C: Ooh. That's deep.
+L: Time is always behind you, Ava. Chasing.
+C~: That's very dramatic for a mirror question.
+L: I'm a dramatic man.
+
+## scene x2_car_feeling_grip | car
+C: You can see them feeling for the grip on every corner.
+L: Testing it.
+C: Asking the road, "How much will you give me?"
+L: And the road says?
+C: Usually "a little less than you want."
+L: That's the road's answer to everything.
+C~: The road is very stingy.
+
+## scene x2_car_through_trees | car
+L: The trees are so close.
+C: Rally trees. They've seen everything.
+L: If those trees could talk.
+C: They'd say "please slow down."
+L~: They'd say "nice line."
+C: They would never say that. Trees are critics.
+L: Tough crowd.
+
+## scene x2_car_long_straight | car
+C: A long straight here. Time to breathe.
+L: Time to check the gauges.
+C: Time to wiggle your toes.
+L: Do drivers wiggle their toes?
+C: I bet they do. Little stretch.
+L: Toe stretch at a hundred and fifty.
+C~: Very relaxing.
+
+## scene x2_car_left_foot_debate | car
+L: Left-foot braking through there?
+C: Looks like it. Keeps the car balanced.
+L: I tried left-foot braking once in a car park.
+C: How did it go?
+L: I stopped very suddenly. And then very suddenly again.
+C~: That's the learning curve.
+L: That's a whiplash curve.
+
+## scene x2_car_quiet_inside | car
+C: Imagine how loud it is in there.
+L: Like being inside a drum.
+C: A drum in a washing machine.
+L: In a hurricane.
+C: Being rolled down a hill.
+L~: And yet the co-driver's voice comes through clear.
+C: Intercom. Best invention in rally.
+
+## scene x2_car_flowing_now | car
+L: This is flowing nicely now.
+C: It's like water.
+L: Water's slow.
+C: Water in a river is fast!
+L: Water in a river goes around rocks.
+C: So does this car, ideally.
+L~: Okay, that's good. I'll allow it.
+
+## scene x2_car_crowd_watching | car
+C: Imagine standing at that corner, hearing it coming.
+L: The engine first, then nothing, then whoosh!
+C: Then the stones.
+L: Then you're covered in stones.
+C: And you're cheering anyway.
+L: That's how you know you're a real fan.
+C~: You're covered in something and you're happy about it.
+
+## scene x2_car_the_notes_fly | car
+L: How fast do you think the notes are coming in there?
+C: A note every second, sometimes faster.
+L: I couldn't read that fast.
+C: You read the menu at lunch for twelve minutes.
+L: It was a big menu!
+C: It had five things on it.
+L~: Five difficult things.
+
+## scene x2_car_seat_position | car
+C: Drivers sit so low in these cars.
+L: Almost on the floor.
+C: Better feel. You feel the car through your back.
+L: I feel my car through my back too.
+C: That's because your seat's broken.
+L~: It's not broken, it's adjusted!
+C: It's adjusted into the boot, David.
+
+## scene x2_car_counting_corners | car
+L: How many corners do you think there are in this stage?
+C: Hundreds.
+L: Should we count?
+C: We'd lose count at forty.
+L: You'd lose count at forty. I'd lose count at six.
+C~: At least you're honest.
+L: I'm a man of the people. Bad at counting.
+
+## scene x2_car_gear_changes | car
+C: Listen to those gear changes. Bang, bang, bang.
+L: Like a drummer.
+C: Like you on the desk when you get excited.
+L: I don't drum on the desk.
+C: You drummed the whole last stage.
+L: That was rhythm support!
+C~: The sound guy had to turn you down.
+
+## scene x2_car_eyes_up | car
+L: The good drivers always look so far ahead.
+C: Eyes up. Never at the bonnet.
+L: My driving instructor told me that.
+C: Did you listen?
+L: I looked so far ahead I missed the stop sign.
+C~: There's a balance, David.
+
+## scene x2_car_tired_arms | car
+C: Their arms must be burning by now.
+L: All that steering.
+C: No power steering in some of these.
+L: I get tired opening a jar.
+C: I've seen you. You give it to me.
+L: You're better at jars!
+C~: I'm better at most things involving grip.
+
+## scene x2_car_whats_for_lunch | car
+L: What do you think they'll have for lunch after this?
+C: Something quick. A sandwich in the service park.
+L: I'd have a feast.
+C: After a stage? You'd be shaking too much.
+L: I'd shake while eating a feast.
+C~: That's a messy feast.
+L: The best feasts are messy.
+
+## scene x2_car_comfortable | car
+C: They look comfortable in that car now.
+L: Settled in.
+C: Like a favorite armchair.
+L: An armchair that goes a hundred and sixty.
+C: My dream armchair.
+L: Mine's got a cup holder.
+C~: Of course yours has a cup holder.
+
+## scene x2_car_camera_shake | car
+L: Look at the camera shake on that onboard!
+C: That's the road, coming up through everything.
+L: My teeth hurt just watching.
+C: Your teeth hurt from the cold coffee.
+L: My teeth hurt from life, Ava.
+C~: Dramatic again.
+
+## scene x2_car_sun_flash | car
+C: The light's flickering through the trees there.
+L: Strobe effect.
+C: That's hard on the eyes. Light, dark, light, dark.
+L: Like a disco.
+C: A disco at a hundred and forty.
+L~: The worst disco.
+C: Or the best one, depending on who you ask.
+
+## scene x2_car_neat_and_tidy | car
+L: That's neat. Very tidy.
+C: Tidy is fast.
+L: My desk is not tidy.
+C: Your desk is not fast either.
+L: My desk has never been on a stage.
+C~: Your desk would get lost on a stage.
+L: It'd find a sheep farm.
+
+## scene x2_car_judging_crests | car
+C: The crests on this road. You can't see over them.
+L: You just have to trust.
+C: Trust the notes, trust the car, trust the road.
+L: I trust nothing that I can't see.
+C: You trust the burger van.
+L&: That's different!
+C: It's exactly the same!
+L~: The burger van has never let me down.
+
+## scene x2_car_both_wrong | car
+L: I think they'll gain time in this section.
+C: I think they'll lose a bit.
+L: Want to bet?
+C: Loser makes the tea.
+L: You always win the tea bets.
+C: Because I'm always right.
+L~: You're right about sixty percent of the time.
+C: That's enough to never make tea.
+
+## scene x2_car_drivers_feet | car
+C: I'd love to see the pedals right now.
+L: Tap dancing.
+C: Exactly. Brake, throttle, a bit of both.
+L: I did tap lessons once.
+C: You did not.
+L: One lesson. I fell over. The teacher said I had "too much enthusiasm."
+C~: That's your whole life, David.
+
+## scene x2_car_rally_nerves | car
+L: Do you think they're nervous?
+C: Not now. Nervous at the start. Then it's just focus.
+L: I'm nervous right now and I'm sitting down.
+C: You're nervous because there's no snack left.
+L: That's part of it.
+C~: That's most of it.
+
+## scene x2_car_wheel_spin | car
+C: A bit of wheelspin coming out of that one.
+L: Too much throttle?
+C: Just a touch. They'll learn for the next one.
+L: I learn nothing from wheelspin. I just enjoy it.
+C: That's not the point of wheelspin.
+L~: The point of wheelspin is the noise!
+
+## scene x2_car_the_lean | car
+L: Look at the car leaning in that corner!
+C: All the weight going over.
+L: Like me on a bus.
+C: You lean on strangers on buses?
+L: Only when it corners!
+C~: I bet the strangers love that.
+L: One fell asleep on me. We were friends by the end.
+
+## scene x2_car_feel_the_road | car
+C: You can tell this road's bumpy, just from the camera.
+L: Every little bump.
+C: Imagine your coffee in that car.
+L: My coffee would be on the ceiling.
+C: Your coffee is always on something.
+L~: My shirt, mostly.
+
+## scene x2_car_the_finish_far | car
+L: Still a long way to go in this one.
+C: Plenty of stage left.
+L: Plenty of time to win it, plenty of time to lose it.
+C: That's very wise, David.
+L: I read it on a fridge magnet.
+C~: Of course you did.
+L: It's a very wise fridge.
+
+## scene x2_car_kids_watching | car
+C: I wonder how many kids are watching this and dreaming.
+L: I was one of them. Glued to the TV.
+C: Me too. With a toy car on the carpet.
+L: Doing the same corners?
+C: Every corner. On the rug.
+L: I had a rug with roads on it.
+C~: Of course you did.
+L: Best rug ever made.
+
+## scene x2_car_clean_exit | car
+L: Lovely exit out of that corner.
+C: That's where the time is. Coming out, not going in.
+L: Slow in, fast out.
+C: You remembered!
+L: You've told me forty times.
+C~: Thirty-nine. The first time you weren't listening.
+
+## scene x2_car_one_hand | car
+C: Did you see that? One hand on the wheel there for a second.
+L: Changing gear, probably.
+C: Still looks very cool.
+L: I drive one-handed sometimes.
+C: Because the other hand is holding a sandwich.
+L~: It's efficient!
+C: It's dangerous, David!
+
+## scene x2_car_the_sound_drop | car
+L: The engine dropped there. Lifting off for the crest.
+C: Listen. Then back on.
+L: That's my favorite sound. The little lift and then everything.
+C: Like holding your breath and letting it out.
+L: Exactly.
+C: You're very poetic today.
+L~: It's the coffee. Iced coffee, in December.
+
+## scene x2_car_precise | car
+C: That's precise driving. Inches from the edge.
+L: Inches.
+C: Could you park that close to a wall?
+L: I could park that close to a wall. Once. Then I'd need a new car.
+C~: Then you'd need a new wall.
+
+## scene x2_car_alone_out_there | car
+L: Must be a lonely place, out there on the stage.
+C: Two people in a car, and the whole world watching.
+L: But they can't hear us.
+C: Thankfully.
+L: I'd love them to hear us.
+C~: They'd turn the intercom up to drown you out.
+
+## scene x2_car_nice_save | car
+C: That was nearly a moment. Nice save.
+L: Caught it beautifully.
+C: That's experience.
+L: That's talent.
+C&: Experience!
+L: Talent!
+C: Both.
+L~: We keep ending up at both.
+
+## scene x2_car_compare_roads | car
+L: Is this harder than the road to your house?
+C: My road has a speed bump every ten meters.
+L: That's harder, honestly.
+C: The council put them in after someone did donuts.
+L: Was it you?
+C~: It was not me!
+L: Was it your dad?
+C: ...It might have been my dad.
+
+## scene x2_car_full_attack | car
+C: They're really attacking now.
+L: Full attack!
+C: You love that phrase.
+L: It's the best phrase in rally!
+C: You used it about a man parallel parking yesterday.
+L: He was really going for it!
+C~: He hit a bin, David.
+
+## scene x2_car_braking_marks | car
+L: You can see the marks where everyone's been braking.
+C: Little signatures on the road.
+L: Every driver leaves one.
+C: Some longer than others.
+L: The long ones are the brave ones.
+C: Or the scared ones.
+L~: Brave and scared look the same from above.
+
+## scene x2_car_who_is_navigating | car
+C: Imagine reading notes and feeling sick at the same time.
+L: Co-drivers get car sick?
+C: Some of them. They just push through.
+L: Heroes.
+C: Absolute heroes.
+L: I get car sick on a carousel.
+C~: A carousel goes three kilometers an hour, David.
+
+## scene x2_car_bump_launch | car
+L: Ooh, that bump launched them a bit!
+C: Little air.
+L: Little air is still air!
+C: You get excited about little air.
+L: All air is exciting!
+C~: Breathing air?
+L: Very exciting. I do it all the time.
+
+## scene x2_car_daydream | car
+C: What are you thinking about?
+L: Honestly? Whether I'd fit in a rally car.
+C: You'd fit.
+L: With my knees?
+C: Your knees would be near your ears.
+L~: I'd look like a folded deckchair.
+C: A very fast deckchair.
+
+## scene x2_car_tyre_squeal | car
+L: Hear the tyres there?
+C: Working hard.
+L: They're complaining.
+C: Tyres always complain. That's their job.
+L: Like me in the morning.
+C~: You complain all morning, David. Until your second coffee.
+L: My tyres need warming up too.
+
+## scene x2_car_wish_i_was_there | car
+C: Don't you wish you were out there?
+L: In the car? Every day.
+C: I'd want to be at the roadside. Feeling the wind when it goes past.
+L: Jimmie's job.
+C: Jimmie's job is the best job.
+L: Jimmie's job has burgers.
+C~: Everything comes back to burgers with you.
+
+## scene x2_car_the_pitch | car
+L: Look at the car pitching forward under braking.
+C: Nose dives right down.
+L: Like me when I see dessert.
+C~: That's not how you look at dessert.
+L: How do I look at dessert?
+C: Like it owes you money.
+
+## scene x2_car_lucky_road | car
+C: This road treats some drivers kindly.
+L: And others?
+C: Others it eats for breakfast.
+L: What's it having today?
+C: So far, a light snack.
+L~: Hopefully it stays on a diet.
+
+## scene x2_car_happy_driver | car
+L: I bet they're smiling in there.
+C: You can't smile at this speed.
+L: Inside, Ava. Smiling inside.
+C: A secret smile.
+L: The best kind.
+C: You smile with your whole face.
+L~: I'm an outside smiler. Can't help it.
+
+## scene x2_car_measure_speed | car
+C: How fast do you think they're going here?
+L: A hundred and thirty?
+C: A hundred and forty.
+L: You always add ten to my guess.
+C: Because you always guess ten short.
+L~: Maybe you guess ten long!
+C: Then we're both off by five. Very scientific.
+
+## scene x2_car_notes_hesitate | car
+L: A little hesitation there.
+C: Maybe they weren't sure of the next note.
+L: That's the worst feeling.
+C: Like forgetting someone's name mid-sentence.
+L: You do that to me sometimes.
+C: Only when I'm teasing you, Dennis.
+L~: It's David!
+C: I know, David.
+
+## scene x2_car_follow_the_line | car
+C: They're using every centimeter of the road.
+L: Every centimeter. Kerb to kerb.
+C: My grandmother taught me to stay in the middle.
+L: Your grandmother would hate rally.
+C: She'd love rally. She'd hate the middle bit being empty.
+L~: She's a stickler.
+
+## scene x2_car_what_music | car
+L: If this run had a soundtrack, what would it be?
+C: Something with violins. Building, building.
+L: I'd say drums. Lots of drums.
+C: Of course you'd say drums.
+L: Drums and a choir.
+C: Is it an opera again?
+L~: It's a drum opera.
+
+## scene x2_car_their_thumbs | car
+C: Rally drivers keep their thumbs outside the wheel.
+L: Why?
+C: If the wheel kicks, it can hurt your thumbs.
+L: I never knew that.
+C: You should. You drive with your thumbs in.
+L: My thumbs are fine!
+C~: For now.
+
+## scene x2_car_honest_rating | car
+L: Out of ten, how's this run so far?
+C: A seven. Solid.
+L: I'd give it an eight.
+C: You give everything an eight.
+L: Not everything.
+C: Name something you gave a six.
+L~: Van three's burger. Before I tried it.

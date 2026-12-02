@@ -1,0 +1,422 @@
+# The 2x recast, 2 Dec 2026: chats between cars (when 'studio'): the board, the times, the waiting, the two of them.
+# No car on screen, no driver named.
+
+## scene x2_sd_board_glance | studio
+L: Let's have a look at the board while it's quiet.
+C: Lots of close times near the top.
+L: Tenths. Just tenths.
+C: That's a nervous board.
+L: A nervous board?
+C: A board where nobody can relax. Everyone's one good run from losing their place.
+L~: I love a nervous board.
+C: You love anything that makes you shout.
+
+## scene x2_sd_ideal_run | studio
+C: If you took the best sector from everybody, what would the perfect time be?
+L: Quicker than anyone's managed, I bet.
+C: Always is. Nobody puts it all together.
+L: That's the dream. The perfect run.
+C: It doesn't exist.
+L: It might, one day!
+C~: You're such an optimist.
+L: Somebody in this booth has to be.
+
+## scene x2_sd_predict_winner | studio
+L: Prediction time. Will the top time be beaten?
+C: Yes. Before the end.
+L: I say no.
+C: You always say yes!
+L: I'm trying something new. Reverse psychology.
+C: On who?
+L: On the leaderboard.
+C~: The leaderboard isn't listening, David.
+L: It's always listening.
+
+## scene x2_sd_snack_restock | studio
+C: Quiet moment. Want a biscuit?
+L: You have biscuits?
+C: I always have biscuits. You just never ask nicely.
+L: Ava, may I please have a biscuit?
+C: See? That's all it took.
+L: What kind?
+C: Ginger.
+L~: Ginger? That's a punishment biscuit.
+C: Then you don't get one.
+L: No, wait, I'll take the punishment.
+
+## scene x2_sd_what_makes_fast | studio
+L: What's the secret to a quick run, Ava? One word.
+C: Rhythm.
+L: Mine's bravery.
+C: Bravery without rhythm is a ditch.
+L: Rhythm without bravery is a Sunday drive.
+C~: Okay, both.
+L: Again! We keep agreeing!
+C: It's getting worrying.
+
+## scene x2_sd_time_check | studio
+C: How long have we been on air now?
+L: I've lost track. Hours.
+C: Do you need a break?
+L: Never! I'm a machine!
+C: You yawned twice in the last minute.
+L: Machines yawn. To cool down.
+C~: That's not true.
+L: It's true for this machine.
+
+## scene x2_sd_who_is_next | studio
+L: Who do you think we'll see next?
+C: Somebody with something to prove.
+L: Everybody's got something to prove.
+C: Some more than others.
+L: What do you have to prove?
+C: That I can sit next to you all day and stay sane.
+L~: How's that going?
+C: Day by day, David.
+
+## scene x2_sd_gaps_math | studio
+C: Look at that gap from first to tenth.
+L: Not much, is it?
+C: A few seconds over the whole stage.
+L: A few seconds over a whole stage is nothing!
+C: It's everything. That's the whole field in a blink.
+L: I blink slower than that.
+C~: You blink like a cow, David.
+L: Cows have beautiful eyelashes!
+
+## scene x2_sd_sector_heroes | studio
+L: Some drivers are fast in one sector and slow in another.
+C: Everyone has a favorite kind of road.
+L: What's yours?
+C: Fast and flowing. Like a river.
+L: Mine's tight and twisty. Like spaghetti.
+C~: Of course you'd pick a food.
+L: Spaghetti is a road shape!
+
+## scene x2_sd_waiting_music | studio
+C: It's so quiet without a car on.
+L: We need waiting music. Like in a lift.
+C: Elevator music for the rally.
+L: I'll hum something.
+C: Please don't.
+L: Hmmm hm hmmm...
+C~: That's the shower song again!
+L: It's a versatile song.
+
+## scene x2_sd_favorite_times | studio
+L: Is there a time you'd love to see on the board today?
+C: Something that starts with a really low number.
+L: A record!
+C: A beautiful record. Clean run, no drama.
+L: I want drama.
+C: You always want drama.
+L~: Drama and a record. Both.
+C: Greedy.
+
+## scene x2_sd_chart_reader | studio
+C: I could stare at the split times all day.
+L: You do stare at them all day.
+C: They tell a story. Where someone pushed, where they backed off.
+L: I just look at who's first.
+C: That's like reading only the last page of a book.
+L: I do that too!
+C~: Of course you do.
+L: It saves so much time.
+
+## scene x2_sd_viewer_count | studio
+L: I wonder how many people are watching right now.
+C: Lots, hopefully.
+L: Hello to everyone watching!
+C: Hello!
+L: Hello to anyone watching while eating dinner.
+C: Hello to anyone watching in bed.
+L~: Hello to anyone watching at work. We won't tell.
+C: Our secret.
+
+## scene x2_sd_dream_driver | studio
+C: If you could drive this stage, what time do you think you'd do?
+L: Honestly? Twice the leader's time.
+C: That's very modest.
+L: Plus five minutes for getting lost.
+C: Plus ten for stopping to talk to marshals.
+L~: Plus a burger at van two.
+C: You'd never finish.
+L: I'd finish happy, though.
+
+## scene x2_sd_pressure_cooker | studio
+L: The pressure must be big for the next drivers.
+C: Knowing the top time? Absolutely.
+L: Do you think they look at it?
+C: Some do. Some refuse to look.
+L: What would you do?
+C: I'd look. I need to know.
+L: I wouldn't look. I'd panic.
+C~: You'd peek.
+L: I'd definitely peek.
+
+## scene x2_sd_tea_break | studio
+C: Is it time for tea?
+L: It's always time for tea with you.
+C: You can have coffee.
+L: I've had five.
+C: Five!
+L: Four and a half. I spilled one.
+C~: On what?
+L: On my notes. The board looks very brown now.
+
+## scene x2_sd_rally_trivia | studio
+L: Quiet moment. Rally trivia. Ready?
+C: Ready.
+L: What's the hardest part of a rally car to fix at the roadside?
+C: The co-driver's mood.
+L~: That's not what I meant!
+C: But am I wrong?
+L: You're not wrong.
+
+## scene x2_sd_talk_to_camera | studio
+C: Do you ever forget the camera's on?
+L: All the time.
+C: You picked your nose once.
+L: I did not!
+C: You scratched it very thoroughly.
+L: That's different!
+C~: The viewers saw it in high definition.
+L: Then they saw a very clean nose.
+
+## scene x2_sd_daily_life | studio
+L: What do you think the drivers are doing between runs?
+C: Looking at their times. Over and over.
+L: Watching replays.
+C: Eating, if they're smart.
+L: Napping, if they're smarter.
+C~: You'd nap.
+L: I'd nap in the car between stages.
+
+## scene x2_sd_ten_years | studio
+C: Do you think we'll still be doing this in ten years?
+L: I hope so.
+C: Same booth?
+L: Same booth, same chairs, same thermostat argument.
+C: Same biscuits?
+L: Better biscuits. No ginger.
+C~: The ginger stays, David.
+L: Then I'll stay too. Out of spite.
+
+## scene x2_sd_leaders_feeling | studio
+L: How do you think the leader feels, watching the others?
+C: Nervous. Every split, every run.
+L: That's the worst bit of leading.
+C: Watching and waiting.
+L: Like waiting for a text back.
+C~: That's very specific, David.
+L: I've been there.
+C: Who were you waiting for?
+L: That's not important.
+
+## scene x2_sd_slow_day | studio
+C: It's a calm moment.
+L: The calm between storms.
+C: That's a little dramatic.
+L: Everything's a little dramatic in rally.
+C: Except the waiting.
+L: The waiting is the most dramatic of all!
+C~: How?
+L: It's full of possibility!
+
+## scene x2_sd_ideal_breakfast | studio
+L: While we wait. Perfect breakfast before a long day of rally.
+C: Porridge. Berries. Tea.
+L: That's a healthy answer.
+C: What's yours?
+L: A full fry-up. Eggs, bacon, beans, toast.
+C: And then you complain you're sleepy.
+L~: Sleepy and happy.
+C: You can't commentate sleepy.
+L: I commentate better sleepy. I'm calmer.
+
+## scene x2_sd_wildcard | studio
+C: There's always someone who surprises you on the board.
+L: The wildcard.
+C: A name you'd never expect, right up there.
+L: That's the best part.
+C: It means anyone can do it.
+L: Even me?
+C~: Well, anyone who can drive.
+L: That rules me out, then.
+
+## scene x2_sd_fan_question | studio
+L: We got a question from a viewer.
+C: Ooh.
+L: "Who's the better driver, David or Ava?"
+C: Me.
+L: Hold on, I haven't answered.
+C: You don't need to.
+L&: I'm a very good driver!
+C: You hit a bin parking!
+L~: The bin moved!
+
+## scene x2_sd_numbers_dance | studio
+C: Look at the numbers on the board. They move like a dance.
+L: Every time someone finishes, everyone shuffles.
+C: Up one, down one.
+L: Like musical chairs.
+C: Musical chairs at a hundred and fifty.
+L~: Nobody wants to be left standing.
+C: Somebody always is.
+
+## scene x2_sd_secret_skill | studio
+L: Tell me something I don't know about you.
+C: I can whistle with my fingers. Really loud.
+L: Show me.
+C: Not in the booth! You'll lose your hearing.
+L: I've been next to Jimmie for years. My hearing's gone already.
+C~: Fine. After the show.
+L: I'll hold you to that.
+
+## scene x2_sd_long_day_thoughts | studio
+C: Long day today.
+L: The best kind.
+C: You say that every day.
+L: Because every day is the best kind!
+C: Even the days it rains?
+L: Especially the days it rains.
+C~: You're impossible.
+L: I'm possible. Just very possible.
+
+## scene x2_sd_ideal_partner_car | studio
+L: If we were a rally crew, who'd drive?
+C: Me.
+L: Why you?
+C: Because you'd be too busy describing everything.
+L: True. I'd be a great co-driver.
+C: You'd read the notes too loud.
+L~: You'd never miss one.
+C: I'd go deaf at the first crest.
+
+## scene x2_sd_board_shape | studio
+C: The board's got a funny shape today.
+L: A funny shape?
+C: A big group at the top, then a gap, then everyone else.
+L: Like a peloton.
+C: Like a peloton with a breakaway.
+L: Cycling words!
+C~: I watch cycling when there's no rally.
+L: You do? I never knew that!
+
+## scene x2_sd_comment_poll | studio
+L: If you could ask the viewers one thing, what would it be?
+C: What they're eating right now.
+L: Why?
+C: Because I'm hungry and I need ideas.
+L: I'd ask who their favorite commentator is.
+C: Fishing for compliments.
+L~: Fishing with a big net.
+
+## scene x2_sd_rally_movies | studio
+C: If they made a film about today, who'd play you?
+L: Someone tall and handsome.
+C: Someone loud.
+L: Someone loud and handsome.
+C: And who'd play me?
+L: Someone clever. With a nice laugh.
+C~: Okay, that's a good answer.
+L: I've had time to think about it.
+
+## scene x2_sd_road_closed | studio
+L: You know what I love about rallies? The roads are closed for us.
+C: For the cars.
+L: For the cars, and a little bit for us.
+C: You've never driven on a closed stage road.
+L: I walked one. In the morning. It was magic.
+C: What was magic about it?
+L~: No traffic. I walked down the middle of the road. Like a king.
+
+## scene x2_sd_rest_your_voice | studio
+C: Rest your voice for a minute, David.
+L: Why?
+C: Because you'll need it when the next car comes.
+L: I've got plenty of voice.
+C: You've used up half of it already.
+L: Then I'll use the other half twice as loud.
+C~: That's not how voices work.
+
+## scene x2_sd_best_bit_today | studio
+L: What's been your favorite moment today so far?
+C: Honestly? The close finishes. The tenths.
+L: Mine's the biscuits.
+C: The biscuits?
+L: The biscuits and the close finishes. Equal.
+C~: You'd trade a close finish for a biscuit?
+L: Depends on the biscuit.
+
+## scene x2_sd_record_time_story | studio
+C: Do you remember the first time you saw a record go on a stage?
+L: I was standing at the finish, holding a coffee.
+C: And?
+L: I jumped so high I spilled it on a photographer.
+C: Was he okay?
+L: He was very understanding. He still sends me a Christmas card.
+C~: Signed "the man you spilled coffee on"?
+L: Signed "coffee guy." It's a whole thing.
+
+## scene x2_sd_long_odds | studio
+L: Do you ever bet on rallies?
+C: Only with you. For tea.
+L: And I always lose.
+C: You've lost thirty-one times this year.
+L: You've been counting?
+C: I've been drinking the tea. That's how I count.
+L~: Thirty-one teas I've made you.
+C: And every one was lovely.
+
+## scene x2_sd_the_view_out_window | studio
+C: Have you seen the view out of the booth window?
+L: The car park?
+C: Past the car park. The hills.
+L: Oh, it's lovely.
+C: You've never looked, have you?
+L: I've been looking at screens for six hours.
+C~: Look now. One second.
+L: Okay. Wow. Okay, that's nice.
+C: See?
+
+## scene x2_sd_what_if_rain | studio
+L: What if it started raining right now?
+C: The board would get very interesting.
+L: Everyone after would be slower.
+C: Or faster, if they're brave.
+L: Rain makes heroes.
+C: Rain makes ditches.
+L&: Heroes!
+C: Ditches!
+L~: Heroes in ditches. Okay.
+
+## scene x2_sd_wave_at_fans | studio
+C: Let's say hello to all the fans out on the stages today.
+L: Hello! Wave if you can hear us!
+C: They can't hear us, David.
+L: Some of them have radios!
+C: Then wave, radio people!
+L~: I can see one waving on the camera!
+C: That's a marshal waving a flag.
+L: Same energy!
+
+## scene x2_sd_fridge_magnets | studio
+L: I've got a fridge magnet idea.
+C: Go on.
+L: "Keep calm and late brake."
+C~: That's terrible advice.
+L: It's motivational!
+C: It's a crash on a magnet.
+L: You'd buy it.
+C: I'd buy it to stop anyone else buying it.
+
+## scene x2_sd_slow_board | studio
+C: The board hasn't changed in a while.
+L: A quiet spell.
+C: Nobody's cracked that top time yet.
+L: It's a tough one.
+C: Maybe it's the time of the day.
+L: Maybe everyone's watching us instead of driving.
+C~: That's a very flattering theory.
+L: It's the only theory I like.

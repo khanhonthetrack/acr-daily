@@ -1,0 +1,657 @@
+# The 2x recast, 2 Dec 2026 (the user: "Double the lines for david, ava and jimmie (english). it gets repetitive in a
+# few hours. i'm planning to stream for like 24 hours, so would be nice not to repeat stories or jokes. Add some more
+# banter, more jokes, some flirtiness still, some arguing (sometimes with both parties saying at the same time)").
+# Arguments between David (L) and Ava (C), friendly ones. "L&:" said at the same time as the next line (one clip, both
+# voices); "L>:" the next line cuts in before this one ends. No driver named, no he or she.
+
+## scene x2_arg_thermostat | any
+C: David, did you touch the thermostat again?
+L: I nudged it. Barely.
+C: It's twenty-six degrees in here.
+L: It's cozy!
+C: It's a greenhouse. My notes are wilting.
+L: Your notes are paper, Ava. Paper doesn't wilt.
+C&: It's going back down.
+L: It's staying up.
+C: We'll let the viewers decide.
+L: The viewers can't feel the temperature!
+C: They can see you sweating, though.
+L~: Okay, that's fair. Twenty-two. Final offer.
+
+## scene x2_arg_best_sound | any
+L: The best sound in rallying is a turbo flutter. End of discussion.
+C: Oh, it is not. It's gravel hitting the inside of the wheel arches.
+L: Gravel? That sounds like a broken dishwasher!
+C: It sounds like commitment, David.
+L&: Turbo!
+C: Gravel!
+L: We can't both be right.
+C: We can. You're just less right.
+L: I'll take less right. It's still right.
+C~: That's the most David thing you've ever said.
+
+## scene x2_arg_parking | any
+C: I saw you parking this morning.
+L: Oh no.
+C: Seven attempts, David. I counted.
+L: Five. Two of them were adjustments.
+C: You went over the curb.
+L: That's a rally technique. Cutting.
+C: In a hospital car park?
+L>: It was empty!
+C: There was a man waiting with flowers. He gave up and walked.
+L~: Okay, that part is true.
+
+## scene x2_arg_snack_split | any
+L: Ava, those were my crisps.
+C: They were on my side of the desk.
+L: They slid there! The desk isn't level!
+C: Finders keepers.
+L: That's not a rule! That's playground law!
+C&: It's a perfectly good rule.
+L: It's theft with a smile.
+C: I'll buy you a new bag.
+L: Salt and vinegar.
+C: Ugh. Fine. But you're eating them on your side.
+L: Of the level desk. Sure.
+
+## scene x2_arg_corner_name | any
+L: That kind of corner, the one that tightens on you, that's a "hook."
+C: It's a "tightens," David. Everybody says "tightens."
+L: A hook sounds better.
+C: Pace notes aren't poetry.
+L: Everything is poetry if you shout it loud enough.
+C: That explains your commentary.
+L>: Hey, my commentary has rhythm!
+C: It has volume. Rhythm is a separate thing.
+L: Volume is a kind of rhythm.
+C~: It really isn't.
+
+## scene x2_arg_window_seat | any
+C: Next time we fly to a rally, I'm taking the window seat.
+L: You always get the window seat!
+C: Because you sleep the whole way. You don't need a view.
+L: Maybe I'd stay awake for a good view.
+C: You fell asleep during takeoff. Twice.
+L: The engines are soothing!
+C&: You snore over the safety demonstration.
+L: I do not snore over anything.
+C: The flight attendant gave you a pillow out of pity.
+L: That was kindness, not pity.
+C: She gave me one too. Out of sympathy.
+
+## scene x2_arg_who_is_louder | any
+L: Somebody wrote in to say I'm too loud.
+C: Somebody wrote in to say I'm too quiet.
+L: So between us we're perfect!
+C: Between us we're an average.
+L: An average of perfect is still perfect.
+C: That's not how averages work.
+L&: It's exactly how they work!
+C: It is absolutely not how they work!
+L: See, now you're loud.
+C~: You made me loud. That doesn't count.
+
+## scene x2_arg_breakfast_dinner | any
+C: David, cereal is not dinner.
+L: Says who?
+C: Says every adult in the world.
+L: It's got milk, grains, a little fruit if you're lucky. That's a meal.
+C: It's got a cartoon on the box.
+L: So does a lot of good food!
+C: Name one.
+L: Uh... fish fingers.
+C: Fish fingers have a sea captain on the box. That's not better.
+L~: He's a very trustworthy captain.
+
+## scene x2_arg_map_reader | any
+L: I'm a great navigator. Ask anyone.
+C: I'm asking me. You're not.
+L: When have I ever got us lost?
+C: Wales. The hotel was twenty minutes away. We arrived after two hours.
+L: I found a scenic route.
+C: You found a sheep farm.
+L&: It was a beautiful sheep farm!
+C: The farmer had to pull us out of a field!
+L: And he made us tea. That's hospitality.
+C: That's rescue, David.
+
+## scene x2_arg_movie_ending | any
+C: I watched that film you recommended.
+L: And? Life-changing, right?
+C: The ending made no sense.
+L: The ending was perfect!
+C: The hero just walks into the sea. Why?
+L: It's symbolic!
+C: Of what?
+L: Of... the sea. And walking. And the hero's journey.
+C: You don't know either.
+L~: I don't know either. But it felt deep.
+
+## scene x2_arg_temperature_tyres | any
+L: Cold tyres are the hardest thing in rallying.
+C: No, it's the notes. A bad note will hurt you more than a cold tyre.
+L: A cold tyre will put you in a ditch before the first note!
+C: A bad note puts you in a ditch at a hundred and sixty.
+L&: Tyres!
+C: Notes!
+L: Okay, can we agree both are terrible?
+C: Both are terrible. Ditches are also terrible.
+L: Ditches are the real villain here.
+C: Finally, something we agree on.
+
+## scene x2_arg_umbrella | any
+C: You took my umbrella again.
+L: I borrowed your umbrella.
+C: It's been three weeks.
+L: It's a long-term loan.
+C: It rained yesterday and I got soaked.
+L: You could've called me!
+C>: You'd have been under my umbrella!
+L: Well... yes. That's how umbrellas work.
+C: Bring it back tomorrow.
+L: I'll bring it back when it stops raining.
+C: We're on the rally beat, David. It never stops raining.
+
+## scene x2_arg_handwriting_score | any
+L: Your handwriting looks like a seismograph.
+C: My handwriting is efficient.
+L: It's a lie detector printout, Ava.
+C: At least I can read it.
+L: Can you? Read me this line.
+C: "Split two, watch the..." hmm.
+L: Watch the what?
+C: Watch the... soup?
+L~: Watch the soup! Very useful at a rally.
+C~: It's probably "slope." Probably.
+
+## scene x2_arg_morning_person | any
+C: Morning people are just better organized.
+L: Morning people are suspicious.
+C: Suspicious how?
+L: Nobody should be that happy before eight a.m. What are they hiding?
+C: Sunlight, fresh air, a good breakfast.
+L: Exactly. Hiding.
+C: You're just jealous because you hit snooze four times.
+L&: Three times!
+C: Four times, I heard the alarm through the wall!
+L: How thin are these hotel walls?
+C: Thin enough to hear you sing in the shower.
+
+## scene x2_arg_shower_song | any
+L: Wait, you heard me singing in the shower?
+C: The whole floor heard you singing in the shower.
+L: Was it good, at least?
+C: It was enthusiastic.
+L: That's a no.
+C: It was a power ballad, David. At seven a.m.
+L: Power ballads have no time of day.
+C: They have a time of day. It's not seven a.m.
+L~: You were humming it at breakfast, though.
+C~: Because it was stuck in my head! That's on you!
+
+## scene x2_arg_the_last_biscuit | any
+C: There's one biscuit left.
+L: It's yours.
+C: No, it's yours.
+L: I insist.
+C: I insist more.
+L&: Just take it!
+C: You take it!
+L: Okay, we split it.
+C: You'll break it unevenly on purpose and give me the small half.
+L: I would never.
+C: You absolutely would.
+L~: Okay, I absolutely would.
+
+## scene x2_arg_wipers | any
+L: Rear wipers on rally cars. Pointless.
+C: They are not pointless. Visibility matters.
+L: Who's looking backwards in a rally?
+C: Anyone reversing out of a ditch.
+L: Oh. Okay. That's a strong point.
+C: Thank you.
+L: But they still look silly.
+C: Lots of useful things look silly.
+L: Like what?
+C: Like your rain hat.
+L>: My rain hat is iconic!
+C~: It's got a chin strap, David.
+
+## scene x2_arg_quiz_rematch | any
+C: I want a rematch on the quiz from last week.
+L: You lost fair and square.
+C: You got the last question because you shouted first.
+L: Shouting first is the rules!
+C: It's not the rules. It's just shouting.
+L: Fine. Rematch. Ready? What's the capital of Australia?
+C&: Canberra!
+L: Canberra!
+C: Tie.
+L: Tie goes to the host.
+C~: You're not the host! There is no host!
+
+## scene x2_arg_spicy_food | any
+L: I can handle spicy food. I'm basically a professional.
+C: You cried at a mild salsa.
+L: It was a medium salsa!
+C: The label said "mild." With a little smiley face.
+L: The smiley face was lying.
+C: You asked the waiter for a glass of milk.
+L: Because I respect dairy.
+C: You asked for two.
+L~: I respect dairy a lot.
+
+## scene x2_arg_who_called_it | any
+C: I called that, earlier. I said this would be a close one.
+L: I called it first.
+C: You said "something's going to happen." That's not a call.
+L: It's a broad call.
+C: It's a horoscope, David.
+L: Horoscopes are right sometimes!
+C&: Horoscopes are never right!
+L: Mine said I'd meet someone tall and clever!
+C: I'm five foot four.
+L~: Clever, though. Half right.
+
+## scene x2_arg_old_cars_new_cars | any
+L: Old rally cars had soul.
+C: Old rally cars had no brakes.
+L: They had brakes! Little ones.
+C: They had suggestions. Brake suggestions.
+L: And yet the drivers were heroes.
+C: The drivers were terrified.
+L: Heroes are always a bit terrified.
+C: That's actually quite lovely, David.
+L: I have my moments.
+C: You do. Rarely, but you do.
+
+## scene x2_arg_the_seat | any
+C: You moved my chair.
+L: I didn't move your chair.
+C: It's lower. Somebody lowered my chair.
+L: Maybe it sank. Chairs sink.
+C: Chairs don't sink, David.
+L: Gas lift chairs sink! It's a known thing!
+C: It's two inches lower and the lever is warm.
+L&: That's a coincidence!
+C: That's evidence!
+L~: Okay, I sat in it. It's a better chair.
+C: It is a better chair. That's why it's mine.
+
+## scene x2_arg_word_of_the_day | any
+L: Can we agree to never say "pivotal" again?
+C: I've said it twice today.
+L: I know. I counted. It's banned.
+C: Then you can't say "unbelievable."
+L: That's my best word!
+C: You've said it eleven times this hour.
+L: Because things keep being unbelievable!
+C: Pick a new one.
+L: Fine. "Astonishing."
+C~: Oh, that's so much worse.
+
+## scene x2_arg_the_hotel_breakfast | any
+C: The hotel breakfast here is lovely.
+L: The hotel breakfast here is a tragedy.
+C: There are fresh pastries!
+L: There's no bacon, Ava. No bacon.
+C: There's smoked salmon.
+L: Salmon isn't a breakfast. Salmon is a dinner that woke up early.
+C~: That's ridiculous.
+L: I'm going to start a petition.
+C: Sign me up against it.
+
+## scene x2_arg_best_season | any
+L: Summer rallies. Sunshine, dust, ice cream at the service park.
+C: Winter rallies. Snow banks, crisp air, hot chocolate.
+L: You can't feel your fingers in winter!
+C: You can't breathe in summer!
+L&: Summer!
+C: Winter!
+L: What about spring?
+C: Spring's for mud.
+L: And autumn?
+C: Autumn's for leaves on the road, and nobody likes leaves on the road.
+L: So we've ruled out half the year.
+C: Rally is hard, David.
+
+## scene x2_arg_the_remote | any
+C: Last night's film. You fell asleep holding the remote.
+L: I was resting my eyes.
+C: For an hour and a half.
+L: They needed a long rest.
+C: And you wouldn't let go of the remote. I couldn't change the channel.
+L: Because I was watching it!
+C: With your eyes closed.
+L: I was listening to it! It's very visual audio.
+C~: That's not a thing.
+L: It should be.
+
+## scene x2_arg_cars_have_names | any
+L: Every car should have a name. Like a boat.
+C: Rally cars aren't boats.
+L: They float over the bumps, though.
+C: That's suspension, not buoyancy.
+L: My old car was called Doris.
+C: You named your car Doris?
+L: Doris was a hero.
+C: Doris had a hole in the floor.
+L>: That was ventilation!
+C~: You could see the road, David!
+
+## scene x2_arg_tidiest | any
+C: Your side of the desk is a disaster.
+L: It's organized chaos.
+C: There's a sandwich under your notes.
+L: That's... from earlier.
+C: From which day?
+L: Today! Probably.
+C: It's got a timestamp on the wrapper. Tuesday.
+L: Okay, that's a vintage sandwich.
+C~: Throw it out, David. Please.
+
+## scene x2_arg_navigation_apps | any
+L: I don't trust phone maps.
+C: You trust a paper map from the nineties.
+L: Paper doesn't run out of battery!
+C: Paper doesn't know about the new bypass.
+L: The new bypass is a fad.
+C: It's been open eleven years.
+L&: Still a fad!
+C: It's a road, David!
+L: Roads come and go.
+C: That's not how roads work at all.
+
+## scene x2_arg_rain_or_snow | any
+C: If you had to drive one stage, rain or snow?
+L: Snow. Easy.
+C: Really? I'd take rain.
+L: Rain is just wet everything. Snow has the banks to lean on.
+C: Snow banks are a trap.
+L: Snow banks are a friend!
+C: A friend who eats your car.
+L: A friend who gives your car a little hug.
+C~: A very cold hug, followed by a tow truck.
+
+## scene x2_arg_karaoke_rematch | any
+L: Karaoke night. You owe me a rematch.
+C: You picked a song nobody knew.
+L: That's strategy! Nobody can tell when you're wrong.
+C: The machine could. It gave you twelve points.
+L: The machine had poor taste.
+C: Out of a hundred, David.
+L: It was a tough crowd.
+C: The crowd was the machine.
+L~: Exactly. A tough machine.
+
+## scene x2_arg_the_queue | any
+C: You did that thing again at the coffee shop.
+L: What thing?
+C: You talked to the person in front of us for ten minutes.
+L: That's being friendly!
+C: The queue moved on without us.
+L: But now I know all about her grandson's school play.
+C: How did it go?
+L: Brilliantly! He was a tree.
+C~: Okay, I'm glad the tree did well.
+L: The tree was the best one there.
+
+## scene x2_arg_handshake_or_hug | any
+L: When we meet people at a rally, handshake or hug?
+C: Handshake, obviously.
+L: I'm a hugger.
+C: I know. You hugged a marshal last week.
+L: He looked like he needed it!
+C: He was directing traffic, David.
+L&: He was having a hard day!
+C: You don't know that!
+L: I could tell. His flag was drooping.
+C~: That's because it wasn't windy.
+
+## scene x2_arg_napkin_drawing | any
+C: You drew a stage map on my napkin.
+L: It was the only paper around!
+C: I was using it. For my lunch.
+L: Now your lunch has a map. Very fancy.
+C: There's ketchup on the hairpin.
+L: Gives it character. A ketchup hairpin.
+C: Now I can't stop seeing it.
+L: You're welcome. That's my gift to you.
+
+## scene x2_arg_cats_racing | any
+L: If cats could drive, they'd be amazing rally drivers.
+C: Cats would stop in the middle of the stage to lick themselves.
+L: Reflexes, Ava! Balance!
+C: They'd knock the co-driver's notes off the dashboard. One at a time. Looking right at them.
+L~: Okay, that's very cat.
+C: Dogs would be better.
+L: Dogs would stick their heads out the window!
+C: And love every second of it.
+L: Fine. Dogs are the drivers. Cats are the stewards.
+C~: Cats would be terrifying stewards.
+
+## scene x2_arg_cold_fries | any
+C: Cold fries are fine.
+L: Cold fries are a crime.
+C: They're still potato.
+L: They're sad potato. Wet cardboard.
+C: You ate mine cold last night.
+L: That was an emergency.
+C: What emergency?
+L: The emergency of being hungry near fries.
+C~: That's not an emergency. That's just you.
+
+## scene x2_arg_best_view | any
+L: Best spectator spot is always a jump.
+C: Best spot is a hairpin. You see the whole corner, the braking, the turn.
+L: But at a jump you see them fly!
+C: For half a second.
+L: The best half second of the day!
+C: At a hairpin you get ten seconds.
+L&: Quality, not quantity!
+C: Quantity is quality, David!
+L: That doesn't even make sense.
+C~: It made sense in my head.
+
+## scene x2_arg_phone_ringtone | any
+C: Your phone went off during the last break.
+L: It was on vibrate!
+C: It was on "horn section." A full brass band.
+L: That's my mum's ringtone. I want to know when she calls.
+C: The whole booth knows when she calls.
+L: She's a very important caller.
+C: The producer jumped out of her chair.
+L~: Okay, I'll turn it down.
+C: Turn it off.
+L: I'll turn it down a lot.
+
+## scene x2_arg_superpowers | any
+L: Superpower question. Flight or invisibility?
+C: Invisibility. I'd stand on the stage and watch the cars up close.
+L: That's a terrible use of invisibility! You'd get hit!
+C: I'd stand very carefully.
+L: Flight. I'd follow every car from above. My own helicopter shot.
+C: You'd get tired.
+L: Superheroes don't get tired!
+C: You get tired walking to the car park.
+L>: That's a long car park!
+C~: It's forty meters!
+
+## scene x2_arg_restaurant_order | any
+C: When we go out tonight, you're not ordering for me again.
+L: I ordered well! You loved it!
+C: You ordered octopus. I asked for pasta.
+L: The octopus came with pasta!
+C: It came with octopus on the pasta.
+L: That's a bonus!
+C: It was looking at me, David.
+L~: Okay. Pasta. Plain pasta. No eyes.
+C: Thank you.
+
+## scene x2_arg_holiday_style | any
+L: My perfect holiday, a beach and a hammock. Do nothing.
+C: Mine's a mountain hut. A different hike every day.
+L: That sounds like work with a nicer view.
+C: Your holiday sounds like a nap with sand in it.
+L&: Naps are wonderful!
+C: Sand is horrible!
+L: So we'll never holiday together.
+C: Unless the beach has a mountain.
+L: Some beaches have cliffs.
+C~: Now we're negotiating.
+
+## scene x2_arg_old_phones | any
+C: You still have the phone with buttons.
+L: It's indestructible!
+C: It can't take photos.
+L: It can take one photo. Very small.
+C: And it plays one game. The snake.
+L: The snake is all you need, Ava.
+C: My nephew asked if it was a calculator.
+L~: Your nephew has no respect for history.
+
+## scene x2_arg_too_many_layers | any
+L: You're wearing three jumpers.
+C: Two jumpers and a cardigan.
+L: In a heated booth.
+C: You set it to twenty-six earlier, then I turned it down. Now it's freezing.
+L: So this is my fault?
+C: It's always your fault, a little bit.
+L&: That's so unfair!
+C: That's so accurate!
+L: Want my jacket?
+C~: Already took it. It's under the cardigan.
+
+## scene x2_arg_the_finish_ramp | any
+C: Do drivers really love the finish ramp, or is it just for the cameras?
+L: They love it! It's the best moment!
+C: I think most of them just want a sandwich.
+L: You've broken the magic.
+C: A sandwich is magic, after a long stage.
+L: Okay, the sandwich is magic. The ramp is also magic.
+C: Two magics.
+L: Rally has plenty of magic to go round.
+
+## scene x2_arg_who_drives_home | any
+L: I'm driving us home tonight.
+C: No, you're not.
+L: Why not?
+C: Because you commentate your own driving. Out loud.
+L: That's a gift!
+C: "And he's into the roundabout! Commitment!" At a roundabout, David.
+L: It was a big roundabout.
+C: I'll drive. You can do the co-driver bit.
+L: Ooh. "Left three, over the speed bump, don't cut."
+C~: See? You're a natural.
+
+## scene x2_arg_hot_or_iced | any
+C: Iced coffee in December. Really?
+L: The booth is warm!
+C: It's minus four outside!
+L: Inside is not outside, Ava.
+C&: That's not the point!
+L: That is exactly the point!
+C: You're shivering.
+L: I'm shivering with joy.
+C~: You're shivering because you're drinking ice.
+
+## scene x2_arg_ghost_story | any
+L: I don't believe in ghosts.
+C: You checked under the bed in the hotel last night.
+L: For my sock!
+C: With a torch. Saying "hello?"
+L: Socks can be shy.
+C: You asked the sock if it was friendly.
+L~: Okay. I don't believe in ghosts, but I'm polite to them.
+
+## scene x2_arg_first_rally_memory | any
+C: My first rally, I stood at the wrong corner for two hours.
+L: Nothing came?
+C: The stage had been rerouted. I was watching an empty road.
+L: That's so sad.
+C: A man walked past with a dog. That was the highlight.
+L: My first rally, I stood too close and got covered in mud.
+C: Of course you did.
+L: Head to toe. I loved it.
+C: Of course you did.
+
+## scene x2_arg_texting | any
+L: Why do you text in full sentences?
+C: Because I'm an adult.
+L: With full stops. Every time. It feels angry.
+C: A full stop isn't angry, David.
+L: "Okay." With a full stop. That's furious.
+C: That's just "okay."
+L: "Okay" without a full stop is friendly. "Okay." with one is a threat.
+C~: I'm going to start using two full stops just to scare you.
+
+## scene x2_arg_the_best_co_driver_trait | any
+C: The most important thing for a co-driver is a calm voice.
+L: The most important thing is a strong stomach.
+C: Calm voice.
+L: Strong stomach.
+C&: Calm!
+L: Stomach!
+C: Okay, both.
+L: And good handwriting.
+C: Don't start on handwriting again.
+L~: I'm only saying. Watch the soup.
+
+## scene x2_arg_spelling_bee | any
+L: I'm a great speller.
+C: Spell "rhythm."
+L: R... H... Y... T... H... M.
+C: Huh. Okay. Spell "manoeuvre."
+L: The British way or the American way?
+C: Your way.
+L: M-A-N-E-U-V-E-R.
+C: That's the American way.
+L: I'm American, Ava!
+C~: Fair. I've been over here too long.
+
+## scene x2_arg_birthday_cake | any
+C: Carrot cake is the best cake.
+L: Carrot cake is a salad pretending.
+C: It has cream cheese frosting!
+L: On a salad.
+C: Chocolate cake is boring.
+L: Chocolate cake is a classic!
+C&: Boring!
+L: Classic!
+C: Fine. Next birthday, half and half.
+L~: A carrot-chocolate cake. Monster.
+
+## scene x2_arg_walking_speed | any
+L: You walk too fast.
+C: You walk like you're on a museum tour.
+L: I'm enjoying the world!
+C: We were late for the briefing.
+L: The briefing was boring anyway.
+C: You were meant to be giving the briefing, David.
+L~: Ah. Yes. That's why they were all looking at the door.
+
+## scene x2_arg_snooker_or_darts | any
+C: My dad watches snooker for hours.
+L: Snooker is just very slow rally.
+C: How?
+L: Precision, angles, one mistake and it's over.
+C: There's no speed.
+L: There's speed. The balls move.
+C: Slowly.
+L: Slow rally.
+C~: That's not a thing.
+L: I'll make it a thing.
+
+## scene x2_arg_long_short_notes | any
+L: Short pace notes are better. "Three left, long."
+C: Detailed notes are better. More information.
+L: Too much information and you can't keep up!
+C: Too little and you're guessing.
+L: Guessing is part of the fun.
+C: Guessing is how you end up in a field.
+L&: A fun field!
+C: There are no fun fields!
+L: There are a few fun fields.
+C~: Name one.
+L: The one in Wales. With the sheep. And the tea.

@@ -107,7 +107,11 @@ HEAD = re.compile(r'^##\s*(\w+)\s*\|\s*(lead|colour|reporter)\s*\|\s*(calm|norma
 SCENE_HEAD = re.compile(r'^##\s*scene\s+(\w+)\s*\|\s*(\w+)\s*(?:\|\s*after\s+(\w+)\s*)?$')
 # ("J:" Jimmie, the reporter on the stage, in a chat with the two: the user, 1 Dec 2026, "sometimes you can call Jimmie
 # to give a report (like the crowd is going crazy, it's hot here, it's cold here, some banter between the three)")
-SCENE_LINE = re.compile(r'^([LCJ])([!~]?):\s*(.+)$')
+# ("L&:" said over the next line, the two at once; "L>:" the next one cuts in before this one's done: the user, 2 Dec
+# 2026, "some arguing (sometimes with both parties saying at the same time)". The two clips are recorded as any others,
+# then mixed into one (write_bank, ffmpeg): the booth plays one clip at a time)
+SCENE_LINE = re.compile(r'^([LCJ])([!~]?)([&>]?):\s*(.+)$')
+OVER_AT = {'&': lambda ms: 180, '>': lambda ms: int(ms * 0.62)}   # (when the next line starts, ms into this one)
 SCENE_VOICE = {'L': 'lead', 'C': 'colour', 'J': 'reporter'}
 WHEN = {'any', 'studio', 'car', 'slow', 'fast', 'crash', 'snow', 'rain', 'fog', 'night', 'morning', 'evening',
         'montecarlo', 'sweden', 'wales', 'greece', 'alsace', 'london', 'portugal', 'thierache', 'chile', 'spain',
@@ -151,10 +155,19 @@ def parse(lang):
                     if not lm:
                         raise ValueError('%s:%d: a scene line is "L: ..." or "C: ...": %r' % (name, n, line))
                     x = {'e': 'scene', 'v': SCENE_VOICE[lm.group(1)],
-                         'energy': {'!': 'high', '~': 'laugh'}.get(lm.group(2), 'normal'), 't': lm.group(3).strip(),
+                         'energy': {'!': 'high', '~': 'laugh'}.get(lm.group(2), 'normal'), 't': lm.group(4).strip(),
                          'sc': scene['sc'], 'n': scene['n'], 'when': scene['when']}
                     if scene['after']:
                         x['after'] = scene['after']
+                    prev = out[-1] if out and out[-1].get('sc') == scene['sc'] else None
+                    if lm.group(3):
+                        if SLOT.search(x['t']):
+                            raise ValueError('%s:%d: a line said over another has no number in it' % (name, n))
+                        if prev is not None and prev.get('over'):
+                            raise ValueError('%s:%d: only two lines at once' % (name, n))
+                        x['over'] = lm.group(3)
+                    if prev is not None and prev.get('over') and SLOT.search(x['t']):
+                        raise ValueError('%s:%d: a line said over another has no number in it' % (name, n))
                     out.append(x)
                     scene['n'] += 1
                     continue
@@ -168,7 +181,9 @@ def parse(lang):
                 if 'funny' in name or group[0] in FUN_GROUPS:
                     x['fun'] = True
                 out.append(x)
-    for x in out:
+    for i, x in enumerate(out):
+        if x.get('over') and not (i + 1 < len(out) and out[i + 1].get('sc') == x['sc']):
+            raise ValueError('scene %s: its last line said over nothing' % x['sc'])
         if x.get('after') and x['after'] not in scenes:
             raise ValueError('scene %s: after %s, no such scene' % (x['sc'], x['after']))
     return out
@@ -385,9 +400,30 @@ def out_folder(lang):
     return os.path.join(HERE, 'recorded', lang)
 
 
+def mix(folder, a, b, mode):
+    """Two lines of a chat said at once (a's clip, b's starting OVER_AT into it) -> (the mixed clip's file, its ms), made
+    once by ffmpeg; None: ffmpeg failed."""
+    import subprocess
+    f = 'mix-%s-%s.mp3' % (a['id'], b['id'])
+    p = os.path.join(folder, f)
+    delay = OVER_AT[mode](a['ms'])
+    if not os.path.exists(p):
+        try:
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(folder, a['f']), '-i',
+                            os.path.join(folder, b['f']), '-filter_complex',
+                            '[0]volume=0.9[a];[1]adelay=%d,volume=0.9[b];[a][b]amix=inputs=2:normalize=0:duration=longest,'
+                            'alimiter=limit=0.95' % delay, '-ar', '24000', '-ac', '1', '-b:a', '48k', p],
+                           check=True, capture_output=True)
+        except (OSError, subprocess.CalledProcessError) as e:
+            print('  mix %s: %s' % (f, e), flush=True)
+            return None
+    with open(p, 'rb') as fh:
+        return f, mp3_ms(fh.read())
+
+
 def write_bank(lang, lines, voices):
     folder = out_folder(lang)
-    keep, names = [], {}
+    keep, names, over = [], {}, {}
     for x in lines:
         if x.get('piece'):
             continue
@@ -432,6 +468,17 @@ def write_bank(lang, lines, voices):
                 y['after'] = x['after']
         if x.get('fun'):
             y['fun'] = True
+        first = over.pop(x.get('sc'), None) if x.get('sc') else None
+        if first is not None:                      # (said over the line before: the two mixed, one line of the bank)
+            a, mode = first
+            made = mix(folder, a, y, mode)
+            if made is None:
+                continue
+            keep.append(dict(a, f=made[0], ms=made[1], t2=y['t'], v2=y['v'], mix=[a['f'], y['f']]))
+            continue
+        if x.get('over'):                          # (the next line said over it: kept till then)
+            over[x['sc']] = (y, x['over'])
+            continue
         keep.append(y)
     bank = {'version': 1, 'lang': lang, 'voices': {k: {'label': v['label']} for k, v in voices.items()}, 'lines': keep,
             'names': names}
@@ -439,7 +486,8 @@ def write_bank(lang, lines, voices):
         json.dump(bank, f, ensure_ascii=False, indent=0, separators=(',', ':'))
     # files of lines no longer in the bank: gone
     wanted = {x['f'] for x in keep} | {x['f'] for d in names.values() for xs in d['lines'].values() for x in xs} | \
-        {p['f'] for x in keep for p in x.get('parts') or () if 'f' in p}
+        {p['f'] for x in keep for p in x.get('parts') or () if 'f' in p} | \
+        {f for x in keep for f in x.get('mix') or ()}       # (a mix's own two clips: kept, never recorded again)
     for sub in ('', 'names'):
         d = os.path.join(folder, sub)
         for name in os.listdir(d) if os.path.isdir(d) else ():

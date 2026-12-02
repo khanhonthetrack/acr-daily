@@ -1,0 +1,504 @@
+# The 2x recast, 2 Dec 2026: more chats for the car on screen (when 'car', 'slow', 'fast', 'crash'). No driver named:
+# "they". Any surface, any car.
+
+## scene x2_rn_quick_hands | car
+L: Look at the steering. Left, right, left.
+C: Constant corrections. That's the job.
+L: It looks exhausting.
+C: It is. Their forearms must be huge.
+L: Mine are tiny.
+C~: You've got typing arms.
+L: Commentary arms. Very good at pointing.
+
+## scene x2_rn_quiet_cabin | car
+C: Do you think they chat in the car?
+L: Only the notes.
+C: Nothing else? No "lovely weather"?
+L: Not at that speed.
+C: After the finish, though.
+L: After the finish, it's all "did you see that tree?"
+C~: "Yes. It was very close."
+
+## scene x2_rn_the_view | car
+L: What a view from that car.
+C: They don't see any of it.
+L: Shame.
+C: Their eyes are on the road, a few hundred meters ahead.
+L: I'd look at the scenery.
+C~: That's why they let you look at it from the booth.
+
+## scene x2_rn_how_it_feels | car
+C: What do you think it feels like right now, in that seat?
+L: Like a roller coaster.
+C: You hate roller coasters.
+L: Like a roller coaster with someone reading the notes!
+C: That's what makes it okay?
+L~: That's what makes it okay.
+
+## scene x2_rn_pushing_but | car
+L: They're pushing, but it's controlled.
+C: The best kind of pushing.
+L: Like pushing a supermarket trolley with a wonky wheel.
+C: That's the worst kind.
+L: It's controlled chaos!
+C~: Your analogies are getting worse.
+L: My analogies are getting braver.
+
+## scene x2_rn_engine_rev | car
+C: Listen to it rev between the corners.
+L: Climbing, climbing.
+C: Up to the limiter, then the next gear.
+L: Like a singer hitting the high note.
+C: You can't hit the high note.
+L~: I hit it in the shower!
+C: The whole floor knows.
+
+## scene x2_rn_slide_angle | car
+L: A lovely little slide there.
+C: Just enough angle.
+L: Not too much, not too little.
+C: The goldilocks slide.
+L: I love that.
+C~: You'd overdo it.
+L: I'd do the papa bear slide. Very big.
+
+## scene x2_rn_road_too_narrow | car
+C: This road is so narrow.
+L: One car wide.
+C: Imagine meeting a tractor.
+L: On a closed stage? Never.
+C: You'd find a tractor.
+L~: I'd find a tractor and a sheep.
+C: And you'd stop to say hello.
+
+## scene x2_rn_codriver_calm | car
+L: The co-driver must be so calm.
+C: Calm voice, steady rhythm.
+L: I'd be shouting the notes.
+C: You'd be screaming the notes.
+L: Passionately!
+C~: The driver would ask to swap you for a goldfish.
+
+## scene x2_rn_no_time_to_wave | car
+C: The fans are waving and they can't even see them.
+L: No time to wave back.
+C: Maybe at the finish.
+L: A little toot of the horn.
+C: Do rally cars have horns?
+L~: They must have! For tractors!
+
+## scene x2_rn_gear_whine | car
+L: You can hear the gearbox whining in that car.
+C: Straight-cut gears. They sing.
+L: Like a choir.
+C: Not the opera again.
+L: A gear choir.
+C~: You put a choir in everything.
+
+## scene x2_rn_seat_belt | car
+C: Those harnesses are so tight.
+L: You can barely breathe.
+C: That's the point. You become part of the car.
+L: I'd panic.
+C: You panic in a normal seat belt.
+L~: It locks when I lean forward!
+C: That's what it's for, David.
+
+## scene x2_rn_dirty_windscreen | car
+L: How do they see through that windscreen?
+C: Barely. A little window of clean glass.
+L: Like a letterbox.
+C: A letterbox at a hundred and forty.
+L~: I can't even read my post.
+C: You don't open your post.
+
+## scene x2_rn_wish_luck | car
+C: Come on, keep it tidy.
+L: You're talking to the screen.
+C: They can't hear me, but it helps.
+L: Helps who?
+C: Me.
+L~: That's fair. I talk to the screen too.
+C: You shout at the screen.
+
+## scene x2_rn_quick_maths | car
+L: If they keep this pace, where will they end up?
+C: Somewhere in the middle, I'd say.
+L: Nice and safe.
+C: Safe can be quick, too.
+L: Safe is never quick.
+C&: Safe is often quick!
+L: Name one time!
+C~: My bike ride into the village. Forty in a thirty. Very safe.
+
+## scene x2_rn_fingers_crossed | car
+C: Fingers crossed for this one.
+L: Both hands.
+C: You can't commentate with your fingers crossed.
+L: I'm using my voice, not my fingers.
+C: You point at everything.
+L~: I'm pointing with crossed fingers.
+
+## scene x2_rn_bump_bump | car
+L: That road is bumpier than it looks.
+C: Every bump costs a little.
+L: Like stairs.
+C: Like stairs?
+L: Every stair costs me a little.
+C~: You need to go to the gym, David.
+
+## scene x2_rn_aerodynamics | car
+C: That rear wing is doing a lot of work.
+L: Pushing the car down.
+C: Keeping it planted.
+L: I need a wing.
+C: For what?
+L~: For the stairs.
+
+## scene x2_rn_on_the_limit | car
+L: Right on the limit there.
+C: How can you tell?
+L: The car's dancing.
+C: Dancing?
+L: Little shuffles. Like me at a wedding.
+C~: You don't shuffle. You flail.
+L: Passionate flailing.
+
+## scene x2_rn_brake_glow | car
+C: Those brakes are working so hard.
+L: Glowing, probably.
+C: Red hot.
+L: You could cook on them.
+C: Don't.
+L~: A little sausage. On the brake disc.
+C: That's how you get a fire, David.
+
+## scene x2_rn_hats_off | car
+L: Hats off to the co-drivers.
+C: Always.
+L: No steering wheel, no pedals. Just paper and trust.
+C: And a strong stomach.
+L&: Strong stomach!
+C: Calm voice!
+L~: We had this argument already!
+C: And we'll have it again.
+
+## scene x2_rn_this_stage_rating | car
+C: Is this a stage you'd want to drive?
+L: The first half, yes.
+C: And the second half?
+L: The second half, I'd watch from a deckchair.
+C~: Next to the man who sleeps through the cars?
+L: He's my role model.
+
+## scene x2_rn_ghost_rival | car
+L: Do you think they're thinking about the time to beat?
+C: Always in the back of their mind.
+L: Like a ghost in the passenger seat.
+C: The co-driver's in the passenger seat.
+L: A ghost on the co-driver's lap.
+C~: That's a crowded car.
+
+## scene x2_rn_engine_note_fav | car
+C: Which do you like better, the engine at full chat or the pop when they lift?
+L: The pop. Bang!
+C: I like the full scream.
+L: The scream is too long.
+C: The pop is too short.
+L&: The pop!
+C: The scream!
+L~: A pop-scream.
+C: That's just an engine, David.
+
+## scene x2_rn_tyre_choice | car
+L: Do you think they picked the right tyres today?
+C: Hard to say. Looks like it's working.
+L: I'd pick the softest ones.
+C: Why?
+L: They sound comfier.
+C~: Tyres aren't pillows, David.
+
+## scene x2_rn_nearly_there | car
+C: Still a fair way to go.
+L: Plenty of road left.
+C: Do you think they're counting down?
+L: Every kilometer.
+C: Every corner.
+L~: Every heartbeat.
+C: That's a lot of counting.
+
+## scene x2_rn_sit_back | car
+L: Sometimes I just like to sit back and watch.
+C: You never sit back.
+L: I'm sitting back right now.
+C: You're leaning so far forward your nose is on the screen.
+L~: That's sitting back for me.
+C: Your nose print again, David.
+
+## scene x2_rn_feeling_it | car
+C: You can see they're feeling the car better now.
+L: Getting comfortable.
+C: Like breaking in new shoes.
+L: My rally boots took a year to break in.
+C: Because you never wore them.
+L~: I wore them to the shops! Once!
+
+## scene x2_rn_dust_or_spray | car
+L: What a trail behind that car.
+C: Everything gets thrown up.
+L: The fans at the corner are getting the full treatment.
+C: And loving it.
+L: That's how you know you were there.
+C~: You take home a little bit of the stage.
+L: On your face.
+
+## scene x2_rn_good_crew | car
+C: A good crew. You can tell they've done this together a long time.
+L: How can you tell?
+C: The rhythm. It's like they're one person.
+L: Like us.
+C: We are not one person.
+L~: Like us on a good day.
+C: Okay. On a good day.
+
+## scene x2_sl_patience_run | slow
+L: It's not the quickest run.
+C: But it's a clean one so far.
+L: Clean is something.
+C: Clean is a lot.
+L: Like my desk.
+C~: Your desk has a Tuesday sandwich under it.
+L: The sandwich is clean. Wrapped.
+
+## scene x2_sl_one_more_go | slow
+C: I bet they'll want another go at this one.
+L: Everyone always wants one more go.
+C: One more go is the best feeling and the worst.
+L: Like the last biscuit.
+C~: That's not the same thing.
+L: Everything is about biscuits today.
+
+## scene x2_sl_rough_patch | slow
+L: A rough patch for this run.
+C: It happens. Not every run flows.
+L: Like my Mondays.
+C: Your Mondays never flow.
+L: My Tuesdays flow a little.
+C~: Wednesdays?
+L: Wednesdays are my best day. Pottery night. Yours.
+
+## scene x2_sl_keep_smiling | slow
+C: Keep smiling in there.
+L: They can't hear you.
+C: They can feel it.
+L: Ava, you're getting soft.
+C: I'm always soft.
+L~: Only on the slow runs.
+C: The slow runs need it.
+
+## scene x2_sl_not_today | slow
+L: The pace isn't there.
+C: Some days the road wins.
+L: The road always wins eventually.
+C: The road is very patient.
+L: Like a tortoise.
+C~: Like Sprint.
+L: Sprint would be a great road.
+
+## scene x2_sl_cautious | slow
+C: Cautious run. Maybe a problem in the car.
+L: Or just being careful.
+C: Careful is smart sometimes.
+L: Careful is boring.
+C&: Careful finishes!
+L: Careful's slow!
+C~: Slow and finished beats fast and in a tree.
+L: Okay, I'll give you that.
+
+## scene x2_sl_little_victories | slow
+L: Every corner they get through is a little victory.
+C: That's a lovely way to see it.
+L: Little victories add up.
+C: Like coins in a jar.
+L: Like my lucky coin.
+C~: You only have one coin, David.
+L: One victory, then.
+
+## scene x2_sl_the_long_game | slow
+C: Not every run has to be the fastest.
+L: Some runs are for learning.
+C: Some for practice.
+L: Some for fun.
+C: And some are just for finishing.
+L~: Finishing is fun.
+C: Finishing is the most fun.
+
+## scene x2_sl_tough_road | slow
+L: This road doesn't make it easy.
+C: Nothing about it is easy.
+L: Like my wardrobe instructions.
+C: Your wardrobe had a picture of a happy man on the front.
+L~: Lies. Pure lies.
+
+## scene x2_sl_crowd_love | slow
+C: The fans cheer for every car the same.
+L: Fast or slow.
+C: I love that about rally.
+L: Nobody gets booed.
+C: Unless it's you, singing.
+L~: Nobody booed! They clapped me off politely!
+
+## scene x2_fa_hairs_up | fast
+L: The hairs on my arms are standing up.
+C: It's a special run.
+L: Is it the run or the air conditioning?
+C: The run, David.
+L~: Both, probably.
+C: Both. Always both with you.
+
+## scene x2_fa_dont_look | fast
+C: I can't look.
+L: You have to look!
+C: I'll look at the times instead.
+L: The times are the scary bit!
+C: The times are calm. Numbers are calm.
+L~: Numbers aren't calm when they're this good.
+
+## scene x2_fa_the_moment | fast
+L: This is why we do it.
+C: For runs like this.
+L: Hours of waiting for a few minutes like this.
+C: Worth every minute.
+L: Every minute.
+C~: Even the geese minutes?
+L: Even the geese minutes.
+
+## scene x2_fa_hold_on | fast
+C: Hold on to it. Just hold on.
+L: Keep it clean.
+C: No mistakes now.
+L: Don't touch a thing.
+C: Don't change anything.
+L~: Don't even breathe.
+C: Okay, maybe breathe a little.
+
+## scene x2_fa_nervous_tea | fast
+L: I'm so nervous, I'm drinking your tea.
+C: That's my tea!
+L: I know. It's terrible.
+C: Then stop drinking it!
+L: I can't! I'm nervous!
+C~: Nervous drinking warm leaves.
+L: Warm, nervous leaves.
+
+## scene x2_fa_pure_speed | fast
+C: That's pure speed.
+L: Pure speed with brains.
+C: The best combination.
+L: Like us.
+C: Which one of us is the speed?
+L~: Me.
+C: And the brains?
+L: Also me. You're the tea.
+
+## scene x2_fa_crowd_noise | fast
+L: I bet the crowd is going mad out there.
+C: They know. They can feel it.
+L: The phones are out, the times are up.
+C: Jimmie's probably screaming.
+L~: Jimmie's always screaming.
+C: Happy screaming.
+
+## scene x2_fa_special_feeling | fast
+C: You get a feeling about some runs.
+L: Like this one.
+C: From the first corner.
+L: You said that about the last one.
+C: And I was wrong. But not this time.
+L~: Sixty percent of the time, right every time.
+
+## scene x2_cr_gasp | crash
+L: Oof. That was a big one.
+C: I hope everyone's okay.
+L: First thing.
+C: Always the first thing.
+L: The car can be fixed.
+C: People can't be, as easily.
+L: Wise words.
+C: Everyone's okay, I think. That's the main thing.
+
+## scene x2_cr_painful | crash
+C: That will hurt the time.
+L: And the pride.
+C: Pride heals faster.
+L: Not mine.
+C~: Your pride is still sore from the tray.
+L: The wedding cake. I'll never recover.
+
+## scene x2_cr_the_tree | crash
+L: The tree won that one.
+C: Trees usually do.
+L: Undefeated, trees.
+C: The champions of rally.
+L: Never on the podium, though.
+C~: They'd never fit.
+
+## scene x2_cr_fix_it | crash
+C: Can they fix it on the road?
+L: Rally crews can fix anything with tape.
+C: Tape and hope.
+L: The two great tools of rally.
+C: Tape, hope and a hammer.
+L~: Three great tools.
+
+## scene x2_cr_breathe | crash
+L: Deep breath in there, now.
+C: Shake it off.
+L: Back on the throttle.
+C: Gently, at first.
+L: Like getting back on a bike.
+C~: Forty in a thirty.
+L: That's not gently, Ava.
+
+## scene x2_cr_its_rally | crash
+C: That's rally, isn't it.
+L: One moment everything's fine.
+C: The next, you're in a hedge.
+L: The hedge is the great equalizer.
+C: Hedges have no favorites.
+L~: Hedges hate everyone equally.
+
+## scene x2_cr_still_going | crash
+L: But they're still going!
+C: That's the spirit.
+L: Never give up.
+C: Never give up, never stop.
+L: Never surrender!
+C~: It's not a war, David.
+L: It's a war against the clock!
+
+## scene x2_cr_watching_hands | crash
+C: I was watching through my fingers.
+L: Me too.
+C: You didn't cover your eyes.
+L: I covered one eye.
+C: Which one?
+L~: The left. The right was busy commentating.
+
+## scene x2_cr_the_cost | crash
+L: That'll be a long night for the mechanics.
+C: Bent bits, broken bits.
+L: They'll have it ready by morning.
+C: They always do.
+L: Mechanics are magic.
+C~: Mechanics, marshals and moms. The three M's of rally.
+L: I like that.
+
+## scene x2_cr_shaken | crash
+C: Everybody in that car will be shaken.
+L: The heart rate must be through the roof.
+C: But they'll talk about it tonight and laugh.
+L: Rally stories.
+C: The best rally stories are the scary ones.
+L~: Like my tent.
+C: Your tent is not a rally story. It's a sheep story.

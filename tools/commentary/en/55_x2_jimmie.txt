@@ -1,0 +1,632 @@
+# The 2x recast, 2 Dec 2026: Jimmie (J), the stage reporter at the roadside, with David (L) and Ava (C) ("double the
+# lines for david, ava and jimmie"). Jimmie: very lively, loud, on the stage; teases the two about each other. No driver
+# named, no he or she.
+
+## scene x2_j_new_friend | any
+L: Let's go out to Jimmie on the stage. Jimmie, what's going on?
+J: David! I've made a new friend!
+C: Oh no. Who?
+J: A dog! A big fluffy one! Belongs to one of the marshals!
+L: What's the dog's name?
+J: Gravel! The dog is called Gravel!
+C~: That's perfect.
+J: He's sitting on my foot. I can't move. I live here now.
+L: Stay safe out there, Jimmie.
+
+## scene x2_j_wrong_corner | any
+C: Jimmie, where are you right now?
+J: Great question, Ava! I think I'm at the hairpin!
+L: You think?
+J: There's a sign that says hairpin, but it's pointing at a sheep.
+C~: David, he's found your sheep.
+L: Those are my sheep! Say hello for me!
+J: The sheep says nothing, David. The sheep is unimpressed.
+L: Typical.
+
+## scene x2_j_burger_review | any
+L: Jimmie, have you eaten today?
+J: David, I've eaten three times. I'm reviewing the burger vans!
+C: Of course you are.
+J: Van one, solid seven. Van two, the onions were inspired. A nine!
+L: And van three?
+J: Van three sold me a vegetarian burger without telling me. And I loved it!
+C~: A conversion on the stage!
+J: I'm a changed man, Ava! A changed man!
+
+## scene x2_j_drone | any
+C: Jimmie, what's that buzzing behind you?
+J: A drone! Somebody's flying a drone over the stage!
+L: Is that allowed?
+J: It's the official one! It's filming me!
+C: It's filming the cars, Jimmie.
+J: It's filming me between the cars! Wave to the drone, everybody!
+L~: The crowd is waving at a drone.
+J: The drone waved back! I think! It wobbled!
+
+## scene x2_j_ask_romance | any
+J: David, Ava, can I ask a question for the viewers?
+L: Sure, Jimmie.
+J: The viewers want to know. Are you two having dinner together tonight?
+C: Jimmie!
+L&: That's not a rally question!
+C: That's none of your business!
+J: That's a yes! The crowd is cheering! Back to you!
+C~: He always does this.
+L: He's a menace. A lovable menace.
+
+## scene x2_j_crowd_song | any
+L: Jimmie, I can hear singing.
+J: David, the crowd has made up a song!
+C: About the cars?
+J: About the burger van! Van two! The onions!
+L~: Can you sing us a bit?
+J: "Van two, van two, the onions are true!"
+C: That's the whole song?
+J: It's got twelve verses, Ava. They're all that line.
+
+## scene x2_j_lost_shoe | any
+C: Jimmie, you're limping.
+J: I lost a shoe, Ava! In the mud! It's just gone!
+L: How did you lose a shoe?
+J: I stepped in a ditch to get a better shot. The ditch took my shoe!
+C: Do you have a spare?
+J: A fan lent me a wellington boot. One. Bright pink!
+L~: You're live with one pink wellie?
+J: I'm rocking it, David. It's a look.
+
+## scene x2_j_weather_report | any
+L: Jimmie, what's the weather doing out there?
+J: All of it, David! It's doing all of the weather!
+C: All of it?
+J: Sun at nine, rain at ten, hail for six minutes, now a rainbow!
+L: A rainbow!
+J: A double one! Right over the stage! The cars drive under it!
+C: That's beautiful.
+J: I cried a little. Then it hailed again.
+
+## scene x2_j_new_word | any
+J: David! I've learned a new word from the locals!
+L: Go on, Jimmie.
+J: I don't know what it means, but they shout it every time a car goes past!
+C: What is it?
+J: I can't say it on air, Ava!
+L~: Then don't!
+J: I'm going to start shouting it anyway!
+C: Jimmie, please don't!
+J: Back to the booth! Quick!
+
+## scene x2_j_pep_talk_ava | any
+J: Ava! Ava! How's the booth?
+C: It's lovely, Jimmie. Warm and dry.
+J: Lucky! I'm soaking!
+L: Do you want to swap?
+J: Never! I love it out here! The booth is for quiet people!
+C: I'm quiet.
+J: And David's loud, so it balances out!
+L~: That's actually true.
+J: You're perfect together! Back to you, lovebirds!
+C: Jimmie!
+
+## scene x2_j_kids_interview | any
+L: Jimmie, who's that with you?
+J: David, I've got three young fans here! Say hello, everyone!
+C: Hello!
+J: They want to know if the cars go faster than a cheetah!
+L: Some of them, on the straights!
+J: They say that's "well good." High praise!
+C~: What else did they ask?
+J: If David has a pet. I told them about Sprint the tortoise!
+L: Jimmie, how do you know about Sprint?
+J: Everyone knows about Sprint, David!
+
+## scene x2_j_pie_contest | any
+C: Jimmie, are you eating again?
+J: It's a pie contest, Ava! The village is having a pie contest!
+L: Did you enter?
+J: I'm a judge! They made me a judge!
+C: Who made you a judge?
+J: A lady called Margaret. She has a clipboard and great power.
+L~: What's winning?
+J: Chicken and leek! It's not even close! Margaret agrees!
+
+## scene x2_j_loud_crowd | any
+L: Jimmie, it's very loud out there.
+J: WHAT?
+C: He said it's very loud out there!
+J: I CAN'T HEAR YOU, IT'S VERY LOUD OUT HERE!
+L~: That's what we said!
+J: WHAT?
+C: Never mind, Jimmie!
+J: THANK YOU, AVA! BACK TO YOU!
+
+## scene x2_j_lost_signal | any
+C: Let's go to Jimmie. Jimmie, can you hear us?
+J: Ava! You're breaking up a bit! I'm on a hill for signal!
+L: How high a hill?
+J: I'm on a tractor on a hill! Highest point in the area!
+C: Whose tractor?
+J: The farmer said I could! He's very nice! He's sitting next to me!
+L~: Say hello to the farmer.
+J: He says hello! He says you're louder on TV than he expected!
+
+## scene x2_j_selfie_queue | any
+J: David, there's a queue of people for selfies!
+L: With you?
+J: With my pink wellie! It's famous now!
+C~: The wellie has fans?
+J: The wellie has a fan page! Somebody made it an account!
+L: What's it called?
+J: "Jimmie's Left Boot." Six hundred followers!
+C: That's more than my pottery page.
+
+## scene x2_j_marshal_kettle | any
+C: Jimmie, what are you holding?
+J: Tea, Ava! The marshals made me tea on a little camping stove!
+L: That's lovely.
+J: They have a whole kitchen in a van! Kettle, biscuits, a toaster!
+C: A toaster?
+J: Running off the van battery! Toast in the forest! This is luxury!
+L~: You're living better than us.
+J: I'm never coming back to the booth! I have toast!
+
+## scene x2_j_compliment_david | any
+J: David, can I say something?
+L: Of course, Jimmie.
+J: The crowd here love your commentary! They have it on a radio!
+L: Really?
+J: Every time you shout, they shout back! It's like a call and response!
+C~: Oh no, he's going to be unbearable now.
+J: And they love Ava too! They call her "the sensible one"!
+C: I'll take that.
+L: What do they call me?
+J: "The loud one," David. With love!
+
+## scene x2_j_bees | any
+L: Jimmie, are you okay? You're waving your arms.
+J: There's a bee, David! A very determined bee!
+C: Just stay calm, Jimmie.
+J: I'm calm! I'm very calm! It's on my microphone!
+L: Don't swallow it.
+J: It's looking at me, Ava! It's judging my report!
+C~: Maybe it likes your report.
+J: It's gone! It flew off! Tough critic!
+
+## scene x2_j_question_quiz | any
+J: Quick quiz for the booth! Are you ready?
+L: Ready!
+C: Ready.
+J: How many sheep are in the field behind me?
+L&: Twelve!
+C: Thirty!
+J: Seven! You're both wrong! One of them's a dog!
+L~: That's not fair!
+J: It's a very woolly dog, David!
+
+## scene x2_j_fan_banner | any
+C: Jimmie, what does that banner say behind you?
+J: It says "Go Ava!" Ava! You have a banner!
+C: Oh, that's so sweet!
+L: Is there one for me?
+J: Hang on, I'll look. Hmm.
+L: Jimmie?
+J: There's one that says "David, too loud." Is that yours?
+L~: That's a banner about me! I'll count it!
+J: It's got a little heart on it, David!
+
+## scene x2_j_reporting_style | any
+L: Jimmie, how do you keep your energy up all day?
+J: Sugar, David! And love of the sport!
+C: Mostly sugar?
+J: Seventy percent sugar, thirty percent love! Maybe eighty-twenty!
+L: What did you have for breakfast?
+J: Two doughnuts and a banana! The banana was for balance!
+C~: Very balanced.
+J: Balance is important in rally, Ava! Ask any driver!
+
+## scene x2_j_lost_hat_again | any
+C: Jimmie, where's your hat?
+J: The wind took it, Ava! Again!
+L: That's the third hat this month!
+J: The wind has a collection of my hats! Somewhere there's a pile!
+C: A hat mountain.
+J: One day I'll find it! I'll be the best-dressed man in the forest!
+L~: We'll send you a hat with a chin strap.
+J: Like your rain hat, David? No thank you!
+
+## scene x2_j_telescope | any
+J: David, I've borrowed a telescope from a fan!
+L: Why a telescope?
+J: I can see the next corner from here! And the one after that!
+C: What can you see?
+J: A man with a sausage roll! A dog! And, oh, a car coming!
+L: Is it a good line?
+J: It's a good sausage roll! I can't see the line! The man's in the way!
+C~: Wonderful reporting, Jimmie.
+
+## scene x2_j_romance_rumour | any
+J: Ava, a little bird told me something.
+C: Was it a seagull? Because they're not to be trusted.
+J: It said David bought you a pen!
+L: Jimmie!
+J: A pen, Ava! That's practically a ring in rally terms!
+C~: It's a pen, Jimmie. For my handwriting.
+J: That's what they all say! Back to you, the happy couple!
+L: We're not a couple!
+C&: We're colleagues!
+L: Colleagues!
+
+## scene x2_j_picnic | any
+L: Jimmie, what's happening out there?
+J: A family has invited me to their picnic!
+C: Of course they have.
+J: Sandwiches, crisps, a flask, and a cake shaped like a rally car!
+L: Shaped like a rally car?
+J: It's got a spoiler made of chocolate! The little girl made it!
+C: That's adorable.
+J: She says it's faster than the real ones. I believe her!
+
+## scene x2_j_crowd_wave | any
+J: David, the crowd's doing a wave!
+L: A Mexican wave? At a rally?
+J: Along the whole bank! It goes round the corner and comes back!
+C: How long does it take?
+J: About two minutes! Some of them are getting tired!
+L~: A slow Mexican wave.
+J: It's a very relaxed wave, David! Very Sunday!
+
+## scene x2_j_dog_contest | any
+C: Jimmie, are there more dogs out there?
+J: Ava, it's a dog festival! Every family has a dog!
+L: Have you got a favorite?
+J: There's a little sausage dog in a rally jacket!
+C: A tiny rally jacket?
+J: With sponsors on it! Little patches! The dog is sponsored!
+L~: That's the best-dressed driver out there.
+J: He's got better sponsors than me!
+
+## scene x2_j_microphone_test | any
+L: Let's go to Jimmie. Jimmie?
+J: Testing, testing! Is this on?
+C: We can hear you, Jimmie.
+J: Testing, testing! One, two! Sheep, sheep!
+L: Jimmie, you're on!
+J: I'm on? Since when?
+C~: Since "sheep, sheep."
+J: Wonderful! That's a great start! Hello, everybody!
+
+## scene x2_j_cold_coffee | any
+C: Jimmie, you look tired.
+J: I've been here since five a.m., Ava! I've seen a sunrise and two foxes!
+L: Two foxes?
+J: They were watching the stage too! Very interested in the burger van!
+C: Everyone's interested in the burger van.
+J: The foxes have good taste! Van two, of course!
+L~: Even the foxes like the onions.
+
+## scene x2_j_question_david_hair | any
+J: David, quick question from a fan!
+L: Go on.
+J: She wants to know if your hair is real.
+L: It's real! Why wouldn't it be real?
+C~: Because of the bit that stands up.
+J: It defies gravity, David! The fans have noticed!
+L: It's natural volume!
+J: She says thank you! She's very relieved!
+
+## scene x2_j_running_commentary | any
+L: Jimmie, are you running?
+J: I'm running to the next corner, David! The view is better there!
+C: Please be careful.
+J: I'm being very careful! I'm only tripping a little!
+L: Jimmie!
+J: I'm fine! I'm in a bush! The bush is fine too!
+C~: How's the view from the bush?
+J: Amazing, Ava! Best seat in the house!
+
+## scene x2_j_brass_band | any
+C: Jimmie, is that a brass band?
+J: It's the village brass band, Ava! They've come to play for the cars!
+L: Do they play when the cars come through?
+J: They try! But the cars are too fast! They get two notes in!
+C~: Two notes per car.
+J: By the end of the day, they'll have played one whole song!
+L: That's the slowest concert in history.
+
+## scene x2_j_sunscreen | hot
+L: Jimmie, how hot is it out there?
+J: David, it's so hot I've put sunscreen on my microphone!
+C: Why your microphone?
+J: It was looking very red, Ava! I was worried!
+L~: That's the logo.
+J: It's still protected! Better safe than sorry!
+C: Have you put any on yourself?
+J: The nose! Just the nose! I look like a snowman in summer!
+
+## scene x2_j_fan_hot | hot
+C: Jimmie, are you staying cool out there?
+J: A fan gave me a little battery fan, Ava! It's wonderful!
+L: Is it working?
+J: It blows hot air directly into my face! Very gently!
+C~: So it's a hair dryer.
+J: It's a tiny hair dryer! I love it! I'll never let go!
+
+## scene x2_j_shade_hunt | hot
+L: Jimmie, where are you? We can only see your feet.
+J: I'm under a van, David! It's the only shade left!
+C: Under it?
+J: Half the crowd is under something! Under trees, under umbrellas, under each other!
+L~: Under each other?
+J: It's very friendly out here! Very close! Very warm!
+
+## scene x2_j_frozen_eyebrows | cold
+C: Jimmie, are those icicles on your eyebrows?
+J: They are, Ava! I've grown little icicles!
+L: Do they hurt?
+J: I can't feel them! I can't feel anything above my nose!
+C: Please go and warm up.
+J: After this report! A hot drink and a sit in the marshals' van!
+L~: The famous toaster van?
+J: Toast and heating, David! I'm going to marry that van!
+
+## scene x2_j_cold_dance | cold
+L: Jimmie, why are you jumping?
+J: To stay warm, David! The whole crowd is jumping!
+C: All of them?
+J: We're doing a dance! It's called "the shiver"!
+L~: How does it go?
+J: You jump, you shout "brrr," you jump again!
+C: That's just shivering, Jimmie.
+J: With choreography, Ava!
+
+## scene x2_j_hand_warmers | cold
+C: Jimmie, have you got hand warmers?
+J: I've got twelve, Ava! Six in my gloves, four in my boots, two in my hat!
+L: In your hat?
+J: My ears were crying, David! Now they're happy!
+C~: Happy ears.
+J: Warm ears, happy reporter! That's the rule!
+
+## scene x2_j_rain_poncho | rain
+L: Jimmie, what are you wearing?
+J: A poncho, David! Bright yellow! I look like a banana!
+C~: A banana! Like my half marathon!
+J: Did you wear a poncho, Ava?
+C: I was a banana. A full banana.
+J: Then we're banana twins! Brothers and sisters in fruit!
+L: This is the strangest report we've ever had.
+
+## scene x2_j_rain_puddle | rain
+C: Jimmie, be careful of that puddle behind you.
+J: Which one, Ava? It's all puddle! I'm standing in a lake!
+L: How deep is it?
+J: Up to my ankle! Wait, now my knee!
+C: Jimmie, step out!
+J: I can't, it's comfortable now! It's warm in here!
+L~: Please don't tell us why it's warm.
+J: Back to the booth!
+
+## scene x2_j_rain_umbrella_crowd | rain
+L: Jimmie, how are the fans coping with the rain?
+J: David, they've built an umbrella roof! Forty umbrellas, all tied together!
+C: That's clever.
+J: Until the wind comes! Then it's forty umbrellas flying!
+L: Has that happened?
+J: Twice! Somebody's umbrella is in Belgium now!
+C~: That's a long way for an umbrella.
+
+## scene x2_j_night_torch | night
+C: Jimmie, it's very dark where you are.
+J: It's pitch black, Ava! I've got a torch on my head!
+L: Like a miner?
+J: Like a very excited miner! When I turn my head, I light up a fan!
+C~: Does that scare them?
+J: One man screamed! Then he asked for a selfie!
+L: Night stages are something else.
+
+## scene x2_j_night_owl | night
+L: Jimmie, what's that hooting?
+J: An owl, David! A real owl! Right above me in the tree!
+C: Is it watching the cars?
+J: It's watching me! It hasn't blinked! Owls don't blink!
+L: They do blink.
+J: This one doesn't! It's a professional!
+C~: Maybe it's reviewing your report.
+J: It's giving me a hard time, Ava!
+
+## scene x2_j_night_stars | night
+C: Jimmie, can you see the stars out there?
+J: Ava, there are millions! The headlights go off and it's all stars!
+L: That sounds beautiful.
+J: A fan's showing me the constellations! That one's a bear!
+C: Ursa Major.
+J: And that one's a burger van!
+L~: That's not a constellation, Jimmie.
+J: It is tonight, David!
+
+## scene x2_j_morning_bread | morning
+L: Good morning, Jimmie!
+J: Good morning, David! Good morning, Ava! I've brought you something!
+C: You have?
+J: Fresh bread from the village bakery! Still warm!
+L: We can't reach it from here, Jimmie.
+J: I'll eat it for you, then! On your behalf!
+C~: Very generous.
+J: It's delicious! You'd both love it! Mm!
+
+## scene x2_j_morning_mist | morning
+C: Jimmie, there's a lot of mist around you.
+J: Ava, I can't see the road! I can only hear it!
+L: How do you report on that?
+J: By sound, David! That was a fast one! That was a quiet one!
+C: That was a bird, Jimmie.
+J: A very fast bird!
+L~: Jimmie's reporting the birds now.
+
+## scene x2_j_snow_angel | snow
+L: Jimmie, why are you lying down?
+J: I'm making a snow angel, David!
+C: In the middle of a report?
+J: The kids challenged me! I never turn down a challenge!
+L: How's your angel?
+J: It's got one wing! The other one hit a rock!
+C~: A one-winged angel.
+J: It's rally-themed! Battle damage!
+
+## scene x2_j_snowball | snow
+C: Jimmie, what was that noise?
+J: A snowball, Ava! Right in the back of the head!
+L: Who threw it?
+J: I don't know! There are forty suspects and they're all smiling!
+C: Are you going to throw one back?
+J: I already did! I hit a marshal! I'm so sorry, sir!
+L~: Jimmie, you can't throw snowballs at marshals!
+J: He laughed! He's throwing one back! I have to go!
+
+## scene x2_j_fog_lost | fog
+L: Jimmie, where are you?
+J: I don't know, David! The fog is so thick!
+C: Can you see the road?
+J: I can see a sheep! The sheep might know the way!
+L: Follow the sheep, Jimmie.
+J: Following the sheep! Report to follow!
+C~: That's the first time a sheep has led a report.
+
+## scene x2_j_weekend_family | weekend
+C: Jimmie, it looks busy out there.
+J: It's the weekend, Ava! Every family in the region is here!
+L: How many people?
+J: Thousands! Grandparents, babies, a man with a goat!
+C: A goat?
+J: On a lead! He says it's a rally fan! It ate my notes!
+L~: The goat ate your notes?
+J: I'm improvising, David! Like a real professional!
+
+## scene x2_j_monday_crowd | monday
+L: Jimmie, how are the fans today?
+J: It's Monday, David! The crowd is three people and a dog!
+C: Only three?
+J: But they're the best three! They brought a flask! They brought biscuits!
+L: Who are they?
+J: A grandad, his grandson, and a man who says he's "just walking through"!
+C~: And the dog?
+J: The dog is the biggest fan of all!
+
+## scene x2_j_friday_party | friday
+C: Jimmie, it's Friday. How's the mood?
+J: Ava, it's a party out here! The crowd's started the weekend early!
+L: Already?
+J: There's music! There's dancing! There's a barbecue the size of a car!
+C: That's a big barbecue.
+J: It's got wheels, David! Somebody drove it here!
+L~: Only in rally.
+
+## scene x2_j_christmas_hat | christmas
+L: Jimmie, are you wearing a Santa hat?
+J: Ho ho ho, David! The whole crowd is!
+C: Even the marshals?
+J: The marshals have reindeer antlers! With little lights!
+L: That's festive.
+J: One of them's got a flashing red nose! He uses it as a flag!
+C~: A reindeer marshal!
+J: Merry Christmas from the stage!
+
+## scene x2_j_christmas_carols | christmas
+C: Jimmie, is that singing again?
+J: Carols, Ava! The village choir has come out to sing!
+L: For the cars?
+J: For everyone! They sang "Jingle Bells" while a car went past!
+C: Did it fit?
+J: The car was faster than the song! They had to start again!
+L~: Jingle Bells at full speed.
+J: Dashing through the stage, David!
+
+## scene x2_j_christmas_mince | christmas
+L: Jimmie, what are you eating?
+J: Mince pies, David! A grandma made two hundred!
+C: Two hundred?
+J: For the whole stage! She walks up and down with a tray!
+L: How many have you had?
+J: Only six! Seven! Eight, now!
+C~: Jimmie!
+J: It's Christmas, Ava! Calories don't count on the stage!
+
+## scene x2_j_studio_board | studio
+L: While we wait for the next car, let's check in with Jimmie.
+J: David! It's quiet out here! Everyone's checking the times on their phones!
+C: What are they saying about the board?
+J: They're arguing about it! A big debate by the burger van!
+L: What's the debate?
+J: Whether the leader's time can be beaten! Half say yes, half say no!
+C~: And what do you say?
+J: I say yes! I always say yes! I'm an optimist, Ava!
+
+## scene x2_j_studio_crowd_quiz | studio
+C: Jimmie, what are the fans doing between cars?
+J: I'm running a quiz, Ava! For the crowd!
+L: What's the prize?
+J: A burger from van two! I'm paying!
+C: That's generous.
+J: The question was "Who's louder, David or a rally car?"
+L: And?
+J: Unanimous, David! Sorry!
+
+## scene x2_j_studio_tour | studio
+L: Nothing on the stage at the moment. Jimmie, give us a tour.
+J: Okay, David! On my left, the hairpin! On my right, the burger van!
+C: The important things.
+J: Behind me, two hundred fans and a man asleep in a deckchair!
+L: Asleep?
+J: He's been asleep for an hour! He'll wake up when the next car comes!
+C~: Best alarm clock there is.
+
+## scene x2_j_car_huge_cheer | car
+C: The crowd's getting louder, Jimmie.
+J: Ava, they can hear the engine coming! Everyone's on their feet!
+L: Describe it for us.
+J: The kids are on their dads' shoulders! The dogs are barking! The burger man's stopped flipping!
+C~: The burger man stopped?
+J: It's serious, Ava! He never stops! Here it comes!
+
+## scene x2_j_car_mud_spray | car
+L: Jimmie, are you close to the road?
+J: Very close, David! I'm at the splash!
+C: The water splash?
+J: Everyone's ready! Ponchos on! Here it comes!
+L: Are you wearing a poncho?
+J: I gave mine to a kid! I'm going to get soaked!
+C~: That's very noble.
+J: That's rally, Ava!
+
+## scene x2_j_car_crowd_count | car
+C: Jimmie, how many fans at your corner?
+J: I counted, Ava! Two hundred and twelve! And a goat!
+L: The same goat?
+J: A different goat! There are two goats!
+C: How do you know?
+J: This one's wearing a scarf!
+L~: The goats are dressed better than us.
+
+## scene x2_j_slow_encourage | slow
+L: Jimmie, this one's losing a bit of time.
+J: The crowd doesn't care, David! They're cheering just as loud!
+C: That's lovely.
+J: A fan just shouted "keep going, you're doing great"!
+L: That's the spirit.
+J: Rally fans, Ava! The best fans in the world! Everybody gets a cheer!
+
+## scene x2_j_fast_frenzy | fast
+C: Jimmie, are the fans watching the times?
+J: Ava, they're going mad! Everybody's got the times on their phones!
+L: What are they saying?
+J: A man just shouted "faster than the leader!" and dropped his burger!
+C~: The burger's the real casualty.
+J: The dog ate it, Ava! Nobody's sad!
+
+## scene x2_j_crash_quiet | crash
+L: Jimmie, what's the reaction there after that moment?
+J: The crowd went very quiet, David. Everyone's holding their breath.
+C: That's the right reaction.
+J: The marshals are on it. Very calm, very quick.
+L: That's what we like to hear.
+J: Now they're clapping! The car's moving! Big cheer from the bank!
+C: Rally fans. Always there for everyone.

@@ -1,0 +1,454 @@
+# The 2x recast, 2 Dec 2026: David (L) and Ava (C) like each other; the flirting stays light ("some flirtiness
+# still"). Neither says it outright. No driver named, no he or she.
+
+## scene x2_fl_new_haircut | any
+L: Did you do something different with your hair?
+C: You noticed?
+L: Of course I noticed. It's nice.
+C: It's just a trim.
+L: It's a very good trim.
+C: Thank you, David.
+L: It's the best trim in the booth.
+C~: I'm the only one with hair worth trimming in the booth.
+L: Hey!
+C: I'm joking. Yours is lovely too. Very... windswept.
+
+## scene x2_fl_coffee_order | any
+C: You brought me coffee.
+L: Oat milk, one sugar, extra hot.
+C: You remembered.
+L: You've told me forty times.
+C: And you listened forty times.
+L: Thirty-nine. The first time I got you a hot chocolate.
+C~: That was a good mistake.
+L: I'm full of good mistakes.
+
+## scene x2_fl_matching_scarves | any
+L: Ava, people are going to talk.
+C: About what?
+L: We're wearing the same scarf.
+C: Oh no. We are.
+L: Same color, same pattern.
+C: Did you copy me?
+L&: You copied me!
+C: I bought it first!
+L: We'll have to decide who changes.
+C~: Neither of us is changing. Let them talk.
+
+## scene x2_fl_laugh | any
+L: You know, I like your laugh.
+C: My laugh? It's a terrible laugh. It's a honk.
+L: It's a lovely honk.
+C~: Stop.
+L: See? There it is. Lovely.
+C: You're just saying that so I laugh at your jokes.
+L: Is it working?
+C: Unfortunately.
+
+## scene x2_fl_dinner_reservation | any
+C: Where are you having dinner tonight?
+L: There's a little place by the river. I booked a table.
+C: For one?
+L: For two. Just in case.
+C: In case of what?
+L: In case someone with excellent taste in tea wanted to join.
+C~: Very smooth, David.
+L: Is that a yes?
+C: That's a maybe. Ask me after the last car.
+
+## scene x2_fl_cold_hands | any
+C: My hands are frozen.
+L: Here. Have my gloves.
+C: Then your hands will be frozen.
+L: I'll put them in my pockets. I'm a gentleman.
+C: That's very chivalrous.
+L: I've been saving up chivalry all year. Spending it all today.
+C~: Well, these gloves are enormous.
+L: You look like you're about to keep goal.
+
+## scene x2_fl_best_partner | any
+L: If you could do commentary with anyone in the world, who would it be?
+C: That's a trick question.
+L: It's not a trick question.
+C: It is. If I say anyone but you, you'll sulk.
+L: I won't sulk.
+C: You'd sulk for a week.
+L: Maybe four days.
+C~: It's you, David. Obviously it's you.
+L: I didn't need to hear that. But I'm glad I did.
+
+## scene x2_fl_photo_together | any
+C: A fan asked for a photo of us together.
+L: Did you say yes?
+C: I said yes. You were at the snack table.
+L: You should've waited for me!
+C: I told them you'd be back. They waited ten minutes.
+L: For me?
+C: They really wanted you in the photo.
+L: How did I look?
+C~: Like a man who had just eaten three sausage rolls.
+
+## scene x2_fl_ava_cooking | any
+L: You said you'd cook for me one day.
+C: I said I might.
+L: Might is a promise in my book.
+C: What would you want?
+L: Anything. Even your carrot cake.
+C~: You called it a salad!
+L: I'd eat a salad if you made it.
+C: That's either very sweet or very sad.
+L: Bit of both.
+
+## scene x2_fl_the_note | any
+C: Somebody left a note on my desk this morning.
+L: Oh? What did it say?
+C: "Good luck today. You'll be brilliant."
+L: That's nice.
+C: It was in very messy handwriting.
+L: Huh.
+C: Like a seismograph.
+L~: Okay, it was me.
+C: I know it was you. Thank you.
+
+## scene x2_fl_dancing | any
+L: Do you dance, Ava?
+C: Badly. Very badly.
+L: There's a band at the hotel tonight.
+C: You want to see me dance badly?
+L: I want to dance badly with you. Two bad dancers. Nobody will notice.
+C: Everybody will notice.
+L: They'll be too busy watching me.
+C~: That's true. You dance like you commentate.
+L: Loudly and with my whole body.
+
+## scene x2_fl_sunset_view | any
+C: The light's so beautiful at the moment.
+L: It is.
+C: You're not even looking at it.
+L: I'm looking at something else.
+C: At what?
+L: My notes. Very beautiful notes.
+C~: Sure, David. Your notes.
+L: They're lit beautifully.
+
+## scene x2_fl_jealous_drivers | any
+L: You were talking to that team manager for a long time earlier.
+C: We were talking about tyre strategy.
+L: For forty minutes?
+C: It's a complicated tyre strategy.
+L: He laughed a lot.
+C: Tyres can be funny.
+L: Nothing about tyres is that funny.
+C~: Are you jealous, David?
+L: I'm curious. Professionally.
+C: Professionally jealous.
+
+## scene x2_fl_cushion_share | any
+C: These booth chairs are so hard.
+L: Here, take my cushion.
+C: You'll be uncomfortable.
+L: I'll survive. Probably.
+C: We could share it.
+L: How do two people share a cushion?
+C: Fifteen minutes each.
+L: That's the most romantic schedule I've ever heard.
+C~: Don't get excited. It's a cushion rota.
+
+## scene x2_fl_birthday_remember | any
+L: Ava, I know it's not your birthday.
+C: Okay?
+L: But I got you something anyway.
+C: What is it?
+L: It's a pen. A nice one. So your notes stop saying "soup."
+C~: You bought me a pen to fix my handwriting?
+L: It's a very good pen.
+C: That's the most thoughtful insult I've ever received.
+
+## scene x2_fl_rain_umbrella | any
+C: It's pouring outside.
+L: I've got your umbrella.
+C: My umbrella. That you borrowed.
+L: Which means we can share it on the way to dinner.
+C: You've planned this.
+L: I've planned nothing. The weather planned this.
+C~: You're giving the weather a lot of credit.
+L: The weather and I are a team.
+
+## scene x2_fl_matching_coffee | any
+L: We ordered the same coffee.
+C: Did we?
+L: Same thing, same size. The barista asked if we were together.
+C: What did you say?
+L: I said, "Professionally."
+C: And what did she say?
+L: She said, "Sure," and drew a heart on both cups.
+C~: I did see the heart.
+
+## scene x2_fl_compliment_notes | any
+C: David, your commentary was really good on the last run.
+L: Really?
+C: Really. You got the excitement just right.
+L: That means a lot coming from you.
+C: Don't let it go to your head.
+L: Too late. It's already there. It's moving in.
+C~: I'll take it back.
+L: You can't. I've framed it.
+
+## scene x2_fl_who_is_better_looking | any
+L: Viewers' poll today. Who's the better-looking commentator?
+C: There's a poll?
+L: I made it up. But if there was one.
+C: You'd win.
+L: Really?
+C: You'd vote a thousand times.
+L~: That's not a no.
+C: It's not a yes either.
+L: I'll take it.
+
+## scene x2_fl_hotel_breakfast | any
+C: I saved you a table at breakfast this morning.
+L: You did? I didn't see.
+C: Because you came down at ten fifty-eight.
+L: Two minutes before it closed!
+C: I sat there with two coffees for an hour.
+L: Ava, I'm sorry.
+C: I drank them both.
+L~: Tomorrow I'll be there at seven.
+C: I'll believe it when I see it.
+
+## scene x2_fl_ava_voice | any
+L: People say your voice is very calming.
+C: Do they?
+L: The emails say it. "Ava's voice is like a warm cup of tea."
+C: That's sweet.
+L: I agree with them.
+C: You've never said that.
+L: I'm saying it now.
+C: Okay.
+L: Okay.
+C~: Let's watch the rally, David.
+
+## scene x2_fl_seat_swap | any
+C: Why did you swap the chairs around?
+L: The sun was in your eyes.
+C: It was in my eyes. Now it's in yours.
+L: I don't mind.
+C: You're squinting.
+L: I'm squinting heroically.
+C~: You're a very silly man.
+L: But a heroic one.
+
+## scene x2_fl_text_goodnight | any
+L: Did you get my message last night?
+C: The one at midnight?
+L: Yes.
+C: "Good luck tomorrow. Sleep well. Don't forget your gloves."
+L: Did you forget your gloves?
+C: No.
+L: Then the message worked.
+C~: You could've just told me in the morning.
+L: In the morning I'm not brave enough.
+
+## scene x2_fl_ava_teasing_hair | any
+C: Your hair's doing that thing.
+L: What thing?
+C: The thing where one bit stands up at the back.
+L: Can you fix it?
+C: Hold still.
+L: Okay.
+C: There. Perfect.
+L: Thank you.
+C~: Now you look less like a startled bird.
+
+## scene x2_fl_rally_trip | any
+L: Next season, let's do a road trip between rallies.
+C: Just us?
+L: Just us. And a cool box full of snacks.
+C: Who's driving?
+L: You drive, I read the map.
+C: You'll get us lost.
+L: That's the plan. More time on the road.
+C~: That's either very romantic or very irritating.
+L: Why not both?
+
+## scene x2_fl_the_wink | any
+C: Did you just wink at me?
+L: No. I've got something in my eye.
+C: You winked.
+L: It was dust. From the stage.
+C: We're inside, David.
+L: Indoor dust. Very common.
+C~: Okay. Well, I'm winking back. Indoor dust.
+
+## scene x2_fl_mother_question | any
+L: My mum asked about you again.
+C: What did she ask?
+L: If you're eating properly.
+C~: She worries about me?
+L: She worries about everyone. But she asks about you most.
+C: Tell her I'm eating very well.
+L: She'll want proof. A photo of a sandwich.
+C: I'll send her one with a pickle. She'll love it.
+
+## scene x2_fl_who_is_watching | any
+C: Do you think my family watches us?
+L: Your dad does. He's in the comments every week.
+C: How do you know?
+L: He signs off "Lawnmower Dad."
+C~: Oh no.
+L: He said I'm very lively.
+C: That's a compliment from him.
+L: He also said, "Look after my daughter."
+C: He did not.
+L: He did. I said I'd do my best.
+
+## scene x2_fl_cold_booth_share | any
+L: You're shivering.
+C: I'm fine.
+L: Here, have my jacket.
+C: You're always giving me things.
+L: You're always cold.
+C: You're always warm.
+L: That's why it works.
+C~: Is that our whole relationship? Temperature management?
+L: It's a big part of it.
+
+## scene x2_fl_reading_minds | any
+C: I knew you were going to say that.
+L: Say what?
+C: Whatever you were about to say.
+L: How?
+C: You make a little face. Your eyebrows go up.
+L: You watch my eyebrows?
+C: Somebody has to.
+L&: Well, I watch your...
+C: Don't finish that sentence!
+L~: Notes! I was going to say notes!
+
+## scene x2_fl_favorite_moment | any
+L: What's your favorite moment of the week?
+C: Hmm. The first coffee of the morning, in the booth.
+L: Why that one?
+C: Everything is quiet. You're still half asleep and not shouting yet.
+L: So your favorite moment is me being quiet.
+C~: My favorite moment is you being sleepy. It's different.
+L: Is it?
+C: It's a little bit cute.
+
+## scene x2_fl_bet_dinner | any
+C: Bet you dinner the next one's fast.
+L: You're on.
+C: Loser pays.
+L: Or loser cooks.
+C: You can't cook.
+L: Then you'd better win.
+C~: So either way I end up eating good food.
+L: That's the beauty of this bet.
+
+## scene x2_fl_shared_headphones | any
+L: Listen to this song. One earbud each.
+C: In the booth?
+L: In the break. Just one song.
+C: Okay. What is it?
+L: It's the one from the hotel band last night.
+C: The one we danced to?
+L: You remember.
+C~: I remember you stepping on my foot twice.
+L: Three times. You were being polite.
+
+## scene x2_fl_rival_commentator | any
+C: A commentator from another channel asked me to work with them.
+L: What? Who?
+C: Doesn't matter.
+L: Are you going to?
+C: I said no.
+L: Why?
+C: Their booth is too cold. And nobody brings me coffee.
+L~: That's the only reason?
+C: That, and their lead commentator isn't loud enough.
+
+## scene x2_fl_star_sign | any
+L: What's your star sign, Ava?
+C: Virgo. Why?
+L: My horoscope says Virgos are good for me this month.
+C: You read horoscopes?
+L: Only when they say nice things.
+C: What does mine say?
+L: "Expect a loud man to bring you coffee."
+C~: That's not real.
+L: It's a very specific horoscope.
+
+## scene x2_fl_handwriting_love | any
+C: I read your note again. The one with the good luck.
+L: You kept it?
+C: It's in my notebook.
+L: Next to the soup note?
+C: Next to the soup note.
+L: Both terrible handwriting.
+C: Both lovely, though.
+L: Ava.
+C~: Okay, watch the rally.
+
+## scene x2_fl_slow_dance_song | any
+L: If you had to pick a song for a slow dance, what would it be?
+C: Something old. Something with strings.
+L: Same.
+C: Really? I thought you'd pick a power ballad.
+L: A power ballad is for the shower. A slow dance needs strings.
+C~: You've thought about this.
+L: I might have.
+C: Recently?
+L: Last night, a little.
+
+## scene x2_fl_rescue_story | any
+C: Remember when my car broke down in the forest last year?
+L: I drove forty minutes to get you.
+C: At eleven at night.
+L: In my pajamas.
+C~: With a flask of tea.
+L: You like tea.
+C: I've never been so happy to see pajamas.
+L: Best pajamas I own. The ones with the little cars.
+
+## scene x2_fl_glasses | any
+L: You're wearing glasses today.
+C: My contacts were bothering me.
+L: They suit you.
+C: You think so?
+L: You look like a very clever professor.
+C: I am a very clever professor.
+L: Of what?
+C~: Of tea and telling you off.
+L: I'd attend every lecture.
+
+## scene x2_fl_snow_walk | any
+C: It's snowing outside. Did you see?
+L: I saw. Want to go for a walk after?
+C: In the snow?
+L: In the snow. Hot chocolate after.
+C: That sounds lovely.
+L: I'll even carry the hot chocolate.
+C~: You'll spill it.
+L: I'll spill it with style.
+
+## scene x2_fl_name_spelling | any
+L: Somebody spelled your name wrong on the screen earlier.
+C: How?
+L: "Eva."
+C: That happens a lot.
+L: I called them and fixed it.
+C: You called the graphics team for me?
+L: Nobody spells your name wrong on my watch.
+C~: Your watch is very protective.
+L: My watch is on your side.
+
+## scene x2_fl_making_ava_laugh | any
+L: I've made it my mission to make you laugh every hour today.
+C: How's it going?
+L: Three out of five so far.
+C: Which ones didn't work?
+L: The tyre joke and the scarecrow.
+C: The scarecrow was mine!
+L: I laughed at that one, you didn't.
+C~: Okay, you get that one. Four out of five.
+L: I'll take four.

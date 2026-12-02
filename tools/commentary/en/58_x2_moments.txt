@@ -1,0 +1,343 @@
+# The 2x recast, 2 Dec 2026: chats for the run on screen (when 'slow', 'fast', 'crash', 'nearsplit', 'aftersplit').
+# No driver named: "they".
+
+## scene x2_sl_not_their_stage | slow
+C: It's not quite clicking for this one.
+L: Some days the road just doesn't agree with you.
+C: It's like a bad hair day, but for driving.
+L: I have those.
+C: Bad hair days?
+L~: Bad hair years, Ava.
+C: They'll come back stronger next time.
+L: Everybody does.
+
+## scene x2_sl_learning_run | slow
+L: The pace is a bit off, but this is how you learn a stage.
+C: You can't be fast until you know where the road goes.
+L: First run, learn it. Second run, attack it.
+C: Third run, own it.
+L: Fourth run?
+C~: Fourth run, write a book about it.
+
+## scene x2_sl_finish_is_win | slow
+C: Not the fastest, but a finish is a finish.
+L: A finish always counts.
+C: People forget that. The ones who finish learn the most.
+L: And they get to eat lunch in one piece.
+C~: The most important thing.
+L: Lunch in one piece. That's my motto.
+
+## scene x2_sl_tough_conditions | slow
+L: It looks hard out there today.
+C: Some stages are just harder for some drivers.
+L: Like a test you didn't revise for.
+C: Did you revise for tests?
+L: Never. I talked my way through.
+C~: You can't talk your way through a stage.
+L: I'd try.
+
+## scene x2_sl_steady_hands | slow
+C: Steady pace. Nothing silly.
+L: Very sensible.
+C: That's not a bad thing.
+L: Sensible is underrated.
+C: You've never been sensible in your life.
+L&: I'm very sensible!
+C: You ate ice in December!
+L~: Sensibly. I ate it slowly.
+
+## scene x2_sl_cheer_them_on | slow
+L: Come on, keep going!
+C: You're cheering for the slow ones now?
+L: I cheer for everyone!
+C: That's lovely.
+L: The slow ones need it more.
+C: That's actually really kind, David.
+L~: I have my moments.
+
+## scene x2_sl_bad_luck_maybe | slow
+C: Maybe they had a problem earlier on.
+L: A little off, a spin, who knows.
+C: We don't see everything.
+L: Something under the bonnet maybe.
+C: Or under the helmet.
+L~: Mind games.
+C: The hardest part of rally, sometimes.
+
+## scene x2_sl_backmarker_love | slow
+L: I love the drivers further down the board.
+C: Why?
+L: They drive for the love of it. Not for the trophy.
+C: That's sweet.
+L: I'd be one of them.
+C: You'd be dead last.
+L~: Dead last and loving every corner.
+
+## scene x2_sl_every_second | slow
+C: It's going to be a tough time on the board for this one.
+L: But a time's a time.
+C: And it'll show them where to find more next run.
+L: Where would you look first?
+C: The corners where the car slows down the most.
+L: That's where the time hides.
+C: Always in the slow bits.
+
+## scene x2_sl_time_to_enjoy | slow
+L: You know what? When the time isn't coming, just enjoy the road.
+C: That's a nice way to think about it.
+L: The trees, the sky.
+C: The ditch.
+L~: Not the ditch. Avoid the ditch.
+C: Enjoy everything but the ditch.
+
+## scene x2_sl_no_rush | slow
+C: No rush in this run.
+L: A gentle pace.
+C: A Sunday drive pace.
+L: I love a Sunday drive.
+C: You go slow on purpose on Sundays.
+L: To see the cows.
+C~: You're obsessed with farm animals.
+L: Farm animals are obsessed with me.
+
+## scene x2_sl_mistakes_happen | slow
+L: It's not going their way, is it?
+C: It happens to everyone.
+L: Even the best?
+C: Especially the best. They just hide it better.
+L: Like you hide your biscuits.
+C~: My biscuits are well hidden for a reason.
+
+## scene x2_fa_sector_purple | fast
+L: This is quick! This is really quick!
+C: Every split so far, right on it.
+L: Ava, I've got goosebumps.
+C: Calm down, it's only halfway.
+L: Halfway quick is still quick!
+C~: Don't jinx it!
+L: I won't say anything else. Not a word.
+C: That's a first.
+
+## scene x2_fa_dont_breathe | fast
+C: This is a very fast run.
+L: Nobody breathe.
+C: I'm not breathing.
+L: Me neither.
+C: You're breathing really loudly, David.
+L~: I'm breathing quietly loudly!
+C: That's not possible.
+
+## scene x2_fa_on_a_mission | fast
+L: They're on a mission!
+C: You can see it. Every corner, full commitment.
+L: This is what we've been waiting for!
+C: This is a proper run.
+L: If this holds...
+C: Don't finish that sentence.
+L~: I'll finish it at the finish.
+
+## scene x2_fa_hold_my_hand | fast
+C: I'm so nervous for them.
+L: Want to hold my hand?
+C: In the booth?
+L: Just for the last bit.
+C~: Fine. But only until the finish.
+L: Deal.
+C: Your hand's sweaty, David.
+L: That's excitement sweat!
+
+## scene x2_fa_dream_run | fast
+L: Is this a dream run?
+C: It's looking like one.
+L: Pinch me.
+C: I'm not pinching you.
+L: Just a little one.
+C~: Ow, David, you pinched yourself and said ow at me!
+L: I needed to be sure.
+
+## scene x2_fa_clock_alive | fast
+C: The clock and the car are neck and neck.
+L: The clock is losing!
+C: The clock never loses. It only runs.
+L: Today it's losing!
+C~: You can't beat a clock, David.
+L: Somebody out there is trying!
+
+## scene x2_fa_on_the_edge | fast
+L: This is right on the edge.
+C: Right on the edge, but in control.
+L: How can you tell?
+C: The hands. Small movements. No panic.
+L: I'd be panicking.
+C: You panic when the kettle whistles.
+L~: It's a loud kettle!
+
+## scene x2_fa_quiet_please | fast
+C: Let's be quiet and let this one run.
+L: Good idea.
+C: Shh.
+L: Shh.
+L!: Sorry, I can't do it! This is amazing!
+C~: You lasted two seconds.
+L: Two whole seconds of silence! A record!
+
+## scene x2_fa_sound_of_speed | fast
+L: Listen to that engine. It's angry.
+C: It's happy.
+L&: Angry!
+C: Happy!
+L: Happy-angry.
+C: Excited.
+L~: Excited! That's the word. We agree.
+C: Again.
+
+## scene x2_fa_smile_inside | fast
+C: I bet the co-driver's grinning in there.
+L: Grinning and reading.
+C: Reading with a grin.
+L: The best notes are read with a grin.
+C: "Left four, flat, this is brilliant."
+L~: That's not a note.
+C: It should be.
+
+## scene x2_cr_hope_ok | crash
+C: Oh, I hope they're okay.
+L: The car looks like it took a knock.
+C: First thing, are the people fine.
+L: Then the car.
+C: Then the time.
+L: In that order. Always.
+C: Always.
+
+## scene x2_cr_the_rebuild | crash
+L: The mechanics will be busy tonight.
+C: Mechanics are miracle workers.
+L: They can rebuild a car in an hour.
+C: I can't rebuild a sandwich in an hour.
+L~: You can't build your flat-pack either.
+C: That's your flat-pack, David.
+L: Oh yeah. The airy wardrobe.
+
+## scene x2_cr_shake_it_off | crash
+C: The hardest thing after a moment like that is the next corner.
+L: Getting the confidence back.
+C: Your hands are shaking, your heart's racing.
+L: And the co-driver's still reading notes.
+C: Calmly. Like nothing happened.
+L: Heroes.
+C~: The real heroes.
+
+## scene x2_cr_marshal_help | crash
+L: The marshals will be there in a flash if needed.
+C: They always are.
+L: Standing out there all day for moments like this.
+C: In the cold, in the rain.
+L: With their little flasks.
+C: Give them all a medal.
+L~: And a hot pie.
+C: A medal and a hot pie.
+
+## scene x2_cr_happens_to_all | crash
+C: That's rally. It happens to everyone.
+L: Even the greats.
+C: The greats have the biggest ones, actually.
+L: Because they push the hardest.
+C: Exactly. No risk, no reward.
+L: And no reward, no fun.
+C~: That's your philosophy?
+L: That's my whole philosophy.
+
+## scene x2_cr_the_damage | crash
+L: Can the car carry on?
+C: It looks like it. Some cosmetic damage.
+L: A new look for the car.
+C: A rally look.
+L: I like a car with a few dents.
+C: Because yours has twelve.
+L~: Eleven! One was already there!
+
+## scene x2_cr_quiet_moment | crash
+C: That would've been a scary moment in the car.
+L: Very.
+C: Everything goes quiet for a second.
+L: Then the co-driver says, "Are you okay?"
+C: And then, "Right, let's go."
+L: Rally people are tough.
+C: Toughest people I know.
+
+## scene x2_cr_learn_from_it | crash
+L: You learn more from the bad days.
+C: That's true in life too.
+L: I learned a lot from the tent.
+C~: The sheep tent?
+L: Never camp on a path. Big lesson.
+C: Never cut that corner. Same lesson.
+
+## scene x2_cr_keep_going | crash
+C: Moving again, that's the main thing.
+L: Back in the fight!
+C: Not much fight left on the clock, though.
+L: There's always fight!
+C: You're very optimistic for someone who lost a shoe once.
+L~: That was Jimmie!
+C: I know. I just wanted to say it.
+
+## scene x2_ns_split_coming | nearsplit
+L: Split coming up. Here we go.
+C: The moment of truth.
+L: I always hold my breath for these.
+C: I always check my notes.
+L: What do your notes say?
+C: They say "soup."
+L~: Still the soup!
+
+## scene x2_ns_guess_the_gap | nearsplit
+C: Quick, guess the gap at the next split.
+L: Up by two!
+C: Down by one.
+L: Ooh, a pessimist.
+C: A realist.
+L: We'll see in a second!
+
+## scene x2_ns_drum_roll | nearsplit
+L: Split is just ahead. Drum roll please.
+C: I'm not doing a drum roll.
+L: Just a little one on the desk.
+C~: Fine. Tap tap tap tap.
+L: Beautiful. A professional drum roll.
+
+## scene x2_ns_tenths | nearsplit
+C: Almost at the split. It'll be close, I think.
+L: Tenths?
+C: Tenths, either way.
+L: My heart can't take tenths.
+C: Your heart takes ten coffees a day.
+L~: That's exactly why it can't take tenths!
+
+## scene x2_as_what_a_split | aftersplit
+L: What did you make of that split?
+C: It tells us a lot about the first part of the stage.
+L: Good or bad?
+C: It's information, David. Information isn't good or bad.
+L: That's a very calm answer.
+C: That's a very calm split.
+L~: Splits can be calm?
+C: This one was.
+
+## scene x2_as_split_reaction | aftersplit
+C: Did you see the reaction in the crowd at that split?
+L: The fans checking their phones!
+C: Everyone's got the times now.
+L: In my day, we had a man with a chalkboard.
+C~: Your day? You're not that old.
+L: I've seen a chalkboard, Ava. I'm old enough.
+
+## scene x2_as_next_split | aftersplit
+L: That was the split. Now the next part of the stage.
+C: The next part is a different story.
+L: Faster?
+C: Trickier. More corners, less grip.
+L: How do you know all this?
+C: I read about it. On paper. Before you got here.
+L~: You're always here first.
+C: Because you always come at ten fifty-eight.

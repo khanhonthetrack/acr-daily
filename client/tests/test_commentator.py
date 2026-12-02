@@ -303,6 +303,18 @@ class Speaking(unittest.TestCase):
         self.assertEqual(self.b.step(self.t[0], 80), 'colour_fastest')
         self.assertEqual(self.b.caption(self.t[0])['label'], 'ANALYSIS')
 
+    def test_two_at_once_one_clip_both_in_the_caption(self):
+        # (the 2x recast, 2 Dec 2026: "both parties saying at the same time"; record.mix made the two lines one clip)
+        now = self.t[0]
+        line = {'id': 'mixtest', 'e': 'scene', 'v': 'lead', 'v2': 'colour', 't': 'Turbo!', 't2': 'Gravel!',
+                'f': 'mix-a-b.mp3', 'ms': 1200, 'sc': 'x2_test', 'n': 0}
+        self.b.push('scene', now, line=line)
+        self.assertEqual(self.b.step(now, 80), 'scene')
+        cap = self.b.caption(now)
+        self.assertEqual(cap['text'], 'Turbo! / Gravel!')
+        self.assertEqual(cap['label'], '%s & %s' % (self.b.bank.label('lead'), self.b.bank.label('colour')))
+        self.assertEqual(cm._said(line), 'Turbo! Gravel!')
+
     def test_welcome_then_the_stage_then_quiet_chat(self):
         view = {'tv': False, 'ch': {'track': 'Wales', 'surface': 'Gravel'}, 'car': None, 'studio': None}
         said = []

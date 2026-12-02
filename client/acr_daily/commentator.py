@@ -180,6 +180,13 @@ OPEN_ASKS = {
     "Give me the inside scoop, Ava.", "Ava, you've got that thinking face on. What is it?",
     "What should our viewers be looking for, Ava?", "Ava, anything we're missing?", "So Ava, what's on your mind?",
     "Your thoughts, Ava?", "Tell us something, Ava. You've got the notes.", "Ava, what's impressing you so far today?",
+    # (the 2x recast, 2 Dec 2026: 73_x2_show.txt)
+    "Ava, what's caught your attention so far?", "Ava, anything on your mind while we watch?",
+    "Tell me something interesting, Ava.", "Ava, what would you be thinking in that car?",
+    "Go on, Ava. What's your thought for the moment?", "Ava, share some wisdom.", "What do you reckon, Ava?",
+    "Ava, what's the thing to watch here?", "Ava, you've got the look. Out with it.", "Ava, what's the expert view?",
+    "Quiet moment, Ava. What are you thinking?", "Ava, anything to add?", "What's the story so far, Ava?",
+    "Ava, what's on your notepad?", "Ava, I'm all ears.",
 }
 OPEN_ASK_FOR = {'colour_chat', 'colour_fact', 'colour_funny'}
 # Ava asking David (colour_ask -> lead_answer): his answers are "no predictions" ones, but for four questions that
@@ -596,6 +603,11 @@ class History:
             os.replace(tmp, self.path)
         except OSError:
             pass
+
+
+def _said(x):
+    """A line's words, both lines of two said at once (record.mix: 't2')."""
+    return (x.get('t') or '') + (' ' + x['t2'] if x.get('t2') else '')
 
 
 def pick(lines, history, rnd=random):
@@ -1218,8 +1230,12 @@ class Booth:
         n = self.now_line
         if n is None or now > n['until'] + CAPTION_LINGER_S:
             return None
-        return {'text': n['line']['t'], 'voice': n['line'].get('v') or 'lead',
-                'label': self.bank.label(n['line'].get('v')) if self.bank is not None else 'COMMENTARY'}
+        x = n['line']
+        label = self.bank.label(x.get('v')) if self.bank is not None else 'COMMENTARY'
+        if x.get('t2'):                              # (two at once, one clip: record.mix) "DAVID & AVA", both lines
+            return {'text': '%s / %s' % (x['t'], x['t2']), 'voice': x.get('v') or 'lead',
+                    'label': '%s & %s' % (label, self.bank.label(x.get('v2')) if self.bank is not None else '')}
+        return {'text': x['t'], 'voice': x.get('v') or 'lead', 'label': label}
 
     def stop(self):
         if self.player is not None:
@@ -1928,8 +1944,8 @@ class Booth:
         fit = [s for s in self.bank.scenes.values() if s['when'] in ctx and s['lines'] and
                (not s.get('after') or self.heard_scene(s['after'])) and
                all(slots_of(x) <= known for x in s['lines']) and      # (a chat saying a time: only with it known)
-               not (self.replay and any(LIVE_WORD.search(x.get('t') or '') for x in s['lines'])) and
-               not (getattr(self, 'ranked_on', False) and any(DAILY_WORD.search(x.get('t') or '') for x in s['lines']))]
+               not (self.replay and any(LIVE_WORD.search(_said(x)) for x in s['lines'])) and
+               not (getattr(self, 'ranked_on', False) and any(DAILY_WORD.search(_said(x)) for x in s['lines']))]
         if not fit:
             return False
         own = [s for s in fit if s['when'] != 'any']     # (one made for this moment, more often than not)

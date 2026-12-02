@@ -1,0 +1,710 @@
+# The 2x recast, 2 Dec 2026: more of the show's own lines (welcome, studio pages, replays, polls, screams, numbers,
+# the weather and the road), so a long stream hears each less often. No driver named.
+
+## welcome | lead | high
+Welcome to ACR Daily! Grab a seat, it's going to be a good one!
+Hello, everyone, and welcome to ACR Daily! The clock is ready, and so are we!
+Welcome, welcome! It's ACR Daily, and the stage is waiting!
+Good to see you! This is ACR Daily, and we've got rally for you!
+Hello and welcome! ACR Daily is on, and the times are coming in!
+Welcome to ACR Daily! Settle in, the cars are on their way!
+Hello, everybody! You're watching ACR Daily, and we're ready to go!
+Welcome along to ACR Daily! Plenty of action ahead!
+Hi, everyone! ACR Daily is here, and the stage is set!
+Welcome to the show! This is ACR Daily!
+Hello and welcome to ACR Daily, where every tenth counts!
+Welcome to ACR Daily! Pull up a chair and enjoy the rally!
+Great to have you with us on ACR Daily!
+Welcome! It's time for ACR Daily!
+Hello, rally fans! Welcome to ACR Daily!
+Welcome to ACR Daily! Let's see who can master this stage!
+Hello, and welcome! ACR Daily, live from the booth!
+Welcome back to ACR Daily! There's a lot to get through!
+Hello, everyone! ACR Daily, and what a day it's going to be!
+Welcome to ACR Daily! Get the snacks ready!
+
+## welcome_named | lead | high
+Welcome to ACR Daily! I'm David, and next to me, as always, is the brilliant Ava!
+Hello and welcome! I'm David, and Ava's here with her notes and her tea!
+Welcome to ACR Daily! David here, with Ava by my side!
+Hi, everyone! I'm David, Ava's with me, and the stage is ready!
+Welcome along! I'm David, and alongside me, the voice of reason, Ava!
+Hello! I'm David, this is Ava, and this is ACR Daily!
+Welcome to the show! I'm David, and the lovely Ava is with me in the booth!
+Hello, rally fans! David and Ava here, and we're ready!
+Welcome to ACR Daily! I'm David, Ava's here too, and the clock is running!
+Hi, all! I'm David, and Ava is sitting next to me pretending she doesn't know me!
+Welcome! It's David and Ava, and it's ACR Daily!
+Hello and welcome! David here, with Ava, who's already stolen my biscuits!
+Welcome to ACR Daily! I'm David, and Ava's here to keep me in line!
+Good to have you with us! I'm David, and with me is Ava!
+Hello, everyone! I'm David, Ava's in the next chair, and we're on!
+
+## welcome_tv | lead | high
+Welcome to ACR Daily TV! We'll take you wherever the action is!
+Hello and welcome to ACR Daily TV! Rally, all day long!
+This is ACR Daily TV! Stay with us, we've got cars on the stages!
+Welcome to ACR Daily TV, where the rally never stops!
+Hello, everyone! ACR Daily TV is on, and so are the cars!
+Welcome to ACR Daily TV! Car after car, stage after stage!
+Hi, everyone! You're watching ACR Daily TV!
+Welcome to ACR Daily TV! We'll jump to wherever it's happening!
+This is ACR Daily TV! Get comfortable, we're here a while!
+Welcome along to ACR Daily TV!
+
+## welcome_tv_named | lead | high
+Welcome to ACR Daily TV! I'm David, Ava's with me, and we'll follow every car we can!
+Hello and welcome to ACR Daily TV! David and Ava here, all day long!
+This is ACR Daily TV! I'm David, and Ava's here with me in the booth!
+Welcome to ACR Daily TV! I'm David, next to me is Ava, and the stages are busy!
+Hi, everyone! I'm David, with Ava, and this is ACR Daily TV!
+Welcome to ACR Daily TV! David and Ava, here to keep you company!
+Hello, and welcome to ACR Daily TV! I'm David, Ava's here, and we've got cars to watch!
+Welcome along to ACR Daily TV! I'm David, and Ava's ready with her notes!
+This is ACR Daily TV, with David and Ava! Let's go!
+Hello! I'm David, this is Ava, and you're watching ACR Daily TV!
+
+## intro_reply | colour | normal
+Thanks, David. I've got my tea, so I'm ready.
+Hello, everyone. It's going to be a busy one.
+Thanks, David. Lovely to be here again.
+Hi, everybody. Let's enjoy some good driving.
+Thank you, David. I've been studying this stage all morning.
+Hello! I can't wait to see the times.
+Thanks, David. And thank you all for watching.
+Hi, everyone. Get comfortable.
+Thanks, David. My notes are ready, my biscuits are ready.
+Hello, all. I've got a good feeling about today.
+Thanks, David. It's a great stage for it.
+Hi! Lovely to be back in the booth.
+Thank you, David. I've got lots to talk about.
+Hello, everybody. Let's have some fun.
+Thanks, David. You're very loud already.
+Hi, everyone. David's had coffee, so hold on tight.
+Thank you. It's always a pleasure.
+Hello! The booth is warm, the tea is hot. Perfect.
+Thanks, David. Let's see who's brave today.
+Hi, all. It's going to be a good one.
+
+## intro_followup | colour | normal
+I've been looking at the stage. It's got a bit of everything.
+There are some tricky sections today. I'll point them out.
+I think we'll see some close times today.
+It's a stage that rewards patience, I think.
+I'm expecting a few surprises today.
+The road looks challenging. Should be fun to watch.
+There are some fast bits and some very slow bits. A good mix.
+I think the drivers who stay calm will do best.
+It's a stage with a lot of character.
+I've got a few favorites in mind, but I'm keeping quiet.
+I think the leader's time will be hard to beat today.
+There's a section in the middle I'm really looking forward to.
+It's going to be a test of nerve, this one.
+The conditions look interesting. That always helps.
+I think we're in for a good day.
+
+## ask_chat | lead | normal
+Ava, what's caught your attention so far?
+Ava, anything on your mind while we watch?
+Tell me something interesting, Ava.
+Ava, what would you be thinking in that car?
+Go on, Ava. What's your thought for the moment?
+Ava, share some wisdom.
+What do you reckon, Ava?
+Ava, what's the thing to watch here?
+Ava, you've got the look. Out with it.
+Ava, what's the expert view?
+Quiet moment, Ava. What are you thinking?
+Ava, anything to add?
+Ava, what's on your notepad?
+Ava, I'm all ears.
+
+## ask_moment | lead | high
+What was that, Ava?
+What went on there, Ava?
+Ava, what do you make of that?
+Ava, how did that happen?
+What's happened there, Ava?
+Ava, any idea what that was?
+Ava, explain that one!
+
+## ask_finish | lead | high
+Ava, how was that?
+What did you think, Ava?
+How do you rate that, Ava?
+Ava, give us your verdict!
+What's your take on that, Ava?
+Ava, happy with that run?
+
+## ask_studio | lead | normal
+Ava, how's the board looking?
+What do the times tell you, Ava?
+Ava, who's impressing you?
+Talk me through the leaderboard, Ava.
+Ava, what are the numbers saying?
+Ava, give us the picture so far.
+
+## studio_top | lead | normal
+A quick look at the top of the order.
+Here's the classification at the moment.
+Who's leading? Let's have a look.
+Let's look at the standings.
+Let's see where everyone is.
+Here's the order so far.
+Time to check the board.
+Here's who's on top right now.
+A look at the times so far.
+Let's see the top of the table.
+Here are the standings at the moment.
+Let's look at who's leading the way.
+Here's the current order.
+The board right now.
+Here's the latest classification.
+Let's review the times.
+A look at the leaders.
+
+## studio_lines | lead | normal
+Let's see where the fast drivers find their time.
+Here's a stretch where the gaps open up.
+Let's look at the key section of the stage.
+This is the section that's separating the field.
+Here's where the time is won and lost today.
+Let's study the tricky bit.
+Here's the section everyone's talking about.
+This part of the stage is telling us a lot.
+Let's see who's quickest through the key stretch.
+Here's where the top drivers make the difference.
+A look at the most important section.
+This is where the stage gets decided.
+
+## studio_sectors | lead | normal
+Let's compare the sector times.
+Here's who's quickest in each part of the stage.
+Sector by sector, let's take a look.
+Here are the best sector times.
+Let's break the stage down into sectors.
+Who's fastest where? Here it is.
+Let's see the sector leaders.
+Here's how the sectors are shaping up.
+The quickest sectors of the day.
+A look at the split times, sector by sector.
+Let's see where the speed is.
+The sector times tell an interesting story.
+
+## studio_stage | lead | normal
+Here's today's stage.
+Let's have a look at where they're driving today.
+This is the stage. Plenty of challenges.
+Here's the road they're all tackling.
+Let's take a look at the route.
+Here's the map of today's stage.
+This is the stage everybody's trying to master.
+Let's have a look at the layout.
+Here's where the action is today.
+The stage, in all its glory.
+Here's the challenge for today.
+This is the road. Let's look closer.
+
+## tv_move | lead | normal
+It's quiet here, so let's go and see what's happening elsewhere.
+No cars on this stage just now. Let's head over to the other one.
+Let's swap stages and find some action.
+Over to the other stage, where there's more going on.
+Nothing happening here, so let's move.
+Time to change stages. Let's go.
+The other stage is busier. Let's join them.
+Let's go and find some cars on the other stage.
+We'll head over to the other stage for a while.
+Quiet here, so let's head over to the other side.
+Let's move to the other stage now.
+Off to the other stage we go.
+Let's see what's going on at the other stage.
+We'll switch stages and find some action.
+More going on elsewhere. Let's go.
+
+## replay_intro | lead | high
+Here's another look!
+Let's watch that one more time!
+Replay time! Here it is!
+Let's have a closer look!
+One more time, from the top!
+Here it is again!
+Let's take another look at that!
+Run that back!
+Let's see it from another angle!
+Replay! Watch closely!
+
+## replay_crash | colour | normal
+Watch how the car gets a little loose here. That's the start of it.
+There. They turn in, and the rear just keeps going.
+See how quickly it happens. Half a second, and it's gone.
+The line is a little wide, and the road runs out.
+Look at the front wheels. They've lost all grip.
+A tiny bit too much speed, and it's over.
+They try to catch it, but there's nowhere to go.
+Watch the weight shift. That's where it goes wrong.
+They clip the inside, and it unsettles everything.
+That's a classic case of the road biting back.
+See how they lift? That's what made the rear step out.
+It looks so small at full speed. Slowed down, you see everything.
+The braking point was just a fraction late.
+There's nothing they could do from that point.
+A little mistake, a big result.
+
+## replay_moment | colour | high
+Look at the angle on that!
+Watch the steering wheel! Full lock!
+That's a huge save!
+See how close that is to the edge!
+Look at the car twitch!
+Watch the correction! That's instinct!
+That's so close to going wrong!
+Look how quickly they catch it!
+Watch the rear step out!
+That's sheer reflex!
+Look at that slide!
+That's very, very close!
+
+## replay_purple | colour | normal
+Watch the exit. That's where the time comes from.
+Look at the line. Perfect.
+That's a lovely, smooth corner. Nothing wasted.
+They carry so much speed through here.
+See how early they get on the throttle?
+That's the fastest way through, right there.
+Look how straight they keep the car.
+This is a corner they've clearly practiced.
+Watch the commitment into the corner.
+That's why they're quickest through here.
+A beautiful bit of driving, slowed down.
+Every detail is right in that corner.
+
+## replay_jump | colour | high
+Look at that flight!
+Perfectly level! Beautiful!
+Watch the suspension soak that up!
+Huge air, and a perfect landing!
+That's a lovely jump!
+Look at the car in the air!
+That's flying!
+Wow, look at the height!
+Nose up, nose down, perfect!
+That's textbook!
+
+## replay_out | lead | normal
+And back to the stage!
+Let's get back to it!
+Back to the cars!
+And we're back on the stage!
+Back to the rally!
+Let's return to the stage!
+And back to the action out there!
+Back on the road!
+Now, back to the stage!
+
+## ghost_intro | lead | normal
+It's quiet, so let's look back at a run from earlier today!
+While we wait, here's a run worth watching again!
+Here's one of the best runs from today!
+Let's use this quiet moment to watch an earlier run!
+No cars running, so here's a look back!
+Let's relive one of today's runs!
+While the stage is quiet, here's a great run to study!
+Here's a run from earlier. Watch closely!
+Let's go back in time to an earlier run!
+A quiet moment, so here's a highlight from today!
+
+## ghost_talk | colour | normal
+Watch how they place the car into this corner.
+This is a lovely run to learn from.
+Look at the braking points. Very consistent.
+See how smooth the inputs are.
+This driver really knows the road.
+Watch the line through this section. It's very clever.
+That's a great example of carrying momentum.
+They barely use the brakes here.
+Look how early they turn in.
+This is a run full of good decisions.
+They're making the most of every bit of grip.
+Watch the speed through the fast section.
+This is a very tidy run.
+It's a masterclass in patience.
+Look at the exit from this corner.
+Every corner set up for the next one.
+They take a lot of speed over this crest.
+There's no wasted movement in this run.
+This is what a clean run looks like.
+They know exactly where the grip is.
+
+## poll_intro | lead | normal
+Let's see what the drivers said after their runs!
+Here's what the drivers told us!
+We asked the drivers a question. Here are the answers!
+Let's hear from the drivers!
+The drivers have spoken! Here's what they said!
+Here's the latest from our driver poll!
+Let's see the drivers' answers!
+What did the drivers think? Let's find out!
+Here are the results from the drivers!
+
+## poll_talk | colour | normal
+That's interesting.
+I'm not surprised by that.
+That's quite a split.
+I thought that might be the answer.
+That tells you something about the stage.
+Ha, that's honest.
+I'd have said the same.
+I love the honesty there.
+That's a surprise, actually.
+It shows how hard the stage is.
+That's very revealing.
+Most of them agree. That's telling.
+That makes sense to me.
+I expected more on the other answer.
+Fascinating.
+
+## scream_bad | lead | scream
+OH NO! OH NO!
+OH! THAT'S BAD!
+WHOA, WHOA, NO!
+OH, THAT'S A BIG ONE!
+OH MY GOODNESS!
+OH! THAT'S GONE WRONG!
+
+## scream_bad | colour | scream
+OH, DAVID!
+NO! OH NO!
+WHOA! NO!
+
+## scream_good | lead | scream
+YES! WHAT A RUN!
+GET IN THERE!
+UNBELIEVABLE! YES!
+OH YES! FASTEST!
+WHAT A DRIVE! YES!
+THAT'S IT! YES!
+OH, BRILLIANT!
+
+## scream_good | colour | scream
+OH, THAT'S AMAZING!
+WOW! YES!
+BRILLIANT!
+
+## scream_air | lead | scream
+LOOK AT THAT!
+WOW, WHAT A JUMP!
+SO HIGH!
+OFF THE GROUND!
+
+## scream_air | colour | scream
+WOW!
+SO MUCH AIR!
+WHOA, THAT'S HIGH!
+
+## split_fastest_big | lead | peak
+Massively quick at the split!
+Miles ahead at the split!
+That's a huge margin at the split!
+Way up on the leader!
+Fastest by a mile at the split!
+Look at that! Seconds up at the split!
+A massive split time!
+That's a monster split!
+They're demolishing the time at the split!
+Huge gain! Way ahead!
+That's a massive lead at the split!
+Incredible split! Way faster!
+They've crushed the split!
+Enormous margin at the split!
+Fastest, and it's not close!
+A storming split time!
+That split is something else!
+
+## split_down_huge | lead | calm
+A huge gap at the split. Something's not right.
+That's a long way back. They must have had a problem.
+Way down at the split. A tough day.
+A very big deficit at the split.
+That's a lot of time lost already.
+A massive gap. They're struggling.
+Miles off the pace at the split.
+That's an enormous deficit.
+They're a very long way down.
+Something's gone wrong. Huge gap at the split.
+
+## finish_time | lead | high
+They finish in {TIME}!
+They cross the line in {TIME}!
+{TIME}! Across the line!
+The clock stops at {TIME}!
+And that's {TIME}!
+{TIME}! Done!
+A finish in {TIME}!
+
+## finish_first | lead | high
+First car home, and that's the time to beat!
+The first time on the board!
+That's the opening benchmark!
+They've set the first time!
+The board has its first time!
+First one home! Now the others have a target!
+The time to beat is set!
+First time on the board, and it's a decent one!
+That's the first marker!
+
+## retired | lead | calm
+That looks like the end of their run.
+I think they're out.
+We've lost them from the stage.
+That might be retirement for them.
+I'm afraid that's the end of the road for this one.
+They've disappeared from the timing.
+That run looks to be over.
+Sadly, that's a retirement.
+I think we've seen the last of that car today.
+That's the end of their stage.
+
+## pace_p1 | colour | high
+That's fastest pace!
+On this pace, they'd be first!
+That's the top of the board, at the moment!
+Winning pace!
+They're on for the top spot!
+That's first place pace!
+They're quicker than everyone!
+That's leading pace!
+
+## pace_podium | colour | normal
+They're on for the top three.
+Top three, if they keep it up.
+On for a top three place.
+Podium pace, right now.
+That would be top three.
+
+## pace_top5 | colour | normal
+They're on for the top five.
+A top five run, so far.
+Top five, if it continues.
+That's inside the top five.
+On course for a top five finish.
+Top five, as it stands.
+That's a top five pace.
+
+## pace_top10 | colour | normal
+They're on for the top ten.
+Top ten, if they keep it up.
+That's inside the top ten.
+Top ten, as it stands.
+
+## pace_back | colour | calm
+Outside the top ten, at this pace.
+Not quite top ten pace.
+They're off the leading pace.
+That's further down the order.
+A way off the top ten.
+That's outside the top ten right now.
+Not on the pace of the leaders.
+That's down the order, I'm afraid.
+
+## colour_finish_time | colour | normal
+{TIME}. A good, honest run.
+{TIME}. That's a respectable time, David.
+{TIME}. Solid.
+{TIME}. That's a time to build on.
+{TIME}. A clean run, and a fair reward.
+{TIME}. That's a good effort.
+{TIME}. I think they'll take that.
+
+## split_time_down | lead | normal
+{GAP} behind at the split.
+They're {GAP} down here.
+{GAP} slower at this split.
+A gap of {GAP} to the best.
+{GAP} off the leader at the split.
+{GAP} down on the top time.
+They're {GAP} back.
+{GAP} slower than the best here.
+That's {GAP} behind.
+
+## split_time_up | lead | high
+{GAP} ahead at the split!
+They're {GAP} up!
+{GAP} faster than anyone here!
+A lead of {GAP} at the split!
+They've gained {GAP}!
+{GAP} up on the best time!
+They're {GAP} quicker!
+{GAP} in hand at the split!
+{GAP} ahead! Brilliant!
+
+## colour_split_down | colour | normal
+{GAP} down, David. Still plenty of stage left.
+{GAP} behind. They'll need to find more.
+{GAP} back. It's not over yet.
+{GAP} down. That's quite a lot.
+{GAP} behind. A little cautious so far.
+{GAP} down. They'll be pushing now.
+{GAP}. Not bad, but not quite there.
+{GAP} back. Still in the fight.
+{GAP} behind. They can still recover.
+{GAP} down. That's a hard gap to close.
+
+## colour_split_up | colour | high
+{GAP} up, David! That's very quick!
+{GAP} ahead! Incredible!
+{GAP} up! They're flying!
+{GAP} ahead! That's a statement!
+{GAP} up! Wonderful driving!
+{GAP} in front! Amazing pace!
+{GAP} up! This could be special!
+{GAP} ahead! Keep going!
+{GAP} up! Brilliant!
+{GAP} faster! Superb!
+
+## leader_time | lead | normal
+The time to beat is {TIME}.
+{TIME} is the leading time today.
+Everyone's chasing {TIME}.
+The benchmark is {TIME}.
+{TIME} at the top of the board.
+The best time so far: {TIME}.
+{TIME}. That's the target.
+The leader has {TIME}.
+{TIME} is the one to beat.
+The fastest time today is {TIME}.
+
+## colour_leader_time | colour | normal
+{TIME} at the top. That's a very good time, David.
+The leader has {TIME}. It'll take something special.
+{TIME}. Not unbeatable, but close.
+{TIME} is the target. It's a strong one.
+The best is {TIME}. I think it can fall.
+{TIME}. That's a very clean run.
+{TIME} at the top. A lovely piece of driving.
+{TIME}. That's going to be tough to beat.
+
+## clock_now | lead | normal
+It's {CLOCK}, and we're still having fun!
+{CLOCK} now, and plenty more rally to come!
+The clock says {CLOCK}. Time flies!
+It's {CLOCK} in the booth. Still going strong!
+{CLOCK}, and the cars keep coming!
+It's {CLOCK}. Coffee number six, I think.
+{CLOCK} already! Where's the day gone?
+It's {CLOCK}, and we're not stopping!
+{CLOCK}, everybody. Stay with us!
+It's {CLOCK}. Plenty of time left.
+
+## colour_clock_now | colour | normal
+It's {CLOCK}, David. Time for another tea.
+{CLOCK}. We've been at this a while.
+It's {CLOCK}. I hope you've all eaten.
+It's {CLOCK}. Stretch your legs, everyone.
+{CLOCK}. Still lots to see.
+It's {CLOCK}, and I'm still awake. Just.
+{CLOCK}. Not bad for a day's rally.
+
+## cut_in | lead | high
+Sorry, Ava, look at this!
+Ava, wait!
+Quick, Ava, look!
+Sorry, Ava! Something's happening!
+Wait, wait, look at this!
+Hold it, Ava!
+Pause that, Ava!
+
+## signoff | lead | normal
+That's all from us. Thanks for watching, everybody!
+We'll leave it there. I'm David, this is Ava, see you next time!
+That's it from the booth. Drive safe, everyone!
+Thanks for joining us. See you on the next stage!
+That's all for now. Take care, everyone!
+We're off. Thanks for your company!
+That's a wrap from us. See you soon!
+Goodbye from David and Ava! Thanks for watching!
+That's it! See you next time, rally fans!
+Thanks, everybody. We'll see you on the stages!
+
+## signoff_reply | colour | normal
+Take care, all!
+Bye! Thanks for your company.
+Goodbye, everyone!
+Bye bye! Have a lovely evening.
+
+## cam_onboard | lead | normal
+Let's ride along on board.
+Here's the view from inside.
+Onboard now. Look at the road coming at them!
+The onboard view. Hold on tight!
+Inside the car now.
+Let's see it from the driver's seat.
+Onboard. Look at the speed!
+Here's the view from the cockpit.
+Let's go inside.
+
+## wx_rain | colour | normal
+The rain makes everything harder. Every corner is a guess.
+Wet roads, low grip. Careful does it.
+In the rain, smooth is fast.
+The puddles can grab a wheel and pull the car off line.
+Rain changes the stage completely.
+The road's slippery today. It'll be a test.
+Wet conditions reward the patient driver.
+It's raining, so visibility's an issue too.
+
+## wx_fog | colour | normal
+Fog today. You can't see very far ahead.
+In fog, the notes are everything.
+Thick fog out there. Very hard to judge speed.
+The fog makes everything feel faster.
+Fog on the stage. The headlights won't help much.
+Visibility is low. This is about trust.
+
+## wx_clear | colour | normal
+Clear skies today. Lovely conditions.
+Good weather for it. The road should be quick.
+Sunshine on the stage. Perfect.
+Clear conditions. No excuses today.
+A beautiful day for rally.
+The weather's perfect. Now it's all about the driver.
+
+## wx_cloud | colour | normal
+A bit of cloud today. Good, steady conditions.
+Grey skies, but dry. Decent conditions.
+Cloudy, but the road should be fine.
+Overcast today. Nice even light for the drivers.
+Clouds overhead, but no rain yet.
+It's a grey one, but the grip should be good.
+
+## wx_snow | colour | normal
+Snow on the stage. Very slippery.
+Snow today. The studs will be working hard.
+On snow, you have to be gentle and brave at the same time.
+The snow banks can catch you, or save you.
+White everywhere. Hard to see the edge of the road.
+Snow makes the stage beautiful and treacherous.
+
+## surf_gravel | colour | normal
+Gravel today. Loose and slippery.
+On gravel, the car is always moving around.
+Gravel stages reward a soft touch.
+The gravel will get cleaner as more cars go through.
+Gravel means sliding. Lots of it.
+Loose surface today. Very tricky.
+
+## surf_tarmac | colour | normal
+Tarmac today. Lots of grip, lots of speed.
+On tarmac, precision is everything.
+Tarmac stages are fast and very unforgiving.
+The grip is high on tarmac, so the speeds are too.
+A smooth tarmac road. Very fast.
+On tarmac, a small mistake costs a lot.
+
+## surf_snow | colour | normal
+Snow and ice today. The trickiest surface there is.
+On snow, the tyres are fighting for every bit of grip.
+Studded tyres on snow. A very special kind of driving.
+Snow banks line the road. Use them carefully.
+Ice under the snow can catch anyone out.
+On this surface, you need a gentle right foot.

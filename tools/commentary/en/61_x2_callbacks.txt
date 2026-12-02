@@ -1,0 +1,309 @@
+# The 2x recast, 2 Dec 2026: running jokes. "after <scene>": said only once that chat was heard, and not within ten
+# minutes of it (commentator.CALLBACK_AFTER_S), so a joke from hours ago comes back on a long stream.
+
+## scene x2_cb_soup_again | any | after x2_arg_handwriting_score
+L: Ava, I've been thinking about your soup note.
+C: Not this again.
+L: What if it's a real note? What if there's soup on a stage somewhere?
+C: There's no soup on any stage.
+L: A soup van, maybe. Next to the burger van.
+C~: Jimmie would find it.
+L: Jimmie would review it.
+
+## scene x2_cb_pen_used | any | after x2_fl_birthday_remember
+C: I've been using the pen you gave me.
+L: And?
+C: My handwriting is exactly the same.
+L: Oh no.
+C: But it's a very smooth pen. It's a joy to write badly with.
+L~: That's the best review a pen has ever had.
+
+## scene x2_cb_geese_sighting | any | after x2_st_geese
+C: David, I saw a goose on the way in this morning.
+L: Where?
+C: By the car park. Big one.
+L: Did it see you?
+C: It hissed at me.
+L: I told you! Teeth on their tongues!
+C~: I think it was looking for you.
+L: It's found my scent. I'm not leaving the booth tonight.
+
+## scene x2_cb_sprint_news | any | after x2_st_tortoise_sprint
+L: News from home. Sprint escaped.
+C: The tortoise?
+L: Under the fence. Into next door's garden.
+C: How long did it take?
+L: About four days.
+C~: A very slow escape.
+L: My dad says he's never been prouder.
+
+## scene x2_cb_wardrobe_update | any | after x2_st_flat_pack
+C: How's the wardrobe?
+L: The airy wardrobe? I found where the spare door goes.
+C: Where?
+L: It's the back. The wardrobe had no back.
+C~: You built a wardrobe without a back?
+L: For three weeks. My clothes kept falling behind it.
+C: That explains your shirt.
+
+## scene x2_cb_kevin_update | any | after x2_st_swimming
+L: I saw Kevin at the pool last week.
+C: Your swimming teacher?
+L: He made me swim two lengths.
+C: And?
+L: I did it! With one stop in the middle.
+C: Where do you stop in the middle of a pool?
+L~: I held onto a lady's float. She was very kind.
+
+## scene x2_cb_banana_rematch | any | after x2_st_banana_run
+C: I've signed up for another half marathon.
+L: As a banana?
+C: As a banana. I'm going to beat the gorilla.
+L: The dentist?
+C: The dentist. I've been training.
+L~: I'll come and cheer. I'll dress as a monkey.
+C: Please don't.
+L: A supportive monkey.
+
+## scene x2_cb_seagull_revenge | any | after x2_st_seagull
+L: I had my revenge on a seagull.
+C: How?
+L: Beach, last summer. I had chips. One came close.
+C: And?
+L: I stared it down. It left.
+C~: You stared down a seagull.
+L: For a whole minute. Then it came back with three friends and took the chips.
+
+## scene x2_cb_wellie_famous | any | after x2_j_lost_shoe
+C: Jimmie's pink wellie has more followers now.
+L: How many?
+C: Two thousand.
+L: The boot is more famous than us!
+C: It's posting photos from every stage.
+L~: Who's running the account?
+C: Nobody knows. That's the mystery.
+
+## scene x2_cb_van_two | any | after x2_j_burger_review
+L: Jimmie's sent us a message.
+C: What does it say?
+L: "Van two has added a new burger. Called it the Jimmie."
+C~: They named a burger after him?
+L: Onions and a doughnut on top.
+C: That sounds dreadful.
+L: He says it's a ten out of ten.
+
+## scene x2_cb_tray_mother | any | after x2_st_tray_drop
+C: Did you ever see the mother of the bride again? The wedding cake one?
+L: Last month. At a supermarket.
+C: No!
+L: In the cake aisle.
+C~: Of course.
+L: She looked at me. I looked at her. I put the cake down very carefully and walked away.
+
+## scene x2_cb_lucky_coin_check | any | after x2_st_lucky_coin
+L: Ava, have you seen my lucky coin?
+C: You've lost it?
+L: It was in my pocket this morning.
+C: Check the other pocket.
+L: ...Found it.
+C~: Grandad's coin is safe.
+L: Grandad would have haunted me.
+
+## scene x2_cb_drummer_band | any | after x2_st_drummer_upstairs
+C: My upstairs neighbor's started a band.
+L: The drummer?
+C: There's a guitarist now. And a man who plays the trumpet.
+L: At eight a.m.?
+C: Nine a.m. They compromised.
+L~: Are they any good?
+C: They're getting better. I left a note about the trumpet.
+
+## scene x2_cb_tomato_plan | any | after x2_st_tomatoes
+L: I've got a plan for next year's tomatoes.
+C: More plants?
+L: Fewer plants. More love.
+C: How do you give tomatoes love?
+L: I'm going to talk to them.
+C~: You'll shout at them.
+L: Encouraging shouting! Like at a rally!
+
+## scene x2_cb_tattoo_again | any | after x2_st_tattoo
+L: I've thought about your tattoo.
+C: I didn't get it.
+L: I know. But if you did, I think the tiny steering wheel is a great idea.
+C: Really?
+L: I'd get a matching one. A tiny microphone.
+C~: Matching tattoos, David?
+L: Professional ones. Very small.
+
+## scene x2_cb_hat_chin_strap | any | after x2_arg_wipers
+C: You wore your rain hat this morning.
+L: It was raining!
+C: With the chin strap done up.
+L: The wind was strong!
+C: A child pointed at you.
+L~: Pointed admiringly.
+C: He asked his mum if you were a fisherman.
+
+## scene x2_cb_thermostat_war | any | after x2_arg_thermostat
+L: Somebody put a lock on the thermostat.
+C: Did they?
+L: A little plastic box. With a key.
+C: Interesting.
+L: You have the key, don't you?
+C~: I have no idea what you're talking about.
+L: It's on your keyring, Ava. I can see it.
+
+## scene x2_cb_crisps_debt | any | after x2_arg_snack_split
+C: I bought you those crisps I owed you.
+L: Salt and vinegar?
+C: Salt and vinegar.
+L: You remembered!
+C: I had to smell them all the way here.
+L~: Thank you, Ava. Want one?
+C: No thank you. Keep them on your side.
+
+## scene x2_cb_dinner_happened | any | after x2_fl_dinner_reservation
+L: So, about dinner.
+C: The table for two by the river?
+L: Still booked.
+C: You've kept it booked?
+L: Every night this week. Just in case.
+C~: David, that's ridiculous.
+L: The waiter knows me now. He saves us the corner table.
+C: Fine. Tonight. But you're not ordering for me.
+
+## scene x2_cb_scarf_again | any | after x2_fl_matching_scarves
+C: We're matching again.
+L: The scarves?
+C: The gloves this time.
+L: I didn't plan it!
+C: Same color, same brand.
+L~: We just have great taste.
+C: People are definitely talking now.
+
+## scene x2_cb_octopus | any | after x2_arg_restaurant_order
+L: Guess what I had for lunch.
+C: Please don't say octopus.
+L: Octopus!
+C: David.
+L: It was very good. It didn't look at me once.
+C~: It was too embarrassed.
+
+## scene x2_cb_doris_found | any | after x2_st_library_fine
+L: I found the library book!
+C: In Doris?
+L: Under the spare wheel. Twenty-eight years later.
+C: Are you taking it back?
+L: I'm too scared. I'm going to post it with a note.
+C~: What will the note say?
+L: "Sorry. I didn't fix the car."
+
+## scene x2_cb_igloo_two | any | after x2_wx_snow_build
+C: I've been watching igloo videos.
+L: Why?
+C: I want to build a better one. One that survives dinner.
+L: I'll help.
+C: You'll make the door too small.
+L~: Then we'll crawl in. Cozy.
+
+## scene x2_cb_shower_song_name | any | after x2_arg_shower_song
+C: I found out what your shower song is called.
+L: How?
+C: I hummed it to my phone.
+L: And?
+C: It's a song about a lighthouse keeper who falls in love with a whale.
+L~: It's a beautiful song!
+C: It's eleven minutes long, David!
+
+## scene x2_cb_cows_balloon | any | after x2_st_hot_air_balloon
+L: The hot air balloon company sent me a voucher.
+C: To go again?
+L: Half price. "For our cow-landing customers."
+C~: They have a category for that?
+L: Apparently I'm not the only one.
+C: Are you going?
+L: Only if you come. You can pick the field.
+
+## scene x2_cb_magic_better | any | after x2_st_magic_trick
+L: I've improved my magic trick.
+C: Show me.
+L: Watch the coin.
+C: I'm watching.
+L: And... gone!
+C: It's up your sleeve.
+L~: It's up my sleeve! But that's a different place! Progress!
+
+## scene x2_cb_ice_rink_girl | any | after x2_st_ice_skating
+C: I went skating again.
+L: Did you hold the wall?
+C: Only for half the time.
+L: That's progress!
+C: The same little girl was there.
+L~: Did she help you again?
+C: She gave me a lesson. I tipped her two hot chocolates.
+
+## scene x2_cb_pottery_gift | any | after x2_st_pottery
+C: I made you something at pottery.
+L: The Wales plate?
+C: It was supposed to be a mug.
+L: What is it?
+C: I think it's a mug. Or a vase. It leans.
+L~: I'll love it. Whatever it is.
+C: It's got a little car painted on it.
+L: Then it's the best mug in the world.
+
+## scene x2_cb_toaster_van | any | after x2_j_marshal_kettle
+L: Jimmie says he's moving into the marshals' van.
+C: The toaster van?
+L: He's put a little curtain up.
+C: He can't live in a van, David.
+L~: He's got toast and heating. He says it's better than his flat.
+C: That's actually very sad.
+L: He says it's very happy.
+
+## scene x2_cb_word_banned | any | after x2_arg_word_of_the_day
+C: You said "astonishing" four times today.
+L: You said "pivotal" three times.
+C: I'm allowed one a day.
+L: That's not the deal!
+C~: I renegotiated.
+L: With who?
+C: With myself.
+
+## scene x2_cb_superpower_test | any | after x2_arg_superpowers
+L: I tested my superpower theory.
+C: Flight?
+L: I jumped off the bottom step at home. Flapping.
+C: And?
+L: Landed on the cat.
+C~: You don't have a cat!
+L: My neighbor's cat. It was visiting. It's not visiting anymore.
+
+## scene x2_cb_film_extra_found | any | after x2_st_film_extra
+C: David, your film came out!
+L: The car chase one?
+C: It's on a streaming site. Three stars.
+L: Am I in it?
+C: For one second. Buying a newspaper.
+L~: Which take did they use?
+C: You can see you looking at the camera.
+L: That's my best take!
+
+## scene x2_cb_northern_lights_two | any | after x2_st_northern_lights
+L: I want to see the northern lights.
+C: You'd fall asleep on night six.
+L: Then wake me up! Bang on my door!
+C: I'd have to be in the next room.
+L~: Exactly. That's the plan.
+C: That's a very sneaky plan, David.
+L: The best plans are.
+
+## scene x2_cb_fortune_teller_two | any | after x2_st_fortune_teller
+C: I found that fortune teller you told me about.
+L: At the fair?
+C: I asked her about you.
+L: What did she say?
+C: "Loud man. Good heart. Terrible at wardrobes."
+L~: She's very good!
+C: She's very good.

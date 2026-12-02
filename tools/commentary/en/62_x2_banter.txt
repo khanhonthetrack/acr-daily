@@ -1,0 +1,407 @@
+# The 2x recast, 2 Dec 2026: more banter of David (L) and Ava (C), any moment. Some talk over each other ("&", ">").
+# No driver named.
+
+## scene x2_bt_rate_my_voice | any
+L: Ava, rate my voice today out of ten.
+C: A seven.
+L: Only a seven?
+C: It's a bit croaky.
+L: That's my rally voice! It's meant to be croaky!
+C: It's your "talked for six hours" voice.
+L~: Same voice!
+C: Have some honey.
+
+## scene x2_bt_secret_word | any
+C: Let's have a secret word. If either of us says it on air, the other buys lunch.
+L: What's the word?
+C: "Banana."
+L: Easy. I never say banana.
+C: You just said banana.
+L&: That doesn't count!
+C: That absolutely counts!
+L~: Fine. Lunch is on me. Again.
+
+## scene x2_bt_ava_impression | any
+L: I can do an impression of you.
+C: Go on.
+L: "Well, David, the thing is, it's all about rhythm."
+C: I don't sound like that!
+L: "Would you like a ginger biscuit?"
+C~: Okay, that's a bit accurate.
+L: Do me.
+C: "UNBELIEVABLE!"
+L: That's a very good impression.
+
+## scene x2_bt_compliment_battle | any
+C: Let's do something nice. Compliment battle.
+L: Okay. Your notes are very thorough.
+C: Your enthusiasm is infectious.
+L: Your laugh is lovely.
+C: Your hair is... brave.
+L~: Brave?
+C: It's a compliment!
+L: It's a compliment with a question mark.
+
+## scene x2_bt_two_truths | any
+L: Two truths and a lie. Ready?
+C: Ready.
+L: I've met a famous chef. I can juggle. I've never been stung by a bee.
+C: You can't juggle.
+L: I can juggle!
+C: With what?
+L: Three oranges. For about four seconds.
+C~: So the lie is the bee.
+L: Stung on the nose. On a rally. By a bee that hated me.
+
+## scene x2_bt_ava_two_truths | any
+C: My turn. I've been on a helicopter. I can speak French. I once won a pie-eating contest.
+L: The pie-eating contest is the lie.
+C: Why?
+L: You eat like a bird.
+C: I ate six pies in ten minutes, David.
+L&: You did not!
+C: I absolutely did!
+L~: So which one's the lie?
+C: I can't speak French. Just "where is the toilet."
+L: Same as my Swedish!
+
+## scene x2_bt_snack_ranking | any
+L: Rank the booth snacks. Worst to best.
+C: Worst: your cheese puffs.
+L: Hey!
+C: They leave orange on everything. The desk, the microphone, my notes.
+L: Best?
+C: My ginger biscuits.
+L: Those are the worst!
+C&: The best!
+L: The worst!
+C~: We'll never agree on biscuits.
+
+## scene x2_bt_wake_up_call | any
+C: You called me at six a.m. today.
+L: To make sure you were up!
+C: I'm always up at six.
+L: I wasn't. I needed company.
+C: You called me so you wouldn't be lonely?
+L~: I called you so I'd stay awake.
+C: You fell asleep on the call.
+L: I know. You hung up very kindly.
+
+## scene x2_bt_spelling_names | any
+L: Do you ever worry about getting the drivers' names wrong?
+C: Every day.
+L: Me too. Some of them are so hard.
+C: You practice them in the car.
+L: Out loud.
+C: Very loud. At traffic lights.
+L~: People look at me.
+C: Because you're shouting names at them.
+
+## scene x2_bt_the_producer | any
+C: The producer just asked us to talk about the stage more.
+L: We talk about the stage!
+C: We've talked about geese for ten minutes.
+L: The geese are a part of the stage!
+C: There are no geese on the stage.
+L~: Not yet.
+C: Okay, the stage. The stage is lovely.
+L: The stage is lovely. Goose-free.
+
+## scene x2_bt_whose_turn | any
+L: Whose turn is it to get the coffee?
+C: Yours.
+L: I got it last time.
+C: You got it last Tuesday.
+L: Okay, but that was a big round.
+C: It was one coffee, for yourself.
+L&: I offered to get you one!
+C: You did not offer!
+L~: I offered in my heart.
+
+## scene x2_bt_pet_names | any
+C: If we got a booth pet, what would it be?
+L: A dog.
+C: A goldfish. Quiet.
+L: A goldfish can't watch the rally.
+C: It can. Round and round.
+L: Like a wheel!
+C~: The philosophical goldfish.
+L: We'll call it Split.
+
+## scene x2_bt_fancy_words | any
+L: Let's use only fancy words for the next minute.
+C: Splendid.
+L: Magnificent.
+C: Exquisite.
+L: Stupendous.
+C: Delectable.
+L: That's food.
+C~: I'm hungry. It's leaking out.
+
+## scene x2_bt_email_typo | any
+C: You sent an email to the whole team about the "rally pubs."
+L: The rally plus! The upgrade!
+C: It said "pubs." Twice.
+L~: Autocorrect!
+C: Three people replied asking where the pubs were.
+L: What did I tell them?
+C: You sent them a map. To a pub.
+
+## scene x2_bt_fake_accent | any
+L: Do a British accent for me.
+C: I don't do accents.
+L: You've lived there eight years!
+C: "Lovely bit of weather, isn't it?"
+L~: That's perfect!
+C: Now you.
+L: "Cheerio, guv'nor, fancy a cuppa?"
+C: That's the worst one I've ever heard. Never do that again.
+
+## scene x2_bt_good_news | any
+C: Tell me some good news.
+L: The burger van has a new sauce.
+C: Not that kind.
+L: My mum's knee is better.
+C: That's lovely.
+L: And I found a five in my coat.
+C~: A good news day.
+L: The best kind.
+
+## scene x2_bt_staring_contest | any
+L: Staring contest. Right now.
+C: We're on air.
+L: Everyone loves a staring contest.
+C: Fine. Go.
+L: Okay. Staring. Very serious.
+C~: You blinked!
+L: There was something in my eye!
+C: Indoor dust again?
+
+## scene x2_bt_hum_guess | any
+C: Hum me a song and I'll guess it.
+L: Hmm hmm hmmm, hmm hmm.
+C: That's the shower song.
+L: How did you know?
+C: Because it's the only song you know, David.
+L&: I know lots of songs!
+C: Name one other!
+L~: ...Happy Birthday.
+
+## scene x2_bt_fun_fact | any
+L: Fun fact. A snail can sleep for three years.
+C: Is that true?
+L: I read it on a cereal box.
+C: Then it's definitely true.
+L: Imagine sleeping for three years.
+C~: You'd love it.
+L: I'd wake up with a beard and a lot of emails.
+
+## scene x2_bt_ava_fun_fact | any
+C: Fun fact. Octopuses have three hearts.
+L: The one I ate had three hearts?
+C: Yes.
+L: Now I feel terrible.
+C~: Good.
+L: Three hearts and I broke them all.
+C: That's very dramatic for lunch.
+
+## scene x2_bt_whats_that_noise | any
+L: What's that noise?
+C: What noise?
+L: Like a little squeak.
+C: That's your chair.
+L: My chair doesn't squeak.
+C: It squeaks every time you get excited.
+L~: So it's been squeaking all day.
+C: It's been squeaking for three years.
+
+## scene x2_bt_list_of_fears | any
+C: What are you most afraid of? Besides geese.
+L: Wasps. Heights. Running out of things to say.
+C: That'll never happen.
+L: It nearly happened once. For three seconds.
+C: When?
+L: Two years ago. Long straight. Nothing happening.
+C~: What did you say?
+L: "That's a very straight bit of road." Live on TV.
+
+## scene x2_bt_hands_warm | any
+L: Give me your hands.
+C: Why?
+L: They're always cold. Let me warm them up.
+C: In the booth?
+L: Just for a second.
+C~: Okay. Your hands are like a radiator.
+L: I'm a very warm person.
+C: You're a very warm person, David.
+
+## scene x2_bt_weird_dream | any
+C: I had a weird dream last night.
+L: About what?
+C: You were a rally car. A red one.
+L: A fast one?
+C: A very loud one. You kept honking.
+L~: That's not weird, that's accurate.
+C: And I was the co-driver. Reading notes to you.
+L: Did I listen?
+C: Not once.
+
+## scene x2_bt_favourite_colour | any
+L: Favorite color for a rally car?
+C: White. Classic.
+L: White shows the dirt!
+C: That's the point. You can see how hard they drove.
+L: I like orange.
+C: Orange is a fruit, not a color.
+L&: Orange is a color!
+C: Orange is a fruit first!
+L~: Both! Again! We say both again!
+
+## scene x2_bt_pockets | any
+C: What's in your pockets right now?
+L: A coin, a pen, a receipt, half a biscuit.
+C: Half a biscuit?
+L: For emergencies.
+C: What kind of emergency needs half a biscuit?
+L~: A half emergency.
+C: You're a strange man.
+
+## scene x2_bt_retirement_plan | any
+L: When we retire, let's open a café.
+C: A café?
+L: A rally café. Old photos on the walls, rally on the TV.
+C: Who's cooking?
+L: Your dad. He'll mow the lawn in the garden.
+C~: And you?
+L: I'll talk to the customers.
+C: All day. Very loudly.
+
+## scene x2_bt_one_word | any
+C: Describe me in one word.
+L: Calm.
+C: That's a nice word.
+L: Describe me in one word.
+C: Loud.
+L: That's not a nice word.
+C: It's a loving word.
+L~: Loud is loving?
+C: When it's you, it is.
+
+## scene x2_bt_microphone_names | any
+L: I've named my microphone.
+C: Of course you have.
+L: Brenda.
+C~: Why Brenda?
+L: She's reliable. She hears everything. She never complains.
+C: What's mine called?
+L: Yours is called Gerald's cousin.
+C: That's a plant's name!
+
+## scene x2_bt_life_advice | any
+C: Best piece of advice you've ever been given?
+L: "Never eat yellow snow."
+C: David.
+L: Okay. My grandad said, "Talk to everyone. Everyone has a story."
+C: That's beautiful.
+L: He also said, "Never lend anyone your umbrella."
+C~: You should have listened. You still have mine.
+
+## scene x2_bt_honesty_hour | any
+L: Honesty hour. Tell me one thing that annoys you about me.
+C: Just one?
+L: Just one.
+C: You click your pen. All day.
+L: I don't click my pen!
+C&: You're clicking it right now!
+L: That's a different pen!
+C~: That's my pen, David!
+
+## scene x2_bt_honesty_back | any
+C: Your turn. One thing that annoys you about me.
+L: You hum when you read.
+C: I don't hum.
+L: You hum the timing screen.
+C: How do you hum a timing screen?
+L: "Hmm, hmm, hmm, ooh." Every time someone goes fast.
+C~: That's analysis humming!
+L: It's adorable humming. But it's still humming.
+
+## scene x2_bt_rock_paper | any
+C: Rock, paper, scissors. For the last biscuit.
+L: Best of three?
+C: One go.
+L&: Rock, paper, scissors!
+C: Rock, paper, scissors!
+L: I've got rock!
+C~: Paper. Paper covers rock.
+L: Paper's the weakest one! How does it win?
+C: It just does, David.
+
+## scene x2_bt_dream_job | any
+L: If you weren't doing this, what would you do?
+C: Marine biologist.
+L: Really?
+C: Octopuses. Whales. Quiet boats.
+L: You hate boats!
+C: Big boats. Science boats are different.
+L~: You'd be on the floor with a dog the whole time.
+C: Science dogs, David.
+
+## scene x2_bt_david_dream_job | any
+C: And you? If not commentary?
+L: A tour guide.
+C: That makes sense.
+L: On a bus. With a microphone.
+C: Same job, different view.
+L~: "On your left, a very old church! On your right, a burger van!"
+C: Jimmie's job, basically.
+
+## scene x2_bt_odd_habit | any
+C: Why do you tap the desk before every car?
+L: Do I?
+C: Three taps. Every time.
+L: It's for luck.
+C: Does it work?
+L: Hasn't failed yet.
+C~: It's failed many times, David.
+L: Then it's been tapped wrong.
+
+## scene x2_bt_guess_age | any
+L: How old do you think I look?
+C: Is this a trap?
+L: It's a friendly question.
+C: Thirty-nine.
+L: Really?
+C~: No. But I'm being nice.
+L: That's the best answer you could have given.
+
+## scene x2_bt_who_cries_more | any
+C: Who cries more at films, you or me?
+L: You.
+C: You cried at a car advert last week.
+L: The dog got in the car! With the old man!
+C: It was an advert, David.
+L&: It was a beautiful advert!
+C: It was selling a hatchback!
+L~: It sold it to me. I nearly bought one.
+
+## scene x2_bt_name_a_star | any
+L: You can name a star, you know. Pay a little and it's yours.
+C: What would you call it?
+L: Ava.
+C: Oh.
+L: Or "Ava's Soup." For the notes.
+C~: You ruined it.
+L: I ruined it on purpose. I panicked.
+C: The first one was nice.
+
+## scene x2_bt_word_association | any
+C: Word association. I say a word, you say the first thing you think of.
+L: Go.
+C: Gravel.
+L: Dust.
+C: Hairpin.
+L: Ketchup.
+C~: Ketchup?
+L: The napkin! The ketchup hairpin!
+C: Okay, that's fair.
