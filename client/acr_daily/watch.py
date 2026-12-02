@@ -358,10 +358,10 @@ class Watch:
         ds = self.drivers()
         ids = [d.id for d in ds]
         now = time.monotonic()
-        # (the stream's commentator talking about the car on screen: the cut waits for the line's end,
-        # broadcastfeed.talking; a car gone from the stage is still left at once, below)
-        from . import broadcastfeed, commentator
-        hold = broadcastfeed.talking(now) or commentator.talking(now)    # (and WATCH's own commentators)
+        # (WATCH's commentators talking about the car on screen: the cut waits for the line's end; a car gone from
+        # the stage is still left at once, below)
+        from . import commentator
+        hold = commentator.talking(now)
         if self.auto_driver and ds and now - self._auto_at >= AUTO_DRIVER_S and not hold:
             self._auto_at = now
             best = None

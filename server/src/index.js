@@ -87,8 +87,6 @@ import { SPECIALS } from './liverallies.js';
 import { twitchStatus } from './twitch.js';
 import { syncStream } from './twitchdiscord.js';
 import { adminSupporterAdd, adminSupporterRemove, adminSupporters, bmcWebhook, currentSupporters } from './supporters.js';
-import { dailiesCommentary, lineById, screenOf } from './commentary.js';
-import { speech, speechOn } from './speech.js';
 import { SERIES_IMAGES } from './seriesimages.js';
 import { balanceOf, creditsApi, creditsOn, payFinish, settleDay, settleDays, takeBackFinish, WAGER, wagerGate } from './credits.js';
 import { creditsPage } from './creditspage.js';
@@ -1775,34 +1773,6 @@ async function route(req, env, ctx, L) {
     if (path === '/api/twitch' && req.method === 'GET') {   // ACR Daily live on Twitch now (src/twitch.js): the strip
       return new Response(JSON.stringify(await twitchStatus(env)), { headers: { 'Content-Type': 'application/json',
         'Cache-Control': 'public, max-age=30', 'Access-Control-Allow-Origin': '*' } });
-    }
-    // Claude's lines for the dailies' stream overlay (src/commentary.js); only on the site's own address, where
-    // Cloudflare's cache holds the last line (so Claude is asked only when something happens)
-    // POST {screen}: the streamer's app (one of BROADCASTERS, signed in) says what its TV shows now, and gets lines of
-    // its own about it (src/commentary.js screenOf); anyone else, or no screen: the public lines
-    if (path === '/api/broadcast/dailies/commentary' && (req.method === 'GET' || req.method === 'POST')) {
-      const own = !env.SITE_URL || new URL(env.SITE_URL).origin === url.origin;
-      const ask = async (p) => {
-        const r = await route(new Request(url.origin + p), env, ctx, L);
-        return r.ok ? r.json() : null;
-      };
-      let screen = null;
-      if (req.method === 'POST' && own) {
-        const body = await req.json().catch(() => null);
-        const me = await playerFrom(req, env);
-        const allowed = String(env.BROADCASTERS || '').split(',').map((s) => s.trim()).filter(Boolean);
-        if (me && !me.banned && allowed.includes(me.steam_id)) screen = screenOf(body && body.screen);
-      }
-      // (the lines are spoken now, in English: no voice, no lines; src/speech.js)
-      const out = own && speechOn(env) ? { ...(await dailiesCommentary(env, ask, { lang: 'en', screen })), speech: true, tv: !!screen } : { on: false };
-      return new Response(JSON.stringify(out), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
-    }
-    if (path === '/api/broadcast/dailies/speech' && req.method === 'GET') {   // that line's voice (src/speech.js)
-      const id = url.searchParams.get('id') || '';
-      const own = !env.SITE_URL || new URL(env.SITE_URL).origin === url.origin;
-      const r = own ? await speech(env, id, await lineById(id)) : { status: 404, body: 'no voice', type: 'text/plain' };
-      return new Response(r.body, { status: r.status, headers: { 'Content-Type': r.type,
-        'Cache-Control': r.status === 200 ? 'public, max-age=3600' : 'no-store' } });
     }
     if (path === '/api/live') {
       if (req.method === 'POST') return postLive(req, env);

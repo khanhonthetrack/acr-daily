@@ -22,8 +22,8 @@ important event waiting (PRIO), never two lines at once, an important one cuttin
 then after the lead (FOLLOW), a quiet run filled with chat. A line is picked among those of its event heard least
 lately (history.json in the settings folder: the same line not again soon, from one session to the next).
 
-Only while WATCH is on a stage (a REPLAY only while it plays at its own speed; not a COPILOT crew's co-driver), never over the stream overlay's own
-voice (broadcastfeed.talking: that one goes first), and only with SETTINGS > Commentary on (settings 'commentary':
+Only while WATCH is on a stage (a REPLAY only while it plays at its own speed; not a COPILOT crew's co-driver), and only with
+SETTINGS > Commentary on (settings 'commentary':
 {'on', 'text', 'volume'}). The player is Windows' own (winmm's MCI, the MP3 decoder every Windows has)."""
 import ctypes
 import json
@@ -2294,11 +2294,6 @@ def tick(ig, now=None):
     show.tick(a, session, True, b, o['music'] and r is None, view.get('car') is None, now)
     if show.quiet() and r is None:
         if b.speaking(now) or b.pending:
-            b.stop()
-        return
-    from . import broadcastfeed
-    if broadcastfeed.talking(now):                       # (the stream overlay's own voice: it goes first)
-        if b.speaking(now):
             b.stop()
         return
     from .tvshow import director
