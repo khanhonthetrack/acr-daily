@@ -1014,6 +1014,8 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         self.refresh_unread()
         self.refresh_driver()
         self.refresh_community()                   # (HOME's COMMUNITY tile; a time trial's track; after a game update: communityui.py)
+        from . import commentator                  # (the commentary's pack: now, not on the first TV watch)
+        commentator.prefetch(self)
         threading.Thread(target=self.flush_leagues, daemon=True).start()
         threading.Thread(target=self.check_update, args=(True,), daemon=True).start()
         self._resume_waiting()
@@ -2858,6 +2860,8 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
                 self.refresh_tt_board()
         threading.Thread(target=self.api.flush, args=(self._runs_sent,), daemon=True).start()
         threading.Thread(target=self.flush_leagues, daemon=True).start()
+        from . import commentator                  # (its pack, if not here yet: a failed download tried again)
+        commentator.prefetch(self)
         self.root.after(60000, self.periodic)
 
     def _runs_sent(self):
@@ -4584,6 +4588,8 @@ def main():
         single.tell_running()
         return
     App.start_hidden = True                          # (seen first as the launcher: launcher.show puts it on the screen)
+    from . import commentator                        # (the commentary's pack fetched as the app starts: never in tests)
+    commentator.PREFETCH = True
     app = App()
     # real cars in the game: the game mod goes in when ghost cars want it and out when they don't (only here, never
     # in tests: it works on the real game folder)

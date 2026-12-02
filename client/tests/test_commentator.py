@@ -818,6 +818,19 @@ class LanguagePacks(unittest.TestCase):
         cm.packs._manifest = {'fr': dict(self.entry, version='v2')}    # (a newer pack in a newer app: fetched again)
         self.assertIsNone(cm.bank_folder('fr'))
 
+    def test_fetched_as_the_app_starts_not_on_the_first_tv_watch(self):
+        """The user, 2 Dec 2026: "The commentators pack should be downloaded immediately while updating the app, not
+        while clicking TV mode": prefetch (app start, each minute) starts it; not with commentary off, not in tests."""
+        app = SimpleNamespace(s={'commentary': {'on': True}})
+        with mock.patch.object(cm.packs, 'ensure') as ensure, mock.patch.object(cm, 'app_lang', return_value='fr'):
+            cm.prefetch(app)                                           # (tests' apps: nothing)
+            ensure.assert_not_called()
+            with mock.patch.object(cm, 'PREFETCH', True):
+                cm.prefetch(SimpleNamespace(s={'commentary': {'on': False}}))
+                ensure.assert_not_called()                             # (commentary off: no 870 MB for nothing)
+                cm.prefetch(app)
+            ensure.assert_called_with('fr')
+
     def test_a_damaged_download_isnt_used(self):
         with self.assertRaises(ValueError):
             cm.fetch_pack('fr', self.entry, opener=self.opener(self.zip[:-5] + b'xxxxx'))

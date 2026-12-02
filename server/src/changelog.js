@@ -85,6 +85,7 @@ export const CHANGELOG = [
       BETTER(N_("The post-race interview comes once your time is in, never at the finish line, and sits top left. Your comment key (F9) records or opens the box.")),
       BETTER(N_("Everyone on a daily, or on a ranked stage, gets the same question, so TV's poll adds up. Other events ask only for a comment.")),
       FIX(N_("Jimmie no longer goes silent after naming a driver: their team radio plays to the end, and earlier messages come back for viewers just tuning in.")),
+      FIX(N_("Team radio sounds clear: no more static from a silent microphone, and the app tells you when it can't hear you. The commentary downloads as the app starts.")),
       FIX(N_("WATCH TV: the poll no longer pushes the speed dial off the screen, the roadside cameras see the car, and a finish shows the time with penalties.")),
       BETTER(N_("The time left for the dailies reads 7h 40m, not 7:40.")),
     ],

@@ -2060,6 +2060,24 @@ def app_lang():
         return 'en'
 
 
+PREFETCH = False                 # (app.main: the running app fetches its pack at once; prefetch)
+
+
+def prefetch(a):
+    """The commentary's pack fetched as soon as the app starts (an update starts the new version, whose packs.json names
+    the new pack): in the background, not on the first TV watch any more (the user, 2 Dec 2026: "The commentators pack
+    should be downloaded immediately while updating the app, not while clicking TV mode"). Not with SETTINGS'
+    commentary off; asked again each minute (a failed download tried again after PACK_RETRY_S; commentary turned on).
+    Only in the running app (app.main sets PREFETCH): never from the tests' apps."""
+    if not PREFETCH:
+        return
+    try:
+        if opts(getattr(a, 's', {}) or {}).get('on', True):
+            lang_of_app()
+    except Exception:
+        pass
+
+
 def lang_of_app():
     """The commentary's language: the app's own, when it has been recorded (shipped in commentary/<lang>/, or its pack
     downloaded: packs), else English (the user, 30 Nov 2026: "the same style commentary for all remaining languages ...
@@ -2228,7 +2246,7 @@ def pack_note(code=None):
             return _('Commentary: downloading (%d%% of %d MB).') % (int(100 * (s.get('progress') or 0)), mb)
         if s['state'] == 'failed':
             return _("Commentary: couldn't download it (%s). Trying again later.") % (s.get('error') or '?')
-        return _('Commentary: downloaded the first time you watch TV (%d MB).') % mb
+        return _('Commentary: downloaded when ACR Daily starts, with commentary on (%d MB).') % mb
     if s['state'] == 'ready':
         return _('Commentary in your language: ready.')
     if s['state'] == 'downloading':
@@ -2237,7 +2255,7 @@ def pack_note(code=None):
     if s['state'] == 'failed':
         return _("Commentary in your language: couldn't download it (%s). Trying again later; English until then.") % (
             s.get('error') or '?')
-    return _('Commentary in your language: downloaded the first time you watch (%d MB).') % mb
+    return _('Commentary in your language: downloaded when ACR Daily starts, with commentary on (%d MB).') % mb
 
 
 def booth(a=None):
