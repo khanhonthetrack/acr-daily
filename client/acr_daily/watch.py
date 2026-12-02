@@ -27,7 +27,9 @@ CAM_NAMES = {'auto': _('AUTO'), 'tv': _('TV'), 'incar': _('IN-CAR'), 'seat': _('
 GRAPHICS = ('full', 'clean', 'off')        # all of the broadcast / the driver bar and dash only / nothing
 GRAPHICS_NAMES = {'full': _('FULL'), 'clean': _('CLEAN'), 'off': _('OFF')}
 FALLBACK_S = 3.0                  # the followed driver gone from the relay this long: the next one
-STANDING_NEXT_S = 12.0            # the followed car standing (its finish played back: 5 s late) this long: one driving
+BOARD_ASK_S, BOARD_ASKS = 5.0, 8 # a finished car's run looked for on the board: this often, this many times
+OFFICIAL_MATCH_MS = 1500         # a board run is the finish just seen when their stage clocks are this close
+STANDING_NEXT_S = 12.0           # the followed car standing (its finish played back: 5 s late) this long: one driving
 ROUTE_AHEAD_M, ROUTE_STEP_M = 520.0, 10.0  # the road ahead of the followed car the mod is told (its TV cameras)
 AERIAL_STEP_M, AERIAL_MAX = 25.0, 600       # the whole road for the flyover while nobody is on the stage
 GRACE_S = 15.0                    # a driver just heard: the website's list may not name them yet (in_event)
@@ -350,7 +352,46 @@ class Watch:
             best = j.ghost.total_at(idx)
             if best is not None and idx > 3:
                 gap = ms - best
+        fin = getattr(d, 'fin_ms', None)
+        if fin is not None and ms is not None and ms >= fin:
+            # (at the finish: once the run is on the board, its official time, the game's penalties in it; their clock
+            # alone said "+23.1 P9" for a 4:48.4 with 9 s of penalties, the user's TV, 2 Dec 2026)
+            off, others = self.official(d, fin)
+            if off is not None:
+                ms = off['totalMs']
+                gap = ms - min(others) if others else 0
+            else:
+                self._ask_board(d)
         return {'progress': progress, 'ms': ms, 'gap': gap, 'km': j.route.cum[idx] / 1000.0}
+
+    def _ask_board(self, d, now=None):
+        """A daily's car just finished and its run not on the board yet: the board asked again now and then (every
+        BOARD_ASK_S, BOARD_ASKS times) instead of at the app's minute, so the official time comes while it is shown."""
+        if self.kind != 'daily':
+            return
+        now = time.monotonic() if now is None else now
+        asks = d.__dict__.setdefault('_board_asks', [])
+        if len(asks) >= BOARD_ASKS or (asks and now - asks[-1] < BOARD_ASK_S):
+            return
+        asks.append(now)
+        refresh = getattr(self.app, 'refresh_board', None)
+        if callable(refresh):
+            refresh()
+
+    def official(self, d, fin_ms):
+        """A finished run on today's board (its stage clock that of fin_ms, OFFICIAL_MATCH_MS either way) -> (its board
+        entry or None, the board's other finished times)."""
+        sid = str(getattr(d, 'sid', '') or '')
+        entries = [e for e in (self.held().get('board') or {}).get('entries') or ()
+                   if isinstance(e, dict) and e.get('totalMs') is not None and e.get('status', 'finished') == 'finished']
+        off = None
+        if sid:
+            for e in entries:
+                if str(e.get('steamId') or '') == sid and e.get('clockMs') is not None \
+                        and abs(e['clockMs'] - fin_ms) <= OFFICIAL_MATCH_MS:
+                    off = e
+                    break
+        return off, [e['totalMs'] for e in entries if e is not off]
 
     def followed(self):
         """The followed driver (a LiveDriver), the target kept while it is there; another when it has gone. AUTO

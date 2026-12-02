@@ -1068,7 +1068,9 @@ def _tv_notice(n):
                     box(txt(sub, 18, 'semi', WHITE), bg=NAVY, a=NA, p=[20, 10, 20, 10])), w=640)
 
 
-CAPTION_W = 520                    # the commentators' words, bottom left above the ACR DAILY mark
+MIDDLE_ABOVE = 310                 # TV's middle windows (the drivers' poll): their foot this high, over the dash and
+                                   # the driver bar (those ~295 of the 1080 on the user's 3440 x 1440, 2 Dec 2026)
+CAPTION_W = 520                   # the commentators' words, bottom left above the ACR DAILY mark
 
 
 def _caption(a, now=None):
@@ -1342,7 +1344,13 @@ def overlay(ig):
                        bg=NAVY, a=NA, p=[22, 14, 22, 14], va='b')
         # (in the middle of the screen, the corner beside it not pushing it over)
         bottom = stack(row(corner, sp(fill=1), va='b', al='f'), row(sp(fill=1), wait_box, sp(fill=1), va='b', al='f'))
-    whole = col(top, sp(fill=1), tvshow.middle(a, w, now, kit), bottom)
+    whole = col(top, sp(fill=1), bottom)
+    mid = tvshow.middle(a, w, now, kit)
+    if mid is not None:
+        # (its own layer, just above the bottom row: in the column it took its height from the screen and pushed the
+        # dash and the driver bar off the bottom edge, the user's TV, 2 Dec 2026)
+        whole = stack(dict(whole, al='f', va='f'),
+                      dict(col(sp(fill=1), mid, sp(h=MIDDLE_ABOVE)), al='f', va='f'))
     if wipe is not None:
         return stack(dict(whole, al='f', va='f'), dict(wipe, al='f', va='f'))
     return whole
