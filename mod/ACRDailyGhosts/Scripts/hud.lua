@@ -746,6 +746,9 @@ local function keys(A, cd, t)
         return
     end
     A.click_was = pressed
+    -- (a key no card here takes: kept for the post-race interview over the stage, appui.lua: its comment key, the old
+    -- card's F9, records or opens its box; the user, 2 Dec 2026)
+    if k and not cd then _G.ACRDAILY_FREEKEY = {k = k, at = os.clock()} end
     if not (k and cd) then return end
     local what = key_of(cd, k)
     if what == "drive" then
@@ -1133,6 +1136,11 @@ function tick(t)
     local fresh = last_new_t and t - last_new_t < STALE_S and data
     if ui and not (ui.w:IsValid() and ui.w:IsInViewport()) then           -- (a stage loaded: the viewport emptied)
         ui = nil
+    end
+    if not fresh or paused(t) or not ui then     -- (no card drawn: a key pressed is the interview's to take, keys())
+        local k = rawget(_G, "ACRDAILY_KEY")
+        _G.ACRDAILY_KEY = nil
+        if k then _G.ACRDAILY_FREEKEY = {k = k, at = os.clock()} end
     end
     if not fresh or paused(t) then
         if ui and ui.on then

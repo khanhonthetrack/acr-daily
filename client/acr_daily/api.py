@@ -711,6 +711,14 @@ class Api:
         'status', 'retired'}), or {'status': 'dnf', 'reason'} without it (server leaguesapi.js missed)."""
         return self._req('POST', '/api/events/%d/missed' % int(event_id), {'no': no, 'reason': reason}, auth=True)
 
+    def league_ignored(self, event_id, body):
+        """A stage judged "doesn't count" here (leagueui._league_report_ignored): {no, code, reason, detail} -> the
+        server's answer, or None when it didn't get there (a server from before 0061 says 404: nothing lost)."""
+        try:
+            return self._req('POST', '/api/events/%d/ignored' % int(event_id), body, auth=True, timeout=10)
+        except ApiError:
+            return None
+
     def league_dnf(self, event_id, no, reason, damage=None, car_state=None):
         body = {'no': no, 'reason': reason}
         if isinstance(damage, dict):                 # (the car where it ended: kept for a DNF the stewards take back)

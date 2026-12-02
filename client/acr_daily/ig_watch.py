@@ -620,7 +620,11 @@ def _stage_map(w):
 
 
 # ---------------------------------------------------------------------- nobody on the stage: the studio
-STUDIO_PAGE_S = 10.0               # the studio's pages: each this long, in turn
+# the studio's pages: each at least this long, in turn, and held while the booth still talks it through (the user,
+# 1 Dec 2026: "change tabs of that a bit slower, so that commentators have time to talk and analyse what's on the
+# screen"; 10 s before: the page had gone before its names were said)
+STUDIO_PAGE_S = 20.0
+STUDIO_HOLD_MAX_S = 25.0           # (held past its length while they talk: this much more at most)
 STUDIO_W = 1040
 SEC_W, SEC_H = 1000, 430           # a key section's whiteboard (watchstudio.section_png)
 
@@ -903,16 +907,25 @@ def _studio(w, entries, now, why=None):
             pos -= lens[k]
             k += 1
         return turn, k, pos
-    # the studio's own clock: held on a page's last moment while the commentator talks about it (broadcastfeed.talking)
+    # the studio's own clock: held on a page's last moment while the commentator talks about it (_talking)
     # (not shown a while, a car followed meanwhile: on from where it was)
     last, vt = w.__dict__.get('_st_last'), w.__dict__.get('_st_vt')
     t = now if vt is None else vt + (now - last if now - last <= 5.0 else 0.0)
-    if vt is not None and _talking() and at(t)[:2] != at(vt)[:2]:
-        t = vt
+    hf = w.__dict__.get('_st_hold_from')
+    if vt is not None and at(t)[:2] != at(vt)[:2] and (_talking() or _studio_talk()) and \
+            (hf is None or now - hf < STUDIO_HOLD_MAX_S):
+        if hf is None:
+            w._st_hold_from = now
+        t = vt                                           # (the page stays while they talk it through)
+    else:
+        w._st_hold_from = None
     w._st_last, w._st_vt = now, t
     turn, k, pos = at(t)
     page = pages[k]
-    w._studio_now = (page, an['secs'][turn % len(an['secs'])] if page == 'lines' else None)
+    sec = an['secs'][turn % len(an['secs'])] if page == 'lines' else None
+    w._studio_now = (page, sec)
+    if w.__dict__.get('_studio_cast_of') != (turn, k):     # (once a page: its one name of 4th-10th kept)
+        w._studio_cast_of, w._studio_cast = (turn, k), studio_cast(page, entries, an, sec, sv)
     ch = w.ch() or {}
     names = {'top': _('CLASSIFICATION'), 'lines': _('KEY MOMENTS'), 'sectors': _('SECTORS'), 'stage': _('THE STAGE'),
              'entry': _('ENTRY LIST'), 'session': _('STANDINGS')}
@@ -1055,92 +1068,9 @@ def _tv_notice(n):
                     box(txt(sub, 18, 'semi', WHITE), bg=NAVY, a=NA, p=[20, 10, 20, 10])), w=640)
 
 
-# ---------------------------------------------------------------------- what the screen shows, for the commentator
-def _s(v, d=3):
-    return ('%.' + str(d) + 'f') % (v / 1000.0)
-
-
-def screen_car(w, fol, now, entries):
-    """A car followed, as the commentator reads it (server commentary.js screenOf): who, which stage, the camera, where
-    they are and their pace; the tricky stretch's window when it shows."""
-    at = w.where(fol, now) or {}
-    ch = w.ch() or {}
-    facts = []
-    if watch_mod.before_start(fol):
-        facts.append('at the start line, about to go')
-    elif at.get('progress') is not None:
-        km = at.get('km') or 0.0
-        facts.append(('%.1f km in, of %.1f km' % (km, ch['lengthM'] / 1000.0)) if ch.get('lengthM') else
-                     '%d%% of the stage done' % round(at['progress'] * 100))
-        if at.get('ms') is not None:
-            facts.append('stage clock %s' % fmt_ms(at['ms'], 1))
-        if at.get('gap') is not None:
-            g = at['gap']
-            facts.append('%s s %s on the leader\'s pace here' % (_s(abs(g)), 'down' if g > 0 else 'up'))
-            place = w.running_place(g)
-            if place:
-                facts.append('on course for P%d' % place)
-    if entries and (entries[0].get('name') or '').strip().lower() == (fol.name or '').strip().lower():
-        facts.append('already holds the fastest time today')
-    out = {'kind': 'car', 'slot': w.slot, 'driver': fol.name or '', 'shot': w.shot, 'facts': facts}
-    for v in (w.__dict__.get('_tricky') or {}).values():
-        if v and v.get('state') == 'ready' and v.get('vs') and v.get('name') == fol.name and \
-                now - v['at'] < _pop_len(v):
-            gap = v['vs']['gap']
-            out['tricky'] = {'stretch': '%.1f to %.1f km' % (v['sec']['km0'], v['sec']['km1']),
-                             'vsLeader': '%s s %s' % (_s(abs(gap), 1), 'slower' if gap > 0 else 'faster')}
-    return out
-
-
-def screen_studio(w, page, entries, an, sec):
-    """The studio's page shown, its content as the commentator reads it."""
-    facts, section = [], None
-    if page == 'top':
-        lead = entries[0]['totalMs'] if entries else 0
-        for i, e in enumerate(entries[:6]):
-            facts.append('P%d %s %s%s' % (i + 1, e.get('name') or '', fmt_ms(e['totalMs'], 1),
-                                          ' (+%s s)' % _s(e['totalMs'] - lead) if i else ''))
-        facts.append('%d drivers on the board' % len(entries))
-    elif page == 'lines' and sec:
-        section = '%.1f-%.1f km' % (sec['km0'], sec['km1'])
-        facts.append('the stretch from %.1f to %.1f km: the top drivers %.1f s apart here' %
-                     (sec['km0'], sec['km1'], sec['spread'] / 1000.0))
-        try:
-            times = sorted(((r[0].get('name') or '', t) for r, t in zip(an['runs'], sec.get('times') or ())
-                            if t is not None), key=lambda x: x[1])
-            if times:
-                facts.append('quickest through it: %s' % ', '.join('%s %s s' % (n, _s(t, 1)) for n, t in times[:4]))
-        except Exception:
-            pass
-    elif page == 'sectors' and an:
-        for j, i in enumerate(an['best']):
-            try:
-                r = an['sectors'][i]
-                facts.append('sector %d fastest: %s %s' % (j + 1, r['entry'].get('name') or '',
-                                                             fmt_ms(r['sectors'][j], 1)))
-            except (IndexError, KeyError, TypeError):
-                pass
-    else:
-        ch = w.ch() or {}
-        facts += [x for x in ('%s, %s' % (stage_name(ch), ch.get('rally') or ''),
-                              ('%.1f km' % (ch['lengthM'] / 1000.0)) if ch.get('lengthM') else '',
-                              ch.get('surface') or '', ch.get('car') or '', conditions(ch) if ch else '',
-                              ('best %s by %s' % (fmt_ms(entries[0]['totalMs'], 1), entries[0].get('name') or ''))
-                              if entries else 'nobody has a time yet') if x]
-    out = {'kind': 'studio', 'slot': w.slot, 'page': page, 'facts': facts}
-    if section:
-        out['section'] = section
-    return out
-
-
-def _tell_screen(a, w, screen):
-    """For the commentator (broadcastfeed.py -> the website): only a daily's, only while the stream's overlay runs."""
-    if a.s.get('streamOverlay') and w.kind == 'daily':
-        from . import broadcastfeed
-        broadcastfeed.set_screen(screen)
-
-
-CAPTION_W = 520                    # the commentators' words, bottom left above the ACR DAILY mark
+MIDDLE_ABOVE = 310                 # TV's middle windows (the drivers' poll): their foot this high, over the dash and
+                                   # the driver bar (those ~295 of the 1080 on the user's 3440 x 1440, 2 Dec 2026)
+CAPTION_W = 520                   # the commentators' words, bottom left above the ACR DAILY mark
 
 
 def _caption(a, now=None):
@@ -1162,8 +1092,62 @@ def _caption(a, now=None):
 
 
 def _talking():
-    from . import broadcastfeed, commentator
-    return broadcastfeed.talking() or commentator.talking()
+    from . import commentator
+    return commentator.talking()
+
+
+def _studio_talk():
+    from . import commentator
+    return commentator.studio_talk()
+
+
+def studio_cast(page, entries, an, sec, sv=None):
+    """Who the studio's page shows, for the booth to name (the user, 1 Dec 2026: "when there is noone, 'between cars'
+    state - why dont commentators mention player names at all? There is a leaderboard and stuff"):
+    [{'sid', 'name', 'role', 'gap': ms behind the first or None}], in the order they are talked through.
+      top       the first three ('top', 'second', 'third', with their gaps), then one of 4th to 10th ('board')
+      lines     the quickest through the key stretch shown ('stretch')
+      sectors   each sector's quickest, each driver once ('sector')
+      stage     the day's #1 ('top')
+      entry     two of RANKED's entry list ('board');  session: its first three, as 'top'"""
+    import random as _r
+
+    def who(e, role, gap=None):
+        e = e or {}
+        return {'sid': str(e.get('steamId') or e.get('sid') or ''), 'name': e.get('name') or '', 'role': role,
+                'gap': gap}
+    out = []
+    try:
+        if page == 'top' and entries:
+            lead = entries[0].get('totalMs')
+            for e, role in zip(entries[:3], ('top', 'second', 'third')):
+                out.append(who(e, role, (e['totalMs'] - lead) if role != 'top' and lead is not None and
+                                         e.get('totalMs') is not None else None))
+            if len(entries) > 3:
+                out.append(who(_r.choice(entries[3:10]), 'board'))
+        elif page == 'lines' and an and sec:
+            times = [(t, r[0]) for r, t in zip(an['runs'], sec.get('times') or ()) if t is not None]
+            if times:
+                out.append(who(min(times, key=lambda x: x[0])[1], 'stretch'))
+        elif page == 'sectors' and an:
+            seen = set()
+            for i in an.get('best') or ():
+                e = (an['sectors'][i] or {}).get('entry') or {}
+                key = str(e.get('steamId') or e.get('name') or '')
+                if key and key not in seen:
+                    seen.add(key)
+                    out.append(who(e, 'sector'))
+        elif page == 'stage' and entries:
+            out.append(who(entries[0], 'top'))
+        elif page == 'entry' and sv:
+            ents = list(sv.get('entrants') or sv.get('standings') or ())
+            out += [who(e, 'board') for e in _r.sample(ents, min(2, len(ents)))]
+        elif page == 'session' and sv:
+            st = list(sv.get('standings') or ())
+            out += [who(e, r) for e, r in zip(st[:3], ('top', 'second', 'third'))]
+    except (KeyError, IndexError, TypeError, ValueError):
+        pass
+    return [x for x in out if x['name']]
 
 
 LOG_EVERY_S = 5.0
@@ -1272,7 +1256,7 @@ def overlay(ig):
 
     if a.s.get('streamOverlay'):                 # (the overlay for OBS from this PC: broadcastfeed.py)
         from . import broadcastfeed
-        if broadcastfeed.start(a.api.site, lambda: a.s.get('token')):
+        if broadcastfeed.start(a.api.site):
             broadcastfeed.publish(w, fol, w.where(fol, now) if fol is not None else None,
                                   fol.dash_at(now) if fol is not None else None, country, team)
     g = w.graphics
@@ -1285,12 +1269,6 @@ def overlay(ig):
     from . import ig_rtv
     mv = (ig_tv.notice(a) or ig_rtv.notice(a)) if getattr(w, 'tv', False) else None
     move = _tv_notice(mv)
-    if mv:
-        _tell_screen(a, w, {'kind': 'move', 'slot': w.slot, 'to': mv['to'], 'driver': mv.get('name') or ''})
-    elif fol is not None:
-        _tell_screen(a, w, screen_car(w, fol, now, entries))
-    else:
-        _tell_screen(a, w, None)                  # (the studio's page, below, when it shows)
     from . import commentator, tvshow
     kit = {'box': box, 'col': col, 'row': row, 'sp': sp, 'size': size, 'stack': stack, 'txt': txt, 'img': img,
            'NAVY': NAVY, 'RED': RED, 'WHITE': WHITE, 'SOFT': SOFT, 'stage_name': stage_name}
@@ -1357,9 +1335,6 @@ def overlay(ig):
         if not any(r.get('driver') for r in rows) and g == 'full':
             # (nobody to show: the studio in the middle of the screen, the classification and the stage in turn)
             mid = row(sp(fill=1), _studio(w, entries, now, waiting), sp(fill=1))
-            page, sec = w.__dict__.get('_studio_now') or (None, None)
-            if page:
-                _tell_screen(a, w, screen_studio(w, page, entries, _analysis(w, entries), sec))
             studio = col(row(sp(fill=1), _bug(w, now, False, bool(rows))), sp(fill=1), mid, sp(fill=1),
                          row(corner, sp(fill=1), va='b'))
             if wipe is not None:                   # (a run looked back at: its wipe in, before the cut; out, after)
@@ -1369,7 +1344,13 @@ def overlay(ig):
                        bg=NAVY, a=NA, p=[22, 14, 22, 14], va='b')
         # (in the middle of the screen, the corner beside it not pushing it over)
         bottom = stack(row(corner, sp(fill=1), va='b', al='f'), row(sp(fill=1), wait_box, sp(fill=1), va='b', al='f'))
-    whole = col(top, sp(fill=1), tvshow.middle(a, w, now, kit), bottom)
+    whole = col(top, sp(fill=1), bottom)
+    mid = tvshow.middle(a, w, now, kit)
+    if mid is not None:
+        # (its own layer, just above the bottom row: in the column it took its height from the screen and pushed the
+        # dash and the driver bar off the bottom edge, the user's TV, 2 Dec 2026)
+        whole = stack(dict(whole, al='f', va='f'),
+                      dict(col(sp(fill=1), mid, sp(h=MIDDLE_ABOVE)), al='f', va='f'))
     if wipe is not None:
         return stack(dict(whole, al='f', va='f'), dict(wipe, al='f', va='f'))
     return whole

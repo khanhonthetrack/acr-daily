@@ -269,6 +269,21 @@ CREATE TABLE IF NOT EXISTS event_reveals (
   PRIMARY KEY (event_id, steam_id)
 );
 
+-- A stage the app judged "doesn't count", with why and what it read (0061): no entry, no DNF, for answering "my drives
+-- don't count". At most LIMITS.ignoredPerEntry per driver and event.
+CREATE TABLE IF NOT EXISTS event_ignored (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  event_id    INTEGER NOT NULL,
+  steam_id    TEXT    NOT NULL,
+  stage_no    INTEGER,                 -- 0 = SS1
+  code        TEXT    NOT NULL,        -- here / leg / rally / aids / settings
+  reason      TEXT,                    -- the words the driver saw (English)
+  detail      TEXT,                    -- JSON: what the app read (the game's settings and aids, the save's rally)
+  app_version TEXT,
+  created     INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS event_ignored_entry ON event_ignored (event_id, steam_id);
+
 -- One entry per driver and event: the first start is the one that counts.
 CREATE TABLE IF NOT EXISTS league_entries (
   event_id    INTEGER NOT NULL,

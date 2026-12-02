@@ -44,7 +44,8 @@
 //                                             (src/eventlive.js; none while it hides them)
 //   POST /api/events/:id/<action>             join {code} (a private rally); edit, delete, penalty, dsq (staff);
 //                                             reveal (a hidden event's set-up, on DRIVE: src/hidden.js), start, begin,
-//                                             stage, missed, dnf (the app); nominate, entryteam (its teams:
+//                                             stage, missed, dnf, ignored (a run it judged "doesn't count": why,
+//                                             0061) (the app); nominate, entryteam (its teams:
 //                                             src/leagueteams.js)
 // GET /l/:id/banner (the picture) and the cron's leagueDiscordTick are called from src/index.js.
 
@@ -1430,8 +1431,9 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
     // a public rally is joined by starting it, from an app that may: nothing else makes anyone a member (a hidden one's
     // set-up, DRIVE's 'reveal', is given before it); a call that fails after this joins nobody
     // (joined at the entry's INSERT below, once the start has passed every check: a refused one joins nobody)
-    if (action !== 'start' && action !== 'reveal') return err('join the league first', 403);
+    if (action !== 'start' && action !== 'reveal' && action !== 'ignored') return err('join the league first', 403);
   }
+  if (action === 'ignored') return ignoredRun(env, ev, me.steam_id, b, v, nStages, now);
   const entry = await env.DB.prepare('SELECT * FROM league_entries WHERE event_id = ? AND steam_id = ?').bind(ev.id, me.steam_id).first();
   if ((action === 'start' || action === 'begin' || action === 'reveal') && !canLegs(req) && needsLegs(JSON.parse(ev.stages))) {
     return err(`this rally has more days than the game takes at once (${LEG.days}): it is driven in legs, which needs a newer ACR Daily`, 426);
@@ -1577,6 +1579,28 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
     return json({ status: 'dnf', reason });
   }
   return err('not found', 404);
+}
+
+export const IGNORED_CODES = ['here', 'leg', 'rally', 'aids', 'settings'];
+
+/** A stage the app judged "doesn't count" (client leagueui.py _league_report_ignored): kept with why and what the app
+ *  read (event_ignored, 0061), so a driver's "my drives don't count" can be answered. Nothing in the event changes.
+ *  body: {no, code (IGNORED_CODES), reason, detail: {...}}. At most LIMITS.ignoredPerEntry per driver and event. */
+async function ignoredRun(env, ev, sid, b, v, nStages, now) {
+  const no = Math.round(+b.no);
+  const code = String(b.code || '');
+  if (!IGNORED_CODES.includes(code)) return json({ error: 'which reason?' }, 400);
+  let detail = null;
+  if (b.detail && typeof b.detail === 'object') {
+    detail = JSON.stringify(b.detail);
+    if (detail.length > LIMITS.ignoredDetail) detail = JSON.stringify({ cut: detail.slice(0, LIMITS.ignoredDetail - 20) });
+  }
+  const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM event_ignored WHERE event_id = ? AND steam_id = ?').bind(ev.id, sid).first();
+  if ((n && n.n) >= LIMITS.ignoredPerEntry) return json({ kept: false });
+  await env.DB.prepare(`INSERT INTO event_ignored (event_id, steam_id, stage_no, code, reason, detail, app_version, created)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)`).bind(ev.id, sid, no >= 0 && no < nStages ? no : null, code, text(b.reason, LIMITS.reason) || null,
+    detail, v, now).run();
+  return json({ kept: true });
 }
 
 // ------------------------------------------------------------------ holders: head-to-heads and cups (src/h2h.js, cups.js)

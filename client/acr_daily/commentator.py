@@ -22,8 +22,8 @@ important event waiting (PRIO), never two lines at once, an important one cuttin
 then after the lead (FOLLOW), a quiet run filled with chat. A line is picked among those of its event heard least
 lately (history.json in the settings folder: the same line not again soon, from one session to the next).
 
-Only while WATCH is on a stage (a REPLAY only while it plays at its own speed; not a COPILOT crew's co-driver), never over the stream overlay's own
-voice (broadcastfeed.talking: that one goes first), and only with SETTINGS > Commentary on (settings 'commentary':
+Only while WATCH is on a stage (a REPLAY only while it plays at its own speed; not a COPILOT crew's co-driver), and only with
+SETTINGS > Commentary on (settings 'commentary':
 {'on', 'text', 'volume'}). The player is Windows' own (winmm's MCI, the MP3 decoder every Windows has)."""
 import ctypes
 import json
@@ -147,6 +147,9 @@ CALLBACK_P = 0.5                  # a running joke that can come back now, befor
 CALLBACK_AFTER_S = 600.0          # ...not sooner than this after its first part
 JIMMIE_P = 0.2                   # a chat that's Jimmie's report from the roadside (J: lines), this often
 LEADER_P = 0.6                    # the studio's board: the day's #1 by name, when their line is recorded
+# the studio's pages talked through (Booth._studio_page): this many names a page at most, an extra name ('board') not
+# again within STUDIO_NAME_GAP_S, a gap said after a name this often; its lines wait this long at most
+STUDIO_NAMES_MAX, STUDIO_NAME_GAP_S, STUDIO_GAP_P, STUDIO_EXP_S = 4, 90.0, 0.7, 25.0
 SIGNOFF_AFTER_S = 120.0           # WATCH left after this long: their goodbye
 # David asking Ava first ("Ava, what happened there?"), this often, before her word: the event she answers with ->
 # his question's
@@ -237,6 +240,8 @@ WHEN_OF = {'wx_snow': 'snow', 'wx_lightsnow': 'snow', 'wx_blizzard': 'snow', 'wx
            'wx_storm': 'rain', 'wx_fog': 'fog', 'tod_night': 'night', 'tod_morning': 'morning',
            'tod_evening': 'evening', 'tod_dusk': 'evening'}
 GAP_S = {'chain': 0.35, 'high': 0.8, 'low': 2.2}   # silence before a line: a follow-up / an important one / the rest
+# a line with a number that can't be said, and none of its own kind can: one of these said instead (Booth._instead)
+INSTEAD = {'reporter_anon_time': 'reporter_call', 'reporter_time': 'reporter_call'}
 SAME_S = 14.0                     # the same event not again sooner (splits and finishes excepted)
 QUIET_S = (2.5, 5.0)              # a run with nothing said this long: chat (the user, 1 Dec 2026: "talk at most every
 #                                   5 seconds"; was 13-22 s)
@@ -1161,7 +1166,7 @@ class Booth:
 
     # ---- what is heard
     def push(self, event, now, prio=None, chain=False, exp=None, line=None, then=None, rest=None, vals=None,
-             rest_event='scene'):
+             rest_event='scene', studio=False):
         """An event waiting to be said (line: that very line, a driver's own, not one picked from the event's; then:
         Ava's event answering this question of David's; rest: the lines of a chat still to come after this one; vals:
         the numbers its line may say, {'TIME': ms, 'GAP': ms}, over the moment's own: self.vals)."""
@@ -1171,7 +1176,7 @@ class Booth:
         exp = exp if exp is not None else EXPIRE.get(event, EXPIRE.get(kind, EXPIRE_S))
         self.pending.append({'event': event, 'prio': PRIO.get(event, 1) if prio is None else prio, 'at': now,
                              'exp': now + exp, 'chain': chain, 'line': line, 'then': then, 'rest': rest,
-                             'vals': vals, 'rest_event': rest_event})
+                             'vals': vals, 'rest_event': rest_event, 'studio': studio})
 
     def chatting(self):
         """The two in the middle of a chat (a scene): its line on now, or its next one waiting."""
@@ -1249,20 +1254,15 @@ class Booth:
             can = [x for x in lines if slots_of(x) <= {k for k, v in vals.items() if v is not None}]
             line = pick(can, self.history, self.rnd)
         if line is None:
-            return False
+            return self._skip(item, now)
         path, ms = line.get('path') or (self.bank.path(line) if self.bank is not None else None), line.get('ms') or 2500
         if line.get('parts') and self.bank is not None:
             made = compose(self.bank, line, vals, self.rnd)
             if made is None:                                 # (its number can't be said now: another line of it)
-                if item.get('line') is not None or item.get('rest'):
-                    return False
-                rest = [x for x in self.bank.by_event.get(item['event']) or () if not x.get('parts')]
-                line = pick(rest, self.history, self.rnd)
+                line, made = self._instead(line, item, vals)
                 if line is None:
-                    return False
-                path, ms = self.bank.path(line), line.get('ms') or 2500
-            else:
-                path, ms = made
+                    return self._skip(item, now)
+            path, ms = made
         if self.player is not None and path:
             self.player.play(path, volume)
         if self.history is not None:
@@ -1273,7 +1273,8 @@ class Booth:
         if item['event'].startswith('carx_'):            # (a car's story: CARX_GAP_S from when it was said)
             self._carx_at = now
         self.now_line = {'line': line, 'event': item['event'], 'prio': item['prio'], 'at': now,
-                         'until': now + max(0.8, ms / 1000.0) + 0.15, 'voice': line.get('v')}
+                         'until': now + max(0.8, ms / 1000.0) + 0.15, 'voice': line.get('v'),
+                         'studio': item.get('studio')}
         self.last_said[item['event']] = now
         exp = (line.get('ms') or 2500) / 1000.0 + 5.0
         if item['event'] != 'scene':                     # (something else said: the chat is over, for now)
@@ -1324,6 +1325,34 @@ class Booth:
             if line.get('fun') and self.rnd.random() < LAUGH_P:     # (a funny one: the other one laughs)
                 self._laugh_at(line, now, p, exp)
         return True
+
+    def _instead(self, line, item, vals):
+        """A line with a number that can't be said now (the number unknown, or a clip of it missing): another line of
+        the same kind that can, else of INSTEAD's kind ("Jimmie's found a driver who did {TIME}!" -> "Over to Jimmie!").
+        -> (line, (path, ms)) or (None, None)."""
+        for ev in (line.get('e'), item['event'], INSTEAD.get(line.get('e'))):
+            others = [x for x in (self.bank.by_event.get(ev) or ()) if x.get('id') != line.get('id')] if ev else []
+            self.rnd.shuffle(others)
+            others.sort(key=lambda x: self.history.when.get(x['id'], 0) if self.history is not None and
+                        hasattr(self.history, 'when') else 0)
+            for x in others[:12]:
+                if not x.get('parts'):
+                    return x, (self.bank.path(x), x.get('ms') or 2500)
+                made = compose(self.bank, x, vals, self.rnd)
+                if made is not None:
+                    return x, made
+        return None, None
+
+    def _skip(self, item, now):
+        """A line of a chain that can't be said (its number not sayable now, none left to pick): the rest of the chain
+        goes on without it (it was dropped with it: Jimmie named a driver, then nothing, their voice message never
+        played, the user, 2 Dec 2026). -> False (nothing said now)."""
+        rest = item.get('rest')
+        if rest:
+            ev_next = item.get('rest_event') or 'scene'
+            self.push(ev_next, now, prio=item['prio'], chain=True, exp=12.0, line=rest[0], rest=rest[1:],
+                      rest_event=ev_next, vals=item.get('vals'))
+        return False
 
     def _laugh_at(self, line, now, prio, exp):
         """The other one laughing at this line (not at a laugh)."""
@@ -1505,16 +1534,7 @@ class Booth:
         page = view.get('studio')
         if page != self.studio_page and page:
             self._page_at = now
-            ld = view.get('leader') or {}
-            own = self.bank.name_line(ld.get('sid'), ld.get('name'), 'top') \
-                if page == 'top' and ld and self.bank is not None else None
-            if own is not None and self.rnd.random() < LEADER_P:   # ("Németh Roland is top of the board today.")
-                self.push('name_top', now, prio=PRIO['studio_top'], line=own)
-            elif self.rnd.random() < 0.8:
-                self.push('studio_' + page, now)
-            if page == 'top' and self.vals.get('TIME') and self.rnd.random() < TIME_SAID_P:   # ("The time to beat: ...")
-                self.push('leader_time' if self.rnd.random() < 0.5 else 'colour_leader_time', now + 0.001,
-                          prio=PRIO['studio_top'], chain=True, exp=12.0)
+            self._studio_page(page, view, now)
         self.studio_page = page
         shot = view.get('shot')
         if shot != self.shot and shot and view.get('car'):
@@ -1753,6 +1773,57 @@ class Booth:
         self.push('name_' + kind, now, line=own, exp=6.0)
         return True
 
+    def _studio_page(self, page, view, now):
+        """A studio page come up between cars: its call ("Here's the leaderboard!"), then the drivers it shows by name,
+        in its order (view['cast'], ig_watch.studio_cast): "X is top of the board today." "Y is second." "Four tenths
+        back." ... each their own recorded line (names.py: top, second, third, board, sector, stretch); the gaps from
+        the page's times. All of it marked 'studio': the page stays up until it's said (ig_watch._studio)."""
+        p = PRIO['studio_' + page] if 'studio_' + page in PRIO else PRIO['studio_top']
+        seq = []                                         # (event, line, vals)
+        cast = view.get('cast') or []
+        if view.get('ranked') and page == 'session':     # (RANKED: the session's leader, from its own view too)
+            cast = cast or ([dict(view['ranked']['leader'], role='top', gap=None)]
+                            if (view['ranked'] or {}).get('leader') else [])
+        if not cast and page == 'top' and view.get('leader'):   # (no cast from WATCH: the day's #1 at least)
+            cast = [dict(view['leader'], role='top', gap=None)]
+        lead_first = bool(cast) and cast[0]['role'] == 'top' and page == 'top' and self.bank is not None and \
+            self.bank.name_line(cast[0].get('sid'), cast[0].get('name'), 'top') is not None and self.rnd.random() < 0.35
+        if not lead_first:
+            seq.append(('studio_' + page, None, None))
+        said = self.__dict__.setdefault('name_at', {})
+        names = 0
+        for c in cast:
+            if names >= STUDIO_NAMES_MAX or self.bank is None:
+                break
+            own = self.bank.name_line(c.get('sid'), c.get('name'), c['role'])
+            if own is None:
+                continue
+            key = str(c.get('sid') or c.get('name') or '')
+            if c['role'] == 'board' and now - said.get(key, -1e9) < STUDIO_NAME_GAP_S:
+                continue                                 # (an extra name, not one just said)
+            said[key] = now
+            names += 1
+            seq.append(('name_' + c['role'], own, None))
+            if c['role'] == 'top' and page in ('top', 'stage') and self.vals.get('TIME') and \
+                    self.rnd.random() < TIME_SAID_P:     # ("The time to beat: seven sixteen point eight.")
+                seq.append(('leader_time' if self.rnd.random() < 0.5 else 'colour_leader_time', None, None))
+            gap = c.get('gap')
+            if gap and 0 < gap < 10 * 60000 and self.rnd.random() < STUDIO_GAP_P:
+                seq.append(('studio_gap', None, {'GAP': gap}))       # ("Four tenths back.")
+        if not names and self.rnd.random() < 0.2:        # (nobody named: sometimes the page goes by unsaid, as before)
+            return
+        for i, (ev, line, vals) in enumerate(seq):       # (all chained: said in this order, _next)
+            if line is None and self.bank is not None and not self.bank.has(ev):
+                continue
+            self.push(ev, now + i * 0.001, prio=p, chain=True, exp=STUDIO_EXP_S, line=line, vals=vals, studio=True)
+
+    def studio_talk(self, now=None):
+        """Still talking a studio page through (its call, its names): ig_watch keeps the page up meanwhile."""
+        now = self.clock() if now is None else now
+        n = self.now_line
+        return (n is not None and n.get('studio') and self.speaking(now)) or \
+            any(p.get('studio') and p['exp'] > now for p in self.pending)
+
     def _say_name(self, car, kind, now, prio=3, gap=NAME_GAP_S):
         """The driver's own recorded line of this kind ("Let's join Németh Roland on the stage."), if they have one and
         their name wasn't said in the last `gap` s -> pushed."""
@@ -1937,6 +2008,7 @@ def view_of(w, now):
     if fol is None:
         page = (w.__dict__.get('_studio_now') or (None, None))[0]
         view['studio'] = page if page in ('top', 'lines', 'sectors', 'stage', 'entry', 'session') else None
+        view['cast'] = list(w.__dict__.get('_studio_cast') or ()) if view['studio'] else []
         return view
     at = w.where(fol, now) or {}
     j = w.judge()
@@ -1986,6 +2058,24 @@ def app_lang():
         return i18n.lang()
     except Exception:
         return 'en'
+
+
+PREFETCH = False                 # (app.main: the running app fetches its pack at once; prefetch)
+
+
+def prefetch(a):
+    """The commentary's pack fetched as soon as the app starts (an update starts the new version, whose packs.json names
+    the new pack): in the background, not on the first TV watch any more (the user, 2 Dec 2026: "The commentators pack
+    should be downloaded immediately while updating the app, not while clicking TV mode"). Not with SETTINGS'
+    commentary off; asked again each minute (a failed download tried again after PACK_RETRY_S; commentary turned on).
+    Only in the running app (app.main sets PREFETCH): never from the tests' apps."""
+    if not PREFETCH:
+        return
+    try:
+        if opts(getattr(a, 's', {}) or {}).get('on', True):
+            lang_of_app()
+    except Exception:
+        pass
 
 
 def lang_of_app():
@@ -2156,7 +2246,7 @@ def pack_note(code=None):
             return _('Commentary: downloading (%d%% of %d MB).') % (int(100 * (s.get('progress') or 0)), mb)
         if s['state'] == 'failed':
             return _("Commentary: couldn't download it (%s). Trying again later.") % (s.get('error') or '?')
-        return _('Commentary: downloaded the first time you watch TV (%d MB).') % mb
+        return _('Commentary: downloaded when ACR Daily starts, with commentary on (%d MB).') % mb
     if s['state'] == 'ready':
         return _('Commentary in your language: ready.')
     if s['state'] == 'downloading':
@@ -2165,7 +2255,7 @@ def pack_note(code=None):
     if s['state'] == 'failed':
         return _("Commentary in your language: couldn't download it (%s). Trying again later; English until then.") % (
             s.get('error') or '?')
-    return _('Commentary in your language: downloaded the first time you watch (%d MB).') % mb
+    return _('Commentary in your language: downloaded when ACR Daily starts, with commentary on (%d MB).') % mb
 
 
 def booth(a=None):
@@ -2247,11 +2337,6 @@ def tick(ig, now=None):
     show.tick(a, session, True, b, o['music'] and r is None, view.get('car') is None, now)
     if show.quiet() and r is None:
         if b.speaking(now) or b.pending:
-            b.stop()
-        return
-    from . import broadcastfeed
-    if broadcastfeed.talking(now):                       # (the stream overlay's own voice: it goes first)
-        if b.speaking(now):
             b.stop()
         return
     from .tvshow import director
@@ -2346,6 +2431,11 @@ def _stage_up(a):
         return bool(p.alive()) and getattr(p, '_mode', None) not in (None, 'none')
     except Exception:
         return False
+
+
+def studio_talk(now=None):
+    """The booth still talking the studio's page through: ig_watch keeps it up."""
+    return _booth is not None and _booth.session is not None and bool(_booth.studio_talk(now))
 
 
 def talking(now=None):

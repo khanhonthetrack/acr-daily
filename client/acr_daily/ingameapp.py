@@ -44,8 +44,9 @@ TICK_MS = 100
 NAV_MS = 30                             # the wheel / pad looked at this often while the pages are on screen
 KEY_LATER_MS = 60                       # a wheel's arrow sent as a key this long after its press (appui.lua focus_guard)
 STATUS_S = 15.0                         # the app's status line shown over the pages this long after it changed
-QUIZ_W, QUIZ_BOTTOM = 860, 120          # the post-race interview over the stage: its width, its bottom off the screen's
-                                        # (bottom right: the game's results table is on the left, its buttons under it)
+QUIZ_W, QUIZ_TOP = 860, 150             # the post-race interview over the stage: its width, its top off the screen's
+                                        # (top left, under the timer, where the comment card was: the user, 2 Dec 2026,
+                                        # "make post race interview window on the left as before, not on the right")
 
 # the app's own nav (tabsui.NAV: RANKED in the builds that have it), then its icons as words
 # (the user, 22 Nov 2026: EVENTS (the dailies and the time trials, two sub-tabs: ig_events.py), RANKED, ONLINE RALLIES
@@ -463,7 +464,7 @@ class InGameApp:
             from . import questionnaire
             q = questionnaire.stage_panel(self.app, self._quiz_kit()) if not self._in_menus() else None
             if q is not None:
-                quiz = col(sp(fill=1), row(sp(fill=1), size(q, w=QUIZ_W), sp(w=24)), sp(h=QUIZ_BOTTOM), fill=1)
+                quiz = col(sp(h=QUIZ_TOP), row(sp(w=24), size(q, w=QUIZ_W), sp(fill=1)), sp(fill=1), fill=1)
         except Exception as e:
             from . import waiting
             waiting.note('interview overlay: %r' % (e,))
@@ -574,6 +575,8 @@ class InGameApp:
                 questionnaire.tab(self.app, n)
             elif what in ('rec', 'play', 'redo'):  # (its voice message: record / stop, listen as team radio, again)
                 questionnaire.voice(self.app, what)
+            elif what == 'hot':                   # (the comment key over the stage: appui.lua, questionnaire.hotkey)
+                questionnaire.hotkey(self.app)
         elif kind == 'card':                      # the card up, on the pages (card_bar): SEND, DRIVE, CLOSE
             card = self._card()
             if card is not None and arg in ('comment', 'drive', 'close'):

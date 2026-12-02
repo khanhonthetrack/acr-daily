@@ -2425,5 +2425,13 @@
  "TYPE": "ÉCRIRE",
  "TEAM RADIO": "RADIO D'ÉQUIPE",
  "AT THE STAGE": "SUR LA SPÉCIALE",
- "DAILY %d": "SPÉCIALE DU JOUR %d"
+ "DAILY %d": "SPÉCIALE DU JOUR %d",
+ "%dh %02dm": "%d h %02d min",
+ "%dm": "%d min",
+ "·   stages close in %s": "·   les spéciales ferment dans %s",
+ "YOUR COMMENT": "VOTRE COMMENTAIRE",
+ "Write a line first.": "Écris d'abord une ligne.",
+ "Commentary in your language: downloaded when ACR Daily starts, with commentary on (%d MB).": "Commentaires dans ta langue : téléchargés au lancement d'ACR Daily, commentaires activés (%d Mo).",
+ "Commentary: downloaded when ACR Daily starts, with commentary on (%d MB).": "Commentaires : téléchargés au lancement d'ACR Daily, commentaires activés (%d Mo).",
+ "we couldn't hear you. Check the microphone in SETTINGS › Microphone.": "on ne t'entend pas. Vérifie le micro dans PARAMÈTRES › Micro."
 }

@@ -2425,5 +2425,13 @@
  "TYPE": "ESCRIBIR",
  "TEAM RADIO": "RADIO DE EQUIPO",
  "AT THE STAGE": "EN EL TRAMO",
- "DAILY %d": "TRAMO DEL DÍA %d"
+ "DAILY %d": "TRAMO DEL DÍA %d",
+ "%dh %02dm": "%d h %02d min",
+ "%dm": "%d min",
+ "·   stages close in %s": "·   los tramos cierran en %s",
+ "YOUR COMMENT": "TU COMENTARIO",
+ "Write a line first.": "Escribe primero una línea.",
+ "Commentary in your language: downloaded when ACR Daily starts, with commentary on (%d MB).": "Comentarios en tu idioma: se descargan al iniciar ACR Daily, con los comentarios activados (%d MB).",
+ "Commentary: downloaded when ACR Daily starts, with commentary on (%d MB).": "Comentarios: se descargan al iniciar ACR Daily, con los comentarios activados (%d MB).",
+ "we couldn't hear you. Check the microphone in SETTINGS › Microphone.": "no se te oye. Revisa el micrófono en AJUSTES › Micrófono."
 }

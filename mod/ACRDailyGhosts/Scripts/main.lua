@@ -1390,7 +1390,44 @@ watching = nil                   -- {id, cam} from the app's file, or nil
 watch_route = nil                -- the road ahead of the followed car: {{X, Y}...} (the app's "route" line), or nil
 watch_aerial = nil               -- WATCH with nobody to follow: the whole stage's road {{X, Y}...} ("aerial"), or nil
 local W = {cam = nil, world = nil, on = false, yaw = nil, t = nil, loc = nil, set_t = -1e9, shot = nil, last = nil,
-           aim = nil, fov = nil, heli = nil}
+           aim = nil, fov = nil, heli = nil,
+           ROAD_HALF = 750, OFF_MAX = 900}
+
+-- A TV camera's sight a -> b over the road (route R, {{X, Y}...}): the longest stretch of it (cm) further than ROAD_HALF
+-- from the road's centre line; the camera's own few metres by the road and the car's end not counted. Leaves and
+-- bushes have no collision, so the sight traces went through them (the user's TV, 2 Dec 2026: the car hidden in trees,
+-- seen across the inside of a bend): a camera that looks along the road, not across the woods beside it, sees the car.
+function W.off_road(R, a, b)
+    local dx, dy = b[1] - a[1], b[2] - a[2]
+    local len = math.sqrt(dx * dx + dy * dy)
+    if not R or #R < 2 or len < 1 then return 0 end
+    local n = math.max(1, math.floor(len / 200))
+    local half2 = W.ROAD_HALF * W.ROAD_HALF
+    local run, worst = 0, 0
+    for k = 0, n do
+        local along = len * k / n
+        local off = false
+        if along > 600 and len - along > 300 then
+            local px, py = a[1] + dx * k / n, a[2] + dy * k / n
+            off = true
+            for i = 1, #R - 1 do
+                local ax, ay = R[i][1], R[i][2]
+                local sx, sy = R[i + 1][1] - ax, R[i + 1][2] - ay
+                local l2 = sx * sx + sy * sy
+                local u = l2 > 0 and math.max(0, math.min(1, ((px - ax) * sx + (py - ay) * sy) / l2)) or 0
+                local ex, ey = ax + sx * u - px, ay + sy * u - py
+                if ex * ex + ey * ey <= half2 then off = false break end
+            end
+        end
+        if off then
+            run = run + len / n
+            if run > worst then worst = run end
+        else
+            run = 0
+        end
+    end
+    return worst
+end
 local VIEWS = {chase = {-650, 0, 210, 70}, far = {-1250, 0, 420, 60}, high = {-700, 0, 1250, 60},
                side = {80, 620, 140, 55}, front = {760, 0, 150, 55}}       -- along, across, up (cm), field of view
 -- on the car (cm from its root, on the ground under its middle): forward, left, up; pitch (down -), yaw (degrees), fov
@@ -1839,14 +1876,16 @@ local function tv_place(c, world)
                 if gz and math.abs(gz - gz_a) < 2500 then
                     local cam = {x, y, gz + math.random(130, 230)}
                     -- it sees the road there, and three places on the road the car comes along
-                    local sees = clear(world, cam, road, {c.actor})
+                    local sees = clear(world, cam, road, {c.actor}) and W.off_road(R, cam, road) <= W.OFF_MAX
+                    local wait = nil                     -- (where the car comes into its view: looked at till then)
                     for _, back_i in ipairs({2, 4, 7}) do
                         if not sees then break end
                         local q = R[math.max(bi + 1, ai - back_i)]
                         local gz_q = ground_far(world, q[1], q[2], gz_a, {c.actor}) or gz_a
-                        sees = clear(world, cam, {q[1], q[2], gz_q + 110}, {c.actor}, 500)
+                        wait = {q[1], q[2], gz_q + 110}
+                        sees = clear(world, cam, wait, {c.actor}, 500) and W.off_road(R, cam, wait) <= W.OFF_MAX
                     end
-                    if sees then return {pos = cam, road = road} end
+                    if sees then return {pos = cam, road = road, wait = wait} end
                 end
             end
         end
@@ -1875,7 +1914,7 @@ local function new_shot(name, t, c, world)
     if name == "tv" then
         local at = tv_place(c, world)
         if not at then return nil end
-        s.pos, s.min_d, s.blocked = at.pos, 1e18, nil
+        s.pos, s.min_d, s.blocked, s.wait, s.seen = at.pos, 1e18, nil, at.wait, false
         s.ends = t + 18
     else
         local h = HOLD[name] or {5, 8}
@@ -2171,15 +2210,24 @@ function watch_tick(pc, me, t)
         -- gone past (further than its nearest by 30 m), or hidden from it a while: the next shot
         if d > s.min_d + 3000 and s.min_d < 8000 then s.ends = math.min(s.ends, t + 0.2) end
         if frame % 5 == 0 and d < 16000 then
-            if clear(world, loc, target, {c.actor}, 350) then s.blocked = nil
+            local sees = clear(world, loc, target, {c.actor}, 350)
+            -- (coming: its sight along the road too; gone past, the road behind it is no longer in the route)
+            if sees and d <= s.min_d + 200 and watch_route then
+                sees = W.off_road(watch_route, loc, target) <= W.OFF_MAX
+            end
+            if sees then s.blocked, s.seen = nil, true
             elseif not s.blocked then s.blocked = t
-            elseif t - s.blocked > 1.4 and t - s.t0 > 2.5 then s.ends = t end
+            elseif s.seen and t - s.blocked > 1.0 then s.ends = t end  -- (lost behind something once seen: cut)
         end
         if t - s.t0 > 9 and s.min_d > 9000 then s.ends = t end       -- (it isn't coming: the road went elsewhere)
-        -- the camera turns after the car a little late, and zooms to keep it about the same size
-        W.aim = W.aim and vadd(W.aim, {target[1] - W.aim[1], target[2] - W.aim[2], target[3] - W.aim[3]}, math.min(1, dt * 7)) or target
+        if not s.seen and t - s.t0 > 8 then s.ends = t end            -- (never in its view: no more waiting)
+        -- till the car is in its view the camera looks where it will come (not at trees or the ground between,
+        -- the user's TV, 2 Dec 2026); then it turns after the car a little late, and zooms to keep it about the same size
+        local look = (s.seen or not s.wait) and target or s.wait
+        local dl = vlen({look[1] - loc[1], look[2] - loc[2], look[3] - loc[3]})
+        W.aim = W.aim and vadd(W.aim, {look[1] - W.aim[1], look[2] - W.aim[2], look[3] - W.aim[3]}, math.min(1, dt * 7)) or look
         rot = look_rot(loc, W.aim)
-        local f = math.max(7, math.min(62, math.deg(2 * math.atan(1150 / math.max(1, d)))))
+        local f = math.max(7, math.min(62, math.deg(2 * math.atan(1150 / math.max(1, s.seen and d or dl)))))
         W.fov = W.fov and W.fov + (f - W.fov) * math.min(1, dt * 3) or f
         fov = W.fov
     elseif CAR_CAMS[s.name] and (function()
@@ -2259,6 +2307,12 @@ function watch_tick(pc, me, t)
         loc = W.heli
         rot = look_rot(loc, target)
         fov = 38
+        -- (the car under trees, the helicopter looking at the canopy: the next shot, the user's TV, 2 Dec 2026)
+        if frame % 5 == 0 then
+            if clear(world, loc, target, {c.actor}, 350) then s.blocked = nil
+            elseif not s.blocked then s.blocked = t
+            elseif t - s.blocked > 1.0 and t - s.t0 > 1.5 then s.ends = t end
+        end
     else
         local vw = VIEWS[s.name] or VIEWS.chase
         local yr = math.rad(W.yaw)

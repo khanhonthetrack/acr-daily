@@ -1016,6 +1016,8 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         self.refresh_unread()
         self.refresh_driver()
         self.refresh_community()                   # (HOME's COMMUNITY tile; a time trial's track; after a game update: communityui.py)
+        from . import commentator                  # (the commentary's pack: now, not on the first TV watch)
+        commentator.prefetch(self)
         threading.Thread(target=self.flush_leagues, daemon=True).start()
         threading.Thread(target=self.check_update, args=(True,), daemon=True).start()
         self._resume_waiting()
@@ -1204,7 +1206,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             self._lbl(head, 'ACR DAILY', font=(FONT_C, 15), fg=WHITE).pack(side='left')
         tk.Label(head, text=_('BETA'), bg=BG, fg=ACC_TEXT, font=(FONT_C, 10), padx=5, pady=0, highlightthickness=1,
                  highlightbackground=ACC).pack(side='left', padx=(10, 0))   # still being built: bugs are expected
-        # top right, as RaceRoom's clock: when the dailies close ("STAGES CLOSE IN 7:40"), the time in white between the
+        # top right, as RaceRoom's clock: when the dailies close ("STAGES CLOSE IN 7h 40m"), the time in white between the
         # words in grey (around it as the language puts them: "A SZAKASZOK 7:40 MÚLVA ZÁRULNAK"); _tick keeps it
         ends = self.ends_f = tk.Frame(head, bg=BG)
         ends.pack(side='right')
@@ -1741,11 +1743,18 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         if cb is None:
             from . import cardbuttons
             cb = self._card_buttons = cardbuttons.CardButtons(self)
-        pressed = cb.tick() if (drawn and cards) or cb.capturing else []
+        from . import questionnaire
+        quiz_up = not cards and questionnaire.stage_state(self) is not None   # (the interview over the stage)
+        pressed = cb.tick() if (drawn and (cards or quiz_up)) or cb.capturing else []
         if not cards:
             self._card_typing = False
         for action in pressed:
             from . import ingamenav
+            if quiz_up:                                # (COMMENT: the comment key, as F9 does it there: appui.lua)
+                if action == 'comment':
+                    k = self.ingame_keys().get('comment', 'F9')
+                    ingamenav.press_key(0x6F + int(k[1:]))
+                continue
             typing = getattr(self, '_card_typing', False)
             if action == 'close':
                 if typing:
@@ -2858,6 +2867,8 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
                 self.refresh_tt_board()
         threading.Thread(target=self.api.flush, args=(self._runs_sent,), daemon=True).start()
         threading.Thread(target=self.flush_leagues, daemon=True).start()
+        from . import commentator                  # (its pack, if not here yet: a failed download tried again)
+        commentator.prefetch(self)
         self.root.after(60000, self.periodic)
 
     def _runs_sent(self):
@@ -3035,14 +3046,8 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             'no save read' if known is None else len(known)))
         if not practice:
             self.sub_l.configure(text=(_('Finished.') + ' ') + waiting.HINT)
-        if kind == 'daily' and not practice and result.get('status') in ('finished', 'dnf'):
-            # the post-race interview from the finish line, over the game's results screen (questionnaire.py: its SEND
-            # waits for the run on the server; the user, 1 Dec 2026, "I didn't see it at the stage")
-            try:
-                self._offer_daily_comment(dict(result, challengeId=ch.get('id') or result.get('challengeId')),
-                                          {'status': result.get('status'), 'totalMs': result.get('totalMs')}, early=True)
-            except Exception:
-                pass
+        # (no post-race interview from the finish line any more: it distracted drivers who can still get a penalty after
+        # crossing it, the user, 2 Dec 2026; it comes once the run is on the server: _offer_daily_comment)
         if len(self.awaiting) == 1:
             self._official_watch = saveslot.SaveWatch()
             self.root.after(OFFICIAL_CHECK_MS, self._check_official)
@@ -3833,7 +3838,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         elif ch and ch.get('endsAt') and self.layout_narrow:     # (a wide window: in the header, _show_ends)
             left = int(ch['endsAt'] / 1000 - time.time())
             if left > 0:
-                ends = ('   ' + _('·   stages close in %d:%02d')) % (left // 3600, left % 3600 // 60)
+                ends = '   ' + _('·   stages close in %s') % i18n.time_left(left)
         foot = 'v%s%s%s%s%s' % (__version__, ends, '   ·   ' + n_('%d run waiting to send', '%d runs waiting to send', pending) % pending if pending else '',
                                 '   ·   ' + self.net_msg if self.net_msg and ch else '',
                                 '   ·   ' + self.update_msg if self.update_msg else '')
@@ -3841,10 +3846,10 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             self.foot_l.configure(text=foot, fg=ACC_TEXT if self.update_msg else MUTED)
 
     def _show_ends(self, ch):
-        """The header's top right: when the dailies close, 'STAGES CLOSE IN 7:40' (nothing before they are in, or once
+        """The header's top right: when the dailies close, 'STAGES CLOSE IN 7h 40m' (nothing before they are in, or once
         they have closed)."""
         left = int(ch['endsAt'] / 1000 - time.time()) if ch and ch.get('endsAt') else 0
-        texts = ((self._ends_words[0], '%d:%02d' % (left // 3600, left % 3600 // 60), self._ends_words[1]) if left > 0
+        texts = ((self._ends_words[0], i18n.time_left(left), self._ends_words[1]) if left > 0
                  else ('', '', ''))
         for l, text in zip(self.ends_l, texts):
             if l.cget('text') != text:
@@ -4593,6 +4598,8 @@ def main():
         single.tell_running()
         return
     App.start_hidden = True                          # (seen first as the launcher: launcher.show puts it on the screen)
+    from . import commentator                        # (the commentary's pack fetched as the app starts: never in tests)
+    commentator.PREFETCH = True
     app = App()
     # real cars in the game: the game mod goes in when ghost cars want it and out when they don't (only here, never
     # in tests: it works on the real game folder)

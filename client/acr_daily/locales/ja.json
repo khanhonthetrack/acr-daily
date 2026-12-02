@@ -2375,5 +2375,13 @@
  "TYPE": "入力",
  "TEAM RADIO": "チーム無線",
  "AT THE STAGE": "ステージで",
- "DAILY %d": "デイリー %d"
+ "DAILY %d": "デイリー %d",
+ "%dh %02dm": "%d時間%02d分",
+ "%dm": "%d分",
+ "·   stages close in %s": "·   ステージ終了まで %s",
+ "YOUR COMMENT": "あなたのコメント",
+ "Write a line first.": "まず一行書いてください。",
+ "Commentary in your language: downloaded when ACR Daily starts, with commentary on (%d MB).": "あなたの言語の実況: 実況がオンなら ACR Daily の起動時にダウンロードします (%d MB)。",
+ "Commentary: downloaded when ACR Daily starts, with commentary on (%d MB).": "実況: 実況がオンなら ACR Daily の起動時にダウンロードします (%d MB)。",
+ "we couldn't hear you. Check the microphone in SETTINGS › Microphone.": "声が聞こえません。設定 › マイク でマイクを確認してください。"
 }

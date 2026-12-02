@@ -28,19 +28,43 @@ def sha256_of(path):
     return h.hexdigest()
 
 
+PACK_FORMAT = b'2'   # (in the version: a pack made again with the same bank.json is a new one, fetched again)
+
+
+def bank_files(bank):
+    """Every file bank.json points at: each line's, each piece of a line with a number in it (the words after the
+    number are a file of their own: commentator.compose), the numbers' clips, the drivers' name lines. (Before 2 Dec
+    2026 only each line's first file and the names went in: every "They did {TIME}! Go on..." failed in the game, and
+    with it the reporter's whole segment and the driver's team radio, the user: "jimmie is with some driver xxx but
+    then nothing happens. I cant hear any voice message".)"""
+    out = set()
+
+    def line(x):
+        if x.get('f'):
+            out.add(x['f'])
+        for p in x.get('parts') or ():
+            if p.get('f'):
+                out.add(p['f'])
+    for x in bank.get('lines') or ():
+        line(x)
+    for clips in (bank.get('nums') or {}).values():
+        for c in clips.values():
+            line(c)
+    for d in (bank.get('names') or {}).values():
+        for x in d['lines'].values():                  # (English: several of each kind, a list)
+            for y in (x if isinstance(x, list) else [x]):
+                line(y)
+    return out
+
+
 def pack(lang):
     folder = os.path.join(HERE, 'recorded', lang)          # (record.out_folder)
     bank_path = os.path.join(folder, 'bank.json')
     with open(bank_path, 'rb') as f:
         bank_raw = f.read()
     bank = json.loads(bank_raw)
-    version = hashlib.sha256(bank_raw).hexdigest()[:10]
-    named = set()
-    for d in (bank.get('names') or {}).values():
-        for x in d['lines'].values():                  # (English: several of each kind, a list)
-            for y in (x if isinstance(x, list) else [x]):
-                named.add(y['f'])
-    files = ['bank.json'] + sorted({x['f'] for x in bank['lines']} | named)
+    version = hashlib.sha256(bank_raw + PACK_FORMAT).hexdigest()[:10]
+    files = ['bank.json'] + sorted(bank_files(bank))
     missing = [f for f in files if not os.path.exists(os.path.join(folder, f))]
     if missing:
         raise SystemExit('%s: %d files of bank.json missing, e.g. %s' % (lang, len(missing), missing[:3]))

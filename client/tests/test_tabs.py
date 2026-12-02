@@ -230,7 +230,7 @@ class Nav(Harness):
         a.cups_data = the_cups()
         a.league_events = [{'id': 1, 'kind': 'league', 'status': 'open'}, {'id': 2, 'kind': 'cup', 'status': 'open'}]
         with mock.patch('acr_daily.homeui.time.time', return_value=NOW / 1000):
-            self.assertEqual(badge('daily'), 'CLOSES IN 2:00')
+            self.assertEqual(badge('daily'), 'CLOSES IN 2h 00m')
         self.assertEqual([badge(k) for k in ('league', 'h2h', 'cup')],
                          ['1 OPEN', '%d TO ANSWER' % len(challenges()['incoming']), 'YOUR MATCH'])
 
@@ -302,7 +302,7 @@ class Ends(unittest.TestCase):
         shown = lambda: [l.cget('text') for l in a.ends_l]    # noqa: E731
         with mock.patch('acr_daily.app.time.time', return_value=1000.0):
             a._show_ends({'endsAt': (1000 + 2 * 3600 + 5 * 60 + 30) * 1000})
-            self.assertEqual(shown(), ['A SZAKASZOK', '2:05', 'MÚLVA ZÁRULNAK'])
+            self.assertEqual(shown(), ['A SZAKASZOK', '2h 05m', 'MÚLVA ZÁRULNAK'])   # (not 2:05: the user, 2 Dec 2026)
             for ch in ({'endsAt': 999000}, {}, None):            # closed, or not in yet
                 a._show_ends(ch)
                 self.assertEqual(shown(), ['', '', ''])

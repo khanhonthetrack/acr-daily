@@ -31,10 +31,14 @@ import { dropCached } from './cache.js';
 import { badWord } from './wordfilter.js';
 import { QUESTIONS } from './questions.js';
 
-export const COMMENT = { maxLen: 200, eventDays: 7, mine: 20, adminDays: 7, adminList: 200, liveMs: 6 * 3600000, liveList: 40 };
+// (liveMs: how far back TV takes the drivers' answers; a voice message, for as long as it is kept, up to liveVoices of
+// them ahead of the liveList newest answers: the user, 2 Dec 2026, none heard on TV all evening, the day's two from the
+// morning were over 6 h old)
+export const COMMENT = { maxLen: 200, eventDays: 7, mine: 20, adminDays: 7, adminList: 200, liveMs: 6 * 3600000, liveList: 40,
+  liveVoices: 20 };
 // The post-race interview's voice message (0060): a WAV, mono 16-bit, 8 to 22.05 kHz, 20 s at most (a little over
 // allowed: the app stops at 20; the user, 1 Dec 2026, 30 before), kept three days
-export const COMMENT_VOICE = { maxMs: 21000, maxBytes: 1_000_000, keepMs: 3 * 86400000 };
+export const COMMENT_VOICE = { maxMs: 21000, maxBytes: 1_000_000, keepMs: 3 * 86400000, minPeak: 328 };   // (minPeak: -40 dBFS)
 
 /** A WAV's facts from its header: {rate, ms} for mono 16-bit PCM at 8..22.05 kHz, else null. */
 export function wavInfo(bytes) {
@@ -51,7 +55,12 @@ export function wavInfo(bytes) {
     o += 8 + n + (n & 1);
   }
   if (!fmt || data == null || fmt.tag !== 1 || fmt.ch !== 1 || fmt.bits !== 16 || fmt.rate < 8000 || fmt.rate > 22050) return null;
-  return { rate: fmt.rate, ms: Math.round(data / 2 / fmt.rate * 1000) };
+  // its loudest sample (of 32767): a recording made with a muted or wrong microphone is silence (peak 1), and TV's
+  // radio made it static (the user, 2 Dec 2026: "they all sound like some noise")
+  let peak = 0;
+  const start = o + 8, n = Math.floor(data / 2);
+  for (let i = 0; i < n; i++) { const v = Math.abs(dv.getInt16(start + 2 * i, true)); if (v > peak) peak = v; }
+  return { rate: fmt.rate, ms: Math.round(data / 2 / fmt.rate * 1000), peak };
 }
 
 /** The voice messages to delete now (the user, 1 Dec 2026: "voice recordings are removed immediately after daily
@@ -93,16 +102,24 @@ export function answerOf(b) {
  *  each driver's time on that daily (their best finish) or how their run ended; and the poll of the question answered
  *  most there today. -> {answers: [{id, steamId, name, q, a, updated, ms, status}], poll: {q, counts, n} | null} */
 export async function liveAnswers(env, t, now) {
-  const sql = (voice) => `SELECT c.id, c.steam_id, p.name, c.q, c.a, c.updated,
-      (SELECT MIN(r.total_ms) FROM runs r WHERE r.steam_id = c.steam_id AND r.date = ?2 AND r.slot = ?3 AND r.status = 'finished') AS ms,
-      (SELECT r.status FROM runs r WHERE r.steam_id = c.steam_id AND r.date = ?2 AND r.slot = ?3 ORDER BY r.id DESC LIMIT 1) AS status
+  // (a daily's time: their best finish there; a ranked stage's (t.kind 'event', the user, 2 Dec 2026: "Players should be
+  // able to record and upload message for each (daily or ranked) event. And everyone else should be able to hear it"):
+  // its stage time with the game's penalties, retired: a DNF)
+  const timeSql = t.kind === 'event'
+    ? `(SELECT s.time_ms + s.penalty_ms FROM league_stage_times s WHERE s.event_id = ?2 AND s.steam_id = c.steam_id AND s.stage_no = ?3 AND s.retired IS NULL) AS ms,
+      (SELECT CASE WHEN s.retired IS NULL THEN 'finished' ELSE 'dnf' END FROM league_stage_times s WHERE s.event_id = ?2 AND s.steam_id = c.steam_id AND s.stage_no = ?3) AS status`
+    : `(SELECT MIN(r.total_ms) FROM runs r WHERE r.steam_id = c.steam_id AND r.date = ?2 AND r.slot = ?3 AND r.status = 'finished') AS ms,
+      (SELECT r.status FROM runs r WHERE r.steam_id = c.steam_id AND r.date = ?2 AND r.slot = ?3 ORDER BY r.id DESC LIMIT 1) AS status`;
+  const sql = (voice) => `SELECT c.id, c.steam_id, p.name, c.q, c.a, c.updated, ${timeSql}
       ${voice ? `, (SELECT v.id FROM comment_voice v WHERE v.target = c.target AND v.steam_id = c.steam_id AND v.created > ?6) AS voice,
       (SELECT v.ms FROM comment_voice v WHERE v.target = c.target AND v.steam_id = c.steam_id AND v.created > ?6) AS voice_ms` : ''}
       FROM comments c JOIN players p ON p.steam_id = c.steam_id
-     WHERE c.target = ?1 AND c.hidden = 0 AND p.banned = 0 AND c.updated > ?4 AND (c.q IS NOT NULL${voice
-       ? ' OR EXISTS (SELECT 1 FROM comment_voice v WHERE v.target = c.target AND v.steam_id = c.steam_id AND v.created > ?6)' : ''})
-     ORDER BY c.updated DESC LIMIT ?5`;
-  const binds = [t.target, t.date, t.slot, now - COMMENT.liveMs, COMMENT.liveList, now - COMMENT_VOICE.keepMs];
+     WHERE c.target = ?1 AND c.hidden = 0 AND p.banned = 0 AND ${voice
+       ? `((c.updated > ?4 AND c.q IS NOT NULL) OR EXISTS (SELECT 1 FROM comment_voice v WHERE v.target = c.target AND v.steam_id = c.steam_id AND v.created > ?6))
+     ORDER BY voice IS NOT NULL DESC, c.updated DESC LIMIT ?5 + ?7`
+       : 'c.updated > ?4 AND c.q IS NOT NULL ORDER BY c.updated DESC LIMIT ?5'}`;
+  const binds = [t.target, t.kind === 'event' ? t.eventId : t.date, t.kind === 'event' ? t.no : t.slot,
+    now - COMMENT.liveMs, COMMENT.liveList, now - COMMENT_VOICE.keepMs, COMMENT.liveVoices];
   let { results } = await env.DB.prepare(sql(true)).bind(...binds).all().catch(() => ({ results: null }));
   if (!results) {           // (no voice table yet: 0060; no q / a yet: 0059)
     ({ results } = await env.DB.prepare(sql(false)).bind(...binds.slice(0, 5)).all().catch(() => ({ results: [] })));
@@ -298,6 +315,7 @@ export async function commentsApi(req, env, path, url, me, sameOrigin, now, { js
     if (!info) return err('a voice message is a mono 16-bit WAV');
     if (info.ms > COMMENT_VOICE.maxMs) return err('a voice message is 20 seconds at most', 413);
     if (info.ms < 500) return err('that recording is empty');
+    if (info.peak < COMMENT_VOICE.minPeak) return err('that recording is silent: check the microphone in SETTINGS › Microphone', 422);
     const ok = await mayComment(env, t, me.steam_id, now);
     if (ok.error) return err(ok.error, ok.status);
     const old = await env.DB.prepare('SELECT id FROM comments WHERE target = ? AND steam_id = ?').bind(t.target, me.steam_id).first();
@@ -314,7 +332,12 @@ export async function commentsApi(req, env, path, url, me, sameOrigin, now, { js
 
   if (path === '/api/comments/live' && req.method === 'GET') {   // TV's reporter and poll (liveAnswers)
     const t = parseTarget(url.searchParams.get('on'));
-    if (!t || t.kind !== 'daily') return err('a daily: on=YYYY-MM-DD/slot');
+    if (!t || (t.kind !== 'daily' && t.kind !== 'event')) return err('a daily (on=YYYY-MM-DD/slot) or a ranked stage (on=event:id/no)');
+    if (t.kind === 'event') {     // (a ranked rally's stage only: other events' comments are for whoever runs them)
+      const l = await env.DB.prepare('SELECT l.kind FROM league_events e JOIN leagues l ON l.id = e.league_id WHERE e.id = ?')
+        .bind(t.eventId).first();
+      if (!l || l.kind !== 'live') return err('a ranked stage only', 404);
+    }
     return json(await liveAnswers(env, t, now));
   }
 

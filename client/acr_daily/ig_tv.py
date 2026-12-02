@@ -259,9 +259,9 @@ def _rewatch(a, slot):
 
 
 def _talking(now):
-    """A commentator mid-line: the stream overlay's voice (broadcastfeed) or WATCH's own (commentator.py)."""
-    from . import broadcastfeed, commentator
-    return broadcastfeed.talking(now) or commentator.talking(now)
+    """A commentator mid-line (commentator.py)."""
+    from . import commentator
+    return commentator.talking(now)
 
 
 def _in_menus(a):

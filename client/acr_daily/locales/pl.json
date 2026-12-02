@@ -2469,5 +2469,13 @@
  "TYPE": "PISZ",
  "TEAM RADIO": "RADIO ZESPOŁU",
  "AT THE STAGE": "NA ODCINKU",
- "DAILY %d": "ODCINEK DNIA %d"
+ "DAILY %d": "ODCINEK DNIA %d",
+ "%dh %02dm": "%d godz. %02d min",
+ "%dm": "%d min",
+ "·   stages close in %s": "·   odcinki zamykają się za %s",
+ "YOUR COMMENT": "TWÓJ KOMENTARZ",
+ "Write a line first.": "Najpierw napisz jedną linijkę.",
+ "Commentary in your language: downloaded when ACR Daily starts, with commentary on (%d MB).": "Komentarz w twoim języku: pobierany przy starcie ACR Daily, gdy komentarz jest włączony (%d MB).",
+ "Commentary: downloaded when ACR Daily starts, with commentary on (%d MB).": "Komentarz: pobierany przy starcie ACR Daily, gdy komentarz jest włączony (%d MB).",
+ "we couldn't hear you. Check the microphone in SETTINGS › Microphone.": "nie słychać cię. Sprawdź mikrofon w USTAWIENIA › Mikrofon."
 }

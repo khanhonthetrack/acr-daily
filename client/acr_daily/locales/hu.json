@@ -2375,5 +2375,13 @@
  "TYPE": "GÉPELÉS",
  "TEAM RADIO": "CSAPATRÁDIÓ",
  "AT THE STAGE": "A SZAKASZNÁL",
- "DAILY %d": "NAPI SZAKASZ %d"
+ "DAILY %d": "NAPI SZAKASZ %d",
+ "%dh %02dm": "%d ó %02d p",
+ "%dm": "%d p",
+ "·   stages close in %s": "·   a szakaszok %s múlva zárulnak",
+ "YOUR COMMENT": "A HOZZÁSZÓLÁSOD",
+ "Write a line first.": "Előbb írj egy sort.",
+ "Commentary in your language: downloaded when ACR Daily starts, with commentary on (%d MB).": "Kommentár a nyelveden: az ACR Daily indulásakor töltődik le, ha a kommentár be van kapcsolva (%d MB).",
+ "Commentary: downloaded when ACR Daily starts, with commentary on (%d MB).": "Kommentár: az ACR Daily indulásakor töltődik le, ha a kommentár be van kapcsolva (%d MB).",
+ "we couldn't hear you. Check the microphone in SETTINGS › Microphone.": "nem hallunk. Nézd meg a mikrofont: BEÁLLÍTÁSOK › Mikrofon."
 }

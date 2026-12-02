@@ -1,0 +1,30 @@
+# A driver's voice message played again on TV, for the viewers who missed it (tvshow.Reporter.tell: a team radio heard
+# before, or sent a while ago). The booth recalls it, the radio plays, a word back (radio_react). The user, 2 Dec 2026:
+# "if you have relevant voice messages (e.g. from the dailies) then let commentators recall or replay the answer for
+# those tuning in". Lines without "daily" are the ones RANKED TV can use.
+
+## radio_recall | lead | normal
+For those just joining us, here's a message one of the drivers left Jimmie earlier!
+If you've just tuned in, you missed this one. Let's play it again!
+In case you missed it, here's one of today's team radios!
+For everyone who's just arrived, a message we had earlier from the stage!
+Let's go back to a team radio from earlier. Have a listen!
+New viewers, you'll want to hear this one. Team radio from earlier!
+A quick replay of a message Jimmie got earlier. Here it is!
+We heard this one a little while ago. For those just joining us, here it is again!
+Let's replay one of the messages from the stage today!
+Just tuned in? Here's what one of the drivers told us earlier!
+Worth hearing twice, this one! A team radio from earlier!
+For the folks just joining us, here's a voice from the stage!
+Here's one of the best messages of the day so far. Let's hear it again!
+If you missed it the first time, here's that team radio again!
+
+## radio_recall | colour | normal
+For anyone who missed it, here's one of the messages from earlier.
+Let's hear this one again, David. It's a good one.
+For our new viewers, a team radio from earlier on.
+I loved this message. Let's play it again for those just joining us.
+A little reminder of what the drivers have been telling us. Here it is.
+In case you missed it earlier, here's one of the drivers on the radio.
+This one's worth another listen. Team radio from earlier.
+For everyone who's just tuned in, a voice from the stage.

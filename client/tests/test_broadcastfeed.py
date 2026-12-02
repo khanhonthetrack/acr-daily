@@ -36,20 +36,7 @@ class Feed(unittest.TestCase):
                 self.end_headers()
                 self.wfile.write(body)
 
-            def do_POST(self):
-                got = json.loads(self.rfile.read(int(self.headers['Content-Length'])))
-                posts.append((self.path, self.headers.get('Authorization'), got))
-                body = json.dumps({'on': True, 'tv': True, 'line': 'about ' + got['screen']['driver']}).encode()
-                self.send_response(200)
-                self.send_header('Content-Type', 'application/json')
-                self.send_header('Content-Length', str(len(body)))
-                self.end_headers()
-                self.wfile.write(body)
-        self.posts = posts = []
         bf.stop()                                  # (one another test left serving: this test's own, to its site)
-        bf.set_screen(None)
-        bf.talk(0)
-        self.token = None
         self.site = http.server.HTTPServer(('127.0.0.1', 0), Site)
         threading.Thread(target=self.site.serve_forever, daemon=True).start()
         self.addCleanup(self.site.server_close)
@@ -57,7 +44,7 @@ class Feed(unittest.TestCase):
         p = mock.patch.object(bf, 'PORT', 0)
         p.start()
         self.addCleanup(p.stop)
-        self.assertTrue(bf.start('http://127.0.0.1:%d/' % self.site.server_address[1], lambda: self.token))
+        self.assertTrue(bf.start('http://127.0.0.1:%d/' % self.site.server_address[1]))
         self.addCleanup(bf.stop)
         self.base = 'http://127.0.0.1:%d' % bf._server.server_address[1]
 
@@ -95,30 +82,9 @@ class Feed(unittest.TestCase):
         self.assertEqual(self.get('/api/v1/events/5')[0], 200)
         self.assertEqual(self.get('/admin')[0], 404)
         self.assertEqual(self.get('/api/admin/review')[0], 404)
+        self.assertEqual(self.get('/talk.json?s=6')[0], 404)                # (no voice of its own to hold TV for)
         self.assertEqual(bf._server.server_address[0], '127.0.0.1')
 
-
-    def test_the_commentator_told_what_tv_shows_signed_in_and_the_voice_holding_the_cut(self):
-        path = '/api/broadcast/dailies/commentary'
-        self.assertEqual(self.get(path)[1], 'site:' + path)             # (no screen: the public lines, GET)
-        bf.set_screen({'kind': 'car', 'slot': 2, 'driver': 'Mia'})
-        self.assertEqual(self.get(path)[1], 'site:' + path)             # (not signed in: the public lines too)
-        self.token = 'tok'
-        self.assertEqual(json.loads(self.get(path)[1])['line'], 'about Mia')
-        self.assertEqual(self.posts, [(path, 'Bearer tok', {'screen': {'kind': 'car', 'slot': 2, 'driver': 'Mia'}})])
-        with mock.patch.object(bf.time, 'monotonic', return_value=time.monotonic() + bf.STALE_S + 1):
-            self.assertIsNone(bf.screen_now())                         # (TV gone quiet: no screen)
-        # the voice: talking for its line's length (at most TALK_MOST_S), done when the overlay says so
-        self.assertFalse(bf.talking())
-        self.assertEqual(self.get('/talk.json?s=6')[0], 200)
-        self.assertTrue(bf.talking())
-        self.assertFalse(bf.talking(time.monotonic() + 7))
-        self.get('/talk.json?s=0')
-        self.assertFalse(bf.talking())
-        self.get('/talk.json?s=999')
-        self.assertFalse(bf.talking(time.monotonic() + bf.TALK_MOST_S + 1))
-        self.get('/talk.json?s=nonsense')
-        self.assertFalse(bf.talking())
 
 
 if __name__ == '__main__':

@@ -1543,6 +1543,19 @@ function M.tick(t)
     local quiz = on_stage and not shown and not menu.paused and type(state.data.quiz) == "table" and state.data.quiz or nil
     local click = rawget(_G, "ACRDAILY_APPCLICK") == true
     _G.ACRDAILY_APPCLICK = nil
+    -- the interview's comment key (the old comment card's F9, or the one picked in the app: data.quiz.key): its box
+    -- opened here, or the app told (quiz:hot: its voice message recorded / stopped). The key comes from hud.lua when no
+    -- card of its took it (ACRDAILY_FREEKEY, with when: one pressed in a menu a while ago is not this interview's).
+    local fk = rawget(_G, "ACRDAILY_FREEKEY")
+    _G.ACRDAILY_FREEKEY = nil
+    local fkey = type(fk) == "table" and os.clock() - (fk.at or 0) < 0.5 and fk.k or nil
+    if quiz and fkey and fkey == quiz.key and not chatbox and not rawget(_G, "ACRDAILY_TYPING") then
+        if quiz.act == "type" then
+            pcall(chat_open, t, "quiz", tostring(quiz.text or ""), tostring(quiz.hint or ""))
+        else
+            tell("click", "quiz:hot")
+        end
+    end
     if ov and ov.w and ov.w:IsValid() and #(ov.buttons or {}) > 0 then
         for _, b in ipairs(ov.buttons) do
             local okp, p = pcall(function() return b.btn:IsPressed() end)

@@ -1,0 +1,13 @@
+# The studio's pages between cars talked through by name (the user, 1 Dec 2026: "when there is noone, 'between cars'
+# state - why dont commentators mention player names at all? There is a leaderboard and stuff"): the gap of the board's
+# 2nd or 3rd to the top, said after their name (commentator.Booth._studio_page).
+
+## studio_gap | lead | normal
+{GAP} back.
+{GAP} off the top.
+Just {GAP} behind.
+{GAP} adrift.
+That's {GAP} down on the leader.
+{GAP} away from the top spot.
+Only {GAP} in it.
+{GAP} back from first.

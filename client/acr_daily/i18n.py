@@ -122,6 +122,14 @@ def n_(one, other, n):
     return one if n == 1 else other
 
 
+def time_left(seconds):
+    """A time left, in hours and minutes with their units: '7h 40m', '45m' (the user, 2 Dec 2026: "dont write 1:30 or
+    sth like that as it usually denotes minutes. Write like 1h30m (and similar for other languages)")."""
+    s = max(0, int(seconds))
+    h, m = s // 3600, s % 3600 // 60
+    return _('%dh %02dm') % (h, m) if h else _('%dm') % m
+
+
 class Said(str):
     """English words that go to the server as they are (a run's DNF reason) and say themselves in the app's language
     on screen: local(s)."""

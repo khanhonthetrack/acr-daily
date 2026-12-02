@@ -14,10 +14,10 @@
 // gaps, the conditions, how long is left), in the plain voice of the website's old live ticker.
 // Options: bg=1 (a stand-in picture where the game goes, to look at it in a browser), accent=RRGGBB, lang=xx, feed=1
 // (served by the ACR DAILY app on the streamer's PC, client broadcastfeed.py: its /feed.json is the car WATCH follows),
-// rows=4..8 (a board's rows, 6 by default), page=<seconds> (a board's page, 8 by default), ai=0 (no commentator's
-// voice: src/commentary.js writes a spoken line on what happens, src/speech.js says it, when the server has a Claude key
-// and an Azure Speech key). The box is the HIGHLIGHTS (the user, 25 Nov 2026: "instead of commentary text on the bottom
-// right, just keep it as HIGHLIGHTS"); the commentary is the voice.
+// rows=4..8 (a board's rows, 6 by default), page=<seconds> (a board's page, 8 by default). The box is the
+// HIGHLIGHTS (the user, 25 Nov 2026: "instead of commentary text on the bottom right, just keep it as HIGHLIGHTS"). No
+// voice of its own (the user, 2 Dec 2026: "remove the AI commentary from the stream overlay, i will only use the one in
+// game"): the game's WATCH commentators are heard through the game's sound.
 
 import { N_, langTag, t } from './i18n.js';
 import { BROADCAST_HEADERS } from './broadcast.js';
@@ -35,7 +35,7 @@ const WORDS = [N_('DAILIES'), N_('NEW DAILIES IN'), N_('ON STAGE'), N_('ON CAM')
   N_('One reset on the run.'), N_('{0} resets on the run.'), N_('{0} improves on SS{1} to {2}, now P{3}.'), N_('{0} is out of SS{1}.'),
   N_('{0} drivers have a time on SS{1}.'), N_('{0} drivers have a time on SS{1}, {2} out.'),
   N_('{0} s between {1} (P{2}) and {3} (P{4}) on SS{5}.'), N_('{0} left to drive today\'s dailies.'),
-  N_('Nobody has a time on SS{0} yet.')];
+  N_('Nobody has a time on SS{0} yet.'), N_('{0}h {1}m {2}s')];
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -46,7 +46,7 @@ const LOGO = '<svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 
 export function dailiesOverlayPage(q, site) {
   const words = Object.fromEntries(WORDS.map((w) => [w, t(w)]));
   const accent = /^[0-9a-fA-F]{6}$/.test(q.get('accent') || '') ? '#' + q.get('accent') : '#E30613';
-  const cfg = { bg: q.get('bg') === '1', feed: q.get('feed') === '1', site, lang: langTag(), ai: q.get('ai') !== '0',
+  const cfg = { bg: q.get('bg') === '1', feed: q.get('feed') === '1', site, lang: langTag(),
     lq: /^[a-z]{2}$/.test(q.get('lang') || '') ? q.get('lang') : '',
     rows: Math.max(4, Math.min(8, +(q.get('rows') || 6) || 6)), page: Math.max(4, Math.min(60, +(q.get('page') || 8) || 8)) };
   return `<!doctype html><html lang="${esc(langTag())}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -117,9 +117,6 @@ export function dailiesOverlayPage(q, site) {
 .com .on .pb{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.12)}.com .on .pb b{display:block;height:3px;background:#fff;transition:width 1s linear}
 .com .tt{display:flex;align-items:center;gap:8px;height:26px;font-size:15px;font-weight:700;letter-spacing:.16em;color:var(--soft);border-bottom:1px solid var(--line);flex:none}
 .com .tt i{width:4px;height:14px;background:var(--red);transform:skewX(-18deg)}
-.com .tt .eq{display:flex;gap:2px;align-items:flex-end;height:12px;margin-left:4px}.com .tt .eq u{width:3px;height:3px;background:var(--red);opacity:.5}.com .tt.talk .eq u{opacity:1;animation:eq 1s infinite ease-in-out}
-.com .tt .eq u:nth-child(2){animation-delay:.2s}.com .tt .eq u:nth-child(3){animation-delay:.4s}
-@keyframes eq{0%,100%{height:3px}50%{height:12px}}
 .lines{flex:1;overflow:hidden;position:relative;padding-top:4px}
 .ln{display:flex;gap:10px;padding:5px 4px 5px 0;font-size:19px;font-weight:500;line-height:1.18;color:var(--white)}
 .ln .at{flex:none;width:44px;font-size:15px;font-weight:700;color:var(--dim);padding-top:2px;letter-spacing:.04em}
@@ -137,7 +134,7 @@ export function dailiesOverlayPage(q, site) {
   <div class="board" id="b1" style="left:352px"></div>
   <div class="board" id="b2" style="left:870px"></div>
   <div class="com"><div class="on" id="on"></div>
-    <div class="tt"><i></i><span>${esc(words.HIGHLIGHTS)}</span><span class="eq"><u></u><u></u><u></u></span><span class="url">${esc(String(site || '').replace(/^https?:\/\//, ''))}</span></div>
+    <div class="tt"><i></i><span>${esc(words.HIGHLIGHTS)}</span><span class="url">${esc(String(site || '').replace(/^https?:\/\//, ''))}</span></div>
     <div class="lines" id="lines"></div></div>
 </div></div>
 <script>
@@ -152,7 +149,7 @@ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null
 function add(p){for(var i=1;i<arguments.length;i++)if(arguments[i]!=null)p.appendChild(arguments[i]);return p}
 function ms(v,d){if(v==null)return '';d=d==null?3:d;var t=Math.max(0,v),m=Math.floor(t/60000),s=(t%60000)/1000,f=Math.pow(10,d);s=Math.floor(s*f)/f;return m+':'+s.toFixed(d).padStart(d?3+d:2,'0')}
 function secs(v){return (Math.abs(v)/1000).toFixed(3)}
-function span(v){v=Math.max(0,v);var s=Math.floor(v/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h+':'+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0')}
+function span(v){v=Math.max(0,v);var s=Math.floor(v/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return T('{0}h {1}m {2}s',h,String(m).padStart(2,'0'),String(x).padStart(2,'0'))}
 function hoursLeft(v){var m=Math.max(0,Math.round(v/60000)),h=Math.floor(m/60);return (h?h+' h ':'')+(m%60)+' min'}
 function hm(t){return new Date(t).toLocaleTimeString(C.lang,{hour:'2-digit',minute:'2-digit',hour12:false})}
 function words(s){return String(s||'').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/_/g,' ')}
@@ -189,25 +186,7 @@ function conds(s){var i=s.info;if(!i||!i.weather)return null;return [T('SS{0} co
 function fillers(){var out=[];[1,2].forEach(function(n){var s=D.slots[n];if(!s||!s.info)return;out.push(leads(s),closest(s))});
   [1,2].forEach(function(n){var s=D.slots[n];if(s&&s.info)out.push(count(s),conds(s),[opener(s),[]])});
   if(D.endsAt)out.push([T('{0} left to drive today\\'s dailies.',hoursLeft(D.endsAt-Date.now())),[]]);return out.filter(function(x){return x&&x[0]})}
-// The commentator (src/commentary.js writes, src/speech.js speaks; ai=0: off): Claude's line on what happens, spoken
-// by an excited rally voice, played here (OBS: the browser source's "Control audio via OBS" puts it in the mix). The box
-// keeps the HIGHLIGHTS above whatever the voice says. A line already a minute old when first seen is not played; a line
-// coming while one plays waits for it (only the newest waits).
-// With feed=1 (served by the streamer's app: its TV tells the server what is on screen, src/commentary.js screenOf) the
-// page tells the app while the voice talks (/talk.json?s=<seconds>, 0: done): TV holds its cut (the next driver, the
-// studio's next page, the move to the other daily) until the line is said, and lines are looked for more often.
-var AI={id:null,au:null,next:null};
 function ev(text,hi){say(text,hi)}
-function talking(s){if(C.feed)fetch('/talk.json?s='+Math.max(0,Math.round(s||0)),{cache:'no-store'}).catch(function(){})}
-function talk(on){var t=document.querySelector('.com .tt');if(t)t.classList.toggle('talk',!!on)}
-function play(id){if(AI.au&&!AI.au.ended&&!AI.au.paused){AI.next=id;return}
-  var a=new Audio('/api/broadcast/dailies/speech?id='+encodeURIComponent(id));AI.au=a;talk(true);talking(15);
-  a.onloadedmetadata=function(){if(isFinite(a.duration))talking(a.duration+1)};
-  function done(){talk(false);var n=AI.next;AI.next=null;if(n)play(n);else talking(0)}
-  a.onended=done;a.onerror=done;var p=a.play();if(p&&p.catch)p.catch(done)}
-function claude(){fetch('/api/broadcast/dailies/commentary',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
-  .then(function(j){if(j&&j.on&&j.speech&&j.id&&j.line&&j.id!==AI.id){var first=AI.id===null;AI.id=j.id;if(!first||Date.now()-(j.at||0)<60000)play(j.id)}})
-  .catch(function(){}).then(function(){setTimeout(claude,C.feed?4000:10000)})}
 function filler(){var f=fillers();if(!f.length)return;var x=f[fillI%f.length];fillI++;if(L[0]&&L[0].text===x[0]&&f.length>1){x=f[fillI%f.length];fillI++}say(x[0],x[1])}
 
 // what changed on a board since the last look: finishes (a new fastest time, the first one), better times, drivers out
@@ -281,7 +260,7 @@ function feed(){fetch('/feed.json',{cache:'no-store'}).then(function(r){return r
   var m=F.page&&String(F.page).match(/\\/broadcast\\/daily\\/(\\d)/);F.slot=m?+m[1]:null}if(!!(F&&F.on)!==!!was)onStage();
   else if(F&&F.on){var ck=document.querySelector('.com .ck');if(ck&&F.driver&&F.driver.totalMs!=null){ck.setAttribute('data-ms',F.driver.totalMs);ck.setAttribute('data-at',F.at)}
     var pb=document.querySelector('.com .pb b');if(pb&&F.driver)pb.style.width=Math.round(Math.max(0,Math.min(1,F.driver.progress||0))*100)+'%'}}).catch(function(){F=null})}
-all();setTimeout(live,5000);setInterval(tick,100);if(C.feed)setInterval(feed,250);if(C.ai)setTimeout(claude,3000);
+all();setTimeout(live,5000);setInterval(tick,100);if(C.feed)setInterval(feed,250);
 })();
 </script></body></html>`;
 }

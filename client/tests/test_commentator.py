@@ -689,6 +689,33 @@ class Moments(unittest.TestCase):
                     self.t[0])
         self.assertEqual(self.run_out(seconds=3)[0], ('name_top', 'Németh Roland is top of the board today.'))
 
+    def test_the_studio_page_talked_through_by_name(self):
+        # (the user, 1 Dec 2026: "when there is noone, 'between cars' state - why dont commentators mention player
+        # names at all? There is a leaderboard and stuff")
+        def own(sid, n, kind, t):
+            return {'id': '%s-%s' % (sid, kind), 't': t, 'f': 'names/%s-%s.mp3' % (sid, kind), 'ms': 1500}
+        self.bank.names = {
+            '1': {'name': 'Ann', 'lines': {'top': own(1, 'Ann', 'top', 'Ann is top of the board today.'),
+                                           'sector': own(1, 'Ann', 'sector', 'Ann owns that sector.')}},
+            '2': {'name': 'Bob', 'lines': {'second': own(2, 'Bob', 'second', 'Bob is second.')}},
+            '3': {'name': 'Cy', 'lines': {'third': own(3, 'Cy', 'third', 'Cy is third.')}},
+            '9': {'name': 'Dee', 'lines': {}}}                   # (no line of the kind: left out, nothing broken)
+        self.zero()
+        self.b.welcomed = True
+        cast = [{'sid': '1', 'name': 'Ann', 'role': 'top', 'gap': None},
+                {'sid': '2', 'name': 'Bob', 'role': 'second', 'gap': 400},
+                {'sid': '3', 'name': 'Cy', 'role': 'third', 'gap': 1200},
+                {'sid': '9', 'name': 'Dee', 'role': 'board', 'gap': None}]
+        self.b.look({'ch': {}, 'car': None, 'studio': 'top', 'cast': cast}, self.t[0])
+        self.assertTrue(self.b.studio_talk(self.t[0]), 'the page is held while its names wait')
+        said = [t for e, t in self.run_out(seconds=15) if e.startswith('name_')]
+        self.assertEqual(said, ['Ann is top of the board today.', 'Bob is second.', 'Cy is third.'])
+        self.assertFalse(self.b.studio_talk(self.t[0]), 'all said: the page may go')
+        # the sectors' page: each sector's quickest by name
+        self.b.look({'ch': {}, 'car': None, 'studio': 'sectors',
+                     'cast': [{'sid': '1', 'name': 'Ann', 'role': 'sector', 'gap': None}]}, self.t[0])
+        self.assertIn('Ann owns that sector.', [t for _e, t in self.run_out(seconds=8)])
+
     def test_banter_off_and_often(self):
         self.bank.scenes = {'tea': scene_of('tea', 'any')}
         self.zero()
@@ -790,6 +817,19 @@ class LanguagePacks(unittest.TestCase):
         self.assertTrue(b.has('welcome'))
         cm.packs._manifest = {'fr': dict(self.entry, version='v2')}    # (a newer pack in a newer app: fetched again)
         self.assertIsNone(cm.bank_folder('fr'))
+
+    def test_fetched_as_the_app_starts_not_on_the_first_tv_watch(self):
+        """The user, 2 Dec 2026: "The commentators pack should be downloaded immediately while updating the app, not
+        while clicking TV mode": prefetch (app start, each minute) starts it; not with commentary off, not in tests."""
+        app = SimpleNamespace(s={'commentary': {'on': True}})
+        with mock.patch.object(cm.packs, 'ensure') as ensure, mock.patch.object(cm, 'app_lang', return_value='fr'):
+            cm.prefetch(app)                                           # (tests' apps: nothing)
+            ensure.assert_not_called()
+            with mock.patch.object(cm, 'PREFETCH', True):
+                cm.prefetch(SimpleNamespace(s={'commentary': {'on': False}}))
+                ensure.assert_not_called()                             # (commentary off: no 870 MB for nothing)
+                cm.prefetch(app)
+            ensure.assert_called_with('fr')
 
     def test_a_damaged_download_isnt_used(self):
         with self.assertRaises(ValueError):
@@ -1023,6 +1063,7 @@ class HearYourself(unittest.TestCase):
         """The user, 1 Dec 2026: "if a driver submits a voice message, then if they join tv mode somewhat soon (say within
         10 minutes) then this is played (so basically a chance for them to hear themselves)"."""
         import array
+        import math
         import wave
         from acr_daily import tvshow
         d = tempfile.mkdtemp()
@@ -1031,7 +1072,8 @@ class HearYourself(unittest.TestCase):
             w.setnchannels(1)
             w.setsampwidth(2)
             w.setframerate(8000)
-            w.writeframes(array.array('h', [0] * 16000).tobytes())
+            # (a voice: a tone; silence is no message any more, radio.Silent)
+            w.writeframes(array.array('h', (int(8000 * math.sin(i / 3.0)) for i in range(16000))).tobytes())
         bank = bank_of(['radio_self', 'radio_react', 'reporter_thanks'])
         for x in bank.by_event['radio_self']:
             x['v'] = 'reporter'

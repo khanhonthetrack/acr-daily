@@ -26,7 +26,7 @@ crons = ["*/5 * * * *"]
 
 [vars]
 # The app version people get. Bump it only once GitHub has published that release (see SETUP.md).
-LATEST_VERSION = "0.2.3"
+LATEST_VERSION = "0.2.5"
 # The oldest app whose runs, live positions and routes the server takes (older ones get 426 and their UPDATE bar),
 # for the dailies from MIN_APP_FROM on: a day already under way keeps the apps it started with.
 # 0.1.6 from the 2026-11-21 dailies (the user, 20 Nov 2026): the game's 0.7 content (Sweden, the two Lancia Delta S4s)
@@ -34,8 +34,10 @@ LATEST_VERSION = "0.2.3"
 # in). (Before: 0.1.5 from the 2026-11-15 dailies.) 0.1.8 from the 2026-11-23 dailies (the user, 22 Nov 2026).
 # 0.2.1 from the 2026-11-25 dailies (the user, 24 Nov 2026: times sent at the finish line, events across countries).
 # 0.2.2 from the 2026-11-26 dailies (the user, 25 Nov 2026: "valid from tomorrow 00:00"; CODRIVER, the wheel in ACR DAILY).
-MIN_APP_VERSION = "0.2.3"
-MIN_APP_FROM = "2026-11-28"
+# 0.2.3 from the 2026-11-28 dailies. 0.2.4 from the 2026-12-03 dailies (the user, 2 Dec 2026: "Yes, require it"),
+# then 0.2.5 from the same day (the user, 2 Dec 2026 evening: one rule only, so the 3 Dec dailies keep a check).
+MIN_APP_VERSION = "0.2.5"
+MIN_APP_FROM = "2026-12-03"
 # From this daily on (YYYY-MM-DD), each daily is a one-stage Rally Weekend in the game, and the game's own stage time +
 # penalty is the board time (src/index.js WEEKEND_RULES). Empty = Single Rally Stage, timed by the app (+60 s a reset).
 # Switch it on with MIN_APP_VERSION = the first app that does Rally Weekends and MIN_APP_FROM = the same day.
@@ -99,13 +101,6 @@ TWITCH_CLIENT_ID = "iwkgfzezx259vj13rg2c1oxn8dk7nu"
 # name, never made) and who it pings: "" nobody, "everyone", "here", or a role's id.
 TWITCH_DISCORD_CHANNEL = "stream"
 TWITCH_DISCORD_PING = ""
-# The dailies overlay's commentator (src/commentary.js writes, src/speech.js speaks): Claude Haiku writes each line
-# (secret ANTHROPIC_API_KEY), an Azure AI Speech voice says it (secret AZURE_SPEECH_KEY; its resource's region here, e.g.
-# "westeurope"). Either missing: no commentator, the overlay's HIGHLIGHTS go on.
-AZURE_SPEECH_REGION = "uksouth"
-# The Steam ids (comma-separated) whose app's TV may tell the commentator what is on their stream's screen (POST
-# /api/broadcast/dailies/commentary): their lines follow the car, the stage and the studio's page shown.
-BROADCASTERS = "76561198051420773"
 # The Discord server's id: with its widget on (Server Settings > Widget, invite channel set), /discord hands out the
 # widget's invite, which names nobody; DISCORD_URL is the fallback.
 DISCORD_GUILD_ID = "1556808894205141145"

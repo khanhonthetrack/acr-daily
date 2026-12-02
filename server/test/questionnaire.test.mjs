@@ -73,6 +73,48 @@ test('the answers alone: the daily\'s live list and its poll, never what a drive
   assert.equal(board.find((e) => e.name === 'Ann').comment, undefined);
 });
 
+function rankedStage(db, kind = 'live') {
+  const lid = 'L' + kind.padEnd(7, 'x');
+  db.prepare("INSERT INTO leagues (id, name, owner, public, code, created, kind) VALUES (?, 'Ranked', 'acr-daily', 1, ?, 0, ?)")
+    .run(lid, 'C' + lid, kind);
+  const stages = [{ stageId: 'X', track: 'Wales Sweet Lamb' }, { stageId: 'Y', track: 'Wales Hafren' }];
+  const id = db.prepare(`INSERT INTO league_events (league_id, name, rally, car, rules, stages, opens, closes, created)
+    VALUES (?, 'Session', 'Wales', 'Ford Fiesta Rally2', '{}', ?, ?, ?, 0)`)
+    .run(lid, JSON.stringify(stages), Date.now() - 3600000, Date.now() + 86400000).lastInsertRowid;
+  db.prepare(`INSERT INTO league_stage_times (event_id, steam_id, stage_no, time_ms, penalty_ms, created) VALUES (?, ?, 1, 250000, 4000, 0)`)
+    .run(id, ANN);
+  db.prepare(`INSERT INTO league_stage_times (event_id, steam_id, stage_no, time_ms, penalty_ms, created, retired) VALUES (?, ?, 1, 300000, 0, 0, 'out')`)
+    .run(id, BEN);
+  db.prepare(`INSERT INTO league_entries (event_id, steam_id, car, status, reason, done, total_ms, started, updated)
+    VALUES (?, ?, 'Ford Fiesta Rally2', 'dnf', 'retired', 1, 0, 0, 0)`).run(id, BEN);
+  return id;
+}
+
+test('a ranked stage\'s answers too, for RANKED TV: its time with the penalties, a retired one a DNF', async () => {
+  const { env, db } = world();
+  const id = rankedStage(db);
+  const on = `event:${id}/1`;
+  for (const [who, a] of [[ANN, 1], [BEN, 2]]) {
+    const r = await call(env, 'POST', '/api/comments', who, { on, q: 'feel', a });
+    assert.equal(r.status, 200, JSON.stringify(r.body));
+  }
+  const r = await call(env, 'GET', `/api/comments/live?on=${encodeURIComponent(on)}`, BEN);
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  const by = Object.fromEntries(r.body.answers.map((x) => [x.name, x]));
+  assert.equal(by.Ann.ms, 254000);
+  assert.equal(by.Ann.status, 'finished');
+  assert.equal(by.Ben.ms, null);
+  assert.equal(by.Ben.status, 'dnf');
+  assert.deepEqual(r.body.poll, { q: 'feel', counts: [0, 1, 1, 0], n: 2 });
+});
+
+test('another kind of event\'s answers are not served to everyone (its comments are for whoever runs it)', async () => {
+  const { env, db } = world();
+  const id = rankedStage(db, 'league');
+  const r = await call(env, 'GET', `/api/comments/live?on=${encodeURIComponent(`event:${id}/1`)}`, BEN);
+  assert.equal(r.status, 404);
+});
+
 test('no reporter route on the server any more: its words are recorded in the app', async () => {
   const { env } = world();
   const r = await call(env, 'POST', '/api/tv/reporter', ANN, { on: `${today()}/1`, lang: 'en' });

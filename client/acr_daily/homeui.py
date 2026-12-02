@@ -124,7 +124,8 @@ class HomeUI:
             names = ['SS%s %s' % (s, c.stage_name(d['ch'])) for s, d in sorted(self.dailies.items())]
             ch = self.challenge or {}
             left = int((ch.get('endsAt') or 0) / 1000 - time.time())
-            badge = (_('CLOSES IN %d:%02d') % (left // 3600, left % 3600 // 60), c.ACC) if left > 0 else None
+            from .i18n import time_left
+            badge = (_('CLOSES IN %s') % time_left(left), c.ACC) if left > 0 else None
             return {'photo': 'dailies', 'bottom': True, 'badge': badge, 'title': _('DAILIES'), 'sizes': (34, 30, 26),
                     'lines': [(_('Two stages a day · random cars · one official run') if c.COMMIT_REQUIRED else
                                _('Two stages a day · random cars · your first run counts'), 'sub'),

@@ -185,16 +185,17 @@ class Offers(unittest.TestCase):
         self.assertIsNone(questionnaire.pending(a))
 
     def test_the_next_stages_interview_does_not_lose_one_answered(self):
-        """An event's next stage: a new run's interview while the last one is answered and not sent: that one is sent."""
+        """An event's next stage (a ranked rally's): a new run's interview while the last one is answered and not sent:
+        that one is sent."""
         from acr_daily import questionnaire
         a = bare_app()
         a.api.comment = mock.Mock(return_value={'comment': {}})
         a.flush_leagues = mock.Mock()
-        questionnaire.offer(a, {'on': 'event:7/0', 'what': 'SS1', 'kind': 'league', 'short': 'SS1'})
+        questionnaire.offer(a, {'on': 'event:7/0', 'what': 'SS1', 'kind': 'live', 'short': 'SS1'})
         questionnaire.pick(a, 0)
         with mock.patch('acr_daily.questionnaire.threading.Thread', **SYNC), \
                 mock.patch('acr_daily.questionnaire._app_ui', return_value=lambda fn, *x: fn(*x)):
-            questionnaire.offer(a, {'on': 'event:7/1', 'what': 'SS2', 'kind': 'league', 'short': 'SS2'}, early=True)
+            questionnaire.offer(a, {'on': 'event:7/1', 'what': 'SS2', 'kind': 'live', 'short': 'SS2'}, early=True)
         a.api.comment.assert_called_once_with('event:7/0', None, mock.ANY, 0)
         self.assertEqual(a.quiz['on'], 'event:7/1')
 
@@ -226,6 +227,85 @@ class Offers(unittest.TestCase):
         judge.state = 'finished'
         a.watch = mock.Mock(on=True)
         self.assertIsNone(questionnaire.stage_panel(a, kit))
+
+    KIT = None
+
+    def kit(self):
+        from acr_daily import ingamekit as k
+        return {'box': k.box, 'col': k.col, 'row': k.row, 'sp': k.sp, 'size': k.size, 'txt': k.txt, 'edit': k.edit,
+                'primary': k.primary, 'quiet': k.quiet, 'btn': k.btn,
+                'c': {n: 'FFFFFF' for n in ('WHITE', 'SOFT', 'PANEL', 'PANEL2', 'LINE2', 'ACC', 'BG', 'BAD')}}
+
+    def test_one_question_for_every_driver_of_a_daily_or_a_ranked_stage(self):
+        """The user, 2 Dec 2026: "there is one global mcq for daily 1, global mcq for daily 2. Similar for ranked. Then
+        survey makes sense"."""
+        from acr_daily import questionnaire
+        asked = set()
+        for sid in ('76561198000000001', '76561198000000002', '76561198000000003'):
+            a = bare_app()
+            a.s['steamId'] = sid
+            questionnaire.offer(a, {'on': DAY + '/1', 'what': 'SS1', 'kind': 'daily', 'short': 'SS1'})
+            asked.add(a.quiz['q'])
+        self.assertEqual(len(asked), 1)
+        self.assertEqual(questionnaire.question_for('event:9/2', 'a'), questionnaire.question_for('event:9/2', 'b'))
+        ons = [DAY + '/1', DAY + '/2'] + ['event:%d/0' % i for i in range(20)]
+        self.assertGreater(len({questionnaire.question_for(on)['id'] for on in ons}), 1)   # (not one for all)
+
+    def test_another_event_gets_the_text_alone(self):
+        """The user, 2 Dec 2026: "only daily and ranked get 3 questions. The rest gets only 1 question (text a comment
+        about the stage)": no tabs, no question, no voice; the line typed is sent alone."""
+        from acr_daily import questionnaire
+        import json
+        a = bare_app()
+        a.api.comment = mock.Mock(return_value={'comment': {}})
+        a.flush_leagues = mock.Mock()
+        questionnaire.offer(a, {'on': 'event:7/0', 'what': 'Club · SS1', 'kind': 'league', 'short': 'SS1'})
+        z = a.quiz
+        self.assertEqual((z['full'], z['tab'], z['q']), (False, 'text', None))
+        page = json.dumps(questionnaire.panel(a, self.kit()))
+        self.assertIn('quiz.words', page)
+        for no in ('quiz:tab:', 'quiz:rec', 'quiz:pick', 'POST-RACE INTERVIEW'):
+            self.assertNotIn(no, page)
+        questionnaire.tab(a, 'voice')
+        self.assertEqual(z['tab'], 'text')
+        with mock.patch('acr_daily.questionnaire.threading.Thread', **SYNC):
+            questionnaire.send(a, lambda fn, *x: fn(*x))
+        self.assertEqual(z['err'], 'Write a line first.')
+        questionnaire.text(a, 'Tricky jump at the end')
+        with mock.patch('acr_daily.questionnaire.threading.Thread', **SYNC):
+            questionnaire.send(a, lambda fn, *x: fn(*x))
+        a.api.comment.assert_called_once_with('event:7/0', 'Tricky jump at the end', None, None)
+        # a ranked stage's: all three
+        questionnaire.offer(a, {'on': 'event:8/0', 'what': 'SS1', 'kind': 'live', 'short': 'SS1'})
+        self.assertEqual((a.quiz['full'], a.quiz['tab']), (True, 'question'))
+        self.assertIn('quiz:tab:voice', json.dumps(questionnaire.panel(a, self.kit())))
+
+    def test_the_comment_key_records_or_opens_the_box(self):
+        """The user, 2 Dec 2026: "for comment or record use also the old key binding (like F9 in my case)": the mod is
+        told the key and what it does; RECORD and TYPE say it over the stage."""
+        from acr_daily import questionnaire
+        import json
+        a = bare_app()
+        a._on_stage = lambda: True
+        a.watch = None
+        a.dailies = {}
+        a.ingame_keys = lambda: {'drive': 'F8', 'comment': 'F7', 'close': 'F10'}
+        questionnaire.offer(a, {'on': DAY + '/1', 'what': 'SS1', 'kind': 'daily', 'short': 'SS1'})
+        self.assertEqual(questionnaire.stage_state(a)['key'], 'F7')
+        self.assertEqual(questionnaire.stage_state(a)['act'], 'rec')
+        with mock.patch.object(questionnaire, 'voice') as v:
+            self.assertEqual(questionnaire.hotkey(a), 'rec')
+        v.assert_called_once_with(a, 'rec')
+        self.assertEqual(a.quiz['tab'], 'voice')
+        self.assertIn('RECORD  \\u00b7  F7', json.dumps(questionnaire.stage_panel(a, self.kit())))
+        questionnaire.tab(a, 'text')
+        self.assertEqual(questionnaire.stage_state(a)['act'], 'type')
+        with mock.patch.object(questionnaire, 'voice') as v:
+            self.assertEqual(questionnaire.hotkey(a), 'type')
+        v.assert_not_called()
+        self.assertIn('TYPE  \\u00b7  F7', json.dumps(questionnaire.stage_panel(a, self.kit())))
+        questionnaire.later(a)
+        self.assertIsNone(questionnaire.hotkey(a))
 
     def test_never_after_a_time_trial_run(self):
         from acr_daily import ttui
