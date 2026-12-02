@@ -2425,5 +2425,10 @@
  "TYPE": "SCRIVI",
  "TEAM RADIO": "TEAM RADIO",
  "AT THE STAGE": "SULLA PROVA",
- "DAILY %d": "PROVA DEL GIORNO %d"
+ "DAILY %d": "PROVA DEL GIORNO %d",
+ "%dh %02dm": "%d h %02d min",
+ "%dm": "%d min",
+ "·   stages close in %s": "·   le prove chiudono tra %s",
+ "YOUR COMMENT": "IL TUO COMMENTO",
+ "Write a line first.": "Scrivi prima una riga."
 }

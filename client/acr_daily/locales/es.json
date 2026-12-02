@@ -2425,5 +2425,10 @@
  "TYPE": "ESCRIBIR",
  "TEAM RADIO": "RADIO DE EQUIPO",
  "AT THE STAGE": "EN EL TRAMO",
- "DAILY %d": "TRAMO DEL DÍA %d"
+ "DAILY %d": "TRAMO DEL DÍA %d",
+ "%dh %02dm": "%d h %02d min",
+ "%dm": "%d min",
+ "·   stages close in %s": "·   los tramos cierran en %s",
+ "YOUR COMMENT": "TU COMENTARIO",
+ "Write a line first.": "Escribe primero una línea."
 }

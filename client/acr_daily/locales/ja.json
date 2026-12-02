@@ -2375,5 +2375,10 @@
  "TYPE": "入力",
  "TEAM RADIO": "チーム無線",
  "AT THE STAGE": "ステージで",
- "DAILY %d": "デイリー %d"
+ "DAILY %d": "デイリー %d",
+ "%dh %02dm": "%d時間%02d分",
+ "%dm": "%d分",
+ "·   stages close in %s": "·   ステージ終了まで %s",
+ "YOUR COMMENT": "あなたのコメント",
+ "Write a line first.": "まず一行書いてください。"
 }

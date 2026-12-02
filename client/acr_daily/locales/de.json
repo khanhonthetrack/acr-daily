@@ -2425,5 +2425,10 @@
  "TYPE": "TIPPEN",
  "TEAM RADIO": "TEAMFUNK",
  "AT THE STAGE": "AN DER PRÜFUNG",
- "DAILY %d": "TAGESPRÜFUNG %d"
+ "DAILY %d": "TAGESPRÜFUNG %d",
+ "%dh %02dm": "%d Std. %02d Min.",
+ "%dm": "%d Min.",
+ "·   stages close in %s": "·   Prüfungen schließen in %s",
+ "YOUR COMMENT": "DEIN KOMMENTAR",
+ "Write a line first.": "Schreib zuerst eine Zeile."
 }

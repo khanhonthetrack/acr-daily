@@ -1202,7 +1202,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             self._lbl(head, 'ACR DAILY', font=(FONT_C, 15), fg=WHITE).pack(side='left')
         tk.Label(head, text=_('BETA'), bg=BG, fg=ACC_TEXT, font=(FONT_C, 10), padx=5, pady=0, highlightthickness=1,
                  highlightbackground=ACC).pack(side='left', padx=(10, 0))   # still being built: bugs are expected
-        # top right, as RaceRoom's clock: when the dailies close ("STAGES CLOSE IN 7:40"), the time in white between the
+        # top right, as RaceRoom's clock: when the dailies close ("STAGES CLOSE IN 7h 40m"), the time in white between the
         # words in grey (around it as the language puts them: "A SZAKASZOK 7:40 MÚLVA ZÁRULNAK"); _tick keeps it
         ends = self.ends_f = tk.Frame(head, bg=BG)
         ends.pack(side='right')
@@ -3824,7 +3824,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         elif ch and ch.get('endsAt') and self.layout_narrow:     # (a wide window: in the header, _show_ends)
             left = int(ch['endsAt'] / 1000 - time.time())
             if left > 0:
-                ends = ('   ' + _('·   stages close in %d:%02d')) % (left // 3600, left % 3600 // 60)
+                ends = '   ' + _('·   stages close in %s') % i18n.time_left(left)
         foot = 'v%s%s%s%s%s' % (__version__, ends, '   ·   ' + n_('%d run waiting to send', '%d runs waiting to send', pending) % pending if pending else '',
                                 '   ·   ' + self.net_msg if self.net_msg and ch else '',
                                 '   ·   ' + self.update_msg if self.update_msg else '')
@@ -3832,10 +3832,10 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             self.foot_l.configure(text=foot, fg=ACC_TEXT if self.update_msg else MUTED)
 
     def _show_ends(self, ch):
-        """The header's top right: when the dailies close, 'STAGES CLOSE IN 7:40' (nothing before they are in, or once
+        """The header's top right: when the dailies close, 'STAGES CLOSE IN 7h 40m' (nothing before they are in, or once
         they have closed)."""
         left = int(ch['endsAt'] / 1000 - time.time()) if ch and ch.get('endsAt') else 0
-        texts = ((self._ends_words[0], '%d:%02d' % (left // 3600, left % 3600 // 60), self._ends_words[1]) if left > 0
+        texts = ((self._ends_words[0], i18n.time_left(left), self._ends_words[1]) if left > 0
                  else ('', '', ''))
         for l, text in zip(self.ends_l, texts):
             if l.cget('text') != text:

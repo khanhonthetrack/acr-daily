@@ -35,7 +35,7 @@ const WORDS = [N_('DAILIES'), N_('NEW DAILIES IN'), N_('ON STAGE'), N_('ON CAM')
   N_('One reset on the run.'), N_('{0} resets on the run.'), N_('{0} improves on SS{1} to {2}, now P{3}.'), N_('{0} is out of SS{1}.'),
   N_('{0} drivers have a time on SS{1}.'), N_('{0} drivers have a time on SS{1}, {2} out.'),
   N_('{0} s between {1} (P{2}) and {3} (P{4}) on SS{5}.'), N_('{0} left to drive today\'s dailies.'),
-  N_('Nobody has a time on SS{0} yet.')];
+  N_('Nobody has a time on SS{0} yet.'), N_('{0}h {1}m {2}s')];
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -149,7 +149,7 @@ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null
 function add(p){for(var i=1;i<arguments.length;i++)if(arguments[i]!=null)p.appendChild(arguments[i]);return p}
 function ms(v,d){if(v==null)return '';d=d==null?3:d;var t=Math.max(0,v),m=Math.floor(t/60000),s=(t%60000)/1000,f=Math.pow(10,d);s=Math.floor(s*f)/f;return m+':'+s.toFixed(d).padStart(d?3+d:2,'0')}
 function secs(v){return (Math.abs(v)/1000).toFixed(3)}
-function span(v){v=Math.max(0,v);var s=Math.floor(v/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h+':'+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0')}
+function span(v){v=Math.max(0,v);var s=Math.floor(v/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return T('{0}h {1}m {2}s',h,String(m).padStart(2,'0'),String(x).padStart(2,'0'))}
 function hoursLeft(v){var m=Math.max(0,Math.round(v/60000)),h=Math.floor(m/60);return (h?h+' h ':'')+(m%60)+' min'}
 function hm(t){return new Date(t).toLocaleTimeString(C.lang,{hour:'2-digit',minute:'2-digit',hour12:false})}
 function words(s){return String(s||'').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/_/g,' ')}

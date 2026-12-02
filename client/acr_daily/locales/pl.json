@@ -2469,5 +2469,10 @@
  "TYPE": "PISZ",
  "TEAM RADIO": "RADIO ZESPOŁU",
  "AT THE STAGE": "NA ODCINKU",
- "DAILY %d": "ODCINEK DNIA %d"
+ "DAILY %d": "ODCINEK DNIA %d",
+ "%dh %02dm": "%d godz. %02d min",
+ "%dm": "%d min",
+ "·   stages close in %s": "·   odcinki zamykają się za %s",
+ "YOUR COMMENT": "TWÓJ KOMENTARZ",
+ "Write a line first.": "Najpierw napisz jedną linijkę."
 }

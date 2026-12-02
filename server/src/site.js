@@ -394,7 +394,8 @@ ${STAGE_MAP_JS()}
   function tick(){
     if(cur!==today||!ends){$('ends').textContent='';return}
     var l=Math.max(0,ends-Date.now()),h=Math.floor(l/3600000),m=Math.floor(l%3600000/60000),s=Math.floor(l%60000/1000);
-    $('ends').innerHTML=F(${tq('Stages close in {0}')},'<b class="num">'+h+':'+(m<10?'0':'')+m+':'+(s<10?'0':'')+s+'</b>');
+    // (hours, minutes, seconds with their units: "1:30" reads as minutes, the user, 2 Dec 2026)
+    $('ends').innerHTML=F(${tq('Stages close in {0}')},'<b class="num">'+F(${tq('{0}h {1}m {2}s')},h,(m<10?'0':'')+m,(s<10?'0':'')+s)+'</b>');
     if(l===0){today=new Date().toISOString().slice(0,10);cur=today;load()}
   }
   // ---- CODRIVER (src/copilot.js: the daily for two): today's crews' standings to everyone; the stage, its map and the crews on it

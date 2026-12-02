@@ -2425,5 +2425,10 @@
  "TYPE": "ÉCRIRE",
  "TEAM RADIO": "RADIO D'ÉQUIPE",
  "AT THE STAGE": "SUR LA SPÉCIALE",
- "DAILY %d": "SPÉCIALE DU JOUR %d"
+ "DAILY %d": "SPÉCIALE DU JOUR %d",
+ "%dh %02dm": "%d h %02d min",
+ "%dm": "%d min",
+ "·   stages close in %s": "·   les spéciales ferment dans %s",
+ "YOUR COMMENT": "VOTRE COMMENTAIRE",
+ "Write a line first.": "Écris d'abord une ligne."
 }

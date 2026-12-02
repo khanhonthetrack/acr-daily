@@ -1,5 +1,6 @@
 // zh: the website's and the API's words (tools/i18n/extract.py check). English -> zh.
 export default {
+ "{0}h {1}m {2}s": "{0}小时{1}分{2}秒",
  "First finish": "首次完赛",
  "Finish a daily.": "完成一个每日赛段。",
  "Podium": "领奖台",

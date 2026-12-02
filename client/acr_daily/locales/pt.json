@@ -2425,5 +2425,10 @@
  "TYPE": "DIGITAR",
  "TEAM RADIO": "RÁDIO DA EQUIPE",
  "AT THE STAGE": "NA ESPECIAL",
- "DAILY %d": "ESPECIAL DO DIA %d"
+ "DAILY %d": "ESPECIAL DO DIA %d",
+ "%dh %02dm": "%d h %02d min",
+ "%dm": "%d min",
+ "·   stages close in %s": "·   as especiais fecham em %s",
+ "YOUR COMMENT": "SEU COMENTÁRIO",
+ "Write a line first.": "Escreva uma linha primeiro."
 }

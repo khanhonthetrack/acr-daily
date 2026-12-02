@@ -250,5 +250,70 @@ class RankedAnswers(unittest.TestCase):
         r.ranked = True
         self.assertEqual([x['t'] for x in r._lines(bank, 'radio_intro')], ['A word from the stage!'])
 
+class Recall(unittest.TestCase):
+    """A team radio heard again, or sent a while ago: the booth recalls it for those just tuned in, with its card (the
+    user, 2 Dec 2026: "let commentators recall or replay the answer for those tuning in")."""
+    def booth(self):
+        import random
+        import tempfile
+        bank = commentator.Bank('xx', folder=tempfile.mkdtemp())
+        for e, v in (('radio_recall', 'lead'), ('radio_react', 'lead'), ('radio_intro', 'reporter'),
+                     ('reporter_call', 'lead'), ('reporter_time', 'lead')):
+            bank.by_event[e] = [{'id': '%s%d' % (e, i), 'e': e, 'v': v, 't': e, 'f': '%s%d.mp3' % (e, i), 'ms': 2000}
+                                for i in range(3)]
+        bank.voices = {'lead': {'label': 'COMMENTARY'}, 'colour': {'label': 'ANALYSIS'}}
+        return commentator.Booth(bank, None, None, clock=lambda: 0.0, rnd=random.Random(2))
+
+    def reporter(self, updated):
+        from acr_daily import tvshow
+        r = tvshow.Reporter()
+        r.on = '2026-12-02/1'
+        r.live = {'answers': [{'id': 5, 'steamId': '7', 'name': 'Kalle', 'q': None, 'a': None, 'updated': updated,
+                               'ms': 250000, 'voice': 9}]}
+        r.radio[9] = ('r9.wav', 4000)
+        return r
+
+    def chain(self, b):
+        p = b.pending[0]
+        return [p['line'].get('e')] + [y.get('e') for y in p['rest']]
+
+    def test_an_old_message_is_recalled(self):
+        import time as t_
+        b = self.booth()
+        r = self.reporter(t_.time() * 1000 - 3600 * 1000)        # (sent an hour ago)
+        self.assertTrue(r.tell(b, 100.0))
+        self.assertEqual(self.chain(b), ['radio_recall', 'radio', 'radio_react'])
+        clip = b.pending[0]['rest'][0]
+        self.assertEqual((clip['who'], clip['sid'], clip['on']), ('Kalle', '7', '2026-12-02/1'))   # (its card)
+
+    def test_a_fresh_one_is_news_then_recalled_when_played_again(self):
+        from acr_daily import tvshow
+        import time as t_
+        b = self.booth()
+        r = self.reporter(t_.time() * 1000 - 60 * 1000)          # (sent a minute ago)
+        self.assertTrue(r.tell(b, 100.0))
+        self.assertNotEqual(self.chain(b)[0], 'radio_recall')
+        b.pending = []
+        self.assertTrue(r.tell(b, 100.0 + tvshow.RADIO_AGAIN_S + 1))   # (nothing new: played again)
+        self.assertEqual(self.chain(b)[0], 'radio_recall')
+
+    def test_the_card_of_a_ranked_message(self):
+        from acr_daily import tvshow
+        a = SimpleNamespace(dailies={}, s={})
+        w = SimpleNamespace(ch=lambda: {'id': 'league:41:2'}, held=lambda: {})
+        f = tvshow.radio_facts(a, w, {'sid': '7', 'on': 'event:41/2'})
+        self.assertEqual(f['daily'], 'RANKED · SS3')
+        self.assertEqual(tvshow.radio_facts(a, w, {'sid': '7', 'on': '2026-12-02/2'})['daily'], 'DAILY 2')
+
+
+class TimeLeft(unittest.TestCase):
+    def test_hours_and_minutes_with_their_units(self):
+        """The user, 2 Dec 2026: "dont write 1:30 ... Write like 1h30m"."""
+        from acr_daily import i18n
+        self.assertEqual(i18n.time_left(7 * 3600 + 40 * 60 + 59), '7h 40m')
+        self.assertEqual(i18n.time_left(3600 + 5 * 60), '1h 05m')
+        self.assertEqual(i18n.time_left(45 * 60), '45m')
+        self.assertEqual(i18n.time_left(-5), '0m')
+
 if __name__ == '__main__':
     unittest.main()

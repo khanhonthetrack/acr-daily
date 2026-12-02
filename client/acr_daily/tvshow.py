@@ -483,7 +483,8 @@ POLL_SHOW_GAP_S = 240.0         # the poll's window: at most this often...
 POLL_SHOW_S = 15.0              # ...shown this long
 MINE_WITHIN_S = 600.0           # a driver's own voice message played back on TV if they come within this of sending it
 MINE_AFTER_S = 20.0             # ...this long into the coverage (after the welcome)
-RADIO_AGAIN_S = 900.0           # a driver's team radio played again (no new answer to tell) at most this often
+RECALL_OLD_S = 1200.0          # a team radio sent longer ago than this is recalled ("for those just joining us"), not news
+RADIO_AGAIN_S = 900.0          # a driver's team radio played again (no new answer to tell) at most this often
 REPORTER_NAMES = {'en': 'Jimmie','fr': 'Denise', 'it': 'Elsa', 'ja': '葵', 'de': 'Katja', 'es': 'Elvira', 'pt': 'Francisca',
                   'zh': '晓晓', 'pl': 'Agnieszka', 'hu': 'Emma'}
 
@@ -648,6 +649,15 @@ class Reporter:
                 x = min(again, key=lambda y: played.get(y.get('voice'), -1e9))   # (the one heard longest ago)
         return x
 
+    def recall(self, x, now, wall_ms=None):
+        """A driver's team radio heard again: played before on this TV, or sent over RECALL_OLD_S ago (a viewer just
+        tuned in hears it as a look back, not as news)."""
+        if x.get('voice') in self.radio_at:
+            return True
+        wall_ms = time.time() * 1000.0 if wall_ms is None else wall_ms
+        up = x.get('updated')
+        return isinstance(up, (int, float)) and wall_ms - up > RECALL_OLD_S * 1000.0
+
     def tell(self, booth, now):
         """An answer told: the booth's handover (the driver's name and time when it can say them), her line for that
         answer, then a word back from the booth (commentator: 'reporter' -> reporter_thanks). -> told."""
@@ -668,6 +678,20 @@ class Reporter:
             react = pick_line(self._lines(bank, 'radio_react'), booth.history, booth.rnd)
             clip = {'id': 'radio-%s' % x.get('voice'), 'e': 'radio', 'v': 'radio', 't': '', 'path': got[0],
                     'ms': got[1], 'who': x.get('name') or '', 'sid': str(x.get('steamId') or ''), 'on': self.on}
+            if self.recall(x, now):
+                # played before, or sent a while ago: the booth recalls it for those just tuned in ("For those just
+                # joining us, here's a message one of the drivers left Jimmie earlier!"), the radio with its card, a
+                # word back; not "Jimmie's just spoken to..." (the user, 2 Dec 2026: "let commentators recall or replay
+                # the answer for those tuning in")
+                back = pick_line(self._lines(bank, 'radio_recall'), booth.history, booth.rnd) or intro
+                self.radio_at[x.get('voice')] = now
+                self.told.add((x.get('id'), x.get('updated')))
+                rest = [y for y in (clip, react) if y is not None]
+                if back is None:
+                    back, rest = clip, rest[1:]
+                booth.push('reporter_call', now, prio=7, exp=8.0, line=back, rest=rest, rest_event='reporter')
+                self.now = dict(x, until=now + 4.0 + sum((y.get('ms') or 2500) for y in [back] + rest) / 1000.0 + 3.0)
+                return True
             hers = [y for y in ((hers if booth.rnd.random() < 0.5 else None), intro, clip, react) if y is not None]
             self.radio_at[x.get('voice')] = now
         elif hers is not None:
@@ -877,6 +901,9 @@ def radio_facts(a, w, line):
         slot = int(on.rsplit('/', 1)[1]) if '/' in on else None
     except ValueError:
         pass
+    if on.startswith('event:') and slot is not None:   # (a ranked stage's: 'event:41/2' is its SS3, not DAILY 2)
+        out['daily'] = '%s · SS%d' % (_('RANKED'), slot + 1)
+        slot = None
     d = (getattr(a, 'dailies', None) or {}).get(slot) or {}
     ch = d.get('ch') or {}
     if slot is not None:                            # (the daily alone, no stage name: the user, 1 Dec 2026)

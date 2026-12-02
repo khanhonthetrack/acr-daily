@@ -1,5 +1,6 @@
 // es: the website's and the API's words (tools/i18n/extract.py check). English -> es.
 export default {
+ "{0}h {1}m {2}s": "{0} h {1} min {2} s",
  "First finish": "Primera llegada",
  "Finish a daily.": "Termina un tramo del día.",
  "Podium": "Podio",

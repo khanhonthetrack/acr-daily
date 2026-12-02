@@ -2375,5 +2375,10 @@
  "TYPE": "GÉPELÉS",
  "TEAM RADIO": "CSAPATRÁDIÓ",
  "AT THE STAGE": "A SZAKASZNÁL",
- "DAILY %d": "NAPI SZAKASZ %d"
+ "DAILY %d": "NAPI SZAKASZ %d",
+ "%dh %02dm": "%d ó %02d p",
+ "%dm": "%d p",
+ "·   stages close in %s": "·   a szakaszok %s múlva zárulnak",
+ "YOUR COMMENT": "A HOZZÁSZÓLÁSOD",
+ "Write a line first.": "Előbb írj egy sort."
 }
