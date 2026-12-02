@@ -2692,5 +2692,16 @@ export default {
  "not your own": "nem a sajátod",
  "not yours": "nem a tiéd",
  "{0} is not for sale: it is won at the {1}": "{0} nem eladó: a(z) {1} eseményen lehet elnyerni",
- "no #{0} channel: make one where the bot can send messages": "nincs #{0} csatorna: hozz létre egyet, ahová a bot írhat"
+ "no #{0} channel: make one where the bot can send messages": "nincs #{0} csatorna: hozz létre egyet, ahová a bot írhat",
+ "Team radio on TV, a fairer post-race interview": "Csapatrádió a TV-ben, igazságosabb interjú a célban",
+ "Your team radio message on RANKED too: after a ranked stage, record one and everyone watching RANKED TV can hear it.": "Csapatrádió-üzenet a RANGSOROLT versenyeken is: egy rangsorolt szakasz után vegyél fel egyet, és mindenki hallja, aki a RANGSOROLT TV-t nézi.",
+ "The post-race interview comes once your time is in, never at the finish line, and sits top left. Your comment key (F9) records or opens the box.": "Az interjú a célban csak akkor jön, amikor az időd már beérkezett, sosem a célvonalnál, és a bal felső sarokban van. A kommentár gombod (F9) felvesz vagy megnyitja a mezőt.",
+ "Everyone on a daily, or on a ranked stage, gets the same question, so TV's poll adds up. Other events ask only for a comment.": "Egy napi szakaszon vagy egy rangsorolt szakaszon mindenki ugyanazt a kérdést kapja, így a TV szavazása összeadódik. Más események csak egy megjegyzést kérnek.",
+ "Jimmie no longer goes silent after naming a driver: their team radio plays to the end, and earlier messages come back for viewers just tuning in.": "Jimmie már nem némul el, miután megnevez egy versenyzőt: a csapatrádió végig szól, és a korábbi üzenetek visszatérnek az épp bekapcsoló nézőknek.",
+ "Team radio sounds clear: no more static from a silent microphone, and the app tells you when it can't hear you. The commentary downloads as the app starts.": "A csapatrádió tisztán szól: nincs több zaj egy néma mikrofonból, és az app szól, ha nem hall. A kommentár az app indulásakor töltődik le.",
+ "WATCH TV: the poll no longer pushes the speed dial off the screen, the roadside cameras see the car, and a finish shows the time with penalties.": "NÉZD TV: a szavazás már nem tolja le a sebességmérőt a képernyőről, az út menti kamerák látják az autót, a cél pedig a büntetésekkel együtt mutatja az időt.",
+ "The time left for the dailies reads 7h 40m, not 7:40.": "A napi szakaszokból hátralévő idő most így látszik: 7 ó 40 p, nem 7:40.",
+ "a daily (on=YYYY-MM-DD/slot) or a ranked stage (on=event:id/no)": "egy napi szakasz (on=YYYY-MM-DD/slot) vagy egy rangsorolt szakasz (on=event:id/no)",
+ "a ranked stage only": "csak rangsorolt szakasz",
+ "that recording is silent: check the microphone in SETTINGS › Microphone": "ez a felvétel néma: nézd meg a mikrofont: BEÁLLÍTÁSOK › Mikrofon"
 };

@@ -2692,5 +2692,16 @@ export default {
  "not your own": "不是你自己的",
  "not yours": "不是你的",
  "{0} is not for sale: it is won at the {1}": "{0} 不出售：需在{1}中赢得",
- "no #{0} channel: make one where the bot can send messages": "没有 #{0} 频道：请创建一个机器人可以发送消息的频道"
+ "no #{0} channel: make one where the bot can send messages": "没有 #{0} 频道：请创建一个机器人可以发送消息的频道",
+ "Team radio on TV, a fairer post-race interview": "TV 上的车队无线电，更公平的赛后采访",
+ "Your team radio message on RANKED too: after a ranked stage, record one and everyone watching RANKED TV can hear it.": "排位赛也能发车队无线电消息：跑完一个排位赛赛段后录一条，所有观看排位赛 TV 的人都能听到。",
+ "The post-race interview comes once your time is in, never at the finish line, and sits top left. Your comment key (F9) records or opens the box.": "赛后采访会在你的成绩上传后出现，绝不会在终点线弹出，并位于左上角。你的评论键（F9）可录音或打开输入框。",
+ "Everyone on a daily, or on a ranked stage, gets the same question, so TV's poll adds up. Other events ask only for a comment.": "同一每日赛段或同一排位赛赛段的所有人都会收到同一个问题，TV 的投票因此能统计在一起。其他赛事只请你留言。",
+ "Jimmie no longer goes silent after naming a driver: their team radio plays to the end, and earlier messages come back for viewers just tuning in.": "Jimmie 念完车手名字后不再沉默：车队无线电会完整播放，刚开始观看的观众也能听到之前的消息。",
+ "Team radio sounds clear: no more static from a silent microphone, and the app tells you when it can't hear you. The commentary downloads as the app starts.": "车队无线电更清晰：静音麦克风不再产生杂音，听不到你时应用会提示。解说会在应用启动时下载。",
+ "WATCH TV: the poll no longer pushes the speed dial off the screen, the roadside cameras see the car, and a finish shows the time with penalties.": "观看 TV：投票不再把速度表挤出屏幕，路边摄像机能拍到赛车，完赛时显示含罚时的成绩。",
+ "The time left for the dailies reads 7h 40m, not 7:40.": "每日赛段的剩余时间显示为 7小时40分，而不是 7:40。",
+ "a daily (on=YYYY-MM-DD/slot) or a ranked stage (on=event:id/no)": "每日赛段（on=YYYY-MM-DD/slot）或排位赛赛段（on=event:id/no）",
+ "a ranked stage only": "仅限排位赛赛段",
+ "that recording is silent: check the microphone in SETTINGS › Microphone": "这段录音没有声音：请在 设置 › 麦克风 中检查麦克风"
 };

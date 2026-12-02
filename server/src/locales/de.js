@@ -2722,5 +2722,16 @@ export default {
  "not your own": "nicht dein eigenes",
  "not yours": "nicht deins",
  "{0} is not for sale: it is won at the {1}": "{0} ist nicht käuflich: man gewinnt es beim {1}",
- "no #{0} channel: make one where the bot can send messages": "kein Kanal #{0}: leg einen an, in dem der Bot schreiben darf"
+ "no #{0} channel: make one where the bot can send messages": "kein Kanal #{0}: leg einen an, in dem der Bot schreiben darf",
+ "Team radio on TV, a fairer post-race interview": "Teamfunk im TV, ein faireres Interview im Ziel",
+ "Your team radio message on RANKED too: after a ranked stage, record one and everyone watching RANKED TV can hear it.": "Deine Teamfunk-Nachricht jetzt auch bei GEWERTET: Nimm nach einer gewerteten Prüfung eine auf, und alle, die GEWERTET im TV schauen, hören sie.",
+ "The post-race interview comes once your time is in, never at the finish line, and sits top left. Your comment key (F9) records or opens the box.": "Das Interview im Ziel kommt erst, wenn deine Zeit angekommen ist, nie an der Ziellinie, und steht oben links. Deine Kommentar-Taste (F9) nimmt auf oder öffnet das Feld.",
+ "Everyone on a daily, or on a ranked stage, gets the same question, so TV's poll adds up. Other events ask only for a comment.": "Alle auf einer Tagesprüfung oder einer gewerteten Prüfung bekommen dieselbe Frage, damit die Umfrage im TV aufgeht. Andere Events fragen nur nach einem Kommentar.",
+ "Jimmie no longer goes silent after naming a driver: their team radio plays to the end, and earlier messages come back for viewers just tuning in.": "Jimmie verstummt nicht mehr nach dem Namen eines Fahrers: Dessen Teamfunk läuft bis zum Ende, und frühere Nachrichten kommen für gerade zugeschaltete Zuschauer wieder.",
+ "Team radio sounds clear: no more static from a silent microphone, and the app tells you when it can't hear you. The commentary downloads as the app starts.": "Teamfunk klingt klar: kein Rauschen mehr von einem stummen Mikrofon, und die App sagt dir, wenn sie dich nicht hört. Der Kommentar wird beim Start der App heruntergeladen.",
+ "WATCH TV: the poll no longer pushes the speed dial off the screen, the roadside cameras see the car, and a finish shows the time with penalties.": "ZUSCHAUEN TV: Die Umfrage schiebt den Tacho nicht mehr aus dem Bild, die Kameras an der Strecke sehen das Auto, und im Ziel steht die Zeit mit Strafen.",
+ "The time left for the dailies reads 7h 40m, not 7:40.": "Die verbleibende Zeit der Tagesprüfungen steht jetzt als 7 Std. 40 Min. da, nicht 7:40.",
+ "a daily (on=YYYY-MM-DD/slot) or a ranked stage (on=event:id/no)": "eine Tagesprüfung (on=YYYY-MM-DD/slot) oder eine gewertete Prüfung (on=event:id/no)",
+ "a ranked stage only": "nur eine gewertete Prüfung",
+ "that recording is silent: check the microphone in SETTINGS › Microphone": "diese Aufnahme ist stumm: Prüfe das Mikrofon unter EINSTELLUNGEN › Mikrofon"
 };

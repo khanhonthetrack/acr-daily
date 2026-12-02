@@ -2722,5 +2722,16 @@ export default {
  "not your own": "ce n'est pas le tien",
  "not yours": "ce n'est pas à toi",
  "{0} is not for sale: it is won at the {1}": "{0} n'est pas à vendre : il se gagne lors de {1}",
- "no #{0} channel: make one where the bot can send messages": "pas de salon #{0} : crée-en un où le bot peut envoyer des messages"
+ "no #{0} channel: make one where the bot can send messages": "pas de salon #{0} : crée-en un où le bot peut envoyer des messages",
+ "Team radio on TV, a fairer post-race interview": "La radio d’équipe à la TV, une interview d’après-course plus juste",
+ "Your team radio message on RANKED too: after a ranked stage, record one and everyone watching RANKED TV can hear it.": "Ton message radio d’équipe en CLASSÉ aussi : après une spéciale classée, enregistres-en un et tous ceux qui regardent la TV CLASSÉ l’entendent.",
+ "The post-race interview comes once your time is in, never at the finish line, and sits top left. Your comment key (F9) records or opens the box.": "L’interview d’après-course arrive une fois ton temps reçu, jamais sur la ligne d’arrivée, et se place en haut à gauche. Ta touche de commentaire (F9) enregistre ou ouvre la boîte.",
+ "Everyone on a daily, or on a ranked stage, gets the same question, so TV's poll adds up. Other events ask only for a comment.": "Tous les pilotes d’un daily, ou d’une spéciale classée, reçoivent la même question, pour que le sondage de la TV tienne. Les autres épreuves demandent seulement un commentaire.",
+ "Jimmie no longer goes silent after naming a driver: their team radio plays to the end, and earlier messages come back for viewers just tuning in.": "Jimmie ne se tait plus après avoir nommé un pilote : sa radio d’équipe passe jusqu’au bout, et les messages précédents reviennent pour les spectateurs qui arrivent.",
+ "Team radio sounds clear: no more static from a silent microphone, and the app tells you when it can't hear you. The commentary downloads as the app starts.": "La radio d’équipe est nette : plus de grésillement d’un micro muet, et l’appli te prévient quand elle ne t’entend pas. Les commentaires se téléchargent au lancement de l’appli.",
+ "WATCH TV: the poll no longer pushes the speed dial off the screen, the roadside cameras see the car, and a finish shows the time with penalties.": "REGARDER TV : le sondage ne pousse plus le compteur hors de l’écran, les caméras au bord de la route voient la voiture, et l’arrivée affiche le temps avec les pénalités.",
+ "The time left for the dailies reads 7h 40m, not 7:40.": "Le temps restant des dailies s’affiche 7 h 40 min, et non plus 7:40.",
+ "a daily (on=YYYY-MM-DD/slot) or a ranked stage (on=event:id/no)": "un daily (on=YYYY-MM-DD/slot) ou une spéciale classée (on=event:id/no)",
+ "a ranked stage only": "une spéciale classée seulement",
+ "that recording is silent: check the microphone in SETTINGS › Microphone": "cet enregistrement est muet : vérifie le micro dans PARAMÈTRES › Micro"
 };

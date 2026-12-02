@@ -2722,5 +2722,16 @@ export default {
  "not your own": "no es el tuyo",
  "not yours": "no es tuyo",
  "{0} is not for sale: it is won at the {1}": "{0} no está a la venta: se gana en {1}",
- "no #{0} channel: make one where the bot can send messages": "no hay canal #{0}: crea uno donde el bot pueda enviar mensajes"
+ "no #{0} channel: make one where the bot can send messages": "no hay canal #{0}: crea uno donde el bot pueda enviar mensajes",
+ "Team radio on TV, a fairer post-race interview": "Radio de equipo en la TV, una entrevista tras la carrera más justa",
+ "Your team radio message on RANKED too: after a ranked stage, record one and everyone watching RANKED TV can hear it.": "Tu mensaje de radio de equipo también en RANKING: tras un tramo de ranking, graba uno y todos los que vean la TV de RANKING lo oirán.",
+ "The post-race interview comes once your time is in, never at the finish line, and sits top left. Your comment key (F9) records or opens the box.": "La entrevista tras la carrera llega cuando tu tiempo ya está dentro, nunca en la línea de meta, y aparece arriba a la izquierda. Tu tecla de comentario (F9) graba o abre el cuadro.",
+ "Everyone on a daily, or on a ranked stage, gets the same question, so TV's poll adds up. Other events ask only for a comment.": "Todos en un tramo del día, o en un tramo de ranking, reciben la misma pregunta, así la encuesta de la TV cuadra. Otros eventos solo piden un comentario.",
+ "Jimmie no longer goes silent after naming a driver: their team radio plays to the end, and earlier messages come back for viewers just tuning in.": "Se acabó el silencio de Jimmie tras nombrar a un piloto: su radio de equipo suena hasta el final y los mensajes anteriores vuelven para quien acaba de conectarse.",
+ "Team radio sounds clear: no more static from a silent microphone, and the app tells you when it can't hear you. The commentary downloads as the app starts.": "La radio de equipo suena limpia: sin ruido de un micrófono en silencio, y la app te avisa cuando no te oye. Los comentarios se descargan al iniciar la app.",
+ "WATCH TV: the poll no longer pushes the speed dial off the screen, the roadside cameras see the car, and a finish shows the time with penalties.": "VER TV: la encuesta ya no saca el velocímetro de la pantalla, las cámaras junto a la carretera ven el coche y la llegada muestra el tiempo con penalizaciones.",
+ "The time left for the dailies reads 7h 40m, not 7:40.": "El tiempo que queda de los tramos del día se lee 7 h 40 min, no 7:40.",
+ "a daily (on=YYYY-MM-DD/slot) or a ranked stage (on=event:id/no)": "un tramo del día (on=YYYY-MM-DD/slot) o un tramo de ranking (on=event:id/no)",
+ "a ranked stage only": "solo un tramo de ranking",
+ "that recording is silent: check the microphone in SETTINGS › Microphone": "esa grabación está en silencio: revisa el micrófono en AJUSTES › Micrófono"
 };

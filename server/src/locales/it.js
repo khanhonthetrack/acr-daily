@@ -2722,5 +2722,16 @@ export default {
  "not your own": "non è il tuo",
  "not yours": "non è tuo",
  "{0} is not for sale: it is won at the {1}": "{0} non è in vendita: si vince in {1}",
- "no #{0} channel: make one where the bot can send messages": "nessun canale #{0}: creane uno dove il bot possa inviare messaggi"
+ "no #{0} channel: make one where the bot can send messages": "nessun canale #{0}: creane uno dove il bot possa inviare messaggi",
+ "Team radio on TV, a fairer post-race interview": "Team radio in TV, un’intervista post-gara più giusta",
+ "Your team radio message on RANKED too: after a ranked stage, record one and everyone watching RANKED TV can hear it.": "Il tuo messaggio team radio anche nel RANKING: dopo una prova di ranking registrane uno e chi guarda la TV del RANKING lo sente.",
+ "The post-race interview comes once your time is in, never at the finish line, and sits top left. Your comment key (F9) records or opens the box.": "L’intervista post-gara arriva quando il tuo tempo è arrivato, mai sulla linea d’arrivo, e sta in alto a sinistra. Il tuo tasto commento (F9) registra o apre la casella.",
+ "Everyone on a daily, or on a ranked stage, gets the same question, so TV's poll adds up. Other events ask only for a comment.": "Chi corre una prova del giorno, o una prova di ranking, riceve la stessa domanda, così il sondaggio in TV torna. Gli altri eventi chiedono solo un commento.",
+ "Jimmie no longer goes silent after naming a driver: their team radio plays to the end, and earlier messages come back for viewers just tuning in.": "Jimmie non resta più in silenzio dopo aver nominato un pilota: il team radio va fino alla fine, e i messaggi precedenti tornano per chi si è appena collegato.",
+ "Team radio sounds clear: no more static from a silent microphone, and the app tells you when it can't hear you. The commentary downloads as the app starts.": "Il team radio si sente pulito: niente più fruscio da un microfono muto, e l’app ti avvisa quando non ti sente. La telecronaca si scarica all’avvio dell’app.",
+ "WATCH TV: the poll no longer pushes the speed dial off the screen, the roadside cameras see the car, and a finish shows the time with penalties.": "GUARDA TV: il sondaggio non spinge più il tachimetro fuori dallo schermo, le telecamere a bordo strada vedono l’auto e all’arrivo c’è il tempo con le penalità.",
+ "The time left for the dailies reads 7h 40m, not 7:40.": "Il tempo rimasto per le prove del giorno si legge 7 h 40 min, non 7:40.",
+ "a daily (on=YYYY-MM-DD/slot) or a ranked stage (on=event:id/no)": "una prova del giorno (on=YYYY-MM-DD/slot) o una prova di ranking (on=event:id/no)",
+ "a ranked stage only": "solo una prova di ranking",
+ "that recording is silent: check the microphone in SETTINGS › Microphone": "quella registrazione è muta: controlla il microfono in IMPOSTAZIONI › Microfono"
 };

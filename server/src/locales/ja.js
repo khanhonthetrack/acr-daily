@@ -2692,5 +2692,16 @@ export default {
  "not your own": "あなたのものではありません",
  "not yours": "あなたのものではありません",
  "{0} is not for sale: it is won at the {1}": "{0} は販売していません: {1}で獲得できます",
- "no #{0} channel: make one where the bot can send messages": "#{0} チャンネルがありません: ボットがメッセージを送れるチャンネルを作ってください"
+ "no #{0} channel: make one where the bot can send messages": "#{0} チャンネルがありません: ボットがメッセージを送れるチャンネルを作ってください",
+ "Team radio on TV, a fairer post-race interview": "TV でチーム無線、より公平なレース後インタビュー",
+ "Your team radio message on RANKED too: after a ranked stage, record one and everyone watching RANKED TV can hear it.": "ランク戦でもチーム無線メッセージ: ランク戦のステージ後に録音すると、ランク戦の TV を観ている全員が聞けます。",
+ "The post-race interview comes once your time is in, never at the finish line, and sits top left. Your comment key (F9) records or opens the box.": "レース後インタビューはタイムが届いてから表示され、ゴールラインでは出ません。位置は左上です。コメントキー (F9) で録音、またはボックスを開きます。",
+ "Everyone on a daily, or on a ranked stage, gets the same question, so TV's poll adds up. Other events ask only for a comment.": "デイリーやランク戦のステージでは全員に同じ質問が出るので、TV の投票がまとまります。ほかのイベントではコメントだけを求めます。",
+ "Jimmie no longer goes silent after naming a driver: their team radio plays to the end, and earlier messages come back for viewers just tuning in.": "Jimmie がドライバー名を言ったあと黙ってしまうことがなくなりました: チーム無線は最後まで流れ、見始めたばかりの視聴者には以前のメッセージも流れます。",
+ "Team radio sounds clear: no more static from a silent microphone, and the app tells you when it can't hear you. The commentary downloads as the app starts.": "チーム無線がクリアに: 無音のマイクからのノイズがなくなり、声が聞こえないときはアプリが知らせます。実況はアプリの起動時にダウンロードされます。",
+ "WATCH TV: the poll no longer pushes the speed dial off the screen, the roadside cameras see the car, and a finish shows the time with penalties.": "観戦 TV: 投票でスピードメーターが画面外に押し出されなくなり、沿道カメラが車を捉え、ゴールではペナルティ込みのタイムを表示します。",
+ "The time left for the dailies reads 7h 40m, not 7:40.": "デイリーの残り時間は 7:40 ではなく 7時間40分 と表示されます。",
+ "a daily (on=YYYY-MM-DD/slot) or a ranked stage (on=event:id/no)": "デイリー (on=YYYY-MM-DD/slot) またはランク戦のステージ (on=event:id/no)",
+ "a ranked stage only": "ランク戦のステージのみ",
+ "that recording is silent: check the microphone in SETTINGS › Microphone": "この録音は無音です: 設定 › マイク でマイクを確認してください"
 };

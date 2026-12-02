@@ -2380,5 +2380,8 @@
  "%dm": "%d分钟",
  "·   stages close in %s": "·   赛段将在 %s 后关闭",
  "YOUR COMMENT": "你的评论",
- "Write a line first.": "请先写一句话。"
+ "Write a line first.": "请先写一句话。",
+ "Commentary in your language: downloaded when ACR Daily starts, with commentary on (%d MB).": "你的语言的解说：开启解说时，在 ACR Daily 启动时下载（%d MB）。",
+ "Commentary: downloaded when ACR Daily starts, with commentary on (%d MB).": "解说：开启解说时，在 ACR Daily 启动时下载（%d MB）。",
+ "we couldn't hear you. Check the microphone in SETTINGS › Microphone.": "听不到你的声音。请在 设置 › 麦克风 中检查麦克风。"
 }

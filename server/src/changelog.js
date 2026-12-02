@@ -78,7 +78,7 @@ export const CHANGELOG = [
     // everything since 0.2.4 (735114f7..146a303c): the stream overlay without its AI voice (36741a4b), TV's poll, cameras
     // and finish times (293c6a22), Jimmie's segments and team radio (939ba2b2, 7181c988), the interview (a4f6a87b,
     // 52c26547), recalled team radios and the time left in hours and minutes (5a13dad2); its test builds (0.2.4.X)
-    // show it under their own number. English only until the release (translated then, as 0.2.4's).
+    // show it under their own number. Translated at the release (9 languages).
     version: '0.2.5', date: '2026-12-02', title: N_("Team radio on TV, a fairer post-race interview"), photo: 'wales',
     changes: [
       NEW(N_("Your team radio message on RANKED too: after a ranked stage, record one and everyone watching RANKED TV can hear it.")),

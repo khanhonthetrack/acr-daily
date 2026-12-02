@@ -2430,5 +2430,8 @@
  "%dm": "%d min",
  "·   stages close in %s": "·   le prove chiudono tra %s",
  "YOUR COMMENT": "IL TUO COMMENTO",
- "Write a line first.": "Scrivi prima una riga."
+ "Write a line first.": "Scrivi prima una riga.",
+ "Commentary in your language: downloaded when ACR Daily starts, with commentary on (%d MB).": "Telecronaca nella tua lingua: scaricata all'avvio di ACR Daily, con la telecronaca attiva (%d MB).",
+ "Commentary: downloaded when ACR Daily starts, with commentary on (%d MB).": "Telecronaca: scaricata all'avvio di ACR Daily, con la telecronaca attiva (%d MB).",
+ "we couldn't hear you. Check the microphone in SETTINGS › Microphone.": "non ti sentiamo. Controlla il microfono in IMPOSTAZIONI › Microfono."
 }

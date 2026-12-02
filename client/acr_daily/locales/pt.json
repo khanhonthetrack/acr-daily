@@ -2430,5 +2430,8 @@
  "%dm": "%d min",
  "·   stages close in %s": "·   as especiais fecham em %s",
  "YOUR COMMENT": "SEU COMENTÁRIO",
- "Write a line first.": "Escreva uma linha primeiro."
+ "Write a line first.": "Escreva uma linha primeiro.",
+ "Commentary in your language: downloaded when ACR Daily starts, with commentary on (%d MB).": "Narração no seu idioma: baixada quando o ACR Daily inicia, com a narração ligada (%d MB).",
+ "Commentary: downloaded when ACR Daily starts, with commentary on (%d MB).": "Narração: baixada quando o ACR Daily inicia, com a narração ligada (%d MB).",
+ "we couldn't hear you. Check the microphone in SETTINGS › Microphone.": "não conseguimos te ouvir. Confira o microfone em CONFIGURAÇÕES › Microfone."
 }

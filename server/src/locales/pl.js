@@ -2752,5 +2752,16 @@ export default {
  "not your own": "nie twoje własne",
  "not yours": "nie twoje",
  "{0} is not for sale: it is won at the {1}": "{0} nie jest na sprzedaż: wygrywa się to w wydarzeniu {1}",
- "no #{0} channel: make one where the bot can send messages": "brak kanału #{0}: utwórz taki, na którym bot może pisać"
+ "no #{0} channel: make one where the bot can send messages": "brak kanału #{0}: utwórz taki, na którym bot może pisać",
+ "Team radio on TV, a fairer post-race interview": "Radio zespołu w TV, uczciwszy wywiad na mecie",
+ "Your team radio message on RANKED too: after a ranked stage, record one and everyone watching RANKED TV can hear it.": "Wiadomość radia zespołu także w RANKINGOWE: po odcinku rankingowym nagraj ją, a każdy, kto ogląda RANKINGOWE w TV, ją usłyszy.",
+ "The post-race interview comes once your time is in, never at the finish line, and sits top left. Your comment key (F9) records or opens the box.": "Wywiad na mecie pojawia się dopiero, gdy twój czas jest na serwerze, nigdy na linii mety, i jest w lewym górnym rogu. Klawisz komentarza (F9) nagrywa lub otwiera okno.",
+ "Everyone on a daily, or on a ranked stage, gets the same question, so TV's poll adds up. Other events ask only for a comment.": "Wszyscy na odcinku dnia lub na odcinku rankingowym dostają to samo pytanie, więc ankieta w TV się sumuje. Inne wydarzenia proszą tylko o komentarz.",
+ "Jimmie no longer goes silent after naming a driver: their team radio plays to the end, and earlier messages come back for viewers just tuning in.": "Jimmie nie milknie już po wymienieniu kierowcy: radio zespołu gra do końca, a wcześniejsze wiadomości wracają dla widzów, którzy dopiero włączyli.",
+ "Team radio sounds clear: no more static from a silent microphone, and the app tells you when it can't hear you. The commentary downloads as the app starts.": "Radio zespołu brzmi czysto: koniec szumu z cichego mikrofonu, a aplikacja mówi, gdy cię nie słyszy. Komentarz pobiera się przy starcie aplikacji.",
+ "WATCH TV: the poll no longer pushes the speed dial off the screen, the roadside cameras see the car, and a finish shows the time with penalties.": "OGLĄDAJ TV: ankieta nie wypycha już prędkościomierza poza ekran, kamery przy trasie widzą auto, a meta pokazuje czas z karami.",
+ "The time left for the dailies reads 7h 40m, not 7:40.": "Czas do końca odcinków dnia wygląda teraz tak: 7 godz. 40 min, a nie 7:40.",
+ "a daily (on=YYYY-MM-DD/slot) or a ranked stage (on=event:id/no)": "odcinek dnia (on=YYYY-MM-DD/slot) lub odcinek rankingowy (on=event:id/no)",
+ "a ranked stage only": "tylko odcinek rankingowy",
+ "that recording is silent: check the microphone in SETTINGS › Microphone": "to nagranie jest ciche: sprawdź mikrofon w USTAWIENIA › Mikrofon"
 };
