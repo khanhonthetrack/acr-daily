@@ -50,6 +50,9 @@ export const ACHIEVEMENTS = [
   { id: 'rising-star', name: N_('Rising star'), desc: N_('Reach a driver rating of 1600.'), tier: 'silver', glyph: 'star', label: '1600', got: (s) => s.peak >= 1600 },
   { id: 'elite', name: N_('Elite'), desc: N_('Reach a driver rating of 1800.'), tier: 'gold', glyph: 'gem', label: '1800', got: (s) => s.peak >= 1800 },
   { id: 'team-player', name: N_('Team player'), desc: N_('Join a team.'), tier: 'bronze', glyph: 'people', got: (s) => s.team >= 1 },
+  // (kept once got, as every achievement: it stays after the sub ends; src/twitchsubs.js checks it when a linked
+  // driver subscribes or links a subscribing Twitch account)
+  { id: 'twitch-supporter', name: N_('Twitch supporter'), desc: N_('Subscribe to ACR Daily on Twitch, with your Twitch linked.'), tier: 'gold', glyph: 'heart', got: (s) => s.twitch >= 1 },
   { id: 'league-racer', name: N_('League racer'), desc: N_('Finish a league event.'), tier: 'bronze', glyph: 'wheel', got: (s) => s.leagues >= 1 },
 ];
 const BY_ID = new Map(ACHIEVEMENTS.map((a) => [a.id, a]));
@@ -104,6 +107,7 @@ const GLYPHS = {
   star: [['M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z', 'fill']],
   gem: [['M7 3.5h10l4.5 6L12 21.5 2.5 9.5z', 'fill'], ['M2.5 9.5h19M9.5 3.5L7.5 9.5 12 21.5 16.5 9.5l-2-6', 'darkline']],
   people: [['M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20.5c0-3.6 2.7-6.3 6-6.3s6 2.7 6 6.3zM12.8 14.5a6.5 6.5 0 0 1 3.2-.8c3.3 0 6 2.7 6 6.8h-6.4c0-2.5-1-4.6-2.8-6z', 'fill']],
+  heart: [['M12 20.5l-1.3-1.2C5.6 14.7 2.5 11.9 2.5 8.4A4.9 4.9 0 0 1 7.4 3.5c1.8 0 3.5.8 4.6 2.1a6.1 6.1 0 0 1 4.6-2.1 4.9 4.9 0 0 1 4.9 4.9c0 3.5-3.1 6.3-8.2 10.9z', 'fill']],
   wheel: [['M12 2.5a9.5 9.5 0 1 1 0 19 9.5 9.5 0 0 1 0-19zm0 2.6a6.9 6.9 0 0 0-6.7 5.3h13.4A6.9 6.9 0 0 0 12 5.1zM5.2 12.8a6.9 6.9 0 0 0 5.4 6V14.6L8.6 12.8zm13.6 0l-2 1.8v4.2a6.9 6.9 0 0 0 2-6z', 'fill', true]],
 };
 
@@ -161,7 +165,7 @@ export function longestStreak(dates) {
 
 const empty = () => ({ dailies: 0, finishes: 0, wins: 0, podiums: 0, streak: 0, km: 0, rallies: new Set(), rain: 0, snow: 0, fog: 0,
   evening: 0, clean: 0, jump: 0, wagers: 0, balance: 0, looks: 0, duels: 0, finals: 0, cups: 0, official: 0, peak: 0,
-  team: 0, leagues: 0 });
+  team: 0, leagues: 0, twitch: 0 });
 
 /** Each driver's numbers and what they have unlocked already, in one batch: -> {stats: Map sid -> numbers, have: Map
  *  sid -> Map id -> at}. */
@@ -187,6 +191,7 @@ export async function achievementStats(env, ids, now) {
          (SELECT COUNT(*) FROM cup_entries WHERE steam_id = i.value AND place <= 2) AS finals,
          (SELECT COUNT(*) FROM cup_entries ce JOIN cups c ON c.id = ce.cup_id WHERE ce.steam_id = i.value AND ce.place = 1 AND c.official = 1) AS official,
          (SELECT peak FROM ratings WHERE steam_id = i.value) AS peak,
+         (SELECT COUNT(*) FROM twitch_links tl JOIN twitch_subs ts ON ts.twitch_id = tl.twitch_id WHERE tl.steam_id = i.value) AS twitch,
          (SELECT COUNT(*) FROM league_entries le JOIN league_events e ON e.id = le.event_id JOIN leagues l ON l.id = e.league_id
             WHERE le.steam_id = i.value AND le.status = 'finished' AND (l.kind = 'league' OR (l.kind = 'event'
               -- a rally (anyone's, made in a minute) counts once two others have finished it too: not one driven alone
@@ -220,7 +225,7 @@ export async function achievementStats(env, ids, now) {
     const s = stats.get(r.sid);
     if (!s) continue;
     Object.assign(s, { balance: r.balance || 0, wagers: r.wagers, looks: r.looks, team: r.team, duels: r.duels, cups: r.cups,
-      finals: r.finals, official: r.official, peak: r.peak || 0, leagues: r.leagues });
+      finals: r.finals, official: r.official, peak: r.peak || 0, leagues: r.leagues, twitch: r.twitch || 0 });
   }
   const got = new Map(ids.map((sid) => [sid, new Map()]));
   for (const r of have.results) if (got.has(r.steam_id)) got.get(r.steam_id).set(r.id, r.at);

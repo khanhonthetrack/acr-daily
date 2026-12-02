@@ -144,7 +144,20 @@ export function driverPage(sid, env, meta = {}) {
     if(!d.me&&d.signedIn){var mg=el('a','btn ghost',${tq('Message')});mg.href='/inbox?with='+d.steamId;
       var ch=el('a','btn',${tq('Challenge to a 1V1')});ch.href='/1v1?to='+d.steamId+'&name='+encodeURIComponent(d.name);add(a,mg,ch)}
     var sp=el('a','btn ghost small',${tq('Steam profile')});sp.href='https://steamcommunity.com/profiles/'+d.steamId;sp.target='_blank';sp.rel='noopener';a.appendChild(sp);
+    twitch(d,a,s);
     if(d.me)edit(d);rating(d);achievements(d);stats(d);recent(d);ranked(d);leagues(d);cups(d);if(location.hash==='#achievements'&&!SCROLLED){SCROLLED=true;$('achievements').scrollIntoView()}}
+
+  // ---- Twitch (src/twitchsubs.js): their channel, a subscriber's mark, and on my own page LINK / UNLINK
+  var TW={linked:${tq('Twitch linked.')},taken:${tq('That Twitch account is linked to another driver.')},cancelled:${tq('Twitch sign-in cancelled: nothing linked.')}};
+  function twitch(d,a,s){var tw=d.twitch;
+    if(tw&&tw.sub)s.appendChild(el('span','badge tw',${tq('Twitch subscriber')}));
+    if(tw){var tc=el('a','btn ghost small',F(${tq('Twitch: {0}')},tw.name));tc.href=tw.url;tc.target='_blank';tc.rel='noopener';a.appendChild(tc)}
+    if(!d.me||!d.twitchOn)return;
+    if(!tw){var ln=el('a','btn small',${tq('Link Twitch')});ln.id='twitch';ln.href='/auth/twitch/link';
+      ln.title=${tq('Subscribers to ACR Daily on Twitch get a badge by their name, Twitch looks in the shop and an achievement. Your Twitch name shows on this page.')};a.appendChild(ln)}
+    else{var ul=el('button','btn ghost small',${tq('Unlink Twitch')});ul.onclick=function(){if(!confirm(${tq('Unlink your Twitch? The badge and the Twitch looks go; the achievement stays.')}))return;
+      ul.disabled=true;api('/api/me/twitch/unlink',{}).then(load,function(e){ul.disabled=false;msg('m',e.message)})};a.appendChild(ul)}
+    var q=/[?&]twitch=(linked|taken|cancelled)/.exec(location.search);if(q){msg('m',TW[q[1]],q[1]==='linked');history.replaceState(null,'',location.pathname)}}
 
   // ---- achievements, as Steam shows them: the unlocked ones first (newest first), each its tile, name, what it takes,
   // when, and how many drivers have it; the rest greyed with a lock

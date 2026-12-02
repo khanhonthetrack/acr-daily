@@ -35,7 +35,11 @@ const WORDS = [N_('DAILIES'), N_('NEW DAILIES IN'), N_('ON STAGE'), N_('ON CAM')
   N_('One reset on the run.'), N_('{0} resets on the run.'), N_('{0} improves on SS{1} to {2}, now P{3}.'), N_('{0} is out of SS{1}.'),
   N_('{0} drivers have a time on SS{1}.'), N_('{0} drivers have a time on SS{1}, {2} out.'),
   N_('{0} s between {1} (P{2}) and {3} (P{4}) on SS{5}.'), N_('{0} left to drive today\'s dailies.'),
-  N_('Nobody has a time on SS{0} yet.'), N_('{0}h {1}m {2}s')];
+  N_('Nobody has a time on SS{0} yet.'), N_('{0}h {1}m {2}s'),
+  // Twitch alerts (src/twitchsubs.js, /api/twitch/alerts)
+  N_('NEW SUB'), N_('RESUB'), N_('GIFT SUBS'), N_('BITS'), N_('RAID'), N_('FOLLOW'), N_('Thank you!'),
+  N_('{0} subscribed!'), N_('{0} subscribed at Tier {1}!'), N_('{0} resubscribed: {1} months!'), N_('{0} gifted a sub!'),
+  N_('{0} gifted {1} subs!'), N_('{0} cheered {1} Bits!'), N_('{0} is raiding with {1} viewers!'), N_('{0} followed!')];
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -46,7 +50,7 @@ const LOGO = '<svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 
 export function dailiesOverlayPage(q, site) {
   const words = Object.fromEntries(WORDS.map((w) => [w, t(w)]));
   const accent = /^[0-9a-fA-F]{6}$/.test(q.get('accent') || '') ? '#' + q.get('accent') : '#E30613';
-  const cfg = { bg: q.get('bg') === '1', feed: q.get('feed') === '1', site, lang: langTag(),
+  const cfg = { bg: q.get('bg') === '1', feed: q.get('feed') === '1', site, lang: langTag(), alerts: q.get('alerts') !== '0',
     lq: /^[a-z]{2}$/.test(q.get('lang') || '') ? q.get('lang') : '',
     rows: Math.max(4, Math.min(8, +(q.get('rows') || 6) || 6)), page: Math.max(4, Math.min(60, +(q.get('page') || 8) || 8)) };
   return `<!doctype html><html lang="${esc(langTag())}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -125,6 +129,13 @@ export function dailiesOverlayPage(q, site) {
 @keyframes ln{0%{opacity:0;transform:translateY(-10px)}100%{opacity:1;transform:none}}
 .ln .hi{color:#fff;font-weight:700}
 .lines:after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;background:linear-gradient(180deg,transparent,#08101F)}
+/* a Twitch alert: over the foot of the game for a few seconds */
+.tw{position:absolute;left:352px;top:700px;width:1040px;height:84px;display:flex;align-items:center;background:var(--navy);border-left:6px solid #9146FF;
+  box-shadow:0 8px 30px rgba(0,0,0,.45);transform:translateY(130px);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.3,1.2),opacity .3s}
+.tw.on{transform:none;opacity:1}
+.tw .k{height:84px;display:flex;align-items:center;padding:0 22px;background:#9146FF;font-size:28px;font-weight:800;letter-spacing:.12em;flex:none}
+.tw .x{flex:1;padding:0 24px;font-size:36px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tw .ty{padding:0 24px;font-size:22px;font-weight:700;letter-spacing:.14em;color:#BF94FF;flex:none}
 </style></head><body${cfg.bg ? ' class="bg"' : ''}><div id="stage">
 <div class="game"></div>
 <div class="band"><div class="stripes"></div>
@@ -136,7 +147,8 @@ export function dailiesOverlayPage(q, site) {
   <div class="com"><div class="on" id="on"></div>
     <div class="tt"><i></i><span>${esc(words.HIGHLIGHTS)}</span><span class="url">${esc(String(site || '').replace(/^https?:\/\//, ''))}</span></div>
     <div class="lines" id="lines"></div></div>
-</div></div>
+</div>
+<div class="tw" id="tw"><div class="k" id="twk"></div><div class="x" id="twx"></div><div class="ty">${esc(words['Thank you!'])}</div></div></div>
 <script>
 (function(){
 var C=${JSON.stringify(cfg).replace(/</g, '\\u003c')},W=${JSON.stringify(words).replace(/</g, '\\u003c')};
@@ -187,6 +199,24 @@ function fillers(){var out=[];[1,2].forEach(function(n){var s=D.slots[n];if(!s||
   [1,2].forEach(function(n){var s=D.slots[n];if(s&&s.info)out.push(count(s),conds(s),[opener(s),[]])});
   if(D.endsAt)out.push([T('{0} left to drive today\\'s dailies.',hoursLeft(D.endsAt-Date.now())),[]]);return out.filter(function(x){return x&&x[0]})}
 function ev(text,hi){say(text,hi)}
+
+// ---- Twitch alerts (alerts=0: none): asked every 5 s; the first answer only marks where to start (nothing old shown
+// when the overlay is opened). Each alert 7 s on the card, one after the other; follows only as a HIGHLIGHTS line.
+var TWQ=[],TWAT=null,TWBUSY=false,TWSEEN={};
+function twText(a){var n=a.name;switch(a.kind){
+  case 'sub':return a.tier>1?T('{0} subscribed at Tier {1}!',n,a.tier):T('{0} subscribed!',n);
+  case 'resub':return T('{0} resubscribed: {1} months!',n,a.amount);
+  case 'gift':return a.amount>1?T('{0} gifted {1} subs!',n,a.amount):T('{0} gifted a sub!',n);
+  case 'cheer':return T('{0} cheered {1} Bits!',n,a.amount);
+  case 'raid':return T('{0} is raiding with {1} viewers!',n,a.amount);
+  case 'follow':return T('{0} followed!',n)}return null}
+var TWK={sub:'NEW SUB',resub:'RESUB',gift:'GIFT SUBS',cheer:'BITS',raid:'RAID'};
+function twNext(){if(TWBUSY||!TWQ.length)return;var a=TWQ.shift();TWBUSY=true;$('twk').textContent=T(TWK[a.kind]);$('twx').textContent=twText(a);
+  $('tw').className='tw on';setTimeout(function(){$('tw').className='tw';setTimeout(function(){TWBUSY=false;twNext()},600)},7000)}
+function twPoll(){fetch('/api/twitch/alerts'+(TWAT!=null?'?after='+Math.max(0,TWAT-1):''),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+  var al=j.alerts||[],first=TWAT==null;if(first)TWAT=0;
+  al.forEach(function(a){if(TWSEEN[a.id])return;TWSEEN[a.id]=1;if(a.at>TWAT)TWAT=a.at;if(first)return;var t=twText(a);if(!t)return;say(t,[a.name]);if(a.kind!=='follow')TWQ.push(a)});twNext()},function(){})}
+if(C.alerts){twPoll();setInterval(twPoll,5000)}
 function filler(){var f=fillers();if(!f.length)return;var x=f[fillI%f.length];fillI++;if(L[0]&&L[0].text===x[0]&&f.length>1){x=f[fillI%f.length];fillI++}say(x[0],x[1])}
 
 // what changed on a board since the last look: finishes (a new fastest time, the first one), better times, drivers out

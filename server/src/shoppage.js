@@ -53,9 +53,10 @@ export const SHOP_JS = () => `
   function preview(){var p=$('preview');p.innerHTML='';var w=S.worn||{},c=item(w.color),b=item(w.badge),f=item(w.frame);
     var name=ME?ME.name:${tq('Your name')};
     var r=el('div','pvrow');r.appendChild(el('span','pos','1'));var n=el('span',null,name);paint(n,c);r.appendChild(n);
-    if(b)r.appendChild(el('span',null,b.badge));r.appendChild(el('span','tm','5:02.417'));p.appendChild(r);
+    var bd=(S.twitchSub?'💜'+(b?' ':''):'')+(b?b.badge:'');   // (a Twitch subscriber's mark first, src/shop.js lookOf)
+    if(bd)r.appendChild(el('span',null,bd));r.appendChild(el('span','tm','5:02.417'));p.appendChild(r);
     // (the live map: the dot in the colour, a gradient's first; the name as on the timing sheets, a gradient too)
-    var m=el('div','pvmap');m.appendChild(dot(c&&c.color,f,ME&&ME.avatar));if(b)m.appendChild(el('span',null,b.badge));
+    var m=el('div','pvmap');m.appendChild(dot(c&&c.color,f,ME&&ME.avatar));if(bd)m.appendChild(el('span',null,bd));
     var mn=el('span',null,name);if(c)paint(mn,c);else mn.style.color='#5BA8FF';m.appendChild(mn);
     p.appendChild(m);p.appendChild(el('span','muted took',ME?${tq('How you look now')}:${tq('Sign in to see yourself')}))}
   function card(it){var w=S.worn||{},worn=w[it.kind]===it.id,k=el('div','look'+(worn?' worn':''));
@@ -64,8 +65,9 @@ export const SHOP_JS = () => `
     else if(it.kind==='badge')pv.textContent=it.badge;
     else pv.appendChild(dot('#2B2B31',it,ME&&ME.avatar));
     k.appendChild(pv);k.appendChild(el('div','nm',TD(it.name)));
-    var row=el('div','row');row.appendChild(it.award?el('span','muted',F(${tq('Won at the {0}')},TD(it.award))):cr(it.price));   // (an award: never sold)
+    var row=el('div','row');row.appendChild(it.sub?el('span','muted',${tq('Twitch subscribers')}):it.award?el('span','muted',F(${tq('Won at the {0}')},TD(it.award))):cr(it.price));   // (an award: never sold; a sub's: while subscribed)
     if(!S.signedIn||!S.enabled){}
+    else if(it.sub&&!it.owned){var tl=el('a','btn ghost',${tq('Link Twitch')});tl.href=ME?'/d/'+ME.steamId+'#twitch':'/login';tl.title=${tq('Link your Twitch on your driver page and subscribe to the channel')};row.appendChild(tl)}
     else if(worn){var off=el('button','btn ghost',${tq('Take off')});off.onclick=function(){go('/api/shop/wear',{kind:it.kind,item:null},off)};row.appendChild(off)}
     else if(it.owned){var wb=el('button','btn',${tq('Wear')});wb.onclick=function(){go('/api/shop/wear',{kind:it.kind,item:it.id},wb)};row.appendChild(wb)}
     else{var bb=el('button','btn',${tq('Buy')});bb.disabled=(S.balance||0)<it.price;bb.title=bb.disabled?${tq('Not enough credits yet')}:'';

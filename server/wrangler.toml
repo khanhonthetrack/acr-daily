@@ -100,6 +100,9 @@ DISCORD_URL = "https://discord.gg/6kq6h6FVGb"
 # wrangler secret put TWITCH_CLIENT_SECRET
 TWITCH_CHANNEL = "acrdaily"
 TWITCH_CLIENT_ID = "iwkgfzezx259vj13rg2c1oxn8dk7nu"
+# Subs, the 💜 badge and the overlay's alerts (src/twitchsubs.js): the app needs the OAuth Redirect URL
+# https://acrdaily.com/auth/twitch/callback (dev.twitch.tv), and EventSub's signing secret (10-100 characters) a secret:
+# wrangler secret put TWITCH_EVENTSUB_SECRET; then CONNECT TWITCH on the admin page (Twitch tab), signed in as the channel.
 # The Discord post when the channel goes live (src/twitchdiscord.js, by the bot): the channel it goes in (found by
 # name, never made) and who it pings: "" nobody, "everyone", "here", or a role's id.
 TWITCH_DISCORD_CHANNEL = "stream"

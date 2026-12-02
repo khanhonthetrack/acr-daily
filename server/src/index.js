@@ -85,6 +85,8 @@ import { dailiesOverlayPage } from './dailiesoverlay.js';
 import { rankedPage, specialPage } from './rankedpage.js';
 import { SPECIALS } from './liverallies.js';
 import { twitchStatus } from './twitch.js';
+import { adminTwitch, alertsCleanupStmt, connectStart, eventSubHook, linkStart, recentAlerts, twitchCallback,
+  unlink as unlinkTwitch } from './twitchsubs.js';
 import { syncStream } from './twitchdiscord.js';
 import { adminSupporterAdd, adminSupporterRemove, adminSupporters, bmcWebhook, currentSupporters } from './supporters.js';
 import { SERIES_IMAGES } from './seriesimages.js';
@@ -842,6 +844,9 @@ const safeNext = (s) => (typeof s === 'string' && /^\/[\w\-/.?=&%]*$/.test(s) &&
 const sessionCookie = (token, url) => `${SESSION_COOKIE}=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=31536000` +
   (url.protocol === 'https:' ? '; Secure' : '');
 
+/** A driver's look changed (the shop, a Twitch sub): today's timing sheets cached are dropped. */
+const looksChanged = (env) => () => dropCached(env, Array.from({ length: DAILIES }, (_, i) => boardKey(dayOf(Date.now()), i + 1)));
+
 function isAdmin(req, env) {
   const key = (env.ADMIN_KEY || '').trim();   // a pasted secret often carries a stray newline
   return key.length >= 24 && req.headers.get('Authorization') === `Bearer ${key}`;
@@ -1456,6 +1461,12 @@ async function adminCall(req, env, path) {
     const r = await adminSupporterAdd(env, body);
     return r.error ? err(r.error) : json(r);
   }
+  // Twitch (src/twitchsubs.js): what is set up, and the channel's sign-in (subscribers read, EventSub set up)
+  if (path === '/api/admin/twitch' && req.method === 'GET') return json(await adminTwitch(env, new URL(req.url).origin));
+  if (path === '/api/admin/twitch/connect' && req.method === 'POST') {
+    const r = await connectStart(env, new URL(req.url).origin);
+    return r.error ? err(r.error, 409) : json(r);
+  }
   const rs = path.match(/^\/api\/admin\/supporters\/(.{1,80})\/remove$/);
   if (rs && req.method === 'POST') {
     const r = await adminSupporterRemove(env, decodeURIComponent(rs[1]));
@@ -1772,6 +1783,28 @@ async function route(req, env, ctx, L) {
       return new Response(JSON.stringify(await currentSupporters(env)), { headers: { 'Content-Type': 'application/json',
         'Cache-Control': 'public, max-age=300', 'Access-Control-Allow-Origin': '*' } });
     }
+    // Twitch subs and the overlay's alerts (src/twitchsubs.js)
+    if (path === '/api/twitch/eventsub' && req.method === 'POST') return eventSubHook(req, env, { lookChanged: looksChanged(env) });
+    if (path === '/api/twitch/alerts' && req.method === 'GET') {
+      return new Response(JSON.stringify(await recentAlerts(env, url.searchParams.get('after'))), { headers: {
+        'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': '*' } });
+    }
+    if (path === '/api/me/twitch/unlink' && req.method === 'POST') {
+      const me = await playerFrom(req, env);
+      if (!me) return err('sign in with Steam first', 401);
+      if (!sameSite(req, url)) return err('refused: not from this site', 403);
+      return json(await unlinkTwitch(env, me, looksChanged(env)));
+    }
+    if (path === '/auth/twitch/link') {
+      const r = await linkStart(env, url.origin, await playerFrom(req, env));
+      if (r.error) return page(L, 'Twitch', '{0}', escapeHtml(r.error));
+      return Response.redirect(r.login ? `${url.origin}${r.login}` : r.url, 302);
+    }
+    if (path === '/auth/twitch/callback') {
+      const r = await twitchCallback(env, url, await playerFrom(req, env), { lookChanged: looksChanged(env) });
+      if (r.redirect) return Response.redirect(`${url.origin}${r.redirect}`, 302);
+      return page(L, r.title, '{0}', escapeHtml(r.error));
+    }
     if (path === '/api/twitch' && req.method === 'GET') {   // ACR Daily live on Twitch now (src/twitch.js): the strip
       return new Response(JSON.stringify(await twitchStatus(env)), { headers: { 'Content-Type': 'application/json',
         'Cache-Control': 'public, max-age=30', 'Access-Control-Allow-Origin': '*' } });
@@ -2008,10 +2041,8 @@ async function route(req, env, ctx, L) {
       if (res) return res;
     }
     if (path.startsWith('/api/shop')) {                // the shop (credits): looks, src/shop.js
-      const today = dayOf(Date.now());
-      const lookChanged = () => dropCached(env, Array.from({ length: DAILIES }, (_, i) => boardKey(today, i + 1)));
       const res = await shopApi(req, env, path, await playerFrom(req, env), sameSite(req, url), Date.now(),
-        { json, err, balanceOf, lookChanged });
+        { json, err, balanceOf, lookChanged: looksChanged(env) });
       if (res) return res;
     }
     if (path.startsWith('/api/credits')) {             // credits (a prototype: CREDITS_FROM), src/credits.js
@@ -2162,7 +2193,10 @@ export default {
     // the post-race interview's voice messages: deleted as soon as their daily is over (src/comments.js voiceCleanup;
     // its own query: before 0060 the table isn't there, and that mustn't stop the live cleanup above)
     ctx.waitUntil(voiceCleanup(env, t).run().catch((e) => console.error('voice cleanup', e)));
-    if (at.getUTCMinutes() === 30) ctx.waitUntil(dropExpired(env, t).catch((e) => console.error('cache cleanup', e)));
+    if (at.getUTCMinutes() === 30) {
+      ctx.waitUntil(dropExpired(env, t).catch((e) => console.error('cache cleanup', e)));
+      ctx.waitUntil(alertsCleanupStmt(env, t).run().catch((e) => console.error('twitch alerts cleanup', e)));   // (a day's kept)
+    }
     if (at.getUTCHours() === 3 && at.getUTCMinutes() === 20) ctx.waitUntil(trimTraces(env, t).catch((e) => console.error('trace trim', e)));
     // ModsCloud's newest liveries, with their authors' credits (src/liveryimport.js): once an hour
     if (at.getUTCMinutes() === 45) {

@@ -36,7 +36,7 @@ LOCKED = ('#3A3A42', '#202024', '#4A4A52')
 GLYPHS = {'flag': '⚑', 'podium': '▟', 'trophy': '♕', 'crown': '♛', 'calendar': '▦', 'flame': '♨', 'road': '⇶',
           'globe': '◍', 'drop': '☂', 'snow': '❄', 'fog': '≋', 'moon': '☾', 'shield': '◈', 'jump': '⤴', 'wings': '✈',
           'coin': '◉', 'coins': '◎', 'sparkle': '✦', 'swords': '⚔', 'cupline': '♜', 'cup': '♔', 'cupstar': '✪',
-          'star': '★', 'gem': '◆', 'people': '☻', 'wheel': '☸'}
+          'star': '★', 'gem': '◆', 'people': '☻', 'wheel': '☸', 'heart': '♥'}
 KINDS = (('color', _('Colours'), _('Your name on the timing sheets and your dot on the live map, in it.')),
          ('badge', _('Badges'), _('By your name, on the timing sheets and the live map.')),
          ('frame', _('Frames'), _('Round your picture on the live map.')))

@@ -81,7 +81,13 @@ export const ITEMS = [
   { id: 'frame:silver', kind: 'frame', name: N_('Silver'), price: 700, ring: '#D7DCE3', width: 3 },
   { id: 'frame:carbon', kind: 'frame', name: N_('Carbon'), price: 900, ring: '#8A8F98', width: 3, dash: true },
   { id: 'frame:gold', kind: 'frame', name: N_('Gold'), price: 1200, ring: '#FFD60A', width: 3 },
+  // Twitch subscribers' (sub: never sold, never owned: worn while the driver's linked Twitch account subscribes to the
+  // channel, src/twitchsubs.js; shown to everyone in the shop, with how to get them)
+  { id: 'color:twitch', kind: 'color', name: N_('Twitch'), price: 0, color: '#BF94FF', grad: ['#BF94FF', '#9146FF'], sub: true },
+  { id: 'frame:twitch', kind: 'frame', name: N_('Twitch'), price: 0, ring: '#9146FF', width: 3, sub: true },
 ];
+/** By a Twitch subscriber's name, before any badge they wear (lookOf). */
+export const SUB_MARK = '💜';
 const BY_ID = new Map(ITEMS.map((i) => [i.id, i]));
 export const itemOf = (id) => BY_ID.get(id) || null;
 
@@ -97,13 +103,19 @@ export const awardStmt = (env, item, steamIds, now, cond = '1', binds = []) => e
 export function lookOf(worn) {
   if (!worn) return null;
   const out = {};
+  const sub = Number(worn.sub) || 0;                 // a Twitch subscriber now: its tier (1-3)
+  const wearable = (it, kind) => it && it.kind === kind && (!it.sub || sub);
   const c = itemOf(worn.color), b = itemOf(worn.badge), f = itemOf(worn.frame);
-  if (c && c.kind === 'color') {
+  if (wearable(c, 'color')) {
     out.color = c.color;
     if (c.grad) out.grad = c.grad;
   }
-  if (b && b.kind === 'badge') out.badge = b.badge;
-  if (f && f.kind === 'frame') out.frame = { color: f.ring, width: f.width, ...(f.dash ? { dash: true } : {}) };
+  if (wearable(b, 'badge')) out.badge = b.badge;
+  if (sub) {
+    out.sub = sub;
+    out.badge = out.badge ? `${SUB_MARK} ${out.badge}` : SUB_MARK;
+  }
+  if (wearable(f, 'frame')) out.frame = { color: f.ring, width: f.width, ...(f.dash ? { dash: true } : {}) };
   if (worn.tag && worn.tag.text) out.tag = { text: worn.tag.text, color: worn.tag.color, ...(worn.tag.fmt ? { fmt: worn.tag.fmt } : {}) };
   return Object.keys(out).length ? out : null;
 }
@@ -111,12 +123,20 @@ export function lookOf(worn) {
 /** SQL for a query's looks: LEFT JOIN this on the driver's steam_id (alias), select LOOK_COLS, then lookOfRow(row)
  *  reads them (their team's tag too: lkt). */
 export const lookJoin = (sid) => `LEFT JOIN looks lk ON lk.steam_id = ${sid} LEFT JOIN team_members lkm ON lkm.steam_id = ${sid}
-  LEFT JOIN teams lkt ON lkt.id = lkm.team_id`;
-export const LOOK_COLS = 'lk.color AS look_color, lk.badge AS look_badge, lk.frame AS look_frame, lkt.tag AS look_tag, lkt.color AS look_tag_color, lkt.tag_fmt AS look_tag_fmt';
-export const lookOfRow = (r) => lookOf(r && { color: r.look_color, badge: r.look_badge, frame: r.look_frame,
+  LEFT JOIN teams lkt ON lkt.id = lkm.team_id LEFT JOIN twitch_links lktl ON lktl.steam_id = ${sid}
+  LEFT JOIN twitch_subs lkts ON lkts.twitch_id = lktl.twitch_id`;
+export const LOOK_COLS = 'lk.color AS look_color, lk.badge AS look_badge, lk.frame AS look_frame, lkt.tag AS look_tag, lkt.color AS look_tag_color, lkt.tag_fmt AS look_tag_fmt, lkts.tier AS look_sub';
+export const lookOfRow = (r) => lookOf(r && { color: r.look_color, badge: r.look_badge, frame: r.look_frame, sub: r.look_sub,
   tag: r.look_tag ? { text: r.look_tag, color: r.look_tag_color, fmt: r.look_tag_fmt || null } : null });
 /** A row without its look columns (what lookOfRow read). */
-export const unlooked = ({ look_color, look_badge, look_frame, look_tag, look_tag_color, look_tag_fmt, ...rest }) => rest;
+export const unlooked = ({ look_color, look_badge, look_frame, look_tag, look_tag_color, look_tag_fmt, look_sub, ...rest }) => rest;
+
+/** Whether this driver's linked Twitch account subscribes now -> its tier, or 0. */
+async function subOf(env, steamId) {
+  const r = await env.DB.prepare(`SELECT s.tier FROM twitch_links l JOIN twitch_subs s ON s.twitch_id = l.twitch_id
+    WHERE l.steam_id = ?`).bind(steamId).first();
+  return r ? r.tier : 0;
+}
 
 /** What a driver wears: {color, badge, frame} (ids, null for nothing). */
 async function wornBy(env, steamId) {
@@ -143,9 +163,10 @@ export async function shopApi(req, env, path, me, sameOrigin, now, { json, err, 
     const from = dayOf(now + DAILY_SET.minDays * 86400000);
     const mine = me ? (await env.DB.prepare('SELECT date, slot, track, car, weather, time FROM schedule WHERE set_by = ? AND date >= ? ORDER BY date')
       .bind(me.steam_id, dayOf(now)).all()).results.map((r) => ({ ...r, editable: r.date >= from })) : [];
+    const sub = me ? await subOf(env, me.steam_id) : 0;
     return json({ enabled: on, signedIn: !!me, balance: me ? (await balanceOf(env, me.steam_id)).balance : null,
-      worn: me ? await wornBy(env, me.steam_id) : null,
-      items: ITEMS.filter((i) => !i.award || owned.has(i.id)).map((i) => ({ ...i, owned: owned.has(i.id) })),
+      worn: me ? await wornBy(env, me.steam_id) : null, twitchSub: sub,
+      items: ITEMS.filter((i) => !i.award || owned.has(i.id)).map((i) => ({ ...i, owned: i.sub ? !!sub : owned.has(i.id) })),
       daily: { price: DAILY_SET.price, slot: DAILY_SET.slot, from, to: dayOf(now + DAILY_SET.maxDays * 86400000),
         tracks: await dailyTracks(env), cars: POOL_CARS.map((c) => ({ name: c.name, cls: c.cls })),
         weathers: Object.entries(WEATHER).map(([id, w]) => ({ id, label: w.label })),
@@ -161,6 +182,12 @@ export async function shopApi(req, env, path, me, sameOrigin, now, { json, err, 
     const it = itemOf(b.item);
     if (!it) return err('no such item', 404);
     if (it.award) return err(`${it.name} is not for sale: it is won at the ${it.award}`, 409);
+    if (it.sub) {                                        // Twitch subscribers': worn straight away while subscribed
+      if (!await subOf(env, me.steam_id)) return err('for Twitch subscribers: link your Twitch on your driver page and subscribe to the channel', 403);
+      await wearStmt(env, me.steam_id, it.kind, it.id, now).run();
+      await lookChanged();
+      return json({ owned: true, worn: await wornBy(env, me.steam_id), balance: (await balanceOf(env, me.steam_id)).balance });
+    }
     const had = await env.DB.prepare('SELECT 1 AS x FROM shop_owned WHERE steam_id = ? AND item = ?').bind(me.steam_id, it.id).first();
     if (!had) {
       // the row and the payment together: the row only when the driver has the credits, the payment only with it
@@ -229,7 +256,9 @@ export async function shopApi(req, env, path, me, sameOrigin, now, { json, err, 
     if (b.item != null) {
       const it = itemOf(b.item);
       if (!it || it.kind !== b.kind) return err('no such item', 404);
-      if (!await env.DB.prepare('SELECT 1 AS x FROM shop_owned WHERE steam_id = ? AND item = ?').bind(me.steam_id, it.id).first()) {
+      if (it.sub) {
+        if (!await subOf(env, me.steam_id)) return err('for Twitch subscribers: link your Twitch on your driver page and subscribe to the channel', 403);
+      } else if (!await env.DB.prepare('SELECT 1 AS x FROM shop_owned WHERE steam_id = ? AND item = ?').bind(me.steam_id, it.id).first()) {
         return err(`buy ${it.name} first`, 403);
       }
       id = it.id;
