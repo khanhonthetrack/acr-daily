@@ -34,8 +34,9 @@ LATEST_VERSION = "0.2.4"
 # in). (Before: 0.1.5 from the 2026-11-15 dailies.) 0.1.8 from the 2026-11-23 dailies (the user, 22 Nov 2026).
 # 0.2.1 from the 2026-11-25 dailies (the user, 24 Nov 2026: times sent at the finish line, events across countries).
 # 0.2.2 from the 2026-11-26 dailies (the user, 25 Nov 2026: "valid from tomorrow 00:00"; CODRIVER, the wheel in ACR DAILY).
-MIN_APP_VERSION = "0.2.3"
-MIN_APP_FROM = "2026-11-28"
+# 0.2.3 from the 2026-11-28 dailies. 0.2.4 from the 2026-12-03 dailies (the user, 2 Dec 2026: "Yes, require it").
+MIN_APP_VERSION = "0.2.4"
+MIN_APP_FROM = "2026-12-03"
 # From this daily on (YYYY-MM-DD), each daily is a one-stage Rally Weekend in the game, and the game's own stage time +
 # penalty is the board time (src/index.js WEEKEND_RULES). Empty = Single Rally Stage, timed by the app (+60 s a reset).
 # Switch it on with MIN_APP_VERSION = the first app that does Rally Weekends and MIN_APP_FROM = the same day.
