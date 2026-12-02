@@ -86,6 +86,10 @@ class Mic:
         except OSError:
             self.state, self.err = 'failed', 'the recording could not be saved'
             return
+        if not wav_voiced(path):                    # (silence: nothing to send, say why instead)
+            from .i18n import _
+            self.state, self.err = 'failed', _("we couldn't hear you. Check the microphone in SETTINGS › Microphone.")
+            return
         self.path, self.ms, self.state = path, wav_ms(path), 'saved'
 
 
@@ -150,16 +154,62 @@ def _static(rate, ms, level=0.25, rnd=None):
     return [level * (rnd.random() * 2 - 1) * (1 - i / n) for i in range(n)]
 
 
+class Silent(ValueError):
+    """A recording with no voice in it (the microphone gave nothing: a muted or wrong one)."""
+
+
+SILENT_PEAK = 0.01            # a recording whose loudest sample is under this (-40 dBFS) has nobody speaking in it
+VOICE_RMS = 0.02              # a 20 ms frame this loud is speech...
+VOICE_MIN_S = 0.4             # ...and a message needs this much of it
+MAX_GAIN = 8.0                # a quiet message made louder by this much at most (silence stays silence)
+
+
+def _frames(xs, rate):
+    n = max(1, int(rate * 0.02))
+    return n, [math.sqrt(sum(x * x for x in xs[i:i + n]) / max(1, len(xs[i:i + n]))) for i in range(0, len(xs), n)]
+
+
+def voiced(xs, rate):
+    """Is there someone speaking in these samples (-1..1)? Two messages on TV were silence from start to end (their
+    loudest sample: 1 of 32767) and the radio made them 20 s of static: the user, 2 Dec 2026, "I hear other people's
+    voice messages but they all sound like some noise")."""
+    if max((abs(x) for x in xs), default=0.0) < SILENT_PEAK:
+        return False
+    n, rms = _frames(xs, rate)
+    return sum(1 for r in rms if r >= VOICE_RMS) * n / float(rate) >= VOICE_MIN_S
+
+
+def wav_voiced(path):
+    try:
+        xs, rate = _read(path)
+    except (OSError, wave.Error, EOFError, ValueError):
+        return False
+    return voiced(xs, rate)
+
+
 def team_radio(src, dst, seed=0):
-    """src's voice as F1's team radio -> dst (a WAV at src's rate): its length in ms."""
+    """src's voice as F1's team radio -> dst (a WAV at src's rate): its length in ms. Raises Silent: nobody speaks in it.
+    The voice made louder (MAX_GAIN at most), the room between its words kept down (a gate: the mic's own noise was
+    made as loud as the voice), a telephone's band, a little drive and hiss, the beeps."""
     xs, rate = _read(src)
-    peak = max((abs(x) for x in xs), default=0.0) or 1.0
-    xs = [x / peak for x in xs]                                     # (as loud as it goes, before the drive)
+    if not voiced(xs, rate):
+        raise Silent('no voice in the recording')
+    peak = max(abs(x) for x in xs)
+    g = min(MAX_GAIN, 0.9 / peak)
+    n, rms = _frames(xs, rate)
+    loud = sorted(rms)[int(len(rms) * 0.9)] if rms else 0.0          # (the voice's level: its loud tenth)
+    floor = max(VOICE_RMS * 0.5, loud * 0.12)
+    env, k = [], 0.0
+    for r in rms:                                                   # (each 20 ms: open on voice, closing slowly)
+        want = 1.0 if r >= floor else 0.12
+        k = want if want > k else k * 0.85 + want * 0.15
+        env.append(k)
+    xs = [x * g * env[min(len(env) - 1, i // n)] for i, x in enumerate(xs)]
     for _k in range(2):                                             # (the band of a radio: 4th order each side)
         xs = _biquad(xs, rate, 'hp', 320.0)
         xs = _biquad(xs, rate, 'lp', min(3200.0, rate * 0.45))
     rnd = random.Random(seed)
-    xs = [math.tanh(2.2 * x) * 0.8 + (rnd.random() * 2 - 1) * 0.012 for x in xs]   # (driven a little; a hiss)
+    xs = [math.tanh(1.5 * x) * 0.85 + (rnd.random() * 2 - 1) * 0.004 for x in xs]   # (driven a little; a faint hiss)
     gap = [0.0] * int(rate * 0.06)
     out = (_static(rate, 45, rnd=rnd) + _beep(rate, 1250, 90) + gap + xs + gap + _beep(rate, 950, 110)
            + _static(rate, 35, 0.15, rnd))

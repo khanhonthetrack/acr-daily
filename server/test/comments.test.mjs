@@ -240,11 +240,12 @@ test('a run the admin rejected is no result to comment on', async () => {
 });
 
 // a WAV of `ms` of silence, mono 16-bit at `rate` (the app's post-race interview records 8 kHz)
-function wav(ms, rate = 8000) {
+function wav(ms, rate = 8000, level = 8000) {   // (a 440 Hz tone at `level` of 32767; 0: silence)
   const n = Math.round(rate * ms / 1000), b = Buffer.alloc(44 + n * 2);
   b.write('RIFF', 0); b.writeUInt32LE(36 + n * 2, 4); b.write('WAVE', 8); b.write('fmt ', 12); b.writeUInt32LE(16, 16);
   b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(rate, 24); b.writeUInt32LE(rate * 2, 28);
   b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(n * 2, 40);
+  for (let i = 0; i < n; i++) b.writeInt16LE(Math.round(level * Math.sin(2 * Math.PI * 440 * i / rate)), 44 + 2 * i);
   return b.toString('base64');
 }
 
@@ -260,6 +261,10 @@ test('the post-race interview\'s voice message: who drove it only, 20 s at most,
   assert.equal((await call(env, 'POST', '/api/comments/voice', ANN, { on, wav: wav(22000) })).status, 413);   // (20 s at most)
   assert.equal((await call(env, 'POST', '/api/comments/voice', ANN, { on, wav: wav(200) })).status, 400);
   assert.equal((await call(env, 'POST', '/api/comments/voice', ANN, { on, wav: 'bm90IGEgd2F2' })).status, 400);
+  // a muted microphone's silence (its loudest sample 1 of 32767): refused, it was static on TV (the user, 2 Dec 2026)
+  const silent = await call(env, 'POST', '/api/comments/voice', ANN, { on, wav: wav(5000, 8000, 1) });
+  assert.equal(silent.status, 422);
+  assert.match(silent.body.error, /silent/);
   // TV: the answer with it (a voice alone counts as one), its file to play
   const live = (await call(env, 'GET', `/api/comments/live?on=${encodeURIComponent(on)}`, BEN)).body;
   assert.equal(live.answers.length, 1);

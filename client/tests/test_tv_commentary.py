@@ -1,6 +1,7 @@
 """TV holding its cut while WATCH's commentators say a line (commentator.talking): the director's next driver, the
 studio's next page, the move to the other daily. (The stream overlay's own AI voice is gone: the user, 2 Dec 2026,
 "remove the AI commentary from the stream overlay, i will only use the one in game".)"""
+import os
 import time
 import unittest
 from types import SimpleNamespace
@@ -314,6 +315,71 @@ class TimeLeft(unittest.TestCase):
         self.assertEqual(i18n.time_left(3600 + 5 * 60), '1h 05m')
         self.assertEqual(i18n.time_left(45 * 60), '45m')
         self.assertEqual(i18n.time_left(-5), '0m')
+
+class SilentOrNoisy(unittest.TestCase):
+    """Voice messages that sounded like noise on TV (the user, 2 Dec 2026): two were silence from start to end (a muted
+    microphone: their loudest sample 1 of 32767) made into 20 s of static, and the radio made a voice's background as
+    loud as the voice."""
+    def wav(self, samples, rate=8000):
+        import array
+        import tempfile
+        import wave
+        path = os.path.join(tempfile.mkdtemp(), 'in.wav')
+        with wave.open(path, 'wb') as w:
+            w.setnchannels(1)
+            w.setsampwidth(2)
+            w.setframerate(rate)
+            w.writeframes(array.array('h', (max(-32767, min(32767, int(x))) for x in samples)).tobytes())
+        return path
+
+    def test_silence_is_no_message(self):
+        import random
+        from acr_daily import radio
+        rnd = random.Random(1)
+        silent = self.wav([rnd.choice((-1, 0, 1)) for _ in range(8000 * 12)])
+        self.assertFalse(radio.wav_voiced(silent))
+        with self.assertRaises(radio.Silent):
+            radio.team_radio(silent, silent[:-4] + '-r.wav')
+
+    def test_a_silent_recording_is_not_kept_and_says_why(self):
+        from acr_daily import radio
+        import tempfile
+        mic = SimpleNamespace(ok=True, read=mock.Mock(side_effect=[bytes(3200)] * 5 + [None] * 1000),
+                              close=lambda: None)
+        m = radio.Mic(tempfile.mkdtemp(), '', 1.0)
+        with mock.patch('acr_daily.voice.Mic', return_value=mic), mock.patch.object(radio, 'MAX_S', 0.2):
+            m._run()
+        self.assertEqual(m.state, 'failed')
+        self.assertIn('SETTINGS', m.err)
+        self.assertIsNone(m.path)
+
+    def test_the_room_between_words_stays_down(self):
+        """Speech (a tone in bursts) over a mic's hiss: between the bursts the radio is much quieter than in them."""
+        import math
+        import random
+        import wave
+        import array
+        from acr_daily import radio
+        rnd = random.Random(2)
+        rate, xs = 8000, []
+        for k in range(8):                                   # (0.5 s of voice, 0.5 s of the room's hiss, in turn)
+            for i in range(rate // 2):
+                hiss = rnd.uniform(-300, 300)
+                xs.append(hiss + (6000 * math.sin(2 * math.pi * 700 * i / rate) if k % 2 == 0 else 0))
+        src = self.wav(xs)
+        dst = src[:-4] + '-r.wav'
+        radio.team_radio(src, dst)
+        with wave.open(dst, 'rb') as w:
+            a = array.array('h')
+            a.frombytes(w.readframes(w.getnframes()))
+        lead = len(a) - len(xs) - int(rate * 0.06)            # (the static, beep and gap before the voice)
+        lead = max(0, lead - int(rate * (0.11 + 0.035 + 0.06)))
+        def rms(lo, hi):
+            seg = a[lead + lo:lead + hi]
+            return math.sqrt(sum(x * x for x in seg) / max(1, len(seg)))
+        voice = rms(int(rate * 0.1), int(rate * 0.4))
+        room = rms(int(rate * 0.75), int(rate * 0.95))
+        self.assertGreater(voice / max(1.0, room), 6.0)
 
 if __name__ == '__main__':
     unittest.main()

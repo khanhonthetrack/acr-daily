@@ -34,7 +34,7 @@ import { QUESTIONS } from './questions.js';
 export const COMMENT = { maxLen: 200, eventDays: 7, mine: 20, adminDays: 7, adminList: 200, liveMs: 6 * 3600000, liveList: 40 };
 // The post-race interview's voice message (0060): a WAV, mono 16-bit, 8 to 22.05 kHz, 20 s at most (a little over
 // allowed: the app stops at 20; the user, 1 Dec 2026, 30 before), kept three days
-export const COMMENT_VOICE = { maxMs: 21000, maxBytes: 1_000_000, keepMs: 3 * 86400000 };
+export const COMMENT_VOICE = { maxMs: 21000, maxBytes: 1_000_000, keepMs: 3 * 86400000, minPeak: 328 };   // (minPeak: -40 dBFS)
 
 /** A WAV's facts from its header: {rate, ms} for mono 16-bit PCM at 8..22.05 kHz, else null. */
 export function wavInfo(bytes) {
@@ -51,7 +51,12 @@ export function wavInfo(bytes) {
     o += 8 + n + (n & 1);
   }
   if (!fmt || data == null || fmt.tag !== 1 || fmt.ch !== 1 || fmt.bits !== 16 || fmt.rate < 8000 || fmt.rate > 22050) return null;
-  return { rate: fmt.rate, ms: Math.round(data / 2 / fmt.rate * 1000) };
+  // its loudest sample (of 32767): a recording made with a muted or wrong microphone is silence (peak 1), and TV's
+  // radio made it static (the user, 2 Dec 2026: "they all sound like some noise")
+  let peak = 0;
+  const start = o + 8, n = Math.floor(data / 2);
+  for (let i = 0; i < n; i++) { const v = Math.abs(dv.getInt16(start + 2 * i, true)); if (v > peak) peak = v; }
+  return { rate: fmt.rate, ms: Math.round(data / 2 / fmt.rate * 1000), peak };
 }
 
 /** The voice messages to delete now (the user, 1 Dec 2026: "voice recordings are removed immediately after daily
@@ -305,6 +310,7 @@ export async function commentsApi(req, env, path, url, me, sameOrigin, now, { js
     if (!info) return err('a voice message is a mono 16-bit WAV');
     if (info.ms > COMMENT_VOICE.maxMs) return err('a voice message is 20 seconds at most', 413);
     if (info.ms < 500) return err('that recording is empty');
+    if (info.peak < COMMENT_VOICE.minPeak) return err('that recording is silent: check the microphone in SETTINGS › Microphone', 422);
     const ok = await mayComment(env, t, me.steam_id, now);
     if (ok.error) return err(ok.error, ok.status);
     const old = await env.DB.prepare('SELECT id FROM comments WHERE target = ? AND steam_id = ?').bind(t.target, me.steam_id).first();

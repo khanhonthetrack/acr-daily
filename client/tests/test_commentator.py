@@ -1050,6 +1050,7 @@ class HearYourself(unittest.TestCase):
         """The user, 1 Dec 2026: "if a driver submits a voice message, then if they join tv mode somewhat soon (say within
         10 minutes) then this is played (so basically a chance for them to hear themselves)"."""
         import array
+        import math
         import wave
         from acr_daily import tvshow
         d = tempfile.mkdtemp()
@@ -1058,7 +1059,8 @@ class HearYourself(unittest.TestCase):
             w.setnchannels(1)
             w.setsampwidth(2)
             w.setframerate(8000)
-            w.writeframes(array.array('h', [0] * 16000).tobytes())
+            # (a voice: a tone; silence is no message any more, radio.Silent)
+            w.writeframes(array.array('h', (int(8000 * math.sin(i / 3.0)) for i in range(16000))).tobytes())
         bank = bank_of(['radio_self', 'radio_react', 'reporter_thanks'])
         for x in bank.by_event['radio_self']:
             x['v'] = 'reporter'
