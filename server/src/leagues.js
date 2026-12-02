@@ -47,6 +47,7 @@ export const LIMITS = {
   classes: new Set(CARS.map((c) => c.cls)).size, divisions: 6, division: 20,
   retireMinutes: 60,                              // a retirement rule's minutes on each stage missed (rules.retire)
   applyMessage: 200, reapplyDays: 7,              // an application's word to the admins; asking again after a decline
+  ignoredPerEntry: 40, ignoredDetail: 2000,       // runs that didn't count kept per driver and event, what the app read (0061)
 };
 // An official league's owner (src/officialleagues.js): ACR Daily itself, no driver
 export const OFFICIAL_OWNER = { id: 'acr-daily', name: 'ACR Daily' };
