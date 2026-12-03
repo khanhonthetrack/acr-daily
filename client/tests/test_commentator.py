@@ -1517,11 +1517,13 @@ class TvReplaysKept(unittest.TestCase):
 
     def test_two_runs_compared_where_they_differ(self):
         fast = _run(7, 'Kalle', lambda x: 100.0)
-        slow = _run(8, 'Ott', lambda x: 60.0 if 500 <= x <= 700 else 100.0)
+        # (a crash at 200-300 m, seconds lost: not that stretch, the faster one gone from the picture; the close one)
+        slow = _run(8, 'Ott', lambda x: 15.0 if 200 <= x <= 300 else 92.0 if 500 <= x <= 700 else 100.0)
         got = self.tv.compare_work(_Road(), [slow, fast])
         self.assertEqual(got['state'], 'ready')
         self.assertEqual([k.name for k in got['runs']], ['Kalle', 'Ott'])
         self.assertGreater(got['times'][1] - got['times'][0], self.tv.COMPARE_MIN_MS)
+        self.assertLessEqual(got['times'][1] - got['times'][0], self.tv.COMPARE_MAX_MS)
         sec = got['sec']
         self.assertTrue(450 <= sec['km0'] * 1000 <= 700, sec)
         w = SimpleNamespace(replay=None, target=None)
@@ -1543,6 +1545,11 @@ class TvReplaysKept(unittest.TestCase):
             self.assertIn(w, words)
         heights = [x['h'] for x in tag['c'] if x.get('t') == 'size']
         self.assertEqual(heights, [self.tv.TAG_H, self.tv.TAG_H])      # (the word's box and the name's: one height)
+        # (a team's tag as the server sends it: its text, not the dict printed whole, 3 Dec 2026)
+        kit['who'] = lambda name, sid: {'country': None, 'team': {'text': 'LTD', 'color': '#7BE07B'}, 'sub': False}
+        words = json.dumps(self.tv.replay_tag(c, kit), ensure_ascii=False)
+        self.assertIn('"LTD"', words)
+        self.assertNotIn("'text'", words)
         self.assertTrue(all(x['c'].get('sk') == self.tv.TAG_SK for x in tag['c'] if x.get('t') == 'size'))
 
 

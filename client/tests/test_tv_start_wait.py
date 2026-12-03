@@ -53,5 +53,38 @@ class StartWait(unittest.TestCase):
         self.assertIs(self.follow(ds, 100.0 + watch.PARKED_S + 5), ds[0])
 
 
+class NextStage(unittest.TestCase):
+    """TV's move by NEXT STAGE: the game between its stages is in its menus, not WATCH left (the user, 3 Dec 2026: after
+    "moving to another daily" no more talking, no replay, no overlay: WATCH, and with it TV, had ended)."""
+
+    def overlay(self, w, menus):
+        from acr_daily import ingameapp
+        me = NS(app=NS(watch=w, _on_stage=lambda: False), _in_menus=lambda: menus)
+        ingameapp.InGameApp.watch_overlay(me)
+
+    def test_the_menus_between_tvs_stages_keep_watch_on(self):
+        w = watch.Watch(mock.Mock())
+        w.start('daily', 2)
+        w.tv = True
+        w.next_stage()
+        self.overlay(w, menus=False)                 # (still on the stage left)
+        self.overlay(w, menus=True)                  # (the game between its stages)
+        self.assertTrue(w.on)
+        self.overlay(w, menus=False)                 # (the next stage)
+        self.assertTrue(w.on_stage)
+
+    def test_leaving_by_hand_still_ends_it(self):
+        w = watch.Watch(NS(ghostcars=None))
+        w.start('daily', 1)
+        self.overlay(w, menus=False)
+        self.overlay(w, menus=True)
+        self.assertFalse(w.on)
+        w.start('daily', 1)                          # (long after a move: as before)
+        w.next_stage(now=0.0)
+        self.overlay(w, menus=False)
+        self.overlay(w, menus=True)
+        self.assertFalse(w.on)
+
+
 if __name__ == '__main__':
     unittest.main()

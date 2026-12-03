@@ -36,6 +36,7 @@ GRACE_S = 15.0                    # a driver just heard: the website's list may 
 LIST_STALE_S = 60.0               # the website's live list older than this is not known (in_event: the relay's room alone)
 AUTO_DRIVER_S = 40.0              # AUTO driver: another driver at most this often
 PARKED_S = 20.0                   # TV: every car standing at its start this long -> the studio until one moves
+NEXT_STAGE_S = 150.0              # TV's NEXT STAGE: the game in its menus this long after it is not WATCH left
 # the spectator menu's lines (Up / Down between them, Left / Right change them, Select / Back close it)
 MENU = ('driver', 'camera', 'auto_driver', 'graphics', 'splits', 'commentary')
 # the commentators (commentator.py): voice and words, voice only, off (SETTINGS > Commentary keeps the same)
@@ -54,6 +55,16 @@ class Watch:
     tv = False
     start_parked = False
     _parked_since = None
+    _next_stage_at = -1e9
+
+    def next_stage(self, now=None):
+        """TV / RANKED TV going on to its rally's next stage by the game's NEXT STAGE (ig_tv, ig_rtv): the menus the
+        game goes through meanwhile don't end WATCH (passing)."""
+        self._next_stage_at = time.monotonic() if now is None else now
+
+    def passing(self, now):
+        """Between two stages of TV's rally (next_stage) for at most NEXT_STAGE_S."""
+        return now - self._next_stage_at < NEXT_STAGE_S
 
     def __init__(self, app):
         self.app = app

@@ -265,6 +265,8 @@ def _rewatch(a, slot):
     """WATCH on daily `slot` now, the game going to its stage by NEXT STAGE (no set-up: TV's rally has it), TV's way."""
     w = a.watch
     w.start('daily', slot)
+    if callable(getattr(w, 'next_stage', None)):
+        w.next_stage()                       # (the menus between the stages: not WATCH left)
     w.tv = True
     w.auto_driver, w._auto_at = True, 0.0
     w.graphics, w.cam = 'full', 0

@@ -1725,6 +1725,8 @@ def rewatch_ranked(a, key, no):
     held = _ranked_held(a, key, no)
     if held is not None:
         _as_tv(a, 'event', no, held)
+        if callable(getattr(a.watch, 'next_stage', None)):
+            a.watch.next_stage()              # (the menus between the stages: not WATCH left, ig_tv._rewatch)
 
 
 def start_event(ig, x):

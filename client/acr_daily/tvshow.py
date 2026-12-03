@@ -15,6 +15,7 @@ titles once in a while (AGAIN_S), not at every move.
 The music: commentary/music/*.mp3 (SOURCE.txt: a Pixabay track, cut), played by Windows' MCI as the voices are, in a
 thread of its own, its volume moved smoothly (fades, ducking under a voice). SETTINGS > Commentary > Music: off, none."""
 import ctypes
+import itertools
 import math
 import os
 import queue
@@ -257,6 +258,8 @@ COMPARE_TAIL_MS = 1500
 REPLAY2_ID = 9002               # the second car of a comparison (the mod's 'L9002')
 COMPARE_RATE = 0.6              # (slowed down: the lines can be seen, the booth has time on it)
 COMPARE_MIN_MS = 250            # (two runs less apart than this through their stretch: nothing to show)
+COMPARE_MAX_MS = 1200           # ...more than this: the faster one out of the picture before the end (one car seen)
+COMPARE_SECTIONS = 12           # the stretches looked at for two runs that close
 CMP_W, CMP_H = 560, 330         # the comparison's picture (watchstudio.section_draw)
 
 
@@ -266,16 +269,18 @@ def compare_work(route, kept):
     from . import settings, watchstudio
     runs = [({'name': k.name, 'runId': 'tv-%s-%s-%d' % (k.name, k.id, len(k.trace.s))}, watchstudio.live_trace(k))
             for k in kept]
-    secs = watchstudio.key_sections(runs, route, n=1)
-    if not secs:
+    # (two runs close there: both cars in the picture. The stretch furthest apart was a crash's, 18 s between them,
+    # the faster one gone before the camera on the slower could show it: the TV watch of 3 Dec 2026)
+    best = None
+    for sec in watchstudio.key_sections(runs, route, n=COMPARE_SECTIONS):
+        got = sorted((t, i) for i, t in enumerate(sec['times']) if t)
+        for (ta, ia), (tb, ib) in itertools.combinations(got, 2):
+            d = tb - ta
+            if COMPARE_MIN_MS <= d <= COMPARE_MAX_MS and (best is None or d > best[0]):
+                best = (d, sec, ta, ia, tb, ib)
+    if best is None:
         return None
-    sec = secs[0]
-    got = [(t, i) for i, t in enumerate(sec['times']) if t]
-    if len(got) < 2:
-        return None
-    (ta, ia), (tb, ib) = min(got), max(got)
-    if tb - ta < COMPARE_MIN_MS:
-        return None
+    _d, sec, ta, ia, tb, ib = best
     at0 = []
     for i in (ia, ib):
         at = watchstudio.times_at(runs[i][1], route)
@@ -1178,11 +1183,18 @@ def _name_tag(name, facts, kit, chip=None):
     flag = kit['flag'](facts.get('country'), 33, 22) if kit.get('flag') else None
     n = (name or '').upper()
     n = n if len(n) <= 24 else n[:23].rstrip() + '…'
+    team = facts.get('team')
+    tag = None
+    if isinstance(team, dict) and team.get('text'):  # (their tag {'text', 'color'}, in its colours as on the radio card;
+        from .ig_watch import tag_colours, team_text  # printed whole as "{'text': 'LTD', ...}", 3 Dec 2026)
+        tbg, tfg = tag_colours(team)
+        tag = box(txt(team_text(team), 18, 'bold', tfg, sp=40), bg=tbg, p=[8, 2, 8, 2], va='c')
+    elif isinstance(team, str) and team.strip():
+        tag = txt(team.strip(), 20, 'bold', SOFT, sp=40, va='c')
     parts = [size(box(None, bg=chip), w=14, h=14, va='c') if chip else None, sp(10) if chip else None,
              flag, sp(10) if flag is not None else None,
              txt(n, 26, 'bold', kit.get('TWITCH', 'BF94FF') if facts.get('sub') else WHITE, sp=60, va='c'),
-             sp(12) if facts.get('team') else None,
-             txt(facts['team'], 20, 'bold', SOFT, sp=40, va='c') if facts.get('team') else None]
+             sp(12) if tag is not None else None, tag]
     return size(box(row(*parts, va='c'), bg=kit['NAVY'], p=[22, 0, 24, 0], sk=TAG_SK), h=TAG_H, va='c')
 
 

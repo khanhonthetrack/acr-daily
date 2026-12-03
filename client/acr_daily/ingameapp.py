@@ -485,6 +485,10 @@ class InGameApp:
         menus = self._in_menus()
         if not menus:
             w.on_stage = True
+        elif getattr(w, 'on_stage', False) and callable(getattr(w, 'passing', None)) and w.passing(time.monotonic()):
+            w.on_stage = False                          # (TV's NEXT STAGE to the other daily: the game between its
+                                                        # stages, not WATCH left; it ended TV, nothing said or shown
+                                                        # on the next stage: the user, 3 Dec 2026)
         elif getattr(w, 'on_stage', False):             # (left the stage: WATCH is over)
             w.stop()
             w.on_stage = False
