@@ -498,3 +498,503 @@
 22838	{GAP} voraus! Weiter so!
 22839	{GAP} vorn! Brillant!
 22840	{GAP} schneller! Super!
+22841	Die Zeit, die es zu schlagen gilt, ist {TIME}.
+22842	{TIME} ist die Führungszeit heute.
+22843	Alle jagen {TIME}.
+22844	Die Richtmarke liegt bei {TIME}.
+22845	{TIME} an der Spitze der Tafel.
+22846	Die bisherige Bestzeit: {TIME}.
+22847	{TIME}. Das ist das Ziel.
+22848	Die Spitze steht bei {TIME}.
+22849	{TIME} ist die Zeit, die es zu schlagen gilt.
+22850	Die schnellste Zeit heute ist {TIME}.
+22851	{TIME} an der Spitze. Das ist eine sehr gute Zeit, David.
+22852	Die Spitze steht bei {TIME}. Dafür braucht es etwas Besonderes.
+22853	{TIME}. Nicht unschlagbar, aber nah dran.
+22854	{TIME} ist das Ziel. Und eine starke Zeit.
+22855	Die Bestzeit ist {TIME}. Ich glaube, die kann fallen.
+22856	{TIME}. Das ist ein sehr sauberer Lauf.
+22857	{TIME} an der Spitze. Wunderschönes Fahren.
+22858	{TIME}. Die wird schwer zu schlagen sein.
+22859	Es ist {CLOCK}, und wir haben immer noch Spaß!
+22860	Jetzt {CLOCK}, und es kommt noch viel Rallye!
+22861	Die Uhr zeigt {CLOCK}. Wie die Zeit vergeht!
+22862	{CLOCK} in der Kabine. Wir sind noch gut dabei!
+22863	{CLOCK}, und die Autos kommen weiter!
+22864	Es ist {CLOCK}. Kaffee Nummer sechs, glaube ich.
+22865	Schon {CLOCK}! Wo ist der Tag geblieben?
+22866	Es ist {CLOCK}, und wir hören nicht auf!
+22867	{CLOCK}, ihr Lieben. Bleibt dran!
+22868	Es ist {CLOCK}. Noch viel Zeit übrig.
+22869	Es ist {CLOCK}, David. Zeit für noch einen Tee.
+22870	{CLOCK}. Wir sind schon eine Weile dabei.
+22871	Es ist {CLOCK}. Ich hoffe, ihr habt alle gegessen.
+22872	Es ist {CLOCK}. Streckt mal die Beine, ihr alle.
+22873	{CLOCK}. Es gibt noch viel zu sehen.
+22874	Es ist {CLOCK}, und ich bin noch wach. Gerade so.
+22875	{CLOCK}. Nicht schlecht für einen Rallye-Tag.
+22876	Entschuldige, Ava, sieh dir das an!
+22877	Ava, warte!
+22878	Schnell, Ava, schau!
+22879	Entschuldige, Ava! Da passiert etwas!
+22880	Moment, Moment, schau dir das an!
+22881	Halt, Ava!
+22882	Stopp das mal, Ava!
+22883	Das war's von uns. Danke fürs Zuschauen, ihr alle!
+22884	Wir lassen es dabei. Ich bin David, das ist Ava, bis zum nächsten Mal!
+22885	Das war's aus der Kabine. Fahrt vorsichtig, ihr alle!
+22886	Danke, dass ihr dabei wart. Bis zur nächsten Prüfung!
+22887	Das war's für jetzt. Passt auf euch auf, ihr alle!
+22888	Wir sind raus. Danke für eure Gesellschaft!
+22889	Das war's von uns. Bis bald!
+22890	Tschüss von David und Ava! Danke fürs Zuschauen!
+22891	Das war's! Bis zum nächsten Mal, Rallye-Fans!
+22892	Danke, ihr alle. Wir sehen uns auf den Prüfungen!
+22893	Passt auf euch auf, ihr alle!
+22894	Tschüss! Danke für eure Gesellschaft.
+22895	Auf Wiedersehen, ihr alle!
+22896	Tschüss, tschüss! Habt einen schönen Abend.
+22897	Fahren wir mal an Bord mit.
+22898	Hier die Sicht von innen.
+22899	Jetzt an Bord. Seht, wie die Straße auf einen zukommt!
+22900	Die Bordkamera. Haltet euch fest!
+22901	Jetzt im Auto.
+22902	Sehen wir es vom Fahrersitz aus.
+22903	An Bord. Seht euch das Tempo an!
+22904	Hier die Sicht aus dem Cockpit.
+22905	Gehen wir ins Innere.
+22906	Der Regen macht alles schwerer. Jede Kurve ist ein Ratespiel.
+22907	Nasse Straße, wenig Grip. Vorsicht ist angesagt.
+22908	Im Regen ist sauber schnell.
+22909	Pfützen können ein Rad packen und das Auto von der Linie ziehen.
+22910	Regen verändert die Prüfung komplett.
+22911	Die Straße ist heute rutschig. Das wird ein Test.
+22912	Nasse Bedingungen belohnen Geduld.
+22913	Es regnet, also ist auch die Sicht ein Problem.
+22914	Heute Nebel. Man sieht nicht weit voraus.
+22915	Im Nebel sind die Aufschriebe alles.
+22916	Dichter Nebel da draußen. Das Tempo ist kaum einzuschätzen.
+22917	Der Nebel lässt alles schneller wirken.
+22918	Nebel auf der Prüfung. Die Scheinwerfer helfen da kaum.
+22919	Die Sicht ist schlecht. Hier geht es um Vertrauen.
+22920	Heute klarer Himmel. Wunderbare Bedingungen.
+22921	Gutes Wetter dafür. Die Straße dürfte schnell sein.
+22922	Sonne auf der Prüfung. Perfekt.
+22923	Klare Bedingungen. Heute gibt es keine Ausreden.
+22924	Ein herrlicher Tag für Rallye.
+22925	Das Wetter ist perfekt. Jetzt kommt es nur noch auf die Fahrkunst an.
+22926	Heute ein paar Wolken. Gute, stabile Bedingungen.
+22927	Grauer Himmel, aber trocken. Ordentliche Bedingungen.
+22928	Bewölkt, aber die Straße sollte in Ordnung sein.
+22929	Heute bedeckt. Schönes gleichmäßiges Licht für alle am Steuer.
+22930	Wolken am Himmel, aber noch kein Regen.
+22931	Ein grauer Tag, aber der Grip dürfte gut sein.
+22932	Schnee auf der Prüfung. Sehr rutschig.
+22933	Heute Schnee. Die Spikes müssen hart arbeiten.
+22934	Auf Schnee muss man sanft und mutig zugleich sein.
+22935	Die Schneewände können einen fangen oder retten.
+22936	Überall Weiß. Der Straßenrand ist kaum zu sehen.
+22937	Schnee macht die Prüfung wunderschön und tückisch.
+22938	Heute Schotter. Lose und rutschig.
+22939	Auf Schotter ist das Auto ständig in Bewegung.
+22940	Schotterprüfungen belohnen ein feines Gefühl.
+22941	Der Schotter wird sauberer, je mehr Autos durchfahren.
+22942	Schotter heißt rutschen. Und zwar viel.
+22943	Heute loser Untergrund. Sehr knifflig.
+22944	Heute Asphalt. Viel Grip, viel Tempo.
+22945	Auf Asphalt ist Präzision alles.
+22946	Asphaltprüfungen sind schnell und sehr unversöhnlich.
+22947	Auf Asphalt ist der Grip hoch, also auch die Geschwindigkeiten.
+22948	Eine glatte Asphaltstraße. Sehr schnell.
+22949	Auf Asphalt kostet ein kleiner Fehler viel.
+22950	Heute Schnee und Eis. Der kniffligste Untergrund überhaupt.
+22951	Auf Schnee kämpfen die Reifen um jedes bisschen Grip.
+22952	Spikereifen auf Schnee. Eine ganz besondere Art des Fahrens.
+22953	Schneewände säumen die Straße. Mit Bedacht nutzen.
+22954	Eis unter dem Schnee kann jeden erwischen.
+22955	Auf diesem Untergrund braucht man einen sanften rechten Fuß.
+22956	Kupplung kommen lassen, und weg!
+22957	Mit Stil weg von der Linie!
+22958	Da kommt schon die erste Kurve!
+22959	Der Lauf hat begonnen!
+22960	Und los geht's!
+22961	Hohe Drehzahl, und weg!
+22962	Was für ein rasanter Start!
+22963	Sauber von der Linie, es geht los!
+22964	Weg! Hoch durch die Gänge!
+22965	Und da ist der Start!
+22966	Raus aus dem Start und im Angriff!
+22967	Ein sauberer Start, los geht's!
+22968	Wie aus der Pistole geschossen!
+22969	Die Prüfung läuft!
+22970	Rein in die Prüfung!
+22971	Weg, und gleich mittendrin!
+22972	Und jetzt geht es los!
+22973	Da kommt das Auto vom Start!
+22974	Und es wird gefahren!
+22975	Ein wunderbar sauberer Start!
+22976	Die Räder drehen durch, und weg!
+22977	Von null auf Vollgas!
+22978	Los geht's, und das gut!
+22979	Die Uhr läuft, und das Auto auch!
+22980	Mit echter Entschlossenheit vom Start!
+22981	Auf geht's! Mal sehen, was da drin steckt!
+22982	Da geht es los!
+22983	Am Start, wartend auf den Countdown.
+22984	Hier das nächste Auto, bereit an der Linie.
+22985	Am Start, und konzentriert.
+22986	An der Linie. Nur noch wenige Augenblicke.
+22987	Die Motoren heulen am Start.
+22988	Letzte Sekunden an der Startlinie.
+22989	Alles bereit. Gleich startet die Uhr.
+22990	Hier steht unser nächstes Auto am Start.
+22991	Jetzt am Start. Mal sehen, was es kann.
+22992	Warten auf das Startsignal.
+22993	Am Start ist alles bereit.
+22994	Warten an der Linie.
+22995	An der Startlinie, bereit zum Angriff.
+22996	Der nächste Herausforderer steht am Start.
+22997	Hier steht das Auto, an der Linie.
+22998	Das Auto steht! Was ist passiert?
+22999	Auf der Straße stehen geblieben! Oh nein!
+23000	Das Auto steht da draußen still!
+23001	Da stimmt etwas nicht! Es steht!
+23002	Stehen geblieben! Oh, das sind schlechte Nachrichten!
+23003	Das Auto hat auf der Prüfung angehalten!
+23004	Moment, es steht!
+23005	Es steht! Ein großes Problem!
+23006	Der ganze Schwung ist weg! Stillstand!
+23007	Oh! Da geht nichts mehr!
+23008	Da draußen ist der Motor abgewürgt!
+23009	Oje, das Auto steht!
+23010	Es steckt auf der Prüfung fest!
+23011	Oje, Stillstand!
+23012	Keine Bewegung! Was ist da los?
+23013	Stillstand! Ein Desaster!
+23014	Oh, der Lauf ist unterbrochen!
+23015	Völliger Stillstand!
+23016	Das ist ein Halt! Oh nein!
+23017	Auf der Straße stehen geblieben, oje!
+23018	Angehalten! Oh, wie schade!
+23019	Das Auto steht! Komm schon!
+23020	Oh, es ist zum Stehen gekommen!
+23021	Stillstand! Das wird wehtun!
+23022	Oh, das war ein echter Schreckmoment!
+23023	Wow, das ist gerade noch gut gegangen!
+23024	Das war fast der Graben!
+23025	Whoa, vorsichtig da!
+23026	Das ist ein großer Rutscher!
+23027	Ooh, das war knapp am Rand!
+23028	Riesenmoment! Es geht weiter!
+23029	Oh, das war sehr beängstigend!
+23030	Da ging es aufs Gras!
+23031	Whoa, knapp vorbei!
+23032	Das war zu schnell!
+23033	Ooh, festhalten!
+23034	Das ist ein großer Moment für dieses Auto!
+23035	Ooh, seht euch den Winkel an!
+23036	Fast wäre es in die Bäume gegangen!
+23037	Oh! Großer, großer Moment!
+23038	Wow, das war knapp am Desaster!
+23039	Das ist ein Schreck!
+23040	Das hing am seidenen Faden!
+23041	Whoa, wild!
+23042	Oje, das war unsauber!
+23043	Das war ganz knapp das Ende!
+23044	Ooh! Ruppig!
+23045	Da hatte man großes Glück!
+23046	Das war ein richtiger Schreck!
+23047	Ooh, seht, wie das Auto tanzt!
+23048	Whoa! Festhalten!
+23049	Das ist ein Moment, bei dem einem das Herz stehen bleibt!
+23050	Oh, es ist zu weit gekommen!
+23051	Das war ein ernster Moment!
+23052	Uff! Ein heftiger Einschlag!
+23053	Rums! Das ist ein großer!
+23054	Da ist etwas Hartes getroffen worden!
+23055	Autsch! Das ist Kontakt!
+23056	Das ist ein böser Schlag!
+23057	Bumm! Oh nein!
+23058	Da ist etwas gerammt worden!
+23059	Ein großer Einschlag!
+23060	Das ist ein harter Schlag aufs Auto!
+23061	Wumms! Da gibt es sicher Schaden!
+23062	Autsch! In die Böschung!
+23063	Krach! Das ist ein Treffer!
+23064	Getroffen, und zwar hart!
+23065	Ooh, das hat gesessen!
+23066	Das ist ein schwerer Einschlag!
+23067	Oh! Da ist etwas erwischt worden!
+23068	Das hinterlässt Schäden!
+23069	Ein großer Schlag aufs Auto!
+23070	Wumm! Das ist Kontakt!
+23071	Da ist etwas getroffen worden! Großer Moment!
+23072	Uff! Das war ein Stoß!
+23073	Das ist kein sanftes Antippen!
+23074	Da ist etwas mit Wucht gerammt worden!
+23075	Das ist ein schwerer Schlag!
+23076	Oh! Ein großer Einschlag!
+23077	Das ist Fliegen!
+23078	Über die Kuppe und in der Luft!
+23079	Die Räder in der Luft!
+23080	Abgehoben von der Kuppe!
+23081	Hoch und drüber, herrlich!
+23082	Ein richtiger Satz!
+23083	Das ist groß!
+23084	Abheben!
+23085	Wunderschön über den Sprung!
+23086	Und weg vom Boden!
+23087	Ein Flug in die Höhe!
+23088	Hoch und runter, perfekt!
+23089	Von der Kuppe!
+23090	Das ist ein Flieger!
+23091	Hoch geht's!
+23092	Schon wieder in der Luft!
+23093	Seht euch diesen Sprung an!
+23094	Ein toller Satz!
+23095	Das Auto rollt wieder!
+23096	Wieder in Bewegung!
+23097	In Bewegung! Puh!
+23098	Wieder unterwegs!
+23099	Weiter geht's, wieder dabei!
+23100	Wieder auf der Fahrt!
+23101	Und es fährt wieder!
+23102	Zurück auf der Straße!
+23103	In Bewegung! Was für eine Erleichterung!
+23104	Und weiter geht die Fahrt!
+23105	Endlich in Bewegung!
+23106	Der Lauf wurde neu gestartet!
+23107	Und in Bewegung!
+23108	Wieder dabei, weiter!
+23109	Endlich weg!
+23110	Gut! Es rollt!
+23111	Und wieder los, gute Nachrichten!
+23112	Ein Reset, das Zeit kostet!
+23113	Das Auto wurde zurückgesetzt!
+23114	Reset auf der Prüfung!
+23115	Das ist leider ein Reset!
+23116	Zurück auf die Straße nach einem Reset!
+23117	Reset! Das kostet etwas Zeit!
+23118	Ein Reset war nötig!
+23119	Das ist ein Reset!
+23120	Zurück auf die Straße gesetzt!
+23121	Ein Reset, und weiter geht's!
+23122	Reset! Nicht ideal!
+23123	Das wird wehtun, ein Reset!
+23124	Reset, und wieder weg!
+23125	Zurück auf die Prüfung gesetzt!
+23126	Wieder auf der Strecke, aber das hat gekostet!
+23127	Reset! Mal sehen, wie das verkraftet wird!
+23128	Ein Reset ließ sich nicht vermeiden!
+23129	Ein Reset in diesem Abschnitt!
+23130	Reset, und wieder im Kampf!
+23131	Da ist der Reset!
+23132	Ein teurer Reset!
+23133	Das ist ein Reset und eine Verzögerung!
+23134	Schnellste Zeit! Geschafft!
+23135	Neue Bestzeit! Brillant!
+23136	Spitze der Tafel! Wow!
+23137	Das ist die schnellste Zeit!
+23138	Eine neue Führung! Fantastisch!
+23139	Schnellste Zeit heute!
+23140	Das geht an die Spitze!
+23141	Das ist die neue Bestzeit!
+23142	Bisher am schnellsten! Unglaublich!
+23143	Neue Richtmarke! Wahnsinn!
+23144	Platz eins! Brillante Fahrt!
+23145	Das ist die schnellste von allen!
+23146	Topzeit! Was für ein Lauf!
+23147	Die bisherige Spitze ist geschlagen!
+23148	Auf Platz eins!
+23149	Schnellste! Unglaublich!
+23150	Das ist die neue Nummer eins!
+23151	Der Spitzenplatz gehört diesem Lauf!
+23152	Die schnellste Zeit ist gesetzt!
+23153	Neue Spitze! Was für eine Fahrt!
+23154	Das ist die Beste des Tages!
+23155	Schnellste Zeit, und die ist brillant!
+23156	Platz eins! Wunderbar!
+23157	Eine neue Topzeit!
+23158	Auf diesen Lauf kann man stolz sein.
+23159	Das lief gut.
+23160	Eine schöne, saubere Fahrt.
+23161	Gute Arbeit. Eine solide Zeit.
+23162	Damit kann man zufrieden sein.
+23163	Das war die ganze Zeit schön eingeschätzt.
+23164	Ein sauberer Abschluss.
+23165	Ein gleichmäßiger Lauf, sicher ins Ziel.
+23166	Man weiß, dass mehr drin ist, aber das ist gut.
+23167	Eine gute Leistung von Anfang bis Ende.
+23168	Da darf man zufrieden sein.
+23169	Das ist ein schönes, sauberes Ergebnis.
+23170	Gut gemacht.
+23171	Ein besonnener Lauf, schön gefahren.
+23172	Insgesamt sehr gutes Fahren.
+23173	Schön sauber gehalten. Gute Arbeit.
+23174	Ein kompetenter Lauf.
+23175	Das ist eine gute, ehrliche Zeit.
+23176	Eine feine Fahrt.
+23177	Ein guter, sauberer Abschluss.
+23178	Das war ein gut eingeteilter Lauf.
+23179	Solide Sache.
+23180	Das war eine starke Fahrt.
+23181	Das ist sehr schnell!
+23182	Das brennt!
+23183	Fantastisches Tempo!
+23184	Das ist sensationell!
+23185	Fantastisches Fahren!
+23186	Da geht richtig was!
+23187	Das ist eine hervorragende Zwischenzeit!
+23188	Tolle Arbeit!
+23189	Unglaubliches Tempo!
+23190	Das ist Weltklasse!
+23191	Da wird richtig gepusht!
+23192	Das ist schnell! Richtig schnell!
+23193	Das ist eine tolle Zeit!
+23194	Schöne Zwischenzeit!
+23195	Brillante Sache!
+23196	Das ist herausragend!
+23197	Heute wird es ernst gemeint!
+23198	Das ist ernsthaft schnell!
+23199	So wird es gemacht!
+23200	Was für ein Lauf!
+23201	Hervorragend!
+23202	Das ist etwas hinter dem Tempo.
+23203	Da wird man enttäuscht sein.
+23204	Es ist eine schwere Prüfung für dieses Auto.
+23205	Das ist langsamer, als man es sich wünscht.
+23206	Das wird frustrierend sein.
+23207	Das ist ein schwieriger.
+23208	Es läuft nicht ganz.
+23209	Es läuft etwas zäh.
+23210	Das ist nicht nach Plan gelaufen.
+23211	Ein kleiner Rückschlag.
+23212	Da muss mehr kommen.
+23213	Nicht das erhoffte Ergebnis.
+23214	Das tut weh.
+23215	Es gleitet ein wenig weg.
+23216	Jetzt heißt es neu sortieren.
+23217	Nicht ideal.
+23218	Jetzt wird nach Antworten gesucht.
+23219	Ich hoffe, es ist nichts Ernstes.
+23220	Das ist besorgniserregend.
+23221	Vielleicht ein Problem am Auto.
+23222	Jetzt wird versucht, es zu beheben.
+23223	Das ist so ein Pech.
+23224	Hoffen wir, dass es weitergehen kann.
+23225	Es könnte das Getriebe sein.
+23226	Vielleicht ist der Motor abgewürgt.
+23227	Das ist grausam.
+23228	Rallye kann so unfreundlich sein.
+23229	Da ist man am Boden zerstört.
+23230	Hoffentlich ist es etwas Einfaches.
+23231	Jede Sekunde zählt jetzt.
+23232	Ich fühle da wirklich mit.
+23233	Das ist hart anzusehen.
+23234	Hoffen wir auf gute Nachrichten.
+23235	Komm schon, setz dich in Bewegung.
+23236	Das ist wirklich schade.
+23237	Daumen drücken.
+23238	Knapp vor der Bestzeit!
+23239	Vorn, um einen Hauch!
+23240	Ein winziges bisschen schneller!
+23241	Vorn um Haaresbreite!
+23242	Gerade so schneller als die Spitze!
+23243	Das ist ein kleiner Gewinn!
+23244	Vorn um Zehntel!
+23245	Knapp davor!
+23246	Ein schmaler Vorteil beim Zwischenzeitpunkt!
+23247	Das ist die Bestzeit, um eine Nasenlänge!
+23248	Ein kleines Stück vorbeigeschoben!
+23249	Ein bisschen vor der Bestzeit!
+23250	Schneller, aber nur knapp!
+23251	Vorn beim Zwischenzeitpunkt! Knapp!
+23252	Minimal schneller!
+23253	Gerade so vorn!
+23254	Gerade genug für die Führung!
+23255	Beim Zwischenzeitpunkt knapp in Front!
+23256	Kaum ein Unterschied!
+23257	Das ist unglaublich knapp!
+23258	Kopf an Kopf!
+23259	So nah an der Spitze!
+23260	Nur einen Hauch dahinter!
+23261	Genau auf Augenhöhe mit der Bestzeit!
+23262	Das ist eng!
+23263	Kaum ein Abstand!
+23264	Knapp, ganz knapp!
+23265	Nur Zehntel liegen dazwischen!
+23266	Das ist eine enge Zwischenzeit!
+23267	Das ist auf den Punkt!
+23268	Wirklich sehr knapp!
+23269	Da ist nichts, was die beiden trennt!
+23270	Nur ein bisschen zurück.
+23271	Nicht weit dahinter.
+23272	Ein wenig zurück.
+23273	Knapp, aber dahinter.
+23274	Etwas hinter dem Tempo.
+23275	Knapp hinter der Bestzeit.
+23276	Ein paar Sekunden zurück.
+23277	Nicht viel dazwischen, aber dahinter.
+23278	Ein kleines bisschen zurück.
+23279	Ziemlich nah an der Bestzeit.
+23280	Dahinter, aber noch dran.
+23281	Eine kleine Lücke zu schließen.
+23282	Nur knapp dahinter.
+23283	Einen Tick hinter der Bestzeit.
+23284	Dicht dahinter beim Zwischenzeitpunkt.
+23285	Eine ordentliche Lücke beim Zwischenzeitpunkt.
+23286	Ein paar Sekunden zurück.
+23287	Das ist eine ordentliche Lücke.
+23288	Hinten beim Zwischenzeitpunkt.
+23289	Hier ging etwas Zeit verloren.
+23290	Das ist ein spürbarer Rückstand.
+23291	Zurück beim Zwischenzeitpunkt.
+23292	Ein paar Sekunden aufzuholen.
+23293	Nicht ganz im Tempo.
+23294	Das ist schon eine Lücke.
+23295	Abstand zur Spitze.
+23296	Das sind ein paar Sekunden dahinter.
+23297	Beim Zwischenzeitpunkt im Rückstand.
+23298	Es öffnet sich eine Lücke.
+23299	Das ist langsamer beim Zwischenzeitpunkt.
+23300	Da ist noch etwas Arbeit nötig.
+23301	Letzter Kilometer! Los jetzt!
+23302	Auf die Zielgerade!
+23303	Fast im Ziel!
+23304	Jetzt der Schlussspurt!
+23305	Die Ziellinie ist nah!
+23306	Fast zu Hause!
+23307	Letzter Abschnitt der Prüfung!
+23308	Letzter Kilometer, sauber bleiben!
+23309	Nur noch ein kleines Stück!
+23310	Zielgerade, los geht's!
+23311	Das Ziel kommt näher!
+23312	Die letzten paar Kurven!
+23313	Fast da, fast da!
+23314	Letzter Teil, voller Angriff!
+23315	Fast am Ende!
+23316	Mit Druck zur Linie!
+23317	Letzter Lauf zum Ziel!
+23318	Nicht mehr weit!
+23319	Das Ziel ruft!
+23320	Hier Vollgas!
+23321	Gas am Bodenblech!
+23322	Höchstgeschwindigkeit!
+23323	Voll durch, bis zum Schluss!
+23324	Schnell wie der Wind!
+23325	Jetzt Spitzentempo!
+23326	Hier voll aufs Gas!
+23327	Gaspedal am Boden!
+23328	Mit Karacho dahin!
+23329	Mit vollem Zug!
+23330	Direkt am Begrenzer!
+23331	Jetzt geht es zur Attacke!
+23332	Das Tempo zieht an!
+23333	Es wird schnell Boden gutgemacht!
+23334	Die Zeit kommt zurück!
+23335	Hier wird Zeit aufgeholt!
+23336	Es wird aufgeholt, aufgeholt!
+23337	Hier schneller!
+23338	Die Zeit wird zurückgeholt!
+23339	Es wird Zeit gutgemacht!
+23340	Die Spitze wird eingeholt!

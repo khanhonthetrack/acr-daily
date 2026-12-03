@@ -492,7 +492,7 @@
 14171	Hier sitzt Weltranglistenplatz {RANK} am Steuer.
 14172	Die Nummer {RANK} der Welt, jetzt auf der Prüfung.
 14173	Weltweit auf Platz {RANK}.
-14174	Eines der zehn besten Teams der Welt, Leute!
+14174	Ein Name aus den Top Ten der Welt, Leute!
 14175	Ein Top-Ten-Platz in der Weltrangliste!
 14176	Das ist einer der Allerbesten der Welt!
 14177	Ein echtes Schwergewicht, Top Ten der Welt!
@@ -511,7 +511,7 @@
 14190	Hier fährt die Flagge von {COUNTRY} mit!
 14191	Den ganzen Weg aus {COUNTRY}.
 14192	Heute für {COUNTRY} am Start.
-14193	Unser Fahrer-Team aus {COUNTRY}.
+14193	Unsere Startnummer aus {COUNTRY}.
 14194	Der Stolz von {COUNTRY}, jetzt auf der Prüfung.
 14195	Die Flagge von {COUNTRY} weht hier.
 14196	Ein Hallo an alle, die in {COUNTRY} zuschauen!
@@ -638,3 +638,443 @@
 14317	Hallo und willkommen zu einem Special-Event! Eines der Highlights im Kalender!
 14318	Danke, David. Ranked-Sessions sind mir die liebsten. Echter Druck, echte Punkte.
 14319	Schön, dabei zu sein. Bei Ranked gewinnt die Konstanz über jede Prüfung.
+14320	Danke, David. Immer nur ein Auto, so sehen wir jeden Lauf komplett.
+14321	Hallo zusammen. Bei Ranked bewegt sich die Weltrangliste richtig.
+14322	Danke, David. Eine saubere Session schlägt jede heldenhafte Einzelprüfung.
+14323	Schön, hier zu sein. Ich habe mir die Starterliste angeschaut, ein starkes Feld.
+14324	Danke. Bei Ranked zählt jede Prüfung. Keine Wegwerf-Läufe.
+14325	Gerne, David. Mal sehen, wer am besten mit dem Druck umgeht.
+14326	Danke, David. Die Warteschlange hält es fair. Jede Prüfung gehört dem Auto allein.
+14327	Hallo zusammen. Hier werden Ruf und Ruhm gemacht.
+14328	Danke, David. Special-Events holen immer das Beste aus den Leuten heraus.
+14329	Schön, hier zu sein. Ein Special-Event ist die Chance auf eine andere Art von Held.
+14330	Danke, David. Ich liebe diese. Alles kann passieren.
+14331	Hallo zusammen. Ein Special-Event verdient besonderes Fahren.
+14332	Danke. Darauf habe ich mich die ganze Woche gefreut.
+14333	Gerne, David. Genießen wir das.
+14334	Danke, David. Special-Events haben ihre ganz eigene Atmosphäre.
+14335	Hallo zusammen. Das dürfte Spaß machen zuzuschauen.
+14336	Schauen wir uns die Starterliste dieser Session an.
+14337	Das ist heute am Start.
+14338	Die Starterliste. Ein paar große Namen sind dabei.
+14339	Gehen wir die Fahrenden dieser Session durch.
+14340	Hier ist das Feld dieser Session.
+14341	Wer fährt heute? Hier ist die Starterliste.
+14342	Die Fahrenden, die sich für diese Session aufstellen.
+14343	Schauen wir, wer heute in der Warteschlange steht.
+14344	Das sind alle, die diese Prüfungen angehen.
+14345	Die Starterliste, nach Weltrangliste sortiert.
+14346	Lernen wir die Fahrenden dieser Session kennen.
+14347	Hier ist das Feld, und es ist ein starkes.
+14348	{COUNT} Fahrende in dieser Session, David.
+14349	{COUNT} auf der Starterliste. Ein gutes Feld.
+14350	Es nehmen {COUNT} Fahrende teil. Alle wollen diese Punkte.
+14351	Die Spitze dieser Liste ist sehr stark, David.
+14352	Die Favoriten auf dem Papier stehen oben, aber Ranked ist nie so einfach.
+14353	Ich würde auf die Mitte der Liste achten. Die überrascht oft.
+14354	Ein paar sehr erfahrene Namen sind dabei, David.
+14355	Auch ein paar Neulinge in dieser Session. Schön zu sehen.
+14356	Auf dem Papier ist es oben eng. Auf der Prüfung werden wir sehen.
+14357	Das ist ein ausgeglichenes Feld. Es könnte sich um Zehntel drehen.
+14358	{COUNT} Fahrende, ein Auto nach dem anderen. Wir sehen jeden Lauf.
+14359	Die Weltrangliste sagt das eine. Die Stoppuhr sagt vielleicht etwas anderes.
+14360	Schauen wir uns den Zwischenstand der Session an.
+14361	So steht die Session bisher.
+14362	Der Stand nach den bisherigen Prüfungen.
+14363	Wer führt die Session? Mal sehen.
+14364	Hier ist die Gesamtwertung der Session.
+14365	Der Session-Stand, Prüfung für Prüfung.
+14366	Prüfen wir die Gesamtzeiten.
+14367	Das große Ganze dieser Session.
+14368	Die Session bisher. Schauen wir mal.
+14369	So steht es insgesamt bei allen.
+14370	Es ist eng an der Spitze der Session, David.
+14371	Konstanz zahlt sich in diesem Zwischenstand aus.
+14372	Eine saubere Prüfung kann in dieser Tabelle alles ändern.
+14373	Die Spitze hat einen Vorsprung, aber es stehen noch Prüfungen an.
+14374	Ein paar Fahrende müssen ihre Prüfungen noch beenden. Das ändert sich noch.
+14375	Das hat man davon, auf jeder Prüfung sauber zu bleiben.
+14376	Schon ein paar große Abstände. Die Prüfungen beißen.
+14377	Ich glaube, die nächste Prüfung entscheidet viel davon.
+14378	Wer oben steht, hat noch keinen Fehler gemacht.
+14379	Über eine ganze Session zählt jede Sekunde, David.
+14380	Und weiter geht's mit Prüfung {STAGE} der Session!
+14381	Willkommen zu Prüfung {STAGE}!
+14382	Weiter zu Prüfung {STAGE}, und die Session geht weiter!
+14383	Jetzt Prüfung {STAGE}, Leute!
+14384	Da sind wir bei Prüfung {STAGE} der Session!
+14385	Prüfung {STAGE}, eine neue Strecke, derselbe Druck!
+14386	Wir gehen weiter zu Prüfung {STAGE}!
+14387	Jetzt ist es Prüfung {STAGE}. Mal sehen, wer dran ist!
+14388	Als Nächstes Prüfung {STAGE}!
+14389	Rüber zu Prüfung {STAGE}, wo die Action ist!
+14390	Und wir sind bei der letzten Prüfung der Session!
+14391	Die letzte Prüfung der Session! Alles läuft darauf hinaus!
+14392	Letzte Prüfung, Leute! Hier wird die Session entschieden!
+14393	Da ist sie, die letzte Prüfung! Alles steht auf dem Spiel!
+14394	Die letzte Prüfung! Jetzt gibt es keine zweite Chance!
+14395	Es ist die letzte Prüfung der Session! Haltet euch fest!
+14396	Zeit für die letzte Prüfung! Wer bringt es zu Ende?
+14397	Die letzte Prüfung der Session, und alles ist drin!
+14398	Eine andere Prüfung, eine andere Herausforderung, David.
+14399	Diese Prüfung liegt den Mutigen, glaube ich.
+14400	Die Zeiten könnten hier sehr unterschiedlich ausfallen.
+14401	Die ist heute noch niemand gefahren. Eine frische Strecke.
+14402	Eine gute Prüfung, um Zeit gutzumachen, wenn man hinten liegt.
+14403	Hier kann sich die Session drehen.
+14404	Für diese Strecke muss man den Rhythmus neu finden.
+14405	Prüfung für Prüfung nimmt die Session Gestalt an.
+14406	Wer müde ist, macht auf den späteren Prüfungen Fehler.
+14407	Diese hier belohnt einen sauberen, geduldigen Lauf.
+14408	Und damit ist die Session beendet! Was für ein Event!
+14409	Alle sind durchgekommen, und die Session ist vorbei!
+14410	Das war's, Leute! Die Session ist geschafft!
+14411	Und damit endet die Session! Was für eine Show!
+14412	Alle Läufe sind drin! Die Session ist vorbei!
+14413	Das ist das Ende der Session! Fantastisches Fahren von allen!
+14414	Das letzte Auto ist im Ziel, und die Session ist komplett!
+14415	Und das war's für diese Session!
+14416	Alle sind fertig! Die Session ist vorbei, und die Ranglisten bewegen sich!
+14417	Die Session ist beendet! Was für ein Rallye-Tag!
+14418	Was für eine Session, David. Die Konstanz an der Spitze war bemerkenswert.
+14419	Ein tolles Event. Jede Prüfung hatte ihre Geschichte.
+14420	Das war harte Arbeit für alle. Gut gemacht, ihr alle.
+14421	Die Weltrangliste wird danach etwas anders aussehen.
+14422	Saubere Läufe haben den Tag gewonnen, wie meistens.
+14423	Ein paar brillante Momente, ein paar schmerzhafte. So ist Ranked.
+14424	Das habe ich geliebt. Ordentlicher Druck, vom ersten bis zum letzten Auto. Verzeihung, echter Druck.
+14425	Ein verdientes Ergebnis. Die Schnellsten über alle Prüfungen.
+14426	Alle, die ins Ziel gekommen sind, dürfen darauf stolz sein.
+14427	Darum sind Ranked-Sessions so besonders, David.
+14428	Und die Siegerin oder der Sieger steht oben im Klassement! Glückwunsch!
+14429	Ein riesiger Glückwunsch an den Gewinn dieser Session!
+14430	Die Session geht an den Platz ganz oben in dieser Tabelle! Gut gefahren!
+14431	Glückwunsch an den Sieg! Was für eine Leistung!
+14432	Die schnellste Gesamtzeit über alle Prüfungen holt die Session! Brillant!
+14433	Und da ist der Sieg! Fantastisch!
+14434	Danke, dass ihr bei der Session dabei wart, alle zusammen.
+14435	Das war's für diese Session. Danke fürs Zuschauen, Leute.
+14436	Danke an alle, die teilgenommen haben. Bis zur nächsten Session.
+14437	Danke fürs Zuschauen. Die nächste Ranked-Session ist nicht weit.
+14438	Das war die Session. David und Ava danken euch fürs Zuschauen.
+14439	Danke euch allen. Was für eine Session, dabei gewesen zu sein.
+14440	Bis zum nächsten Mal, Rallye-Fans. Danke fürs Zuschauen.
+14441	Das war's von uns für diese Session. Passt auf euch auf, alle zusammen.
+14442	Ich liebe das Format mit einem Auto nach dem anderen, David.
+14443	Jedes Auto hat die Prüfung für sich. Kein Verkehr, keine Ausreden.
+14444	Nur sie und die Uhr.
+14445	Nur sie und die Uhr. Und eine Schlange sehr nervöser Leute, die warten.
+14446	Das Warten muss das Schlimmste sein.
+14447	Das Warten ist immer das Schlimmste.
+14448	Ich würde auf und ab laufen.
+14449	Du würdest alles Essbare in Reichweite verputzen.
+14450	Wie viele Punkte stehen hier auf dem Spiel, Ava?
+14451	Genug, um jemanden in der Weltrangliste ziemlich weit hoch oder runter zu bringen.
+14452	Also zählt jede Prüfung.
+14453	Jede Prüfung, jede Kurve. Ein Ausfall tut richtig weh.
+14454	Also ist die kluge Taktik eine saubere Session?
+14455	Die kluge Taktik ist eine saubere Session, die trotzdem schnell ist. Das ist der schwere Teil.
+14456	Schnell und sauber. Einfach!
+14457	Leicht gesagt, David.
+14458	Ava, stell dir vor, du sitzt in der Schlange und wartest, bis du dran bist.
+14459	Und siehst die Zeiten der anderen reinkommen.
+14460	Das würde mich wahnsinnig machen.
+14461	Manche schauen gar nicht auf die Zeiten.
+14462	Die konzentrieren sich nur auf ihren eigenen Lauf. Alles ausblenden.
+14463	Das könnte ich nie.
+14464	Ich weiß, David. Du schaust alle dreißig Sekunden auf die Bestenliste.
+14465	Eigentlich alle zwanzig.
+14466	Wer ist dein Favorit für diese Session, Ava?
+14467	Wer am längsten auf der Straße bleibt.
+14468	Das ist kein Name!
+14469	Es ist die genaueste Vorhersage, die ich machen kann.
+14470	Du weichst der Frage schon wieder aus.
+14471	Bei Ranked stolpert der Favorit meistens. Ich verhexe niemanden.
+14472	Sehr weise.
+14473	Gehen wir runter zu Jimmie an die Prüfung. Jimmie, wie ist es in der Warteschlange?
+14474	David, es ist so angespannt hier unten! Alle checken ihre Handys auf die Zeiten!
+14475	Reden die miteinander?
+14476	Ein bisschen! Es gibt viel nervöses Lachen!
+14477	Irgendwelche Vorhersagen von den Fahrenden?
+14478	Keiner sagt irgendwas voraus! Dafür sind alle zu abergläubisch!
+14479	Kluge Leute.
+14480	Eine Person isst eine ganze Tüte Süßigkeiten, um sich zu beruhigen!
+14481	Was funktioniert, funktioniert!
+14482	Wusstest du, David, dass jedes Ziel bei Ranked deine Wertung verändert?
+14483	Auch ein langsames?
+14484	Auch ein langsames. Rauf oder runter, je nachdem, wen du schlägst.
+14485	Also ist es viel wert, einen Top-Fahrenden zu schlagen.
+14486	Sehr viel. Und gegen jemanden weiter unten zu verlieren, kostet.
+14487	Das ist hart.
+14488	Das ist fair. So bleibt die Rangliste ehrlich.
+14489	Okay, du hast mich überzeugt. Fair und hart.
+14490	Ein Special-Event fühlt sich irgendwie anders an, oder, Ava?
+14491	Stimmt. Es ist ein bisschen entspannter, ein bisschen lustiger.
+14492	Aber alle wollen trotzdem gewinnen.
+14493	Natürlich. Niemand kommt, um zu verlieren.
+14494	Was macht es für dich besonders?
+14495	Die Atmosphäre. Die Leute kommen nur dafür wieder.
+14496	Und die Überraschungen.
+14497	Überraschungen gibt es immer.
+14498	Jimmie, wie ist das Publikum beim Special-Event?
+14499	David, es ist rappelvoll! Aus allen Ecken sind die Leute dafür gekommen!
+14500	Sind sie verkleidet?
+14501	Einige! Da ist ein Typ mit einer riesigen Weihnachtsmütze mit Blinklichtern!
+14502	Natürlich!
+14503	Und eine Gruppe mit einem Banner, auf dem steht "Special-Event, Special-Speed"!
+14504	Das gefällt mir.
+14505	Zurück zu euch, Leute! Hier unten ist eine Party!
+14506	{GAP} zurück.
+14507	{GAP} hinter der Spitze.
+14508	Nur {GAP} dahinter.
+14509	{GAP} abgeschlagen.
+14510	Das sind {GAP} Rückstand auf die Spitze.
+14511	{GAP} weg vom ersten Platz.
+14512	Nur {GAP} Unterschied.
+14513	{GAP} hinter dem Ersten.
+14514	Für alle, die gerade dazukommen: Hier ist eine Nachricht, die ein Fahrender vorhin Jimmie hinterlassen hat!
+14515	Wer gerade eingeschaltet hat, hat die hier verpasst. Spielen wir sie noch mal!
+14516	Falls ihr es verpasst habt, hier ist einer der heutigen Teamfunks!
+14517	Für alle, die gerade eingetroffen sind, eine Nachricht von vorhin von der Prüfung!
+14518	Gehen wir zurück zu einem Teamfunk von vorhin. Hört mal rein!
+14519	Neue Zuschauer, das wollt ihr hören. Teamfunk von vorhin!
+14520	Ein kurzer Wiederholungsclip einer Nachricht, die Jimmie vorhin bekommen hat. Hier ist sie!
+14521	Die haben wir vor einer Weile gehört. Für alle, die gerade dazukommen, hier noch mal!
+14522	Spielen wir eine der Nachrichten von der Prüfung heute noch mal ab!
+14523	Gerade eingeschaltet? Das haben uns die Fahrenden vorhin erzählt!
+14524	Die lohnt sich zweimal! Ein Teamfunk von vorhin!
+14525	Für alle, die gerade dazukommen, hier eine Stimme von der Prüfung!
+14526	Hier ist eine der besten Nachrichten des Tages bisher. Hören wir sie noch mal!
+14527	Falls ihr sie beim ersten Mal verpasst habt, hier ist der Teamfunk noch mal!
+14528	Für alle, die es verpasst haben: Hier ist eine der Nachrichten von vorhin.
+14529	Hören wir die noch mal, David. Sie ist gut.
+14530	Für unsere neuen Zuschauer ein Teamfunk von vorhin.
+14531	Diese Nachricht habe ich geliebt. Spielen wir sie noch mal für alle, die gerade dazukommen.
+14532	Eine kleine Erinnerung daran, was uns die Fahrenden erzählt haben. Hier ist sie.
+14533	Falls ihr es vorhin verpasst habt, hier ist jemand am Funk.
+14534	Die hier lohnt sich noch einmal. Teamfunk von vorhin.
+14535	Für alle, die gerade eingeschaltet haben, eine Stimme von der Prüfung.
+14536	David, hast du schon wieder am Thermostat gedreht?
+14537	Ich habe ihn angestupst. Kaum.
+14538	Es sind sechsundzwanzig Grad hier drin.
+14539	Es ist gemütlich!
+14540	Das ist ein Gewächshaus. Meine Notizen welken.
+14541	Deine Notizen sind aus Papier, Ava. Papier welkt nicht.
+14542	Es wird wieder runtergedreht.
+14543	Es bleibt oben.
+14544	Das überlassen wir den Zuschauern.
+14545	Die Zuschauer können die Temperatur nicht spüren!
+14546	Aber sie sehen dich schwitzen.
+14547	Okay, das ist fair. Zweiundzwanzig. Letztes Angebot.
+14548	Der beste Sound im Rallyesport ist das Turbo-Flattern. Ende der Diskussion.
+14549	Oh, ist es nicht. Es ist Kies, der innen an die Radkästen prasselt.
+14550	Kies? Das klingt wie ein kaputter Geschirrspüler!
+14551	Das klingt nach Hingabe, David.
+14552	Turbo!
+14553	Kies!
+14554	Wir können nicht beide recht haben.
+14555	Doch. Du hast nur weniger recht.
+14556	Dann nehme ich weniger recht. Es ist trotzdem recht.
+14557	Ich habe dich heute Morgen beim Einparken gesehen.
+14558	Sieben Versuche, David. Ich habe mitgezählt.
+14559	Fünf. Zwei davon waren Korrekturen.
+14560	Du bist über den Bordstein gefahren.
+14561	Das ist eine Rallye-Technik. Kurven schneiden.
+14562	Auf einem Krankenhausparkplatz?
+14563	Er war leer!
+14564	Da stand ein Mann mit Blumen und wartete. Er hat aufgegeben und ist zu Fuß gegangen.
+14565	Okay, dieser Teil stimmt.
+14566	Ava, das waren meine Chips.
+14567	Die lagen auf meiner Seite des Tisches.
+14568	Die sind dorthin gerutscht! Der Tisch ist schief!
+14569	Gefunden, behalten.
+14570	Das ist keine Regel! Das ist Schulhof-Gesetz!
+14571	Es ist eine völlig gute Regel.
+14572	Das ist Diebstahl mit einem Lächeln.
+14573	Ich kaufe dir eine neue Tüte.
+14574	Salz und Essig.
+14575	Uff. Na gut. Aber du isst sie auf deiner Seite.
+14576	Des geraden Tisches. Klar.
+14577	Diese Art von Kurve, die zumacht, nennt man "Haken."
+14578	Es heißt "zieht zu", David. Alle sagen "zieht zu."
+14579	Ein Haken klingt besser.
+14580	Aufschriebe sind keine Poesie.
+14581	Alles ist Poesie, wenn man es laut genug brüllt.
+14582	Das erklärt deine Kommentare.
+14583	Hey, meine Kommentare haben Rhythmus!
+14584	Sie haben Lautstärke. Rhythmus ist etwas anderes.
+14585	Lautstärke ist eine Art Rhythmus.
+14586	Ist sie wirklich nicht.
+14587	Wenn wir das nächste Mal zu einer Rallye fliegen, nehme ich den Fensterplatz.
+14588	Du kriegst immer den Fensterplatz!
+14589	Weil du den ganzen Flug verschläfst. Du brauchst keine Aussicht.
+14590	Vielleicht würde ich für eine gute Aussicht wach bleiben.
+14591	Du bist beim Start eingeschlafen. Zweimal.
+14592	Die Triebwerke sind beruhigend!
+14593	Du schnarchst über die Sicherheitsvorführung hinweg.
+14594	Ich schnarche über gar nichts.
+14595	Die Flugbegleiterin hat dir aus Mitleid ein Kissen gegeben.
+14596	Das war Freundlichkeit, kein Mitleid.
+14597	Mir hat sie auch eins gegeben. Aus Mitgefühl.
+14598	Jemand hat geschrieben, ich sei zu laut.
+14599	Jemand hat geschrieben, ich sei zu leise.
+14600	Dann sind wir zusammen perfekt!
+14601	Zusammen sind wir ein Durchschnitt.
+14602	Ein Durchschnitt aus perfekt ist immer noch perfekt.
+14603	So funktionieren Durchschnitte nicht.
+14604	Genau so funktionieren sie!
+14605	So funktionieren sie ganz bestimmt nicht!
+14606	Siehst du, jetzt bist du laut.
+14607	Du hast mich laut gemacht. Das zählt nicht.
+14608	David, Cornflakes sind kein Abendessen.
+14609	Sagt jeder Erwachsene auf der Welt.
+14610	Milch, Getreide, ein bisschen Obst, wenn man Glück hat. Das ist eine Mahlzeit.
+14611	Auf der Packung ist ein Zeichentrickfigur.
+14612	Auf viel gutem Essen auch!
+14613	Nenn eins.
+14614	Äh... Fischstäbchen.
+14615	Auf der Fischstäbchen-Packung ist ein Kapitän. Das macht es nicht besser.
+14616	Er ist ein sehr vertrauenswürdiger Kapitän.
+14617	Ich bin ein großartiger Navigator. Frag irgendwen.
+14618	Ich frage mich selbst. Du bist es nicht.
+14619	Wann habe ich uns je verfahren?
+14620	Wales. Das Hotel war zwanzig Minuten entfernt. Wir kamen nach zwei Stunden an.
+14621	Ich habe eine landschaftlich schöne Route gefunden.
+14622	Du hast eine Schaffarm gefunden.
+14623	Es war eine wunderschöne Schaffarm!
+14624	Der Bauer musste uns aus einem Feld ziehen!
+14625	Und er hat uns Tee gemacht. Das ist Gastfreundschaft.
+14626	Das ist eine Rettung, David.
+14627	Ich habe den Film geschaut, den du empfohlen hast.
+14628	Und? Lebensverändernd, oder?
+14629	Das Ende ergab keinen Sinn.
+14630	Das Ende war perfekt!
+14631	Der Held läuft einfach ins Meer. Warum?
+14632	Das ist symbolisch!
+14633	Für... das Meer. Und das Laufen. Und die Heldenreise.
+14634	Du weißt es auch nicht.
+14635	Ich weiß es auch nicht. Aber es fühlte sich tief an.
+14636	Kalte Reifen sind das Schwerste im Rallyesport.
+14637	Nein, es sind die Aufschriebe. Ein schlechter Aufschrieb schadet mehr als ein kalter Reifen.
+14638	Ein kalter Reifen bringt dich in den Graben, bevor der erste Aufschrieb kommt!
+14639	Ein schlechter Aufschrieb bringt dich bei Tempo hundertsechzig in den Graben.
+14640	Reifen!
+14641	Aufschriebe!
+14642	Okay, können wir uns einigen, dass beides furchtbar ist?
+14643	Beides ist furchtbar. Gräben sind auch furchtbar.
+14644	Gräben sind der wahre Bösewicht hier.
+14645	Endlich etwas, worüber wir uns einig sind.
+14646	Du hast schon wieder meinen Regenschirm genommen.
+14647	Ich habe deinen Regenschirm geliehen.
+14648	Das ist drei Wochen her.
+14649	Es ist eine Langzeitleihgabe.
+14650	Gestern hat es geregnet, und ich wurde klatschnass.
+14651	Du hättest mich anrufen können!
+14652	Du wärst unter meinem Regenschirm gewesen!
+14653	Na ja... ja. So funktionieren Regenschirme.
+14654	Bring ihn morgen zurück.
+14655	Ich bringe ihn zurück, wenn es aufhört zu regnen.
+14656	Wir berichten von Rallyes, David. Es hört nie auf zu regnen.
+14657	Deine Handschrift sieht aus wie ein Seismograph.
+14658	Meine Handschrift ist effizient.
+14659	Das ist ein Lügendetektor-Ausdruck, Ava.
+14660	Ich kann sie wenigstens lesen.
+14661	Kannst du? Lies mir diese Zeile vor.
+14662	"Split zwei, Achtung auf die..." hmm.
+14663	Achtung auf was?
+14664	Achtung auf die... Suppe?
+14665	Achtung auf die Suppe! Sehr nützlich bei einer Rallye.
+14666	Es heißt wahrscheinlich "Kuppe." Wahrscheinlich.
+14667	Frühaufsteher sind einfach besser organisiert.
+14668	Frühaufsteher sind verdächtig.
+14669	Inwiefern verdächtig?
+14670	Niemand sollte vor acht Uhr morgens so glücklich sein. Was verbergen die?
+14671	Sonnenlicht, frische Luft, ein gutes Frühstück.
+14672	Genau. Verbergen.
+14673	Du bist nur neidisch, weil du viermal auf Schlummern gedrückt hast.
+14674	Dreimal!
+14675	Viermal, ich habe den Wecker durch die Wand gehört!
+14676	Wie dünn sind diese Hotelwände?
+14677	Dünn genug, um dich unter der Dusche singen zu hören.
+14678	Moment, du hast mich unter der Dusche singen hören?
+14679	Das ganze Stockwerk hat dich unter der Dusche singen hören.
+14680	War es wenigstens gut?
+14681	Es war enthusiastisch.
+14682	Das ist ein Nein.
+14683	Es war eine Powerballade, David. Um sieben Uhr morgens.
+14684	Powerballaden haben keine Tageszeit.
+14685	Sie haben eine Tageszeit. Sieben Uhr morgens ist es nicht.
+14686	Du hast sie aber beim Frühstück gesummt.
+14687	Weil sie mir im Kopf stecken geblieben ist! Das geht auf dich!
+14688	Es ist noch ein Keks übrig.
+14689	Der gehört dir.
+14690	Nein, er gehört dir.
+14691	Ich bestehe darauf.
+14692	Ich bestehe noch mehr darauf.
+14693	Nimm ihn einfach!
+14694	Nimm du ihn!
+14695	Okay, wir teilen ihn.
+14696	Du brichst ihn absichtlich ungleich und gibst mir die kleine Hälfte.
+14697	Das würde ich nie tun.
+14698	Das würdest du ganz sicher.
+14699	Okay, das würde ich ganz sicher.
+14700	Heckscheibenwischer an Rallyeautos. Sinnlos.
+14701	Sind sie nicht. Sicht ist wichtig.
+14702	Wer schaut bei einer Rallye nach hinten?
+14703	Jeder, der aus einem Graben rückwärts herausfährt.
+14704	Oh. Okay. Das ist ein starkes Argument.
+14705	Aber sie sehen trotzdem albern aus.
+14706	Viele nützliche Dinge sehen albern aus.
+14707	Wie dein Regenhut.
+14708	Mein Regenhut ist ikonisch!
+14709	Er hat ein Kinnband, David.
+14710	Ich will eine Revanche beim Quiz von letzter Woche.
+14711	Du hast fair verloren.
+14712	Du hast die letzte Frage bekommen, weil du zuerst gebrüllt hast.
+14713	Zuerst brüllen ist die Regel!
+14714	Das ist keine Regel. Das ist nur Brüllen.
+14715	Na gut. Revanche. Bereit? Was ist die Hauptstadt von Australien?
+14716	Canberra!
+14717	Unentschieden.
+14718	Unentschieden geht an den Moderator.
+14719	Du bist nicht der Moderator! Es gibt keinen Moderator!
+14720	Ich vertrage scharfes Essen. Ich bin praktisch ein Profi.
+14721	Du hast bei einer milden Salsa geweint.
+14722	Es war eine mittelscharfe Salsa!
+14723	Auf dem Etikett stand "mild." Mit einem kleinen Smiley.
+14724	Der Smiley hat gelogen.
+14725	Du hast den Kellner um ein Glas Milch gebeten.
+14726	Weil ich Milchprodukte respektiere.
+14727	Du hast um zwei gebeten.
+14728	Ich respektiere Milchprodukte sehr.
+14729	Das hatte ich vorhin gesagt. Ich sagte, das wird knapp.
+14730	Ich habe es zuerst gesagt.
+14731	Du hast gesagt "gleich passiert was." Das ist keine Vorhersage.
+14732	Es ist eine breite Vorhersage.
+14733	Es ist ein Horoskop, David.
+14734	Horoskope stimmen manchmal!
+14735	Horoskope stimmen nie!
+14736	Meins sagte, ich würde jemanden Großen und Klugen treffen!
+14737	Ich bin einsdreiundsechzig.
+14738	Klug aber schon. Halb richtig.
+14739	Alte Rallyeautos hatten Seele.
+14740	Alte Rallyeautos hatten keine Bremsen.
+14741	Sie hatten Bremsen! Kleine.
+14742	Sie hatten Vorschläge. Bremsvorschläge.
+14743	Und trotzdem waren die Fahrenden Helden.
+14744	Die Fahrenden hatten Todesangst.
+14745	Helden haben immer ein bisschen Angst.
+14746	Das ist eigentlich ganz schön, David.
+14747	Hast du. Selten, aber du hast sie.
+14748	Du hast meinen Stuhl verstellt.
+14749	Ich habe deinen Stuhl nicht verstellt.
+14750	Er ist niedriger. Jemand hat meinen Stuhl abgesenkt.
+14751	Vielleicht ist er gesunken. Stühle sinken.
+14752	Stühle sinken nicht, David.
+14753	Stühle mit Gasfeder sinken! Das ist bekannt!
+14754	Er ist fünf Zentimeter niedriger und der Hebel ist warm.
+14755	Das ist ein Zufall!
+14756	Das ist ein Beweis!
+14757	Okay, ich habe mich draufgesetzt. Es ist der bessere Stuhl.
+14758	Es ist der bessere Stuhl. Deshalb ist es meiner.
+14759	Können wir uns einigen, nie wieder "entscheidend" zu sagen?
