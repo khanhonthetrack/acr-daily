@@ -1198,3 +1198,400 @@
 03534	Sono fiera di te, David.
 03535	Di nuovo alzato alle cinque, David?
 03536	Alle quattro e mezza stavolta.
+03537	Il rally non aspetta nessuno, Ava.
+03538	Ancora con le cuffie da pilota, David?
+03539	Qui parla il vostro comandante. Allacciate le cinture di sicurezza.
+03540	Ahahah. Ti prego, no.
+03541	Ieri sera ho mangiato la pizza all'ananas, Ava.
+03542	Sono delusa, David.
+03543	Era deliziosa.
+03544	Siamo ancora amici. A malapena.
+03545	Ha chiamato mia mamma, Ava. Ti saluta.
+03546	Ciao di nuovo, mamma di David!
+03547	Dice anche che parlo troppo.
+03548	Mi piace sempre di più.
+03549	Com'è andata la vacanza sulla ghiaia, David?
+03550	Polverosa. Meravigliosa. Polverosa.
+03551	Mi hai portato qualcosa?
+03552	Un sasso. Un sasso velocissimo.
+03553	Ava, nei tuoi appunti c'è scritto latte, uova e miglior tempo.
+03554	Due di questi sono per dopo, David.
+03555	Niente occhiali da sole oggi, David?
+03556	Oggi la classifica è meno luminosa.
+03557	Oppure li hai persi.
+03558	...oppure li ho persi.
+03559	David, il mio cassetto è di nuovo pieno di snack.
+03560	Si dice patatine, Ava, non chips. Sto imparando.
+03561	Questo è... in realtà piuttosto dolce.
+03562	Ava, la mosca è tornata.
+03563	La mosca più informata dei rally?
+03564	Ora prende appunti.
+03565	Ti ruberà il lavoro entro Natale, David.
+03566	Prima del programma ho provato la musica classica, Ava.
+03567	Mi sono addormentato.
+03568	È questo il punto, David. Rilassa.
+03569	Il navigatore GPS si è comportato bene stamattina, David?
+03570	Non l'ho usato. Ho usato le note.
+03571	Sinistra tre, palazzo sbagliato.
+03572	I guanti veloci sono tornati!
+03573	Gli stessi guanti, David. Sempre freddo.
+03574	Sempre velocissimi.
+03575	Un'altra impronta di naso sullo schermo, David.
+03576	L'ultimo intermedio era molto emozionante.
+03577	Ti compro una pellicola protettiva.
+03578	Ava, dall'ultima volta ho dato un nome alle curve.
+03579	Oh no.
+03580	Quella era La Fetta Biscottata. Li ha sbriciolati.
+03581	Ahahah. Non male, David. Non male affatto.
+03582	Fermano il cronometro a {TIME}!
+03583	{TIME}! Questo è il loro tempo!
+03584	E il tempo è {TIME}!
+03585	Sul cronometro: {TIME}!
+03586	Sono arrivati in {TIME}!
+03587	{TIME} per questo equipaggio! Vediamo dove li mette!
+03588	Un tempo di {TIME}!
+03589	Il cronometro dice {TIME}!
+03590	Sono {TIME} in classifica!
+03591	Portano a casa il risultato in {TIME}!
+03592	Arrivati, in {TIME}!
+03593	{TIME}! Non male affatto!
+03594	E sono {TIME} per loro!
+03595	Ecco il tempo: {TIME}!
+03596	Traguardo in {TIME}!
+03597	{TIME}, e se lo terranno stretto!
+03598	Il cronometro dice {TIME}!
+03599	Ce l'hanno fatta in {TIME}!
+03600	Tempo ufficiale: {TIME}!
+03601	{TIME} su una prova come questa. Rispetto!
+03602	{TIME}. Una prova solida, David.
+03603	{TIME}. Non perfetto, ma molto rispettabile.
+03604	Guarderanno quei {TIME} e penseranno che c'è ancora margine.
+03605	{TIME} su questa prova. Lo firmerei.
+03606	{TIME}. Pulito, anche se non spettacolare.
+03607	Quei {TIME} saranno difficili da dimenticare.
+03608	{TIME}. È la ricompensa per essere rimasti in strada.
+03609	Per me sono {TIME}. Una corsa buona e onesta.
+03610	{TIME}. Lì dentro ci sono alcuni decimi che vorranno riprendersi.
+03611	{TIME}, David. Saranno contenti della maggior parte.
+03612	{TIME}. Un tempo con tanto impegno dentro.
+03613	{TIME} oggi. Su queste strade non è poco.
+03614	{TIME}. Gli intermedi avevano raccontato la storia, e il traguardo la conferma.
+03615	Allora, {TIME}. Vediamo chi riesce a batterlo.
+03616	{TIME}. Ecco com'è una corsa pulita.
+03617	{TIME}. Coraggioso, questo.
+03618	{GAP} meglio del migliore a questo intermedio!
+03619	Sono {GAP} più veloci di chiunque qui!
+03620	{GAP} davanti al miglior tempo!
+03621	Avanti di {GAP}! Si fa sul serio!
+03622	{GAP} sotto il miglior intermedio!
+03623	{GAP} più veloci a questo punto! Wow!
+03624	Guarda, {GAP} di vantaggio!
+03625	Intermedio verde! {GAP} avanti!
+03626	Hanno trovato {GAP}! Incredibile!
+03627	{GAP} meglio del leader qui!
+03628	{GAP} avanti, e non rallentano!
+03629	Più veloci di {GAP}! Continuate così!
+03630	{GAP} sul migliore della giornata!
+03631	Quell'intermedio è {GAP} più veloce! Viola!
+03632	{GAP} indietro all'intermedio.
+03633	Sono {GAP} dietro al migliore qui.
+03634	Indietro di {GAP} a questo punto.
+03635	{GAP} fuori ritmo all'intermedio.
+03636	Sono {GAP} più lenti del leader.
+03637	{GAP} di distacco a questo intermedio.
+03638	{GAP} indietro, ma c'è ancora tanta strada.
+03639	Finora hanno perso {GAP}.
+03640	{GAP} indietro. Dovranno recuperarli da qualche parte.
+03641	All'intermedio, {GAP} indietro.
+03642	{GAP} più lenti qui. Non è ancora finita.
+03643	Indietro di {GAP} a questo punto.
+03644	{GAP} indietro rispetto al più veloce.
+03645	Sono {GAP} da recuperare.
+03646	{GAP}. Tanto da recuperare.
+03647	{GAP} indietro. Dai, spingete!
+03648	{GAP} avanti, David. È un ritmo serio.
+03649	{GAP} davanti. Portano tantissima velocità.
+03650	Sono {GAP} trovati. Da dove arrivano?
+03651	{GAP} avanti. Se lo mantengono, è un nuovo riferimento.
+03652	{GAP} di vantaggio. Ora non buttiamolo via.
+03653	{GAP} più veloci. Ogni curva perfetta finora.
+03654	{GAP} avanti all'intermedio. Sono colpita.
+03655	{GAP}. È un margine enorme su una prova come questa.
+03656	{GAP} avanti, David. Continuate a respirare, tutti.
+03657	{GAP} avanti. Al leader non piacerà guardare questo.
+03658	{GAP}. È l'impegno di cui parlavamo.
+03659	{GAP} avanti. Non portiamo sfortuna.
+03660	{GAP} indietro, David. Non è la fine del mondo.
+03661	{GAP} dietro. Credo che stiano andando con cautela.
+03662	Sono {GAP}. Forse un piccolo errore.
+03663	{GAP} indietro. La seconda metà gli si addice di più.
+03664	{GAP}. Troppo cauti nella prima parte.
+03665	{GAP} dietro all'intermedio. Vorranno recuperarli.
+03666	{GAP} indietro. Non è un disastro su una prova così lunga.
+03667	{GAP} persi. Credo abbiano rallentato troppo in un paio di curve.
+03668	{GAP} indietro. Semplicemente manca l'aderenza.
+03669	{GAP}, David. Servirà un finale perfetto.
+03670	{GAP} dietro. Regolari, ma non ancora abbastanza veloci.
+03671	{GAP} indietro. Ancora pienamente in gara.
+03672	{GAP}. Sono tanti da trovare in pochi chilometri.
+03673	{GAP} di distacco. Ora la chiave sarà la pazienza.
+03674	Il tempo da battere oggi: {TIME}!
+03675	In cima alla classifica: {TIME}!
+03676	Il miglior tempo finora è {TIME}.
+03677	{TIME}. Questo è l'obiettivo!
+03678	Oggi tutti inseguono {TIME}.
+03679	Il riferimento resta {TIME}.
+03680	{TIME} è in cima alla classifica.
+03681	Se volete vincere oggi, dovrete battere {TIME}.
+03682	La corsa più veloce della giornata: {TIME}.
+03683	{TIME}. Qualcuno può andare più forte?
+03684	In testa con {TIME}!
+03685	Quel miglior tempo di {TIME} resiste ancora.
+03686	{TIME} è il numero che tutti guardano.
+03687	Il cronometro da battere dice {TIME}.
+03688	{TIME} in cima, David. È una corsa molto veloce.
+03689	Il miglior tempo è {TIME}. Non so se cadrà oggi.
+03690	{TIME}. Un tempo senza errori.
+03691	{TIME} è l'obiettivo. Servirà una corsa coraggiosa per batterlo.
+03692	Il tempo in testa, {TIME}. Notevole su queste strade.
+03693	{TIME}. Continuo a guardare i settori. È pulito ovunque.
+03694	In cima: {TIME}. Qualcuno ha avuto una mattinata davvero buona.
+03695	{TIME}, David. Sarà difficile da toccare.
+03696	{TIME} comanda. C'è forse un decimo da trovare. Forse.
+03697	{TIME}. Non guardare troppo a lungo quel tempo, ti spaventa.
+03698	Il più veloce finora è {TIME}. Si può battere, ma per un soffio.
+03699	{TIME}. È il riferimento per tutti gli altri oggi.
+03700	Qui in cabina sono le {CLOCK}, e andiamo ancora avanti!
+03701	Sono le {CLOCK} sul mio orologio, e ci aspetta ancora tanto rally!
+03702	Per chi si è appena collegato, sono le {CLOCK} e siamo in diretta su ACR Daily!
+03703	Sono le {CLOCK}. Caffè numero quattro, Ava?
+03704	Qui sono le {CLOCK}, e la prova è ancora aperta!
+03705	Sono appena passate le {CLOCK}. Restate con noi!
+03706	Sono le {CLOCK}. Il tempo vola quando si guarda il rally!
+03707	Sono le {CLOCK}, e l'azione continua!
+03708	{CLOCK} in cabina. Qualcun altro ha fame?
+03709	Sono le {CLOCK}, a tutti. Grazie per la compagnia!
+03710	Siamo alle {CLOCK}, e nessuno vuole andare a casa!
+03711	{CLOCK} sull'orologio della cabina. Continuiamo!
+03712	Sono le {CLOCK}. Spero ci sia ancora tanta luce sulla prova!
+03713	Controllo l'orologio: {CLOCK}. Momento perfetto per un po' di rally!
+03714	Sono le {CLOCK}, David. Siamo qui da un po'.
+03715	Già le {CLOCK}. Dov'è finito il tempo?
+03716	Sono le {CLOCK}. Dovevo portarmi un panino.
+03717	{CLOCK} sul mio orologio. C'è ancora tempo per guidare i daily di oggi.
+03718	Sono le {CLOCK}. Momento perfetto per un'altra tazza di tè.
+03719	Per chi è a casa, sono le {CLOCK}. C'è ancora tempo per fare la vostra corsa.
+03720	{CLOCK}. Alla prova non importa che ora sia.
+03721	Sono le {CLOCK}, e la classifica si muove ancora.
+03722	{CLOCK}. Qualcuno guiderà questa prova stasera, ne sono sicura.
+03723	Sono le {CLOCK}. David è emozionato da ore.
+03724	{CLOCK}. Ogni minuto, una nuova occasione di andare in testa.
+03725	Sono le {CLOCK}. Non è troppo tardi per una corsa coraggiosa.
+03726	Ava, qual è il tempo da battere oggi?
+03727	{TIME}, David.
+03728	Si può battere?
+03729	Tutto si può battere. Questo richiede solo una corsa perfetta.
+03730	David, che ora è?
+03731	Sono le {CLOCK}.
+03732	Allora ti guardo bere caffè da troppo tempo.
+03733	E non mi fermo adesso!
+03734	Sono le {CLOCK}, Ava. Chi sta ancora guidando a quest'ora?
+03735	Gente di rally, David. Non dormono mai.
+03736	A quanto pare nemmeno noi.
+03737	Quant'era il distacco all'ultimo intermedio, Ava?
+03738	{GAP}.
+03739	Possono ribaltarlo?
+03740	Su questa prova? Sono successe cose più strane.
+03741	Continuo a fissare quel miglior tempo, David.
+03742	{TIME}. È un numero grosso. Be', un numero piccolo.
+03743	Un numero piccolo che tutti vogliono più piccolo.
+03744	Il rally in una frase!
+03745	Sai qual è la cosa più bella di questo sport, Ava?
+03746	Il cronometro non mente mai. {TIME} è {TIME}.
+03747	E tutti cercano di renderlo un po' più piccolo.
+03748	La gente non si rende conto di quanto siano piccoli i margini, David.
+03749	Decimi di secondo!
+03750	Quell'ultimo distacco era {GAP}. Sono un paio di curve, niente di più.
+03751	Un paio di curve e un sacco di nervi saldi.
+03752	Ava, continui a guardare l'orologio.
+03753	Sono le {CLOCK}, David. Sto contando le corse ancora da fare oggi.
+03754	Quante?
+03755	Speriamo tante.
+03756	Ava, quanto vale un millesimo di secondo su una prova di rally?
+03757	Circa tre centimetri a piena velocità.
+03758	Tre centimetri!
+03759	Esatto. Il migliore di oggi è {TIME}. Ogni centimetro conta.
+03760	Sono le {CLOCK}. Rally per colazione, Ava!
+03761	Io preferirei il pane tostato, David.
+03762	Allora rally e pane tostato.
+03763	Ora ragioni.
+03764	Sono le {CLOCK}, David. Sei sicuro che ci stia ancora guardando qualcuno?
+03765	I nottambuli, Ava! Il pubblico migliore che ci sia!
+03766	Ciao, nottambuli.
+03767	Restate con noi!
+03768	Faccio due conti, David. Il miglior tempo è {TIME}.
+03769	Mmh mmh.
+03770	Distribuiscilo sulla prova e ottieni una media di oltre cento chilometri orari.
+03771	Su queste strade? È una follia!
+03772	Ecco perché è in cima.
+03773	Riguardiamolo ancora una volta!
+03774	Eccolo di nuovo, al rallentatore!
+03775	Vediamolo ancora una volta!
+03776	Partenza replay!
+03777	Dovete rivederlo!
+03778	Ecco il replay. Guardate bene!
+03779	Rallentiamo tutto!
+03780	Ancora una volta, dall'inizio della curva!
+03781	Diamo un'altra occhiata!
+03782	È ora del replay! Guardate!
+03783	Guardate di nuovo!
+03784	Analizziamolo!
+03785	Ancora una volta, al rallentatore!
+03786	Ecco che arriva di nuovo!
+03787	Abbiamo il replay!
+03788	Ancora, ancora! Vediamolo!
+03789	Guardate, rallentato!
+03790	Vediamolo ancora una volta, fotogramma per fotogramma!
+03791	Ecco com'è andata!
+03792	Vediamo che cosa è successo lì!
+03793	Torniamo a quel momento!
+03794	Amanti del fermo immagine, questo è per voi!
+03795	Guardate di nuovo questo!
+03796	Torniamo indietro di qualche secondo!
+03797	Guardate il posteriore. Parte, e non c'è più strada per recuperarlo.
+03798	Vedete come si entra in curva un po' in anticipo? Basta questo.
+03799	L'auto atterra leggermente di traverso, e da lì in poi è solo un passeggero.
+03800	Ecco. Le ruote di sinistra scendono oltre il bordo e la macchina viene trascinata.
+03801	Guardate la velocità all'ingresso. Troppa, di forse dieci chilometri orari.
+03802	Frenano, ma l'auto non vuole fermarsi su questo fondo.
+03803	Si vede il momento in cui se ne rendono conto. Mani dappertutto.
+03804	Proprio qui, la scarpata prende l'angolo anteriore. Non c'era niente da fare.
+03805	Guardate la traiettoria. Sono larghi di un metro, e un metro qui è tanto.
+03806	Il peso si sposta, il posteriore si alleggerisce, e finisce così.
+03807	Guardate quanto tardi ci si impegna in curva. Una scommessa che non ha pagato.
+03808	Vedete la polvere? È l'auto che trova il fosso prima di loro.
+03809	È una correzione minuscola, ma a questa velocità basta per destabilizzare tutto.
+03810	Guardate le ruote anteriori. Bloccate. Per un momento nessuno sterzo.
+03811	La strada si stringe qui, e probabilmente le note non avvisavano abbastanza.
+03812	È il tipo di momento che ti rigiri in testa tutta la notte.
+03813	Guardate l'angolo. Ce l'avevano quasi, quasi.
+03814	Doloroso da rivedere, ma c'è una lezione.
+03815	Un dosso, una leggera curva sopra, e l'auto va dritta.
+03816	Da qui si vede arrivare. Dal sedile, non si poteva.
+03817	Guardate l'angolo qui! È enorme!
+03818	Guardate le mani. Controsterzo, poi di nuovo, tutto in mezzo secondo.
+03819	Vedete come il posteriore gira? E lo tengono lì. Bellissimo.
+03820	Questo è controllo dell'auto. Puro e semplice.
+03821	Guardate quanto sono calmi i comandi, anche con quell'angolo.
+03822	L'auto è quasi di traverso, e hanno ancora il gas aperto!
+03823	Guardate la scivolata. La lasciano andare, poi la riprendono all'ultimo momento.
+03824	Guardate quel drift. Da manuale, assolutamente da manuale.
+03825	Ecco. Il momento in cui potrebbe andare tutto storto. E invece no.
+03826	Usano tutta la strada, e un po' di più.
+03827	Guardate il trasferimento di carico in curva. È quello che la prepara.
+03828	Non è fortuna. Sono anni di pratica.
+03829	Vedete il piccolo alleggerimento? È quello che la salva.
+03830	Un'oscillazione violenta, ripresa a mezz'aria. Notevole.
+03831	Guardate la traiettoria qui. Non si spreca un centimetro.
+03832	Guardate la polvere. Sono proprio al limite della strada.
+03833	Perfetto. È così che si fa.
+03834	Rallentato sembra facile. A piena velocità è tutt'altro.
+03835	Guardate l'altezza!
+03836	Guardate com'è piatto l'atterraggio. Un salto perfetto.
+03837	Restano in aria così a lungo. Guardate!
+03838	Vedete il muso che si alza? Un tocco di gas lo tiene livellato.
+03839	E l'atterraggio. Dritto, su tutte e quattro le ruote. Bellissimo.
+03840	Guardate la sospensione assorbire quell'atterraggio. Brutale.
+03841	Guardate la distanza! Saranno trenta metri!
+03842	L'hanno tenuta a gas aperto sulla cima. Coraggioso, molto coraggioso.
+03843	Guardate l'auto torcersi in aria. È il posteriore che vuole girare.
+03844	Un grosso atterraggio, e subito di nuovo sul gas.
+03845	È il genere di salto che fa impazzire il pubblico.
+03846	Guardate lo spazio sotto le ruote!
+03847	Escono dal dosso leggermente di traverso. Guardate la correzione.
+03848	Stacco pulito, atterraggio pulito. Non si poteva chiedere di più.
+03849	Ecco da dove viene il tempo. Guardate la traiettoria.
+03850	Guardate la velocità di uscita da questa curva. Ecco la differenza.
+03851	Vedete quanto presto sono di nuovo sul gas? Ecco un settore viola.
+03852	Frenano più tardi di chiunque altro qui. Guardate.
+03853	Morbidi in entrata, veloci in uscita. Ogni singola curva.
+03854	Guardate quanto poco scivolano. Tutta la velocità va in avanti.
+03855	Questa è la traiettoria perfetta qui. Dentro, poi larghi, poi via.
+03856	Guardate come portano velocità sul dosso. Nessun alleggerimento.
+03857	Questa è una lezione magistrale su questo tratto.
+03858	Guardate come sfruttano la pendenza laterale. Guida intelligente.
+03859	Sono proprio al limite dell'aderenza, e non lo superano mai.
+03860	Ecco perché l'intermedio è diventato viola. Impegno puro.
+03861	Notate quanto è dritta l'auto. Nessun angolo sprecato.
+03862	Lasciano scorrere l'auto qui. Ritmo bellissimo.
+03863	Ogni comando è minuscolo. È questo il segreto della velocità.
+03864	Guardate bene. Oggi non vedrete una corsa migliore in questo tratto.
+03865	E torniamo all'azione dal vivo!
+03866	Torniamo alla prova, in diretta!
+03867	Torniamo alla copertura dal vivo!
+03868	Bene, di nuovo in diretta!
+03869	Ed eccoci di nuovo in diretta sulla prova!
+03870	Torniamo all'azione!
+03871	Basta replay, torniamo al rally dal vivo!
+03872	Ricolleghiamoci alla prova!
+03873	E ci siamo, in diretta!
+03874	Di nuovo in diretta! Si parte!
+03875	Vediamo che cosa succede proprio ora!
+03876	Di nuovo sulla prova, in diretta!
+03877	E ora, di nuovo in diretta!
+03878	Torniamo in strada!
+03879	Mentre là fuori è tutto tranquillo, riguardiamo una delle corse di oggi!
+03880	Al momento non c'è nessuno sulla prova, quindi ecco una corsa di prima!
+03881	Rivediamo una delle corse di oggi mentre aspettiamo!
+03882	Un momento di calma, quindi riguardiamo una corsa di prima!
+03883	Guardiamo un replay di oggi!
+03884	Mentre aspettiamo la prossima auto, ecco una di prima!
+03885	È ora di guardare indietro! Ecco una corsa di oggi!
+03886	Riavvolgiamo a prima, nella giornata!
+03887	Una corsa che vale la pena rivedere. Eccola!
+03888	Dall'archivio delle corse di oggi, questa!
+03889	Al momento non c'è niente in diretta, quindi godiamoci di nuovo questa!
+03890	Guardiamo indietro mentre la prova è vuota!
+03891	Riguardiamo una corsa di prima!
+03892	Ecco una delle corse che abbiamo visto prima!
+03893	Ve la ricordate? Rivediamola!
+03894	Uno sguardo indietro a oggi!
+03895	Questa è una corsa bellissima da studiare. Guardate il ritmo.
+03896	Guardate come preparano l'auto prima di ogni curva.
+03897	Si vede che non corrono rischi stupidi. Guida intelligente.
+03898	Questo è il tratto in cui la maggior parte perde tempo. Non questo equipaggio.
+03899	Guardate l'impegno sui dossi qui.
+03900	Adoro com'è fluida. Niente di affrettato.
+03901	Guardate i punti di staccata. Molto costanti dall'inizio alla fine.
+03902	Vedete come usano tutta la larghezza della strada?
+03903	Questo è il tipo di corsa da cui si impara.
+03904	Qui sono un po' cauti, ma è molto pulita.
+03905	Guardate l'auto assestarsi prima della curva. La pazienza paga.
+03906	C'è molta sicurezza in questa corsa.
+03907	Portano velocità ovunque. Molto impressionante.
+03908	Credo possano trovare qualche decimo qui, ma è una bella corsa.
+03909	Guardate la traiettoria in questo complesso. È bellissima.
+03910	Ogni cambio di marcia è puntuale. Si sente.
+03911	Questa è una prova in cui il ritmo è tutto, e ce l'hanno.
+03912	Sono proprio al limite qui. Guardate la scivolata.
+03913	Guardate l'uscita di questa curva. È da lì che viene il tempo.
+03914	Una corsa davvero piacevole da rivedere.
+03915	Scendiamo alla prova, dove il nostro inviato ha delle novità!
+03916	Colleghiamoci con il nostro inviato alla prova!
+03917	Il nostro inviato ha parlato con i piloti. Ascoltiamo!
+03918	Passiamo alla prova! Che cosa ci racconti?
+03919	Colleghiamoci in diretta con la prova!
+03920	Il nostro inviato è pronto alla prova. Prego!
+03921	Sentiamo dalla prova!
+03922	Il nostro inviato ha raggiunto uno dei piloti. Passo a te!
+03923	Notizie dalla prova! Andiamo subito là!
+03924	Andiamo a bordo strada, dove il nostro inviato è con il pubblico!
+03925	Giù alla prova, il nostro inviato ha una parola da un pilota. Prego!
+03926	Sentiamo che cosa dicono i piloti! Passiamo alla prova!
+03927	Il nostro inviato è stato impegnato. Andiamo alla prova!
+03928	Andiamo alla prova! Che si dice laggiù?
+03929	In diretta dalla prova, il nostro inviato! Prego!
+03930	Sentiamo il nostro inviato alla prova!
+03931	Il pubblico è in fermento laggiù. Andiamo dal nostro inviato!
+03932	Scopriamo che cosa ci raccontano i piloti. Passiamo alla prova!
+03933	Passiamo alla prova, dove un pilota ci ha appena parlato!

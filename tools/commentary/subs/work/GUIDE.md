@@ -47,7 +47,9 @@ reports for your file (it checks that every n is there and the slots match).
 3. **Names stay**: David, Ava, Jimmie, ACR Daily, car models (Lancia Delta, Group B, WRC, Rally2...), rally names
    (Monte Carlo, Safari...). Place names: the usual name in your language if there is a well-known one (e.g. de
    "Schweden", "Wales"), else as written. Real people mentioned in jokes stay as named.
-4. **Drivers are never he/she**: the English is written to fit anyone. Keep translations gender-neutral for drivers
+4. **"They" is ONE driver**: the English uses singular "they/them/their" for the driver on the stage. Translate it
+   as one person (never a plural "ellos/ils/sie/loro/eles/oni"), gender-neutral.
+   **Drivers are never he/she**: the English is written to fit anyone. Keep translations gender-neutral for drivers
    (rephrase: "the driver", "this run", passive, a noun instead of a gendered pronoun or participle). The speaker's
    own gender is known. In the `{n}` (name_*) lines above all: NOTHING may agree in gender with {n} (fr "parti",
    "prêt", "le plus rapide", "content"; pl "pojechał"; es "listo", "contento"; it "pronto", "partito"; pt "pronto";
