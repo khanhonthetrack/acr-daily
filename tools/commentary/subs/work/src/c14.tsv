@@ -1,0 +1,1667 @@
+20674	L	stop	They've pulled up!
+20675	L	stop	They've halted on the road!
+20676	L	stop	Hang on, they've stopped!
+20677	L	stop	Oh no, they're standing still!
+20678	L	stop	That's a stop!
+20679	L	stop	The car's come to rest!
+20680	L	stop	Stopped! What's gone wrong?
+20681	L	stop	And the car has stopped!
+20682	L	stop	They've come to a standstill!
+20683	L	stop	Stationary! Oh no!
+20684	L	stop	That's not good! They've stopped!
+20685	L	stop	Wait! They've stopped!
+20686	L	stop	The car isn't moving!
+20687	L	stop	Oh! Stopped in the road!
+20688	L	stop	They've stopped dead!
+20689	L	stop	Uh oh, they've stopped!
+20690	L	stop	A stop out on the stage!
+20691	L	stop	Halted! What's happened there?
+20692	L	stop	Oh, they've had to stop!
+20693	L	stop	They've stopped on the road!
+20694	L	stop	Oh no! No movement!
+20695	L	stop	The car's stopped! Big trouble!
+20696	L	stop_long	Still not moving. That's a lot of time gone.
+20697	L	stop_long	They're still stopped. This is a long one.
+20698	L	stop_long	No sign of movement yet.
+20699	L	stop_long	Time is ticking away out there.
+20700	L	stop_long	That's a long stop now.
+20701	L	stop_long	Still stationary, I'm afraid.
+20702	L	stop_long	They're losing a lot of time here.
+20703	L	stop_long	Still no movement from the car.
+20704	L	stop_long	This is turning into a long wait for them.
+20705	L	stop_long	The clock keeps running while they sit there.
+20706	L	stop_long	They haven't got going again yet.
+20707	L	stop_long	That's going to be costly.
+20708	L	stop_long	Still stopped. Fingers crossed.
+20709	L	stop_long	A lot of time slipping away.
+20710	L	stop_long	It's a long stop, and the clock doesn't care.
+20711	L	stop_long	Not moving yet.
+20712	L	stop_long	Still sitting there.
+20713	L	stop_long	This is a painful one to watch.
+20714	L	stop_long	Still no go.
+20715	L	stop_long	Every second counts, and these are adding up.
+20716	L	big_moment	Ooh! That was close!
+20717	L	big_moment	That was a big one!
+20718	L	big_moment	Oh, they nearly lost it!
+20719	L	big_moment	Moment! Big moment!
+20720	L	big_moment	Ooh, that's scary!
+20721	L	big_moment	Whoa, whoa, whoa!
+20722	L	big_moment	That was a wild moment!
+20723	L	big_moment	Oh, careful!
+20724	L	big_moment	Yikes! That was close!
+20725	L	big_moment	Hold on! What was that?
+20726	L	big_moment	Big slide! Big moment!
+20727	L	big_moment	Oh! That was on the edge!
+20728	L	big_moment	Ooh, that'll wake you up!
+20729	L	big_moment	That was a heart-stopper!
+20730	L	big_moment	Oh, that was messy!
+20731	L	big_moment	Woah! That was too much!
+20732	L	big_moment	Ooh, ragged there!
+20733	L	big_moment	That was very nearly a disaster!
+20734	L	big_moment	Ooh, they got that very wrong!
+20735	L	big_moment	Whoops! That was big!
+20736	L	big_moment	Oh, that was hairy!
+20737	L	big_moment	Steady! Steady!
+20738	L	big_moment	That's a big wobble!
+20739	L	big_moment	Ooh, that one bit back!
+20740	L	big_moment	They nearly threw it away!
+20741	L	big_moment	Ooh, ugly!
+20742	L	big_moment	Oh dear! That was wild!
+20743	L	big_moment	That'll cost a little!
+20744	L	big_moment	Oh, that was untidy!
+20745	L	big_moment	That's got their attention!
+20746	L	big_moment	Big moment on the stage!
+20747	L	big_moment	Ooh, sideways!
+20748	L	big_moment	They've had a scare there!
+20749	L	big_moment	Oh, they were lucky there!
+20750	L	big_moment	Whoa, that was nearly the end!
+20751	L	big_moment	Oh no, oh no, phew!
+20752	L	big_moment	That's a lot of angle!
+20753	L	big_moment	Close call! Very close call!
+20754	L	impact	Oh! They've hit something!
+20755	L	impact	Contact! That's a hit!
+20756	L	impact	Ooh, that was a big impact!
+20757	L	impact	They've clipped something!
+20758	L	impact	Bang! That's a knock!
+20759	L	impact	Ouch! That hurt!
+20760	L	impact	They've made contact!
+20761	L	impact	A big thump there!
+20762	L	impact	They've struck something!
+20763	L	impact	Oh no, they've hit it!
+20764	L	impact	That's a knock to the car!
+20765	L	impact	Ooh, that was a hard hit!
+20766	L	impact	Oh! A big bump there!
+20767	L	impact	That's contact, and not gentle!
+20768	L	impact	Ouch! Into something!
+20769	L	impact	They've clouted something!
+20770	L	impact	Bang! That's going to leave a mark!
+20771	L	impact	Oh, that's damage, surely!
+20772	L	impact	A big hit on the stage!
+20773	L	impact	Whack! Ouch!
+20774	L	impact	That's a solid hit!
+20775	L	impact	Oh, they've touched something hard!
+20776	L	impact	They've thumped it!
+20777	L	impact	That's a big knock!
+20778	L	impact	Clunk! Oh dear!
+20779	L	impact	That's an impact, no doubt about it!
+20780	L	jump	And they fly!
+20781	L	jump	That's big air!
+20782	L	jump	Over the jump!
+20783	L	jump	And they take off!
+20784	L	jump	Flying!
+20785	L	jump	Lovely jump!
+20786	L	jump	Huge leap!
+20787	L	jump	All four wheels off the ground!
+20788	L	jump	They're in the air!
+20789	L	jump	That's a proper jump!
+20790	L	jump	Big air there!
+20791	L	jump	Perfectly level in the air!
+20792	L	jump	And landed!
+20793	L	jump	Spectacular jump!
+20794	L	jump	Over the crest, wheels up!
+20795	L	jump	Launched off that one!
+20796	L	jump	Great jump, nice landing!
+20797	L	jump	They've taken off!
+20798	L	jump	What a flight!
+20799	L	jump	Up and over, beautifully!
+20800	L	jump	That's some air!
+20801	L	jump	Into the air they go!
+20802	L	jump	Jumped it clean!
+20803	L	jump	Leap of faith!
+20804	L	moving_again	Going again! Good!
+20805	L	moving_again	They're moving! Great news!
+20806	L	moving_again	They've got it going!
+20807	L	moving_again	Moving again, phew!
+20808	L	moving_again	Here they go again!
+20809	L	moving_again	They've restarted!
+20810	L	moving_again	The car's moving!
+20811	L	moving_again	And we're moving again!
+20812	L	moving_again	They're on the move!
+20813	L	moving_again	Good, they're moving!
+20814	L	moving_again	Up and running again!
+20815	L	moving_again	They're going once more!
+20816	L	moving_again	Back on it!
+20817	L	moving_again	And off again!
+20818	L	moving_again	They're getting going again!
+20819	L	moving_again	The car's back underway!
+20820	L	reset	They've been reset onto the road!
+20821	L	reset	A reset there!
+20822	L	reset	Back on the road after a reset!
+20823	L	reset	That's a reset!
+20824	L	reset	Reset! That'll cost them!
+20825	L	reset	They've had to reset!
+20826	L	reset	A reset for them!
+20827	L	reset	Put back on the road!
+20828	L	reset	That's a reset, and a penalty!
+20829	L	reset	Reset, and off again!
+20830	L	reset	They've been placed back on the stage!
+20831	L	reset	A reset out there!
+20832	L	reset	Back onto the road, but time lost!
+20833	L	reset	They needed a reset!
+20834	L	reset	There's a reset!
+20835	L	reset	Reset, and they'll have to go again!
+20836	L	reset	That's a costly reset!
+20837	L	reset	Back on the road after that one!
+20838	L	reset	A reset, unfortunately!
+20839	L	reset	They've had a reset!
+20840	L	reset	Reset! Back on the road!
+20841	L	reset	That's going to sting! A reset!
+20842	L	reset	Reset, and they're moving again!
+20843	L	reset	Another chance after a reset!
+20844	L	hairpin	Tight hairpin coming up.
+20845	L	hairpin	Round the hairpin.
+20846	L	hairpin	Hard on the brakes for the hairpin.
+20847	L	hairpin	Swinging round the hairpin.
+20848	L	hairpin	Handbrake for the hairpin.
+20849	L	hairpin	Tight, tight hairpin.
+20850	L	hairpin	All the way round.
+20851	L	hairpin	That's a slow one.
+20852	L	hairpin	Nice and tight round there.
+20853	L	hairpin	Full lock for that one.
+20854	L	hairpin	Rotating round the hairpin.
+20855	L	hairpin	Into the tight one.
+20856	L	hairpin	Back on the power out of the hairpin.
+20857	L	hairpin	Round the hairpin nicely.
+20858	L	hairpin	That's a proper hairpin.
+20859	L	hairpin	Pivoting round there.
+20860	L	hairpin	Hairpin, and away.
+20861	L	hairpin	Tidy round the hairpin.
+20862	L	hairpin	Big braking, tight turn.
+20863	L	hairpin	Round we go.
+20864	L	hairpin	Hairpin taken well.
+20865	L	hairpin	Tucked into the hairpin.
+20866	L	hairpin	Nicely round the slow one.
+20867	L	flat_out	Flat out here!
+20868	L	flat_out	Wide open!
+20869	L	flat_out	They're flying now!
+20870	L	flat_out	Everything they've got!
+20871	L	flat_out	Pinned!
+20872	L	flat_out	Full power!
+20873	L	flat_out	This is fast!
+20874	L	flat_out	No brakes here!
+20875	L	flat_out	Throttle wide open!
+20876	L	flat_out	Going like a rocket!
+20877	L	flat_out	Absolutely flying!
+20878	L	flat_out	Not lifting at all!
+20879	L	flat_out	Full beans!
+20880	L	flat_out	On the limiter!
+20881	L	flat_out	Max speed!
+20882	L	flat_out	Screaming down the road!
+20883	L	flat_out	Pushing hard!
+20884	L	flat_out	Unbelievable speed!
+20885	L	flat_out	They're absolutely motoring!
+20886	L	flat_out	Flat out through the fast stuff!
+20887	L	flat_out	On it!
+20888	L	gaining	They're gaining time!
+20889	L	gaining	Picking up time here!
+20890	L	gaining	They're going faster!
+20891	L	gaining	Time's coming back!
+20892	L	gaining	They're quicker through here!
+20893	L	gaining	Clawing back time!
+20894	L	gaining	They're on the pace now!
+20895	L	gaining	Finding time!
+20896	L	gaining	Eating into the gap!
+20897	L	gaining	That's good progress!
+20898	L	gaining	They're closing in on the time!
+20899	L	gaining	Getting quicker and quicker!
+20900	L	gaining	They're finding the speed!
+20901	L	gaining	That's a gain!
+20902	L	gaining	Chipping away at the deficit!
+20903	L	gaining	Faster here!
+20904	L	gaining	The clock's on their side now!
+20905	L	gaining	They're picking up a little time here.
+20906	L	gaining	A good section for them.
+20907	L	gaining	They're getting into it now.
+20908	L	gaining	That's helping their time.
+20909	L	gaining	A bit quicker through here.
+20910	L	gaining	Finding a little bit more.
+20911	L	gaining	Getting stronger as the stage goes on.
+20912	L	gaining	That's a good bit for them.
+20913	L	gaining	They're making up time slowly.
+20914	L	gaining	They're getting quicker.
+20915	L	losing	They're losing a bit of time here.
+20916	L	losing	This section isn't kind to them.
+20917	L	losing	Time's slipping away.
+20918	L	losing	A bit slower through here.
+20919	L	losing	They've dropped a little time.
+20920	L	losing	That's costing them.
+20921	L	losing	The clock's getting away from them.
+20922	L	losing	They're struggling for pace here.
+20923	L	losing	A few tenths lost there.
+20924	L	losing	That's not quite the pace.
+20925	L	losing	A little slower than the leaders here.
+20926	L	losing	The time's going the wrong way.
+20927	L	losing	They're giving a bit away.
+20928	L	losing	That section's hurt them.
+20929	L	losing	A little off the pace.
+20930	L	losing	It's slipping a bit.
+20931	L	losing	They're not finding the speed here.
+20932	L	losing	They'll need to find time somewhere.
+20933	L	losing	That's a costly bit of road.
+20934	L	losing	The gap's widening.
+20935	L	losing	A slower section for them.
+20936	L	losing	That'll show at the next split.
+20937	L	losing	It's not flowing for them here.
+20938	L	losing	That's dropped them back.
+20939	L	losing	They've lost the rhythm a little.
+20940	L	losing	Some time lost, unfortunately.
+20941	L	final_km	Final stretch now!
+20942	L	final_km	Last push to the line!
+20943	L	final_km	Almost home!
+20944	L	final_km	The final run to the finish!
+20945	L	final_km	Last few corners!
+20946	L	final_km	The end is near!
+20947	L	final_km	Final kilometer, here we go!
+20948	L	final_km	Just a little bit more!
+20949	L	final_km	Home stretch!
+20950	L	final_km	Last bit of the stage!
+20951	L	final_km	Keep it together for the finish!
+20952	L	final_km	Nearly at the line!
+20953	L	final_km	The flying finish is close!
+20954	L	final_km	Final push!
+20955	L	final_km	Last corners now!
+20956	L	final_km	Here comes the finish!
+20957	L	final_km	Hold it together!
+20958	L	final_km	Just the last bit left!
+20959	L	final_km	Not long to go now!
+20960	L	final_km	Home straight!
+20961	L	final_km	Coming into the finish!
+20962	L	final_km	Into the final section!
+20963	L	final_km	Final sector, full attack!
+20964	L	final_km	The line is calling!
+20965	L	final_km	Last effort!
+20966	L	final_km	So close to the finish now!
+20967	L	halfway	Past the halfway mark.
+20968	L	halfway	Half of it done, half still to come.
+20969	L	halfway	The middle of the stage now.
+20970	L	halfway	Into the second half.
+20971	L	halfway	That's the midpoint.
+20972	L	halfway	The second half starts now.
+20973	L	halfway	Halfway, and the clock's ticking.
+20974	L	halfway	Halfway through, plenty left to play for.
+20975	L	halfway	That's the halfway point.
+20976	L	halfway	On to the second half.
+20977	L	halfway	Halfway along now.
+20978	L	halfway	The stage is half done.
+20979	L	halfway	Now for the second half.
+20980	L	halfway	That's halfway, and they're still pushing.
+20981	L	halfway	Midway through the stage.
+20982	L	halfway	Half done.
+20983	L	halfway	Halfway point passed.
+20984	L	halfway	The back half of the stage now.
+20985	L	halfway	Halfway along the road.
+20986	L	halfway	The second half begins.
+20987	L	halfway	Into the second part of the stage.
+20988	L	on_for_win	This could be the new top time!
+20989	L	on_for_win	They're on for the fastest time!
+20990	L	on_for_win	This is looking like a winning run!
+20991	L	on_for_win	They could go top here!
+20992	L	on_for_win	On course for first!
+20993	L	on_for_win	This might be the one!
+20994	L	on_for_win	They're on target for the top!
+20995	L	on_for_win	Could this be the new benchmark?
+20996	L	on_for_win	It's on! It's on!
+20997	L	on_for_win	They're on for a big time!
+20998	L	on_for_win	Top spot is within reach!
+20999	L	on_for_win	They're ahead of the best!
+21000	L	on_for_win	Keep it going, and it's first place!
+21001	L	on_for_win	The fastest time is there for the taking!
+21002	L	on_for_win	They're on for something special!
+21003	L	on_for_win	New leader, maybe!
+21004	L	on_for_win	Everything's pointing to first!
+21005	L	on_for_win	Can they hold it to the end?
+21006	L	on_for_win	The top time is in danger!
+21007	L	on_for_win	The leader should be worried!
+21008	L	on_for_win	A big run is on!
+21009	L	on_for_win	This could change the board!
+21010	L	split_fastest_small	Up on the leader, only just!
+21011	L	split_fastest_small	Quicker at the split, by a whisker!
+21012	L	split_fastest_small	A little faster than the best!
+21013	L	split_fastest_small	Just under the best time at the split!
+21014	L	split_fastest_small	That's a small lead at the split!
+21015	L	split_fastest_small	They're up, but only a little!
+21016	L	split_fastest_small	Fastest at the split, just about!
+21017	L	split_fastest_small	Ahead by a fraction!
+21018	L	split_fastest_small	A tiny gain on the leader!
+21019	L	split_fastest_small	That's ahead, by a hair!
+21020	L	split_fastest_small	They've nicked it at the split!
+21021	L	split_fastest_small	Fractionally ahead!
+21022	L	split_fastest_small	A slender lead at the split!
+21023	L	split_fastest_small	That's a tenth or two up!
+21024	L	split_fastest_small	The quickest, but only just!
+21025	L	split_fastest_small	That's a narrow lead!
+21026	L	split_fastest_small	Up on the best, by the smallest margin!
+21027	L	split_fastest_small	Ahead! By a little!
+21028	L	split_fastest_small	That's a whisker ahead!
+21029	L	split_fastest_small	Faster, by the skin of their teeth!
+21030	L	split_fastest_small	Just enough to be quickest at the split!
+21031	L	split_fastest_small	In front at the split, just!
+21032	L	split_fastest_small	A small margin, but they're ahead!
+21033	L	split_fastest_small	That's quickest, just about!
+21034	L	split_fastest_small	Nudging ahead at the split!
+21035	L	split_fastest_small	The tiniest of leads!
+21036	L	split_fastest_small	Fastest, by a blink!
+21037	L	split_close	Right on the leader's time!
+21038	L	split_close	Almost identical at the split!
+21039	L	split_close	Neck and neck at the split!
+21040	L	split_close	So close!
+21041	L	split_close	Tenths in it at the split!
+21042	L	split_close	Nothing in it!
+21043	L	split_close	A hair behind!
+21044	L	split_close	Right there with the leader!
+21045	L	split_close	That's very close!
+21046	L	split_close	Fractions of a second!
+21047	L	split_close	Barely anything between them!
+21048	L	split_close	Almost level at the split!
+21049	L	split_close	So tight at the split!
+21050	L	split_close	That's a close one!
+21051	L	split_close	Just shy of the best!
+21052	L	split_close	Very, very close!
+21053	L	split_close	Matching the leader, near enough!
+21054	L	split_close	A whisker behind!
+21055	L	split_close	That's right on the money!
+21056	L	split_close	So close to the top time!
+21057	L	split_close	Not much in it at all!
+21058	L	split_close	Practically level!
+21059	L	split_close	Right up there at the split!
+21060	L	split_close	Tight as anything!
+21061	L	split_close	That's a nail-biter!
+21062	L	split_close	Just behind, it's all to play for!
+21063	L	split_down_small	Just a couple of seconds back.
+21064	L	split_down_small	A small deficit there.
+21065	L	split_down_small	Not far off the pace.
+21066	L	split_down_small	A bit behind the leader.
+21067	L	split_down_small	Slightly down at the split.
+21068	L	split_down_small	Close-ish at the split.
+21069	L	split_down_small	A few seconds down.
+21070	L	split_down_small	A small gap to the leader there.
+21071	L	split_down_small	Within striking distance at the split.
+21072	L	split_down_small	A little bit slower at the split.
+21073	L	split_down_small	Not bad, a little down.
+21074	L	split_down_small	That's a manageable gap.
+21075	L	split_down_small	A couple of seconds away.
+21076	L	split_down_small	They're not far off.
+21077	L	split_down_small	Behind, but not by much.
+21078	L	split_down_small	Still in the hunt at the split.
+21079	L	split_down_small	That's a respectable split.
+21080	L	split_down_small	A little time to make up.
+21081	L	split_down_small	They'll want a bit more pace.
+21082	L	split_down_small	It's still close at the split.
+21083	L	split_down_small	Just off the leading pace.
+21084	L	split_down_med	That's a bit of a gap at the split.
+21085	L	split_down_med	Some time to find there.
+21086	L	split_down_med	That's a fair deficit.
+21087	L	split_down_med	Down on the leader by a few seconds.
+21088	L	split_down_med	A noticeable gap at the split.
+21089	L	split_down_med	They'll need a big second half.
+21090	L	split_down_med	That's some way back.
+21091	L	split_down_med	Slower at the split.
+21092	L	split_down_med	Not the split they wanted.
+21093	L	split_down_med	A few seconds off the pace.
+21094	L	split_down_med	That's a gap to close.
+21095	L	split_down_med	Behind at the split, by a margin.
+21096	L	split_down_med	Time to dig deep.
+21097	L	split_down_med	That's a sizeable gap now.
+21098	L	split_down_med	Some ground to make up.
+21099	L	split_down_med	A good few seconds down.
+21100	L	split_down_med	The split shows a deficit.
+21101	L	split_down_med	A tough split for them.
+21102	L	split_down_med	They're losing touch at the split.
+21103	L	split_down_med	That's a slower split.
+21104	L	split_down_med	Some way off the best.
+21105	L	split_down_med	Off the top time at the split.
+21106	L	split_down_big	That's a lot of time down.
+21107	L	split_down_big	That's a significant deficit.
+21108	L	split_down_big	A long way back at the split.
+21109	L	split_down_big	That's a tough split to see.
+21110	L	split_down_big	A big chunk of time lost.
+21111	L	split_down_big	Well behind at the split.
+21112	L	split_down_big	They're a long way down.
+21113	L	split_down_big	That's a hard split.
+21114	L	split_down_big	Lots of time to find.
+21115	L	split_down_big	That's a big margin.
+21116	L	split_down_big	Well adrift at the split.
+21117	L	split_down_big	That's going to be hard to recover.
+21118	L	split_down_big	Far from the leader's pace.
+21119	L	split_down_big	A heavy deficit at the split.
+21120	L	split_down_big	Plenty of time gone already.
+21121	L	split_down_big	That's a big hole to climb out of.
+21122	L	split_down_big	A long way from the top.
+21123	C	colour_good	That's a really strong split!
+21124	C	colour_good	Brilliant pace there!
+21125	C	colour_good	That's very impressive!
+21126	C	colour_good	What a run so far!
+21127	C	colour_good	Great split!
+21128	C	colour_good	That's quality driving!
+21129	C	colour_good	Very quick indeed!
+21130	C	colour_good	That's a fantastic split!
+21131	C	colour_good	They're right on it!
+21132	C	colour_good	Lovely! That's quick!
+21133	C	colour_good	Very, very fast!
+21134	C	colour_good	That's top drawer!
+21135	C	colour_good	That's a great sign!
+21136	C	colour_good	Superb pace!
+21137	C	colour_good	They mean business!
+21138	C	colour_good	That's the kind of split you want!
+21139	C	colour_good	Beautifully driven!
+21140	C	colour_good	That's sharp!
+21141	C	colour_good	Exceptional pace!
+21142	C	colour_good	That's on the money!
+21143	C	colour_good	They're really hooked up!
+21144	C	colour_good	That's world class!
+21145	C	colour_good	Love that split!
+21146	C	colour_good	They're in the zone!
+21147	C	colour_good	That's a statement split!
+21148	C	colour_good	Impressive stuff!
+21149	C	colour_good	Very well done!
+21150	C	colour_good	They've nailed that part!
+21151	C	colour_good	Wonderful split!
+21152	C	colour_bad	That's not the split they wanted.
+21153	C	colour_bad	A little disappointing there.
+21154	C	colour_bad	Not quite the pace.
+21155	C	colour_bad	That's a tough one.
+21156	C	colour_bad	It's not flowing for them.
+21157	C	colour_bad	That'll hurt a bit.
+21158	C	colour_bad	A slower split, unfortunately.
+21159	C	colour_bad	They'll want to forget that section.
+21160	C	colour_bad	It's been a hard first half.
+21161	C	colour_bad	Not their best, so far.
+21162	C	colour_bad	They'll be looking for more.
+21163	C	colour_bad	Some time to find, for sure.
+21164	C	colour_bad	A bit off the pace there.
+21165	C	colour_bad	That section didn't suit them.
+21166	C	colour_bad	That's going to be difficult to recover.
+21167	C	colour_bad	A struggle so far.
+21168	C	colour_bad	Not the split of their dreams.
+21169	C	colour_bad	They'll learn from that.
+21170	C	colour_bad	The pace isn't quite there today.
+21171	C	colour_bad	That's costly.
+21172	C	colour_bad	Hmm. Not ideal.
+21173	C	colour_bad	They'll be a little deflated.
+21174	C	colour_bad	Not quite the rhythm they wanted.
+21175	L	finish_fastest	New fastest time!
+21176	L	finish_fastest	They've gone top!
+21177	L	finish_fastest	Fastest of all!
+21178	L	finish_fastest	Top of the board!
+21179	L	finish_fastest	The new leader!
+21180	L	finish_fastest	They've done it! Number one!
+21181	L	finish_fastest	That's the best time!
+21182	L	finish_fastest	Quickest of the day!
+21183	L	finish_fastest	A new time to beat!
+21184	L	finish_fastest	Straight to the top!
+21185	L	finish_fastest	Up to first place!
+21186	L	finish_fastest	Top time! Brilliant!
+21187	L	finish_fastest	The new fastest time on the board!
+21188	L	finish_fastest	That's a winning run!
+21189	L	finish_fastest	First place! What a drive!
+21190	L	finish_fastest	They've smashed it!
+21191	L	finish_fastest	Top spot! Incredible!
+21192	L	finish_fastest	The fastest yet!
+21193	L	finish_fastest	Number one! Unbelievable!
+21194	L	finish_fastest	New leader on the board!
+21195	L	finish_fastest	That's the quickest!
+21196	L	finish_fastest	Fastest! Fantastic!
+21197	L	finish_fastest	They've taken the top spot!
+21198	L	finish_fastest	The leader is dethroned!
+21199	L	finish_fastest	That's the best run of the day!
+21200	L	finish_fastest	First! First! First!
+21201	L	finish_fastest	They're the new number one!
+21202	L	finish_fastest	What a time! Fastest!
+21203	L	finish_fastest	They've gone fastest of all!
+21204	L	finish_fastest	Leaders now!
+21205	L	finish_fastest	That's the time to beat!
+21206	L	finish_close	That close to first!
+21207	L	finish_close	Tenths away from the top!
+21208	L	finish_close	Almost there! So close!
+21209	L	finish_close	Just missed out on first!
+21210	L	finish_close	That's painfully close!
+21211	L	finish_close	A whisker from the top!
+21212	L	finish_close	Oh, so near!
+21213	L	finish_close	Within a blink of the leader!
+21214	L	finish_close	That's so tight at the top!
+21215	L	finish_close	Just behind the best!
+21216	L	finish_close	Fractions away!
+21217	L	finish_close	They nearly had it!
+21218	L	finish_close	So close to the fastest!
+21219	L	finish_close	Oh, that hurts! So close!
+21220	L	finish_close	Not quite, but very close!
+21221	L	finish_close	Missed it by a hair!
+21222	L	finish_close	That's a near miss!
+21223	L	finish_podium	A podium run!
+21224	L	finish_podium	Top three! Great drive!
+21225	L	finish_podium	On the podium!
+21226	L	finish_podium	That's a top three finish!
+21227	L	finish_podium	Podium! Well done!
+21228	L	finish_podium	A strong top three time!
+21229	L	finish_podium	They've made the podium!
+21230	L	finish_podium	That's into the top three!
+21231	L	finish_podium	Top three, brilliant!
+21232	L	finish_podium	A podium place!
+21233	L	finish_podium	That's a podium!
+21234	L	finish_podium	Up into the top three!
+21235	L	finish_podium	A brilliant top three run!
+21236	L	finish_podium	They'll be pleased with a podium!
+21237	L	finish_podium	That'll get them on the rostrum!
+21238	L	finish_podium	Top three, excellent!
+21239	L	finish_top10	That's a top ten time.
+21240	L	finish_top10	A solid top ten run.
+21241	L	finish_top10	That's a good, strong time.
+21242	L	finish_top10	They've made the top ten.
+21243	L	finish_top10	A top ten finish.
+21244	L	finish_top10	Good run, top ten.
+21245	L	finish_top10	That's a respectable top ten.
+21246	L	finish_top10	Up into the top ten.
+21247	L	finish_top10	A tidy top ten time.
+21248	L	finish_top10	Top ten, nicely done.
+21249	L	finish_top10	That's in the top ten.
+21250	L	finish_top10	A good top ten result.
+21251	L	finish_top10	They'll be happy with top ten.
+21252	L	finish_top10	A decent top ten run.
+21253	L	finish_top10	Top ten for them.
+21254	L	finish_top10	That's a top ten place.
+21255	L	finish_top10	A strong run into the top ten.
+21256	L	finish_top10	Top ten, well driven.
+21257	L	finish_mid	A midfield time.
+21258	L	finish_mid	That's in the middle of the board.
+21259	L	finish_mid	A solid run, middle of the order.
+21260	L	finish_mid	Somewhere in the pack.
+21261	L	finish_mid	A middle of the road time.
+21262	L	finish_mid	Not bad, mid-table.
+21263	L	finish_mid	That's in the middle.
+21264	L	finish_mid	A reasonable time.
+21265	L	finish_mid	A mid-board result.
+21266	L	finish_mid	In the middle of the pack.
+21267	L	finish_mid	A steady run, mid-table.
+21268	L	finish_mid	Middle of the order.
+21269	L	finish_mid	That's a fair time.
+21270	L	finish_mid	Comfortably mid-table.
+21271	L	finish_mid	A tidy run, middle of the field.
+21272	L	finish_mid	A middle sort of time.
+21273	L	finish_mid	Mid-table finish.
+21274	L	finish_mid	Right in the middle.
+21275	L	finish_mid	An honest run.
+21276	L	finish_slow	Not the quickest, but they've finished.
+21277	L	finish_slow	A slower time, but home safely.
+21278	L	finish_slow	That's a time on the board, at least.
+21279	L	finish_slow	Not their best, but a finish.
+21280	L	finish_slow	A tough run, but they're through.
+21281	L	finish_slow	Not the pace they wanted.
+21282	L	finish_slow	Home in one piece.
+21283	L	finish_slow	That's a time to build on.
+21284	L	finish_slow	They'll want another go at that.
+21285	L	finish_slow	Down the order, but they made it.
+21286	L	finish_slow	Not a fast one, but complete.
+21287	L	finish_slow	A difficult run, but finished.
+21288	L	finish_slow	That's in the books.
+21289	L	finish_slow	It wasn't their day, but they finished.
+21290	L	finish_slow	At least they're home.
+21291	L	finish_slow	Further down, but a finish.
+21292	L	finish_slow	Not the result they'd hoped for.
+21293	L	finish_slow	Lessons learned on that one.
+21294	C	colour_finish	A good run, all in all.
+21295	C	colour_finish	They'll be happy with most of that.
+21296	C	colour_finish	A clean finish. That's important.
+21297	C	colour_finish	That was a solid effort.
+21298	C	colour_finish	Nice and steady to the finish.
+21299	C	colour_finish	They can be proud of that.
+21300	C	colour_finish	A tidy run from start to finish.
+21301	C	colour_finish	That should give them confidence.
+21302	C	colour_finish	Well driven, overall.
+21303	C	colour_finish	They'll know where they can improve.
+21304	C	colour_finish	A good learning run.
+21305	C	colour_finish	That's a respectable result.
+21306	C	colour_finish	They kept it together. Well done.
+21307	C	colour_finish	That was well managed.
+21308	C	colour_finish	A sensible run.
+21309	C	colour_finish	They made the most of it.
+21310	C	colour_finish	Pleasing to see them finish cleanly.
+21311	C	colour_finish	That's a run to build on.
+21312	C	colour_finish	Not perfect, but very good.
+21313	C	colour_finish	They'll be pleased with that.
+21314	C	colour_finish	That was a mature drive.
+21315	C	colour_finish	Consistent all the way through.
+21316	C	colour_finish	I liked that run.
+21317	C	colour_finish	They gave it everything.
+21318	C	colour_finish	That was a lovely drive to watch.
+21319	C	colour_finish	A strong performance.
+21320	C	colour_finish	They should be happy.
+21321	C	colour_finish	Plenty of positives there.
+21322	C	colour_finish	That was a hard-earned time.
+21323	C	colour_finish	A run they'll remember.
+21324	C	colour_fastest	What a drive! The best of the day!
+21325	C	colour_fastest	That's a brilliant run!
+21326	C	colour_fastest	Simply outstanding!
+21327	C	colour_fastest	They've been perfect!
+21328	C	colour_fastest	That's how you win a stage!
+21329	C	colour_fastest	Absolutely superb!
+21330	C	colour_fastest	That's the drive of the day!
+21331	C	colour_fastest	Wow! What a performance!
+21332	C	colour_fastest	Flawless!
+21333	C	colour_fastest	That was magical!
+21334	C	colour_fastest	Incredible driving!
+21335	C	colour_fastest	That's a masterclass!
+21336	C	colour_fastest	Beautiful, beautiful run!
+21337	C	colour_fastest	They've done something special!
+21338	C	colour_fastest	What a time!
+21339	C	colour_fastest	Sublime driving!
+21340	C	colour_fastest	Unbeatable, maybe!
+21341	C	colour_fastest	They nailed it!
+21342	C	colour_fastest	A perfect run!
+21343	C	colour_stop	I hope it's nothing serious.
+21344	C	colour_stop	That's a worry.
+21345	C	colour_stop	It could be a mechanical problem.
+21346	C	colour_stop	Fingers crossed they can get going.
+21347	C	colour_stop	It might be a puncture.
+21348	C	colour_stop	Maybe they've had a spin.
+21349	C	colour_stop	That's bad luck.
+21350	C	colour_stop	They'll be trying everything in there.
+21351	C	colour_stop	Let's hope it's something small.
+21352	C	colour_stop	Oh, that's frustrating for them.
+21353	C	colour_stop	You never want to see that.
+21354	C	colour_stop	It could be the engine.
+21355	C	colour_stop	They'll be working fast in there.
+21356	C	colour_stop	Let's hope it's a quick fix.
+21357	C	colour_stop	Rally can be cruel.
+21358	C	colour_stop	Sometimes the car just says no.
+21359	C	colour_stop	That's heartbreaking.
+21360	C	colour_stop	Every second hurts now.
+21361	C	colour_stop	I hope they're okay in there.
+21362	C	colour_impact	That will have damaged something.
+21363	C	colour_impact	I hope the car's okay after that.
+21364	C	colour_impact	That's going to leave a mark.
+21365	C	colour_impact	Ouch. That's a heavy hit.
+21366	C	colour_impact	They'll be checking the car for damage.
+21367	C	colour_impact	That might affect the steering.
+21368	C	colour_impact	I don't like the look of that.
+21369	C	colour_impact	They were lucky that wasn't worse.
+21370	C	colour_impact	That'll knock their confidence.
+21371	C	colour_impact	The car took a beating there.
+21372	C	colour_impact	Hopefully just cosmetic.
+21373	C	colour_impact	That's going to cost them.
+21374	C	colour_impact	They'll feel that one.
+21375	C	colour_impact	A hard knock, that.
+21376	C	colour_impact	Let's see if they can carry on.
+21377	C	colour_jump	Nice and level in the air.
+21378	C	colour_jump	That's a great jump.
+21379	C	colour_jump	Lovely landing.
+21380	C	colour_jump	They looked very comfortable there.
+21381	C	colour_jump	Perfect technique on that jump.
+21382	C	colour_jump	That's how you take a crest.
+21383	C	colour_jump	The car landed beautifully.
+21384	C	colour_jump	They kept it straight. Lovely.
+21385	C	colour_jump	A big jump, but well controlled.
+21386	C	colour_jump	That's a confident jump.
+21387	C	colour_jump	They know that jump well.
+21388	C	colour_jump	The suspension took that nicely.
+21389	C	colour_jump	A really clean jump.
+21390	C	colour_jump	That's spectacular, but tidy.
+21391	C	colour_jump	Textbook jump.
+21392	C	colour_reset	That's a shame. Time lost.
+21393	C	colour_reset	They'll have to regroup now.
+21394	C	colour_reset	A reset hurts, but they're back.
+21395	C	colour_reset	That will cost a few seconds.
+21396	C	colour_reset	It happens to the best.
+21397	C	colour_reset	They'll want to forget that bit.
+21398	C	colour_reset	Back on track, at least.
+21399	C	colour_reset	A setback, but not the end.
+21400	C	colour_reset	They can still salvage a good time.
+21401	C	colour_reset	That'll sting a little.
+21402	C	colour_reset	Let's see how they respond.
+21403	C	colour_reset	The important thing is they're going again.
+21404	C	colour_reset	Frustrating, but they're moving.
+21405	C	colour_reset	That's going to show on the clock.
+21406	C	colour_reset	Shake it off and go again.
+21407	C	colour_moment	That was a little scary.
+21408	C	colour_moment	They were lucky there.
+21409	C	colour_moment	That got the heart rate up.
+21410	C	colour_moment	That's the edge of the limit.
+21411	C	colour_moment	A bit too much there.
+21412	C	colour_moment	They'll be more careful now.
+21413	C	colour_moment	Close call.
+21414	C	colour_moment	That was a wake-up moment.
+21415	C	colour_moment	That'll focus the mind.
+21416	C	colour_moment	Bit of a fright there.
+21417	C	colour_moment	They'll be holding their breath in there.
+21418	C	colour_moment	That was messy, but they saved it.
+21419	C	colour_moment	Great reflexes.
+21420	C	colour_moment	They caught that nicely.
+21421	C	colour_moment	That could have been very different.
+21422	C	colour_launch	A good start.
+21423	C	colour_launch	That's a strong launch.
+21424	C	colour_launch	Nice getaway.
+21425	C	colour_launch	Very clean off the line.
+21426	C	colour_launch	They got away well.
+21427	C	colour_launch	Good traction there.
+21428	C	colour_launch	That's a confident start.
+21429	C	colour_launch	They'll be happy with that start.
+21430	C	colour_launch	Lovely start.
+21431	C	colour_launch	A smooth launch.
+21432	C	colour_launch	Off the line nicely.
+21433	C	colour_launch	That's a sharp start.
+21434	C	colour_launch	No wasted time at the start.
+21435	C	colour_launch	That was crisp.
+21436	C	colour_launch	A good beginning.
+21437	C	colour_intro	Hello, everyone. Lovely to be with you again.
+21438	C	colour_intro	Hi, everybody. It's going to be a good one.
+21439	C	colour_intro	Hello, all. Great to be here.
+21440	C	colour_intro	Good to see you all. Let's enjoy it.
+21441	C	colour_intro	Hi, David. Hello, everyone.
+21442	C	colour_intro	Hello! Let's see some good driving today.
+21443	C	colour_intro	Lovely to be back.
+21444	C	colour_intro	Hi, everyone. Plenty to talk about today.
+21445	C	colour_intro	Hello, all. I've got my notes and my tea.
+21446	C	colour_intro	Hello! I'm very excited about this one.
+21447	L	laugh_lead	Ha! Ha ha ha!
+21448	L	laugh_lead	Ha! Oh, that's good!
+21449	L	laugh_lead	Ha ha! Oh dear!
+21450	L	laugh_lead	Hahahaha!
+21451	L	laugh_lead	Ha! Brilliant!
+21452	L	laugh_lead	Hehe, ha!
+21453	L	laugh_lead	Ha ha, oh no!
+21454	L	laugh_lead	Ha! Oh, you're terrible!
+21455	L	laugh_lead	Ha ha ha, okay!
+21456	L	laugh_lead	Hahaha, stop it!
+21457	L	laugh_lead	Ha! I didn't expect that!
+21458	L	laugh_lead	Ha ha, that's lovely.
+21459	L	laugh_lead	Hahaha, oh my!
+21460	L	laugh_lead	Ha! Okay, okay!
+21461	C	laugh_colour	Hahaha, David!
+21462	C	laugh_colour	Ha! Oh, David.
+21463	C	laugh_colour	Ha ha, oh dear.
+21464	C	laugh_colour	Hahaha, stop!
+21465	C	laugh_colour	Ha! That's terrible!
+21466	C	laugh_colour	Hehe, ha ha!
+21467	C	laugh_colour	Ha ha ha, honestly!
+21468	C	laugh_colour	Ha! I can't.
+21469	C	laugh_colour	Hahaha, you're impossible!
+21470	C	laugh_colour	Ha ha, okay, that's good.
+21471	C	laugh_colour	Ha! Oh no.
+21472	C	laugh_colour	Ha! You're ridiculous!
+21473	C	laugh_colour	Ha ha, I love it.
+21474	J	rep_feel_0	They jumped out of the car and high-fived me! Flat out, they said, and they loved it!
+21475	J	rep_feel_0	Big smile, big energy! Flat out all the way, and they'd do it again right now!
+21476	J	rep_feel_0	They're glowing down here! Flat out, loved it, their words exactly!
+21477	J	rep_feel_0	Pure joy! They said they never lifted, and it was the best fun they've had all week!
+21478	J	rep_feel_0	They told me it was flat out, and then they hugged a marshal! Very happy driver!
+21479	J	rep_feel_0	Flat out and loving it! They said the car was singing the whole way!
+21480	J	rep_feel_1	Very calm down here! Steady and clean, they said, and they're proud of it!
+21481	J	rep_feel_1	No drama at all! Steady and clean, nice and tidy, and they're happy!
+21482	J	rep_feel_1	They gave me a little nod. Steady and clean, job done, they said!
+21483	J	rep_feel_1	A professional answer! Steady, clean, and exactly the run they planned!
+21484	J	rep_feel_1	Cool as you like! They called it steady and clean, no fuss!
+21485	J	rep_feel_1	They were very relaxed! A steady, clean run, and they'll take it!
+21486	J	rep_feel_2	A bit frustrated! Messy, they said, too many little mistakes!
+21487	J	rep_feel_2	They told me it was a messy one. Lots of small errors adding up!
+21488	J	rep_feel_2	Honest as ever! Too many mistakes, they said, but they know where!
+21489	J	rep_feel_2	They were rubbing their head! Messy run, too many mistakes, but lessons learned!
+21490	J	rep_feel_2	Not their tidiest! They said they made too many mistakes, but they're smiling!
+21491	J	rep_feel_2	A messy run, they told me! They want to go back and fix every corner!
+21492	J	rep_feel_3	A disaster, they said! And then they laughed so hard they had to sit down!
+21493	J	rep_feel_3	They called it a total disaster! The crowd still gave them a standing ovation!
+21494	J	rep_feel_3	Disaster! Their exact word! But they're taking it really well!
+21495	J	rep_feel_3	They threw their hands in the air! A disaster, but they'll be back tomorrow!
+21496	J	rep_feel_3	Oh, it was a disaster, they said! Then they asked me where the burger van was!
+21497	J	rep_feel_3	A complete disaster, they told me! And they still want a photo with the car!
+21498	J	rep_hardest_0	The fast sections! They said your eyes can barely keep up!
+21499	J	rep_hardest_0	For them it was the fast stuff! Holding your nerve at that speed, they said!
+21500	J	rep_hardest_0	The quick bits! They told me it feels like flying, and flying is scary!
+21501	J	rep_hardest_0	Fast sections! They said that's where you find out how brave you are!
+21502	J	rep_hardest_0	It was the high-speed stuff for them! Trust the notes and don't blink, they said!
+21503	J	rep_hardest_0	The fast parts! They told me their heart is still racing!
+21504	J	rep_hardest_1	The hairpins! They said they're slower than they look and trickier than they look!
+21505	J	rep_hardest_1	Hairpins, hairpins, hairpins! That's what they told me!
+21506	J	rep_hardest_1	For them it was the tight stuff! They said one hairpin nearly had them!
+21507	J	rep_hardest_1	The hairpins! They said they got the handbrake timing wrong on one!
+21508	J	rep_hardest_1	They told me the hairpins were the real puzzle today!
+21509	J	rep_hardest_1	Tight hairpins! They said they'll be dreaming about them tonight!
+21510	J	rep_hardest_2	The grip! They said it changed every few hundred meters!
+21511	J	rep_hardest_2	Changing grip! They told me one corner was glue, the next was soap!
+21512	J	rep_hardest_2	It was the grip for them! Never knowing what you'll get!
+21513	J	rep_hardest_2	They said the grip kept moving around! Very hard to judge!
+21514	J	rep_hardest_2	The surface changing! They told me they had to keep adapting the whole way!
+21515	J	rep_hardest_2	Grip changing! They said it was like driving on four different roads!
+21516	J	rep_hardest_3	Staying focused! They said it's a long stage for the brain!
+21517	J	rep_hardest_3	Concentration! They told me the hardest part was not letting the mind wander!
+21518	J	rep_hardest_3	They said staying focused, and I believe them! They look exhausted!
+21519	J	rep_hardest_3	For them it was the focus! One second of daydreaming and it's gone!
+21520	J	rep_hardest_3	Staying focused the whole way! They said it's harder than the driving!
+21521	J	rep_hardest_3	Focus! They told me their brain feels like it ran a marathon!
+21522	J	rep_car_0	The car was a dream! They said it did everything they asked!
+21523	J	rep_car_0	Perfect car today! They gave it a little pat on the roof!
+21524	J	rep_car_0	They loved the car! Perfect, they said, an absolute dream to drive!
+21525	J	rep_car_0	The car was spot on! They said they could drive it all day!
+21526	J	rep_car_0	A dream car today! They told me it felt like it was reading their mind!
+21527	J	rep_car_0	Perfect! They said the car and them were one today!
+21528	J	rep_car_1	Good car, but a bit nervous, they said! Twitchy in places!
+21529	J	rep_car_1	They said the car was good, but jumpy over the bumps!
+21530	J	rep_car_1	A bit nervous, they told me! Good, but it kept them on their toes!
+21531	J	rep_car_1	Good overall! A little nervous on the fast stuff, they said!
+21532	J	rep_car_1	They said the car was a bit restless today, but good!
+21533	J	rep_car_1	Good, but nervous! They said they never fully relaxed in it!
+21534	J	rep_car_2	Hard to drive! They said the car just didn't want to turn!
+21535	J	rep_car_2	Hard work! They said every corner was a fight!
+21536	J	rep_car_2	A tricky car today! They said they had to drive around its problems!
+21537	J	rep_car_2	They said the car was hard to drive, and their arms are tired!
+21538	J	rep_car_2	Not easy! They said the car had a mind of its own!
+21539	J	rep_car_3	They said the car fought them all the way! Like wrestling a bear!
+21540	J	rep_car_3	A fight from start to finish! Their words!
+21541	J	rep_car_3	The car fought them, they told me! Every single corner!
+21542	J	rep_car_3	They said it was a battle with the car the whole way!
+21543	J	rep_car_3	Fought them all the way! They looked like they'd been in a boxing match!
+21544	J	rep_car_3	They told me the car argued with them on every corner!
+21545	J	rep_pace_0	On the limit! They said they couldn't have gone any faster!
+21546	J	rep_pace_0	Right on the edge! They said it was as fast as they dared!
+21547	J	rep_pace_0	They told me they were on the limit the whole way! No margin at all!
+21548	J	rep_pace_0	On the limit! They said one more tenth and they'd have been in the trees!
+21549	J	rep_pace_0	Right at the edge, they said! Very brave!
+21550	J	rep_pace_0	They said they were on the limit, and it felt amazing!
+21551	J	rep_pace_1	A bit careful! They said they wanted a clean run first!
+21552	J	rep_pace_1	They told me they held back a little! Safety first today!
+21553	J	rep_pace_1	A careful pace! They said they'll push more next time!
+21554	J	rep_pace_1	A little cautious, they said! But a solid time to build on!
+21555	J	rep_pace_1	They kept it careful! They said the road looked too tricky to attack!
+21556	J	rep_pace_1	A bit careful, they admitted! They're saving the big push for later!
+21557	J	rep_pace_2	Too slow, they said! And they know exactly why!
+21558	J	rep_pace_2	They told me they were too slow, and they're not happy about it!
+21559	J	rep_pace_2	Too slow, they know! They said the pace just wasn't there!
+21560	J	rep_pace_2	Honest answer! Too slow, they said, but they'll be back!
+21561	J	rep_pace_2	They said they were slow today! They're already planning the next run!
+21562	J	rep_pace_2	Too slow! They said they spent too long thinking and not enough driving!
+21563	J	rep_pace_3	Over the limit! They said they pushed too hard in places!
+21564	J	rep_pace_3	They admitted they went over the limit! A few hairy moments!
+21565	J	rep_pace_3	Over the edge, they said! Too much, too soon!
+21566	J	rep_pace_3	They told me they were over the limit and they paid for it!
+21567	J	rep_pace_3	Over the limit! They said they were driving faster than their brain!
+21568	J	rep_pace_3	A bit too much, they said! Over the limit in a few corners!
+21569	J	rep_moment_0	No moments at all! They said everything was under control!
+21570	J	rep_moment_0	All under control, they told me! Very smooth run!
+21571	J	rep_moment_0	No scares! They said it was a calm run from start to finish!
+21572	J	rep_moment_0	They said there were no big moments! Clean as a whistle!
+21573	J	rep_moment_0	Under control the whole way, they said!
+21574	J	rep_moment_0	No moments! They said it was the calmest run of their week!
+21575	J	rep_moment_1	One small scare, they said! A little slide that woke them up!
+21576	J	rep_moment_1	Just the one moment! They told me their heart skipped a beat!
+21577	J	rep_moment_1	One little scare! They said it was close, but they caught it!
+21578	J	rep_moment_1	A small one, they told me! Over a crest, a bit too fast!
+21579	J	rep_moment_1	They said there was one scare! Just one, but it was enough!
+21580	J	rep_moment_1	One small moment! They said they'll remember that corner!
+21581	J	rep_moment_2	A huge moment! They said they were sure it was over!
+21582	J	rep_moment_2	They told me about a massive slide! They still don't know how they saved it!
+21583	J	rep_moment_2	A big one! They said they saw the trees very, very close!
+21584	J	rep_moment_2	A huge moment, they said! Their co-driver would have screamed!
+21585	J	rep_moment_2	They told me they had a huge scare! Two wheels on the grass!
+21586	J	rep_moment_2	Massive moment! They said it was the biggest of their year!
+21587	J	rep_moment_3	They went off! But they got back on and finished!
+21588	J	rep_moment_3	They said they went off the road! A bit of gardening, they called it!
+21589	J	rep_moment_3	Off the road, they told me! The car has some new leaves on it!
+21590	J	rep_moment_3	They went off! But they laughed about it and kept going!
+21591	J	rep_moment_3	An off, they said! They had a little tour of the field!
+21592	J	rep_moment_3	They went off the road! They said the hedge was very soft, luckily!
+21593	J	rep_notes_0	Completely! They said the notes were perfect today!
+21594	J	rep_notes_0	They trusted the notes all the way! Every word!
+21595	J	rep_notes_0	Completely, they told me! The notes never let them down!
+21596	J	rep_notes_0	Total trust! They said they drove blind on the notes in places!
+21597	J	rep_notes_0	They said they trusted the notes completely, and it paid off!
+21598	J	rep_notes_0	Every note, every corner! Complete trust, they said!
+21599	J	rep_notes_1	Mostly! They said one or two notes caught them out!
+21600	J	rep_notes_1	They trusted them mostly! A couple of surprises, they said!
+21601	J	rep_notes_1	Mostly, they told me! The notes were good, the road had other ideas!
+21602	J	rep_notes_1	Mostly trusted them! They said one corner was tighter than written!
+21603	J	rep_notes_1	They said mostly! There's one note they want to have a word with!
+21604	J	rep_notes_1	Mostly! They said they'll make a few changes for next time!
+21605	J	rep_notes_2	Not really! They said the notes and the road didn't agree!
+21606	J	rep_notes_2	They told me they didn't trust the notes much today!
+21607	J	rep_notes_2	Not really! They said they went on what they could see!
+21608	J	rep_notes_2	Not much trust today! They said the notes felt a bit off!
+21609	J	rep_notes_2	Not really, they told me! They want new notes!
+21610	J	rep_notes_2	They said they didn't trust them! Eyes up, and hope for the best!
+21611	J	rep_notes_3	They drove by memory! They said they know this road by heart!
+21612	J	rep_notes_3	By memory! They told me they've driven it so many times!
+21613	J	rep_notes_3	They said they ignored the notes and drove from memory!
+21614	J	rep_notes_3	Memory! They said the road is in their head now!
+21615	J	rep_notes_3	They told me they drove it by memory! Very brave!
+21616	J	rep_notes_3	By memory, they said! Every corner filed away!
+21617	J	rep_tyres_0	Still great! They said the tyres felt fresh to the end!
+21618	J	rep_tyres_0	The tyres were still perfect, they told me!
+21619	J	rep_tyres_0	Great tyres at the finish! They said they looked after them!
+21620	J	rep_tyres_0	They said the tyres were still in great shape!
+21621	J	rep_tyres_0	Still plenty of grip at the end, they told me!
+21622	J	rep_tyres_0	Great! They said they could have done another stage on them!
+21623	J	rep_tyres_1	Starting to go off, they said! The last part was slippery!
+21624	J	rep_tyres_1	They told me the tyres were fading near the end!
+21625	J	rep_tyres_1	Starting to go, they said! Less grip in the last few corners!
+21626	J	rep_tyres_1	The tyres were going off, they told me! They felt it at the finish!
+21627	J	rep_tyres_1	A bit worn at the end, they said! Getting greasy!
+21628	J	rep_tyres_1	Starting to go! They said they had to be gentle at the end!
+21629	J	rep_tyres_2	Completely gone, they said! No grip at all at the end!
+21630	J	rep_tyres_2	The tyres are finished! They said it was like driving on soap!
+21631	J	rep_tyres_2	They told me the tyres were completely destroyed!
+21632	J	rep_tyres_2	Gone! They said the last few corners were pure survival!
+21633	J	rep_tyres_2	Completely gone, they told me! They'll need a new set!
+21634	J	rep_tyres_2	They said there was nothing left in the tyres! Nothing!
+21635	J	rep_tyres_3	They didn't notice! They said they were too busy driving!
+21636	J	rep_tyres_3	They told me they never thought about the tyres once!
+21637	J	rep_tyres_3	Didn't notice! They said tyres are someone else's problem!
+21638	J	rep_tyres_3	They said they had no idea! Too much going on!
+21639	J	rep_tyres_3	They didn't notice the tyres, they told me! Very focused!
+21640	J	rep_tyres_3	No idea, they said! They'll check them later!
+21641	J	rep_again_0	Right now! They're already looking back at the start line!
+21642	J	rep_again_0	They want to go again immediately! Their exact words: "right now"!
+21643	J	rep_again_0	Right now, they said! They'd go back up the road this second!
+21644	J	rep_again_0	Again! Right now! They're very keen!
+21645	J	rep_again_0	They told me they'd go again right now if they could!
+21646	J	rep_again_0	They said right now, and they meant it!
+21647	J	rep_again_1	Maybe tomorrow, they said! After a good night's sleep!
+21648	J	rep_again_1	Tomorrow! They said they need a rest first!
+21649	J	rep_again_1	They said maybe tomorrow! Today was enough!
+21650	J	rep_again_1	Maybe tomorrow, they told me! With a fresh head!
+21651	J	rep_again_1	Tomorrow, they said! After some food and a nap!
+21652	J	rep_again_1	They'd go again, but tomorrow! They're exhausted!
+21653	J	rep_again_2	Never again, they said! And they looked very serious!
+21654	J	rep_again_2	Never! They told me this stage and them are done!
+21655	J	rep_again_2	Never again, they said, then laughed! I think they mean it, though!
+21656	J	rep_again_2	They said never again! They've had enough of this road!
+21657	J	rep_again_2	Never, they told me! They're going to drive somewhere else!
+21658	J	rep_again_2	Never again! Their words! The road wins this one!
+21659	J	rep_weather_0	Perfect for them! They said they love these conditions!
+21660	J	rep_weather_0	They told me the conditions were perfect!
+21661	J	rep_weather_0	They said it couldn't have been better!
+21662	J	rep_weather_0	Perfect conditions for them! Very happy!
+21663	J	rep_weather_0	They loved the conditions! Perfect, they told me!
+21664	J	rep_weather_1	Tricky but fun, they said! Exactly what rally should be!
+21665	J	rep_weather_1	They told me it was tricky, but they enjoyed every second!
+21666	J	rep_weather_1	Tricky, but fun! They're smiling!
+21667	J	rep_weather_1	They said the conditions were a challenge, but a fun one!
+21668	J	rep_weather_1	Tricky but fun, they told me! Never boring!
+21669	J	rep_weather_1	They loved the challenge! Tricky but fun!
+21670	J	rep_weather_2	Scary, they said! They didn't enjoy the conditions at all!
+21671	J	rep_weather_2	They told me the conditions were scary out there!
+21672	J	rep_weather_2	Scary! They said they couldn't see much at times!
+21673	J	rep_weather_2	They said it was scary! Very hard to judge the grip!
+21674	J	rep_weather_2	Scary conditions, they told me! They're glad it's over!
+21675	J	rep_weather_2	They said it was scary, and they look a bit pale!
+21676	J	rep_weather_3	Awful! They said they never want to drive in that again!
+21677	J	rep_weather_3	They said it was awful out there! Truly awful!
+21678	J	rep_weather_3	Awful conditions, they told me! A real struggle!
+21679	J	rep_weather_3	They called it awful and walked off to find a coffee!
+21680	J	rep_start_0	A perfect launch, they said! Right off the line!
+21681	J	rep_start_0	They told me the start was perfect!
+21682	J	rep_start_0	Perfect start! They said they nailed it!
+21683	J	rep_start_0	They said the launch was spot on!
+21684	J	rep_start_0	Perfect launch, they told me! Best of their week!
+21685	J	rep_start_0	They said the start was perfect, and they're proud of it!
+21686	J	rep_start_1	A bit of wheelspin at the start, they said!
+21687	J	rep_start_1	They told me there was too much wheelspin off the line!
+21688	J	rep_start_1	Wheelspin! They said they gave it a bit too much!
+21689	J	rep_start_1	A bit of wheelspin, they told me! Lost a tenth or two!
+21690	J	rep_start_1	They said they spun the wheels a bit at the start!
+21691	J	rep_start_1	Wheelspin at the start! They said it was a smoky one!
+21692	J	rep_start_2	Slow start! They said they were asleep at the line!
+21693	J	rep_start_2	They told me they missed the start! Totally asleep!
+21694	J	rep_start_2	Asleep at the start, they said! They're laughing about it!
+21695	J	rep_start_2	They said the start was slow! Daydreaming!
+21696	J	rep_start_2	A sleepy start, they told me! Not their finest moment!
+21697	J	rep_start_2	They said they were asleep! The clock started without them!
+21698	J	rep_finish_0	Very happy! They said it's one of their best!
+21699	J	rep_finish_0	They told me they're very happy with that time!
+21700	J	rep_finish_0	Very happy! Big smile down here!
+21701	J	rep_finish_0	They said they're delighted with the time!
+21702	J	rep_finish_0	Very happy, they told me! They can't stop smiling!
+21703	J	rep_finish_0	Delighted! They said they couldn't have asked for more!
+21704	J	rep_finish_1	They told me the time is okay! A solid one!
+21705	J	rep_finish_1	Okay, they said! They'll take it!
+21706	J	rep_finish_1	They said it's an okay time! Nothing special!
+21707	J	rep_finish_1	It's okay, they told me! A fair result!
+21708	J	rep_finish_1	Okay! They said it's a time they can live with!
+21709	J	rep_finish_2	There's more in it, they said! They know they can go quicker!
+21710	J	rep_finish_2	They told me there's more time to find!
+21711	J	rep_finish_2	More in it! They said they left some out there!
+21712	J	rep_finish_2	They said there's definitely more in it!
+21713	J	rep_finish_2	There's more time out there, they told me!
+21714	J	rep_finish_2	More in it! They're already planning where to find it!
+21715	J	rep_finish_3	Disappointed, they said! It wasn't the time they wanted!
+21716	J	rep_finish_3	They told me they're disappointed with that one!
+21717	J	rep_finish_3	Disappointed! They hoped for much more!
+21718	J	rep_finish_3	They said they're a bit disappointed!
+21719	J	rep_finish_3	Disappointed, they told me! But they'll be back!
+21720	J	rep_finish_3	They said they're disappointed, but they're not giving up!
+21721	J	rep_brakes_0	As late as possible! They said they were braking on the edge!
+21722	J	rep_brakes_0	Late, late, late! That's what they said!
+21723	J	rep_brakes_0	They said they left the brakes to the very last moment!
+21724	J	rep_brakes_0	As late as possible, they told me! Very brave!
+21725	J	rep_brakes_0	Super late braking! They said their co-driver would have fainted!
+21726	J	rep_brakes_1	Sensibly, they said! No heroics with the brakes today!
+21727	J	rep_brakes_1	They told me they braked sensibly!
+21728	J	rep_brakes_1	Sensible braking! They said they wanted a clean run!
+21729	J	rep_brakes_1	They said they braked at the sensible points!
+21730	J	rep_brakes_1	Sensibly, they told me! A tidy approach!
+21731	J	rep_brakes_1	They said they were sensible on the brakes! Very mature!
+21732	J	rep_brakes_2	Way too early, they said! They know they lost time!
+21733	J	rep_brakes_2	They told me they braked far too early!
+21734	J	rep_brakes_2	Too early! They said they were too cautious!
+21735	J	rep_brakes_2	They said they were braking way too soon!
+21736	J	rep_brakes_2	Way too early, they told me! Lots of time to find!
+21737	J	rep_brakes_2	They said they braked too early everywhere! They're laughing about it!
+21738	J	rep_mood_0	Buzzing! They said they're absolutely buzzing!
+21739	J	rep_mood_0	One word: buzzing! And they mean it!
+21740	J	rep_mood_0	They told me they're buzzing! Look at that smile!
+21741	J	rep_mood_0	Buzzing! They can't stand still!
+21742	J	rep_mood_0	They said buzzing, and they're bouncing up and down!
+21743	J	rep_mood_0	Buzzing! Pure energy down here!
+21744	J	rep_mood_1	Relieved, they said! Very relieved it's over!
+21745	J	rep_mood_1	One word: relieved! A big sigh of relief!
+21746	J	rep_mood_1	Relieved! They said they're just glad to be at the finish!
+21747	J	rep_mood_1	They said relieved, and they look it!
+21748	J	rep_mood_1	Relieved! They let out a huge breath!
+21749	J	rep_mood_2	Frustrated, they said! It wasn't their run!
+21750	J	rep_mood_2	One word: frustrated! They're shaking their head!
+21751	J	rep_mood_2	Frustrated! They said nothing went right!
+21752	J	rep_mood_2	They said frustrated, and kicked a tyre! Gently!
+21753	J	rep_mood_2	Frustrated! But they're already planning a comeback!
+21754	J	rep_mood_3	Exhausted, they said! They need a lie down!
+21755	J	rep_mood_3	One word: exhausted! And they look it!
+21756	J	rep_mood_3	They told me they're exhausted! That stage took everything!
+21757	J	rep_mood_3	Exhausted! They're sitting on the grass!
+21758	J	rep_mood_3	They said exhausted, and then they yawned!
+21759	J	rep_mood_3	Exhausted! They asked me for a chair!
+21760	J	rep_best_bit_0	The start, they said! Nothing beats that launch!
+21761	J	rep_best_bit_0	They told me their favorite part was the start!
+21762	J	rep_best_bit_0	The start! They love the feeling of the countdown!
+21763	J	rep_best_bit_0	They said the start is the best bit! All that energy!
+21764	J	rep_best_bit_0	The very beginning, they told me! Off the line!
+21765	J	rep_best_bit_0	The start! They said it's like a rocket launch!
+21766	J	rep_best_bit_1	The middle, they said! When the rhythm kicks in!
+21767	J	rep_best_bit_1	They told me the middle part was their favorite!
+21768	J	rep_best_bit_1	The middle of the stage! They said it's where they found their flow!
+21769	J	rep_best_bit_1	They said the middle bit! All the flowing corners!
+21770	J	rep_best_bit_1	The middle, they told me! That's where it all came together!
+21771	J	rep_best_bit_1	They loved the middle section! Fast and flowing!
+21772	J	rep_best_bit_2	The run to the finish! They said it's pure adrenaline!
+21773	J	rep_best_bit_2	They told me the last part was the best!
+21774	J	rep_best_bit_2	The run to the finish! They said they were flying!
+21775	J	rep_best_bit_2	They said the final run to the line! Heart pounding!
+21776	J	rep_best_bit_2	The run home, they told me! Best feeling in the world!
+21777	J	rep_best_bit_2	The last section! They said they gave it everything!
+21778	J	rep_best_bit_3	The finish line! They said crossing it is the best feeling!
+21779	J	rep_best_bit_3	They told me the finish line was their favorite part!
+21780	J	rep_best_bit_3	The finish line, they said! And they're laughing!
+21781	J	rep_best_bit_3	They said the finish! Because it means it's over!
+21782	J	rep_best_bit_3	The finish line! They said it's the sweetest moment!
+21783	J	rep_best_bit_3	They told me the best bit was stopping the clock!
+21784	J	rep_risk_0	Yes, and it paid off! They said they went for it in the fast part!
+21785	J	rep_risk_0	They took a big risk, they told me! And it worked!
+21786	J	rep_risk_0	They said they gambled, and it paid off!
+21787	J	rep_risk_0	A big risk! It worked, they said! They're thrilled!
+21788	J	rep_risk_0	They told me they took a chance and it paid off!
+21789	J	rep_risk_0	Yes! A risk that paid off, they said!
+21790	J	rep_risk_1	Yes, and it didn't work, they said! It cost them!
+21791	J	rep_risk_1	They took a risk, they told me! It didn't pay off!
+21792	J	rep_risk_1	A big risk, they said! And it went wrong!
+21793	J	rep_risk_1	They said they gambled and lost!
+21794	J	rep_risk_1	They told me they took a chance and it bit them!
+21795	J	rep_risk_1	Yes, and it didn't work! They're laughing about it now!
+21796	J	rep_risk_2	No, they played it safe, they said!
+21797	J	rep_risk_2	They told me they didn't take any big risks today!
+21798	J	rep_risk_2	Safe and steady! No risks, they said!
+21799	J	rep_risk_2	They said they played it safe the whole way!
+21800	J	rep_risk_2	No big risks, they told me! Very sensible!
+21801	J	rep_risk_2	They said safety first today!
+21802	J	rep_rival_0	The leader! They said they were chasing the top time!
+21803	J	rep_rival_0	They told me they were racing the leader!
+21804	J	rep_rival_0	They said they had the leader in their sights!
+21805	J	rep_rival_0	Racing the leader, they told me! Very ambitious!
+21806	J	rep_rival_0	The leader! They said they were thinking about that time the whole way!
+21807	J	rep_rival_1	A friend! They said they've got a little bet going!
+21808	J	rep_rival_1	They told me they were racing a friend today!
+21809	J	rep_rival_1	A friend, they said! They want bragging rights!
+21810	J	rep_rival_1	They said they were racing a mate! The loser buys dinner!
+21811	J	rep_rival_1	A friend, they told me! It's a friendly rivalry!
+21812	J	rep_rival_1	They said they're racing a friend, and it's close!
+21813	J	rep_rival_2	Their own best time! They said that's the only rival that matters!
+21814	J	rep_rival_2	They told me they were racing themselves today!
+21815	J	rep_rival_2	Their own best, they said! Beat yesterday's time!
+21816	J	rep_rival_2	They said they're racing their personal best!
+21817	J	rep_rival_2	Their own time, they told me! Always improving!
+21818	J	rep_rival_2	They said the only rival is their own best time!
+21819	J	rep_rival_3	The clock, nobody else! They said it's them against time!
+21820	J	rep_rival_3	They told me they were only racing the clock!
+21821	J	rep_rival_3	Just the clock, they said! No one else matters!
+21822	J	rep_rival_3	They said it's always the clock!
+21823	J	rep_rival_3	The clock, they told me! Tick, tock!
+21824	J	rep_rival_3	They said they race the clock and nobody else!
+21825	J	rep_setup_0	No changes! They said the setup was spot on!
+21826	J	rep_setup_0	Spot on, they said! They wouldn't touch a thing!
+21827	J	rep_setup_0	They said the car was set up perfectly!
+21828	J	rep_setup_0	No changes, they told me! It worked!
+21829	J	rep_setup_0	They said the setup was right on the money!
+21830	J	rep_setup_1	Softer, please! They said the car was too stiff!
+21831	J	rep_setup_1	They told me they want a softer setup!
+21832	J	rep_setup_1	Softer! They said the bumps were rattling their teeth!
+21833	J	rep_setup_1	They said a bit softer for next time!
+21834	J	rep_setup_1	Softer, they told me! More comfort, more grip!
+21835	J	rep_setup_1	They said softer, please, their back hurts!
+21836	J	rep_setup_2	Stiffer, please! They said the car was too soft!
+21837	J	rep_setup_2	They told me they want a stiffer setup!
+21838	J	rep_setup_2	Stiffer! They said the car was rolling too much!
+21839	J	rep_setup_2	They said a bit stiffer for next time!
+21840	J	rep_setup_2	Stiffer, they told me! More response!
+21841	J	rep_setup_2	They said stiffer, please! It felt like a boat!
+21842	J	rep_setup_3	They never touch the setup, they said!
+21843	J	rep_setup_3	They told me they always drive the car as it comes!
+21844	J	rep_setup_3	Never! They said setup is for engineers!
+21845	J	rep_setup_3	They said they don't even know where the setup menu is!
+21846	J	rep_setup_3	They never change it, they told me!
+21847	J	rep_setup_3	They said they just get in and drive!
+21848	J	rep_codriver_0	They said their co-driver would be very proud!
+21849	J	rep_codriver_0	Great job! They think their co-driver would hug them!
+21850	J	rep_codriver_0	They told me a co-driver would say "great job"!
+21851	J	rep_codriver_0	Great job, they said! A proud co-driver!
+21852	J	rep_codriver_0	They said their co-driver would be shouting "great job"!
+21853	J	rep_codriver_1	Slow down! That's what their co-driver would say!
+21854	J	rep_codriver_1	They told me their co-driver would be shouting "slow down"!
+21855	J	rep_codriver_1	Slow down, they said! Their co-driver would be terrified!
+21856	J	rep_codriver_1	They said a co-driver would be begging them to slow down!
+21857	J	rep_codriver_1	Slow down! They're laughing about it!
+21858	J	rep_codriver_1	They said their co-driver would be holding on for dear life!
+21859	J	rep_codriver_2	Let me out! That's what their co-driver would say, they told me!
+21860	J	rep_codriver_2	They said their co-driver would want to get out of the car!
+21861	J	rep_codriver_2	Let me out! They're laughing!
+21862	J	rep_codriver_2	They told me a co-driver would quit on the spot!
+21863	J	rep_codriver_2	Let me out, they said! Their co-driver would walk home!
+21864	J	rep_codriver_2	They said their co-driver would be out of the door at the first split!
+21865	J	rep_surface_0	Lots of grip, they said! The road was great!
+21866	J	rep_surface_0	They told me there was plenty of grip!
+21867	J	rep_surface_0	Lots of grip! They said the car was glued down!
+21868	J	rep_surface_0	They said the surface was perfect!
+21869	J	rep_surface_0	Lots of grip, they told me! Very happy!
+21870	J	rep_surface_0	They said the road gave them everything!
+21871	J	rep_surface_1	Slippery in places, they said! Watch out for the shady bits!
+21872	J	rep_surface_1	They told me some parts were slippery!
+21873	J	rep_surface_1	Slippery in places! They said it caught them out once!
+21874	J	rep_surface_1	They said the surface was tricky in places!
+21875	J	rep_surface_1	Slippery here and there, they told me!
+21876	J	rep_surface_1	They said some corners were very slippery!
+21877	J	rep_surface_2	Like ice everywhere, they said! No grip at all!
+21878	J	rep_surface_2	Ice everywhere! They said they were sliding the whole way!
+21879	J	rep_surface_2	They said the road was like a skating rink!
+21880	J	rep_surface_2	Like ice, they told me! Very scary!
+21881	J	rep_surface_2	They said there was no grip anywhere! Ice, ice, ice!
+21882	J	rep_hero_0	A flat-out legend! They said they drove like a legend today!
+21883	J	rep_hero_0	They told me they channeled a flat-out legend!
+21884	J	rep_hero_0	A legend! They said they never lifted!
+21885	J	rep_hero_0	They said they drove like a hero of the old days! Flat out!
+21886	J	rep_hero_0	Flat-out legend, they told me! Very bold!
+21887	J	rep_hero_0	They said they felt like a legend out there!
+21888	J	rep_hero_1	A smooth professor, they said! Very tidy!
+21889	J	rep_hero_1	They told me they drove like a smooth professor!
+21890	J	rep_hero_1	The professor! They said it was all about precision!
+21891	J	rep_hero_1	They said they were smooth and clever today!
+21892	J	rep_hero_1	A smooth professor, they told me! Very calculated!
+21893	J	rep_hero_1	They said they drove like a professor! Every corner planned!
+21894	J	rep_hero_2	A Group B madman! They said they drove like a madman!
+21895	J	rep_hero_2	They told me they went full Group B today!
+21896	J	rep_hero_2	A madman! They said they were sideways everywhere!
+21897	J	rep_hero_2	They said they drove like it was the eighties!
+21898	J	rep_hero_2	Group B madman, they told me! Wild!
+21899	J	rep_hero_2	They said they channeled the madness of Group B!
+21900	J	rep_hero_3	Nobody, just them! They said they drove their own way!
+21901	J	rep_hero_3	They told me they don't copy anyone!
+21902	J	rep_hero_3	Just them, they said! Their own style!
+21903	J	rep_hero_3	They said they drove like themselves, nobody else!
+21904	J	rep_hero_3	Nobody, they told me! They're an original!
+21905	J	rep_hero_3	They said they're their own hero!
+21906	J	rep_lines_0	Every one they could! They said they cut every corner!
+21907	J	rep_lines_0	They told me they cut everything!
+21908	J	rep_lines_0	Every corner! They said why drive the long way?
+21909	J	rep_lines_0	They said they cut every one they could see!
+21910	J	rep_lines_0	Every one, they told me! Very aggressive!
+21911	J	rep_lines_0	They said they cut every corner, and they're proud of it!
+21912	J	rep_lines_1	Only the safe ones, they said! No silly risks!
+21913	J	rep_lines_1	Safe ones only! They said they know which ones bite!
+21914	J	rep_lines_1	They said they only cut where it was clear!
+21915	J	rep_lines_1	Only the safe ones, they told me!
+21916	J	rep_lines_1	They said they were very selective with their cuts!
+21917	J	rep_lines_2	No, they stayed on the road! Very tidy!
+21918	J	rep_lines_2	They told me they never cut a single corner!
+21919	J	rep_lines_2	No cuts! They said they stayed on the tarmac line!
+21920	J	rep_lines_2	They said they kept it clean and on the road!
+21921	J	rep_lines_2	They stayed on the road, they told me!
+21922	J	rep_lines_2	They said no cutting at all! A very clean run!
+21923	J	rep_jumps_0	Flat over all of them, they said! Very brave!
+21924	J	rep_jumps_0	They told me they didn't lift once over the crests!
+21925	J	rep_jumps_0	Flat over every jump! They said it was amazing!
+21926	J	rep_jumps_0	They said they flew over every crest flat out!
+21927	J	rep_jumps_0	Flat over all of them, they told me!
+21928	J	rep_jumps_0	They said they never lifted over a single jump!
+21929	J	rep_jumps_1	They lifted a few times, they said! Better safe than sorry!
+21930	J	rep_jumps_1	They told me they lifted over some of the crests!
+21931	J	rep_jumps_1	They said they lifted where they weren't sure!
+21932	J	rep_jumps_1	Lifted a few times, they told me! Sensible!
+21933	J	rep_jumps_1	They said they backed off over a couple of jumps!
+21934	J	rep_jumps_2	One nearly ended it, they said! A huge jump!
+21935	J	rep_jumps_2	They told me one jump nearly finished their run!
+21936	J	rep_jumps_2	One nearly ended it! They said they landed very hard!
+21937	J	rep_jumps_2	They said one crest gave them a huge scare!
+21938	J	rep_jumps_2	One nearly ended it, they told me! Still shaking!
+21939	J	rep_jumps_2	They said they nearly lost it on one jump!
+21940	J	rep_music_0	Heavy metal! They said the run was loud and wild!
+21941	J	rep_music_0	They said heavy metal, and did some air guitar!
+21942	J	rep_music_0	Heavy metal, they told me! Full volume!
+21943	J	rep_music_0	They said it would be a heavy metal run!
+21944	J	rep_music_1	Something classical, they said! Smooth and elegant!
+21945	J	rep_music_1	They told me the soundtrack would be classical music!
+21946	J	rep_music_1	Classical! They said it was a smooth, flowing run!
+21947	J	rep_music_1	They said something classical, very graceful!
+21948	J	rep_music_1	Classical, they told me! Violins and everything!
+21949	J	rep_music_1	They said it was a classical run! Very refined!
+21950	J	rep_music_2	Circus music, they said! It was chaos!
+21951	J	rep_music_2	They told me the soundtrack would be circus music!
+21952	J	rep_music_2	Circus music! They said it was a clown show out there!
+21953	J	rep_music_2	They said circus music, and they're laughing!
+21954	J	rep_music_2	Circus music, they told me! Total madness!
+21955	J	rep_music_2	They said it was a circus! Honk honk!
+21956	J	rep_music_3	A sad ballad, they said! It wasn't a happy run!
+21957	J	rep_music_3	They told me the soundtrack would be a sad ballad!
+21958	J	rep_music_3	A sad ballad! They said it was a heartbreaking run!
+21959	J	rep_music_3	They said a sad ballad, and they sighed!
+21960	J	rep_music_3	A sad ballad, they told me! Very emotional!
+21961	J	rep_music_3	They said it was a sad song kind of run!
+21962	J	rep_tomorrow_0	Brake later, they said! There's time in the braking zones!
+21963	J	rep_tomorrow_0	Brake later! They said they were too cautious!
+21964	J	rep_tomorrow_0	They said later braking is the plan!
+21965	J	rep_tomorrow_0	Brake later, they told me! More bravery!
+21966	J	rep_tomorrow_0	They said they'll leave the brakes later next time!
+21967	J	rep_tomorrow_1	Be smoother, they said! Less fighting, more flowing!
+21968	J	rep_tomorrow_1	They told me they need to be smoother!
+21969	J	rep_tomorrow_1	Smoother! They said they were too aggressive!
+21970	J	rep_tomorrow_1	They said they'll work on being smooth!
+21971	J	rep_tomorrow_1	Be smoother, they told me! Gentle hands!
+21972	J	rep_tomorrow_1	They said smooth is fast, and they'll be smoother!
+21973	J	rep_tomorrow_2	Stay on the road, they said! That's the main goal!
+21974	J	rep_tomorrow_2	They told me the plan is to stay on the road next time!
+21975	J	rep_tomorrow_2	Stay on the road! They're laughing!
+21976	J	rep_tomorrow_2	They said staying on the road would be a good start!
+21977	J	rep_tomorrow_2	Stay on the road, they told me! Simple!
+21978	J	rep_tomorrow_2	They said they'll keep all four wheels on the road!
+21979	J	rep_tomorrow_3	Nothing, it was perfect, they said! Very confident!
+21980	J	rep_tomorrow_3	They told me there's nothing to improve!
+21981	J	rep_tomorrow_3	Nothing! They said it was a perfect run!
+21982	J	rep_tomorrow_3	They said they wouldn't change a thing!
+21983	J	rep_tomorrow_3	Perfect, they told me! Nothing to fix!
+21984	J	rep_tomorrow_3	They said it was perfect, and they're very happy!
+21985	J	rep_fun_0	Four out of four! They said it was amazing!
+21986	J	rep_fun_0	They told me it was a four! Maximum fun!
+21987	J	rep_fun_0	Four, amazing, they said! Best fun ever!
+21988	J	rep_fun_0	They said four out of four, without a doubt!
+21989	J	rep_fun_0	Four, they told me! Pure joy!
+21990	J	rep_fun_0	They said four! They want to go again!
+21991	J	rep_fun_1	Three out of four! They said it was good fun!
+21992	J	rep_fun_1	They told me it was a three! Very enjoyable!
+21993	J	rep_fun_1	They said three out of four, a fun run!
+21994	J	rep_fun_1	Three, they told me! A good time!
+21995	J	rep_fun_1	They said three! Lots of fun!
+21996	J	rep_fun_2	They told me it was a two! Not great fun!
+21997	J	rep_fun_2	They said two out of four, it was okay!
+21998	J	rep_fun_2	Two, they told me! Middle of the road!
+21999	J	rep_fun_2	They said two! They've had better days!
+22000	J	rep_fun_3	One out of four! They said it was painful!
+22001	J	rep_fun_3	They told me it was a one! Not fun at all!
+22002	J	rep_fun_3	One, painful, they said!
+22003	J	rep_fun_3	They said one out of four, a tough run!
+22004	J	rep_fun_3	One, they told me! Painful!
+22005	J	rep_fun_3	They said one! They need a hug!
+22006	L	reporter_call	Let's head down to Jimmie at the stage!
+22007	L	reporter_call	Jimmie's got something for us! Over to the stage!
+22008	L	reporter_call	Let's check in with our man at the roadside!
+22009	L	reporter_call	Jimmie's been busy! Let's hear what he's got!
+22010	L	reporter_call	Over to the stage side! Jimmie, what's new?
+22011	L	reporter_call	Let's hear from Jimmie down at the stage!
+22012	L	reporter_call	Jimmie's been chatting to the drivers! Let's go!
+22013	L	reporter_call	Down to the stage, where Jimmie's waiting!
+22014	L	reporter_call	Let's see what Jimmie's found out!
+22015	L	reporter_call	Jimmie, are you there? Over to you!
+22016	L	reporter_call	Let's cross to Jimmie!
+22017	L	reporter_call	Time to hear from the stage! Jimmie!
+22018	L	reporter_call	Jimmie has some news from the drivers!
+22019	L	reporter_call	Let's go to Jimmie at the roadside!
+22020	L	reporter_call	Over to Jimmie for the latest from the stage!
+22021	L	reporter_call	Jimmie's waving at us! Let's go to him!
+22022	L	reporter_call	Let's get the word from the stage!
+22023	L	reporter_call	What's the news from the stage, Jimmie?
+22024	L	reporter_call	Over to our reporter!
+22025	L	reporter_call	Jimmie's got a driver's story for us!
+22026	L	reporter_thanks	Thanks, Jimmie! Great work as always!
+22027	L	reporter_thanks	Cheers, Jimmie! Lovely stuff!
+22028	L	reporter_thanks	Thanks for that, Jimmie!
+22029	L	reporter_thanks	Brilliant, Jimmie! Thank you!
+22030	L	reporter_thanks	Thanks, Jimmie! Stay warm out there!
+22031	L	reporter_thanks	Thank you, Jimmie! Back to the booth!
+22032	L	reporter_thanks	Thanks, Jimmie! Don't eat too many burgers!
+22033	L	reporter_thanks	Lovely, thanks, Jimmie!
+22034	L	reporter_thanks	Great report, Jimmie! Thanks!
+22035	L	reporter_thanks	Thank you, Jimmie! Always a pleasure!
+22036	L	reporter_thanks	Thanks, Jimmie! Watch out for the geese!
+22037	L	reporter_thanks	Thanks a lot, Jimmie!
+22038	L	reporter_thanks	Excellent, Jimmie! Thank you!
+22039	L	reporter_thanks	Thanks, Jimmie! Mind the puddles!
+22040	L	reporter_time	They clocked {TIME}! Over to you, Jimmie!
+22041	L	reporter_time	{TIME} for that one! What did they say, Jimmie?
+22042	L	reporter_time	A finish in {TIME}! Let's hear from the stage!
+22043	L	reporter_time	They came through in {TIME}! Over to you!
+22044	L	reporter_time	{TIME} on the clock! What's the word from the stage?
+22045	L	reporter_time	They finished in {TIME}! Jimmie's got a word with them!
+22046	L	reporter_dnf	It didn't work out for them today, but they've had a word with Jimmie! Go ahead!
+22047	L	reporter_dnf	A tough day for this one, but they stopped for a chat! Over to you!
+22048	L	reporter_dnf	No time on the board, but a story to tell! Go on, Jimmie!
+22049	L	reporter_dnf	Things went wrong for them, but they're still smiling! Over to the stage!
+22050	L	reporter_anon_time	Jimmie's talked to a driver who did {TIME}! Over to you!
+22051	L	reporter_anon_time	A driver who clocked {TIME} has stopped for a word! Go ahead!
+22052	L	reporter_anon_time	Jimmie's caught up with a driver who did {TIME}! Let's hear it!
+22053	L	reporter_anon_time	Fresh off the stage with {TIME} on the clock, a driver talks to Jimmie! Go on!
+22054	J	resume_reporter	Right, where was I? Oh yes!
+22055	J	resume_reporter	Sorry, guys! Back to me!
+22056	J	resume_reporter	Okay, back to the stage!
+22057	J	resume_reporter	As I was saying, before all that!
+22058	J	resume_reporter	Right, let's carry on!
+22059	J	resume_reporter	Where were we? Oh, I remember!
+22060	J	resume_reporter	Back to my story, everyone!
+22061	J	resume_reporter	Okay! Picking up where I left off!
+22062	J	radio_intro	Here's what they told us over the radio!
+22063	J	radio_intro	We've got a message from them! Listen to this!
+22064	J	radio_intro	Team radio, straight from the car! Here it is!
+22065	J	radio_intro	They recorded a message for us! Have a listen!
+22066	J	radio_intro	Straight from the driver! Here's their radio!
+22067	J	radio_intro	They sent us a voice message! Let's play it!
+22068	J	radio_intro	Listen to this from the driver!
+22069	J	radio_intro	A message from the stage! Here we go!
+22070	J	radio_intro	They've got something to say! Team radio!
+22071	J	radio_intro	Here's their voice, straight from the stage!
+22072	J	radio_intro	We've got their radio! Have a listen, everybody!
+22073	J	radio_intro	Let's hear it in their own words!
+22074	L	radio_react	Brilliant message!
+22075	L	radio_react	Ha! Fantastic!
+22076	L	radio_react	That's what it's all about!
+22077	L	radio_react	Great to hear!
+22078	L	radio_react	I love that!
+22079	L	radio_react	Wonderful!
+22080	L	radio_react	That made me smile!
+22081	C	radio_react	That's so nice to hear.
+22082	C	radio_react	I love those messages.
+22083	C	radio_react	That's lovely. Thank you.
+22084	C	radio_react	Really nice to hear their voice.
+22085	C	radio_react	That's the best part of the show.
+22086	C	radio_react	What a lovely message.
+22087	C	radio_react	I really enjoyed that one.
+22088	C	radio_react	Thanks for sharing that with us.
+22089	C	radio_react	Messages like that make my day.
+22090	C	colour_chat	Every rally driver I know has a story about the one corner that got away.
+22091	C	colour_chat	I could watch the onboard view all day. It's hypnotic.
+22092	C	colour_chat	The co-driver's voice is the calmest thing in that car.
+22093	C	colour_chat	A rally car is built to survive things that would destroy a road car in seconds.
+22094	C	colour_chat	There's a reason rally drivers are respected in every other motorsport.
+22095	C	colour_chat	It's a mental sport as much as a physical one.
+22096	C	colour_chat	You don't beat a rally stage. You survive it, as fast as you can.
+22097	C	colour_chat	I think every corner has a perfect speed. The trick is finding it.
+22098	C	colour_chat	Drivers often say the car feels alive on a stage like this.
+22099	C	colour_chat	Look at the precision in those inputs. Tiny, constant adjustments.
+22100	C	colour_chat	The most important thing in the car is communication.
+22101	C	colour_chat	Rally is the art of controlled sliding.
+22102	C	colour_chat	The car never stops moving. There's no moment of rest.
+22103	C	colour_chat	There's a lot of muscle memory in a run like this.
+22104	C	colour_chat	One thing people don't realize: rally drivers are always looking for grip.
+22105	C	colour_chat	The co-driver has to stay calm even when the driver isn't.
+22106	C	colour_chat	A good rally driver is part athlete, part engineer, part poet.
+22107	C	colour_chat	Every single meter of a stage has a different challenge.
+22108	C	colour_chat	In rally, you need to love the unknown.
+22109	C	colour_chat	What looks like chaos is actually very carefully managed.
+22110	C	colour_chat	A stage like this rewards drivers who look far ahead.
+22111	C	colour_chat	You have to drive what's in front of you, not what you wish was there.
+22112	C	colour_chat	Every driver has a slightly different way of taking a crest.
+22113	C	colour_chat	The hardest thing to learn is how much grip there really is.
+22114	C	colour_chat	I think of rally as a conversation between four tyres and a road.
+22115	C	colour_chat	The engine's doing its job. The tyres are doing their job. Now it's the driver's turn.
+22116	C	colour_chat	You can tell the drivers who've studied this stage.
+22117	C	colour_chat	There's no rewind button in rally.
+22118	C	colour_chat	Some drivers like to go in slow and come out fast. Some do it the other way. Guess which is quicker.
+22119	C	colour_chat	You can't learn a stage from a video. You have to feel it.
+22120	C	colour_chat	In rally, the car is always a little bit on the edge.
+22121	C	colour_chat	The most exciting part of rally is that anything can happen.
+22122	C	colour_chat	There's a beauty in a car moving this fast through nature.
+22123	C	colour_chat	A good stage time is built one corner at a time.
+22124	C	colour_chat	I always say a rally stage is like a puzzle you solve at full speed.
+22125	C	colour_chat	The difference between a great driver and a good one is often just confidence.
+22126	C	colour_chat	The best drivers never look like they're in a hurry.
+22127	C	colour_chat	Fast hands, calm mind.
+22128	C	colour_chat	Every bump, every rut, every stone counts.
+22129	C	colour_chat	Rally is a sport where everyone starts equal, and the road decides.
+22130	C	colour_chat	You can see the driver's personality in their lines.
+22131	C	colour_chat	Some drivers are brave on the brakes. Some are brave on the throttle.
+22132	C	colour_chat	Reading the road is a skill that takes a lifetime.
+22133	C	colour_chat	A rally car is happiest when it's slightly sideways.
+22134	C	colour_chat	The secret is to keep the car balanced, always.
+22135	C	colour_chat	In rally, a mistake doesn't end your run. Giving up does.
+22136	C	colour_chat	The more you relax, the faster you go. It sounds strange, but it's true.
+22137	C	colour_chat	Look at the way they place the car. Inches from the edge.
+22138	C	colour_chat	The best part of any stage? The bit you didn't expect.
+22139	C	colour_chat	Rallying is about rhythm, timing and nerve.
+22140	C	colour_chat	A smooth driver saves the car and the tyres.
+22141	C	colour_chat	You can always hear when a driver is pushing. The engine tells you.
+22142	C	colour_chat	Every stage is different at a different time of day.
+22143	C	colour_chat	There's an old saying: slow hands, fast car.
+22144	C	colour_chat	The best drivers can feel a change in grip before they see it.
+22145	C	colour_chat	It's a sport of tenths. And sometimes hundredths.
+22146	C	colour_chat	A good rally driver has to be a bit of a weather forecaster too.
+22147	C	colour_chat	You can't fake speed on a rally stage.
+22148	C	colour_chat	In rally, there's no traffic, no rules, just you and the road.
+22149	C	colour_chat	I love the moment when a driver finds the limit and stays there.
+22150	C	colour_chat	Rally rewards people who think ahead.
+22151	C	colour_chat	The co-driver is the voice of reason in a very unreasonable place.
+22152	C	colour_chat	A good run isn't about one corner. It's about every corner.
+22153	C	colour_chat	Some roads are made for rally. This is one of them.
+22154	C	colour_chat	When everything clicks, the driver barely has to think.
+22155	C	colour_chat	It's incredible how quickly drivers adapt to a new stage.
+22156	C	colour_chat	The best drivers make the hard bits look easy and the easy bits look boring.
+22157	C	colour_chat	Some sections are just about hanging on.
+22158	C	colour_chat	Watch how they use the camber. That's real skill.
+22159	C	colour_chat	They can feel the road through the steering wheel.
+22160	C	colour_chat	A rally driver's job is to make a hundred correct decisions a minute.
+22161	C	colour_chat	In rally, the clock is the only opponent you can't see.
+22162	C	colour_chat	There's something very pure about rally driving.
+22163	C	colour_chat	The good drivers never fight the car. They work with it.
+22164	C	colour_chat	It's all about carrying speed.
+22165	C	colour_chat	There's no such thing as a perfect stage. But some get very close.
+22166	C	colour_chat	It's a lovely thing to see a crew working perfectly together.
+22167	C	colour_chat	A lot of drivers say the stage feels slower when they're doing well.
+22168	C	colour_chat	It's amazing how the human body adapts to these forces.
+22169	C	colour_chat	One lapse in concentration, and it's over.
+22170	C	colour_chat	Every stage has its own rhythm. You have to find it.
+22171	C	colour_chat	The car's moving, the driver's thinking, the co-driver's reading. Three things at once.
+22172	C	colour_chat	The road surface is changing all the time. It's like a living thing.
+22173	C	colour_chat	In a rally car, every sense is working at full capacity.
+22174	C	colour_chat	The stage looks different from inside the car. Much narrower, much faster.
+22175	C	colour_chat	Drivers often say they don't remember the stage afterwards. It's all instinct.
+22176	C	colour_chat	This is where experience really counts.
+22177	C	colour_chat	You can see the commitment in every movement of the car.
+22178	C	colour_chat	Rally is the purest test of a driver.
+22179	C	colour_chat	I love the honesty of the clock.
+22180	C	colour_chat	The greatest drivers in history all had one thing in common: they never stopped learning.
+22181	C	colour_chat	You need courage to drive fast. You need wisdom to drive fast for a long time.
+22182	C	colour_chat	There's always one more tenth out there. The question is whether it's worth it.
+22183	C	colour_chat	The co-driver has the hardest job. And gets the least credit.
+22184	C	colour_chat	A great run makes the road look wider than it is.
+22185	C	colour_chat	The best runs are the ones where nothing seems to happen.
+22186	C	colour_chat	I always respect drivers who know their limits.
+22187	C	colour_chat	They've found a lovely rhythm through here.
+22188	C	colour_chat	The car is moving beautifully. Just enough slide.
+22189	C	colour_chat	It's not easy to look this calm at this speed.
+22190	C	colour_chat	Look at that. Every corner exactly the same speed. That's consistency.
+22191	C	colour_chat	I think this is a driver who's really comfortable on this kind of road.
+22192	C	colour_chat	That was a clever way to take that section.
+22193	C	colour_chat	They're driving within themselves. Very sensible.
+22194	C	colour_chat	You can see they know what's coming next.
+22195	C	colour_chat	The speed through there is deceptive.
+22196	C	colour_chat	They're managing the grip very well.
+22197	C	colour_chat	A very composed bit of driving.
+22198	C	colour_chat	They're not taking any silly risks.
+22199	C	colour_chat	That's what years of practice looks like.
+22200	C	colour_chat	You can see the trust between driver and car.
+22201	C	colour_chat	Every input is just right.
+22202	C	colour_chat	They're keeping their cool.
+22203	C	colour_chat	There's a lot of thinking going on in that car.
+22204	C	colour_chat	They're picking their moments to push.
+22205	C	colour_chat	They're really using the road well.
+22206	C	colour_chat	That's how you keep the momentum up.
+22207	C	colour_chat	It's lovely to see a driver this in tune with the car.
+22208	C	colour_chat	They're feeling their way through this bit.
+22209	C	colour_chat	That's a very clean way of driving it.
+22210	C	colour_chat	I'd love to know what's going through their head right now.
+22211	C	colour_chat	They've got the measure of this road.
+22212	C	colour_chat	They're showing real patience through here.
+22213	C	colour_chat	That's a tidy bit of work.
+22214	C	colour_chat	They're right on the edge, but staying calm.
+22215	C	colour_chat	They'll be pleased with that section.
+22216	C	colour_chat	A lovely bit of road and a lovely bit of driving.
+22217	C	colour_chat	That's a driver who's done their homework.
+22218	L	filler_drive	Through the tight stuff, nice and clean.
+22219	L	filler_drive	That's a very slick bit of driving.
+22220	L	filler_drive	Down through the dip and away.
+22221	L	filler_drive	Nice and tidy over the bumps there.
+22222	L	filler_drive	They've got the bit between their teeth now.
+22223	L	filler_drive	The car's moving, but it's all controlled.
+22224	L	filler_drive	On the power early there.
+22225	L	filler_drive	They're using all their experience here.
+22226	L	filler_drive	That's a very clean pair of bends.
+22227	L	filler_drive	Through the trees, and still flowing.
+22228	L	filler_drive	That's the kind of line you dream of.
+22229	L	filler_drive	They're carrying a lot of speed here.
+22230	L	filler_drive	That was precise.
+22231	L	filler_drive	A neat bit of footwork there.
+22232	L	filler_drive	They're settled and quick.
+22233	L	filler_drive	Up the hill and over the top.
+22234	L	filler_drive	Very tidy through the narrow bit.
+22235	L	filler_drive	They're in a great rhythm now.
+22236	L	filler_drive	Smoothly through the left.
+22237	L	filler_drive	And quickly through the right.
+22238	L	filler_drive	That's a lovely bit of car control.
+22239	L	filler_drive	That's really clever driving.
+22240	L	filler_drive	They're keeping it so smooth.
+22241	L	filler_drive	A confident run through here.
+22242	L	filler_drive	That's very sure-footed.
+22243	L	filler_drive	They're hitting every apex.
+22244	L	filler_drive	A bold line through there.
+22245	L	filler_drive	That's a well-balanced car.
+22246	L	filler_drive	Driving with real authority.
+22247	L	filler_drive	They're using every bit of grip.
+22248	L	filler_drive	Lovely and loose.
+22249	L	filler_drive	That's well judged into the corner.
+22250	L	filler_drive	Not a moment wasted.
+22251	L	filler_drive	They're keeping the revs up nicely.
+22252	L	filler_drive	That's a cracking line.
+22253	L	filler_drive	Look at them go through there.
+22254	L	filler_drive	The car's hooked up beautifully.
+22255	L	filler_drive	That's a well-driven section.
+22256	L	filler_drive	Through the junction cleanly.
+22257	L	filler_drive	Very committed into that one.
+22258	L	filler_drive	Nice and steady on the approach.
+22259	L	filler_drive	They're making short work of this section.
+22260	L	filler_drive	That's sweetly done.
+22261	L	filler_drive	Tidy through the chicane.
+22262	L	filler_drive	Brave through the fast right.
+22263	L	filler_drive	A little bit of slide, a lot of control.
+22264	L	filler_drive	Totally composed.
+22265	L	filler_drive	That's a great piece of driving.
+22266	L	filler_drive	They're in fine form.
+22267	L	filler_drive	A slick change of direction.
+22268	L	filler_drive	Flicked it in nicely there.
+22269	L	filler_drive	They're showing great feel.
+22270	L	filler_drive	That was quick and clean.
+22271	L	filler_drive	Through the crest and down the other side.
+22272	L	filler_drive	Nice and stable over that one.
+22273	L	filler_drive	That's what you want to see.
+22274	L	filler_drive	The car's really working for them.
+22275	L	filler_drive	They're giving it plenty.
+22276	L	filler_drive	That's how you carry momentum.
+22277	L	filler_drive	On the edge, and loving it.
+22278	L	filler_drive	They're finding grip where others can't.
+22279	L	filler_drive	A very sharp run through there.
+22280	L	filler_drive	That's a great bit of judgment.
+22281	L	filler_drive	In complete control.
+22282	L	filler_drive	They're keeping it on a knife edge.
+22283	L	filler_drive	That's a good, brave line.
+22284	L	filler_drive	Spot-on placement there.
+22285	L	filler_drive	The rhythm is excellent.
+22286	L	filler_drive	Lovely flow through the bends.
+22287	L	filler_drive	That's driving with feeling.
+22288	L	filler_drive	They're making the road look wide.
+22289	L	filler_drive	That's a very fast bit of road.
+22290	L	filler_drive	And they're taking it flat.
+22291	L	filler_drive	That's a beautiful bit of driving.
+22292	L	filler_drive	Not a hair out of place.
+22293	L	filler_drive	Keeping the car nicely in line.
+22294	L	filler_drive	They're getting the best out of the car.
+22295	L	filler_drive	That was very neatly done.
+22296	L	filler_drive	The engine's working hard.
+22297	L	filler_drive	They're keeping their foot in.
+22298	L	filler_drive	A lovely fluid line there.
+22299	L	filler_drive	Into the next section with confidence.
+22300	L	filler_drive	Very slick on the gears.
+22301	L	filler_drive	They're dealing with the bumps well.
+22302	L	filler_drive	That's what experience gets you.
+22303	L	filler_drive	They're hunting down every tenth.
+22304	L	filler_drive	A very good section for them.
+22305	L	filler_drive	Making it look effortless.
+22306	L	filler_drive	A really positive bit of driving.
+22307	L	filler_drive	That's the right way to do it.
+22308	L	filler_drive	They're absolutely flying through here.
+22309	L	filler_drive	Nice turn-in, nice exit.
+22310	L	filler_drive	Clean as a whistle.
+22311	L	filler_drive	That's a sharp bit of driving.
+22312	L	filler_drive	They're on top of everything.
+22313	L	filler_drive	Lovely use of the handbrake there.
+22314	L	filler_drive	Hardly a wobble.
+22315	L	filler_drive	They're taking no prisoners.
+22316	L	filler_drive	That's a lot of commitment.
+22317	L	filler_drive	Good pace through the forest.
+22318	L	filler_drive	That's a slippery bit, and they handled it well.
+22319	L	filler_drive	They're picking the right lines.
+22320	L	filler_drive	Strong through the sweeping bends.
+22321	L	filler_drive	Nice and calm in the car.
+22322	L	filler_drive	That's a smooth bit of work.
+22323	L	filler_drive	They're right in the groove.
+22324	L	filler_drive	That's a superb bit of driving.
+22325	L	filler_drive	They're absolutely nailing it.
+22326	L	filler_drive	On the throttle and away.
+22327	L	filler_drive	Lovely, lovely driving.
+22328	L	filler_drive	They're sending it.
+22329	L	filler_drive	Quick through the esses.
+22330	L	filler_drive	That's tidy and fast.
+22331	L	filler_drive	Full of confidence now.
+22332	L	filler_drive	That's a great entry.
+22333	L	filler_drive	They're keeping the car on its toes.
+22334	L	filler_drive	Lots of speed carried through there.
+22335	L	filler_drive	That's how it's done.
+22336	L	filler_drive	They're dancing with the car.
+22337	L	filler_drive	That was very precise indeed.
+22338	L	filler_drive	They're pushing, and it's working.
+22339	L	filler_drive	That's a very good line through the bend.
+22340	L	filler_drive	Nice and smooth into the next one.

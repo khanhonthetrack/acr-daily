@@ -1,0 +1,1523 @@
+19151	C	x2_rn_aerodynamics	That rear wing is doing a lot of work.
+19152	L	x2_rn_aerodynamics	Pushing the car down.
+19153	C	x2_rn_aerodynamics	Keeping it planted.
+19154	L	x2_rn_aerodynamics	I need a wing.
+19155	L	x2_rn_aerodynamics	For the stairs.
+19156	L	x2_rn_on_the_limit	Right on the limit there.
+19157	L	x2_rn_on_the_limit	The car's dancing.
+19158	C	x2_rn_on_the_limit	Dancing?
+19159	L	x2_rn_on_the_limit	Little shuffles. Like me at a wedding.
+19160	C	x2_rn_on_the_limit	You don't shuffle. You flail.
+19161	L	x2_rn_on_the_limit	Passionate flailing.
+19162	C	x2_rn_brake_glow	Those brakes are working so hard.
+19163	L	x2_rn_brake_glow	Glowing, probably.
+19164	C	x2_rn_brake_glow	Red hot.
+19165	L	x2_rn_brake_glow	You could cook on them.
+19166	C	x2_rn_brake_glow	Don't.
+19167	L	x2_rn_brake_glow	A little sausage. On the brake disc.
+19168	C	x2_rn_brake_glow	That's how you get a fire, David.
+19169	L	x2_rn_hats_off	Hats off to the co-drivers.
+19170	L	x2_rn_hats_off	No steering wheel, no pedals. Just paper and trust.
+19171	C	x2_rn_hats_off	And a strong stomach.
+19172	L	x2_rn_hats_off	Strong stomach!
+19173	C	x2_rn_hats_off	Calm voice!
+19174	L	x2_rn_hats_off	We had this argument already!
+19175	C	x2_rn_hats_off	And we'll have it again.
+19176	C	x2_rn_this_stage_rating	Is this a stage you'd want to drive?
+19177	L	x2_rn_this_stage_rating	The first half, yes.
+19178	C	x2_rn_this_stage_rating	And the second half?
+19179	L	x2_rn_this_stage_rating	The second half, I'd watch from a deckchair.
+19180	C	x2_rn_this_stage_rating	Next to the man who sleeps through the cars?
+19181	L	x2_rn_this_stage_rating	He's my role model.
+19182	L	x2_rn_ghost_rival	Do you think they're thinking about the time to beat?
+19183	C	x2_rn_ghost_rival	Always in the back of their mind.
+19184	L	x2_rn_ghost_rival	Like a ghost in the passenger seat.
+19185	C	x2_rn_ghost_rival	The co-driver's in the passenger seat.
+19186	L	x2_rn_ghost_rival	A ghost on the co-driver's lap.
+19187	C	x2_rn_ghost_rival	That's a crowded car.
+19188	C	x2_rn_engine_note_fav	Which do you like better, the engine at full chat or the pop when they lift?
+19189	L	x2_rn_engine_note_fav	The pop. Bang!
+19190	C	x2_rn_engine_note_fav	I like the full scream.
+19191	L	x2_rn_engine_note_fav	The scream is too long.
+19192	C	x2_rn_engine_note_fav	The pop is too short.
+19193	L	x2_rn_engine_note_fav	The pop!
+19194	C	x2_rn_engine_note_fav	The scream!
+19195	L	x2_rn_engine_note_fav	A pop-scream.
+19196	C	x2_rn_engine_note_fav	That's just an engine, David.
+19197	L	x2_rn_tyre_choice	Do you think they picked the right tyres today?
+19198	C	x2_rn_tyre_choice	Hard to say. Looks like it's working.
+19199	L	x2_rn_tyre_choice	I'd pick the softest ones.
+19200	L	x2_rn_tyre_choice	They sound comfier.
+19201	C	x2_rn_tyre_choice	Tyres aren't pillows, David.
+19202	C	x2_rn_nearly_there	Still a fair way to go.
+19203	L	x2_rn_nearly_there	Plenty of road left.
+19204	C	x2_rn_nearly_there	Do you think they're counting down?
+19205	L	x2_rn_nearly_there	Every kilometer.
+19206	C	x2_rn_nearly_there	Every corner.
+19207	L	x2_rn_nearly_there	Every heartbeat.
+19208	C	x2_rn_nearly_there	That's a lot of counting.
+19209	L	x2_rn_sit_back	Sometimes I just like to sit back and watch.
+19210	C	x2_rn_sit_back	You never sit back.
+19211	L	x2_rn_sit_back	I'm sitting back right now.
+19212	C	x2_rn_sit_back	You're leaning so far forward your nose is on the screen.
+19213	L	x2_rn_sit_back	That's sitting back for me.
+19214	C	x2_rn_sit_back	Your nose print again, David.
+19215	C	x2_rn_feeling_it	You can see they're feeling the car better now.
+19216	L	x2_rn_feeling_it	Getting comfortable.
+19217	C	x2_rn_feeling_it	Like breaking in new shoes.
+19218	L	x2_rn_feeling_it	My rally boots took a year to break in.
+19219	C	x2_rn_feeling_it	Because you never wore them.
+19220	L	x2_rn_feeling_it	I wore them to the shops! Once!
+19221	L	x2_rn_dust_or_spray	What a trail behind that car.
+19222	C	x2_rn_dust_or_spray	Everything gets thrown up.
+19223	L	x2_rn_dust_or_spray	The fans at the corner are getting the full treatment.
+19224	C	x2_rn_dust_or_spray	And loving it.
+19225	L	x2_rn_dust_or_spray	That's how you know you were there.
+19226	C	x2_rn_dust_or_spray	You take home a little bit of the stage.
+19227	L	x2_rn_dust_or_spray	On your face.
+19228	C	x2_rn_good_crew	A good crew. You can tell they've done this together a long time.
+19229	C	x2_rn_good_crew	The rhythm. It's like they're one person.
+19230	C	x2_rn_good_crew	We are not one person.
+19231	L	x2_rn_good_crew	Like us on a good day.
+19232	C	x2_rn_good_crew	Okay. On a good day.
+19233	L	x2_sl_patience_run	It's not the quickest run.
+19234	C	x2_sl_patience_run	But it's a clean one so far.
+19235	L	x2_sl_patience_run	Clean is something.
+19236	C	x2_sl_patience_run	Clean is a lot.
+19237	L	x2_sl_patience_run	Like my desk.
+19238	C	x2_sl_patience_run	Your desk has a Tuesday sandwich under it.
+19239	L	x2_sl_patience_run	The sandwich is clean. Wrapped.
+19240	C	x2_sl_one_more_go	I bet they'll want another go at this one.
+19241	L	x2_sl_one_more_go	Everyone always wants one more go.
+19242	C	x2_sl_one_more_go	One more go is the best feeling and the worst.
+19243	L	x2_sl_one_more_go	Like the last biscuit.
+19244	C	x2_sl_one_more_go	That's not the same thing.
+19245	L	x2_sl_one_more_go	Everything is about biscuits today.
+19246	L	x2_sl_rough_patch	A rough patch for this run.
+19247	C	x2_sl_rough_patch	It happens. Not every run flows.
+19248	L	x2_sl_rough_patch	Like my Mondays.
+19249	C	x2_sl_rough_patch	Your Mondays never flow.
+19250	L	x2_sl_rough_patch	My Tuesdays flow a little.
+19251	C	x2_sl_rough_patch	Wednesdays?
+19252	L	x2_sl_rough_patch	Wednesdays are my best day. Pottery night. Yours.
+19253	C	x2_sl_keep_smiling	Keep smiling in there.
+19254	C	x2_sl_keep_smiling	They can feel it.
+19255	L	x2_sl_keep_smiling	Ava, you're getting soft.
+19256	C	x2_sl_keep_smiling	I'm always soft.
+19257	L	x2_sl_keep_smiling	Only on the slow runs.
+19258	C	x2_sl_keep_smiling	The slow runs need it.
+19259	L	x2_sl_not_today	The pace isn't there.
+19260	C	x2_sl_not_today	Some days the road wins.
+19261	L	x2_sl_not_today	The road always wins eventually.
+19262	C	x2_sl_not_today	The road is very patient.
+19263	L	x2_sl_not_today	Like a tortoise.
+19264	C	x2_sl_not_today	Like Sprint.
+19265	L	x2_sl_not_today	Sprint would be a great road.
+19266	C	x2_sl_cautious	Cautious run. Maybe a problem in the car.
+19267	L	x2_sl_cautious	Or just being careful.
+19268	C	x2_sl_cautious	Careful is smart sometimes.
+19269	L	x2_sl_cautious	Careful is boring.
+19270	C	x2_sl_cautious	Careful finishes!
+19271	L	x2_sl_cautious	Careful's slow!
+19272	C	x2_sl_cautious	Slow and finished beats fast and in a tree.
+19273	L	x2_sl_cautious	Okay, I'll give you that.
+19274	L	x2_sl_little_victories	Every corner they get through is a little victory.
+19275	L	x2_sl_little_victories	Little victories add up.
+19276	C	x2_sl_little_victories	Like coins in a jar.
+19277	L	x2_sl_little_victories	Like my lucky coin.
+19278	C	x2_sl_little_victories	You only have one coin, David.
+19279	L	x2_sl_little_victories	One victory, then.
+19280	C	x2_sl_the_long_game	Not every run has to be the fastest.
+19281	L	x2_sl_the_long_game	Some runs are for learning.
+19282	C	x2_sl_the_long_game	Some for practice.
+19283	L	x2_sl_the_long_game	Some for fun.
+19284	C	x2_sl_the_long_game	And some are just for finishing.
+19285	L	x2_sl_the_long_game	Finishing is fun.
+19286	C	x2_sl_the_long_game	Finishing is the most fun.
+19287	L	x2_sl_tough_road	This road doesn't make it easy.
+19288	C	x2_sl_tough_road	Nothing about it is easy.
+19289	L	x2_sl_tough_road	Like my wardrobe instructions.
+19290	C	x2_sl_tough_road	Your wardrobe had a picture of a happy man on the front.
+19291	L	x2_sl_tough_road	Lies. Pure lies.
+19292	C	x2_sl_crowd_love	The fans cheer for every car the same.
+19293	L	x2_sl_crowd_love	Fast or slow.
+19294	C	x2_sl_crowd_love	I love that about rally.
+19295	L	x2_sl_crowd_love	Nobody gets booed.
+19296	C	x2_sl_crowd_love	Unless it's you, singing.
+19297	L	x2_sl_crowd_love	Nobody booed! They clapped me off politely!
+19298	L	x2_fa_hairs_up	The hairs on my arms are standing up.
+19299	C	x2_fa_hairs_up	It's a special run.
+19300	L	x2_fa_hairs_up	Is it the run or the air conditioning?
+19301	C	x2_fa_hairs_up	The run, David.
+19302	L	x2_fa_hairs_up	Both, probably.
+19303	C	x2_fa_hairs_up	Both. Always both with you.
+19304	C	x2_fa_dont_look	I can't look.
+19305	L	x2_fa_dont_look	You have to look!
+19306	C	x2_fa_dont_look	I'll look at the times instead.
+19307	L	x2_fa_dont_look	The times are the scary bit!
+19308	C	x2_fa_dont_look	The times are calm. Numbers are calm.
+19309	L	x2_fa_dont_look	Numbers aren't calm when they're this good.
+19310	L	x2_fa_the_moment	This is why we do it.
+19311	C	x2_fa_the_moment	For runs like this.
+19312	L	x2_fa_the_moment	Hours of waiting for a few minutes like this.
+19313	C	x2_fa_the_moment	Worth every minute.
+19314	L	x2_fa_the_moment	Every minute.
+19315	C	x2_fa_the_moment	Even the geese minutes?
+19316	L	x2_fa_the_moment	Even the geese minutes.
+19317	C	x2_fa_hold_on	Hold on to it. Just hold on.
+19318	L	x2_fa_hold_on	Keep it clean.
+19319	C	x2_fa_hold_on	No mistakes now.
+19320	L	x2_fa_hold_on	Don't touch a thing.
+19321	C	x2_fa_hold_on	Don't change anything.
+19322	L	x2_fa_hold_on	Don't even breathe.
+19323	C	x2_fa_hold_on	Okay, maybe breathe a little.
+19324	L	x2_fa_nervous_tea	I'm so nervous, I'm drinking your tea.
+19325	C	x2_fa_nervous_tea	That's my tea!
+19326	L	x2_fa_nervous_tea	I know. It's terrible.
+19327	C	x2_fa_nervous_tea	Then stop drinking it!
+19328	L	x2_fa_nervous_tea	I can't! I'm nervous!
+19329	C	x2_fa_nervous_tea	Nervous drinking warm leaves.
+19330	L	x2_fa_nervous_tea	Warm, nervous leaves.
+19331	C	x2_fa_pure_speed	That's pure speed.
+19332	L	x2_fa_pure_speed	Pure speed with brains.
+19333	C	x2_fa_pure_speed	The best combination.
+19334	C	x2_fa_pure_speed	Which one of us is the speed?
+19335	C	x2_fa_pure_speed	And the brains?
+19336	L	x2_fa_pure_speed	Also me. You're the tea.
+19337	L	x2_fa_crowd_noise	I bet the crowd is going mad out there.
+19338	C	x2_fa_crowd_noise	They know. They can feel it.
+19339	L	x2_fa_crowd_noise	The phones are out, the times are up.
+19340	C	x2_fa_crowd_noise	Jimmie's probably screaming.
+19341	L	x2_fa_crowd_noise	Jimmie's always screaming.
+19342	C	x2_fa_crowd_noise	Happy screaming.
+19343	C	x2_fa_special_feeling	You get a feeling about some runs.
+19344	L	x2_fa_special_feeling	Like this one.
+19345	C	x2_fa_special_feeling	From the first corner.
+19346	L	x2_fa_special_feeling	You said that about the last one.
+19347	C	x2_fa_special_feeling	And I was wrong. But not this time.
+19348	L	x2_fa_special_feeling	Sixty percent of the time, right every time.
+19349	L	x2_cr_gasp	Oof. That was a big one.
+19350	C	x2_cr_gasp	I hope everyone's okay.
+19351	L	x2_cr_gasp	First thing.
+19352	C	x2_cr_gasp	Always the first thing.
+19353	L	x2_cr_gasp	The car can be fixed.
+19354	C	x2_cr_gasp	People can't be, as easily.
+19355	L	x2_cr_gasp	Wise words.
+19356	C	x2_cr_gasp	Everyone's okay, I think. That's the main thing.
+19357	C	x2_cr_painful	That will hurt the time.
+19358	L	x2_cr_painful	And the pride.
+19359	C	x2_cr_painful	Pride heals faster.
+19360	L	x2_cr_painful	Not mine.
+19361	C	x2_cr_painful	Your pride is still sore from the tray.
+19362	L	x2_cr_painful	The wedding cake. I'll never recover.
+19363	L	x2_cr_the_tree	The tree won that one.
+19364	C	x2_cr_the_tree	Trees usually do.
+19365	L	x2_cr_the_tree	Undefeated, trees.
+19366	C	x2_cr_the_tree	The champions of rally.
+19367	L	x2_cr_the_tree	Never on the podium, though.
+19368	C	x2_cr_the_tree	They'd never fit.
+19369	C	x2_cr_fix_it	Can they fix it on the road?
+19370	L	x2_cr_fix_it	Rally crews can fix anything with tape.
+19371	C	x2_cr_fix_it	Tape and hope.
+19372	L	x2_cr_fix_it	The two great tools of rally.
+19373	C	x2_cr_fix_it	Tape, hope and a hammer.
+19374	L	x2_cr_fix_it	Three great tools.
+19375	L	x2_cr_breathe	Deep breath in there, now.
+19376	C	x2_cr_breathe	Shake it off.
+19377	L	x2_cr_breathe	Back on the throttle.
+19378	C	x2_cr_breathe	Gently, at first.
+19379	L	x2_cr_breathe	Like getting back on a bike.
+19380	C	x2_cr_breathe	Forty in a thirty.
+19381	L	x2_cr_breathe	That's not gently, Ava.
+19382	C	x2_cr_its_rally	That's rally, isn't it.
+19383	L	x2_cr_its_rally	One moment everything's fine.
+19384	C	x2_cr_its_rally	The next, you're in a hedge.
+19385	L	x2_cr_its_rally	The hedge is the great equalizer.
+19386	C	x2_cr_its_rally	Hedges have no favorites.
+19387	L	x2_cr_its_rally	Hedges hate everyone equally.
+19388	L	x2_cr_still_going	But they're still going!
+19389	L	x2_cr_still_going	Never give up.
+19390	C	x2_cr_still_going	Never give up, never stop.
+19391	L	x2_cr_still_going	Never surrender!
+19392	C	x2_cr_still_going	It's not a war, David.
+19393	L	x2_cr_still_going	It's a war against the clock!
+19394	C	x2_cr_watching_hands	I was watching through my fingers.
+19395	L	x2_cr_watching_hands	Me too.
+19396	C	x2_cr_watching_hands	You didn't cover your eyes.
+19397	L	x2_cr_watching_hands	I covered one eye.
+19398	L	x2_cr_watching_hands	The left. The right was busy commentating.
+19399	L	x2_cr_the_cost	That'll be a long night for the mechanics.
+19400	C	x2_cr_the_cost	Bent bits, broken bits.
+19401	L	x2_cr_the_cost	They'll have it ready by morning.
+19402	C	x2_cr_the_cost	They always do.
+19403	L	x2_cr_the_cost	Mechanics are magic.
+19404	C	x2_cr_the_cost	Mechanics, marshals and moms. The three M's of rally.
+19405	L	x2_cr_the_cost	I like that.
+19406	C	x2_cr_shaken	Everybody in that car will be shaken.
+19407	L	x2_cr_shaken	The heart rate must be through the roof.
+19408	C	x2_cr_shaken	But they'll talk about it tonight and laugh.
+19409	L	x2_cr_shaken	Rally stories.
+19410	C	x2_cr_shaken	The best rally stories are the scary ones.
+19411	L	x2_cr_shaken	Like my tent.
+19412	C	x2_cr_shaken	Your tent is not a rally story. It's a sheep story.
+19413	C	x2_tp_car_steady_eyes	Look how still their head is in that onboard.
+19414	L	x2_tp_car_steady_eyes	Everything else is shaking.
+19415	C	x2_tp_car_steady_eyes	The head stays level. Like a bird on a branch.
+19416	L	x2_tp_car_steady_eyes	You've been bird watching again.
+19417	C	x2_tp_car_steady_eyes	Birds are very good drivers, actually.
+19418	L	x2_tp_car_steady_eyes	They never miss a corner.
+19419	C	x2_tp_car_steady_eyes	They don't have corners, David. They have sky.
+19420	L	x2_tp_car_notes_sync	You can almost hear the notes in the way they drive.
+19421	C	x2_tp_car_notes_sync	Brake there, turn there, flat there.
+19422	L	x2_tp_car_notes_sync	Like a dance with a caller.
+19423	C	x2_tp_car_notes_sync	A barn dance!
+19424	L	x2_tp_car_notes_sync	Swing your partner, left three!
+19425	C	x2_tp_car_notes_sync	Do-si-do over the crest.
+19426	L	x2_tp_car_notes_sync	I'd watch that rally.
+19427	C	x2_tp_car_tiny_mistake	A tiny mistake there. Nobody at home would notice.
+19428	L	x2_tp_car_tiny_mistake	I noticed.
+19429	L	x2_tp_car_tiny_mistake	No. I'm pretending I did.
+19430	C	x2_tp_car_tiny_mistake	Honest again.
+19431	L	x2_tp_car_tiny_mistake	I'm the most honest man in rally broadcasting.
+19432	C	x2_tp_car_tiny_mistake	You told a man you're an accountant.
+19433	L	x2_tp_car_favorite_bit	What's your favorite part of a stage?
+19434	C	x2_tp_car_favorite_bit	The bit right before a split. Everything tightens up.
+19435	L	x2_tp_car_favorite_bit	Mine's the first corner. The first real test.
+19436	C	x2_tp_car_favorite_bit	The first corner is scary.
+19437	L	x2_tp_car_favorite_bit	All the good things are scary.
+19438	C	x2_tp_car_favorite_bit	Is that another fridge magnet?
+19439	L	x2_tp_car_favorite_bit	It will be. I'm having it made.
+19440	C	x2_tp_car_ear_plugs	Imagine the noise in there without the helmets.
+19441	L	x2_tp_car_ear_plugs	Your ears would ring for a week.
+19442	C	x2_tp_car_ear_plugs	Like after a Jimmie report.
+19443	L	x2_tp_car_ear_plugs	Jimmie is louder than a rally car.
+19444	C	x2_tp_car_ear_plugs	Jimmie is louder than two rally cars.
+19445	L	x2_tp_car_ear_plugs	He's a whole rally on his own.
+19446	L	x2_tp_car_physics	How do the tyres hold on like that?
+19447	C	x2_tp_car_physics	Physics.
+19448	L	x2_tp_car_physics	That's not an answer.
+19449	C	x2_tp_car_physics	It's the only answer.
+19450	L	x2_tp_car_physics	I failed physics.
+19451	C	x2_tp_car_physics	I know. You told me the moon was made of rock and cheese.
+19452	L	x2_tp_car_physics	Partly cheese. I stand by that.
+19453	C	x2_tp_car_imagine_mud	Can you imagine washing that car tonight?
+19454	L	x2_tp_car_imagine_mud	Hours.
+19455	C	x2_tp_car_imagine_mud	Every crack full of the stage.
+19456	L	x2_tp_car_imagine_mud	I'd leave it dirty. It looks faster.
+19457	C	x2_tp_car_imagine_mud	Your car's always dirty.
+19458	L	x2_tp_car_imagine_mud	So it always looks fast.
+19459	C	x2_tp_car_imagine_mud	It looks abandoned, David.
+19460	L	x2_tp_car_through_village	I love it when the stage goes through a village.
+19461	C	x2_tp_car_through_village	People on their doorsteps.
+19462	L	x2_tp_car_through_village	Grandmas in the windows.
+19463	C	x2_tp_car_through_village	Dogs barking at the cars.
+19464	L	x2_tp_car_through_village	Kids on the walls.
+19465	C	x2_tp_car_through_village	A whole village out to watch.
+19466	L	x2_tp_car_through_village	Best day of the year for them.
+19467	C	x2_tp_car_left_or_right	Do you think drivers prefer left corners or right corners?
+19468	L	x2_tp_car_left_or_right	Right ones. You can see more.
+19469	C	x2_tp_car_left_or_right	I think left. Better for the co-driver's view.
+19470	L	x2_tp_car_left_or_right	Right!
+19471	C	x2_tp_car_left_or_right	Left!
+19472	L	x2_tp_car_left_or_right	It depends on the driver.
+19473	C	x2_tp_car_left_or_right	That's the diplomatic answer.
+19474	L	x2_tp_car_left_or_right	I'm learning diplomacy. From you.
+19475	L	x2_tp_car_holding_breath	I've been holding my breath for this whole section.
+19476	C	x2_tp_car_holding_breath	Breathe, David.
+19477	L	x2_tp_car_holding_breath	I can't! Something might happen!
+19478	C	x2_tp_car_holding_breath	Something will happen if you pass out.
+19479	L	x2_tp_car_holding_breath	Okay, okay. Breathing.
+19480	C	x2_tp_car_holding_breath	In through the nose.
+19481	L	x2_tp_car_holding_breath	That's a yoga thing, isn't it?
+19482	C	x2_tp_car_holding_breath	It's a staying conscious thing.
+19483	C	x2_tp_car_old_road	These roads have been used for rallies for decades.
+19484	L	x2_tp_car_old_road	All those cars, all those years.
+19485	C	x2_tp_car_old_road	All those little marks on the road.
+19486	L	x2_tp_car_old_road	History.
+19487	C	x2_tp_car_old_road	History you can drive on.
+19488	C	x2_tp_car_old_road	I have my moments too.
+19489	L	x2_tp_car_nerves_of_steel	Nerves of steel in that car.
+19490	C	x2_tp_car_nerves_of_steel	And hands of silk.
+19491	L	x2_tp_car_nerves_of_steel	Steel and silk.
+19492	C	x2_tp_car_nerves_of_steel	That sounds like a perfume.
+19493	L	x2_tp_car_nerves_of_steel	"Steel and Silk, by David."
+19494	C	x2_tp_car_nerves_of_steel	It would smell like iced coffee and cheese puffs.
+19495	L	x2_tp_car_nerves_of_steel	Best-selling.
+19496	C	x2_tp_car_through_gap	That was a tight little gap between the trees.
+19497	L	x2_tp_car_through_gap	Like threading a needle.
+19498	C	x2_tp_car_through_gap	Can you thread a needle?
+19499	L	x2_tp_car_through_gap	No. My mum does it for me.
+19500	C	x2_tp_car_through_gap	You're forty-three, David.
+19501	L	x2_tp_car_through_gap	And my buttons are perfect. Because of her.
+19502	L	x2_tp_car_quiet_section	A quieter section now. Not much happening.
+19503	C	x2_tp_car_quiet_section	That's when it gets dangerous. Your mind wanders.
+19504	L	x2_tp_car_quiet_section	My mind is always wandering.
+19505	C	x2_tp_car_quiet_section	Where is it now?
+19506	L	x2_tp_car_quiet_section	The burger van. Van two.
+19507	C	x2_tp_car_quiet_section	You've never even been to van two.
+19508	L	x2_tp_car_quiet_section	I've been there in my heart.
+19509	C	x2_tp_car_spectator_spot	If you were a spectator here, where would you stand?
+19510	L	x2_tp_car_spectator_spot	Right at the outside of a fast corner.
+19511	C	x2_tp_car_spectator_spot	That's the dangerous spot!
+19512	L	x2_tp_car_spectator_spot	Behind a big rock. Safely.
+19513	C	x2_tp_car_spectator_spot	I'd be on a hill, far away, with binoculars.
+19514	L	x2_tp_car_spectator_spot	And a flask.
+19515	C	x2_tp_car_spectator_spot	And a flask of tea. Obviously.
+19516	L	x2_tp_car_good_rhythm	They've found a lovely rhythm.
+19517	C	x2_tp_car_good_rhythm	You could set a metronome to it.
+19518	L	x2_tp_car_good_rhythm	Tick, tock, corner, corner.
+19519	C	x2_tp_car_good_rhythm	Your guitar teacher would approve.
+19520	L	x2_tp_car_good_rhythm	You're the one learning guitar!
+19521	C	x2_tp_car_good_rhythm	Oh, right. My teacher would approve.
+19522	C	x2_tp_car_the_seat_fit	Every rally seat is made for the driver's shape.
+19523	L	x2_tp_car_the_seat_fit	Like a glove.
+19524	C	x2_tp_car_the_seat_fit	Like a mold.
+19525	L	x2_tp_car_the_seat_fit	Mine would be a beanbag.
+19526	C	x2_tp_car_the_seat_fit	You'd need a beanbag for your knees.
+19527	L	x2_tp_car_the_seat_fit	The deckchair again.
+19528	L	x2_tp_car_drivers_lunch	You know what I'd want after a run like this? A big lunch.
+19529	C	x2_tp_car_drivers_lunch	You want a big lunch after anything.
+19530	L	x2_tp_car_drivers_lunch	After waking up.
+19531	C	x2_tp_car_drivers_lunch	After breakfast.
+19532	L	x2_tp_car_drivers_lunch	After lunch!
+19533	L	x2_tp_car_drivers_lunch	Second lunch is a real meal, Ava.
+19534	C	x2_tp_car_horn_wave	Wouldn't it be nice if they could wave at the fans?
+19535	L	x2_tp_car_horn_wave	A little thumbs up out of the window.
+19536	C	x2_tp_car_horn_wave	At a hundred and forty.
+19537	L	x2_tp_car_horn_wave	Very quick thumbs up.
+19538	C	x2_tp_car_horn_wave	The fans would love it.
+19539	L	x2_tp_car_horn_wave	The marshals would hate it.
+19540	C	x2_tp_car_feels_long	It's the same length as always.
+19541	L	x2_tp_car_feels_long	It feels longer.
+19542	C	x2_tp_car_feels_long	Because you're hungry.
+19543	L	x2_tp_car_feels_long	Everything feels longer when I'm hungry.
+19544	C	x2_tp_car_feels_long	Have a biscuit.
+19545	L	x2_tp_car_feels_long	Not ginger.
+19546	C	x2_tp_car_feels_long	It's only ginger.
+19547	L	x2_tp_car_feels_long	Then the stage will stay long.
+19548	C	x2_tp_sd_last_cars	Let's see who's still to come.
+19549	L	x2_tp_sd_last_cars	Plenty of names left.
+19550	C	x2_tp_sd_last_cars	Plenty of chances to change the board.
+19551	L	x2_tp_sd_last_cars	Every name is a story.
+19552	C	x2_tp_sd_last_cars	That's your grandad's advice.
+19553	L	x2_tp_sd_last_cars	Talk to everyone. Everyone has a story.
+19554	C	x2_tp_sd_last_cars	Your grandad was a wise man.
+19555	L	x2_tp_sd_rewind	If you could watch one run again from today, which one?
+19556	C	x2_tp_sd_rewind	The close one. The tenths.
+19557	L	x2_tp_sd_rewind	I'd watch them all again.
+19558	L	x2_tp_sd_rewind	On a big screen. With popcorn.
+19559	C	x2_tp_sd_rewind	And cheese puffs.
+19560	L	x2_tp_sd_rewind	And you. On the other end of the sofa.
+19561	C	x2_tp_sd_tidy_desk	Quiet moment. I'm tidying your desk.
+19562	L	x2_tp_sd_tidy_desk	Don't touch the sandwich!
+19563	C	x2_tp_sd_tidy_desk	It's going.
+19564	L	x2_tp_sd_tidy_desk	It's a vintage sandwich!
+19565	C	x2_tp_sd_tidy_desk	It's leaving, David.
+19566	L	x2_tp_sd_tidy_desk	Goodbye, sandwich. You were a good sandwich.
+19567	L	x2_tp_sd_stretch	Let's stretch while we wait.
+19568	L	x2_tp_sd_stretch	Arms up!
+19569	C	x2_tp_sd_stretch	Okay, arms up.
+19570	L	x2_tp_sd_stretch	Touch your toes!
+19571	C	x2_tp_sd_stretch	You can't touch your toes.
+19572	L	x2_tp_sd_stretch	I can touch my knees. That's close to my toes.
+19573	C	x2_tp_sd_gossip	Any gossip from the service park?
+19574	L	x2_tp_sd_gossip	Somebody's mechanic proposed to their girlfriend this morning.
+19575	C	x2_tp_sd_gossip	No! At the rally?
+19576	L	x2_tp_sd_gossip	Under a car. On the trolley.
+19577	C	x2_tp_sd_gossip	Did she say yes?
+19578	L	x2_tp_sd_gossip	She said yes. Then asked him to get out from under the car.
+19579	L	x2_tp_sd_bets_on	Quick bet. Next car, faster or slower than the one before?
+19580	C	x2_tp_sd_bets_on	Faster.
+19581	L	x2_tp_sd_bets_on	Slower.
+19582	C	x2_tp_sd_bets_on	Loser makes tea.
+19583	C	x2_tp_sd_bets_on	Then you should stop betting.
+19584	L	x2_tp_sd_bets_on	I'm a hopeful man.
+19585	C	x2_tp_sd_window_rain	Is it raining outside?
+19586	L	x2_tp_sd_window_rain	Let me look. Hmm. It's either rain or a pigeon.
+19587	C	x2_tp_sd_window_rain	Which?
+19588	L	x2_tp_sd_window_rain	It's a pigeon. In the rain.
+19589	C	x2_tp_sd_window_rain	So both.
+19590	L	x2_tp_sd_window_rain	Both! We've done it again!
+19591	L	x2_tp_chile_wine	Chile is famous for its wine.
+19592	C	x2_tp_chile_wine	And its mountains. The Andes are right there.
+19593	L	x2_tp_chile_wine	Wine and mountains.
+19594	C	x2_tp_chile_wine	A glass of red with a view.
+19595	L	x2_tp_chile_wine	After the rally.
+19596	C	x2_tp_chile_wine	After the rally, David.
+19597	C	x2_tp_germany_bread	Have you had the bread in Germany?
+19598	L	x2_tp_germany_bread	The dark one, with the seeds?
+19599	C	x2_tp_germany_bread	Heavy enough to use as a wheel chock.
+19600	L	x2_tp_germany_bread	You could block a car with it!
+19601	C	x2_tp_germany_bread	I've seen a mechanic do it.
+19602	L	x2_tp_germany_bread	German bread. Strong and useful.
+19603	L	x2_tp_italy_hands	Italians talk with their hands.
+19604	C	x2_tp_italy_hands	So do you.
+19605	L	x2_tp_italy_hands	I'm an honorary Italian.
+19606	C	x2_tp_italy_hands	You'd fit right in.
+19607	L	x2_tp_italy_hands	Loud, passionate, love of food.
+19608	C	x2_tp_italy_hands	And coffee in the wrong size.
+19609	L	x2_tp_italy_hands	The bucket. I stand by the bucket.
+19610	C	x2_tp_thierache_quiet_farms	The farms here are so peaceful.
+19611	L	x2_tp_thierache_quiet_farms	Cows, fields, little churches.
+19612	C	x2_tp_thierache_quiet_farms	And then a rally car.
+19613	L	x2_tp_thierache_quiet_farms	The cows don't even look up.
+19614	C	x2_tp_thierache_quiet_farms	They've seen it all before.
+19615	L	x2_tp_thierache_quiet_farms	Experienced cows.
+19616	C	x2_tp_wrc_clever	The top cars have more computers than a spaceship.
+19617	L	x2_tp_wrc_clever	But they still need a human to drive them.
+19618	L	x2_tp_wrc_clever	Robots would never get the vibe.
+19619	C	x2_tp_wrc_clever	The vibe?
+19620	L	x2_tp_wrc_clever	You need a soul to cut a corner, Ava.
+19621	L	x2_tp_rally2_future	These are the cars a lot of young drivers start in.
+19622	C	x2_tp_rally2_future	The proving ground.
+19623	L	x2_tp_rally2_future	Do well here, and everyone notices.
+19624	C	x2_tp_rally2_future	Like a job interview, at a hundred and fifty.
+19625	L	x2_tp_rally2_future	Don't spill water on the producer.
+19626	C	x2_tp_rally2_future	That's very specific advice.
+19627	C	x2_tp_rally4_cute	The small cars are so cute.
+19628	L	x2_tp_rally4_cute	Cute and quick.
+19629	C	x2_tp_rally4_cute	Like a terrier, you said.
+19630	L	x2_tp_rally4_cute	Or a hamster.
+19631	C	x2_tp_rally4_cute	A hamster?
+19632	L	x2_tp_rally4_cute	A very fast hamster in a little wheel.
+19633	L	x2_tp_groupa_legends	These cars made a whole generation fall in love with rally.
+19634	C	x2_tp_groupa_legends	Including you.
+19635	L	x2_tp_groupa_legends	Including me. I had the posters.
+19636	L	x2_tp_groupa_legends	Every wall. My mum had to paint around them.
+19637	C	x2_tp_groupa_legends	You never took them down?
+19638	L	x2_tp_groupa_legends	They're still there. Mum calls it the rally room.
+19639	C	x2_tp_classic_smell	Old cars have a smell, you know.
+19640	L	x2_tp_classic_smell	Petrol and leather.
+19641	C	x2_tp_classic_smell	And a bit of rust.
+19642	L	x2_tp_classic_smell	My dad's car smelled like that.
+19643	C	x2_tp_classic_smell	Nostalgia, in a smell.
+19644	L	x2_tp_classic_smell	Like Doris. Doris smelled of country music.
+19645	C	colour_chat	The hardest part of a stage is often the bit that looks easy on paper.
+19646	C	colour_chat	A lot of drivers say the first kilometer tells them everything about the day.
+19647	C	colour_chat	Watch the hands. The less they move, the faster it usually is.
+19648	C	colour_chat	You can't fake confidence on a rally stage. The road finds you out.
+19649	C	colour_chat	The best co-drivers read the notes a fraction early, so the driver's never surprised.
+19650	C	colour_chat	A good run doesn't feel fast from the inside. It feels calm.
+19651	C	colour_chat	People think it's all about bravery. Most of it is patience.
+19652	C	colour_chat	There's a saying in rally: you win on the straights you don't crash on.
+19653	C	colour_chat	Every crest is a little act of faith.
+19654	C	colour_chat	The road changes every time a car goes through. Nobody drives the same stage twice.
+19655	C	colour_chat	It's amazing how much a driver can hear. Gravel under the car, the engine, the notes, all at once.
+19656	C	colour_chat	I always say the co-driver is the only person in the car who knows where it's going.
+19657	C	colour_chat	When a car sounds smooth, it usually is fast.
+19658	C	colour_chat	The best drivers make their mistakes early in the week, not on the day.
+19659	C	colour_chat	You learn more from one wet stage than from ten dry ones.
+19660	C	colour_chat	I love watching how drivers adapt when the road surprises them.
+19661	C	colour_chat	The time is lost in the slow corners, not the fast ones.
+19662	C	colour_chat	Some drivers are fast everywhere. Most are fast somewhere.
+19663	C	colour_chat	The engine's working, the tyres are working, and so is the brain. Every second.
+19664	C	colour_chat	A rally car is a whole team's work, in two seats.
+19665	C	colour_chat	You can tell a lot about a driver by how early they get on the throttle.
+19666	C	colour_chat	Nobody remembers the time lost carefully. Everyone remembers the crash.
+19667	C	colour_chat	I've always thought the bravest thing in rally is lifting when you need to.
+19668	C	colour_chat	Smooth inputs keep the tyres happy. Happy tyres are fast tyres.
+19669	C	colour_chat	There's a rhythm to a good stage, like a song you know by heart.
+19670	C	colour_chat	A lot of drivers write their own notes in their own language. A little secret code.
+19671	C	colour_chat	The notes are a map of the driver's mind, really.
+19672	C	colour_chat	A clean run is worth more than a heroic one.
+19673	C	colour_chat	Some corners you can see. Some you have to feel.
+19674	C	colour_chat	Every stage has one corner that decides it. You just don't know which until afterwards.
+19675	C	colour_chat	Drivers talk about the car "breathing" over bumps. It's a lovely way of putting it.
+19676	C	colour_chat	The suspension is doing more work than anyone in the car.
+19677	C	colour_chat	You can't drive a stage angry. It always goes wrong.
+19678	C	colour_chat	I always watch the first few corners. That's where the nerves show.
+19679	C	colour_chat	When it's going well, they say the corners come to them.
+19680	C	colour_chat	Some of the fastest drivers I've met are the calmest people off the stage.
+19681	C	colour_chat	A good co-driver can calm a driver down with just the tone of their voice.
+19682	C	colour_chat	It's not just reading. It's timing. A note too early is as bad as one too late.
+19683	C	colour_chat	Ask any driver, the scariest bit is the bit they've never seen before.
+19684	C	colour_chat	Every driver has a corner they hate. They'll never tell you which one.
+19685	C	colour_chat	Momentum is everything on a stage like this.
+19686	C	colour_chat	The car is always talking. The good drivers listen.
+19687	C	colour_chat	You can't make up time on a stage. You can only stop losing it.
+19688	C	colour_chat	It's a sport of tiny margins and enormous courage.
+19689	C	colour_chat	The difference between a good line and a great one is about a meter.
+19690	C	colour_chat	I love how every driver takes a slightly different line through the same corner.
+19691	C	colour_chat	In rally, the road is the opponent. Not the other drivers.
+19692	C	colour_chat	A good recce is half the result.
+19693	C	colour_chat	Some drivers like to attack the start. Others build into it. Both work.
+19694	C	colour_chat	There's nothing lonelier than a long straight when you're losing time.
+19695	C	colour_chat	The best drivers can tell you exactly where they lost every tenth.
+19696	C	colour_chat	Rally drivers have incredible memories. Hundreds of corners, all filed away.
+19697	C	colour_chat	Trust takes years to build in a car. And one bad note to lose.
+19698	C	colour_chat	Brakes win stages. Engines just get you to the next corner.
+19699	C	colour_chat	It's not the car that's fast. It's the person driving it.
+19700	C	colour_chat	A car that's set up well makes the driver look good.
+19701	C	colour_chat	A lot of the work happens the night before, studying the notes.
+19702	C	colour_chat	Even the best drivers get butterflies at the start line.
+19703	C	colour_chat	You can tell when a driver is enjoying it. The car looks happy.
+19704	C	colour_chat	I always think of a stage as a conversation between the driver and the road.
+19705	C	colour_chat	In rally, you're racing a ghost: the clock.
+19706	C	colour_chat	A rally car's cockpit is one of the busiest places on Earth.
+19707	C	colour_chat	The co-driver's voice becomes the driver's thoughts.
+19708	C	colour_chat	Pace notes are written in a code you could never read without years of practice.
+19709	C	colour_chat	A tidy driver is often quicker than a spectacular one.
+19710	C	colour_chat	The road surface changes all day. The first cars and the last cars get different stages.
+19711	C	colour_chat	Some roads look friendly. They aren't.
+19712	C	colour_chat	There's a reason they call it a special stage. Every one is different.
+19713	C	colour_chat	A little bit of oversteer is fun. A lot of it is expensive.
+19714	C	colour_chat	It's the hundred little decisions that make a fast run.
+19715	C	colour_chat	Every driver has a different way of saying "I'm in trouble."
+19716	C	colour_chat	Rally rewards the people who keep going.
+19717	C	colour_chat	You can lose a stage in one corner. You can't win it in one corner.
+19718	C	colour_chat	Watching the line through a fast section tells you who's confident.
+19719	C	colour_chat	I always look at how they handle the bumps. That's where the experience shows.
+19720	C	colour_chat	Setting a car up is half science and half guesswork.
+19721	C	colour_chat	Fast drivers look far ahead. Slow drivers look at the bonnet.
+19722	C	colour_chat	A good stage time comes from a good rhythm, not from heroics.
+19723	C	colour_chat	There's a quiet bravery to keeping it neat when everyone else is going wild.
+19724	C	colour_chat	The real speed is in the exits.
+19725	C	colour_chat	Some days the car just feels right. Those are the days you remember.
+19726	C	colour_chat	When everything flows, the driver barely thinks. It just happens.
+19727	C	colour_chat	The best co-drivers make it sound easy. It isn't.
+19728	C	colour_chat	In rally, a second is an age.
+19729	C	colour_chat	I'd love to spend one day in the car with a top crew. Just to listen.
+19730	C	colour_chat	A lot of rally is managing what you can't control.
+19731	C	colour_chat	There's no such thing as a boring stage. Only a stage you haven't understood yet.
+19732	C	colour_chat	Some roads punish the brave. Others reward them. You have to know which is which.
+19733	C	colour_chat	Rally drivers can feel a puncture before it's even fully flat.
+19734	C	colour_chat	The steering tells you everything about the grip.
+19735	C	colour_chat	Every corner is a question. The driver has half a second to answer.
+19736	C	colour_chat	I always admire drivers who hold back when the road says hold back.
+19737	C	colour_chat	You can see the experienced drivers saving the car where it doesn't cost time.
+19738	C	colour_chat	Everyone wants a perfect run. Hardly anyone gets one.
+19739	C	colour_chat	The first split is about confidence. The last split is about nerve.
+19740	C	colour_chat	In rally, overconfidence is the fastest way into a ditch.
+19741	C	colour_chat	Good drivers make the car look heavy and planted. That's a skill.
+19742	C	colour_chat	The faster you go, the further ahead you have to look.
+19743	C	colour_chat	The best compliment for a driver is "you made that look easy."
+19744	C	colour_chat	Rally is the only sport where you race against your own notes.
+19745	C	colour_chat	When the notes and the road match perfectly, it's like magic.
+19746	C	colour_chat	It's a sport where the quiet ones often surprise you.
+19747	C	colour_chat	Some of the most important seconds come right off the start line.
+19748	C	colour_chat	You learn a lot about a driver from how they react after a mistake.
+19749	C	colour_chat	A driver who never makes mistakes isn't pushing hard enough. Or so they say.
+19750	C	colour_chat	Rally is a sport of trust: in the car, in the notes, in yourself.
+19751	C	colour_chat	Every stage has a personality. Some are friendly, some are moody.
+19752	C	colour_chat	The most underrated skill in rally? Reading the grip from the steering.
+19753	C	colour_chat	I love the moment a driver commits to a fast corner. You can see it.
+19754	C	colour_chat	The best way to go fast is to stay calm.
+19755	C	colour_chat	There's an art to carrying speed without scrubbing it off.
+19756	C	colour_chat	Watch how early they turn in. That's where the speed is.
+19757	C	colour_chat	Every surface tells a story about who's been through before.
+19758	C	colour_chat	Concentration is the rarest resource in a rally car.
+19759	C	colour_chat	When drivers say "I left time out there," they mean confidence, not speed.
+19760	C	colour_chat	The calm drivers are usually the quick ones.
+19761	C	colour_chat	It's amazing what the human brain can process at this speed.
+19762	C	colour_chat	In a rally car, a minute feels like ten.
+19763	C	colour_chat	Every driver has a sweet spot. Find it, and you fly.
+19764	C	colour_chat	A good finish starts with a good first corner.
+19765	C	colour_chat	I always think about the people who build these stages. The care that goes into it.
+19766	C	colour_chat	Rallying is a team sport played by two people and a stopwatch.
+19767	C	colour_chat	The road keeps everybody honest.
+19768	C	colour_chat	You'll never see two runs exactly the same. That's what I love about it.
+19769	C	colour_chat	The stopwatch doesn't care how good it looked.
+19770	C	colour_chat	There's no hiding place on a rally stage.
+19771	C	colour_chat	A good driver plays the long game, even on a short stage.
+19772	C	colour_chat	Grip is a currency. Spend it wisely.
+19773	C	colour_chat	It's not about being the fastest at every corner. It's about never being slow.
+19774	C	colour_chat	The fastest line isn't always the shortest one.
+19775	C	colour_chat	The road reads you as much as you read the road.
+19776	C	colour_chat	I've always believed patience is a kind of speed.
+19777	C	colour_chat	Some drivers drive with their heart. Some with their head. The best use both.
+19778	C	colour_chat	I love seeing a driver find their flow halfway through a stage.
+19779	C	colour_chat	If you're thinking about the time, you're not thinking about the corner.
+19780	C	colour_chat	Speed comes when you stop trying to force it.
+19781	C	colour_chat	It's all connected. A good entry, a good apex, a good exit.
+19782	C	colour_chat	A tiny lift in the right place can save a second further on.
+19783	C	colour_chat	Rally teaches you to commit and to forgive yourself, every few seconds.
+19784	C	colour_chat	I always say the stage is the real star of the show.
+19785	C	colour_chat	There's a lot of physics going on in there. And a lot of nerves.
+19786	C	colour_chat	A heavy car on a light road. That's the challenge.
+19787	C	colour_chat	They're feeling every bump through the seat.
+19788	C	colour_chat	A stage can look very different at the finish than it did at the start.
+19789	C	colour_chat	Some sections reward precision, some reward courage.
+19790	C	colour_chat	You can almost see the driver's thoughts in the way the car moves.
+19791	C	colour_chat	A lot of people think rally is chaos. It's actually incredibly precise.
+19792	C	colour_chat	Every driver has a favorite note. Usually the one that says "flat."
+19793	C	colour_chat	The co-driver is a navigator, a timekeeper and a therapist, all at once.
+19794	C	colour_chat	I love the way the car settles before a big corner. Like a cat before a jump.
+19795	C	colour_chat	The real heroes are the ones who finish when everything's against them.
+19796	C	colour_chat	It's a game of inches, at a hundred and fifty.
+19797	C	colour_chat	No two corners are the same, even if the notes say they are.
+19798	C	colour_chat	The road always has the last word.
+19799	C	colour_chat	You can see the difference when someone's driving a stage they know well.
+19800	C	colour_chat	The best drivers can switch from attack to defense in a heartbeat.
+19801	C	colour_chat	A clean exit is worth more than a brave entry.
+19802	C	colour_chat	Every corner they get right makes the next one easier.
+19803	C	colour_chat	The engine note is like a heartbeat. You can hear when it's stressed.
+19804	C	colour_chat	A rally stage is a story with a lot of chapters, all very short.
+19805	C	colour_chat	I always think the bravest people in rally are the ones holding the clipboards.
+19806	C	colour_chat	Every run is a lesson, even the fast ones.
+19807	C	colour_chat	It's never just one thing that makes a fast time. It's everything, all at once.
+19808	C	colour_chat	The tyres have a limit. The best drivers dance right on it.
+19809	C	colour_chat	Momentum is a good friend and a terrible enemy.
+19810	C	colour_chat	Watch the weight shift in the car. That's where the skill is.
+19811	C	colour_chat	A loose road asks for a soft touch.
+19812	C	colour_chat	On a road like this, the smallest mistake echoes for kilometers.
+19813	C	colour_chat	Some drivers love the fast stuff, some love the twisty stuff. Very few love both.
+19814	C	colour_chat	Rally is the closest thing to flying with your wheels on the ground.
+19815	C	colour_chat	If you want to understand rally, watch the co-driver's hands.
+19816	C	colour_chat	It's not about winning every corner. It's about not losing any.
+19817	C	colour_chat	Every great run has one moment where it nearly goes wrong.
+19818	C	colour_chat	It takes years to make a stage look this natural.
+19819	C	colour_chat	The good ones never look rushed.
+19820	C	colour_chat	You can't buy experience. You earn it, one stage at a time.
+19821	C	colour_chat	I always notice how quiet it gets when someone's really on it.
+19822	C	colour_chat	You can feel the tension in a run like this, even from here.
+19823	C	colour_chat	It's a test of nerve as much as skill.
+19824	C	colour_chat	What I love about rally is that anyone can have their day.
+19825	C	colour_chat	There's always more grip than you think. And always less than you want.
+19826	C	colour_chat	The fast drivers are often the ones having the most fun.
+19827	C	colour_chat	Steady hands, quick feet, clear head. That's the recipe.
+19828	C	colour_chat	Rally is about managing risk, not avoiding it.
+19829	C	colour_chat	It's a long day for the crews. Every stage counts.
+19830	C	colour_chat	There's no feeling like crossing the finish knowing you got it right.
+19831	C	colour_chat	I've seen drivers win stages on a flat tyre. Never underestimate anyone.
+19832	C	colour_chat	Some drivers are like metronomes. Same rhythm every corner.
+19833	C	colour_chat	Fast drivers are always a little bit scared. That's what keeps them fast.
+19834	C	colour_chat	Concentration like that is exhausting. They'll sleep well tonight.
+19835	C	colour_chat	The car's moving around, but they're keeping it in check.
+19836	C	colour_chat	Sometimes the best thing a driver can do is nothing at all. Just let the car settle.
+19837	C	colour_chat	It's lovely when a driver trusts the car enough to let it slide a little.
+19838	C	colour_chat	There's a fine line between committed and reckless. Good drivers stay on it.
+19839	C	colour_chat	Look at how smoothly they're feeding in the steering.
+19840	C	colour_chat	I'd love to know what's in their notes right now.
+19841	C	colour_chat	They're picking their way through this bit very carefully.
+19842	C	colour_chat	You can see them building confidence with every corner.
+19843	C	colour_chat	That's a very mature way to drive this section.
+19844	C	colour_chat	They're using the road well, but not too much of it.
+19845	C	colour_chat	A lot of drivers would be pushing harder there. Smart not to.
+19846	C	colour_chat	There's real composure in this run.
+19847	C	colour_chat	The car looks well balanced through here.
+19848	C	colour_chat	That's the kind of driving that wins over a long day.
+19849	C	colour_chat	They're letting the car flow. Not fighting it.
+19850	C	colour_chat	They're being very precise with their braking points.
+19851	C	colour_chat	That's textbook through there.
+19852	C	colour_chat	They know exactly where the grip is on this road.
+19853	C	colour_chat	It looks like they've driven this road a hundred times.
+19854	C	colour_chat	They're making it look like a Sunday drive. It isn't.
+19855	C	colour_funny	My driving instructor said I had a natural talent. For making him pray.
+19856	C	colour_funny	A rally car's interior has fewer comforts than my first apartment. Slightly fewer.
+19857	C	colour_funny	I once tried to read pace notes to my sat nav. It told me to turn around.
+19858	C	colour_funny	Co-drivers get paid to read out loud while being shaken like a cocktail.
+19859	C	colour_funny	If rally drivers did my weekly shop, I'd have it done in ninety seconds. With a dented trolley.
+19860	C	colour_funny	Every time I parallel park, I hear a co-driver in my head saying "don't cut."
+19861	C	colour_funny	Rally drivers don't have road rage. They have road enthusiasm.
+19862	C	colour_funny	I tried left-foot braking in my car. My coffee is still on the ceiling.
+19863	C	colour_funny	The only time I go flat out is towards the biscuit tin.
+19864	C	colour_funny	My GPS has given up on me. It now just says "good luck."
+19865	C	colour_funny	If I drove like this to work, I'd get there before I left.
+19866	C	colour_funny	A rally car has no cup holder. That's how you know it's serious.
+19867	C	colour_funny	I asked a driver if they ever get scared. They said, "Only of my co-driver."
+19868	C	colour_funny	The rally car's only luxury is a fire extinguisher.
+19869	C	colour_funny	I'd be a terrible rally driver. I'd stop to apologize to every tree.
+19870	C	colour_funny	The co-driver's job description: be calm, be accurate, don't be sick.
+19871	C	colour_funny	My dad says he could do this. My dad mows lawns at sixty miles an hour. So, maybe.
+19872	C	colour_funny	Rally cars are the only cars that look better dirty. Like my kitchen, I tell myself.
+19873	C	colour_funny	If you hear screaming from the car, that's just the co-driver saying "left four."
+19874	C	colour_funny	A rally helmet is the only hat David can't argue with.
+19875	C	colour_funny	They say driving a rally car is like dancing. I dance like a filing cabinet falling down stairs.
+19876	C	colour_funny	I once got lost in a car park with a map, a sat nav and a man pointing.
+19877	C	colour_funny	The most dangerous thing in my car is the bag of sweets on the passenger seat.
+19878	C	colour_funny	If my car had a co-driver, it would just say "Ava, that's the wrong lane" all day.
+19879	C	colour_funny	The co-driver reads the notes. The driver ignores half of them. Like a marriage, I'm told.
+19880	C	colour_funny	In rally, a "short straight" is about the length of my patience on a Monday.
+19881	C	colour_funny	I'd like to see a rally car do the school run. It'd be quick. Very bumpy, but quick.
+19882	C	colour_funny	Rally fans are the only people who are happy to be covered in mud.
+19883	C	colour_funny	My neighbor thinks I'm a race car driver. I just park badly with confidence.
+19884	C	colour_funny	If I wrote pace notes for my kitchen, they'd say "caution, David's sandwich."
+19885	C	colour_funny	Every rally car is held together by engineering, tape and a little bit of hope.
+19886	C	colour_funny	I tried to give my cat pace notes. She left the room.
+19887	C	colour_funny	The only stage I've ever won is the stage of bringing the most snacks.
+19888	C	colour_funny	Rally rule number one: never trust a puddle.
+19889	C	colour_funny	The best thing about rally is nobody asks you to indicate.
+19890	C	colour_funny	Some drivers have a lucky charm. I have a lucky biscuit. It's long gone.
+19891	C	colour_funny	David says he could drive this. David can't drive past a bakery.
+19892	C	colour_funny	If I was a co-driver, my notes would just be "please, please, please."
+19893	C	colour_funny	I asked a mechanic how long a repair would take. He said "how long have you got?"
+19894	C	colour_funny	Rally cars do zero to a hundred faster than I do zero to awake.
+19895	C	colour_funny	The first rule of the co-driver: never say "oops" into the intercom.
+19896	C	colour_funny	I've been in a rally car once. I said "oh my goodness" forty-one times. I counted afterwards.
+19897	C	colour_funny	Rally is the only sport where hitting a hedge counts as character building.
+19898	C	colour_funny	My mum asks if they have to stop at red lights on the stage. I've stopped explaining.
+19899	C	colour_funny	They go sideways on purpose. I go sideways in my car by accident, on ice, in a panic.
+19900	C	colour_funny	Rally drivers have a sixth sense. I have a sixth biscuit.
+19901	C	colour_funny	The crowd gets covered in gravel and says "thank you." That's love.
+19902	C	colour_funny	You know you're a rally fan when you judge every roundabout by its racing line.
+19903	C	colour_funny	If my life had pace notes, it would say "caution, Monday."
+19904	C	colour_funny	I think the trees on these stages should get a medal for bravery.
+19905	C	colour_fact	Rally stages are timed individually, so every car runs against the clock, not each other.
+19906	C	colour_fact	A pace note number usually tells the driver how fast or tight a corner is.
+19907	C	colour_fact	In a rally, the stages are linked by road sections where cars must follow normal traffic rules.
+19908	C	colour_fact	Rally co-drivers often check the timing cards at every control. A late arrival means a penalty.
+19909	C	colour_fact	The word rally comes from the French "rallier", meaning to gather together.
+19910	C	colour_fact	A special stage is a closed road used only for the competition.
+19911	C	colour_fact	In most rallies, the order on the road changes as the event goes on.
+19912	C	colour_fact	Running first on a loose road usually means sweeping the gravel for everyone behind.
+19913	C	colour_fact	Rally crews do a recce before the event, driving the stages slowly to write their notes.
+19914	C	colour_fact	Studded tyres for snow can have hundreds of metal studs each.
+19915	C	colour_fact	A rally car's roll cage is built into the body, making the whole car much stiffer.
+19916	C	colour_fact	Many co-drivers start as drivers, and many drivers have been co-drivers.
+19917	C	colour_fact	A rally stage can be anything from two kilometers to more than fifty.
+19918	C	colour_fact	The handbrake in a rally car is usually a long vertical lever, close to the gear stick.
+19919	C	colour_fact	Rally tyres for gravel are narrower than tarmac tyres, to cut through the loose surface.
+19920	C	colour_fact	Anti-lag systems keep the turbo spinning when the driver lifts off, for instant power.
+19921	C	colour_fact	Sequential gearboxes let drivers change gear with a simple push or pull.
+19922	C	colour_fact	Some rally stages have been used for decades and have names every fan knows.
+19923	C	colour_fact	Night stages are lit only by the cars' own lights. The light pods can turn night into day.
+19924	C	colour_fact	Many rally drivers practice in snow every winter to sharpen their car control.
+19925	C	colour_fact	Pace notes can describe corners, crests, jumps, bumps and even where not to cut.
+19926	C	colour_fact	A "caution" in the notes means something on the road could catch the driver out.
+19927	C	colour_fact	"Don't cut" in the notes usually means there's a rock or a ditch on the inside.
+19928	C	colour_fact	A rally car's suspension can travel much further than a road car's.
+19929	C	colour_fact	Gravel rally cars often run with a skid plate under the car, to protect the engine.
+19930	C	colour_fact	Rally drivers wear a head and neck support device, attached to the helmet.
+19931	C	colour_fact	The intercom in a rally car connects the two helmets, so the notes can be heard over the engine.
+19932	C	colour_fact	On some stages, drivers start at intervals of one or two minutes.
+19933	C	colour_fact	Many famous rally drivers began in small front-wheel drive cars.
+19934	C	colour_fact	Rally tyres can be hand cut to change their grip for different conditions.
+19935	C	colour_fact	A rally car's fuel tank is usually a special safety cell, built to resist damage.
+19936	C	colour_fact	Weight transfer is one of the most important tools a rally driver has.
+19937	C	colour_fact	The Scandinavian flick uses the car's weight to swing the rear around into a corner.
+19938	C	colour_fact	Some rallies have a super special stage with two cars side by side.
+19939	C	colour_fact	A stage is usually closed hours before the first car arrives, for safety checks.
+19940	C	colour_fact	Gravel crews drive the stages ahead of the field and can warn about changes on the road.
+19941	C	colour_fact	Rally drivers often shake down a car on a test stage before the event begins.
+19942	C	colour_fact	Rally service parks are where mechanics fix the cars between loops of stages.
+19943	C	colour_fact	Mechanics often only have a short, timed window to work on a car in service.
+19944	C	colour_fact	A rally weekend can have more than twenty stages, spread over several days.
+19945	L	funny_drive	If I drove like this, the neighbors would start a petition. A big one.
+19946	L	funny_drive	My car would fall apart just looking at this road.
+19947	L	funny_drive	I'd be in the trees by now. I'd be living in the trees.
+19948	L	funny_drive	This is what my mind thinks I look like when I take a roundabout.
+19949	L	funny_drive	If my mum saw me drive like that, she'd ground me. At forty-three.
+19950	L	funny_drive	I couldn't do this with a map, a guide and a week's notice.
+19951	L	funny_drive	That's the kind of driving that makes insurance companies cry.
+19952	L	funny_drive	My knuckles are white and I'm sitting in the booth.
+19953	L	funny_drive	If I tried that, the car would file a complaint.
+19954	L	funny_drive	The trees out there have seen some things today.
+19955	L	funny_drive	That co-driver deserves a pay rise. And a lie down.
+19956	L	funny_drive	I get nervous reversing out of my driveway.
+19957	L	funny_drive	That's like threading a needle. While riding a horse. In the rain.
+19958	L	funny_drive	They're braver than me. I check under the bed for socks.
+19959	L	funny_drive	If my car could do that, I'd name it after a superhero.
+19960	L	funny_drive	I bet that co-driver has the strongest stomach in the world.
+19961	L	funny_drive	That's not driving. That's poetry. Loud poetry.
+19962	L	funny_drive	I've seen less commitment in a wedding.
+19963	L	funny_drive	The road doesn't stand a chance.
+19964	L	funny_drive	I couldn't take a corner like that on a bicycle.
+19965	L	funny_drive	They're driving like the burger van's closing in five minutes.
+19966	L	funny_drive	If I drove like that, my sat nav would just start crying.
+19967	L	funny_drive	I'm going to pretend I could do that. Just for a second. Okay, I can't.
+19968	L	funny_drive	My hair's standing up just watching. Well, more than usual.
+19969	L	funny_drive	That's how I imagine myself driving to the shops.
+19970	L	funny_drive	The marshals deserve a medal for standing that close.
+19971	L	funny_drive	That road's narrower than my hotel corridor. And they're flat out.
+19972	L	funny_drive	I'd need three co-drivers and a priest.
+19973	L	funny_drive	If I took that corner like that, I'd still be spinning now.
+19974	L	funny_drive	Somewhere a driving instructor is fainting.
+19975	L	funny_drive	That car's moving like it's late for dinner.
+19976	L	funny_drive	I bet the co-driver's pen is shaking.
+19977	L	funny_drive	I've never seen anyone in such a hurry outside of a January sale.
+19978	L	funny_drive	That's the most determined thing I've seen since my dad's lawnmower final.
+19979	L	funny_drive	If my wardrobe was built that well, it would have a back.
+19980	L	funny_drive	That's the kind of driving that makes a sheep look up.
+19981	L	funny_drive	If they keep that up, they'll need a cold shower and a hot meal.
+19982	L	funny_drive	They've got more nerve than I have socks.
+19983	L	funny_drive	Watching this, I feel like I need a seatbelt in the booth.
+19984	L	funny_drive	I've parked worse than that standing still.
+19985	L	funny_drive	I'd love to see the onboard heart rate monitor right now. Actually, maybe not.
+19986	L	funny_drive	That's the opposite of how I drive in the rain.
+19987	L	funny_drive	That's further sideways than my diet plans.
+19988	L	funny_drive	They're doing in one stage what I do in a year of driving. Times a hundred.
+19989	L	funny_drive	Ava's gripping the desk. That's how you know it's good.
+19990	L	funny_drive	They're not driving the car. They're having a conversation with it. A shouty one.
+19991	L	funny_drive	I'd have taken that corner in first gear, with the hazards on, apologizing.
+19992	L	funny_drive	Somebody give that car a biscuit.
+19993	L	funny_drive	If my alarm clock had that much urgency, I'd never be late.
+19994	L	funny_drive	I tried to drive like that in a car park once. Security came.
+19995	L	filler_drive	Lovely and tidy through there.
+19996	L	filler_drive	That's a very confident bit of driving.
+19997	L	filler_drive	They're carrying great speed through this section.
+19998	L	filler_drive	Neat on the entry, quick on the exit.
+19999	L	filler_drive	Look at the balance in that car.
+20000	L	filler_drive	Not a wasted movement.
+20001	L	filler_drive	That's how you do it.
+20002	L	filler_drive	Beautifully placed through that corner.
+20003	L	filler_drive	They're right on the notes here.
+20004	L	filler_drive	Every corner, the same commitment.
+20005	L	filler_drive	Clean and quick.
+20006	L	filler_drive	They're dancing through these bends.
+20007	L	filler_drive	The car looks settled now.
+20008	L	filler_drive	Nicely judged.
+20009	L	filler_drive	They've got this road figured out.
+20010	L	filler_drive	Plenty of speed, plenty of control.
+20011	L	filler_drive	That's a smooth rhythm they're in.
+20012	L	filler_drive	They're making this look simple.
+20013	L	filler_drive	Good, positive driving.
+20014	L	filler_drive	That's a lovely line.
+20015	L	filler_drive	Hardly a correction needed.
+20016	L	filler_drive	They're feeding the power in nicely.
+20017	L	filler_drive	Composed through the tricky bit.
+20018	L	filler_drive	A good, tidy section for them.
+20019	L	filler_drive	Hooked up and going well.
+20020	L	filler_drive	That's the way to string the corners together.
+20021	L	filler_drive	Using all the road, but not a centimeter more.
+20022	L	filler_drive	Precise through there.
+20023	L	filler_drive	Very little wheelspin. Good traction.
+20024	L	filler_drive	They're keeping the car straight and fast.
+20025	L	filler_drive	Every input measured.
+20026	L	filler_drive	Quick little flick, and through.
+20027	L	filler_drive	Lovely weight transfer through that one.
+20028	L	filler_drive	Look at the car rotate.
+20029	L	filler_drive	Good speed over the crest.
+20030	L	filler_drive	They're keeping it neat and tidy.
+20031	L	filler_drive	The car's working well with the road.
+20032	L	filler_drive	Nothing dramatic, just fast.
+20033	L	filler_drive	Short shift there, keeping it smooth.
+20034	L	filler_drive	That's experience showing.
+20035	L	filler_drive	They've found their flow now.
+20036	L	filler_drive	Corner after corner, no mistakes.
+20037	L	filler_drive	Brave through the fast stuff.
+20038	L	filler_drive	Gentle hands, quick feet.
+20039	L	filler_drive	That's precision driving.
+20040	L	filler_drive	The car's just floating over the bumps.
+20041	L	filler_drive	Into the next sequence of bends.
+20042	L	filler_drive	Through the fast left, no lift.
+20043	L	filler_drive	That's a big commitment through there.
+20044	L	filler_drive	Nicely on the throttle early.
+20045	L	filler_drive	They've got a real flow going.
+20046	L	filler_drive	Right where they need to be on the road.
+20047	L	filler_drive	Tidy through the junction.
+20048	L	filler_drive	Good speed down the hill.
+20049	L	filler_drive	They're keeping a lid on it.
+20050	L	filler_drive	The engine's singing now.
+20051	L	filler_drive	A clean bit of driving.
+20052	L	filler_drive	No drama through that one.
+20053	L	filler_drive	They know exactly where they're going.
+20054	L	filler_drive	That's lovely car control.
+20055	L	filler_drive	The notes and the road agree.
+20056	L	filler_drive	Very clean through the narrow section.
+20057	L	filler_drive	Just a touch of opposite lock.
+20058	L	filler_drive	That's quick through the long right.
+20059	L	filler_drive	Up through the gears.
+20060	L	filler_drive	The car looks planted.
+20061	L	filler_drive	Pushing, but not overdriving.
+20062	L	filler_drive	They've got this under control.
+20063	L	filler_drive	That's a good line through the double left.
+20064	L	filler_drive	Hugging the inside there.
+20065	L	filler_drive	Keeping it tight.
+20066	L	filler_drive	That's commitment over the crest.
+20067	L	filler_drive	Stable and quick.
+20068	L	filler_drive	They're in no mood to hang about.
+20069	L	filler_drive	Beautiful through the sweeper.
+20070	L	filler_drive	They're hunting time in every corner.
+20071	L	filler_drive	That's good, aggressive driving.
+20072	L	filler_drive	Looks like they're enjoying this bit.
+20073	L	filler_drive	Not much room for error here.
+20074	L	filler_drive	A real rhythm section, this.
+20075	L	filler_drive	Smooth on the brakes, smooth on the power.
+20076	L	filler_drive	Pinpoint accuracy through there.
+20077	L	filler_drive	Lovely and loose, but in control.
+20078	L	filler_drive	That's a well-judged slide.
+20079	L	filler_drive	They're letting it flow nicely.
+20080	L	filler_drive	They didn't even lift there.
+20081	L	filler_drive	Over the bridge and away.
+20082	L	filler_drive	Nice transition from left to right.
+20083	L	filler_drive	In the groove now.
+20084	L	filler_drive	Strong, clean, quick.
+20085	L	filler_drive	They're on a mission here.
+20086	L	filler_drive	That's a fine bit of driving.
+20087	L	filler_drive	Through the dip and up the other side.
+20088	L	filler_drive	They're keeping the momentum.
+20089	L	filler_drive	No hesitation there at all.
+20090	L	filler_drive	That was a real test, and they passed it.
+20091	L	filler_drive	Tight and tidy.
+20092	L	filler_drive	The car's on its toes.
+20093	L	filler_drive	That's the kind of section where you win or lose a rally.
+20094	L	filler_drive	Nice and early on the turn in.
+20095	L	filler_drive	They're painting the road with that line.
+20096	L	filler_drive	The car's breathing over the bumps.
+20097	L	filler_drive	That's a confident move through the narrow bit.
+20098	L	filler_drive	They're driving with real purpose.
+20099	L	filler_drive	Plenty of grip by the look of it.
+20100	L	filler_drive	Settled into a lovely pace.
+20101	L	filler_drive	A great example of flowing driving.
+20102	L	filler_drive	That's a sweet bit of road and they're loving it.
+20103	L	filler_drive	Look at the commitment into that one.
+20104	L	filler_drive	Right up to the edge and back again.
+20105	L	filler_drive	Precise placement through there.
+20106	L	filler_drive	That's how to carry speed.
+20107	L	filler_drive	On the limit, but never over it.
+20108	L	filler_drive	They've found the grip.
+20109	L	filler_drive	A lovely sequence of corners, beautifully done.
+20110	L	filler_drive	Holding the line perfectly.
+20111	L	filler_drive	Bang, bang, through the gears.
+20112	L	filler_drive	They're doing everything right.
+20113	L	filler_drive	That's quick. That's very quick.
+20114	L	filler_drive	Sensible where it matters, brave where it counts.
+20115	L	filler_drive	Tidy as you like.
+20116	L	filler_drive	They're in total control of this car.
+20117	L	filler_drive	Watch them place the car through here.
+20118	L	filler_drive	Full concentration.
+20119	L	filler_drive	That's a lovely bit of car placement.
+20120	L	filler_drive	Nice and smooth on the exit.
+20121	L	filler_drive	Everything in harmony through that section.
+20122	L	filler_drive	The car's moving like it's on rails.
+20123	L	filler_drive	Sharp turn in, nice and positive.
+20124	L	filler_drive	That's a lovely way to take that corner.
+20125	L	filler_drive	Easy over the crest.
+20126	L	filler_drive	Long, sweeping corner, no lift.
+20127	L	filler_drive	They're keeping it on the road and on the pace.
+20128	L	filler_drive	They're being clever with the road here.
+20129	L	filler_drive	The car's dancing on the edge.
+20130	L	filler_drive	That's how you drive a road like this.
+20131	L	filler_drive	Smooth through the fast kink.
+20132	L	filler_drive	Building speed through the straight.
+20133	L	filler_drive	Tight on the inside of the hairpin approach.
+20134	L	filler_drive	Look at them work that car.
+20135	L	filler_drive	Up to speed, and staying there.
+20136	L	filler_drive	Clean through the narrow gate.
+20137	L	filler_drive	Very nicely driven.
+20138	L	filler_drive	A quick, sharp section.
+20139	L	filler_drive	That's just lovely to watch.
+20140	L	filler_drive	They're flicking it through these bends.
+20141	L	filler_drive	Good speed, good line, good result.
+20142	L	filler_drive	On rails through there.
+20143	L	filler_drive	They're making the most of every bit of grip.
+20144	L	filler_drive	They've got a real feel for this surface.
+20145	L	filler_drive	That's nice and tidy on the brakes.
+20146	L	filler_drive	Spot on.
+20147	L	filler_drive	That's a really mature section of driving.
+20148	L	filler_drive	They're keeping the car balanced beautifully.
+20149	L	filler_drive	Look at the precision there.
+20150	L	filler_drive	They're not giving the road an inch.
+20151	L	filler_drive	A lovely fluid bit of driving.
+20152	L	filler_drive	Fast and fearless.
+20153	L	filler_drive	That's a great example of the craft.
+20154	L	filler_drive	They took that at speed.
+20155	L	filler_drive	Calm in the car, quick on the clock.
+20156	L	filler_drive	Over the jump and straight back on it.
+20157	L	filler_drive	Lovely exit, straight into the next one.
+20158	L	filler_drive	The rhythm is just right.
+20159	L	filler_drive	They're hard on it now.
+20160	L	filler_drive	The road's tightening, but they're ready for it.
+20161	L	filler_drive	They're timing everything perfectly.
+20162	L	filler_drive	Quick through the left, quicker through the right.
+20163	L	filler_drive	They're in top form here.
+20164	L	filler_drive	Every gear change crisp.
+20165	L	filler_drive	Flat over the crest.
+20166	L	filler_drive	They're keeping it clean and simple.
+20167	L	filler_drive	Good use of the camber there.
+20168	L	filler_drive	Beautiful car control through the dip.
+20169	L	filler_drive	They're picking up the pace now.
+20170	L	filler_drive	Some serious speed through here.
+20171	L	filler_drive	On the throttle and gone.
+20172	L	filler_drive	Look at it go.
+20173	L	filler_drive	Through the fast section without a hitch.
+20174	L	filler_drive	That's a very clean pair of corners.
+20175	L	filler_drive	They're going for it now.
+20176	L	filler_drive	A gentle touch on the brakes, and through.
+20177	L	filler_drive	Tucked in nicely on the apex.
+20178	L	filler_drive	That was beautifully judged.
+20179	L	filler_drive	That's a skillful bit of driving.
+20180	L	filler_drive	Their lines are perfect so far.
+20181	L	filler_drive	The car's pointing exactly where they want it.
+20182	L	filler_drive	Flying through the trees now.
+20183	L	filler_drive	They're reading the road like a book.
+20184	L	filler_drive	A little lift for the crest, and back on.
+20185	L	filler_drive	Accurate, aggressive, quick.
+20186	L	filler_drive	They're keeping it right on the racing line.
+20187	L	filler_drive	Look at the poise in that car.
+20188	L	filler_drive	The engine's right in its sweet spot.
+20189	L	filler_drive	That was nicely managed.
+20190	L	filler_drive	They're making good time through here.
+20191	L	filler_drive	That's a real driver's road.
+20192	L	filler_drive	Everything is flowing beautifully.
+20193	L	filler_drive	A cracking piece of driving.
+20194	L	filler_drive	They're in their element here.
+20195	L	filler_drive	A quick look at the onboard, and they're totally focused.
+20196	L	filler_drive	On the edge of grip and loving it.
+20197	L	filler_drive	That was perfectly placed.
+20198	L	filler_drive	They're barely touching the brakes.
+20199	L	filler_drive	Into the fast stuff now.
+20200	L	filler_drive	The car's just humming along.
+20201	L	filler_drive	They're sticking to the plan.
+20202	L	filler_drive	Smooth, smooth, smooth.
+20203	L	filler_drive	That's a lovely, flowing line.
+20204	L	filler_drive	They're attacking every apex.
+20205	L	filler_drive	They've found another gear.
+20206	L	filler_drive	That's very slick.
+20207	L	filler_drive	They're working hard in there.
+20208	L	filler_drive	Deep into the stage now.
+20209	L	filler_drive	Through the twisty section, nicely done.
+20210	L	filler_drive	That's the business.
+20211	L	filler_drive	No messing about there.
+20212	L	filler_drive	A brilliant bit of control.
+20213	L	filler_drive	They're right on it.
+20214	L	filler_drive	Keep it going, keep it going.
+20215	L	filler_drive	That's lovely to see.
+20216	L	filler_drive	They're driving with real maturity.
+20217	L	filler_drive	They're carrying the speed nicely.
+20218	L	filler_drive	A very clean bit of work.
+20219	L	filler_drive	Lovely through the hairpin approach.
+20220	L	filler_drive	Into the long right-hander.
+20221	L	filler_drive	Tidy over the bumps.
+20222	L	filler_drive	They're in great shape here.
+20223	L	filler_drive	A nicely judged slide through there.
+20224	L	filler_drive	They're keeping the car pointed straight.
+20225	L	filler_drive	Flawless so far.
+20226	L	filler_drive	Down the hill, brakes on.
+20227	L	filler_drive	That's lovely and composed.
+20228	L	filler_drive	The road's getting rougher, but they're handling it.
+20229	L	filler_drive	Keeping the wheels in line.
+20230	L	filler_drive	That's a bold move through there.
+20231	L	filler_drive	They're in a hurry.
+20232	L	filler_drive	That's the way to take a crest.
+20233	L	filler_drive	They're doing a great job through here.
+20234	L	filler_drive	That's a clean pass through the junction.
+20235	L	filler_drive	The car's stuck to the road.
+20236	L	filler_drive	Brilliant line through the fast left.
+20237	L	filler_drive	A real show of skill here.
+20238	L	filler_drive	Every corner, every meter, full focus.
+20239	L	filler_drive	That's a very fluid section.
+20240	L	filler_drive	That's beautifully controlled.
+20241	L	filler_drive	They're squeezing every bit of speed out of this.
+20242	L	filler_drive	Wonderful rhythm.
+20243	L	filler_drive	Pitched in perfectly.
+20244	L	filler_drive	They're going nowhere but forwards.
+20245	L	filler_drive	They're hanging it out a little now.
+20246	L	filler_drive	On a charge.
+20247	L	filler_drive	That's a lovely bit of driving, no question.
+20248	L	switch_car	Let's go and join another crew out on the stage.
+20249	L	switch_car	Time to catch up with somebody else.
+20250	L	switch_car	Let's see how this one's getting on.
+20251	L	switch_car	We'll head over to another run now.
+20252	L	switch_car	Another car to watch now. Let's have a look.
+20253	L	switch_car	Let's pick up this run out on the stage.
+20254	L	switch_car	Over to another driver.
+20255	L	switch_car	Let's switch over. Plenty to see.
+20256	L	switch_car	And now let's follow this one for a bit.
+20257	L	switch_car	Let's jump over to another car.
+20258	L	switch_car	Here's another run we should keep an eye on.
+20259	L	switch_car	Let's see what this crew can do.
+20260	L	switch_car	We're going to follow a different car now.
+20261	L	switch_car	Let's have a look at this one.
+20262	L	switch_car	Time for another run.
+20263	L	switch_car	Another driver on the road. Let's join them.
+20264	L	switch_car	We'll keep things moving with this one.
+20265	L	switch_car	Let's follow this crew for a while.
+20266	L	switch_car	Let's go to this run, it's well underway.
+20267	L	switch_car	Now, let's have a look at this crew.
+20268	L	switch_car	Let's catch this one out on the road.
+20269	L	switch_car	New car, new story. Let's go.
+20270	L	switch_car	We'll leave that one there and pick up this.
+20271	L	switch_car	Let's head to this run now.
+20272	L	switch_car	And here's another driver to follow.
+20273	L	switch_car	Let's join this crew on the stage.
+20274	L	switch_car	We're switching over now.
+20275	L	switch_car	Let's keep an eye on this run.
+20276	L	switch_car	Here's a crew we haven't seen in a while.
+20277	L	switch_car	Over to the next one.
+20278	L	switch_car	Let's follow this car for a bit.
+20279	L	switch_car	Another crew to join now.
+20280	L	switch_car	Let's ride along with this one.
+20281	L	switch_car	We'll check in on this car now.
+20282	L	switch_car	Plenty more to see. Over to this one.
+20283	L	switch_car	Let's join this run, already on the move.
+20284	L	switch_car	Here's another driver giving it everything.
+20285	L	switch_car	Let's switch things up and follow this one.
+20286	L	switch_car	Let's take a look at how this run's shaping up.
+20287	L	switch_car	We'll swap over to this crew now.
+20288	L	switch_car	Let's see this one in action.
+20289	L	switch_car	Over to another part of the stage.
+20290	L	switch_car	Here's a run that's just got going.
+20291	L	switch_car	Let's go along for the ride with this crew.
+20292	L	switch_car	We'll follow this car for a while.
+20293	L	switch_car	Let's see how they're managing out there.
+20294	L	switch_car	On to another car now.
+20295	L	switch_car	Here's another one for you.
+20296	L	switch_car	Let's head over and see this crew.
+20297	L	switch_car	Let's change cars and see what's happening.
+20298	L	switch_car	And now, a different car.
+20299	L	switch_car	Let's watch this one for a bit.
+20300	L	switch_car	We'll head to this run now.
+20301	L	switch_car	Another crew, another chance.
+20302	L	switch_car	Let's tune in to this car.
+20303	L	switch_car	Let's have a look at this one out on the stage.
+20304	L	switch_car	Here comes another one. Let's follow them.
+20305	L	switch_car	Let's swap to this run now.
+20306	L	switch_car	A different car now. Let's see.
+20307	L	switch_car	Let's switch to this crew.
+20308	L	switch_car	Time to see someone else.
+20309	L	switch_car	Let's take a look at this driver.
+20310	L	switch_car	And over to this one.
+20311	L	waiting	A little pause before the next car.
+20312	L	waiting	The road's empty for now. Not for long.
+20313	L	waiting	No cars running right now. We'll be back to the action soon.
+20314	L	waiting	Let's catch our breath before the next run.
+20315	L	waiting	A moment of calm on the stage.
+20316	L	waiting	The marshals get a little break.
+20317	L	waiting	We're waiting for the next car to set off.
+20318	L	waiting	The stage is resting. So are we.
+20319	L	waiting	Nobody out there just now.
+20320	L	waiting	The next driver will be along soon.
+20321	L	waiting	A short gap in the running.
+20322	L	waiting	Let's take a moment to look at where we are.
+20323	L	waiting	All quiet for now.
+20324	L	waiting	The road's clear. We'll have another car soon.
+20325	L	waiting	Just a short wait for the next one.
+20326	L	waiting	A good time to look at the times.
+20327	L	waiting	The calm before the next storm.
+20328	L	waiting	Nothing on the stage right now.
+20329	L	waiting	We'll have more action shortly.
+20330	L	waiting	A breather for everyone.
+20331	L	waiting	The stage is waiting for its next challenger.
+20332	L	waiting	Not long now until the next car.
+20333	L	waiting	A little lull in proceedings.
+20334	L	waiting	The crowd's waiting, and so are we.
+20335	L	waiting	Time for a quick look around.
+20336	L	waiting	Plenty more to come. Just a short wait.
+20337	L	waiting	Let's look back at what we've seen so far.
+20338	L	waiting	Stay with us, the next car's not far away.
+20339	L	waiting	Waiting for someone to have a go at that top time.
+20340	L	waiting	A quiet spell here.
+20341	L	waiting	No one out on the stage just now.
+20342	L	waiting	The road's quiet. Enjoy the peace while it lasts.
+20343	L	waiting	We'll be back on the stage in a moment.
+20344	L	waiting	The next car is getting ready.
+20345	L	waiting	Let's use this pause to look at the board.
+20346	L	waiting	Waiting for the next one to come through.
+20347	L	waiting	The trees are having a rest.
+20348	L	waiting	Silence on the stage for now.
+20349	L	waiting	Somebody will be along soon.
+20350	L	waiting	The next runner can't be far.
+20351	L	waiting	An empty road, for now.
+20352	L	waiting	Just a breather before more running.
+20353	L	waiting	Everybody waiting for the next car.
+20354	L	waiting	The stage is clear. Next car soon.
+20355	L	waiting	Not much happening this moment. Plenty to talk about, though.
+20356	L	waiting	Nobody on the road right now.
+20357	L	waiting	A good moment to put the kettle on.
+20358	L	waiting	Let's take it easy for a moment.
+20359	L	waiting	The stage is quiet. Lovely, in its own way.
+20360	L	waiting	A calm little moment.
+20361	L	waiting	The road's sleeping for now.
+20362	L	waiting	Let's enjoy the quiet.
+20363	L	waiting	A gentle pause.
+20364	L	waiting	Nothing to report just yet.
+20365	L	waiting	A slow moment.
+20366	L	waiting	Calm, for now.
+20367	L	ack_colour	Good point, Ava.
+20368	L	ack_colour	I hadn't thought of it like that.
+20369	L	ack_colour	That's spot on.
+20370	L	ack_colour	You're absolutely right.
+20371	L	ack_colour	That's a great way of putting it.
+20372	L	ack_colour	I'll remember that one.
+20373	L	ack_colour	Can't argue with that.
+20374	L	ack_colour	You always know, Ava.
+20375	L	ack_colour	Exactly what I was thinking.
+20376	L	ack_colour	That's well put.
+20377	L	ack_colour	I couldn't have said it better.
+20378	L	ack_colour	You're right, as usual.
+20379	L	ack_colour	That's why you're the expert.
+20380	L	ack_colour	You've got a way with words, Ava.
+20381	L	ack_colour	I agree completely.
+20382	L	ack_colour	Yes, I think so too.
+20383	L	ack_colour	Brilliantly said.
+20384	L	ack_colour	Nobody explains it like you.
+20385	L	ack_colour	Ava, you're a treasure.
+20386	L	ack_colour	That's the truth.
+20387	L	ack_colour	Agreed, one hundred percent.
+20388	L	ack_colour	I was just about to say that. Honestly.
+20389	L	ack_colour	Very well observed.
+20390	L	ack_colour	Couldn't agree more.
+20391	L	ack_colour	Hmm, yes. Good point.
+20392	L	ack_colour	That's exactly it.
+20393	L	ack_colour	Lovely insight, Ava.
+20394	L	ack_colour	You read my mind.
+20395	L	ack_colour	Well, that settles it.
+20396	L	ack_colour	That's a great point, and it's not even ginger.
+20397	L	ack_colour	So true.
+20398	L	ack_funny	Oh, that's a good one.
+20399	L	ack_funny	I'm stealing that.
+20400	L	ack_funny	You've been saving that one.
+20401	L	ack_funny	That's brilliant.
+20402	L	ack_funny	Ava, you're on form today.
+20403	L	ack_funny	That made my day.
+20404	L	ack_funny	You're funnier than me. Don't tell anyone.
+20405	L	ack_funny	I'll laugh at that later too.
+20406	L	ack_funny	That's going on a fridge magnet.
+20407	L	ack_funny	Okay, that's funny.
+20408	L	ack_funny	Ha! You got me there.
+20409	L	ack_funny	Ava with the jokes today!
+20410	L	ack_funny	I didn't see that coming.
+20411	L	ack_funny	Oh dear. Very good.
+20412	L	ack_funny	That's the best one yet.
+20413	L	ack_funny	You're on a roll.
+20414	L	ack_funny	I'll give you that one.
+20415	L	ack_funny	Classic Ava.
+20416	C	colour_studio	The board is starting to tell a story now.
+20417	C	colour_studio	Look at how tight it is in the middle of the order.
+20418	C	colour_studio	Some of these times would have won on another day.
+20419	C	colour_studio	I'd keep an eye on the second sector. That's where the gaps open.
+20420	C	colour_studio	The top time looks strong, but I've seen stronger fall.
+20421	C	colour_studio	A lot of drivers lost time in the same place. That tells you something.
+20422	C	colour_studio	The difference between the top few is tiny.
+20423	C	colour_studio	I think there's more to come from some of these drivers.
+20424	C	colour_studio	The leader will be watching every car from here on.
+20425	C	colour_studio	It's going to take a very clean run to go top.
+20426	C	colour_studio	The middle of the board is where the real battles are.
+20427	C	colour_studio	It's not just about the top spot. Every place matters to someone.
+20428	C	colour_studio	Look at the spread of times. It's a tricky stage today.
+20429	C	colour_studio	I'd love to see a newcomer near the top.
+20430	C	colour_studio	There are a few surprises in that order.
+20431	C	colour_studio	The first sector times are very close. It's the second half that separates them.
+20432	C	colour_studio	Somebody's going to find a few tenths somewhere.
+20433	C	colour_studio	When the times are this bunched, one mistake drops you five places.
+20434	C	colour_studio	I think the conditions are changing as the day goes on.
+20435	C	colour_studio	Looking at those splits, the fastest drivers aren't taking big risks.
+20436	C	colour_studio	The best times are coming from the smoothest drivers.
+20437	C	colour_studio	There's still a lot of time in this stage, I think.
+20438	C	colour_studio	A few of those runs had a moment. You can see it in the splits.
+20439	C	colour_studio	It's a stage that rewards consistency.
+20440	C	colour_studio	I'd love to know where the leader found that time.
+20441	C	colour_studio	That gap at the top is not big at all.
+20442	C	colour_studio	Every driver on that board has a story about one corner.
+20443	C	colour_studio	I'm curious to see who goes next.
+20444	C	colour_studio	It's a good day to be a fan of close racing.
+20445	C	colour_studio	Look at those tenths. Nobody's giving an inch.
+20446	C	colour_studio	Some drivers are clearly playing it safe today.
+20447	C	colour_studio	The time to beat is a very tidy one.
+20448	C	colour_studio	The top three are separated by a blink.
+20449	C	colour_studio	That's a wide spread of times from top to bottom.
+20450	C	colour_studio	It looks like the road's been getting quicker.
+20451	C	colour_studio	Or slower. It's hard to tell from the times.
+20452	C	colour_studio	I'd say the top time is beatable. Just.
+20453	C	colour_studio	There's a little group fighting for the top ten.
+20454	C	colour_studio	The bottom of the board is just as interesting as the top.
+20455	C	colour_studio	Not many people have gone under that mark.
+20456	C	colour_studio	I think the next few runs will tell us a lot.
+20457	C	colour_studio	I'd love a fresh name at the top before the end.
+20458	C	colour_studio	There's a big gap after the top few.
+20459	C	colour_studio	It's very even through the middle.
+20460	C	colour_studio	It's going to be a close finish to the day.
+20461	C	colour_studio	The quickest sector times are all over the place.
+20462	C	colour_studio	Somebody put together a really clever run there.
+20463	C	colour_studio	Every split is telling us something different.
+20464	C	colour_studio	You can see who's taken risks and who hasn't.
+20465	C	colour_studio	The board's settling down a little now.
+20466	C	colour_studio	A few drivers will be disappointed with that.
+20467	C	colour_studio	And a few will be delighted.
+20468	C	colour_studio	There's still a lot of daily left.
+20469	C	colour_studio	It's a classic stage. Easy to lose time, hard to find it.
+20470	C	colour_studio	I'd be very happy with a time like the leader's.
+20471	C	colour_studio	It looks like one section is catching a lot of people out.
+20472	C	colour_studio	That top time has been there a while now.
+20473	C	colour_studio	There's a real fight for the last spot in the top ten.
+20474	C	colour_studio	I wonder how many people will try again today.
+20475	C	colour_studio	Some of these drivers are on their first run. Very impressive.
+20476	C	colour_studio	I like how close the board is. Nobody's running away with it.
+20477	C	colour_studio	It feels like there's a big time waiting to happen.
+20478	C	colour_studio	The consistency at the top is impressive.
+20479	C	colour_studio	Look at that. Three drivers within half a second.
+20480	C	colour_studio	I'm keeping my eye on the sector times. They don't lie.
+20481	C	colour_studio	I think the best line is still to be found.
+20482	C	colour_studio	Somebody is going to have a good evening.
+20483	C	colour_studio	A lot of good drivers, very close together.
+20484	C	colour_studio	It's not the quickest stage, but it's a very honest one.
+20485	C	colour_studio	The leader's time is a very smart one. No big risks, just clean.
+20486	C	colour_studio	The fastest sector was set by someone outside the top five. Interesting.
+20487	C	colour_studio	I love seeing a board like this. Something for everyone.
+20488	C	colour_studio	The gaps tell you where the confidence is.
+20489	C	colour_studio	Some times on there are very brave.
+20490	C	colour_studio	I'd be curious to see the leader's onboard.
+20491	C	colour_studio	This is the kind of board that keeps you watching.
+20492	C	colour_studio	Lots of drivers, lots of different approaches.
+20493	C	colour_studio	The top time hasn't been touched in a while.
+20494	C	colour_studio	There's a battle brewing just behind the leader.
+20495	C	colour_studio	Somebody's going to try something special.
+20496	C	colour_studio	It's anybody's day, really.
+20497	C	colour_studio	The middle sector is where people are losing the most.
+20498	C	colour_studio	Small mistakes, big consequences on this board.
+20499	C	colour_studio	I think the times will come down later.
+20500	C	colour_studio	I like the variety in these times. It shows how tricky it is.
+20501	C	colour_studio	That's a very respectable top ten.
+20502	C	colour_studio	A lot of personal bests on that board, I'd guess.
+20503	C	colour_studio	There's no room at all at the top.
+20504	C	colour_studio	That last finish shook things up a little.
+20505	C	colour_studio	I'd love to see a close finish for the top spot.
+20506	C	colour_studio	It's a board full of good drivers having a hard day.
+20507	C	colour_studio	Lots of drivers within a second of each other.
+20508	C	colour_studio	That's what makes rally so exciting. The margins.
+20509	C	colour_studio	I'd say anything inside the top ten is a very good run.
+20510	C	colour_studio	That time at the top looks very clean.
+20511	C	colour_studio	I'm surprised nobody's gone quicker yet.
+20512	C	colour_studio	The road's been kind to some and not to others.
+20513	C	colour_studio	Every place on that board was earned.
+20514	C	colour_studio	It's going to be a nervous wait for the leader.
+20515	C	colour_studio	I think we'll see some movement before the end.
+20516	C	colour_studio	The time to beat is still the one to beat.
+20517	C	colour_studio	There's a lot of quality on that board today.
+20518	C	colour_studio	I'd love to know how many tries the leader needed.
+20519	C	colour_studio	I like this stage for how it separates the field.
+20520	C	colour_studio	I think the second half of the stage is deciding it.
+20521	C	colour_studio	That's a lovely spread. The board is very healthy.
+20522	C	colour_studio	The quickest runs all look very smooth on the splits.
+20523	C	colour_studio	You can see who pushed late and who pushed early.
+20524	C	colour_studio	A good stage for the brave, I think.
+20525	C	colour_studio	Some of these drivers will be back for another go.
+20526	C	colour_studio	I'd love to see a big comeback today.
+20527	C	colour_studio	The fight for the podium is wide open.
+20528	C	colour_studio	It's very hard to separate the top few.
+20529	C	colour_studio	I think the leader will be happy, but not relaxed.
+20530	C	colour_studio	It's a stage where the tenths really add up.
+20531	C	colour_chat	I remember standing at a corner like this as a kid, holding my dad's hand.
+20532	C	colour_chat	Watching this, I always want to be in the passenger seat.
+20533	C	colour_chat	The concentration on a run like this is incredible.
+20534	C	colour_chat	A run like this is all about trusting your instincts.
+20535	C	colour_chat	It's lovely when the car looks like it's enjoying itself.
+20536	C	colour_chat	I'd love to hear the notes for this section.
+20537	C	colour_chat	It must be so tiring keeping this level of focus.
+20538	C	colour_chat	Every few seconds, another decision.
+20539	C	colour_chat	There's a real art to making a car look this calm.
+20540	C	colour_chat	I always admire how quickly drivers forget a mistake and move on.
+20541	C	colour_chat	Nothing in rally ever goes exactly to plan.
+20542	C	colour_chat	I think rally is the most honest motorsport there is.
+20543	C	colour_chat	The road doesn't care about reputations.
+20544	C	colour_chat	Every run starts with a clean sheet.
+20545	C	colour_chat	You can't plan for everything out there.
+20546	C	colour_chat	I love how much variety there is in one stage.
+20547	C	colour_chat	The best part of rally is that the road is always the star.
+20548	C	colour_chat	It's not just driving. It's problem solving at speed.
+20549	C	colour_chat	A good run like this takes years of practice.
+20550	C	colour_chat	There's so much going on that we can't see.
+20551	C	colour_chat	A good co-driver would be telling them where the grip is.
+20552	C	colour_chat	There's real craftsmanship in a run like this.
+20553	C	colour_chat	They make it look smooth, but the car is working so hard.
+20554	C	colour_chat	The physical side of rally gets forgotten. It's exhausting.
+20555	C	colour_chat	After a long stage, drivers often can't remember half of it.
+20556	C	colour_chat	It's amazing how much the brain can block out when you're focused.
+20557	C	colour_chat	You need a very calm mind to drive like this.
+20558	C	colour_chat	Every rally driver I've met is a little bit superstitious.
+20559	C	colour_chat	Some drivers listen to music before a stage. Some sit in total silence.
+20560	C	colour_chat	I think the hardest skill is knowing when to push.
+20561	C	colour_chat	The best drivers always seem to have time to spare in the car.
+20562	C	colour_chat	In rally, the car becomes an extension of your body.
+20563	C	colour_chat	The tyres are the only thing touching the road. Four little patches.
+20564	C	colour_chat	There's no other sport quite like this.
+20565	C	colour_chat	The grip changes from corner to corner. You have to adapt every second.
+20566	C	colour_chat	There's a lot of quiet maths going on in a driver's head.
+20567	C	colour_chat	It's not just reflexes. It's planning.
+20568	C	colour_chat	The co-driver is always a few corners ahead of the driver.
+20569	C	colour_chat	A good run feels slow to the driver and fast to everyone else.
+20570	C	colour_chat	It's always the little roads that make the best stages.
+20571	C	colour_chat	A rally driver's best friend is a good memory.
+20572	C	colour_chat	What looks like a small wiggle on camera is a big moment in the car.
+20573	C	colour_chat	They'll be replaying this run in their head for days.
+20574	C	colour_chat	When it all comes together, it's a beautiful thing to watch.
+20575	C	colour_chat	There's a lot of trust between the driver and the car right now.
+20576	C	colour_chat	You can tell they've done their homework on this stage.
+20577	C	colour_chat	It's the kind of road you'd love to drive slowly on a holiday.
+20578	C	colour_chat	At this speed, the trees become a blur.
+20579	C	colour_chat	Everything's happening in fractions of a second.
+20580	C	colour_chat	It's impressive how quickly they recover from a slide.
+20581	C	colour_chat	I think the sound is my favorite part. The way it echoes through the trees.
+20582	C	colour_chat	There's a lot of skill in keeping a car this straight.
+20583	C	colour_chat	Some drivers fight the car. The best ones dance with it.
+20584	C	colour_chat	It's like watching a conductor with an orchestra.
+20585	C	colour_chat	I always wonder what the co-driver is thinking on a run like this.
+20586	C	colour_chat	It's a lovely bit of road for a rally.
+20587	C	colour_chat	The speed through here is hard to believe.
+20588	C	colour_chat	I'd love to see a slow-motion replay of that last bit.
+20589	C	colour_chat	I think every driver dreams of a run like this.
+20590	C	colour_chat	They've got the car working beautifully.
+20591	C	colour_chat	It's not easy keeping your eyes up at this speed.
+20592	C	colour_chat	They're managing the car really well over the rough stuff.
+20593	C	colour_chat	A good, honest run. Nothing flashy.
+20594	C	colour_chat	It's the clean runs that add up in the end.
+20595	C	colour_chat	I love how the car moves through the transitions.
+20596	C	colour_chat	You can see the driver's experience in every corner.
+20597	C	colour_chat	There's no shortcut to a run like this.
+20598	C	colour_chat	The rally gods are smiling on them so far.
+20599	C	colour_chat	It's a wonderful thing, watching someone in full flow.
+20600	C	colour_chat	That's what we come to rally for.
+20601	L	launch	Off the line, and running!
+20602	L	launch	The lights go and so do they!
+20603	L	launch	Here they go! Clock's ticking!
+20604	L	launch	Away they go, clean start!
+20605	L	launch	Launched! Here we go!
+20606	L	launch	They're off and running!
+20607	L	launch	Good getaway!
+20608	L	launch	That's a sharp start!
+20609	L	launch	Into first, into second, and gone!
+20610	L	launch	Away from the start, nicely done!
+20611	L	launch	Off we go again!
+20612	L	launch	And the stage begins!
+20613	L	launch	A strong launch there!
+20614	L	launch	The run is on!
+20615	L	launch	And they're out of the blocks!
+20616	L	launch	Smooth away from the line!
+20617	L	launch	Bang, and they're away!
+20618	L	launch	Straight off the line, no wheelspin!
+20619	L	launch	And they've launched!
+20620	L	launch	That's a lively start!
+20621	L	launch	And here we go! Full throttle!
+20622	L	launch	Out of the start box and gone!
+20623	L	launch	Away cleanly!
+20624	L	launch	A punchy start, that!
+20625	L	launch	They're away and into the first corner!
+20626	L	launch	And the clock starts now!
+20627	L	launch	Underway, and looking keen!
+20628	L	launch	That's a good launch!
+20629	L	launch	A little wheelspin, but they're away!
+20630	L	launch	Off the line with intent!
+20631	L	launch	And they're gone in a cloud!
+20632	L	launch	They're off! Here we go again!
+20633	L	launch	Lovely start!
+20634	L	launch	Away they go, and they mean business!
+20635	L	launch	And it's go, go, go!
+20636	L	launch	They've left the line like a rocket!
+20637	L	launch	Clean getaway, here we go!
+20638	L	start_line	On the start line now.
+20639	L	start_line	Here's our next crew, ready to go.
+20640	L	start_line	Lined up and waiting for the lights.
+20641	L	start_line	The countdown's on.
+20642	L	start_line	Final moments before the start.
+20643	L	start_line	They're sitting on the line.
+20644	L	start_line	Belts tight, notes ready.
+20645	L	start_line	Just a few seconds now.
+20646	L	start_line	Ready at the start.
+20647	L	start_line	Waiting for the signal.
+20648	L	start_line	The next car is in position.
+20649	L	start_line	Deep breath at the start line.
+20650	L	start_line	Here they are, about to go.
+20651	L	start_line	Engine revving at the start.
+20652	L	start_line	All set at the line.
+20653	L	start_line	The co-driver's got the first notes ready.
+20654	L	start_line	Final checks at the start.
+20655	L	start_line	Not long now.
+20656	L	start_line	Into the start box.
+20657	L	start_line	A tense moment on the line.
+20658	L	start_line	They're ready to go.
+20659	L	start_line	The countdown begins.
+20660	L	start_line	Here's the next car on the start.
+20661	L	start_line	Eyes forward, ready to launch.
+20662	L	start_line	Lined up, ready to rally.
+20663	L	start_line	At the start, focused.
+20664	L	start_line	The crowd at the start is ready too.
+20665	L	start_line	Just waiting for the green.
+20666	L	start_line	The engine note's rising.
+20667	L	start_line	Here we go. Nearly time.
+20668	L	start_line	Sitting on the start line, ready to attack.
+20669	L	start_line	Everything ready. Waiting for the clock.
+20670	L	start_line	The final countdown.
+20671	L	start_line	Gloves on, helmet on, here we go.
+20672	L	start_line	Into position at the start.
+20673	L	stop	Oh, they're not moving!

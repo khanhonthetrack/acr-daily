@@ -1,0 +1,1301 @@
+00001	L	welcome	Hello and welcome to ACR Daily, where the stopwatch never lies!
+00002	L	welcome	Good to have you with us. Welcome to ACR Daily, and what a stage we've got for you.
+00003	L	welcome	Welcome, welcome, welcome! This is ACR Daily, and the stage is open.
+00004	L	welcome	Hello everyone, and welcome along to today's daily. Buckle up!
+00005	L	welcome	Welcome to ACR Daily. One stage, one run, and absolutely nowhere to hide.
+00006	L	welcome	Good evening, good morning, good whatever-time-it-is where you are. Welcome to ACR Daily!
+00007	L	welcome	Hello and welcome. It's daily time, and the drivers are lining up.
+00008	L	welcome	Welcome to the coverage. Today's stage is set, and the clock is waiting.
+00009	L	welcome	Welcome to ACR Daily! Pull up a chair, this could get lively.
+00010	L	welcome	And a very warm welcome to ACR Daily. Let's go rallying!
+00011	L	welcome	Hello there, and welcome to another day of flat-out rallying here on ACR Daily.
+00012	L	welcome	Welcome back to ACR Daily. Same rules as ever: one run, make it count.
+00013	L	welcome	Hello and welcome! Grab a coffee, because the daily is underway.
+00014	L	welcome	Welcome to ACR Daily, the one stage everybody's talking about today.
+00015	L	welcome	Hello, and welcome to the stage. It's going to be a good one, I can feel it.
+00016	L	welcome	Welcome to ACR Daily coverage. Helmets on, belts tight, here we go.
+00017	L	welcome	Good to see you. Welcome to ACR Daily, where heroes are made and ditches get visitors.
+00018	L	welcome	Welcome along! Today's daily is open, and the times are already rolling in.
+00019	L	welcome	Hello and welcome to ACR Daily. Somewhere out there, a stopwatch is getting very nervous.
+00020	L	welcome	Welcome to the broadcast. Big stage, big speeds, and hopefully not too many big moments.
+00021	L	welcome	Hello everybody, and welcome to ACR Daily. Let's see who's brave today.
+00022	L	welcome	Welcome to ACR Daily! The road is closed, the marshals are ready, and so are we.
+00023	L	welcome	Hello, hello! Welcome to the daily. It's going to be a busy one.
+00024	L	welcome	Welcome to ACR Daily. One shot at glory, and plenty of trees waiting to judge.
+00025	L	welcome	Good to have your company. Welcome to ACR Daily, live from the stage.
+00026	L	welcome	Welcome to ACR Daily, and what a place to go rallying today.
+00027	L	welcome	Hello and welcome. Today's stage is a real test, so let's see who passes it.
+00028	L	welcome	Welcome to the stage, everyone. Let's get straight into the action.
+00029	L	welcome	Welcome to ACR Daily. Not much time for chat, there's rallying to be done!
+00030	L	welcome	Hello and welcome to today's daily, where every tenth counts and every mistake costs.
+00031	L	welcome	Welcome! You join us at the stage, and the atmosphere is electric.
+00032	L	welcome	Hello, and welcome to ACR Daily. Beautiful day for it. Well, a beautiful day for somebody.
+00033	L	welcome	Welcome to the coverage, everybody. Let's see what the drivers have got.
+00034	L	welcome	Good to have you along. This is ACR Daily, and the stage is ready to bite.
+00035	L	welcome	Welcome to ACR Daily, the daily dose of sideways that you didn't know you needed.
+00036	L	welcome	Hello and welcome to the daily. Reputations are on the line, as always.
+00037	L	welcome	Welcome to ACR Daily. One stage, one run, one leaderboard. Simple. Brutal. Awesome.
+00038	L	welcome	Hello everyone, welcome to the broadcast. The clock is ticking, quite literally.
+00039	L	welcome	Welcome to ACR Daily. Pin your ears back, this is going to be quick.
+00040	L	welcome	Hello and welcome to the stage. Let's find out who woke up fast today.
+00041	L	welcome_tv	Welcome to ACR Daily TV, your non-stop window on the dailies.
+00042	L	welcome_tv	Hello and welcome to ACR Daily TV. We'll follow the action wherever it happens.
+00043	L	welcome_tv	This is ACR Daily TV. If somebody's driving, we'll be there.
+00044	L	welcome_tv	Welcome to ACR Daily TV! Sit back, we'll do the driving. Well, they will.
+00045	L	welcome_tv	Hello and welcome to the TV coverage. We'll hop between the dailies so you don't miss a thing.
+00046	L	welcome_tv	Welcome to ACR Daily TV, round-the-clock rallying, wherever the action is.
+00047	L	welcome_tv	Good to have you with us on ACR Daily TV. The director's got the remote, so relax.
+00048	L	welcome_tv	Welcome to ACR Daily TV. Wherever there's a car on a stage, that's where we'll be.
+00049	L	welcome_tv	Hello and welcome to ACR Daily TV. Feet up, snacks out, let's watch some rally.
+00050	L	welcome_tv	This is ACR Daily TV, and we are on air. Let's find some action.
+00051	L	welcome_tv	Welcome along to ACR Daily TV. Every daily, every driver, every big moment.
+00052	L	welcome_tv	Hello, and welcome to the channel. ACR Daily TV, where the stages never sleep.
+00053	L	welcome_tv	Welcome to ACR Daily TV. We'll pick the best of the action, you just enjoy it.
+00054	L	welcome_tv	ACR Daily TV is on air. Let's go and find somebody driving flat out.
+00055	L	welcome_tv	Welcome to ACR Daily TV. Grab the snacks, this could run and run.
+00056	C	intro_followup	Great to be here. I've had a look at this stage, and it's a real test.
+00057	C	intro_followup	Thanks. I've been looking forward to this one all day, honestly.
+00058	C	intro_followup	Good to be here. I think we'll see a few brave runs, and a few very short ones.
+00059	C	intro_followup	Pleasure as always. The key today? Keep it on the road. Sounds simple, isn't.
+00060	C	intro_followup	Thanks very much. If I had one bit of advice for the drivers, it'd be: don't be a hero in the first kilometer.
+00061	C	intro_followup	Great to be with you. There's time to be found out there, but there's time to be lost too.
+00062	C	intro_followup	Thanks. I walked this stage in my head last night. Didn't sleep much.
+00063	C	intro_followup	Delighted to be here. Whoever gets the rhythm early will be hard to beat.
+00064	C	intro_followup	Thanks. I'll be honest, I wouldn't fancy this one myself.
+00065	C	intro_followup	Good to be here. It's one run, so nerves will play a big part.
+00066	C	intro_followup	Beautiful. You can't win the daily in the first corner, but you can certainly lose it.
+00067	C	intro_followup	Thanks for having me. Watch the braking points, that's where it'll be won.
+00068	C	intro_followup	Happy to be here. I've got my notepad, my stopwatch and a very strong coffee.
+00069	C	intro_followup	Thank you. This is the kind of stage that rewards the patient and punishes the greedy.
+00070	C	intro_followup	Good to be here. It's all about commitment today, and a bit of luck never hurts.
+00071	C	intro_followup	Thanks. Every time I see this stage I get sweaty palms, and I'm only watching.
+00072	C	intro_followup	Thanks. One run, no second chances. That's what makes the daily so special.
+00073	C	intro_followup	Great to be here. The times so far tell us it's tricky, but there's more to come.
+00074	C	intro_followup	Thanks very much. I've got a feeling somebody special is going to turn up today.
+00075	C	intro_followup	Delighted. Let's hope the drivers have done their homework, because the stage certainly has.
+00076	L	loc_montecarlo	We're in the mountains above Monte Carlo today, and these roads have seen some legends.
+00077	L	loc_montecarlo	Monte Carlo! Hairpins, drops, and not a lot of room for error.
+00078	L	loc_montecarlo	The Monte. Narrow roads, sheer drops and corners that never seem to end.
+00079	L	loc_montecarlo	Welcome to the Alpes-Maritimes. The Monte Carlo stages are the stuff of rally folklore.
+00080	L	loc_montecarlo	It's Monte Carlo today. Glamour on the harbour, terror in the mountains.
+00081	L	loc_montecarlo	These are famous roads above Monaco. Twisty, technical, and utterly unforgiving.
+00082	L	loc_montecarlo	Monte Carlo, the oldest trick in the rally book. Tight, twisty and very, very quick.
+00083	L	loc_montecarlo	The Col de Turini country. If these walls could talk, they'd scream.
+00084	L	loc_montecarlo	Monte Carlo it is. One mistake here and you're admiring the view from a long way down.
+00085	L	loc_montecarlo	High in the hills above Monaco. Every hairpin is a chance to gain, or a chance to look silly.
+00086	L	loc_montecarlo	The Monte today. The barriers are close, the drops are deep, and the clock is merciless.
+00087	L	loc_montecarlo	We're in Monte Carlo territory, and this is where precision beats bravado.
+00088	L	loc_sweden	Sweden! Snow banks, frozen gravel and speeds you wouldn't believe.
+00089	L	loc_sweden	It's Sweden today. Lean on the snow banks, just don't lean too hard.
+00090	L	loc_sweden	Welcome to the frozen forests of Sweden. Real winter rally.
+00091	L	loc_sweden	Sweden, where the snow banks are your friend right up until they aren't.
+00092	L	loc_sweden	We're in Sweden. Studded tires, frosty air and flat out through the trees.
+00093	L	loc_sweden	The Swedish forests today. It's quick, it's cold, and it's absolutely gorgeous.
+00094	L	loc_sweden	Sweden! Grip is a rumour out here. The brave will fly.
+00095	L	loc_sweden	Swedish stages today. Long fast sweepers, and snow banks waiting to swallow the greedy.
+00096	L	loc_sweden	Welcome to Sweden, one of the fastest rallies there is. Blink and you'll miss it.
+00097	L	loc_sweden	It's Sweden. Car control is everything, and the snow banks keep score.
+00098	L	loc_wales	Wales! Forests, mud and the finest gravel roads in the world.
+00099	L	loc_wales	Welcome to the Welsh forests. Classic British rally, and probably a little damp.
+00100	L	loc_wales	It's Wales today. Fast, flowing, and the trees are very close indeed.
+00101	L	loc_wales	We're in Wales. These stages are a rite of passage for any rally driver.
+00102	L	loc_wales	Old-school British rally today in the forests of Wales. You can almost smell the pine.
+00103	L	loc_wales	The Welsh forests. Narrow, quick and slippery. Great stuff.
+00104	L	loc_wales	Wales! Famous roads, famously tricky. The crests here are blind and the trees are patient.
+00105	L	loc_wales	Welcome to Wales, where the gravel is loose and the commitment has to be total.
+00106	L	loc_wales	It's the forests of mid-Wales, and every corner looks like the last one, until it isn't.
+00107	L	loc_wales	Welsh stages today. If it isn't raining, it's about to.
+00108	L	loc_greece	Greece! Rocks, heat and dust. The Acropolis of rallying.
+00109	L	loc_greece	Welcome to Greece. These rough mountain roads will find any weakness.
+00110	L	loc_greece	It's Greece today. Rocky, rough and relentless. Car breakers, these stages.
+00111	L	loc_greece	We're in the Greek mountains. Heat, stones and some spectacular scenery.
+00112	L	loc_greece	Greece, where the rocks are sharp and the roads are rough. Treat the car kindly.
+00113	L	loc_greece	The Greek stages today. Slow, rocky sections, then flat-out blasts along the ridges.
+00114	L	loc_greece	Welcome to Greece. It's a real test of car and driver, and probably the tires as well.
+00115	L	loc_greece	Greek gravel today. Dusty, rocky and gloriously old-school.
+00116	L	loc_greece	It's Greece. Look after the car, because the rocks won't.
+00117	L	loc_greece	The mountains of Greece. Hot, hard and brutally beautiful.
+00118	L	loc_alsace	Alsace today! Vineyards, villages and grippy tarmac.
+00119	L	loc_alsace	Welcome to Alsace. Tight lanes, quick sweepers and a few nasty curbs.
+00120	L	loc_alsace	It's the Alsace region of France. Tarmac rallying at its most technical.
+00121	L	loc_alsace	We're in Alsace. Beautiful countryside, very little room. Hit a curb and you're done.
+00122	L	loc_alsace	The Alsace stages. Narrow roads through the forests and vineyards. Absolutely awesome.
+00123	L	loc_alsace	Welcome to Alsace, where precision is everything and the walls are unforgiving.
+00124	L	loc_alsace	It's Alsace today. You'll need good brakes, good nerves and a good memory.
+00125	L	loc_alsace	Tarmac in Alsace today. Cut a corner here and the dirt comes with you.
+00126	L	loc_alsace	Welcome to the Vosges, in Alsace. Fast, twisty and absolutely spellbinding.
+00127	L	loc_alsace	Alsace it is. Think of it as a very fast tour of the French countryside.
+00128	L	loc_london	London! Rallying through the streets of the capital. Who'd have thought it?
+00129	L	loc_london	We're in London today. Past the landmarks at a ridiculous speed.
+00130	L	loc_london	It's London! Barriers, curbs and a few pretty famous buildings.
+00131	L	loc_london	Welcome to the city. Rally London, where the sightseeing is very, very quick.
+00132	L	loc_london	London today! Mind the gap. Actually, mind the barriers.
+00133	L	loc_london	Rallying in the heart of London. The tourists have never seen anything like it.
+00134	L	loc_london	It's London, and the streets are closed for some very fast traffic.
+00135	L	loc_london	A city stage in London today. Tight corners, big walls and no room at all.
+00136	L	loc_portugal	Portugal! Lousã, the forests and the hills. Rally heartland.
+00137	L	loc_portugal	Welcome to Portugal. These hills have hosted some of the greatest rallying ever.
+00138	L	loc_portugal	It's Lousã today, in Portugal. Fast, twisty, and the crowds would love this.
+00139	L	loc_portugal	We're in the Portuguese hills. True rally country.
+00140	L	loc_portugal	Lousã in Portugal. Narrow roads, steep drops and a lot of history.
+00141	L	loc_portugal	Portugal today! These stages are the stuff of rally legend.
+00142	L	loc_generic	What a place to go rallying. Let's see how the drivers get on.
+00143	L	loc_generic	A great stage today. Fast, technical and full of surprises.
+00144	L	loc_generic	This stage has a bit of everything. Quick bits, slow bits, and scary bits.
+00145	L	loc_generic	A real rally stage today. There's no hiding on these roads.
+00146	L	loc_generic	This is a stage that rewards rhythm. Get into the flow and it's magic.
+00147	L	loc_generic	Today's stage looks innocent on the map. Trust me, it isn't.
+00148	L	loc_generic	A great stage for the daily. Short enough to attack, long enough to go wrong.
+00149	L	loc_generic	It's a demanding stage today. The drivers will need every bit of concentration.
+00150	C	surf_gravel	It's gravel today, so the grip changes all the time. Read the road.
+00151	C	surf_gravel	Loose gravel out there. The first cars sweep it clean, but it's still slippery.
+00152	C	surf_gravel	Gravel, so expect plenty of sideways action. Just not too much sideways.
+00153	C	surf_gravel	On the gravel you've got to be patient with the throttle. Spin the wheels and you go nowhere.
+00154	C	surf_gravel	Gravel stages are all about flow. Get the car rotating early and carry the speed.
+00155	C	surf_gravel	It's gravel. The car moves around underneath you all the time, so stay relaxed.
+00156	C	surf_gravel	Loose surface today. Braking points come earlier than you'd think.
+00157	C	surf_gravel	Gravel, ruts and stones. Keep it out of the ditches and you'll be fine.
+00158	C	surf_gravel	On gravel, the line is everything. Find the clean bit and stay on it.
+00159	C	surf_gravel	It's a gravel day. You can slide it, but every slide costs a little bit of time.
+00160	C	surf_gravel	Gravel rallying. Real old-school. Throw it in, catch it, go again.
+00161	C	surf_gravel	On the loose today. Commitment yes, but not stupidity.
+00162	C	surf_tarmac	It's tarmac, so the speeds are high and the margins are tiny.
+00163	C	surf_tarmac	Tarmac today. Grip, grip and more grip, until suddenly there isn't any.
+00164	C	surf_tarmac	On asphalt it's all about precision. Hit your apex every time.
+00165	C	surf_tarmac	Tarmac stages punish small errors. A wheel off the line and you're in the scenery.
+00166	C	surf_tarmac	It's tarmac. Watch for the gravel pulled onto the road by corner cutters.
+00167	C	surf_tarmac	On tarmac, the braking zones are where the time is. Late and hard, but not too late.
+00168	C	surf_tarmac	Asphalt today, so it's circuit-style precision in a very narrow space.
+00169	C	surf_tarmac	On tarmac the car feels glued to the road. That's exactly when it bites.
+00170	C	surf_tarmac	Tarmac rallying. Clean lines, big speeds, and very solid walls.
+00171	C	surf_tarmac	It's a sealed surface today. Beautiful grip, but those curbs will launch you.
+00172	C	surf_tarmac	On tarmac every tenth counts. You can't hide a mistake here.
+00173	C	surf_tarmac	Tarmac. Brave on the brakes, smooth on the steering. Simple to say.
+00174	C	surf_snow	Snow and ice today. Studs on, and hold on.
+00175	C	surf_snow	It's a snow stage. Use the banks, but don't trust them.
+00176	C	surf_snow	On snow you're always sliding a little bit. The trick is sliding in the right direction.
+00177	C	surf_snow	Snow today. Grip comes and goes, so the drivers will need soft hands.
+00178	C	surf_snow	Ice and snow. One wrong input and you're a passenger.
+00179	C	surf_snow	It's winter rallying. Beautiful to watch, terrifying to drive.
+00180	C	surf_snow	On the snow the car's moving all the time. Stay calm and keep it pointed forward.
+00181	C	surf_snow	Snow stages are all about momentum. Lose it and you'll never get it back.
+00182	C	surf_snow	It's snowy out there. Brake early, turn early, and pray a little.
+00183	C	surf_snow	Snow. The most beautiful surface in rallying, and the most treacherous.
+00184	C	surf_snow	On snow the snow banks catch you, until one of them doesn't let go.
+00185	C	surf_snow	Snow stage today. Commitment is everything. Hesitate and you're in a drift.
+00186	C	wx_rain	It's wet out there. Grip will be at a premium.
+00187	C	wx_rain	Rain today, so the drivers will need to be careful. Aquaplaning is a real risk.
+00188	C	wx_rain	It's raining. Visibility down, grip down, nerves up.
+00189	C	wx_rain	Wet roads today. Everything happens a little more slowly, and a lot more suddenly.
+00190	C	wx_rain	The rain makes this a lottery. Some drivers love it, most hate it.
+00191	C	wx_rain	In the wet, smoothness is everything. Any sudden input and you're off.
+00192	C	wx_rain	Rain on the stage today. The brave will gain time, and the reckless will lose a lot more.
+00193	C	wx_rain	Wet weather. The braking points come much earlier, and so do the mistakes.
+00194	C	wx_fog	Fog today. The co-driver's notes will be worth their weight in gold.
+00195	C	wx_fog	It's foggy out there. You can't see the corners, so you have to trust the notes.
+00196	C	wx_fog	Fog on the stage. Driving into a white wall at a hundred miles an hour. Beautiful.
+00197	C	wx_fog	Thick fog today. This is where the brave and the blind get very close together.
+00198	C	wx_fog	It's murky. Visibility is poor, so trust and commitment are everything.
+00199	C	wx_fog	Fog. You'll hear the corners before you see them.
+00200	C	wx_snow	It's snowing on the stage. Grip will change every single kilometer.
+00201	C	wx_snow	Falling snow today. Visibility down and the road getting whiter by the minute.
+00202	C	wx_snow	Snow coming down out there. Beautiful to look at, hard work behind the wheel.
+00203	C	wx_snow	It's snowing. Drivers will need to be patient, very patient.
+00204	C	wx_snow	Falling snow today. The road you see now won't be the road you find later.
+00205	C	wx_snow	It's snowing. Real winter conditions. I love it, but I'm not driving.
+00206	C	wx_clear	Clear skies today. Perfect conditions, so no excuses.
+00207	C	wx_clear	Beautiful weather for it. Dry and clear, the drivers can really push.
+00208	C	wx_clear	Clear conditions out there. The grip's good, so the times will be quick.
+00209	C	wx_clear	Beautiful conditions today. If you're slow, you can't blame the weather.
+00210	C	wx_clear	Clear and dry. This is a day for absolute commitment.
+00211	C	wx_clear	Perfect weather. The road's in great shape, so it's down to the drivers now.
+00212	C	wx_cloud	A bit gray and overcast today, but the road should be consistent.
+00213	C	wx_cloud	Cloudy skies over the stage. Good conditions, nothing too dramatic.
+00214	C	wx_cloud	Overcast out there. Not pretty, but perfectly decent for flat-out driving.
+00215	C	wx_cloud	Grey skies, but a dry road. The drivers won't complain.
+00216	C	wx_cloud	Bit of cloud about. Light can be a little flat, so the crests are tricky to read.
+00217	C	wx_cloud	Overcast today. Good grip, good conditions, so we'll see some quick times.
+00218	C	tod_night	It's a night stage. The lights are on, and the corners come at you out of the darkness.
+00219	C	tod_night	Night rallying! Nothing like it. The world shrinks to the beam of the headlights.
+00220	C	tod_night	In the dark you can't see the scenery, which is probably a good thing.
+00221	C	tod_night	A night stage today. The co-driver's voice becomes your eyes.
+00222	C	tod_night	Night time on the stage. Everything feels faster in the dark, because it is.
+00223	C	tod_night	It's dark out there. Judge the speed wrong into a corner and you won't see the exit.
+00224	C	tod_dusk	It's dusk out there. That fading light makes everything harder to read.
+00225	C	tod_dusk	Golden hour on the stage, but that low sun can blind the drivers.
+00226	C	tod_dusk	The light's going. Dusk is the trickiest time to judge distances.
+00227	C	tod_dusk	Late in the day, the shadows are long. Gorgeous, but tricky.
+00228	C	tod_dusk	Evening light today. Watch out for the sun dipping in and out of the trees.
+00229	C	tod_dusk	It's twilight. Not quite day, not quite night, and not quite easy.
+00230	C	tod_morning	An early start today. Cold tires, cold road, warm hearts.
+00231	C	tod_morning	Morning on the stage. The road may be a bit damp from the dew.
+00232	C	tod_morning	Early in the day, so the grip might be low until things warm up.
+00233	C	tod_morning	Morning rallying. There's nothing like it. Fresh air and full throttle.
+00234	C	tod_morning	First thing in the morning. Hope everybody's had their breakfast.
+00235	C	tod_morning	Bright and early on the stage. Low sun to deal with as well.
+00236	C	car_groupb	Group B machinery today. Monsters. Absolute monsters.
+00237	C	car_groupb	A Group B car! Four-wheel drive, huge power, and almost no restraint.
+00238	C	car_groupb	The Group B era, the wildest cars rallying ever saw. Brave pilots only.
+00239	C	car_groupb	Group B power today. These cars spit flames and break hearts.
+00240	C	car_groupb	Hold on tight, it's Group B. Power everywhere, grip nowhere.
+00241	C	car_groupb	Group B! The cars that made rallying legendary, and a little bit terrifying.
+00242	C	car_groupb	A Group B car. Turbo lag, then a punch like a freight train.
+00243	C	car_groupb	These Group B machines are brutal. Respect the car, or it'll bite.
+00244	C	car_wrc	World Rally Cars today. Grippy, quick, and with active everything.
+00245	C	car_wrc	A WRC car. Sophisticated, fast and very forgiving, until it isn't.
+00246	C	car_wrc	World Rally Car machinery today. These things corner like they're on rails.
+00247	C	car_wrc	The WRC era. Turbo, four-wheel drive and huge aero. Very fast indeed.
+00248	C	car_wrc	These World Rally Cars are something else. The grip is astonishing.
+00249	C	car_wrc	A real World Rally Car. Brave drivers can carry ridiculous speed in these.
+00250	C	car_rally2	Rally2 today. Modern, balanced and very quick. The workhorse of rallying.
+00251	C	car_rally2	A Rally2 car. Not the most powerful, but beautifully balanced.
+00252	C	car_rally2	Rally2 machinery. In these cars it's all about carrying corner speed.
+00253	C	car_rally2	The Rally2 class, where the best young drivers prove themselves.
+00254	C	car_rally2	A Rally2 car. Beautiful to drive, but you have to be precise to be quick.
+00255	C	car_rally2	These Rally2 cars are fantastic. Four-wheel drive, sequential gearbox, pure fun.
+00256	C	car_rally4	Front-wheel drive today, in a Rally4. Momentum is everything.
+00257	C	car_rally4	A Rally4 car. Low power, so you can't afford to scrub any speed.
+00258	C	car_rally4	Rally4 machinery. Front-wheel drive, left-foot braking and lots of commitment.
+00259	C	car_rally4	These Rally4 cars reward smooth driving. Every bit of speed is precious.
+00260	C	car_rally4	A Rally4 today. Small, nimble and a whole lot of fun.
+00261	C	car_rally4	Rally4. You've got to keep it flat everywhere, there's no power to bail you out.
+00262	C	car_groupa	Group A machinery today. The classic era of four-wheel drive rallying.
+00263	C	car_groupa	A Group A car. These are the legends of the nineties.
+00264	C	car_groupa	Group A, real rally heroes. Turbo, four-wheel drive and a lot of character.
+00265	C	car_groupa	The Group A era. Boxy, boosty, beautiful.
+00266	C	car_groupa	These Group A cars are icons. Fast, raw and very, very loud.
+00267	C	car_groupa	A Group A car today. If you grew up in the nineties, this is the dream.
+00268	C	car_classic	A classic today. No driver aids, no fancy tricks. Pure driving.
+00269	C	car_classic	Old-school machinery. Rear-wheel drive and plenty of opposite lock.
+00270	C	car_classic	A historic car today. Low grip, low power, high skill.
+00271	C	car_classic	These classics are tricky. You've got to drive them with your fingertips.
+00272	C	car_classic	A real old classic. Beautiful to watch, very hard to drive fast.
+00273	C	car_classic	Historic rallying today. These cars dance on the road. Gorgeous.
+00274	C	car_classic	Classic machinery. You don't drive these, you persuade them.
+00275	C	car_classic	A historic rally car. The skill it takes to go quickly in one of these is enormous.
+00276	L	switch_car	Let's go to another car now.
+00277	L	switch_car	Over to this one now, let's see how they're getting on.
+00278	L	switch_car	Let's join this driver on the stage.
+00279	L	switch_car	We'll pick up another car now.
+00280	L	switch_car	Let's switch to this one. Plenty going on out there.
+00281	L	switch_car	Let's have a look at this run now.
+00282	L	switch_car	Over to another driver, let's see the pace.
+00283	L	switch_car	Let's catch up with this one.
+00284	L	switch_car	And let's join another car on the stage.
+00285	L	switch_car	We're with a different driver now. Let's see what they've got.
+00286	L	switch_car	Now let's take a look at this run.
+00287	L	switch_car	Over to this car, and let's see how they're doing.
+00288	L	switch_car	Let's see how this one's going.
+00289	L	switch_car	And we'll pick up this driver now.
+00290	L	switch_car	Let's go and find out how this run is shaping up.
+00291	L	switch_car	We'll take you to another car now.
+00292	L	switch_car	Here's another one on the stage. Let's watch.
+00293	L	switch_car	A new car for us now. Let's settle in and watch.
+00294	L	switch_car	Right, let's join this one for a while.
+00295	L	switch_car	Let's go and see this driver in action.
+00296	L	switch_car	Switching cars now. Let's see the speed here.
+00297	L	switch_car	Let's catch this run. It could be an interesting one.
+00298	L	switch_car	Over to another car on the stage now.
+00299	L	switch_car	Let's spend some time with this driver.
+00300	L	switch_car	Now then, let's see what this one can do.
+00301	L	switch_car	And here's another car on the stage. Let's have a look.
+00302	L	switch_car	Different car, same stage, same pressure. Let's see.
+00303	L	switch_car	Let's follow this one for a bit.
+00304	L	switch_car	Another driver now, and another chance to see this stage tamed. Or not.
+00305	L	switch_car	Let's head over to this car.
+00306	L	switch_car	Here we are with another run in progress.
+00307	L	switch_car	Let's take a look at this driver now.
+00308	L	switch_car	Over we go to another car.
+00309	L	switch_car	Let's watch this one. I've got a good feeling.
+00310	L	switch_car	And now this driver, let's see the commitment here.
+00311	L	start_line	At the start line now. Deep breaths.
+00312	L	start_line	Lined up at the start, waiting for the lights.
+00313	L	start_line	Sitting on the start line. This is the moment the nerves kick in.
+00314	L	start_line	At the start now. Every daily starts right here, with a racing heart.
+00315	L	start_line	Ready on the line. One run, no second chances.
+00316	L	start_line	Waiting at the start. The co-driver's got the notes ready.
+00317	L	start_line	On the line now, and the countdown is coming.
+00318	L	start_line	Here we go, sitting at the start. Revs up, focus on.
+00319	L	start_line	The car's at the start line. What will this run bring?
+00320	L	start_line	On the start line. The hardest bit is waiting.
+00321	L	start_line	Lined up and ready. Let's see if this is a good one.
+00322	L	start_line	At the start. Visor down, heart rate up.
+00323	L	start_line	On the line now. All the preparation comes down to this.
+00324	L	start_line	Waiting at the start. The stage stretches out ahead.
+00325	L	start_line	Ready to go. I bet the palms are sweaty in there.
+00326	L	start_line	Sitting at the start line. Every second from here counts.
+00327	L	start_line	On the line. The marshal's counting them down.
+00328	L	start_line	At the start now. This is where the daily begins, for real.
+00329	L	start_line	Revs building on the line. Here we go, almost.
+00330	L	start_line	On the start line, and you can feel the tension.
+00331	L	start_line	At the start. Just one thing to do now: drive the stage of your life.
+00332	L	start_line	Here's a car at the line, ready to go.
+00333	L	start_line	Ready at the start. Plenty of times to beat today.
+00334	L	start_line	On the line now, and a long stage ahead.
+00335	L	start_line	Waiting on the line. Last chance for a quick prayer.
+00336	L	start_line	At the start. Five, four, three, almost there.
+00337	L	start_line	Lined up, ready to roll. Let's watch this.
+00338	L	start_line	Sitting on the start line. Everything they've got goes into the next few minutes.
+00339	L	start_line	At the start now, the stage ahead and the clock waiting.
+00340	L	start_line	On the line. This is the calm before the storm.
+00341	L	launch	And they're away!
+00342	L	launch	Off they go!
+00343	L	launch	And away we go! Good launch.
+00344	L	launch	Here we go, the clock is running!
+00345	L	launch	They're off, and that's a strong start.
+00346	L	launch	Away from the line!
+00347	L	launch	And off they go into the stage!
+00348	L	launch	Go, go, go! The run is on!
+00349	L	launch	And they're away, nice and clean off the line.
+00350	L	launch	Gone! The clock's ticking now.
+00351	L	launch	And we're off! Let's see what this run brings.
+00352	L	launch	A beautiful launch, and away they go.
+00353	L	launch	Off the line, and straight into it.
+00354	L	launch	Away cleanly. Now the real work begins.
+00355	L	launch	And the stage is under way!
+00356	L	launch	Off they go, foot to the floor.
+00357	L	launch	There they go! Committed from the very start.
+00358	L	launch	And away! Not hanging about.
+00359	L	launch	Launched! A good getaway.
+00360	L	launch	And the run begins! Hold on tight.
+00361	L	launch	Off the line with a bit of wheelspin, and away!
+00362	L	launch	Go! The daily is under way for this one.
+00363	L	launch	And away they go. The stopwatch is running.
+00364	L	launch	They're away! Good reactions off the line.
+00365	L	launch	And off we go. Smooth start.
+00366	L	launch	Away from the start, and up through the gears.
+00367	L	launch	There it goes! Straight into the rhythm.
+00368	L	launch	Off the line and gone!
+00369	L	launch	And away they go, into the unknown.
+00370	L	launch	The clock starts now! Let's see what they've got.
+00371	L	launch	And they're off! Big launch!
+00372	L	launch	Away we go! Let's hope this one stays on the road.
+00373	L	launch	And there's the start! Beautiful.
+00374	L	launch	Off the line, and that's a great getaway.
+00375	L	launch	Away! The run is on!
+00376	L	halfway	Halfway through the stage now.
+00377	L	halfway	That's the halfway point. So far, so good.
+00378	L	halfway	Halfway there. The second half is where it gets tough.
+00379	L	halfway	We're at halfway. The tires are warm, now it's time to push.
+00380	L	halfway	Half the stage done. Can they keep this up?
+00381	L	halfway	Past halfway now, and still pushing.
+00382	L	halfway	Halfway point. The legs might be shaking, but the car's still pointing forward.
+00383	L	halfway	That's half the stage behind them.
+00384	L	halfway	Halfway through, and this run is still alive.
+00385	L	halfway	Into the second half of the stage now.
+00386	L	halfway	Halfway! Nothing won yet, but nothing lost either.
+00387	L	halfway	At the halfway mark. Concentration is everything now.
+00388	L	halfway	Half the stage gone. The other half won't be any kinder.
+00389	L	halfway	Halfway now, and the pace looks consistent.
+00390	L	halfway	Through halfway. Let's see if there's more to come.
+00391	L	final_km	Into the last kilometer!
+00392	L	final_km	The final kilometer now. Don't throw it away here!
+00393	L	final_km	Last kilometer! Hold it together!
+00394	L	final_km	Into the closing stages of this run.
+00395	L	final_km	The finish is in sight now. Almost there.
+00396	L	final_km	The final stretch! Keep it on the road!
+00397	L	final_km	Into the last bit of the stage. This is where nerves bite.
+00398	L	final_km	Final kilometer! Gut-check time!
+00399	L	final_km	Nearly there! Just a few more corners.
+00400	L	final_km	The finish isn't far now. Don't lift!
+00401	L	final_km	Last kilometer, and this run is still on!
+00402	L	final_km	Into the final part of the stage. Bring it home!
+00403	L	final_km	Closing in on the finish now.
+00404	L	final_km	Almost home! Stay focused!
+00405	L	final_km	The last kilometer. All or nothing now.
+00406	L	final_km	Nearly at the finish. The co-driver will be screaming the notes now.
+00407	L	final_km	Home stretch! Well, home kilometer.
+00408	L	final_km	Into the final kilometer, and it's all on the line.
+00409	L	final_km	Just the last few corners left. Steady now!
+00410	L	final_km	The end is in sight. Brave now, but not silly.
+00411	L	final_km	Final kilometer! This is where daily runs are made or broken.
+00412	L	final_km	Last part of the stage. Can they keep it clean?
+00413	L	final_km	The finish line is calling!
+00414	L	final_km	Into the closing meters. Come on!
+00415	L	final_km	Final push now! Everything they've got!
+00416	L	flat_out	Absolutely flat out here!
+00417	L	flat_out	Look at the speed! That is quick!
+00418	L	flat_out	Foot to the floor, and the car is flying!
+00419	L	flat_out	Flat out! The trees are just a blur!
+00420	L	flat_out	Massive speed through here!
+00421	L	flat_out	Look at this! Serious pace!
+00422	L	flat_out	Wow, that is seriously fast!
+00423	L	flat_out	Flat in top! Not a lift in sight!
+00424	L	flat_out	This is a quick bit of road, and they're using all of it!
+00425	L	flat_out	The speed here is incredible!
+00426	L	flat_out	Pinned! Absolutely pinned to the floor!
+00427	L	flat_out	Flat out through there. Brave stuff!
+00428	L	flat_out	Really flying now!
+00429	L	flat_out	That is seriously quick. Hold on!
+00430	L	flat_out	Full throttle! The engine is singing!
+00431	L	flat_out	This is huge speed!
+00432	L	flat_out	Look at that, absolutely flat!
+00433	L	flat_out	Top gear and no fear!
+00434	L	flat_out	That's some serious speed!
+00435	L	flat_out	Flat out over the crest! Heart in the mouth!
+00436	L	flat_out	Speed, speed, speed! What a section!
+00437	L	flat_out	Not lifting through there! Huge commitment!
+00438	L	flat_out	The car is on rails through here, flat out!
+00439	L	flat_out	That is fast! Ridiculously fast!
+00440	L	flat_out	Throttle buried in the floor!
+00441	L	jump	Big air!
+00442	L	jump	Ooh, they're flying!
+00443	L	jump	Off the ground! Beautiful!
+00444	L	jump	Airborne! Awesome!
+00445	L	jump	What a jump!
+00446	L	jump	Up and over! Look at that!
+00447	L	jump	Flying high!
+00448	L	jump	Huge jump! And it lands straight!
+00449	L	jump	Wheels in the air! Love it!
+00450	L	jump	Over the crest and into orbit!
+00451	L	jump	Take off! Smooth landing too!
+00452	L	jump	That's a big yump!
+00453	L	jump	Look at that! Fully airborne!
+00454	L	jump	Up, up and away!
+00455	L	jump	Into the air! And down safely!
+00456	L	jump	Massive jump!
+00457	L	jump	Flying! The suspension will feel that one!
+00458	L	jump	Over the top! Big air there!
+00459	L	jump	Airborne over the crest! Spectacular!
+00460	L	jump	Wow, they got some height there!
+00461	L	jump	Off the ground, and a beautiful landing.
+00462	L	jump	That's air time! Awesome!
+00463	L	jump	Launch! And it lands beautifully!
+00464	L	jump	Over the bump and flying!
+00465	L	jump	They're flying! Perfectly balanced, too.
+00466	L	jump	Jump! And it's straight and true!
+00467	L	jump	That's a big one! Air all round!
+00468	L	jump	Wheels off! Gorgeous!
+00469	L	jump	Big yump, and they stay flat!
+00470	L	jump	Up and over! The crowd would love that!
+00471	L	hairpin	Tight one here.
+00472	L	hairpin	Hard on the brakes for this one.
+00473	L	hairpin	Into a slow corner. Patience.
+00474	L	hairpin	Big stop for this hairpin.
+00475	L	hairpin	Slowing right down for this one.
+00476	L	hairpin	A tight hairpin. Get it turned!
+00477	L	hairpin	Heavy braking here.
+00478	L	hairpin	Down through the gears for this one.
+00479	L	hairpin	Round the hairpin, and back on the power.
+00480	L	hairpin	Tight, tight, tight!
+00481	L	hairpin	Big braking zone here. Nicely done.
+00482	L	hairpin	Into the slow stuff now.
+00483	L	hairpin	Hairpin! Rotate the car and go!
+00484	L	hairpin	On the brakes, and round it goes.
+00485	L	hairpin	A slow corner here. Don't overcook it!
+00486	L	hairpin	Scrubbing off the speed for this one.
+00487	L	hairpin	Tight bend. Handbrake time?
+00488	L	hairpin	Hard on the brakes!
+00489	L	hairpin	Into a slow hairpin. Nice and clean.
+00490	L	hairpin	And a tight one here. Careful!
+00491	L	cam_heli	Let's take a look from the helicopter.
+00492	L	cam_heli	The view from above. What a stage!
+00493	L	cam_heli	From the helicopter now. You can see the road snaking away.
+00494	L	cam_heli	Let's go up high and watch from the air.
+00495	L	cam_heli	The helicopter shot, and you can see just how narrow this road is.
+00496	L	cam_heli	From the air now. Gorgeous scenery, if you've got time to look.
+00497	L	cam_heli	Up in the helicopter. That's a long way down, isn't it?
+00498	L	cam_heli	Aerial view now. The car looks tiny out there.
+00499	L	cam_onboard	Let's go on board.
+00500	L	cam_onboard	On board now. Look at the steering inputs!
+00501	L	cam_onboard	Inside the car now. Busy in there!
+00502	L	cam_onboard	Let's ride along. Hold on tight!
+00503	L	cam_onboard	On board now, and you can see how much work goes into this.
+00504	L	cam_onboard	In the car now. The road comes at you so fast from here.
+00505	L	cam_onboard	On board. Look at the hands working!
+00506	L	cam_onboard	The in-car view. The co-driver's notes never stop.
+00507	L	cam_onboard	Let's sit in for a bit. Not for the faint-hearted.
+00508	L	cam_onboard	On board now, and you really feel the speed from here.
+00509	L	split_fastest_big	Fastest at the split, and by a long way!
+00510	L	split_fastest_big	Wow! Green at the split, and miles up on the best!
+00511	L	split_fastest_big	That's a huge chunk of time up at the split!
+00512	L	split_fastest_big	Up at the split, and by a big margin! This could be something special!
+00513	L	split_fastest_big	Look at that split! Way ahead of the fastest time!
+00514	L	split_fastest_big	Massively up at the split! Where has that come from?
+00515	L	split_fastest_big	Green, green, green! A big gain at the split!
+00516	L	split_fastest_big	That is a monster split! Seconds up on the leader!
+00517	L	split_fastest_big	Up by a mile at the split! Unbelievable pace!
+00518	L	split_fastest_big	Fastest at the split, and it's not even close!
+00519	L	split_fastest_big	What a split time! Way quicker than anybody today!
+00520	L	split_fastest_big	That split is absolutely flying! Big time up!
+00521	L	split_fastest_big	Seconds up at the split! Is this the run of the day?
+00522	L	split_fastest_big	Look at the clock! A massive gain at the split!
+00523	L	split_fastest_big	Up at the split by a huge margin! Astonishing!
+00524	L	split_fastest_big	Comfortably the fastest at the split! Sensational!
+00525	L	split_fastest_big	A big green number at the split! Wow!
+00526	L	split_fastest_big	That's a stunning split! Way up on the best!
+00527	L	split_fastest_big	Up, up, up! A huge advantage at the split!
+00528	L	split_fastest_big	Brilliant split! Seconds clear of the fastest time!
+00529	L	split_fastest_small	Just up at the split! Fastest so far!
+00530	L	split_fastest_small	Green at the split! Fractions up on the best!
+00531	L	split_fastest_small	Up at the split, only just, but it counts!
+00532	L	split_fastest_small	A tiny bit faster at the split! This is on!
+00533	L	split_fastest_small	Just ahead at the split! Beautiful!
+00534	L	split_fastest_small	Fastest at the split, by a whisker!
+00535	L	split_fastest_small	Up at the split! Only a few tenths, but it's green!
+00536	L	split_fastest_small	Nose ahead at the split!
+00537	L	split_fastest_small	Just quicker at the split! Game on!
+00538	L	split_fastest_small	A fraction up at the split! Tight, tight, tight!
+00539	L	split_fastest_small	Green at the split, by the smallest of margins!
+00540	L	split_fastest_small	Up at the split! Not by much, but it's up!
+00541	L	split_fastest_small	Quickest at the split, just about!
+00542	L	split_fastest_small	Squeezing ahead at the split! Brilliant!
+00543	L	split_fastest_small	A few tenths up at the split. This is a real run!
+00544	L	split_fastest_small	Just in the green at the split. Keep it going!
+00545	L	split_fastest_small	Fastest at the split, but it's razor close!
+00546	L	split_fastest_small	Ahead at the split! Only just, mind you!
+00547	L	split_fastest_small	Up at the split! The leader should be worried!
+00548	L	split_fastest_small	Just quicker than the best at the split! This is tense!
+00549	L	split_fastest_small	A whisker up at the split! Come on!
+00550	L	split_fastest_small	Green at the split! Every tenth matters now!
+00551	L	split_fastest_small	Up by a fraction at the split. Fantastic driving!
+00552	L	split_fastest_small	Ahead at the split, by the skin of their teeth!
+00553	L	split_fastest_small	Just up at the split. Can they hang on?
+00554	L	split_close	Just down at the split! Very close!
+00555	L	split_close	A fraction slower at the split, but it's tight!
+00556	L	split_close	Only a few tenths down at the split. Still in it!
+00557	L	split_close	Just behind at the split! Fine margins!
+00558	L	split_close	Red at the split, but only just!
+00559	L	split_close	Tenths down at the split. This is a real fight!
+00560	L	split_close	Agonizingly close at the split! Just behind!
+00561	L	split_close	A whisker down at the split! Still all to play for!
+00562	L	split_close	Within a second at the split! Very much alive!
+00563	L	split_close	Just shy at the split. Come on, find the time!
+00564	L	split_close	So close at the split! Fractions in it!
+00565	L	split_close	Hardly anything in it at the split! Just behind!
+00566	L	split_close	Barely down at the split! This could go either way!
+00567	L	split_close	Tiny margin at the split, just on the wrong side!
+00568	L	split_close	Just off the pace at the split. Plenty of stage left!
+00569	L	split_close	Only tenths behind at the split! Push now!
+00570	L	split_close	A hair's breadth down at the split!
+00571	L	split_close	Close at the split! Just red, nothing in it!
+00572	L	split_close	Fractionally behind at the split. Still a contender!
+00573	L	split_close	Just down at the split! Keep that up and it's on!
+00574	L	split_close	So nearly green at the split! Very close!
+00575	L	split_close	Just slower at the split. Tiny gap!
+00576	L	split_close	Within touching distance at the split!
+00577	L	split_close	Neck and neck at the split, just behind!
+00578	L	split_close	A touch slower at the split, but it's anybody's!
+00579	L	split_down_small	A second or two down at the split.
+00580	L	split_down_small	Down at the split, but not by much.
+00581	L	split_down_small	A couple of seconds behind at the split. Some work to do.
+00582	L	split_down_small	Slightly down at the split. Still decent pace.
+00583	L	split_down_small	Red at the split, but it's a respectable run.
+00584	L	split_down_small	Losing a bit at the split. Can they claw it back?
+00585	L	split_down_small	A little off the pace at the split.
+00586	L	split_down_small	Down by a couple of seconds at the split. Still a good run.
+00587	L	split_down_small	Behind at the split, but nothing disastrous.
+00588	L	split_down_small	A bit slower than the best at the split.
+00589	L	split_down_small	Two seconds or so down at the split. Not bad at all.
+00590	L	split_down_small	Slightly off at the split. Time to dig deep.
+00591	L	split_down_small	Down a touch at the split. Still very much a good time.
+00592	L	split_down_small	A small gap at the split. They'll want that back.
+00593	L	split_down_small	A little bit down at the split. Room to improve.
+00594	L	split_down_small	Off the leader's pace at the split, but only a little.
+00595	L	split_down_small	Behind at the split, but still respectable.
+00596	L	split_down_small	Couple of seconds down at the split. Keep pushing!
+00597	L	split_down_small	Down at the split, nothing dramatic though.
+00598	L	split_down_small	A small deficit at the split. Still in the game.
+00599	L	split_down_med	A few seconds down at the split.
+00600	L	split_down_med	Losing time at the split. Several seconds now.
+00601	L	split_down_med	Down at the split. That's a fair chunk of time.
+00602	L	split_down_med	Several seconds behind at the split. It's slipping away.
+00603	L	split_down_med	Red at the split, and it's a sizeable gap.
+00604	L	split_down_med	Off the pace at the split. A few seconds down.
+00605	L	split_down_med	Not the fastest at the split. Some time lost there.
+00606	L	split_down_med	A handful of seconds down at the split.
+00607	L	split_down_med	Behind at the split, and the gap is growing.
+00608	L	split_down_med	That's a few seconds lost at the split.
+00609	L	split_down_med	Down at the split, and it'll take something special to get that back.
+00610	L	split_down_med	Losing out at the split. Several seconds now.
+00611	L	split_down_med	Off the pace. A few seconds down at the split.
+00612	L	split_down_med	Down at the split. Not quite the run they wanted.
+00613	L	split_down_med	Time lost at the split. A few seconds adrift.
+00614	L	split_down_med	Several seconds off at the split. Tough going.
+00615	L	split_down_med	Behind at the split. The leader's time is looking safe.
+00616	L	split_down_med	A few seconds down at the split. Steady rather than spectacular.
+00617	L	split_down_med	Off the leader's pace at the split, by a few seconds.
+00618	L	split_down_med	Losing time at the split. Not their day, maybe?
+00619	L	split_down_med	Down by several seconds at the split.
+00620	L	split_down_med	That split's a bit disappointing. A few seconds back.
+00621	L	split_down_med	Red at the split, and a meaningful gap.
+00622	L	split_down_med	Off the pace at the split. Needs a big push now.
+00623	L	split_down_med	Several seconds lost by the split. Can it be saved?
+00624	L	split_down_big	A big gap at the split.
+00625	L	split_down_big	Well down at the split. That's a lot of time.
+00626	L	split_down_big	A long way off at the split, I'm afraid.
+00627	L	split_down_big	Lots of time lost at the split.
+00628	L	split_down_big	That's a big chunk down at the split.
+00629	L	split_down_big	A long way behind at the split. Something's not right.
+00630	L	split_down_big	Well off the pace at the split.
+00631	L	split_down_big	Ten seconds or more at the split. That's a lot.
+00632	L	split_down_big	Down by a big margin at the split.
+00633	L	split_down_big	The split's not good. A lot of time gone.
+00634	L	split_down_big	That's a heavy loss at the split.
+00635	L	split_down_big	Way down at the split. Tough day at the office.
+00636	L	split_down_big	A big deficit at the split. The win's gone, but keep going.
+00637	L	split_down_big	A long way back at the split. Just bring it home now.
+00638	L	split_down_big	That's well off the pace at the split.
+00639	L	split_down_big	Big time lost at the split. Hmm.
+00640	L	split_down_big	Down at the split, and it's a big number.
+00641	L	split_down_big	A lot of red at the split.
+00642	L	split_down_big	That split time is a long way adrift.
+00643	L	split_down_big	Well behind at the split. Not the run we hoped for.
+00644	L	split_down_big	A big gap at the split. Something must have happened.
+00645	L	split_down_big	Plenty of time lost at the split. Head down, keep going.
+00646	L	split_down_big	Heavy losses at the split.
+00647	L	split_down_big	A long way down at the split. Ouch.
+00648	L	split_down_big	Lots of red on the screen at that split.
+00649	L	split_down_huge	That's an enormous gap at the split.
+00650	L	split_down_huge	A very long way down at the split. Something's gone wrong.
+00651	L	split_down_huge	Huge time lost at the split. Just finish the stage now.
+00652	L	split_down_huge	That split is miles off. Not their day at all.
+00653	L	split_down_huge	Massive gap at the split. The daily's slipping away.
+00654	L	split_down_huge	A huge deficit at the split. Damage limitation now.
+00655	L	split_down_huge	That's a very big number at the split.
+00656	L	split_down_huge	Way, way down at the split. Just get to the end.
+00657	L	split_down_huge	An awful lot of time gone at the split.
+00658	L	split_down_huge	Miles off the pace at the split. Oh boy.
+00659	L	split_down_huge	That split tells a story of a very difficult run.
+00660	L	split_down_huge	A long, long way off at the split.
+00661	L	split_down_huge	An enormous gap at the split. Still, finishing is something.
+00662	L	split_down_huge	That's a rough split. A lot of time to forget about.
+00663	L	split_down_huge	Way down at the split. Bring it home in one piece.
+00664	C	pace_p1	That's winning pace, right there.
+00665	C	pace_p1	On this pace, they'd top the leaderboard!
+00666	C	pace_p1	That would put them first today!
+00667	C	pace_p1	That's a time for the top of the board.
+00668	C	pace_p1	If they keep this up, it's a new fastest time.
+00669	C	pace_p1	That's leading pace. Can they hold it?
+00670	C	pace_p1	On course for first place! Fantastic!
+00671	C	pace_p1	That's the pace of a winner.
+00672	C	pace_p1	Top of the pile on that pace!
+00673	C	pace_p1	That's on for the fastest time of the day!
+00674	C	pace_p1	Winning time, if they can keep it on the road.
+00675	C	pace_p1	That's P1 pace. The leader should be nervous.
+00676	C	pace_podium	That would be a podium time.
+00677	C	pace_podium	On course for the top three.
+00678	C	pace_podium	That pace would be good for a podium.
+00679	C	pace_podium	Top three pace, there. Very respectable.
+00680	C	pace_podium	That's a podium-worthy run so far.
+00681	C	pace_podium	On this pace, they'd be on the podium.
+00682	C	pace_podium	That's a top three time if they hold on.
+00683	C	pace_podium	Podium pace! Beautiful stuff.
+00684	C	pace_podium	That's good enough for the podium right now.
+00685	C	pace_podium	Top three on that pace. Keep going!
+00686	C	pace_podium	That would put them on the podium. Not bad at all.
+00687	C	pace_podium	A podium is on the cards here.
+00688	C	pace_top5	That's top five pace.
+00689	C	pace_top5	On course for the top five.
+00690	C	pace_top5	That would be a top five time.
+00691	C	pace_top5	Top five on that pace. Solid.
+00692	C	pace_top5	That puts them in the top five as it stands.
+00693	C	pace_top5	A top five run so far. Very decent.
+00694	C	pace_top5	On this pace, a top five finish.
+00695	C	pace_top5	Top five pace. A good run in the making.
+00696	C	pace_top5	That's in the top five right now.
+00697	C	pace_top5	Solid top five pace there.
+00698	C	pace_top10	That's top ten pace.
+00699	C	pace_top10	On course for the top ten.
+00700	C	pace_top10	That would be a top ten time.
+00701	C	pace_top10	Top ten on that pace. Respectable.
+00702	C	pace_top10	That puts them in the top ten as it stands.
+00703	C	pace_top10	Top ten pace. Not bad at all.
+00704	C	pace_top10	On this pace, a top ten finish.
+00705	C	pace_top10	A top ten run, so far.
+00706	C	pace_top10	That's inside the top ten for now.
+00707	C	pace_top10	Top ten pace there. Decent effort.
+00708	C	pace_back	Off the top ten pace, I'm afraid.
+00709	C	pace_back	That's outside the top ten as things stand.
+00710	C	pace_back	Not quite top ten pace today.
+00711	C	pace_back	That pace puts them further down the order.
+00712	C	pace_back	Mid-table pace, I'd say.
+00713	C	pace_back	That's a way down the board at the moment.
+00714	C	pace_back	Outside the top ten, but a finish is still worth having.
+00715	C	pace_back	Further down the order on that pace.
+00716	C	pace_back	Not the quickest today, but still a run to be proud of.
+00717	C	pace_back	That time would be some way down the leaderboard.
+00718	L	gaining	They're finding time now!
+00719	L	gaining	The gap is coming down!
+00720	L	gaining	Clawing time back! Look at that!
+00721	L	gaining	They're catching up on the leader's pace!
+00722	L	gaining	Getting faster and faster! The gap is shrinking!
+00723	L	gaining	Gaining time through this section!
+00724	L	gaining	That's a strong section. Time coming back!
+00725	L	gaining	The gap is tumbling!
+00726	L	gaining	They've found their rhythm! Taking time out of the best!
+00727	L	gaining	Big gains through here!
+00728	L	gaining	Making up ground! Brilliant!
+00729	L	gaining	Look at the gap closing!
+00730	L	gaining	Faster than the leader through here!
+00731	L	gaining	They're pulling time back, bit by bit!
+00732	L	gaining	That's more like it! Gaining time!
+00733	L	gaining	Quicker than the best through this part!
+00734	L	gaining	The deficit is shrinking fast!
+00735	L	gaining	Pulling it back! Come on!
+00736	L	gaining	That's a great section, gaining time everywhere!
+00737	L	gaining	They're on a charge now!
+00738	L	gaining	Slicing the gap down!
+00739	L	gaining	Wow, that's a great bit of driving. Time coming back!
+00740	L	gaining	The comeback is on!
+00741	L	gaining	Faster and faster! The gap is closing!
+00742	L	gaining	They're hunting the leader's time now!
+00743	L	losing	Losing time through here.
+00744	L	losing	The gap is growing.
+00745	L	losing	That's a costly section. Time slipping away.
+00746	L	losing	Slower through this part, the gap is opening.
+00747	L	losing	They're bleeding time now.
+00748	L	losing	Not as quick through here. Losing out.
+00749	L	losing	The time is slipping away.
+00750	L	losing	The gap to the best is getting bigger.
+00751	L	losing	That's a tough section. Time lost.
+00752	L	losing	Dropping time to the leader through here.
+00753	L	losing	Losing ground now.
+00754	L	losing	The leader was much quicker through here.
+00755	L	losing	Time ebbing away through this section.
+00756	L	losing	The gap is creeping up.
+00757	L	losing	Struggling a bit through here.
+00758	L	losing	Losing a chunk of time in this part.
+00759	L	losing	Not the best section. The gap's widening.
+00760	L	losing	Time is draining away now.
+00761	L	losing	They're dropping back from the leader's pace.
+00762	L	losing	A slow section. Time lost.
+00763	L	losing	The deficit is growing.
+00764	L	losing	That part didn't go well. Time gone.
+00765	L	losing	Slower than the best through here, quite a bit slower.
+00766	L	losing	Losing out in this section.
+00767	L	losing	The gap is going the wrong way.
+00768	L	on_for_win	They are on for the fastest time here!
+00769	L	on_for_win	This could be a new fastest time!
+00770	L	on_for_win	Still ahead of the best, late in the stage! This is on!
+00771	L	on_for_win	On for the win! Just keep it on the road!
+00772	L	on_for_win	Fastest time of the day is on! Come on!
+00773	L	on_for_win	They're on course to top the leaderboard!
+00774	L	on_for_win	This is looking like a new benchmark!
+00775	L	on_for_win	Still green, and the finish is getting closer!
+00776	L	on_for_win	The leader's time is under serious threat!
+00777	L	on_for_win	Can they hold on? This is a winning run!
+00778	L	on_for_win	Faster than anyone today, and not long to go!
+00779	L	on_for_win	A new fastest time is on the cards!
+00780	L	on_for_win	On for the top spot! Don't lift now!
+00781	L	on_for_win	This is a monster run! On for the fastest time!
+00782	L	on_for_win	The daily lead is within reach!
+00783	L	on_for_win	Still quicker than the best! Hold your nerve!
+00784	L	on_for_win	This is going to be close at the top! Or maybe not close at all!
+00785	L	on_for_win	The board is about to change, I think!
+00786	L	on_for_win	On course for first place! Just a few more corners!
+00787	L	on_for_win	They are flying! New fastest time incoming!
+00788	L	big_moment	Ooh, big moment there!
+00789	L	big_moment	Whoa! That was a moment!
+00790	L	big_moment	Oh, that's cost some time!
+00791	L	big_moment	Big moment! They've lost seconds there!
+00792	L	big_moment	Oh boy, that didn't look clean!
+00793	L	big_moment	Ooh! Something's gone wrong there!
+00794	L	big_moment	That's a big loss of time! What happened?
+00795	L	big_moment	Whoa, whoa, whoa! Hold on to it!
+00796	L	big_moment	Oh! Massive moment!
+00797	L	big_moment	That's a messy section! Time gone!
+00798	L	big_moment	Ooh, a wild moment there!
+00799	L	big_moment	Something happened there! The time's gone!
+00800	L	big_moment	Oh no, that's a big chunk of time lost!
+00801	L	big_moment	Big slide! That's cost them!
+00802	L	big_moment	Ooh, that was close to disaster!
+00803	L	big_moment	A huge moment! Lucky to still be going!
+00804	L	big_moment	Oh, they've got that one wrong!
+00805	L	big_moment	Hold on! That was a scary moment!
+00806	L	big_moment	Oh, that's a costly mistake!
+00807	L	big_moment	Ooh! Did they overcook that?
+00808	L	big_moment	That was messy! Seconds lost!
+00809	L	big_moment	Oh, wide there! Time slipping away!
+00810	L	big_moment	Big moment! Heart in the mouth stuff!
+00811	L	big_moment	Yikes! That was a real moment!
+00812	L	big_moment	Ooh, that won't have felt nice!
+00813	L	big_moment	Oh no! The run is unraveling!
+00814	L	big_moment	A real moment there! Time gone!
+00815	L	big_moment	Ooh, wild! Very wild!
+00816	L	big_moment	That was a scary moment!
+00817	L	big_moment	Oh, went wide! Lost a lot there!
+00818	L	big_moment	That's a big error! Ooh!
+00819	L	big_moment	Ooh, that's a mistake. A costly one.
+00820	L	big_moment	Oh! That's a lot of time gone in one corner!
+00821	L	big_moment	Ooh, in the scenery for a moment there!
+00822	L	big_moment	Oh, that's going to hurt the time!
+00823	L	impact	Ooh! That's a hit!
+00824	L	impact	Oh, they've hit something there!
+00825	L	impact	Big impact! That looked painful!
+00826	L	impact	Oof! That's a big one!
+00827	L	impact	Ooh, contact! That's going to leave a mark!
+00828	L	impact	Bang! That's a big hit!
+00829	L	impact	Oh no! That was a solid impact!
+00830	L	impact	Whoa! They've clattered into something!
+00831	L	impact	Ooh, that's a whack!
+00832	L	impact	Oh! That's a big thump!
+00833	L	impact	Crunch! That didn't sound good!
+00834	L	impact	Oh, that's a heavy hit!
+00835	L	impact	That's a smack! Hope the car's okay!
+00836	L	impact	Ouch! That's going to need some tape!
+00837	L	impact	Oh man, that was a big hit!
+00838	L	impact	Ooh! Straight into it!
+00839	L	impact	Big impact there! Oh no!
+00840	L	impact	Whoa, they've thumped something!
+00841	L	impact	That's a nasty one!
+00842	L	impact	Ooh, that'll be expensive!
+00843	L	impact	Oh, they've bounced off something!
+00844	L	impact	Bang! Is the car still in one piece?
+00845	L	impact	Ooh, that's a clout!
+00846	L	impact	Oh, hard contact there!
+00847	L	impact	That was heavy! Ooh!
+00848	L	impact	Ouch! That's going to hurt the car!
+00849	L	impact	Oh no! That's a big one!
+00850	L	impact	Crash! Oh no!
+00851	L	impact	That's a real thump! Oh!
+00852	L	impact	Ooh, a big impact! Let's hope it's driveable!
+00853	L	stop	Oh! They've stopped!
+00854	L	stop	And they've stopped on the stage!
+00855	L	stop	Oh no, the car's stopped!
+00856	L	stop	They're not moving! What's happened?
+00857	L	stop	Stopped! Oh no!
+00858	L	stop	Oh, they've come to a halt!
+00859	L	stop	Something's wrong! The car has stopped!
+00860	L	stop	Oh no, they're stuck!
+00861	L	stop	They've stopped! Is that a spin?
+00862	L	stop	The car's stationary! Oh no!
+00863	L	stop	Trouble! They've stopped!
+00864	L	stop	Oh, that's not good. They've stopped.
+00865	L	stop	Stopped on the stage! Precious seconds ticking away!
+00866	L	stop	Oh no! They're stuck!
+00867	L	stop	And the car's stopped. This could be the end of the run.
+00868	L	stop	Oh, they're going nowhere!
+00869	L	stop	That's a stop! Disaster!
+00870	L	stop	They've stopped! What a shame!
+00871	L	stop	Oh no, no, no. Stopped.
+00872	L	stop	The car's stopped dead!
+00873	L	stop	Oh no! A stop on the stage!
+00874	L	stop	They're stopped! Is this terminal?
+00875	L	stop	Oh, they've come to a standstill!
+00876	L	stop	Stopped! Every second hurts now!
+00877	L	stop	Not moving! Oh, this is bad!
+00878	L	stop	Oh, that's a stop! Have they gone off?
+00879	L	stop	They've stopped! In the ditch, perhaps?
+00880	L	stop	Oh no, the car is stationary!
+00881	L	stop	Stopped on the road! Get going!
+00882	L	stop	Oh, they're stuck! Come on!
+00883	L	stop	Trouble on the stage! The car's stopped!
+00884	L	stop	They've ground to a halt! Oh!
+00885	L	stop	Oh man! The car's not moving!
+00886	L	stop	A stop! That's heartbreaking!
+00887	L	stop	Oh, they've stopped. The clock keeps running.
+00888	L	stop_long	Still not moving. This looks serious.
+00889	L	stop_long	They're still stopped. The daily is slipping away.
+00890	L	stop_long	A long stop. That's the run gone, I fear.
+00891	L	stop_long	Still stationary. Oh boy.
+00892	L	stop_long	Still stuck. This is painful to watch.
+00893	L	stop_long	The clock keeps ticking, and they're still stopped.
+00894	L	stop_long	Still not going anywhere. What a shame.
+00895	L	stop_long	That's a long, long stop.
+00896	L	stop_long	Still there. The time is just disappearing.
+00897	L	stop_long	Not moving yet. This could be the end.
+00898	L	stop_long	They're still stuck. Somebody get a tow rope!
+00899	L	stop_long	Still stopped. Heartbreaking for them.
+00900	L	stop_long	A very long stop now. Nothing they can do.
+00901	L	stop_long	Still stationary. The leaderboard won't wait.
+00902	L	stop_long	This stop is going on and on.
+00903	L	stop_long	Still no movement. It's not looking good.
+00904	L	stop_long	They've been stopped a while now. Poor thing.
+00905	L	stop_long	Still stuck there. The spectators would push them out, if there were any.
+00906	L	stop_long	Still stopped. This is the cruel side of rallying.
+00907	L	stop_long	Still waiting for that car to move.
+00908	L	moving_again	And they're moving again!
+00909	L	moving_again	Back on the move!
+00910	L	moving_again	They're going again! Phew!
+00911	L	moving_again	Moving again! Not over yet!
+00912	L	moving_again	Off they go again!
+00913	L	moving_again	And they're back underway!
+00914	L	moving_again	Going again! Lost time, but still in it!
+00915	L	moving_again	They've got it going again!
+00916	L	moving_again	Back on the road and moving!
+00917	L	moving_again	Moving again! Keep fighting!
+00918	L	moving_again	They're off again! Never give up!
+00919	L	moving_again	And the car's moving again!
+00920	L	moving_again	Back in the game! Moving again!
+00921	L	moving_again	On the move once more!
+00922	L	moving_again	Going again! Brilliant recovery!
+00923	L	moving_again	They've got going! Good!
+00924	L	moving_again	And away again! Damage limitation now!
+00925	L	moving_again	Moving! The run lives on!
+00926	L	moving_again	They're back moving! Let's go!
+00927	L	moving_again	Underway again! What a relief!
+00928	L	moving_again	Off we go again! Plenty of fight there!
+00929	L	moving_again	They've freed it! Moving again!
+00930	L	moving_again	Back on the gas!
+00931	L	moving_again	Moving again! Time lost, but not the run!
+00932	L	moving_again	And they've found a way out! Going again!
+00933	L	moving_again	Rolling again! Get your head down!
+00934	L	moving_again	Back on it! The run continues!
+00935	L	moving_again	Moving again! Good stuff!
+00936	L	moving_again	They're going! The car's alive!
+00937	L	moving_again	Underway once more! Keep it going!
+00938	L	reset	They've had to be put back on the road!
+00939	L	reset	Back on the road! That was an off!
+00940	L	reset	A recovery there! They went off!
+00941	L	reset	Reset! They're back on the road!
+00942	L	reset	They've gone off and been put back on!
+00943	L	reset	Off the road, and back on again!
+00944	L	reset	That was an off! Back on the stage now!
+00945	L	reset	Recovered to the road! Time lost, but still going!
+00946	L	reset	They needed a hand there, back on the road!
+00947	L	reset	An off, and a recovery! Not ideal!
+00948	L	reset	They went off! Back on the road now!
+00949	L	reset	Oh, they had to be recovered!
+00950	L	reset	Back on the stage after an off!
+00951	L	reset	That's a recovery. Something went badly wrong there.
+00952	L	reset	Reset to the road! Let's keep going!
+00953	L	reset	They've been put back on track. Ouch!
+00954	L	reset	Off and back on! That's cost some time!
+00955	L	reset	Back on the road after a trip into the scenery!
+00956	L	reset	That's a reset! What a shame!
+00957	L	reset	A trip off the road there. Back on now!
+00958	L	reset	They needed rescuing there! Back on the road!
+00959	L	reset	Back on the road! That'll have hurt the time!
+00960	L	reset	That was a big off! Back in action now.
+00961	L	reset	Recovered! Now let's see if they can push on.
+00962	L	reset	They left the road there! Back on it now.
+00963	L	reset	Off the stage, and back again!
+00964	L	reset	That's an off and a recovery. Keep going!
+00965	L	reset	A reset there! Not the tidiest run.
+00966	L	reset	They've gone off! And they're back on the road.
+00967	L	reset	Back on the road after an excursion!
+00968	L	retired	We seem to have lost that car.
+00969	L	retired	That car's gone from the stage. That might be the end of the run.
+00970	L	retired	Oh, they've disappeared from the stage.
+00971	L	retired	No sign of that car any more. Trouble, perhaps?
+00972	L	retired	That run seems to be over.
+00973	L	retired	We've lost that car. What a shame.
+00974	L	retired	They're gone from the stage. Retirement, perhaps?
+00975	L	retired	That car's dropped off the stage. Bad luck.
+00976	L	retired	No longer on the stage. That's a pity.
+00977	L	retired	The car's vanished from the stage. Not the ending we wanted.
+00978	L	retired	That run's ended early, it seems.
+00979	L	retired	Gone from the stage. Oh no.
+00980	L	retired	Looks like that's the end of that one.
+00981	L	retired	We've lost them from the stage. Shame.
+00982	L	retired	That car's no longer running. Hard luck.
+00983	C	colour_moment	That's where the time goes. One little mistake.
+00984	C	colour_moment	You get one moment like that and the rhythm's gone.
+00985	C	colour_moment	That's the thing with the daily. One corner can undo everything.
+00986	C	colour_moment	Too much speed into that one, I think.
+00987	C	colour_moment	They'll be cursing that one later.
+00988	C	colour_moment	You can see the confidence drop after a moment like that.
+00989	C	colour_moment	That's the cost of pushing on the limit.
+00990	C	colour_moment	A little too greedy there, I think.
+00991	C	colour_moment	That one will be replayed in their head tonight.
+00992	C	colour_moment	Happens to the best of us. Doesn't make it hurt less.
+00993	C	colour_moment	You've got to put that out of your mind immediately.
+00994	C	colour_moment	Classic case of braking a fraction too late.
+00995	C	colour_moment	Just a little bit too ambitious there.
+00996	C	colour_moment	They'll be glad that wasn't any worse.
+00997	C	colour_moment	The key now is not to try and make it all back in one corner.
+00998	C	colour_moment	That's a heart rate spike, if ever I saw one.
+00999	C	colour_moment	You can lose more time trying to recover than in the moment itself.
+01000	C	colour_moment	Sometimes the road just bites back.
+01001	C	colour_moment	That's rallying. One minute you're flying, the next you're hanging on.
+01002	C	colour_moment	A bit of a wake-up call there.
+01003	C	colour_impact	That'll have bent something.
+01004	C	colour_impact	I'd hate to see the bodywork after that.
+01005	C	colour_impact	You hope the steering's still straight after a hit like that.
+01006	C	colour_impact	The mechanics won't be happy.
+01007	C	colour_impact	That's going to rattle the confidence a bit.
+01008	C	colour_impact	A hit like that can knock the alignment right out.
+01009	C	colour_impact	I felt that one from here.
+01010	C	colour_impact	Let's hope it's just cosmetic.
+01011	C	colour_impact	That's why they build these cars tough.
+01012	C	colour_impact	Oof. That'll need a bit of tape and a lot of hope.
+01013	C	colour_impact	After a hit like that you're listening for every new noise.
+01014	C	colour_impact	The car will feel different after that, guaranteed.
+01015	C	colour_impact	That's the problem with narrow roads. Nowhere to go.
+01016	C	colour_impact	Brave, but maybe a bit too brave.
+01017	C	colour_impact	That's going to cost them, one way or another.
+01018	C	colour_stop	That's the worst feeling in rallying. Sat there, watching the clock.
+01019	C	colour_stop	Oh, that's cruel. All that work, and now this.
+01020	C	colour_stop	You just pray it's something they can drive out of.
+01021	C	colour_stop	Nothing worse than being stuck while the seconds tick away.
+01022	C	colour_stop	That's the daily, isn't it? One run, and it's gone wrong.
+01023	C	colour_stop	Could be stuck in a ditch, could be stalled. Either way, it's time lost.
+01024	C	colour_stop	You feel for them. That's heartbreaking.
+01025	C	colour_stop	Stay calm, think it through, find a way out.
+01026	C	colour_stop	The co-driver will be very quiet right now.
+01027	C	colour_stop	That's the risk you take when you push.
+01028	C	colour_stop	You've got to keep a cool head in those moments.
+01029	C	colour_stop	I've been there. You want the ground to swallow you up.
+01030	C	colour_stop	Every second stood still is a second you'll never get back.
+01031	C	colour_stop	Sometimes all you can do is laugh. Not today, though.
+01032	C	colour_stop	That's going to take some explaining in the service park.
+01033	C	colour_stop	The question now is whether the car is still in one piece.
+01034	C	colour_stop	Rallying can be brutal, and that's brutal.
+01035	C	colour_stop	Get it going, get it home. That's all that matters now.
+01036	C	colour_stop	Ah, that's a shame. They were going so well.
+01037	C	colour_stop	Rough luck. The road wins sometimes.
+01038	C	colour_reset	That's a big chunk of time gone, but at least they're going again.
+01039	C	colour_reset	Back on the road, but the momentum's gone.
+01040	C	colour_reset	The run's still alive. That's something.
+01041	C	colour_reset	They'll need to settle down after that.
+01042	C	colour_reset	An off like that shakes your confidence. Deep breaths.
+01043	C	colour_reset	Not ideal, but they can still finish.
+01044	C	colour_reset	That's the downside of attacking. Sometimes you overstep.
+01045	C	colour_reset	The important thing now is a clean run to the finish.
+01046	C	colour_reset	Head down, forget it happened, keep driving.
+01047	C	colour_reset	It's a long way back from that, but you never know.
+01048	C	colour_reset	They got a bit greedy, I think. It happens.
+01049	C	colour_reset	That's going to hurt on the leaderboard.
+01050	C	colour_reset	Recovering from that takes real character.
+01051	C	colour_reset	Shake it off and go again. That's all you can do.
+01052	C	colour_reset	It's never over until the finish line.
+01053	C	colour_reset	Back in the fight. Well done for keeping going.
+01054	C	colour_reset	They'll want that one deleted from their memory.
+01055	C	colour_reset	That cost them, but the finish is still the goal.
+01056	C	colour_reset	A bit of a scramble, but they're on their way.
+01057	C	colour_reset	Every driver has done that at some point. Every single one.
+01058	L	finish_first	Across the line, and that's the first time on the board!
+01059	L	finish_first	That's the benchmark set! First time of the day!
+01060	L	finish_first	First one home! Now everyone else has a target!
+01061	L	finish_first	The first finisher! A time on the board at last!
+01062	L	finish_first	Across the line, and the leaderboard has its first name!
+01063	L	finish_first	That's the opening time! Let's see who can beat it!
+01064	L	finish_first	First to finish today! The bar is set!
+01065	L	finish_first	Through the finish! That's the time to beat!
+01066	L	finish_first	And that's the first time in! Top of the pile, for now!
+01067	L	finish_first	The first finish of the day! Over to the rest of you!
+01068	L	finish_first	Home first! That time leads by default, but it's a good one!
+01069	L	finish_first	Over the line! First on the board!
+01070	L	finish_first	There's our first time! Now the fun begins!
+01071	L	finish_first	The first run is complete! A target for everyone else!
+01072	L	finish_first	Across the line! Leading the daily, for the moment!
+01073	L	finish_fastest	Across the line! That's the fastest time of the day!
+01074	L	finish_fastest	New fastest time! Absolutely brilliant!
+01075	L	finish_fastest	Top of the leaderboard! What a run!
+01076	L	finish_fastest	Fastest time! That is sensational!
+01077	L	finish_fastest	Through the finish, and straight to the top!
+01078	L	finish_fastest	That's a new benchmark! Take a bow!
+01079	L	finish_fastest	Unbelievable! The fastest time of the day!
+01080	L	finish_fastest	Straight to the top of the board! What a drive!
+01081	L	finish_fastest	They've done it! New fastest time!
+01082	L	finish_fastest	A stunning run! Top of the leaderboard!
+01083	L	finish_fastest	That's the time to beat now! Fantastic!
+01084	L	finish_fastest	Fastest of the day! That is a mighty run!
+01085	L	finish_fastest	Across the line, and it's top spot! Brilliant!
+01086	L	finish_fastest	New leader! What an effort!
+01087	L	finish_fastest	They've smashed it! Fastest time!
+01088	L	finish_fastest	That's P1! A superb run!
+01089	L	finish_fastest	A new fastest time! The board has a new name at the top!
+01090	L	finish_fastest	Over the line, and that's the quickest yet! Wow!
+01091	L	finish_fastest	Fastest time! The rest will need something special now!
+01092	L	finish_fastest	Top of the pile! That was magnificent!
+01093	L	finish_fastest	Through the finish with the best time today! Superb!
+01094	L	finish_fastest	It's a new fastest time! Absolutely huge!
+01095	L	finish_fastest	That is the run of the day so far!
+01096	L	finish_fastest	Straight in at number one! Incredible!
+01097	L	finish_fastest	The daily has a new leader! Take a bow!
+01098	L	finish_fastest	A brilliant run, and the fastest time!
+01099	L	finish_fastest	Fastest! Every corner nailed!
+01100	L	finish_fastest	That's going straight to the top! Masterclass!
+01101	L	finish_fastest	New top time! They'll be celebrating in that car!
+01102	L	finish_fastest	Fastest of the day! That's how it's done!
+01103	L	finish_close	Across the line, and Agonizingly close to the top!
+01104	L	finish_close	So nearly the fastest time! Just behind!
+01105	L	finish_close	Second, by a whisker! So close!
+01106	L	finish_close	Just missed out on the top spot! Fractions!
+01107	L	finish_close	Oh, so close to the fastest time!
+01108	L	finish_close	Through the finish, and just short of the lead!
+01109	L	finish_close	A brilliant run, just behind the leader!
+01110	L	finish_close	Within a second of the top! Tremendous run!
+01111	L	finish_close	So close to P1! They'll be kicking themselves!
+01112	L	finish_close	Just shy of the fastest time! Heartbreaking margin!
+01113	L	finish_close	Across the line, tenths off the top!
+01114	L	finish_close	Nearly! Just behind the best time!
+01115	L	finish_close	That's very nearly a new leader! Brilliant drive!
+01116	L	finish_close	Fractions off the fastest time! What a run!
+01117	L	finish_close	So close! Second, and only just!
+01118	L	finish_podium	Across the line, and that's a podium time!
+01119	L	finish_podium	Into the top three! Great run!
+01120	L	finish_podium	Through the finish, and on the podium!
+01121	L	finish_podium	A top three time! Very nicely done!
+01122	L	finish_podium	That's a podium! Excellent drive!
+01123	L	finish_podium	Over the line, and into the top three!
+01124	L	finish_podium	On the podium for today! Great run!
+01125	L	finish_podium	Top three! They'll be pleased with that!
+01126	L	finish_podium	That's a great run! Into the top three!
+01127	L	finish_podium	Across the line with a podium time!
+01128	L	finish_podium	A top three finish! Great stuff!
+01129	L	finish_podium	Through the finish, and right up there!
+01130	L	finish_podium	That's a podium run! Fantastic!
+01131	L	finish_podium	Into the top three on the leaderboard!
+01132	L	finish_podium	A great time! Top three!
+01133	L	finish_podium	Podium time! Very well driven!
+01134	L	finish_podium	Top three on the board! Brilliant effort!
+01135	L	finish_podium	Across the line, and that's top three!
+01136	L	finish_podium	On the podium! A really strong run!
+01137	L	finish_podium	That's a top three time! Superb!
+01138	L	finish_top10	Across the line, and that's a top ten time!
+01139	L	finish_top10	Into the top ten! Good run!
+01140	L	finish_top10	Through the finish, top ten on the board.
+01141	L	finish_top10	A top ten time! Nicely done.
+01142	L	finish_top10	That's inside the top ten. Solid.
+01143	L	finish_top10	Over the line, and into the top ten!
+01144	L	finish_top10	Top ten! They'll be happy with that.
+01145	L	finish_top10	A good run! Inside the top ten.
+01146	L	finish_top10	Through the finish with a top ten time.
+01147	L	finish_top10	That's a respectable time, top ten.
+01148	L	finish_top10	Top ten on the leaderboard! Decent effort.
+01149	L	finish_top10	Across the line, and that's a strong result.
+01150	L	finish_top10	Into the top ten! Well done.
+01151	L	finish_top10	A solid run, inside the top ten.
+01152	L	finish_top10	Through the finish, and that's a decent time.
+01153	L	finish_top10	That's a top ten! Good driving.
+01154	L	finish_top10	Top ten time! Very respectable.
+01155	L	finish_top10	Over the line with a good time, top ten.
+01156	L	finish_top10	Inside the top ten! Clean run.
+01157	L	finish_top10	That's a good, solid run. Top ten!
+01158	L	finish_mid	Across the line. A solid run.
+01159	L	finish_mid	Through the finish. Not the fastest, but a clean run.
+01160	L	finish_mid	Over the line. A respectable time.
+01161	L	finish_mid	That's the finish. Middle of the pack today.
+01162	L	finish_mid	Across the line, and that's a decent effort.
+01163	L	finish_mid	Through the finish. They'll want a bit more next time.
+01164	L	finish_mid	Over the line, and safely home.
+01165	L	finish_mid	That's the finish. A steady run.
+01166	L	finish_mid	Across the line. It's a finish, and that matters.
+01167	L	finish_mid	Home safely. Mid-table time.
+01168	L	finish_mid	Through the finish. Room for improvement, but home in one piece.
+01169	L	finish_mid	Over the line. A clean enough run.
+01170	L	finish_mid	That's a finish. Not spectacular, but solid.
+01171	L	finish_mid	Across the line. They'll take that.
+01172	L	finish_mid	Through the finish, and a time on the board.
+01173	L	finish_mid	Over the line. Steady driving today.
+01174	L	finish_mid	That's the end of the run. Decent.
+01175	L	finish_mid	Across the line. Safely home.
+01176	L	finish_mid	Finished! Not the quickest, but a clean one.
+01177	L	finish_mid	Through the finish. A run to build on.
+01178	L	finish_slow	Across the line, eventually.
+01179	L	finish_slow	Through the finish. A tough run, but they made it.
+01180	L	finish_slow	Over the line. Not their day, but they got there.
+01181	L	finish_slow	That's the finish. A long way off the pace, sadly.
+01182	L	finish_slow	Across the line. A difficult run, but a finish is a finish.
+01183	L	finish_slow	Through the finish. They'll want to forget that one.
+01184	L	finish_slow	Over the line. Better luck tomorrow.
+01185	L	finish_slow	Home at last. It wasn't pretty, but it's done.
+01186	L	finish_slow	That's the finish. A tough day at the office.
+01187	L	finish_slow	Across the line. Lots of time lost out there.
+01188	L	finish_slow	Through the finish. Not the run they wanted.
+01189	L	finish_slow	Finished! Not fast, but finished.
+01190	L	finish_slow	Over the line. They'll be glad that's over.
+01191	L	finish_slow	That's a finish. Tomorrow's another daily.
+01192	L	finish_slow	Across the line. A run to learn from.
+01193	L	finish_slow	Through the finish, and that's a relief, I imagine.
+01194	L	finish_slow	Home. Slow, but home.
+01195	L	finish_slow	Over the line. Hard work, that one.
+01196	L	finish_slow	That's the end of a difficult run.
+01197	L	finish_slow	Across the line. Well, they got there.
+01198	C	colour_fastest	That was absolutely sublime. Every corner perfect.
+01199	C	colour_fastest	What a drive! That's how you attack a stage.
+01200	C	colour_fastest	I've got goosebumps. That was something special.
+01201	C	colour_fastest	That's a masterclass. Commitment, precision, everything.
+01202	C	colour_fastest	Beautiful driving. The rest will need to find something extra.
+01203	C	colour_fastest	That's going to be very hard to beat.
+01204	C	colour_fastest	I tell you what, that was huge from start to finish.
+01205	C	colour_fastest	Pure class. That's a time to be proud of.
+01206	C	colour_fastest	That's the kind of run you dream about.
+01207	C	colour_fastest	Fair play. That was fantastic.
+01208	C	colour_fastest	The others will be looking at that time and swallowing hard.
+01209	C	colour_fastest	Just sensational. Not a wasted tenth.
+01210	C	colour_fastest	That's a statement run, right there.
+01211	C	colour_fastest	Wow. I'm lost for words. Nearly.
+01212	C	colour_fastest	That's the run of a driver in the zone.
+01213	C	colour_fastest	Absolutely huge. The leaderboard has a new boss.
+01214	C	colour_fastest	You don't see driving like that every day. Well, you do on the daily, but still.
+01215	C	colour_fastest	Huge respect. That was faultless.
+01216	C	colour_fastest	That's a gauntlet thrown down to everyone else.
+01217	C	colour_fastest	Fantastic. Just fantastic.
+01218	C	colour_finish	A good effort. You can't ask for more than a clean run.
+01219	C	colour_finish	They'll be relieved to see the finish line.
+01220	C	colour_finish	Not bad at all. There's a bit more in there, I think.
+01221	C	colour_finish	Good to see them home. That's the main thing.
+01222	C	colour_finish	Solid. They'll have learned a lot about this stage.
+01223	C	colour_finish	A finish on the board. That's always worth something.
+01224	C	colour_finish	They'll look at the splits and see where it went.
+01225	C	colour_finish	Clean driving. Nothing flashy, but clean.
+01226	C	colour_finish	That's a fair result for a sensible run.
+01227	C	colour_finish	I think they left a bit on the table, but it's a decent time.
+01228	C	colour_finish	They'll be happy with that, I think.
+01229	C	colour_finish	That's what the daily is about. Show up, drive, post a time.
+01230	C	colour_finish	Respectable. Very respectable.
+01231	C	colour_finish	I'd have taken that before the start.
+01232	C	colour_finish	They'll sleep well tonight, I think.
+01233	C	colour_finish	Good, clean driving. Well done.
+01234	C	colour_finish	A finish is a finish. No shame in that.
+01235	C	colour_finish	That's a good, honest run.
+01236	C	colour_finish	There was some beautiful driving in there.
+01237	C	colour_finish	Steady work. Tomorrow they'll be back for more.
+01238	C	colour_finish	That's rallying. Sometimes it's all about getting to the end.
+01239	C	colour_finish	They'll want to see the replay of that middle section, I bet.
+01240	C	colour_finish	Well done. That's not an easy stage, by any means.
+01241	C	colour_finish	Every run teaches you something. This one will too.
+01242	C	colour_finish	They can hold their head up after that.
+01243	C	colour_good	That's looking very promising.
+01244	C	colour_good	Beautiful rhythm. They're really flowing.
+01245	C	colour_good	I like what I'm seeing here. Confident driving.
+01246	C	colour_good	That's clean. Really clean.
+01247	C	colour_good	They're right on it today.
+01248	C	colour_good	That's a driver who knows exactly where they're going.
+01249	C	colour_good	You can see the commitment. Fantastic.
+01250	C	colour_good	If they keep that up, it's going to be a great time.
+01251	C	colour_good	That's real pace. Real pace.
+01252	C	colour_good	They've clearly done their homework on this stage.
+01253	C	colour_good	Very smooth. That's where the time comes from.
+01254	C	colour_good	That's beautiful driving. Every apex clipped.
+01255	C	colour_good	They're in the zone, no question.
+01256	C	colour_good	Big commitment, and it's paying off.
+01257	C	colour_good	That's what I like to see. Attacking, but controlled.
+01258	C	colour_good	Beautiful. Using every bit of the road.
+01259	C	colour_good	That's a confident driver, no hesitation at all.
+01260	C	colour_good	This could be a very good run.
+01261	C	colour_good	They look completely at home out there.
+01262	C	colour_good	That's quick. Seriously quick.
+01263	C	colour_good	Smooth hands, quick feet. Beautiful to watch.
+01264	C	colour_good	This is turning into something special.
+01265	C	colour_good	That's the kind of pace that wins dailies.
+01266	C	colour_good	They're absolutely flying today.
+01267	C	colour_good	Superb. Just superb.
+01268	C	colour_bad	Not quite on it today, are they?
+01269	C	colour_bad	Bit cautious, I think. They need to let it flow.
+01270	C	colour_bad	That's a little ragged. Too many corrections.
+01271	C	colour_bad	You can see they're not quite comfortable.
+01272	C	colour_bad	They're losing a bit on the braking, I'd say.
+01273	C	colour_bad	Maybe a bit too careful through there.
+01274	C	colour_bad	Not the rhythm they'd want.
+01275	C	colour_bad	They'll need to find something special to turn this around.
+01276	C	colour_bad	Bit scrappy, that section.
+01277	C	colour_bad	You can tell they're fighting the car a bit.
+01278	C	colour_bad	Not the cleanest. Too much sideways.
+01279	C	colour_bad	They'll want to find some confidence somewhere.
+01280	C	colour_bad	That's not quite the line, is it?
+01281	C	colour_bad	A bit tentative, that.
+01282	C	colour_bad	Something isn't quite clicking.
+01283	C	colour_bad	They might be saving it for the second half. Might be.
+01284	C	colour_bad	A bit too much time on the brakes, I think.
+01285	C	colour_bad	Not their best stage, perhaps.
+01286	C	colour_bad	Too much wheelspin out of the slow corners.
+01287	C	colour_bad	They need to commit a bit more to the fast stuff.
+01288	C	colour_bad	It's just not flowing for them today.
+01289	C	colour_bad	A little bit hesitant through the quick bits.
+01290	C	colour_bad	Steady, but steady doesn't win dailies.
+01291	C	colour_bad	That's a bit untidy. Still, plenty of stage left.
+01292	C	colour_bad	Not the run they wanted, I don't think.
+01293	C	colour_launch	Good start. You want to get into a rhythm early.
+01294	C	colour_launch	The first few corners are all about settling down.
+01295	C	colour_launch	Nice launch. Now don't overdrive the opening section.
+01296	C	colour_launch	That's a clean getaway. Good.
+01297	C	colour_launch	The first kilometer is always nervy. Settle in.
+01298	C	colour_launch	They'll be finding the grip level in these first corners.
+01299	C	colour_launch	A good start is half the battle. Well, a quarter of it.
+01300	C	colour_launch	Beautiful getaway. Now find that rhythm.
+01301	C	colour_launch	Calm hands now. Plenty of stage to go.

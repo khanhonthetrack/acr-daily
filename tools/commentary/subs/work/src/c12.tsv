@@ -1,0 +1,2075 @@
+17076	C	x2_car_nice_save	Both.
+17077	L	x2_car_nice_save	We keep ending up at both.
+17078	L	x2_car_compare_roads	Is this harder than the road to your house?
+17079	C	x2_car_compare_roads	My road has a speed bump every ten meters.
+17080	L	x2_car_compare_roads	That's harder, honestly.
+17081	C	x2_car_compare_roads	The council put them in after someone did donuts.
+17082	L	x2_car_compare_roads	Was it you?
+17083	C	x2_car_compare_roads	It was not me!
+17084	L	x2_car_compare_roads	Was it your dad?
+17085	C	x2_car_compare_roads	...It might have been my dad.
+17086	C	x2_car_full_attack	They're really attacking now.
+17087	L	x2_car_full_attack	Full attack!
+17088	C	x2_car_full_attack	You love that phrase.
+17089	L	x2_car_full_attack	It's the best phrase in rally!
+17090	C	x2_car_full_attack	You used it about a man parallel parking yesterday.
+17091	L	x2_car_full_attack	He was really going for it!
+17092	C	x2_car_full_attack	He hit a bin, David.
+17093	L	x2_car_braking_marks	You can see the marks where everyone's been braking.
+17094	C	x2_car_braking_marks	Little signatures on the road.
+17095	L	x2_car_braking_marks	Every driver leaves one.
+17096	C	x2_car_braking_marks	Some longer than others.
+17097	L	x2_car_braking_marks	The long ones are the brave ones.
+17098	C	x2_car_braking_marks	Or the scared ones.
+17099	L	x2_car_braking_marks	Brave and scared look the same from above.
+17100	C	x2_car_who_is_navigating	Imagine reading notes and feeling sick at the same time.
+17101	L	x2_car_who_is_navigating	Co-drivers get car sick?
+17102	C	x2_car_who_is_navigating	Some of them. They just push through.
+17103	L	x2_car_who_is_navigating	Heroes.
+17104	C	x2_car_who_is_navigating	Absolute heroes.
+17105	L	x2_car_who_is_navigating	I get car sick on a carousel.
+17106	C	x2_car_who_is_navigating	A carousel goes three kilometers an hour, David.
+17107	L	x2_car_bump_launch	Ooh, that bump launched them a bit!
+17108	C	x2_car_bump_launch	Little air.
+17109	L	x2_car_bump_launch	Little air is still air!
+17110	C	x2_car_bump_launch	You get excited about little air.
+17111	L	x2_car_bump_launch	All air is exciting!
+17112	C	x2_car_bump_launch	Breathing air?
+17113	L	x2_car_bump_launch	Very exciting. I do it all the time.
+17114	C	x2_car_daydream	What are you thinking about?
+17115	L	x2_car_daydream	Honestly? Whether I'd fit in a rally car.
+17116	C	x2_car_daydream	You'd fit.
+17117	L	x2_car_daydream	With my knees?
+17118	C	x2_car_daydream	Your knees would be near your ears.
+17119	L	x2_car_daydream	I'd look like a folded deckchair.
+17120	C	x2_car_daydream	A very fast deckchair.
+17121	L	x2_car_tyre_squeal	Hear the tyres there?
+17122	C	x2_car_tyre_squeal	Working hard.
+17123	L	x2_car_tyre_squeal	They're complaining.
+17124	C	x2_car_tyre_squeal	Tyres always complain. That's their job.
+17125	C	x2_car_tyre_squeal	You complain all morning, David. Until your second coffee.
+17126	L	x2_car_tyre_squeal	My tyres need warming up too.
+17127	C	x2_car_wish_i_was_there	Don't you wish you were out there?
+17128	L	x2_car_wish_i_was_there	In the car? Every day.
+17129	C	x2_car_wish_i_was_there	I'd want to be at the roadside. Feeling the wind when it goes past.
+17130	L	x2_car_wish_i_was_there	Jimmie's job.
+17131	C	x2_car_wish_i_was_there	Jimmie's job is the best job.
+17132	L	x2_car_wish_i_was_there	Jimmie's job has burgers.
+17133	C	x2_car_wish_i_was_there	Everything comes back to burgers with you.
+17134	L	x2_car_the_pitch	Look at the car pitching forward under braking.
+17135	C	x2_car_the_pitch	Nose dives right down.
+17136	L	x2_car_the_pitch	Like me when I see dessert.
+17137	C	x2_car_the_pitch	That's not how you look at dessert.
+17138	L	x2_car_the_pitch	How do I look at dessert?
+17139	C	x2_car_the_pitch	Like it owes you money.
+17140	C	x2_car_lucky_road	This road treats some drivers kindly.
+17141	L	x2_car_lucky_road	And others?
+17142	C	x2_car_lucky_road	Others it eats for breakfast.
+17143	L	x2_car_lucky_road	What's it having today?
+17144	C	x2_car_lucky_road	So far, a light snack.
+17145	L	x2_car_lucky_road	Hopefully it stays on a diet.
+17146	L	x2_car_happy_driver	I bet they're smiling in there.
+17147	C	x2_car_happy_driver	You can't smile at this speed.
+17148	L	x2_car_happy_driver	Inside, Ava. Smiling inside.
+17149	C	x2_car_happy_driver	A secret smile.
+17150	L	x2_car_happy_driver	The best kind.
+17151	C	x2_car_happy_driver	You smile with your whole face.
+17152	L	x2_car_happy_driver	I'm an outside smiler. Can't help it.
+17153	C	x2_car_measure_speed	How fast do you think they're going here?
+17154	L	x2_car_measure_speed	A hundred and thirty?
+17155	C	x2_car_measure_speed	A hundred and forty.
+17156	L	x2_car_measure_speed	You always add ten to my guess.
+17157	C	x2_car_measure_speed	Because you always guess ten short.
+17158	L	x2_car_measure_speed	Maybe you guess ten long!
+17159	C	x2_car_measure_speed	Then we're both off by five. Very scientific.
+17160	L	x2_car_notes_hesitate	A little hesitation there.
+17161	C	x2_car_notes_hesitate	Maybe they weren't sure of the next note.
+17162	L	x2_car_notes_hesitate	That's the worst feeling.
+17163	C	x2_car_notes_hesitate	Like forgetting someone's name mid-sentence.
+17164	L	x2_car_notes_hesitate	You do that to me sometimes.
+17165	C	x2_car_notes_hesitate	Only when I'm teasing you, Dennis.
+17166	L	x2_car_notes_hesitate	It's David!
+17167	C	x2_car_notes_hesitate	I know, David.
+17168	C	x2_car_follow_the_line	They're using every centimeter of the road.
+17169	L	x2_car_follow_the_line	Every centimeter. Kerb to kerb.
+17170	C	x2_car_follow_the_line	My grandmother taught me to stay in the middle.
+17171	L	x2_car_follow_the_line	Your grandmother would hate rally.
+17172	C	x2_car_follow_the_line	She'd love rally. She'd hate the middle bit being empty.
+17173	L	x2_car_follow_the_line	She's a stickler.
+17174	L	x2_car_what_music	If this run had a soundtrack, what would it be?
+17175	C	x2_car_what_music	Something with violins. Building, building.
+17176	L	x2_car_what_music	I'd say drums. Lots of drums.
+17177	C	x2_car_what_music	Of course you'd say drums.
+17178	L	x2_car_what_music	Drums and a choir.
+17179	C	x2_car_what_music	Is it an opera again?
+17180	L	x2_car_what_music	It's a drum opera.
+17181	C	x2_car_their_thumbs	Rally drivers keep their thumbs outside the wheel.
+17182	C	x2_car_their_thumbs	If the wheel kicks, it can hurt your thumbs.
+17183	L	x2_car_their_thumbs	I never knew that.
+17184	C	x2_car_their_thumbs	You should. You drive with your thumbs in.
+17185	L	x2_car_their_thumbs	My thumbs are fine!
+17186	C	x2_car_their_thumbs	For now.
+17187	L	x2_car_honest_rating	Out of ten, how's this run so far?
+17188	C	x2_car_honest_rating	A seven. Solid.
+17189	L	x2_car_honest_rating	I'd give it an eight.
+17190	C	x2_car_honest_rating	You give everything an eight.
+17191	L	x2_car_honest_rating	Not everything.
+17192	C	x2_car_honest_rating	Name something you gave a six.
+17193	L	x2_car_honest_rating	Van three's burger. Before I tried it.
+17194	L	x2_sd_board_glance	Let's have a look at the board while it's quiet.
+17195	C	x2_sd_board_glance	Lots of close times near the top.
+17196	L	x2_sd_board_glance	Tenths. Just tenths.
+17197	C	x2_sd_board_glance	That's a nervous board.
+17198	L	x2_sd_board_glance	A nervous board?
+17199	C	x2_sd_board_glance	A board where nobody can relax. Everyone's one good run from losing their place.
+17200	L	x2_sd_board_glance	I love a nervous board.
+17201	C	x2_sd_board_glance	You love anything that makes you shout.
+17202	C	x2_sd_ideal_run	If you took the best sector from everybody, what would the perfect time be?
+17203	L	x2_sd_ideal_run	Quicker than anyone's managed, I bet.
+17204	C	x2_sd_ideal_run	Always is. Nobody puts it all together.
+17205	L	x2_sd_ideal_run	That's the dream. The perfect run.
+17206	C	x2_sd_ideal_run	It doesn't exist.
+17207	L	x2_sd_ideal_run	It might, one day!
+17208	C	x2_sd_ideal_run	You're such an optimist.
+17209	L	x2_sd_ideal_run	Somebody in this booth has to be.
+17210	L	x2_sd_predict_winner	Prediction time. Will the top time be beaten?
+17211	C	x2_sd_predict_winner	Yes. Before the end.
+17212	L	x2_sd_predict_winner	I say no.
+17213	C	x2_sd_predict_winner	You always say yes!
+17214	L	x2_sd_predict_winner	I'm trying something new. Reverse psychology.
+17215	C	x2_sd_predict_winner	On who?
+17216	L	x2_sd_predict_winner	On the leaderboard.
+17217	C	x2_sd_predict_winner	The leaderboard isn't listening, David.
+17218	L	x2_sd_predict_winner	It's always listening.
+17219	C	x2_sd_snack_restock	Quiet moment. Want a biscuit?
+17220	L	x2_sd_snack_restock	You have biscuits?
+17221	C	x2_sd_snack_restock	I always have biscuits. You just never ask nicely.
+17222	L	x2_sd_snack_restock	Ava, may I please have a biscuit?
+17223	C	x2_sd_snack_restock	See? That's all it took.
+17224	L	x2_sd_snack_restock	What kind?
+17225	C	x2_sd_snack_restock	Ginger.
+17226	L	x2_sd_snack_restock	Ginger? That's a punishment biscuit.
+17227	C	x2_sd_snack_restock	Then you don't get one.
+17228	L	x2_sd_snack_restock	No, wait, I'll take the punishment.
+17229	L	x2_sd_what_makes_fast	What's the secret to a quick run, Ava? One word.
+17230	C	x2_sd_what_makes_fast	Rhythm.
+17231	L	x2_sd_what_makes_fast	Mine's bravery.
+17232	C	x2_sd_what_makes_fast	Bravery without rhythm is a ditch.
+17233	L	x2_sd_what_makes_fast	Rhythm without bravery is a Sunday drive.
+17234	L	x2_sd_what_makes_fast	Again! We keep agreeing!
+17235	C	x2_sd_what_makes_fast	It's getting worrying.
+17236	C	x2_sd_time_check	How long have we been on air now?
+17237	L	x2_sd_time_check	I've lost track. Hours.
+17238	C	x2_sd_time_check	Do you need a break?
+17239	L	x2_sd_time_check	Never! I'm a machine!
+17240	C	x2_sd_time_check	You yawned twice in the last minute.
+17241	L	x2_sd_time_check	Machines yawn. To cool down.
+17242	L	x2_sd_time_check	It's true for this machine.
+17243	L	x2_sd_who_is_next	Who do you think we'll see next?
+17244	C	x2_sd_who_is_next	Somebody with something to prove.
+17245	L	x2_sd_who_is_next	Everybody's got something to prove.
+17246	C	x2_sd_who_is_next	Some more than others.
+17247	L	x2_sd_who_is_next	What do you have to prove?
+17248	C	x2_sd_who_is_next	That I can sit next to you all day and stay sane.
+17249	L	x2_sd_who_is_next	How's that going?
+17250	C	x2_sd_who_is_next	Day by day, David.
+17251	C	x2_sd_gaps_math	Look at that gap from first to tenth.
+17252	L	x2_sd_gaps_math	Not much, is it?
+17253	C	x2_sd_gaps_math	A few seconds over the whole stage.
+17254	L	x2_sd_gaps_math	A few seconds over a whole stage is nothing!
+17255	C	x2_sd_gaps_math	It's everything. That's the whole field in a blink.
+17256	L	x2_sd_gaps_math	I blink slower than that.
+17257	C	x2_sd_gaps_math	You blink like a cow, David.
+17258	L	x2_sd_gaps_math	Cows have beautiful eyelashes!
+17259	L	x2_sd_sector_heroes	Some drivers are fast in one sector and slow in another.
+17260	C	x2_sd_sector_heroes	Everyone has a favorite kind of road.
+17261	C	x2_sd_sector_heroes	Fast and flowing. Like a river.
+17262	L	x2_sd_sector_heroes	Mine's tight and twisty. Like spaghetti.
+17263	C	x2_sd_sector_heroes	Of course you'd pick a food.
+17264	L	x2_sd_sector_heroes	Spaghetti is a road shape!
+17265	C	x2_sd_waiting_music	It's so quiet without a car on.
+17266	L	x2_sd_waiting_music	We need waiting music. Like in a lift.
+17267	C	x2_sd_waiting_music	Elevator music for the rally.
+17268	L	x2_sd_waiting_music	I'll hum something.
+17269	L	x2_sd_waiting_music	Hmmm hm hmmm...
+17270	C	x2_sd_waiting_music	That's the shower song again!
+17271	L	x2_sd_waiting_music	It's a versatile song.
+17272	L	x2_sd_favorite_times	Is there a time you'd love to see on the board today?
+17273	C	x2_sd_favorite_times	Something that starts with a really low number.
+17274	L	x2_sd_favorite_times	A record!
+17275	C	x2_sd_favorite_times	A beautiful record. Clean run, no drama.
+17276	L	x2_sd_favorite_times	I want drama.
+17277	C	x2_sd_favorite_times	You always want drama.
+17278	L	x2_sd_favorite_times	Drama and a record. Both.
+17279	C	x2_sd_favorite_times	Greedy.
+17280	C	x2_sd_chart_reader	I could stare at the split times all day.
+17281	L	x2_sd_chart_reader	You do stare at them all day.
+17282	C	x2_sd_chart_reader	They tell a story. Where someone pushed, where they backed off.
+17283	L	x2_sd_chart_reader	I just look at who's first.
+17284	C	x2_sd_chart_reader	That's like reading only the last page of a book.
+17285	L	x2_sd_chart_reader	I do that too!
+17286	L	x2_sd_chart_reader	It saves so much time.
+17287	L	x2_sd_viewer_count	I wonder how many people are watching right now.
+17288	C	x2_sd_viewer_count	Lots, hopefully.
+17289	L	x2_sd_viewer_count	Hello to everyone watching!
+17290	L	x2_sd_viewer_count	Hello to anyone watching while eating dinner.
+17291	C	x2_sd_viewer_count	Hello to anyone watching in bed.
+17292	L	x2_sd_viewer_count	Hello to anyone watching at work. We won't tell.
+17293	C	x2_sd_viewer_count	Our secret.
+17294	C	x2_sd_dream_driver	If you could drive this stage, what time do you think you'd do?
+17295	L	x2_sd_dream_driver	Honestly? Twice the leader's time.
+17296	C	x2_sd_dream_driver	That's very modest.
+17297	L	x2_sd_dream_driver	Plus five minutes for getting lost.
+17298	C	x2_sd_dream_driver	Plus ten for stopping to talk to marshals.
+17299	L	x2_sd_dream_driver	Plus a burger at van two.
+17300	C	x2_sd_dream_driver	You'd never finish.
+17301	L	x2_sd_dream_driver	I'd finish happy, though.
+17302	L	x2_sd_pressure_cooker	The pressure must be big for the next drivers.
+17303	C	x2_sd_pressure_cooker	Knowing the top time? Absolutely.
+17304	L	x2_sd_pressure_cooker	Do you think they look at it?
+17305	C	x2_sd_pressure_cooker	Some do. Some refuse to look.
+17306	C	x2_sd_pressure_cooker	I'd look. I need to know.
+17307	L	x2_sd_pressure_cooker	I wouldn't look. I'd panic.
+17308	C	x2_sd_pressure_cooker	You'd peek.
+17309	L	x2_sd_pressure_cooker	I'd definitely peek.
+17310	C	x2_sd_tea_break	Is it time for tea?
+17311	L	x2_sd_tea_break	It's always time for tea with you.
+17312	C	x2_sd_tea_break	You can have coffee.
+17313	L	x2_sd_tea_break	I've had five.
+17314	L	x2_sd_tea_break	Four and a half. I spilled one.
+17315	C	x2_sd_tea_break	On what?
+17316	L	x2_sd_tea_break	On my notes. The board looks very brown now.
+17317	L	x2_sd_rally_trivia	Quiet moment. Rally trivia. Ready?
+17318	L	x2_sd_rally_trivia	What's the hardest part of a rally car to fix at the roadside?
+17319	C	x2_sd_rally_trivia	The co-driver's mood.
+17320	L	x2_sd_rally_trivia	That's not what I meant!
+17321	C	x2_sd_rally_trivia	But am I wrong?
+17322	L	x2_sd_rally_trivia	You're not wrong.
+17323	C	x2_sd_talk_to_camera	Do you ever forget the camera's on?
+17324	C	x2_sd_talk_to_camera	You picked your nose once.
+17325	L	x2_sd_talk_to_camera	I did not!
+17326	C	x2_sd_talk_to_camera	You scratched it very thoroughly.
+17327	C	x2_sd_talk_to_camera	The viewers saw it in high definition.
+17328	L	x2_sd_talk_to_camera	Then they saw a very clean nose.
+17329	L	x2_sd_daily_life	What do you think the drivers are doing between runs?
+17330	C	x2_sd_daily_life	Looking at their times. Over and over.
+17331	L	x2_sd_daily_life	Watching replays.
+17332	C	x2_sd_daily_life	Eating, if they're smart.
+17333	L	x2_sd_daily_life	Napping, if they're smarter.
+17334	C	x2_sd_daily_life	You'd nap.
+17335	L	x2_sd_daily_life	I'd nap in the car between stages.
+17336	C	x2_sd_ten_years	Do you think we'll still be doing this in ten years?
+17337	L	x2_sd_ten_years	I hope so.
+17338	C	x2_sd_ten_years	Same booth?
+17339	L	x2_sd_ten_years	Same booth, same chairs, same thermostat argument.
+17340	C	x2_sd_ten_years	Same biscuits?
+17341	L	x2_sd_ten_years	Better biscuits. No ginger.
+17342	C	x2_sd_ten_years	The ginger stays, David.
+17343	L	x2_sd_ten_years	Then I'll stay too. Out of spite.
+17344	L	x2_sd_leaders_feeling	How do you think the leader feels, watching the others?
+17345	C	x2_sd_leaders_feeling	Nervous. Every split, every run.
+17346	L	x2_sd_leaders_feeling	That's the worst bit of leading.
+17347	C	x2_sd_leaders_feeling	Watching and waiting.
+17348	L	x2_sd_leaders_feeling	Like waiting for a text back.
+17349	C	x2_sd_leaders_feeling	That's very specific, David.
+17350	L	x2_sd_leaders_feeling	I've been there.
+17351	C	x2_sd_leaders_feeling	Who were you waiting for?
+17352	L	x2_sd_leaders_feeling	That's not important.
+17353	C	x2_sd_slow_day	It's a calm moment.
+17354	L	x2_sd_slow_day	The calm between storms.
+17355	C	x2_sd_slow_day	That's a little dramatic.
+17356	L	x2_sd_slow_day	Everything's a little dramatic in rally.
+17357	C	x2_sd_slow_day	Except the waiting.
+17358	L	x2_sd_slow_day	The waiting is the most dramatic of all!
+17359	L	x2_sd_slow_day	It's full of possibility!
+17360	L	x2_sd_ideal_breakfast	While we wait. Perfect breakfast before a long day of rally.
+17361	C	x2_sd_ideal_breakfast	Porridge. Berries. Tea.
+17362	L	x2_sd_ideal_breakfast	That's a healthy answer.
+17363	L	x2_sd_ideal_breakfast	A full fry-up. Eggs, bacon, beans, toast.
+17364	C	x2_sd_ideal_breakfast	And then you complain you're sleepy.
+17365	L	x2_sd_ideal_breakfast	Sleepy and happy.
+17366	C	x2_sd_ideal_breakfast	You can't commentate sleepy.
+17367	L	x2_sd_ideal_breakfast	I commentate better sleepy. I'm calmer.
+17368	C	x2_sd_wildcard	There's always someone who surprises you on the board.
+17369	L	x2_sd_wildcard	The wildcard.
+17370	C	x2_sd_wildcard	A name you'd never expect, right up there.
+17371	L	x2_sd_wildcard	That's the best part.
+17372	C	x2_sd_wildcard	It means anyone can do it.
+17373	L	x2_sd_wildcard	Even me?
+17374	C	x2_sd_wildcard	Well, anyone who can drive.
+17375	L	x2_sd_wildcard	That rules me out, then.
+17376	L	x2_sd_fan_question	We got a question from a viewer.
+17377	C	x2_sd_fan_question	Ooh.
+17378	L	x2_sd_fan_question	"Who's the better driver, David or Ava?"
+17379	L	x2_sd_fan_question	Hold on, I haven't answered.
+17380	C	x2_sd_fan_question	You don't need to.
+17381	L	x2_sd_fan_question	I'm a very good driver!
+17382	C	x2_sd_fan_question	You hit a bin parking!
+17383	L	x2_sd_fan_question	The bin moved!
+17384	C	x2_sd_numbers_dance	Look at the numbers on the board. They move like a dance.
+17385	L	x2_sd_numbers_dance	Every time someone finishes, everyone shuffles.
+17386	C	x2_sd_numbers_dance	Up one, down one.
+17387	L	x2_sd_numbers_dance	Like musical chairs.
+17388	C	x2_sd_numbers_dance	Musical chairs at a hundred and fifty.
+17389	L	x2_sd_numbers_dance	Nobody wants to be left standing.
+17390	C	x2_sd_numbers_dance	Somebody always is.
+17391	L	x2_sd_secret_skill	Tell me something I don't know about you.
+17392	C	x2_sd_secret_skill	I can whistle with my fingers. Really loud.
+17393	C	x2_sd_secret_skill	Not in the booth! You'll lose your hearing.
+17394	L	x2_sd_secret_skill	I've been next to Jimmie for years. My hearing's gone already.
+17395	C	x2_sd_secret_skill	Fine. After the show.
+17396	C	x2_sd_long_day_thoughts	Long day today.
+17397	C	x2_sd_long_day_thoughts	You say that every day.
+17398	L	x2_sd_long_day_thoughts	Because every day is the best kind!
+17399	C	x2_sd_long_day_thoughts	Even the days it rains?
+17400	L	x2_sd_long_day_thoughts	Especially the days it rains.
+17401	C	x2_sd_long_day_thoughts	You're impossible.
+17402	L	x2_sd_long_day_thoughts	I'm possible. Just very possible.
+17403	L	x2_sd_ideal_partner_car	If we were a rally crew, who'd drive?
+17404	L	x2_sd_ideal_partner_car	Why you?
+17405	C	x2_sd_ideal_partner_car	Because you'd be too busy describing everything.
+17406	L	x2_sd_ideal_partner_car	True. I'd be a great co-driver.
+17407	C	x2_sd_ideal_partner_car	You'd read the notes too loud.
+17408	L	x2_sd_ideal_partner_car	You'd never miss one.
+17409	C	x2_sd_ideal_partner_car	I'd go deaf at the first crest.
+17410	C	x2_sd_board_shape	The board's got a funny shape today.
+17411	L	x2_sd_board_shape	A funny shape?
+17412	C	x2_sd_board_shape	A big group at the top, then a gap, then everyone else.
+17413	L	x2_sd_board_shape	Like a peloton.
+17414	C	x2_sd_board_shape	Like a peloton with a breakaway.
+17415	L	x2_sd_board_shape	Cycling words!
+17416	C	x2_sd_board_shape	I watch cycling when there's no rally.
+17417	L	x2_sd_board_shape	You do? I never knew that!
+17418	L	x2_sd_comment_poll	If you could ask the viewers one thing, what would it be?
+17419	C	x2_sd_comment_poll	What they're eating right now.
+17420	C	x2_sd_comment_poll	Because I'm hungry and I need ideas.
+17421	L	x2_sd_comment_poll	I'd ask who their favorite commentator is.
+17422	C	x2_sd_comment_poll	Fishing for compliments.
+17423	L	x2_sd_comment_poll	Fishing with a big net.
+17424	C	x2_sd_rally_movies	If they made a film about today, who'd play you?
+17425	C	x2_sd_rally_movies	Someone loud.
+17426	L	x2_sd_rally_movies	Someone loud and handsome.
+17427	C	x2_sd_rally_movies	And who'd play me?
+17428	L	x2_sd_rally_movies	Someone clever. With a nice laugh.
+17429	C	x2_sd_rally_movies	Okay, that's a good answer.
+17430	L	x2_sd_rally_movies	I've had time to think about it.
+17431	L	x2_sd_road_closed	You know what I love about rallies? The roads are closed for us.
+17432	C	x2_sd_road_closed	For the cars.
+17433	L	x2_sd_road_closed	For the cars, and a little bit for us.
+17434	C	x2_sd_road_closed	You've never driven on a closed stage road.
+17435	L	x2_sd_road_closed	I walked one. In the morning. It was magic.
+17436	C	x2_sd_road_closed	What was magic about it?
+17437	L	x2_sd_road_closed	No traffic. I walked down the middle of the road. Like a king.
+17438	C	x2_sd_rest_your_voice	Rest your voice for a minute, David.
+17439	C	x2_sd_rest_your_voice	Because you'll need it when the next car comes.
+17440	L	x2_sd_rest_your_voice	I've got plenty of voice.
+17441	C	x2_sd_rest_your_voice	You've used up half of it already.
+17442	L	x2_sd_rest_your_voice	Then I'll use the other half twice as loud.
+17443	C	x2_sd_rest_your_voice	That's not how voices work.
+17444	L	x2_sd_best_bit_today	What's been your favorite moment today so far?
+17445	C	x2_sd_best_bit_today	Honestly? The close finishes. The tenths.
+17446	L	x2_sd_best_bit_today	Mine's the biscuits.
+17447	C	x2_sd_best_bit_today	The biscuits?
+17448	L	x2_sd_best_bit_today	The biscuits and the close finishes. Equal.
+17449	C	x2_sd_best_bit_today	You'd trade a close finish for a biscuit?
+17450	L	x2_sd_best_bit_today	Depends on the biscuit.
+17451	C	x2_sd_record_time_story	Do you remember the first time you saw a record go on a stage?
+17452	L	x2_sd_record_time_story	I was standing at the finish, holding a coffee.
+17453	L	x2_sd_record_time_story	I jumped so high I spilled it on a photographer.
+17454	C	x2_sd_record_time_story	Was he okay?
+17455	L	x2_sd_record_time_story	He was very understanding. He still sends me a Christmas card.
+17456	C	x2_sd_record_time_story	Signed "the man you spilled coffee on"?
+17457	L	x2_sd_record_time_story	Signed "coffee guy." It's a whole thing.
+17458	L	x2_sd_long_odds	Do you ever bet on rallies?
+17459	C	x2_sd_long_odds	Only with you. For tea.
+17460	L	x2_sd_long_odds	And I always lose.
+17461	C	x2_sd_long_odds	You've lost thirty-one times this year.
+17462	L	x2_sd_long_odds	You've been counting?
+17463	C	x2_sd_long_odds	I've been drinking the tea. That's how I count.
+17464	L	x2_sd_long_odds	Thirty-one teas I've made you.
+17465	C	x2_sd_long_odds	And every one was lovely.
+17466	C	x2_sd_the_view_out_window	Have you seen the view out of the booth window?
+17467	L	x2_sd_the_view_out_window	The car park?
+17468	C	x2_sd_the_view_out_window	Past the car park. The hills.
+17469	L	x2_sd_the_view_out_window	Oh, it's lovely.
+17470	C	x2_sd_the_view_out_window	You've never looked, have you?
+17471	L	x2_sd_the_view_out_window	I've been looking at screens for six hours.
+17472	C	x2_sd_the_view_out_window	Look now. One second.
+17473	L	x2_sd_the_view_out_window	Okay. Wow. Okay, that's nice.
+17474	C	x2_sd_the_view_out_window	See?
+17475	L	x2_sd_what_if_rain	What if it started raining right now?
+17476	C	x2_sd_what_if_rain	The board would get very interesting.
+17477	L	x2_sd_what_if_rain	Everyone after would be slower.
+17478	C	x2_sd_what_if_rain	Or faster, if they're brave.
+17479	L	x2_sd_what_if_rain	Rain makes heroes.
+17480	C	x2_sd_what_if_rain	Rain makes ditches.
+17481	L	x2_sd_what_if_rain	Heroes!
+17482	C	x2_sd_what_if_rain	Ditches!
+17483	L	x2_sd_what_if_rain	Heroes in ditches. Okay.
+17484	C	x2_sd_wave_at_fans	Let's say hello to all the fans out on the stages today.
+17485	L	x2_sd_wave_at_fans	Hello! Wave if you can hear us!
+17486	C	x2_sd_wave_at_fans	They can't hear us, David.
+17487	L	x2_sd_wave_at_fans	Some of them have radios!
+17488	C	x2_sd_wave_at_fans	Then wave, radio people!
+17489	L	x2_sd_wave_at_fans	I can see one waving on the camera!
+17490	C	x2_sd_wave_at_fans	That's a marshal waving a flag.
+17491	L	x2_sd_wave_at_fans	Same energy!
+17492	L	x2_sd_fridge_magnets	I've got a fridge magnet idea.
+17493	L	x2_sd_fridge_magnets	"Keep calm and late brake."
+17494	C	x2_sd_fridge_magnets	That's terrible advice.
+17495	C	x2_sd_fridge_magnets	It's a crash on a magnet.
+17496	L	x2_sd_fridge_magnets	You'd buy it.
+17497	C	x2_sd_fridge_magnets	I'd buy it to stop anyone else buying it.
+17498	C	x2_sd_slow_board	The board hasn't changed in a while.
+17499	L	x2_sd_slow_board	A quiet spell.
+17500	C	x2_sd_slow_board	Nobody's cracked that top time yet.
+17501	L	x2_sd_slow_board	It's a tough one.
+17502	C	x2_sd_slow_board	Maybe it's the time of the day.
+17503	L	x2_sd_slow_board	Maybe everyone's watching us instead of driving.
+17504	C	x2_sd_slow_board	That's a very flattering theory.
+17505	L	x2_sd_slow_board	It's the only theory I like.
+17506	C	x2_sl_not_their_stage	It's not quite clicking for this one.
+17507	L	x2_sl_not_their_stage	Some days the road just doesn't agree with you.
+17508	C	x2_sl_not_their_stage	It's like a bad hair day, but for driving.
+17509	L	x2_sl_not_their_stage	I have those.
+17510	C	x2_sl_not_their_stage	Bad hair days?
+17511	L	x2_sl_not_their_stage	Bad hair years, Ava.
+17512	C	x2_sl_not_their_stage	They'll come back stronger next time.
+17513	L	x2_sl_not_their_stage	Everybody does.
+17514	L	x2_sl_learning_run	The pace is a bit off, but this is how you learn a stage.
+17515	C	x2_sl_learning_run	You can't be fast until you know where the road goes.
+17516	L	x2_sl_learning_run	First run, learn it. Second run, attack it.
+17517	C	x2_sl_learning_run	Third run, own it.
+17518	L	x2_sl_learning_run	Fourth run?
+17519	C	x2_sl_learning_run	Fourth run, write a book about it.
+17520	C	x2_sl_finish_is_win	Not the fastest, but a finish is a finish.
+17521	L	x2_sl_finish_is_win	A finish always counts.
+17522	C	x2_sl_finish_is_win	People forget that. The ones who finish learn the most.
+17523	L	x2_sl_finish_is_win	And they get to eat lunch in one piece.
+17524	C	x2_sl_finish_is_win	The most important thing.
+17525	L	x2_sl_finish_is_win	Lunch in one piece. That's my motto.
+17526	L	x2_sl_tough_conditions	It looks hard out there today.
+17527	C	x2_sl_tough_conditions	Some stages are just harder for some drivers.
+17528	L	x2_sl_tough_conditions	Like a test you didn't revise for.
+17529	C	x2_sl_tough_conditions	Did you revise for tests?
+17530	L	x2_sl_tough_conditions	Never. I talked my way through.
+17531	C	x2_sl_tough_conditions	You can't talk your way through a stage.
+17532	L	x2_sl_tough_conditions	I'd try.
+17533	C	x2_sl_steady_hands	Steady pace. Nothing silly.
+17534	L	x2_sl_steady_hands	Very sensible.
+17535	C	x2_sl_steady_hands	That's not a bad thing.
+17536	L	x2_sl_steady_hands	Sensible is underrated.
+17537	C	x2_sl_steady_hands	You've never been sensible in your life.
+17538	L	x2_sl_steady_hands	I'm very sensible!
+17539	C	x2_sl_steady_hands	You ate ice in December!
+17540	L	x2_sl_steady_hands	Sensibly. I ate it slowly.
+17541	L	x2_sl_cheer_them_on	Come on, keep going!
+17542	C	x2_sl_cheer_them_on	You're cheering for the slow ones now?
+17543	L	x2_sl_cheer_them_on	I cheer for everyone!
+17544	L	x2_sl_cheer_them_on	The slow ones need it more.
+17545	C	x2_sl_cheer_them_on	That's actually really kind, David.
+17546	C	x2_sl_bad_luck_maybe	Maybe they had a problem earlier on.
+17547	L	x2_sl_bad_luck_maybe	A little off, a spin, who knows.
+17548	C	x2_sl_bad_luck_maybe	We don't see everything.
+17549	L	x2_sl_bad_luck_maybe	Something under the bonnet maybe.
+17550	C	x2_sl_bad_luck_maybe	Or under the helmet.
+17551	L	x2_sl_bad_luck_maybe	Mind games.
+17552	C	x2_sl_bad_luck_maybe	The hardest part of rally, sometimes.
+17553	L	x2_sl_backmarker_love	I love the drivers further down the board.
+17554	L	x2_sl_backmarker_love	They drive for the love of it. Not for the trophy.
+17555	L	x2_sl_backmarker_love	I'd be one of them.
+17556	C	x2_sl_backmarker_love	You'd be dead last.
+17557	L	x2_sl_backmarker_love	Dead last and loving every corner.
+17558	C	x2_sl_every_second	It's going to be a tough time on the board for this one.
+17559	L	x2_sl_every_second	But a time's a time.
+17560	C	x2_sl_every_second	And it'll show them where to find more next run.
+17561	L	x2_sl_every_second	Where would you look first?
+17562	C	x2_sl_every_second	The corners where the car slows down the most.
+17563	L	x2_sl_every_second	That's where the time hides.
+17564	C	x2_sl_every_second	Always in the slow bits.
+17565	L	x2_sl_time_to_enjoy	You know what? When the time isn't coming, just enjoy the road.
+17566	C	x2_sl_time_to_enjoy	That's a nice way to think about it.
+17567	L	x2_sl_time_to_enjoy	The trees, the sky.
+17568	C	x2_sl_time_to_enjoy	The ditch.
+17569	L	x2_sl_time_to_enjoy	Not the ditch. Avoid the ditch.
+17570	C	x2_sl_time_to_enjoy	Enjoy everything but the ditch.
+17571	C	x2_sl_no_rush	No rush in this run.
+17572	L	x2_sl_no_rush	A gentle pace.
+17573	C	x2_sl_no_rush	A Sunday drive pace.
+17574	L	x2_sl_no_rush	I love a Sunday drive.
+17575	C	x2_sl_no_rush	You go slow on purpose on Sundays.
+17576	L	x2_sl_no_rush	To see the cows.
+17577	C	x2_sl_no_rush	You're obsessed with farm animals.
+17578	L	x2_sl_no_rush	Farm animals are obsessed with me.
+17579	L	x2_sl_mistakes_happen	It's not going their way, is it?
+17580	C	x2_sl_mistakes_happen	It happens to everyone.
+17581	L	x2_sl_mistakes_happen	Even the best?
+17582	C	x2_sl_mistakes_happen	Especially the best. They just hide it better.
+17583	L	x2_sl_mistakes_happen	Like you hide your biscuits.
+17584	C	x2_sl_mistakes_happen	My biscuits are well hidden for a reason.
+17585	L	x2_fa_sector_purple	This is quick! This is really quick!
+17586	C	x2_fa_sector_purple	Every split so far, right on it.
+17587	L	x2_fa_sector_purple	Ava, I've got goosebumps.
+17588	C	x2_fa_sector_purple	Calm down, it's only halfway.
+17589	L	x2_fa_sector_purple	Halfway quick is still quick!
+17590	C	x2_fa_sector_purple	Don't jinx it!
+17591	L	x2_fa_sector_purple	I won't say anything else. Not a word.
+17592	C	x2_fa_sector_purple	That's a first.
+17593	C	x2_fa_dont_breathe	This is a very fast run.
+17594	L	x2_fa_dont_breathe	Nobody breathe.
+17595	C	x2_fa_dont_breathe	I'm not breathing.
+17596	L	x2_fa_dont_breathe	Me neither.
+17597	C	x2_fa_dont_breathe	You're breathing really loudly, David.
+17598	L	x2_fa_dont_breathe	I'm breathing quietly loudly!
+17599	C	x2_fa_dont_breathe	That's not possible.
+17600	L	x2_fa_on_a_mission	They're on a mission!
+17601	C	x2_fa_on_a_mission	You can see it. Every corner, full commitment.
+17602	L	x2_fa_on_a_mission	This is what we've been waiting for!
+17603	C	x2_fa_on_a_mission	This is a proper run.
+17604	L	x2_fa_on_a_mission	If this holds...
+17605	C	x2_fa_on_a_mission	Don't finish that sentence.
+17606	L	x2_fa_on_a_mission	I'll finish it at the finish.
+17607	C	x2_fa_hold_my_hand	I'm so nervous for them.
+17608	L	x2_fa_hold_my_hand	Want to hold my hand?
+17609	L	x2_fa_hold_my_hand	Just for the last bit.
+17610	C	x2_fa_hold_my_hand	Fine. But only until the finish.
+17611	C	x2_fa_hold_my_hand	Your hand's sweaty, David.
+17612	L	x2_fa_hold_my_hand	That's excitement sweat!
+17613	L	x2_fa_dream_run	Is this a dream run?
+17614	C	x2_fa_dream_run	It's looking like one.
+17615	L	x2_fa_dream_run	Pinch me.
+17616	C	x2_fa_dream_run	I'm not pinching you.
+17617	L	x2_fa_dream_run	Just a little one.
+17618	C	x2_fa_dream_run	Ow, David, you pinched yourself and said ow at me!
+17619	L	x2_fa_dream_run	I needed to be sure.
+17620	C	x2_fa_clock_alive	The clock and the car are neck and neck.
+17621	L	x2_fa_clock_alive	The clock is losing!
+17622	C	x2_fa_clock_alive	The clock never loses. It only runs.
+17623	L	x2_fa_clock_alive	Today it's losing!
+17624	C	x2_fa_clock_alive	You can't beat a clock, David.
+17625	L	x2_fa_clock_alive	Somebody out there is trying!
+17626	L	x2_fa_on_the_edge	This is right on the edge.
+17627	C	x2_fa_on_the_edge	Right on the edge, but in control.
+17628	C	x2_fa_on_the_edge	The hands. Small movements. No panic.
+17629	L	x2_fa_on_the_edge	I'd be panicking.
+17630	C	x2_fa_on_the_edge	You panic when the kettle whistles.
+17631	L	x2_fa_on_the_edge	It's a loud kettle!
+17632	C	x2_fa_quiet_please	Let's be quiet and let this one run.
+17633	L	x2_fa_quiet_please	Good idea.
+17634	C	x2_fa_quiet_please	Shh.
+17635	L	x2_fa_quiet_please	Sorry, I can't do it! This is amazing!
+17636	C	x2_fa_quiet_please	You lasted two seconds.
+17637	L	x2_fa_quiet_please	Two whole seconds of silence! A record!
+17638	L	x2_fa_sound_of_speed	Listen to that engine. It's angry.
+17639	C	x2_fa_sound_of_speed	It's happy.
+17640	L	x2_fa_sound_of_speed	Angry!
+17641	C	x2_fa_sound_of_speed	Happy!
+17642	L	x2_fa_sound_of_speed	Happy-angry.
+17643	C	x2_fa_sound_of_speed	Excited.
+17644	L	x2_fa_sound_of_speed	Excited! That's the word. We agree.
+17645	C	x2_fa_sound_of_speed	Again.
+17646	C	x2_fa_smile_inside	I bet the co-driver's grinning in there.
+17647	L	x2_fa_smile_inside	Grinning and reading.
+17648	C	x2_fa_smile_inside	Reading with a grin.
+17649	L	x2_fa_smile_inside	The best notes are read with a grin.
+17650	C	x2_fa_smile_inside	"Left four, flat, this is brilliant."
+17651	L	x2_fa_smile_inside	That's not a note.
+17652	C	x2_cr_hope_ok	Oh, I hope they're okay.
+17653	L	x2_cr_hope_ok	The car looks like it took a knock.
+17654	C	x2_cr_hope_ok	First thing, are the people fine.
+17655	L	x2_cr_hope_ok	Then the car.
+17656	C	x2_cr_hope_ok	Then the time.
+17657	L	x2_cr_hope_ok	In that order. Always.
+17658	L	x2_cr_the_rebuild	The mechanics will be busy tonight.
+17659	C	x2_cr_the_rebuild	Mechanics are miracle workers.
+17660	L	x2_cr_the_rebuild	They can rebuild a car in an hour.
+17661	C	x2_cr_the_rebuild	I can't rebuild a sandwich in an hour.
+17662	L	x2_cr_the_rebuild	You can't build your flat-pack either.
+17663	C	x2_cr_the_rebuild	That's your flat-pack, David.
+17664	L	x2_cr_the_rebuild	Oh yeah. The airy wardrobe.
+17665	C	x2_cr_shake_it_off	The hardest thing after a moment like that is the next corner.
+17666	L	x2_cr_shake_it_off	Getting the confidence back.
+17667	C	x2_cr_shake_it_off	Your hands are shaking, your heart's racing.
+17668	L	x2_cr_shake_it_off	And the co-driver's still reading notes.
+17669	C	x2_cr_shake_it_off	Calmly. Like nothing happened.
+17670	C	x2_cr_shake_it_off	The real heroes.
+17671	L	x2_cr_marshal_help	The marshals will be there in a flash if needed.
+17672	C	x2_cr_marshal_help	They always are.
+17673	L	x2_cr_marshal_help	Standing out there all day for moments like this.
+17674	C	x2_cr_marshal_help	In the cold, in the rain.
+17675	L	x2_cr_marshal_help	With their little flasks.
+17676	C	x2_cr_marshal_help	Give them all a medal.
+17677	L	x2_cr_marshal_help	And a hot pie.
+17678	C	x2_cr_marshal_help	A medal and a hot pie.
+17679	C	x2_cr_happens_to_all	That's rally. It happens to everyone.
+17680	L	x2_cr_happens_to_all	Even the greats.
+17681	C	x2_cr_happens_to_all	The greats have the biggest ones, actually.
+17682	L	x2_cr_happens_to_all	Because they push the hardest.
+17683	C	x2_cr_happens_to_all	Exactly. No risk, no reward.
+17684	L	x2_cr_happens_to_all	And no reward, no fun.
+17685	C	x2_cr_happens_to_all	That's your philosophy?
+17686	L	x2_cr_happens_to_all	That's my whole philosophy.
+17687	L	x2_cr_the_damage	Can the car carry on?
+17688	C	x2_cr_the_damage	It looks like it. Some cosmetic damage.
+17689	L	x2_cr_the_damage	A new look for the car.
+17690	C	x2_cr_the_damage	A rally look.
+17691	L	x2_cr_the_damage	I like a car with a few dents.
+17692	C	x2_cr_the_damage	Because yours has twelve.
+17693	L	x2_cr_the_damage	Eleven! One was already there!
+17694	C	x2_cr_quiet_moment	That would've been a scary moment in the car.
+17695	L	x2_cr_quiet_moment	Very.
+17696	C	x2_cr_quiet_moment	Everything goes quiet for a second.
+17697	L	x2_cr_quiet_moment	Then the co-driver says, "Are you okay?"
+17698	C	x2_cr_quiet_moment	And then, "Right, let's go."
+17699	L	x2_cr_quiet_moment	Rally people are tough.
+17700	C	x2_cr_quiet_moment	Toughest people I know.
+17701	L	x2_cr_learn_from_it	You learn more from the bad days.
+17702	C	x2_cr_learn_from_it	That's true in life too.
+17703	L	x2_cr_learn_from_it	I learned a lot from the tent.
+17704	C	x2_cr_learn_from_it	The sheep tent?
+17705	L	x2_cr_learn_from_it	Never camp on a path. Big lesson.
+17706	C	x2_cr_learn_from_it	Never cut that corner. Same lesson.
+17707	C	x2_cr_keep_going	Moving again, that's the main thing.
+17708	L	x2_cr_keep_going	Back in the fight!
+17709	C	x2_cr_keep_going	Not much fight left on the clock, though.
+17710	L	x2_cr_keep_going	There's always fight!
+17711	C	x2_cr_keep_going	You're very optimistic for someone who lost a shoe once.
+17712	L	x2_cr_keep_going	That was Jimmie!
+17713	C	x2_cr_keep_going	I know. I just wanted to say it.
+17714	L	x2_ns_split_coming	Split coming up. Here we go.
+17715	C	x2_ns_split_coming	The moment of truth.
+17716	L	x2_ns_split_coming	I always hold my breath for these.
+17717	C	x2_ns_split_coming	I always check my notes.
+17718	L	x2_ns_split_coming	What do your notes say?
+17719	C	x2_ns_split_coming	They say "soup."
+17720	L	x2_ns_split_coming	Still the soup!
+17721	C	x2_ns_guess_the_gap	Quick, guess the gap at the next split.
+17722	L	x2_ns_guess_the_gap	Up by two!
+17723	C	x2_ns_guess_the_gap	Down by one.
+17724	L	x2_ns_guess_the_gap	Ooh, a pessimist.
+17725	C	x2_ns_guess_the_gap	A realist.
+17726	L	x2_ns_guess_the_gap	We'll see in a second!
+17727	L	x2_ns_drum_roll	Split is just ahead. Drum roll please.
+17728	C	x2_ns_drum_roll	I'm not doing a drum roll.
+17729	L	x2_ns_drum_roll	Just a little one on the desk.
+17730	C	x2_ns_drum_roll	Fine. Tap tap tap tap.
+17731	L	x2_ns_drum_roll	Beautiful. A professional drum roll.
+17732	C	x2_ns_tenths	Almost at the split. It'll be close, I think.
+17733	L	x2_ns_tenths	Tenths?
+17734	C	x2_ns_tenths	Tenths, either way.
+17735	L	x2_ns_tenths	My heart can't take tenths.
+17736	C	x2_ns_tenths	Your heart takes ten coffees a day.
+17737	L	x2_ns_tenths	That's exactly why it can't take tenths!
+17738	L	x2_as_what_a_split	What did you make of that split?
+17739	C	x2_as_what_a_split	It tells us a lot about the first part of the stage.
+17740	L	x2_as_what_a_split	Good or bad?
+17741	C	x2_as_what_a_split	It's information, David. Information isn't good or bad.
+17742	L	x2_as_what_a_split	That's a very calm answer.
+17743	C	x2_as_what_a_split	That's a very calm split.
+17744	L	x2_as_what_a_split	Splits can be calm?
+17745	C	x2_as_what_a_split	This one was.
+17746	C	x2_as_split_reaction	Did you see the reaction in the crowd at that split?
+17747	L	x2_as_split_reaction	The fans checking their phones!
+17748	C	x2_as_split_reaction	Everyone's got the times now.
+17749	L	x2_as_split_reaction	In my day, we had a man with a chalkboard.
+17750	C	x2_as_split_reaction	Your day? You're not that old.
+17751	L	x2_as_split_reaction	I've seen a chalkboard, Ava. I'm old enough.
+17752	L	x2_as_next_split	That was the split. Now the next part of the stage.
+17753	C	x2_as_next_split	The next part is a different story.
+17754	L	x2_as_next_split	Faster?
+17755	C	x2_as_next_split	Trickier. More corners, less grip.
+17756	L	x2_as_next_split	How do you know all this?
+17757	C	x2_as_next_split	I read about it. On paper. Before you got here.
+17758	L	x2_as_next_split	You're always here first.
+17759	C	x2_as_next_split	Because you always come at ten fifty-eight.
+17760	C	x2_pl_monte_casino_dress	Monte Carlo. Have you ever been to the casino here?
+17761	L	x2_pl_monte_casino_dress	Once. They wouldn't let me in.
+17762	L	x2_pl_monte_casino_dress	I was wearing a rally jacket and trainers.
+17763	C	x2_pl_monte_casino_dress	That's not the dress code.
+17764	L	x2_pl_monte_casino_dress	I said it was rally formal. The man didn't laugh.
+17765	C	x2_pl_monte_casino_dress	Did you go somewhere else?
+17766	L	x2_pl_monte_casino_dress	A little café by the harbor. Best evening of the trip.
+17767	L	x2_pl_monte_mountains	People think Monte Carlo is all yachts and glamour.
+17768	C	x2_pl_monte_mountains	But the stages are in the mountains.
+17769	L	x2_pl_monte_mountains	Tiny villages, snow, ice in the shadows.
+17770	C	x2_pl_monte_mountains	You go from the beach to winter in half an hour.
+17771	L	x2_pl_monte_mountains	You'd need two wardrobes.
+17772	C	x2_pl_monte_mountains	You'd need my three jumpers.
+17773	L	x2_pl_monte_mountains	And my rain hat.
+17774	C	x2_pl_monte_ice_notes	The ice notes here are so important.
+17775	L	x2_pl_monte_ice_notes	Ice notes?
+17776	C	x2_pl_monte_ice_notes	The gravel crews drive ahead and mark where the ice is.
+17777	L	x2_pl_monte_ice_notes	Like scouts.
+17778	C	x2_pl_monte_ice_notes	Exactly. "Ice on the inside, after the bridge."
+17779	L	x2_pl_monte_ice_notes	I'd love that job.
+17780	C	x2_pl_monte_ice_notes	You'd mark every patch of ice "dangerous, but fun."
+17781	L	x2_pl_sweden_sauna_dare	Ava, would you do a sauna and then jump in the snow?
+17782	C	x2_pl_sweden_sauna_dare	I've done it.
+17783	L	x2_pl_sweden_sauna_dare	You've done it?
+17784	C	x2_pl_sweden_sauna_dare	In Sweden, after a rally. The team dared me.
+17785	C	x2_pl_sweden_sauna_dare	For one second, I thought I'd died.
+17786	C	x2_pl_sweden_sauna_dare	Then I felt more alive than I've ever felt. Then I went back in the sauna.
+17787	C	x2_pl_sweden_reindeer	There are reindeer up here, you know.
+17788	L	x2_pl_sweden_reindeer	Real ones?
+17789	C	x2_pl_sweden_reindeer	Real ones. They wander onto the roads sometimes.
+17790	L	x2_pl_sweden_reindeer	What happens at a rally?
+17791	C	x2_pl_sweden_reindeer	The marshals gently shoo them away.
+17792	L	x2_pl_sweden_reindeer	Reindeer marshals.
+17793	C	x2_pl_sweden_reindeer	The reindeer don't wear the antlers with the lights, David.
+17794	L	x2_pl_sweden_reindeer	They should.
+17795	L	x2_pl_sweden_dark	It gets dark so early up here in winter.
+17796	C	x2_pl_sweden_dark	Middle of the afternoon.
+17797	L	x2_pl_sweden_dark	I'd be so sleepy.
+17798	C	x2_pl_sweden_dark	You're sleepy in the middle of the afternoon anyway.
+17799	L	x2_pl_sweden_dark	True. Here I'd have an excuse.
+17800	C	x2_pl_sweden_dark	Sweden: the perfect excuse.
+17801	C	x2_pl_wales_choir	Wales has the best choirs in the world.
+17802	L	x2_pl_wales_choir	Have you heard one?
+17803	C	x2_pl_wales_choir	In a chapel in the valleys. It made me cry.
+17804	L	x2_pl_wales_choir	You cried?
+17805	C	x2_pl_wales_choir	Fifty men singing in harmony. Everybody cries.
+17806	L	x2_pl_wales_choir	I'd cry too.
+17807	C	x2_pl_wales_choir	You cry at adverts, David.
+17808	L	x2_pl_wales_choir	Some adverts are very moving.
+17809	L	x2_pl_wales_rain_types	How many kinds of rain do they have in Wales?
+17810	C	x2_pl_wales_rain_types	About forty.
+17811	L	x2_pl_wales_rain_types	Forty!
+17812	C	x2_pl_wales_rain_types	There's mist rain, sideways rain, the rain that doesn't fall, it just hangs there.
+17813	L	x2_pl_wales_rain_types	Hanging rain?
+17814	C	x2_pl_wales_rain_types	You walk through it and you're soaked.
+17815	L	x2_pl_wales_rain_types	Wales has advanced rain technology.
+17816	C	x2_pl_wales_cake	Have you had Welsh cakes?
+17817	L	x2_pl_wales_cake	Little flat ones, with currants?
+17818	C	x2_pl_wales_cake	Fresh off the griddle.
+17819	L	x2_pl_wales_cake	A lady at a rally gave me a bag once.
+17820	L	x2_pl_wales_cake	All of them. In the car. Before the first stage.
+17821	L	x2_pl_wales_cake	I regret nothing.
+17822	L	x2_pl_greece_olives	Greece. The heat, the rocks, the olives.
+17823	C	x2_pl_greece_olives	You love olives.
+17824	L	x2_pl_greece_olives	I love olives. You don't.
+17825	C	x2_pl_greece_olives	They taste like salty little grapes that went wrong.
+17826	L	x2_pl_greece_olives	They're delicious!
+17827	C	x2_pl_greece_olives	They're disgusting!
+17828	L	x2_pl_greece_olives	More for me, then.
+17829	C	x2_pl_greece_olives	All of them for you.
+17830	C	x2_pl_greece_rocks	The rocks here are brutal on tyres.
+17831	L	x2_pl_greece_rocks	Sharp?
+17832	C	x2_pl_greece_rocks	Like knives. One wrong line and you've got a puncture.
+17833	C	x2_pl_greece_rocks	Then you change it on the stage, in the heat, as fast as you can.
+17834	L	x2_pl_greece_rocks	I'd faint.
+17835	C	x2_pl_greece_rocks	You'd faint before you found the jack.
+17836	L	x2_pl_greece_old_stones	Some of these roads go past ruins thousands of years old.
+17837	C	x2_pl_greece_old_stones	Imagine the ancient Greeks seeing a rally car.
+17838	L	x2_pl_greece_old_stones	They'd think it was a god.
+17839	C	x2_pl_greece_old_stones	A very noisy god.
+17840	L	x2_pl_greece_old_stones	The god of noise.
+17841	C	x2_pl_greece_old_stones	That's you, David.
+17842	C	x2_pl_alsace_storks	Alsace has storks. Big ones, on the rooftops.
+17843	C	x2_pl_alsace_storks	They build nests on the chimneys. Huge nests.
+17844	L	x2_pl_alsace_storks	Do they watch the rally?
+17845	C	x2_pl_alsace_storks	From the best seats in the house.
+17846	L	x2_pl_alsace_storks	Rooftop stork seats.
+17847	C	x2_pl_alsace_storks	VIP storks.
+17848	L	x2_pl_alsace_villages	The villages here look like something out of a storybook.
+17849	C	x2_pl_alsace_villages	Timber houses, flower boxes, little bridges.
+17850	L	x2_pl_alsace_villages	And then a rally car comes through.
+17851	C	x2_pl_alsace_villages	The storybook gets a lot louder.
+17852	L	x2_pl_alsace_villages	A storybook with an engine.
+17853	C	x2_pl_alsace_villages	The best kind of storybook.
+17854	C	x2_pl_alsace_food	The food here is half French, half German.
+17855	L	x2_pl_alsace_food	The best of both.
+17856	C	x2_pl_alsace_food	Tarte flambée. Sauerkraut. Pretzels.
+17857	L	x2_pl_alsace_food	You've been eating well.
+17858	C	x2_pl_alsace_food	I've been eating for research.
+17859	L	x2_pl_alsace_food	Rally research.
+17860	C	x2_pl_alsace_food	Very important research.
+17861	L	x2_pl_london_double_decker	London. Have you ever been on the top deck of a bus here?
+17862	C	x2_pl_london_double_decker	At the front. Every time.
+17863	L	x2_pl_london_double_decker	Me too! It's like flying.
+17864	C	x2_pl_london_double_decker	Very slow flying.
+17865	L	x2_pl_london_double_decker	But you see everything.
+17866	C	x2_pl_london_double_decker	You waved at people from the top deck, didn't you?
+17867	L	x2_pl_london_double_decker	Everybody waves back in London.
+17868	C	x2_pl_london_double_decker	Nobody waves back in London, David.
+17869	C	x2_pl_london_rain	London weather. It'll be sunny and raining in the same minute.
+17870	L	x2_pl_london_rain	That's very British.
+17871	C	x2_pl_london_rain	You get used to carrying sunglasses and an umbrella.
+17872	L	x2_pl_london_rain	Together?
+17873	C	x2_pl_london_rain	Always together. Eight years I did it.
+17874	L	x2_pl_london_rain	That's why you're so prepared.
+17875	C	x2_pl_london_rain	London trained me.
+17876	L	x2_pl_london_tea_again	Did you drink a lot of tea in London?
+17877	C	x2_pl_london_tea_again	Seven cups a day.
+17878	L	x2_pl_london_tea_again	Seven!
+17879	C	x2_pl_london_tea_again	Builder's tea. Strong, a splash of milk.
+17880	L	x2_pl_london_tea_again	That's why your hands are always cold. You need the tea.
+17881	C	x2_pl_london_tea_again	That's not medicine, David.
+17882	L	x2_pl_london_tea_again	It sounds like medicine.
+17883	C	x2_pl_london_landmarks	Imagine driving a rally car past all these landmarks.
+17884	L	x2_pl_london_landmarks	Past the big clock!
+17885	C	x2_pl_london_landmarks	Past the palace!
+17886	L	x2_pl_london_landmarks	Waving at the guards!
+17887	C	x2_pl_london_landmarks	The guards can't wave back.
+17888	L	x2_pl_london_landmarks	I'd make one laugh. I'd do a donut.
+17889	C	x2_pl_london_landmarks	You'd be arrested, David.
+17890	L	x2_pl_portugal_coast	Portugal has the most beautiful coast.
+17891	C	x2_pl_portugal_coast	And the most beautiful custard tarts.
+17892	L	x2_pl_portugal_coast	Did you have one?
+17893	C	x2_pl_portugal_coast	I had eleven.
+17894	L	x2_pl_portugal_coast	Eleven custard tarts!
+17895	C	x2_pl_portugal_coast	Over three days.
+17896	L	x2_pl_portugal_coast	That's still a lot of tarts.
+17897	C	x2_pl_portugal_coast	That's the right number of tarts.
+17898	C	x2_pl_portugal_fans_hill	The fans in Portugal are on every hill.
+17899	L	x2_pl_portugal_fans_hill	Thousands of them.
+17900	C	x2_pl_portugal_fans_hill	They camp out for days.
+17901	L	x2_pl_portugal_fans_hill	With barbecues.
+17902	C	x2_pl_portugal_fans_hill	With barbecues the size of cars. Jimmie told me.
+17903	L	x2_pl_portugal_fans_hill	Jimmie knows everything about barbecues.
+17904	L	x2_pl_kenya_sky	The sky in Kenya. It's enormous.
+17905	C	x2_pl_kenya_sky	You can see forever.
+17906	L	x2_pl_kenya_sky	And the animals!
+17907	C	x2_pl_kenya_sky	Zebras by the stage.
+17908	L	x2_pl_kenya_sky	A giraffe watching the cars go by.
+17909	C	x2_pl_kenya_sky	The tallest fan.
+17910	L	x2_pl_kenya_sky	The tallest and the most polite.
+17911	C	x2_pl_kenya_soft_sand	The sand here can be soft as flour.
+17912	L	x2_pl_kenya_soft_sand	The cars sink?
+17913	C	x2_pl_kenya_soft_sand	If you stop, you're stuck. Keep the momentum.
+17914	L	x2_pl_kenya_soft_sand	Like life.
+17915	C	x2_pl_kenya_soft_sand	Like life, David?
+17916	L	x2_pl_kenya_soft_sand	Keep going or you get stuck in the sand. That's my philosophy.
+17917	C	x2_pl_kenya_soft_sand	You have a lot of philosophies today.
+17918	L	x2_pl_mexico_altitude_food	Mexico. The altitude makes the engines gasp.
+17919	C	x2_pl_mexico_altitude_food	And the people.
+17920	L	x2_pl_mexico_altitude_food	And the people. I get breathless on the stairs.
+17921	C	x2_pl_mexico_altitude_food	You get breathless on the stairs at home.
+17922	L	x2_pl_mexico_altitude_food	Here I have an excuse.
+17923	C	x2_pl_mexico_altitude_food	Altitude and tacos.
+17924	L	x2_pl_mexico_altitude_food	The perfect combination.
+17925	C	x2_pl_mexico_colors	Everything is so colorful in Mexico.
+17926	L	x2_pl_mexico_colors	The houses, the flags, the fans.
+17927	C	x2_pl_mexico_colors	Even the food is colorful.
+17928	L	x2_pl_mexico_colors	The salsa is very colorful.
+17929	C	x2_pl_mexico_colors	The mild one, with the smiley face?
+17930	L	x2_pl_mexico_colors	Don't bring that up.
+17931	L	x2_pl_chile_forests	The forests here in Chile are huge.
+17932	C	x2_pl_chile_forests	Pine forests, as far as you can see.
+17933	L	x2_pl_chile_forests	And the roads cut right through them.
+17934	C	x2_pl_chile_forests	Fast, fast gravel.
+17935	L	x2_pl_chile_forests	I'd love to walk these forests.
+17936	C	x2_pl_chile_forests	You'd get lost.
+17937	L	x2_pl_chile_forests	I'd find a sheep.
+17938	C	x2_pl_spain_siesta	In Spain, everything stops in the afternoon.
+17939	L	x2_pl_spain_siesta	For a nap!
+17940	C	x2_pl_spain_siesta	For a siesta.
+17941	L	x2_pl_spain_siesta	That's my kind of country.
+17942	C	x2_pl_spain_siesta	The rally doesn't stop, though.
+17943	L	x2_pl_spain_siesta	The rally should stop. A little nap between stages.
+17944	C	x2_pl_spain_siesta	You'd never wake up.
+17945	L	x2_pl_spain_tapas	The best thing about Spain is tapas.
+17946	C	x2_pl_spain_tapas	Little plates of everything.
+17947	L	x2_pl_spain_tapas	I ordered fourteen once.
+17948	C	x2_pl_spain_tapas	For how many people?
+17949	L	x2_pl_spain_tapas	For me.
+17950	C	x2_pl_spain_tapas	Fourteen plates for one man.
+17951	L	x2_pl_spain_tapas	Little plates! Little!
+17952	C	x2_pl_corsica_cliffs	Corsica's roads cling to the cliffs.
+17953	L	x2_pl_corsica_cliffs	With the sea right there!
+17954	C	x2_pl_corsica_cliffs	One side mountain, one side sea.
+17955	L	x2_pl_corsica_cliffs	No room for mistakes.
+17956	C	x2_pl_corsica_cliffs	No room for anything.
+17957	L	x2_pl_corsica_cliffs	I'd drive in the middle.
+17958	C	x2_pl_corsica_cliffs	There is no middle, David. It's one lane.
+17959	L	x2_pl_corsica_island	They call it the island of ten thousand corners.
+17960	C	x2_pl_corsica_island	It feels like more.
+17961	L	x2_pl_corsica_island	Have you counted?
+17962	C	x2_pl_corsica_island	I gave up at four hundred.
+17963	L	x2_pl_corsica_island	Better than my six.
+17964	C	x2_pl_corsica_island	Six was very honest.
+17965	C	x2_pl_germany_vineyards	Germany's stages go through the vineyards.
+17966	L	x2_pl_germany_vineyards	Rows and rows of grapes.
+17967	C	x2_pl_germany_vineyards	Tight, twisty little roads between them.
+17968	L	x2_pl_germany_vineyards	And concrete blocks at the side!
+17969	C	x2_pl_germany_vineyards	Those blocks are famous. Hit one and you'll remember it.
+17970	L	x2_pl_germany_vineyards	I'd remember it on my credit card.
+17971	L	x2_pl_italy_coffee	In Italy, the coffee is something else.
+17972	C	x2_pl_italy_coffee	Tiny cups. Very strong.
+17973	L	x2_pl_italy_coffee	I ordered a big one once.
+17974	L	x2_pl_italy_coffee	The barista looked at me like I'd insulted his mother.
+17975	C	x2_pl_italy_coffee	You'd ordered a bucket.
+17976	L	x2_pl_italy_coffee	A medium bucket.
+17977	C	x2_pl_thierache_hedges	The roads here are lined with hedges.
+17978	L	x2_pl_thierache_hedges	You can't see around the corners.
+17979	C	x2_pl_thierache_hedges	You have to trust the notes completely.
+17980	L	x2_pl_thierache_hedges	Like driving in a maze.
+17981	C	x2_pl_thierache_hedges	A fast maze.
+17982	L	x2_pl_thierache_hedges	The fastest maze in France.
+17983	L	x2_pl_greece_sea	You can see the sea from some of these stages.
+17984	C	x2_pl_greece_sea	That blue. Unreal.
+17985	L	x2_pl_greece_sea	After the stage, a swim.
+17986	C	x2_pl_greece_sea	You can't swim.
+17987	L	x2_pl_greece_sea	I can swim a length! Kevin taught me!
+17988	C	x2_pl_greece_sea	Kevin would be proud.
+17989	C	x2_pl_sweden_studs	The tyres here have studs. Hundreds of them.
+17990	L	x2_pl_sweden_studs	Little metal spikes.
+17991	C	x2_pl_sweden_studs	They bite into the ice. That's the only grip there is.
+17992	L	x2_pl_sweden_studs	I need studs on my shoes in winter.
+17993	C	x2_pl_sweden_studs	You fell over outside the hotel.
+17994	L	x2_pl_sweden_studs	The car park was an ice rink!
+17995	C	x2_pl_sweden_studs	You were holding a coffee. You saved the coffee.
+17996	L	x2_pl_sweden_studs	Priorities.
+17997	L	x2_pl_wales_sheep_again	Wales. You know what that means.
+17998	C	x2_pl_wales_sheep_again	Sheep.
+17999	L	x2_pl_wales_sheep_again	My people.
+18000	C	x2_pl_wales_sheep_again	Your people?
+18001	L	x2_pl_wales_sheep_again	The sheep and I have an understanding.
+18002	C	x2_pl_wales_sheep_again	That understanding is they follow you everywhere.
+18003	C	x2_pl_portugal_sardines	Have you tried grilled sardines here?
+18004	L	x2_pl_portugal_sardines	The whole fish? With the head?
+18005	C	x2_pl_portugal_sardines	With the head.
+18006	L	x2_pl_portugal_sardines	I can't eat something that's looking at me.
+18007	C	x2_pl_portugal_sardines	The octopus was looking at me!
+18008	L	x2_pl_portugal_sardines	That was different!
+18009	C	x2_pl_portugal_sardines	It was exactly the same!
+18010	L	x2_pl_portugal_sardines	Okay. It was the same.
+18011	C	x2_wx_snow_quiet	There's something so quiet about snow.
+18012	L	x2_wx_snow_quiet	Until a rally car comes through.
+18013	C	x2_wx_snow_quiet	Then the snow flies everywhere.
+18014	L	x2_wx_snow_quiet	Like a snow globe!
+18015	C	x2_wx_snow_quiet	A very angry snow globe.
+18016	L	x2_wx_snow_quiet	A snow globe with an engine.
+18017	C	x2_wx_snow_quiet	You keep putting engines in things.
+18018	L	x2_wx_snow_quiet	Everything's better with an engine.
+18019	L	x2_wx_snow_build	Have you ever built an igloo?
+18020	C	x2_wx_snow_build	Once. In Finland. With a team.
+18021	C	x2_wx_snow_build	All afternoon. It collapsed at dinner.
+18022	C	x2_wx_snow_build	We ate dinner in the ruins.
+18023	L	x2_wx_snow_build	Rally people. Never give up.
+18024	C	x2_wx_snow_footprints	Fresh snow on the road, and the first car's tracks in it.
+18025	L	x2_wx_snow_footprints	Like writing on a clean page.
+18026	C	x2_wx_snow_footprints	That's poetic, David.
+18027	L	x2_wx_snow_footprints	I'm having a poetic day.
+18028	C	x2_wx_snow_footprints	The second car follows the same tracks.
+18029	L	x2_wx_snow_footprints	Copying homework.
+18030	C	x2_wx_snow_footprints	Smart homework.
+18031	L	x2_wx_snow_hot_drink	On a day like this, what's your hot drink?
+18032	C	x2_wx_snow_hot_drink	Hot chocolate. With cinnamon.
+18033	L	x2_wx_snow_hot_drink	Mine's coffee. With more coffee.
+18034	C	x2_wx_snow_hot_drink	You'll shake all afternoon.
+18035	L	x2_wx_snow_hot_drink	I'll shake with joy.
+18036	C	x2_wx_snow_hot_drink	You say that about every shake.
+18037	C	x2_wx_snow_kids	I bet the kids at the roadside are having the best day.
+18038	L	x2_wx_snow_kids	Snowballs, sledges, rally cars.
+18039	C	x2_wx_snow_kids	What more could you want?
+18040	L	x2_wx_snow_kids	Hot chocolate.
+18041	C	x2_wx_snow_kids	They'll have that too.
+18042	L	x2_wx_snow_kids	Best day ever, then.
+18043	L	x2_wx_snow_driving_school	Did you learn to drive in the snow?
+18044	C	x2_wx_snow_driving_school	In Ohio, yes. My dad took me to an empty car park.
+18045	L	x2_wx_snow_driving_school	Spinning?
+18046	C	x2_wx_snow_driving_school	He made me spin it on purpose. To learn how it feels.
+18047	L	x2_wx_snow_driving_school	That's a great dad.
+18048	C	x2_wx_snow_driving_school	A lawnmower racing dad.
+18049	C	x2_wx_rain_sound	I love the sound of rain on the booth roof.
+18050	L	x2_wx_rain_sound	It's relaxing.
+18051	C	x2_wx_rain_sound	Until the cars come through.
+18052	L	x2_wx_rain_sound	Then it's wet and loud.
+18053	C	x2_wx_rain_sound	Wet and loud. Like you in the shower.
+18054	L	x2_wx_rain_sound	Leave my shower out of this.
+18055	L	x2_wx_rain_visor	Imagine the windscreen in this weather.
+18056	C	x2_wx_rain_visor	The wipers going flat out.
+18057	L	x2_wx_rain_visor	And still you can barely see.
+18058	C	x2_wx_rain_visor	That's when you trust the notes.
+18059	L	x2_wx_rain_visor	More than ever.
+18060	L	x2_wx_rain_visor	We're agreeing a lot today.
+18061	C	x2_wx_rain_visor	The rain's softened us.
+18062	C	x2_wx_rain_puddle_jump	Did you jump in puddles as a kid?
+18063	L	x2_wx_rain_puddle_jump	Every one. My mum gave up on clean trousers.
+18064	C	x2_wx_rain_puddle_jump	Same. My mum bought me wellies three sizes too big.
+18065	L	x2_wx_rain_puddle_jump	So you'd grow into them?
+18066	C	x2_wx_rain_puddle_jump	So I could jump in deeper puddles.
+18067	L	x2_wx_rain_puddle_jump	Your mum was a genius.
+18068	L	x2_wx_rain_hair	My hair goes crazy in the rain.
+18069	C	x2_wx_rain_hair	It goes crazy in the dry, too.
+18070	L	x2_wx_rain_hair	But in the rain, it goes extra crazy.
+18071	C	x2_wx_rain_hair	Like a startled bird.
+18072	L	x2_wx_rain_hair	You keep saying that!
+18073	C	x2_wx_rain_hair	Because it keeps looking like one!
+18074	C	x2_wx_rain_grip	The road's so slippery now.
+18075	L	x2_wx_rain_grip	Like soap.
+18076	C	x2_wx_rain_grip	Wet gravel, wet leaves.
+18077	L	x2_wx_rain_grip	Like soap on soap.
+18078	C	x2_wx_rain_grip	You can't describe everything as soap.
+18079	L	x2_wx_rain_grip	It's very soapy out there, Ava.
+18080	L	x2_wx_fog_ghosts	The fog makes everything feel so mysterious.
+18081	C	x2_wx_fog_ghosts	The cars appear out of nowhere.
+18082	L	x2_wx_fog_ghosts	Like ghosts.
+18083	C	x2_wx_fog_ghosts	Very loud ghosts.
+18084	L	x2_wx_fog_ghosts	Ghost cars.
+18085	C	x2_wx_fog_ghosts	Don't start with ghosts again. You checked under the bed.
+18086	C	x2_wx_fog_lights	In fog, the lights are everything.
+18087	L	x2_wx_fog_lights	The pods on the front.
+18088	C	x2_wx_fog_lights	But too much light and it bounces back off the fog.
+18089	L	x2_wx_fog_lights	Like a mirror?
+18090	C	x2_wx_fog_lights	Like a white wall.
+18091	L	x2_wx_fog_lights	That sounds terrifying.
+18092	C	x2_wx_fog_lights	It's very terrifying.
+18093	L	x2_wx_fog_slow	How do you drive fast in fog?
+18094	C	x2_wx_fog_slow	You trust the notes. You can't trust your eyes.
+18095	L	x2_wx_fog_slow	I can't trust my eyes in clear weather.
+18096	C	x2_wx_fog_slow	That's because you won't wear your glasses.
+18097	L	x2_wx_fog_slow	I don't need glasses!
+18098	C	x2_wx_fog_slow	You read the menu with your arm fully stretched.
+18099	C	x2_tod_night_dinner	It's getting late. Have you eaten?
+18100	L	x2_tod_night_dinner	I've had snacks.
+18101	C	x2_tod_night_dinner	Snacks aren't dinner.
+18102	L	x2_tod_night_dinner	Twelve snacks are dinner.
+18103	C	x2_tod_night_dinner	Twelve snacks are a problem.
+18104	L	x2_tod_night_dinner	A delicious problem.
+18105	L	x2_tod_night_lights_trees	The headlights on the trees at night. Beautiful.
+18106	C	x2_tod_night_lights_trees	Like a lightshow.
+18107	L	x2_tod_night_lights_trees	The trees light up, then they're gone.
+18108	C	x2_tod_night_lights_trees	Like fireflies.
+18109	L	x2_tod_night_lights_trees	Huge fireflies.
+18110	C	x2_tod_night_lights_trees	Fireflies with engines, David?
+18111	L	x2_tod_night_lights_trees	You said it this time!
+18112	C	x2_tod_night_sleepy	Are you sleepy?
+18113	L	x2_tod_night_sleepy	Not at all.
+18114	C	x2_tod_night_sleepy	You've yawned four times.
+18115	L	x2_tod_night_sleepy	Night yawns. They don't count.
+18116	C	x2_tod_night_sleepy	Every yawn counts.
+18117	L	x2_tod_night_sleepy	Only daytime yawns count.
+18118	C	x2_tod_night_sleepy	That's not a rule.
+18119	L	x2_tod_night_sleepy	It's a night rule.
+18120	L	x2_tod_night_moon	Is there a moon out tonight?
+18121	C	x2_tod_night_moon	A big one. You can see it over the stage.
+18122	C	x2_tod_night_moon	It's very romantic, actually.
+18123	C	x2_tod_night_moon	For the drivers. A moonlit stage.
+18124	L	x2_tod_night_moon	For the drivers. Of course.
+18125	C	x2_tod_night_stars_wish	If you saw a shooting star, what would you wish for?
+18126	L	x2_tod_night_stars_wish	A perfect run for every driver tonight.
+18127	C	x2_tod_night_stars_wish	That's very kind.
+18128	L	x2_tod_night_stars_wish	And a pizza.
+18129	L	x2_tod_night_stars_wish	A very large pizza.
+18130	C	x2_tod_night_stars_wish	You wasted half your wish on pizza.
+18131	L	x2_tod_morning_early	Good morning, everyone! Early start today.
+18132	C	x2_tod_morning_early	Some of us have been up for hours.
+18133	L	x2_tod_morning_early	Some of us have been up for minutes.
+18134	C	x2_tod_morning_early	You've still got pillow lines on your face.
+18135	L	x2_tod_morning_early	They're laughter lines!
+18136	C	x2_tod_morning_early	They're very straight laughter lines.
+18137	C	x2_tod_morning_coffee_count	How many coffees so far this morning?
+18138	L	x2_tod_morning_coffee_count	Just the one.
+18139	L	x2_tod_morning_coffee_count	One big one. The size of a bucket.
+18140	C	x2_tod_morning_coffee_count	That's three coffees.
+18141	L	x2_tod_morning_coffee_count	In one cup! It counts as one!
+18142	L	x2_tod_morning_cold_tyres	Cold morning, cold tyres.
+18143	C	x2_tod_morning_cold_tyres	The first few corners are always tricky.
+18144	L	x2_tod_morning_cold_tyres	Like me. I need a few corners to warm up.
+18145	C	x2_tod_morning_cold_tyres	You need a few hours.
+18146	L	x2_tod_morning_cold_tyres	Corners, hours. Same thing.
+18147	C	x2_tod_morning_cold_tyres	Very different things, David.
+18148	C	x2_tod_morning_birds	Listen. You can hear the birds between the cars.
+18149	L	x2_tod_morning_birds	The morning chorus.
+18150	C	x2_tod_morning_birds	Until the engines start.
+18151	L	x2_tod_morning_birds	Then it's the rally chorus.
+18152	C	x2_tod_morning_birds	The birds don't seem to mind.
+18153	L	x2_tod_morning_birds	They're rally birds.
+18154	L	x2_tod_evening_golden	The light's going golden now.
+18155	C	x2_tod_evening_golden	Late afternoon. My favorite.
+18156	L	x2_tod_evening_golden	Everything looks like a painting.
+18157	C	x2_tod_evening_golden	Even you.
+18158	C	x2_tod_evening_golden	You look like a very loud painting.
+18159	L	x2_tod_evening_golden	A masterpiece.
+18160	C	x2_tod_evening_plans	What are you doing tonight?
+18161	L	x2_tod_evening_plans	Dinner. Maybe a walk.
+18162	C	x2_tod_evening_plans	A walk where?
+18163	L	x2_tod_evening_plans	By the river. If someone joins me.
+18164	L	x2_tod_evening_plans	Someone who likes rivers.
+18165	C	x2_tod_evening_plans	I do like rivers.
+18166	L	x2_tod_evening_plans	What a coincidence.
+18167	L	x2_tod_evening_tired	You can feel the day coming to an end.
+18168	C	x2_tod_evening_tired	The light, the cold coming in.
+18169	L	x2_tod_evening_tired	The last cars of the day.
+18170	C	x2_tod_evening_tired	The last coffee of the day.
+18171	L	x2_tod_evening_tired	The last snack of the day.
+18172	C	x2_tod_evening_tired	You'll have three more snacks.
+18173	L	x2_tod_evening_tired	The last snacks of the day.
+18174	C	x2_tod_evening_shadows	The shadows get so long this time of day.
+18175	L	x2_tod_evening_shadows	Across the road.
+18176	C	x2_tod_evening_shadows	Hard for the drivers. Light, dark, light, dark.
+18177	L	x2_tod_evening_shadows	Like a zebra.
+18178	C	x2_tod_evening_shadows	A zebra road.
+18179	L	x2_tod_evening_shadows	Kenya flashbacks.
+18180	L	x2_car_groupb_monster	These old monsters. Unbelievable power.
+18181	C	x2_car_groupb_monster	And almost no grip to put it down.
+18182	L	x2_car_groupb_monster	Like a horse that's had too much sugar.
+18183	C	x2_car_groupb_monster	Like you after your third coffee.
+18184	L	x2_car_groupb_monster	Exactly like me! A legend!
+18185	C	x2_car_groupb_monster	A legend that needs a lie down.
+18186	C	x2_car_groupb_era	Imagine watching these back in the day.
+18187	L	x2_car_groupb_era	Crowds in the road, parting at the last second.
+18188	C	x2_car_groupb_era	That would never be allowed now.
+18189	C	x2_car_groupb_era	Thank goodness. But the photos are incredible.
+18190	L	x2_car_groupb_era	Terrifying and incredible.
+18191	L	x2_car_classic_style	The classics. Look at the shape of that car.
+18192	C	x2_car_classic_style	So simple. So pretty.
+18193	L	x2_car_classic_style	Simple and pretty! I mean elegant! Classic!
+18194	C	x2_car_classic_style	Nice save, David.
+18195	L	x2_car_classic_style	Thank you. Like a driver catching a slide.
+18196	C	x2_car_classic_skill	No electronics, no help. Just hands and feet.
+18197	L	x2_car_classic_skill	Pure driving.
+18198	C	x2_car_classic_skill	That's why the old drivers were so good.
+18199	L	x2_car_classic_skill	They had to be.
+18200	C	x2_car_classic_skill	Or they'd be in the trees.
+18201	L	x2_car_classic_skill	The trees were busier back then.
+18202	L	x2_car_wrc_tech	These top cars are so clever.
+18203	C	x2_car_wrc_tech	Cleverer than both of us put together.
+18204	L	x2_car_wrc_tech	Speak for yourself.
+18205	C	x2_car_wrc_tech	Can you program a differential?
+18206	L	x2_car_wrc_tech	Can you program a microwave?
+18207	C	x2_car_wrc_tech	You've got me there.
+18208	C	x2_car_rally2_ladder	This class is where you see the future stars.
+18209	L	x2_car_rally2_ladder	The ones who'll be famous in a few years.
+18210	C	x2_car_rally2_ladder	You can see it in how they drive.
+18211	L	x2_car_rally2_ladder	Raw speed.
+18212	C	x2_car_rally2_ladder	And raw nerves.
+18213	L	x2_car_rally2_ladder	The best kind of raw.
+18214	L	x2_car_rally4_light	The little cars. So nimble.
+18215	C	x2_car_rally4_light	Front-wheel drive. You have to drive them differently.
+18216	L	x2_car_rally4_light	Pull them through the corners.
+18217	C	x2_car_rally4_light	Exactly. Carry the speed.
+18218	L	x2_car_rally4_light	Like a terrier.
+18219	C	x2_car_rally4_light	You've been around too many animals today.
+18220	C	x2_car_groupa_legend	These cars are legends.
+18221	L	x2_car_groupa_legend	Posters on every bedroom wall.
+18222	C	x2_car_groupa_legend	I had one.
+18223	C	x2_car_groupa_legend	Not telling.
+18224	C	x2_car_groupa_legend	Because you'd tease me about it all day.
+18225	L	x2_car_groupa_legend	I absolutely would.
+18226	L	x2_day_monday_slow	Monday. How are we feeling?
+18227	C	x2_day_monday_slow	Like a cold tyre.
+18228	L	x2_day_monday_slow	Needs warming up.
+18229	C	x2_day_monday_slow	Needs a lot of warming up.
+18230	C	x2_day_monday_slow	Tea.
+18231	L	x2_day_monday_slow	Tea it is. I'll make it.
+18232	C	x2_day_monday_slow	You'll make it wrong.
+18233	C	x2_day_monday_weekend_recap	How was your weekend?
+18234	L	x2_day_monday_weekend_recap	I built a wardrobe.
+18235	C	x2_day_monday_weekend_recap	The airy wardrobe?
+18236	L	x2_day_monday_weekend_recap	It's still airy.
+18237	C	x2_day_monday_weekend_recap	So you did nothing.
+18238	L	x2_day_monday_weekend_recap	I did a lot of nothing very well.
+18239	L	x2_day_friday_plans	It's Friday! Any plans?
+18240	C	x2_day_friday_plans	A bath. A book. Bed early.
+18241	L	x2_day_friday_plans	That's very calm.
+18242	L	x2_day_friday_plans	Pizza, a film, falling asleep on the sofa.
+18243	C	x2_day_friday_plans	So, the same as every night.
+18244	L	x2_day_friday_plans	But on a Friday it feels special.
+18245	C	x2_day_friday_dress_down	You're wearing a Hawaiian shirt.
+18246	L	x2_day_friday_dress_down	It's Friday!
+18247	C	x2_day_friday_dress_down	It's December, David.
+18248	L	x2_day_friday_dress_down	It's Hawaiian December.
+18249	L	x2_day_friday_dress_down	I'm making it a thing.
+18250	L	x2_day_weekend_crowds	Weekend crowds! Loads of people out there today.
+18251	C	x2_day_weekend_crowds	Families, kids, dogs.
+18252	L	x2_day_weekend_crowds	The best atmosphere.
+18253	C	x2_day_weekend_crowds	And the longest burger queues.
+18254	L	x2_day_weekend_crowds	Jimmie's in heaven.
+18255	C	x2_day_weekend_crowds	Jimmie's always in heaven.
+18256	C	x2_day_weekend_lie_in	Did you have a lie-in this morning?
+18257	L	x2_day_weekend_lie_in	Until six fifteen.
+18258	C	x2_day_weekend_lie_in	That's not a lie-in.
+18259	L	x2_day_weekend_lie_in	For a rally day, that's a holiday.
+18260	C	x2_day_weekend_lie_in	I was up at five.
+18261	L	x2_day_weekend_sunday	Sundays at a rally. Nothing better.
+18262	C	x2_day_weekend_sunday	Better than Sunday lunch?
+18263	L	x2_day_weekend_sunday	Rally is my Sunday lunch.
+18264	C	x2_day_weekend_sunday	You'd still eat Sunday lunch.
+18265	L	x2_day_weekend_sunday	I'd eat Sunday lunch at the rally.
+18266	C	x2_day_weekend_sunday	The perfect Sunday.
+18267	C	x2_rk_ranked_queue	In the ranked sessions, everyone runs the same stages, one after another.
+18268	L	x2_rk_ranked_queue	Like a queue for the best ride at the fair.
+18269	C	x2_rk_ranked_queue	A very fast queue.
+18270	L	x2_rk_ranked_queue	And at the end, someone wins the big teddy bear.
+18271	C	x2_rk_ranked_queue	There's no teddy bear, David.
+18272	L	x2_rk_ranked_queue	There should be.
+18273	L	x2_rk_ranked_points	Every ranked race moves the rating up or down.
+18274	C	x2_rk_ranked_points	Up for a good run.
+18275	L	x2_rk_ranked_points	Down for a bad one.
+18276	C	x2_rk_ranked_points	Like the stock market.
+18277	L	x2_rk_ranked_points	I don't understand the stock market.
+18278	C	x2_rk_ranked_points	Neither does the stock market.
+18279	C	x2_rk_ranked_nerves	The nerves in ranked must be big.
+18280	L	x2_rk_ranked_nerves	Your rating on the line.
+18281	C	x2_rk_ranked_nerves	Everyone can see it.
+18282	L	x2_rk_ranked_nerves	I'd be so nervous.
+18283	C	x2_rk_ranked_nerves	You'd be in the queue, shaking.
+18284	L	x2_rk_ranked_nerves	Shaking with joy, Ava.
+18285	L	x2_rk_ranked_pride	What's a good rating, do you think?
+18286	C	x2_rk_ranked_pride	Any rating that's higher than yesterday.
+18287	L	x2_rk_ranked_pride	That's a lovely way to look at it.
+18288	C	x2_rk_ranked_pride	Little by little.
+18289	L	x2_rk_ranked_pride	Like your guitar.
+18290	C	x2_rk_ranked_pride	My guitar has one song. My rating would have one point.
+18291	C	x2_sp_special_buzz	There's a special buzz about today.
+18292	L	x2_sp_special_buzz	A special event! Everyone's here.
+18293	C	x2_sp_special_buzz	Different stages, different cars.
+18294	L	x2_sp_special_buzz	It feels like a festival.
+18295	C	x2_sp_special_buzz	A rally festival.
+18296	L	x2_sp_special_buzz	With burger vans.
+18297	L	x2_sp_special_trophy	Somebody's going to remember today forever.
+18298	C	x2_sp_special_trophy	The winner?
+18299	L	x2_sp_special_trophy	And everyone who drove. Special events are special for all of them.
+18300	C	x2_sp_special_trophy	That's very sweet, David.
+18301	L	x2_sp_special_trophy	I'm a sweet man.
+18302	C	x2_hot_ice_lolly	It's so hot today.
+18303	L	x2_hot_ice_lolly	I'd love an ice lolly.
+18304	C	x2_hot_ice_lolly	Orange or strawberry?
+18305	L	x2_hot_ice_lolly	Both. One in each hand.
+18306	C	x2_hot_ice_lolly	How would you commentate?
+18307	L	x2_hot_ice_lolly	With my elbows.
+18308	L	x2_hot_tyres_melt	Hot day, hot road, hot tyres.
+18309	C	x2_hot_tyres_melt	The tyres get greasy in this heat.
+18310	L	x2_hot_tyres_melt	Like butter in a pan.
+18311	C	x2_hot_tyres_melt	Like you in that booth at twenty-six degrees.
+18312	L	x2_hot_tyres_melt	I was fine!
+18313	C	x2_hot_tyres_melt	You were glistening, David.
+18314	C	x2_cold_breath	You can see your breath out there.
+18315	L	x2_cold_breath	And in here, if you turn the heating down.
+18316	C	x2_cold_breath	I turned it down to twenty-two.
+18317	L	x2_cold_breath	I can see my breath at twenty-two!
+18318	C	x2_cold_breath	You cannot!
+18319	L	x2_cold_breath	I'm a sensitive man.
+18320	L	x2_cold_gloves	On a day like this, I'd wear two pairs of gloves.
+18321	C	x2_cold_gloves	You'd lose one.
+18322	L	x2_cold_gloves	I'd lose both.
+18323	C	x2_cold_gloves	Then you'd borrow mine.
+18324	L	x2_cold_gloves	And you'd give them to me.
+18325	C	x2_cold_gloves	I'd give you one. One each.
+18326	L	x2_cold_gloves	That's love, Ava. One glove.
+18327	C	x2_ny_resolution_jokes	New year's resolutions. Have you got any?
+18328	L	x2_ny_resolution_jokes	Eat fewer snacks.
+18329	C	x2_ny_resolution_jokes	That won't last.
+18330	L	x2_ny_resolution_jokes	It's lasted since this morning.
+18331	C	x2_ny_resolution_jokes	It's ten a.m.
+18332	L	x2_ny_resolution_jokes	A great start!
+18333	L	x2_ny_countdown	Did you stay up for midnight?
+18334	C	x2_ny_countdown	I did. With a cup of tea.
+18335	L	x2_ny_countdown	How wild.
+18336	C	x2_ny_countdown	It was very wild. I had a biscuit.
+18337	L	x2_ny_countdown	A party animal.
+18338	L	x2_ny_countdown	I fell asleep at eleven forty-five. Woke up at twelve-oh-two.
+18339	C	x2_ny_countdown	You missed it by two minutes!
+18340	C	x2_ny_calendar	A new year, a new calendar of rallies.
+18341	L	x2_ny_calendar	Every stage, a new chance.
+18342	C	x2_ny_calendar	That's very optimistic.
+18343	L	x2_ny_calendar	It's the new year! Everyone's optimistic!
+18344	C	x2_ny_calendar	Until the first ditch.
+18345	L	x2_ny_calendar	Even the ditch gets a fresh start.
+18346	L	x2_xm_tree_size	I got my Christmas tree last weekend.
+18347	L	x2_xm_tree_size	It didn't fit through the door.
+18348	C	x2_xm_tree_size	How big, David?
+18349	L	x2_xm_tree_size	I had to trim the top. Now there's nowhere for the star.
+18350	C	x2_xm_tree_size	So the tree has no star.
+18351	L	x2_xm_tree_size	The star is on the fridge. Next to my hot dog photo.
+18352	C	x2_xm_tree_size	Very festive.
+18353	C	x2_xm_wrapping	Are you good at wrapping presents?
+18354	L	x2_xm_wrapping	I'm a genius at wrapping.
+18355	L	x2_xm_wrapping	I use a whole roll of tape per present.
+18356	C	x2_xm_wrapping	That's not genius. That's security.
+18357	L	x2_xm_wrapping	Nobody's getting into my presents early.
+18358	C	x2_xm_wrapping	Nobody's getting into them at all.
+18359	L	x2_xm_wrapping	My nephew needed scissors last year. And a grown-up.
+18360	L	x2_xm_secret_present	What do you want for Christmas, Ava?
+18361	L	x2_xm_secret_present	No reason.
+18362	C	x2_xm_secret_present	You're getting me something.
+18363	L	x2_xm_secret_present	I'm asking for research.
+18364	C	x2_xm_secret_present	For a pen, again?
+18365	L	x2_xm_secret_present	Not a pen. Something better.
+18366	C	x2_xm_secret_present	A better pen?
+18367	L	x2_xm_secret_present	You'll have to wait and see.
+18368	C	x2_xm_jumper_contest	There's a Christmas jumper contest in the office.
+18369	L	x2_xm_jumper_contest	I'm going to win.
+18370	C	x2_xm_jumper_contest	What's yours like?
+18371	L	x2_xm_jumper_contest	It lights up. It plays a song. It has a rally car on it.
+18372	C	x2_xm_jumper_contest	That's a lot of jumper.
+18373	L	x2_xm_jumper_contest	The car has little lights for headlights.
+18374	C	x2_xm_jumper_contest	Does the song stop?
+18375	L	x2_xm_jumper_contest	It does not. It does not stop.
+18376	L	x2_xm_ava_jumper	Are you entering the jumper contest?
+18377	C	x2_xm_ava_jumper	I've got a very elegant one. Grey with a little snowflake.
+18378	L	x2_xm_ava_jumper	That's not a Christmas jumper. That's a jumper.
+18379	C	x2_xm_ava_jumper	It's tasteful.
+18380	L	x2_xm_ava_jumper	Christmas jumpers aren't meant to be tasteful!
+18381	C	x2_xm_ava_jumper	Mine is!
+18382	L	x2_xm_ava_jumper	That's the problem!
+18383	C	x2_xm_ava_jumper	Fine. I'll add some tinsel.
+18384	C	x2_xm_lights_neighbor	My neighbor's put so many lights up you can see his house from space.
+18385	L	x2_xm_lights_neighbor	Brilliant.
+18386	C	x2_xm_lights_neighbor	My bedroom is bright red all night.
+18387	C	x2_xm_lights_neighbor	Like a disco I didn't ask for.
+18388	L	x2_xm_lights_neighbor	Ask him to turn them off?
+18389	C	x2_xm_lights_neighbor	I asked him to make them blink slower. He made them blink faster.
+18390	L	x2_xm_advent_cheat	I have a confession about my advent calendar.
+18391	C	x2_xm_advent_cheat	You've eaten them all.
+18392	L	x2_xm_advent_cheat	Not all!
+18393	C	x2_xm_advent_cheat	How many days in are we?
+18394	L	x2_xm_advent_cheat	Two.
+18395	C	x2_xm_advent_cheat	And how many have you eaten?
+18396	L	x2_xm_advent_cheat	Nine. But I saved the big one for Christmas Eve.
+18397	C	x2_xm_advent_cheat	That's very restrained, David.
+18398	C	x2_xm_santa_route	Do you think Santa would be a good rally driver?
+18399	L	x2_xm_santa_route	Best in the world. He does every road on Earth in one night.
+18400	C	x2_xm_santa_route	With no pace notes.
+18401	L	x2_xm_santa_route	The reindeer know the way.
+18402	C	x2_xm_santa_route	What's his car?
+18403	L	x2_xm_santa_route	The sleigh. Nine reindeer power.
+18404	C	x2_xm_santa_route	Rudolph's the headlight.
+18405	L	x2_xm_santa_route	A natural fog light!
+18406	L	x2_xm_christmas_film	Best Christmas film. Go.
+18407	C	x2_xm_christmas_film	The old black and white one, with the bell.
+18408	L	x2_xm_christmas_film	That's a lovely one.
+18409	L	x2_xm_christmas_film	The one where the kid's left home alone and booby traps the house.
+18410	C	x2_xm_christmas_film	It's a violent classic!
+18411	L	x2_xm_christmas_film	Festive violence. Paint cans on strings.
+18412	C	x2_xm_turkey_debate	Turkey or something else for Christmas dinner?
+18413	L	x2_xm_turkey_debate	Turkey. It's tradition.
+18414	C	x2_xm_turkey_debate	Turkey's always dry.
+18415	L	x2_xm_turkey_debate	Not if you cook it right!
+18416	C	x2_xm_turkey_debate	You don't cook.
+18417	L	x2_xm_turkey_debate	My mum cooks. Her turkey is perfect.
+18418	C	x2_xm_turkey_debate	Better than her lasagna?
+18419	L	x2_xm_turkey_debate	She does both. Turkey at lunch, lasagna for tea.
+18420	C	x2_xm_turkey_debate	Christmas lasagna. I'd forgotten.
+18421	L	x2_xm_cracker_hat	Do you wear the paper hat from the cracker?
+18422	C	x2_xm_cracker_hat	All day. It's the rule.
+18423	L	x2_xm_cracker_hat	Even if it's the wrong size?
+18424	C	x2_xm_cracker_hat	Especially if it's the wrong size.
+18425	L	x2_xm_cracker_hat	Mine always rips.
+18426	C	x2_xm_cracker_hat	Your head's too big, David.
+18427	L	x2_xm_cracker_hat	My head is full of knowledge.
+18428	C	x2_xm_family_games	Do you play board games at Christmas?
+18429	L	x2_xm_family_games	My family plays one game. Every year. It always ends in an argument.
+18430	C	x2_xm_family_games	Which game?
+18431	L	x2_xm_family_games	The one with the little houses and hotels.
+18432	C	x2_xm_family_games	That game ends every family's Christmas.
+18433	L	x2_xm_family_games	My dad once hid hotels in his sock.
+18434	C	x2_xm_family_games	Your dad cheats?
+18435	L	x2_xm_family_games	My dad strategizes. Aggressively.
+18436	L	x2_xm_snow_hope	Do you think it'll snow on Christmas Day?
+18437	L	x2_xm_snow_hope	Me too. Real snow. Not slush.
+18438	C	x2_xm_snow_hope	Big fluffy flakes.
+18439	L	x2_xm_snow_hope	And a walk in the snow.
+18440	C	x2_xm_snow_hope	With hot chocolate.
+18441	C	x2_xm_snow_hope	I know you very well, David.
+18442	C	x2_xm_gift_disaster	What's the worst present you've ever had?
+18443	L	x2_xm_gift_disaster	A tie with my own face on it.
+18444	C	x2_xm_gift_disaster	From who?
+18445	L	x2_xm_gift_disaster	My sister. She thought it was funny.
+18446	C	x2_xm_gift_disaster	It is funny.
+18447	L	x2_xm_gift_disaster	I wore it to a rally once. People asked for autographs on the tie.
+18448	C	x2_xm_gift_disaster	Did you sign it?
+18449	L	x2_xm_gift_disaster	I signed my own face. It was very weird.
+18450	L	x2_xm_present_for_jimmie	What do we get Jimmie for Christmas?
+18451	C	x2_xm_present_for_jimmie	A hat with a chin strap.
+18452	L	x2_xm_present_for_jimmie	So the wind can't take it.
+18453	L	x2_xm_present_for_jimmie	And a pink wellie. The other one.
+18454	C	x2_xm_present_for_jimmie	So he has a pair!
+18455	L	x2_xm_present_for_jimmie	Then he's the most stylish reporter in the world.
+18456	C	x2_xm_carols_sing	Would you sing a carol on air?
+18457	L	x2_xm_carols_sing	Absolutely.
+18458	L	x2_xm_carols_sing	Now?
+18459	L	x2_xm_carols_sing	Silent night...
+18460	C	x2_xm_carols_sing	Okay, that's enough.
+18461	L	x2_xm_carols_sing	I hadn't even got to "holy night"!
+18462	C	x2_xm_carols_sing	Save it for the shower.
+18463	L	x2_xm_christmas_eve	What do you do on Christmas Eve?
+18464	C	x2_xm_christmas_eve	Mince pies, a film, my pajamas.
+18465	L	x2_xm_christmas_eve	The good pajamas?
+18466	C	x2_xm_christmas_eve	The ones with the reindeer.
+18467	L	x2_xm_christmas_eve	I've got ones with little cars.
+18468	C	x2_xm_christmas_eve	I know. You came to rescue me in them.
+18469	L	x2_xm_christmas_eve	They're my rescue pajamas.
+18470	C	x2_xm_stocking	Do you still get a stocking?
+18471	L	x2_xm_stocking	My mum still does one. I'm forty-three.
+18472	L	x2_xm_stocking	There's always a satsuma at the bottom.
+18473	C	x2_xm_stocking	Always a satsuma.
+18474	L	x2_xm_stocking	Why is it always a satsuma?
+18475	L	x2_xm_stocking	Nobody knows. It's the great Christmas mystery.
+18476	L	x2_xm_office_party	Are you going to the office Christmas party?
+18477	C	x2_xm_office_party	Only if you promise not to do karaoke.
+18478	L	x2_xm_office_party	I can't promise that.
+18479	C	x2_xm_office_party	Then I'm not going.
+18480	L	x2_xm_office_party	What if I do a duet?
+18481	C	x2_xm_office_party	With who?
+18482	L	x2_xm_office_party	With you.
+18483	L	x2_xm_office_party	That's a maybe.
+18484	C	x2_xm_snowman_build	When it snows, let's build a snowman.
+18485	L	x2_xm_snowman_build	A rally snowman.
+18486	C	x2_xm_snowman_build	With a helmet.
+18487	L	x2_xm_snowman_build	And a steering wheel.
+18488	C	x2_xm_snowman_build	And a little scarf.
+18489	L	x2_xm_snowman_build	Your scarf or mine?
+18490	C	x2_xm_snowman_build	Ours. The matching one.
+18491	L	x2_xm_christmas_music	Is it too early for Christmas music?
+18492	L	x2_xm_christmas_music	So it's allowed!
+18493	C	x2_xm_christmas_music	In moderation.
+18494	L	x2_xm_christmas_music	I've listened to the same song forty times today.
+18495	C	x2_xm_christmas_music	That's not moderation.
+18496	L	x2_xm_christmas_music	It's a festive commitment.
+18497	C	x2_xm_gingerbread	I made a gingerbread house.
+18498	C	x2_xm_gingerbread	It collapsed. Like the igloo.
+18499	L	x2_xm_gingerbread	You have bad luck with houses.
+18500	C	x2_xm_gingerbread	I ate the walls.
+18501	L	x2_xm_gingerbread	That's the best part!
+18502	C	x2_xm_gingerbread	The roof was the best bit. Lots of icing.
+18503	L	x2_xm_present_hiding	Where do you hide presents?
+18504	C	x2_xm_present_hiding	In the oven.
+18505	L	x2_xm_present_hiding	In the oven?
+18506	C	x2_xm_present_hiding	I never cook.
+18507	L	x2_xm_present_hiding	What if someone else turns it on?
+18508	C	x2_xm_present_hiding	Nobody in my house cooks. The oven is a cupboard.
+18509	L	x2_xm_present_hiding	That's the safest place in the world, then.
+18510	C	x2_xm_rally_christmas	Do you think the drivers get time off for Christmas?
+18511	L	x2_xm_rally_christmas	I hope so. Everyone deserves a break.
+18512	C	x2_xm_rally_christmas	Even the cars.
+18513	L	x2_xm_rally_christmas	The cars get a wash and a new set of tyres.
+18514	C	x2_xm_rally_christmas	That's a car's Christmas present.
+18515	L	x2_xm_rally_christmas	New tyres. Lovely.
+18516	C	x2_xm_rally_christmas	The car version of socks.
+18517	L	x2_xm_kiss_mistletoe	There's mistletoe above the booth door.
+18518	C	x2_xm_kiss_mistletoe	Who put it there?
+18519	L	x2_xm_kiss_mistletoe	No idea.
+18520	L	x2_xm_kiss_mistletoe	It was Jimmie.
+18521	C	x2_xm_kiss_mistletoe	Jimmie's been outside all day.
+18522	L	x2_xm_kiss_mistletoe	It's festive!
+18523	C	x2_xm_kiss_mistletoe	It's very festive. Let's watch the rally.
+18524	C	x2_xm_new_tradition	We should start a booth Christmas tradition.
+18525	C	x2_xm_new_tradition	Secret notes. We each leave one nice note for the other on Christmas Eve.
+18526	L	x2_xm_new_tradition	In our handwriting?
+18527	C	x2_xm_new_tradition	In our terrible handwriting.
+18528	L	x2_xm_new_tradition	You'll write "soup" by accident.
+18529	C	x2_xm_new_tradition	And you'll write it on a napkin.
+18530	L	x2_xm_new_tradition	With ketchup on the hairpin.
+18531	L	x2_cb_soup_again	Ava, I've been thinking about your soup note.
+18532	L	x2_cb_soup_again	What if it's a real note? What if there's soup on a stage somewhere?
+18533	C	x2_cb_soup_again	There's no soup on any stage.
+18534	L	x2_cb_soup_again	A soup van, maybe. Next to the burger van.
+18535	C	x2_cb_soup_again	Jimmie would find it.
+18536	L	x2_cb_soup_again	Jimmie would review it.
+18537	C	x2_cb_pen_used	I've been using the pen you gave me.
+18538	C	x2_cb_pen_used	My handwriting is exactly the same.
+18539	C	x2_cb_pen_used	But it's a very smooth pen. It's a joy to write badly with.
+18540	L	x2_cb_pen_used	That's the best review a pen has ever had.
+18541	C	x2_cb_geese_sighting	David, I saw a goose on the way in this morning.
+18542	C	x2_cb_geese_sighting	By the car park. Big one.
+18543	L	x2_cb_geese_sighting	Did it see you?
+18544	C	x2_cb_geese_sighting	It hissed at me.
+18545	L	x2_cb_geese_sighting	I told you! Teeth on their tongues!
+18546	C	x2_cb_geese_sighting	I think it was looking for you.
+18547	L	x2_cb_geese_sighting	It's found my scent. I'm not leaving the booth tonight.
+18548	L	x2_cb_sprint_news	News from home. Sprint escaped.
+18549	C	x2_cb_sprint_news	The tortoise?
+18550	L	x2_cb_sprint_news	Under the fence. Into next door's garden.
+18551	L	x2_cb_sprint_news	About four days.
+18552	C	x2_cb_sprint_news	A very slow escape.
+18553	L	x2_cb_sprint_news	My dad says he's never been prouder.
+18554	C	x2_cb_wardrobe_update	How's the wardrobe?
+18555	L	x2_cb_wardrobe_update	The airy wardrobe? I found where the spare door goes.
+18556	L	x2_cb_wardrobe_update	It's the back. The wardrobe had no back.
+18557	C	x2_cb_wardrobe_update	You built a wardrobe without a back?
+18558	L	x2_cb_wardrobe_update	For three weeks. My clothes kept falling behind it.
+18559	C	x2_cb_wardrobe_update	That explains your shirt.
+18560	L	x2_cb_kevin_update	I saw Kevin at the pool last week.
+18561	C	x2_cb_kevin_update	Your swimming teacher?
+18562	L	x2_cb_kevin_update	He made me swim two lengths.
+18563	L	x2_cb_kevin_update	I did it! With one stop in the middle.
+18564	C	x2_cb_kevin_update	Where do you stop in the middle of a pool?
+18565	L	x2_cb_kevin_update	I held onto a lady's float. She was very kind.
+18566	C	x2_cb_banana_rematch	I've signed up for another half marathon.
+18567	L	x2_cb_banana_rematch	As a banana?
+18568	C	x2_cb_banana_rematch	As a banana. I'm going to beat the gorilla.
+18569	L	x2_cb_banana_rematch	The dentist?
+18570	C	x2_cb_banana_rematch	The dentist. I've been training.
+18571	L	x2_cb_banana_rematch	I'll come and cheer. I'll dress as a monkey.
+18572	L	x2_cb_banana_rematch	A supportive monkey.
+18573	L	x2_cb_seagull_revenge	I had my revenge on a seagull.
+18574	L	x2_cb_seagull_revenge	Beach, last summer. I had chips. One came close.
+18575	L	x2_cb_seagull_revenge	I stared it down. It left.
+18576	C	x2_cb_seagull_revenge	You stared down a seagull.
+18577	L	x2_cb_seagull_revenge	For a whole minute. Then it came back with three friends and took the chips.
+18578	C	x2_cb_wellie_famous	Jimmie's pink wellie has more followers now.
+18579	C	x2_cb_wellie_famous	Two thousand.
+18580	L	x2_cb_wellie_famous	The boot is more famous than us!
+18581	C	x2_cb_wellie_famous	It's posting photos from every stage.
+18582	L	x2_cb_wellie_famous	Who's running the account?
+18583	C	x2_cb_wellie_famous	Nobody knows. That's the mystery.
+18584	L	x2_cb_van_two	Jimmie's sent us a message.
+18585	C	x2_cb_van_two	What does it say?
+18586	L	x2_cb_van_two	"Van two has added a new burger. Called it the Jimmie."
+18587	C	x2_cb_van_two	They named a burger after him?
+18588	L	x2_cb_van_two	Onions and a doughnut on top.
+18589	C	x2_cb_van_two	That sounds dreadful.
+18590	L	x2_cb_van_two	He says it's a ten out of ten.
+18591	C	x2_cb_tray_mother	Did you ever see the mother of the bride again? The wedding cake one?
+18592	L	x2_cb_tray_mother	Last month. At a supermarket.
+18593	L	x2_cb_tray_mother	In the cake aisle.
+18594	L	x2_cb_tray_mother	She looked at me. I looked at her. I put the cake down very carefully and walked away.
+18595	L	x2_cb_lucky_coin_check	Ava, have you seen my lucky coin?
+18596	C	x2_cb_lucky_coin_check	You've lost it?
+18597	L	x2_cb_lucky_coin_check	It was in my pocket this morning.
+18598	C	x2_cb_lucky_coin_check	Check the other pocket.
+18599	L	x2_cb_lucky_coin_check	...Found it.
+18600	C	x2_cb_lucky_coin_check	Grandad's coin is safe.
+18601	L	x2_cb_lucky_coin_check	Grandad would have haunted me.
+18602	C	x2_cb_drummer_band	My upstairs neighbor's started a band.
+18603	L	x2_cb_drummer_band	The drummer?
+18604	C	x2_cb_drummer_band	There's a guitarist now. And a man who plays the trumpet.
+18605	L	x2_cb_drummer_band	At eight a.m.?
+18606	C	x2_cb_drummer_band	Nine a.m. They compromised.
+18607	L	x2_cb_drummer_band	Are they any good?
+18608	C	x2_cb_drummer_band	They're getting better. I left a note about the trumpet.
+18609	L	x2_cb_tomato_plan	I've got a plan for next year's tomatoes.
+18610	C	x2_cb_tomato_plan	More plants?
+18611	L	x2_cb_tomato_plan	Fewer plants. More love.
+18612	C	x2_cb_tomato_plan	How do you give tomatoes love?
+18613	L	x2_cb_tomato_plan	I'm going to talk to them.
+18614	C	x2_cb_tomato_plan	You'll shout at them.
+18615	L	x2_cb_tomato_plan	Encouraging shouting! Like at a rally!
+18616	L	x2_cb_tattoo_again	I've thought about your tattoo.
+18617	C	x2_cb_tattoo_again	I didn't get it.
+18618	L	x2_cb_tattoo_again	I know. But if you did, I think the tiny steering wheel is a great idea.
+18619	L	x2_cb_tattoo_again	I'd get a matching one. A tiny microphone.
+18620	C	x2_cb_tattoo_again	Matching tattoos, David?
+18621	L	x2_cb_tattoo_again	Professional ones. Very small.
+18622	C	x2_cb_hat_chin_strap	You wore your rain hat this morning.
+18623	L	x2_cb_hat_chin_strap	It was raining!
+18624	C	x2_cb_hat_chin_strap	With the chin strap done up.
+18625	L	x2_cb_hat_chin_strap	The wind was strong!
+18626	C	x2_cb_hat_chin_strap	A child pointed at you.
+18627	L	x2_cb_hat_chin_strap	Pointed admiringly.
+18628	C	x2_cb_hat_chin_strap	He asked his mum if you were a fisherman.
+18629	L	x2_cb_thermostat_war	Somebody put a lock on the thermostat.
+18630	C	x2_cb_thermostat_war	Did they?
+18631	L	x2_cb_thermostat_war	A little plastic box. With a key.
+18632	C	x2_cb_thermostat_war	Interesting.
+18633	L	x2_cb_thermostat_war	You have the key, don't you?
+18634	C	x2_cb_thermostat_war	I have no idea what you're talking about.
+18635	L	x2_cb_thermostat_war	It's on your keyring, Ava. I can see it.
+18636	C	x2_cb_crisps_debt	I bought you those crisps I owed you.
+18637	L	x2_cb_crisps_debt	Salt and vinegar?
+18638	C	x2_cb_crisps_debt	I had to smell them all the way here.
+18639	L	x2_cb_crisps_debt	Thank you, Ava. Want one?
+18640	C	x2_cb_crisps_debt	No thank you. Keep them on your side.
+18641	L	x2_cb_dinner_happened	So, about dinner.
+18642	C	x2_cb_dinner_happened	The table for two by the river?
+18643	L	x2_cb_dinner_happened	Still booked.
+18644	C	x2_cb_dinner_happened	You've kept it booked?
+18645	L	x2_cb_dinner_happened	Every night this week. Just in case.
+18646	C	x2_cb_dinner_happened	David, that's ridiculous.
+18647	L	x2_cb_dinner_happened	The waiter knows me now. He saves us the corner table.
+18648	C	x2_cb_dinner_happened	Fine. Tonight. But you're not ordering for me.
+18649	C	x2_cb_scarf_again	We're matching again.
+18650	L	x2_cb_scarf_again	The scarves?
+18651	C	x2_cb_scarf_again	The gloves this time.
+18652	L	x2_cb_scarf_again	I didn't plan it!
+18653	C	x2_cb_scarf_again	Same color, same brand.
+18654	L	x2_cb_scarf_again	We just have great taste.
+18655	C	x2_cb_scarf_again	People are definitely talking now.
+18656	L	x2_cb_octopus	Guess what I had for lunch.
+18657	C	x2_cb_octopus	Please don't say octopus.
+18658	L	x2_cb_octopus	Octopus!
+18659	L	x2_cb_octopus	It was very good. It didn't look at me once.
+18660	C	x2_cb_octopus	It was too embarrassed.
+18661	L	x2_cb_doris_found	I found the library book!
+18662	C	x2_cb_doris_found	In Doris?
+18663	L	x2_cb_doris_found	Under the spare wheel. Twenty-eight years later.
+18664	C	x2_cb_doris_found	Are you taking it back?
+18665	L	x2_cb_doris_found	I'm too scared. I'm going to post it with a note.
+18666	C	x2_cb_doris_found	What will the note say?
+18667	L	x2_cb_doris_found	"Sorry. I didn't fix the car."
+18668	C	x2_cb_igloo_two	I've been watching igloo videos.
+18669	C	x2_cb_igloo_two	I want to build a better one. One that survives dinner.
+18670	L	x2_cb_igloo_two	I'll help.
+18671	C	x2_cb_igloo_two	You'll make the door too small.
+18672	L	x2_cb_igloo_two	Then we'll crawl in. Cozy.
+18673	C	x2_cb_shower_song_name	I found out what your shower song is called.
+18674	C	x2_cb_shower_song_name	I hummed it to my phone.
+18675	C	x2_cb_shower_song_name	It's a song about a lighthouse keeper who falls in love with a whale.
+18676	L	x2_cb_shower_song_name	It's a beautiful song!
+18677	C	x2_cb_shower_song_name	It's eleven minutes long, David!
+18678	L	x2_cb_cows_balloon	The hot air balloon company sent me a voucher.
+18679	C	x2_cb_cows_balloon	To go again?
+18680	L	x2_cb_cows_balloon	Half price. "For our cow-landing customers."
+18681	C	x2_cb_cows_balloon	They have a category for that?
+18682	L	x2_cb_cows_balloon	Apparently I'm not the only one.
+18683	C	x2_cb_cows_balloon	Are you going?
+18684	L	x2_cb_cows_balloon	Only if you come. You can pick the field.
+18685	L	x2_cb_magic_better	I've improved my magic trick.
+18686	L	x2_cb_magic_better	Watch the coin.
+18687	L	x2_cb_magic_better	And... gone!
+18688	C	x2_cb_magic_better	It's up your sleeve.
+18689	L	x2_cb_magic_better	It's up my sleeve! But that's a different place! Progress!
+18690	C	x2_cb_ice_rink_girl	I went skating again.
+18691	L	x2_cb_ice_rink_girl	Did you hold the wall?
+18692	C	x2_cb_ice_rink_girl	Only for half the time.
+18693	L	x2_cb_ice_rink_girl	That's progress!
+18694	C	x2_cb_ice_rink_girl	The same little girl was there.
+18695	L	x2_cb_ice_rink_girl	Did she help you again?
+18696	C	x2_cb_ice_rink_girl	She gave me a lesson. I tipped her two hot chocolates.
+18697	C	x2_cb_pottery_gift	I made you something at pottery.
+18698	L	x2_cb_pottery_gift	The Wales plate?
+18699	C	x2_cb_pottery_gift	It was supposed to be a mug.
+18700	C	x2_cb_pottery_gift	I think it's a mug. Or a vase. It leans.
+18701	L	x2_cb_pottery_gift	I'll love it. Whatever it is.
+18702	C	x2_cb_pottery_gift	It's got a little car painted on it.
+18703	L	x2_cb_pottery_gift	Then it's the best mug in the world.
+18704	L	x2_cb_toaster_van	Jimmie says he's moving into the marshals' van.
+18705	C	x2_cb_toaster_van	The toaster van?
+18706	L	x2_cb_toaster_van	He's put a little curtain up.
+18707	C	x2_cb_toaster_van	He can't live in a van, David.
+18708	L	x2_cb_toaster_van	He's got toast and heating. He says it's better than his flat.
+18709	C	x2_cb_toaster_van	That's actually very sad.
+18710	L	x2_cb_toaster_van	He says it's very happy.
+18711	C	x2_cb_word_banned	You said "astonishing" four times today.
+18712	L	x2_cb_word_banned	You said "pivotal" three times.
+18713	C	x2_cb_word_banned	I'm allowed one a day.
+18714	L	x2_cb_word_banned	That's not the deal!
+18715	C	x2_cb_word_banned	I renegotiated.
+18716	C	x2_cb_word_banned	With myself.
+18717	L	x2_cb_superpower_test	I tested my superpower theory.
+18718	C	x2_cb_superpower_test	Flight?
+18719	L	x2_cb_superpower_test	I jumped off the bottom step at home. Flapping.
+18720	L	x2_cb_superpower_test	Landed on the cat.
+18721	C	x2_cb_superpower_test	You don't have a cat!
+18722	L	x2_cb_superpower_test	My neighbor's cat. It was visiting. It's not visiting anymore.
+18723	C	x2_cb_film_extra_found	David, your film came out!
+18724	L	x2_cb_film_extra_found	The car chase one?
+18725	C	x2_cb_film_extra_found	It's on a streaming site. Three stars.
+18726	L	x2_cb_film_extra_found	Am I in it?
+18727	C	x2_cb_film_extra_found	For one second. Buying a newspaper.
+18728	L	x2_cb_film_extra_found	Which take did they use?
+18729	C	x2_cb_film_extra_found	You can see you looking at the camera.
+18730	L	x2_cb_film_extra_found	That's my best take!
+18731	C	x2_cb_northern_lights_two	You'd fall asleep on night six.
+18732	L	x2_cb_northern_lights_two	Then wake me up! Bang on my door!
+18733	C	x2_cb_northern_lights_two	I'd have to be in the next room.
+18734	L	x2_cb_northern_lights_two	Exactly. That's the plan.
+18735	C	x2_cb_northern_lights_two	That's a very sneaky plan, David.
+18736	L	x2_cb_northern_lights_two	The best plans are.
+18737	C	x2_cb_fortune_teller_two	I found that fortune teller you told me about.
+18738	L	x2_cb_fortune_teller_two	At the fair?
+18739	C	x2_cb_fortune_teller_two	I asked her about you.
+18740	C	x2_cb_fortune_teller_two	"Loud man. Good heart. Terrible at wardrobes."
+18741	L	x2_cb_fortune_teller_two	She's very good!
+18742	C	x2_cb_fortune_teller_two	She's very good.
+18743	L	x2_bt_rate_my_voice	Ava, rate my voice today out of ten.
+18744	C	x2_bt_rate_my_voice	A seven.
+18745	L	x2_bt_rate_my_voice	Only a seven?
+18746	C	x2_bt_rate_my_voice	It's a bit croaky.
+18747	L	x2_bt_rate_my_voice	That's my rally voice! It's meant to be croaky!
+18748	C	x2_bt_rate_my_voice	It's your "talked for six hours" voice.
+18749	L	x2_bt_rate_my_voice	Same voice!
+18750	C	x2_bt_rate_my_voice	Have some honey.
+18751	C	x2_bt_secret_word	Let's have a secret word. If either of us says it on air, the other buys lunch.
+18752	L	x2_bt_secret_word	What's the word?
+18753	C	x2_bt_secret_word	"Banana."
+18754	L	x2_bt_secret_word	Easy. I never say banana.
+18755	C	x2_bt_secret_word	You just said banana.
+18756	C	x2_bt_secret_word	That absolutely counts!
+18757	L	x2_bt_secret_word	Fine. Lunch is on me. Again.
+18758	L	x2_bt_ava_impression	I can do an impression of you.
+18759	L	x2_bt_ava_impression	"Well, David, the thing is, it's all about rhythm."
+18760	C	x2_bt_ava_impression	I don't sound like that!
+18761	L	x2_bt_ava_impression	"Would you like a ginger biscuit?"
+18762	C	x2_bt_ava_impression	Okay, that's a bit accurate.
+18763	L	x2_bt_ava_impression	Do me.
+18764	C	x2_bt_ava_impression	"UNBELIEVABLE!"
+18765	L	x2_bt_ava_impression	That's a very good impression.
+18766	C	x2_bt_compliment_battle	Let's do something nice. Compliment battle.
+18767	L	x2_bt_compliment_battle	Okay. Your notes are very thorough.
+18768	C	x2_bt_compliment_battle	Your enthusiasm is infectious.
+18769	L	x2_bt_compliment_battle	Your laugh is lovely.
+18770	C	x2_bt_compliment_battle	Your hair is... brave.
+18771	L	x2_bt_compliment_battle	Brave?
+18772	C	x2_bt_compliment_battle	It's a compliment!
+18773	L	x2_bt_compliment_battle	It's a compliment with a question mark.
+18774	L	x2_bt_two_truths	Two truths and a lie. Ready?
+18775	L	x2_bt_two_truths	I've met a famous chef. I can juggle. I've never been stung by a bee.
+18776	C	x2_bt_two_truths	You can't juggle.
+18777	L	x2_bt_two_truths	I can juggle!
+18778	C	x2_bt_two_truths	With what?
+18779	L	x2_bt_two_truths	Three oranges. For about four seconds.
+18780	C	x2_bt_two_truths	So the lie is the bee.
+18781	L	x2_bt_two_truths	Stung on the nose. On a rally. By a bee that hated me.
+18782	C	x2_bt_ava_two_truths	My turn. I've been on a helicopter. I can speak French. I once won a pie-eating contest.
+18783	L	x2_bt_ava_two_truths	The pie-eating contest is the lie.
+18784	L	x2_bt_ava_two_truths	You eat like a bird.
+18785	C	x2_bt_ava_two_truths	I ate six pies in ten minutes, David.
+18786	L	x2_bt_ava_two_truths	You did not!
+18787	C	x2_bt_ava_two_truths	I absolutely did!
+18788	L	x2_bt_ava_two_truths	So which one's the lie?
+18789	C	x2_bt_ava_two_truths	I can't speak French. Just "where is the toilet."
+18790	L	x2_bt_ava_two_truths	Same as my Swedish!
+18791	L	x2_bt_snack_ranking	Rank the booth snacks. Worst to best.
+18792	C	x2_bt_snack_ranking	Worst: your cheese puffs.
+18793	C	x2_bt_snack_ranking	They leave orange on everything. The desk, the microphone, my notes.
+18794	L	x2_bt_snack_ranking	Best?
+18795	C	x2_bt_snack_ranking	My ginger biscuits.
+18796	L	x2_bt_snack_ranking	Those are the worst!
+18797	C	x2_bt_snack_ranking	The best!
+18798	L	x2_bt_snack_ranking	The worst!
+18799	C	x2_bt_snack_ranking	We'll never agree on biscuits.
+18800	C	x2_bt_wake_up_call	You called me at six a.m. today.
+18801	L	x2_bt_wake_up_call	To make sure you were up!
+18802	C	x2_bt_wake_up_call	I'm always up at six.
+18803	L	x2_bt_wake_up_call	I wasn't. I needed company.
+18804	C	x2_bt_wake_up_call	You called me so you wouldn't be lonely?
+18805	L	x2_bt_wake_up_call	I called you so I'd stay awake.
+18806	C	x2_bt_wake_up_call	You fell asleep on the call.
+18807	L	x2_bt_wake_up_call	I know. You hung up very kindly.
+18808	L	x2_bt_spelling_names	Do you ever worry about getting the drivers' names wrong?
+18809	C	x2_bt_spelling_names	Every day.
+18810	L	x2_bt_spelling_names	Me too. Some of them are so hard.
+18811	C	x2_bt_spelling_names	You practice them in the car.
+18812	L	x2_bt_spelling_names	Out loud.
+18813	C	x2_bt_spelling_names	Very loud. At traffic lights.
+18814	L	x2_bt_spelling_names	People look at me.
+18815	C	x2_bt_spelling_names	Because you're shouting names at them.
+18816	C	x2_bt_the_producer	The producer just asked us to talk about the stage more.
+18817	L	x2_bt_the_producer	We talk about the stage!
+18818	C	x2_bt_the_producer	We've talked about geese for ten minutes.
+18819	L	x2_bt_the_producer	The geese are a part of the stage!
+18820	C	x2_bt_the_producer	There are no geese on the stage.
+18821	C	x2_bt_the_producer	Okay, the stage. The stage is lovely.
+18822	L	x2_bt_the_producer	The stage is lovely. Goose-free.
+18823	L	x2_bt_whose_turn	Whose turn is it to get the coffee?
+18824	C	x2_bt_whose_turn	Yours.
+18825	L	x2_bt_whose_turn	I got it last time.
+18826	C	x2_bt_whose_turn	You got it last Tuesday.
+18827	L	x2_bt_whose_turn	Okay, but that was a big round.
+18828	C	x2_bt_whose_turn	It was one coffee, for yourself.
+18829	L	x2_bt_whose_turn	I offered to get you one!
+18830	C	x2_bt_whose_turn	You did not offer!
+18831	L	x2_bt_whose_turn	I offered in my heart.
+18832	C	x2_bt_pet_names	If we got a booth pet, what would it be?
+18833	L	x2_bt_pet_names	A dog.
+18834	C	x2_bt_pet_names	A goldfish. Quiet.
+18835	L	x2_bt_pet_names	A goldfish can't watch the rally.
+18836	C	x2_bt_pet_names	It can. Round and round.
+18837	L	x2_bt_pet_names	Like a wheel!
+18838	C	x2_bt_pet_names	The philosophical goldfish.
+18839	L	x2_bt_pet_names	We'll call it Split.
+18840	L	x2_bt_fancy_words	Let's use only fancy words for the next minute.
+18841	C	x2_bt_fancy_words	Splendid.
+18842	L	x2_bt_fancy_words	Magnificent.
+18843	C	x2_bt_fancy_words	Exquisite.
+18844	L	x2_bt_fancy_words	Stupendous.
+18845	C	x2_bt_fancy_words	Delectable.
+18846	L	x2_bt_fancy_words	That's food.
+18847	C	x2_bt_fancy_words	I'm hungry. It's leaking out.
+18848	C	x2_bt_email_typo	You sent an email to the whole team about the "rally pubs."
+18849	L	x2_bt_email_typo	The rally plus! The upgrade!
+18850	C	x2_bt_email_typo	It said "pubs." Twice.
+18851	L	x2_bt_email_typo	Autocorrect!
+18852	C	x2_bt_email_typo	Three people replied asking where the pubs were.
+18853	L	x2_bt_email_typo	What did I tell them?
+18854	C	x2_bt_email_typo	You sent them a map. To a pub.
+18855	L	x2_bt_fake_accent	Do a British accent for me.
+18856	C	x2_bt_fake_accent	I don't do accents.
+18857	L	x2_bt_fake_accent	You've lived there eight years!
+18858	C	x2_bt_fake_accent	"Lovely bit of weather, isn't it?"
+18859	L	x2_bt_fake_accent	That's perfect!
+18860	C	x2_bt_fake_accent	Now you.
+18861	L	x2_bt_fake_accent	"Cheerio, guv'nor, fancy a cuppa?"
+18862	C	x2_bt_fake_accent	That's the worst one I've ever heard. Never do that again.
+18863	C	x2_bt_good_news	Tell me some good news.
+18864	L	x2_bt_good_news	The burger van has a new sauce.
+18865	C	x2_bt_good_news	Not that kind.
+18866	L	x2_bt_good_news	My mum's knee is better.
+18867	L	x2_bt_good_news	And I found a five in my coat.
+18868	C	x2_bt_good_news	A good news day.
+18869	L	x2_bt_staring_contest	Staring contest. Right now.
+18870	C	x2_bt_staring_contest	We're on air.
+18871	L	x2_bt_staring_contest	Everyone loves a staring contest.
+18872	C	x2_bt_staring_contest	Fine. Go.
+18873	L	x2_bt_staring_contest	Okay. Staring. Very serious.
+18874	C	x2_bt_staring_contest	You blinked!
+18875	L	x2_bt_staring_contest	There was something in my eye!
+18876	C	x2_bt_staring_contest	Indoor dust again?
+18877	C	x2_bt_hum_guess	Hum me a song and I'll guess it.
+18878	L	x2_bt_hum_guess	Hmm hmm hmmm, hmm hmm.
+18879	C	x2_bt_hum_guess	That's the shower song.
+18880	C	x2_bt_hum_guess	Because it's the only song you know, David.
+18881	L	x2_bt_hum_guess	I know lots of songs!
+18882	C	x2_bt_hum_guess	Name one other!
+18883	L	x2_bt_hum_guess	...Happy Birthday.
+18884	L	x2_bt_fun_fact	Fun fact. A snail can sleep for three years.
+18885	C	x2_bt_fun_fact	Is that true?
+18886	L	x2_bt_fun_fact	I read it on a cereal box.
+18887	C	x2_bt_fun_fact	Then it's definitely true.
+18888	L	x2_bt_fun_fact	Imagine sleeping for three years.
+18889	C	x2_bt_fun_fact	You'd love it.
+18890	L	x2_bt_fun_fact	I'd wake up with a beard and a lot of emails.
+18891	C	x2_bt_ava_fun_fact	Fun fact. Octopuses have three hearts.
+18892	L	x2_bt_ava_fun_fact	The one I ate had three hearts?
+18893	L	x2_bt_ava_fun_fact	Now I feel terrible.
+18894	C	x2_bt_ava_fun_fact	Good.
+18895	L	x2_bt_ava_fun_fact	Three hearts and I broke them all.
+18896	C	x2_bt_ava_fun_fact	That's very dramatic for lunch.
+18897	L	x2_bt_whats_that_noise	What's that noise?
+18898	C	x2_bt_whats_that_noise	What noise?
+18899	L	x2_bt_whats_that_noise	Like a little squeak.
+18900	C	x2_bt_whats_that_noise	That's your chair.
+18901	L	x2_bt_whats_that_noise	My chair doesn't squeak.
+18902	C	x2_bt_whats_that_noise	It squeaks every time you get excited.
+18903	L	x2_bt_whats_that_noise	So it's been squeaking all day.
+18904	C	x2_bt_whats_that_noise	It's been squeaking for three years.
+18905	C	x2_bt_list_of_fears	What are you most afraid of? Besides geese.
+18906	L	x2_bt_list_of_fears	Wasps. Heights. Running out of things to say.
+18907	C	x2_bt_list_of_fears	That'll never happen.
+18908	L	x2_bt_list_of_fears	It nearly happened once. For three seconds.
+18909	L	x2_bt_list_of_fears	Two years ago. Long straight. Nothing happening.
+18910	L	x2_bt_list_of_fears	"That's a very straight bit of road." Live on TV.
+18911	L	x2_bt_hands_warm	Give me your hands.
+18912	L	x2_bt_hands_warm	They're always cold. Let me warm them up.
+18913	L	x2_bt_hands_warm	Just for a second.
+18914	C	x2_bt_hands_warm	Okay. Your hands are like a radiator.
+18915	L	x2_bt_hands_warm	I'm a very warm person.
+18916	C	x2_bt_hands_warm	You're a very warm person, David.
+18917	C	x2_bt_weird_dream	I had a weird dream last night.
+18918	C	x2_bt_weird_dream	You were a rally car. A red one.
+18919	L	x2_bt_weird_dream	A fast one?
+18920	C	x2_bt_weird_dream	A very loud one. You kept honking.
+18921	L	x2_bt_weird_dream	That's not weird, that's accurate.
+18922	C	x2_bt_weird_dream	And I was the co-driver. Reading notes to you.
+18923	L	x2_bt_weird_dream	Did I listen?
+18924	C	x2_bt_weird_dream	Not once.
+18925	L	x2_bt_favourite_colour	Favorite color for a rally car?
+18926	C	x2_bt_favourite_colour	White. Classic.
+18927	L	x2_bt_favourite_colour	White shows the dirt!
+18928	C	x2_bt_favourite_colour	That's the point. You can see how hard they drove.
+18929	L	x2_bt_favourite_colour	I like orange.
+18930	C	x2_bt_favourite_colour	Orange is a fruit, not a color.
+18931	L	x2_bt_favourite_colour	Orange is a color!
+18932	C	x2_bt_favourite_colour	Orange is a fruit first!
+18933	L	x2_bt_favourite_colour	Both! Again! We say both again!
+18934	C	x2_bt_pockets	What's in your pockets right now?
+18935	L	x2_bt_pockets	A coin, a pen, a receipt, half a biscuit.
+18936	C	x2_bt_pockets	Half a biscuit?
+18937	L	x2_bt_pockets	For emergencies.
+18938	C	x2_bt_pockets	What kind of emergency needs half a biscuit?
+18939	L	x2_bt_pockets	A half emergency.
+18940	C	x2_bt_pockets	You're a strange man.
+18941	L	x2_bt_retirement_plan	When we retire, let's open a café.
+18942	C	x2_bt_retirement_plan	A café?
+18943	L	x2_bt_retirement_plan	A rally café. Old photos on the walls, rally on the TV.
+18944	C	x2_bt_retirement_plan	Who's cooking?
+18945	L	x2_bt_retirement_plan	Your dad. He'll mow the lawn in the garden.
+18946	L	x2_bt_retirement_plan	I'll talk to the customers.
+18947	C	x2_bt_retirement_plan	All day. Very loudly.
+18948	C	x2_bt_one_word	Describe me in one word.
+18949	L	x2_bt_one_word	Calm.
+18950	C	x2_bt_one_word	That's a nice word.
+18951	C	x2_bt_one_word	Loud.
+18952	L	x2_bt_one_word	That's not a nice word.
+18953	C	x2_bt_one_word	It's a loving word.
+18954	L	x2_bt_one_word	Loud is loving?
+18955	C	x2_bt_one_word	When it's you, it is.
+18956	L	x2_bt_microphone_names	I've named my microphone.
+18957	C	x2_bt_microphone_names	Of course you have.
+18958	L	x2_bt_microphone_names	Brenda.
+18959	C	x2_bt_microphone_names	Why Brenda?
+18960	L	x2_bt_microphone_names	She's reliable. She hears everything. She never complains.
+18961	C	x2_bt_microphone_names	What's mine called?
+18962	L	x2_bt_microphone_names	Yours is called Gerald's cousin.
+18963	C	x2_bt_microphone_names	That's a plant's name!
+18964	C	x2_bt_life_advice	Best piece of advice you've ever been given?
+18965	L	x2_bt_life_advice	"Never eat yellow snow."
+18966	L	x2_bt_life_advice	Okay. My grandad said, "Talk to everyone. Everyone has a story."
+18967	L	x2_bt_life_advice	He also said, "Never lend anyone your umbrella."
+18968	C	x2_bt_life_advice	You should have listened. You still have mine.
+18969	L	x2_bt_honesty_hour	Honesty hour. Tell me one thing that annoys you about me.
+18970	C	x2_bt_honesty_hour	Just one?
+18971	L	x2_bt_honesty_hour	Just one.
+18972	C	x2_bt_honesty_hour	You click your pen. All day.
+18973	L	x2_bt_honesty_hour	I don't click my pen!
+18974	C	x2_bt_honesty_hour	You're clicking it right now!
+18975	L	x2_bt_honesty_hour	That's a different pen!
+18976	C	x2_bt_honesty_hour	That's my pen, David!
+18977	C	x2_bt_honesty_back	Your turn. One thing that annoys you about me.
+18978	L	x2_bt_honesty_back	You hum when you read.
+18979	C	x2_bt_honesty_back	I don't hum.
+18980	L	x2_bt_honesty_back	You hum the timing screen.
+18981	C	x2_bt_honesty_back	How do you hum a timing screen?
+18982	L	x2_bt_honesty_back	"Hmm, hmm, hmm, ooh." Every time someone goes fast.
+18983	C	x2_bt_honesty_back	That's analysis humming!
+18984	L	x2_bt_honesty_back	It's adorable humming. But it's still humming.
+18985	C	x2_bt_rock_paper	Rock, paper, scissors. For the last biscuit.
+18986	L	x2_bt_rock_paper	Best of three?
+18987	C	x2_bt_rock_paper	One go.
+18988	L	x2_bt_rock_paper	Rock, paper, scissors!
+18989	L	x2_bt_rock_paper	I've got rock!
+18990	C	x2_bt_rock_paper	Paper. Paper covers rock.
+18991	L	x2_bt_rock_paper	Paper's the weakest one! How does it win?
+18992	C	x2_bt_rock_paper	It just does, David.
+18993	L	x2_bt_dream_job	If you weren't doing this, what would you do?
+18994	C	x2_bt_dream_job	Marine biologist.
+18995	C	x2_bt_dream_job	Octopuses. Whales. Quiet boats.
+18996	L	x2_bt_dream_job	You hate boats!
+18997	C	x2_bt_dream_job	Big boats. Science boats are different.
+18998	L	x2_bt_dream_job	You'd be on the floor with a dog the whole time.
+18999	C	x2_bt_dream_job	Science dogs, David.
+19000	C	x2_bt_david_dream_job	And you? If not commentary?
+19001	L	x2_bt_david_dream_job	A tour guide.
+19002	L	x2_bt_david_dream_job	On a bus. With a microphone.
+19003	C	x2_bt_david_dream_job	Same job, different view.
+19004	L	x2_bt_david_dream_job	"On your left, a very old church! On your right, a burger van!"
+19005	C	x2_bt_david_dream_job	Jimmie's job, basically.
+19006	C	x2_bt_odd_habit	Why do you tap the desk before every car?
+19007	L	x2_bt_odd_habit	Do I?
+19008	C	x2_bt_odd_habit	Three taps. Every time.
+19009	L	x2_bt_odd_habit	It's for luck.
+19010	L	x2_bt_odd_habit	Hasn't failed yet.
+19011	C	x2_bt_odd_habit	It's failed many times, David.
+19012	L	x2_bt_odd_habit	Then it's been tapped wrong.
+19013	L	x2_bt_guess_age	How old do you think I look?
+19014	C	x2_bt_guess_age	Is this a trap?
+19015	L	x2_bt_guess_age	It's a friendly question.
+19016	C	x2_bt_guess_age	Thirty-nine.
+19017	C	x2_bt_guess_age	No. But I'm being nice.
+19018	L	x2_bt_guess_age	That's the best answer you could have given.
+19019	C	x2_bt_who_cries_more	Who cries more at films, you or me?
+19020	L	x2_bt_who_cries_more	You.
+19021	C	x2_bt_who_cries_more	You cried at a car advert last week.
+19022	L	x2_bt_who_cries_more	The dog got in the car! With the old man!
+19023	C	x2_bt_who_cries_more	It was an advert, David.
+19024	L	x2_bt_who_cries_more	It was a beautiful advert!
+19025	C	x2_bt_who_cries_more	It was selling a hatchback!
+19026	L	x2_bt_who_cries_more	It sold it to me. I nearly bought one.
+19027	L	x2_bt_name_a_star	You can name a star, you know. Pay a little and it's yours.
+19028	C	x2_bt_name_a_star	What would you call it?
+19029	C	x2_bt_name_a_star	Oh.
+19030	L	x2_bt_name_a_star	Or "Ava's Soup." For the notes.
+19031	L	x2_bt_name_a_star	I ruined it on purpose. I panicked.
+19032	C	x2_bt_name_a_star	The first one was nice.
+19033	C	x2_bt_word_association	Word association. I say a word, you say the first thing you think of.
+19034	L	x2_bt_word_association	Go.
+19035	L	x2_bt_word_association	Dust.
+19036	C	x2_bt_word_association	Hairpin.
+19037	L	x2_bt_word_association	Ketchup.
+19038	C	x2_bt_word_association	Ketchup?
+19039	L	x2_bt_word_association	The napkin! The ketchup hairpin!
+19040	C	x2_bt_word_association	Okay, that's fair.
+19041	L	x2_rn_quick_hands	Look at the steering. Left, right, left.
+19042	C	x2_rn_quick_hands	Constant corrections. That's the job.
+19043	L	x2_rn_quick_hands	It looks exhausting.
+19044	C	x2_rn_quick_hands	It is. Their forearms must be huge.
+19045	L	x2_rn_quick_hands	Mine are tiny.
+19046	C	x2_rn_quick_hands	You've got typing arms.
+19047	L	x2_rn_quick_hands	Commentary arms. Very good at pointing.
+19048	C	x2_rn_quiet_cabin	Do you think they chat in the car?
+19049	L	x2_rn_quiet_cabin	Only the notes.
+19050	C	x2_rn_quiet_cabin	Nothing else? No "lovely weather"?
+19051	L	x2_rn_quiet_cabin	Not at that speed.
+19052	C	x2_rn_quiet_cabin	After the finish, though.
+19053	L	x2_rn_quiet_cabin	After the finish, it's all "did you see that tree?"
+19054	C	x2_rn_quiet_cabin	"Yes. It was very close."
+19055	L	x2_rn_the_view	What a view from that car.
+19056	C	x2_rn_the_view	They don't see any of it.
+19057	L	x2_rn_the_view	Shame.
+19058	C	x2_rn_the_view	Their eyes are on the road, a few hundred meters ahead.
+19059	L	x2_rn_the_view	I'd look at the scenery.
+19060	C	x2_rn_the_view	That's why they let you look at it from the booth.
+19061	C	x2_rn_how_it_feels	What do you think it feels like right now, in that seat?
+19062	L	x2_rn_how_it_feels	Like a roller coaster.
+19063	C	x2_rn_how_it_feels	You hate roller coasters.
+19064	L	x2_rn_how_it_feels	Like a roller coaster with someone reading the notes!
+19065	C	x2_rn_how_it_feels	That's what makes it okay?
+19066	L	x2_rn_how_it_feels	That's what makes it okay.
+19067	L	x2_rn_pushing_but	They're pushing, but it's controlled.
+19068	C	x2_rn_pushing_but	The best kind of pushing.
+19069	L	x2_rn_pushing_but	Like pushing a supermarket trolley with a wonky wheel.
+19070	C	x2_rn_pushing_but	That's the worst kind.
+19071	L	x2_rn_pushing_but	It's controlled chaos!
+19072	C	x2_rn_pushing_but	Your analogies are getting worse.
+19073	L	x2_rn_pushing_but	My analogies are getting braver.
+19074	C	x2_rn_engine_rev	Listen to it rev between the corners.
+19075	L	x2_rn_engine_rev	Climbing, climbing.
+19076	C	x2_rn_engine_rev	Up to the limiter, then the next gear.
+19077	L	x2_rn_engine_rev	Like a singer hitting the high note.
+19078	C	x2_rn_engine_rev	You can't hit the high note.
+19079	L	x2_rn_engine_rev	I hit it in the shower!
+19080	C	x2_rn_engine_rev	The whole floor knows.
+19081	L	x2_rn_slide_angle	A lovely little slide there.
+19082	C	x2_rn_slide_angle	Just enough angle.
+19083	L	x2_rn_slide_angle	Not too much, not too little.
+19084	C	x2_rn_slide_angle	The goldilocks slide.
+19085	C	x2_rn_slide_angle	You'd overdo it.
+19086	L	x2_rn_slide_angle	I'd do the papa bear slide. Very big.
+19087	C	x2_rn_road_too_narrow	This road is so narrow.
+19088	L	x2_rn_road_too_narrow	One car wide.
+19089	C	x2_rn_road_too_narrow	Imagine meeting a tractor.
+19090	L	x2_rn_road_too_narrow	On a closed stage? Never.
+19091	C	x2_rn_road_too_narrow	You'd find a tractor.
+19092	L	x2_rn_road_too_narrow	I'd find a tractor and a sheep.
+19093	C	x2_rn_road_too_narrow	And you'd stop to say hello.
+19094	L	x2_rn_codriver_calm	The co-driver must be so calm.
+19095	C	x2_rn_codriver_calm	Calm voice, steady rhythm.
+19096	L	x2_rn_codriver_calm	I'd be shouting the notes.
+19097	C	x2_rn_codriver_calm	You'd be screaming the notes.
+19098	L	x2_rn_codriver_calm	Passionately!
+19099	C	x2_rn_codriver_calm	The driver would ask to swap you for a goldfish.
+19100	C	x2_rn_no_time_to_wave	The fans are waving and they can't even see them.
+19101	L	x2_rn_no_time_to_wave	No time to wave back.
+19102	C	x2_rn_no_time_to_wave	Maybe at the finish.
+19103	L	x2_rn_no_time_to_wave	A little toot of the horn.
+19104	C	x2_rn_no_time_to_wave	Do rally cars have horns?
+19105	L	x2_rn_no_time_to_wave	They must have! For tractors!
+19106	L	x2_rn_gear_whine	You can hear the gearbox whining in that car.
+19107	C	x2_rn_gear_whine	Straight-cut gears. They sing.
+19108	L	x2_rn_gear_whine	Like a choir.
+19109	C	x2_rn_gear_whine	Not the opera again.
+19110	L	x2_rn_gear_whine	A gear choir.
+19111	C	x2_rn_gear_whine	You put a choir in everything.
+19112	C	x2_rn_seat_belt	Those harnesses are so tight.
+19113	L	x2_rn_seat_belt	You can barely breathe.
+19114	C	x2_rn_seat_belt	That's the point. You become part of the car.
+19115	L	x2_rn_seat_belt	I'd panic.
+19116	C	x2_rn_seat_belt	You panic in a normal seat belt.
+19117	L	x2_rn_seat_belt	It locks when I lean forward!
+19118	C	x2_rn_seat_belt	That's what it's for, David.
+19119	L	x2_rn_dirty_windscreen	How do they see through that windscreen?
+19120	C	x2_rn_dirty_windscreen	Barely. A little window of clean glass.
+19121	L	x2_rn_dirty_windscreen	Like a letterbox.
+19122	C	x2_rn_dirty_windscreen	A letterbox at a hundred and forty.
+19123	L	x2_rn_dirty_windscreen	I can't even read my post.
+19124	C	x2_rn_dirty_windscreen	You don't open your post.
+19125	C	x2_rn_wish_luck	Come on, keep it tidy.
+19126	L	x2_rn_wish_luck	You're talking to the screen.
+19127	C	x2_rn_wish_luck	They can't hear me, but it helps.
+19128	L	x2_rn_wish_luck	Helps who?
+19129	L	x2_rn_wish_luck	That's fair. I talk to the screen too.
+19130	C	x2_rn_wish_luck	You shout at the screen.
+19131	L	x2_rn_quick_maths	If they keep this pace, where will they end up?
+19132	C	x2_rn_quick_maths	Somewhere in the middle, I'd say.
+19133	L	x2_rn_quick_maths	Nice and safe.
+19134	C	x2_rn_quick_maths	Safe can be quick, too.
+19135	L	x2_rn_quick_maths	Safe is never quick.
+19136	C	x2_rn_quick_maths	Safe is often quick!
+19137	L	x2_rn_quick_maths	Name one time!
+19138	C	x2_rn_quick_maths	My bike ride into the village. Forty in a thirty. Very safe.
+19139	C	x2_rn_fingers_crossed	Fingers crossed for this one.
+19140	L	x2_rn_fingers_crossed	Both hands.
+19141	C	x2_rn_fingers_crossed	You can't commentate with your fingers crossed.
+19142	L	x2_rn_fingers_crossed	I'm using my voice, not my fingers.
+19143	C	x2_rn_fingers_crossed	You point at everything.
+19144	L	x2_rn_fingers_crossed	I'm pointing with crossed fingers.
+19145	L	x2_rn_bump_bump	That road is bumpier than it looks.
+19146	C	x2_rn_bump_bump	Every bump costs a little.
+19147	L	x2_rn_bump_bump	Like stairs.
+19148	C	x2_rn_bump_bump	Like stairs?
+19149	L	x2_rn_bump_bump	Every stair costs me a little.
+19150	C	x2_rn_bump_bump	You need to go to the gym, David.

@@ -1,0 +1,1035 @@
+01302	C	colour_launch	Off to a decent start. Let's see the first split.
+01303	C	colour_launch	The adrenaline will be pumping now.
+01304	C	colour_launch	Start smooth, finish fast. That's the theory.
+01305	C	colour_launch	Good launch. The tires need a corner or two to come in.
+01306	C	colour_launch	Steady start. That's how you build a good run.
+01307	C	colour_launch	That's a confident start. I like it.
+01308	C	colour_jump	That's a beautiful bit of air, but you've got to land it straight.
+01309	C	colour_jump	The landing is the bit that matters.
+01310	C	colour_jump	Beautifully balanced in the air. That's skill.
+01311	C	colour_jump	The suspension will be feeling that.
+01312	C	colour_jump	I love a good jump. The car must feel weightless.
+01313	C	colour_jump	That's a crest you need to commit to completely.
+01314	C	colour_jump	They kept it straight. That's the key.
+01315	C	colour_jump	Nice and level in the air. Textbook.
+01316	C	colour_jump	You can't hesitate on a jump like that.
+01317	C	colour_jump	That's the kind of crest that tests your nerve.
+01318	C	colour_jump	Beautiful. Flat over the top, perfect landing.
+01319	C	colour_jump	Every jump is a little leap of faith, isn't it?
+01320	L	tv_move	Nobody on the stage here, so let's head over to the other daily.
+01321	L	tv_move	It's gone quiet here. Let's go and find some action on the other stage.
+01322	L	tv_move	Nothing happening here for now, so we're off to the other daily.
+01323	L	tv_move	Let's leave this one for now. There's someone driving on the other stage.
+01324	L	tv_move	Time for a change of scenery. Over to the other daily.
+01325	L	tv_move	Quiet on this stage, but there's a car out on the other one. Let's go!
+01326	L	tv_move	We're moving to the other daily now. There's action over there.
+01327	L	tv_move	Nobody driving here at the moment. Let's go and see the other stage.
+01328	L	tv_move	Over to the other daily we go. Someone's on a run there.
+01329	L	tv_move	Let's switch stages. There's a car on the other daily.
+01330	L	tv_move	The stage has gone quiet, so let's go and find somebody driving.
+01331	L	tv_move	Off to the other daily now! Don't go anywhere.
+01332	L	tv_move	There's somebody on the other stage, so let's go and join them.
+01333	L	tv_move	All quiet here. Let's head to where the action is.
+01334	L	tv_move	We'll leave this stage for now, and head over to the other daily.
+01335	L	tv_move	A quick change of venue! Over to the other daily.
+01336	L	tv_move	The other daily has a car on it, so that's where we're going.
+01337	L	tv_move	Let's go and see what's happening on the other stage.
+01338	L	tv_move	Nothing to see here right now. Other daily, here we come!
+01339	L	tv_move	Moving over to the other stage now. Stay with us!
+01340	L	waiting	We're waiting for the next car to come through.
+01341	L	waiting	Nobody on the stage right now. Let's have a look at the times.
+01342	L	waiting	A bit of a lull at the moment. The next driver can't be far away.
+01343	L	waiting	The stage is quiet for now, but it won't stay that way for long.
+01344	L	waiting	Waiting for our next runner. Plenty of time left in the daily.
+01345	L	waiting	No cars on the stage just now. Let's take stock.
+01346	L	waiting	A quiet moment on the stage. Time for a coffee.
+01347	L	waiting	Nobody driving at the moment. Somebody will be along shortly.
+01348	L	waiting	It's quiet out there. The calm before the next storm.
+01349	L	waiting	Waiting for the next brave soul to take on the stage.
+01350	L	waiting	The road's empty for now. The marshals can stretch their legs.
+01351	L	waiting	No one on the stage, so let's look back at how the day's gone.
+01352	L	waiting	We're between cars at the moment.
+01353	L	waiting	A breather for us, as we wait for the next run.
+01354	L	waiting	Still waiting for the next driver. The stage isn't going anywhere.
+01355	L	waiting	It's a quiet spell. Let's have a look at the leaderboard.
+01356	L	waiting	Stage is clear for now. Who's going to be next?
+01357	L	waiting	Nobody on the road right now. Plenty to talk about, though.
+01358	L	waiting	Waiting for the next car. Any moment now.
+01359	L	waiting	A pause in the action. Let's catch our breath.
+01360	L	waiting	The stage is empty, but the leaderboard tells a story.
+01361	L	waiting	Between runs at the moment. Stick with us.
+01362	L	waiting	Nothing on the stage at the moment. The next car's coming, I'm sure.
+01363	L	waiting	A little lull in proceedings. Time to look at the numbers.
+01364	L	waiting	The road's clear. Someone out there is getting their helmet on, I'm sure.
+01365	L	studio_top	Let's have a look at the leaderboard as it stands.
+01366	L	studio_top	Here's the classification. Who's on top today?
+01367	L	studio_top	Let's take a look at the times so far.
+01368	L	studio_top	Here's how the daily stands right now.
+01369	L	studio_top	The leaderboard, then. Some very quick times up there.
+01370	L	studio_top	Let's have a look at the top of the order.
+01371	L	studio_top	Here are today's standings. Plenty of quick runs already.
+01372	L	studio_top	The classification so far. Impressive stuff at the top.
+01373	L	studio_top	Let's see who's leading the daily.
+01374	L	studio_top	Here's the order at the moment. The top spot is the one everyone wants.
+01375	L	studio_top	A quick look at the board. The gaps tell a story.
+01376	L	studio_top	This is how it looks at the top right now.
+01377	L	studio_top	The times so far. Can anyone beat the leader?
+01378	L	studio_top	Let's look at the leaderboard. It's tight in places.
+01379	L	studio_top	Today's standings. Some familiar faces near the top, I'd imagine.
+01380	L	studio_top	Here's the classification. Plenty of drivers still to come, perhaps.
+01381	L	studio_top	The board, as it stands. The leader has set a real marker.
+01382	L	studio_top	Let's run through the top of the leaderboard.
+01383	L	studio_top	Here's where everyone is. Small gaps, big egos.
+01384	L	studio_top	The standings so far. It's competitive, very competitive.
+01385	L	studio_lines	Let's look at where this daily is being won.
+01386	L	studio_lines	Here's a section where the top drivers really differ.
+01387	L	studio_lines	This part of the stage is separating the quick from the very quick.
+01388	L	studio_lines	Let's compare the leaders through this stretch.
+01389	L	studio_lines	Here's where the time is being made, and lost.
+01390	L	studio_lines	This bit of road is where the daily is decided, I think.
+01391	L	studio_lines	Let's see the top drivers side by side through here.
+01392	L	studio_lines	Look at the lines through this section. Fascinating.
+01393	L	studio_lines	This stretch has been the big decider so far.
+01394	L	studio_lines	Here's a part of the stage where the gaps open up.
+01395	L	studio_lines	Let's watch how the leaders tackle this section.
+01396	L	studio_lines	Different lines, different times. Look at this.
+01397	L	studio_lines	This section has caught a few people out.
+01398	L	studio_lines	Here's the key stretch of road today.
+01399	L	studio_lines	Let's break this section down. It's where the magic happens.
+01400	L	studio_sectors	Let's look at the sectors. Who's quickest where?
+01401	L	studio_sectors	Here are the fastest sector times today.
+01402	L	studio_sectors	The sectors tell us where each driver is strong.
+01403	L	studio_sectors	Let's break the stage into sectors. Interesting numbers here.
+01404	L	studio_sectors	Here's who owns each part of the stage.
+01405	L	studio_sectors	The sector times. Nobody's fastest everywhere.
+01406	L	studio_sectors	Let's see the best sectors so far.
+01407	L	studio_sectors	A look at the sector times now. Some surprises here.
+01408	L	studio_sectors	The fastest times in each sector. Put them together and you'd have a monster run.
+01409	L	studio_sectors	Here's how the sectors break down.
+01410	L	studio_sectors	Let's look at where everyone's been quickest.
+01411	L	studio_sectors	Sector by sector, here's the story of the daily.
+01412	L	studio_sectors	The sector times show you where the stage really bites.
+01413	L	studio_sectors	Here's the sector breakdown. Very revealing.
+01414	L	studio_sectors	The best in each sector. The ideal run, if only one driver could do it.
+01415	L	studio_stage	Let's take a look at today's stage.
+01416	L	studio_stage	Here's the stage. It's a real test, this one.
+01417	L	studio_stage	A quick look at the stage profile.
+01418	L	studio_stage	Here's where we are today. A great piece of road.
+01419	L	studio_stage	Let's look at the details of the stage.
+01420	L	studio_stage	Here's today's challenge. Car, conditions, and the road itself.
+01421	L	studio_stage	The stage, then. Plenty of variety in there.
+01422	L	studio_stage	Let's have a look at what the drivers are facing.
+01423	L	studio_stage	Here's the stage map. Look at all those corners.
+01424	L	studio_stage	Today's stage, in all its glory.
+01425	L	studio_stage	Here's what's on the menu today.
+01426	L	studio_stage	The stage information. Have a good look, it's a tricky one.
+01427	L	studio_stage	Here's the route. Twists, turns and a few nasty surprises.
+01428	L	studio_stage	Let's look at today's stage again. It deserves the respect.
+01429	L	studio_stage	Here's the stage. Know it, respect it, attack it.
+01430	C	colour_studio	The leader's time looks strong, but I wouldn't call it safe.
+01431	C	colour_studio	When the gaps are this small, every corner matters.
+01432	C	colour_studio	You always see a few surprises on the board by the end of the day.
+01433	C	colour_studio	I'd love to see somebody have a real go at that top time.
+01434	C	colour_studio	The quickest drivers are the ones who make the fewest small mistakes.
+01435	C	colour_studio	Look at the gaps. Tenths, not seconds, at the top.
+01436	C	colour_studio	It only takes one great run to turn the board upside down.
+01437	C	colour_studio	There are some excellent times up there. Hard to beat.
+01438	C	colour_studio	It's all about the one run. That's the beauty of the daily.
+01439	C	colour_studio	I think the top time is beatable, if somebody's brave enough.
+01440	C	colour_studio	Consistency gets you a good time. Bravery gets you the top time.
+01441	C	colour_studio	Those top drivers have found something in that middle section.
+01442	C	colour_studio	You can lose a daily in one corner. We've seen it already today.
+01443	C	colour_studio	The leaderboard never lies. That's what makes it so cruel.
+01444	C	colour_studio	Some of these drivers will be watching this and itching to go again. Tomorrow, mind.
+01445	C	colour_studio	That top time came from a very committed run.
+01446	C	colour_studio	It's tight. Really tight. Fantastic to watch.
+01447	C	colour_studio	You'd be surprised how much time is in the braking zones.
+01448	C	colour_studio	The best runs today look calm. That's the trick. Calm and quick.
+01449	C	colour_studio	A clean run is worth more than a heroic one with a mistake in it.
+01450	C	colour_studio	There's still time for somebody to come along and shake things up.
+01451	C	colour_studio	I'd watch out for the late runners. They've seen all the times.
+01452	C	colour_studio	Every daily has its own story, and this one's a good one.
+01453	C	colour_studio	When you see the sector times, you realize nobody's perfect.
+01454	C	colour_studio	The top three are separated by almost nothing.
+01455	C	colour_studio	I've been doing this a long time, and it never gets less exciting.
+01456	C	colour_studio	Funny thing, the daily. Tomorrow it starts all over again.
+01457	C	colour_studio	The good drivers make it look easy. It isn't.
+01458	C	colour_studio	Look at that spread of times. That shows you how tricky this stage is.
+01459	C	colour_studio	If I were driving, I'd be very happy with a top ten today. Very happy.
+01460	C	colour_intro	It's a stage that rewards rhythm. Get the first few corners right and it flows.
+01461	C	colour_intro	I'd be careful in the early part. It's tighter than it looks.
+01462	C	colour_intro	The surface changes a bit as you go through. Keep an eye on the grip.
+01463	C	colour_intro	You've got to be patient here. The time comes in the fast sections.
+01464	C	colour_intro	The car suits this stage, I think. Should be quick.
+01465	C	colour_intro	The fastest drivers will be the ones who are brave on the crests.
+01466	C	colour_intro	It's long enough that concentration becomes a factor.
+01467	C	colour_intro	There are a couple of tricky junctions where you could easily go wrong.
+01468	C	colour_intro	I think the second half is where the daily is won.
+01469	C	colour_intro	Keep it clean in the slow stuff, and let it fly in the quick stuff.
+01470	C	colour_intro	It's a beautiful stage, but it bites if you get greedy.
+01471	C	colour_intro	The braking zones are tricky. Lots of camber changes.
+01472	C	colour_intro	There's a fast section in the middle that'll sort out the brave from the rest.
+01473	C	colour_intro	You need a good set of notes for this one. Lots of blind crests.
+01474	C	colour_intro	I've seen this stage catch out some very good drivers.
+01475	C	colour_intro	Commitment and accuracy. That's what this stage asks for.
+01476	C	colour_intro	Don't overdrive it early. The stage is longer than you think.
+01477	C	colour_intro	The grip level should be decent today, so expect quick times.
+01478	C	colour_intro	This one rewards a smooth driver. No wild slides.
+01479	C	colour_intro	It's a stage with real character. One of my favorites.
+01480	L	filler_drive	Look at the commitment through here.
+01481	L	filler_drive	Nice and smooth through that section.
+01482	L	filler_drive	That's clean driving.
+01483	L	filler_drive	Very neat through those corners.
+01484	L	filler_drive	They're using every bit of the road.
+01485	L	filler_drive	Nice rhythm here. Corner after corner.
+01486	L	filler_drive	Look at the car dance through those bends.
+01487	L	filler_drive	That's very well placed on the road.
+01488	L	filler_drive	Beautiful flowing section, this.
+01489	L	filler_drive	Keeping it nice and clean.
+01490	L	filler_drive	Great car control there.
+01491	L	filler_drive	They're right on the edge of the road.
+01492	L	filler_drive	Look at the precision. Inches from the verge.
+01493	L	filler_drive	Nice and committed into that one.
+01494	L	filler_drive	Clipping the apex beautifully.
+01495	L	filler_drive	The car looks really settled.
+01496	L	filler_drive	That's some beautiful driving.
+01497	L	filler_drive	Picking up the pace now.
+01498	L	filler_drive	Look how close to the edge they are.
+01499	L	filler_drive	Neat and clean through the twisty stuff.
+01500	L	filler_drive	Good, clean lines through there.
+01501	L	filler_drive	The co-driver will be busy right now.
+01502	L	filler_drive	They make it look easy. It's not.
+01503	L	filler_drive	Nice bit of opposite lock there.
+01504	L	filler_drive	Smooth on the throttle, smooth on the steering.
+01505	L	filler_drive	That's the way to do it.
+01506	L	filler_drive	No wasted movements. Very efficient.
+01507	L	filler_drive	They're carrying great speed through these corners.
+01508	L	filler_drive	Into a really quick section now.
+01509	L	filler_drive	Look at that! Brushing the scenery.
+01510	L	filler_drive	A fantastic piece of road, this.
+01511	L	filler_drive	The car looks absolutely planted.
+01512	L	filler_drive	Great balance through that bend.
+01513	L	filler_drive	Getting the car turned in early. Good technique.
+01514	L	filler_drive	They're keeping it flowing nicely.
+01515	L	filler_drive	That's a nice slide, and caught perfectly.
+01516	L	filler_drive	Look at the speed into these corners.
+01517	L	filler_drive	Tight through here, and they're threading it beautifully.
+01518	L	filler_drive	On the limit, but in control.
+01519	L	filler_drive	This is real rally driving.
+01520	L	filler_drive	Keeping it out of the ditches. Always a good plan.
+01521	L	filler_drive	Nice little flick into that one.
+01522	L	filler_drive	That's assured. Very assured.
+01523	L	filler_drive	Look at the stones flying!
+01524	L	filler_drive	Getting into a great rhythm now.
+01525	L	filler_drive	They're not wasting a single meter.
+01526	L	filler_drive	Gorgeous section of road.
+01527	L	filler_drive	Neat footwork in there, I bet.
+01528	L	filler_drive	Nice and committed through the quick stuff.
+01529	L	filler_drive	All four wheels working hard here.
+01530	L	filler_drive	That's a brave line through there.
+01531	L	filler_drive	The car's moving around, but it's all under control.
+01532	L	filler_drive	Beautiful clean exit from that corner.
+01533	L	filler_drive	Look at the dust behind them!
+01534	L	filler_drive	Another corner, another perfect line.
+01535	L	filler_drive	Steady through the tricky bit.
+01536	L	filler_drive	That's excellent car placement.
+01537	L	filler_drive	Right on the ragged edge here.
+01538	L	filler_drive	Look how quickly the corners come.
+01539	L	filler_drive	They're flowing through here like water.
+01540	L	filler_drive	That's a smooth bit of driving.
+01541	L	filler_drive	Beautiful. Brake, turn, and power.
+01542	L	filler_drive	Keeping the momentum going.
+01543	L	filler_drive	The engine note says it all. Flat out.
+01544	L	filler_drive	A bit of a wiggle, but they're fine.
+01545	L	filler_drive	Great speed through the trees.
+01546	L	filler_drive	That's serious commitment through the fast stuff.
+01547	L	filler_drive	Calm and collected out there.
+01548	L	filler_drive	The notes keep coming, and so do the corners.
+01549	L	filler_drive	Beautiful through that one. Really beautiful.
+01550	L	filler_drive	They're absolutely on it now.
+01551	L	filler_drive	Look at the way the car rotates. Gorgeous.
+01552	L	filler_drive	Close to the edge there. Very close.
+01553	L	filler_drive	Neatly done through the junction.
+01554	L	filler_drive	That's quick, and it looks easy.
+01555	C	colour_chat	You know, the co-driver's job is the hardest in the car. Reading notes at this speed is incredible.
+01556	C	colour_chat	People forget, these stages are driven with almost no practice. It's all trust.
+01557	C	colour_chat	The best drivers look slow in the car. Everything's so smooth.
+01558	C	colour_chat	Left-foot braking. Once you learn it, you never go back.
+01559	C	colour_chat	It's amazing how much you can feel through the seat of your pants.
+01560	C	colour_chat	In rallying, the biggest enemy is the voice in your head saying slow down.
+01561	C	colour_chat	A good set of tires is worth more than a lot of horsepower.
+01562	C	colour_chat	They say rallying is ninety percent commitment and ten percent not crashing.
+01563	C	colour_chat	The difference between quick and very quick is often just bravery over the crests.
+01564	C	colour_chat	I always say: slow in, fast out. The old ones are the best ones.
+01565	C	colour_chat	Watching this, I miss being out there. Then I remember the hedges.
+01566	C	colour_chat	Rallying is the purest form of motorsport. Just you, the car and the clock.
+01567	C	colour_chat	You can't see round the corners. You have to believe the notes.
+01568	C	colour_chat	The sound of a rally car echoing through the trees. Nothing better.
+01569	C	colour_chat	The hardest thing is keeping your concentration for the whole stage.
+01570	C	colour_chat	A good co-driver is like a calm voice in a hurricane.
+01571	C	colour_chat	Every stage has one corner that wants to catch you out.
+01572	C	colour_chat	You always find time where you least expect it.
+01573	C	colour_chat	In the daily, nerves are everything. You only get one go.
+01574	C	colour_chat	Weight transfer. That's the secret. Use the brakes to turn the car.
+01575	C	colour_chat	I remember my first stage. I was so slow, my co-driver fell asleep.
+01576	C	colour_chat	The car tells you what it wants. You just have to listen.
+01577	C	colour_chat	The good drivers drive with their eyes. Always looking ahead.
+01578	C	colour_chat	It's amazing what these cars can do. Built like tanks, handle like ballerinas.
+01579	C	colour_chat	There's no feeling like a perfect stage. Everything just clicks.
+01580	C	colour_chat	You don't win a rally in one corner, but you can certainly lose it.
+01581	C	colour_chat	Smooth is fast. It's a cliché because it's true.
+01582	C	colour_chat	These drivers are reading the road a hundred meters ahead.
+01583	C	colour_chat	Handbrake turns look great on TV, but they're not always the quickest way round.
+01584	C	colour_chat	If you're not a little bit scared, you're not going fast enough. Within reason.
+01585	C	colour_chat	The trees on these stages have seen a lot of things. Not all of them pretty.
+01586	C	colour_chat	I love watching a driver find their rhythm. You can see the moment it clicks.
+01587	C	colour_chat	You can practise all you like, but the stage always throws something new at you.
+01588	C	colour_chat	The real heroes are the marshals. Out there all day, in all weathers.
+01589	C	colour_chat	Honestly, the speed these drivers carry still amazes me.
+01590	C	colour_chat	Rallying is a team sport. It just happens that two of the team are in the car.
+01591	C	colour_chat	A clean stage is a beautiful thing. No drama, just speed.
+01592	C	colour_chat	You can lose a lot of time with a bad gear change on a hill.
+01593	C	colour_chat	In the old days, we had paper maps and a lot of guesswork.
+01594	C	colour_chat	The trick is to stay relaxed in the car. Tense up and you're slower.
+01595	C	colour_chat	You learn more from one bad stage than ten good ones.
+01596	C	colour_chat	The modern cars are incredible, but the old ones had real character.
+01597	C	colour_chat	I always say, look where you want to go, not where you're afraid of going.
+01598	C	colour_chat	These stages demand total respect. Lose focus for a second and that's it.
+01599	C	colour_chat	The best drivers manage risk. They know exactly where to push.
+01600	C	colour_chat	There's an art to cutting corners. Too much and you'll break something.
+01601	C	colour_chat	Some corners you attack, some corners you survive.
+01602	C	colour_chat	I'd pay good money to sit in the co-driver's seat for this. Actually, maybe not.
+01603	C	colour_chat	Rhythm is everything. Once it's gone, it's very hard to find again.
+01604	C	colour_chat	The tires are the only thing touching the road. Treat them kindly.
+01605	C	colour_chat	Brave drivers win dailies. Very brave drivers end up in hedges.
+01606	C	colour_chat	The co-driver has to keep calm even when things go sideways. Literally.
+01607	C	colour_chat	Watching this, you realize how narrow these roads are.
+01608	C	colour_chat	It's not just speed. It's knowing where not to be fast.
+01609	C	colour_chat	The feeling of the car going light over a crest. Magic.
+01610	C	colour_chat	Every driver has a favorite stage. This one might be mine.
+01611	C	colour_chat	The car is moving around a lot. That means the driver's working hard.
+01612	C	colour_chat	It's a bit like chess, but at a hundred miles an hour.
+01613	C	colour_chat	I've walked stages like this. They look completely different in a car.
+01614	C	colour_chat	You know a driver's confident when they start using the verges.
+01615	C	colour_chat	Rallying gets under your skin. Once you've done it, you're hooked.
+01616	C	colour_chat	A stage like this, you need a good breakfast and a strong neck.
+01617	C	colour_chat	People ask me what makes a great rally driver. I say: short memory.
+01618	C	colour_chat	The quickest line isn't always the one that looks quickest.
+01619	C	colour_chat	On these roads, a meter off line can cost you a second.
+01620	C	colour_chat	A great co-driver can make an average driver look very good.
+01621	C	colour_chat	Mud, gravel, ice, tarmac. Rally drivers have to master the lot.
+01622	C	colour_chat	The good thing about the daily: there's always tomorrow.
+01623	C	colour_chat	You can tell a lot about a driver by how they handle a slow corner.
+01624	C	colour_chat	I think rally drivers are just a little bit mad. The good kind of mad.
+01625	C	colour_chat	I still remember the smell of hot brakes after a long stage.
+01626	C	colour_chat	Watching a car at full tilt through the trees never gets old.
+01627	C	colour_chat	The clock doesn't care how it looked. Only how long it took.
+01628	C	colour_chat	There's a corner on every stage where you have to hold your breath.
+01629	C	colour_chat	These cars are tough, but the stages are tougher.
+01630	C	colour_chat	The art of rallying is going fast on a road you barely know.
+01631	C	colour_chat	Some drivers are quick on gravel, some on tarmac. The greats are quick everywhere.
+01632	C	colour_chat	The cleanest runs often don't look the fastest. Until you see the time.
+01633	C	colour_chat	The daily is great because everyone's in the same boat. Same stage, same car.
+01634	C	colour_chat	You know it's a good run when the co-driver stops breathing.
+01635	C	colour_chat	I love this sport. Honestly, I love it.
+01636	C	colour_chat	It's all about confidence. When you've got it, the car just goes.
+01637	C	colour_chat	Look at the concentration. Not a moment to relax.
+01638	C	colour_chat	The stage keeps changing. Different grip, different light, different everything.
+01639	C	colour_chat	In rallying, the clock is the only opponent that matters.
+01640	C	colour_chat	Funny how a stage can feel twice as long when it's going wrong.
+01641	C	colour_chat	You need a bit of luck in rallying. But the best drivers make their own.
+01642	C	colour_chat	I'll tell you what, I'm glad I'm in here and not out there.
+01643	C	colour_chat	Rallying has a way of humbling everyone. Even the champions.
+01644	L	filler_drive	They're absolutely threading the needle through here.
+01645	L	filler_drive	Big commitment over that crest.
+01646	L	filler_drive	The car's working hard, and so is the driver.
+01647	L	filler_drive	Look at that line. Textbook.
+01648	L	filler_drive	Not a lot of room out there, and they're using all of it.
+01649	L	filler_drive	Precise. Very precise.
+01650	L	filler_drive	Sweeping through the bends now.
+01651	L	filler_drive	Some fancy footwork on the pedals there, I'd imagine.
+01652	L	filler_drive	The road narrows here. Steady.
+01653	L	filler_drive	That's confident driving through the trees.
+01654	L	filler_drive	A quick change of direction, and handled beautifully.
+01655	L	filler_drive	They're totally committed now.
+01656	L	filler_drive	Balanced on the throttle through that one.
+01657	L	filler_drive	Keeping the revs up, keeping the speed up.
+01658	L	filler_drive	That's a beautifully judged braking point.
+01659	L	filler_drive	In and out of that corner in a flash.
+01660	L	filler_drive	They're dancing with the limit here.
+01661	L	filler_drive	A little lift, and back on it.
+01662	L	filler_drive	Great rotation into the hairpin.
+01663	L	filler_drive	The car's floating over the bumps.
+01664	L	filler_drive	Steady hands through a tricky bit.
+01665	L	filler_drive	Clean through the junction.
+01666	L	filler_drive	The pace is relentless.
+01667	L	filler_drive	Not much margin for error on this bit of road.
+01668	L	filler_drive	It looks smooth from here. I bet it's busy in there.
+01669	L	filler_drive	A nice, loose piece of driving there.
+01670	L	filler_drive	Right on the edge of the grip.
+01671	L	filler_drive	They're reading the road beautifully.
+01672	L	filler_drive	Great flowing rhythm through the woods.
+01673	L	filler_drive	That's a really neat piece of driving.
+01674	L	filler_drive	Feeding it in gently out of the corner.
+01675	L	filler_drive	Committed into the long right-hander.
+01676	L	filler_drive	That's quick through the esses.
+01677	L	filler_drive	Big speed into that braking zone.
+01678	L	filler_drive	The car looks completely at home here.
+01679	L	filler_drive	Brave through the fast left.
+01680	L	filler_drive	They're giving it everything now.
+01681	L	filler_drive	Gentle on the steering, aggressive on the throttle.
+01682	L	filler_drive	That's a nice clean exit.
+01683	L	filler_drive	Holding a slide through the long bend.
+01684	L	filler_drive	A blur of color through the trees.
+01685	L	filler_drive	Nicely placed for the next corner already.
+01686	L	filler_drive	The co-driver's calls must be spot on.
+01687	L	filler_drive	Every corner looks the same from here. It isn't.
+01688	L	filler_drive	That was close to the edge. Very close.
+01689	L	filler_drive	Keeping it nice and tight on the inside.
+01690	L	filler_drive	Using the camber beautifully there.
+01691	L	filler_drive	Really attacking this section.
+01692	L	filler_drive	That's some great car control.
+01693	L	filler_drive	Flicking it through the chicane.
+01694	L	filler_drive	Not giving an inch.
+01695	L	filler_drive	Committed, but controlled. Beautiful.
+01696	L	filler_drive	The suspension's soaking up everything there.
+01697	L	filler_drive	Sliding gracefully through that one.
+01698	L	filler_drive	Great precision on the brakes.
+01699	L	filler_drive	Up through the gears, and away.
+01700	L	filler_drive	That's an assured bit of driving.
+01701	L	filler_drive	Throwing it into the corner, and catching it beautifully.
+01702	L	filler_drive	They're right in the groove now.
+01703	L	filler_drive	Clipping the verge and carrying on.
+01704	C	colour_chat	The thing people don't see is how tired your arms get after a long stage.
+01705	C	colour_chat	In a rally car, you're always a little bit sideways. The question is how much.
+01706	C	colour_chat	A co-driver once told me: if you can see the corner, you're already late.
+01707	C	colour_chat	I always think the best runs feel slow from the inside.
+01708	C	colour_chat	These cars are set up stiff. Every bump goes straight through your spine.
+01709	C	colour_chat	You know what wins rallies? Not making the same mistake twice.
+01710	C	colour_chat	It's funny. The faster you go, the calmer you have to be.
+01711	C	colour_chat	When it all goes right, you can't even remember driving the stage.
+01712	C	colour_chat	On a good day the car feels like part of you.
+01713	C	colour_chat	Mental strength is as important as driving skill in this sport.
+01714	C	colour_chat	I've always said the stopwatch is the most honest judge in sport.
+01715	C	colour_chat	Every stage has its own personality. This one's a bit grumpy.
+01716	C	colour_chat	Rallying is the only sport where you race against the clock and the scenery at the same time.
+01717	C	colour_chat	The best drivers can feel when the grip is about to go.
+01718	C	colour_chat	People underestimate how much you use your ears in a rally car.
+01719	C	colour_chat	You've got to trust the car, trust the notes, and trust yourself.
+01720	C	colour_chat	I used to sing in the car to stay relaxed. My co-driver hated it.
+01721	C	colour_chat	A rally stage at full speed is the loudest silence you'll ever know.
+01722	C	colour_chat	You can't fake commitment. The clock sees everything.
+01723	C	colour_chat	If you overdrive, the car tells you. Usually with a hedge.
+01724	C	colour_chat	The difference between a good run and a great run? About three corners.
+01725	C	colour_chat	There's always one braking zone that you'll think about all night.
+01726	C	colour_chat	When you nail a jump, it's the best feeling in the world.
+01727	C	colour_chat	Never trust a puddle on a rally stage. Never.
+01728	C	colour_chat	The fastest drivers are usually the ones who look the most relaxed.
+01729	C	colour_chat	You can learn a lot from watching the slow-motion replays of the leaders.
+01730	C	colour_chat	A brave driver knows when to back off. That's real bravery.
+01731	C	colour_chat	You'd be amazed how quickly you get used to these speeds.
+01732	C	colour_chat	Honestly, some of these roads would be scary at walking pace.
+01733	C	colour_chat	The sound of gravel hitting the underside. Music to a rally fan.
+01734	C	colour_chat	I think every rally driver has had a moment they still dream about.
+01735	C	colour_chat	You need a strong neck in these cars. The forces are huge.
+01736	C	colour_chat	It's the little details that make the difference. Braking a meter later, turning in a fraction earlier.
+01737	C	colour_chat	Rallying taught me that the road never lies.
+01738	C	colour_chat	These daily runs are fantastic. Everyone gets exactly the same chance.
+01739	C	colour_chat	If you're thinking about the leaderboard during the stage, you're already slower.
+01740	C	colour_chat	In the end, it's just you and that ribbon of road.
+01741	C	colour_chat	I once spent an hour in a ditch waiting for a tow. Never again.
+01742	C	colour_chat	The drivers who keep it simple usually end up near the top.
+01743	C	colour_chat	There's no such thing as a perfect stage. Just less imperfect ones.
+01744	C	colour_chat	Some stages flow. Some fight you every inch of the way.
+01745	C	colour_chat	You're constantly making tiny adjustments. Thousands of them every stage.
+01746	C	colour_chat	The car will always find the limit before you do, if you let it.
+01747	C	colour_chat	A good driver adapts. A great driver adapts before it's needed.
+01748	C	colour_chat	It's a privilege to watch drivers this committed.
+01749	C	colour_chat	There's nothing like the smell of a rally car after a hard stage. Hot oil and adrenaline.
+01750	C	colour_chat	The secret is never panicking. Easier said than done at these speeds.
+01751	C	colour_chat	Each corner sets up the next. Get one wrong and you'll pay for three.
+01752	C	colour_chat	You should see the co-driver's notes. Pure poetry. Well, pure abbreviations.
+01753	C	colour_chat	Every driver has a different style. Some smooth, some wild. Both can be fast.
+01754	C	colour_chat	Watching from here is the easy job. I'll take it.
+01755	C	colour_chat	Rally driving is controlled chaos. The emphasis is on controlled.
+01756	C	colour_chat	It's the bravery over blind crests that separates the very best.
+01757	C	colour_chat	You'd think it gets easier with experience. It doesn't. You just get faster.
+01758	C	colour_chat	A stage like this one stays with you for years.
+01759	C	colour_chat	I love how this sport rewards courage and punishes arrogance.
+01760	C	colour_chat	The modern drivers are incredible. So precise.
+01761	C	colour_chat	I'd say about half of rallying is in your head.
+01762	C	colour_chat	Funny thing about speed. It never feels fast enough when you're driving.
+01763	C	colour_chat	That's what I love about the daily. Anyone can be a hero, just for one stage.
+01764	L	switch_car	Let's see how this one is getting on.
+01765	L	switch_car	Another car to watch now.
+01766	L	switch_car	Let's swap over and join this driver.
+01767	L	switch_car	Let's go to this run, it's well under way.
+01768	L	switch_car	On to another car. Let's see the speed.
+01769	L	switch_car	Let's drop in on this driver.
+01770	L	switch_car	Now let's watch this one for a while.
+01771	L	switch_car	Here's another run for us to enjoy.
+01772	L	switch_car	We'll join this car on the stage now.
+01773	L	switch_car	Time for another car. Let's see what's happening.
+01774	L	switch_car	Let's go and check in on this run.
+01775	L	switch_car	And now, let's watch another one.
+01776	L	switch_car	Let's pick up the action with this car.
+01777	L	switch_car	A different driver now. Let's see how they're going.
+01778	L	switch_car	Let's ride along with this one for a bit.
+01779	L	launch	And they're away in a cloud of dust!
+01780	L	launch	Off the line and flying!
+01781	L	launch	And away! That's a lively start!
+01782	L	launch	Gone like a rocket!
+01783	L	launch	And off they go! Here comes the commitment!
+01784	L	launch	Away! Let's see where this one ends up!
+01785	L	launch	There they go, launched into the stage!
+01786	L	launch	And away we go! Every second counts now!
+01787	L	launch	Off the line, clean as a whistle!
+01788	L	launch	And they're off! Hold on to your hats!
+01789	L	launch	Up and running! Good start!
+01790	L	launch	And they're gone! Into the first corner!
+01791	L	launch	Away from the line, and it's game on!
+01792	L	launch	Off we go! The stage awaits!
+01793	L	launch	And away they go, straight into the rhythm!
+01794	L	split_fastest_small	A sliver ahead at the split!
+01795	L	split_fastest_small	Green at the split, the leader's time is under threat!
+01796	L	split_fastest_small	Just ahead at the split! Tremendous!
+01797	L	split_fastest_small	Up by a hair at the split!
+01798	L	split_fastest_small	On the right side of the clock at the split!
+01799	L	split_fastest_small	Ahead of the best at the split, by a few tenths!
+01800	L	split_fastest_small	Fractionally quicker at the split! This is getting good!
+01801	L	split_fastest_small	Green on the screen at the split!
+01802	L	split_fastest_small	That's a tiny gain at the split, but it's a gain!
+01803	L	split_fastest_small	Up at the split! The run of the day is on!
+01804	L	split_close	Barely anything in it at the split!
+01805	L	split_close	Just behind at the split! Fine margins indeed!
+01806	L	split_close	So close at the split, it's almost green!
+01807	L	split_close	Within a few tenths at the split!
+01808	L	split_close	Only just red at the split! Push on!
+01809	L	split_close	A tiny gap at the split, still very much alive!
+01810	L	split_close	Just down at the split, but this could still go green!
+01811	L	split_close	Hardly any time lost at the split!
+01812	L	split_close	Tenths in it at the split! Brilliant!
+01813	L	split_close	A whisker behind at the split. So tight!
+01814	L	split_down_small	Down at the split, but not by a lot.
+01815	L	split_down_small	A couple of seconds off at the split. Still a strong run.
+01816	L	split_down_small	Slightly behind at the split. Nothing to worry about yet.
+01817	L	split_down_small	Off the pace a little at the split.
+01818	L	split_down_small	Not quite there at the split. A bit of time to find.
+01819	L	split_down_small	A modest gap at the split.
+01820	L	split_down_small	Down by a second or two at the split. Fair enough.
+01821	L	split_down_small	A little red at the split. Plenty of stage left.
+01822	L	split_down_small	Just a touch slower at the split.
+01823	L	split_down_small	Behind at the split, but nicely placed.
+01824	L	split_down_med	Losing a few seconds at the split.
+01825	L	split_down_med	That's some time gone at the split.
+01826	L	split_down_med	Down a few at the split. Hmm.
+01827	L	split_down_med	Not a great split. Some seconds lost.
+01828	L	split_down_med	Off the pace at the split. A few seconds.
+01829	L	split_down_med	A bit of a gap at the split now.
+01830	L	split_down_med	Several seconds adrift at the split.
+01831	L	split_down_med	That split shows a few seconds lost.
+01832	L	split_down_med	It's slipping a bit at the split.
+01833	L	split_down_med	A few seconds behind at the split. Room to recover?
+01834	L	finish_fastest	They've done it! Top of the leaderboard!
+01835	L	finish_fastest	That's the best time today! Sensational driving!
+01836	L	finish_fastest	Fastest of all! What a stage!
+01837	L	finish_fastest	New fastest time! Brilliant from start to finish!
+01838	L	finish_fastest	The board has a new leader! Magnificent!
+01839	L	finish_fastest	Across the line with the fastest time! Mega!
+01840	L	finish_fastest	Top time! That's a run to remember!
+01841	L	finish_fastest	They've beaten everyone! Fastest time!
+01842	L	finish_fastest	A new benchmark! What a performance!
+01843	L	finish_fastest	Fastest! The run of the day, no question!
+01844	L	finish_podium	That's a top three time! Very nice!
+01845	L	finish_podium	On the podium today! Well driven!
+01846	L	finish_podium	A brilliant run, and it's top three!
+01847	L	finish_podium	Over the line, and that's a podium place!
+01848	L	finish_podium	Into the top three! Superb driving!
+01849	L	finish_podium	A podium time! They'll be smiling!
+01850	L	finish_podium	Right up there in the top three!
+01851	L	finish_podium	Podium! A really classy run!
+01852	L	finish_podium	Top three! They nailed it!
+01853	L	finish_podium	Across the line, and into the top three!
+01854	L	finish_top10	Into the top ten! Lovely run!
+01855	L	finish_top10	A top ten time. They'll take that.
+01856	L	finish_top10	Inside the top ten. Strong driving.
+01857	L	finish_top10	That's a top ten finish! Nicely done.
+01858	L	finish_top10	Over the line, top ten! Good stuff.
+01859	L	finish_top10	Top ten on the board. Well driven.
+01860	L	finish_top10	A good, solid top ten time.
+01861	L	finish_top10	Through the finish, and into the top ten!
+01862	L	finish_top10	Inside the top ten! That's a strong run.
+01863	L	finish_top10	Top ten! A run to be pleased with.
+01864	L	finish_mid	Across the line. Steady stuff.
+01865	L	finish_mid	That's the finish. A decent run.
+01866	L	finish_mid	Over the line, car in one piece.
+01867	L	finish_mid	Finished. Not the fastest, but clean.
+01868	L	finish_mid	Through the finish. A fair result.
+01869	L	finish_mid	Home and dry. Middle of the order.
+01870	L	finish_mid	Across the line. They'll want a bit more tomorrow.
+01871	L	finish_mid	That's a finish. Sensible driving.
+01872	L	finish_mid	Over the line. Solid, if not spectacular.
+01873	L	finish_mid	Home. A respectable time on the board.
+01874	L	stop	Oh, they've stopped on the stage!
+01875	L	stop	Oh no, the car's not moving!
+01876	L	stop	They've ground to a halt!
+01877	L	stop	Stopped! Something's gone wrong!
+01878	L	stop	Oh dear, they've stopped!
+01879	L	stop	The car's stopped! What's happened there?
+01880	L	stop	Oh! Stopped dead on the stage!
+01881	L	stop	Trouble! The car is stationary!
+01882	L	stop	Oh no, they're stuck out there!
+01883	L	stop	Stopped! The clock keeps ticking!
+01884	L	moving_again	They're on the move again!
+01885	L	moving_again	Back on the road and going!
+01886	L	moving_again	And they're away again! Good!
+01887	L	moving_again	Moving again! Not giving up!
+01888	L	moving_again	They've got going again!
+01889	L	moving_again	Back in action! Let's go!
+01890	L	moving_again	And off they go again!
+01891	L	moving_again	Moving! Brilliant!
+01892	L	moving_again	Going again! That's the spirit!
+01893	L	moving_again	They're back on it!
+01894	L	waiting	Nobody on the stage for the moment. We'll be back with the next car soon.
+01895	L	waiting	A quiet spell. Let's look at how things stand.
+01896	L	waiting	No one driving right now, but someone always turns up.
+01897	L	waiting	The stage is resting for a moment. Not for long, I suspect.
+01898	L	waiting	Waiting for the next driver to roll up to the start.
+01899	L	waiting	It's gone quiet. The leaderboard's still worth a look.
+01900	L	waiting	Nobody on the road just now. Let's review the times.
+01901	L	waiting	A gap between cars. Plenty to talk about.
+01902	L	waiting	Still waiting on the next runner. Patience.
+01903	L	waiting	The stage is empty, for now.
+01904	L	waiting	A moment's peace on the stage.
+01905	L	waiting	No cars on the road. Time to look at the leaders.
+01906	L	waiting	We'll pick up the next car as soon as it starts.
+01907	L	waiting	Quiet on the stage. Let's enjoy the replays of the leaders.
+01908	L	waiting	Nobody out there right now. The next brave one will be along.
+01909	C	colour_studio	I'd love to know what the leader had for breakfast. That time is ridiculous.
+01910	C	colour_studio	Look at those gaps. Somebody's found a secret in that middle part.
+01911	C	colour_studio	The best runs today have one thing in common: no big mistakes.
+01912	C	colour_studio	It's amazing how close the top of the board is.
+01913	C	colour_studio	You can tell this stage rewards bravery. Look at the top times.
+01914	C	colour_studio	Those leading times weren't luck. That's pure commitment.
+01915	C	colour_studio	The daily always throws up a surprise or two.
+01916	C	colour_studio	If I were coaching, I'd tell them to study the leader's line through that section.
+01917	C	colour_studio	A good time today is all about the second half of the stage.
+01918	C	colour_studio	The gaps grow in the tricky sections. That's where the experts shine.
+01919	C	colour_studio	I think there's still a tenth or two left out there for somebody.
+01920	C	colour_studio	The board looks settled, but I've seen it change in a heartbeat.
+01921	C	colour_studio	It's a tough one today. The spread of times shows it.
+01922	C	colour_studio	Somebody out there is watching this and plotting their run tomorrow.
+01923	C	colour_studio	The leader's time will take some beating, I'll tell you that.
+01924	C	colour_studio	I love looking at these numbers. Every tenth tells a story.
+01925	C	colour_studio	You can see who took risks and who played it safe.
+01926	C	colour_studio	Fascinating stuff. The fastest drivers aren't fastest everywhere.
+01927	C	colour_studio	Consistency is underrated. A good run with no mistakes goes a long way.
+01928	C	colour_studio	It's always tighter at the top than you'd think.
+01929	C	stage_turini	This is the Col de Turini. One of the most famous roads in all of rallying.
+01930	C	stage_turini	From La Bollène-Vésubie up to the Turini, it's hairpin after hairpin after hairpin.
+01931	C	stage_turini	The Turini climbs to over sixteen hundred meters. Near the top, the grip can disappear completely.
+01932	C	stage_turini	They used to call the night stage here the Night of the Long Knives, for the headlights cutting through the hairpins.
+01933	C	stage_turini	Down towards Peïra Cava, the road drops away beside you. Don't look over the edge.
+01934	C	stage_turini	The Turini is all rhythm. Brake, turn, power, and do it forty more times.
+01935	C	stage_turini	It's narrow, it's twisty, and the walls on one side are as unforgiving as the drops on the other.
+01936	C	stage_turini	Every legend of the sport has driven over the Turini. Today it's our drivers' turn.
+01937	C	stage_sisteron	These are the roads around Sisteron, in the hills of Haute-Provence.
+01938	C	stage_sisteron	From Sisteron out towards St. Geniez, it's fast, flowing and very exposed.
+01939	C	stage_sisteron	Big open sweepers here, with ravines waiting for anyone who runs wide.
+01940	C	stage_sisteron	The Sisteron stages are faster than the Turini, but no less frightening.
+01941	C	stage_sisteron	Beautiful mountain roads through Provence, with the old citadel watching over the town.
+01942	C	stage_sisteron	Around Mézien the road tightens, and the rhythm changes completely.
+01943	C	stage_munster	We're in the Munster valley, in the Vosges mountains of Alsace.
+01944	C	stage_munster	Up towards the Petit Ballon, the road winds through forests and high pastures.
+01945	C	stage_munster	This is classic Alsace tarmac. Tight, twisty, and grippy, until you hit the dirt someone's dragged out of a cut.
+01946	C	stage_munster	Through Luttenbach and up into the hills. Narrow roads, and very little run-off.
+01947	C	stage_munster	The Munster valley is beautiful. Cheese, wine and some extremely fast corners.
+01948	C	stage_munster	Climbing or descending, the Munster roads never let you relax.
+01949	C	stage_saverne	These are the forest roads around Saverne, in the northern Vosges.
+01950	C	stage_saverne	Through the trees towards Obersteigen. Fast, shaded and slippery in places.
+01951	C	stage_saverne	The road follows the Mossig river for a while. Beautiful to look at, tricky to drive.
+01952	C	stage_saverne	Saverne's forest roads are narrow and dark under the trees. The grip changes all the time.
+01953	C	stage_saverne	Plenty of fast, flowing corners here, broken up by a few nasty tight ones.
+01954	C	stage_elatia	This is Elatia, in the mountains of central Greece. Rough, rocky gravel.
+01955	C	stage_elatia	From Elatia towards Zeli, the road climbs through pine and rock.
+01956	C	stage_elatia	The stones here are sharp. One wrong line and you're changing a tire.
+01957	C	stage_elatia	Elatia is a car breaker. The surface gets rougher with every car that passes.
+01958	C	stage_elatia	Big climbs, loose rock, and the dust hangs in the air for ages.
+01959	C	stage_loutraki	We're above Loutraki, near Corinth, with the sea glittering below.
+01960	C	stage_loutraki	From Loutraki towards Aghii Theodori, it's rocky hillside gravel all the way.
+01961	C	stage_loutraki	Beautiful views of the gulf from up here, not that the drivers will be looking.
+01962	C	stage_loutraki	The Loutraki roads are rough, twisty and hot. Tough on the car, tough on the driver.
+01963	C	stage_loutraki	Narrow ledges cut into the hillside. Keep it on the road, whatever happens.
+01964	C	stage_hafren_n	This is Hafren forest, in mid-Wales. Hafren is the Welsh name for the River Severn, which starts up here.
+01965	C	stage_hafren_n	From Cwmbiga towards Afon Biga, it's quick, flowing forest gravel.
+01966	C	stage_hafren_n	Hafren is one of the great Welsh forests. Fast crests, tight junctions and trees everywhere.
+01967	C	stage_hafren_n	Through Fedw Fain and on through the pines. You need total trust in the notes here.
+01968	C	stage_hafren_n	The Hafren roads are narrow, often wet, and absolutely magnificent.
+01969	C	stage_hafren_n	Past Banc Gwyn, the road opens up, and the speeds go through the roof.
+01970	C	stage_hafren_s	The southern side of Hafren forest now, down towards the Severn.
+01971	C	stage_hafren_s	From Afon Bidno to the Severn, it's a long, fast and demanding stage.
+01972	C	stage_hafren_s	Hafren South has some of the quickest gravel in Wales. Big crests, big commitment.
+01973	C	stage_hafren_s	The forest closes in here. Blink and you've missed a braking point.
+01974	C	stage_hafren_s	It's a long one through the Welsh forest. Concentration from start to finish.
+01975	C	stage_vargasen	These are the snowy roads of Vargåsen, in Värmland, the heartland of the Swedish Rally.
+01976	C	stage_vargasen	Vargåsvägen is fast, frozen and lined with snow banks.
+01977	C	stage_vargasen	Through the forests towards Ransbysätter. Long, quick corners and very little grip.
+01978	C	stage_vargasen	Värmland is where Swedish rallying lives. The locals know every snow bank by name.
+01979	C	stage_vargasen	Lean on the banks if you dare. Hook one and it'll spit you into the trees.
+01980	C	stage_fredriksberg	This is Fredriksberg, deep in the Swedish forest.
+01981	C	stage_fredriksberg	Up over Yxtjärnshöjden, the road crests and drops through the snow.
+01982	C	stage_fredriksberg	Towards Gravendal, it's narrow, fast and really wintry.
+01983	C	stage_fredriksberg	These forest roads are quick, but the snow banks are high and the trees are close.
+01984	C	stage_fredriksberg	A real Swedish classic. Frozen gravel, deep snow and spectacular speed.
+01985	C	stage_london	It's Westminster! Past the Houses of Parliament, flat out.
+01986	C	stage_london	Rallying past Big Ben. I never thought I'd say that on air.
+01987	C	stage_london	The service park is on Horse Guards Parade. You couldn't make it up.
+01988	C	stage_london	London's streets are lined with barriers, and there's no run-off whatsoever.
+01989	C	stage_london	Kerbs, walls and very famous buildings. Precision is everything in the city.
+01990	C	stage_london	Tight junctions, long straights and the river right beside you. What a stage.
+01991	C	stage_lousa	This is Lousã, in the mountains of central Portugal.
+01992	C	stage_lousa	The Serra da Lousã. Forest roads, schist villages and steep drops.
+01993	C	stage_lousa	These Portuguese roads are rally royalty. Narrow, twisty and utterly thrilling.
+01994	C	stage_lousa	Lousã is all about rhythm through the trees. Find it, and you'll fly.
+01995	C	stage_lousa	The crowds would be ten deep on these roads. The atmosphere in Portugal is something else.
+01996	C	stage_thierache	This is the Thiérache, in the far north of France. Farmland, hedgerows and narrow lanes.
+01997	C	stage_thierache	From Braye-en-Thiérache to Harcigny, it's quick little country roads.
+01998	C	stage_thierache	The Thiérache is famous for its fortified churches. Today it's the corners we're interested in.
+01999	C	stage_thierache	Narrow, bumpy and fast. Real French club rallying country.
+02000	C	stage_thierache	These lanes look gentle. Then you see the ditches.
+02001	C	stage_erables	The Chemin des Érables. A maple-lined lane in the Thiérache.
+02002	C	stage_erables	It's a narrow farm track, and those ruts will pull the car wherever they want.
+02003	C	stage_erables	A short, sharp stage through the French countryside. No room to breathe.
+02004	C	stage_erables	Beautiful trees, beautiful views, and a very unforgiving surface.
+02005	C	stage_chile	We're in the Biobío region of Chile. Fast gravel through the forests.
+02006	C	stage_chile	Chilean gravel is quick and flowing, through pine and eucalyptus.
+02007	C	stage_chile	These roads near Concepción are some of the fastest in the world.
+02008	C	stage_chile	Big speeds, long corners and a lot of commitment needed in Chile.
+02009	C	stage_catalunya	This is Catalunya, in Spain. Smooth tarmac and fast, sweeping corners.
+02010	C	stage_catalunya	Catalan roads are like a racing circuit, just a lot narrower.
+02011	C	stage_catalunya	Through the hills near Riudecanyes and Savallà. Real Spanish tarmac.
+02012	C	stage_catalunya	On these roads it's all about precision and very late braking.
+02013	C	stage_corsica	This is Corsica. The island of ten thousand corners.
+02014	C	stage_corsica	Up near Pietrosella, the road hugs the mountainside above the sea.
+02015	C	stage_corsica	Corsican tarmac is twisty, narrow and endless. A true test of rhythm.
+02016	C	stage_corsica	Guardrails, cliffs and a view of the Mediterranean. Just don't look at it.
+02017	C	stage_greece_wrc	This is Paleohori, in Greece. Rough, rocky Acropolis country.
+02018	C	stage_greece_wrc	Big rocks, deep ruts and searing heat. It's a brutal stage.
+02019	C	stage_greece_wrc	Treat the car kindly here, or you won't make it to the finish.
+02020	C	stage_kenya	It's Kenya! The Safari Rally, in the Rift Valley near Naivasha.
+02021	C	stage_kenya	Watch out for the fesh-fesh. That fine dust hides holes and rocks underneath.
+02022	C	stage_kenya	Out on the plains, you might share the stage with zebras and giraffes.
+02023	C	stage_kenya	The Safari is rough, fast and unpredictable. Survival first, speed second.
+02024	C	stage_kenya	Rocks, ruts and wildlife. Kenya has a bit of everything.
+02025	C	stage_mexico	This is Mexico, high in the mountains near León.
+02026	C	stage_mexico	Up at altitude, the air is thin, and the engines feel it.
+02027	C	stage_mexico	Mexican gravel is loose and quick, through cactus country.
+02028	C	stage_mexico	From El Chocolate to Ibarrilla, these are classic Rally Mexico roads.
+02029	C	stage_panzerplatte	This is Panzerplatte, on the military ranges in Germany.
+02030	C	stage_panzerplatte	Concrete slabs, built for tanks, and lined with huge rocks they call hinkelsteins.
+02031	C	stage_panzerplatte	Hit a hinkelstein and your rally is over. They do not move.
+02032	C	stage_panzerplatte	Panzerplatte is wide, fast and brutal. One of the scariest stages ever made.
+02033	C	stage_arganil	This is Arganil, a classic of the Rally de Portugal.
+02034	C	stage_arganil	Fast Portuguese gravel through the hills, and a lot of history.
+02035	C	stage_arganil	Arganil has hosted the world's best for decades. It's quick and very technical.
+02036	C	stage_umea	We're up near Umeå, in the north of Sweden. Snow everywhere.
+02037	C	stage_umea	Sävar and Brattby, the new home of the Swedish Rally. Real winter.
+02038	C	stage_umea	Up here, the snow banks are huge and the days are very short.
+02039	L	loc_thierache	We're in northern France today, in the Thiérache. Farm country, and some very fast little lanes.
+02040	L	loc_thierache	Welcome to the Thiérache, in the north of France. Narrow roads and big ditches.
+02041	L	loc_thierache	It's northern France today. Real club rally country.
+02042	L	loc_thierache	The French countryside today. Hedges, farms and a whole lot of speed.
+02043	L	loc_chile	We're in Chile today! Fast gravel through the southern forests.
+02044	L	loc_chile	Chile! Big speed, big trees, and long fast corners.
+02045	L	loc_chile	Welcome to Chile, where the gravel is quick and the forests go on forever.
+02046	L	loc_spain	We're in Spain today! Catalunya, and smooth, fast tarmac.
+02047	L	loc_spain	Catalunya! Spanish tarmac, and some of the best grip in rally.
+02048	L	loc_spain	Welcome to Spain. This is where tarmac specialists shine.
+02049	L	loc_corsica	Corsica! The island of ten thousand corners.
+02050	L	loc_corsica	We're on the island of Corsica today. Twisty tarmac, cliffs and the sea.
+02051	L	loc_corsica	Welcome to Corsica. If you love corners, you're going to love this.
+02052	L	loc_kenya	We're in Kenya! The Safari Rally! It doesn't get wilder than this.
+02053	L	loc_kenya	Welcome to Africa, and the legendary Safari Rally!
+02054	L	loc_kenya	It's Kenya today. Rough roads, wide open plains, and maybe a few zebras.
+02055	L	loc_mexico	We're in Mexico! High altitude, loose gravel and a lot of heat.
+02056	L	loc_mexico	Welcome to Mexico, way up in the mountains of Guanajuato.
+02057	L	loc_mexico	Mexico today. The air is thin, and the gravel is loose.
+02058	L	loc_germany	We're in Germany today, out on the Panzerplatte. Concrete, rocks and pure terror.
+02059	L	loc_germany	Welcome to Germany, and one of the most feared stages anywhere.
+02060	L	loc_germany	It's Germany. Tank roads and giant rocks. What could possibly go wrong?
+02061	L	loc_italy	We're in Italy today! Gravel, sunshine and some beautiful roads.
+02062	L	loc_italy	Welcome to Italy. Rough gravel and a lot of passion.
+02063	L	loc_italy	It's Italy, and the roads here are as dramatic as the scenery.
+02064	C	wx_clear	Not a cloud in the sky. Perfect visibility, and the road is bone dry.
+02065	C	wx_clear	Blue skies over the stage today. It's a day for attacking.
+02066	C	wx_clear	Bright and clear. The only thing to watch is the sun flickering through the trees.
+02067	C	wx_clear	It's dry and clear, so the grip will be about as good as it gets.
+02068	C	wx_clear	Glorious conditions. The stopwatch will be the only thing under pressure.
+02069	C	wx_clear	Clear weather, dry roads. This is when you find out who's really quick.
+02070	C	wx_cloud	A blanket of cloud over the stage, but it's staying dry for now.
+02071	C	wx_cloud	Grey and gloomy, but the road is dry, and that's what matters.
+02072	C	wx_cloud	Heavy cloud today. The light's a bit flat, so judging the crests is harder.
+02073	C	wx_cloud	Clouds rolling in over the hills. Let's hope they hold on to their rain.
+02074	C	wx_cloud	Overcast and cool. Decent grip, and no sun in the eyes.
+02075	C	wx_cloud	It's cloudy, but it's dry. Nobody will complain about that.
+02076	C	wx_fog	The fog is sitting low over the stage. Visibility is down to a few car lengths in places.
+02077	C	wx_fog	It's misty out there. The trees fade into gray after fifty meters.
+02078	C	wx_fog	Fog today. You'll hear the co-driver more than you'll see the road.
+02079	C	wx_fog	Patches of fog come and go. You go from clear to blind in a single corner.
+02080	C	wx_fog	In this fog, the braking boards appear out of nowhere.
+02081	C	wx_fog	It's a real pea-souper in places. Trust the notes, and keep the faith.
+02082	C	wx_lightrain	A little light rain falling. Just enough to make the road greasy.
+02083	C	wx_lightrain	It's drizzling. The worst kind of wet, really. Slippery, but it looks dry.
+02084	C	wx_lightrain	Light rain today. The grip comes and goes from corner to corner.
+02085	C	wx_lightrain	A few spots of rain on the windshield. The road's starting to shine.
+02086	C	wx_lightrain	It's damp out there. Not soaking, just treacherous.
+02087	C	wx_lightrain	Light rain. Enough to catch out anyone who thinks it's still dry.
+02088	C	wx_rain	It's really raining now. Standing water, spray, and very little grip.
+02089	C	wx_rain	Heavy rain on the stage. The puddles could pull the car off line.
+02090	C	wx_rain	It's pouring down. The wipers are working overtime in there.
+02091	C	wx_rain	Rain, and plenty of it. This is a day for the brave, and the careful.
+02092	C	wx_rain	In this rain, every braking zone becomes a guessing game.
+02093	C	wx_rain	Wet, wet, wet. Smooth inputs only. Anything sudden and you're off.
+02094	C	wx_storm	There's a storm over the stage! Thunder, lightning and torrential rain.
+02095	C	wx_storm	It's a full-blown storm out there. Visibility is terrible.
+02096	C	wx_storm	Rivers running across the road, rain lashing down. This is survival rallying.
+02097	C	wx_storm	A storm today! I wouldn't send my dog out in this, let alone a rally car.
+02098	C	wx_storm	Thunder rumbling over the hills. The drivers will be white-knuckled.
+02099	C	wx_storm	Storm conditions. Just finishing this one will be an achievement.
+02100	C	wx_lightsnow	A few flakes of snow drifting down. It's very pretty, and very slippery.
+02101	C	wx_lightsnow	Light snow falling. The road is getting a dusting of white.
+02102	C	wx_lightsnow	Snowflakes in the headlights. The grip is changing by the minute.
+02103	C	wx_lightsnow	It's lightly snowing. Not much yet, but enough to keep everyone honest.
+02104	C	wx_lightsnow	A gentle snowfall today. Gorgeous to watch, tricky to drive in.
+02105	C	wx_snow	It's snowing hard now. The road is disappearing under a white blanket.
+02106	C	wx_snow	Heavy snow on the stage. Finding the edge of the road is half the battle.
+02107	C	wx_snow	Snow coming down thick and fast. The ruts will be filling in as we watch.
+02108	C	wx_snow	In this snow, you can lose the road completely on a crest.
+02109	C	wx_snow	Heavy snowfall today. Real winter rallying.
+02110	C	wx_blizzard	It's a blizzard out there! You can barely see the hood.
+02111	C	wx_blizzard	A full blizzard on the stage. This is madness, glorious madness.
+02112	C	wx_blizzard	Snow blowing sideways, visibility almost zero. Only the brave, or the mad, will be quick.
+02113	C	wx_blizzard	Blizzard conditions! Just keeping it on the road is a triumph.
+02114	C	wx_blizzard	I can barely see the car, and I'm watching on a screen. What must it be like in there?
+02115	C	tod_midday	Midday on the stage. The sun is high, so the shadows are short.
+02116	C	tod_midday	It's the middle of the day. Plenty of light, and nowhere to hide.
+02117	C	tod_midday	High noon on the stage. Good light, good visibility.
+02118	C	tod_midday	Lunchtime. Well, for us. The drivers have other things on their minds.
+02119	C	tod_afternoon	Afternoon on the stage. The sun's starting to dip behind the trees.
+02120	C	tod_afternoon	It's mid-afternoon. The road has had all day to warm up.
+02121	C	tod_afternoon	Afternoon light. Watch for the low sun in the westward corners.
+02122	C	tod_afternoon	A beautiful afternoon for it. Long shadows starting to creep across the road.
+02123	C	tod_evening	Evening now. The light is fading, and the headlights are coming on.
+02124	C	tod_evening	It's getting late. Dark under the trees, and still some light in the sky.
+02125	C	tod_evening	An evening stage. That half-light is the hardest to read.
+02126	C	tod_evening	The sun's going down. Soon it'll be the headlights doing all the work.
+02127	C	tod_morning	Early morning, and there might still be a bit of frost in the shady corners.
+02128	C	tod_morning	It's a fresh morning on the stage. Cold air, cold tires.
+02129	C	tod_morning	Morning light, low and golden through the trees. Gorgeous, and blinding.
+02130	L	stop	And they've stopped! Somebody's admiring the scenery!
+02131	L	stop	Stopped! I think they've found a nice spot for a picnic!
+02132	L	stop	They've stopped! Maybe the co-driver needed a bathroom break?
+02133	L	stop	Oh, they've parked it! Nice view, wrong time!
+02134	L	stop	Stopped! The car has decided it's had enough for today!
+02135	L	stop	They've stopped! That's one way to make the clock look bad.
+02136	L	stop	And the car's stopped! Is that a scenic overlook? It is now!
+02137	L	stop	Stopped! Somewhere a tow truck driver just smiled.
+02138	L	reset	Back on the road! The trees will be talking about that one for weeks.
+02139	L	reset	A reset! That's the rally version of "I meant to do that."
+02140	L	reset	Off and back on! The hedge didn't want them anyway.
+02141	L	reset	They're back on the road! Nothing to see here, folks!
+02142	L	reset	That was an off! The local wildlife got a real surprise.
+02143	L	reset	A quick trip into the countryside, and back on the stage!
+02144	L	impact	Ooh! That's going to need more than duct tape!
+02145	L	impact	Bang! The insurance company just felt a chill.
+02146	L	impact	That's a hit! Somewhere, a team of mechanics just sighed very loudly.
+02147	L	impact	Ooh! Somebody's going to have some explaining to do!
+02148	L	impact	Contact! That'll buff right out. Probably. Maybe. No.
+02149	L	impact	That's a big hit! The car just lost a fight with the scenery!
+02150	L	big_moment	Whoa! I think I heard the co-driver scream from here!
+02151	L	big_moment	Ooh, that was close! The seat might need cleaning after that one!
+02152	L	big_moment	Big moment! The co-driver just aged five years!
+02153	L	big_moment	Whoa! That was more sideways than a crab!
+02154	L	big_moment	Ooh! They almost became a lawn ornament!
+02155	L	big_moment	That was wild! Even the camera flinched!
+02156	L	big_moment	Big moment! Somebody's heart rate just doubled!
+02157	L	jump	Big air! Somebody check if they've filed a flight plan!
+02158	L	jump	They're flying! Cabin crew, please prepare for landing!
+02159	L	jump	Airborne! That's frequent flyer miles, right there!
+02160	L	jump	Up, up and away! Is it a bird? Is it a plane? No, it's a rally car!
+02161	L	finish_slow	Across the line. Well, they've had a good look at the scenery, at least.
+02162	L	finish_slow	Through the finish. Slow and steady wins the race. Just not this one.
+02163	L	finish_slow	Home at last. They got their money's worth out of that stage.
+02164	L	finish_slow	Finished! Hey, at least they made it. That counts for something.
+02165	L	finish_fastest	New fastest time! Somebody check that car for rocket boosters!
+02166	L	finish_fastest	Top of the board! I think the stopwatch needs a lie-down after that!
+02167	L	finish_fastest	The fastest time! The rest of the field just collectively groaned!
+02168	L	finish_fastest	That's the new benchmark! Everyone else, back to the drawing board!
+02169	L	funny_drive	You know, the trees on this stage have seen things. Terrible things.
+02170	L	funny_drive	I've driven my car faster than this. In my dreams, mostly.
+02171	L	funny_drive	Rally drivers: the only people who look at a ditch and think "racing line."
+02172	L	funny_drive	If my driving instructor could see this, they'd faint. Then they'd ask for lessons.
+02173	L	funny_drive	That co-driver is calmer than I am at a grocery store.
+02174	L	funny_drive	You know what they say. If you're in control, you're not going fast enough. Please don't quote me.
+02175	L	funny_drive	The car's moving around more than my uncle on a dance floor.
+02176	L	funny_drive	Somewhere out there, a farmer is wondering why his fence is shaking.
+02177	L	funny_drive	That's not a corner. That's a suggestion.
+02178	L	funny_drive	The brakes on that car are working harder than I do all week.
+02179	L	funny_drive	Imagine doing this on your morning commute. You'd be at work in eight minutes.
+02180	L	funny_drive	You couldn't pay me enough to sit in that passenger seat. Actually, you could. Name a price.
+02181	L	funny_drive	They're carrying more speed through here than my internet connection.
+02182	L	funny_drive	I'm getting motion sickness just watching this.
+02183	L	funny_drive	The trees are very close. Very, very close. Personal space, people!
+02184	L	funny_drive	I love this sport. Where else do people pay money to slide sideways into forests?
+02185	L	funny_drive	That car has been through more today than most cars see in a lifetime.
+02186	L	funny_drive	Every time they take a corner like that, a tire engineer smiles.
+02187	L	funny_drive	If you blinked, you missed about four corners there.
+02188	L	funny_drive	You know, the co-driver reads those notes at a speed that would win a rap battle.
+02189	C	colour_funny	I once tried a handbrake turn in a supermarket parking lot. I don't recommend it.
+02190	C	colour_funny	The co-driver's job is basically reading out loud while being thrown around a tumble dryer.
+02191	C	colour_funny	People ask me if rally drivers are brave or mad. I say, why not both?
+02192	C	colour_funny	I'd love to see what's on the onboard cameras. Mostly white knuckles, I suspect.
+02193	C	colour_funny	My mother still thinks rallying is a kind of protest march.
+02194	C	colour_funny	The only thing faster than that car is the co-driver's pulse.
+02195	C	colour_funny	I tried rallying once. The trees won. They usually do.
+02196	C	colour_funny	You know you're a rally fan when you slow down for a crest on the highway out of habit.
+02197	C	colour_funny	That car's had more air time today than some pilots.
+02198	C	colour_funny	I think the marshals have the best seats in the house. And the coldest.
+02199	C	colour_funny	A rally driver's favorite word? Flat. Their least favorite word? Also flat, when it's a tire.
+02200	C	colour_funny	Somebody once told me rallying is just driving to the shops very quickly. They were wrong, but I like it.
+02201	C	colour_funny	The co-driver's notes look like hieroglyphics. Beautiful, terrifying hieroglyphics.
+02202	C	colour_funny	I've seen calmer driving in a demolition derby. And I mean that as a compliment.
+02203	C	colour_funny	If those trees could vote, rallying would be banned by Tuesday.
+02204	C	colour_funny	Rally drivers don't brake. They just occasionally lose interest in going faster.
+02205	C	colour_funny	In rallying, a "small moment" is anything that doesn't involve a crane.
+02206	C	colour_funny	My GPS would have a breakdown trying to keep up with this.
+02207	C	colour_funny	I love how they call it a "stage." It's more like an obstacle course with a stopwatch.
+02208	C	colour_funny	You can always tell a rally driver at a party. They take the corners to the kitchen sideways.
+02209	C	colour_stop	I've had worse parking spots. Not many, but some.
+02210	C	colour_stop	At least they've got a beautiful view while they wait.
+02211	C	colour_stop	That's what we in the trade call an unscheduled sightseeing break.
+02212	C	colour_stop	The co-driver's probably reading out the notes for the hedge they're stuck in.
+02213	C	colour_reset	That's one way to explore the countryside.
+02214	C	colour_reset	They'll be telling everyone that was a shortcut. It wasn't.
+02215	C	colour_reset	Well, the trees will have a story to tell their grandchildren.
+02216	C	colour_jump	I think they've just qualified for a pilot's licence.
+02217	C	colour_jump	That's the kind of jump that makes your fillings rattle.
+02218	C	colour_jump	Air traffic control will be wanting a word.
+02219	C	carx_AlfaRomeoGTA1300	The Alfa Romeo GTA Junior. GTA stands for Gran Turismo Alleggerita. Lightened, in other words.
+02220	C	carx_AlfaRomeoGTA1300	Alfa built the GTA with aluminum body panels to save weight. Every kilo counts.
+02221	C	carx_AlfaRomeoGTA1300	A one point three liter twin-cam, revving its heart out. That engine note is pure Italian opera.
+02222	C	carx_AlfaRomeoGTA1300	The GTA was a giant-killer in touring car racing in the late sixties. Small car, huge spirit.
+02223	C	carx_MiniCooperS1275	The Mini Cooper S. Alec Issigonis designed it, John Cooper made it fast.
+02224	C	carx_MiniCooperS1275	The little Mini won the Monte Carlo Rally three times in the sixties. A real David and Goliath story.
+02225	C	carx_MiniCooperS1275	In 1966 the Minis finished first, second and third on the Monte, and were all disqualified over their headlights. Rallying's most famous row.
+02226	C	carx_MiniCooperS1275	Front-wheel drive, tiny wheels, and it could embarrass cars with three times the power.
+02227	C	carx_MiniCooperS1275	The Mini is the car that showed the world a small car could win big rallies.
+02228	C	carx_AlpineA110	The Alpine A110. Built in Dieppe, light as a feather, with its engine hanging out the back.
+02229	C	carx_AlpineA110	In 1973 Alpine won the very first World Rally Championship for manufacturers with this car.
+02230	C	carx_AlpineA110	A fibreglass body on a steel backbone. It weighs about as much as a family sofa. Well, nearly.
+02231	C	carx_AlpineA110	The Berlinette won the Monte Carlo Rally in 1971 and again in 1973. A French icon.
+02232	C	carx_AlpineA110	Rear-engined and twitchy, the A110 rewards a brave right foot and quick hands.
+02233	C	carx_AudiQuattroGr4	The Audi Quattro. The car that changed rallying forever with four-wheel drive.
+02234	C	carx_AudiQuattroGr4	When the Quattro arrived in 1980, everyone else suddenly looked very old-fashioned.
+02235	C	carx_AudiQuattroGr4	In 1981, Michèle Mouton won in Sanremo in a Quattro, the first woman to win a World Championship rally.
+02236	C	carx_AudiQuattroGr4	Five-cylinder turbo, permanent four-wheel drive, and a warble you'll never forget.
+02237	C	carx_AudiQuattroGr4	Hannu Mikkola took the world title in a Quattro in 1983. A legend of a car.
+02238	C	carx_Fiat124Abarth	The Fiat 124 Abarth. A little Italian spider, turned into a real rally weapon.
+02239	C	carx_Fiat124Abarth	Abarth tuned the twin-cam engine and gave it a hardtop. Rear-wheel drive, of course.
+02240	C	carx_Fiat124Abarth	The 124 Abarth was Fiat's rally car in the early seventies, before the 131 came along.
+02241	C	carx_Fiat124Abarth	Light, nimble and loud. A real seventies rally hero.
+02242	C	carx_Fiat131Abarth	The Fiat 131 Abarth. It looks like a family saloon, and it won three world titles for Fiat.
+02243	C	carx_Fiat131Abarth	Fiat took the manufacturers' crown with the 131 in 1977, 1978 and 1980.
+02244	C	carx_Fiat131Abarth	Walter Röhrl won the drivers' title in a 131 Abarth in 1980.
+02245	C	carx_Fiat131Abarth	Underneath that boxy shape, it's rear-wheel drive and sideways at every opportunity.
+02246	C	carx_Fiat131Abarth	Markku Alén and the 131. One of the great partnerships of the seventies.
+02247	C	carx_LanciaFulviaHF	The Lancia Fulvia HF. A narrow-angle V4 and front-wheel drive. Very clever, very Lancia.
+02248	C	carx_LanciaFulviaHF	Sandro Munari won the 1972 Monte Carlo Rally in a Fulvia. A huge underdog win.
+02249	C	carx_LanciaFulviaHF	The Fulvia won Lancia the international championship for manufacturers in 1972, before the WRC even began.
+02250	C	carx_LanciaFulviaHF	It's small, it's elegant, and on a twisty road it's an absolute jewel.
+02251	C	carx_LanciaStratosHF	The Lancia Stratos. The first car ever designed purely to win rallies.
+02252	C	carx_LanciaStratosHF	Bertone styled it, and it has a Ferrari Dino V6 behind the seats. What a recipe.
+02253	C	carx_LanciaStratosHF	The Stratos won the world manufacturers' title three years running, from 1974 to 1976.
+02254	C	carx_LanciaStratosHF	Sandro Munari won the Monte Carlo Rally three times in a row with the Stratos.
+02255	C	carx_LanciaStratosHF	It's short, wide and wedge-shaped, and it's famously twitchy. Only the brave go quick in a Stratos.
+02256	C	carx_LanciaRally037Evo2	The Lancia 037. The last rear-wheel drive car to win the world manufacturers' title, in 1983.
+02257	C	carx_LanciaRally037Evo2	In 1983, the 037 beat the four-wheel drive Audis. Nobody thought it could be done.
+02258	C	carx_LanciaRally037Evo2	A supercharged engine in the middle, and a body that looks like a sculpture.
+02259	C	carx_LanciaRally037Evo2	Walter Röhrl and Markku Alén drove the 037 in its glory days.
+02260	C	carx_LanciaRally037Evo2	Rear-wheel drive in the Group B era. That takes real skill to drive quickly.
+02261	C	carx_LanciaDeltaS4	The Lancia Delta S4. Supercharged and turbocharged at the same time. Pure Group B madness.
+02262	C	carx_LanciaDeltaS4	The supercharger fills in at low revs, the turbo takes over at the top. No lag, just savage power.
+02263	C	carx_LanciaDeltaS4	The S4 won on its very first World Championship rally, the RAC Rally in Britain, in 1985.
+02264	C	carx_LanciaDeltaS4	Henri Toivonen and the S4. One of the most spectacular combinations rallying has ever seen.
+02265	C	carx_LanciaDeltaS4	A spaceframe chassis, four-wheel drive and a mid-mounted engine. It shares nothing but its name with the road car.
+02266	C	carx_LanciaDeltaS4Evo2	The Delta S4 Evo2. A glimpse of Group S, the class that was meant to follow Group B.
+02267	C	carx_LanciaDeltaS4Evo2	Group S was supposed to start in 1988, but it was cancelled before it ever began.
+02268	C	carx_LanciaDeltaS4Evo2	This is the what-if car. What if Group B had never stopped? It might have looked like this.
+02269	C	carx_LanciaDeltaS4Evo2	Even more power, even more aero. A monster that never got to race for real.
+02270	C	carx_LanciaDeltaIntegraleEvo	The Lancia Delta Integrale. Six manufacturers' titles in a row, from 1987 to 1992. Unmatched.
+02271	C	carx_LanciaDeltaIntegraleEvo	The Integrale is the most successful car in the history of the World Championship manufacturers' title.
+02272	C	carx_LanciaDeltaIntegraleEvo	Juha Kankkunen and Miki Biasion both won world titles in a Delta.
+02273	C	carx_LanciaDeltaIntegraleEvo	The Italians call the Evo the Deltona. Big arches, big wing, big reputation.
+02274	C	carx_LanciaDeltaIntegraleEvo	Turbo, four-wheel drive and a boxy hatchback. It's the poster on a million bedroom walls.
+02275	C	carx_SubaruImprezaS3	The Subaru Impreza. Blue and yellow, and a boxer engine burbling away.
+02276	C	carx_SubaruImprezaS3	Subaru won three manufacturers' titles in a row with the Impreza, from 1995 to 1997.
+02277	C	carx_SubaruImprezaS3	Colin McRae won the 1995 world title in an Impreza. Flat out, always.
+02278	C	carx_SubaruImprezaS3	That flat-four engine gives the Impreza its famous rumble. You hear it before you see it.
+02279	C	carx_SubaruImprezaS3	The Impreza made rallying a household name in Britain in the nineties.
+02280	C	carx_Peugeot306IIMaxiKitCar	The Peugeot 306 Maxi. A front-wheel drive kit car that could beat four-wheel drive cars on tarmac.
+02281	C	carx_Peugeot306IIMaxiKitCar	Two liters, revving to the moon, with huge brakes and wide arches. A real giant-killer.
+02282	C	carx_Peugeot306IIMaxiKitCar	On a twisty tarmac stage, the 306 Maxi could run with the World Rally Cars.
+02283	C	carx_Peugeot306IIMaxiKitCar	Light, nimble and incredibly loud. The kit cars of the nineties were something special.
+02284	C	carx_Peugeot206	The Peugeot 206 WRC. Three manufacturers' titles in a row, from 2000 to 2002.
+02285	C	carx_Peugeot206	Marcus Grönholm won the world title in the 206 in 2000 and again in 2002.
+02286	C	carx_Peugeot206	The road car was too short for the rules, so Peugeot built a version with longer bumpers. Problem solved.
+02287	C	carx_Peugeot206	Small, agile and fantastic on gravel. The 206 was the car to beat at the turn of the century.
+02288	C	carx_CitroenXsaraWRC	The Citroën Xsara WRC. The car that launched the Sébastien Loeb era.
+02289	C	carx_CitroenXsaraWRC	Loeb won his first three world titles with the Xsara, from 2004 to 2006.
+02290	C	carx_CitroenXsaraWRC	Citroën won the manufacturers' title three years running with the Xsara.
+02291	C	carx_CitroenXsaraWRC	It was superb on tarmac. On a sealed road, the Xsara was almost unbeatable.
+02292	C	carx_VWPoloGTIR5	The Volkswagen Polo GTI R5. Built after Volkswagen won four world titles in a row with the Polo R WRC.
+02293	C	carx_VWPoloGTIR5	A Rally2 car with a turbocharged engine and four-wheel drive. Quick and very well balanced.
+02294	C	carx_VWPoloGTIR5	The Polo R5 brought Volkswagen's world-title know-how to customer teams.
+02295	C	carx_VWPoloGTIR5	It's beautifully engineered. A lot of drivers say it's one of the nicest Rally2 cars to drive.
+02296	C	carx_HyundaiI20NRally2	The Hyundai i20 N Rally2. Built by Hyundai's motorsport team in Germany.
+02297	C	carx_HyundaiI20NRally2	A one point six turbo, four-wheel drive and a sequential gearbox. Modern Rally2 at its best.
+02298	C	carx_HyundaiI20NRally2	The i20 N Rally2 is a regular front-runner in championships all over the world.
+02299	C	carx_HyundaiI20NRally2	It's stable, it's quick, and it rewards a smooth driver.
+02300	C	carx_SkodaFabiaRSRally2	The Škoda Fabia RS Rally2. The latest in a family that has won more Rally2 events than any other.
+02301	C	carx_SkodaFabiaRSRally2	Škoda's Fabia rally cars are the backbone of Rally2 grids everywhere.
+02302	C	carx_SkodaFabiaRSRally2	A turbocharged one point six, four-wheel drive, and a chassis that just loves to be pushed.
+02303	C	carx_SkodaFabiaRSRally2	The Fabia is the car most young rally drivers dream of getting their hands on.
+02304	C	carx_Peugeot208Rally4	The Peugeot 208 Rally4. A three-cylinder turbo, front-wheel drive, and a whole lot of fun.
+02305	C	carx_Peugeot208Rally4	The 208 Rally4 is where many young drivers start their careers.
+02306	C	carx_Peugeot208Rally4	It's not about power in a Rally4. It's about keeping every bit of momentum.
+02307	C	carx_Peugeot208Rally4	Small, light and sneaky. The 208 Rally4 punches well above its weight.
+02308	C	colour_fact	The very first Monte Carlo Rally was held back in 1911.
+02309	C	colour_fact	The World Rally Championship began in 1973. Alpine won the first manufacturers' title.
+02310	C	colour_fact	Group B ran from 1982 to 1986. Some of the most powerful rally cars ever built.
+02311	C	colour_fact	Walter Röhrl won the Monte Carlo Rally four times, with four different manufacturers.
+02312	C	colour_fact	Juha Kankkunen won four world titles, with three different manufacturers.
+02313	C	colour_fact	Tommi Mäkinen won four world titles in a row, from 1996 to 1999.
+02314	C	colour_fact	Sébastien Loeb won nine world titles in a row. Nine! From 2004 to 2012.
+02315	C	colour_fact	In 2022, Kalle Rovanperä became the youngest world champion ever, at just twenty-two.
+02316	C	colour_fact	Michèle Mouton finished runner-up in the 1982 world championship. A true pioneer.
+02317	C	colour_fact	Carlos Sainz won the world title in 1990 and in 1992.
+02318	C	colour_fact	Colin McRae became Britain's first world rally champion in 1995.
+02319	C	colour_fact	Richard Burns won the world title in 2001. Two British champions in seven years.
+02320	C	colour_fact	The Safari Rally in Kenya came back to the World Championship in 2021, after nearly twenty years away.
+02321	C	colour_fact	Rally Finland is famous for its jumps. Some cars fly for more than forty meters.
+02322	C	colour_fact	Pace notes are written on a slow drive through the stage before the rally. Then you trust them at full speed.
+02323	C	colour_fact	On a real rally, the stages are public roads, closed off just for the event.
+02324	C	colour_fact	Many crews grade corners on a scale in their notes. In a lot of systems, a six is fast and a one is very slow.
+02325	C	colour_fact	The Monte Carlo Rally can have dry tarmac, ice and snow, all on the same stage.
+02326	C	colour_fact	The Col de Turini was famous for its night stages, with thousands of fans lining the hairpins.
+02327	C	colour_fact	Wales Rally GB was the final round of the championship for many years. Cold, wet and decisive.
+02328	C	colour_fact	The Swedish Rally is the championship's winter classic, on snow and ice. Studded tires are a must.
+02329	C	colour_fact	A modern rally tire for snow can have hundreds of metal studs in it.
+02330	C	colour_fact	Hannu Mikkola won the 1983 world title in the Audi Quattro, after years of trying.
+02331	C	colour_fact	Lancia's Delta won six manufacturers' titles in a row. Nobody has matched that run.
+02332	C	colour_fact	In the old days, rally cars were driven to the start on public roads. Many still are.
+02333	C	colour_fact	Audi made four-wheel drive a winner in the World Championship in 1981. Everyone followed.
+02334	C	colour_fact	Rally Portugal once drew some of the biggest crowds in motorsport. The fans stood right on the road.
+02335	C	colour_fact	The Acropolis Rally in Greece is known as one of the roughest rallies on the calendar.
+02336	C	colour_fact	Group A replaced Group B as the top class from 1987.

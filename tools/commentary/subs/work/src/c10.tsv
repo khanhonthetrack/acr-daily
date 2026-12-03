@@ -1,0 +1,1602 @@
+13680	C	j_hot_sunburn	That's very kind. What kind of hat?
+13681	J	j_hot_sunburn	It's a giant sombrero with a rally car on it.
+13682	L	j_hot_sunburn	Please send us a picture.
+13683	J	j_hot_sunburn	The camera's on me right now, David. Look!
+13684	C	j_hot_sunburn	Oh, Jimmie. It suits you.
+13685	J	j_hot_sunburn	Thank you! I'm keeping it! Back to the booth!
+13686	L	j_cold_freezing	Jimmie, are you warm enough down there?
+13687	J	j_cold_freezing	David, I can't feel my toes. Or my nose. Or my microphone hand.
+13688	C	j_cold_freezing	Did you bring gloves?
+13689	J	j_cold_freezing	I brought one glove, Ava. The other one is in the car. Somewhere.
+13690	L	j_cold_freezing	One glove! Classic Jimmie!
+13691	J	j_cold_freezing	The fans are amazing though. Somebody gave me hot soup!
+13692	C	j_cold_freezing	What kind of soup?
+13693	J	j_cold_freezing	I don't know, but it's the best soup I've ever had!
+13694	L	j_cold_freezing	That's the rally spirit right there.
+13695	J	j_cold_freezing	Back to you! I'm going to stand next to that soup!
+13696	L	j_cold_snow	Jimmie, what's it like down by the snow banks?
+13697	J	j_cold_snow	Beautiful, David! And freezing! Every car throws snow all over us!
+13698	C	j_cold_snow	Are you standing too close?
+13699	J	j_cold_snow	Probably! I just got hit by a wave of snow from the last car!
+13700	L	j_cold_snow	Live on air?
+13701	J	j_cold_snow	Live on air! I look like a snowman now!
+13702	C	j_cold_snow	Snowy McFlatout the Third.
+13703	C	j_cold_snow	Long story, Jimmie. Ask David.
+13704	L	j_cold_snow	Later, Jimmie. Go and warm up!
+13705	J	j_cold_breath	Ava, David, can you see my breath? It's like a little cloud!
+13706	C	j_cold_breath	We can, Jimmie. You look frozen.
+13707	J	j_cold_breath	I'm fine! I'm wearing three jackets!
+13708	L	j_cold_breath	Three?
+13709	J	j_cold_breath	One of them belongs to a marshal. He's very nice.
+13710	C	j_cold_breath	Is the marshal cold now?
+13711	J	j_cold_breath	He says he's tougher than me. He's probably right.
+13712	L	j_cold_breath	Give him his jacket back, Jimmie!
+13713	J	j_cold_breath	After the next car! I promise!
+13714	C	j_cold_breath	Back to the booth then, before you freeze.
+13715	L	j_rain_soaked	Jimmie, you look a little wet.
+13716	J	j_rain_soaked	A little, David? I'm completely soaked!
+13717	C	j_rain_soaked	Where's your umbrella?
+13718	J	j_rain_soaked	It blew away, Ava! It's somewhere in the next valley now.
+13719	L	j_rain_soaked	You need one of Ava's British umbrellas.
+13720	C	j_rain_soaked	You can borrow my spare next time, Jimmie.
+13721	J	j_rain_soaked	You have a spare?
+13722	C	j_rain_soaked	I always have a spare.
+13723	J	j_rain_soaked	Ava, you're a hero.
+13724	L	j_rain_soaked	The fans must be soaked too.
+13725	J	j_rain_soaked	They don't care! They're dancing in the puddles!
+13726	C	j_rain_soaked	That's the spirit!
+13727	J	j_rain_soaked	Back to you! I'm going to dance too!
+13728	J	j_rain_splash	Guys! Guys! A car just went past and splashed the whole crowd!
+13729	L	j_rain_splash	Including you?
+13730	J	j_rain_splash	Including me! I've got gravel in my ear!
+13731	C	j_rain_splash	Are you okay?
+13732	J	j_rain_splash	I'm great! Everyone's cheering!
+13733	L	j_rain_splash	That's rally, Jimmie.
+13734	J	j_rain_splash	That's rally, David! Muddy, wet, and amazing!
+13735	C	j_rain_splash	Go and dry off, Jimmie.
+13736	J	j_rain_splash	There's no such thing as dry today, Ava! Back to you!
+13737	L	j_night_lights	Jimmie, what's it like at the stage at night?
+13738	J	j_night_lights	Magical, David. Everyone's holding flashlights and phones in the air.
+13739	C	j_night_lights	That sounds beautiful.
+13740	J	j_night_lights	And when the cars come, you see the lights in the trees long before you hear them.
+13741	L	j_night_lights	Like a spaceship.
+13742	J	j_night_lights	Exactly! Ava, you'd love it.
+13743	C	j_night_lights	I've always loved night stages.
+13744	J	j_night_lights	Somebody's grilling sausages too. The smell is incredible.
+13745	L	j_night_lights	Of course you found the food, Jimmie.
+13746	J	j_night_lights	I always find the food, David! Back to you!
+13747	J	j_night_scare	David, Ava, something just moved in the trees behind me!
+13748	C	j_night_scare	Jimmie, are you okay?
+13749	J	j_night_scare	Oh, it's fine. It's a fox! Just a fox!
+13750	L	j_night_scare	You screamed, Jimmie!
+13751	J	j_night_scare	I did not scream. I made a surprised journalist noise.
+13752	C	j_night_scare	It was a scream, Jimmie.
+13753	J	j_night_scare	Okay, it was a small scream.
+13754	L	j_night_scare	Is the fox okay?
+13755	J	j_night_scare	The fox is fine. The fox is watching the rally. Very calm fox.
+13756	C	j_night_scare	Smarter than all of us.
+13757	J	j_night_scare	Back to you, guys!
+13758	L	j_morning_coffee	Good morning, Jimmie! You're up early.
+13759	J	j_morning_coffee	I've been here since five, David! I've had four coffees!
+13760	C	j_morning_coffee	Four? Before nine?
+13761	J	j_morning_coffee	The fans keep giving me coffee! I can't say no!
+13762	L	j_morning_coffee	Jimmie, you're vibrating.
+13763	J	j_morning_coffee	I'm fine! I'm great! I'm amazing! The sun is up! The cars are fast!
+13764	C	j_morning_coffee	Somebody cut him off.
+13765	J	j_morning_coffee	Ava, I love you guys! Back to the booth!
+13766	L	j_morning_coffee	He's going to crash before lunch.
+13767	L	j_food_stall	Jimmie, what are you eating?
+13768	J	j_food_stall	Ha! Caught me! It's a hot dog from the stand by the stage!
+13769	C	j_food_stall	Is it good?
+13770	J	j_food_stall	David, Ava, it's the best hot dog I've ever had.
+13771	L	j_food_stall	You say that every time.
+13772	J	j_food_stall	And every time it's true!
+13773	C	j_food_stall	Did you bring one for us?
+13774	J	j_food_stall	I brought two. They're in my bag. Somewhere. Probably a bit squashed.
+13775	L	j_food_stall	A squashed hot dog. Romantic.
+13776	J	j_food_stall	Speaking of romantic, how are you two doing up there?
+13777	C	j_food_stall	Back to the booth, Jimmie!
+13778	J	j_food_stall	Ha ha! Back to you!
+13779	J	j_tease_couple	Can I ask the booth a question?
+13780	L	j_tease_couple	Go ahead, Jimmie.
+13781	J	j_tease_couple	The fans want to know. Are you two a couple?
+13782	C	j_tease_couple	Jimmie!
+13783	L	j_tease_couple	We're colleagues, Jimmie.
+13784	J	j_tease_couple	Very good colleagues, David says. The fans aren't convinced.
+13785	C	j_tease_couple	The fans can watch the rally.
+13786	J	j_tease_couple	One lady says you share snacks. That's a couple thing.
+13787	L	j_tease_couple	He steals my... I mean, Ava steals... I mean, we share snacks.
+13788	C	j_tease_couple	David, stop talking.
+13789	J	j_tease_couple	Ha! Back to you, lovebirds!
+13790	J	j_tease_again	Guys, the fans made a sign!
+13791	C	j_tease_again	Oh no. What does it say?
+13792	J	j_tease_again	It says "David and Ava forever."
+13793	L	j_tease_again	Jimmie, did you make that sign?
+13794	J	j_tease_again	I helped with the spelling!
+13795	C	j_tease_again	You're impossible, Jimmie.
+13796	J	j_tease_again	There's a heart on it too. It's very nice.
+13797	L	j_tease_again	Tell the fans... thank you, I guess.
+13798	L	j_tease_again	What? It's a nice sign!
+13799	J	j_tease_again	Ha ha! Back to you, guys!
+13800	L	j_kid_fan	Jimmie, who's that next to you?
+13801	J	j_kid_fan	This is my new friend! They're eight, and they want to be a rally driver!
+13802	C	j_kid_fan	Oh, that's wonderful!
+13803	J	j_kid_fan	They asked me who the best commentator is.
+13804	L	j_kid_fan	And what did you say?
+13805	J	j_kid_fan	I said Ava, because she knows everything.
+13806	C	j_kid_fan	Good answer, Jimmie.
+13807	J	j_kid_fan	And then I said David, because he's the loudest.
+13808	J	j_kid_fan	They want to say hi! Say hi! ...They're shy. Back to you!
+13809	L	j_marshal_story	Jimmie, have you talked to the marshals today?
+13810	J	j_marshal_story	I have, David! They're legends. Some of them have done this for thirty years.
+13811	C	j_marshal_story	The marshals are the heroes of rally.
+13812	J	j_marshal_story	One of them told me they once caught a runaway wheel with their bare hands.
+13813	J	j_marshal_story	That's what he said! He showed me the scar!
+13814	C	j_marshal_story	That's dangerous, Jimmie.
+13815	J	j_marshal_story	He says don't try it at home. I said, I don't have a rally car at home.
+13816	L	j_marshal_story	Not yet!
+13817	J	j_marshal_story	Not yet! Back to you!
+13818	L	j_car_passes	Jimmie, is the car coming past you?
+13819	J	j_car_passes	Any second now, David! I can hear it in the trees!
+13820	C	j_car_passes	Stay behind the tape, Jimmie.
+13821	J	j_car_passes	I'm behind the tape! Here it comes!
+13822	J	j_car_passes	Whoa! Did you hear that? The ground shook!
+13823	L	j_car_passes	We heard you scream again, Jimmie.
+13824	J	j_car_passes	That was an excited scream, David! Totally different!
+13825	C	j_car_passes	How fast was it?
+13826	J	j_car_passes	Faster than my eyes, Ava! Just a blur and a noise!
+13827	L	j_car_passes	That's rally!
+13828	J	j_car_passes	That's rally! Back to you!
+13829	J	j_car_gravel	David! Ava! I just got hit by gravel from that car!
+13830	C	j_car_gravel	Are you okay, Jimmie?
+13831	J	j_car_gravel	I'm fine! A little stone hit my microphone!
+13832	L	j_car_gravel	Is the microphone okay?
+13833	J	j_car_gravel	It's tough! Like me!
+13834	C	j_car_gravel	Maybe move back a little, Jimmie.
+13835	J	j_car_gravel	The marshal just moved me back two meters. He's very protective.
+13836	L	j_car_gravel	Good man.
+13837	J	j_car_gravel	Back to you, guys! From a safer spot!
+13838	L	j_car_crowd_reaction	How are the fans reacting to this run, Jimmie?
+13839	J	j_car_crowd_reaction	They're going wild, David! Everyone's on their feet!
+13840	C	j_car_crowd_reaction	Can they see the times down there?
+13841	J	j_car_crowd_reaction	Somebody's got the live timing on their phone, and they're shouting the splits!
+13842	L	j_car_crowd_reaction	You've got your own commentator down there!
+13843	J	j_car_crowd_reaction	He's very good, David. You might be out of a job!
+13844	C	j_car_crowd_reaction	Is he louder than David?
+13845	J	j_car_crowd_reaction	Nobody's louder than David, Ava.
+13846	J	j_car_crowd_reaction	That wasn't a compliment! Back to you!
+13847	L	j_crash_watch	Jimmie, did you see what happened down there?
+13848	J	j_crash_watch	I heard it more than I saw it, David. Everybody went quiet for a second.
+13849	C	j_crash_watch	Is everyone okay?
+13850	J	j_crash_watch	The marshals were straight there. It's all under control.
+13851	L	j_crash_watch	Good. That's what matters.
+13852	J	j_crash_watch	The crowd gave the driver a big round of applause when they got going again.
+13853	C	j_crash_watch	That's lovely to hear. Really.
+13854	J	j_crash_watch	Rally fans are the best fans, Ava. Back to you.
+13855	L	j_studio_quiet	It's quiet on the stage. Jimmie, what's happening down there?
+13856	J	j_studio_quiet	Everybody's taking a break, David! Picnic time!
+13857	C	j_studio_quiet	What's on the menu?
+13858	J	j_studio_quiet	Sandwiches, sausages, cakes, and one guy has a whole barbecue!
+13859	L	j_studio_quiet	A whole barbecue?
+13860	J	j_studio_quiet	He brought it in a wheelbarrow, David. A wheelbarrow!
+13861	J	j_studio_quiet	He says rally isn't rally without burgers.
+13862	L	j_studio_quiet	I agree with this man completely.
+13863	J	j_studio_quiet	I'll tell him! Back to you, guys!
+13864	L	j_studio_interviews	Jimmie, while it's quiet, who have you been talking to?
+13865	J	j_studio_interviews	Everybody, David! A family drove six hours to be here!
+13866	C	j_studio_interviews	Six hours? That's amazing.
+13867	J	j_studio_interviews	They come every year. The grandparents, the kids, even the dog.
+13868	L	j_studio_interviews	The dog's a rally fan?
+13869	J	j_studio_interviews	The dog barks every time a car goes past. Very enthusiastic dog.
+13870	C	j_studio_interviews	Just like David.
+13871	J	j_studio_interviews	Ha! I'll tell the dog it has a twin! Back to you!
+13872	J	j_studio_game	David, Ava, we're playing a game down here!
+13873	L	j_studio_game	What game, Jimmie?
+13874	J	j_studio_game	Guess the next car's time! Closest guess wins a cupcake!
+13875	C	j_studio_game	Who made the cupcakes?
+13876	J	j_studio_game	A lady from the village. They're incredible.
+13877	L	j_studio_game	Put me down for a guess.
+13878	J	j_studio_game	What's your guess, David?
+13879	J	j_studio_game	That's not a time, David!
+13880	C	j_studio_game	I'll guess for him. Somewhere near the leader's time, plus a few seconds.
+13881	J	j_studio_game	Ava's in the lead! Back to you!
+13882	L	j_dance	Jimmie, why are you dancing?
+13883	J	j_dance	The fans put music on, David! I couldn't help it!
+13884	C	j_dance	Is that the Macarena?
+13885	J	j_dance	It is! Somebody told me David loves the Macarena!
+13886	L	j_dance	I do love the Macarena!
+13887	C	j_dance	Jimmie, please don't encourage him.
+13888	J	j_dance	Too late, Ava! The whole crowd is doing it!
+13889	L	j_dance	I'm doing it in the booth too!
+13890	C	j_dance	He is. He really is.
+13891	J	j_dance	Ha ha! Back to you, dancers!
+13892	C	j_jacket	Jimmie, nice jacket.
+13893	J	j_jacket	Thanks, Ava! A fan gave it to me. It's covered in rally patches.
+13894	L	j_jacket	Are you going to give it back?
+13895	J	j_jacket	They said keep it! They said I'm part of the family now!
+13896	C	j_jacket	That's lovely. Sorry. That's very sweet.
+13897	J	j_jacket	Ha! There it is again! Lovely!
+13898	L	j_jacket	She can't help it, Jimmie.
+13899	J	j_jacket	I love it. It's very Ava.
+13900	C	j_jacket	Thank you, Jimmie. I think.
+13901	J	j_fan_club	David, you'll never believe it. I have a fan club!
+13902	L	j_fan_club	You do?
+13903	J	j_fan_club	Three people! They made t-shirts that say "Jimmie's Army"!
+13904	C	j_fan_club	That's adorable, Jimmie.
+13905	L	j_fan_club	Where's my fan club?
+13906	J	j_fan_club	They said they'd make one for you too, if you shout less.
+13907	L	j_fan_club	That's never going to happen.
+13908	C	j_fan_club	I'd join Jimmie's Army.
+13909	J	j_fan_club	Ava! You're the first official member from the booth!
+13910	L	j_fan_club	Traitor!
+13911	L	j_donuts	Jimmie, are there donuts down there?
+13912	J	j_donuts	There were, David. There are fewer donuts now.
+13913	C	j_donuts	How many did you eat?
+13914	J	j_donuts	I'm a journalist. I don't reveal my sources.
+13915	L	j_donuts	That's not what that means!
+13916	J	j_donuts	I had three. Four. Okay, five.
+13917	J	j_donuts	They were small! And the marshals had the rest!
+13918	L	j_donuts	Save one for the booth next time.
+13919	J	j_donuts	I'll try, David. No promises. Back to you!
+13920	J	j_hat_lost	Guys, has anyone seen my hat?
+13921	C	j_hat_lost	Your hat?
+13922	J	j_hat_lost	The wind took it! It went over the tape and onto the stage!
+13923	L	j_hat_lost	Oh no. Is it in the way?
+13924	J	j_hat_lost	The marshal is getting it now. They're very brave.
+13925	C	j_hat_lost	Don't go after it, Jimmie.
+13926	J	j_hat_lost	I'm staying right here, Ava. I promise.
+13927	L	j_hat_lost	Last time you chased a hat, you ended up in a ditch.
+13928	J	j_hat_lost	That was one time! And it was a very nice hat!
+13929	C	j_hat_lost	Back to the booth, Jimmie.
+13930	J	j_hat_lost	Back to you! Hat update later!
+13931	L	j_hat_back	Jimmie, did you get your hat back?
+13932	J	j_hat_back	I did, David! With tire marks on it!
+13933	C	j_hat_back	Somebody drove over your hat?
+13934	J	j_hat_back	The last car! Right over it! Now it's a rally hat!
+13935	L	j_hat_back	That's the most rally thing ever.
+13936	J	j_hat_back	I'm never washing it. It's a souvenir.
+13937	C	j_hat_back	That's slightly disgusting, Jimmie.
+13938	J	j_hat_back	It's history, Ava! History!
+13939	L	j_hat_back	Frame it next to my mailbox photo.
+13940	C	j_hat_back	What mailbox photo?
+13941	L	j_hat_back	Never mind. Back to you, Jimmie!
+13942	L	j_flags	Jimmie, how many flags can you see?
+13943	J	j_flags	David, I've counted flags from at least twelve countries!
+13944	C	j_flags	That's amazing. Rally brings everyone together.
+13945	J	j_flags	There's a group from Japan, a group from Brazil, and a very loud group from Finland!
+13946	L	j_flags	The Finns are always loud.
+13947	J	j_flags	They're singing! I don't understand a word, but I love it!
+13948	C	j_flags	Hyvää huomenta, Jimmie!
+13949	J	j_flags	What does that mean?
+13950	C	j_flags	Good morning, in Finnish.
+13951	J	j_flags	Hyvää huomenta, Finland! They're cheering! Back to you!
+13952	L	j_noise	Jimmie, how loud is it down there?
+13953	J	j_noise	When the cars come past, I can't hear myself think, David!
+13954	C	j_noise	Do you have ear protection?
+13955	J	j_noise	I have earplugs! But then I can't hear you guys!
+13956	L	j_noise	That's the dream for Ava.
+13957	C	j_noise	Don't put words in my mouth, David.
+13958	J	j_noise	I'm keeping one earplug in. One ear for the cars, one ear for you!
+13959	C	j_noise	Very clever, Jimmie.
+13960	J	j_noise	Back to you, half-deaf but happy!
+13961	J	j_question_ava	Ava, a fan wants to ask you something!
+13962	C	j_question_ava	Of course! Go ahead.
+13963	J	j_question_ava	They want to know what the hardest thing about rally driving is.
+13964	C	j_question_ava	Trust. Trusting the notes, the car, and yourself, all at once.
+13965	J	j_question_ava	Wow. They're nodding very seriously.
+13966	L	j_question_ava	That was a great answer, Ava.
+13967	J	j_question_ava	Now they want to ask David something.
+13968	L	j_question_ava	Fire away!
+13969	J	j_question_ava	They want to know why you shout so much.
+13970	L	j_question_ava	Passion, Jimmie! Pure passion!
+13971	J	j_question_ava	They're laughing! Back to you!
+13972	J	j_question_david	David, a young fan has a question for you!
+13973	L	j_question_david	I love questions! Go ahead!
+13974	J	j_question_david	They want to know your favorite rally car ever.
+13975	L	j_question_david	That's easy. The Lancia Delta S4.
+13976	C	j_question_david	Of course it is. Loud and wild.
+13977	J	j_question_david	They say good choice! But Ava, what's yours?
+13978	C	j_question_david	The Lancia Stratos. Elegant and clever.
+13979	J	j_question_david	The kid says you're both wrong. It's the Mini.
+13980	L	j_question_david	The Mini!
+13981	C	j_question_david	Actually, that's a very good answer.
+13982	J	j_question_david	The kid wins! Back to you!
+13983	L	j_weather_forecast	Jimmie, any weather news from the stage?
+13984	J	j_weather_forecast	The local farmer says rain is coming in an hour, David.
+13985	C	j_weather_forecast	How does he know?
+13986	J	j_weather_forecast	He says his knee hurts when it's going to rain.
+13987	L	j_weather_forecast	That's very scientific.
+13988	J	j_weather_forecast	He says his knee has never been wrong in forty years!
+13989	C	j_weather_forecast	Better than most weather apps.
+13990	J	j_weather_forecast	I trust the knee, Ava.
+13991	L	j_weather_forecast	We'll keep an eye on the knee forecast. Back to you, Jimmie!
+13992	J	j_weather_forecast	Knee forecast, signing off!
+13993	J	j_quiz_booth	Quick quiz for the booth, from the crowd!
+13994	L	j_quiz_booth	Bring it on, Jimmie!
+13995	J	j_quiz_booth	Which country is famous for the Safari Rally?
+13996	L	j_quiz_booth	Kenya!
+13997	J	j_quiz_booth	Correct! One point to David! Ava, which car won the first world manufacturers' title?
+13998	C	j_quiz_booth	The Alpine A110. Nineteen seventy-three.
+13999	J	j_quiz_booth	The crowd says correct! With the year too!
+14000	L	j_quiz_booth	Show-off.
+14001	C	j_quiz_booth	It's called knowledge, David.
+14002	J	j_quiz_booth	Final score, one each! But Ava gets a bonus for the year!
+14003	L	j_quiz_booth	That's rigged!
+14004	L	j_pep_talk	Jimmie, the times are a bit slow right now. How are the fans feeling?
+14005	J	j_pep_talk	They don't care, David! They're cheering for every car!
+14006	C	j_pep_talk	That's what I love about rally fans.
+14007	J	j_pep_talk	There's a guy here shouting "you can do it" at every single car.
+14008	L	j_pep_talk	Every car?
+14009	J	j_pep_talk	Every car! Fast ones, slow ones, the marshal's van!
+14010	C	j_pep_talk	The marshal's van?
+14011	J	j_pep_talk	He says everyone deserves encouragement, Ava!
+14012	L	j_pep_talk	I like this man.
+14013	J	j_pep_talk	Back to you! Go, everyone, go!
+14014	J	j_fast_reaction	David! Ava! That last car was so fast, the crowd went silent!
+14015	L	j_fast_reaction	Silent?
+14016	J	j_fast_reaction	Like, jaws on the floor. Then everybody screamed at once!
+14017	C	j_fast_reaction	That's the best reaction you can get.
+14018	J	j_fast_reaction	One guy dropped his sandwich!
+14019	L	j_fast_reaction	Oh no, the sandwich!
+14020	J	j_fast_reaction	A dog ate it. Everyone's happy. Except the guy.
+14021	C	j_fast_reaction	Poor guy.
+14022	J	j_fast_reaction	Back to you! That was incredible!
+14023	L	j_christmas	Jimmie, are the fans getting into the Christmas spirit down there?
+14024	J	j_christmas	David, there's a guy in a full Santa suit with a rally helmet!
+14025	J	j_christmas	And his reindeer are three kids with antlers and checkered flags!
+14026	L	j_christmas	Rally Santa!
+14027	J	j_christmas	He's giving out candy canes to the marshals!
+14028	C	j_christmas	Did you get one?
+14029	J	j_christmas	I got two, Ava. Santa says I've been very good this year.
+14030	L	j_christmas	That's debatable.
+14031	J	j_christmas	Ho ho ho! Back to you!
+14032	L	j_weekend_crowd	Jimmie, it's the weekend. Is it busy down there?
+14033	J	j_weekend_crowd	Busiest I've ever seen, David! People everywhere!
+14034	C	j_weekend_crowd	Families?
+14035	J	j_weekend_crowd	Families, friends, a group of grandmas with a giant banner!
+14036	L	j_weekend_crowd	What does the banner say?
+14037	J	j_weekend_crowd	"Grannies love sideways!" I'm not making that up!
+14038	C	j_weekend_crowd	That's brilliant. Fantastic, I mean.
+14039	J	j_weekend_crowd	Ha! I heard the brilliant, Ava!
+14040	L	j_weekend_crowd	Back to you, Jimmie. Say hi to the grannies!
+14041	J	j_weekend_crowd	They say hi back! They love you, David!
+14042	J	j_monday	Happy Monday from the stage, guys!
+14043	L	j_monday	You sound very cheerful for a Monday, Jimmie.
+14044	J	j_monday	Why not? I'm at a rally! Best office in the world!
+14045	C	j_monday	That's a lovely way to see it.
+14046	J	j_monday	The fans here all took the day off work, by the way.
+14047	L	j_monday	All of them?
+14048	J	j_monday	All of them! One guy says he has "a very bad cold." He looks very healthy.
+14049	C	j_monday	Don't tell his boss.
+14050	J	j_monday	I won't! Secret's safe! Back to you!
+14051	J	j_lunch_invite	David, Ava, the fans have invited us all to a barbecue after the show!
+14052	L	j_lunch_invite	All of us?
+14053	J	j_lunch_invite	All three of us! They want to meet the booth!
+14054	C	j_lunch_invite	That's so kind.
+14055	L	j_lunch_invite	I'm in. Ava?
+14056	C	j_lunch_invite	I'll come. If someone saves me a veggie burger.
+14057	J	j_lunch_invite	I'll guard it with my life, Ava.
+14058	L	j_lunch_invite	You'll eat it, Jimmie.
+14059	J	j_lunch_invite	I would never! Probably never!
+14060	C	j_lunch_invite	It's a date, then.
+14061	J	j_lunch_invite	A date? Ooh! Did you hear that, David?
+14062	L	j_lunch_invite	Back to you, Jimmie!
+14063	C	j_story_first_job	Jimmie, how did you become a stage reporter?
+14064	J	j_story_first_job	Ha! I used to sell programs at rallies when I was a teenager.
+14065	J	j_story_first_job	I talked to everyone. The fans, the marshals, the mechanics.
+14066	C	j_story_first_job	And someone noticed?
+14067	J	j_story_first_job	A producer heard me describing a crash to a crowd of tourists. Gave me a microphone the next week!
+14068	L	j_story_first_job	Born for it!
+14069	J	j_story_first_job	And now I get to work with you two legends.
+14070	C	j_story_first_job	That's very sweet, Jimmie.
+14071	J	j_story_first_job	Don't tell anyone I said legends. Back to you!
+14072	J	j_compare_booth	Can I say something, guys?
+14073	J	j_compare_booth	I can hear you two from down here, on the speakers.
+14074	C	j_compare_booth	Oh no. What did we say?
+14075	J	j_compare_booth	Nothing bad! The fans just love when you laugh together.
+14076	L	j_compare_booth	They do?
+14077	J	j_compare_booth	Someone said it's like listening to friends at a kitchen table.
+14078	C	j_compare_booth	That's really lovely. I'm keeping lovely for that one.
+14079	J	j_compare_booth	Ha! I'll allow it, Ava!
+14080	L	j_compare_booth	Thanks, Jimmie. That means a lot.
+14081	J	j_compare_booth	Back to you, friends!
+14082	L	j_greece_heat	Jimmie, how is it in Greece?
+14083	J	j_greece_heat	David, it's like standing inside an oven!
+14084	C	j_greece_heat	The cars must be suffering too.
+14085	J	j_greece_heat	The rocks are so hot, a fan fried an egg on one!
+14086	J	j_greece_heat	I saw it with my own eyes! A perfect egg!
+14087	C	j_greece_heat	Please don't eat it, Jimmie.
+14088	J	j_greece_heat	Too late, Ava. Needed salt.
+14089	L	j_greece_heat	Back to the booth, chef Jimmie!
+14090	L	j_sweden_cold	Jimmie, how cold is it in Sweden?
+14091	J	j_sweden_cold	David, my microphone has frost on it!
+14092	C	j_sweden_cold	Are you dressed properly?
+14093	J	j_sweden_cold	I'm wearing two hats and a scarf that a Swedish grandma knitted for me.
+14094	L	j_sweden_cold	She knitted it for you?
+14095	J	j_sweden_cold	Just now! She said I looked sad and cold!
+14096	J	j_sweden_cold	It has a little moose on it! I love it!
+14097	L	j_sweden_cold	Keep it, Jimmie!
+14098	J	j_sweden_cold	Forever! Back to you, guys!
+14099	J	j_wales_mud	Hello from Wales, where I am covered in mud!
+14100	L	j_wales_mud	How did that happen, Jimmie?
+14101	J	j_wales_mud	I slipped walking to the stage. Face first.
+14102	C	j_wales_mud	Oh no! Are you hurt?
+14103	J	j_wales_mud	Only my pride, Ava. The sheep were watching.
+14104	L	j_wales_mud	The sheep!
+14105	C	j_wales_mud	Did you name any of them?
+14106	J	j_wales_mud	There's one called Delta, apparently. The farmer told me.
+14107	C	j_wales_mud	Wait. Really?
+14108	J	j_wales_mud	Really! Black face, very fluffy.
+14109	C	j_wales_mud	That's a sign, David.
+14110	L	j_kenya_safari	Jimmie, how's the Safari?
+14111	J	j_kenya_safari	David, I just saw a giraffe! A real giraffe!
+14112	C	j_kenya_safari	An elegant giraffe?
+14113	J	j_kenya_safari	The most elegant giraffe in the world, Ava!
+14114	L	j_kenya_safari	Like Ava, apparently.
+14115	J	j_kenya_safari	Ooh, what's this? What did I miss?
+14116	L	j_kenya_safari	Nothing, Jimmie! Back to the giraffe!
+14117	J	j_kenya_safari	The giraffe is watching the cars! Back to you!
+14118	J	j_london_crowd	David, Ava, London is packed today!
+14119	L	j_london_crowd	How many people, Jimmie?
+14120	J	j_london_crowd	Thousands! Tourists who didn't even know there was a rally!
+14121	C	j_london_crowd	What do they think?
+14122	J	j_london_crowd	One couple asked me if this is a new kind of taxi!
+14123	L	j_london_crowd	A very fast taxi!
+14124	J	j_london_crowd	I told them yes. Five pounds to Big Ben, ten seconds flat!
+14125	L	resume_lead	Anyway, Ava, where were we?
+14126	L	resume_lead	Sorry, Ava, you were saying?
+14127	L	resume_lead	Okay, back to our chat. Go on, Ava.
+14128	L	resume_lead	Right, where was I?
+14129	L	resume_lead	Anyway, as I was saying.
+14130	L	resume_lead	Where were we? Oh yes.
+14131	L	resume_lead	Sorry about that, Ava. Carry on.
+14132	L	resume_lead	Okay, panic over. Where were we?
+14133	L	resume_lead	Anyway, back to the important stuff.
+14134	L	resume_lead	Right, sorry, go on.
+14135	L	resume_lead	So, as I was saying, Ava.
+14136	L	resume_lead	Back to it. Where were we, Ava?
+14137	L	resume_lead	Okay, that settled, where were we?
+14138	L	resume_lead	Anyway. Ava, you were telling me something.
+14139	L	resume_lead	Let's pick that up again.
+14140	L	resume_lead	Sorry, where was I going with that?
+14141	C	resume_colour	Right, where was I? Oh yes.
+14142	C	resume_colour	As I was saying, David.
+14143	C	resume_colour	Back to our little chat.
+14144	C	resume_colour	Where were we? Ah, yes.
+14145	C	resume_colour	Okay. Back to it.
+14146	C	resume_colour	Anyway, David, before all that.
+14147	C	resume_colour	So, where was I?
+14148	C	resume_colour	Right, as I was saying.
+14149	C	resume_colour	Okay, before we were so rudely interrupted.
+14150	C	resume_colour	Anyway, I was saying.
+14151	C	resume_colour	Let's get back to it, David.
+14152	C	resume_colour	Where did we leave it? Oh, right.
+14153	C	resume_colour	As I was about to say.
+14154	C	resume_colour	Right. Picking up where we left off.
+14155	C	resume_colour	Okay, where were we, David?
+14156	J	resume_reporter	Anyway, where was I? Oh yes!
+14157	J	resume_reporter	Back to me, guys! As I was saying!
+14158	J	resume_reporter	Okay, back at the stage! Where were we?
+14159	J	resume_reporter	Right, as I was saying, down here!
+14160	J	resume_reporter	Sorry, the crowd got loud! Where was I?
+14161	J	resume_reporter	Okay, picking it up again from the stage!
+14162	J	resume_reporter	Anyway! As I was saying!
+14163	J	resume_reporter	Right, back to the roadside!
+14164	L	fact_rank	They're ranked {RANK} in the world.
+14165	L	fact_rank	Number {RANK} in the world rankings.
+14166	L	fact_rank	A world ranking of {RANK}, folks.
+14167	L	fact_rank	That's the world number {RANK}.
+14168	L	fact_rank	Ranked {RANK} in the world on ACR Daily.
+14169	L	fact_rank	They come into this at {RANK} in the world.
+14170	L	fact_rank	Currently {RANK} in the world rankings.
+14171	L	fact_rank	That's a driver ranked {RANK} in the world.
+14172	L	fact_rank	World number {RANK}, out on the stage now.
+14173	L	fact_rank	They sit {RANK} in the world.
+14174	L	fact_top	One of the top ten drivers in the world, folks!
+14175	L	fact_top	A top-ten driver in the world rankings!
+14176	L	fact_top	This is one of the very best in the world!
+14177	L	fact_top	A real heavy hitter, top ten in the world!
+14178	L	fact_top	Top ten in the world. This should be quick!
+14179	L	fact_top	One of the world's elite, right here!
+14180	L	fact_top	This is world-class, top ten in the rankings!
+14181	L	fact_top	A top-ten driver in the world. Watch closely!
+14182	C	colour_fact_rank	{RANK} in the world, David. They know what they're doing.
+14183	C	colour_fact_rank	They're {RANK} in the world rankings. Very respectable.
+14184	C	colour_fact_rank	Ranked {RANK} in the world. Let's see if they drive like it.
+14185	C	colour_fact_rank	{RANK} in the world, David. That's a lot of good runs behind them.
+14186	C	colour_fact_rank	World number {RANK}. I'd expect a clean run.
+14187	C	colour_fact_rank	{RANK} in the rankings, and climbing, I'd guess.
+14188	C	colour_fact_rank	They're {RANK} in the world, David. Interesting to watch.
+14189	C	colour_fact_rank	A world ranking of {RANK}. Solid.
+14190	L	fact_country	Flying the flag for {COUNTRY}!
+14191	L	fact_country	All the way from {COUNTRY}.
+14192	L	fact_country	Representing {COUNTRY} today.
+14193	L	fact_country	Our driver from {COUNTRY}.
+14194	L	fact_country	The pride of {COUNTRY}, out on the stage.
+14195	L	fact_country	Waving the flag for {COUNTRY}.
+14196	L	fact_country	Hello to everyone watching in {COUNTRY}!
+14197	L	fact_country	They're driving for {COUNTRY}.
+14198	L	fact_country	From {COUNTRY}, and looking quick.
+14199	L	fact_country	A big cheer for {COUNTRY}!
+14200	C	colour_fact_country	Representing {COUNTRY}, David.
+14201	C	colour_fact_country	A driver from {COUNTRY}. Lovely. Sorry. Wonderful.
+14202	C	colour_fact_country	From {COUNTRY}. They'll have fans watching back home.
+14203	C	colour_fact_country	{COUNTRY} has some quick drivers on the board.
+14204	C	colour_fact_country	Flying the flag for {COUNTRY}, David.
+14205	C	colour_fact_country	Somebody in {COUNTRY} is cheering right now.
+14206	L	fact_rating	A driver rating of {RATING}.
+14207	L	fact_rating	They carry a rating of {RATING} into this run.
+14208	L	fact_rating	Rated {RATING}, folks.
+14209	L	fact_rating	Their rating: {RATING}.
+14210	L	fact_rating	That's a rating of {RATING}.
+14211	L	fact_rating	A rating of {RATING}. Let's see them earn it.
+14212	L	fact_races	{RACES} races on their record.
+14213	L	fact_races	They've done {RACES} races on ACR Daily.
+14214	L	fact_races	That's {RACES} races of experience.
+14215	L	fact_races	{RACES} races so far, and counting.
+14216	L	fact_races	A veteran of {RACES} races.
+14217	L	fact_races	{RACES} races under their belt.
+14218	C	colour_fact_races	{RACES} races, David. That's experience.
+14219	C	colour_fact_races	They've driven {RACES} races. They know these dailies.
+14220	C	colour_fact_races	{RACES} races on the record. That shows in the lines.
+14221	C	colour_fact_races	{RACES} races in. That's a lot of stages learned.
+14222	C	colour_fact_races	With {RACES} races behind them, nothing should surprise them.
+14223	C	colour_fact_races	{RACES} races, David. A regular.
+14224	L	battle_ahead	They're {GAP} up on another car out on the stage right now!
+14225	L	battle_ahead	{GAP} ahead of another driver on the road! What a fight!
+14226	L	battle_ahead	There's another car on the stage, and they're {GAP} up on it!
+14227	L	battle_ahead	A battle on the clock, and they're {GAP} in front!
+14228	L	battle_ahead	They're {GAP} ahead of a rival out there right now!
+14229	L	battle_ahead	Two cars on the stage, and this one's {GAP} up!
+14230	L	battle_ahead	It's close! They're {GAP} ahead on the clock!
+14231	L	battle_ahead	{GAP} up in the battle on the clock!
+14232	L	battle_ahead	Another car out there, {GAP} behind them on the clock!
+14233	L	battle_ahead	They lead that fight by {GAP}!
+14234	L	battle_behind	They're {GAP} behind another car on the stage! It's a fight!
+14235	L	battle_behind	{GAP} down on a rival out there right now!
+14236	L	battle_behind	Another car on the road is {GAP} quicker on the clock!
+14237	L	battle_behind	A battle on the clock, and they're {GAP} behind!
+14238	L	battle_behind	Two cars on the stage, and this one's {GAP} down!
+14239	L	battle_behind	They're chasing! {GAP} behind on the clock!
+14240	L	battle_behind	{GAP} behind another driver right now! Can they catch up?
+14241	L	battle_behind	It's tight! {GAP} down in the battle on the clock!
+14242	L	battle_behind	A rival out there has {GAP} on them!
+14243	L	battle_behind	They're {GAP} back in that fight!
+14244	C	colour_battle	Two of them on the stage at once, David. This is what I love.
+14245	C	colour_battle	A battle on the clock. Neither of them knows the other is that close.
+14246	C	colour_battle	They can't see each other, but the clock can.
+14247	C	colour_battle	It's a duel without a single overtake.
+14248	C	colour_battle	I love this. Two runs, one fight, nobody on the same piece of road.
+14249	C	colour_battle	Whoever is braver in the last sector takes this one.
+14250	C	colour_battle	Imagine if they knew. They'd both find another tenth.
+14251	C	colour_battle	This is going to come down to the final kilometer.
+14252	C	colour_battle	That's a real fight on the stopwatch, David.
+14253	C	colour_battle	Two drivers, the same stage, a heartbeat apart.
+14254	J	radio_intro	And we've got their team radio! Have a listen!
+14255	J	radio_intro	They left us a message! Here it is, straight from the car!
+14256	J	radio_intro	Let's hear it from them! Team radio, coming up!
+14257	J	radio_intro	I've got their radio message right here! Listen to this!
+14258	J	radio_intro	Straight from the cockpit! Here's their message!
+14259	J	radio_intro	They sent us a voice message! Have a listen, guys!
+14260	J	radio_intro	Team radio, live from the stage! Here we go!
+14261	J	radio_intro	Here's what they had to say on the radio!
+14262	J	radio_intro	Listen to this one, David! Their radio message!
+14263	J	radio_intro	Let's play their message! Team radio!
+14264	J	radio_intro	I love this bit! Here's their team radio!
+14265	J	radio_intro	They recorded something for us! Here it is!
+14266	J	radio_self	Hey, I think you're watching! Here's the message you just sent us!
+14267	J	radio_self	Oh, look who's tuned in! Here's your team radio from earlier!
+14268	J	radio_self	Welcome to the show! We've got your message right here! Have a listen!
+14269	J	radio_self	You made it to TV! Here's what you told us after your run!
+14270	J	radio_self	Hey, that's you on the radio! Listen to this!
+14271	J	radio_self	I saved your message for you! Here it is, team radio!
+14272	J	radio_self	Look who's here! Let's play your message!
+14273	J	radio_self	Here's your moment! Your team radio, live on ACR Daily TV!
+14274	L	radio_react	Ha! Love that!
+14275	L	radio_react	Thanks for the message!
+14276	L	radio_react	Straight from the heart!
+14277	L	radio_react	Great to hear from the drivers themselves!
+14278	L	radio_react	Love hearing the drivers' voices!
+14279	L	radio_react	Brilliant. I mean, fantastic! Thanks for that!
+14280	L	radio_react	That's what this is all about!
+14281	L	radio_react	You can hear the adrenaline in that!
+14282	L	radio_react	Thanks for sending that in!
+14283	L	radio_react	What a message!
+14284	L	radio_react	Keep them coming, folks!
+14285	C	radio_react	Thank you for that! Great message.
+14286	C	radio_react	I love hearing it in their own words.
+14287	C	radio_react	You can tell they enjoyed that.
+14288	C	radio_react	That's what makes this special, David.
+14289	C	radio_react	Honest and straight from the car. I love it.
+14290	C	radio_react	Thanks for taking the time to send that.
+14291	C	radio_react	That's the best part of the show, the drivers' own voices.
+14292	L	welcome_ranked	Welcome to ACR Daily TV, and it's ranked time! I'm David, Ava's here, and the session is on!
+14293	L	welcome_ranked	Hello and welcome to a ranked session on ACR Daily TV! Rating points on the line, folks!
+14294	L	welcome_ranked	Welcome, everybody! This is ranked, one car at a time, every stage counts!
+14295	L	welcome_ranked	It's a ranked session, and we're live! I'm David, with Ava, let's see who climbs the rankings!
+14296	L	welcome_ranked	Welcome to ranked on ACR Daily TV! The queue is set, the stages are ready!
+14297	L	welcome_ranked	Hello, rally fans! A ranked session is under way, and we'll follow every car!
+14298	L	welcome_ranked	Welcome in! It's ranked, it's live, and the world ranking is about to move!
+14299	L	welcome_ranked	Good to have you with us for a ranked session! David and Ava, here for every stage!
+14300	L	welcome_ranked	Welcome to the ranked show! One driver on the stage at a time, nowhere to hide!
+14301	L	welcome_ranked	Hello and welcome! Ranked session time, and somebody's rating is going up today!
+14302	L	welcome_ranked	It's ranked on ACR Daily TV! Grab a seat, this session has a few stages to go!
+14303	L	welcome_ranked	Welcome, everybody, to a ranked session! I'm David, this is Ava, let's go!
+14304	L	welcome_ranked	Ranked is live! Welcome to ACR Daily TV, where every second is a rating point!
+14305	L	welcome_ranked	Welcome to the session! A full ranked rally, and we're with you all the way!
+14306	L	welcome_ranked	Hello, folks! Ranked time, and the drivers are lining up one by one!
+14307	L	welcome_ranked	Welcome to ACR Daily TV! It's a ranked session, and the stakes are real!
+14308	L	welcome_special	Welcome to a special event on ACR Daily TV! This one's a little different, folks!
+14309	L	welcome_special	Hello and welcome! It's a special event today, and we wouldn't miss it!
+14310	L	welcome_special	Welcome, everybody, to a very special event! I'm David, Ava's here, let's go!
+14311	L	welcome_special	It's a special event on ACR Daily TV! Something different, something fun!
+14312	L	welcome_special	Welcome to the special event! Grab a seat, this is going to be good!
+14313	L	welcome_special	Hello, rally fans! A special event, live, and we're following every car!
+14314	L	welcome_special	Welcome in! Special event time, and the stages are waiting!
+14315	L	welcome_special	Welcome to ACR Daily TV's special event coverage! David and Ava, here all the way!
+14316	L	welcome_special	It's a special event, folks! Let's see who makes it their day!
+14317	L	welcome_special	Hello and welcome to a special event! One of the highlights of the calendar!
+14318	C	intro_ranked	Thanks, David. Ranked sessions are my favorite. Real pressure, real points.
+14319	C	intro_ranked	Great to be here. In ranked, consistency over every stage is what wins.
+14320	C	intro_ranked	Thanks, David. One car at a time, so we'll see every run in full.
+14321	C	intro_ranked	Hello, everyone. Ranked is where the world ranking really moves.
+14322	C	intro_ranked	Thanks, David. A clean session beats one heroic stage, every time.
+14323	C	intro_ranked	Good to be here. I've been looking at the entry list, and it's a strong field.
+14324	C	intro_ranked	Thanks. Every stage counts in a ranked session. No throwaway runs.
+14325	C	intro_ranked	Happy to be here, David. Let's see who handles the pressure best.
+14326	C	intro_ranked	Thanks, David. The queue keeps it fair. Everyone gets the stage to themselves.
+14327	C	intro_ranked	Hello, everyone. This is where reputations are made.
+14328	C	intro_special	Thanks, David. Special events always bring out the best in people.
+14329	C	intro_special	Great to be here. A special event is a chance for a different kind of hero.
+14330	C	intro_special	Thanks, David. I love these. Anything can happen.
+14331	C	intro_special	Hello, everyone. A special event deserves special driving.
+14332	C	intro_special	Thanks. I've been looking forward to this one all week.
+14333	C	intro_special	Happy to be here, David. Let's enjoy this one.
+14334	C	intro_special	Thanks, David. Special events have their own atmosphere.
+14335	C	intro_special	Hello, everybody. This should be fun to watch.
+14336	L	studio_entry	Let's take a look at the entry list for this session.
+14337	L	studio_entry	Here's who's taking part today.
+14338	L	studio_entry	The entry list. Some big names in here.
+14339	L	studio_entry	Let's go through the drivers in this session.
+14340	L	studio_entry	Here's the field for this session.
+14341	L	studio_entry	Who's driving today? Here's the entry list.
+14342	L	studio_entry	The drivers lining up for this session.
+14343	L	studio_entry	Let's look at who's in the queue today.
+14344	L	studio_entry	Here's everybody taking on these stages.
+14345	L	studio_entry	The entry list, sorted by world ranking.
+14346	L	studio_entry	Let's meet the drivers in this session.
+14347	L	studio_entry	Here's the field, and it's a strong one.
+14348	C	colour_entry	{COUNT} drivers in this session, David.
+14349	C	colour_entry	{COUNT} on the entry list. A good field.
+14350	C	colour_entry	There are {COUNT} drivers taking part. Every one of them wants those points.
+14351	C	colour_entry	The top of that list is very strong, David.
+14352	C	colour_entry	The favorites on paper are near the top, but ranked is never that simple.
+14353	C	colour_entry	I'd watch the drivers in the middle of that list. They often surprise you.
+14354	C	colour_entry	Some very experienced names in there, David.
+14355	C	colour_entry	A few first-timers in this session too. Good to see.
+14356	C	colour_entry	On paper it's close at the top. On the stage, we'll see.
+14357	C	colour_entry	That's a well-matched field. It could come down to tenths.
+14358	C	colour_entry	{COUNT} drivers, one car at a time. We'll see every run.
+14359	C	colour_entry	The world ranking says one thing. The stopwatch might say another.
+14360	L	studio_session	Let's look at the session standings.
+14361	L	studio_session	Here's how the session stands so far.
+14362	L	studio_session	The standings after the stages so far.
+14363	L	studio_session	Who's leading the session? Let's see.
+14364	L	studio_session	Here's the overall classification of the session.
+14365	L	studio_session	The session standings, stage by stage.
+14366	L	studio_session	Let's check the overall times.
+14367	L	studio_session	Here's the big picture for this session.
+14368	L	studio_session	The session so far. Let's take a look.
+14369	L	studio_session	Here's where everybody stands overall.
+14370	C	colour_session	It's tight at the top of the session, David.
+14371	C	colour_session	Consistency is paying off in these standings.
+14372	C	colour_session	One clean stage can change everything in this table.
+14373	C	colour_session	The leader has a margin, but there are stages to go.
+14374	C	colour_session	A few drivers are still to finish their stages. This will change.
+14375	C	colour_session	That's what you get for staying clean on every stage.
+14376	C	colour_session	Some big gaps already. The stages are biting.
+14377	C	colour_session	I think the next stage will decide a lot of this.
+14378	C	colour_session	The ones near the top haven't made a mistake yet.
+14379	C	colour_session	Every second counts over a whole session, David.
+14380	L	ranked_stage	And we're on to stage {STAGE} of the session!
+14381	L	ranked_stage	Welcome to stage {STAGE}!
+14382	L	ranked_stage	On to stage {STAGE}, and the session goes on!
+14383	L	ranked_stage	Stage {STAGE} now, folks!
+14384	L	ranked_stage	Here we are on stage {STAGE} of the session!
+14385	L	ranked_stage	Stage {STAGE}, a new road, the same pressure!
+14386	L	ranked_stage	We move on to stage {STAGE}!
+14387	L	ranked_stage	It's stage {STAGE} now. Let's see who's on it!
+14388	L	ranked_stage	Next up, stage {STAGE}!
+14389	L	ranked_stage	Over to stage {STAGE}, where the action is!
+14390	L	ranked_final_stage	And we're on the final stage of the session!
+14391	L	ranked_final_stage	The last stage of the session! It all comes down to this!
+14392	L	ranked_final_stage	Final stage, folks! The session will be decided here!
+14393	L	ranked_final_stage	Here we are, the last stage! Everything's on the line!
+14394	L	ranked_final_stage	The final stage! No second chances now!
+14395	L	ranked_final_stage	It's the last stage of the session! Hold on to your seats!
+14396	L	ranked_final_stage	Final stage time! Who's going to finish it off?
+14397	L	ranked_final_stage	The last stage of the session, and it's all to play for!
+14398	C	colour_ranked_stage	A different stage, a different challenge, David.
+14399	C	colour_ranked_stage	This stage suits the brave ones, I think.
+14400	C	colour_ranked_stage	The times on this one could be very different.
+14401	C	colour_ranked_stage	Nobody's run this one yet today. A fresh road.
+14402	C	colour_ranked_stage	A good stage for making up time, if you're behind.
+14403	C	colour_ranked_stage	This is where the session can turn around.
+14404	C	colour_ranked_stage	They'll need to reset their rhythm for this road.
+14405	C	colour_ranked_stage	Stage by stage, the session takes shape.
+14406	C	colour_ranked_stage	The tired drivers make mistakes on the later stages.
+14407	C	colour_ranked_stage	This one rewards a clean, patient run.
+14408	L	ranked_over	And that's the session complete! What an event!
+14409	L	ranked_over	Every driver has finished, and the session is over!
+14410	L	ranked_over	That's it, folks! The session is done!
+14411	L	ranked_over	And that concludes the session! What a show!
+14412	L	ranked_over	All the runs are in! The session is over!
+14413	L	ranked_over	That's the end of the session! Fantastic driving from everybody!
+14414	L	ranked_over	The last car is home, and the session is complete!
+14415	L	ranked_over	And that's a wrap on this session!
+14416	L	ranked_over	Everyone's done! The session is over, and the rankings will move!
+14417	L	ranked_over	That's the session finished! What a day of rally!
+14418	C	colour_ranked_over	What a session, David. The consistency at the top was remarkable.
+14419	C	colour_ranked_over	A great event. Every stage had its story.
+14420	C	colour_ranked_over	That was hard work for everybody. Well done to all of them.
+14421	C	colour_ranked_over	The world ranking will look a little different after that.
+14422	C	colour_ranked_over	Clean runs won the day, as they usually do.
+14423	C	colour_ranked_over	Some brilliant moments, some painful ones. That's ranked.
+14424	C	colour_ranked_over	I loved that. Proper pressure, from the first car to the last. Sorry, real pressure.
+14425	C	colour_ranked_over	A deserved result. The fastest over all the stages.
+14426	C	colour_ranked_over	Every driver who finished should be proud of that.
+14427	C	colour_ranked_over	That's why ranked sessions are so special, David.
+14428	L	ranked_winner	And our session winner is at the top of the standings! Congratulations!
+14429	L	ranked_winner	A huge congratulations to the winner of this session!
+14430	L	ranked_winner	The session goes to the driver at the top of that table! Well driven!
+14431	L	ranked_winner	Congratulations to our winner! What a performance!
+14432	L	ranked_winner	The fastest over every stage takes the session! Brilliant!
+14433	L	ranked_winner	And there's our winner! Fantastic stuff!
+14434	L	ranked_thanks	Thanks for joining us for the session, everybody.
+14435	L	ranked_thanks	That's all for this session. Thanks for watching, folks.
+14436	L	ranked_thanks	Thanks to every driver who took part. See you at the next session.
+14437	L	ranked_thanks	Thanks for watching. The next ranked session isn't far away.
+14438	L	ranked_thanks	That's the session. David and Ava, thanking you for watching.
+14439	L	ranked_thanks	Thanks, everybody. What a session to be part of.
+14440	L	ranked_thanks	See you at the next one, rally fans. Thanks for watching.
+14441	L	ranked_thanks	That's it from us for this session. Take care, everybody.
+14442	C	rk_one_at_a_time	I love the one-car-at-a-time format, David.
+14443	C	rk_one_at_a_time	Every driver gets the stage to themselves. No traffic, no excuses.
+14444	L	rk_one_at_a_time	Just them and the clock.
+14445	C	rk_one_at_a_time	Just them and the clock. And a queue of very nervous people waiting.
+14446	L	rk_one_at_a_time	The waiting must be the worst part.
+14447	C	rk_one_at_a_time	The waiting is always the worst part.
+14448	L	rk_one_at_a_time	I'd be pacing up and down.
+14449	C	rk_one_at_a_time	You'd be eating everything in sight.
+14450	L	rk_points_talk	How many points are on the line here, Ava?
+14451	C	rk_points_talk	Enough to move someone up or down the world ranking quite a bit.
+14452	L	rk_points_talk	So every stage matters.
+14453	C	rk_points_talk	Every stage, every corner. A DNF hurts a lot.
+14454	L	rk_points_talk	So the smart play is a clean session?
+14455	C	rk_points_talk	The smart play is a clean session that's still fast. That's the hard part.
+14456	L	rk_points_talk	Fast and clean. Easy!
+14457	C	rk_points_talk	Easy to say, David.
+14458	L	rk_queue_nerves	Ava, imagine sitting in the queue, waiting for your turn.
+14459	C	rk_queue_nerves	Watching everyone else's times come in.
+14460	L	rk_queue_nerves	That would drive me crazy.
+14461	C	rk_queue_nerves	Some drivers don't look at the times at all.
+14462	C	rk_queue_nerves	They just focus on their own run. Block it all out.
+14463	L	rk_queue_nerves	I could never do that.
+14464	C	rk_queue_nerves	I know, David. You check the leaderboard every thirty seconds.
+14465	L	rk_queue_nerves	Every twenty, actually.
+14466	L	rk_favourite	Who's your favorite for this session, Ava?
+14467	C	rk_favourite	Whoever stays on the road the longest.
+14468	L	rk_favourite	That's not a name!
+14469	C	rk_favourite	It's the most accurate prediction I can make.
+14470	L	rk_favourite	You're avoiding the question again.
+14471	C	rk_favourite	In ranked, the favorite usually trips up. I'm not jinxing anyone.
+14472	L	rk_favourite	Very wise.
+14473	L	rk_jimmie_queue	Let's go down to Jimmie at the stage. Jimmie, what's it like in the queue?
+14474	J	rk_jimmie_queue	David, it's so tense down here! Everyone's checking their phones for the times!
+14475	C	rk_jimmie_queue	Are they talking to each other?
+14476	J	rk_jimmie_queue	A little! There's a lot of nervous laughing!
+14477	L	rk_jimmie_queue	Any predictions from the drivers?
+14478	J	rk_jimmie_queue	Nobody will predict anything! They're all too superstitious!
+14479	C	rk_jimmie_queue	Smart drivers.
+14480	J	rk_jimmie_queue	One of them is eating a whole bag of candy to calm down!
+14481	L	rk_jimmie_queue	Whatever works!
+14482	C	rk_rating	Did you know every finish in ranked moves your rating, David?
+14483	L	rk_rating	Even a slow one?
+14484	C	rk_rating	Even a slow one. Up or down, depending on who you beat.
+14485	L	rk_rating	So beating a top driver is worth a lot.
+14486	C	rk_rating	A lot. And losing to someone lower down costs you.
+14487	L	rk_rating	That's harsh.
+14488	C	rk_rating	That's fair. It's how the ranking stays honest.
+14489	L	rk_rating	Okay, I'm convinced. Fair and harsh.
+14490	L	sp_special_feeling	There's something different about a special event, isn't there, Ava?
+14491	C	sp_special_feeling	There is. It's a bit more relaxed, a bit more fun.
+14492	L	sp_special_feeling	But everyone still wants to win.
+14493	C	sp_special_feeling	Of course. Nobody turns up to lose.
+14494	L	sp_special_feeling	What makes it special for you?
+14495	C	sp_special_feeling	The atmosphere. People come back just for these.
+14496	L	sp_special_feeling	And the surprises.
+14497	C	sp_special_feeling	There are always surprises.
+14498	L	sp_jimmie_crowd	Jimmie, how's the crowd for the special event?
+14499	J	sp_jimmie_crowd	David, it's packed! People came from everywhere for this one!
+14500	C	sp_jimmie_crowd	Are they in costume?
+14501	J	sp_jimmie_crowd	Some of them! There's a guy in a giant Santa hat with flashing lights!
+14502	L	sp_jimmie_crowd	Of course there is!
+14503	J	sp_jimmie_crowd	And a group with a banner that says "special event, special speed"!
+14504	C	sp_jimmie_crowd	I love that.
+14505	J	sp_jimmie_crowd	Back to you, guys! It's a party down here!
+14506	L	studio_gap	{GAP} back.
+14507	L	studio_gap	{GAP} off the top.
+14508	L	studio_gap	Just {GAP} behind.
+14509	L	studio_gap	{GAP} adrift.
+14510	L	studio_gap	That's {GAP} down on the leader.
+14511	L	studio_gap	{GAP} away from the top spot.
+14512	L	studio_gap	Only {GAP} in it.
+14513	L	studio_gap	{GAP} back from first.
+14514	L	radio_recall	For those just joining us, here's a message one of the drivers left Jimmie earlier!
+14515	L	radio_recall	If you've just tuned in, you missed this one. Let's play it again!
+14516	L	radio_recall	In case you missed it, here's one of today's team radios!
+14517	L	radio_recall	For everyone who's just arrived, a message we had earlier from the stage!
+14518	L	radio_recall	Let's go back to a team radio from earlier. Have a listen!
+14519	L	radio_recall	New viewers, you'll want to hear this one. Team radio from earlier!
+14520	L	radio_recall	A quick replay of a message Jimmie got earlier. Here it is!
+14521	L	radio_recall	We heard this one a little while ago. For those just joining us, here it is again!
+14522	L	radio_recall	Let's replay one of the messages from the stage today!
+14523	L	radio_recall	Just tuned in? Here's what one of the drivers told us earlier!
+14524	L	radio_recall	Worth hearing twice, this one! A team radio from earlier!
+14525	L	radio_recall	For the folks just joining us, here's a voice from the stage!
+14526	L	radio_recall	Here's one of the best messages of the day so far. Let's hear it again!
+14527	L	radio_recall	If you missed it the first time, here's that team radio again!
+14528	C	radio_recall	For anyone who missed it, here's one of the messages from earlier.
+14529	C	radio_recall	Let's hear this one again, David. It's a good one.
+14530	C	radio_recall	For our new viewers, a team radio from earlier on.
+14531	C	radio_recall	I loved this message. Let's play it again for those just joining us.
+14532	C	radio_recall	A little reminder of what the drivers have been telling us. Here it is.
+14533	C	radio_recall	In case you missed it earlier, here's one of the drivers on the radio.
+14534	C	radio_recall	This one's worth another listen. Team radio from earlier.
+14535	C	radio_recall	For everyone who's just tuned in, a voice from the stage.
+14536	C	x2_arg_thermostat	David, did you touch the thermostat again?
+14537	L	x2_arg_thermostat	I nudged it. Barely.
+14538	C	x2_arg_thermostat	It's twenty-six degrees in here.
+14539	L	x2_arg_thermostat	It's cozy!
+14540	C	x2_arg_thermostat	It's a greenhouse. My notes are wilting.
+14541	L	x2_arg_thermostat	Your notes are paper, Ava. Paper doesn't wilt.
+14542	C	x2_arg_thermostat	It's going back down.
+14543	L	x2_arg_thermostat	It's staying up.
+14544	C	x2_arg_thermostat	We'll let the viewers decide.
+14545	L	x2_arg_thermostat	The viewers can't feel the temperature!
+14546	C	x2_arg_thermostat	They can see you sweating, though.
+14547	L	x2_arg_thermostat	Okay, that's fair. Twenty-two. Final offer.
+14548	L	x2_arg_best_sound	The best sound in rallying is a turbo flutter. End of discussion.
+14549	C	x2_arg_best_sound	Oh, it is not. It's gravel hitting the inside of the wheel arches.
+14550	L	x2_arg_best_sound	Gravel? That sounds like a broken dishwasher!
+14551	C	x2_arg_best_sound	It sounds like commitment, David.
+14552	L	x2_arg_best_sound	Turbo!
+14553	C	x2_arg_best_sound	Gravel!
+14554	L	x2_arg_best_sound	We can't both be right.
+14555	C	x2_arg_best_sound	We can. You're just less right.
+14556	L	x2_arg_best_sound	I'll take less right. It's still right.
+14557	C	x2_arg_parking	I saw you parking this morning.
+14558	C	x2_arg_parking	Seven attempts, David. I counted.
+14559	L	x2_arg_parking	Five. Two of them were adjustments.
+14560	C	x2_arg_parking	You went over the curb.
+14561	L	x2_arg_parking	That's a rally technique. Cutting.
+14562	C	x2_arg_parking	In a hospital car park?
+14563	L	x2_arg_parking	It was empty!
+14564	C	x2_arg_parking	There was a man waiting with flowers. He gave up and walked.
+14565	L	x2_arg_parking	Okay, that part is true.
+14566	L	x2_arg_snack_split	Ava, those were my crisps.
+14567	C	x2_arg_snack_split	They were on my side of the desk.
+14568	L	x2_arg_snack_split	They slid there! The desk isn't level!
+14569	C	x2_arg_snack_split	Finders keepers.
+14570	L	x2_arg_snack_split	That's not a rule! That's playground law!
+14571	C	x2_arg_snack_split	It's a perfectly good rule.
+14572	L	x2_arg_snack_split	It's theft with a smile.
+14573	C	x2_arg_snack_split	I'll buy you a new bag.
+14574	L	x2_arg_snack_split	Salt and vinegar.
+14575	C	x2_arg_snack_split	Ugh. Fine. But you're eating them on your side.
+14576	L	x2_arg_snack_split	Of the level desk. Sure.
+14577	L	x2_arg_corner_name	That kind of corner, the one that tightens on you, that's a "hook."
+14578	C	x2_arg_corner_name	It's a "tightens," David. Everybody says "tightens."
+14579	L	x2_arg_corner_name	A hook sounds better.
+14580	C	x2_arg_corner_name	Pace notes aren't poetry.
+14581	L	x2_arg_corner_name	Everything is poetry if you shout it loud enough.
+14582	C	x2_arg_corner_name	That explains your commentary.
+14583	L	x2_arg_corner_name	Hey, my commentary has rhythm!
+14584	C	x2_arg_corner_name	It has volume. Rhythm is a separate thing.
+14585	L	x2_arg_corner_name	Volume is a kind of rhythm.
+14586	C	x2_arg_corner_name	It really isn't.
+14587	C	x2_arg_window_seat	Next time we fly to a rally, I'm taking the window seat.
+14588	L	x2_arg_window_seat	You always get the window seat!
+14589	C	x2_arg_window_seat	Because you sleep the whole way. You don't need a view.
+14590	L	x2_arg_window_seat	Maybe I'd stay awake for a good view.
+14591	C	x2_arg_window_seat	You fell asleep during takeoff. Twice.
+14592	L	x2_arg_window_seat	The engines are soothing!
+14593	C	x2_arg_window_seat	You snore over the safety demonstration.
+14594	L	x2_arg_window_seat	I do not snore over anything.
+14595	C	x2_arg_window_seat	The flight attendant gave you a pillow out of pity.
+14596	L	x2_arg_window_seat	That was kindness, not pity.
+14597	C	x2_arg_window_seat	She gave me one too. Out of sympathy.
+14598	L	x2_arg_who_is_louder	Somebody wrote in to say I'm too loud.
+14599	C	x2_arg_who_is_louder	Somebody wrote in to say I'm too quiet.
+14600	L	x2_arg_who_is_louder	So between us we're perfect!
+14601	C	x2_arg_who_is_louder	Between us we're an average.
+14602	L	x2_arg_who_is_louder	An average of perfect is still perfect.
+14603	C	x2_arg_who_is_louder	That's not how averages work.
+14604	L	x2_arg_who_is_louder	It's exactly how they work!
+14605	C	x2_arg_who_is_louder	It is absolutely not how they work!
+14606	L	x2_arg_who_is_louder	See, now you're loud.
+14607	C	x2_arg_who_is_louder	You made me loud. That doesn't count.
+14608	C	x2_arg_breakfast_dinner	David, cereal is not dinner.
+14609	C	x2_arg_breakfast_dinner	Says every adult in the world.
+14610	L	x2_arg_breakfast_dinner	It's got milk, grains, a little fruit if you're lucky. That's a meal.
+14611	C	x2_arg_breakfast_dinner	It's got a cartoon on the box.
+14612	L	x2_arg_breakfast_dinner	So does a lot of good food!
+14613	C	x2_arg_breakfast_dinner	Name one.
+14614	L	x2_arg_breakfast_dinner	Uh... fish fingers.
+14615	C	x2_arg_breakfast_dinner	Fish fingers have a sea captain on the box. That's not better.
+14616	L	x2_arg_breakfast_dinner	He's a very trustworthy captain.
+14617	L	x2_arg_map_reader	I'm a great navigator. Ask anyone.
+14618	C	x2_arg_map_reader	I'm asking me. You're not.
+14619	L	x2_arg_map_reader	When have I ever got us lost?
+14620	C	x2_arg_map_reader	Wales. The hotel was twenty minutes away. We arrived after two hours.
+14621	L	x2_arg_map_reader	I found a scenic route.
+14622	C	x2_arg_map_reader	You found a sheep farm.
+14623	L	x2_arg_map_reader	It was a beautiful sheep farm!
+14624	C	x2_arg_map_reader	The farmer had to pull us out of a field!
+14625	L	x2_arg_map_reader	And he made us tea. That's hospitality.
+14626	C	x2_arg_map_reader	That's rescue, David.
+14627	C	x2_arg_movie_ending	I watched that film you recommended.
+14628	L	x2_arg_movie_ending	And? Life-changing, right?
+14629	C	x2_arg_movie_ending	The ending made no sense.
+14630	L	x2_arg_movie_ending	The ending was perfect!
+14631	C	x2_arg_movie_ending	The hero just walks into the sea. Why?
+14632	L	x2_arg_movie_ending	It's symbolic!
+14633	L	x2_arg_movie_ending	Of... the sea. And walking. And the hero's journey.
+14634	C	x2_arg_movie_ending	You don't know either.
+14635	L	x2_arg_movie_ending	I don't know either. But it felt deep.
+14636	L	x2_arg_temperature_tyres	Cold tyres are the hardest thing in rallying.
+14637	C	x2_arg_temperature_tyres	No, it's the notes. A bad note will hurt you more than a cold tyre.
+14638	L	x2_arg_temperature_tyres	A cold tyre will put you in a ditch before the first note!
+14639	C	x2_arg_temperature_tyres	A bad note puts you in a ditch at a hundred and sixty.
+14640	L	x2_arg_temperature_tyres	Tyres!
+14641	C	x2_arg_temperature_tyres	Notes!
+14642	L	x2_arg_temperature_tyres	Okay, can we agree both are terrible?
+14643	C	x2_arg_temperature_tyres	Both are terrible. Ditches are also terrible.
+14644	L	x2_arg_temperature_tyres	Ditches are the real villain here.
+14645	C	x2_arg_temperature_tyres	Finally, something we agree on.
+14646	C	x2_arg_umbrella	You took my umbrella again.
+14647	L	x2_arg_umbrella	I borrowed your umbrella.
+14648	C	x2_arg_umbrella	It's been three weeks.
+14649	L	x2_arg_umbrella	It's a long-term loan.
+14650	C	x2_arg_umbrella	It rained yesterday and I got soaked.
+14651	L	x2_arg_umbrella	You could've called me!
+14652	C	x2_arg_umbrella	You'd have been under my umbrella!
+14653	L	x2_arg_umbrella	Well... yes. That's how umbrellas work.
+14654	C	x2_arg_umbrella	Bring it back tomorrow.
+14655	L	x2_arg_umbrella	I'll bring it back when it stops raining.
+14656	C	x2_arg_umbrella	We're on the rally beat, David. It never stops raining.
+14657	L	x2_arg_handwriting_score	Your handwriting looks like a seismograph.
+14658	C	x2_arg_handwriting_score	My handwriting is efficient.
+14659	L	x2_arg_handwriting_score	It's a lie detector printout, Ava.
+14660	C	x2_arg_handwriting_score	At least I can read it.
+14661	L	x2_arg_handwriting_score	Can you? Read me this line.
+14662	C	x2_arg_handwriting_score	"Split two, watch the..." hmm.
+14663	L	x2_arg_handwriting_score	Watch the what?
+14664	C	x2_arg_handwriting_score	Watch the... soup?
+14665	L	x2_arg_handwriting_score	Watch the soup! Very useful at a rally.
+14666	C	x2_arg_handwriting_score	It's probably "slope." Probably.
+14667	C	x2_arg_morning_person	Morning people are just better organized.
+14668	L	x2_arg_morning_person	Morning people are suspicious.
+14669	C	x2_arg_morning_person	Suspicious how?
+14670	L	x2_arg_morning_person	Nobody should be that happy before eight a.m. What are they hiding?
+14671	C	x2_arg_morning_person	Sunlight, fresh air, a good breakfast.
+14672	L	x2_arg_morning_person	Exactly. Hiding.
+14673	C	x2_arg_morning_person	You're just jealous because you hit snooze four times.
+14674	L	x2_arg_morning_person	Three times!
+14675	C	x2_arg_morning_person	Four times, I heard the alarm through the wall!
+14676	L	x2_arg_morning_person	How thin are these hotel walls?
+14677	C	x2_arg_morning_person	Thin enough to hear you sing in the shower.
+14678	L	x2_arg_shower_song	Wait, you heard me singing in the shower?
+14679	C	x2_arg_shower_song	The whole floor heard you singing in the shower.
+14680	L	x2_arg_shower_song	Was it good, at least?
+14681	C	x2_arg_shower_song	It was enthusiastic.
+14682	L	x2_arg_shower_song	That's a no.
+14683	C	x2_arg_shower_song	It was a power ballad, David. At seven a.m.
+14684	L	x2_arg_shower_song	Power ballads have no time of day.
+14685	C	x2_arg_shower_song	They have a time of day. It's not seven a.m.
+14686	L	x2_arg_shower_song	You were humming it at breakfast, though.
+14687	C	x2_arg_shower_song	Because it was stuck in my head! That's on you!
+14688	C	x2_arg_the_last_biscuit	There's one biscuit left.
+14689	L	x2_arg_the_last_biscuit	It's yours.
+14690	C	x2_arg_the_last_biscuit	No, it's yours.
+14691	L	x2_arg_the_last_biscuit	I insist.
+14692	C	x2_arg_the_last_biscuit	I insist more.
+14693	L	x2_arg_the_last_biscuit	Just take it!
+14694	C	x2_arg_the_last_biscuit	You take it!
+14695	L	x2_arg_the_last_biscuit	Okay, we split it.
+14696	C	x2_arg_the_last_biscuit	You'll break it unevenly on purpose and give me the small half.
+14697	L	x2_arg_the_last_biscuit	I would never.
+14698	C	x2_arg_the_last_biscuit	You absolutely would.
+14699	L	x2_arg_the_last_biscuit	Okay, I absolutely would.
+14700	L	x2_arg_wipers	Rear wipers on rally cars. Pointless.
+14701	C	x2_arg_wipers	They are not pointless. Visibility matters.
+14702	L	x2_arg_wipers	Who's looking backwards in a rally?
+14703	C	x2_arg_wipers	Anyone reversing out of a ditch.
+14704	L	x2_arg_wipers	Oh. Okay. That's a strong point.
+14705	L	x2_arg_wipers	But they still look silly.
+14706	C	x2_arg_wipers	Lots of useful things look silly.
+14707	C	x2_arg_wipers	Like your rain hat.
+14708	L	x2_arg_wipers	My rain hat is iconic!
+14709	C	x2_arg_wipers	It's got a chin strap, David.
+14710	C	x2_arg_quiz_rematch	I want a rematch on the quiz from last week.
+14711	L	x2_arg_quiz_rematch	You lost fair and square.
+14712	C	x2_arg_quiz_rematch	You got the last question because you shouted first.
+14713	L	x2_arg_quiz_rematch	Shouting first is the rules!
+14714	C	x2_arg_quiz_rematch	It's not the rules. It's just shouting.
+14715	L	x2_arg_quiz_rematch	Fine. Rematch. Ready? What's the capital of Australia?
+14716	C	x2_arg_quiz_rematch	Canberra!
+14717	C	x2_arg_quiz_rematch	Tie.
+14718	L	x2_arg_quiz_rematch	Tie goes to the host.
+14719	C	x2_arg_quiz_rematch	You're not the host! There is no host!
+14720	L	x2_arg_spicy_food	I can handle spicy food. I'm basically a professional.
+14721	C	x2_arg_spicy_food	You cried at a mild salsa.
+14722	L	x2_arg_spicy_food	It was a medium salsa!
+14723	C	x2_arg_spicy_food	The label said "mild." With a little smiley face.
+14724	L	x2_arg_spicy_food	The smiley face was lying.
+14725	C	x2_arg_spicy_food	You asked the waiter for a glass of milk.
+14726	L	x2_arg_spicy_food	Because I respect dairy.
+14727	C	x2_arg_spicy_food	You asked for two.
+14728	L	x2_arg_spicy_food	I respect dairy a lot.
+14729	C	x2_arg_who_called_it	I called that, earlier. I said this would be a close one.
+14730	L	x2_arg_who_called_it	I called it first.
+14731	C	x2_arg_who_called_it	You said "something's going to happen." That's not a call.
+14732	L	x2_arg_who_called_it	It's a broad call.
+14733	C	x2_arg_who_called_it	It's a horoscope, David.
+14734	L	x2_arg_who_called_it	Horoscopes are right sometimes!
+14735	C	x2_arg_who_called_it	Horoscopes are never right!
+14736	L	x2_arg_who_called_it	Mine said I'd meet someone tall and clever!
+14737	C	x2_arg_who_called_it	I'm five foot four.
+14738	L	x2_arg_who_called_it	Clever, though. Half right.
+14739	L	x2_arg_old_cars_new_cars	Old rally cars had soul.
+14740	C	x2_arg_old_cars_new_cars	Old rally cars had no brakes.
+14741	L	x2_arg_old_cars_new_cars	They had brakes! Little ones.
+14742	C	x2_arg_old_cars_new_cars	They had suggestions. Brake suggestions.
+14743	L	x2_arg_old_cars_new_cars	And yet the drivers were heroes.
+14744	C	x2_arg_old_cars_new_cars	The drivers were terrified.
+14745	L	x2_arg_old_cars_new_cars	Heroes are always a bit terrified.
+14746	C	x2_arg_old_cars_new_cars	That's actually quite lovely, David.
+14747	C	x2_arg_old_cars_new_cars	You do. Rarely, but you do.
+14748	C	x2_arg_the_seat	You moved my chair.
+14749	L	x2_arg_the_seat	I didn't move your chair.
+14750	C	x2_arg_the_seat	It's lower. Somebody lowered my chair.
+14751	L	x2_arg_the_seat	Maybe it sank. Chairs sink.
+14752	C	x2_arg_the_seat	Chairs don't sink, David.
+14753	L	x2_arg_the_seat	Gas lift chairs sink! It's a known thing!
+14754	C	x2_arg_the_seat	It's two inches lower and the lever is warm.
+14755	L	x2_arg_the_seat	That's a coincidence!
+14756	C	x2_arg_the_seat	That's evidence!
+14757	L	x2_arg_the_seat	Okay, I sat in it. It's a better chair.
+14758	C	x2_arg_the_seat	It is a better chair. That's why it's mine.
+14759	L	x2_arg_word_of_the_day	Can we agree to never say "pivotal" again?
+14760	C	x2_arg_word_of_the_day	I've said it twice today.
+14761	L	x2_arg_word_of_the_day	I know. I counted. It's banned.
+14762	C	x2_arg_word_of_the_day	Then you can't say "unbelievable."
+14763	L	x2_arg_word_of_the_day	That's my best word!
+14764	C	x2_arg_word_of_the_day	You've said it eleven times this hour.
+14765	L	x2_arg_word_of_the_day	Because things keep being unbelievable!
+14766	C	x2_arg_word_of_the_day	Pick a new one.
+14767	L	x2_arg_word_of_the_day	Fine. "Astonishing."
+14768	C	x2_arg_word_of_the_day	Oh, that's so much worse.
+14769	C	x2_arg_the_hotel_breakfast	The hotel breakfast here is lovely.
+14770	L	x2_arg_the_hotel_breakfast	The hotel breakfast here is a tragedy.
+14771	C	x2_arg_the_hotel_breakfast	There are fresh pastries!
+14772	L	x2_arg_the_hotel_breakfast	There's no bacon, Ava. No bacon.
+14773	C	x2_arg_the_hotel_breakfast	There's smoked salmon.
+14774	L	x2_arg_the_hotel_breakfast	Salmon isn't a breakfast. Salmon is a dinner that woke up early.
+14775	L	x2_arg_the_hotel_breakfast	I'm going to start a petition.
+14776	C	x2_arg_the_hotel_breakfast	Sign me up against it.
+14777	L	x2_arg_best_season	Summer rallies. Sunshine, dust, ice cream at the service park.
+14778	C	x2_arg_best_season	Winter rallies. Snow banks, crisp air, hot chocolate.
+14779	L	x2_arg_best_season	You can't feel your fingers in winter!
+14780	C	x2_arg_best_season	You can't breathe in summer!
+14781	L	x2_arg_best_season	Summer!
+14782	C	x2_arg_best_season	Winter!
+14783	L	x2_arg_best_season	What about spring?
+14784	C	x2_arg_best_season	Spring's for mud.
+14785	L	x2_arg_best_season	And autumn?
+14786	C	x2_arg_best_season	Autumn's for leaves on the road, and nobody likes leaves on the road.
+14787	L	x2_arg_best_season	So we've ruled out half the year.
+14788	C	x2_arg_best_season	Rally is hard, David.
+14789	C	x2_arg_the_remote	Last night's film. You fell asleep holding the remote.
+14790	C	x2_arg_the_remote	For an hour and a half.
+14791	L	x2_arg_the_remote	They needed a long rest.
+14792	C	x2_arg_the_remote	And you wouldn't let go of the remote. I couldn't change the channel.
+14793	L	x2_arg_the_remote	Because I was watching it!
+14794	C	x2_arg_the_remote	With your eyes closed.
+14795	L	x2_arg_the_remote	I was listening to it! It's very visual audio.
+14796	L	x2_arg_cars_have_names	Every car should have a name. Like a boat.
+14797	C	x2_arg_cars_have_names	Rally cars aren't boats.
+14798	L	x2_arg_cars_have_names	They float over the bumps, though.
+14799	C	x2_arg_cars_have_names	That's suspension, not buoyancy.
+14800	L	x2_arg_cars_have_names	My old car was called Doris.
+14801	C	x2_arg_cars_have_names	You named your car Doris?
+14802	L	x2_arg_cars_have_names	Doris was a hero.
+14803	C	x2_arg_cars_have_names	Doris had a hole in the floor.
+14804	L	x2_arg_cars_have_names	That was ventilation!
+14805	C	x2_arg_cars_have_names	You could see the road, David!
+14806	C	x2_arg_tidiest	Your side of the desk is a disaster.
+14807	L	x2_arg_tidiest	It's organized chaos.
+14808	C	x2_arg_tidiest	There's a sandwich under your notes.
+14809	L	x2_arg_tidiest	That's... from earlier.
+14810	C	x2_arg_tidiest	From which day?
+14811	L	x2_arg_tidiest	Today! Probably.
+14812	C	x2_arg_tidiest	It's got a timestamp on the wrapper. Tuesday.
+14813	L	x2_arg_tidiest	Okay, that's a vintage sandwich.
+14814	C	x2_arg_tidiest	Throw it out, David. Please.
+14815	L	x2_arg_navigation_apps	I don't trust phone maps.
+14816	C	x2_arg_navigation_apps	You trust a paper map from the nineties.
+14817	L	x2_arg_navigation_apps	Paper doesn't run out of battery!
+14818	C	x2_arg_navigation_apps	Paper doesn't know about the new bypass.
+14819	L	x2_arg_navigation_apps	The new bypass is a fad.
+14820	C	x2_arg_navigation_apps	It's been open eleven years.
+14821	L	x2_arg_navigation_apps	Still a fad!
+14822	C	x2_arg_navigation_apps	It's a road, David!
+14823	L	x2_arg_navigation_apps	Roads come and go.
+14824	C	x2_arg_navigation_apps	That's not how roads work at all.
+14825	C	x2_arg_rain_or_snow	If you had to drive one stage, rain or snow?
+14826	L	x2_arg_rain_or_snow	Snow. Easy.
+14827	C	x2_arg_rain_or_snow	Really? I'd take rain.
+14828	L	x2_arg_rain_or_snow	Rain is just wet everything. Snow has the banks to lean on.
+14829	C	x2_arg_rain_or_snow	Snow banks are a trap.
+14830	L	x2_arg_rain_or_snow	Snow banks are a friend!
+14831	C	x2_arg_rain_or_snow	A friend who eats your car.
+14832	L	x2_arg_rain_or_snow	A friend who gives your car a little hug.
+14833	C	x2_arg_rain_or_snow	A very cold hug, followed by a tow truck.
+14834	L	x2_arg_karaoke_rematch	Karaoke night. You owe me a rematch.
+14835	C	x2_arg_karaoke_rematch	You picked a song nobody knew.
+14836	L	x2_arg_karaoke_rematch	That's strategy! Nobody can tell when you're wrong.
+14837	C	x2_arg_karaoke_rematch	The machine could. It gave you twelve points.
+14838	L	x2_arg_karaoke_rematch	The machine had poor taste.
+14839	C	x2_arg_karaoke_rematch	Out of a hundred, David.
+14840	L	x2_arg_karaoke_rematch	It was a tough crowd.
+14841	C	x2_arg_karaoke_rematch	The crowd was the machine.
+14842	L	x2_arg_karaoke_rematch	Exactly. A tough machine.
+14843	C	x2_arg_the_queue	You did that thing again at the coffee shop.
+14844	C	x2_arg_the_queue	You talked to the person in front of us for ten minutes.
+14845	L	x2_arg_the_queue	That's being friendly!
+14846	C	x2_arg_the_queue	The queue moved on without us.
+14847	L	x2_arg_the_queue	But now I know all about her grandson's school play.
+14848	L	x2_arg_the_queue	Brilliantly! He was a tree.
+14849	C	x2_arg_the_queue	Okay, I'm glad the tree did well.
+14850	L	x2_arg_the_queue	The tree was the best one there.
+14851	L	x2_arg_handshake_or_hug	When we meet people at a rally, handshake or hug?
+14852	C	x2_arg_handshake_or_hug	Handshake, obviously.
+14853	L	x2_arg_handshake_or_hug	I'm a hugger.
+14854	C	x2_arg_handshake_or_hug	I know. You hugged a marshal last week.
+14855	L	x2_arg_handshake_or_hug	He looked like he needed it!
+14856	C	x2_arg_handshake_or_hug	He was directing traffic, David.
+14857	L	x2_arg_handshake_or_hug	He was having a hard day!
+14858	C	x2_arg_handshake_or_hug	You don't know that!
+14859	L	x2_arg_handshake_or_hug	I could tell. His flag was drooping.
+14860	C	x2_arg_handshake_or_hug	That's because it wasn't windy.
+14861	C	x2_arg_napkin_drawing	You drew a stage map on my napkin.
+14862	L	x2_arg_napkin_drawing	It was the only paper around!
+14863	C	x2_arg_napkin_drawing	I was using it. For my lunch.
+14864	L	x2_arg_napkin_drawing	Now your lunch has a map. Very fancy.
+14865	C	x2_arg_napkin_drawing	There's ketchup on the hairpin.
+14866	L	x2_arg_napkin_drawing	Gives it character. A ketchup hairpin.
+14867	C	x2_arg_napkin_drawing	Now I can't stop seeing it.
+14868	L	x2_arg_napkin_drawing	You're welcome. That's my gift to you.
+14869	L	x2_arg_cats_racing	If cats could drive, they'd be amazing rally drivers.
+14870	C	x2_arg_cats_racing	Cats would stop in the middle of the stage to lick themselves.
+14871	L	x2_arg_cats_racing	Reflexes, Ava! Balance!
+14872	C	x2_arg_cats_racing	They'd knock the co-driver's notes off the dashboard. One at a time. Looking right at them.
+14873	L	x2_arg_cats_racing	Okay, that's very cat.
+14874	C	x2_arg_cats_racing	Dogs would be better.
+14875	L	x2_arg_cats_racing	Dogs would stick their heads out the window!
+14876	C	x2_arg_cats_racing	And love every second of it.
+14877	L	x2_arg_cats_racing	Fine. Dogs are the drivers. Cats are the stewards.
+14878	C	x2_arg_cats_racing	Cats would be terrifying stewards.
+14879	C	x2_arg_cold_fries	Cold fries are fine.
+14880	L	x2_arg_cold_fries	Cold fries are a crime.
+14881	C	x2_arg_cold_fries	They're still potato.
+14882	L	x2_arg_cold_fries	They're sad potato. Wet cardboard.
+14883	C	x2_arg_cold_fries	You ate mine cold last night.
+14884	L	x2_arg_cold_fries	That was an emergency.
+14885	C	x2_arg_cold_fries	What emergency?
+14886	L	x2_arg_cold_fries	The emergency of being hungry near fries.
+14887	C	x2_arg_cold_fries	That's not an emergency. That's just you.
+14888	L	x2_arg_best_view	Best spectator spot is always a jump.
+14889	C	x2_arg_best_view	Best spot is a hairpin. You see the whole corner, the braking, the turn.
+14890	L	x2_arg_best_view	But at a jump you see them fly!
+14891	C	x2_arg_best_view	For half a second.
+14892	L	x2_arg_best_view	The best half second of the day!
+14893	C	x2_arg_best_view	At a hairpin you get ten seconds.
+14894	L	x2_arg_best_view	Quality, not quantity!
+14895	C	x2_arg_best_view	Quantity is quality, David!
+14896	L	x2_arg_best_view	That doesn't even make sense.
+14897	C	x2_arg_best_view	It made sense in my head.
+14898	C	x2_arg_phone_ringtone	Your phone went off during the last break.
+14899	L	x2_arg_phone_ringtone	It was on vibrate!
+14900	C	x2_arg_phone_ringtone	It was on "horn section." A full brass band.
+14901	L	x2_arg_phone_ringtone	That's my mum's ringtone. I want to know when she calls.
+14902	C	x2_arg_phone_ringtone	The whole booth knows when she calls.
+14903	L	x2_arg_phone_ringtone	She's a very important caller.
+14904	C	x2_arg_phone_ringtone	The producer jumped out of her chair.
+14905	L	x2_arg_phone_ringtone	Okay, I'll turn it down.
+14906	C	x2_arg_phone_ringtone	Turn it off.
+14907	L	x2_arg_phone_ringtone	I'll turn it down a lot.
+14908	L	x2_arg_superpowers	Superpower question. Flight or invisibility?
+14909	C	x2_arg_superpowers	Invisibility. I'd stand on the stage and watch the cars up close.
+14910	L	x2_arg_superpowers	That's a terrible use of invisibility! You'd get hit!
+14911	C	x2_arg_superpowers	I'd stand very carefully.
+14912	L	x2_arg_superpowers	Flight. I'd follow every car from above. My own helicopter shot.
+14913	C	x2_arg_superpowers	You'd get tired.
+14914	L	x2_arg_superpowers	Superheroes don't get tired!
+14915	C	x2_arg_superpowers	You get tired walking to the car park.
+14916	L	x2_arg_superpowers	That's a long car park!
+14917	C	x2_arg_superpowers	It's forty meters!
+14918	C	x2_arg_restaurant_order	When we go out tonight, you're not ordering for me again.
+14919	L	x2_arg_restaurant_order	I ordered well! You loved it!
+14920	C	x2_arg_restaurant_order	You ordered octopus. I asked for pasta.
+14921	L	x2_arg_restaurant_order	The octopus came with pasta!
+14922	C	x2_arg_restaurant_order	It came with octopus on the pasta.
+14923	L	x2_arg_restaurant_order	That's a bonus!
+14924	C	x2_arg_restaurant_order	It was looking at me, David.
+14925	L	x2_arg_restaurant_order	Okay. Pasta. Plain pasta. No eyes.
+14926	L	x2_arg_holiday_style	My perfect holiday, a beach and a hammock. Do nothing.
+14927	C	x2_arg_holiday_style	Mine's a mountain hut. A different hike every day.
+14928	L	x2_arg_holiday_style	That sounds like work with a nicer view.
+14929	C	x2_arg_holiday_style	Your holiday sounds like a nap with sand in it.
+14930	L	x2_arg_holiday_style	Naps are wonderful!
+14931	C	x2_arg_holiday_style	Sand is horrible!
+14932	L	x2_arg_holiday_style	So we'll never holiday together.
+14933	C	x2_arg_holiday_style	Unless the beach has a mountain.
+14934	L	x2_arg_holiday_style	Some beaches have cliffs.
+14935	C	x2_arg_holiday_style	Now we're negotiating.
+14936	C	x2_arg_old_phones	You still have the phone with buttons.
+14937	L	x2_arg_old_phones	It's indestructible!
+14938	C	x2_arg_old_phones	It can't take photos.
+14939	L	x2_arg_old_phones	It can take one photo. Very small.
+14940	C	x2_arg_old_phones	And it plays one game. The snake.
+14941	L	x2_arg_old_phones	The snake is all you need, Ava.
+14942	C	x2_arg_old_phones	My nephew asked if it was a calculator.
+14943	L	x2_arg_old_phones	Your nephew has no respect for history.
+14944	L	x2_arg_too_many_layers	You're wearing three jumpers.
+14945	C	x2_arg_too_many_layers	Two jumpers and a cardigan.
+14946	L	x2_arg_too_many_layers	In a heated booth.
+14947	C	x2_arg_too_many_layers	You set it to twenty-six earlier, then I turned it down. Now it's freezing.
+14948	L	x2_arg_too_many_layers	So this is my fault?
+14949	C	x2_arg_too_many_layers	It's always your fault, a little bit.
+14950	L	x2_arg_too_many_layers	That's so unfair!
+14951	C	x2_arg_too_many_layers	That's so accurate!
+14952	L	x2_arg_too_many_layers	Want my jacket?
+14953	C	x2_arg_too_many_layers	Already took it. It's under the cardigan.
+14954	C	x2_arg_the_finish_ramp	Do drivers really love the finish ramp, or is it just for the cameras?
+14955	L	x2_arg_the_finish_ramp	They love it! It's the best moment!
+14956	C	x2_arg_the_finish_ramp	I think most of them just want a sandwich.
+14957	L	x2_arg_the_finish_ramp	You've broken the magic.
+14958	C	x2_arg_the_finish_ramp	A sandwich is magic, after a long stage.
+14959	L	x2_arg_the_finish_ramp	Okay, the sandwich is magic. The ramp is also magic.
+14960	C	x2_arg_the_finish_ramp	Two magics.
+14961	L	x2_arg_the_finish_ramp	Rally has plenty of magic to go round.
+14962	L	x2_arg_who_drives_home	I'm driving us home tonight.
+14963	C	x2_arg_who_drives_home	No, you're not.
+14964	C	x2_arg_who_drives_home	Because you commentate your own driving. Out loud.
+14965	L	x2_arg_who_drives_home	That's a gift!
+14966	C	x2_arg_who_drives_home	"And he's into the roundabout! Commitment!" At a roundabout, David.
+14967	L	x2_arg_who_drives_home	It was a big roundabout.
+14968	C	x2_arg_who_drives_home	I'll drive. You can do the co-driver bit.
+14969	L	x2_arg_who_drives_home	Ooh. "Left three, over the speed bump, don't cut."
+14970	C	x2_arg_who_drives_home	See? You're a natural.
+14971	C	x2_arg_hot_or_iced	Iced coffee in December. Really?
+14972	L	x2_arg_hot_or_iced	The booth is warm!
+14973	C	x2_arg_hot_or_iced	It's minus four outside!
+14974	L	x2_arg_hot_or_iced	Inside is not outside, Ava.
+14975	C	x2_arg_hot_or_iced	That's not the point!
+14976	L	x2_arg_hot_or_iced	That is exactly the point!
+14977	C	x2_arg_hot_or_iced	You're shivering.
+14978	L	x2_arg_hot_or_iced	I'm shivering with joy.
+14979	C	x2_arg_hot_or_iced	You're shivering because you're drinking ice.
+14980	L	x2_arg_ghost_story	I don't believe in ghosts.
+14981	C	x2_arg_ghost_story	You checked under the bed in the hotel last night.
+14982	L	x2_arg_ghost_story	For my sock!
+14983	C	x2_arg_ghost_story	With a torch. Saying "hello?"
+14984	L	x2_arg_ghost_story	Socks can be shy.
+14985	C	x2_arg_ghost_story	You asked the sock if it was friendly.
+14986	L	x2_arg_ghost_story	Okay. I don't believe in ghosts, but I'm polite to them.
+14987	C	x2_arg_first_rally_memory	My first rally, I stood at the wrong corner for two hours.
+14988	L	x2_arg_first_rally_memory	Nothing came?
+14989	C	x2_arg_first_rally_memory	The stage had been rerouted. I was watching an empty road.
+14990	L	x2_arg_first_rally_memory	That's so sad.
+14991	C	x2_arg_first_rally_memory	A man walked past with a dog. That was the highlight.
+14992	L	x2_arg_first_rally_memory	My first rally, I stood too close and got covered in mud.
+14993	L	x2_arg_first_rally_memory	Head to toe. I loved it.
+14994	L	x2_arg_texting	Why do you text in full sentences?
+14995	C	x2_arg_texting	Because I'm an adult.
+14996	L	x2_arg_texting	With full stops. Every time. It feels angry.
+14997	C	x2_arg_texting	A full stop isn't angry, David.
+14998	L	x2_arg_texting	"Okay." With a full stop. That's furious.
+14999	C	x2_arg_texting	That's just "okay."
+15000	L	x2_arg_texting	"Okay" without a full stop is friendly. "Okay." with one is a threat.
+15001	C	x2_arg_texting	I'm going to start using two full stops just to scare you.
+15002	C	x2_arg_the_best_co_driver_trait	The most important thing for a co-driver is a calm voice.
+15003	L	x2_arg_the_best_co_driver_trait	The most important thing is a strong stomach.
+15004	C	x2_arg_the_best_co_driver_trait	Calm voice.
+15005	L	x2_arg_the_best_co_driver_trait	Strong stomach.
+15006	C	x2_arg_the_best_co_driver_trait	Calm!
+15007	L	x2_arg_the_best_co_driver_trait	Stomach!
+15008	C	x2_arg_the_best_co_driver_trait	Okay, both.
+15009	L	x2_arg_the_best_co_driver_trait	And good handwriting.
+15010	C	x2_arg_the_best_co_driver_trait	Don't start on handwriting again.
+15011	L	x2_arg_the_best_co_driver_trait	I'm only saying. Watch the soup.
+15012	L	x2_arg_spelling_bee	I'm a great speller.
+15013	C	x2_arg_spelling_bee	Spell "rhythm."
+15014	L	x2_arg_spelling_bee	R... H... Y... T... H... M.
+15015	C	x2_arg_spelling_bee	Huh. Okay. Spell "manoeuvre."
+15016	L	x2_arg_spelling_bee	The British way or the American way?
+15017	C	x2_arg_spelling_bee	Your way.
+15018	L	x2_arg_spelling_bee	M-A-N-E-U-V-E-R.
+15019	C	x2_arg_spelling_bee	That's the American way.
+15020	L	x2_arg_spelling_bee	I'm American, Ava!
+15021	C	x2_arg_spelling_bee	Fair. I've been over here too long.
+15022	C	x2_arg_birthday_cake	Carrot cake is the best cake.
+15023	L	x2_arg_birthday_cake	Carrot cake is a salad pretending.
+15024	C	x2_arg_birthday_cake	It has cream cheese frosting!
+15025	L	x2_arg_birthday_cake	On a salad.
+15026	C	x2_arg_birthday_cake	Chocolate cake is boring.
+15027	L	x2_arg_birthday_cake	Chocolate cake is a classic!
+15028	C	x2_arg_birthday_cake	Boring!
+15029	L	x2_arg_birthday_cake	Classic!
+15030	C	x2_arg_birthday_cake	Fine. Next birthday, half and half.
+15031	L	x2_arg_birthday_cake	A carrot-chocolate cake. Monster.
+15032	L	x2_arg_walking_speed	You walk too fast.
+15033	C	x2_arg_walking_speed	You walk like you're on a museum tour.
+15034	L	x2_arg_walking_speed	I'm enjoying the world!
+15035	C	x2_arg_walking_speed	We were late for the briefing.
+15036	L	x2_arg_walking_speed	The briefing was boring anyway.
+15037	C	x2_arg_walking_speed	You were meant to be giving the briefing, David.
+15038	L	x2_arg_walking_speed	Ah. Yes. That's why they were all looking at the door.
+15039	C	x2_arg_snooker_or_darts	My dad watches snooker for hours.
+15040	L	x2_arg_snooker_or_darts	Snooker is just very slow rally.
+15041	L	x2_arg_snooker_or_darts	Precision, angles, one mistake and it's over.
+15042	C	x2_arg_snooker_or_darts	There's no speed.
+15043	L	x2_arg_snooker_or_darts	There's speed. The balls move.
+15044	C	x2_arg_snooker_or_darts	Slowly.
+15045	L	x2_arg_snooker_or_darts	Slow rally.
+15046	L	x2_arg_snooker_or_darts	I'll make it a thing.
+15047	L	x2_arg_long_short_notes	Short pace notes are better. "Three left, long."
+15048	C	x2_arg_long_short_notes	Detailed notes are better. More information.
+15049	L	x2_arg_long_short_notes	Too much information and you can't keep up!
+15050	C	x2_arg_long_short_notes	Too little and you're guessing.
+15051	L	x2_arg_long_short_notes	Guessing is part of the fun.
+15052	C	x2_arg_long_short_notes	Guessing is how you end up in a field.
+15053	L	x2_arg_long_short_notes	A fun field!
+15054	C	x2_arg_long_short_notes	There are no fun fields!
+15055	L	x2_arg_long_short_notes	There are a few fun fields.
+15056	L	x2_arg_long_short_notes	The one in Wales. With the sheep. And the tea.
+15057	L	x2_st_hot_air_balloon	Did I ever tell you I went up in a hot air balloon?
+15058	C	x2_st_hot_air_balloon	No! When?
+15059	L	x2_st_hot_air_balloon	My fortieth. My sister booked it as a surprise.
+15060	C	x2_st_hot_air_balloon	That's lovely. How was it?
+15061	L	x2_st_hot_air_balloon	Beautiful for twenty minutes. Then the wind changed.
+15062	C	x2_st_hot_air_balloon	Uh oh.
+15063	L	x2_st_hot_air_balloon	We landed in a field of cows. Very curious cows.
+15064	C	x2_st_hot_air_balloon	How curious?
+15065	L	x2_st_hot_air_balloon	One licked the basket. The pilot said that's good luck.
+15066	L	x2_st_hot_air_balloon	I think he just says that to everyone who lands on cows.
+15067	C	x2_st_farm_reports	My first job in broadcasting was reading farm reports.
+15068	L	x2_st_farm_reports	Farm reports?
+15069	C	x2_st_farm_reports	Local radio, five a.m. Pig prices, barley, the weather for lambing.
+15070	L	x2_st_farm_reports	That's a long way from rallying.
+15071	C	x2_st_farm_reports	Not really. It's all mud and weather.
+15072	C	x2_st_farm_reports	I once read the pig prices twice by mistake.
+15073	L	x2_st_farm_reports	Did anyone notice?
+15074	C	x2_st_farm_reports	A farmer called in. He said, "Pigs haven't gone up that fast since nineteen seventy-eight."
+15075	L	x2_st_farm_reports	Tough crowd at five a.m.
+15076	L	x2_st_the_apexes	In high school I was in a band.
+15077	C	x2_st_the_apexes	Of course you were. What were you called?
+15078	L	x2_st_the_apexes	The Apexes.
+15079	L	x2_st_the_apexes	Yes. I played bass. Badly.
+15080	C	x2_st_the_apexes	Did you have a hit?
+15081	L	x2_st_the_apexes	We had one song. It was called "Late Braking."
+15082	C	x2_st_the_apexes	You were a rally band before you were in rally!
+15083	L	x2_st_the_apexes	We played one gig. At a school car wash.
+15084	L	x2_st_the_apexes	We washed more cars than we sold tickets.
+15085	C	x2_st_wrong_rally_luggage	My suitcase once went to the wrong rally.
+15086	L	x2_st_wrong_rally_luggage	How does a suitcase go to the wrong rally?
+15087	C	x2_st_wrong_rally_luggage	Two events, same weekend. Mine was in Wales. My suitcase was in Portugal.
+15088	L	x2_st_wrong_rally_luggage	Lucky suitcase.
+15089	C	x2_st_wrong_rally_luggage	It had a better weekend than me. Sunshine, custard tarts.
+15090	L	x2_st_wrong_rally_luggage	What did you wear?
+15091	C	x2_st_wrong_rally_luggage	A borrowed team jacket, three sizes too big.
+15092	L	x2_st_wrong_rally_luggage	The famous big jacket era.
+15093	C	x2_st_wrong_rally_luggage	The sleeves went past my fingers. I typed my notes with my nose.
+15094	L	x2_st_geese	I have to confess something. I'm scared of geese.
+15095	C	x2_st_geese	Geese?
+15096	L	x2_st_geese	Have you seen a goose up close? They hiss! They have teeth on their tongues!
+15097	C	x2_st_geese	They do not have teeth.
+15098	L	x2_st_geese	They have tongue ridges, Ava. Basically teeth.
+15099	C	x2_st_geese	Where does this come from?
+15100	L	x2_st_geese	A park, when I was seven. I had bread. It had friends.
+15101	C	x2_st_geese	How many friends?
+15102	L	x2_st_geese	Eleven. I still remember every face.
+15103	C	x2_st_geese	You poor thing.
+15104	C	x2_st_tortoise_sprint	Did you have pets growing up?
+15105	L	x2_st_tortoise_sprint	A tortoise. Named Sprint.
+15106	C	x2_st_tortoise_sprint	Sprint.
+15107	L	x2_st_tortoise_sprint	I thought it would be motivating for him.
+15108	C	x2_st_tortoise_sprint	Did it work?
+15109	L	x2_st_tortoise_sprint	He once crossed the whole garden in a day. A personal best.
+15110	C	x2_st_tortoise_sprint	Is he still around?
+15111	L	x2_st_tortoise_sprint	He's at my parents' house. Tortoises live for ages.
+15112	C	x2_st_tortoise_sprint	So Sprint might outlive us both.
+15113	L	x2_st_tortoise_sprint	Sprint will outlive everyone. Slowly.
+15114	C	x2_st_northern_lights	Last winter I went to Iceland to see the northern lights.
+15115	L	x2_st_northern_lights	Did you see them?
+15116	C	x2_st_northern_lights	Not for five nights. Clouds every time.
+15117	C	x2_st_northern_lights	On the sixth night, I gave up and went to bed early.
+15118	L	x2_st_northern_lights	And that's when they came out.
+15119	C	x2_st_northern_lights	That's exactly when they came out. The whole hotel saw them.
+15120	L	x2_st_northern_lights	Did you sleep through it?
+15121	C	x2_st_northern_lights	Somebody banged on my door. I ran out in my pajamas and boots.
+15122	C	x2_st_northern_lights	Absolutely. Freezing, but absolutely.
+15123	L	x2_st_soap_box	My cousin's kid raced in a soap box derby last summer.
+15124	C	x2_st_soap_box	Did you commentate?
+15125	L	x2_st_soap_box	They asked me to. Through a megaphone.
+15126	L	x2_st_soap_box	I went full volume. "And here comes number seven!"
+15127	C	x2_st_soap_box	How fast do those go?
+15128	L	x2_st_soap_box	About walking pace. But you'd never know it from me.
+15129	C	x2_st_soap_box	You made a hill sound like the final stage.
+15130	L	x2_st_soap_box	The kid came second. I lost my voice for two days.
+15131	C	x2_st_forgot_record	My first big interview with a driver, I forgot to press record.
+15132	C	x2_st_forgot_record	Twenty minutes. Brilliant answers. Funny stories.
+15133	L	x2_st_forgot_record	And nothing on tape.
+15134	C	x2_st_forgot_record	Nothing. I had to go back and ask them to do it again.
+15135	C	x2_st_forgot_record	They said, "Same answers or better ones?"
+15136	L	x2_st_forgot_record	That's a good driver.
+15137	C	x2_st_forgot_record	The second one was better, honestly.
+15138	L	x2_st_skiing_leg	You know the slight limp I get when it's cold?
+15139	C	x2_st_skiing_leg	I'd noticed, actually.
+15140	L	x2_st_skiing_leg	Skiing. Ten years ago. I was showing off.
+15141	L	x2_st_skiing_leg	I said, "Watch this," and pointed my skis straight down the mountain.
+15142	C	x2_st_skiing_leg	That's never a good start.
+15143	L	x2_st_skiing_leg	I made it about fifty meters. Then a tree made a different plan.
+15144	C	x2_st_skiing_leg	Did you break anything?
+15145	L	x2_st_skiing_leg	My leg and my pride. Only one of them healed fully.
+15146	C	x2_st_tyre_in_rain	First time I changed a tyre was in the rain, on the side of a road in Yorkshire.
+15147	L	x2_st_tyre_in_rain	Alone?
+15148	C	x2_st_tyre_in_rain	With a man I'd been on exactly one date with.
+15149	L	x2_st_tyre_in_rain	Oh, how did that go?
+15150	C	x2_st_tyre_in_rain	He held the umbrella. I did the work.
+15151	L	x2_st_tyre_in_rain	Second date?
+15152	C	x2_st_tyre_in_rain	No. But I've changed about forty tyres since. So that's something.
+15153	L	x2_st_tyre_in_rain	You got a skill out of it.
+15154	C	x2_st_tyre_in_rain	Better than a boyfriend, a skill. It doesn't forget your birthday.
+15155	L	x2_st_flat_pack	I tried to build a wardrobe last weekend.
+15156	L	x2_st_flat_pack	Seven hours.
+15157	C	x2_st_flat_pack	That's not too bad.
+15158	L	x2_st_flat_pack	It's still not finished. There's a door left over.
+15159	C	x2_st_flat_pack	Just one door?
+15160	L	x2_st_flat_pack	And six screws. And a little wooden peg I'm scared of.
+15161	C	x2_st_flat_pack	Does the wardrobe close?
+15162	L	x2_st_flat_pack	It closes. It just doesn't stay closed.
+15163	C	x2_st_flat_pack	So it's an open wardrobe.
+15164	L	x2_st_flat_pack	A very airy wardrobe.
+15165	C	x2_st_lifeguard	When I was eighteen, I was a lifeguard at a lake.
+15166	L	x2_st_lifeguard	I can see that. Very calm. Very whistle.
+15167	C	x2_st_lifeguard	I was good with the whistle.
+15168	L	x2_st_lifeguard	Did you save anyone?
+15169	C	x2_st_lifeguard	One man. He'd swum out to get a frisbee and got tired.
+15170	L	x2_st_lifeguard	That's heroic.
+15171	C	x2_st_lifeguard	He gave me the frisbee as a thank you.
+15172	L	x2_st_lifeguard	Do you still have it?
+15173	C	x2_st_lifeguard	It's in my car. I've never thrown it once.
+15174	L	x2_st_wedding_speech	I gave the best man's speech at my friend's wedding.
+15175	C	x2_st_wedding_speech	Ooh. Go well?
+15176	L	x2_st_wedding_speech	I got a little carried away.
+15177	C	x2_st_wedding_speech	Did you commentate it?
+15178	L	x2_st_wedding_speech	The first dance. "They're into the turn! Beautiful footwork!"
+15179	L	x2_st_wedding_speech	I did. The DJ gave me the microphone and I couldn't stop.
+15180	C	x2_st_wedding_speech	What did the couple say?
+15181	L	x2_st_wedding_speech	They loved it. Her grandmother said I should do the horse racing.
+15182	C	x2_st_drummer_upstairs	My upstairs neighbor plays drums.
+15183	L	x2_st_drummer_upstairs	Oh no. At night?
+15184	C	x2_st_drummer_upstairs	Saturday mornings. Eight o'clock.
+15185	L	x2_st_drummer_upstairs	That's awful.
+15186	C	x2_st_drummer_upstairs	The funny thing is, I've started to like it. He's getting better.
+15187	L	x2_st_drummer_upstairs	You're his only fan.
+15188	C	x2_st_drummer_upstairs	I left a note under his door. "Your fills are improving."
+15189	L	x2_st_drummer_upstairs	What did he say?
+15190	C	x2_st_drummer_upstairs	He left one under mine. "Thanks. Your radio is too loud."
+15191	L	x2_st_drummer_upstairs	He listens to you!
+15192	C	x2_st_drummer_upstairs	Apparently.
+15193	L	x2_st_parking_ticket	I once got a parking ticket for a car I didn't own.
+15194	L	x2_st_parking_ticket	Somebody copied my number plate. Same car, same color.
+15195	C	x2_st_parking_ticket	That's so strange.
+15196	L	x2_st_parking_ticket	I spent three weeks proving I was at a rally in Greece.
+15197	C	x2_st_parking_ticket	How did you prove it?
+15198	L	x2_st_parking_ticket	Video. Me, at a hairpin, covered in dust, shouting.
+15199	C	x2_st_parking_ticket	So your commentary saved you.
+15200	L	x2_st_parking_ticket	First time my shouting was used as evidence.
+15201	C	x2_st_film_extra	Were you really an extra in a film once?
+15202	L	x2_st_film_extra	I was! A car chase. I was "man buying a newspaper."
+15203	C	x2_st_film_extra	Did you get to buy the newspaper?
+15204	L	x2_st_film_extra	Eleven times. They kept doing the shot again.
+15205	C	x2_st_film_extra	What film was it?
+15206	L	x2_st_film_extra	It never came out. Straight to a drawer somewhere.
+15207	C	x2_st_film_extra	So nobody's seen your newspaper work.
+15208	L	x2_st_film_extra	Somewhere there's a box with my finest performance in it.
+15209	C	x2_st_film_extra	The world isn't ready.
+15210	C	x2_st_hedgehog	I rescued a hedgehog last month.
+15211	L	x2_st_hedgehog	Aw. Where?
+15212	C	x2_st_hedgehog	In my garden. It was out in the daytime, which isn't normal for them.
+15213	L	x2_st_hedgehog	What did you do?
+15214	C	x2_st_hedgehog	Box, towel, rescue center. They said he was dehydrated.
+15215	L	x2_st_hedgehog	Did he get a name?
+15216	C	x2_st_hedgehog	The center called him "Biscuit." Because I'd put a biscuit in the box.
+15217	L	x2_st_hedgehog	Do hedgehogs eat biscuits?
+15218	C	x2_st_hedgehog	No. They told me very firmly that they do not.
+15219	L	x2_st_smart_fridge	I bought a smart fridge.
+15220	C	x2_st_smart_fridge	What does it do?
+15221	L	x2_st_smart_fridge	It tells me when I'm low on milk. And it judges me.
+15222	C	x2_st_smart_fridge	Judges you?
+15223	L	x2_st_smart_fridge	It said, "You've opened me fourteen times today."
+15224	C	x2_st_smart_fridge	That's a lot of fridge visits.
+15225	L	x2_st_smart_fridge	I was looking for inspiration!
+15226	C	x2_st_smart_fridge	Did you find any?
+15227	L	x2_st_smart_fridge	I found cheese. Which is a kind of inspiration.
+15228	C	x2_st_banana_run	I ran a half marathon dressed as a banana.
+15229	L	x2_st_banana_run	For charity?
+15230	C	x2_st_banana_run	For charity. And a bet.
+15231	L	x2_st_banana_run	How was running as a banana?
+15232	C	x2_st_banana_run	Windy. Bananas have very poor aerodynamics.
+15233	L	x2_st_banana_run	Did you finish?
+15234	C	x2_st_banana_run	Two hours twelve. A gorilla beat me in the last kilometer.
+15235	L	x2_st_banana_run	A real gorilla?
+15236	C	x2_st_banana_run	A dentist in a gorilla suit. Still stings.
+15237	L	x2_st_school_report	My mum found my old school reports.
+15238	C	x2_st_school_report	Ooh. What did they say?
+15239	L	x2_st_school_report	Every single one: "David talks too much."
+15240	C	x2_st_school_report	From the age of what?
+15241	L	x2_st_school_report	Five. Five to eighteen. Thirteen years of the same comment.
+15242	C	x2_st_school_report	And now you get paid to talk.
+15243	L	x2_st_school_report	I sent my old teacher a clip of the show.
+15244	C	x2_st_school_report	What did she say?
+15245	L	x2_st_school_report	"Still talking too much. Well done."
+15246	C	x2_st_chess_club	I was in the chess club at school.
+15247	L	x2_st_chess_club	Were you good?
+15248	C	x2_st_chess_club	I was terrifying. I'd sit very still and stare.
+15249	L	x2_st_chess_club	That's how you look at the timing screen.
+15250	C	x2_st_chess_club	Same energy. You look for the move three steps ahead.
+15251	L	x2_st_chess_club	Did you ever lose?
+15252	C	x2_st_chess_club	To a boy called Martin. Every single time.
+15253	L	x2_st_chess_club	What was his secret?
+15254	C	x2_st_chess_club	He moved really fast and confused everyone.
+15255	L	x2_st_chess_club	That's a rally driver.
+15256	L	x2_st_tent	I went camping once. Once.
+15257	L	x2_st_tent	I put the tent up in the dark. Proud of myself.
+15258	C	x2_st_tent	Okay.
+15259	L	x2_st_tent	In the morning I was in the middle of a sheep path.
+15260	C	x2_st_tent	Sheep again!
+15261	L	x2_st_tent	About thirty sheep walking around my tent at six a.m.
+15262	C	x2_st_tent	Did they wake you?
+15263	L	x2_st_tent	One sneezed on the door. I've never moved so fast.
+15264	C	x2_st_tent	Sheep seem to follow you, David.
+15265	C	x2_st_pottery	I'm doing a pottery class on Wednesday nights.
+15266	L	x2_st_pottery	Like the film? With the wheel?
+15267	C	x2_st_pottery	Like the film. Except nothing I make looks good.
+15268	L	x2_st_pottery	What have you made?
+15269	C	x2_st_pottery	A bowl that leans. A mug with no handle. A plate shaped like Wales.
+15270	L	x2_st_pottery	A plate shaped like Wales?
+15271	C	x2_st_pottery	It was supposed to be round.
+15272	L	x2_st_pottery	I'd eat off a Wales plate.
+15273	C	x2_st_pottery	I'll make you one. It'll be shaped like something else by accident.
+15274	L	x2_st_tomatoes	I grew tomatoes this year.
+15275	L	x2_st_tomatoes	Three.
+15276	C	x2_st_tomatoes	Three plants?
+15277	L	x2_st_tomatoes	Three tomatoes. From five plants.
+15278	C	x2_st_tomatoes	That's a terrible harvest.
+15279	L	x2_st_tomatoes	But they were the best tomatoes I've ever tasted.
+15280	C	x2_st_tomatoes	Because they were yours.
+15281	L	x2_st_tomatoes	Because they cost me about forty dollars each.
