@@ -111,7 +111,7 @@ def problems(row, tr):
     bad = []
     if sorted(SLOT.findall(en)) != sorted(SLOT.findall(tr)):
         bad.append('slots %s != %s' % (SLOT.findall(en), SLOT.findall(tr)))
-    if group.startswith('name_') and tr.count('{n}') != 1:
+    if '{n}' in en and tr.count('{n}') != 1:
         bad.append('no {n}')
     if '\t' in tr:
         bad.append('tab')
@@ -131,7 +131,7 @@ def check(d, quiet=False):
                 todo[(lang, name)] = (missing, bad)
                 if not quiet:
                     print('%s/%s: %d missing, %d bad%s' % (lang, name, len(missing), len(bad),
-                                                           (' e.g. %s' % next(iter(bad.items())),) [0] if bad else ''))
+                                                           ' e.g. %s %s' % next(iter(bad.items())) if bad else ''))
     if not quiet:
         print('%d of %d chunks need work' % (len(todo), len(LANGS) * len(src)))
     return todo
@@ -165,7 +165,7 @@ def build(d):
                     continue
                 if row[2].startswith('country_'):
                     doc['countries'][row[2][len('country_'):]] = tr
-                elif row[2].startswith('name_'):
+                elif '{n}' in row[3]:
                     doc['names'][row[3]] = tr
                 else:
                     doc['lines'][row[3]] = tr
