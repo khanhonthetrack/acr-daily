@@ -481,7 +481,7 @@
 07665	Qualche secondo indietro, c'è ancora tempo per recuperare.
 07666	Indietro al parziale. È ora di spingere.
 07667	Si perde contatto al parziale.
-07668	Qualche secondo di ritardo al parziale, tantissimo in una prova così breve.
+07668	Qualche secondo di ritardo al parziale, tantissimo in una Daily.
 07669	Diversi secondi di ritardo. Hmm.
 07670	Non un gran parziale, qualche secondo indietro.
 07671	Qualche secondo dietro al parziale. Forza.
@@ -498,3 +498,503 @@
 07682	Questo è un enorme ritardo al parziale.
 07683	Grossa perdita di tempo al parziale.
 07684	Parecchio indietro al parziale.
+07685	Quel parziale non è buono.
+07686	Tanti secondi di ritardo al parziale.
+07687	Sono molto indietro al parziale.
+07688	Un bel pezzo di tempo se n'è andato al parziale.
+07689	Lontanissimi dal migliore al parziale.
+07690	Al parziale è tantissimo tempo.
+07691	Molto indietro al parziale.
+07692	Una grossa buca al parziale.
+07693	Il parziale è parecchio indietro.
+07694	Questo è un grosso distacco dal leader.
+07695	Molto indietro al parziale.
+07696	Un distacco enorme al parziale.
+07697	Molto indietro al parziale, qualcosa non va.
+07698	Un parziale duro. Molto indietro.
+07699	Quel parziale non è bello da vedere.
+07700	Un grosso ritardo al parziale.
+07701	Sono molto più indietro al parziale.
+07702	Un distacco importante al parziale.
+07703	Al parziale sono parecchi secondi.
+07704	Molto indietro al parziale.
+07705	Il parziale mostra una grossa perdita.
+07706	Un grande, grande distacco al parziale.
+07707	Molto lontani dal ritmo al parziale.
+07708	Indietro di parecchio al parziale.
+07709	Quel parziale fa male.
+07710	Molto lontani al parziale.
+07711	Molto più indietro al parziale.
+07712	Quel parziale è lontanissimo.
+07713	Una quantità enorme di tempo persa al parziale.
+07714	Lontanissimi al parziale.
+07715	Quel parziale dice che qualcosa è andato storto.
+07716	Ritardo enorme al parziale.
+07717	Un distacco davvero grosso al parziale.
+07718	Molto, molto indietro.
+07719	Il parziale non c'entra proprio.
+07720	Quel parziale è lontano anni luce.
+07721	Perdita enorme al parziale. Forse un problema.
+07722	È tantissimo tempo. È successo qualcosa.
+07723	Una buca enorme al parziale.
+07724	Molto, molto indietro al parziale.
+07725	Quel parziale è molto, molto indietro.
+07726	Qualcosa è andato storto. Un distacco enorme al parziale.
+07727	Lontanissimi dal migliore. È una giornata dura.
+07728	Quel parziale è brutale.
+07729	Una perdita di tempo enorme al parziale.
+07730	Lentissimi al parziale.
+07731	Whoa! Che brivido!
+07732	Ooh, c'è mancato poco!
+07733	C'è mancato un niente!
+07734	Che sbandata!
+07735	Whoa, whoa! L'ha ripresa!
+07736	Wow! Che spavento!
+07737	Era a un passo dall'uscita!
+07738	Ooh! Proprio sul filo!
+07739	Che momento!
+07740	Era da pazzi!
+07741	Whoa! Salvata!
+07742	Che momento, e l'hanno tenuta in strada!
+07743	Che paura!
+07744	Oh mamma! L'hanno quasi persa!
+07745	Ooh! Di traverso!
+07746	Proprio al limite!
+07747	Che momento! Cuore in gola!
+07748	Whoa! Guardate!
+07749	Ooh, stava per essere grossa!
+07750	Che attimo di paura!
+07751	Oh! Che angolo!
+07752	C'è mancato davvero poco!
+07753	Whoa! Sul filo del rasoio!
+07754	Ooh! Ci sono quasi finiti dentro!
+07755	Grande sbandata! Grande recupero!
+07756	Wow, che momento!
+07757	Che sbandata gigantesca!
+07758	Per poco non finiva qui!
+07759	Whoa! Tenetevi!
+07760	Oh, c'è mancato un soffio!
+07761	Ooh! Che momento enorme!
+07762	Sul filo del disastro!
+07763	Whoa! L'hanno scampata!
+07764	Che ondeggiamento!
+07765	Ooh! Il posteriore è partito!
+07766	Che spavento vero!
+07767	Santo cielo, c'è mancato poco!
+07768	Wow! Che recupero!
+07769	Whoa, quasi nel fosso!
+07770	Un momento che non dimenticheranno!
+07771	Ooh! Che controsterzata!
+07772	Era quasi un disastro!
+07773	Whoa! Due ruote fuori!
+07774	Enorme! Hanno tenuto!
+07775	Ooh, di traverso, e salvata!
+07776	Era una grossa! Wow!
+07777	Oh! Stava per andare male!
+07778	Che paura! Davvero paura!
+07779	Whoa, whoa, whoa! Ancora in marcia!
+07780	Ooh! Tenetevi forte!
+07781	Che momento! Ancora in strada!
+07782	Per un pelo sul bordo!
+07783	Whoa! Che momento, che momento!
+07784	Oh, l'hanno quasi persa lì!
+07785	Ooh! Brutta, ma l'hanno salvata!
+07786	Che momento, e che momento!
+07787	Wow, una sbandata enorme!
+07788	Whoa! Che fortuna!
+07789	Che momento! Il battito è appena raddoppiato!
+07790	Ooh, larga! Molto larga!
+07791	Whoa! Che dramma!
+07792	Era vicinissima a un grosso incidente!
+07793	Che momento! Salvataggio incredibile!
+07794	Ooh! Fuori assetto!
+07795	Ahi! Che colpo!
+07796	Bang! Contatto!
+07797	Ooh, che male!
+07798	Grosso contatto lì!
+07799	Lascerà il segno!
+07800	Oh! Che botta pesante!
+07801	Ooh! L'hanno toccato!
+07802	Wham! Grossa botta!
+07803	Hanno colpito la scarpata!
+07804	Smack! Che botta dura!
+07805	Che impatto enorme!
+07806	Ahi! Nel paesaggio!
+07807	Ci sono andati a sbattere!
+07808	Ooh! Scommetto che qualcosa si è rotto!
+07809	Bang! Che botta pesante!
+07810	Ooh, dritti dentro!
+07811	Hanno picchiato contro qualcosa!
+07812	Questo è un danno, di sicuro!
+07813	Oof! Grossa botta!
+07814	Colpito! E forte!
+07815	Ooh, che colpo solido!
+07816	Hanno trovato il paesaggio!
+07817	Che bella botta!
+07818	Bang! Dritti dentro!
+07819	Ooh! Questo è un contatto!
+07820	Oh, hanno colpito forte!
+07821	Ahi! Questa ha fatto male!
+07822	Crash! Grosso impatto!
+07823	L'hanno toccato, e forte!
+07824	Che colpo pesante!
+07825	Bang! L'auto ha preso una bella batosta!
+07826	Ooh! Fuori e contro qualcosa!
+07827	Tonfo! Che botta grossa!
+07828	L'hanno preso! Forte!
+07829	Wow, che grande impatto!
+07830	Ooh! Questo costerà caro!
+07831	Ooh, ahi, ahi!
+07832	Che crac! Una botta grossa!
+07833	Oh! Grossa botta lì!
+07834	Ci hanno sbattuto contro!
+07835	Ooh! La carrozzeria non gradirà!
+07836	Bang! Qualcosa è andato!
+07837	Contatto! Ahi!
+07838	Che botta!
+07839	Ooh! Hanno sbattuto contro la scarpata!
+07840	Oh no! Grosso contatto!
+07841	Un colpo, e sembrava forte!
+07842	Oh no! Si sono fermati!
+07843	L'auto si è fermata!
+07844	Sono fermi!
+07845	Oh! Fermi di colpo!
+07846	L'auto è ferma!
+07847	Fermi sulla strada! Oh santo cielo!
+07848	Oh! Sono bloccati lì!
+07849	Fermi! Brutte notizie!
+07850	Non vanno da nessuna parte!
+07851	Uh oh! Fermi!
+07852	Oh no! La prova si è fermata!
+07853	Fermi! Disastro!
+07854	Si sono fermati! Oh no!
+07855	Fermi in mezzo alla prova!
+07856	Oh, si sono fermati!
+07857	Bloccati! Sono bloccati!
+07858	Sono fermi! Che peccato!
+07859	Oh no, no, no! Fermi!
+07860	Fermi! È terribile!
+07861	Oh! L'auto è bloccata!
+07862	Hanno dovuto fermarsi!
+07863	Fermi sulla prova! Oh no!
+07864	Non vanno da nessuna parte!
+07865	Oh! La prova è in stand-by!
+07866	Fermi! Grossi guai!
+07867	Sono fermi! Forza, ripartite!
+07868	Oh! Bloccati!
+07869	Si sono fermati! Che strazio!
+07870	Oh no! Questo è uno stop!
+07871	Fermi! Qualcosa non va!
+07872	Si sono spenti! O bloccati!
+07873	Oh! Non si muovono!
+07874	Fermi! Il tempo scorre!
+07875	Si sono fermati là fuori!
+07876	Oh no! Sono bloccati sulla prova!
+07877	Fermi! Che momento!
+07878	Sono fermi! Forza, forza!
+07879	Fermati! Oh no!
+07880	Oh! Sono fermi sulla strada!
+07881	Bloccati! Questo costerà caro!
+07882	Fermi! Oh, il cronometro!
+07883	Si sono fermati! Ripartite!
+07884	Oh! L'auto si è fermata!
+07885	Fermi! Non è un bene!
+07886	Non si muovono! Oh no!
+07887	Oh no! Fermi sulla prova!
+07888	Sono fermi! Cos'è successo?
+07889	Fermi! Oh, che dura!
+07890	Sono bloccati! Oh santo cielo!
+07891	Fermi! Potrebbe essere la fine!
+07892	Oh! Si sono fermati del tutto!
+07893	Fermi! Questo è un grosso problema!
+07894	L'auto è bloccata! Oh no!
+07895	Oh! Fermi proprio lì!
+07896	Fermi di colpo! Uh oh!
+07897	Si sono fermati! Che peccato!
+07898	Oh, fermi!
+07899	Fermi! Il cronometro continua a correre!
+07900	Sono bloccati! Brutta storia!
+07901	Fermi! Oh, che delusione!
+07902	Oh no! Non riescono a muoversi!
+07903	Fermi! Tutto è in sospeso!
+07904	Ancora fermi.
+07905	Il cronometro corre, e loro sono ancora fermi.
+07906	Ancora bloccati, purtroppo.
+07907	Ci vuole parecchio tempo.
+07908	Sono ancora lì. Oh santo cielo.
+07909	Ancora nessun movimento.
+07910	Aspettiamo ancora che si muovano.
+07911	Ora si fa seria. Ancora fermi.
+07912	Ancora bloccati là fuori.
+07913	Il tempo sta finendo per questa prova.
+07914	Ancora niente. Fa male guardare.
+07915	Sono ancora fermi. Forza.
+07916	Sosta lunga. Questa prova è nei guai.
+07917	Ancora fermi. È un sacco di tempo.
+07918	Ancora fermi sulla prova.
+07919	Ancora niente. La Daily è andata, credo.
+07920	Ancora bloccati. Ogni secondo fa male.
+07921	Sono ancora lì. Non va bene.
+07922	Ancora non vanno da nessuna parte.
+07923	Una sosta lunga. È brutta.
+07924	Ancora fermi, e il tempo scorre.
+07925	Ancora in attesa. Forza.
+07926	Questa è una sosta lunghissima.
+07927	Ancora fermi. Oh no.
+07928	Ancora in panne.
+07929	Ancora niente. Ancora bloccati.
+07930	Ormai sono bloccati da un po'.
+07931	L'auto è ancora ferma.
+07932	Ancora fermi, temo.
+07933	Lungo ritardo là fuori.
+07934	Ancora bloccati. La prova è andata.
+07935	Si riparte!
+07936	Ripartono!
+07937	Si muovono!
+07938	Di nuovo in gara!
+07939	Ce l'hanno fatta a ripartire!
+07940	E via di nuovo!
+07941	Di nuovo in marcia!
+07942	Si riparte! Andiamo!
+07943	Fuori dai guai e in movimento!
+07944	Sbloccati! Si riparte!
+07945	Si muovono! Uff!
+07946	Via di nuovo!
+07947	E sono di nuovo via!
+07948	Si riparte! Mai arrendersi!
+07949	Si muovono! Bello sforzo!
+07950	Liberi! E via si va!
+07951	Di nuovo in movimento! La prova non è finita!
+07952	Di nuovo in marcia, finalmente!
+07953	Ecco, si riparte!
+07954	Di nuovo in movimento!
+07955	Si torna a spingere!
+07956	Si riparte, e si spinge!
+07957	In movimento! Forza!
+07958	Di nuovo in azione!
+07959	Sono via ancora una volta!
+07960	Di nuovo in movimento, questo è lo spirito!
+07961	Si sono sbloccati!
+07962	In movimento! Vediamo cosa resta!
+07963	Di nuovo via!
+07964	In marcia! Bene così!
+07965	Di nuovo in movimento, è ora di recuperare!
+07966	Di nuovo su e in corsa!
+07967	Via di nuovo, ancora in pista!
+07968	Si riparte! Che lotta fantastica!
+07969	Sono fuori e in marcia!
+07970	Di nuovo in movimento! Il cronometro corre ancora!
+07971	E si riparte!
+07972	Di nuovo in marcia, finalmente!
+07973	In movimento! Testa bassa, si spinge!
+07974	Ripartono! Ottimo!
+07975	Di nuovo in movimento!
+07976	Di nuovo via, continuate!
+07977	Sono di nuovo in movimento!
+07978	Sono stati rimessi in strada!
+07979	Un reset! Di nuovo in gara!
+07980	Reset, e di nuovo in pista!
+07981	Era un'uscita! Ora di nuovo dentro!
+07982	Sono stati recuperati!
+07983	Di nuovo sulla prova!
+07984	Un recupero, di nuovo sulla strada!
+07985	Fuori, e di nuovo dentro!
+07986	Sono stati rimessi sulla strada!
+07987	Reset! Costa caro!
+07988	Di nuovo in pista dopo quell'uscita!
+07989	Riportati sulla strada!
+07990	Sono di nuovo sulla prova!
+07991	Recuperati! Andiamo!
+07992	Reset! Tanto tempo perso!
+07993	Di nuovo in strada, e in marcia!
+07994	Era un'uscita! Reset!
+07995	Di nuovo in azione dopo l'uscita!
+07996	Di nuovo in strada!
+07997	Rimessi sulla prova!
+07998	Reset, e il cronometro continua a correre!
+07999	Sono usciti! Ora di nuovo dentro!
+08000	Di nuovo in strada dopo un'escursione!
+08001	Un reset lì! Ahi!
+08002	Di nuovo in pista! Si spinge!
+08003	Sono di nuovo in strada!
+08004	Fuori strada, e di nuovo in strada!
+08005	Reset, e via!
+08006	Questo è un reset, tempo perso!
+08007	Erano fuori! Ora di nuovo dentro!
+08008	Recuperati e di nuovo sulla prova!
+08009	Di nuovo sulla prova! Via, via!
+08010	Un giro nel paesaggio, e si torna!
+08011	Reset! Ancora in gara!
+08012	Di nuovo in strada, e costa caro!
+08013	Ora sono di nuovo in pista!
+08014	Un reset, e proseguono!
+08015	Fuori dalla prova, di nuovo sulla prova!
+08016	Reset! Continuate a lottare!
+08017	Di nuovo in strada! Mai mollare!
+08018	Era un'uscita, e sono tornati!
+08019	Sono stati rimessi, e in movimento!
+08020	Di nuovo in pista, si prosegue!
+08021	Reset! La prova continua!
+08022	Di nuovo sulla prova, uff!
+08023	Dopo quell'uscita, di nuovo in strada!
+08024	Reset! È ora di spingere di nuovo!
+08025	Quell'auto è fuori.
+08026	Quella prova è finita, pare.
+08027	Hanno lasciato la prova.
+08028	Credo che questa sia la fine della loro prova.
+08029	Abbiamo perso quell'auto.
+08030	Per loro è finita per oggi.
+08031	La prova è finita in anticipo.
+08032	Sono fuori dalla prova.
+08033	Da quell'auto non vedremo altro, temo.
+08034	Questo è un ritiro.
+08035	Quella prova è finita.
+08036	Sono usciti dalla prova.
+08037	Fuori dalla Daily, pare.
+08038	Purtroppo per loro è la fine.
+08039	Oggi non arriveranno al traguardo.
+08040	Questo è il primo arrivo di oggi!
+08041	Sulla linea, e abbiamo un riferimento!
+08042	Questo è il tempo d'apertura di oggi!
+08043	Primo all'arrivo! Il bersaglio è fissato!
+08044	Al traguardo, e la classifica ha il suo primo nome!
+08045	Il primo tempo è fissato! Ora tutti lo inseguono!
+08046	Primi sulla linea oggi!
+08047	Abbiamo un tempo in classifica!
+08048	Questo è il primo tempo! La Daily è ufficialmente aperta!
+08049	Primi a casa! Il tempo da battere!
+08050	Il primo arrivo! Vediamo quanto durerà!
+08051	Oltre la linea, il primo tempo di oggi!
+08052	Questo è il primo! La classifica è aperta!
+08053	Primo tempo registrato!
+08054	Eccolo, il primo tempo di oggi!
+08055	Primi al traguardo, ed è un bersaglio!
+08056	Il primo tempo è fissato! Chi sarà il prossimo?
+08057	Miglior tempo! Nuovo leader!
+08058	Sulla linea, ed è il miglior tempo!
+08059	Nuovo miglior tempo! Wow!
+08060	In cima alla classifica! Prova fantastica!
+08061	Questo è il nuovo riferimento!
+08062	Il più veloce di oggi! Incredibile!
+08063	Nuovo leader! Che prova!
+08064	Sulla linea, i più veloci di tutti!
+08065	Questo è il miglior tempo! Pazzesco!
+08066	Sono in testa! Incredibile!
+08067	Miglior tempo! Che guida!
+08068	Numero uno! Nuovo miglior tempo!
+08069	In cima alla classifica! Wow!
+08070	Il miglior tempo di oggi! Fantastico!
+08071	Nuovo miglior tempo! Hanno fatto centro!
+08072	Questo è un nuovo leader! Enorme!
+08073	Sulla linea, ed è il più veloce!
+08074	Il più veloce! Assolutamente fantastico!
+08075	Miglior tempo! Che prestazione!
+08076	Nuovo miglior tempo! Roba incredibile!
+08077	Hanno conquistato la vetta!
+08078	Miglior tempo! Ora tutti li inseguono!
+08079	Sulla linea, e dritti in cima!
+08080	Questo è il nuovo tempo da battere!
+08081	Il più veloce! Che momento!
+08082	Sono i numeri uno!
+08083	Nuovo miglior tempo! Che prova!
+08084	Questo è il migliore di oggi! Superbo!
+08085	Miglior tempo! Sì!
+08086	Primo posto! Che guida!
+08087	Sulla linea, nuovo miglior tempo! Pazzesco!
+08088	Questo è il miglior tempo! La classifica ha un nuovo leader!
+08089	Sono i più veloci! Wow, wow, wow!
+08090	Nuovo riferimento! Che prestazione!
+08091	Sulla linea, i più rapidi di tutti!
+08092	Il più veloce! Ora questo è il tempo da battere!
+08093	Nuovo miglior tempo! Guida brillante!
+08094	In cima alla pila!
+08095	Questo è il miglior tempo di oggi! Incredibile!
+08096	Ce l'hanno fatta! Nuovo miglior tempo!
+08097	La migliore prova di oggi!
+08098	Sulla linea, ed è un nuovo record per oggi!
+08099	Il più veloce! Prova incredibile!
+08100	Nuovo miglior tempo!
+08101	Ecco! Miglior tempo di oggi!
+08102	Dritti in cima alla classifica!
+08103	Il nuovo leader! Che arrivo!
+08104	Numero uno in classifica!
+08105	Il più veloce, e con largo margine!
+08106	Questo è il migliore! Pazzesco!
+08107	Il nuovo miglior tempo! Brillante!
+08108	In cima alla classifica dei tempi! Wow!
+08109	Sulla linea, il più veloce di oggi!
+08110	Miglior tempo! Il pubblico impazzisce!
+08111	Numero uno, e meritato!
+08112	Il più veloce! Irreale!
+08113	Nuovo miglior tempo di giornata!
+08114	Questo è un tempo da vittoria! Il più veloce!
+08115	Sulla linea, e hanno conquistato la vetta!
+08116	Miglior tempo! Spettacolare!
+08117	Nuovo leader della Daily!
+08118	Così vicini al miglior tempo!
+08119	A un passo dalla vetta!
+08120	Quasi il più veloce! Così vicini!
+08121	Appena dietro al leader!
+08122	A frazioni dalla vetta!
+08123	Mancato per poco il miglior tempo!
+08124	Così vicini, così vicini!
+08125	A un soffio dal leader!
+08126	A un baffo dal miglior tempo!
+08127	Per un pelo! Che prova, comunque!
+08128	Quasi il miglior tempo!
+08129	Subito dietro al leader!
+08130	Appena fuori dal ritmo del leader!
+08131	Secondo miglior tempo, per un margine minuscolo!
+08132	Così vicini al migliore!
+08133	Questo è vicinissimo al più veloce!
+08134	Appena dietro al traguardo!
+08135	Quasi, quasi!
+08136	Un pizzico dal miglior tempo!
+08137	Vicini, ma non abbastanza!
+08138	Appena dietro al miglior tempo! Ahi!
+08139	Mancato per un baffo!
+08140	Alle calcagna del leader!
+08141	Così vicini al primo posto!
+08142	A decimi dal migliore!
+08143	Quasi il più veloce di oggi!
+08144	Per un pelo, per una frazione!
+08145	Un tempo da podio!
+08146	Tra i primi tre! Gran prova!
+08147	Questo è podio!
+08148	Tra i primi tre oggi!
+08149	Podio! Guida fantastica!
+08150	Arrivo tra i primi tre!
+08151	Questa è una prova da podio!
+08152	Tra i primi tre! Ben fatto!
+08153	Un tempo da top tre!
+08154	Sulla linea, sul podio!
+08155	Posizione da podio! Superbo!
+08156	Questo basta per i primi tre!
+08157	Sono sul podio!
+08158	Primi tre! Wow!
+08159	Nelle posizioni da podio!
+08160	Una prova degna del podio!
+08161	Questo è un arrivo tra i primi tre!
+08162	Podio! Che guida!
+08163	Sulla linea, primi tre!
+08164	Tra i primi tre! Eccellente!
+08165	Primi tre! Grande!
+08166	Questo è un podio! Fantastico!
+08167	Sul podio oggi!
+08168	Un arrivo da podio! Ben guidato!
+08169	Primi tre, e meritato!
+08170	Tempo da podio! Brillante!
+08171	Tra i primi tre! Ottimo lavoro!
+08172	Questo è un podio! Superbo!
+08173	Primi tre! Che prova!
+08174	Sul podio! Fantastico!
+08175	Un tempo da top tre! Meraviglioso!
+08176	Sulla linea, ed è un podio!
+08177	Podio! Grande sforzo!
+08178	Primi tre! Brillante!
+08179	Tra i primi tre, guida splendida!
+08180	Questo è sul podio! Wow!
+08181	Prova da podio! Ben fatto!
+08182	Primi tre per loro!
+08183	Podio! Sforzo superbo!
+08184	Questo è un tempo da podio! Grande!

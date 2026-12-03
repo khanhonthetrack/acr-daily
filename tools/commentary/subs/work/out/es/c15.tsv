@@ -424,10 +424,10 @@
 22764	Creo que hoy no volveremos a ver ese coche.
 22765	Ese es el final de su tramo.
 22766	¡Ese es el ritmo más rápido!
-22767	¡A este ritmo, serían los primeros!
+22767	¡A este ritmo, sería el primer puesto!
 22768	¡Eso es lo más alto del marcador, por ahora!
 22769	¡Ritmo de primer puesto!
-22770	¡Son más rápidos que todos!
+22770	¡Más rápido que nadie!
 22771	¡Ritmo de líder!
 22772	Van camino de los tres primeros.
 22773	Entre los tres primeros, si mantienen el ritmo.
@@ -462,27 +462,27 @@
 22802	{TIME}. Creo que se quedarán con eso.
 22803	{GAP} por detrás en el parcial.
 22804	Aquí van {GAP} por debajo.
-22805	{GAP} más lentos en este parcial.
+22805	{GAP} más lento en este parcial.
 22806	Una diferencia de {GAP} con el mejor.
 22807	{GAP} del líder en el parcial.
 22808	{GAP} por debajo del mejor tiempo.
 22809	Están {GAP} atrás.
-22810	{GAP} más lentos que el mejor aquí.
+22810	{GAP} más lento que el mejor aquí.
 22811	Eso es {GAP} por detrás.
 22812	¡{GAP} por delante en el parcial!
 22813	¡Van {GAP} arriba!
-22814	¡{GAP} más rápidos que nadie aquí!
+22814	¡Con {GAP} de ventaja sobre cualquiera aquí!
 22815	¡Una ventaja de {GAP} en el parcial!
 22816	¡Han ganado {GAP}!
 22817	¡{GAP} por encima del mejor tiempo!
-22818	¡Son {GAP} más rápidos!
+22818	¡Un tiempo {GAP} más rápido!
 22819	¡{GAP} de margen en el parcial!
 22820	¡{GAP} por delante! ¡Brillante!
 22821	{GAP} por debajo, David. Todavía queda mucho tramo.
 22822	{GAP} por detrás. Tendrán que encontrar más.
 22823	{GAP} atrás. Aún no ha terminado.
 22824	{GAP} por debajo. Es bastante.
-22825	{GAP} por detrás. Algo cautelosos hasta ahora.
+22825	{GAP} por detrás. Con algo de cautela hasta ahora.
 22826	{GAP} por debajo. Ahora apretarán.
 22827	{GAP}. No está mal, pero aún no llega.
 22828	{GAP} atrás. Siguen en la lucha.
@@ -497,4 +497,504 @@
 22837	¡{GAP} arriba! ¡Esto podría ser especial!
 22838	¡{GAP} por delante! ¡Sigue así!
 22839	¡{GAP} arriba! ¡Brillante!
-22840	¡{GAP} más rápidos! ¡Magnífico!
+22840	¡{GAP} más rápido! ¡Magnífico!
+22841	El tiempo a batir es {TIME}.
+22842	{TIME} es el mejor tiempo de hoy.
+22843	Todos persiguen {TIME}.
+22844	La referencia es {TIME}.
+22845	{TIME} en lo más alto del marcador.
+22846	El mejor tiempo hasta ahora: {TIME}.
+22847	{TIME}. Ese es el objetivo.
+22848	El líder marca {TIME}.
+22849	{TIME} es el tiempo a batir.
+22850	El tiempo más rápido de hoy es {TIME}.
+22851	{TIME} en cabeza. Es un tiempo muy bueno, David.
+22852	El líder marca {TIME}. Hará falta algo especial.
+22853	{TIME}. No es imbatible, pero casi.
+22854	{TIME} es el objetivo. Y es sólido.
+22855	El mejor es {TIME}. Creo que puede caer.
+22856	{TIME}. Una carrera muy limpia.
+22857	{TIME} en cabeza. Una conducción preciosa.
+22858	{TIME}. Va a ser difícil de batir.
+22859	¡Son las {CLOCK} y seguimos pasándolo en grande!
+22860	¡Ya son las {CLOCK}, y queda mucho rally por delante!
+22861	El reloj marca las {CLOCK}. ¡Cómo vuela el tiempo!
+22862	Son las {CLOCK} en la cabina. ¡Seguimos a tope!
+22863	¡Las {CLOCK}, y los coches no dejan de llegar!
+22864	Son las {CLOCK}. Creo que ya voy por el sexto café.
+22865	¡Ya son las {CLOCK}! ¿Dónde se ha ido el día?
+22866	¡Son las {CLOCK}, y no paramos!
+22867	Las {CLOCK}, amigos. ¡Quedaos con nosotros!
+22868	Son las {CLOCK}. Aún queda mucho tiempo.
+22869	Son las {CLOCK}, David. Hora de otro té.
+22870	Las {CLOCK}. Llevamos ya un buen rato.
+22871	Son las {CLOCK}. Espero que hayáis comido todos.
+22872	Son las {CLOCK}. Estirad las piernas, todos.
+22873	Las {CLOCK}. Todavía hay mucho que ver.
+22874	Son las {CLOCK}, y sigo despierta. Por los pelos.
+22875	Las {CLOCK}. No está mal para un día de rally.
+22876	¡Perdona, Ava, mira esto!
+22877	¡Ava, espera!
+22878	¡Rápido, Ava, mira!
+22879	¡Perdona, Ava! ¡Está pasando algo!
+22880	¡Espera, espera, mira esto!
+22881	¡Un momento, Ava!
+22882	¡Pausa eso, Ava!
+22883	Eso es todo por nuestra parte. ¡Gracias por vernos, amigos!
+22884	Lo dejamos aquí. Soy David, ella es Ava, ¡hasta la próxima!
+22885	Eso es todo desde la cabina. ¡Conducid con cuidado, todos!
+22886	Gracias por acompañarnos. ¡Nos vemos en el próximo tramo!
+22887	Eso es todo por ahora. ¡Cuidaos, todos!
+22888	Nos despedimos. ¡Gracias por vuestra compañía!
+22889	Eso es todo por nuestra parte. ¡Hasta pronto!
+22890	¡Adiós de parte de David y Ava! ¡Gracias por vernos!
+22891	¡Eso es todo! ¡Hasta la próxima, aficionados al rally!
+22892	Gracias, amigos. ¡Nos vemos en los tramos!
+22893	¡Cuidaos, todos!
+22894	¡Adiós! Gracias por vuestra compañía.
+22895	¡Adiós, a todos!
+22896	¡Hasta luego! Que paséis una tarde preciosa.
+22897	Vamos a subir a bordo.
+22898	Esta es la vista desde dentro.
+22899	Ahora a bordo. ¡Mirad cómo se les viene la carretera encima!
+22900	La vista a bordo. ¡Agarraos fuerte!
+22901	Ahora, dentro del coche.
+22902	Veámoslo desde el asiento del piloto.
+22903	A bordo. ¡Mirad qué velocidad!
+22904	Esta es la vista desde el habitáculo.
+22905	Entremos.
+22906	La lluvia lo complica todo. Cada curva es una apuesta.
+22907	Carretera mojada, poco agarre. Con cuidado.
+22908	Con lluvia, lo suave es lo rápido.
+22909	Los charcos pueden agarrar una rueda y sacar el coche de la trazada.
+22910	La lluvia cambia el tramo por completo.
+22911	La carretera está resbaladiza hoy. Será una prueba.
+22912	El asfalto mojado premia al piloto paciente.
+22913	Está lloviendo, así que la visibilidad también es un problema.
+22914	Niebla hoy. No se ve muy lejos.
+22915	Con niebla, las notas lo son todo.
+22916	Mucha niebla ahí fuera. Muy difícil calcular la velocidad.
+22917	La niebla hace que todo parezca más rápido.
+22918	Niebla en el tramo. Los faros no ayudarán mucho.
+22919	La visibilidad es baja. Esto va de confianza.
+22920	Cielos despejados hoy. Condiciones preciosas.
+22921	Buen tiempo para esto. La carretera debería ir rápida.
+22922	Sol en el tramo. Perfecto.
+22923	Condiciones despejadas. Hoy no hay excusas.
+22924	Un día precioso para el rally.
+22925	El tiempo es perfecto. Ahora todo depende de quien conduce.
+22926	Algo de nubes hoy. Condiciones buenas y estables.
+22927	Cielo gris, pero seco. Condiciones decentes.
+22928	Nublado, pero la carretera debería estar bien.
+22929	Cielo cubierto hoy. Una luz uniforme y agradable para la conducción.
+22930	Nubes arriba, pero todavía sin lluvia.
+22931	Es un día gris, pero el agarre debería ser bueno.
+22932	Nieve en el tramo. Muy resbaladizo.
+22933	Nieve hoy. Los clavos van a trabajar duro.
+22934	Sobre nieve, hay que ser suave y valiente a la vez.
+22935	Los bancos de nieve pueden atraparte o salvarte.
+22936	Blanco por todas partes. Cuesta ver el borde de la carretera.
+22937	La nieve hace el tramo precioso y traicionero.
+22938	Tierra hoy. Suelta y resbaladiza.
+22939	Sobre tierra, el coche siempre se está moviendo.
+22940	Los tramos de tierra premian el toque suave.
+22941	La tierra irá quedando más limpia a medida que pasen más coches.
+22942	Tierra significa derrapar. Y mucho.
+22943	Superficie suelta hoy. Muy complicada.
+22944	Asfalto hoy. Mucho agarre, mucha velocidad.
+22945	Sobre asfalto, la precisión lo es todo.
+22946	Los tramos de asfalto son rápidos y no perdonan nada.
+22947	El agarre es alto en asfalto, y las velocidades también.
+22948	Una carretera de asfalto lisa. Muy rápida.
+22949	En asfalto, un pequeño error cuesta mucho.
+22950	Nieve y hielo hoy. La superficie más complicada que hay.
+22951	Sobre nieve, los neumáticos luchan por cada gramo de agarre.
+22952	Neumáticos de clavos sobre nieve. Una conducción muy especial.
+22953	Bancos de nieve a los lados de la carretera. Úsalos con cuidado.
+22954	El hielo bajo la nieve puede pillar a cualquiera.
+22955	En esta superficie hace falta un pie derecho delicado.
+22956	¡Han soltado el embrague y salen disparados!
+22957	¡Fuera de la línea con estilo!
+22958	¡Ya llega la primera curva!
+22959	¡La carrera ha comenzado!
+22960	¡Salen volando!
+22961	¡Muchas revoluciones, y arrancan!
+22962	¡Qué salida tan rápida!
+22963	¡Salida limpia, allá vamos!
+22964	¡Se van! ¡Subiendo marchas!
+22965	¡Y esa es la salida!
+22966	¡Salen de la línea y atacan!
+22967	¡Una salida limpia, allá vamos!
+22968	¡Como una bala!
+22969	¡El tramo está en marcha!
+22970	¡Lanzándose al tramo!
+22971	¡Arrancan y se meten de lleno!
+22972	¡Y empieza el juego!
+22973	¡Ahí vienen desde la salida!
+22974	¡Y están en carrera!
+22975	¡Una salida limpia y preciosa!
+22976	¡Las ruedas patinan, y se van!
+22977	¡De cero a fondo!
+22978	¡Arrancan y ruedan, muy bien!
+22979	¡El reloj corre, y ellos también!
+22980	¡Salen con verdadera determinación!
+22981	¡Allá vamos! ¡Veamos qué tienen!
+22982	¡Ahí van!
+22983	En la salida, esperando la cuenta atrás.
+22984	Aquí está el siguiente coche, listo en la línea.
+22985	Están en la salida, concentrados.
+22986	En la línea. Solo unos instantes más.
+22987	Acelerando en la salida.
+22988	Últimos segundos en la línea de salida.
+22989	Están listos. El reloj está a punto de arrancar.
+22990	Aquí tenemos a nuestro siguiente participante en la salida.
+22991	Ya en la salida. Veamos qué pueden hacer.
+22992	Esperando la señal.
+22993	Todo está listo en la salida.
+22994	Aguantando en la línea.
+22995	En la línea de salida, listos para atacar.
+22996	El siguiente rival está en la salida.
+22997	Aquí están, en la línea.
+22998	¡Se han parado! ¿Qué ha pasado?
+22999	¡Parados en la carretera! ¡Oh no!
+23000	¡Están inmóviles ahí fuera!
+23001	¡Algo va mal! ¡Se han parado!
+23002	¡Parados! ¡Oh, qué mala noticia!
+23003	¡Han frenado en seco en el tramo!
+23004	¡Un momento, están parados!
+23005	¡Se han parado! ¡Gran problema!
+23006	¡Han perdido todo el impulso! ¡Parados!
+23007	¡Oh! ¡No van a ninguna parte!
+23008	¡Se han calado ahí fuera!
+23009	¡Ay, ay, el coche se ha parado!
+23010	¡Están atascados en el tramo!
+23011	¡Vaya por Dios, parados!
+23012	¡No se mueve! ¿Qué ha pasado?
+23013	¡Se han parado! ¡Desastre!
+23014	¡Oh, la carrera queda en pausa!
+23015	¡Se han detenido por completo!
+23016	¡Eso es una parada! ¡Oh, no!
+23017	¡Están parados en la carretera, vaya por Dios!
+23018	¡Detenidos! ¡Oh, qué lástima!
+23019	¡El coche se ha parado! ¡Vamos!
+23020	¡Oh, se han quedado clavados!
+23021	¡Parados! ¡Esto va a doler!
+23022	¡Oh, eso sí que fue un susto!
+23023	¡Guau, se han librado de esa!
+23024	¡Eso casi acaba en la cuneta!
+23025	¡Uy, cuidado ahí!
+23026	¡Qué derrape tan grande!
+23027	¡Uy, eso estuvo cerca del borde!
+23028	¡Susto enorme! ¡Siguen adelante!
+23029	¡Oh, eso daba mucho miedo!
+23030	¡Han pisado la hierba ahí!
+23031	¡Uy, por poco!
+23032	¡Eso fue demasiado rápido!
+23033	¡Uy, aguanta!
+23034	¡Menudo apuro para ellos!
+23035	¡Uy, mirad qué ángulo!
+23036	¡Casi lo lanzan contra los árboles!
+23037	¡Oh! ¡Un susto enorme!
+23038	¡Guau, eso estuvo cerca del desastre!
+23039	¡Qué susto!
+23040	¡Eso pendía de un hilo!
+23041	¡Guau, salvaje!
+23042	¡Vaya, eso fue un lío!
+23043	¡Eso estuvo a punto de ser el final!
+23044	¡Uy! ¡Qué brusco!
+23045	¡Han tenido muchísima suerte ahí!
+23046	¡Eso sí que fue un buen susto!
+23047	¡Uy, mirad cómo baila el coche!
+23048	¡Guau! ¡Aguanta, aguanta!
+23049	¡Eso es un momento con el corazón en un puño!
+23050	¡Oh, se han abierto!
+23051	¡Eso fue un momento serio!
+23052	¡Uf! ¡Un golpe fuerte!
+23053	¡Zas! ¡Qué golpe!
+23054	¡Han chocado con algo duro!
+23055	¡Ay! ¡Eso es contacto!
+23056	¡Qué golpe tan feo!
+23057	¡Pum! ¡Oh no!
+23058	¡Han chocado con algo!
+23059	¡Un gran impacto ahí!
+23060	¡Es un golpe fuerte al coche!
+23061	¡Pum! ¡Seguro que hay daños!
+23062	¡Ay! ¡Contra el talud!
+23063	¡Crac! ¡Eso es un golpe!
+23064	¡Lo han golpeado, y fuerte!
+23065	¡Uy, eso los ha sacudido!
+23066	¡Es un impacto fuerte!
+23067	¡Oh! ¡Han dado contra algo!
+23068	¡Eso dejará daños!
+23069	¡Un gran golpe en el coche!
+23070	¡Zas! ¡Eso es contacto!
+23071	¡Han chocado con algo! ¡Gran susto!
+23072	¡Uf! ¡Menudo golpe!
+23073	¡Eso no es un toquecito!
+23074	¡Se han estampado contra algo!
+23075	¡Es un golpe duro!
+23076	¡Oh! ¡Un gran golpe!
+23077	¡Eso es volar!
+23078	¡Por encima y volando!
+23079	¡Ruedas en el aire!
+23080	¡Despegando desde el cambio de rasante!
+23081	¡Arriba y por encima, precioso!
+23082	¡Un salto de verdad!
+23083	¡Eso es grande!
+23084	¡Despegando!
+23085	¡Sobre el salto, de maravilla!
+23086	¡Y por los aires!
+23087	¡Un salto espectacular!
+23088	¡Arriba, y abajo, perfectamente!
+23089	¡Desde el cambio de rasante!
+23090	¡Eso es un vuelo!
+23091	¡Ahí salen volando!
+23092	¡De nuevo en el aire!
+23093	¡Mirad ese salto!
+23094	¡Un gran salto!
+23095	¡Han conseguido arrancar!
+23096	¡De nuevo en movimiento!
+23097	¡En marcha! ¡Uf!
+23098	¡Otra vez en movimiento!
+23099	¡Ahí se van, de vuelta a la carrera!
+23100	¡En marcha de nuevo!
+23101	¡Y vuelven a rodar!
+23102	¡Están de vuelta en la carretera!
+23103	¡En marcha! ¡Qué alivio!
+23104	¡Y ahí se van otra vez!
+23105	¡En marcha por fin!
+23106	¡Han reanudado la carrera!
+23107	¡Y en movimiento!
+23108	¡De vuelta a la carrera, vamos!
+23109	¡Por fin arrancan!
+23110	¡Bien! ¡Se mueven!
+23111	¡Y otra vez en marcha, buenas noticias!
+23112	¡Una recolocación ahí, que cuesta tiempo!
+23113	¡Les han recolocado!
+23114	¡Recolocación en el tramo!
+23115	¡Eso es una recolocación, por desgracia!
+23116	¡De vuelta a la carretera tras una recolocación!
+23117	¡Recolocación! ¡Perderán algo de tiempo!
+23118	¡Han necesitado una recolocación!
+23119	¡Esa es una recolocación para ellos!
+23120	¡Colocados de nuevo en la carretera!
+23121	¡Una recolocación, y otra vez en marcha!
+23122	¡Recolocación! ¡No es lo ideal!
+23123	¡Eso va a doler, una recolocación!
+23124	¡Recolocación, y otra vez en marcha!
+23125	¡Les han recolocado en el tramo!
+23126	¡De vuelta en pista, pero les ha costado!
+23127	¡Recolocación! ¡Veamos cómo se recuperan!
+23128	¡Han tenido que recurrir a una recolocación!
+23129	¡Una recolocación en esa zona!
+23130	¡Recolocación, y de vuelta a la lucha!
+23131	¡Ahí está la recolocación!
+23132	¡Una recolocación que sale cara!
+23133	¡Eso es una recolocación, y un retraso!
+23134	¡El más rápido! ¡Lo han logrado!
+23135	¡Nuevo mejor tiempo! ¡Brillante!
+23136	¡Lo más alto del marcador! ¡Guau!
+23137	¡Ese es el tiempo más rápido!
+23138	¡Nuevo líder! ¡Fantástico!
+23139	¡El mejor tiempo de hoy!
+23140	¡Han subido a lo más alto!
+23141	¡Ese es el nuevo mejor tiempo!
+23142	¡El más rápido hasta ahora! ¡Increíble!
+23143	¡Nueva referencia! ¡Asombroso!
+23144	¡Son los primeros! ¡Conducción brillante!
+23145	¡Ese es el más rápido de todos!
+23146	¡Mejor tiempo! ¡Qué carrera!
+23147	¡Han batido al líder!
+23148	¡Al primer puesto!
+23149	¡El más rápido! ¡Increíble!
+23150	¡Ese es el nuevo número uno!
+23151	¡La primera plaza es suya!
+23152	¡Han marcado el mejor tiempo!
+23153	¡Nuevo líder! ¡Qué conducción!
+23154	¡Es lo mejor del día!
+23155	¡El mejor tiempo, y es brillante!
+23156	¡Primer puesto! ¡Maravilloso!
+23157	¡Un nuevo mejor tiempo!
+23158	Es una carrera de la que sentirse orgullosos.
+23159	Lo han hecho bien ahí.
+23160	Una conducción limpia y bonita.
+23161	Buen trabajo. Un tiempo sólido.
+23162	Se quedarán satisfechos con eso.
+23163	Estuvo bien medido de principio a fin.
+23164	Una llegada limpia.
+23165	Una carrera constante, a meta sin problemas.
+23166	Sabrán que hay más, pero esto está bien.
+23167	Un buen esfuerzo de principio a fin.
+23168	Deberían estar satisfechos.
+23169	Es un resultado bonito y limpio.
+23170	Bien hecho.
+23171	Una carrera sensata, bien ejecutada.
+23172	Muy buena conducción, en conjunto.
+23173	La mantuvieron limpia. Buen trabajo.
+23174	Una carrera competente.
+23175	Es un tiempo bueno y honesto.
+23176	Una buena conducción.
+23177	Una llegada buena y limpia.
+23178	Fue una carrera bien gestionada.
+23179	Cosa sólida.
+23180	Fue una conducción potente.
+23181	¡Eso es muy rápido!
+23182	¡Están que arden!
+23183	¡Qué ritmo tan asombroso!
+23184	¡Eso es sensacional!
+23185	¡Conducción fantástica!
+23186	¡Van de verdad a por todas!
+23187	¡Es un parcial magnífico!
+23188	¡Gran trabajo!
+23189	¡Un ritmo increíble!
+23190	¡Eso es de primera clase!
+23191	¡Están apretando de verdad!
+23192	¡Eso es rápido! ¡Rapidísimo!
+23193	¡Es un gran tiempo!
+23194	¡Qué parcial tan bonito!
+23195	¡Brillante!
+23196	¡Eso es sobresaliente!
+23197	¡Hoy van en serio!
+23198	¡Eso es rapidísimo!
+23199	¡Así se hace!
+23200	¡Qué carrera!
+23201	¡Magnífico!
+23202	Va un poco justo de ritmo.
+23203	Se sentirán decepcionados.
+23204	Es un tramo duro para ellos.
+23205	Es más lento de lo que querrían.
+23206	Estarán frustrados.
+23207	Esa es difícil.
+23208	No acaba de funcionar.
+23209	Están sufriendo un poco.
+23210	Eso no ha salido según lo previsto.
+23211	Un pequeño revés.
+23212	Necesitarán más.
+23213	No es el resultado que esperaban.
+23214	Eso duele.
+23215	Se les va escapando un poco.
+23216	Se reagruparán.
+23217	No es lo ideal.
+23218	Estarán buscando respuestas.
+23219	Espero que no sea grave.
+23220	Es preocupante.
+23221	Quizá un problema con el coche.
+23222	Estarán intentando arreglarlo.
+23223	Qué mala suerte.
+23224	Esperemos que puedan seguir.
+23225	Podría ser la caja de cambios.
+23226	Quizá se hayan calado.
+23227	Es cruel.
+23228	El rally puede ser tan cruel.
+23229	Estarán destrozados.
+23230	Ojalá sea algo sencillo.
+23231	Ahora cada segundo es precioso.
+23232	Lo siento muchísimo por ellos.
+23233	Es duro de ver.
+23234	Esperemos buenas noticias.
+23235	Vamos, que arranque.
+23236	Es una verdadera lástima.
+23237	Con los dedos cruzados.
+23238	¡Justo por delante del mejor!
+23239	¡Van por delante, por una fracción!
+23240	¡Un poquito más rápido!
+23241	¡Arriba por un suspiro!
+23242	¡Apenas más rápido que el líder!
+23243	¡Es una pequeña ganancia!
+23244	¡Por delante por décimas!
+23245	¡Justo por delante!
+23246	¡Una ventaja mínima en el parcial!
+23247	¡Es el más rápido, por los pelos!
+23248	¡Se han puesto por delante por poco!
+23249	¡Un poco por encima del mejor!
+23250	¡Más rápido, pero por muy poco!
+23251	¡Por delante en el parcial! ¡Muy justo!
+23252	¡Más rápido por una fracción!
+23253	¡Colándose por delante!
+23254	¡Lo justo para liderar!
+23255	¡Se ponen por delante en el parcial por poquito!
+23256	¡Hay muy poca diferencia!
+23257	¡Es increíblemente ajustado!
+23258	¡Codo con codo!
+23259	¡Tan cerca del líder!
+23260	¡Solo una fracción por detrás!
+23261	¡Justo ahí, con el mejor!
+23262	¡Qué ajustado!
+23263	¡Casi sin diferencia!
+23264	¡Cerca, tan cerca!
+23265	¡Solo hay décimas de diferencia!
+23266	¡Un parcial muy apretado!
+23267	¡Está justo ahí!
+23268	¡Muy ajustado, de verdad!
+23269	¡No hay nada que los separe!
+23270	Solo un poco por debajo.
+23271	No van muy atrás.
+23272	Por debajo por poco.
+23273	Cerca, pero por detrás.
+23274	Ligeramente fuera de ritmo.
+23275	Justo por detrás del mejor.
+23276	Unos segundos por detrás.
+23277	Poca diferencia, pero por detrás.
+23278	Un poquito por debajo.
+23279	Bastante cerca del mejor.
+23280	Por detrás, pero aún en contacto.
+23281	Una pequeña diferencia por cerrar.
+23282	Están justo por detrás.
+23283	Un pelín por debajo del mejor.
+23284	Cerca por detrás en el parcial.
+23285	Una diferencia considerable en el parcial.
+23286	Están unos segundos atrás.
+23287	Es una diferencia notable.
+23288	Por detrás en el parcial.
+23289	Han perdido algo de tiempo.
+23290	Es un déficit apreciable.
+23291	Por debajo en el parcial.
+23292	Unos segundos por recuperar.
+23293	No del todo al ritmo.
+23294	Es una diferencia bastante grande.
+23295	Se han descolgado del líder.
+23296	Son unos segundos por detrás.
+23297	Van rezagados en el parcial.
+23298	Se está abriendo una diferencia.
+23299	Más lento en el parcial.
+23300	Hay un poco de trabajo por hacer.
+23301	¡Último kilómetro! ¡Vamos!
+23302	¡Entrando en el tramo final!
+23303	¡Casi en meta!
+23304	¡Último empujón!
+23305	¡La línea está cerca!
+23306	¡Casi en casa!
+23307	¡Última parte del tramo!
+23308	¡Último kilómetro, que quede limpio!
+23309	¡Solo un poco más!
+23310	¡Recta final, allá vamos!
+23311	¡Ya llega la meta!
+23312	¡Las últimas curvas!
+23313	¡Casi, casi!
+23314	¡Última parte, ataque total!
+23315	¡Casi al final!
+23316	¡A por la línea!
+23317	¡Último tirón hasta la meta!
+23318	¡Ya falta poco!
+23319	¡La meta los llama!
+23320	¡A fondo por aquí!
+23321	¡Pisando a tope!
+23322	¡Velocidad máxima!
+23323	¡A fondo, todo el rato!
+23324	¡Van como el viento!
+23325	¡Velocidad punta ahora!
+23326	¡A tope por esta zona!
+23327	¡Acelerador a fondo!
+23328	¡Zumbando por la carretera!
+23329	¡A todo gas!
+23330	¡Justo en el limitador!
+23331	¡Van a la carga!
+23332	¡Cogiendo ritmo!
+23333	¡Recuperando terreno a toda velocidad!
+23334	¡El tiempo vuelve!
+23335	¡Se lo están comiendo!
+23336	¡Ganando, ganando!
+23337	¡Más rápido por aquí!
+23338	¡Están recortando tiempo!
+23339	¡Recuperando tiempo!
+23340	¡Están dando caza al líder!
