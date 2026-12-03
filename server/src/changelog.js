@@ -75,6 +75,14 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
+    // the commentary's subtitles (c79b114c and the merge after it; the translations: tools/commentary/subs.py)
+    version: '0.2.7', date: '2026-12-04', title: N_("Subtitles for the commentary"), photo: 'remix',
+    changes: [
+      NEW(N_("The commentators' words are written at the top of WATCH, in your language. Turn them off in SETTINGS › Commentary › Subtitles.")),
+      BETTER(N_("The REPLAY sign, the tower and the LIVE sign now sit just below the subtitles.")),
+    ],
+  },
+  {
     // everything since 0.2.5 (9a86d0d1..cc0a7f8d): REMIX (62aa8cd0, d6dc70f3, 4f99b3f1, cc0a7f8d), remixed stages in
     // events (cb7a1ae8), stage scores + ACR REMIXER (306056ee, cc0a7f8d), the commentary x2 (8213419b, ae36beba), TV
     // (2446d5cd, 1e2237e8, 56d9e90d, 81392929, 6947c119, 8bea1baa, 597359a4, 0806f06a), Twitch (2f436d72, c5cd5a69,

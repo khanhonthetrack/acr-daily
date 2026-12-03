@@ -2901,5 +2901,8 @@ export default {
  "Scores": "Voti",
  "A remixed stage is listed here once 3 drivers have scored it. Drive REMIX and score it in the post-race interview.": "Una prova remixata compare qui quando 3 piloti l'hanno votata. Guida REMIX e votala nell'intervista post-gara.",
  "Nothing new: every REMIX stage driven so far is in TOP REMIXES.": "Niente di nuovo: ogni prova REMIX guidata finora è in REMIX MIGLIORI.",
- "A daily you have already driven today says DRIVEN on its card in the game: one go a day.": "Una prova del giorno già guidata oggi mostra GUIDATA sulla sua scheda nel gioco: un tentativo al giorno."
+ "A daily you have already driven today says DRIVEN on its card in the game: one go a day.": "Una prova del giorno già guidata oggi mostra GUIDATA sulla sua scheda nel gioco: un tentativo al giorno.",
+ "Subtitles for the commentary": "Sottotitoli per la telecronaca",
+ "The commentators' words are written at the top of WATCH, in your language. Turn them off in SETTINGS › Commentary › Subtitles.": "Le parole dei telecronisti sono scritte in alto in WATCH, nella tua lingua. Per toglierli: IMPOSTAZIONI › Telecronaca › Sottotitoli.",
+ "The REPLAY sign, the tower and the LIVE sign now sit just below the subtitles.": "Il logo REPLAY, la torre e il logo LIVE ora stanno subito sotto i sottotitoli."
 };

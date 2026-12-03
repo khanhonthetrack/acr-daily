@@ -2901,5 +2901,8 @@ export default {
  "Twitch answered {0}.": "Twitch respondió {0}.",
  "{0} score": "{0} nota",
  "{0} driver · not scored yet": "{0} piloto · sin puntuar aún",
- "A daily you have already driven today says DRIVEN on its card in the game: one go a day.": "Un tramo del día que ya has corrido hoy muestra CORRIDO en su tarjeta dentro del juego: un intento al día."
+ "A daily you have already driven today says DRIVEN on its card in the game: one go a day.": "Un tramo del día que ya has corrido hoy muestra CORRIDO en su tarjeta dentro del juego: un intento al día.",
+ "Subtitles for the commentary": "Subtítulos para los comentarios",
+ "The commentators' words are written at the top of WATCH, in your language. Turn them off in SETTINGS › Commentary › Subtitles.": "Lo que dicen los comentaristas aparece arriba en WATCH, en tu idioma. Desactívalos en AJUSTES › Comentarios › Subtítulos.",
+ "The REPLAY sign, the tower and the LIVE sign now sit just below the subtitles.": "El cartel REPLAY, la torre y el cartel LIVE ahora van justo debajo de los subtítulos."
 };

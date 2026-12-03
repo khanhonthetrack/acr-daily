@@ -2865,5 +2865,8 @@ export default {
  "That was {0} on Twitch: sign in as {1}.": "Twitch では {0} でした: {1} としてサインインしてください。",
  "Twitch sent no refresh token. Try again.": "Twitch からリフレッシュトークンが届きませんでした。もう一度お試しください。",
  "Twitch answered {0}.": "Twitch の応答: {0}。",
- "A daily you have already driven today says DRIVEN on its card in the game: one go a day.": "今日すでに走ったデイリーは、ゲーム内のカードに「走行済み」と表示されます。挑戦は1日1回です。"
+ "A daily you have already driven today says DRIVEN on its card in the game: one go a day.": "今日すでに走ったデイリーは、ゲーム内のカードに「走行済み」と表示されます。挑戦は1日1回です。",
+ "Subtitles for the commentary": "実況に字幕がつきました",
+ "The commentators' words are written at the top of WATCH, in your language. Turn them off in SETTINGS › Commentary › Subtitles.": "実況の言葉が WATCH の画面上部にあなたの言語で表示されます。オフにするには 設定 › 実況 › 字幕。",
+ "The REPLAY sign, the tower and the LIVE sign now sit just below the subtitles.": "REPLAY 表示、タワー、LIVE 表示は字幕のすぐ下に表示されます。"
 };

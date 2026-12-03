@@ -63,8 +63,14 @@ def pack(lang):
     with open(bank_path, 'rb') as f:
         bank_raw = f.read()
     bank = json.loads(bank_raw)
-    version = hashlib.sha256(bank_raw + PACK_FORMAT).hexdigest()[:10]
-    files = ['bank.json'] + sorted(bank_files(bank))
+    subs = sorted(os.path.join('subs', n) for n in os.listdir(os.path.join(folder, 'subs')) if n.endswith('.json')) \
+        if os.path.isdir(os.path.join(folder, 'subs')) else []      # (the subtitles' translations: subs.py)
+    files = ['bank.json'] + sorted(bank_files(bank)) + subs
+    h = hashlib.sha256(bank_raw + PACK_FORMAT)
+    for f in subs:                                   # (new translations: a new pack, fetched again)
+        with open(os.path.join(folder, f), 'rb') as fh:
+            h.update(f.encode() + fh.read())
+    version = h.hexdigest()[:10]
     missing = [f for f in files if not os.path.exists(os.path.join(folder, f))]
     if missing:
         raise SystemExit('%s: %d files of bank.json missing, e.g. %s' % (lang, len(missing), missing[:3]))

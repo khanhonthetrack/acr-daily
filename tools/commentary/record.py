@@ -474,7 +474,7 @@ def write_bank(lang, lines, voices):
             made = mix(folder, a, y, mode)
             if made is None:
                 continue
-            keep.append(dict(a, f=made[0], ms=made[1], t2=y['t'], v2=y['v'], mix=[a['f'], y['f']]))
+            keep.append(dict(a, f=made[0], ms=made[1], t2=y['t'], v2=y['v'], id2=y['id'], mix=[a['f'], y['f']]))
             continue
         if x.get('over'):                          # (the next line said over it: kept till then)
             over[x['sc']] = (y, x['over'])

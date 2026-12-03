@@ -2937,5 +2937,8 @@ export default {
  "That was {0} on Twitch: sign in as {1}.": "To był {0} na Twitchu: zaloguj się jako {1}.",
  "Twitch sent no refresh token. Try again.": "Twitch nie przysłał tokenu odświeżania. Spróbuj ponownie.",
  "Twitch answered {0}.": "Twitch odpowiedział: {0}.",
- "A daily you have already driven today says DRIVEN on its card in the game: one go a day.": "Odcinek dnia już dziś przejechany ma w grze na karcie PRZEJECHANY: jedno podejście dziennie."
+ "A daily you have already driven today says DRIVEN on its card in the game: one go a day.": "Odcinek dnia już dziś przejechany ma w grze na karcie PRZEJECHANY: jedno podejście dziennie.",
+ "Subtitles for the commentary": "Napisy do komentarza",
+ "The commentators' words are written at the top of WATCH, in your language. Turn them off in SETTINGS › Commentary › Subtitles.": "Słowa komentatorów pojawiają się u góry WATCH, w twoim języku. Wyłączysz je w USTAWIENIA › Komentarz › Napisy.",
+ "The REPLAY sign, the tower and the LIVE sign now sit just below the subtitles.": "Znacznik REPLAY, wieża i znacznik LIVE są teraz tuż pod napisami."
 };

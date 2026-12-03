@@ -2865,5 +2865,8 @@ export default {
  "That was {0} on Twitch: sign in as {1}.": "这是 Twitch 上的 {0}：请以 {1} 登录。",
  "Twitch sent no refresh token. Try again.": "Twitch 没有发送刷新令牌。请重试。",
  "Twitch answered {0}.": "Twitch 回应：{0}。",
- "A daily you have already driven today says DRIVEN on its card in the game: one go a day.": "今天已跑过的每日赛段，在游戏内卡片上显示「已驾驶」：每天一次机会。"
+ "A daily you have already driven today says DRIVEN on its card in the game: one go a day.": "今天已跑过的每日赛段，在游戏内卡片上显示「已驾驶」：每天一次机会。",
+ "Subtitles for the commentary": "解说现在有字幕了",
+ "The commentators' words are written at the top of WATCH, in your language. Turn them off in SETTINGS › Commentary › Subtitles.": "解说员说的话会以你的语言显示在 WATCH 画面最上方。可在 设置 › 解说 › 字幕 中关闭。",
+ "The REPLAY sign, the tower and the LIVE sign now sit just below the subtitles.": "REPLAY 标志、排行塔和 LIVE 标志现在位于字幕正下方。"
 };

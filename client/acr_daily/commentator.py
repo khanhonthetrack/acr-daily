@@ -350,7 +350,7 @@ class Bank:
             x = pick([y for y in x if isinstance(y, dict) and y.get('f')], history, rnd)
             if x is None:
                 return None
-        return dict(x, e='name_' + kind, v=x.get('v') or 'lead')
+        return dict(x, e='name_' + kind, v=x.get('v') or 'lead', nm=d.get('name') or '')   # (nm: the subtitle's {n})
 
     def __bool__(self):
         return bool(self.by_event)
@@ -1263,7 +1263,9 @@ class Booth:
         tr = subs_table(folder, lang) if lang != getattr(self.bank, 'lang', 'en') else {}
         parts = [tr.get(x.get('id')) or x.get('t') or '']
         if x.get('t2'):                              # (two at once, one clip: both lines, one after the other)
-            parts.append(tr.get(x.get('id2') or '') or x['t2'])
+            parts.append(tr.get(x.get('id2') or '%s#2' % x.get('id')) or x['t2'])   # (subs.py keys the 2nd half '<id>#2')
+        if x.get('nm'):                              # (a driver's own line: the template's {n} is their name)
+            parts = [p.replace('{n}', x['nm']) for p in parts]
         text = ' '.join(fill_slots(p, n.get('vals'), lang).strip() for p in parts if p)
         return {'text': text, 'voice': x.get('v') or 'lead'} if text else None
 
@@ -2596,9 +2598,11 @@ def subs_table(folder, lang):
 
 def _clock_words(ms, lang):
     """A stage time / a gap as a subtitle shows it: 1:23.4 / 41.2 (a decimal comma where the language writes one)."""
-    ms = abs(int(ms))
-    m, s = divmod(ms / 1000.0, 60)
-    out = ('%d:%04.1f' % (m, s)) if m >= 1 else ('%.1f' % s)
+    m, t = divmod(int(round(abs(ms) / 100.0)), 600)     # (in tenths: 59.96 s is 1:00.0, never 0:60.0)
+    sec, d = divmod(t, 10)
+    if lang in ('ja', 'zh') and m >= 1:               # (1分23秒5: how they read a time aloud, not a clock)
+        return '%d分%d秒%d' % (m, sec, d)
+    out = ('%d:%02d.%d' % (m, sec, d)) if m >= 1 else ('%d.%d' % (sec, d))
     return out.replace('.', ',') if lang in ('fr', 'de', 'es', 'it', 'pt', 'pl', 'hu') else out
 
 

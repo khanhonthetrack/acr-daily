@@ -33,35 +33,31 @@ released. The user is moving the rest of this task to another Claude session.
 - **tests**: `tests/test_commentary_subtitles.py` (6 tests) and an updated `test_commentator` defaults test. The
   commentary tests pass. In the full suite, 5 window/save tests fail only while the game is running.
 
-## TODO
+## Done since (4 Dec 2026, merged into ccr-a78dda31-3btseq)
 
-1. **Translations (the big part, still to decide).** Write `tools/commentary/subs.py`, which builds
-   `tools/commentary/recorded/en/subs/<lang>.json` for fr, de, es, it, pt, pl, hu, ja and zh.
-   - Lines: 25,292 in the bank, 24,316 unique texts, about 900k characters. That's about 8M characters across the 9
-     languages. Translate each unique text once and map it back to every id that uses it.
-   - Leave `{TIME}`, `{GAP}` and `{CLOCK}` untouched (539 lines have them). Skip the `nl_*` and `nc_*` number clips
-     (626), which are never subtitled on their own.
-   - Driver-name lines: 44,688 clips in `bank['names'][sid]['lines'][kind]`, each with its own `id`. They come from
-     names.py templates, so translate the templates once and put each driver's name in. Don't translate the clips one
-     by one.
-   - The method hasn't been chosen. The options given to the user were Azure Translator (needs a Translator resource:
-     Free tier 2M characters a month, or S1 at about $80), a Claude API batch with a key file, or Claude subagents.
-     Ask the user before spending anything.
-2. **Mixed two-voice lines.** 60 lines have `t2`, but the bank has no `id2`, so the second half always shows in
-   English. Either make record.py's mix write `id2`, or have subs.py key that half as `<id>#2` and change
-   `Booth.subtitle` to match.
-3. **Pack.** `pack.py` only zips the files that bank.json points at, so add `subs/*.json` to the English pack. Then
-   make a new pack version, update `client/acr_daily/commentary/packs.json`, and upload to the `commentary-packs`
-   release. The upload needs the user's OK.
-4. **In-game check (not done).** Check on 3440x1440 and on 16:9:
-   - The band's height, and that two-line subtitles fit.
-   - Shadow readability on snow and sky.
-   - CJK wrapping (ja and zh have no spaces: check that the mod's `wrap` breaks them).
-   - The TV titles and stand-by screens. The subtitle is drawn over them, with no band.
-   - The TV "moving to" notice and graphics 'off'. Neither has a band, so the subtitle is drawn over them.
-   - The wipe. The subtitle layer currently sits above it. Decide whether it should hide during a wipe.
-   - The mod's appui margin (36x30), in case the words sit too close to the top edge.
-5. **Number words for ja and zh.** `fill_slots` writes 1:23.5. Check that this reads naturally, or use 1分23秒5.
-6. **Optional:** a subtitles line in WATCH's spectator menu (`watch.py` MENU), and the same text on the OBS feed
+- **tools/commentary/subs.py** builds `recorded/en/subs/<lang>.json` for the 9 languages from the recorded English
+  bank: unique texts translated once and mapped back to every id; slots and `{n}` checked (a bad answer is asked again,
+  then left in English); resumable cache; backends `--backend claude` (ANTHROPIC_API_KEY), `--backend azure`, or
+  `--export` / `--import` for any other translator; `--count` to see the size without a key. NOT RUN: the recorded
+  bank isn't in git, and nothing was spent.
+- **Driver-name lines** are translated as one template with `{n}`; `name_line()` now carries `nm` and `subtitle()`
+  puts the name in.
+- **Two voices at once:** record.py writes `id2`; subs.py keys the second half `id2` or `<id>#2` (what the existing
+  bank has) and `Booth.subtitle` looks up the same.
+- **pack.py** puts `subs/*.json` in the pack and in its version hash (so players fetch the new one).
+- **ja / zh** write a time as 1分23秒5.
+- **Changelog:** a 0.2.7 entry with its translations (server catalogs). `__version__` is NOT bumped.
+- Tests: `test_commentary_subtitles.py` (11). The client tests that need tkinter can't run in the cloud sandbox.
+
+## Still to do (needs the user's machine, money or OK)
+
+1. Run `python tools/commentary/subs.py <langs> --backend claude|azure` on the machine with the recorded bank (cost:
+   about 8M characters), then `python tools/commentary/pack.py en`, update `client/acr_daily/commentary/packs.json`,
+   upload to the `commentary-packs` release.
+2. In-game check on 3440x1440 and 16:9: band height and two-line subtitles; shadow on snow and sky; ja/zh wrapping
+   (no spaces: does the mod's `wrap` break them?); TV titles / stand-by screens, the "moving to" notice and graphics
+   'off' (no band, subtitle drawn over); the wipe (the layer sits above it: should it hide?); the mod's appui margin
+   (36x30).
+3. Optional, not done: a subtitles line in WATCH's spectator menu (`watch.py` MENU) and the text on the OBS feed
    (`broadcastfeed.py`).
-7. Changelog entry, push, release, following the usual release flow. The app part only reaches players in a release.
+4. Release: bump `__version__` to 0.2.7, the usual flow.

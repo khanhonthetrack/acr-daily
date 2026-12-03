@@ -2865,5 +2865,8 @@ export default {
  "That was {0} on Twitch: sign in as {1}.": "Ez {0} volt a Twitchen: jelentkezz be mint {1}.",
  "Twitch sent no refresh token. Try again.": "A Twitch nem küldött frissítő tokent. Próbáld újra.",
  "Twitch answered {0}.": "A Twitch válasza: {0}.",
- "A daily you have already driven today says DRIVEN on its card in the game: one go a day.": "A ma már levezetett napi szakasz kártyáján a játékban LEVEZETVE áll: naponta egy próba."
+ "A daily you have already driven today says DRIVEN on its card in the game: one go a day.": "A ma már levezetett napi szakasz kártyáján a játékban LEVEZETVE áll: naponta egy próba.",
+ "Subtitles for the commentary": "Feliratok a kommentárhoz",
+ "The commentators' words are written at the top of WATCH, in your language. Turn them off in SETTINGS › Commentary › Subtitles.": "A kommentátorok szavai a WATCH tetején jelennek meg, a saját nyelveden. Kikapcsolás: BEÁLLÍTÁSOK › Kommentár › Feliratok.",
+ "The REPLAY sign, the tower and the LIVE sign now sit just below the subtitles.": "A REPLAY jelzés, a torony és a LIVE jelzés mostantól közvetlenül a feliratok alatt van."
 };
