@@ -511,13 +511,19 @@ def _driver_bar(w, fol, now, codes, country, team=None, car_id=None, pop_below=F
         tbg, tfg = tag_colours(team)
         team_box = box(txt(team_text(team), 15, 'bold', tfg, sp=40), bg=tbg, p=[8, 2, 8, 2], va='c',
                        pad=[0, 0, 12, 0])
+    nsz = 30 if len(fol.name or '') <= 12 else 24
+    # (the car's name as long as the bar has room for: "PEUGEOT 306 II MAXI K..." cut at 22 letters with room left,
+    # the TV watches of 2 and 3 Dec 2026; the room: the bar less the name, team, flag, gap and clock, ~0.62 em a letter)
+    used = 16 * 2 + 10 + 14 + (len(team_text(team)) * 10 + 28 if team_box else 0) + \
+        len(_fit(fol.name)) * nsz * 0.62 + 14 + 36 + 14 + 14 + 110 + 8 + 190
+    car_most = max(14, min(40, int((BAR_W - used - 20) / (15 * 0.66))))
     name = row(size(box(None, bg=RED), w=10, h=44, sk=-18, va='c'), sp(14), team_box,
                # (a long name smaller, then cut: SARUKAISEKI031 pushed the time off the bar, 22 Nov 2026)
                # (a Twitch subscriber's in Twitch's purple: the user, 3 Dec 2026)
-               txt(_fit(fol.name), 30 if len(fol.name or '') <= 12 else 24, 'bold', TWITCH if sub else WHITE, va='c', sp=30),
+               txt(_fit(fol.name), nsz, 'bold', TWITCH if sub else WHITE, va='c', sp=30),
                sp(14), _flag(country), sp(fill=1),
                # (the car's name only: no maker's logo, the user 24 Nov 2026 "remove the logos")
-               txt(_fit(fol.car or '', 22), 15, 'bold', SOFT, va='c', sp=40), sp(14), gap_box, sp(8),
+               txt(_fit(fol.car or '', car_most), 15, 'bold', SOFT, va='c', sp=40), sp(14), gap_box, sp(8),
                size(box(txt(_clock(at.get('ms')), 34, 'bold', WHITE, j=1), bg=RED, p=[14, 0, 14, 0], va='c', al='c', sk=-8),
                     w=190, h=50),
                pad=[16, 8, 16, 10])
@@ -1048,7 +1054,8 @@ def _studio(w, entries, now, why=None):
             lines.append(box(row(size(box(txt('%d' % (i + 1), 18, 'bold', NAVY if i else WHITE, j=1),
                                           bg=WHITE if i else RED, al='c', va='c'), w=38, h=32, va='c'), sp(18),
                                  f if f is not None else sp(33), sp(14),
-                                 txt(_fit(e.get('name') or '', 26), 20, 'bold', WHITE, va='c', fill=1),
+                                 txt(_fit(e.get('name') or '', 26), 20, 'bold',
+                                     TWITCH if (e.get('look') or {}).get('sub') else WHITE, va='c', fill=1),
                                  size(row(tb, sp(fill=1)) if tb else sp(), w=110),
                                  size(txt(_fit(e.get('car') or '', 22), 15, 'semi', SOFT, va='c'), w=230)
                                  if len(cars) > 1 else None,

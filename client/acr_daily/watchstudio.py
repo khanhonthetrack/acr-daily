@@ -133,7 +133,8 @@ def sectors(runs, route, marks):
 
 
 # ---------------------------------------------------------------------- the whiteboard
-WIDEN = 4.0                    # the lines' distance from the road's middle drawn this many times over (a metre or two
+JUMP_M = 25.0                  # two samples this far apart: a reset (the car put back on the road), not driven
+WIDEN = 4.0                   # the lines' distance from the road's middle drawn this many times over (a metre or two
                                # between two drivers' lines is nothing on a 260 m stretch: seen in the game 29 Nov 2026)
 
 
@@ -181,7 +182,7 @@ def section_draw(route, runs, sec, w, h, out_dir, faded=False):
     except ImportError:
         return None
     ids = [e.get('runId') for e, _t in runs]
-    key = hashlib.sha1(json.dumps([ids, sec['i0'], sec['i1'], w, h, 'v3', WIDEN, faded,
+    key = hashlib.sha1(json.dumps([ids, sec['i0'], sec['i1'], w, h, 'v4', WIDEN, faded,
                                    [len(t) for _e, t in runs]]).encode()).hexdigest()[:16]
     path = os.path.join(out_dir, 'sec-%s.png' % key)
     i0, i1 = sec['i0'], sec['i1']
@@ -189,12 +190,18 @@ def section_draw(route, runs, sec, w, h, out_dir, faded=False):
     lines, raw = [], []
     for k, (e, tr) in enumerate(runs):
         idx, pts, sp, tk = None, [], [], []
+        prev = None
         for s in tr:
             if not isinstance(s, (list, tuple)) or len(s) < 4:
                 continue
             idx, _d = route.nearest(s[1], s[2], idx)
             if i0 - 1 <= idx <= i1 + 1:
                 p = _widened(route, idx, float(s[1]), float(s[2]))
+                # (a reset puts the car back on the road: a jump, not a line across the map; drawn as a break, the TV
+                # watch of 3 Dec 2026)
+                if prev is not None and math.hypot(float(s[1]) - prev[0], float(s[2]) - prev[1]) > JUMP_M:
+                    pts.append(None)
+                prev = (float(s[1]), float(s[2]))
                 pts.append(p)
                 if i0 <= idx <= i1:
                     tk.append((float(s[0]), p, route.cum[idx] - route.cum[i0]))
@@ -204,7 +211,7 @@ def section_draw(route, runs, sec, w, h, out_dir, faded=False):
                 break
         lines.append((k, pts, sp))
         raw.append(tk)
-    allp = [p for p in road] + [p for _k, pts, _s in lines for p in pts]
+    allp = [p for p in road] + [p for _k, pts, _s in lines for p in pts if p is not None]
     if len(allp) < 2:
         return None
     n = len(allp)
@@ -259,8 +266,16 @@ def section_draw(route, runs, sec, w, h, out_dir, faded=False):
     order = sorted(range(len(lines)), key=lambda k: -(sec['times'][k] if sec['times'][k] is not None else 1e12))
     for k in order:                               # (the slowest first: the fastest drawn on top)
         _kk, pts, _sp = lines[k]
-        if len(pts) >= 2:
-            g.line([to(p) for p in pts], fill=COLOURS[k % len(COLOURS)] + ((120,) if faded else (255,)),
+        segs, cur = [], []
+        for p in pts + [None]:
+            if p is None:
+                if len(cur) >= 2:
+                    segs.append(cur)
+                cur = []
+            else:
+                cur.append(p)
+        for seg in segs:
+            g.line([to(p) for p in seg], fill=COLOURS[k % len(COLOURS)] + ((120,) if faded else (255,)),
                    width=(2 * k3 if faded else 3 * k3) if k else (3 * k3 if faded else 4 * k3), joint='curve')
     # where the section starts and ends
     for i, col in ((i0, (43, 217, 107, 255)), (i1, (255, 255, 255, 255))):

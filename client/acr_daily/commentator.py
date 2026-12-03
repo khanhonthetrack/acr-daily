@@ -84,7 +84,11 @@ PRIO = {
 NAME_FOR = {'switch_car': ('join', 1.0), 'start_line': ('start', 0.9), 'launch': ('go', 0.8)}
 NAME_FINISH = 0.95                # a finish called with the driver's name first, this often
 NAME_QUIET_P = 0.3                # a quiet moment over a car: "Here's X, out on the stage now", this often...
-TWITCH_SUB_GAP_S = 240.0          # "...and a Twitch subscriber!" after a subscriber's name: at most this often,
+STOP_END_PROG = 0.97              # a car stopped past this much of the stage: at the finish / stop control, not a stop
+STUDIO_ROLE_GAP_S = 600.0        # a driver's own studio line (top, second, stretch...): not again within this
+STUDIO_PAGE_AGAIN_S = 150.0      # a studio page talked through: not again (come back up) within this
+PRE_INTRO_GAP_S = 240.0          # Ava's word on the stage over a car at its start line: not again within this
+TWITCH_SUB_GAP_S = 240.0         # "...and a Twitch subscriber!" after a subscriber's name: at most this often,
 TWITCH_SUB_P = 0.6                # this often
 NAME_GAP_S = 90.0                # ...the same driver's name not again within this (but for their start, away, finish)
 NAME_QUIET_GAP_S = 300.0          # (a quiet moment's: one recorded line a driver, "Let's see how Gomafu is getting on"
@@ -960,7 +964,10 @@ class Spotter:
             old = next((h for h in hist if now - h[0] <= self.STOP_S + 0.05), None)
             if old is not None and old[2] is not None and now - old[0] >= self.STOP_S - 0.05:
                 moved = ((pose[0] - old[2][0]) ** 2 + (pose[2] - old[2][2]) ** 2) ** 0.5
-                if moved < self.STOP_M and clock - old[1] >= self.STOP_CLOCK_MS and prog > 0.005:
+                # (not in the stage's last metres: the car braking to the stop control after the line, its finish not
+                # come yet, was "OH MY GOODNESS! Halted!" and a crash replay, then "A strong top ten finish!": the TV
+                # watch of 3 Dec 2026)
+                if moved < self.STOP_M and clock - old[1] >= self.STOP_CLOCK_MS and 0.005 < prog < STOP_END_PROG:
                     if c['stop'] is None:
                         c['stop'] = {'at': now, 'long': False}
                         if now - told.get('reset', -1e9) > 4.0:
@@ -1550,8 +1557,13 @@ class Booth:
             else:
                 self.push(ev, now, vals=fin_vals)
         page = view.get('studio')
-        if page != self.studio_page and page:
+        # (a page come up again after a car at its start line took the screen a moment, and back: not talked through
+        # again; the lines page was called seven times in three minutes, "Look at the line Bughuul takes here", the TV
+        # watch of 3 Dec 2026. A page not on a while, or the next one: said)
+        pages = self.__dict__.setdefault('_pages_said', {})
+        if page != self.studio_page and page and now - pages.get(page, -1e9) >= STUDIO_PAGE_AGAIN_S:
             self._page_at = now
+            pages[page] = now
             self._studio_page(page, view, now)
         self.studio_page = page
         shot = view.get('shot')
@@ -1603,7 +1615,10 @@ class Booth:
                 if ev and ev.startswith('carx_'):
                     self._carx_at = now
             elif car and car.get('pre'):
-                ev = 'colour_intro'
+                # (a car at its start line: Ava's word on the stage ahead, once a while; a car stood there minutes had
+                # her intro every 14 s, ten in a row: the TV watch, 3 Dec 2026)
+                ev = 'colour_intro' if now - self.last_said.get('colour_intro', -1e9) > PRE_INTRO_GAP_S else \
+                    self.weighted(QUIET_STUDIO)
             elif view.get('studio'):
                 ev = self.weighted(QUIET_STUDIO)
             else:                                       # ("No one on the stage": not over a car stood still on it)
@@ -1819,6 +1834,12 @@ class Booth:
             key = str(c.get('sid') or c.get('name') or '')
             if c['role'] == 'board' and now - said.get(key, -1e9) < STUDIO_NAME_GAP_S:
                 continue                                 # (an extra name, not one just said)
+            # (a driver has one recorded line a kind: "Top of the pile today, Rob Russo" heard four times in eleven
+            # minutes between cars, the TV watch of 3 Dec 2026; the same one not again within STUDIO_ROLE_GAP_S)
+            roles = self.__dict__.setdefault('name_role_at', {})
+            if now - roles.get((key, c['role']), -1e9) < STUDIO_ROLE_GAP_S:
+                continue
+            roles[(key, c['role'])] = now
             said[key] = now
             names += 1
             seq.append(('name_' + c['role'], own, None))
@@ -1872,6 +1893,8 @@ class Booth:
             return
         if any(p['event'].startswith('scream') for p in self.pending) or self.rnd.random() >= chance:
             return
+        if any(p['event'].startswith('welcome') for p in self.pending):   # (TV opened on a split: "OH YES! FASTEST!"
+            return                                       # before "Welcome to ACR Daily TV", the TV watch of 3 Dec 2026)
         self.push(kind, now, exp=3.0)
 
     # ---- the two chatting
@@ -2379,7 +2402,10 @@ def tick(ig, now=None):
         r = getattr(w, 'replay', None)
         from .tvshow import reporter                     # (the reporter on the stage; the drivers' poll)
         reporter.tick(a, w, b, now)
-    if r is not None and getattr(r, 'tv_clip', False):   # (a TV replay on: its own lines, said as it plays)
+    clip = getattr(director, 'clip', None) if getattr(w, 'tv', False) else None
+    if (r is not None and getattr(r, 'tv_clip', False)) or (clip is not None and r is None and not clip.cut_back):
+        # (a TV replay on: its own lines, said as it plays; also from its start to its cut, the wipe in: the studio's
+        # page was called in that moment and said over the replay, the TV watch of 3 Dec 2026)
         b.replay = True
         b._clip_on = True
         b.step(now, o['volume'])

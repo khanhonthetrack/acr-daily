@@ -243,7 +243,8 @@ CLIP_WAIT_S = (2.5, 12.0)       # a moment's replay: this long after it at the s
 CLIP_GAP_S = 70.0               # not two replays closer than this (35 s: one a minute of a driver in trouble, the TV
 CLIP_SAME_S = 150.0             # test of 1 Dec 2026), nor the same driver's twice within this
 GHOST_GAP_S = 75.0              # a quiet stage: a run looked back at, at most this often
-GHOST_LEN_MS = 30000            # ...this much of it (around its moment if it had one, else from its start)
+GHOST_SAME_S = 600.0            # ...the same run not again within this (360 s: one run 3 times in 13 min, 3 Dec)
+GHOST_LEN_MS = 30000           # ...this much of it (around its moment if it had one, else from its start)
 WIPE_S = 0.9                    # the wipe in or out: in, over the whole screen (the cut), out
 CUT_S = WIPE_S / 2              # the cut to the clip and back: under the wipe, as it covers the middle of the screen
 KEEP_RUNS = 10                  # runs kept a stage (TV on: every stage watched since, TV's move to the other daily
@@ -309,6 +310,7 @@ class Kept:
         ms = self.trace.ms
         self.marks = [m for m in marks if ms and ms[0] <= m[0] <= ms[-1]]
         self.shown = set()          # (marks already replayed when quiet: not the same one twice)
+        self.ghost_at = -1e9        # (looked back at, when: GHOST_SAME_S)
 
 
 class Clip:
@@ -404,7 +406,7 @@ class Director:
                 continue
             nk = Kept(d, stage, marks)
             if k is not None:
-                nk.shown = k.shown
+                nk.shown, nk.ghost_at = k.shown, k.ghost_at
             self.runs.pop(key, None)
             self.runs[key] = nk                     # (last renewed last: the oldest go first)
         stages = []
@@ -527,8 +529,13 @@ class Director:
                 before, after, rate = CLIP_OF[ev]
                 self.start(w, booth, src, clock - before, clock + after, rate, CLIP_KIND[ev], now, None, recall=True)
                 return
-            runs = sorted(here, key=lambda d: (d.fin_ms is None, d.fin_ms or 0))
+            # (not the same run again soon: the stage's one run was looked back at every 100 s, the TV watch of 3 Dec)
+            runs = sorted([k for k in here if now - k.ghost_at >= GHOST_SAME_S],
+                          key=lambda d: (d.fin_ms is None, d.fin_ms or 0))
+            if not runs:
+                return
             src = runs[0] if rnd.random() < 0.6 else rnd.choice(runs)
+            src.ghost_at = now
             ms = src.trace.ms
             start = ms[0] + rnd.uniform(0, max(0, (ms[-1] - ms[0]) - GHOST_LEN_MS))
             self.start(w, booth, src, start, start + GHOST_LEN_MS, 1.0, 'ghost', now, None)
@@ -725,7 +732,8 @@ class Reporter:
         # the poll: now and then, with enough answers, while nothing big is said
         p = self.live.get('poll') or {}
         if p.get('n', 0) >= 2 and now - self.poll_at >= POLL_SHOW_GAP_S and now - show.since > 45.0 and \
-                director.clip is None and self.now is None and booth is not None and not booth.speaking(now):
+                director.clip is None and self.now is None and booth is not None and not booth.speaking(now) and \
+                not booth.studio_talk(now):    # (not between a studio page's names: the TV watch of 3 Dec 2026)
             self.poll_at, self.poll_until = now, now + POLL_SHOW_S
             booth.push('poll_intro', now, prio=6, exp=5.0)
             booth.push('poll_talk', now + 0.001, prio=5, chain=True, exp=14.0)
