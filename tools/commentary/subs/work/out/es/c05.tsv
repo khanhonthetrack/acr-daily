@@ -748,3 +748,253 @@
 06486	¿Qué significa la bandera amarilla, Ava?
 06487	Peligro adelante. Reducir la velocidad.
 06488	¿Y la bandera roja?
+06489	Parar. Tramo detenido.
+06490	¿Y la bandera de cuadros?
+06491	Eso es de carreras, David. No de rally.
+06492	Un espectador ha preguntado cómo mantenemos la calma, David.
+06493	¿Estamos calmados?
+06494	Yo sí.
+06495	¡Yo estoy calmado por dentro!
+06496	Ava, ¿podría aprender a hacer un giro de freno de mano?
+06497	En un aparcamiento, con permiso, sí.
+06498	¿Con permiso?
+06499	Con mucho permiso. Y sin otros coches.
+06500	¿Cuál es tu número favorito, David?
+06501	¡Cero coma cero cero uno!
+06502	La diferencia más pequeña que existe.
+06503	¡La diferencia más emocionante que existe!
+06504	Ava, ¿qué desayuna un piloto de rally?
+06505	Gachas. Energía lenta para un día largo.
+06506	¿No un cruasán?
+06507	Los cruasanes son para los copilotos. Menos migas en las notas.
+06508	Es el bajón de la tarde, David.
+06509	¡Para mí no!
+06510	Para nadie con tanto café.
+06511	Formamos un buen equipo, Ava.
+06512	Sí. Tú gritas, yo explico.
+06513	¡El equilibrio perfecto!
+06514	¿Quieres unos tapones para los oídos, David?
+06515	Para mí. Hoy estás muy fuerte.
+06516	¡Es amor por el deporte!
+06517	¿Debería tener la cabina un trofeo, Ava?
+06518	¿Para qué?
+06519	¡Al mejor comentario del día!
+06520	Somos los únicos aquí.
+06521	¡Entonces ganamos todos los días!
+06522	¿Hemos ganado otra vez el trofeo de la cabina hoy, David?
+06523	¡Por unanimidad!
+06524	Votaron dos personas.
+06525	¡Dos de dos!
+06526	Ava, ¿cómo es tu simulador en casa?
+06527	Un volante, pedales y una silla muy vieja.
+06528	¡El mío tiene asiento baquet!
+06529	Y aun así no sabes hacer un giro de freno de mano.
+06530	¿Todavía sin giro de freno de mano en el simulador, David?
+06531	¡Hice uno! ¡Contra una pared!
+06532	Supongo que cuenta.
+06533	Si los dailies fueran a cualquier país, David, ¿adónde irían?
+06534	¡A Japón! ¡Carreteras de montaña y comida increíble!
+06535	A Islandia, para mí. Rally de volcanes.
+06536	¡Rally de volcanes!
+06537	Neumáticos muy calientes.
+06538	Ava, ¿café o rally? Solo puedes quedarte con uno.
+06539	Rally, obviamente.
+06540	Café, obviamente.
+06541	Te dormirías sin el café.
+06542	¡Yo también me dormiría sin el rally!
+06543	El comisario acaba de saludar a la cámara, David.
+06544	¡Hola, comisario!
+06545	No te oye.
+06546	¡Siente el cariño!
+06547	He escrito un poema, Ava.
+06548	Vuela la grava, el motor clama, y el reloj nunca engaña.
+06549	La verdad es que no está mal.
+06550	¡Soy poeta del rally!
+06551	¿Algún poema nuevo hoy, David?
+06552	Asfalto liso, el coche avanza, y nada queda por probar.
+06553	Vas mejorando.
+06554	¡Práctica!
+06555	David, ¿tienes algún apodo?
+06556	¡David "A Fondo" David!
+06557	¿Te lo puso alguien?
+06558	Me lo puse yo.
+06559	Ava, necesito un apodo para ti.
+06560	¡Ava "El Cronómetro"!
+06561	Pues la verdad es que me gusta.
+06562	Ojalá pudiéramos ver el tramo desde aquí, David.
+06563	¡Podemos! ¡En las pantallas!
+06564	No es lo mismo que estar allí.
+06565	¡Las pantallas son enormes!
+06566	¿Sales a conducir este fin de semana, Ava?
+06567	Una salida muy lenta, hasta las tiendas.
+06568	¿Sin yumps?
+06569	No de camino a las tiendas.
+06570	¡Han parado el reloj en {TIME}! ¡Adelante!
+06571	¡{TIME} en la tabla! ¡Os dejo con el reportero!
+06572	¡Un tiempo de {TIME}! ¿Qué te ha contado?
+06573	¡Han hecho {TIME}! ¡Vamos, qué ha dicho?
+06574	¡{TIME} hoy! ¡Pasamos al tramo!
+06575	¡Han llegado a casa en {TIME}! ¡Vamos a escucharlo!
+06576	Su tramo no salió según lo previsto, ¡pero ha parado para charlar! ¡Adelante!
+06577	No fue su día ahí fuera, ¡pero ha hablado con nosotros! ¡Te cedo la palabra!
+06578	Hoy sin meta, ¡pero con mucho que contar! ¡Vamos!
+06579	¡Nuestro reportero acaba de hablar con alguien que ha hecho {TIME}! ¡Adelante!
+06580	¡En el tramo, alguien que ha parado el reloj en {TIME} ha hablado con nosotros! ¡Te cedo la palabra!
+06581	¡Nuestro reportero ha encontrado a alguien recién salido del tramo, con {TIME} en el reloj! ¿Qué ha dicho?
+06582	¡Gracias! Aquí abajo están eufóricos. ¡A fondo, me han dicho, y ha disfrutado cada segundo!
+06583	¡Qué sonrisa más enorme! ¡A fondo de principio a fin, y me ha contado que le ha encantado!
+06584	¡Qué reacción! Dice que ha sido a fondo todo el rato y, sinceramente, ¡no podía dejar de sonreír!
+06585	¡Gracias! Muy tranquilo, muy sereno. Constante y limpio, me ha dicho, ¡y justo así se veía!
+06586	Se ha mostrado muy comedido. Constante y limpio, sin dramas, ¡y se queda contento con eso!
+06587	¡Qué sangre fría! Dice que se sintió constante y limpio, ¡y que eso lo firmaría todos los días!
+06588	¡Gracias! Un suspiro por aquí. Desordenado, dice, demasiados errores, ¡y es consciente!
+06589	¡Respuesta sincera aquí abajo! Me ha dicho que ha sido desordenado, con unos cuantos errores de más. ¡Ya piensa en el siguiente!
+06590	¡Meneaba un poco la cabeza! Demasiados errores, dice, un tramo desordenado. ¡Pero volverá!
+06591	¡Vaya! No se ha cortado. Una palabra: ¡desastre! ¡Pero al menos se reía!
+06592	¡Gracias! Pues lo ha llamado desastre, ¡y el público le ha dedicado una gran ovación igualmente!
+06593	¡Ja! Un desastre, me ha dicho, un desastre total. ¡Pero sabes qué? ¡Quiere repetir!
+06594	¡Gracias! Para esta persona han sido los sectores rápidos. Dice que hay que contener la respiración y confiar en las notas.
+06595	¡Lo rápido! Eso es lo que le ha costado. Me cuenta que da pavor a esa velocidad, ¡pero en el mejor sentido!
+06596	Dice que los sectores rápidos han sido lo más difícil. Sus palabras exactas: "¡el corazón aún me va a mil!"
+06597	¡Gracias! ¡Las horquillas! Dice que las horquillas cerradas han sido la verdadera prueba hoy.
+06598	¡Ha señalado directamente las horquillas! Cerradas, lentas y tan fáciles de hacer mal, me ha contado.
+06599	Para esta persona han sido las horquillas. Demasiado freno de mano, poco freno de mano, dice que es una línea muy fina.
+06600	¡Gracias! El cambio de agarre, dice. ¡En una curva está y en la siguiente ya no!
+06601	Me ha dicho que lo más difícil era el agarre cambiando todo el rato. ¡Nunca sabes bien qué viene!
+06602	¡El agarre! Dice que no paraba de cambiar, y que hay que leer la carretera cada metro.
+06603	¡Gracias! Respuesta interesante: mantener la concentración. Dice que un despiste y se acabó.
+06604	Me ha dicho que lo más difícil no era ninguna curva. ¡Era mantener la concentración en todo el tramo!
+06605	¡Concentración! Eso es lo que dice que fue lo más duro. ¡Nueve minutos sin un solo pensamiento perdido!
+06606	¡Gracias! Hoy está enamorado del coche. Perfecto, dice, ¡un sueño absoluto!
+06607	¡Qué felicidad! Me ha dicho que el coche era perfecto, ¡un sueño de conducir!
+06608	¡No paraba de elogiar el coche! Un sueño, dice, ¡hizo todo lo que le pidió!
+06609	¡Gracias! Dice que el coche iba bien, pero algo nervioso de atrás. ¡Lo mantuvo alerta!
+06610	Me ha contado que el coche respondía bien, pero un poco nervioso. ¡Hay que ir con cuidado!
+06611	Buen coche, dice, solo un puntito nervioso en lo rápido. ¡Pero lo controló!
+06612	¡Gracias! Duro, dice. ¡El coche era muy difícil de conducir hoy!
+06613	Me ha dicho que fue una auténtica lucha ahí fuera. Difícil de conducir, dice, ¡y se notaba!
+06614	Difícil de conducir, ese es su veredicto. Dice que trabajó el volante todo el rato.
+06615	¡Gracias! Dice que el coche le plantó cara todo el camino. ¡Una auténtica lucha libre!
+06616	¡Ja! Me ha dicho que el coche le peleó todo el camino. ¡Cada curva era una batalla!
+06617	¡Se le veía agotamiento! El coche le peleó de principio a fin, dice.
+06618	¡Gracias! Me ha dicho que estuvo al límite todo el tramo.
+06619	¡Al límite! Ahí dice que estuvo. ¡Sin dejarse nada en el tintero!
+06620	Dice que el ritmo estaba justo al borde. ¡Más rápido y habría acabado entre los árboles!
+06621	¡Gracias! Algo prudente, dice. ¡Quería primero un tramo limpio!
+06622	Lo ha admitido: algo prudente hoy. ¡Sabe que hay más tiempo por sacar!
+06623	Me ha dicho que se contuvo un poco. Algo prudente, ¡pero se guarda algo para la próxima!
+06624	¡Gracias! Muy sincero. Demasiado lento, dice, ¡y lo sabe!
+06625	Lo ha dicho al instante: ¡demasiado lento, lo sé! ¡Ya planea el siguiente tramo!
+06626	¡Ja! Demasiado lento, me ha dicho, y no le hace ninguna gracia. ¡Esperad que vuelva muy pronto!
+06627	¡Gracias! ¡Uf, por encima del límite, dice! ¡Se agarraba con la punta de los dedos!
+06628	¡Me ha dicho que se pasó del límite! ¡Unos momentos ahí fuera que preferiría olvidar!
+06629	¡Por encima del límite, eso ha dicho! ¡Valiente, muy valiente, quizá demasiado!
+06630	¡Gracias! Sin dramas en este. Todo bajo control, dice.
+06631	Me ha contado que todo estuvo bajo control. Limpio, sin sustos.
+06632	¡Sin grandes momentos, dice! ¡Todo bajo control de principio a fin!
+06633	¡Gracias! Un pequeño susto, me ha dicho. Un momentito, ¡pero lo espabiló!
+06634	Dice que hubo un pequeño susto ahí fuera. Un derrapito, un bamboleo, ¡y a seguir!
+06635	Solo un momento, me ha dicho. Un susto pequeño, nada más, ¡pero el corazón dio un salto!
+06636	¡Gracias! ¡Uf, un momento enorme, dice! ¡Todavía le tiemblan un poco las piernas aquí abajo!
+06637	¡Me ha contado que tuvo uno enorme ahí fuera! ¡De lado, muy cerca del borde!
+06638	¡Un momento grande, grande, dice! ¡Por un segundo pensó que se acababa todo!
+06639	¡Gracias! ¡Se salió, me ha dicho! ¡Pero volvió y siguió adelante!
+06640	¡Vaya, se salió de la carretera! Eso sí, se reía, ¡y es buena señal!
+06641	¡Dice que se salió! Una pequeña excursión por el paisaje, ¡pero está bien!
+06642	¡Gracias! Confianza total en las notas, dice. ¡Si dicen a fondo, va a fondo!
+06643	Me ha dicho que confió plenamente en las notas. ¡Cada cresta, cada curva!
+06644	¡Fe total en las notas! Eso es lo que dice. Y se notó.
+06645	¡Gracias! Casi siempre, dice. Confió en las notas, con una o dos excepciones.
+06646	Me ha contado que confió casi siempre en las notas. ¡Un par de crestas le hicieron dudar!
+06647	¡Casi siempre, esa es su respuesta! Dice que una curva le sorprendió, con notas o sin ellas.
+06648	¡Gracias! ¡No mucho, me ha dicho! ¡Conducía por lo que veía!
+06649	¡Interesante! Dice que hoy no confió mucho en las notas. ¡Ojos arriba y a reaccionar!
+06650	¡No mucho, dice! ¡Prefiere ver la carretera con sus propios ojos!
+06651	¡Gracias! ¡Condujo de memoria, dice! ¡Se sabe este tramo de pe a pa!
+06652	¡Ja! ¡De memoria, me ha dicho! ¡Lo ha hecho tantas veces que no necesita notas!
+06653	¡Dice que condujo de memoria! ¡Cada curva, guardada en la cabeza!
+06654	¡Gracias! Todavía en gran estado al final, dice. ¡Suaves con los neumáticos!
+06655	Me ha dicho que los neumáticos seguían estupendos en la meta. ¡Eso es conducción limpia!
+06656	¿Los neumáticos? ¡Todavía estupendos, dice! ¡Agarre de sobra hasta el final!
+06657	¡Gracias! ¡Dice que los neumáticos empezaban a ceder cerca del final!
+06658	Me ha dicho que los neumáticos se iban apagando en los últimos kilómetros. ¡Se notaba, dice!
+06659	¡Empezaban a ceder, me ha dicho! ¡El último sector fue un festival de derrapes!
+06660	¡Gracias! ¡Completamente acabados, dice! ¡Sin nada al final!
+06661	Me ha dicho que los neumáticos estaban totalmente acabados al final. ¡Como conducir sobre jabón!
+06662	¡Ja! ¡Acabados, dice, completamente acabados! ¡Derrapaba en cada curva al llegar a meta!
+06663	¡Gracias! ¡Ni se dio cuenta, dice! ¡Demasiado ocupado conduciendo!
+06664	Me ha dicho que ni pensó en los neumáticos. ¡Cabeza gacha, a fondo!
+06665	Le pregunté por los neumáticos y dijo: "¡Ni me di cuenta!" ¡Concentrado en otras cosas!
+06666	¡Gracias! ¡Ahora mismo, dice! ¡Volvería directo a la línea de salida!
+06667	Me ha dicho que lo conduciría otra vez ahora mismo. ¡Le ha gustado tanto!
+06668	¡Ahora mismo! Esa fue su respuesta. ¡Dale las llaves y ya se ha ido!
+06669	¡Gracias! Quizá mañana, dice. ¡Antes necesita una taza de té!
+06670	Me ha dicho que quizá mañana. Un poco de descanso, ¡y lo vuelve a intentar!
+06671	¡Quizá mañana, dice! ¡Hoy ya tiene suficiente de esta carretera!
+06672	¡Gracias! ¡Nunca más, me ha dicho! ¡Ja! No creo que lo diga en serio.
+06673	¡Nunca más, dice! ¡Este tramo le ha dejado huella!
+06674	¡Ha dicho nunca más, y lo decía en serio! Por hoy, al menos.
+06675	¡Gracias! Perfecto para esta persona, dice. Las condiciones le sentaron de maravilla.
+06676	Me ha dicho que las condiciones eran perfectas. ¡No se puede pedir más!
+06677	¡Perfecto, dice! ¡Justo el tiempo que quería!
+06678	¡Gracias! ¡Complicado pero divertido, dice! ¡Las mejores condiciones!
+06679	Me ha dicho que estaba complicado ahí fuera, ¡pero muy divertido! ¡Sonreía!
+06680	Complicado pero divertido, ese es su veredicto. ¡Un reto de verdad, y lo disfrutó!
+06681	¡Gracias! ¡Da miedo, dice! ¡Las condiciones le pasaron factura!
+06682	Me ha dicho que las condiciones daban miedo. Difícil ver, difícil confiar.
+06683	¡Daba miedo, esa fue la palabra! Dice que cada curva era una apuesta.
+06684	¡Gracias! ¡Horribles, dice! No ha disfrutado nada las condiciones.
+06685	Me ha dicho que las condiciones eran horribles. Sobrevivir, ese era el plan.
+06686	¡Horribles, absolutamente horribles, dice! ¡Se alegra de que haya terminado!
+06687	¡Gracias! ¡Una salida perfecta, dice! ¡Salió de la línea como un cohete!
+06688	Me ha dicho que la salida fue perfecta. Salida limpia, directo a la primera curva.
+06689	¡Salida perfecta! Eso ha dicho, y se le veía muy orgullo de ello.
+06690	¡Gracias! Algo de patinaje en la salida, dice, ¡pero nada grave!
+06691	Me ha dicho que patinó un poco al salir. ¡Un poco de humo, mucho ruido!
+06692	¡Un toque de patinaje, dice! No fue la salida más limpia, ¡pero arrancó!
+06693	¡Gracias! Lenta, dice, ¡se durmió en la salida! ¡Ja!
+06694	¡Me ha dicho que se durmió en la línea! Una salida lenta, lo admite.
+06695	¡Ja! Lenta, me dormí, eso me ha dicho. ¡Café antes del siguiente!
+06696	¡Gracias! ¡Muy contento con el tiempo, dice! ¡Sonrisa enorme aquí abajo!
+06697	Me ha dicho que está muy contento con su tiempo. ¡Y con razón!
+06698	¡Muy contento, dice! ¡Lleva toda la mañana mirando la tabla!
+06699	¡Gracias! Está bien, dice. Ni genial ni malo, solo bien.
+06700	Me ha dicho que el tiempo está bien. Correcto, ¡pero quiere más!
+06701	Está bien, esa es su respuesta. No salta de alegría, ¡pero tampoco está disgustado!
+06702	¡Gracias! ¡Hay más por sacar, dice! ¡Sabe dónde está el tiempo!
+06703	Me ha dicho que sin duda hay más tiempo por sacar. ¡Volverá a buscarlo!
+06704	¡Hay más por sacar! Eso ha dicho. ¡Unas cuantas curvas quiere repetirlas!
+06705	¡Gracias! Decepción, dice. ¡Esperaba mucho más hoy!
+06706	Me ha dicho que le decepciona el tiempo. ¡Cuesta disimularlo!
+06707	Decepción, dice. ¡Pero el público le ha dedicado una ovación preciosa!
+06708	¡Gracias! ¡Lo más tarde posible, dice! ¡Valiente, muy valiente!
+06709	Me ha dicho que frenó lo más tarde que se atrevió, ¡cada vez!
+06710	¡Lo más tarde posible! Esa fue su respuesta, ¡con una gran sonrisa!
+06711	¡Gracias! ¡Con cabeza, dice! ¡Frenar pronto y llevar la velocidad a la salida!
+06712	Me ha dicho que frenó con cabeza. Lento al entrar, rápido al salir, ¡la vieja regla!
+06713	¡Con cabeza, dice! ¡Hoy sin heroicidades en las frenadas!
+06714	¡Gracias! ¡Demasiado pronto, lo admite! ¡Ja! ¡Lo sabe!
+06715	Me ha dicho que frenó demasiado pronto. ¡Ahí hay mucho tiempo por sacar, dice!
+06716	¡Demasiado pronto, eso ha dicho! ¡Los puntos de frenada le asustaron un poco!
+06717	¡Gracias! Una palabra: ¡eufórico! ¡Está en las nubes!
+06718	¡Me ha dicho que está eufórico! ¡Se nota la energía aquí abajo!
+06719	¡Eufórico! Esa es la palabra que ha elegido, ¡y se nota un montón!
+06720	¡Gracias! ¡Alivio, dice! ¡Solo se alegra de que haya terminado!
+06721	Me ha dicho que siente alivio. ¡Un gran suspiro al llegar a meta!
+06722	¡Alivio! Ese es su ánimo ahora mismo. ¡Se acabó la presión!
+06723	¡Gracias! Frustración, dice. ¡Se le notaba en la voz!
+06724	Me ha dicho que está frustrado. ¡Sabe que tenía más!
+06725	¡Frustración, ese es el ánimo! ¡Ya lo está repasando en la cabeza!
+06726	¡Gracias! ¡Agotamiento, dice! ¡Ese tramo se lo llevó todo!
+06727	Me ha dicho que está agotado. ¡Con los brazos como gelatina!
+06728	¡Agotamiento! ¡Apenas podía levantar los brazos para saludar al público!
+06729	¡Gracias! ¡Su parte favorita fue la salida, dice! ¡Esa descarga al salir de la línea!
+06730	Me ha dicho que lo que más le gustó fue la salida. ¡La adrenalina!
+06731	¡La salida! Esa es su parte favorita, dice. ¡Nada la supera!
+06732	¡Gracias! ¡El sector central, dice! ¡Ahí encontró su ritmo!
+06733	Me ha dicho que el centro fue su favorito. ¡Fluido, rápido, perfecto!
+06734	¡El centro! Dice que ahí es donde el tramo cobra vida de verdad.
+06735	¡Gracias! ¡La recta final, dice! ¡Apretando hasta llegar a casa!
+06736	Me ha dicho que la última parte fue la mejor. ¡Todo a una carta!
+06737	¡La recta final! Dice que ahí fue donde más se divirtió.
+06738	¡Gracias! ¡La línea de meta, dice! ¡Ja! ¡Simplemente haber terminado!

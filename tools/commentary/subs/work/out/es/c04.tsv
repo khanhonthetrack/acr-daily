@@ -722,12 +722,12 @@
 04655	¡En camino del mejor tiempo!
 04656	¡Esta podría ser la buena!
 04657	¡Una carrera ganadora en marcha!
-04658	¡Nos vamos al otro especial diario!
+04658	¡Nos vamos al otro Daily!
 04659	¡Vamos al otro tramo!
 04660	¡Es hora de cambiar de tramo!
-04661	¡Nos vamos al otro especial diario!
+04661	¡Nos vamos al otro Daily!
 04662	¡Veamos qué pasa en el otro tramo!
-04663	¡Pasamos ahora al otro especial diario!
+04663	¡Pasamos ahora al otro Daily!
 04664	Así es exactamente como se conduce este sector, David.
 04665	Precioso. Ningún movimiento desperdiciado.
 04666	Ese sí es un parcial para estar orgulloso.
@@ -878,3 +878,233 @@
 04811	Ava, ¿qué pasa por la cabeza de quien conduce ahora mismo?
 04812	Ava, ¿dónde tendrías cuidado en este tramo?
 04813	Ava, ¿qué hace perfecta una carrera aquí?
+04814	Ava, ¿qué es lo más difícil de este camino?
+04815	¿Me explicas este sector, Ava?
+04816	Ava, ¿este tramo es para valientes o para listos?
+04817	Ava, ¿qué cambiarías en el coche para esto?
+04818	Ava, ¿cuánto importa el copiloto aquí?
+04819	Ava, ¿qué hacen distinto los rápidos?
+04820	Ava, ¿cuál es la curva que más importa?
+04821	Ava, ¿cómo se mantiene la calma en un tramo como este?
+04822	¿En qué deberíamos fijarnos ahora, Ava?
+04823	Ava, ¿cómo lo salvaron?
+04824	Ava, ¿eso fue un error?
+04825	Ava, ¿qué lo causó?
+04826	Ava, ¿viste lo que pasó?
+04827	Ava, ¿qué gravedad tuvo eso?
+04828	Ava, ¿se podría haber evitado?
+04829	Ava, ¿qué demonios fue eso?
+04830	Ava, ¿cuánto tiempo costó eso?
+04831	Ava, ¿cómo lo resumirías?
+04832	Ava, ¿dónde perdieron tiempo?
+04833	Ava, ¿dónde ganaron más?
+04834	Ava, ¿te impresionó?
+04835	Ava, ¿pueden hacerlo mejor?
+04836	¿Cuál es tu veredicto, Ava?
+04837	Ava, ¿qué tiene de especial este coche?
+04838	Ava, ¿es difícil de conducir este coche?
+04839	Ava, ¿cuál es la historia de este?
+04840	Ava, ¿te llevarías este coche a este tramo?
+04841	Ava, ¿qué te dicen los números?
+04842	Ava, ¿quién se ve fuerte en la clasificación?
+04843	Ava, ¿puede alguien batir el mejor tiempo?
+04844	Ava, ¿dónde se gana y se pierde el tiempo?
+04845	Muy bien dicho, Ava.
+04846	Tiene mucho sentido, Ava.
+04847	Lo recordaré, Ava.
+04848	Acertadísimo, como siempre.
+04849	Ya has hecho esto antes, ¿verdad, Ava?
+04850	No podría haberlo dicho mejor.
+04851	Ava, eres una enciclopedia de rallies con patas.
+04852	Muy cierto.
+04853	Voy a apuntar eso.
+04854	¡Por eso te tenemos aquí, Ava!
+04855	Bien dicho.
+04856	Aprendo algo cada vez que hablas, Ava.
+04857	¡Ja! ¡Genial, Ava!
+04858	¡Ja, ja! ¡Para ya!
+04859	¡Ava! ¡Me estás matando!
+04860	¡Ja! ¡Eso va a una taza!
+04861	Ay, qué bueno. ¡Ja!
+04862	¡Ja, ja, ja! ¡Ava en estado puro!
+04863	David, ¿crees que pueden mantener esto?
+04864	David, ¿qué te dice el instinto aquí?
+04865	David, ¿entre los cinco primeros o no?
+04866	David, ¿están siendo demasiado valientes?
+04867	David, ¿irías tú así de rápido?
+04868	David, ¿cómo crees que acaba esta?
+04869	¡Te lo diré en la meta, Ava!
+04870	¡El corazón dice que sí, la cabeza dice que espere!
+04871	¡Demasiado igualado para decirlo, Ava!
+04872	¡Me encantaría decir que sí!
+04873	¡No lo gafemos, Ava!
+04874	¡Pregúntamelo en dos minutos!
+04875	¡No digo nada, Ava!
+04876	¡Lo sabremos muy pronto!
+04877	¡Perdona, Ava, mira esto!
+04878	¡Guarda ese pensamiento, Ava!
+04879	¡Ava, rápido, mira!
+04880	¡Espera, espera, Ava!
+04881	¡Ava, tengo que interrumpirte!
+04882	¡Ava, está pasando algo!
+04883	Ese es ritmo de victoria, David.
+04884	En camino de la primera plaza.
+04885	Ritmo de líder ahora mismo.
+04886	Eso los pondría primeros.
+04887	Los más rápidos en el recorrido ahora mismo.
+04888	En camino del podio.
+04889	Ese es ritmo de podio.
+04890	Entre los tres primeros a este ritmo.
+04891	Hay podio a la vista, David.
+04892	Van en puestos de podio en el recorrido.
+04893	Ritmo de entre los cinco primeros ahora mismo.
+04894	Rumbo a una llegada entre los cinco primeros.
+04895	Esa es una carrera de top cinco hasta ahora.
+04896	Quinto o mejor a este ritmo.
+04897	Ritmo de top diez.
+04898	Rumbo al top diez.
+04899	Dentro del top diez a este ritmo.
+04900	Esa es una carrera de top diez hasta ahora.
+04901	Más atrás en la clasificación a este ritmo.
+04902	No es una carrera rápida hasta ahora.
+04903	Lejos de los mejores tiempos, por ahora.
+04904	Abajo en la clasificación a este ritmo.
+04905	Ese piloto frena más tarde de lo que yo me despierto un lunes.
+04906	¡Si yo condujera así a la tienda, me retirarían el carnet de por vida!
+04907	Los árboles aplauden. O es el viento.
+04908	¡Ese copiloto se está ganando cada céntimo hoy!
+04909	¡Ese coche tiene más ángulo que mis deberes de geometría!
+04910	Creo que el coche lo está disfrutando más que nadie.
+04911	En algún lugar, un juego de neumáticos está llorando.
+04912	¡Eso no es una trazada, es una obra de arte!
+04913	Mi coche se desarmaría solo de ver esto.
+04914	¡Ese bache casi los lanza a la semana que viene!
+04915	Una vez intenté derrapar con un carrito del súper así. Seguridad tuvo unas palabras.
+04916	Los pilotos de rallies tienen dos velocidades: a fondo y hora de comer.
+04917	Las notas del copiloto probablemente ya solo digan «socorro».
+04918	Ese coche ha visto más árboles que un guardabosques.
+04919	David conduce así. En aparcamientos. Muy despacio.
+04920	Creo que el coche es más valiente que quien lo conduce.
+04921	El hábitat natural de un coche de rally es una cuneta, al parecer.
+04922	Si esos neumáticos hablaran, pedirían vacaciones.
+04923	Esa es la forma más cara de atravesar un bosque.
+04924	No están perdidos. El camino se ha movido.
+04925	Ja, ja, ja, ay, David.
+04926	¡Ja! Eres ridículo.
+04927	¡Ja, ja, para!
+04928	Ji, ji. Ay, madre.
+04929	¡Ja, ja, ja! ¡Qué horror!
+04930	¡Ja, ja, ja! ¡Ay, Ava!
+04931	¡Ja! ¡Me encanta!
+04932	¡Ja, ja, qué genial!
+04933	¡Jo, jo! ¡Ay, qué bueno!
+04934	¡Ja, ja, ja! ¡Para!
+04935	¡Bienvenidos a ACR Daily! ¡A disfrutar del rally!
+04936	¡Hola y bienvenidos! ¡El tramo está abierto!
+04937	¡Bienvenidos todos! ¡Nos espera un gran día de rally!
+04938	¡Bienvenidos a la emisión! ¡Es la hora del Daily!
+04939	¡Bienvenidos a ACR Daily! ¡Tomad asiento!
+04940	¡Hola a todos! ¡El tramo de hoy nos espera!
+04941	¡Bienvenidos de nuevo a ACR Daily!
+04942	¡Qué bien teneros con nosotros! ¡Bienvenidos!
+04943	¡Bienvenidos, aficionados al rally! ¡Empecemos!
+04944	¡Bienvenidos! ¡Los cronómetros están listos!
+04945	¡Hola y bienvenidos a ACR Daily! Soy David, y conmigo, como siempre, Ava. ¡Empecemos!
+04946	¡Bienvenidos todos! Aquí David, a mi lado está Ava, ¡y tenemos un tramazo para vosotros!
+04947	¡Qué alegría veros! Soy David, ella es Ava, ¡y esto es ACR Daily!
+04948	¡Bienvenidos al programa! Soy David, junto a la maravillosa Ava.
+04949	¡Hola, aficionados al rally! David y Ava con vosotros en el Daily de hoy.
+04950	Gracias, David. Un placer estar aquí.
+04951	Hola a todos. Menudo tramo tenemos hoy.
+04952	Gracias, David. Estoy lista cuando tú lo estés.
+04953	Hola, David. A ver si hoy vemos conducción valiente.
+04954	Gracias, David. Va a ser un buen día.
+04955	Eso es todo desde la cabina por ahora. ¡Nos vemos en los tramos!
+04956	¡Se nos acaba el tiempo! ¡Gracias por ver ACR Daily!
+04957	Eso es todo por nuestra parte. ¡Conducid con cuidado, todos!
+04958	¡Gracias por acompañarnos! ¡Hasta la próxima!
+04959	¡De parte de Ava y mía, adiós por ahora!
+04960	Adiós a todos. ¡Hasta la próxima!
+04961	¡Hasta luego! ¡Mantenedlo en el camino!
+04962	¡Gracias por vernos! ¡Cuidaos!
+04963	¡Hasta pronto, todos!
+04964	¡Aquí está la cabeza de la clasificación ahora mismo!
+04965	¡Veamos a los líderes!
+04966	¡La cabeza de la clasificación de hoy!
+04967	¡Aquí está quien marca el camino!
+04968	¡Estos son los más rápidos de hoy!
+04969	¡La clasificación tal como está!
+04970	¡Veamos las trazadas de los líderes!
+04971	¡Así conducen los más rápidos el sector difícil!
+04972	¡Las trazadas de los líderes por la parte más dura!
+04973	¡Fíjate cómo toman este tramo los mejores!
+04974	¡Desglosémoslo por sectores!
+04975	¡Aquí están los tiempos de sector!
+04976	¿Dónde se gana el tiempo? ¡En los sectores!
+04977	¡Sector a sector, esta es la historia!
+04978	¡Echemos un vistazo al tramo de hoy!
+04979	¡Este es el tramo que todos conducen hoy!
+04980	¡La ruta de hoy!
+04981	¡Conozcamos el tramo de hoy!
+04982	Ava, ¿recuerdas el primer rally que viste en tu vida?
+04983	Bajo la lluvia, en una ladera, con un bocadillo de queso.
+04984	Suena deprimente.
+04985	Fue el mejor día de mi vida.
+04986	¿El bocadillo o el rally?
+04987	Los dos, David. Los dos.
+04988	David, si pudieras conducir cualquier tramo del mundo, ¿cuál?
+04989	Algo con saltos. Muchos saltos.
+04990	Finlandia, entonces.
+04991	¡Finlandia! Y una sauna después.
+04992	Lo has pensado bien.
+04993	Todos los días, Ava.
+04994	Si pudieras construir el coche de rally perfecto, Ava, ¿qué llevaría?
+04995	Tracción total, carrocería ligera y una jaula antivuelco muy fuerte.
+04996	¿Portavasos?
+04997	Sin portavasos, David.
+04998	Entonces no es perfecto.
+04999	David, ¿podrías ser copiloto?
+05000	¡Sé leer!
+05001	¿A ciento cincuenta kilómetros por hora, en un bosque, boca abajo?
+05002	Sé leer despacio.
+05003	Eso es un no, entonces.
+05004	¿Cuál es el mejor tentempié de la cabina, Ava?
+05005	Las galletas de mantequilla. No se desmigan sobre las notas.
+05006	Yo soy de patatas fritas.
+05007	Lo sé. Te oigo.
+05008	¡Crujir es parte del ambiente!
+05009	¿Has mirado el pronóstico de hoy, David?
+05010	Miré por la ventana.
+05011	Eso no es un pronóstico.
+05012	Es un pronóstico muy local.
+05013	Es una ventana, David.
+05014	Ava, ¿has ido alguna vez a una escuela de rallies?
+05015	Una vez. Hice un trompo en la primera curva.
+05016	¿Y luego?
+05017	Y luego hice otro en la segunda curva.
+05018	¡Constante, al menos!
+05019	Eso dijo el instructor.
+05020	Nos ha llegado un mensaje de un espectador, Ava.
+05021	Ay, qué bonito. ¿Qué decía?
+05022	Más Ava, menos David.
+05023	Me cae bien este espectador.
+05024	Creo que era mi madre.
+05025	David, ¿tienes casco?
+05026	Tengo un casco de bici.
+05027	No es exactamente lo mismo.
+05028	Tiene una pegatina. Una pegatina de rally.
+05029	Entonces es prácticamente un casco de rally.
+05030	¿Cuál es tu rutina matutina antes de un programa, Ava?
+05031	Té, notas, más té.
+05032	La mía es café, café y café.
+05033	Eso explica tantas cosas.
+05034	¡Soy una máquina bien engrasada!
+05035	Si pudieras volver a cualquier época del rally, David, ¿cuál?
+05036	El Group B. Sin duda.
+05037	Los monstruos.
+05038	¡El ruido! ¡Las llamas! ¡La locura!
+05039	Habrías estado aterrorizado.
+05040	Aterrorizado y encantado.
+05041	Ava, ¿curvas a izquierdas o a derechas?
+05042	A derechas. No sé por qué.
+05043	Yo prefiero las que no acaban en un árbol.
