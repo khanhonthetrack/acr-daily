@@ -2901,5 +2901,20 @@ export default {
  "That was {0} on Twitch: sign in as {1}.": "Das war {0} auf Twitch: Melde dich als {1} an.",
  "Twitch sent no refresh token. Try again.": "Twitch hat kein Refresh-Token geschickt. Versuch es noch einmal.",
  "Twitch answered {0}.": "Twitch antwortete {0}.",
- "A daily you have already driven today says DRIVEN on its card in the game: one go a day.": "Eine Tagesprüfung, die du heute schon gefahren bist, zeigt im Spiel auf ihrer Karte GEFAHREN: ein Versuch pro Tag."
+ "A daily you have already driven today says DRIVEN on its card in the game: one go a day.": "Eine Tagesprüfung, die du heute schon gefahren bist, zeigt im Spiel auf ihrer Karte GEFAHREN: ein Versuch pro Tag.",
+ "A steadier WATCH TV": "Ein stabileres WATCH TV",
+ "WATCH TV no longer crashes the game when it follows a driver in another car than the daily's.": "WATCH TV lässt das Spiel nicht mehr abstürzen, wenn es einem Fahrer in einem anderen Auto als dem des Dailys folgt.",
+ "A driver's livery is only shown on the car followed when it was made for that car.": "Die Lackierung eines Fahrers erscheint nur noch auf dem verfolgten Auto, wenn sie für dieses Auto gemacht ist.",
+ "REMIX and remixed stages count with the game in any language: a game not in English left the run as practice, never sent.": "REMIX und geremixte Prüfungen zählen jetzt mit dem Spiel in jeder Sprache: Ein Spiel nicht auf Englisch ließ den Lauf als Training stehen, nie gesendet.",
+ "A rally can take the real weather of any place in the world: each stage gets that place's weather on its day, at its start time.": "Eine Rallye kann das echte Wetter eines beliebigen Orts der Welt nehmen: Jede Prüfung bekommt das Wetter dieses Orts an ihrem Tag, zu ihrer Startzeit.",
+ "The weather: the real weather of {0} on the day, at each stage's start time.": "Das Wetter: das echte Wetter von {0} am Tag, zur Startzeit jeder Prüfung.",
+ "Set by hand for each stage": "Für jede Prüfung von Hand",
+ "The real weather of a place": "Das echte Wetter eines Orts",
+ "A town or city, anywhere: Rome": "Eine Stadt, egal wo: Rom",
+ "Find": "Suchen",
+ "Each stage gets the real weather of {0} on its day (day 1 is the day the event opens), at its start time. It is looked up 3 hours before the event opens. Until then, and if nothing is found, each stage keeps the weather set below.": "Jede Prüfung bekommt das echte Wetter von {0} an ihrem Tag (Tag 1 ist der Tag, an dem das Event öffnet), zu ihrer Startzeit. Es wird 3 Stunden vor der Öffnung abgefragt. Bis dahin, und wenn nichts gefunden wird, behält jede Prüfung das unten eingestellte Wetter.",
+ "Find the place, then pick it.": "Ort suchen, dann auswählen.",
+ "No place found by that name.": "Kein Ort mit diesem Namen gefunden.",
+ "pick the place for the real weather": "wähle den Ort für das echte Wetter",
+ "the place search is not answering: try again": "die Ortssuche antwortet nicht: versuch es noch einmal"
 };

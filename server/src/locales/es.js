@@ -2901,5 +2901,20 @@ export default {
  "Twitch answered {0}.": "Twitch respondió {0}.",
  "{0} score": "{0} nota",
  "{0} driver · not scored yet": "{0} piloto · sin puntuar aún",
- "A daily you have already driven today says DRIVEN on its card in the game: one go a day.": "Un tramo del día que ya has corrido hoy muestra CORRIDO en su tarjeta dentro del juego: un intento al día."
+ "A daily you have already driven today says DRIVEN on its card in the game: one go a day.": "Un tramo del día que ya has corrido hoy muestra CORRIDO en su tarjeta dentro del juego: un intento al día.",
+ "A steadier WATCH TV": "Un WATCH TV más estable",
+ "WATCH TV no longer crashes the game when it follows a driver in another car than the daily's.": "WATCH TV ya no cuelga el juego cuando sigue a un piloto en otro coche que el del daily.",
+ "A driver's livery is only shown on the car followed when it was made for that car.": "La decoración de un piloto solo se muestra en el coche seguido si se hizo para ese coche.",
+ "REMIX and remixed stages count with the game in any language: a game not in English left the run as practice, never sent.": "REMIX y los tramos remezclados cuentan con el juego en cualquier idioma: un juego que no estaba en inglés dejaba la pasada como práctica, sin enviarla.",
+ "A rally can take the real weather of any place in the world: each stage gets that place's weather on its day, at its start time.": "Un rally puede usar el tiempo real de cualquier lugar del mundo: cada tramo tiene el tiempo de ese lugar en su día, a su hora de salida.",
+ "The weather: the real weather of {0} on the day, at each stage's start time.": "El tiempo: el tiempo real de {0} ese día, a la hora de salida de cada tramo.",
+ "Set by hand for each stage": "A mano para cada tramo",
+ "The real weather of a place": "El tiempo real de un lugar",
+ "A town or city, anywhere: Rome": "Una ciudad, en cualquier parte: Roma",
+ "Find": "Buscar",
+ "Each stage gets the real weather of {0} on its day (day 1 is the day the event opens), at its start time. It is looked up 3 hours before the event opens. Until then, and if nothing is found, each stage keeps the weather set below.": "Cada tramo tiene el tiempo real de {0} en su día (el día 1 es el día en que abre el evento), a su hora de salida. Se consulta 3 horas antes de que abra el evento. Hasta entonces, y si no se encuentra nada, cada tramo mantiene el tiempo puesto abajo.",
+ "Find the place, then pick it.": "Busca el lugar y luego elígelo.",
+ "No place found by that name.": "No se encontró ningún lugar con ese nombre.",
+ "pick the place for the real weather": "elige el lugar para el tiempo real",
+ "the place search is not answering: try again": "la búsqueda de lugares no responde: inténtalo de nuevo"
 };

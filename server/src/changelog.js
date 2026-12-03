@@ -79,6 +79,7 @@ export const CHANGELOG = [
     // builds (0.2.6.X): translated at the release.
     version: '0.2.7', date: '2026-12-03', title: N_("A steadier WATCH TV"), photo: 'replay',
     changes: [
+      NEW(N_("A rally can take the real weather of any place in the world: each stage gets that place's weather on its day, at its start time.")),
       FIX(N_("WATCH TV no longer crashes the game when it follows a driver in another car than the daily's.")),
       FIX(N_("A driver's livery is only shown on the car followed when it was made for that car.")),
       FIX(N_("REMIX and remixed stages count with the game in any language: a game not in English left the run as practice, never sent.")),

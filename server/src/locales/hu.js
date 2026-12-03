@@ -2865,5 +2865,20 @@ export default {
  "That was {0} on Twitch: sign in as {1}.": "Ez {0} volt a Twitchen: jelentkezz be mint {1}.",
  "Twitch sent no refresh token. Try again.": "A Twitch nem küldött frissítő tokent. Próbáld újra.",
  "Twitch answered {0}.": "A Twitch válasza: {0}.",
- "A daily you have already driven today says DRIVEN on its card in the game: one go a day.": "A ma már levezetett napi szakasz kártyáján a játékban LEVEZETVE áll: naponta egy próba."
+ "A daily you have already driven today says DRIVEN on its card in the game: one go a day.": "A ma már levezetett napi szakasz kártyáján a játékban LEVEZETVE áll: naponta egy próba.",
+ "A steadier WATCH TV": "Stabilabb WATCH TV",
+ "WATCH TV no longer crashes the game when it follows a driver in another car than the daily's.": "A WATCH TV már nem fagyasztja le a játékot, ha a daily autójától eltérő autóban ülő versenyzőt követ.",
+ "A driver's livery is only shown on the car followed when it was made for that car.": "Egy versenyző fényezése csak akkor jelenik meg a követett autón, ha arra az autóra készült.",
+ "REMIX and remixed stages count with the game in any language: a game not in English left the run as practice, never sent.": "A REMIX és a remixelt szakaszok bármilyen nyelvű játékkal számítanak: a nem angol nyelvű játéknál a futam edzés maradt, és sosem lett elküldve.",
+ "A rally can take the real weather of any place in the world: each stage gets that place's weather on its day, at its start time.": "Egy rali a világ bármely helyének valódi időjárását használhatja: minden szakasz azt az időjárást kapja, ami azon a helyen van a napján, a rajtidejében.",
+ "The weather: the real weather of {0} on the day, at each stage's start time.": "Az időjárás: {0} valódi időjárása aznap, minden szakasz rajtidejében.",
+ "Set by hand for each stage": "Kézzel, szakaszonként",
+ "The real weather of a place": "Egy hely valódi időjárása",
+ "A town or city, anywhere: Rome": "Egy város, bárhol: Róma",
+ "Find": "Keresés",
+ "Each stage gets the real weather of {0} on its day (day 1 is the day the event opens), at its start time. It is looked up 3 hours before the event opens. Until then, and if nothing is found, each stage keeps the weather set below.": "Minden szakasz {0} valódi időjárását kapja a napján (az 1. nap az esemény nyitásának napja), a rajtidejében. 3 órával a nyitás előtt kérdezzük le. Addig, és ha semmit sem talál, minden szakasz a lent beállított időjárást tartja.",
+ "Find the place, then pick it.": "Keresd meg a helyet, majd válaszd ki.",
+ "No place found by that name.": "Nincs ilyen nevű hely.",
+ "pick the place for the real weather": "válaszd ki a helyet a valódi időjáráshoz",
+ "the place search is not answering: try again": "a helykeresés nem válaszol: próbáld újra"
 };

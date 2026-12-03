@@ -2901,5 +2901,20 @@ export default {
  "That was {0} on Twitch: sign in as {1}.": "Essa conta era {0} na Twitch: entre como {1}.",
  "Twitch sent no refresh token. Try again.": "A Twitch não mandou o token de renovação. Tente de novo.",
  "Twitch answered {0}.": "A Twitch respondeu {0}.",
- "A daily you have already driven today says DRIVEN on its card in the game: one go a day.": "Uma especial do dia que você já pilotou hoje mostra PILOTADO no cartão dentro do jogo: uma tentativa por dia."
+ "A daily you have already driven today says DRIVEN on its card in the game: one go a day.": "Uma especial do dia que você já pilotou hoje mostra PILOTADO no cartão dentro do jogo: uma tentativa por dia.",
+ "A steadier WATCH TV": "Um WATCH TV mais estável",
+ "WATCH TV no longer crashes the game when it follows a driver in another car than the daily's.": "O WATCH TV já não faz o jogo falhar quando segue um piloto noutro carro que não o do daily.",
+ "A driver's livery is only shown on the car followed when it was made for that car.": "A pintura de um piloto só aparece no carro seguido se foi feita para esse carro.",
+ "REMIX and remixed stages count with the game in any language: a game not in English left the run as practice, never sent.": "O REMIX e as especiais remisturadas contam com o jogo em qualquer idioma: um jogo que não estava em inglês deixava a passagem como treino, nunca enviada.",
+ "A rally can take the real weather of any place in the world: each stage gets that place's weather on its day, at its start time.": "Um rali pode usar o tempo real de qualquer lugar do mundo: cada especial tem o tempo desse lugar no seu dia, à sua hora de partida.",
+ "The weather: the real weather of {0} on the day, at each stage's start time.": "O tempo: o tempo real de {0} nesse dia, à hora de partida de cada especial.",
+ "Set by hand for each stage": "Definido à mão para cada especial",
+ "The real weather of a place": "O tempo real de um lugar",
+ "A town or city, anywhere: Rome": "Uma cidade, em qualquer lado: Roma",
+ "Find": "Procurar",
+ "Each stage gets the real weather of {0} on its day (day 1 is the day the event opens), at its start time. It is looked up 3 hours before the event opens. Until then, and if nothing is found, each stage keeps the weather set below.": "Cada especial tem o tempo real de {0} no seu dia (o dia 1 é o dia em que o evento abre), à sua hora de partida. É consultado 3 horas antes de o evento abrir. Até lá, e se nada for encontrado, cada especial mantém o tempo definido abaixo.",
+ "Find the place, then pick it.": "Procure o lugar e depois escolha-o.",
+ "No place found by that name.": "Nenhum lugar encontrado com esse nome.",
+ "pick the place for the real weather": "escolha o lugar para o tempo real",
+ "the place search is not answering: try again": "a procura de lugares não responde: tente de novo"
 };

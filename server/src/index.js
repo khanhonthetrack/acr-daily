@@ -113,6 +113,7 @@ import { adminCup, cupsApi, cupsTick } from './cups.js';
 import { adminLeague } from './officialleagues.js';
 import { cupDiscordTick, teamCupDiscordTick } from './cupdiscord.js';
 import { achievementsTick, checkAchievements } from './achievements.js';
+import { realWeatherTick } from './realweather.js';
 import { cupPage, cupsPage, h2hPage, inboxPage } from './socialpages.js';
 import { teamCupPage, teamCupsPage, teamH2hPage } from './teampages.js';
 import { adminDeleteTeam, adminResetDriver, avatarResponse, driversApi, withTeams } from './drivers.js';
@@ -2089,7 +2090,7 @@ async function route(req, env, ctx, L) {
       if (res) return res;
     }
     if (path.startsWith('/api/leagues') || path.startsWith('/api/events') || path.startsWith('/api/seasons') || path === '/api/rallies' ||
-        path === '/api/catalog' || path === '/api/me' || path === '/api/me/events') {
+        path === '/api/catalog' || path === '/api/me' || path === '/api/me/events' || path === '/api/places') {
       const res = await leaguesApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url));
       if (res) return res;
     }
@@ -2271,6 +2272,8 @@ export default {
       ctx.waitUntil(casualTick(env, t).catch((e) => console.error('casual', e)));
       // achievements: the drivers who did something since their last check (src/achievements.js)
       ctx.waitUntil(achievementsTick(env, t).catch((e) => console.error('achievements', e)));
+      // events with real-world weather: looked up a few hours before they open (src/realweather.js)
+      ctx.waitUntil(realWeatherTick(env, t).catch((e) => console.error('real weather', e)));
     }
     // the leagues' own Discord channels: an event opened, 24 hours left, its results (src/leaguesapi.js)
     ctx.waitUntil(leagueDiscordTick(env, t).catch((e) => console.error('league discord', e)));

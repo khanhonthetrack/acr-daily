@@ -2865,5 +2865,20 @@ export default {
  "That was {0} on Twitch: sign in as {1}.": "这是 Twitch 上的 {0}：请以 {1} 登录。",
  "Twitch sent no refresh token. Try again.": "Twitch 没有发送刷新令牌。请重试。",
  "Twitch answered {0}.": "Twitch 回应：{0}。",
- "A daily you have already driven today says DRIVEN on its card in the game: one go a day.": "今天已跑过的每日赛段，在游戏内卡片上显示「已驾驶」：每天一次机会。"
+ "A daily you have already driven today says DRIVEN on its card in the game: one go a day.": "今天已跑过的每日赛段，在游戏内卡片上显示「已驾驶」：每天一次机会。",
+ "A steadier WATCH TV": "更稳定的 WATCH TV",
+ "WATCH TV no longer crashes the game when it follows a driver in another car than the daily's.": "WATCH TV 跟随驾驶与每日挑战不同车辆的车手时，不再导致游戏崩溃。",
+ "A driver's livery is only shown on the car followed when it was made for that car.": "车手的涂装只有在为该车制作时，才会显示在被跟随的车上。",
+ "REMIX and remixed stages count with the game in any language: a game not in English left the run as practice, never sent.": "REMIX 和重混赛段现在在任何语言的游戏中都会计入：非英语游戏之前会把这次驾驶留作练习，从未提交。",
+ "A rally can take the real weather of any place in the world: each stage gets that place's weather on its day, at its start time.": "拉力赛可以使用世界上任何地点的真实天气：每个赛段使用该地点在其当天、其出发时间的天气。",
+ "The weather: the real weather of {0} on the day, at each stage's start time.": "天气：{0} 当天的真实天气，按每个赛段的出发时间。",
+ "Set by hand for each stage": "每个赛段手动设置",
+ "The real weather of a place": "某个地点的真实天气",
+ "A town or city, anywhere: Rome": "任何地方的城镇或城市：Rome",
+ "Find": "查找",
+ "Each stage gets the real weather of {0} on its day (day 1 is the day the event opens), at its start time. It is looked up 3 hours before the event opens. Until then, and if nothing is found, each stage keeps the weather set below.": "每个赛段使用 {0} 在其当天（第 1 天为活动开放当天）、其出发时间的真实天气。在活动开放前 3 小时查询。在此之前，或查不到时，每个赛段保留下面设置的天气。",
+ "Find the place, then pick it.": "先查找地点，再选择它。",
+ "No place found by that name.": "没有找到这个名字的地点。",
+ "pick the place for the real weather": "请选择真实天气所用的地点",
+ "the place search is not answering: try again": "地点搜索没有响应：请重试"
 };

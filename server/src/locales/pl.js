@@ -2937,5 +2937,20 @@ export default {
  "That was {0} on Twitch: sign in as {1}.": "To był {0} na Twitchu: zaloguj się jako {1}.",
  "Twitch sent no refresh token. Try again.": "Twitch nie przysłał tokenu odświeżania. Spróbuj ponownie.",
  "Twitch answered {0}.": "Twitch odpowiedział: {0}.",
- "A daily you have already driven today says DRIVEN on its card in the game: one go a day.": "Odcinek dnia już dziś przejechany ma w grze na karcie PRZEJECHANY: jedno podejście dziennie."
+ "A daily you have already driven today says DRIVEN on its card in the game: one go a day.": "Odcinek dnia już dziś przejechany ma w grze na karcie PRZEJECHANY: jedno podejście dziennie.",
+ "A steadier WATCH TV": "Stabilniejszy WATCH TV",
+ "WATCH TV no longer crashes the game when it follows a driver in another car than the daily's.": "WATCH TV nie wywala już gry, gdy śledzi kierowcę w innym aucie niż auto daily.",
+ "A driver's livery is only shown on the car followed when it was made for that car.": "Malowanie kierowcy pojawia się na śledzonym aucie tylko wtedy, gdy zrobiono je dla tego auta.",
+ "REMIX and remixed stages count with the game in any language: a game not in English left the run as practice, never sent.": "REMIX i zremiksowane odcinki liczą się przy grze w każdym języku: gra nie po angielsku zostawiała przejazd jako trening, nigdy niewysłany.",
+ "A rally can take the real weather of any place in the world: each stage gets that place's weather on its day, at its start time.": "Rajd może mieć prawdziwą pogodę dowolnego miejsca na świecie: każdy odcinek dostaje pogodę tego miejsca w swoim dniu, o swojej godzinie startu.",
+ "The weather: the real weather of {0} on the day, at each stage's start time.": "Pogoda: prawdziwa pogoda w {0} tego dnia, o godzinie startu każdego odcinka.",
+ "Set by hand for each stage": "Ustawiana ręcznie dla każdego odcinka",
+ "The real weather of a place": "Prawdziwa pogoda wybranego miejsca",
+ "A town or city, anywhere: Rome": "Miasto, gdziekolwiek: Rzym",
+ "Find": "Szukaj",
+ "Each stage gets the real weather of {0} on its day (day 1 is the day the event opens), at its start time. It is looked up 3 hours before the event opens. Until then, and if nothing is found, each stage keeps the weather set below.": "Każdy odcinek dostaje prawdziwą pogodę w {0} w swoim dniu (dzień 1 to dzień otwarcia wydarzenia), o swojej godzinie startu. Jest sprawdzana 3 godziny przed otwarciem. Do tego czasu, i gdy nic nie znajdzie, każdy odcinek ma pogodę ustawioną poniżej.",
+ "Find the place, then pick it.": "Znajdź miejsce, potem je wybierz.",
+ "No place found by that name.": "Nie znaleziono miejsca o tej nazwie.",
+ "pick the place for the real weather": "wybierz miejsce dla prawdziwej pogody",
+ "the place search is not answering: try again": "wyszukiwarka miejsc nie odpowiada: spróbuj ponownie"
 };

@@ -2901,5 +2901,20 @@ export default {
  "Scores": "Voti",
  "A remixed stage is listed here once 3 drivers have scored it. Drive REMIX and score it in the post-race interview.": "Una prova remixata compare qui quando 3 piloti l'hanno votata. Guida REMIX e votala nell'intervista post-gara.",
  "Nothing new: every REMIX stage driven so far is in TOP REMIXES.": "Niente di nuovo: ogni prova REMIX guidata finora è in REMIX MIGLIORI.",
- "A daily you have already driven today says DRIVEN on its card in the game: one go a day.": "Una prova del giorno già guidata oggi mostra GUIDATA sulla sua scheda nel gioco: un tentativo al giorno."
+ "A daily you have already driven today says DRIVEN on its card in the game: one go a day.": "Una prova del giorno già guidata oggi mostra GUIDATA sulla sua scheda nel gioco: un tentativo al giorno.",
+ "A steadier WATCH TV": "Un WATCH TV più stabile",
+ "WATCH TV no longer crashes the game when it follows a driver in another car than the daily's.": "WATCH TV non fa più crashare il gioco quando segue un pilota con un'auto diversa da quella del daily.",
+ "A driver's livery is only shown on the car followed when it was made for that car.": "La livrea di un pilota appare sull'auto seguita solo se è stata fatta per quell'auto.",
+ "REMIX and remixed stages count with the game in any language: a game not in English left the run as practice, never sent.": "REMIX e le prove remixate contano con il gioco in qualsiasi lingua: un gioco non in inglese lasciava la corsa come prova libera, mai inviata.",
+ "A rally can take the real weather of any place in the world: each stage gets that place's weather on its day, at its start time.": "Un rally può usare il meteo reale di qualsiasi luogo del mondo: ogni prova ha il meteo di quel luogo nel suo giorno, al suo orario di partenza.",
+ "The weather: the real weather of {0} on the day, at each stage's start time.": "Il meteo: il meteo reale di {0} quel giorno, all'orario di partenza di ogni prova.",
+ "Set by hand for each stage": "Impostato a mano per ogni prova",
+ "The real weather of a place": "Il meteo reale di un luogo",
+ "A town or city, anywhere: Rome": "Una città, ovunque: Roma",
+ "Find": "Cerca",
+ "Each stage gets the real weather of {0} on its day (day 1 is the day the event opens), at its start time. It is looked up 3 hours before the event opens. Until then, and if nothing is found, each stage keeps the weather set below.": "Ogni prova ha il meteo reale di {0} nel suo giorno (il giorno 1 è quello in cui l'evento apre), al suo orario di partenza. Viene rilevato 3 ore prima dell'apertura. Fino ad allora, e se non si trova nulla, ogni prova tiene il meteo impostato qui sotto.",
+ "Find the place, then pick it.": "Cerca il luogo, poi sceglilo.",
+ "No place found by that name.": "Nessun luogo trovato con quel nome.",
+ "pick the place for the real weather": "scegli il luogo per il meteo reale",
+ "the place search is not answering: try again": "la ricerca dei luoghi non risponde: riprova"
 };

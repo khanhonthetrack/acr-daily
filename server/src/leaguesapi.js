@@ -73,6 +73,7 @@ import { champOf, entryTeamStmts, eventTeamAction, eventTeams, leagueTeamAction,
   seasonTeams, tagRows, teamOfEntries } from './leagueteams.js';
 import { noticesStmt, noticeStmt } from './social.js';
 import { resolveBody } from './remixstages.js';
+import { applyRealWeather, findPlaces } from './realweather.js';
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status, headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' } });
@@ -598,6 +599,10 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
       }
     }
     return err('try again', 503);
+  }
+  if (path === '/api/places' && !post) {                 // the event form's real-weather place search (src/realweather.js)
+    const no = need(); if (no) return no;
+    try { return json({ places: await findPlaces(url.searchParams.get('q')) }); } catch { return err('the place search is not answering: try again', 503); }
   }
   if (path === '/api/rallies' && post) {                 // a new rally: anyone signed in (ralliesPerOwner open or coming at once)
     const no = need(); if (no) return no;
@@ -1727,7 +1732,10 @@ export async function rallyPool(env, rally) {
 export async function checkWithRemix(env, b, now) {
   const r = await resolveBody(env, b, now);
   if (r.error) return r;
-  return checkEvent(r.value, catalog(await routesRows(env)), now);
+  const c = checkEvent(r.value, catalog(await routesRows(env)), now);
+  // (a real-weather event opening within a few hours: its weather looked up now; later ones by the cron, realweather.js)
+  if (c.value && c.value.rules.realWeather) await applyRealWeather(c.value, now);
+  return c;
 }
 
 /** An event as checkEvent makes it from a form, for a head-to-head or a cup (its window set later for a cup). */

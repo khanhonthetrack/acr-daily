@@ -1043,12 +1043,13 @@ export function eventPage(id, env, meta = {}) {
     var rt=$('rulestext');rt.innerHTML='';
     [${tq('One go: your first start counts.')},${tq("The game's stage times plus penalties.")},
      ${tq('Retire, restart or drive without the app: DNF.')}+(R.retire?' '+F(${tq('A DNF stays in the results: each stage not driven counts as its slowest time + {0} min.')},R.retire):''),${tq('Damage carries over between service parks.')},
+     R.realWeather&&R.realWeather.name?F(${tq("The weather: the real weather of {0} on the day, at each stage's start time.")},R.realWeather.name):null,
      ${tq('Finish before the event closes.')},
      hk==='h2h'?${tq('Lower total wins the stakes. No finisher or a tie: stakes back.')}:
      hk==='cup'?${tq('Lower total goes through. No finisher or a tie: the higher seed does.')}:
      hk==='th2h'||hk==='tcup'?${tq('The teams are scored as below: the drivers in their lineups only.')}+(hk==='tcup'?' '+${tq('No team with a finisher or a tie: the higher seed goes through.')}:''):
      ${tq('Stewards can add time penalties or disqualify, with a reason shown below.')}
-    ].concat(e.season?[F(${tq('Season: {0}.')},e.season.name)+' '+seasonAbout(e.season)]:[]).forEach(function(x){rt.appendChild(el('li',null,x))});
+    ].concat(e.season?[F(${tq('Season: {0}.')},e.season.name)+' '+seasonAbout(e.season)]:[]).filter(Boolean).forEach(function(x){rt.appendChild(el('li',null,x))});
     standings(e);teamsEv(e);matchSec(e);stewards(e);comments(e);itin(e);
     // open: the drivers on its stages live, as on the dailies; its stages hidden, on a map only for who sees them, else
     // who is on which stage (src/eventlive.js)
@@ -1292,7 +1293,25 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
     if(S.rules.splits&&S.hide)S.hide.times=false;
     var rl=el('label');add(rl,el('span',null,${tq('A retirement (DNF)')}));var rs=el('select');
     [0,1,2,5,10,15,30].forEach(function(m){opt(rs,String(m),m?F(${tq('Stays in: slowest time + {0} min per stage missed')},m):${tq('Out of the event')},String(S.rules.retire||0))});
-    rs.onchange=function(){var m=+this.value;if(m)S.rules.retire=m;else delete S.rules.retire};rl.appendChild(rs);g.appendChild(rl);b.appendChild(g)}
+    rs.onchange=function(){var m=+this.value;if(m)S.rules.retire=m;else delete S.rules.retire};rl.appendChild(rs);g.appendChild(rl);b.appendChild(g);realWx(b)}
+  // real-world weather (Ballaround, 3 Dec 2026; src/realweather.js): a place anywhere, its weather on each stage's day at
+  // its start time, looked up before the event opens; the weather set by hand on each stage until then, and if none is found
+  function realWx(b){var rw=S.rules.realWeather,l=el('label');add(l,el('span',null,${tq('Weather')}));var s=el('select');
+    opt(s,'hand',${tq('Set by hand for each stage')},rw?'real':'hand');opt(s,'real',${tq('The real weather of a place')},rw?'real':'hand');
+    s.onchange=function(){if(this.value==='real')S.rules.realWeather=S.rules.realWeather||{};else delete S.rules.realWeather;draw()};
+    l.appendChild(s);b.appendChild(l);if(!rw)return;
+    var box=el('div');box.style.cssText='display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px';
+    var q=el('input');q.type='text';q.maxLength=60;q.placeholder=${tq('A town or city, anywhere: Rome')};q.value=rw.name||'';
+    var go=el('button','btn ghost small',${tq('Find')});go.type='button';var pick=el('select');pick.style.display='none';
+    var note=el('p','note');
+    function says(){note.textContent=rw.name?F(${tq('Each stage gets the real weather of {0} on its day (day 1 is the day the event opens), at its start time. It is looked up 3 hours before the event opens. Until then, and if nothing is found, each stage keeps the weather set below.')},rw.name):${tq('Find the place, then pick it.')}}
+    go.onclick=function(){go.disabled=true;api('/api/places?q='+encodeURIComponent(q.value)).then(function(j){go.disabled=false;pick.innerHTML='';
+      if(!j.places||!j.places.length){pick.style.display='none';note.textContent=${tq('No place found by that name.')};return}
+      j.places.forEach(function(p,i){opt(pick,String(i),p.label,'0')});pick.style.display='';
+      var use=function(){var p=j.places[+pick.value];rw=S.rules.realWeather={name:p.label,lat:p.lat,lon:p.lon};q.value=p.label;says()};
+      pick.onchange=use;use()},function(e){go.disabled=false;note.textContent=e.message})};
+    q.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();go.onclick()}};
+    add(box,q,go,pick);b.appendChild(box);b.appendChild(note);says()}
   function days(b){add(b,el('h3',null,${tq('Itinerary')}));var no=0;
     S.days.forEach(function(d,di){var box=el('div','day');var hd=el('div','dayhead');add(hd,el('b',null,F(${tq('Day {0}')},di+1)));
       if(S.days.length>1){var x=el('button','btn ghost small',${tq('Remove day')});x.onclick=function(){S.days.splice(di,1);draw()};hd.appendChild(x)}

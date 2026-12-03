@@ -2901,5 +2901,20 @@ export default {
  "That was {0} on Twitch: sign in as {1}.": "C'était {0} sur Twitch : connecte-toi en tant que {1}.",
  "Twitch sent no refresh token. Try again.": "Twitch n'a envoyé aucun jeton de rafraîchissement. Réessaie.",
  "Twitch answered {0}.": "Twitch a répondu {0}.",
- "A daily you have already driven today says DRIVEN on its card in the game: one go a day.": "Une spéciale du jour que tu as déjà courue aujourd’hui affiche ROULÉ sur sa carte dans le jeu : un seul essai par jour."
+ "A daily you have already driven today says DRIVEN on its card in the game: one go a day.": "Une spéciale du jour que tu as déjà courue aujourd’hui affiche ROULÉ sur sa carte dans le jeu : un seul essai par jour.",
+ "A steadier WATCH TV": "Un WATCH TV plus stable",
+ "WATCH TV no longer crashes the game when it follows a driver in another car than the daily's.": "WATCH TV ne fait plus planter le jeu quand il suit un pilote dans une autre voiture que celle du daily.",
+ "A driver's livery is only shown on the car followed when it was made for that car.": "La livrée d'un pilote ne s'affiche sur la voiture suivie que si elle a été faite pour cette voiture.",
+ "REMIX and remixed stages count with the game in any language: a game not in English left the run as practice, never sent.": "REMIX et les spéciales remixées comptent avec le jeu dans n'importe quelle langue : un jeu pas en anglais laissait le run en essai, jamais envoyé.",
+ "A rally can take the real weather of any place in the world: each stage gets that place's weather on its day, at its start time.": "Un rallye peut prendre la vraie météo de n'importe quel endroit du monde : chaque spéciale a la météo de cet endroit le jour où elle se court, à son heure de départ.",
+ "The weather: the real weather of {0} on the day, at each stage's start time.": "La météo : la vraie météo de {0} le jour même, à l'heure de départ de chaque spéciale.",
+ "Set by hand for each stage": "Réglée à la main pour chaque spéciale",
+ "The real weather of a place": "La vraie météo d'un endroit",
+ "A town or city, anywhere: Rome": "Une ville, n'importe où : Rome",
+ "Find": "Chercher",
+ "Each stage gets the real weather of {0} on its day (day 1 is the day the event opens), at its start time. It is looked up 3 hours before the event opens. Until then, and if nothing is found, each stage keeps the weather set below.": "Chaque spéciale a la vraie météo de {0} le jour où elle se court (le jour 1 est celui où l'événement ouvre), à son heure de départ. Elle est relevée 3 heures avant l'ouverture. D'ici là, et si rien n'est trouvé, chaque spéciale garde la météo réglée ci-dessous.",
+ "Find the place, then pick it.": "Cherchez l'endroit, puis choisissez-le.",
+ "No place found by that name.": "Aucun endroit trouvé sous ce nom.",
+ "pick the place for the real weather": "choisissez l'endroit pour la vraie météo",
+ "the place search is not answering: try again": "la recherche d'endroits ne répond pas : réessayez"
 };

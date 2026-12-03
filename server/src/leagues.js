@@ -30,6 +30,7 @@ import { CARS, carByName } from './cars.js';
 import { stageParts, SURFACE, WEATHER } from './conditions.js';
 import { menuName } from './stages.js';
 import { HC_LEVELS } from './hardcore.js';
+import { checkPlace } from './realweather.js';
 
 export const RALLIES = ['Alsace', 'Greece', 'Monte Carlo', 'Wales'];
 /** The locations a rally or championship event can be made in: the four above (the ranked series' weekly rotation and the
@@ -198,6 +199,13 @@ export function checkEvent(b, cat, now = Date.now()) {
   // live splits on its stages (the app's, as the dailies'): off unless the admins turn them on (the user, 28 Nov 2026).
   // They show the others' times, so the stage times are not hidden then (the hide below)
   if (r.splits === true || r.splits === 1 || r.splits === 'true') rules.splits = true;
+  // real-world weather (Ballaround, 3 Dec 2026): a place anywhere, its real weather on each stage's day and start time
+  // (src/realweather.js, looked up before it opens; the stages' own weather until then). Edited: looked up again
+  if (r.realWeather) {
+    const place = checkPlace(r.realWeather);
+    if (!place) return { error: 'pick the place for the real weather' };
+    rules.realWeather = place;
+  }
   if (rules.damage && rules.damageIntensity === 'off') rules.damageIntensity = 'light';
   if (rules.hardcore) {          // what the game itself locks them at (and writes into its save) in Hardcore Mode
     Object.assign(rules, { damage: true, damageIntensity: 'realistic', wear: 'realistic', failures: 'realistic',

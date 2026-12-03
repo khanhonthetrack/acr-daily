@@ -2865,5 +2865,20 @@ export default {
  "That was {0} on Twitch: sign in as {1}.": "Twitch では {0} でした: {1} としてサインインしてください。",
  "Twitch sent no refresh token. Try again.": "Twitch からリフレッシュトークンが届きませんでした。もう一度お試しください。",
  "Twitch answered {0}.": "Twitch の応答: {0}。",
- "A daily you have already driven today says DRIVEN on its card in the game: one go a day.": "今日すでに走ったデイリーは、ゲーム内のカードに「走行済み」と表示されます。挑戦は1日1回です。"
+ "A daily you have already driven today says DRIVEN on its card in the game: one go a day.": "今日すでに走ったデイリーは、ゲーム内のカードに「走行済み」と表示されます。挑戦は1日1回です。",
+ "A steadier WATCH TV": "より安定した WATCH TV",
+ "WATCH TV no longer crashes the game when it follows a driver in another car than the daily's.": "WATCH TV が、デイリーとは別の車のドライバーを追うときにゲームをクラッシュさせなくなりました。",
+ "A driver's livery is only shown on the car followed when it was made for that car.": "ドライバーのカラーリングは、その車用に作られたものだけが追従中の車に表示されます。",
+ "REMIX and remixed stages count with the game in any language: a game not in English left the run as practice, never sent.": "REMIX とリミックスされたステージが、どの言語のゲームでもカウントされるようになりました。英語以外のゲームでは走行が練習扱いのまま送信されていませんでした。",
+ "A rally can take the real weather of any place in the world: each stage gets that place's weather on its day, at its start time.": "ラリーで世界中のどこかの実際の天気を使えます。各ステージは、その日・スタート時刻のその場所の天気になります。",
+ "The weather: the real weather of {0} on the day, at each stage's start time.": "天気：その日の {0} の実際の天気（各ステージのスタート時刻）。",
+ "Set by hand for each stage": "ステージごとに手動で設定",
+ "The real weather of a place": "ある場所の実際の天気",
+ "A town or city, anywhere: Rome": "世界中のどの町や都市でも：Rome",
+ "Find": "検索",
+ "Each stage gets the real weather of {0} on its day (day 1 is the day the event opens), at its start time. It is looked up 3 hours before the event opens. Until then, and if nothing is found, each stage keeps the weather set below.": "各ステージは、その日（1日目はイベントが開く日）のスタート時刻における {0} の実際の天気になります。イベントが開く 3 時間前に取得します。それまで、また見つからない場合は、各ステージは下で設定した天気のままです。",
+ "Find the place, then pick it.": "場所を検索して、選んでください。",
+ "No place found by that name.": "その名前の場所は見つかりませんでした。",
+ "pick the place for the real weather": "実際の天気に使う場所を選んでください",
+ "the place search is not answering: try again": "場所の検索が応答しません。もう一度お試しください"
 };

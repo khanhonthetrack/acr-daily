@@ -40,7 +40,8 @@ API_SKIP = re.compile(r'^(bad |need |missing |not found$|server error$|no peekin
                       r'only today|invalid run: the server did not see|no such file \(files|the weekly results|nothing sent$|'
                       r"paste the webhook|the first round opens|action: hide or show|no such comment$|week: a Monday|that week has started|the link: the page it came from$|"
                       r"connect Twitch first$|Twitch is not set up$|set TWITCH_|set the TWITCH_|kind: one of |"
-                      r"Channel Points reward|Twitch refused the app's credentials|\{0\}$)", re.I)
+                      r"Channel Points reward|Twitch refused the app's credentials|\{0\}$|"
+                      r'geocoding |no place$|too far ahead for the forecast|forecast |no forecast)', re.I)
 
 
 # ---------------------------------------------------------------------- the app (Python)
