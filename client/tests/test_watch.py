@@ -165,6 +165,18 @@ class Livery(unittest.TestCase):
         self.assertEqual(self.w(None).livery_for(fol, 'x', cls), 'x')                # (own car not told: as before)
         self.assertIsNone(self.w('Fiat 131 Abarth').livery_for(fol, 'x', cls))       # (only theirs unknown: not painted)
 
+    def test_a_livery_of_another_model_never(self):
+        """The game crashed painting a Rally2's livery on the 306 Maxi TV sat in: the driver's car, taken from the daily,
+        said 306 too (3 Dec 2026). The livery's own row names its model."""
+        from acr_daily.ghostcars import car_class
+        fol = Driver(1, 100, 9000)
+        fol.car = 'Peugeot 306 Maxi'
+        self.assertIsNone(self.w('Peugeot 306 Maxi').livery_for(fol, 'Hyundaii20NRally2', car_class))
+        self.assertEqual(self.w('Hyundai i20 N Rally2').livery_for(fol, 'Hyundaii20NRally2', car_class), None)
+        fol.car = 'Hyundai i20 N Rally2'
+        self.assertEqual(self.w('Hyundai i20 N Rally2').livery_for(fol, 'Hyundaii20NRally2', car_class), 'Hyundaii20NRally2')
+        self.assertEqual(self.w('Hyundai i20 N Rally2').livery_for(fol, 'usergen_mine', car_class), 'usergen_mine')
+
 
 class Keys(unittest.TestCase):
     def test_the_spectator_menu(self):

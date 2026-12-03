@@ -533,6 +533,12 @@ class Watch:
         if not own:
             return name
         mine, theirs = class_of(own), class_of(getattr(fol, 'car', None))
+        # A game livery's row names its model ("Hyundaii20NRally2"): one for another model than yours is never painted.
+        # The game CRASHED applying a Rally2's livery to the 306 Maxi TV sat in (3 Dec 2026 11:26, and 30 Nov 17:20): the
+        # driver followed was in the daily's room in another car, so their car, taken from the daily, matched yours.
+        lv = class_of(name) if not name.startswith('usergen_') else None
+        if lv is not None and mine is not None and lv != mine:
+            return None
         if mine is None and theirs is None:
             return name
         return name if mine == theirs else None

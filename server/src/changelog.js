@@ -75,6 +75,15 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
+    // since 0.2.6 (1fdb349f..): the TV crash on a livery of another model (watch.livery_for). English only for the test
+    // builds (0.2.6.X): translated at the release.
+    version: '0.2.7', date: '2026-12-03', title: N_("A steadier WATCH TV"), photo: 'replay',
+    changes: [
+      FIX(N_("WATCH TV no longer crashes the game when it follows a driver in another car than the daily's.")),
+      FIX(N_("A driver's livery is only shown on the car followed when it was made for that car.")),
+    ],
+  },
+  {
     // everything since 0.2.5 (9a86d0d1..cc0a7f8d): REMIX (62aa8cd0, d6dc70f3, 4f99b3f1, cc0a7f8d), remixed stages in
     // events (cb7a1ae8), stage scores + ACR REMIXER (306056ee, cc0a7f8d), the commentary x2 (8213419b, ae36beba), TV
     // (2446d5cd, 1e2237e8, 56d9e90d, 81392929, 6947c119, 8bea1baa, 597359a4, 0806f06a), Twitch (2f436d72, c5cd5a69,
