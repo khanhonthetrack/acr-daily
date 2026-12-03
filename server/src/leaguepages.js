@@ -115,6 +115,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--fg2)}
 .btn.ghost{background:none;color:var(--fg);border-color:var(--line2)}
 .btn.ghost:hover{border-color:var(--fg2)}
 .btn.small{padding:6px 10px;font-size:12px}
+.btn.twitch{background:#9146FF;border-color:#9146FF;color:#fff}
 .btn.danger{background:none;color:var(--bad);border-color:#5a1f1c}
 .btn:disabled{opacity:.45;cursor:default;filter:none}
 .cr{white-space:nowrap}

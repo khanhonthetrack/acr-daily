@@ -153,7 +153,7 @@ export function driverPage(sid, env, meta = {}) {
     if(tw&&tw.sub)s.appendChild(el('span','badge tw',${tq('Twitch subscriber')}));
     if(tw){var tc=el('a','btn ghost small',F(${tq('Twitch: {0}')},tw.name));tc.href=tw.url;tc.target='_blank';tc.rel='noopener';a.appendChild(tc)}
     if(!d.me||!d.twitchOn)return;
-    if(!tw){var ln=el('a','btn small',${tq('Link Twitch')});ln.id='twitch';ln.href='/auth/twitch/link';
+    if(!tw){var ln=el('a','btn small twitch',${tq('Link Twitch')});ln.id='twitch';ln.href='/auth/twitch/link';
       ln.title=${tq('Subscribers to ACR Daily on Twitch get a badge by their name, Twitch looks in the shop and an achievement. Your Twitch name shows on this page.')};a.appendChild(ln)}
     else{var ul=el('button','btn ghost small',${tq('Unlink Twitch')});ul.onclick=function(){if(!confirm(${tq('Unlink your Twitch? The badge and the Twitch looks go; the achievement stays.')}))return;
       ul.disabled=true;api('/api/me/twitch/unlink',{}).then(load,function(e){ul.disabled=false;msg('m',e.message)})};a.appendChild(ul)}
