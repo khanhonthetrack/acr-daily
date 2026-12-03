@@ -75,17 +75,23 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
-    // since 0.2.5 (9a86d0d1..2446d5cd): the English commentary twice as long, two voices at once (8213419b, ae36beba),
-    // both dailies' team radio on TV and the card between cars (2446d5cd), a voice message recorded again after DELETE
-    // (3e557ed0), league runs that don't count (4049a495). English only for the test builds (0.2.5.X): translated at
-    // the release.
-    version: '0.2.6', date: '2026-12-03', title: N_("Twice the commentary, team radio from both dailies"), photo: 'monte-carlo',
+    // everything since 0.2.5 (9a86d0d1..cc0a7f8d): REMIX (62aa8cd0, d6dc70f3, 4f99b3f1, cc0a7f8d), remixed stages in
+    // events (cb7a1ae8), stage scores + ACR REMIXER (306056ee, cc0a7f8d), the commentary x2 (8213419b, ae36beba), TV
+    // (2446d5cd, 1e2237e8, 56d9e90d, 81392929, 6947c119, 8bea1baa, 597359a4, 0806f06a), Twitch (2f436d72, c5cd5a69,
+    // 0f95198f), the interview in steps (0aa699a8), the displays in replay / Photo Mode (0806f06a), 3e557ed0, 4049a495.
+    version: '0.2.6', date: '2026-12-03', title: N_("REMIX: a stage nobody has driven, every day"), photo: 'remix',
     changes: [
+      NEW(N_("REMIX, a third daily: ACR Remixer joins pieces of the game's roads into a new stage on your PC. Hardcore, no ABS, TC or start assist, no respawns, one go.")),
+      NEW(N_("Remixed stages in any event: rallies, championships, cups, 1V1s and time trials. The organizer picks a place, a seed and a length.")),
+      NEW(N_("Score each stage from 1 to 10 in the post-race interview. COMMUNITY › ACR REMIXER lists the remixed stages drivers liked best, ready to drive again.")),
       NEW(N_("David, Ava and Jimmie have twice as much to say: hundreds of new chats, stories, jokes and arguments, sometimes both talking at once.")),
-      NEW(N_("WATCH TV plays the drivers' team radio from both dailies, whichever one is on screen, and says when a message is from the other daily.")),
-      FIX(N_("The team radio card now shows between cars too, when a message from earlier is played again.")),
-      FIX(N_("Your post-race voice message is kept when you delete it and record it again.")),
-      BETTER(N_("A league run that doesn't count now tells you why.")),
+      NEW(N_("WATCH TV compares two close runs on the same road: one car named in red, the other in blue. Replays show the driver's name and team.")),
+      BETTER(N_("WATCH TV plays team radio from both dailies, shows the studio while every car waits at its start, and goes quiet while it moves to the other daily.")),
+      NEW(N_("Twitch subscribers of ACR Daily get a purple name on TV and on their driver page. Link your Twitch on your driver page.")),
+      NEW(N_("ACR Daily's displays hide in the game's replay and Photo Mode. Want them there? SETTINGS › Timer › In replays and Photo Mode.")),
+      BETTER(N_("The post-race interview is one window in three steps, with your stage score first.")),
+      BETTER(N_("A daily you have already driven today says DRIVEN on its card in the game: one go a day.")),
+      FIX(N_("Your post-race voice message is kept when you delete it and record it again. A league run that doesn't count now tells you why.")),
     ],
   },
   {

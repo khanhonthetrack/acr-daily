@@ -98,7 +98,7 @@ def card(ig, slot, w, **o):
     info = col(txt(car, 20, 'semi', WHITE),
                txt(' · '.join(x for x in (conditions(ch), set_by(ch)) if x), 16, 'medium', FG2, wrap=True,
                    pad=[0, 4, 0, 0]),
-               row(primary(tab_id(TAB, 'drive', slot), _('DRIVE  ›')), sp(12), watch_btn(TAB, slot, d.get('live')),
+               row(drive_btn(a, slot), sp(12), watch_btn(TAB, slot, d.get('live')),
                    sp(fill=1), mine(d, a.s.get('steamId')),
                    pad=[0, 16, 0, 0]),
                pad=[22, 16, 22, 18])
@@ -106,7 +106,19 @@ def card(ig, slot, w, **o):
     return col(head, box(info, bg=PANEL), box(sheet, bg=PANEL2, p=[22, 16, 22, 18]), fill=1, **o)
 
 
-LIVE_EVERY_S = 8.0                     # who is on each stage now: fetched this often while the page / WATCH is on
+def drive_btn(a, slot):
+    """DRIVE, or DRIVEN once today's daily is started (a result on the board, a run on this PC): one go a day, so
+    no driving it again from here (REMIX's DRIVEN on every daily, the user 3 Dec 2026)."""
+    try:
+        driven = a._driven(slot)
+    except Exception:
+        driven = False
+    if driven:
+        return quiet(tab_id(TAB, 'driven', slot), _('DRIVEN'), va='c')
+    return primary(tab_id(TAB, 'drive', slot), _('DRIVE  ›'))
+
+
+LIVE_EVERY_S = 8.0                   # who is on each stage now: fetched this often while the page / WATCH is on
 
 
 def refresh_live(ig, kind):
@@ -169,7 +181,7 @@ def click(ig, action, arg):
                 _('Your go counts from now: the stage is yours to drive today, once.')],
                _('DRIVE'), a.hardcore.drive, safe=True)
         return
-    if action in ('hcboard', 'hcwait'):
+    if action in ('hcboard', 'hcwait', 'driven'):
         return
     if action == 'drive':                      # (its set-up screen first: car, tyres, livery, START: ig_prep.py)
         from . import ig_prep
