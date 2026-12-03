@@ -152,6 +152,33 @@ class AnchoredStart(unittest.TestCase):
         self.assertEqual(j.route.start, (100.0, 0.0))
         self.assertAlmostEqual(j.route.length, 2890.0)
 
+    def test_the_location_in_the_games_language(self):
+        """The game names the location in its own language: Giulio's Italian game said 'Galles Hafren South · seed
+        56198' and his REMIX run stayed practice, never sent (3 Dec 2026). Known by the remixer's menu name."""
+        ch = dict(self.CH, menuName='Elatia · seed 418302 · 6.7 km')
+        for name in ('Grecia Elatia · seed 418302 · 6.', 'Grèce Elatia · seed 418302 · 6.7',
+                     'Griechenland Elatia · seed 41830', 'ギリシャ Elatia · seed 418302 · 6.7 k'):
+            j = Judge(dict(ch), clock=lambda: 0.0)
+            j.feed(_f(99.0, 1.5, 0, 0.0, track=name))
+            self.assertEqual(j.state, 'armed', (name, j.message))
+            self.assertIn('start', j.feed(_f(100.5, 1.5, 120, 0.2, speed=20, track=name)), name)
+        for name in ('Grecia Elatia · seed 999999 · 6.', 'Grecia Loutraki · seed 418302 · 6', 'Grecia Elatia'):
+            j = Judge(dict(ch), clock=lambda: 0.0)
+            j.feed(_f(99.0, 1.5, 0, 0.0, track=name))
+            self.assertNotEqual(j.state, 'armed', name)       # (another seed, another stage: not this one)
+
+    def test_same_remix_names(self):
+        from acr_daily.names import same_remix
+        shown = 'Hafren South · seed 56198 · 4.2 km'
+        self.assertTrue(same_remix('Galles Hafren South · seed 56198', shown))
+        self.assertTrue(same_remix('Wales Hafren South · seed 56198 ·', shown))
+        self.assertTrue(same_remix('Pays de Galles Hafren South · se', shown))
+        self.assertTrue(same_remix('Gran Bretaña y Gales Hafren Sout', shown))      # (cut in the stage's own name)
+        self.assertFalse(same_remix('Galles Hafren South · seed 56199', shown))
+        self.assertFalse(same_remix('Galles Hafren North · seed 56198', shown))
+        self.assertFalse(same_remix('Galles Hafren South · seed 56198', None))
+        self.assertFalse(same_remix('', shown))
+
     def test_without_it_the_far_start_is_invalid(self):
         ch = dict(self.CH)
         del ch['anchorStart']

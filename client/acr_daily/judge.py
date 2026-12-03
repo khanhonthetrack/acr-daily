@@ -20,7 +20,7 @@ import math
 import time
 
 from .i18n import _, local, n_, said
-from .names import same_car, same_track
+from .names import same_car, same_remix, same_track
 from .route import Route
 
 START_NEAR_M = 60.0       # car this close to the route start when the clock starts
@@ -205,6 +205,8 @@ class Judge:
         if not same_car(f.car, self.ch):
             return False
         if same_track(f.track, self.ch) or (self._track_alias and f.track == self._track_alias):
+            return True
+        if self.ch.get('anchorStart') and same_remix(f.track, self.ch.get('menuName')):   # (ACR Remixer's: names.py)
             return True
         if f.track and f.clock_ms <= 0 and self.state != 'running' and \
                 math.dist((f.x, f.z), self.route.start) <= START_NEAR_M:

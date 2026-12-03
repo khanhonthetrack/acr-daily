@@ -388,7 +388,11 @@ def judge_extras(stage_id, rally=None):
         pts, length = route(sp['name'])
     except RemixError:
         return {}
-    return {'route': pts, 'anchorStart': True, 'trackAlias': game_name(sp['name'], rally), 'lengthM': round(length)}
+    out = {'route': pts, 'anchorStart': True, 'trackAlias': game_name(sp['name'], rally), 'lengthM': round(length)}
+    shown = display(sp['name'])
+    if shown:                                   # (the judge knows it by this, the location in any language: names.same_remix)
+        out['menuName'] = shown
+    return out
 
 
 def needed(stage_ids, game, remixes=None):

@@ -81,6 +81,7 @@ export const CHANGELOG = [
     changes: [
       FIX(N_("WATCH TV no longer crashes the game when it follows a driver in another car than the daily's.")),
       FIX(N_("A driver's livery is only shown on the car followed when it was made for that car.")),
+      FIX(N_("REMIX and remixed stages count with the game in any language: a game not in English left the run as practice, never sent.")),
     ],
   },
   {
