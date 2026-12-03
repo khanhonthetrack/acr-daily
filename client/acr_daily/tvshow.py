@@ -246,23 +246,69 @@ GHOST_GAP_S = 75.0              # a quiet stage: a run looked back at, at most t
 GHOST_LEN_MS = 30000            # ...this much of it (around its moment if it had one, else from its start)
 WIPE_S = 0.9                    # the wipe in or out: in, over the whole screen (the cut), out
 CUT_S = WIPE_S / 2              # the cut to the clip and back: under the wipe, as it covers the middle of the screen
-KEEP_RUNS = 10
+KEEP_RUNS = 10                  # runs kept a stage (TV on: every stage watched since, TV's move to the other daily
+KEEP_STAGES = 4                 # and back included; the user, 3 Dec 2026), at most this many stages
+RECALL_P = 0.7                  # a quiet stage: an earlier moment of this stage again (else a run looked back at)
+COMPARE_P = 0.45                # ...or, two runs here through the same stretch side by side, their lines compared
+COMPARE_GAP_S = 150.0           # (not more often than this)
+COMPARE_LEAD_MS = 2500          # the two cars from this long before the stretch, to this long after it
+COMPARE_TAIL_MS = 1500
+REPLAY2_ID = 9002               # the second car of a comparison (the mod's 'L9002')
+COMPARE_RATE = 0.6              # (slowed down: the lines can be seen, the booth has time on it)
+COMPARE_MIN_MS = 250            # (two runs less apart than this through their stretch: nothing to show)
+CMP_W, CMP_H = 560, 330         # the comparison's picture (watchstudio.section_draw)
+
+
+def compare_work(route, kept):
+    """Two of a stage's kept runs compared (in a thread): the stretch where they differ most, the faster and the slower
+    there, each one's clock as they enter it, their times through it, its picture -> {'state': 'ready', ...} or None."""
+    from . import settings, watchstudio
+    runs = [({'name': k.name, 'runId': 'tv-%s-%s-%d' % (k.name, k.id, len(k.trace.s))}, watchstudio.live_trace(k))
+            for k in kept]
+    secs = watchstudio.key_sections(runs, route, n=1)
+    if not secs:
+        return None
+    sec = secs[0]
+    got = [(t, i) for i, t in enumerate(sec['times']) if t]
+    if len(got) < 2:
+        return None
+    (ta, ia), (tb, ib) = min(got), max(got)
+    if tb - ta < COMPARE_MIN_MS:
+        return None
+    at0 = []
+    for i in (ia, ib):
+        at = watchstudio.times_at(runs[i][1], route)
+        if not at or at[sec['i0']] is None:
+            return None
+        at0.append(at[sec['i0']])
+    pic = None
+    try:
+        pic = watchstudio.section_draw(route, [runs[ia], runs[ib]], dict(sec, times=[ta, tb]), CMP_W, CMP_H,
+                                       os.path.join(settings.DIR, 'hud', 'app', 'studio'), faded=True)
+    except Exception:
+        pic = None
+    return {'state': 'ready', 'runs': (kept[ia], kept[ib]), 'times': [ta, tb], 'at0': at0, 'sec': sec, 'pic': pic}
 
 
 class Kept:
-    """A copy of a driver's run so far: their poses and dash, name, car (as a LiveDriver has them)."""
+    """A copy of a driver's run so far: their poses and dash, name, car (as a LiveDriver has them), the stage it was on
+    and its moments ((their clock ms, event): what the booth called, a replay's worth)."""
 
     class _Trace:
         def __init__(self, s):
             self.s = s
             self.ms = [x[0] for x in s]
 
-    def __init__(self, d):
+    def __init__(self, d, stage=None, marks=()):
         self.id = d.id
         self.name, self.car, self.sid = getattr(d, 'name', ''), getattr(d, 'car', ''), getattr(d, 'sid', None)
         self.fin_ms, self.rpm_top = getattr(d, 'fin_ms', None), getattr(d, 'rpm_top', 6000)
         self.trace = Kept._Trace(list(d.trace.s))
         self.dash = list(getattr(d, 'dash', ()) or ())
+        self.stage = stage
+        ms = self.trace.ms
+        self.marks = [m for m in marks if ms and ms[0] <= m[0] <= ms[-1]]
+        self.shown = set()          # (marks already replayed when quiet: not the same one twice)
 
 
 class Clip:
@@ -274,19 +320,23 @@ class Clip:
         self.cut = False            # (on screen: from CUT_S into the wipe in to CUT_S into the wipe out)
         self.cut_back = False
         self.cam = 'chase'          # the mod's camera all through it, from outside the car (Director.start)
+        self.cmp = None             # a comparison's: {'names', 'sids', 'times', 'sec', 'pic', 'at0'} (Director.compare)
+        self.sid = getattr(driver, 'sid', None)
 
 
 REPLAY_CAMS = (('chase', 0.35), ('side', 0.25), ('far', 0.25), ('heli', 0.15))   # (a crash: seen from outside the car)
 
 
-def clip_driver(src, first, last, rate):
+def clip_driver(src, first, last, rate, rid=None):
     """A REPLAY's car playing `src`'s poses (a LiveDriver) from `first` to `last` (their clock, ms) at `rate`."""
     from . import ghostcars as gc, livelink, replayplay
     samples = [s for s in src.trace.s if first - 400 <= s[0] <= last + 400]
     if len(samples) < 4:
         return None
     d = replayplay.ReplayDriver.__new__(replayplay.ReplayDriver)
-    livelink.LiveDriver.__init__(d, replayplay.REPLAY_ID, getattr(src, 'name', '') or '', getattr(src, 'car', '') or '', 1)
+    livelink.LiveDriver.__init__(d, rid or replayplay.REPLAY_ID, getattr(src, 'name', '') or '',
+                                 getattr(src, 'car', '') or '', 1)
+    d.pair = []                     # (a comparison's second car: played beside it, Watch.drivers)
     d.trace = gc.GhostTrace({'samples': samples})
     import collections
     dash = [x for x in getattr(src, 'dash', ()) if first - 400 <= x[0] <= last + 400]
@@ -310,32 +360,67 @@ class Director:
 
     def __init__(self):
         self.moments = []           # [{'ev', 'did', 'clock', 'at'}]
-        self.runs = {}              # (name, run id) -> the LiveDriver: its poses kept after it has gone
+        # (stage id, name, run id) -> Kept: its poses kept after it has gone, from TV on to TV off, whatever stage TV
+        # moved to and back (the user, 3 Dec 2026: "if i see some nice scene replay in Daily 1, then automove to Daily
+        # 2, then automove to Daily 1, i still should be able to see replays from old Daily 1")
+        self.runs = {}
+        self.marks = {}             # a driver's id -> [(their clock, event)]: the moments called (Kept.marks)
         self.clip = None
         self.last_clip = -1e9
         self.last_ghost = -1e9
+        self.last_compare = -1e9
         self.by_driver = {}         # driver's name -> their last moment's replay (CLIP_SAME_S)
+        self.prep = None            # a comparison worked out in a thread: {'key', 'state', ...} (compare_prep)
+
+    def forget(self):
+        """TV on afresh or off: no runs kept, nothing on."""
+        self.runs.clear()
+        self.marks.clear()
+        self.moments = []
+        self.prep = None
+        self.by_driver.clear()
 
     def note(self, ev, did, clock, now):
         if ev in CLIP_OF and clock is not None:
             self.moments.append({'ev': ev, 'did': did, 'clock': clock, 'at': now})
             self.moments = self.moments[-12:]
+            m = self.marks.setdefault(did, [])
+            if not any(abs(c - clock) < 8000 for c, _e in m):       # (one incident's notes: its first)
+                m.append((clock, ev))
+                del m[:-12]
 
-    def keep(self, drivers):
+    def keep(self, drivers, stage=None):
         """A copy of each driving car's poses, renewed as they grow (a car standing after its finish keeps one pose
-        only: livelink.LiveDriver.stand)."""
+        only: livelink.LiveDriver.stand), with the stage it is on and its moments."""
         for d in drivers:
             tr = getattr(d, 'trace', None)
             if getattr(d, 'tv_clip', False) or tr is None or len(tr.s) < 50 or getattr(d, 'standing', False):
                 continue
-            key = (getattr(d, 'name', ''), getattr(d, 'run', None))
+            key = (stage, getattr(d, 'name', ''), getattr(d, 'run', None))
             k = self.runs.get(key)
-            if k is not None and len(tr.s) - len(k.trace.s) < 150 and getattr(d, 'fin_ms', None) == k.fin_ms:
+            marks = self.marks.get(d.id, ())
+            if k is not None and len(tr.s) - len(k.trace.s) < 150 and getattr(d, 'fin_ms', None) == k.fin_ms and \
+                    len([m for m in marks if m not in k.marks]) == 0:
                 continue
-            self.runs[key] = Kept(d)
-        if len(self.runs) > KEEP_RUNS:
-            for k in list(self.runs)[:len(self.runs) - KEEP_RUNS]:
-                del self.runs[k]
+            nk = Kept(d, stage, marks)
+            if k is not None:
+                nk.shown = k.shown
+            self.runs.pop(key, None)
+            self.runs[key] = nk                     # (last renewed last: the oldest go first)
+        stages = []
+        for key in self.runs:
+            if key[0] not in stages:
+                stages.append(key[0])
+        for s in stages[:-KEEP_STAGES] if len(stages) > KEEP_STAGES else ():
+            for key in [k for k in self.runs if k[0] == s]:
+                del self.runs[key]
+        for s in stages:
+            mine = [k for k in self.runs if k[0] == s]
+            for key in mine[:max(0, len(mine) - KEEP_RUNS)]:
+                del self.runs[key]
+
+    def here(self, stage):
+        return [k for key, k in self.runs.items() if key[0] == stage]
 
     def tick(self, w, booth, now):
         """Every step of TV's WATCH (live): a clip started, played, ended."""
@@ -354,6 +439,8 @@ class Director:
                 from .commentator import debug_log
                 debug_log('  >> TV replay in: %s %s, %d ms at %.1fx' % (c.kind, c.name, d.last - d.first, c.rate))
                 d._at_ms, d._at_wall = float(d.first), now      # (played from its start as it comes on screen)
+                for p in getattr(d, 'pair', ()):                # (a comparison's other car: from the same moment)
+                    p._at_ms, p._at_wall = float(p.first), now
                 w.replay = d
                 w.target = d.id
                 return
@@ -376,8 +463,11 @@ class Director:
         if not getattr(w, 'tv', False) or w.replay is not None:
             return
         drivers = w.drivers()
-        self.keep(drivers)
+        ch = getattr(w, 'ch', None)
+        stage = ((ch() if callable(ch) else None) or {}).get('id')
+        self.keep(drivers, stage)
         fol = w.followed()
+        self.compare_prep(w, stage, now)
         if now - self.last_clip < CLIP_GAP_S:
             return
         # (a big call being said, or still to come: the scream said, its call next; the replay's start cut it, so a crash
@@ -413,21 +503,40 @@ class Director:
             self.start(w, booth, src, m['clock'] - before, m['clock'] + after, rate, kind, now,
                        fol.id if fol is not None else None)
             return
-        # quiet: nobody driving on the stage (the studio's pages), a run seen earlier looked back at
+        # quiet: nobody driving on the stage (the studio's pages): this stage's runs seen earlier (TV on since, whatever
+        # stage it moved to between: forget), one of their moments again, two of them compared, or a run looked back at
+        here = self.here(stage)
         if fol is None and not any(not getattr(d, 'standing', False) for d in drivers) and \
-                now - self.last_ghost >= GHOST_GAP_S and now - show.since > 20.0 and self.runs and \
+                now - self.last_ghost >= GHOST_GAP_S and now - show.since > 20.0 and here and \
                 not (booth is not None and (booth.speaking(now) or booth.pending)):
-            runs = sorted(self.runs.values(), key=lambda d: (d.fin_ms is None, d.fin_ms or 0))
-            src = runs[0] if booth is None or booth.rnd.random() < 0.6 else booth.rnd.choice(runs)
-            ms = src.trace.ms
-            start = ms[0] + (booth.rnd.uniform(0, max(0, (ms[-1] - ms[0]) - GHOST_LEN_MS)) if booth else 0)
+            rnd = booth.rnd if booth is not None else random
             self.last_ghost = now
+            p = self.prep
+            if p and p.get('state') == 'ready' and p.get('stage') == stage and \
+                    now - self.last_compare >= COMPARE_GAP_S and rnd.random() < COMPARE_P and \
+                    self.compare(w, booth, p, now):
+                return
+            marks = [(k, m) for k in here for m in k.marks if m not in k.shown]
+            if marks and rnd.random() < RECALL_P:
+                # (the crash, the jump, the purple sector of earlier, again: "replays of previous drivers ... when it's
+                # silent", the user, 3 Dec 2026; worth seeing, not any stretch of a run)
+                order = {'crash': 0, 'moment': 1, 'jump': 2, 'purple': 3}
+                marks.sort(key=lambda km: (order.get(CLIP_KIND[km[1][1]], 9), rnd.random()))
+                src, (clock, ev) = marks[0] if rnd.random() < 0.7 else rnd.choice(marks)
+                src.shown.add((clock, ev))
+                before, after, rate = CLIP_OF[ev]
+                self.start(w, booth, src, clock - before, clock + after, rate, CLIP_KIND[ev], now, None, recall=True)
+                return
+            runs = sorted(here, key=lambda d: (d.fin_ms is None, d.fin_ms or 0))
+            src = runs[0] if rnd.random() < 0.6 else rnd.choice(runs)
+            ms = src.trace.ms
+            start = ms[0] + rnd.uniform(0, max(0, (ms[-1] - ms[0]) - GHOST_LEN_MS))
             self.start(w, booth, src, start, start + GHOST_LEN_MS, 1.0, 'ghost', now, None)
 
-    def start(self, w, booth, src, first, last, rate, kind, now, back):
+    def start(self, w, booth, src, first, last, rate, kind, now, back, recall=False):
         d = clip_driver(src, first, last, rate)
         if d is None:
-            return
+            return False
         self.clip = Clip(d, kind, getattr(src, 'name', '') or '', now, back, rate)   # (on screen at CUT_S: tick)
         rnd = booth.rnd if booth is not None else random
         x = rnd.random() * sum(p for _c, p in REPLAY_CAMS)
@@ -442,8 +551,72 @@ class Director:
                 booth.push('ghost_intro', now, prio=9, exp=6.0)
                 booth.push('ghost_talk', now + 0.001, prio=8, chain=True, exp=20.0)
             else:
-                booth.push('replay_intro', now, prio=9, exp=4.0)
+                # (one from earlier on this stage: "Earlier on this stage...", where the booth has it)
+                intro = 'recall_intro' if recall and booth.bank is not None and booth.bank.has('recall_intro') \
+                    else 'replay_intro'
+                booth.push(intro, now, prio=9, exp=5.0)
                 booth.push('replay_' + kind, now + 0.001, prio=8, chain=True, exp=10.0)
+        return True
+
+    # ---- two runs side by side (the user, 3 Dec 2026: "be able to sometimes compare the lines cars run ... two replays
+    # next to each other and analysis on their line (either drawn ... or written)"): two kept runs of the stage through
+    # the stretch where they differ most (watchstudio.key_sections), both cars played from the same moment before it,
+    # the faster one's and the other's lines drawn with the cars on them (ig_watch._compare_window), the booth on it
+    def compare_prep(self, w, stage, now):
+        """Worked out in a thread, again as the stage's runs change (at most each 30 s): self.prep."""
+        here = [k for k in self.here(stage) if len(k.trace.s) > 500]
+        best = {}                                   # (one run a driver: their fastest, else their longest)
+        for k in here:
+            o = best.get(k.name)
+            if o is None or (k.fin_ms or 1e12, -len(k.trace.s)) < (o.fin_ms or 1e12, -len(o.trace.s)):
+                best[k.name] = k
+        here = list(best.values())
+        if len(here) < 2:
+            return
+        key = (stage, tuple(sorted((k.name, k.id, len(k.trace.s) // 1500) for k in here)))
+        p = self.prep
+        if p is not None and (p.get('key') == key or p.get('state') == 'busy' or now - p.get('at', -1e9) < 30.0):
+            return
+        j = w.judge() if callable(getattr(w, 'judge', None)) else None
+        route = getattr(j, 'route', None) if j is not None else None
+        if route is None or not getattr(route, 'length', 0):
+            return
+        self.prep = p = {'key': key, 'state': 'busy', 'at': now, 'stage': stage}
+
+        def go():
+            try:
+                p.update(compare_work(route, here) or {'state': 'none'})
+            except Exception:
+                p['state'] = 'none'
+        import threading
+        threading.Thread(target=go, daemon=True).start()
+
+    def compare(self, w, booth, p, now):
+        a, b = p['runs']                            # (a: the faster through the stretch, b: the other)
+        t0a, t0b = p['at0']
+        da = clip_driver(a, t0a - COMPARE_LEAD_MS, t0a + p['times'][0] + COMPARE_TAIL_MS, COMPARE_RATE,
+                         rid=REPLAY2_ID)
+        db = clip_driver(b, t0b - COMPARE_LEAD_MS, t0b + p['times'][1] + COMPARE_TAIL_MS, COMPARE_RATE)
+        if da is None or db is None:
+            self.prep = dict(p, state='none')
+            return False
+        db.pair = [da]                              # (the camera on the slower one: the faster pulls away from it)
+        self.clip = c = Clip(db, 'compare', b.name, now, None, COMPARE_RATE)
+        c.cmp = {'names': [a.name, b.name], 'sids': [a.sid, b.sid], 'times': p['times'], 'sec': p['sec'],
+                 'pic': p.get('pic'), 'at0': t0b}
+        rnd = booth.rnd if booth is not None else random
+        c.cam = 'heli' if rnd.random() < 0.5 else 'far'    # (from outside, high: both cars in the picture)
+        self.last_compare = now
+        self.prep = dict(p, state='used')
+        if booth is not None:
+            booth.stop()
+            booth.push('compare_intro' if booth.bank is not None and booth.bank.has('compare_intro') else 'ghost_intro',
+                       now, prio=9, exp=6.0)
+            booth.push('compare_talk' if booth.bank is not None and booth.bank.has('compare_talk') else 'ghost_talk',
+                       now + 0.001, prio=8, chain=True, exp=20.0)
+            if booth.bank is not None and booth.bank.has('compare_verdict'):
+                booth.push('compare_verdict', now + 0.002, prio=7, chain=True, exp=40.0)
+        return True
 
     def stop(self, w):
         if self.clip is not None and w is not None and w.replay is self.clip.driver:
@@ -867,6 +1040,7 @@ def _middle_right(a, w, now, kit):
 # put an animation of a crowd person and let them be Jimmie? With a microphone?")
 VOICE_COLOUR = {'lead': 'E30613', 'colour': '3AA0FF', 'reporter': 'FFB020'}
 WAVE_BARS = 9                     # bars each side of the picture
+WAVE_H = 76                       # the bars' band: the card's middle, the same height whatever the bars do (<= 50 + room)
 
 
 def _voice_now(booth, now):
@@ -916,8 +1090,11 @@ def speaker_card(a, w, booth, now, kit):
     seed = {'lead': 1, 'colour': 3, 'reporter': 5}.get(v, 0)
     head = box(row(txt(role, 13, 'bold', WHITE, sp=180), sp(fill=1),
                    size(box(None, bg=c, r=5), w=10, h=10, va='c'), va='c'), bg='0B1222', p=[14, 6, 12, 6])
-    mid = row(sp(fill=1), _wave(now, c, kit, seed=seed), sp(6), img(pic, 76, 76) if pic else sp(76), sp(6),
-              _wave(now + 0.37, c, kit, seed=seed + 2), sp(fill=1), va='c')
+    # (one size all the time: the bars move inside a band of their own; the user, 3 Dec 2026: "The team radio thing
+    # should be of constant size ... It looked lame", the card grew and shrank with its tallest bar)
+    mid = size(row(sp(fill=1), size(_wave(now, c, kit, seed=seed), h=WAVE_H, va='c'), sp(6),
+                   img(pic, 76, 76) if pic else sp(76, WAVE_H), sp(6),
+                   size(_wave(now + 0.37, c, kit, seed=seed + 2), h=WAVE_H, va='c'), sp(fill=1), va='c'), h=WAVE_H)
     # the driver: their flag and team by the name, and the daily the message is about under it (the user, 1 Dec 2026:
     # "it should state: nickname, country, team, and most importantly WHAT DAILY you did")
     f = radio_facts(a, w, line) if v == 'radio' else {}
@@ -980,6 +1157,47 @@ def radio_facts(a, w, line):
     return out
 
 
+TAG_H = 50                       # the REPLAY bug's height: the word's box and the driver's, the same
+TAG_SK = -12                     # (both slanted alike: two parallelograms side by side, a gap between them)
+
+
+def _name_tag(name, facts, kit, chip=None):
+    """A driver's part of the REPLAY bug: [their colour,] their flag, the name (Twitch's purple for a subscriber), their
+    team's tag; as wide as all that (the user, 3 Dec 2026: "make sure it is adjustable to the name/nation/team")."""
+    box, row, sp, size, txt = kit['box'], kit['row'], kit['sp'], kit['size'], kit['txt']
+    WHITE, SOFT = kit['WHITE'], kit['SOFT']
+    facts = facts or {}
+    flag = kit['flag'](facts.get('country'), 33, 22) if kit.get('flag') else None
+    n = (name or '').upper()
+    n = n if len(n) <= 24 else n[:23].rstrip() + '…'
+    parts = [size(box(None, bg=chip), w=14, h=14, va='c') if chip else None, sp(10) if chip else None,
+             flag, sp(10) if flag is not None else None,
+             txt(n, 26, 'bold', kit.get('TWITCH', 'BF94FF') if facts.get('sub') else WHITE, sp=60, va='c'),
+             sp(12) if facts.get('team') else None,
+             txt(facts['team'], 20, 'bold', SOFT, sp=40, va='c') if facts.get('team') else None]
+    return size(box(row(*parts, va='c'), bg=kit['NAVY'], p=[22, 0, 24, 0], sk=TAG_SK), h=TAG_H, va='c')
+
+
+def replay_tag(c, kit):
+    """The REPLAY bug: the red REPLAY, then whose run it is; a comparison: both, each in its line's colour. Each part its
+    own box of the same height and slant, apart (the user, 3 Dec 2026: last time "the "replay" was in a red
+    parallelogram, while name was in a rectangle ... and there was overlap in graphics")."""
+    box, row, sp, size, txt = kit['box'], kit['row'], kit['sp'], kit['size'], kit['txt']
+    who = kit.get('who') or (lambda name, sid: {})
+    word = size(box(txt(_('REPLAY'), 28, 'bold', kit['WHITE'], sp=200, va='c'), bg=kit['RED'], p=[22, 0, 22, 0],
+                    sk=TAG_SK), h=TAG_H, va='c')
+    if c.cmp:
+        from . import watchstudio
+        cols = [watchstudio.hexc(watchstudio.COLOURS[i]) for i in (0, 1)]
+        parts = [word]
+        for i in (0, 1):
+            parts += [sp(14), _name_tag(c.cmp['names'][i], who(c.cmp['names'][i], c.cmp['sids'][i]), kit, chip=cols[i])]
+        return row(*parts, va='c')
+    if not c.name:
+        return word
+    return row(word, sp(14), _name_tag(c.name, who(c.name, c.sid), kit), va='c')
+
+
 def replay_bug(w, now, kit):
     """A TV replay on: the REPLAY bug at the top (its speed, whose run), and the wipe in and out -> (bug, wipe) nodes."""
     c = director.clip
@@ -989,8 +1207,8 @@ def replay_bug(w, now, kit):
         kit['txt']
     NAVY, RED, WHITE, SOFT = kit['NAVY'], kit['RED'], kit['WHITE'], kit['SOFT']
     bug = None
-    if getattr(w, 'replay', None) is c.driver:      # (the word alone: the user, 1 Dec 2026, "just write REPLAY")
-        bug = box(txt(_('REPLAY'), 30, 'bold', WHITE, sp=200), bg=RED, p=[22, 6, 22, 6], sk=-12)
+    if getattr(w, 'replay', None) is c.driver:      # (REPLAY, and whose: the user, 3 Dec 2026)
+        bug = replay_tag(c, kit)
     k = wipe_at(c, now)
     wipe = None
     if k is not None:

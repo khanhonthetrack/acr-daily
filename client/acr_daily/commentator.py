@@ -84,7 +84,9 @@ PRIO = {
 NAME_FOR = {'switch_car': ('join', 1.0), 'start_line': ('start', 0.9), 'launch': ('go', 0.8)}
 NAME_FINISH = 0.95                # a finish called with the driver's name first, this often
 NAME_QUIET_P = 0.3                # a quiet moment over a car: "Here's X, out on the stage now", this often...
-NAME_GAP_S = 90.0                 # ...the same driver's name not again within this (but for their start, away, finish)
+TWITCH_SUB_GAP_S = 240.0          # "...and a Twitch subscriber!" after a subscriber's name: at most this often,
+TWITCH_SUB_P = 0.6                # this often
+NAME_GAP_S = 90.0                # ...the same driver's name not again within this (but for their start, away, finish)
 NAME_QUIET_GAP_S = 300.0          # (a quiet moment's: one recorded line a driver, "Let's see how Gomafu is getting on"
 #                                   three times in five minutes in the TV test of 1 Dec 2026)
 NAME_AFTER_REPLAY_P = 0.5         # back from TV's replay: "Over to X now", this often
@@ -1854,6 +1856,11 @@ class Booth:
             return False
         said[key] = now
         self.push('name_' + kind, now, prio=prio, line=own)
+        # (a Twitch subscriber of ACR DAILY: said after their name, now and then: the user, 3 Dec 2026, "Record
+        # additional lines to say "...twitch subscriber"")
+        if car.get('sub') and self.bank.has('twitch_sub') and \
+                now - self.last_said.get('twitch_sub', -1e9) >= TWITCH_SUB_GAP_S and self.rnd.random() < TWITCH_SUB_P:
+            self.push('twitch_sub', now + 0.001, prio=prio, chain=True, exp=12.0)
         return True
 
     def _scream(self, ev, now):
@@ -1997,6 +2004,15 @@ def _held_at_first(d, now):
     return c is not None and c < first
 
 
+def _is_sub(w, d):
+    """The driver a Twitch subscriber of ACR DAILY now (ig_watch.who_facts: their look)."""
+    try:
+        from .ig_watch import who_facts
+        return bool(who_facts(w, getattr(d, 'name', ''), getattr(d, 'sid', None))['sub'])
+    except Exception:
+        return False
+
+
 def view_of(w, now):
     """What WATCH shows this tick, for Booth.look: {'tv', 'ch', 'move', 'studio', 'shot', 'car': snapshot or None}."""
     from . import ig_tv, watch as watch_mod
@@ -2050,6 +2066,7 @@ def view_of(w, now):
         'pose': m[0] if m else None, 'vy': m[1][1] if m else None,
         'held': _held_at_first(fol, now),
         'splits': w.splits_of(fol, now), 'place_of': w.running_place,
+        'sub': _is_sub(w, fol),
     }
     # the others on the stage now, for a battle on the clock (Booth._battle): their gap to the day's #1 where they are
     rivals = []
@@ -2342,9 +2359,10 @@ def tick(ig, now=None):
         started = b.started
         b.stop()
         b.reset(session)
-        from .tvshow import director                     # (another stage: its own replays, its own runs)
-        director.stop(None)
-        director.runs.clear()
+        from .tvshow import director                     # (another stage: its own replays; the runs seen kept while
+        director.stop(None)                              # TV is on, by stage: back on one, its replays again, the
+        if not getattr(w, 'tv', False):                  # user, 3 Dec 2026; ig_tv's start / stop forget them)
+            director.forget()
         b.started = now if fresh else started
     b.banter = o['banter']
     r = getattr(w, 'replay', None)

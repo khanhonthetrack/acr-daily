@@ -151,7 +151,7 @@ class Watch:
     def drivers(self):
         """The relay's drivers on the stage now (livelink.LiveDriver), the furthest on first. A REPLAY: its car only."""
         if self.on and getattr(self, 'replay', None) is not None:
-            return [self.replay]
+            return [self.replay] + list(getattr(self.replay, 'pair', None) or ())   # (TV's comparison: two cars)
         g = getattr(self.app, 'ghostcars', None)
         live = getattr(g, 'live', None)
         if self.on:

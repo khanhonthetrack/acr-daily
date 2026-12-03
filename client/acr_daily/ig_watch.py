@@ -109,7 +109,9 @@ def _tower(w, rows, fol, now, board_entries, codes):
                                   va='c'),
                              _slash(RED, 24, 4),
                              _tower_flag(e.get('country')),
-                             txt(code, 19, 'bold', WHITE, va='c', sp=40), sp(fill=1),
+                             # (a Twitch subscriber's letters in Twitch's purple, back to white once they stop: their look)
+                             txt(code, 19, 'bold', TWITCH if (e.get('look') or {}).get('sub') else WHITE, va='c', sp=40),
+                             sp(fill=1),
                              txt(right, 15, 'semi', SOFT if i else WHITE, va='c')),
                          bg=NAVY, a=NA, p=[8, 3, 10, 3]))
     if rows:
@@ -120,17 +122,31 @@ def _tower(w, rows, fol, now, board_entries, codes):
             on = fol is not None and d is not None and d.id == fol.id
             place = w.running_place(at.get('gap'))
             g = at.get('gap')
+            sub = _is_sub(w, r, board_entries)
             lines.append(box(row(size(box(txt('%d' % place if place else '–', 16, 'bold', WHITE if on else NAVY, j=1),
                                           bg=NAVY if on else 'C9D1E0', al='c', va='c'), w=pw, h=26, va='c'),
                                  _slash(WHITE if on else RED, 24, 4),
                                  _tower_flag(r.get('country')),
-                                 txt(codes.get(('l', k)) or '???', 19, 'bold', WHITE, va='c', sp=40), sp(fill=1),
+                                 # (followed, on red: white letters, a purple mark before them, readable)
+                                 size(box(None, bg=TWITCH), w=4, h=18, va='c', pad=[0, 0, 6, 0]) if sub and on else None,
+                                 txt(codes.get(('l', k)) or '???', 19, 'bold', TWITCH if sub and not on else WHITE, va='c',
+                                     sp=40), sp(fill=1),
                                  txt(_gap_s(g) if g is not None else ('%.1f km' % at['km'] if at.get('km') else ''), 15,
                                      'semi', WHITE if on else (SLOW if (g or 0) > 0 else FAST) if g is not None else SOFT,
                                      va='c', lv=True)),
                              bg=RED if on else NAVY, a=1.0 if on else NA, p=[8, 3, 10, 3]))
         lines.append(size(box(None, bg=RED), h=3))
     return size(col(*lines), w=TOWER_W)
+
+
+def _is_sub(w, r, board_entries):
+    """An ON STAGE row's driver a Twitch subscriber (who_facts; their look on the board or the live list, else their
+    driver page once fetched)."""
+    try:
+        d = r.get('driver')
+        return who_facts(w, r.get('name'), getattr(d, 'sid', None), board_entries)['sub']
+    except Exception:
+        return False
 
 
 def _bug(w, now, following=True, anyone=True):
@@ -440,12 +456,43 @@ def team_text(tag, most=6):
     return raw.strip()[:most].upper()
 
 
+TWITCH = 'BF94FF'     # a Twitch subscriber's name on TV (Twitch's purple, light enough on the navy; the site's color:twitch)
+
+
+def who_facts(w, name, sid, entries=None, held=None):
+    """A driver as TV shows them: {'country', 'team' (their tag), 'sub' (a Twitch subscriber of ACR DAILY now: their
+    look's 'sub', server shop.js lookOf, gone when they stop)}. From the board, their driver page, the live list."""
+    held = held if held is not None else (w.held() or {})
+    if entries is None:
+        entries = list(((held.get('board') or {}).get('entries')) or ())
+    n = (name or '').strip().lower()
+    country, team, look = None, None, None
+    for e in entries:
+        if (e.get('steamId') and sid and str(e.get('steamId')) == str(sid)) or (n and (e.get('name') or '').strip().lower() == n):
+            country, look = e.get('country'), e.get('look') or {}
+            team = look.get('tag') or None
+            break
+    prof = w.profile(sid) if sid and hasattr(w, 'profile') else None   # (their driver page, fetched once: team and flag)
+    if prof:
+        country = country or prof.get('country')
+        team = team or ((prof.get('look') or {}).get('tag')) or None
+        if prof.get('look') is not None:          # (the page's look is the newest: a sub ended shows there first)
+            look = prof.get('look') or {}
+    for x in held.get('live') or ():
+        if n and (x.get('name') or '').strip().lower() == n:
+            country = country or x.get('country')
+            if look is None:
+                look = x.get('look') or {}
+            break
+    return {'country': country, 'team': team, 'sub': bool((look or {}).get('sub'))}
+
+
 def _fit(name, most=18):
     name = (name or '').upper()
     return name if len(name) <= most else name[:most - 1].rstrip() + '…'
 
 
-def _driver_bar(w, fol, now, codes, country, team=None, car_id=None, pop_below=False):
+def _driver_bar(w, fol, now, codes, country, team=None, car_id=None, pop_below=False, sub=False):
     at = w.where(fol, now) or {}
     splits = w.splits_of(fol, now)
     g = at.get('gap')
@@ -466,7 +513,8 @@ def _driver_bar(w, fol, now, codes, country, team=None, car_id=None, pop_below=F
                        pad=[0, 0, 12, 0])
     name = row(size(box(None, bg=RED), w=10, h=44, sk=-18, va='c'), sp(14), team_box,
                # (a long name smaller, then cut: SARUKAISEKI031 pushed the time off the bar, 22 Nov 2026)
-               txt(_fit(fol.name), 30 if len(fol.name or '') <= 12 else 24, 'bold', WHITE, va='c', sp=30),
+               # (a Twitch subscriber's in Twitch's purple: the user, 3 Dec 2026)
+               txt(_fit(fol.name), 30 if len(fol.name or '') <= 12 else 24, 'bold', TWITCH if sub else WHITE, va='c', sp=30),
                sp(14), _flag(country), sp(fill=1),
                # (the car's name only: no maker's logo, the user 24 Nov 2026 "remove the logos")
                txt(_fit(fol.car or '', 22), 15, 'bold', SOFT, va='c', sp=40), sp(14), gap_box, sp(8),
@@ -485,10 +533,13 @@ def _driver_bar(w, fol, now, codes, country, team=None, car_id=None, pop_below=F
     parts = [(label, val) for label, val in ((_('WORLD'), '#%d' % f['rank'] if f.get('rank') else None),
                                              (_('RATING'), str(f['rating']) if f.get('rating') else None),
                                              (_('RACES'), str(f['races']) if f.get('races') else None)) if val]
-    if parts:
+    if parts or sub:
         cells = []
         for label, val in parts:
             cells += [txt(label, 12, 'bold', SOFT, sp=160, va='c'), sp(6), txt(val, 16, 'bold', WHITE, va='c'), sp(22)]
+        if sub:                                      # (next to the ranking: "TWITCH SUBSCRIBER", in its purple)
+            cells += [size(box(None, bg=TWITCH, r=2), w=8, h=8, va='c'), sp(7),
+                      txt(_('TWITCH SUBSCRIBER'), 12, 'bold', TWITCH, sp=160, va='c'), sp(22)]
         stats = row(sp(38), *cells[:-1], va='c', pad=[16, 0, 16, 10])
     bar = box(col(top, name, stats), bg=NAVY, a=NA, r=4)
     # a split just passed: its time a moment over the bar
@@ -851,6 +902,46 @@ def _tricky_window(v, an, age, fol, codes):
     head['al'], body['al'] = 'f', 'f'               # (across the window under their covers: the words kept apart)
     window = col(stack(head, cover(cover_head), al='f'), stack(body, cover(cover_body), al='f'))
     return row(size(window, w=POP_W), sp(w=slide, h=1))
+
+
+def _compare_window(c, now):
+    """TV's comparison of two runs (tvshow.Director.compare): the stretch's picture, each one's line in its colour, the
+    two cars on them where they are now (the replay's clock), the metres between them, then their times through it."""
+    from . import tvshow, watchstudio
+    cm = c.cmp
+    pic = cm.get('pic')
+    sec = cm['sec']
+    t = max(0.0, c.driver.clock(now) - cm['at0'])
+    cols = [watchstudio.hexc(watchstudio.COLOURS[i]) for i in (0, 1)]
+    taken = set()
+    codes = [_code(n, taken) for n in cm['names']]
+    ta, tb = cm['times']
+    where = [watchstudio.track_at(tk, t) for tk in (pic or {}).get('tracks') or []]
+    through = t >= tb
+
+    def line(i):
+        tt = cm['times'][i]
+        done = t >= tt
+        if i == 1 and done:
+            right, fg = _gap_s(tb - ta, 2), SLOW
+        elif i == 1 and len(where) == 2 and where[0] and where[1] and not through:
+            d = where[0][2] - where[1][2]
+            right, fg = ('%.0f m' % d if d >= 1 else ''), SLOW
+        else:
+            right, fg = '', SOFT
+        return row(size(box(None, bg=cols[i]), w=12, h=12, va='c'), sp(8),
+                   txt(_fit(cm['names'][i], 20), 17, 'bold', WHITE, va='c'), sp(10),
+                   txt('%.2f s' % (tt / 1000.0) if done else '', 16, 'semi', SOFT, va='c'), sp(fill=1),
+                   txt(right, 16, 'bold', fg, va='c'), pad=[0, 3, 0, 0])
+    head = box(row(txt(_('LINE COMPARISON'), 14, 'bold', WHITE, sp=140, va='c'), sp(fill=1),
+                   txt(_('%.1f – %.1f km') % (sec['km0'], sec['km1']), 14, 'bold', WHITE, va='c')),
+               bg=RED, p=[12, 5, 12, 5])
+    picture = _cars_over(pic, codes, cols, t, tvshow.CMP_W, tvshow.CMP_H, tags=(0, 1)) if pic else None
+    body = box(col(box(picture, p=[0, 6, 0, 2]) if picture else None, line(0), line(1),
+                   txt(_('Lines drawn wider than the road: the difference shows.'), 12, 'semi', SOFT,
+                       pad=[0, 4, 0, 0])),
+               bg=NAVY, a=NA, p=[12, 4, 12, 8])
+    return size(col(head, body), w=tvshow.CMP_W + 24)
 
 
 def _sectors_page(an):
@@ -1235,24 +1326,12 @@ def overlay(ig):
         n = (r['name'] or '').strip().lower()
         codes[('l', k)] = by_name.get(n) or _code(r['name'], taken)
         by_name[n] = codes[('l', k)]
-    country, team = None, None
+    country, team, sub = None, None, False
     if fol is not None:
         n = (fol.name or '').strip().lower()
         codes['fol'] = by_name.get(n) or _code(fol.name, taken)
-        for e in entries:
-            if (e.get('steamId') and e.get('steamId') == getattr(fol, 'sid', None)) or (e.get('name') or '').strip().lower() == n:
-                country = e.get('country')
-                team = ((e.get('look') or {}).get('tag')) or None
-                break
-        prof = w.profile(getattr(fol, 'sid', None))      # (their driver page, fetched once: team and flag)
-        if prof:
-            country = country or prof.get('country')
-            team = team or ((prof.get('look') or {}).get('tag')) or None
-        if not country:
-            for x in held.get('live') or ():
-                if (x.get('name') or '').strip().lower() == n:
-                    country = x.get('country')
-                    break
+        f = who_facts(w, fol.name, getattr(fol, 'sid', None), entries, held)
+        country, team, sub = f['country'], f['team'], f['sub']
 
     if a.s.get('streamOverlay'):                 # (the overlay for OBS from this PC: broadcastfeed.py)
         from . import broadcastfeed
@@ -1279,12 +1358,19 @@ def overlay(ig):
         return col(sp(fill=1), row(sp(fill=1), move, sp(fill=1)), sp(fill=1))
     if g == 'off':
         return col(sp(fill=1), row(menu, sp(fill=1)) if menu else None)
+    # (the REPLAY bug says whose run: their flag, name, team; a Twitch subscriber's name in purple)
+    kit.update(who=lambda nm, sid: who_facts(w, nm, sid, entries, held), flag=_flag, TWITCH=TWITCH)
     bug, wipe = tvshow.replay_bug(w, now, kit)      # (TV's replay: the REPLAY bug, the wipe in and out)
     if bug is not None:
         # TV's replay on screen: REPLAY alone, nothing else over it, the times, the splits and the tower back with the
         # live stage (the user, 1 Dec 2026: "During replay maybe lets remove all overlays ... bring back when it goes
-        # back to live")
-        clean = col(row(sp(fill=1), bug, sp(fill=1)), sp(fill=1))
+        # back to live"); two runs compared: their lines' window, bottom right
+        clip = tvshow.director.clip
+        try:
+            cmpw = _compare_window(clip, now) if clip is not None and clip.cmp else None
+        except Exception:
+            cmpw = None
+        clean = col(row(sp(fill=1), bug, sp(fill=1)), sp(fill=1), row(sp(fill=1), cmpw) if cmpw else None)
         if wipe is not None:
             return stack(dict(clean, al='f', va='f'), dict(wipe, al='f', va='f'))
         return clean
@@ -1328,7 +1414,7 @@ def overlay(ig):
         for c in held.get('cars') or ():           # (an event of many cars: the followed one's own)
             if fol.car and (c.get('name') or '').lower() == fol.car.lower():
                 car_id = c.get('id') or car_id
-        bottom = row(corner, sp(fill=1), _dash(dash, car_id), sp(20), _driver_bar(w, fol, now, codes, country, team, car_id),
+        bottom = row(corner, sp(fill=1), _dash(dash, car_id), sp(20), _driver_bar(w, fol, now, codes, country, team, car_id, sub=sub),
                      va='b')
     else:
         waiting = w.why_waiting(rows)

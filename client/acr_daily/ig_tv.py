@@ -67,15 +67,27 @@ def start(ig):
         ig.say(_('TV'), [_('No daily today to watch.')])
         return
     a.tv = {'on': True, 'slot': slot, 'empty_at': None, 'move': None, 'asked': time.monotonic()}
+    _forget_replays()                        # (TV's replays: kept from now to TV off, whatever daily it moves to)
     _watch(ig, slot)
     a.tv.pop('setup', None)                  # (by hand: a refusal is said, not asked again)
 
 
 def stop(a):
     t = state(a)
+    was = bool(t and t.get('on'))
     if t:
         t['on'] = False
         t['move'] = None
+    if was:
+        _forget_replays()
+
+
+def _forget_replays():
+    try:
+        from .tvshow import director
+        director.forget()
+    except Exception:
+        pass
 
 
 def _watch(ig, slot, now=None):

@@ -1407,7 +1407,7 @@ class TvReplayChoice(unittest.TestCase):
                                      pending=[], now_line=None, speaking=lambda now: False,
                                      stop=lambda: None, push=lambda *a, **k: None)
         self.d = tvshow.Director()
-        self.d.keep = lambda drivers: None
+        self.d.keep = lambda *a: None
 
     def test_waits_for_the_call(self):
         self.d.note('big_moment', 7, 30000, 100.0)
@@ -1436,6 +1436,104 @@ class TvReplayChoice(unittest.TestCase):
         self.d.note('big_moment', 7, 100000, 100.0 + self.tv.CLIP_SAME_S + 5)
         self.d.tick(self.w, self.booth, 100.0 + self.tv.CLIP_SAME_S + 9)
         self.assertIsNotNone(self.d.clip)
+
+
+def _run(did, name, kmh_at, length=1000.0, dt=20):
+    """A kept-like run along a straight road on x (its speed, km/h, a function of the metres): poses every dt ms."""
+    s, x, t = [], 0.0, 0
+    while x < length:
+        s.append((t, x, 0.0, 0.0, 0.0, 0.0, 0.0))
+        x += kmh_at(x) / 3.6 * dt / 1000.0
+        t += dt
+    return SimpleNamespace(id=did, name=name, car='Lancia Delta S4', sid=str(did), fin_ms=t, rpm_top=7000, dash=[],
+                           standing=False, run=1, trace=SimpleNamespace(s=s, ms=[p[0] for p in s]))
+
+
+class _Road:
+    """A straight 1000 m road on x, a point every 5 m (as judge.Route: points, cum, length, nearest)."""
+
+    def __init__(self):
+        self.points = [(i * 5.0, 0.0) for i in range(201)]
+        self.cum = [i * 5.0 for i in range(201)]
+        self.length = 1000.0
+
+    def nearest(self, x, z, idx=None):
+        return max(0, min(200, int(round(x / 5.0)))), abs(z)
+
+
+class TvReplaysKept(unittest.TestCase):
+    """TV's replays kept from TV on to TV off, by stage (the user, 3 Dec 2026: "if i see some nice scene replay in Daily
+    1, then automove to Daily 2, then automove to Daily 1, i still should be able to see replays from old Daily 1"),
+    two of them compared side by side, and the REPLAY bug saying whose run it is."""
+
+    def setUp(self):
+        from acr_daily import tvshow
+        self.tv = tvshow
+        self.d = tvshow.Director()
+
+    def test_runs_kept_by_stage_and_their_moments(self):
+        a = _run(7, 'Kalle', lambda x: 90.0)
+        self.d.note('impact', 7, 20000, 10.0)
+        self.d.keep([a], 'daily:1')
+        b = _run(8, 'Ott', lambda x: 90.0)
+        self.d.keep([b], 'daily:2')
+        self.assertEqual([k.name for k in self.d.here('daily:1')], ['Kalle'])
+        self.assertEqual(self.d.here('daily:1')[0].marks, [(20000, 'impact')])
+        self.assertEqual([k.name for k in self.d.here('daily:2')], ['Ott'])
+        self.d.forget()
+        self.assertEqual(self.d.here('daily:1'), [])
+
+    def test_a_quiet_stage_shows_its_own_earlier_moment(self):
+        a = _run(7, 'Kalle', lambda x: 90.0)
+        self.d.note('impact', 7, 20000, 10.0)
+        self.d.keep([a], 'daily:1')
+        self.d.moments = []
+        self.d.keep([_run(8, 'Ott', lambda x: 90.0)], 'daily:2')
+        ch = {'id': 'daily:1'}
+        w = SimpleNamespace(tv=True, replay=None, target=None, drivers=lambda: [], followed=lambda: None,
+                            ch=lambda: ch, judge=lambda: None)
+        pushed = []
+        booth = SimpleNamespace(rnd=random.Random(1), pending=[], now_line=None, speaking=lambda now: False,
+                                stop=lambda: None, push=lambda ev, *a, **k: pushed.append(ev), bank=None)
+        self.tv.show.since = -1e9
+        self.tv.RECALL_P, keep = 1.0, self.tv.RECALL_P
+        try:
+            self.d.tick(w, booth, 1000.0)
+        finally:
+            self.tv.RECALL_P = keep
+        self.assertIsNotNone(self.d.clip)
+        self.assertEqual((self.d.clip.name, self.d.clip.kind), ('Kalle', 'crash'))
+        self.assertEqual(pushed[:2], ['replay_intro', 'replay_crash'])
+
+    def test_two_runs_compared_where_they_differ(self):
+        fast = _run(7, 'Kalle', lambda x: 100.0)
+        slow = _run(8, 'Ott', lambda x: 60.0 if 500 <= x <= 700 else 100.0)
+        got = self.tv.compare_work(_Road(), [slow, fast])
+        self.assertEqual(got['state'], 'ready')
+        self.assertEqual([k.name for k in got['runs']], ['Kalle', 'Ott'])
+        self.assertGreater(got['times'][1] - got['times'][0], self.tv.COMPARE_MIN_MS)
+        sec = got['sec']
+        self.assertTrue(450 <= sec['km0'] * 1000 <= 700, sec)
+        w = SimpleNamespace(replay=None, target=None)
+        self.assertTrue(self.d.compare(w, None, got, 50.0))
+        c = self.d.clip
+        self.assertEqual(c.kind, 'compare')
+        self.assertEqual([p.id for p in c.driver.pair], [self.tv.REPLAY2_ID])
+        self.assertEqual(c.cmp['names'], ['Kalle', 'Ott'])
+
+    def test_the_replay_bug_says_whose_run(self):
+        from acr_daily import ingamekit as k
+        kit = {'box': k.box, 'col': k.col, 'row': k.row, 'sp': k.sp, 'size': k.size, 'stack': k.stack, 'txt': k.txt,
+               'NAVY': '0A1428', 'RED': 'E30613', 'WHITE': 'FFFFFF', 'SOFT': 'AAAAAA', 'TWITCH': 'BF94FF',
+               'who': lambda name, sid: {'country': None, 'team': 'ACR', 'sub': True}}
+        c = self.tv.Clip(SimpleNamespace(sid='5'), 'crash', 'Kalle Rovanperä', 0.0, None, 0.5)
+        tag = self.tv.replay_tag(c, kit)
+        words = json.dumps(tag, ensure_ascii=False)
+        for w in ('REPLAY', 'KALLE ROVANPERÄ', 'ACR', 'BF94FF'):
+            self.assertIn(w, words)
+        heights = [x['h'] for x in tag['c'] if x.get('t') == 'size']
+        self.assertEqual(heights, [self.tv.TAG_H, self.tv.TAG_H])      # (the word's box and the name's: one height)
+        self.assertTrue(all(x['c'].get('sk') == self.tv.TAG_SK for x in tag['c'] if x.get('t') == 'size'))
 
 
 def _node(*a, **k):

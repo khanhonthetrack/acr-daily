@@ -382,7 +382,9 @@ class GhostOverlay:
         rp = getattr(getattr(self.app, 'watch', None), 'replay', None) if self._watching() else None
         if rp is not None and hasattr(rp, 'arm'):
             rp.arm(f)                                   # (it plays once you are at its start line)
-        others = [rp] if rp is not None else live.others() if live is not None else []
+        # (TV's comparison of two runs: the other car beside it, tvshow.Director.compare)
+        others = ([rp] + list(getattr(rp, 'pair', None) or ())) if rp is not None else \
+            live.others() if live is not None else []
         if not others:
             self.status = _('Nobody else on %s right now%s') % (f.track, self._live_note())
             if self._ingame_cfg():
@@ -596,7 +598,7 @@ class GhostOverlay:
             if self._watching() and getattr(self.app.watch, 'tv', False):
                 # (TV: one more of each made ahead, for its replay's car: a car made at the cut was a hitch there; the
                 # user, 1 Dec 2026: "The TV replay scene change is a bit lagging")
-                warm = {cls: min(MAX_REAL + 1, n + 1) for cls, n in warm.items()}
+                warm = {cls: min(MAX_REAL + 2, n + 2) for cls, n in warm.items()}   # (two: a comparison's)
             # ... and their names, for the game to draw over them (whether one is in sight: the stretch of road
             # between, gc.in_sight; "show through trees and hills" shows them all; near and in front: the mod's)
             names = {cid: (label, colour, bool(seen or cfg.get('always')), self._flag_png(countries.get(cid)))
