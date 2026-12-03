@@ -35,6 +35,7 @@ AERIAL_STEP_M, AERIAL_MAX = 25.0, 600       # the whole road for the flyover whi
 GRACE_S = 15.0                    # a driver just heard: the website's list may not name them yet (in_event)
 LIST_STALE_S = 60.0               # the website's live list older than this is not known (in_event: the relay's room alone)
 AUTO_DRIVER_S = 40.0              # AUTO driver: another driver at most this often
+PARKED_S = 20.0                   # TV: every car standing at its start this long -> the studio until one moves
 # the spectator menu's lines (Up / Down between them, Left / Right change them, Select / Back close it)
 MENU = ('driver', 'camera', 'auto_driver', 'graphics', 'splits', 'commentary')
 # the commentators (commentator.py): voice and words, voice only, off (SETTINGS > Commentary keeps the same)
@@ -50,6 +51,10 @@ def before_start(d):
 
 
 class Watch:
+    tv = False
+    start_parked = False
+    _parked_since = None
+
     def __init__(self, app):
         self.app = app
         self.on = False
@@ -85,6 +90,8 @@ class Watch:
         self.menu, self.shot = None, None
         self.replay = None                    # (a TV replay left from the stage before: not on this one)
         self.tv = False                       # (TV's: ig_tv.py, set by ig_watch.start)
+        self.start_parked = False             # (TV: every car waiting at its start: the studio meanwhile, followed())
+        self._parked_since = None
         if self.copilot():                    # (COPILOT's co-driver: in the car, beside the driver, as the real one)
             self.cam = CAMS.index('seat')     # (the passenger seat: next to the driver, not between the headrests)
             self.graphics = 'off'
@@ -403,6 +410,8 @@ class Watch:
         # the stage is still left at once, below)
         from . import commentator
         hold = commentator.talking(now)
+        if self._parked_at_start(ds, now, hold):
+            return None                              # (TV: the studio and the flyover while they wait; start_parked)
         if self.auto_driver and ds and now - self._auto_at >= AUTO_DRIVER_S and not hold:
             self._auto_at = now
             best = None
@@ -444,6 +453,24 @@ class Watch:
             self.target, self._lost_at = ds[0].id, None
             return ds[0]
         return None
+
+    def _parked_at_start(self, ds, now, hold):
+        """TV: every car on the stage standing still at its start line (not timed yet, not moving) for PARKED_S: not
+        followed (the TV watch of 3 Dec 2026: one car at 0:00.0 on screen, cockpit camera, for minutes). The studio's
+        pages and the flyover meanwhile (ig_watch, ghostui); back to the car once it moves. -> True while so."""
+        if getattr(self, 'replay', None) is not None:
+            return False                             # (a TV replay on: its cars; the wait kept as it was for after it)
+        live = [d for d in ds if not getattr(d, 'tv_clip', False)]
+        waiting = bool(live) and getattr(self, 'tv', False) and all(
+            before_start(d) and getattr(d, 'standing', False) and not getattr(d, 'pre', False) for d in live)
+        if not waiting:
+            self._parked_since, self.start_parked = None, False
+            return False
+        if getattr(self, '_parked_since', None) is None:
+            self._parked_since = now
+        if not getattr(self, 'start_parked', False) and now - self._parked_since >= PARKED_S and not hold:
+            self.start_parked = True                 # (not mid-line: the cut after it)
+        return self.start_parked
 
     def why_waiting(self, rows):
         """The broadcast's line while no car is followed: why, as far as known (a friend, 24 Nov 2026: "it just stays

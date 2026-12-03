@@ -1425,7 +1425,7 @@ def overlay(ig):
                      va='b')
     else:
         waiting = w.why_waiting(rows)
-        if not any(r.get('driver') for r in rows) and g == 'full':
+        if (not any(r.get('driver') for r in rows) or getattr(w, 'start_parked', False)) and g == 'full':
             # (nobody to show: the studio in the middle of the screen, the classification and the stage in turn)
             mid = row(sp(fill=1), _studio(w, entries, now, waiting), sp(fill=1))
             # (a driver's team radio over the studio too: a message recalled in a quiet moment had no card, the user,

@@ -649,12 +649,22 @@ class Moments(unittest.TestCase):
         self.assertNotIn('laugh_lead', [e for e, _t in self.run_out(seconds=6)])
 
     def test_a_laugh_at_a_chats_punchline(self):
-        self.bank.scenes = {'tea': scene_of('tea', 'any', 3)}
+        s = self.bank.scenes = {'tea': scene_of('tea', 'any', 3)}
+        s['tea']['lines'][1]['t'] = 'Hahaha! Not the biscuits.'      # (a joke in it: someone laughs already)
         self.zero()
         self.b.welcomed, self.b.last_end = True, self.t[0] - 100.0
         self.b.look({'ch': {}, 'car': None}, self.t[0])
         said = [e for e, _t in self.run_out(seconds=10)]
         self.assertEqual(said, ['scene', 'scene', 'scene', 'laugh_colour'])   # (David said the last line: Ava laughs)
+
+    def test_no_laugh_after_a_serious_chat(self):
+        # (how sim racers train, then "Ha! That's terrible!": the TV watch of 3 Dec 2026)
+        self.bank.scenes = {'tea': scene_of('tea', 'any', 3)}
+        self.zero()
+        self.b.welcomed, self.b.last_end = True, self.t[0] - 100.0
+        self.b.look({'ch': {}, 'car': None}, self.t[0])
+        said = [e for e, _t in self.run_out(seconds=10)]
+        self.assertEqual(said, ['scene', 'scene', 'scene'])
 
     def test_the_time_of_year_and_the_day(self):
         self.assertEqual(cm.season_of(day(2026, 12, 1)), 'christmas')

@@ -1316,7 +1316,7 @@ class Booth:
                 self.push('reporter_thanks', now, prio=item['prio'], chain=True, exp=exp)
             return True
         if item['event'] == 'scene':                     # (its last line: the other one laughs, now and then)
-            if self.rnd.random() < SCENE_LAUGH_P:
+            if self.rnd.random() < SCENE_LAUGH_P and self._scene_is_fun(line):
                 self._laugh_at(line, now, item['prio'], exp)
             return True
         if item.get('then'):                             # (David asked her: Ava answers)
@@ -1378,6 +1378,14 @@ class Booth:
             self.push(ev_next, now, prio=item['prio'], chain=True, exp=12.0, line=rest[0], rest=rest[1:],
                       rest_event=ev_next, vals=item.get('vals'))
         return False
+
+    def _scene_is_fun(self, line):
+        """A chat with a joke in it: someone in it laughs already ("Hahaha!"). A serious one (how sim racers train) had
+        "Ha! That's terrible!" after it, the TV watch of 3 Dec 2026. Scenes don't say otherwise what they are."""
+        s = (getattr(self.bank, 'scenes', None) or {}).get(line.get('sc')) if self.bank is not None else None
+        if not s:
+            return True                                  # (not known: as before)
+        return any(LAUGHING.match(x.get('t') or '') or LAUGHING.match(x.get('t2') or '') for x in s['lines'])
 
     def _laugh_at(self, line, now, prio, exp):
         """The other one laughing at this line (not at a laugh)."""

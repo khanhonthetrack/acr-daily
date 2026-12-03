@@ -93,6 +93,11 @@ class Heard:
 
 class Modes(unittest.TestCase):
     def setUp(self):
+        # (other tests' tkinter variables left in reference cycles: collected here, on the main thread. Collected in a
+        # booth / TV thread instead, Tcl aborts the whole run: "Tcl_AsyncDelete: async handler deleted by the wrong
+        # thread", 3 Dec 2026)
+        import gc
+        gc.collect()
         self.clock = Clock()
         p = mock.patch('time.monotonic', self.clock)
         p.start()
@@ -313,7 +318,9 @@ class Modes(unittest.TestCase):
             sc = self.bank.scenes[x['sc']]
             self.assertIn(sc['when'], self.booth.when({'ch': stage_ch(), 'car': None}, t0))
             got = [y for _t, y in self.lines if _t >= t0 and y.get('sc') == x['sc']][:len(sc['lines'])]
-            self.assertEqual([y['n'] for y in got], list(range(len(got))))
+            # (in order; two lines said at once are one clip of the pack, the second's number not there: 0..6, 8)
+            want = [y['n'] for y in sorted(sc['lines'], key=lambda y: y['n'])][:len(got)]
+            self.assertEqual([y['n'] for y in got], want)
 
     def test_copilot_is_quiet(self):
         ev = dict(held_of(stage_ch('cp:9')), kind='copilot', eventId=9)
