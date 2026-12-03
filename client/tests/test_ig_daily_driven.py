@@ -28,5 +28,34 @@ class DriveButton(unittest.TestCase):
         prep.assert_not_called()
 
 
+class RemixBanner(unittest.TestCase):
+    def test_the_remix_card_has_its_picture(self):
+        # (3 Dec 2026: the card held picture()'s path as it is, no node, so the game drew no banner)
+        ig = mock.Mock()
+        hc = ig.app.hardcore
+        hc.day, hc.board, hc.phase = {'on': True}, None, 'idle'
+        hc.driven.return_value = False
+        hc.status.return_value = ''
+        ig.app.s = {}
+        with mock.patch.object(ig_daily, 'picture', return_value='C:/pics/remix-594x300-f.png'):
+            card = ig_daily.hc_card(ig, 594)
+        found = []
+
+        def walk(n):
+            if isinstance(n, dict):
+                if n.get('t') == 'img':
+                    found.append(n.get('src'))
+                    return
+                for v in n.values():
+                    walk(v)
+            elif isinstance(n, (list, tuple)):
+                for v in n:
+                    walk(v)
+            else:
+                self.assertNotEqual(n, 'C:/pics/remix-594x300-f.png', 'the path itself, not a picture')
+        walk(card)
+        self.assertIn('C:/pics/remix-594x300-f.png', found)
+
+
 if __name__ == '__main__':
     unittest.main()

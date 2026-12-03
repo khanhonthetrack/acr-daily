@@ -53,7 +53,9 @@ def hc_card(ig, w, **o):
               txt(rules, 16, 'semi', SOFT, sp=60, sh=True),
               pad=[22, 18, 22, 16], al='f', va='f')
     # (REMIX's own banner, the website's: five remixed stages in slices; the user, 3 Dec 2026)
-    head = stack(picture('remix', w, 300), top)
+    # (picture() is the file's path: a page's node only through img(). The bare path was no node, so the card showed
+    # no banner at all, 3 Dec 2026)
+    head = stack(img(picture('remix', w, 300), w, 300), top)
     if st:
         what = st.get('car', '') + ('  ·  %s' % st['carClass'] if st.get('carClass') else '')
         cond = ' · '.join(x for x in ('%.1f KM' % (st['lengthM'] / 1000) if st.get('lengthM') else '',
