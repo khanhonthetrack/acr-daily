@@ -123,6 +123,8 @@ import { timeTrialPage } from './timetrialpage.js';
 import { copilotApi, copilotTick } from './copilot.js';
 import { hardcoreApi, hardcoreTick } from './hardcore.js';
 import { remixApi } from './remixstages.js';
+import { stageVotesApi } from './stagevotes.js';
+import { remixerPage } from './remixerpage.js';
 import { casualApi, casualPage, casualTick } from './casual.js';
 
 /** 1V1s and cups (the cron, every 5 minutes): challenges expire, matches open and are settled, rounds move on.
@@ -1931,6 +1933,7 @@ async function route(req, env, ctx, L) {
         { json, err, admin: isAdmin(req, env) });
       if (res) return res;
     }
+    if (path === '/remixer') return html(inLang(L, () => remixerPage(env)));   // ACR Remixer: the stages drivers liked (src/remixerpage.js)
     if (path === '/donate') return html(inLang(L, () => donatePage(env)));   // support ACR Daily (src/donatepage.js)
     if (path === '/liveries') return html(inLang(L, () => liveriesPage(env)));   // the drivers' liveries (src/liverypage.js)
     if (path.startsWith('/api/replays')) {             // REPLAYS: proofs of a run, shared runs (src/replays.js)
@@ -1991,6 +1994,10 @@ async function route(req, env, ctx, L) {
     if (path === '/live') return Response.redirect(url.origin + '/', 302);   // (the LIVE page is gone: the stage maps show who drives)
     if (path === '/api/tt' || path.startsWith('/api/tt/')) {   // the weekly time trial (src/timetrial.js)
       const res = await ttApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url), Date.now(), ttDeps(env));
+      if (res) return res;
+    }
+    if (path === '/api/remixer' || path === '/api/stages/vote') {   // stage scores, ACR Remixer's ranking (src/stagevotes.js)
+      const res = await stageVotesApi(req, env, path, await playerFrom(req, env), sameSite(req, url), Date.now(), { json, err });
       if (res) return res;
     }
     if (path === '/api/remix') {                         // remixed stages for organizers (src/remixstages.js)

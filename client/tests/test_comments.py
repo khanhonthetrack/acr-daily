@@ -176,6 +176,71 @@ class Offers(unittest.TestCase):
         questionnaire.back(a)
         self.assertEqual((a.quiz['tab'], a.quiz['a']), ('question', 0))   # (the answer kept)
 
+    def test_the_stage_scored_1_to_10(self):
+        """The user, 3 Dec 2026: "in the post-race interview ... a question how would you vote this stage from 1 to 10":
+        on the first step, optional, sent with SEND (api.stage_vote) before the rest; a text-only interview has it above
+        the line; REMIX's (kind 'hc', no comments on it) is the score alone."""
+        from acr_daily import ingamekit as k, questionnaire
+        import json
+        kit = {'box': k.box, 'col': k.col, 'row': k.row, 'sp': k.sp, 'size': k.size, 'txt': k.txt, 'edit': k.edit,
+               'primary': k.primary, 'quiet': k.quiet, 'btn': k.btn,
+               'c': {n: 'FFFFFF' for n in ('WHITE', 'SOFT', 'PANEL', 'PANEL2', 'LINE2', 'ACC', 'BG', 'BAD')}}
+        a = bare_app()
+        a.api.comment = mock.Mock(return_value={'comment': {}})
+        a.api.stage_vote = mock.Mock(return_value={'score': 8})
+        questionnaire.offer(a, {'on': DAY + '/1', 'what': 'SS1', 'kind': 'daily', 'short': 'SS1'})
+        page = json.dumps(questionnaire.panel(a, kit))
+        self.assertIn('quiz:rate:1', page)
+        self.assertIn('quiz:rate:10', page)
+        questionnaire.rate(a, 8)
+        questionnaire.rate(a, 11)                                   # (not a score: kept as it was)
+        self.assertEqual(a.quiz['score'], 8)
+        with mock.patch('acr_daily.questionnaire.threading.Thread', **SYNC):
+            questionnaire.send(a, lambda fn, *x: fn(*x))            # (the score alone is something to send)
+        a.api.stage_vote.assert_called_once_with(DAY + '/1', 8)
+        a.api.comment.assert_not_called()
+        self.assertIsNone(questionnaire.pending(a))
+        # another event's interview: the score above the line
+        questionnaire.offer(a, {'on': 'event:12/0', 'what': 'SS1', 'kind': 'league', 'short': 'SS1'})
+        page = json.dumps(questionnaire.panel(a, kit))
+        self.assertIn('quiz:rate:5', page)
+        self.assertIn('quiz.words', page)
+        questionnaire.rate(a, 5)
+        questionnaire.rate(a, 5)                                    # (picked again: taken back)
+        self.assertIsNone(a.quiz['score'])
+        questionnaire.rate(a, 4)
+        a.api.stage_vote.reset_mock()
+        with mock.patch('acr_daily.questionnaire.threading.Thread', **SYNC):
+            questionnaire.later(a)                                  # (LATER: the score still sent, on its own)
+        a.api.stage_vote.assert_called_once_with('event:12/0', 4)
+        # a score the server refuses (an old server, too late): the comment still goes, the interview done
+        questionnaire.offer(a, {'on': DAY + '/2', 'what': 'SS2', 'kind': 'daily', 'short': 'SS2'})
+        a.api.stage_vote.side_effect = Exception('not found')
+        questionnaire.pick(a, 0)
+        questionnaire.rate(a, 7)
+        with mock.patch('acr_daily.questionnaire.threading.Thread', **SYNC):
+            questionnaire.send(a, lambda fn, *x: fn(*x))
+        a.api.comment.assert_called_once_with(DAY + '/2', None, mock.ANY, 0)
+        self.assertIsNone(questionnaire.pending(a))
+        a.api.stage_vote.side_effect = None
+        a.api.comment.reset_mock()
+        # REMIX: the score alone, no comment, no voice, no box to type in
+        a.api.stage_vote.reset_mock()
+        questionnaire.offer(a, {'on': 'hc:2026-12-03', 'what': 'REMIX · DNF', 'kind': 'hc', 'short': 'REMIX'})
+        page = json.dumps(questionnaire.panel(a, kit))
+        self.assertIn('quiz:rate:3', page)
+        for no in ('quiz.words', 'quiz:rec', 'quiz:pick:'):
+            self.assertNotIn(no, page)
+        self.assertIsNone(questionnaire.hotkey(a))
+        with mock.patch('acr_daily.questionnaire.threading.Thread', **SYNC):
+            questionnaire.send(a, lambda fn, *x: fn(*x))
+        self.assertEqual(a.quiz['err'], 'Score the stage first.')
+        questionnaire.rate(a, 9)
+        with mock.patch('acr_daily.questionnaire.threading.Thread', **SYNC):
+            questionnaire.send(a, lambda fn, *x: fn(*x))
+        a.api.stage_vote.assert_called_once_with('hc:2026-12-03', 9)
+        a.api.comment.assert_not_called()
+
     def test_next_on_the_voice_step_stops_a_recording(self):
         from acr_daily import questionnaire
         a = bare_app()
@@ -294,7 +359,7 @@ class Offers(unittest.TestCase):
         self.assertEqual(z['tab'], 'text')
         with mock.patch('acr_daily.questionnaire.threading.Thread', **SYNC):
             questionnaire.send(a, lambda fn, *x: fn(*x))
-        self.assertEqual(z['err'], 'Write a line first.')
+        self.assertEqual(z['err'], 'Score the stage or write a line first.')   # (its score: 3 Dec)
         questionnaire.text(a, 'Tricky jump at the end')
         with mock.patch('acr_daily.questionnaire.threading.Thread', **SYNC):
             questionnaire.send(a, lambda fn, *x: fn(*x))

@@ -222,9 +222,13 @@ class Hardcore:
             self.final = _('REMIX: not sent: sign in with Steam.')
             return
 
+        cid = (self.ch or {}).get('id') or result.get('challengeId')
+
         def go():
+            sent = False
             try:
                 r = a.api.hardcore_run(result)
+                sent = True
                 if r.get('status') == 'finished':
                     text = _('REMIX: you made it. P%s of %s.') % (r.get('rank'), r.get('drivers'))
                     if r.get('credits'):
@@ -236,6 +240,13 @@ class Hardcore:
                 text, said = _('REMIX: not sent: %s') % e, _('NOT SENT')
 
             def shown():
+                if sent and is_hc(cid):
+                    # its score, 1 to 10, as after any run (the user, 3 Dec 2026: "how would you vote this stage from
+                    # 1 to 10"): REMIX's interview is that alone (questionnaire.RATE_ONLY); the ranking on /remixer
+                    try:
+                        a.offer_comment(cid, 'REMIX · %s' % said, 'hc', 'REMIX')
+                    except Exception:
+                        pass
                 t = (getattr(a, 'tt', None) or {}).get(self.SLOT)
                 if t is not None:
                     t['said'] = said

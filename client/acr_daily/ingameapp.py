@@ -562,6 +562,8 @@ class InGameApp:
             what, _sep2, n = arg.partition(':')
             if what == 'pick' and n.isdigit():
                 questionnaire.pick(self.app, int(n))
+            elif what == 'rate' and n.isdigit():  # (the stage's score, 1 to 10: questionnaire.rate)
+                questionnaire.rate(self.app, int(n))
             elif what == 'next':                  # (the answer picked: on to the comment box)
                 questionnaire.next_step(self.app)
             elif what == 'back':

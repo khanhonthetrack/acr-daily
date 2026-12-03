@@ -747,6 +747,12 @@ class Api:
             body.update(q=q, a=int(a))
         return self._req('POST', '/api/comments', body, auth=True)
 
+    def stage_vote(self, on, score):
+        """My score, 1 to 10, of the stage of a run of mine (on: as comment's, or REMIX's 'hc:2026-12-03'): {stage,
+        track, score, n, avg}. Given again: the new one in its place (server src/stagevotes.js; the ranking on
+        /remixer)."""
+        return self._req('POST', '/api/stages/vote', {'on': on, 'score': int(score)}, auth=True)
+
     def comment_voice(self, on, wav_bytes):
         """The post-race interview's voice message on a run (a mono 16-bit WAV, 20 s at most: radio.py records it):
         {voice: {on, ms}}. Sent again: the new one in its place."""

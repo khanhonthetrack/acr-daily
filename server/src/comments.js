@@ -158,7 +158,7 @@ export function parseTarget(on) {
 }
 
 /** May driver `sid` comment on `t` now? -> {} (yes; for an event {ev}) or {error, status}. */
-async function mayComment(env, t, sid, now) {
+export async function mayComment(env, t, sid, now) {
   if (t.kind === 'daily') {
     if (t.date > dayOf(now) || t.date < dayOf(now - DAY)) return { error: 'too late to comment on that daily', status: 409 };
     // a run on its board (a time, a DNF, an invalid one: DNF there), or a start (a DNF there after an hour); not a

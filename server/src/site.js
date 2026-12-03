@@ -214,6 +214,8 @@ footer p{color:var(--fg2);font-size:14px;max-width:34ch}
 .hcbanner p{margin:0 0 16px;max-width:52ch;color:#d6d6db}
 .hcbanner .cite{display:block;padding-top:9px;border-top:1px solid #ffffff26;font:500 12px/1.4 'Barlow',sans-serif;color:#a9a9b2}
 .hcbanner .cite a{color:#fff}
+.hcbanner .hctop{display:inline-block;margin:0 0 12px;color:#FFD60A;font:600 14px/1.2 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.hcbanner .hctop:hover{color:#fff}
 .hcmap .hcwait{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:var(--fg3);border:1px dashed var(--line2)}
 @media (max-width:700px){.hcbanner{min-height:180px;padding:16px 16px 12px}.hcbanner h2{font-size:44px}}
 @media (max-width:860px){
@@ -496,10 +498,12 @@ ${STAGE_MAP_JS()}
   function hcBanner(){var b=el('div','hcbanner');b.appendChild(el('div','kick',${tq('Daily hardcore stage')}));
     var h=el('h2');h.appendChild(document.createTextNode('ACR-'));h.appendChild(el('span',null,'REMIXER'));b.appendChild(h);
     b.appendChild(el('p',null,${tq("Every day a new stage, cut from the game's own roads and joined in an order nobody has driven.")}));
+    // (the stages the drivers scored best, and DRIVE IT: COMMUNITY's ACR Remixer, src/remixerpage.js)
+    var top=el('a','hctop',${tq('The best remixes, as the drivers scored them')}+'  →');top.href='/remixer';b.appendChild(top);
     var c=el('span','cite');c.appendChild(document.createTextNode(${tq('Stages made with ACR Remixer by hiro98 and contributors (GPL-3.0):')}+' '));
     var a=el('a',null,'github.com/vale981/acr-remixer');a.href='https://github.com/vale981/acr-remixer';a.target='_blank';a.rel='noopener';
     c.appendChild(a);b.appendChild(c);return b}
-  // REMIX's map: the route the first app sent (asked again each minute until there is one); the drivers every 3 s
+  // REMIX's map: the route the first app sent (asked again each minute until there is one); the drivers every 8 s
   var hcMap=null,hcLiveN=0;
   function hcRoute(day,mb){get('/api/hardcore/route?date='+day).then(function(r){
       if(!hcMap||hcMap.box!==mb)return;

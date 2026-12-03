@@ -37,6 +37,7 @@ def words(d, lang=None):
     return (d or {}).get(lang) or (d or {}).get('en') or ''
 
 
+RATE_ONLY = ('hc',)               # REMIX's daily: its score alone, 1 to 10 (no comments on it: hardcore.py on_result)
 FULL_KINDS = ('daily', 'live')    # the whole interview (question, voice, text): a daily and a ranked stage only (the user,
                                   # 2 Dec 2026: "only daily and ranked get 3 questions. The rest gets only 1 question (text
                                   # a comment about the stage)")
@@ -73,6 +74,7 @@ def offer(app, o, title=None, early=False):
             if z.get('state') == 'queued':            # (SEND pressed before the run was in: sent now)
                 pump(app)
         return
+    rate_only = o.get('kind') in RATE_ONLY
     full = o.get('kind') in FULL_KINDS
     q = question_for(o['on']) if full else None
     full = full and q is not None
@@ -88,12 +90,14 @@ def offer(app, o, title=None, early=False):
     app.quiz = {'on': o['on'], 'what': o['what'], 'kind': o['kind'], 'short': o['short'],
                 'title': title or _('%s · YOUR RUN') % o['short'], 'q': q['id'] if full else None, 'a': None,
                 'state': 'ask', 'err': None, 'step': 'answer', 'text': before, 'before': before,
-                'tab': 'question' if full else 'text', 'full': full, 'voice': None, 'ready': not early}
+                'tab': 'question' if full else 'text', 'full': full, 'voice': None, 'ready': not early,
+                'score': None, 'rate_only': rate_only}
 
 
 def _filled(z):
     words = (z.get('text') or '').strip()
-    return z.get('a') is not None or bool(z.get('voice')) or (bool(words) and words != (z.get('before') or '').strip())
+    return z.get('a') is not None or bool(z.get('voice')) or bool(z.get('score')) or \
+        (bool(words) and words != (z.get('before') or '').strip())
 
 
 def _app_ui(app):
@@ -142,6 +146,14 @@ def pick(app, i):
     q = by_id(z['q']) if z else None
     if q and 0 <= i < len(q['a']):
         z['a'] = i
+
+
+def rate(app, n):
+    """The stage's score, 1 to 10 (the user, 3 Dec 2026: "a question how would you vote this stage from 1 to 10"):
+    on the interview's first step, or a text-only one's, or REMIX's alone; the same again: taken back."""
+    z = pending(app)
+    if z and 1 <= n <= 10:
+        z['score'] = None if z.get('score') == n else n
 
 
 TABS = ('question', 'voice', 'text')   # the interview's steps, in order (1 of 3, 2 of 3, 3 of 3)
@@ -198,7 +210,7 @@ def hotkey(app):
     binding (like F9 in my case)"): on the text, or a text-only interview, the box to type in (opened by the mod:
     stage_state's 'act'); else the voice message, recorded or stopped. -> 'type', 'rec' or None (none up)."""
     z = pending(app)
-    if z is None:
+    if z is None or z.get('rate_only'):
         return None
     if not z.get('full', True) or z.get('tab') == 'text':
         return 'type'
@@ -268,11 +280,24 @@ def text(app, words):
         z['text'] = ' '.join(str(words or '').split())[:MAX]
 
 
+def _vote(app, on, score):
+    """The stage's score to the server (src/stagevotes.js) -> None, or why not (kept to itself: a score is a bonus)."""
+    try:
+        app.api.stage_vote(on, score)
+        return None
+    except Exception as e:                          # (ApiError: not a run of mine, an old server; the network)
+        return str(e)
+
+
 def later(app):
     z = getattr(app, 'quiz', None)
     m = getattr(app, '_mic', None)
     if m is not None:                               # (put away while recording: the microphone off)
         m.stop()
+    if z and z.get('score') and z.get('ready', True) and z.get('state') in ('ask', 'failed'):
+        # (a score picked, then LATER: it is still sent, on its own; the rest put away as before. A review, 3 Dec 2026)
+        on, score = z['on'], z['score']
+        threading.Thread(target=lambda: _vote(app, on, score), daemon=True).start()
     if z:
         app.quiz_done = getattr(app, 'quiz_done', None) or set()
         app.quiz_done.add(z['on'])
@@ -288,9 +313,10 @@ def send(app, ui):
     words = (z.get('text') or '').strip()
     line = None if words == (z.get('before') or '').strip() else words
     vo = z.get('voice')
-    if z['a'] is None and line is None and not vo:   # (nothing to send yet)
-        z['err'] = _('Answer the question, record a message or write a line first.') if z.get('full', True) else \
-            _('Write a line first.')
+    if z['a'] is None and line is None and not vo and not z.get('score'):   # (nothing to send yet)
+        z['err'] = _('Score the stage first.') if z.get('rate_only') else \
+            _('Answer the question, record a message or write a line first.') if z.get('full', True) else \
+            _('Score the stage or write a line first.')
         return
     z['_ui'] = ui
     m = getattr(app, '_mic', None)
@@ -322,16 +348,21 @@ def _go(app, z):
     line = None if words == (z.get('before') or '').strip() else words
     _voice_state(app, z)
     vo = z.get('voice')
+    score = z.get('score')
     z['state'], z['err'] = 'sending', None
 
     def go():
         try:
             if z['on'].startswith('event:'):
                 app.flush_leagues()
-            if z['a'] is not None or line is not None:
+            if z.get('rate_only'):                  # (REMIX: the score is all there is: its error is the interview's)
+                app.api.stage_vote(z['on'], score)
+            elif score:                             # (else on its own: a score refused never loses the rest)
+                _vote(app, z['on'], score)
+            if not z.get('rate_only') and (z['a'] is not None or line is not None):
                 app.api.comment(z['on'], line if line is not None or z['a'] is None else None,
                                 z['q'] if z['a'] is not None else None, z['a'])
-            if vo:                                  # (the voice message, as recorded: TV makes it team radio)
+            if vo and not z.get('rate_only'):       # (the voice message, as recorded: TV makes it team radio)
                 with open(vo['path'], 'rb') as f:
                     app.api.comment_voice(z['on'], f.read())
             err = None
@@ -484,12 +515,34 @@ def _interview(app, z, q, kit):
             choices.append(btn('quiz:pick:%d' % i, words(a), bg=c['WHITE'] if on else c['PANEL2'], hov=c['ACC'],
                                foc=c['ACC'], fg=c['BG'] if on else c['SOFT'], hfg=c['WHITE'], sz=16, f='semi',
                                p=[14, 7, 14, 7], r=2, ol=c['LINE2'], pad=[0 if not choices else 8, 0, 0, 0]))
-        body = col(txt(words(q['q']), 19, 'semi', c['WHITE'], pad=[0, 0, 0, 8]), row(*choices, va='c'))
+        body = col(txt(words(q['q']), 19, 'semi', c['WHITE'], pad=[0, 0, 0, 8]), row(*choices, va='c'),
+                   _rating(z, kit, pad=[0, 14, 0, 0]))
+    if z.get('rate_only'):                             # (REMIX: its score alone)
+        body = _rating(z, kit, big=True)
+    elif z['tab'] == 'text' and not full:              # (another event's: its score above the line)
+        body = col(_rating(z, kit, pad=[0, 0, 0, 12]), body)
     note = z['err'] and txt(_('Not sent: %s') % z['err'], 15, 'medium', c['BAD'], wrap=True, pad=[0, 6, 0, 0])
     if z['state'] == 'queued':
         note = txt(_('Sent as soon as your time is in.'), 15, 'medium', c['SOFT'], wrap=True, pad=[0, 6, 0, 0])
     return box(col(row(head, sp(fill=1), buttons, va='c'), steps, body, note),
                bg=c['PANEL'], p=[18, 12, 18, 14], r=3, ol=c['ACC'], pad=[0, 0 if stage else 12, 0, 0])
+
+
+def _rating(z, kit, pad=None, big=False):
+    """THE STAGE, 1 TO 10: the stage's score (optional; its own pick again takes it back). Sent with SEND to the ranking
+    on the website's ACR Remixer page (server src/stagevotes.js)."""
+    btn, row, col, txt, sp = (kit[k] for k in ('btn', 'row', 'col', 'txt', 'sp'))
+    c = kit['c']
+    cur = z.get('score')
+    marks = []
+    for n in range(1, 11):
+        on = cur == n
+        marks.append(btn('quiz:rate:%d' % n, str(n), bg='FFD60A' if on else c['PANEL2'], hov=c['ACC'], foc=c['ACC'],
+                         fg=c['BG'] if on else c['SOFT'], hfg=c['WHITE'], sz=16, f='bold', p=[11, 6, 11, 6], r=2,
+                         ol=c['LINE2'], pad=[0 if n == 1 else 5, 0, 0, 0]))
+    head = txt(_('How was the stage? 1 to 10') if big else _('THE STAGE, 1 TO 10 (optional)'), 19 if big else 15,
+               'semi' if big else 'bold', c['WHITE'] if big else c['SOFT'], pad=[0, 0, 0, 8])
+    return col(head, row(*marks, va='c'), pad=pad or [0, 0, 0, 0])
 
 
 def _text_note(z):
@@ -527,5 +580,7 @@ def stage_state(app):
     z = pending(app) if on_stage(app) else None
     if z is None:
         return None
+    # (REMIX's, a score alone: no box to type in; the key does nothing, hotkey)
+    act = 'rec' if z.get('rate_only') else 'type' if not z.get('full', True) or z.get('tab') == 'text' else 'rec'
     return {'text': z.get('text') or '', 'hint': _('How did it go? One line. Enter to keep it.'),
-            'key': comment_key(app), 'act': 'type' if not z.get('full', True) or z.get('tab') == 'text' else 'rec'}
+            'key': comment_key(app), 'act': act}

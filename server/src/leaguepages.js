@@ -1435,7 +1435,11 @@ export function rallyNewPage(env) {
         var hs=EV.hideSet||EV.hidden;S.hide=hs?{weather:!!hs.weather,times:!!hs.times,stages:!!hs.stages}:{weather:false,times:false,stages:false}}
       else if(src){builderFrom(S,src);S.name=src.name;var len=src.closes-src.opens;S.opens=Math.max(src.closes,Math.ceil(now/3600000)*3600000);S.closes=S.opens+len;
         if(src.league.kind==='event'){S.about=src.league.about||'';S.pub=src.league.public;S.hidden=!!src.league.hidden}}
-      else{S.opens=Math.ceil(now/3600000)*3600000;S.closes=S.opens+7*86400000}
+      else{S.opens=Math.ceil(now/3600000)*3600000;S.closes=S.opens+7*86400000;
+        // ?remix=<level>:<seed>:<length>: DRIVE IT on /remixer (src/remixerpage.js), a rally of that remixed stage
+        var rq=String(Q.get('remix')||'').split(':'),rl=(CAT.remixLevels||[]).filter(function(l){return l.level===rq[0]})[0];
+        if(rl){S.rally=rl.rally;S.name=rl.name+' remix '+(rq[1]||'');S.days=[[{track:'remix:'+rl.level+':'+(/^\\d{6}$/.test(rq[1])?rq[1]:'')+':'+(/^\\d{3,5}$/.test(rq[2])?rq[2]:''),
+          time:'09:00',weather:'Clear',service:true}]]}}
       B=eventBuilder($('b'),{cat:CAT,state:S,seasons:null,window:true,limited:limited,multi:true,after:function(b){
         var f=el('div');f.style.marginTop='22px';
         f.innerHTML='<label><span>${ts('About (optional)')}</span><textarea id="ra" maxlength="600" placeholder="${ts("What it is, what you would like drivers to keep to, your Discord...")}"></textarea></label>'+
