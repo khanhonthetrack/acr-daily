@@ -2656,7 +2656,10 @@ def fill_slots(text, vals, lang='en', countries=None):
             text = text.replace('{%s}' % slot, v)
     if '{COUNTRY}' in text:
         v = str(vals.get('COUNTRY') or '').lower()
-        text = text.replace('{COUNTRY}', ((countries or {}).get(v) or v.upper()) if v else '')
+        name = ((countries or {}).get(v) or v.upper()) if v else ''
+        if text.startswith('{COUNTRY}'):              # (fr "la France à l'honneur !": a capital to start with)
+            name = name[:1].upper() + name[1:]
+        text = text.replace('{COUNTRY}', name)
     return ' '.join(text.split())
 
 

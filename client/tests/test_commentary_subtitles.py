@@ -73,6 +73,8 @@ class Subtitles(unittest.TestCase):
         self.assertEqual(cm.fill_slots('Number {RANK} from {COUNTRY}.', {'RANK': 12, 'COUNTRY': 'pl'}, 'de',
                                        {'pl': 'Polen'}), 'Number 12 from Polen.')
         self.assertEqual(cm.fill_slots('From {COUNTRY}.', {'COUNTRY': 'xx'}), 'From XX.')
+        self.assertEqual(cm.fill_slots("{COUNTRY} à l'honneur !", {'COUNTRY': 'fr'}, 'fr', {'fr': 'la France'}),
+                         "La France à l'honneur !")
 
     def test_the_switch_in_settings(self):
         from acr_daily import ig_settings

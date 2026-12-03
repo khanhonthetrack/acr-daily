@@ -49,7 +49,9 @@ reports for your file (it checks that every n is there and the slots match).
    "Schweden", "Wales"), else as written. Real people mentioned in jokes stay as named.
 4. **Drivers are never he/she**: the English is written to fit anyone. Keep translations gender-neutral for drivers
    (rephrase: "the driver", "this run", passive, a noun instead of a gendered pronoun or participle). The speaker's
-   own gender is known: David and Jimmie are men, Ava is a woman (e.g. pl "byłam" for Ava, "byłem" for David).
+   own gender is known. In the `{n}` (name_*) lines above all: NOTHING may agree in gender with {n} (fr "parti",
+   "prêt", "le plus rapide", "content"; pl "pojechał"; es "listo", "contento"; it "pronto", "partito"; pt "pronto";
+   hu/ja/zh are fine): rephrase ("c'est parti pour {n}", "el mejor tiempo es de {n}"). The speaker's own gender is known: David and Jimmie are men, Ava is a woman (e.g. pl "byłam" for Ava, "byłem" for David).
 5. **Speaking to the viewers**: the same register as the app's own text in your language (see below).
 6. Keep punctuation conventions of your language (French spaces before ! ? : ; — « » optional; Spanish ¡ ¿; Japanese
    and Chinese full-width 。！？、).

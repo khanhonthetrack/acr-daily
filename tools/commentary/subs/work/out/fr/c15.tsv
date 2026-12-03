@@ -1744,7 +1744,7 @@
 24084	Retrouvons {n} sur la spéciale.
 24085	On est avec {n} maintenant.
 24086	Un petit point sur {n}.
-24087	Voici {n}, déjà lancé.
+24087	Voici {n}, déjà en piste.
 24088	Montons à bord avec {n} un moment.
 24089	On retrouve {n}.
 24090	Nos caméras sont avec {n} maintenant.
@@ -1761,15 +1761,15 @@
 24101	{n} ne traîne pas !
 24102	Voilà {n}, qui attaque chaque virage.
 24103	{n} est sur la ligne de départ.
-24104	Et voici {n}, prêt à partir.
-24105	{n} est aligné au départ.
+24104	Et voici {n}, juste avant le départ.
+24105	{n} est au départ.
 24106	{n}, en attendant les feux.
 24107	Le suivant, c'est {n}.
 24108	{n} s'avance sur la ligne de départ.
 24109	À la ligne de départ maintenant, {n}.
 24110	Grandes respirations pour {n} au départ.
-24111	Et {n} est parti !
-24112	{n} est lancé !
+24111	Et c'est parti pour {n} !
+24112	{n} s'élance déjà !
 24113	Et voilà {n} qui s'élance !
 24114	Et c'est parti avec {n} !
 24115	{n} s'élance !
@@ -1800,17 +1800,17 @@
 24140	La troisième place revient à {n}.
 24141	Et {n} complète le podium.
 24142	En troisième position, c'est {n}.
-24143	N'oublions pas {n}, bien placé aussi.
+24143	N'oublions pas {n}, en bonne place aussi.
 24144	Gardez un œil sur {n} dans ce classement.
 24145	{n} a signé un chrono très propre.
 24146	Un beau run de {n} aussi.
 24147	J'aime bien le chrono signé par {n}.
 24148	{n} règne sur ce secteur.
-24149	Le plus rapide ici, {n}.
+24149	Le meilleur temps ici : {n}.
 24150	Personne ne bat {n} dans ce secteur.
 24151	Ce secteur est à {n}.
-24152	{n} est le plus rapide à cet endroit.
-24153	{n} est le plus rapide sur cette portion.
+24152	Le meilleur chrono à cet endroit, c'est {n}.
+24153	Le meilleur chrono sur cette portion : {n}.
 24154	Regardez la trajectoire que prend {n} ici.
 24155	{n} garde le plus de vitesse dans cette portion.
 24156	C'est ici que {n} fait la différence.
@@ -1824,7 +1824,7 @@
 24164	{n} remporte la session !
 24165	{n} l'emporte ! Quelle session !
 24166	La session revient à {n} !
-24167	Félicitations, {n} ! Vainqueur de la session !
+24167	Félicitations, {n} ! La session est à toi !
 24168	{n} fait passer ça pour facile.
 24169	J'aime ce que je vois de la part de {n}.
 24170	Très propre jusqu'ici pour {n}.
@@ -1832,22 +1832,22 @@
 24172	Regarde les mains de {n}. Si calmes.
 24173	{n} garde une superbe vitesse.
 24174	On voit que {n} a bien préparé cette spéciale.
-24175	{n} est courageux dans cette partie, David.
+24175	{n} ne manque pas de courage dans cette partie, David.
 24176	Pilotage malin de la part de {n}. Pas un mètre perdu.
 24177	{n} a trouvé un vrai rythme.
 24178	Belle conduite de {n}.
 24179	Un run solide de {n}, David.
-24180	{n} sera content de ça.
-24181	C'est un run dont {n} peut être fier.
+24180	{n} peut se réjouir de ça.
+24181	Un run qui fait honneur à {n}.
 24182	Bien roulé, {n}.
 24183	{n} a tout donné là.
 24184	Merci, David ! Je suis avec {n} !
-24185	Je viens d'attraper {n}, tout juste sorti de la voiture !
+24185	Je viens d'attraper {n}, à la descente de la voiture !
 24186	Merci, les amis ! {n} est juste là avec moi !
 24187	J'ai retrouvé {n} à l'arrivée !
 24188	Un grand sourire chez {n} ici !
 24189	J'ai {n} avec moi sur la spéciale !
-24190	{n} est venu droit vers nous !
+24190	{n} vient tout droit nous voir !
 24191	Merci, David ! Je viens de parler à {n} !
 24192	l'Albanie
 24193	l'Argentine
