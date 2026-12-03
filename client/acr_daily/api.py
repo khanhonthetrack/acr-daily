@@ -753,6 +753,15 @@ class Api:
         /remixer)."""
         return self._req('POST', '/api/stages/vote', {'on': on, 'score': int(score)}, auth=True)
 
+    def remixer(self):
+        """ACR Remixer's ranking (the website's /remixer, COMMUNITY > ACR REMIXER in the game: ig_remixer.py): {top,
+        fresh, games, mine?, levels, version}."""
+        return self._req('GET', '/api/remixer', auth=True)
+
+    def stage_rescore(self, stage, score):
+        """A score of mine changed (only one given after driving it): {stage, score, n, avg}."""
+        return self._req('POST', '/api/stages/vote', {'stage': stage, 'score': int(score)}, auth=True)
+
     def comment_voice(self, on, wav_bytes):
         """The post-race interview's voice message on a run (a mono 16-bit WAV, 20 s at most: radio.py records it):
         {voice: {on, ms}}. Sent again: the new one in its place."""

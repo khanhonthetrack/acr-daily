@@ -1,4 +1,13 @@
 {
+ "remix": {
+  "file": "remix.jpg",
+  "title": "REMIX: five ACR Remixer stages in the game (the website's banner, tools/remix-banner.py)",
+  "author": "ACR DAILY, stages made with ACR Remixer by hiro98 and contributors (GPL-3.0)",
+  "licence": "CC BY 4.0",
+  "url": "https://github.com/khanhonthetrack/acr-daily",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "focus": [0.5, 0.5]
+ },
  "codriver": {
   "file": "codriver.jpg",
   "title": "Neuville & Gilsoul Wins the 2014 Rally Germany 005.jpg",

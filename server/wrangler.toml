@@ -70,7 +70,7 @@ COPILOT_FROM = "2026-11-24"   # (on for the test build 0.2.1.1: the public app h
 # REMIX (src/hardcore.js): from this day (YYYY-MM-DD) the hardcore daily, a stage made each day by ACR Remixer on
 # the drivers' PCs, one go, Hardcore Mode, no aids, no respawns. Empty = off. Needs migration 0062 and an app that has it.
 # HC_REMIXER: the remixer version new days are made with (empty: src/hardcore.js HC.remixer).
-HARDCORE_FROM = ""
+HARDCORE_FROM = "2026-12-03"   # (live for everyone from 3 Dec 2026, the user)
 HC_REMIXER = ""
 # REMIX testers: these Steam ids (commas) see and drive REMIX from HARDCORE_TESTERS_FROM, before everyone (empty = none).
 HARDCORE_TESTERS = "76561198051420773"

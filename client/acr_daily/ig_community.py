@@ -267,10 +267,15 @@ def page(ig):
     a = ig.app
     v = view(ig)
     on_setups = bool(_mem(ig).get('setups_on'))     # (SETUPS: the game's pages only, ig_setups.py)
-    cat = 'setups' if on_setups else a.community_cat
-    head = _head()
-    items = [(k, '%s  %d' % (label, a._cat_count(k))) for k, label in CATEGORIES] + [('setups', _('SETUPS'))]
+    on_remixer = bool(_mem(ig).get('rmx_on'))       # (ACR REMIXER: the website's /remixer, ig_remixer.py)
+    cat = 'remixer' if on_remixer else 'setups' if on_setups else a.community_cat
+    items = [(k, '%s  %d' % (label, a._cat_count(k))) for k, label in CATEGORIES] + [('setups', _('SETUPS')),
+                                                                                    ('remixer', _('ACR REMIXER'))]
     cats = tabs(tab_id(TAB, 'cat'), items, cat, pad=[0, 18, 0, 18])
+    if on_remixer:                                  # (its own banner instead of COMMUNITY's)
+        from . import ig_remixer
+        return col(cats, ig_remixer.part(ig))
+    head = _head()
     if on_setups:
         from . import ig_setups
         body = ig_setups.part(ig)
@@ -656,8 +661,13 @@ def click(ig, action_, arg):
         from . import ig_setups
         ig_setups.click(ig, action_, arg)
         return
+    if action_.startswith('rmx'):                 # (ACR REMIXER's own: ig_remixer.py)
+        from . import ig_remixer
+        ig_remixer.click(ig, action_, arg)
+        return
     if action_ == 'cat':
         m['setups_on'] = arg == 'setups'
+        m['rmx_on'] = arg == 'remixer'
         if arg in dict(CATEGORIES):
             a.community_select(arg)
             m.pop('tools', None)

@@ -52,7 +52,8 @@ def hc_card(ig, w, **o):
               txt(name, 30, 'bold', WHITE, sh=True, wrap=True),
               txt(rules, 16, 'semi', SOFT, sp=60, sh=True),
               pad=[22, 18, 22, 16], al='f', va='f')
-    head = stack(picture(photos.for_rally(st.get('rally')) if st else 'dailies', w, 300), top)
+    # (REMIX's own banner, the website's: five remixed stages in slices; the user, 3 Dec 2026)
+    head = stack(picture('remix', w, 300), top)
     if st:
         what = st.get('car', '') + ('  ·  %s' % st['carClass'] if st.get('carClass') else '')
         cond = ' · '.join(x for x in ('%.1f KM' % (st['lengthM'] / 1000) if st.get('lengthM') else '',
