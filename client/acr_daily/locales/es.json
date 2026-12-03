@@ -2436,5 +2436,7 @@
  "Commentary: downloaded when ACR Daily starts, with commentary on (%d MB).": "Comentarios: se descargan al iniciar ACR Daily, con los comentarios activados (%d MB).",
  "we couldn't hear you. Check the microphone in SETTINGS › Microphone.": "no se te oye. Revisa el micrófono en AJUSTES › Micrófono.",
  "gearbox and clutch assist": "caja de cambios y ayuda de embrague",
- "Switch ABS, traction control and starting handbrake assist off in the game's Driving Assists (gearbox and clutch assist are allowed)": "Desactiva el ABS, el control de tracción y la ayuda de freno de mano en la salida en las Ayudas a la conducción del juego (caja de cambios y ayuda de embrague permitidas)"
+ "Switch ABS, traction control and starting handbrake assist off in the game's Driving Assists (gearbox and clutch assist are allowed)": "Desactiva el ABS, el control de tracción y la ayuda de freno de mano en la salida en las Ayudas a la conducción del juego (caja de cambios y ayuda de embrague permitidas)",
+ "Subtitles": "Subtítulos",
+ "What the commentators say, written at the top of the screen in your language.": "Lo que dicen los comentaristas, escrito en la parte de arriba de la pantalla en tu idioma."
 }

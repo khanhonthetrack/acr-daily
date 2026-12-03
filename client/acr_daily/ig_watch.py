@@ -1197,6 +1197,50 @@ def _caption(a, now=None):
                     bg=NAVY, a=NA, p=[0, 10, 18, 12], r=4), w=CAPTION_W)
 
 
+SUB_H = 86                         # the subtitles' band at the very top (two lines of SUB_SIZE); everything else below it
+SUB_SIZE = 26
+SUB_W = 1500                       # the most the subtitle's words take across (centred), in the 1080-high units
+
+
+def _subs_on(a):
+    """SETTINGS > Commentary: the commentators on and their subtitles on (the band at the top kept for them)."""
+    from . import commentator
+    o = commentator.opts(getattr(a, 's', {}) or {})
+    return bool(o['on'] and o['subs'])
+
+
+def _subtitle(a, now=None):
+    """The words being said, at the very top, centred: just the words, no box (the user, 3 Dec 2026: "at the very top
+    (not in a box, just text)"), white with a shadow over the picture, the analyst's a touch softer. None: nobody
+    talking, or the subtitles off."""
+    from . import commentator
+    c = commentator.subtitle(a, now)
+    if not c or not c.get('text'):
+        return None
+    return row(sp(fill=1), size(txt(c['text'], SUB_SIZE, 'semi', WHITE if c.get('voice') == 'lead' else 'E6EAF2',
+                                    wrap=True, j=1, sh=True), maxw=SUB_W), sp(fill=1))
+
+
+def _with_subtitle(a, node, now=None):
+    """`node` (the broadcast) with the subtitle drawn over its top band (the layouts keep SUB_H free: _band)."""
+    if node is None or not _subs_on(a):
+        return node
+    try:
+        sub = _subtitle(a, now)
+    except Exception:
+        sub = None
+    if sub is None:
+        return node
+    layer = col(sp(h=6), sub, sp(fill=1))
+    return stack(dict(node, al='f', va='f'), dict(layer, al='f', va='f'))
+
+
+def _band(a):
+    """The room kept at the very top for the subtitles (the REPLAY bug, the tower, the LIVE bug below it: the user,
+    3 Dec 2026, "Make sure that any replay signs should be below the subtitles"), or None with them off."""
+    return sp(h=SUB_H) if _subs_on(a) else None
+
+
 def _talking():
     from . import commentator
     return commentator.talking()
@@ -1308,7 +1352,12 @@ def log_line(a, w, fol, now, rows):
 
 # ---------------------------------------------------------------------- the whole
 def overlay(ig):
-    """-> the broadcast's tree, or None (not watching)."""
+    """-> the broadcast's tree, or None (not watching). The commentators' subtitles over its top band."""
+    node = _overlay(ig)
+    return _with_subtitle(ig.app, node) if node is not None else None
+
+
+def _overlay(ig):
     a = ig.app
     w = getattr(a, 'watch', None)
     if w is None or not w.on:
@@ -1385,7 +1434,7 @@ def overlay(ig):
             cmpw = _compare_window(clip, now) if clip is not None and clip.cmp else None
         except Exception:
             cmpw = None
-        clean = col(row(sp(fill=1), bug, sp(fill=1)), sp(fill=1), row(sp(fill=1), cmpw) if cmpw else None)
+        clean = col(_band(a), row(sp(fill=1), bug, sp(fill=1)), sp(fill=1), row(sp(fill=1), cmpw) if cmpw else None)
         if wipe is not None:
             return stack(dict(clean, al='f', va='f'), dict(wipe, al='f', va='f'))
         return clean
@@ -1419,8 +1468,9 @@ def overlay(ig):
     if menu is None and not w.copilot():
         hint = txt(_('LEFT / RIGHT: replay 10 s  ·  ENTER: menu') if getattr(w, 'replay', None) is not None else
                    _('LEFT / RIGHT: driver  ·  UP / DOWN: camera  ·  ENTER: menu'), 12, 'semi', SOFT, pad=[0, 6, 0, 0])
-    # (no words of the commentators on screen: the user, 1 Dec 2026: "you don't need to write transcripts of what
-    # commentators say. It's annoying")
+    # (no words of the commentators down here: the user, 1 Dec 2026: "you don't need to write transcripts of what
+    # commentators say. It's annoying"; 3 Dec 2026 they asked for subtitles at the very top instead, with a switch:
+    # _with_subtitle)
     # (who the two are: on the titles now, not over the coverage; tvshow.hosts_cards)
     corner = col(menu, sp(h=14) if menu else None, mark, hint, va='b')
     if fol is not None:
@@ -1438,7 +1488,7 @@ def overlay(ig):
             mid = row(sp(fill=1), _studio(w, entries, now, waiting), sp(fill=1))
             # (a driver's team radio over the studio too: a message recalled in a quiet moment had no card, the user,
             # 2 Dec 2026: "if commentars recall a voice message, let it show team radio - it doesnt show yet")
-            studio = col(row(sp(fill=1), col(_bug(w, now, False, bool(rows)),
+            studio = col(_band(a), row(sp(fill=1), col(_bug(w, now, False, bool(rows)),
                                              sp(h=12) if radio_card is not None else None, radio_card, al='r')),
                          sp(fill=1), mid, sp(fill=1), row(corner, sp(fill=1), va='b'))
             if wipe is not None:                   # (a run looked back at: its wipe in, before the cut; out, after)
@@ -1448,7 +1498,7 @@ def overlay(ig):
                        bg=NAVY, a=NA, p=[22, 14, 22, 14], va='b')
         # (in the middle of the screen, the corner beside it not pushing it over)
         bottom = stack(row(corner, sp(fill=1), va='b', al='f'), row(sp(fill=1), wait_box, sp(fill=1), va='b', al='f'))
-    whole = col(top, sp(fill=1), bottom)
+    whole = col(_band(a), top, sp(fill=1), bottom)
     mid = tvshow.middle(a, w, now, kit)
     if mid is not None:
         # (its own layer, just above the bottom row: in the column it took its height from the screen and pushed the

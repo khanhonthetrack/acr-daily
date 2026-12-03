@@ -36,7 +36,11 @@ import time
 
 DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'commentary')
 DEFAULTS = {'on': True, 'text': False, 'music': True, 'volume': 80, 'banter': 'often',
-            'radio': True}               # (radio: the drivers' voice messages played on TV as team radio: tvshow.Reporter)
+            'radio': True,               # (radio: the drivers' voice messages played on TV as team radio: tvshow.Reporter)
+            'subs': True}                # (subtitles: the words said, at the very top, in the app's language: subtitle())
+# (the user, 3 Dec 2026: "implement commentary subtitles at the very top (not in a box, just text) for the english
+# commentaries, for all 10 (yes, including english) languages ... Add in settings that you can turn off or on subtitles".
+# 'subs', not the old 'text': the bottom-left caption the user had removed on 1 Dec may still be saved False)
 # how often the two chat (a scene) in a quiet moment, and the least time between two chats (s): SETTINGS > Commentary
 # (the user, 1 Dec 2026, the S0 recast: "I want 2X more banter, they should talk at most every 5 seconds ... People
 # talking back and forth": OFTEN the default, a chat about every half minute of quiet; RARE what OFTEN was)
@@ -1246,6 +1250,23 @@ class Booth:
                     'label': '%s & %s' % (label, self.bank.label(x.get('v2')) if self.bank is not None else '')}
         return {'text': x['t'], 'voice': x.get('v') or 'lead', 'label': label}
 
+    def subtitle(self, lang, now=None):
+        """The line being said as a subtitle in `lang` (the app's language): {'text', 'voice'} or None. Its words from
+        the pack's subs/<lang>.json by the line's id (subs_table), else the recorded words themselves; a number said
+        in pieces ({TIME}, {GAP}, {CLOCK}: compose) written in (fill_slots)."""
+        now = self.clock() if now is None else now
+        n = self.now_line
+        if n is None or now > n['until'] + CAPTION_LINGER_S:
+            return None
+        x = n['line']
+        folder = self.bank.folder if self.bank is not None else None
+        tr = subs_table(folder, lang) if lang != getattr(self.bank, 'lang', 'en') else {}
+        parts = [tr.get(x.get('id')) or x.get('t') or '']
+        if x.get('t2'):                              # (two at once, one clip: both lines, one after the other)
+            parts.append(tr.get(x.get('id2') or '') or x['t2'])
+        text = ' '.join(fill_slots(p, n.get('vals'), lang).strip() for p in parts if p)
+        return {'text': text, 'voice': x.get('v') or 'lead'} if text else None
+
     def stop(self):
         if self.player is not None:
             self.player.stop()
@@ -1299,7 +1320,7 @@ class Booth:
             self._carx_at = now
         self.now_line = {'line': line, 'event': item['event'], 'prio': item['prio'], 'at': now,
                          'until': now + max(0.8, ms / 1000.0) + 0.15, 'voice': line.get('v'),
-                         'studio': item.get('studio')}
+                         'studio': item.get('studio'), 'vals': vals if line.get('parts') else None}
         self.last_said[item['event']] = now
         exp = (line.get('ms') or 2500) / 1000.0 + 5.0
         if item['event'] != 'scene':                     # (something else said: the chat is over, for now)
@@ -2548,3 +2569,56 @@ def caption(a, now=None):
     if _booth is None or _booth.session is None or not opts(getattr(a, 's', {}))['text']:
         return None
     return _booth.caption(now)
+
+
+# ---------------------------------------------------------------------- subtitles
+# The words of the line being said, at the very top of WATCH, in the app's language (SETTINGS > Commentary >
+# Subtitles). The commentary is English for now (the other languages' packs: later), so a subtitle in another language
+# is a translation of the English line: the pack's subs/<lang>.json, {line id: words} (tools/commentary/subs.py, TODO:
+# docs/commentary-subtitles.md). A line with no translation yet: its English words.
+_subs_cache = {}
+
+
+def subs_table(folder, lang):
+    """{line id: its words in `lang`} from <folder>/subs/<lang>.json (cached per folder and language), {} if none."""
+    if not folder or not lang:
+        return {}
+    key = (folder, lang)
+    if key not in _subs_cache:
+        try:
+            with open(os.path.join(folder, 'subs', lang + '.json'), encoding='utf-8') as f:
+                d = json.load(f)
+            _subs_cache[key] = d.get('lines', d) if isinstance(d, dict) else {}
+        except (OSError, ValueError):
+            _subs_cache[key] = {}
+    return _subs_cache[key]
+
+
+def _clock_words(ms, lang):
+    """A stage time / a gap as a subtitle shows it: 1:23.4 / 41.2 (a decimal comma where the language writes one)."""
+    ms = abs(int(ms))
+    m, s = divmod(ms / 1000.0, 60)
+    out = ('%d:%04.1f' % (m, s)) if m >= 1 else ('%.1f' % s)
+    return out.replace('.', ',') if lang in ('fr', 'de', 'es', 'it', 'pt', 'pl', 'hu') else out
+
+
+def fill_slots(text, vals, lang='en'):
+    """{TIME} / {GAP} / {CLOCK} in a subtitle written as numbers ('' kept out when the value isn't known)."""
+    if not text or '{' not in text:
+        return text or ''
+    vals = vals or {}
+    for slot in ('TIME', 'GAP'):
+        if '{%s}' % slot in text:
+            v = vals.get(slot)
+            text = text.replace('{%s}' % slot, _clock_words(v, lang) if isinstance(v, (int, float)) else '')
+    if '{CLOCK}' in text:
+        v = vals.get('CLOCK')
+        text = text.replace('{CLOCK}', '%d:%02d' % tuple(v) if isinstance(v, (tuple, list)) and len(v) == 2 else '')
+    return ' '.join(text.split())
+
+
+def subtitle(a, now=None):
+    """The subtitle on screen now (SETTINGS > Commentary > Subtitles on), in the app's language, or None."""
+    if _booth is None or _booth.session is None or not opts(getattr(a, 's', {}))['subs']:
+        return None
+    return _booth.subtitle(app_lang(), now)

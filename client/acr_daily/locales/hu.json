@@ -2386,5 +2386,7 @@
  "Commentary: downloaded when ACR Daily starts, with commentary on (%d MB).": "Kommentár: az ACR Daily indulásakor töltődik le, ha a kommentár be van kapcsolva (%d MB).",
  "we couldn't hear you. Check the microphone in SETTINGS › Microphone.": "nem hallunk. Nézd meg a mikrofont: BEÁLLÍTÁSOK › Mikrofon.",
  "gearbox and clutch assist": "váltó és kuplungsegéd",
- "Switch ABS, traction control and starting handbrake assist off in the game's Driving Assists (gearbox and clutch assist are allowed)": "Kapcsold ki az ABS-t, a kipörgésgátlót és a kézifékes rajtsegédet a játék Vezetési segédletek menüjében (a váltó és a kuplungsegéd megengedett)"
+ "Switch ABS, traction control and starting handbrake assist off in the game's Driving Assists (gearbox and clutch assist are allowed)": "Kapcsold ki az ABS-t, a kipörgésgátlót és a kézifékes rajtsegédet a játék Vezetési segédletek menüjében (a váltó és a kuplungsegéd megengedett)",
+ "Subtitles": "Feliratok",
+ "What the commentators say, written at the top of the screen in your language.": "Amit a kommentátorok mondanak, a képernyő tetején, a saját nyelveden."
 }

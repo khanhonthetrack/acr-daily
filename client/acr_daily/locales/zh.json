@@ -2386,5 +2386,7 @@
  "Commentary: downloaded when ACR Daily starts, with commentary on (%d MB).": "解说：开启解说时，在 ACR Daily 启动时下载（%d MB）。",
  "we couldn't hear you. Check the microphone in SETTINGS › Microphone.": "听不到你的声音。请在 设置 › 麦克风 中检查麦克风。",
  "gearbox and clutch assist": "变速箱和离合器辅助",
- "Switch ABS, traction control and starting handbrake assist off in the game's Driving Assists (gearbox and clutch assist are allowed)": "请在游戏的驾驶辅助中关闭ABS、牵引力控制和手刹起步辅助（变速箱和离合器辅助允许使用）"
+ "Switch ABS, traction control and starting handbrake assist off in the game's Driving Assists (gearbox and clutch assist are allowed)": "请在游戏的驾驶辅助中关闭ABS、牵引力控制和手刹起步辅助（变速箱和离合器辅助允许使用）",
+ "Subtitles": "字幕",
+ "What the commentators say, written at the top of the screen in your language.": "解说员说的话，以你的语言显示在屏幕最上方。"
 }

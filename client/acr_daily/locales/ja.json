@@ -2386,5 +2386,7 @@
  "Commentary: downloaded when ACR Daily starts, with commentary on (%d MB).": "実況: 実況がオンなら ACR Daily の起動時にダウンロードします (%d MB)。",
  "we couldn't hear you. Check the microphone in SETTINGS › Microphone.": "声が聞こえません。設定 › マイク でマイクを確認してください。",
  "gearbox and clutch assist": "ギアボックスとクラッチ補助",
- "Switch ABS, traction control and starting handbrake assist off in the game's Driving Assists (gearbox and clutch assist are allowed)": "ゲームの運転補助でABS、トラクションコントロール、スタート時のハンドブレーキ補助をオフにしてください（ギアボックスとクラッチ補助は許可）"
+ "Switch ABS, traction control and starting handbrake assist off in the game's Driving Assists (gearbox and clutch assist are allowed)": "ゲームの運転補助でABS、トラクションコントロール、スタート時のハンドブレーキ補助をオフにしてください（ギアボックスとクラッチ補助は許可）",
+ "Subtitles": "字幕",
+ "What the commentators say, written at the top of the screen in your language.": "実況の言葉を、画面のいちばん上にあなたの言語で表示します。"
 }

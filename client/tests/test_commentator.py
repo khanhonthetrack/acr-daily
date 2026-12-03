@@ -1139,7 +1139,7 @@ class JimmieWeather(unittest.TestCase):
 class Settings(unittest.TestCase):
     def test_defaults_and_the_menu(self):
         self.assertEqual(cm.opts({}), {'on': True, 'text': False, 'music': True, 'volume': 80, 'banter': 'often',
-                                       'radio': True})
+                                       'radio': True, 'subs': True})
         self.assertEqual(cm.opts({'commentary': {'banter': 'lots'}})['banter'], 'often')
         from acr_daily import ig_settings                       # (SETTINGS > Commentary > Chat between them)
         a = SimpleNamespace(s={}, save_settings=lambda: None)
