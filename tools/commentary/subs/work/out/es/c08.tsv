@@ -681,7 +681,7 @@
 11007	Ha admitido que fue con cuidado. ¡La próxima vez apretará!
 11008	¡Algo de prudencia, dice! ¡Más vale prevenir!
 11009	¡Demasiado lento, dice, y lo sabe! ¡Se está dando de cabezazos!
-11010	¡Me cuenta que fue demasiado lento! ¡Sincero, al menos!
+11010	¡Me cuenta que fue demasiado lento! ¡Al menos hay sinceridad!
 11011	¡Demasiado lento, y ya sabe dónde encontrar el tiempo, dice!
 11012	¡Pasándose del límite, dice! ¡Ja! ¡Sabe que se ha librado de milagro!
 11013	¡Me cuenta que se pasó del límite en unos cuantos puntos! ¡Valentía!
@@ -748,3 +748,253 @@
 11074	¡Una arrancada perfecta, dice!
 11075	¡Algo de patinaje, dice! ¡Demasiadas ganas!
 11076	Me cuenta que hubo algo de patinaje en la salida.
+11077	¡Un poco de más gas en la salida, dice!
+11078	¡Salida lenta, dice! ¡Con medio cuerpo todavía en la cama!
+11079	¡Me cuenta que aún no se había despertado del todo en la salida! ¡Ja!
+11080	¡Se le pegaron las sábanas en la salida, admite!
+11081	¡Una alegría enorme, dice! ¡Qué resultado!
+11082	¡Me cuenta que está a tope con su tiempo!
+11083	¡Muy a gusto, dice! ¡Sonrisas enormes!
+11084	¡Está bien, dice! ¡Ni mal ni genial!
+11085	Me cuenta que el tiempo estuvo bien. ¡Simplemente bien!
+11086	¡Está bien, dice! ¡Se conforma!
+11087	¡Hay más por sacar, dice! ¡Lo sabe!
+11088	¡Me cuenta que sin duda hay más tiempo por ahí!
+11089	¡Habrá más, dice! ¡Atentos!
+11090	¡Decepción, dice! ¡No era el tiempo que quería!
+11091	¡Me cuenta que está decepcionado... o mejor, que esperaba más!
+11092	¡Decepción, dice! ¡Pero se recuperará!
+11093	¡Lo más tarde posible, dice! ¡Ja! ¡Valentía!
+11094	¡Me cuenta que frenó tan tarde como se atrevió!
+11095	¡Superpronto no: supertarde, dice! ¡Al límite cada vez!
+11096	¡Con cabeza, dice! ¡Sin heroicidades!
+11097	¡Me cuenta que frenó con cabeza! ¡Listo!
+11098	¡Con cabeza, dice! ¡Su copiloto lo aprueba!
+11099	¡Demasiado pronto, dice! ¡Lo sabe!
+11100	¡Me cuenta que frenó muchísimo antes de la cuenta! ¡Mucho tiempo perdido!
+11101	¡Demasiado pronto, admite! ¡La próxima vez, más tarde!
+11102	¡Un subidón! ¡Esa es la palabra! ¡Está en el séptimo cielo!
+11103	¡Me cuenta que va a tope de energía! ¡Energía enorme!
+11104	¡Un subidón, dice! ¡No puede dejar de sonreír!
+11105	¡Alivio, dice! ¡Con haber terminado, basta!
+11106	¡Me cuenta que es puro alivio! ¡Fue duro!
+11107	¡Alivio, dice! ¡Un gran suspiro en la meta!
+11108	¡Frustración, dice! ¡No salió como quería!
+11109	¡Me cuenta que está frustrado! ¡Sabe que puede hacerlo mejor!
+11110	¡Frustración, dice! ¡Negando con la cabeza!
+11111	¡Agotamiento, dice! ¡Sin una gota de energía!
+11112	¡Me cuenta que está agotado! ¡Ese tramo te deja seco!
+11113	¡Agotamiento, dice! ¡Necesita una siesta!
+11114	¡La salida, dice! ¡Arrancar y directo a la acción!
+11115	¡Me cuenta que le encantó la salida!
+11116	¡La salida, dice! ¡Ese primer subidón de velocidad!
+11117	¡La parte del medio, dice! ¡Ahí estaba el ritmo!
+11118	¡Me cuenta que la parte central fue lo mejor!
+11119	¡La parte del medio, dice! ¡Todo fluía!
+11120	¡El tramo hasta la meta, dice! ¡A tope hasta el final!
+11121	¡Me cuenta que el último tramo fue lo mejor!
+11122	¡El tramo hasta la meta, dice! ¡Adrenalina pura!
+11123	¡La línea de meta, dice! ¡Ja! ¡Porque ya se acabó!
+11124	¡Me cuenta que lo que más le gustó fue cruzar la línea!
+11125	¡La línea de meta, dice! ¡Alivio!
+11126	¡Sí, y mereció la pena, dice! ¡Gran riesgo, gran premio!
+11127	¡Me cuenta que se jugó mucho y salió bien!
+11128	¡Un riesgo que mereció la pena, dice! ¡Valentía!
+11129	¡Sí, y no mereció la pena, dice! ¡Ay!
+11130	¡Me cuenta que se arriesgó y salió mal!
+11131	¡No mereció la pena, admite! ¡Pero sin arrepentimientos!
+11132	¡No, fue a lo seguro, dice! ¡Listo!
+11133	¡Me cuenta que no se jugó nada grande!
+11134	¡Seguro y constante, dice!
+11135	¡El líder, dice! ¡Quiere ese primer puesto!
+11136	¡Me cuenta que iba a por el líder!
+11137	¡El líder, dice! ¡Apuntando alto!
+11138	¡Un amigo, dice! ¡Y quiere presumir después!
+11139	¡Me cuenta que hoy competía contra un colega!
+11140	¡Un amigo, dice! ¡Rivalidad sana!
+11141	¡Su propio mejor tiempo, dice! ¡Supérate a ti mismo!
+11142	¡Me cuenta que competía contra su propio crono!
+11143	¡Su mejor marca personal, dice! ¡Ese es el objetivo!
+11144	¡El reloj, nadie más, dice! ¡Concentración pura!
+11145	¡Me cuenta que solo están el reloj y su persona!
+11146	¡El reloj, dice! ¡Nadie más importa!
+11147	¡Sin cambios, dice! ¡Estaba clavado!
+11148	¡Me cuenta que el reglaje era perfecto!
+11149	¡Clavado, dice! ¡No toquéis nada!
+11150	¡Más blando, por favor, dice! ¡Era demasiado bacheado!
+11151	¡Me cuenta que lo ablandaría un poco!
+11152	¡Más blando, dice! ¡Le duele la espalda!
+11153	¡Más duro, por favor, dice! ¡Demasiado balanceo!
+11154	¡Me cuenta que lo endurecería!
+11155	¡Más duro, dice! ¡Más respuesta!
+11156	¡Nunca toca el reglaje, dice! ¡Ja!
+11157	¡Me cuenta que deja el reglaje en paz!
+11158	¡Ni tocarlo, dice! ¡De serie y a correr!
+11159	¡Buen trabajo, dice! ¡Su copiloto imaginario está orgulloso!
+11160	¡Me cuenta que su copiloto diría buen trabajo!
+11161	¡Buen trabajo, dice! ¡Choques de manos para todos!
+11162	¡Más despacio, dice! ¡Ja! ¡Su copiloto estaría gritando!
+11163	¡Me cuenta que su copiloto estaría gritando que vaya más despacio!
+11164	¡Más despacio, dice! ¡Seguro!
+11165	¡Dejadme salir, dice! ¡Ja, ja!
+11166	¡Me cuenta que su copiloto querría bajarse!
+11167	¡Dejadme salir, dice! ¡Me lo creo!
+11168	¡Mucho agarre, dice! ¡Pegado a la carretera!
+11169	¡Me cuenta que el agarre era estupendo!
+11170	¡Agarre de sobra, dice!
+11171	¡Resbaladizo en algunos puntos, dice! ¡Cuidado!
+11172	¡Me cuenta que resbalaba en unos cuantos sitios!
+11173	¡Algunas partes resbaladizas, dice!
+11174	¡Como hielo por todas partes, dice! ¡Aterrador!
+11175	¡Me cuenta que era como conducir sobre hielo!
+11176	¡Hielo por todas partes, dice! ¡Cero agarre!
+11177	¡Una leyenda a tope, dice! ¡Ja! ¡Con confianza!
+11178	¡Me cuenta que condujo como una leyenda a tope!
+11179	¡Una leyenda, dice! ¡A tope!
+11180	¡Un profesor suave, dice! ¡Muy calculador!
+11181	¡Me cuenta que condujo como un profesor! ¡Preciso!
+11182	¡Un profesor suave, dice! ¡Me gusta!
+11183	¡Un loco del Grupo B, dice! ¡Ja, ja!
+11184	¡Me cuenta que condujo como un loco del Grupo B!
+11185	¡Locura del Grupo B, dice! ¡Salvaje!
+11186	¡Nadie, solo a su manera, dice! ¡Original!
+11187	¡Me cuenta que condujo a su aire! ¡Sin parecerse a nadie!
+11188	¡Solo yo, dice! ¡Justo!
+11189	¡Todas las que pudo, dice! ¡Ja!
+11190	¡Me cuenta que recortó todas las curvas posibles!
+11191	¡Todas, dice! ¡Atajos por todas partes!
+11192	¡Solo las seguras, dice! ¡Listo!
+11193	¡Me cuenta que solo recortó las curvas seguras!
+11194	¡Solo las seguras, dice!
+11195	¡No, se quedó en la carretera, dice! ¡Limpio!
+11196	¡Me cuenta que se quedó en la carretera todo el rato!
+11197	¡Sin recortar, dice! ¡Según el reglamento!
+11198	¡A fondo sobre todos, dice! ¡Valentía!
+11199	¡Me cuenta que cogió todos los saltos a tope!
+11200	¡A fondo en todos los cambios de rasante, dice! ¡Increíble!
+11201	¡Levantó el pie unas cuantas veces, dice! ¡Justo!
+11202	¡Me cuenta que levantó el pie en un par de cambios de rasante!
+11203	¡Unos cuantos levantamientos, dice! ¡Con cabeza!
+11204	¡Uno casi lo termina, dice! ¡Uf!
+11205	¡Me cuenta que un salto casi acaba con el tramo!
+11206	¡Uno casi acaba el tramo, dice! ¡Qué miedo!
+11207	¡Heavy metal, dice! ¡Fuerte y rápido!
+11208	¡Me cuenta que la banda sonora sería heavy metal!
+11209	¡Heavy metal, dice! ¡Rock and roll!
+11210	¡Algo clásico, dice! ¡Elegante!
+11211	¡Me cuenta que sería música clásica!
+11212	¡Clásica, dice! ¡Muy refinado!
+11213	¡Música de circo, dice! ¡Ja, ja!
+11214	¡Me cuenta que sería música de circo! ¡Caótico!
+11215	¡Música de circo, dice! ¡Eso lo dice todo!
+11216	¡Una balada triste, dice! ¡Ay!
+11217	¡Me cuenta que sería una balada triste!
+11218	¡Una canción triste, dice! ¡Qué pena!
+11219	¡Frenar más tarde, dice! ¡Más velocidad!
+11220	¡Me cuenta que la próxima vez frenará más tarde!
+11221	¡Frenar más tarde, dice! ¡Valentía!
+11222	¡Ser más suave, dice! ¡Menos pelea!
+11223	¡Me cuenta que la próxima vez será más suave!
+11224	¡Más suave, dice! ¡La clave de la velocidad!
+11225	¡Quedarse en la carretera, dice! ¡Ja! ¡Buen plan!
+11226	¡Me cuenta que el plan es quedarse en la carretera!
+11227	¡Quedarse en la carretera, dice! ¡Sencillo!
+11228	¡Nada, fue perfecto, dice! ¡Con confianza!
+11229	¡Me cuenta que fue perfecto! ¡Nada que cambiar!
+11230	¡Perfecto, dice! ¡No se puede mejorar!
+11231	¡Cuatro de cuatro, dice! ¡Increíble!
+11232	¡Me cuenta que fue un cuatro sobre cuatro! ¡Matrícula de honor!
+11233	¡Cuatro, increíble, dice!
+11234	¡Tres de cuatro, dice! ¡Muy divertido!
+11235	¡Me cuenta que tres sobre cuatro! ¡Un buen día!
+11236	¡Tres, muy divertido, dice!
+11237	¡Dos de cuatro, dice! ¡Regular!
+11238	¡Me cuenta que dos sobre cuatro! ¡Meh!
+11239	¡Dos, regular, dice!
+11240	¡Uno de cuatro, dice! ¡Doloroso!
+11241	¡Me cuenta que uno sobre cuatro! ¡Ay!
+11242	¡Uno, doloroso, dice! ¡Qué pena!
+11243	Ava, ¿te acuerdas de la primera vez que trabajamos juntos?
+11244	Sí. Llamaste Ford a un Lancia durante un tramo entero.
+11245	¡Eso fue una sola vez!
+11246	Fue un rally entero, David.
+11247	Vale, fue un rally entero. ¡Pero estaba nervioso!
+11248	Estabas adorable, en realidad. No parabas de pedirle perdón a la cámara.
+11249	Y tú ahí sentada, corrigiéndome con calma al oído.
+11250	Alguien tenía que hacerlo.
+11251	¿Sabes? Creo que ahí supe que esto iba a funcionar.
+11252	¿Cuando te corregí?
+11253	Cuando me corregiste y no me importó.
+11254	Qué dulce, David. Pero seguía siendo un Lancia.
+11255	Ava, tengo que confesarte algo.
+11256	Ay, no. ¿Qué has hecho?
+11257	Esta mañana probé tu té.
+11258	No lo hiciste.
+11259	Sí. Cuando fuiste a por tus notas.
+11260	Sabía a hojas calientes.
+11261	Es que son hojas calientes, David. De eso se trata.
+11262	Yo me quedo con el café, gracias.
+11263	El café te hace gritar todavía más.
+11264	¿Eso es una queja?
+11265	Es una observación. Una ruidosa.
+11266	Ava, la gente me pregunta por qué dices cosas como «estupendo» y «encantador».
+11267	¿Sí?
+11268	Sí. Eres de Ohio.
+11269	Pasé ocho años cubriendo rallies en Gran Bretaña. Se pega.
+11270	Ocho años. Eso explica el té.
+11271	Y el paraguas. Y que pido perdón a los muebles.
+11272	¿Pides perdón a los muebles?
+11273	Ayer me choqué con una silla y dije lo siento. En voz alta.
+11274	Eso no es británico, es simple educación.
+11275	Confía en mí, David. Es británico.
+11276	Bueno, a mí me gusta. Es muy de ti.
+11277	Gracias. Perdón. Quiero decir, gracias.
+11278	David, si pudieras conducir por cualquier carretera del mundo, ¿cuál sería?
+11279	Uy. Buena pregunta. Probablemente la Pacific Coast Highway.
+11280	Esa es una respuesta muy americana.
+11281	Soy un tipo muy americano. ¿Y tú?
+11282	El Col de Turini. De noche. Con nieve.
+11283	Claro, tenías que elegir la más aterradora.
+11284	No da miedo si la respetas.
+11285	Todo da miedo si lo planteas así.
+11286	Te encantaría. Hasta te dejaría conducir.
+11287	¿Me dejarías conducir? Ava, me has emocionado.
+11288	Yo iría leyendo las notas, así que seguiría mandando yo.
+11289	Ahí está.
+11290	Ava, el equipo va a hacer karaoke esta noche después del programa.
+11291	Ni hablar.
+11292	¡Venga! Te he visto cantando en el aparcamiento. Perdón, el estacionamiento.
+11293	Fue un momento privado, David.
+11294	Era Bon Jovi, y sonaba muy fuerte.
+11295	Livin' on a Prayer es una canción muy personal.
+11296	Entonces, ¿vendrás?
+11297	Solo si haces un dúo conmigo.
+11298	Hecho. ¿Qué canción?
+11299	Algo lento. Tienes que aprender a ir a tempo.
+11300	¿Me estás diciendo que no sé cantar?
+11301	Te digo que cantas como comentas. A todo volumen.
+11302	Justo.
+11303	¿Te he contado que estoy pensando en tener un perro?
+11304	¿Tú? ¿Un perro?
+11305	¿Por qué no? Sería un gran papá perruno.
+11306	Te olvidas de dónde aparcas el coche, David.
+11307	El perro me lo recordaría.
+11308	¿Qué tipo de perro?
+11309	Algo rápido. Un galgo, quizá.
+11310	Claro. Y lo llamarías Turbo.
+11311	Porque te conozco. Todos los perros que has mencionado se llaman Turbo.
+11312	¡Es un buen nombre!
+11313	Lo es. Iría a pasear a Turbo contigo, ¿sabes?
+11314	Me lo apunto.
+11315	David, ¿cuántas veces hiciste el examen de conducir?
+11316	¿Por qué preguntas eso?
+11317	Curiosidad.
+11318	Dos. La primera no cuenta.
+11319	¿Por qué no contó?
+11320	El examinador dijo que tomé una rotonda demasiado rápido.
+11321	¿En América? Si ni siquiera tenéis rotondas.
+11322	Tenemos una. En mi pueblo. Y la encontré.
+11323	¿A qué velocidad ibas?
+11324	Lo bastante rápido como para que él se agarrara a la manija de la puerta.
+11325	¡Ja! ¿Y la segunda vez?
+11326	Conduje como mi abuela. Aprobé con nota.
