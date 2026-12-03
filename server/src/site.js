@@ -269,12 +269,15 @@ ${PAGER_JS()}
   // claimed here if it still is to be (src/bonus.js)
   var MEP=fetch('/api/me',{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null});
   MEP.then(function(me){headerMe(me);if(me&&me.signedIn&&me.credits)claimBonus($('crhost'),me.credits)}).catch(function(){});
-  // ACR Daily live on Twitch (src/twitch.js): a thin strip of its own while the channel streams, to it (asked again every minute)
+  // ACR Daily live on Twitch (src/twitch.js): a thin strip of its own while the channel streams, to it
   function tw(){get('/api/twitch').then(function(t){var s=$('twstrip');if(!t||!t.live||String(t.url||'').indexOf('https://www.twitch.tv/')!==0){s.hidden=true;return}
     s.href=t.url;s.innerHTML='';var g=el('span','tag');g.appendChild(el('i'));g.appendChild(document.createTextNode(${tq('LIVE ON TWITCH')}));s.appendChild(g);
     s.appendChild(el('span','cn',${tq('ACR Daily is live')}));var bits=[t.title,t.viewers!=null?P(${tqp('{0} watching','{0} watching')},t.viewers):''].filter(Boolean);
     if(bits.length)s.appendChild(el('span','cs',bits.join(' · ')));s.appendChild(el('span','go',${tq('Watch ›')}));s.hidden=false}).catch(function(){})}
-  tw();setInterval(tw,60000);
+  // (every 5 minutes, and only while the tab is shown: a tab left open in the background asked every minute all day; the
+  // user, 3 Dec 2026, the Workers request count. Shown again after longer: asked at once)
+  var twAt=Date.now();function twTick(){if(document.hidden||Date.now()-twAt<300000)return;twAt=Date.now();tw()}
+  tw();setInterval(twTick,30000);document.addEventListener('visibilitychange',twTick);
   // a special event (src/liverallies.js SPECIALS: the Skoda Saturday Challenge) in the official cup's place while it is listed (the user,
   // 25 Nov 2026: "Put the announcement of this special event in the place of mini challenge"); else ACR Daily's own cup, open for
   // entries or under way (src/cups.js): a strip over the stages, to its page. Not once it is over (the user, 28 Nov 2026: "remove
@@ -376,8 +379,9 @@ ${STAGE_MAP_JS()}
       var box=$('stages');box.innerHTML='';var keep=maps.cp;maps={};if(keep)maps.cp=keep;PB={};
       if(r.error||!r.challenges||!r.challenges.length){box.appendChild(el('p','empty',${tq('No stages for this day.')}));return}
       var tm=r.challenges[0].timing;   // how often the server wants the live map asked (wrangler.toml)
-      // (with someone on stage, checked twice an app's update: the cars then run one update and one check late)
-      if(tm){LIVE_BUSY=Math.min(tm.livePollS,Math.ceil(tm.liveSendS/2));LIVE_IDLE=tm.liveIdleS;
+      // (with someone on stage: never more often than 2 updates less 2 s, 8 s for 5 s updates, so samples stay under LIVE_GAP
+      // apart and the cars still glide, a few seconds later; it was every 3 s, most of the Worker's requests: the user, 3 Dec 2026)
+      if(tm){LIVE_BUSY=Math.max(Math.min(tm.livePollS,Math.ceil(tm.liveSendS/2)),2*tm.liveSendS-2);LIVE_IDLE=tm.liveIdleS;
         LIVE_DELAY=(tm.liveSendS+LIVE_BUSY+1)*1000;LIVE_GAP=3*tm.liveSendS*1000}
       r.challenges.forEach(function(ch){
         ends=ch.endsAt;var x=stageBlock(ch);box.appendChild(x.node);x.m=drawMap(x.map,ch.route,EARTH[ch.track],EARTH[ch.track]?(window.innerWidth<=700?74:92):0);x.slot=ch.slot;maps[ch.slot]=x;
@@ -389,7 +393,7 @@ ${STAGE_MAP_JS()}
   }
   // live map: both dailies in one request, every LIVE_BUSY s while someone is on stage, every LIVE_IDLE s otherwise
   // (the server's timing), nothing while the tab is hidden; the cars played back between the apps' updates (drawLive)
-  var liveN=0,anyLive=false,liveBusy=false,LIVE_BUSY=3,LIVE_IDLE=15;
+  var liveN=0,anyLive=false,liveBusy=false,LIVE_BUSY=8,LIVE_IDLE=15;
   function pollLive(force){if(cur!==today||document.hidden||liveBusy)return;if(force!==true&&liveN++%(anyLive?LIVE_BUSY:LIVE_IDLE))return;
     liveBusy=true;
     get('/api/live?date='+cur+'&slot=all').then(function(d){if(!d||!d.drivers)return;   // (an error: the cars drive on)

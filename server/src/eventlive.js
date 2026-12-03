@@ -66,7 +66,7 @@ export const EVENT_LIVE_JS = () => `
   function routeOf(track){return ROUTES[track]||(ROUTES[track]=fetch('/api/route?track='+encodeURIComponent(track))
     .then(function(r){return r.ok?r.json():{}}).then(function(j){return j.route||[]},function(){return []}))}
   function liveMap(box,o){
-    var key='lm'+(LMN++),S=null,sel=0,follow=true,last=null,n=0,busy=false,any=false,BUSY=3,IDLE=15,SEC=0;   // SEC: stages hidden from me (how many)
+    var key='lm'+(LMN++),S=null,sel=0,follow=true,last=null,n=0,busy=false,any=false,BUSY=8,IDLE=15,SEC=0;   // SEC: stages hidden from me (how many)
     box.className='evlive';box.hidden=true;
     var head=el('div','lh'),tabs=el('div','sst'),mb=el('div','map'),on=el('div','onst'),title=add(el('span','lt'),o.title||${tq('LIVE')});
     // (its own words: LIVE only while someone is on a stage, "Live map" otherwise: it said LIVE beside a grey dot)
@@ -107,7 +107,7 @@ export const EVENT_LIVE_JS = () => `
           if(d.state!=='live')add(x,el('small',null,d.state==='finished'?${tq('finished')}:${tq('DNF')}));r.appendChild(x)});
         on.appendChild(r)})}
     function got(j){if(o.onData)o.onData(j);var all=j.drivers||[];any=all.length>0;
-      var tm=j.timing;if(tm){BUSY=Math.min(tm.livePollS,Math.ceil(tm.liveSendS/2));IDLE=tm.liveIdleS;
+      var tm=j.timing;if(tm){BUSY=Math.max(Math.min(tm.livePollS,Math.ceil(tm.liveSendS/2)),2*tm.liveSendS-2);IDLE=tm.liveIdleS;
         LIVE_DELAY=(tm.liveSendS+BUSY+1)*1000;LIVE_GAP=3*tm.liveSendS*1000}
       // stages hidden from me: who is on which, without the map
       if(!j.stages&&j.hidden&&j.hidden.stages&&j.count){secret(j);return}
