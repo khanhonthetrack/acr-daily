@@ -16,6 +16,7 @@
 
 import { carByName } from './cars.js';
 import { checkEvent, LEVELS, LIMITS, PENALTIES, ASSISTS, text } from './leagues.js';
+import { checkRemix, parseRemixTrack, remixOut, REMIX_PREFIX } from './remixstages.js';
 import { xlsxRead, xlsxWrite, STYLE } from './xlsx.js';
 
 export const SHEET = { maxBytes: 1_000_000, maxRows: 2000, maxEvents: 50, maxErrors: 60, validatedRows: 1000 };
@@ -46,7 +47,7 @@ export const COLUMNS = [
   { key: 'day', head: 'Day', modes: ['league', 'rally', 'cup'], width: 6, number: [1, LIMITS.days], aliases: [],
     help: `The day of the stage, 1 to ${LIMITS.days}, counting up one at a time. Empty: the same day as the row above (the first stage: day 1). Every day opens with a service park.`, def: 'the day of the row above' },
   { key: 'stage', head: 'Stage', modes: ['league', 'rally', 'cup'], need: true, width: 38, list: 'stages', aliases: ['ss', 'stagename'],
-    help: 'The stage, from the drop-down: Location: Stage name. The stages of several locations can follow each other in one event.' },
+    help: 'The stage, from the drop-down: Location: Stage name. The stages of several locations can follow each other in one event. A remixed stage (ACR Remixer): "Remix: Alsace Munster", with "seed 418302" and "5.0 km" after it if you like.' },
   { key: 'time', head: 'Time', modes: ['league', 'rally', 'cup'], need: true, width: 8, text: true, aliases: ['starttime', 'start', 'stagetime'],
     help: 'The time of day the stage starts at in the game, 24 hours: 09:30. Within a day, each stage starts later than the one before.' },
   { key: 'weather', head: 'Weather', modes: ['league', 'rally', 'cup'], width: 14, list: 'weathers', aliases: [],
@@ -242,16 +243,45 @@ const fmtUtc = (ms) => { const d = new Date(ms); return `${d.getUTCFullYear()}-$
 
 // ------------------------------------------------------------------ importing
 
-/** What the sheet's words mean in the catalog (src/leagues.js catalog()): the stage, car, class and weather names. */
+/** What the sheet's words mean in the catalog (src/leagues.js catalog()): the stage, car, class and weather names. The
+ *  drop-down's stages end with the ones ACR Remixer can cut up ('Remix: Alsace Munster', REMIX_HELP). */
 function lookups(cat) {
   const stages = [];
   for (const r of cat.rallies) for (const st of r.stages) {
     const label = `${r.name}: ${st.name}`;
     stages.push({ label, st, rally: r.name, keys: [norm(label), norm(st.name), norm(st.track), norm(st.stageId)] });
   }
-  return { stages, weathers: cat.weathers.map((w) => ({ label: w.label, id: w.id, keys: [norm(w.label), norm(w.id)] })) };
+  const remixes = (cat.remixLevels || []).map((l) => ({ label: `Remix: ${l.rally} ${l.name}`, level: l, rally: l.rally,
+    lengthM: Math.round((l.min + l.max) / 200) * 100 }));
+  return { stages, remixes, weathers: cat.weathers.map((w) => ({ label: w.label, id: w.id, keys: [norm(w.label), norm(w.id)] })) };
 }
-export const stageLabels = (cat) => lookups(cat).stages.map((x) => x.label);
+export const stageLabels = (cat) => { const L = lookups(cat); return [...L.stages.map((x) => x.label), ...L.remixes.map((x) => x.label)]; };
+
+/** A remixed stage (src/remixstages.js) as a sheet's Stage cell says it: 'Remix: Alsace Munster seed 418302 5.0 km'
+ *  (seed and length optional: drawn, and the middle of what the stage takes), the form's own
+ *  'remix:AlsaceS2Munster:418302:5000', or a remixed stage's name ('Alsace Munster · remix 418302 · 5.0 km', as an
+ *  exported event writes it). -> null: not a remix; {error}; or {spec: {level, seed, length}, level (catalog's)}. */
+export function remixCell(v, cat) {
+  const raw = clean(v);
+  const levels = cat.remixLevels || [];
+  if (/^remix:[A-Za-z0-9]+(:|$)/i.test(raw)) {
+    const p = parseRemixTrack(raw.replace(/^remix:/i, 'remix:'));
+    const lv = p && levels.find((l) => l.level.toLowerCase() === p.level.toLowerCase());
+    if (!lv) return { error: `${q(v)}: no stage ACR Remixer can cut is called ${q(p ? p.level : raw)}. ${REMIX_HELP}` };
+    return { spec: { level: lv.level, seed: p.seed, length: p.length }, level: lv };
+  }
+  if (!/remix/i.test(raw)) return null;
+  // the stage it is cut from: the longest "Location Stage" or "Stage" name found in the words
+  const n = norm(raw.replace(/remix(ed)?/ig, ' ').replace(/seed\s*\d+/ig, ' '));
+  const lv = levels.map((l) => ({ l, k: [norm(`${l.rally} ${l.name}`), norm(l.name)].find((k) => n.includes(k)) }))
+    .filter((x) => x.k).sort((a, b) => b.k.length - a.k.length)[0];
+  if (!lv) return { error: `${q(v)}: say which stage to remix. ${REMIX_HELP}` };
+  const seed = (/seed\D{0,3}(\d{1,6})\b/i.exec(raw) || /remix\D{0,3}(\d{6})\b/i.exec(raw) || [])[1] || null;
+  const km = /(\d+(?:[.,]\d+)?)\s*km\b/i.exec(raw), m = /(\d{3,5})\s*m\b/i.exec(raw);
+  const length = km ? Math.round(parseFloat(km[1].replace(',', '.')) * 1000) : m ? +m[1] : null;
+  return { spec: { level: lv.l.level, seed, length }, level: lv.l };
+}
+export const REMIX_HELP = 'A remixed stage (ACR Remixer makes a new stage from pieces of one of the game\'s, on each driver\'s PC): write "Remix:", the stage it is cut from, and if you like its seed and length, e.g. "Remix: Alsace Munster seed 418302 5.0 km". Without a seed one is drawn; without a length it is a middle one.';
 
 function boolOf(v) { const n = norm(v); return YES.includes(n) ? true : NO.includes(n) ? false : null; }
 
@@ -261,7 +291,7 @@ function boolOf(v) { const n = norm(v); return YES.includes(n) ? true : NO.inclu
  * names stay as written). An event: {name, rows: [first, last], season, body, summary}: body is what POST
  * /api/leagues/:id/events, /api/rallies and a cup's `event` take; summary is for the preview.
  */
-export function importEvents(rows, cat, { mode = 'league', tz = 'UTC', now = Date.now(), seasons = null } = {}) {
+export function importEvents(rows, cat, { mode = 'league', tz = 'UTC', now = Date.now(), seasons = null, rand = Math.random } = {}) {
   const errors = [], warnings = [], events = [];
   const col = new Map();                                   // key -> its column index
   const order = new Map();                                 // (an error's place in its row: the sheet's own column order)
@@ -431,7 +461,7 @@ export function importEvents(rows, cat, { mode = 'league', tz = 'UTC', now = Dat
     }
 
     // the stages, one a row: every cell of a row is read, so one pass over the sheet shows all that is wrong
-    const stages = [], where = [];
+    const stages = [], where = [], remixed = [];
     let prev = null, prevRow = null, skip = false;
     for (const r of g.rows) {
       let ok = true;
@@ -439,8 +469,18 @@ export function importEvents(rows, cat, { mode = 'league', tz = 'UTC', now = Dat
       // the stage
       const sv = r.v('stage');
       let hit = null;
+      const rx = sv ? remixCell(sv, cat) : null;
       if (!sv) rowBad('stage', 'This row has no stage. Every row of an event is one stage: the first row carries the settings of the event and its first stage. Delete the row if it is not one.');
-      else {
+      else if (rx && rx.error) rowBad('stage', rx.error, sv);
+      else if (rx) {                       // (a remixed stage: its seed drawn now when none is given, so the preview is the event)
+        const c = checkRemix(rx.spec, rand);
+        if (c.error) rowBad('stage', `${q(sv)}: ${c.error.replace(/^remix: /, '')}. ${REMIX_HELP}`, sv);
+        else {
+          const o = remixOut(c.value, null);
+          hit = { rally: rx.level.rally, remix: c.value, st: { track: o.track, stageId: o.stageId, name: o.name, lengthM: c.value.length } };
+          remixed.push(hit);
+        }
+      } else {
         const nv = norm(sv);
         let hits = L.stages.filter((x) => x.keys[0] === nv);
         if (!hits.length) hits = L.stages.filter((x) => x.keys.includes(nv));
@@ -529,13 +569,22 @@ export function importEvents(rows, cat, { mode = 'league', tz = 'UTC', now = Dat
     // the last word: the builder's own checks (what the rows can't see)
     const input = { name: g.name || 'Cup match', rally: where[0].rally, ...(car ? { car } : carClass ? { carClass } : { carClasses }), rules, stages, hide,
       opens: mode === 'cup' ? now : opens, closes: mode === 'cup' ? now + 2 * 3600000 : closes };
-    const c = checkEvent(input, cat, now);
+    // (its remixed stages known to the check as the catalog's would be once made: src/remixstages.js resolveStages makes
+    // them routes when the event is saved, from the 'remix:' tracks the body carries)
+    const catX = !remixed.length ? cat : { ...cat, rallies: cat.rallies.map((r) => {
+      const add = remixed.filter((h) => h.rally === r.name).map((h) => ({ ...h.st, remix: h.remix }));
+      return add.length ? { ...r, remix: [...(r.remix || []), ...add] } : r;
+    }) };
+    const c = checkEvent(input, catX, now);
     if (c.error) {
       const m = /^SS(\d+):/.exec(c.error);
       bad(m && where[+m[1] - 1] ? where[+m[1] - 1].row : first, null, c.error);
       return null;
     }
-    const v = c.value;
+    const v = { ...c.value, stages: c.value.stages.map((s) => {
+      const h = remixed.find((x) => x.st.track === s.track);
+      return h ? { ...s, track: `${REMIX_PREFIX}${h.remix.level}:${h.remix.seed}:${h.remix.length}` } : s;
+    }) };
     const places = [...new Set(where.map((w) => w.rally))];
     const body = { name: g.name || '', rally: where[0].rally, ...(v.car ? { car: v.car } : v.car_classes ? { carClasses: v.car_classes } : { carClass: v.car_class }),
       rules: v.rules, stages: v.stages, hide: v.hide || { weather: false, times: false, stages: false },
@@ -606,7 +655,9 @@ export function templateXlsx(cat, mode = 'league', { now = Date.now(), events: g
   if (!MODES.includes(mode)) mode = 'league';
   const t = templateTable(cat, mode, now, given);
   const L = lookups(cat);
-  const stageList = L.stages, cars = cat.cars, classes = cat.classes, weathers = cat.weathers;
+  const stageList = [...L.stages.map((x) => ({ label: x.label, rally: x.rally, len: x.st.lengthM })),
+    ...L.remixes.map((x) => ({ label: x.label, rally: x.rally, len: x.lengthM, remix: true }))];
+  const cars = cat.cars, classes = cat.classes, weathers = cat.weathers;
   const last = SHEET.validatedRows + 1;
   const range = (k) => { const l = colLetter(t.cols.findIndex((c) => c.key === k)); return `${l}2:${l}${last}`; };
   const inline = (a) => `"${a.join(',')}"`;
@@ -658,6 +709,7 @@ export function templateXlsx(cat, mode = 'league', { now = Date.now(), events: g
   g.push([{ v: 'Good to know', s: STYLE.bold }]);
   para(`Limits: ${LIMITS.stages} stages, ${LIMITS.days} days and ${LIMITS.stagesPerDay} stages a day for an event${mode === 'cup' ? '.' : `; open at most ${LIMITS.windowDays} days${mode === 'league' ? `; ${SHEET.maxEvents} events in a file` : ''}.`}`);
   para('The stages of an event may come from several locations. Each day opens with a service park; put "yes" in Service park to have one more before a stage.');
+  para(`${REMIX_HELP} They mix with the game's stages and with each other, from every location, in one event. The lengths each stage takes are on the event page's builder.`);
   if (mode === 'cup') para("A cup has one event: every row under the header is a stage of it. Its dates and season are not used: the cup sets its rounds.");
   else if (mode === 'rally') para('A rally is one event. The Season column is not used.');
   else {
@@ -675,7 +727,7 @@ export function templateXlsx(cat, mode = 'league', { now = Date.now(), events: g
   const surface = new Map(cat.rallies.map((r) => [r.name, r.surface || '']));
   for (let i = 0; i < n; i++) {
     const s = stageList[i], car = cars[i], k = classes[i], w = weathers[i];
-    lrows.push([s ? s.label : '', s ? s.rally : '', s ? Math.round(s.st.lengthM / 100) / 10 : '', s ? surface.get(s.rally) : '', '',
+    lrows.push([s ? s.label : '', s ? s.rally : '', s ? (s.remix ? `~${Math.round(s.len / 100) / 10} (any)` : Math.round(s.len / 100) / 10) : '', s ? surface.get(s.rally) : '', '',
       car ? car.name : '', car ? car.cls : '', car ? car.group : '', '', k ? k.cls : '', k ? k.group : '',
       k ? cars.filter((c) => c.cls === k.cls).map((c) => c.name).join(', ') : '', '', w ? w.label : '']);
   }
@@ -700,6 +752,12 @@ const json = (v) => (typeof v === 'string' ? JSON.parse(v) : v);
  *  (the league the copy goes to has its own); a stage the catalog doesn't know is written as its track name. */
 export function exportEvents(evs, cat, { tz = null } = {}) {
   const label = new Map(lookups(cat).stages.map((x) => [x.st.track, x.label]));
+  // (a remixed stage: in the words the importer reads back, its seed and length kept: the same stage again)
+  const remixLabel = (spec) => {
+    const lv = (cat.remixLevels || []).find((l) => l.level === spec.level);
+    return lv ? `Remix: ${lv.rally} ${lv.name} seed ${spec.seed} ${(spec.length / 1000).toFixed(1)} km` : null;
+  };
+  for (const r of cat.rallies) for (const st of r.remix || []) if (st.remix && remixLabel(st.remix)) label.set(st.track, remixLabel(st.remix));
   const weather = new Map(cat.weathers.map((w) => [w.id, w.label]));
   const when = (ms) => (tz && goodZone(tz) ? fmtZoned(ms, tz) : `${fmtUtc(ms)}Z`);
   return evs.map((ev) => {

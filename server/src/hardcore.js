@@ -16,17 +16,20 @@
 // made on the PC (the remixer failed) gives the go back (POST /release), a few times a day at most.
 // A finish pays CREDITS.hcFinish (participation, as the time trial's). Not rated.
 //
-// The stage, its car and conditions stay hidden ("?") until you have driven it, or the day is over; the board is
-// everyone's from the start.
+// The stage's name, car and conditions stay hidden ("?") until you have driven it, or the day is over; the board, the
+// stage's map and the drivers on it live are everyone's from the start (the map once the first app has made the stage).
 //
 // API:  GET  /api/hardcore?date=        the day: on, rules, my go, the stage (only once it is revealed to me)
 //       GET  /api/hardcore/board?date=  finished by time, then the DNFs
 //       POST /api/hardcore/start        my go: the stage for my app (its numbers for the remixer, the car, the rules)
 //       POST /api/hardcore/release      {reason}: the stage couldn't be made here: my go back
 //       POST /api/hardcore/runs         my run ('hc:<date>'): finished (the game's result) or a DNF
+//       GET  /api/hardcore/route?date=  the stage's map (sent by the first app that made it), everyone's
+//       POST /api/hardcore/route        {date, route}: the stage's centre line, from an app with a go that day
+//       GET  /api/hardcore/live         the drivers on it now; POST: my position (my go's)
 
 import { POOL_CARS as CARS, carByName } from './cars.js';
-import { describe, pickConditions } from './conditions.js';
+import { SURFACE, describe, pickConditions } from './conditions.js';
 import { validateRun } from './validate.js';
 import { cached, dropCached } from './cache.js';
 import { CREDITS, payOnce } from './credits.js';
@@ -40,15 +43,26 @@ export const HC = {
 };
 export const HC_RULES = { penalty: 'realistic', respawn: false, damage: true, damageIntensity: 'realistic', wear: 'realistic',
   failures: 'realistic', hardcore: true, assists: 'off' };
-// The stages the remixer cuts up: the two its maker has checked in the game (the others are marked experimental and
-// may come out undrivable). min / max: the length asked for, m (Hafren South has 5.6 km of road, Elatia 12.2 km; the
-// remixer uses each piece at most once, and makes the stage up to ~10 % longer than asked). Checked in the game 2 Dec
-// 2026: Elatia asked 6000 (6.7 km) and Hafren South asked 4500 (4.8 km) load; Elatia asked 8600 (9.5 km) hung the game
-// on its loading screen (as the remixer's notes say long stages may).
+// The stages the remixer cuts up, every one checked in the game. min / max: the length asked for, m (the remixer uses
+// each piece at most once, and makes the stage up to ~10 % longer than asked). Checked 2 Dec 2026: Elatia asked 6000
+// (6.7 km) and Hafren South asked 4500 (4.8 km) load; Elatia asked 8600 (9.5 km) hung the game on its loading screen
+// (as the remixer's notes say long stages may). Checked 3 Dec 2026, each asked 5000 with seed 20261203, built, loaded
+// in the game (33-40 s) and toured: Munster 5.6 km, Saverne 5.2, Loutraki 5.5, Bollene 5.5, Vargasen 4.5,
+// Fredriksberg 5.0, Hafren North 4.6, Elatia 5.4, Hafren South 5.6. Bollene's joins had steps of up to 1.5 m in the
+// remixer's own drive check: in events (an organizer picks and previews it), not in the daily (daily: false).
+// Monte Carlo Sisteron is not here: remixer 0.4.3 fails to build it ("mesh layout not understood").
 export const HC_LEVELS = [
   { level: 'WalesS4HafrenSouth', rally: 'Wales', name: 'Hafren South', min: 3500, max: 5000 },
   { level: 'GreeceS3Elatia', rally: 'Greece', name: 'Elatia', min: 4500, max: 6000 },
+  { level: 'WalesS3HafrenNorth', rally: 'Wales', name: 'Hafren North', min: 3500, max: 5000 },
+  { level: 'GreeceS4Loutraki', rally: 'Greece', name: 'Loutraki', min: 3500, max: 5000 },
+  { level: 'AlsaceS2Munster', rally: 'Alsace', name: 'Munster', min: 3500, max: 5000 },
+  { level: 'AlsaceS4Saverne', rally: 'Alsace', name: 'Saverne', min: 3500, max: 5000 },
+  { level: 'SwedenS1Vargasen', rally: 'Sweden', name: 'Vargasen', min: 3500, max: 5000 },
+  { level: 'SwedenS3Fredriksberg', rally: 'Sweden', name: 'Fredriksberg', min: 3500, max: 5000 },
+  { level: 'MonteCarloS1Bollene', rally: 'Monte Carlo', name: 'Bollene', min: 3500, max: 5000, daily: false },
 ];
+const DAILY_LEVELS = HC_LEVELS.filter((l) => l.daily !== false);
 const DAY = 86400000;
 
 const dayOf = (ms) => new Date(ms).toISOString().slice(0, 10);
@@ -97,7 +111,7 @@ export const isDayTrack = (p, track) => {
 
 /** The day's pick from the date's hash: a level, a 6-digit seed, a length in 100 m steps, a car, weather and time. */
 export function pickHardcore(date, hash, remixer = HC.remixer) {
-  const lv = HC_LEVELS[hash(date + '|hc') % HC_LEVELS.length];
+  const lv = DAILY_LEVELS[hash(date + '|hc') % DAILY_LEVELS.length];
   const seed = 100000 + (hash(date + '|hc-seed') % 900000);
   const steps = Math.floor((lv.max - lv.min) / 100) + 1;
   const length = lv.min + (hash(date + '|hc-len') % steps) * 100;
@@ -123,7 +137,7 @@ export function revealOut(p) {
   if (!p) return null;
   const lv = levelOf(p.level) || {};
   return { rally: lv.rally || null, stageName: lv.name || p.level, source: p.level, lengthM: p.length, car: p.car,
-    carClass: (carByName(p.car) || {}).cls || null, ...describe(p.weather, p.time), surface: lv.rally === 'Wales' || lv.rally === 'Greece' ? 'Gravel' : null };
+    carClass: (carByName(p.car) || {}).cls || null, ...describe(p.weather, p.time), surface: SURFACE[lv.rally] || null };
 }
 
 /** The stage as the app takes it (a time trial stage's shape, src/timetrial.js stageOut), for my go: and what the remixer
@@ -133,7 +147,7 @@ export function stageOut(date, p, deps) {
   return {
     id: `hc:${date}`, kind: 'hardcore', name: NAME, date, slot: 0,
     track: names.trackPrefix, trackPrefix: names.trackPrefix, rally: lv.rally || null, stageName: lv.name || p.level,
-    surface: 'Gravel', menuName: `${NAME} · ${lv.name || p.level}`, stageId: names.stageId,
+    surface: SURFACE[lv.rally] || 'Gravel', menuName: `${NAME} · ${lv.name || p.level}`, stageId: names.stageId,
     remix: { level: p.level, seed: p.seed, length: p.length, version: p.remixer, name: names.level, stageId: names.stageId },
     car: p.car, carId: car ? car.id : null, carClass: car ? car.cls : null,
     carAliases: car ? [car.telemetry, ...(car.aliases || [])].filter(Boolean) : [],
@@ -191,6 +205,83 @@ async function release(env, me, b, now, deps) {
   await env.DB.prepare(`UPDATE hc_runs SET state = 'released', reason = ?, releases = releases + 1 WHERE id = ? AND state = 'started'`)
     .bind(String((b && b.reason) || 'the stage could not be made').slice(0, 200), go.id).run();
   return json({ ok: true, go: goOut(await runOf(env, date, me.steam_id)) });
+}
+
+// ------------------------------------------------------------------ the map, live (the user, 2 Dec 2026: "ON the website
+// i expect at least a map with live view (of course no satelite)")
+// The server can't make the stage, so the first app that makes it sends its centre line (every PC makes the same one);
+// the drivers' positions go in the dailies' `live` table under LIVE_SLOT (never 1 or 2: index.js getLive's 'all' takes
+// slots below 90 only), as CODRIVER's (90).
+export const LIVE_SLOT = 91;
+const LIVE_STALE_MS = 15000, LIVE_KEEP_DONE_MS = 60000;
+
+/** A route as an app sends it: [[x, z]...] in m, 20 to 5000 points, a few metres to 100 m apart, its length near the
+ *  day's (the remixer makes it within ~10 % of the length asked for). -> {points, length} or null. */
+export function checkRoute(raw, wantM) {
+  if (!Array.isArray(raw) || raw.length < 20 || raw.length > 5000) return null;
+  const pts = [];
+  let len = 0;
+  for (const p of raw) {
+    if (!Array.isArray(p) || p.length < 2) return null;
+    const x = +p[0], z = +p[1];
+    if (!Number.isFinite(x) || !Number.isFinite(z) || Math.abs(x) > 1e6 || Math.abs(z) > 1e6) return null;
+    if (pts.length) {
+      const q = pts[pts.length - 1], d = Math.hypot(x - q[0], z - q[1]);
+      if (d > 100) return null;
+      len += d;
+    }
+    pts.push([Math.round(x * 10) / 10, Math.round(z * 10) / 10]);
+  }
+  if (!(len >= wantM * 0.75 && len <= wantM * 1.4)) return null;
+  return { points: pts, length: Math.round(len) };
+}
+
+/** POST /api/hardcore/route {date, route}: the stage's centre line, from an app that has a go that day (the first one
+ *  stays: the same three numbers make the same stage on every PC). */
+async function postRoute(env, me, b, now, deps) {
+  const { json, err } = deps;
+  const date = (b && b.date) || dayOf(now);
+  if (!isDate(date) || date > dayOf(now)) return err('bad date');
+  const go = await runOf(env, date, me.steam_id);
+  if (!go) return err('no go of yours that day', 409);
+  const p = await env.DB.prepare('SELECT length, route FROM hc_days WHERE date = ?').bind(date).first();
+  if (!p) return err(`no ${NAME} stage`, 409);
+  if (p.route) return json({ ok: true, already: true });
+  const r = checkRoute(b && b.route, p.length);
+  if (!r) return err('invalid route', 422);
+  await env.DB.prepare('UPDATE hc_days SET route = ?, route_m = ?, route_by = ? WHERE date = ? AND route IS NULL')
+    .bind(JSON.stringify(r.points), r.length, me.steam_id, date).run();
+  return json({ ok: true });
+}
+
+/** POST /api/hardcore/live: my position on my go's stage (the app's ttui _tt_send_live), today's started go only. */
+async function postLive(env, me, b, now, deps) {
+  const { json, err } = deps;
+  const id = parseHcId(b && b.challengeId);
+  if (!id || id.date !== dayOf(now)) return err('bad challenge');
+  const go = await runOf(env, id.date, me.steam_id);
+  if (!go || !['started', 'finished', 'dnf'].includes(go.state)) return err('no go of yours today', 403);
+  const n = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : 0);
+  const state = ['live', 'finished', 'dnf'].includes(b.state) ? b.state : 'live';
+  await env.DB.prepare(
+    `INSERT INTO live (steam_id, date, slot, x, z, progress, total_ms, resets, state, updated) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+     ON CONFLICT (steam_id, date, slot) DO UPDATE SET x = excluded.x, z = excluded.z, progress = excluded.progress,
+       total_ms = excluded.total_ms, resets = excluded.resets, state = excluded.state, updated = excluded.updated`)
+    .bind(me.steam_id, id.date, LIVE_SLOT, n(b.x), n(b.z), Math.max(0, Math.min(1, n(b.progress))), Math.round(n(b.totalMs)),
+      n(b.resets) | 0, state, now).run();
+  return json({ ok: true });
+}
+
+/** The drivers on the day's stage now (GET /api/hardcore/live): everyone's to watch. */
+async function liveOn(env, date, now) {
+  const { results } = await env.DB.prepare(
+    `SELECT l.steam_id AS steamId, p.name, p.country, p.avatar, l.x, l.z, l.progress, l.total_ms AS totalMs, l.resets, l.state,
+            l.updated
+       FROM live l JOIN players p ON p.steam_id = l.steam_id
+      WHERE l.date = ? AND l.slot = ? AND p.banned = 0
+        AND ((l.state = 'live' AND l.updated > ?) OR (l.state != 'live' AND l.updated > ?))
+      ORDER BY l.progress DESC`).bind(date, LIVE_SLOT, now - LIVE_STALE_MS, now - LIVE_KEEP_DONE_MS).all();
+  return results.map((r) => ({ ...r, slot: LIVE_SLOT }));
 }
 
 export const boardKey = (date) => `hcboard:${date}`;
@@ -287,8 +378,21 @@ export async function hardcoreApi(req, env, path, url, me, sameOrigin, now, deps
     }
     return json(b);
   }
+  if (path === '/api/hardcore/route' && !post) {   // the day's map: everyone's (no satellite: the stage is on no real road)
+    const date = url.searchParams.get('date') || today;
+    if (!isDate(date) || date > today) return err('bad date');
+    const r = await env.DB.prepare('SELECT route, route_m FROM hc_days WHERE date = ?').bind(date).first();
+    return r && r.route ? json({ date, route: JSON.parse(r.route), lengthM: r.route_m }) : json({ date, route: null });
+  }
+  if (path === '/api/hardcore/live' && !post) {
+    const date = url.searchParams.get('date') || today;
+    if (!isDate(date) || date > today) return err('bad date');
+    return json({ date, now, drivers: date === today ? await liveOn(env, date, now) : [] });
+  }
   if (!post) return err('not found', 404);
   if (!me) return err('sign in first', 401);
+  if (path === '/api/hardcore/route') return postRoute(env, me, await req.json().catch(() => ({})), now, deps);
+  if (path === '/api/hardcore/live') return postLive(env, me, await req.json().catch(() => ({})), now, deps);
   if (path === '/api/hardcore/start') return start(env, me, now, deps);
   if (path === '/api/hardcore/release') {
     let b = {};

@@ -1250,7 +1250,10 @@ CREATE TABLE IF NOT EXISTS hc_days (
   weather  TEXT,
   time     TEXT,
   remixer  TEXT    NOT NULL,             -- ACR Remixer's version the stage is made with ('0.4.3')
-  created  INTEGER NOT NULL
+  created  INTEGER NOT NULL,
+  route    TEXT,                         -- its centre line [[x, z]...] as the first app made it (0064: the website's map)
+  route_m  REAL,
+  route_by TEXT
 );
 -- A driver's go on a day: written as their app starts making the stage (from then on it is theirs to see: their one go),
 -- 'released' when the stage couldn't be made on their PC (a few times a day: they may start again), then 'finished' or

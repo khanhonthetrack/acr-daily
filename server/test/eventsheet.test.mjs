@@ -103,7 +103,7 @@ test('the Excel template: drop-downs over the lists (stages, cars, classes, weat
   const events = dec('xl/worksheets/sheet1.xml');
   const dv = [...events.matchAll(/<dataValidation ([^>]*)><formula1>([^<]*)/g)].map((m) => [/sqref="([^"]*)"/.exec(m[1])[1], m[2]]);
   const by = Object.fromEntries(dv.map(([sq, f]) => [sq.split(':')[0], f]));
-  assert.equal(by.H2, `Lists!$A$2:$A$${ROUTES.length + 1}`, 'the stage column: every stage of the Lists sheet');
+  assert.equal(by.H2, `Lists!$A$2:$A$${ROUTES.length + CAT.remixLevels.length + 1}`, 'the stage column: every stage of the Lists sheet');
   assert.equal(by.E2, 'Lists!$F$2:$F$21');
   assert.equal(by.J2, 'Lists!$N$2:$N$12');
   assert.equal(by.L2, '&quot;off,light,severe,realistic&quot;');
@@ -536,4 +536,62 @@ test('a hidden event\'s set-up is not downloadable by who may not see it, until 
   f.db.prepare('UPDATE league_events SET closes = ?, opens = ? WHERE id = ?').run(NOW - 3 * 3600000, NOW - 5 * 86400000, id);
   f.db.prepare('DELETE FROM event_reveals').run();
   assert.equal((await get(CAS)).status, 200, 'it has ended');
+});
+
+// ------------------------------------------------------------------ remixed stages (ACR Remixer) in a sheet
+
+test('remixed stages in a sheet: from every location, mixed with the game\'s; saved as routes; exported and read back', async () => {
+  // (the user, 3 Dec 2026: "people can mix multistage events with the custom ACR remixer stages, all locations ... Update
+  // the CSV importer")
+  const levels = CAT.remixLevels;
+  assert.ok(levels.length >= 2);
+  const rally = [...new Set(levels.map((l) => l.rally))];
+  const rows = [`Mixed Remix,2026-12-05 18:00,2026-12-09 20:15,,Rally2/R5,1,Wales: Afon Bidno - Severn,09:00,Clear,`];
+  levels.forEach((l, i) => rows.push(`,,,,,${1 + Math.floor((i + 1) / 4)},"Remix: ${l.rally} ${l.name}${i % 2 ? '' : ` seed ${100001 + i} ${(l.min / 1000).toFixed(1)} km`}",${String(10 + ((i + 1) % 4) * 2).padStart(2, '0')}:00,Clear,`));
+  const r = imp(sheet(...rows), { rand: () => 0.5 });
+  assert.deepEqual(probs(r), []);
+  const body = r.events[0].body;
+  assert.equal(body.stages.length, levels.length + 1);
+  assert.equal(body.stages[0].track, 'Wales Afon Bidno - Severn');
+  levels.forEach((l, i) => {
+    const t = body.stages[i + 1].track;
+    assert.ok(t.startsWith(`remix:${l.level}:`), t);
+    const [, , seed, len] = t.split(':');
+    if (i % 2) assert.equal(+seed, 550000, 'drawn: the same in the preview as in the event');
+    else assert.deepEqual([+seed, +len], [100001 + i, l.min]);
+  });
+  assert.deepEqual(r.events[0].summary.places.sort(), [...new Set(['Wales', ...rally])].sort(), 'every location');
+  // the other ways to write one, and a wrong one
+  assert.deepEqual(probs(imp(sheet(`Alpha,2026-12-05 18:00,2026-12-09 20:15,,Rally2/R5,1,remix:${levels[0].level}:123456:${levels[0].max},09:00,Clear,`))), []);
+  const named = imp(sheet(`Alpha,2026-12-05 18:00,2026-12-09 20:15,,Rally2/R5,1,${levels[0].rally} ${levels[0].name} · remix 418302 · 5.0 km,09:00,Clear,`));
+  assert.deepEqual(probs(named), []);
+  assert.match(named.events[0].body.stages[0].track, /:418302:/);
+  const bad = imp(sheet('Alpha,2026-12-05 18:00,2026-12-09 20:15,,Rally2/R5,1,Remix: Nowhere Road,09:00,Clear,'));
+  assert.equal(bad.errors[0].column, 'Stage');
+  assert.match(bad.errors[0].message, /say which stage to remix/);
+  // saved: the remixed stages made routes, the event as the builder makes it
+  const f = world();
+  const league = await mkLeague(f);
+  const made = await call(f, `/api/leagues/${league}/importevents`, ANN, { events: [{ ...body, seasonId: null }] });
+  assert.equal(made.status, 200, JSON.stringify(made.body));
+  const ev = f.db.prepare('SELECT * FROM league_events').get();
+  const tracks = JSON.parse(ev.stages).map((s) => s.track);
+  assert.equal(tracks.filter((t) => / · remix \d{6} · /.test(t)).length, levels.length);
+  assert.equal(f.db.prepare('SELECT COUNT(*) AS n FROM routes WHERE remix IS NOT NULL').get().n, levels.length);
+  for (const l of rally) assert.ok(ev.rally.includes(l), ev.rally);
+  // downloaded as a sheet and imported again: the very same stages (seeds and lengths kept)
+  const dl = await call(f, `/api/events/${ev.id}/sheet.csv`, ANN);
+  assert.equal(dl.status, 200);
+  const text = new TextDecoder().decode(dl.body);
+  assert.match(text, /Remix: \w+[^,]* seed \d{6} \d+\.\d km/);
+  const back = await call(f, `/api/events/import?league=${league}`, ANN, null, { raw: csv(text.replace('Mixed Remix', 'Mixed Remix again')) });
+  assert.equal(back.body.ok, true, JSON.stringify(back.body.errors));
+  const again = await call(f, `/api/leagues/${league}/importevents`, ANN, { events: [{ ...back.body.events[0].body, seasonId: null }] });
+  assert.equal(again.status, 200, JSON.stringify(again.body));
+  const ev2 = f.db.prepare('SELECT stages FROM league_events ORDER BY id DESC').get();
+  assert.deepEqual(JSON.parse(ev2.stages).map((s) => s.track), tracks);
+  // the template's Lists sheet has them for the drop-down
+  const files = await unzip(templateXlsx(CAT, 'league', { now: NOW }));
+  const all = Object.values(files).map((b) => (typeof b === 'string' ? b : new TextDecoder().decode(b))).join('');
+  for (const l of levels) assert.ok(all.includes(`Remix: ${l.rally} ${l.name}`), l.level);
 });

@@ -30,7 +30,8 @@ test('a remix from a form: the level, a 6-digit seed (drawn when left out), a le
   assert.equal(checkRemix({ level: 'GreeceS3Elatia', length: 20000 }).value.length, 6000, 'no longer than the game loads');
   assert.equal(checkRemix({ level: 'WalesS4HafrenSouth' }, () => 0.5).value.seed, 550000, 'drawn');
   assert.equal(checkRemix({ level: 'WalesS4HafrenSouth', seed: 'random' }, () => 0).value.seed, 100000);
-  assert.match(checkRemix({ level: 'AlsaceS2Munster' }).error, /pick a stage/);
+  assert.match(checkRemix({ level: 'MonteCarloS2Sisteron' }).error, /pick a stage/, 'the remixer cannot make it');
+  assert.equal(checkRemix({ level: 'AlsaceS2Munster' }).value.level, 'AlsaceS2Munster');
   assert.match(checkRemix({ level: 'GreeceS3Elatia', seed: -3 }).error, /seed/);
   assert.equal(remixTrack({ level: 'GreeceS3Elatia', seed: 418302, length: 6000 }), 'Greece Elatia · remix 418302 · 6.0 km');
   assert.deepEqual(parseRemixTrack('remix:GreeceS3Elatia:418302:6000'), { level: 'GreeceS3Elatia', seed: '418302', length: '6000' });
@@ -86,7 +87,8 @@ test('GET /api/remix: the levels and the version; POST: signed in', async () => 
   const f = world();
   const deps = { json: (d, s = 200) => ({ status: s, data: d }), err: (m, s = 400) => ({ status: s, data: { error: m } }) };
   const g = await remixApi(new Request('https://x/api/remix'), f.env, '/api/remix', null, NOW, deps);
-  assert.deepEqual(g.data.levels.map((l) => l.level), ['WalesS4HafrenSouth', 'GreeceS3Elatia']);
+  assert.deepEqual(g.data.levels.map((l) => l.level), ['WalesS4HafrenSouth', 'GreeceS3Elatia', 'WalesS3HafrenNorth', 'GreeceS4Loutraki', 'AlsaceS2Munster', 'AlsaceS4Saverne',
+    'SwedenS1Vargasen', 'SwedenS3Fredriksberg', 'MonteCarloS1Bollene']);
   const post = (me) => remixApi(new Request('https://x/api/remix', { method: 'POST', body: JSON.stringify({ level: 'GreeceS3Elatia', seed: 5 }) }),
     f.env, '/api/remix', me, NOW, deps);
   assert.equal((await post(null)).status, 401);

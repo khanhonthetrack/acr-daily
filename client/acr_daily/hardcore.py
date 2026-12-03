@@ -133,6 +133,10 @@ class Hardcore:
         except remix.RemixError as e:
             a.root.after(0, self._failed, _("The stage couldn't be made on this PC: %s") % e.detail, True)
             return
+        try:                                         # (the website's map: the first app's route stays, server hardcore.js)
+            a.api.hardcore_route(ch.get('date'), pts)
+        except Exception:
+            pass
         shown = remix.display(rx['name']) or ch.get('stageName')
         ch.update(route=pts, lengthM=round(length), anchorStart=True, menuName=shown,
                   track=('%s %s' % (ch.get('rally') or '', shown)).strip())

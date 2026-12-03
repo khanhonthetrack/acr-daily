@@ -723,7 +723,18 @@ class TimeTrialUI:
         stage strip display on, the answer brings the other drivers on the stage too."""
         t = self.tt.get(slot) or {}
         t['live_at'] = time.monotonic()
-        if slot == HC_SLOT:                     # (REMIX's stage: on no time trial's map)
+        if slot == HC_SLOT:                     # (REMIX's stage: on the website's REMIX map, server hardcore.js)
+            cid = str((j.ch or {}).get('id') or '')
+            if cid.startswith('hc:') and f is not None and self.s.get('token') and self.api.configured:
+                body = {'challengeId': cid, 'x': round(f.x, 1), 'z': round(f.z, 1), 'progress': round(j.progress, 4),
+                        'totalMs': j.total_ms, 'resets': j.resets, 'state': state}
+
+                def hc_go():
+                    try:
+                        self.api.hardcore_live(body)
+                    except Exception:
+                        pass
+                threading.Thread(target=hc_go, daemon=True).start()
             return
         if slot == CP_SLOT:                     # (a COPILOT crew's stage: on no time trial's map; the relay has the car)
             # the daily crew's driver: on the website's CODRIVER DAILY map (only those who have driven it see it: the

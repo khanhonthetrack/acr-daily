@@ -36,7 +36,8 @@ test('the day\'s pick: a checked level, a 6-digit seed, a length the road allows
     assert.deepEqual(p, pickHardcore(date, hash));
     seen.add(p.level);
   }
-  assert.equal(seen.size, HC_LEVELS.length, 'every level comes up');
+  assert.equal(seen.size, HC_LEVELS.filter((l) => l.daily !== false).length, 'every level comes up');
+  assert.ok(!seen.has('MonteCarloS1Bollene'), 'Bollene: in events only (steps at its joins)');
 });
 
 test('the stage\'s names: the remixer\'s level, its variant, the start of the telemetry\'s name', () => {
@@ -221,4 +222,32 @@ test('a version of the remixer of its own (HC_REMIXER) for new days', async () =
   const w = world({ HC_REMIXER: '0.5.0' });
   const s = (await w.call('POST', '/api/hardcore/start', { who: 1, body: {} })).data;
   assert.equal(s.ch.remix.version, '0.5.0');
+});
+
+test('the map: the first app\'s route (checked), everyone\'s; the drivers on it live', async () => {
+  const w = world();
+  const ch = (await w.call('POST', '/api/hardcore/start', { who: 1, body: {} })).data.ch;
+  const want = w.db.prepare('SELECT length FROM hc_days WHERE date = ?').get(DAY).length;
+  const line = (m, dx = 10) => Array.from({ length: Math.round(m / dx) + 1 }, (_, i) => [1000 + i * dx, -500 + Math.sin(i / 9) * 2]);
+  assert.equal((await w.call('GET', '/api/hardcore/route')).data.route, null, 'none yet');
+  assert.equal((await w.call('POST', '/api/hardcore/route', { who: 2, body: { date: DAY, route: line(want) } })).status, 409, 'no go: no route');
+  assert.equal((await w.call('POST', '/api/hardcore/route', { who: 1, body: { date: DAY, route: line(want / 3) } })).status, 422, 'too short');
+  assert.equal((await w.call('POST', '/api/hardcore/route', { who: 1, body: { date: DAY, route: line(want, 300) } })).status, 422, 'points too far apart');
+  assert.equal((await w.call('POST', '/api/hardcore/route', { who: 1, body: { date: DAY, route: [[0, 'x']] } })).status, 422);
+  assert.equal((await w.call('POST', '/api/hardcore/route', { who: 1, body: { date: DAY, route: line(want * 1.05) } })).status, 200);
+  const other = line(want).map(([x, z]) => [x + 5, z]);
+  assert.equal((await w.call('POST', '/api/hardcore/route', { who: 1, body: { date: DAY, route: other } })).data.already, true);
+  const r = (await w.call('GET', '/api/hardcore/route')).data;   // (signed out too)
+  assert.equal(r.route[0][0], 1000, 'the first one stays');
+  assert.ok(Math.abs(r.lengthM - want * 1.05) < 20);
+  // live: my go's position, everyone sees it; not without a go; not in the dailies' own list
+  const pos = { challengeId: ch.id, x: 1200, z: -500, progress: 0.2, totalMs: 61000, resets: 0, state: 'live' };
+  assert.equal((await w.call('POST', '/api/hardcore/live', { who: 2, body: pos })).status, 403);
+  assert.equal((await w.call('POST', '/api/hardcore/live', { who: 1, body: pos })).status, 200);
+  const l = (await w.call('GET', '/api/hardcore/live')).data;
+  assert.equal(l.drivers.length, 1);
+  assert.equal(l.drivers[0].steamId, sid(1));
+  assert.equal(l.drivers[0].progress, 0.2);
+  assert.equal(w.db.prepare('SELECT slot FROM live').get().slot, 91);
+  assert.equal((await w.call('GET', '/api/hardcore/live', { now: T0 + 10 * H + 60000 })).data.drivers.length, 0, 'stale');
 });

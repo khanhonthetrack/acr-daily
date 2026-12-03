@@ -39,6 +39,7 @@
 // Boards and the stage stats are built once and kept for a while (src/cache.js), not built per request.
 
 import { IMAGES } from './communityimages.js';
+import { REMIX_BANNER } from './remixbanner.js';
 import { steamLoginUrl, steamProfile, verifySteam } from './steam.js';
 import { MAX_AVG_KMH, PENALTY_MS, routeInfo, validateRun } from './validate.js';
 import { reinstatedTime } from './apptime.js';
@@ -1859,6 +1860,10 @@ async function route(req, env, ctx, L) {
     if (path === '/brand/acr-daily-icon-512.png') {   // the logo as a PNG (the Discord bot's avatar)
       return new Response(Uint8Array.from(atob(ICON_PNG), (c) => c.charCodeAt(0)),
         { headers: { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=86400' } });
+    }
+    if (path === '/remix/banner.webp') {   // the REMIX tab's banner (src/remixbanner.js: shots of remixed stages in the game)
+      return new Response(Uint8Array.from(atob(REMIX_BANNER), (c) => c.charCodeAt(0)),
+        { headers: { 'Content-Type': 'image/webp', 'Cache-Control': 'public, max-age=604800' } });
     }
     const cm = path.match(/^\/community\/([a-z0-9-]+)\.webp$/);   // a community's picture (the home page's spotlight)
     if (cm && Object.hasOwn(IMAGES, cm[1])) {

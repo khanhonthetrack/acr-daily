@@ -202,6 +202,20 @@ footer p{color:var(--fg2);font-size:14px;max-width:34ch}
 .hc .lore b{color:var(--fg)}
 .hc .reward{display:inline-flex;align-items:center;gap:4px;margin-left:auto;font:700 13px/1 'Barlow Condensed',sans-serif;letter-spacing:.1em}
 .hc .reward .coin{width:1.1em;height:1.1em}
+/* ACR-REMIXER banner (the user, 2 Dec 2026): stages of several countries cut into slices and joined again, the name, and
+   the remixer it comes from cited at the bottom */
+.hcbanner{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:220px;margin:8px 0 18px;
+  padding:22px 26px 14px;overflow:hidden;border:1px solid #3a1118;background:#0b0b0d url(/remix/banner.webp) center/cover no-repeat}
+.hcbanner::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0b0b0de6 0%,#0b0b0d99 45%,#0b0b0d22 100%)}
+.hcbanner>*{position:relative}
+.hcbanner .kick{font:700 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#ff5a6e}
+.hcbanner h2{margin:6px 0 4px;font:800 64px/.9 'Barlow Condensed',sans-serif;letter-spacing:.02em;color:#fff}
+.hcbanner h2 span{color:#C8102E}
+.hcbanner p{margin:0 0 16px;max-width:52ch;color:#d6d6db}
+.hcbanner .cite{display:block;padding-top:9px;border-top:1px solid #ffffff26;font:500 12px/1.4 'Barlow',sans-serif;color:#a9a9b2}
+.hcbanner .cite a{color:#fff}
+.hcmap .hcwait{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:var(--fg3);border:1px dashed var(--line2)}
+@media (max-width:700px){.hcbanner{min-height:180px;padding:16px 16px 12px}.hcbanner h2{font-size:44px}}
 @media (max-width:860px){
   .stages,.spots{grid-template-columns:1fr}
   .spec{grid-template-columns:1fr 1fr}
@@ -376,7 +390,7 @@ ${STAGE_MAP_JS()}
     $('next').disabled=cur>=today;
     if(typeof tab==='undefined'||tab==='official')$('dayname').textContent=cur===today?${tq("Today's stages")}:F(${tq('Stages of {0}')},dayLabel(cur));
     get('/api/challenges?date='+cur).then(function(r){
-      var box=$('stages');box.innerHTML='';var keep=maps.cp;maps={};if(keep)maps.cp=keep;PB={};
+      var box=$('stages');box.innerHTML='';var keep=maps.cp,keep2=maps.hc;maps={};if(keep)maps.cp=keep;if(keep2)maps.hc=keep2;PB={};
       if(r.error||!r.challenges||!r.challenges.length){box.appendChild(el('p','empty',${tq('No stages for this day.')}));return}
       var tm=r.challenges[0].timing;   // how often the server wants the live map asked (wrangler.toml)
       // (with someone on stage: never more often than 2 updates less 2 s, 8 s for 5 s updates, so samples stay under LIVE_GAP
@@ -398,12 +412,12 @@ ${STAGE_MAP_JS()}
     liveBusy=true;
     get('/api/live?date='+cur+'&slot=all').then(function(d){if(!d||!d.drivers)return;   // (an error: the cars drive on)
       var all=d.drivers;anyLive=all.length>0;
-      Object.keys(maps).forEach(function(slot){if(slot==='cp')return;drawLive(maps[slot],{drivers:all.filter(function(x){return String(x.slot)===slot})},d.now)})},
+      Object.keys(maps).forEach(function(slot){if(slot==='cp'||slot==='hc')return;drawLive(maps[slot],{drivers:all.filter(function(x){return String(x.slot)===slot})},d.now)})},
       function(){}).then(function(){liveBusy=false})}
   // the timing sheets every minute while the tab is shown (a hidden one asks nothing: it catches up when shown again)
   var stale=false;
   function refresh(){if(cur!==today)return;if(document.hidden){stale=true;return}stale=false;
-    Object.keys(maps).forEach(function(slot){if(slot==='cp')return;var x=maps[slot];get('/api/leaderboard?date='+cur+'&slot='+slot).then(function(b){sheet(x,b)})})}
+    Object.keys(maps).forEach(function(slot){if(slot==='cp'||slot==='hc')return;var x=maps[slot];get('/api/leaderboard?date='+cur+'&slot='+slot).then(function(b){sheet(x,b)})})}
   document.addEventListener('visibilitychange',function(){if(!document.hidden){if(stale)refresh();pollLive(true)}});
   function tick(){
     if(cur!==today||!ends){$('ends').textContent='';return}
@@ -438,6 +452,7 @@ ${STAGE_MAP_JS()}
     Promise.all([get('/api/hardcore?date='+day),get('/api/hardcore/board?date='+day)]).then(function(a){
       if(day!==cur)return;
       var d=a[0]||{},b=a[1]||{},box=$('hcday');box.innerHTML='';
+      box.appendChild(hcBanner());
       if(d.on===false||d.error){box.appendChild(el('p','empty',${tq('No stages for this day.')}));return}
       var s=el('section','stage hc');var plate=el('div','plate');plate.appendChild(el('span','ss',${tq('REMIX')}));
       plate.appendChild(el('span','rules',[${tq('Hardcore')},${tq('No ABS, TC or start assist')},${tq('No respawns')},${tq('One go')}].join('  ·  ')));
@@ -456,6 +471,11 @@ ${STAGE_MAP_JS()}
         w.appendChild(el('p',null,${tq("Made today by ACR Remixer from pieces of the game's own roads, in an order no one has seen. Your app builds it on your PC when you start your one go. The stage, car and weather show here once you have driven it.")}));
         h.appendChild(w);s.appendChild(h);
       }
+      // the stage's map, the drivers on it live (no satellite: it is on no real road); kept across the minute's reloads
+      if(hcMap&&hcMap.day===day){s.appendChild(hcMap.box)}
+      else{var mb=el('div','map hcmap');s.appendChild(mb);delete maps.hc;hcMap={day:day,box:mb};
+        mb.appendChild(el('p','hcwait',${tq('The map shows once the first driver has made the stage.')}));
+        hcRoute(day,mb)}
       s.appendChild(el('p','lore',${tq("No pacenotes you know, no second try. Crash out and it's over until tomorrow.")}));
       var sh=el('div','sheet');var hd=el('div','sheethead');hd.appendChild(el('div','k',${tq('Standings')}));
       var stats=el('div','stats');stats.textContent=P(${tqp('{0} driver','{0} drivers')},b.finished||0)+'  ·  '+(b.dnfs||0)+' '+${tq('DNF')};hd.appendChild(stats);sh.appendChild(hd);
@@ -472,6 +492,22 @@ ${STAGE_MAP_JS()}
         paginate(tb,'hc'+(b.date||''),tb.parentNode)});
     }).catch(function(){})}
   setInterval(function(){if(tab==='remix'&&cur===today&&!document.hidden)hcLoad()},60000);
+  // the banner on top of the REMIX tab, every day the same: the name, and ACR Remixer cited (GPL, by hiro98)
+  function hcBanner(){var b=el('div','hcbanner');b.appendChild(el('div','kick',${tq('Daily hardcore stage')}));
+    var h=el('h2');h.appendChild(document.createTextNode('ACR-'));h.appendChild(el('span',null,'REMIXER'));b.appendChild(h);
+    b.appendChild(el('p',null,${tq("Every day a new stage, cut from the game's own roads and joined in an order nobody has driven.")}));
+    var c=el('span','cite');c.appendChild(document.createTextNode(${tq('Stages made with ACR Remixer by hiro98 and contributors (GPL-3.0):')}+' '));
+    var a=el('a',null,'github.com/vale981/acr-remixer');a.href='https://github.com/vale981/acr-remixer';a.target='_blank';a.rel='noopener';
+    c.appendChild(a);b.appendChild(c);return b}
+  // REMIX's map: the route the first app sent (asked again each minute until there is one); the drivers every 3 s
+  var hcMap=null,hcLiveN=0;
+  function hcRoute(day,mb){get('/api/hardcore/route?date='+day).then(function(r){
+      if(!hcMap||hcMap.box!==mb)return;
+      if(!r||!r.route){hcMap.day=null;return}   // (none yet: asked again at the next reload)
+      maps.hc={m:drawMap(mb,r.route,null,0),slot:'hc'};hcPoll(true)}).catch(function(){})}
+  function hcPoll(force){if(tab!=='remix'||cur!==today||!maps.hc||document.hidden)return;if(force!==true&&hcLiveN++%LIVE_BUSY)return;   // (as the dailies' maps: Workers requests)
+    get('/api/hardcore/live').then(function(d){if(d&&d.drivers&&maps.hc)drawLive(maps.hc,{drivers:d.drivers},d.now)}).catch(function(){})}
+  setInterval(hcPoll,1000);
   function cpLoad(){
     var day=cur;   // (the day on screen: today's, or one before it)
     Promise.all([get('/api/copilot?date='+day),get('/api/copilot/board?date='+day)]).then(function(a){

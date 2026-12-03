@@ -170,6 +170,21 @@ class Slot(unittest.TestCase):
         self.assertIn(HC_SLOT, ttui.ONE_GO)
         self.assertEqual(ttui.listed({1: {}, 2: {}, HC_SLOT: {}, ttui.CP_SLOT: {}}), {1: {}, 2: {}})
 
+    def test_my_position_on_the_websites_remix_map(self):
+        """The user, 2 Dec 2026: "ON the website i expect at least a map with live view": REMIX's go sends its position
+        to /api/hardcore/live (not to a time trial's map)."""
+        from unittest import mock
+        from types import SimpleNamespace
+        ui = SimpleNamespace(tt={HC_SLOT: {}}, s={'token': 't'}, api=mock.Mock(configured=True))
+        j = mock.Mock(ch={'id': 'hc:2026-12-02'}, progress=0.25, total_ms=61000, resets=0)
+        f = mock.Mock(x=101.04, z=-5.06)
+        with mock.patch('acr_daily.ttui.threading.Thread') as th:
+            th.side_effect = lambda target, daemon: mock.Mock(start=target)
+            ttui.TimeTrialUI._tt_send_live(ui, HC_SLOT, j, f, 'live')
+        ui.api.hardcore_live.assert_called_once_with({'challengeId': 'hc:2026-12-02', 'x': 101.0, 'z': -5.1,
+                                                      'progress': 0.25, 'totalMs': 61000, 'resets': 0, 'state': 'live'})
+        ui.api.tt_live.assert_not_called()
+
 
 if __name__ == '__main__':
     unittest.main()

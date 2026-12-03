@@ -536,6 +536,14 @@ class Api:
     def hardcore_run(self, result):
         return self._req('POST', '/api/hardcore/runs', dict(result, appVersion=__version__), auth=True, timeout=15)
 
+    def hardcore_route(self, date, route):
+        """The stage's centre line as made here ([[x, z]...]), for the website's map (the first one sent stays)."""
+        return self._req('POST', '/api/hardcore/route', {'date': date, 'route': route}, auth=True, timeout=15)
+
+    def hardcore_live(self, body):
+        """My position on my go's stage, for the website's live map ({challengeId, x, z, progress, totalMs, ...})."""
+        return self._req('POST', '/api/hardcore/live', body, auth=True, timeout=6)
+
     # ---------------------------------------------------------------- CASUAL (server src/casual.js)
     def casual(self):
         """Open lobbies and mine: {'on', 'lobbies', 'lobby'}."""
