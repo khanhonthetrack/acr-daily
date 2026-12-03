@@ -219,8 +219,12 @@ class Modes(unittest.TestCase):
             self.assertIn(self.events[0], ('welcome_tv', 'welcome_tv_named'))
             # TV moving on to the other daily: said
             self.app.tv['move'] = {'to': 2, 'phase': 'notice', 'at': self.clock.t, 'name': 'Second'}
-            self.run_for(10)
+            n = len(self.events)
+            self.run_for(60)
         self.assertIn('tv_move', self.events)
+        # (then nothing more till the other stage: the user, 3 Dec 2026, "say "we're moving" and stay silent")
+        self.assertEqual([e for e in self.events[n:] if e != 'tv_move'], [], self.events[n:])
+        self.assertEqual(self.events[n:].count('tv_move'), 1)
 
     def test_tv_replay_over_is_not_a_lost_car(self):
         """In game (1 Dec 2026) 'retired' ("We've lost that car") followed every TV replay: the replay's car gone, the live

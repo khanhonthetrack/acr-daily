@@ -2404,6 +2404,19 @@ def tick(ig, now=None):
         if b.speaking(now) or b.pending:
             b.stop()
         return
+    if view.get('move') is not None and r is None:
+        # (TV moving to the other daily: "We're moving" once, then nothing till the other stage is up; no chat, no
+        # studio's page, no replay, no reporter: the user, 3 Dec 2026, "When its moving, say "we're moving" and stay
+        # silent. Dont talk")
+        if view['move'] != b.move_to:
+            b.move_to = view['move']
+            b.pending = []
+            b.push('tv_move', now)
+        else:
+            b.pending = [p for p in b.pending if p['event'] == 'tv_move']
+        b.step(now, o['volume'])
+        b.pending = [p for p in b.pending if p['event'] == 'tv_move']   # (nor what follows it: Ava's answer)
+        return
     from .tvshow import director
     if getattr(w, 'tv', False):                          # (TV's replays: a moment again, slowed down; a run looked back at)
         director.tick(w, b, now)
