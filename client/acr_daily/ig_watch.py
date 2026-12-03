@@ -682,6 +682,7 @@ def _stage_map(w):
 # screen"; 10 s before: the page had gone before its names were said)
 STUDIO_PAGE_S = 20.0
 STUDIO_HOLD_MAX_S = 25.0           # (held past its length while they talk: this much more at most)
+STUDIO_TAIL_S = 5.0                # (and once they stop, this much more: the page not gone with its last word)
 STUDIO_W = 1040
 SEC_W, SEC_H = 1000, 430           # a key section's whiteboard (watchstudio.section_png)
 
@@ -1009,11 +1010,18 @@ def _studio(w, entries, now, why=None):
     last, vt = w.__dict__.get('_st_last'), w.__dict__.get('_st_vt')
     t = now if vt is None else vt + (now - last if now - last <= 5.0 else 0.0)
     hf = w.__dict__.get('_st_hold_from')
-    if vt is not None and at(t)[:2] != at(vt)[:2] and (_talking() or _studio_talk()) and \
-            (hf is None or now - hf < STUDIO_HOLD_MAX_S):
+    turning = vt is not None and at(t)[:2] != at(vt)[:2]
+    if turning and (_talking() or _studio_talk()) and (hf is None or now - hf < STUDIO_HOLD_MAX_S):
         if hf is None:
             w._st_hold_from = now
         t = vt                                           # (the page stays while they talk it through)
+    elif turning and hf is not None and now - hf < STUDIO_HOLD_MAX_S:
+        # (held while they talked: a moment more once they stop. Its call came last, after Jimmie, and the next page
+        # was up 3 s later - "Here's where the fastest drivers commit." / "Here's the full stage.", TV 3 Dec 2026)
+        w._st_hold_from, w._st_tail = None, now + STUDIO_TAIL_S
+        t = vt
+    elif turning and now < (w.__dict__.get('_st_tail') or 0.0):
+        t = vt
     else:
         w._st_hold_from = None
     w._st_last, w._st_vt = now, t

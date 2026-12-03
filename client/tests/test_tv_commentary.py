@@ -44,10 +44,14 @@ class Holds(unittest.TestCase):
             self.assertEqual(w._studio_now[0], first, 'held on its page while the line is said')
             self.on = False
             ig_watch._studio(w, entries, 1000.0 + p * 1.5 + 1)
+            self.assertEqual(w._studio_now[0], first, 'a moment more once the line ends (TV 3 Dec 2026)')
+            end = 1000.0 + p * 1.5 + 1
+            for k in range(1, int(ig_watch.STUDIO_TAIL_S) + 2):
+                ig_watch._studio(w, entries, end + k)
             self.assertNotEqual(w._studio_now[0], first, 'then on to the next page')
             # (not shown for a minute: on from where it was, not jumped)
             was = w._studio_now[0]
-            ig_watch._studio(w, entries, 1000.0 + p * 1.5 + 61)
+            ig_watch._studio(w, entries, end + int(ig_watch.STUDIO_TAIL_S) + 61)
             self.assertEqual(w._studio_now[0], was)
 
     def test_the_studio_page_waits_for_its_names_but_not_for_ever(self):
@@ -334,6 +338,24 @@ class RankedAnswers(unittest.TestCase):
         p = b.pending[0]
         self.assertEqual(p['line']['e'], 'radio_other_recall')
         self.assertEqual(p['rest'][0]['on'], '2026-12-02/2')                # (its card: DAILY 2)
+
+    def test_not_the_driver_on_the_stage_now(self):
+        # (the TV watch of 3 Dec 2026: なぽりたん's answer from an earlier run told while they drove again on screen,
+        # Jimmie "fresh out of the car" with them at 84 % of the stage)
+        from acr_daily import tvshow
+        bank = SimpleNamespace(has=lambda ev: True)
+        r = tvshow.Reporter()
+        r.live = {'answers': [{'id': 1, 'steamId': '7', 'name': 'Kalle', 'q': 1, 'a': 2, 'ms': 1, 'updated': 2}]}
+        driving = SimpleNamespace(sid='7', name='Kalle', fin_ms=None)
+        w = SimpleNamespace(replay=None, drivers=lambda: [driving])
+        r.driving = tvshow.on_road(w)
+        self.assertIsNone(r.pick(bank))
+        driving.sid = ''                                  # (no Steam id from the relay: by name)
+        r.driving = tvshow.on_road(w)
+        self.assertIsNone(r.pick(bank))
+        driving.fin_ms = 250000                           # (finished: now it is news)
+        r.driving = tvshow.on_road(w)
+        self.assertEqual(r.pick(bank)['id'], 1)
 
     def test_no_daily_words_on_ranked_tv(self):
         from acr_daily import tvshow

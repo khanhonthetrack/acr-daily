@@ -465,7 +465,8 @@ class Director:
                 if w.replay is d:
                     w.replay = None
                     w.target = c.back
-                if booth is not None and c.kind != 'ghost' and booth.rnd.random() < 0.35:
+                # ("Back on the road!" only with a car to go back to: none, it's the studio - the TV watch of 3 Dec 2026)
+                if booth is not None and c.kind != 'ghost' and _back_on_road(w, c.back) and booth.rnd.random() < 0.35:
                     booth.push('replay_out', now, prio=5)
             if c.ending is not None and now - c.ending >= WIPE_S:
                 self.clip = None
@@ -667,6 +668,8 @@ def reporting(booth, now):
 # (rep_<question>_<answer>, recorded with the stage's sound on: tools/commentary/stagemic.py), the booth thanks her;
 # and the poll of the question most answered today.
 POLL_EVERY_S = 60.0             # the daily's answers asked again this often
+ARRIVE_QUIET_S = 40.0           # after TV moved to the other daily: no report this long (the place and the stage first:
+                                # "Over to Jimmie" came 11 s after arriving, before "We're in Greece", TV 3 Dec 2026)
 REPORT_GAP_S = (150.0, 260.0)   # the reporter: at most this often (drawn between), not in the first minute
 POLL_SHOW_GAP_S = 240.0         # the poll's window: at most this often...
 POLL_SHOW_S = 15.0              # ...shown this long
@@ -725,6 +728,8 @@ class Reporter:
         self.ranked = w.kind == 'event'
         # (daily TV: both dailies' answers, one list whichever daily is on screen, so moving between them keeps it)
         self.reset(ons[0] if len(ons) == 1 else tuple(sorted(ons)), now)
+        if ons[0] != self.here:                         # (TV moved to the other daily: the booth says where first)
+            self.arrived = now
         self.here = ons[0]                              # (the daily on screen: an answer on the other is said so)
         on = ons
         if self._mine(a, booth, now):                   # (their own message, heard back: before anyone's)
@@ -735,7 +740,9 @@ class Reporter:
         if self.now is not None and now > self.now['until']:
             self.now = None
         if self.next_report is not None and now >= self.next_report and booth is not None and \
-                director.clip is None and not booth.speaking(now) and not booth.pending:
+                director.clip is None and not booth.speaking(now) and not booth.pending and \
+                now - getattr(self, 'arrived', -1e9) >= ARRIVE_QUIET_S:
+            self.driving = on_road(w)
             told = self.tell(booth, now)
             self.next_report = now + (booth.rnd.uniform(*REPORT_GAP_S) if told else 30.0)
         # the poll: now and then, with enough answers, while nothing big is said
@@ -856,7 +863,11 @@ class Reporter:
 
         def ready(x):                     # (someone else's team radio, made: the viewer's own was heard on arrival)
             return bool(self.radio.get(x.get('voice'))) and str(x.get('steamId') or '') != mine
-        answers = self.live.get('answers') or ()
+        # (not a driver on the stage right now: an answer from their earlier run, told while they drive again on screen,
+        # had Jimmie "fresh out of the car" with them at 84 % of the stage: the TV watch of 3 Dec 2026)
+        sids, names = getattr(self, 'driving', None) or (set(), set())
+        answers = [x for x in self.live.get('answers') or ()
+                   if str(x.get('steamId') or '') not in sids and (x.get('name') or '').strip().lower() not in names]
         fresh = [x for x in answers if (x.get('id'), x.get('updated')) not in self.told and
                  ((x.get('q') is not None and x.get('a') is not None and bank.has(rep_event(x['q'], x['a']))) or
                   ready(x))]
@@ -954,6 +965,36 @@ class Reporter:
                    vals={'TIME': ms} if ms else None)
         self.now = dict(x, until=now + 4.0 + sum((y.get('ms') or 2500) for y in [first] + rest) / 1000.0 + 3.0)
         return True
+
+
+def _back_on_road(w, back):
+    """After a replay: a live car to go back to (the one left, or any still on the stage)."""
+    if back is None:
+        return False
+    try:
+        return any(getattr(d, 'fin_ms', None) is None for d in w.drivers() or ())
+    except Exception:
+        return False
+
+
+def on_road(w):
+    """The drivers on the stage now, not finished: ({steam ids}, {names lowercased}) - the reporter holds their answers
+    back meanwhile. A REPLAY's cars aren't (theirs is an old run)."""
+    sids, names = set(), set()
+    if getattr(w, 'replay', None) is not None:
+        return sids, names
+    try:
+        ds = w.drivers()
+    except Exception:
+        return sids, names
+    for d in ds or ():
+        if getattr(d, 'fin_ms', None) is not None:
+            continue
+        if getattr(d, 'sid', None):
+            sids.add(str(d.sid))
+        if (getattr(d, 'name', None) or '').strip():
+            names.add(d.name.strip().lower())
+    return sids, names
 
 
 def answers_on(w):

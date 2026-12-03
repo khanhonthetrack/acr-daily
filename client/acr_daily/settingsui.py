@@ -167,6 +167,9 @@ class SettingsUI:
                       "game's timer, top or bottom."), self._ingame_controls)
         self._set_row(p, _('Our clock in the game'), _("Only if you hide the game's HUD: ACR Daily's clock under its displays."),
                       lambda r: self._switch(r, lambda: bool(o.get('inGameClock')), lambda: self.toggle_ingame_clock()))
+        self._set_row(p, _('In replays and Photo Mode'), _("ACR Daily's displays are hidden in the game's replay and Photo "
+                      'Mode unless this is on.'),
+                      lambda r: self._switch(r, lambda: bool(o.get('showInReplay')), lambda: self.toggle_ingame_replay()))
         self._set_row(p, _('Keys in the game'), _('The keys for the buttons on the cards the game draws: DRIVE the next one, '
                       'write a comment, close.'), self._key_pickers)
 

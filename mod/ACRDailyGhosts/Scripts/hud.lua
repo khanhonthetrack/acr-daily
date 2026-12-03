@@ -141,6 +141,40 @@ local function paused(t)
     return pause.on
 end
 
+-- the game's own replay or Photo Mode on screen: the displays hidden there unless the app says keep them (hud.replay;
+-- DashimakiG's suggestion, 3 Dec 2026). Only these few page classes are looked up, twice a second.
+local PAGES = {"WB_ReplayPage_C", "WB_PhotomodePage_C", "WB_Photo_Page_C"}
+local page = {on = false, at = -1, said = nil}
+local function shown(w)
+    if not (w and w:IsValid()) then return false end
+    local ok, v = pcall(function()
+        if not w:IsVisible() then return false end
+        if w:IsInViewport() then return true end
+        local p = w:GetParent()
+        return p ~= nil and p:IsValid() and p:IsVisible()
+    end)
+    return ok and v == true
+end
+local function game_page(t)
+    if t - page.at < 0.5 then return page.on end
+    page.at = t
+    local on = nil
+    for _, cls in ipairs(PAGES) do
+        local ok, all = pcall(FindAllOf, cls)
+        if ok and all then
+            for _, w in ipairs(all) do
+                if shown(w) then on = cls break end
+            end
+        end
+        if on then break end
+    end
+    if on ~= page.said then
+        page.said = on
+        print("[ACRDaily hud] game page: " .. tostring(on) .. "\n")
+    end
+    page.on = on ~= nil
+    return page.on
+end
 -- ---------------------------------------------------------------------- motion
 -- each display comes in and goes out: v eases 0 -> 1 (in) or 1 -> 0 (out), drawn as its opacity and a slide
 local function anim(dx, dy, in_s, out_s)
@@ -1134,6 +1168,7 @@ function tick(t)
         f = nil
     end
     local fresh = last_new_t and t - last_new_t < STALE_S and data
+    if fresh and (data.hud or {}).replay ~= "show" and game_page(t) then fresh = nil end
     if ui and not (ui.w:IsValid() and ui.w:IsInViewport()) then           -- (a stage loaded: the viewport emptied)
         ui = nil
     end

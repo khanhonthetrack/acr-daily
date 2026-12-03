@@ -1670,6 +1670,14 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         settings.save(self.s)
         self._overlay_buttons()
 
+    def toggle_ingame_replay(self):
+        """ACR Daily's displays in the game's own replay and Photo Mode: hidden there unless switched on (DashimakiG's
+        suggestion, 3 Dec 2026)."""
+        o = self.s['overlay']
+        o['showInReplay'] = not o.get('showInReplay')
+        settings.save(self.s)
+        self._overlay_buttons()
+
     def set_ingame_place(self, place):
         if place in ingamehud.PLACES:
             self.s['overlay']['inGamePlace'] = place
@@ -1817,7 +1825,8 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
                       line=line if line and str(line[0]).strip() else self._strip_line(ov))
         nextcard.set_keys(self.ingame_keys())
         feed.write(ingamehud.panels(ov, g, logo, None, self.ingame_place(), o.get('scale', 1.0), getattr(self, '_hud_pos', None),
-                                    bool(o.get('inGameClock')), brand, cards=self._ingame_cards()), now)
+                                    bool(o.get('inGameClock')), brand, cards=self._ingame_cards(),
+                                    replay=bool(o.get('showInReplay'))), now)
 
     def _on_stage(self):
         """A stage is loaded in the game now: the telemetry has one (the game blanks it in its menus, the tyre

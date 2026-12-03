@@ -78,7 +78,8 @@ class Displays(unittest.TestCase):
     def test_everything_in_one_update(self):
         p = hud.panels(LIVE, GATE, None, None, 'left', 9.0, 'P3 / 18')
         self.assertEqual([n for n, _f in p], ['hud', 'acr', 'gate'])
-        self.assertEqual(p[0][1], {'place': 'dock', 'scale': '3.00'})     # (an old place: by the timer; at most 3x)
+        self.assertEqual(p[0][1], {'place': 'dock', 'scale': '3.00', 'replay': 'hide'})  # (an old place: by the timer; at most 3x)
+        self.assertEqual(hud.panels(None, replay=True)[0][1]['replay'], 'show')    # (kept in the game's own replay)
 
 
 class File(unittest.TestCase):

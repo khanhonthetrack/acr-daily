@@ -1721,7 +1721,7 @@ class Booth:
         self._cut = None
         if now - cut['at'] > RESUME_WITHIN_S:
             return False
-        v = cut['lines'][0].get('v') or 'lead'
+        v = _resume_voice(self.bank, cut['lines'])
         ev = {'colour': 'resume_colour', 'reporter': 'resume_reporter'}.get(v, 'resume_lead')
         if self.bank is not None and self.bank.has(ev):
             self.push(ev, now, prio=4, exp=6.0, rest=cut['lines'], rest_event='scene')
@@ -1789,7 +1789,9 @@ class Booth:
         """The driver of the car followed named while it drives: once NAME_DRIVE_FIRST_S after it was picked up,
         then every NAME_DRIVE_EVERY_S while it drives on; David's 'drive' line or Ava's 'cdrive' (names.py). Waits for
         a quiet moment (nothing important waiting, no chat on), and never right after their name was said. -> pushed."""
-        if self.bank is None or not car or car.get('pre') or car.get('standing') or self.replay:
+        # (not past the finish: "なぽりたん is making this look easy" after "Across the line. Not their day", TV 3 Dec 2026)
+        if self.bank is None or not car or car.get('pre') or car.get('standing') or self.replay or \
+                car.get('fin_ms') is not None:
             self._drive_key = None
             return False
         key = str(car.get('sid') or car.get('name') or '')
@@ -2021,6 +2023,21 @@ class Booth:
         when = self.history.when if self.history is not None else {}
         wall = time.time()
         return any(wall - when.get(x['id'], 0.0) >= CARX_FRESH_S for x in lines)
+
+
+def _resume_voice(bank, lines):
+    """Who says "as I was saying" going back to a cut chat: whoever speaks next in it if they had spoken in it already,
+    else whoever spoke last before the cut (Jimmie's "As I was saying" before he had said a word: Ava had asked him a
+    question from the Twitch chat, TV 3 Dec 2026)."""
+    nxt = lines[0].get('v') or 'lead'
+    s = bank.scenes.get(lines[0].get('sc')) if bank is not None and getattr(bank, 'scenes', None) else None
+    ids = [x.get('id') for x in (s or {}).get('lines') or ()]
+    if lines[0].get('id') not in ids:
+        return nxt
+    before = s['lines'][:ids.index(lines[0].get('id'))]
+    if not before or any((x.get('v') or 'lead') == nxt for x in before):
+        return nxt
+    return before[-1].get('v') or 'lead'
 
 
 def _held_at_first(d, now):

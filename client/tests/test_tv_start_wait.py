@@ -102,5 +102,42 @@ class CompareColours(unittest.TestCase):
             self.assertEqual(ghostui.GhostOverlay._compare_colours(me), {})
 
 
+class BackOnTheRoad(unittest.TestCase):
+    """After a replay, "Back on the road!" only with a car on the stage (the TV watch of 3 Dec 2026: said going back
+    to the studio)."""
+
+    def test_only_with_a_car_to_go_back_to(self):
+        from acr_daily import tvshow
+        w = NS(drivers=lambda: [])
+        self.assertFalse(tvshow._back_on_road(w, None))
+        self.assertFalse(tvshow._back_on_road(w, 5))
+        w = NS(drivers=lambda: [NS(fin_ms=None)])
+        self.assertTrue(tvshow._back_on_road(w, 5))
+        w = NS(drivers=lambda: [NS(fin_ms=1000)])          # (only a finished car standing there)
+        self.assertFalse(tvshow._back_on_road(w, 5))
+
+
+class ResumeVoice(unittest.TestCase):
+    """Going back to a cut chat: "As I was saying" by someone who had said something in it (TV 3 Dec 2026)."""
+
+    def test_who_says_as_i_was_saying(self):
+        from acr_daily import commentator
+        lines = [{'id': 'a', 'sc': 's', 'v': 'colour'}, {'id': 'b', 'sc': 's', 'v': 'reporter'},
+                 {'id': 'c', 'sc': 's', 'v': 'colour'}, {'id': 'd', 'sc': 's', 'v': 'reporter'}]
+        bank = NS(scenes={'s': {'lines': lines}})
+        self.assertEqual(commentator._resume_voice(bank, lines[1:]), 'colour')     # (Jimmie hadn't spoken: Ava)
+        self.assertEqual(commentator._resume_voice(bank, lines[3:]), 'reporter')   # (he had)
+        self.assertEqual(commentator._resume_voice(bank, lines), 'colour')
+
+
+class NoDriveLineAfterTheFinish(unittest.TestCase):
+    def test_finished_car_not_cheered_on(self):
+        from acr_daily import commentator
+        b = NS(bank=object(), replay=False, _drive_key='x')
+        car = {'sid': '7', 'name': 'zebra_hun', 'fin_ms': 184489, 'standing': False}
+        self.assertFalse(commentator.Booth._name_drive(b, car, 100.0))
+        self.assertIsNone(b._drive_key)
+
+
 if __name__ == '__main__':
     unittest.main()

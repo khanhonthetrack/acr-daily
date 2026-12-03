@@ -186,6 +186,8 @@ def timer_panel(a, o):
                          under=choices('place', places, a.ingame_place())),
                  setting(_('Our clock in the game'), _("For when the game's HUD is off."),
                          switch('clock', bool(o.get('inGameClock')))),
+                 setting(_('In replays and Photo Mode'), _("Hidden in the game's replay and Photo Mode unless this is on."),
+                         switch('replay', bool(o.get('showInReplay')))),
                  setting(_('Keys in the game'), _('The keys for the comment card after a run: write a comment, close.'),
                          under=col(*pickers)),
                  setting(_('Wheel / pad buttons'), _('The same on your wheel or pad: SET, then press the button. '
@@ -366,6 +368,9 @@ def click(ig, action, arg):
     elif action == 'clock':
         if on != bool(o.get('inGameClock')):
             a.toggle_ingame_clock()
+    elif action == 'replay':
+        if on != bool(o.get('showInReplay')):
+            a.toggle_ingame_replay()
     elif action == 'key':
         what, _sep, key = (arg or '').partition('-')
         a.set_ingame_key(what, key)                  # (a key another button had: they swap)
