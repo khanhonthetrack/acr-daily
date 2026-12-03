@@ -12,8 +12,10 @@ screen while the English is heard, for viewers whose app language is yours.
 - group: the event the line is for (e.g. `welcome`, `crash`, `finish`), or a scene id: consecutive lines with the same
   scene id are one conversation, so translate them as a dialogue that flows.
 - `name_*` groups are templates: `{n}` is a driver's name. Keep `{n}` exactly once.
-- `country_xx` groups are a country's name as said in a sentence ("They're from the United States"): translate as
-  your language would name it in running text (no article where your language would not use one).
+- `country_xx` groups are a country's name: give its plain dictionary form (nominative, no article: fr "États-Unis",
+  pl "Polska"). It is put into the 16 lines with `{COUNTRY}` as is, so translate THOSE lines so that a bare,
+  uninflected country name fits grammatically (e.g. pl "Kraj: {COUNTRY}!", "Barwy {COUNTRY}..." is WRONG as it needs a
+  genitive; prefer a construction like "{COUNTRY} ma szybkich kierowców" or "Reprezentuje kraj: {COUNTRY}").
 
 ## Output
 
