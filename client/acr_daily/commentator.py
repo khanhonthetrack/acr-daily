@@ -1252,19 +1252,20 @@ class Booth:
 
     def subtitle(self, lang, now=None):
         """The line being said as a subtitle in `lang` (the app's language): {'text', 'voice'} or None. Its words from
-        the pack's subs/<lang>.json by the line's id (subs_table), else the recorded words themselves; a number said
-        in pieces ({TIME}, {GAP}, {CLOCK}: compose) written in (fill_slots)."""
+        commentary/subs/<lang>.json.gz by the English words (subs_table: a driver's own line by its names.py template),
+        else the recorded words themselves; the numbers and the country it was said with written in (fill_slots)."""
         now = self.clock() if now is None else now
         n = self.now_line
         if n is None or now > n['until'] + CAPTION_LINGER_S:
             return None
         x = n['line']
-        folder = self.bank.folder if self.bank is not None else None
-        tr = subs_table(folder, lang) if lang != getattr(self.bank, 'lang', 'en') else {}
-        parts = [tr.get(x.get('id')) or x.get('t') or '']
+        tr = subs_table(lang)
+        parts = [x.get('t') or '']
         if x.get('t2'):                              # (two at once, one clip: both lines, one after the other)
-            parts.append(tr.get(x.get('id2') or '') or x['t2'])
-        text = ' '.join(fill_slots(p, n.get('vals'), lang).strip() for p in parts if p)
+            parts.append(x['t2'])
+        if lang != getattr(self.bank, 'lang', 'en'):
+            parts = [translate(tr, p, named=str(x.get('e') or '').startswith('name_')) for p in parts]
+        text = ' '.join(fill_slots(p, n.get('vals'), lang, tr.get('countries')).strip() for p in parts if p)
         return {'text': text, 'voice': x.get('v') or 'lead'} if text else None
 
     def stop(self):
@@ -2574,24 +2575,56 @@ def caption(a, now=None):
 # ---------------------------------------------------------------------- subtitles
 # The words of the line being said, at the very top of WATCH, in the app's language (SETTINGS > Commentary >
 # Subtitles). The commentary is English for now (the other languages' packs: later), so a subtitle in another language
-# is a translation of the English line: the pack's subs/<lang>.json, {line id: words} (tools/commentary/subs.py, TODO:
-# docs/commentary-subtitles.md). A line with no translation yet: its English words.
+# is a translation of the English line, shipped with the app: commentary/subs/<lang>.json.gz (tools/commentary/subs.py):
+# {'lines': {English words: words}, 'names': {names.py template with {n}: words}, 'countries': {code: name}}. Keyed
+# by the words, not the line's id, so a mixed line's second half ('t2') is found too. No translation: the English.
+SUBS_DIR = os.path.join(DIR, 'subs')
 _subs_cache = {}
 
 
-def subs_table(folder, lang):
-    """{line id: its words in `lang`} from <folder>/subs/<lang>.json (cached per folder and language), {} if none."""
-    if not folder or not lang:
+def subs_table(lang):
+    """The translations into `lang` (cached), {} if none."""
+    if not lang:
         return {}
-    key = (folder, lang)
-    if key not in _subs_cache:
-        try:
-            with open(os.path.join(folder, 'subs', lang + '.json'), encoding='utf-8') as f:
-                d = json.load(f)
-            _subs_cache[key] = d.get('lines', d) if isinstance(d, dict) else {}
-        except (OSError, ValueError):
-            _subs_cache[key] = {}
-    return _subs_cache[key]
+    if lang not in _subs_cache:
+        d = {}
+        for name in (lang + '.json.gz', lang + '.json'):
+            p = os.path.join(SUBS_DIR, name)
+            if not os.path.exists(p):
+                continue
+            try:
+                if name.endswith('.gz'):
+                    import gzip
+                    with gzip.open(p, 'rt', encoding='utf-8') as f:
+                        d = json.load(f)
+                else:
+                    with open(p, encoding='utf-8') as f:
+                        d = json.load(f)
+            except (OSError, ValueError, EOFError):
+                d = {}
+            break
+        d = d if isinstance(d, dict) else {}
+        # (a driver's own line: its template's words around the name, the name between)
+        d['_names'] = [(re.compile('^' + re.escape(k).replace(re.escape('{n}'), '(.+?)') + '$'), v)
+                       for k, v in (d.get('names') or {}).items() if '{n}' in k and '{n}' in v]
+        _subs_cache[lang] = d
+    return _subs_cache[lang]
+
+
+def translate(tr, text, named=False):
+    """`text` (an English line as the bank shows it) in the table's language, else as it is. named: a driver's own line
+    (a names.py template with their name in it), found by its template."""
+    if not text:
+        return ''
+    got = (tr.get('lines') or {}).get(text)
+    if got:
+        return got
+    if named:
+        for rx, words in tr.get('_names') or ():
+            m = rx.match(text)
+            if m:
+                return words.replace('{n}', m.group(1))
+    return text
 
 
 def _clock_words(ms, lang):
@@ -2602,8 +2635,9 @@ def _clock_words(ms, lang):
     return out.replace('.', ',') if lang in ('fr', 'de', 'es', 'it', 'pt', 'pl', 'hu') else out
 
 
-def fill_slots(text, vals, lang='en'):
-    """{TIME} / {GAP} / {CLOCK} in a subtitle written as numbers ('' kept out when the value isn't known)."""
+def fill_slots(text, vals, lang='en', countries=None):
+    """{TIME} {GAP} {CLOCK} {RANK} {RATING} {RACES} {COUNT} {STAGE} {COUNTRY} in a subtitle written in ('' where the
+    value isn't known). countries: {code: name} in the subtitle's language (else the code)."""
     if not text or '{' not in text:
         return text or ''
     vals = vals or {}
@@ -2614,6 +2648,15 @@ def fill_slots(text, vals, lang='en'):
     if '{CLOCK}' in text:
         v = vals.get('CLOCK')
         text = text.replace('{CLOCK}', '%d:%02d' % tuple(v) if isinstance(v, (tuple, list)) and len(v) == 2 else '')
+    for slot in ('RANK', 'RATING', 'RACES', 'COUNT', 'STAGE'):
+        if '{%s}' % slot in text:
+            v = vals.get(slot)
+            v = str(int(v)) if isinstance(v, (int, float)) and not isinstance(v, bool) else \
+                v if isinstance(v, str) and v.isdigit() else ''
+            text = text.replace('{%s}' % slot, v)
+    if '{COUNTRY}' in text:
+        v = str(vals.get('COUNTRY') or '').lower()
+        text = text.replace('{COUNTRY}', ((countries or {}).get(v) or v.upper()) if v else '')
     return ' '.join(text.split())
 
 

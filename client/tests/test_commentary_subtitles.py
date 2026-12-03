@@ -38,13 +38,31 @@ class Subtitles(unittest.TestCase):
         self.assertEqual(self.b.subtitle('en', self.t[0]), {'text': 'Flat out over the crest!', 'voice': 'lead'})
         self.assertIsNone(self.b.subtitle('en', self.b.now_line['until'] + cm.CAPTION_LINGER_S + 0.1))
 
-    def test_the_apps_language_from_the_pack_else_english(self):
-        os.makedirs(os.path.join(self.b.bank.folder, 'subs'))
-        with open(os.path.join(self.b.bank.folder, 'subs', 'fr.json'), 'w', encoding='utf-8') as f:
-            json.dump({'lines': {'a1': 'À fond sur la bosse !'}}, f)
-        self.say({'id': 'a1', 't': 'Flat out over the crest!'})
-        self.assertEqual(self.b.subtitle('fr', self.t[0])['text'], 'À fond sur la bosse !')
-        self.assertEqual(self.b.subtitle('de', self.t[0])['text'], 'Flat out over the crest!')   # (no de yet)
+    def subs(self, lang, doc):
+        d = tempfile.mkdtemp()
+        import gzip
+        with gzip.open(os.path.join(d, lang + '.json.gz'), 'wt', encoding='utf-8') as f:
+            json.dump(doc, f)
+        cm._subs_cache.clear()
+        return mock.patch.object(cm, 'SUBS_DIR', d)
+
+    def test_the_apps_language_by_the_english_words_else_english(self):
+        with self.subs('fr', {'lines': {'Flat out over the crest!': 'À fond sur la bosse !'}}):
+            self.say({'id': 'a1', 't': 'Flat out over the crest!'})
+            self.assertEqual(self.b.subtitle('fr', self.t[0])['text'], 'À fond sur la bosse !')
+            self.assertEqual(self.b.subtitle('de', self.t[0])['text'], 'Flat out over the crest!')   # (no de)
+
+    def test_two_at_once_both_translated(self):
+        with self.subs('pl', {'lines': {'No way!': 'Nie ma mowy!', 'Yes way!': 'Właśnie że tak!'}}):
+            self.say({'id': 'a1', 't': 'No way!', 't2': 'Yes way!', 'v2': 'colour'})
+            self.assertEqual(self.b.subtitle('pl', self.t[0])['text'], 'Nie ma mowy! Właśnie że tak!')
+
+    def test_a_drivers_own_line_by_its_template(self):
+        with self.subs('de', {'names': {"Let's join {n} on the stage.": 'Schalten wir zu {n} auf die WP.'}}):
+            self.b.push('name_join', self.t[0], line={'e': 'name_join', 'v': 'lead', 'f': 'x.mp3', 'ms': 1500,
+                                                     'id': 'n1', 't': "Let's join Speedy Joe on the stage."})
+            self.b.step(self.t[0], 80)
+            self.assertEqual(self.b.subtitle('de', self.t[0])['text'], 'Schalten wir zu Speedy Joe auf die WP.')
 
     def test_numbers_written_in(self):
         self.assertEqual(cm.fill_slots('A {TIME} for him, {GAP} back.', {'TIME': 83456, 'GAP': 1234}),
@@ -52,6 +70,9 @@ class Subtitles(unittest.TestCase):
         self.assertEqual(cm.fill_slots('{TIME} !', {'TIME': 83456}, 'fr'), '1:23,5 !')
         self.assertEqual(cm.fill_slots('It is {CLOCK}.', {'CLOCK': (14, 5)}), 'It is 14:05.')
         self.assertEqual(cm.fill_slots('A {TIME} run', {}), 'A run')
+        self.assertEqual(cm.fill_slots('Number {RANK} from {COUNTRY}.', {'RANK': 12, 'COUNTRY': 'pl'}, 'de',
+                                       {'pl': 'Polen'}), 'Number 12 from Polen.')
+        self.assertEqual(cm.fill_slots('From {COUNTRY}.', {'COUNTRY': 'xx'}), 'From XX.')
 
     def test_the_switch_in_settings(self):
         from acr_daily import ig_settings

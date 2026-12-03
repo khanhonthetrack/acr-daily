@@ -11,7 +11,9 @@ line's second half (bank 't2') is found the same way:
      "countries": {code: name}}                           numbers.py's COUNTRIES (the {COUNTRY} slot)
 
 {TIME} {GAP} {CLOCK} {RANK} {RATING} {RACES} {COUNT} {STAGE} {COUNTRY} stay in the words: the app writes them in
-(commentator.fill_slots). pack.py ships subs/*.json in the English pack.
+(commentator.fill_slots). build writes them here and, gzipped, into the app (client/acr_daily/commentary/subs/,
+commentator.subs_table): a translation reaches players with a release of the app, not in the (700 MB) English pack.
+en.json.gz: only the countries' English names.
 
     python tools/commentary/subs.py split DIR [--size 100000]   the lines to translate, as DIR/src/<chunk>.tsv
     python tools/commentary/subs.py check DIR                    which DIR/out/<lang>/<chunk>.tsv are missing or bad
@@ -37,7 +39,8 @@ numbers_mod = importlib.util.module_from_spec(_spec)      # (tools/commentary/nu
 _spec.loader.exec_module(numbers_mod)
 
 LANGS = ('fr', 'de', 'es', 'it', 'pt', 'pl', 'hu', 'ja', 'zh')
-OUT = os.path.join(HERE, 'subs')
+OUT = os.path.join(HERE, 'subs')                  # (to read and review: plain JSON)
+APP = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'client', 'acr_daily', 'commentary', 'subs')   # (shipped)
 WHO = {'lead': 'L', 'colour': 'C', 'reporter': 'J'}
 SLOT = re.compile(r'\{[A-Za-z]+\}')
 
@@ -134,9 +137,21 @@ def check(d, quiet=False):
     return todo
 
 
+def write(lang, doc):
+    import gzip
+    raw = (json.dumps(doc, ensure_ascii=False, indent=0, sort_keys=True) + '\n').encode('utf-8')
+    with open(os.path.join(OUT, lang + '.json'), 'wb') as f:
+        f.write(raw)
+    with open(os.path.join(APP, lang + '.json.gz'), 'wb') as f:
+        with gzip.GzipFile(filename='', mode='wb', fileobj=f, compresslevel=9, mtime=0) as z:   # (the same bytes each build)
+            z.write(raw)
+
+
 def build(d):
     src = read_src(d)
     os.makedirs(OUT, exist_ok=True)
+    os.makedirs(APP, exist_ok=True)
+    write('en', {'version': 1, 'lang': 'en', 'lines': {}, 'names': {}, 'countries': dict(numbers_mod.COUNTRIES)})
     for lang in LANGS:
         doc = {'version': 1, 'lang': lang, 'lines': {}, 'names': {}, 'countries': {}}
         short = 0
@@ -154,9 +169,7 @@ def build(d):
                     doc['names'][row[3]] = tr
                 else:
                     doc['lines'][row[3]] = tr
-        with open(os.path.join(OUT, lang + '.json'), 'w', encoding='utf-8', newline='\n') as f:
-            json.dump(doc, f, ensure_ascii=False, indent=0, sort_keys=True)
-            f.write('\n')
+        write(lang, doc)
         print('%s: %d lines, %d names, %d countries%s' % (lang, len(doc['lines']), len(doc['names']),
                                                        len(doc['countries']), ', %d missing' % short if short else ''))
 
