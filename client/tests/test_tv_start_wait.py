@@ -86,5 +86,21 @@ class NextStage(unittest.TestCase):
         self.assertFalse(w.on)
 
 
+class CompareColours(unittest.TestCase):
+    """TV's comparison: the faster car's name red over it, the other's blue (the user, 3 Dec 2026)."""
+
+    def test_the_two_cars_red_and_blue(self):
+        from acr_daily import ghostui, tvshow
+        fast, slow = NS(id=tvshow.REPLAY2_ID), NS(id=9001)
+        slow.pair = [fast]
+        c = tvshow.Clip(slow, 'compare', 'Ott', 0.0, None, 0.6)
+        me = NS(app=NS(watch=NS(replay=slow)))
+        with mock.patch.object(tvshow.director, 'clip', c):
+            got = ghostui.GhostOverlay._compare_colours(me)
+        self.assertEqual(got, {'L%d' % tvshow.REPLAY2_ID: 'E30613', 'L9001': '0A84FF'})
+        with mock.patch.object(tvshow.director, 'clip', tvshow.Clip(slow, 'crash', 'Ott', 0.0, None, 0.5)):
+            self.assertEqual(ghostui.GhostOverlay._compare_colours(me), {})
+
+
 if __name__ == '__main__':
     unittest.main()

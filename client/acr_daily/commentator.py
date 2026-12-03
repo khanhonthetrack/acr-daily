@@ -1430,7 +1430,9 @@ class Booth:
             self.last_end = now
             self.pending.remove(top)
             # Ava (or the two chatting) cut off: "Sorry Ava, hold that thought!", then what happened
-            if (cur['event'] == 'scene' or cur.get('voice') == 'colour') and not top['event'].startswith('scream') and \
+            # (not for TV's move: "Wait, wait, look at this!" then "Let's go to the other stage", 3 Dec 2026)
+            if (cur['event'] == 'scene' or cur.get('voice') == 'colour') and \
+                    not top['event'].startswith('scream') and top['event'] != 'tv_move' and \
                     self.rnd.random() < CUT_IN_P and \
                     now - self.last_said.get('cut_in', -1e9) > CUT_IN_GAP_S and \
                     (self.bank is None or self.bank.has('cut_in')):

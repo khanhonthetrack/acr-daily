@@ -603,8 +603,13 @@ class GhostOverlay:
             # between, gc.in_sight; "show through trees and hills" shows them all; near and in front: the mod's)
             names = {cid: (label, colour, bool(seen or cfg.get('always')), self._flag_png(countries.get(cid)))
                      for cid, _p, colour, label, seen, _c in cars}
-            if self._watching():                    # (WATCH: no name over the car followed, the broadcast says who it
+            cmp = self._compare_colours() if self._watching() else {}
+            if self._watching() and not cmp:         # (WATCH: no name over the car followed, the broadcast says who it
                 names.pop(self.app.watch.ghost_id(), None)   # is: the user, 21 Nov 2026)
+            for cid, colour in cmp.items():          # (TV's comparison: both named over their cars, red and blue, seen
+                if cid in names:                     # through anything: the user, 3 Dec 2026, "highlight the two cars")
+                    label, _c, _seen, flag = names[cid]
+                    names[cid] = (label, colour, True, flag)
             self._write_ingame(self._real_cars(f, cars, rates), now, warm, names)
         if not labels:
             return
@@ -706,6 +711,22 @@ class GhostOverlay:
         if at is None or now - at[0] >= GAP_S:
             at = gaps[d.id] = (now + (d.id % 7) * 0.01, d.ahead_s(f.x, f.z, now))
         return at[1]
+
+    def _compare_colours(self):
+        """TV's comparison on screen: {the mod's car id: 'RRGGBB'}, the faster car red, the other blue
+        (tvshow.CMP_COLOURS); {} otherwise."""
+        try:
+            from . import tvshow, watchstudio
+            c = tvshow.director.clip
+            w = self.app.watch
+            if c is None or c.kind != 'compare' or getattr(w, 'replay', None) is not c.driver:
+                return {}
+            out = {'L%d' % c.driver.id: watchstudio.hexc(tvshow.CMP_COLOURS[1])}
+            for p in getattr(c.driver, 'pair', None) or ():
+                out['L%d' % p.id] = watchstudio.hexc(tvshow.CMP_COLOURS[0])
+            return out
+        except Exception:
+            return {}
 
     def _real_cars(self, f, cars, rates):
         """The cars the mod is to show: the nearest MAX_REAL within MAX_DRAW_M (one already shown: within DRAW_OUT_M,

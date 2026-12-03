@@ -173,19 +173,20 @@ def track_at(track, t):
     return track[-1][1:]
 
 
-def section_draw(route, runs, sec, w, h, out_dir, faded=False):
+def section_draw(route, runs, sec, w, h, out_dir, faded=False, colours=None):
     """section_png's picture and, for playing the section back over it, each run's track on the picture: {'path',
     'tracks': [[(t ms from its own entry, x, y, metres in)] per run], 'dur': the slowest one's time through}, or None.
-    faded: the lines drawn dim (the cars played over them stand out)."""
+    faded: the lines drawn dim (the cars played over them stand out). colours: each run's own (RGB), else COLOURS."""
     try:
         from PIL import Image, ImageDraw
     except ImportError:
         return None
     ids = [e.get('runId') for e, _t in runs]
-    key = hashlib.sha1(json.dumps([ids, sec['i0'], sec['i1'], w, h, 'v4', WIDEN, faded,
+    key = hashlib.sha1(json.dumps([ids, sec['i0'], sec['i1'], w, h, 'v4', WIDEN, faded, colours,
                                    [len(t) for _e, t in runs]]).encode()).hexdigest()[:16]
     path = os.path.join(out_dir, 'sec-%s.png' % key)
     i0, i1 = sec['i0'], sec['i1']
+    pal = [tuple(c) for c in colours] if colours else COLOURS
     road = [route.points[i] for i in range(max(0, i0 - 3), min(len(route.points), i1 + 4))]
     lines, raw = [], []
     for k, (e, tr) in enumerate(runs):
@@ -275,7 +276,7 @@ def section_draw(route, runs, sec, w, h, out_dir, faded=False):
             else:
                 cur.append(p)
         for seg in segs:
-            g.line([to(p) for p in seg], fill=COLOURS[k % len(COLOURS)] + ((120,) if faded else (255,)),
+            g.line([to(p) for p in seg], fill=tuple(pal[k % len(pal)]) + ((120,) if faded else (255,)),
                    width=(2 * k3 if faded else 3 * k3) if k else (3 * k3 if faded else 4 * k3), joint='curve')
     # where the section starts and ends
     for i, col in ((i0, (43, 217, 107, 255)), (i1, (255, 255, 255, 255))):
@@ -293,7 +294,7 @@ def section_draw(route, runs, sec, w, h, out_dir, faded=False):
             pts = [(pad + (m - m0) / ((m1 - m0) or 1) * (W - 2 * pad), bot - (v - lo) / ((hi - lo) or 1) * (bot - top))
                    for m, v in sp if m0 <= m <= m1]
             if len(pts) >= 2:
-                g.line(pts, fill=COLOURS[k % len(COLOURS)] + (255,), width=2 * k3 if k else 3 * k3, joint='curve')
+                g.line(pts, fill=tuple(pal[k % len(pal)]) + (255,), width=2 * k3 if k else 3 * k3, joint='curve')
         try:                                      # (the speed's range, small at the graph's left)
             from PIL import ImageFont
             f = ImageFont.load_default(size=max(16, int(13 * k3 * min(1.0, w / 700.0))))

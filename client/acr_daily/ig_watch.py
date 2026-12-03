@@ -918,7 +918,7 @@ def _compare_window(c, now):
     pic = cm.get('pic')
     sec = cm['sec']
     t = max(0.0, c.driver.clock(now) - cm['at0'])
-    cols = [watchstudio.hexc(watchstudio.COLOURS[i]) for i in (0, 1)]
+    cols = [watchstudio.hexc(x) for x in tvshow.CMP_COLOURS]     # (red the faster, blue the other)
     taken = set()
     codes = [_code(n, taken) for n in cm['names']]
     ta, tb = cm['times']

@@ -260,6 +260,9 @@ COMPARE_RATE = 0.6              # (slowed down: the lines can be seen, the booth
 COMPARE_MIN_MS = 250            # (two runs less apart than this through their stretch: nothing to show)
 COMPARE_MAX_MS = 1200           # ...more than this: the faster one out of the picture before the end (one car seen)
 COMPARE_SECTIONS = 12           # the stretches looked at for two runs that close
+# the two cars of a comparison: the faster red, the other blue, alike on their names in the game, the lines, the tag (the
+# user, 3 Dec 2026: "highlight the two cars (one on red and one blue)")
+CMP_COLOURS = [(227, 6, 19), (10, 132, 255)]
 CMP_W, CMP_H = 560, 330         # the comparison's picture (watchstudio.section_draw)
 
 
@@ -290,7 +293,8 @@ def compare_work(route, kept):
     pic = None
     try:
         pic = watchstudio.section_draw(route, [runs[ia], runs[ib]], dict(sec, times=[ta, tb]), CMP_W, CMP_H,
-                                       os.path.join(settings.DIR, 'hud', 'app', 'studio'), faded=True)
+                                       os.path.join(settings.DIR, 'hud', 'app', 'studio'), faded=True,
+                                       colours=CMP_COLOURS)
     except Exception:
         pic = None
     return {'state': 'ready', 'runs': (kept[ia], kept[ib]), 'times': [ta, tb], 'at0': at0, 'sec': sec, 'pic': pic}
@@ -1208,11 +1212,11 @@ def replay_tag(c, kit):
                     sk=TAG_SK), h=TAG_H, va='c')
     if c.cmp:
         from . import watchstudio
-        cols = [watchstudio.hexc(watchstudio.COLOURS[i]) for i in (0, 1)]
-        parts = [word]
-        for i in (0, 1):
-            parts += [sp(14), _name_tag(c.cmp['names'][i], who(c.cmp['names'][i], c.cmp['sids'][i]), kit, chip=cols[i])]
-        return row(*parts, va='c')
+        cols = [watchstudio.hexc(x) for x in CMP_COLOURS]
+        vs = txt(_('VS'), 24, 'bold', kit['WHITE'], sp=100, va='c')     # ("..... vs ....": the user, 3 Dec 2026)
+        return row(word, sp(14), _name_tag(c.cmp['names'][0], who(c.cmp['names'][0], c.cmp['sids'][0]), kit, chip=cols[0]),
+                   sp(14), vs, sp(14),
+                   _name_tag(c.cmp['names'][1], who(c.cmp['names'][1], c.cmp['sids'][1]), kit, chip=cols[1]), va='c')
     if not c.name:
         return word
     return row(word, sp(14), _name_tag(c.name, who(c.name, c.sid), kit), va='c')

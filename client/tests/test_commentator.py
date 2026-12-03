@@ -1545,6 +1545,14 @@ class TvReplaysKept(unittest.TestCase):
             self.assertIn(w, words)
         heights = [x['h'] for x in tag['c'] if x.get('t') == 'size']
         self.assertEqual(heights, [self.tv.TAG_H, self.tv.TAG_H])      # (the word's box and the name's: one height)
+        # (a comparison: "NAME VS NAME", red the faster, blue the other)
+        cc = self.tv.Clip(SimpleNamespace(sid='5'), 'compare', 'Ott', 0.0, None, 0.6)
+        cc.cmp = {'names': ['Kalle', 'Ott'], 'sids': ['5', '6']}
+        words = json.dumps(self.tv.replay_tag(cc, kit), ensure_ascii=False)
+        self.assertLess(words.index('KALLE'), words.index('"VS"'))
+        self.assertLess(words.index('"VS"'), words.index('OTT'))
+        self.assertIn('E30613', words)
+        self.assertIn('0A84FF', words)
         # (a team's tag as the server sends it: its text, not the dict printed whole, 3 Dec 2026)
         kit['who'] = lambda name, sid: {'country': None, 'team': {'text': 'LTD', 'color': '#7BE07B'}, 'sub': False}
         words = json.dumps(self.tv.replay_tag(c, kit), ensure_ascii=False)
