@@ -79,6 +79,7 @@ class RemixUI:
                         cmd = remix.fetch(sp['version'])
                         if remix.installed(game, sp['name']):
                             remix.relist(game)
+                            remix.mark_installed(sp['name'])     # (the game closed: it starts with it from now)
                         else:
                             remix.install(sp['name'], game, cmd, keep=keep)
                 except remix.RemixError as e:

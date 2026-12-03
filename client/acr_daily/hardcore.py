@@ -163,7 +163,10 @@ class Hardcore:
                     if not remix.installed(game, rx['name']):
                         remix.install(rx['name'], game, cmd)
                     else:
+                        # (in the game already, but when it went in unknown: the game is closed now, so it starts with
+                        # it. Without this every DRIVE closed the game for it again, 3 Dec 2026)
                         remix.relist(game)
+                        remix.mark_installed(rx['name'])
                 except remix.RemixError as e:
                     a.root.after(0, self._failed, _("The stage couldn't be put into the game: %s") % e.detail, True)
                     return

@@ -41,7 +41,8 @@ VERSIONS = {
               'size': 57019904, 'sha256': '9ee809c4856ff2ad91e954e271dedbcc1432e0cf19f826fc5441317cab0ace15'},
 }
 CREDIT = 'ACR Remixer by hiro98 (vale981) and contributors, GPL-3.0-or-later: github.com/vale981/acr-remixer'
-SETTING = 'remix'                         # settings: {'installed': [stage names this app put in the game], 'offsets': {}}
+SETTING = 'remix'                         # (settings.json's, before 3 Dec 2026: read once into STATE, never written)
+STATE = 'state.json'                      # in work_dir(): {'installed': [stage names this app put in the game], 'at': {}}
 OFFSET_RE = re.compile(r'placed at offset \(([-\d.]+), ([-\d.]+), ([-\d.]+)\) m')
 PROGRESS_RE = re.compile(r'^@progress ([\d.]+) (.*)$')
 NO_WINDOW = 0x08000000 if os.name == 'nt' else 0
@@ -256,10 +257,40 @@ def route(name):
 
 
 def _state():
-    s = settings.load()
-    st = s.get(SETTING) if isinstance(s.get(SETTING), dict) else {}
-    st.setdefault('installed', [])
-    return s, st
+    """What this app put in the game, and when: a file of its own (it was settings.json's 'remix' until 3 Dec 2026,
+    where the app's own copy of the settings, saved whole on any change, wrote it over: the install time gone, DRIVE
+    closed the game for the stage on every press). -> (None, state)."""
+    st = None
+    try:
+        with open(os.path.join(work_dir(), STATE), encoding='utf-8') as f:
+            st = json.load(f)
+    except (OSError, ValueError):
+        old = settings.load().get(SETTING)
+        st = dict(old) if isinstance(old, dict) else {}
+    if not isinstance(st, dict):
+        st = {}
+    if not isinstance(st.get('installed'), list):
+        st['installed'] = []
+    if not isinstance(st.get('at'), dict):
+        st['at'] = {}
+    return None, st
+
+
+def _put(st):
+    os.makedirs(work_dir(), exist_ok=True)
+    path = os.path.join(work_dir(), STATE)
+    with open(path + '.tmp', 'w', encoding='utf-8') as f:
+        json.dump(st, f)
+    os.replace(path + '.tmp', path)
+
+
+def mark_installed(name, when=None):
+    """The stage `name` is in the game from now (when: unix seconds): a game started after this runs with it."""
+    _s, st = _state()
+    if name not in st['installed']:
+        st['installed'].append(name)
+    st['at'][name] = time.time() if when is None else when
+    _put(st)
 
 
 def install(name, game, cmd, keep=()):
@@ -272,7 +303,7 @@ def install(name, game, cmd, keep=()):
     d = built(name)
     if not d:
         raise RemixError('build', 'the stage %s is not made yet' % name)
-    s, st = _state()
+    _s, st = _state()
     # (the stages this app put in before: the newest KEEP of them stay, and the ones an event being set up needs; each
     # is ~1 GB, and taken out its build goes too)
     at = st.get('at') or {}
@@ -292,14 +323,13 @@ def install(name, game, cmd, keep=()):
     # (when: a game started before this runs without it; the files keep their build's times, so they can't say)
     st['at'] = {k: v for k, v in (st.get('at') or {}).items() if k in st['installed']}
     st['at'][name] = time.time()
-    s[SETTING] = st
-    settings.save(s)
+    _put(st)
     relist(game)
 
 
 def remove(game, cmd, name=None):
     """Take this app's remixed stages (or one) out of the game."""
-    s, st = _state()
+    _s, st = _state()
     gone = [x for x in st['installed'] if name is None or x == name]
     for old in gone:
         try:
@@ -307,8 +337,8 @@ def remove(game, cmd, name=None):
         except RemixError:
             pass
         st['installed'].remove(old)
-    s[SETTING] = st
-    settings.save(s)
+        st['at'].pop(old, None)
+    _put(st)
     save_guard(gone)
     relist(game)
 

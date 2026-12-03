@@ -124,6 +124,32 @@ class AnyEvent(Remix):
         with mock.patch('acr_daily.saveslot.game_started_at', return_value=None):   # (not this PC's own game, if open)
             self.assertEqual(remix.needed(ids, game), [], 'made and in the game (no game running)')
 
+    def test_the_install_time_outlives_the_apps_settings(self):
+        # (3 Dec 2026, Osiek: the app's copy of the settings, loaded as it starts and saved whole on any change, wrote
+        # over the install time; DRIVE then closed the game for the stage on every press)
+        app_s = settings.load()                          # the app's own copy, from before the install
+        remix.mark_installed('SG418302L6000Elatia', when=1000.0)
+        settings.save(app_s)                             # any setting changed in the app afterwards
+        self.assertEqual(remix.installed_at('SG418302L6000Elatia'), 1000.0)
+        game = os.path.join(self.tmp, 'game')
+        os.makedirs(os.path.join(game, 'acr', 'Content', 'Paks', '~mods'))
+        self._build('SG418302L6000Elatia', [[0, 0, 0]] * 12, [0, 0, 0])
+        open(os.path.join(game, 'acr', 'Content', 'Paks', '~mods', remix.container('SG418302L6000Elatia') + '.utoc'), 'w').close()
+        from unittest import mock
+        with mock.patch('acr_daily.saveslot.game_started_at', return_value=2000.0):
+            self.assertEqual(remix.needed(['SG418302L6000ElatiaFullForward'], game), [], 'a game started after it has it')
+        with mock.patch('acr_daily.saveslot.game_started_at', return_value=500.0):
+            self.assertEqual(len(remix.needed(['SG418302L6000ElatiaFullForward'], game)), 1, 'one started before: not yet')
+
+    def test_the_old_record_in_settings_is_read_once(self):
+        s = settings.load()
+        s[remix.SETTING] = {'installed': ['SG1L4000Elatia'], 'at': {'SG1L4000Elatia': 42.0}}
+        settings.save(s)
+        self.assertEqual(remix.installed_at('SG1L4000Elatia'), 42.0)
+        remix.mark_installed('SG2L4000Elatia', when=43.0)
+        self.assertEqual(remix.installed_at('SG1L4000Elatia'), 42.0, 'kept when the new file is first written')
+        self.assertEqual(remix.installed_at('SG2L4000Elatia'), 43.0)
+
 
 class Calendar(unittest.TestCase):
     def test_a_remixed_stage_in_its_rallys_calendar(self):
