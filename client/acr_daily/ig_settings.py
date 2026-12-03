@@ -104,7 +104,10 @@ def commentary_panel(a):
                      # (English only for now: the S0 recast of 1 Dec 2026, packs.json empty)
                      _('Two American commentators call the stage while you watch (English).'),
                      commentator.pack_note()) if x),     # (another language: its download, said: commentator.packs)
-                         switch('comm_on', o['on'])))
+                         switch('comm_on', o['on'])),
+                 # (the user, 3 Dec 2026: "Add in settings that you can turn off or on subtitles")
+                 setting(_('Subtitles'), _('What the commentators say, written at the top of the screen in your '
+                                           'language.'), switch('comm_subs', o['subs'])))
 
 
 def motion_panel(a):
@@ -400,7 +403,7 @@ def click(ig, action, arg):
         else:
             r['send'] = 'ask' if arg == 'ask' else 'auto'
         a.save_settings()
-    elif action in ('comm_on', 'comm_music', 'comm_vol', 'comm_banter', 'comm_radio'):   # (WATCH's commentators)
+    elif action in ('comm_on', 'comm_music', 'comm_vol', 'comm_banter', 'comm_radio', 'comm_subs'):   # (WATCH's commentators)
         from . import commentator
         c = a.s.setdefault('commentary', {})
         if action == 'comm_vol':
@@ -408,7 +411,7 @@ def click(ig, action, arg):
         elif action == 'comm_banter':
             c['banter'] = arg if arg in commentator.BANTER else commentator.DEFAULTS['banter']
         else:
-            c[{'comm_on': 'on', 'comm_music': 'music', 'comm_radio': 'radio'}[action]] = on
+            c[{'comm_on': 'on', 'comm_music': 'music', 'comm_radio': 'radio', 'comm_subs': 'subs'}[action]] = on
         a.save_settings()
     elif action in ('mot_on', 'mot_when', 'mot_str', 'mot_flip'):   # (a motion rig: motion.py)
         mo = a.s.setdefault('motion', {})
