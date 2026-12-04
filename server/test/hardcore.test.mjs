@@ -4,7 +4,7 @@
 // node --test test/*.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { HC, HC_LEVELS, HC_RULES, NAME, hardcoreApi, hardcoreTick, isDayTrack, parseHcId, pickHardcore, stageNames }
+import { HC, HC_LEVELS, HC_RULES, NAME, hardcoreApi, hardcoreTick, isDayTrack, parseHcId, pickHardcore, splitsOf, stageNames }
   from '../src/hardcore.js';
 import { CREDITS, LABELS } from '../src/credits.js';
 import { fakeD1, sid } from './faked1.mjs';
@@ -58,6 +58,18 @@ test('the stage\'s names: the remixer\'s level, its variant, the start of the te
   assert.deepEqual(parseHcId('hc:2026-12-03'), { date: '2026-12-03' });
   assert.equal(parseHcId('cp:2026-12-03/1'), null);
   assert.equal(parseHcId('hc:2026-13-03'), null);
+});
+
+test('splits: where a run passed each split, on the day\'s route or, without it, on its own path', () => {
+  // a straight 1000 m road along x, driven at 20 m/s: samples [t ms, x, z, speed, resets] every 250 ms
+  const trace = Array.from({ length: 201 }, (_, i) => [i * 250, i * 5, 0, 20, 0]);
+  const route = JSON.stringify(Array.from({ length: 101 }, (_, i) => [i * 10, 0]));
+  const near = (a, b) => a.forEach((t, k) => assert.ok(Math.abs(t - b[k]) <= 300, `${a} vs ${b}`));
+  near(splitsOf(trace, route, [0.25, 0.5, 0.75]), [12500, 25000, 37500]);
+  near(splitsOf(trace, null, [0.25, 0.5, 0.75]), [12500, 25000, 37500]);
+  near(splitsOf(trace, 'not json', [0.5]), [25000]);
+  assert.equal(splitsOf(null, route, [0.5]), null);
+  assert.equal(splitsOf(trace, route, []), null);
 });
 
 // ------------------------------------------------------------------ a whole day, on SQLite
@@ -133,6 +145,7 @@ test('a day: hidden, my go with the stage\'s numbers, the run, the board, the cr
   assert.equal(r.data.rank, 1);
   assert.equal(r.data.credits, 50);
   assert.equal(w.balance(1), 50);
+  assert.ok('splits' in w.db.prepare('SELECT * FROM hc_runs WHERE steam_id = ?').get(sid(1)), 'a splits column');
   // sent again (a retry): nothing changes, no second prize
   const r2 = await w.call('POST', '/api/hardcore/runs', { who: 1, body: run(ch, 300000) });
   assert.equal(r2.data.already, true);

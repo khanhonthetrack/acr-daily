@@ -67,17 +67,19 @@ test('a score after driving it, 1 to 10, one per driver per stage; REMIX and an 
   for (const bad of [0, 11, 7.5, 'x', null]) {
     assert.equal((await w.call('POST', '/api/stages/vote', { who: 1, body: { on: `${DAY}/1`, score: bad } })).status, 400, String(bad));
   }
+  // a game stage (a daily): never scored, driven or not (the user, 4 Dec 2026: "only remixer")
   const r = await w.call('POST', '/api/stages/vote', { who: 1, body: { on: `${DAY}/1`, score: 8 } });
-  assert.equal(r.status, 200, JSON.stringify(r.data));
-  assert.deepEqual([r.data.stage, r.data.n, r.data.avg], ['WalesS1AfonBidnoFullForward', 1, 8], 'a game stage: its id');
-  await w.call('POST', '/api/stages/vote', { who: 1, body: { on: `${DAY}/1`, score: 6 } });
-  assert.equal(w.db.prepare('SELECT COUNT(*) AS n FROM stage_votes').get().n, 1, 'the latest kept');
+  assert.deepEqual([r.status, r.data.error], [409, 'only remixed stages are scored']);
+  assert.equal((await w.call('POST', '/api/stages/vote', { who: 1, body: { stage: 'WalesS1AfonBidnoFullForward', score: 8 } })).status, 409);
+  assert.equal(w.db.prepare('SELECT COUNT(*) AS n FROM stage_votes').get().n, 0);
   // REMIX: a go that ended (a DNF too); an event's remixed stage with the same numbers: the same stage
   assert.equal((await w.call('POST', '/api/stages/vote', { who: 2, body: { on: `hc:${DAY}`, score: 9 } })).status, 409);
   w.drove.hc(2, 'dnf');
+  await w.call('POST', '/api/stages/vote', { who: 2, body: { on: `hc:${DAY}`, score: 6 } });
   const h = await w.call('POST', '/api/stages/vote', { who: 2, body: { on: `hc:${DAY}`, score: 9 } });
   assert.equal(h.data.stage, 'remix:SwedenS1Vargasen:418302:4500');
   assert.equal(h.data.track, REMIX_TRACK);
+  assert.equal(w.db.prepare('SELECT COUNT(*) AS n FROM stage_votes').get().n, 1, 'the latest kept');
   w.drove.event(3, 1);
   const e = await w.call('POST', '/api/stages/vote', { who: 3, body: { on: `event:${w.ev}/1`, score: 7 } });
   assert.equal(e.status, 200, JSON.stringify(e.data));
@@ -100,13 +102,13 @@ test('the ranking: remixed stages best first (3 scores at least), their maps; NE
   let d = (await w.call('GET', '/api/remixer')).data;
   assert.deepEqual([d.top.length, d.fresh.length], [0, 1]);
   assert.equal(d.fresh[0].stage, 'remix:GreeceS4Loutraki:222222:4000', 'a past day: driven, no score yet');
-  assert.deepEqual(d.games.map((y) => [y.stage, y.avg]), [['WalesS1AfonBidnoFullForward', 10]], 'a daily: at once');
+  assert.deepEqual(d.games, [], 'the game\'s stages: never listed');
   // the next day: REMIX's 3 scores shown, the event (open 2 days) not yet
   d = (await w.call('GET', '/api/remixer', { now: T0 + 30 * H })).data;
   assert.equal(d.top.length, 1);
   const x = d.top[0];
   assert.deepEqual([x.level, x.seed, x.length, x.name, x.rally, x.n, x.avg], ['SwedenS1Vargasen', 418302, 4500, 'Vargasen', 'Sweden', 3, 8]);
-  const m = (9 + 7 + 8 + 10 + 2) / 5;
+  const m = (9 + 7 + 8 + 2) / 4;                       // (the daily's 10 refused)
   assert.equal(x.score, Math.round(((24 + VOTE.prior * m) / (3 + VOTE.prior)) * 100) / 100);
   assert.equal(x.route.length, VOTE.routePts, 'its map from REMIX\'s day, thinned');
   assert.equal(d.mine, null, 'signed out');

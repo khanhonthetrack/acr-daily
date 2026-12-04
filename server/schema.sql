@@ -1271,7 +1271,8 @@ CREATE TABLE IF NOT EXISTS hc_runs (
   app_version TEXT,
   started     INTEGER NOT NULL,
   ended       INTEGER,
-  created     INTEGER NOT NULL
+  created     INTEGER NOT NULL,
+  splits      TEXT                         -- JSON [ms|null, ...] at the split fractions, finished runs (0067)
 );
 CREATE UNIQUE INDEX IF NOT EXISTS hc_runs_one ON hc_runs (date, steam_id);
 CREATE INDEX IF NOT EXISTS hc_runs_board ON hc_runs (date, state, total_ms);

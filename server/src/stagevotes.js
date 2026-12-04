@@ -3,8 +3,9 @@
 // enjoy, give scores" and "for any acr stage driven in acr daily in the post-race interview ... a question how would
 // you vote this stage from 1 to 10 ... and then acr remixer has a ranking and possibility to drive").
 //
-// A driver scores a stage 1 to 10 in the post-race interview of a run on it (the app's questionnaire.py): a daily, a
-// time trial week's stage, an event's stage (any rally, championship, cup, 1V1, ranked), or REMIX's daily ('hc:<date>').
+// A driver scores a REMIXED stage 1 to 10 in the post-race interview of a run on it (the app's questionnaire.py): an
+// event's remixed stage, or REMIX's daily ('hc:<date>'). The game's own stages are never scored (the user, 4 Dec 2026:
+// "only remixer. Not for daily stages"), and no longer listed: `games` stays, empty, for the apps that read it.
 // Only after driving it (the comments' rule, comments.js mayComment; REMIX: a go that ended). One score per driver per
 // stage, the latest kept, whichever run it came after: a remixed stage is its three numbers ('remix:<level>:<seed>:
 // <length>'), so REMIX's daily and every event that has the same numbers share their scores; a game stage is its stage
@@ -120,6 +121,8 @@ async function vote(req, env, me, now, { json, err }) {
     if (ok.error) return err(ok.error, ok.status);
     const st = await stageOf(env, t);
     if (!st) return err('no such stage', 404);
+    // (remixed stages alone: the user, 4 Dec 2026, "mark a stage from 1 to 10 only remixer. Not for daily stages")
+    if (!st.level) return err('only remixed stages are scored', 409);
     const shown = await shownAt(env, t, now);
     // (given again after another run of it: the score the latest, on the list from the later of the two)
     await env.DB.batch([
@@ -132,6 +135,7 @@ async function vote(req, env, me, now, { json, err }) {
     return json({ stage: st.stage, track: st.track, score, ...(await summary(env, st.stage)) });
   }
   const stage = String(b.stage || '');                  // changed on /remixer: one of mine
+  if (!keyRemix(stage)) return err('only remixed stages are scored', 409);
   const old = await env.DB.prepare('SELECT 1 AS x FROM stage_votes WHERE stage = ? AND steam_id = ?').bind(stage, me.steam_id).first();
   if (!old) return err('score a stage after driving it: in the post-race interview', 409);
   await env.DB.prepare('UPDATE stage_votes SET score = ?, updated = ? WHERE stage = ? AND steam_id = ?').bind(score, now, stage, me.steam_id).run();
@@ -181,17 +185,17 @@ export async function ranking(env, me, now) {
      WHERE p.banned = 0 AND v.shown_at <= ?4 AND s.level IS ${remixed ? 'NOT ' : ''}NULL
      GROUP BY s.stage HAVING ${having} ORDER BY ${order} LIMIT ?3`;
   const BEST = '(SUM(v.score) * 1.0 + ?1 * ?2) / (COUNT(*) + ?1) DESC, COUNT(*) DESC';
-  const [a, few, b, soon] = await env.DB.batch([
+  const [a, few, soon] = await env.DB.batch([
     // TOP: VOTE.minTop scores at least (one 10 from a rally's own maker isn't the best stage there is)
     env.DB.prepare(sql(true, 'COUNT(*) >= ?5', BEST)).bind(VOTE.prior, m, VOTE.list, now, VOTE.minTop),
     env.DB.prepare(sql(true, 'COUNT(*) < ?5', 'MAX(v.updated) DESC')).bind(VOTE.prior, m, VOTE.fresh, now, VOTE.minTop),
-    env.DB.prepare(sql(false, 'COUNT(*) >= 1', BEST)).bind(VOTE.prior, m, VOTE.list, now),
     // REMIX's today and the days ahead: never listed, whatever scored them (its numbers kept until a go)
     env.DB.prepare('SELECT level, seed, length FROM hc_days WHERE date >= ?').bind(today)])
-    .catch(() => [{ results: [] }, { results: [] }, { results: [] }, { results: [] }]);
+    .catch(() => [{ results: [] }, { results: [] }, { results: [] }]);
   const ahead = new Set(soon.results.map((d) => remixKey(d)));
   const top = a.results.map((r) => out(r, m)).filter((x) => !ahead.has(x.stage));
-  const games = b.results.map((r) => out(r, m));
+  // (the game's own stages: no longer on ACR Remixer's page, the user 4 Dec 2026; kept empty for apps that read it)
+  const games = [];
   // NEW: remixed stages with a score or two, then REMIX's past days driven and not scored yet, newest first
   const { results: days } = await env.DB.prepare(`SELECT d.date, d.level, d.seed, d.length,
       (SELECT COUNT(DISTINCT steam_id) FROM hc_runs r WHERE r.date = d.date AND r.state IN ('finished', 'dnf')) AS drivers

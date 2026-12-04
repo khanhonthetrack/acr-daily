@@ -1,7 +1,7 @@
 """COMMUNITY > ACR REMIXER in the game (the user, 3 Dec 2026: "Where is acr remixer page in community (similar to the
 website)"): the website's /remixer (server src/remixerpage.js) drawn by the game. Under REMIX's banner: TOP REMIXES (the
 remixed stages the drivers scored best, 3 scores at least), NEW (a score or two, or REMIX's days driven and not scored
-yet), ALL STAGES (the game's own stages ranked the same way); each remixed stage with its map, its seed and length, its
+yet; the game's own stages are not scored, 4 Dec 2026); each remixed stage with its map, its seed and length, its
 score, my score (changed here, or given for a REMIX day I drove) and DRIVE IT (a rally of it, made on the website) / COPY
 (its numbers for an event's sheet). Its data: /api/remixer, fetched in a thread when the tab is opened (REFRESH_S)."""
 import hashlib
@@ -26,7 +26,7 @@ PER_ROW, GAP = 3, 22
 CARD_W = (PAGE_W - GAP * (PER_ROW - 1)) // PER_ROW
 MAP_H = 170
 REFRESH_S = 60.0
-SUBS = ('top', 'fresh', 'games')
+SUBS = ('top', 'fresh')
 
 
 def _mem(ig):
@@ -104,8 +104,9 @@ def part(ig):
     """The tab's page under COMMUNITY's sub-tabs."""
     opened(ig)
     m = _mem(ig)
-    sub = m.get('sub') or 'top'
-    items = [('top', _('TOP REMIXES')), ('fresh', _('NEW')), ('games', _('ALL STAGES'))]
+    sub = m.get('sub') if m.get('sub') in SUBS else 'top'
+    # (the game's own stages are not scored: ALL STAGES gone, the user 4 Dec 2026)
+    items = [('top', _('TOP REMIXES')), ('fresh', _('NEW'))]
     return col(_head(), _how(), tabs(tab_id(TAB, 'rmxsub'), items, sub, pad=[0, 20, 0, 16]), _body(ig, m, sub))
 
 
@@ -138,8 +139,6 @@ def _body(ig, m, sub):
     d = m.get('data')
     if d is None:
         return empty(m.get('err') or _('Loading…'), pad=[0, 10, 0, 0])
-    if sub == 'games':
-        return _games(ig, m, d.get('games') or [])
     xs = d.get('top' if sub == 'top' else 'fresh') or []
     if not xs:
         return empty(_('A remixed stage is listed here once 3 drivers have scored it. Drive REMIX and score it in the '
@@ -206,25 +205,10 @@ def _votes(x, mine):
     return row(*cells, pad=[0, 8, 0, 0])
 
 
-def _games(ig, m, xs):
-    if not xs:
-        return empty(_('No stage scored yet. Score one in the post-race interview after your next run.'), pad=[0, 10, 0, 0])
-    head = row(size(kicker('#'), w=60), size(kicker(_('Stage')), w=1100), size(kicker(_('Score')), w=160),
-               size(kicker(_('Scores')), w=160), pad=[16, 8, 16, 8])
-    rows = [box(head, bg=PANEL2)]
-    for i, x in enumerate(xs):
-        rows.append(box(row(size(txt(str(i + 1), 18, 'bold', FG2), w=60),
-                            size(txt(x.get('track') or '', 18, 'semi', WHITE), w=1100),
-                            size(txt('%.1f' % float(x.get('avg') or 0), 18, 'bold', GOLD), w=160),
-                            size(txt(str(x.get('n') or 0), 18, 'semi', SOFT), w=160), pad=[16, 8, 16, 8]),
-                        bg=PANEL if i % 2 == 0 else PANEL2))
-    return col(*rows)
-
-
 # ---------------------------------------------------------------------- clicks
 def _find(m, stage):
     d = m.get('data') or {}
-    for k in ('top', 'fresh', 'games'):
+    for k in ('top', 'fresh'):
         for x in d.get(k) or ():
             if x.get('stage') == stage:
                 return x

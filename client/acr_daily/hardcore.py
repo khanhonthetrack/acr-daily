@@ -67,6 +67,9 @@ class Hardcore:
 
     def _take(self, day, board):
         self.day, self.board = day, board          # (the in-game page is drawn anew every tick: it shows)
+        slot = getattr(self.app, 'tt', {}).get(self.SLOT) if board else None
+        if slot is not None and (slot.get('ch') or {}).get('date') == board.get('date'):
+            slot['board'] = board
 
     def driven(self):
         """My go today is over (finished or DNF)."""
@@ -113,6 +116,10 @@ class Hardcore:
                 a.root.after(0, self._failed, _('No go: %s') % e, False)
                 return
             self.ch = r.get('ch')
+            try:                                     # (the field to compare with at the splits, fresh)
+                self.board = a.api.hardcore_board() or self.board
+            except Exception:
+                pass
             self._make(game)
         threading.Thread(target=go, daemon=True).start()
 
@@ -186,7 +193,8 @@ class Hardcore:
         """My go's stage in the app's tt, under HC_SLOT, judged as a time trial stage's."""
         from .judge import Judge
         a = self.app
-        a.tt[self.SLOT] = {'ch': self.ch, 'judge': Judge(self.ch), 'board': None, 'ghost_for': None, 'ghost_name': None,
+        # (the day's board: the live standings at each split compare with it. None left only "You" there, 4 Dec 2026)
+        a.tt[self.SLOT] = {'ch': self.ch, 'judge': Judge(self.ch), 'board': self.board, 'ghost_for': None, 'ghost_name': None,
                            'ghosts': None, 'ghost_loading': set(), 'hardcore': True}
 
     def _failed(self, text, give_back):

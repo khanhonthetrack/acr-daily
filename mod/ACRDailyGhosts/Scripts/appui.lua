@@ -919,7 +919,9 @@ local function chat_close(t)
     if was ~= "quiz" then tell("chatkey", "idle") end
 end
 
-local function chat_open(t, target, words, hint)
+-- at: {x, y, w} in the viewport's units, where the box goes (the interview's line: over its own row in the panel, the
+-- user, 4 Dec 2026: "the typing window is far below, not inside the post race interview"); nil: the chat's place
+local function chat_open(t, target, words, hint, at)
     local gi = UEHelpers.GetGameInstance()
     if not (gi and gi:IsValid()) then return end
     local w = K.new("UserWidget", gi)
@@ -930,15 +932,21 @@ local function chat_open(t, target, words, hint)
     w:AddToViewport(Z + 20)
     local P = {w = w, tree = tree, canvas = canvas, buttons = {}, scrolls = {}, edits = {}, texts = {}, lives = {}}
     local body = build(P, {t = "box", bg = "0A1428", a = 0.94, p = {14, 10, 14, 10}, ol = "FF2D3A", olw = 2,
-                           c = {t = "size", w = 492, c = {t = "edit", id = target or "chat", s = words or "", sz = 17,
-                                                          hint = hint or "Write to the others, Enter to send"}}})
+                           c = {t = "size", w = at and at.w or 492, c = {t = "edit", id = target or "chat", s = words or "",
+                                                          sz = 17, hint = hint or "Write to the others, Enter to send"}}})
     if not body then w:RemoveFromParent() return end
     local s = canvas:AddChildToCanvas(body)
     s:SetAutoSize(true)
-    s:SetAnchors({Minimum = {X = 0.0, Y = 1.0}, Maximum = {X = 0.0, Y = 1.0}})
-    s:SetAlignment({X = 0.0, Y = 1.0})
-    local _k, _w, _h, sx = ov_scale()                     -- (triple screens: on the middle one, as the overlay)
-    s:SetPosition({X = sx + 36.0, Y = -250.0})
+    if at then
+        s:SetAnchors({Minimum = {X = 0.0, Y = 0.0}, Maximum = {X = 0.0, Y = 0.0}})
+        s:SetAlignment({X = 0.0, Y = 0.0})
+        s:SetPosition({X = at.x, Y = at.y})
+    else
+        s:SetAnchors({Minimum = {X = 0.0, Y = 1.0}, Maximum = {X = 0.0, Y = 1.0}})
+        s:SetAlignment({X = 0.0, Y = 1.0})
+        local _k, _w, _h, sx = ov_scale()                 -- (triple screens: on the middle one, as the overlay)
+        s:SetPosition({X = sx + 36.0, Y = -250.0})
+    end
     local e = P.edits[1]
     if not e then w:RemoveFromParent() return end
     chatbox = {w = w, e = e.w, had = false, t = t, target = target}
@@ -960,6 +968,29 @@ local function mouse_over(w)
         hit = SBL:IsUnderLocation(w:GetCachedGeometry(), WLL:GetMousePositionOnPlatform()) == true
     end)
     return hit
+end
+
+-- Where the interview's typed line sits in its panel, for the box over it: left of its TYPE / EDIT button (the app's
+-- questionnaire.py: the line's box 400 wide, then 8, then the button; both drawn k as big) -> {x, y, w}, or nil
+local function quiz_anchor()
+    if not (ov and ov.w and ov.w:IsValid()) then return nil end
+    for _, b in ipairs(ov.buttons or {}) do
+        if b.id == "quiz:type" and b.btn and b.btn:IsValid() then
+            local at = nil
+            pcall(function()
+                if not (SBL and SBL:IsValid()) then SBL = StaticFindObject("/Script/UMG.Default__SlateBlueprintLibrary") end
+                if not (WLL and WLL:IsValid()) then WLL = StaticFindObject("/Script/UMG.Default__WidgetLayoutLibrary") end
+                local p = SBL:LocalToAbsolute(b.btn:GetCachedGeometry(), {X = 0.0, Y = 0.0})
+                local sc = WLL:GetViewportScale(UEHelpers.GetWorld())
+                local k = ov.k or 1.0
+                if p and sc and sc > 0 and p.X > 0 and p.Y > 0 then
+                    at = {x = p.X / sc - 408.0 * k, y = p.Y / sc - 6.0, w = math.max(280.0, 400.0 * k - 28.0)}
+                end
+            end)
+            return at
+        end
+    end
+    return nil
 end
 
 local function chat_tick(t, key, on_stage, quiz_on)
@@ -1551,7 +1582,7 @@ function M.tick(t)
     local fkey = type(fk) == "table" and os.clock() - (fk.at or 0) < 0.5 and fk.k or nil
     if quiz and fkey and fkey == quiz.key and not chatbox and not rawget(_G, "ACRDAILY_TYPING") then
         if quiz.act == "type" then
-            pcall(chat_open, t, "quiz", tostring(quiz.text or ""), tostring(quiz.hint or ""))
+            pcall(chat_open, t, "quiz", tostring(quiz.text or ""), tostring(quiz.hint or ""), quiz_anchor())
         else
             tell("click", "quiz:hot")
         end
@@ -1566,7 +1597,7 @@ function M.tick(t)
             if (hit or (p and not b.pressed)) and quiz and type(b.id) == "string" and b.id:sub(1, 5) == "quiz:" then
                 if b.id == "quiz:type" then
                     if not chatbox and not rawget(_G, "ACRDAILY_TYPING") then
-                        pcall(chat_open, t, "quiz", tostring(quiz.text or ""), tostring(quiz.hint or ""))
+                        pcall(chat_open, t, "quiz", tostring(quiz.text or ""), tostring(quiz.hint or ""), quiz_anchor())
                     end
                 else
                     tell("click", b.id)                  -- (its answers, tabs, RECORD, SEND, LATER: the app's)

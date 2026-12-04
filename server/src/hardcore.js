@@ -31,6 +31,7 @@
 import { POOL_CARS as CARS, carByName } from './cars.js';
 import { SURFACE, describe, pickConditions } from './conditions.js';
 import { validateRun } from './validate.js';
+import { timesAt } from './realism.js';
 import { cached, dropCached } from './cache.js';
 import { CREDITS, payOnce } from './credits.js';
 
@@ -285,11 +286,12 @@ async function liveOn(env, date, now) {
 }
 
 export const boardKey = (date) => `hcboard:${date}`;
+const parseSplits = (s) => { try { const a = JSON.parse(s); return Array.isArray(a) ? a : null; } catch { return null; } };
 
 /** The day's drivers: finished ones by time (ties: who finished first), then the DNFs (a go still on: not listed). */
 export async function buildBoard(env, date) {
   const { results } = await env.DB.prepare(`SELECT r.id AS runId, r.steam_id AS steamId, r.state, r.reason, r.total_ms AS totalMs,
-      r.clock_ms AS clockMs, r.ended, p.name, p.avatar, p.country, t.tag, t.color AS tagColor, t.tag_fmt AS tagFmt
+      r.clock_ms AS clockMs, r.ended, r.splits, p.name, p.avatar, p.country, t.tag, t.color AS tagColor, t.tag_fmt AS tagFmt
     FROM hc_runs r JOIN players p ON p.steam_id = r.steam_id
       LEFT JOIN team_members tm ON tm.steam_id = r.steam_id LEFT JOIN teams t ON t.id = tm.team_id
     WHERE r.date = ? AND r.state IN ('finished', 'dnf') AND p.banned = 0
@@ -302,12 +304,24 @@ export async function buildBoard(env, date) {
     status: r.state === 'finished' ? 'finished' : 'dnf', reason: r.state === 'finished' ? null : r.reason || 'did not finish',
     rank: r.state === 'finished' ? ++rank : null, totalMs: r.totalMs, clockMs: r.clockMs,
     gapMs: r.state === 'finished' && lead ? r.totalMs - lead.totalMs : null,
+    splits: r.state === 'finished' && r.splits ? parseSplits(r.splits) : null,
   }));
   return { date, entries, drivers: entries.length, finished: rank, dnfs: entries.length - rank };
 }
 
 export const board = (env, date, now = Date.now()) =>
   cached(env, boardKey(date), now - dayStart(date) < DAY + 2 * 3600000 ? 2 * 60000 : 30 * DAY, () => buildBoard(env, date));
+
+/** Where a finished run passed the split points: the stage clock at each fraction of the day's route (the one the first app
+ *  sent; without it, the run's own path, which on the same stage is near enough). -> [ms|null, ...] or null. */
+export function splitsOf(trace, routeJson, fracs) {
+  if (!Array.isArray(trace) || trace.length < 2 || !Array.isArray(fracs) || !fracs.length) return null;
+  let points = null;
+  try { points = routeJson ? JSON.parse(routeJson) : null; } catch { points = null; }
+  if (!Array.isArray(points) || points.length < 2) points = trace.map((s) => [s[1], s[2]]);
+  const out = timesAt(trace, { points }, fracs, 0);
+  return out.some((t) => t != null) ? out : null;
+}
 
 /** My run ('hc:<date>'): finished with the game's result, or a DNF. Only for my started go, on the day's stage and car. */
 async function submit(req, env, me, now, deps) {
@@ -323,17 +337,18 @@ async function submit(req, env, me, now, deps) {
   if (go.state === 'finished' || go.state === 'dnf') return json({ ok: true, already: true, status: go.state, totalMs: go.total_ms });
   if (go.state !== 'started') return err('invalid run: that go was given back', 409);
   if (now >= dayStart(id.date) + DAY + HC.lateMs) return err('too late: that day is over', 409);
-  const p = await env.DB.prepare(`SELECT ${DAY_COLS} FROM hc_days WHERE date = ?`).bind(id.date).first();
+  const p = await env.DB.prepare(`SELECT ${DAY_COLS}, route FROM hc_days WHERE date = ?`).bind(id.date).first();
   if (!p) return err(`no ${NAME} stage`, 409);
   if (!isDayTrack(p, sub.track) || sub.car !== p.car) return err(`invalid: not the ${NAME} stage/car`, 422);
   // (the stage's length: the one asked for; the remixer makes it within a few hundred metres, so a little less is checked)
   const v = validateRun(sub, { length: p.length * 0.8 }, 0, true);
   if (!v.ok) return err('invalid: ' + v.reason, 422);
   const done = v.status === 'finished';
+  const splits = done ? splitsOf(v.trace, p.route, deps.splits) : null;
   const r = await env.DB.prepare(`UPDATE hc_runs SET state = ?, reason = ?, clock_ms = ?, resets = ?, total_ms = ?, app_version = ?,
-      ended = ? WHERE id = ? AND state = 'started'`)
+      ended = ?, splits = ? WHERE id = ? AND state = 'started'`)
     .bind(done ? 'finished' : 'dnf', done ? null : String(v.reason || 'DNF').slice(0, 200), v.clockMs ?? null, v.resets || 0,
-      done ? v.totalMs : null, String(sub.appVersion || '').slice(0, 20), now, go.id).run();
+      done ? v.totalMs : null, String(sub.appVersion || '').slice(0, 20), now, splits ? JSON.stringify(splits) : null, go.id).run();
   await dropCached(env, [boardKey(id.date)]);
   const paid = r.meta.changes && done ? await payOnce(env, me.steam_id, CREDITS.hcFinish, 'hc-finish', `hc:${id.date}`, now) : 0;
   const b = await buildBoard(env, id.date);

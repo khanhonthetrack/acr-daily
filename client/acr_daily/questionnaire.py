@@ -11,6 +11,7 @@ words (tvshow.Reporter: the booth's handover with the driver's name and time, th
 import hashlib
 import json
 import os
+import re
 import threading
 
 from . import i18n
@@ -91,7 +92,24 @@ def offer(app, o, title=None, early=False):
                 'title': title or _('%s · YOUR RUN') % o['short'], 'q': q['id'] if full else None, 'a': None,
                 'state': 'ask', 'err': None, 'step': 'answer', 'text': before, 'before': before,
                 'tab': 'question' if full else 'text', 'full': full, 'voice': None, 'ready': not early,
-                'score': None, 'rate_only': rate_only}
+                'score': None, 'rate_only': rate_only, 'rate': rate_only or remixed(app, o['on'])}
+
+
+def remixed(app, on):
+    """Is the run's stage one made by ACR Remixer (an event's remixed stage; REMIX's own is RATE_ONLY)? Only those get
+    the 1 to 10 score (the user, 4 Dec 2026: "mark a stage from 1 to 10 only remixer. Not for daily stages")."""
+    m = re.match(r'^event:(\d+)/(\d+)$', str(on or ''))
+    if not m:
+        return False
+    from . import remix
+    run = getattr(app, 'league_run', None) or {}
+    ev = run.get('ev') or {}
+    if str(ev.get('id')) != m.group(1):
+        return False
+    stages = ev.get('stages') or []
+    k = int(m.group(2))
+    sid = (stages[k] or {}).get('stageId') if 0 <= k < len(stages) else None
+    return remix.spec_of(sid) is not None
 
 
 def _filled(z):
@@ -152,7 +170,7 @@ def rate(app, n):
     """The stage's score, 1 to 10 (the user, 3 Dec 2026: "a question how would you vote this stage from 1 to 10"):
     on the interview's first step, or a text-only one's, or REMIX's alone; the same again: taken back."""
     z = pending(app)
-    if z and 1 <= n <= 10:
+    if z and z.get('rate') and 1 <= n <= 10:
         z['score'] = None if z.get('score') == n else n
 
 
@@ -316,7 +334,7 @@ def send(app, ui):
     if z['a'] is None and line is None and not vo and not z.get('score'):   # (nothing to send yet)
         z['err'] = _('Score the stage first.') if z.get('rate_only') else \
             _('Answer the question, record a message or write a line first.') if z.get('full', True) else \
-            _('Score the stage or write a line first.')
+            _('Score the stage or write a line first.') if z.get('rate') else _('Write a line first.')
         return
     z['_ui'] = ui
     m = getattr(app, '_mic', None)
@@ -516,10 +534,10 @@ def _interview(app, z, q, kit):
                                foc=c['ACC'], fg=c['BG'] if on else c['SOFT'], hfg=c['WHITE'], sz=16, f='semi',
                                p=[14, 7, 14, 7], r=2, ol=c['LINE2'], pad=[0 if not choices else 8, 0, 0, 0]))
         body = col(txt(words(q['q']), 19, 'semi', c['WHITE'], pad=[0, 0, 0, 8]), row(*choices, va='c'),
-                   _rating(z, kit, pad=[0, 14, 0, 0]))
+                   _rating(z, kit, pad=[0, 14, 0, 0]) if z.get('rate') else None)
     if z.get('rate_only'):                             # (REMIX: its score alone)
         body = _rating(z, kit, big=True)
-    elif z['tab'] == 'text' and not full:              # (another event's: its score above the line)
+    elif z['tab'] == 'text' and not full and z.get('rate'):   # (an event's remixed stage: its score above the line)
         body = col(_rating(z, kit, pad=[0, 0, 0, 12]), body)
     note = z['err'] and txt(_('Not sent: %s') % z['err'], 15, 'medium', c['BAD'], wrap=True, pad=[0, 6, 0, 0])
     if z['state'] == 'queued':

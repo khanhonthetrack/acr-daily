@@ -238,6 +238,29 @@ class Slot(unittest.TestCase):
                                                       'progress': 0.25, 'totalMs': 61000, 'resets': 0, 'state': 'live'})
         ui.api.tt_live.assert_not_called()
 
+    def test_the_splits_stand_against_the_days_field(self):
+        """The user, 4 Dec 2026: "I didnt see any splits correctly. It was just 'You'": my go's slot has the day's board
+        (the others' splits, server hardcore.js), and a board fetched later replaces it."""
+        from types import SimpleNamespace
+        from acr_daily.hardcore import Hardcore
+        from acr_daily.standings import standing
+        app = SimpleNamespace(tt={})
+        h = Hardcore(app)
+        h.ch = {'id': 'hc:2026-12-04', 'date': '2026-12-04', 'splits': [0.25, 0.5, 0.75],
+                'route': [[i * 10.0, 0.0] for i in range(101)], 'lengthM': 1000}
+        h.board = {'date': '2026-12-04', 'entries': [
+            {'steamId': 'a', 'name': 'Rob', 'status': 'finished', 'totalMs': 300000, 'splits': [70000, 150000, 225000]}]}
+        h._hold()
+        st = standing(app.tt[HC_SLOT]['board']['entries'], 'me', 72000, 0)
+        self.assertEqual(st['of'], 2)
+        newer = {'date': '2026-12-04', 'entries': h.board['entries'] + [
+            {'steamId': 'b', 'name': 'Osiek', 'status': 'finished', 'totalMs': 310000, 'splits': [71000, None, None]}]}
+        h._take({'on': True}, newer)
+        self.assertIs(app.tt[HC_SLOT]['board'], newer)
+        self.assertEqual(standing(app.tt[HC_SLOT]['board']['entries'], 'me', 72000, 0)['of'], 3)
+        h._take({'on': True}, {'date': '2026-12-03', 'entries': []})     # (another day's: not mine)
+        self.assertIs(app.tt[HC_SLOT]['board'], newer)
+
 
 if __name__ == '__main__':
     unittest.main()

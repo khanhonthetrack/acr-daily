@@ -65,7 +65,7 @@ export function remixerPage(env) {
     <div><b>2 · ${esc(t('Score'))}</b>${esc(t('1 to 10 in the post-race interview. Only drivers who drove a stage can score it; an event\'s stages show here once it is over.'))}</div>
     <div><b>3 · ${esc(t('Drive it again'))}</b>${esc(t('DRIVE IT makes a rally of a stage you like, for you and anyone you invite.'))}</div>
   </div>
-  <div class="rtabs" role="tablist"><button data-t="top" class="on">${esc(t('Top remixes'))}</button><button data-t="fresh">${esc(t('New'))}</button><button data-t="games">${esc(t('All stages'))}</button></div>
+  <div class="rtabs" role="tablist"><button data-t="top" class="on">${esc(t('Top remixes'))}</button><button data-t="fresh">${esc(t('New'))}</button></div>
   <div id="list"><div class="empty">${esc(t('Loading…'))}</div></div>
   </div>`, `
   var D=null,TAB='top',MINE={};
@@ -103,10 +103,6 @@ export function remixerPage(env) {
     cp.onclick=function(){var s='remix:'+x.level+':'+x.seed+':'+x.length;(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(function(){cp.textContent=${tq('Copied')}},function(){prompt('',s)})};
     add(acts,go,cp);b.appendChild(acts);c.appendChild(b);return c}
   function draw(){var L=$('list');L.innerHTML='';if(!D)return;
-    if(TAB==='games'){if(!D.games.length){L.appendChild(el('div','empty',${tq('No stage scored yet. Score one in the post-race interview after your next run.')}));return}
-      var tb=el('table','glist'),h=el('tr');[['#',''],[${tq('Stage')},''],[${tq('Score')},'num'],[${tq('Scores')},'num']].forEach(function(x){h.appendChild(el('th',x[1],x[0]))});tb.appendChild(h);
-      D.games.forEach(function(x,i){var r=el('tr');add(r,el('td',null,String(i+1)),el('td',null,x.track),add(el('td','num'),el('b',null,x.avg.toFixed(1))),el('td','num',String(x.n)));
-        if(ME&&MINE[x.stage]){var td=el('td');td.appendChild(voteRow(x,null));r.appendChild(td)}tb.appendChild(r)});L.appendChild(tb);return}
     var xs=TAB==='top'?D.top:D.fresh;
     if(!xs.length){L.appendChild(el('div','empty',TAB==='top'?${tq('A remixed stage is listed here once 3 drivers have scored it. Drive REMIX and score it in the post-race interview.')}:${tq('Nothing new: every REMIX stage driven so far is in TOP REMIXES.')}));return}
     var g=el('div','cards');xs.forEach(function(x,i){g.appendChild(card(x,TAB==='top'?i+1:0))});L.appendChild(g)}
