@@ -2478,5 +2478,56 @@
  "ACR Daily's displays are hidden in the game's replay and Photo Mode unless this is on.": "除非打开此项，否则 ACR Daily 的显示内容在游戏的回放和拍照模式中隐藏。",
  "REMIX: your stage is set up. At the Service Park: START STAGE. One go.": "REMIX：你的赛段已设置好。在维修区：START STAGE。仅一次机会。",
  "%s · over until tomorrow": "%s · 明天再来",
- "REMIX · %d%%": "REMIX · %d%%"
+ "REMIX · %d%%": "REMIX · %d%%",
+ "Type the event's code.": "请输入赛事代码。",
+ "CUSTOM EVENTS": "自定义赛事",
+ "%d crews of %d": [
+  "%d / %d 组车组"
+ ],
+ "%d drivers of %d": [
+  "%d / %d 名车手"
+ ],
+ "CUSTOM": "自定义",
+ "CREWS": "车组",
+ "From the start: CO-DRIVE puts you in your driver's car, beside them, with the stage's notes (UP / DOWN: one note, LEFT / RIGHT: five).": "从发车起：领航 让你坐进车手的车里，在他身旁，看着本赛段的路书（上 / 下：一条，左 / 右：五条）。",
+ "SS%d next.": "下一个：SS%d。",
+ "MULTIPLAYER": "多人游戏",
+ "Events made by players: their stages, car and rules, one car at a time as RANKED. Make your own on the website: public, or private with a code.": "玩家创建的赛事：自选赛段、赛车和规则，像 RANKED 一样一次一辆车。在网站上创建你自己的赛事：公开，或用代码设为私密。",
+ "CREATE ONE  ›": "创建一个  ›",
+ "PRIVATE EVENT": "私密赛事",
+ "LAST 7 DAYS": "最近 7 天",
+ "any %s car": "任意 %s 赛车",
+ "DETAILS  ›": "详情  ›",
+ "%d CREWS": [
+  "%d 组车组"
+ ],
+ "Your driver is through: %s.": "你的车手已完成：%s。",
+ "%d TO COME": [
+  "即将开始 %d"
+ ],
+ "No custom events yet. Make the first one on the website.": "还没有自定义赛事。去网站创建第一个吧。",
+ "CALLED OFF": "已取消",
+ "You co-drive for %s.": "你是 %s 的领航员。",
+ "%s reads your notes.": "%s 为你念路书。",
+ "over": "结束",
+ "Your driver's turn on SS%d: get in now.": "轮到你的车手跑 SS%d：现在上车。",
+ "Your driver waits for SS%d.": "你的车手在等 SS%d。",
+ "The break before SS%d.": "SS%d 前的休息。",
+ "CO-DRIVE SS%d  ›": "领航 SS%d  ›",
+ "No event with that code.": "没有使用该代码的赛事。",
+ "A driver and a co-driver sign up as a crew: register as one, then ask the other.": "车手和领航员以车组报名：先以其中一个身份报名，再邀请另一位。",
+ "AS DRIVER  ›": "作为车手  ›",
+ "AS CO-DRIVER": "作为领航员",
+ "LEAVE THE CREW": "离开车组",
+ "Switch the game's own co-driver off (Settings › Co-driver): your co-driver reads the notes.": "关闭游戏自带的领航员（设置 › 领航员）：由你的领航员念路书。",
+ "CO-DRIVERS WITHOUT A DRIVER": "没有车手的领航员",
+ "DRIVERS WITHOUT A CO-DRIVER": "没有领航员的车手",
+ "ASKED": "已邀请",
+ "You are registered as the co-driver. Ask a driver, or wait to be asked.": "你已以领航员身份报名。邀请一位车手，或等待被邀请。",
+ "You are registered as the driver. Ask a co-driver, or wait to be asked.": "你已以车手身份报名。邀请一位领航员，或等待被邀请。",
+ "ACCEPT  ›": "接受  ›",
+ "ASK": "邀请",
+ "REGISTER AS DRIVER  ›": "以车手身份报名  ›",
+ "asks you": "邀请你",
+ "Ranked every hour · custom events by players": "每小时的 Ranked · 玩家的自定义赛事"
 }

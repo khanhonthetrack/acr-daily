@@ -75,6 +75,20 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
+    // since 0.2.7 (a1c20727..): the interview's comment box (e8fc53ad), stage scores for remixed stages only (e8fc53ad),
+    // REMIX splits (e8fc53ad), custom events + crews (8540eda1, 562fffcb), TV fixes (decdef68).
+    version: '0.2.8', date: '2026-12-05', title: N_("MULTIPLAYER: ranked and your own events"), photo: 'leagues',
+    changes: [
+      NEW(N_("RANKED is now MULTIPLAYER, with two tabs: RANKED and CUSTOM.")),
+      NEW(N_("Custom events: make your own multi-stage event on the website (stages, car, start time, gaps, how many drivers, a logo), public or private. It runs like ranked.")),
+      NEW(N_("Crew events: a driver and a co-driver sign up as a pair. The co-driver rides in the driver's car and reads the pace notes.")),
+      FIX(N_("The comment box of the post-race interview opens inside the interview, not far below it.")),
+      FIX(N_("Stages are scored 1 to 10 only after a remixed stage, not after the dailies.")),
+      FIX(N_("REMIX: the splits show the other drivers' times, not only yours.")),
+      FIX(N_("TV: no more stutter after a driver pauses; a stopped car is called out only after a while; the drivers' poll shows when the commentators mention it.")),
+    ],
+  },
+  {
     // since 0.2.6 (1fdb349f..0911dac8): the TV crash on a livery of another model (watch.livery_for), real weather
     // (6ea47e60), REMIX in any language (6ac80457), DRIVE's restart loop (9b28c32a), the REMIX card's banner (0911dac8).
     version: '0.2.7', date: '2026-12-04', title: N_("REMIX fixes and real weather"), photo: 'remix',

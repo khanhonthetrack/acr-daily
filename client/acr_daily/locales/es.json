@@ -2528,5 +2528,60 @@
  "%s · over until tomorrow": "%s · se acabó hasta mañana",
  "REMIX · %d%%": "REMIX · %d%%",
  "%d driver · not scored yet": "%d piloto · sin puntuar aún",
- "%d score": "%d nota"
+ "%d score": "%d nota",
+ "Type the event's code.": "Escribe el código del evento.",
+ "CUSTOM EVENTS": "EVENTOS PROPIOS",
+ "%d crews of %d": [
+  "%d equipo de %d",
+  "%d equipos de %d"
+ ],
+ "%d drivers of %d": [
+  "%d piloto de %d",
+  "%d pilotos de %d"
+ ],
+ "CUSTOM": "PROPIOS",
+ "CREWS": "EQUIPOS",
+ "From the start: CO-DRIVE puts you in your driver's car, beside them, with the stage's notes (UP / DOWN: one note, LEFT / RIGHT: five).": "Desde la salida: COPILOTAR te sienta en el coche de tu piloto, a su lado, con las notas del tramo (ARRIBA / ABAJO: una nota, IZQUIERDA / DERECHA: cinco).",
+ "SS%d next.": "Siguiente: TC%d.",
+ "MULTIPLAYER": "MULTIJUGADOR",
+ "Events made by players: their stages, car and rules, one car at a time as RANKED. Make your own on the website: public, or private with a code.": "Eventos creados por jugadores: sus tramos, coche y reglas, un coche cada vez como en RANKED. Crea el tuyo en la web: público, o privado con un código.",
+ "CREATE ONE  ›": "CREAR UNO  ›",
+ "PRIVATE EVENT": "EVENTO PRIVADO",
+ "LAST 7 DAYS": "ÚLTIMOS 7 DÍAS",
+ "any %s car": "cualquier coche %s",
+ "DETAILS  ›": "DETALLES  ›",
+ "%d CREWS": [
+  "%d EQUIPO",
+  "%d EQUIPOS"
+ ],
+ "Your driver is through: %s.": "Tu piloto ha terminado: %s.",
+ "%d TO COME": [
+  "%d PRÓXIMO",
+  "%d PRÓXIMOS"
+ ],
+ "No custom events yet. Make the first one on the website.": "Aún no hay eventos propios. Crea el primero en la web.",
+ "CALLED OFF": "CANCELADO",
+ "You co-drive for %s.": "Eres el copiloto de %s.",
+ "%s reads your notes.": "%s lee tus notas.",
+ "over": "terminado",
+ "Your driver's turn on SS%d: get in now.": "Le toca a tu piloto en el TC%d: sube ya.",
+ "Your driver waits for SS%d.": "Tu piloto espera el TC%d.",
+ "The break before SS%d.": "La pausa antes del TC%d.",
+ "CO-DRIVE SS%d  ›": "COPILOTAR TC%d  ›",
+ "No event with that code.": "No hay ningún evento con ese código.",
+ "A driver and a co-driver sign up as a crew: register as one, then ask the other.": "Un piloto y un copiloto se inscriben como equipo: inscríbete como uno y luego invita al otro.",
+ "AS DRIVER  ›": "COMO PILOTO  ›",
+ "AS CO-DRIVER": "COMO COPILOTO",
+ "LEAVE THE CREW": "DEJAR EL EQUIPO",
+ "Switch the game's own co-driver off (Settings › Co-driver): your co-driver reads the notes.": "Apaga el copiloto del juego (Ajustes › Copiloto): las notas las lee tu copiloto.",
+ "CO-DRIVERS WITHOUT A DRIVER": "COPILOTOS SIN PILOTO",
+ "DRIVERS WITHOUT A CO-DRIVER": "PILOTOS SIN COPILOTO",
+ "ASKED": "INVITADO",
+ "You are registered as the co-driver. Ask a driver, or wait to be asked.": "Estás inscrito como copiloto. Invita a un piloto o espera a que te inviten.",
+ "You are registered as the driver. Ask a co-driver, or wait to be asked.": "Estás inscrito como piloto. Invita a un copiloto o espera a que te inviten.",
+ "ACCEPT  ›": "ACEPTAR  ›",
+ "ASK": "INVITAR",
+ "REGISTER AS DRIVER  ›": "INSCRIBIRSE COMO PILOTO  ›",
+ "asks you": "te invita",
+ "Ranked every hour · custom events by players": "Ranked cada hora · eventos de los jugadores"
 }

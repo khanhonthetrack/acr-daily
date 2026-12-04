@@ -2478,5 +2478,56 @@
  "ACR Daily's displays are hidden in the game's replay and Photo Mode unless this is on.": "Az ACR Daily kijelzői rejtve vannak a játék visszajátszásában és Fotó módjában, hacsak ez nincs bekapcsolva.",
  "REMIX: your stage is set up. At the Service Park: START STAGE. One go.": "REMIX: a szakaszod be van állítva. A szervizparkban: START STAGE. Egy próba.",
  "%s · over until tomorrow": "%s · holnapig ennyi volt",
- "REMIX · %d%%": "REMIX · %d%%"
+ "REMIX · %d%%": "REMIX · %d%%",
+ "Type the event's code.": "Írd be az esemény kódját.",
+ "CUSTOM EVENTS": "SAJÁT ESEMÉNYEK",
+ "%d crews of %d": [
+  "%d páros / %d"
+ ],
+ "%d drivers of %d": [
+  "%d versenyző / %d"
+ ],
+ "CUSTOM": "SAJÁT",
+ "CREWS": "PÁROSOK",
+ "From the start: CO-DRIVE puts you in your driver's car, beside them, with the stage's notes (UP / DOWN: one note, LEFT / RIGHT: five).": "A rajttól: a NAVIGÁLÁS a versenyződ autójába ültet, mellé, a szakasz itinerjével (FEL / LE: egy utasítás, BALRA / JOBBRA: öt).",
+ "SS%d next.": "Következik: GY%d.",
+ "MULTIPLAYER": "MULTIPLAYER",
+ "Events made by players: their stages, car and rules, one car at a time as RANKED. Make your own on the website: public, or private with a code.": "Játékosok által készített események: saját szakaszok, autó és szabályok, egyszerre egy autó, mint a RANKED-ben. Készíts sajátot a weboldalon: nyilvánosat, vagy kóddal privátat.",
+ "CREATE ONE  ›": "KÉSZÍTS EGYET  ›",
+ "PRIVATE EVENT": "PRIVÁT ESEMÉNY",
+ "LAST 7 DAYS": "UTOLSÓ 7 NAP",
+ "any %s car": "bármely %s autó",
+ "DETAILS  ›": "RÉSZLETEK  ›",
+ "%d CREWS": [
+  "%d PÁROS"
+ ],
+ "Your driver is through: %s.": "A versenyződ végzett: %s.",
+ "%d TO COME": [
+  "%d KÖVETKEZIK"
+ ],
+ "No custom events yet. Make the first one on the website.": "Még nincs saját esemény. Készítsd el az elsőt a weboldalon.",
+ "CALLED OFF": "LEMONDVA",
+ "You co-drive for %s.": "Te navigálsz neki: %s.",
+ "%s reads your notes.": "%s olvassa az itinered.",
+ "over": "vége",
+ "Your driver's turn on SS%d: get in now.": "A versenyződ jön a GY%d-n: ülj be most.",
+ "Your driver waits for SS%d.": "A versenyződ a GY%d-ra vár.",
+ "The break before SS%d.": "Szünet a GY%d előtt.",
+ "CO-DRIVE SS%d  ›": "NAVIGÁLÁS GY%d  ›",
+ "No event with that code.": "Nincs esemény ezzel a kóddal.",
+ "A driver and a co-driver sign up as a crew: register as one, then ask the other.": "Egy versenyző és egy navigátor párosként nevez: nevezz az egyikként, aztán hívd meg a másikat.",
+ "AS DRIVER  ›": "VERSENYZŐKÉNT  ›",
+ "AS CO-DRIVER": "NAVIGÁTORKÉNT",
+ "LEAVE THE CREW": "KILÉPÉS A PÁROSBÓL",
+ "Switch the game's own co-driver off (Settings › Co-driver): your co-driver reads the notes.": "Kapcsold ki a játék saját navigátorát (Beállítások › Navigátor): a navigátorod olvassa az itinert.",
+ "CO-DRIVERS WITHOUT A DRIVER": "NAVIGÁTOROK VERSENYZŐ NÉLKÜL",
+ "DRIVERS WITHOUT A CO-DRIVER": "VERSENYZŐK NAVIGÁTOR NÉLKÜL",
+ "ASKED": "MEGHÍVVA",
+ "You are registered as the co-driver. Ask a driver, or wait to be asked.": "Navigátorként neveztél. Hívj meg egy versenyzőt, vagy várd a meghívást.",
+ "You are registered as the driver. Ask a co-driver, or wait to be asked.": "Versenyzőként neveztél. Hívj meg egy navigátort, vagy várd a meghívást.",
+ "ACCEPT  ›": "ELFOGADOM  ›",
+ "ASK": "MEGHÍVÁS",
+ "REGISTER AS DRIVER  ›": "NEVEZÉS VERSENYZŐKÉNT  ›",
+ "asks you": "meghív téged",
+ "Ranked every hour · custom events by players": "Ranked óránként · játékosok eseményei"
 }

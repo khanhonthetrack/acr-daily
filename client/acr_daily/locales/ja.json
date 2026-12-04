@@ -2478,5 +2478,56 @@
  "ACR Daily's displays are hidden in the game's replay and Photo Mode unless this is on.": "オンにしない限り、ACR Daily の表示はゲームのリプレイとフォトモードでは表示されません。",
  "REMIX: your stage is set up. At the Service Park: START STAGE. One go.": "REMIX: ステージをセットしました。サービスパークで: START STAGE。一発勝負です。",
  "%s · over until tomorrow": "%s · 続きはまた明日",
- "REMIX · %d%%": "REMIX · %d%%"
+ "REMIX · %d%%": "REMIX · %d%%",
+ "Type the event's code.": "イベントのコードを入力してください。",
+ "CUSTOM EVENTS": "カスタムイベント",
+ "%d crews of %d": [
+  "%d / %d クルー"
+ ],
+ "%d drivers of %d": [
+  "%d / %d ドライバー"
+ ],
+ "CUSTOM": "カスタム",
+ "CREWS": "クルー",
+ "From the start: CO-DRIVE puts you in your driver's car, beside them, with the stage's notes (UP / DOWN: one note, LEFT / RIGHT: five).": "スタートから：コ・ドライブ でドライバーの車の助手席に乗り、ステージのペースノートを読めます（上 / 下：1つ、左 / 右：5つ）。",
+ "SS%d next.": "次は SS%d。",
+ "MULTIPLAYER": "マルチプレイヤー",
+ "Events made by players: their stages, car and rules, one car at a time as RANKED. Make your own on the website: public, or private with a code.": "プレイヤーが作ったイベント：独自のステージ、車、ルールで、RANKED と同じく1台ずつ走ります。ウェブサイトで自分のイベントを作成：公開、またはコード付きの非公開。",
+ "CREATE ONE  ›": "作成する  ›",
+ "PRIVATE EVENT": "非公開イベント",
+ "LAST 7 DAYS": "過去7日間",
+ "any %s car": "%s の任意の車",
+ "DETAILS  ›": "詳細  ›",
+ "%d CREWS": [
+  "%d クルー"
+ ],
+ "Your driver is through: %s.": "ドライバーは走行を終えました：%s。",
+ "%d TO COME": [
+  "開催予定 %d"
+ ],
+ "No custom events yet. Make the first one on the website.": "カスタムイベントはまだありません。ウェブサイトで最初のイベントを作りましょう。",
+ "CALLED OFF": "中止",
+ "You co-drive for %s.": "%s のコ・ドライバーです。",
+ "%s reads your notes.": "%s があなたのノートを読みます。",
+ "over": "終了",
+ "Your driver's turn on SS%d: get in now.": "ドライバーの SS%d の番です：今すぐ乗り込みましょう。",
+ "Your driver waits for SS%d.": "ドライバーは SS%d を待っています。",
+ "The break before SS%d.": "SS%d の前の休憩。",
+ "CO-DRIVE SS%d  ›": "コ・ドライブ SS%d  ›",
+ "No event with that code.": "そのコードのイベントはありません。",
+ "A driver and a co-driver sign up as a crew: register as one, then ask the other.": "ドライバーとコ・ドライバーはクルーとして登録します：どちらかで登録して、相手を誘いましょう。",
+ "AS DRIVER  ›": "ドライバーとして  ›",
+ "AS CO-DRIVER": "コ・ドライバーとして",
+ "LEAVE THE CREW": "クルーを抜ける",
+ "Switch the game's own co-driver off (Settings › Co-driver): your co-driver reads the notes.": "ゲーム内のコ・ドライバーをオフに（設定 › コ・ドライバー）：ノートはあなたのコ・ドライバーが読みます。",
+ "CO-DRIVERS WITHOUT A DRIVER": "ドライバーのいないコ・ドライバー",
+ "DRIVERS WITHOUT A CO-DRIVER": "コ・ドライバーのいないドライバー",
+ "ASKED": "誘い済み",
+ "You are registered as the co-driver. Ask a driver, or wait to be asked.": "コ・ドライバーとして登録済みです。ドライバーを誘うか、誘われるのを待ちましょう。",
+ "You are registered as the driver. Ask a co-driver, or wait to be asked.": "ドライバーとして登録済みです。コ・ドライバーを誘うか、誘われるのを待ちましょう。",
+ "ACCEPT  ›": "承諾  ›",
+ "ASK": "誘う",
+ "REGISTER AS DRIVER  ›": "ドライバーとして登録  ›",
+ "asks you": "があなたを誘っています",
+ "Ranked every hour · custom events by players": "毎時の Ranked · プレイヤーのカスタムイベント"
 }

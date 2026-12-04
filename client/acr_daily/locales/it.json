@@ -2528,5 +2528,60 @@
  "ACR Daily's displays are hidden in the game's replay and Photo Mode unless this is on.": "Gli indicatori di ACR Daily sono nascosti nei replay e nella Modalità foto del gioco, se questa opzione non è attiva.",
  "REMIX: your stage is set up. At the Service Park: START STAGE. One go.": "REMIX: la tua prova è pronta. Al parco assistenza: START STAGE. Un solo tentativo.",
  "%s · over until tomorrow": "%s · se ne riparla domani",
- "REMIX · %d%%": "REMIX · %d%%"
+ "REMIX · %d%%": "REMIX · %d%%",
+ "Type the event's code.": "Scrivi il codice dell'evento.",
+ "CUSTOM EVENTS": "EVENTI PERSONALI",
+ "%d crews of %d": [
+  "%d equipaggio su %d",
+  "%d equipaggi su %d"
+ ],
+ "%d drivers of %d": [
+  "%d pilota su %d",
+  "%d piloti su %d"
+ ],
+ "CUSTOM": "PERSONALI",
+ "CREWS": "EQUIPAGGI",
+ "From the start: CO-DRIVE puts you in your driver's car, beside them, with the stage's notes (UP / DOWN: one note, LEFT / RIGHT: five).": "Dal via: NAVIGARE ti mette nell'auto del tuo pilota, accanto a lui, con le note della prova (SU / GIÙ: una nota, SINISTRA / DESTRA: cinque).",
+ "SS%d next.": "Prossima PS%d.",
+ "MULTIPLAYER": "MULTIGIOCATORE",
+ "Events made by players: their stages, car and rules, one car at a time as RANKED. Make your own on the website: public, or private with a code.": "Eventi creati dai giocatori: le loro prove, auto e regole, un'auto alla volta come in RANKED. Crea il tuo sul sito: pubblico, o privato con un codice.",
+ "CREATE ONE  ›": "CREANE UNO  ›",
+ "PRIVATE EVENT": "EVENTO PRIVATO",
+ "LAST 7 DAYS": "ULTIMI 7 GIORNI",
+ "any %s car": "qualsiasi auto %s",
+ "DETAILS  ›": "DETTAGLI  ›",
+ "%d CREWS": [
+  "%d EQUIPAGGIO",
+  "%d EQUIPAGGI"
+ ],
+ "Your driver is through: %s.": "Il tuo pilota ha finito: %s.",
+ "%d TO COME": [
+  "%d IN ARRIVO",
+  "%d IN ARRIVO"
+ ],
+ "No custom events yet. Make the first one on the website.": "Ancora nessun evento personale. Crea il primo sul sito.",
+ "CALLED OFF": "ANNULLATO",
+ "You co-drive for %s.": "Sei il navigatore di %s.",
+ "%s reads your notes.": "%s legge le tue note.",
+ "over": "finito",
+ "Your driver's turn on SS%d: get in now.": "Tocca al tuo pilota sulla PS%d: sali ora.",
+ "Your driver waits for SS%d.": "Il tuo pilota aspetta la PS%d.",
+ "The break before SS%d.": "La pausa prima della PS%d.",
+ "CO-DRIVE SS%d  ›": "NAVIGARE PS%d  ›",
+ "No event with that code.": "Nessun evento con questo codice.",
+ "A driver and a co-driver sign up as a crew: register as one, then ask the other.": "Un pilota e un navigatore si iscrivono come equipaggio: iscriviti come uno, poi invita l'altro.",
+ "AS DRIVER  ›": "COME PILOTA  ›",
+ "AS CO-DRIVER": "COME NAVIGATORE",
+ "LEAVE THE CREW": "LASCIA L'EQUIPAGGIO",
+ "Switch the game's own co-driver off (Settings › Co-driver): your co-driver reads the notes.": "Spegni il navigatore del gioco (Impostazioni › Navigatore): le note le legge il tuo navigatore.",
+ "CO-DRIVERS WITHOUT A DRIVER": "NAVIGATORI SENZA PILOTA",
+ "DRIVERS WITHOUT A CO-DRIVER": "PILOTI SENZA NAVIGATORE",
+ "ASKED": "INVITATO",
+ "You are registered as the co-driver. Ask a driver, or wait to be asked.": "Sei iscritto come navigatore. Invita un pilota o aspetta di essere invitato.",
+ "You are registered as the driver. Ask a co-driver, or wait to be asked.": "Sei iscritto come pilota. Invita un navigatore o aspetta di essere invitato.",
+ "ACCEPT  ›": "ACCETTA  ›",
+ "ASK": "INVITA",
+ "REGISTER AS DRIVER  ›": "ISCRIVITI COME PILOTA  ›",
+ "asks you": "ti invita",
+ "Ranked every hour · custom events by players": "Ranked ogni ora · eventi dei giocatori"
 }
