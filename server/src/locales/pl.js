@@ -3056,5 +3056,10 @@ export default {
  "they did not ask you": "ta osoba cię nie zapraszała",
  "only remixed stages are scored": "ocenia się tylko zremiksowane odcinki",
  "Custom events: make your own multi-stage event on the website (stages, car, start time, gaps, how many drivers, a logo), public or private. It runs like ranked.": "Własne wydarzenia: stwórz na stronie wieloodcinkowe wydarzenie (odcinki, auto, start, odstępy, kierowcy, logo), publiczne lub prywatne. Jak w rankingu.",
- "TV: no more stutter after a driver pauses; a stopped car is called out only after a while; the drivers' poll shows when the commentators mention it.": "TV: koniec szarpania po pauzie kierowcy; stojące auto odpada dopiero po chwili; ankieta kierowców pojawia się, gdy komentatorzy o niej mówią."
+ "TV: no more stutter after a driver pauses; a stopped car is called out only after a while; the drivers' poll shows when the commentators mention it.": "TV: koniec szarpania po pauzie kierowcy; stojące auto odpada dopiero po chwili; ankieta kierowców pojawia się, gdy komentatorzy o niej mówią.",
+ "Stages from several countries: pick another Location and add its stages; the ones already in stay. Several classes: each class has its own results.": "Odcinki z kilku krajów: wybierz inną lokalizację i dodaj jej odcinki; dodane zostają. Kilka klas: każda klasa ma swoje wyniki.",
+ "Custom events can take stages from several countries and several car classes; each class has its own results.": "Własne wydarzenia mogą mieć odcinki z kilku krajów i kilka klas aut; każda klasa ma swoje wyniki.",
+ "Crew events: the driver and co-driver hear each other, and the game's own co-driver stays off on the event's stages.": "Wydarzenia załóg: kierowca i pilot słyszą się nawzajem, a pilot z gry jest wyłączony na odcinkach wydarzenia.",
+ "Ghost cars turn see-through when they come close to your car.": "Auta-duchy stają się przezroczyste, gdy zbliżą się do twojego auta.",
+ "TV: no talk over a team radio or a stage's caller; a split's comment fits its gap; no chat about another day; no \"big save\" after a stop.": "TV: nikt nie mówi przez radio zespołu ani reportera; komentarz do międzyczasu pasuje do straty; bez rozmów o innym dniu; bez \"wielkiego ratunku\" po zatrzymaniu."
 };

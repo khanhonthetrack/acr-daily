@@ -2984,5 +2984,10 @@ export default {
  "they did not ask you": "相手はあなたを誘っていません",
  "only remixed stages are scored": "評価できるのはリミックスステージだけです",
  "Custom events: make your own multi-stage event on the website (stages, car, start time, gaps, how many drivers, a logo), public or private. It runs like ranked.": "カスタムイベント：サイトで複数ステージのイベントを作成（ステージ、車、開始時刻、間隔、人数、ロゴ）。公開でも非公開でも。ランクと同じ形で走ります。",
- "TV: no more stutter after a driver pauses; a stopped car is called out only after a while; the drivers' poll shows when the commentators mention it.": "TV：ドライバーが一時停止した後のカクつきを解消。止まった車はしばらくしてからリタイア扱いに。実況がアンケートに触れると表示されます。"
+ "TV: no more stutter after a driver pauses; a stopped car is called out only after a while; the drivers' poll shows when the commentators mention it.": "TV：ドライバーが一時停止した後のカクつきを解消。止まった車はしばらくしてからリタイア扱いに。実況がアンケートに触れると表示されます。",
+ "Stages from several countries: pick another Location and add its stages; the ones already in stay. Several classes: each class has its own results.": "複数の国のステージ: 別のロケーションを選んでそのステージを追加します（追加済みはそのまま）。複数クラス: クラスごとに結果が出ます。",
+ "Custom events can take stages from several countries and several car classes; each class has its own results.": "カスタムイベントで複数の国のステージと複数の車両クラスを使えます。クラスごとに結果が出ます。",
+ "Crew events: the driver and co-driver hear each other, and the game's own co-driver stays off on the event's stages.": "クルーイベント: ドライバーとコ・ドライバーがお互いの声を聞けます。イベントのステージではゲームのコ・ドライバーはオフのままです。",
+ "Ghost cars turn see-through when they come close to your car.": "ゴーストカーは自分の車に近づくと透けて見えます。",
+ "TV: no talk over a team radio or a stage's caller; a split's comment fits its gap; no chat about another day; no \"big save\" after a stop.": "TV: チーム無線やリポーターに声がかぶらなくなりました。スプリットのコメントがタイム差に合うようになりました。別の日の話をしません。停止後に「ビッグセーブ」と言いません。"
 };

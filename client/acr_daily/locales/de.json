@@ -2583,5 +2583,11 @@
  "ASK": "FRAGEN",
  "REGISTER AS DRIVER  ›": "ALS FAHRER ANMELDEN  ›",
  "asks you": "fragt dich",
- "Ranked every hour · custom events by players": "Ranked jede Stunde · eigene Events der Spieler"
+ "Ranked every hour · custom events by players": "Ranked jede Stunde · eigene Events der Spieler",
+ "Your driver's turn on SS%d: CO-DRIVE (MULTIPLAYER › CUSTOM).": "Dein Fahrer ist auf WP%d dran: BEIFAHREN (MULTIPLAYER › EIGENE).",
+ "classes %s: each its own results": "Klassen %s: jede mit eigener Wertung",
+ "Your co-driver reads the notes: the game's own co-driver is kept off on this rally's stages. You hear each other from 15 minutes before the start (CODRIVER settings: the microphone).": "Dein Beifahrer liest den Aufschrieb: Der Beifahrer des Spiels bleibt auf den Prüfungen dieser Rallye aus. Ihr hört euch ab 15 Minuten vor dem Start (CODRIVER-Einstellungen: Mikrofon).",
+ "You are registered as the driver. Ask a co-driver, or wait to be asked: without one you don't start.": "Du bist als Fahrer angemeldet. Frag einen Beifahrer oder warte, bis du gefragt wirst: ohne Beifahrer startest du nicht.",
+ "CLASS %s": "KLASSE %s",
+ "Nobody in this class.": "Niemand in dieser Klasse."
 }

@@ -2984,5 +2984,10 @@ export default {
  "they did not ask you": "对方没有邀请你",
  "only remixed stages are scored": "只有混编赛段可以打分",
  "Custom events: make your own multi-stage event on the website (stages, car, start time, gaps, how many drivers, a logo), public or private. It runs like ranked.": "自定义赛事：在网站上创建多赛段赛事（赛段、赛车、开始时间、间隔、人数、标志），可公开或私密，按排位赛的方式进行。",
- "TV: no more stutter after a driver pauses; a stopped car is called out only after a while; the drivers' poll shows when the commentators mention it.": "电视：车手暂停后不再卡顿；停下的车要过一会儿才判为退赛；解说提到车手调查时会显示出来。"
+ "TV: no more stutter after a driver pauses; a stopped car is called out only after a while; the drivers' poll shows when the commentators mention it.": "电视：车手暂停后不再卡顿；停下的车要过一会儿才判为退赛；解说提到车手调查时会显示出来。",
+ "Stages from several countries: pick another Location and add its stages; the ones already in stay. Several classes: each class has its own results.": "多个国家的赛段：选择另一个地点并加入它的赛段；已加入的保留。多个组别：每个组别单独排名。",
+ "Custom events can take stages from several countries and several car classes; each class has its own results.": "自定义赛事可以包含多个国家的赛段和多个车辆组别；每个组别单独排名。",
+ "Crew events: the driver and co-driver hear each other, and the game's own co-driver stays off on the event's stages.": "车组赛事：车手和领航员可以互相听到，赛事赛段上游戏自带的领航员保持关闭。",
+ "Ghost cars turn see-through when they come close to your car.": "幽灵车靠近你的车时会变得透明。",
+ "TV: no talk over a team radio or a stage's caller; a split's comment fits its gap; no chat about another day; no \"big save\" after a stop.": "TV：不再盖过车队无线电或现场记者；分段时间的点评与差距相符；不再聊别的日子；停车后不再说\"惊险救车\"。"
 };

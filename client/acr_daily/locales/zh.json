@@ -2529,5 +2529,11 @@
  "ASK": "邀请",
  "REGISTER AS DRIVER  ›": "以车手身份报名  ›",
  "asks you": "邀请你",
- "Ranked every hour · custom events by players": "每小时的 Ranked · 玩家的自定义赛事"
+ "Ranked every hour · custom events by players": "每小时的 Ranked · 玩家的自定义赛事",
+ "Your driver's turn on SS%d: CO-DRIVE (MULTIPLAYER › CUSTOM).": "你的车手轮到 SS%d：领航（多人游戏 › 自定义）。",
+ "classes %s: each its own results": "组别 %s：各组单独排名",
+ "Your co-driver reads the notes: the game's own co-driver is kept off on this rally's stages. You hear each other from 15 minutes before the start (CODRIVER settings: the microphone).": "路书由你的领航员来读：本拉力的赛段上游戏自带的领航员保持关闭。发车前 15 分钟起你们就能听到彼此（CODRIVER 设置：麦克风）。",
+ "You are registered as the driver. Ask a co-driver, or wait to be asked: without one you don't start.": "你已报名为车手。邀请一位领航员，或等待别人邀请：没有领航员就不能发车。",
+ "CLASS %s": "组别 %s",
+ "Nobody in this class.": "该组别暂无车手。"
 }

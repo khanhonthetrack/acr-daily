@@ -2529,5 +2529,11 @@
  "ASK": "MEGHÍVÁS",
  "REGISTER AS DRIVER  ›": "NEVEZÉS VERSENYZŐKÉNT  ›",
  "asks you": "meghív téged",
- "Ranked every hour · custom events by players": "Ranked óránként · játékosok eseményei"
+ "Ranked every hour · custom events by players": "Ranked óránként · játékosok eseményei",
+ "Your driver's turn on SS%d: CO-DRIVE (MULTIPLAYER › CUSTOM).": "A pilótád következik a GY%d-on: NAVIGÁLÁS (MULTIPLAYER › SAJÁT).",
+ "classes %s: each its own results": "%s kategória: mindegyiknek saját eredménye van",
+ "Your co-driver reads the notes: the game's own co-driver is kept off on this rally's stages. You hear each other from 15 minutes before the start (CODRIVER settings: the microphone).": "A navigátorod olvassa az itinert: a játék saját navigátora ki van kapcsolva a ralli gyorsasági szakaszain. A rajt előtt 15 perccel már halljátok egymást (CODRIVER beállítások: mikrofon).",
+ "You are registered as the driver. Ask a co-driver, or wait to be asked: without one you don't start.": "Pilótaként neveztél. Kérj fel egy navigátort, vagy várd meg, hogy felkérjenek: navigátor nélkül nem rajtolsz.",
+ "CLASS %s": "%s KATEGÓRIA",
+ "Nobody in this class.": "Ebben a kategóriában nincs senki."
 }

@@ -3020,5 +3020,10 @@ export default {
  "they did not ask you": "no te ha invitado",
  "only remixed stages are scored": "solo se puntúan los tramos remezclados",
  "Custom events: make your own multi-stage event on the website (stages, car, start time, gaps, how many drivers, a logo), public or private. It runs like ranked.": "Eventos propios: crea en la web un evento de varios tramos (tramos, coche, salida, intervalos, pilotos, logo), público o privado. Como el ranked.",
- "TV: no more stutter after a driver pauses; a stopped car is called out only after a while; the drivers' poll shows when the commentators mention it.": "TV: sin tirones tras una pausa del piloto; un coche parado se retira solo pasado un rato; la encuesta de pilotos aparece cuando los comentaristas la mencionan."
+ "TV: no more stutter after a driver pauses; a stopped car is called out only after a while; the drivers' poll shows when the commentators mention it.": "TV: sin tirones tras una pausa del piloto; un coche parado se retira solo pasado un rato; la encuesta de pilotos aparece cuando los comentaristas la mencionan.",
+ "Stages from several countries: pick another Location and add its stages; the ones already in stay. Several classes: each class has its own results.": "Tramos de varios países: elige otra ubicación y añade sus tramos; los ya añadidos se quedan. Varias clases: cada clase tiene sus propios resultados.",
+ "Custom events can take stages from several countries and several car classes; each class has its own results.": "Los eventos propios pueden tener tramos de varios países y varias clases de coche; cada clase tiene sus resultados.",
+ "Crew events: the driver and co-driver hear each other, and the game's own co-driver stays off on the event's stages.": "Eventos de equipo: piloto y copiloto se oyen, y el copiloto del juego queda apagado en los tramos del evento.",
+ "Ghost cars turn see-through when they come close to your car.": "Los coches fantasma se vuelven transparentes cuando se acercan a tu coche.",
+ "TV: no talk over a team radio or a stage's caller; a split's comment fits its gap; no chat about another day; no \"big save\" after a stop.": "TV: nadie habla encima de la radio del equipo ni del reportero; el comentario de un parcial encaja con la diferencia; nada de charlas sobre otro día; nada de \"gran salvada\" tras una parada."
 };

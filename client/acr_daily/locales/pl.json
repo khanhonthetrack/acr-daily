@@ -2631,5 +2631,11 @@
  "ASK": "ZAPROŚ",
  "REGISTER AS DRIVER  ›": "ZAPISZ SIĘ JAKO KIEROWCA  ›",
  "asks you": "zaprasza cię",
- "Ranked every hour · custom events by players": "Ranked co godzinę · wydarzenia graczy"
+ "Ranked every hour · custom events by players": "Ranked co godzinę · wydarzenia graczy",
+ "Your driver's turn on SS%d: CO-DRIVE (MULTIPLAYER › CUSTOM).": "Twój kierowca startuje na OS%d: WSPÓŁJAZDA (MULTIPLAYER › WŁASNE).",
+ "classes %s: each its own results": "klasy %s: każda ma swoje wyniki",
+ "Your co-driver reads the notes: the game's own co-driver is kept off on this rally's stages. You hear each other from 15 minutes before the start (CODRIVER settings: the microphone).": "Twój pilot czyta notatki: pilot z gry jest wyłączony na odcinkach tego rajdu. Słyszycie się od 15 minut przed startem (ustawienia CODRIVER: mikrofon).",
+ "You are registered as the driver. Ask a co-driver, or wait to be asked: without one you don't start.": "Jesteś zapisany jako kierowca. Poproś pilota albo zaczekaj na zaproszenie: bez pilota nie startujesz.",
+ "CLASS %s": "KLASA %s",
+ "Nobody in this class.": "Nikogo w tej klasie."
 }

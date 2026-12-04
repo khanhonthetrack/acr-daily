@@ -2529,5 +2529,11 @@
  "ASK": "誘う",
  "REGISTER AS DRIVER  ›": "ドライバーとして登録  ›",
  "asks you": "があなたを誘っています",
- "Ranked every hour · custom events by players": "毎時の Ranked · プレイヤーのカスタムイベント"
+ "Ranked every hour · custom events by players": "毎時の Ranked · プレイヤーのカスタムイベント",
+ "Your driver's turn on SS%d: CO-DRIVE (MULTIPLAYER › CUSTOM).": "あなたのドライバーが SS%d の出番です: コ・ドライブ（マルチプレイヤー › カスタム）。",
+ "classes %s: each its own results": "クラス %s: クラスごとに結果",
+ "Your co-driver reads the notes: the game's own co-driver is kept off on this rally's stages. You hear each other from 15 minutes before the start (CODRIVER settings: the microphone).": "ペースノートはコ・ドライバーが読みます。このラリーのステージではゲームのコ・ドライバーはオフになります。スタート15分前からお互いの声が聞こえます（CODRIVER 設定: マイク）。",
+ "You are registered as the driver. Ask a co-driver, or wait to be asked: without one you don't start.": "ドライバーとして登録しました。コ・ドライバーを誘うか、誘われるのを待ってください。コ・ドライバーがいないとスタートできません。",
+ "CLASS %s": "クラス %s",
+ "Nobody in this class.": "このクラスには誰もいません。"
 }

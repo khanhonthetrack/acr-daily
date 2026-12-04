@@ -2984,5 +2984,10 @@ export default {
  "they did not ask you": "ő nem kért fel téged",
  "only remixed stages are scored": "csak a remixelt szakaszok pontozhatók",
  "Custom events: make your own multi-stage event on the website (stages, car, start time, gaps, how many drivers, a logo), public or private. It runs like ranked.": "Saját események: hozz létre a weboldalon többszakaszos eseményt (szakaszok, autó, rajt, időközök, létszám, logó), nyilvánosan vagy privátban. Mint a ranked.",
- "TV: no more stutter after a driver pauses; a stopped car is called out only after a while; the drivers' poll shows when the commentators mention it.": "TV: nincs több akadozás, ha a versenyző szünetet tart; az álló autó csak egy idő után esik ki; a szavazás megjelenik, amikor a kommentátorok szólnak róla."
+ "TV: no more stutter after a driver pauses; a stopped car is called out only after a while; the drivers' poll shows when the commentators mention it.": "TV: nincs több akadozás, ha a versenyző szünetet tart; az álló autó csak egy idő után esik ki; a szavazás megjelenik, amikor a kommentátorok szólnak róla.",
+ "Stages from several countries: pick another Location and add its stages; the ones already in stay. Several classes: each class has its own results.": "Szakaszok több országból: válassz másik helyszínt és add hozzá a szakaszait; a már felvettek maradnak. Több kategória: mindegyiknek saját eredménye van.",
+ "Custom events can take stages from several countries and several car classes; each class has its own results.": "A saját eseményeken több ország szakaszai és több autókategória is lehet; minden kategóriának saját eredménye van.",
+ "Crew events: the driver and co-driver hear each other, and the game's own co-driver stays off on the event's stages.": "Páros események: a pilóta és a navigátor hallja egymást, és a játék saját navigátora ki van kapcsolva az esemény szakaszain.",
+ "Ghost cars turn see-through when they come close to your car.": "A szellemautók átlátszóvá válnak, ha közel kerülnek az autódhoz.",
+ "TV: no talk over a team radio or a stage's caller; a split's comment fits its gap; no chat about another day; no \"big save\" after a stop.": "TV: senki nem beszél bele a csapatrádióba vagy a riporterbe; a részidő-kommentár illik a hátrányhoz; nincs csevegés más napról; nincs \"nagy mentés\" egy megállás után."
 };

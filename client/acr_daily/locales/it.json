@@ -2583,5 +2583,11 @@
  "ASK": "INVITA",
  "REGISTER AS DRIVER  ›": "ISCRIVITI COME PILOTA  ›",
  "asks you": "ti invita",
- "Ranked every hour · custom events by players": "Ranked ogni ora · eventi dei giocatori"
+ "Ranked every hour · custom events by players": "Ranked ogni ora · eventi dei giocatori",
+ "Your driver's turn on SS%d: CO-DRIVE (MULTIPLAYER › CUSTOM).": "Tocca al tuo pilota sulla PS%d: NAVIGARE (MULTIGIOCATORE › PERSONALI).",
+ "classes %s: each its own results": "classi %s: ognuna con i suoi risultati",
+ "Your co-driver reads the notes: the game's own co-driver is kept off on this rally's stages. You hear each other from 15 minutes before the start (CODRIVER settings: the microphone).": "Il tuo navigatore legge le note: il navigatore del gioco resta spento sulle prove di questo rally. Vi sentite da 15 minuti prima del via (impostazioni CODRIVER: il microfono).",
+ "You are registered as the driver. Ask a co-driver, or wait to be asked: without one you don't start.": "Sei iscritto come pilota. Invita un navigatore o aspetta di essere invitato: senza navigatore non parti.",
+ "CLASS %s": "CLASSE %s",
+ "Nobody in this class.": "Nessuno in questa classe."
 }
