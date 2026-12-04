@@ -3003,5 +3003,9 @@ export default {
  "Build the custom event in a spreadsheet: one row is one stage, and the first row also says when it starts and how the session runs. Download the template, fill it in, then choose the file: it fills the form below, and every problem is listed with its row and column.": "カスタムイベントをスプレッドシートで作成：1行が1ステージで、最初の行には開始時刻とセッションの進め方も書きます。テンプレートをダウンロードして記入し、ファイルを選んでください。下のフォームに入力され、問題はすべて行と列つきで表示されます。",
  "{0} for a finish: one go a day, Hardcore, no ABS or traction control, no respawns.": "完走で {0}: 1日1回の一発勝負、ハードコア、ABS・トラクションコントロールなし、リスポーンなし。",
  "No ABS or TC": "ABS・TCなし",
- "REMIX: splits show the other drivers' times; the starting handbrake assist is allowed (only ABS and TC off); stages change country daily, joins checked.": "REMIX: スプリットに他のドライバーのタイムを表示。スタート時のハンドブレーキ補助が使用可能（ABSとTCのみオフ）。毎日違う国、つなぎ目もチェック済み。"
+ "REMIX: splits show the other drivers' times; the starting handbrake assist is allowed (only ABS and TC off); stages change country daily, joins checked.": "REMIX: スプリットに他のドライバーのタイムを表示。スタート時のハンドブレーキ補助が使用可能（ABSとTCのみオフ）。毎日違う国、つなぎ目もチェック済み。",
+ "New in COMMUNITY: Albert Palahí's Tossa de Mar - Sant Feliu, a tarmac stage on the Costa Brava, in Free Practice and Rally Weekend.": "コミュニティに新登場: Albert Palahí の Tossa de Mar - Sant Feliu。Costa Brava のターマックステージで、Free Practice と Rally Weekend で走れます。",
+ "Rallies, championships and custom events can use the community tracks (Tossa, Lousã, Thiérache, London). DRIVE offers to install a missing one.": "ラリー、チャンピオンシップ、カスタムイベントでコミュニティのステージ (Tossa、Lousã、Thiérache、London) を使えます。未導入なら「ドライブ」でインストールを提案します。",
+ "Rally Weekend's calendar no longer crashes the game when ACR Remixer's stages are installed.": "ACR Remixer のステージを導入していても、Rally Weekend のカレンダーでゲームがクラッシュしなくなりました。",
+ "this rally has stages on COMMUNITY tracks: it needs ACR Daily {0} or newer": "このラリーにはコミュニティのステージがあります: ACR Daily {0} 以降が必要です"
 };

@@ -3003,5 +3003,9 @@ export default {
  "Build the custom event in a spreadsheet: one row is one stage, and the first row also says when it starts and how the session runs. Download the template, fill it in, then choose the file: it fills the form below, and every problem is listed with its row and column.": "在电子表格中创建自定义赛事：一行就是一个赛段，第一行还写明开始时间和赛段进行方式。下载模板并填写，然后选择文件：它会填入下方的表单，每个问题都会标出所在的行和列。",
  "{0} for a finish: one go a day, Hardcore, no ABS or traction control, no respawns.": "完赛得 {0}：每天一次机会，硬核模式，无 ABS 和牵引力控制，无复位。",
  "No ABS or TC": "无 ABS 和 TC",
- "REMIX: splits show the other drivers' times; the starting handbrake assist is allowed (only ABS and TC off); stages change country daily, joins checked.": "REMIX：分段计时显示其他车手的成绩；允许手刹起步辅助（只需关闭 ABS 和 TC）；每天换一个国家，赛段接缝已检查。"
+ "REMIX: splits show the other drivers' times; the starting handbrake assist is allowed (only ABS and TC off); stages change country daily, joins checked.": "REMIX：分段计时显示其他车手的成绩；允许手刹起步辅助（只需关闭 ABS 和 TC）；每天换一个国家，赛段接缝已检查。",
+ "New in COMMUNITY: Albert Palahí's Tossa de Mar - Sant Feliu, a tarmac stage on the Costa Brava, in Free Practice and Rally Weekend.": "社区新增：Albert Palahí 的 Tossa de Mar - Sant Feliu，Costa Brava 的柏油赛段，可在 Free Practice 和 Rally Weekend 中驾驶。",
+ "Rallies, championships and custom events can use the community tracks (Tossa, Lousã, Thiérache, London). DRIVE offers to install a missing one.": "拉力赛、锦标赛和自定义赛事都能使用社区赛段（Tossa、Lousã、Thiérache、London）。缺少时点“出发”会提示安装。",
+ "Rally Weekend's calendar no longer crashes the game when ACR Remixer's stages are installed.": "装有 ACR Remixer 的赛段时，Rally Weekend 的日历不再导致游戏崩溃。",
+ "this rally has stages on COMMUNITY tracks: it needs ACR Daily {0} or newer": "此拉力赛有社区赛段：需要 ACR Daily {0} 或更新版本"
 };

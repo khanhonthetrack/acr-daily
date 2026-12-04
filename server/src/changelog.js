@@ -76,7 +76,9 @@ const NEXT = [
 export const CHANGELOG = [
   {
     // since 0.2.7 (a1c20727..): the interview's comment box (e8fc53ad), stage scores for remixed stages only (e8fc53ad),
-    // REMIX splits (e8fc53ad), custom events + crews (8540eda1, 562fffcb), TV fixes (decdef68).
+    // REMIX splits (e8fc53ad), custom events + crews (8540eda1, 562fffcb), TV fixes (decdef68, 20aca03a), several countries +
+    // crews' voice (d58567cd), see-through ghosts (c5928a6d), drive alone + phone notes (820ffd13), Tossa (64c7440c, f15154aa),
+    // the stage list after ACR Remixer's (51bbc007), community tracks in events (3a288bb3).
     version: '0.2.8', date: '2026-12-05', title: N_("MULTIPLAYER: ranked and your own events"), photo: 'leagues',
     changes: [
       NEW(N_("RANKED is now MULTIPLAYER, with two tabs: RANKED and CUSTOM.")),
@@ -85,12 +87,12 @@ export const CHANGELOG = [
       NEW(N_("Custom events can take stages from several countries and several car classes; each class has its own results.")),
       NEW(N_("Crew events: the driver and co-driver hear each other, and the game's own co-driver stays off on the event's stages.")),
       NEW(N_("CODRIVER daily and crew events: drive alone, or with a co-driver on a phone (a private QR code). Crew results list the co-driver beside the driver.")),
+      NEW(N_("New in COMMUNITY: Albert Palahí's Tossa de Mar - Sant Feliu, a tarmac stage on the Costa Brava, in Free Practice and Rally Weekend.")),
+      NEW(N_("Rallies, championships and custom events can use the community tracks (Tossa, Lousã, Thiérache, London). DRIVE offers to install a missing one.")),
       BETTER(N_("Ghost cars turn see-through when they come close to your car.")),
-      FIX(N_("The comment box of the post-race interview opens inside the interview, not far below it.")),
-      FIX(N_("Stages are scored 1 to 10 only after a remixed stage, not after the dailies.")),
+      FIX(N_("Rally Weekend's calendar no longer crashes the game when ACR Remixer's stages are installed.")),
       FIX(N_("REMIX: splits show the other drivers' times; the starting handbrake assist is allowed (only ABS and TC off); stages change country daily, joins checked.")),
       FIX(N_("TV: no more stutter after a driver pauses; a stopped car is called out only after a while; the drivers' poll shows when the commentators mention it.")),
-      FIX(N_("TV: no talk over a team radio or a stage's caller; a split's comment fits its gap; no chat about another day; no \"big save\" after a stop.")),
     ],
   },
   {
