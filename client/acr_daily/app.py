@@ -92,6 +92,7 @@ CHECK_TITLE = _('PRE-START CHECK · CHANGE BEFORE THE START')
 CHECK_FIX_SETTINGS = _("Settings: quit to the game's main menu, then DRIVE or CONTINUE in ACR DAILY sets them for you")
 CHECK_FIX_AIDS = _("Switch ABS, traction control and starting handbrake assist off in the game's Driving Assists "
                    "(gearbox and clutch assist are allowed)")
+CHECK_FIX_ABS_TC = _("Switch ABS and traction control off in the game's Driving Assists")
 CHECK_OK = _('Pre-start check: settings and driving aids as the event says')
 CHECK_OK_RULES = _('Checked: %s')       # (the event's conditions named: leagues.conditions, App.check_ok_line)
 CHECK_ROWS = 8                # rows the check shows at most (7 settings and 3 aids can't all be wrong at once)
@@ -1617,8 +1618,8 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             points.append(_('Not allowed here: %s') % ', '.join(local(x) for x in on))
         if changed:
             points.append(CHECK_FIX_SETTINGS)
-        if on:
-            points.append(CHECK_FIX_AIDS)
+        if on:   # (the start assist named only when it is one of them: REMIX allows it, rules startAssist)
+            points.append(CHECK_FIX_AIDS if leagues.AID_NAMES[leagues.START_AID] in on else CHECK_FIX_ABS_TC)
         return (CHECK_HEAD_DNF if dnf else CHECK_HEAD_COUNT), tuple(points[:ALERT_LINES]), 'stop', rows
 
     @staticmethod

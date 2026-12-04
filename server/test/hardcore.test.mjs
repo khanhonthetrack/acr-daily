@@ -17,6 +17,7 @@ test('the rules: Hardcore, no aids, no respawns; 50 credits a finish', () => {
   assert.equal(NAME, 'REMIX');
   assert.equal(HC_RULES.hardcore, true);
   assert.equal(HC_RULES.assists, 'off');
+  assert.equal(HC_RULES.startAssist, true, 'only ABS and TC off: the start assist allowed');
   assert.equal(HC_RULES.respawn, false);
   assert.equal(CREDITS.hcFinish, 50);
   assert.ok(LABELS['hc-finish']);
@@ -38,6 +39,17 @@ test('the day\'s pick: a checked level, a 6-digit seed, a length the road allows
   }
   assert.equal(seen.size, HC_LEVELS.filter((l) => l.daily !== false).length, 'every level comes up');
   assert.ok(!seen.has('MonteCarloS1Bollene'), 'Bollene: in events only (steps at its joins)');
+});
+
+test('the days vary: never one rally two days running, every stage once in each 8 days', () => {
+  const lv = (d) => HC_LEVELS.find((l) => l.level === pickHardcore(new Date(T0 + d * D).toISOString().slice(0, 10), hash).level);
+  const days = Array.from({ length: 400 }, (_, d) => lv(d));
+  for (let d = 1; d < days.length; d++) assert.notEqual(days[d].rally, days[d - 1].rally, `day ${d}`);
+  const daily = HC_LEVELS.filter((l) => l.daily !== false).length;
+  const start = days.findIndex((_, d) => Math.floor((T0 / D + d) / 4) % 2 === 0 && (T0 / D + d) % 4 === 0);
+  for (let d = start; d + daily <= days.length; d += daily) {
+    assert.equal(new Set(days.slice(d, d + daily).map((l) => l.level)).size, daily, `8 days from ${d}`);
+  }
 });
 
 test('the stage\'s names: the remixer\'s level, its variant, the start of the telemetry\'s name', () => {

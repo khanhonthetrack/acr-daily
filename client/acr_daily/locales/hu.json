@@ -2547,5 +2547,11 @@
  "Scan it: the notes show on the phone as your stage starts. Private: only who has this code.": "Olvasd be: az itiner a telefonon jelenik meg, amikor indul a szakaszod. Privát: csak akinél ez a kód van.",
  "Your one go as the driver today, with nobody in the game beside you. The game's own co-driver stays off: no notes, unless someone reads them from a phone (scan the QR code).": "A mai egyetlen próbád pilótaként, senkivel melletted a játékban. A játék navigátora kikapcsolva marad: nincs itiner, hacsak valaki fel nem olvassa telefonról (olvasd be a QR-kódot).",
  "Scan it: your notes for each stage on a phone, as your stage comes up. Private: only who has this code.": "Olvasd be: minden szakasz itinere a telefonon, ahogy jön a szakaszod. Privát: csak akinél ez a kód van.",
- "You are registered as the driver. Ask a co-driver, or wait to be asked: without one you drive alone, the game's own co-driver off (a co-driver on a phone can read the notes: the QR).": "Pilótaként neveztél. Kérj fel egy navigátort, vagy várd meg, hogy felkérjenek: navigátor nélkül egyedül mész, a játék navigátora kikapcsolva (egy telefonos navigátor olvashatja az itinert: a QR)."
+ "You are registered as the driver. Ask a co-driver, or wait to be asked: without one you drive alone, the game's own co-driver off (a co-driver on a phone can read the notes: the QR).": "Pilótaként neveztél. Kérj fel egy navigátort, vagy várd meg, hogy felkérjenek: navigátor nélkül egyedül mész, a játék navigátora kikapcsolva (egy telefonos navigátor olvashatja az itinert: a QR).",
+ "REMIX: one go. Hardcore, no ABS or traction control, no respawns. Good luck.": "REMIX: egy próba. Hardcore, ABS és kipörgésgátló nélkül, visszahelyezés nélkül. Sok sikert.",
+ "Hardcore Mode, no ABS or traction control, no respawns. A stage nobody has seen.": "Hardcore mód, ABS és kipörgésgátló nélkül, visszahelyezés nélkül. Egy gyorsasági, amit még senki sem látott.",
+ "One go · no ABS or TC · no respawns": "Egy próba · ABS és TC nélkül · visszahelyezés nélkül",
+ "Hardcore Mode, no ABS or traction control, no respawns. Restart, retire or change a setting: DNF.": "Hardcore mód, ABS és kipörgésgátló nélkül, visszahelyezés nélkül. Újraindítás, feladás vagy beállítás módosítása: DNF.",
+ "Switch ABS and traction control off in the game's Driving Assists": "Kapcsold ki az ABS-t és a kipörgésgátlót a játék Vezetési segédletek menüjében",
+ "starting handbrake assist, gearbox and clutch assist": "kézifékes rajtsegéd, váltó és kuplungsegéd"
 }

@@ -411,6 +411,18 @@ RULE_NAMES = {'respawn': N_('manual respawn'), 'damage': N_('damage'), 'intensit
 AID_NAMES = {'abs': N_('ABS'), 'tc': N_('traction control'), 'handbrake': N_('starting handbrake assist'),
              'gearbox': N_('gearbox'), 'clutch': N_('clutch')}
 OFF_AIDS = ('abs', 'tc', 'handbrake')       # what an event without driving aids forbids (rules assists 'off')
+# ... less the starting handbrake assist where the rules allow it (startAssist: REMIX, the user 4 Dec 2026: "allow
+# start assists to be included. So, only ABS and TC off"; an app from before reads it as 'off' whole: stricter, never
+# looser)
+START_AID = 'handbrake'
+
+
+def off_aids(rules):
+    """The aids the rules forbid -> a tuple of OFF_AIDS keys, empty when each driver chooses."""
+    r = dict(rallyweekend.RULES, **(rules or {}))
+    if r.get('assists') != 'off':
+        return ()
+    return tuple(k for k in OFF_AIDS if not (k == START_AID and r.get('startAssist')))
 _SAVE_AT = {rallyweekend.RESPAWN: 'respawn', rallyweekend.DAMAGE: 'damage', rallyweekend.INTENSITY: 'intensity',
             rallyweekend.WEAR: 'wear', rallyweekend.FAILURES: 'failures', rallyweekend.PENALTY_AT: 'penalty',
             rallyweekend.HARDCORE: 'hardcore'}
@@ -471,11 +483,12 @@ def aids_broken(aids, dash, rules):
     """The driving aids on that an event without them forbids (rules 'assists': 'off'): the player's, as the race
     applies them (aids: ingamehud.AIDS), or as the car has them now (dash: ABS / TC switched in the car) -> [what]
     (AID_NAMES), empty when none or the event leaves them to each driver."""
-    if dict(rallyweekend.RULES, **(rules or {})).get('assists') != 'off':
+    off = off_aids(rules)
+    if not off:
         return []
     aids, dash = (x if isinstance(x, dict) else {} for x in (aids, dash))
-    on = {k for k in OFF_AIDS if aids.get(k) or dash.get(k)}
-    return [AID_NAMES[k] for k in OFF_AIDS if k in on]
+    on = {k for k in off if aids.get(k) or dash.get(k)}
+    return [AID_NAMES[k] for k in off if k in on]
 
 
 # The pre-start check (app.check_rows): each setting not as the event says, what the game runs and what it must be, in
@@ -507,11 +520,13 @@ def conditions(rules):
     # only what the driver can still change on the start line: the game's pause menu there offers Driving Assists and
     # nothing of the race's settings (Hardcore Mode, damage, weather: locked since START RALLY; the user, 29 Nov 2026)
     rallyweekend.rule_values(rules)                # (rules it can't read: SaveError, as before)
-    aids_off = dict(rallyweekend.RULES, **(rules or {})).get('assists') == 'off'
-    if not aids_off:
+    off = off_aids(rules)
+    if not off:
         return [(N_('driving aids'), N_('allowed'))]
     # (each one checked named, and what stays the driver's: "no aids" said nothing of which, the user, 2 Dec 2026)
-    return [(AID_NAMES[k], N_('Off')) for k in OFF_AIDS] + [(N_('gearbox and clutch assist'), N_('allowed'))]
+    free = (N_('starting handbrake assist, gearbox and clutch assist') if START_AID not in off
+            else N_('gearbox and clutch assist'))
+    return [(AID_NAMES[k], N_('Off')) for k in off] + [(free, N_('allowed'))]
 
 
 def plausible(s):

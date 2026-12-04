@@ -88,7 +88,7 @@ export const CHANGELOG = [
       BETTER(N_("Ghost cars turn see-through when they come close to your car.")),
       FIX(N_("The comment box of the post-race interview opens inside the interview, not far below it.")),
       FIX(N_("Stages are scored 1 to 10 only after a remixed stage, not after the dailies.")),
-      FIX(N_("REMIX: the splits show the other drivers' times, not only yours.")),
+      FIX(N_("REMIX: splits show the other drivers' times; the starting handbrake assist is allowed (only ABS and TC off); stages change country daily, joins checked.")),
       FIX(N_("TV: no more stutter after a driver pauses; a stopped car is called out only after a while; the drivers' poll shows when the commentators mention it.")),
       FIX(N_("TV: no talk over a team radio or a stage's caller; a split's comment fits its gap; no chat about another day; no \"big save\" after a stop.")),
     ],

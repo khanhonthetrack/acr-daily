@@ -3000,5 +3000,8 @@ export default {
  "a co-driver has joined: both press READY, or they leave first": "已有领航员加入：你们两人都按 READY，或者让他先离开",
  "you have driven today's CODRIVER as the driver already, or someone just joined": "你今天已经以车手身份跑过 CODRIVER，或者刚好有人加入",
  "CODRIVER daily and crew events: drive alone, or with a co-driver on a phone (a private QR code). Crew results list the co-driver beside the driver.": "CODRIVER 每日赛和车组赛事：可单人出发，或与手机上的领航员一起（私密二维码）。车组成绩中领航员显示在车手旁边。",
- "Build the custom event in a spreadsheet: one row is one stage, and the first row also says when it starts and how the session runs. Download the template, fill it in, then choose the file: it fills the form below, and every problem is listed with its row and column.": "在电子表格中创建自定义赛事：一行就是一个赛段，第一行还写明开始时间和赛段进行方式。下载模板并填写，然后选择文件：它会填入下方的表单，每个问题都会标出所在的行和列。"
+ "Build the custom event in a spreadsheet: one row is one stage, and the first row also says when it starts and how the session runs. Download the template, fill it in, then choose the file: it fills the form below, and every problem is listed with its row and column.": "在电子表格中创建自定义赛事：一行就是一个赛段，第一行还写明开始时间和赛段进行方式。下载模板并填写，然后选择文件：它会填入下方的表单，每个问题都会标出所在的行和列。",
+ "{0} for a finish: one go a day, Hardcore, no ABS or traction control, no respawns.": "完赛得 {0}：每天一次机会，硬核模式，无 ABS 和牵引力控制，无复位。",
+ "No ABS or TC": "无 ABS 和 TC",
+ "REMIX: splits show the other drivers' times; the starting handbrake assist is allowed (only ABS and TC off); stages change country daily, joins checked.": "REMIX：分段计时显示其他车手的成绩；允许手刹起步辅助（只需关闭 ABS 和 TC）；每天换一个国家，赛段接缝已检查。"
 };

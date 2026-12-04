@@ -1,6 +1,7 @@
 """REMIX (server src/hardcore.js): the community's hardcore daily, a third one beside the two official dailies (the
 user, 2 Dec 2026). Every day a stage nobody has driven, made on this PC by ACR Remixer (remix.py) from the game's own
-roads; Hardcore Mode, no ABS, traction control or starting handbrake assist (gearbox and clutch assist allowed), no manual respawn, one go. A finish pays 50 credits.
+roads; Hardcore Mode, no ABS or traction control (starting handbrake, gearbox and clutch assist allowed: rules
+startAssist, the user 4 Dec 2026), no manual respawn, one go. A finish pays 50 credits.
 
 DRIVE (the in-game DAILIES page's third card, ig_daily.py):
   1. the go is asked for (POST /api/hardcore/start): it is mine from then on, and only then does the server say which
@@ -181,7 +182,7 @@ class Hardcore:
             threading.Thread(target=go, daemon=True).start()
 
         def launch():
-            self.phase, self.msg = 'driving', _('REMIX: one go. Hardcore, no ABS, traction control or starting handbrake assist, no respawns. Good luck.')
+            self.phase, self.msg = 'driving', _('REMIX: one go. Hardcore, no ABS or traction control, no respawns. Good luck.')
             a._tt_setup_and_launch(self.SLOT)
         if saveslot.game_running():
             self.msg = _('Closing the game: it takes in the new stage as it starts again.')
@@ -216,12 +217,12 @@ class Hardcore:
     # ---- on the stage (ttui's hooks for a one-go stage)
     def start_alert(self):
         return (_('REMIX · ONE GO'),
-                (_('Hardcore Mode, no ABS, traction control or starting handbrake assist, no respawns. A stage nobody has seen.'),
+                (_('Hardcore Mode, no ABS or traction control, no respawns. A stage nobody has seen.'),
                  _('Restart, retire or change a setting and it is a DNF.')), 'warn')
 
     def armed_line(self):
         from .ttui import _c
-        return _('One go · no ABS, TC or start assist · no respawns'), _c().SLOW
+        return _('One go · no ABS or TC · no respawns'), _c().SLOW
 
     def watch_run(self, t, j, evs):
         return []

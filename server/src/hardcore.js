@@ -43,7 +43,9 @@ export const HC = {
   remixer: '0.4.3',             // ACR Remixer's version new days are made with (env.HC_REMIXER over it)
 };
 export const HC_RULES = { penalty: 'realistic', respawn: false, damage: true, damageIntensity: 'realistic', wear: 'realistic',
-  failures: 'realistic', hardcore: true, assists: 'off' };
+  failures: 'realistic', hardcore: true, assists: 'off', startAssist: true };
+// (startAssist: the starting handbrake assist allowed, only ABS and TC off (the user, 4 Dec 2026); apps released
+// before it read 'off' whole and still forbid it)
 // The stages the remixer cuts up, every one checked in the game. min / max: the length asked for, m (the remixer uses
 // each piece at most once, and makes the stage up to ~10 % longer than asked). Checked 2 Dec 2026: Elatia asked 6000
 // (6.7 km) and Hafren South asked 4500 (4.8 km) load; Elatia asked 8600 (9.5 km) hung the game on its loading screen
@@ -110,9 +112,32 @@ export const isDayTrack = (p, track) => {
   return t.length >= pre.length && t.startsWith(pre);
 };
 
+/** The day's level, varied (the user, 4 Dec 2026: "it's wales again. Check that for next 30 days it's variety"): the
+ *  days run in blocks of one day per rally, each block in its own shuffled order, the first rally of a block never the
+ *  last of the one before (so never one rally two days running); a rally's stages take turns block by block (with
+ *  two each: every stage once in 8 days). From the date alone, as every pick. */
+export function dailyLevel(date, hash) {
+  const rallies = [...new Set(DAILY_LEVELS.map((l) => l.rally))];
+  const n = rallies.length;
+  const day = Math.floor(dayStart(date) / DAY), block = Math.floor(day / n);
+  const order = (b) => {
+    const o = rallies.slice();
+    for (let i = n - 1; i > 0; i--) {
+      const j = hash(`${b}|hc-order|${i}`) % (i + 1);
+      [o[i], o[j]] = [o[j], o[i]];
+    }
+    return o;
+  };
+  const o = order(block);
+  if (n > 2 && o[0] === order(block - 1)[n - 1]) [o[0], o[1]] = [o[1], o[0]];   // (only 0 and 1 move: a block's last stays)
+  const rally = o[day - block * n];
+  const of = DAILY_LEVELS.filter((l) => l.rally === rally);
+  return of[(block + hash(rally + '|hc-turn')) % of.length];
+}
+
 /** The day's pick from the date's hash: a level, a 6-digit seed, a length in 100 m steps, a car, weather and time. */
 export function pickHardcore(date, hash, remixer = HC.remixer) {
-  const lv = DAILY_LEVELS[hash(date + '|hc') % DAILY_LEVELS.length];
+  const lv = dailyLevel(date, hash);
   const seed = 100000 + (hash(date + '|hc-seed') % 900000);
   const steps = Math.floor((lv.max - lv.min) / 100) + 1;
   const length = lv.min + (hash(date + '|hc-len') % steps) * 100;

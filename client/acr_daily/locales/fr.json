@@ -2601,5 +2601,11 @@
  "Scan it: the notes show on the phone as your stage starts. Private: only who has this code.": "Scanne-le : les notes s'affichent sur le téléphone dès le départ de ta spéciale. Privé : seulement pour qui a ce code.",
  "Your one go as the driver today, with nobody in the game beside you. The game's own co-driver stays off: no notes, unless someone reads them from a phone (scan the QR code).": "Ton seul essai du jour comme pilote, sans personne à côté de toi dans le jeu. Le copilote du jeu reste coupé : pas de notes, sauf si quelqu'un les lit sur un téléphone (scanne le QR code).",
  "Scan it: your notes for each stage on a phone, as your stage comes up. Private: only who has this code.": "Scanne-le : tes notes de chaque spéciale sur un téléphone, au moment où ta spéciale arrive. Privé : seulement pour qui a ce code.",
- "You are registered as the driver. Ask a co-driver, or wait to be asked: without one you drive alone, the game's own co-driver off (a co-driver on a phone can read the notes: the QR).": "Tu es inscrit comme pilote. Invite un copilote ou attends qu'on t'invite : sans copilote, tu roules seul, le copilote du jeu coupé (un copilote sur téléphone peut lire les notes : le QR)."
+ "You are registered as the driver. Ask a co-driver, or wait to be asked: without one you drive alone, the game's own co-driver off (a co-driver on a phone can read the notes: the QR).": "Tu es inscrit comme pilote. Invite un copilote ou attends qu'on t'invite : sans copilote, tu roules seul, le copilote du jeu coupé (un copilote sur téléphone peut lire les notes : le QR).",
+ "REMIX: one go. Hardcore, no ABS or traction control, no respawns. Good luck.": "REMIX : un seul essai. Hardcore, sans ABS ni antipatinage, sans réapparition. Bonne chance.",
+ "Hardcore Mode, no ABS or traction control, no respawns. A stage nobody has seen.": "Mode Hardcore, sans ABS ni antipatinage, sans réapparition. Une spéciale que personne n'a vue.",
+ "One go · no ABS or TC · no respawns": "Un essai · sans ABS ni TC · sans réapparition",
+ "Hardcore Mode, no ABS or traction control, no respawns. Restart, retire or change a setting: DNF.": "Mode Hardcore, sans ABS ni antipatinage, sans réapparition. Redémarrer, abandonner ou changer un réglage : DNF.",
+ "Switch ABS and traction control off in the game's Driving Assists": "Désactive l'ABS et l'antipatinage dans les Aides à la conduite du jeu",
+ "starting handbrake assist, gearbox and clutch assist": "aide au départ au frein à main, boîte de vitesses et aide à l'embrayage"
 }

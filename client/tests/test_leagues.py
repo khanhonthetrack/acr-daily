@@ -452,6 +452,11 @@ class LiveChecks(unittest.TestCase):
         self.assertEqual(leagues.aids_broken(dict(off, handbrake=0), dict(self.DASH, abs=0), {'assists': 'off'}),
                          ['traction control'])                                              # (switched on in the car)
         self.assertEqual(leagues.aids_broken(None, None, {'assists': 'off'}), [])           # (not told)
+        # REMIX (startAssist): only ABS and TC off, the start assist the driver's (the user, 4 Dec 2026)
+        remix = {'hardcore': True, 'assists': 'off', 'startAssist': True}
+        self.assertEqual(leagues.aids_broken(off, None, remix), [])
+        self.assertEqual(leagues.aids_broken(dict(off, abs=1), None, remix), ['ABS'])
+        self.assertEqual(leagues.aids_broken(off, None, {'assists': 'any', 'startAssist': True}), [])
 
     def test_the_pre_start_check_says_now_and_must_be(self):
         """The pre-start check (app.check_rows): one row a setting or aid not as the event says, in the game's menu

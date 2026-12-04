@@ -2649,5 +2649,11 @@
  "Scan it: the notes show on the phone as your stage starts. Private: only who has this code.": "Zeskanuj: notatki pojawią się na telefonie, gdy ruszy twój odcinek. Prywatne: tylko dla tych, kto ma ten kod.",
  "Your one go as the driver today, with nobody in the game beside you. The game's own co-driver stays off: no notes, unless someone reads them from a phone (scan the QR code).": "Twoja jedyna dzisiejsza próba jako kierowca, bez nikogo obok w grze. Pilot z gry zostaje wyłączony: bez notatek, chyba że ktoś czyta je z telefonu (zeskanuj kod QR).",
  "Scan it: your notes for each stage on a phone, as your stage comes up. Private: only who has this code.": "Zeskanuj: notatki każdego odcinka na telefonie, gdy nadchodzi twój odcinek. Prywatne: tylko dla tych, kto ma ten kod.",
- "You are registered as the driver. Ask a co-driver, or wait to be asked: without one you drive alone, the game's own co-driver off (a co-driver on a phone can read the notes: the QR).": "Jesteś zapisany jako kierowca. Poproś pilota albo zaczekaj na zaproszenie: bez pilota jedziesz sam, pilot z gry wyłączony (pilot z telefonem może czytać notatki: kod QR)."
+ "You are registered as the driver. Ask a co-driver, or wait to be asked: without one you drive alone, the game's own co-driver off (a co-driver on a phone can read the notes: the QR).": "Jesteś zapisany jako kierowca. Poproś pilota albo zaczekaj na zaproszenie: bez pilota jedziesz sam, pilot z gry wyłączony (pilot z telefonem może czytać notatki: kod QR).",
+ "REMIX: one go. Hardcore, no ABS or traction control, no respawns. Good luck.": "REMIX: jedno podejście. Hardcore, bez ABS i kontroli trakcji, bez powrotów na trasę. Powodzenia.",
+ "Hardcore Mode, no ABS or traction control, no respawns. A stage nobody has seen.": "Tryb Hardcore, bez ABS i kontroli trakcji, bez powrotów na trasę. Odcinek, którego nikt nie widział.",
+ "One go · no ABS or TC · no respawns": "Jedno podejście · bez ABS i TC · bez powrotów na trasę",
+ "Hardcore Mode, no ABS or traction control, no respawns. Restart, retire or change a setting: DNF.": "Tryb Hardcore, bez ABS i kontroli trakcji, bez powrotów na trasę. Restart, wycofanie albo zmiana ustawienia: DNF.",
+ "Switch ABS and traction control off in the game's Driving Assists": "Wyłącz ABS i kontrolę trakcji w Asystach jazdy w grze",
+ "starting handbrake assist, gearbox and clutch assist": "asysta startu z hamulcem ręcznym, skrzynia biegów i asysta sprzęgła"
 }

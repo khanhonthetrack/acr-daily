@@ -699,14 +699,16 @@ class NoButtonToPress(unittest.TestCase):
         head, points, kind, rows = App.problems_alert(['ABS', 'traction control'])
         self.assertEqual((head, kind, rows), ("THIS RUN WON'T COUNT", 'stop', ()))
         self.assertEqual(points, ('Not allowed here: ABS, traction control',
-                                  app_mod.CHECK_FIX_AIDS))
+                                  app_mod.CHECK_FIX_ABS_TC))
+        # (the start assist named in the fix only when it is one of them)
+        self.assertEqual(App.problems_alert(['starting handbrake assist'])[1][-1], app_mod.CHECK_FIX_AIDS)
         head, points, _k, _r = App.problems_alert(['damage', 'ABS'], dnf=True)
         self.assertEqual(head, 'THIS RUN WILL BE A DNF')
         self.assertEqual(len(points), 3)
         # with the pre-start check's rows: they say what, the points only how
         rows = (('damage', 'Off', 'On'), ('ABS', 'On', 'Off'))
         head, points, _k, got = App.problems_alert(['damage', 'ABS'], rows)
-        self.assertEqual((got, points), (rows, (app_mod.CHECK_FIX_SETTINGS, app_mod.CHECK_FIX_AIDS)))
+        self.assertEqual((got, points), (rows, (app_mod.CHECK_FIX_SETTINGS, app_mod.CHECK_FIX_ABS_TC)))
         self.assertEqual(App.problems_line(['ABS'])[0], "Doesn't count · driving aids not allowed")
         self.assertEqual(App.problems_line(['wear', 'ABS'])[0], app_mod.SETTINGS_LINE)
         self.assertIn('Driving Assists', App.problems_hint('SS2', ['ABS']))
@@ -805,7 +807,7 @@ class NoButtonToPress(unittest.TestCase):
         a.league_run = {'ev': {'rules': {'assists': 'off'}}, 'judge': j}
         a.settings_changed = lambda rules: ['ABS']
         a.check_rows = lambda rules: [('ABS', 'On', 'Off')]
-        self.assertEqual(a._league_rules_alert(), ("THIS RUN WON'T COUNT", (app_mod.CHECK_FIX_AIDS,), 'stop',
+        self.assertEqual(a._league_rules_alert(), ("THIS RUN WON'T COUNT", (app_mod.CHECK_FIX_ABS_TC,), 'stop',
                                                    (('ABS', 'On', 'Off'),)))
         a.league_run.update(no=2)                                   # (a later stage of an entry: the entry would end)
         a.league_run['ev']['entry'] = {'status': 'running', 'done': 2}
@@ -821,6 +823,9 @@ class NoButtonToPress(unittest.TestCase):
         self.assertEqual(a._league_rules_alert()[1][0], 'Checked: driving aids allowed')
         a.league_run['ev']['rules'] = {'damage': False, 'assists': 'off'}
         self.assertEqual(a._league_rules_alert()[1][0], ok)
+        a.league_run['ev']['rules'] = {'assists': 'off', 'startAssist': True}    # (REMIX: only ABS and TC off)
+        self.assertEqual(a._league_rules_alert()[1][0], 'Checked: ABS Off · traction control Off · '
+                         'starting handbrake assist, gearbox and clutch assist allowed')
         a.league_run['ev']['rules'] = {'damageIntensity': 'nonsense'}     # (rules it can't read: the plain line)
         self.assertEqual(a._league_rules_alert()[1][0], app_mod.CHECK_OK)
         a.league_run['ev']['rules'] = {'assists': 'off'}

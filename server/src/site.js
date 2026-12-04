@@ -457,7 +457,7 @@ ${STAGE_MAP_JS()}
       box.appendChild(hcBanner());
       if(d.on===false||d.error){box.appendChild(el('p','empty',${tq('No stages for this day.')}));return}
       var s=el('section','stage hc');var plate=el('div','plate');plate.appendChild(el('span','ss',${tq('REMIX')}));
-      plate.appendChild(el('span','rules',[${tq('Hardcore')},${tq('No ABS, TC or start assist')},${tq('No respawns')},${tq('One go')}].join('  ·  ')));
+      plate.appendChild(el('span','rules',[${tq('Hardcore')},${tq('No ABS or TC')},${tq('No respawns')},${tq('One go')}].join('  ·  ')));
       if(d.reward){var rw=el('span','reward');coined(rw,'+'+d.reward);rw.title=${tq('Credits for a finish')};plate.appendChild(rw)}
       s.appendChild(plate);
       var st=d.revealed&&d.stage?d.stage:(b.stage||null);

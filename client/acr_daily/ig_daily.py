@@ -179,7 +179,7 @@ def click(ig, action, arg):
         ig.ask('REMIX',
                [_('One go. ACR Remixer makes today\'s stage on your PC (a minute or two), then the game starts again on '
                   'it.'),
-                _('Hardcore Mode, no ABS, traction control or starting handbrake assist, no respawns. Restart, retire or change a setting: DNF.'),
+                _('Hardcore Mode, no ABS or traction control, no respawns. Restart, retire or change a setting: DNF.'),
                 _('Your go counts from now: the stage is yours to drive today, once.')],
                _('DRIVE'), a.hardcore.drive, safe=True)
         return

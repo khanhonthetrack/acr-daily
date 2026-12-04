@@ -3000,5 +3000,8 @@ export default {
  "a co-driver has joined: both press READY, or they leave first": "コ・ドライバーが参加しました: 2人ともREADYを押すか、先に退出してもらってください",
  "you have driven today's CODRIVER as the driver already, or someone just joined": "今日はすでにドライバーとしてCODRIVERを走ったか、誰かが参加したところです",
  "CODRIVER daily and crew events: drive alone, or with a co-driver on a phone (a private QR code). Crew results list the co-driver beside the driver.": "CODRIVER デイリーとクルーイベント: ソロで、またはスマホのコ・ドライバーと走れます（非公開QRコード）。クルーの結果ではコ・ドライバーがドライバーの横に表示されます。",
- "Build the custom event in a spreadsheet: one row is one stage, and the first row also says when it starts and how the session runs. Download the template, fill it in, then choose the file: it fills the form below, and every problem is listed with its row and column.": "カスタムイベントをスプレッドシートで作成：1行が1ステージで、最初の行には開始時刻とセッションの進め方も書きます。テンプレートをダウンロードして記入し、ファイルを選んでください。下のフォームに入力され、問題はすべて行と列つきで表示されます。"
+ "Build the custom event in a spreadsheet: one row is one stage, and the first row also says when it starts and how the session runs. Download the template, fill it in, then choose the file: it fills the form below, and every problem is listed with its row and column.": "カスタムイベントをスプレッドシートで作成：1行が1ステージで、最初の行には開始時刻とセッションの進め方も書きます。テンプレートをダウンロードして記入し、ファイルを選んでください。下のフォームに入力され、問題はすべて行と列つきで表示されます。",
+ "{0} for a finish: one go a day, Hardcore, no ABS or traction control, no respawns.": "完走で {0}: 1日1回の一発勝負、ハードコア、ABS・トラクションコントロールなし、リスポーンなし。",
+ "No ABS or TC": "ABS・TCなし",
+ "REMIX: splits show the other drivers' times; the starting handbrake assist is allowed (only ABS and TC off); stages change country daily, joins checked.": "REMIX: スプリットに他のドライバーのタイムを表示。スタート時のハンドブレーキ補助が使用可能（ABSとTCのみオフ）。毎日違う国、つなぎ目もチェック済み。"
 };

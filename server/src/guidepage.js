@@ -160,7 +160,7 @@ ${siteHeader(env, { me: true })}
     <tr><td><b>${t('Finish SS1')}</b></td><td>${cr(CREDITS.finish)}.</td></tr>
     <tr><td><b>${t('Finish a time trial')}</b></td><td>${t('{0} for each stage, once a week (TT1 to TT4).', cr(CREDITS.ttFinish))}</td></tr>
     <tr><td><b>${t('Finish the CODRIVER daily')}</b></td><td>${t('{0} each for the driver and the co-driver.', cr(CREDITS.copilotFinish))}</td></tr>${env.HARDCORE_FROM ? `
-    <tr><td><b>${t('Finish REMIX')}</b></td><td>${t('{0} for a finish: one go a day, Hardcore, no ABS, traction control or starting handbrake assist, no respawns.', cr(CREDITS.hcFinish))}</td></tr>` : ''}
+    <tr><td><b>${t('Finish REMIX')}</b></td><td>${t('{0} for a finish: one go a day, Hardcore, no ABS or traction control, no respawns.', cr(CREDITS.hcFinish))}</td></tr>` : ''}
     <tr><td><b>${t('Spend them on')}</b></td><td>${t("The SS2 stake, the {0}'s TT2 entry, 1V1 stakes, cup entry fees and {1}.", `<a href="#tt">${t('time trial')}</a>`, `<a href="#shop">${t('the shop')}</a>`)}</td></tr>
   </table>
   <p class="note">${t("You can't buy credits, sell them or give them away.")}</p>

@@ -2601,5 +2601,11 @@
  "Scan it: the notes show on the phone as your stage starts. Private: only who has this code.": "Scannen: Der Aufschrieb erscheint auf dem Handy, sobald deine Prüfung startet. Privat: nur wer diesen Code hat.",
  "Your one go as the driver today, with nobody in the game beside you. The game's own co-driver stays off: no notes, unless someone reads them from a phone (scan the QR code).": "Dein einziger Versuch heute als Fahrer, ohne jemanden neben dir im Spiel. Der Beifahrer des Spiels bleibt aus: kein Aufschrieb, außer jemand liest ihn vom Handy vor (QR-Code scannen).",
  "Scan it: your notes for each stage on a phone, as your stage comes up. Private: only who has this code.": "Scannen: dein Aufschrieb für jede Prüfung auf dem Handy, sobald sie dran ist. Privat: nur wer diesen Code hat.",
- "You are registered as the driver. Ask a co-driver, or wait to be asked: without one you drive alone, the game's own co-driver off (a co-driver on a phone can read the notes: the QR).": "Du bist als Fahrer angemeldet. Frag einen Beifahrer oder warte, bis du gefragt wirst: ohne einen fährst du allein, der Beifahrer des Spiels aus (ein Beifahrer am Handy kann den Aufschrieb lesen: der QR-Code)."
+ "You are registered as the driver. Ask a co-driver, or wait to be asked: without one you drive alone, the game's own co-driver off (a co-driver on a phone can read the notes: the QR).": "Du bist als Fahrer angemeldet. Frag einen Beifahrer oder warte, bis du gefragt wirst: ohne einen fährst du allein, der Beifahrer des Spiels aus (ein Beifahrer am Handy kann den Aufschrieb lesen: der QR-Code).",
+ "REMIX: one go. Hardcore, no ABS or traction control, no respawns. Good luck.": "REMIX: ein Versuch. Hardcore, ohne ABS und Traktionskontrolle, kein Zurücksetzen. Viel Glück.",
+ "Hardcore Mode, no ABS or traction control, no respawns. A stage nobody has seen.": "Hardcore-Modus, ohne ABS und Traktionskontrolle, kein Zurücksetzen. Eine Prüfung, die noch niemand gesehen hat.",
+ "One go · no ABS or TC · no respawns": "Ein Versuch · ohne ABS und TC · kein Zurücksetzen",
+ "Hardcore Mode, no ABS or traction control, no respawns. Restart, retire or change a setting: DNF.": "Hardcore-Modus, ohne ABS und Traktionskontrolle, kein Zurücksetzen. Neustart, Aufgabe oder Einstellung geändert: DNF.",
+ "Switch ABS and traction control off in the game's Driving Assists": "Schalte ABS und Traktionskontrolle in den Fahrhilfen des Spiels aus",
+ "starting handbrake assist, gearbox and clutch assist": "Handbremsen-Starthilfe, Getriebe und Kupplungshilfe"
 }

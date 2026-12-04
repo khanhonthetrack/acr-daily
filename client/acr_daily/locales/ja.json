@@ -2547,5 +2547,11 @@
  "Scan it: the notes show on the phone as your stage starts. Private: only who has this code.": "スキャンすると、ステージ開始時にスマホにノートが表示されます。非公開: このコードを持つ人だけ。",
  "Your one go as the driver today, with nobody in the game beside you. The game's own co-driver stays off: no notes, unless someone reads them from a phone (scan the QR code).": "今日のドライバーとしての1回きりの挑戦です。ゲーム内で隣に誰もいません。ゲームのコ・ドライバーはオフのまま: スマホで誰かが読み上げない限りノートはありません（QRコードをスキャン）。",
  "Scan it: your notes for each stage on a phone, as your stage comes up. Private: only who has this code.": "スキャンすると、自分のステージが来るたびに各ステージのノートがスマホに表示されます。非公開: このコードを持つ人だけ。",
- "You are registered as the driver. Ask a co-driver, or wait to be asked: without one you drive alone, the game's own co-driver off (a co-driver on a phone can read the notes: the QR).": "ドライバーとして登録しました。コ・ドライバーを誘うか、誘われるのを待ってください。いなければソロで走り、ゲームのコ・ドライバーはオフです（スマホのコ・ドライバーがノートを読めます: QR）。"
+ "You are registered as the driver. Ask a co-driver, or wait to be asked: without one you drive alone, the game's own co-driver off (a co-driver on a phone can read the notes: the QR).": "ドライバーとして登録しました。コ・ドライバーを誘うか、誘われるのを待ってください。いなければソロで走り、ゲームのコ・ドライバーはオフです（スマホのコ・ドライバーがノートを読めます: QR）。",
+ "REMIX: one go. Hardcore, no ABS or traction control, no respawns. Good luck.": "REMIX: 一発勝負。ハードコア、ABS・トラクションコントロールなし、リスポーンなし。幸運を！",
+ "Hardcore Mode, no ABS or traction control, no respawns. A stage nobody has seen.": "ハードコアモード、ABS・トラクションコントロールなし、リスポーンなし。誰も見たことのないステージ。",
+ "One go · no ABS or TC · no respawns": "一発勝負 · ABS・TCなし · リスポーンなし",
+ "Hardcore Mode, no ABS or traction control, no respawns. Restart, retire or change a setting: DNF.": "ハードコアモード、ABS・トラクションコントロールなし、リスポーンなし。リスタート、リタイア、設定変更: DNF。",
+ "Switch ABS and traction control off in the game's Driving Assists": "ゲームの運転補助でABSとトラクションコントロールをオフにしてください",
+ "starting handbrake assist, gearbox and clutch assist": "スタート時のハンドブレーキ補助、ギアボックス、クラッチ補助"
 }
