@@ -83,6 +83,7 @@ export async function optionsOut(env, deps) {
     cars: POOL_CARS.map((c) => ({ id: c.id, name: c.name, cls: c.cls })),
     weather: Object.entries(WEATHER).map(([code, w]) => ({ code, label: w.label })),
     times: MENU_TIMES.map((t) => ({ code: t.id, label: `${t.label} (${t.hour})` })),
+    cameras: [{ code: 'any', label: 'Any' }, { code: 'cockpit', label: 'Cockpit only' }],
   };
 }
 
@@ -97,6 +98,7 @@ export function lobbyOut(l, me) {
   const out = {
     id: l.id, private: !!l.code, state: l.state, created: l.created, started: l.started || null, max: CX.max,
     langs: langsOf(l.langs), stage: stageShort(l.track, l.route), car: carOut(l.car), ...labelOf(l.weather, l.time),
+    camera: l.camera === 'cockpit' ? 'cockpit' : 'any',
     host: host && { steamId: host.steamId, name: host.name, avatar: host.avatar, country: host.country },
     members, count: members.length, free: Math.max(0, CX.max - members.length),
   };
@@ -135,7 +137,8 @@ async function addStage(env, out, row, deps) {
   const day = new Date(row.started || row.created).toISOString().slice(0, 10);
   out.ch = {
     ...stageOut(day, row.id, { track: row.track, car: row.car, weather: row.weather, time: row.time }, route, deps),
-    id: `cx:${row.id}`, kind: 'casual', lobby: row.id, mode: 'weekend', weekend: { ...WEEKEND_RULES, hardcore: false }, hardcore: false,
+    id: `cx:${row.id}`, kind: 'casual', lobby: row.id, mode: 'weekend',
+    weekend: { ...WEEKEND_RULES, hardcore: false, ...(row.camera === 'cockpit' ? { camera: 'cockpit' } : {}) }, hardcore: false,
     penaltyMs: 0, startsAt: row.started || row.created, endsAt: (row.started || row.created) + CX.liveMs,
   };
   out.notes = notesOf(out.ch.stageId) || [];
@@ -186,12 +189,13 @@ async function createLobby(env, me, b, now, deps) {
   if (typeof b.time !== 'string' || !TIMES.some((t) => t.id === b.time)) return err('time: one from /api/casual/options');
   const token = randomString(TOKEN_CHARS, 12);
   const code = b.private ? randomString(CODE_CHARS, 6) : null;
+  const camera = b.camera === 'cockpit' ? 'cockpit' : 'any';
   await env.DB.batch([
     // (the new lobby's id isn't known yet: the others are left from the ones that exist, then it is inserted)
     ...leaveOthers(env, me.steam_id, 0, now),
-    env.DB.prepare(`INSERT INTO casual_lobbies (token, code, host, track, car, weather, time, langs, state, created, updated)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'open', ?, ?)`)
-      .bind(token, code, me.steam_id, stage.track, car.name, b.weather, b.time, lg.langs.length ? JSON.stringify(lg.langs) : null, now, now),
+    env.DB.prepare(`INSERT INTO casual_lobbies (token, code, host, track, car, weather, time, langs, camera, state, created, updated)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'open', ?, ?)`)
+      .bind(token, code, me.steam_id, stage.track, car.name, b.weather, b.time, lg.langs.length ? JSON.stringify(lg.langs) : null, camera, now, now),
     env.DB.prepare(`INSERT INTO casual_members (lobby_id, steam_id, seat, ready, joined)
       VALUES ((SELECT id FROM casual_lobbies WHERE token = ?), ?, 0, 0, ?)`).bind(token, me.steam_id, now),
   ]);

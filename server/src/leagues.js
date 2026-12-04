@@ -59,6 +59,9 @@ export const PENALTIES = ['light', 'realistic'];
 // in the game (its game mod reads them) on the start line, and any change during a stage is a DNF (client app.py
 // settings_changed / _watch_run, 0.1.5.52 on)
 export const ASSISTS = ['any', 'off'];
+// camera view: each driver's choice, or cockpit only (the two interior views: dashboard / with wheel). Enforced by the
+// game mod (CycleCamera hook + periodic guard) and verified by the app on the start line and during the stage.
+export const CAMERAS = ['any', 'cockpit'];
 // hardcore: the game's Hardcore Mode (it locks damage, wear, failures and penalties at realistic: checkEvent too)
 export const DEFAULT_RULES = { penalty: 'light', respawn: true, damage: true, damageIntensity: 'light', wear: 'light',
   failures: 'off', hardcore: false, assists: 'any' };
@@ -114,7 +117,7 @@ export function catalog(routes) {
     // the stages ACR Remixer can cut up for an event (src/remixstages.js: a seed makes a new stage of one; m: lengths)
     remixLevels: HC_LEVELS.map((l) => ({ level: l.level, rally: l.rally, name: l.name, min: l.min, max: l.max })),
     weathers: Object.entries(WEATHER).map(([id, w]) => ({ id, label: w.label, game: w.game })),
-    rules: { penalty: PENALTIES, levels: LEVELS, assists: ASSISTS, defaults: DEFAULT_RULES },
+    rules: { penalty: PENALTIES, levels: LEVELS, assists: ASSISTS, camera: CAMERAS, defaults: DEFAULT_RULES },
     points: { presets: POINTS_PRESETS, power: POWER_PRESET, defaults: DEFAULT_SEASON },
     limits: LIMITS,
   };
@@ -199,6 +202,7 @@ export function checkEvent(b, cat, now = Date.now()) {
   // live splits on its stages (the app's, as the dailies'): off unless the admins turn them on (the user, 28 Nov 2026).
   // They show the others' times, so the stage times are not hidden then (the hide below)
   if (r.splits === true || r.splits === 1 || r.splits === 'true') rules.splits = true;
+
   // real-world weather (Ballaround, 3 Dec 2026): a place anywhere, its real weather on each stage's day and start time
   // (src/realweather.js, looked up before it opens; the stages' own weather until then). Edited: looked up again
   if (r.realWeather) {
@@ -206,6 +210,9 @@ export function checkEvent(b, cat, now = Date.now()) {
     if (!place) return { error: 'pick the place for the real weather' };
     rules.realWeather = place;
   }
+
+  if (r.camera === 'cockpit') rules.camera = 'cockpit';
+
   if (rules.damage && rules.damageIntensity === 'off') rules.damageIntensity = 'light';
   if (rules.hardcore) {          // what the game itself locks them at (and writes into its save) in Hardcore Mode
     Object.assign(rules, { damage: true, damageIntensity: 'realistic', wear: 'realistic', failures: 'realistic',

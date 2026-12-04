@@ -250,7 +250,7 @@ end
 -- 2026: the allocation rewritten at the Service Park, the car kept its tyres, the tyre screen's AUTOMATIC too). The
 -- app's ingame-tyres.txt (ingamedrive.pending_tyres): "ACRTYRES 1 <at> <car> <track: the rally's first stage>
 -- <row>=<n> ..."; used once.
-local TYRES_FILE = (os.getenv("APPDATA") or ".") .. "\\ACR Daily\\ingame-tyres.txt"
+local TYRES_FILE = (rawget(_G, "ACRDAILY_DIR") or ((os.getenv("APPDATA") or ".") .. "\\ACR Daily\\")) .. "ingame-tyres.txt"
 local TYRES_FRESH_S = 6 * 3600
 local function pending_tyres()
     local h = io.open(TYRES_FILE, "rb")
@@ -800,7 +800,7 @@ end
 -- back with the next DRIVE (setup.whole) when the game lost the stage after its finish (left from its results screen, a
 -- crash, a hang) or the next leg starts in a new place: then the next stage's car gets it the game's own way
 -- (load_whole). Plain numbers, booleans and names only (what snap_read keeps); arrays' places as keys "1", "2"...
-local FINISH_FILE = (os.getenv("APPDATA") or ".") .. "\\ACR Daily\\ingame-finishcar.json"
+local FINISH_FILE = (rawget(_G, "ACRDAILY_DIR") or ((os.getenv("APPDATA") or ".") .. "\\ACR Daily\\")) .. "ingame-finishcar.json"
 
 local function to_json(v)
     local k = type(v)
@@ -1049,7 +1049,7 @@ end
 -- game, or a shared one put on it, the game's own way (the setup component's snapshot: stored, read or written by path,
 -- loaded back), on a stage's start line or at a Service Park. The answer goes to ingame-carsetup.json:
 -- {v, n, at, what = "read" | "put", ok, why?, setup = {id, n, by} (read), set, skipped (put)}.
-local SETUP_FILE = (os.getenv("APPDATA") or ".") .. "\\ACR Daily\\ingame-carsetup.json"
+local SETUP_FILE = (rawget(_G, "ACRDAILY_DIR") or ((os.getenv("APPDATA") or ".") .. "\\ACR Daily\\")) .. "ingame-carsetup.json"
 -- (_G.ACRDAILY_SETUP_JOB: {what, data, n, comp} while its store call runs; global, as the hooks call the newest copy of
 -- this module and a dev reload or a probe may have made another since)
 

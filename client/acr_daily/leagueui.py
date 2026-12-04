@@ -1686,6 +1686,8 @@ class LeaguesUI:
         ev, k = run['ev'], run['no']
         self._lr_finished(ev, k)                   # a ranked rally's session: the next stage's queue, now (liverallyui.py)
         r = dict(run['judge'].result)
+        if run.get('camera_checked'):
+            r['cameraChecked'] = True
         # the car as it crossed the line (the game mod keeps it from the line on: drive.lua, and puts it on the next
         # stage's car itself at NEXT STAGE, tyres and all): sent with the stage, so after a crash of the game past the
         # line the event goes on with this car (leagues.recover)
@@ -1917,6 +1919,8 @@ class LeaguesUI:
             item['damage'] = r['damage']
         if isinstance(r.get('carState'), str):     # (all of it: the server keeps the last one with the entry)
             item['carState'] = r['carState']
+        if r.get('cameraChecked'):
+            item['cameraChecked'] = True
         self._league_send(item)
         kept = {x: y for x, y in r.items() if x != 'carState'}   # (results.jsonl: not 4 KB more each stage)
         settings.append_result(dict(kept, challengeId='league:%d:%d' % (event_id, k), official={'timeMs': time_ms, 'penaltyMs': pen_ms},

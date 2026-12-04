@@ -478,6 +478,23 @@ def aids_broken(aids, dash, rules):
     return [AID_NAMES[k] for k in OFF_AIDS if k in on]
 
 
+CAMERA_PROBLEM = N_('cockpit camera')
+CAMERA_MOD_PROBLEM = N_('cockpit camera (mod required)')
+CAMERA_PROBLEMS = (CAMERA_PROBLEM, CAMERA_MOD_PROBLEM)
+CAMERA_NAMES = {0: N_('Bumper'), 1: N_('Bonnet'), 2: N_('Dashboard'), 3: N_('Cockpit'), 4: N_('Helmet'),
+                5: N_('Chase near'), 6: N_('Chase far'), 7: N_('External'), 9: N_('External')}
+
+
+def camera_broken(camera, rules, mod_alive=True):
+    """Camera check for events with rules 'camera': 'cockpit'. Requires the UE4SS mod to be active and reporting an
+    allowed interior cockpit view (camera['ok'] == 1). -> [what], [] when ok or not required."""
+    if (rules or {}).get('camera') != 'cockpit':
+        return []
+    if not mod_alive or not isinstance(camera, dict):
+        return [CAMERA_MOD_PROBLEM]
+    return [] if camera.get('ok') == 1 else [CAMERA_PROBLEM]
+
+
 # The pre-start check (app.check_rows): each setting not as the event says, what the game runs and what it must be, in
 # the words of the game's own menus
 _LEVEL_WORDS = {0: N_('Off'), 1: N_('Light'), 2: N_('Severe'), 3: N_('Realistic')}
@@ -488,16 +505,22 @@ VALUE_WORDS = {'respawn': {0: N_('Off'), 1: N_('On'), 2: N_('Realistic')}, 'dama
 CHECK_ORDER = ('hardcore', 'damage', 'intensity', 'wear', 'failures', 'penalty', 'respawn')   # (the game's menu order)
 
 
-def live_check(s, aids, dash, rules):
-    """live_changed + aids_broken, one row each: [(what, now, must be)], in English (N_: the app shows them in its
-    language), in the game's menu order, the aids last; empty when all is as the event says."""
-    want = {_SAVE_AT[o]: v for o, v in rallyweekend._rules(rules).items()}
+def live_check(s, aids, dash, rules, camera=None, mod_alive=True):
+    """live_changed + aids_broken + camera_broken, one row each: [(what, now, must be)], in English (N_: the app shows
+    them in its language), in the game's menu order, the aids and camera last; empty when all is as the event says."""
     out = []
-    for k in CHECK_ORDER:
-        if k in want and s.get(k, want[k]) != want[k]:
-            words = VALUE_WORDS[k]
-            out.append((RULE_NAMES[k], words.get(s[k], str(s[k])), words.get(want[k], str(want[k]))))
-    return out + [(name, N_('On'), N_('Off')) for name in aids_broken(aids, dash, rules)]
+    if isinstance(s, dict):
+        want = {_SAVE_AT[o]: v for o, v in rallyweekend._rules(rules).items()}
+        for k in CHECK_ORDER:
+            if k in want and s.get(k, want[k]) != want[k]:
+                words = VALUE_WORDS[k]
+                out.append((RULE_NAMES[k], words.get(s[k], str(s[k])), words.get(want[k], str(want[k]))))
+    out.extend((name, N_('On'), N_('Off')) for name in aids_broken(aids, dash, rules))
+    cam_bad = camera_broken(camera, rules, mod_alive=mod_alive)
+    if cam_bad:
+        cur = CAMERA_NAMES.get((camera or {}).get('cam'), N_('External')) if (mod_alive and isinstance(camera, dict)) else N_('Mod off')
+        out.append((N_('Camera'), cur, N_('Cockpit only')))
+    return out
 
 
 def conditions(rules):
@@ -508,10 +531,11 @@ def conditions(rules):
     # nothing of the race's settings (Hardcore Mode, damage, weather: locked since START RALLY; the user, 29 Nov 2026)
     rallyweekend.rule_values(rules)                # (rules it can't read: SaveError, as before)
     aids_off = dict(rallyweekend.RULES, **(rules or {})).get('assists') == 'off'
+    cam_part = [(N_('camera'), N_('Cockpit only'))] if (rules or {}).get('camera') == 'cockpit' else []
     if not aids_off:
-        return [(N_('driving aids'), N_('allowed'))]
+        return [(N_('driving aids'), N_('allowed'))] + cam_part
     # (each one checked named, and what stays the driver's: "no aids" said nothing of which, the user, 2 Dec 2026)
-    return [(AID_NAMES[k], N_('Off')) for k in OFF_AIDS] + [(N_('gearbox and clutch assist'), N_('allowed'))]
+    return [(AID_NAMES[k], N_('Off')) for k in OFF_AIDS] + [(N_('gearbox and clutch assist'), N_('allowed'))] + cam_part
 
 
 def plausible(s):

@@ -16,7 +16,7 @@
 // The row numbers are the spreadsheet's own (the header is row 1) so "row 7" is row 7 in Excel.
 
 import { carByName } from './cars.js';
-import { checkEvent, LEVELS, LIMITS, PENALTIES, ASSISTS, text } from './leagues.js';
+import { checkEvent, LEVELS, LIMITS, PENALTIES, ASSISTS, CAMERAS, text } from './leagues.js';
 import { checkRemix, parseRemixTrack, remixOut, REMIX_PREFIX } from './remixstages.js';
 import { xlsxRead, xlsxWrite, STYLE } from './xlsx.js';
 import { checkCustom, CUSTOM } from './customrules.js';
@@ -95,7 +95,13 @@ export const COLUMNS = [
     help: 'on: a driver can respawn by hand. off: a stuck driver retires.', def: 'on' },
   { key: 'assists', head: 'Driving aids', modes: MODES, width: 10, list: 'assists', values: ASSISTS, aliases: ['assists', 'aids', 'drivingassists'],
     help: "any: each driver's choice. off: no ABS, traction control or starting handbrake assist.", def: 'any' },
+
+  { key: 'camera', head: 'Camera', modes: ['league', 'rally', 'cup'], width: 10, list: 'camera', values: CAMERAS, aliases: ['cam', 'view', 'cameraview', 'cockpit'],
+    help: "any: each driver's choice. cockpit: locked to interior cockpit views only.", def: 'any' },
+  { key: 'hardcore', head: 'Hardcore', modes: ['league', 'rally', 'cup'], width: 9, list: 'yesno', aliases: ['hardcoremode'],
+
   { key: 'hardcore', head: 'Hardcore', modes: MODES, width: 9, list: 'yesno', aliases: ['hardcoremode'],
+
     help: "yes: the game's Hardcore Mode, which locks damage, wear, failures and penalties at realistic.", def: 'no' },
   { key: 'retire', head: 'Retire (min)', modes: MODES, width: 9, number: [0, LIMITS.retireMinutes], aliases: ['retiremin', 'retiremins', 'retireminutes', 'retirement', 'dnf'],
     help: `A retirement keeps the driver in: the slowest time + this many minutes for each stage missed (0 to ${LIMITS.retireMinutes}). 0: a retirement is out of the event.`, def: '0' },
@@ -492,7 +498,11 @@ export function importEvents(rows, cat, { mode = 'league', tz = 'UTC', now = Dat
     const level = (key, rk, opts) => {
       const s = setting(key);
       if (!s.val) return;
-      const n = norm(s.val), hit = opts.find((o) => norm(o) === n) || (key === 'assists' && ['on', 'yes', 'all'].includes(n) ? 'any' : null) || (n === 'none' && opts.includes('off') ? 'off' : null);
+      const n = norm(s.val), hit = opts.find((o) => norm(o) === n)
+        || (key === 'assists' && ['on', 'yes', 'all'].includes(n) ? 'any' : null)
+        || (key === 'camera' && ['cockpitonly', 'interior', 'incar'].includes(n) ? 'cockpit' : null)
+        || (key === 'camera' && ['free', 'all'].includes(n) ? 'any' : null)
+        || (n === 'none' && opts.includes('off') ? 'off' : null);
       if (!hit) bad(s.at, key, `${q(s.val)} is not allowed for "${byKey[key].head}". Use ${list(opts)}.`, { value: shown(s.val) });
       else if (key === 'damage') { rules.damage = hit !== 'off'; if (hit !== 'off') rules.damageIntensity = hit; }
       else rules[rk] = hit;
@@ -502,6 +512,7 @@ export function importEvents(rows, cat, { mode = 'league', tz = 'UTC', now = Dat
     level('failures', 'failures', LEVELS);
     level('penalty', 'penalty', PENALTIES);
     level('assists', 'assists', ASSISTS);
+    level('camera', 'camera', CAMERAS);
     const flag = (key) => {
       const s = setting(key);
       if (!s.val) return undefined;
@@ -797,7 +808,7 @@ export function templateXlsx(cat, mode = 'league', { now = Date.now(), events: g
   const inline = (a) => `"${a.join(',')}"`;
   const SRC = { stages: `Lists!$A$2:$A$${stageList.length + 1}`, cars: `Lists!$F$2:$F$${cars.length + 1}`,
     classes: `Lists!$J$2:$J$${classes.length + 1}`, weathers: `Lists!$N$2:$N$${weathers.length + 1}`,
-    yesno: inline(['yes', 'no']), onoff: inline(['on', 'off']), penalties: inline(PENALTIES), assists: inline(ASSISTS) };
+    yesno: inline(['yes', 'no']), onoff: inline(['on', 'off']), penalties: inline(PENALTIES), assists: inline(ASSISTS), camera: inline(CAMERAS) };
   const validations = t.cols.map((c) => {
     const v = { sqref: range(c.key), title: c.head, prompt: c.help + (c.def ? ` Empty: ${c.def}.` : '') };
     if (c.list) {
@@ -906,9 +917,14 @@ export function exportEvents(evs, cat, { tz = null } = {}) {
     const classes = ev.car_classes ? json(ev.car_classes) : ev.car_class ? [ev.car_class] : [];
     const hide = ev.hide ? json(ev.hide) : null;
     const head = { event: ev.name, opens: when(ev.opens), closes: when(ev.closes), car: ev.car || '', class: classes.join(', '),
+
+      respawn: rules.respawn === false ? 'off' : 'on', assists: rules.assists || 'any', camera: rules.camera === 'cockpit' ? 'cockpit' : 'any', hardcore: yn(rules.hardcore),
+      retire: rules.retire ? String(rules.retire) : '', hide_stages: yn(hide && hide.stages), hide_weather: yn(hide && hide.weather), hide_times: yn(hide && hide.times) };
+
       respawn: rules.respawn === false ? 'off' : 'on', assists: rules.assists || 'any', hardcore: yn(rules.hardcore),
       retire: rules.retire ? String(rules.retire) : '', hide_stages: yn(hide && hide.stages), hide_weather: yn(hide && hide.weather), hide_times: yn(hide && hide.times),
       splits: yn(rules.splits), real_weather: rules.realWeather && rules.realWeather.name ? `${rules.realWeather.name} (${rules.realWeather.lat}, ${rules.realWeather.lon})` : '' };
+
     if (!rules.hardcore) {                                  // (Hardcore Mode locks these: leaving them empty says so)
       Object.assign(head, { damage: rules.damage === false ? 'off' : rules.damageIntensity || 'light', wear: rules.wear || 'light',
         failures: rules.failures || 'off', penalty: rules.penalty || 'light' });

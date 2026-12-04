@@ -92,12 +92,15 @@ CHECK_TITLE = _('PRE-START CHECK · CHANGE BEFORE THE START')
 CHECK_FIX_SETTINGS = _("Settings: quit to the game's main menu, then DRIVE or CONTINUE in ACR DAILY sets them for you")
 CHECK_FIX_AIDS = _("Switch ABS, traction control and starting handbrake assist off in the game's Driving Assists "
                    "(gearbox and clutch assist are allowed)")
+CHECK_FIX_CAMERA = _('Cockpit only: drive from an interior cockpit view with the ACR Daily mod running')
 CHECK_OK = _('Pre-start check: settings and driving aids as the event says')
 CHECK_OK_RULES = _('Checked: %s')       # (the event's conditions named: leagues.conditions, App.check_ok_line)
 CHECK_ROWS = 8                # rows the check shows at most (7 settings and 3 aids can't all be wrong at once)
 CONFIRM_S = 1.0               # a setting read as changed this long before a run is judged by it (settings_judged)
 SETTINGS_HINT = _("%s: not counted, its settings were changed in the game (%s). DRIVE in ACR Daily sets them back.")
 AIDS_HINT = _("%s: not counted, driving aids not allowed here (%s). Switch them off in the game's Driving Assists.")
+CAMERA_HINT = _('%s: not counted, cockpit camera required (%s). Use an interior cockpit view with the ACR Daily mod running.')
+CAMERA_LINE = _('COCKPIT CAMERA REQUIRED · WON\'T COUNT')
 # A daily counts only from a run the driver commits to (the 0.1.5.x test builds on): START OFFICIAL RALLY on the commit
 # card (commit_offer: after DRIVE, and over the game on the daily's start line), pressed before the stage clock starts.
 # The next run of that daily after it is the official one, whatever the game's mode (it can't be told: PRACTICE_CHECK).
@@ -1509,16 +1512,25 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
     def settings_changed(self, rules):
         """What of an event's rules (rallyweekend.RULES with the event's over them: a daily's or a time trial stage's
         'weekend', a league event's 'rules') the race the game runs now doesn't hold: its settings changed in the game's
-        menu, or driving aids on that the event forbids -> [what] (leagues.RULE_NAMES / AID_NAMES, in English), [] when
-        all is as it must be, None when it can't be told (game_settings)."""
+        menu, driving aids on that the event forbids, or camera view when cockpit-only -> [what] (leagues.RULE_NAMES /
+        AID_NAMES / CAMERA_PROBLEMS, in English), [] when all is as it must be, None when it can't be told."""
+        pulse = self._pulse()
+        mod_alive = pulse.alive()
+        cam_bad = leagues.camera_broken(pulse.camera(), rules, mod_alive=mod_alive)
         s = self.game_settings()
         if s is None or not leagues.plausible(s):   # (not a Rally Weekend's settings: a misread, not a change)
+            if cam_bad:                             # (cockpit-only requires the mod even if settings aren't read)
+                self._seen_since(rules, cam_bad)
+                return cam_bad
             return None
         try:
             out = leagues.live_changed(s, rules)
         except saveslot.SaveError:                  # (rules the app can't read: the save check after the stage says it)
+            if cam_bad:
+                self._seen_since(rules, cam_bad)
+                return cam_bad
             return None
-        out = out + leagues.aids_broken(self._pulse().aids(), self._pulse().dash(), rules)
+        out = out + leagues.aids_broken(pulse.aids(), pulse.dash(), rules) + cam_bad
         self._seen_since(rules, out)
         return out
 
@@ -1545,13 +1557,16 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         return got if time.monotonic() - self._seen_since(rules, got) >= CONFIRM_S else []
 
     def check_rows(self, rules):
-        """The pre-start check: each setting or driving aid not as the event says -> [(what, now, must be)] in the
-        app's language (leagues.live_check), [] when all is as it must be or it can't be told."""
+        """The pre-start check: each setting, driving aid or camera not as the event says -> [(what, now, must be)] in
+        the app's language (leagues.live_check), [] when all is as it must be or it can't be told."""
+        pulse = self._pulse()
+        mod_alive = pulse.alive()
         s = self.game_settings()
-        if s is None or not leagues.plausible(s):
+        s_ok = s if (s is not None and leagues.plausible(s)) else None
+        if s_ok is None and (rules or {}).get('camera') != 'cockpit':
             return []
         try:
-            rows = leagues.live_check(s, self._pulse().aids(), self._pulse().dash(), rules)
+            rows = leagues.live_check(s_ok, pulse.aids(), pulse.dash(), rules, camera=pulse.camera(), mod_alive=mod_alive)
         except saveslot.SaveError:
             return []
         return [(local(a), local(b), local(c)) for a, b, c in rows]
@@ -1586,6 +1601,42 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
                 return (d.get('ch') or {}).get('weekend') or {}
         return None
 
+    def active_rules(self):
+        """The rules of the run waiting on its start line OR currently running on the stage -> dict or None."""
+        def active(j):
+            return j is not None and (j.state in ('armed', 'running') or getattr(j, 'approaching', False))
+        target = getattr(self, 'drive_target', 'daily')
+        if target == 'league':
+            run = getattr(self, 'league_run', None)
+            if run and not run.get('wait') and not run.get('over') and active(run.get('judge')):
+                return run['ev'].get('rules') or {}
+            return None
+        for _slot, t in sorted((getattr(self, 'tt', None) or {}).items()):
+            if active(t.get('judge')):
+                return (t.get('ch') or {}).get('weekend') or {}
+        for _slot, d in sorted((getattr(self, 'dailies', None) or {}).items()):
+            if active(d.get('judge')):
+                return (d.get('ch') or {}).get('weekend') or {}
+        return None
+
+    def cockpit_required(self):
+        """Should the game mod enforce cockpit-only interior cameras right now (rules.camera == 'cockpit')?
+        Active as soon as DRIVE arms a cockpit-only league/rally/cup/1V1/casual/tt run, not only after the
+        judge locks onto the start line, so Method A locks the camera from the very first frame on stage."""
+        target = getattr(self, 'drive_target', 'daily')
+        if target == 'league':
+            run = getattr(self, 'league_run', None)
+            if run and not run.get('wait') and not run.get('over'):
+                if ((run.get('ev') or {}).get('rules') or {}).get('camera') == 'cockpit':
+                    return True
+        cs = getattr(self, 'casual', None)
+        if cs is not None and getattr(cs, 'lobby', None):
+            l = cs.lobby
+            if l.get('state') == 'started' and l.get('camera') == 'cockpit':
+                return True
+        rules = self.active_rules()
+        return bool(rules and rules.get('camera') == 'cockpit')
+
     FORCE_AIDS = False
 
     def aids_to_force(self):
@@ -1603,48 +1654,62 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
     @staticmethod
     def problems_alert(problems, rows=(), dnf=False):
         """The pre-start check on the start line, for what's wrong (settings_changed: settings changed in the game's
-        menu, driving aids the event forbids): whether the run won't count or will be a DNF (dnf: a league stage after
-        its first, a ranked session's), what to change, one row each (rows: check_rows: what, now, must be), and how ->
-        (head, points, 'stop', rows). Without rows (none read) the points name what instead."""
+        menu, driving aids the event forbids, cockpit camera): whether the run won't count or will be a DNF (dnf: a
+        league stage after its first, a ranked session's), what to change, one row each (rows: check_rows: what, now,
+        must be), and how -> (head, points, 'stop', rows). Without rows (none read) the points name what instead."""
         aids = set(leagues.AID_NAMES.values())
-        changed = [x for x in problems if x not in aids]
+        cams = set(leagues.CAMERA_PROBLEMS)
+        changed = [x for x in problems if x not in aids and x not in cams]
         on = [x for x in problems if x in aids]
+        cam = [x for x in problems if x in cams]
         rows = tuple(rows or ())[:CHECK_ROWS]
         points = []
         if not rows and changed:
             points.append(_('Changed in the game: %s') % ', '.join(local(x) for x in changed))
         if not rows and on:
             points.append(_('Not allowed here: %s') % ', '.join(local(x) for x in on))
+        if not rows and cam:
+            points.append(_('Not allowed here: %s') % ', '.join(local(x) for x in cam))
         if changed:
             points.append(CHECK_FIX_SETTINGS)
         if on:
             points.append(CHECK_FIX_AIDS)
+        if cam:
+            points.append(CHECK_FIX_CAMERA)
         return (CHECK_HEAD_DNF if dnf else CHECK_HEAD_COUNT), tuple(points[:ALERT_LINES]), 'stop', rows
 
     @staticmethod
     def problems_hint(label, problems):
         """The main window's line after a run that didn't count for what settings_changed found (label: SS1, TT2...)."""
         aids = set(leagues.AID_NAMES.values())
-        changed = [x for x in problems or () if x not in aids]
+        cams = set(leagues.CAMERA_PROBLEMS)
+        changed = [x for x in problems or () if x not in aids and x not in cams]
         if changed:
             return SETTINGS_HINT % (label, ', '.join(local(x) for x in changed))
-        return AIDS_HINT % (label, ', '.join(local(x) for x in problems or ()))
+        if any(x in aids for x in problems or ()):
+            return AIDS_HINT % (label, ', '.join(local(x) for x in problems or ()))
+        return CAMERA_HINT % (label, ', '.join(local(x) for x in problems or ()))
 
     @staticmethod
     def problems_line(problems):
         """The line by the strip for a run that won't count for what settings_changed found -> (text, colour)."""
         aids = set(leagues.AID_NAMES.values())
-        return (SETTINGS_LINE if any(x not in aids for x in problems or ()) else AIDS_LINE), BAD
+        cams = set(leagues.CAMERA_PROBLEMS)
+        if any(x not in aids and x not in cams for x in problems or ()):
+            return SETTINGS_LINE, BAD
+        if any(x in aids for x in problems or ()):
+            return AIDS_LINE, BAD
+        return CAMERA_LINE, BAD
 
     def _watch_run(self, holder, j, evs, rules):
         """Rule of thumb (the user, 19 Nov 2026): during a stage, switching to what the event doesn't allow (its
-        settings changed, driving aids it forbids) is a DNF; a change it allows is fine (aids switched off on an event
-        that leaves them to each driver: "that's common sense"). While the run goes (from its start: holder, a daily's,
-        a time trial stage's or a league run's dict), the game is checked against the event's rules (settings_changed,
-        the game mod) and anything not allowed ends it as a DNF (the judge's 'dnf', handled as any other). -> the
-        events to handle after evs."""
+        settings changed, driving aids it forbids, external camera on cockpit-only events) is a DNF; a change it allows
+        is fine. While the run goes (from its start: holder, a daily's, a time trial stage's or a league run's dict),
+        the game is checked against the event's rules (settings_changed, the game mod) and anything not allowed ends it
+        as a DNF (the judge's 'dnf', handled as any other). -> the events to handle after evs."""
         if 'start' in evs:
             holder['watch'] = True
+            holder['camera_checked'] = (rules or {}).get('camera') == 'cockpit'
             return []
         if not holder.get('watch') or j.state != 'running':
             return []
@@ -1652,6 +1717,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         if not what:
             return []
         holder['watch'] = False
+        holder['camera_checked'] = False
         waiting.note('%s: not allowed by the event, during the stage: %s (DNF)' % (j.ch.get('id') or 'run', ', '.join(what)))
         return j.disqualify(said("%s changed during the stage: not as the event allows", ', '.join(what)))
 

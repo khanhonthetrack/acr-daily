@@ -1139,6 +1139,7 @@ CREATE TABLE IF NOT EXISTS casual_lobbies (
   weather TEXT NOT NULL,
   time    TEXT NOT NULL,
   langs   TEXT,                                  -- JSON list of language codes
+  camera  TEXT NOT NULL DEFAULT 'any',           -- any | cockpit
   state   TEXT NOT NULL DEFAULT 'open',          -- open | started | finished | closed
   created INTEGER NOT NULL,
   updated INTEGER NOT NULL,
