@@ -24,7 +24,8 @@ local K = require("hudkit")
 
 local M = {}
 local TAG = "[ACRDailyHud] "
-local DIR = (os.getenv("APPDATA") or ".") .. "\\ACR Daily\\"
+local DIR = rawget(_G, "ACRDAILY_DIR") or ((os.getenv("APPDATA") or ".") .. "\\ACR Daily\\")
+if not rawget(_G, "ACRDAILY_DIR") then local _f = io.open(DIR .. "dev-home.txt", "r") if _f then local _p = (_f:read("*l") or ""):gsub("%s+$", "") _f:close() if #_p > 0 then DIR = _p:gsub("[/\\]+$", "") .. "\\" end end end
 local FILE = DIR .. "ingame-hud.txt"
 local STALE_S = 3.0
 local AHEAD_S = 0.8              -- a running clock carried on at most this long past the app's last word

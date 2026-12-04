@@ -92,7 +92,8 @@ test('the league template: two rounds, the second one opening when the first clo
 test('the template: the cup\'s has no name, dates or season; the rally\'s no season', () => {
   assert.ok(!templateTable(CAT, 'cup').head.some((h) => ['Event', 'Opens', 'Closes', 'Season'].includes(h)));
   assert.ok(!templateTable(CAT, 'rally').head.includes('Season') && templateTable(CAT, 'rally').head.includes('Opens'));
-  assert.equal(templateTable(CAT, 'league').head.length, 22);
+  assert.equal(templateTable(CAT, 'league').head.length, 23);
+  assert.ok(templateTable(CAT, 'league').head.includes('Camera'));
   assert.ok(templateCsv(CAT).startsWith('\ufeffEvent,Opens,'), 'the BOM that makes Excel read UTF-8');
 });
 

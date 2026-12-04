@@ -28,7 +28,7 @@ local TAG = "[ACRDailyStopSave] "
 local function log(fmt, ...) print(TAG .. string.format(fmt, ...) .. "\n") end
 
 local S = {ready = false, why = "not loaded"}
-local FILE = (os.getenv("APPDATA") or ".") .. "\\ACR Daily\\ingame-stopsave.json"
+local FILE = (rawget(_G, "ACRDAILY_DIR") or ((os.getenv("APPDATA") or ".") .. "\\ACR Daily\\")) .. "ingame-stopsave.json"
 
 local SIG = {
     -- (each unique in acr.exe 26756580, its calls' and globals' offsets left out: tools in mod/native/README.md)

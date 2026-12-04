@@ -1469,6 +1469,12 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
   }
   const hide = activeHide(ev, l.kind, now);
   if (hide && older(v, hiddenMinApp(env))) return err(`this event's details are hidden: it needs ACR Daily ${hiddenMinApp(env)} or newer`, 426);
+  const evRules = JSON.parse(ev.rules || '{}') || {};
+  if (evRules.camera === 'cockpit' && (action === 'start' || action === 'begin' || action === 'stage' || action === 'reveal')) {
+    if (env.COCKPIT_MIN_APP && older(v, env.COCKPIT_MIN_APP)) {
+      return err(`this event requires cockpit camera: it needs ACR Daily ${env.COCKPIT_MIN_APP} or newer`, 426);
+    }
+  }
   if (action === 'reveal') {                              // DRIVE on a hidden event: its set-up, to set the rally up (src/hidden.js)
     if (now < ev.opens) return err('the event is not open yet', 409);
     if (now >= ev.closes && !entry) return err('the event is closed', 409);
@@ -1551,6 +1557,9 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
     if (no2 !== entry.done) return err(`expected SS${entry.done + 1}`, 409);
     // its start first (SS1: the entry's start; later ones: begin), as the app sends them: each stage's first start counts
     if (entry.on_stage !== no2) return err(`SS${no2 + 1} not started: its start comes first`, 409);
+    if (evRules.camera === 'cockpit' && b.cameraChecked !== true) {
+      return err('cockpit camera verification required: keep the ACR Daily mod running and drive in cockpit view', 422);
+    }
     if (!(timeMs > 0 && timeMs < 4 * 3600000) || !(penMs >= 0 && penMs < 3600000)) return err('no official result from the game');
     const st = JSON.parse(ev.stages)[no2];
     const route = st && await env.DB.prepare('SELECT length FROM routes WHERE track = ?').bind(st.track).first();
