@@ -273,6 +273,14 @@ class Speaking(unittest.TestCase):
         self.assertIsNone(self.b.step(now + 0.5, 80))          # (still talking)
         self.assertTrue(self.b.talking(now + 0.5))
 
+    def test_no_big_save_after_the_car_stopped(self):
+        now = self.t[0]
+        self.b.push('big_moment', now)
+        self.b.push('losing', now)
+        self.b.push('stop', now)
+        self.assertEqual(self.b.step(now, 80), 'stop')
+        self.assertFalse([p for p in self.b.pending if p['event'] in ('big_moment', 'losing')])
+
     def test_an_important_moment_cuts_chat_short(self):
         now = self.t[0]
         self.b.push('colour_chat', now, prio=1)
@@ -1040,6 +1048,42 @@ class TvPlus(unittest.TestCase):
             self.assertTrue(b._fact(c, 100.0))
             self.assertIn(b.pending[0]['event'], ('fact_rank', 'colour_fact_rank'))
             self.assertEqual(b.pending[0]['vals']['RANK'], 34)
+
+
+class TvWatchFixes4Dec(unittest.TestCase):
+    """The 2 Dec TV list, fixed 4 Dec 2026: the split's word fits its gap, a chat never names another day."""
+
+    def test_split_word_fits_the_gap(self):
+        small, mild, grave = "That's {GAP}. A small mistake, maybe.", '{GAP} down. Still plenty of stage.', \
+            '{GAP}. A lot to claw back.'
+        self.assertTrue(cm.split_tone_ok(small, 1500))
+        self.assertFalse(cm.split_tone_ok(small, 12400))
+        self.assertTrue(cm.split_tone_ok(mild, 5000))
+        self.assertFalse(cm.split_tone_ok(mild, 9000))
+        self.assertFalse(cm.split_tone_ok(grave, 1000))
+        self.assertTrue(cm.split_tone_ok(grave, 9000))
+        self.assertTrue(cm.split_tone_ok('anything else', 9000))
+        self.assertTrue(cm.split_tone_ok(small, None))
+
+    def test_one_move_said_once_whatever_its_phase(self):
+        a = {'to': 1, 'at': 10.0, 'phase': 'notice', 'name': 'fiston38'}
+        b = dict(a, at=18.0, phase='leaving')
+        self.assertEqual(cm.move_key(a), cm.move_key(b))
+        self.assertNotEqual(cm.move_key(a), cm.move_key(dict(a, to=2)))
+        self.assertIsNone(cm.move_key(None))
+
+    def test_a_chat_never_says_another_day(self):
+        bo = cm.Booth.__new__(cm.Booth)
+        wed_evening = time.struct_time((2026, 12, 2, 19, 30, 0, 2, 336, 0))
+        bo.today = lambda: wed_evening
+        sc = lambda *t: {'lines': [{'t': x} for x in t]}
+        self.assertTrue(bo._wrong_day(sc("It's only Tuesday.", 'Indeed.')))
+        self.assertFalse(bo._wrong_day(sc('Wednesday already, Jimmie.')))
+        self.assertTrue(bo._wrong_day(sc('Nice Halloween costume, David.')))
+        self.assertTrue(bo._wrong_day(sc('Good morning, Jimmie!')))
+        self.assertFalse(bo._wrong_day(sc('A quick stage, this.')))
+        bo.today = lambda: time.struct_time((2026, 12, 1, 8, 30, 0, 1, 335, 0))
+        self.assertFalse(bo._wrong_day(sc('Good morning, Jimmie!', "It's only Tuesday.")))
 
 
 class InterviewAndRadio(unittest.TestCase):

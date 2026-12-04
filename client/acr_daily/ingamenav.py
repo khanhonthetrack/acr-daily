@@ -74,6 +74,9 @@ class MenuInputs:
         self._raw = {}                       # jid -> (buttons, hat) last read (_note)
         self._all_ids = {}                   # every controller: jid -> 'vid:pid'
         self._joy_ids, self._joy_at, self._joy_busy = {}, -1e9, False
+        # (winmm's joystick calls one at a time: the scan's joyGetDevCapsW on its thread while poll's joyGetPosEx ran
+        # crashed inside a wheel's driver, 4 Dec 2026, crash.txt "access violation" at look. poll never waits for it)
+        self._winmm_lock = threading.Lock()
         try:
             self.winmm = ctypes.windll.winmm
         except Exception:
@@ -98,7 +101,9 @@ class MenuInputs:
             try:
                 caps = ctypes.create_string_buffer(728)
                 for jid in range(16):
-                    if self.winmm.joyGetDevCapsW(jid, caps, 728) == 0:
+                    with self._winmm_lock:
+                        got = self.winmm.joyGetDevCapsW(jid, caps, 728)
+                    if got == 0:
                         mid, pid = struct.unpack_from('<HH', caps.raw, 0)
                         every[jid] = '%04x:%04x' % (mid, pid)
                         for action, vid, ppid, button in self.binds:
@@ -159,7 +164,13 @@ class MenuInputs:
         info = _JOYINFOEX(dwSize=ctypes.sizeof(_JOYINFOEX), dwFlags=0x80 | 0x40)   # JOY_RETURNBUTTONS | JOY_RETURNPOV
         try:
             for jid, name in list(getattr(self, '_all_ids', {}).items()):
-                if self.winmm.joyGetPosEx(jid, ctypes.byref(info)) != 0:
+                if not self._winmm_lock.acquire(blocking=False):
+                    break                                        # (the scan is in the driver: next tick)
+                try:
+                    got = self.winmm.joyGetPosEx(jid, ctypes.byref(info))
+                finally:
+                    self._winmm_lock.release()
+                if got != 0:
                     continue
                 self._note(jid, name, info.dwButtons, info.dwPOV)
                 for action, b in self._joy_ids.get(jid, ()):
