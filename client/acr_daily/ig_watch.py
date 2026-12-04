@@ -1434,8 +1434,11 @@ def overlay(ig):
     else:
         waiting = w.why_waiting(rows)
         if (not any(r.get('driver') for r in rows) or getattr(w, 'start_parked', False)) and g == 'full':
-            # (nobody to show: the studio in the middle of the screen, the classification and the stage in turn)
-            mid = row(sp(fill=1), _studio(w, entries, now, waiting), sp(fill=1))
+            # (nobody to show: the studio in the middle of the screen, the classification and the stage in turn; the
+            # drivers' poll in its place while the booth talks it through: it was said over the results page with no
+            # poll on screen, the user, 4 Dec 2026)
+            poll = tvshow._middle_right(a, w, now, kit) if getattr(w, 'tv', False) else None
+            mid = row(sp(fill=1), poll if poll is not None else _studio(w, entries, now, waiting), sp(fill=1))
             # (a driver's team radio over the studio too: a message recalled in a quiet moment had no card, the user,
             # 2 Dec 2026: "if commentars recall a voice message, let it show team radio - it doesnt show yet")
             studio = col(row(sp(fill=1), col(_bug(w, now, False, bool(rows)),
@@ -1676,7 +1679,7 @@ def _fetch_routes(ig, key, no, crew=None):
                 cache[track] = api.route(track)
             except Exception:
                 cache[track] = None              # (none: watched without it, as before)
-        _c().ui(a.root, lambda: start_ranked(ig, key, no, routes_ready=True, crew=crew))
+        _c().ui(a.root, lambda: start_ranked(ig, key, no, routes_ready=True, **({'crew': crew} if crew else {})))
     import threading
     threading.Thread(target=go, daemon=True, name='ranked-routes').start()
     return True

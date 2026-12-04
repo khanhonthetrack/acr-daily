@@ -172,8 +172,14 @@ class Spotting(unittest.TestCase):
         """The relay keeps a car that stopped mid-stage there, standing: "that run's over", once (the TV test, 1 Dec
         2026: "No one on the stage" instead); not for a car standing at the finish."""
         frames = [car(progress=0.12 + i * 0.0001, ms=60000 + i * 100, pose=(i * 2.0, 0, 0, 0, 0, 0)) for i in range(5)]
-        frames += [car(progress=0.1205, ms=60500, standing=True)] * 5
-        self.assertEqual(self.run_ticks(frames).count('retired'), 1)
+        frames += [car(progress=0.1205, ms=60500, standing=True)] * 60
+        self.assertEqual(self.run_ticks(frames, dt=0.5).count('retired'), 1)
+        # (a pause or a spin: standing a moment, then on again: no "That's the end of their run", the 2 Dec watch)
+        self.s = cm.Spotter()
+        moment = [car(progress=0.12 + i * 0.0001, ms=60000 + i * 100, pose=(i * 2.0, 0, 0, 0, 0, 0)) for i in range(5)]
+        moment += [car(progress=0.1205, ms=60500, standing=True)] * 20
+        moment += [car(progress=0.1206 + i * 0.0001, ms=60600 + i * 100, pose=(i * 2.0, 0, 0, 0, 0, 0)) for i in range(5)]
+        self.assertNotIn('retired', self.run_ticks(moment, dt=0.5))
         self.s = cm.Spotter()
         done = [car(progress=0.99, ms=298000, fin_ms=299000), car(progress=1.0, ms=299000, fin_ms=299000),
                 car(progress=1.0, ms=299000, fin_ms=299000, standing=True)]

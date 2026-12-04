@@ -88,6 +88,7 @@ STOP_END_PROG = 0.97              # a car stopped past this much of the stage: a
 STUDIO_ROLE_GAP_S = 600.0        # a driver's own studio line (top, second, stretch...): not again within this
 STUDIO_PAGE_AGAIN_S = 150.0      # a studio page talked through: not again (come back up) within this
 PRE_INTRO_GAP_S = 240.0          # Ava's word on the stage over a car at its start line: not again within this
+RETIRE_STAND_S = 25.0            # a car standing mid-stage this long (no finish): their run over ('retired')
 TWITCH_SUB_GAP_S = 240.0         # "...and a Twitch subscriber!" after a subscriber's name: at most this often,
 TWITCH_SUB_P = 0.6                # this often
 NAME_GAP_S = 90.0                # ...the same driver's name not again within this (but for their start, away, finish)
@@ -899,8 +900,14 @@ class Spotter:
         standing = bool(snap.get('standing'))
         # (standing mid-stage, no finish: their run is over, the relay keeps the car where it stopped; the TV test, 1 Dec
         # 2026: a car stopped at 12 % then "No one on the stage", nothing about its end)
-        if standing and not c.get('standing') and not first and not c['fin'] and fin_none(snap) and \
-                0.02 < c['prog'] < 0.95 and not told.get('retired'):
+        # (...but only once it has stood RETIRE_STAND_S: a driver's game paused, or a spin, sends the car standing too, and
+        # "That's the end of their run" came before the car drove on to a finish, the TV watch of 2 Dec 2026)
+        if standing and not c.get('standing'):
+            c['stand_at'] = None if first else now
+        elif not standing:
+            c['stand_at'] = None
+        if standing and c.get('stand_at') is not None and now - c['stand_at'] >= RETIRE_STAND_S and not c['fin'] \
+                and fin_none(snap) and 0.02 < c['prog'] < 0.95 and not told.get('retired'):
             told['retired'] = now
             out.append('retired')
         c['standing'] = standing

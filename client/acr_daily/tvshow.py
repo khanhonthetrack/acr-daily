@@ -749,7 +749,8 @@ class Reporter:
         p = self.live.get('poll') or {}
         if p.get('n', 0) >= 2 and now - self.poll_at >= POLL_SHOW_GAP_S and now - show.since > 45.0 and \
                 director.clip is None and self.now is None and booth is not None and not booth.speaking(now) and \
-                not booth.studio_talk(now):    # (not between a studio page's names: the TV watch of 3 Dec 2026)
+                not booth.studio_talk(now) and \
+                not _menus(a):                 # (the game's own menus: nothing drawn, the poll said with no poll)
             self.poll_at, self.poll_until = now, now + POLL_SHOW_S
             booth.push('poll_intro', now, prio=6, exp=5.0)
             booth.push('poll_talk', now + 0.001, prio=5, chain=True, exp=14.0)
@@ -1009,6 +1010,16 @@ def answers_on(w):
             and ch.get('stageNo') is not None:
         return 'event:%d/%d' % (int(ch['eventId']), int(ch['stageNo']))
     return None
+
+
+def _menus(a):
+    """The game in its own menus (a results screen, NEXT STAGE's): nothing of TV's is drawn there."""
+    ig = getattr(a, 'ingame_app', None)
+    f = getattr(ig, '_in_menus', None)
+    try:
+        return callable(f) and f() is True
+    except Exception:
+        return False
 
 
 def answers_ons(a, w):

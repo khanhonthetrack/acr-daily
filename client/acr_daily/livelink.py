@@ -42,6 +42,7 @@ RETRY_S = (2, 5, 10, 30)
 # batches: one held up a second once does not keep them a second behind) + MARGIN_MS; further at once when they come
 # later, closer only slowly (EASE_MS a second, within the WARP: no sudden catching up)
 PLAY_MIN_MS, PLAY_MAX_MS, PLAY_FIRST_MS = 60, 1000, 300
+WALL_WINDOW_S = 10.0     # their clock's 0 on this PC: the earliest over this long (LiveDriver.add)
 MARGIN_MS = 50
 LATE_KEEP = 40
 EASE_MS = 50
@@ -258,8 +259,18 @@ class LiveDriver:
                     gs[0].append(s[0])
                     gs[1].append(tuple(float(v) for v in g[i]))
         if self.trace.ms:
+            # their clock's 0 here: the earliest of the last WALL_WINDOW_S's batches (a network hiccup only adds), not of
+            # all time: a driver who paused mid-stage, or whose game clock runs slow, falls behind for good, and with
+            # WATCH's 5 s delay once further back than that the car froze and leapt at every batch to the end of their
+            # run ("lots of lagging and stuttering for some drivers", the user, 4 Dec 2026)
             w = now - self.trace.ms[-1] / 1000.0
-            self.start_wall = w if self.start_wall is None else min(self.start_wall, w)
+            walls = self.__dict__.get('_walls')
+            if walls is None:
+                walls = self._walls = collections.deque()
+            walls.append((now, w))
+            while walls and now - walls[0][0] > WALL_WINDOW_S:
+                walls.popleft()
+            self.start_wall = min(x[1] for x in walls)
         self.seen = now
 
     standing = False                 # a car standing on the stage: before the start, or stopped after the finish
@@ -384,13 +395,18 @@ class LiveDriver:
         d = getattr(self, '_delay', None)
         self._delay = want if d is None or want > d else max(want, d - EASE_MS * dt / 1000.0)
         target = (now - self.start_wall) * 1000.0 - self._delay
-        if self.play_ms is None or self._play_at is None or abs(target - self.play_ms) > SNAP_MS:
+        # (snapped to it only forwards: a target well behind, their clock's 0 moved later (add: a pause, a slow game
+        # clock), is reached by playing a little slow from where the car is shown, never a leap back along the road)
+        if self.play_ms is None or self._play_at is None or target - self.play_ms > SNAP_MS:
             self.play_ms = target
         elif dt > 0:
             err = target - (self.play_ms + dt)
             self.play_ms += dt * (1.0 + max(-WARP, min(WARP, err / WARP_MS)))
+        # (never further than their data reaches: run on past it while they were paused, the clock was then seconds
+        # ahead of where the car could be shown)
+        self.play_ms = min(self.play_ms, self.trace.ms[-1] + AHEAD_MS)
         self._play_at = now
-        return min(self.play_ms, self.trace.ms[-1] + AHEAD_MS)
+        return self.play_ms
 
     def motion(self, now):
         """(pose, its rate per second) where they are drawn now, or None: (x, y, z, heading, pitch, roll) and the same
