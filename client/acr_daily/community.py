@@ -927,6 +927,13 @@ def install(game, man, zip_path, force=False, say=None, progress=None):
 def _install(game, man, zip_path, clash, say, tell):
     reg = man.get('registry')
     tools = registry_tools(game, reg, say) if reg else None       # (before anything changes: the tools to pack it)
+    if not reg and man.get('tools'):
+        # (a pack that gets Rally Weekend calendars of ours on the PC, stagecalendars.PACKS: Albert Palahí's Tossa.
+        # Sando's tools for them, unless on the PC already; without them it installs all the same, Free Practice only)
+        try:
+            registry_tools(game, {'tools': man['tools']}, say)
+        except CommunityError:
+            pass
     if reg:
         keep_registry(reg, zip_path)                            # (its stage lists, kept on this PC: checked first)
     if man.get('assemble'):
@@ -1047,8 +1054,9 @@ def uninstall(game, item_id):
         except CommunityError:
             if not _registry_members(game, it['registry']):
                 _drop_registry(game, it['registry'])
-    from . import stageswitch
+    from . import stageswitch, stagecalendars
     stageswitch.forget(game, 'acrdaily', gone)            # (taken out while hidden: its parked copies go too)
+    stagecalendars.drop_orphans(game)                     # (Tossa's Rally Weekend calendars of ours: with it)
     if left:
         raise CommunityError('files', "couldn't take out %s" % ', '.join(left))
     return gone

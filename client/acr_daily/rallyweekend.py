@@ -111,7 +111,8 @@ PRESETS = {'Alsace': 'AlsaceWeekendShort', 'Greece': 'GreeceWeekendShort', 'Mont
 # country.
 WRCG_RE = re.compile(r'^Wrcg([A-Z][a-z])[A-Za-z0-9]*$')
 WRCG_LOCATIONS = {'Es': 'WrcgSpain', 'Fr': 'WrcgFrance', 'Gr': 'WrcgGreece', 'It': 'WrcgItaly', 'Ke': 'WrcgKenya',
-                  'Mx': 'WrcgMexico', 'De': 'WrcgGermany', 'Pt': 'WrcgPortugal', 'Se': 'WrcgSweden'}
+                  'Mx': 'WrcgMexico', 'De': 'WrcgGermany', 'Pt': 'WrcgPortugal', 'Se': 'WrcgSweden',
+                  'To': 'WrcgCostaBravaRally'}          # (Albert Palahí's Tossa de Mar: his pack's own location)
 
 
 # A community stage built with acr-extrastages (ACR DAILY's London AcrXsLn02r0FullForward, Hattori Rally's Lousã
@@ -146,7 +147,9 @@ def location_preset(stage_id):
     m = WRCG_RE.match(s)
     if m:
         from . import settings                    # (late: settings isn't needed by the rest of this module)
-        loc = (settings.load().get('wrcgLocations') or {}).get(s) or WRCG_LOCATIONS.get(m.group(1))
+        st = settings.load()
+        loc = (st.get('wrcgLocations') or {}).get(s) or (st.get('palahiLocations') or {}).get(s) \
+            or WRCG_LOCATIONS.get(m.group(1))
         return loc + 'WeekendShort' if loc else None
     return None
 LENGTHS = ['Short', 'Medium', 'Long']        # the game's presets for 1, 2 and 3 days (more days: Long)

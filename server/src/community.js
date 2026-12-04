@@ -287,7 +287,8 @@ const PALAHI_TOSSA = {
   description: 'The GI-682 between Tossa de Mar and Sant Feliu de Guíxols, from a LiDAR scan: a narrow road that '
     + 'twists along the Costa Brava cliffs, the sea on one side and rock on the other. This free demo has one stage, '
     + 'Rosamar - Sant Feliu (Tram Nord); all six are on his Patreon in early access. In the game it is under Costa Brava '
-    + 'Rally, in Free Practice. INSTALL downloads it from his site (3.2 GB).',
+    + 'Rally, in Free Practice and Rally Weekend (the app adds its calendars on your PC). INSTALL downloads it from his '
+    + 'site (3.2 GB).',
   author: 'Albert Palahí',
   location: 'Costa Brava Rally',
   surface: 'Tarmac',
@@ -310,6 +311,8 @@ const PALAHI_TOSSA = {
       ['utoc', 2030856, '77d93d448c93d2949e4932cd88a74fbb6cd3a1d85b4f37e6405ade0c46b9c7d7']].map(([x, size, sha256]) => ({
       name: `tossasantfeliudemo_P.${x}`, from: `ACR Tossa Sant Feliu DEMO Installer v0.9.2/paks/tossasantfeliudemo_P.${x}`,
       size, sha256 })),
+    // (Sando's tools, unless on the PC already: the app makes its Rally Weekend calendars with them, stagecalendars.py)
+    tools: STAGE_EXPORTER.base.download,
   },
 };
 

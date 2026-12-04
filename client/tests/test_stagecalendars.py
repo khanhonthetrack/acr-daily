@@ -118,7 +118,7 @@ class Built(unittest.TestCase):
         self.paks = os.path.join(self.game, 'acr', 'Content', 'Paks')
         self.mods = os.path.join(self.paks, '~mods')
         os.makedirs(self.mods)
-        for n in ('global.utoc', 'global.ucas'):
+        for n in ('global.utoc', 'global.ucas', 'pakchunk0-Windows.utoc', 'pakchunk0-Windows.ucas'):
             open(os.path.join(self.paks, n), 'wb').close()
         for x in sc.EXTS:
             with open(os.path.join(self.mods, sc.PACK + '.' + x), 'wb') as f:
@@ -136,10 +136,10 @@ class Built(unittest.TestCase):
     def fake(self, args, what):
         self.runs.append((os.path.basename(args[0]), args[1]))
         if args[1] == 'to-legacy':
-            assert args[-2].endswith('paks') or args[-2] == self.paks, args
-            if args[-2] == self.paks:                     # (the game's own: never our calendars in its folder)
-                assert not os.path.exists(os.path.join(self.mods, sc.NAME + '.utoc')) and \
-                    not os.path.exists(os.path.join(self.paks, sc.NAME + '.utoc'))
+            assert args[-2].endswith('paks') or args[-2].endswith('game'), args
+            if args[-2].endswith('game'):                 # (the game's own containers only: no mod's, none of ours)
+                got = sorted(os.listdir(args[-2]))
+                assert got == ['global.ucas', 'global.utoc', 'pakchunk0-Windows.ucas', 'pakchunk0-Windows.utoc'], got
             for rel in sc.TABLES.values():
                 p = os.path.join(args[-1], *rel.split('/')) + '.uasset'
                 os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -216,6 +216,81 @@ class Built(unittest.TestCase):
                 os.remove(os.path.join(self.mods, n))                      # (its last stage taken out: no pack)
         self.assertIsNone(sc.build(self.game, self.tool, run=self.fake))
         self.assertEqual([n for n in os.listdir(self.mods) if n.startswith(sc.NAME)], [])
+
+
+class Tossa(Built):
+    """Albert Palahí's Tossa de Mar (a pack of his made with Stage Exporter's tools: the same tables, Free Practice
+    only): its own calendars of ours, beside his pack (in Paks, where his installer puts it), his text kept."""
+
+    def setUp(self):
+        super().setUp()
+        self.spec = sc.PACKS['palahi']
+        for x in sc.EXTS:
+            os.remove(os.path.join(self.mods, sc.PACK + '.' + x))
+            with open(os.path.join(self.paks, self.spec['pack'] + '.' + x), 'wb') as f:
+                f.write(b'tossa ' + x.encode())
+        p = mock.patch(__name__ + '.tracks', lambda: asset([
+            {'Name': 'WrcgTossa', 'Value': [ref('TracksLocations', 'WrcgCostaBravaRally', 'Location'),
+                                            {'Name': 'Variants', 'Value': [ref('TracksVariants', 'WrcgTossaNord')]},
+                                            {'Name': 'RaceEventTypes', 'Value': [ref('RaceEventTypes', 'FreePractice')]}]},
+        ], ['WrcgCostaBravaRally', 'WrcgTossa', 'FreePractice', '/Script/Engine']))
+        p.start()
+        self.addCleanup(p.stop)
+        p = mock.patch(__name__ + '.locations', lambda: asset([
+            {'Name': 'WrcgCostaBravaRally', 'Value': [
+                {'Name': 'Name', 'Flags': 0, 'HistoryType': 'None', 'CultureInvariantString': 'Costa Brava Rally', 'Value': None},
+                {'Name': 'HistoryAndTrivia', 'Flags': 0, 'HistoryType': 'None', 'Value': None,
+                 'CultureInvariantString': 'His own words.'}]},
+        ], ['WrcgCostaBravaRally', '/Script/Engine']))
+        p.start()
+        self.addCleanup(p.stop)
+
+    def test_made_beside_his_pack_his_words_kept(self):
+        added = sc.build(self.game, self.tool, run=self.fake, kind='palahi')
+        self.assertEqual(added, ['WrcgCostaBravaRallyWeekendShort', 'WrcgCostaBravaRallyWeekendMedium',
+                                 'WrcgCostaBravaRallyWeekendLong'])
+        self.assertTrue(all(os.path.isfile(os.path.join(self.paks, self.spec['name'] + '.' + x)) for x in sc.EXTS))
+        self.assertEqual(sc.present(self.game, 'palahi'), [self.paks])
+        self.assertEqual(sc.present(self.game), [])                                   # (Stage Exporter's: none)
+        self.assertFalse(sc.stale(self.game, 'palahi'))
+        loc = self.written['DT_TracksLocations.uasset']['Exports'][0]['Table']['Data'][0]
+        self.assertEqual(sc._prop(loc, 'HistoryAndTrivia')['CultureInvariantString'], 'His own words.')
+        cal = next(r for r in self.written['DT_RallyWeekendCalendarPreset.uasset']['Exports'][0]['Table']['Data']
+                   if r['Name'] == 'WrcgCostaBravaRallyWeekendShort')
+        self.assertEqual(sc._prop(cal, 'PresetDescription')['CultureInvariantString'], self.spec['text'])
+        self.assertEqual(sc._prop(cal, 'Name')['CultureInvariantString'], 'Costa Brava Rally - 1 day')
+        self.assertEqual(settings.load()['palahiLocations'], {'WrcgTossaNord': 'WrcgCostaBravaRally'})
+        from acr_daily import stageswitch                    # (the stage switch shows and hides ours with his pack)
+        self.assertEqual(stageswitch._group_of(self.spec['name'] + '.utoc'), 'palahi')
+        self.assertTrue(sc.remove_all(self.game))
+        self.assertEqual(sc.present(self.game, 'palahi'), [])
+        self.assertNotIn('palahiCalendars', settings.load())
+
+    def test_gone_with_his_pack_kept_while_hidden(self):
+        sc.build(self.game, self.tool, run=self.fake, kind='palahi')
+        self.assertEqual(sc.drop_orphans(self.game), [])                          # (his pack there: kept)
+        for x in sc.EXTS:                                                         # (hidden by the stage switch)
+            os.rename(os.path.join(self.paks, self.spec['pack'] + '.' + x),
+                      os.path.join(self.paks, self.spec['pack'] + '.' + x + '.acrdaily-off'))
+        self.assertEqual(sc.drop_orphans(self.game), [])
+        self.assertEqual(sc.present(self.game, 'palahi'), [self.paks])
+        for x in sc.EXTS:                                                         # (uninstalled)
+            os.remove(os.path.join(self.paks, self.spec['pack'] + '.' + x + '.acrdaily-off'))
+        self.assertEqual(sc.drop_orphans(self.game), ['palahi'])
+        self.assertEqual(sc.present(self.game, 'palahi'), [])
+
+    def test_its_rally_weekend_preset(self):
+        from acr_daily import rallyweekend as rw
+        with mock.patch.object(settings, 'load', return_value={}):
+            self.assertEqual(rw.location_preset('WrcgTossaNord'), 'WrcgCostaBravaRallyWeekendShort')
+        with mock.patch.object(settings, 'load', return_value={'palahiLocations': {'WrcgTossaNord': 'WrcgTossaX'}}):
+            self.assertEqual(rw.location_preset('WrcgTossaNord'), 'WrcgTossaXWeekendShort')
+
+    # (the rest: Built's, on Stage Exporter's pack)
+    test_made_beside_the_pack_and_made_again_when_it_changes = None
+    test_made_again_after_a_game_update_with_its_mappings = None
+    test_one_that_cant_be_made_is_taken_out = None
+    test_left_alone_while_the_set_is_hidden_and_gone_with_the_pack = None
 
 
 if __name__ == '__main__':
