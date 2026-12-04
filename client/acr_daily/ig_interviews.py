@@ -60,6 +60,11 @@ def refresh(ig):
                 r = a.api.comments_live(cid) or {}
                 by[cid] = [x for x in r.get('answers') or () if isinstance(x, dict) and x.get('voice')]
             m['by'] = by
+            # (a message deleted on the server (its daily over: comments.js voiceCleanup) is gone from the list: and
+            # stopped if it was playing)
+            live = {x.get('voice') for xs in by.values() for x in xs}
+            if now_playing() is not None and now_playing() not in live:
+                stop()
             m.pop('error', None)
         except Exception as e:
             m['error'] = str(e)
@@ -136,6 +141,18 @@ def now_playing():
 
 
 # ---------------------------------------------------------------------- the page
+MONTHS = ('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec')
+
+
+def day_words(cid):
+    """'2026-12-04/1' -> '4 DEC 2026' (the daily's date, UTC)."""
+    try:
+        y, mo, d = str(cid).split('/')[0].split('-')
+        return ('%d %s %s' % (int(d), _(MONTHS[int(mo) - 1]), y)).upper()
+    except (ValueError, IndexError):
+        return str(cid).split('/')[0]
+
+
 def _answer(x):
     from . import questionnaire
     q = questionnaire.by_id(x.get('q')) if x.get('q') else None
@@ -191,7 +208,8 @@ def page(ig):
     parts = [head]
     for slot, cid, d in days:
         ch = d.get('ch') or {}
-        title = row(chip('SS%d' % slot if isinstance(slot, int) else str(slot)), sp(12),
+        # (the date and which daily: the user, 4 Dec 2026, "should show the date and which dailies")
+        title = row(chip(_('DAILY %d') % int(slot) if str(slot).isdigit() else str(slot)), sp(10), chip(day_words(cid), fg=WHITE, bg='3A3A44'), sp(12),
                     txt(stage_name(ch).upper(), 24, 'bold', WHITE, va='c'), sp(12),
                     txt((ch.get('rally') or '').upper(), 16, 'semi', MUTED, va='c'), va='c', pad=[0, 18, 0, 10])
         parts.append(title)

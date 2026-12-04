@@ -68,6 +68,31 @@ class Interviews(unittest.TestCase):
             ig_interviews.click(ig, 'stop', '7')
             self.assertIsNone(ig_interviews.now_playing())
 
+    def test_a_deleted_message_leaves_the_page_and_stops(self):
+        ig = an_ig()
+        ig_interviews._playing.update(vid=7, until=time.monotonic() + 60, loading=False)
+        ig.app.api.comments_live.return_value = {'answers': []}      # (its daily over: deleted on the server)
+        with mock.patch('winsound.PlaySound'):
+            ig_interviews.opened(ig)
+            self.wait(ig)
+        self.assertEqual(ig.mem(ig_interviews.TAB)['by']['2026-12-04/1'], [])
+        self.assertIsNone(ig_interviews.now_playing())
+
+    def test_the_date_and_the_daily(self):
+        self.assertEqual(ig_interviews.day_words('2026-12-04/1'), '4 DEC 2026')
+
+    def test_watch_has_three_sub_tabs(self):
+        from acr_daily import ig_watchtabs, ingameapp
+        self.assertEqual([k for k, _w in ig_watchtabs.SUBS], ['watch', 'replay', 'interviews'])
+        self.assertNotIn('replay', dict(ingameapp.TABS))
+        self.assertNotIn('interviews', dict(ingameapp.TABS))
+        ig = an_ig()
+        ig.tab = 'interviews'
+        self.assertEqual(check(ig_watchtabs.bar(ig)), [])
+        self.assertEqual(ig_watchtabs.last(ig), 'interviews')
+        ig_watchtabs.click(ig, 'sub', 'replay')
+        self.assertEqual(ig.tab, 'replay')
+
     def test_signed_out(self):
         ig = an_ig()
         ig.app.s = {}

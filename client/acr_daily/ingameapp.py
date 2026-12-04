@@ -53,15 +53,18 @@ QUIZ_W, QUIZ_TOP = 860, 150             # the post-race interview over the stage
 # (championships, 1V1s, cups), WATCH (everyone on a stage now), COMMUNITY)
 TABS = (('home', _('HOME')), ('events', _('EVENTS'))) + (
     (('live', _('MULTIPLAYER')),) if liverally.ON else ()) + (
-    ('comp', _('ONLINE RALLIES')), ('watch', _('WATCH')),
-    ('interviews', _('INTERVIEWS')), ('replay', _('REPLAY')), ('community', _('COMMUNITY')),
+    ('comp', _('ONLINE RALLIES')), ('watch', _('WATCH')), ('community', _('COMMUNITY')),
     ('inbox', _('INBOX')), ('profile', _('PROFILE')), ('settings', _('SETTINGS')))
 # each tab's page (ig_<name>.py); 'daily' and 'tt' are EVENTS' sub-tabs, each its own page still
 PAGES = {'home': 'ig_home', 'events': 'ig_events', 'daily': 'ig_daily', 'tt': 'ig_tt', 'copilot': 'ig_copilot', 'casual': 'ig_casual',
-         'live': 'ig_ranked', 'comp': 'ig_comp', 'watch': 'ig_watchlist', 'interviews': 'ig_interviews', 'community': 'ig_community', 'inbox': 'ig_inbox',
+         'live': 'ig_ranked', 'comp': 'ig_comp', 'watch': 'ig_watchlist', 'interviews': 'ig_interviews',
+         'watchtabs': 'ig_watchtabs', 'community': 'ig_community', 'inbox': 'ig_inbox',
          'profile': 'ig_profile', 'settings': 'ig_settings', 'replay': 'ig_replay',
          'prep': 'ig_prep'}                 # (DRIVE's set-up screen: no tab of its own)
 EVENT_SUBS = ('daily', 'tt', 'copilot')
+# WATCH's sub-tabs (the user, 4 Dec 2026: "Inside Watch you can have three tabs. One is LIVE. Next is REPLAY (instead of
+# having 2 separate pages). The third one can be interviews"): ig_watchtabs.py; 'watch' itself is LIVE's page
+WATCH_SUBS = ('watch', 'replay', 'interviews')
 FIRST_TAB = 'home'                      # (where ACR DAILY opens, as the app's window: HOME)
 
 
@@ -640,13 +643,18 @@ class InGameApp:
 
     def head_tab(self):
         """The header's tab lit for the page on screen (EVENTS for its sub-tabs)."""
-        return 'events' if self.tab in EVENT_SUBS else self.tab
+        if self.tab in EVENT_SUBS:
+            return 'events'
+        return 'watch' if self.tab in WATCH_SUBS else self.tab
 
     def _sub_of(self, tab):
         """EVENTS opens on its sub-tab last shown (ig_events.py)."""
         if tab == 'events':
             from . import ig_events
             return ig_events.last(self)
+        if tab == 'watch':                        # (WATCH: its sub-tab last shown, ig_watchtabs.py)
+            from . import ig_watchtabs
+            return ig_watchtabs.last(self)
         return tab
 
     def nav_tick(self):
@@ -874,6 +882,9 @@ class InGameApp:
         if self.tab in EVENT_SUBS and not self.prep:   # (EVENTS: its DAILIES / TIME TRIAL bar over the page)
             from . import ig_events
             body = col(ig_events.bar(self), body)
+        elif self.tab in WATCH_SUBS and not self.prep:   # (WATCH: its LIVE / REPLAY / INTERVIEWS bar)
+            from . import ig_watchtabs
+            body = col(ig_watchtabs.bar(self), body)
         if getattr(m, 'OWN_SCROLL', False) and body.get('fill'):   # (its lists scroll on their own: ig_comp)
             return col(self.header(), rule(pad=[0, 14, 0, 0]), self.status(), self.card_bar(), sp(h=18), body)
         return col(self.header(), rule(pad=[0, 14, 0, 0]), self.status(), self.card_bar(), sp(h=18),
