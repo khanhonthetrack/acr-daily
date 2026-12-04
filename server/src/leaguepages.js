@@ -707,7 +707,8 @@ export function leaguePage(id, env, meta = {}) {
     // (a phone: Points and Wins after the name, the rounds sideways after them: as the event's standings)
     var phone=NARROW.matches;t.className=phone?'phone':'';
     function row(tr,c){(phone?[c.pos,c.drv,c.pts,c.wins]:[c.pos,c.drv]).concat(c.rs,phone?[]:[c.wins,c.pts]).forEach(function(x){tr.appendChild(x)})}
-    var h=el('tr');row(h,{pos:el('th',null,${tq('Pos')}),drv:el('th',null,e.crew?${tq('Driver / co-driver')}:${tq('Driver')}),wins:el('th','r',${tq('Wins')}),pts:el('th','r',${tq('Points')}),
+    // (no e here: the event page's "Driver / co-driver" header threw on every league with a season, and the drivers list below never filled)
+    var h=el('tr');row(h,{pos:el('th',null,${tq('Pos')}),drv:el('th',null,${tq('Driver')}),wins:el('th','r',${tq('Wins')}),pts:el('th','r',${tq('Points')}),
       rs:evs.map(function(e,i){var th=el('th','r');var a=el('a',null,F(${tq('R{0}')},i+1));a.href='/e/'+e.id;a.title=e.name;th.appendChild(a);return th})});t.appendChild(h);
     if(!rows.length){var tr=el('tr'),td=el('td','empty',s.events.length?${tq('No results yet.')}:${tq('No events in this season yet.')});td.colSpan=4+evs.length;tr.appendChild(td);t.appendChild(tr)}
     rows.forEach(function(p){var tr=el('tr',p.rank===1?'p1':'');var d=el('td','drv');flag(d,p.country);teamTag(d,p);driverName(d,p);
