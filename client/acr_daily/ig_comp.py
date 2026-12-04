@@ -23,7 +23,8 @@ from .i18n import N_, _, n_
 from .ingamekit import (BAD, BG, banner, COLOUR, FG2, FOCUS, GOOD, LINE2, MUTED, PANEL, PANEL2, SOFT, WHITE, box, btn, chip, col,
                         edit, empty, fmt_ms, img, kicker, line_row, link, picture, primary, quiet, row, scroll, size,
                         pick_list, sp, stack, tab_id, tabs, txt)
-from .leagueui import EMPTY, _left, event_figures, hidden_text, hidden_what, listed_order, tab_of
+from .leagueui import (EMPTY, _left, budget_line, budget_refusal, event_figures, hidden_text, hidden_what, listed_order,
+                       tab_of)
 from .tabsui import COMP, challenge_text, result_text
 from . import leagues
 
@@ -347,6 +348,9 @@ def event_detail(ig, ev, w, now, photo=True):
     info = col(row(*kick),
                txt(ev.get('car') or entry.get('car') or ev.get('carClass') or '', 22, 'semi', WHITE, pad=[0, 6, 0, 0]),
                txt(text, 18, 'semi', fg, pad=[0, 4, 0, 0]),
+               # (a season's team budget: the team's credits, the entry and the repairs' price)
+               txt(budget_line(ev), 16, 'semi', BAD if budget_refusal(ev) else SOFT, wrap=True, pad=[0, 4, 0, 0])
+               if budget_line(ev) else None,
                txt(hint, 16, 'medium', MUTED, wrap=True, pad=[0, 4, 0, 0]) if hint else None,
                # (the car, tyres and livery: DRIVE's own set-up screen, ig_prep.py: the page kept clean)
                row(event_action(ig, ev, now), sp(fill=1), figures, pad=[0, 16, 0, 0]),
@@ -1357,7 +1361,8 @@ def drive(ig, eid):
         return
     entry = ev.get('entry') or {}
     car = (leagues.car_of(ev, entry.get('car')) if entry.get('car') else None) or a._league_car(ev)
-    if ev.get('locked') or not car:            # (its code asked for; or "pick your car first": the app's own)
+    if ev.get('locked') or not car or budget_refusal(ev):   # (its code asked for; "pick your car first"; the team
+        # can't pay the entry: the app's own)
         a.league_drive(eid)
         return
     if ev.get('hidden') and not ev.get('revealed'):

@@ -415,6 +415,10 @@ class InGameApp:
             self.text(id_, words)
         elif what == 'drive':
             self.drives.answer(rest)
+        elif what == 'service':                    # (a team budget's service park: drive.lua service_tick)
+            f = getattr(self.app, 'league_service', None)
+            if f:
+                f(rest)
         elif what == 'tab':                       # (Q / E in the game, as its own menu's tabs: appui.lua)
             self.switch_tab(-1 if rest.strip() == 'prev' else 1)
         elif what == 'focus':                     # (the button the keyboard / wheel / pad is on: across())
@@ -854,8 +858,20 @@ class InGameApp:
                 'quiz': self._quiz_state(),        # (the interview over the stage: its TYPE opens that box for it)
                 # (an event without driving aids, its run on the start line: the mod switches them off, main.lua)
                 'aidsOff': 1 if self._aids_off() else 0,
+                # (a league season's team budget: the Service Park's repair time its credits buy, drive.lua service_tick)
+                'service': self._service(),
                 # (the game started by the app with its set-up in the save: its stages count, appui.lua's own)
                 'own': int(saveslot.SET_UP_AT) if saveslot.SET_UP_AT else None}
+
+    def _service(self):
+        try:
+            from . import leagueui
+            run = getattr(self.app, 'league_run', None)
+            if not run or getattr(self.app, 'drive_target', None) != 'league':
+                return None
+            return leagueui.service_state(run, self.app._league_event(run['ev']['id']))
+        except Exception:
+            return None
 
     def _aids_off(self):
         try:

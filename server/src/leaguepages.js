@@ -718,7 +718,7 @@ export function leaguePage(id, env, meta = {}) {
         td.title=e.name+(c&&c.pos?': P'+c.pos+(c.classified?' ('+${tq('DNF')}+')':'')+(c.power?', '+F(${tq('Power Stage +{0}')},c.power):''):'')+(c&&c.dropped?' '+${tq('(dropped)')}:'');return td});
       row(tr,{pos:el('td','pos',String(p.rank)),drv:d,wins:el('td','r',String(p.wins)),pts:el('td','r tot',String(p.points)),rs:rs});t.appendChild(tr)});
     h.setAttribute('data-nopage','');paginate(t,'season'+s.id+'|'+(g?GSEL:''),tw);   // (30 a page: src/pager.js)
-    if(rows.length)scrollHint(tw,${tq('Swipe the table sideways for each round')});if(s.teamChamp&&l.teams)teamTable(box,l,s,evs)}
+    if(rows.length)scrollHint(tw,${tq('Swipe the table sideways for each round')});if(s.teamChamp&&l.teams)teamTable(box,l,s,evs);if(s.budget&&s.budget.teams)budgetTable(box,l,s)}
   function seasonForm(s){var box=$('sform');box.innerHTML='';var f=el('div','card');f.style.margin='14px 0';box.appendChild(f);
     add(f,el('h3',null,s?F(${tq('Edit {0}')},s.name):${tq('New season')}));
     var g=el('div','twocol');g.innerHTML='<label><span>${ts('Name')}</span><input type="text" id="sn" maxlength="60" placeholder="${ts('e.g. 2026 Autumn')}"></label>'+
@@ -738,11 +738,11 @@ export function leaguePage(id, env, meta = {}) {
     function vis(){[].forEach.call(f.querySelectorAll('.cust'),function(x){x.style.display=$('sp').value==='custom'?'':'none'});
       [].forEach.call(f.querySelectorAll('.custw'),function(x){x.style.display=$('sw').value==='custom'?'':'none'})}
     $('sp').onchange=function(){var p=PRESETS[this.value];if(p){$('st').value=p.table.join(', ');$('sf').value=String(p.finisher)}vis()};$('sw').onchange=vis;vis();
-    var tg=champFields(f,s&&s.teamChamp);
+    var tg=champFields(f,s&&s.teamChamp),bg=budgetFields(f,s&&s.budget&&s.budget.rules);
     var r=el('div','row');r.style.marginTop='14px';
     var sv=el('button','btn small',s?${tq('Save season')}:${tq('Make season')});sv.onclick=function(){sv.disabled=true;
       var w=$('sw').value,body={name:$('sn').value,points:{table:$('st').value,finisher:$('sf').value},power:w==='wrc'?POWER:w==='custom'?$('swt').value:[],drop:+$('sd').value};
-      if(tg)body.teamChamp=tg();
+      if(tg)body.teamChamp=tg();if(bg)body.budget=bg();
       api(s?'/api/seasons/'+s.id+'/edit':'/api/leagues/'+id+'/seasons',body).then(function(j){if(!s)SEL=j.id;load()},function(e){sv.disabled=false;msg('sfm',e.message)})};
     var cn=el('button','btn ghost small',${tq('Cancel')});cn.onclick=function(){box.innerHTML=''};add(r,sv,cn);
     if(s){var dl=el('button','btn danger small',${tq('Delete season')});dl.onclick=function(){if(!confirm(F(${tq('Delete {0}? Its events stay, as one-offs, with their results.')},s.name)))return;
@@ -905,6 +905,39 @@ const TEAMS_JS = () => `${CHAMP_JS()}
       l.teams.list.forEach(function(y){var o=el('option',null,y.name);o.value=String(y.id);$('tpt').appendChild(o)});
       b.onclick=function(){api('/api/seasons/'+s.id+'/teampenalty',{teamId:+$('tpt').value,points:+$('tpp').value,reason:$('tpr').value}).then(load,function(e){msg('tpm',e.message)})}}
     add(box,el('div','msg'));box.lastChild.id='tpm'}
+  // the season form's team budget (a league with teams: src/teambudget.js): -> a function giving its part of the body, or null
+  function budgetFields(f,b){if(!L.teams)return null;add(f,el('h3',null,${tq('Team budget')}),
+      el('p','note',${tq('Every team starts the season with the same credits. Each car’s entry and the repairs at the service parks are paid from them: a team that spends too much enters fewer cars later. Leave the first box empty for no budget.')}));
+    var g=el('div','twocol');g.innerHTML='<label><span>${ts('Each team’s credits at the start')}</span><input type="number" id="bst" min="100" step="100" placeholder="${ts('No budget')}"></label>'+
+      '<label class="bud"><span>${ts('A car’s entry in an event')}</span><input type="number" id="bfe" min="0" step="10"></label>'+
+      '<label class="bud"><span>${ts('A minute of repairs at a service park (0: free)')}</span><input type="number" id="bpm" min="0" step="1"></label>';
+    f.appendChild(g);$('bst').value=b?String(b.start):'';$('bfe').value=String(b?b.fee:1000);$('bpm').value=String(b?b.perMin:100);
+    function vis(){[].forEach.call(f.querySelectorAll('.bud'),function(x){x.style.display=$('bst').value?'':'none'})}$('bst').oninput=vis;vis();
+    return function(){return $('bst').value?{start:+$('bst').value,fee:+($('bfe').value||0),perMin:+($('bpm').value||0)}:null}}
+  // a season's team budget: each team's credits now, then every credit in and out (the staff: a grant or a fine)
+  function budgetTable(box,l,s){var B=s.budget;add(box,el('h3',null,${tq('Team budget')}),el('p','note',B.about));
+    var tw=el('div','tablewrap'),t=el('table');tw.appendChild(t);box.appendChild(tw);
+    var h=el('tr');add(h,el('th',null,${tq('Team')}),el('th','r',${tq('Cars entered')}),el('th','r',${tq('Entries')}),el('th','r',${tq('Repairs')}),el('th','r',${tq('Grants and fines')}),el('th','r',${tq('Credits left')}));t.appendChild(h);
+    var n=function(x){return Math.round(x).toLocaleString('en')};
+    if(!B.teams.length){var tr0=el('tr'),td0=el('td','empty',${tq('No teams yet.')});td0.colSpan=6;tr0.appendChild(td0);t.appendChild(tr0)}
+    B.teams.forEach(function(x){var tr=el('tr');var d=el('td','drv');tTag(d,x);add(d,x.name);tr.appendChild(d);
+      var rp=el('td','r',x.repairCredits?'−'+n(x.repairCredits):'0');if(x.repairMinutes)rp.appendChild(el('small','muted',' · '+F(${tq('{0} min')},x.repairMinutes)));
+      add(tr,el('td','r',String(x.entries)),el('td','r',x.entryCredits?'−'+n(x.entryCredits):'0'),rp,el('td','r',x.adjust?(x.adjust>0?'+':'−')+n(Math.abs(x.adjust)):'0'),
+        el('td','r tot'+(x.balance<B.rules.fee?' bad':''),n(x.balance)));t.appendChild(tr)});
+    var teamName=function(id){return (B.teams.filter(function(y){return y.id===id})[0]||{}).name||''};
+    if(B.ledger.length){var det=el('details');det.style.marginTop='10px';add(det,el('summary',null,F(${tq('Every credit in and out ({0})')},B.ledger.length)));
+      B.ledger.forEach(function(x){var it=el('div','decision');var d=el('div');
+        var what=x.kind==='entry'?F(${tq('{0}’s entry in {1}')},x.name,x.event||''):x.kind==='repair'?F(${tq('{0}’s repairs before SS{1} of {2}: {3} min')},x.name,x.stage,x.event||'',x.minutes):x.reason;
+        add(d,el('b',x.credits>0?'good':'bad',(x.credits>0?'+':'−')+n(Math.abs(x.credits))),' '+teamName(x.teamId)+': '+what);
+        add(d,el('div','muted',(x.by?F(${tq('by {0}')},x.by)+' · ':'')+when(x.at)));it.appendChild(d);
+        if(x.kind==='adjust'&&l.me.staff){var rb=el('button','btn ghost small',${tq('Take back')});rb.onclick=function(){api('/api/seasons/'+s.id+'/budget',{remove:x.id}).then(load,function(e){msg('bgm',e.message)})};it.appendChild(rb)}
+        det.appendChild(it)});box.appendChild(det)}
+    if(l.me.staff&&B.teams.length){var f=el('div','stewform');f.innerHTML='<label><span>${ts('Team')}</span><select id="bgt"></select></label><label><span>${ts('Credits given (negative: a fine)')}</span><input type="number" id="bgc" placeholder="500"></label>'+
+      '<label><span>${ts('Reason (everyone sees it)')}</span><input type="text" id="bgr" maxlength="200"></label>';
+      var b=el('button','btn small',${tq('Give or fine')});var r=el('div','row');r.appendChild(b);f.appendChild(r);box.appendChild(f);
+      B.teams.forEach(function(y){var o=el('option',null,y.name);o.value=String(y.id);$('bgt').appendChild(o)});
+      b.onclick=function(){b.disabled=true;api('/api/seasons/'+s.id+'/budget',{teamId:+$('bgt').value,credits:+$('bgc').value,reason:$('bgr').value}).then(load,function(e){b.disabled=false;msg('bgm',e.message)})}}
+    add(box,el('div','msg'));box.lastChild.id='bgm'}
   // the season form's team championship (a league with teams): -> a function giving its part of the body, or null
   function champFields(f,tc){if(!L.teams)return null;add(f,el('h3',null,${tq('Team championship')}));var tg=el('div','twocol');
     tg.innerHTML='<label><span>${ts('How teams score')}</span><select id="tcm"><option value="">${ts('No team championship')}</option></select></label>'+
@@ -1010,6 +1043,9 @@ export function eventPage(id, env, meta = {}) {
     fact(${tq('Stages')},e.stages.length+' · '+P(${tqp('{0} day', '{0} days')},e.days)+' · '+km(e.lengthM));
     fact(e.status==='upcoming'?${tq('Opens')}:${tq('Opened')},when(e.opens));
     fact(e.status==='closed'?${tq('Closed')}:${tq('Closes')},when(e.closes)+(e.status==='open'?' ('+F(${tq('{0} left')},left(e.closes))+')':''));
+    // (a season with a team budget: my team's credits, src/teambudget.js budgetForApp)
+    if(e.budget){var bu=e.budget;fact(${tq('Team budget')},(bu.team?bu.team.name:${tq('No team')})+': '+F(${tq('{0} credits')},Math.round(bu.balance).toLocaleString('en'))+
+      (bu.fee&&!bu.paid?' · '+F(${tq('entry {0}')},bu.fee.toLocaleString('en')):'')+' · '+(bu.perMin?F(${tq('repairs {0}/min')},bu.perMin.toLocaleString('en')):${tq('repairs free')})+(bu.why?' · '+bu.why:''))}
     var r=$('rules');r.innerHTML='';var R=e.rules;
     [R.damage?F(${tq('Damage {0}')},LEVEL[R.damageIntensity]):${tq('No damage')},F(${tq('Wear {0}')},LEVEL[R.wear]),F(${tq('Failures {0}')},LEVEL[R.failures]),R.respawn?${tq('Respawn on')}:${tq('No respawn')},F(${tq('Penalties {0}')},LEVEL[R.penalty]||R.penalty),${tq('Time stands still')}].concat(R.hardcore?[${tq('Hardcore Mode')}]:[]).concat(R.assists==='off'?[${tq('No driving aids')}]:[]).concat(R.retire?[F(${tq('DNF: slowest + {0} min')},R.retire)]:[]).concat(R.splits?[${tq('Live splits')}]:[]).forEach(function(x){r.appendChild(el('span','chip',x))});
     if(e.season&&e.season.power&&e.season.power.length)r.appendChild(el('span','chip',F(${tq('Power Stage: SS{0}')},e.stages.length)));

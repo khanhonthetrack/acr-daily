@@ -1301,6 +1301,102 @@ local function weather_hold(t)
     wa.Timeline.Time = wh.at
 end
 
+-- A team budget at the Service Park (a league season with one: server src/teambudget.js, the app's leagueui.py
+-- service_state). The app says how many minutes of repairs the team's credits buy (appui.lua: the app's state
+-- 'service' -> _G.ACRDAILY_SERVICE = {key = "<event>:<stage>", min = <minutes> | nil (free: the park's own time)}).
+-- At the park the player's repairs component gets that as its time (Budget.Time: the repair screen's "Available Time"),
+-- never more than the park's own, and no time over it (PenaltyBudget 1 s: 0 hides every repair), then its plans are
+-- made again: the game itself hides every repair that doesn't fit, live as the player picks (probed 4 Dec 2026 on
+-- Tossa's park: 10 minutes, engine Quick 9m11 taken -> the radiator's repairs gone). Each plan copies the budget as it
+-- is made, so the plans are made again (GenerateRepairsPlans) right away, before the repair screen is opened.
+-- Leaving the park (the player's pawn a car again), the repair time spent is told: tell("service", "<key> used <s>
+-- <penalty s> <how>"), how = data (RaceRepairsPlayerData's costs grew by it) or plan (the selected plan's costs, read
+-- last at the park).
+local SVC_WAIT_S = 2.0
+local SVC_POLL_S = 0.5
+local svc = nil                   -- {key, at (the park's pawn), set, own, before, plan, plan_pen, t, seen_t}
+local svc_last = {written = nil, own = nil}   -- (the park's own time: a budget the game keeps between parks isn't taken for it)
+local TICKS = 10000000
+local function ticks(ts) return tonumber(ts.Ticks) or 0 end
+
+local function repairs_data(pc)
+    local ok, d = pcall(function() return pc.PlayerCarRepairs.RepairsPlayerData:Get() end)
+    if not (ok and d and d:IsValid()) then
+        ok, d = pcall(function() return pc.PlayerState.RaceRepairsPlayerData end)
+        if not (ok and d and d.IsValid and d:IsValid()) then return nil end
+    end
+    local okc, a, b = pcall(function() return ticks(d.RepairsCosts.Time), ticks(d.PenaltyCosts.Time) end)
+    if not okc then return nil end
+    return {time = a, pen = b}
+end
+
+local function plan_costs(r)
+    local ok, a, b = pcall(function()
+        local p = r.SelectedRepairsPlan
+        if not (p and p:IsValid()) then return 0, 0 end
+        return ticks(p.Costs.Time), ticks(p.PenaltyCosts.Time)
+    end)
+    if ok then return a, b end
+    return nil, nil
+end
+
+function D.service_tick(t, tell)
+    local want = rawget(_G, "ACRDAILY_SERVICE")
+    local pc = UEHelpers.GetPlayerController()
+    local pawn = pc and pc.Pawn
+    if not (pawn and pawn:IsValid()) then return end
+    local at = pawn:GetAddress()
+    local at_park = pawn:GetClass():GetFName():ToString():find("ServicePark", 1, true) ~= nil
+    if not at_park then
+        if svc and svc.set then                          -- the park left: what its repairs took
+            local d = repairs_data(pc)
+            local used, pen, how = nil, nil, "plan"
+            if d and svc.before and d.time > svc.before.time then
+                used, pen, how = (d.time - svc.before.time) / TICKS, math.max(0, d.pen - svc.before.pen) / TICKS, "data"
+            else
+                used, pen = (svc.plan or 0) / TICKS, (svc.plan_pen or 0) / TICKS
+            end
+            log("SERVICE %s: left the park, repairs %.0f s (penalty %.0f s, %s)", svc.key, used, pen, how)
+            tell("service", string.format("%s used %d %d %s", svc.key, math.floor(used + 0.5), math.floor(pen + 0.5), how))
+        end
+        svc = nil
+        return
+    end
+    if not (type(want) == "table" and type(want.key) == "string") then return end
+    if not svc or svc.at ~= at then
+        svc = {key = want.key, at = at, seen_t = t, set = false}
+        return
+    end
+    if not svc.set then
+        if t - svc.seen_t < SVC_WAIT_S then return end   -- (the park's car made first: drive.lua restore_damage waits too)
+        local r = pc.PlayerCarRepairs
+        if not (r and r:IsValid()) then return end
+        local cur = ticks(r.Budget.Time)
+        local own = cur
+        if svc_last.written and math.abs(cur - svc_last.written) < TICKS and svc_last.own then own = svc_last.own end
+        local budget = own
+        local limited = false
+        if type(want.min) == "number" then
+            local can = math.max(0, math.floor(want.min)) * 60 * TICKS
+            if can < own then budget, limited = can, true end
+        end
+        r.Budget.Time.Ticks = budget
+        if limited then r.PenaltyBudget.Time.Ticks = TICKS end   -- (no time over it: 0 would hide every repair)
+        r:GenerateRepairsPlans()
+        svc_last.written, svc_last.own = budget, own
+        svc.set, svc.key, svc.before, svc.t = true, want.key, repairs_data(pc), t
+        log("SERVICE %s: the team's repair time %.0f s (the park's own %.0f s)%s", svc.key, budget / TICKS, own / TICKS,
+            limited and ", nothing over it" or "")
+        tell("service", string.format("%s set %d %d", svc.key, math.floor(budget / TICKS), math.floor(own / TICKS)))
+        return
+    end
+    if t - svc.t >= SVC_POLL_S then                      -- (the repairs picked so far: what is spent if the data says nothing)
+        svc.t = t
+        local a, b = plan_costs(pc.PlayerCarRepairs)
+        if a then svc.plan, svc.plan_pen = a, b end
+    end
+end
+
 --- every frame (appui.lua)
 function D.tick(t)
     pcall(dress, t)
