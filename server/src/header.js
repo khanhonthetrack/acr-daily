@@ -47,7 +47,9 @@ ${group('comp', t('Competitions'), C.leagues, [
     item('cups', '/cups', t('Cups'), t('Knockouts of 1V1s'), C.cups),
     // RANKED: a page of its own, as the game's (the user, 24 Nov 2026: "a page called RANKED (instead of listing
     // ranked results)"; src/rankedpage.js)
-    item('ranked', '/ranked', t('Ranked'), t('Official rallies every hour: the next sessions'), C.ranking)])}
+    item('ranked', '/ranked', t('Ranked'), t('Official rallies every hour: the next sessions'), C.ranking),
+    // CUSTOM: the players' own sessions, made here, driven as ranked (the user, 4 Dec 2026; src/customevents.js)
+    item('custom', '/custom', t('Custom events'), t('Your own multi-stage event: stages, timing, crews'), C.ranking)])}
 ${group('comm', t('Community'), C.comm, [
     item('ranking', '/ranking', t('Ranking'), t('Driver rating and world rank'), C.ranking),
     item('teams', '/teams', t('Teams'), t('Teams and their drivers'), C.teams),

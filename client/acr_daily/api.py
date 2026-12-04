@@ -685,6 +685,26 @@ class Api:
         return self._req('POST', '/api/liverallies/%s/%d/chat' % (series, int(starts)), {'body': body}, auth=True,
                          timeout=8)
 
+    def live_custom(self, series, starts, action, body):
+        """A CUSTOM event's session (series 'cu<id>'): 'signup' {car, role: driver / codriver, code: a private one's},
+        'ask' / 'answer' {steamId, accept} (a crew: a driver and a co-driver), 'unpair' -> the session as live_session."""
+        return self._req('POST', '/api/liverallies/%s/%d/%s' % (series, int(starts), action), body or {}, auth=True,
+                         timeout=10)
+
+    def custom_events(self):
+        """MULTIPLAYER > CUSTOM: {now, upcoming: [{id, key, name, owner, starts, phase, rally, stages, car, carClass, cars,
+        crew, public, maxDrivers, signups, myRole, ...}], recent: [... winner, me]} (server src/customevents.js)."""
+        return self._req('GET', '/api/custom', auth=True, timeout=10)
+
+    def custom_event(self, event_id, code=None):
+        """One custom event (a private one: with its code): as custom_events' rows, its stages once shown."""
+        q = '?code=%s' % urllib.parse.quote(code) if code else ''
+        return self._req('GET', '/api/custom/%d%s' % (int(event_id), q), auth=True, timeout=10)
+
+    def custom_by_code(self, code):
+        """A private custom event's {id, starts, code} from its code (ApiError 404: none)."""
+        return self._req('GET', '/api/custom/code?code=%s' % urllib.parse.quote(code or ''), auth=True, timeout=10)
+
     def live_withdraw(self, series, starts):
         return self._req('POST', '/api/liverallies/%s/%d/withdraw' % (series, int(starts)), {}, auth=True, timeout=10)
 

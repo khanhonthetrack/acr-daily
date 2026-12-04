@@ -163,7 +163,7 @@ class Watch:
     def copilot(self):
         """Watching as a COPILOT crew's co-driver (copilot.py): the driver's car from inside, the notes over it."""
         ev = getattr(self, 'event', None) if self.on else None
-        return bool(ev and ev.get('kind') == 'copilot')
+        return bool(ev and (ev.get('kind') == 'copilot' or ev.get('crew')))   # (or a CUSTOM crew's: customcrew.py)
 
     # ---- the drivers on the stage
     def drivers(self):

@@ -52,7 +52,7 @@ QUIZ_W, QUIZ_TOP = 860, 150             # the post-race interview over the stage
 # (the user, 22 Nov 2026: EVENTS (the dailies and the time trials, two sub-tabs: ig_events.py), RANKED, ONLINE RALLIES
 # (championships, 1V1s, cups), WATCH (everyone on a stage now), COMMUNITY)
 TABS = (('home', _('HOME')), ('events', _('EVENTS'))) + (
-    (('live', _('RANKED')),) if liverally.ON else ()) + (
+    (('live', _('MULTIPLAYER')),) if liverally.ON else ()) + (
     ('comp', _('ONLINE RALLIES')), ('watch', _('WATCH')), ('replay', _('REPLAY')), ('community', _('COMMUNITY')),
     ('inbox', _('INBOX')), ('profile', _('PROFILE')), ('settings', _('SETTINGS')))
 # each tab's page (ig_<name>.py); 'daily' and 'tt' are EVENTS' sub-tabs, each its own page still

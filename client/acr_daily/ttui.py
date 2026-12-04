@@ -179,6 +179,10 @@ class TimeTrialUI:
 
     def crew_owner(self):
         """The mode that has my lobby now: CASUAL's (app.casual) when it has one, else the daily crew's (app.copilot); None."""
+        from . import customcrew
+        cu = customcrew.owner(self)          # (a CUSTOM crew's co-driver watching the driver's car: its notes)
+        if cu is not None:
+            return cu
         c = getattr(self, 'casual', None)
         if c is not None and (c.lobby or {}).get('state') in ('open', 'started'):
             return c

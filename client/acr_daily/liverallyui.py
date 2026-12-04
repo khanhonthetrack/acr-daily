@@ -743,7 +743,11 @@ class LiveRallyUI:
                 'sizes': (34, 30, 26), 'lines': lines, 'button': False}
 
     def _lr_series_name(self, key):
-        return (self._lr_series(key) or {}).get('name') or key
+        name = (self._lr_series(key) or {}).get('name')
+        if not name and str(key or '').startswith('cu'):     # (a CUSTOM event not in the overview: its list's name)
+            from . import ig_custom
+            name = ig_custom.name_of(self, key)
+        return name or key
 
     # -------------------------------------------------------------- the registration bar (along the bottom, every view)
     def _build_lr_bar(self, parent, before=None):

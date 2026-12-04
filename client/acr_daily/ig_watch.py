@@ -1658,7 +1658,7 @@ def _ranked_held(a, key, no):
     return held
 
 
-def _fetch_routes(ig, key, no):
+def _fetch_routes(ig, key, no, crew=None):
     """The routes of a ranked session's stages from `no` on, not fetched yet (its view has none; without one WATCH
     can't tell where the car is: no stage clock, no splits, no finish call, ranked TV 1 Dec 2026), fetched in a thread,
     then start_ranked again. -> True when that is under way."""
@@ -1676,7 +1676,7 @@ def _fetch_routes(ig, key, no):
                 cache[track] = api.route(track)
             except Exception:
                 cache[track] = None              # (none: watched without it, as before)
-        _c().ui(a.root, lambda: start_ranked(ig, key, no, routes_ready=True))
+        _c().ui(a.root, lambda: start_ranked(ig, key, no, routes_ready=True, crew=crew))
     import threading
     threading.Thread(target=go, daemon=True, name='ranked-routes').start()
     return True
@@ -1687,16 +1687,30 @@ def _c():
     return app
 
 
-def start_ranked(ig, key, no, routes_ready=False):
+def start_ranked(ig, key, no, routes_ready=False, crew=None):
     """RANKED TV's WATCH (ig_rtv.py): session `key`'s stages from no on set up as one rally (NEXT STAGE moves on: drive.lua
-    next_stage), WATCH on stage no as TV (the director, AUTO cameras, the studio's pages, the booth)."""
+    next_stage), WATCH on stage no as TV (the director, AUTO cameras, the studio's pages, the booth). crew: a CUSTOM crew
+    event's co-driver (customcrew.py), {'driver': their driver's Steam id, 'notes': the stage's notes}: their driver's car
+    only, from inside, the notes over it (no TV)."""
     a = ig.app
     from . import ingamedrive, saveslot
-    if not routes_ready and _fetch_routes(ig, key, no):
+    if not routes_ready and _fetch_routes(ig, key, no, crew):
         return                            # (its stages' routes on their way: this again once they're here)
     held = _ranked_held(a, key, no)
     if held is None:
         ig.say(_('WATCH'), [_("This stage can't be watched from here.")])
+        return
+    if crew:                              # (a crew's co-driver: this stage only, their driver's car)
+        held['crew'] = dict(crew)
+        ch = held['ch']
+        try:
+            setup = watch_setup(ch, ch['carId'], None)
+        except (saveslot.SaveError, KeyError, ValueError):
+            ig.say(_('WATCH'), [_("This stage can't be watched from here.")])
+            return
+        from . import customcrew
+        customcrew.begin(a, key, no, crew)
+        _when_ready(ig, lambda: _go(ig, setup, ch, lambda: a.watch.start('event', no, event=held, prefer=crew.get('driver'))))
         return
     stages = []
     n = held['ranked']['stages'] or no

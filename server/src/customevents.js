@@ -128,6 +128,7 @@ function listOut(s, r, now, sid) {
   return { id: s.id, key: s.key, name: s.name, about: s.about, logo: customLogoUrl(s), page: `/c/${s.id}`,
     owner: { steamId: s.owner, name: r.owner_name || null }, mine: !!sid && sid === s.owner,
     starts: s.starts, ...timesOf(s.starts, s), phase, rally: s.rally, stages: s.stages, car: s.car, carClass: s.carClass,
+    cars: s.car ? [s.car] : CARS.filter((c) => c.cls === s.carClass).map((c) => c.name),
     crew: s.crew, public: s.public, maxDrivers: s.maxDrivers, signups: r.n || 0, myRole: r.my_role || null,
     eventId: r.event_id || null, gapS: s.timing.gapMs / 1000, turnS: s.timing.turnMs / 1000, breakMin: s.timing.breakMs / MIN,
     firstMin: s.timing.firstStartMs / MIN, openMin: Math.round(s.openMs / MIN), cancelled: s.cancelled };

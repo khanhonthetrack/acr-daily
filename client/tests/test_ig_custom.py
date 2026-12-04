@@ -1,0 +1,165 @@
+"""MULTIPLAYER in the game (ig_ranked.py's two tabs, the user, 4 Dec 2026): CUSTOM (ig_custom.py) lists the players' own
+events, registers as the driver or a crew's co-driver (a private one with its code), pairs the crews, and puts a crew's
+co-driver in their driver's car with the stage's notes (customcrew.py)."""
+import types
+import unittest
+from unittest import mock
+
+from acr_daily import customcrew, ig_custom, ig_ranked
+from tests.test_ig_ranked import NOW, app, ids, ig_of, words
+
+STARTS = NOW + 2 * 3600000
+SOLO = {'id': 4, 'key': 'cu4', 'name': 'Friday Night Gravel', 'owner': {'steamId': '9', 'name': 'Zed'}, 'starts': STARTS,
+        'signupOpens': NOW - 3600000, 'phase': 'signup', 'rally': 'Greece', 'stages': 3, 'car': None, 'carClass': 'Rally2',
+        'cars': ['Skoda Fabia RS Rally2', 'Citroen C3 Rally2'], 'crew': False, 'public': True, 'maxDrivers': 20,
+        'signups': 5, 'myRole': None}
+CREW = dict(SOLO, id=5, key='cu5', name='Crew Night', crew=True, public=False, signups=2)
+KEY = ('cu5', STARTS)
+
+
+def custom_app(found=(), data=None, me=None):
+    a = app([], dict(data or {}), me)
+    a.api = mock.Mock()
+    a.api.site.return_value = 'https://acr.example'
+    a.api.configured = False                       # (no list fetched: the test gives it)
+    a.root = types.SimpleNamespace(after=lambda _ms, fn, *x: fn(*x))
+    a._lr_set_session = lambda key, r, msg: a.lr_data.__setitem__(key, r)
+    st = ig_custom.state(a)
+    st['list'] = {'upcoming': [SOLO, CREW], 'recent': []}
+    for e in found:
+        st['found'][e['key']] = e
+    return a
+
+
+def crew_view(role=None, paired=False, asked_me=(), phase='signup', **more):
+    v = {'phase': phase, 'me': {'signedUp': role == 'driver'}, 'entrants': [], 'starts': STARTS, 'firstStart': STARTS,
+         'crew': {'role': role, 'paired': paired, 'partner': {'steamId': '7', 'name': 'Dee'} if paired else None,
+                  'askedMe': list(asked_me), 'drivers': [{'steamId': '7', 'name': 'Dee', 'asked': None}],
+                  'codrivers': [{'steamId': '8', 'name': 'Cody', 'asked': None}], 'crews': [], 'signal': None}}
+    v['crew'].update(more)
+    return v
+
+
+class Tabs(unittest.TestCase):
+    def test_multiplayer_with_ranked_and_custom(self):
+        a = custom_app()
+        ig = ig_of(a)
+        tree = ig_ranked.page(ig)
+        self.assertIn('MULTIPLAYER', words(tree))
+        self.assertIn('live.mode:custom', ids(tree))
+        ig_ranked.click(ig, 'mode', 'custom')
+        tree = ig_ranked.page(ig)
+        w = words(tree)
+        self.assertIn('FRIDAY NIGHT GRAVEL', w)
+        self.assertIn('CREW NIGHT', w)
+        self.assertIn('live.cu_reg:cu4|%d|driver' % STARTS, ids(tree))
+        self.assertIn('live.cu_reg:cu5|%d|codriver' % STARTS, ids(tree))     # (a crew event: as the co-driver too)
+        self.assertNotIn('live.cu_reg:cu4|%d|codriver' % STARTS, ids(tree))
+        self.assertIn('live.cu_cars:cu4', ids(tree))                           # (a class: the car to pick)
+        self.assertNotIn('live.page:series', ids(tree))                        # (RANKED's own tabs: on RANKED only)
+
+    def test_register_sends_the_role_car_and_a_private_ones_code(self):
+        a = custom_app()
+        ig = ig_of(a)
+        ig_custom.state(a)['codes']['cu5'] = 'ABCD12'
+        a.api.live_custom.return_value = crew_view(role='codriver')
+        with mock.patch.object(ig_custom.threading, 'Thread') as th:
+            th.side_effect = lambda target, **k: types.SimpleNamespace(start=target)
+            ig_ranked.click(ig, 'cu_reg', 'cu5|%d|codriver' % STARTS)
+        a.api.live_custom.assert_called_once_with('cu5', STARTS, 'signup',
+                                                  {'role': 'codriver', 'car': 'Skoda Fabia RS Rally2', 'code': 'ABCD12'})
+        self.assertEqual(ig.mem('live')['cu'], KEY)                              # (its page open)
+
+
+class Crews(unittest.TestCase):
+    def page(self, v):
+        a = custom_app(data={KEY: v})
+        ig = ig_of(a)
+        m = ig.mem('live')
+        ig_ranked._mem(ig)
+        m['mode'], m['cu'] = 'custom', KEY
+        return ig_ranked.page(ig)
+
+    def test_not_in_it_both_ways_to_register(self):
+        tree = self.page(crew_view())
+        self.assertIn('live.cu_reg:cu5|%d|driver' % STARTS, ids(tree))
+        self.assertIn('live.cu_reg:cu5|%d|codriver' % STARTS, ids(tree))
+
+    def test_a_driver_asks_a_codriver_and_answers_who_asked(self):
+        tree = self.page(crew_view(role='driver', asked_me=[{'steamId': '8', 'name': 'Cody'}]))
+        got = ids(tree)
+        self.assertIn('live.cu_ask:cu5|%d|8' % STARTS, got)
+        self.assertNotIn('live.cu_ask:cu5|%d|7' % STARTS, got)                 # (a driver asks co-drivers only)
+        self.assertIn('live.cu_yes:cu5|%d|8' % STARTS, got)
+        self.assertIn('live.cu_no:cu5|%d|8' % STARTS, got)
+
+    def test_asked_already_says_so(self):
+        v = crew_view(role='driver')
+        v['crew']['drivers'] = [{'steamId': '1', 'name': 'Me', 'asked': '8'}]
+        tree = self.page(v)
+        self.assertNotIn('live.cu_ask:cu5|%d|8' % STARTS, ids(tree))
+        self.assertIn('ASKED', words(tree))
+
+    def test_a_crew_can_leave_before_the_start(self):
+        tree = self.page(crew_view(role='codriver', paired=True))
+        self.assertIn('live.cu_unpair:cu5|%d' % STARTS, ids(tree))
+        self.assertIn('You co-drive for Dee.', words(tree))
+
+    def test_codrive_the_drivers_next_stage_with_its_notes(self):
+        v = crew_view(role='codriver', paired=True, phase='running',
+                      driverNext={'no': 1, 'state': 'turn'}, driverEntry={'status': 'running', 'done': 1},
+                      stages=[{'no': 1, 'notes': [{'n': 1, 'at': 0, 'text': 'left 4'}]},
+                              {'no': 2, 'notes': [{'n': 1, 'at': 0, 'text': 'right 6'}]}])
+        v['event'] = {'id': 99, 'stages': [{'no': 1, 'name': 'A'}, {'no': 2, 'name': 'B'}]}
+        v['queues'] = [[], []]
+        tree = self.page(v)
+        self.assertIn('live.cu_codrive:cu5|%d|2' % STARTS, ids(tree))
+        a = custom_app(data={KEY: v})
+        ig = ig_of(a)
+        from acr_daily import ig_rtv, ig_tv, ig_watch
+        with mock.patch.object(ig_watch, 'start_ranked') as go, mock.patch.object(ig_tv, 'stop'), \
+                mock.patch.object(ig_rtv, 'stop'):
+            ig_ranked._mem(ig)
+            ig_ranked.click(ig, 'cu_codrive', 'cu5|%d|2' % STARTS)
+        go.assert_called_once_with(ig, KEY, 2, crew={'driver': '7', 'notes': [{'n': 1, 'at': 0, 'text': 'right 6'}]})
+
+    def test_the_stage_to_codrive(self):
+        self.assertEqual(ig_custom.codrive_stage({'driverNext': {'no': 0}}), 1)
+        self.assertEqual(ig_custom.codrive_stage({'driverEntry': {'done': 1}, 'stages': [1, 2, 3]}), 2)
+        self.assertIsNone(ig_custom.codrive_stage({'driverEntry': {'status': 'finished', 'done': 3}, 'stages': [1, 2, 3]}))
+
+
+class CoDriverNotes(unittest.TestCase):
+    def test_the_crew_owns_the_notes_while_watching_its_driver(self):
+        a = types.SimpleNamespace(s={}, watch=types.SimpleNamespace(on=True, event={'crew': {'driver': '7'}}))
+        c = customcrew.begin(a, KEY, 2, {'driver': '7', 'notes': [{'n': 1, 'at': 0, 'text': 'a'}, {'n': 2, 'at': 50, 'text': 'b'}]})
+        self.assertIs(customcrew.owner(a), c)
+        self.assertEqual(c.role(), 'codriver')
+        self.assertTrue(c.key('down'))
+        self.assertEqual(c.cursor, 1)
+        a.watch.on = False
+        self.assertIsNone(customcrew.owner(a))
+        a.custom_crew = mock.Mock()                    # (anything else: not a crew)
+        a.watch.on = True
+        self.assertIsNone(customcrew.owner(a))
+
+
+class Code(unittest.TestCase):
+    def test_a_private_event_found_by_its_code_opens(self):
+        a = custom_app()
+        a.api.custom_by_code.return_value = {'id': 6, 'starts': STARTS, 'code': 'XY12ZZ'}
+        a.api.custom_event.return_value = dict(SOLO, id=6, key='cu6', name='Secret', public=False)
+        ig = ig_of(a)
+        m = ig_ranked._mem(ig)
+        ig_ranked.text(ig, 'cu_code', 'xy12zz')
+        with mock.patch.object(ig_custom.threading, 'Thread') as th:
+            th.side_effect = lambda target, **k: types.SimpleNamespace(start=target)
+            ig_ranked.click(ig, 'cu_find', None)
+        a.api.custom_event.assert_called_once_with(6, 'XY12ZZ')
+        self.assertEqual(m['cu'], ('cu6', STARTS))
+        self.assertEqual(ig_custom.state(a)['codes']['cu6'], 'XY12ZZ')
+        self.assertIn(('cu6', STARTS), a.polled)
+
+
+if __name__ == '__main__':
+    unittest.main()
