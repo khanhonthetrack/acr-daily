@@ -120,6 +120,33 @@ test('its size; at the start only the registered drivers start, car 1 after its 
   assert.equal(second.estAt, START + 6 * MIN);
 });
 
+test('several classes and several countries (the user, 4 Dec 2026): each class its cars and its own places', async () => {
+  const f = world();
+  const GREECE = ROUTES.filter((r) => r.track.startsWith('Greece ')).slice(0, 1);
+  const stages = [...WALES, ...GREECE].map((r, k) => ({ track: r.track, day: 1, service: k === 0, weather: 'Clear', time: `${9 + k}:00`.padStart(5, '0') }));
+  const ev = { rally: 'Wales', carClasses: ['Rally2/R5', 'H1'], rules: {}, stages };
+  const made = await custom(f, '/api/custom', ANN, NOW, form({ event: ev }));
+  assert.equal(made.status, 200, JSON.stringify(made.body));
+  const id = made.body.id;
+  const one = (await custom(f, `/api/custom/${id}`, ANN)).body;
+  assert.deepEqual([...one.carClasses].sort(), ['H1', 'Rally2/R5']);
+  assert.deepEqual(one.places, ['Wales', 'Greece']);
+  assert.ok(one.cars.some((c) => c.name === 'Lancia Stratos HF') && one.cars.some((c) => c.name === 'Skoda Fabia RS Rally2'));
+  assert.ok(!one.cars.some((c) => c.name === 'Peugeot 208 Rally4'));
+  assert.deepEqual([...one.form.event.carClasses].sort(), ['H1', 'Rally2/R5'], 'edited as several classes');
+  const S = `/api/liverallies/cu${id}/${START}`;
+  assert.equal((await live(f, `${S}/signup`, BEN, NOW, { car: 'Skoda Fabia RS Rally2' })).status, 200);
+  assert.equal((await live(f, `${S}/signup`, CAT, NOW, { car: 'Lancia Stratos HF' })).status, 200);
+  const no = await live(f, `${S}/signup`, DAN, NOW, { car: 'Peugeot 208 Rally4' });
+  assert.equal(no.status, 422);
+  assert.match(no.body.error, /H1 or Rally2\/R5/);
+  const v = (await live(f, S, BEN, START + 1000)).body;
+  const row = f.db.prepare('SELECT * FROM league_events WHERE id = ?').get(v.eventId);
+  assert.deepEqual(JSON.parse(row.car_classes).sort(), ['H1', 'Rally2/R5'], 'the session\'s event: both classes');
+  assert.equal(JSON.parse(row.stages).length, 3);
+  assert.match(row.rally, /Wales.*Greece/);
+});
+
 test('the interval between turns (turnsOf): none for ranked; a gap from the turn before\'s opening', () => {
   const rows = [{ steam_id: 'a', rid: 1, slot_at: 0 }, { steam_id: 'b', rid: 2, slot_at: 0 }];
   const t0 = 1000;

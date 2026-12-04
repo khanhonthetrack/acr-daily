@@ -360,7 +360,7 @@ class InGameApp:
             self.event(what, rest)
         self.drives.check(now)
         self._dialog_upkeep()
-        for name in ('copilot', 'casual'):          # (COPILOT and CASUAL: my lobby, its link and voice)
+        for name in ('copilot', 'casual', 'custom_crew'):   # (COPILOT, CASUAL, a CUSTOM crew: its link and voice)
             cp = getattr(self.app, name, None)
             if cp is not None:
                 try:
@@ -849,7 +849,7 @@ class InGameApp:
                           'cancel' if self.dialog else 'prep.start' if self.prep else 'tab:' + self.head_tab()),
                 'cmd': self.cmd, 'prep': bool(self.prep), 'overlay': self.stage_overlay(),
                 # (COPILOT: a crew's stage on, the game's own co-driver kept off: main.lua codriver_off)
-                'copilot': 1 if any(getattr(getattr(self.app, n, None), 'mod_on', lambda: False)() for n in ('copilot', 'casual')) else 0,
+                'copilot': 1 if any(getattr(getattr(self.app, n, None), 'mod_on', lambda: False)() for n in ('copilot', 'casual', 'custom_crew')) else 0,
                 'chat': self._chat_on_stage,       # (RANKED's chat over the stage: T opens the mod's box to write)
                 'quiz': self._quiz_state(),        # (the interview over the stage: its TYPE opens that box for it)
                 # (an event without driving aids, its run on the start line: the mod switches them off, main.lua)

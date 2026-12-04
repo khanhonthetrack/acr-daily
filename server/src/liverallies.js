@@ -151,12 +151,21 @@ export function customSeries(r) {
   try { spec = JSON.parse(r.spec); } catch { return null; }
   if (!spec || !Array.isArray(spec.stages)) return null;
   const car = spec.car ? carByName(spec.car) : null;
+  // (several classes, each with its own results: the user, 4 Dec 2026, "multi stage, multi country, and multiclass")
+  const several = !car && Array.isArray(spec.car_classes) && spec.car_classes.length > 1 ? spec.car_classes : null;
   return { key: `cu${r.id}`, holder: `cust${r.id}`, id: r.id, name: r.name, about: r.about || '', custom: true, special: true,
     owner: r.owner, starts: r.starts, signupFrom: r.signup_from, listFrom: r.created, openMs: r.open_ms,
-    rally: spec.rally, stages: spec.stages.length, car: spec.car || null, carClass: car ? car.cls : spec.car_class || null,
+    rally: spec.rally, stages: spec.stages.length, car: spec.car || null,
+    carClass: car ? car.cls : spec.car_class || (several ? several[0] : null), carClasses: several,
     spec, timing: { turnMs: r.turn_ms, gapMs: r.gap_ms, breakMs: r.break_ms, firstStartMs: r.first_ms },
     maxDrivers: r.max_drivers, public: !!r.public, code: r.code, crew: !!r.crew, logo: r.logo || null, cancelled: !!r.cancelled };
 }
+/** A series' classes: a CUSTOM event's several, else its one (a one-car series: that car's). */
+export const classesOf = (s) => (s.carClasses && s.carClasses.length ? s.carClasses
+  : s.car ? [(carByName(s.car) || {}).cls].filter(Boolean) : s.carClass ? [s.carClass] : []);
+/** The cars a series may be driven in: its one car, else every car of its classes. */
+export const carsOfSeries = (s) => (s.car ? CARS.filter((c) => c.name === s.car) : CARS.filter((c) => classesOf(s).includes(c.cls)));
+const pickWords = (s) => `pick a ${classesOf(s).join(' or ')} car`;
 export const customKey = (key) => { const m = /^cu(\d{1,9})$/.exec(String(key || '')); return m ? +m[1] : null; };
 /** The CUSTOM event of a series' key ('cu<id>'), or null. */
 export async function customOf(env, key) {
@@ -257,7 +266,8 @@ export function drawSession(s, starts, routes, rand = Math.random, car = null) {
   const cat = catalog(routes);
   if (isCustom(s)) {                                   // (a CUSTOM event: its maker's stages, nothing drawn)
     const sp = s.spec;
-    const c = checkEvent({ name: s.name, rally: (sp.rally || '').split(' · ')[0], ...(sp.car ? { car: sp.car } : { carClass: sp.car_class }),
+    const c = checkEvent({ name: s.name, rally: (sp.rally || '').split(' · ')[0],
+      ...(sp.car ? { car: sp.car } : sp.car_classes && sp.car_classes.length > 1 ? { carClasses: sp.car_classes } : { carClass: sp.car_class }),
       rules: sp.rules, stages: sp.stages, hide: sp.hide, opens: starts, closes: timesOf(starts, s).closes }, cat, starts);
     if (c.error) return null;
     // (its turns: settle, queueFor and liveStarted read them from the event, timingOf)
@@ -334,11 +344,12 @@ export async function publish(env, s, starts, now, rand = Math.random) {
     holderStmt(env, s, now),
     ...only.map((sid) => holderMemberStmt(env, s.holder, sid, now)),
     env.DB.prepare(`INSERT INTO league_events (league_id, season_id, name, rally, car, car_class, rules, stages, opens, closes,
-        created, only_ids, hide)
-      SELECT ?1, NULL, ?3, ?4, ?5, ?6, ?7, ?8, ?2, ?9, ?10, ?11, NULL
+        created, only_ids, hide, car_classes)
+      SELECT ?1, NULL, ?3, ?4, ?5, ?6, ?7, ?8, ?2, ?9, ?10, ?11, NULL, ?12
       WHERE NOT EXISTS (SELECT 1 FROM league_events WHERE league_id = ?1 AND opens = ?2)`)
       .bind(s.holder, starts, text(spec.name, 60), spec.rally, spec.car, spec.car_class, JSON.stringify(spec.rules),
-        JSON.stringify(spec.stages), timesOf(starts, s).closes, now, JSON.stringify(only)),
+        JSON.stringify(spec.stages), timesOf(starts, s).closes, now, JSON.stringify(only),
+        spec.car_classes ? JSON.stringify(spec.car_classes) : null),
     env.DB.prepare(`INSERT OR IGNORE INTO live_slots (event_id, stage_no, steam_id, slot_at, created)
       SELECT ${evId}, 0, j.value, ?3, ?4 FROM json_each(?5) j ORDER BY j.key`)     // (in the start list's order: the turns')
       .bind(s.holder, starts, starts + LIVE.firstStartMs, now, JSON.stringify(only)),
@@ -550,7 +561,7 @@ export async function outRun(env, s, starts, ev, steamId, no, reason, now) {
   const why = text(reason, 120) || `SS${no + 1} driven outside the rally`;
   const up = await env.DB.prepare('SELECT car FROM live_signups WHERE series = ? AND starts = ? AND steam_id = ?')
     .bind(s.key, starts, steamId).first();
-  const car = (entry && entry.car) || (up && up.car) || s.car || (CARS.find((c) => c.cls === s.carClass) || {}).name;
+  const car = (entry && entry.car) || (up && up.car) || s.car || (carsOfSeries(s)[0] || {}).name;
   await env.DB.batch([
     env.DB.prepare(`INSERT INTO league_entries (event_id, steam_id, car, status, reason, done, on_stage, total_ms, started, updated)
         VALUES (?, ?, ?, 'dnf', ?, 0, NULL, 0, ?, ?)
@@ -612,7 +623,8 @@ export async function queueFor(env, ev, steamId, no, finishedAt, now) {
 
 // (a mystery car: one "car" to register with, MYSTERY, until its session draws the real one)
 const seriesOut = (s, now) => ({ key: s.key, name: s.name, about: s.about, carClass: s.carClass,
-  cars: s.mystery ? [{ name: MYSTERY, id: 'mystery' }] : CARS.filter((c) => (s.car ? c.name === s.car : c.cls === s.carClass)).map((c) => ({ name: c.name, id: c.id })),
+  ...(s.carClasses ? { carClasses: s.carClasses } : {}),
+  cars: s.mystery ? [{ name: MYSTERY, id: 'mystery' }] : carsOfSeries(s).map((c) => ({ name: c.name, id: c.id, cls: c.cls })),
   rally: rallyOfWeek(s, now), nextRally: rallyOfWeek(s, now + WEEK), everyHours: LIVE.everyMs * SERIES.length / HOUR,
   ...(isSpecial(s) ? { special: true, starts: s.starts, stages: s.stages, prize: s.prize || 0, free: true,
     ...(s.slot ? { slot: s.slot } : {}), ...(s.mystery ? { mystery: true } : {}), ...(s.award ? { award: awardOut(s.award) } : {}) } : {}),
@@ -1059,7 +1071,7 @@ async function customAction(env, s, starts, me, action, b, now) {
     let car = '';
     if (role === 'driver') {
       const c = s.car ? carByName(s.car) : carByName(b.car) || CARS.find((x) => x.id === b.car);
-      if (!c || c.cls !== s.carClass) return { error: s.car ? 'unknown car' : `pick a ${s.carClass} car`, status: 422 };
+      if (!c || !classesOf(s).includes(c.cls)) return { error: s.car ? 'unknown car' : pickWords(s), status: 422 };
       car = c.name;
       stmts.push(holderStmt(env, s, now), holderMemberStmt(env, s.holder, sid, now));
     }
@@ -1146,7 +1158,7 @@ export async function liveApi(req, env, path, me, now = Date.now(), rand = Math.
     // (a special event's one car: given or not, it is the car; a mystery car: MYSTERY until the start draws it; a
     // series: one of its class)
     const car = s.mystery ? { name: MYSTERY, cls: s.carClass } : s.car ? carByName(s.car) : carByName(b.car) || CARS.find((c) => c.id === b.car);
-    if (!car || car.cls !== s.carClass) return err(`pick a ${s.carClass} car`, 422);
+    if (!car || !classesOf(s).includes(car.cls)) return err(pickWords(s), 422);
     await env.DB.batch([
       env.DB.prepare(`INSERT INTO live_signups (series, starts, steam_id, car, at) VALUES (?, ?, ?, ?, ?)
         ON CONFLICT(series, starts, steam_id) DO UPDATE SET car = excluded.car`).bind(s.key, starts, me.steam_id, car.name, now),

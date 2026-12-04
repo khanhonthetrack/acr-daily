@@ -26,6 +26,12 @@ def _ig_ranked():
     return ig_ranked
 
 
+def _site(a):
+    """The website's address: api.Api.site is a property (a str), not a method."""
+    s = getattr(a.api, 'site', '')
+    return s if isinstance(s, str) else ''
+
+
 def _key_arg(key):
     return '%s|%d' % (key[0], int(key[1]))
 
@@ -115,7 +121,7 @@ def page(ig, m):
     out = []
     if m.get('cu'):
         return detail(ig, m, m['cu'], now)
-    site = a.api.site() if hasattr(a.api, 'site') else ''
+    site = _site(a)
     R = _ig_ranked()
     mine = a._lr_registered()
     mine = mine if mine and R.is_custom(mine[0]) else mine_now(a)
@@ -138,6 +144,8 @@ def page(ig, m):
     if site:
         out.append(txt(site.rstrip('/') + '/custom', 14, 'medium', MUTED, pad=[0, 6, 0, 0]))
     lst = st['list']
+    if lst is None and 'not found' in (st['msg'] or '').lower():
+        lst = {}                                  # (a server without custom events yet: none to show)
     if lst is None:
         out.append(empty(st['msg'] or _('Loading…'), pad=[0, 16, 0, 0]))
         return col(*out)
@@ -169,9 +177,11 @@ def _chips(e):
 
 def _facts(e):
     n = int(e.get('stages') or 0)
-    car = e.get('car') or (_('any %s car') % e['carClass'] if e.get('carClass') else '')
-    return '   ·   '.join(x for x in ((e.get('rally') or '') + ('  ·  ' + n_('%d stage', '%d stages', n) % n if n else ''),
-                                      car) if x)
+    classes = e.get('carClasses') or []
+    car = e.get('car') or (_('classes %s: each its own results') % ', '.join(classes) if len(classes) > 1 else
+                           _('any %s car') % e['carClass'] if e.get('carClass') else '')
+    where = i18n.data(' · '.join(e.get('places') or []) or (e.get('rally') or ''))     # (several countries: each)
+    return '   ·   '.join(x for x in (where + ('  ·  ' + n_('%d stage', '%d stages', n) % n if n else ''), car) if x)
 
 
 def card(ig, m, e, now):
@@ -325,14 +335,16 @@ def crew_part(ig, key, v, crew):
         if role == 'codriver':
             out.append(codrive_part(ig, key, v, crew))
         else:
-            out.append(txt(_('Switch the game\'s own co-driver off (Settings › Co-driver): your co-driver reads the notes.'), 16,
-                           'medium', MUTED, wrap=True, pad=[0, 8, 0, 0]))
+            out.append(txt(_('Your co-driver reads the notes: the game\'s own co-driver is kept off on this rally\'s stages. '
+                             'You hear each other from 15 minutes before the start (CODRIVER settings: the microphone).'),
+                           16, 'medium', MUTED, wrap=True, pad=[0, 8, 0, 0]))
     else:
         other = 'codriver' if role == 'driver' else 'driver'
         mine_list = crew.get('drivers' if role == 'driver' else 'codrivers') or []
         asked = next((x.get('asked') for x in mine_list if x.get('steamId') == sid), None)
         out.append(row(txt(_('You are registered as the co-driver. Ask a driver, or wait to be asked.') if role == 'codriver'
-                           else _('You are registered as the driver. Ask a co-driver, or wait to be asked.'),
+                           else _('You are registered as the driver. Ask a co-driver, or wait to be asked: '
+                                  'without one you don\'t start.'),
                            17, 'medium', SOFT, wrap=True, fill=1, va='c'),
                        quiet(tab_id(T, 'withdraw', _key_arg(key)), _('WITHDRAW'), va='c') if open_ and role == 'codriver' else None,
                        pad=[0, 0, 0, 10]))
@@ -462,7 +474,7 @@ def click(ig, m, action, arg):
     """-> True when the action was CUSTOM's."""
     a = ig.app
     if action == 'cu_new':
-        site = a.api.site() if hasattr(a.api, 'site') else ''
+        site = _site(a)
         if site:
             webbrowser.open(site.rstrip('/') + '/custom/new')
             if hasattr(ig, 'browser'):

@@ -648,7 +648,7 @@ class Copilot:
     def voices(self):
         """Every voice that is on (this mode's and the other's): the settings change them all."""
         out = [self.voice]
-        for name in ('copilot', 'casual'):
+        for name in ('copilot', 'casual', 'custom_crew'):
             o = getattr(self.app, name, None)
             if o is not None and o is not self:
                 out.append(o.voice)

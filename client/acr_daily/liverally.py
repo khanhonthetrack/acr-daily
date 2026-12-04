@@ -194,8 +194,18 @@ def results_rows(view, me=None):
         out.append({'pos': str(r['rank']) if r.get('rank') else '–', 'name': r.get('name') or '?', 'car': r.get('car') or '',
                     'stages': cells, 'total': total, 'gap': ('+' + fmt_time(r['gapMs'])) if r.get('gapMs') else '',
                     'state': st, 'reason': r.get('reason') or '', 'mine': bool(me) and r.get('steamId') == me,
-                    'steamId': r.get('steamId'), 'country': r.get('country'), 'avatar': r.get('avatar'), 'team': r.get('team')})
+                    'steamId': r.get('steamId'), 'country': r.get('country'), 'avatar': r.get('avatar'), 'team': r.get('team'),
+                    # (several classes: its class, its place and gap in it; the server's standings, leagues.js)
+                    'cls': r.get('cls') or '', 'clsPos': str(r['clsRank']) if r.get('clsRank') else '–',
+                    'clsGap': ('+' + fmt_time(r['clsGapMs'])) if r.get('clsGapMs') else ''})
     return out
+
+
+def classes_of(view):
+    """A session's classes when it has several (a CUSTOM multi-class event), else []."""
+    ev = (view or {}).get('event') or {}
+    cls = ev.get('carClasses') or []
+    return list(cls) if len(cls) > 1 else []
 
 
 def stage_winners(view):

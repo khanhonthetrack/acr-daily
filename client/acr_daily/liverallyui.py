@@ -228,6 +228,12 @@ class LiveRallyUI:
                 self.lr_clock.learn(r.get('now'), t0, t1)
             self.lr_data[key] = r
             self.lr_msg = ''
+            try:                                     # (a CUSTOM crew event: my crew's voice and link, customcrew.py)
+                from . import customcrew
+                customcrew.sync(self, key, r)
+            except Exception as e:
+                from . import waiting
+                waiting.note('custom crew: %r' % (e,))
             if r.get('event') and (r.get('me') or {}).get('signedUp'):
                 self._lr_merge_event(r['event'])
                 self._lr_announce(key, r)
@@ -686,10 +692,16 @@ class LiveRallyUI:
             if self.lr_view and now - self._lr_at.get('info', -1e9) >= INFO_EVERY_S:
                 self.refresh_live_rallies()
             for key in {self.lr_sel if self.lr_view else None, self.lr_results if self.lr_view else None,
-                        self._lr_registered() if self.lr_view else None, self._lr_mine(), *self._lr_results_keys()} - {None}:
+                        self._lr_registered() if self.lr_view else None, self._lr_mine(), *self._lr_results_keys(),
+                        self._lr_crew_key()} - {None}:
                 every = (self.lr_data.get(key) or {}).get('pollS') or POLL_S
                 if now - self._lr_at.get(key, -1e9) >= every:
                     self._lr_poll(key)
+
+    def _lr_crew_key(self):
+        """A CUSTOM crew's session (its co-driver isn't on its start list: polled for the crew, customcrew.py)."""
+        from . import customcrew
+        return customcrew.key_of(self)
 
     def _lr_room(self):
         """The ghost cars: the room on the live relay of what you are doing (room_now), set on the connection."""

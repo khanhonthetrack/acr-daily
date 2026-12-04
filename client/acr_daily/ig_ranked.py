@@ -691,6 +691,20 @@ def report(ig, key):
                    cell(x['gap'], 150, sz=16, fg=FG2), va='c')
         why = txt(local(x['reason']), 14, 'medium', MUTED, pad=[100, 2, 0, 0]) if bad and x['reason'] else None
         out.append(box(col(line, why), bg=line_bg(i, x['mine']), p=[10, 6, 10, 6]))
+    for cls in liverally.classes_of(v):                 # (several classes: each its own results, the user, 4 Dec 2026)
+        mine_cls = [x for x in rows if x['cls'] == cls]
+        mine_cls.sort(key=lambda x: (x['clsPos'] == '–', int(x['clsPos']) if x['clsPos'] != '–' else 0))
+        out.append(heading(_('CLASS %s') % cls, n_('%d driver', '%d drivers', len(mine_cls)) % len(mine_cls)))
+        if not mine_cls:
+            out.append(txt(_('Nobody in this class.'), 16, 'medium', MUTED, pad=[10, 8, 0, 0]))
+        for i, x in enumerate(mine_cls):
+            bad = x['state'] in ('dnf', 'dsq')
+            out.append(box(row(cell(x['clsPos'], 80, sz=19, f='bold', fg=LIVE if x['mine'] else WHITE, j=2), sp(20),
+                               size(driver(x, WHITE if x['mine'] else SOFT, bold=x['mine']), fill=1),
+                               cell(x['car'], 260, sz=15, f='medium', fg=FG2),
+                               cell(x['total'], 170, sz=18, f='bold' if x['mine'] else 'semi', fg=BAD if bad else WHITE),
+                               cell(x['clsGap'], 150, sz=16, fg=FG2), va='c'),
+                           bg=line_bg(i, x['mine']), p=[10, 6, 10, 6]))
     out.append(txt(_('Stage times include the jump starts\' seconds. Ranked rallies are not rated yet.'), 15, 'medium',
                    MUTED, pad=[0, 10, 0, 10]))
     return col(*out)

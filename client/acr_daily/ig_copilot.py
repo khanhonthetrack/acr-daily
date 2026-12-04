@@ -438,6 +438,9 @@ def overlay(ig):
 
 
 def _casual(cp):
+    """CASUAL's (or a CUSTOM crew's, customcrew.py): no DNF of the crew's own, no rules line."""
+    if getattr(cp, 'MODE', '') == 'custom':
+        return True
     return str(((cp.lobby or {}).get('ch') or {}).get('id', '')).startswith('cx:')
 
 

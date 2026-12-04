@@ -428,6 +428,19 @@ export function eventStandings(ev, entries, times, now = Date.now(), penalties =
     x.rank = p && p.totalMs === x.totalMs && p.driven === x.driven && !!p.classified === !!x.classified ? p.rank : i + 1;
   });
   fin.forEach((r) => { r.gapMs = r.totalMs - fin[0].totalMs; });
+  // several classes (a multi-class event, a CUSTOM one too: the user, 4 Dec 2026): each class's own place and gap
+  if (eventClasses(ev).length > 1) {
+    const byCls = new Map();
+    for (const r of fin) {
+      const k = r.cls || '';
+      const c = byCls.get(k) || [];
+      const p = c[c.length - 1];
+      r.clsRank = p && p.totalMs === r.totalMs && p.driven === r.driven && !!p.classified === !!r.classified ? p.clsRank : c.length + 1;
+      r.clsGapMs = r.totalMs - (c[0] || r).totalMs;
+      c.push(r);
+      byCls.set(k, c);
+    }
+  }
   // while the event runs: the gap at the stages a driver has driven (a user, 26 Nov 2026: the gaps were only there once
   // everyone had finished). cumGapMs on each stage's cell: that driver's time over the stages so far against the best
   // time anyone had over the same stages (a driver who retired later counts as far as they went); liveGapMs on a row

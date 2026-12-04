@@ -20,7 +20,7 @@ KEY = ('cu5', STARTS)
 def custom_app(found=(), data=None, me=None):
     a = app([], dict(data or {}), me)
     a.api = mock.Mock()
-    a.api.site.return_value = 'https://acr.example'
+    a.api.site = 'https://acr.example'             # (a property of api.Api, as there: calling it failed in the game)
     a.api.configured = False                       # (no list fetched: the test gives it)
     a.root = types.SimpleNamespace(after=lambda _ms, fn, *x: fn(*x))
     a._lr_set_session = lambda key, r, msg: a.lr_data.__setitem__(key, r)
@@ -52,11 +52,38 @@ class Tabs(unittest.TestCase):
         w = words(tree)
         self.assertIn('FRIDAY NIGHT GRAVEL', w)
         self.assertIn('CREW NIGHT', w)
+        self.assertIn('https://acr.example/custom', w)                       # (api.Api.site: a property)
         self.assertIn('live.cu_reg:cu4|%d|driver' % STARTS, ids(tree))
         self.assertIn('live.cu_reg:cu5|%d|codriver' % STARTS, ids(tree))     # (a crew event: as the co-driver too)
         self.assertNotIn('live.cu_reg:cu4|%d|codriver' % STARTS, ids(tree))
         self.assertIn('live.cu_cars:cu4', ids(tree))                           # (a class: the car to pick)
         self.assertNotIn('live.page:series', ids(tree))                        # (RANKED's own tabs: on RANKED only)
+
+    def test_several_countries_and_classes_on_the_card_and_each_class_its_results(self):
+        from acr_daily import liverally
+        e = dict(SOLO, carClass='H1', carClasses=['H1', 'Rally2/R5'], places=['Wales', 'Greece'])
+        f = ig_custom._facts(e)
+        self.assertIn('Wales', f)
+        self.assertIn('Greece', f)
+        self.assertIn('H1, Rally2/R5', f)
+        v = {'event': {'stages': [{'no': 1}], 'carClasses': ['H1', 'Rally2/R5']},
+             'standings': [{'rank': 1, 'clsRank': 1, 'cls': 'Rally2/R5', 'status': 'finished', 'totalMs': 60000, 'name': 'A'},
+                           {'rank': 2, 'clsRank': 1, 'cls': 'H1', 'status': 'finished', 'totalMs': 70000, 'gapMs': 10000,
+                            'name': 'B'}]}
+        rows = liverally.results_rows(v)
+        self.assertEqual([(x['cls'], x['clsPos'], x['clsGap']) for x in rows], [('Rally2/R5', '1', ''), ('H1', '1', '')])
+        self.assertEqual(liverally.classes_of(v), ['H1', 'Rally2/R5'])
+        self.assertEqual(liverally.classes_of({'event': {'carClasses': ['H1']}}), [])
+
+    def test_a_server_without_custom_events_shows_none_not_an_error(self):
+        a = custom_app()
+        st = ig_custom.state(a)
+        st['list'], st['msg'] = None, 'not found'
+        ig = ig_of(a)
+        ig_ranked.click(ig, 'mode', 'custom')
+        w = words(ig_ranked.page(ig))
+        self.assertIn('No custom events yet. Make the first one on the website.', w)
+        self.assertNotIn('not found', w)
 
     def test_register_sends_the_role_car_and_a_private_ones_code(self):
         a = custom_app()
@@ -142,6 +169,80 @@ class CoDriverNotes(unittest.TestCase):
         a.custom_crew = mock.Mock()                    # (anything else: not a crew)
         a.watch.on = True
         self.assertIsNone(customcrew.owner(a))
+
+
+class CrewVoiceAndCodriverOff(unittest.TestCase):
+    """The gaps of 4 Dec 2026: the crew's voice, the game's own co-driver kept off, the co-driver told of the turn."""
+
+    def app(self, sid='7', following=None):
+        a = types.SimpleNamespace(s={'steamId': sid}, api=mock.Mock(), watch=types.SimpleNamespace(on=False, event=None),
+                                  sub_l=mock.Mock(), _notify=mock.Mock(), ghostcars=None)
+        a._lr_following = lambda: following
+        return a
+
+    def view(self, role, phase='running', **crew):
+        v = crew_view(role=role, paired=True, phase=phase, **crew)
+        v['crew']['partner'] = {'steamId': '8' if role == 'driver' else '7', 'name': 'Cody' if role == 'driver' else 'Dee'}
+        v['now'] = STARTS + 60000 if phase == 'running' else STARTS - 3600000
+        v['event'] = {'name': 'Crew Night'}
+        return v
+
+    def test_both_apps_share_one_crew_room_and_the_link_starts_while_it_runs(self):
+        made = []
+        with mock.patch.object(customcrew.CustomCrew, 'start_link', lambda c: made.append(c)):
+            d, c = self.app('7'), self.app('8')
+            customcrew.sync(d, KEY, self.view('driver'))
+            customcrew.sync(c, KEY, self.view('codriver'))
+        self.assertEqual(len(made), 2)
+        self.assertEqual(d.custom_crew.crew_room(), c.custom_crew.crew_room())
+        self.assertRegex(d.custom_crew.crew_room(), r'^cp:[0-9]{1,12}$')         # (relay.py CREW_ROOM)
+        self.assertIsNone(d.custom_crew.room())                                   # (the ghost cars stay in the session's)
+        self.assertEqual(customcrew.key_of(c), KEY)
+
+    def test_not_an_hour_before_nor_after_the_results(self):
+        with mock.patch.object(customcrew.CustomCrew, 'start_link', lambda c: None):
+            a = self.app('7')
+            customcrew.sync(a, KEY, self.view('driver', phase='signup'))
+            self.assertIsNone(getattr(a, 'custom_crew', None))
+            customcrew.sync(a, KEY, self.view('driver'))
+            self.assertIsNotNone(a.custom_crew)
+            over = self.view('driver')
+            over['resultsOut'] = True
+            customcrew.sync(a, KEY, over)
+            self.assertIsNone(a.custom_crew)
+
+    def test_the_games_codriver_kept_off_on_the_crews_stages_only(self):
+        with mock.patch.object(customcrew.CustomCrew, 'start_link', lambda c: None):
+            a = self.app('7')
+            customcrew.sync(a, KEY, self.view('driver'))
+            self.assertFalse(a.custom_crew.mod_on())
+            a._lr_following = lambda: KEY
+            self.assertTrue(a.custom_crew.mod_on())
+            c = self.app('8')
+            customcrew.sync(c, KEY, self.view('codriver'))
+            self.assertFalse(c.custom_crew.mod_on())
+            c.watch = types.SimpleNamespace(on=True, event={'crew': {'driver': '7'}})
+            self.assertTrue(c.custom_crew.mod_on())                               # (co-driving: their game's off too)
+
+    def test_the_partners_link_details_go_to_the_link_and_mine_to_the_server(self):
+        with mock.patch.object(customcrew.CustomCrew, 'start_link', lambda c: None):
+            a = self.app('8')
+            customcrew.sync(a, KEY, self.view('codriver'))
+            cr = a.custom_crew
+            cr.crew = mock.Mock()
+            customcrew.sync(a, KEY, self.view('codriver', signal='{"x":1}'))
+            cr.crew.signals.assert_called_once_with({'7': '{"x":1}'})
+            cr._publish(None, '7', '{"ip":"1.2.3.4"}')
+            a.api.live_custom.assert_called_once_with('cu5', STARTS, 'signal', {'signal': {'ip': '1.2.3.4'}})
+
+    def test_the_codriver_told_once_of_the_drivers_turn(self):
+        with mock.patch.object(customcrew.CustomCrew, 'start_link', lambda c: None):
+            a = self.app('8')
+            v = self.view('codriver', driverNext={'no': 1, 'state': 'turn'})
+            customcrew.sync(a, KEY, v)
+            customcrew.sync(a, KEY, v)
+        self.assertEqual(a._notify.call_count, 1)
+        self.assertIn('SS2', a._notify.call_args[0][2])
 
 
 class Code(unittest.TestCase):

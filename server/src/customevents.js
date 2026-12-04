@@ -23,12 +23,12 @@
 //   GET  /c/:id/logo                    the logo
 // Registering, pairing, the queues and the standings: /api/liverallies/cu<id>/<starts>/... (src/liverallies.js).
 
-import { CARS, carByName } from './cars.js';
+import { carByName } from './cars.js';
 import { stageParts } from './conditions.js';
 import { menuName } from './stages.js';
 import { LIMITS, newCode, normCode, showCode, sniffImage, text } from './leagues.js';
 import { checkWithRemix, eventsRows, routesRows } from './leaguesapi.js';
-import { customLogoUrl, customSeries, DRIVER_ROW, phaseOf, timesOf } from './liverallies.js';
+import { carsOfSeries, classesOf, customLogoUrl, customSeries, DRIVER_ROW, phaseOf, timesOf } from './liverallies.js';
 import { localNotes } from './copilot.js';
 import { lang, registerData, t, tq, ts } from './i18n.js';
 import { BUILDER_JS, shell } from './leaguepages.js';
@@ -104,20 +104,21 @@ export function checkLogo(bytes) {
   return { value: img };
 }
 
-/** The event (checkWithRemix: its stages, car, rules) for a custom event's settings: one car or one class. */
+/** The event (checkWithRemix: its stages, car, rules) for a custom event's settings: one car, one class or several
+ *  classes (each its own results), its stages in one place or several (the user, 4 Dec 2026: "multi stage, multi
+ *  country, and multiclass"). */
 async function checkSpec(env, ev, v, now) {
-  const b = { ...(ev || {}), name: v.name, carClasses: undefined };
+  const b = { ...(ev || {}), name: v.name };
   // (its window: from its start; how long, worked out from the stages when left to us)
   const probe = await checkWithRemix(env, { ...b, opens: v.starts, closes: v.starts + (v.openMs || CUSTOM.openMin[1] * MIN) }, v.starts);
   if (probe.error) return probe;
   if (probe.value.stages.length > CUSTOM.stages) return { error: `at most ${CUSTOM.stages} stages` };
-  if (probe.value.car_classes) return { error: 'one car or one class' };
   if (!v.openMs) {
     const routes = new Map((await routesRows(env)).map((r) => [r.track, r]));
     v.openMs = autoOpen({ ...v, lengthsM: probe.value.stages.map((s) => (routes.get(s.track) || {}).length || 8000) });
   }
-  const { name, rally, car, car_class: carClass, rules, stages, hide } = probe.value;
-  return { value: { rally, car, car_class: carClass, rules, stages, hide } };
+  const { rally, car, car_class: carClass, car_classes: carClasses, rules, stages, hide } = probe.value;
+  return { value: { rally, car, car_class: carClass, ...(carClasses ? { car_classes: carClasses } : {}), rules, stages, hide } };
 }
 
 // ------------------------------------------------------------------ what the pages and the app get
@@ -128,7 +129,8 @@ function listOut(s, r, now, sid) {
   return { id: s.id, key: s.key, name: s.name, about: s.about, logo: customLogoUrl(s), page: `/c/${s.id}`,
     owner: { steamId: s.owner, name: r.owner_name || null }, mine: !!sid && sid === s.owner,
     starts: s.starts, ...timesOf(s.starts, s), phase, rally: s.rally, stages: s.stages, car: s.car, carClass: s.carClass,
-    cars: s.car ? [s.car] : CARS.filter((c) => c.cls === s.carClass).map((c) => c.name),
+    carClasses: s.carClasses || null, places: (s.rally || '').split(' · ').filter(Boolean),
+    cars: carsOfSeries(s).map((c) => c.name),
     crew: s.crew, public: s.public, maxDrivers: s.maxDrivers, signups: r.n || 0, myRole: r.my_role || null,
     eventId: r.event_id || null, gapS: s.timing.gapMs / 1000, turnS: s.timing.turnMs / 1000, breakMin: s.timing.breakMs / MIN,
     firstMin: s.timing.firstStartMs / MIN, openMin: Math.round(s.openMs / MIN), cancelled: s.cancelled };
@@ -187,12 +189,13 @@ async function oneOut(env, id, sid, now, code) {
   });
   out.rules = s.spec.rules;
   out.hide = hide;
-  out.cars = (s.car ? CARS.filter((c) => c.name === s.car) : CARS.filter((c) => c.cls === s.carClass)).map((c) => ({ name: c.name, id: c.id }));
+  out.cars = carsOfSeries(s).map((c) => ({ name: c.name, id: c.id, cls: c.cls }));
   if (mine) { out.code = s.code; out.showCode = showCode(s.code); out.form = { event: { name: s.name, ...specForm(s.spec) } }; }
   return out;
 }
 /** The builder's event from a spec (to edit it). */
-const specForm = (sp) => ({ rally: (sp.rally || '').split(' · ')[0], ...(sp.car ? { car: sp.car } : { carClass: sp.car_class }),
+const specForm = (sp) => ({ rally: (sp.rally || '').split(' · ')[0],
+  ...(sp.car ? { car: sp.car } : sp.car_classes && sp.car_classes.length > 1 ? { carClasses: sp.car_classes } : { carClass: sp.car_class }),
   rules: sp.rules, stages: sp.stages, hide: sp.hide });
 
 // ------------------------------------------------------------------ the API
@@ -294,8 +297,9 @@ export async function customApi(req, env, path, url, me, sameOrigin, now = Date.
     const ups = await env.DB.prepare(`SELECT COUNT(*) AS n FROM live_signups u WHERE series = ? AND starts = ? AND ${DRIVER_ROW}`)
       .bind(s.key, s.starts).first();
     if (ups.n) {                                       // (drivers in: their cars and their crews stay what they signed up for)
-      const carNow = sp.value.car || null, clsNow = sp.value.car ? (carByName(sp.value.car) || {}).cls : sp.value.car_class;
-      if (carNow !== s.car || clsNow !== s.carClass) return err('drivers have registered: the car stays as it is', 409);
+      const carNow = sp.value.car || null;
+      const clsNow = (sp.value.car ? [(carByName(sp.value.car) || {}).cls] : sp.value.car_classes || [sp.value.car_class]).join('|');
+      if (carNow !== s.car || clsNow !== classesOf(s).join('|')) return err('drivers have registered: the car stays as it is', 409);
       if (v.crew !== (s.crew ? 1 : 0)) return err('drivers have registered: solo or crews stays as it is', 409);
       if (v.maxDrivers < ups.n) return err(`${ups.n} have registered already`, 409);
     }
@@ -346,14 +350,16 @@ const CSS = `<style>
 
 const LIST_JS = () => `
 function opt(sel,v,t,cur){var o=el('option',null,t);o.value=v;if(v===cur)o.selected=true;sel.appendChild(o)}
+function PL(e){return (e.places&&e.places.length?e.places:[(e.rally||'').split(' · ')[0]]).map(TD).join(' · ')}
+function CR(e){return e.car||(e.carClasses?e.carClasses.join(' · '):e.carClass)||''}
 function hm(t){return new Date(t).toLocaleString([], {weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}
 function phaseChip(e){var p=e.phase;return el('span','chip'+(p==='signup'?' open':p==='running'?' run':''),
   p==='signup'?${tq('registration open')}:p==='running'?${tq('under way')}:p==='upcoming'?${tq('registration soon')}:p==='cancelled'?${tq('called off')}:${tq('over')})}
 function logoOf(e,cls){if(e.logo){var i=el('img',cls||'lg');i.src=e.logo;i.alt='';return i}var d=el('div','ph','C');return d}
 function card(e){var a=el('a','cuc'+(e.phase==='running'?' run':'')+(e.phase==='cancelled'?' off':''));a.href=e.page;
   var b=el('div','b');add(b,add(el('div'),phaseChip(e),e.crew?el('span','chip crew',${tq('crews')}):null,e.public?null:el('span','chip',${tq('private')})),
-    el('div','nm',e.name),el('div','ln',hm(e.starts)+' · '+TD((e.rally||'').split(' · ')[0])),
-    el('div','ln',(e.car||e.carClass||'')+' · '+F(${tq('{0} stages')},e.stages)),
+    el('div','nm',e.name),el('div','ln',hm(e.starts)+' · '+PL(e)),
+    el('div','ln',CR(e)+' · '+F(${tq('{0} stages')},e.stages)),
     el('div','ln',F(e.crew?${tq('{0} / {1} crews')}:${tq('{0} / {1} drivers')},e.signups,e.maxDrivers)+(e.owner&&e.owner.name?' · '+F(${tq('by {0}')},e.owner.name):'')));
   add(a,logoOf(e),b);return a}
 `;
@@ -386,7 +392,8 @@ export function customListPage(env) {
 export function customEditPage(env, id = null) {
   return shell((id ? t('Edit custom event') : t('New custom event')) + ' · ACR Daily', `${CSS}
   <div class="top"><div class="kick">${t('Custom event')}</div><h1 id="h">${id ? t('Edit custom event') : t('New custom event')}</h1>
-  <p class="note">${t('Your stages, car and rules, then how the session runs. Drivers register in the app or here; at the start the start list comes out and car 1 goes, one car at a time.')}</p></div>
+  <p class="note">${t('Your stages, car and rules, then how the session runs. Drivers register in the app or here; at the start the start list comes out and car 1 goes, one car at a time.')}</p>
+  <p class="note">${t('Stages from several countries: pick another Location and add its stages; the ones already in stay. Several classes: each class has its own results.')}</p></div>
   <div class="builder" id="b"><div class="empty">${t('Loading…')}</div></div>`, `${BUILDER_JS()}
   navOn('ranked');
   var ID=${JSON.stringify(id)},CAT=null,EV=null,B=null,LOGO=null;
@@ -433,7 +440,7 @@ export function customEditPage(env, id = null) {
         Object.assign(C,{starts:EV.starts,signupFrom:EV.signupOpens,maxDrivers:EV.maxDrivers,gapS:EV.gapS,turnS:EV.turnS,breakMin:EV.breakMin,
           firstMin:EV.firstMin,openMin:EV.openMin,public:EV.public,crew:EV.crew,about:EV.about||''});
         builderFrom(S,EV.form.event);S.name=EV.name;var hs=EV.form.event.hide;S.hide=hs?{weather:!!hs.weather,times:!!hs.times,stages:!!hs.stages}:{weather:false,times:false,stages:false}}
-      B=eventBuilder($('b'),{cat:CAT,state:S,seasons:null,window:false,multi:false,name:{label:${tq('Event name')},placeholder:${tq('e.g. Friday Night Rally')}},after:settings});
+      B=eventBuilder($('b'),{cat:CAT,state:S,seasons:null,window:false,multi:true,name:{label:${tq('Event name')},placeholder:${tq('e.g. Friday Night Rally')}},after:settings});
       B.draw()}).catch(function(e){fail(e.status===401?${tq('Sign in with Steam first.')}:e.message)})}
   account().then(function(me){if(!me){fail(${tq('Sign in with Steam first.')});return}go()});
   `, env);
@@ -452,7 +459,7 @@ export function customPage(env, id) {
   function who(p){var s=el('span');if(!p)return s;var a=el('a',null,p.name||'?');a.href='/d/'+p.steamId;s.appendChild(a);return s}
   function draw(){var p=$('p');p.innerHTML='';var e=E;
     var head=el('div','cuh');add(head,logoOf(e),add(el('div'),add(el('div'),phaseChip(e),e.crew?el('span','chip crew',${tq('crews')}):null,e.public?null:el('span','chip',${tq('private')})),
-      el('h1',null,e.name),el('div','note',hm(e.starts)+' · '+TD((e.rally||'').split(' · ')[0])+' · '+(e.car||e.carClass||'')+(e.owner&&e.owner.name?' · '+F(${tq('by {0}')},e.owner.name):''))));
+      el('h1',null,e.name),el('div','note',hm(e.starts)+' · '+PL(e)+' · '+CR(e)+(e.owner&&e.owner.name?' · '+F(${tq('by {0}')},e.owner.name):''))));
     p.appendChild(head);
     if(!e.canSee){add(p,el('p','note',${tq('A private event: open it with its code or invite link.')}));return}
     if(e.about)add(p,el('p',null,e.about));
@@ -474,7 +481,7 @@ export function customPage(env, id) {
     var inAs=me.signedUp?'driver':c.role==='codriver'?'codriver':null;
     if(inAs){add(box,el('b',null,inAs==='driver'?F(${tq('You are in, with the {0}.')},me.car||''):${tq('You are in, as a co-driver.')}));
       var w=el('button','btn ghost small',${tq('Withdraw')});w.onclick=function(){act('withdraw',{})};box.appendChild(w)}
-    if(inAs!=='driver'){var cars=E.cars||[],cs=el('select');cars.forEach(function(x){opt(cs,x.name,x.name,cars[0].name)});if(cars.length>1)box.appendChild(cs);
+    if(inAs!=='driver'){var cars=E.cars||[],cs=el('select');cars.forEach(function(x){opt(cs,x.name,E.carClasses?x.name+' · '+x.cls:x.name,cars[0].name)});if(cars.length>1)box.appendChild(cs);
       var rg=el('button','btn',E.crew?${tq('Register as the driver')}:${tq('Register')});rg.onclick=function(){act('signup',{car:cs.value||cars[0].name,role:'driver',code:CODE})};box.appendChild(rg)}
     if(E.crew&&inAs!=='codriver'){var rc=el('button','btn ghost',${tq('Register as a co-driver')});rc.onclick=function(){act('signup',{role:'codriver',code:CODE})};box.appendChild(rc)}
     if(E.crew&&inAs)pairs(p,c)}
