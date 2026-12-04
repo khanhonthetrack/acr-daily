@@ -108,6 +108,7 @@ import { liveriesPage } from './liverypage.js';
 import { h2hApi, h2hTick } from './h2h.js';
 import { liveApi, trimChat } from './liverallies.js';
 import { customApi, customEditPage, customListPage, customPage, logoResponse } from './customevents.js';
+import { approveRelay, relaysApi, serversPage } from './relays.js';
 import { th2hApi, th2hTick } from './teamh2h.js';
 import { adminTeamCup, tcupsApi, tcupsTick } from './teamcups.js';
 import { adminCup, cupsApi, cupsTick } from './cups.js';
@@ -1538,6 +1539,11 @@ async function adminCall(req, env, path) {
     }
     return json({ ok: true });
   }
+  m = path.match(/^\/api\/admin\/relays\/(\d+)\/approve$/);
+  if (m) {   // a community server (src/relays.js) approved for events, or {on: false}: no more
+    const r = await approveRelay(env, +m[1], body.on);
+    return r ? json(r) : err('no such server', 404);
+  }
   m = path.match(/^\/api\/admin\/tt\/runs\/(\d+)\/reject$/);
   if (m) {   // a time trial run off its board (src/timetrial.js): the driver's next best counts
     return await rejectTtRun(env, +m[1], body.reason) ? json({ ok: true }) : err('no time trial run with that id', 404);
@@ -1798,7 +1804,12 @@ async function route(req, env, ctx, L) {
       const me = await playerFrom(req, env);
       if (!me) return err('sign in with Steam first', 401);
       if (me.banned) return err('this account is banned', 403);
-      return json(await liveTicket(env, me));
+      // (a community server's: signed with its key, src/relays.js; one not approved or taken off: none)
+      const want = Math.round(+((await req.json().catch(() => ({}))) || {}).relay) || 0;
+      if (!want) return json(await liveTicket(env, me));
+      const rl = await env.DB.prepare('SELECT id, secret, approved, removed FROM relays WHERE id = ?').bind(want).first();
+      if (!rl || rl.removed || !rl.approved) return err('that server is not in use', 404);
+      return json(await liveTicket(env, me, Date.now(), rl));
     }
     // Buy Me a Coffee's webhook and the current supporters (src/supporters.js): the app's thank-you bar
     if (path === '/api/bmc/webhook' && req.method === 'POST') return bmcWebhook(req, env);
@@ -1916,6 +1927,10 @@ async function route(req, env, ctx, L) {
                     min: env.MIN_APP_VERSION || null, minFrom: env.MIN_APP_FROM || null });
     }
     // old links to the download on this server go to the current GitHub release
+    // the community server app (live/acrserver.py, built beside the app: src/relays.js /servers)
+    if (path === '/download/ACR-Daily-Server.exe' && /^https:.*ACR-Daily\.exe$/.test(downloadUrl(env))) {
+      return Response.redirect(downloadUrl(env).replace(/ACR-Daily\.exe$/, 'ACR-Daily-Server.exe'), 302);
+    }
     if ((path === '/download/ACR-Daily.exe' || path === '/download/ACR-Daily.exe.sha256') && /^https:/.test(downloadUrl(env))) {
       return Response.redirect(downloadUrl(env) + (path.endsWith('.sha256') ? '.sha256' : ''), 302);
     }
@@ -1970,6 +1985,7 @@ async function route(req, env, ctx, L) {
     // ---- CUSTOM events (src/customevents.js, 0068): anyone's ranked-style session
     if (path === '/custom' && req.method === 'GET') return html(inLang(L, () => customListPage(env)));
     if (path === '/custom/new' && req.method === 'GET') return html(inLang(L, () => customEditPage(env)));
+    if (path === '/servers' && req.method === 'GET') return html(inLang(L, () => serversPage(env)));   // COMMUNITY SERVERS (src/relays.js)
     const cum = req.method === 'GET' && path.match(/^\/c\/(\d{1,9})(\/edit|\/logo)?$/);
     if (cum && cum[2] === '/logo') return logoResponse(env, +cum[1], url.searchParams.get('v'));
     if (cum) return html(inLang(L, () => (cum[2] ? customEditPage(env, +cum[1]) : customPage(env, +cum[1]))));
@@ -2094,6 +2110,10 @@ async function route(req, env, ctx, L) {
       // (the website registers for a special event with its cookie: from this site's own pages only)
       if (req.method === 'POST' && !sameSite(req, url)) return err('not from this site', 403);
       const res = await liveApi(req, env, path, await playerFrom(req, env));
+      if (res) return res;
+    }
+    if (path === '/api/relays' || path.startsWith('/api/relays/') || path === '/api/live/relay') {   // COMMUNITY SERVERS (src/relays.js)
+      const res = await relaysApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url));
       if (res) return res;
     }
     if (path === '/api/custom' || path.startsWith('/api/custom/')) {   // CUSTOM events (src/customevents.js)

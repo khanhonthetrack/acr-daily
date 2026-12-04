@@ -33,6 +33,7 @@ import { localNotes } from './copilot.js';
 import { lang, registerData, t, tq, ts } from './i18n.js';
 import { BUILDER_JS, IMPORT_JS, shell } from './leaguepages.js';
 import { autoOpen, checkCustom, CUSTOM } from './customrules.js';
+import { pickRelay, relayLabel } from './relays.js';
 
 const MIN = 60000, DAY = 24 * 3600000;
 
@@ -136,8 +137,9 @@ async function oneOut(env, id, sid, now, code) {
   });
   out.rules = s.spec.rules;
   out.hide = hide;
+  out.relay = await relayLabel(env, r.relay_id);          // (its community server, or null: ACR Daily's)
   out.cars = carsOfSeries(s).map((c) => ({ name: c.name, id: c.id, cls: c.cls }));
-  if (mine) { out.code = s.code; out.showCode = showCode(s.code); out.form = { event: { name: s.name, ...specForm(s.spec) } }; }
+  if (mine) { out.code = s.code; out.showCode = showCode(s.code); out.form = { event: { name: s.name, ...specForm(s.spec) }, relayId: r.relay_id || null }; }
   return out;
 }
 /** The builder's event from a spec (to edit it). */
@@ -198,10 +200,12 @@ export async function customApi(req, env, path, url, me, sameOrigin, now = Date.
     const v = c.value;
     const sp = await checkSpec(env, b.event, v, now);
     if (sp.error) return err(sp.error);
+    const rl = await pickRelay(env, b.relayId, sid);              // (its community server, src/relays.js; none: ACR Daily's)
+    if (rl.error) return err(rl.error);
     const r = await env.DB.prepare(`INSERT INTO custom_events (owner, name, about, spec, starts, signup_from, open_ms, first_ms, turn_ms,
-        gap_ms, break_ms, max_drivers, public, code, crew, created, updated) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+        gap_ms, break_ms, max_drivers, public, code, crew, created, updated, relay_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
       .bind(sid, v.name, v.about, JSON.stringify(sp.value), v.starts, v.signupFrom, v.openMs, v.firstMs, v.turnMs, v.gapMs, v.breakMs,
-        v.maxDrivers, v.public, newCode(), v.crew, now, now).run();
+        v.maxDrivers, v.public, newCode(), v.crew, now, now, rl.value).run();
     return json({ id: r.meta.last_row_id, starts: v.starts });
   }
   const row = await env.DB.prepare('SELECT * FROM custom_events WHERE id = ?').bind(id).first();
@@ -250,11 +254,14 @@ export async function customApi(req, env, path, url, me, sameOrigin, now = Date.
       if (v.crew !== (s.crew ? 1 : 0)) return err('drivers have registered: solo or crews stays as it is', 409);
       if (v.maxDrivers < ups.n) return err(`${ups.n} have registered already`, 409);
     }
+    // (its server: left out or the same, kept; another, one the maker may use)
+    const rl = b.relayId === undefined || (+b.relayId || null) === (row.relay_id || null) ? { value: row.relay_id || null } : await pickRelay(env, b.relayId, sid);
+    if (rl.error) return err(rl.error);
     await env.DB.batch([
       env.DB.prepare(`UPDATE custom_events SET name = ?, about = ?, spec = ?, starts = ?, signup_from = ?, open_ms = ?, first_ms = ?,
-          turn_ms = ?, gap_ms = ?, break_ms = ?, max_drivers = ?, public = ?, crew = ?, updated = ? WHERE id = ?`)
+          turn_ms = ?, gap_ms = ?, break_ms = ?, max_drivers = ?, public = ?, crew = ?, relay_id = ?, updated = ? WHERE id = ?`)
         .bind(v.name, v.about, JSON.stringify(sp.value), v.starts, v.signupFrom, v.openMs, v.firstMs, v.turnMs, v.gapMs, v.breakMs,
-          v.maxDrivers, v.public, v.crew, now, id),
+          v.maxDrivers, v.public, v.crew, rl.value, now, id),
       // (a new start: its sign-ups and chat go with it)
       env.DB.prepare('UPDATE live_signups SET starts = ? WHERE series = ? AND starts = ?').bind(v.starts, s.key, s.starts),
       env.DB.prepare('UPDATE live_chat SET starts = ? WHERE series = ? AND starts = ?').bind(v.starts, s.key, s.starts),
@@ -344,11 +351,11 @@ export function customEditPage(env, id = null) {
   <div id="imp"></div>
   <div class="builder" id="b"><div class="empty">${t('Loading…')}</div></div>`, `${BUILDER_JS()}${IMPORT_JS()}
   navOn('ranked');
-  var ID=${JSON.stringify(id)},CAT=null,EV=null,B=null,LOGO=null;
+  var ID=${JSON.stringify(id)},CAT=null,EV=null,B=null,LOGO=null,RL=null;
   function pad2(n){return String(n).padStart(2,'0')}
   function loc(t){var d=new Date(t);return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+'T'+pad2(d.getHours())+':'+pad2(d.getMinutes())}
   var start=Math.ceil((Date.now()+3600000)/900000)*900000;
-  var C={starts:start,signupFrom:Date.now(),maxDrivers:20,gapS:30,turnS:20,breakMin:3,firstMin:3,openMin:0,public:true,crew:false,about:''};
+  var C={starts:start,signupFrom:Date.now(),maxDrivers:20,gapS:30,turnS:20,breakMin:3,firstMin:3,openMin:0,public:true,crew:false,about:'',relayId:null};
   var S={name:'',rally:'Wales',carMode:'car',car:'',carClass:'',carClasses:[],rules:null,days:[[]],hide:{weather:false,times:false,stages:true}};
   function field(box,label,input,note){var l=el('label');add(l,el('span',null,label),input);if(note)add(l,el('small',null,note));box.appendChild(l);return input}
   function choose(values,names,cur,set,unit){var s=el('select');
@@ -372,6 +379,9 @@ export function customEditPage(env, id = null) {
     field(g,${tq('Who can register')},choose(['1','0'],[${tq('Public: in everyone\'s app')},${tq('Private: its code or invite link')}],C.public?'1':'0',function(v){C.public=v==='1'}));
     field(g,${tq('Drivers')},choose(['0','1'],[${tq('Solo')},${tq('Crews: a driver and a co-driver sign up as a pair')}],C.crew?'1':'0',function(v){C.crew=v==='1'}),
       ${tq('Crews: a driver and a co-driver sign up as a pair; a driver without one drives alone. The co-driver reads the notes from inside the car, in the app, or from a phone.')});
+    // (its community server, src/relays.js: the ghost cars, WATCH and the crews' voice of its stages; none: ACR Daily's)
+    if(RL&&RL.relays&&RL.relays.length){var sv=[''].concat(RL.relays.map(function(r){return String(r.id)})),sn=[${tq("ACR Daily's")}].concat(RL.relays.map(function(r){return r.name+' · '+TD(r.region)+(r.online?'':' · '+${tq('offline')})}));
+      field(g,${tq('Server')},choose(sv,sn,C.relayId?String(C.relayId):'',function(v){C.relayId=v?+v:null}),${tq('Where its drivers\' ghost cars, WATCH and crew voice go. Community servers: /servers.')})}
     var ab=el('textarea');ab.maxLength=600;ab.value=C.about;ab.oninput=function(){C.about=this.value};
     var al=el('label');add(al,el('span',null,${tq('About (optional)')}),ab);al.style.marginTop='12px';b.appendChild(al);
     add(b,el('h3',null,${tq('Logo (optional)')}));var lf=el('input');lf.type='file';lf.accept='image/png,image/jpeg,image/webp';
@@ -385,10 +395,10 @@ export function customEditPage(env, id = null) {
         .then(function(r){return r.json().then(function(x){if(!r.ok)throw new Error(x.error||('error '+r.status));location.href='/c/'+id})})})
       .catch(function(e){bt.disabled=false;msg('fm',e.message)})}
   function fail(t){var b=$('b');b.innerHTML='';add(b,el('div','empty',t));if(!ME)b.appendChild(steamBtn())}
-  function go(){Promise.all([api('/api/catalog'),ID?api('/api/custom/'+ID):null]).then(function(r){CAT=r[0];EV=r[1];
+  function go(){Promise.all([api('/api/catalog'),ID?api('/api/custom/'+ID):null,api('/api/relays').catch(function(){return null})]).then(function(r){CAT=r[0];EV=r[1];RL=r[2];
       if(EV){if(!EV.mine){fail(${tq('Only its maker can change it.')});return}
         Object.assign(C,{starts:EV.starts,signupFrom:EV.signupOpens,maxDrivers:EV.maxDrivers,gapS:EV.gapS,turnS:EV.turnS,breakMin:EV.breakMin,
-          firstMin:EV.firstMin,openMin:EV.openMin,public:EV.public,crew:EV.crew,about:EV.about||''});
+          firstMin:EV.firstMin,openMin:EV.openMin,public:EV.public,crew:EV.crew,about:EV.about||'',relayId:EV.form.relayId||null});
         builderFrom(S,EV.form.event);S.name=EV.name;var hs=EV.form.event.hide;S.hide=hs?{weather:!!hs.weather,times:!!hs.times,stages:!!hs.stages}:{weather:false,times:false,stages:false}}
       B=eventBuilder($('b'),{cat:CAT,state:S,seasons:null,window:false,multi:true,name:{label:${tq('Event name')},placeholder:${tq('e.g. Friday Night Rally')}},after:settings});
       B.draw();
@@ -421,6 +431,7 @@ export function customPage(env, id) {
     if(e.about)add(p,el('p',null,e.about));
     add(p,el('p','note',[F(${tq('Car 1 starts {0} min after the start; then a car every {1} s at the soonest, {2} s to start on a turn; {3} min between stages; it runs {4} min.')},e.firstMin,e.gapS,e.turnS,e.breakMin,e.openMin),
       F(e.crew?${tq('{0} crews at most.')}:${tq('{0} drivers at most.')},e.maxDrivers)].join(' ')));
+    if(e.relay){var rp=el('p','note');var ra=el('a',null,e.relay.name);ra.href='/servers';add(rp,${tq('Community server:')}+' ',ra,' · '+F(${tq('run by {0}')},e.relay.owner.name));p.appendChild(rp)}
     if(e.mine){var tools=el('div','row');tools.style.cssText='display:flex;gap:10px;flex-wrap:wrap;margin:10px 0';
       if(e.phase!=='running'&&e.phase!=='over'&&!e.cancelled){var ed=el('a','btn ghost small',${tq('Edit')});ed.href='/c/'+e.id+'/edit';tools.appendChild(ed);
         var cn=el('button','btn ghost small',${tq('Call it off')});cn.onclick=function(){if(confirm(${tq('Call this event off? Nobody can register or drive it.')}))api('/api/custom/'+e.id+'/cancel',{}).then(load)};tools.appendChild(cn)}

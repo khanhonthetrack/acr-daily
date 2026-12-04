@@ -40,3 +40,29 @@ not checked yet (a ticket from the ACR Daily server would do it).
 A `track` or `s` message may carry `"room": "<tag>"`: the driver is then in a room of that tag on the stage, apart from
 everyone else on it (only the drivers with the same tag hear each other). A relay without this puts everyone in the
 stage's own room: update `relay.py` on the Pi and restart it (`systemctl --user restart acr-live.service`).
+
+## Community servers
+
+Anyone can run a relay for their own events: a club, a championship, drivers far from the Pi. They register it on
+acrdaily.com/servers (name, region, the address the apps connect to, public or for their own events only) and get a
+SERVER CODE (`<id>.<64 hex digits>`, shown once). An admin approves it (`POST /api/admin/relays/<id>/approve`
+`{"on": true}`), or it is approved at once when its owner is a community organizer.
+
+- **Windows:** `ACR-Daily-Server.exe` (`acrserver.py` in a window, built by `client/build_server.bat` and the release
+  workflow): paste the code, pick the port, START. It shows whether ACR Daily hears from it, and the drivers on it.
+  `ACR-Daily-Server.exe --nogui` runs it without the window.
+- **Linux or a Raspberry Pi:** `python3 relay.py --port 8765 --server-code <code>` (or `RELAY_SERVER_CODE`, or
+  `--server-code-file`).
+
+With a code, the relay only lets in drivers whose ticket was made for it (the site signs it with that server's key
+and puts its id in it, `r`), and tells ACR Daily every minute that it is up and how many drivers it has
+(`POST /api/relays/heartbeat`, signed with the same key). It is listed as online for 3 minutes after a heartbeat.
+
+An organizer picks a server for a championship (its page, owner settings: the championship's events and its rallies'
+events) or for a custom event (its form). The app asks `GET /api/live/relay?room=<its room>` for the rooms
+`ev:<id>`, `live:<id>` and a custom crew's `cu:<id>`, and connects there with a ticket for that server; the dailies,
+time trials and free practice stay on ACR Daily's relay. Results and standings never go through a community server:
+it carries the ghost cars, WATCH and TV, and crew voice only.
+
+At home the port (TCP 8765) must be forwarded on the router to the PC running it; the address registered must be the
+public one (a private or local address is refused). Behind a tunnel that gives `wss://`, register that address.

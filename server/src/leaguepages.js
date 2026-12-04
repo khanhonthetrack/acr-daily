@@ -610,7 +610,7 @@ export function leaguePage(id, env, meta = {}) {
     var sv=el('button','btn small',${tq('Save')});sv.style.marginTop='12px';sv.onclick=function(){var v=$('ep').value;
       api('/api/leagues/'+id+'/edit',{name:$('en').value,about:$('ea').value,public:v==='1',hidden:v==='h'})
       .then(function(){msg('sm',${tq('Saved.')},true);load()},function(e){msg('sm',e.message)})};c.appendChild(sv);add(c,el('div','msg'));c.lastChild.id='sm';
-    bannerBox(c,l);discordBox(c,l);
+    bannerBox(c,l);discordBox(c,l);relayBox(c,l);
     var dz=el('div','danger-zone');add(dz,el('h3',null,${tq('Delete the championship')}),el('p','note',${tq('Deletes its events, seasons and results for good.')}));
     var del=el('button','btn danger small',${tq('Delete championship')});del.style.marginTop='10px';del.onclick=function(){var t=prompt(F(${tq('Type the championship name to delete it: {0}')},l.name));if(t==null)return;
       api('/api/leagues/'+id+'/delete',{confirm:t}).then(function(){location.href='/rallies'},function(e){msg('dm',e.message)})};
@@ -785,6 +785,14 @@ export function leaguePage(id, env, meta = {}) {
 // a league's (or a rally's) Discord posts box, for its owner (leaguePage, eventPage)
 const DISCORD_BOX_JS = () => `
   // (a rally's page has one too, for its maker: its own address and words, the page loaded again after a change)
+  // its community server (src/relays.js): where its events' ghost cars, WATCH and crew voice go; none: ACR Daily's
+  function relayBox(c,l){add(c,el('h3',null,${tq('Server')}));
+    add(c,el('p','note',${tq("Where its events' ghost cars, WATCH and crew voice go: ACR Daily's, or a community server near your drivers (/servers).")}));
+    var s=el('select'),o0=el('option',null,${tq("ACR Daily's")});o0.value='';s.appendChild(o0);var m=el('div','msg');
+    api('/api/relays').then(function(j){j.relays.forEach(function(r){var o=el('option',null,r.name+' · '+TD(r.region)+(r.online?'':' · '+${tq('offline')}));o.value=String(r.id);if(r.id===l.relayId)o.selected=true;s.appendChild(o)});
+      if(l.relayId&&!j.relays.some(function(r){return r.id===l.relayId})&&l.relay){var o=el('option',null,l.relay.name);o.value=String(l.relayId);o.selected=true;s.appendChild(o)}},function(){});
+    s.onchange=function(){api('/api/leagues/'+id+'/relay',{relayId:s.value?+s.value:null}).then(function(){m.className='msg good';m.textContent=${tq('Saved.')}},function(e){m.className='msg bad';m.textContent=e.message})};
+    add(c,s,m)}
   function discordBox(c,l,to,after,note){to=to||'/api/leagues/'+id+'/discord';after=after||load;add(c,el('h3',null,'Discord'));
     add(c,el('p','note',note||${tq('Posts to your Discord when an event opens, a day before it closes, and the results. Paste a channel webhook (channel settings › Integrations › Webhooks). Keep it private.')}));
     var r=el('div','row');

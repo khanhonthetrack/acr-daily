@@ -74,6 +74,7 @@ import { champOf, entryTeamStmts, eventTeamAction, eventTeams, leagueTeamAction,
 import { noticesStmt, noticeStmt } from './social.js';
 import { resolveBody } from './remixstages.js';
 import { applyRealWeather, findPlaces } from './realweather.js';
+import { pickRelay, relayLabel } from './relays.js';
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status, headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' } });
@@ -926,6 +927,8 @@ async function leagueOut(env, l, role, me, url, now) {
     // an official league (src/officialleagues.js): ACR Daily's own, run by no driver
     owner: l.official ? { steamId: null, name: OFFICIAL_OWNER.name } : { steamId: l.owner, name: ownerName },
     discord: role === 'owner' ? (l.discord ? { set: true, hint: l.discord.slice(-4) } : { set: false }) : undefined,
+    // its community server (src/relays.js): its events' ghost cars, WATCH and crew voice; null: ACR Daily's
+    relay: await relayLabel(env, l.relay_id), relayId: role === 'owner' ? l.relay_id || null : undefined,
     // the drivers asking to join, for its owner and admins to accept or decline (0043)
     applications: staff ? apps.results.filter((a) => a.status === 'pending').map((a) => ({ steamId: a.steam_id, name: a.name || 'Driver',
       country: a.country || null, avatar: a.avatar || null, message: a.message || '', at: a.created })) : undefined,
@@ -1074,6 +1077,12 @@ async function leagueAction(env, l, role, me, action, req, now, site, fetchFn) {
   }
   if (!owner) return err('only the league\'s owner can do that', 403);
 
+  if (action === 'relay') {                               // its community server (src/relays.js), or {relayId: null}: ACR Daily's
+    const rl = await pickRelay(env, b.relayId, me.steam_id);
+    if (rl.error) return err(rl.error);
+    await env.DB.prepare('UPDATE leagues SET relay_id = ? WHERE id = ?').bind(rl.value, l.id).run();
+    return json({ ok: true, relay: await relayLabel(env, rl.value) });
+  }
   if (action === 'edit') {
     const c = checkLeague({ ...b, name: b.name == null ? l.name : b.name, hidden: b.hidden == null ? !!l.unlisted : b.hidden });
     if (c.error) return err(c.error);
