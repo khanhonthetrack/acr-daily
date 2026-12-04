@@ -3,8 +3,7 @@
 // ticket: its driver's Steam id and name, signed, for a few hours. The relay checks the signature with LIVE key (a
 // one-way hash of ADMIN_KEY: it can check tickets, not make admin calls); the app's session token never leaves here.
 //
-//   POST /api/live/ticket    (the app, signed in) {relay: a community server's id, or none: ACR Daily's}
-//                            -> {ticket, steamId, name, expires, relay?}
+//   POST /api/live/ticket    (the app, signed in)  -> {ticket, steamId, name, expires}
 //
 // ticket = base64url(JSON {k: 'live', s: steamId, n: name, e: expiry ms}) + '.' + base64url(HMAC-SHA256(liveKey, payload))
 // Changing ADMIN_KEY changes the relay's key too: put the new sha256('live-relay|' + key) on the relay (live/README.md).
@@ -19,19 +18,16 @@ export async function liveKey(env) {
   return new Uint8Array(await crypto.subtle.digest('SHA-256', utf8.encode(`live-relay|${(env.ADMIN_KEY || 'dev').trim()}`)));
 }
 
-async function sig(env, payload, keyBytes = null) {
-  const key = await crypto.subtle.importKey('raw', keyBytes || await liveKey(env), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+async function sig(env, payload) {
+  const key = await crypto.subtle.importKey('raw', await liveKey(env), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   return b64url(new Uint8Array(await crypto.subtle.sign('HMAC', key, utf8.encode(payload))));
 }
 
-/** player: a players row -> {ticket, steamId, name, expires}. relay: a community server's row (src/relays.js): the
- *  ticket is then for it alone, signed with its own key and carrying its id (r), which it checks (live/relay.py). */
-export async function liveTicket(env, player, now = Date.now(), relay = null) {
+/** player: a players row -> {ticket, steamId, name, expires}. */
+export async function liveTicket(env, player, now = Date.now()) {
   const e = now + LIVE_TICKET_MS;
-  const payload = b64url(utf8.encode(JSON.stringify({ k: 'live', s: player.steam_id, n: player.name, e, ...(relay ? { r: relay.id } : {}) })));
-  const key = relay ? Uint8Array.from(relay.secret.match(/../g), (x) => parseInt(x, 16)) : null;
-  return { ticket: `${payload}.${await sig(env, payload, key)}`, steamId: player.steam_id, name: player.name, expires: e,
-    ...(relay ? { relay: relay.id } : {}) };
+  const payload = b64url(utf8.encode(JSON.stringify({ k: 'live', s: player.steam_id, n: player.name, e })));
+  return { ticket: `${payload}.${await sig(env, payload)}`, steamId: player.steam_id, name: player.name, expires: e };
 }
 
 /** A ticket -> what it carries, or null (not ours, changed or out of date). The relay does the same in Python. */

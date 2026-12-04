@@ -193,17 +193,10 @@ class Api:
         except ApiError:
             return None
 
-    def live_ticket(self, relay=None):
-        """A ticket for the live ghost car relay: our driver, signed by the server (src/livetickets.js); relay: a
-        community server's id (src/relays.js), the ticket then for it alone. -> {ticket, steamId, name, expires};
-        ApiError when not signed in."""
-        return self._req('POST', '/api/live/ticket', {'relay': relay} if relay else {}, auth=True, timeout=8)
-
-    def live_relay(self, room):
-        """The community server of a relay room ('ev:<event>', 'live:<event>', 'cu:<custom event>'), src/relays.js:
-        {id, name, url} or None (ACR Daily's own). ApiError when the server can't be reached."""
-        from urllib.parse import quote
-        return (self._req('GET', '/api/live/relay?room=' + quote(str(room)), timeout=8) or {}).get('relay')
+    def live_ticket(self):
+        """A ticket for the live ghost car relay: our driver, signed by the server (src/livetickets.js).
+        -> {ticket, steamId, name, expires}; ApiError when not signed in."""
+        return self._req('POST', '/api/live/ticket', {}, auth=True, timeout=8)
 
     def event_live(self, event_id, body):
         """Where we are on a league event's stage (a cup match, a 1V1, a league event): the website follows it live.

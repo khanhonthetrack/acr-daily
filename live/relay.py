@@ -54,9 +54,6 @@ import struct
 import time
 from urllib.parse import urlparse
 
-RELAY_VERSION = '1.1'     # (sent in a community server's heartbeat: /servers shows it)
-SITE = 'https://acrdaily.com'
-HEARTBEAT_S = 60.0       # a community server tells ACR Daily it is up (and how many drivers) this often
 GUID = '258EAFA5-E914-47DA-95CA-C5AB0DC85B11'
 MAX_MSG = 16 * 1024
 MAX_PEER_MSG = 64 * 1024
@@ -165,44 +162,6 @@ def read_ticket(key, ticket, now_ms=None):
     if not isinstance(t, dict) or t.get('k') != 'live' or not isinstance(t.get('s'), str) or not isinstance(t.get('n'), str):
         return None
     return t if isinstance(t.get('e'), (int, float)) and t['e'] > now_ms else None
-
-
-def parse_server_code(code):
-    """A community server's SERVER CODE (the /servers page: '<id>.<64 hex digits>') -> (id, key bytes); ValueError if
-    it is not one. The key signs its drivers' tickets (the ACR Daily server makes them, carrying r: its id) and its
-    heartbeat."""
-    s = str(code or '').strip()
-    m = re.fullmatch(r'(\d{1,9})\.([0-9a-fA-F]{64})', s)
-    if not m:
-        raise ValueError('a server code looks like 12.3f9a... (the number, a dot, 64 letters and digits): copy it whole from acrdaily.com/servers')
-    return int(m.group(1)), bytes.fromhex(m.group(2))
-
-
-def heartbeat_sig(key, relay_id, ts, drivers, version):
-    """hex HMAC-SHA256(key, 'hb|<id>|<ts>|<drivers>|<version>'): server/src/relays.js heartbeatSig."""
-    return hmac.new(key, ('hb|%d|%d|%d|%s' % (relay_id, ts, drivers, version)).encode('utf-8'), hashlib.sha256).hexdigest()
-
-
-def send_heartbeat(site, key, relay_id, drivers, version=RELAY_VERSION, timeout=10):
-    """One heartbeat to ACR Daily (blocking: run it off the event loop). -> (ok, message)."""
-    import urllib.error
-    import urllib.request
-    ts = int(time.time() * 1000)
-    body = json.dumps({'id': relay_id, 'ts': ts, 'drivers': int(drivers), 'version': version,
-                       'sig': heartbeat_sig(key, relay_id, ts, int(drivers), version)}).encode('utf-8')
-    req = urllib.request.Request(site.rstrip('/') + '/api/relays/heartbeat', data=body, method='POST',
-                                 headers={'Content-Type': 'application/json', 'User-Agent': 'ACR-Daily-Server/' + version})
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            return r.status == 200, 'ok'
-    except urllib.error.HTTPError as e:
-        try:
-            msg = json.loads(e.read().decode('utf-8')).get('error') or str(e.code)
-        except Exception:
-            msg = str(e.code)
-        return False, msg
-    except Exception as e:                      # (offline, DNS, a firewall)
-        return False, str(getattr(e, 'reason', None) or e)
 
 
 def good_sample(x):
@@ -548,11 +507,8 @@ class PeerOut:
 
 
 class Relay:
-    def __init__(self, key=None, node_id=1, peers=(), separate_peer_port=False, drain_peer='', relay_id=None):
+    def __init__(self, key=None, node_id=1, peers=(), separate_peer_port=False, drain_peer=''):
         self.key = key                           # None: names not checked (tests on one PC)
-        self.relay_id = relay_id                 # a community server's id: only tickets made for it (r) let a driver in
-        self.heartbeat = {'ok': None, 'msg': '', 'at': None}   # (a community server: its last heartbeat, for the app's window)
-        self.seen_sids = set()                   # (the drivers who reached it since it started: the window says so)
         self.node_id = max(1, int(node_id or 1))
         self.separate_peer_port = bool(separate_peer_port)
         self.drain_peer = (drain_peer or '').strip()
@@ -575,23 +531,6 @@ class Relay:
         self.crews = {}                          # a crew's room ('cp:<n>') -> set of Conn: its voice in the menus too
         self.wanters = {}                        # Steam id -> set of Conn that asked for it ('want')
         self._sweep_task = None
-
-    def snapshot(self):
-        """What the server app's window shows (live/acrserver.py): the drivers connected (name, stage, room, ghost cars
-        on), the stages in use, how many drivers reached it since it started, its last heartbeat."""
-        drivers = [{'name': c.name, 'sid': c.sid, 'track': c.raw_track, 'room': c.raw_room_tag, 'watch': bool(c.watch)}
-                   for c in list(self.conns) if c.hello]
-        return {'drivers': drivers, 'stages': len(self.rooms), 'reached': len(self.seen_sids), 'heartbeat': dict(self.heartbeat)}
-
-    async def heartbeat_loop(self, site):
-        """A community server: ACR Daily told each HEARTBEAT_S that it is up and how many drivers it has (/servers)."""
-        loop = asyncio.get_running_loop()
-        while True:
-            ok, msg = await loop.run_in_executor(None, send_heartbeat, site, self.key, self.relay_id, len(self.conns))
-            self.heartbeat = {'ok': ok, 'msg': msg, 'at': time.time()}
-            if not ok:
-                print('heartbeat: %s' % msg, flush=True)
-            await asyncio.sleep(HEARTBEAT_S)
 
     def next_id(self):
         self._seq = (self._seq + 1) % 10_000_000
@@ -1116,8 +1055,6 @@ class Relay:
         if t == 'hello':
             if self.key is not None:
                 tk = read_ticket(self.key, m.get('ticket'))
-                if tk is not None and self.relay_id is not None and tk.get('r') != self.relay_id:
-                    tk = None                    # (a ticket for another server)
                 if tk is None:
                     await c.send_text(json.dumps({'t': 'error', 'e': 'ticket'}))
                     raise ConnectionError('no good ticket')
@@ -1128,7 +1065,6 @@ class Relay:
                         except Exception:
                             pass
                 c.sid, c.name = tk['s'], clean(tk['n'], 32).strip() or 'Driver'
-                self.seen_sids.add(c.sid)
                 self._push_peers({'t': 'peer_sid', 'id': c.id, 'sid': c.sid}, critical=True)
             else:
                 c.name = clean(m.get('name'), 24).strip() or 'Driver'
@@ -1290,15 +1226,10 @@ def compute_node_id(node_id=1, region_slot=None):
 
 
 async def main(host, port, key, node_id=1, peers=(), peer_host='0.0.0.0', peer_port=None,
-               drain_peer='', drain_settle=10.0, drain_timeout=1740.0, relay_id=None, site=SITE, on_start=None):
-    """relay_id: a community server's (its SERVER CODE): only its own tickets, and a heartbeat to site. on_start(relay,
-    loop): the server app's hook (live/acrserver.py): it stops the relay with loop.call_soon_threadsafe(relay.drain_done.set)."""
+               drain_peer='', drain_settle=10.0, drain_timeout=1740.0):
     separate = bool(peer_port and int(peer_port) != int(port))
-    relay = Relay(key, node_id=node_id, peers=peers, separate_peer_port=separate, drain_peer=drain_peer, relay_id=relay_id)
+    relay = Relay(key, node_id=node_id, peers=peers, separate_peer_port=separate, drain_peer=drain_peer)
     server = await asyncio.start_server(relay.handle, host, port)
-    hb = asyncio.ensure_future(relay.heartbeat_loop(site)) if relay_id is not None and key else None
-    if on_start is not None:
-        on_start(relay, asyncio.get_running_loop())
     peer_server = await asyncio.start_server(relay.handle_peer, peer_host, int(peer_port)) if separate else None
     relay.start_peers()
 
@@ -1315,8 +1246,6 @@ async def main(host, port, key, node_id=1, peers=(), peer_host='0.0.0.0', peer_p
         relay.node_id, host, port,
         (' peer=%s:%d' % (peer_host, int(peer_port))) if separate else '',
         'names checked' if key else 'NAMES NOT CHECKED', len(relay.peer_outs)), flush=True)
-    if relay_id is not None:
-        print('community server %d: heartbeat to %s' % (relay_id, site), flush=True)
     try:
         serve_tasks = [asyncio.ensure_future(server.serve_forever())]
         if peer_server is not None:
@@ -1326,8 +1255,6 @@ async def main(host, port, key, node_id=1, peers=(), peer_host='0.0.0.0', peer_p
         for p in pending:
             p.cancel()
     finally:
-        if hb is not None:
-            hb.cancel()
         relay.stop_peers()
         server.close()
         if peer_server is not None:
@@ -1353,25 +1280,11 @@ if __name__ == '__main__':
     ap.add_argument('--drain-settle', type=float, default=float(os.environ.get('RELAY_DRAIN_SETTLE_S', '10.0')))
     ap.add_argument('--drain-timeout', type=float, default=float(os.environ.get('RELAY_DRAIN_TIMEOUT_S', '1740.0')))
     ap.add_argument('--key-file', help='the live key (hex): without it, checks LIVE_RELAY_KEY or ADMIN_KEY env')
-    ap.add_argument('--server-code', default=os.environ.get('RELAY_SERVER_CODE', ''),
-                    help="a community server's SERVER CODE from acrdaily.com/servers (or RELAY_SERVER_CODE)")
-    ap.add_argument('--server-code-file', help='a file holding the SERVER CODE')
-    ap.add_argument('--site', default=os.environ.get('RELAY_SITE', SITE), help='the ACR Daily server (heartbeats)')
     a = ap.parse_args()
-    relay_id = None
     env_peers = [p.strip() for p in re.split(r'[\s,]+', os.environ.get('RELAY_PEERS', '')) if p.strip()]
     all_peers = list(dict.fromkeys(list(a.peer) + env_peers))
     key = None
-    code = a.server_code
-    if a.server_code_file:
-        with open(a.server_code_file) as f:
-            code = f.read().strip()
-    if code:
-        try:
-            relay_id, key = parse_server_code(code)
-        except ValueError as e:
-            raise SystemExit(str(e))
-    elif a.key_file:
+    if a.key_file:
         with open(a.key_file) as f:
             key = bytes.fromhex(f.read().strip())
         if len(key) != 32:
@@ -1385,5 +1298,4 @@ if __name__ == '__main__':
     eff_node = compute_node_id(node_id=a.node_id, region_slot=a.region_slot)
     asyncio.run(main(a.host, a.port, key, node_id=eff_node, peers=all_peers,
                      peer_host=a.peer_host, peer_port=a.peer_port,
-                     drain_peer=a.drain_peer, drain_settle=a.drain_settle, drain_timeout=a.drain_timeout,
-                     relay_id=relay_id, site=a.site))
+                     drain_peer=a.drain_peer, drain_settle=a.drain_settle, drain_timeout=a.drain_timeout))

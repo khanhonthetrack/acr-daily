@@ -156,7 +156,7 @@ jobs:
         shell: cmd
         run: |
           python -m pip install --quiet pyinstaller==%PYINSTALLER_VERSION% pillow==%PILLOW_VERSION% truststore==%TRUSTSTORE_VERSION%
-          cd client && call build.bat %SERVER_URL% && call build_server.bat
+          cd client && call build.bat %SERVER_URL%
 
       # Authenticode (tools/signing/sign.ps1): with the certificate in the secrets SIGN_PFX_BASE64 / SIGN_PFX_PASSWORD,
       # skipped without them. The one-file exe here; the installed app's exe and the installer in the next step.
@@ -165,9 +165,7 @@ jobs:
         env:
           SIGN_PFX_BASE64: ${{ secrets.SIGN_PFX_BASE64 }}
           SIGN_PFX_PASSWORD: ${{ secrets.SIGN_PFX_PASSWORD }}
-        run: |
-          ./tools/signing/sign.ps1 client/dist/ACR-Daily.exe
-          ./tools/signing/sign.ps1 client/dist/ACR-Daily-Server.exe
+        run: ./tools/signing/sign.ps1 client/dist/ACR-Daily.exe
 
       # The installer (the user, 24 Nov 2026: fewer antivirus false alarms, "an installer ... ask to make a desktop copy",
       # "the end product should be a zip"): the app as a folder (build_folder.bat: one-dir, no UPX) installed by Inno
@@ -210,7 +208,7 @@ jobs:
         shell: pwsh
         run: |
           $v = $env:TAG.Substring(1)
-          foreach ($f in 'ACR-Daily.exe', 'ACR-Daily-Setup.exe', "ACR-Daily-$v.zip", 'ACR-Daily-Server.exe') {
+          foreach ($f in 'ACR-Daily.exe', 'ACR-Daily-Setup.exe', "ACR-Daily-$v.zip") {
             $h = (Get-FileHash "client/dist/$f" -Algorithm SHA256).Hash.ToLower()
             [IO.File]::WriteAllText("$PWD/client/dist/$f.sha256", $h)
             "SHA-256 $($f): $h" | Tee-Object -Append $env:GITHUB_STEP_SUMMARY
@@ -223,7 +221,6 @@ jobs:
             client/dist/ACR-Daily.exe
             client/dist/ACR-Daily-Setup.exe
             client/dist/ACR-Daily-*.zip
-            client/dist/ACR-Daily-Server.exe
 
       - name: Publish the release
         shell: pwsh
@@ -254,4 +251,4 @@ jobs:
           $v = $env:TAG.Substring(1)
           gh release create $env:TAG client/dist/ACR-Daily.exe client/dist/ACR-Daily.exe.sha256 `
             client/dist/ACR-Daily-Setup.exe client/dist/ACR-Daily-Setup.exe.sha256 `
-            "client/dist/ACR-Daily-$v.zip" "client/dist/ACR-Daily-$v.zip.sha256" client/dist/ACR-Daily-Server.exe client/dist/ACR-Daily-Server.exe.sha256 $ue4ss --title $title --target $env:GITHUB_SHA --notes $notes @flags
+            "client/dist/ACR-Daily-$v.zip" "client/dist/ACR-Daily-$v.zip.sha256" $ue4ss --title $title --target $env:GITHUB_SHA --notes $notes @flags

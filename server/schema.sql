@@ -176,8 +176,7 @@ CREATE TABLE IF NOT EXISTS leagues (
   divisions TEXT,                     -- JSON ["PRO", "AM"]: its divisions, each with its own standings; NULL: none (0023)
   official INTEGER NOT NULL DEFAULT 0, -- 1: ACR Daily's own (owner 'acr-daily', src/officialleagues.js; 0030)
   teams   TEXT,                       -- JSON: its teams' settings (src/leaguesapi.js checkLeagueTeams), NULL: no teams (0042)
-  unlisted INTEGER NOT NULL DEFAULT 0, -- 1: hidden: on no list, seen by its members, joined by its code only (0058)
-  relay_id INTEGER                    -- its community server (relays, 0070); NULL: ACR Daily's
+  unlisted INTEGER NOT NULL DEFAULT 0 -- 1: hidden: on no list, seen by its members, joined by its code only (0058)
 );
 CREATE INDEX IF NOT EXISTS leagues_owner ON leagues (owner);
 CREATE INDEX IF NOT EXISTS leagues_kind ON leagues (kind, public);   -- the public rallies every app lists (0033)
@@ -895,8 +894,7 @@ CREATE TABLE IF NOT EXISTS custom_events (
   logo        INTEGER,
   cancelled   INTEGER NOT NULL DEFAULT 0,
   created     INTEGER NOT NULL,
-  updated     INTEGER NOT NULL,
-  relay_id    INTEGER                -- its community server (relays, 0070); NULL: ACR Daily's
+  updated     INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS custom_events_starts ON custom_events (starts);
 CREATE INDEX IF NOT EXISTS custom_events_owner ON custom_events (owner, starts);
@@ -1384,22 +1382,3 @@ CREATE TABLE IF NOT EXISTS voted_stages (
   first_on TEXT,
   created  INTEGER NOT NULL
 );
-
--- COMMUNITY SERVERS (0070, src/relays.js): relays run by players and clubs
-CREATE TABLE IF NOT EXISTS relays (
-  id       INTEGER PRIMARY KEY AUTOINCREMENT,
-  owner    TEXT    NOT NULL,             -- steam_id of who runs it
-  name     TEXT    NOT NULL,
-  region   TEXT    NOT NULL,             -- RELAY.regions
-  url      TEXT    NOT NULL,             -- ws://host:port/live or wss://host/live: where the apps connect
-  secret   TEXT    NOT NULL,             -- its key (hex): the server's code is '<id>.<secret>', shown to its owner
-  public   INTEGER NOT NULL DEFAULT 1,   -- 1: any organizer's events may use it; 0: its owner's only
-  approved INTEGER,                      -- when it was approved (ms; an admin, or its owner a community organizer); NULL: not yet
-  seen     INTEGER,                      -- its last heartbeat (ms)
-  drivers  INTEGER NOT NULL DEFAULT 0,   -- connected at its last heartbeat
-  version  TEXT,
-  removed  INTEGER NOT NULL DEFAULT 0,
-  created  INTEGER NOT NULL,
-  updated  INTEGER NOT NULL
-);
-CREATE INDEX IF NOT EXISTS relays_owner ON relays (owner);

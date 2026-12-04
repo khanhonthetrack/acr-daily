@@ -18,7 +18,7 @@ import time
 import tkinter as tk
 from ctypes import wintypes
 
-from . import ghostcars as gc, livelink, liveries_ui, relays, widgets
+from . import ghostcars as gc, livelink, liveries_ui, widgets
 from .ingamehud import camera_groups
 from .telemetry import ReplaySource, SharedMemory, _Block
 from .i18n import _
@@ -411,18 +411,12 @@ class GhostOverlay:
         watch: ghost cars on, the others' cars come too; off, yours is only sent (_share)."""
         want = None
         server = os.environ.get('ACR_DAILY_LIVE_SERVER') or self.cfg.get('liveServer') or ''   # (a test relay)
-        rid = None
-        if on and not os.environ.get('ACR_DAILY_LIVE_SERVER'):
-            # (an event on a community server: its drivers there, relays.py; the ticket made for it)
-            rel = self._relay_picker().relay_for(relays.key_of(self.app))
-            if rel:
-                server, rid = rel['url'], rel['id']
         if on and server.startswith(('ws://', 'wss://')):
-            want = (server, self.app.s.get('name') or _('Driver'), bool(watch), rid)
+            want = (server, self.app.s.get('name') or _('Driver'), bool(watch))
         if want != getattr(self, '_live_want', None):
             if getattr(self, 'live', None) is not None:
                 self.live.close()
-            self.live = livelink.LiveLink(want[0], want[1], ticket=(lambda r=want[3]: self._ticket(r)), watch=want[2]) if want else None
+            self.live = livelink.LiveLink(want[0], want[1], ticket=self._ticket, watch=want[2]) if want else None
             self._live_want = want
             room_now = getattr(self.app, 'room_now', None)       # (in its room from the first word, not 0.5 s later)
             if self.live is not None and callable(room_now):
@@ -468,23 +462,12 @@ class GhostOverlay:
         self._fine_timer(driving)                       # (a sample each 50 ms of clock: polled every 25 ms)
         return SHARE_MS if driving else 100
 
-    def _ticket(self, relay=None):
-        """The ACR Daily server's ticket for the relay (on the link's own thread), or None when not signed in. relay: a
-        community server's id (relays.py): the ticket for it."""
+    def _ticket(self):
+        """The ACR Daily server's ticket for the relay (on the link's own thread), or None when not signed in."""
         api = getattr(self.app, 'api', None)
         if api is None or not self.app.s.get('token'):
             return None
-        return api.live_ticket(relay=relay) if relay else api.live_ticket()
-
-    def _relay_picker(self):
-        """(relays.py) which server an event's room is on, asked of ACR Daily once in a while."""
-        p = getattr(self, '_picker', None)
-        if p is None:
-            def ask(room):
-                api = getattr(self.app, 'api', None)
-                return api.live_relay(room) if api is not None else None
-            p = self._picker = relays.Picker(ask)
-        return p
+        return api.live_ticket()
 
     def _live_note(self):
         live = getattr(self, 'live', None)
