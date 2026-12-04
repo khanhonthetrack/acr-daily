@@ -79,7 +79,7 @@ export const CHANGELOG = [
     // REMIX splits (e8fc53ad), custom events + crews (8540eda1, 562fffcb), TV fixes (decdef68, 20aca03a), several countries +
     // crews' voice (d58567cd), see-through ghosts (c5928a6d), drive alone + phone notes (820ffd13), Tossa (64c7440c, f15154aa),
     // the stage list after ACR Remixer's (51bbc007), community tracks in events (3a288bb3).
-    version: '0.2.8', date: '2026-12-05', title: N_("MULTIPLAYER: ranked and your own events"), photo: 'leagues',
+    version: '0.2.8', date: '2026-12-04', title: N_("MULTIPLAYER: ranked and your own events"), photo: 'leagues',
     changes: [
       NEW(N_("RANKED is now MULTIPLAYER, with two tabs: RANKED and CUSTOM.")),
       NEW(N_("Custom events: make your own multi-stage event on the website (stages, car, start time, gaps, how many drivers, a logo), public or private. It runs like ranked.")),
