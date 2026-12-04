@@ -1,0 +1,804 @@
+# The 2x recast, 2 Dec 2026: chats for the place, the weather, the time of day, the kind of car and the day of the
+# week (Booth.when). No driver named.
+
+## scene x2_pl_monte_casino_dress | montecarlo
+C: Monte Carlo. Have you ever been to the casino here?
+L: Once. They wouldn't let me in.
+C~: Why not?
+L: I was wearing a rally jacket and trainers.
+C: That's not the dress code.
+L: I said it was rally formal. The man didn't laugh.
+C: Did you go somewhere else?
+L: A little café by the harbor. Best evening of the trip.
+
+## scene x2_pl_monte_mountains | montecarlo
+L: People think Monte Carlo is all yachts and glamour.
+C: But the stages are in the mountains.
+L: Tiny villages, snow, ice in the shadows.
+C: You go from the beach to winter in half an hour.
+L: You'd need two wardrobes.
+C~: You'd need my three jumpers.
+L: And my rain hat.
+
+## scene x2_pl_monte_ice_notes | montecarlo
+C: The ice notes here are so important.
+L: Ice notes?
+C: The gravel crews drive ahead and mark where the ice is.
+L: Like scouts.
+C: Exactly. "Ice on the inside, after the bridge."
+L: I'd love that job.
+C~: You'd mark every patch of ice "dangerous, but fun."
+
+## scene x2_pl_sweden_sauna_dare | sweden
+L: Ava, would you do a sauna and then jump in the snow?
+C: I've done it.
+L: You've done it?
+C: In Sweden, after a rally. The team dared me.
+L: How was it?
+C: For one second, I thought I'd died.
+L~: And then?
+C: Then I felt more alive than I've ever felt. Then I went back in the sauna.
+
+## scene x2_pl_sweden_reindeer | sweden
+C: There are reindeer up here, you know.
+L: Real ones?
+C: Real ones. They wander onto the roads sometimes.
+L: What happens at a rally?
+C: The marshals gently shoo them away.
+L~: Reindeer marshals.
+C: The reindeer don't wear the antlers with the lights, David.
+L: They should.
+
+## scene x2_pl_sweden_dark | sweden
+L: It gets dark so early up here in winter.
+C: Middle of the afternoon.
+L: I'd be so sleepy.
+C: You're sleepy in the middle of the afternoon anyway.
+L: True. Here I'd have an excuse.
+C~: Sweden: the perfect excuse.
+
+## scene x2_pl_wales_choir | wales
+C: Wales has the best choirs in the world.
+L: Have you heard one?
+C: In a chapel in the valleys. It made me cry.
+L: You cried?
+C: Fifty men singing in harmony. Everybody cries.
+L: I'd cry too.
+C~: You cry at adverts, David.
+L: Some adverts are very moving.
+
+## scene x2_pl_wales_rain_types | wales
+L: How many kinds of rain do they have in Wales?
+C: About forty.
+L: Forty!
+C: There's mist rain, sideways rain, the rain that doesn't fall, it just hangs there.
+L: Hanging rain?
+C: You walk through it and you're soaked.
+L~: Wales has advanced rain technology.
+
+## scene x2_pl_wales_cake | wales
+C: Have you had Welsh cakes?
+L: Little flat ones, with currants?
+C: Fresh off the griddle.
+L: A lady at a rally gave me a bag once.
+C: All of them?
+L: All of them. In the car. Before the first stage.
+C~: Of course.
+L: I regret nothing.
+
+## scene x2_pl_greece_olives | greece
+L: Greece. The heat, the rocks, the olives.
+C: You love olives.
+L: I love olives. You don't.
+C: They taste like salty little grapes that went wrong.
+L&: They're delicious!
+C: They're disgusting!
+L: More for me, then.
+C~: All of them for you.
+
+## scene x2_pl_greece_rocks | greece
+C: The rocks here are brutal on tyres.
+L: Sharp?
+C: Like knives. One wrong line and you've got a puncture.
+L: And then?
+C: Then you change it on the stage, in the heat, as fast as you can.
+L: I'd faint.
+C~: You'd faint before you found the jack.
+
+## scene x2_pl_greece_old_stones | greece
+L: Some of these roads go past ruins thousands of years old.
+C: Imagine the ancient Greeks seeing a rally car.
+L: They'd think it was a god.
+C: A very noisy god.
+L: The god of noise.
+C~: That's you, David.
+L: I'll take it.
+
+## scene x2_pl_alsace_storks | alsace
+C: Alsace has storks. Big ones, on the rooftops.
+L: Really?
+C: They build nests on the chimneys. Huge nests.
+L: Do they watch the rally?
+C: From the best seats in the house.
+L~: Rooftop stork seats.
+C: VIP storks.
+
+## scene x2_pl_alsace_villages | alsace
+L: The villages here look like something out of a storybook.
+C: Timber houses, flower boxes, little bridges.
+L: And then a rally car comes through.
+C: The storybook gets a lot louder.
+L: A storybook with an engine.
+C~: The best kind of storybook.
+
+## scene x2_pl_alsace_food | alsace
+C: The food here is half French, half German.
+L: The best of both.
+C: Tarte flambée. Sauerkraut. Pretzels.
+L: You've been eating well.
+C: I've been eating for research.
+L~: Rally research.
+C: Very important research.
+
+## scene x2_pl_london_double_decker | london
+L: London. Have you ever been on the top deck of a bus here?
+C: At the front. Every time.
+L: Me too! It's like flying.
+C: Very slow flying.
+L: But you see everything.
+C~: You waved at people from the top deck, didn't you?
+L: Everybody waves back in London.
+C: Nobody waves back in London, David.
+
+## scene x2_pl_london_rain | london
+C: London weather. It'll be sunny and raining in the same minute.
+L: That's very British.
+C: You get used to carrying sunglasses and an umbrella.
+L: Together?
+C: Always together. Eight years I did it.
+L~: That's why you're so prepared.
+C: London trained me.
+
+## scene x2_pl_london_tea_again | london
+L: Did you drink a lot of tea in London?
+C: Seven cups a day.
+L: Seven!
+C: Builder's tea. Strong, a splash of milk.
+L: That's why your hands are always cold. You need the tea.
+C~: That's not medicine, David.
+L: It sounds like medicine.
+
+## scene x2_pl_london_landmarks | london
+C: Imagine driving a rally car past all these landmarks.
+L: Past the big clock!
+C: Past the palace!
+L: Waving at the guards!
+C: The guards can't wave back.
+L~: I'd make one laugh. I'd do a donut.
+C: You'd be arrested, David.
+
+## scene x2_pl_portugal_coast | portugal
+L: Portugal has the most beautiful coast.
+C: And the most beautiful custard tarts.
+L: Did you have one?
+C: I had eleven.
+L: Eleven custard tarts!
+C~: Over three days.
+L: That's still a lot of tarts.
+C: That's the right number of tarts.
+
+## scene x2_pl_portugal_fans_hill | portugal
+C: The fans in Portugal are on every hill.
+L: Thousands of them.
+C: They camp out for days.
+L: With barbecues.
+C: With barbecues the size of cars. Jimmie told me.
+L~: Jimmie knows everything about barbecues.
+
+## scene x2_pl_kenya_sky | kenya
+L: The sky in Kenya. It's enormous.
+C: You can see forever.
+L: And the animals!
+C: Zebras by the stage.
+L: A giraffe watching the cars go by.
+C~: The tallest fan.
+L: The tallest and the most polite.
+
+## scene x2_pl_kenya_soft_sand | kenya
+C: The sand here can be soft as flour.
+L: The cars sink?
+C: If you stop, you're stuck. Keep the momentum.
+L: Like life.
+C: Like life, David?
+L~: Keep going or you get stuck in the sand. That's my philosophy.
+C: You have a lot of philosophies today.
+
+## scene x2_pl_mexico_altitude_food | mexico
+L: Mexico. The altitude makes the engines gasp.
+C: And the people.
+L: And the people. I get breathless on the stairs.
+C: You get breathless on the stairs at home.
+L~: Here I have an excuse.
+C: Altitude and tacos.
+L: The perfect combination.
+
+## scene x2_pl_mexico_colors | mexico
+C: Everything is so colorful in Mexico.
+L: The houses, the flags, the fans.
+C: Even the food is colorful.
+L: The salsa is very colorful.
+C~: The mild one, with the smiley face?
+L: Don't bring that up.
+
+## scene x2_pl_chile_forests | chile
+L: The forests here in Chile are huge.
+C: Pine forests, as far as you can see.
+L: And the roads cut right through them.
+C: Fast, fast gravel.
+L: I'd love to walk these forests.
+C: You'd get lost.
+L~: I'd find a sheep.
+
+## scene x2_pl_spain_siesta | spain
+C: In Spain, everything stops in the afternoon.
+L: For a nap!
+C: For a siesta.
+L: That's my kind of country.
+C: The rally doesn't stop, though.
+L: The rally should stop. A little nap between stages.
+C~: You'd never wake up.
+
+## scene x2_pl_spain_tapas | spain
+L: The best thing about Spain is tapas.
+C: Little plates of everything.
+L: I ordered fourteen once.
+C: For how many people?
+L: For me.
+C~: Fourteen plates for one man.
+L: Little plates! Little!
+
+## scene x2_pl_corsica_cliffs | corsica
+C: Corsica's roads cling to the cliffs.
+L: With the sea right there!
+C: One side mountain, one side sea.
+L: No room for mistakes.
+C: No room for anything.
+L: I'd drive in the middle.
+C~: There is no middle, David. It's one lane.
+
+## scene x2_pl_corsica_island | corsica
+L: They call it the island of ten thousand corners.
+C: It feels like more.
+L: Have you counted?
+C: I gave up at four hundred.
+L: Better than my six.
+C~: Six was very honest.
+
+## scene x2_pl_germany_vineyards | germany
+C: Germany's stages go through the vineyards.
+L: Rows and rows of grapes.
+C: Tight, twisty little roads between them.
+L: And concrete blocks at the side!
+C: Those blocks are famous. Hit one and you'll remember it.
+L~: I'd remember it on my credit card.
+
+## scene x2_pl_italy_coffee | italy
+L: In Italy, the coffee is something else.
+C: Tiny cups. Very strong.
+L: I ordered a big one once.
+C: What happened?
+L: The barista looked at me like I'd insulted his mother.
+C~: You'd ordered a bucket.
+L: A medium bucket.
+
+## scene x2_pl_thierache_hedges | thierache
+C: The roads here are lined with hedges.
+L: You can't see around the corners.
+C: You have to trust the notes completely.
+L: Like driving in a maze.
+C: A fast maze.
+L~: The fastest maze in France.
+
+## scene x2_pl_greece_sea | greece
+L: You can see the sea from some of these stages.
+C: That blue. Unreal.
+L: After the stage, a swim.
+C: You can't swim.
+L: I can swim a length! Kevin taught me!
+C~: Kevin would be proud.
+
+## scene x2_pl_sweden_studs | sweden
+C: The tyres here have studs. Hundreds of them.
+L: Little metal spikes.
+C: They bite into the ice. That's the only grip there is.
+L: I need studs on my shoes in winter.
+C: You fell over outside the hotel.
+L~: The car park was an ice rink!
+C: You were holding a coffee. You saved the coffee.
+L: Priorities.
+
+## scene x2_pl_wales_sheep_again | wales
+L: Wales. You know what that means.
+C: Sheep.
+L: My people.
+C~: Your people?
+L: The sheep and I have an understanding.
+C: That understanding is they follow you everywhere.
+
+## scene x2_pl_portugal_sardines | portugal
+C: Have you tried grilled sardines here?
+L: The whole fish? With the head?
+C: With the head.
+L: I can't eat something that's looking at me.
+C: The octopus was looking at me!
+L&: That was different!
+C: It was exactly the same!
+L~: Okay. It was the same.
+
+## scene x2_wx_snow_quiet | snow
+C: There's something so quiet about snow.
+L: Until a rally car comes through.
+C: Then the snow flies everywhere.
+L: Like a snow globe!
+C: A very angry snow globe.
+L~: A snow globe with an engine.
+C: You keep putting engines in things.
+L: Everything's better with an engine.
+
+## scene x2_wx_snow_build | snow
+L: Have you ever built an igloo?
+C: Once. In Finland. With a team.
+L: How long did it take?
+C: All afternoon. It collapsed at dinner.
+L: Oh no.
+C~: We ate dinner in the ruins.
+L: Rally people. Never give up.
+
+## scene x2_wx_snow_footprints | snow
+C: Fresh snow on the road, and the first car's tracks in it.
+L: Like writing on a clean page.
+C: That's poetic, David.
+L: I'm having a poetic day.
+C: The second car follows the same tracks.
+L: Copying homework.
+C~: Smart homework.
+
+## scene x2_wx_snow_hot_drink | snow
+L: On a day like this, what's your hot drink?
+C: Hot chocolate. With cinnamon.
+L: Mine's coffee. With more coffee.
+C: You'll shake all afternoon.
+L: I'll shake with joy.
+C~: You say that about every shake.
+
+## scene x2_wx_snow_kids | snow
+C: I bet the kids at the roadside are having the best day.
+L: Snowballs, sledges, rally cars.
+C: What more could you want?
+L: Hot chocolate.
+C: They'll have that too.
+L~: Best day ever, then.
+
+## scene x2_wx_snow_driving_school | snow
+L: Did you learn to drive in the snow?
+C: In Ohio, yes. My dad took me to an empty car park.
+L: Spinning?
+C: He made me spin it on purpose. To learn how it feels.
+L: That's a great dad.
+C~: A lawnmower racing dad.
+L: The best kind.
+
+## scene x2_wx_rain_sound | rain
+C: I love the sound of rain on the booth roof.
+L: It's relaxing.
+C: Until the cars come through.
+L: Then it's wet and loud.
+C: Wet and loud. Like you in the shower.
+L~: Leave my shower out of this.
+
+## scene x2_wx_rain_visor | rain
+L: Imagine the windscreen in this weather.
+C: The wipers going flat out.
+L: And still you can barely see.
+C: That's when you trust the notes.
+L: More than ever.
+C: More than ever.
+L~: We're agreeing a lot today.
+C: The rain's softened us.
+
+## scene x2_wx_rain_puddle_jump | rain
+C: Did you jump in puddles as a kid?
+L: Every one. My mum gave up on clean trousers.
+C: Same. My mum bought me wellies three sizes too big.
+L: So you'd grow into them?
+C: So I could jump in deeper puddles.
+L~: Your mum was a genius.
+
+## scene x2_wx_rain_hair | rain
+L: My hair goes crazy in the rain.
+C: It goes crazy in the dry, too.
+L: But in the rain, it goes extra crazy.
+C: Like a startled bird.
+L: You keep saying that!
+C~: Because it keeps looking like one!
+
+## scene x2_wx_rain_grip | rain
+C: The road's so slippery now.
+L: Like soap.
+C: Wet gravel, wet leaves.
+L: Like soap on soap.
+C: You can't describe everything as soap.
+L~: It's very soapy out there, Ava.
+
+## scene x2_wx_fog_ghosts | fog
+L: The fog makes everything feel so mysterious.
+C: The cars appear out of nowhere.
+L: Like ghosts.
+C: Very loud ghosts.
+L: Ghost cars.
+C~: Don't start with ghosts again. You checked under the bed.
+L: For my sock!
+
+## scene x2_wx_fog_lights | fog
+C: In fog, the lights are everything.
+L: The pods on the front.
+C: But too much light and it bounces back off the fog.
+L: Like a mirror?
+C: Like a white wall.
+L~: That sounds terrifying.
+C: It's very terrifying.
+
+## scene x2_wx_fog_slow | fog
+L: How do you drive fast in fog?
+C: You trust the notes. You can't trust your eyes.
+L: I can't trust my eyes in clear weather.
+C: That's because you won't wear your glasses.
+L: I don't need glasses!
+C~: You read the menu with your arm fully stretched.
+
+## scene x2_tod_night_dinner | night
+C: It's getting late. Have you eaten?
+L: I've had snacks.
+C: Snacks aren't dinner.
+L: Twelve snacks are dinner.
+C: Twelve snacks are a problem.
+L~: A delicious problem.
+
+## scene x2_tod_night_lights_trees | night
+L: The headlights on the trees at night. Beautiful.
+C: Like a lightshow.
+L: The trees light up, then they're gone.
+C: Like fireflies.
+L: Huge fireflies.
+C~: Fireflies with engines, David?
+L: You said it this time!
+
+## scene x2_tod_night_sleepy | night
+C: Are you sleepy?
+L: Not at all.
+C: You've yawned four times.
+L: Night yawns. They don't count.
+C: Every yawn counts.
+L~: Only daytime yawns count.
+C: That's not a rule.
+L: It's a night rule.
+
+## scene x2_tod_night_moon | night
+L: Is there a moon out tonight?
+C: A big one. You can see it over the stage.
+L: That's lovely.
+C: It's very romantic, actually.
+L: Is it?
+C: For the drivers. A moonlit stage.
+L~: For the drivers. Of course.
+
+## scene x2_tod_night_stars_wish | night
+C: If you saw a shooting star, what would you wish for?
+L: A perfect run for every driver tonight.
+C: That's very kind.
+L: And a pizza.
+C~: And a pizza.
+L: A very large pizza.
+C: You wasted half your wish on pizza.
+
+## scene x2_tod_morning_early | morning
+L: Good morning, everyone! Early start today.
+C: Some of us have been up for hours.
+L: Some of us have been up for minutes.
+C: You've still got pillow lines on your face.
+L: They're laughter lines!
+C~: They're very straight laughter lines.
+
+## scene x2_tod_morning_coffee_count | morning
+C: How many coffees so far this morning?
+L: Just the one.
+C: Really?
+L: One big one. The size of a bucket.
+C: That's three coffees.
+L~: In one cup! It counts as one!
+
+## scene x2_tod_morning_cold_tyres | morning
+L: Cold morning, cold tyres.
+C: The first few corners are always tricky.
+L: Like me. I need a few corners to warm up.
+C: You need a few hours.
+L: Corners, hours. Same thing.
+C~: Very different things, David.
+
+## scene x2_tod_morning_birds | morning
+C: Listen. You can hear the birds between the cars.
+L: The morning chorus.
+C: Until the engines start.
+L: Then it's the rally chorus.
+C: The birds don't seem to mind.
+L~: They're rally birds.
+
+## scene x2_tod_evening_golden | evening
+L: The light's going golden now.
+C: Late afternoon. My favorite.
+L: Everything looks like a painting.
+C: Even you.
+L: Even me?
+C~: You look like a very loud painting.
+L: A masterpiece.
+
+## scene x2_tod_evening_plans | evening
+C: What are you doing tonight?
+L: Dinner. Maybe a walk.
+C: A walk where?
+L: By the river. If someone joins me.
+C: Who?
+L~: Someone who likes rivers.
+C: I do like rivers.
+L: What a coincidence.
+
+## scene x2_tod_evening_tired | evening
+L: You can feel the day coming to an end.
+C: The light, the cold coming in.
+L: The last cars of the day.
+C: The last coffee of the day.
+L: The last snack of the day.
+C~: You'll have three more snacks.
+L: The last snacks of the day.
+
+## scene x2_tod_evening_shadows | evening
+C: The shadows get so long this time of day.
+L: Across the road.
+C: Hard for the drivers. Light, dark, light, dark.
+L: Like a zebra.
+C: A zebra road.
+L~: Kenya flashbacks.
+
+## scene x2_car_groupb_monster | groupb
+L: These old monsters. Unbelievable power.
+C: And almost no grip to put it down.
+L: Like a horse that's had too much sugar.
+C: Like you after your third coffee.
+L~: Exactly like me! A legend!
+C: A legend that needs a lie down.
+
+## scene x2_car_groupb_era | groupb
+C: Imagine watching these back in the day.
+L: Crowds in the road, parting at the last second.
+C: That would never be allowed now.
+L: Thank goodness.
+C: Thank goodness. But the photos are incredible.
+L: Terrifying and incredible.
+C~: That's rally.
+
+## scene x2_car_classic_style | classic
+L: The classics. Look at the shape of that car.
+C: So simple. So pretty.
+L: Like you.
+C: Like me?
+L: Simple and pretty! I mean elegant! Classic!
+C~: Nice save, David.
+L: Thank you. Like a driver catching a slide.
+
+## scene x2_car_classic_skill | classic
+C: No electronics, no help. Just hands and feet.
+L: Pure driving.
+C: That's why the old drivers were so good.
+L: They had to be.
+C: Or they'd be in the trees.
+L~: The trees were busier back then.
+
+## scene x2_car_wrc_tech | wrc
+L: These top cars are so clever.
+C: Cleverer than both of us put together.
+L: Speak for yourself.
+C: Can you program a differential?
+L: Can you program a microwave?
+C~: You've got me there.
+
+## scene x2_car_rally2_ladder | rally2
+C: This class is where you see the future stars.
+L: The ones who'll be famous in a few years.
+C: You can see it in how they drive.
+L: Raw speed.
+C: And raw nerves.
+L~: The best kind of raw.
+
+## scene x2_car_rally4_light | rally4
+L: The little cars. So nimble.
+C: Front-wheel drive. You have to drive them differently.
+L: Pull them through the corners.
+C: Exactly. Carry the speed.
+L: Like a terrier.
+C~: You've been around too many animals today.
+
+## scene x2_car_groupa_legend | groupa
+C: These cars are legends.
+L: Posters on every bedroom wall.
+C: I had one.
+L: Which one?
+C: Not telling.
+L~: Why not?
+C: Because you'd tease me about it all day.
+L: I absolutely would.
+
+## scene x2_day_monday_slow | monday
+L: Monday. How are we feeling?
+C: Like a cold tyre.
+L: Needs warming up.
+C: Needs a lot of warming up.
+L: Coffee?
+C~: Tea.
+L: Tea it is. I'll make it.
+C: You'll make it wrong.
+
+## scene x2_day_monday_weekend_recap | monday
+C: How was your weekend?
+L: I built a wardrobe.
+C: The airy wardrobe?
+L: It's still airy.
+C: So you did nothing.
+L~: I did a lot of nothing very well.
+
+## scene x2_day_friday_plans | friday
+L: It's Friday! Any plans?
+C: A bath. A book. Bed early.
+L: That's very calm.
+C: What's yours?
+L: Pizza, a film, falling asleep on the sofa.
+C~: So, the same as every night.
+L: But on a Friday it feels special.
+
+## scene x2_day_friday_dress_down | friday
+C: You're wearing a Hawaiian shirt.
+L: It's Friday!
+C: It's December, David.
+L: It's Hawaiian December.
+C: That's not a thing.
+L~: I'm making it a thing.
+
+## scene x2_day_weekend_crowds | weekend
+L: Weekend crowds! Loads of people out there today.
+C: Families, kids, dogs.
+L: The best atmosphere.
+C: And the longest burger queues.
+L: Jimmie's in heaven.
+C~: Jimmie's always in heaven.
+
+## scene x2_day_weekend_lie_in | weekend
+C: Did you have a lie-in this morning?
+L: Until six fifteen.
+C: That's not a lie-in.
+L: For a rally day, that's a holiday.
+C: I was up at five.
+L~: Of course you were.
+
+## scene x2_day_weekend_sunday | weekend
+L: Sundays at a rally. Nothing better.
+C: Better than Sunday lunch?
+L: Rally is my Sunday lunch.
+C: You'd still eat Sunday lunch.
+L: I'd eat Sunday lunch at the rally.
+C~: The perfect Sunday.
+
+## scene x2_rk_ranked_queue | ranked
+C: In the ranked sessions, everyone runs the same stages, one after another.
+L: Like a queue for the best ride at the fair.
+C: A very fast queue.
+L: And at the end, someone wins the big teddy bear.
+C~: There's no teddy bear, David.
+L: There should be.
+
+## scene x2_rk_ranked_points | ranked
+L: Every ranked race moves the rating up or down.
+C: Up for a good run.
+L: Down for a bad one.
+C: Like the stock market.
+L: I don't understand the stock market.
+C~: Neither does the stock market.
+
+## scene x2_rk_ranked_nerves | ranked
+C: The nerves in ranked must be big.
+L: Your rating on the line.
+C: Everyone can see it.
+L: I'd be so nervous.
+C: You'd be in the queue, shaking.
+L~: Shaking with joy, Ava.
+
+## scene x2_rk_ranked_pride | ranked
+L: What's a good rating, do you think?
+C: Any rating that's higher than yesterday.
+L: That's a lovely way to look at it.
+C: Little by little.
+L: Like your guitar.
+C~: My guitar has one song. My rating would have one point.
+
+## scene x2_sp_special_buzz | special
+C: There's a special buzz about today.
+L: A special event! Everyone's here.
+C: Different stages, different cars.
+L: It feels like a festival.
+C: A rally festival.
+L~: With burger vans.
+
+## scene x2_sp_special_trophy | special
+L: Somebody's going to remember today forever.
+C: The winner?
+L: And everyone who drove. Special events are special for all of them.
+C: That's very sweet, David.
+L: I'm a sweet man.
+C~: Sometimes.
+
+## scene x2_hot_ice_lolly | hot
+C: It's so hot today.
+L: I'd love an ice lolly.
+C: Orange or strawberry?
+L: Both. One in each hand.
+C: How would you commentate?
+L~: With my elbows.
+
+## scene x2_hot_tyres_melt | hot
+L: Hot day, hot road, hot tyres.
+C: The tyres get greasy in this heat.
+L: Like butter in a pan.
+C: Like you in that booth at twenty-six degrees.
+L~: I was fine!
+C: You were glistening, David.
+
+## scene x2_cold_breath | cold
+C: You can see your breath out there.
+L: And in here, if you turn the heating down.
+C: I turned it down to twenty-two.
+L: I can see my breath at twenty-two!
+C~: You cannot!
+L: I'm a sensitive man.
+
+## scene x2_cold_gloves | cold
+L: On a day like this, I'd wear two pairs of gloves.
+C: You'd lose one.
+L: I'd lose both.
+C: Then you'd borrow mine.
+L: And you'd give them to me.
+C~: I'd give you one. One each.
+L: That's love, Ava. One glove.
+
+## scene x2_ny_resolution_jokes | newyear
+C: New year's resolutions. Have you got any?
+L: Eat fewer snacks.
+C: That won't last.
+L: It's lasted since this morning.
+C: It's ten a.m.
+L~: A great start!
+
+## scene x2_ny_countdown | newyear
+L: Did you stay up for midnight?
+C: I did. With a cup of tea.
+L: How wild.
+C: It was very wild. I had a biscuit.
+L~: A party animal.
+C: What did you do?
+L: I fell asleep at eleven forty-five. Woke up at twelve-oh-two.
+C: You missed it by two minutes!
+
+## scene x2_ny_calendar | newyear
+C: A new year, a new calendar of rallies.
+L: Every stage, a new chance.
+C: That's very optimistic.
+L: It's the new year! Everyone's optimistic!
+C: Until the first ditch.
+L~: Even the ditch gets a fresh start.

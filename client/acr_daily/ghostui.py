@@ -382,7 +382,9 @@ class GhostOverlay:
         rp = getattr(getattr(self.app, 'watch', None), 'replay', None) if self._watching() else None
         if rp is not None and hasattr(rp, 'arm'):
             rp.arm(f)                                   # (it plays once you are at its start line)
-        others = [rp] if rp is not None else live.others() if live is not None else []
+        # (TV's comparison of two runs: the other car beside it, tvshow.Director.compare)
+        others = ([rp] + list(getattr(rp, 'pair', None) or ())) if rp is not None else \
+            live.others() if live is not None else []
         if not others:
             self.status = _('Nobody else on %s right now%s') % (f.track, self._live_note())
             if self._ingame_cfg():
@@ -596,13 +598,18 @@ class GhostOverlay:
             if self._watching() and getattr(self.app.watch, 'tv', False):
                 # (TV: one more of each made ahead, for its replay's car: a car made at the cut was a hitch there; the
                 # user, 1 Dec 2026: "The TV replay scene change is a bit lagging")
-                warm = {cls: min(MAX_REAL + 1, n + 1) for cls, n in warm.items()}
+                warm = {cls: min(MAX_REAL + 2, n + 2) for cls, n in warm.items()}   # (two: a comparison's)
             # ... and their names, for the game to draw over them (whether one is in sight: the stretch of road
             # between, gc.in_sight; "show through trees and hills" shows them all; near and in front: the mod's)
             names = {cid: (label, colour, bool(seen or cfg.get('always')), self._flag_png(countries.get(cid)))
                      for cid, _p, colour, label, seen, _c in cars}
-            if self._watching():                    # (WATCH: no name over the car followed, the broadcast says who it
+            cmp = self._compare_colours() if self._watching() else {}
+            if self._watching() and not cmp:         # (WATCH: no name over the car followed, the broadcast says who it
                 names.pop(self.app.watch.ghost_id(), None)   # is: the user, 21 Nov 2026)
+            for cid, colour in cmp.items():          # (TV's comparison: both named over their cars, red and blue, seen
+                if cid in names:                     # through anything: the user, 3 Dec 2026, "highlight the two cars")
+                    label, _c, _seen, flag = names[cid]
+                    names[cid] = (label, colour, True, flag)
             self._write_ingame(self._real_cars(f, cars, rates), now, warm, names)
         if not labels:
             return
@@ -704,6 +711,22 @@ class GhostOverlay:
         if at is None or now - at[0] >= GAP_S:
             at = gaps[d.id] = (now + (d.id % 7) * 0.01, d.ahead_s(f.x, f.z, now))
         return at[1]
+
+    def _compare_colours(self):
+        """TV's comparison on screen: {the mod's car id: 'RRGGBB'}, the faster car red, the other blue
+        (tvshow.CMP_COLOURS); {} otherwise."""
+        try:
+            from . import tvshow, watchstudio
+            c = tvshow.director.clip
+            w = self.app.watch
+            if c is None or c.kind != 'compare' or getattr(w, 'replay', None) is not c.driver:
+                return {}
+            out = {'L%d' % c.driver.id: watchstudio.hexc(tvshow.CMP_COLOURS[1])}
+            for p in getattr(c.driver, 'pair', None) or ():
+                out['L%d' % p.id] = watchstudio.hexc(tvshow.CMP_COLOURS[0])
+            return out
+        except Exception:
+            return {}
 
     def _real_cars(self, f, cars, rates):
         """The cars the mod is to show: the nearest MAX_REAL within MAX_DRAW_M (one already shown: within DRAW_OUT_M,

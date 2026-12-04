@@ -39,6 +39,7 @@
 // Boards and the stage stats are built once and kept for a while (src/cache.js), not built per request.
 
 import { IMAGES } from './communityimages.js';
+import { REMIX_BANNER } from './remixbanner.js';
 import { steamLoginUrl, steamProfile, verifySteam } from './steam.js';
 import { MAX_AVG_KMH, PENALTY_MS, routeInfo, validateRun } from './validate.js';
 import { reinstatedTime } from './apptime.js';
@@ -85,10 +86,12 @@ import { dailiesOverlayPage } from './dailiesoverlay.js';
 import { rankedPage, specialPage } from './rankedpage.js';
 import { SPECIALS } from './liverallies.js';
 import { twitchStatus } from './twitch.js';
+import { adminTwitch, alertsCleanupStmt, connectStart, eventSubHook, linkStart, recentAlerts, setSounds, testAlert,
+  twitchCallback, unlink as unlinkTwitch } from './twitchsubs.js';
+import { alertsPage } from './twitchalerts.js';
+import { startingSoonPage } from './startingsoon.js';
 import { syncStream } from './twitchdiscord.js';
 import { adminSupporterAdd, adminSupporterRemove, adminSupporters, bmcWebhook, currentSupporters } from './supporters.js';
-import { dailiesCommentary, lineById, screenOf } from './commentary.js';
-import { speech, speechOn } from './speech.js';
 import { SERIES_IMAGES } from './seriesimages.js';
 import { balanceOf, creditsApi, creditsOn, payFinish, settleDay, settleDays, takeBackFinish, WAGER, wagerGate } from './credits.js';
 import { creditsPage } from './creditspage.js';
@@ -104,12 +107,14 @@ import { liveriesApi } from './liveries.js';
 import { liveriesPage } from './liverypage.js';
 import { h2hApi, h2hTick } from './h2h.js';
 import { liveApi, trimChat } from './liverallies.js';
+import { customApi, customEditPage, customListPage, customPage, logoResponse } from './customevents.js';
 import { th2hApi, th2hTick } from './teamh2h.js';
 import { adminTeamCup, tcupsApi, tcupsTick } from './teamcups.js';
 import { adminCup, cupsApi, cupsTick } from './cups.js';
 import { adminLeague } from './officialleagues.js';
 import { cupDiscordTick, teamCupDiscordTick } from './cupdiscord.js';
 import { achievementsTick, checkAchievements } from './achievements.js';
+import { realWeatherTick } from './realweather.js';
 import { cupPage, cupsPage, h2hPage, inboxPage } from './socialpages.js';
 import { teamCupPage, teamCupsPage, teamH2hPage } from './teampages.js';
 import { adminDeleteTeam, adminResetDriver, avatarResponse, driversApi, withTeams } from './drivers.js';
@@ -118,6 +123,10 @@ import { resultsTick } from './rating.js';
 import { isPrivateWeek, privateListed, rejectTtRun, setTtPrivate, setTtSlot, ttApi, ttTick } from './timetrial.js';
 import { timeTrialPage } from './timetrialpage.js';
 import { copilotApi, copilotTick } from './copilot.js';
+import { hardcoreApi, hardcoreTick } from './hardcore.js';
+import { remixApi } from './remixstages.js';
+import { stageVotesApi } from './stagevotes.js';
+import { remixerPage } from './remixerpage.js';
 import { casualApi, casualPage, casualTick } from './casual.js';
 
 /** 1V1s and cups (the cron, every 5 minutes): challenges expire, matches open and are settled, rounds move on.
@@ -842,6 +851,9 @@ const safeNext = (s) => (typeof s === 'string' && /^\/[\w\-/.?=&%]*$/.test(s) &&
 const sessionCookie = (token, url) => `${SESSION_COOKIE}=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=31536000` +
   (url.protocol === 'https:' ? '; Secure' : '');
 
+/** A driver's look changed (the shop, a Twitch sub): today's timing sheets cached are dropped. */
+const looksChanged = (env) => () => dropCached(env, Array.from({ length: DAILIES }, (_, i) => boardKey(dayOf(Date.now()), i + 1)));
+
 function isAdmin(req, env) {
   const key = (env.ADMIN_KEY || '').trim();   // a pasted secret often carries a stray newline
   return key.length >= 24 && req.headers.get('Authorization') === `Bearer ${key}`;
@@ -1456,6 +1468,20 @@ async function adminCall(req, env, path) {
     const r = await adminSupporterAdd(env, body);
     return r.error ? err(r.error) : json(r);
   }
+  // Twitch (src/twitchsubs.js): what is set up, and the channel's sign-in (subscribers read, EventSub set up)
+  if (path === '/api/admin/twitch' && req.method === 'GET') return json(await adminTwitch(env, new URL(req.url).origin));
+  if (path === '/api/admin/twitch/connect' && req.method === 'POST') {
+    const r = await connectStart(env, new URL(req.url).origin);
+    return r.error ? err(r.error, 409) : json(r);
+  }
+  if (path === '/api/admin/twitch/sounds' && req.method === 'POST') {
+    const r = await setSounds(env, body);
+    return r.error ? err(r.error, 409) : json(r);
+  }
+  if (path === '/api/admin/twitch/test' && req.method === 'POST') {
+    const r = await testAlert(env, body);
+    return r.error ? err(r.error) : json(r);
+  }
   const rs = path.match(/^\/api\/admin\/supporters\/(.{1,80})\/remove$/);
   if (rs && req.method === 'POST') {
     const r = await adminSupporterRemove(env, decodeURIComponent(rs[1]));
@@ -1716,6 +1742,14 @@ async function route(req, env, ctx, L) {
     if (req.method === 'GET' && path === '/broadcast/dailies') {
       return new Response(inLang(L, () => dailiesOverlayPage(url.searchParams, env.SITE_URL || url.origin)), { headers: BROADCAST_HEADERS });
     }
+    // ...the Twitch alerts layer, over any scene (src/twitchalerts.js), and the Starting soon / Be right back / Ending
+    // scenes (src/startingsoon.js)
+    if (req.method === 'GET' && path === '/broadcast/alerts') {
+      return new Response(inLang(L, () => alertsPage(url.searchParams)), { headers: BROADCAST_HEADERS });
+    }
+    if (req.method === 'GET' && path === '/broadcast/soon') {
+      return new Response(inLang(L, () => startingSoonPage(url.searchParams, env.SITE_URL || url.origin)), { headers: BROADCAST_HEADERS });
+    }
     // ...a ranked session (one, or a series' / a special event's session under way or next: /broadcast/ranked/skoda),
     // and a championship's event open now (/broadcast/championship/<id>)
     const brm = req.method === 'GET' && path.match(/^\/broadcast\/ranked\/([a-z0-9]+)(?:\/(\d{13}))?$/);
@@ -1772,37 +1806,31 @@ async function route(req, env, ctx, L) {
       return new Response(JSON.stringify(await currentSupporters(env)), { headers: { 'Content-Type': 'application/json',
         'Cache-Control': 'public, max-age=300', 'Access-Control-Allow-Origin': '*' } });
     }
+    // Twitch subs and the overlay's alerts (src/twitchsubs.js)
+    if (path === '/api/twitch/eventsub' && req.method === 'POST') return eventSubHook(req, env, { lookChanged: looksChanged(env) });
+    if ((path === '/api/broadcast/twitch' || path === '/api/twitch/alerts') && req.method === 'GET') {   // (the overlays')
+      return new Response(JSON.stringify(await recentAlerts(env, url.searchParams.get('since'))), { headers: {
+        'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': '*' } });
+    }
+    if (path === '/api/me/twitch/unlink' && req.method === 'POST') {
+      const me = await playerFrom(req, env);
+      if (!me) return err('sign in with Steam first', 401);
+      if (!sameSite(req, url)) return err('refused: not from this site', 403);
+      return json(await unlinkTwitch(env, me, looksChanged(env)));
+    }
+    if (path === '/auth/twitch/link') {
+      const r = await linkStart(env, url.origin, await playerFrom(req, env));
+      if (r.error) return page(L, 'Twitch', '{0}', escapeHtml(r.error));
+      return Response.redirect(r.login ? `${url.origin}${r.login}` : r.url, 302);
+    }
+    if (path === '/auth/twitch/callback') {
+      const r = await twitchCallback(env, url, await playerFrom(req, env), { lookChanged: looksChanged(env) });
+      if (r.redirect) return Response.redirect(`${url.origin}${r.redirect}`, 302);
+      return page(L, r.title, '{0}', escapeHtml(r.error));
+    }
     if (path === '/api/twitch' && req.method === 'GET') {   // ACR Daily live on Twitch now (src/twitch.js): the strip
       return new Response(JSON.stringify(await twitchStatus(env)), { headers: { 'Content-Type': 'application/json',
         'Cache-Control': 'public, max-age=30', 'Access-Control-Allow-Origin': '*' } });
-    }
-    // Claude's lines for the dailies' stream overlay (src/commentary.js); only on the site's own address, where
-    // Cloudflare's cache holds the last line (so Claude is asked only when something happens)
-    // POST {screen}: the streamer's app (one of BROADCASTERS, signed in) says what its TV shows now, and gets lines of
-    // its own about it (src/commentary.js screenOf); anyone else, or no screen: the public lines
-    if (path === '/api/broadcast/dailies/commentary' && (req.method === 'GET' || req.method === 'POST')) {
-      const own = !env.SITE_URL || new URL(env.SITE_URL).origin === url.origin;
-      const ask = async (p) => {
-        const r = await route(new Request(url.origin + p), env, ctx, L);
-        return r.ok ? r.json() : null;
-      };
-      let screen = null;
-      if (req.method === 'POST' && own) {
-        const body = await req.json().catch(() => null);
-        const me = await playerFrom(req, env);
-        const allowed = String(env.BROADCASTERS || '').split(',').map((s) => s.trim()).filter(Boolean);
-        if (me && !me.banned && allowed.includes(me.steam_id)) screen = screenOf(body && body.screen);
-      }
-      // (the lines are spoken now, in English: no voice, no lines; src/speech.js)
-      const out = own && speechOn(env) ? { ...(await dailiesCommentary(env, ask, { lang: 'en', screen })), speech: true, tv: !!screen } : { on: false };
-      return new Response(JSON.stringify(out), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
-    }
-    if (path === '/api/broadcast/dailies/speech' && req.method === 'GET') {   // that line's voice (src/speech.js)
-      const id = url.searchParams.get('id') || '';
-      const own = !env.SITE_URL || new URL(env.SITE_URL).origin === url.origin;
-      const r = own ? await speech(env, id, await lineById(id)) : { status: 404, body: 'no voice', type: 'text/plain' };
-      return new Response(r.body, { status: r.status, headers: { 'Content-Type': r.type,
-        'Cache-Control': r.status === 200 ? 'public, max-age=3600' : 'no-store' } });
     }
     if (path === '/api/live') {
       if (req.method === 'POST') return postLive(req, env);
@@ -1836,6 +1864,10 @@ async function route(req, env, ctx, L) {
     if (path === '/brand/acr-daily-icon-512.png') {   // the logo as a PNG (the Discord bot's avatar)
       return new Response(Uint8Array.from(atob(ICON_PNG), (c) => c.charCodeAt(0)),
         { headers: { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=86400' } });
+    }
+    if (path === '/remix/banner.webp') {   // the REMIX tab's banner (src/remixbanner.js: shots of remixed stages in the game)
+      return new Response(Uint8Array.from(atob(REMIX_BANNER), (c) => c.charCodeAt(0)),
+        { headers: { 'Content-Type': 'image/webp', 'Cache-Control': 'public, max-age=604800' } });
     }
     const cm = path.match(/^\/community\/([a-z0-9-]+)\.webp$/);   // a community's picture (the home page's spotlight)
     if (cm && Object.hasOwn(IMAGES, cm[1])) {
@@ -1903,6 +1935,7 @@ async function route(req, env, ctx, L) {
         { json, err, admin: isAdmin(req, env) });
       if (res) return res;
     }
+    if (path === '/remixer') return html(inLang(L, () => remixerPage(env)));   // ACR Remixer: the stages drivers liked (src/remixerpage.js)
     if (path === '/donate') return html(inLang(L, () => donatePage(env)));   // support ACR Daily (src/donatepage.js)
     if (path === '/liveries') return html(inLang(L, () => liveriesPage(env)));   // the drivers' liveries (src/liverypage.js)
     if (path.startsWith('/api/replays')) {             // REPLAYS: proofs of a run, shared runs (src/replays.js)
@@ -1934,6 +1967,12 @@ async function route(req, env, ctx, L) {
     // (its old address: the nav said Rallies and went to /leagues, a UI review, Nov 2026; links and bookmarks go on)
     if (path === '/leagues') return Response.redirect(url.origin + '/rallies' + url.search, 301);
     if (path === '/rallies/new') return html(inLang(L, () => rallyNewPage(env)));                      // a rally: anyone's (0033)
+    // ---- CUSTOM events (src/customevents.js, 0068): anyone's ranked-style session
+    if (path === '/custom' && req.method === 'GET') return html(inLang(L, () => customListPage(env)));
+    if (path === '/custom/new' && req.method === 'GET') return html(inLang(L, () => customEditPage(env)));
+    const cum = req.method === 'GET' && path.match(/^\/c\/(\d{1,9})(\/edit|\/logo)?$/);
+    if (cum && cum[2] === '/logo') return logoResponse(env, +cum[1], url.searchParams.get('v'));
+    if (cum) return html(inLang(L, () => (cum[2] ? customEditPage(env, +cum[1]) : customPage(env, +cum[1]))));
     let lm = path.match(/^\/l\/([a-z0-9]{8})$/);
     if (lm) return thingPage('league', lm[1], (meta) => leaguePage(lm[1], env, meta));
     lm = path.match(/^\/l\/([a-z0-9]{8})\/banner$/);
@@ -1965,6 +2004,18 @@ async function route(req, env, ctx, L) {
       const res = await ttApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url), Date.now(), ttDeps(env));
       if (res) return res;
     }
+    if (path === '/api/remixer' || path === '/api/stages/vote') {   // stage scores, ACR Remixer's ranking (src/stagevotes.js)
+      const res = await stageVotesApi(req, env, path, await playerFrom(req, env), sameSite(req, url), Date.now(), { json, err });
+      if (res) return res;
+    }
+    if (path === '/api/remix') {                         // remixed stages for organizers (src/remixstages.js)
+      const res = await remixApi(req, env, path, await playerFrom(req, env), Date.now(), ttDeps(env));
+      if (res) return res;
+    }
+    if (path === '/api/hardcore' || path.startsWith('/api/hardcore/')) {   // REMIX: the hardcore daily (src/hardcore.js)
+      const res = await hardcoreApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url), Date.now(), ttDeps(env));
+      if (res) return res;
+    }
     if (path === '/api/copilot' || path.startsWith('/api/copilot/')) {   // COPILOT: the daily for two (src/copilot.js)
       const res = await copilotApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url), Date.now(), ttDeps(env));
       if (res) return res;
@@ -1975,7 +2026,7 @@ async function route(req, env, ctx, L) {
     }
     lm = path.match(/^\/n\/([A-Za-z0-9_-]{12})$/);   // CASUAL's pacenotes page for someone without the game: its token is the key, never indexed
     if (lm) {
-      const pg = await casualPage(env, lm[1], Date.now(), L);   // (the app's QR asks for its language: ?lang=)
+      const pg = await casualPage(env, lm[1], Date.now(), L, url.searchParams.get('ss'));   // (the app's QR asks for its language: ?lang=; ?ss=: a crew event's stage)
       return new Response(pg.body, { status: pg.status, headers: { ...PAGE_HEADERS, 'X-Robots-Tag': 'noindex, nofollow',
         'Referrer-Policy': 'no-referrer', 'Cache-Control': 'no-store' } });
     }
@@ -2028,10 +2079,8 @@ async function route(req, env, ctx, L) {
       if (res) return res;
     }
     if (path.startsWith('/api/shop')) {                // the shop (credits): looks, src/shop.js
-      const today = dayOf(Date.now());
-      const lookChanged = () => dropCached(env, Array.from({ length: DAILIES }, (_, i) => boardKey(today, i + 1)));
       const res = await shopApi(req, env, path, await playerFrom(req, env), sameSite(req, url), Date.now(),
-        { json, err, balanceOf, lookChanged });
+        { json, err, balanceOf, lookChanged: looksChanged(env) });
       if (res) return res;
     }
     if (path.startsWith('/api/credits')) {             // credits (a prototype: CREDITS_FROM), src/credits.js
@@ -2047,8 +2096,12 @@ async function route(req, env, ctx, L) {
       const res = await liveApi(req, env, path, await playerFrom(req, env));
       if (res) return res;
     }
+    if (path === '/api/custom' || path.startsWith('/api/custom/')) {   // CUSTOM events (src/customevents.js)
+      const res = await customApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url));
+      if (res) return res;
+    }
     if (path.startsWith('/api/leagues') || path.startsWith('/api/events') || path.startsWith('/api/seasons') || path === '/api/rallies' ||
-        path === '/api/catalog' || path === '/api/me' || path === '/api/me/events') {
+        path === '/api/catalog' || path === '/api/me' || path === '/api/me/events' || path === '/api/places') {
       const res = await leaguesApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url));
       if (res) return res;
     }
@@ -2182,7 +2235,10 @@ export default {
     // the post-race interview's voice messages: deleted as soon as their daily is over (src/comments.js voiceCleanup;
     // its own query: before 0060 the table isn't there, and that mustn't stop the live cleanup above)
     ctx.waitUntil(voiceCleanup(env, t).run().catch((e) => console.error('voice cleanup', e)));
-    if (at.getUTCMinutes() === 30) ctx.waitUntil(dropExpired(env, t).catch((e) => console.error('cache cleanup', e)));
+    if (at.getUTCMinutes() === 30) {
+      ctx.waitUntil(dropExpired(env, t).catch((e) => console.error('cache cleanup', e)));
+      ctx.waitUntil(alertsCleanupStmt(env, t).run().catch((e) => console.error('twitch alerts cleanup', e)));   // (a day's kept)
+    }
     if (at.getUTCHours() === 3 && at.getUTCMinutes() === 20) ctx.waitUntil(trimTraces(env, t).catch((e) => console.error('trace trim', e)));
     // ModsCloud's newest liveries, with their authors' credits (src/liveryimport.js): once an hour
     if (at.getUTCMinutes() === 45) {
@@ -2221,10 +2277,14 @@ export default {
       ctx.waitUntil(ttTick(env, t, ttDeps(env)).catch((e) => console.error('time trial', e)));
       // COPILOT: today's stage picked, lobbies left open closed, starts that never sent a run made DNFs (src/copilot.js)
       ctx.waitUntil(copilotTick(env, t, ttDeps(env)).catch((e) => console.error('copilot', e)));
+      // REMIX: today's remixed stage picked, goes that never sent a run made DNFs (src/hardcore.js)
+      ctx.waitUntil(hardcoreTick(env, t, ttDeps(env)).catch((e) => console.error('hardcore', e)));
       // CASUAL: stale lobbies closed (src/casual.js)
       ctx.waitUntil(casualTick(env, t).catch((e) => console.error('casual', e)));
       // achievements: the drivers who did something since their last check (src/achievements.js)
       ctx.waitUntil(achievementsTick(env, t).catch((e) => console.error('achievements', e)));
+      // events with real-world weather: looked up a few hours before they open (src/realweather.js)
+      ctx.waitUntil(realWeatherTick(env, t).catch((e) => console.error('real weather', e)));
     }
     // the leagues' own Discord channels: an event opened, 24 hours left, its results (src/leaguesapi.js)
     ctx.waitUntil(leagueDiscordTick(env, t).catch((e) => console.error('league discord', e)));

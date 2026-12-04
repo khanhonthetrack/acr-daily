@@ -139,8 +139,9 @@ class Offers(unittest.TestCase):
         a.api.comment.assert_called_once_with(DAY + '/2', None, mock.ANY, 0)
 
     def test_the_questionnaire_on_the_pages(self):
-        """POST-RACE INTERVIEW (the user, 1 Dec 2026): three tabs; the choices with NEXT (once one is picked) on to the
-        voice message (RECORD), the comment box on the TEXT tab; SEND and LATER always."""
+        """POST-RACE INTERVIEW as one window of steps (the user, 2 Dec 2026: "question 1 of 3 ... NEXT, the second 2 of
+        3 it's record NEXT, 3 of 3 is text message ... press SEND. Instead of having 3 tabs"): no tabs; NEXT once an
+        answer is picked; NEXT on the voice step with or without a message; SEND on the last step only; BACK."""
         from acr_daily import ingamekit as k, questionnaire
         a = bare_app()
         questionnaire.offer(a, {'on': DAY + '/1', 'what': 'SS1', 'kind': 'daily', 'short': 'SS1'})
@@ -151,17 +152,111 @@ class Offers(unittest.TestCase):
         ids = lambda n: json.dumps(n)
         page = ids(questionnaire.panel(a, kit))
         self.assertIn('POST-RACE INTERVIEW', page)
-        for want in ('quiz:tab:question', 'quiz:tab:voice', 'quiz:tab:text', 'quiz:send', 'quiz:close'):
-            self.assertIn(want, page)
-        self.assertNotIn('quiz:next', page)
-        self.assertNotIn('quiz.words', page)
+        self.assertIn('QUESTION  \\u00b7  1 OF 3', page)
+        self.assertIn('quiz:pick:0', page)
+        for no in ('quiz:tab:', 'quiz:next', 'quiz:send', 'quiz:back', 'quiz:rec', 'quiz.words'):
+            self.assertNotIn(no, page)
+        self.assertIn('quiz:close', page)
         questionnaire.pick(a, 0)
         self.assertIn('quiz:next', ids(questionnaire.panel(a, kit)))
         questionnaire.next_step(a)
         page = ids(questionnaire.panel(a, kit))
-        self.assertIn('quiz:rec', page)                          # (the voice message: RECORD)
-        questionnaire.tab(a, 'text')
-        self.assertIn('quiz.words', ids(questionnaire.panel(a, kit)))
+        self.assertIn('VOICE  \\u00b7  2 OF 3', page)
+        for want in ('quiz:rec', 'quiz:next', 'quiz:back', 'quiz:close'):   # (NEXT with nothing recorded)
+            self.assertIn(want, page)
+        self.assertNotIn('quiz:send', page)
+        questionnaire.next_step(a)
+        page = ids(questionnaire.panel(a, kit))
+        self.assertIn('TEXT  \\u00b7  3 OF 3', page)
+        for want in ('quiz.words', 'quiz:send', 'quiz:back', 'quiz:close'):
+            self.assertIn(want, page)
+        self.assertNotIn('quiz:next', page)
+        questionnaire.back(a)
+        self.assertEqual(a.quiz['tab'], 'voice')
+        questionnaire.back(a)
+        self.assertEqual((a.quiz['tab'], a.quiz['a']), ('question', 0))   # (the answer kept)
+
+    def test_the_stage_scored_1_to_10(self):
+        """The user, 3 Dec 2026: "in the post-race interview ... a question how would you vote this stage from 1 to 10",
+        then 4 Dec: "only remixer. Not for daily stages": a remixed stage alone (an event's: above the line; REMIX's, kind
+        'hc', the score alone); a daily's interview has none."""
+        from acr_daily import ingamekit as k, questionnaire
+        import json
+        kit = {'box': k.box, 'col': k.col, 'row': k.row, 'sp': k.sp, 'size': k.size, 'txt': k.txt, 'edit': k.edit,
+               'primary': k.primary, 'quiet': k.quiet, 'btn': k.btn,
+               'c': {n: 'FFFFFF' for n in ('WHITE', 'SOFT', 'PANEL', 'PANEL2', 'LINE2', 'ACC', 'BG', 'BAD')}}
+        a = bare_app()
+        a.api.comment = mock.Mock(return_value={'comment': {}})
+        a.api.stage_vote = mock.Mock(return_value={'score': 8})
+        a.flush_leagues = mock.Mock()
+        # a daily: no score at all
+        questionnaire.offer(a, {'on': DAY + '/1', 'what': 'SS1', 'kind': 'daily', 'short': 'SS1'})
+        self.assertNotIn('quiz:rate:', json.dumps(questionnaire.panel(a, kit)))
+        questionnaire.rate(a, 8)
+        self.assertIsNone(a.quiz['score'], 'a game stage is never scored')
+        questionnaire.later(a)
+        a.api.stage_vote.assert_not_called()
+        # an event's game stage: the line alone
+        a.league_run = {'ev': {'id': 12, 'stages': [{'stageId': 'WalesS1AfonBidnoFullForward'},
+                                                    {'stageId': 'SG418302L4500VargasenFullForward'}]}}
+        questionnaire.offer(a, {'on': 'event:12/0', 'what': 'SS1', 'kind': 'league', 'short': 'SS1'})
+        page = json.dumps(questionnaire.panel(a, kit))
+        self.assertNotIn('quiz:rate:', page)
+        self.assertIn('quiz.words', page)
+        questionnaire.later(a)
+        # its remixed stage: the score above the line
+        questionnaire.offer(a, {'on': 'event:12/1', 'what': 'SS2', 'kind': 'league', 'short': 'SS2'})
+        page = json.dumps(questionnaire.panel(a, kit))
+        self.assertIn('quiz:rate:5', page)
+        self.assertIn('quiz.words', page)
+        questionnaire.rate(a, 5)
+        questionnaire.rate(a, 11)                                   # (not a score: kept as it was)
+        self.assertEqual(a.quiz['score'], 5)
+        questionnaire.rate(a, 5)                                    # (picked again: taken back)
+        self.assertIsNone(a.quiz['score'])
+        questionnaire.rate(a, 4)
+        with mock.patch('acr_daily.questionnaire.threading.Thread', **SYNC):
+            questionnaire.later(a)                                  # (LATER: the score still sent, on its own)
+        a.api.stage_vote.assert_called_once_with('event:12/1', 4)
+        # a score the server refuses (an old server, too late): the line still goes, the interview done
+        a.quiz_done = set()
+        questionnaire.offer(a, {'on': 'event:12/1', 'what': 'SS2', 'kind': 'league', 'short': 'SS2'})
+        a.api.stage_vote.side_effect = Exception('not found')
+        questionnaire.rate(a, 7)
+        questionnaire.text(a, 'Great jumps')
+        with mock.patch('acr_daily.questionnaire.threading.Thread', **SYNC):
+            questionnaire.send(a, lambda fn, *x: fn(*x))
+        a.api.comment.assert_called_once_with('event:12/1', 'Great jumps', None, None)
+        self.assertIsNone(questionnaire.pending(a))
+        a.api.stage_vote.side_effect = None
+        a.api.comment.reset_mock()
+        # REMIX: the score alone, no comment, no voice, no box to type in
+        a.api.stage_vote.reset_mock()
+        questionnaire.offer(a, {'on': 'hc:2026-12-03', 'what': 'REMIX · DNF', 'kind': 'hc', 'short': 'REMIX'})
+        page = json.dumps(questionnaire.panel(a, kit))
+        self.assertIn('quiz:rate:3', page)
+        for no in ('quiz.words', 'quiz:rec', 'quiz:pick:'):
+            self.assertNotIn(no, page)
+        self.assertIsNone(questionnaire.hotkey(a))
+        with mock.patch('acr_daily.questionnaire.threading.Thread', **SYNC):
+            questionnaire.send(a, lambda fn, *x: fn(*x))
+        self.assertEqual(a.quiz['err'], 'Score the stage first.')
+        questionnaire.rate(a, 9)
+        with mock.patch('acr_daily.questionnaire.threading.Thread', **SYNC):
+            questionnaire.send(a, lambda fn, *x: fn(*x))
+        a.api.stage_vote.assert_called_once_with('hc:2026-12-03', 9)
+        a.api.comment.assert_not_called()
+
+    def test_next_on_the_voice_step_stops_a_recording(self):
+        from acr_daily import questionnaire
+        a = bare_app()
+        questionnaire.offer(a, {'on': DAY + '/1', 'what': 'SS1', 'kind': 'daily', 'short': 'SS1'})
+        questionnaire.pick(a, 0)
+        questionnaire.next_step(a)
+        a._mic = mock.Mock(state='recording')
+        questionnaire.next_step(a)
+        a._mic.stop.assert_called_once_with()
+        self.assertEqual(a.quiz['tab'], 'text')
 
     def test_offered_at_the_finish_line_sent_once_the_run_is_in(self):
         """The user, 1 Dec 2026: "I didn't see it at the stage, only back in main menu". Offered at the finish line
@@ -185,16 +280,17 @@ class Offers(unittest.TestCase):
         self.assertIsNone(questionnaire.pending(a))
 
     def test_the_next_stages_interview_does_not_lose_one_answered(self):
-        """An event's next stage: a new run's interview while the last one is answered and not sent: that one is sent."""
+        """An event's next stage (a ranked rally's): a new run's interview while the last one is answered and not sent:
+        that one is sent."""
         from acr_daily import questionnaire
         a = bare_app()
         a.api.comment = mock.Mock(return_value={'comment': {}})
         a.flush_leagues = mock.Mock()
-        questionnaire.offer(a, {'on': 'event:7/0', 'what': 'SS1', 'kind': 'league', 'short': 'SS1'})
+        questionnaire.offer(a, {'on': 'event:7/0', 'what': 'SS1', 'kind': 'live', 'short': 'SS1'})
         questionnaire.pick(a, 0)
         with mock.patch('acr_daily.questionnaire.threading.Thread', **SYNC), \
                 mock.patch('acr_daily.questionnaire._app_ui', return_value=lambda fn, *x: fn(*x)):
-            questionnaire.offer(a, {'on': 'event:7/1', 'what': 'SS2', 'kind': 'league', 'short': 'SS2'}, early=True)
+            questionnaire.offer(a, {'on': 'event:7/1', 'what': 'SS2', 'kind': 'live', 'short': 'SS2'}, early=True)
         a.api.comment.assert_called_once_with('event:7/0', None, mock.ANY, 0)
         self.assertEqual(a.quiz['on'], 'event:7/1')
 
@@ -226,6 +322,85 @@ class Offers(unittest.TestCase):
         judge.state = 'finished'
         a.watch = mock.Mock(on=True)
         self.assertIsNone(questionnaire.stage_panel(a, kit))
+
+    KIT = None
+
+    def kit(self):
+        from acr_daily import ingamekit as k
+        return {'box': k.box, 'col': k.col, 'row': k.row, 'sp': k.sp, 'size': k.size, 'txt': k.txt, 'edit': k.edit,
+                'primary': k.primary, 'quiet': k.quiet, 'btn': k.btn,
+                'c': {n: 'FFFFFF' for n in ('WHITE', 'SOFT', 'PANEL', 'PANEL2', 'LINE2', 'ACC', 'BG', 'BAD')}}
+
+    def test_one_question_for_every_driver_of_a_daily_or_a_ranked_stage(self):
+        """The user, 2 Dec 2026: "there is one global mcq for daily 1, global mcq for daily 2. Similar for ranked. Then
+        survey makes sense"."""
+        from acr_daily import questionnaire
+        asked = set()
+        for sid in ('76561198000000001', '76561198000000002', '76561198000000003'):
+            a = bare_app()
+            a.s['steamId'] = sid
+            questionnaire.offer(a, {'on': DAY + '/1', 'what': 'SS1', 'kind': 'daily', 'short': 'SS1'})
+            asked.add(a.quiz['q'])
+        self.assertEqual(len(asked), 1)
+        self.assertEqual(questionnaire.question_for('event:9/2', 'a'), questionnaire.question_for('event:9/2', 'b'))
+        ons = [DAY + '/1', DAY + '/2'] + ['event:%d/0' % i for i in range(20)]
+        self.assertGreater(len({questionnaire.question_for(on)['id'] for on in ons}), 1)   # (not one for all)
+
+    def test_another_event_gets_the_text_alone(self):
+        """The user, 2 Dec 2026: "only daily and ranked get 3 questions. The rest gets only 1 question (text a comment
+        about the stage)": no tabs, no question, no voice; the line typed is sent alone."""
+        from acr_daily import questionnaire
+        import json
+        a = bare_app()
+        a.api.comment = mock.Mock(return_value={'comment': {}})
+        a.flush_leagues = mock.Mock()
+        questionnaire.offer(a, {'on': 'event:7/0', 'what': 'Club · SS1', 'kind': 'league', 'short': 'SS1'})
+        z = a.quiz
+        self.assertEqual((z['full'], z['tab'], z['q']), (False, 'text', None))
+        page = json.dumps(questionnaire.panel(a, self.kit()))
+        self.assertIn('quiz.words', page)
+        for no in ('quiz:tab:', 'quiz:rec', 'quiz:pick', 'POST-RACE INTERVIEW'):
+            self.assertNotIn(no, page)
+        questionnaire.tab(a, 'voice')
+        self.assertEqual(z['tab'], 'text')
+        with mock.patch('acr_daily.questionnaire.threading.Thread', **SYNC):
+            questionnaire.send(a, lambda fn, *x: fn(*x))
+        self.assertEqual(z['err'], 'Write a line first.')   # (a game stage: no score, 4 Dec)
+        questionnaire.text(a, 'Tricky jump at the end')
+        with mock.patch('acr_daily.questionnaire.threading.Thread', **SYNC):
+            questionnaire.send(a, lambda fn, *x: fn(*x))
+        a.api.comment.assert_called_once_with('event:7/0', 'Tricky jump at the end', None, None)
+        # a ranked stage's: all three
+        questionnaire.offer(a, {'on': 'event:8/0', 'what': 'SS1', 'kind': 'live', 'short': 'SS1'})
+        self.assertEqual((a.quiz['full'], a.quiz['tab']), (True, 'question'))
+        self.assertIn('1 OF 3', json.dumps(questionnaire.panel(a, self.kit())))
+
+    def test_the_comment_key_records_or_opens_the_box(self):
+        """The user, 2 Dec 2026: "for comment or record use also the old key binding (like F9 in my case)": the mod is
+        told the key and what it does; RECORD and TYPE say it over the stage."""
+        from acr_daily import questionnaire
+        import json
+        a = bare_app()
+        a._on_stage = lambda: True
+        a.watch = None
+        a.dailies = {}
+        a.ingame_keys = lambda: {'drive': 'F8', 'comment': 'F7', 'close': 'F10'}
+        questionnaire.offer(a, {'on': DAY + '/1', 'what': 'SS1', 'kind': 'daily', 'short': 'SS1'})
+        self.assertEqual(questionnaire.stage_state(a)['key'], 'F7')
+        self.assertEqual(questionnaire.stage_state(a)['act'], 'rec')
+        with mock.patch.object(questionnaire, 'voice') as v:
+            self.assertEqual(questionnaire.hotkey(a), 'rec')
+        v.assert_called_once_with(a, 'rec')
+        self.assertEqual(a.quiz['tab'], 'voice')
+        self.assertIn('RECORD  \\u00b7  F7', json.dumps(questionnaire.stage_panel(a, self.kit())))
+        questionnaire.tab(a, 'text')
+        self.assertEqual(questionnaire.stage_state(a)['act'], 'type')
+        with mock.patch.object(questionnaire, 'voice') as v:
+            self.assertEqual(questionnaire.hotkey(a), 'type')
+        v.assert_not_called()
+        self.assertIn('TYPE  \\u00b7  F7', json.dumps(questionnaire.stage_panel(a, self.kit())))
+        questionnaire.later(a)
+        self.assertIsNone(questionnaire.hotkey(a))
 
     def test_never_after_a_time_trial_run(self):
         from acr_daily import ttui

@@ -252,6 +252,48 @@ test('a try is used as the lobby starts: a driver who leaves is a DNF, a start w
   assert.equal(w.db.prepare('SELECT state FROM copilot_lobbies WHERE id = ?').get(c).state, 'closed');
 });
 
+test('DRIVE ALONE: the driver starts with nobody, a phone co-driver reads the notes from the lobby\'s private link', async () => {
+  const w = world();
+  const { notesFor } = await import('../src/casual.js');
+  const made = (await w.call('POST', '/api/copilot/lobbies', { who: 1, body: { role: 'driver' } })).data.lobby;
+  assert.match(made.notesUrl, /^\/n\/[a-z0-9]{12}$/, 'the driver\'s notes link');
+  const tok = made.notesUrl.slice(3);
+  // never to anyone else: not on the list, not to a co-driver who joins
+  assert.ok(!JSON.stringify((await w.call('GET', '/api/copilot', { who: 3 })).data).includes(tok));
+  await w.call('POST', '/api/copilot/join', { who: 2, body: { id: made.id } });
+  assert.equal((await w.call('GET', `/api/copilot/lobbies/${made.id}`, { who: 2 })).data.lobby.notesUrl, undefined);
+  // the page waits while the lobby is open: the day's stage stays hidden until it is driven
+  assert.deepEqual(await notesFor(w.env, tok, T0 + 10 * H), { wait: true, title: 'CODRIVER' });
+  // someone joined: alone only once they leave; a co-driver can't drive alone
+  assert.equal((await w.call('POST', `/api/copilot/lobbies/${made.id}/alone`, { who: 1 })).status, 409);
+  assert.equal((await w.call('POST', `/api/copilot/lobbies/${made.id}/alone`, { who: 2 })).status, 404);
+  await w.call('POST', `/api/copilot/lobbies/${made.id}/leave`, { who: 2 });
+  const r = await w.call('POST', `/api/copilot/lobbies/${made.id}/alone`, { who: 1 });
+  assert.equal(r.data.lobby.state, 'started');
+  assert.equal(r.data.lobby.alone, true);
+  assert.deepEqual((await w.call('GET', '/api/copilot', { who: 1 })).data.tries, { driver: made.id, codriver: null });
+  // the stage's notes on the phone now
+  const n = await notesFor(w.env, tok, T0 + 10 * H);
+  assert.ok(n.notes.length > 10 && n.stage.track, 'the notes, once started');
+  // the run: on the board with no co-driver; credits to the driver only
+  const ch = r.data.lobby.ch;
+  assert.equal((await w.call('POST', '/api/copilot/runs', { who: 1, body: finished(ch, 210000) })).data.rank, 1);
+  const e = (await w.call('GET', '/api/copilot/board', { who: 1 })).data.entries[0];
+  assert.deepEqual([e.driver.name, e.codriver, e.alone], ['Driver 1', null, true]);
+  assert.deepEqual(w.db.prepare("SELECT steam_id FROM credit_ledger WHERE kind = 'cp-finish'").all().map((x) => x.steam_id), [sid(1)]);
+  const month = (await w.call('GET', '/api/copilot/ranking', { query: '?month=2026-11' })).data;
+  assert.deepEqual([month.drivers.length, month.codrivers.length], [1, 0]);
+  // once a day as the driver, alone or not
+  const again = (await w.call('POST', '/api/copilot/lobbies', { who: 1, body: { role: 'driver' } }));
+  assert.equal(again.status, 409);
+  // a lobby alone that never sends a run: a DNF with no co-driver (the cron)
+  const b = (await w.call('POST', '/api/copilot/lobbies', { who: 5, body: { role: 'driver' } })).data.lobby.id;
+  await w.call('POST', `/api/copilot/lobbies/${b}/alone`, { who: 5 });
+  await copilotTick(w.env, T0 + 10 * H + CP.driveMs + 1000, w.deps);
+  const dnf = (await w.call('GET', '/api/copilot/board', { who: 5 })).data.entries.find((x) => x.driver.steamId === sid(5));
+  assert.deepEqual([dnf.status, dnf.codriver], ['dnf', null]);
+});
+
 test('the month\'s ranking: points for each day\'s place, drivers and co-drivers apart', async () => {
   assert.deepEqual([1, 2, 3, 10, 11, 40].map(pointsFor), [25, 18, 15, 1, 1, 1]);
   const w = world();

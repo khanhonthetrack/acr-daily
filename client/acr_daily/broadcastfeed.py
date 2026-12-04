@@ -9,12 +9,10 @@ WATCH does and follows WATCH from stage to stage.
     /feed.json     {on, page, driver: {name, country, team, totalMs, progress, stageNo}, dash: {kmh, gear, rpm_frac,
                    gas, brake}}: written by WATCH's broadcast each frame (ig_watch.overlay: publish), read 10 times a second
     /broadcast/..., /api/v1/..., /api/liverallies..., /series/..., /api/broadcast/...   the website's, passed through
-                   (GET only; the last: the dailies overlay's Claude lines)
-    /api/broadcast/dailies/commentary   while TV shows something (set_screen): asked of the website as a POST with what
-                   is on screen, signed in as this app's driver (the website's BROADCASTERS get lines about it: the user,
-                   30 Nov 2026: "can the haiku commentary react to whats happening on the screen?")
-    /talk.json?s=N the dailies overlay's voice talking for N more seconds (0: done): TV holds its cut meanwhile
-                   (talking(): watch.followed, ig_watch's studio, ig_tv's move)
+                   (GET only)
+
+No commentary of its own (the user, 2 Dec 2026: "remove the AI commentary from the stream overlay, i will only use the
+one in game"): the game's commentators (commentator.py) are the only voice.
 
 Only on 127.0.0.1 (nothing from another PC), and only while SETTINGS > Streaming overlay is on (settings
 streamOverlay)."""
@@ -23,40 +21,16 @@ import json
 import threading
 import time
 import urllib.error
-import urllib.parse
 import urllib.request
 
 from . import USER_AGENT
 
 PORT = 8833
-PASS = ('/broadcast/', '/api/v1/', '/api/liverallies', '/series/', '/api/broadcast/')   # (the last: Claude's lines)
+PASS = ('/broadcast/', '/api/v1/', '/api/liverallies', '/series/', '/api/broadcast/')
 STALE_S = 2.0                     # WATCH's last word older than this: nothing followed (WATCH ended, the game closed)
 
-_state = {'at': 0.0, 'feed': {'on': False}, 'screen': None, 'screen_at': 0.0, 'talk_until': 0.0}
+_state = {'at': 0.0, 'feed': {'on': False}}
 _server = None
-_token = lambda: None             # (the app's sign-in: start())
-TALK_MOST_S = 25.0                # a line said longer than this (or its end never told): TV goes on anyway
-
-
-def set_screen(screen):
-    """What TV shows now (ig_watch.screen): {'kind': 'car' / 'studio' / 'move', ...} or None."""
-    _state['screen'], _state['screen_at'] = screen, time.monotonic()
-
-
-def screen_now():
-    if time.monotonic() - _state['screen_at'] > STALE_S:
-        return None
-    return _state['screen']
-
-
-def talk(seconds, now=None):
-    now = time.monotonic() if now is None else now
-    _state['talk_until'] = now + max(0.0, min(TALK_MOST_S, float(seconds))) if seconds else 0.0
-
-
-def talking(now=None):
-    """The overlay's voice saying a line now: hold the cut."""
-    return (time.monotonic() if now is None else now) < _state['talk_until']
 
 
 def url():
@@ -130,26 +104,8 @@ def _handler(site):
                 return self._send(200, WAITING, 'text/html; charset=utf-8')
             if path.startswith('/feed.json'):
                 return self._send(200, json.dumps(current()).encode('utf-8'), 'application/json')
-            if path.startswith('/talk.json'):
-                try:
-                    s = float(urllib.parse.parse_qs(urllib.parse.urlsplit(path).query).get('s', ['0'])[0])
-                except ValueError:
-                    s = 0.0
-                talk(s)
-                return self._send(200, b'{}', 'application/json')
             if not path.startswith(PASS):
                 return self._send(404, b'not found', 'text/plain')
-            scr, token = screen_now(), _token()
-            if path.split('?')[0] == '/api/broadcast/dailies/commentary' and scr and token:
-                try:
-                    req = urllib.request.Request(site + path, data=json.dumps({'screen': scr}).encode('utf-8'),
-                                                 method='POST', headers={'User-Agent': USER_AGENT,
-                                                                         'Content-Type': 'application/json',
-                                                                         'Authorization': 'Bearer ' + token})
-                    with urllib.request.urlopen(req, timeout=30) as r:
-                        return self._send(r.status, r.read(), r.headers.get('Content-Type') or 'application/json')
-                except (OSError, ValueError):
-                    pass                                 # (the public lines, below)
             try:
                 with urllib.request.urlopen(urllib.request.Request(site + path, headers={'User-Agent': USER_AGENT}),
                                             timeout=15) as r:
@@ -162,11 +118,9 @@ def _handler(site):
     return H
 
 
-def start(site, token=None):
-    """Serving (once): -> True when it is (the port taken by another program: False). token(): the app's sign-in."""
-    global _server, _token
-    if token is not None:
-        _token = token
+def start(site):
+    """Serving (once): -> True when it is (the port taken by another program: False)."""
+    global _server
     if _server is not None:
         return True
     try:

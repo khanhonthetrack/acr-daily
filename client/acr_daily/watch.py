@@ -27,12 +27,16 @@ CAM_NAMES = {'auto': _('AUTO'), 'tv': _('TV'), 'incar': _('IN-CAR'), 'seat': _('
 GRAPHICS = ('full', 'clean', 'off')        # all of the broadcast / the driver bar and dash only / nothing
 GRAPHICS_NAMES = {'full': _('FULL'), 'clean': _('CLEAN'), 'off': _('OFF')}
 FALLBACK_S = 3.0                  # the followed driver gone from the relay this long: the next one
-STANDING_NEXT_S = 12.0            # the followed car standing (its finish played back: 5 s late) this long: one driving
+BOARD_ASK_S, BOARD_ASKS = 5.0, 8 # a finished car's run looked for on the board: this often, this many times
+OFFICIAL_MATCH_MS = 1500         # a board run is the finish just seen when their stage clocks are this close
+STANDING_NEXT_S = 12.0           # the followed car standing (its finish played back: 5 s late) this long: one driving
 ROUTE_AHEAD_M, ROUTE_STEP_M = 520.0, 10.0  # the road ahead of the followed car the mod is told (its TV cameras)
 AERIAL_STEP_M, AERIAL_MAX = 25.0, 600       # the whole road for the flyover while nobody is on the stage
 GRACE_S = 15.0                    # a driver just heard: the website's list may not name them yet (in_event)
 LIST_STALE_S = 60.0               # the website's live list older than this is not known (in_event: the relay's room alone)
 AUTO_DRIVER_S = 40.0              # AUTO driver: another driver at most this often
+PARKED_S = 20.0                   # TV: every car standing at its start this long -> the studio until one moves
+NEXT_STAGE_S = 150.0              # TV's NEXT STAGE: the game in its menus this long after it is not WATCH left
 # the spectator menu's lines (Up / Down between them, Left / Right change them, Select / Back close it)
 MENU = ('driver', 'camera', 'auto_driver', 'graphics', 'splits', 'commentary')
 # the commentators (commentator.py): voice and words, voice only, off (SETTINGS > Commentary keeps the same)
@@ -48,6 +52,20 @@ def before_start(d):
 
 
 class Watch:
+    tv = False
+    start_parked = False
+    _parked_since = None
+    _next_stage_at = -1e9
+
+    def next_stage(self, now=None):
+        """TV / RANKED TV going on to its rally's next stage by the game's NEXT STAGE (ig_tv, ig_rtv): the menus the
+        game goes through meanwhile don't end WATCH (passing)."""
+        self._next_stage_at = time.monotonic() if now is None else now
+
+    def passing(self, now):
+        """Between two stages of TV's rally (next_stage) for at most NEXT_STAGE_S."""
+        return now - self._next_stage_at < NEXT_STAGE_S
+
     def __init__(self, app):
         self.app = app
         self.on = False
@@ -83,6 +101,8 @@ class Watch:
         self.menu, self.shot = None, None
         self.replay = None                    # (a TV replay left from the stage before: not on this one)
         self.tv = False                       # (TV's: ig_tv.py, set by ig_watch.start)
+        self.start_parked = False             # (TV: every car waiting at its start: the studio meanwhile, followed())
+        self._parked_since = None
         if self.copilot():                    # (COPILOT's co-driver: in the car, beside the driver, as the real one)
             self.cam = CAMS.index('seat')     # (the passenger seat: next to the driver, not between the headrests)
             self.graphics = 'off'
@@ -143,13 +163,13 @@ class Watch:
     def copilot(self):
         """Watching as a COPILOT crew's co-driver (copilot.py): the driver's car from inside, the notes over it."""
         ev = getattr(self, 'event', None) if self.on else None
-        return bool(ev and ev.get('kind') == 'copilot')
+        return bool(ev and (ev.get('kind') == 'copilot' or ev.get('crew')))   # (or a CUSTOM crew's: customcrew.py)
 
     # ---- the drivers on the stage
     def drivers(self):
         """The relay's drivers on the stage now (livelink.LiveDriver), the furthest on first. A REPLAY: its car only."""
         if self.on and getattr(self, 'replay', None) is not None:
-            return [self.replay]
+            return [self.replay] + list(getattr(self.replay, 'pair', None) or ())   # (TV's comparison: two cars)
         g = getattr(self.app, 'ghostcars', None)
         live = getattr(g, 'live', None)
         if self.on:
@@ -350,7 +370,46 @@ class Watch:
             best = j.ghost.total_at(idx)
             if best is not None and idx > 3:
                 gap = ms - best
+        fin = getattr(d, 'fin_ms', None)
+        if fin is not None and ms is not None and ms >= fin:
+            # (at the finish: once the run is on the board, its official time, the game's penalties in it; their clock
+            # alone said "+23.1 P9" for a 4:48.4 with 9 s of penalties, the user's TV, 2 Dec 2026)
+            off, others = self.official(d, fin)
+            if off is not None:
+                ms = off['totalMs']
+                gap = ms - min(others) if others else 0
+            else:
+                self._ask_board(d)
         return {'progress': progress, 'ms': ms, 'gap': gap, 'km': j.route.cum[idx] / 1000.0}
+
+    def _ask_board(self, d, now=None):
+        """A daily's car just finished and its run not on the board yet: the board asked again now and then (every
+        BOARD_ASK_S, BOARD_ASKS times) instead of at the app's minute, so the official time comes while it is shown."""
+        if self.kind != 'daily':
+            return
+        now = time.monotonic() if now is None else now
+        asks = d.__dict__.setdefault('_board_asks', [])
+        if len(asks) >= BOARD_ASKS or (asks and now - asks[-1] < BOARD_ASK_S):
+            return
+        asks.append(now)
+        refresh = getattr(self.app, 'refresh_board', None)
+        if callable(refresh):
+            refresh()
+
+    def official(self, d, fin_ms):
+        """A finished run on today's board (its stage clock that of fin_ms, OFFICIAL_MATCH_MS either way) -> (its board
+        entry or None, the board's other finished times)."""
+        sid = str(getattr(d, 'sid', '') or '')
+        entries = [e for e in (self.held().get('board') or {}).get('entries') or ()
+                   if isinstance(e, dict) and e.get('totalMs') is not None and e.get('status', 'finished') == 'finished']
+        off = None
+        if sid:
+            for e in entries:
+                if str(e.get('steamId') or '') == sid and e.get('clockMs') is not None \
+                        and abs(e['clockMs'] - fin_ms) <= OFFICIAL_MATCH_MS:
+                    off = e
+                    break
+        return off, [e['totalMs'] for e in entries if e is not off]
 
     def followed(self):
         """The followed driver (a LiveDriver), the target kept while it is there; another when it has gone. AUTO
@@ -358,10 +417,12 @@ class Watch:
         ds = self.drivers()
         ids = [d.id for d in ds]
         now = time.monotonic()
-        # (the stream's commentator talking about the car on screen: the cut waits for the line's end,
-        # broadcastfeed.talking; a car gone from the stage is still left at once, below)
-        from . import broadcastfeed, commentator
-        hold = broadcastfeed.talking(now) or commentator.talking(now)    # (and WATCH's own commentators)
+        # (WATCH's commentators talking about the car on screen: the cut waits for the line's end; a car gone from
+        # the stage is still left at once, below)
+        from . import commentator
+        hold = commentator.talking(now)
+        if self._parked_at_start(ds, now, hold):
+            return None                              # (TV: the studio and the flyover while they wait; start_parked)
         if self.auto_driver and ds and now - self._auto_at >= AUTO_DRIVER_S and not hold:
             self._auto_at = now
             best = None
@@ -403,6 +464,24 @@ class Watch:
             self.target, self._lost_at = ds[0].id, None
             return ds[0]
         return None
+
+    def _parked_at_start(self, ds, now, hold):
+        """TV: every car on the stage standing still at its start line (not timed yet, not moving) for PARKED_S: not
+        followed (the TV watch of 3 Dec 2026: one car at 0:00.0 on screen, cockpit camera, for minutes). The studio's
+        pages and the flyover meanwhile (ig_watch, ghostui); back to the car once it moves. -> True while so."""
+        if getattr(self, 'replay', None) is not None:
+            return False                             # (a TV replay on: its cars; the wait kept as it was for after it)
+        live = [d for d in ds if not getattr(d, 'tv_clip', False)]
+        waiting = bool(live) and getattr(self, 'tv', False) and all(
+            before_start(d) and getattr(d, 'standing', False) and not getattr(d, 'pre', False) for d in live)
+        if not waiting:
+            self._parked_since, self.start_parked = None, False
+            return False
+        if getattr(self, '_parked_since', None) is None:
+            self._parked_since = now
+        if not getattr(self, 'start_parked', False) and now - self._parked_since >= PARKED_S and not hold:
+            self.start_parked = True                 # (not mid-line: the cut after it)
+        return self.start_parked
 
     def why_waiting(self, rows):
         """The broadcast's line while no car is followed: why, as far as known (a friend, 24 Nov 2026: "it just stays
@@ -454,6 +533,12 @@ class Watch:
         if not own:
             return name
         mine, theirs = class_of(own), class_of(getattr(fol, 'car', None))
+        # A game livery's row names its model ("Hyundaii20NRally2"): one for another model than yours is never painted.
+        # The game CRASHED applying a Rally2's livery to the 306 Maxi TV sat in (3 Dec 2026 11:26, and 30 Nov 17:20): the
+        # driver followed was in the daily's room in another car, so their car, taken from the daily, matched yours.
+        lv = class_of(name) if not name.startswith('usergen_') else None
+        if lv is not None and mine is not None and lv != mine:
+            return None
         if mine is None and theirs is None:
             return name
         return name if mine == theirs else None

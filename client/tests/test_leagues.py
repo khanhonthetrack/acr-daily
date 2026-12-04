@@ -1,6 +1,7 @@
 """League events in the app: what DRIVE does with the game's save (set up, resume, set aside, put back), results still
 waiting to be sent, and the app following a driver through an event's stages (on made-up saves laid out as the
 game's, test_rallyweekend.fake_save)."""
+import json
 import os
 import struct
 import sys
@@ -447,10 +448,16 @@ class LiveChecks(unittest.TestCase):
         self.assertEqual(leagues.aids_broken(self.AIDS, self.DASH, None), [])                  # (each driver's choice)
         self.assertEqual(leagues.aids_broken(self.AIDS, self.DASH, {'assists': 'off'}), ['ABS', 'traction control'])
         off = dict(self.AIDS, abs=0, tc=0, handbrake=1)
-        self.assertEqual(leagues.aids_broken(off, None, {'assists': 'off'}), ['starting handbrake assist'])
+        # no aids = ABS and TC only, the start assist the driver's in every event (the user, 4 Dec 2026)
+        self.assertEqual(leagues.aids_broken(off, None, {'assists': 'off'}), [])
         self.assertEqual(leagues.aids_broken(dict(off, handbrake=0), dict(self.DASH, abs=0), {'assists': 'off'}),
                          ['traction control'])                                              # (switched on in the car)
         self.assertEqual(leagues.aids_broken(None, None, {'assists': 'off'}), [])           # (not told)
+        # REMIX (startAssist): only ABS and TC off, the start assist the driver's (the user, 4 Dec 2026)
+        remix = {'hardcore': True, 'assists': 'off', 'startAssist': True}
+        self.assertEqual(leagues.aids_broken(off, None, remix), [])
+        self.assertEqual(leagues.aids_broken(dict(off, abs=1), None, remix), ['ABS'])
+        self.assertEqual(leagues.aids_broken(off, None, {'assists': 'any', 'startAssist': True}), [])
 
     def test_the_pre_start_check_says_now_and_must_be(self):
         """The pre-start check (app.check_rows): one row a setting or aid not as the event says, in the game's menu
@@ -822,6 +829,59 @@ class Following(TempDirs):
         a._league_started(run_)
         self.assertIsNone(run_['ignore'])
         self.assertEqual(self.sent()[-1]['kind'], 'start')
+
+    def reported(self, run_):
+        """_league_started with its report to the server caught -> [(event id, body)]."""
+        with mock.patch('acr_daily.leagueui.threading.Thread') as th:
+            th.side_effect = lambda target, args, daemon: mock.Mock(start=lambda: target(*args))
+            self.a._league_started(run_)
+        return [c.args for c in self.a.api.league_ignored.call_args_list]
+
+    def test_a_run_that_does_not_count_tells_the_server_why(self):
+        """(2 Dec 2026: a driver's runs never reached the server, and why was only on their screen) The reason's code,
+        its words and what was read go to the server; nothing goes into the event's queue."""
+        a, run_ = self.a, self.a.league_run
+        with open(self.save, 'wb') as f:
+            f.write(leagues.apply_plan(self.ev, CAR, 'setup', None, fake_save(self.cal)))
+        a.set_up_here = lambda: False
+        got = self.reported(run_)
+        self.assertEqual(len(got), 1)
+        eid, body = got[0]
+        self.assertEqual((eid, body['no'], body['code']), (2, 0, 'here'))
+        self.assertIn('not started from ACR DAILY', body['reason'])
+        self.assertEqual((body['detail']['setUpHere'], body['detail']['ok'], body['detail']['read']), (False, True, True))
+        self.assertEqual(body['detail']['car'], CAR['name'])
+        json.dumps(body)                                              # (all of it JSON)
+        self.assertEqual(self.sent(), [])
+        # another calendar in the game: 'rally'
+        a._league_rearm(run_)
+        a.set_up_here = lambda: True
+        with open(self.save, 'wb') as f:
+            f.write(fake_save(THREE_DAYS))
+        self.assertEqual(self.reported(run_)[-1][1]['code'], 'rally')
+        # a run that counts: no report
+        a._league_rearm(run_)
+        a.api.league_ignored.reset_mock()
+        with open(self.save, 'wb') as f:
+            f.write(leagues.apply_plan(self.ev, CAR, 'setup', None, fake_save(self.cal)))
+        self.assertEqual(self.reported(run_), [])
+        self.assertEqual(self.sent()[-1]['kind'], 'start')
+
+    def test_driving_aids_the_event_forbids_reported_with_what_the_mod_read(self):
+        a, run_ = self.a, self.a.league_run
+        self.ev['rules'] = dict(self.ev.get('rules') or {}, assists='off')
+        with open(self.save, 'wb') as f:
+            f.write(leagues.apply_plan(self.ev, CAR, 'setup', None, fake_save(self.cal)))
+        a.settings_judged = lambda rules: ['starting handbrake assist']
+        a.game_settings = lambda: {'penalty': 2, 'hardcore': 1}
+        pulse = mock.Mock()
+        pulse.aids.return_value, pulse.dash.return_value = {'abs': 0, 'tc': 0, 'handbrake': 1}, {}
+        a._pulse = lambda: pulse
+        body = self.reported(run_)[-1][1]
+        self.assertEqual(body['code'], 'aids')
+        self.assertEqual(body['detail']['aids'], {'abs': 0, 'tc': 0, 'handbrake': 1})
+        self.assertEqual(body['detail']['settings'], {'penalty': 2, 'hardcore': 1})
+        self.assertEqual(body['detail']['rules']['assists'], 'off')
 
     def test_settings_changed_in_the_game(self):
         a, run_ = self.a, self.a.league_run

@@ -12,6 +12,9 @@ TAB = 'daily'
 
 def opened(ig):
     ig.app.refresh_board()
+    hc = getattr(ig.app, 'hardcore', None)
+    if hc is not None:
+        hc.refresh(force=True)
 
 
 def page(ig):
@@ -21,9 +24,63 @@ def page(ig):
         return col(kicker(_('Today')), txt(msg, 22, 'medium', SOFT, pad=[0, 10, 0, 0]))
     refresh_live(ig, 'daily')
     slots = sorted(a.dailies)
+    hc = getattr(a, 'hardcore', None)
+    if hc is not None:
+        hc.refresh()
+    cards = slots + (['hc'] if hc is not None and hc.on else [])     # (REMIX: the third, the user 2 Dec 2026)
     gap = 28
-    w = int((PAGE_W - gap * (len(slots) - 1)) / len(slots))
-    return row(*[card(ig, s, w, pad=[0 if i == 0 else gap, 0, 0, 0]) for i, s in enumerate(slots)])
+    w = int((PAGE_W - gap * (len(cards) - 1)) / len(cards))
+    return row(*[(hc_card(ig, w, pad=[gap, 0, 0, 0]) if s == 'hc' else card(ig, s, w, pad=[0 if i == 0 else gap, 0, 0, 0]))
+                 for i, s in enumerate(cards)])
+
+
+HC_RED = '8B0A14'                       # REMIX's colour (the website's #C8102E, darker on the game's pictures)
+
+
+def hc_card(ig, w, **o):
+    """REMIX (hardcore.py): a stage nobody has driven, made on this PC by ACR Remixer; one go. The stage, car and
+    weather stay a '?' until I have driven it (the server says)."""
+    a = ig.app
+    hc = a.hardcore
+    day = hc.day or {}
+    st = day.get('stage') if day.get('revealed') else None
+    rules = ' · '.join((_('HARDCORE'), _('NO ABS · TC · START ASSIST'), _('NO RESPAWNS'), _('ONE GO')))
+    name = (_('%s, REMIXED') % ('%s %s' % (st.get('rally') or '', st.get('stageName') or '')).strip().upper() if st
+            else _('A STAGE NOBODY HAS DRIVEN'))
+    top = col(row(chip('REMIX', bg=HC_RED)),
+              sp(h=1, fill=1),
+              txt(name, 30, 'bold', WHITE, sh=True, wrap=True),
+              txt(rules, 16, 'semi', SOFT, sp=60, sh=True),
+              pad=[22, 18, 22, 16], al='f', va='f')
+    # (REMIX's own banner, the website's: five remixed stages in slices; the user, 3 Dec 2026)
+    # (picture() is the file's path: a page's node only through img(). The bare path was no node, so the card showed
+    # no banner at all, 3 Dec 2026)
+    head = stack(img(picture('remix', w, 300), w, 300), top)
+    if st:
+        what = st.get('car', '') + ('  ·  %s' % st['carClass'] if st.get('carClass') else '')
+        cond = ' · '.join(x for x in ('%.1f KM' % (st['lengthM'] / 1000) if st.get('lengthM') else '',
+                                      st.get('weatherLabel') or '') if x)
+    else:
+        what = _('Car and weather: ?')
+        cond = _('Made on your PC by ACR Remixer when you start your go')
+    driven = hc.driven() or hc.phase == 'sent'
+    busy = hc.phase in ('starting', 'fetching', 'building', 'installing')
+    if driven:
+        button = quiet(tab_id(TAB, 'hcboard', 0), _('DRIVEN'), va='c')
+    elif busy:
+        button = quiet(tab_id(TAB, 'hcwait', 0), _('MAKING THE STAGE…'), va='c')
+    else:
+        button = primary(tab_id(TAB, 'hcdrive', 0), _('DRIVE  ›'))
+    reward = day.get('reward')
+    info = col(txt(what, 20, 'semi', WHITE),
+               txt(cond, 16, 'medium', FG2, wrap=True, pad=[0, 4, 0, 0]),
+               txt(hc.status() or ' ', 16, 'semi', SOFT, wrap=True, pad=[0, 6, 0, 0]),
+               row(button, sp(fill=1),
+                   col(kicker(_('Finish')), txt('+%d CR' % reward, 20, 'bold', GOOD), va='c') if reward else sp(h=48),
+                   pad=[0, 12, 0, 0]),
+               pad=[22, 16, 22, 18])
+    sheet = board(hc.board, a.s.get('steamId'), rows=8, title=_('Survivors'), sid='daily:board:hc')
+    return col(head, box(info, bg=PANEL), box(sheet, bg=PANEL2, p=[22, 16, 22, 18]), fill=1, **o)
 
 
 def card(ig, slot, w, **o):
@@ -43,7 +100,7 @@ def card(ig, slot, w, **o):
     info = col(txt(car, 20, 'semi', WHITE),
                txt(' · '.join(x for x in (conditions(ch), set_by(ch)) if x), 16, 'medium', FG2, wrap=True,
                    pad=[0, 4, 0, 0]),
-               row(primary(tab_id(TAB, 'drive', slot), _('DRIVE  ›')), sp(12), watch_btn(TAB, slot, d.get('live')),
+               row(drive_btn(a, slot), sp(12), watch_btn(TAB, slot, d.get('live')),
                    sp(fill=1), mine(d, a.s.get('steamId')),
                    pad=[0, 16, 0, 0]),
                pad=[22, 16, 22, 18])
@@ -51,7 +108,19 @@ def card(ig, slot, w, **o):
     return col(head, box(info, bg=PANEL), box(sheet, bg=PANEL2, p=[22, 16, 22, 18]), fill=1, **o)
 
 
-LIVE_EVERY_S = 8.0                     # who is on each stage now: fetched this often while the page / WATCH is on
+def drive_btn(a, slot):
+    """DRIVE, or DRIVEN once today's daily is started (a result on the board, a run on this PC): one go a day, so
+    no driving it again from here (REMIX's DRIVEN on every daily, the user 3 Dec 2026)."""
+    try:
+        driven = a._driven(slot)
+    except Exception:
+        driven = False
+    if driven:
+        return quiet(tab_id(TAB, 'driven', slot), _('DRIVEN'), va='c')
+    return primary(tab_id(TAB, 'drive', slot), _('DRIVE  ›'))
+
+
+LIVE_EVERY_S = 8.0                   # who is on each stage now: fetched this often while the page / WATCH is on
 
 
 def refresh_live(ig, kind):
@@ -105,6 +174,17 @@ def mine(d, me):
 
 
 def click(ig, action, arg):
+    if action == 'hcdrive':                    # REMIX: asked first (it closes the game), then hardcore.drive
+        a = ig.app
+        ig.ask('REMIX',
+               [_('One go. ACR Remixer makes today\'s stage on your PC (a minute or two), then the game starts again on '
+                  'it.'),
+                _('Hardcore Mode, no ABS or traction control, no respawns. Restart, retire or change a setting: DNF.'),
+                _('Your go counts from now: the stage is yours to drive today, once.')],
+               _('DRIVE'), a.hardcore.drive, safe=True)
+        return
+    if action in ('hcboard', 'hcwait', 'driven'):
+        return
     if action == 'drive':                      # (its set-up screen first: car, tyres, livery, START: ig_prep.py)
         from . import ig_prep
         ig_prep.open_(ig, 'daily', int(arg))

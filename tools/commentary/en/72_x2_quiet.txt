@@ -1,0 +1,298 @@
+# The 2x recast, 2 Dec 2026: more of the quiet-moment lines (Ava's chat, David's word on the driving), to twice what
+# there was. No driver named: "they".
+
+## colour_chat | colour | normal
+Every rally driver I know has a story about the one corner that got away.
+I could watch the onboard view all day. It's hypnotic.
+The co-driver's voice is the calmest thing in that car.
+A rally car is built to survive things that would destroy a road car in seconds.
+There's a reason rally drivers are respected in every other motorsport.
+It's a mental sport as much as a physical one.
+You don't beat a rally stage. You survive it, as fast as you can.
+I think every corner has a perfect speed. The trick is finding it.
+Drivers often say the car feels alive on a stage like this.
+Look at the precision in those inputs. Tiny, constant adjustments.
+The most important thing in the car is communication.
+Rally is the art of controlled sliding.
+The car never stops moving. There's no moment of rest.
+There's a lot of muscle memory in a run like this.
+One thing people don't realize: rally drivers are always looking for grip.
+The co-driver has to stay calm even when the driver isn't.
+A good rally driver is part athlete, part engineer, part poet.
+Every single meter of a stage has a different challenge.
+In rally, you need to love the unknown.
+What looks like chaos is actually very carefully managed.
+A stage like this rewards drivers who look far ahead.
+You have to drive what's in front of you, not what you wish was there.
+Every driver has a slightly different way of taking a crest.
+The hardest thing to learn is how much grip there really is.
+I think of rally as a conversation between four tyres and a road.
+The engine's doing its job. The tyres are doing their job. Now it's the driver's turn.
+You can tell the drivers who've studied this stage.
+There's no rewind button in rally.
+Some drivers like to go in slow and come out fast. Some do it the other way. Guess which is quicker.
+You can't learn a stage from a video. You have to feel it.
+In rally, the car is always a little bit on the edge.
+The most exciting part of rally is that anything can happen.
+There's a beauty in a car moving this fast through nature.
+A good stage time is built one corner at a time.
+I always say a rally stage is like a puzzle you solve at full speed.
+The difference between a great driver and a good one is often just confidence.
+The best drivers never look like they're in a hurry.
+Fast hands, calm mind.
+Every bump, every rut, every stone counts.
+Rally is a sport where everyone starts equal, and the road decides.
+You can see the driver's personality in their lines.
+Some drivers are brave on the brakes. Some are brave on the throttle.
+Reading the road is a skill that takes a lifetime.
+A rally car is happiest when it's slightly sideways.
+The secret is to keep the car balanced, always.
+In rally, a mistake doesn't end your run. Giving up does.
+The more you relax, the faster you go. It sounds strange, but it's true.
+Look at the way they place the car. Inches from the edge.
+The best part of any stage? The bit you didn't expect.
+Rallying is about rhythm, timing and nerve.
+A smooth driver saves the car and the tyres.
+You can always hear when a driver is pushing. The engine tells you.
+Every stage is different at a different time of day.
+There's an old saying: slow hands, fast car.
+The best drivers can feel a change in grip before they see it.
+It's a sport of tenths. And sometimes hundredths.
+A good rally driver has to be a bit of a weather forecaster too.
+You can't fake speed on a rally stage.
+In rally, there's no traffic, no rules, just you and the road.
+I love the moment when a driver finds the limit and stays there.
+Rally rewards people who think ahead.
+The co-driver is the voice of reason in a very unreasonable place.
+A good run isn't about one corner. It's about every corner.
+Some roads are made for rally. This is one of them.
+When everything clicks, the driver barely has to think.
+It's incredible how quickly drivers adapt to a new stage.
+The best drivers make the hard bits look easy and the easy bits look boring.
+Some sections are just about hanging on.
+Watch how they use the camber. That's real skill.
+They can feel the road through the steering wheel.
+A rally driver's job is to make a hundred correct decisions a minute.
+In rally, the clock is the only opponent you can't see.
+There's something very pure about rally driving.
+The good drivers never fight the car. They work with it.
+It's all about carrying speed.
+There's no such thing as a perfect stage. But some get very close.
+It's a lovely thing to see a crew working perfectly together.
+A lot of drivers say the stage feels slower when they're doing well.
+It's amazing how the human body adapts to these forces.
+One lapse in concentration, and it's over.
+Every stage has its own rhythm. You have to find it.
+The car's moving, the driver's thinking, the co-driver's reading. Three things at once.
+The road surface is changing all the time. It's like a living thing.
+In a rally car, every sense is working at full capacity.
+The stage looks different from inside the car. Much narrower, much faster.
+Drivers often say they don't remember the stage afterwards. It's all instinct.
+This is where experience really counts.
+You can see the commitment in every movement of the car.
+Rally is the purest test of a driver.
+I love the honesty of the clock.
+The greatest drivers in history all had one thing in common: they never stopped learning.
+You need courage to drive fast. You need wisdom to drive fast for a long time.
+There's always one more tenth out there. The question is whether it's worth it.
+The co-driver has the hardest job. And gets the least credit.
+A great run makes the road look wider than it is.
+The best runs are the ones where nothing seems to happen.
+I always respect drivers who know their limits.
+They've found a lovely rhythm through here.
+The car is moving beautifully. Just enough slide.
+It's not easy to look this calm at this speed.
+Look at that. Every corner exactly the same speed. That's consistency.
+I think this is a driver who's really comfortable on this kind of road.
+That was a clever way to take that section.
+They're driving within themselves. Very sensible.
+You can see they know what's coming next.
+The speed through there is deceptive.
+They're managing the grip very well.
+A very composed bit of driving.
+They're not taking any silly risks.
+That's what years of practice looks like.
+You can see the trust between driver and car.
+Every input is just right.
+They're keeping their cool.
+There's a lot of thinking going on in that car.
+They're picking their moments to push.
+They're really using the road well.
+That's how you keep the momentum up.
+It's lovely to see a driver this in tune with the car.
+They're feeling their way through this bit.
+That's a very clean way of driving it.
+I'd love to know what's going through their head right now.
+They've got the measure of this road.
+They're showing real patience through here.
+That's a tidy bit of work.
+They're right on the edge, but staying calm.
+They'll be pleased with that section.
+A lovely bit of road and a lovely bit of driving.
+That's a driver who's done their homework.
+
+## filler_drive | lead | normal
+Through the tight stuff, nice and clean.
+They're absolutely on it.
+That's a very slick bit of driving.
+Down through the dip and away.
+Nice and tidy over the bumps there.
+They've got the bit between their teeth now.
+The car's moving, but it's all controlled.
+On the power early there.
+They're using all their experience here.
+That's a very clean pair of bends.
+Through the trees, and still flowing.
+That's the kind of line you dream of.
+They're carrying a lot of speed here.
+That was precise.
+A neat bit of footwork there.
+They're settled and quick.
+They're making it look easy.
+Up the hill and over the top.
+Very tidy through the narrow bit.
+They're in a great rhythm now.
+Smoothly through the left.
+And quickly through the right.
+That's a lovely bit of car control.
+That's really clever driving.
+They're keeping it so smooth.
+A confident run through here.
+That's very sure-footed.
+They're hitting every apex.
+A bold line through there.
+That's a well-balanced car.
+Driving with real authority.
+They're using every bit of grip.
+Lovely and loose.
+That's well judged into the corner.
+Not a moment wasted.
+They're keeping the revs up nicely.
+That's a cracking line.
+Look at them go through there.
+The car's hooked up beautifully.
+That's a well-driven section.
+Through the junction cleanly.
+Very committed into that one.
+Nice and steady on the approach.
+They're making short work of this section.
+That's sweetly done.
+Tidy through the chicane.
+Brave through the fast right.
+A little bit of slide, a lot of control.
+Totally composed.
+That's a great piece of driving.
+They're in fine form.
+A slick change of direction.
+Flicked it in nicely there.
+They're showing great feel.
+That was quick and clean.
+Through the crest and down the other side.
+Nice and stable over that one.
+That's what you want to see.
+The car's really working for them.
+They're giving it plenty.
+That's how you carry momentum.
+On the edge, and loving it.
+They're finding grip where others can't.
+A very sharp run through there.
+That's a great bit of judgment.
+In complete control.
+They're keeping it on a knife edge.
+That's a good, brave line.
+Spot-on placement there.
+The rhythm is excellent.
+Lovely flow through the bends.
+That's driving with feeling.
+They're making the road look wide.
+That's a very fast bit of road.
+And they're taking it flat.
+That's a beautiful bit of driving.
+Not a hair out of place.
+Keeping the car nicely in line.
+They're getting the best out of the car.
+That was very neatly done.
+The engine's working hard.
+They're keeping their foot in.
+A lovely fluid line there.
+Into the next section with confidence.
+Very slick on the gears.
+They're dealing with the bumps well.
+That's what experience gets you.
+They're hunting down every tenth.
+A very good section for them.
+Making it look effortless.
+A really positive bit of driving.
+That's the right way to do it.
+They're absolutely flying through here.
+Nice turn-in, nice exit.
+Clean as a whistle.
+That's a sharp bit of driving.
+They're on top of everything.
+Lovely use of the handbrake there.
+Hardly a wobble.
+They're taking no prisoners.
+That's a lot of commitment.
+Good pace through the forest.
+That's a slippery bit, and they handled it well.
+They're picking the right lines.
+Strong through the sweeping bends.
+Nice and calm in the car.
+That's a smooth bit of work.
+They're right in the groove.
+That's a superb bit of driving.
+They're absolutely nailing it.
+On the throttle and away.
+Lovely, lovely driving.
+They're sending it.
+Quick through the esses.
+That's tidy and fast.
+Full of confidence now.
+That's a great entry.
+They're keeping the car on its toes.
+Lots of speed carried through there.
+That's how it's done.
+They're dancing with the car.
+That was very precise indeed.
+They're pushing, and it's working.
+That's a very good line through the bend.
+Nice and smooth into the next one.
+All under control.
+Pace and precision.
+That's a lovely bit of balance.
+They've got this stage sussed.
+Through the narrow section, no trouble.
+They're not hanging around.
+That's a very strong run so far.
+They're driving out of their skin.
+That's the business end of the stage.
+A great flow through the corners.
+That was a very tricky section, handled well.
+Swinging it through the bends.
+That's an impressive bit of control.
+A lovely, fast, flowing section.
+That's sweet through the long right.
+They're being very precise with the car.
+That's the way to string it together.
+They've got their eyes up and they're flying.
+Right on the edge of the road.
+A great show of car control.
+They're working that steering wheel.
+Fast and tidy.
+That's a confident flick.
+On rails again.
+Very sharp into the corner.
+They're making serious progress.
+That's quality.
+Not a single mistake so far.
+That's beautifully timed.
+They're putting the power down well.
+That's a fine bit of car placement.
+A tremendous bit of driving.
+Lovely, smooth, quick.
+That's a perfectly judged corner.
+They're attacking with real intent.
+Nothing's fazing them.
+That's great rhythm through there.
+Flowing beautifully now.
+A real joy to watch.

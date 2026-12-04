@@ -67,15 +67,27 @@ def start(ig):
         ig.say(_('TV'), [_('No daily today to watch.')])
         return
     a.tv = {'on': True, 'slot': slot, 'empty_at': None, 'move': None, 'asked': time.monotonic()}
+    _forget_replays()                        # (TV's replays: kept from now to TV off, whatever daily it moves to)
     _watch(ig, slot)
     a.tv.pop('setup', None)                  # (by hand: a refusal is said, not asked again)
 
 
 def stop(a):
     t = state(a)
+    was = bool(t and t.get('on'))
     if t:
         t['on'] = False
         t['move'] = None
+    if was:
+        _forget_replays()
+
+
+def _forget_replays():
+    try:
+        from .tvshow import director
+        director.forget()
+    except Exception:
+        pass
 
 
 def _watch(ig, slot, now=None):
@@ -253,15 +265,17 @@ def _rewatch(a, slot):
     """WATCH on daily `slot` now, the game going to its stage by NEXT STAGE (no set-up: TV's rally has it), TV's way."""
     w = a.watch
     w.start('daily', slot)
+    if callable(getattr(w, 'next_stage', None)):
+        w.next_stage()                       # (the menus between the stages: not WATCH left)
     w.tv = True
     w.auto_driver, w._auto_at = True, 0.0
     w.graphics, w.cam = 'full', 0
 
 
 def _talking(now):
-    """A commentator mid-line: the stream overlay's voice (broadcastfeed) or WATCH's own (commentator.py)."""
-    from . import broadcastfeed, commentator
-    return broadcastfeed.talking(now) or commentator.talking(now)
+    """A commentator mid-line (commentator.py)."""
+    from . import commentator
+    return commentator.talking(now)
 
 
 def _in_menus(a):

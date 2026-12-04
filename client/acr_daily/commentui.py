@@ -308,7 +308,7 @@ class CommentUI:
         short: its name ('SS1'); title: the card's top line; show: False when the next-daily card shows it
         (app.py _offer_next); early: at the finish line, the result not on the server yet (questionnaire.offer)."""
         o = {'on': on, 'what': what, 'kind': kind, 'short': short}
-        if not early:
+        if not early and kind != 'hc':            # (REMIX: a score only, no comment: questionnaire.RATE_ONLY)
             self.comment_offer = o
         # (no window over the game any more: the post-race interview, over the stage after the finish and on the
         # menu's pages: questionnaire.py)

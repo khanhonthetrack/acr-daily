@@ -1,0 +1,395 @@
+# 3 Dec 2026 (the user: TV's replays kept from TV on, two runs compared side by side, Twitch subscribers).
+# recall_intro: a quiet stage, a moment of earlier on this stage again (tvshow.Director, RECALL_P), then replay_<kind>.
+# compare_intro / compare_talk / compare_verdict: two runs of this stage through the same stretch, side by side, their
+# lines drawn (tvshow.Director.compare, ig_watch._compare_window).
+# twitch_sub: after a Twitch subscriber's name (commentator.Booth._say_name).
+# The scenes: Twitch, subscribing to ACR DAILY on Twitch, esports, sim racing; two or three of them.
+
+## recall_intro | lead | high
+While it's quiet, let's go back to something from earlier on this stage!
+Remember this one from earlier? Let's see it again!
+A little earlier on this very stage. Have a look at this!
+Nobody on the road right now, so here's one from earlier!
+We saw this earlier on, and it's worth another look!
+From earlier today on this stage. Watch this!
+Let's dip into the archive. This happened earlier on here!
+Before the next car comes, one from earlier on!
+Earlier on this stage, this was quite a moment!
+A quiet spell, so let's relive one from earlier!
+You might have missed this one earlier. Here it is again!
+One of the moments of the day so far on this stage!
+Let's rewind to earlier on. Watch closely!
+Back to earlier today, on this very road!
+Let's look back at this from earlier. Still gives me chills!
+The road's empty, so here's a moment we saw earlier!
+Earlier on, this one had us out of our seats!
+Time for a look back. This is from earlier on the stage!
+Here's one from earlier, for anyone just joining us!
+Before the next driver arrives, a moment from earlier!
+
+## compare_intro | lead | high
+Let's put two runs side by side through this stretch!
+Two drivers, the same corners. Let's compare their lines!
+Here's a treat. Two runs at once, through the same section!
+Let's line them up! Two runs, one stretch of road!
+Same road, two different approaches. Watch this!
+Let's see where the time goes. Two runs, side by side!
+Head to head through this stretch! Watch the lines!
+Time for some analysis! Two cars, the same section!
+Let's settle this. Two runs through the trickiest part of the stage!
+A little comparison while it's quiet. Two lines, one road!
+Watch these two through the same corners!
+Here's where the stage is won and lost. Two runs, side by side!
+Let's put them together on the road and see who's quicker!
+Two runs, slowed down, through the same stretch!
+This is the part of the stage where the times spread out. Let's see why!
+Two drivers through the same section. Ava, what do you see?
+Let's compare! Same stretch, two very different runs!
+Let's play them both at once and see the difference!
+
+## compare_talk | colour | normal
+Look at the entry here. One of them turns in much earlier.
+Watch the braking points. That's where the gap opens.
+See how one car uses all the road on the exit? That's free speed.
+The faster line is the straighter one. They're cutting the corner much more.
+Look at the speed through the middle of the corner. That's the difference.
+One of them is tidy, the other's sideways. Sideways looks great, but it's slower.
+See the line on the map? The red one is so much smoother.
+Watch the exit. One gets on the power earlier, and that carries all the way down the straight.
+It's all about the first corner. Get that right and the rest follows.
+That's a few meters of difference on the line, and it's worth tenths.
+Look how one of them sets up wide before the turn. Classic.
+The slower one is braking twice. The faster one, just once.
+On the map, you can see one car running much tighter to the inside.
+They both look quick, but one is carrying more speed into the corner.
+Watch the gap grow through the bends. That's commitment.
+That's the difference between a good run and a great one, right there.
+One of them is fighting the car. The other is letting it flow.
+Look at the lines on the map. They separate right at the apex.
+That little lift before the crest costs time. You can see it here.
+See how the car in front is already straight on the exit? That's the key.
+One wide, one tight. And tight wins here.
+The speed trace tells the story. One dips much lower in the slow corner.
+It's not about bravery here. It's about the line.
+Watch the car on the inside. It's taking a shortcut the other doesn't see.
+You can see the confidence in the faster car. Hardly any corrections.
+The slower run has a moment there. That's where the tenths go.
+Look how early they're back on the throttle. That's the whole story.
+Two very different styles. One smooth, one aggressive.
+The line through the hairpin is almost the same. It's the exit that differs.
+Watch them on the map. One goes in deep and turns it late.
+
+## compare_verdict | lead | normal
+And there it is. That's where the time goes.
+A few tenths, all from that one stretch.
+Fascinating stuff. Same road, very different runs.
+That's why the stopwatch never lies.
+And over the whole stage, those little differences add up.
+Great to see it side by side. You learn so much.
+That's the gap, right there on the screen.
+So much to learn from that comparison.
+Lovely. That's rally driving in a nutshell.
+And that, everybody, is how you find time.
+Seconds are won in corners like that one.
+That's what the top of the board looks like.
+
+## twitch_sub | colour | high
+And a Twitch subscriber, too! Thank you for the support!
+They're a Twitch subscriber! Thank you!
+A proud Twitch subscriber of ACR DAILY! Lovely to see!
+That's one of our Twitch subscribers! Thank you so much!
+A Twitch subscriber! Look at that purple name!
+They subscribe to us on Twitch! Thank you, it really helps!
+And they're a Twitch subscriber. Purple name, and we love it!
+One of our Twitch subscribers! Thank you for keeping us on air!
+A subscriber on Twitch! You can tell by the purple!
+They support ACR DAILY on Twitch! Thank you!
+A Twitch subscriber at the wheel! Brilliant!
+And a big thank you, they're subscribed on Twitch!
+There's that purple name! A Twitch subscriber!
+A Twitch subscriber! The best kind of driver!
+They've got the purple name! Thanks for subscribing!
+Twitch subscriber, everybody! Give them some love in the chat!
+
+## scene twitch_purple_names | any
+L: Ava, have you noticed some of the names on screen are purple today?
+C: I have! Those are our Twitch subscribers.
+L: Purple names! That's quite a badge of honour.
+C: And if you'd like your name in purple, you know what to do. Subscribe to ACR DAILY on Twitch.
+
+## scene twitch_how_to_sub | any
+C: A quick one for everybody watching on Twitch.
+L: Go on.
+C: If you enjoy the show, you can subscribe to ACR DAILY right there on Twitch.
+L: And your name goes purple on our TV! Can't beat that.
+C: It really does help keep all of this running.
+
+## scene twitch_thanks | any
+L: I just want to say a huge thank you to all our Twitch subscribers.
+C: Absolutely. You're the reason we're here every day.
+L: Every subscription keeps the lights on in this booth.
+C: And the coffee machine.
+L!: Especially the coffee machine!
+
+## scene twitch_chat_hello | any
+L: Hello to everyone in the Twitch chat!
+C: They're very lively today.
+L: Someone just asked if I'm a real person.
+C~: What did you say?
+L: I said I'm a real rally fan. That's what counts.
+
+## scene twitch_chat_predictions | any
+C: The Twitch chat is making predictions for the top of the board.
+L: Oh, are they? And who are they backing?
+C: Everybody's backing themselves, as usual.
+L~: That's the spirit!
+
+## scene twitch_jimmie_chat | any
+L: Jimmie, are you reading the Twitch chat out there?
+J: Every word, David! They want more jumps!
+C: More jumps? This stage has plenty.
+J: They want bigger jumps!
+L~: We'll pass that on to the stage designers.
+
+## scene twitch_jimmie_purple | any
+J: David, Ava, I've got some news from the stage!
+L: Go on, Jimmie!
+J: Half the spectators here are wearing purple today!
+C: For our Twitch subscribers, I hope.
+J: That's what they told me! Purple for ACR DAILY!
+
+## scene twitch_jimmie_sub | any
+J: I've got a confession to make, guys.
+L: Uh oh.
+J: I subscribed to ACR DAILY on Twitch. Just now. On my phone, on the stage.
+C~: Jimmie, you work here!
+J: I know! But I wanted a purple name too!
+
+## scene twitch_live_every_day | any
+C: For anyone new, we're live every day, with both daily stages.
+L: And you can watch us on Twitch, follow along, and drive the stages yourself.
+C: Then come back and watch your own run on TV.
+L: That's the best part. You might be the star of the show tomorrow.
+
+## scene twitch_follow_button | any
+L: If you're watching on Twitch and you haven't followed yet...
+C: The follow button is right there.
+L: It's free, and you'll know when we go live.
+C: And if you want to go one step further, subscribe. Your name goes purple on our TV.
+
+## scene twitch_sub_perks | any
+L: So what do you actually get as a Twitch subscriber, Ava?
+C: Your name in purple on our TV, for a start.
+L: And everyone sees it. The commentators say it, too.
+C: And you're supporting a small, independent rally show. That's the big one.
+
+## scene twitch_emotes | any
+C: The Twitch chat is full of little cars today.
+L: Little cars?
+C: Emotes, David. Little rally cars going across the chat.
+L: I love that. Our own tiny rally, in the chat.
+
+## scene twitch_clip_it | any
+L: That last moment, somebody in the Twitch chat must have clipped it.
+C: Oh, definitely. It'll be everywhere by tonight.
+L: If you clip something good, share it with us!
+C: We might even play it back on the show.
+
+## scene twitch_raid | any
+C: I think we've got some new faces in the Twitch chat.
+L: Welcome, everybody! You've arrived at a rally!
+C: Grab a seat, the next car will be along shortly.
+L: And if you like what you see, follow and subscribe!
+
+## scene twitch_streamers | any
+L: A lot of our drivers stream their runs on Twitch too, you know.
+C: They do, and it's brilliant. You get the onboard and the reactions.
+L: The reactions are the best part. Especially after a crash.
+C~: Especially after a crash.
+
+## scene twitch_watching_at_work | any
+L: I bet some people are watching us on Twitch at work right now.
+C: Hello to everybody pretending to look at a spreadsheet.
+L: We won't tell anyone.
+C: Just keep the volume down when the car crashes.
+
+## scene twitch_middle_of_night | any
+C: Some of our Twitch viewers are in the middle of the night right now.
+L: Hello to all the night owls!
+C: Rally at three in the morning. That's dedication.
+L: And subscribers at three in the morning? Even more so.
+
+## scene esports_rally_real | any
+L: People ask me whether sim racing is a real sport.
+C: And what do you tell them?
+L: I tell them to try one of these stages with a wheel, in the snow, for six minutes.
+C: Then ask them again afterwards.
+L~: When their hands have stopped shaking.
+
+## scene esports_training | any
+C: The top sim racers train like athletes, you know.
+L: Hours a day on the same stages.
+C: Learning every bump, every braking point.
+L: And then the daily throws a new stage at them and it starts all over again.
+
+## scene esports_future | any
+L: Where do you think sim rallying goes from here, Ava?
+C: Bigger. More drivers, more broadcasts, more events.
+L: More events with commentators like us?
+C: Hopefully better ones.
+L~: Ava!
+
+## scene esports_nerves | any
+C: People think it's easy because you're sitting at home.
+L: But the nerves are real.
+C: Your heart rate goes through the roof on a good run.
+L: You know you're on a personal best, there's one corner left, and your hands start sweating.
+C: That's sport.
+
+## scene esports_teams | any
+L: Have you noticed the team tags next to some of the names?
+C: Teams are growing in sim rally. It's lovely to see.
+L: Some of them have a proper strategy, who drives which stage and when.
+C: And a proper group chat after every crash, I imagine.
+
+## scene esports_streaming_life | any
+C: A lot of people in sim racing started out just streaming their runs.
+L: And now they've got a following.
+C: It's the easiest sport in the world to share. Just press go live.
+L: And the hardest one to be good at.
+
+## scene simracing_wheel | any
+L: What's your setup at home, Ava? Wheel, pedals?
+C: A wheel, pedals, and a very forgiving neighbour.
+L: The neighbour's the most important part.
+C: Especially at eleven at night with the handbrake.
+
+## scene simracing_first_wheel | any
+L: Do you remember your first wheel, Ava?
+C: Clamped to the kitchen table. It moved every time I braked.
+L: Mine was a cardboard box with a wheel on it.
+C: That explains a lot about your driving.
+L~: Thank you very much.
+
+## scene simracing_vr | any
+C: Some of our drivers race in VR, you know.
+L: In VR? On these stages? I'd be sick in a minute.
+C: They say it's the closest you'll get to the real thing.
+L: Without the mud in your hair.
+
+## scene simracing_setup_talk | any
+L: The setup talk in sim racing gets very serious.
+C: Spring rates, dampers, differential.
+L: I just want to go fast.
+C: And that's why your setup is the default one.
+L~: It's a classic!
+
+## scene simracing_pace_notes | any
+C: The best sim rally drivers really listen to their co-driver.
+L: The pace notes.
+C: Exactly. You can't see over the crest, so you trust the call.
+L: Just like the real thing. Trust the notes, keep it flat.
+
+## scene simracing_real_vs_sim | any
+L: Do you think a sim driver could do a real rally, Ava?
+C: Some already have. The skills carry over more than people think.
+L: The reading of the road, the car control.
+C: The part that doesn't carry over is the cold. And the mud.
+
+## scene simracing_community | any
+C: What I love about sim racing is the community.
+L: Everybody helping each other.
+C: Sharing setups, sharing lines, sharing replays.
+L: And then trying to beat each other by a tenth the next morning.
+C~: Of course.
+
+## scene simracing_three_way_wheel | any
+J: Guys, I've been asking spectators what they drive at home!
+L: And?
+J: One of them has a full motion rig in his garage!
+C: That's serious.
+J: His wife says the garage is now the rally room. The car lives outside.
+
+## scene simracing_jimmie_vr | any
+J: David! I tried a VR headset in the service park!
+L: How did it go, Jimmie?
+J: I drove three corners and then sat on the floor.
+C~: Three whole corners!
+J: It was a very good three corners!
+
+## scene esports_jimmie_athletes | any
+L: Jimmie, are the drivers treating this like proper sport out there?
+J: Totally, David! Water bottles, warm ups, one of them was stretching!
+C: Stretching? For a sim rally?
+J: He said his wrists are his engine!
+L: Can't argue with that.
+
+## scene twitch_three_sub_plea | any
+L: Ava, Jimmie, it's time for the important bit.
+C: The Twitch bit.
+J: The purple bit!
+L: If you enjoy the show, please subscribe to ACR DAILY on Twitch.
+C: It keeps the three of us on air.
+J: And it keeps me out of the rain! Mostly!
+
+## scene twitch_three_purple_jacket | any
+J: I've had a purple jacket made, guys.
+C: Of course you have.
+J: For our Twitch subscribers! A purple jacket for the purple names!
+L: Jimmie, that's actually rather lovely.
+
+## scene twitch_three_chat_question | any
+C: The Twitch chat has a question for Jimmie.
+J: For me? Go on!
+C: They want to know if you actually stand on the stage all day.
+J: All day, every day! Rain, snow, sunshine!
+L: And he still hasn't been hit by a car.
+J: Touch wood!
+
+## scene twitch_sub_milestone | any
+L: We're getting more and more subscribers on Twitch, Ava.
+C: We are. Thank you all.
+L: Every single one of you is helping build something special here.
+C: A daily rally show, made by the community, for the community.
+
+## scene twitch_gift | any
+C: Did you know you can gift a subscription on Twitch?
+L: You can?
+C: You can. Gift one to a friend, and their name goes purple on our TV.
+L: Now that's a nice present. Better than socks.
+
+## scene twitch_watch_and_drive | any
+L: The best way to enjoy ACR DAILY? Watch us on Twitch, then go and drive the stage.
+C: And then watch your own run back.
+L: And if you're a subscriber, we'll see your purple name on the board.
+C: The full experience.
+
+## scene esports_rivalry | any
+C: The rivalries on the daily board are getting quite fierce.
+L: People checking the board every hour.
+C: Getting beaten by a tenth and going straight back out.
+L: That's the beauty of it. Every day, a new fight.
+
+## scene simracing_late_night | any
+L: Sim racers are a nocturnal species, aren't they, Ava?
+C: The best runs always seem to come in at two in the morning.
+L: When the house is quiet.
+C: And when nobody can hear you shout at the screen.
+
+## scene twitch_studio_plug | studio
+L: While we wait for the next car, a quick reminder.
+C: ACR DAILY is on Twitch every day.
+L: Follow us, subscribe if you can, and your name goes purple on our TV.
+C: Thank you to everybody who already does.
+
+## scene twitch_studio_board | studio
+C: Have a look at the board while it's quiet.
+L: Any purple names on there?
+C: A few! Our Twitch subscribers are getting quick.
+L: The purple is fast today.
+
+## scene esports_studio_analysis | studio
+L: This is what I love about a broadcast like this, Ava.
+C: The analysis?
+L: You can actually see where the time is won. On real esports broadcasts too.
+C: The lines, the sectors, the speed. It's all there.

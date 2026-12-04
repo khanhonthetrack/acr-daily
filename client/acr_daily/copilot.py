@@ -41,6 +41,25 @@ def is_cp(cid):
     return str(cid or '').startswith(('cp:', 'cx:'))     # (cx: CASUAL's: casual.py)
 
 
+def notes_url_of(app, path):
+    """A private notes page's full address (the QR code: a co-driver on a phone, without the game) from the server's
+    '/n/<token>', or ''. CASUAL's lobby, the CODRIVER daily's driver, a CUSTOM crew event's driver (4 Dec 2026)."""
+    if not path:
+        return ''
+    base = getattr(app.api, 'base', None) or getattr(app.api, 'server', None)
+    base = (base if isinstance(base, str) and base.startswith('http') else 'https://acrdaily.com').rstrip('/')
+    if base.endswith('.workers.dev') or base.endswith('acrdaily.com'):
+        base = 'https://acrdaily.com'          # (the released apps talk to the workers.dev address: the phone gets the short one)
+    url = path if path.startswith('http') else base + path
+    # the page in the app's language (ZZT_eremo33, 29 Nov 2026: "in english only, not matching the user ACR
+    # configuration"); English: no ?lang=, the phone's own language then
+    from . import i18n
+    code = i18n.lang()
+    if code and code != 'en' and 'lang=' not in url:
+        url += ('&' if '?' in url else '?') + 'lang=' + code
+    return url
+
+
 # Where the co-driver's notes sit over the stage (a triple-screen player, 29 Nov 2026: on the right of the whole picture
 # they were on the right-hand screen, a 90° turn of the head). Enter over the stage goes to the next one (key()).
 NOTES_SIDES = ('right', 'middle', 'left')
@@ -155,6 +174,14 @@ class Copilot:
         l = self.lobby or {}
         return l.get('guest') if l.get('me') == 'host' else l.get('host')
 
+    def alone(self):
+        """My lobby's driver went with nobody (DRIVE ALONE): no link, no voice; the notes from a phone, or none."""
+        return bool((self.lobby or {}).get('alone'))
+
+    def notes_url(self):
+        """The driver's private notes page (its QR in the lobby), or ''."""
+        return notes_url_of(self.app, (self.lobby or {}).get('notesUrl'))
+
     # ---- the server
     def _bg(self, fn, then=None, say_error=True):
         a = self.app
@@ -214,7 +241,8 @@ class Copilot:
         for e in b.get('entries') or []:
             d, c = e.get('driver') or {}, e.get('codriver') or {}
             entries.append({'runId': e.get('runId'), 'steamId': d.get('steamId'),
-                            'name': '%s / %s' % (d.get('name') or '?', c.get('name') or '?'),
+                            'name': '%s / %s' % (d.get('name') or '?', c.get('name') or '?') if c else
+                                    '%s · %s' % (d.get('name') or '?', _('alone')),
                             'totalMs': e.get('totalMs') if e.get('status') == 'finished' else None, 'splits': e.get('splits')})
         t['board'] = {'entries': entries}
         j = t.get('judge')
@@ -285,6 +313,11 @@ class Copilot:
         if self.partner_off is False:
             return (_("YOUR CO-DRIVER'S GAME CALLS THE NOTES"),
                     (_("Their game's own co-driver is on: it must be off, or it's a DNF for the crew."),), 'stop')
+        if self.alone():
+            return (_('CODRIVER · ALONE · ONE GO'),
+                    (_("Good luck! The game's own co-driver is off: no notes, unless someone reads them from a phone "
+                       "(the lobby's QR code)."),
+                     _('Changing settings, driving aids, the co-driver or pacenotes on the stage is a DNF.')), 'warn')
         return (_('CODRIVER · ONE GO'),
                 (_('Good luck! Your co-driver reads the notes: the game\'s own co-driver is off.'),
                  _('Changing settings, driving aids, the co-driver or pacenotes on the stage is a DNF.')), 'warn')
@@ -502,6 +535,13 @@ class Copilot:
         if l.get('id'):
             self._bg(lambda: self.app.api.copilot_ready(l['id'], on), lambda r: self._take_lobby(r.get('lobby')))
 
+    def drive_alone(self):
+        """DRIVE ALONE (the user, 4 Dec 2026: "allow people to drive alone (without pacenotes of course)"): my lobby's
+        stage now, nobody joined; it counts on the day's board with no co-driver."""
+        l = self.lobby or {}
+        if l.get('id') and self.role() == 'driver':
+            self._bg(lambda: self.app.api.copilot_alone(l['id']), lambda r: self._take_lobby(r.get('lobby')))
+
     def leave(self):
         l = self.lobby or {}
         if not l.get('id'):
@@ -525,7 +565,8 @@ class Copilot:
             return
         self.started_id = l['id']
         self.cursor = 0
-        self.start_link()
+        if not self.alone():
+            self.start_link()            # (alone: nobody to talk to, no microphone opened)
         if self.role() == 'driver':
             self._drive(ch)
         else:
@@ -648,7 +689,7 @@ class Copilot:
     def voices(self):
         """Every voice that is on (this mode's and the other's): the settings change them all."""
         out = [self.voice]
-        for name in ('copilot', 'casual'):
+        for name in ('copilot', 'casual', 'custom_crew'):
             o = getattr(self.app, name, None)
             if o is not None and o is not self:
                 out.append(o.voice)

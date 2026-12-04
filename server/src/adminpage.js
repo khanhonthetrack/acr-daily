@@ -90,6 +90,7 @@ input:focus{outline:1px solid var(--fg2)}
     <section id="p-comments" hidden></section>
     <section id="p-tools" hidden></section>
     <section id="p-supporters" hidden></section>
+    <section id="p-twitch" hidden></section>
     <section id="p-messages" hidden></section>
     <section id="p-drivers" hidden></section>
     <section id="p-teams" hidden></section>
@@ -123,7 +124,7 @@ $('keyform').onsubmit=function(ev){ev.preventDefault();var k=$('key').value.trim
 $('signout').onclick=function(){forget('')};
 
 var TABS=[['dnfs','DNFs & lost times'],['runs','Reported runs'],['reports','Bug reports'],['comments','Comments'],['messages','Reported messages'],
-  ['liveries','Liveries'],['drivers','Drivers'],['teams','Teams'],['banned','Banned'],['supporters','Supporters'],['tools','Tools']],LV=null,SP=null;
+  ['liveries','Liveries'],['drivers','Drivers'],['teams','Teams'],['banned','Banned'],['supporters','Supporters'],['twitch','Twitch'],['tools','Tools']],LV=null,SP=null,TW=null;
 function tabs(){var n=$('tabs');n.innerHTML='';TABS.forEach(function(t){var b=el('button',t[0]===TAB?'on':null,t[1]);b.type='button';
   var c=t[0]==='runs'?R&&R.runs.length:t[0]==='messages'?R&&R.messages.length:t[0]==='liveries'?LV&&LV.pending.length+LV.flagged.length:
     t[0]==='dnfs'?D&&(D.lost.length+D.appTime.length):t[0]==='reports'?RP&&RP.filter(function(r){return r.status==='new'}).length:0;var s=el('span','n',c||'');s.hidden=!c;b.appendChild(s);
@@ -131,7 +132,7 @@ function tabs(){var n=$('tabs');n.innerHTML='';TABS.forEach(function(t){var b=el
 function show(){tabs();TABS.forEach(function(t){$('p-'+t[0]).hidden=t[0]!==TAB})}
 function start(){$('keyform').hidden=true;$('app').hidden=false;$('signout').hidden=false;drivers();tools();load()}
 function load(){return api('/api/admin/review').then(function(r){R=r;runs();messages();teams();banned();show();
-  return Promise.all([loadLiveries(),loadDnfs(),loadReports(),loadComments(),loadSupporters()])},function(e){if(e.message!=='refused')say(e.message,true)})}
+  return Promise.all([loadLiveries(),loadDnfs(),loadReports(),loadComments(),loadSupporters(),loadTwitch()])},function(e){if(e.message!=='refused')say(e.message,true)})}
 
 // ---- DNFs and lost times (the user, 24 Nov 2026: "I can see the DNF and dictate if I can remove the time or not")
 var DAYS=14;
@@ -236,6 +237,39 @@ function supporters(){var p=$('p-supporters');p.innerHTML='';
     add(it,add(el('div','chips'),el('span','chip'+(s.shown?'':' flag'),s.shown?'shown in the app':'not shown now')));
     var a=el('div','acts');a.appendChild(button('Take off','bad',function(b){if(confirm('Take '+s.name+' off the list?'))
       act(b,'/api/admin/supporters/'+encodeURIComponent(s.id)+'/remove',{},s.name+' taken off.').then(loadSupporters)}));it.appendChild(a);p.appendChild(it)})}
+
+// ---- Twitch (src/twitchsubs.js): the channel's sign-in (today's subscribers read, EventSub set up), and what is set up
+var TWQ=(function(){var q=new URLSearchParams(location.search);if(!q.get('twitch'))return null;history.replaceState(null,'',location.pathname);
+  return {twitch:q.get('twitch'),subs:q.get('subs'),failed:q.get('failed')}})();
+if(TWQ)TAB='twitch';
+function loadTwitch(){return api('/api/admin/twitch').then(function(j){TW=j;twitch();show()},function(e){if(e.message!=='refused')say(e.message,true)})}
+function twitch(){var p=$('p-twitch');p.innerHTML='';var j=TW||{};
+  add(p,el('h2',null,'Twitch'),el('p','lead','Subscribers who link their Twitch on their driver page get the 💜 badge, the Twitch looks and the Twitch supporter achievement. '+
+    'The Alerts source (/broadcast/alerts) shows subs, gifts, Bits, raids, follows and Channel Points sounds with their effects. CONNECT signs in to Twitch as the channel: '+
+    'today\\'s subscribers are read, the "Play a sound" reward is made and Twitch is told to send everything here. The channel\\'s sign-in is kept (encrypted) '+
+    'to fulfil or refund sounds. Connect again any time to read the list afresh.'));
+  if(TWQ){say(TWQ.twitch==='connected'?'Twitch connected: '+(TWQ.subs||0)+' subscribers read.'+(TWQ.failed?' Not set up: '+TWQ.failed:''):'Twitch sign-in cancelled.',TWQ.twitch!=='connected'||!!TWQ.failed);TWQ=null}
+  var it=el('div','item');add(it,add(el('div','chips'),el('span','chip'+(j.ready?'':' flag'),j.ready?'channel: '+j.channel:'TWITCH_CHANNEL / CLIENT_ID / CLIENT_SECRET missing'),
+    el('span','chip'+(j.secret?'':' flag'),j.secret?'EventSub secret set':'TWITCH_EVENTSUB_SECRET missing'),
+    el('span','chip'+(j.connected&&!j.revoked?'':' flag'),j.revoked?'Twitch stopped: '+j.revoked:j.connected?'channel signed in':'channel not connected'),
+    el('span','chip'+(j.reward?'':' flag'),j.reward?'sound reward made':'no sound reward'),
+    el('span','chip',(j.subs||0)+' subscribers'),el('span','chip',(j.linked||0)+' drivers linked'),el('span','chip',(j.linkedSubs||0)+' linked subscribers'),
+    el('span','chip',(j.alerts||0)+' alerts (last day)')));
+  var a=el('div','acts');a.appendChild(button(j.eventsub&&j.eventsub.length?'Connect again (read subscribers)':'Connect Twitch','go',function(b){b.disabled=true;
+    api('/api/admin/twitch/connect',{}).then(function(r){location.href=r.url},function(e){b.disabled=false;say(e.message,true)})}));it.appendChild(a);p.appendChild(it);
+  // the sounds viewers may play (the sound board's file names, D:\\ACR-Stream\\soundboard\\sounds) and the reward's price
+  add(p,el('h2',null,'Channel Points sounds'));var sv=el('div','item');
+  add(sv,el('p','lead','Names, one per line or comma separated: each one a file of the sound board (sounds\\\\<name>.mp3). A viewer types one when they redeem "Play a sound"; '+
+    'an unknown name, or a wait over a minute, gives their points back. One sound every 12 s.'));
+  var ta=el('textarea');ta.rows=4;ta.style.width='100%';ta.value=(j.sounds||[]).join(', ');var cost=el('input');cost.type='number';cost.min=1;cost.value=j.cost||300;cost.style.width='120px';
+  var row=el('div','row');add(row,el('span',null,'points '),cost,button('Save sounds','go',function(b){act(b,'/api/admin/twitch/sounds',{sounds:ta.value,cost:+cost.value},'Saved.').then(loadTwitch)}));
+  add(sv,ta,row);p.appendChild(sv);
+  add(p,el('h2',null,'Test an alert'));var tr=el('div','acts');(j.tests||[]).forEach(function(k){tr.appendChild(button(k,'',function(b){act(b,'/api/admin/twitch/test',{kind:k},'Sent: on the Alerts source within 4 s.')}))});
+  p.appendChild(add(el('div','item'),el('p','lead','A pretend alert, on every Alerts source and the dailies overlay\\'s HIGHLIGHTS (a sound: on the sound board too).'),tr));
+  add(p,el('h2',null,'EventSub'));
+  if(!j.eventsub){p.appendChild(el('div','empty',j.ready?'Twitch did not answer.':'Not set up.'));return}
+  if(!j.eventsub.length){p.appendChild(el('div','empty','None yet: press Connect Twitch.'));return}
+  var ch=el('div','chips');j.eventsub.forEach(function(s){ch.appendChild(el('span','chip'+(s.status==='enabled'?'':' flag'),s.type+' · '+s.status))});p.appendChild(ch)}
 
 // ---- tools: the admin.py commands that change one thing, by number
 function tools(){var p=$('p-tools');p.innerHTML='';

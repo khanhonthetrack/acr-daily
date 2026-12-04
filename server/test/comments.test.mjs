@@ -240,11 +240,12 @@ test('a run the admin rejected is no result to comment on', async () => {
 });
 
 // a WAV of `ms` of silence, mono 16-bit at `rate` (the app's post-race interview records 8 kHz)
-function wav(ms, rate = 8000) {
+function wav(ms, rate = 8000, level = 8000) {   // (a 440 Hz tone at `level` of 32767; 0: silence)
   const n = Math.round(rate * ms / 1000), b = Buffer.alloc(44 + n * 2);
   b.write('RIFF', 0); b.writeUInt32LE(36 + n * 2, 4); b.write('WAVE', 8); b.write('fmt ', 12); b.writeUInt32LE(16, 16);
   b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(rate, 24); b.writeUInt32LE(rate * 2, 28);
   b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(n * 2, 40);
+  for (let i = 0; i < n; i++) b.writeInt16LE(Math.round(level * Math.sin(2 * Math.PI * 440 * i / rate)), 44 + 2 * i);
   return b.toString('base64');
 }
 
@@ -260,6 +261,10 @@ test('the post-race interview\'s voice message: who drove it only, 20 s at most,
   assert.equal((await call(env, 'POST', '/api/comments/voice', ANN, { on, wav: wav(22000) })).status, 413);   // (20 s at most)
   assert.equal((await call(env, 'POST', '/api/comments/voice', ANN, { on, wav: wav(200) })).status, 400);
   assert.equal((await call(env, 'POST', '/api/comments/voice', ANN, { on, wav: 'bm90IGEgd2F2' })).status, 400);
+  // a muted microphone's silence (its loudest sample 1 of 32767): refused, it was static on TV (the user, 2 Dec 2026)
+  const silent = await call(env, 'POST', '/api/comments/voice', ANN, { on, wav: wav(5000, 8000, 1) });
+  assert.equal(silent.status, 422);
+  assert.match(silent.body.error, /silent/);
   // TV: the answer with it (a voice alone counts as one), its file to play
   const live = (await call(env, 'GET', `/api/comments/live?on=${encodeURIComponent(on)}`, BEN)).body;
   assert.equal(live.answers.length, 1);
@@ -277,6 +282,34 @@ test('the post-race interview\'s voice message: who drove it only, 20 s at most,
   const gone = await worker.fetch(new Request('https://acrdaily.com/api/comments/voice/' + id, { headers: {
     Authorization: 'Bearer ' + tokenOf(BEN), 'User-Agent': 'ACR-Daily/0.1.6 public' } }), env, { waitUntil() {} });
   assert.equal(gone.status, 404);
+});
+
+test('TV gets a voice message all day, not only within the answers\' 6 hours', async () => {
+  const { env, db } = world();
+  dailyRun(db, ANN, 'finished', 200000);
+  dailyRun(db, BEN, 'finished', 210000);
+  const on = `${today()}/1`;
+  assert.equal((await call(env, 'POST', '/api/comments/voice', ANN, { on, wav: wav(4000) })).status, 200);
+  assert.equal((await call(env, 'POST', '/api/comments', BEN, { on, q: 'feel', a: 1 })).status, 200);
+  // both sent 7 hours ago (the user, 2 Dec 2026: the morning's two voice messages unheard on TV in the evening)
+  const old = Date.now() - 7 * 3600000;
+  db.prepare('UPDATE comments SET updated = ?, created = ?').run(old, old);
+  db.prepare('UPDATE comment_voice SET created = ?').run(old);
+  const live = (await call(env, 'GET', `/api/comments/live?on=${encodeURIComponent(on)}`, CAL)).body;
+  assert.deepEqual(live.answers.map((x) => [x.name, x.voiceMs]), [['Ann', 4000]]);
+  // ahead of a busy day's newest answers
+  const { COMMENT } = await import('../src/comments.js');
+  const ins = db.prepare("INSERT INTO players (steam_id, name, created) VALUES (?, ?, 0)");
+  const ans = db.prepare("INSERT INTO comments (target, steam_id, body, q, a, created, updated) VALUES (?, ?, '', 'feel', 0, ?, ?)");
+  for (let i = 0; i < COMMENT.liveList + 5; i++) {
+    const sid = String(76561190000000000n + BigInt(i));
+    ins.run(sid, 'D' + i);
+    ans.run(on, sid, Date.now() - i * 1000, Date.now() - i * 1000);
+  }
+  const busy = (await call(env, 'GET', `/api/comments/live?on=${encodeURIComponent(on)}`, CAL)).body.answers;
+  assert.equal(busy[0].name, 'Ann');
+  assert.equal(busy[1].name, 'D0');
+  assert.equal(busy.length, COMMENT.liveList + 5 + 1);
 });
 
 test('a voice message is gone as soon as its daily is over', async () => {

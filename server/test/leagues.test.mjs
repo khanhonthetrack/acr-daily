@@ -88,7 +88,7 @@ test('an event the game can run: days, service parks, times', () => {
   // Hardcore Mode locks what the game locks; driving aids off (the app checks them in the game, 0.1.5.52 on)
   const hc = checkEvent(ev({ rules: { hardcore: 1, damage: false, wear: 'off', penalty: 'light', respawn: false, assists: 'off' } }), CAT, NOW).value;
   assert.deepEqual(hc.rules, { penalty: 'realistic', respawn: false, damage: true, damageIntensity: 'realistic', wear: 'realistic',
-    failures: 'realistic', hardcore: true, assists: 'off' });
+    failures: 'realistic', hardcore: true, assists: 'off', startAssist: true });
   assert.equal(checkEvent(ev({ rules: { assists: 'maybe' } }), CAT, NOW).value.rules.assists, 'any');
   // a day's first stage always has its service park; between stages only if asked
   const noSp = checkEvent(ev({ stages: ev().stages.map((s) => ({ ...s, service: false })) }), CAT, NOW).value;
@@ -394,6 +394,33 @@ test('Sweden (the game\'s 0.7) is a location events can be made in, with its sta
   assert.ok(sw, 'Sweden is in the catalog');
   assert.equal(sw.surface, 'Snow');
   assert.equal(sw.stages.length, 2);
+});
+
+test('community tracks in events: their places after the game\'s, each stage with the COMMUNITY item it needs', () => {
+  const routes = [{ track: 'Sweden Vargåsvägen', stage_id: 'SwedenS1VargasenFullForward', length: 18651 },
+    { track: 'Costa Brava Rally Tram Nord', stage_id: 'WrcgTossaNord', length: 7634 },
+    { track: 'Portugal (Hattori Rally) Lousã', stage_id: 'AcrXsPtLousaFullForward', length: 6741 },
+    { track: 'Thiérache S1', stage_id: 'AcrXsThi04FullForward', length: 6774 },
+    { track: '[MOD] Germany Full', stage_id: 'WrcgDePanzerplatteFull', length: 2838 },   // (WRC Generations: test builds only)
+    { track: 'Chile Full', stage_id: 'SandoChlBioFull', length: 8695 }];                 // (Sando's: off)
+  const cat = catalog(routes);
+  const names = cat.rallies.map((r) => r.name);
+  assert.deepEqual(names.slice(0, 5), ['Alsace', 'Greece', 'Monte Carlo', 'Wales', 'Sweden']);
+  assert.deepEqual(names.slice(5), ['Costa Brava', 'Portugal', 'Thiérache']);
+  const cb = cat.rallies.find((r) => r.name === 'Costa Brava');
+  assert.equal(cb.community, true);
+  assert.equal(cb.surface, 'Tarmac');
+  assert.equal(cb.stages[0].name, 'Rosamar - Sant Feliu (Tram Nord)');
+  assert.equal(cb.stages[0].requires, 'palahi-tossa');
+  assert.equal(cat.rallies.find((r) => r.name === 'Sweden').community, undefined);
+  // an event on it: its stage says what it needs (the app asks for it before DRIVE)
+  const b = { name: 'Costa Brava Sprint', rally: 'Costa Brava', carClass: CARS[0].cls, opens: Date.now() + 3600e3,
+    closes: Date.now() + 7 * 86400e3, stages: [{ track: 'Costa Brava Rally Tram Nord', day: 1, weather: 'Clear', time: '10:00' }] };
+  const c = checkEvent(b, cat);
+  assert.ok(!c.error, c.error);
+  const out = eventOut({ id: 1, ...c.value, stages: JSON.stringify(c.value.stages), rules: JSON.stringify(c.value.rules) }, routes, Date.now());
+  assert.equal(out.stages[0].requires, 'palahi-tossa');
+  assert.equal(out.stages[0].stageId, 'WrcgTossaNord');
 });
 
 test('the gaps while the event runs: to the best time over the same stages, stage by stage, for who has driven only some', () => {

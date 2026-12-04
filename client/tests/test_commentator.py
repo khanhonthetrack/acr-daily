@@ -172,8 +172,14 @@ class Spotting(unittest.TestCase):
         """The relay keeps a car that stopped mid-stage there, standing: "that run's over", once (the TV test, 1 Dec
         2026: "No one on the stage" instead); not for a car standing at the finish."""
         frames = [car(progress=0.12 + i * 0.0001, ms=60000 + i * 100, pose=(i * 2.0, 0, 0, 0, 0, 0)) for i in range(5)]
-        frames += [car(progress=0.1205, ms=60500, standing=True)] * 5
-        self.assertEqual(self.run_ticks(frames).count('retired'), 1)
+        frames += [car(progress=0.1205, ms=60500, standing=True)] * 60
+        self.assertEqual(self.run_ticks(frames, dt=0.5).count('retired'), 1)
+        # (a pause or a spin: standing a moment, then on again: no "That's the end of their run", the 2 Dec watch)
+        self.s = cm.Spotter()
+        moment = [car(progress=0.12 + i * 0.0001, ms=60000 + i * 100, pose=(i * 2.0, 0, 0, 0, 0, 0)) for i in range(5)]
+        moment += [car(progress=0.1205, ms=60500, standing=True)] * 20
+        moment += [car(progress=0.1206 + i * 0.0001, ms=60600 + i * 100, pose=(i * 2.0, 0, 0, 0, 0, 0)) for i in range(5)]
+        self.assertNotIn('retired', self.run_ticks(moment, dt=0.5))
         self.s = cm.Spotter()
         done = [car(progress=0.99, ms=298000, fin_ms=299000), car(progress=1.0, ms=299000, fin_ms=299000),
                 car(progress=1.0, ms=299000, fin_ms=299000, standing=True)]
@@ -267,6 +273,14 @@ class Speaking(unittest.TestCase):
         self.assertIsNone(self.b.step(now + 0.5, 80))          # (still talking)
         self.assertTrue(self.b.talking(now + 0.5))
 
+    def test_no_big_save_after_the_car_stopped(self):
+        now = self.t[0]
+        self.b.push('big_moment', now)
+        self.b.push('losing', now)
+        self.b.push('stop', now)
+        self.assertEqual(self.b.step(now, 80), 'stop')
+        self.assertFalse([p for p in self.b.pending if p['event'] in ('big_moment', 'losing')])
+
     def test_an_important_moment_cuts_chat_short(self):
         now = self.t[0]
         self.b.push('colour_chat', now, prio=1)
@@ -302,6 +316,18 @@ class Speaking(unittest.TestCase):
         self.t[0] += 0.4
         self.assertEqual(self.b.step(self.t[0], 80), 'colour_fastest')
         self.assertEqual(self.b.caption(self.t[0])['label'], 'ANALYSIS')
+
+    def test_two_at_once_one_clip_both_in_the_caption(self):
+        # (the 2x recast, 2 Dec 2026: "both parties saying at the same time"; record.mix made the two lines one clip)
+        now = self.t[0]
+        line = {'id': 'mixtest', 'e': 'scene', 'v': 'lead', 'v2': 'colour', 't': 'Turbo!', 't2': 'Gravel!',
+                'f': 'mix-a-b.mp3', 'ms': 1200, 'sc': 'x2_test', 'n': 0}
+        self.b.push('scene', now, line=line)
+        self.assertEqual(self.b.step(now, 80), 'scene')
+        cap = self.b.caption(now)
+        self.assertEqual(cap['text'], 'Turbo! / Gravel!')
+        self.assertEqual(cap['label'], '%s & %s' % (self.b.bank.label('lead'), self.b.bank.label('colour')))
+        self.assertEqual(cm._said(line), 'Turbo! Gravel!')
 
     def test_welcome_then_the_stage_then_quiet_chat(self):
         view = {'tv': False, 'ch': {'track': 'Wales', 'surface': 'Gravel'}, 'car': None, 'studio': None}
@@ -637,12 +663,22 @@ class Moments(unittest.TestCase):
         self.assertNotIn('laugh_lead', [e for e, _t in self.run_out(seconds=6)])
 
     def test_a_laugh_at_a_chats_punchline(self):
-        self.bank.scenes = {'tea': scene_of('tea', 'any', 3)}
+        s = self.bank.scenes = {'tea': scene_of('tea', 'any', 3)}
+        s['tea']['lines'][1]['t'] = 'Hahaha! Not the biscuits.'      # (a joke in it: someone laughs already)
         self.zero()
         self.b.welcomed, self.b.last_end = True, self.t[0] - 100.0
         self.b.look({'ch': {}, 'car': None}, self.t[0])
         said = [e for e, _t in self.run_out(seconds=10)]
         self.assertEqual(said, ['scene', 'scene', 'scene', 'laugh_colour'])   # (David said the last line: Ava laughs)
+
+    def test_no_laugh_after_a_serious_chat(self):
+        # (how sim racers train, then "Ha! That's terrible!": the TV watch of 3 Dec 2026)
+        self.bank.scenes = {'tea': scene_of('tea', 'any', 3)}
+        self.zero()
+        self.b.welcomed, self.b.last_end = True, self.t[0] - 100.0
+        self.b.look({'ch': {}, 'car': None}, self.t[0])
+        said = [e for e, _t in self.run_out(seconds=10)]
+        self.assertEqual(said, ['scene', 'scene', 'scene'])
 
     def test_the_time_of_year_and_the_day(self):
         self.assertEqual(cm.season_of(day(2026, 12, 1)), 'christmas')
@@ -817,6 +853,19 @@ class LanguagePacks(unittest.TestCase):
         self.assertTrue(b.has('welcome'))
         cm.packs._manifest = {'fr': dict(self.entry, version='v2')}    # (a newer pack in a newer app: fetched again)
         self.assertIsNone(cm.bank_folder('fr'))
+
+    def test_fetched_as_the_app_starts_not_on_the_first_tv_watch(self):
+        """The user, 2 Dec 2026: "The commentators pack should be downloaded immediately while updating the app, not
+        while clicking TV mode": prefetch (app start, each minute) starts it; not with commentary off, not in tests."""
+        app = SimpleNamespace(s={'commentary': {'on': True}})
+        with mock.patch.object(cm.packs, 'ensure') as ensure, mock.patch.object(cm, 'app_lang', return_value='fr'):
+            cm.prefetch(app)                                           # (tests' apps: nothing)
+            ensure.assert_not_called()
+            with mock.patch.object(cm, 'PREFETCH', True):
+                cm.prefetch(SimpleNamespace(s={'commentary': {'on': False}}))
+                ensure.assert_not_called()                             # (commentary off: no 870 MB for nothing)
+                cm.prefetch(app)
+            ensure.assert_called_with('fr')
 
     def test_a_damaged_download_isnt_used(self):
         with self.assertRaises(ValueError):
@@ -1040,6 +1089,42 @@ class TvPlus(unittest.TestCase):
             self.assertEqual(b.pending[0]['vals']['RANK'], 34)
 
 
+class TvWatchFixes4Dec(unittest.TestCase):
+    """The 2 Dec TV list, fixed 4 Dec 2026: the split's word fits its gap, a chat never names another day."""
+
+    def test_split_word_fits_the_gap(self):
+        small, mild, grave = "That's {GAP}. A small mistake, maybe.", '{GAP} down. Still plenty of stage.', \
+            '{GAP}. A lot to claw back.'
+        self.assertTrue(cm.split_tone_ok(small, 1500))
+        self.assertFalse(cm.split_tone_ok(small, 12400))
+        self.assertTrue(cm.split_tone_ok(mild, 5000))
+        self.assertFalse(cm.split_tone_ok(mild, 9000))
+        self.assertFalse(cm.split_tone_ok(grave, 1000))
+        self.assertTrue(cm.split_tone_ok(grave, 9000))
+        self.assertTrue(cm.split_tone_ok('anything else', 9000))
+        self.assertTrue(cm.split_tone_ok(small, None))
+
+    def test_one_move_said_once_whatever_its_phase(self):
+        a = {'to': 1, 'at': 10.0, 'phase': 'notice', 'name': 'fiston38'}
+        b = dict(a, at=18.0, phase='leaving')
+        self.assertEqual(cm.move_key(a), cm.move_key(b))
+        self.assertNotEqual(cm.move_key(a), cm.move_key(dict(a, to=2)))
+        self.assertIsNone(cm.move_key(None))
+
+    def test_a_chat_never_says_another_day(self):
+        bo = cm.Booth.__new__(cm.Booth)
+        wed_evening = time.struct_time((2026, 12, 2, 19, 30, 0, 2, 336, 0))
+        bo.today = lambda: wed_evening
+        sc = lambda *t: {'lines': [{'t': x} for x in t]}
+        self.assertTrue(bo._wrong_day(sc("It's only Tuesday.", 'Indeed.')))
+        self.assertFalse(bo._wrong_day(sc('Wednesday already, Jimmie.')))
+        self.assertTrue(bo._wrong_day(sc('Nice Halloween costume, David.')))
+        self.assertTrue(bo._wrong_day(sc('Good morning, Jimmie!')))
+        self.assertFalse(bo._wrong_day(sc('A quick stage, this.')))
+        bo.today = lambda: time.struct_time((2026, 12, 1, 8, 30, 0, 1, 335, 0))
+        self.assertFalse(bo._wrong_day(sc('Good morning, Jimmie!', "It's only Tuesday.")))
+
+
 class InterviewAndRadio(unittest.TestCase):
     """The post-race interview (the user, 1 Dec 2026): three tabs, a voice message, played on TV as team radio."""
 
@@ -1089,6 +1174,7 @@ class HearYourself(unittest.TestCase):
         """The user, 1 Dec 2026: "if a driver submits a voice message, then if they join tv mode somewhat soon (say within
         10 minutes) then this is played (so basically a chance for them to hear themselves)"."""
         import array
+        import math
         import wave
         from acr_daily import tvshow
         d = tempfile.mkdtemp()
@@ -1097,7 +1183,8 @@ class HearYourself(unittest.TestCase):
             w.setnchannels(1)
             w.setsampwidth(2)
             w.setframerate(8000)
-            w.writeframes(array.array('h', [0] * 16000).tobytes())
+            # (a voice: a tone; silence is no message any more, radio.Silent)
+            w.writeframes(array.array('h', (int(8000 * math.sin(i / 3.0)) for i in range(16000))).tobytes())
         bank = bank_of(['radio_self', 'radio_react', 'reporter_thanks'])
         for x in bank.by_event['radio_self']:
             x['v'] = 'reporter'
@@ -1419,7 +1506,7 @@ class TvReplayChoice(unittest.TestCase):
                                      pending=[], now_line=None, speaking=lambda now: False,
                                      stop=lambda: None, push=lambda *a, **k: None)
         self.d = tvshow.Director()
-        self.d.keep = lambda drivers: None
+        self.d.keep = lambda *a: None
 
     def test_waits_for_the_call(self):
         self.d.note('big_moment', 7, 30000, 100.0)
@@ -1448,6 +1535,119 @@ class TvReplayChoice(unittest.TestCase):
         self.d.note('big_moment', 7, 100000, 100.0 + self.tv.CLIP_SAME_S + 5)
         self.d.tick(self.w, self.booth, 100.0 + self.tv.CLIP_SAME_S + 9)
         self.assertIsNotNone(self.d.clip)
+
+
+def _run(did, name, kmh_at, length=1000.0, dt=20):
+    """A kept-like run along a straight road on x (its speed, km/h, a function of the metres): poses every dt ms."""
+    s, x, t = [], 0.0, 0
+    while x < length:
+        s.append((t, x, 0.0, 0.0, 0.0, 0.0, 0.0))
+        x += kmh_at(x) / 3.6 * dt / 1000.0
+        t += dt
+    return SimpleNamespace(id=did, name=name, car='Lancia Delta S4', sid=str(did), fin_ms=t, rpm_top=7000, dash=[],
+                           standing=False, run=1, trace=SimpleNamespace(s=s, ms=[p[0] for p in s]))
+
+
+class _Road:
+    """A straight 1000 m road on x, a point every 5 m (as judge.Route: points, cum, length, nearest)."""
+
+    def __init__(self):
+        self.points = [(i * 5.0, 0.0) for i in range(201)]
+        self.cum = [i * 5.0 for i in range(201)]
+        self.length = 1000.0
+
+    def nearest(self, x, z, idx=None):
+        return max(0, min(200, int(round(x / 5.0)))), abs(z)
+
+
+class TvReplaysKept(unittest.TestCase):
+    """TV's replays kept from TV on to TV off, by stage (the user, 3 Dec 2026: "if i see some nice scene replay in Daily
+    1, then automove to Daily 2, then automove to Daily 1, i still should be able to see replays from old Daily 1"),
+    two of them compared side by side, and the REPLAY bug saying whose run it is."""
+
+    def setUp(self):
+        from acr_daily import tvshow
+        self.tv = tvshow
+        self.d = tvshow.Director()
+
+    def test_runs_kept_by_stage_and_their_moments(self):
+        a = _run(7, 'Kalle', lambda x: 90.0)
+        self.d.note('impact', 7, 20000, 10.0)
+        self.d.keep([a], 'daily:1')
+        b = _run(8, 'Ott', lambda x: 90.0)
+        self.d.keep([b], 'daily:2')
+        self.assertEqual([k.name for k in self.d.here('daily:1')], ['Kalle'])
+        self.assertEqual(self.d.here('daily:1')[0].marks, [(20000, 'impact')])
+        self.assertEqual([k.name for k in self.d.here('daily:2')], ['Ott'])
+        self.d.forget()
+        self.assertEqual(self.d.here('daily:1'), [])
+
+    def test_a_quiet_stage_shows_its_own_earlier_moment(self):
+        a = _run(7, 'Kalle', lambda x: 90.0)
+        self.d.note('impact', 7, 20000, 10.0)
+        self.d.keep([a], 'daily:1')
+        self.d.moments = []
+        self.d.keep([_run(8, 'Ott', lambda x: 90.0)], 'daily:2')
+        ch = {'id': 'daily:1'}
+        w = SimpleNamespace(tv=True, replay=None, target=None, drivers=lambda: [], followed=lambda: None,
+                            ch=lambda: ch, judge=lambda: None)
+        pushed = []
+        booth = SimpleNamespace(rnd=random.Random(1), pending=[], now_line=None, speaking=lambda now: False,
+                                stop=lambda: None, push=lambda ev, *a, **k: pushed.append(ev), bank=None)
+        self.tv.show.since = -1e9
+        self.tv.RECALL_P, keep = 1.0, self.tv.RECALL_P
+        try:
+            self.d.tick(w, booth, 1000.0)
+        finally:
+            self.tv.RECALL_P = keep
+        self.assertIsNotNone(self.d.clip)
+        self.assertEqual((self.d.clip.name, self.d.clip.kind), ('Kalle', 'crash'))
+        self.assertEqual(pushed[:2], ['replay_intro', 'replay_crash'])
+
+    def test_two_runs_compared_where_they_differ(self):
+        fast = _run(7, 'Kalle', lambda x: 100.0)
+        # (a crash at 200-300 m, seconds lost: not that stretch, the faster one gone from the picture; the close one)
+        slow = _run(8, 'Ott', lambda x: 15.0 if 200 <= x <= 300 else 92.0 if 500 <= x <= 700 else 100.0)
+        got = self.tv.compare_work(_Road(), [slow, fast])
+        self.assertEqual(got['state'], 'ready')
+        self.assertEqual([k.name for k in got['runs']], ['Kalle', 'Ott'])
+        self.assertGreater(got['times'][1] - got['times'][0], self.tv.COMPARE_MIN_MS)
+        self.assertLessEqual(got['times'][1] - got['times'][0], self.tv.COMPARE_MAX_MS)
+        sec = got['sec']
+        self.assertTrue(450 <= sec['km0'] * 1000 <= 700, sec)
+        w = SimpleNamespace(replay=None, target=None)
+        self.assertTrue(self.d.compare(w, None, got, 50.0))
+        c = self.d.clip
+        self.assertEqual(c.kind, 'compare')
+        self.assertEqual([p.id for p in c.driver.pair], [self.tv.REPLAY2_ID])
+        self.assertEqual(c.cmp['names'], ['Kalle', 'Ott'])
+
+    def test_the_replay_bug_says_whose_run(self):
+        from acr_daily import ingamekit as k
+        kit = {'box': k.box, 'col': k.col, 'row': k.row, 'sp': k.sp, 'size': k.size, 'stack': k.stack, 'txt': k.txt,
+               'NAVY': '0A1428', 'RED': 'E30613', 'WHITE': 'FFFFFF', 'SOFT': 'AAAAAA', 'TWITCH': 'BF94FF',
+               'who': lambda name, sid: {'country': None, 'team': 'ACR', 'sub': True}}
+        c = self.tv.Clip(SimpleNamespace(sid='5'), 'crash', 'Kalle Rovanperä', 0.0, None, 0.5)
+        tag = self.tv.replay_tag(c, kit)
+        words = json.dumps(tag, ensure_ascii=False)
+        for w in ('REPLAY', 'KALLE ROVANPERÄ', 'ACR', 'BF94FF'):
+            self.assertIn(w, words)
+        heights = [x['h'] for x in tag['c'] if x.get('t') == 'size']
+        self.assertEqual(heights, [self.tv.TAG_H, self.tv.TAG_H])      # (the word's box and the name's: one height)
+        # (a comparison: "NAME VS NAME", red the faster, blue the other)
+        cc = self.tv.Clip(SimpleNamespace(sid='5'), 'compare', 'Ott', 0.0, None, 0.6)
+        cc.cmp = {'names': ['Kalle', 'Ott'], 'sids': ['5', '6']}
+        words = json.dumps(self.tv.replay_tag(cc, kit), ensure_ascii=False)
+        self.assertLess(words.index('KALLE'), words.index('"VS"'))
+        self.assertLess(words.index('"VS"'), words.index('OTT'))
+        self.assertIn('E30613', words)
+        self.assertIn('0A84FF', words)
+        # (a team's tag as the server sends it: its text, not the dict printed whole, 3 Dec 2026)
+        kit['who'] = lambda name, sid: {'country': None, 'team': {'text': 'LTD', 'color': '#7BE07B'}, 'sub': False}
+        words = json.dumps(self.tv.replay_tag(c, kit), ensure_ascii=False)
+        self.assertIn('"LTD"', words)
+        self.assertNotIn("'text'", words)
+        self.assertTrue(all(x['c'].get('sk') == self.tv.TAG_SK for x in tag['c'] if x.get('t') == 'size'))
 
 
 def _node(*a, **k):

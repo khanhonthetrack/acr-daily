@@ -1,0 +1,639 @@
+# The 2x recast, 2 Dec 2026: a third round of calls for what happens on the stage, to twice what there was. No driver
+# named: "they".
+
+## launch | lead | high
+They've dropped the clutch and they're gone!
+Away from the line in style!
+Here comes the first corner already!
+The run has begun!
+Off they fly!
+Big revs, and away!
+That's a rapid start!
+Clean off the line, here we go!
+Gone! Up through the gears!
+And there's the launch!
+They're on the move!
+Out of the start and attacking!
+A tidy launch, here we go!
+Off like a shot!
+The stage is underway!
+Launching into the stage!
+Away, and straight into it!
+And it's game on!
+Here they come off the start!
+And they're racing!
+A lovely clean launch!
+Wheels spinning, and away!
+From zero to flat out!
+Off and running, nicely!
+The clock's on, and so are they!
+Off the start with real purpose!
+Away we go! Let's see what they've got!
+There they go!
+
+## start_line | lead | normal
+Sitting at the start, waiting for the countdown.
+Here's the next car, ready at the line.
+They're at the start, and focused.
+On the line. Just a few moments now.
+Revving at the start.
+Final seconds on the start line.
+They're ready. The clock's about to start.
+Here's our next runner at the start.
+At the start now. Let's see what they can do.
+Waiting for the go.
+Everything's ready at the start.
+Holding at the line.
+On the start line, ready to attack.
+The next challenger is at the start.
+Here they are, on the line.
+
+## stop | lead | high
+They've stopped! What's happened?
+Stopped on the road! Oh no!
+They're stationary out there!
+Something's wrong! They've stopped!
+Stopped! Oh, that's bad news!
+They've pulled up on the stage!
+Hold on, they're stopped!
+They've stopped! Big problem!
+They've lost all momentum! Stopped!
+Oh! They're going nowhere!
+They've stalled out there!
+Uh oh, the car's stopped!
+They're stuck on the stage!
+Oh dear, stopped!
+Not moving! What's gone on?
+They've stopped! Disaster!
+Oh, the run's on hold!
+They've come to a dead stop!
+That's a stop! Oh, no!
+They're stopped on the road, oh dear!
+Halted! Oh, what a shame!
+The car's stopped! Come on!
+Oh, they've ground to a stop!
+Stopped! This is going to hurt!
+
+## big_moment | lead | high
+Oh, that was a real moment!
+Wow, they got away with that!
+That was nearly the ditch!
+Whoa, careful there!
+That's a big slide!
+Ooh, that was close to the edge!
+Huge moment! Still going!
+Oh, that was very scary!
+They were on the grass there!
+Whoa, a near miss!
+That was too fast!
+Ooh, hold on!
+That's a big moment for them!
+Ooh, look at that angle!
+They nearly threw it into the trees!
+Oh! Big, big moment!
+Wow, that was close to disaster!
+That's a scare!
+That was hanging on by a thread!
+Whoa, wild!
+Oh dear, that was messy!
+That was very nearly the end!
+Ooh! Rough!
+They were very lucky there!
+That was a proper fright!
+Ooh, look at the car dance!
+Whoa! Hold on to it!
+That's a heart-in-mouth moment!
+Oh, they've run wide!
+That was a serious moment!
+
+## impact | lead | high
+Oof! A heavy hit!
+Smack! That's a big one!
+They've hit something hard!
+Ouch! That's contact!
+That's a nasty knock!
+Bang! Oh no!
+They've collided with something!
+A big impact there!
+That's a hard hit on the car!
+Thump! Damage, surely!
+Ouch! Into the bank!
+Crunch! That's a hit!
+They've hit it, and hard!
+Ooh, that rattled them!
+That's a heavy impact!
+Oh! They've struck it!
+That'll leave some damage!
+A big knock on the car!
+Wham! That's contact!
+They've hit something! Big moment!
+Oof! That's a bump!
+That's not a gentle tap!
+They've clattered into something!
+That's a heavy blow!
+Oh! A big hit!
+
+## jump | lead | high
+That's flight!
+Over the top and flying!
+Wheels in the air!
+Launching off the crest!
+Up and over, lovely!
+A proper leap!
+That's big!
+Taking off!
+Over the jump, beautifully!
+And off the ground!
+A soaring jump!
+Up, and down, perfectly!
+Off the crest!
+That's a flyer!
+Up they fly!
+Airborne again!
+Look at that jump!
+A great leap!
+
+## moving_again | lead | high
+They've got it moving!
+Back in motion!
+Moving! Phew!
+On the move again!
+They're rolling again!
+Off they go, back in it!
+Underway once more!
+And going again!
+They're back on the road!
+Moving! That's a relief!
+And away they go again!
+Moving at last!
+They've restarted the run!
+And moving!
+Back in it, let's go!
+Away, finally!
+Good! They're moving!
+And off again, good news!
+They're up and running!
+
+## reset | lead | high
+A reset there, costing time!
+They've been reset!
+Reset on the stage!
+That's a reset, unfortunately!
+Back to the road after a reset!
+Reset! They'll lose some time!
+They've needed a reset!
+That's a reset for them!
+Placed back on the road!
+A reset, and they're off again!
+Reset! Not ideal!
+That's going to hurt, a reset!
+Reset, and away again!
+They've reset onto the stage!
+Back on track, but it's cost them!
+Reset! Let's see how they recover!
+They've had to take a reset!
+A reset in that section!
+Reset, and back in the fight!
+There's the reset!
+A costly reset!
+That's a reset, and a delay!
+
+## finish_fastest | lead | peak
+Fastest! They've done it!
+New fastest time! Brilliant!
+Top of the board! Wow!
+That's the quickest time!
+A new leader! Fantastic!
+Fastest time today!
+They've gone to the top!
+That's the new best time!
+Quickest yet! Incredible!
+New benchmark! Amazing!
+They're first! Brilliant drive!
+That's the fastest of all!
+Top time! What a run!
+They've beaten the leader!
+Into first place!
+Fastest! Unbelievable!
+That's the new number one!
+The top spot is theirs!
+They've set the fastest time!
+New leader! What a drive!
+That's the best of the day!
+Fastest time, and it's brilliant!
+First place! Wonderful!
+A new top time!
+
+## colour_finish | colour | normal
+That's a run to be proud of.
+They did well there.
+A nice clean drive.
+Good work. A solid time.
+They'll feel good about that.
+That was nicely judged all the way.
+A tidy finish.
+A steady run, home safely.
+They'll know there's more, but that's good.
+A good effort from start to finish.
+They should be pleased.
+That's a nice, clean result.
+Well done to them.
+A sensible run, nicely done.
+Very good driving, overall.
+They kept it neat. Good job.
+A competent run.
+That's a good, honest time.
+A fine drive.
+A good, clean finish.
+That was a well-managed run.
+Solid stuff.
+That was a strong drive.
+
+## colour_good | colour | high
+That's very quick!
+They're on fire!
+Amazing pace!
+What a split!
+That's sensational!
+Fantastic driving!
+They're really going!
+That's a superb split!
+Great work!
+They're absolutely flying!
+Incredible pace!
+That's top class!
+They're really pushing!
+That's quick! Really quick!
+That's a great time!
+Lovely split!
+Brilliant stuff!
+That's outstanding!
+They mean it today!
+That's seriously fast!
+That's how it's done!
+What a run!
+Superb!
+
+## colour_bad | colour | calm
+That's a bit off the pace.
+They'll be disappointed.
+Not quite there today.
+It's a tough stage for them.
+That's slower than they'd like.
+Some time lost there.
+Not their best section.
+They'll be frustrated.
+That's a difficult one.
+It's not quite working.
+They're struggling a bit.
+That hasn't gone to plan.
+A bit of a setback.
+They'll need more.
+Not the result they hoped for.
+That one hurts.
+It's slipping away a little.
+They'll regroup.
+Not ideal.
+They'll be looking for answers.
+
+## colour_stop | colour | normal
+Something must have gone wrong.
+I hope it's not serious.
+That's worrying.
+Maybe a problem with the car.
+They'll be trying to fix it.
+That's such bad luck.
+Let's hope they can carry on.
+It could be the gearbox.
+Maybe they've stalled.
+That's cruel.
+Rally can be so unkind.
+They'll be gutted.
+Hopefully it's something simple.
+Every second is precious now.
+I really feel for them.
+That's tough to watch.
+Let's hope for good news.
+Come on, get it going.
+That's a real shame.
+Fingers crossed.
+
+## split_fastest_small | lead | high
+Just ahead of the best!
+They're up, by a fraction!
+A tiny bit quicker!
+Up by a sliver!
+Just quicker than the leader!
+That's a small gain!
+Ahead by tenths!
+Just in front!
+A narrow advantage at the split!
+That's quickest, by a nose!
+They've edged ahead!
+A little up on the best!
+Quicker, but only just!
+Ahead at the split! Close!
+Fractionally faster!
+Squeaking ahead!
+Just enough to lead!
+Edging in front at the split!
+
+## split_close | lead | high
+Very little in it!
+That's incredibly close!
+Neck and neck!
+So close to the leader!
+Just a fraction behind!
+Right there with the best!
+That's tight!
+Hardly any gap!
+Close, so close!
+Only tenths in it!
+That's a tight split!
+That's right on it!
+Very close indeed!
+Nothing to separate them!
+
+## split_down_small | lead | normal
+Just a little down.
+Not far behind.
+Down by a little.
+Close, but behind.
+Slightly off the pace.
+Just behind the best.
+A few seconds back.
+Not much in it, but behind.
+A little bit down.
+Close-ish to the best.
+Behind, but still in touch.
+A small gap to close.
+They're just behind.
+A touch off the best.
+Close behind at the split.
+
+## split_down_med | lead | normal
+A decent gap at the split.
+They're a few seconds back.
+That's a fair gap.
+Behind at the split.
+A few seconds down.
+They've dropped some time.
+That's a noticeable deficit.
+Down at the split.
+A few seconds to find.
+Not quite on the pace.
+That's a bit of a gap.
+They're off the lead.
+That's a few seconds behind.
+They're trailing at the split.
+A gap is forming.
+That's slower at the split.
+A bit of work to do.
+
+## final_km | lead | high
+Last kilometer! Come on!
+Into the final stretch!
+Almost at the finish!
+Final push now!
+The line is near!
+Nearly home!
+Last section of the stage!
+Final kilometer, keep it clean!
+Just a little further!
+Home stretch, here we go!
+The finish is coming!
+Final few corners!
+Almost there, almost there!
+Last part, full attack!
+Nearly at the end!
+Push to the line!
+Final run to the finish!
+Not far now!
+The finish beckons!
+
+## flat_out | lead | high
+Full throttle here!
+Pinned to the floor!
+Maximum speed!
+Flat, all the way!
+Going like the wind!
+Top speed now!
+Flat out through here!
+Throttle to the floor!
+Screaming along!
+At full chat!
+Right on the limiter!
+Full attack!
+
+## gaining | lead | high
+They're on the charge!
+Picking up pace!
+Making up ground fast!
+Time coming back!
+They're eating into it!
+Gaining, gaining!
+Faster through here!
+They're pulling time back!
+Picking up time!
+They're reeling in the leader!
+On the up!
+Getting faster!
+Chipping away!
+
+## losing | lead | normal
+They're dropping time here.
+A bit slower now.
+Time's slipping.
+Losing a little ground.
+The clock's not their friend here.
+Slower through this bit.
+They're falling back.
+A few tenths gone.
+Not the quickest here.
+That's a slow section for them.
+Some time lost.
+They're losing touch.
+Off the pace here.
+The deficit's growing.
+They're struggling here.
+A costly section.
+
+## finish_top10 | lead | high
+Top ten! Well done!
+Into the top ten!
+A top ten time!
+They've made the top ten!
+Top ten! Great!
+That's in the top ten!
+A strong top ten finish!
+Top ten, brilliant!
+That's a top ten!
+Top ten! Good drive!
+A top ten result!
+Top ten for them!
+Great run, top ten!
+A top ten place!
+
+## finish_podium | lead | high
+Top three! Fantastic!
+A podium finish!
+They're in the top three!
+Onto the podium!
+That's a podium place!
+A great podium run!
+They've made the top three!
+Top three, well done!
+Excellent, a podium!
+Top three! Wonderful!
+
+## finish_mid | lead | normal
+A middle of the pack time.
+A mid-table finish.
+Right in the pack.
+A solid mid-board time.
+Somewhere in the middle.
+A decent time, mid-table.
+In the middle of the order.
+A respectable run.
+That's mid-pack.
+A mid-table time for them.
+A steady mid-table result.
+A reasonable result.
+
+## colour_fastest | colour | high
+What a drive!
+They were perfect!
+That's the best run of the day!
+Outstanding!
+Absolutely wonderful!
+They nailed every corner!
+That's a special run!
+I'm speechless!
+That was beautiful!
+A stunning drive!
+That's how you do it!
+They've raised the bar!
+That's a perfect run!
+Unbelievable!
+What a performance!
+Superb!
+That's driving at its best!
+Brilliant, just brilliant!
+A dream run!
+That's world class!
+
+## colour_moment | colour | normal
+That was close.
+That gave me a fright.
+They'll feel that one.
+That was right on the edge.
+They were very lucky.
+A bit too much speed there.
+That got my heart going.
+That's a lesson learned.
+They held on, just.
+That could have been worse.
+A scary moment.
+Wow, that was close.
+Good save, though.
+That was nearly the end.
+
+## colour_reset | colour | normal
+That will cost them.
+Unlucky. They'll have to rebuild.
+A reset is never ideal.
+Back on the road, at least.
+They'll need to push to recover.
+That's frustrating.
+Shake it off.
+It happens.
+Time to regroup.
+They'll be annoyed.
+Keep going. There's still time.
+Not the end of the world.
+Let's see how they bounce back.
+Every driver has had one of those.
+
+## colour_impact | colour | normal
+That's a heavy hit.
+I hope nothing's broken.
+That will have hurt the car.
+Ouch. That's a big knock.
+They'll feel that in the steering.
+Let's hope it's just bodywork.
+A nasty bump.
+They'll be checking the gauges now.
+That was a hard one.
+Hopefully the car's still straight.
+That will cost time and maybe more.
+That shook them.
+They'll be lucky to finish without trouble.
+That's a big hit.
+
+## colour_jump | colour | normal
+Lovely jump.
+Very well judged.
+Nice and flat.
+Great technique.
+That's a perfect landing.
+Smooth over the jump.
+They handled that well.
+A confident jump.
+Textbook.
+Beautifully done.
+Well controlled.
+That's how you do it.
+A clean jump.
+Spot on.
+Very nicely done.
+
+## colour_launch | colour | normal
+Nice start.
+A clean launch.
+Good getaway.
+Off to a good start.
+A tidy start.
+Good traction.
+That's a nice start.
+They got away cleanly.
+A confident start.
+Good start.
+Lovely launch.
+A smooth getaway.
+A solid start.
+
+## halfway | lead | normal
+We're at the halfway point.
+That's half of the stage done.
+Halfway now.
+Halfway through.
+Past the midpoint now.
+Half done, half to go.
+The second half starts here.
+That's the halfway mark.
+Into the second half of the stage.
+
+## hairpin | lead | normal
+Round the tight hairpin.
+Slow, slow hairpin.
+Round the tight one.
+Pivot round the hairpin.
+A big handbrake turn.
+Swing it round.
+Into the hairpin, nicely.
+Hairpin, and out.
+Round the slow corner.
+
+## on_for_win | lead | high
+This could be the fastest!
+On course for the top time!
+They're on for first!
+The top spot is in sight!
+This is looking very fast!
+Could this be the new leader?
+They're ahead of the best time!
+A winning pace!
+This could be the run of the day!
+On for the fastest time!
+Top spot is there for the taking!
+The leader's time is under threat!

@@ -111,7 +111,8 @@ PRESETS = {'Alsace': 'AlsaceWeekendShort', 'Greece': 'GreeceWeekendShort', 'Mont
 # country.
 WRCG_RE = re.compile(r'^Wrcg([A-Z][a-z])[A-Za-z0-9]*$')
 WRCG_LOCATIONS = {'Es': 'WrcgSpain', 'Fr': 'WrcgFrance', 'Gr': 'WrcgGreece', 'It': 'WrcgItaly', 'Ke': 'WrcgKenya',
-                  'Mx': 'WrcgMexico', 'De': 'WrcgGermany', 'Pt': 'WrcgPortugal', 'Se': 'WrcgSweden'}
+                  'Mx': 'WrcgMexico', 'De': 'WrcgGermany', 'Pt': 'WrcgPortugal', 'Se': 'WrcgSweden',
+                  'To': 'WrcgCostaBravaRally'}          # (Albert Palahí's Tossa de Mar: his pack's own location)
 
 
 # A community stage built with acr-extrastages (ACR DAILY's London AcrXsLn02r0FullForward, Hattori Rally's Lousã
@@ -121,10 +122,22 @@ WRCG_LOCATIONS = {'Es': 'WrcgSpain', 'Fr': 'WrcgFrance', 'Gr': 'WrcgGreece', 'It
 ACRXS_RE = re.compile(r'^AcrXs([A-Z][a-z]{1,2})(?=[A-Z0-9])[A-Za-z0-9]*$')
 
 
+# A stage ACR Remixer made (REMIX, hardcore.py: SG418302L6000ElatiaFullForward, remix.py) is listed under the
+# location of the stage it was cut from: that location's calendar (checked in the game 2 Dec 2026).
+REMIX_RE = re.compile(r'^SG[A-Za-z0-9]*?(HafrenSouth|HafrenNorth|Elatia|Loutraki|Munster|Saverne|Bollene|Sisteron|'
+                      r'Vargasen|Fredriksberg)(?:Full)?(?:Forward|Reverse)$')
+REMIX_LOCATIONS = {'HafrenSouth': 'Wales', 'HafrenNorth': 'Wales', 'Elatia': 'Greece', 'Loutraki': 'Greece',
+                   'Munster': 'Alsace', 'Saverne': 'Alsace', 'Bollene': 'MonteCarlo', 'Sisteron': 'MonteCarlo',
+                   'Vargasen': 'Sweden', 'Fredriksberg': 'Sweden'}
+
+
 def location_preset(stage_id):
     """A stage's location's 1-day calendar, the preset of its Rally Weekend ('WalesWeekendShort'), or None for a stage
     the app doesn't set up."""
     s = str(stage_id or '')
+    m = REMIX_RE.match(s)
+    if m:
+        return PRESETS[REMIX_LOCATIONS[m.group(1)]]
     m = ACRXS_RE.match(s)
     if m:
         return 'AcrXs%sWeekendShort' % m.group(1)
@@ -134,7 +147,9 @@ def location_preset(stage_id):
     m = WRCG_RE.match(s)
     if m:
         from . import settings                    # (late: settings isn't needed by the rest of this module)
-        loc = (settings.load().get('wrcgLocations') or {}).get(s) or WRCG_LOCATIONS.get(m.group(1))
+        st = settings.load()
+        loc = (st.get('wrcgLocations') or {}).get(s) or (st.get('palahiLocations') or {}).get(s) \
+            or WRCG_LOCATIONS.get(m.group(1))
         return loc + 'WeekendShort' if loc else None
     return None
 LENGTHS = ['Short', 'Medium', 'Long']        # the game's presets for 1, 2 and 3 days (more days: Long)

@@ -19,6 +19,23 @@ class Hat(unittest.TestCase):
         self.assertEqual(n._pov(1, 35500), ['up'])
 
 
+class OneDriverCallAtATime(unittest.TestCase):
+    def test_poll_skips_the_wheel_while_the_scan_is_in_the_driver(self):
+        """4 Dec 2026: joyGetDevCapsW (the scan's thread) and joyGetPosEx (poll) at once crashed in a wheel's driver."""
+        from unittest import mock
+        n = ingamenav.MenuInputs(binds=[])
+        n.winmm = mock.Mock()
+        n.winmm.joyGetPosEx.return_value = 1
+        n.xinput = None
+        n._all_ids = {0: '046d:c24f'}
+        n._joy_at = 1e18                                     # (no scan started from poll)
+        with n._winmm_lock:
+            n.poll()
+        n.winmm.joyGetPosEx.assert_not_called()
+        n.poll()
+        n.winmm.joyGetPosEx.assert_called_once()
+
+
 class Across(unittest.TestCase):
     def ig(self, focus):
         ig = InGameApp.__new__(InGameApp)

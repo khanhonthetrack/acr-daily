@@ -109,7 +109,9 @@ def _tower(w, rows, fol, now, board_entries, codes):
                                   va='c'),
                              _slash(RED, 24, 4),
                              _tower_flag(e.get('country')),
-                             txt(code, 19, 'bold', WHITE, va='c', sp=40), sp(fill=1),
+                             # (a Twitch subscriber's letters in Twitch's purple, back to white once they stop: their look)
+                             txt(code, 19, 'bold', TWITCH if (e.get('look') or {}).get('sub') else WHITE, va='c', sp=40),
+                             sp(fill=1),
                              txt(right, 15, 'semi', SOFT if i else WHITE, va='c')),
                          bg=NAVY, a=NA, p=[8, 3, 10, 3]))
     if rows:
@@ -120,17 +122,31 @@ def _tower(w, rows, fol, now, board_entries, codes):
             on = fol is not None and d is not None and d.id == fol.id
             place = w.running_place(at.get('gap'))
             g = at.get('gap')
+            sub = _is_sub(w, r, board_entries)
             lines.append(box(row(size(box(txt('%d' % place if place else '–', 16, 'bold', WHITE if on else NAVY, j=1),
                                           bg=NAVY if on else 'C9D1E0', al='c', va='c'), w=pw, h=26, va='c'),
                                  _slash(WHITE if on else RED, 24, 4),
                                  _tower_flag(r.get('country')),
-                                 txt(codes.get(('l', k)) or '???', 19, 'bold', WHITE, va='c', sp=40), sp(fill=1),
+                                 # (followed, on red: white letters, a purple mark before them, readable)
+                                 size(box(None, bg=TWITCH), w=4, h=18, va='c', pad=[0, 0, 6, 0]) if sub and on else None,
+                                 txt(codes.get(('l', k)) or '???', 19, 'bold', TWITCH if sub and not on else WHITE, va='c',
+                                     sp=40), sp(fill=1),
                                  txt(_gap_s(g) if g is not None else ('%.1f km' % at['km'] if at.get('km') else ''), 15,
                                      'semi', WHITE if on else (SLOW if (g or 0) > 0 else FAST) if g is not None else SOFT,
                                      va='c', lv=True)),
                              bg=RED if on else NAVY, a=1.0 if on else NA, p=[8, 3, 10, 3]))
         lines.append(size(box(None, bg=RED), h=3))
     return size(col(*lines), w=TOWER_W)
+
+
+def _is_sub(w, r, board_entries):
+    """An ON STAGE row's driver a Twitch subscriber (who_facts; their look on the board or the live list, else their
+    driver page once fetched)."""
+    try:
+        d = r.get('driver')
+        return who_facts(w, r.get('name'), getattr(d, 'sid', None), board_entries)['sub']
+    except Exception:
+        return False
 
 
 def _bug(w, now, following=True, anyone=True):
@@ -440,12 +456,43 @@ def team_text(tag, most=6):
     return raw.strip()[:most].upper()
 
 
+TWITCH = 'BF94FF'     # a Twitch subscriber's name on TV (Twitch's purple, light enough on the navy; the site's color:twitch)
+
+
+def who_facts(w, name, sid, entries=None, held=None):
+    """A driver as TV shows them: {'country', 'team' (their tag), 'sub' (a Twitch subscriber of ACR DAILY now: their
+    look's 'sub', server shop.js lookOf, gone when they stop)}. From the board, their driver page, the live list."""
+    held = held if held is not None else (w.held() or {})
+    if entries is None:
+        entries = list(((held.get('board') or {}).get('entries')) or ())
+    n = (name or '').strip().lower()
+    country, team, look = None, None, None
+    for e in entries:
+        if (e.get('steamId') and sid and str(e.get('steamId')) == str(sid)) or (n and (e.get('name') or '').strip().lower() == n):
+            country, look = e.get('country'), e.get('look') or {}
+            team = look.get('tag') or None
+            break
+    prof = w.profile(sid) if sid and hasattr(w, 'profile') else None   # (their driver page, fetched once: team and flag)
+    if prof:
+        country = country or prof.get('country')
+        team = team or ((prof.get('look') or {}).get('tag')) or None
+        if prof.get('look') is not None:          # (the page's look is the newest: a sub ended shows there first)
+            look = prof.get('look') or {}
+    for x in held.get('live') or ():
+        if n and (x.get('name') or '').strip().lower() == n:
+            country = country or x.get('country')
+            if look is None:
+                look = x.get('look') or {}
+            break
+    return {'country': country, 'team': team, 'sub': bool((look or {}).get('sub'))}
+
+
 def _fit(name, most=18):
     name = (name or '').upper()
     return name if len(name) <= most else name[:most - 1].rstrip() + '…'
 
 
-def _driver_bar(w, fol, now, codes, country, team=None, car_id=None, pop_below=False):
+def _driver_bar(w, fol, now, codes, country, team=None, car_id=None, pop_below=False, sub=False):
     at = w.where(fol, now) or {}
     splits = w.splits_of(fol, now)
     g = at.get('gap')
@@ -464,12 +511,19 @@ def _driver_bar(w, fol, now, codes, country, team=None, car_id=None, pop_below=F
         tbg, tfg = tag_colours(team)
         team_box = box(txt(team_text(team), 15, 'bold', tfg, sp=40), bg=tbg, p=[8, 2, 8, 2], va='c',
                        pad=[0, 0, 12, 0])
+    nsz = 30 if len(fol.name or '') <= 12 else 24
+    # (the car's name as long as the bar has room for: "PEUGEOT 306 II MAXI K..." cut at 22 letters with room left,
+    # the TV watches of 2 and 3 Dec 2026; the room: the bar less the name, team, flag, gap and clock, ~0.62 em a letter)
+    used = 16 * 2 + 10 + 14 + (len(team_text(team)) * 10 + 28 if team_box else 0) + \
+        len(_fit(fol.name)) * nsz * 0.62 + 14 + 36 + 14 + 14 + 110 + 8 + 190
+    car_most = max(14, min(40, int((BAR_W - used - 20) / (15 * 0.66))))
     name = row(size(box(None, bg=RED), w=10, h=44, sk=-18, va='c'), sp(14), team_box,
                # (a long name smaller, then cut: SARUKAISEKI031 pushed the time off the bar, 22 Nov 2026)
-               txt(_fit(fol.name), 30 if len(fol.name or '') <= 12 else 24, 'bold', WHITE, va='c', sp=30),
+               # (a Twitch subscriber's in Twitch's purple: the user, 3 Dec 2026)
+               txt(_fit(fol.name), nsz, 'bold', TWITCH if sub else WHITE, va='c', sp=30),
                sp(14), _flag(country), sp(fill=1),
                # (the car's name only: no maker's logo, the user 24 Nov 2026 "remove the logos")
-               txt(_fit(fol.car or '', 22), 15, 'bold', SOFT, va='c', sp=40), sp(14), gap_box, sp(8),
+               txt(_fit(fol.car or '', car_most), 15, 'bold', SOFT, va='c', sp=40), sp(14), gap_box, sp(8),
                size(box(txt(_clock(at.get('ms')), 34, 'bold', WHITE, j=1), bg=RED, p=[14, 0, 14, 0], va='c', al='c', sk=-8),
                     w=190, h=50),
                pad=[16, 8, 16, 10])
@@ -485,10 +539,13 @@ def _driver_bar(w, fol, now, codes, country, team=None, car_id=None, pop_below=F
     parts = [(label, val) for label, val in ((_('WORLD'), '#%d' % f['rank'] if f.get('rank') else None),
                                              (_('RATING'), str(f['rating']) if f.get('rating') else None),
                                              (_('RACES'), str(f['races']) if f.get('races') else None)) if val]
-    if parts:
+    if parts or sub:
         cells = []
         for label, val in parts:
             cells += [txt(label, 12, 'bold', SOFT, sp=160, va='c'), sp(6), txt(val, 16, 'bold', WHITE, va='c'), sp(22)]
+        if sub:                                      # (next to the ranking: "TWITCH SUBSCRIBER", in its purple)
+            cells += [size(box(None, bg=TWITCH, r=2), w=8, h=8, va='c'), sp(7),
+                      txt(_('TWITCH SUBSCRIBER'), 12, 'bold', TWITCH, sp=160, va='c'), sp(22)]
         stats = row(sp(38), *cells[:-1], va='c', pad=[16, 0, 16, 10])
     bar = box(col(top, name, stats), bg=NAVY, a=NA, r=4)
     # a split just passed: its time a moment over the bar
@@ -625,6 +682,7 @@ def _stage_map(w):
 # screen"; 10 s before: the page had gone before its names were said)
 STUDIO_PAGE_S = 20.0
 STUDIO_HOLD_MAX_S = 25.0           # (held past its length while they talk: this much more at most)
+STUDIO_TAIL_S = 5.0                # (and once they stop, this much more: the page not gone with its last word)
 STUDIO_W = 1040
 SEC_W, SEC_H = 1000, 430           # a key section's whiteboard (watchstudio.section_png)
 
@@ -853,6 +911,46 @@ def _tricky_window(v, an, age, fol, codes):
     return row(size(window, w=POP_W), sp(w=slide, h=1))
 
 
+def _compare_window(c, now):
+    """TV's comparison of two runs (tvshow.Director.compare): the stretch's picture, each one's line in its colour, the
+    two cars on them where they are now (the replay's clock), the metres between them, then their times through it."""
+    from . import tvshow, watchstudio
+    cm = c.cmp
+    pic = cm.get('pic')
+    sec = cm['sec']
+    t = max(0.0, c.driver.clock(now) - cm['at0'])
+    cols = [watchstudio.hexc(x) for x in tvshow.CMP_COLOURS]     # (red the faster, blue the other)
+    taken = set()
+    codes = [_code(n, taken) for n in cm['names']]
+    ta, tb = cm['times']
+    where = [watchstudio.track_at(tk, t) for tk in (pic or {}).get('tracks') or []]
+    through = t >= tb
+
+    def line(i):
+        tt = cm['times'][i]
+        done = t >= tt
+        if i == 1 and done:
+            right, fg = _gap_s(tb - ta, 2), SLOW
+        elif i == 1 and len(where) == 2 and where[0] and where[1] and not through:
+            d = where[0][2] - where[1][2]
+            right, fg = ('%.0f m' % d if d >= 1 else ''), SLOW
+        else:
+            right, fg = '', SOFT
+        return row(size(box(None, bg=cols[i]), w=12, h=12, va='c'), sp(8),
+                   txt(_fit(cm['names'][i], 20), 17, 'bold', WHITE, va='c'), sp(10),
+                   txt('%.2f s' % (tt / 1000.0) if done else '', 16, 'semi', SOFT, va='c'), sp(fill=1),
+                   txt(right, 16, 'bold', fg, va='c'), pad=[0, 3, 0, 0])
+    head = box(row(txt(_('LINE COMPARISON'), 14, 'bold', WHITE, sp=140, va='c'), sp(fill=1),
+                   txt(_('%.1f – %.1f km') % (sec['km0'], sec['km1']), 14, 'bold', WHITE, va='c')),
+               bg=RED, p=[12, 5, 12, 5])
+    picture = _cars_over(pic, codes, cols, t, tvshow.CMP_W, tvshow.CMP_H, tags=(0, 1)) if pic else None
+    body = box(col(box(picture, p=[0, 6, 0, 2]) if picture else None, line(0), line(1),
+                   txt(_('Lines drawn wider than the road: the difference shows.'), 12, 'semi', SOFT,
+                       pad=[0, 4, 0, 0])),
+               bg=NAVY, a=NA, p=[12, 4, 12, 8])
+    return size(col(head, body), w=tvshow.CMP_W + 24)
+
+
 def _sectors_page(an):
     """Each leader's time between the splits, the fastest of each sector in red."""
     rows, best = an['sectors'], an['best']
@@ -907,16 +1005,23 @@ def _studio(w, entries, now, why=None):
             pos -= lens[k]
             k += 1
         return turn, k, pos
-    # the studio's own clock: held on a page's last moment while the commentator talks about it (broadcastfeed.talking)
+    # the studio's own clock: held on a page's last moment while the commentator talks about it (_talking)
     # (not shown a while, a car followed meanwhile: on from where it was)
     last, vt = w.__dict__.get('_st_last'), w.__dict__.get('_st_vt')
     t = now if vt is None else vt + (now - last if now - last <= 5.0 else 0.0)
     hf = w.__dict__.get('_st_hold_from')
-    if vt is not None and at(t)[:2] != at(vt)[:2] and (_talking() or _studio_talk()) and \
-            (hf is None or now - hf < STUDIO_HOLD_MAX_S):
+    turning = vt is not None and at(t)[:2] != at(vt)[:2]
+    if turning and (_talking() or _studio_talk()) and (hf is None or now - hf < STUDIO_HOLD_MAX_S):
         if hf is None:
             w._st_hold_from = now
         t = vt                                           # (the page stays while they talk it through)
+    elif turning and hf is not None and now - hf < STUDIO_HOLD_MAX_S:
+        # (held while they talked: a moment more once they stop. Its call came last, after Jimmie, and the next page
+        # was up 3 s later - "Here's where the fastest drivers commit." / "Here's the full stage.", TV 3 Dec 2026)
+        w._st_hold_from, w._st_tail = None, now + STUDIO_TAIL_S
+        t = vt
+    elif turning and now < (w.__dict__.get('_st_tail') or 0.0):
+        t = vt
     else:
         w._st_hold_from = None
     w._st_last, w._st_vt = now, t
@@ -957,7 +1062,8 @@ def _studio(w, entries, now, why=None):
             lines.append(box(row(size(box(txt('%d' % (i + 1), 18, 'bold', NAVY if i else WHITE, j=1),
                                           bg=WHITE if i else RED, al='c', va='c'), w=38, h=32, va='c'), sp(18),
                                  f if f is not None else sp(33), sp(14),
-                                 txt(_fit(e.get('name') or '', 26), 20, 'bold', WHITE, va='c', fill=1),
+                                 txt(_fit(e.get('name') or '', 26), 20, 'bold',
+                                     TWITCH if (e.get('look') or {}).get('sub') else WHITE, va='c', fill=1),
                                  size(row(tb, sp(fill=1)) if tb else sp(), w=110),
                                  size(txt(_fit(e.get('car') or '', 22), 15, 'semi', SOFT, va='c'), w=230)
                                  if len(cars) > 1 else None,
@@ -1068,92 +1174,9 @@ def _tv_notice(n):
                     box(txt(sub, 18, 'semi', WHITE), bg=NAVY, a=NA, p=[20, 10, 20, 10])), w=640)
 
 
-# ---------------------------------------------------------------------- what the screen shows, for the commentator
-def _s(v, d=3):
-    return ('%.' + str(d) + 'f') % (v / 1000.0)
-
-
-def screen_car(w, fol, now, entries):
-    """A car followed, as the commentator reads it (server commentary.js screenOf): who, which stage, the camera, where
-    they are and their pace; the tricky stretch's window when it shows."""
-    at = w.where(fol, now) or {}
-    ch = w.ch() or {}
-    facts = []
-    if watch_mod.before_start(fol):
-        facts.append('at the start line, about to go')
-    elif at.get('progress') is not None:
-        km = at.get('km') or 0.0
-        facts.append(('%.1f km in, of %.1f km' % (km, ch['lengthM'] / 1000.0)) if ch.get('lengthM') else
-                     '%d%% of the stage done' % round(at['progress'] * 100))
-        if at.get('ms') is not None:
-            facts.append('stage clock %s' % fmt_ms(at['ms'], 1))
-        if at.get('gap') is not None:
-            g = at['gap']
-            facts.append('%s s %s on the leader\'s pace here' % (_s(abs(g)), 'down' if g > 0 else 'up'))
-            place = w.running_place(g)
-            if place:
-                facts.append('on course for P%d' % place)
-    if entries and (entries[0].get('name') or '').strip().lower() == (fol.name or '').strip().lower():
-        facts.append('already holds the fastest time today')
-    out = {'kind': 'car', 'slot': w.slot, 'driver': fol.name or '', 'shot': w.shot, 'facts': facts}
-    for v in (w.__dict__.get('_tricky') or {}).values():
-        if v and v.get('state') == 'ready' and v.get('vs') and v.get('name') == fol.name and \
-                now - v['at'] < _pop_len(v):
-            gap = v['vs']['gap']
-            out['tricky'] = {'stretch': '%.1f to %.1f km' % (v['sec']['km0'], v['sec']['km1']),
-                             'vsLeader': '%s s %s' % (_s(abs(gap), 1), 'slower' if gap > 0 else 'faster')}
-    return out
-
-
-def screen_studio(w, page, entries, an, sec):
-    """The studio's page shown, its content as the commentator reads it."""
-    facts, section = [], None
-    if page == 'top':
-        lead = entries[0]['totalMs'] if entries else 0
-        for i, e in enumerate(entries[:6]):
-            facts.append('P%d %s %s%s' % (i + 1, e.get('name') or '', fmt_ms(e['totalMs'], 1),
-                                          ' (+%s s)' % _s(e['totalMs'] - lead) if i else ''))
-        facts.append('%d drivers on the board' % len(entries))
-    elif page == 'lines' and sec:
-        section = '%.1f-%.1f km' % (sec['km0'], sec['km1'])
-        facts.append('the stretch from %.1f to %.1f km: the top drivers %.1f s apart here' %
-                     (sec['km0'], sec['km1'], sec['spread'] / 1000.0))
-        try:
-            times = sorted(((r[0].get('name') or '', t) for r, t in zip(an['runs'], sec.get('times') or ())
-                            if t is not None), key=lambda x: x[1])
-            if times:
-                facts.append('quickest through it: %s' % ', '.join('%s %s s' % (n, _s(t, 1)) for n, t in times[:4]))
-        except Exception:
-            pass
-    elif page == 'sectors' and an:
-        for j, i in enumerate(an['best']):
-            try:
-                r = an['sectors'][i]
-                facts.append('sector %d fastest: %s %s' % (j + 1, r['entry'].get('name') or '',
-                                                             fmt_ms(r['sectors'][j], 1)))
-            except (IndexError, KeyError, TypeError):
-                pass
-    else:
-        ch = w.ch() or {}
-        facts += [x for x in ('%s, %s' % (stage_name(ch), ch.get('rally') or ''),
-                              ('%.1f km' % (ch['lengthM'] / 1000.0)) if ch.get('lengthM') else '',
-                              ch.get('surface') or '', ch.get('car') or '', conditions(ch) if ch else '',
-                              ('best %s by %s' % (fmt_ms(entries[0]['totalMs'], 1), entries[0].get('name') or ''))
-                              if entries else 'nobody has a time yet') if x]
-    out = {'kind': 'studio', 'slot': w.slot, 'page': page, 'facts': facts}
-    if section:
-        out['section'] = section
-    return out
-
-
-def _tell_screen(a, w, screen):
-    """For the commentator (broadcastfeed.py -> the website): only a daily's, only while the stream's overlay runs."""
-    if a.s.get('streamOverlay') and w.kind == 'daily':
-        from . import broadcastfeed
-        broadcastfeed.set_screen(screen)
-
-
-CAPTION_W = 520                    # the commentators' words, bottom left above the ACR DAILY mark
+MIDDLE_ABOVE = 310                 # TV's middle windows (the drivers' poll): their foot this high, over the dash and
+                                   # the driver bar (those ~295 of the 1080 on the user's 3440 x 1440, 2 Dec 2026)
+CAPTION_W = 520                   # the commentators' words, bottom left above the ACR DAILY mark
 
 
 def _caption(a, now=None):
@@ -1175,8 +1198,8 @@ def _caption(a, now=None):
 
 
 def _talking():
-    from . import broadcastfeed, commentator
-    return broadcastfeed.talking() or commentator.talking()
+    from . import commentator
+    return commentator.talking()
 
 
 def _studio_talk():
@@ -1318,28 +1341,16 @@ def overlay(ig):
         n = (r['name'] or '').strip().lower()
         codes[('l', k)] = by_name.get(n) or _code(r['name'], taken)
         by_name[n] = codes[('l', k)]
-    country, team = None, None
+    country, team, sub = None, None, False
     if fol is not None:
         n = (fol.name or '').strip().lower()
         codes['fol'] = by_name.get(n) or _code(fol.name, taken)
-        for e in entries:
-            if (e.get('steamId') and e.get('steamId') == getattr(fol, 'sid', None)) or (e.get('name') or '').strip().lower() == n:
-                country = e.get('country')
-                team = ((e.get('look') or {}).get('tag')) or None
-                break
-        prof = w.profile(getattr(fol, 'sid', None))      # (their driver page, fetched once: team and flag)
-        if prof:
-            country = country or prof.get('country')
-            team = team or ((prof.get('look') or {}).get('tag')) or None
-        if not country:
-            for x in held.get('live') or ():
-                if (x.get('name') or '').strip().lower() == n:
-                    country = x.get('country')
-                    break
+        f = who_facts(w, fol.name, getattr(fol, 'sid', None), entries, held)
+        country, team, sub = f['country'], f['team'], f['sub']
 
     if a.s.get('streamOverlay'):                 # (the overlay for OBS from this PC: broadcastfeed.py)
         from . import broadcastfeed
-        if broadcastfeed.start(a.api.site, lambda: a.s.get('token')):
+        if broadcastfeed.start(a.api.site):
             broadcastfeed.publish(w, fol, w.where(fol, now) if fol is not None else None,
                                   fol.dash_at(now) if fol is not None else None, country, team)
     g = w.graphics
@@ -1352,12 +1363,6 @@ def overlay(ig):
     from . import ig_rtv
     mv = (ig_tv.notice(a) or ig_rtv.notice(a)) if getattr(w, 'tv', False) else None
     move = _tv_notice(mv)
-    if mv:
-        _tell_screen(a, w, {'kind': 'move', 'slot': w.slot, 'to': mv['to'], 'driver': mv.get('name') or ''})
-    elif fol is not None:
-        _tell_screen(a, w, screen_car(w, fol, now, entries))
-    else:
-        _tell_screen(a, w, None)                  # (the studio's page, below, when it shows)
     from . import commentator, tvshow
     kit = {'box': box, 'col': col, 'row': row, 'sp': sp, 'size': size, 'stack': stack, 'txt': txt, 'img': img,
            'NAVY': NAVY, 'RED': RED, 'WHITE': WHITE, 'SOFT': SOFT, 'stage_name': stage_name}
@@ -1368,12 +1373,19 @@ def overlay(ig):
         return col(sp(fill=1), row(sp(fill=1), move, sp(fill=1)), sp(fill=1))
     if g == 'off':
         return col(sp(fill=1), row(menu, sp(fill=1)) if menu else None)
+    # (the REPLAY bug says whose run: their flag, name, team; a Twitch subscriber's name in purple)
+    kit.update(who=lambda nm, sid: who_facts(w, nm, sid, entries, held), flag=_flag, TWITCH=TWITCH)
     bug, wipe = tvshow.replay_bug(w, now, kit)      # (TV's replay: the REPLAY bug, the wipe in and out)
     if bug is not None:
         # TV's replay on screen: REPLAY alone, nothing else over it, the times, the splits and the tower back with the
         # live stage (the user, 1 Dec 2026: "During replay maybe lets remove all overlays ... bring back when it goes
-        # back to live")
-        clean = col(row(sp(fill=1), bug, sp(fill=1)), sp(fill=1))
+        # back to live"); two runs compared: their lines' window, bottom right
+        clip = tvshow.director.clip
+        try:
+            cmpw = _compare_window(clip, now) if clip is not None and clip.cmp else None
+        except Exception:
+            cmpw = None
+        clean = col(row(sp(fill=1), bug, sp(fill=1)), sp(fill=1), row(sp(fill=1), cmpw) if cmpw else None)
         if wipe is not None:
             return stack(dict(clean, al='f', va='f'), dict(wipe, al='f', va='f'))
         return clean
@@ -1417,18 +1429,21 @@ def overlay(ig):
         for c in held.get('cars') or ():           # (an event of many cars: the followed one's own)
             if fol.car and (c.get('name') or '').lower() == fol.car.lower():
                 car_id = c.get('id') or car_id
-        bottom = row(corner, sp(fill=1), _dash(dash, car_id), sp(20), _driver_bar(w, fol, now, codes, country, team, car_id),
+        bottom = row(corner, sp(fill=1), _dash(dash, car_id), sp(20), _driver_bar(w, fol, now, codes, country, team, car_id, sub=sub),
                      va='b')
     else:
         waiting = w.why_waiting(rows)
-        if not any(r.get('driver') for r in rows) and g == 'full':
-            # (nobody to show: the studio in the middle of the screen, the classification and the stage in turn)
-            mid = row(sp(fill=1), _studio(w, entries, now, waiting), sp(fill=1))
-            page, sec = w.__dict__.get('_studio_now') or (None, None)
-            if page:
-                _tell_screen(a, w, screen_studio(w, page, entries, _analysis(w, entries), sec))
-            studio = col(row(sp(fill=1), _bug(w, now, False, bool(rows))), sp(fill=1), mid, sp(fill=1),
-                         row(corner, sp(fill=1), va='b'))
+        if (not any(r.get('driver') for r in rows) or getattr(w, 'start_parked', False)) and g == 'full':
+            # (nobody to show: the studio in the middle of the screen, the classification and the stage in turn; the
+            # drivers' poll in its place while the booth talks it through: it was said over the results page with no
+            # poll on screen, the user, 4 Dec 2026)
+            poll = tvshow._middle_right(a, w, now, kit) if getattr(w, 'tv', False) else None
+            mid = row(sp(fill=1), poll if poll is not None else _studio(w, entries, now, waiting), sp(fill=1))
+            # (a driver's team radio over the studio too: a message recalled in a quiet moment had no card, the user,
+            # 2 Dec 2026: "if commentars recall a voice message, let it show team radio - it doesnt show yet")
+            studio = col(row(sp(fill=1), col(_bug(w, now, False, bool(rows)),
+                                             sp(h=12) if radio_card is not None else None, radio_card, al='r')),
+                         sp(fill=1), mid, sp(fill=1), row(corner, sp(fill=1), va='b'))
             if wipe is not None:                   # (a run looked back at: its wipe in, before the cut; out, after)
                 return stack(dict(studio, al='f', va='f'), dict(wipe, al='f', va='f'))
             return studio
@@ -1436,7 +1451,13 @@ def overlay(ig):
                        bg=NAVY, a=NA, p=[22, 14, 22, 14], va='b')
         # (in the middle of the screen, the corner beside it not pushing it over)
         bottom = stack(row(corner, sp(fill=1), va='b', al='f'), row(sp(fill=1), wait_box, sp(fill=1), va='b', al='f'))
-    whole = col(top, sp(fill=1), tvshow.middle(a, w, now, kit), bottom)
+    whole = col(top, sp(fill=1), bottom)
+    mid = tvshow.middle(a, w, now, kit)
+    if mid is not None:
+        # (its own layer, just above the bottom row: in the column it took its height from the screen and pushed the
+        # dash and the driver bar off the bottom edge, the user's TV, 2 Dec 2026)
+        whole = stack(dict(whole, al='f', va='f'),
+                      dict(col(sp(fill=1), mid, sp(h=MIDDLE_ABOVE)), al='f', va='f'))
     if wipe is not None:
         return stack(dict(whole, al='f', va='f'), dict(wipe, al='f', va='f'))
     return whole
@@ -1640,7 +1661,7 @@ def _ranked_held(a, key, no):
     return held
 
 
-def _fetch_routes(ig, key, no):
+def _fetch_routes(ig, key, no, crew=None):
     """The routes of a ranked session's stages from `no` on, not fetched yet (its view has none; without one WATCH
     can't tell where the car is: no stage clock, no splits, no finish call, ranked TV 1 Dec 2026), fetched in a thread,
     then start_ranked again. -> True when that is under way."""
@@ -1658,7 +1679,7 @@ def _fetch_routes(ig, key, no):
                 cache[track] = api.route(track)
             except Exception:
                 cache[track] = None              # (none: watched without it, as before)
-        _c().ui(a.root, lambda: start_ranked(ig, key, no, routes_ready=True))
+        _c().ui(a.root, lambda: start_ranked(ig, key, no, routes_ready=True, **({'crew': crew} if crew else {})))
     import threading
     threading.Thread(target=go, daemon=True, name='ranked-routes').start()
     return True
@@ -1669,16 +1690,30 @@ def _c():
     return app
 
 
-def start_ranked(ig, key, no, routes_ready=False):
+def start_ranked(ig, key, no, routes_ready=False, crew=None):
     """RANKED TV's WATCH (ig_rtv.py): session `key`'s stages from no on set up as one rally (NEXT STAGE moves on: drive.lua
-    next_stage), WATCH on stage no as TV (the director, AUTO cameras, the studio's pages, the booth)."""
+    next_stage), WATCH on stage no as TV (the director, AUTO cameras, the studio's pages, the booth). crew: a CUSTOM crew
+    event's co-driver (customcrew.py), {'driver': their driver's Steam id, 'notes': the stage's notes}: their driver's car
+    only, from inside, the notes over it (no TV)."""
     a = ig.app
     from . import ingamedrive, saveslot
-    if not routes_ready and _fetch_routes(ig, key, no):
+    if not routes_ready and _fetch_routes(ig, key, no, crew):
         return                            # (its stages' routes on their way: this again once they're here)
     held = _ranked_held(a, key, no)
     if held is None:
         ig.say(_('WATCH'), [_("This stage can't be watched from here.")])
+        return
+    if crew:                              # (a crew's co-driver: this stage only, their driver's car)
+        held['crew'] = dict(crew)
+        ch = held['ch']
+        try:
+            setup = watch_setup(ch, ch['carId'], None)
+        except (saveslot.SaveError, KeyError, ValueError):
+            ig.say(_('WATCH'), [_("This stage can't be watched from here.")])
+            return
+        from . import customcrew
+        customcrew.begin(a, key, no, crew)
+        _when_ready(ig, lambda: _go(ig, setup, ch, lambda: a.watch.start('event', no, event=held, prefer=crew.get('driver'))))
         return
     stages = []
     n = held['ranked']['stages'] or no
@@ -1715,6 +1750,8 @@ def rewatch_ranked(a, key, no):
     held = _ranked_held(a, key, no)
     if held is not None:
         _as_tv(a, 'event', no, held)
+        if callable(getattr(a.watch, 'next_stage', None)):
+            a.watch.next_stage()              # (the menus between the stages: not WATCH left, ig_tv._rewatch)
 
 
 def start_event(ig, x):

@@ -509,6 +509,10 @@ class Api:
     def copilot_leave(self, lobby_id):
         return self._req('POST', '/api/copilot/lobbies/%d/leave' % int(lobby_id), {}, auth=True)
 
+    def copilot_alone(self, lobby_id):
+        """DRIVE ALONE: my lobby's stage started with nobody joined (the notes from a phone: the lobby's QR, or none)."""
+        return self._req('POST', '/api/copilot/lobbies/%d/alone' % int(lobby_id), {}, auth=True)
+
     def copilot_live(self, body):
         """The crew driver's position on the stage, for the website's CODRIVER DAILY map (src/copilot.js postLive)."""
         return self._req('POST', '/api/copilot/live', body, auth=True, timeout=6)
@@ -516,6 +520,34 @@ class Api:
     def copilot_signal(self, lobby_id, data):
         """My side's details for the direct link between the two apps (copilotlink.py)."""
         return self._req('POST', '/api/copilot/lobbies/%d/signal' % int(lobby_id), {'data': data}, auth=True, timeout=6)
+    # ---------------------------------------------------------------- REMIX (server src/hardcore.js)
+    def hardcore(self, date=None):
+        """The day: {on, name, rules, reward, ready, remixer, go (mine), revealed, stage (once revealed), drivers}."""
+        return self._req('GET', '/api/hardcore' + ('?date=' + date if date else ''), auth=True, timeout=8)
+
+    def hardcore_board(self, date=None):
+        """{entries: [{rank, status, totalMs, gapMs, steamId, name...}], drivers, finished, dnfs, stage?}."""
+        return self._req('GET', '/api/hardcore/board' + ('?date=' + date if date else ''), auth=True, timeout=8)
+
+    def hardcore_start(self):
+        """My one go: -> {go, ch (the stage: its remixer numbers in ch.remix)}."""
+        return self._req('POST', '/api/hardcore/start', {}, auth=True, timeout=10)
+
+    def hardcore_release(self, reason):
+        """The stage couldn't be made here: my go back."""
+        return self._req('POST', '/api/hardcore/release', {'reason': str(reason)[:200]}, auth=True, timeout=10)
+
+    def hardcore_run(self, result):
+        return self._req('POST', '/api/hardcore/runs', dict(result, appVersion=__version__), auth=True, timeout=15)
+
+    def hardcore_route(self, date, route):
+        """The stage's centre line as made here ([[x, z]...]), for the website's map (the first one sent stays)."""
+        return self._req('POST', '/api/hardcore/route', {'date': date, 'route': route}, auth=True, timeout=15)
+
+    def hardcore_live(self, body):
+        """My position on my go's stage, for the website's live map ({challengeId, x, z, progress, totalMs, ...})."""
+        return self._req('POST', '/api/hardcore/live', body, auth=True, timeout=6)
+
     # ---------------------------------------------------------------- CASUAL (server src/casual.js)
     def casual(self):
         """Open lobbies and mine: {'on', 'lobbies', 'lobby'}."""
@@ -657,6 +689,26 @@ class Api:
         return self._req('POST', '/api/liverallies/%s/%d/chat' % (series, int(starts)), {'body': body}, auth=True,
                          timeout=8)
 
+    def live_custom(self, series, starts, action, body):
+        """A CUSTOM event's session (series 'cu<id>'): 'signup' {car, role: driver / codriver, code: a private one's},
+        'ask' / 'answer' {steamId, accept} (a crew: a driver and a co-driver), 'unpair' -> the session as live_session."""
+        return self._req('POST', '/api/liverallies/%s/%d/%s' % (series, int(starts), action), body or {}, auth=True,
+                         timeout=10)
+
+    def custom_events(self):
+        """MULTIPLAYER > CUSTOM: {now, upcoming: [{id, key, name, owner, starts, phase, rally, stages, car, carClass, cars,
+        crew, public, maxDrivers, signups, myRole, ...}], recent: [... winner, me]} (server src/customevents.js)."""
+        return self._req('GET', '/api/custom', auth=True, timeout=10)
+
+    def custom_event(self, event_id, code=None):
+        """One custom event (a private one: with its code): as custom_events' rows, its stages once shown."""
+        q = '?code=%s' % urllib.parse.quote(code) if code else ''
+        return self._req('GET', '/api/custom/%d%s' % (int(event_id), q), auth=True, timeout=10)
+
+    def custom_by_code(self, code):
+        """A private custom event's {id, starts, code} from its code (ApiError 404: none)."""
+        return self._req('GET', '/api/custom/code?code=%s' % urllib.parse.quote(code or ''), auth=True, timeout=10)
+
     def live_withdraw(self, series, starts):
         return self._req('POST', '/api/liverallies/%s/%d/withdraw' % (series, int(starts)), {}, auth=True, timeout=10)
 
@@ -691,6 +743,14 @@ class Api:
         'status', 'retired'}), or {'status': 'dnf', 'reason'} without it (server leaguesapi.js missed)."""
         return self._req('POST', '/api/events/%d/missed' % int(event_id), {'no': no, 'reason': reason}, auth=True)
 
+    def league_ignored(self, event_id, body):
+        """A stage judged "doesn't count" here (leagueui._league_report_ignored): {no, code, reason, detail} -> the
+        server's answer, or None when it didn't get there (a server from before 0061 says 404: nothing lost)."""
+        try:
+            return self._req('POST', '/api/events/%d/ignored' % int(event_id), body, auth=True, timeout=10)
+        except ApiError:
+            return None
+
     def league_dnf(self, event_id, no, reason, damage=None, car_state=None):
         body = {'no': no, 'reason': reason}
         if isinstance(damage, dict):                 # (the car where it ended: kept for a DNF the stewards take back)
@@ -710,6 +770,21 @@ class Api:
         if q is not None and a is not None:
             body.update(q=q, a=int(a))
         return self._req('POST', '/api/comments', body, auth=True)
+
+    def stage_vote(self, on, score):
+        """My score, 1 to 10, of the stage of a run of mine (on: as comment's, or REMIX's 'hc:2026-12-03'): {stage,
+        track, score, n, avg}. Given again: the new one in its place (server src/stagevotes.js; the ranking on
+        /remixer)."""
+        return self._req('POST', '/api/stages/vote', {'on': on, 'score': int(score)}, auth=True)
+
+    def remixer(self):
+        """ACR Remixer's ranking (the website's /remixer, COMMUNITY > ACR REMIXER in the game: ig_remixer.py): {top,
+        fresh, games, mine?, levels, version}."""
+        return self._req('GET', '/api/remixer', auth=True)
+
+    def stage_rescore(self, stage, score):
+        """A score of mine changed (only one given after driving it): {stage, score, n, avg}."""
+        return self._req('POST', '/api/stages/vote', {'stage': stage, 'score': int(score)}, auth=True)
 
     def comment_voice(self, on, wav_bytes):
         """The post-race interview's voice message on a run (a mono 16-bit WAV, 20 s at most: radio.py records it):

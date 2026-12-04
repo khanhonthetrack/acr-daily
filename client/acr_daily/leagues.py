@@ -393,11 +393,14 @@ def car_of(ev, name):
 def stage_ch(ev, k, car):
     """Stage k (0 = SS1) of an event as the judge takes a daily (judge.py, names.same_track / same_car)."""
     st = ev['stages'][k]
-    return {'id': 'league:%d:%d' % (ev['id'], k), 'track': st['track'], 'menuName': st['name'], 'stageId': st['stageId'],
-            'car': car['name'], 'carId': car['id'], 'carAliases': car.get('aliases') or [], 'route': st.get('route'),
-            'penaltyMs': 0, 'splits': SPLITS, 'mode': 'weekend', 'eventId': ev['id'], 'stageNo': k,
-            'weatherGame': st['weatherGame'], 'startSeconds': st['startSeconds'], 'weatherLabel': st.get('weatherLabel'),
-            'timeLabel': st.get('time')}
+    ch = {'id': 'league:%d:%d' % (ev['id'], k), 'track': st['track'], 'menuName': st['name'], 'stageId': st['stageId'],
+          'car': car['name'], 'carId': car['id'], 'carAliases': car.get('aliases') or [], 'route': st.get('route'),
+          'penaltyMs': 0, 'splits': SPLITS, 'mode': 'weekend', 'eventId': ev['id'], 'stageNo': k,
+          'weatherGame': st['weatherGame'], 'startSeconds': st['startSeconds'], 'weatherLabel': st.get('weatherLabel'),
+          'timeLabel': st.get('time')}
+    from . import remix                          # (a stage ACR Remixer made on this PC: its route, start and name)
+    ch.update(remix.judge_extras(st.get('stageId'), st.get('rally')))
+    return ch
 
 
 # (in English: what changed goes to the server with the DNF; the app shows them in its language: N_ marks them)
@@ -407,7 +410,19 @@ RULE_NAMES = {'respawn': N_('manual respawn'), 'damage': N_('damage'), 'intensit
 # the driving aids, as the game mod reads them (ingamehud.AIDS / DASH)
 AID_NAMES = {'abs': N_('ABS'), 'tc': N_('traction control'), 'handbrake': N_('starting handbrake assist'),
              'gearbox': N_('gearbox'), 'clutch': N_('clutch')}
-OFF_AIDS = ('abs', 'tc', 'handbrake')       # what an event without driving aids forbids (rules assists 'off')
+# what an event without driving aids forbids (rules assists 'off'): ABS and traction control only, in every event (the
+# user, 4 Dec 2026: "NO ASSISTS = NO TC AND NO ABS ONLY. FOR THE WHOLE APP"); the starting handbrake assist, gearbox and
+# clutch assist stay the driver's. (The server sends startAssist too, for apps up to 0.2.8 that still banned it.)
+OFF_AIDS = ('abs', 'tc')
+START_AID = 'handbrake'
+
+
+def off_aids(rules):
+    """The aids the rules forbid -> a tuple of OFF_AIDS keys, empty when each driver chooses."""
+    r = dict(rallyweekend.RULES, **(rules or {}))
+    if r.get('assists') != 'off':
+        return ()
+    return OFF_AIDS
 _SAVE_AT = {rallyweekend.RESPAWN: 'respawn', rallyweekend.DAMAGE: 'damage', rallyweekend.INTENSITY: 'intensity',
             rallyweekend.WEAR: 'wear', rallyweekend.FAILURES: 'failures', rallyweekend.PENALTY_AT: 'penalty',
             rallyweekend.HARDCORE: 'hardcore'}
@@ -468,11 +483,12 @@ def aids_broken(aids, dash, rules):
     """The driving aids on that an event without them forbids (rules 'assists': 'off'): the player's, as the race
     applies them (aids: ingamehud.AIDS), or as the car has them now (dash: ABS / TC switched in the car) -> [what]
     (AID_NAMES), empty when none or the event leaves them to each driver."""
-    if dict(rallyweekend.RULES, **(rules or {})).get('assists') != 'off':
+    off = off_aids(rules)
+    if not off:
         return []
     aids, dash = (x if isinstance(x, dict) else {} for x in (aids, dash))
-    on = {k for k in OFF_AIDS if aids.get(k) or dash.get(k)}
-    return [AID_NAMES[k] for k in OFF_AIDS if k in on]
+    on = {k for k in off if aids.get(k) or dash.get(k)}
+    return [AID_NAMES[k] for k in off if k in on]
 
 
 # The pre-start check (app.check_rows): each setting not as the event says, what the game runs and what it must be, in
@@ -504,8 +520,13 @@ def conditions(rules):
     # only what the driver can still change on the start line: the game's pause menu there offers Driving Assists and
     # nothing of the race's settings (Hardcore Mode, damage, weather: locked since START RALLY; the user, 29 Nov 2026)
     rallyweekend.rule_values(rules)                # (rules it can't read: SaveError, as before)
-    aids_off = dict(rallyweekend.RULES, **(rules or {})).get('assists') == 'off'
-    return [(N_('driving aids'), N_('Off') if aids_off else N_('allowed'))]
+    off = off_aids(rules)
+    if not off:
+        return [(N_('driving aids'), N_('allowed'))]
+    # (each one checked named, and what stays the driver's: "no aids" said nothing of which, the user, 2 Dec 2026)
+    free = (N_('starting handbrake assist, gearbox and clutch assist') if START_AID not in off
+            else N_('gearbox and clutch assist'))
+    return [(AID_NAMES[k], N_('Off')) for k in off] + [(free, N_('allowed'))]
 
 
 def plausible(s):

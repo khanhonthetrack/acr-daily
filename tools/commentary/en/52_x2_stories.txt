@@ -1,0 +1,720 @@
+# The 2x recast, 2 Dec 2026: new stories of David (L) and Ava (C), none told before (a 24-hour stream, "would be nice not
+# to repeat stories or jokes"). Ava: American, eight years on the British rally beat. No driver named, no he or she.
+
+## scene x2_st_hot_air_balloon | any
+L: Did I ever tell you I went up in a hot air balloon?
+C: No! When?
+L: My fortieth. My sister booked it as a surprise.
+C: That's lovely. How was it?
+L: Beautiful for twenty minutes. Then the wind changed.
+C: Uh oh.
+L: We landed in a field of cows. Very curious cows.
+C~: How curious?
+L: One licked the basket. The pilot said that's good luck.
+C: Is it?
+L: I think he just says that to everyone who lands on cows.
+
+## scene x2_st_farm_reports | any
+C: My first job in broadcasting was reading farm reports.
+L: Farm reports?
+C: Local radio, five a.m. Pig prices, barley, the weather for lambing.
+L: That's a long way from rallying.
+C: Not really. It's all mud and weather.
+L~: Fair point.
+C: I once read the pig prices twice by mistake.
+L: Did anyone notice?
+C: A farmer called in. He said, "Pigs haven't gone up that fast since nineteen seventy-eight."
+L~: Tough crowd at five a.m.
+
+## scene x2_st_the_apexes | any
+L: In high school I was in a band.
+C: Of course you were. What were you called?
+L: The Apexes.
+C~: No.
+L: Yes. I played bass. Badly.
+C: Did you have a hit?
+L: We had one song. It was called "Late Braking."
+C: You were a rally band before you were in rally!
+L: We played one gig. At a school car wash.
+C: How did it go?
+L: We washed more cars than we sold tickets.
+
+## scene x2_st_wrong_rally_luggage | any
+C: My suitcase once went to the wrong rally.
+L: How does a suitcase go to the wrong rally?
+C: Two events, same weekend. Mine was in Wales. My suitcase was in Portugal.
+L: Lucky suitcase.
+C: It had a better weekend than me. Sunshine, custard tarts.
+L: What did you wear?
+C: A borrowed team jacket, three sizes too big.
+L~: The famous big jacket era.
+C: The sleeves went past my fingers. I typed my notes with my nose.
+
+## scene x2_st_geese | any
+L: I have to confess something. I'm scared of geese.
+C: Geese?
+L: Have you seen a goose up close? They hiss! They have teeth on their tongues!
+C: They do not have teeth.
+L: They have tongue ridges, Ava. Basically teeth.
+C~: Where does this come from?
+L: A park, when I was seven. I had bread. It had friends.
+C: How many friends?
+L: Eleven. I still remember every face.
+C: You poor thing.
+
+## scene x2_st_tortoise_sprint | any
+C: Did you have pets growing up?
+L: A tortoise. Named Sprint.
+C~: Sprint.
+L: I thought it would be motivating for him.
+C: Did it work?
+L: He once crossed the whole garden in a day. A personal best.
+C: Is he still around?
+L: He's at my parents' house. Tortoises live for ages.
+C: So Sprint might outlive us both.
+L: Sprint will outlive everyone. Slowly.
+
+## scene x2_st_northern_lights | any
+C: Last winter I went to Iceland to see the northern lights.
+L: Did you see them?
+C: Not for five nights. Clouds every time.
+L: Oh no.
+C: On the sixth night, I gave up and went to bed early.
+L: And that's when they came out.
+C: That's exactly when they came out. The whole hotel saw them.
+L: Did you sleep through it?
+C: Somebody banged on my door. I ran out in my pajamas and boots.
+L: Worth it?
+C: Absolutely. Freezing, but absolutely.
+
+## scene x2_st_soap_box | any
+L: My cousin's kid raced in a soap box derby last summer.
+C: Did you commentate?
+L: They asked me to. Through a megaphone.
+C: Of course they did.
+L: I went full volume. "And here comes number seven!"
+C: How fast do those go?
+L: About walking pace. But you'd never know it from me.
+C~: You made a hill sound like the final stage.
+L: The kid came second. I lost my voice for two days.
+
+## scene x2_st_forgot_record | any
+C: My first big interview with a driver, I forgot to press record.
+L: Oh no.
+C: Twenty minutes. Brilliant answers. Funny stories.
+L: And nothing on tape.
+C: Nothing. I had to go back and ask them to do it again.
+L: What did they say?
+C: They said, "Same answers or better ones?"
+L~: That's a good driver.
+C: The second one was better, honestly.
+
+## scene x2_st_skiing_leg | any
+L: You know the slight limp I get when it's cold?
+C: I'd noticed, actually.
+L: Skiing. Ten years ago. I was showing off.
+C: What happened?
+L: I said, "Watch this," and pointed my skis straight down the mountain.
+C: That's never a good start.
+L: I made it about fifty meters. Then a tree made a different plan.
+C: Did you break anything?
+L: My leg and my pride. Only one of them healed fully.
+
+## scene x2_st_tyre_in_rain | any
+C: First time I changed a tyre was in the rain, on the side of a road in Yorkshire.
+L: Alone?
+C: With a man I'd been on exactly one date with.
+L~: Oh, how did that go?
+C: He held the umbrella. I did the work.
+L: Second date?
+C: No. But I've changed about forty tyres since. So that's something.
+L: You got a skill out of it.
+C: Better than a boyfriend, a skill. It doesn't forget your birthday.
+
+## scene x2_st_flat_pack | any
+L: I tried to build a wardrobe last weekend.
+C: How long did it take?
+L: Seven hours.
+C: That's not too bad.
+L: It's still not finished. There's a door left over.
+C: Just one door?
+L: And six screws. And a little wooden peg I'm scared of.
+C~: Does the wardrobe close?
+L: It closes. It just doesn't stay closed.
+C: So it's an open wardrobe.
+L: A very airy wardrobe.
+
+## scene x2_st_lifeguard | any
+C: When I was eighteen, I was a lifeguard at a lake.
+L: I can see that. Very calm. Very whistle.
+C: I was good with the whistle.
+L: Did you save anyone?
+C: One man. He'd swum out to get a frisbee and got tired.
+L: That's heroic.
+C: He gave me the frisbee as a thank you.
+L: Do you still have it?
+C: It's in my car. I've never thrown it once.
+
+## scene x2_st_wedding_speech | any
+L: I gave the best man's speech at my friend's wedding.
+C: Ooh. Go well?
+L: I got a little carried away.
+C: Did you commentate it?
+L: The first dance. "They're into the turn! Beautiful footwork!"
+C~: You didn't.
+L: I did. The DJ gave me the microphone and I couldn't stop.
+C: What did the couple say?
+L: They loved it. Her grandmother said I should do the horse racing.
+
+## scene x2_st_drummer_upstairs | any
+C: My upstairs neighbor plays drums.
+L: Oh no. At night?
+C: Saturday mornings. Eight o'clock.
+L: That's awful.
+C: The funny thing is, I've started to like it. He's getting better.
+L: You're his only fan.
+C: I left a note under his door. "Your fills are improving."
+L~: What did he say?
+C: He left one under mine. "Thanks. Your radio is too loud."
+L: He listens to you!
+C: Apparently.
+
+## scene x2_st_parking_ticket | any
+L: I once got a parking ticket for a car I didn't own.
+C: How?
+L: Somebody copied my number plate. Same car, same color.
+C: That's so strange.
+L: I spent three weeks proving I was at a rally in Greece.
+C: How did you prove it?
+L: Video. Me, at a hairpin, covered in dust, shouting.
+C~: So your commentary saved you.
+L: First time my shouting was used as evidence.
+
+## scene x2_st_film_extra | any
+C: Were you really an extra in a film once?
+L: I was! A car chase. I was "man buying a newspaper."
+C: Did you get to buy the newspaper?
+L: Eleven times. They kept doing the shot again.
+C: What film was it?
+L: It never came out. Straight to a drawer somewhere.
+C: So nobody's seen your newspaper work.
+L: Somewhere there's a box with my finest performance in it.
+C~: The world isn't ready.
+
+## scene x2_st_hedgehog | any
+C: I rescued a hedgehog last month.
+L: Aw. Where?
+C: In my garden. It was out in the daytime, which isn't normal for them.
+L: What did you do?
+C: Box, towel, rescue center. They said he was dehydrated.
+L: Did he get a name?
+C: The center called him "Biscuit." Because I'd put a biscuit in the box.
+L~: Do hedgehogs eat biscuits?
+C: No. They told me very firmly that they do not.
+
+## scene x2_st_smart_fridge | any
+L: I bought a smart fridge.
+C: What does it do?
+L: It tells me when I'm low on milk. And it judges me.
+C: Judges you?
+L: It said, "You've opened me fourteen times today."
+C~: That's a lot of fridge visits.
+L: I was looking for inspiration!
+C: Did you find any?
+L: I found cheese. Which is a kind of inspiration.
+
+## scene x2_st_banana_run | any
+C: I ran a half marathon dressed as a banana.
+L: For charity?
+C: For charity. And a bet.
+L: How was running as a banana?
+C: Windy. Bananas have very poor aerodynamics.
+L~: Did you finish?
+C: Two hours twelve. A gorilla beat me in the last kilometer.
+L: A real gorilla?
+C: A dentist in a gorilla suit. Still stings.
+
+## scene x2_st_school_report | any
+L: My mum found my old school reports.
+C: Ooh. What did they say?
+L: Every single one: "David talks too much."
+C~: From the age of what?
+L: Five. Five to eighteen. Thirteen years of the same comment.
+C: And now you get paid to talk.
+L: I sent my old teacher a clip of the show.
+C: What did she say?
+L: "Still talking too much. Well done."
+
+## scene x2_st_chess_club | any
+C: I was in the chess club at school.
+L: Were you good?
+C: I was terrifying. I'd sit very still and stare.
+L: That's how you look at the timing screen.
+C: Same energy. You look for the move three steps ahead.
+L: Did you ever lose?
+C: To a boy called Martin. Every single time.
+L: What was his secret?
+C: He moved really fast and confused everyone.
+L~: That's a rally driver.
+
+## scene x2_st_tent | any
+L: I went camping once. Once.
+C: What happened?
+L: I put the tent up in the dark. Proud of myself.
+C: Okay.
+L: In the morning I was in the middle of a sheep path.
+C~: Sheep again!
+L: About thirty sheep walking around my tent at six a.m.
+C: Did they wake you?
+L: One sneezed on the door. I've never moved so fast.
+C: Sheep seem to follow you, David.
+
+## scene x2_st_pottery | any
+C: I'm doing a pottery class on Wednesday nights.
+L: Like the film? With the wheel?
+C: Like the film. Except nothing I make looks good.
+L: What have you made?
+C: A bowl that leans. A mug with no handle. A plate shaped like Wales.
+L~: A plate shaped like Wales?
+C: It was supposed to be round.
+L: I'd eat off a Wales plate.
+C: I'll make you one. It'll be shaped like something else by accident.
+
+## scene x2_st_tomatoes | any
+L: I grew tomatoes this year.
+C: How many?
+L: Three.
+C: Three plants?
+L: Three tomatoes. From five plants.
+C~: That's a terrible harvest.
+L: But they were the best tomatoes I've ever tasted.
+C: Because they were yours.
+L: Because they cost me about forty dollars each.
+
+## scene x2_st_lost_ring | any
+C: I lost my ring at a rally once. My grandmother's.
+L: Oh no.
+C: I was helping clap at a hairpin, and it flew off into the gravel.
+L: Did you find it?
+C: A marshal found it the next morning, sweeping the road.
+L: That's amazing.
+C: She walked it over to the press office. Wouldn't take anything for it.
+L: Marshals are the best people in the sport.
+C: I sent her a card every Christmas since.
+
+## scene x2_st_doris_cassette | any
+L: My first car, Doris, had a cassette stuck in the player.
+C: Which cassette?
+L: A country music compilation. Volume two.
+C~: Forever?
+L: Three years. Same twelve songs.
+C: You must know every word.
+L: Every word, every guitar solo, every cough on the live tracks.
+C: Sing me one.
+L: Not on air. Doris deserves better.
+
+## scene x2_st_lawnmower | any
+C: My dad races lawnmowers.
+L: That's a real thing?
+C: It's a very real thing. They take the blades off and go about sixty.
+L: Sixty kilometers an hour? On a lawnmower?
+C: Miles, David. Sixty miles an hour.
+L: That's terrifying.
+C: He's seventy-one. He won the veterans' class this summer.
+L: That's where you get it from!
+C: I get the calm. He gets the speed.
+
+## scene x2_st_sleepwalking | any
+L: I used to sleepwalk as a kid.
+C: Where did you go?
+L: Usually the kitchen. Once the garden.
+C: The garden?
+L: My dad found me sitting in the car. Holding the steering wheel.
+C~: Even asleep, you wanted to drive.
+L: I was making engine noises, apparently.
+C: Commentating in your sleep. That's dedication.
+
+## scene x2_st_seagull | any
+C: Have you ever been robbed by a seagull?
+L: Once, at the seaside in Wales. Whole sandwich, gone.
+C: Same! In Cornwall! A pasty!
+L: They're so fast.
+C: It took the pasty right out of my hand. Didn't even slow down.
+L: Commitment. Respect.
+C: I chased it.
+L~: Did you catch it?
+C: I caught a lot of looks. Not the seagull.
+
+## scene x2_st_car_rental | any
+C: I worked at a car rental desk during university.
+L: Did people bring the cars back damaged?
+C: Every day. With the best excuses.
+L: Give me one.
+C: "A deer jumped on the roof."
+L: On the roof?
+C: There were hoof prints. I had to give it to them.
+L~: The deer was committed.
+
+## scene x2_st_bagpipes | any
+L: I tried the bagpipes in Scotland.
+C: Oh no.
+L: Five minutes. The teacher was very patient.
+C: What did it sound like?
+L: Like a goose having an argument with a kettle.
+C~: Geese again!
+L: I know! They're everywhere in my life!
+C: Did you get a tune out?
+L: Half a tune. The teacher said it was "brave."
+
+## scene x2_st_tray_drop | any
+C: Did you ever wait tables?
+L: For one summer. I dropped one tray. Only one.
+C: That's not bad.
+L: It was the wedding cake.
+C: No!
+L: Not the whole cake. The top tier.
+C: The top tier is the important one!
+L: The bride laughed. Her mother did not.
+C~: I bet you still have nightmares.
+L: I see that mother's face every time I carry soup.
+
+## scene x2_st_library_fine | any
+L: I still owe a library fine from nineteen ninety-eight.
+C: For what book?
+L: "How to Fix Your Car Yourself."
+C~: Did you fix it yourself?
+L: No. I lost the book in the car.
+C: So the book is in Doris.
+L: Somewhere in Doris. Between the seats.
+C: That's a lot of interest by now.
+L: I'm scared to go back. They have a photo of me at the desk.
+
+## scene x2_st_getaway_driver | any
+C: At my sister's wedding, I was the getaway driver.
+L: Getaway driver?
+C: The couple had to escape before the dancing got out of hand.
+L: How fast did you go?
+C: Very sensibly. But I took the long way, through the hills.
+L: You did a stage!
+C: I did a stage. The bride was screaming with joy. The groom was just screaming.
+L~: A perfect start to married life.
+
+## scene x2_st_flambe | any
+L: I took a cooking class. We did flambé.
+C: Oh, I can see where this is going.
+L: The chef said a little splash of brandy.
+C: And you did a big splash.
+L: I did an enthusiastic splash.
+C: Eyebrows?
+L: One and a half.
+C~: You lost half an eyebrow?
+L: It grew back. Mostly. I've been a little lopsided ever since.
+
+## scene x2_st_lucky_coin | any
+C: Do you still carry that coin?
+L: My lucky coin? Always.
+C: Where's it from?
+L: My grandad found it at a rally in the seventies. On the side of a stage.
+C: That's a nice story.
+L: He said it fell out of a driver's pocket at the start line.
+C: And the driver?
+L: Won the rally. Allegedly.
+C: Allegedly.
+L: Grandad never let facts get in the way of a good coin.
+
+## scene x2_st_seasick | any
+C: I'm terrible on boats.
+L: But you sit in rally cars!
+C: Rally cars make sense. Boats just move for no reason.
+L: The sea is the reason.
+C: The ferry to Corsica. I spent the whole crossing on the floor.
+L: The floor?
+C: Lowest point, least movement. A sailor told me.
+L~: Did it work?
+C: Not at all. But I made friends with a dog down there.
+
+## scene x2_st_newspaper | any
+L: I'm in a newspaper photo in the background of a rally story.
+C: Doing what?
+L: Eating a hot dog. Mid-bite.
+C~: Great look.
+L: The story was about the winner. Big celebration.
+C: And you're in the back with a hot dog.
+L: The caption said "Fans celebrate." I was celebrating the hot dog.
+C: Did you frame it?
+L: It's on my mum's fridge.
+
+## scene x2_st_jigsaw | any
+C: I did a five-thousand-piece jigsaw over the summer.
+L: Five thousand! Of what?
+C: A gravel road. Through a forest. All brown and green.
+L: That sounds like torture.
+C: It was. And when I finished, one piece was missing.
+L: No!
+C: Right in the middle. A little brown hole.
+L~: Did you find it?
+C: Two weeks later. In the cat's bed.
+
+## scene x2_st_escape_room | any
+L: We did an escape room for a friend's birthday.
+C: Did you escape?
+L: No. The staff came in after an hour and let us out.
+C~: You were rescued from an escape room.
+L: The clue was a car number plate. I should've got it!
+C: What did you do?
+L: I spent forty minutes trying to open a drawer that was painted on the wall.
+C: That's very you.
+
+## scene x2_st_sleeper_train | any
+C: I took a sleeper train across Europe once.
+L: Romantic.
+C: I shared a cabin with a retired schoolteacher. She snored like an engine.
+L: Was it a good engine?
+C: A big one. A V8.
+L~: You rated her snoring by cylinders.
+C: I was half awake all night. But she gave me breakfast in the morning.
+L: What breakfast?
+C: Cold sausage from her handbag. Best thing I'd ever eaten.
+
+## scene x2_st_swimming | any
+L: I only learned to swim properly last year.
+C: Really?
+L: I could doggy paddle. That was it.
+C: How did you learn?
+L: Adult lessons. With four other grown men and a lifeguard named Kevin.
+C: How was Kevin?
+L: Kevin was strict. Kevin believed in me.
+C~: Can you swim now?
+L: I can swim a length. Kevin cried a little.
+
+## scene x2_st_birdwatching | any
+C: I've started bird watching.
+L: That's very you.
+C: I saw a red kite last week. Huge.
+L: Here, near the stages?
+C: Above a forest stage. Circling. Watching the cars.
+L: Maybe it was a fan.
+C: Maybe it was waiting for one to stop.
+L~: Dark, Ava.
+C: Nature is dark, David.
+
+## scene x2_st_barber | any
+L: My barber talks rallying the whole time.
+C: Does he know you're a commentator?
+L: No! He thinks I'm an accountant.
+C~: Why does he think that?
+L: I said it once, years ago, to avoid the questions. Now I'm stuck.
+C: So you sit there while he explains rallying to you?
+L: He told me the best lines through a hairpin. With a comb.
+C: Was he right?
+L: Mostly. He's quite good.
+
+## scene x2_st_bike_ticket | any
+C: I once got a warning for speeding on a bicycle.
+L: How fast were you going?
+C: Downhill, into a village. Forty in a thirty.
+L: On a bicycle!
+C: The police officer was more impressed than angry.
+L: What did he say?
+C: "Madam, I can't write that on a form. Nobody will believe me."
+L~: Ava the bike racer.
+
+## scene x2_st_swedish | any
+L: I've been learning Swedish.
+C: Why?
+L: For the snow rallies. Talk to the locals.
+C: Say something.
+L: "Var är toaletten?"
+C: What does that mean?
+L: "Where is the toilet?"
+C~: That's all you know?
+L: It's the most useful sentence in any language.
+
+## scene x2_st_first_camera | any
+C: My first camera was a little film one my mum gave me.
+L: What did you take pictures of?
+C: Cars. In the street. My neighbors thought I was very strange.
+L: Any good ones?
+C: One. An old estate car in the rain, with the streetlight on it.
+L: That sounds beautiful.
+C: I still have it on my wall. Everything else was blurry thumbs.
+L: One good photo is plenty.
+
+## scene x2_st_lasagna | any
+L: My mum makes lasagna every Sunday. Has done for thirty years.
+C: Every Sunday?
+L: Every single one. Christmas too.
+C~: Christmas lasagna.
+L: It's a tradition! And it's the best lasagna in the world.
+C: That's a big claim.
+L: Come try it. You'll see.
+C: Is that an invitation?
+L: Mum's been asking to meet you anyway.
+C: Has she?
+L: She thinks you keep me in line.
+
+## scene x2_st_parrot | any
+C: My aunt has a parrot that says "flat out."
+L: Why does it say "flat out"?
+C: My uncle used to watch rallying with it on his shoulder.
+L: So it learned from the commentators.
+C: It also says "oh no, that's a big one."
+L~: That's a parrot with good instincts.
+C: It says it every time someone drops a plate.
+
+## scene x2_st_marathon_dad | any
+L: My dad's doing his first marathon at sixty-five.
+C: That's amazing!
+L: He trains every morning. Very slowly. With his radio.
+C: Listening to what?
+L: Us. He listens to the replays.
+C: He runs to rally commentary?
+L: He says when I get excited, he runs faster.
+C~: You're his pace maker!
+L: No pressure, then.
+
+## scene x2_st_ice_skating | any
+C: I tried ice skating in London. At the museum rink.
+L: How did it go?
+C: I held the wall the whole time. Like a nervous crab.
+L~: A crab on ice.
+C: A little girl of about six asked if I needed help.
+L: Did you?
+C: I said no. Then I fell over.
+L: Did she help?
+C: She did. Very professionally. I tipped her a hot chocolate.
+
+## scene x2_st_karate | any
+L: I did karate as a kid. Yellow belt.
+C: Only yellow?
+L: I quit after the yellow belt. I didn't like the shouting.
+C~: You? Didn't like the shouting?
+L: It was other people shouting. That's different.
+C: So you've always preferred to be the one shouting.
+L: I'm a natural soloist.
+
+## scene x2_st_motorhome | any
+C: I once spent a rally season in a motorhome.
+L: The whole season?
+C: Eight events. It was cheaper than hotels.
+L: Was it fun?
+C: The heater broke in Sweden.
+L: In Sweden!
+C: I slept in the cab with the engine running for one hour each night.
+L: That sounds miserable.
+C: It was the best season of my life. Weirdly.
+
+## scene x2_st_fortune_teller | any
+L: A fortune teller at a fair once read my palm.
+C: What did she say?
+L: "You'll find success through your voice."
+C: Well, she was right!
+L: Then she said, "But please use it more quietly."
+C~: She'd clearly heard you.
+L: I was asking her questions very loudly. In fairness.
+
+## scene x2_st_job_interview | any
+C: Do you remember your job interview for this?
+L: Every second. I was terrible.
+C: You can't have been that bad. You got the job.
+L: They asked me to commentate a video. I knocked over my water.
+C: Oh no.
+L: All over the producer's notes. And I kept commentating.
+C: What did you say?
+L: "And there's a spill! Big moment! But we keep going!"
+C~: That's probably why they hired you.
+
+## scene x2_st_guitar_lessons | any
+C: I'm learning guitar.
+L: Can you play anything yet?
+C: Three chords. And a very slow version of one song.
+L: Which song?
+C: Happy Birthday.
+L: That's useful! You can play at every party.
+C: Only if the party is very patient.
+L~: I'll book you for my next birthday.
+C: You'll be a year older by the end of it.
+
+## scene x2_st_ghost_town | any
+L: I once drove through a ghost town on the way to a rally in the States.
+C: A real one?
+L: Abandoned. Old gas station, a saloon, dust everywhere.
+C: Creepy.
+L: There was one man running a little café. Just him.
+C: In a ghost town?
+L: Best pie I've ever had. He said I was his third customer that month.
+C~: So the ghost town has a secret pie.
+L: Every ghost town should have a secret pie.
+
+## scene x2_st_twins | any
+C: Did you know I'm a twin?
+L: What? No!
+C: My brother. We look nothing alike.
+L: Is he into rallying too?
+C: He's a librarian. He thinks cars are noisy.
+L~: How did that happen?
+C: We had the same childhood. He read the books, I drew cars in them.
+L: Does he watch the show?
+C: With the sound off. He reads the captions.
+
+## scene x2_st_magic_trick | any
+L: I know one magic trick.
+C: Go on.
+L: I can make a coin disappear.
+C: Do it.
+L: Okay. Watch the coin.
+C: I'm watching.
+L: And... it's gone.
+C: It's in your other hand.
+L: It's in my other hand. But it's gone from this one!
+C~: That's not magic. That's moving.
+
+## scene x2_st_blind_date | any
+C: My friends set me up on a blind date once. With a racing driver.
+L: Oh?
+C: Circuit racing. He talked about tyre pressures for two hours.
+L: Sounds like a good date to me.
+C~: You would think so.
+L: Did you see him again?
+C: No. But I did learn a lot about tyre pressures.
+L: So it wasn't a total loss.
+
+## scene x2_st_roller_coaster | any
+L: I refuse to go on roller coasters.
+C: You? You love speed!
+L: I love speed I can see coming. A roller coaster is a surprise.
+C: A rally stage is a surprise too.
+L: But there's someone reading the notes! Who reads the notes on a roller coaster?
+C~: Nobody, David. That's the fun.
+L: That's the terror.
+
+## scene x2_st_first_microphone | any
+C: Do you remember your first microphone?
+L: A toy one. It had an echo button.
+C: Oh, the echo button.
+L: I commentated everything with it. Dinner, my dad mowing the lawn.
+C: What did you say about the lawn?
+L: "He's into the final stripe! Can he hold the line?"
+C~: Did he hold the line?
+L: He always held the line. My dad's a very good mower.
+
+## scene x2_st_running_late | any
+C: I was late to a rally start once. Really late.
+L: How?
+C: My hire car had a flat. In the forest. No signal.
+L: What did you do?
+C: I walked to the nearest stage and asked a marshal for a lift.
+L: In what?
+C: In the course car. Right before the first car went through.
+L~: You did a stage before the drivers!
+C: Very slowly. With the hazard lights on.
+
+## scene x2_st_tattoo | any
+L: Have you ever wanted a tattoo?
+C: I nearly got one. A tiny steering wheel.
+L: Why didn't you?
+C: The man asked where I wanted it. I panicked and left.
+L~: You ran away from a tattoo.
+C: I said I'd forgotten my wallet. And left my wallet on the counter.
+L: Did you go back?
+C: I sent my brother. He's the librarian. He was terrified.

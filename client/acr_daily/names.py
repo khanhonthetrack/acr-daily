@@ -44,6 +44,28 @@ def same_car(reported, challenge):
 TRACK_CHARS = 32   # the game's telemetry cuts the stage name off after 32 characters
 
 
+def same_remix(reported, shown):
+    """A stage ACR Remixer made, as the game's telemetry reports it: its location IN THE GAME'S LANGUAGE ('Galles',
+    'Pays de Galles', 'Gales'...), then the remixer's menu name `shown` ('Hafren South · seed 56198 · 4.2 km'), cut at
+    32 characters. Matched on the menu name, whatever the location says: with the location in English only, every
+    REMIX run of a game in Italian, French, Spanish... stayed practice and was never sent (a DNF "no result" 90
+    minutes later: 26 of 72 drivers on 3 Dec 2026; Giulio's "Galles Hafren South · seed 56198")."""
+    r, full = norm(reported), norm(shown)
+    head = norm(str(shown or '').split('·')[0])
+    if not r or not head:
+        return False
+    i = r.find(head)
+    if i >= 0:
+        tail = r[i:]
+        if len(tail) <= len(head) and len(str(reported)) < TRACK_CHARS:
+            return False                        # (the game's own 'Elatia', no seed: not a remixed one)
+        return full.startswith(tail)
+    # (a long location: the cut came inside the stage's own name, 'Pays de Galles Hafren Sou')
+    if len(str(reported)) >= TRACK_CHARS:
+        return any(len(head[:k]) >= 6 and r.endswith(head[:k]) for k in range(len(head) - 1, 5, -1))
+    return False
+
+
 def same_track(reported, challenge):
     """'Monte Carlo St. Geniez - Sistero' (cut off by the game) is 'Monte Carlo St. Geniez - Sisteron'."""
     r, t = norm(reported), norm(challenge.get('track'))

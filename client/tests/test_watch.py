@@ -72,6 +72,37 @@ class Following(unittest.TestCase):
         self.assertAlmostEqual(at['progress'], 0.5)
         self.assertEqual(at['gap'], 2000)        # (#1 was there at 50 s)
 
+    def test_the_finish_with_the_games_penalties_once_on_the_board(self):
+        """At the finish their clock alone left out the game's penalties ("+23.1 P9" for a 4:48.4, the user's TV,
+        2 Dec 2026): once their run is on the board, its official time, gap and place; till then the board asked
+        again every few seconds."""
+        a = app_with([])
+        w = watch.Watch(a)
+        w.start('daily', 2)
+        d = Driver(1, 1000, 100000)                  # (at the finish: #1 did it in 100 s)
+        d.fin_ms = 100000
+        board = a.dailies[2]['board']
+        board['entries'] = [{'steamId': 's7', 'totalMs': 100000, 'clockMs': 100000, 'status': 'finished'},
+                            {'steamId': 's8', 'totalMs': 105000, 'clockMs': 105000, 'status': 'finished'}]
+        a.refresh_board.reset_mock()
+        at = w.where(d, now=50.0)
+        self.assertEqual((at['ms'], at['gap']), (100000, 0))        # (not on the board yet: their clock)
+        self.assertEqual(a.refresh_board.call_count, 1)
+        w.where(d, now=51.0)
+        self.assertEqual(a.refresh_board.call_count, 1)             # (not more than every BOARD_ASK_S)
+        # their run comes: 9 s of penalties -> 1:49.0, behind both
+        board['entries'].append({'steamId': 's1', 'totalMs': 109000, 'clockMs': 100020, 'status': 'finished'})
+        at = w.where(d, now=60.0)
+        self.assertEqual((at['ms'], at['gap']), (109000, 9000))
+        self.assertEqual(w.running_place(at['gap']), 3)
+        # an older run of theirs (another clock) is not this one
+        board['entries'][-1]['clockMs'] = 90000
+        self.assertEqual(w.where(d, now=61.0)['ms'], 100000)
+        # not finished yet: never the board's time
+        d2 = Driver(1, 500, 52000)
+        board['entries'][-1]['clockMs'] = 52000
+        self.assertEqual(w.where(d2, now=62.0)['ms'], 52000)
+
     def test_only_the_watched_stages_car(self):
         # (24 Nov 2026: a driver practising the Delta S4 daily's stage in a Skoda Fabia was followed, timed against
         # the day's board)
@@ -133,6 +164,18 @@ class Livery(unittest.TestCase):
         self.assertEqual(self.w('Mystery Car').livery_for(fol, 'x', cls), 'x')       # (neither known: as before)
         self.assertEqual(self.w(None).livery_for(fol, 'x', cls), 'x')                # (own car not told: as before)
         self.assertIsNone(self.w('Fiat 131 Abarth').livery_for(fol, 'x', cls))       # (only theirs unknown: not painted)
+
+    def test_a_livery_of_another_model_never(self):
+        """The game crashed painting a Rally2's livery on the 306 Maxi TV sat in: the driver's car, taken from the daily,
+        said 306 too (3 Dec 2026). The livery's own row names its model."""
+        from acr_daily.ghostcars import car_class
+        fol = Driver(1, 100, 9000)
+        fol.car = 'Peugeot 306 Maxi'
+        self.assertIsNone(self.w('Peugeot 306 Maxi').livery_for(fol, 'Hyundaii20NRally2', car_class))
+        self.assertEqual(self.w('Hyundai i20 N Rally2').livery_for(fol, 'Hyundaii20NRally2', car_class), None)
+        fol.car = 'Hyundai i20 N Rally2'
+        self.assertEqual(self.w('Hyundai i20 N Rally2').livery_for(fol, 'Hyundaii20NRally2', car_class), 'Hyundaii20NRally2')
+        self.assertEqual(self.w('Hyundai i20 N Rally2').livery_for(fol, 'usergen_mine', car_class), 'usergen_mine')
 
 
 class Keys(unittest.TestCase):
@@ -295,6 +338,36 @@ class Broadcast(unittest.TestCase):
                 self.assertEqual(check(node), [], (g, menu))
         ig2 = self.ig([])                        # (nobody on the stage)
         self.assertEqual(check(ig_watch.overlay(ig2)), [])
+
+    def test_tvs_poll_over_the_bottom_row_not_pushing_it(self):
+        """The drivers' poll on its own layer above the dash and the driver bar (in the broadcast's column it pushed
+        them off the screen's bottom edge: the user's TV, 2 Dec 2026)."""
+        from acr_daily import ig_watch, tvshow
+        from acr_daily.ingamekit import box, txt
+        ig = self.ig([Driver(1, 400, 47000, 'Ann')])
+        ig.app.watch.tv = True
+        ig.app.tv = {'on': True, 'slot': 2, 'empty_at': None, 'move': None}
+        ig.app.rtv = None
+        poll = box(txt('POLL'), bg='123456')
+        with mock.patch.object(tvshow, 'middle', return_value=poll):
+            node = ig_watch.overlay(ig)
+        self.assertEqual(check(node), [])
+        parents = []
+
+        def find(n, up):
+            if isinstance(n, dict):
+                if n is poll or n == poll:
+                    parents.append(up)
+                for k in ('c',):
+                    v = n.get(k)
+                    for x in (v if isinstance(v, list) else [v]):
+                        find(x, n)
+        find(node, None)
+        self.assertEqual(len(parents), 1)
+        layer = parents[0]
+        self.assertEqual(layer['t'], 'col')
+        self.assertEqual(layer['c'][-1].get('h'), ig_watch.MIDDLE_ABOVE)   # (its foot over the bottom row)
+        self.assertEqual(len(layer['c']), 3)                                # (nothing else in its column)
 
     def test_only_live_parts_change_while_driving_on(self):
         """The dash's numbers, bars and the dot move: the tree's shape (bar what is marked lv) stays, so the mod

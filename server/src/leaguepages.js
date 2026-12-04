@@ -60,7 +60,7 @@ a{color:inherit}
   .sbx{width:auto;padding-left:6px}}
 .kindtag{font:700 11px/1 Barlow,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-bottom:5px}
 .kindtag.champ{color:#5BA8FF}.kindtag.rally{color:#FF7AC6}.legend{display:flex;gap:18px;margin-top:16px}
-.badge.org{border-color:#5BA8FF;color:#5BA8FF}.legend .kindtag{margin:0}.legend .kindtag:before{content:'';display:inline-block;width:10px;height:10px;margin-right:7px;background:currentColor;vertical-align:-1px}
+.badge.org{border-color:#5BA8FF;color:#5BA8FF}.badge.tw{border-color:#BF94FF;color:#BF94FF}.legend .kindtag{margin:0}.legend .kindtag:before{content:'';display:inline-block;width:10px;height:10px;margin-right:7px;background:currentColor;vertical-align:-1px}
 /* a count of unread messages (the inbox's threads) */
 .unread{display:inline-block;min-width:17px;margin-left:6px;padding:2px 4px;background:var(--acc);color:#fff;font:700 11px/1 Barlow,sans-serif;letter-spacing:0;text-align:center;vertical-align:1px}
 .unread[hidden]{display:none}
@@ -115,6 +115,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--fg2)}
 .btn.ghost{background:none;color:var(--fg);border-color:var(--line2)}
 .btn.ghost:hover{border-color:var(--fg2)}
 .btn.small{padding:6px 10px;font-size:12px}
+.btn.twitch{background:#9146FF;border-color:#9146FF;color:#fff}
 .btn.danger{background:none;color:var(--bad);border-color:#5a1f1c}
 .btn:disabled{opacity:.45;cursor:default;filter:none}
 .cr{white-space:nowrap}
@@ -168,6 +169,10 @@ tr.me td.drv{color:var(--acct,#FF4655)}tr.me td{background:rgba(227,6,19,.12)}  
 .builder .st .no{font:700 16px/1 'Barlow Condensed',sans-serif;color:var(--fg2)}
 .builder .st .sp{font-size:12px;color:var(--fg2);display:flex;align-items:center;gap:5px;margin:0;white-space:nowrap}
 .builder .st .tools{display:flex;gap:4px}
+.builder .st .stc{display:flex;flex-direction:column;gap:6px;min-width:0}
+.builder .st .stc .rx{display:flex;gap:6px;align-items:center}
+.builder .st .stc .rx input{width:110px;flex:0 0 auto}.builder .st .stc .rx select{flex:1 1 auto;min-width:0}
+.builder .st .stc .rx button{background:none;border:1px solid var(--line2);width:32px;height:32px;cursor:pointer;flex:0 0 auto}
 .builder .st .tools button{background:none;border:1px solid var(--line2);color:var(--fg2);width:28px;height:28px;cursor:pointer}
 .builder .st .tools button:hover{color:var(--fg);border-color:var(--fg2)}
 .builder .between{font-size:12px;color:var(--fg3);padding:4px 0 0 52px}
@@ -702,6 +707,7 @@ export function leaguePage(id, env, meta = {}) {
     // (a phone: Points and Wins after the name, the rounds sideways after them: as the event's standings)
     var phone=NARROW.matches;t.className=phone?'phone':'';
     function row(tr,c){(phone?[c.pos,c.drv,c.pts,c.wins]:[c.pos,c.drv]).concat(c.rs,phone?[]:[c.wins,c.pts]).forEach(function(x){tr.appendChild(x)})}
+    // (no e here: the event page's "Driver / co-driver" header threw on every league with a season, and the drivers list below never filled)
     var h=el('tr');row(h,{pos:el('th',null,${tq('Pos')}),drv:el('th',null,${tq('Driver')}),wins:el('th','r',${tq('Wins')}),pts:el('th','r',${tq('Points')}),
       rs:evs.map(function(e,i){var th=el('th','r');var a=el('a',null,F(${tq('R{0}')},i+1));a.href='/e/'+e.id;a.title=e.name;th.appendChild(a);return th})});t.appendChild(h);
     if(!rows.length){var tr=el('tr'),td=el('td','empty',s.events.length?${tq('No results yet.')}:${tq('No events in this season yet.')});td.colSpan=4+evs.length;tr.appendChild(td);t.appendChild(tr)}
@@ -996,7 +1002,7 @@ export function eventPage(id, env, meta = {}) {
     var rk=e.league.kind==='event',k=$('kick');k.innerHTML='';k.style.color=rk?'#FF7AC6':hk?'':'#5BA8FF';
     $('rabout').textContent=rk?e.league.about||'':'';$('rabout').hidden=!(rk&&e.league.about);
     if(rk){var ra=el('a',null,${tq('Rally')});ra.href='/rallies';add(k,ra,' · '+F(${tq('by {0}')},e.league.owner)+' · '+TD(e.rally)+' ')}
-    else{var la=el('a',null,hk==='h2h'?'1V1':hk==='th2h'?${tq('Team 1V1')}:hk==='live'?${tq('Ranked')}+' · '+e.league.name:e.league.name);la.href=hk==='h2h'?'/1v1':hk==='th2h'?'/team1v1':hk==='cup'?'/cup/'+e.league.id:hk==='tcup'?'/tcup/'+e.league.id:hk==='live'?'/ranked':'/l/'+e.league.id;
+    else{var la=el('a',null,hk==='h2h'?'1V1':hk==='th2h'?${tq('Team 1V1')}:hk==='live'&&/^cust\d+$/.test(e.league.id)?${tq('Custom event')}+' · '+e.league.name:hk==='live'?${tq('Ranked')}+' · '+e.league.name:e.league.name);la.href=hk==='live'&&/^cust\d+$/.test(e.league.id)?'/c/'+e.league.id.slice(4):hk==='h2h'?'/1v1':hk==='th2h'?'/team1v1':hk==='cup'?'/cup/'+e.league.id:hk==='tcup'?'/tcup/'+e.league.id:hk==='live'?'/ranked':'/l/'+e.league.id;
     add(k,la,' · '+(hk==='cup'?${tq('cup match')}:hk==='tcup'?${tq('team cup match')}:hk?'':(e.season?e.season.name:${tq('one-off')}))+(hk==='h2h'||hk==='th2h'||hk==='live'?'':' · ')+TD(e.rally)+' ')}
     k.appendChild(el('span','badge '+e.status,e.status==='open'?${tq('open')}:e.status==='upcoming'?${tq('upcoming')}:${tq('finished')}));
     $('facts').innerHTML='';
@@ -1038,12 +1044,13 @@ export function eventPage(id, env, meta = {}) {
     var rt=$('rulestext');rt.innerHTML='';
     [${tq('One go: your first start counts.')},${tq("The game's stage times plus penalties.")},
      ${tq('Retire, restart or drive without the app: DNF.')}+(R.retire?' '+F(${tq('A DNF stays in the results: each stage not driven counts as its slowest time + {0} min.')},R.retire):''),${tq('Damage carries over between service parks.')},
+     R.realWeather&&R.realWeather.name?F(${tq("The weather: the real weather of {0} on the day, at each stage's start time.")},R.realWeather.name):null,
      ${tq('Finish before the event closes.')},
      hk==='h2h'?${tq('Lower total wins the stakes. No finisher or a tie: stakes back.')}:
      hk==='cup'?${tq('Lower total goes through. No finisher or a tie: the higher seed does.')}:
      hk==='th2h'||hk==='tcup'?${tq('The teams are scored as below: the drivers in their lineups only.')}+(hk==='tcup'?' '+${tq('No team with a finisher or a tie: the higher seed goes through.')}:''):
      ${tq('Stewards can add time penalties or disqualify, with a reason shown below.')}
-    ].concat(e.season?[F(${tq('Season: {0}.')},e.season.name)+' '+seasonAbout(e.season)]:[]).forEach(function(x){rt.appendChild(el('li',null,x))});
+    ].concat(e.season?[F(${tq('Season: {0}.')},e.season.name)+' '+seasonAbout(e.season)]:[]).filter(Boolean).forEach(function(x){rt.appendChild(el('li',null,x))});
     standings(e);teamsEv(e);matchSec(e);stewards(e);comments(e);itin(e);
     // open: the drivers on its stages live, as on the dailies; its stages hidden, on a map only for who sees them, else
     // who is on which stage (src/eventlive.js)
@@ -1067,13 +1074,15 @@ export function eventPage(id, env, meta = {}) {
     // and DNF were off a 360 px screen, 760 to 990 px over, nothing saying it scrolled: a UI review, Nov 2026)
     var phone=NARROW.matches;t.className=phone?'phone':'';
     function row(tr,c){(phone?[c.pos,c.drv,c.tot,c.gp,c.car].concat(c.ss):[c.pos,c.drv,c.car].concat(c.ss,[c.tot,c.gp])).forEach(function(x){if(x)tr.appendChild(x)})}
-    var h=el('tr');row(h,{pos:el('th',null,${tq('Pos')}),drv:el('th',null,${tq('Driver')}),car:e.car?null:el('th',null,${tq('Car')}),
+    var h=el('tr');row(h,{pos:el('th',null,${tq('Pos')}),drv:el('th',null,e.crew?${tq('Driver / co-driver')}:${tq('Driver')}),car:e.car?null:el('th',null,${tq('Car')}),
       ss:e.stages.map(function(s){var th=el('th','r','SS'+s.no);th.title=s.name||'';return th}),tot:el('th','r',${tq('Total')}),gp:el('th','r',${tq('Gap')})});t.appendChild(h);
     if(!rows.length){var tr=el('tr'),td=el('td','empty',e.status==='upcoming'?${tq('The event has not opened yet.')}:e.standings.length?${tq('Nobody in it has started yet.')}:${tq('Nobody has started yet.')});
       td.colSpan=5+n;tr.appendChild(td);t.appendChild(tr);return}
     var meId=e.me.entry&&e.me.entry.steamId;
     rows.forEach(function(r){var tr=el('tr',(r.rank===1?'p1':'')+(r.steamId===meId?' me':''));
       var pos=el('td','pos',r.rank?String(r.rank):'');var d=el('td','drv');flag(d,r.country);teamTag(d,r);driverName(d,r);
+      // (a crew event: the co-driver under the driver, or alone)
+      if(e.crew){var co=el('div','muted');co.style.fontSize='.88em';if(r.codriver){flag(co,r.codriver.country);var ca=el('a',null,r.codriver.name||'?');ca.href='/d/'+r.codriver.steamId;co.appendChild(ca)}else co.textContent=${tq('alone')};d.appendChild(co)}
       var car=e.car?null:el('td','muted',r.car+(e.carClasses&&!g?' · '+r.cls:''));
       var ss=r.stages.map(function(s){var td=el('td','r t'+(s&&s.pos===1?' w':''));
         if(s&&s.retired){add(td,ms(s.totalMs));td.className='r t muted';td.appendChild(el('small','pen',${tq('DNF')}));td.title=(s.reason?s.reason+' · ':'')+${tq('not driven: the slowest time on the stage + the retirement penalty')}}
@@ -1203,8 +1212,17 @@ var LEVELS={off:${tq('off')},light:${tq('light')},severe:${tq('severe')},realist
 function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
   // (the stages may come from several locations, checkEvent: S.rally is the one new stages are taken from)
   function rally(){return CAT.rallies.filter(function(r){return r.name===S.rally})[0]}
-  function placeOf(track){return CAT.rallies.filter(function(r){return r.stages.some(function(s){return s.track===track})})[0]}
-  function stageOf(track){var r=placeOf(track);return r?r.stages.filter(function(s){return s.track===track})[0]:null}
+  // a stage ACR Remixer makes (src/remixstages.js): 'remix:<level>:<seed>:<m>' in the form (seed empty: drawn), or one an
+  // event has already (the catalog's rally.remix, made from those numbers) -> {level, seed, length}, else null
+  function remixOf(track){var t=String(track||'');if(t.indexOf('remix:')===0){var p=t.split(':');return{level:p[1],seed:p[2]||'',length:p[3]||''}}
+    var x=null;CAT.rallies.forEach(function(r){(r.remix||[]).forEach(function(s){if(s.track===t)x=s.remix})});
+    return x?{level:x.level,seed:String(x.seed),length:String(x.length)}:null}
+  function remixLevel(lv){return (CAT.remixLevels||[]).filter(function(l){return l.level===lv})[0]}
+  function remixTrack(x){return 'remix:'+x.level+':'+(x.seed||'')+':'+(x.length||'')}
+  function placeOf(track){var rx=remixOf(track),lv=rx&&remixLevel(rx.level);if(lv)return CAT.rallies.filter(function(r){return r.name===lv.rally})[0];
+    return CAT.rallies.filter(function(r){return r.stages.some(function(s){return s.track===track})})[0]}
+  function stageOf(track){var rx=remixOf(track);if(rx){var lv=remixLevel(rx.level);return lv?{track:track,name:lv.name,lengthM:+rx.length||Math.round((lv.min+lv.max)/2)}:null}
+    var r=placeOf(track);return r?r.stages.filter(function(s){return s.track===track})[0]:null}
   if(!rally()){var f0=(S.days||[]).reduce(function(a,d){return a.concat(d)},[])[0];S.rally=(f0&&placeOf(f0.track)||{}).name||''}
   function newStage(day){var st=rally().stages,used=S.days.reduce(function(a,d){return a.concat(d)},[]).map(function(x){return x.track});
     var free=st.filter(function(s){return used.indexOf(s.track)<0})[0]||st[0];var last=day.length?day[day.length-1].time:'08:00';
@@ -1222,7 +1240,7 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
       ni.type='text';ni.id='fn';ni.maxLength=60;ni.placeholder=nm.placeholder||${tq('e.g. Round 3: Rally Wales')};ni.value=S.name||'';
       ni.oninput=function(){S.name=this.value};nl.appendChild(ni);top.appendChild(nl)}
     var rl=el('label'),rs=el('select');add(rl,el('span',null,${tq('Location')}));rs.id='fr';rl.appendChild(rs);top.appendChild(rl);
-    CAT.rallies.forEach(function(r){opt(rs,r.name,TD(r.name)+(r.surface?' ('+TD(r.surface).toLowerCase()+')':''),S.rally)});
+    CAT.rallies.forEach(function(r){opt(rs,r.name,TD(r.name)+(r.surface?' ('+TD(r.surface).toLowerCase()+')':'')+(r.community?' · '+${tq('Community tracks')}:''),S.rally)});
     // (where new stages come from; the itinerary kept, unless it is still the one stage a new event starts with)
     rs.onchange=function(){var all=S.days.reduce(function(a,d){return a.concat(d)},[]),only=all.length===1&&!S.touched;
       S.rally=this.value;if(only)fresh();draw()};
@@ -1271,14 +1289,32 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
       g.appendChild(sel(${tq('Wear')},'wear',CAT.rules.levels));g.appendChild(sel(${tq('Mechanical failures')},'failures',CAT.rules.levels))}
     g.appendChild(sel(${tq('Manual respawn')},'respawn',['true','false'],[${tq('On')},${tq('Off (stuck = retire)')}]));
     if(!S.rules.hardcore)g.appendChild(sel(${tq('Penalties (cuts, respawns, jump starts...)')},'penalty',CAT.rules.penalty));
-    g.appendChild(sel(${tq('Driving aids')},'assists',CAT.rules.assists||['any','off'],[${tq("Each driver's choice")},${tq('Off: no ABS, traction control or starting handbrake assist')}]));
+    g.appendChild(sel(${tq('Driving aids')},'assists',CAT.rules.assists||['any','off'],[${tq("Each driver's choice")},${tq('Off: no ABS or traction control (starting handbrake assist allowed)')}]));
     // live splits on the stages, as the dailies' (off unless the admins turn it on: the user, 28 Nov 2026); they show the
     // others' times, so the stage times are not hidden then (src/leagues.js checkEvent)
     g.appendChild(sel(${tq('Live splits')},'splits',['false','true'],[${tq('Off')},${tq('On: each driver sees where they stand at every split')}]));
     if(S.rules.splits&&S.hide)S.hide.times=false;
     var rl=el('label');add(rl,el('span',null,${tq('A retirement (DNF)')}));var rs=el('select');
     [0,1,2,5,10,15,30].forEach(function(m){opt(rs,String(m),m?F(${tq('Stays in: slowest time + {0} min per stage missed')},m):${tq('Out of the event')},String(S.rules.retire||0))});
-    rs.onchange=function(){var m=+this.value;if(m)S.rules.retire=m;else delete S.rules.retire};rl.appendChild(rs);g.appendChild(rl);b.appendChild(g)}
+    rs.onchange=function(){var m=+this.value;if(m)S.rules.retire=m;else delete S.rules.retire};rl.appendChild(rs);g.appendChild(rl);b.appendChild(g);realWx(b)}
+  // real-world weather (Ballaround, 3 Dec 2026; src/realweather.js): a place anywhere, its weather on each stage's day at
+  // its start time, looked up before the event opens; the weather set by hand on each stage until then, and if none is found
+  function realWx(b){var rw=S.rules.realWeather,l=el('label');add(l,el('span',null,${tq('Weather')}));var s=el('select');
+    opt(s,'hand',${tq('Set by hand for each stage')},rw?'real':'hand');opt(s,'real',${tq('The real weather of a place')},rw?'real':'hand');
+    s.onchange=function(){if(this.value==='real')S.rules.realWeather=S.rules.realWeather||{};else delete S.rules.realWeather;draw()};
+    l.appendChild(s);b.appendChild(l);if(!rw)return;
+    var box=el('div');box.style.cssText='display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px';
+    var q=el('input');q.type='text';q.maxLength=60;q.placeholder=${tq('A town or city, anywhere: Rome')};q.value=rw.name||'';
+    var go=el('button','btn ghost small',${tq('Find')});go.type='button';var pick=el('select');pick.style.display='none';
+    var note=el('p','note');
+    function says(){note.textContent=rw.name?F(${tq('Each stage gets the real weather of {0} on its day (day 1 is the day the event opens), at its start time. It is looked up 3 hours before the event opens. Until then, and if nothing is found, each stage keeps the weather set below.')},rw.name):${tq('Find the place, then pick it.')}}
+    go.onclick=function(){go.disabled=true;api('/api/places?q='+encodeURIComponent(q.value)).then(function(j){go.disabled=false;pick.innerHTML='';
+      if(!j.places||!j.places.length){pick.style.display='none';note.textContent=${tq('No place found by that name.')};return}
+      j.places.forEach(function(p,i){opt(pick,String(i),p.label,'0')});pick.style.display='';
+      var use=function(){var p=j.places[+pick.value];rw=S.rules.realWeather={name:p.label,lat:p.lat,lon:p.lon};q.value=p.label;says()};
+      pick.onchange=use;use()},function(e){go.disabled=false;note.textContent=e.message})};
+    q.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();go.onclick()}};
+    add(box,q,go,pick);b.appendChild(box);b.appendChild(note);says()}
   function days(b){add(b,el('h3',null,${tq('Itinerary')}));var no=0;
     S.days.forEach(function(d,di){var box=el('div','day');var hd=el('div','dayhead');add(hd,el('b',null,F(${tq('Day {0}')},di+1)));
       if(S.days.length>1){var x=el('button','btn ghost small',${tq('Remove day')});x.onclick=function(){S.days.splice(di,1);draw()};hd.appendChild(x)}
@@ -1288,7 +1324,24 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
         // (every location's stages, the one new stages come from first: an event may cross several)
         var ss=el('select');[rally()].concat(CAT.rallies.filter(function(x){return x!==rally()})).forEach(function(g){if(!g)return;
           var og=el('optgroup');og.label=TD(g.name);g.stages.forEach(function(x){opt(og,x.track,x.name+' · '+km(x.lengthM),s.track)});ss.appendChild(og)});
-        ss.onchange=function(){s.track=this.value;S.touched=true;summary()};r.appendChild(ss);
+        // (a remixed stage, the user 2 Dec 2026: "Organizers could just put a seed/random number": ACR Remixer makes a new
+        // stage of one of the game's from it, on each driver's PC; the same seed, the same stage)
+        var rx=remixOf(s.track);if(rx&&s.track.indexOf('remix:')!==0)s.track=remixTrack(rx);   // (one the event has: by its numbers)
+        if((CAT.remixLevels||[]).length){var og=el('optgroup');og.label=${tq('Remixed: a new stage from a seed')};
+          CAT.remixLevels.forEach(function(l){opt(og,'remix:'+l.level,F(${tq('{0} remixed ({1})')},l.name,TD(l.rally)),rx?'remix:'+rx.level:'')});ss.appendChild(og)}
+        ss.onchange=function(){var v=this.value;s.track=v.indexOf('remix:')===0?v+'::':v;S.touched=true;if(v.indexOf('remix:')===0||rx)draw();else summary()};
+        var cell=el('div','stc');cell.appendChild(ss);r.appendChild(cell);   // (the stage and, remixed, its seed and length: one cell)
+        if(rx){var lv=remixLevel(rx.level)||{min:3000,max:6000},rxb=el('span','rx');cell.appendChild(rxb);
+          var si2=el('input');si2.type='text';si2.inputMode='numeric';si2.maxLength=6;si2.size=8;si2.placeholder=${tq('seed: random')};si2.value=rx.seed;
+          si2.title=${tq('Any number up to 6 digits. The same seed makes the same stage; empty: one is drawn when you save.')};
+          si2.oninput=function(){rx.seed=this.value.replace(/\\D/g,'').slice(0,6);s.track=remixTrack(rx)};rxb.appendChild(si2);
+          var dice=el('button',null,'🎲');dice.type='button';dice.title=${tq('A random seed')};
+          dice.onclick=function(){rx.seed=String(100000+Math.floor(Math.random()*900000));s.track=remixTrack(rx);draw()};rxb.appendChild(dice);
+          var ln=el('select','w');ln.title=${tq('Length (the remixer makes it within a few hundred metres)')};
+          for(var m=lv.min;m<=lv.max;m+=500)opt(ln,String(m),km(m),String(rx.length||Math.round((lv.min+lv.max)/1000)*500));
+          if(rx.length&&(+rx.length-lv.min)%500)opt(ln,String(rx.length),km(+rx.length),String(rx.length));   // (one made with another length)
+          if(!rx.length){rx.length=ln.value;s.track=remixTrack(rx)}
+          ln.onchange=function(){rx.length=this.value;s.track=remixTrack(rx);summary()};rxb.appendChild(ln)}
         var ti=el('input');ti.type='time';ti.value=s.time;ti.onchange=function(){s.time=this.value};r.appendChild(ti);
         var ws=el('select','w');CAT.weathers.forEach(function(w){opt(ws,w.id,TD(w.label),s.weather)});ws.onchange=function(){s.weather=this.value};r.appendChild(ws);
         // (dynamic weather: what it turns to during the stage, the same for every driver)
@@ -1327,6 +1380,7 @@ function eventImporter(box,o){var mode=o.mode||'league',tz='',last=null;
   var d=el('details','imp');if(o.open)d.open=true;d.appendChild(el('summary',null,${tq('Import from Excel or CSV')}));
   var body=el('div','impbody');d.appendChild(body);
   add(body,el('p','note',mode==='league'?${tq('Build many events in a spreadsheet: one row is one stage, and the next event name starts the next event, so a whole season is one file. Download the template, fill it in, then choose the file. Every problem is listed with its row and column; nothing is made until you press the button.')}
+    :mode==='custom'?${tq('Build the custom event in a spreadsheet: one row is one stage, and the first row also says when it starts and how the session runs. Download the template, fill it in, then choose the file: it fills the form below, and every problem is listed with its row and column.')}
     :mode==='rally'?${tq('Build the rally in a spreadsheet: one row is one stage. Download the template, fill it in, then choose the file: it fills the form below, and every problem is listed with its row and column.')}
     :${tq("Build the matches' event in a spreadsheet: one row is one stage. Download the template, fill it in, then choose the file: it fills the form below, and every problem is listed with its row and column.")}));
   var dl=el('div','dl');body.appendChild(dl);
@@ -1370,7 +1424,7 @@ function eventImporter(box,o){var mode=o.mode||'league',tz='',last=null;
       var sn=ev.season==='new'?${tq('A new season')}:ev.season==null?${tq('One-off')}:((j.seasons||[]).filter(function(x){return x.id===ev.season})[0]||{name:String(ev.season||'')}).name;
       var nm=el('div',null,ev.name||'');nm.appendChild(el('small',null,F(${tq('rows {0}–{1}')},ev.rows[0],ev.rows[1])));
       b2.appendChild(row({nodes:nm},s.places.map(TD).join(' · '),s.car||s.classes.join(', '),F(${tq('{0} · {1} km')},s.stages,s.km),
-        mode==='cup'?'':when(s.opens)+' → '+when(s.closes),mode==='league'?sn:'',{nodes:ld}))});
+        mode==='cup'?'':when(s.opens)+(s.closes?' → '+when(s.closes):''),mode==='league'?sn:'',{nodes:ld}))});
     t2.appendChild(b2);var w2=el('div','tablewrap');w2.appendChild(t2);res.appendChild(w2);
     warns(j);
     if(mode==='league'&&o.create){var a=el('div','acts'),cb=el('button','btn',P(${tqp('Create {0} event','Create {0} events')},n)),mm=el('span','msg');
@@ -1404,7 +1458,11 @@ export function rallyNewPage(env) {
         var hs=EV.hideSet||EV.hidden;S.hide=hs?{weather:!!hs.weather,times:!!hs.times,stages:!!hs.stages}:{weather:false,times:false,stages:false}}
       else if(src){builderFrom(S,src);S.name=src.name;var len=src.closes-src.opens;S.opens=Math.max(src.closes,Math.ceil(now/3600000)*3600000);S.closes=S.opens+len;
         if(src.league.kind==='event'){S.about=src.league.about||'';S.pub=src.league.public;S.hidden=!!src.league.hidden}}
-      else{S.opens=Math.ceil(now/3600000)*3600000;S.closes=S.opens+7*86400000}
+      else{S.opens=Math.ceil(now/3600000)*3600000;S.closes=S.opens+7*86400000;
+        // ?remix=<level>:<seed>:<length>: DRIVE IT on /remixer (src/remixerpage.js), a rally of that remixed stage
+        var rq=String(Q.get('remix')||'').split(':'),rl=(CAT.remixLevels||[]).filter(function(l){return l.level===rq[0]})[0];
+        if(rl){S.rally=rl.rally;S.name=rl.name+' remix '+(rq[1]||'');S.days=[[{track:'remix:'+rl.level+':'+(/^\\d{6}$/.test(rq[1])?rq[1]:'')+':'+(/^\\d{3,5}$/.test(rq[2])?rq[2]:''),
+          time:'09:00',weather:'Clear',service:true}]]}}
       B=eventBuilder($('b'),{cat:CAT,state:S,seasons:null,window:true,limited:limited,multi:true,after:function(b){
         var f=el('div');f.style.marginTop='22px';
         f.innerHTML='<label><span>${ts('About (optional)')}</span><textarea id="ra" maxlength="600" placeholder="${ts("What it is, what you would like drivers to keep to, your Discord...")}"></textarea></label>'+

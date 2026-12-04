@@ -271,6 +271,51 @@ const OXMOD_ITEMS = [
   },
 ];
 
+// Albert Palahí's Costa Brava stage, the free demo (the user, 4 Dec 2026: "integrate this stage ... in community
+// tracks. credit Albert Palahi"). Made with his Stage Exporter: one container (level WrcgTossa, its own copy of the
+// stage list's tables with the location Costa Brava Rally and the variant WrcgTossaNord added, Free Practice only), which
+// his installer only copies into the game's Paks. The app takes the same three files from the zip on his own site,
+// each checked, into ~mods; the merged stage list (stagelist.py) adds its rows to the other sets'. Nothing hosted here.
+const PALAHI_TOSSA = {
+  id: 'palahi-tossa',
+  kind: 'track',
+  // (0.2.8: the first app whose stage switch knows its files, stageswitch GROUPS 'palahi'; an older one takes a
+  // container of no set's that carries the stage list for Sando Rally's, and would show and hide it with his)
+  minApp: '0.2.8',
+  name: 'Tossa de Mar - Sant Feliu',
+  subtitle: 'Albert Palahí · 7.7 km · tarmac · Spain · demo',
+  description: 'The GI-682 between Tossa de Mar and Sant Feliu de Guíxols, from a LiDAR scan: a narrow road that '
+    + 'twists along the Costa Brava cliffs, the sea on one side and rock on the other. This free demo has one stage, '
+    + 'Rosamar - Sant Feliu (Tram Nord); all six are on his Patreon in early access. In the game it is under Costa Brava '
+    + 'Rally, in Free Practice and Rally Weekend (the app adds its calendars on your PC). INSTALL downloads it from his '
+    + 'site (3.2 GB).',
+  author: 'Albert Palahí',
+  location: 'Costa Brava Rally',
+  surface: 'Tarmac',
+  stages: [{ stageId: 'WrcgTossaNord', name: 'Rosamar - Sant Feliu (Tram Nord)' }],
+  photo: 'spain',
+  group: 'palahi',
+  tool: 'ACR Daily',
+  terms: 'A free demo by Albert Palahí, downloaded from his own site. Unofficial mod, not affiliated with Kunos '
+    + 'Simulazioni, Supernova Games Studios or 505 Games.',
+  credits: 'By Albert Palahí (patreon.com/cw/AlbertPalahi), made with his Stage Exporter from a LiDAR scan, downloaded '
+    + 'from his site.',
+  support: { name: 'Patreon', url: 'https://www.patreon.com/cw/AlbertPalahi' },
+  package: {
+    version: '0.9.2', acrBuild: '26756580',
+    zip: { name: 'ACR_Tossa_Sant_Feliu_DEMO_Installer_v0.9.2.zip', size: 3205658838,
+      sha256: 'd5bb0de419e87c4dd4b69e905336733b392cb8fd9b6041bc87355d1857973986',
+      url: 'https://mx5worldsimseries.com/mod/ACR_Tossa_Sant_Feliu_DEMO_Installer_v0.9.2.zip' },
+    files: [['pak', 347, OXMOD_PAK],
+      ['ucas', 3213212576, 'b61f491912232886a49fc27e982a8c38c676c87db0c6be5383f91e288a3efacf'],
+      ['utoc', 2030856, '77d93d448c93d2949e4932cd88a74fbb6cd3a1d85b4f37e6405ade0c46b9c7d7']].map(([x, size, sha256]) => ({
+      name: `tossasantfeliudemo_P.${x}`, from: `ACR Tossa Sant Feliu DEMO Installer v0.9.2/paks/tossasantfeliudemo_P.${x}`,
+      size, sha256 })),
+    // (Sando's tools, unless on the PC already: the app makes its Rally Weekend calendars with them, stagecalendars.py)
+    tools: STAGE_EXPORTER.base.download,
+  },
+};
+
 export const COMMUNITY = [
   {
     id: 'tracks',
@@ -343,6 +388,7 @@ export const COMMUNITY = [
         support: { name: 'Patreon', url: 'https://www.patreon.com/FilipeFerreira/posts/lousa-v0-3-176730019' },
       },
       ...OXMOD_ITEMS,
+      PALAHI_TOSSA,
       SANDO_CHILE_BIOBIO,
       ...WRCG_ITEMS,
     ],

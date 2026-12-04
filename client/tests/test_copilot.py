@@ -5,6 +5,7 @@ import json
 import math
 import struct
 import time
+import types
 import unittest
 from unittest import mock
 
@@ -540,6 +541,44 @@ class Pages(unittest.TestCase):
         page = ig_copilot.page(ig)
         self.assertEqual(check(page), [])
         self.assertIn('AFON BIDNO', json.dumps(page))
+
+    def test_drive_alone_with_a_phone_qr(self):
+        """4 Dec 2026: the lobby's driver with nobody joined drives alone; the private QR for a co-driver on a phone."""
+        a = app_stub()
+        a.api.base = 'https://acr-daily.example.workers.dev'
+        cp = copilot.Copilot(a)
+        cp.refresh = lambda force=False: None
+        ig = self.ig(cp)
+        cp.day = {'on': True, 'revealed': False, 'tries': {'driver': None, 'codriver': None}, 'lobbies': []}
+        cp.board = {'entries': [{'rank': 1, 'totalMs': 200000, 'driver': {'name': 'Solo'}, 'codriver': None, 'alone': True}]}
+        cp.lobby = lobby(guest=None, wants='codriver', notesUrl='/n/abcdefghijkl')
+        page = ig_copilot.page(ig)
+        self.assertEqual(check(page), [])
+        words = json.dumps(page)
+        self.assertIn('copilot.alone', words)
+        self.assertIn('qr2-', words, 'the QR beside the lobby')
+        self.assertEqual(cp.notes_url(), 'https://acrdaily.com/n/abcdefghijkl')
+        self.assertIn('"alone"', json.dumps(ig_copilot._standings(ig, cp)))
+        # with a co-driver in: no DRIVE ALONE; the co-driver never gets the QR
+        cp.lobby = lobby(notesUrl='/n/abcdefghijkl')
+        self.assertNotIn('copilot.alone', json.dumps(ig_copilot.page(ig)))
+        cp.lobby = lobby(role='codriver')
+        self.assertNotIn('qr2-', json.dumps(ig_copilot.page(ig)))
+        # DRIVE ALONE: asked first, then the server's started lobby drives with no link and no microphone
+        cp.lobby = lobby(guest=None, notesUrl='/n/abcdefghijkl')
+        ig_copilot.click(ig, 'alone', None)
+        ig.ask.assert_called_once()
+        a.api.copilot_alone.return_value = {'lobby': lobby('started', guest=None, alone=True, ch=CH)}
+        cp.start_link = mock.Mock()
+        with mock.patch.object(copilot.threading, 'Thread', lambda target, daemon: types.SimpleNamespace(start=target)):
+            cp.drive_alone()
+        a.api.copilot_alone.assert_called_once_with(4)
+        cp.start_link.assert_not_called()
+        a._tt_drive_go.assert_called_once_with(copilot.CP_SLOT)
+        self.assertTrue(cp.alone())
+        title, lines, kind = cp.start_alert()
+        self.assertIn('ALONE', title)
+        self.assertIn('phone', ' '.join(lines))
 
     def test_the_notes_over_the_stage(self):
         a = app_stub()

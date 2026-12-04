@@ -1,0 +1,310 @@
+# The 2x recast, 2 Dec 2026: more of Ava's word on the place, the road, the time of day and the kind of car, and a
+# few more of the studio and the switches. No driver named.
+
+## loc_montecarlo | colour | normal
+The Monte is all about the mountains behind the glamour.
+Here, the weather can change at every hairpin.
+Monte Carlo stages are narrow, twisty and full of surprises.
+Ice in the shade, dry in the sun. That's the Monte.
+The Alps rise straight up from the sea here.
+Some of the most famous roads in rally history are right here.
+The Monte tests every kind of driving in one day.
+Mountain villages, tight switchbacks, and a lot of history.
+It's glamorous at the harbor, but the stages are pure grit.
+The Monte rewards drivers who respect the mountain.
+
+## loc_sweden | colour | normal
+In Sweden, snow and ice are the whole story.
+The snow banks here are part of the racing line.
+Studded tyres make all the difference on these roads.
+The forests go on forever up here.
+Sweden is fast, even on ice.
+Cold, crisp, and very, very quick.
+The light up here in winter is beautiful, and short.
+It's a place where drivers learn real car control.
+On these roads, you lean on the snow and hope it holds.
+Sweden is a winter wonderland with an engine note.
+
+## loc_wales | colour | normal
+Wales means forests, mud and rain.
+Welsh stages are narrow and fast, through the trees.
+The grip changes on every corner here.
+It's a classic rally country, full of tradition.
+Welsh fans are some of the most loyal in the world.
+The forests here hide crests and dips everywhere.
+Rain or shine, Wales is always a challenge.
+Wet roots, loose gravel, and very fast corners.
+A real test of nerve and car control.
+Wales has seen some legendary battles.
+
+## loc_greece | colour | normal
+Greece is rough, rocky and very hot.
+The rocks here are hard on cars and tyres.
+Greek stages test how tough a car really is.
+Survival is half the battle in Greece.
+The heat makes everything harder, for car and driver.
+Dusty roads, big rocks, and steep mountains.
+Greece is a rally of endurance.
+The views are stunning, if you have time to look.
+A car has to be strong to finish here.
+Greek roads are as old as history.
+
+## loc_alsace | colour | normal
+Alsace is vineyards and narrow tarmac roads.
+The roads twist between the vines.
+Alsace has a lovely mix of fast and tight sections.
+It's a beautiful part of the world for rally.
+Tarmac here can be grippy, then slippery under the trees.
+The villages are like postcards.
+Precision is everything on these roads.
+Alsace rewards neat, tidy driving.
+Watch out for the mud dragged onto the road from the fields.
+A real tarmac test.
+
+## loc_london | colour | normal
+Rallying through the city! It's a unique spectacle.
+Famous landmarks, and a rally car between them.
+The streets here are tight and unforgiving.
+London has never seen anything like this.
+The kerbs and walls leave no room for error.
+It's a stage like no other.
+Rally meets the big city.
+The crowds here are something special.
+Imagine driving past the river at this speed.
+A very special stage, in a very special place.
+
+## loc_portugal | colour | normal
+Portugal is a nation of rally lovers.
+The fans here are passionate and loud.
+Portuguese stages are fast and flowing.
+The mountains here make for wonderful rally roads.
+Portugal has a long rally history.
+It's warm, it's dusty, and it's beautiful.
+
+## loc_generic | colour | normal
+It's a lovely part of the world for a rally.
+The scenery here is stunning.
+These roads were made for rally.
+Every country brings its own challenges.
+A great place for a stage.
+I'd love to drive these roads one day. Slowly.
+What a setting for a rally.
+The landscape here is spectacular.
+
+## tod_morning | colour | normal
+Early morning, and the roads are still cold.
+Morning light through the trees. Beautiful.
+The first runs of the day often find the road a bit slippery.
+A fresh morning, a fresh stage.
+The morning mist is just lifting.
+Early starts make for sleepy crews. But not for long.
+Morning stages have a special feel.
+The sun's coming up over the stage.
+It's a crisp morning out there.
+Good morning to all the early risers watching.
+
+## tod_night | colour | normal
+At night, everything changes. The world shrinks to the headlights.
+Night stages are a completely different challenge.
+The lights carve a tunnel through the dark.
+At night, you trust the notes more than ever.
+Night rallying is magical to watch.
+The dark hides the dangers until the last moment.
+Headlights flashing through the trees. Wonderful.
+Night stages separate the brave from the rest.
+
+## tod_dusk | colour | normal
+The light's fading. That makes it harder.
+Dusk is the trickiest light of all.
+The sun's going down, and the shadows are long.
+Half light, half dark. Very difficult.
+As the light goes, the stage gets harder.
+Twilight on the stage. A beautiful, tricky time.
+
+## tod_evening | colour | normal
+Evening now, and the light is getting low.
+The day's winding down, but the rally isn't.
+Golden evening light on the stage.
+It's getting late, but there's still plenty to come.
+The evening air cools the road down.
+A lovely evening for rally.
+
+## tod_midday | colour | normal
+Midday, and the sun is high.
+The road's warmed up nicely by now.
+It's the middle of the day. Good, even light.
+Plenty of grip at this time of day.
+The sun's right overhead.
+A bright midday stage.
+
+## tod_afternoon | colour | normal
+The afternoon light is lovely.
+The road has warmed up through the day.
+An afternoon stage, and the times are dropping.
+The afternoon sun is in some drivers' eyes.
+It's getting into the afternoon. The pace is picking up.
+Afternoon on the stage. Plenty of action.
+
+## car_groupb | colour | normal
+These cars had enormous power for their time.
+The legendary era of rally monsters.
+Big power, big turbos, big drama.
+These cars still give people goosebumps.
+Some of the wildest rally cars ever made.
+Taming one of these is an art.
+Every one of these cars is a legend.
+The sound alone is worth the ticket.
+Power to spare, grip to find.
+A golden era of rallying.
+
+## car_classic | colour | normal
+The classics. Simple, beautiful, and tricky.
+These cars need a delicate touch.
+Old-school rallying at its best.
+No electronic help. Just skill.
+These cars made rally what it is today.
+Lovely shapes, lovely sounds.
+Driving one of these is like a history lesson.
+Light, nimble and full of character.
+Classic cars, classic stages.
+They don't make them like this anymore.
+
+## car_wrc | colour | normal
+These are some of the most advanced rally cars ever built.
+Incredible grip and huge power.
+Every part of these cars is designed for speed.
+Top-level rally machinery.
+These cars corner like they're on rails.
+Cutting-edge technology on a gravel road.
+The pinnacle of rally engineering.
+They're so fast, it's hard to believe.
+
+## car_rally2 | colour | normal
+A very popular class, and very competitive.
+These cars are quick and well balanced.
+A lot of great drivers have come through this class.
+Four-wheel drive, turbo, and lots of fun.
+Close racing in this class, always.
+A brilliant class to watch.
+These cars reward good technique.
+Very evenly matched machines.
+
+## car_rally4 | colour | normal
+Small cars, big fun.
+Front-wheel drive needs a special technique.
+These cars are light and nimble.
+Lots of young drivers start out in these.
+You have to keep the momentum up in these.
+Agile little cars, very quick through the twisty stuff.
+Underestimate them at your peril.
+These cars are a joy to watch.
+
+## car_groupa | colour | normal
+A legendary class, full of famous cars.
+Four-wheel drive and turbos. A classic recipe.
+These cars built rally's modern era.
+Poster cars, every one of them.
+Tough, quick and full of character.
+A golden age for many fans.
+These cars still look fantastic.
+Rally heroes drove these.
+
+## colour_studio | colour | normal
+It's still all to play for on the board.
+The order is changing all the time.
+That leader's time is under pressure.
+I'm waiting for someone to really go for it.
+Lots of consistent times in the middle.
+The top five are very evenly matched.
+Small margins all the way down.
+The fastest drivers are making very few mistakes.
+I think the board will look different by the end.
+There's a lot of talent on that list.
+It's an exciting board.
+The fight for the top is fascinating.
+There are some brave times up there.
+Some drivers are still finding their feet.
+It's a stage that really rewards experience.
+The leader is in a strong position.
+But strong positions can fall.
+I'd love to see a close finish at the top.
+The middle of the order is packed.
+There's still time for a new leader.
+I think the sector times tell the real story.
+Every tenth matters here.
+The best runs are the cleanest runs.
+I'm impressed by the consistency.
+A tight board makes for great rally.
+The pressure is building.
+It's going to be a nervous evening for some.
+Plenty of drivers still to come.
+The best might be yet to come.
+A real battle going on.
+That's a very healthy-looking board.
+I like what I'm seeing on these times.
+The second split is the key one, I think.
+A few more surprises to come, I suspect.
+There's a lot of quality out there today.
+The board's been very stable for a while.
+The tenths are piling up.
+A strong field today.
+It's a board full of good runs.
+It could go either way at the top.
+
+## switch_car | lead | normal
+Let's go to another crew.
+Let's take a look at this one.
+Here's another car out on the stage.
+We'll follow this car now.
+Over to this crew.
+Let's join this run.
+Here's a car to watch.
+Let's go along with this one.
+Now we'll follow this crew.
+Let's catch this run.
+Here's a new car for us.
+Let's check in on this crew.
+Over to this driver now.
+This one's well into the stage. Let's follow.
+Let's see how this crew is doing.
+Let's switch to this run.
+A different car, a different story.
+Let's watch this one go.
+Let's head to this crew on the stage.
+On to this car.
+Let's look at this run now.
+Here's another crew pushing hard.
+Let's see this one through.
+We'll switch to this car for a bit.
+Let's pick up this crew.
+Another driver, another chance.
+Let's see what they can do.
+Here's a run we've not seen yet.
+
+## waiting | lead | normal
+Nobody running just now.
+The next one won't be long.
+A short break between cars.
+The stage is clear for now.
+Time to catch our breath.
+A few moments before the next car.
+The road's quiet at the moment.
+The next driver is getting ready.
+A little pause in the action.
+All quiet out there.
+The calm between cars.
+A breather before the next run.
+No one out there right now.
+We'll have another car shortly.
+A short wait.
+The stage awaits its next challenger.
+Let's wait for the next car.
+A little lull.
+The next car is on its way.
+Nothing on the stage this moment.
+The road is ready for the next one.
+A quiet patch on the stage.
+Waiting for the action to resume.
+The stage is taking a breather.
+Just a moment before the next run.
+Hang on, more cars soon.

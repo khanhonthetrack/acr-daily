@@ -29,11 +29,27 @@ import { N_ } from './i18n.js';
 import { CARS, carByName } from './cars.js';
 import { stageParts, SURFACE, WEATHER } from './conditions.js';
 import { menuName } from './stages.js';
+import { HC_LEVELS } from './hardcore.js';
+import { checkPlace } from './realweather.js';
+import { itemOfStage } from './community.js';
 
 export const RALLIES = ['Alsace', 'Greece', 'Monte Carlo', 'Wales'];
 /** The locations a rally or championship event can be made in: the four above (the ranked series' weekly rotation and the
  *  Grand tour achievement stay on those four) and the game's 0.7 Sweden (23 Nov 2026: its stages were not offered). */
 export const EVENT_RALLIES = [...RALLIES, 'Sweden'];
+// Community tracks in events (the user, 4 Dec 2026: "Yes, open them"): the stages of the COMMUNITY items every public app
+// gets (src/community.js) whose Rally Weekend the app sets up (client rallyweekend.location_preset: an AcrXs location's
+// own calendars, Albert Palahí's made on the PC). Not WRC Generations' (test builds only) nor Sando Rally's (Free
+// Practice only). Listed after the game's own locations, each under the place the game names (stageParts: London,
+// Portugal, Thiérache, Costa Brava); a driver without one installed is asked to INSTALL it first (client leagueui).
+export const COMMUNITY_EVENT_GROUPS = ['acrdaily', 'lousa', 'oxmod', 'palahi'];
+/** The first app that asks for a community track before DRIVE on an event and knows all their Rally Weekends. */
+export const COMMUNITY_EVENTS_APP = '0.2.8';
+/** The COMMUNITY item an event's stage needs (stage id as the game spells it), or null: a stage of the game's own. */
+export function eventItemOf(stageId) {
+  const it = stageId ? itemOfStage(stageId) : null;
+  return it && !it.off && !it.testOnly && COMMUNITY_EVENT_GROUPS.includes(it.group) ? it : null;
+}
 export const LIMITS = {
   leaguesPerOwner: 5, members: 1000, eventsPerLeague: 300, seasonsPerLeague: 50,
   ralliesPerOwner: 3,                             // a driver's rallies open or coming at once (0033: every app lists the public ones)
@@ -47,6 +63,7 @@ export const LIMITS = {
   classes: new Set(CARS.map((c) => c.cls)).size, divisions: 6, division: 20,
   retireMinutes: 60,                              // a retirement rule's minutes on each stage missed (rules.retire)
   applyMessage: 200, reapplyDays: 7,              // an application's word to the admins; asking again after a decline
+  ignoredPerEntry: 40, ignoredDetail: 2000,       // runs that didn't count kept per driver and event, what the app read (0061)
 };
 // An official league's owner (src/officialleagues.js): ACR Daily itself, no driver
 export const OFFICIAL_OWNER = { id: 'acr-daily', name: 'ACR Daily' };
@@ -90,19 +107,40 @@ export const text = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u00
  *  routes: [{track, stage_id, length}]. */
 export function catalog(routes) {
   const byRally = new Map(EVENT_RALLIES.map((r) => [r, []]));
+  // stages ACR Remixer makes (src/remixstages.js): known, so an event may have them, but listed apart (`remix`): the
+  // builders' stage lists stay the game's own (an organizer makes one by its seed instead)
+  const remixed = new Map(EVENT_RALLIES.map((r) => [r, []]));
+  const community = new Map();                     // place -> its community stages (COMMUNITY_EVENT_GROUPS)
   for (const r of routes) {
     const { rally } = stageParts(r.track);
+    const item = r.stage_id && !byRally.has(rally) && rally ? eventItemOf(r.stage_id) : null;
+    if (item) {
+      if (!community.has(rally)) community.set(rally, []);
+      community.get(rally).push({ track: r.track, stageId: r.stage_id, name: menuName(r.stage_id) || stageParts(r.track).stageName,
+        lengthM: Math.round(r.length || 0), surface: item.surface || null, requires: item.id });
+      continue;
+    }
     if (!r.stage_id || !byRally.has(rally)) continue;
-    byRally.get(rally).push({ track: r.track, stageId: r.stage_id, name: menuName(r.stage_id) || stageParts(r.track).stageName,
-      lengthM: Math.round(r.length || 0) });
+    let remix = null;
+    try { remix = r.remix ? JSON.parse(r.remix) : null; } catch { remix = null; }
+    (remix ? remixed : byRally).get(rally).push({ track: r.track, stageId: r.stage_id,
+      name: menuName(r.stage_id) || stageParts(r.track).stageName, lengthM: Math.round(r.length || 0), ...(remix ? { remix } : {}) });
   }
   const classes = [];
   for (const c of CARS) if (!classes.some((k) => k.cls === c.cls)) classes.push({ cls: c.cls, group: c.group });
   return {
     rallies: EVENT_RALLIES.map((name) => ({ name, surface: SURFACE[name] || null,
-      stages: byRally.get(name).sort((a, b) => a.name.localeCompare(b.name)) })),
+      stages: byRally.get(name).sort((a, b) => a.name.localeCompare(b.name)), remix: remixed.get(name) }))
+      .concat([...community.keys()].sort((a, b) => a.localeCompare(b)).map((name) => {
+        const stages = community.get(name).sort((a, b) => a.name.localeCompare(b.name));
+        const surfaces = [...new Set(stages.map((s) => s.surface).filter(Boolean))];
+        // (community: its stages need a COMMUNITY track installed, each stage's `requires`)
+        return { name, surface: surfaces.length === 1 ? surfaces[0] : null, stages, remix: [], community: true };
+      })),
     cars: CARS.map((c) => ({ name: c.name, id: c.id, cls: c.cls, group: c.group })),
     classes,
+    // the stages ACR Remixer can cut up for an event (src/remixstages.js: a seed makes a new stage of one; m: lengths)
+    remixLevels: HC_LEVELS.map((l) => ({ level: l.level, rally: l.rally, name: l.name, min: l.min, max: l.max })),
     weathers: Object.entries(WEATHER).map(([id, w]) => ({ id, label: w.label, game: w.game })),
     rules: { penalty: PENALTIES, levels: LEVELS, assists: ASSISTS, defaults: DEFAULT_RULES },
     points: { presets: POINTS_PRESETS, power: POWER_PRESET, defaults: DEFAULT_SEASON },
@@ -147,15 +185,17 @@ export function checkDivisions(v) {
  *  leagues.legs / carried). b.rally: the location the builder starts from (any stage of any location is taken); the
  *  event's rally is its locations in the order driven, ' · ' between them (placesOf). */
 export const PLACES_SEP = ' · ';
+/** A rally's stages, the game's and the remixed ones an event may have (catalog). */
+const stagesOf = (r) => (r.remix && r.remix.length ? r.stages.concat(r.remix) : r.stages);
 export const placesOf = (stages, cat) => [...new Set(stages.map((s) =>
-  (cat.rallies.find((r) => r.stages.some((x) => x.track === s.track)) || {}).name).filter(Boolean))];
+  (cat.rallies.find((r) => stagesOf(r).some((x) => x.track === s.track)) || {}).name).filter(Boolean))];
 export function checkEvent(b, cat, now = Date.now()) {
   if (!b || typeof b !== 'object') return { error: 'nothing sent' };
   const name = text(b.name, LIMITS.name);
   if (name.length < 3) return { error: 'give the event a name (3 to 60 characters)' };
   const list0 = Array.isArray(b.stages) ? b.stages : [];
   const rally = cat.rallies.find((r) => r.name === b.rally) ||
-    cat.rallies.find((r) => r.stages.some((x) => x.track === (list0[0] && list0[0].track)));
+    cat.rallies.find((r) => stagesOf(r).some((x) => x.track === (list0[0] && list0[0].track)));
   if (!rally) return { error: 'pick a location' };
   let car = null, carClass = null, carClasses = null;
   const several = Array.isArray(b.carClasses) ? [...new Set(b.carClasses.map(String))] : [];
@@ -184,9 +224,19 @@ export function checkEvent(b, cat, now = Date.now()) {
     hardcore: !!r.hardcore,
     assists: ASSISTS.includes(r.assists) ? r.assists : DEFAULT_RULES.assists,
   };
+  // no driving aids = no ABS or traction control: the starting handbrake assist stays allowed, as in REMIX (the user,
+  // 4 Dec 2026, after Sander's 18 km run was thrown out for it; apps from 0.2.8 read startAssist)
+  if (rules.assists === 'off') rules.startAssist = true;
   // live splits on its stages (the app's, as the dailies'): off unless the admins turn them on (the user, 28 Nov 2026).
   // They show the others' times, so the stage times are not hidden then (the hide below)
   if (r.splits === true || r.splits === 1 || r.splits === 'true') rules.splits = true;
+  // real-world weather (Ballaround, 3 Dec 2026): a place anywhere, its real weather on each stage's day and start time
+  // (src/realweather.js, looked up before it opens; the stages' own weather until then). Edited: looked up again
+  if (r.realWeather) {
+    const place = checkPlace(r.realWeather);
+    if (!place) return { error: 'pick the place for the real weather' };
+    rules.realWeather = place;
+  }
   if (rules.damage && rules.damageIntensity === 'off') rules.damageIntensity = 'light';
   if (rules.hardcore) {          // what the game itself locks them at (and writes into its save) in Hardcore Mode
     Object.assign(rules, { damage: true, damageIntensity: 'realistic', wear: 'realistic', failures: 'realistic',
@@ -204,8 +254,8 @@ export function checkEvent(b, cat, now = Date.now()) {
   if (list.length > LIMITS.stages) return { error: `at most ${LIMITS.stages} stages` };
   const stages = [];
   for (const [k, s] of list.entries()) {
-    const st = rally.stages.find((x) => x.track === (s && s.track)) ||
-      cat.rallies.map((r) => r.stages.find((x) => x.track === (s && s.track))).find(Boolean);
+    const st = stagesOf(rally).find((x) => x.track === (s && s.track)) ||
+      cat.rallies.map((r) => stagesOf(r).find((x) => x.track === (s && s.track))).find(Boolean);
     if (!st) return { error: `SS${k + 1}: pick a stage of ${rally.name}` };
     const day = Number.isInteger(s.day) ? s.day : NaN;
     const prev = stages[k - 1];
@@ -409,6 +459,19 @@ export function eventStandings(ev, entries, times, now = Date.now(), penalties =
     x.rank = p && p.totalMs === x.totalMs && p.driven === x.driven && !!p.classified === !!x.classified ? p.rank : i + 1;
   });
   fin.forEach((r) => { r.gapMs = r.totalMs - fin[0].totalMs; });
+  // several classes (a multi-class event, a CUSTOM one too: the user, 4 Dec 2026): each class's own place and gap
+  if (eventClasses(ev).length > 1) {
+    const byCls = new Map();
+    for (const r of fin) {
+      const k = r.cls || '';
+      const c = byCls.get(k) || [];
+      const p = c[c.length - 1];
+      r.clsRank = p && p.totalMs === r.totalMs && p.driven === r.driven && !!p.classified === !!r.classified ? p.clsRank : c.length + 1;
+      r.clsGapMs = r.totalMs - (c[0] || r).totalMs;
+      c.push(r);
+      byCls.set(k, c);
+    }
+  }
   // while the event runs: the gap at the stages a driver has driven (a user, 26 Nov 2026: the gaps were only there once
   // everyone had finished). cumGapMs on each stage's cell: that driver's time over the stages so far against the best
   // time anyone had over the same stages (a driver who retired later counts as far as they went); liveGapMs on a row

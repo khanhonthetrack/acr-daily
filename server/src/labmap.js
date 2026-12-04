@@ -185,7 +185,7 @@ function demoCars(){   // three made-up drivers going round the route at slightl
     return {steamId:c[3],name:c[0],x:r[i][0],z:r[i][1],progress:p,state:'live',updated:now};
   });
 }
-var busy=false,n=0,anyCars=false,BUSY=3,IDLE=15;   // seconds between polls (the server's timing, from today's dailies)
+var busy=false,n=0,anyCars=false,BUSY=8,IDLE=15;   // seconds between polls (the server's timing, from today's dailies)
 function tick(){
   if(demo){place(demoCars());return}
   if(!slot)return;
@@ -233,7 +233,7 @@ if(EV){   // a league event (a cup match): a tab a stage
 }else fetch('/api/challenges/today').then(function(r){return r.json()}).then(function(j){
   // (with someone on stage, checked twice an app's update: the cars then run one update and one check late)
   (j.challenges||[]).forEach(function(c){stages[c.slot]=c;var tm=c.timing;
-    if(tm){BUSY=Math.min(tm.livePollS,Math.ceil(tm.liveSendS/2));IDLE=tm.liveIdleS;DELAY=(tm.liveSendS+BUSY+1)*1000;GAP=3*tm.liveSendS*1000}});
+    if(tm){BUSY=Math.max(Math.min(tm.livePollS,Math.ceil(tm.liveSendS/2)),2*tm.liveSendS-2);IDLE=tm.liveIdleS;DELAY=(tm.liveSendS+BUSY+1)*1000;GAP=3*tm.liveSendS*1000}});
   var want=new URLSearchParams(location.search).get('stage');   // ?stage=<name>: open that stage
   if(want&&FITS[want]){pick.value=want;pick.onchange()}else show(/[?&]ss=2/.test(location.search)?2:1);
 }).catch(function(){document.getElementById('info').innerHTML='<h1>${ts("Could not load today's stages")}</h1>'});

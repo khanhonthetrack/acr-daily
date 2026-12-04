@@ -88,7 +88,8 @@ BADGE = {'installed': (_('INSTALLED'), '#30D158'), 'update': (_('UPDATE'), '#1F6
 # London or WRC Generations shown (stageswitch.py): the names its buttons say
 SWITCH_NAMES = {'acrdaily': 'London', 'lousa': 'Lousã', 'wrcg': 'WRC Generations', 'sando': 'Sando Rally'}
 # ...and the starts of their Rally Weekend calendars' and stages' names (Sando's have no calendars: Free Practice)
-SET_NAMES = {'acrdaily': ('AcrXsLn',), 'lousa': ('AcrXsPt',), 'wrcg': ('Wrcg',), 'sando': ('Sando',)}
+SET_NAMES = {'acrdaily': ('AcrXsLn',), 'lousa': ('AcrXsPt',), 'wrcg': ('Wrcg',), 'sando': ('Sando',),
+             'palahi': ('WrcgTossa', 'WrcgCostaBrava')}
 # settings: the game build each set's stage list was made for, and the sets hidden since an update (_check_stale)
 STALE_BUILDS, STALE_SETS = 'stageSetBuilds', 'stageSetStale'
 CLOSE_GAME = _('Close Assetto Corsa Rally first: it keeps its packages open while it runs.')
@@ -1444,7 +1445,7 @@ class CommunityUI:
             return
         shown = [g for g, s in stageswitch.state(game).items() if s == 'on']
         stages = tuple(p for g in shown for p in SET_NAMES.get(g, ()))
-        presets = tuple(p for g in shown if g not in ('sando', 'wrcg') or (g == 'wrcg' and stagecalendars.present(game))
+        presets = tuple(p for g in shown if g != 'sando' and (g not in stagecalendars.PACKS or stagecalendars.present(game, g))
                         for p in SET_NAMES.get(g, ()))
         try:
             b = saveslot.read_save()
@@ -2164,9 +2165,14 @@ class CommunityUI:
             return
         stale = self._stale_sets()
         hidden = [g for g, s in stageswitch.state(game).items() if s == 'off' and g not in stale]
-        cal = stagecalendars.tools(tool) and (stagecalendars.pack_dir(game) or 'wrcg' in hidden)
+        if not community.game_running():
+            stagecalendars.drop_orphans(game)               # (a pack taken out: its calendars of ours with it)
+        # (each pack's calendars: Stage Exporter's, Albert Palahí's Tossa: stagecalendars.PACKS, the kind its set)
+        def cal_due(k):
+            return bool(stagecalendars.tools(tool) and stagecalendars.pack_dir(game, k)) and \
+                (not stagecalendars.present(game, k) or stagecalendars.stale(game, k))
         need, have = stagelist.needed(game), stagelist.present(game)
-        if not hidden and not (cal and (not stagecalendars.present(game) or stagecalendars.stale(game))) and \
+        if not hidden and not any(cal_due(k) for k in stagecalendars.PACKS) and \
                 (need == have) and not (have and stagelist.stale(game)):
             return                                      # (all as it should be: no thread started for nothing)
         if community.game_running():
@@ -2181,12 +2187,12 @@ class CommunityUI:
                         stageswitch.unpark(game, g)
                     except stageswitch.SwitchError:
                         pass
-                if stagecalendars.tools(tool) and stagecalendars.pack_dir(game) and \
-                        (not stagecalendars.present(game) or stagecalendars.stale(game)):
-                    try:
-                        stagecalendars.build(game, tool)
-                    except stagecalendars.CalendarError as e:
-                        failed.append(e)
+                for k in stagecalendars.PACKS:
+                    if cal_due(k):
+                        try:
+                            stagecalendars.build(game, tool, kind=k)
+                        except stagecalendars.CalendarError as e:
+                            failed.append(e)
                 try:
                     stagelist.build(game, tool)
                 except stagelist.ListError as e:

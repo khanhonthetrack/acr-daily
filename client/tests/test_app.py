@@ -699,14 +699,16 @@ class NoButtonToPress(unittest.TestCase):
         head, points, kind, rows = App.problems_alert(['ABS', 'traction control'])
         self.assertEqual((head, kind, rows), ("THIS RUN WON'T COUNT", 'stop', ()))
         self.assertEqual(points, ('Not allowed here: ABS, traction control',
-                                  "Driving aids: switch them off in the game's Driving Assists"))
+                                  app_mod.CHECK_FIX_ABS_TC))
+        # (the start assist named in the fix only when it is one of them)
+        self.assertEqual(App.problems_alert(['starting handbrake assist'])[1][-1], app_mod.CHECK_FIX_AIDS)
         head, points, _k, _r = App.problems_alert(['damage', 'ABS'], dnf=True)
         self.assertEqual(head, 'THIS RUN WILL BE A DNF')
         self.assertEqual(len(points), 3)
         # with the pre-start check's rows: they say what, the points only how
         rows = (('damage', 'Off', 'On'), ('ABS', 'On', 'Off'))
         head, points, _k, got = App.problems_alert(['damage', 'ABS'], rows)
-        self.assertEqual((got, points), (rows, (app_mod.CHECK_FIX_SETTINGS, app_mod.CHECK_FIX_AIDS)))
+        self.assertEqual((got, points), (rows, (app_mod.CHECK_FIX_SETTINGS, app_mod.CHECK_FIX_ABS_TC)))
         self.assertEqual(App.problems_line(['ABS'])[0], "Doesn't count · driving aids not allowed")
         self.assertEqual(App.problems_line(['wear', 'ABS'])[0], app_mod.SETTINGS_LINE)
         self.assertIn('Driving Assists', App.problems_hint('SS2', ['ABS']))
@@ -805,7 +807,7 @@ class NoButtonToPress(unittest.TestCase):
         a.league_run = {'ev': {'rules': {'assists': 'off'}}, 'judge': j}
         a.settings_changed = lambda rules: ['ABS']
         a.check_rows = lambda rules: [('ABS', 'On', 'Off')]
-        self.assertEqual(a._league_rules_alert(), ("THIS RUN WON'T COUNT", (app_mod.CHECK_FIX_AIDS,), 'stop',
+        self.assertEqual(a._league_rules_alert(), ("THIS RUN WON'T COUNT", (app_mod.CHECK_FIX_ABS_TC,), 'stop',
                                                    (('ABS', 'On', 'Off'),)))
         a.league_run.update(no=2)                                   # (a later stage of an entry: the entry would end)
         a.league_run['ev']['entry'] = {'status': 'running', 'done': 2}
@@ -814,12 +816,16 @@ class NoButtonToPress(unittest.TestCase):
         a.settings_changed = lambda rules: []
         # (all as it must be: the conditions named, so the driver knows what a change would cost)
         # (only what can still change there: the game's pause menu offers driving assists, never its race settings)
-        ok = 'Checked: driving aids Off'
+        ok = ('Checked: ABS Off · traction control Off · starting handbrake assist, '
+              'gearbox and clutch assist allowed')   # (each one checked named: the user, 2 Dec 2026)
         self.assertEqual(a._league_rules_alert(), (app_mod.STAGE_HEAD, (ok,) + app_mod.STAGE_RULES, 'warn'))
         a.league_run['ev']['rules'] = {'hardcore': True}
         self.assertEqual(a._league_rules_alert()[1][0], 'Checked: driving aids allowed')
         a.league_run['ev']['rules'] = {'damage': False, 'assists': 'off'}
-        self.assertEqual(a._league_rules_alert()[1][0], 'Checked: driving aids Off')
+        self.assertEqual(a._league_rules_alert()[1][0], ok)
+        a.league_run['ev']['rules'] = {'assists': 'off', 'startAssist': True}    # (REMIX: only ABS and TC off)
+        self.assertEqual(a._league_rules_alert()[1][0], 'Checked: ABS Off · traction control Off · '
+                         'starting handbrake assist, gearbox and clutch assist allowed')
         a.league_run['ev']['rules'] = {'damageIntensity': 'nonsense'}     # (rules it can't read: the plain line)
         self.assertEqual(a._league_rules_alert()[1][0], app_mod.CHECK_OK)
         a.league_run['ev']['rules'] = {'assists': 'off'}
@@ -1209,6 +1215,16 @@ class OfficialResult(unittest.TestCase):
     def check(self, running=True):
         with mock.patch('acr_daily.saveslot.game_running', return_value=running):
             self.a._check_official()
+
+    def test_no_interview_at_the_finish_line(self):
+        """The user, 2 Dec 2026: a window after the finish line distracts drivers who can still get a penalty: the
+        post-race interview comes only once the run is on the server (on_result -> _offer_daily_comment)."""
+        self.a.offer_comment = mock.Mock()
+        self.a._offer_daily_comment = mock.Mock()
+        self.finish()
+        self.a.offer_comment.assert_not_called()
+        self.a._offer_daily_comment.assert_not_called()
+        self.assertIsNone(getattr(self.a, 'quiz', None))
 
     def test_sent_with_the_games_time_and_penalty(self):
         self.finish()

@@ -14,10 +14,10 @@
 // gaps, the conditions, how long is left), in the plain voice of the website's old live ticker.
 // Options: bg=1 (a stand-in picture where the game goes, to look at it in a browser), accent=RRGGBB, lang=xx, feed=1
 // (served by the ACR DAILY app on the streamer's PC, client broadcastfeed.py: its /feed.json is the car WATCH follows),
-// rows=4..8 (a board's rows, 6 by default), page=<seconds> (a board's page, 8 by default), ai=0 (no commentator's
-// voice: src/commentary.js writes a spoken line on what happens, src/speech.js says it, when the server has a Claude key
-// and an Azure Speech key). The box is the HIGHLIGHTS (the user, 25 Nov 2026: "instead of commentary text on the bottom
-// right, just keep it as HIGHLIGHTS"); the commentary is the voice.
+// rows=4..8 (a board's rows, 6 by default), page=<seconds> (a board's page, 8 by default). The box is the
+// HIGHLIGHTS (the user, 25 Nov 2026: "instead of commentary text on the bottom right, just keep it as HIGHLIGHTS"). No
+// voice of its own (the user, 2 Dec 2026: "remove the AI commentary from the stream overlay, i will only use the one in
+// game"): the game's WATCH commentators are heard through the game's sound.
 
 import { N_, langTag, t } from './i18n.js';
 import { BROADCAST_HEADERS } from './broadcast.js';
@@ -35,18 +35,21 @@ const WORDS = [N_('DAILIES'), N_('NEW DAILIES IN'), N_('ON STAGE'), N_('ON CAM')
   N_('One reset on the run.'), N_('{0} resets on the run.'), N_('{0} improves on SS{1} to {2}, now P{3}.'), N_('{0} is out of SS{1}.'),
   N_('{0} drivers have a time on SS{1}.'), N_('{0} drivers have a time on SS{1}, {2} out.'),
   N_('{0} s between {1} (P{2}) and {3} (P{4}) on SS{5}.'), N_('{0} left to drive today\'s dailies.'),
-  N_('Nobody has a time on SS{0} yet.')];
+  N_('Nobody has a time on SS{0} yet.'), N_('{0}h {1}m {2}s'),
+  // Twitch alerts as HIGHLIGHTS lines (src/twitchsubs.js, /api/broadcast/twitch)
+  N_('{0} subscribed!'), N_('{0} subscribed at Tier {1}!'), N_('{0} resubscribed: {1} months!'), N_('{0} gifted a sub!'),
+  N_('{0} gifted {1} subs!'), N_('{0} cheered {1} Bits!'), N_('{0} is raiding with {1} viewers!'), N_('{0} followed!')];
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 // brand/acr-daily-logo-white.svg (the mark and the letters A, C, R), drawn in the band as it is
-const LOGO = '<svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 163.6 200" aria-hidden="true"><path fill="#F4F4F5" fill-rule="evenodd" d="M110.5 2.6L121.4 29.5C122.1 31.3 121.3 33.3 119.5 34C117.7 34.7 115.7 33.9 115 32.1L104.1 5.2C103.4 3.4 104.3 1.4 106 0.7C107.8 0 109.8 0.9 110.5 2.6ZM101.9 18L108.6 34.7C109.3 36.4 108.5 38.4 106.7 39.2C104.9 39.9 102.9 39 102.2 37.3L95.5 20.6C94.8 18.9 95.6 16.8 97.4 16.1C99.1 15.4 101.2 16.3 101.9 18ZM92.7 32.2L95.8 39.8C96.5 41.6 95.7 43.6 93.9 44.3C92.1 45 90.1 44.2 89.4 42.4L86.3 34.7C85.6 33 86.4 31 88.2 30.3C90 29.5 92 30.4 92.7 32.2ZM74.2 65.7L78.3 75.9C86.7 74.8 94.7 79.6 97.9 87.4C101 95.2 98.6 104.2 91.8 109.2L108.3 150.1C116.7 149.1 124.7 153.8 127.9 161.6C131 169.4 128.6 178.4 121.8 183.5L125.9 193.7L138.7 188.5C151 183.6 159.1 169.9 161.3 150.6C163.6 131.3 159.7 107.8 150.7 85.4L137.8 53.4C135.2 47.1 127.9 44 121.6 46.5L79.3 63.6C76.1 64.9 74.2 65.7 74.2 65.7ZM110.1 66.1L141.2 143.1C144.6 136.2 146.2 127.6 145.9 118.3C145.7 109 143.6 99.1 139.8 89.8L130 65.5C128.6 62 124.5 60.3 121 61.7ZM86 107.8C78.6 110.8 70.2 107.2 67.2 99.8C64.2 92.4 67.8 83.9 75.2 80.9C82.6 77.9 91 81.5 94 88.9C97 96.4 93.5 104.8 86 107.8ZM116 182C108.6 185 100.2 181.5 97.2 174C94.2 166.6 97.7 158.2 105.2 155.2C112.6 152.2 121 155.8 124 163.2C127 170.6 123.5 179 116 182Z"/><path fill="#F4F4F5" d="M21.5 86.4L21.3 81C21.4 80.9 21.4 80.8 21.3 80.7C21.2 80.7 21.1 80.6 21 80.6L14.8 80.6C14.6 80.6 14.4 80.7 14.3 81L13 86.4C12.8 87 12.4 87.4 11.8 87.4L1 87.4C0.3 87.4 0 87 0.2 86.2L15.8 38.6C16 38 16.4 37.7 17.1 37.7L29.7 37.7C30.3 37.7 30.7 38 30.7 38.6L34.6 86.2L34.6 86.4C34.6 87 34.3 87.4 33.6 87.4L22.4 87.4C21.7 87.4 21.4 87 21.5 86.4ZM17.4 70.4L20.8 70.4C20.9 70.4 21 70.3 21.1 70L20.8 56.9C20.8 56.7 20.8 56.6 20.7 56.7C20.6 56.7 20.5 56.8 20.5 56.9L17.2 70C17.1 70.3 17.2 70.4 17.4 70.4ZM24.4 132.1C24.4 131.6 24.4 130.8 24.5 129.7L27.1 109C27.6 104.4 29.5 100.7 32.5 98C35.6 95.3 39.4 94 44 94C48.1 94 51.3 95.1 53.8 97.4C56.2 99.6 57.4 102.7 57.4 106.6C57.4 107 57.3 107.8 57.2 109L57.2 109.3C57.1 109.7 57 109.9 56.8 110.1C56.6 110.4 56.3 110.5 56 110.5L45.1 110.8C44.4 110.8 44.1 110.5 44.2 109.8L44.4 108C44.5 107.2 44.4 106.6 44 106.1C43.7 105.7 43.2 105.4 42.6 105.4C41.9 105.4 41.4 105.7 40.9 106.1C40.5 106.6 40.2 107.2 40.1 108L37.4 130.8C37.3 131.6 37.4 132.2 37.7 132.7C38 133.2 38.5 133.4 39.1 133.4C39.8 133.4 40.3 133.2 40.8 132.7C41.2 132.3 41.5 131.6 41.6 130.8L41.8 128.9C41.9 128.6 42 128.3 42.2 128.2C42.4 128 42.7 127.9 43 127.9L53.8 128.3C54.2 128.3 54.4 128.4 54.6 128.6C54.7 128.8 54.8 129.1 54.7 129.4L54.7 129.7C54.1 134.3 52.3 138 49.2 140.7C46.1 143.4 42.3 144.8 37.7 144.8C33.6 144.8 30.3 143.7 27.9 141.4C25.6 139.1 24.4 136 24.4 132.1ZM63 199.1L61 181.2C61 181 60.9 180.9 60.7 180.9C60.6 180.9 60.5 181 60.5 181.3L58.3 198.9C58.2 199.3 58.1 199.5 57.9 199.7C57.7 199.9 57.4 200 57.1 200L46.2 200C45.9 200 45.7 199.9 45.5 199.7C45.4 199.5 45.3 199.3 45.3 198.9L51.2 151.4C51.2 151 51.3 150.8 51.6 150.6C51.8 150.4 52 150.3 52.3 150.3L67.8 150.3C71.6 150.3 74.6 151.5 76.8 153.9C79 156.3 80.1 159.5 80.1 163.5C80.1 164.6 80.1 165.5 80 166.1C79.7 168.7 78.9 171.1 77.8 173.1C76.6 175.2 75.2 176.9 73.4 178.1C73.1 178.3 73.1 178.4 73.2 178.6L76.2 198.8L76.2 199.1C76.2 199.4 76.1 199.6 75.9 199.8C75.8 199.9 75.5 200 75.2 200L64 200C63.4 200 63.1 199.7 63 199.1ZM63.2 161.7C62.9 161.7 62.8 161.9 62.8 162.1L61.7 170.4C61.7 170.6 61.9 170.8 62.1 170.8L63 170.8C64.2 170.8 65.1 170.3 65.9 169.3C66.7 168.3 67.1 166.9 67.1 165.1C67.1 164.1 66.8 163.2 66.3 162.6C65.8 162 65.1 161.7 64.2 161.7Z"/></svg>';
+export const LOGO = '<svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 163.6 200" aria-hidden="true"><path fill="#F4F4F5" fill-rule="evenodd" d="M110.5 2.6L121.4 29.5C122.1 31.3 121.3 33.3 119.5 34C117.7 34.7 115.7 33.9 115 32.1L104.1 5.2C103.4 3.4 104.3 1.4 106 0.7C107.8 0 109.8 0.9 110.5 2.6ZM101.9 18L108.6 34.7C109.3 36.4 108.5 38.4 106.7 39.2C104.9 39.9 102.9 39 102.2 37.3L95.5 20.6C94.8 18.9 95.6 16.8 97.4 16.1C99.1 15.4 101.2 16.3 101.9 18ZM92.7 32.2L95.8 39.8C96.5 41.6 95.7 43.6 93.9 44.3C92.1 45 90.1 44.2 89.4 42.4L86.3 34.7C85.6 33 86.4 31 88.2 30.3C90 29.5 92 30.4 92.7 32.2ZM74.2 65.7L78.3 75.9C86.7 74.8 94.7 79.6 97.9 87.4C101 95.2 98.6 104.2 91.8 109.2L108.3 150.1C116.7 149.1 124.7 153.8 127.9 161.6C131 169.4 128.6 178.4 121.8 183.5L125.9 193.7L138.7 188.5C151 183.6 159.1 169.9 161.3 150.6C163.6 131.3 159.7 107.8 150.7 85.4L137.8 53.4C135.2 47.1 127.9 44 121.6 46.5L79.3 63.6C76.1 64.9 74.2 65.7 74.2 65.7ZM110.1 66.1L141.2 143.1C144.6 136.2 146.2 127.6 145.9 118.3C145.7 109 143.6 99.1 139.8 89.8L130 65.5C128.6 62 124.5 60.3 121 61.7ZM86 107.8C78.6 110.8 70.2 107.2 67.2 99.8C64.2 92.4 67.8 83.9 75.2 80.9C82.6 77.9 91 81.5 94 88.9C97 96.4 93.5 104.8 86 107.8ZM116 182C108.6 185 100.2 181.5 97.2 174C94.2 166.6 97.7 158.2 105.2 155.2C112.6 152.2 121 155.8 124 163.2C127 170.6 123.5 179 116 182Z"/><path fill="#F4F4F5" d="M21.5 86.4L21.3 81C21.4 80.9 21.4 80.8 21.3 80.7C21.2 80.7 21.1 80.6 21 80.6L14.8 80.6C14.6 80.6 14.4 80.7 14.3 81L13 86.4C12.8 87 12.4 87.4 11.8 87.4L1 87.4C0.3 87.4 0 87 0.2 86.2L15.8 38.6C16 38 16.4 37.7 17.1 37.7L29.7 37.7C30.3 37.7 30.7 38 30.7 38.6L34.6 86.2L34.6 86.4C34.6 87 34.3 87.4 33.6 87.4L22.4 87.4C21.7 87.4 21.4 87 21.5 86.4ZM17.4 70.4L20.8 70.4C20.9 70.4 21 70.3 21.1 70L20.8 56.9C20.8 56.7 20.8 56.6 20.7 56.7C20.6 56.7 20.5 56.8 20.5 56.9L17.2 70C17.1 70.3 17.2 70.4 17.4 70.4ZM24.4 132.1C24.4 131.6 24.4 130.8 24.5 129.7L27.1 109C27.6 104.4 29.5 100.7 32.5 98C35.6 95.3 39.4 94 44 94C48.1 94 51.3 95.1 53.8 97.4C56.2 99.6 57.4 102.7 57.4 106.6C57.4 107 57.3 107.8 57.2 109L57.2 109.3C57.1 109.7 57 109.9 56.8 110.1C56.6 110.4 56.3 110.5 56 110.5L45.1 110.8C44.4 110.8 44.1 110.5 44.2 109.8L44.4 108C44.5 107.2 44.4 106.6 44 106.1C43.7 105.7 43.2 105.4 42.6 105.4C41.9 105.4 41.4 105.7 40.9 106.1C40.5 106.6 40.2 107.2 40.1 108L37.4 130.8C37.3 131.6 37.4 132.2 37.7 132.7C38 133.2 38.5 133.4 39.1 133.4C39.8 133.4 40.3 133.2 40.8 132.7C41.2 132.3 41.5 131.6 41.6 130.8L41.8 128.9C41.9 128.6 42 128.3 42.2 128.2C42.4 128 42.7 127.9 43 127.9L53.8 128.3C54.2 128.3 54.4 128.4 54.6 128.6C54.7 128.8 54.8 129.1 54.7 129.4L54.7 129.7C54.1 134.3 52.3 138 49.2 140.7C46.1 143.4 42.3 144.8 37.7 144.8C33.6 144.8 30.3 143.7 27.9 141.4C25.6 139.1 24.4 136 24.4 132.1ZM63 199.1L61 181.2C61 181 60.9 180.9 60.7 180.9C60.6 180.9 60.5 181 60.5 181.3L58.3 198.9C58.2 199.3 58.1 199.5 57.9 199.7C57.7 199.9 57.4 200 57.1 200L46.2 200C45.9 200 45.7 199.9 45.5 199.7C45.4 199.5 45.3 199.3 45.3 198.9L51.2 151.4C51.2 151 51.3 150.8 51.6 150.6C51.8 150.4 52 150.3 52.3 150.3L67.8 150.3C71.6 150.3 74.6 151.5 76.8 153.9C79 156.3 80.1 159.5 80.1 163.5C80.1 164.6 80.1 165.5 80 166.1C79.7 168.7 78.9 171.1 77.8 173.1C76.6 175.2 75.2 176.9 73.4 178.1C73.1 178.3 73.1 178.4 73.2 178.6L76.2 198.8L76.2 199.1C76.2 199.4 76.1 199.6 75.9 199.8C75.8 199.9 75.5 200 75.2 200L64 200C63.4 200 63.1 199.7 63 199.1ZM63.2 161.7C62.9 161.7 62.8 161.9 62.8 162.1L61.7 170.4C61.7 170.6 61.9 170.8 62.1 170.8L63 170.8C64.2 170.8 65.1 170.3 65.9 169.3C66.7 168.3 67.1 166.9 67.1 165.1C67.1 164.1 66.8 163.2 66.3 162.6C65.8 162 65.1 161.7 64.2 161.7Z"/></svg>';
 
 /** The overlay's page; q: its URLSearchParams. */
 export function dailiesOverlayPage(q, site) {
   const words = Object.fromEntries(WORDS.map((w) => [w, t(w)]));
   const accent = /^[0-9a-fA-F]{6}$/.test(q.get('accent') || '') ? '#' + q.get('accent') : '#E30613';
-  const cfg = { bg: q.get('bg') === '1', feed: q.get('feed') === '1', site, lang: langTag(), ai: q.get('ai') !== '0',
+  const cfg = { bg: q.get('bg') === '1', feed: q.get('feed') === '1', site, lang: langTag(), alerts: q.get('alerts') !== '0',
     lq: /^[a-z]{2}$/.test(q.get('lang') || '') ? q.get('lang') : '',
     rows: Math.max(4, Math.min(8, +(q.get('rows') || 6) || 6)), page: Math.max(4, Math.min(60, +(q.get('page') || 8) || 8)) };
   return `<!doctype html><html lang="${esc(langTag())}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -117,9 +120,6 @@ export function dailiesOverlayPage(q, site) {
 .com .on .pb{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.12)}.com .on .pb b{display:block;height:3px;background:#fff;transition:width 1s linear}
 .com .tt{display:flex;align-items:center;gap:8px;height:26px;font-size:15px;font-weight:700;letter-spacing:.16em;color:var(--soft);border-bottom:1px solid var(--line);flex:none}
 .com .tt i{width:4px;height:14px;background:var(--red);transform:skewX(-18deg)}
-.com .tt .eq{display:flex;gap:2px;align-items:flex-end;height:12px;margin-left:4px}.com .tt .eq u{width:3px;height:3px;background:var(--red);opacity:.5}.com .tt.talk .eq u{opacity:1;animation:eq 1s infinite ease-in-out}
-.com .tt .eq u:nth-child(2){animation-delay:.2s}.com .tt .eq u:nth-child(3){animation-delay:.4s}
-@keyframes eq{0%,100%{height:3px}50%{height:12px}}
 .lines{flex:1;overflow:hidden;position:relative;padding-top:4px}
 .ln{display:flex;gap:10px;padding:5px 4px 5px 0;font-size:19px;font-weight:500;line-height:1.18;color:var(--white)}
 .ln .at{flex:none;width:44px;font-size:15px;font-weight:700;color:var(--dim);padding-top:2px;letter-spacing:.04em}
@@ -137,7 +137,7 @@ export function dailiesOverlayPage(q, site) {
   <div class="board" id="b1" style="left:352px"></div>
   <div class="board" id="b2" style="left:870px"></div>
   <div class="com"><div class="on" id="on"></div>
-    <div class="tt"><i></i><span>${esc(words.HIGHLIGHTS)}</span><span class="eq"><u></u><u></u><u></u></span><span class="url">${esc(String(site || '').replace(/^https?:\/\//, ''))}</span></div>
+    <div class="tt"><i></i><span>${esc(words.HIGHLIGHTS)}</span><span class="url">${esc(String(site || '').replace(/^https?:\/\//, ''))}</span></div>
     <div class="lines" id="lines"></div></div>
 </div></div>
 <script>
@@ -152,7 +152,7 @@ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null
 function add(p){for(var i=1;i<arguments.length;i++)if(arguments[i]!=null)p.appendChild(arguments[i]);return p}
 function ms(v,d){if(v==null)return '';d=d==null?3:d;var t=Math.max(0,v),m=Math.floor(t/60000),s=(t%60000)/1000,f=Math.pow(10,d);s=Math.floor(s*f)/f;return m+':'+s.toFixed(d).padStart(d?3+d:2,'0')}
 function secs(v){return (Math.abs(v)/1000).toFixed(3)}
-function span(v){v=Math.max(0,v);var s=Math.floor(v/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h+':'+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0')}
+function span(v){v=Math.max(0,v);var s=Math.floor(v/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return T('{0}h {1}m {2}s',h,String(m).padStart(2,'0'),String(x).padStart(2,'0'))}
 function hoursLeft(v){var m=Math.max(0,Math.round(v/60000)),h=Math.floor(m/60);return (h?h+' h ':'')+(m%60)+' min'}
 function hm(t){return new Date(t).toLocaleTimeString(C.lang,{hour:'2-digit',minute:'2-digit',hour12:false})}
 function words(s){return String(s||'').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/_/g,' ')}
@@ -189,25 +189,22 @@ function conds(s){var i=s.info;if(!i||!i.weather)return null;return [T('SS{0} co
 function fillers(){var out=[];[1,2].forEach(function(n){var s=D.slots[n];if(!s||!s.info)return;out.push(leads(s),closest(s))});
   [1,2].forEach(function(n){var s=D.slots[n];if(s&&s.info)out.push(count(s),conds(s),[opener(s),[]])});
   if(D.endsAt)out.push([T('{0} left to drive today\\'s dailies.',hoursLeft(D.endsAt-Date.now())),[]]);return out.filter(function(x){return x&&x[0]})}
-// The commentator (src/commentary.js writes, src/speech.js speaks; ai=0: off): Claude's line on what happens, spoken
-// by an excited rally voice, played here (OBS: the browser source's "Control audio via OBS" puts it in the mix). The box
-// keeps the HIGHLIGHTS above whatever the voice says. A line already a minute old when first seen is not played; a line
-// coming while one plays waits for it (only the newest waits).
-// With feed=1 (served by the streamer's app: its TV tells the server what is on screen, src/commentary.js screenOf) the
-// page tells the app while the voice talks (/talk.json?s=<seconds>, 0: done): TV holds its cut (the next driver, the
-// studio's next page, the move to the other daily) until the line is said, and lines are looked for more often.
-var AI={id:null,au:null,next:null};
 function ev(text,hi){say(text,hi)}
-function talking(s){if(C.feed)fetch('/talk.json?s='+Math.max(0,Math.round(s||0)),{cache:'no-store'}).catch(function(){})}
-function talk(on){var t=document.querySelector('.com .tt');if(t)t.classList.toggle('talk',!!on)}
-function play(id){if(AI.au&&!AI.au.ended&&!AI.au.paused){AI.next=id;return}
-  var a=new Audio('/api/broadcast/dailies/speech?id='+encodeURIComponent(id));AI.au=a;talk(true);talking(15);
-  a.onloadedmetadata=function(){if(isFinite(a.duration))talking(a.duration+1)};
-  function done(){talk(false);var n=AI.next;AI.next=null;if(n)play(n);else talking(0)}
-  a.onended=done;a.onerror=done;var p=a.play();if(p&&p.catch)p.catch(done)}
-function claude(){fetch('/api/broadcast/dailies/commentary',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
-  .then(function(j){if(j&&j.on&&j.speech&&j.id&&j.line&&j.id!==AI.id){var first=AI.id===null;AI.id=j.id;if(!first||Date.now()-(j.at||0)<60000)play(j.id)}})
-  .catch(function(){}).then(function(){setTimeout(claude,C.feed?4000:10000)})}
+
+// ---- Twitch alerts (alerts=0: none) as HIGHLIGHTS lines: asked every 5 s; the first answer only marks where to start
+// (nothing old shown when the overlay is opened). Their effects: the Alerts source over every scene (/broadcast/alerts).
+var TWAT=null;
+function twText(a){var n=a.name;switch(a.kind){
+  case 'sub':return a.tier>1?T('{0} subscribed at Tier {1}!',n,a.tier):T('{0} subscribed!',n);
+  case 'resub':return T('{0} resubscribed: {1} months!',n,a.amount);
+  case 'gift':return a.amount>1?T('{0} gifted {1} subs!',n,a.amount):T('{0} gifted a sub!',n);
+  case 'cheer':return T('{0} cheered {1} Bits!',n,a.amount);
+  case 'raid':return T('{0} is raiding with {1} viewers!',n,a.amount);
+  case 'follow':return T('{0} followed!',n)}return null}
+function twPoll(){fetch('/api/broadcast/twitch'+(TWAT!=null?'?since='+TWAT:''),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+  if(TWAT==null){TWAT=j.seq||0;return}
+  (j.alerts||[]).forEach(function(a){if(a.seq<=TWAT)return;TWAT=a.seq;var t=twText(a);if(t)say(t,[a.name])})},function(){})}
+if(C.alerts){twPoll();setInterval(twPoll,5000)}
 function filler(){var f=fillers();if(!f.length)return;var x=f[fillI%f.length];fillI++;if(L[0]&&L[0].text===x[0]&&f.length>1){x=f[fillI%f.length];fillI++}say(x[0],x[1])}
 
 // what changed on a board since the last look: finishes (a new fastest time, the first one), better times, drivers out
@@ -281,7 +278,7 @@ function feed(){fetch('/feed.json',{cache:'no-store'}).then(function(r){return r
   var m=F.page&&String(F.page).match(/\\/broadcast\\/daily\\/(\\d)/);F.slot=m?+m[1]:null}if(!!(F&&F.on)!==!!was)onStage();
   else if(F&&F.on){var ck=document.querySelector('.com .ck');if(ck&&F.driver&&F.driver.totalMs!=null){ck.setAttribute('data-ms',F.driver.totalMs);ck.setAttribute('data-at',F.at)}
     var pb=document.querySelector('.com .pb b');if(pb&&F.driver)pb.style.width=Math.round(Math.max(0,Math.min(1,F.driver.progress||0))*100)+'%'}}).catch(function(){F=null})}
-all();setTimeout(live,5000);setInterval(tick,100);if(C.feed)setInterval(feed,250);if(C.ai)setTimeout(claude,3000);
+all();setTimeout(live,5000);setInterval(tick,100);if(C.feed)setInterval(feed,250);
 })();
 </script></body></html>`;
 }

@@ -15,6 +15,7 @@ titles once in a while (AGAIN_S), not at every move.
 The music: commentary/music/*.mp3 (SOURCE.txt: a Pixabay track, cut), played by Windows' MCI as the voices are, in a
 thread of its own, its volume moved smoothly (fades, ducking under a voice). SETTINGS > Commentary > Music: off, none."""
 import ctypes
+import itertools
 import math
 import os
 import queue
@@ -243,26 +244,82 @@ CLIP_WAIT_S = (2.5, 12.0)       # a moment's replay: this long after it at the s
 CLIP_GAP_S = 70.0               # not two replays closer than this (35 s: one a minute of a driver in trouble, the TV
 CLIP_SAME_S = 150.0             # test of 1 Dec 2026), nor the same driver's twice within this
 GHOST_GAP_S = 75.0              # a quiet stage: a run looked back at, at most this often
-GHOST_LEN_MS = 30000            # ...this much of it (around its moment if it had one, else from its start)
+GHOST_SAME_S = 600.0            # ...the same run not again within this (360 s: one run 3 times in 13 min, 3 Dec)
+GHOST_LEN_MS = 30000           # ...this much of it (around its moment if it had one, else from its start)
 WIPE_S = 0.9                    # the wipe in or out: in, over the whole screen (the cut), out
 CUT_S = WIPE_S / 2              # the cut to the clip and back: under the wipe, as it covers the middle of the screen
-KEEP_RUNS = 10
+KEEP_RUNS = 10                  # runs kept a stage (TV on: every stage watched since, TV's move to the other daily
+KEEP_STAGES = 4                 # and back included; the user, 3 Dec 2026), at most this many stages
+RECALL_P = 0.7                  # a quiet stage: an earlier moment of this stage again (else a run looked back at)
+COMPARE_P = 0.45                # ...or, two runs here through the same stretch side by side, their lines compared
+COMPARE_GAP_S = 150.0           # (not more often than this)
+COMPARE_LEAD_MS = 2500          # the two cars from this long before the stretch, to this long after it
+COMPARE_TAIL_MS = 1500
+REPLAY2_ID = 9002               # the second car of a comparison (the mod's 'L9002')
+COMPARE_RATE = 0.6              # (slowed down: the lines can be seen, the booth has time on it)
+COMPARE_MIN_MS = 250            # (two runs less apart than this through their stretch: nothing to show)
+COMPARE_MAX_MS = 1200           # ...more than this: the faster one out of the picture before the end (one car seen)
+COMPARE_SECTIONS = 12           # the stretches looked at for two runs that close
+# the two cars of a comparison: the faster red, the other blue, alike on their names in the game, the lines, the tag (the
+# user, 3 Dec 2026: "highlight the two cars (one on red and one blue)")
+CMP_COLOURS = [(227, 6, 19), (10, 132, 255)]
+CMP_W, CMP_H = 560, 330         # the comparison's picture (watchstudio.section_draw)
+
+
+def compare_work(route, kept):
+    """Two of a stage's kept runs compared (in a thread): the stretch where they differ most, the faster and the slower
+    there, each one's clock as they enter it, their times through it, its picture -> {'state': 'ready', ...} or None."""
+    from . import settings, watchstudio
+    runs = [({'name': k.name, 'runId': 'tv-%s-%s-%d' % (k.name, k.id, len(k.trace.s))}, watchstudio.live_trace(k))
+            for k in kept]
+    # (two runs close there: both cars in the picture. The stretch furthest apart was a crash's, 18 s between them,
+    # the faster one gone before the camera on the slower could show it: the TV watch of 3 Dec 2026)
+    best = None
+    for sec in watchstudio.key_sections(runs, route, n=COMPARE_SECTIONS):
+        got = sorted((t, i) for i, t in enumerate(sec['times']) if t)
+        for (ta, ia), (tb, ib) in itertools.combinations(got, 2):
+            d = tb - ta
+            if COMPARE_MIN_MS <= d <= COMPARE_MAX_MS and (best is None or d > best[0]):
+                best = (d, sec, ta, ia, tb, ib)
+    if best is None:
+        return None
+    _d, sec, ta, ia, tb, ib = best
+    at0 = []
+    for i in (ia, ib):
+        at = watchstudio.times_at(runs[i][1], route)
+        if not at or at[sec['i0']] is None:
+            return None
+        at0.append(at[sec['i0']])
+    pic = None
+    try:
+        pic = watchstudio.section_draw(route, [runs[ia], runs[ib]], dict(sec, times=[ta, tb]), CMP_W, CMP_H,
+                                       os.path.join(settings.DIR, 'hud', 'app', 'studio'), faded=True,
+                                       colours=CMP_COLOURS)
+    except Exception:
+        pic = None
+    return {'state': 'ready', 'runs': (kept[ia], kept[ib]), 'times': [ta, tb], 'at0': at0, 'sec': sec, 'pic': pic}
 
 
 class Kept:
-    """A copy of a driver's run so far: their poses and dash, name, car (as a LiveDriver has them)."""
+    """A copy of a driver's run so far: their poses and dash, name, car (as a LiveDriver has them), the stage it was on
+    and its moments ((their clock ms, event): what the booth called, a replay's worth)."""
 
     class _Trace:
         def __init__(self, s):
             self.s = s
             self.ms = [x[0] for x in s]
 
-    def __init__(self, d):
+    def __init__(self, d, stage=None, marks=()):
         self.id = d.id
         self.name, self.car, self.sid = getattr(d, 'name', ''), getattr(d, 'car', ''), getattr(d, 'sid', None)
         self.fin_ms, self.rpm_top = getattr(d, 'fin_ms', None), getattr(d, 'rpm_top', 6000)
         self.trace = Kept._Trace(list(d.trace.s))
         self.dash = list(getattr(d, 'dash', ()) or ())
+        self.stage = stage
+        ms = self.trace.ms
+        self.marks = [m for m in marks if ms and ms[0] <= m[0] <= ms[-1]]
+        self.shown = set()          # (marks already replayed when quiet: not the same one twice)
+        self.ghost_at = -1e9        # (looked back at, when: GHOST_SAME_S)
 
 
 class Clip:
@@ -274,19 +331,23 @@ class Clip:
         self.cut = False            # (on screen: from CUT_S into the wipe in to CUT_S into the wipe out)
         self.cut_back = False
         self.cam = 'chase'          # the mod's camera all through it, from outside the car (Director.start)
+        self.cmp = None             # a comparison's: {'names', 'sids', 'times', 'sec', 'pic', 'at0'} (Director.compare)
+        self.sid = getattr(driver, 'sid', None)
 
 
 REPLAY_CAMS = (('chase', 0.35), ('side', 0.25), ('far', 0.25), ('heli', 0.15))   # (a crash: seen from outside the car)
 
 
-def clip_driver(src, first, last, rate):
+def clip_driver(src, first, last, rate, rid=None):
     """A REPLAY's car playing `src`'s poses (a LiveDriver) from `first` to `last` (their clock, ms) at `rate`."""
     from . import ghostcars as gc, livelink, replayplay
     samples = [s for s in src.trace.s if first - 400 <= s[0] <= last + 400]
     if len(samples) < 4:
         return None
     d = replayplay.ReplayDriver.__new__(replayplay.ReplayDriver)
-    livelink.LiveDriver.__init__(d, replayplay.REPLAY_ID, getattr(src, 'name', '') or '', getattr(src, 'car', '') or '', 1)
+    livelink.LiveDriver.__init__(d, rid or replayplay.REPLAY_ID, getattr(src, 'name', '') or '',
+                                 getattr(src, 'car', '') or '', 1)
+    d.pair = []                     # (a comparison's second car: played beside it, Watch.drivers)
     d.trace = gc.GhostTrace({'samples': samples})
     import collections
     dash = [x for x in getattr(src, 'dash', ()) if first - 400 <= x[0] <= last + 400]
@@ -310,32 +371,67 @@ class Director:
 
     def __init__(self):
         self.moments = []           # [{'ev', 'did', 'clock', 'at'}]
-        self.runs = {}              # (name, run id) -> the LiveDriver: its poses kept after it has gone
+        # (stage id, name, run id) -> Kept: its poses kept after it has gone, from TV on to TV off, whatever stage TV
+        # moved to and back (the user, 3 Dec 2026: "if i see some nice scene replay in Daily 1, then automove to Daily
+        # 2, then automove to Daily 1, i still should be able to see replays from old Daily 1")
+        self.runs = {}
+        self.marks = {}             # a driver's id -> [(their clock, event)]: the moments called (Kept.marks)
         self.clip = None
         self.last_clip = -1e9
         self.last_ghost = -1e9
+        self.last_compare = -1e9
         self.by_driver = {}         # driver's name -> their last moment's replay (CLIP_SAME_S)
+        self.prep = None            # a comparison worked out in a thread: {'key', 'state', ...} (compare_prep)
+
+    def forget(self):
+        """TV on afresh or off: no runs kept, nothing on."""
+        self.runs.clear()
+        self.marks.clear()
+        self.moments = []
+        self.prep = None
+        self.by_driver.clear()
 
     def note(self, ev, did, clock, now):
         if ev in CLIP_OF and clock is not None:
             self.moments.append({'ev': ev, 'did': did, 'clock': clock, 'at': now})
             self.moments = self.moments[-12:]
+            m = self.marks.setdefault(did, [])
+            if not any(abs(c - clock) < 8000 for c, _e in m):       # (one incident's notes: its first)
+                m.append((clock, ev))
+                del m[:-12]
 
-    def keep(self, drivers):
+    def keep(self, drivers, stage=None):
         """A copy of each driving car's poses, renewed as they grow (a car standing after its finish keeps one pose
-        only: livelink.LiveDriver.stand)."""
+        only: livelink.LiveDriver.stand), with the stage it is on and its moments."""
         for d in drivers:
             tr = getattr(d, 'trace', None)
             if getattr(d, 'tv_clip', False) or tr is None or len(tr.s) < 50 or getattr(d, 'standing', False):
                 continue
-            key = (getattr(d, 'name', ''), getattr(d, 'run', None))
+            key = (stage, getattr(d, 'name', ''), getattr(d, 'run', None))
             k = self.runs.get(key)
-            if k is not None and len(tr.s) - len(k.trace.s) < 150 and getattr(d, 'fin_ms', None) == k.fin_ms:
+            marks = self.marks.get(d.id, ())
+            if k is not None and len(tr.s) - len(k.trace.s) < 150 and getattr(d, 'fin_ms', None) == k.fin_ms and \
+                    len([m for m in marks if m not in k.marks]) == 0:
                 continue
-            self.runs[key] = Kept(d)
-        if len(self.runs) > KEEP_RUNS:
-            for k in list(self.runs)[:len(self.runs) - KEEP_RUNS]:
-                del self.runs[k]
+            nk = Kept(d, stage, marks)
+            if k is not None:
+                nk.shown, nk.ghost_at = k.shown, k.ghost_at
+            self.runs.pop(key, None)
+            self.runs[key] = nk                     # (last renewed last: the oldest go first)
+        stages = []
+        for key in self.runs:
+            if key[0] not in stages:
+                stages.append(key[0])
+        for s in stages[:-KEEP_STAGES] if len(stages) > KEEP_STAGES else ():
+            for key in [k for k in self.runs if k[0] == s]:
+                del self.runs[key]
+        for s in stages:
+            mine = [k for k in self.runs if k[0] == s]
+            for key in mine[:max(0, len(mine) - KEEP_RUNS)]:
+                del self.runs[key]
+
+    def here(self, stage):
+        return [k for key, k in self.runs.items() if key[0] == stage]
 
     def tick(self, w, booth, now):
         """Every step of TV's WATCH (live): a clip started, played, ended."""
@@ -354,6 +450,8 @@ class Director:
                 from .commentator import debug_log
                 debug_log('  >> TV replay in: %s %s, %d ms at %.1fx' % (c.kind, c.name, d.last - d.first, c.rate))
                 d._at_ms, d._at_wall = float(d.first), now      # (played from its start as it comes on screen)
+                for p in getattr(d, 'pair', ()):                # (a comparison's other car: from the same moment)
+                    p._at_ms, p._at_wall = float(p.first), now
                 w.replay = d
                 w.target = d.id
                 return
@@ -367,7 +465,8 @@ class Director:
                 if w.replay is d:
                     w.replay = None
                     w.target = c.back
-                if booth is not None and c.kind != 'ghost' and booth.rnd.random() < 0.35:
+                # ("Back on the road!" only with a car to go back to: none, it's the studio - the TV watch of 3 Dec 2026)
+                if booth is not None and c.kind != 'ghost' and _back_on_road(w, c.back) and booth.rnd.random() < 0.35:
                     booth.push('replay_out', now, prio=5)
             if c.ending is not None and now - c.ending >= WIPE_S:
                 self.clip = None
@@ -376,15 +475,18 @@ class Director:
         if not getattr(w, 'tv', False) or w.replay is not None:
             return
         drivers = w.drivers()
-        self.keep(drivers)
+        ch = getattr(w, 'ch', None)
+        stage = ((ch() if callable(ch) else None) or {}).get('id')
+        self.keep(drivers, stage)
         fol = w.followed()
+        self.compare_prep(w, stage, now)
         if now - self.last_clip < CLIP_GAP_S:
             return
         # (a big call being said, or still to come: the scream said, its call next; the replay's start cut it, so a crash
         # was only "OH! OH! OH!" then the replay, the TV test of 1 Dec 2026)
         talking = booth is not None and (
             (booth.speaking(now) and (booth.now_line or {}).get('prio', 0) >= 8) or
-            any(p.get('prio', 0) >= 7 and not p.get('chain') for p in booth.pending))
+            any(p.get('prio', 0) >= 7 and not p.get('chain') for p in booth.pending) or reporting(booth, now))
         for m in list(self.moments):
             if now - m['at'] > CLIP_WAIT_S[1]:
                 self.moments.remove(m)
@@ -413,21 +515,45 @@ class Director:
             self.start(w, booth, src, m['clock'] - before, m['clock'] + after, rate, kind, now,
                        fol.id if fol is not None else None)
             return
-        # quiet: nobody driving on the stage (the studio's pages), a run seen earlier looked back at
+        # quiet: nobody driving on the stage (the studio's pages): this stage's runs seen earlier (TV on since, whatever
+        # stage it moved to between: forget), one of their moments again, two of them compared, or a run looked back at
+        here = self.here(stage)
         if fol is None and not any(not getattr(d, 'standing', False) for d in drivers) and \
-                now - self.last_ghost >= GHOST_GAP_S and now - show.since > 20.0 and self.runs and \
-                not (booth is not None and booth.speaking(now)):
-            runs = sorted(self.runs.values(), key=lambda d: (d.fin_ms is None, d.fin_ms or 0))
-            src = runs[0] if booth is None or booth.rnd.random() < 0.6 else booth.rnd.choice(runs)
-            ms = src.trace.ms
-            start = ms[0] + (booth.rnd.uniform(0, max(0, (ms[-1] - ms[0]) - GHOST_LEN_MS)) if booth else 0)
+                now - self.last_ghost >= GHOST_GAP_S and now - show.since > 20.0 and here and \
+                not (booth is not None and (booth.speaking(now) or booth.pending)):
+            rnd = booth.rnd if booth is not None else random
             self.last_ghost = now
+            p = self.prep
+            if p and p.get('state') == 'ready' and p.get('stage') == stage and \
+                    now - self.last_compare >= COMPARE_GAP_S and rnd.random() < COMPARE_P and \
+                    self.compare(w, booth, p, now):
+                return
+            marks = [(k, m) for k in here for m in k.marks if m not in k.shown]
+            if marks and rnd.random() < RECALL_P:
+                # (the crash, the jump, the purple sector of earlier, again: "replays of previous drivers ... when it's
+                # silent", the user, 3 Dec 2026; worth seeing, not any stretch of a run)
+                order = {'crash': 0, 'moment': 1, 'jump': 2, 'purple': 3}
+                marks.sort(key=lambda km: (order.get(CLIP_KIND[km[1][1]], 9), rnd.random()))
+                src, (clock, ev) = marks[0] if rnd.random() < 0.7 else rnd.choice(marks)
+                src.shown.add((clock, ev))
+                before, after, rate = CLIP_OF[ev]
+                self.start(w, booth, src, clock - before, clock + after, rate, CLIP_KIND[ev], now, None, recall=True)
+                return
+            # (not the same run again soon: the stage's one run was looked back at every 100 s, the TV watch of 3 Dec)
+            runs = sorted([k for k in here if now - k.ghost_at >= GHOST_SAME_S],
+                          key=lambda d: (d.fin_ms is None, d.fin_ms or 0))
+            if not runs:
+                return
+            src = runs[0] if rnd.random() < 0.6 else rnd.choice(runs)
+            src.ghost_at = now
+            ms = src.trace.ms
+            start = ms[0] + rnd.uniform(0, max(0, (ms[-1] - ms[0]) - GHOST_LEN_MS))
             self.start(w, booth, src, start, start + GHOST_LEN_MS, 1.0, 'ghost', now, None)
 
-    def start(self, w, booth, src, first, last, rate, kind, now, back):
+    def start(self, w, booth, src, first, last, rate, kind, now, back, recall=False):
         d = clip_driver(src, first, last, rate)
         if d is None:
-            return
+            return False
         self.clip = Clip(d, kind, getattr(src, 'name', '') or '', now, back, rate)   # (on screen at CUT_S: tick)
         rnd = booth.rnd if booth is not None else random
         x = rnd.random() * sum(p for _c, p in REPLAY_CAMS)
@@ -442,8 +568,72 @@ class Director:
                 booth.push('ghost_intro', now, prio=9, exp=6.0)
                 booth.push('ghost_talk', now + 0.001, prio=8, chain=True, exp=20.0)
             else:
-                booth.push('replay_intro', now, prio=9, exp=4.0)
+                # (one from earlier on this stage: "Earlier on this stage...", where the booth has it)
+                intro = 'recall_intro' if recall and booth.bank is not None and booth.bank.has('recall_intro') \
+                    else 'replay_intro'
+                booth.push(intro, now, prio=9, exp=5.0)
                 booth.push('replay_' + kind, now + 0.001, prio=8, chain=True, exp=10.0)
+        return True
+
+    # ---- two runs side by side (the user, 3 Dec 2026: "be able to sometimes compare the lines cars run ... two replays
+    # next to each other and analysis on their line (either drawn ... or written)"): two kept runs of the stage through
+    # the stretch where they differ most (watchstudio.key_sections), both cars played from the same moment before it,
+    # the faster one's and the other's lines drawn with the cars on them (ig_watch._compare_window), the booth on it
+    def compare_prep(self, w, stage, now):
+        """Worked out in a thread, again as the stage's runs change (at most each 30 s): self.prep."""
+        here = [k for k in self.here(stage) if len(k.trace.s) > 500]
+        best = {}                                   # (one run a driver: their fastest, else their longest)
+        for k in here:
+            o = best.get(k.name)
+            if o is None or (k.fin_ms or 1e12, -len(k.trace.s)) < (o.fin_ms or 1e12, -len(o.trace.s)):
+                best[k.name] = k
+        here = list(best.values())
+        if len(here) < 2:
+            return
+        key = (stage, tuple(sorted((k.name, k.id, len(k.trace.s) // 1500) for k in here)))
+        p = self.prep
+        if p is not None and (p.get('key') == key or p.get('state') == 'busy' or now - p.get('at', -1e9) < 30.0):
+            return
+        j = w.judge() if callable(getattr(w, 'judge', None)) else None
+        route = getattr(j, 'route', None) if j is not None else None
+        if route is None or not getattr(route, 'length', 0):
+            return
+        self.prep = p = {'key': key, 'state': 'busy', 'at': now, 'stage': stage}
+
+        def go():
+            try:
+                p.update(compare_work(route, here) or {'state': 'none'})
+            except Exception:
+                p['state'] = 'none'
+        import threading
+        threading.Thread(target=go, daemon=True).start()
+
+    def compare(self, w, booth, p, now):
+        a, b = p['runs']                            # (a: the faster through the stretch, b: the other)
+        t0a, t0b = p['at0']
+        da = clip_driver(a, t0a - COMPARE_LEAD_MS, t0a + p['times'][0] + COMPARE_TAIL_MS, COMPARE_RATE,
+                         rid=REPLAY2_ID)
+        db = clip_driver(b, t0b - COMPARE_LEAD_MS, t0b + p['times'][1] + COMPARE_TAIL_MS, COMPARE_RATE)
+        if da is None or db is None:
+            self.prep = dict(p, state='none')
+            return False
+        db.pair = [da]                              # (the camera on the slower one: the faster pulls away from it)
+        self.clip = c = Clip(db, 'compare', b.name, now, None, COMPARE_RATE)
+        c.cmp = {'names': [a.name, b.name], 'sids': [a.sid, b.sid], 'times': p['times'], 'sec': p['sec'],
+                 'pic': p.get('pic'), 'at0': t0b}
+        rnd = booth.rnd if booth is not None else random
+        c.cam = 'heli' if rnd.random() < 0.5 else 'far'    # (from outside, high: both cars in the picture)
+        self.last_compare = now
+        self.prep = dict(p, state='used')
+        if booth is not None:
+            booth.stop()
+            booth.push('compare_intro' if booth.bank is not None and booth.bank.has('compare_intro') else 'ghost_intro',
+                       now, prio=9, exp=6.0)
+            booth.push('compare_talk' if booth.bank is not None and booth.bank.has('compare_talk') else 'ghost_talk',
+                       now + 0.001, prio=8, chain=True, exp=20.0)
+            if booth.bank is not None and booth.bank.has('compare_verdict'):
+                booth.push('compare_verdict', now + 0.002, prio=7, chain=True, exp=40.0)
+        return True
 
     def stop(self, w):
         if self.clip is not None and w is not None and w.replay is self.clip.driver:
@@ -456,6 +646,18 @@ class Director:
 director = Director()
 
 
+def reporting(booth, now):
+    """Jimmie's segment on (his call, a driver's answer, their team radio, still said or still to come): no replay cuts
+    in (its start stops the booth, and the rest of the segment with it: "Jimmie is with some driver xxx but then nothing
+    happens. I cant hear any voice message", the user, 2 Dec 2026)."""
+    if booth is None:
+        return False
+    n = booth.now_line or {}
+    if n.get('event', '').startswith('reporter') and booth.speaking(now):
+        return True
+    return any(p.get('event', '').startswith('reporter') for p in booth.pending)
+
+
 # ---------------------------------------------------------------------- TV's reporter and the drivers' poll
 # (the user, 1 Dec 2026: "the commentators can call the correspondent who is currently on the stage ... where that person
 # says they just interviewed XXXX, who just did a time XX:XX:XX ... and they said .... <the answer from questionare> and
@@ -466,13 +668,18 @@ director = Director()
 # (rep_<question>_<answer>, recorded with the stage's sound on: tools/commentary/stagemic.py), the booth thanks her;
 # and the poll of the question most answered today.
 POLL_EVERY_S = 60.0             # the daily's answers asked again this often
+ARRIVE_QUIET_S = 40.0           # after TV moved to the other daily: no report this long (the place and the stage first:
+                                # "Over to Jimmie" came 11 s after arriving, before "We're in Greece", TV 3 Dec 2026)
 REPORT_GAP_S = (150.0, 260.0)   # the reporter: at most this often (drawn between), not in the first minute
 POLL_SHOW_GAP_S = 240.0         # the poll's window: at most this often...
 POLL_SHOW_S = 15.0              # ...shown this long
 MINE_WITHIN_S = 600.0           # a driver's own voice message played back on TV if they come within this of sending it
 MINE_AFTER_S = 20.0             # ...this long into the coverage (after the welcome)
-REPORTER_NAMES = {'en': 'Jimmie', 'fr': 'Jimmie',      # (French recast as English's three, 2 Dec 2026: record.py) 'it': 'Jimmie', 'ja': 'ジミー', 'de': 'Jimmie', 'es': 'Jimmie', 'pt': 'Jimmie',
-                  'zh': '吉米', 'pl': 'Jimmie', 'hu': 'Jimmie'}
+RECALL_OLD_S = 1200.0          # a team radio sent longer ago than this is recalled ("for those just joining us"), not news
+RADIO_AGAIN_S = 900.0          # a driver's team radio played again (no new answer to tell) at most this often
+# (French recast as English's three, 2 Dec 2026; the others their own reporter: record.REPORTER)
+REPORTER_NAMES = {'en': 'Jimmie', 'fr': 'Jimmie', 'it': 'Elsa', 'ja': '葵', 'de': 'Katja', 'es': 'Elvira',
+                  'pt': 'Francisca', 'zh': '晓晓', 'pl': 'Agnieszka', 'hu': 'Emma'}
 
 
 class Reporter:
@@ -487,6 +694,26 @@ class Reporter:
         self.poll_at = -1e9        # the poll's window last shown
         self.poll_until = -1e9
         self.radio = {}            # a voice message's id -> (its team radio WAV, ms), None while made, False: failed
+        self.radio_at = {}         # a voice message's id -> when it was last put on (played again: RADIO_AGAIN_S)
+        self.ranked = False        # (RANKED TV: a ranked stage's answers, no line about "the daily")
+        self.here = None           # (the daily on screen; an answer on the other one: radio_other_*, reporter_other)
+
+    def other(self, x):
+        """That answer is about the other daily, not the one on screen (daily TV hears both)."""
+        return bool(self.here and x.get('on') and x.get('on') != self.here)
+
+    def _other_or(self, bank, booth, ev, fallback):
+        """The other daily's own line for ev ("I talked to a driver from the other daily!"), else fallback."""
+        from .commentator import pick as pick_line
+        return pick_line(self._lines(bank, ev), booth.history, booth.rnd) or fallback
+
+    def _lines(self, bank, ev):
+        """An event's recorded lines; on RANKED TV, not those about the dailies (commentator.DAILY_WORD)."""
+        xs = list(bank.by_event.get(ev) or ())
+        if self.ranked:
+            from .commentator import DAILY_WORD
+            xs = [x for x in xs if not DAILY_WORD.search(x.get('t') or '')]
+        return xs
 
     def reset(self, on, now):
         if on != self.on:
@@ -494,12 +721,18 @@ class Reporter:
             self.asked_at, self.next_report = -1e9, now + 60.0
 
     def tick(self, a, w, booth, now):
-        """Every step of TV's WATCH (live, a daily): the answers asked now and then, one told when the moment allows."""
-        ch = w.ch() or {}
-        on = ch.get('id')
-        if w.kind != 'daily' or not on or not a.s.get('token'):
+        """Every step of TV's WATCH (live, a daily; RANKED TV, a ranked stage): the answers asked now and then, one told
+        when the moment allows."""
+        ons = answers_ons(a, w)
+        if not ons or not a.s.get('token'):
             return
-        self.reset(on, now)
+        self.ranked = w.kind == 'event'
+        # (daily TV: both dailies' answers, one list whichever daily is on screen, so moving between them keeps it)
+        self.reset(ons[0] if len(ons) == 1 else tuple(sorted(ons)), now)
+        if ons[0] != self.here:                         # (TV moved to the other daily: the booth says where first)
+            self.arrived = now
+        self.here = ons[0]                              # (the daily on screen: an answer on the other is said so)
+        on = ons
         if self._mine(a, booth, now):                   # (their own message, heard back: before anyone's)
             return
         if now - self.asked_at >= POLL_EVERY_S and not self.busy:
@@ -508,13 +741,17 @@ class Reporter:
         if self.now is not None and now > self.now['until']:
             self.now = None
         if self.next_report is not None and now >= self.next_report and booth is not None and \
-                director.clip is None and not booth.speaking(now) and not booth.pending:
+                director.clip is None and not booth.speaking(now) and not booth.pending and \
+                now - getattr(self, 'arrived', -1e9) >= ARRIVE_QUIET_S:
+            self.driving = on_road(w)
             told = self.tell(booth, now)
             self.next_report = now + (booth.rnd.uniform(*REPORT_GAP_S) if told else 30.0)
         # the poll: now and then, with enough answers, while nothing big is said
         p = self.live.get('poll') or {}
         if p.get('n', 0) >= 2 and now - self.poll_at >= POLL_SHOW_GAP_S and now - show.since > 45.0 and \
-                director.clip is None and self.now is None and booth is not None and not booth.speaking(now):
+                director.clip is None and self.now is None and booth is not None and not booth.speaking(now) and \
+                not booth.studio_talk(now) and \
+                not _menus(a):                 # (the game's own menus: nothing drawn, the poll said with no poll)
             self.poll_at, self.poll_until = now, now + POLL_SHOW_S
             booth.push('poll_intro', now, prio=6, exp=5.0)
             booth.push('poll_talk', now + 0.001, prio=5, chain=True, exp=14.0)
@@ -549,9 +786,9 @@ class Reporter:
         if not made:
             return False
         from .commentator import pick as pick_line
-        intro = pick_line(booth.bank.by_event.get('radio_self') or booth.bank.by_event.get('radio_intro') or [],
+        intro = pick_line(self._lines(booth.bank, 'radio_self') or self._lines(booth.bank, 'radio_intro'),
                           booth.history, booth.rnd)
-        react = pick_line(booth.bank.by_event.get('radio_react') or [], booth.history, booth.rnd)
+        react = pick_line(self._lines(booth.bank, 'radio_react'), booth.history, booth.rnd)
         clip = {'id': 'radio-mine', 'e': 'radio', 'v': 'radio', 't': '', 'path': made[0], 'ms': made[1],
                 'who': (a.s.get('name') or a.s.get('steamName') or '').strip(), 'sid': str(a.s.get('steamId') or ''),
                 'on': mine.get('on')}
@@ -579,7 +816,25 @@ class Reporter:
         threading.Thread(target=go, daemon=True, name='tvreporter').start()
 
     def _ask_live(self, a, on):
-        self.live = a.api.comments_live(on) or {}
+        # the answers on each daily asked (on: one, or a list: the daily on screen first), each marked with the daily
+        # it's about (its card says "DAILY 2"), all of them newest first; the poll the one of the daily on screen (the
+        # user, 2 Dec 2026: "i want to hear both dailies, there is description already")
+        ons = [on] if isinstance(on, str) else list(on)
+        answers, poll, got = [], None, False
+        for i, o in enumerate(ons):
+            try:
+                live = a.api.comments_live(o) or {}
+            except Exception:
+                continue
+            got = True
+            answers += [dict(x, on=x.get('on') or o) for x in live.get('answers') or ()]
+            if i == 0:
+                poll = live.get('poll')
+        if not got:
+            return
+        if len(ons) > 1:
+            answers.sort(key=lambda x: -(x.get('updated') if isinstance(x.get('updated'), (int, float)) else 0))
+        self.live = {'answers': answers, 'poll': poll}
         # the drivers' voice messages (the post-race interview: questionnaire.py) fetched and made team radio ahead of
         # being played (radio.team_radio), one at a time, the newest first; not with SETTINGS' team radio off
         from .commentator import opts
@@ -602,36 +857,83 @@ class Reporter:
                     self.radio[vid] = False
                 break
 
-    def pick(self, bank):
-        """The answer to tell next: the newest not told yet that her recorded lines cover (a finish first), or None."""
-        fresh = [x for x in self.live.get('answers') or () if (x.get('id'), x.get('updated')) not in self.told and
+    def pick(self, bank, now=None):
+        """The answer to tell next: the newest not told yet that her recorded lines cover (a finish first); none left,
+        a team radio played over RADIO_AGAIN_S ago, again (the user, 2 Dec 2026: "For other recordings of today, you
+        can sometimes replay the voice messages from time to time"); or None."""
+        mine = getattr(self, 'mine_sid', None)
+
+        def ready(x):                     # (someone else's team radio, made: the viewer's own was heard on arrival)
+            return bool(self.radio.get(x.get('voice'))) and str(x.get('steamId') or '') != mine
+        # (not a driver on the stage right now: an answer from their earlier run, told while they drive again on screen,
+        # had Jimmie "fresh out of the car" with them at 84 % of the stage: the TV watch of 3 Dec 2026)
+        sids, names = getattr(self, 'driving', None) or (set(), set())
+        answers = [x for x in self.live.get('answers') or ()
+                   if str(x.get('steamId') or '') not in sids and (x.get('name') or '').strip().lower() not in names]
+        fresh = [x for x in answers if (x.get('id'), x.get('updated')) not in self.told and
                  ((x.get('q') is not None and x.get('a') is not None and bank.has(rep_event(x['q'], x['a']))) or
-                  self.radio.get(x.get('voice')))]
-        radio = [x for x in fresh if self.radio.get(x.get('voice'))]   # (a team radio ready: those first)
+                  ready(x))]
+        radio = [x for x in fresh if ready(x)]              # (a team radio ready: those first)
         done = [x for x in fresh if x.get('ms')]
-        return (radio or done or fresh or [None])[0]
+        x = (radio or done or fresh or [None])[0]
+        if x is None and now is not None:
+            played = self.radio_at
+            again = [y for y in answers if ready(y) and now - played.get(y.get('voice'), -1e9) >= RADIO_AGAIN_S]
+            if again:
+                x = min(again, key=lambda y: played.get(y.get('voice'), -1e9))   # (the one heard longest ago)
+        return x
+
+    def recall(self, x, now, wall_ms=None):
+        """A driver's team radio heard again: played before on this TV, or sent over RECALL_OLD_S ago (a viewer just
+        tuned in hears it as a look back, not as news)."""
+        if x.get('voice') in self.radio_at:
+            return True
+        wall_ms = time.time() * 1000.0 if wall_ms is None else wall_ms
+        up = x.get('updated')
+        return isinstance(up, (int, float)) and wall_ms - up > RECALL_OLD_S * 1000.0
 
     def tell(self, booth, now):
         """An answer told: the booth's handover (the driver's name and time when it can say them), her line for that
         answer, then a word back from the booth (commentator: 'reporter' -> reporter_thanks). -> told."""
         from .commentator import pick as pick_line
         bank = booth.bank
-        x = self.pick(bank) if bank is not None else None
+        x = self.pick(bank, now) if bank is not None else None
         if x is None:
             return False
-        hers = pick_line(bank.by_event.get(rep_event(x['q'], x['a'])) or [], booth.history, booth.rnd) \
+        hers = pick_line(self._lines(bank, rep_event(x['q'], x['a'])), booth.history, booth.rnd) \
             if x.get('q') is not None and x.get('a') is not None else None
         # their voice message as team radio (the user, 1 Dec 2026: "the recording can be played (and introduced by
         # Jimmie) with a radio sound just like in F1"): Jimmie's intro, the radio, the booth's word on it
         got = self.radio.get(x.get('voice'))
         if got and str(x.get('steamId') or '') == getattr(self, 'mine_sid', None):
             got = None                    # (theirs, heard already when they came to TV: _mine)
+        other = self.other(x)
         if got:
-            intro = pick_line(bank.by_event.get('radio_intro') or [], booth.history, booth.rnd)
-            react = pick_line(bank.by_event.get('radio_react') or [], booth.history, booth.rnd)
+            intro = pick_line(self._lines(bank, 'radio_intro'), booth.history, booth.rnd)
+            if other:                     # ("I talked to a driver from the other daily, here's what they said!")
+                intro = self._other_or(bank, booth, 'radio_other_intro', intro)
+            react = pick_line(self._lines(bank, 'radio_react'), booth.history, booth.rnd)
             clip = {'id': 'radio-%s' % x.get('voice'), 'e': 'radio', 'v': 'radio', 't': '', 'path': got[0],
-                    'ms': got[1], 'who': x.get('name') or '', 'sid': str(x.get('steamId') or ''), 'on': self.on}
+                    'ms': got[1], 'who': x.get('name') or '', 'sid': str(x.get('steamId') or ''),
+                    'on': x.get('on') or self.on}
+            if self.recall(x, now):
+                # played before, or sent a while ago: the booth recalls it for those just tuned in ("For those just
+                # joining us, here's a message one of the drivers left Jimmie earlier!"), the radio with its card, a
+                # word back; not "Jimmie's just spoken to..." (the user, 2 Dec 2026: "let commentators recall or replay
+                # the answer for those tuning in")
+                back = pick_line(self._lines(bank, 'radio_recall'), booth.history, booth.rnd) or intro
+                if other:
+                    back = self._other_or(bank, booth, 'radio_other_recall', back)
+                self.radio_at[x.get('voice')] = now
+                self.told.add((x.get('id'), x.get('updated')))
+                rest = [y for y in (clip, react) if y is not None]
+                if back is None:
+                    back, rest = clip, rest[1:]
+                booth.push('reporter_call', now, prio=7, exp=8.0, line=back, rest=rest, rest_event='reporter')
+                self.now = dict(x, until=now + 4.0 + sum((y.get('ms') or 2500) for y in [back] + rest) / 1000.0 + 3.0)
+                return True
             hers = [y for y in ((hers if booth.rnd.random() < 0.5 else None), intro, clip, react) if y is not None]
+            self.radio_at[x.get('voice')] = now
         elif hers is not None:
             hers = [hers]
         if not hers:
@@ -641,7 +943,7 @@ class Reporter:
         ms = x.get('ms')
 
         def one(ev):
-            ok = [y for y in bank.by_event.get(ev) or () if not y.get('parts') or ms]
+            ok = [y for y in self._lines(bank, ev) if not y.get('parts') or ms]
             return pick_line(ok, booth.history, booth.rnd)
         then = one('reporter_time') if ms else one('reporter_dnf')
         # Jimmie's own line with the driver's name ("Thanks, David! I'm here with Kalle!", names.py 'rep': the user,
@@ -657,10 +959,83 @@ class Reporter:
             rest = [y for y in (jim,) if y is not None] + hers
         if first is None:
             return False
+        if other:                         # ("Jimmie's been over at the other daily!" before the rest)
+            ahead = self._other_or(bank, booth, 'reporter_other', None)
+            if ahead is not None:
+                first, rest = ahead, [first] + rest
         booth.push('reporter_call', now, prio=7, exp=8.0, line=first, rest=rest, rest_event='reporter',
                    vals={'TIME': ms} if ms else None)
         self.now = dict(x, until=now + 4.0 + sum((y.get('ms') or 2500) for y in [first] + rest) / 1000.0 + 3.0)
         return True
+
+
+def _back_on_road(w, back):
+    """After a replay: a live car to go back to (the one left, or any still on the stage)."""
+    if back is None:
+        return False
+    try:
+        return any(getattr(d, 'fin_ms', None) is None for d in w.drivers() or ())
+    except Exception:
+        return False
+
+
+def on_road(w):
+    """The drivers on the stage now, not finished: ({steam ids}, {names lowercased}) - the reporter holds their answers
+    back meanwhile. A REPLAY's cars aren't (theirs is an old run)."""
+    sids, names = set(), set()
+    if getattr(w, 'replay', None) is not None:
+        return sids, names
+    try:
+        ds = w.drivers()
+    except Exception:
+        return sids, names
+    for d in ds or ():
+        if getattr(d, 'fin_ms', None) is not None:
+            continue
+        if getattr(d, 'sid', None):
+            sids.add(str(d.sid))
+        if (getattr(d, 'name', None) or '').strip():
+            names.add(d.name.strip().lower())
+    return sids, names
+
+
+def answers_on(w):
+    """What TV's reporter takes the drivers' answers on: a daily ('2026-12-02/1', its challenge id) or, on RANKED TV, the
+    ranked stage watched ('event:<id>/<0 = SS1>': the user, 2 Dec 2026, "Players should be able to record and upload
+    message for each (daily or ranked) event. And everyone else should be able to hear it"), or None."""
+    ch = w.ch() or {}
+    if w.kind == 'daily':
+        return ch.get('id') or None
+    held = w.held() if hasattr(w, 'held') else {}
+    if w.kind == 'event' and (held.get('kind') == 'live' or held.get('ranked')) and ch.get('eventId') is not None \
+            and ch.get('stageNo') is not None:
+        return 'event:%d/%d' % (int(ch['eventId']), int(ch['stageNo']))
+    return None
+
+
+def _menus(a):
+    """The game in its own menus (a results screen, NEXT STAGE's): nothing of TV's is drawn there."""
+    ig = getattr(a, 'ingame_app', None)
+    f = getattr(ig, '_in_menus', None)
+    try:
+        return callable(f) and f() is True
+    except Exception:
+        return False
+
+
+def answers_ons(a, w):
+    """What TV's reporter takes answers on: answers_on(w), and on a daily's TV the other daily too (its challenge id from
+    the app's dailies), the one on screen first. -> [] when none."""
+    on = answers_on(w)
+    if not on:
+        return []
+    out = [on]
+    if w.kind == 'daily':
+        for _slot, d in sorted((getattr(a, 'dailies', None) or {}).items(), key=lambda kv: str(kv[0])):
+            i = ((d or {}).get('ch') or {}).get('id') if isinstance(d, dict) else None
+            if i and i not in out and not str(i).startswith('event:'):
+                out.append(i)
+    return out
 
 
 def rep_event(q, a):
@@ -735,6 +1110,7 @@ def _middle_right(a, w, now, kit):
 # put an animation of a crowd person and let them be Jimmie? With a microphone?")
 VOICE_COLOUR = {'lead': 'E30613', 'colour': '3AA0FF', 'reporter': 'FFB020'}
 WAVE_BARS = 9                     # bars each side of the picture
+WAVE_H = 76                       # the bars' band: the card's middle, the same height whatever the bars do (<= 50 + room)
 
 
 def _voice_now(booth, now):
@@ -777,15 +1153,18 @@ def speaker_card(a, w, booth, now, kit):
     if v == 'radio':                                  # (a driver's voice message, played as team radio)
         name, role, c, pic = line.get('who') or '', _('TEAM RADIO'), 'FFFFFF', None
     else:
-        name = {'lead': lead, 'colour': colour}.get(v) or REPORTER_NAMES.get(i18n.lang(), 'Jimmie')
+        name = {'lead': lead, 'colour': colour}.get(v) or reporter_name(booth)
         role = {'lead': _('COMMENTARY'), 'colour': _('ANALYSIS')}.get(v, _('AT THE STAGE'))
         c = VOICE_COLOUR.get(v, 'E30613')
         pic = portrait(v, 76)
     seed = {'lead': 1, 'colour': 3, 'reporter': 5}.get(v, 0)
     head = box(row(txt(role, 13, 'bold', WHITE, sp=180), sp(fill=1),
                    size(box(None, bg=c, r=5), w=10, h=10, va='c'), va='c'), bg='0B1222', p=[14, 6, 12, 6])
-    mid = row(sp(fill=1), _wave(now, c, kit, seed=seed), sp(6), img(pic, 76, 76) if pic else sp(76), sp(6),
-              _wave(now + 0.37, c, kit, seed=seed + 2), sp(fill=1), va='c')
+    # (one size all the time: the bars move inside a band of their own; the user, 3 Dec 2026: "The team radio thing
+    # should be of constant size ... It looked lame", the card grew and shrank with its tallest bar)
+    mid = size(row(sp(fill=1), size(_wave(now, c, kit, seed=seed), h=WAVE_H, va='c'), sp(6),
+                   img(pic, 76, 76) if pic else sp(76, WAVE_H), sp(6),
+                   size(_wave(now + 0.37, c, kit, seed=seed + 2), h=WAVE_H, va='c'), sp(fill=1), va='c'), h=WAVE_H)
     # the driver: their flag and team by the name, and the daily the message is about under it (the user, 1 Dec 2026:
     # "it should state: nickname, country, team, and most importantly WHAT DAILY you did")
     f = radio_facts(a, w, line) if v == 'radio' else {}
@@ -825,6 +1204,9 @@ def radio_facts(a, w, line):
         slot = int(on.rsplit('/', 1)[1]) if '/' in on else None
     except ValueError:
         pass
+    if on.startswith('event:') and slot is not None:   # (a ranked stage's: 'event:41/2' is its SS3, not DAILY 2)
+        out['daily'] = '%s · SS%d' % (_('RANKED'), slot + 1)
+        slot = None
     d = (getattr(a, 'dailies', None) or {}).get(slot) or {}
     ch = d.get('ch') or {}
     if slot is not None:                            # (the daily alone, no stage name: the user, 1 Dec 2026)
@@ -845,6 +1227,54 @@ def radio_facts(a, w, line):
     return out
 
 
+TAG_H = 50                       # the REPLAY bug's height: the word's box and the driver's, the same
+TAG_SK = -12                     # (both slanted alike: two parallelograms side by side, a gap between them)
+
+
+def _name_tag(name, facts, kit, chip=None):
+    """A driver's part of the REPLAY bug: [their colour,] their flag, the name (Twitch's purple for a subscriber), their
+    team's tag; as wide as all that (the user, 3 Dec 2026: "make sure it is adjustable to the name/nation/team")."""
+    box, row, sp, size, txt = kit['box'], kit['row'], kit['sp'], kit['size'], kit['txt']
+    WHITE, SOFT = kit['WHITE'], kit['SOFT']
+    facts = facts or {}
+    flag = kit['flag'](facts.get('country'), 33, 22) if kit.get('flag') else None
+    n = (name or '').upper()
+    n = n if len(n) <= 24 else n[:23].rstrip() + '…'
+    team = facts.get('team')
+    tag = None
+    if isinstance(team, dict) and team.get('text'):  # (their tag {'text', 'color'}, in its colours as on the radio card;
+        from .ig_watch import tag_colours, team_text  # printed whole as "{'text': 'LTD', ...}", 3 Dec 2026)
+        tbg, tfg = tag_colours(team)
+        tag = box(txt(team_text(team), 18, 'bold', tfg, sp=40), bg=tbg, p=[8, 2, 8, 2], va='c')
+    elif isinstance(team, str) and team.strip():
+        tag = txt(team.strip(), 20, 'bold', SOFT, sp=40, va='c')
+    parts = [size(box(None, bg=chip), w=14, h=14, va='c') if chip else None, sp(10) if chip else None,
+             flag, sp(10) if flag is not None else None,
+             txt(n, 26, 'bold', kit.get('TWITCH', 'BF94FF') if facts.get('sub') else WHITE, sp=60, va='c'),
+             sp(12) if tag is not None else None, tag]
+    return size(box(row(*parts, va='c'), bg=kit['NAVY'], p=[22, 0, 24, 0], sk=TAG_SK), h=TAG_H, va='c')
+
+
+def replay_tag(c, kit):
+    """The REPLAY bug: the red REPLAY, then whose run it is; a comparison: both, each in its line's colour. Each part its
+    own box of the same height and slant, apart (the user, 3 Dec 2026: last time "the "replay" was in a red
+    parallelogram, while name was in a rectangle ... and there was overlap in graphics")."""
+    box, row, sp, size, txt = kit['box'], kit['row'], kit['sp'], kit['size'], kit['txt']
+    who = kit.get('who') or (lambda name, sid: {})
+    word = size(box(txt(_('REPLAY'), 28, 'bold', kit['WHITE'], sp=200, va='c'), bg=kit['RED'], p=[22, 0, 22, 0],
+                    sk=TAG_SK), h=TAG_H, va='c')
+    if c.cmp:
+        from . import watchstudio
+        cols = [watchstudio.hexc(x) for x in CMP_COLOURS]
+        vs = txt(_('VS'), 24, 'bold', kit['WHITE'], sp=100, va='c')     # ("..... vs ....": the user, 3 Dec 2026)
+        return row(word, sp(14), _name_tag(c.cmp['names'][0], who(c.cmp['names'][0], c.cmp['sids'][0]), kit, chip=cols[0]),
+                   sp(14), vs, sp(14),
+                   _name_tag(c.cmp['names'][1], who(c.cmp['names'][1], c.cmp['sids'][1]), kit, chip=cols[1]), va='c')
+    if not c.name:
+        return word
+    return row(word, sp(14), _name_tag(c.name, who(c.name, c.sid), kit), va='c')
+
+
 def replay_bug(w, now, kit):
     """A TV replay on: the REPLAY bug at the top (its speed, whose run), and the wipe in and out -> (bug, wipe) nodes."""
     c = director.clip
@@ -854,8 +1284,8 @@ def replay_bug(w, now, kit):
         kit['txt']
     NAVY, RED, WHITE, SOFT = kit['NAVY'], kit['RED'], kit['WHITE'], kit['SOFT']
     bug = None
-    if getattr(w, 'replay', None) is c.driver:      # (the word alone: the user, 1 Dec 2026, "just write REPLAY")
-        bug = box(txt(_('REPLAY'), 30, 'bold', WHITE, sp=200), bg=RED, p=[22, 6, 22, 6], sk=-12)
+    if getattr(w, 'replay', None) is c.driver:      # (REPLAY, and whose: the user, 3 Dec 2026)
+        bug = replay_tag(c, kit)
     k = wipe_at(c, now)
     wipe = None
     if k is not None:
@@ -1070,12 +1500,22 @@ def portrait(voice, size_px=160):
 
 # ---------------------------------------------------------------------- what it looks like
 def names(booth):
-    """(lead's name, analyst's name): as they say them ('David', 'Ava')."""
+    """(lead's name, analyst's name): as they say them ('David', 'Ava'; in another language its own pair, the bank's
+    labels: the user, 4 Dec 2026, "change the overlay according to the language")."""
     b = getattr(booth, 'bank', None)
-    lead = b.label('lead') if b is not None else 'DAVIS'
-    colour = b.label('colour') if b is not None else 'SONIA'
+    lead = b.label('lead') if b is not None else 'DAVID'
+    colour = b.label('colour') if b is not None else 'AVA'
     fix = lambda n: n if not n.isascii() else n.title()
     return fix(lead), fix(colour)
+
+
+def reporter_name(booth):
+    """The stage reporter's name in the booth's language (the bank's own label, else REPORTER_NAMES by its language)."""
+    b = getattr(booth, 'bank', None)
+    got = ((getattr(b, 'voices', None) or {}).get('reporter') or {}).get('label') if b is not None else None
+    if got:
+        return got if not got.isascii() else got.title()
+    return REPORTER_NAMES.get(getattr(b, 'lang', None) or 'en', 'Jimmie')
 
 
 def _ease(x):

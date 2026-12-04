@@ -213,11 +213,13 @@ def card(c):
 
 
 def panels(ov=None, gate_=None, logo=None, view=None, place='dock', scale=1.0, pos=None, clock=False, brand=None,
-           cards=()):
+           cards=(), replay=False):
     """Everything the game draws now: [(panel, fields)], the hud's own first. logo: the series' (the start board);
-    brand: ACR Daily's (the strip), both files (logo_file, brand_file); cards: the cards that take keys (the first)."""
+    brand: ACR Daily's (the strip), both files (logo_file, brand_file); cards: the cards that take keys (the first);
+    replay: the displays kept in the game's own replay and Photo Mode (else the mod hides them there)."""
     out = [('hud', {'place': place if place in PLACES else 'dock',
-                    'scale': '%.2f' % max(0.6, min(3.0, float(scale or 1.0)))})]
+                    'scale': '%.2f' % max(0.6, min(3.0, float(scale or 1.0))),
+                    'replay': 'show' if replay else 'hide'})]
     # (no ticks under the game's km bar any more, the others and the ghosts: taken out 19 Nov 2026, the user)
     for name, fields in (('acr', acr(ov, pos, clock, brand)), ('note', note(ov)), ('board', board(ov)),
                          ('gate', gate(gate_, logo)), ('card', card(next(iter(cards or ()), None)))):

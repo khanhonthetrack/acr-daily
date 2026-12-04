@@ -11,8 +11,8 @@ test('the catalogue: unique ids of the three kinds, a price, and what each kind 
   const hex = /^#[0-9A-F]{6}$/i;
   for (const i of ITEMS) {
     assert.ok(KINDS.includes(i.kind) && i.id.startsWith(i.kind + ':'), i.id);
-    // (an award, never sold: price 0, and where it is won)
-    assert.ok(Number.isInteger(i.price) && (i.award ? i.price === 0 : i.price > 0) && i.name, i.id);
+    // (an award, never sold: price 0, and where it is won; a Twitch subscriber's: price 0, worn while subscribed)
+    assert.ok(Number.isInteger(i.price) && (i.award || i.sub ? i.price === 0 : i.price > 0) && i.name, i.id);
     if (i.kind === 'color') assert.ok(hex.test(i.color) && (!i.grad || (i.grad.length >= 2 && i.grad.every((c) => hex.test(c)))), i.id);
     if (i.kind === 'badge') assert.ok(i.badge && [...i.badge].length <= 2, i.id);
     if (i.kind === 'frame') assert.ok(hex.test(i.ring) && i.width > 0, i.id);

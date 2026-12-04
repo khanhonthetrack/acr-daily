@@ -93,6 +93,11 @@ class Heard:
 
 class Modes(unittest.TestCase):
     def setUp(self):
+        # (other tests' tkinter variables left in reference cycles: collected here, on the main thread. Collected in a
+        # booth / TV thread instead, Tcl aborts the whole run: "Tcl_AsyncDelete: async handler deleted by the wrong
+        # thread", 3 Dec 2026)
+        import gc
+        gc.collect()
         self.clock = Clock()
         p = mock.patch('time.monotonic', self.clock)
         p.start()
@@ -214,8 +219,12 @@ class Modes(unittest.TestCase):
             self.assertIn(self.events[0], ('welcome_tv', 'welcome_tv_named'))
             # TV moving on to the other daily: said
             self.app.tv['move'] = {'to': 2, 'phase': 'notice', 'at': self.clock.t, 'name': 'Second'}
-            self.run_for(10)
+            n = len(self.events)
+            self.run_for(60)
         self.assertIn('tv_move', self.events)
+        # (then nothing more till the other stage: the user, 3 Dec 2026, "say "we're moving" and stay silent")
+        self.assertEqual([e for e in self.events[n:] if e != 'tv_move'], [], self.events[n:])
+        self.assertEqual(self.events[n:].count('tv_move'), 1)
 
     def test_tv_replay_over_is_not_a_lost_car(self):
         """In game (1 Dec 2026) 'retired' ("We've lost that car") followed every TV replay: the replay's car gone, the live
@@ -306,12 +315,16 @@ class Modes(unittest.TestCase):
         starts = [(t, x) for t, x in self.lines if x.get('sc') and x.get('n') == 0]
         self.assertGreaterEqual(len(starts), 2, self.events)
         for (t0, _a), (t1, _b) in zip(starts, starts[1:]):
-            self.assertGreaterEqual(t1 - t0, cm.BANTER[cm.DEFAULTS['banter']][1] * cm.STUDIO_CHAT_GAP_X)
+            # (the gap is from when a chat is started; its first line may wait behind the line on, up to its 8 s
+            # expiry: 60.7 s heard apart with the 2x bank's longer lines, 2 Dec 2026)
+            self.assertGreaterEqual(t1 - t0, cm.BANTER[cm.DEFAULTS['banter']][1] * cm.STUDIO_CHAT_GAP_X - 8.0)
         for t0, x in starts:                             # (each chat said whole, in order, or cut by something else)
             sc = self.bank.scenes[x['sc']]
             self.assertIn(sc['when'], self.booth.when({'ch': stage_ch(), 'car': None}, t0))
             got = [y for _t, y in self.lines if _t >= t0 and y.get('sc') == x['sc']][:len(sc['lines'])]
-            self.assertEqual([y['n'] for y in got], list(range(len(got))))
+            # (in order; two lines said at once are one clip of the pack, the second's number not there: 0..6, 8)
+            want = [y['n'] for y in sorted(sc['lines'], key=lambda y: y['n'])][:len(got)]
+            self.assertEqual([y['n'] for y in got], want)
 
     def test_copilot_is_quiet(self):
         ev = dict(held_of(stage_ch('cp:9')), kind='copilot', eventId=9)

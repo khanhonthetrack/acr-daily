@@ -46,6 +46,11 @@ nav button:active{filter:brightness(1.25)}
 .gone{max-width:420px;margin:18vh auto;padding:0 24px;text-align:center}
 .gone b{display:block;color:var(--fg);letter-spacing:.12em;font-size:18px;margin-bottom:12px}
 .gone p{font-size:24px;margin:0;color:var(--fg2)}
+/* a crew event's stages (?ss=): the driver's stage now marked; the one shown filled */
+.ss{position:sticky;top:57px;z-index:4;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:var(--bg);border-bottom:1px solid var(--line)}
+.ss a{flex:0 0 auto;padding:8px 14px;border:1px solid var(--line);border-radius:6px;color:var(--fg2);text-decoration:none;font:700 18px 'Barlow Condensed',Arial,sans-serif}
+.ss a.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.ss a.now{border-color:#FF9F0A;color:#FF9F0A}.ss a.on.now{background:#FF9F0A;color:#0b0b0d}
 `;
 
 const SCRIPT = `
@@ -80,6 +85,11 @@ const SCRIPT = `
   function wake(){try{if(navigator.wakeLock&&navigator.wakeLock.request){navigator.wakeLock.request('screen').catch(function(){})}}catch(e){}}
   wake();
   document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')wake()});
+  // (a crew event, the driver's own stage shown: the next one when they move on to it)
+  var ssNow=document.body.getAttribute('data-cur');
+  if(ssNow&&!/[?&]ss=/.test(location.search)){setInterval(function(){
+    fetch('/api/n/'+encodeURIComponent(token.split('/')[0]),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+      if(j&&j.cur&&String(j.cur)!==ssNow)location.reload()}).catch(function(){})},20000)}
   show(cur,false);
 })();
 `;
@@ -97,6 +107,7 @@ const picker = () => `<label class="lp" title="Language"><span aria-hidden="true
 /** The notes page for a lobby's stage, in the language being made (inLang). info: {stage: {stageName, menuName, rally},
  *  car: {name}, notes: [{n, at, text, k (the game's tokens)}]}. */
 export function notesPage(token, info) {
+  if (info.wait) return waitPage(info);
   const notes = info.notes || [];
   const name = info.stage.menuName || info.stage.stageName || info.stage.track || '';
   const sub = [info.stage.rally && t(info.stage.rally), info.car && info.car.name].filter(Boolean).join(' · ');
@@ -107,11 +118,23 @@ export function notesPage(token, info) {
     return `<li class="n"><span class="num">${esc(x.n)}</span><span class="tx">${esc(String(text).toUpperCase())}</span>` +
       `<span class="d">${d == null ? '' : esc(d) + ' m'}</span></li>`;
   }).join('');
-  return `${head(t('{0} pacenotes', name))}<body data-t="${esc(token)}">
-<header><span class="mark">ACR DAILY</span><div class="t"><b>${esc(name)}</b><span>${esc(sub)}</span></div>${picker()}</header>
-<ol>${rows}</ol>
+  // (a crew event: its stages as buttons, the driver's stage now marked; the cursor kept for each stage apart)
+  const many = Array.isArray(info.stages) && info.stages.length > 1;
+  const ssBar = many ? `<div class="ss">${info.stages.map((x) => `<a href="?ss=${x.no}&amp;lang=${esc(lang())}" class="${
+    [x.no === info.no ? 'on' : '', x.no === info.cur ? 'now' : ''].join(' ').trim()}">SS${x.no}${x.no === info.cur ? ' · ' + esc(t('now')) : ''}</a>`).join('')}</div>` : '';
+  const key = many ? `${token}/${info.no}` : token;
+  return `${head(t('{0} pacenotes', name))}<body data-t="${esc(key)}"${many && info.cur ? ` data-cur="${info.cur}"` : ''}>
+<header><span class="mark">ACR DAILY</span><div class="t"><b>${esc((many ? 'SS' + info.no + ' · ' : '') + name)}</b><span>${esc(sub)}</span></div>${picker()}</header>
+${ssBar}<ol>${rows}</ol>
 <nav><button id="back" type="button">${esc(t('Back'))}</button><button id="jump" type="button">${esc(t('Jump'))}</button><button id="next" class="next" type="button">${esc(t('Next'))}</button></nav>
 <script>${SCRIPT}</script></body></html>`;
+}
+
+/** Before the stage starts (a CODRIVER lobby still open, a crew event's stages not drawn yet): the notes come at the start
+ *  (the daily's stage is hidden until it is driven); the page looks again every 10 s. */
+function waitPage(info) {
+  return `${head(t('Pacenotes'))}<body><div class="gone"><b>${esc(info.title || 'ACR DAILY')}</b><p>${esc(t('Your driver\'s notes appear here as their stage starts. Keep this page open.'))}</p></div>
+<script>setTimeout(function(){location.reload()},10000)</script></body></html>`;
 }
 
 /** The friendly page for a token that is unknown or past its time. */

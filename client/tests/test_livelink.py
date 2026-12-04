@@ -144,6 +144,31 @@ class Driver(unittest.TestCase):
                 clocks.append(d.play_ms)
         self.assertTrue(all(b >= a for a, b in zip(clocks, clocks[1:])))
 
+    def test_after_a_pause_watch_plays_them_smoothly_again(self):
+        """A driver pauses 8 s mid-stage, then drives on (their samples' clock now 8 s behind this PC's): WATCH's 5 s
+        delay used to leave the car frozen and leaping at every batch to the end of their run ("lots of lagging and
+        stuttering for some drivers", 4 Dec 2026). Now: never backwards, and smooth again soon after."""
+        d = livelink.LiveDriver(1, 'A', 'Car', 7)
+        d.floor_ms = livelink.WATCH_DELAY_MS
+        samples, _truth = circle_run(seconds=90.0)
+        shown = []
+        for i in range(0, 900):                          # 90 s of this PC's clock, a batch every 0.1 s
+            now = 0.1 * i
+            clock_ms = i * 100 if now < 20 else (20000 if now < 28 else (i - 80) * 100)   # (8 s paused at 20 s)
+            sent = [s for s in samples if clock_ms - 100 < s[0] <= clock_ms]
+            if sent and not (20 <= now < 28):
+                d.add(sent, now + 0.03)
+            for k in range(4):                           # (drawn at 40 frames a second)
+                t = now + k * 0.025
+                c = d.play_clock(t)
+                if c is not None:
+                    shown.append((t, c))
+        self.assertTrue(all(b[1] >= a[1] - 1e-6 for a, b in zip(shown, shown[1:])))      # never backwards
+        late = [(a, b) for a, b in zip(shown, shown[1:]) if a[0] >= 45.0]           # 17 s after they drove on
+        steps = [(b[1] - a[1]) / ((b[0] - a[0]) * 1000.0) for a, b in late]
+        self.assertGreater(min(steps), 0.9)               # (moving every frame: no freeze...)
+        self.assertLess(max(steps), 1.1)                  # (...and no leap)
+
     def test_a_reset_is_a_jump_not_a_swing(self):
         """Put back on the road 200 m away: no curve through thin air on the way."""
         s = [[ms, 0.0, 0.0, ms / 50.0, 0.0, 0.0, 0.0] for ms in range(0, 1001, 50)]

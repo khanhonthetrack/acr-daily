@@ -88,9 +88,13 @@ def start(ig, key, no):
 
 def stop(a):
     t = state(a)
+    was = bool(t and t.get('on'))
     if t:
         t['on'] = False
         t['move'] = None
+    if was:                                  # (RANKED TV's replays kept to its end, as TV's; a daily TV's move to the
+        from . import ig_tv                  # other daily stops a RANKED TV long off: not those)
+        ig_tv._forget_replays()
 
 
 def _watch(ig, key, no, now=None):

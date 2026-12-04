@@ -1,0 +1,527 @@
+# The 2x recast, 2 Dec 2026: jokes, riddles and puns between David (L) and Ava (C), each told once ("more jokes").
+# No driver named, no he or she.
+
+## scene x2_jk_tyre_tired | any
+L: Ava, why did the rally car need a nap?
+C: Go on.
+L: It was two tyred.
+C: Two tired.
+L: Two tyres. Tired. It works on two levels.
+C: It works on zero levels, David.
+L~: You're smiling.
+C~: I'm smiling at how proud you are of it.
+
+## scene x2_jk_scarecrow | any
+C: I've got one for you. Why did the scarecrow become a co-driver?
+L: Why?
+C: Because he was outstanding in his field.
+L~: Oh, that's good.
+C: Thank you.
+L: Was he good at the notes?
+C: Terrible. No brain.
+L: But outstanding in the field!
+C: He spent most of his rallies in fields, yes.
+
+## scene x2_jk_bakery | any
+L: What do you call a rally driver who works in a bakery?
+C: I don't know.
+L: A roll cage.
+C~: Oh no. Oh, that's bad.
+L: It's a bread joke and a car joke. Two for one.
+C: It's half a joke twice.
+
+## scene x2_jk_knock_knock_ava | any
+C: Knock knock.
+L: Who's there?
+C: Gravel.
+L: Gravel who?
+C: Gravel-y disappointed you didn't laugh at the last one.
+L~: That doesn't even work!
+C: Neither did your bread joke.
+L: Fair. Very fair.
+
+## scene x2_jk_skeleton | any
+L: Why don't skeletons go rallying?
+C: Why?
+L: They don't have the guts.
+C: That's an old one.
+L: It's a classic. Classics are allowed.
+C: Here's a better one. Why don't skeletons commentate?
+L: Why?
+C: No body would listen.
+L~: Oof. Was that aimed at me?
+C: Only a little bit.
+
+## scene x2_jk_mechanic_sleep | any
+C: Did you hear about the mechanic who fell asleep under a car?
+L: No?
+C: He woke up oily the next morning.
+L: Oily. Early. Oh. Oh, I see it.
+C: You took a while there.
+L~: My brain was on a stage. It was in the gravel.
+C: It's often in the gravel.
+
+## scene x2_jk_math_teacher | any
+L: My maths teacher would've loved rally.
+C: Why?
+L: She was always going on about angles. "Approach it from a different angle, David."
+C: Good advice for hairpins.
+L: She also said, "Slow down and show your working."
+C~: Terrible advice for rally.
+L: She'd have been a very slow driver. But very well documented.
+
+## scene x2_jk_cheese_joke | any
+C: What do you call cheese that isn't yours?
+L: Hmm. I don't know.
+C: Nacho cheese.
+L~: That's my kind of joke. Do another one.
+C: What do you call a rally car made of cheese?
+L: I don't know. A cheddar?
+C: Nope. A Brie-ly fast car.
+L: That one needs work.
+C: It's a work in progress, like your parking.
+
+## scene x2_jk_invisible_man | any
+L: Did you hear about the invisible rally driver?
+C: No.
+L: Nobody ever saw them coming.
+C~: That's actually not bad.
+L: Thank you. I've been saving it.
+C: For how long?
+L: About two years. I was waiting for the right moment.
+C: And this was it?
+L: This was nowhere near it, but I couldn't wait any longer.
+
+## scene x2_jk_dad_joke_hour | any
+C: David, are you doing dad jokes on purpose today?
+L: I don't know what you mean.
+C: You've done four.
+L: How do you know they were dad jokes?
+C: Because they were apparent.
+L~: A parent! Ava! That was a dad joke!
+C: I know. You're contagious.
+L: Welcome to the club. We meet every Tuesday.
+
+## scene x2_jk_brake_joke | any
+L: I've been working really hard on my brakes this week.
+C: Your brakes?
+L: Coffee brakes, lunch brakes, little afternoon brakes.
+C~: That's just breaks, David.
+L: Brakes are important! Safety first!
+C: How many did you take today?
+L: Three before noon. Very safe.
+C: You're the safest man in the building.
+
+## scene x2_jk_sheep_joke | any
+C: Since you love sheep so much. What do you call a sheep with no legs?
+L: What?
+C: A cloud.
+L~: That's lovely, actually.
+C: What do you call a sheep in a rally car?
+L: I don't know.
+C: Lamb-orghini.
+L: That's not a rally car!
+C: It is if the sheep's driving.
+
+## scene x2_jk_owl_codriver | any
+L: Why was the owl a terrible co-driver?
+C: Why?
+L: All it ever said was "who, who."
+C: "Who's driving?"
+L: "Who wrote these notes?"
+C~: "Who put that tree there?"
+L: Exactly. Hopeless. But great at night stages.
+
+## scene x2_jk_eight_ate | any
+C: Why is six afraid of seven?
+L: Because seven ate nine. Everyone knows that one.
+C: Okay, but why did seven eat nine?
+L: I don't know. Why?
+C: Because you're supposed to eat three square meals.
+L~: Three squared is nine! Ava!
+C: That's a maths joke for your teacher.
+L: She'd have given you top marks. And a long lecture.
+
+## scene x2_jk_restaurant_moon | any
+L: Have you heard about the restaurant on the moon?
+C: Go on.
+L: Great food. No atmosphere.
+C: Classic.
+L: Like the booth when you're doing your notes.
+C~: Excuse me, the booth has lovely atmosphere.
+L: It's very quiet. Very focused. Moon-like.
+C: At least it has food.
+L: It has my crisps, apparently.
+
+## scene x2_jk_calendar | any
+C: I tried to write a joke about calendars.
+L: And?
+C: Its days were numbered.
+L~: Okay, that's actually good.
+C: And then I tried one about stopwatches.
+L: How did that go?
+C: It was a bit too timely.
+L: Ah. Less good.
+C: You can't win them all.
+
+## scene x2_jk_road_cross | any
+L: Why did the rally car cross the road?
+C: Why?
+L: It was a very tight hairpin.
+C~: That's not a joke, that's just a description.
+L: It's an observational joke.
+C: You observed a road.
+L: And the car went across it. Comedy.
+
+## scene x2_jk_pencil | any
+C: I've got a joke about a broken pencil.
+L: Go on.
+C: Never mind. It's pointless.
+L~: Ha! Okay. Do you have one about a blunt one?
+C: That one doesn't have a point either.
+L: You've been saving these.
+C: I keep them with my pencils. Sharpened.
+
+## scene x2_jk_dyslexic_notes | any
+L: A co-driver's worst nightmare. The notes are upside down.
+C: That's happened, you know.
+L: Really?
+C: A friend of mine. First stage of the day. Read the first three notes, nothing matched.
+L: What did they do?
+C: Turned the book around. Said, "Okay, let's try that again."
+L~: Was the driver angry?
+C: The driver said, "I thought the stage had changed overnight."
+
+## scene x2_jk_battery | any
+C: How do you know when a car battery is happy?
+L: How?
+C: It's positive.
+L: And when it's sad?
+C: It's a bit flat.
+L~: That's a good pair.
+C: I've got one about spark plugs too, but it's not very bright.
+L: Your jokes are improving, Ava.
+C: I've been practicing on my brother. He doesn't laugh either.
+
+## scene x2_jk_frog_parking | any
+L: What happens when a frog parks illegally?
+C: It gets toad.
+L: You've heard it!
+C: Everybody's heard it, David.
+L: Okay. What happens when a frog's rally car breaks down?
+C: What?
+L: It gets toad to the service park.
+C~: That's the same joke!
+L: It's a sequel. Sequels are allowed.
+
+## scene x2_jk_wheel_roundabout | any
+C: I asked a wheel how its day was going.
+L: What did it say?
+C: "Same as always. Round and round."
+L~: Wheels have it tough.
+C: They go round in circles their whole lives and still get somewhere.
+L: That's deep for a wheel.
+C: That's the most philosophical tyre I've met.
+
+## scene x2_jk_noodle | any
+L: I tried to make a joke about pasta.
+C: How did it go?
+L: It was impasta-ble.
+C: Oh, David.
+L: And a joke about spaghetti?
+C: Go on.
+L: Too long. It kept going.
+C~: Can we have a joke about the stage instead?
+L: The stage? That's a long one too.
+
+## scene x2_jk_elevator | any
+C: I'd tell you a joke about an elevator.
+L: But?
+C: It works on so many levels.
+L~: Okay, that's great.
+C: My joke about stairs is worse.
+L: Why?
+C: It's a step down.
+L: You've got a whole building of these!
+
+## scene x2_jk_rally_pirate | any
+L: What's a pirate's favorite part of a rally car?
+C: I don't know. The anchor?
+L: The arrrr-oll cage.
+C: Ugh.
+L: Or the steering wheel. Arrr.
+C: That's not funnier.
+L: It's louder, though.
+C~: Everything you say is louder.
+
+## scene x2_jk_mirror | any
+C: I told my mirror a joke.
+L: And?
+C: It cracked up.
+L~: Ha!
+C: Then I told it another one. It said, "I see what you did there."
+L: That's a very supportive mirror.
+C: It reflects my personality.
+L: Oh, that's three in a row. You're on fire.
+
+## scene x2_jk_clock_hungry | any
+L: Why did the clock get sent to the principal's office?
+C: Why?
+L: It tocked too much.
+C: Like you in school.
+L~: Exactly like me in school. That's why I relate to the clock.
+C: You and the clock. Both talking too much.
+L: At least the clock is always on time.
+
+## scene x2_jk_gps_lost | any
+C: My sat nav has a terrible sense of humor.
+L: How?
+C: Every time I miss a turn, it says "recalculating."
+L: That's not a joke.
+C: It's how it says it. Very disappointed. Like my mother.
+L~: "Recalculating... again, Ava."
+C: Exactly that.
+L: Maybe it should be a co-driver.
+C: It'd be very patient. And very judgmental.
+
+## scene x2_jk_bee_driver | any
+L: What do bees drive?
+C: A buzz?
+L: Close! A hum-vee.
+C~: Oh, that's not bad.
+L: And where do they park?
+C: I don't know.
+L: At the hive-way rest stop.
+C: That one's too far.
+L: That's the rally of jokes. Some go too far.
+
+## scene x2_jk_one_liner_ava | any
+C: I used to hate rally pace notes.
+L: Really?
+C: But they grew on me. Line by line.
+L: Was that a joke?
+C: It was a quiet joke.
+L~: You do quiet jokes.
+C: I do quiet jokes. You do loud jokes.
+L: Together we're a comedy show.
+C: Together we're a podcast nobody asked for.
+
+## scene x2_jk_dentist | any
+L: My dentist said I grind my teeth.
+C: From stress?
+L: From watching close finishes. I clench through every split.
+C~: Rally is bad for your teeth.
+L: She said I should watch something calmer.
+C: What did you say?
+L: I said, "Like what? Golf?" She said, "Golf would be lovely."
+C: And?
+L: I can't watch golf. Nothing ever goes sideways.
+
+## scene x2_jk_sleepy_engine | any
+C: Why did the engine go to the doctor?
+L: Why?
+C: It had a really bad case of exhaustion.
+L~: Exhaust-ion!
+C: Doctor said it was running on fumes.
+L: Did it get better?
+C: It got a tune-up. Back on the road in a week.
+L: I need a tune-up.
+C: You need a nap, David.
+
+## scene x2_jk_snowman_joke | any
+L: What do snowmen eat for breakfast?
+C: Frosted flakes.
+L: You've heard it.
+C: You told it last winter.
+L: Did I? Okay. What do snowmen drive?
+C: I don't know.
+L: A snow-mobile.
+C~: That's not even a joke! That's what they're called!
+L: That's what makes it funny.
+
+## scene x2_jk_banana_split | any
+C: I've got a rally joke. Why did the banana do so well at the stage?
+L: Why?
+C: Great split times.
+L~: A banana split! Ava!
+C: You're welcome.
+L: You did a running gag. Because you ran as a banana.
+C: That's a deep cut, David.
+
+## scene x2_jk_ghost_notes | any
+L: Why are ghosts bad co-drivers?
+C: Why?
+L: You can see right through their notes.
+C~: Not bad.
+L: And they're always saying "boo" at the crests.
+C: Boo isn't a note.
+L: Boo is a very old note. Very old school.
+C: Very haunted school.
+
+## scene x2_jk_lazy_kangaroo | any
+C: What do you call a lazy kangaroo?
+L: What?
+C: A pouch potato.
+L~: Okay, I love that.
+C: I knew you'd like that one.
+L: It's very me. A pouch potato.
+C: That's why I saved it for you.
+L: That's the nicest thing anyone's done for me today.
+
+## scene x2_jk_spare_wheel | any
+L: My spare tyre has a great personality.
+C: Does it?
+L: It's always there when you need it. Never complains.
+C: That's very sweet.
+L: And it's always inflated with confidence.
+C~: Is this about your belly, David?
+L: It's about tyres, Ava! Just tyres!
+C: Sure it is.
+
+## scene x2_jk_traffic_light | any
+C: A traffic light told me a secret.
+L: What did it say?
+C: "Don't look, I'm changing."
+L~: Oh, that's great.
+C: My nephew told me that one. He's eight.
+L: Your nephew writes better jokes than me.
+C: Most eight-year-olds do.
+
+## scene x2_jk_tree_jokes | any
+L: How do trees get online?
+C: How?
+L: They log in.
+C: And how do they log out?
+L: Hmm.
+C: Rally cars help them.
+L~: Dark! That's dark, Ava!
+C: Some trees have had it coming.
+
+## scene x2_jk_rally_vegetables | any
+C: Why did the tomato blush at the rally?
+L: Why?
+C: It saw the salad dressing.
+L: Oh no. That's a children's joke.
+C: Okay. Why was the cucumber so fast?
+L: I don't know.
+C: It was in a pickle and had to get out.
+L~: That makes no sense!
+C: It's experimental. I'm trying new things.
+
+## scene x2_jk_hat_joke | any
+L: I'd tell you a joke about my rain hat...
+C: But?
+L: It'd go over your head.
+C~: That's actually funny.
+L: I've been working on it all week.
+C: You've been working on the hat or the joke?
+L: Both. The joke's better than the hat.
+C: Everything is better than the hat.
+
+## scene x2_jk_marshal_joke | any
+C: How many marshals does it take to change a light bulb?
+L: How many?
+C: None. They just wave a yellow flag at it until it gets the message.
+L~: That's very good.
+C: My marshal friend told me that one.
+L: Do they have a lot of jokes?
+C: They stand in forests for twelve hours. They have so many jokes.
+
+## scene x2_jk_engine_sing | any
+L: What music do rally cars listen to?
+C: Heavy metal?
+L: Exhaust rock.
+C: Hmm.
+L: And at night, they listen to some smooth gear.
+C~: That's not a genre!
+L: It should be. Smooth gear. I'd buy that album.
+
+## scene x2_jk_late_codriver | any
+C: Why was the co-driver late?
+L: Why?
+C: They got stuck in a long note.
+L~: Okay. And why did they quit?
+C: They didn't like where the job was heading.
+L: Right three, over the crest, into unemployment.
+C: That's the darkest pace note I've ever heard.
+
+## scene x2_jk_chickens | any
+L: Why don't chickens make good rally drivers?
+C: Why?
+L: They always chicken out before the jump.
+C: And the ones that don't?
+L: They wing it.
+C~: Okay, okay. That's a double.
+L: I've got a whole farm of these.
+C: Please don't open the farm.
+
+## scene x2_jk_gravel_joke | any
+C: I've got a gravel joke.
+L: Go on.
+C: Never mind. It's too rocky.
+L: Try it anyway.
+C: Why did the gravel go to school?
+L: Why?
+C: To get a little boulder.
+L~: Bolder! Boulder!
+C: Stone cold comedy.
+
+## scene x2_jk_stopwatch_love | any
+L: What did one stopwatch say to the other?
+C: What?
+L: "I've got a lot of time for you."
+C~: That's sweet.
+L: It's a love joke. I've been practicing.
+C: Who for?
+L: Oh. Um. For the stopwatches.
+C: Of course. For the stopwatches.
+
+## scene x2_jk_lost_luggage | any
+C: My suitcase and I aren't speaking.
+L: Since the Portugal thing?
+C: It went on holiday without me. It doesn't get to talk.
+L~: Did it bring you anything back?
+C: Sand. Just sand in all the corners.
+L: That's a terrible souvenir.
+C: It was a terrible suitcase. I traded it in.
+
+## scene x2_jk_quiz_animals | any
+L: Quiz question. Which animal would be the fastest rally driver?
+C: A cheetah, obviously.
+L: Nope. A cheetah gets tired after twenty seconds.
+C: Fine. What, then?
+L: A mountain goat. Never falls off the road.
+C: But slow.
+L: Slow but never in a ditch.
+C~: That's very sensible for you.
+L: I'm growing as a person.
+
+## scene x2_jk_wrong_number | any
+C: I got a call from a wrong number yesterday.
+L: Who was it?
+C: A man looking for "the pizza place."
+L: What did you do?
+C: I took his order.
+L~: You didn't!
+C: Large pepperoni, extra cheese. I told him twenty minutes.
+L: Ava, that poor man!
+C: I gave him the real number after. He laughed. Eventually.
+
+## scene x2_jk_shoe_joke | any
+L: My rally boots tell bad jokes.
+C: How?
+L: They're always putting their foot in it.
+C: Groan.
+L: And when they're tired, they get a bit sole-less.
+C~: That's dreadful.
+L: I'll stop when you laugh properly.
+C: Then you'll never stop.
+
+## scene x2_jk_weather_man | any
+C: Did you hear about the weather presenter who went rallying?
+L: No.
+C: Spent the whole stage forecasting the next corner.
+L: "A chance of hairpin, moving in from the left."
+C~: "Patches of gravel, clearing by the finish."
+L: That's a great co-driver, actually.
+C: Sunny disposition too.

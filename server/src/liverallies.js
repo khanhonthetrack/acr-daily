@@ -47,12 +47,13 @@ import { CARS, carByName } from './cars.js';
 import { TIMES } from './conditions.js';
 import { drawStages } from './cups.js';
 import { withTeams } from './drivers.js';
-import { catalog, checkEvent, DEFAULT_RULES, entryState, newCode, OFFICIAL_OWNER, RALLIES, text } from './leagues.js';
+import { catalog, checkEvent, DEFAULT_RULES, entryState, newCode, normCode, OFFICIAL_OWNER, RALLIES, text } from './leagues.js';
 import { eventOut, eventsRows, holderMemberStmt, matchRows, routesRows } from './leaguesapi.js';
 import { drawWeather } from './officialleagues.js';
 import { badWord } from './wordfilter.js';
 import { clash, giveManyWhenStmts } from './credits.js';
 import { awardStmt, itemOf } from './shop.js';
+import { notesOf, notesToken } from './copilot.js';
 
 const MIN = 60000, HOUR = 3600000, WEEK = 7 * 24 * HOUR;
 const MONDAY = Date.UTC(1970, 0, 5);          // (a Monday: the weeks start on Mondays, 00:00 UTC, as the time trial's)
@@ -128,13 +129,115 @@ export const drawCar = (not = null, rand = Math.random) => {
   return pool[Math.floor(rand() * pool.length)];
 };
 export const isSpecial = (s) => !!(s && s.special);
+/** A CUSTOM event (src/customevents.js): a special event's kind of session, its settings its maker's. */
+export const isCustom = (s) => !!(s && s.custom);
 const ALL_SERIES = () => [...SERIES, ...SPECIALS];
 export const seriesOf = (key) => ALL_SERIES().find((s) => s.key === key) || null;
 /** A session's event in /api/me/events (src/leaguesapi.js): its series' key and its hour, for the app. */
 export const liveSessionOf = (ev) => {
+  const c = /^cust(\d+)$/.exec(String(ev.league_id || ''));          // (a CUSTOM event's holder: src/customevents.js)
+  if (c) return { series: `cu${c[1]}`, sessionStarts: ev.opens, special: true, custom: true };
   const s = ALL_SERIES().find((x) => x.holder === ev.league_id);
   return s ? { series: s.key, sessionStarts: ev.opens, ...(isSpecial(s) ? { special: true } : {}) } : {};
 };
+
+// ------------------------------------------------------------------ CUSTOM events (src/customevents.js: their API)
+
+/** A CUSTOM event's row (custom_events) as a series: a special event's kind (its own time, sign-up and length), its
+ *  stages its maker's (spec), its turns its own (timing). */
+export function customSeries(r) {
+  if (!r) return null;
+  let spec = null;
+  try { spec = JSON.parse(r.spec); } catch { return null; }
+  if (!spec || !Array.isArray(spec.stages)) return null;
+  const car = spec.car ? carByName(spec.car) : null;
+  // (several classes, each with its own results: the user, 4 Dec 2026, "multi stage, multi country, and multiclass")
+  const several = !car && Array.isArray(spec.car_classes) && spec.car_classes.length > 1 ? spec.car_classes : null;
+  return { key: `cu${r.id}`, holder: `cust${r.id}`, id: r.id, name: r.name, about: r.about || '', custom: true, special: true,
+    owner: r.owner, starts: r.starts, signupFrom: r.signup_from, listFrom: r.created, openMs: r.open_ms,
+    rally: spec.rally, stages: spec.stages.length, car: spec.car || null,
+    carClass: car ? car.cls : spec.car_class || (several ? several[0] : null), carClasses: several,
+    spec, timing: { turnMs: r.turn_ms, gapMs: r.gap_ms, breakMs: r.break_ms, firstStartMs: r.first_ms },
+    maxDrivers: r.max_drivers, public: !!r.public, code: r.code, crew: !!r.crew, logo: r.logo || null, cancelled: !!r.cancelled };
+}
+/** A series' classes: a CUSTOM event's several, else its one (a one-car series: that car's). */
+export const classesOf = (s) => (s.carClasses && s.carClasses.length ? s.carClasses
+  : s.car ? [(carByName(s.car) || {}).cls].filter(Boolean) : s.carClass ? [s.carClass] : []);
+/** The cars a series may be driven in: its one car, else every car of its classes. */
+export const carsOfSeries = (s) => (s.car ? CARS.filter((c) => c.name === s.car) : CARS.filter((c) => classesOf(s).includes(c.cls)));
+const pickWords = (s) => `pick a ${classesOf(s).join(' or ')} car`;
+export const customKey = (key) => { const m = /^cu(\d{1,9})$/.exec(String(key || '')); return m ? +m[1] : null; };
+/** The CUSTOM event of a series' key ('cu<id>'), or null. */
+export async function customOf(env, key) {
+  const id = customKey(key);
+  return id ? customSeries(await env.DB.prepare('SELECT * FROM custom_events WHERE id = ?').bind(id).first()) : null;
+}
+/** Its logo's address (it changes with each new one), or null. */
+export const customLogoUrl = (s) => (s && s.logo ? `/c/${s.id}/logo?v=${s.logo}` : null);
+/** Its rules as the app reads them (liverally.rules_of). */
+const customRules = (s) => ({ signupMin: null, firstStartMin: s.timing.firstStartMs / MIN, turnS: s.timing.turnMs / 1000,
+  earlyS: LIVE.earlyMs / 1000, breakS: s.timing.breakMs / 1000, gapS: s.timing.gapMs / 1000, maxMoves: LIVE.maxMoves,
+  stages: s.stages });
+/** What a session's view says of its CUSTOM event (its code: to its maker only). */
+export const customOut = (s, sid) => ({ id: s.id, name: s.name, about: s.about, owner: s.owner, mine: !!sid && sid === s.owner,
+  public: s.public, crew: s.crew, maxDrivers: s.maxDrivers, logo: customLogoUrl(s), cancelled: s.cancelled, page: `/c/${s.id}`,
+  gapS: s.timing.gapMs / 1000, ...(sid && sid === s.owner ? { code: s.code } : {}) });
+const NOTES_AFTER_MS = 2 * 3600000;     // a crew driver's notes link after the session has closed
+/** A CUSTOM crew event driver's private notes link (/n/<token>, src/casual.js notesFor): the phone co-driver's page.
+ *  -> null (unknown, or over), {wait: true, ...} before the session's stages are drawn, else {stage, car, notes,
+ *  stages: [{no, name}], no (the stage shown, 1..), cur (the driver's stage now: the first not done)}. ss: a stage asked
+ *  for (the page's SS buttons), else the driver's own. */
+export async function crewNotesFor(env, token, now, ss = null) {
+  const u = await env.DB.prepare('SELECT series, starts, steam_id, car FROM live_signups WHERE notes_token = ?').bind(token).first();
+  if (!u) return null;
+  const s = await customOf(env, u.series);
+  if (!s || s.cancelled || now > timesOf(u.starts, s).closes + NOTES_AFTER_MS) return null;
+  const row = await sessionRow(env, u.series, u.starts);
+  const name = s.name || 'ACR DAILY';
+  if (!row || !row.event_id) return { wait: true, title: name, car: u.car ? { name: u.car } : null };
+  const ev = await env.DB.prepare('SELECT * FROM league_events WHERE id = ?').bind(row.event_id).first();
+  if (!ev) return null;
+  const o = eventOut(ev, await routesRows(env), now);
+  const st = o.stages || [];
+  if (!st.length) return null;
+  const e = await env.DB.prepare('SELECT done FROM league_entries WHERE event_id = ? AND steam_id = ?').bind(ev.id, u.steam_id).first();
+  const cur = Math.min(st.length, Math.max(1, ((e && e.done) || 0) + 1));
+  const no = Number.isInteger(+ss) && +ss >= 1 && +ss <= st.length ? +ss : cur;
+  const x = st[no - 1];
+  return { title: name, stage: { stageName: x.name, menuName: x.name, rally: x.rally, track: x.track },
+    car: u.car ? { name: u.car } : null, notes: (x.stageId && notesOf(x.stageId)) || [],
+    stages: st.map((y) => ({ no: y.no, name: y.name })), no, cur };
+}
+
+/** A crew event's sign-ups as one of them sees it: my role, my partner (asked or paired), who asked me, who is still
+ *  looking (drivers, co-drivers), the crews, and my partner's link details (voice). */
+function crewView(all, bySid, sid, person) {
+  const mine = sid ? bySid.get(sid) : null;
+  const look = (role) => all.filter((u) => (u.role || 'driver') === role && !u.paired)
+    .map((u) => ({ ...person(u), asked: u.partner || null }));
+  const partner = mine && mine.partner ? bySid.get(mine.partner) : null;
+  return {
+    role: mine ? mine.role || 'driver' : null, paired: !!(mine && mine.paired), partner: person(partner),
+    askedMe: mine && !mine.paired ? all.filter((u) => u.partner === sid && !u.paired && u.steam_id !== sid).map(person) : [],
+    drivers: look('driver'), codrivers: look('codriver'),
+    crews: all.filter((u) => (u.role || 'driver') === 'driver' && u.paired && bySid.get(u.partner))
+      .map((u) => ({ driver: person(u), codriver: person(bySid.get(u.partner)), car: u.car })),
+    signal: mine && mine.paired && partner ? partner.signal || null : null,
+    // (a driver's private notes link: a co-driver on a phone, theirs or as well as the one in the game)
+    ...(mine && (mine.role || 'driver') === 'driver' && mine.notes_token ? { notesUrl: '/n/' + mine.notes_token } : {}),
+  };
+}
+
+/** A session's turns, as its event has them: a CUSTOM event's own (its rules.live: src/customevents.js), else LIVE's.
+ *  {turnMs, earlyMs, gapMs (the next turn at least this long after the one before opened), breakMs, firstStartMs,
+ *  maxMoves}. */
+export function timingOf(ev) {
+  let r = null;
+  try { r = ev && ev.rules ? (typeof ev.rules === 'string' ? JSON.parse(ev.rules) : ev.rules).live : null; } catch { r = null; }
+  const n = (v, d) => (Number.isFinite(+v) && +v >= 0 ? Math.round(+v) : d);
+  return { turnMs: n(r && r.turnMs, LIVE.turnMs) || LIVE.turnMs, earlyMs: LIVE.earlyMs, gapMs: n(r && r.gapMs, 0),
+    breakMs: n(r && r.breakMs, LIVE.breakMs), firstStartMs: n(r && r.firstStartMs, LIVE.firstStartMs), maxMoves: LIVE.maxMoves };
+}
 /** The special events listed at `now` (from listFrom to their close). */
 export const specialsAt = (now) => SPECIALS.filter((s) => now >= s.listFrom && now < timesOf(s.starts, s).closes);
 
@@ -173,7 +276,7 @@ export const rallyOfWeek = (s, t) => (s.rally ? s.rally : RALLIES[(Math.floor((t
 
 /** A session's times (ms); s: its series (a special event's own sign-up and length). */
 export const timesOf = (starts, s = null) => ({ signupOpens: isSpecial(s) ? Math.min(s.signupFrom, starts) : starts - LIVE.signupMs,
-  starts, firstStart: starts + LIVE.firstStartMs, closes: starts + ((s && s.openMs) || LIVE.openMs) });
+  starts, firstStart: starts + (isCustom(s) ? s.timing.firstStartMs : LIVE.firstStartMs), closes: starts + ((s && s.openMs) || LIVE.openMs) });
 
 /** upcoming (sign-up not open yet) / signup / running / over. */
 export function phaseOf(starts, now, s = null) {
@@ -190,6 +293,17 @@ const hhmm = (min) => `${String(Math.floor(min / 60) % 24).padStart(2, '0')}:${S
  *  each run's mode apart (START SSn for ranked, START OFFICIAL RALLY for a daily). -> checkEvent's value, or null. */
 export function drawSession(s, starts, routes, rand = Math.random, car = null) {
   const cat = catalog(routes);
+  if (isCustom(s)) {                                   // (a CUSTOM event: its maker's stages, nothing drawn)
+    const sp = s.spec;
+    const c = checkEvent({ name: s.name, rally: (sp.rally || '').split(' · ')[0],
+      ...(sp.car ? { car: sp.car } : sp.car_classes && sp.car_classes.length > 1 ? { carClasses: sp.car_classes } : { carClass: sp.car_class }),
+      rules: sp.rules, stages: sp.stages, hide: sp.hide, opens: starts, closes: timesOf(starts, s).closes }, cat, starts);
+    if (c.error) return null;
+    // (its turns: settle, queueFor and liveStarted read them from the event, timingOf)
+    c.value.rules = { ...c.value.rules, live: { turnMs: s.timing.turnMs, gapMs: s.timing.gapMs, breakMs: s.timing.breakMs,
+      firstStartMs: s.timing.firstStartMs } };
+    return c.value;
+  }
   const home = rallyOfWeek(s, starts);
   const total = TIMES.reduce((a, x) => a + x.weight, 0);
   let r = rand() * total, tod = TIMES[TIMES.length - 1];
@@ -214,6 +328,9 @@ export function drawSession(s, starts, routes, rand = Math.random, car = null) {
   return null;
 }
 
+/** A sign-up that drives (u.: live_signups): every one but a CUSTOM crew event's co-drivers. */
+export const DRIVER_ROW = "COALESCE(u.role, 'driver') = 'driver'";
+
 const sessionRow = (env, key, starts) => env.DB.prepare('SELECT * FROM live_sessions WHERE series = ? AND starts = ?').bind(key, starts).first();
 
 /** The series' holder (a hidden league of kind 'live', run by ACR Daily), made the first time. */
@@ -224,6 +341,7 @@ const holderStmt = (env, s, now) => env.DB.prepare(`INSERT OR IGNORE INTO league
  *  list. The first request after the hour does it (a claim on live_sessions: another one meanwhile sees it under way;
  *  one stalled for 30 s is taken over). -> its event id (0: nobody signed up, or no stages), or null: under way. */
 export async function publish(env, s, starts, now, rand = Math.random) {
+  if (isCustom(s) && s.cancelled) return 0;           // (a CUSTOM event called off: never run)
   const claim = await env.DB.prepare(`INSERT INTO live_sessions (series, starts, event_id, created) VALUES (?, ?, NULL, ?)
     ON CONFLICT(series, starts) DO UPDATE SET created = excluded.created
       WHERE live_sessions.event_id IS NULL AND live_sessions.created < ?`).bind(s.key, starts, now, now - 30000).run();
@@ -232,8 +350,10 @@ export async function publish(env, s, starts, now, rand = Math.random) {
   // the start list: the dailies' rating, best first (as a real rally's seeds), the drivers without one after (by sign-up)
   const { results: ups } = await env.DB.prepare(`SELECT u.steam_id, u.car FROM live_signups u JOIN players p ON p.steam_id = u.steam_id
       LEFT JOIN ratings r ON r.steam_id = u.steam_id
-    WHERE u.series = ? AND u.starts = ? AND COALESCE(p.banned, 0) = 0
+    WHERE u.series = ? AND u.starts = ? AND COALESCE(p.banned, 0) = 0 AND ${DRIVER_ROW}
     ORDER BY r.rating IS NULL, r.rating DESC, u.at, u.steam_id`).bind(s.key, starts).all();
+  // (a CUSTOM crew event: every driver starts, with a co-driver or alone (4 Dec 2026, the user: "allow people to drive
+  // alone"); the co-drivers ride with their drivers, on the list beside them, never as entrants of their own)
   // a mystery car: drawn now, never the sister session's (if it has drawn one)
   let car = null;
   if (s.mystery && ups.length) {
@@ -254,11 +374,12 @@ export async function publish(env, s, starts, now, rand = Math.random) {
     holderStmt(env, s, now),
     ...only.map((sid) => holderMemberStmt(env, s.holder, sid, now)),
     env.DB.prepare(`INSERT INTO league_events (league_id, season_id, name, rally, car, car_class, rules, stages, opens, closes,
-        created, only_ids, hide)
-      SELECT ?1, NULL, ?3, ?4, ?5, ?6, ?7, ?8, ?2, ?9, ?10, ?11, NULL
+        created, only_ids, hide, car_classes)
+      SELECT ?1, NULL, ?3, ?4, ?5, ?6, ?7, ?8, ?2, ?9, ?10, ?11, NULL, ?12
       WHERE NOT EXISTS (SELECT 1 FROM league_events WHERE league_id = ?1 AND opens = ?2)`)
       .bind(s.holder, starts, text(spec.name, 60), spec.rally, spec.car, spec.car_class, JSON.stringify(spec.rules),
-        JSON.stringify(spec.stages), timesOf(starts, s).closes, now, JSON.stringify(only)),
+        JSON.stringify(spec.stages), timesOf(starts, s).closes, now, JSON.stringify(only),
+        spec.car_classes ? JSON.stringify(spec.car_classes) : null),
     env.DB.prepare(`INSERT OR IGNORE INTO live_slots (event_id, stage_no, steam_id, slot_at, created)
       SELECT ${evId}, 0, j.value, ?3, ?4 FROM json_each(?5) j ORDER BY j.key`)     // (in the start list's order: the turns')
       .bind(s.holder, starts, starts + LIVE.firstStartMs, now, JSON.stringify(only)),
@@ -273,10 +394,10 @@ export async function publish(env, s, starts, now, rand = Math.random) {
 
 /** When the turn a queue row had ended (null: none ended yet): a missed turn's (or the turn it was taken out in) at
  *  its moved_at; a started row whose turn came: its start, or its turn's opening when it started before it (on red). */
-function endsOf(r) {
+function endsOf(r, earlyMs = LIVE.earlyMs) {
   let t = r.moved_at ?? null;
   if (r.turn_at != null && r.started != null) {
-    const e = r.started >= r.turn_at - LIVE.earlyMs ? Math.max(r.turn_at, r.started) : r.turn_at;
+    const e = r.started >= r.turn_at - earlyMs ? Math.max(r.turn_at, r.started) : r.turn_at;
     t = t == null ? e : Math.max(t, e);
   }
   return t;
@@ -293,13 +414,20 @@ function endsOf(r) {
  *  row, at} (an entry over: out of the queue; at: its turn ended then), {op: 'turn', row, at} (its turn opened),
  *  {op: 'miss', row, turnAt, from, at} (missed: to the end, ready again from the turn's end), {op: 'out', row, out,
  *  turnAt, at} (missed too often), {op: 'jump', row, ms} (started on red: the seconds jumped)}. */
-export function turnsOf(input, first, now, stage = 0) {
+export function turnsOf(input, first, now, stage = 0, opt = null) {
+  // (a CUSTOM event's own turns, timingOf: its turn's length, and a gap between two turns' openings, as a real rally's
+  // start interval; LIVE's otherwise, no gap)
+  const T = opt || { turnMs: LIVE.turnMs, earlyMs: LIVE.earlyMs, gapMs: 0, maxMoves: LIVE.maxMoves };
+  const turnMs = T.turnMs, gapMs = T.gapMs || 0;
   const rows = input.map((r) => ({ ...r, turn_at: r.turn_at ?? null, moved_at: r.moved_at ?? null,
     moved: r.moved || 0, penalty_ms: r.penalty_ms || 0, state: null, turnAt: null, deadline: null, estAt: null, ahead: 0 }));
   const ops = [];
   const byQueue = (a, b) => a.slot_at - b.slot_at || a.rid - b.rid;
   const onTurn = () => rows.find((r) => r.turn_at != null && r.started == null && !r.out);
-  const lastEnd = () => rows.reduce((t, r) => Math.max(t, endsOf(r) ?? -Infinity), first == null ? -Infinity : first);
+  const lastEnd = () => rows.reduce((t, r) => Math.max(t, endsOf(r, T.earlyMs) ?? -Infinity), first == null ? -Infinity : first);
+  // (the last turn's opening: a turn missed has none left, its end (moved_at) less a turn instead)
+  const lastOpen = () => (gapMs ? rows.reduce((t, r) => Math.max(t, r.turn_at ?? (r.moved && r.moved_at != null ? r.moved_at - turnMs
+    : -Infinity)), -Infinity) : -Infinity);
   for (const r of rows) {                              // an entry over before this stage (a DNF before it, a DSQ)
     if (!r.out && r.started == null && r.entry && r.entry !== 'running') {
       const at = r.turn_at != null ? now : null;
@@ -310,9 +438,9 @@ export function turnsOf(input, first, now, stage = 0) {
   for (let n = 0; n < 5000; n++) {
     const cur = onTurn();
     if (cur) {
-      const deadline = cur.turn_at + LIVE.turnMs;
+      const deadline = cur.turn_at + turnMs;
       if (now < deadline) break;                       // its turn
-      if (cur.moved >= LIVE.maxMoves) {                // missed once too often: out
+      if (cur.moved >= T.maxMoves) {                   // missed once too often: out
         const out = stage ? 'dnf' : 'dns';
         ops.push({ op: 'out', row: cur, out, turnAt: cur.turn_at, at: deadline });
         Object.assign(cur, { out, prev_at: cur.slot_at, moved_at: deadline });
@@ -324,30 +452,33 @@ export function turnsOf(input, first, now, stage = 0) {
     }
     const head = rows.filter((r) => r.turn_at == null && !r.out).sort(byQueue)[0];
     if (!head) break;
-    const open = Math.max(lastEnd(), head.slot_at);
+    const open = Math.max(lastEnd(), head.slot_at, lastOpen() + gapMs);
     if (now < open) break;                             // (the next turn not open yet: a break)
     head.turn_at = open;                               // (one already started: its turn goes by at once)
     ops.push({ op: 'turn', row: head, at: open });
   }
   for (const r of rows) {                              // the starts before their turns, now they came
-    if (r.turn_at != null && r.started != null && r.started < r.turn_at - LIVE.earlyMs && !r.penalty_ms) {
+    if (r.turn_at != null && r.started != null && r.started < r.turn_at - T.earlyMs && !r.penalty_ms) {
       r.penalty_ms = Math.ceil((r.turn_at - r.started) / 1000) * 1000;
       ops.push({ op: 'jump', row: r, ms: r.penalty_ms });
     }
   }
-  // the view: the turn, then the queue (each at the latest a turn would take: LIVE.turnMs each, a started one none)
+  // the view: the turn, then the queue (each at the latest a turn would take: a turn's length each, a started one none;
+  // a gap between openings at least)
   const cur = onTurn();
-  let est = lastEnd(), ahead = 0;
+  let est = lastEnd(), ahead = 0, prev = lastOpen();
   if (cur) {
-    Object.assign(cur, { state: 'turn', turnAt: cur.turn_at, deadline: cur.turn_at + LIVE.turnMs, estAt: cur.turn_at });
+    Object.assign(cur, { state: 'turn', turnAt: cur.turn_at, deadline: cur.turn_at + turnMs, estAt: cur.turn_at });
     est = cur.deadline;
+    prev = cur.turn_at;
     ahead = 1;
   }
   for (const r of rows.filter((x) => x.turn_at == null && !x.out && x.started == null).sort(byQueue)) {
-    const at = Math.max(est, r.slot_at);
+    const at = Math.max(est, r.slot_at, prev + gapMs);
     Object.assign(r, { state: now < r.slot_at ? 'break' : 'waiting', estAt: at, ahead });
-    if (!ahead) Object.assign(r, { turnAt: at, deadline: at + LIVE.turnMs });
-    est = at + LIVE.turnMs;
+    if (!ahead) Object.assign(r, { turnAt: at, deadline: at + turnMs });
+    est = at + turnMs;
+    prev = at;
     ahead += 1;
   }
   for (const r of rows) if (!r.state) Object.assign(r, { state: r.out || 'started', turnAt: r.turn_at });
@@ -366,10 +497,11 @@ export async function settle(env, ev, now) {
     WHERE s.event_id = ? ORDER BY s.stage_no, s.slot_at, s.rowid`).bind(ev.id).all();
   const n = JSON.parse(ev.stages).length;
   const out = [], stmts = [];
+  const T = timingOf(ev);
   let full = now > ev.closes;                          // (over: nothing moves any more)
   for (let no = 0; no < n; no++) {
-    const q = turnsOf(all.filter((r) => r.stage_no === no), no === 0 ? ev.opens + LIVE.firstStartMs : null,
-      Math.min(now, ev.closes), no);
+    const q = turnsOf(all.filter((r) => r.stage_no === no), no === 0 ? ev.opens + T.firstStartMs : null,
+      Math.min(now, ev.closes), no, T);
     out.push(q.rows);
     const key = (r) => [ev.id, no, r.steam_id];
     // (a turn opened and missed in this same look: written as the miss alone)
@@ -432,7 +564,7 @@ export async function liveStarted(env, ev, steamId, no, b, now) {
     env.DB.prepare(`UPDATE live_slots SET started = ?1,
         turn_at = CASE WHEN turn_at IS NULL AND moved_at IS NOT NULL AND ?1 < moved_at THEN moved_at - ?2 ELSE turn_at END,
         out = CASE WHEN out IN ('dns', 'dnf') AND moved_at IS NOT NULL AND ?1 < moved_at THEN NULL ELSE out END
-      WHERE event_id = ?3 AND stage_no = ?4 AND steam_id = ?5 AND started IS NULL`).bind(at, LIVE.turnMs, ev.id, no, steamId),
+      WHERE event_id = ?3 AND stage_no = ?4 AND steam_id = ?5 AND started IS NULL`).bind(at, timingOf(ev).turnMs, ev.id, no, steamId),
   ]);
   return { startedAt: at };
 }
@@ -459,7 +591,7 @@ export async function outRun(env, s, starts, ev, steamId, no, reason, now) {
   const why = text(reason, 120) || `SS${no + 1} driven outside the rally`;
   const up = await env.DB.prepare('SELECT car FROM live_signups WHERE series = ? AND starts = ? AND steam_id = ?')
     .bind(s.key, starts, steamId).first();
-  const car = (entry && entry.car) || (up && up.car) || s.car || (CARS.find((c) => c.cls === s.carClass) || {}).name;
+  const car = (entry && entry.car) || (up && up.car) || s.car || (carsOfSeries(s)[0] || {}).name;
   await env.DB.batch([
     env.DB.prepare(`INSERT INTO league_entries (event_id, steam_id, car, status, reason, done, on_stage, total_ms, started, updated)
         VALUES (?, ?, ?, 'dnf', ?, 0, NULL, 0, ?, ?)
@@ -513,7 +645,7 @@ export async function queueFor(env, ev, steamId, no, finishedAt, now) {
   if (!(entry.done >= no || entry.on_stage === no - 1)) return { error: `SS${no} not driven yet`, status: 409 };
   const fin = Number.isFinite(+finishedAt) ? Math.max(now - 2 * MIN, Math.min(now, Math.round(+finishedAt))) : now;
   await env.DB.prepare(`INSERT OR IGNORE INTO live_slots (event_id, stage_no, steam_id, slot_at, created) VALUES (?, ?, ?, ?, ?)`)
-    .bind(ev.id, no, steamId, fin + LIVE.breakMs, now).run();
+    .bind(ev.id, no, steamId, fin + timingOf(ev).breakMs, now).run();
   return env.DB.prepare('SELECT * FROM live_slots WHERE event_id = ? AND stage_no = ? AND steam_id = ?').bind(ev.id, no, steamId).first();
 }
 
@@ -521,10 +653,13 @@ export async function queueFor(env, ev, steamId, no, finishedAt, now) {
 
 // (a mystery car: one "car" to register with, MYSTERY, until its session draws the real one)
 const seriesOut = (s, now) => ({ key: s.key, name: s.name, about: s.about, carClass: s.carClass,
-  cars: s.mystery ? [{ name: MYSTERY, id: 'mystery' }] : CARS.filter((c) => (s.car ? c.name === s.car : c.cls === s.carClass)).map((c) => ({ name: c.name, id: c.id })),
+  ...(s.carClasses ? { carClasses: s.carClasses } : {}),
+  cars: s.mystery ? [{ name: MYSTERY, id: 'mystery' }] : carsOfSeries(s).map((c) => ({ name: c.name, id: c.id, cls: c.cls })),
   rally: rallyOfWeek(s, now), nextRally: rallyOfWeek(s, now + WEEK), everyHours: LIVE.everyMs * SERIES.length / HOUR,
   ...(isSpecial(s) ? { special: true, starts: s.starts, stages: s.stages, prize: s.prize || 0, free: true,
-    ...(s.slot ? { slot: s.slot } : {}), ...(s.mystery ? { mystery: true } : {}), ...(s.award ? { award: awardOut(s.award) } : {}) } : {}) });
+    ...(s.slot ? { slot: s.slot } : {}), ...(s.mystery ? { mystery: true } : {}), ...(s.award ? { award: awardOut(s.award) } : {}) } : {}),
+  ...(isCustom(s) ? { custom: true, id: s.id, crew: s.crew, maxDrivers: s.maxDrivers, public: s.public, logo: customLogoUrl(s),
+    owner: s.owner, cancelled: s.cancelled, free: true } : {}) });
 /** An award as the pages show it: {id, name, badge}. */
 const awardOut = (id) => { const it = itemOf(id); return it ? { id, name: it.name, badge: it.badge || null } : { id, name: id, badge: null }; };
 
@@ -588,8 +723,9 @@ async function overview(env, me, now, rand) {
   const spKeys = JSON.stringify(specials.map((s) => s.key));
   const sid = me ? me.steam_id : '';
   const [{ results: counts }, { results: rows }] = await Promise.all([
-    env.DB.prepare(`SELECT series, starts, COUNT(*) AS n, MAX(steam_id = ?1) AS mine, MAX(CASE WHEN steam_id = ?1 THEN car END) AS car
-      FROM live_signups WHERE (starts >= ?2 AND starts <= ?3) OR series IN (SELECT value FROM json_each(?4))
+    env.DB.prepare(`SELECT series, starts, SUM(${DRIVER_ROW}) AS n, MAX(steam_id = ?1 AND ${DRIVER_ROW}) AS mine,
+        MAX(CASE WHEN steam_id = ?1 THEN car END) AS car
+      FROM live_signups u WHERE (starts >= ?2 AND starts <= ?3) OR series IN (SELECT value FROM json_each(?4))
       GROUP BY series, starts`).bind(sid, from, to, spKeys).all(),
     env.DB.prepare(`SELECT * FROM live_sessions WHERE (starts >= ? AND starts <= ?) OR series IN (SELECT value FROM json_each(?))`)
       .bind(from, to, spKeys).all(),
@@ -688,7 +824,35 @@ async function overview(env, me, now, rand) {
   // (a special event listed first: an app before special events shows it as a series, with REGISTER)
   const series = [...specials.map((s) => seriesOut(s, now)),
     ...SERIES.map((s) => seriesOut(s, now)).sort((a, b) => nextAt(a.key) - nextAt(b.key))];
+  // the CUSTOM events I'm in, to come or under way (the app follows them as it follows my ranked session: CUSTOM's page
+  // lists them all, /api/custom); a co-driver's too, never signed up as a driver
+  for (const c of await myCustoms(env, sid, now)) {
+    series.push(seriesOut(c.s, now));
+    sessions.push(c.session);
+  }
   return { now, on: true, series, sessions, specials: specialCards, recent, live: LIVE_RULES, pollS: LIVE.pollS.idle };
+}
+
+/** The CUSTOM events a driver is in (a driver or a co-driver), not cancelled, to come or under way: [{s (its series),
+ *  session (as overview lists one)}]. */
+export async function myCustoms(env, sid, now) {
+  if (!sid) return [];
+  const { results } = await env.DB.prepare(`SELECT c.*, ls.event_id, m.role AS my_role, m.car AS my_car,
+      (SELECT COUNT(*) FROM live_signups u WHERE u.series = m.series AND u.starts = m.starts AND ${DRIVER_ROW}) AS n,
+      (SELECT status FROM league_entries le WHERE le.event_id = ls.event_id AND le.steam_id = m.steam_id) AS e_status,
+      (SELECT done FROM league_entries le WHERE le.event_id = ls.event_id AND le.steam_id = m.steam_id) AS e_done
+    FROM live_signups m JOIN custom_events c ON m.series = 'cu' || c.id AND m.starts = c.starts
+      LEFT JOIN live_sessions ls ON ls.series = m.series AND ls.starts = m.starts
+    WHERE m.steam_id = ? AND c.cancelled = 0 AND c.starts + c.open_ms > ? ORDER BY c.starts LIMIT 20`).bind(sid, now).all();
+  return results.map((r) => {
+    const s = customSeries(r);
+    if (!s) return null;
+    const driver = (r.my_role || 'driver') === 'driver';
+    return { s, session: { series: s.key, starts: s.starts, ...timesOf(s.starts, s), phase: phaseOf(s.starts, now, s),
+      rally: s.rally, signups: r.n || 0, signedUp: driver, car: driver ? r.my_car || null : null, eventId: r.event_id || null,
+      entry: r.e_status ? { status: r.e_status, done: r.e_done } : null, special: true, custom: true,
+      ...(driver ? {} : { codriver: true }) } };
+  }).filter(Boolean);
 }
 
 const RECENT_N = 20;           // the RESULTS list: the last this many sessions over, and as many of mine besides
@@ -734,20 +898,28 @@ async function sessionView(env, s, starts, me, now, rand) {
   const sid = me ? me.steam_id : null;
   const phase = phaseOf(starts, now, s);
   const out = { now, series: seriesOut(s, starts), starts, ...t, phase, rally: rallyOfWeek(s, starts),
-    live: isSpecial(s) ? { ...LIVE_RULES, stages: s.stages || LIVE.stages } : LIVE_RULES,
-    ...(isSpecial(s) ? { special: true } : {}) };
+    live: isCustom(s) ? customRules(s) : isSpecial(s) ? { ...LIVE_RULES, stages: s.stages || LIVE.stages } : LIVE_RULES,
+    ...(isSpecial(s) ? { special: true } : {}), ...(isCustom(s) ? { custom: customOut(s, sid) } : {}) };
+  // (a CUSTOM crew event: every sign-up, the co-drivers too, and who rides with whom; my part in it, out.crew)
+  const { results: everyone } = await env.DB.prepare(`SELECT u.steam_id, u.car, u.at, u.role, u.partner, u.paired, u.signal, u.notes_token,
+      p.name, p.country, p.avatar, r.rating,
+      CASE WHEN r.rating IS NULL THEN NULL ELSE (SELECT COUNT(*) FROM ratings r2 JOIN players p2 ON p2.steam_id = r2.steam_id
+        WHERE p2.banned = 0 AND r2.rating > r.rating) + 1 END AS rank
+    FROM live_signups u JOIN players p ON p.steam_id = u.steam_id LEFT JOIN ratings r ON r.steam_id = u.steam_id
+    WHERE u.series = ? AND u.starts = ? ORDER BY r.rating IS NULL, r.rating DESC, u.at, u.steam_id`).bind(s.key, starts).all();
+  const person = (u) => (u ? { steamId: u.steam_id, name: u.name, country: u.country || null, avatar: u.avatar || null } : null);
+  const bySid = new Map(everyone.map((u) => [u.steam_id, u]));
+  const codriverOf = (u) => (u && u.paired && u.partner ? person(bySid.get(u.partner)) : null);
+  if (isCustom(s) && s.crew) out.crew = crewView(everyone, bySid, sid, person, s);
   if (!row || row.event_id == null) {                  // sign-up (or being published, or an hour gone by with nobody)
     // the registered as the start list will have them: the rating, best first (the world ranking's place beside it, as
     // src/rating.js RANK_SQL counts it), the drivers without one after, by registration
-    const { results: ups } = await env.DB.prepare(`SELECT u.steam_id, u.car, u.at, p.name, p.country, p.avatar, r.rating,
-        CASE WHEN r.rating IS NULL THEN NULL ELSE (SELECT COUNT(*) FROM ratings r2 JOIN players p2 ON p2.steam_id = r2.steam_id
-          WHERE p2.banned = 0 AND r2.rating > r.rating) + 1 END AS rank
-      FROM live_signups u JOIN players p ON p.steam_id = u.steam_id LEFT JOIN ratings r ON r.steam_id = u.steam_id
-      WHERE u.series = ? AND u.starts = ? ORDER BY r.rating IS NULL, r.rating DESC, u.at, u.steam_id`).bind(s.key, starts).all();
+    const ups = everyone.filter((u) => (u.role || 'driver') === 'driver');
     const mine = ups.find((u) => u.steam_id === sid);
     Object.assign(out, { publishing: now >= starts && now < t.closes,
-      entrants: ups.map((u) => ({ steamId: u.steam_id, name: u.name, country: u.country || null, avatar: u.avatar || null, car: u.car,
-        rating: u.rating == null ? null : Math.round(u.rating), rank: u.rank ?? null })),
+      entrants: ups.map((u) => ({ ...person(u), car: u.car,
+        rating: u.rating == null ? null : Math.round(u.rating), rank: u.rank ?? null,
+        ...(s.crew ? { codriver: codriverOf(u) } : {}) })),
       me: { signedIn: !!me, signedUp: !!mine, car: mine ? mine.car : null },
       pollS: phase === 'signup' || now >= starts ? LIVE.pollS.signup : LIVE.pollS.idle });
     if (out.publishing) out.pollS = 2;
@@ -806,6 +978,20 @@ async function sessionView(env, s, starts, me, now, rand) {
     pollS: phase !== 'running' || !only.includes(sid) ? LIVE.pollS.signup : near ? LIVE.pollS.turn
       : next ? LIVE.pollS.wait : LIVE.pollS.running });
   if (phase === 'over' || resultsOut) out.pollS = LIVE.pollS.idle;
+  if (isCustom(s) && s.crew) {                         // (each crew's co-driver beside its driver)
+    for (const r of standings) r.codriver = codriverOf(bySid.get(r.steamId));
+    for (const q of queues) for (const x of q) x.codriver = codriverOf(bySid.get(x.steamId));
+    const c = out.crew;
+    if (c && c.role === 'codriver' && c.paired && phase === 'running' && !resultsOut) {
+      // (my driver's next stage, for CO-DRIVE: their place in its queue as mine; the notes of every stage)
+      const dnext = slots.find((x) => x.steam_id === c.partner.steamId && ['turn', 'waiting', 'break'].includes(x.state)) || null;
+      c.driverNext = slotOut(dnext);
+      const de = byDriver.get(c.partner.steamId);
+      c.driverEntry = de ? { status: de.status, done: de.done ?? null } : null;
+      c.stages = (o.stages || []).map((st) => ({ no: st.no, notes: notesOf(st.stageId) || [] }));
+      out.pollS = dnext && (dnext.state === 'turn' || dnext.ahead <= 3) ? LIVE.pollS.turn : LIVE.pollS.wait;
+    }
+  }
   if (isSpecial(s)) {
     o.special = true;
     if (s.prize) out.prize = { each: s.prize, paid: resultsOut ? (await payPrize(env, s, ev, now), true) : false };
@@ -877,6 +1063,96 @@ async function chatApi(req, env, s, starts, me, post, now) {
   return json({ message: chatLine({ id: r.meta.last_row_id, steam_id: me.steam_id, name, body, created: now }) });
 }
 
+/** A CUSTOM event's own steps (liveApi): sign-up (its code when private, its size, a crew event's role), a crew event's
+ *  pairing (ask, answer, unpair) and the crew's link details (signal). -> {done: true (the session's view) | an answer},
+ *  {error, status}. A crew: a driver and a co-driver, either asks the other, the other answers; asked back, they are one
+ *  at once. A driver without a co-driver starts alone (publish): their notes from someone on a phone (their QR), or none. */
+async function customAction(env, s, starts, me, action, b, now) {
+  const sid = me.steam_id;
+  const t = timesOf(starts, s);
+  const rowOf = (id) => env.DB.prepare('SELECT * FROM live_signups WHERE series = ? AND starts = ? AND steam_id = ?')
+    .bind(s.key, starts, id).first();
+  const row = await rowOf(sid);
+  if (action === 'signal') {                           // (my link details, for my partner: their app's crew.py)
+    if (!row || !row.paired) return { error: 'not in a crew', status: 403 };
+    const sig = b && b.signal && typeof b.signal === 'object' ? JSON.stringify(b.signal) : null;
+    if (sig && sig.length > 4000) return { error: 'too long', status: 413 };
+    await env.DB.prepare('UPDATE live_signups SET signal = ? WHERE series = ? AND starts = ? AND steam_id = ?')
+      .bind(sig, s.key, starts, sid).run();
+    return { done: { ok: true } };
+  }
+  if (s.cancelled) return { error: 'this event was called off', status: 410 };
+  if (now >= starts) return { error: 'registration closed at the start', status: 409 };
+  const freeOf = (ids) => env.DB.prepare(`UPDATE live_signups SET partner = NULL, paired = 0, signal = NULL WHERE series = ? AND starts = ?
+    AND (steam_id IN (SELECT value FROM json_each(?)) OR partner IN (SELECT value FROM json_each(?)))`)
+    .bind(s.key, starts, JSON.stringify(ids), JSON.stringify(ids));
+  if (action === 'signup') {
+    if (now < t.signupOpens) return { error: `registration opens on ${new Date(t.signupOpens).toISOString().slice(0, 16).replace('T', ' ')} UTC`, status: 409 };
+    // (a private one: its code, unless it is mine or I'm in already)
+    if (!s.public && !row && sid !== s.owner && normCode(b.code) !== s.code) return { error: 'a private event: its code, please', status: 403 };
+    const role = s.crew && b.role === 'codriver' ? 'codriver' : 'driver';
+    const was = row ? row.role || 'driver' : null;
+    if (role === 'driver' && was !== 'driver') {      // (its size: drivers, a crew event's crews)
+      const n = await env.DB.prepare(`SELECT COUNT(*) AS n FROM live_signups u WHERE series = ? AND starts = ? AND ${DRIVER_ROW}`)
+        .bind(s.key, starts).first();
+      if (n.n >= s.maxDrivers) return { error: `it is full: ${s.maxDrivers} ${s.crew ? 'crews' : 'drivers'}`, status: 409 };
+    }
+    const stmts = was && was !== role ? [freeOf([sid])] : [];   // (another role now: no crew left)
+    let car = '';
+    if (role === 'driver') {
+      const c = s.car ? carByName(s.car) : carByName(b.car) || CARS.find((x) => x.id === b.car);
+      if (!c || !classesOf(s).includes(c.cls)) return { error: s.car ? 'unknown car' : pickWords(s), status: 422 };
+      car = c.name;
+      stmts.push(holderStmt(env, s, now), holderMemberStmt(env, s.holder, sid, now));
+    }
+    // (a crew event's driver: their private notes link, for a co-driver on a phone: crewView's notesUrl, the app's QR)
+    stmts.push(env.DB.prepare(`INSERT INTO live_signups (series, starts, steam_id, car, at, role, notes_token) VALUES (?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT(series, starts, steam_id) DO UPDATE SET car = excluded.car, role = excluded.role,
+        notes_token = COALESCE(live_signups.notes_token, excluded.notes_token)`)
+      .bind(s.key, starts, sid, car, now, s.crew ? role : null, s.crew && role === 'driver' ? notesToken() : null));
+    await env.DB.batch(stmts);
+    return { done: true };
+  }
+  if (!s.crew) return { error: 'not a crew event', status: 404 };
+  if (!row) return { error: 'register first', status: 409 };
+  if (action === 'unpair') {
+    await freeOf([sid]).run();
+    return { done: true };
+  }
+  const other = b && typeof b.steamId === 'string' ? await rowOf(b.steamId) : null;
+  if (!other || other.steam_id === sid) return { error: 'no such driver in this event', status: 404 };
+  const pair = () => env.DB.batch([
+    // (anyone else who asked either of us: on their own again; then the two of us a crew)
+    env.DB.prepare(`UPDATE live_signups SET partner = NULL WHERE series = ? AND starts = ? AND paired = 0 AND partner IN (?, ?)
+      AND steam_id NOT IN (?, ?)`).bind(s.key, starts, sid, other.steam_id, sid, other.steam_id),
+    env.DB.prepare(`UPDATE live_signups SET partner = CASE steam_id WHEN ?3 THEN ?4 ELSE ?3 END, paired = 1
+      WHERE series = ?1 AND starts = ?2 AND steam_id IN (?3, ?4) AND paired = 0`).bind(s.key, starts, sid, other.steam_id)]);
+  if (action === 'ask') {
+    if ((other.role || 'driver') === (row.role || 'driver')) {
+      return { error: (row.role || 'driver') === 'driver' ? 'ask a co-driver' : 'ask a driver', status: 409 };
+    }
+    if (row.paired || other.paired) return { error: 'already in a crew', status: 409 };
+    if (other.partner === sid) await pair();          // (they asked me already: a crew now)
+    else {
+      await env.DB.prepare('UPDATE live_signups SET partner = ? WHERE series = ? AND starts = ? AND steam_id = ? AND paired = 0')
+        .bind(other.steam_id, s.key, starts, sid).run();
+    }
+    return { done: true };
+  }
+  if (action === 'answer') {
+    if (other.partner !== sid || other.paired) return { error: 'they did not ask you', status: 409 };
+    if (b.accept) {
+      if (row.paired) return { error: 'already in a crew', status: 409 };
+      await pair();
+    } else {
+      await env.DB.prepare('UPDATE live_signups SET partner = NULL WHERE series = ? AND starts = ? AND steam_id = ? AND paired = 0')
+        .bind(s.key, starts, other.steam_id).run();
+    }
+    return { done: true };
+  }
+  return { error: 'not found', status: 404 };
+}
+
 /** /api/liverallies... (see the top; /api/live is the dailies' live positions). me: the signed-in player row or null.
  *  -> a Response, or null (not ours). */
 export async function liveApi(req, env, path, me, now = Date.now(), rand = Math.random) {
@@ -888,7 +1164,8 @@ export async function liveApi(req, env, path, me, now = Date.now(), rand = Math.
   if (from === null || now < from - LIVE.aheadMs) return json({ now, on: false, series: [], sessions: [] });
   if (path === '/api/liverallies') return post ? err('not found', 404) : json(await withTeams(env, await overview(env, me, now, rand)));
   const m = path.match(/^\/api\/liverallies\/([a-z0-9]+)\/(\d{13})(?:\/([a-z]+))?$/);
-  const s = m && seriesOf(m[1]);
+  // (a CUSTOM event's key: its own row, src/customevents.js)
+  const s = m && (seriesOf(m[1]) || await customOf(env, m[1]));
   const starts = m ? +m[2] : NaN;
   // (a special event: at its own time only; a series: on the hourly grid)
   if (!s || (isSpecial(s) ? starts !== s.starts : (seriesAt(starts, from) !== s || starts < from))) return err('no such session', 404);
@@ -899,6 +1176,11 @@ export async function liveApi(req, env, path, me, now = Date.now(), rand = Math.
   if (me.banned) return err('banned', 403);
   const b = await readBody(req);
   const t = timesOf(starts, s);
+  if (isCustom(s) && ['signup', 'ask', 'answer', 'unpair', 'signal'].includes(action)) {
+    const r = await customAction(env, s, starts, me, action, b, now);
+    if (r.error) return err(r.error, r.status || 400);
+    if (r.done) return json(r.done === true ? await sessionView(env, s, starts, me, now, rand) : r.done);
+  }
   if (action === 'signup') {
     if (now < t.signupOpens) {
       return err(isSpecial(s) ? `registration opens on ${new Date(t.signupOpens).toISOString().slice(0, 10)}`
@@ -908,7 +1190,7 @@ export async function liveApi(req, env, path, me, now = Date.now(), rand = Math.
     // (a special event's one car: given or not, it is the car; a mystery car: MYSTERY until the start draws it; a
     // series: one of its class)
     const car = s.mystery ? { name: MYSTERY, cls: s.carClass } : s.car ? carByName(s.car) : carByName(b.car) || CARS.find((c) => c.id === b.car);
-    if (!car || car.cls !== s.carClass) return err(`pick a ${s.carClass} car`, 422);
+    if (!car || !classesOf(s).includes(car.cls)) return err(pickWords(s), 422);
     await env.DB.batch([
       env.DB.prepare(`INSERT INTO live_signups (series, starts, steam_id, car, at) VALUES (?, ?, ?, ?, ?)
         ON CONFLICT(series, starts, steam_id) DO UPDATE SET car = excluded.car`).bind(s.key, starts, me.steam_id, car.name, now),
@@ -919,7 +1201,11 @@ export async function liveApi(req, env, path, me, now = Date.now(), rand = Math.
   }
   if (action === 'withdraw') {
     if (now >= starts) return err('the start list is out: just don\'t start', 409);
-    await env.DB.prepare('DELETE FROM live_signups WHERE series = ? AND starts = ? AND steam_id = ?').bind(s.key, starts, me.steam_id).run();
+    await env.DB.batch([
+      env.DB.prepare('DELETE FROM live_signups WHERE series = ? AND starts = ? AND steam_id = ?').bind(s.key, starts, me.steam_id),
+      // (a crew event: my partner, or the one I asked, is on their own again)
+      env.DB.prepare('UPDATE live_signups SET partner = NULL, paired = 0, signal = NULL WHERE series = ? AND starts = ? AND partner = ?')
+        .bind(s.key, starts, me.steam_id)]);
     return json(await sessionView(env, s, starts, me, now, rand));
   }
   if (action === 'queue' || action === 'dnf') {

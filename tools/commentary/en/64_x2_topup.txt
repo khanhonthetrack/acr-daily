@@ -1,0 +1,315 @@
+# The 2x recast, 2 Dec 2026: a top-up of chats for the car on screen, between cars, and the places with few of their
+# own. No driver named: "they".
+
+## scene x2_tp_car_steady_eyes | car
+C: Look how still their head is in that onboard.
+L: Everything else is shaking.
+C: The head stays level. Like a bird on a branch.
+L: You've been bird watching again.
+C: Birds are very good drivers, actually.
+L~: They never miss a corner.
+C: They don't have corners, David. They have sky.
+
+## scene x2_tp_car_notes_sync | car
+L: You can almost hear the notes in the way they drive.
+C: Brake there, turn there, flat there.
+L: Like a dance with a caller.
+C: A barn dance!
+L: Swing your partner, left three!
+C~: Do-si-do over the crest.
+L: I'd watch that rally.
+
+## scene x2_tp_car_tiny_mistake | car
+C: A tiny mistake there. Nobody at home would notice.
+L: I noticed.
+C: Did you?
+L: No. I'm pretending I did.
+C~: Honest again.
+L: I'm the most honest man in rally broadcasting.
+C: You told a man you're an accountant.
+
+## scene x2_tp_car_favorite_bit | car
+L: What's your favorite part of a stage?
+C: The bit right before a split. Everything tightens up.
+L: Mine's the first corner. The first real test.
+C: The first corner is scary.
+L: All the good things are scary.
+C~: Is that another fridge magnet?
+L: It will be. I'm having it made.
+
+## scene x2_tp_car_ear_plugs | car
+C: Imagine the noise in there without the helmets.
+L: Your ears would ring for a week.
+C: Like after a Jimmie report.
+L~: Jimmie is louder than a rally car.
+C: Jimmie is louder than two rally cars.
+L: He's a whole rally on his own.
+
+## scene x2_tp_car_physics | car
+L: How do the tyres hold on like that?
+C: Physics.
+L: That's not an answer.
+C: It's the only answer.
+L: I failed physics.
+C~: I know. You told me the moon was made of rock and cheese.
+L: Partly cheese. I stand by that.
+
+## scene x2_tp_car_imagine_mud | car
+C: Can you imagine washing that car tonight?
+L: Hours.
+C: Every crack full of the stage.
+L: I'd leave it dirty. It looks faster.
+C: Your car's always dirty.
+L~: So it always looks fast.
+C: It looks abandoned, David.
+
+## scene x2_tp_car_through_village | car
+L: I love it when the stage goes through a village.
+C: People on their doorsteps.
+L: Grandmas in the windows.
+C: Dogs barking at the cars.
+L: Kids on the walls.
+C~: A whole village out to watch.
+L: Best day of the year for them.
+
+## scene x2_tp_car_left_or_right | car
+C: Do you think drivers prefer left corners or right corners?
+L: Right ones. You can see more.
+C: I think left. Better for the co-driver's view.
+L&: Right!
+C: Left!
+L: It depends on the driver.
+C~: That's the diplomatic answer.
+L: I'm learning diplomacy. From you.
+
+## scene x2_tp_car_holding_breath | car
+L: I've been holding my breath for this whole section.
+C: Breathe, David.
+L: I can't! Something might happen!
+C: Something will happen if you pass out.
+L~: Okay, okay. Breathing.
+C: In through the nose.
+L: That's a yoga thing, isn't it?
+C: It's a staying conscious thing.
+
+## scene x2_tp_car_old_road | car
+C: These roads have been used for rallies for decades.
+L: All those cars, all those years.
+C: All those little marks on the road.
+L: History.
+C: History you can drive on.
+L~: Nicely put, Ava.
+C: I have my moments too.
+
+## scene x2_tp_car_nerves_of_steel | car
+L: Nerves of steel in that car.
+C: And hands of silk.
+L: Steel and silk.
+C: That sounds like a perfume.
+L: "Steel and Silk, by David."
+C~: It would smell like iced coffee and cheese puffs.
+L: Best-selling.
+
+## scene x2_tp_car_through_gap | car
+C: That was a tight little gap between the trees.
+L: Like threading a needle.
+C: Can you thread a needle?
+L: No. My mum does it for me.
+C~: You're forty-three, David.
+L: And my buttons are perfect. Because of her.
+
+## scene x2_tp_car_quiet_section | car
+L: A quieter section now. Not much happening.
+C: That's when it gets dangerous. Your mind wanders.
+L: My mind is always wandering.
+C: Where is it now?
+L: The burger van. Van two.
+C~: You've never even been to van two.
+L: I've been there in my heart.
+
+## scene x2_tp_car_spectator_spot | car
+C: If you were a spectator here, where would you stand?
+L: Right at the outside of a fast corner.
+C: That's the dangerous spot!
+L: Behind a big rock. Safely.
+C: I'd be on a hill, far away, with binoculars.
+L~: And a flask.
+C: And a flask of tea. Obviously.
+
+## scene x2_tp_car_good_rhythm | car
+L: They've found a lovely rhythm.
+C: You could set a metronome to it.
+L: Tick, tock, corner, corner.
+C: Your guitar teacher would approve.
+L: You're the one learning guitar!
+C~: Oh, right. My teacher would approve.
+
+## scene x2_tp_car_the_seat_fit | car
+C: Every rally seat is made for the driver's shape.
+L: Like a glove.
+C: Like a mold.
+L: Mine would be a beanbag.
+C: You'd need a beanbag for your knees.
+L~: The deckchair again.
+
+## scene x2_tp_car_drivers_lunch | car
+L: You know what I'd want after a run like this? A big lunch.
+C: You want a big lunch after anything.
+L: After waking up.
+C: After breakfast.
+L&: After lunch!
+C: After lunch!
+L~: Second lunch is a real meal, Ava.
+
+## scene x2_tp_car_horn_wave | car
+C: Wouldn't it be nice if they could wave at the fans?
+L: A little thumbs up out of the window.
+C: At a hundred and forty.
+L: Very quick thumbs up.
+C: The fans would love it.
+L~: The marshals would hate it.
+
+## scene x2_tp_car_feels_long | car
+L: This stage feels long today.
+C: It's the same length as always.
+L: It feels longer.
+C: Because you're hungry.
+L: Everything feels longer when I'm hungry.
+C~: Have a biscuit.
+L: Not ginger.
+C: It's only ginger.
+L: Then the stage will stay long.
+
+## scene x2_tp_sd_last_cars | studio
+C: Let's see who's still to come.
+L: Plenty of names left.
+C: Plenty of chances to change the board.
+L: Every name is a story.
+C: That's your grandad's advice.
+L~: Talk to everyone. Everyone has a story.
+C: Your grandad was a wise man.
+
+## scene x2_tp_sd_rewind | studio
+L: If you could watch one run again from today, which one?
+C: The close one. The tenths.
+L: I'd watch them all again.
+C: All of them?
+L: On a big screen. With popcorn.
+C~: And cheese puffs.
+L: And you. On the other end of the sofa.
+
+## scene x2_tp_sd_tidy_desk | studio
+C: Quiet moment. I'm tidying your desk.
+L: Don't touch the sandwich!
+C: It's going.
+L: It's a vintage sandwich!
+C: It's leaving, David.
+L~: Goodbye, sandwich. You were a good sandwich.
+
+## scene x2_tp_sd_stretch | studio
+L: Let's stretch while we wait.
+C: In the booth?
+L: Arms up!
+C: Okay, arms up.
+L: Touch your toes!
+C~: You can't touch your toes.
+L: I can touch my knees. That's close to my toes.
+
+## scene x2_tp_sd_gossip | studio
+C: Any gossip from the service park?
+L: Somebody's mechanic proposed to their girlfriend this morning.
+C: No! At the rally?
+L: Under a car. On the trolley.
+C~: Did she say yes?
+L: She said yes. Then asked him to get out from under the car.
+
+## scene x2_tp_sd_bets_on | studio
+L: Quick bet. Next car, faster or slower than the one before?
+C: Faster.
+L: Slower.
+C: Loser makes tea.
+L: You always win the tea bets.
+C~: Then you should stop betting.
+L: I'm a hopeful man.
+
+## scene x2_tp_sd_window_rain | studio
+C: Is it raining outside?
+L: Let me look. Hmm. It's either rain or a pigeon.
+C: Which?
+L: It's a pigeon. In the rain.
+C~: So both.
+L: Both! We've done it again!
+
+## scene x2_tp_chile_wine | chile
+L: Chile is famous for its wine.
+C: And its mountains. The Andes are right there.
+L: Wine and mountains.
+C: A glass of red with a view.
+L: After the rally.
+C~: After the rally, David.
+
+## scene x2_tp_germany_bread | germany
+C: Have you had the bread in Germany?
+L: The dark one, with the seeds?
+C: Heavy enough to use as a wheel chock.
+L~: You could block a car with it!
+C: I've seen a mechanic do it.
+L: German bread. Strong and useful.
+
+## scene x2_tp_italy_hands | italy
+L: Italians talk with their hands.
+C: So do you.
+L: I'm an honorary Italian.
+C: You'd fit right in.
+L: Loud, passionate, love of food.
+C~: And coffee in the wrong size.
+L: The bucket. I stand by the bucket.
+
+## scene x2_tp_thierache_quiet_farms | thierache
+C: The farms here are so peaceful.
+L: Cows, fields, little churches.
+C: And then a rally car.
+L: The cows don't even look up.
+C: They've seen it all before.
+L~: Experienced cows.
+
+## scene x2_tp_wrc_clever | wrc
+C: The top cars have more computers than a spaceship.
+L: But they still need a human to drive them.
+C: For now.
+L: Robots would never get the vibe.
+C~: The vibe?
+L: You need a soul to cut a corner, Ava.
+
+## scene x2_tp_rally2_future | rally2
+L: These are the cars a lot of young drivers start in.
+C: The proving ground.
+L: Do well here, and everyone notices.
+C: Like a job interview, at a hundred and fifty.
+L~: Don't spill water on the producer.
+C: That's very specific advice.
+
+## scene x2_tp_rally4_cute | rally4
+C: The small cars are so cute.
+L: Cute and quick.
+C: Like a terrier, you said.
+L: Or a hamster.
+C: A hamster?
+L~: A very fast hamster in a little wheel.
+
+## scene x2_tp_groupa_legends | groupa
+L: These cars made a whole generation fall in love with rally.
+C: Including you.
+L: Including me. I had the posters.
+C: All of them?
+L: Every wall. My mum had to paint around them.
+C~: You never took them down?
+L: They're still there. Mum calls it the rally room.
+
+## scene x2_tp_classic_smell | classic
+C: Old cars have a smell, you know.
+L: Petrol and leather.
+C: And a bit of rust.
+L: My dad's car smelled like that.
+C: Nostalgia, in a smell.
+L~: Like Doris. Doris smelled of country music.

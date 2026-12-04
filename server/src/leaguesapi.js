@@ -8,7 +8,7 @@
 // a championship any more: a code is a private rally's password (every rally is listed, a private one with a lock).
 //
 //   GET  /api/catalog                         what an event can be made of
-//   GET  /api/events/template.xlsx | .csv    the event sheet to start from (?for=league|rally|cup, ?sep=; for a CSV
+//   GET  /api/events/template.xlsx | .csv    the event sheet to start from (?for=league|rally|cup|custom, ?sep=; for a CSV
 //                                             a European Excel opens): src/eventsheet.js
 //   GET  /api/events/:id/sheet.xlsx | .csv   an event as a sheet in the same template (to copy and change); the
 //   GET  /api/leagues/:id/sheet.xlsx | .csv  championship's events (up to 50, the latest); ?for=, ?tz= (the dates in it).
@@ -44,7 +44,8 @@
 //                                             (src/eventlive.js; none while it hides them)
 //   POST /api/events/:id/<action>             join {code} (a private rally); edit, delete, penalty, dsq (staff);
 //                                             reveal (a hidden event's set-up, on DRIVE: src/hidden.js), start, begin,
-//                                             stage, missed, dnf (the app); nominate, entryteam (its teams:
+//                                             stage, missed, dnf, ignored (a run it judged "doesn't count": why,
+//                                             0061) (the app); nominate, entryteam (its teams:
 //                                             src/leagueteams.js)
 // GET /l/:id/banner (the picture) and the cron's leagueDiscordTick are called from src/index.js.
 
@@ -53,9 +54,9 @@ import { stageParts, SURFACE, WEATHER } from './conditions.js';
 import { webhook } from './discord.js';
 import { BANNER, bannerUrl, catalog, checkBanner, checkDivisions, checkEvent, checkLeague, checkPenalty, checkSeason,
   DEFAULT_SEASON, describeSeason, entryState, eventClasses, eventStandings, eventStatus, groupStandings, LIMITS, newCode,
-  newLeagueId, normCode, OFFICIAL_OWNER, seasonStandings, showCode, text } from './leagues.js';
+  newLeagueId, normCode, OFFICIAL_OWNER, seasonStandings, showCode, text, COMMUNITY_EVENTS_APP, eventItemOf } from './leagues.js';
 import { duePosts, openMessage, reminderMessage, resultsMessage, testMessage } from './leaguediscord.js';
-import { capErrors, exportEvents, goodZone, importEvents, MODES, readUpload, SHEET, templateCsv, templateXlsx } from './eventsheet.js';
+import { capErrors, exportEvents, goodZone, importEvents, MODES, norm as sheetNorm, placeNames, readUpload, SHEET, templateCsv, templateXlsx } from './eventsheet.js';
 import { menuName } from './stages.js';
 import { impossiblyFast } from './validate.js';
 import { LOOK_COLS, lookJoin, lookOfRow } from './shop.js';
@@ -71,6 +72,8 @@ import { countryName } from './countries.js';
 import { champOf, entryTeamStmts, eventTeamAction, eventTeams, leagueTeamAction, leagueTeamData, seasonChampField, seasonTeamPenalty,
   seasonTeams, tagRows, teamOfEntries } from './leagueteams.js';
 import { noticesStmt, noticeStmt } from './social.js';
+import { resolveBody } from './remixstages.js';
+import { applyRealWeather, findPlaces } from './realweather.js';
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status, headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' } });
@@ -150,6 +153,11 @@ async function readBody(req) {
 }
 
 export async function routesRows(env) {
+  // (a database without routes.remix yet, migration 0063: the routes as before, none remixed; never the leagues' pages
+  // down for a server deployed before its migration)
+  const got = await env.DB.prepare('SELECT track, stage_id, length, remix FROM routes WHERE stage_id IS NOT NULL').all()
+    .catch(() => null);
+  if (got) return got.results;
   const { results } = await env.DB.prepare('SELECT track, stage_id, length FROM routes WHERE stage_id IS NOT NULL').all();
   return results;
 }
@@ -169,10 +177,14 @@ export function eventOut(ev, routes, now) {
     const [hh, mm] = s.time.split(':').map(Number);
     const w = WEATHER[s.weather] || {};
     const p = stageParts(s.track);
+    const item = eventItemOf(r.stage_id);           // (a COMMUNITY track's stage: the app asks for it before DRIVE)
     return { no: k + 1, day: s.day, service: s.service, track: s.track, stageId: r.stage_id || null,
       name: (r.stage_id && menuName(r.stage_id)) || p.stageName, lengthM: Math.round(r.length || 0),
       // (its own location: an event may take its stages from several, checkEvent)
-      rally: p.rally || null, surface: p.surface || null,
+      rally: p.rally || null, surface: p.surface || (item && item.surface) || null,
+      ...(item ? { requires: item.id } : {}),
+      // (a stage ACR Remixer makes, src/remixstages.js: what the app makes it from, before DRIVE)
+      ...(r.remix ? { remix: safeJson(r.remix) } : {}),
       weather: s.weather, weatherLabel: w.label || s.weather, weatherGame: w.game || null, time: s.time, startSeconds: hh * 3600 + mm * 60,
       ...(s.turnsTo && WEATHER[s.turnsTo] ? { turnsTo: s.turnsTo, turnsToLabel: WEATHER[s.turnsTo].label, turnsToGame: WEATHER[s.turnsTo].game,
         weatherSeed: weatherSeed(ev.id, k) } : {}) };
@@ -439,7 +451,7 @@ export async function removeBanner(env, id) {
  *  false for a signed-in browser request from another site (refused for anything that changes data). */
 export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now = Date.now(), fetchFn = fetch) {
   if (!path.startsWith('/api/leagues') && !path.startsWith('/api/events') && !path.startsWith('/api/seasons') && path !== '/api/rallies' &&
-      path !== '/api/catalog' && path !== '/api/me' && path !== '/api/me/events') return null;
+      path !== '/api/catalog' && path !== '/api/me' && path !== '/api/me/events' && path !== '/api/places') return null;
   const post = req.method === 'POST';
   const site = env.SITE_URL || url.origin;
   const need = () => (!me ? err('sign in with Steam first', 401) : me.banned ? err('this account is banned', 403)
@@ -514,7 +526,13 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
     const fileProblem = (message) => json({ ok: false, mode, events: [], errors: [{ row: null, column: null, message }], more: 0, warnings: [] });
     let sheet;
     try { sheet = await readUpload(bytes); } catch (e) { return fileProblem(e.message); }
-    const r = importEvents(sheet.rows, catalog(await routesRows(env)), { mode, tz, now, seasons });
+    // (its Real weather places: each name's first match, looked up here; a few at most)
+    const places = new Map();
+    for (const name of placeNames(sheet.rows).slice(0, 8)) {
+      try { const hit = (await findPlaces(name))[0]; places.set(sheetNorm(name), hit ? { name: hit.label, lat: hit.lat, lon: hit.lon } : null); }
+      catch { /* (not found: told as such, with the coordinates' form) */ }
+    }
+    const r = importEvents(sheet.rows, catalog(await routesRows(env)), { mode, tz, now, seasons, places });
     if (room !== null && r.events.length > room) {
       r.errors.push({ row: null, column: null, message: `This league has room for ${Math.max(0, room)} more events (at most ${LIMITS.eventsPerLeague}): the file has ${r.events.length}.` });
     }
@@ -590,10 +608,14 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
     }
     return err('try again', 503);
   }
+  if (path === '/api/places' && !post) {                 // the event form's real-weather place search (src/realweather.js)
+    const no = need(); if (no) return no;
+    try { return json({ places: await findPlaces(url.searchParams.get('q')) }); } catch { return err('the place search is not answering: try again', 503); }
+  }
   if (path === '/api/rallies' && post) {                 // a new rally: anyone signed in (ralliesPerOwner open or coming at once)
     const no = need(); if (no) return no;
     const b = await readBody(req) || {};
-    const c = checkEvent(b, catalog(await routesRows(env)), now);
+    const c = await checkWithRemix(env, b, now);
     if (c.error) return err(c.error);
     const mineOpen = await env.DB.prepare(`SELECT COUNT(*) AS n FROM leagues l JOIN league_events e ON e.league_id = l.id
       WHERE l.owner = ? AND l.kind = '${RALLY}' AND e.closes > ?`).bind(me.steam_id, now).first();
@@ -1009,7 +1031,7 @@ async function leagueAction(env, l, role, me, action, req, now, site, fetchFn) {
   if (action === 'events') {                              // a new event
     const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM league_events WHERE league_id = ?').bind(l.id).first();
     if (n.n >= LIMITS.eventsPerLeague) return err(`at most ${LIMITS.eventsPerLeague} events in a league`, 409);
-    const c = checkEvent(b, catalog(await routesRows(env)), now);
+    const c = await checkWithRemix(env, b, now);
     if (c.error) return err(c.error);
     const se = await seasonFor(env, l, b.seasonId, now);
     if (se.error) return err(se.error);
@@ -1026,9 +1048,15 @@ async function leagueAction(env, l, role, me, action, req, now, site, fetchFn) {
     if (list.length > SHEET.maxEvents) return err(`at most ${SHEET.maxEvents} events at a time`);
     const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM league_events WHERE league_id = ?').bind(l.id).first();
     if (n.n + list.length > LIMITS.eventsPerLeague) return err(`at most ${LIMITS.eventsPerLeague} events in a league: it has ${n.n}`, 409);
+    const resolved = [];
+    for (const [k, x] of list.entries()) {                // (remixed stages made routes first: src/remixstages.js)
+      const r = await resolveBody(env, x, now);
+      if (r.error) return err(`${text(x && x.name, LIMITS.name) || `event ${k + 1}`}: ${r.error}`);
+      resolved.push(r.value);
+    }
     const cat = catalog(await routesRows(env));
     const checked = [];
-    for (const [k, x] of list.entries()) {
+    for (const [k, x] of resolved.entries()) {
       const c = checkEvent(x, cat, now);
       if (c.error) return err(`${text(x && x.name, LIMITS.name) || `event ${k + 1}`}: ${c.error}`);
       checked.push({ v: c.value, key: x.seasonId == null || x.seasonId === '' ? '' : String(x.seasonId) });
@@ -1090,6 +1118,18 @@ async function leagueAction(env, l, role, me, action, req, now, site, fetchFn) {
 
 // ------------------------------------------------------------------ an event
 
+/** A CUSTOM crew event's session's crews (src/liverallies.js: live_signups paired, a driver and their co-driver) for its
+ *  event: Map(driver's Steam id -> {steamId, name, country, avatar}), or null when the event is not one. */
+export async function crewsOfEvent(env, eventId) {
+  const s = await env.DB.prepare(`SELECT ls.series, ls.starts FROM live_sessions ls JOIN custom_events c ON 'cu' || c.id = ls.series
+    WHERE ls.event_id = ? AND c.crew = 1`).bind(eventId).first();
+  if (!s) return null;
+  const { results } = await env.DB.prepare(`SELECT u.steam_id AS driver, p.steam_id, p.name, p.country, p.avatar
+    FROM live_signups u JOIN players p ON p.steam_id = u.partner
+    WHERE u.series = ? AND u.starts = ? AND u.paired = 1 AND COALESCE(u.role, 'driver') = 'driver'`).bind(s.series, s.starts).all();
+  return new Map(results.map((x) => [x.driver, { steamId: x.steam_id, name: x.name, country: x.country || null, avatar: x.avatar || null }]));
+}
+
 async function eventView(env, ev, l, role, me, now, codeOk = false) {
   // a private rally without its code: what it races (it is listed, with a lock), not its results (0043); codeOk: its code
   // came with the request (?code=: what the public API takes), its results show (nothing else of a member's)
@@ -1116,6 +1156,13 @@ async function eventView(env, ev, l, role, me, now, codeOk = false) {
   // the standings within each class (a multi-class event) and each of the league's divisions
   const divisions = divisionsOf(l);
   o.groups = groupsOf(ev, res, now, eventClasses(ev), divisions).map((g) => ({ kind: g.kind, name: g.name, standings: g.rows }));
+  // a CUSTOM crew event's: each driver's co-driver beside them (the user, 4 Dec 2026: "the codriver should also be listed
+  // in the list and in results ... this is a team competition"); a driver alone: codriver null
+  const crews = await crewsOfEvent(env, ev.id);
+  if (crews) {
+    o.crew = true;
+    for (const r of [...o.standings, ...o.groups.flatMap((g) => g.standings)]) r.codriver = crews.get(r.steamId) || null;
+  }
   const { results: entryDecisions } = await env.DB.prepare(`SELECT d.*, s.name AS by_name, p.name AS driver_name
       FROM league_decisions d LEFT JOIN players s ON s.steam_id = d.by LEFT JOIN players p ON p.steam_id = d.steam_id
      WHERE d.event_id = ? ORDER BY d.created`).bind(ev.id).all();
@@ -1370,7 +1417,7 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
       await rallySync();
       return json({ ok: true, limited: true });
     }
-    const c = checkEvent(b, catalog(await routesRows(env)), now);
+    const c = await checkWithRemix(env, b, now);
     if (c.error) return err(c.error);
     const v = c.value;
     const hide = 'hide' in b ? v.hide : hideOf(ev);     // (left out of the form: as it was)
@@ -1421,11 +1468,20 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
     // a public rally is joined by starting it, from an app that may: nothing else makes anyone a member (a hidden one's
     // set-up, DRIVE's 'reveal', is given before it); a call that fails after this joins nobody
     // (joined at the entry's INSERT below, once the start has passed every check: a refused one joins nobody)
-    if (action !== 'start' && action !== 'reveal') return err('join the league first', 403);
+    if (action !== 'start' && action !== 'reveal' && action !== 'ignored') return err('join the league first', 403);
   }
+  if (action === 'ignored') return ignoredRun(env, ev, me.steam_id, b, v, nStages, now);
   const entry = await env.DB.prepare('SELECT * FROM league_entries WHERE event_id = ? AND steam_id = ?').bind(ev.id, me.steam_id).first();
   if ((action === 'start' || action === 'begin' || action === 'reveal') && !canLegs(req) && needsLegs(JSON.parse(ev.stages))) {
     return err(`this rally has more days than the game takes at once (${LEG.days}): it is driven in legs, which needs a newer ACR Daily`, 426);
+  }
+  // a stage on a COMMUNITY track (leagues.js COMMUNITY_EVENT_GROUPS): an app that asks for it first and sets its Rally
+  // Weekend up (an older one would hand the game a stage it may not have)
+  if ((action === 'start' || action === 'begin' || action === 'reveal') && older(v, COMMUNITY_EVENTS_APP)) {
+    const tracks = new Set(JSON.parse(ev.stages).map((s) => s.track));
+    if ((await routesRows(env)).some((r) => tracks.has(r.track) && eventItemOf(r.stage_id))) {
+      return err(`this rally has stages on COMMUNITY tracks: it needs ACR Daily ${COMMUNITY_EVENTS_APP} or newer`, 426);
+    }
   }
   const hide = activeHide(ev, l.kind, now);
   if (hide && older(v, hiddenMinApp(env))) return err(`this event's details are hidden: it needs ACR Daily ${hiddenMinApp(env)} or newer`, 426);
@@ -1570,6 +1626,28 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
   return err('not found', 404);
 }
 
+export const IGNORED_CODES = ['here', 'leg', 'rally', 'aids', 'settings'];
+
+/** A stage the app judged "doesn't count" (client leagueui.py _league_report_ignored): kept with why and what the app
+ *  read (event_ignored, 0061), so a driver's "my drives don't count" can be answered. Nothing in the event changes.
+ *  body: {no, code (IGNORED_CODES), reason, detail: {...}}. At most LIMITS.ignoredPerEntry per driver and event. */
+async function ignoredRun(env, ev, sid, b, v, nStages, now) {
+  const no = Math.round(+b.no);
+  const code = String(b.code || '');
+  if (!IGNORED_CODES.includes(code)) return json({ error: 'which reason?' }, 400);
+  let detail = null;
+  if (b.detail && typeof b.detail === 'object') {
+    detail = JSON.stringify(b.detail);
+    if (detail.length > LIMITS.ignoredDetail) detail = JSON.stringify({ cut: detail.slice(0, LIMITS.ignoredDetail - 20) });
+  }
+  const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM event_ignored WHERE event_id = ? AND steam_id = ?').bind(ev.id, sid).first();
+  if ((n && n.n) >= LIMITS.ignoredPerEntry) return json({ kept: false });
+  await env.DB.prepare(`INSERT INTO event_ignored (event_id, steam_id, stage_no, code, reason, detail, app_version, created)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)`).bind(ev.id, sid, no >= 0 && no < nStages ? no : null, code, text(b.reason, LIMITS.reason) || null,
+    detail, v, now).run();
+  return json({ kept: true });
+}
+
 // ------------------------------------------------------------------ holders: head-to-heads and cups (src/h2h.js, cups.js)
 // A head-to-head's or a cup's matches are events of a hidden league of its own (kind h2h / cup): never listed, no
 // stewards, its drivers its members, each match open to its two drivers only. So DRIVE, the stages, the timing and
@@ -1680,13 +1758,24 @@ const hiddenMinApp = (env) => env.HIDDEN_MIN_APP || '0.0.25';
 
 /** A rally's stages an event can use (the routes with the game's stage id): [{track, stageId, lengthM}] (a cup's draw). */
 export async function rallyPool(env, rally) {
-  return (await routesRows(env)).filter((r) => stageParts(r.track).rally === rally)
+  return (await routesRows(env)).filter((r) => stageParts(r.track).rally === rally && !r.remix)   // (never a remixed one drawn)
     .map((r) => ({ track: r.track, stageId: r.stage_id, lengthM: Math.round(r.length || 0) }));
+}
+
+/** checkEvent on a form whose stages may be remixed ones (src/remixstages.js: {remix: {level, seed, length}} or
+ *  'remix:...'): those made routes first, then checked against a catalog that has them. */
+export async function checkWithRemix(env, b, now) {
+  const r = await resolveBody(env, b, now);
+  if (r.error) return r;
+  const c = checkEvent(r.value, catalog(await routesRows(env)), now);
+  // (a real-weather event opening within a few hours: its weather looked up now; later ones by the cron, realweather.js)
+  if (c.value && c.value.rules.realWeather) await applyRealWeather(c.value, now);
+  return c;
 }
 
 /** An event as checkEvent makes it from a form, for a head-to-head or a cup (its window set later for a cup). */
 export async function checkMatchSpec(env, b, now) {
-  return checkEvent({ ...b, carClasses: undefined }, catalog(await routesRows(env)), now);   // (a match: one car or one class)
+  return checkWithRemix(env, { ...b, carClasses: undefined }, now);   // (a match: one car or one class)
 }
 
 // ------------------------------------------------------------------ the leagues' Discord posts (cron, every 5 minutes)

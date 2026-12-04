@@ -50,8 +50,8 @@ def spec(ig, key):
         info = [x for x in ((d.get('lines') or [None, None])[1:2] + (t.get('lines') or [None, None])[1:2]) if x]
         return {'title': _('EVENTS'), 'photo': 'dailies', 'badge': d.get('badge') or t.get('badge'),
                 'lines': [(_('Dailies and time trials'), 'sub')] + [(x[0], 'info') for x in info]}
-    if key == 'live':
-        return one('live')
+    if key == 'live':                            # MULTIPLAYER: RANKED and CUSTOM (ig_ranked.py; the user, 4 Dec 2026)
+        return dict(one('live'), title=_('MULTIPLAYER'))
     if key == 'comp':
         parts = [one(k) for k in ('league', 'h2h', 'cup')]
         badge = next((p.get('badge') for p in parts if p.get('badge')), None)
@@ -119,7 +119,7 @@ def tile(ig, key, w, h, **o):
 def short_lines(key, lines):
     """A tile's lines for the game: what it is said shorter, and a list ("SS1 Name   ·   SS2 Name") broken only between
     its items (the window's words broke oddly on the game's tiles, 22 Nov 2026)."""
-    short = {'live': _('Every hour · one car at a time')}
+    short = {'live': _('Ranked every hour · custom events by players')}
     out = []
     for i, (text, kind) in enumerate(lines):
         if i == 0 and kind == 'sub' and key in short:

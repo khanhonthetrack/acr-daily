@@ -1,0 +1,260 @@
+# The 2x recast, 2 Dec 2026: Christmas chats (when 'christmas': all of December to the 26th, the stream's month).
+# No driver named.
+
+## scene x2_xm_tree_size | christmas
+L: I got my Christmas tree last weekend.
+C: How big?
+L: It didn't fit through the door.
+C~: How big, David?
+L: I had to trim the top. Now there's nowhere for the star.
+C: So the tree has no star.
+L: The star is on the fridge. Next to my hot dog photo.
+C: Very festive.
+
+## scene x2_xm_wrapping | christmas
+C: Are you good at wrapping presents?
+L: I'm a genius at wrapping.
+C: Really?
+L: I use a whole roll of tape per present.
+C: That's not genius. That's security.
+L~: Nobody's getting into my presents early.
+C: Nobody's getting into them at all.
+L: My nephew needed scissors last year. And a grown-up.
+
+## scene x2_xm_secret_present | christmas
+L: What do you want for Christmas, Ava?
+C: Why?
+L: No reason.
+C: You're getting me something.
+L: I'm asking for research.
+C: For a pen, again?
+L~: Not a pen. Something better.
+C: A better pen?
+L: You'll have to wait and see.
+
+## scene x2_xm_jumper_contest | christmas
+C: There's a Christmas jumper contest in the office.
+L: I'm going to win.
+C: What's yours like?
+L: It lights up. It plays a song. It has a rally car on it.
+C: That's a lot of jumper.
+L: The car has little lights for headlights.
+C~: Does the song stop?
+L: It does not. It does not stop.
+
+## scene x2_xm_ava_jumper | christmas
+L: Are you entering the jumper contest?
+C: I've got a very elegant one. Grey with a little snowflake.
+L: That's not a Christmas jumper. That's a jumper.
+C: It's tasteful.
+L: Christmas jumpers aren't meant to be tasteful!
+C&: Mine is!
+L: That's the problem!
+C~: Fine. I'll add some tinsel.
+
+## scene x2_xm_lights_neighbor | christmas
+C: My neighbor's put so many lights up you can see his house from space.
+L: Brilliant.
+C: My bedroom is bright red all night.
+L: Like a disco.
+C: Like a disco I didn't ask for.
+L: Ask him to turn them off?
+C~: I asked him to make them blink slower. He made them blink faster.
+
+## scene x2_xm_advent_cheat | christmas
+L: I have a confession about my advent calendar.
+C: You've eaten them all.
+L: Not all!
+C: How many days in are we?
+L: Two.
+C: And how many have you eaten?
+L~: Nine. But I saved the big one for Christmas Eve.
+C: That's very restrained, David.
+
+## scene x2_xm_santa_route | christmas
+C: Do you think Santa would be a good rally driver?
+L: Best in the world. He does every road on Earth in one night.
+C: With no pace notes.
+L: The reindeer know the way.
+C: What's his car?
+L: The sleigh. Nine reindeer power.
+C~: Rudolph's the headlight.
+L: A natural fog light!
+
+## scene x2_xm_christmas_film | christmas
+L: Best Christmas film. Go.
+C: The old black and white one, with the bell.
+L: That's a lovely one.
+C: What's yours?
+L: The one where the kid's left home alone and booby traps the house.
+C: Of course.
+L&: It's a classic!
+C: It's a violent classic!
+L~: Festive violence. Paint cans on strings.
+
+## scene x2_xm_turkey_debate | christmas
+C: Turkey or something else for Christmas dinner?
+L: Turkey. It's tradition.
+C: Turkey's always dry.
+L: Not if you cook it right!
+C: You don't cook.
+L: My mum cooks. Her turkey is perfect.
+C: Better than her lasagna?
+L~: She does both. Turkey at lunch, lasagna for tea.
+C: Christmas lasagna. I'd forgotten.
+
+## scene x2_xm_cracker_hat | christmas
+L: Do you wear the paper hat from the cracker?
+C: All day. It's the rule.
+L: Even if it's the wrong size?
+C: Especially if it's the wrong size.
+L: Mine always rips.
+C~: Your head's too big, David.
+L: My head is full of knowledge.
+
+## scene x2_xm_family_games | christmas
+C: Do you play board games at Christmas?
+L: My family plays one game. Every year. It always ends in an argument.
+C: Which game?
+L: The one with the little houses and hotels.
+C~: That game ends every family's Christmas.
+L: My dad once hid hotels in his sock.
+C: Your dad cheats?
+L: My dad strategizes. Aggressively.
+
+## scene x2_xm_snow_hope | christmas
+L: Do you think it'll snow on Christmas Day?
+C: I hope so.
+L: Me too. Real snow. Not slush.
+C: Big fluffy flakes.
+L: And a walk in the snow.
+C~: With hot chocolate.
+L: You know me so well.
+C: I know you very well, David.
+
+## scene x2_xm_gift_disaster | christmas
+C: What's the worst present you've ever had?
+L: A tie with my own face on it.
+C~: From who?
+L: My sister. She thought it was funny.
+C: It is funny.
+L: I wore it to a rally once. People asked for autographs on the tie.
+C: Did you sign it?
+L: I signed my own face. It was very weird.
+
+## scene x2_xm_present_for_jimmie | christmas
+L: What do we get Jimmie for Christmas?
+C: A hat with a chin strap.
+L: So the wind can't take it.
+C: Exactly.
+L: And a pink wellie. The other one.
+C~: So he has a pair!
+L: Then he's the most stylish reporter in the world.
+
+## scene x2_xm_carols_sing | christmas
+C: Would you sing a carol on air?
+L: Absolutely.
+C: Go on then.
+L: Now?
+C: Now.
+L: Silent night...
+C~: Okay, that's enough.
+L: I hadn't even got to "holy night"!
+C: Save it for the shower.
+
+## scene x2_xm_christmas_eve | christmas
+L: What do you do on Christmas Eve?
+C: Mince pies, a film, my pajamas.
+L: The good pajamas?
+C: The ones with the reindeer.
+L: I've got ones with little cars.
+C~: I know. You came to rescue me in them.
+L: They're my rescue pajamas.
+
+## scene x2_xm_stocking | christmas
+C: Do you still get a stocking?
+L: My mum still does one. I'm forty-three.
+C: That's lovely.
+L: There's always a satsuma at the bottom.
+C: Always a satsuma.
+L&: Why is it always a satsuma?
+C: Why is it always a satsuma?
+L~: Nobody knows. It's the great Christmas mystery.
+
+## scene x2_xm_office_party | christmas
+L: Are you going to the office Christmas party?
+C: Only if you promise not to do karaoke.
+L: I can't promise that.
+C: Then I'm not going.
+L: What if I do a duet?
+C: With who?
+L: With you.
+C~: Absolutely not.
+L: That's a maybe.
+
+## scene x2_xm_snowman_build | christmas
+C: When it snows, let's build a snowman.
+L: A rally snowman.
+C: With a helmet.
+L: And a steering wheel.
+C: And a little scarf.
+L~: Your scarf or mine?
+C: Ours. The matching one.
+
+## scene x2_xm_christmas_music | christmas
+L: Is it too early for Christmas music?
+C: It's December, David.
+L: So it's allowed!
+C: In moderation.
+L: I've listened to the same song forty times today.
+C~: That's not moderation.
+L: It's a festive commitment.
+
+## scene x2_xm_gingerbread | christmas
+C: I made a gingerbread house.
+L: How did it go?
+C: It collapsed. Like the igloo.
+L: You have bad luck with houses.
+C: I ate the walls.
+L~: That's the best part!
+C: The roof was the best bit. Lots of icing.
+
+## scene x2_xm_present_hiding | christmas
+L: Where do you hide presents?
+C: In the oven.
+L: In the oven?
+C: I never cook.
+L~: What if someone else turns it on?
+C: Nobody in my house cooks. The oven is a cupboard.
+L: That's the safest place in the world, then.
+
+## scene x2_xm_rally_christmas | christmas
+C: Do you think the drivers get time off for Christmas?
+L: I hope so. Everyone deserves a break.
+C: Even the cars.
+L: The cars get a wash and a new set of tyres.
+C: That's a car's Christmas present.
+L~: New tyres. Lovely.
+C: The car version of socks.
+
+## scene x2_xm_kiss_mistletoe | christmas
+L: There's mistletoe above the booth door.
+C: Who put it there?
+L: No idea.
+C: David.
+L: It was Jimmie.
+C: Jimmie's been outside all day.
+L~: Okay, it was me.
+C: You're impossible.
+L: It's festive!
+C: It's very festive. Let's watch the rally.
+
+## scene x2_xm_new_tradition | christmas
+C: We should start a booth Christmas tradition.
+L: Like what?
+C: Secret notes. We each leave one nice note for the other on Christmas Eve.
+L: In our handwriting?
+C: In our terrible handwriting.
+L~: You'll write "soup" by accident.
+C: And you'll write it on a napkin.
+L: With ketchup on the hairpin.

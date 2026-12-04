@@ -19,6 +19,7 @@ from . import (autodrive, gamelog, gamewatch, ghostui, ingamedrive, ingamehud, l
                rallyweekend, saveslot, single, tiles, tmtext, updater, waiting, whatsnew, widgets)
 from .ghosts import GhostSet
 from .copilot import CP_SLOT
+from .hardcore import HC_SLOT
 from .homeui import HomeUI
 from .communityui import CommunityUI
 from .inboxui import INBOX_EVERY_MIN, InboxUI
@@ -32,6 +33,7 @@ from .liverallyui import LiveRallyUI
 from .replayui import ReplayUI
 from .tabsui import DRIVER_EVERY_MIN, EXTRAS_EVERY_MIN, TabsUI
 from .ttui import TT_EVERY_MIN, TimeTrialUI
+from .remixui import RemixUI
 from .commentui import CommentUI
 from .names import norm, same_car, same_track
 from .recorder import RouteRecorder
@@ -88,7 +90,8 @@ CHECK_HEAD_COUNT = _("THIS RUN WON'T COUNT")
 CHECK_HEAD_DNF = _('THIS RUN WILL BE A DNF')
 CHECK_TITLE = _('PRE-START CHECK · CHANGE BEFORE THE START')
 CHECK_FIX_SETTINGS = _("Settings: quit to the game's main menu, then DRIVE or CONTINUE in ACR DAILY sets them for you")
-CHECK_FIX_AIDS = _("Driving aids: switch them off in the game's Driving Assists")
+CHECK_FIX_ABS_TC = _("Switch ABS and traction control off in the game's Driving Assists")
+CHECK_FIX_AIDS = CHECK_FIX_ABS_TC     # (no aids = ABS and TC only, the start assist allowed: the user, 4 Dec 2026)
 CHECK_OK = _('Pre-start check: settings and driving aids as the event says')
 CHECK_OK_RULES = _('Checked: %s')       # (the event's conditions named: leagues.conditions, App.check_ok_line)
 CHECK_ROWS = 8                # rows the check shows at most (7 settings and 3 aids can't all be wrong at once)
@@ -927,7 +930,7 @@ class Overlay:
 # ---------------------------------------------------------------------- main window
 
 class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI, TimeTrialUI, SettingsUI, ProfileUI,
-          CommentUI, CommunityUI, LiveRallyUI, ReplayUI):
+          CommentUI, CommunityUI, LiveRallyUI, ReplayUI, RemixUI):
     credits = None                 # (before __init__ sets it: the tests build bare apps)
     layout_narrow = False          # the window narrower than NARROW_W (_layout)
     _nav_extra = None              # (_layout) the header's words in this language: so much wider than in English
@@ -1014,6 +1017,8 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         self.refresh_unread()
         self.refresh_driver()
         self.refresh_community()                   # (HOME's COMMUNITY tile; a time trial's track; after a game update: communityui.py)
+        from . import commentator                  # (the commentary's pack: now, not on the first TV watch)
+        commentator.prefetch(self)
         threading.Thread(target=self.flush_leagues, daemon=True).start()
         threading.Thread(target=self.check_update, args=(True,), daemon=True).start()
         self._resume_waiting()
@@ -1202,7 +1207,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             self._lbl(head, 'ACR DAILY', font=(FONT_C, 15), fg=WHITE).pack(side='left')
         tk.Label(head, text=_('BETA'), bg=BG, fg=ACC_TEXT, font=(FONT_C, 10), padx=5, pady=0, highlightthickness=1,
                  highlightbackground=ACC).pack(side='left', padx=(10, 0))   # still being built: bugs are expected
-        # top right, as RaceRoom's clock: when the dailies close ("STAGES CLOSE IN 7:40"), the time in white between the
+        # top right, as RaceRoom's clock: when the dailies close ("STAGES CLOSE IN 7h 40m"), the time in white between the
         # words in grey (around it as the language puts them: "A SZAKASZOK 7:40 MÚLVA ZÁRULNAK"); _tick keeps it
         ends = self.ends_f = tk.Frame(head, bg=BG)
         ends.pack(side='right')
@@ -1612,8 +1617,8 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             points.append(_('Not allowed here: %s') % ', '.join(local(x) for x in on))
         if changed:
             points.append(CHECK_FIX_SETTINGS)
-        if on:
-            points.append(CHECK_FIX_AIDS)
+        if on:   # (the start assist named only when it is one of them: REMIX allows it, rules startAssist)
+            points.append(CHECK_FIX_AIDS if leagues.AID_NAMES[leagues.START_AID] in on else CHECK_FIX_ABS_TC)
         return (CHECK_HEAD_DNF if dnf else CHECK_HEAD_COUNT), tuple(points[:ALERT_LINES]), 'stop', rows
 
     @staticmethod
@@ -1662,6 +1667,14 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         """Our clock in the game (under the displays): for a driver who hides the game's own HUD."""
         o = self.s['overlay']
         o['inGameClock'] = not o.get('inGameClock')
+        settings.save(self.s)
+        self._overlay_buttons()
+
+    def toggle_ingame_replay(self):
+        """ACR Daily's displays in the game's own replay and Photo Mode: hidden there unless switched on (DashimakiG's
+        suggestion, 3 Dec 2026)."""
+        o = self.s['overlay']
+        o['showInReplay'] = not o.get('showInReplay')
         settings.save(self.s)
         self._overlay_buttons()
 
@@ -1739,11 +1752,18 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         if cb is None:
             from . import cardbuttons
             cb = self._card_buttons = cardbuttons.CardButtons(self)
-        pressed = cb.tick() if (drawn and cards) or cb.capturing else []
+        from . import questionnaire
+        quiz_up = not cards and questionnaire.stage_state(self) is not None   # (the interview over the stage)
+        pressed = cb.tick() if (drawn and (cards or quiz_up)) or cb.capturing else []
         if not cards:
             self._card_typing = False
         for action in pressed:
             from . import ingamenav
+            if quiz_up:                                # (COMMENT: the comment key, as F9 does it there: appui.lua)
+                if action == 'comment':
+                    k = self.ingame_keys().get('comment', 'F9')
+                    ingamenav.press_key(0x6F + int(k[1:]))
+                continue
             typing = getattr(self, '_card_typing', False)
             if action == 'close':
                 if typing:
@@ -1805,7 +1825,8 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
                       line=line if line and str(line[0]).strip() else self._strip_line(ov))
         nextcard.set_keys(self.ingame_keys())
         feed.write(ingamehud.panels(ov, g, logo, None, self.ingame_place(), o.get('scale', 1.0), getattr(self, '_hud_pos', None),
-                                    bool(o.get('inGameClock')), brand, cards=self._ingame_cards()), now)
+                                    bool(o.get('inGameClock')), brand, cards=self._ingame_cards(),
+                                    replay=bool(o.get('showInReplay'))), now)
 
     def _on_stage(self):
         """A stage is loaded in the game now: the telemetry has one (the game blanks it in its menus, the tyre
@@ -2027,6 +2048,9 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             return
         if self.community_missing(ch, 'SS%d' % slot):   # a community track not installed yet (communityui.py)
             return
+        if self.remix_missing([ch.get('stageId')], 'SS%d' % slot, lambda: self.drive_click(slot, confirm=False, agreed=agreed),
+                              {ch.get('stageId'): ch.get('remix')}):
+            return                                 # (a stage ACR Remixer makes: made first, remixui.py)
         told = self._league_before_daily(is_weekend(ch))   # a league stage or rally in progress (leagueui.py)
         if told is None:
             return
@@ -2405,6 +2429,8 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             if d and d.get('judge') and d['judge'].state == 'running':
                 self.root.after(5000, lambda: self._set_challenges(chs))   # never swap a daily mid-run
                 return
+            from . import remix                   # (a stage ACR Remixer made on this PC: its own route, remixui.py)
+            ch.update(remix.judge_extras(ch.get('stageId'), ch.get('rally')))
             judge = Judge(ch) if ch.get('route') else None
             self.dailies[slot] = {'ch': ch, 'judge': judge, 'board': None, 'ghost_for': None, 'ghost_name': None,
                                   'ghosts': GhostSet(judge.route, judge.penalty_ms) if judge else None,
@@ -2851,6 +2877,8 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
                 self.refresh_tt_board()
         threading.Thread(target=self.api.flush, args=(self._runs_sent,), daemon=True).start()
         threading.Thread(target=self.flush_leagues, daemon=True).start()
+        from . import commentator                  # (its pack, if not here yet: a failed download tried again)
+        commentator.prefetch(self)
         self.root.after(60000, self.periodic)
 
     def _runs_sent(self):
@@ -3028,14 +3056,8 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             'no save read' if known is None else len(known)))
         if not practice:
             self.sub_l.configure(text=(_('Finished.') + ' ') + waiting.HINT)
-        if kind == 'daily' and not practice and result.get('status') in ('finished', 'dnf'):
-            # the post-race interview from the finish line, over the game's results screen (questionnaire.py: its SEND
-            # waits for the run on the server; the user, 1 Dec 2026, "I didn't see it at the stage")
-            try:
-                self._offer_daily_comment(dict(result, challengeId=ch.get('id') or result.get('challengeId')),
-                                          {'status': result.get('status'), 'totalMs': result.get('totalMs')}, early=True)
-            except Exception:
-                pass
+        # (no post-race interview from the finish line any more: it distracted drivers who can still get a penalty after
+        # crossing it, the user, 2 Dec 2026; it comes once the run is on the server: _offer_daily_comment)
         if len(self.awaiting) == 1:
             self._official_watch = saveslot.SaveWatch()
             self.root.after(OFFICIAL_CHECK_MS, self._check_official)
@@ -3165,11 +3187,14 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
     def _copilot_dnf(self, a, why):
         """A COPILOT crew's run (kind 'tt', CP_SLOT) without a time that counts: the crew's DNF on its board
         (copilot.py; a time trial's run would just not be sent). -> True when it was one."""
-        cp = self.crew_for((a.get('result') or {}).get('challengeId') or ((self.tt.get(CP_SLOT) or {}).get('ch') or {}).get('id'))
-        if a.get('slot') != CP_SLOT or cp is None:
+        slot = a.get('slot')
+        if slot not in (CP_SLOT, HC_SLOT):          # (REMIX's one go too: hardcore.py)
+            return False
+        cp = self.crew_for((a.get('result') or {}).get('challengeId') or ((self.tt.get(slot) or {}).get('ch') or {}).get('id'))
+        if cp is None:
             return False
         cp.on_result(dict(a.get('result') or {}, status='dnf', reason=str(why), totalMs=None))
-        self.sub_l.configure(text=_('CODRIVER: DNF (%s).') % local(why))
+        self.sub_l.configure(text=(_('CODRIVER: DNF (%s).') if slot == CP_SLOT else _('REMIX: DNF (%s).')) % local(why))
         return True
 
     def _held_by(self, kind):
@@ -3343,7 +3368,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
                 pass
             return
         waiting.note('%s: the result found, but the set-up changed in the game: %s' % (a['id'], what))
-        if a.get('kind') == 'tt' and a.get('slot') == CP_SLOT:
+        if a.get('kind') == 'tt' and a.get('slot') in (CP_SLOT, HC_SLOT):
             self.awaiting.remove(a)
             try:
                 waiting.remove(a.get('id'))
@@ -3823,7 +3848,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         elif ch and ch.get('endsAt') and self.layout_narrow:     # (a wide window: in the header, _show_ends)
             left = int(ch['endsAt'] / 1000 - time.time())
             if left > 0:
-                ends = ('   ' + _('·   stages close in %d:%02d')) % (left // 3600, left % 3600 // 60)
+                ends = '   ' + _('·   stages close in %s') % i18n.time_left(left)
         foot = 'v%s%s%s%s%s' % (__version__, ends, '   ·   ' + n_('%d run waiting to send', '%d runs waiting to send', pending) % pending if pending else '',
                                 '   ·   ' + self.net_msg if self.net_msg and ch else '',
                                 '   ·   ' + self.update_msg if self.update_msg else '')
@@ -3831,10 +3856,10 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             self.foot_l.configure(text=foot, fg=ACC_TEXT if self.update_msg else MUTED)
 
     def _show_ends(self, ch):
-        """The header's top right: when the dailies close, 'STAGES CLOSE IN 7:40' (nothing before they are in, or once
+        """The header's top right: when the dailies close, 'STAGES CLOSE IN 7h 40m' (nothing before they are in, or once
         they have closed)."""
         left = int(ch['endsAt'] / 1000 - time.time()) if ch and ch.get('endsAt') else 0
-        texts = ((self._ends_words[0], '%d:%02d' % (left // 3600, left % 3600 // 60), self._ends_words[1]) if left > 0
+        texts = ((self._ends_words[0], i18n.time_left(left), self._ends_words[1]) if left > 0
                  else ('', '', ''))
         for l, text in zip(self.ends_l, texts):
             if l.cget('text') != text:
@@ -4583,6 +4608,8 @@ def main():
         single.tell_running()
         return
     App.start_hidden = True                          # (seen first as the launcher: launcher.show puts it on the screen)
+    from . import commentator                        # (the commentary's pack fetched as the app starts: never in tests)
+    commentator.PREFETCH = True
     app = App()
     # real cars in the game: the game mod goes in when ghost cars want it and out when they don't (only here, never
     # in tests: it works on the real game folder)

@@ -54,6 +54,19 @@ EMPTY = {'league': (_('Sign in with Steam (on the left) to see the rallies.'), _
                  _('Cups on the website  ›'), '/cups')}
 
 
+def _jsonable(x, depth=0):
+    """x as JSON can carry it (tuples as lists, anything else as its text), for a report to the server."""
+    if depth > 4:
+        return None
+    if x is None or isinstance(x, (bool, int, float, str)):
+        return x
+    if isinstance(x, dict):
+        return {str(k): _jsonable(v, depth + 1) for k, v in x.items()}
+    if isinstance(x, (list, tuple, set)):
+        return [_jsonable(v, depth + 1) for v in x]
+    return str(x)
+
+
 def _c():
     """The palette and helpers of app.py (imported late: app.py imports this module)."""
     from . import app
@@ -621,10 +634,15 @@ class LeaguesUI:
                                  % (ev['name'], ev['entry'].get('done', 0) + 1))
 
     def _fill_routes(self, ev):
-        """The routes already fetched into the event's stages. -> True when every stage has one."""
+        """The routes already fetched into the event's stages. -> True when every stage has one. (A stage ACR Remixer
+        makes has its route on this PC, once made: remix.py; the server has none, so it is never waited for here.)"""
+        from . import remix
         for s in ev['stages']:
+            if remix.spec_of(s.get('stageId')):
+                s['route'] = remix.judge_extras(s.get('stageId'), s.get('rally')).get('route') or s.get('route')
+                continue
             s['route'] = s.get('route') or self._route_cache.get(s['track'])
-        return all(s['route'] for s in ev['stages'])
+        return all(s['route'] or remix.spec_of(s.get('stageId')) for s in ev['stages'])
 
     def _league_routes(self, ev, then):
         """Fetch the routes of the event's stages (to judge them like dailies), then call then() on the Tk thread."""
@@ -908,6 +926,18 @@ class LeaguesUI:
             self.sub_l.configure(text=_('Getting the stages of %s...') % ev['name'])
             self._league_routes(ev, lambda: self.league_drive(eid))
             return
+        if self.remix_missing([s.get('stageId') for s in ev['stages']], ev['name'], lambda: self.league_drive(eid),
+                              {s.get('stageId'): s.get('remix') for s in ev['stages']}):
+            return                                         # (its remixed stages made first: remixui.py)
+        # a stage on a COMMUNITY track not in the game yet (server leagues.js COMMUNITY_EVENT_GROUPS: its `requires`):
+        # asked to install it first, one track at a time, DRIVE again once it is in (communityui.py)
+        needs = {}
+        for st in ev['stages']:
+            if st.get('requires'):
+                needs.setdefault(st['requires'], st)
+        for st in needs.values():
+            if self.community_missing(st, ev['name']):
+                return
         run = self.league_run
         if any(d.get('judge') and d['judge'].state == 'running' for d in self.dailies.values()) or self._tt_running() or \
                 (run and not run.get('over') and run['judge'].state == 'running'):
@@ -1500,14 +1530,46 @@ class LeaguesUI:
         threading.Thread(target=self.api.event_live, args=(ev_id, body), daemon=True).start()
 
     def _league_started(self, run):
+        """A league stage's clock started: judged (_league_judge_start), and a run that won't count told to the server
+        with why and what the app read (_league_report_ignored)."""
+        run['ignore_code'] = run['ignore_diag'] = None
+        self._league_judge_start(run)
+        if run.get('ignore') and not run.get('again') and run.get('ignore_code'):
+            self._league_report_ignored(run)
+
+    def _league_report_ignored(self, run):
+        """Why this stage doesn't count, with what was read (the game's settings and aids as the mod reads them, the
+        save's rally), to the server (event_ignored, 0061): a driver's "my drives don't count" answered from there (the
+        user, 2 Dec 2026: a driver's runs never reached the server, and why was only on their screen). Sent once, not
+        queued: nothing in the event hangs on it."""
+        if not self.s.get('token') or not getattr(self, 'api', None):
+            return
+        ev = run['ev']
+        detail = dict(run.get('ignore_diag') or {})
+        pulse = getattr(self, '_pulse', None)
+        try:
+            detail['settings'] = self.game_settings()
+            if pulse is not None:
+                detail['aids'], detail['dash'] = pulse().aids(), pulse().dash()
+        except Exception:                          # (a reading that failed: the rest still says why)
+            pass
+        detail['rules'] = ev.get('rules')
+        detail['car'] = (run.get('car') or {}).get('name')
+        detail['inGameApp'] = getattr(self, 'ingame_app', None) is not None
+        body = {'no': run['no'], 'code': run['ignore_code'], 'reason': run['ignore'],
+                'detail': _jsonable(detail)}
+        threading.Thread(target=self.api.league_ignored, args=(ev['id'], body), daemon=True).start()
+
+    def _league_judge_start(self, run):
         ev, k = run['ev'], run['no']
         run['known'] = None
         run['ignore'] = None
         run['missed'] = None
         run['again'] = False
         changed, again = [], False
+        p = state = err = None                     # (the save's rally, as read: for _league_report_ignored too)
         ig = run.get('ingame')                     # (its leg set up in the running game: ingamedrive.py)
-        live = ingamedrive.live_setup() if ig else None
+        live = setup_live = ingamedrive.live_setup() if ig else None
         i = k - ig['first'] if ig else -1
         if ig and live is not None and 0 <= i < len(ig['setup']['stages']):
             # the stage as the game runs it, not the save (its first write after the DRIVE in the game still holds the
@@ -1540,8 +1602,8 @@ class LeaguesUI:
                     again = state == 'this' and p['done'] < k
                 changed = leagues.changed_in_game(w, ev) if ok else []
                 read = True
-            except (OSError, saveslot.SaveError):
-                ok, read = False, False
+            except (OSError, saveslot.SaveError) as e:
+                ok, read, err = False, False, str(e)[:200]
         # what the race runs now, as the game mod reads it: settings changed in the game's menu, driving aids the event
         # forbids (before SS1: the run doesn't count; later, the rally ran with them: the entry ends, as below)
         live_said = self.settings_judged(ev.get('rules')) or []
@@ -1555,7 +1617,12 @@ class LeaguesUI:
             return
         if live and not read:                      # (the save not read now: counted; its official time tells later)
             ok = True
-        if again:                                  # the game took its rally back: a counted stage driven again
+        # what this judgement went on, for a run that won't count (_league_report_ignored)
+        run['ignore_diag'] = {'ok': ok, 'read': read, 'readError': err, 'changed': list(changed), 'liveSaid': live_said,
+                              'inGameSetup': bool(ig), 'liveSetup': setup_live, 'setUpHere': self.set_up_here(),
+                              'saveDone': p.get('done') if isinstance(p, dict) else None, 'saveState': state,
+                              'entry': bool(ev.get('entry'))}
+        if again:                                 # the game took its rally back: a counted stage driven again
             run['again'] = True
             run['ignore'] = _('SS%d counted already: driven again it changes nothing. Go on to SS%d') % (p['done'] + 1, k + 1)
             run['ignore_short'] = _('SS%d counted already') % (p['done'] + 1)
@@ -1567,7 +1634,7 @@ class LeaguesUI:
             run['ignore'] = _("not started from ACR DAILY: this run does not count. Quit to the game's menu and click "
                               'CONTINUE on the event in ACR DAILY')
             run['ignore_short'] = _('not started from ACR DAILY')
-            run['ignore_kind'] = 'here'                # (its button then reads CONTINUE, not DRIVE AGAIN: ig_comp)
+            run['ignore_kind'] = run['ignore_code'] = 'here'   # (its button then reads CONTINUE, not DRIVE AGAIN: ig_comp)
             self.sub_l.configure(text=_('SS%d: %s.') % (k + 1, run['ignore']))
             return
         if not ok and k and leagues.leg_starts(ev, k):
@@ -1576,6 +1643,7 @@ class LeaguesUI:
             run['ignore'] = _('SS%d starts leg %d of the rally: this run does not count. Click CONTINUE on the event: ACR '
                               'Daily sets leg %d up in the game') % (k + 1, leg, leg)
             run['ignore_short'] = _('leg %d not set up yet') % leg
+            run['ignore_code'] = 'leg'
             self.sub_l.configure(text=_('SS%d: %s') % (k + 1, run['ignore']))
             return
         if not ok:
@@ -1584,6 +1652,7 @@ class LeaguesUI:
                              _('not in the event\'s rally: this run does not count (click DRIVE AGAIN on the event, then '
                                'Rally Weekend › Resume)'))
             run['ignore_short'] = _('not the event\'s rally')
+            run['ignore_code'] = 'rally'
             self.sub_l.configure(text=_('SS%d: %s') % (k + 1, run['ignore']))
             return
         if changed and (k == 0 or not ev.get('entry')) and all(x in leagues.AID_NAMES.values() for x in changed):
@@ -1591,6 +1660,7 @@ class LeaguesUI:
             run['ignore'] = (_("driving aids not allowed in this event (%s): this run does not count. Switch them off in "
                                "the game's Driving Assists") % ', '.join(_(x) for x in changed))
             run['ignore_short'] = _('driving aids not allowed')
+            run['ignore_code'] = 'aids'
             self.sub_l.configure(text=_('SS%d: %s.') % (k + 1, run['ignore']))
             return
         if changed and (k == 0 or not ev.get('entry')):
@@ -1598,6 +1668,7 @@ class LeaguesUI:
             run['ignore'] = (_('the event\'s %s changed in the game\'s menus: this run does not count. Click DRIVE AGAIN on '
                              'the event: ACR Daily sets it up afresh') % ', '.join(_(x) for x in changed))
             run['ignore_short'] = _('%s changed in the game') % ', '.join(_(x) for x in changed)
+            run['ignore_code'] = 'settings'
             self.sub_l.configure(text=_('SS%d: %s.') % (k + 1, run['ignore']))
             return
         if changed:                                # the rally ran with other settings: the entry ends
@@ -1650,15 +1721,8 @@ class LeaguesUI:
         w = run['wait'] = {'id': 'league:%d:%d:%s' % (ev['id'], k, r.get('startedAt')), 'result': r, 'no': k,
                            'until': time.time() + OFFICIAL_WAIT_S, 'closed': 0, 'other': None,
                            'watch': saveslot.SaveWatch()}
-        if r.get('status') == 'finished':
-            # the post-race interview from the finish line: over the results screen, and on to the next stage's start
-            # line (questionnaire.py; sent once the stage's result is in: _league_stage_done offers it again)
-            try:
-                self.offer_comment('event:%d/%d' % (ev['id'], k), '%s · SS%d · %s' % (
-                    ev['name'], k + 1, fmt_ms(r.get('totalMs') or r.get('clockMs') or 0)),
-                    ev.get('kind') or 'league', 'SS%d' % (k + 1), title=_('SS%d FINISHED') % (k + 1), early=True)
-            except Exception:
-                pass
+        # (the post-race interview: not from the finish line any more, a penalty can still come after it, the user,
+        # 2 Dec 2026; offered once the stage's result is on the server: _league_stage_done)
         ig = run.get('ingame')                     # (set up in the running game: judged on the stage as it ran)
         live = ingamedrive.live_setup() if ig else None
         i = k - ig['first'] if ig else -1

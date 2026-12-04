@@ -228,6 +228,12 @@ class LiveRallyUI:
                 self.lr_clock.learn(r.get('now'), t0, t1)
             self.lr_data[key] = r
             self.lr_msg = ''
+            try:                                     # (a CUSTOM crew event: my crew's voice and link, customcrew.py)
+                from . import customcrew
+                customcrew.sync(self, key, r)
+            except Exception as e:
+                from . import waiting
+                waiting.note('custom crew: %r' % (e,))
             if r.get('event') and (r.get('me') or {}).get('signedUp'):
                 self._lr_merge_event(r['event'])
                 self._lr_announce(key, r)
@@ -686,10 +692,16 @@ class LiveRallyUI:
             if self.lr_view and now - self._lr_at.get('info', -1e9) >= INFO_EVERY_S:
                 self.refresh_live_rallies()
             for key in {self.lr_sel if self.lr_view else None, self.lr_results if self.lr_view else None,
-                        self._lr_registered() if self.lr_view else None, self._lr_mine(), *self._lr_results_keys()} - {None}:
+                        self._lr_registered() if self.lr_view else None, self._lr_mine(), *self._lr_results_keys(),
+                        self._lr_crew_key()} - {None}:
                 every = (self.lr_data.get(key) or {}).get('pollS') or POLL_S
                 if now - self._lr_at.get(key, -1e9) >= every:
                     self._lr_poll(key)
+
+    def _lr_crew_key(self):
+        """A CUSTOM crew's session (its co-driver isn't on its start list: polled for the crew, customcrew.py)."""
+        from . import customcrew
+        return customcrew.key_of(self)
 
     def _lr_room(self):
         """The ghost cars: the room on the live relay of what you are doing (room_now), set on the connection."""
@@ -743,7 +755,11 @@ class LiveRallyUI:
                 'sizes': (34, 30, 26), 'lines': lines, 'button': False}
 
     def _lr_series_name(self, key):
-        return (self._lr_series(key) or {}).get('name') or key
+        name = (self._lr_series(key) or {}).get('name')
+        if not name and str(key or '').startswith('cu'):     # (a CUSTOM event not in the overview: its list's name)
+            from . import ig_custom
+            name = ig_custom.name_of(self, key)
+        return name or key
 
     # -------------------------------------------------------------- the registration bar (along the bottom, every view)
     def _build_lr_bar(self, parent, before=None):
@@ -1220,7 +1236,8 @@ class LiveRallyUI:
             fg = c.WHITE if mine else c.SOFT
             tk.Label(row, text=str(i + 1), bg=bg, fg=c.WHITE if mine else c.MUTED, font=(c.FONT_C, 11)).grid(
                 row=0, column=0, sticky='e', padx=8, pady=4)
-            self._lr_driver(row, e, bg, fg, bold=mine).grid(row=0, column=1, sticky='w', padx=8, pady=4)
+            from .customcrew import crew_name      # (a crew event: the co-driver beside the driver)
+            self._lr_driver(row, dict(e, name=crew_name(e, v)), bg, fg, bold=mine).grid(row=0, column=1, sticky='w', padx=8, pady=4)
             tk.Label(row, text=str(e['rating']) if e.get('rating') is not None else '–', bg=bg, fg=fg,
                      font=(c.FONT_C, 12)).grid(row=0, column=2, sticky='e', padx=8)
             tk.Label(row, text='#%d' % e['rank'] if e.get('rank') else _('not rated'), bg=bg,

@@ -7,7 +7,8 @@ CREATE TABLE IF NOT EXISTS routes (
   length  REAL NOT NULL,          -- metres
   updated INTEGER NOT NULL,
   stage_id TEXT,                  -- the game's id of the stage variant, e.g. AlsaceS4SaverneFullForward
-  contributed_by TEXT             -- steam id when recorded automatically by a player's app
+  contributed_by TEXT,            -- steam id when recorded automatically by a player's app
+  remix TEXT                      -- a stage ACR Remixer makes: JSON {level, seed, length, version} (0063, src/remixstages.js)
 );
 
 -- stages the dailies rotate through; car '*' = a random car (src/cars.js) each time, or a fixed car name
@@ -267,6 +268,21 @@ CREATE TABLE IF NOT EXISTS event_reveals (
   at       INTEGER NOT NULL,
   PRIMARY KEY (event_id, steam_id)
 );
+
+-- A stage the app judged "doesn't count", with why and what it read (0061): no entry, no DNF, for answering "my drives
+-- don't count". At most LIMITS.ignoredPerEntry per driver and event.
+CREATE TABLE IF NOT EXISTS event_ignored (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  event_id    INTEGER NOT NULL,
+  steam_id    TEXT    NOT NULL,
+  stage_no    INTEGER,                 -- 0 = SS1
+  code        TEXT    NOT NULL,        -- here / leg / rally / aids / settings
+  reason      TEXT,                    -- the words the driver saw (English)
+  detail      TEXT,                    -- JSON: what the app read (the game's settings and aids, the save's rally)
+  app_version TEXT,
+  created     INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS event_ignored_entry ON event_ignored (event_id, steam_id);
 
 -- One entry per driver and event: the first start is the one that counts.
 CREATE TABLE IF NOT EXISTS league_entries (
@@ -849,7 +865,44 @@ CREATE TABLE IF NOT EXISTS live_signups (
   steam_id TEXT NOT NULL,
   car      TEXT NOT NULL,                 -- the car of the series' class they drive (its name in cars.js)
   at       INTEGER NOT NULL,              -- when they signed up
+  role     TEXT,                          -- a CUSTOM crew event's (0068): null / 'driver' / 'codriver'
+  partner  TEXT,                          -- ...the Steam id asked, or paired with
+  paired   INTEGER NOT NULL DEFAULT 0,
+  signal   TEXT,                          -- ...a crew's link details for the partner (voice: client crew.py)
+  notes_token TEXT,                       -- ...a crew event driver's private notes link /n/<token> (0069)
   PRIMARY KEY (series, starts, steam_id)
+);
+CREATE UNIQUE INDEX IF NOT EXISTS live_signups_notes ON live_signups (notes_token);
+-- CUSTOM events (0068, src/customevents.js): a ranked-style session anyone sets up on the website
+CREATE TABLE IF NOT EXISTS custom_events (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  owner       TEXT    NOT NULL,
+  name        TEXT    NOT NULL,
+  about       TEXT,
+  spec        TEXT    NOT NULL,
+  starts      INTEGER NOT NULL,
+  signup_from INTEGER NOT NULL,
+  open_ms     INTEGER NOT NULL,
+  first_ms    INTEGER NOT NULL,
+  turn_ms     INTEGER NOT NULL,
+  gap_ms      INTEGER NOT NULL,
+  break_ms    INTEGER NOT NULL,
+  max_drivers INTEGER NOT NULL,
+  public      INTEGER NOT NULL DEFAULT 1,
+  code        TEXT    NOT NULL,
+  crew        INTEGER NOT NULL DEFAULT 0,
+  logo        INTEGER,
+  cancelled   INTEGER NOT NULL DEFAULT 0,
+  created     INTEGER NOT NULL,
+  updated     INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS custom_events_starts ON custom_events (starts);
+CREATE INDEX IF NOT EXISTS custom_events_owner ON custom_events (owner, starts);
+CREATE TABLE IF NOT EXISTS custom_logos (
+  id      INTEGER PRIMARY KEY,
+  type    TEXT    NOT NULL,
+  data    BLOB    NOT NULL,
+  updated INTEGER NOT NULL
 );
 CREATE TABLE IF NOT EXISTS live_sessions (
   series   TEXT NOT NULL,
@@ -1040,10 +1093,12 @@ CREATE TABLE IF NOT EXISTS copilot_lobbies (
   started      INTEGER,
   host_signal  TEXT,
   guest_signal TEXT,
-  langs        TEXT                               -- JSON list of language codes (0050)
+  langs        TEXT,                              -- JSON list of language codes (0050)
+  notes_token  TEXT                               -- the driver's private notes link /n/<token>, a phone co-driver (0069)
 );
 CREATE INDEX IF NOT EXISTS copilot_lobbies_open ON copilot_lobbies (date, state);
 CREATE INDEX IF NOT EXISTS copilot_lobbies_code ON copilot_lobbies (code);
+CREATE UNIQUE INDEX IF NOT EXISTS copilot_lobbies_notes ON copilot_lobbies (notes_token);
 -- Once a day in each role: a row as a lobby starts.
 CREATE TABLE IF NOT EXISTS copilot_tries (
   date     TEXT NOT NULL,
@@ -1217,4 +1272,113 @@ CREATE TABLE IF NOT EXISTS setup_votes (
   steam_id TEXT NOT NULL,
   created INTEGER NOT NULL,
   PRIMARY KEY (code, steam_id)
+);
+
+-- REMIX (src/hardcore.js; the user, 2 Dec 2026: "a community hardcore daily ... every day a new stage is picked by
+-- remixer, random"): a third daily on a stage nobody has seen, made on each driver's PC by ACR Remixer from their own
+-- game files. Hardcore Mode on, assists off, no respawns, one go a day.
+--
+-- hc_days: the day's stage as the remixer makes it (level, seed and length, with the remixer's version: the same three
+-- make the same stage only with the same version), its car and conditions.
+CREATE TABLE IF NOT EXISTS hc_days (
+  date     TEXT PRIMARY KEY,
+  level    TEXT    NOT NULL,             -- the game level it is cut from ('WalesS4HafrenSouth')
+  seed     INTEGER NOT NULL,             -- 6 digits: the game's telemetry keeps 32 characters of a stage's name
+  length   INTEGER NOT NULL,             -- the length asked for, m (the stage is the closest the road allows)
+  car      TEXT    NOT NULL,
+  weather  TEXT,
+  time     TEXT,
+  remixer  TEXT    NOT NULL,             -- ACR Remixer's version the stage is made with ('0.4.3')
+  created  INTEGER NOT NULL,
+  route    TEXT,                         -- its centre line [[x, z]...] as the first app made it (0065: the website's map)
+  route_m  REAL,
+  route_by TEXT
+);
+-- A driver's go on a day: written as their app starts making the stage (from then on it is theirs to see: their one go),
+-- 'released' when the stage couldn't be made on their PC (a few times a day: they may start again), then 'finished' or
+-- 'dnf' (no result HC.driveMs after the start is a DNF).
+CREATE TABLE IF NOT EXISTS hc_runs (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  date        TEXT    NOT NULL,
+  steam_id    TEXT    NOT NULL,
+  state       TEXT    NOT NULL,           -- started | released | finished | dnf
+  reason      TEXT,
+  clock_ms    INTEGER,
+  resets      INTEGER NOT NULL DEFAULT 0,
+  total_ms    INTEGER,
+  releases    INTEGER NOT NULL DEFAULT 0,
+  app_version TEXT,
+  started     INTEGER NOT NULL,
+  ended       INTEGER,
+  created     INTEGER NOT NULL,
+  splits      TEXT                         -- JSON [ms|null, ...] at the split fractions, finished runs (0067)
+);
+CREATE UNIQUE INDEX IF NOT EXISTS hc_runs_one ON hc_runs (date, steam_id);
+CREATE INDEX IF NOT EXISTS hc_runs_board ON hc_runs (date, state, total_ms);
+
+-- Twitch (src/twitchsubs.js): drivers' linked Twitch accounts, the channel's current subscribers (kept from Twitch's
+-- EventSub), the alerts the stream overlays show (subs, gifts, Bits, raids, follows, Channel Points sounds) and the
+-- channel's own sign-in (kept, encrypted: the sound reward's redemptions are fulfilled or refunded with it).
+CREATE TABLE IF NOT EXISTS twitch_links (
+  steam_id  TEXT PRIMARY KEY,                   -- the driver
+  twitch_id TEXT NOT NULL UNIQUE,               -- their Twitch user id (one driver per Twitch account)
+  login     TEXT NOT NULL,                      -- twitch.tv/<login>
+  name      TEXT NOT NULL,                      -- their Twitch display name
+  linked    INTEGER NOT NULL                    -- ms
+);
+CREATE TABLE IF NOT EXISTS twitch_subs (
+  twitch_id TEXT PRIMARY KEY,                   -- a subscriber to the channel, linked or not
+  login     TEXT,
+  tier      INTEGER NOT NULL,                   -- 1, 2 or 3 (Twitch's 1000 / 2000 / 3000)
+  gift      INTEGER NOT NULL DEFAULT 0,
+  updated   INTEGER NOT NULL                    -- ms
+);
+CREATE TABLE IF NOT EXISTS twitch_alerts (
+  seq    INTEGER PRIMARY KEY AUTOINCREMENT,     -- the overlays' place in the list (never used twice)
+  id     TEXT NOT NULL UNIQUE,                  -- Twitch's message id: a delivery sent twice is kept once
+  kind   TEXT NOT NULL,                         -- sub | resub | gift | cheer | raid | follow | sound
+  name   TEXT NOT NULL,                         -- who ("Anonymous" for an anonymous gift or cheer)
+  amount INTEGER,                               -- gift: subs given; cheer: Bits; raid: viewers; resub: months
+  tier   INTEGER,
+  sound  TEXT,                                  -- sound: the sound's name
+  at     INTEGER NOT NULL                       -- ms (a sound: when it plays)
+);
+CREATE INDEX IF NOT EXISTS twitch_alerts_at ON twitch_alerts (at);
+CREATE TABLE IF NOT EXISTS twitch_channel (
+  id         INTEGER PRIMARY KEY CHECK (id = 1),
+  broadcaster_id TEXT NOT NULL,
+  login      TEXT NOT NULL,
+  refresh    TEXT,                              -- the channel's refresh token, AES-GCM with a key from TWITCH_CLIENT_SECRET
+  reward_id  TEXT,                              -- the "Play a sound" Channel Points reward (made by this app)
+  sound_cost INTEGER NOT NULL DEFAULT 300,
+  sounds     TEXT NOT NULL DEFAULT '[]',        -- JSON: the names viewers may type (the sound board's file names)
+  next_sound INTEGER NOT NULL DEFAULT 0,        -- ms: the earliest the next sound may play
+  revoked    TEXT,                              -- what Twitch stopped (a revocation), null while all is well
+  updated    INTEGER NOT NULL
+);
+
+-- Stage scores (src/stagevotes.js): 1 to 10 for a stage a driver has driven, given in the post-race interview (the
+-- app's questionnaire.py) or changed on /remixer. One score a driver per stage, whichever run it came after.
+CREATE TABLE IF NOT EXISTS stage_votes (
+  stage    TEXT NOT NULL,              -- 'remix:<level>:<seed>:<length>' | the game's stage id | 'track:<track>'
+  steam_id TEXT NOT NULL,
+  score    INTEGER NOT NULL,           -- 1..10
+  target   TEXT NOT NULL,              -- the run it was given after: '2026-12-03/1', 'tt:...', 'event:12/0', 'hc:2026-12-03'
+  created  INTEGER NOT NULL,
+  updated  INTEGER NOT NULL,
+  shown_at INTEGER NOT NULL DEFAULT 0, -- on /remixer from then: an event's once its championship / cup / rally is over (its
+                                       -- stages may be hidden, a cup's next round the same stages), REMIX's day once over
+  PRIMARY KEY (stage, steam_id)
+);
+CREATE INDEX IF NOT EXISTS stage_votes_steam ON stage_votes (steam_id);
+-- what a scored stage is, for its page: written with its first score
+CREATE TABLE IF NOT EXISTS voted_stages (
+  stage    TEXT PRIMARY KEY,
+  track    TEXT NOT NULL,              -- ACR DAILY's name for it ('Sweden Vargasen · remix 418302 · 4.5 km')
+  rally    TEXT,
+  level    TEXT,                       -- a remixed stage's: the level it is cut from, its seed and length asked
+  seed     INTEGER,
+  length   INTEGER,
+  first_on TEXT,
+  created  INTEGER NOT NULL
 );

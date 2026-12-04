@@ -52,12 +52,18 @@ export const MENU_TIMES = TIMES.filter((t) => t.weight > 0);
 export const SURFACE = { Alsace: 'Tarmac', 'Monte Carlo': 'Tarmac', Wales: 'Gravel', Greece: 'Gravel', Livigno: 'Snow',
   Sweden: 'Snow' };
 
+/** Community locations named in more than one word, as the game names them: [its name, the place events call it]. */
+const NAMED_PLACES = [['Costa Brava Rally', 'Costa Brava']];
+
 /** "Wales Afon Bidno" -> {rally: 'Wales', stageName: 'Afon Bidno', surface: 'Gravel'}. A community location with its
  *  maker in brackets ("Portugal (Hattori Rally) Lousã", as the game names Lousã) -> {rally: 'Portugal', stageName:
  *  'Lousã'}. */
 export function stageParts(track) {
   const rally = rallyOf(track);
   const t = String(track || '');
+  // (a community location the game names in more words: Albert Palahí's "Costa Brava Rally" + "Tram Nord")
+  const named = !rally && NAMED_PLACES.find(([loc]) => t.startsWith(loc + ' '));
+  if (named) return { rally: named[1], stageName: t.slice(named[0].length).trim(), surface: null };
   const tagged = !rally && t.match(/^([^()[\]]+?) \([^()]+\) (\S.*)$/);
   if (tagged) return { rally: tagged[1], stageName: tagged[2], surface: null };
   return {

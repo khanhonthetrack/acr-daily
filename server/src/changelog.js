@@ -75,6 +75,76 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
+    // since 0.2.7 (a1c20727..): the interview's comment box (e8fc53ad), stage scores for remixed stages only (e8fc53ad),
+    // REMIX splits (e8fc53ad), custom events + crews (8540eda1, 562fffcb), TV fixes (decdef68, 20aca03a), several countries +
+    // crews' voice (d58567cd), see-through ghosts (c5928a6d), drive alone + phone notes (820ffd13), Tossa (64c7440c, f15154aa),
+    // the stage list after ACR Remixer's (51bbc007), community tracks in events (3a288bb3).
+    version: '0.2.8', date: '2026-12-04', title: N_("MULTIPLAYER: ranked and your own events"), photo: 'leagues',
+    changes: [
+      NEW(N_("RANKED is now MULTIPLAYER, with two tabs: RANKED and CUSTOM.")),
+      NEW(N_("Custom events: make your own multi-stage event on the website (stages, car, start time, gaps, how many drivers, a logo), public or private. It runs like ranked.")),
+      NEW(N_("Crew events: a driver and a co-driver sign up as a pair. The co-driver rides in the driver's car and reads the pace notes.")),
+      NEW(N_("Custom events can take stages from several countries and several car classes; each class has its own results.")),
+      NEW(N_("Crew events: the driver and co-driver hear each other, and the game's own co-driver stays off on the event's stages.")),
+      NEW(N_("CODRIVER daily and crew events: drive alone, or with a co-driver on a phone (a private QR code). Crew results list the co-driver beside the driver.")),
+      NEW(N_("New in COMMUNITY: Albert Palahí's Tossa de Mar - Sant Feliu, a tarmac stage on the Costa Brava, in Free Practice and Rally Weekend.")),
+      NEW(N_("Rallies, championships and custom events can use the community tracks (Tossa, Lousã, Thiérache, London). DRIVE offers to install a missing one.")),
+      BETTER(N_("Ghost cars turn see-through when they come close to your car.")),
+      FIX(N_("Rally Weekend's calendar no longer crashes the game when ACR Remixer's stages are installed.")),
+      FIX(N_("REMIX: splits show the other drivers' times; the starting handbrake assist is allowed (only ABS and TC off); stages change country daily, joins checked.")),
+      FIX(N_("TV: no more stutter after a driver pauses; a stopped car is called out only after a while; the drivers' poll shows when the commentators mention it.")),
+    ],
+  },
+  {
+    // since 0.2.6 (1fdb349f..0911dac8): the TV crash on a livery of another model (watch.livery_for), real weather
+    // (6ea47e60), REMIX in any language (6ac80457), DRIVE's restart loop (9b28c32a), the REMIX card's banner (0911dac8).
+    version: '0.2.7', date: '2026-12-04', title: N_("REMIX fixes and real weather"), photo: 'remix',
+    changes: [
+      NEW(N_("A rally can take the real weather of any place in the world: each stage gets that place's weather on its day, at its start time.")),
+      FIX(N_("REMIX and remixed stages count with the game in any language: a game not in English left the run as practice, never sent.")),
+      FIX(N_("REMIX: DRIVE no longer closes the game again and again when the stage is already in it.")),
+      FIX(N_("The REMIX card in the game shows its picture.")),
+      FIX(N_("WATCH TV no longer crashes the game when it follows a driver in another car than the daily's.")),
+      FIX(N_("A driver's livery is only shown on the car followed when it was made for that car.")),
+    ],
+  },
+  {
+    // everything since 0.2.5 (9a86d0d1..cc0a7f8d): REMIX (62aa8cd0, d6dc70f3, 4f99b3f1, cc0a7f8d), remixed stages in
+    // events (cb7a1ae8), stage scores + ACR REMIXER (306056ee, cc0a7f8d), the commentary x2 (8213419b, ae36beba), TV
+    // (2446d5cd, 1e2237e8, 56d9e90d, 81392929, 6947c119, 8bea1baa, 597359a4, 0806f06a), Twitch (2f436d72, c5cd5a69,
+    // 0f95198f), the interview in steps (0aa699a8), the displays in replay / Photo Mode (0806f06a), 3e557ed0, 4049a495.
+    version: '0.2.6', date: '2026-12-03', title: N_("REMIX: a stage nobody has driven, every day"), photo: 'remix',
+    changes: [
+      NEW(N_("REMIX, a third daily: ACR Remixer joins pieces of the game's roads into a new stage on your PC. Hardcore, no ABS, TC or start assist, no respawns, one go.")),
+      NEW(N_("Remixed stages in any event: rallies, championships, cups, 1V1s and time trials. The organizer picks a place, a seed and a length.")),
+      NEW(N_("Score each stage from 1 to 10 in the post-race interview. COMMUNITY › ACR REMIXER lists the remixed stages drivers liked best, ready to drive again.")),
+      NEW(N_("David, Ava and Jimmie have twice as much to say: hundreds of new chats, stories, jokes and arguments, sometimes both talking at once.")),
+      NEW(N_("WATCH TV compares two close runs on the same road: one car named in red, the other in blue. Replays show the driver's name and team.")),
+      BETTER(N_("WATCH TV plays team radio from both dailies, shows the studio while every car waits at its start, and goes quiet while it moves to the other daily.")),
+      NEW(N_("Twitch subscribers of ACR Daily get a purple name on TV and on their driver page. Link your Twitch on your driver page.")),
+      NEW(N_("ACR Daily's displays hide in the game's replay and Photo Mode. Want them there? SETTINGS › Timer › In replays and Photo Mode.")),
+      BETTER(N_("The post-race interview is one window in three steps, with your stage score first.")),
+      BETTER(N_("A daily you have already driven today says DRIVEN on its card in the game: one go a day.")),
+      FIX(N_("Your post-race voice message is kept when you delete it and record it again. A league run that doesn't count now tells you why.")),
+    ],
+  },
+  {
+    // everything since 0.2.4 (735114f7..146a303c): the stream overlay without its AI voice (36741a4b), TV's poll, cameras
+    // and finish times (293c6a22), Jimmie's segments and team radio (939ba2b2, 7181c988), the interview (a4f6a87b,
+    // 52c26547), recalled team radios and the time left in hours and minutes (5a13dad2); its test builds (0.2.4.X)
+    // show it under their own number. Translated at the release (9 languages).
+    version: '0.2.5', date: '2026-12-02', title: N_("Team radio on TV, a fairer post-race interview"), photo: 'wales',
+    changes: [
+      NEW(N_("Your team radio message on RANKED too: after a ranked stage, record one and everyone watching RANKED TV can hear it.")),
+      BETTER(N_("The post-race interview comes once your time is in, never at the finish line, and sits top left. Your comment key (F9) records or opens the box.")),
+      BETTER(N_("Everyone on a daily, or on a ranked stage, gets the same question, so TV's poll adds up. Other events ask only for a comment.")),
+      FIX(N_("Jimmie no longer goes silent after naming a driver: their team radio plays to the end, and earlier messages come back for viewers just tuning in.")),
+      FIX(N_("Team radio sounds clear: no more static from a silent microphone, and the app tells you when it can't hear you. The commentary downloads as the app starts.")),
+      FIX(N_("WATCH TV: the poll no longer pushes the speed dial off the screen, the roadside cameras see the car, and a finish shows the time with penalties.")),
+      BETTER(N_("The time left for the dailies reads 7h 40m, not 7:40.")),
+    ],
+  },
+  {
     // everything since 0.2.3 (68bad80..a9369c2): the calendar-day fix (1dfd80d), SETUPS (35eb5af, 5244587, f7271a2), the
     // NEXT STAGE save on the results screen (af000be), times sent with the game's save (6919f92), the tyres (c302150),
     // dynamic weather + rallies' Discord (f7271a2), the in-game displays (8e5ad7f, 27a2a22), CODRIVER (2176771, a9369c2),

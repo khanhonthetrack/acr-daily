@@ -108,7 +108,7 @@ export function timeTrialPage(env, opts = {}) {
     how(t);
     if(!t.stages.length){box.appendChild(el('div','empty',${tq('No stages this week.')}));return}
     var tm=t.stages[0].timing;   // how often the server wants the live map asked (wrangler.toml), as on the home page
-    if(tm){LIVE_BUSY=Math.min(tm.livePollS,Math.ceil(tm.liveSendS/2));LIVE_IDLE=tm.liveIdleS;
+    if(tm){LIVE_BUSY=Math.max(Math.min(tm.livePollS,Math.ceil(tm.liveSendS/2)),2*tm.liveSendS-2);LIVE_IDLE=tm.liveIdleS;
       LIVE_DELAY=(tm.liveSendS+LIVE_BUSY+1)*1000;LIVE_GAP=3*tm.liveSendS*1000}
     t.stages.forEach(function(s){box.appendChild(stage(t,s,open))});
     pollLive(true)}
@@ -200,7 +200,7 @@ export function timeTrialPage(env, opts = {}) {
       function(e){b.disabled=false;msg('m',e.message)})}
   // the live maps: both stages in one request, every LIVE_BUSY s while someone is on one, every LIVE_IDLE s otherwise,
   // this week only and nothing while the tab is hidden; the cars played back between the apps' updates (drawLive)
-  var liveN=0,anyLive=false,liveBusy=false,LIVE_BUSY=3,LIVE_IDLE=15;
+  var liveN=0,anyLive=false,liveBusy=false,LIVE_BUSY=8,LIVE_IDLE=15;
   function pollLive(force){if(!T||!T.on||(T.private?Date.now()>=T.endsAt:T.week!==T.current)||document.hidden||liveBusy)return;
     if(force!==true&&liveN++%(anyLive?LIVE_BUSY:LIVE_IDLE))return;
     liveBusy=true;

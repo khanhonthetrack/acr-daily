@@ -44,7 +44,15 @@ def _mem(ig):
     m.setdefault('mine', False)          # RESULTS: only mine
     m.setdefault('cars', None)           # the series whose cars are listed to pick from
     m.setdefault('q', None)              # my session's queue shown: 0.. (None: as it goes)
+    m.setdefault('mode', 'ranked')       # MULTIPLAYER's tab: 'ranked' / 'custom' (ig_custom.py)
+    m.setdefault('cu', None)             # CUSTOM: an event open, its (series, starts)
     return m
+
+
+def _watched_keys(a, m):
+    """The sessions this page keeps fresh: mine (a CUSTOM crew's co-driver's too), a report open, a CUSTOM event open."""
+    from . import ig_custom
+    return {a._lr_registered(), m['report'], m.get('cu'), ig_custom.mine_now(a)} - {None}
 
 
 def opened(ig):
@@ -52,7 +60,9 @@ def opened(ig):
     a._lr_ready()
     a.refresh_live_rallies()
     m = _mem(ig)
-    for key in {a._lr_registered(), m['report']} - {None}:
+    from . import ig_custom
+    ig_custom.refresh(a, force=True)
+    for key in _watched_keys(a, m):
         a._lr_poll(key)
 
 
@@ -65,7 +75,7 @@ def _keep_fresh(ig, a, m):
     at = a._lr_at
     if now - at.get('info', -1e9) >= INFO_EVERY_S:
         a.refresh_live_rallies()
-    for key in {a._lr_registered(), m['report']} - {None}:
+    for key in _watched_keys(a, m):
         every = (a.lr_data.get(key) or {}).get('pollS') or POLL_S
         if now - at.get(key, -1e9) >= every:
             a._lr_poll(key)
@@ -102,6 +112,12 @@ def flag_png(code):
                 path = None
     _flags[code] = (path, time.monotonic())
     return path
+
+
+def is_custom(series):
+    """A CUSTOM event's session (server src/liverallies.js: 'cu<id>')."""
+    s = str(series or '')
+    return s.startswith('cu') and s[2:].isdigit()
 
 
 def _hex(c, default):
@@ -157,13 +173,23 @@ def page(ig):
     info = a.lr_info
     tab = m['tab']
     n = len((info or {}).get('recent') or [])
-    top = row(txt(_('RANKED'), 34, 'bold', WHITE, va='c'), sp(14), hairline_chip(_('NOT RATED YET'), LIVE), sp(40),
-              tabs(tab_id(TAB, 'page'), [('series', _('SERIES')),
-                                         ('results', '%s  %d' % (_('RESULTS'), n) if n else _('RESULTS'))],
-                   None if m['report'] else tab, va='c'),
+    # MULTIPLAYER: RANKED (the official sessions) and CUSTOM (the players' own: ig_custom.py), the user, 4 Dec 2026: "Mark
+    # the tile RANKED into MULTIPLAYER. In multiplayer have two tabs, one is ranked and one is custom."
+    custom = m['mode'] == 'custom'
+    top = row(txt(_('MULTIPLAYER'), 34, 'bold', WHITE, va='c'), sp(28),
+              tabs(tab_id(TAB, 'mode'), [('ranked', _('RANKED')), ('custom', _('CUSTOM'))], m['mode'], va='c'),
+              sp(28),
+              None if custom else hairline_chip(_('NOT RATED YET'), LIVE),
+              None if custom else sp(28),
+              None if custom else tabs(tab_id(TAB, 'page'), [('series', _('SERIES')),
+                                                             ('results', '%s  %d' % (_('RESULTS'), n) if n else _('RESULTS'))],
+                                       None if m['report'] else tab, va='c'),
               pad=[0, 0, 0, 14])
     if m['report']:
         return col(top, report(ig, m['report']))
+    if custom:
+        from . import ig_custom
+        return col(top, ig_custom.page(ig, m))
     if info is None or not info.get('on'):
         msg = a.lr_msg or (_('Loading…') if info is None else _('No ranked rallies on this server yet.'))
         return col(top, empty(msg, pad=[0, 10, 0, 0]))
@@ -180,7 +206,7 @@ def series_page(ig, info):
     for spc in info.get('specials') or []:           # a special event: its own card, first
         out.append(special_card(ig, spc, now))
     mine = a._lr_registered()
-    if mine:
+    if mine and not is_custom(mine[0]):               # (a CUSTOM event's: on CUSTOM)
         out.append(session(ig, mine, now))
     live = watch_part(ig, info, now)
     if live:
@@ -434,6 +460,7 @@ def signup_part(ig, key, v):
         if (v.get('me') or {}).get('signedUp') and v.get('phase') == 'signup' else None
     ents = v.get('entrants') or []
     sid = a.s.get('steamId')
+    from .customcrew import crew_name          # (a crew event: 'Driver / Co-driver')
     out = [row(txt(words, 17, 'medium', SOFT, wrap=True, fill=1, va='c'), withdraw, pad=[0, 14, 0, 8]),
            kicker(n_('%d DRIVER REGISTERED', '%d DRIVERS REGISTERED', len(ents)) % len(ents), pad=[0, 8, 0, 6])]
     if not ents:
@@ -446,7 +473,7 @@ def signup_part(ig, key, v):
         mine = bool(sid) and e.get('steamId') == sid
         fg = WHITE if mine else SOFT
         out.append(box(row(cell(str(i + 1), 60, fg=WHITE if mine else MUTED, f='bold', j=2), sp(16),
-                           size(driver(e, fg, bold=mine), fill=1),
+                           size(driver(dict(e, name=crew_name(e, v)), fg, bold=mine), fill=1),
                            cell(str(e['rating']) if e.get('rating') is not None else '–', 140, fg=fg, j=2),
                            cell('#%d' % e['rank'] if e.get('rank') else _('not rated'), 180,
                                 fg=fg if e.get('rank') else MUTED, j=2),
@@ -579,7 +606,8 @@ def report(ig, key):
     a = ig.app
     m = _mem(ig)
     v = a.lr_data.get(key) or {}
-    back = link(tab_id(TAB, 'back'), '‹  ' + (_('RESULTS') if m['tab'] == 'results' else _('SERIES')), pad=[0, 0, 0, 10])
+    back = link(tab_id(TAB, 'back'), '‹  ' + (_('CUSTOM') if m['mode'] == 'custom' else
+                                              _('RESULTS') if m['tab'] == 'results' else _('SERIES')), pad=[0, 0, 0, 10])
     ev = v.get('event') or {}
     stages = ev.get('stages') or []
     when = i18n.strftime(_('%a %d %b %H:%M'), time.localtime(key[1] / 1000))
@@ -664,6 +692,20 @@ def report(ig, key):
                    cell(x['gap'], 150, sz=16, fg=FG2), va='c')
         why = txt(local(x['reason']), 14, 'medium', MUTED, pad=[100, 2, 0, 0]) if bad and x['reason'] else None
         out.append(box(col(line, why), bg=line_bg(i, x['mine']), p=[10, 6, 10, 6]))
+    for cls in liverally.classes_of(v):                 # (several classes: each its own results, the user, 4 Dec 2026)
+        mine_cls = [x for x in rows if x['cls'] == cls]
+        mine_cls.sort(key=lambda x: (x['clsPos'] == '–', int(x['clsPos']) if x['clsPos'] != '–' else 0))
+        out.append(heading(_('CLASS %s') % cls, n_('%d driver', '%d drivers', len(mine_cls)) % len(mine_cls)))
+        if not mine_cls:
+            out.append(txt(_('Nobody in this class.'), 16, 'medium', MUTED, pad=[10, 8, 0, 0]))
+        for i, x in enumerate(mine_cls):
+            bad = x['state'] in ('dnf', 'dsq')
+            out.append(box(row(cell(x['clsPos'], 80, sz=19, f='bold', fg=LIVE if x['mine'] else WHITE, j=2), sp(20),
+                               size(driver(x, WHITE if x['mine'] else SOFT, bold=x['mine']), fill=1),
+                               cell(x['car'], 260, sz=15, f='medium', fg=FG2),
+                               cell(x['total'], 170, sz=18, f='bold' if x['mine'] else 'semi', fg=BAD if bad else WHITE),
+                               cell(x['clsGap'], 150, sz=16, fg=FG2), va='c'),
+                           bg=line_bg(i, x['mine']), p=[10, 6, 10, 6]))
     out.append(txt(_('Stage times include the jump starts\' seconds. Ranked rallies are not rated yet.'), 15, 'medium',
                    MUTED, pad=[0, 10, 0, 10]))
     return col(*out)
@@ -674,7 +716,14 @@ def click(ig, action, arg):
     a = ig.app
     a._lr_ready()
     m = _mem(ig)
-    if action == 'page':                    # SERIES / RESULTS
+    from . import ig_custom
+    if action == 'mode':                    # MULTIPLAYER: RANKED / CUSTOM
+        m['mode'], m['report'] = (arg if arg in ('ranked', 'custom') else 'ranked'), None
+        if m['mode'] == 'custom':
+            ig_custom.refresh(a, force=True)
+    elif action.startswith('cu_'):          # CUSTOM's own (ig_custom.py)
+        ig_custom.click(ig, m, action, arg)
+    elif action == 'page':                  # SERIES / RESULTS
         m['tab'], m['report'] = (arg if arg in ('series', 'results') else 'series'), None
     elif action == 'filter':                # RESULTS: ALL / MINE
         m['mine'] = arg == 'mine'
@@ -713,3 +762,10 @@ def click(ig, action, arg):
         starts, _sep, no = rest.partition('|')
         if starts.isdigit() and no.isdigit():
             start_watch(ig, (series, int(starts)), int(no))
+
+
+def text(ig, field, words):
+    """A box typed in: CUSTOM's code."""
+    if field == 'cu_code':
+        m = _mem(ig)
+        m['cu_code'], m['cu_msg'] = words, ''

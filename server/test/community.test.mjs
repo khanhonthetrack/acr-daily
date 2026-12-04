@@ -95,8 +95,9 @@ test('other tools\' stages: Lousã to an app that installs it (0.1.6 on), WRC Ge
   assert.deepEqual(ids(catalog('')), ['acrdaily-london']);                      // (an app that doesn't say its version)
   assert.deepEqual(ids(catalog('', { app: '0.1.5' })), ['acrdaily-london']);
   const testIds = ids(catalog('', { test: true }));
-  assert.deepEqual(testIds.slice(0, 5), ['acrdaily-london', 'hattori-lousa', 'oxmod-thierache-s1', 'oxmod-chemin-erables', 'wrcg-es-ss1']);
-  assert.equal(testIds.length, 26);
+  assert.deepEqual(testIds.slice(0, 6), ['acrdaily-london', 'hattori-lousa', 'oxmod-thierache-s1', 'oxmod-chemin-erables',
+    'palahi-tossa', 'wrcg-es-ss1']);
+  assert.equal(testIds.length, 27);
   for (const app of ['0.1.6', '0.1.7', '0.2.0']) {
     assert.deepEqual(ids(catalog('', { app })), ['acrdaily-london', 'hattori-lousa']);
   }
@@ -119,6 +120,21 @@ test('other tools\' stages: Lousã to an app that installs it (0.1.6 on), WRC Ge
   assert.deepEqual(ids(await ask('ACR-Daily/0.1.5 public')), ['acrdaily-london']);
   assert.deepEqual(ids(await ask('ACR-Daily/0.1.6 public')), ['acrdaily-london', 'hattori-lousa']);
   assert.deepEqual(ids(await ask('ACR-Daily/0.1.5.12 public')), testIds);
+});
+
+test('Tossa de Mar: Albert Palahí\'s demo, from his own site, apps from 0.2.8, credited with his Patreon', () => {
+  const ids = (c) => c.categories[0].items.map((it) => it.id);
+  assert.ok(!ids(catalog('', { app: '0.2.7' })).includes('palahi-tossa'));     // (its stage switch takes it for Sando's)
+  const it = catalog('', { app: '0.2.8' }).categories[0].items.find((x) => x.id === 'palahi-tossa');
+  assert.ok(it);
+  assert.equal(it.package.zip.url, 'https://mx5worldsimseries.com/mod/ACR_Tossa_Sant_Feliu_DEMO_Installer_v0.9.2.zip');
+  assert.deepEqual(it.package.files.map((f) => f.name), ['pak', 'ucas', 'utoc'].map((x) => `tossasantfeliudemo_P.${x}`));
+  assert.ok(it.package.files.every((f) => f.sha256.length === 64 && f.from.endsWith('/paks/' + f.name)));
+  assert.equal(it.author, 'Albert Palahí');
+  assert.match(it.credits, /Albert Palahí \(patreon\.com\/cw\/AlbertPalahi\)/);
+  assert.deepEqual(it.support, { name: 'Patreon', url: 'https://www.patreon.com/cw/AlbertPalahi' });
+  assert.equal(itemOfStage('wrcgtossanord').id, 'palahi-tossa');
+  assert.equal(it.group, 'palahi');
 });
 
 test('Chile BioBio: off the list for now (the game\'s 0.7 update), its stages still known', () => {

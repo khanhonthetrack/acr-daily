@@ -22,8 +22,8 @@ important event waiting (PRIO), never two lines at once, an important one cuttin
 then after the lead (FOLLOW), a quiet run filled with chat. A line is picked among those of its event heard least
 lately (history.json in the settings folder: the same line not again soon, from one session to the next).
 
-Only while WATCH is on a stage (a REPLAY only while it plays at its own speed; not a COPILOT crew's co-driver), never over the stream overlay's own
-voice (broadcastfeed.talking: that one goes first), and only with SETTINGS > Commentary on (settings 'commentary':
+Only while WATCH is on a stage (a REPLAY only while it plays at its own speed; not a COPILOT crew's co-driver), and only with
+SETTINGS > Commentary on (settings 'commentary':
 {'on', 'text', 'volume'}). The player is Windows' own (winmm's MCI, the MP3 decoder every Windows has)."""
 import ctypes
 import json
@@ -89,7 +89,14 @@ PRIO = {
 NAME_FOR = {'switch_car': ('join', 1.0), 'start_line': ('start', 0.9), 'launch': ('go', 0.8)}
 NAME_FINISH = 0.95                # a finish called with the driver's name first, this often
 NAME_QUIET_P = 0.3                # a quiet moment over a car: "Here's X, out on the stage now", this often...
-NAME_GAP_S = 90.0                 # ...the same driver's name not again within this (but for their start, away, finish)
+STOP_END_PROG = 0.97              # a car stopped past this much of the stage: at the finish / stop control, not a stop
+STUDIO_ROLE_GAP_S = 600.0        # a driver's own studio line (top, second, stretch...): not again within this
+STUDIO_PAGE_AGAIN_S = 150.0      # a studio page talked through: not again (come back up) within this
+PRE_INTRO_GAP_S = 240.0          # Ava's word on the stage over a car at its start line: not again within this
+RETIRE_STAND_S = 25.0            # a car standing mid-stage this long (no finish): their run over ('retired')
+TWITCH_SUB_GAP_S = 240.0         # "...and a Twitch subscriber!" after a subscriber's name: at most this often,
+TWITCH_SUB_P = 0.6                # this often
+NAME_GAP_S = 90.0                # ...the same driver's name not again within this (but for their start, away, finish)
 NAME_QUIET_GAP_S = 300.0          # (a quiet moment's: one recorded line a driver, "Let's see how Gomafu is getting on"
 #                                   three times in five minutes in the TV test of 1 Dec 2026)
 NAME_AFTER_REPLAY_P = 0.5         # back from TV's replay: "Over to X now", this often
@@ -108,6 +115,9 @@ QUIET_CAR = (('filler_drive', 0.38), ('colour_chat', 0.32), ('funny_drive', 0.06
 CARX_GAP_S, CARX_FRESH_S = 300.0, 1800.0   # a car's own story: this far apart; skipped once all were heard this lately
 QUIET_STUDIO = (('colour_studio', 0.5), ('colour_chat', 0.25), ('colour_funny', 0.1), ('colour_fact', 0.15))
 CUTS = 8                          # an event this important cuts short a line under FILLER_MAX
+HALT_EVENTS = ('stop', 'stop_long', 'impact', 'reset')          # (the car stopped, hit, put back: _say)
+DRIVING_ON_EVENTS = ('big_moment', 'gaining', 'losing')        # (the run going on: not said after a halt)
+REPORTER_EVENTS = ('reporter_call', 'reporter')   # Jimmie's segment: his call, the answer, the team radio (Booth._next)
 FILLER_MAX = 3
 # how long an event may wait to be said (s): after that it is no longer what the screen shows
 EXPIRE = {'finish': 12.0, 'split': 6.0, 'welcome': 30.0, 'tv_move': 10.0, 'studio': 8.0, 'intro': 45.0}
@@ -185,6 +195,13 @@ OPEN_ASKS = {
     "Give me the inside scoop, Ava.", "Ava, you've got that thinking face on. What is it?",
     "What should our viewers be looking for, Ava?", "Ava, anything we're missing?", "So Ava, what's on your mind?",
     "Your thoughts, Ava?", "Tell us something, Ava. You've got the notes.", "Ava, what's impressing you so far today?",
+    # (the 2x recast, 2 Dec 2026: 73_x2_show.txt)
+    "Ava, what's caught your attention so far?", "Ava, anything on your mind while we watch?",
+    "Tell me something interesting, Ava.", "Ava, what would you be thinking in that car?",
+    "Go on, Ava. What's your thought for the moment?", "Ava, share some wisdom.", "What do you reckon, Ava?",
+    "Ava, what's the thing to watch here?", "Ava, you've got the look. Out with it.", "Ava, what's the expert view?",
+    "Quiet moment, Ava. What are you thinking?", "Ava, anything to add?", "What's the story so far, Ava?",
+    "Ava, what's on your notepad?", "Ava, I'm all ears.",
 }
 OPEN_ASK_FOR = {'colour_chat', 'colour_fact', 'colour_funny'}
 # Ava asking David (colour_ask -> lead_answer): his answers are "no predictions" ones, but for four questions that
@@ -245,6 +262,8 @@ WHEN_OF = {'wx_snow': 'snow', 'wx_lightsnow': 'snow', 'wx_blizzard': 'snow', 'wx
            'wx_storm': 'rain', 'wx_fog': 'fog', 'tod_night': 'night', 'tod_morning': 'morning',
            'tod_evening': 'evening', 'tod_dusk': 'evening'}
 GAP_S = {'chain': 0.35, 'high': 0.8, 'low': 2.2}   # silence before a line: a follow-up / an important one / the rest
+# a line with a number that can't be said, and none of its own kind can: one of these said instead (Booth._instead)
+INSTEAD = {'reporter_anon_time': 'reporter_call', 'reporter_time': 'reporter_call'}
 SAME_S = 14.0                     # the same event not again sooner (splits and finishes excepted)
 QUIET_S = (2.5, 5.0)              # a run with nothing said this long: chat (the user, 1 Dec 2026: "talk at most every
 #                                   5 seconds"; was 13-22 s)
@@ -266,6 +285,14 @@ ON_CAR_WORD = re.compile(r"\b(that car|this car|the car|those tyres|these tyres|
 DUST_WORD = re.compile(r'\bdust', re.I)   # (English: not on snow or tarmac)
 # a line about the dailies (not the show's own name, "ACR Daily TV"): never on RANKED TV (the user, 1 Dec 2026: "the
 # commentators still mention DAILY even though it's a ranked"; 171 English lines, 10 chats)
+# a chat saying what day or time it is (Booth._wrong_day): "It's only Tuesday.", "Happy Monday", Halloween, "Good morning,
+# Jimmie! You're up early" (English: the other languages' chats aren't marked)
+WEEKDAYS = ('monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday')
+WEEKDAY_WORD = re.compile(r"(?:\bit'?s|\bhappy|\bjust a|\bon a)\s+(?:just\s+|only\s+|a\s+)?(%s)\b|^(?:%s)(?=[,!])"
+                          % ('|'.join(WEEKDAYS), '|'.join(WEEKDAYS)), re.I | re.M)
+HALLOWEEN_WORD = re.compile(r'\bhalloween\b|\bpumpkin\b|\btrick or treat', re.I)
+MORNING_WORD = re.compile(r"\bgood morning\b(?!, good afternoon)|\bup early\b|\bbefore nine\b|\bearly start\b|"
+                          r"\b(?:have|had) (?:you )?(?:had )?breakfast\b|\bfor breakfast, ava\b|\bit'?s early\b", re.I)
 DAILY_WORD = re.compile(r"(?<!ACR )\bdail(?:y|ies)\b|\bquotidien|\bgiornalier|デイリー|\btägliche|\bdiari[ao]s?\b|"
                         r"每日|\bcodzienn|\bnapi\b", re.I)
 TREND_AFTER_SPLIT_S = 15.0       # no "losing time" / "gaining" this soon after a split's call (the TV test, 1 Dec 2026)
@@ -628,6 +655,11 @@ class History:
             pass
 
 
+def _said(x):
+    """A line's words, both lines of two said at once (record.mix: 't2')."""
+    return (x.get('t') or '') + (' ' + x['t2'] if x.get('t2') else '')
+
+
 def pick(lines, history, rnd=random):
     """A line of these: one among the least lately heard (never heard first), so a line comes back only after most of
     the others have had their turn."""
@@ -661,6 +693,52 @@ def split_event(gap_ms):
 
 
 GLOOMY_SPLITS = ('split_down_big', 'split_down_huge')       # (their lines give the run up)
+
+# The word after a split's deficit, said with the gap: one pool for any gap, so "A huge gap at the split." had "That's
+# 12.4. A small mistake, maybe." after it (the TV watch of 2 Dec 2026, B1). English lines by their text: SMALL only under
+# 3 s, MILD under 8 s, GRAVE from 3 s (split_tone_ok); the other languages' lines aren't told apart: none after 8 s.
+SPLIT_SMALL_GAP_MS, SPLIT_BIG_GAP_MS = 3000, 8000
+SPLIT_TONE = {
+    'small': {"That's {GAP}. A small mistake, maybe.", '{GAP} off. A small mistake, maybe.',
+              '{GAP} down, David. Not the end of the world.', '{GAP} down, David. Not a disaster.',
+              '{GAP} down. Not a disaster on a stage this long.', '{GAP}. Not bad, but not quite there.'},
+    'mild': {'{GAP} down, but plenty of road left.', '{GAP} slower here. Not over yet.',
+             "{GAP} behind. They're being careful, I think.", '{GAP} down. The second half suits them better.',
+             '{GAP}. Too cautious through the first part.', '{GAP} down. Still very much in the game.',
+             '{GAP} adrift. Patience will be key now.', '{GAP} down. Still plenty of stage.',
+             '{GAP} off the leader. Plenty of time to recover.', '{GAP} down on the leader. A bit cautious, maybe.',
+             '{GAP} behind. The second half suits some drivers better.', '{GAP} off the best. Still in the fight.',
+             "{GAP} down. It's not over yet.", '{GAP} down, David. Still plenty of stage left.',
+             "{GAP} back. It's not over yet.", '{GAP} behind. A little cautious so far.',
+             '{GAP} back. Still in the fight.', '{GAP} behind. They can still recover.',
+             '{GAP} behind. Steady, but not quick enough yet.'},
+    'grave': {'{GAP}. A lot to claw back.', "{GAP}. That's a lot to find in a few kilometers.",
+              "{GAP}, David. They'll need a perfect finish.", "{GAP} down. That's quite a lot.",
+              "{GAP} down. That's a hard gap to close.", "{GAP} down. That's a fair gap.",
+              '{GAP} down, and the clock keeps ticking.'},
+}
+
+
+def move_key(mv):
+    """TV's move to the other daily, as one move: where to (its phase and time change as it goes: 'notice', 'leaving'...
+    made it a new move each time, "Let's see what's going on at the other stage." then "The action is elsewhere." 10 s
+    later, the TV watch of 4 Dec 2026)."""
+    if isinstance(mv, dict):
+        return mv.get('to'), mv.get('name')
+    return mv
+
+
+def split_tone_ok(text, gap_ms):
+    """An English deficit line fits a gap this size."""
+    if gap_ms is None:
+        return True
+    if text in SPLIT_TONE['small']:
+        return gap_ms < SPLIT_SMALL_GAP_MS
+    if text in SPLIT_TONE['mild']:
+        return gap_ms < SPLIT_BIG_GAP_MS
+    if text in SPLIT_TONE['grave']:
+        return gap_ms >= SPLIT_SMALL_GAP_MS
+    return True
 GOOD_PACE = ('pace_p1', 'pace_podium', 'pace_top5')
 
 
@@ -709,7 +787,8 @@ ROADS = (('MonteCarloS1Bollene', 'turini', 'montecarlo'), ('MonteCarloS2Sisteron
          ('AcrXsThi05', 'erables', 'thierache'), ('AcrXsThi06', 'erables', 'thierache'), ('SandoChl', 'chile', 'chile'),
          ('WrcgEs', 'catalunya', 'spain'), ('WrcgFr', 'corsica', 'corsica'), ('WrcgGr', 'greece_wrc', 'greece'),
          ('WrcgIt', None, 'italy'), ('WrcgKe', 'kenya', 'kenya'), ('WrcgMx', 'mexico', 'mexico'),
-         ('WrcgDePanzer', 'panzerplatte', 'germany'), ('WrcgPt', 'arganil', 'portugal'), ('WrcgSe', 'umea', 'sweden'))
+         ('WrcgDePanzer', 'panzerplatte', 'germany'), ('WrcgPt', 'arganil', 'portugal'), ('WrcgSe', 'umea', 'sweden'),
+         ('WrcgTossa', None, 'spain'))                    # (Albert Palahí's Tossa de Mar: Spain's lines, none of its own)
 WEATHER = {'WT_CLEAR': 'wx_clear', 'WT_LIGHT_CLOUDS': 'wx_cloud', 'WT_HEAVY_CLOUDS': 'wx_cloud', 'WT_LIGHT_FOG': 'wx_fog',
            'WT_HEAVY_FOG': 'wx_fog', 'WT_LIGHT_RAIN': 'wx_lightrain', 'WT_HEAVY_RAIN': 'wx_rain', 'WT_STORM': 'wx_storm',
            'WT_LIGHT_SNOW': 'wx_lightsnow', 'WT_HEAVY_SNOW': 'wx_snow', 'WT_BLIZZARD': 'wx_blizzard'}
@@ -911,8 +990,14 @@ class Spotter:
         standing = bool(snap.get('standing'))
         # (standing mid-stage, no finish: their run is over, the relay keeps the car where it stopped; the TV test, 1 Dec
         # 2026: a car stopped at 12 % then "No one on the stage", nothing about its end)
-        if standing and not c.get('standing') and not first and not c['fin'] and fin_none(snap) and \
-                0.02 < c['prog'] < 0.95 and not told.get('retired'):
+        # (...but only once it has stood RETIRE_STAND_S: a driver's game paused, or a spin, sends the car standing too, and
+        # "That's the end of their run" came before the car drove on to a finish, the TV watch of 2 Dec 2026)
+        if standing and not c.get('standing'):
+            c['stand_at'] = None if first else now
+        elif not standing:
+            c['stand_at'] = None
+        if standing and c.get('stand_at') is not None and now - c['stand_at'] >= RETIRE_STAND_S and not c['fin'] \
+                and fin_none(snap) and 0.02 < c['prog'] < 0.95 and not told.get('retired'):
             told['retired'] = now
             out.append('retired')
         c['standing'] = standing
@@ -976,7 +1061,10 @@ class Spotter:
             old = next((h for h in hist if now - h[0] <= self.STOP_S + 0.05), None)
             if old is not None and old[2] is not None and now - old[0] >= self.STOP_S - 0.05:
                 moved = ((pose[0] - old[2][0]) ** 2 + (pose[2] - old[2][2]) ** 2) ** 0.5
-                if moved < self.STOP_M and clock - old[1] >= self.STOP_CLOCK_MS and prog > 0.005:
+                # (not in the stage's last metres: the car braking to the stop control after the line, its finish not
+                # come yet, was "OH MY GOODNESS! Halted!" and a crash replay, then "A strong top ten finish!": the TV
+                # watch of 3 Dec 2026)
+                if moved < self.STOP_M and clock - old[1] >= self.STOP_CLOCK_MS and 0.005 < prog < STOP_END_PROG:
                     if c['stop'] is None:
                         c['stop'] = {'at': now, 'long': False}
                         if now - told.get('reset', -1e9) > 4.0:
@@ -1248,8 +1336,12 @@ class Booth:
         n = self.now_line
         if n is None or now > n['until'] + CAPTION_LINGER_S:
             return None
-        return {'text': n['line']['t'], 'voice': n['line'].get('v') or 'lead',
-                'label': self.bank.label(n['line'].get('v')) if self.bank is not None else 'COMMENTARY'}
+        x = n['line']
+        label = self.bank.label(x.get('v')) if self.bank is not None else 'COMMENTARY'
+        if x.get('t2'):                              # (two at once, one clip: record.mix) "DAVID & AVA", both lines
+            return {'text': '%s / %s' % (x['t'], x['t2']), 'voice': x.get('v') or 'lead',
+                    'label': '%s & %s' % (label, self.bank.label(x.get('v2')) if self.bank is not None else '')}
+        return {'text': x['t'], 'voice': x.get('v') or 'lead', 'label': label}
 
     def stop(self):
         if self.player is not None:
@@ -1267,6 +1359,8 @@ class Booth:
                 lines = [x for x in lines if not LIVE_WORD.search(x.get('t') or '')] or lines
             if item.get('then') in OPEN_ASK_FOR:            # (her answer not written for a question: an open one)
                 lines = [x for x in lines if x.get('t') in OPEN_ASKS] or lines
+            if item['event'] in ('colour_split_down', 'split_time_down'):      # (fits the gap: B1)
+                lines = [x for x in lines if split_tone_ok(x.get('t'), vals.get('GAP'))] or lines
             if item['event'] == 'colour_ask':
                 lines = [x for x in lines if x.get('t') in ASK_PREDICT or x.get('t') in ASK_OWN_ANSWER] or lines
             elif item['event'] == 'lead_answer':
@@ -1284,20 +1378,15 @@ class Booth:
             can = [x for x in lines if slots_of(x) <= {k for k, v in vals.items() if v is not None}]
             line = pick(can, self.history, self.rnd)
         if line is None:
-            return False
+            return self._skip(item, now)
         path, ms = line.get('path') or (self.bank.path(line) if self.bank is not None else None), line.get('ms') or 2500
         if line.get('parts') and self.bank is not None:
             made = compose(self.bank, line, vals, self.rnd)
             if made is None:                                 # (its number can't be said now: another line of it)
-                if item.get('line') is not None or item.get('rest'):
-                    return False
-                rest = [x for x in self.bank.by_event.get(item['event']) or () if not x.get('parts')]
-                line = pick(rest, self.history, self.rnd)
+                line, made = self._instead(line, item, vals)
                 if line is None:
-                    return False
-                path, ms = self.bank.path(line), line.get('ms') or 2500
-            else:
-                path, ms = made
+                    return self._skip(item, now)
+            path, ms = made
         if self.player is not None and path:
             self.player.play(path, volume)
         if self.history is not None:
@@ -1316,17 +1405,22 @@ class Booth:
             if item['event'] not in ('cut_in',) and not item['event'].startswith(('resume_', 'laugh_')):
                 self._keep_cut(now)                      # (gone back to after: _resume)
             self.pending = [p for p in self.pending if p['event'] != 'scene']
+        if item['event'] in HALT_EVENTS:                 # (a "save" or a trend waiting: said after, it contradicts)
+            # ("Oh man! The car's not moving!" then "Big slide! Big save!", queued a tick before: the TV watch of 4 Dec)
+            self.pending = [p for p in self.pending if p['chain'] or p['event'] not in DRIVING_ON_EVENTS]
         if item.get('rest'):                             # (the chat's next line, straight after)
             ev_next = item.get('rest_event') or 'scene'
             self.push(ev_next, now, prio=item['prio'], chain=True, exp=exp + 4.0, line=item['rest'][0],
                       rest=item['rest'][1:], rest_event=ev_next, vals=item.get('vals'))
             return True
         if item['event'] == 'reporter':                  # (the reporter on the stage handed back: a word from the booth)
-            if self.rnd.random() < 0.85:
+            # (not after the booth's word on a team radio: "Thanks for the message!" then "Thanks for that! Great stuff
+            # from the stage!", two thanks in a row, the TV watch of 4 Dec 2026)
+            if line.get('e') != 'radio_react' and self.rnd.random() < 0.85:
                 self.push('reporter_thanks', now, prio=item['prio'], chain=True, exp=exp)
             return True
         if item['event'] == 'scene':                     # (its last line: the other one laughs, now and then)
-            if self.rnd.random() < SCENE_LAUGH_P:
+            if self.rnd.random() < SCENE_LAUGH_P and self._scene_is_fun(line):
                 self._laugh_at(line, now, item['prio'], exp)
             return True
         if item.get('then'):                             # (David asked her: Ava answers)
@@ -1361,6 +1455,42 @@ class Booth:
                 self._laugh_at(line, now, p, exp)
         return True
 
+    def _instead(self, line, item, vals):
+        """A line with a number that can't be said now (the number unknown, or a clip of it missing): another line of
+        the same kind that can, else of INSTEAD's kind ("Jimmie's found a driver who did {TIME}!" -> "Over to Jimmie!").
+        -> (line, (path, ms)) or (None, None)."""
+        for ev in (line.get('e'), item['event'], INSTEAD.get(line.get('e'))):
+            others = [x for x in (self.bank.by_event.get(ev) or ()) if x.get('id') != line.get('id')] if ev else []
+            self.rnd.shuffle(others)
+            others.sort(key=lambda x: self.history.when.get(x['id'], 0) if self.history is not None and
+                        hasattr(self.history, 'when') else 0)
+            for x in others[:12]:
+                if not x.get('parts'):
+                    return x, (self.bank.path(x), x.get('ms') or 2500)
+                made = compose(self.bank, x, vals, self.rnd)
+                if made is not None:
+                    return x, made
+        return None, None
+
+    def _skip(self, item, now):
+        """A line of a chain that can't be said (its number not sayable now, none left to pick): the rest of the chain
+        goes on without it (it was dropped with it: Jimmie named a driver, then nothing, their voice message never
+        played, the user, 2 Dec 2026). -> False (nothing said now)."""
+        rest = item.get('rest')
+        if rest:
+            ev_next = item.get('rest_event') or 'scene'
+            self.push(ev_next, now, prio=item['prio'], chain=True, exp=12.0, line=rest[0], rest=rest[1:],
+                      rest_event=ev_next, vals=item.get('vals'))
+        return False
+
+    def _scene_is_fun(self, line):
+        """A chat with a joke in it: someone in it laughs already ("Hahaha!"). A serious one (how sim racers train) had
+        "Ha! That's terrible!" after it, the TV watch of 3 Dec 2026. Scenes don't say otherwise what they are."""
+        s = (getattr(self.bank, 'scenes', None) or {}).get(line.get('sc')) if self.bank is not None else None
+        if not s:
+            return True                                  # (not known: as before)
+        return any(LAUGHING.match(x.get('t') or '') or LAUGHING.match(x.get('t2') or '') for x in s['lines'])
+
     def _laugh_at(self, line, now, prio, exp):
         """The other one laughing at this line (not at a laugh)."""
         if LAUGHING.match(line.get('t') or ''):
@@ -1387,6 +1517,13 @@ class Booth:
         self.pending = [p for p in self.pending if p['exp'] > now]
         if not self.pending:
             return None
+        # Jimmie's interview or a team radio under way: its next line before anything else (a stop, a finish, a scream
+        # about another car came in the middle of it and the rest was lost: "OHHH, THAT'S NOT GOOD!" between his
+        # question and the driver's answer, the TV watch of 2 Dec 2026, C3)
+        if (self.now_line or {}).get('event') in REPORTER_EVENTS:
+            held = [p for p in self.pending if p['chain'] and p['event'] in REPORTER_EVENTS]
+            if held:
+                return min(held, key=lambda p: p['at'])
         # most important first; a follow-up of the line just said before anything as important; then the oldest
         self.pending.sort(key=lambda p: (-p['prio'], not p['chain'], p['at']))
         return self.pending[0]
@@ -1404,7 +1541,9 @@ class Booth:
             self.last_end = now
             self.pending.remove(top)
             # Ava (or the two chatting) cut off: "Sorry Ava, hold that thought!", then what happened
-            if (cur['event'] == 'scene' or cur.get('voice') == 'colour') and not top['event'].startswith('scream') and \
+            # (not for TV's move: "Wait, wait, look at this!" then "Let's go to the other stage", 3 Dec 2026)
+            if (cur['event'] == 'scene' or cur.get('voice') == 'colour') and \
+                    not top['event'].startswith('scream') and top['event'] != 'tv_move' and \
                     self.rnd.random() < CUT_IN_P and \
                     now - self.last_said.get('cut_in', -1e9) > CUT_IN_GAP_S and \
                     (self.bank is None or self.bank.has('cut_in')):
@@ -1479,7 +1618,7 @@ class Booth:
             for k, ev in enumerate(head + rest[:self.rnd.choice((1, 2))]):
                 self.push(ev, now + 0.001 * k, prio=2, exp=EXPIRE['intro'])
         mv = view.get('move')
-        if mv and mv != self.move_to:
+        if mv and move_key(mv) != move_key(self.move_to):
             self.push('tv_move', now)
         self.move_to = mv
         car = view.get('car') or {}
@@ -1527,7 +1666,8 @@ class Booth:
                     self.push(pe, now, prio=PRIO[ev] - 1, exp=8.0)
                     continue
                 self.push(ev, now)
-                if gap is not None and self.rnd.random() < TIME_SAID_P:     # ("Two point three seconds down here")
+                untold = gap is not None and gap >= SPLIT_BIG_GAP_MS and getattr(self.bank, 'lang', 'en') != 'en'
+                if gap is not None and not untold and self.rnd.random() < TIME_SAID_P:   # ("Two point three seconds down")
                     self.push(('split_time_up' if gap < 0 else 'split_time_down') if self.rnd.random() < 0.6 else
                               ('colour_split_up' if gap < 0 else 'colour_split_down'), now + 0.001,
                               prio=PRIO[ev] - 1, chain=True, exp=8.0, vals={'GAP': gap})
@@ -1539,8 +1679,13 @@ class Booth:
             else:
                 self.push(ev, now, vals=fin_vals)
         page = view.get('studio')
-        if page != self.studio_page and page:
+        # (a page come up again after a car at its start line took the screen a moment, and back: not talked through
+        # again; the lines page was called seven times in three minutes, "Look at the line Bughuul takes here", the TV
+        # watch of 3 Dec 2026. A page not on a while, or the next one: said)
+        pages = self.__dict__.setdefault('_pages_said', {})
+        if page != self.studio_page and page and now - pages.get(page, -1e9) >= STUDIO_PAGE_AGAIN_S:
             self._page_at = now
+            pages[page] = now
             self._studio_page(page, view, now)
         self.studio_page = page
         shot = view.get('shot')
@@ -1592,7 +1737,10 @@ class Booth:
                 if ev and ev.startswith('carx_'):
                     self._carx_at = now
             elif car and car.get('pre'):
-                ev = 'colour_intro'
+                # (a car at its start line: Ava's word on the stage ahead, once a while; a car stood there minutes had
+                # her intro every 14 s, ten in a row: the TV watch, 3 Dec 2026)
+                ev = 'colour_intro' if now - self.last_said.get('colour_intro', -1e9) > PRE_INTRO_GAP_S else \
+                    self.weighted(QUIET_STUDIO)
             elif view.get('studio'):
                 ev = self.weighted(QUIET_STUDIO)
             else:                                       # ("No one on the stage": not over a car stood still on it)
@@ -1685,7 +1833,7 @@ class Booth:
         self._cut = None
         if now - cut['at'] > RESUME_WITHIN_S:
             return False
-        v = cut['lines'][0].get('v') or 'lead'
+        v = _resume_voice(self.bank, cut['lines'])
         ev = {'colour': 'resume_colour', 'reporter': 'resume_reporter'}.get(v, 'resume_lead')
         if self.bank is not None and self.bank.has(ev):
             self.push(ev, now, prio=4, exp=6.0, rest=cut['lines'], rest_event='scene')
@@ -1753,7 +1901,9 @@ class Booth:
         """The driver of the car followed named while it drives: once NAME_DRIVE_FIRST_S after it was picked up,
         then every NAME_DRIVE_EVERY_S while it drives on; David's 'drive' line or Ava's 'cdrive' (names.py). Waits for
         a quiet moment (nothing important waiting, no chat on), and never right after their name was said. -> pushed."""
-        if self.bank is None or not car or car.get('pre') or car.get('standing') or self.replay:
+        # (not past the finish: "なぽりたん is making this look easy" after "Across the line. Not their day", TV 3 Dec 2026)
+        if self.bank is None or not car or car.get('pre') or car.get('standing') or self.replay or \
+                car.get('fin_ms') is not None:
             self._drive_key = None
             return False
         key = str(car.get('sid') or car.get('name') or '')
@@ -1808,6 +1958,12 @@ class Booth:
             key = str(c.get('sid') or c.get('name') or '')
             if c['role'] == 'board' and now - said.get(key, -1e9) < STUDIO_NAME_GAP_S:
                 continue                                 # (an extra name, not one just said)
+            # (a driver has one recorded line a kind: "Top of the pile today, Rob Russo" heard four times in eleven
+            # minutes between cars, the TV watch of 3 Dec 2026; the same one not again within STUDIO_ROLE_GAP_S)
+            roles = self.__dict__.setdefault('name_role_at', {})
+            if now - roles.get((key, c['role']), -1e9) < STUDIO_ROLE_GAP_S:
+                continue
+            roles[(key, c['role'])] = now
             said[key] = now
             names += 1
             seq.append(('name_' + c['role'], own, None))
@@ -1845,6 +2001,11 @@ class Booth:
             return False
         said[key] = now
         self.push('name_' + kind, now, prio=prio, line=own)
+        # (a Twitch subscriber of ACR DAILY: said after their name, now and then: the user, 3 Dec 2026, "Record
+        # additional lines to say "...twitch subscriber"")
+        if car.get('sub') and self.bank.has('twitch_sub') and \
+                now - self.last_said.get('twitch_sub', -1e9) >= TWITCH_SUB_GAP_S and self.rnd.random() < TWITCH_SUB_P:
+            self.push('twitch_sub', now + 0.001, prio=prio, chain=True, exp=12.0)
         return True
 
     def _scream(self, ev, now):
@@ -1856,6 +2017,8 @@ class Booth:
             return
         if any(p['event'].startswith('scream') for p in self.pending) or self.rnd.random() >= chance:
             return
+        if any(p['event'].startswith('welcome') for p in self.pending):   # (TV opened on a split: "OH YES! FASTEST!"
+            return                                       # before "Welcome to ACR Daily TV", the TV watch of 3 Dec 2026)
         self.push(kind, now, exp=3.0)
 
     # ---- the two chatting
@@ -1906,6 +2069,21 @@ class Booth:
         out |= {x for x in (season_of(t), day_of(t)) if x}
         return out
 
+    def _wrong_day(self, s):
+        """A chat that says what day or time it is, said on another (the viewer's calendar and clock): "It's only
+        Tuesday." on a Wednesday, a Halloween costume in December, "Good morning, Jimmie! Four coffees before nine?" at
+        7 pm (the TV watch of 2 Dec 2026, E). The stage's own time of day stays for lines about the road."""
+        t = self.today()
+        text = '\n'.join(_said(x) for x in s['lines'])
+        for m in WEEKDAY_WORD.finditer(text):
+            if WEEKDAYS.index((m.group(1) or m.group(0)).lower()) != t.tm_wday:
+                return True
+        if HALLOWEEN_WORD.search(text) and season_of(t) != 'halloween':
+            return True
+        if MORNING_WORD.search(text) and not 4 <= t.tm_hour < 12:
+            return True
+        return False
+
     def heard_scene(self, sc):
         """That chat heard before (by anyone on this PC, any day): its running joke may come back."""
         s = self.bank.scenes.get(sc) if self.bank is not None and sc else None
@@ -1935,8 +2113,9 @@ class Booth:
         fit = [s for s in self.bank.scenes.values() if s['when'] in ctx and s['lines'] and
                (not s.get('after') or self.heard_scene(s['after'])) and
                all(slots_of(x) <= known for x in s['lines']) and      # (a chat saying a time: only with it known)
-               not (self.replay and any(LIVE_WORD.search(x.get('t') or '') for x in s['lines'])) and
-               not (getattr(self, 'ranked_on', False) and any(DAILY_WORD.search(x.get('t') or '') for x in s['lines']))]
+               not (self.replay and any(LIVE_WORD.search(_said(x)) for x in s['lines'])) and
+               not (getattr(self, 'ranked_on', False) and any(DAILY_WORD.search(_said(x)) for x in s['lines'])) and
+               not self._wrong_day(s)]
         if not fit:
             return False
         own = [s for s in fit if s['when'] != 'any']     # (one made for this moment, more often than not)
@@ -1974,6 +2153,21 @@ class Booth:
         return any(wall - when.get(x['id'], 0.0) >= CARX_FRESH_S for x in lines)
 
 
+def _resume_voice(bank, lines):
+    """Who says "as I was saying" going back to a cut chat: whoever speaks next in it if they had spoken in it already,
+    else whoever spoke last before the cut (Jimmie's "As I was saying" before he had said a word: Ava had asked him a
+    question from the Twitch chat, TV 3 Dec 2026)."""
+    nxt = lines[0].get('v') or 'lead'
+    s = bank.scenes.get(lines[0].get('sc')) if bank is not None and getattr(bank, 'scenes', None) else None
+    ids = [x.get('id') for x in (s or {}).get('lines') or ()]
+    if lines[0].get('id') not in ids:
+        return nxt
+    before = s['lines'][:ids.index(lines[0].get('id'))]
+    if not before or any((x.get('v') or 'lead') == nxt for x in before):
+        return nxt
+    return before[-1].get('v') or 'lead'
+
+
 def _held_at_first(d, now):
     """A car just joined, its playback's clock still before the first sample that came (livelink's broadcast delay
     behind, with nothing older to play): drawn standing on that sample meanwhile. Not a REPLAY's (no trace)."""
@@ -1986,6 +2180,15 @@ def _held_at_first(d, now):
     except Exception:
         return False
     return c is not None and c < first
+
+
+def _is_sub(w, d):
+    """The driver a Twitch subscriber of ACR DAILY now (ig_watch.who_facts: their look)."""
+    try:
+        from .ig_watch import who_facts
+        return bool(who_facts(w, getattr(d, 'name', ''), getattr(d, 'sid', None))['sub'])
+    except Exception:
+        return False
 
 
 def view_of(w, now):
@@ -2041,6 +2244,7 @@ def view_of(w, now):
         'pose': m[0] if m else None, 'vy': m[1][1] if m else None,
         'held': _held_at_first(fol, now),
         'splits': w.splits_of(fol, now), 'place_of': w.running_place,
+        'sub': _is_sub(w, fol),
     }
     # the others on the stage now, for a battle on the clock (Booth._battle): their gap to the day's #1 where they are
     rivals = []
@@ -2065,6 +2269,25 @@ def app_lang():
         return i18n.lang()
     except Exception:
         return 'en'
+
+
+PREFETCH = False                 # (app.main: the running app fetches its pack at once; prefetch)
+
+
+def prefetch(a):
+    """The commentary's pack fetched as soon as the app starts (an update starts the new version, whose packs.json names
+    the new pack): in the background, not on the first TV watch any more (the user, 2 Dec 2026: "The commentators pack
+    should be downloaded immediately while updating the app, not while clicking TV mode"). Not with SETTINGS'
+    commentary off; asked again each minute (a failed download tried again after PACK_RETRY_S; commentary turned on).
+    Only in the running app (app.main sets PREFETCH): never from the tests' apps."""
+    if not PREFETCH:
+        return
+    try:
+        s = getattr(a, 's', {}) or {}
+        if opts(s).get('on', True):
+            lang_of_app(s)
+    except Exception:
+        pass
 
 
 def wanted_lang(s=None):
@@ -2243,7 +2466,7 @@ def pack_note(code=None, s=None):
             return _('Commentary: downloading (%d%% of %d MB).') % (int(100 * (s.get('progress') or 0)), mb)
         if s['state'] == 'failed':
             return _("Commentary: couldn't download it (%s). Trying again later.") % (s.get('error') or '?')
-        return _('Commentary: downloaded the first time you watch TV (%d MB).') % mb
+        return _('Commentary: downloaded when ACR Daily starts, with commentary on (%d MB).') % mb
     if s['state'] == 'ready':
         return _('Commentary in your language: ready.')
     if s['state'] == 'downloading':
@@ -2252,7 +2475,7 @@ def pack_note(code=None, s=None):
     if s['state'] == 'failed':
         return _("Commentary in your language: couldn't download it (%s). Trying again later; English until then.") % (
             s.get('error') or '?')
-    return _('Commentary in your language: downloaded the first time you watch (%d MB).') % mb
+    return _('Commentary in your language: downloaded when ACR Daily starts, with commentary on (%d MB).') % mb
 
 
 def booth(a=None):
@@ -2323,9 +2546,10 @@ def tick(ig, now=None):
         started = b.started
         b.stop()
         b.reset(session)
-        from .tvshow import director                     # (another stage: its own replays, its own runs)
-        director.stop(None)
-        director.runs.clear()
+        from .tvshow import director                     # (another stage: its own replays; the runs seen kept while
+        director.stop(None)                              # TV is on, by stage: back on one, its replays again, the
+        if not getattr(w, 'tv', False):                  # user, 3 Dec 2026; ig_tv's start / stop forget them)
+            director.forget()
         b.started = now if fresh else started
     b.banter = o['banter']
     r = getattr(w, 'replay', None)
@@ -2336,10 +2560,23 @@ def tick(ig, now=None):
         if b.speaking(now) or b.pending:
             b.stop()
         return
-    from . import broadcastfeed
-    if broadcastfeed.talking(now):                       # (the stream overlay's own voice: it goes first)
-        if b.speaking(now):
-            b.stop()
+    if view.get('move') is not None and r is None:
+        # (TV moving to the other daily: "We're moving" once, then nothing till the other stage is up; no chat, no
+        # studio's page, no replay, no reporter: the user, 3 Dec 2026, "When its moving, say "we're moving" and stay
+        # silent. Dont talk")
+        if b.speaking(now) and (b.now_line or {}).get('voice') == 'radio':
+            # (a driver's team radio playing: to its end, then "we're moving"; the move cut it off or talked over it,
+            # "Nobody here. Off to the other stage we go." 7 s into a message, the TV watch of 2 Dec 2026, C2)
+            b.pending = [p for p in b.pending if p['event'] == 'tv_move']
+            return
+        if move_key(view['move']) != move_key(b.move_to):
+            b.move_to = view['move']
+            b.pending = []
+            b.push('tv_move', now)
+        else:
+            b.pending = [p for p in b.pending if p['event'] == 'tv_move']
+        b.step(now, o['volume'])
+        b.pending = [p for p in b.pending if p['event'] == 'tv_move']   # (nor what follows it: Ava's answer)
         return
     from .tvshow import director
     if getattr(w, 'tv', False):                          # (TV's replays: a moment again, slowed down; a run looked back at)
@@ -2347,7 +2584,10 @@ def tick(ig, now=None):
         r = getattr(w, 'replay', None)
         from .tvshow import reporter                     # (the reporter on the stage; the drivers' poll)
         reporter.tick(a, w, b, now)
-    if r is not None and getattr(r, 'tv_clip', False):   # (a TV replay on: its own lines, said as it plays)
+    clip = getattr(director, 'clip', None) if getattr(w, 'tv', False) else None
+    if (r is not None and getattr(r, 'tv_clip', False)) or (clip is not None and r is None and not clip.cut_back):
+        # (a TV replay on: its own lines, said as it plays; also from its start to its cut, the wipe in: the studio's
+        # page was called in that moment and said over the replay, the TV watch of 3 Dec 2026)
         b.replay = True
         b._clip_on = True
         b.step(now, o['volume'])

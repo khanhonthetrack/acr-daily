@@ -141,6 +141,40 @@ local function paused(t)
     return pause.on
 end
 
+-- the game's own replay or Photo Mode on screen: the displays hidden there unless the app says keep them (hud.replay;
+-- DashimakiG's suggestion, 3 Dec 2026). Only these few page classes are looked up, twice a second.
+local PAGES = {"WB_ReplayPage_C", "WB_PhotomodePage_C", "WB_Photo_Page_C"}
+local page = {on = false, at = -1, said = nil}
+local function shown(w)
+    if not (w and w:IsValid()) then return false end
+    local ok, v = pcall(function()
+        if not w:IsVisible() then return false end
+        if w:IsInViewport() then return true end
+        local p = w:GetParent()
+        return p ~= nil and p:IsValid() and p:IsVisible()
+    end)
+    return ok and v == true
+end
+local function game_page(t)
+    if t - page.at < 0.5 then return page.on end
+    page.at = t
+    local on = nil
+    for _, cls in ipairs(PAGES) do
+        local ok, all = pcall(FindAllOf, cls)
+        if ok and all then
+            for _, w in ipairs(all) do
+                if shown(w) then on = cls break end
+            end
+        end
+        if on then break end
+    end
+    if on ~= page.said then
+        page.said = on
+        print("[ACRDaily hud] game page: " .. tostring(on) .. "\n")
+    end
+    page.on = on ~= nil
+    return page.on
+end
 -- ---------------------------------------------------------------------- motion
 -- each display comes in and goes out: v eases 0 -> 1 (in) or 1 -> 0 (out), drawn as its opacity and a slide
 local function anim(dx, dy, in_s, out_s)
@@ -746,6 +780,9 @@ local function keys(A, cd, t)
         return
     end
     A.click_was = pressed
+    -- (a key no card here takes: kept for the post-race interview over the stage, appui.lua: its comment key, the old
+    -- card's F9, records or opens its box; the user, 2 Dec 2026)
+    if k and not cd then _G.ACRDAILY_FREEKEY = {k = k, at = os.clock()} end
     if not (k and cd) then return end
     local what = key_of(cd, k)
     if what == "drive" then
@@ -1131,8 +1168,14 @@ function tick(t)
         f = nil
     end
     local fresh = last_new_t and t - last_new_t < STALE_S and data
+    if fresh and (data.hud or {}).replay ~= "show" and game_page(t) then fresh = nil end
     if ui and not (ui.w:IsValid() and ui.w:IsInViewport()) then           -- (a stage loaded: the viewport emptied)
         ui = nil
+    end
+    if not fresh or paused(t) or not ui then     -- (no card drawn: a key pressed is the interview's to take, keys())
+        local k = rawget(_G, "ACRDAILY_KEY")
+        _G.ACRDAILY_KEY = nil
+        if k then _G.ACRDAILY_FREEKEY = {k = k, at = os.clock()} end
     end
     if not fresh or paused(t) then
         if ui and ui.on then

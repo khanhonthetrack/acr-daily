@@ -44,14 +44,15 @@ TICK_MS = 100
 NAV_MS = 30                             # the wheel / pad looked at this often while the pages are on screen
 KEY_LATER_MS = 60                       # a wheel's arrow sent as a key this long after its press (appui.lua focus_guard)
 STATUS_S = 15.0                         # the app's status line shown over the pages this long after it changed
-QUIZ_W, QUIZ_BOTTOM = 860, 120          # the post-race interview over the stage: its width, its bottom off the screen's
-                                        # (bottom right: the game's results table is on the left, its buttons under it)
+QUIZ_W, QUIZ_TOP = 860, 150             # the post-race interview over the stage: its width, its top off the screen's
+                                        # (top left, under the timer, where the comment card was: the user, 2 Dec 2026,
+                                        # "make post race interview window on the left as before, not on the right")
 
 # the app's own nav (tabsui.NAV: RANKED in the builds that have it), then its icons as words
 # (the user, 22 Nov 2026: EVENTS (the dailies and the time trials, two sub-tabs: ig_events.py), RANKED, ONLINE RALLIES
 # (championships, 1V1s, cups), WATCH (everyone on a stage now), COMMUNITY)
 TABS = (('home', _('HOME')), ('events', _('EVENTS'))) + (
-    (('live', _('RANKED')),) if liverally.ON else ()) + (
+    (('live', _('MULTIPLAYER')),) if liverally.ON else ()) + (
     ('comp', _('ONLINE RALLIES')), ('watch', _('WATCH')), ('replay', _('REPLAY')), ('community', _('COMMUNITY')),
     ('inbox', _('INBOX')), ('profile', _('PROFILE')), ('settings', _('SETTINGS')))
 # each tab's page (ig_<name>.py); 'daily' and 'tt' are EVENTS' sub-tabs, each its own page still
@@ -260,6 +261,9 @@ class InGameApp:
         if getattr(app, 'casual', None) is None:     # CASUAL, up to four (casual.py, ig_casual.py)
             from .casual import Casual
             app.casual = Casual(app)
+        if getattr(app, 'hardcore', None) is None:   # REMIX, the hardcore daily (hardcore.py, ig_daily.py's 3rd card)
+            from .hardcore import Hardcore
+            app.hardcore = Hardcore(app)
 
     # ---- what a page has to hand
     def mem(self, tab):
@@ -356,7 +360,7 @@ class InGameApp:
             self.event(what, rest)
         self.drives.check(now)
         self._dialog_upkeep()
-        for name in ('copilot', 'casual'):          # (COPILOT and CASUAL: my lobby, its link and voice)
+        for name in ('copilot', 'casual', 'custom_crew'):   # (COPILOT, CASUAL, a CUSTOM crew: its link and voice)
             cp = getattr(self.app, name, None)
             if cp is not None:
                 try:
@@ -460,7 +464,7 @@ class InGameApp:
             from . import questionnaire
             q = questionnaire.stage_panel(self.app, self._quiz_kit()) if not self._in_menus() else None
             if q is not None:
-                quiz = col(sp(fill=1), row(sp(fill=1), size(q, w=QUIZ_W), sp(w=24)), sp(h=QUIZ_BOTTOM), fill=1)
+                quiz = col(sp(h=QUIZ_TOP), row(sp(w=24), size(q, w=QUIZ_W), sp(fill=1)), sp(fill=1), fill=1)
         except Exception as e:
             from . import waiting
             waiting.note('interview overlay: %r' % (e,))
@@ -481,6 +485,10 @@ class InGameApp:
         menus = self._in_menus()
         if not menus:
             w.on_stage = True
+        elif getattr(w, 'on_stage', False) and callable(getattr(w, 'passing', None)) and w.passing(time.monotonic()):
+            w.on_stage = False                          # (TV's NEXT STAGE to the other daily: the game between its
+                                                        # stages, not WATCH left; it ended TV, nothing said or shown
+                                                        # on the next stage: the user, 3 Dec 2026)
         elif getattr(w, 'on_stage', False):             # (left the stage: WATCH is over)
             w.stop()
             w.on_stage = False
@@ -558,6 +566,8 @@ class InGameApp:
             what, _sep2, n = arg.partition(':')
             if what == 'pick' and n.isdigit():
                 questionnaire.pick(self.app, int(n))
+            elif what == 'rate' and n.isdigit():  # (the stage's score, 1 to 10: questionnaire.rate)
+                questionnaire.rate(self.app, int(n))
             elif what == 'next':                  # (the answer picked: on to the comment box)
                 questionnaire.next_step(self.app)
             elif what == 'back':
@@ -571,6 +581,8 @@ class InGameApp:
                 questionnaire.tab(self.app, n)
             elif what in ('rec', 'play', 'redo'):  # (its voice message: record / stop, listen as team radio, again)
                 questionnaire.voice(self.app, what)
+            elif what == 'hot':                   # (the comment key over the stage: appui.lua, questionnaire.hotkey)
+                questionnaire.hotkey(self.app)
         elif kind == 'card':                      # the card up, on the pages (card_bar): SEND, DRIVE, CLOSE
             card = self._card()
             if card is not None and arg in ('comment', 'drive', 'close'):
@@ -837,7 +849,7 @@ class InGameApp:
                           'cancel' if self.dialog else 'prep.start' if self.prep else 'tab:' + self.head_tab()),
                 'cmd': self.cmd, 'prep': bool(self.prep), 'overlay': self.stage_overlay(),
                 # (COPILOT: a crew's stage on, the game's own co-driver kept off: main.lua codriver_off)
-                'copilot': 1 if any(getattr(getattr(self.app, n, None), 'mod_on', lambda: False)() for n in ('copilot', 'casual')) else 0,
+                'copilot': 1 if any(getattr(getattr(self.app, n, None), 'mod_on', lambda: False)() for n in ('copilot', 'casual', 'custom_crew')) else 0,
                 'chat': self._chat_on_stage,       # (RANKED's chat over the stage: T opens the mod's box to write)
                 'quiz': self._quiz_state(),        # (the interview over the stage: its TYPE opens that box for it)
                 # (an event without driving aids, its run on the start line: the mod switches them off, main.lua)

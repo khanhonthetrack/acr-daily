@@ -1,7 +1,14 @@
 # Voice messages (the post-race interview)
 
-After a run, the app's POST-RACE INTERVIEW has three tabs: a question, a voice message and a line of text. This page
-says what happens to the voice message. The app's voice tab only says "Record your impressions for TV".
+After a daily or a ranked stage, the app's POST-RACE INTERVIEW is one window with three steps, one after
+the other: 1 OF 3 a question (NEXT), 2 OF 3 a voice message (NEXT, recorded or not), 3 OF 3 a line of text (SEND).
+Every driver of the same daily (or the same ranked stage) gets the same question, so TV's poll adds them up.
+After any other event's stage there is only the line of text. This page says what happens to the voice message. The
+app's voice step only says "Record your impressions for TV".
+
+Over the stage the interview sits top left, under the timer. The comment key (F9, or the one picked in SETTINGS › Timer
+› Keys in the game; a wheel's COMMENT button too) records or stops the voice message, or, on the text tab, opens the box
+to type in.
 
 ## Recording
 
@@ -14,6 +21,7 @@ says what happens to the voice message. The app's voice tab only says "Record yo
 
 - On ACR DAILY TV, for everyone watching that daily, as team radio: Jimmie, the reporter at the stage, introduces it, and
   the card shows your name, flag, team and the daily.
+- A ranked stage's: on RANKED TV, for everyone watching that stage, the same way.
 - If you watch TV within 10 minutes of sending it, yours is played to you first.
 - A message can be hidden by the admin (`/api/admin/comments`): it is then never played again.
 
@@ -25,7 +33,7 @@ The server code is `server/src/comments.js` (`COMMENT_VOICE`, `voiceCleanup`):
 | --- | --- |
 | A daily | As soon as the daily is over (midnight UTC). It is refused and no longer served from then, and removed by the cron within 5 minutes. |
 | A time trial stage | When its week is over. |
-| Anything else (a league stage) | Three days after it was sent. |
+| A ranked stage | Three days after it was sent. |
 
 Apps that played it keep a team-radio copy in `%APPDATA%\ACR Daily\commentary-radio` (overwritten as new messages come).
 

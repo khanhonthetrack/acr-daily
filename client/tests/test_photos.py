@@ -19,6 +19,7 @@ PARTS += ('replay', 'codriver')          # (26 Nov 2026: the REPLAY tile, a TV h
 # (Oxmod's Thierache stages: in-game screenshots of his stages, credited to him, 25 Nov 2026)
 SCREENSHOTS = ('thierache', 'chemin-erables')
 PARTS += SCREENSHOTS
+PARTS += ('remix',)                      # (REMIX's card: the website's banner, five remixed stages, 3 Dec 2026)
 RALLIES = ('Monte Carlo', 'Greece', 'Alsace', 'Wales', 'Livigno')
 FREE = ('CC0 1.0', 'CC BY 2.0', 'CC BY 3.0', 'CC BY 4.0', 'Public domain')
 SHARE_ALIKE = {'community': 'CC BY-SA',   # (the photos under share-alike: COMMUNITY's and REPLAY's (26 Nov 2026, cropped,
