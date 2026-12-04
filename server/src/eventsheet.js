@@ -94,7 +94,7 @@ export const COLUMNS = [
   { key: 'respawn', head: 'Manual respawn', modes: MODES, width: 10, list: 'onoff', aliases: ['respawn'],
     help: 'on: a driver can respawn by hand. off: a stuck driver retires.', def: 'on' },
   { key: 'assists', head: 'Driving aids', modes: MODES, width: 10, list: 'assists', values: ASSISTS, aliases: ['assists', 'aids', 'drivingassists'],
-    help: "any: each driver's choice. off: no ABS, traction control or starting handbrake assist.", def: 'any' },
+    help: "any: each driver's choice. off: no ABS or traction control (starting handbrake assist allowed).", def: 'any' },
   { key: 'hardcore', head: 'Hardcore', modes: MODES, width: 9, list: 'yesno', aliases: ['hardcoremode'],
     help: "yes: the game's Hardcore Mode, which locks damage, wear, failures and penalties at realistic.", def: 'no' },
   { key: 'retire', head: 'Retire (min)', modes: MODES, width: 9, number: [0, LIMITS.retireMinutes], aliases: ['retiremin', 'retiremins', 'retireminutes', 'retirement', 'dnf'],

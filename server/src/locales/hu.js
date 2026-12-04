@@ -1,6 +1,6 @@
 // hu: the website's and the API's words (tools/i18n/extract.py check). English -> hu.
 export default {
- "No ABS, traction control or starting handbrake assist": "ABS, kipörgésgátló és kézifékes rajtsegéd nélkül",
+ "No ABS or traction control": "ABS és kipörgésgátló nélkül",
  "{0}h {1}m {2}s": "{0} ó {1} p {2} mp",
  "First finish": "Első célba érés",
  "Finish a daily.": "Teljesíts egy napi szakaszt.",
@@ -2034,7 +2034,7 @@ export default {
  "On: damage, wear, failures and penalties at Realistic": "Be: sérülés, kopás, meghibásodások és büntetések Realisztikus szinten",
  "Driving aids": "Vezetési segédletek",
  "Each driver's choice": "Minden versenyző saját választása",
- "Off: no ABS, traction control or starting handbrake assist": "Ki: nincs ABS, kipörgésgátló és kézifékes rajtsegéd",
+ "Off: no ABS or traction control (starting handbrake assist allowed)": "Ki: nincs ABS és kipörgésgátló (kézifékes rajtsegéd megengedett)",
  "Hardcore Mode": "Hardcore mód",
  "No driving aids": "Nincsenek vezetési segédletek",
  "Live splits": "Élő részidők",

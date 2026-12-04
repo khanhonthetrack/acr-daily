@@ -1,6 +1,6 @@
 // it: the website's and the API's words (tools/i18n/extract.py check). English -> it.
 export default {
- "No ABS, traction control or starting handbrake assist": "Senza ABS, controllo di trazione né aiuto al freno a mano in partenza",
+ "No ABS or traction control": "Senza ABS né controllo di trazione",
  "{0}h {1}m {2}s": "{0} h {1} min {2} s",
  "First finish": "Primo arrivo",
  "Finish a daily.": "Concludi una prova del giorno.",
@@ -2061,7 +2061,7 @@ export default {
  "On: damage, wear, failures and penalties at Realistic": "Attiva: danni, usura, guasti e penalità su Realistico",
  "Driving aids": "Aiuti alla guida",
  "Each driver's choice": "A scelta di ogni pilota",
- "Off: no ABS, traction control or starting handbrake assist": "Disattivati: niente ABS, controllo di trazione né aiuto al freno a mano in partenza",
+ "Off: no ABS or traction control (starting handbrake assist allowed)": "Disattivati: niente ABS né controllo di trazione (aiuto al freno a mano in partenza consentito)",
  "Hardcore Mode": "Modalità Hardcore",
  "No driving aids": "Nessun aiuto alla guida",
  "Live splits": "Intermedi in diretta",

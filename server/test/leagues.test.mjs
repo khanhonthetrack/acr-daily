@@ -88,7 +88,7 @@ test('an event the game can run: days, service parks, times', () => {
   // Hardcore Mode locks what the game locks; driving aids off (the app checks them in the game, 0.1.5.52 on)
   const hc = checkEvent(ev({ rules: { hardcore: 1, damage: false, wear: 'off', penalty: 'light', respawn: false, assists: 'off' } }), CAT, NOW).value;
   assert.deepEqual(hc.rules, { penalty: 'realistic', respawn: false, damage: true, damageIntensity: 'realistic', wear: 'realistic',
-    failures: 'realistic', hardcore: true, assists: 'off' });
+    failures: 'realistic', hardcore: true, assists: 'off', startAssist: true });
   assert.equal(checkEvent(ev({ rules: { assists: 'maybe' } }), CAT, NOW).value.rules.assists, 'any');
   // a day's first stage always has its service park; between stages only if asked
   const noSp = checkEvent(ev({ stages: ev().stages.map((s) => ({ ...s, service: false })) }), CAT, NOW).value;

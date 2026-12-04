@@ -224,6 +224,9 @@ export function checkEvent(b, cat, now = Date.now()) {
     hardcore: !!r.hardcore,
     assists: ASSISTS.includes(r.assists) ? r.assists : DEFAULT_RULES.assists,
   };
+  // no driving aids = no ABS or traction control: the starting handbrake assist stays allowed, as in REMIX (the user,
+  // 4 Dec 2026, after Sander's 18 km run was thrown out for it; apps from 0.2.8 read startAssist)
+  if (rules.assists === 'off') rules.startAssist = true;
   // live splits on its stages (the app's, as the dailies'): off unless the admins turn them on (the user, 28 Nov 2026).
   // They show the others' times, so the stage times are not hidden then (the hide below)
   if (r.splits === true || r.splits === 1 || r.splits === 'true') rules.splits = true;

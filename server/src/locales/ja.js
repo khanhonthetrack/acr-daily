@@ -1,6 +1,6 @@
 // ja: the website's and the API's words (tools/i18n/extract.py check). English -> ja.
 export default {
- "No ABS, traction control or starting handbrake assist": "ABS・トラクションコントロール・スタート時のハンドブレーキ補助なし",
+ "No ABS or traction control": "ABS・トラクションコントロールなし",
  "{0}h {1}m {2}s": "{0}時間{1}分{2}秒",
  "First finish": "初完走",
  "Finish a daily.": "デイリーを完走する。",
@@ -2034,7 +2034,7 @@ export default {
  "On: damage, wear, failures and penalties at Realistic": "オン: ダメージ、摩耗、故障、ペナルティをリアリスティックに固定",
  "Driving aids": "運転補助",
  "Each driver's choice": "各ドライバーの選択",
- "Off: no ABS, traction control or starting handbrake assist": "オフ: ABS、トラクションコントロール、スタート時のハンドブレーキ補助なし",
+ "Off: no ABS or traction control (starting handbrake assist allowed)": "オフ: ABS、トラクションコントロールなし（スタート時のハンドブレーキ補助は使用可）",
  "Hardcore Mode": "ハードコアモード",
  "No driving aids": "運転補助なし",
  "Live splits": "ライブスプリット",

@@ -1,6 +1,6 @@
 // zh: the website's and the API's words (tools/i18n/extract.py check). English -> zh.
 export default {
- "No ABS, traction control or starting handbrake assist": "无ABS、牵引力控制和手刹起步辅助",
+ "No ABS or traction control": "无ABS和牵引力控制",
  "{0}h {1}m {2}s": "{0}小时{1}分{2}秒",
  "First finish": "首次完赛",
  "Finish a daily.": "完成一个每日赛段。",
@@ -2034,7 +2034,7 @@ export default {
  "On: damage, wear, failures and penalties at Realistic": "开启：损伤、磨损、故障和处罚均为真实",
  "Driving aids": "驾驶辅助",
  "Each driver's choice": "由车手自选",
- "Off: no ABS, traction control or starting handbrake assist": "关闭：无 ABS、牵引力控制和手刹起步辅助",
+ "Off: no ABS or traction control (starting handbrake assist allowed)": "关闭：无 ABS 和牵引力控制（允许手刹起步辅助）",
  "Hardcore Mode": "硬核模式",
  "No driving aids": "无驾驶辅助",
  "Live splits": "实时分段",

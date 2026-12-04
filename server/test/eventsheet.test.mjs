@@ -186,7 +186,7 @@ test('every setting: damage, wear, failures, penalties, respawn, aids, hardcore,
   const csv = `${HEAD}\nRound,2026-12-05 18:00,2026-12-06 18:00,,,"Rally2/R5, Rally4",1,Wales: Afon Bidno - Severn,09:00,Storm,,off,severe,realistic,realistic,off,off,no,15,no,no,yes`;
   const e = imp(csv).events[0];
   assert.deepEqual(e.body.rules, { penalty: 'realistic', respawn: false, damage: false, damageIntensity: 'light', wear: 'severe', failures: 'realistic',
-    hardcore: false, assists: 'off', retire: 15 });
+    hardcore: false, assists: 'off', startAssist: true, retire: 15 });
   assert.deepEqual(e.body.carClasses, ['Rally4', 'Rally2/R5'].sort((a, b) => CAT.classes.findIndex((k) => k.cls === a) - CAT.classes.findIndex((k) => k.cls === b)), 'several classes: each with its own results');
   assert.deepEqual(e.body.hide, { weather: false, times: true, stages: false });
   assert.equal(e.body.stages[0].weather, 'Storm');
