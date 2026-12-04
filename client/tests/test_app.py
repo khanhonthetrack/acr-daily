@@ -816,7 +816,7 @@ class NoButtonToPress(unittest.TestCase):
         a.settings_changed = lambda rules: []
         # (all as it must be: the conditions named, so the driver knows what a change would cost)
         # (only what can still change there: the game's pause menu offers driving assists, never its race settings)
-        ok = ('Checked: ABS Off · traction control Off · starting handbrake assist Off · '
+        ok = ('Checked: ABS Off · traction control Off · starting handbrake assist, '
               'gearbox and clutch assist allowed')   # (each one checked named: the user, 2 Dec 2026)
         self.assertEqual(a._league_rules_alert(), (app_mod.STAGE_HEAD, (ok,) + app_mod.STAGE_RULES, 'warn'))
         a.league_run['ev']['rules'] = {'hardcore': True}

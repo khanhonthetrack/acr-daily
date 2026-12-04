@@ -410,10 +410,10 @@ RULE_NAMES = {'respawn': N_('manual respawn'), 'damage': N_('damage'), 'intensit
 # the driving aids, as the game mod reads them (ingamehud.AIDS / DASH)
 AID_NAMES = {'abs': N_('ABS'), 'tc': N_('traction control'), 'handbrake': N_('starting handbrake assist'),
              'gearbox': N_('gearbox'), 'clutch': N_('clutch')}
-OFF_AIDS = ('abs', 'tc', 'handbrake')       # what an event without driving aids forbids (rules assists 'off')
-# ... less the starting handbrake assist where the rules allow it (startAssist: REMIX, the user 4 Dec 2026: "allow
-# start assists to be included. So, only ABS and TC off"; an app from before reads it as 'off' whole: stricter, never
-# looser)
+# what an event without driving aids forbids (rules assists 'off'): ABS and traction control only, in every event (the
+# user, 4 Dec 2026: "NO ASSISTS = NO TC AND NO ABS ONLY. FOR THE WHOLE APP"); the starting handbrake assist, gearbox and
+# clutch assist stay the driver's. (The server sends startAssist too, for apps up to 0.2.8 that still banned it.)
+OFF_AIDS = ('abs', 'tc')
 START_AID = 'handbrake'
 
 
@@ -422,7 +422,7 @@ def off_aids(rules):
     r = dict(rallyweekend.RULES, **(rules or {}))
     if r.get('assists') != 'off':
         return ()
-    return tuple(k for k in OFF_AIDS if not (k == START_AID and r.get('startAssist')))
+    return OFF_AIDS
 _SAVE_AT = {rallyweekend.RESPAWN: 'respawn', rallyweekend.DAMAGE: 'damage', rallyweekend.INTENSITY: 'intensity',
             rallyweekend.WEAR: 'wear', rallyweekend.FAILURES: 'failures', rallyweekend.PENALTY_AT: 'penalty',
             rallyweekend.HARDCORE: 'hardcore'}

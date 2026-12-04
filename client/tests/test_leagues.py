@@ -448,7 +448,8 @@ class LiveChecks(unittest.TestCase):
         self.assertEqual(leagues.aids_broken(self.AIDS, self.DASH, None), [])                  # (each driver's choice)
         self.assertEqual(leagues.aids_broken(self.AIDS, self.DASH, {'assists': 'off'}), ['ABS', 'traction control'])
         off = dict(self.AIDS, abs=0, tc=0, handbrake=1)
-        self.assertEqual(leagues.aids_broken(off, None, {'assists': 'off'}), ['starting handbrake assist'])
+        # no aids = ABS and TC only, the start assist the driver's in every event (the user, 4 Dec 2026)
+        self.assertEqual(leagues.aids_broken(off, None, {'assists': 'off'}), [])
         self.assertEqual(leagues.aids_broken(dict(off, handbrake=0), dict(self.DASH, abs=0), {'assists': 'off'}),
                          ['traction control'])                                              # (switched on in the car)
         self.assertEqual(leagues.aids_broken(None, None, {'assists': 'off'}), [])           # (not told)

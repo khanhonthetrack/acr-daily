@@ -1132,7 +1132,8 @@ local aids_now, dash_now = nil, nil
 -- own settings (Driving Assists) are left as they are: the next race takes them again. a / v: read_aids'.
 local aids_forced_at = -10
 local function force_aids_off(a, v)
-    local on = (a and (a:sub(2, 2) == "1" or a:sub(3, 3) == "1" or a:sub(4, 4) == "1")) or
+    -- (ABS and TC only: the starting handbrake assist is the driver's own, the user 4 Dec 2026)
+    local on = (a and (a:sub(2, 2) == "1" or a:sub(3, 3) == "1")) or
                (v and (v:sub(1, 1) == "1" or v:sub(2, 2) == "1"))
     if not on or not (aid_part and aid_part:IsValid()) then return end
     local now = os.clock()
@@ -1141,9 +1142,8 @@ local function force_aids_off(a, v)
     local d = aid_part.DrivingAids
     d.bABSEnabled = false
     d.bTCSEnabled = false
-    d.bHandbrakeStartingHelp = false
     aid_part:OnRep_DrivingAids()
-    log("aids: ABS, TC and the starting handbrake assist switched off (the event has none; were %s %s)",
+    log("aids: ABS and TC switched off (the event has none; were %s %s)",
         tostring(a), tostring(v))
 end
 
