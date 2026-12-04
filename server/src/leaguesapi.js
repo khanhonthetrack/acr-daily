@@ -8,7 +8,7 @@
 // a championship any more: a code is a private rally's password (every rally is listed, a private one with a lock).
 //
 //   GET  /api/catalog                         what an event can be made of
-//   GET  /api/events/template.xlsx | .csv    the event sheet to start from (?for=league|rally|cup, ?sep=; for a CSV
+//   GET  /api/events/template.xlsx | .csv    the event sheet to start from (?for=league|rally|cup|custom, ?sep=; for a CSV
 //                                             a European Excel opens): src/eventsheet.js
 //   GET  /api/events/:id/sheet.xlsx | .csv   an event as a sheet in the same template (to copy and change); the
 //   GET  /api/leagues/:id/sheet.xlsx | .csv  championship's events (up to 50, the latest); ?for=, ?tz= (the dates in it).
@@ -56,7 +56,7 @@ import { BANNER, bannerUrl, catalog, checkBanner, checkDivisions, checkEvent, ch
   DEFAULT_SEASON, describeSeason, entryState, eventClasses, eventStandings, eventStatus, groupStandings, LIMITS, newCode,
   newLeagueId, normCode, OFFICIAL_OWNER, seasonStandings, showCode, text } from './leagues.js';
 import { duePosts, openMessage, reminderMessage, resultsMessage, testMessage } from './leaguediscord.js';
-import { capErrors, exportEvents, goodZone, importEvents, MODES, readUpload, SHEET, templateCsv, templateXlsx } from './eventsheet.js';
+import { capErrors, exportEvents, goodZone, importEvents, MODES, norm as sheetNorm, placeNames, readUpload, SHEET, templateCsv, templateXlsx } from './eventsheet.js';
 import { menuName } from './stages.js';
 import { impossiblyFast } from './validate.js';
 import { LOOK_COLS, lookJoin, lookOfRow } from './shop.js';
@@ -524,7 +524,13 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
     const fileProblem = (message) => json({ ok: false, mode, events: [], errors: [{ row: null, column: null, message }], more: 0, warnings: [] });
     let sheet;
     try { sheet = await readUpload(bytes); } catch (e) { return fileProblem(e.message); }
-    const r = importEvents(sheet.rows, catalog(await routesRows(env)), { mode, tz, now, seasons });
+    // (its Real weather places: each name's first match, looked up here; a few at most)
+    const places = new Map();
+    for (const name of placeNames(sheet.rows).slice(0, 8)) {
+      try { const hit = (await findPlaces(name))[0]; places.set(sheetNorm(name), hit ? { name: hit.label, lat: hit.lat, lon: hit.lon } : null); }
+      catch { /* (not found: told as such, with the coordinates' form) */ }
+    }
+    const r = importEvents(sheet.rows, catalog(await routesRows(env)), { mode, tz, now, seasons, places });
     if (room !== null && r.events.length > room) {
       r.errors.push({ row: null, column: null, message: `This league has room for ${Math.max(0, room)} more events (at most ${LIMITS.eventsPerLeague}): the file has ${r.events.length}.` });
     }
