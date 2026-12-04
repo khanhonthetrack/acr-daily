@@ -1379,6 +1379,7 @@ function eventImporter(box,o){var mode=o.mode||'league',tz='',last=null;
   var d=el('details','imp');if(o.open)d.open=true;d.appendChild(el('summary',null,${tq('Import from Excel or CSV')}));
   var body=el('div','impbody');d.appendChild(body);
   add(body,el('p','note',mode==='league'?${tq('Build many events in a spreadsheet: one row is one stage, and the next event name starts the next event, so a whole season is one file. Download the template, fill it in, then choose the file. Every problem is listed with its row and column; nothing is made until you press the button.')}
+    :mode==='custom'?${tq('Build the custom event in a spreadsheet: one row is one stage, and the first row also says when it starts and how the session runs. Download the template, fill it in, then choose the file: it fills the form below, and every problem is listed with its row and column.')}
     :mode==='rally'?${tq('Build the rally in a spreadsheet: one row is one stage. Download the template, fill it in, then choose the file: it fills the form below, and every problem is listed with its row and column.')}
     :${tq("Build the matches' event in a spreadsheet: one row is one stage. Download the template, fill it in, then choose the file: it fills the form below, and every problem is listed with its row and column.")}));
   var dl=el('div','dl');body.appendChild(dl);
@@ -1422,7 +1423,7 @@ function eventImporter(box,o){var mode=o.mode||'league',tz='',last=null;
       var sn=ev.season==='new'?${tq('A new season')}:ev.season==null?${tq('One-off')}:((j.seasons||[]).filter(function(x){return x.id===ev.season})[0]||{name:String(ev.season||'')}).name;
       var nm=el('div',null,ev.name||'');nm.appendChild(el('small',null,F(${tq('rows {0}–{1}')},ev.rows[0],ev.rows[1])));
       b2.appendChild(row({nodes:nm},s.places.map(TD).join(' · '),s.car||s.classes.join(', '),F(${tq('{0} · {1} km')},s.stages,s.km),
-        mode==='cup'?'':when(s.opens)+' → '+when(s.closes),mode==='league'?sn:'',{nodes:ld}))});
+        mode==='cup'?'':when(s.opens)+(s.closes?' → '+when(s.closes):''),mode==='league'?sn:'',{nodes:ld}))});
     t2.appendChild(b2);var w2=el('div','tablewrap');w2.appendChild(t2);res.appendChild(w2);
     warns(j);
     if(mode==='league'&&o.create){var a=el('div','acts'),cb=el('button','btn',P(${tqp('Create {0} event','Create {0} events')},n)),mm=el('span','msg');

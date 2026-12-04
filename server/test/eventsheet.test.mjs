@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { catalog } from '../src/leagues.js';
 import { MENU_NAMES } from '../src/stages.js';
-import { importEvents, parseCsv, parseTime, parseWhen, readUpload, templateCsv, templateTable, templateXlsx, decodeText, norm } from '../src/eventsheet.js';
+import { importEvents, parseCsv, parseTime, parseWhen, placeCell, placeNames, readUpload, templateCsv, templateTable, templateXlsx, decodeText, norm } from '../src/eventsheet.js';
 import { xlsxRead, xlsxWrite, serialText, unzip } from '../src/xlsx.js';
 import { leaguesApi } from '../src/leaguesapi.js';
 import { fakeD1, sid } from './faked1.mjs';
@@ -61,8 +61,8 @@ test('times and dates: 24 hours, am/pm, and a date in the importer\'s time zone'
 // ------------------------------------------------------------------ the template
 
 test('the template of every mode imports as it is, from CSV (either delimiter) and from Excel', async () => {
-  for (const mode of ['league', 'rally', 'cup']) {
-    const expect = { league: 2, rally: 1, cup: 1 }[mode];
+  for (const mode of ['league', 'rally', 'cup', 'custom']) {
+    const expect = { league: 2, rally: 1, cup: 1, custom: 1 }[mode];
     for (const sep of [',', ';']) {
       const r = importEvents(parseCsv(templateCsv(CAT, mode, { sep, now: NOW })), CAT, { mode, tz: 'Europe/Warsaw', now: NOW, seasons: mode === 'league' ? [] : null });
       assert.deepEqual([r.errors, r.warnings], [[], []], `${mode} ${sep}`);
@@ -73,7 +73,7 @@ test('the template of every mode imports as it is, from CSV (either delimiter) a
     const r = importEvents(x.rows, CAT, { mode, tz: 'UTC', now: NOW });
     assert.deepEqual(r.errors, [], mode);
     assert.equal(r.events.length, expect);
-    assert.deepEqual(r.events.map((e) => e.body.stages.length), expect === 2 ? [5, 3] : [5]);
+    assert.deepEqual(r.events.map((e) => e.body.stages.length), expect === 2 ? [5, 3] : mode === 'custom' ? [3] : [5]);
   }
 });
 
@@ -92,7 +92,7 @@ test('the league template: two rounds, the second one opening when the first clo
 test('the template: the cup\'s has no name, dates or season; the rally\'s no season', () => {
   assert.ok(!templateTable(CAT, 'cup').head.some((h) => ['Event', 'Opens', 'Closes', 'Season'].includes(h)));
   assert.ok(!templateTable(CAT, 'rally').head.includes('Season') && templateTable(CAT, 'rally').head.includes('Opens'));
-  assert.equal(templateTable(CAT, 'league').head.length, 22);
+  assert.equal(templateTable(CAT, 'league').head.length, 25);
   assert.ok(templateCsv(CAT).startsWith('\ufeffEvent,Opens,'), 'the BOM that makes Excel read UTF-8');
 });
 
@@ -106,7 +106,8 @@ test('the Excel template: drop-downs over the lists (stages, cars, classes, weat
   assert.equal(by.H2, `Lists!$A$2:$A$${ROUTES.length + CAT.remixLevels.length + 1}`, 'the stage column: every stage of the Lists sheet');
   assert.equal(by.E2, 'Lists!$F$2:$F$21');
   assert.equal(by.J2, 'Lists!$N$2:$N$12');
-  assert.equal(by.L2, '&quot;off,light,severe,realistic&quot;');
+  assert.equal(by.K2, 'Lists!$N$2:$N$12', 'Turns to: the weathers');
+  assert.equal(by.M2, '&quot;off,light,severe,realistic&quot;');
   assert.match(events, /sqref="F2:F1001"/);
   assert.match(events, /errorStyle="warning"/, 'a class may be typed (several): a warning, not a wall');
   const lists = dec('xl/worksheets/sheet3.xml');
@@ -485,9 +486,9 @@ test('an event downloaded as a sheet imports back as the same event: rules, clas
     }
   }
   const csvText = new TextDecoder('utf-8', { ignoreBOM: true }).decode((await call(f, `/api/events/${ids[0]}/sheet.csv?tz=Europe/Warsaw`, ANN)).body);
-  assert.match(csvText, /^﻿Event,Opens,Closes,Season,Car,Class,Day,Stage,Time,Weather,Service park,/);
+  assert.match(csvText, /^﻿Event,Opens,Closes,Season,Car,Class,Day,Stage,Time,Weather,Turns to,Service park,/);
   assert.match(csvText, /Rich Rally,2026-12-05 18:00,2026-12-09 20:15,,,"Rally2\/R5, Rally4",1,Wales: Afon Bidno - Severn,09:00,Storm,/);
-  assert.match(csvText, /Greece: Elatia,11:30,Light rain,yes,/);
+  assert.match(csvText, /Greece: Elatia,11:30,Light rain,,yes,/);
   const hard = new TextDecoder().decode((await call(f, `/api/events/${ids[1]}/sheet.csv`, ANN)).body);
   assert.match(hard, /Hard One,2026-12-10 17:00Z,2026-12-11 17:00Z,/, 'no zone: UTC, marked Z');
   assert.doesNotMatch(hard, /realistic/, "Hardcore Mode's locked settings are left empty");
@@ -594,4 +595,80 @@ test('remixed stages in a sheet: from every location, mixed with the game\'s; sa
   const files = await unzip(templateXlsx(CAT, 'league', { now: NOW }));
   const all = Object.values(files).map((b) => (typeof b === 'string' ? b : new TextDecoder().decode(b))).join('');
   for (const l of levels) assert.ok(all.includes(`Remix: ${l.rally} ${l.name}`), l.level);
+});
+
+// ------------------------------------------------------------------ changing weather, live splits, real weather (4 Dec 2026)
+// (the user, 4 Dec 2026: "Make sure templates in acrdaily are up to date": the builder's newer settings as columns)
+
+test('Turns to, Live splits and Real weather: read and checked; the coordinates or a looked-up name', () => {
+  const H = 'Event,Opens,Closes,Car,Day,Stage,Time,Weather,Turns to,Live splits,Real weather,Hide times';
+  const one = (rest, o) => imp(`${H}\nWet One,2026-12-05 18:00,2026-12-09 20:00,VW Polo GTI R5,1,Wales: Afon Bidno - Severn,09:00,Clear,${rest}`, o);
+  const r = one('Rain,yes,"Rome (41.89, 12.48)",yes');
+  assert.deepEqual(r.errors, []);
+  const b = r.events[0].body;
+  assert.equal(b.stages[0].turnsTo, 'HeavyRain');
+  assert.equal(b.rules.splits, true);
+  assert.deepEqual(b.rules.realWeather, { name: 'Rome', lat: 41.89, lon: 12.48 });
+  assert.equal(b.hide.times, false, 'live splits show the times');
+  assert.match(r.warnings[0].message, /live splits show the stage times/);
+  assert.equal(one('Clear,,,').events[0].body.stages[0].turnsTo, undefined, 'the same weather: it stays');
+  assert.equal(one('stays,no,,').events[0].body.stages[0].turnsTo, undefined);
+  assert.deepEqual(probs(one('Sunny,,,')).map((p) => p.split('|').slice(0, 2).join('|')), ['2|Turns to']);
+  assert.match(probs(one(',,Rome,'))[0], /^2\|Real weather\|.*coordinates/);
+  const rome = { name: 'Rome, Lazio, Italy', lat: 41.8919, lon: 12.5113 };
+  assert.deepEqual(one(',,Rome,', { places: new Map([[norm('Rome'), rome]]) }).events[0].body.rules.realWeather, rome);
+  assert.match(probs(one(',,Atlantis,', { places: new Map([[norm('Atlantis'), null]]) }))[0], /No place found called "Atlantis"/);
+  assert.deepEqual(placeNames(parseCsv(`${H}\nA,,,,,,,,,,Rome\n,,,,,,,,,,rome\nB,,,,,,,,,,"Oslo (59.91, 10.75)"`)), ['Rome']);
+  assert.deepEqual(placeCell('-33.86 151.2'), { name: '-33.86, 151.2', lat: -33.86, lon: 151.2 });
+  // in every template where the event can have it (a cup's matches: no real weather)
+  for (const mode of ['league', 'rally', 'cup', 'custom']) {
+    const h = templateTable(CAT, mode).head;
+    assert.ok(h.includes('Turns to') && h.includes('Live splits'), mode);
+    assert.equal(h.includes('Real weather'), mode !== 'cup', mode);
+  }
+  assert.equal(imp(templateCsv(CAT, 'league', { now: NOW })).events[0].body.stages[1].turnsTo, 'LightRain', 'the example shows it');
+});
+
+test('a custom event from a sheet: its session read and checked, the form\'s defaults for what is empty, one file one event', () => {
+  const cu = (s, o = {}) => imp(s, { mode: 'custom', ...o });
+  const t = cu(templateCsv(CAT, 'custom', { now: NOW }));
+  assert.deepEqual([t.errors, t.warnings], [[], []]);
+  const e = t.events[0];
+  assert.equal(e.name, 'Friday Night Rally');
+  assert.deepEqual({ ...e.custom, starts: undefined }, { starts: undefined, signupFrom: NOW, maxDrivers: 20, gapS: 30, turnS: 20, breakMin: 3, firstMin: 3, openMin: 0,
+    public: true, crew: false, about: 'Three stages, two countries. Be on time!' });
+  assert.equal(e.custom.starts, Date.UTC(2026, 10, 28, 20));
+  assert.equal(e.body.opens, undefined, 'a custom event runs from its Starts: no window in its event');
+  assert.deepEqual([e.body.rules.splits, e.body.hide, e.summary.places.length], [true, { weather: false, times: false, stages: true }, 2]);
+  // the least a sheet can say
+  const m = cu('Event,Starts,Car,Stage,Time\nNight Owls,2026-11-28 21:30,VW Polo GTI R5,Wales: Afon Bidno - Severn,21:30').events[0];
+  assert.deepEqual([m.custom.starts, m.custom.maxDrivers, m.custom.public, m.custom.crew, m.body.hide],
+    [Date.UTC(2026, 10, 28, 21, 30), 20, true, false, { weather: false, times: false, stages: true }]);
+  assert.equal(cu('Event,Car,Stage,Time\nNo Start,VW Polo GTI R5,Wales: Afon Bidno - Severn,21:30').events[0].custom.starts, Date.UTC(2026, 10, 26, 13), 'no Starts: an hour on, at a quarter');
+  // mistakes, each with its column
+  const H = 'Event,Starts,Most drivers,Interval (s),Runs for (min),Crews,Car,Stage,Time';
+  const bad = (cells) => probs(cu(`${H}\nOops Rally,${cells},VW Polo GTI R5,Wales: Afon Bidno - Severn,20:00`)).map((p) => p.split('|').slice(0, 2).join('|'));
+  assert.deepEqual(bad('2026-11-26 12:05,,,,'), ['2|Starts']);
+  assert.deepEqual(bad('2026-11-28 20:00,99,abc,30,maybe'), ['2|Most drivers', '2|Interval (s)', '2|Runs for (min)', '2|Crews']);
+  assert.match(probs(cu(`${H}\nOops Rally,2026-11-28 20:00,,,30,,VW Polo GTI R5,Wales: Afon Bidno - Severn,20:00`))[0], /too short.*0 to have it worked out/);
+  const crew = cu(`${H}\nPairs,2026-11-28 20:00,8,0,90,yes,VW Polo GTI R5,Wales: Afon Bidno - Severn,20:00`).events[0].custom;
+  assert.deepEqual([crew.maxDrivers, crew.gapS, crew.openMin, crew.crew], [8, 0, 90, true]);
+  // 12 stages at most
+  const rows = Array.from({ length: 13 }, (_, i) => `${i ? '' : 'Long One'},${i ? '' : '2026-11-28 08:00'},${i ? '' : 'VW Polo GTI R5'},${i < 7 ? 1 : 2},Wales: Afon Bidno - Severn,${String(8 + i).padStart(2, '0')}:00`);
+  assert.match(probs(cu(`Event,Starts,Car,Day,Stage,Time\n${rows.join('\n')}`)).join('\n'), /^14\|Stage\|At most 12 stages in a custom event/);
+  // another kind's columns: told, not used
+  assert.match(cu(`Event,Opens,Starts,Car,Stage,Time\nX Rally,2026-12-01 10:00,2026-11-28 20:00,VW Polo GTI R5,Wales: Afon Bidno - Severn,20:00`).warnings[0].message, /"Opens" column is not used for a custom event/);
+  assert.match(imp(`Event,Opens,Closes,Most drivers,Car,Stage,Time\nX Rally,2026-12-01 10:00,2026-12-03 10:00,20,VW Polo GTI R5,Wales: Afon Bidno - Severn,20:00`).warnings[0].message, /"Most drivers" column is not used for a league/);
+});
+
+test('GET /api/events/template.csv?for=custom: the custom event\'s template; POST /api/events/import?for=custom gives its session', async () => {
+  const f = world();
+  const c = await call(f, '/api/events/template.csv?for=custom', null);
+  assert.equal(c.status, 200);
+  assert.match(c.res.headers.get('Content-Disposition'), /acr-daily-custom-events\.csv/);
+  const text = new TextDecoder().decode(c.body);
+  assert.match(text, /Event,Starts,Registration opens,Most drivers,Interval \(s\),Turn \(s\),Break \(min\),Car 1 starts \(min\),Runs for \(min\),Public,Crews,About,Car,/);
+  const r = await call(f, '/api/events/import?for=custom&tz=UTC', BEN, null, { raw: csv(text) });
+  assert.equal(r.body.ok, true);
+  assert.equal(r.body.events[0].custom.maxDrivers, 20);
 });

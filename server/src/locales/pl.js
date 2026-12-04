@@ -3071,5 +3071,6 @@ export default {
  "not your lobby: only its driver can drive alone": "to nie twoje lobby: sam może jechać tylko jego kierowca",
  "a co-driver has joined: both press READY, or they leave first": "dołączył pilot: oboje naciśnijcie READY albo niech najpierw wyjdzie",
  "you have driven today's CODRIVER as the driver already, or someone just joined": "dziś jechałeś już CODRIVER jako kierowca, albo ktoś właśnie dołączył",
- "CODRIVER daily and crew events: drive alone, or with a co-driver on a phone (a private QR code). Crew results list the co-driver beside the driver.": "CODRIVER i wydarzenia załóg: jedź sam albo z pilotem na telefonie (prywatny kod QR). W wynikach załóg pilot stoi obok kierowcy."
+ "CODRIVER daily and crew events: drive alone, or with a co-driver on a phone (a private QR code). Crew results list the co-driver beside the driver.": "CODRIVER i wydarzenia załóg: jedź sam albo z pilotem na telefonie (prywatny kod QR). W wynikach załóg pilot stoi obok kierowcy.",
+ "Build the custom event in a spreadsheet: one row is one stage, and the first row also says when it starts and how the session runs. Download the template, fill it in, then choose the file: it fills the form below, and every problem is listed with its row and column.": "Zbuduj wydarzenie w arkuszu: jeden wiersz to jeden odcinek, a pierwszy wiersz mówi też, kiedy startuje i jak przebiega sesja. Pobierz szablon, wypełnij go i wybierz plik: wypełni formularz poniżej, a każdy problem zostanie podany z wierszem i kolumną."
 };

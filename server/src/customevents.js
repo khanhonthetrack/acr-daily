@@ -31,65 +31,12 @@ import { checkWithRemix, eventsRows, routesRows } from './leaguesapi.js';
 import { carsOfSeries, classesOf, customLogoUrl, customSeries, DRIVER_ROW, phaseOf, timesOf } from './liverallies.js';
 import { localNotes } from './copilot.js';
 import { lang, registerData, t, tq, ts } from './i18n.js';
-import { BUILDER_JS, shell } from './leaguepages.js';
+import { BUILDER_JS, IMPORT_JS, shell } from './leaguepages.js';
+import { autoOpen, checkCustom, CUSTOM } from './customrules.js';
 
 const MIN = 60000, DAY = 24 * 3600000;
 
-export const CUSTOM = {
-  perOwner: 3,                         // events to come or under way at once, a maker's
-  drivers: [2, 60], driversDefault: 20,
-  gapS: [0, 300], gapDefault: 30,      // the interval between two drivers' starts (a turn opens this long after the one before)
-  turnS: [10, 120], turnDefault: 20,   // a driver's turn: this long to start
-  breakMin: [0, 30], breakDefault: 3,  // between stages
-  firstMin: [1, 30], firstDefault: 3,  // car 1's turn this long after the start
-  openMin: [75, 12 * 60],              // how long it runs (left at 0: worked out, autoOpen)
-  leadMin: 10,                         // it starts this long from now at the soonest
-  aheadDays: 60,                       // ...and within this many days
-  stages: 12,
-  logo: { maxBytes: 200_000, min: 64, max: 1024, minRatio: 0.5, maxRatio: 2.5 },
-  recentMs: 7 * DAY,
-};
-
-const clampInt = (v, [lo, hi], d) => {
-  const n = Math.round(+v);
-  return Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : d;
-};
-
-/** How long a session runs when its maker leaves it to us: car 1's start, then for each stage every driver's turn (the
- *  interval or the turn, the longer) and its driving (about 1 min a km at a rally's pace, the slowest half as long again),
- *  the breaks, and a quarter of an hour. -> ms, within CUSTOM.openMin. */
-export function autoOpen({ firstMs, gapMs, turnMs, breakMs, maxDrivers, lengthsM }) {
-  const each = Math.max(gapMs, turnMs);
-  let ms = firstMs;
-  for (const m of lengthsM) ms += maxDrivers * each + (m / 1000) * MIN * 1.5 + breakMs;
-  ms += 15 * MIN;
-  return Math.max(CUSTOM.openMin[0] * MIN, Math.min(CUSTOM.openMin[1] * MIN, Math.ceil(ms / (5 * MIN)) * 5 * MIN));
-}
-
-/** A custom event's session settings from the form: -> {value} or {error}. now: when it is made. */
-export function checkCustom(b, now) {
-  if (!b || typeof b !== 'object') return { error: 'nothing sent' };
-  const name = text(b.name, LIMITS.name);
-  if (name.length < 3) return { error: 'give the event a name (3 to 60 characters)' };
-  const about = String(b.about == null ? '' : b.about).replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ')
-    .replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, LIMITS.about);
-  const starts = Math.round(+b.starts);
-  if (!Number.isFinite(starts)) return { error: 'set when it starts' };
-  if (starts < now + CUSTOM.leadMin * MIN) return { error: `it starts ${CUSTOM.leadMin} minutes from now at the soonest` };
-  if (starts > now + CUSTOM.aheadDays * DAY) return { error: `it starts within ${CUSTOM.aheadDays} days` };
-  let signupFrom = b.signupFrom == null || b.signupFrom === '' ? now : Math.round(+b.signupFrom);
-  if (!Number.isFinite(signupFrom)) return { error: 'set when registration opens' };
-  signupFrom = Math.max(Math.min(signupFrom, starts - 5 * MIN), Math.min(now, starts - 5 * MIN));
-  const maxDrivers = clampInt(b.maxDrivers, CUSTOM.drivers, CUSTOM.driversDefault);
-  const gapMs = clampInt(b.gapS, CUSTOM.gapS, CUSTOM.gapDefault) * 1000;
-  const turnMs = clampInt(b.turnS, CUSTOM.turnS, CUSTOM.turnDefault) * 1000;
-  const breakMs = clampInt(b.breakMin, CUSTOM.breakMin, CUSTOM.breakDefault) * MIN;
-  const firstMs = clampInt(b.firstMin, CUSTOM.firstMin, CUSTOM.firstDefault) * MIN;
-  const open = Math.round(+b.openMin);
-  const openMs = open > 0 ? clampInt(open, CUSTOM.openMin, CUSTOM.openMin[0]) * MIN : 0;   // (0: autoOpen, once the stages are known)
-  return { value: { name, about, starts, signupFrom, maxDrivers, gapMs, turnMs, breakMs, firstMs, openMs,
-    public: b.public === false || b.public === 0 ? 0 : 1, crew: b.crew === true || b.crew === 1 ? 1 : 0 } };
-}
+export { CUSTOM, autoOpen, checkCustom };
 
 /** A logo as sent: -> {value: {type}} or {error, status}. */
 export function checkLogo(bytes) {
@@ -394,7 +341,8 @@ export function customEditPage(env, id = null) {
   <div class="top"><div class="kick">${t('Custom event')}</div><h1 id="h">${id ? t('Edit custom event') : t('New custom event')}</h1>
   <p class="note">${t('Your stages, car and rules, then how the session runs. Drivers register in the app or here; at the start the start list comes out and car 1 goes, one car at a time.')}</p>
   <p class="note">${t('Stages from several countries: pick another Location and add its stages; the ones already in stay. Several classes: each class has its own results.')}</p></div>
-  <div class="builder" id="b"><div class="empty">${t('Loading…')}</div></div>`, `${BUILDER_JS()}
+  <div id="imp"></div>
+  <div class="builder" id="b"><div class="empty">${t('Loading…')}</div></div>`, `${BUILDER_JS()}${IMPORT_JS()}
   navOn('ranked');
   var ID=${JSON.stringify(id)},CAT=null,EV=null,B=null,LOGO=null;
   function pad2(n){return String(n).padStart(2,'0')}
@@ -403,7 +351,9 @@ export function customEditPage(env, id = null) {
   var C={starts:start,signupFrom:Date.now(),maxDrivers:20,gapS:30,turnS:20,breakMin:3,firstMin:3,openMin:0,public:true,crew:false,about:''};
   var S={name:'',rally:'Wales',carMode:'car',car:'',carClass:'',carClasses:[],rules:null,days:[[]],hide:{weather:false,times:false,stages:true}};
   function field(box,label,input,note){var l=el('label');add(l,el('span',null,label),input);if(note)add(l,el('small',null,note));box.appendChild(l);return input}
-  function choose(values,names,cur,set){var s=el('select');values.forEach(function(v,i){opt(s,String(v),names[i],String(cur))});s.onchange=function(){set(this.value)};return s}
+  function choose(values,names,cur,set,unit){var s=el('select');
+    if(unit!=null&&values.map(String).indexOf(String(cur))<0){values=values.concat([cur]);names=names.concat([typeof unit==='function'?unit(cur):cur+unit])}   // (a value from a sheet)
+    values.forEach(function(v,i){opt(s,String(v),names[i],String(cur))});s.onchange=function(){set(this.value)};return s}
   function settings(b){add(b,el('h3',null,${tq('The session')}));var g=el('div','cuf');b.appendChild(g);
     var st=el('input');st.type='datetime-local';st.value=loc(C.starts);st.onchange=function(){C.starts=new Date(this.value).getTime()};
     field(g,${tq('Starts (your time)')},st,${tq('Registration closes; the start list and the stages come out.')});
@@ -411,13 +361,13 @@ export function customEditPage(env, id = null) {
     field(g,${tq('Registration opens (your time)')},su);
     var md=el('input');md.type='number';md.min=2;md.max=60;md.value=C.maxDrivers;md.onchange=function(){C.maxDrivers=+this.value};
     field(g,${tq('Most drivers (crews)')},md,${tq('2 to 60')});
-    field(g,${tq('Interval between drivers')},choose([0,15,30,45,60,90,120,180,300],['0 s','15 s','30 s','45 s','1 min','1 min 30','2 min','3 min','5 min'],C.gapS,function(v){C.gapS=+v}),
+    field(g,${tq('Interval between drivers')},choose([0,15,30,45,60,90,120,180,300],['0 s','15 s','30 s','45 s','1 min','1 min 30','2 min','3 min','5 min'],C.gapS,function(v){C.gapS=+v},' s'),
       ${tq('The next car can start this long after the one before, at the soonest.')});
-    field(g,${tq('Time to start on a turn')},choose([10,15,20,30,45,60,90,120],['10 s','15 s','20 s','30 s','45 s','60 s','90 s','2 min'],C.turnS,function(v){C.turnS=+v}),
+    field(g,${tq('Time to start on a turn')},choose([10,15,20,30,45,60,90,120],['10 s','15 s','20 s','30 s','45 s','60 s','90 s','2 min'],C.turnS,function(v){C.turnS=+v},' s'),
       ${tq('Missed: to the end of the queue (out after three).')});
-    field(g,${tq('Break between stages')},choose([0,1,2,3,5,10,15,20,30],['0','1 min','2 min','3 min','5 min','10 min','15 min','20 min','30 min'],C.breakMin,function(v){C.breakMin=+v}));
-    field(g,${tq('Car 1 starts')},choose([1,2,3,5,10,15,30],['1 min','2 min','3 min','5 min','10 min','15 min','30 min'],C.firstMin,function(v){C.firstMin=+v}),${tq('after the start')});
-    field(g,${tq('Runs for')},choose([0,75,90,120,150,180,240,300,360,480,720],[${tq('Worked out from the stages')},'1:15','1:30','2:00','2:30','3:00','4:00','5:00','6:00','8:00','12:00'],C.openMin,function(v){C.openMin=+v}),
+    field(g,${tq('Break between stages')},choose([0,1,2,3,5,10,15,20,30],['0','1 min','2 min','3 min','5 min','10 min','15 min','20 min','30 min'],C.breakMin,function(v){C.breakMin=+v},' min'));
+    field(g,${tq('Car 1 starts')},choose([1,2,3,5,10,15,30],['1 min','2 min','3 min','5 min','10 min','15 min','30 min'],C.firstMin,function(v){C.firstMin=+v},' min'),${tq('after the start')});
+    field(g,${tq('Runs for')},choose([0,75,90,120,150,180,240,300,360,480,720],[${tq('Worked out from the stages')},'1:15','1:30','2:00','2:30','3:00','4:00','5:00','6:00','8:00','12:00'],C.openMin,function(v){C.openMin=+v},function(m){return Math.floor(m/60)+':'+pad2(m%60)}),
       ${tq('Then whoever has not finished: DNF.')});
     field(g,${tq('Who can register')},choose(['1','0'],[${tq('Public: in everyone\'s app')},${tq('Private: its code or invite link')}],C.public?'1':'0',function(v){C.public=v==='1'}));
     field(g,${tq('Drivers')},choose(['0','1'],[${tq('Solo')},${tq('Crews: a driver and a co-driver sign up as a pair')}],C.crew?'1':'0',function(v){C.crew=v==='1'}),
@@ -441,7 +391,13 @@ export function customEditPage(env, id = null) {
           firstMin:EV.firstMin,openMin:EV.openMin,public:EV.public,crew:EV.crew,about:EV.about||''});
         builderFrom(S,EV.form.event);S.name=EV.name;var hs=EV.form.event.hide;S.hide=hs?{weather:!!hs.weather,times:!!hs.times,stages:!!hs.stages}:{weather:false,times:false,stages:false}}
       B=eventBuilder($('b'),{cat:CAT,state:S,seasons:null,window:false,multi:true,name:{label:${tq('Event name')},placeholder:${tq('e.g. Friday Night Rally')}},after:settings});
-      B.draw()}).catch(function(e){fail(e.status===401?${tq('Sign in with Steam first.')}:e.message)})}
+      B.draw();
+      // (a custom event from a spreadsheet, src/eventsheet.js mode 'custom': its session settings and its event into the form)
+      if(!ID)eventImporter($('imp'),{mode:'custom',scroll:$('b'),load:function(ev){var c=ev.custom||{};S.name=ev.name;
+        Object.assign(C,{starts:c.starts||C.starts,signupFrom:c.signupFrom||C.signupFrom,maxDrivers:c.maxDrivers||C.maxDrivers,gapS:c.gapS==null?C.gapS:c.gapS,
+          turnS:c.turnS||C.turnS,breakMin:c.breakMin==null?C.breakMin:c.breakMin,firstMin:c.firstMin||C.firstMin,openMin:c.openMin||0,
+          public:c.public!==false,crew:!!c.crew,about:c.about||''});B.load(ev.body)}})
+    }).catch(function(e){fail(e.status===401?${tq('Sign in with Steam first.')}:e.message)})}
   account().then(function(me){if(!me){fail(${tq('Sign in with Steam first.')});return}go()});
   `, env);
 }
