@@ -1,0 +1,103 @@
+# 4 Dec 2026: what English got after 2 Dec (team radio recalled, the other daily's radio, replays recalled, two runs
+# compared, Twitch subscribers), in Brazilian Portuguese (Macério, Thalita, Francisca).
+
+## radio_recall | lead | normal
+Pra quem acabou de chegar, aqui vai uma mensagem que um piloto deixou pra Francisca mais cedo!
+Se você acabou de chegar, perdeu essa. Vamos ouvir de novo!
+Caso você tenha perdido, aqui está um dos rádios do dia!
+Vamos voltar a um rádio de mais cedo. Escuta só!
+Acabou de ligar? Olha o que um dos pilotos contou pra gente mais cedo!
+Essa merece ser ouvida duas vezes! Um rádio de mais cedo!
+Uma das melhores mensagens do dia. De novo!
+Se você perdeu da primeira vez, aqui está aquele rádio de novo!
+
+## radio_recall | colour | normal
+Pra quem perdeu, uma das mensagens de mais cedo.
+Vamos ouvir de novo, Macério. Essa é muito boa.
+Pros nossos novos espectadores, um rádio de mais cedo.
+Adorei essa mensagem. Vamos repetir pra quem acabou de chegar.
+Essa vale uma segunda ouvida.
+
+## radio_other_intro | reporter | high
+Eu fui até o outro daily! Olha o que um dos pilotos de lá me disse!
+Dei um pulo no outro daily por causa dessa! Escuta!
+Essa vem do outro daily! Peguei logo depois da passagem!
+Uma mensagem da outra especial de hoje! Aqui está!
+Corri até o outro daily, e olha o que eu trouxe!
+Não é desta especial, mas é boa demais pra perder! Uma mensagem do outro daily!
+Também conversei com os pilotos do outro daily! Escuta isso!
+Direto do outro daily! Aqui está o rádio deles!
+
+## radio_other_recall | lead | normal
+Aqui vai uma do outro daily de hoje. Escuta!
+Vamos ouvir uma mensagem da outra especial, de mais cedo.
+Essa é do outro daily. A Francisca pegou mais cedo!
+Pra quem acabou de chegar, um rádio do outro daily!
+No outro daily, um piloto deixou essa mensagem pra gente.
+A Francisca conseguiu essa no outro daily. Vamos ouvir!
+
+## reporter_other | lead | high
+A Francisca foi dar uma volta no outro daily!
+Notícias do outro daily! A Francisca tem!
+A Francisca foi visitar a outra especial!
+Vamos pro outro daily! Francisca?
+A Francisca tem uma história do outro daily!
+Um piloto do outro daily falou com a Francisca!
+
+## recall_intro | lead | high
+Está calmo, então vamos voltar a algo de mais cedo nesta especial!
+Lembra dessa? Vamos ver de novo!
+Um pouco mais cedo, nesta mesma especial. Olha isso!
+Ninguém na estrada agora, então aqui vai uma de mais cedo!
+A gente viu isso mais cedo, e vale outra olhada!
+Vamos ao arquivo. Isso aconteceu aqui mais cedo!
+Antes do próximo carro, um momento de mais cedo!
+Talvez você tenha perdido. Aqui está de novo!
+Vamos voltar a fita! Presta atenção!
+A estrada está vazia, então vamos reviver um momento de mais cedo!
+
+## compare_intro | lead | high
+Vamos colocar duas passagens lado a lado neste trecho!
+Dois pilotos, as mesmas curvas. Vamos comparar as trajetórias!
+Um presente: duas passagens ao mesmo tempo, no mesmo trecho!
+Mesma estrada, duas abordagens diferentes. Olha isso!
+Vamos ver onde vai o tempo. Duas passagens, lado a lado!
+É aqui que a especial se ganha ou se perde. Lado a lado!
+Thalita, o que você vê nessas duas passagens?
+Vamos rodar as duas juntas pra ver a diferença!
+
+## compare_talk | colour | normal
+Olha a entrada aqui. Um deles vira muito antes.
+Repara nos pontos de frenagem. É ali que a diferença abre.
+Vê como um carro usa a estrada toda na saída? É velocidade de graça.
+A trajetória mais rápida é a mais reta. Eles cortam muito mais a curva.
+Um vai limpo, o outro de lado. De lado é lindo, mas é mais lento.
+Olha a saída. Um volta pro acelerador antes, e isso vale a reta inteira.
+O mais lento freia duas vezes. O mais rápido, só uma.
+No mapa dá pra ver um carro bem mais colado na tangência.
+Um briga com o carro. O outro deixa fluir.
+Aquela tiradinha de pé antes da lombada custa tempo. Dá pra ver aqui.
+Aqui não é questão de coragem. É questão de trajetória.
+A passagem mais lenta tem um susto ali. É ali que vão os décimos.
+Dois estilos bem diferentes. Um suave, outro agressivo.
+Olha eles no mapa. Um entra fundo e vira tarde.
+
+## compare_verdict | lead | normal
+E aí está. É ali que vai o tempo.
+Alguns décimos, todos daquele trecho.
+Fascinante. Mesma estrada, passagens bem diferentes.
+É por isso que o cronômetro nunca mente.
+Na especial inteira, essas pequenas diferenças se somam.
+E é assim, pessoal, que se acha tempo.
+Os segundos se ganham em curvas como essa.
+Lindo. Isso é rali em poucas palavras.
+
+## twitch_sub | colour | high
+E ainda é assinante da Twitch! Obrigada pelo apoio!
+Um assinante da Twitch! Muito obrigada!
+Um orgulhoso assinante do ACR DAILY na Twitch! Que bom ver!
+Um assinante na Twitch! Dá pra ver pelo roxo!
+Apoia a gente na Twitch! Obrigada, ajuda muito!
+Um assinante da Twitch no volante! Demais!
+Olha esse nome roxo! Um assinante da Twitch!
+Um assinante da Twitch, pessoal! Um pouco de carinho no chat!

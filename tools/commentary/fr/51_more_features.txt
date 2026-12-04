@@ -1,0 +1,103 @@
+# 4 Dec 2026: what English got after 2 Dec (team radio recalled, the other daily's radio, replays recalled, two runs
+# compared, Twitch subscribers), in French (David, Ava, Jimmie).
+
+## radio_recall | lead | normal
+Pour ceux qui nous rejoignent, voici un message qu'un pilote a laissé à Jimmie tout à l'heure !
+Si vous venez d'arriver, vous avez raté celui-ci. On le réécoute !
+Au cas où vous l'auriez manqué, voici une des radios du jour !
+Revenons sur une radio de tout à l'heure. Écoutez bien !
+Vous venez de nous rejoindre ? Voici ce qu'un pilote nous a dit plus tôt !
+Celui-ci mérite d'être entendu deux fois ! Une radio de tout à l'heure !
+Un des meilleurs messages de la journée. On le réécoute !
+Si vous l'avez raté la première fois, revoici cette radio !
+
+## radio_recall | colour | normal
+Pour ceux qui l'ont manqué, voici un des messages de tout à l'heure.
+On le réécoute, David. Il est vraiment bien.
+Pour nos nouveaux téléspectateurs, une radio de tout à l'heure.
+J'ai adoré ce message. On le repasse pour ceux qui nous rejoignent.
+Celui-ci vaut bien une deuxième écoute.
+
+## radio_other_intro | reporter | high
+Je suis passé voir l'autre daily ! Voici ce qu'un de leurs pilotes m'a dit !
+J'ai fait un saut sur l'autre daily pour celui-ci ! Écoutez !
+Celui-ci vient de l'autre daily ! Je l'ai attrapé juste après son run !
+Un message de l'autre spéciale du jour ! Le voici !
+J'ai couru jusqu'à l'autre daily, et regardez ce que j'ai ramené !
+Pas de cette spéciale, mais trop bon pour le rater ! Un message de l'autre daily !
+J'ai discuté avec les pilotes de l'autre daily aussi ! Écoutez ça !
+Tout droit de l'autre daily ! Voici leur radio !
+
+## radio_other_recall | lead | normal
+Voici un message de l'autre daily d'aujourd'hui. Écoutez !
+Écoutons un message de l'autre spéciale, de tout à l'heure.
+Celui-ci vient de l'autre daily. Jimmie l'a attrapé plus tôt !
+Pour ceux qui nous rejoignent, une radio de l'autre daily !
+Sur l'autre daily, un pilote nous a laissé ce message.
+Jimmie a récupéré celui-ci sur l'autre daily. On l'écoute !
+
+## reporter_other | lead | high
+Jimmie est allé faire un tour sur l'autre daily !
+Des nouvelles de l'autre daily ! Jimmie, c'est à toi !
+Jimmie revient de l'autre spéciale !
+On passe à l'autre daily ! Jimmie ?
+Jimmie a une histoire de l'autre daily !
+Un pilote de l'autre daily a parlé à Jimmie !
+
+## recall_intro | lead | high
+C'est calme, alors revenons sur un moment de tout à l'heure sur cette spéciale !
+Vous vous souvenez de celui-ci ? On le revoit !
+Un peu plus tôt, sur cette même spéciale. Regardez ça !
+Personne sur la route pour l'instant, alors en voici un de tout à l'heure !
+On l'a vu tout à l'heure, et ça vaut le coup d'œil !
+Plongeons dans les archives. C'est arrivé ici tout à l'heure !
+Avant la prochaine voiture, un moment de tout à l'heure !
+Vous l'avez peut-être raté. Le revoici !
+On rembobine ! Regardez bien !
+La route est vide, alors revivons un moment de tout à l'heure !
+
+## compare_intro | lead | high
+Mettons deux runs côte à côte sur ce passage !
+Deux pilotes, les mêmes virages. Comparons leurs trajectoires !
+Une petite gâterie : deux runs en même temps, sur la même section !
+Même route, deux approches différentes. Regardez ça !
+Voyons où se joue le temps. Deux runs, côte à côte !
+C'est ici que la spéciale se gagne ou se perd. Deux runs, côte à côte !
+Ava, qu'est-ce que tu vois sur ces deux runs ?
+On les passe tous les deux en même temps pour voir la différence !
+
+## compare_talk | colour | normal
+Regardez l'entrée ici. L'un des deux tourne beaucoup plus tôt.
+Regardez les points de freinage. C'est là que l'écart se creuse.
+Vous voyez comme une voiture utilise toute la route en sortie ? C'est de la vitesse gratuite.
+La trajectoire la plus rapide est la plus droite. Ils coupent bien plus le virage.
+L'un est propre, l'autre est en glisse. La glisse, c'est beau, mais c'est plus lent.
+Regardez la sortie. L'un remet les gaz plus tôt, et ça se paie jusqu'au bout de la ligne droite.
+Le plus lent freine deux fois. Le plus rapide, une seule.
+Sur la carte, on voit une voiture bien plus serrée à la corde.
+L'un se bat avec la voiture. L'autre la laisse couler.
+Ce petit lever de pied avant la bosse coûte du temps. On le voit bien ici.
+Ce n'est pas une question de courage ici. C'est une question de trajectoire.
+Le run le plus lent a un petit moment là. C'est là que partent les dixièmes.
+Deux styles très différents. L'un tout en douceur, l'autre agressif.
+Regardez-les sur la carte. L'un entre profond et tourne tard.
+
+## compare_verdict | lead | normal
+Et voilà. C'est là que le temps se perd.
+Quelques dixièmes, tous sur ce passage.
+Fascinant. Même route, deux runs très différents.
+C'est pour ça que le chrono ne ment jamais.
+Sur toute la spéciale, ces petites différences s'additionnent.
+Et voilà, mesdames et messieurs, comment on trouve du temps.
+Les secondes se gagnent dans des virages comme celui-là.
+Superbe. C'est le rallye en résumé.
+
+## twitch_sub | colour | high
+Et c'est un abonné Twitch, en plus ! Merci pour le soutien !
+Un abonné Twitch ! Merci beaucoup !
+Un fier abonné Twitch d'ACR DAILY ! Ça fait plaisir !
+Un abonné sur Twitch ! On le reconnaît au violet !
+Il nous soutient sur Twitch ! Merci, ça nous aide vraiment !
+Un abonné Twitch au volant ! Génial !
+Regardez ce nom violet ! Un abonné Twitch !
+Un abonné Twitch, tout le monde ! Un peu d'amour dans le chat !

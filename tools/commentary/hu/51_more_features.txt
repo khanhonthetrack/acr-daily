@@ -1,0 +1,103 @@
+# 4 Dec 2026: what English got after 2 Dec (team radio recalled, the other daily's radio, replays recalled, two runs
+# compared, Twitch subscribers), in Hungarian (Tamás, Noémi, Emma).
+
+## radio_recall | lead | normal
+Akik most kapcsolódtak be: itt egy üzenet, amit az egyik versenyző hagyott Emmának korábban!
+Ha most érkeztetek, ezt lemaradtátok. Lejátsszuk újra!
+Ha esetleg lemaradtatok, itt az egyik mai csapatrádió!
+Menjünk vissza egy korábbi csapatrádióhoz. Hallgassátok!
+Most kapcsoltatok be? Ezt mondta nekünk korábban az egyik versenyző!
+Ezt kétszer is meg kell hallgatni! Egy korábbi csapatrádió!
+A nap egyik legjobb üzenete. Még egyszer!
+Ha elsőre lemaradtatok, itt van újra az a csapatrádió!
+
+## radio_recall | colour | normal
+Akik lemaradtak, nekik az egyik korábbi üzenet.
+Hallgassuk meg újra, Tamás. Nagyon jó.
+Új nézőinknek egy korábbi csapatrádió.
+Imádtam ezt az üzenetet. Lejátsszuk azoknak, akik most csatlakoztak.
+Ezt érdemes másodszor is meghallgatni.
+
+## radio_other_intro | reporter | high
+Átmentem a másik dailyre! Ezt mondta nekem az egyik versenyzőjük!
+Ezért átugrottam a másik dailyre! Hallgassátok!
+Ez a másik dailyről jön! Rögtön a menete után elkaptam!
+Üzenet a mai másik gyorsaságiról! Itt van!
+Átszaladtam a másik dailyre, és nézzétek, mit hoztam!
+Nem erről a szakaszról, de túl jó, hogy kihagyjuk! Üzenet a másik dailyről!
+A másik daily versenyzőivel is beszélgettem! Ezt hallgassátok!
+Egyenesen a másik dailyről! Itt a rádiójuk!
+
+## radio_other_recall | lead | normal
+Itt egy a mai másik dailyről. Hallgassátok!
+Hallgassunk meg egy korábbi üzenetet a másik gyorsaságiról.
+Ez a másik dailyről jön. Emma kapta el korábban!
+Akik most kapcsolódtak be, nekik egy csapatrádió a másik dailyről!
+A másik dailyn egy versenyző ezt az üzenetet hagyta nekünk.
+Ezt Emma szerezte a másik dailyn. Játsszuk le!
+
+## reporter_other | lead | high
+Emma átment a másik dailyre!
+Hírek a másik dailyről! Emmánál vannak!
+Emma meglátogatta a másik gyorsaságit!
+Kapcsoljuk a másik dailyt! Emma?
+Emmának van egy története a másik dailyről!
+A másik daily egyik versenyzője beszélt Emmával!
+
+## recall_intro | lead | high
+Csend van, úgyhogy nézzünk vissza valamit korábbról ezen a szakaszon!
+Emlékeztek erre? Nézzük meg újra!
+Kicsit korábban, pont ezen a szakaszon. Ezt nézzétek!
+Most senki sincs az úton, úgyhogy itt egy korábbi pillanat!
+Korábban már láttuk, és megér még egy pillantást!
+Nyúljunk az archívumba. Ez itt történt korábban!
+A következő autó előtt egy korábbi pillanat!
+Talán lemaradtatok róla. Itt van újra!
+Tekerjük vissza! Figyeljetek!
+Üres az út, úgyhogy éljünk át újra egy korábbi pillanatot!
+
+## compare_intro | lead | high
+Tegyünk két menetet egymás mellé ezen a részen!
+Két versenyző, ugyanazok a kanyarok. Hasonlítsuk össze az íveiket!
+Csemege: két menet egyszerre, ugyanazon a szakaszon!
+Ugyanaz az út, két különböző megközelítés. Ezt nézzétek!
+Nézzük, hol megy el az idő. Két menet egymás mellett!
+Itt dől el a gyorsasági. Két menet egymás mellett!
+Noémi, mit látsz ebben a két menetben?
+Lejátsszuk egyszerre mindkettőt, hogy lássuk a különbséget!
+
+## compare_talk | colour | normal
+Nézzétek a bejáratot. Az egyik sokkal korábban fordul be.
+Figyeljétek a fékpontokat. Ott nyílik ki a különbség.
+Látjátok, hogy az egyik autó kijáratnál az egész utat használja? Ez ingyen sebesség.
+A gyorsabb ív az egyenesebb. Sokkal jobban levágják a kanyart.
+Az egyik tisztán megy, a másik keresztben. A keresztben szép, de lassabb.
+Nézzétek a kijáratot. Az egyik korábban megy gázra, és ez kitart az egész egyenesen.
+A lassabb kétszer fékez. A gyorsabb csak egyszer.
+A térképen látszik, hogy az egyik autó sokkal szorosabban megy a belső ívnél.
+Az egyik küzd az autóval. A másik hagyja folyni.
+Az a kis gázelvétel az ugrató előtt időbe kerül. Itt látszik.
+Itt nem bátorság kérdése. Itt az ív a lényeg.
+A lassabb menetnek van ott egy pillanata. Ott mennek el a tizedek.
+Két teljesen más stílus. Az egyik lágy, a másik agresszív.
+Nézzétek őket a térképen. Az egyik mélyen megy be, és későn fordul.
+
+## compare_verdict | lead | normal
+És tessék. Ott megy el az idő.
+Néhány tized, mind arról az egy részről.
+Lenyűgöző. Ugyanaz az út, teljesen más menetek.
+Ezért nem hazudik soha a stopper.
+Az egész szakaszon ezek a kis különbségek összeadódnak.
+És így, kedves nézők, lehet időt találni.
+A másodperceket az ilyen kanyarokban nyerik.
+Gyönyörű. Ez a rali dióhéjban.
+
+## twitch_sub | colour | high
+Ráadásul Twitch-feliratkozó! Köszönjük a támogatást!
+Egy Twitch-feliratkozó! Nagyon köszönjük!
+Az ACR DAILY büszke Twitch-feliratkozója! Öröm látni!
+Feliratkozó a Twitchen! A liláról látszik!
+Támogat minket a Twitchen! Köszönjük, tényleg sokat segít!
+Twitch-feliratkozó a volán mögött! Nagyszerű!
+Nézzétek azt a lila nevet! Egy Twitch-feliratkozó!
+Twitch-feliratkozó, emberek! Egy kis szeretetet a chatbe!

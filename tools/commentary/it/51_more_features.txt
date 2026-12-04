@@ -1,0 +1,103 @@
+# 4 Dec 2026: what English got after 2 Dec (team radio recalled, the other daily's radio, replays recalled, two runs
+# compared, Twitch subscribers), in Italian (Alessio, Isabella, Elsa).
+
+## radio_recall | lead | normal
+Per chi si è appena collegato, ecco un messaggio che un pilota ha lasciato a Elsa poco fa!
+Se siete appena arrivati, questo ve lo siete perso. Lo riascoltiamo!
+Nel caso ve lo foste perso, ecco uno dei team radio di oggi!
+Torniamo a un team radio di prima. Ascoltate!
+Appena collegati? Ecco cosa ci ha detto uno dei piloti poco fa!
+Questo merita di essere sentito due volte! Un team radio di prima!
+Uno dei messaggi migliori della giornata. Di nuovo!
+Se ve lo siete perso la prima volta, ecco di nuovo quel team radio!
+
+## radio_recall | colour | normal
+Per chi se l'è perso, uno dei messaggi di prima.
+Riascoltiamolo, Alessio. È davvero bello.
+Per i nuovi spettatori, un team radio di prima.
+Questo messaggio mi è piaciuto tantissimo. Lo ripassiamo per chi si è appena collegato.
+Questo vale un secondo ascolto.
+
+## radio_other_intro | reporter | high
+Sono stata all'altro daily! Ecco cosa mi ha detto uno dei loro piloti!
+Per questo sono passata all'altro daily! Ascoltate!
+Questo viene dall'altro daily! L'ho preso subito dopo la sua prova!
+Un messaggio dall'altra prova speciale di oggi! Eccolo!
+Sono corsa all'altro daily, e guardate cosa ho portato!
+Non da questa prova, ma troppo bello per perderlo! Un messaggio dall'altro daily!
+Ho parlato anche con i piloti dell'altro daily! Sentite qua!
+Direttamente dall'altro daily! Ecco il loro team radio!
+
+## radio_other_recall | lead | normal
+Eccone uno dall'altro daily di oggi. Ascoltate!
+Sentiamo un messaggio dall'altra prova, di poco fa.
+Questo viene dall'altro daily. Elsa l'ha preso prima!
+Per chi si è appena collegato, un team radio dall'altro daily!
+All'altro daily, un pilota ci ha lasciato questo messaggio.
+Elsa ha raccolto questo all'altro daily. Ascoltiamolo!
+
+## reporter_other | lead | high
+Elsa è stata all'altro daily!
+Notizie dall'altro daily! Le ha Elsa!
+Elsa è andata a trovare l'altra prova!
+Andiamo all'altro daily! Elsa?
+Elsa ha una storia dall'altro daily!
+Un pilota dell'altro daily ha parlato con Elsa!
+
+## recall_intro | lead | high
+È tutto tranquillo, quindi torniamo a qualcosa di prima su questa prova!
+Ve lo ricordate questo? Rivediamolo!
+Poco fa, proprio su questa prova. Guardate qui!
+Nessuno sulla strada adesso, quindi eccone uno di prima!
+L'abbiamo visto prima, e merita un'altra occhiata!
+Peschiamo dall'archivio. È successo qui poco fa!
+Prima della prossima macchina, un momento di prima!
+Forse ve lo siete perso. Eccolo di nuovo!
+Riavvolgiamo! Guardate bene!
+La strada è vuota, quindi riviviamo un momento di prima!
+
+## compare_intro | lead | high
+Mettiamo due prove una accanto all'altra in questo tratto!
+Due piloti, le stesse curve. Confrontiamo le traiettorie!
+Una chicca: due prove insieme, nello stesso tratto!
+Stessa strada, due approcci diversi. Guardate!
+Vediamo dove si perde il tempo. Due prove, fianco a fianco!
+Qui la prova si vince o si perde. Due prove, fianco a fianco!
+Isabella, cosa vedi in queste due prove?
+Le facciamo partire insieme per vedere la differenza!
+
+## compare_talk | colour | normal
+Guardate l'ingresso qui. Uno dei due sterza molto prima.
+Guardate i punti di frenata. È lì che si apre il distacco.
+Vedete come una macchina usa tutta la strada in uscita? È velocità gratis.
+La traiettoria più veloce è quella più dritta. Tagliano molto di più la curva.
+Uno è pulito, l'altro è di traverso. Di traverso è bellissimo, ma è più lento.
+Guardate l'uscita. Uno torna sul gas prima, e se lo porta per tutto il rettilineo.
+Il più lento frena due volte. Il più veloce, una sola.
+Sulla mappa si vede una macchina molto più stretta alla corda.
+Uno lotta con la macchina. L'altro la lascia scorrere.
+Quella piccola alzata prima del dosso costa tempo. Qui si vede.
+Qui non è questione di coraggio. È questione di traiettoria.
+La prova più lenta ha un momento lì. È lì che vanno via i decimi.
+Due stili molto diversi. Uno morbido, uno aggressivo.
+Guardateli sulla mappa. Uno entra profondo e gira tardi.
+
+## compare_verdict | lead | normal
+Ed eccolo lì. È lì che va il tempo.
+Qualche decimo, tutto da quel tratto.
+Affascinante. Stessa strada, prove molto diverse.
+Ecco perché il cronometro non mente mai.
+Su tutta la prova, queste piccole differenze si sommano.
+Ed è così, amici, che si trova il tempo.
+I secondi si vincono in curve come quella.
+Bellissimo. Questo è il rally in poche parole.
+
+## twitch_sub | colour | high
+Ed è pure un abbonato Twitch! Grazie per il supporto!
+Un abbonato Twitch! Grazie mille!
+Un orgoglioso abbonato Twitch di ACR DAILY! Che bello!
+Un abbonato su Twitch! Si vede dal viola!
+Ci sostiene su Twitch! Grazie, ci aiuta davvero!
+Un abbonato Twitch al volante! Grande!
+Guardate quel nome viola! Un abbonato Twitch!
+Un abbonato Twitch, ragazzi! Un po' di affetto in chat!

@@ -1,0 +1,103 @@
+# 4 Dec 2026: what English got after 2 Dec (team radio recalled, the other daily's radio, replays recalled, two runs
+# compared, Twitch subscribers), in Polish (Marek, Zofia, Agnieszka).
+
+## radio_recall | lead | normal
+Dla tych, którzy dopiero dołączyli: oto wiadomość, którą jeden z kierowców zostawił wcześniej Agnieszce!
+Jeśli dopiero dotarliście, ominęło was to. Puszczamy jeszcze raz!
+Gdybyście przegapili, oto jedno z dzisiejszych radio!
+Wróćmy do radia sprzed chwili. Posłuchajcie!
+Dopiero włączyliście? Oto co jeden z kierowców powiedział nam wcześniej!
+To trzeba usłyszeć dwa razy! Radio sprzed chwili!
+Jedna z najlepszych wiadomości dnia. Jeszcze raz!
+Jeśli ominęło was to za pierwszym razem, oto to radio ponownie!
+
+## radio_recall | colour | normal
+Dla tych, którzy przegapili, jedna z wcześniejszych wiadomości.
+Posłuchajmy jeszcze raz, Marku. Jest naprawdę dobra.
+Dla naszych nowych widzów, radio sprzed chwili.
+Uwielbiam tę wiadomość. Puśćmy ją dla tych, którzy dopiero dołączyli.
+Tego warto posłuchać drugi raz.
+
+## radio_other_intro | reporter | high
+Byłam na drugim daily! Oto co powiedział mi jeden z ich kierowców!
+Wpadłam na drugie daily specjalnie po to! Posłuchajcie!
+To z drugiego daily! Złapałam go zaraz po przejeździe!
+Wiadomość z drugiego dzisiejszego odcinka! Proszę bardzo!
+Pobiegłam na drugie daily i zobaczcie, co przyniosłam!
+Nie z tego odcinka, ale za dobre, żeby przegapić! Wiadomość z drugiego daily!
+Rozmawiałam też z kierowcami z drugiego daily! Posłuchajcie tego!
+Prosto z drugiego daily! Oto ich radio!
+
+## radio_other_recall | lead | normal
+Oto jedna z drugiego dzisiejszego daily. Posłuchajcie!
+Posłuchajmy wiadomości z drugiego odcinka, sprzed chwili.
+Ta jest z drugiego daily. Agnieszka złapała ją wcześniej!
+Dla tych, którzy dopiero dołączyli, radio z drugiego daily!
+Na drugim daily jeden z kierowców zostawił nam tę wiadomość.
+Agnieszka zdobyła to na drugim daily. Puszczamy!
+
+## reporter_other | lead | high
+Agnieszka była na drugim daily!
+Wieści z drugiego daily! Agnieszka je ma!
+Agnieszka odwiedziła drugi odcinek!
+Przenosimy się na drugie daily! Agnieszko?
+Agnieszka ma historię z drugiego daily!
+Kierowca z drugiego daily rozmawiał z Agnieszką!
+
+## recall_intro | lead | high
+Jest spokojnie, więc wróćmy do czegoś wcześniejszego na tym odcinku!
+Pamiętacie to? Zobaczmy jeszcze raz!
+Trochę wcześniej, na tym samym odcinku. Zobaczcie to!
+Nikogo teraz na trasie, więc oto coś sprzed chwili!
+Widzieliśmy to wcześniej i warto zobaczyć ponownie!
+Sięgnijmy do archiwum. To wydarzyło się tu wcześniej!
+Zanim przyjedzie następne auto, moment sprzed chwili!
+Może to przegapiliście. Oto znowu!
+Przewijamy! Patrzcie uważnie!
+Droga jest pusta, więc przeżyjmy jeszcze raz moment sprzed chwili!
+
+## compare_intro | lead | high
+Postawmy dwa przejazdy obok siebie na tym fragmencie!
+Dwóch kierowców, te same zakręty. Porównajmy ich linie!
+Mała gratka: dwa przejazdy naraz, przez ten sam fragment!
+Ta sama droga, dwa różne podejścia. Zobaczcie!
+Zobaczmy, gdzie ucieka czas. Dwa przejazdy obok siebie!
+Tu odcinek się wygrywa albo przegrywa. Dwa przejazdy obok siebie!
+Zosiu, co widzisz w tych dwóch przejazdach?
+Puszczamy oba naraz, żeby zobaczyć różnicę!
+
+## compare_talk | colour | normal
+Spójrzcie na wejście. Jeden skręca dużo wcześniej.
+Zwróćcie uwagę na punkty hamowania. Tam otwiera się różnica.
+Widzicie, jak jedno auto wykorzystuje całą drogę na wyjściu? To darmowa prędkość.
+Szybsza linia jest prostsza. Dużo mocniej ścinają zakręt.
+Jeden jedzie czysto, drugi bokiem. Bokiem wygląda pięknie, ale jest wolniej.
+Spójrzcie na wyjście. Jeden wcześniej wraca na gaz i to procentuje na całej prostej.
+Wolniejszy hamuje dwa razy. Szybszy tylko raz.
+Na mapie widać jedno auto dużo ciaśniej przy wierzchołku.
+Jeden walczy z autem. Drugi pozwala mu płynąć.
+To małe odpuszczenie gazu przed hopką kosztuje czas. Tu to widać.
+Tu nie chodzi o odwagę. Tu chodzi o linię.
+Wolniejszy przejazd ma tam mały moment. Tam uciekają dziesiąte.
+Dwa zupełnie różne style. Jeden płynny, drugi agresywny.
+Spójrzcie na mapę. Jeden wjeżdża głęboko i skręca późno.
+
+## compare_verdict | lead | normal
+I proszę bardzo. Tam ucieka czas.
+Kilka dziesiątych, wszystko z tego jednego fragmentu.
+Fascynujące. Ta sama droga, zupełnie różne przejazdy.
+Dlatego stoper nigdy nie kłamie.
+Na całym odcinku te małe różnice się sumują.
+I tak, moi drodzy, znajduje się czas.
+Sekundy wygrywa się w takich zakrętach.
+Pięknie. To jest rajd w pigułce.
+
+## twitch_sub | colour | high
+I do tego subskrybent na Twitchu! Dziękujemy za wsparcie!
+Subskrybent na Twitchu! Bardzo dziękujemy!
+Dumny subskrybent ACR DAILY na Twitchu! Miło widzieć!
+Subskrybent na Twitchu! Poznać po fiolecie!
+Wspiera nas na Twitchu! Dziękujemy, to naprawdę pomaga!
+Subskrybent z Twitcha za kierownicą! Świetnie!
+Spójrzcie na ten fioletowy nick! Subskrybent na Twitchu!
+Subskrybent na Twitchu, kochani! Trochę miłości na czacie!

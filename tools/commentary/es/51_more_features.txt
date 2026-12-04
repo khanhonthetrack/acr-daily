@@ -1,0 +1,103 @@
+# 4 Dec 2026: what English got after 2 Dec (team radio recalled, the other daily's radio, replays recalled, two runs
+# compared, Twitch subscribers), in Spanish (Tristán, Ximena, Elvira).
+
+## radio_recall | lead | normal
+Para los que se acaban de unir, ¡aquí está un mensaje que un piloto le dejó antes a Elvira!
+Si acabáis de llegar, os perdisteis este. ¡Lo ponemos otra vez!
+Por si os lo perdisteis, ¡aquí tenéis una de las radios del día!
+Volvamos a una radio de antes. ¡Escuchad!
+¿Acabáis de conectar? ¡Esto es lo que nos contó uno de los pilotos antes!
+¡Este merece escucharse dos veces! ¡Una radio de antes!
+Uno de los mejores mensajes del día. ¡Otra vez!
+Si os lo perdisteis la primera vez, ¡aquí está esa radio de nuevo!
+
+## radio_recall | colour | normal
+Para quien se lo perdió, uno de los mensajes de antes.
+Escuchémoslo otra vez, Tristán. Es muy bueno.
+Para los nuevos espectadores, una radio de antes.
+Me encantó este mensaje. Lo repetimos para los que se acaban de unir.
+Este merece una segunda escucha.
+
+## radio_other_intro | reporter | high
+¡He estado en el otro daily! ¡Esto es lo que me dijo uno de sus pilotos!
+¡Me escapé al otro daily para este! ¡Escuchad!
+¡Este viene del otro daily! ¡Lo pillé justo después de su pasada!
+¡Un mensaje desde el otro tramo de hoy! ¡Aquí está!
+¡Fui corriendo al otro daily, y mirad lo que traigo!
+¡No es de este tramo, pero es demasiado bueno! ¡Un mensaje del otro daily!
+¡También he hablado con los pilotos del otro daily! ¡Escuchad esto!
+¡Directo desde el otro daily! ¡Aquí está su radio!
+
+## radio_other_recall | lead | normal
+Aquí hay uno del otro daily de hoy. ¡Escuchad!
+Escuchemos un mensaje del otro tramo, de antes.
+Este es del otro daily. ¡Elvira lo pilló antes!
+Para los que se acaban de unir, ¡una radio del otro daily!
+En el otro daily, un piloto nos dejó este mensaje.
+Elvira consiguió este en el otro daily. ¡Vamos a escucharlo!
+
+## reporter_other | lead | high
+¡Elvira ha estado en el otro daily!
+¡Noticias del otro daily! ¡Elvira las tiene!
+¡Elvira ha ido de visita al otro tramo!
+¡Vamos al otro daily! ¿Elvira?
+¡Elvira trae una historia del otro daily!
+¡Un piloto del otro daily ha hablado con Elvira!
+
+## recall_intro | lead | high
+¡Está tranquilo, así que volvamos a algo de antes en este tramo!
+¿Os acordáis de este? ¡Vamos a verlo otra vez!
+Un poco antes, en este mismo tramo. ¡Mirad esto!
+No hay nadie en la carretera, ¡así que aquí va uno de antes!
+Lo vimos antes, ¡y merece otra mirada!
+Vamos al archivo. ¡Esto pasó aquí antes!
+¡Antes del próximo coche, un momento de antes!
+Quizá os lo perdisteis. ¡Aquí está otra vez!
+¡Rebobinamos! ¡Atentos!
+¡La carretera está vacía, así que revivamos un momento de antes!
+
+## compare_intro | lead | high
+¡Pongamos dos pasadas lado a lado en este tramo!
+Dos pilotos, las mismas curvas. ¡Comparemos sus trazadas!
+¡Un regalo: dos pasadas a la vez por la misma sección!
+Misma carretera, dos enfoques distintos. ¡Mirad esto!
+Veamos dónde se va el tiempo. ¡Dos pasadas, lado a lado!
+Aquí se gana o se pierde el tramo. ¡Dos pasadas, lado a lado!
+Ximena, ¿qué ves en estas dos pasadas?
+¡Las ponemos las dos a la vez para ver la diferencia!
+
+## compare_talk | colour | normal
+Mirad la entrada aquí. Uno gira mucho antes.
+Fijaos en los puntos de frenada. Ahí se abre la diferencia.
+¿Veis cómo un coche usa toda la carretera a la salida? Eso es velocidad gratis.
+La trazada más rápida es la más recta. Cortan mucho más la curva.
+Uno va limpio, el otro de lado. De lado queda precioso, pero es más lento.
+Mirad la salida. Uno acelera antes, y eso se nota en toda la recta.
+El más lento frena dos veces. El más rápido, solo una.
+En el mapa se ve un coche mucho más pegado al vértice.
+Uno pelea con el coche. El otro lo deja fluir.
+Ese pequeño levantar antes del cambio de rasante cuesta tiempo. Aquí se ve.
+Aquí no es cuestión de valentía. Es cuestión de trazada.
+La pasada más lenta tiene un susto ahí. Ahí se van las décimas.
+Dos estilos muy distintos. Uno suave, otro agresivo.
+Miradlos en el mapa. Uno entra muy profundo y gira tarde.
+
+## compare_verdict | lead | normal
+Y ahí está. Ahí se va el tiempo.
+Unas décimas, todas de ese tramo.
+Fascinante. Misma carretera, pasadas muy distintas.
+Por eso el cronómetro nunca miente.
+En todo el tramo, esas pequeñas diferencias se suman.
+Y así, amigos, es como se encuentra tiempo.
+Los segundos se ganan en curvas como esa.
+Precioso. Eso es el rally en pocas palabras.
+
+## twitch_sub | colour | high
+¡Y además es suscriptor de Twitch! ¡Gracias por el apoyo!
+¡Un suscriptor de Twitch! ¡Muchas gracias!
+¡Un orgulloso suscriptor de ACR DAILY en Twitch! ¡Qué alegría!
+¡Un suscriptor en Twitch! ¡Se nota por el morado!
+¡Nos apoya en Twitch! ¡Gracias, de verdad que ayuda!
+¡Un suscriptor de Twitch al volante! ¡Genial!
+¡Mirad ese nombre morado! ¡Un suscriptor de Twitch!
+¡Un suscriptor de Twitch, amigos! ¡Un poco de cariño en el chat!

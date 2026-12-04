@@ -1,0 +1,103 @@
+# 4 Dec 2026: what English got after 2 Dec (team radio recalled, the other daily's radio, replays recalled, two runs
+# compared, Twitch subscribers), in German (Florian, Seraphina, Katja).
+
+## radio_recall | lead | normal
+Für alle, die gerade erst einschalten: Hier ist eine Nachricht, die ein Fahrer vorhin Katja hinterlassen hat!
+Wer gerade dazugekommen ist, hat das verpasst. Wir spielen es nochmal!
+Falls ihr es verpasst habt: Hier ist einer der Funksprüche von heute!
+Gehen wir zurück zu einem Funkspruch von vorhin. Hört mal rein!
+Gerade eingeschaltet? Das hat uns einer der Fahrer vorhin erzählt!
+Den muss man zweimal hören! Ein Funkspruch von vorhin!
+Eine der besten Nachrichten des Tages. Nochmal!
+Wer es beim ersten Mal verpasst hat, hier ist der Funkspruch nochmal!
+
+## radio_recall | colour | normal
+Für alle, die es verpasst haben: eine der Nachrichten von vorhin.
+Den hören wir nochmal, Florian. Der ist wirklich gut.
+Für unsere neuen Zuschauer: ein Funkspruch von vorhin.
+Die Nachricht fand ich toll. Nochmal für alle, die gerade dazukommen.
+Den lohnt es sich, ein zweites Mal zu hören.
+
+## radio_other_intro | reporter | high
+Ich war beim anderen Daily! Das hat mir einer ihrer Fahrer erzählt!
+Für diesen hier bin ich rüber zum anderen Daily! Hört mal!
+Der kommt vom anderen Daily! Ich hab ihn direkt nach seinem Lauf erwischt!
+Eine Nachricht von der anderen Prüfung heute! Hier ist sie!
+Ich bin rüber zum anderen Daily gerannt, und schaut, was ich mitgebracht habe!
+Nicht von dieser Prüfung, aber zu gut zum Verpassen! Eine Nachricht vom anderen Daily!
+Ich habe auch mit den Fahrern vom anderen Daily gesprochen! Hört euch das an!
+Direkt vom anderen Daily! Hier ist ihr Funk!
+
+## radio_other_recall | lead | normal
+Hier ist eine vom anderen Daily heute. Hört mal rein!
+Hören wir eine Nachricht von der anderen Prüfung, von vorhin.
+Die kommt vom anderen Daily. Katja hat sie vorhin eingefangen!
+Für alle, die gerade einschalten: ein Funkspruch vom anderen Daily!
+Beim anderen Daily hat uns ein Fahrer diese Nachricht hinterlassen.
+Katja hat die vorhin beim anderen Daily bekommen. Spielen wir sie ab!
+
+## reporter_other | lead | high
+Katja war drüben beim anderen Daily!
+Neuigkeiten vom anderen Daily! Katja hat sie!
+Katja war bei der anderen Prüfung zu Besuch!
+Schalten wir zum anderen Daily! Katja?
+Katja hat eine Geschichte vom anderen Daily!
+Ein Fahrer vom anderen Daily hat mit Katja gesprochen!
+
+## recall_intro | lead | high
+Es ist ruhig, also schauen wir uns etwas von vorhin auf dieser Prüfung an!
+Erinnert ihr euch an den hier? Nochmal ansehen!
+Vorhin, auf genau dieser Prüfung. Schaut euch das an!
+Gerade niemand auf der Strecke, also hier einer von vorhin!
+Das haben wir vorhin gesehen, und es lohnt sich nochmal!
+Ein Griff ins Archiv. Das ist hier vorhin passiert!
+Bevor das nächste Auto kommt, ein Moment von vorhin!
+Vielleicht habt ihr den verpasst. Hier ist er nochmal!
+Spulen wir zurück! Genau hinsehen!
+Die Straße ist leer, also erleben wir einen Moment von vorhin nochmal!
+
+## compare_intro | lead | high
+Legen wir zwei Läufe durch diesen Abschnitt nebeneinander!
+Zwei Fahrer, dieselben Kurven. Vergleichen wir ihre Linien!
+Ein Leckerbissen: zwei Läufe gleichzeitig, durch denselben Abschnitt!
+Gleiche Straße, zwei verschiedene Ansätze. Schaut euch das an!
+Mal sehen, wo die Zeit liegt. Zwei Läufe, Seite an Seite!
+Hier wird die Prüfung gewonnen oder verloren. Zwei Läufe nebeneinander!
+Seraphina, was siehst du bei diesen beiden Läufen?
+Wir spielen beide gleichzeitig ab und sehen den Unterschied!
+
+## compare_talk | colour | normal
+Schaut auf die Einfahrt. Einer lenkt viel früher ein.
+Achtet auf die Bremspunkte. Da geht die Lücke auf.
+Seht ihr, wie ein Auto am Ausgang die ganze Straße nutzt? Das ist geschenkte Geschwindigkeit.
+Die schnellere Linie ist die geradere. Sie schneiden die Kurve viel mehr.
+Einer fährt sauber, der andere quer. Quer sieht toll aus, ist aber langsamer.
+Schaut auf den Ausgang. Einer ist früher am Gas, und das trägt ihn die ganze Gerade hinunter.
+Der Langsamere bremst zweimal. Der Schnellere nur einmal.
+Auf der Karte sieht man ein Auto viel enger am Scheitelpunkt.
+Einer kämpft mit dem Auto. Der andere lässt es fließen.
+Das kleine Lupfen vor der Kuppe kostet Zeit. Hier sieht man es.
+Hier geht es nicht um Mut. Hier geht es um die Linie.
+Der langsamere Lauf hat da einen kleinen Moment. Da gehen die Zehntel hin.
+Zwei ganz verschiedene Stile. Einer weich, einer aggressiv.
+Schaut sie euch auf der Karte an. Einer fährt tief rein und lenkt spät ein.
+
+## compare_verdict | lead | normal
+Und da ist es. Da geht die Zeit verloren.
+Ein paar Zehntel, alle aus diesem einen Abschnitt.
+Faszinierend. Gleiche Straße, ganz verschiedene Läufe.
+Deshalb lügt die Stoppuhr nie.
+Über die ganze Prüfung summieren sich diese kleinen Unterschiede.
+Und so, liebe Leute, findet man Zeit.
+Sekunden werden in solchen Kurven gewonnen.
+Herrlich. Das ist Rallye in einer Nussschale.
+
+## twitch_sub | colour | high
+Und auch noch ein Twitch-Abonnent! Danke für die Unterstützung!
+Ein Twitch-Abonnent! Vielen Dank!
+Ein stolzer Twitch-Abonnent von ACR DAILY! Schön zu sehen!
+Ein Abonnent auf Twitch! Man erkennt es am Lila!
+Unterstützt uns auf Twitch! Danke, das hilft wirklich!
+Ein Twitch-Abonnent am Steuer! Klasse!
+Schaut euch den lila Namen an! Ein Twitch-Abonnent!
+Ein Twitch-Abonnent, Leute! Zeigt ein bisschen Liebe im Chat!
