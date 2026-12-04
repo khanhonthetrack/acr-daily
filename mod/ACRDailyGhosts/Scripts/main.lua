@@ -798,6 +798,88 @@ function LOOK.tick(c)
     if c.look_ai and LOOK.put(c.actor, look, c.look_ai) then c.look = look end
 end
 
+-- See-through ghosts (players, 4 Dec 2026: "the ghost isn't transparent the closer you are to it"): a ghost within
+-- SEE.NEAR_M of your car is drawn in its own window glass (its external glass: translucent, and made for the car's
+-- meshes; the engine's own translucent materials can't be drawn on a skeletal mesh, the body came out plain grey), back
+-- in its own materials past SEE.FAR_M. Those are kept meanwhile on its empty, never drawn "Mass" mesh: a reference the
+-- game's garbage collector sees (a Lua one isn't: putting back a freed material crashed the game, livery_restore).
+-- Driving only (WATCH: the camera is on the cars), never a car in another's paint (WATCH's), one car a check (8-13 ms
+-- each way, 259-330 materials a car: probed in the game 4 Dec 2026). A global (main.lua is at Lua's 200 locals).
+SEE = {NEAR_M = 20, FAR_M = 26, frame = -1}
+function SEE.parts(a)
+    local list, mass = {}, nil
+    local comps = a:K2_GetComponentsByClass(StaticFindObject("/Script/Engine.MeshComponent"))
+    local function add(x)
+        if x and x.IsValid and x:IsValid() then
+            if x:GetFName():ToString() == "Mass" then mass = x else list[#list + 1] = x end
+        end
+    end
+    if type(comps) == "table" then
+        for _, x in pairs(comps) do add(x.get and x:get() or x) end
+    else
+        comps:ForEach(function(_, e) add(e:get()) end)
+    end
+    return list, mass
+end
+function SEE.glass(list)
+    for _, x in ipairs(list) do
+        for i = 0, x:GetNumMaterials() - 1 do
+            local m = x:GetMaterial(i)
+            local n = m and m:IsValid() and m:GetFName():ToString() or ""
+            if n:find("Window") and not (n:find("FX") or n:find("Sticker") or n:find("Internal")) then return m end
+        end
+    end
+    return nil
+end
+function SEE.on(c)
+    local list, mass = SEE.parts(c.actor)
+    local glass = mass and SEE.glass(list)
+    if not glass then
+        c.see_none = true                                  -- (a car without either: never tried again)
+        return
+    end
+    local kept, k = {}, 0
+    for _, x in ipairs(list) do
+        for i = 0, x:GetNumMaterials() - 1 do
+            mass:SetMaterial(k, x:GetMaterial(i))           -- (kept first, then swapped)
+            kept[#kept + 1] = {x, i, k}
+            k = k + 1
+            x:SetMaterial(i, glass)
+        end
+    end
+    c.see = {mass = mass, kept = kept}
+end
+function SEE.off(c)
+    local s = c.see
+    if not s then return end
+    c.see = nil
+    if not (c.actor:IsValid() and s.mass:IsValid()) then return end
+    for _, e in ipairs(s.kept) do
+        if e[1]:IsValid() then e[1]:SetMaterial(e[2], s.mass:GetMaterial(e[3])) end
+    end
+    for k = #s.kept - 1, 0, -1 do s.mass:SetMaterial(k, nil) end
+end
+function SEE.tick(c, me_loc, watching_now)
+    if c.see and (watching_now or c.painted) then
+        pcall(SEE.off, c)
+        return
+    end
+    if watching_now or c.painted or c.see_none or not c.shown or SEE.frame == frame then return end
+    local p = c.shown
+    local d = math.sqrt((p[1] - me_loc.X) ^ 2 + (p[2] - me_loc.Y) ^ 2 + (p[3] - me_loc.Z) ^ 2) / 100
+    if not c.see and d < SEE.NEAR_M then
+        SEE.frame = frame
+        local ok, e = pcall(SEE.on, c)
+        if not ok then
+            c.see_none = true
+            log("see-through: %s", tostring(e))
+        end
+    elseif c.see and d > SEE.FAR_M then
+        SEE.frame = frame
+        pcall(SEE.off, c)
+    end
+end
+
 -- Kept cars. Making a ghost costs the game about 45 ms (a hitch of a frame and a half at 30 frames a second, measured
 -- 2026-11-11); hiding one and showing it again, under 1 ms. So a ghost that goes (out of range, or the app stops
 -- telling) is hidden and kept for the next car of its model (POOL_MAX at most, POOL_KEEP_S each); and while your car
@@ -832,6 +914,7 @@ local function park(c, t)
         destroy(c)
         return
     end
+    pcall(SEE.off, c)                                      -- (its own materials back: as new for the next driver)
     c.actor:SetActorHiddenInGame(true)
     if c.look and c.look ~= "D  P  Z " then                -- (a replay's damage on it: as new for the next driver)
         pcall(LOOK.put, c.actor, "", c.look_ai)
@@ -2531,7 +2614,10 @@ local function tick()
                 near_hide(c, cam, here)
             end
             if frame % 60 == 0 then quiet_gauges(c) end
-            if me_loc then detail(c, me_loc) end
+            if me_loc then
+                detail(c, me_loc)
+                SEE.tick(c, me_loc, W.on)                   -- (near your car: see-through)
+            end
         end
     end
     watch_tick(pc, me, t)
