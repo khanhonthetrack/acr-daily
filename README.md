@@ -145,7 +145,7 @@ stages in nine tables (`DT_Levels`, `DT_Tracks`, `DT_TracksVariants`, `DT_Tracks
 game's rows with its own added (London's and Lousã's `zz_acrxs_*registry_P`, Stage Exporter's pack and our calendars
 for it, Sando's `pakchunk99-SandoRegistry_2_P`), and the game loads one copy of each, so on their own only one set's
 stages show. No set changes a row of the game's (checked 18 Nov 2026: each only adds), so with two sets or more in
-the game the app makes one more copy, `~mods\zz_acrdaily_stagelist_9_P`: the game's own tables (read from its
+the game the app makes one more copy, `~mods\zz_acrdaily_stagelist_10_P`: the game's own tables (read from its
 `pakchunk1-Windows`) with every set's rows added, their names put among the ones the data uses. The game loads it over
 the sets' copies (a container named `_<n>_P` comes after the plain `_P` ones and the lower numbers: Sando's list is
 `_2_P`). Which containers carry the tables is read from their index (each table's package id, CityHash64 of its name as

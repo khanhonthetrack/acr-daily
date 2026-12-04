@@ -9,7 +9,7 @@ The game loads one copy of each table, so on their own only one set's stages sho
 With two sets or more in the game, the app makes one more copy, NAME, in ~mods: the game's own tables with every
 set's rows added (no set changes a row of the game's: they only add theirs). The game loads it over the sets'
 copies: a container whose name ends _<n>_P comes after the plain _P ones and the lower numbers (Sando's list is
-_2_P), so _9_P. It is made on the player's PC with Sando's own tools (tools(): retoc, UaTool, the mappings, from the
+_2_P, ACR Remixer's tables _9_P), so _10_P. It is made on the player's PC with Sando's own tools (tools(): retoc, UaTool, the mappings, from the
 Stage Export Tool or Sando's stage download), from the game's own files and the sets' tables as they are in the game:
 nothing of any set is changed (their files stay where they are, only read), and it never leaves the PC. A set
 added, taken out or made again makes it stale (signature): it is made again, or taken out when it can't be.
@@ -22,7 +22,12 @@ import subprocess
 
 from . import settings
 
-NAME = 'zz_acrdaily_stagelist_9_P'
+NAME = 'zz_acrdaily_stagelist_10_P'
+# Our list's names before (made again under NAME, the old copies taken out: remove). _9_P tied with ACR Remixer's own
+# tables, pakchunk99-Tables_Stagegen_9_P (the REMIX stages, 3 Dec 2026: the game's list, London's and the remixed
+# stages only), and the game took its copy: Lousã's, Thiérache's and Tossa's Rally Weekends were on stages the game
+# didn't have, and the calendar editor crashed (the user, 4 Dec 2026, Tossa's calendar). _10_P loads after it.
+OLD_NAMES = ('zz_acrdaily_stagelist_9_P',)
 EXTS = ('pak', 'ucas', 'utoc')
 OFF = '.acrdaily-off'
 # the tables (under /Game/Data, the game's acr/Content/Data): the stage list
@@ -168,7 +173,7 @@ def carriers(game):
             if not n.lower().endswith('.utoc'):
                 continue
             stem = n[:-len('.utoc')]
-            if _STOCK.match(stem) or stem.lower() == NAME.lower():
+            if _STOCK.match(stem) or stem.lower() in (NAME.lower(), *(o.lower() for o in OLD_NAMES)):
                 continue
             try:
                 with open(os.path.join(d, n), 'rb') as f:
@@ -273,15 +278,17 @@ def present(game):
 
 
 def stale(game):
-    """Our list is in the game but made from other sets (or none is needed now)."""
+    """Our list is in the game but made from other sets (or none is needed now), or under an old name."""
+    if any(os.path.isfile(os.path.join(_paks(game), '~mods', o + '.utoc')) for o in OLD_NAMES):
+        return True
     return present(game) and (settings.load().get(SETTING) or None) != signature(game)
 
 
 def remove(game):
-    """Our list out of the game (shown or parked). -> whether it was there."""
+    """Our list out of the game (shown or parked), and any under an old name. -> whether it was there."""
     gone = False
     for x in EXTS:
-        for n in (NAME + '.' + x, NAME + '.' + x + OFF):
+        for n in [m + '.' + x + o for m in (NAME, *OLD_NAMES) for o in ('', OFF)]:
             try:
                 os.remove(os.path.join(_paks(game), '~mods', n))
                 gone = True

@@ -45,7 +45,9 @@ class Ids(unittest.TestCase):
         self.assertEqual(sl.pak_order('pakchunk99-WrcgStages_P'), 103)
         self.assertEqual(sl.pak_order('zz_acrxs_registry_P'), 103)
         self.assertEqual(sl.pak_order('pakchunk99-SandoRegistry_2_P'), 303)        # (Sando's list: above the plain ones)
-        self.assertEqual(sl.pak_order(sl.NAME), 1003)                                 # (ours: above them all)
+        self.assertEqual(sl.pak_order(sl.NAME), 1103)                                 # (ours: above them all)
+        # (ACR Remixer's tables: _9_P, as ours was; tied, the game took its copy, without Lousã or Tossa: 4 Dec 2026)
+        self.assertLess(sl.pak_order('pakchunk99-Tables_Stagegen_9_P'), sl.pak_order(sl.NAME))
 
 
 class Merge(unittest.TestCase):
@@ -195,6 +197,16 @@ class Built(unittest.TestCase):
             f.write(b' built again')                                                     # (Lousã installed again)
         self.assertTrue(sl.stale(self.game))
         sl.build(self.game, self.tool, run=self.fake)
+        self.assertFalse(sl.stale(self.game))
+
+    def test_one_under_the_old_name_is_made_again_under_the_new(self):
+        old = sl.OLD_NAMES[0]
+        self.put(self.mods, old, index(*sl.TABLES))                                       # (an older app's list)
+        self.assertNotIn(old, [os.path.basename(s) for s, _t in sl.carriers(self.game)])  # (never read as a set's)
+        self.assertTrue(sl.stale(self.game))
+        sl.build(self.game, self.tool, run=self.fake)
+        self.assertEqual(sorted(n for n in os.listdir(self.mods) if n.startswith('zz_acrdaily_stagelist')),
+                         sorted(sl.NAME + '.' + x for x in sl.EXTS))
         self.assertFalse(sl.stale(self.game))
 
     def test_none_on_a_game_build_its_mappings_dont_read(self):
