@@ -500,6 +500,7 @@ export function leaguePage(id, env, meta = {}) {
   return shell(t('Championship') + ' · ACR Daily', `
   <img class="banner" id="banner" alt="" hidden>
   <div class="top"><div class="kick" id="kick">${t('Championship')}</div><h1 id="name"></h1><p class="about" id="about"></p>
+    <p class="note" id="srv" hidden></p>
     <div class="row" style="margin-top:18px" id="acts"></div><div class="msg" id="am"></div></div>
   <div id="reqbox"></div><div id="ownerbox"></div>
   <style>${EVENT_LIVE_CSS}</style><div id="evlive"></div>
@@ -520,6 +521,9 @@ export function leaguePage(id, env, meta = {}) {
     $('kick').textContent=(l.owner.name?F(l.hidden?${tq('Hidden championship · {0} · run by {1}')}:l.public?${tq('Public championship · {0} · run by {1}')}:${tq('Private championship · {0} · run by {1}')},P(${tqp('{0} driver', '{0} drivers')},l.members.length),l.owner.name):
       F(l.hidden?${tq('Hidden championship · {0}')}:l.public?${tq('Public championship · {0}')}:${tq('Private championship · {0}')},P(${tqp('{0} driver', '{0} drivers')},l.members.length)));
     if(l.official)$('kick').insertBefore(officialBadge(),$('kick').firstChild).insertAdjacentText('afterend',' ');
+    // (its community server, src/relays.js: its drivers see where their apps connect before they join)
+    var sv=$('srv');sv.innerHTML='';sv.hidden=!l.relay;
+    if(l.relay){var sa=el('a',null,l.relay.name);sa.href='/servers';add(sv,${tq('Community server:')}+' ',sa,' · '+F(${tq('run by {0}')},l.relay.owner.name))}
     var a=$('acts');a.innerHTML='';
     if(!l.me.signedIn)a.appendChild(steamBtn(l.public?${tq('Sign in with Steam to join')}:${tq('Sign in with Steam to ask to join')}));
     else if(!l.me.member&&l.public){var j=el('button','btn',${tq('Join this championship')});j.onclick=function(){j.disabled=true;

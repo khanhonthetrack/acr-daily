@@ -3025,7 +3025,6 @@ export default {
  "Download the ACR Daily Server app (Windows) and run it on a PC that stays on while your events run. On Linux or a Raspberry Pi: python3 relay.py --server-code YOUR-CODE (live/README.md).": "下载 ACR Daily Server 应用（Windows），在赛事进行期间一直开着的电脑上运行。Linux 或树莓派上：python3 relay.py --server-code 你的代码（live/README.md）。",
  "Let other drivers reach it: forward its TCP port (8765) on your router to that PC, or put it behind a tunnel that gives a wss:// address.": "让其他车手能连上：在路由器上把它的 TCP 端口（8765）转发到这台电脑，或把它放在提供 wss:// 地址的隧道后面。",
  "Register it below with that address. You get its SERVER CODE: paste it into the app and press START.": "在下方用该地址注册。你会得到它的 SERVER CODE：粘贴到应用中并按 START。",
- "Once approved (at once for community organizers), pick it for your championship or custom event.": "获批后（社区组织者立即获批），在你的锦标赛或自定义赛事中选择它。",
  "Download ACR Daily Server (Windows)": "下载 ACR Daily Server（Windows）",
  "Sign in with Steam to register a server.": "用 Steam 登录以注册服务器。",
  "You run {0} servers: the most one driver can.": "你运行着 {0} 台服务器：每位车手最多这么多。",
@@ -3036,10 +3035,7 @@ export default {
  "Address the apps connect to": "应用连接的地址",
  "Who can use it": "谁可以使用",
  "Register the server": "注册服务器",
- "An admin approves it before events can use it.": "需经管理员批准后，赛事才能使用。",
  "Your servers": "你的服务器",
- "Approved: events can pick it.": "已批准：赛事可以选择它。",
- "Waiting for an admin to approve it.": "等待管理员批准。",
  "New server code": "新的服务器代码",
  "Make a new server code? The old one stops working: paste the new one into the server.": "生成新的服务器代码？旧代码将失效：请把新代码粘贴到服务器中。",
  "Remove this server? Events using it go back to ACR Daily’s.": "删除此服务器？使用它的赛事将改回 ACR Daily 的服务器。",
@@ -3052,9 +3048,11 @@ export default {
  "the path must start /live (the relay answers there)": "路径必须以 /live 开头（中继在那里应答）",
  "give the server a name ({0} to {1} characters)": "请为服务器命名（{0} 到 {1} 个字符）",
  "pick its region: {0}": "请选择其地区：{0}",
- "that server is not one your events can use (approved, and public or yours)": "你的赛事不能使用该服务器（需已批准，且为公开或你自己的）",
  "the server's clock is off: set it right": "服务器时钟不准：请校正",
  "wrong server code": "服务器代码错误",
  "you run {0} servers already: remove one first": "你已运行 {0} 台服务器：请先删除一台",
- "only its owner can do that": "只有其所有者可以这样做"
+ "only its owner can do that": "只有其所有者可以这样做",
+ "Pick it for your championship or custom event. Its drivers see on the event’s page which server it runs on, and who runs it.": "在你的锦标赛或自定义赛事中选择它。车手会在赛事页面上看到它运行在哪台服务器上，以及由谁运行。",
+ "Taken off by ACR Daily: events can’t use it.": "已被 ACR Daily 停用：赛事无法使用。",
+ "that server is not one your events can use (public, or yours)": "你的赛事不能使用该服务器（需为公开或你自己的）"
 };

@@ -8,10 +8,11 @@
 // ticket carries r: its id) and its heartbeat. Its owner gets it once as the SERVER CODE '<id>.<secret>' (a new one
 // any time: the old one stops working). It never sees ACR Daily's key, and a ticket for one server is no good on another.
 //
-// Before events can use it a server is approved: by an admin, or at once when its owner is a community organizer
-// (players.organizer). A public one can be picked by any organizer's event, a private one by its owner's only.
+// Usable as soon as it is registered (the user, 4 Dec: players know which server they join: the event's page names it,
+// and its owner). An admin can take one off (approved = null) if it is misused. A public one can be picked by any
+// organizer's event, a private one by its owner's only.
 //
-//   GET  /api/relays                    the approved servers (public, and mine), my own with their state
+//   GET  /api/relays                    the servers in use (public, and mine), my own with their state
 //   POST /api/relays                    a new one {name, region, url, public} -> {id, code} (the code shown this once)
 //   POST /api/relays/:id/edit           {name, region, url, public} (its owner)
 //   POST /api/relays/:id/newcode        a new server code -> {code}; the old one stops working
@@ -19,7 +20,7 @@
 //   POST /api/relays/heartbeat          the server itself, each minute: {id, ts, drivers, version, sig}
 //   GET  /api/live/relay?room=          the app: the server of a relay room ('ev:<event>', 'live:<event>', 'cu:<custom
 //                                       event>') -> {relay: {id, name, url} | null (ACR Daily's)}
-//   POST /api/admin/relays/:id/approve  {on} (src/index.js, the admin key)
+//   POST /api/admin/relays/:id/approve  {on: false}: taken off by an admin; {on: true}: back (src/index.js, the admin key)
 //   GET  /servers                       the page: the servers, hosting one, mine
 
 import { text } from './leagues.js';
@@ -89,18 +90,18 @@ export function relayOut(r, sid, now) {
     owner: { steamId: r.owner, name: r.owner_name || '?' }, mine: !!sid && r.owner === sid };
 }
 
-/** Can this driver's events use this server? Approved, not removed, and public or theirs. */
+/** Can this driver's events use this server? Not removed, not taken off by an admin, and public or theirs. */
 export const usableBy = (r, sid) => !!r && !r.removed && !!r.approved && (!!r.public || r.owner === sid);
 
 /** The server an event picks (relayId from its form): -> {value: id or null} or {error}. null / '' / 0: ACR Daily's. */
 export async function pickRelay(env, relayId, sid) {
   if (relayId == null || relayId === '' || +relayId === 0) return { value: null };
   const r = await env.DB.prepare('SELECT * FROM relays WHERE id = ?').bind(Math.round(+relayId) || 0).first();
-  if (!usableBy(r, sid)) return { error: 'that server is not one your events can use (approved, and public or yours)' };
+  if (!usableBy(r, sid)) return { error: 'that server is not one your events can use (public, or yours)' };
   return { value: r.id };
 }
 
-/** A relay row by id (not removed, approved), as an app connects to it: {id, name, url} or null. */
+/** A relay row by id (not removed, not taken off), as an app connects to it: {id, name, url} or null. */
 async function liveRow(env, id) {
   if (!id) return null;
   const r = await env.DB.prepare('SELECT id, name, url, approved, removed FROM relays WHERE id = ?').bind(id).first();
@@ -171,9 +172,9 @@ export async function relaysApi(req, env, path, url, me, sameOrigin, now = Date.
     if (n.n >= RELAY.perOwner) return err(`you run ${RELAY.perOwner} servers already: remove one first`, 409);
     const v = c.value, secret = newSecret();
     const r = await env.DB.prepare(`INSERT INTO relays (owner, name, region, url, secret, public, approved, created, updated)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(sid, v.name, v.region, v.url, secret, v.public, me.organizer ? now : null, now, now).run();
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(sid, v.name, v.region, v.url, secret, v.public, now, now, now).run();
     const id = r.meta.last_row_id;
-    return json({ id, code: `${id}.${secret}`, approved: !!me.organizer });
+    return json({ id, code: `${id}.${secret}`, approved: true });
   }
   const m = path.match(/^\/api\/relays\/(\d{1,9})\/(edit|newcode|remove)$/);
   if (!m) return err('not found', 404);
@@ -183,11 +184,9 @@ export async function relaysApi(req, env, path, url, me, sameOrigin, now = Date.
   if (m[2] === 'edit') {
     const c = checkRelay(await readJson(req));
     if (c.error) return err(c.error);
-    // (a new address: the apps go somewhere else; an admin looks again unless its owner is an organizer)
-    const again = c.value.url !== row.url && !me.organizer ? null : row.approved;
-    await env.DB.prepare('UPDATE relays SET name = ?, region = ?, url = ?, public = ?, approved = ?, updated = ? WHERE id = ?')
-      .bind(c.value.name, c.value.region, c.value.url, c.value.public, again, now, row.id).run();
-    return json({ ok: true, approved: !!again });
+    await env.DB.prepare('UPDATE relays SET name = ?, region = ?, url = ?, public = ?, updated = ? WHERE id = ?')
+      .bind(c.value.name, c.value.region, c.value.url, c.value.public, now, row.id).run();
+    return json({ ok: true, approved: !!row.approved });
   }
   if (m[2] === 'newcode') {
     const secret = newSecret();
@@ -200,7 +199,7 @@ export async function relaysApi(req, env, path, url, me, sameOrigin, now = Date.
   return json({ ok: true });
 }
 
-/** POST /api/admin/relays/:id/approve {on}: (src/index.js, behind the admin key). */
+/** POST /api/admin/relays/:id/approve {on: false}: taken off (misused); {on: true}: back (src/index.js, the admin key). */
 export async function approveRelay(env, id, on, now = Date.now()) {
   const r = await env.DB.prepare('UPDATE relays SET approved = ? WHERE id = ? RETURNING id, name').bind(on === false ? null : now, id).first();
   return r ? { ok: true, name: r.name, approved: on !== false } : null;
@@ -244,7 +243,7 @@ export function serversPage(env) {
     var ol=el('ol','steps');[${tq('Download the ACR Daily Server app (Windows) and run it on a PC that stays on while your events run. On Linux or a Raspberry Pi: python3 relay.py --server-code YOUR-CODE (live/README.md).')},
       ${tq('Let other drivers reach it: forward its TCP port (8765) on your router to that PC, or put it behind a tunnel that gives a wss:// address.')},
       ${tq('Register it below with that address. You get its SERVER CODE: paste it into the app and press START.')},
-      ${tq('Once approved (at once for community organizers), pick it for your championship or custom event.')}].forEach(function(x){ol.appendChild(el('li',null,x))});p.appendChild(ol);
+      ${tq('Pick it for your championship or custom event. Its drivers see on the event’s page which server it runs on, and who runs it.')}].forEach(function(x){ol.appendChild(el('li',null,x))});p.appendChild(ol);
     var dl=el('a','btn small',${tq('Download ACR Daily Server (Windows)')});dl.href='/download/ACR-Daily-Server.exe';p.appendChild(dl);
     if(!ME){add(p,el('p','note',${tq('Sign in with Steam to register a server.')}));p.appendChild(steamBtn());return}
     if(J.mine.length>=J.perOwner){add(p,el('p','note',F(${tq('You run {0} servers: the most one driver can.')},J.perOwner)));return}
@@ -257,11 +256,11 @@ export function serversPage(env) {
     f(${tq('Name')},nm);f(${tq('Region')},rg);f(${tq('Address the apps connect to')},ad);f(${tq('Who can use it')},pb);
     var b=el('button','btn',${tq('Register the server')});b.style.marginTop='14px';var m=el('div','msg');add(p,b,m);
     b.onclick=function(){b.disabled=true;api('/api/relays',{name:nm.value,region:rg.value,url:ad.value,public:pb.value==='1'}).then(function(j){
-        var box=el('div','mine');codeBox(box,j.code);if(!j.approved)add(box,el('p','note',${tq('An admin approves it before events can use it.')}));
+        var box=el('div','mine');codeBox(box,j.code);
         p.insertBefore(box,b);b.remove();m.remove();load(true)},function(e){b.disabled=false;m.className='msg bad';m.textContent=e.message})}}
   function mine(p){if(!J.mine.length)return;add(p,el('h2',null,${tq('Your servers')}));
     J.mine.forEach(function(r){var b=el('div','mine');add(b,el('b',null,r.name),' · ',TD(r.region),' · ',r.url);add(b,add(el('div'),state(r)));
-      add(b,el('p','note',r.approved?${tq('Approved: events can pick it.')}:${tq('Waiting for an admin to approve it.')}));
+      if(!r.approved)add(b,el('p','note',${tq('Taken off by ACR Daily: events can’t use it.')}));
       var a=el('div','acts'),nc=el('button','btn ghost small',${tq('New server code')}),rm=el('button','btn ghost small',${tq('Remove')});
       nc.onclick=function(){if(!confirm(${tq('Make a new server code? The old one stops working: paste the new one into the server.')}))return;
         api('/api/relays/'+r.id+'/newcode',{}).then(function(j){codeBox(b,j.code);nc.remove()},function(e){alert(e.message)})};

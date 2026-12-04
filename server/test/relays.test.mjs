@@ -46,7 +46,7 @@ test('the address the apps connect to: ws(s), /live, never one only its own netw
   }
 });
 
-test('registered: its code once, approved at once for an organizer, listed; the limit; only its owner changes it', async () => {
+test('registered: its code once, usable at once (anyone), listed; taken off by an admin; the limit; only its owner changes it', async () => {
   const f = world();
   assert.equal((await relays(f, '/api/relays', null, SERVER)).status, 401);
   assert.equal((await relays(f, '/api/relays', ANN, SERVER, NOW, false)).status, 403, 'from this site only');
@@ -54,21 +54,22 @@ test('registered: its code once, approved at once for an organizer, listed; the 
   const a = await relays(f, '/api/relays', ANN, SERVER);
   assert.equal(a.status, 200);
   assert.match(a.body.code, new RegExp(`^${a.body.id}\\.[0-9a-f]{64}$`));
-  assert.equal(a.body.approved, false, 'a player: an admin approves it');
+  assert.equal(a.body.approved, true, 'any player: no admin needed (the user, 4 Dec)');
   const o = await relays(f, '/api/relays', ORG, { ...SERVER, name: 'Olga EU' });
-  assert.equal(o.body.approved, true, 'a community organizer: at once');
-  // the list: approved and public for everyone, my own whatever their state; never a secret
+  assert.equal(o.body.approved, true);
+  // the list: in use and public for everyone, my own whatever their state; never a secret
+  await approveRelay(f.env, a.body.id, false, NOW);
   const seen = (await relays(f, '/api/relays', BEN)).body;
-  assert.deepEqual(seen.relays.map((r) => r.name), ['Olga EU']);
+  assert.deepEqual(seen.relays.map((r) => r.name), ['Olga EU'], 'taken off by an admin: not listed');
   assert.equal(JSON.stringify(seen).includes(a.body.code.split('.')[1]), false);
   const mine = (await relays(f, '/api/relays', ANN)).body;
   assert.deepEqual([mine.mine.length, mine.mine[0].approved, mine.mine[0].online], [1, false, false]);
   assert.equal((await approveRelay(f.env, a.body.id, true, NOW)).approved, true);
   assert.equal((await relays(f, '/api/relays', BEN)).body.relays.length, 2);
-  // its owner only; a new address: looked at again (not an organizer)
+  // its owner only; a new address keeps it in use
   assert.equal((await relays(f, `/api/relays/${a.body.id}/edit`, BEN, SERVER)).status, 403);
   const ed = await relays(f, `/api/relays/${a.body.id}/edit`, ANN, { ...SERVER, url: 'relay.example.org:9000' });
-  assert.equal(ed.body.approved, false);
+  assert.equal(ed.body.approved, true);
   for (let k = 0; k < RELAY.perOwner - 1; k++) assert.equal((await relays(f, '/api/relays', ANN, { ...SERVER, name: `Ann ${k}` })).status, 200);
   assert.equal((await relays(f, '/api/relays', ANN, SERVER)).status, 409);
   assert.match(serversPage({}), /Community servers/);
@@ -113,14 +114,15 @@ test('a ticket for a community server: its own key, its id in it; no good on ACR
 test('picked by a custom event and a championship: the apps of their rooms sent to it; taken off: back to ACR Daily\'s', async () => {
   const f = world();
   const mk = async (me, o = {}) => (await relays(f, '/api/relays', me, { ...SERVER, name: `${me} server`, ...o })).body.id;
-  const pub = await mk(ORG), priv = await mk(ORG, { public: false }), waiting = await mk(BEN);
+  const pub = await mk(ORG), priv = await mk(ORG, { public: false }), off = await mk(BEN);
+  await approveRelay(f.env, off, false, NOW);
   const WALES = ROUTES.filter((r) => r.track.startsWith('Wales ')).slice(0, 2);
   const EVENT = { rally: 'Wales', car: 'Skoda Fabia RS Rally2', rules: {},
     stages: WALES.map((r, k) => ({ track: r.track, day: 1, service: k === 0, weather: 'Clear', time: `${9 + k}:00`.padStart(5, '0') })) };
   const form = (o) => ({ name: 'Friday Night Rally', starts: NOW + 2 * H, maxDrivers: 4, public: true, event: EVENT, ...o });
   const cu = (me, body, path = '/api/custom') => call(customApi, f, path, me, body);
   assert.match((await cu(ANN, form({ relayId: priv }))).body.error, /not one your events can use/, "someone else's private server");
-  assert.match((await cu(ANN, form({ relayId: waiting }))).body.error, /not one your events can use/, 'not approved yet');
+  assert.match((await cu(ANN, form({ relayId: off }))).body.error, /not one your events can use/, 'taken off by an admin');
   const id = (await cu(ANN, form({ relayId: pub }))).body.id;
   assert.deepEqual(await relayForRoom(f.env, `cu:${id}`), { id: pub, name: `${ORG} server`, url: 'ws://203.0.113.7:8765/live' });
   const view = (await call(customApi, f, `/api/custom/${id}`, BEN)).body;

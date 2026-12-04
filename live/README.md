@@ -45,8 +45,9 @@ stage's own room: update `relay.py` on the Pi and restart it (`systemctl --user 
 
 Anyone can run a relay for their own events: a club, a championship, drivers far from the Pi. They register it on
 acrdaily.com/servers (name, region, the address the apps connect to, public or for their own events only) and get a
-SERVER CODE (`<id>.<64 hex digits>`, shown once). An admin approves it (`POST /api/admin/relays/<id>/approve`
-`{"on": true}`), or it is approved at once when its owner is a community organizer.
+SERVER CODE (`<id>.<64 hex digits>`, shown once). It can be used at once:
+drivers see on the event's page which server it runs on, and who runs it. An admin can take a misused one off
+(`POST /api/admin/relays/<id>/approve {"on": false}`).
 
 - **Windows:** `ACR-Daily-Server.exe` (`acrserver.py` in a window, built by `client/build_server.bat` and the release
   workflow): paste the code, pick the port, START. It shows whether ACR Daily hears from it, and the drivers on it.

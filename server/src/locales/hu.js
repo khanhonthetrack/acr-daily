@@ -3025,7 +3025,6 @@ export default {
  "Download the ACR Daily Server app (Windows) and run it on a PC that stays on while your events run. On Linux or a Raspberry Pi: python3 relay.py --server-code YOUR-CODE (live/README.md).": "Töltsd le az ACR Daily Server alkalmazást (Windows), és futtasd egy olyan PC-n, amely bekapcsolva marad, amíg az eseményeid futnak. Linuxon vagy Raspberry Pi-on: python3 relay.py --server-code A-KÓDOD (live/README.md).",
  "Let other drivers reach it: forward its TCP port (8765) on your router to that PC, or put it behind a tunnel that gives a wss:// address.": "Hogy más pilóták elérjék: a routereden irányítsd át a TCP portját (8765) arra a PC-re, vagy tedd egy wss:// címet adó alagút mögé.",
  "Register it below with that address. You get its SERVER CODE: paste it into the app and press START.": "Regisztráld lent ezzel a címmel. Megkapod a SERVER CODE-ját: illeszd be az alkalmazásba, és nyomd meg a START-ot.",
- "Once approved (at once for community organizers), pick it for your championship or custom event.": "Jóváhagyás után (közösségi szervezőknek azonnal) válaszd ki a bajnokságodhoz vagy saját eseményedhez.",
  "Download ACR Daily Server (Windows)": "ACR Daily Server letöltése (Windows)",
  "Sign in with Steam to register a server.": "Jelentkezz be Steammel egy szerver regisztrálásához.",
  "You run {0} servers: the most one driver can.": "{0} szervert üzemeltetsz: ennyi a legtöbb egy pilótának.",
@@ -3036,10 +3035,7 @@ export default {
  "Address the apps connect to": "A cím, amelyhez az alkalmazások kapcsolódnak",
  "Who can use it": "Ki használhatja",
  "Register the server": "Szerver regisztrálása",
- "An admin approves it before events can use it.": "Egy adminnak jóvá kell hagynia, mielőtt események használhatnák.",
  "Your servers": "A szervereid",
- "Approved: events can pick it.": "Jóváhagyva: az események kiválaszthatják.",
- "Waiting for an admin to approve it.": "Admin jóváhagyására vár.",
  "New server code": "Új szerverkód",
  "Make a new server code? The old one stops working: paste the new one into the server.": "Új szerverkódot kérsz? A régi nem működik tovább: illeszd be az újat a szerverbe.",
  "Remove this server? Events using it go back to ACR Daily’s.": "Törlöd ezt a szervert? Az ezt használó események visszakerülnek az ACR Daily-éra.",
@@ -3052,9 +3048,11 @@ export default {
  "the path must start /live (the relay answers there)": "az útvonalnak /live-val kell kezdődnie (ott válaszol a relay)",
  "give the server a name ({0} to {1} characters)": "adj nevet a szervernek ({0}–{1} karakter)",
  "pick its region: {0}": "válaszd ki a régióját: {0}",
- "that server is not one your events can use (approved, and public or yours)": "ezt a szervert nem használhatják az eseményeid (jóváhagyott és nyilvános vagy a tiéd kell legyen)",
  "the server's clock is off: set it right": "a szerver órája nem pontos: állítsd be",
  "wrong server code": "hibás szerverkód",
  "you run {0} servers already: remove one first": "már {0} szervert üzemeltetsz: előbb törölj egyet",
- "only its owner can do that": "ezt csak a tulajdonosa teheti meg"
+ "only its owner can do that": "ezt csak a tulajdonosa teheti meg",
+ "Pick it for your championship or custom event. Its drivers see on the event’s page which server it runs on, and who runs it.": "Válaszd ki a bajnokságodhoz vagy saját eseményedhez. A pilóták az esemény oldalán látják, melyik szerveren fut, és ki üzemelteti.",
+ "Taken off by ACR Daily: events can’t use it.": "Az ACR Daily letiltotta: események nem használhatják.",
+ "that server is not one your events can use (public, or yours)": "ezt a szervert nem használhatják az eseményeid (nyilvános vagy a tiéd kell legyen)"
 };

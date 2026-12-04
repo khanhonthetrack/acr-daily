@@ -3061,7 +3061,6 @@ export default {
  "Download the ACR Daily Server app (Windows) and run it on a PC that stays on while your events run. On Linux or a Raspberry Pi: python3 relay.py --server-code YOUR-CODE (live/README.md).": "Scarica l'app ACR Daily Server (Windows) e avviala su un PC che resti acceso mentre si svolgono i tuoi eventi. Su Linux o un Raspberry Pi: python3 relay.py --server-code IL-TUO-CODICE (live/README.md).",
  "Let other drivers reach it: forward its TCP port (8765) on your router to that PC, or put it behind a tunnel that gives a wss:// address.": "Perché altri piloti lo raggiungano: inoltra la sua porta TCP (8765) sul router verso quel PC, oppure mettilo dietro un tunnel che dia un indirizzo wss://.",
  "Register it below with that address. You get its SERVER CODE: paste it into the app and press START.": "Registralo qui sotto con quell'indirizzo. Ricevi il suo SERVER CODE: incollalo nell'app e premi START.",
- "Once approved (at once for community organizers), pick it for your championship or custom event.": "Una volta approvato (subito per gli organizzatori della community), sceglilo per il tuo campionato o evento personalizzato.",
  "Download ACR Daily Server (Windows)": "Scarica ACR Daily Server (Windows)",
  "Sign in with Steam to register a server.": "Accedi con Steam per registrare un server.",
  "You run {0} servers: the most one driver can.": "Gestisci {0} server: il massimo per un pilota.",
@@ -3072,10 +3071,7 @@ export default {
  "Address the apps connect to": "Indirizzo a cui si collegano le app",
  "Who can use it": "Chi può usarlo",
  "Register the server": "Registra il server",
- "An admin approves it before events can use it.": "Un admin lo approva prima che gli eventi possano usarlo.",
  "Your servers": "I tuoi server",
- "Approved: events can pick it.": "Approvato: gli eventi possono sceglierlo.",
- "Waiting for an admin to approve it.": "In attesa dell'approvazione di un admin.",
  "New server code": "Nuovo codice server",
  "Make a new server code? The old one stops working: paste the new one into the server.": "Creare un nuovo codice server? Il vecchio smette di funzionare: incolla il nuovo nel server.",
  "Remove this server? Events using it go back to ACR Daily’s.": "Rimuovere questo server? Gli eventi che lo usano tornano a quello di ACR Daily.",
@@ -3088,9 +3084,11 @@ export default {
  "the path must start /live (the relay answers there)": "il percorso deve iniziare con /live (il relay risponde lì)",
  "give the server a name ({0} to {1} characters)": "dai un nome al server (da {0} a {1} caratteri)",
  "pick its region: {0}": "scegli la sua regione: {0}",
- "that server is not one your events can use (approved, and public or yours)": "i tuoi eventi non possono usare questo server (approvato, e pubblico o tuo)",
  "the server's clock is off: set it right": "l'orologio del server non è giusto: correggilo",
  "wrong server code": "codice server errato",
  "you run {0} servers already: remove one first": "gestisci già {0} server: rimuovine prima uno",
- "only its owner can do that": "può farlo solo il proprietario"
+ "only its owner can do that": "può farlo solo il proprietario",
+ "Pick it for your championship or custom event. Its drivers see on the event’s page which server it runs on, and who runs it.": "Sceglilo per il tuo campionato o evento personalizzato. I piloti vedono nella pagina dell'evento su quale server gira e chi lo gestisce.",
+ "Taken off by ACR Daily: events can’t use it.": "Disattivato da ACR Daily: gli eventi non possono usarlo.",
+ "that server is not one your events can use (public, or yours)": "i tuoi eventi non possono usare questo server (pubblico, o tuo)"
 };

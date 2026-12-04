@@ -3025,7 +3025,6 @@ export default {
  "Download the ACR Daily Server app (Windows) and run it on a PC that stays on while your events run. On Linux or a Raspberry Pi: python3 relay.py --server-code YOUR-CODE (live/README.md).": "ACR Daily Server アプリ（Windows）をダウンロードし、イベント中ずっと電源が入っている PC で実行します。Linux や Raspberry Pi では：python3 relay.py --server-code あなたのコード（live/README.md）。",
  "Let other drivers reach it: forward its TCP port (8765) on your router to that PC, or put it behind a tunnel that gives a wss:// address.": "他のドライバーが接続できるように：ルーターでその TCP ポート（8765）をその PC に転送するか、wss:// アドレスをくれるトンネルの後ろに置きます。",
  "Register it below with that address. You get its SERVER CODE: paste it into the app and press START.": "その住所で下から登録します。SERVER CODE がもらえるので、アプリに貼り付けて START を押します。",
- "Once approved (at once for community organizers), pick it for your championship or custom event.": "承認されたら（コミュニティ主催者はすぐに）、チャンピオンシップやカスタムイベントで選びます。",
  "Download ACR Daily Server (Windows)": "ACR Daily Server をダウンロード（Windows）",
  "Sign in with Steam to register a server.": "サーバーを登録するには Steam でサインインしてください。",
  "You run {0} servers: the most one driver can.": "あなたは {0} 台のサーバーを運営中です：1 人の上限です。",
@@ -3036,10 +3035,7 @@ export default {
  "Address the apps connect to": "アプリの接続先アドレス",
  "Who can use it": "使える人",
  "Register the server": "サーバーを登録",
- "An admin approves it before events can use it.": "イベントで使えるようになる前に管理者が承認します。",
  "Your servers": "あなたのサーバー",
- "Approved: events can pick it.": "承認済み：イベントで選べます。",
- "Waiting for an admin to approve it.": "管理者の承認待ちです。",
  "New server code": "新しいサーバーコード",
  "Make a new server code? The old one stops working: paste the new one into the server.": "新しいサーバーコードを作りますか？古いコードは使えなくなります。新しいコードをサーバーに貼り付けてください。",
  "Remove this server? Events using it go back to ACR Daily’s.": "このサーバーを削除しますか？これを使うイベントは ACR Daily のサーバーに戻ります。",
@@ -3052,9 +3048,11 @@ export default {
  "the path must start /live (the relay answers there)": "パスは /live で始まる必要があります（リレーはそこで応答します）",
  "give the server a name ({0} to {1} characters)": "サーバーに名前をつけてください（{0}〜{1} 文字）",
  "pick its region: {0}": "地域を選んでください：{0}",
- "that server is not one your events can use (approved, and public or yours)": "そのサーバーはあなたのイベントでは使えません（承認済みで、公開か自分のもの）",
  "the server's clock is off: set it right": "サーバーの時計がずれています：正しく合わせてください",
  "wrong server code": "サーバーコードが違います",
  "you run {0} servers already: remove one first": "すでに {0} 台のサーバーを運営中です：先に 1 台削除してください",
- "only its owner can do that": "それができるのはオーナーだけです"
+ "only its owner can do that": "それができるのはオーナーだけです",
+ "Pick it for your championship or custom event. Its drivers see on the event’s page which server it runs on, and who runs it.": "チャンピオンシップやカスタムイベントで選びます。ドライバーはイベントのページで、どのサーバーで動くか、誰が運営しているかを確認できます。",
+ "Taken off by ACR Daily: events can’t use it.": "ACR Daily により停止されています：イベントでは使えません。",
+ "that server is not one your events can use (public, or yours)": "そのサーバーはあなたのイベントでは使えません（公開か自分のもの）"
 };
