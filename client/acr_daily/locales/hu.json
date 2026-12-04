@@ -2553,5 +2553,14 @@
  "One go · no ABS or TC · no respawns": "Egy próba · ABS és TC nélkül · visszahelyezés nélkül",
  "Hardcore Mode, no ABS or traction control, no respawns. Restart, retire or change a setting: DNF.": "Hardcore mód, ABS és kipörgésgátló nélkül, visszahelyezés nélkül. Újraindítás, feladás vagy beállítás módosítása: DNF.",
  "Switch ABS and traction control off in the game's Driving Assists": "Kapcsold ki az ABS-t és a kipörgésgátlót a játék Vezetési segédletek menüjében",
- "starting handbrake assist, gearbox and clutch assist": "kézifékes rajtsegéd, váltó és kuplungsegéd"
+ "starting handbrake assist, gearbox and clutch assist": "kézifékes rajtsegéd, váltó és kuplungsegéd",
+ "INTERVIEWS": "INTERJÚK",
+ "Interviews": "Interjúk",
+ "The drivers' voice messages after their runs today. Drive a daily to hear its messages.": "A versenyzők mai hangüzenetei a menetük után. Menj egy dailyt, hogy meghallgasd az üzeneteit.",
+ "Drive this daily first: its interviews open once you have had your go.": "Előbb menj ezen a dailyn: az interjúk a saját meneted után nyílnak meg.",
+ "No voice messages on this daily yet.": "Ehhez a dailyhez még nincs hangüzenet.",
+ "STOP  ■": "ÁLLJ  ■",
+ "PLAY  ›": "LEJÁTSZÁS  ›",
+ "(you)": "(te)",
+ "That message could not be played (%s).": "Az üzenetet nem sikerült lejátszani (%s)."
 }

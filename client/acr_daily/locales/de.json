@@ -2607,5 +2607,14 @@
  "One go · no ABS or TC · no respawns": "Ein Versuch · ohne ABS und TC · kein Zurücksetzen",
  "Hardcore Mode, no ABS or traction control, no respawns. Restart, retire or change a setting: DNF.": "Hardcore-Modus, ohne ABS und Traktionskontrolle, kein Zurücksetzen. Neustart, Aufgabe oder Einstellung geändert: DNF.",
  "Switch ABS and traction control off in the game's Driving Assists": "Schalte ABS und Traktionskontrolle in den Fahrhilfen des Spiels aus",
- "starting handbrake assist, gearbox and clutch assist": "Handbremsen-Starthilfe, Getriebe und Kupplungshilfe"
+ "starting handbrake assist, gearbox and clutch assist": "Handbremsen-Starthilfe, Getriebe und Kupplungshilfe",
+ "INTERVIEWS": "INTERVIEWS",
+ "Interviews": "Interviews",
+ "The drivers' voice messages after their runs today. Drive a daily to hear its messages.": "Die Sprachnachrichten der Fahrer nach ihren Läufen heute. Fahr ein Daily, um seine Nachrichten zu hören.",
+ "Drive this daily first: its interviews open once you have had your go.": "Fahr dieses Daily zuerst: Seine Interviews öffnen sich nach deinem Lauf.",
+ "No voice messages on this daily yet.": "Noch keine Sprachnachrichten zu diesem Daily.",
+ "STOP  ■": "STOPP  ■",
+ "PLAY  ›": "ABSPIELEN  ›",
+ "(you)": "(du)",
+ "That message could not be played (%s).": "Diese Nachricht konnte nicht abgespielt werden (%s)."
 }

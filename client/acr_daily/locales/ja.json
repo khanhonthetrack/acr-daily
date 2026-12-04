@@ -2553,5 +2553,14 @@
  "One go · no ABS or TC · no respawns": "一発勝負 · ABS・TCなし · リスポーンなし",
  "Hardcore Mode, no ABS or traction control, no respawns. Restart, retire or change a setting: DNF.": "ハードコアモード、ABS・トラクションコントロールなし、リスポーンなし。リスタート、リタイア、設定変更: DNF。",
  "Switch ABS and traction control off in the game's Driving Assists": "ゲームの運転補助でABSとトラクションコントロールをオフにしてください",
- "starting handbrake assist, gearbox and clutch assist": "スタート時のハンドブレーキ補助、ギアボックス、クラッチ補助"
+ "starting handbrake assist, gearbox and clutch assist": "スタート時のハンドブレーキ補助、ギアボックス、クラッチ補助",
+ "INTERVIEWS": "インタビュー",
+ "Interviews": "インタビュー",
+ "The drivers' voice messages after their runs today. Drive a daily to hear its messages.": "今日の走行後のドライバーたちのボイスメッセージ。デイリーを走ると、そのメッセージが聞けます。",
+ "Drive this daily first: its interviews open once you have had your go.": "まずこのデイリーを走ってください。走り終えるとインタビューが聞けます。",
+ "No voice messages on this daily yet.": "このデイリーにはまだボイスメッセージがありません。",
+ "STOP  ■": "停止  ■",
+ "PLAY  ›": "再生  ›",
+ "(you)": "(あなた)",
+ "That message could not be played (%s).": "そのメッセージを再生できませんでした (%s)。"
 }

@@ -2553,5 +2553,14 @@
  "One go · no ABS or TC · no respawns": "仅一次 · 无 ABS 和 TC · 无复位",
  "Hardcore Mode, no ABS or traction control, no respawns. Restart, retire or change a setting: DNF.": "硬核模式，无 ABS 和牵引力控制，无复位。重开、退赛或更改设置：DNF。",
  "Switch ABS and traction control off in the game's Driving Assists": "请在游戏的驾驶辅助中关闭ABS和牵引力控制",
- "starting handbrake assist, gearbox and clutch assist": "手刹起步辅助、变速箱和离合器辅助"
+ "starting handbrake assist, gearbox and clutch assist": "手刹起步辅助、变速箱和离合器辅助",
+ "INTERVIEWS": "采访",
+ "Interviews": "采访",
+ "The drivers' voice messages after their runs today. Drive a daily to hear its messages.": "车手们今天跑完后的语音留言。跑完一个每日挑战即可收听它的留言。",
+ "Drive this daily first: its interviews open once you have had your go.": "请先跑这个每日挑战：跑完后即可收听它的采访。",
+ "No voice messages on this daily yet.": "这个每日挑战还没有语音留言。",
+ "STOP  ■": "停止  ■",
+ "PLAY  ›": "播放  ›",
+ "(you)": "(你)",
+ "That message could not be played (%s).": "无法播放这条留言（%s）。"
 }
