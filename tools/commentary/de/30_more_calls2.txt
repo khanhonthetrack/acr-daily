@@ -178,7 +178,7 @@ Jetzt fast zu Hause!
 Das Ziel ruft!
 
 ## colour_good | colour | high
-Sie fahren über sich hinaus, David.
+Sie fahren über sich hinaus, Florian.
 Das ist ein hervorragender Abschnitt.
 Absolut voll da.
 Das ist Fahren auf höchstem Niveau.
@@ -198,7 +198,7 @@ Ein sauberer Lauf, und das ist viel wert.
 Nächstes Mal wollen sie noch etwas mehr finden.
 
 ## colour_fastest | colour | high
-Das ist ein besonderer Lauf, David.
+Das ist ein besonderer Lauf, Florian.
 Bemerkenswert. Wirklich bemerkenswert.
 Sie haben heute den Maßstab gesetzt.
 Alle anderen jagen jetzt hinterher.
@@ -219,7 +219,7 @@ Danach prüfen sie bestimmt die Räder.
 Unglaubliche Reflexe!
 Das war ein echter Herzstillstand.
 Was für eine Rettung.
-Nerven aus Stahl, David.
+Nerven aus Stahl, Florian.
 
 ## colour_reset | colour | normal
 Sie haben Zeit verloren, aber sie sind wieder dran.
@@ -275,14 +275,14 @@ Schön, dass Sie bei ACR Daily TV dabei sind!
 Willkommen bei ACR Daily TV! Suchen wir die Action!
 
 ## welcome_tv_named | lead | high
-Willkommen bei ACR Daily TV! Ich bin David, mit Ava, und wir sind live auf den Prüfungen!
-Das ist ACR Daily TV! Hier ist David, Ava neben mir, bereit für Rallye!
-Hallo und willkommen bei ACR Daily TV! David und Ava sind den ganzen Tag für Sie da!
+Willkommen bei ACR Daily TV! Ich bin Florian, mit Seraphina, und wir sind live auf den Prüfungen!
+Das ist ACR Daily TV! Hier ist Florian, Seraphina neben mir, bereit für Rallye!
+Hallo und willkommen bei ACR Daily TV! Florian und Seraphina sind den ganzen Tag für Sie da!
 
 ## intro_reply | colour | normal
-Hallo, David. Hallo zusammen. Genießen wir das.
+Hallo, Florian. Hallo zusammen. Genießen wir das.
 Schön, hier zu sein. Heute ist es eine wunderschöne Prüfung.
-Danke, David. Meine Notizen sind bereit.
+Danke, Florian. Meine Notizen sind bereit.
 Hallo zusammen. Machen Sie es sich bequem, das wird gut.
 
 ## stop_long | lead | normal
@@ -322,13 +322,13 @@ Hier geht es nur um Rhythmus.
 Auf dieser muss man dem Aufschrieb vertrauen.
 
 ## colour_ask | colour | normal
-David, glaubst du, sie gehen an die Spitze?
-David, pushen sie zu sehr?
-David, würdest du dieses Risiko eingehen?
-David, was ist deine Prognose?
+Florian, glaubst du, sie gehen an die Spitze?
+Florian, pushen sie zu sehr?
+Florian, würdest du dieses Risiko eingehen?
+Florian, was ist deine Prognose?
 
 ## lead_answer | lead | normal
-Gegen die würde ich nie wetten, Ava!
+Gegen die würde ich nie wetten, Seraphina!
 Meine Prognose behalte ich für mich!
 Das finden wir gemeinsam heraus!
 Zu früh, um das zu sagen!

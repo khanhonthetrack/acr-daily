@@ -79,7 +79,7 @@ Je je. ¡Ja ja ja!
 Ja ja ja, Dios mío.
 ¡Ja ja ja! Un clásico.
 ¡Ja ja ja! Ay, esto no tiene precio.
-¡Ja ja ja! Me vas a matar, Ava.
+¡Ja ja ja! Me vas a matar, Ximena.
 ¡Ja ja ja! Ay, lo necesitaba.
 
 ## laugh_colour | colour | laugh
@@ -87,40 +87,40 @@ Ja ja ja, Dios mío.
 ¡Ja ja ja ja!
 Ja ja ja, madre mía.
 ¡Ja! Ay, qué genial.
-Ja ja ja, ¡para, David!
+Ja ja ja, ¡para, Tristán!
 Ji ji ji. ¡Ja ja ja!
 ¡Ja ja ja! Ay, no puedo más.
 ¡Ja ja! Ay, pobrecitos.
 Ja ja ja, Dios mío.
 ¡Ja ja ja! No tiene precio.
-¡Ja ja ja! Eres terrible, David.
-¡Ja ja! Ay, David.
+¡Ja ja ja! Eres terrible, Tristán.
+¡Ja ja! Ay, Tristán.
 ¡Ja ja ja! Se me saltan las lágrimas.
 
 ## welcome_christmas | lead | high
-¡Feliz Navidad a todos, y bienvenidos a ACR Daily! Soy David, y a mi lado, con un jersey muy navideño, Ava.
-¡Felices fiestas y bienvenidos a ACR Daily! Soy David, Ava está aquí, y Papá Noel está mirando los parciales.
-¡Jo jo jo! Bienvenidos a ACR Daily. Soy David, y a mi lado, con un trozo de turrón en la mano, Ava.
-¡Bienvenidos a un ACR Daily muy navideño! Soy David, con Ava. El árbol está decorado, el tramo está abierto.
-¡Feliz Navidad desde la cabina! Soy David, ella es Ava, y hoy solo los coches pueden derrapar.
-Bienvenidos a ACR Daily. Soy David, y Ava está a mi lado con cuernos de reno. No es broma.
+¡Feliz Navidad a todos, y bienvenidos a ACR Daily! Soy Tristán, y a mi lado, con un jersey muy navideño, Ximena.
+¡Felices fiestas y bienvenidos a ACR Daily! Soy Tristán, Ximena está aquí, y Papá Noel está mirando los parciales.
+¡Jo jo jo! Bienvenidos a ACR Daily. Soy Tristán, y a mi lado, con un trozo de turrón en la mano, Ximena.
+¡Bienvenidos a un ACR Daily muy navideño! Soy Tristán, con Ximena. El árbol está decorado, el tramo está abierto.
+¡Feliz Navidad desde la cabina! Soy Tristán, ella es Ximena, y hoy solo los coches pueden derrapar.
+Bienvenidos a ACR Daily. Soy Tristán, y Ximena está a mi lado con cuernos de reno. No es broma.
 
 ## welcome_newyear | lead | high
-¡Feliz año nuevo, y bienvenidos a ACR Daily! Soy David, y a mi lado, como siempre, Ava.
-¡Año nuevo, tramo nuevo! Bienvenidos a ACR Daily. Soy David, con Ava.
-¡Feliz año a todos! Soy David, Ava está aquí, y nuestro propósito es más rally.
-Año nuevo, mismo crono. Bienvenidos a ACR Daily. Soy David, con Ava.
+¡Feliz año nuevo, y bienvenidos a ACR Daily! Soy Tristán, y a mi lado, como siempre, Ximena.
+¡Año nuevo, tramo nuevo! Bienvenidos a ACR Daily. Soy Tristán, con Ximena.
+¡Feliz año a todos! Soy Tristán, Ximena está aquí, y nuestro propósito es más rally.
+Año nuevo, mismo crono. Bienvenidos a ACR Daily. Soy Tristán, con Ximena.
 
 ## welcome_halloween | lead | high
-¡Feliz Halloween, y bienvenidos a un ACR Daily de miedo! Soy David, y a mi lado, Ava.
-¡Bienvenidos a ACR Daily, si se atreven! Soy David, y Ava está aquí, disfrazada de cronómetro aterrador.
-¡Truco o trato! Bienvenidos a ACR Daily. Soy David, con Ava. Espero que no haya sustos ahí fuera.
+¡Feliz Halloween, y bienvenidos a un ACR Daily de miedo! Soy Tristán, y a mi lado, Ximena.
+¡Bienvenidos a ACR Daily, si se atreven! Soy Tristán, y Ximena está aquí, disfrazada de cronómetro aterrador.
+¡Truco o trato! Bienvenidos a ACR Daily. Soy Tristán, con Ximena. Espero que no haya sustos ahí fuera.
 
 ## signoff | lead | normal
-Esto es todo por nuestra parte. Soy David, ella es Ava, ¡nos vemos en los tramos!
+Esto es todo por nuestra parte. Soy Tristán, ella es Ximena, ¡nos vemos en los tramos!
 Y se acabó desde la cabina. Gracias por vernos, amigos.
-Esto es todo por hoy. Ava y yo nos despedimos, y prudencia en la carretera.
-Gracias por quedarse con nosotros. Soy David, ella era Ava, y nos vemos la próxima vez.
+Esto es todo por hoy. Ximena y yo nos despedimos, y prudencia en la carretera.
+Gracias por quedarse con nosotros. Soy Tristán, ella era Ximena, y nos vemos la próxima vez.
 Fin de la emisión. ¡Nos vemos mañana en una nueva daily!
 Esto es todo por nuestra parte. ¡Gracias por vernos!
 Es hora de irse. Gracias por su compañía, amigos.
@@ -133,4 +133,4 @@ Esto ha sido ACR Daily. ¡No se salgan de la carretera!
 Adiós. ¡No se salgan de la carretera!
 Gracias por vernos. ¡Adiós!
 ¡Cuídense mucho!
-¡Adiós! Y David, friega tu taza.
+¡Adiós! Y Tristán, friega tu taza.

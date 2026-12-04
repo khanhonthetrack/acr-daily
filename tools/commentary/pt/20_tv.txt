@@ -20,14 +20,14 @@ Tempo oficial: {TIME}!
 {TIME} numa especial dessas. Respeito!
 
 ## colour_finish_time | colour | normal
-{TIME}. É um esforço sólido, David.
+{TIME}. É um esforço sólido, Macério.
 {TIME}. Não é perfeito, mas é muito respeitável.
 Eles vão olhar esse {TIME} e pensar que dava para mais.
 {TIME} nessa especial. Eu assinaria embaixo.
 {TIME}. Limpo, mesmo sem ser espetacular.
 {TIME}. É a recompensa por ficar na estrada.
 {TIME}. Tem uns décimos aí que eles vão querer de volta.
-{TIME}, David. Eles vão ficar contentes com quase tudo.
+{TIME}, Macério. Eles vão ficar contentes com quase tudo.
 {TIME}. Um tempo com muita entrega.
 Então, {TIME}. Vamos ver quem bate.
 {TIME}. É assim que é uma passagem limpa.
@@ -61,7 +61,7 @@ São {GAP} para recuperar.
 {GAP} atrás. Vai, acelera!
 
 ## colour_split_up | colour | high
-{GAP} de vantagem, David. É um ritmo muito sério.
+{GAP} de vantagem, Macério. É um ritmo muito sério.
 {GAP} na frente. Eles levam muita velocidade.
 {GAP} encontrados. De onde vem isso?
 {GAP} de vantagem. Se segurarem, é uma nova referência.
@@ -73,14 +73,14 @@ São {GAP} para recuperar.
 {GAP} de vantagem. Não vamos dar azar.
 
 ## colour_split_down | colour | normal
-{GAP} atrás, David. Não é o fim do mundo.
+{GAP} atrás, Macério. Não é o fim do mundo.
 {GAP} atrás. Estão indo com cuidado, eu acho.
 {GAP}. Um errinho, talvez.
 {GAP} de atraso. A segunda metade combina mais com eles.
 {GAP}. Cautelosos demais na primeira parte.
 {GAP} atrás. Não é drama numa especial tão longa.
 {GAP} perdidos. Acho que eles frearam demais em umas curvas.
-{GAP}, David. Vão precisar de um final perfeito.
+{GAP}, Macério. Vão precisar de um final perfeito.
 {GAP} atrás. Ainda na briga.
 {GAP}. Muito para achar em poucos quilômetros.
 
@@ -97,12 +97,12 @@ A passagem mais rápida do dia: {TIME}.
 {TIME} é o número que todo mundo está olhando.
 
 ## colour_leader_time | colour | normal
-{TIME} no topo, David. É uma passagem muito rápida.
+{TIME} no topo, Macério. É uma passagem muito rápida.
 O melhor tempo é {TIME}. Não sei se cai hoje.
 {TIME}. Um tempo sem nenhum erro.
 {TIME} é o alvo. Vai precisar de coragem para bater.
 {TIME}. Olho os setores: limpo em todo lugar.
-{TIME}, David. Vai ser difícil chegar perto.
+{TIME}, Macério. Vai ser difícil chegar perto.
 {TIME} na frente. Talvez tenha um décimo aí. Talvez.
 {TIME}. A referência para todo mundo hoje.
 
@@ -110,7 +110,7 @@ O melhor tempo é {TIME}. Não sei se cai hoje.
 São {CLOCK} aqui na cabine, e a gente continua!
 {CLOCK} no meu relógio, e ainda tem muito rali!
 Para quem está chegando agora: são {CLOCK} e estamos ao vivo no ACR Daily!
-São {CLOCK}. Quarto café, Ava?
+São {CLOCK}. Quarto café, Thalita?
 {CLOCK} aqui, e a especial continua aberta!
 São {CLOCK}. O tempo voa vendo rali!
 São {CLOCK}, e a ação continua!
@@ -119,7 +119,7 @@ São {CLOCK}, pessoal. Obrigado pela companhia!
 Olhando o relógio: {CLOCK}. Hora perfeita para um rali!
 
 ## colour_clock_now | colour | normal
-São {CLOCK}, David. Faz tempo que a gente está aqui.
+São {CLOCK}, Macério. Faz tempo que a gente está aqui.
 Já são {CLOCK}. Para onde foi o tempo?
 São {CLOCK}. Eu devia ter trazido um sanduíche.
 {CLOCK} no meu relógio. Ainda dá tempo de correr as dailies de hoje.
@@ -129,36 +129,36 @@ Para quem está em casa, são {CLOCK}. Ainda dá tempo de fazer sua passagem.
 São {CLOCK}, e a tabela continua mexendo.
 
 ## scene the_target | studio
-L: Ava, qual é o tempo a ser batido hoje?
-C: {TIME}, David.
+L: Thalita, qual é o tempo a ser batido hoje?
+C: {TIME}, Macério.
 L: Dá para bater?
 C: Tudo dá para bater. Esse só precisa de uma passagem perfeita.
 
 ## scene what_time_is_it | any
-C: David, que horas são?
+C: Macério, que horas são?
 L: São {CLOCK}.
 C: Então faz tempo demais que eu vejo você tomar café.
 L: E eu não vou parar!
 
 ## scene gap_talk | car
-L: Quanto era a diferença no último parcial, Ava?
+L: Quanto era a diferença no último parcial, Thalita?
 C: {GAP}.
 L: Dá para virar?
 C: Nessa especial? Já vi coisa mais estranha.
 
 ## scene milliseconds | studio
-L: Ava, quanto é um milésimo de segundo numa especial?
+L: Thalita, quanto é um milésimo de segundo numa especial?
 C: Uns três centímetros a toda velocidade.
 L: Três centímetros!
 C: Exato. O melhor tempo é {TIME}. Cada centímetro conta.
 
 ## scene late_shift | studio
-L: São {CLOCK}, Ava. Quem ainda está correndo a essa hora?
-C: O pessoal do rali, David. Eles nunca dormem.
+L: São {CLOCK}, Thalita. Quem ainda está correndo a essa hora?
+C: O pessoal do rali, Macério. Eles nunca dormem.
 L: Nem a gente, pelo visto.
 
 ## scene tenths | car
-C: As pessoas não percebem como as margens são pequenas, David.
+C: As pessoas não percebem como as margens são pequenas, Macério.
 L: Décimos de segundo!
 C: A última diferença foi {GAP}. Umas duas curvas, nada mais.
 L: Duas curvas e muita coragem.
@@ -258,16 +258,16 @@ Olhem a saída dessa curva. É ali que está o tempo.
 
 # ---- a repórter na beira da especial; a enquete dos pilotos
 ## reporter_call | lead | high
-Vamos para a beira da especial, onde nosso repórter tem novidades!
-Vamos chamar nosso repórter na especial!
-Nosso repórter conversou com os pilotos. Vamos ouvir!
+Vamos para a beira da especial, onde nossa repórter tem novidades!
+Vamos chamar nossa repórter na especial!
+Nossa repórter conversou com os pilotos. Vamos ouvir!
 Com você, especial! O que você tem para a gente?
 Ao vivo da beira da estrada!
-Nosso repórter está a postos na especial. Com você!
+Nossa repórter está a postos na especial. Com você!
 Vamos ouvir o que está acontecendo na especial!
-Nosso repórter pegou um dos pilotos. Com você!
+Nossa repórter pegou um dos pilotos. Com você!
 Novidades da especial! Vamos já!
-Vamos para a beira da estrada, onde nosso repórter está com a torcida!
+Vamos para a beira da estrada, onde nossa repórter está com a torcida!
 Vamos ver o que os pilotos estão dizendo! Com você, especial!
 
 ## reporter_thanks | lead | normal
@@ -293,7 +293,7 @@ A gente perguntou, eles responderam!
 Hora da enquete dos pilotos!
 
 ## poll_talk | colour | normal
-Interessante. Não esperava isso, David.
+Interessante. Não esperava isso, Macério.
 Mais ou menos o que eu imaginava.
 Respostas sinceras. Gosto disso.
 Tem um favorito claro, né?

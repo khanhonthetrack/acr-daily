@@ -79,7 +79,7 @@ Ah ah! Oh, accidenti.
 Ah ah ah, santo cielo.
 Ah ah ah! Un classico.
 Ah ah ah! Oh, impagabile.
-Ah ah ah! Mi fai morire, Ava.
+Ah ah ah! Mi fai morire, Isabella.
 Ah ah ah! Oh, ne avevo bisogno.
 
 ## laugh_colour | colour | laugh
@@ -87,40 +87,40 @@ Ah ah ah!
 Ah ah ah ah!
 Ah ah ah, mamma mia.
 Ah! Oh, è fantastica.
-Ah ah ah, smettila, David!
+Ah ah ah, smettila, Alessio!
 Ih ih ih. Ah ah ah!
 Ah ah ah! Oh, non ce la faccio.
 Ah ah! Oh, poverini.
 Ah ah ah, santo cielo.
 Ah ah ah! Impagabile.
-Ah ah ah! Sei terribile, David.
-Ah ah! Oh, David.
+Ah ah ah! Sei terribile, Alessio.
+Ah ah! Oh, Alessio.
 Ah ah ah! Ho le lacrime agli occhi.
 
 ## welcome_christmas | lead | high
-Buon Natale a tutti, e benvenuti ad ACR Daily! Sono David, e accanto a me, con un maglione molto natalizio, c'è Ava.
-Buone feste e benvenuti ad ACR Daily! Sono David, c'è Ava, e Babbo Natale sta guardando gli intermedi.
-Oh oh oh! Benvenuti ad ACR Daily. Sono David, e al mio fianco, con una fetta di panettone, c'è Ava.
-Benvenuti a un ACR Daily molto natalizio! Sono David, con Ava. L'albero è fatto, la prova è aperta.
-Buon Natale dalla cabina! Io sono David, lei è Ava, e oggi possono scivolare solo le macchine.
-Benvenuti ad ACR Daily. Sono David, e accanto a me Ava ha le corna da renna. Non scherzo.
+Buon Natale a tutti, e benvenuti ad ACR Daily! Sono Alessio, e accanto a me, con un maglione molto natalizio, c'è Isabella.
+Buone feste e benvenuti ad ACR Daily! Sono Alessio, c'è Isabella, e Babbo Natale sta guardando gli intermedi.
+Oh oh oh! Benvenuti ad ACR Daily. Sono Alessio, e al mio fianco, con una fetta di panettone, c'è Isabella.
+Benvenuti a un ACR Daily molto natalizio! Sono Alessio, con Isabella. L'albero è fatto, la prova è aperta.
+Buon Natale dalla cabina! Io sono Alessio, lei è Isabella, e oggi possono scivolare solo le macchine.
+Benvenuti ad ACR Daily. Sono Alessio, e accanto a me Isabella ha le corna da renna. Non scherzo.
 
 ## welcome_newyear | lead | high
-Buon anno, e benvenuti ad ACR Daily! Sono David, e accanto a me, come sempre, Ava.
-Anno nuovo, prova nuova! Benvenuti ad ACR Daily. Sono David, con Ava.
-Buon anno a tutti! Sono David, c'è Ava, e il nostro buon proposito è più rally.
-Anno nuovo, stesso cronometro. Benvenuti ad ACR Daily. Sono David, insieme a Ava.
+Buon anno, e benvenuti ad ACR Daily! Sono Alessio, e accanto a me, come sempre, Isabella.
+Anno nuovo, prova nuova! Benvenuti ad ACR Daily. Sono Alessio, con Isabella.
+Buon anno a tutti! Sono Alessio, c'è Isabella, e il nostro buon proposito è più rally.
+Anno nuovo, stesso cronometro. Benvenuti ad ACR Daily. Sono Alessio, insieme a Isabella.
 
 ## welcome_halloween | lead | high
-Buon Halloween, e benvenuti a un ACR Daily da brividi! Sono David, e accanto a me c'è Ava.
-Benvenuti ad ACR Daily, se ne avete il coraggio! Sono David, e c'è Ava, travestita da cronometro spaventoso.
-Dolcetto o scherzetto! Benvenuti ad ACR Daily. Sono David, con Ava. Speriamo niente spaventi là fuori.
+Buon Halloween, e benvenuti a un ACR Daily da brividi! Sono Alessio, e accanto a me c'è Isabella.
+Benvenuti ad ACR Daily, se ne avete il coraggio! Sono Alessio, e c'è Isabella, travestita da cronometro spaventoso.
+Dolcetto o scherzetto! Benvenuti ad ACR Daily. Sono Alessio, con Isabella. Speriamo niente spaventi là fuori.
 
 ## signoff | lead | normal
-È tutto per noi. Io sono David, lei è Ava, ci vediamo sulle prove!
+È tutto per noi. Io sono Alessio, lei è Isabella, ci vediamo sulle prove!
 E per la cabina è tutto. Grazie per averci seguito, a tutti.
-È tutto per oggi. Io e Ava vi salutiamo, e prudenza sulla strada.
-Grazie di essere stati con noi. Sono David, era Ava, e alla prossima.
+È tutto per oggi. Io e Isabella vi salutiamo, e prudenza sulla strada.
+Grazie di essere stati con noi. Sono Alessio, era Isabella, e alla prossima.
 Fine delle trasmissioni. Ci vediamo domani per un'altra daily!
 È tutto per noi. Grazie per la visione!
 È ora di salutarci. Grazie della compagnia, a tutti.
@@ -133,4 +133,4 @@ A prestissimo!
 Ciao. Restate in strada!
 Grazie per la visione. Ciao!
 Abbiatevi cura!
-Ciao! E David, lava la tazzina.
+Ciao! E Alessio, lava la tazzina.

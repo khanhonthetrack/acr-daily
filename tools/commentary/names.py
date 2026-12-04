@@ -405,6 +405,12 @@ def say_of(row, say, lang='en'):
     return rule_say(name, row.get('country'), lang)
 
 
+# the languages whose names are recorded at full depth (several lines of every kind): French only; the others one
+# line of each of their 6 kinds (the user, 4 Dec 2026: "it doesn't need to be as complex as english"; ja and pl
+# in full were ~2.4M characters each)
+FULL_ON = {'fr'}
+
+
 def pick(sid, kind, lang='en'):
     opts = KINDS_BY[lang][kind]
     return opts[int(hashlib.sha1(('%s|%s' % (sid, kind)).encode()).hexdigest(), 16) % len(opts)]
@@ -413,7 +419,7 @@ def pick(sid, kind, lang='en'):
 def picks(sid, kind, lang='en'):
     """English (and a recast language, KINDS_FULL): the driver's VARIANTS of this kind, different lines, the same every
     run (by their Steam id)."""
-    if lang != 'en' and lang not in KINDS_FULL:
+    if lang != 'en' and lang not in FULL_ON:
         return [pick(sid, kind, lang)]
     opts = (KINDS_FULL.get(lang) or KINDS_BY[lang])[kind]
     order = sorted(opts, key=lambda t: hashlib.sha1(('%s|%s|%s' % (sid, kind, t)).encode()).hexdigest())
@@ -437,7 +443,7 @@ def main():
         if not sp or not r.get('steamId'):
             continue
         token = '{%s|%s}' % (name.replace('{', '').replace('}', '').replace('|', '/'), sp)
-        if a.lang == 'en' or a.lang in KINDS_FULL:   # (several of each kind: a list)
+        if a.lang == 'en' or a.lang in FULL_ON:   # (several of each kind: a list)
             kinds = KINDS if a.lang == 'en' else KINDS_FULL[a.lang]
             lines = {k: [t.replace('{n}', token) for t in picks(r['steamId'], k, a.lang)] for k in kinds}
         else:

@@ -176,7 +176,7 @@ Una zona difícil para ellos.
 ¡La meta les llama!
 
 ## colour_good | colour | high
-Se están saliendo, David.
+Se están saliendo, Tristán.
 Esa zona ha sido soberbia.
 Totalmente metidos.
 Eso es conducir al máximo nivel.
@@ -196,7 +196,7 @@ Una pasada limpia, y eso vale mucho.
 La próxima vez querrán encontrar un poco más.
 
 ## colour_fastest | colour | high
-Es una pasada especial, David.
+Es una pasada especial, Tristán.
 Notable. Realmente notable.
 Hoy han marcado el listón.
 Ahora todos los demás van a por ellos.
@@ -217,7 +217,7 @@ Después de eso revisarán las ruedas.
 ¡Qué reflejos tan increíbles!
 Eso ha sido para pararte el corazón.
 Qué recuperación.
-Nervios de acero, David.
+Nervios de acero, Tristán.
 
 ## colour_reset | colour | normal
 Han perdido tiempo, pero ya están otra vez en ello.
@@ -273,14 +273,14 @@ Me encantaría ver hoy a alguien nuevo arriba del todo.
 ¡Bienvenidos a ACR Daily TV! ¡Vamos a buscar la acción!
 
 ## welcome_tv_named | lead | high
-¡Bienvenidos a ACR Daily TV! Soy David, con Ava, ¡y estamos en directo en los tramos!
-¡Esto es ACR Daily TV! Aquí David, Ava a mi lado, ¡listos para el rally!
-¡Hola y bienvenidos a ACR Daily TV! ¡David y Ava con ustedes todo el día!
+¡Bienvenidos a ACR Daily TV! Soy Tristán, con Ximena, ¡y estamos en directo en los tramos!
+¡Esto es ACR Daily TV! Aquí Tristán, Ximena a mi lado, ¡listos para el rally!
+¡Hola y bienvenidos a ACR Daily TV! ¡Tristán y Ximena con ustedes todo el día!
 
 ## intro_reply | colour | normal
-Hola, David. Hola a todos. A disfrutar.
+Hola, Tristán. Hola a todos. A disfrutar.
 Qué bien estar aquí. Hoy hay un tramo precioso.
-Gracias, David. Mis notas están listas.
+Gracias, Tristán. Mis notas están listas.
 Hola a todos. Pónganse cómodos, va a estar bien.
 
 ## stop_long | lead | normal
@@ -319,13 +319,13 @@ Aquí todo es cuestión de ritmo.
 En este hay que confiar en las notas.
 
 ## colour_ask | colour | normal
-David, ¿crees que se pondrán primeros?
-David, ¿están apretando demasiado?
-David, ¿tú asumirías ese riesgo?
-David, ¿cuál es tu pronóstico?
+Tristán, ¿crees que se pondrán primeros?
+Tristán, ¿están apretando demasiado?
+Tristán, ¿tú asumirías ese riesgo?
+Tristán, ¿cuál es tu pronóstico?
 
 ## lead_answer | lead | normal
-¡Yo nunca apostaría en su contra, Ava!
+¡Yo nunca apostaría en su contra, Ximena!
 ¡Mi pronóstico me lo guardo!
 ¡Lo descubriremos juntos!
 ¡Es pronto para saberlo!

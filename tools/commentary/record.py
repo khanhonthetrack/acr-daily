@@ -58,32 +58,24 @@ LANG_VOICES = {
     'fr': {'lead': {'name': 'en-US-Davis:DragonHDLatestNeural', 'label': 'DAVID', 'params': 'temperature=0.95',
                     'lang': 'fr-FR'},
            'colour': {'name': 'en-US-Ava:DragonHDLatestNeural', 'label': 'AVA', 'params': None, 'lang': 'fr-FR'}},
-    'it': {'lead': {'name': 'en-US-Davis:DragonHDLatestNeural', 'label': 'DAVID', 'params': 'temperature=0.95',
-                    'lang': 'it-IT'},
-           'colour': {'name': 'en-US-Ava:DragonHDLatestNeural', 'label': 'AVA', 'params': None, 'lang': 'it-IT'}},
-    'ja': {'lead': {'name': 'en-US-Davis:DragonHDLatestNeural', 'label': 'デイビッド', 'params': 'temperature=0.95',
-                    'lang': 'ja-JP'},
-           'colour': {'name': 'en-US-Ava:DragonHDLatestNeural', 'label': 'エヴァ', 'params': None, 'lang': 'ja-JP'}},
+    'it': {'lead': {'name': 'it-IT-Alessio:DragonHDLatestNeural', 'label': 'ALESSIO', 'params': 'temperature=0.95'},
+           'colour': {'name': 'it-IT-Isabella:DragonHDLatestNeural', 'label': 'ISABELLA', 'params': None}},
+    'ja': {'lead': {'name': 'ja-JP-Masaru:DragonHDLatestNeural', 'label': 'マサル', 'params': 'temperature=0.95'},
+           'colour': {'name': 'ja-JP-Nanami:DragonHDLatestNeural', 'label': 'ナナミ', 'params': None}},
     # (the user, 30 Nov 2026: "Continue working for all languages": the rest of the app's languages)
-    'de': {'lead': {'name': 'en-US-Davis:DragonHDLatestNeural', 'label': 'DAVID', 'params': 'temperature=0.95',
-                    'lang': 'de-DE'},
-           'colour': {'name': 'en-US-Ava:DragonHDLatestNeural', 'label': 'AVA', 'params': None, 'lang': 'de-DE'}},
-    'es': {'lead': {'name': 'en-US-Davis:DragonHDLatestNeural', 'label': 'DAVID', 'params': 'temperature=0.95',
-                    'lang': 'es-ES'},
-           'colour': {'name': 'en-US-Ava:DragonHDLatestNeural', 'label': 'AVA', 'params': None, 'lang': 'es-ES'}},
-    'pt': {'lead': {'name': 'en-US-Davis:DragonHDLatestNeural', 'label': 'DAVID', 'params': 'temperature=0.95',
-                    'lang': 'pt-BR'},
-           'colour': {'name': 'en-US-Ava:DragonHDLatestNeural', 'label': 'AVA', 'params': None, 'lang': 'pt-BR'}},
-    'zh': {'lead': {'name': 'en-US-Davis:DragonHDLatestNeural', 'label': '大卫', 'params': 'temperature=0.95',
-                    'lang': 'zh-CN'},
-           'colour': {'name': 'en-US-Ava:DragonHDLatestNeural', 'label': '艾娃', 'params': None, 'lang': 'zh-CN'}},
+    'de': {'lead': {'name': 'de-DE-Florian:DragonHDLatestNeural', 'label': 'FLORIAN', 'params': 'temperature=0.95'},
+           'colour': {'name': 'de-DE-Seraphina:DragonHDLatestNeural', 'label': 'SERAPHINA', 'params': None}},
+    'es': {'lead': {'name': 'es-ES-Tristan:DragonHDLatestNeural', 'label': 'TRISTÁN', 'params': 'temperature=0.95'},
+           'colour': {'name': 'es-ES-Ximena:DragonHDLatestNeural', 'label': 'XIMENA', 'params': None}},
+    'pt': {'lead': {'name': 'pt-BR-Macerio:DragonHDLatestNeural', 'label': 'MACÉRIO', 'params': 'temperature=0.95'},
+           'colour': {'name': 'pt-BR-Thalita:DragonHDLatestNeural', 'label': 'THALITA', 'params': None}},
+    'zh': {'lead': {'name': 'zh-CN-Yunfan:DragonHDLatestNeural', 'label': '云帆', 'params': 'temperature=0.95'},
+           'colour': {'name': 'zh-CN-Xiaochen:DragonHDLatestNeural', 'label': '晓辰', 'params': None}},
     # (no HD voice in Polish or Hungarian: the standard neural ones, flatter; no HD parameters for them)
-    'pl': {'lead': {'name': 'en-US-Davis:DragonHDLatestNeural', 'label': 'DAVID', 'params': 'temperature=0.95',
-                    'lang': 'pl-PL'},
-           'colour': {'name': 'en-US-Ava:DragonHDLatestNeural', 'label': 'AVA', 'params': None, 'lang': 'pl-PL'}},
-    'hu': {'lead': {'name': 'en-US-Davis:DragonHDLatestNeural', 'label': 'DAVID', 'params': 'temperature=0.95',
-                    'lang': 'hu-HU'},
-           'colour': {'name': 'en-US-Ava:DragonHDLatestNeural', 'label': 'AVA', 'params': None, 'lang': 'hu-HU'}},
+    'pl': {'lead': {'name': 'pl-PL-MarekNeural', 'label': 'MAREK', 'params': None},
+           'colour': {'name': 'pl-PL-ZofiaNeural', 'label': 'ZOFIA', 'params': None}},
+    'hu': {'lead': {'name': 'hu-HU-TamasNeural', 'label': 'TAMÁS', 'params': None},
+           'colour': {'name': 'hu-HU-NoemiNeural', 'label': 'NOÉMI', 'params': None}},
 }
 # TV's reporter on the stage (the user, 1 Dec 2026: "very lively and loud and on the stage"; then "you can just put
 # predefined commentary without api"): a third voice, recorded with the stage's sound on (stagemic.py), her name on
@@ -91,10 +83,10 @@ LANG_VOICES = {
 # (English, 1 Dec 2026: "Jimmie who will be the stage correspondent reporting results of the MCQ")
 REPORTER = {'en': ('en-US-Jimmie:DragonHDLatestNeural', 'JIMMIE'),
             'fr': ('en-US-Jimmie:DragonHDLatestNeural', 'JIMMIE', 'fr-FR'),   # (recast 2 Dec 2026: Jimmie, in French)
-            'it': ('en-US-Jimmie:DragonHDLatestNeural', 'JIMMIE', 'it-IT'), 'ja': ('en-US-Jimmie:DragonHDLatestNeural', 'ジミー', 'ja-JP'), 'de': ('en-US-Jimmie:DragonHDLatestNeural', 'JIMMIE', 'de-DE'),
-            'es': ('en-US-Jimmie:DragonHDLatestNeural', 'JIMMIE', 'es-ES'), 'pt': ('en-US-Jimmie:DragonHDLatestNeural', 'JIMMIE', 'pt-BR'),
-            'zh': ('en-US-Jimmie:DragonHDLatestNeural', '吉米', 'zh-CN'), 'pl': ('en-US-Jimmie:DragonHDLatestNeural', 'JIMMIE', 'pl-PL'),
-            'hu': ('en-US-Jimmie:DragonHDLatestNeural', 'JIMMIE', 'hu-HU')}
+            'it': ('it-IT-ElsaNeural', 'ELSA'), 'ja': ('ja-JP-AoiNeural', '葵'), 'de': ('de-DE-KatjaNeural', 'KATJA'),
+            'es': ('es-ES-ElviraNeural', 'ELVIRA'), 'pt': ('pt-BR-FranciscaNeural', 'FRANCISCA'),
+            'zh': ('zh-CN-XiaoxiaoNeural', '晓晓'), 'pl': ('pl-PL-AgnieszkaNeural', 'AGNIESZKA'),
+            'hu': ('en-US-EmmaMultilingualNeural', 'EMMA', 'hu-HU')}
 for _l, _r in REPORTER.items():
     LANG_VOICES[_l]['reporter'] = {'name': _r[0], 'label': _r[1], 'params': None, 'lang': _r[2] if len(_r) > 2 else None}
 REPORTER_STYLE = {'rate': '+6%', 'pitch': '+4%', 'style': 'excited'}   # (lively: a style the voice hasn't is dropped)

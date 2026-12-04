@@ -1,4 +1,4 @@
-# Krzyki i śmiech, świąteczne powitania i pożegnanie przy wyjściu z WATCH. David (lead), Ava (colour).
+# Krzyki i śmiech, świąteczne powitania i pożegnanie przy wyjściu z WATCH. Marek (lead), Zofia (colour).
 
 ## scream_bad | lead | scream
 OHHHH NIE!
@@ -79,7 +79,7 @@ Ha ha! Och, kurczę.
 Ha ha ha, mój Boże.
 Ha ha ha! Klasyk.
 Ha ha ha! Och, to bezcenne.
-Ha ha ha! Wykończysz mnie, Avo.
+Ha ha ha! Wykończysz mnie, Zosiu.
 Ha ha ha! Och, tego mi było trzeba.
 
 ## laugh_colour | colour | laugh
@@ -87,40 +87,40 @@ Ha ha ha!
 Ha ha ha ha!
 Ha ha ha, o rety.
 Ha! Och, genialne.
-Ha ha ha, przestań, Davidzie!
+Ha ha ha, przestań, Marku!
 Hi hi hi. Ha ha ha!
 Ha ha ha! Och, nie mogę.
 Ha ha! Och, biedaki.
 Ha ha ha, mój Boże.
 Ha ha ha! Bezcenne.
-Ha ha ha! Jesteś okropny, Davidzie.
-Ha ha! Och, Davidzie.
+Ha ha ha! Jesteś okropny, Marku.
+Ha ha! Och, Marku.
 Ha ha ha! Łzy mi lecą.
 
 ## welcome_christmas | lead | high
-Wesołych Świąt wszystkim i witamy w ACR Daily! Jestem David, a obok mnie, w bardzo świątecznym swetrze, Ava.
-Wesołych Świąt i witamy w ACR Daily! Jestem David, Ava jest z nami, a Mikołaj patrzy na międzyczasy.
-Ho ho ho! Witamy w ACR Daily. Jestem David, a obok mnie, z piernikiem w ręku, Ava.
-Witamy w bardzo świątecznym ACR Daily! Jestem David, razem z Avą. Choinka ubrana, odcinek otwarty.
-Wesołych Świąt prosto z kabiny! Jestem David, to jest Ava, i dziś ślizgać się mogą tylko auta.
-Witamy w ACR Daily. Jestem David, a Ava siedzi obok w rogach renifera. Nie żartuję.
+Wesołych Świąt wszystkim i witamy w ACR Daily! Jestem Marek, a obok mnie, w bardzo świątecznym swetrze, Zofia.
+Wesołych Świąt i witamy w ACR Daily! Jestem Marek, Zofia jest z nami, a Mikołaj patrzy na międzyczasy.
+Ho ho ho! Witamy w ACR Daily. Jestem Marek, a obok mnie, z piernikiem w ręku, Zofia.
+Witamy w bardzo świątecznym ACR Daily! Jestem Marek, razem z Zofią. Choinka ubrana, odcinek otwarty.
+Wesołych Świąt prosto z kabiny! Jestem Marek, to jest Zofia, i dziś ślizgać się mogą tylko auta.
+Witamy w ACR Daily. Jestem Marek, a Zofia siedzi obok w rogach renifera. Nie żartuję.
 
 ## welcome_newyear | lead | high
-Szczęśliwego Nowego Roku i witamy w ACR Daily! Jestem David, a obok mnie, jak zawsze, Ava.
-Nowy rok, nowy odcinek! Witamy w ACR Daily. Jestem David, razem z Avą.
-Szczęśliwego Nowego Roku wszystkim! Jestem David, Ava jest z nami, a nasze postanowienie to więcej rajdów.
-Nowy rok, ten sam zegar. Witamy w ACR Daily. Jestem David, razem z Avą.
+Szczęśliwego Nowego Roku i witamy w ACR Daily! Jestem Marek, a obok mnie, jak zawsze, Zofia.
+Nowy rok, nowy odcinek! Witamy w ACR Daily. Jestem Marek, razem z Zofią.
+Szczęśliwego Nowego Roku wszystkim! Jestem Marek, Zofia jest z nami, a nasze postanowienie to więcej rajdów.
+Nowy rok, ten sam zegar. Witamy w ACR Daily. Jestem Marek, razem z Zofią.
 
 ## welcome_halloween | lead | high
-Wesołego Halloween i witamy w strasznym ACR Daily! Jestem David, a obok mnie Ava.
-Witamy w ACR Daily, jeśli się odważycie! Jestem David, a Ava jest przebrana za przerażający stoper.
-Cukierek albo psikus! Witamy w ACR Daily. Jestem David, razem z Avą. Oby żadnych strachów na trasie.
+Wesołego Halloween i witamy w strasznym ACR Daily! Jestem Marek, a obok mnie Zofia.
+Witamy w ACR Daily, jeśli się odważycie! Jestem Marek, a Zofia jest przebrana za przerażający stoper.
+Cukierek albo psikus! Witamy w ACR Daily. Jestem Marek, razem z Zofią. Oby żadnych strachów na trasie.
 
 ## signoff | lead | normal
-To wszystko od nas. Jestem David, to była Ava, do zobaczenia na odcinkach!
+To wszystko od nas. Jestem Marek, to była Zofia, do zobaczenia na odcinkach!
 I to koniec z kabiny. Dzięki za oglądanie, wszystkim.
-To wszystko na dziś. Ava i ja się żegnamy, i ostrożnie na drodze.
-Dzięki, że byliście z nami. Jestem David, to była Ava, do następnego razu.
+To wszystko na dziś. Zofia i ja się żegnamy, i ostrożnie na drodze.
+Dzięki, że byliście z nami. Jestem Marek, to była Zofia, do następnego razu.
 Koniec nadawania. Do zobaczenia jutro na nowym daily!
 To wszystko od nas. Dzięki za oglądanie!
 Pora kończyć. Dzięki za towarzystwo, wszystkim.
@@ -133,4 +133,4 @@ Do zobaczenia wkrótce!
 Do widzenia. Zostańcie na drodze!
 Dzięki za oglądanie. Pa!
 Trzymajcie się!
-Pa! I Davidzie, umyj swój kubek.
+Pa! I Marku, umyj swój kubek.

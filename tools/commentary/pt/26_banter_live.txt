@@ -1,36 +1,36 @@
 # Conversas mais longas entre os dois, como na TV ao vivo.
 
 ## scene the_perfect_car | any
-L: Se você pudesse montar o carro de rali perfeito, Ava, o que ele teria?
+L: Se você pudesse montar o carro de rali perfeito, Thalita, o que ele teria?
 C: Tração integral, carroceria leve e uma gaiola bem resistente.
 L: Porta-copos?
-C: Sem porta-copos, David.
+C: Sem porta-copos, Macério.
 L: Então não é perfeito.
 
 ## scene the_helmet | any
-C: David, você tem capacete?
+C: Macério, você tem capacete?
 L: Tenho um capacete de bicicleta.
 C: Não é bem a mesma coisa.
 L: Tem um adesivo nele. Um adesivo de rali.
 C: Então é praticamente um capacete de rali.
 
 ## scene left_or_right | any
-L: Ava, curvas pra esquerda ou pra direita?
+L: Thalita, curvas pra esquerda ou pra direita?
 C: Pra direita. Não sei por quê.
 L: Eu prefiro as que não terminam numa árvore.
 C: Todas são assim, se você fizer direito.
 
 ## scene snow_love | any
-L: Especiais na neve, Ava. Ama ou odeia?
+L: Especiais na neve, Thalita. Ama ou odeia?
 C: Amo. O carro se mexe feito uma bailarina.
 L: Uma bailarina com pneu de cravo.
 C: Uma bailarina muito rápida.
 
 ## scene night_stages | any
-L: Especiais noturnas, Ava. Assustadoras ou emocionantes?
+L: Especiais noturnas, Thalita. Assustadoras ou emocionantes?
 C: As duas coisas. Com os faróis parece que as árvores estão se mexendo.
 L: E estão?
-C: Só na sua imaginação, David.
+C: Só na sua imaginação, Macério.
 
 ## scene longest_stage | any
 C: A especial mais longa que eu já vi tinha mais de trinta quilômetros.
@@ -40,28 +40,28 @@ L: Minha cabeça dói só de pensar.
 C: Agora imagina ler as notas disso tudo.
 
 ## scene favourite_jump | any
-C: Você tem um salto favorito, David?
+C: Você tem um salto favorito, Macério?
 L: Aquele em que você aterrissa do lado certo.
 C: É um bom critério.
 L: Sou um homem simples.
 
 ## scene the_finish_feeling | any
-L: Qual é a sensação de cruzar a linha de chegada, Ava?
+L: Qual é a sensação de cruzar a linha de chegada, Thalita?
 C: Alívio, principalmente. Depois dá vontade de ir de novo.
 L: Na hora?
 C: Depois de uma xícara de chá.
 
 ## scene the_watch | any
-L: Ava, por que o pessoal do rali ama tanto relógio?
+L: Thalita, por que o pessoal do rali ama tanto relógio?
 C: Porque cada segundo conta.
 L: Eu uso o celular.
-C: É por isso que você vive atrasado, David.
+C: É por isso que você vive atrasado, Macério.
 
 ## scene car_wash_again | any
-L: Eles lavam os carros depois da especial, Ava?
+L: Eles lavam os carros depois da especial, Thalita?
 C: Às vezes. Na maioria das vezes só jogam mais lama.
 L: A lama é a pintura natural de um carro de rali.
-C: Que poético, David.
+C: Que poético, Macério.
 
 ## scene sat_nav_story | any
 C: Uma vez meu GPS tentou me levar por uma especial de rali.
@@ -71,16 +71,16 @@ L: Fez tempo?
 C: Um tempo muito, muito lento.
 
 ## scene booth_temperature | any
-L: Está quente aqui, Ava, ou é só a emoção?
-C: É você, David. Você não para de gritar.
+L: Está quente aqui, Thalita, ou é só a emoção?
+C: É você, Macério. Você não para de gritar.
 L: Gritar é aquecimento!
 C: Pra quem?
 
 ## scene stage_names | any
-L: Ava, por que as especiais têm nomes tão bonitos?
+L: Thalita, por que as especiais têm nomes tão bonitos?
 C: A maioria tem o nome dos vilarejos.
 L: Quero uma especial com o meu nome.
-C: O Grampo do David.
+C: O Grampo do Macério.
 L: Lento demais?
 C: Barulhento demais.
 
@@ -92,7 +92,7 @@ L: Quero um cachorro de rali.
 C: Você ia ensinar ele a gritar.
 
 ## scene engine_choice | any
-L: Turbo ou aspirado, Ava?
+L: Turbo ou aspirado, Thalita?
 C: Aspirado. O som é tão puro.
 L: Turbo! Aquele assobio!
 C: O assobio também é lindo, admito.
@@ -106,46 +106,46 @@ L: Igual eu com o almoço.
 C: Igualzinho você com o almoço.
 
 ## scene broadcast_secrets | any
-L: Conto um segredo da cabine pros espectadores, Ava?
+L: Conto um segredo da cabine pros espectadores, Thalita?
 C: Qual?
 L: Você tem uma lista dos meus erros.
 C: Uma lista bem comprida.
 L: Não precisava falar isso no ar!
 
 ## scene ten_years | any
-C: Onde você se vê daqui a dez anos, David?
+C: Onde você se vê daqui a dez anos, Macério?
 L: Bem aqui, nessa cabine.
 C: Comigo?
 L: Claro que com você!
 C: Então vou precisar de muito mais chá.
 
 ## scene favourite_era_car | any
-L: Ava, o carro que você guardaria pra sempre?
+L: Thalita, o carro que você guardaria pra sempre?
 C: Um clássico pequeno. Algo leve e honesto.
 L: Eu guardaria um monstro. Algo assustador.
 C: Você nunca ia dirigir.
 L: Eu ia olhar pra ele todo dia!
 
 ## scene practise_at_home | any
-L: Você treina em casa, Ava?
+L: Você treina em casa, Thalita?
 C: Faço a especial no sofá, de olhos fechados.
 L: Ajuda?
 C: Ajuda a pegar no sono.
 
 ## scene radio_days | any
-L: Você ouvia rali no rádio quando era criança, Ava?
+L: Você ouvia rali no rádio quando era criança, Thalita?
 C: Claro. Imaginando os carros.
 L: Melhor ou pior que a TV?
 C: Diferente. A imaginação é um carro muito rápido.
 
 ## scene booth_cushion | any
-C: David, por que você senta numa almofada?
+C: Macério, por que você senta numa almofada?
 L: Pra parecer mais alto na câmera.
 C: Não tem câmera em cima da gente.
-L: É questão de confiança, Ava.
+L: É questão de confiança, Thalita.
 
 ## scene clever_codriver | any
-L: O que faz um navegador ser excelente, Ava?
+L: O que faz um navegador ser excelente, Thalita?
 C: Uma voz calma e um timing perfeito.
 L: Igual um locutor de rádio!
 C: Um locutor de rádio sendo chacoalhado feito coqueteleira.
@@ -153,19 +153,19 @@ C: Um locutor de rádio sendo chacoalhado feito coqueteleira.
 ## scene numbers_game | any
 C: Sabia que um carro de rali consegue frear de cem a zero em uns dois segundos?
 L: Meu estômago não consegue.
-C: Não é sobre o seu estômago, David.
+C: Não é sobre o seu estômago, Macério.
 L: Tudo é sobre o meu estômago.
 
 ## scene sponsor_dreams | any
-L: Se a cabine tivesse um patrocinador, Ava, quem seria?
+L: Se a cabine tivesse um patrocinador, Thalita, quem seria?
 C: Uma marca de chá.
 L: Uma marca de café.
 C: A gente vai ter que dividir.
 L: Uma marca de chá e café!
-C: Isso é só uma cafeteria, David.
+C: Isso é só uma cafeteria, Macério.
 
 ## scene winter_rally | any
-L: Você gosta dos ralis de inverno, Ava?
+L: Você gosta dos ralis de inverno, Thalita?
 C: Adoro os paredões de neve. Parece pista de bobsled com árvore.
 L: E o frio?
 C: Pra isso existem as meias térmicas.
@@ -173,19 +173,19 @@ L: Preciso de meias térmicas.
 C: Te dou de presente de Natal.
 
 ## scene how_many_corners | any
-L: Ava, quantas curvas você já viu na vida?
+L: Thalita, quantas curvas você já viu na vida?
 C: Milhões.
 L: Alguma favorita?
 C: Aquelas em que o carro sai do outro lado.
 
 # ---- piadas que voltam
 ## scene cushion_again | any | after booth_cushion
-C: Almofada nova, David?
+C: Almofada nova, Macério?
 L: Mais grossa. Pra mais confiança.
 C: Mais um pouco e você bate no teto.
 
 ## scene booth_list | any | after broadcast_secrets
-L: Minha lista de erros está aumentando, Ava?
+L: Minha lista de erros está aumentando, Thalita?
 C: Comecei uma segunda página.
 L: Hoje?
 C: Hoje de manhã.

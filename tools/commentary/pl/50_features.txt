@@ -33,7 +33,7 @@ Jazda z przewagą {GAP} nad liderem!
 Obecnie {GAP} przed liderem!
 
 ## colour_gap_leader | colour | normal
-{GAP} straty do lidera, Davidzie.
+{GAP} straty do lidera, Marku.
 {GAP} do czołówki. To jest do odrobienia.
 {GAP} straty. Potrzebna będzie czysta druga połowa.
 {GAP} do najlepszego czasu. To jeszcze nie koniec.
@@ -45,49 +45,49 @@ Strata wynosi {GAP}.
 {GAP} straty. Myślę, że jest tam jeszcze trochę prędkości.
 
 ## resume_lead | lead | normal
-W każdym razie, Avo, na czym skończyliśmy?
-Przepraszam, Avo, co mówiłaś?
-Dobra, wracamy do naszej rozmowy. Mów dalej, Avo.
+W każdym razie, Zosiu, na czym skończyliśmy?
+Przepraszam, Zosiu, co mówiłaś?
+Dobra, wracamy do naszej rozmowy. Mów dalej, Zosiu.
 No dobra, na czym stanąłem?
 W każdym razie, jak mówiłem.
 Na czym skończyliśmy? A, tak.
-Przepraszam, Avo. Kontynuuj.
+Przepraszam, Zosiu. Kontynuuj.
 Dobra, fałszywy alarm. Na czym skończyliśmy?
 W każdym razie, wracamy do rzeczy ważnych.
 Dobra, przepraszam, mów dalej.
-No więc, jak mówiłem, Avo.
-Wracamy. Na czym skończyliśmy, Avo?
+No więc, jak mówiłem, Zosiu.
+Wracamy. Na czym skończyliśmy, Zosiu?
 Dobra, to załatwione. Na czym skończyliśmy?
-W każdym razie. Avo, coś mi opowiadałaś.
+W każdym razie. Zosiu, coś mi opowiadałaś.
 Wróćmy do tego.
 Przepraszam, do czego zmierzałem?
 
 ## resume_colour | colour | normal
-W każdym razie, jak mówiłem.
-No dobrze, na czym stanąłem? A, tak.
-Jak mówiłem, Davidzie.
+W każdym razie, jak mówiłam.
+No dobrze, na czym stanęłam? A, tak.
+Jak mówiłam, Marku.
 Wróćmy do naszej pogawędki.
 Na czym skończyliśmy? A, tak.
 Dobrze. Wracamy.
-W każdym razie, Davidzie, zanim to wszystko się stało.
-To na czym stanąłem?
-Dobrze, jak mówiłem.
+W każdym razie, Marku, zanim to wszystko się stało.
+To na czym stanęłam?
+Dobrze, jak mówiłam.
 Dobrze, zanim nam tak brutalnie przerwano.
-W każdym razie, mówiłem.
-Wracajmy do tego, Davidzie.
+W każdym razie, mówiłam.
+Wracajmy do tego, Marku.
 Gdzie skończyliśmy? A, racja.
 Jak właśnie miałam powiedzieć.
 Dobrze. Wracamy tam, gdzie skończyliśmy.
-Dobrze, na czym skończyliśmy, Davidzie?
+Dobrze, na czym skończyliśmy, Marku?
 
 ## resume_reporter | reporter | normal
-W każdym razie, na czym stanąłem? A, tak!
-Wracamy do mnie! Jak mówiłem!
+W każdym razie, na czym stanęłam? A, tak!
+Wracamy do mnie! Jak mówiłam!
 Dobra, z powrotem na odcinku! Na czym skończyliśmy?
-No więc, jak mówiłem, tutaj na dole!
-Przepraszam, kibice hałasowali! Na czym stanąłem?
+No więc, jak mówiłam, tutaj na dole!
+Przepraszam, kibice hałasowali! Na czym stanęłam?
 Dobra, wracam z odcinka!
-W każdym razie! Jak mówiłem!
+W każdym razie! Jak mówiłam!
 No to wracamy na pobocze!
 
 ## fact_rank | lead | normal
@@ -113,13 +113,13 @@ Pierwsza dziesiątka świata. To będzie szybko!
 Kierowca z pierwszej dziesiątki świata. Patrzcie uważnie!
 
 ## colour_fact_rank | colour | normal
-Numer {RANK} na świecie, Davidzie. Wie, co robi.
+Numer {RANK} na świecie, Marku. Wie, co robi.
 Numer {RANK} w światowym rankingu. Bardzo przyzwoicie.
 Numer {RANK} na świecie. Zobaczymy, czy tak pojedzie.
-Numer {RANK} na świecie, Davidzie. To dużo dobrych przejazdów za plecami.
+Numer {RANK} na świecie, Marku. To dużo dobrych przejazdów za plecami.
 Numer {RANK} na świecie. Spodziewam się czystego przejazdu.
 Numer {RANK} w rankingu, i pewnie jeszcze w górę.
-Numer {RANK} na świecie, Davidzie. Ciekawie będzie to oglądać.
+Numer {RANK} na świecie, Marku. Ciekawie będzie to oglądać.
 Miejsce w rankingu: {RANK}. Solidnie.
 
 ## fact_country | lead | normal
@@ -135,11 +135,11 @@ Kraj: {COUNTRY}, i wygląda to szybko.
 Wielkie brawa! {COUNTRY} kibicuje!
 
 ## colour_fact_country | colour | normal
-Kraj: {COUNTRY}, Davidzie.
+Kraj: {COUNTRY}, Marku.
 Kierowca, którego kraj to {COUNTRY}. Pięknie.
 {COUNTRY} na pewno ogląda. Kibice w domu przed ekranami.
 {COUNTRY} ma szybkich kierowców w rankingu.
-Barwy narodowe, Davidzie: {COUNTRY}.
+Barwy narodowe, Marku: {COUNTRY}.
 Ktoś właśnie kibicuje. {COUNTRY} trzyma kciuki.
 
 ## fact_rating | lead | normal
@@ -159,12 +159,12 @@ Weteran! Liczba startów: {RACES}.
 Ma już za sobą tyle startów: {RACES}.
 
 ## colour_fact_races | colour | normal
-Liczba startów: {RACES}, Davidzie. To jest doświadczenie.
+Liczba startów: {RACES}, Marku. To jest doświadczenie.
 Startów: {RACES}. Zna te daily jak własną kieszeń.
 Startów w historii: {RACES}. Widać to po liniach jazdy.
 Startów: {RACES}. To mnóstwo przyswojonych odcinków.
 Po tylu startach, a jest ich {RACES}, nic nie powinno zaskoczyć.
-Startów: {RACES}, Davidzie. Stały bywalec.
+Startów: {RACES}, Marku. Stały bywalec.
 
 ## battle_ahead | lead | high
 {GAP} przewagi nad innym autem na odcinku w tej chwili!
@@ -191,7 +191,7 @@ Rywal na trasie ma {GAP} przewagi!
 {GAP} z tyłu w tym pojedynku!
 
 ## colour_battle | colour | normal
-Dwoje naraz na odcinku, Davidzie. To właśnie uwielbiam.
+Dwoje naraz na odcinku, Marku. To właśnie uwielbiam.
 Walka z czasem. Żadne z nich nie wie, jak blisko jest drugie.
 Nie widzą się, ale zegar widzi oboje.
 To pojedynek bez ani jednego wyprzedzania.
@@ -199,7 +199,7 @@ Uwielbiam to. Dwa przejazdy, jedna walka, a nikt na tym samym kawałku drogi.
 Kto będzie odważniejszy w ostatnim sektorze, ten to weźmie.
 Wyobraź sobie, że by wiedzieli. Oboje znaleźliby jeszcze dziesiątą.
 To się rozstrzygnie na ostatnim kilometrze.
-Prawdziwa walka ze stoperem, Davidzie.
+Prawdziwa walka ze stoperem, Marku.
 Dwoje kierowców, ten sam odcinek, o uderzenie serca od siebie.
 
 ## radio_intro | reporter | high
@@ -211,7 +211,7 @@ Prosto z kokpitu! Oto wiadomość!
 Przysłali nam wiadomość głosową! Posłuchajcie!
 Radio zespołu, na żywo z odcinka! Lecimy!
 Oto co powiedzieli przez radio!
-Posłuchaj tego, Davidzie! Wiadomość radiowa!
+Posłuchaj tego, Marku! Wiadomość radiowa!
 Puszczamy wiadomość! Radio zespołu!
 Uwielbiam ten moment! Oto radio zespołu!
 Nagrali coś dla nas! Oto jest!
@@ -222,7 +222,7 @@ Patrzcie, kto się dołączył! Oto twoje radio z wcześniej!
 Witaj w programie! Mamy tu twoją wiadomość! Posłuchaj!
 Jesteś w telewizji! Oto, co nam powiedziałeś po przejeździe!
 Hej, to ty w radiu! Posłuchaj tego!
-Zachowałem twoją wiadomość! Oto ona, radio zespołu!
+Zachowałam twoją wiadomość! Oto ona, radio zespołu!
 Patrzcie, kto tu jest! Puszczamy twoją wiadomość!
 Twój moment! Twoje radio zespołu, na żywo w ACR Daily TV!
 
@@ -245,24 +245,24 @@ Pięknie się tego słucha. Naprawdę.
 Dziękuję! Świetna wiadomość.
 Uwielbiam to słyszeć ich własnymi słowami.
 Słychać, że mieli frajdę.
-To właśnie czyni ten program wyjątkowym, Davidzie.
+To właśnie czyni ten program wyjątkowym, Marku.
 Szczerze i prosto z auta. Uwielbiam.
 Dzięki, że znaleźliście czas, żeby to wysłać.
 Najlepsza część programu: głosy samych kierowców.
 
 ## welcome_ranked | lead | high
-Witamy w ACR Daily TV, czas na ranked! Jestem David, jest ze mną Ava, sesja trwa!
+Witamy w ACR Daily TV, czas na ranked! Jestem Marek, jest ze mną Zosia, sesja trwa!
 Dzień dobry i witamy na sesji ranked w ACR Daily TV! Punkty ratingu do zdobycia, proszę państwa!
 Witamy wszystkich! To ranked, jedno auto naraz, każdy odcinek się liczy!
-To sesja ranked, i jesteśmy na żywo! Jestem David, z Avą, zobaczmy, kto pójdzie w górę rankingu!
+To sesja ranked, i jesteśmy na żywo! Jestem Marek, z Zosią, zobaczmy, kto pójdzie w górę rankingu!
 Witamy w ranked w ACR Daily TV! Kolejka gotowa, odcinki też!
 Witajcie, fani rajdów! Trwa sesja ranked, a my śledzimy każde auto!
 Witamy! To ranked, na żywo, a ranking światowy zaraz się poruszy!
-Dobrze was widzieć na sesji ranked! David i Ava, przy każdym odcinku!
+Dobrze was widzieć na sesji ranked! Marek i Zosia, przy każdym odcinku!
 Witamy w programie ranked! Jeden kierowca naraz na odcinku, nie ma się gdzie schować!
 Dzień dobry i witamy! Czas na sesję ranked, a czyjś rating dziś pójdzie w górę!
 To ranked w ACR Daily TV! Rozgośćcie się, sesja ma jeszcze kilka odcinków!
-Witamy wszystkich na sesji ranked! Jestem David, to jest Ava, jedziemy!
+Witamy wszystkich na sesji ranked! Jestem Marek, to jest Zosia, jedziemy!
 Ranked na żywo! Witamy w ACR Daily TV, gdzie każda sekunda to punkty ratingu!
 Witamy na sesji! Cały rajd ranked, a my jesteśmy z wami do końca!
 Witajcie! Czas na ranked, a kierowcy ustawiają się jeden po drugim!
@@ -271,35 +271,35 @@ Witamy w ACR Daily TV! To sesja ranked, a stawka jest prawdziwa!
 ## welcome_special | lead | high
 Witamy na wydarzeniu specjalnym w ACR Daily TV! To jest trochę inne, proszę państwa!
 Dzień dobry i witamy! Dziś wydarzenie specjalne, i za nic byśmy go nie przegapili!
-Witamy wszystkich na bardzo specjalnym wydarzeniu! Jestem David, jest Ava, jedziemy!
+Witamy wszystkich na bardzo specjalnym wydarzeniu! Jestem Marek, jest Zosia, jedziemy!
 Wydarzenie specjalne w ACR Daily TV! Coś innego, coś zabawnego!
 Witamy na wydarzeniu specjalnym! Rozgośćcie się, będzie dobrze!
 Witajcie, fani rajdów! Wydarzenie specjalne, na żywo, a my śledzimy każde auto!
 Witamy! Czas na wydarzenie specjalne, a odcinki czekają!
-Witamy na relacji z wydarzenia specjalnego ACR Daily TV! David i Ava, do samego końca!
+Witamy na relacji z wydarzenia specjalnego ACR Daily TV! Marek i Zosia, do samego końca!
 To wydarzenie specjalne, proszę państwa! Zobaczmy, kto uczyni z niego swój dzień!
 Dzień dobry i witamy na wydarzeniu specjalnym! Jeden z najważniejszych punktów kalendarza!
 
 ## intro_ranked | colour | normal
-Dzięki, Davidzie. Sesje ranked to moje ulubione. Prawdziwa presja, prawdziwe punkty.
+Dzięki, Marku. Sesje ranked to moje ulubione. Prawdziwa presja, prawdziwe punkty.
 Miło tu być. W ranked wygrywa regularność na każdym odcinku.
-Dzięki, Davidzie. Jedno auto naraz, więc zobaczymy każdy przejazd w całości.
+Dzięki, Marku. Jedno auto naraz, więc zobaczymy każdy przejazd w całości.
 Dzień dobry wszystkim. To w ranked naprawdę porusza się ranking światowy.
-Dzięki, Davidzie. Czysta sesja zawsze wygrywa z jednym bohaterskim odcinkiem.
+Dzięki, Marku. Czysta sesja zawsze wygrywa z jednym bohaterskim odcinkiem.
 Miło tu być. Przejrzałam listę zgłoszeń, stawka jest mocna.
 Dzięki. W sesji ranked liczy się każdy odcinek. Nie ma przejazdów na odczepnego.
-Cieszę się, że tu jestem, Davidzie. Zobaczmy, kto najlepiej zniesie presję.
-Dzięki, Davidzie. Kolejka sprawia, że jest uczciwie. Każdy ma odcinek dla siebie.
+Cieszę się, że tu jestem, Marku. Zobaczmy, kto najlepiej zniesie presję.
+Dzięki, Marku. Kolejka sprawia, że jest uczciwie. Każdy ma odcinek dla siebie.
 Dzień dobry wszystkim. Tu buduje się reputację.
 
 ## intro_special | colour | normal
-Dzięki, Davidzie. Wydarzenia specjalne zawsze wydobywają z ludzi to, co najlepsze.
+Dzięki, Marku. Wydarzenia specjalne zawsze wydobywają z ludzi to, co najlepsze.
 Miło tu być. Wydarzenie specjalne to szansa dla innego rodzaju bohatera.
-Dzięki, Davidzie. Uwielbiam je. Wszystko może się zdarzyć.
+Dzięki, Marku. Uwielbiam je. Wszystko może się zdarzyć.
 Dzień dobry wszystkim. Specjalne wydarzenie zasługuje na specjalną jazdę.
 Dzięki. Czekałam na to cały tydzień.
-Cieszę się, że tu jestem, Davidzie. Cieszmy się tym.
-Dzięki, Davidzie. Wydarzenia specjalne mają swoją atmosferę.
+Cieszę się, że tu jestem, Marku. Cieszmy się tym.
+Dzięki, Marku. Wydarzenia specjalne mają swoją atmosferę.
 Dzień dobry wszystkim. To będzie fajnie oglądać.
 
 ## studio_entry | lead | normal
@@ -317,13 +317,13 @@ Poznajmy kierowców tej sesji.
 Oto stawka, i to mocna.
 
 ## colour_entry | colour | normal
-Kierowców w tej sesji: {COUNT}, Davidzie.
+Kierowców w tej sesji: {COUNT}, Marku.
 Na liście zgłoszeń: {COUNT}. Dobra stawka.
 Startujących: {COUNT}. Każdy chce tych punktów.
-Czołówka tej listy jest bardzo mocna, Davidzie.
+Czołówka tej listy jest bardzo mocna, Marku.
 Faworyci na papierze są na górze, ale ranked nigdy nie jest taki prosty.
 Obserwowałabym kierowców ze środka listy. Często zaskakują.
-Kilka bardzo doświadczonych nazwisk, Davidzie.
+Kilka bardzo doświadczonych nazwisk, Marku.
 W tej sesji też kilku debiutantów. Miło to widzieć.
 Na papierze jest ciasno na górze. Na odcinku zobaczymy.
 Bardzo wyrównana stawka. Może rozstrzygnąć się o dziesiąte części.
@@ -343,7 +343,7 @@ Sesja do tej pory. Rzućmy okiem.
 Tak wszyscy wyglądają w generalce.
 
 ## colour_session | colour | normal
-Na czele sesji jest ciasno, Davidzie.
+Na czele sesji jest ciasno, Marku.
 Regularność się opłaca w tej klasyfikacji.
 Jeden czysty odcinek może zmienić wszystko w tej tabeli.
 Lider ma zapas, ale zostały jeszcze odcinki.
@@ -352,7 +352,7 @@ Tak to wygląda, gdy jedzie się czysto na każdym odcinku.
 Już są duże różnice. Odcinki dają w kość.
 Myślę, że następny odcinek wiele rozstrzygnie.
 Ci na górze nie popełnili jeszcze żadnego błędu.
-W całej sesji liczy się każda sekunda, Davidzie.
+W całej sesji liczy się każda sekunda, Marku.
 
 ## ranked_stage | lead | high
 I przechodzimy do odcinka numer {STAGE} tej sesji!
@@ -377,7 +377,7 @@ Czas na ostatni odcinek! Kto to zamknie?
 Ostatni odcinek sesji, i wszystko jest otwarte!
 
 ## colour_ranked_stage | colour | normal
-Inny odcinek, inne wyzwanie, Davidzie.
+Inny odcinek, inne wyzwanie, Marku.
 Ten odcinek sprzyja odważnym, tak myślę.
 Czasy tutaj mogą być zupełnie inne.
 Nikt go jeszcze dziś nie jechał. Świeża droga.
@@ -401,7 +401,7 @@ Wszyscy skończyli! Sesja zakończona, a ranking się poruszy!
 Sesja skończona! Co za rajdowy dzień!
 
 ## colour_ranked_over | colour | normal
-Co za sesja, Davidzie. Regularność na czele była niesamowita.
+Co za sesja, Marku. Regularność na czele była niesamowita.
 Świetne wydarzenie. Każdy odcinek miał swoją historię.
 To była ciężka praca dla wszystkich. Brawo dla każdego.
 Ranking światowy będzie po tym wyglądał trochę inaczej.
@@ -410,7 +410,7 @@ Piękne chwile, bolesne chwile. To jest ranked.
 Bardzo mi się podobało. Prawdziwa presja, od pierwszego auta do ostatniego.
 Zasłużony wynik. Najszybszy na wszystkich odcinkach.
 Każdy kierowca, który dojechał, może być dumny.
-Właśnie dlatego sesje ranked są takie wyjątkowe, Davidzie.
+Właśnie dlatego sesje ranked są takie wyjątkowe, Marku.
 
 ## ranked_winner | lead | high
 I zwycięzca sesji jest na szczycie klasyfikacji! Gratulacje!
@@ -425,7 +425,7 @@ Dziękujemy wszystkim, że byliście z nami w tej sesji.
 To wszystko w tej sesji. Dzięki za oglądanie, proszę państwa.
 Dziękujemy każdemu kierowcy, który wziął udział. Do zobaczenia na następnej sesji.
 Dzięki za oglądanie. Następna sesja ranked już niedługo.
-To była sesja. David i Ava dziękują za oglądanie.
+To była sesja. Marek i Zosia dziękują za oglądanie.
 Dzięki wszystkim. Co za sesja.
 Do następnego razu, fani rajdów. Dzięki za oglądanie.
 To wszystko od nas w tej sesji. Trzymajcie się.

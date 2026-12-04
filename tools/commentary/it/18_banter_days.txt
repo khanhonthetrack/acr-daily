@@ -2,38 +2,38 @@
 
 # ---- Natale
 ## scene festive_jumper | christmas
-L: Ava, adoro il tuo maglione natalizio.
-C: Grazie, David. Si illumina.
+L: Isabella, adoro il tuo maglione natalizio.
+C: Grazie, Alessio. Si illumina.
 L: Si illumina?
 C: Solo quando qualcuno fa il miglior tempo.
 L: Allora speriamo che lampeggi tutto il giorno.
 
 ## scene presents | christmas
-C: Cosa regaleresti a un pilota di rally per Natale, David?
+C: Cosa regaleresti a un pilota di rally per Natale, Alessio?
 L: Gomme nuove. Con il fiocco.
 C: Molto pratico.
 L: E una torta a forma di fosso. Come promemoria.
 
 ## scene santa_sleigh | christmas
-L: Ava, secondo te Babbo Natale potrebbe fare una prova speciale?
+L: Isabella, secondo te Babbo Natale potrebbe fare una prova speciale?
 C: Con le renne? Trazione integrale, tecnicamente.
 L: E una slitta piena di regali come zavorra.
-C: Fantastico sulla neve, David. Pessimo sull'asfalto.
+C: Fantastico sulla neve, Alessio. Pessimo sull'asfalto.
 
 ## scene panettone | christmas
-C: Ho portato il panettone in cabina, David.
+C: Ho portato il panettone in cabina, Alessio.
 L: Panettone? Io sono da pandoro.
 C: Allora il panettone è tutto mio.
 L: Aspetta, aspetta. Ripensandoci, sono da panettone.
 
 ## scene secret_santa | christmas
-L: Ava, hai fatto il tuo Secret Santa?
+L: Isabella, hai fatto il tuo Secret Santa?
 C: Sì. Non ti dico chi mi è capitato.
 L: Sono io?
-C: È un segreto, David. C'è scritto nel nome.
+C: È un segreto, Alessio. C'è scritto nel nome.
 
 ## scene christmas_songs | christmas
-L: Ho le canzoni di Natale in testa da una settimana, Ava.
+L: Ho le canzoni di Natale in testa da una settimana, Isabella.
 C: Quale?
 L: Jingle Bells. Ma con i cambi marcia.
 C: Din don dan, a tutta in terza.
@@ -46,90 +46,90 @@ C: E bravissime sulla neve.
 L: Rudolph alla bandiera rossa. Perfetto.
 
 ## scene christmas_wish | christmas
-C: Cosa c'è nella tua letterina a Babbo Natale, David?
+C: Cosa c'è nella tua letterina a Babbo Natale, Alessio?
 L: Un giro su una vera macchina da rally.
 C: Con un navigatore?
-L: Tu, Ava. Ovviamente.
+L: Tu, Isabella. Ovviamente.
 C: Che dolce. Porterò le note.
 
 ## scene snow_for_christmas | christmas
-L: Secondo te avremo un Natale bianco, Ava?
+L: Secondo te avremo un Natale bianco, Isabella?
 C: Sulle prove, spero proprio di sì.
 L: Per i piloti?
-C: Per gli spettatori, David. Il rally sulla neve è la televisione migliore.
+C: Per gli spettatori, Alessio. Il rally sulla neve è la televisione migliore.
 
 ## scene christmas_dinner | christmas
-C: Il cenone, David. Cosa si mangia da te?
+C: Il cenone, Alessio. Cosa si mangia da te?
 L: Antipasti, tortellini in brodo, cotechino, panettone.
 C: È tantissimo.
 L: Mi servirà una prova speciale per digerire.
 
 # ---- Capodanno
 ## scene resolutions | newyear
-L: Buoni propositi, Ava?
+L: Buoni propositi, Isabella?
 C: Bere meno caffè.
 L: Davvero?
-C: No, David. Più caffè. Molto più caffè.
+C: No, Alessio. Più caffè. Molto più caffè.
 
 ## scene davis_resolution | newyear
-C: E i tuoi, David?
+C: E i tuoi, Alessio?
 L: Parlare meno, ascoltare di più.
 C: E come va?
-L: Male, Ava. Va male.
+L: Male, Isabella. Va male.
 
 ## scene lentils | newyear
-L: Ava, hai mangiato le lenticchie a Capodanno?
+L: Isabella, hai mangiato le lenticchie a Capodanno?
 C: Certo. Portano soldi.
 L: Funziona?
 C: Non ancora. Ma ho fiducia.
 
 ## scene new_calendar | newyear
-C: Un anno tutto nuovo di daily, David.
+C: Un anno tutto nuovo di daily, Alessio.
 L: Trecentosessantacinque prove.
 C: Trecentosessantasei negli anni bisestili.
 L: Prova bonus!
 
 # ---- Halloween
 ## scene ghost_car | halloween
-L: Ava, dicono che su questa prova ci sia una macchina fantasma.
+L: Isabella, dicono che su questa prova ci sia una macchina fantasma.
 C: Una macchina fantasma?
 L: La senti, ma non la vedi mai.
-C: David, è solo una macchina veloce nella nebbia.
+C: Alessio, è solo una macchina veloce nella nebbia.
 
 ## scene costume | halloween
-C: Da cosa ti travesti quest'anno, David?
+C: Da cosa ti travesti quest'anno, Alessio?
 L: Da cambio rotto.
 C: Spaventoso.
 L: Per i meccanici, assolutamente terrificante.
 
 # ---- il giorno della settimana
 ## scene monday_coffee | monday
-L: Lunedì, Ava.
-C: Lunedì, David.
+L: Lunedì, Isabella.
+C: Lunedì, Alessio.
 L: Caffè?
 C: Doppio, per favore.
 
 ## scene monday_weekend | monday
-L: Com'è andato il weekend, Ava?
+L: Com'è andato il weekend, Isabella?
 C: Troppo corto.
 L: Anche il mio. Ho guardato rally tutto il tempo.
-C: Anch'io, David. Abbiamo un problema.
+C: Anch'io, Alessio. Abbiamo un problema.
 
 ## scene friday_feeling | friday
-L: È venerdì, Ava!
+L: È venerdì, Isabella!
 C: Lo so. Me l'hai detto quattro volte.
 L: Sono solo contento per il weekend.
 C: Altro rally?
 L: Altro rally.
 
 ## scene friday_pizza | friday
-C: Venerdì sera, David. Pizza?
+C: Venerdì sera, Alessio. Pizza?
 L: Pizza.
 C: Margherita?
-L: Ava, non si discute nemmeno.
+L: Isabella, non si discute nemmeno.
 
 ## scene weekend_lie_in | weekend
-C: Prova del weekend. Hai dormito fino a tardi, David?
+C: Prova del weekend. Hai dormito fino a tardi, Alessio?
 L: Ma figurati.
 C: Perché?
 L: Ero troppo emozionato.
@@ -145,123 +145,123 @@ L: Il giardino può aspettare. Il rally no.
 L: Gerardo ti saluta, comunque.
 C: La tua pianta?
 L: È cresciuto due centimetri dall'ultima volta.
-C: È l'unico in questa cabina che cresce, David.
+C: È l'unico in questa cabina che cresce, Alessio.
 
 ## scene gerald_watered | any | after gerald_back
-C: Hai annaffiato Gerardo oggi, David?
+C: Hai annaffiato Gerardo oggi, Alessio?
 L: Preferisce il caffè.
 C: Non si dà il caffè a una pianta.
 L: Questo spiega tante cose su Gerardo.
 
 ## scene jacket_again | any | after bright_jacket
-C: È tornata la giacca, David.
+C: È tornata la giacca, Alessio.
 L: È la mia giacca portafortuna.
 C: Portafortuna per chi?
 L: Per i commissari. Sanno sempre dove sono.
 
 ## scene minivan_gravel | any | after minivan
-L: Ava, lo scorso weekend ho portato la monovolume sullo sterrato.
+L: Isabella, lo scorso weekend ho portato la monovolume sullo sterrato.
 C: E?
 L: Mi serve una monovolume nuova.
-C: Te l'avrei potuto dire io, David.
+C: Te l'avrei potuto dire io, Alessio.
 
 ## scene cake_again | any | after my_cake
-L: Ava, c'è un'altra cassata in cucina.
+L: Isabella, c'è un'altra cassata in cucina.
 C: Anche quella è mia.
 L: Quante cassate hai?
-C: Abbastanza da tenerti sulle spine, David.
+C: Abbastanza da tenerti sulle spine, Alessio.
 
 ## scene humming | any | after singing
-C: Stavi canticchiando, David?
+C: Stavi canticchiando, Alessio?
 L: Hai cominciato tu. Nel parcheggio.
 C: Avevamo detto che non ne avremmo più parlato.
 L: Muto come un pesce. Quasi.
 
 ## scene bet_paid | any | after the_bet
-C: Ecco il tuo caffè, David. Hai vinto la scommessa.
-L: Lo sapevo! Grazie, Ava.
+C: Ecco il tuo caffè, Alessio. Hai vinto la scommessa.
+L: Lo sapevo! Grazie, Isabella.
 C: Non ti ci abituare.
 
 ## scene kettle_learned | any | after kettle
-L: Ava, ho imparato a usare la moka.
+L: Isabella, ho imparato a usare la moka.
 C: Davvero?
 L: Si svita!
-C: Sono fiera di te, David.
+C: Sono fiera di te, Alessio.
 
 ## scene four_thirty | any | after five_am
-C: Di nuovo in piedi alle cinque, David?
+C: Di nuovo in piedi alle cinque, Alessio?
 L: Alle quattro e mezza stavolta.
 C: Perché?
-L: Il rally non aspetta nessuno, Ava.
+L: Il rally non aspetta nessuno, Isabella.
 
 ## scene captain_davis | any | after new_headphones
-C: Ancora le cuffie da pilota d'aereo, David?
+C: Ancora le cuffie da pilota d'aereo, Alessio?
 L: Qui parla il comandante. Allacciate le cinture.
 C~: Ah ah. Per favore, no.
 
 ## scene pineapple_again | any | after pizza_debate
-L: Ava, ieri sera ho assaggiato la pizza con l'ananas.
-C: David. Sono delusa.
+L: Isabella, ieri sera ho assaggiato la pizza con l'ananas.
+C: Alessio. Sono delusa.
 L: Era buona.
 C: Siamo ancora amici. Per un pelo.
 
 ## scene mom_called | any | after mom_watching
-L: Mi ha chiamato mamma, Ava. Ti saluta.
-C: Ciao di nuovo, mamma di David!
+L: Mi ha chiamato mamma, Isabella. Ti saluta.
+C: Ciao di nuovo, mamma di Alessio!
 L: Dice anche che parlo troppo.
 C: Mi piace sempre di più.
 
 ## scene gravel_holiday_back | any | after gravel_vacation
-C: Com'è andata la vacanza sullo sterrato, David?
+C: Com'è andata la vacanza sullo sterrato, Alessio?
 L: Polverosa. Meravigliosa. Polverosa.
 C: Mi hai portato qualcosa?
 L: Un sasso. Un sasso velocissimo.
 
 ## scene shopping_notes | any | after handwriting
-L: Ava, i tuoi appunti dicono: latte, uova e miglior tempo.
-C: Due di queste cose sono per dopo, David.
+L: Isabella, i tuoi appunti dicono: latte, uova e miglior tempo.
+C: Due di queste cose sono per dopo, Alessio.
 
 ## scene sunglasses_lost | any | after sunglasses
-C: Niente occhiali da sole oggi, David?
+C: Niente occhiali da sole oggi, Alessio?
 L: Oggi la classifica è meno luminosa.
 C: Oppure li hai persi.
 L: ...oppure li ho persi.
 
 ## scene crisps_learned | any | after snack_drawer
-C: David, il mio cassetto è di nuovo pieno di patatine.
+C: Alessio, il mio cassetto è di nuovo pieno di patatine.
 L: Te ne ho lasciata una. Sto migliorando.
 C: In effetti... è quasi carino.
 
 ## scene fly_returns | any | after the_fly
-L: Ava, è tornata la mosca.
+L: Isabella, è tornata la mosca.
 C: La mosca più informata del rally?
 L: Adesso prende appunti.
-C: Ti ruberà il posto entro Natale, David.
+C: Ti ruberà il posto entro Natale, Alessio.
 
 ## scene classical_try | any | after warmup_music
-L: Ho provato la musica classica prima della diretta, Ava.
+L: Ho provato la musica classica prima della diretta, Isabella.
 C: E?
 L: Mi sono addormentato.
-C: È quello lo scopo, David. Rilassa.
+C: È quello lo scopo, Alessio. Rilassa.
 
 ## scene pace_note_gps | any | after gps
-C: Il navigatore satellitare si è comportato bene stamattina, David?
+C: Il navigatore satellitare si è comportato bene stamattina, Alessio?
 L: Non l'ho usato. Ho usato le note.
 C: E?
 L: Sinistra tre, palazzo sbagliato.
 
 ## scene gloves_again | any | after fast_gloves
 L: Sono tornati i guanti veloci!
-C: Stessi guanti, David. Fa sempre freddo.
+C: Stessi guanti, Alessio. Fa sempre freddo.
 L: Sempre velocissimi.
 
 ## scene nose_print_again | any | after nose_print
-C: Un'altra impronta di naso sullo schermo, David.
+C: Un'altra impronta di naso sullo schermo, Alessio.
 L: L'ultimo intermedio era emozionantissimo.
 C: Ti compro una pellicola protettiva.
 
 ## scene teacup_corner | car | after corner_names
-L: Ava, dall'ultima volta ho dato un nome a qualche curva.
+L: Isabella, dall'ultima volta ho dato un nome a qualche curva.
 C: Oh no.
 L: Quella era Il Biscotto. Si sono sbriciolati.
-C~: Ah ah ah. Niente male, David. Niente male davvero.
+C~: Ah ah ah. Niente male, Alessio. Niente male davvero.

@@ -3,19 +3,19 @@
 
 # ---- a qualquer hora
 ## scene tea_or_coffee | any
-C: David, você tomou o meu chá?
+C: Macério, você tomou o meu chá?
 L: Seu chá? Achei que era o meu café.
-C: Tinha muito leite, David.
+C: Tinha muito leite, Macério.
 L: Isso explica a careta que eu fiz. Enfim!
 
 ## scene cookies | any
-L: Ava, me passa um biscoito?
-C: É bolacha, David.
+L: Thalita, me passa um biscoito?
+C: É bolacha, Macério.
 L: É biscoito, e está uma delícia.
 C: Tá bom. Mas eu estou contando.
 
 ## scene football | any
-L: Você viu o jogo ontem à noite, Ava?
+L: Você viu o jogo ontem à noite, Thalita?
 C: Vi, e não quero falar sobre isso.
 L: Foi tão ruim assim?
 C: Pior. Voltemos ao rali.
@@ -23,95 +23,95 @@ C: Pior. Voltemos ao rali.
 ## scene cold_booth | any
 C: É impressão minha, ou está um gelo nessa cabine?
 L: O aquecedor quebrou hoje de manhã. Não quis te preocupar.
-C: David!
+C: Macério!
 L: Pensa nisso como solidariedade com os fiscais de prova.
 
 ## scene too_loud | any
-L: Ava, você está me ouvindo bem?
-C: Perfeitamente, David. Até demais.
+L: Thalita, você está me ouvindo bem?
+C: Perfeitamente, Macério. Até demais.
 L: Desculpa. Eu me empolgo.
 C: A gente percebeu.
 
 ## scene emergency_sandwich | any
-C: David, isso é um sanduíche debaixo da sua mesa?
+C: Macério, isso é um sanduíche debaixo da sua mesa?
 L: É para emergências.
 C: Que tipo de emergência precisa de um sanduíche?
-L: Uma especial longa, Ava. Uma especial muito longa.
+L: Uma especial longa, Thalita. Uma especial muito longa.
 
 ## scene gravel_vacation | any
-L: Estou pensando em tirar férias de rali esse ano, Ava.
+L: Estou pensando em tirar férias de rali esse ano, Thalita.
 C: Férias de rali? Para onde?
 L: Para qualquer lugar, desde que tenha terra.
-C: Muito romântico, David.
+C: Muito romântico, Macério.
 
 ## scene driving_test | any
-C: David, você passou na prova de direção de primeira?
+C: Macério, você passou na prova de direção de primeira?
 L: De terceira. Os dois primeiros examinadores eram muito rígidos.
 C: O que aconteceu?
 L: Talvez eu tenha puxado o freio de mão num estacionamento. Vamos em frente!
 
 ## scene singing | any
-L: Ava, você estava cantando no estacionamento hoje de manhã.
+L: Thalita, você estava cantando no estacionamento hoje de manhã.
 C: Não estava, não.
 L: Estava. Estava muito bonito.
-C: A gente nunca mais vai falar disso, David.
+C: A gente nunca mais vai falar disso, Macério.
 
 ## scene handwriting | any
-L: Ava, não consigo ler a sua letra.
+L: Thalita, não consigo ler a sua letra.
 C: Está escrito: melhor tempo até agora.
 L: Parece lista de mercado.
 C: Bom, está no verso de uma lista de mercado.
 
 ## scene viewer_letter | any
-L: A gente recebeu uma carta de um espectador, Ava.
+L: A gente recebeu uma carta de um espectador, Thalita.
 C: Ah, que fofo. O que diz?
 L: Diz: menos conversa, mais rali.
 C: Justo. Voltando à ação!
 
 ## scene mom_watching | any
-L: Minha mãe está assistindo hoje, Ava.
-C: Oi, mãe do David!
+L: Minha mãe está assistindo hoje, Thalita.
+C: Oi, mãe do Macério!
 L: Ela diz que você é a favorita dela.
 C: Ela tem muito bom gosto.
 
 ## scene bright_jacket | any
-C: Jaqueta nova, David?
+C: Jaqueta nova, Macério?
 L: Você reparou! Gostou?
 C: Ela é muito... chamativa.
 L: Os fiscais me enxergam do espaço. A ideia é essa.
 
 ## scene second_lunch | any
-L: Ava, o que tem para o almoço?
-C: A gente almoçou faz uma hora, David.
+L: Thalita, o que tem para o almoço?
+C: A gente almoçou faz uma hora, Macério.
 L: Sério? Então aquilo deve ter sido o café da manhã.
 C: Você comeu dois.
 
 ## scene five_am | any
-L: Eu acordei às cinco da manhã para isso, Ava.
+L: Eu acordei às cinco da manhã para isso, Thalita.
 C: Às cinco? Por quê?
 L: Empolgado demais para dormir.
-C: Coitadinho do David.
+C: Coitadinho do Macério.
 
 ## scene kettle | any
-L: Ava, a gente está no ar faz quanto tempo?
+L: Thalita, a gente está no ar faz quanto tempo?
 C: O suficiente para eu precisar de outro chá.
 L: Vou pôr a chaleira no fogo.
-C: Você não sabe usar a chaleira, David.
+C: Você não sabe usar a chaleira, Macério.
 
 ## scene accent | any
-C: David, é farol, não sinal.
+C: Macério, é farol, não sinal.
 L: No Rio é sinal.
 C: Bom, aqui você está na minha cabine.
-L: Nossa cabine, Ava. Nossa cabine.
+L: Nossa cabine, Thalita. Nossa cabine.
 
 ## scene joke_school | any
-L: Ava, por que o carro de rali voltou para a escola?
+L: Thalita, por que o carro de rali voltou para a escola?
 C: Manda.
 L: Para melhorar as notas.
-C: Essa é péssima, David. Péssima mesmo.
+C: Essa é péssima, Macério. Péssima mesmo.
 
 ## scene joke_codriver | any
-C: David, tenho uma para você. Como se chama um carro de rali que não para de falar?
+C: Macério, tenho uma para você. Como se chama um carro de rali que não para de falar?
 L: Sei lá. Como?
 C: Um navegador.
 L: Rá! Não deixa eles ouvirem isso.
@@ -123,140 +123,140 @@ C: Você deu nome para uma planta?
 L: Ele me deixa calmo nas especiais grandes.
 
 ## scene warmup_music | any
-L: Ava, o que você escuta antes de um programa?
+L: Thalita, o que você escuta antes de um programa?
 C: Alguma coisa calma. Clássica, normalmente.
 L: Eu escuto motor de rali. No repeat.
 C: Claro.
 
 ## scene sunglasses | any
-C: David, por que você está de óculos escuros aqui dentro?
+C: Macério, por que você está de óculos escuros aqui dentro?
 L: A classificação está muito brilhante.
-C: É uma tela, David.
+C: É uma tela, Macério.
 L: Uma tela muito brilhante.
 
 ## scene first_job | any
-L: Ava, qual foi o seu primeiro trabalho no rali?
+L: Thalita, qual foi o seu primeiro trabalho no rali?
 C: Segurar um cronômetro no meio de um pasto. Na chuva.
 L: Glamoroso.
-C: Todo mundo começa em algum lugar, David.
+C: Todo mundo começa em algum lugar, Macério.
 
 ## scene snack_drawer | any
-C: David, por que a minha gaveta está cheia de salgadinho?
+C: Macério, por que a minha gaveta está cheia de salgadinho?
 L: Agora ela é minha gaveta.
 C: Desde quando?
 L: Desde que a minha encheu.
 
 ## scene my_cake | any
-L: É aniversário de alguém, Ava? Tem um bolo na cozinha.
-C: É o meu bolo, David.
+L: É aniversário de alguém, Thalita? Tem um bolo na cozinha.
+C: É o meu bolo, Macério.
 L: É seu aniversário?
 C: Não. É só o meu bolo. Nem encosta.
 
 ## scene the_director | any
-C: David, seu celular está vibrando.
+C: Macério, seu celular está vibrando.
 L: Deixa. Deve ser a diretora.
-C: David, é a diretora acenando para você.
+C: Macério, é a diretora acenando para você.
 L: Ah. Todo mundo se comportando.
 
 ## scene morning_run | any
-C: Eu fui correr hoje de manhã, David.
+C: Eu fui correr hoje de manhã, Macério.
 L: Quanto?
 C: Mais ou menos o tamanho de uma especial.
 L: Exibida. Eu uma vez passei de carro na frente de uma academia.
 
 ## scene swap_places | any
-L: Ava, se a gente trocasse de lugar com os pilotos, quanto tempo a gente aguentaria?
+L: Thalita, se a gente trocasse de lugar com os pilotos, quanto tempo a gente aguentaria?
 C: Eu chegaria até a primeira curva.
 L: Eu, até o carro.
-C: Isso é honestidade, David.
+C: Isso é honestidade, Macério.
 
 ## scene kitchen_notes | any
-C: Comecei a usar notas em casa, David.
+C: Comecei a usar notas em casa, Macério.
 L: Tipo o quê?
 C: Corredor, direita três para a cozinha, chaleira, não corta.
-L: Ava, isso é genial.
+L: Thalita, isso é genial.
 
 ## scene nose_print | any
-C: David, tem uma marca na tela. Bem no meio.
+C: Macério, tem uma marca na tela. Bem no meio.
 L: Não é marca. É o meu nariz.
 C: Seu nariz?
 L: A última chegada foi muito emocionante.
 
 ## scene back_to_you | any
-L: Com você, Ava.
-C: David, era você que estava falando.
-L: Era? Então comigo. Obrigado, Ava.
+L: Com você, Thalita.
+C: Macério, era você que estava falando.
+L: Era? Então comigo. Obrigado, Thalita.
 
 ## scene favorite_word | any
-L: Ava, qual é a sua palavra favorita do rali?
+L: Thalita, qual é a sua palavra favorita do rali?
 C: Lombada. Quando o carro decola.
 L: A minha é "pé embaixo".
-C: Isso são duas palavras, David.
+C: Isso são duas palavras, Macério.
 L: Não se você falar rápido o bastante.
 
 ## scene minivan | any
-C: David, que carro você tem em casa?
+C: Macério, que carro você tem em casa?
 L: Uma minivan.
 C: Uma minivan?
 L: Ela é ótima na terra. Acho. Nunca testei.
 
 ## scene wash_the_car | any
-L: Alguém vai ter que lavar esse carro hoje à noite, Ava.
+L: Alguém vai ter que lavar esse carro hoje à noite, Thalita.
 C: Eu não.
 L: Eu não!
-C: Lento demais, David. É você.
+C: Lento demais, Macério. É você.
 
 ## scene new_headphones | any
-L: Ava, gostou do meu fone novo?
-C: É enorme, David.
+L: Thalita, gostou do meu fone novo?
+C: É enorme, Macério.
 L: É profissional.
 C: Você parece um piloto de avião em miniatura.
 
 ## scene the_bet | any
-L: Ava, aposto um café que alguém sai da estrada hoje.
-C: Isso não é aposta, David. É certeza.
+L: Thalita, aposto um café que alguém sai da estrada hoje.
+C: Isso não é aposta, Macério. É certeza.
 L: Então você me deve um café.
 C: Boa tentativa.
 
 ## scene gps | any
-C: David, como você veio hoje de manhã?
+C: Macério, como você veio hoje de manhã?
 L: Segui o GPS.
 C: Demorou quanto?
 L: Três horas. Era a dez minutos. Eu preciso de um navegador.
 
 ## scene fast_gloves | any
-L: Ava, isso aí são luvas de piloto?
-C: São só luvas, David. Está frio.
+L: Thalita, isso aí são luvas de piloto?
+C: São só luvas, Macério. Está frio.
 L: Elas parecem muito rápidas.
 C: Obrigada. São luvas muito rápidas.
 
 ## scene pizza_debate | any
-L: Abacaxi na pizza, Ava. Sim ou não?
-C: De jeito nenhum, David.
+L: Abacaxi na pizza, Thalita. Sim ou não?
+C: De jeito nenhum, Macério.
 L: Nossa. Achei que a gente era amigo.
 C: E somos. Por isso eu te falo a verdade.
 
 ## scene the_fly | any
-C: Tem uma mosca na cabine, David.
+C: Tem uma mosca na cabine, Macério.
 L: Onde?
 C: Acabou de pousar nas suas anotações.
 L: Então é a mosca mais bem informada do rali.
 
 ## scene pastis | any
-L: Ava, depois do programa, uma caipirinha?
-C: São onze da manhã, David.
+L: Thalita, depois do programa, uma caipirinha?
+C: São onze da manhã, Macério.
 L: Em algum lugar já é meio-dia.
 C: Nessa cabine, não.
 
 # ---- ninguém na especial
 ## scene quiet_out_there | studio
-L: Ficou tudo muito quieto lá fora, Ava.
-C: A calmaria antes da tempestade, David.
+L: Ficou tudo muito quieto lá fora, Thalita.
+C: A calmaria antes da tempestade, Macério.
 L: Ou todo mundo foi almoçar.
 C: Com certeza foi almoçar.
 
 ## scene crossword | studio
-L: Ava, você está fazendo palavra cruzada?
+L: Thalita, você está fazendo palavra cruzada?
 C: Só quando está calmo.
 L: Cinco letras, desliza na terra.
 C: Drift. Peraí, isso nem está aqui, está?
@@ -266,35 +266,35 @@ L: Não. Eu inventei.
 L: Estou vendo uma coisa que começa com A.
 C: Árvore.
 L: Como você sabia?
-C: David, é uma especial de rali. É sempre árvore.
+C: Macério, é uma especial de rali. É sempre árvore.
 
 ## scene split_dreams | studio
 C: Eu olhei tanto para esses tempos que vejo eles quando fecho os olhos.
-L: Com o que você sonha, Ava?
-C: Com parciais, David. Principalmente com parciais.
+L: Com o que você sonha, Thalita?
+C: Com parciais, Macério. Principalmente com parciais.
 
 # ---- um carro na especial
 ## scene codriver_says | car
 C: Fico imaginando o que o navegador está falando agora.
 L: Esquerda quatro, não corta, por favor não sai.
-C: Isso é praticamente o caderno inteiro, David.
+C: Isso é praticamente o caderno inteiro, Macério.
 
 ## scene no_radio | car
 L: Você acha que eles têm rádio lá dentro?
-C: David, é um carro de rali. Não tem rádio.
+C: Macério, é um carro de rali. Não tem rádio.
 L: Nenhuma música?
 C: O motor é a música.
 L: Tá, isso foi bonito.
 
 ## scene can_they_hear | car
-L: Você acha que eles ouvem a gente, Ava?
+L: Você acha que eles ouvem a gente, Thalita?
 C: Espero que não. Eles precisam se concentrar.
 L: Oi! Continuem assim!
-C: David, eles não te ouvem.
+C: Macério, eles não te ouvem.
 L: Eu gosto de pensar que sim.
 
 ## scene dont_blink | car
-C: Não pisca, David.
+C: Não pisca, Macério.
 L: Por quê?
 C: Você vai perder três curvas.
 L: Não pisco mais até o fim da especial. Meus olhos estão lacrimejando.
@@ -302,23 +302,23 @@ L: Não pisco mais até o fim da especial. Meus olhos estão lacrimejando.
 ## scene mirrors | car
 C: Você acha que eles olham no retrovisor?
 L: Só para ver se alguém está chegando.
-C: É contra o relógio, David. Não tem ninguém atrás.
+C: É contra o relógio, Macério. Não tem ninguém atrás.
 L: Por isso eles nunca olham!
 
 ## scene nervous_chair | car
-L: Estou mais nervoso que eles, Ava.
-C: Você está sentado numa poltrona confortável, David.
+L: Estou mais nervoso que eles, Thalita.
+C: Você está sentado numa poltrona confortável, Macério.
 L: É uma poltrona muito nervosa.
 
 ## scene corner_names | car
-C: Toda especial devia ter curvas com nome, David.
+C: Toda especial devia ter curvas com nome, Macério.
 L: Que nome você daria para a última?
 C: A Xícara de Chá.
 L: Por quê?
 C: Porque eles quase derramaram.
 
 ## scene backseat | car
-C: David, você está virando o volante na sua poltrona?
+C: Macério, você está virando o volante na sua poltrona?
 L: Não.
 C: Você se inclina em toda curva.
 L: Isso ajuda eles. Tenho certeza.
@@ -330,7 +330,7 @@ C: Gritei por dois quilômetros, depois ri por mais dois.
 L: Parece um dia perfeito.
 
 ## scene alarm_clock | car
-L: Escuta esse motor, Ava.
+L: Escuta esse motor, Thalita.
 C: Lindo, né?
 L: Eu colocaria de despertador.
 C: Você nunca mais ia se atrasar.

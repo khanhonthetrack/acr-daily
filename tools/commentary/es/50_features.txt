@@ -33,7 +33,7 @@ Actualmente a {GAP} del líder.
 ¡Ahora mismo, {GAP} por delante del líder!
 
 ## colour_gap_leader | colour | normal
-{GAP} del líder, David.
+{GAP} del líder, Tristán.
 {GAP} de la cabeza. Está a tiro.
 {GAP} por detrás. Necesitará una segunda mitad limpia.
 {GAP} del mejor tiempo. Esto no se ha acabado.
@@ -45,40 +45,40 @@ La diferencia es de {GAP}.
 {GAP} de desventaja. Creo que todavía queda velocidad ahí.
 
 ## resume_lead | lead | normal
-En fin, Ava, ¿dónde estábamos?
-Perdona, Ava, ¿qué decías?
-Vale, volvamos a lo nuestro. Sigue, Ava.
+En fin, Ximena, ¿dónde estábamos?
+Perdona, Ximena, ¿qué decías?
+Vale, volvamos a lo nuestro. Sigue, Ximena.
 A ver, ¿por dónde iba?
 En fin, como decía.
 ¿Dónde estábamos? Ah, sí.
-Perdona, Ava. Continúa.
+Perdona, Ximena. Continúa.
 Vale, falsa alarma. ¿Dónde estábamos?
 En fin, volvamos a lo importante.
 Bueno, perdona, sigue.
-Pues como te decía, Ava.
-Seguimos. ¿Dónde estábamos, Ava?
+Pues como te decía, Ximena.
+Seguimos. ¿Dónde estábamos, Ximena?
 Vale, solucionado. ¿Dónde estábamos?
-En fin. Ava, me estabas contando algo.
+En fin. Ximena, me estabas contando algo.
 Retomemos eso.
 Perdona, ¿a dónde quería llegar?
 
 ## resume_colour | colour | normal
 En fin, como decía.
 A ver, ¿por dónde iba? Ah, sí.
-Como te decía, David.
+Como te decía, Tristán.
 Volvamos a nuestra charla.
 ¿Dónde estábamos? Ah, sí.
 Bueno. Seguimos.
-En fin, David, antes de todo eso.
+En fin, Tristán, antes de todo eso.
 Entonces, ¿por dónde iba?
 Bueno, como decía.
 Vale, antes de que nos interrumpieran tan groseramente.
 En fin, estaba diciendo.
-Sigamos, David.
+Sigamos, Tristán.
 ¿Dónde lo habíamos dejado? Ah, claro.
 Como iba a decir.
 Bueno. Seguimos donde lo dejamos.
-Vale, ¿dónde estábamos, David?
+Vale, ¿dónde estábamos, Tristán?
 
 ## resume_reporter | reporter | normal
 En fin, ¿por dónde iba? ¡Ah, sí!
@@ -113,13 +113,13 @@ Puesto {RANK} en el mundo.
 ¡Un piloto del top diez del mundo! ¡Atentos!
 
 ## colour_fact_rank | colour | normal
-Número {RANK} del mundo, David. Sabe lo que hace.
+Número {RANK} del mundo, Tristán. Sabe lo que hace.
 Número {RANK} del ranking mundial. Muy respetable.
 Número {RANK} del mundo. A ver si pilota como tal.
-Número {RANK} del mundo, David. Detrás hay muchos buenos tramos.
+Número {RANK} del mundo, Tristán. Detrás hay muchos buenos tramos.
 Número {RANK} del mundo. Espero un tramo limpio.
 Número {RANK} del ranking, y subiendo, apuesto.
-Número {RANK} del mundo, David. Interesante de ver.
+Número {RANK} del mundo, Tristán. Interesante de ver.
 Puesto {RANK} en el mundo. Sólido.
 
 ## fact_country | lead | normal
@@ -135,11 +135,11 @@ Desde {COUNTRY}, y parece rápido.
 ¡Un gran aplauso para {COUNTRY}!
 
 ## colour_fact_country | colour | normal
-Representando a {COUNTRY}, David.
+Representando a {COUNTRY}, Tristán.
 Un piloto que corre por {COUNTRY}. Precioso.
 Corre por {COUNTRY}. Seguro que hay fans viéndolo en casa.
 Hay pilotos rápidos en el ranking que corren por {COUNTRY}.
-Con la bandera bien alta, por {COUNTRY}, David.
+Con la bandera bien alta, por {COUNTRY}, Tristán.
 Alguien está animando ahora mismo desde {COUNTRY}.
 
 ## fact_rating | lead | normal
@@ -159,12 +159,12 @@ Un veterano de {RACES} carreras.
 {RACES} carreras a sus espaldas.
 
 ## colour_fact_races | colour | normal
-{RACES} carreras, David. Eso es experiencia.
+{RACES} carreras, Tristán. Eso es experiencia.
 Ha disputado {RACES} carreras. Conoce bien estas dailies.
 {RACES} carreras en el historial. Se nota en las trazadas.
 {RACES} carreras. Son muchos tramos aprendidos.
 Con {RACES} carreras a sus espaldas, nada debería sorprenderle.
-{RACES} carreras, David. Un habitual.
+{RACES} carreras, Tristán. Un habitual.
 
 ## battle_ahead | lead | high
 ¡{GAP} de ventaja sobre otro coche en el tramo ahora mismo!
@@ -191,7 +191,7 @@ Con {RACES} carreras a sus espaldas, nada debería sorprenderle.
 ¡{GAP} por detrás en ese duelo!
 
 ## colour_battle | colour | normal
-Dos a la vez en el tramo, David. Esto es lo que me encanta.
+Dos a la vez en el tramo, Tristán. Esto es lo que me encanta.
 Una batalla contra el crono. Ninguno sabe lo cerca que está el otro.
 No se ven, pero el crono los ve a los dos.
 Es un duelo sin un solo adelantamiento.
@@ -199,7 +199,7 @@ Me encanta esto. Dos tramos, una pelea, y nadie en el mismo trozo de carretera.
 El más valiente en el último sector se lo lleva.
 Imagínate si lo supieran. Los dos encontrarían otra décima.
 Esto se va a decidir en el último kilómetro.
-Una auténtica pelea contra el cronómetro, David.
+Una auténtica pelea contra el cronómetro, Tristán.
 Dos pilotos, el mismo tramo, a un latido de distancia.
 
 ## radio_intro | reporter | high
@@ -211,7 +211,7 @@ Dos pilotos, el mismo tramo, a un latido de distancia.
 ¡Nos han mandado un mensaje de voz! ¡Escuchad, chicos!
 ¡Radio del equipo, en directo desde el tramo! ¡Vamos allá!
 ¡Esto es lo que dijeron por radio!
-¡Escucha este, David! ¡Su mensaje de radio!
+¡Escucha este, Tristán! ¡Su mensaje de radio!
 ¡Ponemos su mensaje! ¡Radio del equipo!
 ¡Me encanta este momento! ¡Aquí está su radio!
 ¡Han grabado algo para nosotros! ¡Aquí está!
@@ -245,24 +245,24 @@ Qué bonito de escuchar. De verdad.
 ¡Gracias! Gran mensaje.
 Me encanta oírlo con sus propias palabras.
 Se nota que lo han disfrutado.
-Eso es lo que hace especial el programa, David.
+Eso es lo que hace especial el programa, Tristán.
 Sincero y directo desde el coche. Me encanta.
 Gracias por tomaros el tiempo de mandarlo.
 Lo mejor del programa: las voces de los pilotos.
 
 ## welcome_ranked | lead | high
-¡Bienvenidos a ACR Daily TV, y es hora de ranked! ¡Soy David, Ava está aquí, y la sesión está en marcha!
+¡Bienvenidos a ACR Daily TV, y es hora de ranked! ¡Soy Tristán, Ximena está aquí, y la sesión está en marcha!
 ¡Hola y bienvenidos a una sesión ranked en ACR Daily TV! ¡Puntos de rating en juego, amigos!
 ¡Bienvenidos a todos! ¡Es ranked, un coche cada vez, cada tramo cuenta!
-¡Es una sesión ranked, y estamos en directo! ¡Soy David, con Ava, a ver quién sube en el ranking!
+¡Es una sesión ranked, y estamos en directo! ¡Soy Tristán, con Ximena, a ver quién sube en el ranking!
 ¡Bienvenidos al ranked en ACR Daily TV! ¡La cola está lista, los tramos también!
 ¡Hola, aficionados al rally! ¡Hay una sesión ranked en marcha, y seguiremos cada coche!
 ¡Bienvenidos! ¡Es ranked, es en directo, y el ranking mundial está a punto de moverse!
-¡Qué bien teneros con nosotros en una sesión ranked! ¡David y Ava, aquí en cada tramo!
+¡Qué bien teneros con nosotros en una sesión ranked! ¡Tristán y Ximena, aquí en cada tramo!
 ¡Bienvenidos al show del ranked! ¡Un piloto cada vez en el tramo, sin dónde esconderse!
 ¡Hola y bienvenidos! ¡Hora de la sesión ranked, y hoy el rating de alguien va a subir!
 ¡Es ranked en ACR Daily TV! ¡Poneos cómodos, a la sesión le quedan unos cuantos tramos!
-¡Bienvenidos a todos a una sesión ranked! ¡Soy David, esta es Ava, vamos allá!
+¡Bienvenidos a todos a una sesión ranked! ¡Soy Tristán, esta es Ximena, vamos allá!
 ¡El ranked está en directo! ¡Bienvenidos a ACR Daily TV, donde cada segundo son puntos de rating!
 ¡Bienvenidos a la sesión! ¡Un rally ranked completo, y estamos con vosotros hasta el final!
 ¡Hola a todos! ¡Hora de ranked, y los pilotos se ponen en fila uno a uno!
@@ -271,35 +271,35 @@ Lo mejor del programa: las voces de los pilotos.
 ## welcome_special | lead | high
 ¡Bienvenidos a un evento especial en ACR Daily TV! ¡Este es un poco diferente, amigos!
 ¡Hola y bienvenidos! ¡Hoy hay un evento especial, y no nos lo perderíamos por nada!
-¡Bienvenidos a todos a un evento muy especial! ¡Soy David, Ava está aquí, vamos allá!
+¡Bienvenidos a todos a un evento muy especial! ¡Soy Tristán, Ximena está aquí, vamos allá!
 ¡Es un evento especial en ACR Daily TV! ¡Algo diferente, algo divertido!
 ¡Bienvenidos al evento especial! ¡Poneos cómodos, esto va a estar bien!
 ¡Hola, aficionados al rally! ¡Un evento especial, en directo, y seguimos cada coche!
 ¡Bienvenidos! ¡Hora del evento especial, y los tramos nos esperan!
-¡Bienvenidos a la retransmisión del evento especial de ACR Daily TV! ¡David y Ava, hasta el final!
+¡Bienvenidos a la retransmisión del evento especial de ACR Daily TV! ¡Tristán y Ximena, hasta el final!
 ¡Es un evento especial, amigos! ¡A ver quién lo convierte en su día!
 ¡Hola y bienvenidos a un evento especial! ¡Uno de los grandes momentos del calendario!
 
 ## intro_ranked | colour | normal
-Gracias, David. Las sesiones ranked son mis favoritas. Presión de verdad, puntos de verdad.
+Gracias, Tristán. Las sesiones ranked son mis favoritas. Presión de verdad, puntos de verdad.
 Encantada de estar aquí. En ranked gana la regularidad en cada tramo.
-Gracias, David. Un coche cada vez, así que veremos cada tramo entero.
+Gracias, Tristán. Un coche cada vez, así que veremos cada tramo entero.
 Hola a todos. En ranked es donde el ranking mundial se mueve de verdad.
-Gracias, David. Una sesión limpia vale más que un tramo heroico, siempre.
+Gracias, Tristán. Una sesión limpia vale más que un tramo heroico, siempre.
 Encantada de estar aquí. He mirado la lista de inscritos, y el nivel es alto.
 Gracias. En una sesión ranked cuenta cada tramo. No hay tramos de relleno.
-Encantada, David. A ver quién gestiona mejor la presión.
-Gracias, David. La cola lo hace justo. Cada uno tiene el tramo para sí solo.
+Encantada, Tristán. A ver quién gestiona mejor la presión.
+Gracias, Tristán. La cola lo hace justo. Cada uno tiene el tramo para sí solo.
 Hola a todos. Aquí es donde se hacen las reputaciones.
 
 ## intro_special | colour | normal
-Gracias, David. Los eventos especiales siempre sacan lo mejor de la gente.
+Gracias, Tristán. Los eventos especiales siempre sacan lo mejor de la gente.
 Encantada de estar aquí. Un evento especial es la ocasión para otro tipo de héroe.
-Gracias, David. Me encantan. Puede pasar cualquier cosa.
+Gracias, Tristán. Me encantan. Puede pasar cualquier cosa.
 Hola a todos. Un evento especial merece un pilotaje especial.
 Gracias. Llevaba toda la semana esperando este.
-Encantada, David. Disfrutemos de este.
-Gracias, David. Los eventos especiales tienen su propio ambiente.
+Encantada, Tristán. Disfrutemos de este.
+Gracias, Tristán. Los eventos especiales tienen su propio ambiente.
 Hola a todos. Esto va a ser divertido de ver.
 
 ## studio_entry | lead | normal
@@ -317,13 +317,13 @@ Conozcamos a los pilotos de esta sesión.
 Aquí está el plantel, y es fuerte.
 
 ## colour_entry | colour | normal
-{COUNT} pilotos en esta sesión, David.
+{COUNT} pilotos en esta sesión, Tristán.
 {COUNT} en la lista de inscritos. Buen plantel.
 Toman parte {COUNT} pilotos. Todos quieren esos puntos.
-La parte alta de esa lista es muy fuerte, David.
+La parte alta de esa lista es muy fuerte, Tristán.
 Los favoritos sobre el papel están arriba, pero el ranked nunca es tan sencillo.
 Yo vigilaría a los pilotos de la mitad de la lista. Suelen sorprender.
-Hay nombres con mucha experiencia ahí, David.
+Hay nombres con mucha experiencia ahí, Tristán.
 También algunos debutantes en esta sesión. Qué bien.
 Sobre el papel está apretado arriba. En el tramo, ya veremos.
 Un plantel muy igualado. Podría decidirse por décimas.
@@ -343,7 +343,7 @@ La sesión hasta ahora. Echemos un vistazo.
 Así están todos en la general.
 
 ## colour_session | colour | normal
-Está apretado en cabeza de la sesión, David.
+Está apretado en cabeza de la sesión, Tristán.
 La regularidad está dando sus frutos en esta clasificación.
 Un solo tramo limpio puede cambiarlo todo en esta tabla.
 El líder tiene margen, pero quedan tramos.
@@ -352,7 +352,7 @@ Eso es lo que se consigue siendo limpio en cada tramo.
 Ya hay diferencias grandes. Los tramos castigan.
 Creo que el próximo tramo va a decidir mucho.
 Los de arriba todavía no han cometido ningún error.
-En una sesión entera cuenta cada segundo, David.
+En una sesión entera cuenta cada segundo, Tristán.
 
 ## ranked_stage | lead | high
 ¡Y pasamos al tramo número {STAGE} de la sesión!
@@ -377,7 +377,7 @@ En una sesión entera cuenta cada segundo, David.
 ¡El último tramo de la sesión, y todo está abierto!
 
 ## colour_ranked_stage | colour | normal
-Otro tramo, otro desafío, David.
+Otro tramo, otro desafío, Tristán.
 Este tramo premia a los valientes, creo.
 Los tiempos aquí podrían ser muy distintos.
 Nadie lo ha corrido todavía hoy. Una carretera nueva.
@@ -401,7 +401,7 @@ Este premia un tramo limpio y paciente.
 ¡La sesión ha terminado! ¡Qué día de rally!
 
 ## colour_ranked_over | colour | normal
-Qué sesión, David. La regularidad en cabeza ha sido extraordinaria.
+Qué sesión, Tristán. La regularidad en cabeza ha sido extraordinaria.
 Un gran evento. Cada tramo ha tenido su historia.
 Ha sido duro para todos. Enhorabuena a todos.
 El ranking mundial va a verse un poco distinto después de esto.
@@ -410,7 +410,7 @@ Momentos brillantes, momentos dolorosos. Eso es el ranked.
 Me ha encantado. Presión de verdad, del primer coche al último.
 Un resultado merecido. El más rápido en todos los tramos.
 Cada piloto que ha terminado puede estar orgulloso.
-Por eso las sesiones ranked son tan especiales, David.
+Por eso las sesiones ranked son tan especiales, Tristán.
 
 ## ranked_winner | lead | high
 ¡Y nuestro ganador de la sesión está en lo más alto de la clasificación! ¡Enhorabuena!
@@ -425,7 +425,7 @@ Gracias a todos por acompañarnos en esta sesión.
 Esto es todo en esta sesión. Gracias por vernos, amigos.
 Gracias a cada piloto que ha participado. Nos vemos en la próxima sesión.
 Gracias por vernos. La próxima sesión ranked no está lejos.
-Esta ha sido la sesión. David y Ava os dan las gracias por vernos.
+Esta ha sido la sesión. Tristán y Ximena os dan las gracias por vernos.
 Gracias a todos. Qué sesión.
 Hasta la próxima, aficionados al rally. Gracias por vernos.
 Esto es todo por nuestra parte en esta sesión. Cuidaos.

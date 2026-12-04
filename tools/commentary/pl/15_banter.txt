@@ -1,21 +1,21 @@
-# Małe rozmowy Davida (L) i Avy (C) w spokojnych chwilach. „## scene <id> | <kiedy>”.
-# David jest z Krakowa (obwarzanek, „na polu”), Ava z Warszawy (precel, „na dworze”, herbata).
+# Małe rozmowy Marka (L) i Zofii (C) w spokojnych chwilach. „## scene <id> | <kiedy>”.
+# Marek jest z Krakowa (obwarzanek, „na polu”), Zofia z Warszawy (precel, „na dworze”, herbata).
 
 # ---- w każdej chwili
 ## scene tea_or_coffee | any
-C: Davidzie, wypiłeś moją herbatę?
+C: Marku, wypiłeś moją herbatę?
 L: Twoją herbatę? Myślałem, że to moja kawa.
-C: Było w niej bardzo dużo mleka, Davidzie.
+C: Było w niej bardzo dużo mleka, Marku.
 L: To wyjaśnia minę, którą zrobiłem. W każdym razie!
 
 ## scene cookies | any
-L: Avo, podasz mi obwarzanka?
-C: Precla, Davidzie.
+L: Zosiu, podasz mi obwarzanka?
+C: Precla, Marku.
 L: Obwarzanka, i jest pyszny.
 C: Dobrze. Ale liczę.
 
 ## scene football | any
-L: Widziałaś wczoraj mecz, Avo?
+L: Widziałaś wczoraj mecz, Zosiu?
 C: Tak, i nie chcę o tym rozmawiać.
 L: Aż tak źle?
 C: Gorzej. Wracajmy do rajdu.
@@ -23,96 +23,96 @@ C: Gorzej. Wracajmy do rajdu.
 ## scene cold_booth | any
 C: Czy to tylko ja, czy w tej kabinie jest lodowato?
 L: Ogrzewanie padło dziś rano. Nie chciałem cię martwić.
-C: Davidzie!
+C: Marku!
 L: Potraktuj to jako solidarność z sędziami trasy.
 
 ## scene too_loud | any
-L: Avo, dobrze mnie słyszysz?
-C: Doskonale, Davidzie. Nawet za dobrze.
+L: Zosiu, dobrze mnie słyszysz?
+C: Doskonale, Marku. Nawet za dobrze.
 L: Przepraszam. Daję się ponieść.
 C: Zauważyliśmy.
 
 ## scene emergency_sandwich | any
-C: Davidzie, czy to kanapka pod twoim biurkiem?
+C: Marku, czy to kanapka pod twoim biurkiem?
 L: To na wypadek awarii.
 C: Jaka awaria wymaga kanapki?
-L: Długi odcinek, Avo. Bardzo długi odcinek.
+L: Długi odcinek, Zosiu. Bardzo długi odcinek.
 
 ## scene gravel_vacation | any
-L: Myślę w tym roku o rajdowych wakacjach, Avo.
+L: Myślę w tym roku o rajdowych wakacjach, Zosiu.
 C: Rajdowe wakacje? Gdzie?
 L: Gdziekolwiek, byle był szuter.
-C: Bardzo romantyczne, Davidzie.
+C: Bardzo romantyczne, Marku.
 
 ## scene driving_test | any
-C: Davidzie, zdałeś prawo jazdy za pierwszym razem?
+C: Marku, zdałeś prawo jazdy za pierwszym razem?
 L: Za trzecim. Pierwsi dwaj egzaminatorzy byli bardzo surowi.
 C: Co się stało?
 L: Możliwe, że zaciągnąłem ręczny na parkingu. Idźmy dalej!
 
 ## scene singing | any
-L: Avo, śpiewałaś dziś rano na parkingu.
+L: Zosiu, śpiewałaś dziś rano na parkingu.
 C: Nieprawda.
 L: Prawda. Było bardzo ładnie.
-C: Nigdy więcej o tym nie rozmawiamy, Davidzie.
+C: Nigdy więcej o tym nie rozmawiamy, Marku.
 
 ## scene handwriting | any
-L: Avo, nie mogę odczytać twojego pisma.
+L: Zosiu, nie mogę odczytać twojego pisma.
 C: Tu jest napisane: najlepszy czas do tej pory.
 L: Wygląda jak lista zakupów.
 C: No cóż, jest na odwrocie listy zakupów.
 
 ## scene viewer_letter | any
-L: Dostaliśmy list od widza, Avo.
+L: Dostaliśmy list od widza, Zosiu.
 C: Och, jak miło. Co pisze?
 L: Pisze: mniej gadania, więcej rajdu.
 C: Uczciwie. Wracamy do akcji!
 
 ## scene mom_watching | any
-L: Moja mama dziś ogląda, Avo.
-C: Dzień dobry, mamo Davida!
+L: Moja mama dziś ogląda, Zosiu.
+C: Dzień dobry, mamo Marka!
 L: Mówi, że jesteś jej ulubienicą.
 C: Ma bardzo dobry gust.
 
 ## scene bright_jacket | any
-C: Nowa kurtka, Davidzie?
+C: Nowa kurtka, Marku?
 L: Zauważyłaś! Podoba ci się?
 C: Jest bardzo... rzucająca się w oczy.
 L: Sędziowie widzą mnie z kosmosu. O to chodzi.
 
 ## scene second_lunch | any
-L: Avo, co dziś na obiad?
-C: Jedliśmy godzinę temu, Davidzie.
+L: Zosiu, co dziś na obiad?
+C: Jedliśmy godzinę temu, Marku.
 L: Serio? To musiało być śniadanie.
 C: Zjadłeś dwa.
 
 ## scene five_am | any
-L: Wstałem dziś o piątej, żeby tu być, Avo.
+L: Wstałem dziś o piątej, żeby tu być, Zosiu.
 C: O piątej? Czemu?
 L: Byłem zbyt podekscytowany, żeby spać.
-C: Biedny David.
+C: Biedny Marek.
 
 ## scene kettle | any
-L: Avo, jak długo już jesteśmy na antenie?
+L: Zosiu, jak długo już jesteśmy na antenie?
 C: Na tyle długo, że potrzebuję kolejnej herbaty.
 L: Nastawię czajnik.
-C: Ty nie umiesz obsługiwać czajnika, Davidzie.
+C: Ty nie umiesz obsługiwać czajnika, Marku.
 
 ## scene accent | any
-L: Avo, ładnie dziś na polu, co?
-C: Na dworze, Davidzie. Na dworze.
+L: Zosiu, ładnie dziś na polu, co?
+C: Na dworze, Marku. Na dworze.
 L: U nas w Krakowie jest na polu.
 C: No cóż, tu jesteś w mojej kabinie.
-L: Naszej kabinie, Avo. Naszej kabinie.
+L: Naszej kabinie, Zosiu. Naszej kabinie.
 
 ## scene joke_school | any
-L: Avo, czemu auto rajdowe wróciło do szkoły?
+L: Zosiu, czemu auto rajdowe wróciło do szkoły?
 C: No dawaj.
 L: Żeby nauczyć się czytać opis.
-C: To słabe, Davidzie. Naprawdę słabe.
+C: To słabe, Marku. Naprawdę słabe.
 
 ## scene joke_codriver | any
-C: Davidzie, mam coś dla ciebie. Jak nazywa się auto rajdowe, które nie przestaje gadać?
+C: Marku, mam coś dla ciebie. Jak nazywa się auto rajdowe, które nie przestaje gadać?
 L: Nie wiem. Jak?
 C: Pilot.
 L: Ha! Niech cię nie usłyszą.
@@ -124,140 +124,140 @@ C: Nadałeś imię roślinie?
 L: Uspokaja mnie na dużych odcinkach.
 
 ## scene warmup_music | any
-L: Avo, czego słuchasz przed programem?
+L: Zosiu, czego słuchasz przed programem?
 C: Czegoś spokojnego. Zwykle klasyki.
 L: Ja słucham silników rajdowych. W kółko.
 C: No jasne.
 
 ## scene sunglasses | any
-C: Davidzie, czemu masz okulary przeciwsłoneczne w środku?
+C: Marku, czemu masz okulary przeciwsłoneczne w środku?
 L: Klasyfikacja bardzo świeci.
-C: To jest ekran, Davidzie.
+C: To jest ekran, Marku.
 L: Bardzo jasny ekran.
 
 ## scene first_job | any
-L: Avo, jaka była twoja pierwsza praca przy rajdach?
+L: Zosiu, jaka była twoja pierwsza praca przy rajdach?
 C: Trzymanie stopera na polu. W deszczu.
 L: Na polu! Widzisz? Nawet ty tak mówisz.
-C: Każdy gdzieś zaczyna, Davidzie.
+C: Każdy gdzieś zaczyna, Marku.
 
 ## scene snack_drawer | any
-C: Davidzie, czemu moja szuflada jest pełna chipsów?
+C: Marku, czemu moja szuflada jest pełna chipsów?
 L: Teraz to moja szuflada.
 C: Od kiedy?
 L: Odkąd moja jest pełna.
 
 ## scene my_cake | any
-L: Ktoś ma urodziny, Avo? W kuchni stoi ciasto.
-C: To moje ciasto, Davidzie.
+L: Ktoś ma urodziny, Zosiu? W kuchni stoi ciasto.
+C: To moje ciasto, Marku.
 L: Masz urodziny?
 C: Nie. To po prostu moje ciasto. Ręce precz.
 
 ## scene the_director | any
-C: Davidzie, wibruje ci telefon.
+C: Marku, wibruje ci telefon.
 L: Zostaw. To pewnie realizatorka.
-C: Davidzie, to realizatorka do ciebie macha.
+C: Marku, to realizatorka do ciebie macha.
 L: Aha. Wszyscy grzecznie.
 
 ## scene morning_run | any
-C: Byłam dziś rano pobiegać, Davidzie.
+C: Byłam dziś rano pobiegać, Marku.
 L: Ile?
 C: Mniej więcej długość odcinka.
 L: Szpanerka. Ja raz przejechałem autem obok siłowni.
 
 ## scene swap_places | any
-L: Avo, gdybyśmy zamienili się z kierowcami, ile byśmy wytrzymali?
+L: Zosiu, gdybyśmy zamienili się z kierowcami, ile byśmy wytrzymali?
 C: Ja dojechałabym do pierwszego zakrętu.
 L: Ja do auta.
-C: To uczciwe, Davidzie.
+C: To uczciwe, Marku.
 
 ## scene kitchen_notes | any
-C: Zaczęłam używać opisu w domu, Davidzie.
+C: Zaczęłam używać opisu w domu, Marku.
 L: Na przykład?
 C: Korytarz, prawy trzy do kuchni, czajnik, nie tnij.
-L: Avo, to genialne.
+L: Zosiu, to genialne.
 
 ## scene nose_print | any
-C: Davidzie, na ekranie jest ślad. Na samym środku.
+C: Marku, na ekranie jest ślad. Na samym środku.
 L: To nie ślad. To mój nos.
 C: Twój nos?
 L: Ostatni finisz był bardzo emocjonujący.
 
 ## scene back_to_you | any
-L: Oddaję ci głos, Avo.
-C: Davidzie, to ty mówiłeś.
-L: Tak? To oddaję sobie. Dzięki, Avo.
+L: Oddaję ci głos, Zosiu.
+C: Marku, to ty mówiłeś.
+L: Tak? To oddaję sobie. Dzięki, Zosiu.
 
 ## scene favorite_word | any
-L: Avo, jakie jest twoje ulubione rajdowe słowo?
+L: Zosiu, jakie jest twoje ulubione rajdowe słowo?
 C: Hopa. Kiedy auto odlatuje na garbie.
 L: Moje to „do dechy”.
-C: To dwa słowa, Davidzie.
+C: To dwa słowa, Marku.
 L: Nie, jeśli powiesz je wystarczająco szybko.
 
 ## scene minivan | any
-C: Davidzie, czym jeździsz na co dzień?
+C: Marku, czym jeździsz na co dzień?
 L: Minivanem.
 C: Minivanem?
 L: Jest świetny na szutrze. Tak sądzę. Nigdy nie próbowałem.
 
 ## scene wash_the_car | any
-L: Ktoś musi dziś wieczorem umyć to auto, Avo.
+L: Ktoś musi dziś wieczorem umyć to auto, Zosiu.
 C: Nie ja.
 L: Nie ja!
-C: Za wolno, Davidzie. Ty.
+C: Za wolno, Marku. Ty.
 
 ## scene new_headphones | any
-L: Avo, podobają ci się moje nowe słuchawki?
-C: Są ogromne, Davidzie.
+L: Zosiu, podobają ci się moje nowe słuchawki?
+C: Są ogromne, Marku.
 L: Są profesjonalne.
 C: Wyglądasz jak malutki pilot samolotu.
 
 ## scene the_bet | any
-L: Avo, zakład o kawę, że ktoś dziś wyleci z drogi.
-C: To nie zakład, Davidzie. To pewność.
+L: Zosiu, zakład o kawę, że ktoś dziś wyleci z drogi.
+C: To nie zakład, Marku. To pewność.
 L: To jesteś mi winna kawę.
 C: Niezła próba.
 
 ## scene gps | any
-C: Davidzie, jak dziś rano tu dotarłeś?
+C: Marku, jak dziś rano tu dotarłeś?
 L: Jechałem za nawigacją.
 C: Ile ci to zajęło?
 L: Trzy godziny. To było dziesięć minut stąd. Potrzebuję pilota.
 
 ## scene fast_gloves | any
-L: Avo, to są rękawice wyścigowe?
-C: To zwykłe rękawiczki, Davidzie. Jest zimno.
+L: Zosiu, to są rękawice wyścigowe?
+C: To zwykłe rękawiczki, Marku. Jest zimno.
 L: Wyglądają na bardzo szybkie.
 C: Dzięki. To bardzo szybkie rękawiczki.
 
 ## scene pizza_debate | any
-L: Ananas na pizzy, Avo. Tak czy nie?
-C: Absolutnie nie, Davidzie.
+L: Ananas na pizzy, Zosiu. Tak czy nie?
+C: Absolutnie nie, Marku.
 L: Ojej. Myślałem, że jesteśmy przyjaciółmi.
 C: Jesteśmy. Dlatego mówię ci prawdę.
 
 ## scene the_fly | any
-C: W kabinie jest mucha, Davidzie.
+C: W kabinie jest mucha, Marku.
 L: Gdzie?
 C: Właśnie usiadła na twoich notatkach.
 L: To najlepiej poinformowana mucha w całym rajdzie.
 
 ## scene pastis | any
-L: Avo, po programie, kieliszek nalewki?
-C: Jest jedenasta rano, Davidzie.
+L: Zosiu, po programie, kieliszek nalewki?
+C: Jest jedenasta rano, Marku.
 L: Gdzieś na świecie jest już wieczór.
 C: Nie w tej kabinie.
 
 # ---- nikogo na odcinku
 ## scene quiet_out_there | studio
-L: Zrobiło się tam bardzo cicho, Avo.
-C: Cisza przed burzą, Davidzie.
+L: Zrobiło się tam bardzo cicho, Zosiu.
+C: Cisza przed burzą, Marku.
 L: Albo wszyscy są na obiedzie.
 C: Pewnie na obiedzie.
 
 ## scene crossword | studio
-L: Avo, rozwiązujesz krzyżówkę?
+L: Zosiu, rozwiązujesz krzyżówkę?
 C: Tylko jak jest spokojnie.
 L: Pięć liter, ślizga się po szutrze.
 C: Drift. Chwila, tego tu w ogóle nie ma, prawda?
@@ -267,35 +267,35 @@ L: Nie. Wymyśliłem.
 L: Widzę coś na literę D.
 C: Drzewo.
 L: Skąd wiedziałaś?
-C: Davidzie, to odcinek rajdowy. Zawsze jest drzewo.
+C: Marku, to odcinek rajdowy. Zawsze jest drzewo.
 
 ## scene split_dreams | studio
 C: Tak długo patrzyłam na te czasy, że widzę je, jak zamykam oczy.
-L: O czym śnisz, Avo?
-C: O międzyczasach, Davidzie. Głównie o międzyczasach.
+L: O czym śnisz, Zosiu?
+C: O międzyczasach, Marku. Głównie o międzyczasach.
 
 # ---- auto na odcinku
 ## scene codriver_says | car
 C: Ciekawe, co pilot teraz mówi.
 L: Lewy cztery, nie tnij, proszę, nie wypadnij.
-C: To w zasadzie cały opis, Davidzie.
+C: To w zasadzie cały opis, Marku.
 
 ## scene no_radio | car
 L: Myślisz, że mają tam w środku radio?
-C: Davidzie, to auto rajdowe. Nie ma radia.
+C: Marku, to auto rajdowe. Nie ma radia.
 L: W ogóle żadnej muzyki?
 C: Silnik to muzyka.
 L: Dobra, to było piękne.
 
 ## scene can_they_hear | car
-L: Myślisz, że nas słyszą, Avo?
+L: Myślisz, że nas słyszą, Zosiu?
 C: Mam nadzieję, że nie. Muszą się skupić.
 L: Cześć! Tak trzymać!
-C: Davidzie, oni cię nie słyszą.
+C: Marku, oni cię nie słyszą.
 L: Lubię myśleć, że słyszą.
 
 ## scene dont_blink | car
-C: Nie mrugaj, Davidzie.
+C: Nie mrugaj, Marku.
 L: Czemu?
 C: Przegapisz trzy zakręty.
 L: Nie mrugam do końca odcinka. Łzawią mi oczy.
@@ -303,23 +303,23 @@ L: Nie mrugam do końca odcinka. Łzawią mi oczy.
 ## scene mirrors | car
 C: Myślisz, że patrzą w lusterka?
 L: Tylko żeby sprawdzić, czy nikt ich nie dogania.
-C: To jazda na czas, Davidzie. Nikogo za nimi nie ma.
+C: To jazda na czas, Marku. Nikogo za nimi nie ma.
 L: Dlatego nigdy nie patrzą!
 
 ## scene nervous_chair | car
-L: Jestem bardziej zdenerwowany niż oni, Avo.
-C: Siedzisz w wygodnym fotelu, Davidzie.
+L: Jestem bardziej zdenerwowany niż oni, Zosiu.
+C: Siedzisz w wygodnym fotelu, Marku.
 L: To bardzo nerwowy fotel.
 
 ## scene corner_names | car
-C: Każdy odcinek powinien mieć zakręty z nazwami, Davidzie.
+C: Każdy odcinek powinien mieć zakręty z nazwami, Marku.
 L: Jak nazwałabyś ostatni?
 C: Filiżanka.
 L: Dlaczego?
 C: Bo prawie się wylali.
 
 ## scene backseat | car
-C: Davidzie, kręcisz kierownicą w fotelu?
+C: Marku, kręcisz kierownicą w fotelu?
 L: Nie.
 C: Wychylasz się w każdy zakręt.
 L: To im pomaga. Jestem pewien.
@@ -331,7 +331,7 @@ C: Krzyczałam przez dwa kilometry, a potem śmiałam się przez kolejne dwa.
 L: Brzmi jak idealny dzień.
 
 ## scene alarm_clock | car
-L: Posłuchaj tego silnika, Avo.
+L: Posłuchaj tego silnika, Zosiu.
 C: Piękny, prawda?
 L: Ustawiłbym go jako budzik.
 C: Już nigdy byś się nie spóźnił.

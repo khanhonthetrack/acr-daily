@@ -1,5 +1,5 @@
 # Czasy mówione na głos ({TIME}: czas, {GAP}: różnica, {CLOCK}: godzina), powtórki w TV, reporterka przy trasie i
-# ankieta kierowców. David (lead), Ava (colour; David mówi do niej „Avo”).
+# ankieta kierowców. Marek (lead), Zofia (colour; Marek mówi do niej „Zosiu”).
 
 ## finish_time | lead | high
 Zatrzymują zegar na {TIME}!
@@ -19,14 +19,14 @@ Czas oficjalny: {TIME}!
 {TIME} na takim odcinku. Szacunek!
 
 ## colour_finish_time | colour | normal
-{TIME}. Solidny występ, Davidzie.
+{TIME}. Solidny występ, Marku.
 {TIME}. Nie idealnie, ale bardzo przyzwoicie.
 Spojrzą na te {TIME} i pomyślą, że było stać ich na więcej.
 {TIME} na tym odcinku. Podpisałabym się pod tym.
 {TIME}. Czysto, choć nie spektakularnie.
 {TIME}. To nagroda za utrzymanie się na drodze.
 {TIME}. Jest tam kilka dziesiątych, które będą chcieli odzyskać.
-{TIME}, Davidzie. Z większości będą zadowoleni.
+{TIME}, Marku. Z większości będą zadowoleni.
 {TIME}. Czas z dużym zaangażowaniem.
 No to {TIME}. Zobaczmy, kto to pobije.
 {TIME}. Tak wygląda czysty przejazd.
@@ -57,7 +57,7 @@ O {GAP} wolniej tutaj. To jeszcze nie koniec.
 {GAP} straty. Dawaj, naciskaj!
 
 ## colour_split_up | colour | high
-{GAP} przewagi, Davidzie. To bardzo poważne tempo.
+{GAP} przewagi, Marku. To bardzo poważne tempo.
 {GAP} z przodu. Niosą ogromną prędkość.
 {GAP} znalezione. Skąd to się bierze?
 {GAP} przewagi. Jeśli to utrzymają, to nowy wzorzec.
@@ -68,14 +68,14 @@ O {GAP} szybciej. Jak dotąd każdy zakręt idealny.
 {GAP}. To jest to zaangażowanie, o którym mówiliśmy.
 
 ## colour_split_down | colour | normal
-{GAP} straty, Davidzie. To nie koniec świata.
+{GAP} straty, Marku. To nie koniec świata.
 {GAP} straty. Jadą ostrożnie, tak myślę.
 {GAP}. Może mały błąd.
 {GAP} straty. Druga połowa bardziej im pasuje.
 {GAP}. Za ostrożnie w pierwszej części.
 {GAP} straty. Na tak długim odcinku to nie dramat.
 {GAP} straty. Chyba za mocno zwolnili w kilku zakrętach.
-{GAP}, Davidzie. Potrzebują idealnej końcówki.
+{GAP}, Marku. Potrzebują idealnej końcówki.
 {GAP} straty. Wciąż w grze.
 
 ## leader_time | lead | normal
@@ -90,19 +90,19 @@ Najszybszy przejazd dnia: {TIME}.
 {TIME}. Czy ktoś pojedzie szybciej?
 
 ## colour_leader_time | colour | normal
-{TIME} na prowadzeniu, Davidzie. Bardzo szybki przejazd.
+{TIME} na prowadzeniu, Marku. Bardzo szybki przejazd.
 Najlepszy czas to {TIME}. Nie jestem pewna, czy dziś padnie.
 {TIME}. Czas bez żadnego błędu.
 {TIME} to cel. Trzeba odważnego przejazdu, żeby to pobić.
 {TIME}. Patrzę na sektory: wszędzie czysto.
-{TIME}, Davidzie. Trudno będzie się do tego zbliżyć.
+{TIME}, Marku. Trudno będzie się do tego zbliżyć.
 {TIME}. Wzorzec dla wszystkich na dziś.
 
 ## clock_now | lead | normal
 Tu w kabinie jest {CLOCK}, a my dalej nadajemy!
 U mnie na zegarku {CLOCK}, a rajdu jeszcze mnóstwo!
 Dla tych, którzy właśnie dołączyli: jest {CLOCK}, a my na żywo w ACR Daily!
-Jest {CLOCK}. Czwarta kawa, Avo?
+Jest {CLOCK}. Czwarta kawa, Zosiu?
 Jest {CLOCK}, a odcinek wciąż otwarty!
 Jest {CLOCK}. Czas leci, kiedy się ogląda rajdy!
 Jest {CLOCK}, a akcja trwa!
@@ -111,7 +111,7 @@ Jest {CLOCK}, kochani. Dzięki, że jesteście z nami!
 Rzut oka na zegarek: {CLOCK}. Idealna pora na rajd!
 
 ## colour_clock_now | colour | normal
-Jest {CLOCK}, Davidzie. Siedzimy tu już dłuższą chwilę.
+Jest {CLOCK}, Marku. Siedzimy tu już dłuższą chwilę.
 Już {CLOCK}. Gdzie się podział ten czas?
 Jest {CLOCK}. Powinnam była wziąć kanapkę.
 U mnie {CLOCK}. Wciąż jest czas na dzisiejsze daily.
@@ -120,36 +120,36 @@ Dla tych w domu: jest {CLOCK}. Jeszcze zdążycie z własnym przejazdem.
 Jest {CLOCK}, a klasyfikacja wciąż się zmienia.
 
 ## scene the_target | studio
-L: Avo, jaki jest dziś czas do pobicia?
-C: {TIME}, Davidzie.
+L: Zosiu, jaki jest dziś czas do pobicia?
+C: {TIME}, Marku.
 L: Da się go pobić?
 C: Wszystko da się pobić. Ten potrzebuje po prostu idealnego przejazdu.
 
 ## scene what_time_is_it | any
-C: Davidzie, która godzina?
+C: Marku, która godzina?
 L: Jest {CLOCK}.
 C: To znaczy, że za długo patrzę, jak pijesz kawę.
 L: I nie zamierzam przestać!
 
 ## scene gap_talk | car
-L: Ile wynosiła różnica na ostatnim pomiarze, Avo?
+L: Ile wynosiła różnica na ostatnim pomiarze, Zosiu?
 C: {GAP}.
 L: Mogą to odwrócić?
 C: Na tym odcinku? Działy się już dziwniejsze rzeczy.
 
 ## scene milliseconds | studio
-L: Avo, ile to jest tysięczna sekundy na odcinku?
+L: Zosiu, ile to jest tysięczna sekundy na odcinku?
 C: Mniej więcej trzy centymetry przy pełnej prędkości.
 L: Trzy centymetry!
 C: Właśnie. Najlepszy czas to {TIME}. Liczy się każdy centymetr.
 
 ## scene late_shift | studio
-L: Jest {CLOCK}, Avo. Kto jeszcze jeździ o tej porze?
-C: Ludzie od rajdów, Davidzie. Oni nigdy nie śpią.
+L: Jest {CLOCK}, Zosiu. Kto jeszcze jeździ o tej porze?
+C: Ludzie od rajdów, Marku. Oni nigdy nie śpią.
 L: My, jak widać, też nie.
 
 ## scene tenths | car
-C: Ludzie nie zdają sobie sprawy, jak małe są różnice, Davidzie.
+C: Ludzie nie zdają sobie sprawy, jak małe są różnice, Marku.
 L: Dziesiąte części sekundy!
 C: Ostatnia różnica to {GAP}. Dwa zakręty, nic więcej.
 L: Dwa zakręty i mnóstwo odwagi.
@@ -249,16 +249,16 @@ Patrzcie na wyjście z tego zakrętu. Tu jest czas.
 
 # ---- reporterka przy trasie; ankieta kierowców
 ## reporter_call | lead | high
-Przenosimy się na trasę, nasz reporter ma wieści!
-Łączymy się z naszym reporterem na odcinku!
-Nasz reporter rozmawiał z kierowcami. Posłuchajmy!
+Przenosimy się na trasę, nasza reporterka ma wieści!
+Łączymy się z naszą reporterką na odcinku!
+Nasza reporterka rozmawiała z kierowcami. Posłuchajmy!
 Oddaję głos trasie! Co tam masz dla nas?
 Na żywo z pobocza!
-Nasz reporter czeka na odcinku. Proszę!
+Nasza reporterka czeka na odcinku. Proszę!
 Posłuchajmy, co się dzieje na odcinku!
-Nasz reporter złapał jednego z kierowców. Proszę!
+Nasza reporterka złapała jednego z kierowców. Proszę!
 Wieści z odcinka! Łączymy się od razu!
-Na pobocze, gdzie nasz reporter stoi z kibicami!
+Na pobocze, gdzie nasza reporterka stoi z kibicami!
 Zobaczmy, co mówią kierowcy! Oddaję głos trasie!
 
 ## reporter_thanks | lead | normal
@@ -283,7 +283,7 @@ Kierowcy przemówili! Oto ankieta!
 Czas na ankietę kierowców!
 
 ## poll_talk | colour | normal
-Ciekawe. Nie spodziewałam się tego, Davidzie.
+Ciekawe. Nie spodziewałam się tego, Marku.
 Mniej więcej tak, jak myślałam.
 Szczere odpowiedzi. Lubię to.
 Jest wyraźny faworyt, prawda?

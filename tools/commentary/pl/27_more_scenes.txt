@@ -1,44 +1,44 @@
 # Jeszcze więcej rozmów: dłuższe pogawędki z kabiny, miejsca, pogoda, auta i powracające żarty.
 
 ## scene first_rally | any
-L: Avo, pamiętasz pierwszy rajd, jaki widziałaś?
+L: Zosiu, pamiętasz pierwszy rajd, jaki widziałaś?
 C: W deszczu, na zboczu, z kanapką z serem.
 L: Brzmi okropnie.
 C: To był najpiękniejszy dzień w moim życiu.
 L: Kanapka czy rajd?
-C: Jedno i drugie, Davidzie.
+C: Jedno i drugie, Marku.
 
 ## scene dream_stage | any
-C: Davidzie, gdybyś mógł pojechać dowolny odcinek na świecie?
+C: Marku, gdybyś mógł pojechać dowolny odcinek na świecie?
 L: Coś ze skokami. Mnóstwem skoków.
 C: Czyli Finlandia.
 L: Finlandia! A potem sauna.
 C: Widzę, że już o tym myślałeś.
-L: Codziennie, Avo.
+L: Codziennie, Zosiu.
 
 ## scene co_driver_test | any
-C: Davidzie, byłbyś dobrym pilotem?
+C: Marku, byłbyś dobrym pilotem?
 L: Umiem czytać!
 C: Przy stu pięćdziesięciu, w lesie, do góry nogami?
 L: Umiem czytać powoli.
 C: Czyli nie.
 
 ## scene booth_snacks | any
-L: Jaka jest najlepsza przekąska w kabinie, Avo?
+L: Jaka jest najlepsza przekąska w kabinie, Zosiu?
 C: Paluszki. Nie kruszą się na opis.
 L: Ja jestem od chipsów.
 C: Wiem. Słyszę.
 L: Chrupanie to część atmosfery!
 
 ## scene weather_forecast | any
-C: Sprawdziłeś dziś prognozę, Davidzie?
+C: Sprawdziłeś dziś prognozę, Marku?
 L: Wyjrzałem przez okno.
 C: To nie jest prognoza.
 L: To bardzo lokalna prognoza.
-C: To okno, Davidzie.
+C: To okno, Marku.
 
 ## scene rally_school | any
-L: Avo, byłaś kiedyś w szkole jazdy rajdowej?
+L: Zosiu, byłaś kiedyś w szkole jazdy rajdowej?
 C: Raz. Obróciłam się w pierwszym zakręcie.
 L: I co dalej?
 C: Dalej obróciłam się też w drugim.
@@ -46,20 +46,20 @@ L: Przynajmniej konsekwentnie!
 C: Tak powiedział instruktor.
 
 ## scene fan_mail | any
-L: Dostaliśmy wiadomość od widza, Avo.
+L: Dostaliśmy wiadomość od widza, Zosiu.
 C: Och, jak miło. Co pisze?
-L: Więcej Avy, mniej Davida.
+L: Więcej Zosi, mniej Marka.
 C: Lubię tego widza.
 L: Chyba to była moja mama.
 
 ## scene morning_routine | any
-L: Jaka jest twoja poranna rutyna przed programem, Avo?
+L: Jaka jest twoja poranna rutyna przed programem, Zosiu?
 C: Herbata, notatki, jeszcze herbata.
 L: Moja to kawa, kawa i kawa.
 C: To wiele wyjaśnia.
 
 ## scene which_era | any
-C: Gdybyś mógł wrócić do dowolnej epoki rajdów, Davidzie?
+C: Gdybyś mógł wrócić do dowolnej epoki rajdów, Marku?
 L: Grupa B. Bez wahania.
 C: Potwory.
 L: Ten dźwięk! Płomienie! Szaleństwo!
@@ -67,21 +67,21 @@ C: Byłbyś przerażony.
 L: Przerażony i zachwycony.
 
 ## scene gravel_or_tarmac | any
-C: Szuter czy asfalt, Davidzie?
+C: Szuter czy asfalt, Marku?
 L: Szuter! Te wszystkie poślizgi!
 C: Dla mnie asfalt. Precyzja. Czystość.
 L: Jesteś taka rozsądna.
 C: Ktoś musi być.
 
 ## scene the_sound | any
-C: Jaki jest twój ulubiony rajdowy dźwięk, Davidzie?
+C: Jaki jest twój ulubiony rajdowy dźwięk, Marku?
 L: Anti-lag. To bum-bum-bum.
 C: Mój to kamienie uderzające w podwozie.
 L: To dźwięk wydawanych pieniędzy!
 C: To dźwięk prawdziwego odcinka.
 
 ## scene car_names | any
-L: Avo, gdybyś nazwała swoje auto rajdowe?
+L: Zosiu, gdybyś nazwała swoje auto rajdowe?
 C: Herbatnik.
 L: Herbatnik?
 C: Bo kruszy się pod presją.
@@ -89,44 +89,44 @@ L: Niezbyt pewne siebie imię!
 C: Za to szczere.
 
 ## scene best_advice | any
-C: Najlepsza rada, jaką dostałam, Davidzie? Wolno wejść, szybko wyjść.
+C: Najlepsza rada, jaką dostałam, Marku? Wolno wejść, szybko wyjść.
 L: To o zakrętach?
 C: O wszystkim.
 L: Nawet o obiedzie?
 C: Zwłaszcza o obiedzie.
 
 ## scene crowd_love | any
-C: Uwielbiam rajdowych kibiców, Davidzie.
+C: Uwielbiam rajdowych kibiców, Marku.
 L: Najlepsi!
 C: Godzinami w deszczu dla kilku sekund auta.
 L: I jutro zrobiliby to znowu!
 C: To jest miłość.
 
 ## scene learn_from_crash | any
-C: Davidzie, jaka jest lekcja z wypadnięcia z drogi?
+C: Marku, jaka jest lekcja z wypadnięcia z drogi?
 L: Nie wypadać?
 C: Być szczerym, dlaczego to się stało.
 L: Zwykle to wina drzewa.
 C: To nigdy nie jest wina drzewa.
 
 ## scene the_best_drivers | any
-C: Najlepsi kierowcy mają jedną wspólną cechę, Davidzie.
+C: Najlepsi kierowcy mają jedną wspólną cechę, Marku.
 L: Talent?
 C: Cierpliwość. Czekają na właściwy moment do ataku.
 L: Ja nie jestem zbyt cierpliwy.
 C: Zauważyłam.
 
 ## scene cold_feet | any
-L: Marzną mi stopy, Avo.
-C: Masz trampki w grudniu, Davidzie.
+L: Marzną mi stopy, Zosiu.
+C: Masz trampki w grudniu, Marku.
 L: To moje szczęśliwe trampki.
 C: Szczęśliwe i zimne.
 
 ## scene rally_movie | any
-C: Gdyby nakręcili o nas film, Davidzie, kto by cię zagrał?
+C: Gdyby nakręcili o nas film, Marku, kto by cię zagrał?
 L: Ktoś wysoki i przystojny.
 C: Raczej pies z kreskówki.
-L: Avo!
+L: Zosiu!
 C: Bardzo entuzjastyczny pies z kreskówki.
 
 ## scene the_finish_line_lie | any
@@ -137,87 +137,87 @@ L: I jest?
 C: Zawsze.
 
 ## scene keep_calm | any
-C: Skąd masz tyle energii, Davidzie?
+C: Skąd masz tyle energii, Marku?
 L: Rajdy! To jak prąd!
 C: I sześć kaw.
 L: Kawy pomagają.
 
 ## scene the_perfect_day | any
-C: Jak wygląda idealny dzień rajdowy, Davidzie?
+C: Jak wygląda idealny dzień rajdowy, Marku?
 L: Wyrównane czasy, duże skoki, nikomu nic się nie stało.
 C: Piękna odpowiedź.
 L: I kanapka.
 C: Zepsułeś to.
 
 ## scene teaching_davis | any
-C: Davidzie, co to jest nawrót?
+C: Marku, co to jest nawrót?
 L: Bardzo ciasny zakręt! To akurat wiem!
 C: A hopa?
 L: Szczyt wzniesienia, za którym masz nadzieję, że jest droga.
 C: Robisz postępy.
 
 ## scene sweden_cold | sweden
-L: Szwecja, Avo! Jak tam zimno?
+L: Szwecja, Zosiu! Jak tam zimno?
 C: Tak zimno, że śnieg skrzypi.
 L: Skrzypiący śnieg?
 C: Bardzo zimny śnieg. Idealny dla opon z kolcami.
 
 ## scene welsh_rain | wales
-L: Walia, Avo. Pada?
-C: To Walia, Davidzie. Zawsze zaraz będzie padać.
+L: Walia, Zosiu. Pada?
+C: To Walia, Marku. Zawsze zaraz będzie padać.
 L: Dobrze dla trawy.
 C: Źle dla przyczepności.
 
 ## scene monte_tradition | montecarlo
-L: Monte Carlo, Avo! Najstarszy rajd ze wszystkich!
-C: Ponad sto lat, Davidzie.
+L: Monte Carlo, Zosiu! Najstarszy rajd ze wszystkich!
+C: Ponad sto lat, Marku.
 L: I wciąż przerażający!
 C: Wciąż ten, który każdy kierowca chce wygrać.
 
 ## scene greek_heat | greece
-L: Grecja, Avo. Gorąco, twardo i kurz!
+L: Grecja, Zosiu. Gorąco, twardo i kurz!
 C: Najtrudniej dla aut.
 L: Czemu?
 C: Kamienie wszędzie. Jedzą opony na śniadanie.
 
 ## scene london_streets | london
-L: Rajd przez Londyn, Avo! Wierzysz w to?
+L: Rajd przez Londyn, Zosiu! Wierzysz w to?
 C: Nigdy bym nie uwierzyła.
 L: Obok Big Bena!
 C: Uwaga na słupki.
 
 ## scene portugal_fans | portugal
-L: Portugalscy kibice są niesamowici, Avo!
+L: Portugalscy kibice są niesamowici, Zosiu!
 C: Stoją na samym brzegu drogi.
 L: Czasem trochę za blisko!
 C: Dużo za blisko. Ale co za pasja.
 
 ## scene kenya_wild | kenya
-C: Safari Rally, Davidzie. Prawdziwa przygoda.
+C: Safari Rally, Marku. Prawdziwa przygoda.
 L: Zebry na odcinku!
 C: I fesh-fesh. Pył drobny jak mąka.
 L: Rajdowe pieczenie!
 
 ## scene foggy_morning | fog
-L: Gęsta dziś mgła, Avo.
+L: Gęsta dziś mgła, Zosiu.
 C: Teraz głos pilota to wszystko.
 L: Jazda na ślepo!
 C: Jazda na zaufanie.
 
 ## scene snow_falling | snow
-L: Pada śnieg na odcinku, Avo!
+L: Pada śnieg na odcinku, Zosiu!
 C: Pięknie, i bardzo ślisko.
 L: Jak kartka świąteczna!
 C: Kartka świąteczna z oponami z kolcami.
 
 ## scene night_lights | night
-L: Reflektory włączone, Avo!
+L: Reflektory włączone, Zosiu!
 C: Auto rajdowe nocą to piękna rzecz.
 L: Jak spadająca gwiazda w lesie!
 C: Bardzo głośna spadająca gwiazda.
 
 ## scene groupb_talk | groupb
-L: Auto z grupy B, Avo!
+L: Auto z grupy B, Zosiu!
 C: Najdziksze auta, jakie widziały rajdy.
 L: Ile koni?
 C: Dużo więcej, niż byłoby rozsądnie.
@@ -225,65 +225,65 @@ L: Moje klimaty!
 
 ## scene shake_it_off | crash
 L: Otrząśnijcie się, otrząśnijcie!
-C: Łatwiej powiedzieć, niż zrobić, Davidzie.
+C: Łatwiej powiedzieć, niż zrobić, Marku.
 L: A co ty byś zrobiła?
 C: Oddech, zwolnić na zakręt czy dwa, a potem znowu atak.
 
 ## scene split_analysis | car
-L: Avo, gdzie zyskują czas?
+L: Zosiu, gdzie zyskują czas?
 C: W szybkich zakrętach. Ledwo odpuszczają gaz.
 L: A gdzie tracą?
 C: Na nawrotach. Trochę za dużo ręcznego.
 L: Ty wszystko widzisz!
 
 ## scene crest_trust | car
-C: Za tą hopą jest prawy, Davidzie.
+C: Za tą hopą jest prawy, Marku.
 L: Skąd wiedzą?
 C: Z opisu. „Hopa, prawy cztery, nie tnij.”
 L: I nie ścięli!
 C: Słuchali.
 
 ## scene momentum_matters | car
-C: Na tej drodze rozpęd to wszystko, Davidzie.
+C: Na tej drodze rozpęd to wszystko, Marku.
 L: Nie tracić prędkości!
 C: Nigdy nie zatrzymywać auta. Nieść je przez cały zakręt.
 L: Jak śnieżna kula z górki!
 C: Bardzo droga śnieżna kula.
 
 ## scene the_last_corner | car
-L: Jaki jest ostatni zakręt, Avo?
+L: Jaki jest ostatni zakręt, Zosiu?
 C: Zdradliwy. Wygląda na łatwy i się zacieśnia.
 L: Pułapka!
 C: Bardzo słynna pułapka.
 
 ## scene coffee_count | any
-L: Avo, zgadnij, ile kaw dziś wypiłem.
+L: Zosiu, zgadnij, ile kaw dziś wypiłem.
 C: Cztery.
 L: Pięć!
 C: Byłam miła.
 
 ## scene lucky_socks | any
-C: To twoje szczęśliwe skarpetki, Davidzie?
+C: To twoje szczęśliwe skarpetki, Marku?
 L: Skąd wiesz?
 C: Mają małe auta rajdowe.
 L: Przynoszą szczęście!
 C: Przyciągają uwagę.
 
 ## scene the_notebook | any
-C: Davidzie, widziałeś mój notes?
+C: Marku, widziałeś mój notes?
 L: Ten z plamą po kawie?
 C: Rano nie miał plamy po kawie.
 L: To go nie widziałem.
 
 ## scene new_word | any
-C: Nauczyłam się dziś nowego rajdowego słowa, Davidzie.
+C: Nauczyłam się dziś nowego rajdowego słowa, Marku.
 L: Jakiego?
 C: „Yump”. Skok i garb jednocześnie.
 L: Yump! Uwielbiam!
 C: Wiedziałam, że ci się spodoba.
 
 ## scene the_trophy | any
-L: Kabina powinna mieć puchar, Avo?
+L: Kabina powinna mieć puchar, Zosiu?
 C: Za co?
 L: Za najlepszy komentarz dnia!
 C: Jesteśmy tu tylko my.
@@ -291,42 +291,42 @@ L: To wygrywamy codziennie!
 
 # ---- powracające żarty
 ## scene davis_trainers | any | after cold_feet
-C: Dalej szczęśliwe trampki, Davidzie?
+C: Dalej szczęśliwe trampki, Marku?
 L: Dalej szczęśliwe, dalej zimne.
 C: Skarpetki termiczne już jadą.
-L: Jesteś bohaterką, Avo.
+L: Jesteś bohaterką, Zosiu.
 
 ## scene biscuit_car | any | after car_names
-L: Co u Herbatnika, Avo?
+L: Co u Herbatnika, Zosiu?
 C: Dalej kruszy się pod presją.
 L: Jak my wszyscy.
 
 ## scene cartoon_dog | any | after rally_movie
-L: Ćwiczyłem głos psa z kreskówki, Avo.
+L: Ćwiczyłem głos psa z kreskówki, Zosiu.
 C: Proszę, nie.
 L: Hau! Do dechy!
 C: Żałuję wszystkiego.
 
 ## scene socks_again | any | after lucky_socks
-L: Nowe szczęśliwe skarpetki, Avo.
+L: Nowe szczęśliwe skarpetki, Zosiu.
 C: Znowu małe auta?
 L: Skaczące małe auta!
 C: Przeszedłeś samego siebie.
 
 ## scene notebook_found | any | after the_notebook
-C: Znalazłam notes, Davidzie.
+C: Znalazłam notes, Marku.
 L: Gdzie był?
 C: Pod twoją kanapką.
 L: Aha. To wyjaśnia plamę.
 
 ## scene yump_again | any | after new_word
-L: To był yump, Avo?
-C: Prawdziwy yump, Davidzie.
+L: To był yump, Zosiu?
+C: Prawdziwy yump, Marku.
 L: Yump!
 C: Teraz będziesz to mówił cały dzień, prawda?
 
 ## scene trophy_again | any | after the_trophy
-C: Znowu wygraliśmy dziś puchar kabiny, Davidzie?
+C: Znowu wygraliśmy dziś puchar kabiny, Marku?
 L: Jednogłośnie!
 C: Głosowały dwie osoby.
 L: Dwie na dwie!

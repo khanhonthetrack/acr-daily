@@ -3,19 +3,19 @@
 
 # ---- jederzeit
 ## scene tea_or_coffee | any
-C: David, hast du meinen Tee getrunken?
+C: Florian, hast du meinen Tee getrunken?
 L: Deinen Tee? Ich dachte, das war mein Kaffee.
-C: Da war sehr viel Milch drin, David.
+C: Da war sehr viel Milch drin, Florian.
 L: Das erklärt mein Gesicht vorhin. Egal!
 
 ## scene cookies | any
-L: Ava, gibst du mir mal eine Semmel?
-C: Ein Brötchen, David.
+L: Seraphina, gibst du mir mal eine Semmel?
+C: Ein Brötchen, Florian.
 L: Eine Semmel, und sie ist köstlich.
 C: Na gut. Aber ich zähle mit.
 
 ## scene football | any
-L: Hast du gestern Abend das Spiel gesehen, Ava?
+L: Hast du gestern Abend das Spiel gesehen, Seraphina?
 C: Ja, und ich will nicht darüber reden.
 L: So schlimm?
 C: Schlimmer. Zurück zur Rallye.
@@ -23,98 +23,98 @@ C: Schlimmer. Zurück zur Rallye.
 ## scene cold_booth | any
 C: Liegt das an mir, oder ist es in dieser Kabine eiskalt?
 L: Die Heizung ist heute Morgen ausgefallen. Ich wollte dich nicht beunruhigen.
-C: David!
+C: Florian!
 L: Sieh es als Solidarität mit den Streckenposten.
 
 ## scene too_loud | any
-L: Ava, hörst du mich gut?
-C: Perfekt, David. Fast schon zu gut.
+L: Seraphina, hörst du mich gut?
+C: Perfekt, Florian. Fast schon zu gut.
 L: Entschuldigung. Ich lasse mich mitreißen.
 C: Ist uns aufgefallen.
 
 ## scene emergency_sandwich | any
-C: David, ist das ein Sandwich unter deinem Tisch?
+C: Florian, ist das ein Sandwich unter deinem Tisch?
 L: Das ist für Notfälle.
 C: Was für ein Notfall braucht ein Sandwich?
-L: Eine lange Prüfung, Ava. Eine sehr lange Prüfung.
+L: Eine lange Prüfung, Seraphina. Eine sehr lange Prüfung.
 
 ## scene gravel_vacation | any
-L: Ich denke dieses Jahr über einen Rallyeurlaub nach, Ava.
+L: Ich denke dieses Jahr über einen Rallyeurlaub nach, Seraphina.
 C: Einen Rallyeurlaub? Wohin denn?
 L: Egal wohin, Hauptsache, da ist Schotter.
-C: Sehr romantisch, David.
+C: Sehr romantisch, Florian.
 
 ## scene driving_test | any
-C: David, hast du den Führerschein beim ersten Mal bestanden?
+C: Florian, hast du den Führerschein beim ersten Mal bestanden?
 L: Beim dritten. Die ersten beiden Prüfer waren sehr streng.
 C: Was ist passiert?
 L: Ich habe vielleicht auf einem Parkplatz die Handbremse gezogen. Weiter geht's!
 
 ## scene singing | any
-L: Ava, du hast heute Morgen auf dem Parkplatz gesungen.
+L: Seraphina, du hast heute Morgen auf dem Parkplatz gesungen.
 C: Habe ich nicht.
 L: Doch. Es war sehr schön.
-C: Darüber reden wir nie wieder, David.
+C: Darüber reden wir nie wieder, Florian.
 
 ## scene handwriting | any
-L: Ava, ich kann deine Schrift nicht lesen.
+L: Seraphina, ich kann deine Schrift nicht lesen.
 C: Da steht: bisher schnellste Zeit.
 L: Sieht aus wie eine Einkaufsliste.
 C: Na ja, es steht auf der Rückseite einer Einkaufsliste.
 
 ## scene viewer_letter | any
-L: Wir haben einen Zuschauerbrief bekommen, Ava.
+L: Wir haben einen Zuschauerbrief bekommen, Seraphina.
 C: Oh, wie nett. Was steht drin?
 L: Da steht: weniger Gerede, mehr Rallye.
 C: Fair. Zurück zum Geschehen!
 
 ## scene mom_watching | any
-L: Meine Mutter schaut heute zu, Ava.
-C: Hallo, Davids Mama!
+L: Meine Mutter schaut heute zu, Seraphina.
+C: Hallo, Florians Mama!
 L: Sie sagt, du bist ihr Liebling.
 C: Sie hat einen sehr guten Geschmack.
 
 ## scene bright_jacket | any
-C: Neue Jacke, David?
+C: Neue Jacke, Florian?
 L: Du hast es bemerkt! Gefällt sie dir?
 C: Sie ist sehr... auffällig.
 L: Die Streckenposten sehen mich aus dem Weltall. Genau darum geht's.
 
 ## scene second_lunch | any
-L: Ava, was gibt's heute zu Mittag?
-C: Wir haben vor einer Stunde gegessen, David.
+L: Seraphina, was gibt's heute zu Mittag?
+C: Wir haben vor einer Stunde gegessen, Florian.
 L: Echt? Das muss das Frühstück gewesen sein.
 C: Du hattest zwei.
 
 ## scene five_am | any
-L: Ich bin heute um fünf dafür aufgestanden, Ava.
+L: Ich bin heute um fünf dafür aufgestanden, Seraphina.
 C: Um fünf? Warum?
 L: Zu aufgeregt zum Schlafen.
-C: Mein armer David.
+C: Mein armer Florian.
 
 ## scene kettle | any
-L: Ava, wie lange sind wir schon auf Sendung?
+L: Seraphina, wie lange sind wir schon auf Sendung?
 C: Lange genug, dass ich noch einen Tee brauche.
 L: Ich setze den Wasserkocher auf.
-C: Du kannst den Wasserkocher nicht bedienen, David.
+C: Du kannst den Wasserkocher nicht bedienen, Florian.
 
 ## scene accent | any
-L: Servus, Ava!
-C: Moin, David.
+L: Servus, Seraphina!
+C: Moin, Florian.
 L: Moin? Es ist schon nachmittags.
 C: Moin gilt den ganzen Tag. Das weiß doch jeder.
 L: Bei uns sagt man Grüß Gott, wenn's förmlich wird.
-C: Das hier ist meine Kabine, David.
-L: Unsere Kabine, Ava. Unsere Kabine.
+C: Das hier ist meine Kabine, Florian.
+L: Unsere Kabine, Seraphina. Unsere Kabine.
 
 ## scene joke_school | any
-L: Ava, warum ist das Rallyeauto zurück in die Schule gegangen?
+L: Seraphina, warum ist das Rallyeauto zurück in die Schule gegangen?
 C: Na los.
 L: Wegen seiner Noten.
-C: Das ist schlecht, David. Richtig schlecht.
+C: Das ist schlecht, Florian. Richtig schlecht.
 
 ## scene joke_codriver | any
-C: David, ich hab einen für dich. Wie nennt man ein Rallyeauto, das nicht aufhört zu reden?
+C: Florian, ich hab einen für dich. Wie nennt man ein Rallyeauto, das nicht aufhört zu reden?
 L: Weiß nicht. Wie denn?
 C: Einen Beifahrer.
 L: Ha! Lass sie das bloß nicht hören.
@@ -126,141 +126,141 @@ C: Du hast einer Pflanze einen Namen gegeben?
 L: Er hält mich ruhig bei den großen Prüfungen.
 
 ## scene warmup_music | any
-L: Ava, was hörst du vor einer Sendung?
+L: Seraphina, was hörst du vor einer Sendung?
 C: Etwas Ruhiges. Meistens Klassik.
 L: Ich höre Rallyemotoren. In Dauerschleife.
 C: Natürlich.
 
 ## scene sunglasses | any
-C: David, warum trägst du drinnen eine Sonnenbrille?
+C: Florian, warum trägst du drinnen eine Sonnenbrille?
 L: Die Wertung ist sehr hell.
-C: Das ist ein Bildschirm, David.
+C: Das ist ein Bildschirm, Florian.
 L: Ein sehr heller Bildschirm.
 
 ## scene first_job | any
-L: Ava, was war dein erster Job im Rallyesport?
+L: Seraphina, was war dein erster Job im Rallyesport?
 C: Eine Stoppuhr auf einem Feld halten. Im Regen.
 L: Glamourös.
-C: Jeder fängt irgendwo an, David.
+C: Jeder fängt irgendwo an, Florian.
 
 ## scene snack_drawer | any
-C: David, warum ist meine Schublade voller Chips?
+C: Florian, warum ist meine Schublade voller Chips?
 L: Das ist jetzt meine Schublade.
 C: Seit wann?
 L: Seit meine voll ist.
 
 ## scene my_cake | any
-L: Hat jemand Geburtstag, Ava? In der Küche steht ein Kuchen.
-C: Das ist mein Kuchen, David.
+L: Hat jemand Geburtstag, Seraphina? In der Küche steht ein Kuchen.
+C: Das ist mein Kuchen, Florian.
 L: Hast du Geburtstag?
 C: Nein. Es ist einfach mein Kuchen. Finger weg.
 
 ## scene the_director | any
-C: David, dein Handy vibriert.
+C: Florian, dein Handy vibriert.
 L: Lass. Das ist bestimmt die Regisseurin.
-C: David, die Regisseurin winkt dir gerade zu.
+C: Florian, die Regisseurin winkt dir gerade zu.
 L: Oh. Alle benehmen sich.
 
 ## scene morning_run | any
-C: Ich war heute Morgen joggen, David.
+C: Ich war heute Morgen joggen, Florian.
 L: Wie weit?
 C: Ungefähr so lang wie eine Prüfung.
 L: Angeberin. Ich bin einmal an einem Fitnessstudio vorbeigefahren.
 
 ## scene swap_places | any
-L: Ava, wenn wir mit den Fahrern tauschen würden, wie lange würden wir durchhalten?
+L: Seraphina, wenn wir mit den Fahrern tauschen würden, wie lange würden wir durchhalten?
 C: Ich käme bis zur ersten Kurve.
 L: Ich bis zum Auto.
-C: Das ist ehrlich, David.
+C: Das ist ehrlich, Florian.
 
 ## scene kitchen_notes | any
-C: Ich benutze jetzt zu Hause einen Aufschrieb, David.
+C: Ich benutze jetzt zu Hause einen Aufschrieb, Florian.
 L: Zum Beispiel?
 C: Flur, rechts drei in die Küche, Wasserkocher, nicht schneiden.
-L: Ava, das ist genial.
+L: Seraphina, das ist genial.
 
 ## scene nose_print | any
-C: David, da ist ein Fleck auf dem Bildschirm. Genau in der Mitte.
+C: Florian, da ist ein Fleck auf dem Bildschirm. Genau in der Mitte.
 L: Das ist kein Fleck. Das ist meine Nase.
 C: Deine Nase?
 L: Die letzte Zielankunft war sehr spannend.
 
 ## scene back_to_you | any
-L: Zurück zu dir, Ava.
-C: David, du hast doch gerade geredet.
-L: Ach so? Dann zurück zu mir. Danke, Ava.
+L: Zurück zu dir, Seraphina.
+C: Florian, du hast doch gerade geredet.
+L: Ach so? Dann zurück zu mir. Danke, Seraphina.
 
 ## scene favorite_word | any
-L: Ava, was ist dein liebstes Rallyewort?
+L: Seraphina, was ist dein liebstes Rallyewort?
 C: Sprungkuppe. Wenn das Auto abhebt.
 L: Meins ist „voll“.
-C: Das ist ein sehr kurzes Wort, David.
+C: Das ist ein sehr kurzes Wort, Florian.
 L: Weil man dabei keine Zeit verliert.
 
 ## scene minivan | any
-C: David, was fährst du privat?
+C: Florian, was fährst du privat?
 L: Einen Minivan.
 C: Einen Minivan?
 L: Der ist super auf Schotter. Vermute ich. Nie ausprobiert.
 
 ## scene wash_the_car | any
-L: Das Auto muss heute Abend gewaschen werden, Ava.
+L: Das Auto muss heute Abend gewaschen werden, Seraphina.
 C: Nicht ich.
 L: Nicht ich!
-C: Zu langsam, David. Du bist dran.
+C: Zu langsam, Florian. Du bist dran.
 
 ## scene new_headphones | any
-L: Ava, gefallen dir meine neuen Kopfhörer?
-C: Die sind riesig, David.
+L: Seraphina, gefallen dir meine neuen Kopfhörer?
+C: Die sind riesig, Florian.
 L: Die sind professionell.
 C: Du siehst aus wie ein winziger Linienpilot.
 
 ## scene the_bet | any
-L: Ava, ich wette einen Kaffee, dass heute jemand von der Straße fliegt.
-C: Das ist keine Wette, David. Das ist eine Gewissheit.
+L: Seraphina, ich wette einen Kaffee, dass heute jemand von der Straße fliegt.
+C: Das ist keine Wette, Florian. Das ist eine Gewissheit.
 L: Dann schuldest du mir einen Kaffee.
 C: Netter Versuch.
 
 ## scene gps | any
-C: David, wie bist du heute Morgen hergekommen?
+C: Florian, wie bist du heute Morgen hergekommen?
 L: Ich bin dem Navi gefolgt.
 C: Wie lange hat es gedauert?
 L: Drei Stunden. Es waren zehn Minuten. Ich brauche einen Beifahrer.
 
 ## scene fast_gloves | any
-L: Ava, sind das Rennhandschuhe?
-C: Das sind einfach Handschuhe, David. Es ist kalt.
+L: Seraphina, sind das Rennhandschuhe?
+C: Das sind einfach Handschuhe, Florian. Es ist kalt.
 L: Die sehen sehr schnell aus.
 C: Danke. Das sind sehr schnelle Handschuhe.
 
 ## scene pizza_debate | any
-L: Ananas auf Pizza, Ava. Ja oder nein?
-C: Auf keinen Fall, David.
+L: Ananas auf Pizza, Seraphina. Ja oder nein?
+C: Auf keinen Fall, Florian.
 L: Wow. Ich dachte, wir wären Freunde.
 C: Sind wir. Darum sage ich dir die Wahrheit.
 
 ## scene the_fly | any
-C: Da ist eine Fliege in der Kabine, David.
+C: Da ist eine Fliege in der Kabine, Florian.
 L: Wo?
 C: Sie ist gerade auf deinen Notizen gelandet.
 L: Dann ist sie die bestinformierte Fliege der Rallye.
 
 ## scene pastis | any
-L: Ava, nach der Sendung, eine Weißwurst?
-C: Es ist schon nach zwölf, David.
+L: Seraphina, nach der Sendung, eine Weißwurst?
+C: Es ist schon nach zwölf, Florian.
 L: Und?
 C: Die Weißwurst darf das Zwölfuhrläuten nicht hören. Das hast du mir selbst erklärt.
 L: Dann eben morgen früh. Um elf.
 
 # ---- niemand auf der Prüfung
 ## scene quiet_out_there | studio
-L: Es ist sehr ruhig geworden da draußen, Ava.
-C: Die Ruhe vor dem Sturm, David.
+L: Es ist sehr ruhig geworden da draußen, Seraphina.
+C: Die Ruhe vor dem Sturm, Florian.
 L: Oder alle sind beim Mittagessen.
 C: Wahrscheinlich beim Mittagessen.
 
 ## scene crossword | studio
-L: Ava, machst du ein Kreuzworträtsel?
+L: Seraphina, machst du ein Kreuzworträtsel?
 C: Nur, wenn es ruhig ist.
 L: Fünf Buchstaben, rutscht über Schotter.
 C: Drift. Moment, das steht da gar nicht, oder?
@@ -270,35 +270,35 @@ L: Nein. Hab ich mir ausgedacht.
 L: Ich sehe was, was du nicht siehst, und das fängt mit B an.
 C: Baum.
 L: Woher wusstest du das?
-C: David, das ist eine Rallyeprüfung. Es ist immer Baum.
+C: Florian, das ist eine Rallyeprüfung. Es ist immer Baum.
 
 ## scene split_dreams | studio
 C: Ich habe so lange auf diese Zeiten gestarrt, dass ich sie sehe, wenn ich die Augen schließe.
-L: Wovon träumst du, Ava?
-C: Von Zwischenzeiten, David. Vor allem von Zwischenzeiten.
+L: Wovon träumst du, Seraphina?
+C: Von Zwischenzeiten, Florian. Vor allem von Zwischenzeiten.
 
 # ---- ein Auto auf der Prüfung
 ## scene codriver_says | car
 C: Ich frage mich, was der Beifahrer gerade sagt.
 L: Links vier, nicht schneiden, bitte nicht abfliegen.
-C: Das ist so ziemlich der ganze Aufschrieb, David.
+C: Das ist so ziemlich der ganze Aufschrieb, Florian.
 
 ## scene no_radio | car
 L: Glaubst du, die haben da drin ein Radio?
-C: David, das ist ein Rallyeauto. Kein Radio.
+C: Florian, das ist ein Rallyeauto. Kein Radio.
 L: Gar keine Musik?
 C: Der Motor ist die Musik.
 L: Okay, das war schön.
 
 ## scene can_they_hear | car
-L: Glaubst du, die können uns hören, Ava?
+L: Glaubst du, die können uns hören, Seraphina?
 C: Hoffentlich nicht. Die müssen sich konzentrieren.
 L: Hallo! Weiter so!
-C: David, die hören dich nicht.
+C: Florian, die hören dich nicht.
 L: Ich stelle mir gern vor, dass doch.
 
 ## scene dont_blink | car
-C: Nicht blinzeln, David.
+C: Nicht blinzeln, Florian.
 L: Warum?
 C: Sonst verpasst du drei Kurven.
 L: Ich blinzle bis zum Ende der Prüfung nicht mehr. Mir tränen die Augen.
@@ -306,23 +306,23 @@ L: Ich blinzle bis zum Ende der Prüfung nicht mehr. Mir tränen die Augen.
 ## scene mirrors | car
 C: Glaubst du, die schauen in den Rückspiegel?
 L: Nur, um zu sehen, ob jemand aufholt.
-C: Das ist ein Zeitfahren, David. Da ist niemand hinter ihnen.
+C: Das ist ein Zeitfahren, Florian. Da ist niemand hinter ihnen.
 L: Deshalb schauen sie ja nie!
 
 ## scene nervous_chair | car
-L: Ich bin nervöser als die, Ava.
-C: Du sitzt in einem bequemen Sessel, David.
+L: Ich bin nervöser als die, Seraphina.
+C: Du sitzt in einem bequemen Sessel, Florian.
 L: Es ist ein sehr nervöser Sessel.
 
 ## scene corner_names | car
-C: Jede Prüfung sollte Kurven mit Namen haben, David.
+C: Jede Prüfung sollte Kurven mit Namen haben, Florian.
 L: Wie würdest du die letzte nennen?
 C: Die Teetasse.
 L: Warum?
 C: Weil sie fast umgekippt wären.
 
 ## scene backseat | car
-C: David, lenkst du in deinem Sessel mit?
+C: Florian, lenkst du in deinem Sessel mit?
 L: Nein.
 C: Du lehnst dich in jede Kurve.
 L: Das hilft ihnen. Da bin ich mir sicher.
@@ -334,7 +334,7 @@ C: Zwei Kilometer habe ich geschrien, dann zwei Kilometer gelacht.
 L: Klingt nach einem perfekten Tag.
 
 ## scene alarm_clock | car
-L: Hör dir diesen Motor an, Ava.
+L: Hör dir diesen Motor an, Seraphina.
 C: Schön, oder?
 L: Den würde ich als Wecker nehmen.
 C: Du wärst nie wieder zu spät.

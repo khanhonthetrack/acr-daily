@@ -20,14 +20,14 @@ Offizielle Zeit: {TIME}!
 {TIME} auf so einer Prüfung. Respekt!
 
 ## colour_finish_time | colour | normal
-{TIME}. Das ist eine solide Leistung, David.
+{TIME}. Das ist eine solide Leistung, Florian.
 {TIME}. Nicht perfekt, aber sehr respektabel.
 Sie werden auf die {TIME} schauen und denken, da wäre mehr drin gewesen.
 {TIME} auf dieser Prüfung. Dafür hätte ich unterschrieben.
 {TIME}. Sauber, wenn auch nicht spektakulär.
 {TIME}. Das ist der Lohn dafür, auf der Straße geblieben zu sein.
 {TIME}. Da stecken ein paar Zehntel drin, die sie zurückwollen.
-{TIME}, David. Mit dem meisten davon werden sie zufrieden sein.
+{TIME}, Florian. Mit dem meisten davon werden sie zufrieden sein.
 {TIME}. Eine Zeit mit viel Mut darin.
 Also, {TIME}. Mal sehen, wer das schlägt.
 {TIME}. So sieht ein sauberer Lauf aus.
@@ -61,7 +61,7 @@ Das sind {GAP} zum Aufholen.
 {GAP} zurück. Komm schon, pushen!
 
 ## colour_split_up | colour | high
-{GAP} vorne, David. Das ist ein richtig ernstes Tempo.
+{GAP} vorne, Florian. Das ist ein richtig ernstes Tempo.
 {GAP} voraus. Sie tragen so viel Geschwindigkeit.
 {GAP} gefunden. Wo kommt das her?
 {GAP} vorne. Wenn sie das halten, ist das eine neue Messlatte.
@@ -73,14 +73,14 @@ Das sind {GAP} zum Aufholen.
 {GAP} vorne. Lass es uns nicht verschreien.
 
 ## colour_split_down | colour | normal
-{GAP} zurück, David. Kein Weltuntergang.
+{GAP} zurück, Florian. Kein Weltuntergang.
 {GAP} dahinter. Sie fahren vorsichtig, glaube ich.
 {GAP}. Ein kleiner Fehler vielleicht.
 {GAP} zurück. Die zweite Hälfte liegt ihnen besser.
 {GAP}. Im ersten Teil zu vorsichtig.
 {GAP} zurück. Auf einer so langen Prüfung kein Drama.
 {GAP} verloren. Ich glaube, sie haben ein paar Kurven zu stark angebremst.
-{GAP}, David. Sie brauchen ein perfektes Ende.
+{GAP}, Florian. Sie brauchen ein perfektes Ende.
 {GAP} zurück. Immer noch voll im Rennen.
 {GAP}. Viel zu finden auf ein paar Kilometern.
 
@@ -97,12 +97,12 @@ Der schnellste Lauf des Tages: {TIME}.
 {TIME} ist die Zahl, auf die alle schauen.
 
 ## colour_leader_time | colour | normal
-{TIME} an der Spitze, David. Ein sehr schneller Lauf.
+{TIME} an der Spitze, Florian. Ein sehr schneller Lauf.
 Die Bestzeit ist {TIME}. Ich bin nicht sicher, ob sie heute fällt.
 {TIME}. Eine Zeit ganz ohne Fehler.
 {TIME} ist das Ziel. Es braucht einen mutigen Lauf, um das zu schlagen.
 {TIME}. Ich schaue auf die Sektoren: überall sauber.
-{TIME}, David. Da wird schwer heranzukommen sein.
+{TIME}, Florian. Da wird schwer heranzukommen sein.
 {TIME} führt. Vielleicht steckt da ein Zehntel drin. Vielleicht.
 {TIME}. Die Messlatte für alle anderen heute.
 
@@ -110,7 +110,7 @@ Die Bestzeit ist {TIME}. Ich bin nicht sicher, ob sie heute fällt.
 Es ist {CLOCK} hier in der Kabine, und wir sind immer noch dabei!
 {CLOCK} auf meiner Uhr, und es kommt noch jede Menge Rallye!
 Für alle, die gerade einschalten: Es ist {CLOCK}, und wir sind live bei ACR Daily!
-Es ist {CLOCK}. Vierter Kaffee, Ava?
+Es ist {CLOCK}. Vierter Kaffee, Seraphina?
 {CLOCK} hier, und die Prüfung ist noch offen!
 Es ist {CLOCK}. Die Zeit vergeht wie im Flug, wenn man Rallye schaut!
 Es ist {CLOCK}, und die Action geht weiter!
@@ -119,7 +119,7 @@ Es ist {CLOCK}, alle zusammen. Danke, dass ihr dabei seid!
 Ein Blick auf die Uhr: {CLOCK}. Perfekte Zeit für Rallye!
 
 ## colour_clock_now | colour | normal
-Es ist {CLOCK}, David. Wir sind schon eine Weile hier.
+Es ist {CLOCK}, Florian. Wir sind schon eine Weile hier.
 Schon {CLOCK}. Wo ist die Zeit hin?
 Es ist {CLOCK}. Ich hätte ein Brot mitbringen sollen.
 {CLOCK} auf meiner Uhr. Noch genug Zeit für die Dailies von heute.
@@ -129,36 +129,36 @@ Für alle zu Hause: Es ist {CLOCK}. Noch Zeit für einen eigenen Lauf.
 Es ist {CLOCK}, und die Tafel bewegt sich immer noch.
 
 ## scene the_target | studio
-L: Ava, was ist heute die Zeit, die es zu schlagen gilt?
-C: {TIME}, David.
+L: Seraphina, was ist heute die Zeit, die es zu schlagen gilt?
+C: {TIME}, Florian.
 L: Ist die zu schlagen?
 C: Alles ist zu schlagen. Die braucht nur einen perfekten Lauf.
 
 ## scene what_time_is_it | any
-C: David, wie spät ist es?
+C: Florian, wie spät ist es?
 L: Es ist {CLOCK}.
 C: Dann schaue ich dir schon viel zu lange beim Kaffeetrinken zu.
 L: Und ich höre nicht auf!
 
 ## scene gap_talk | car
-L: Wie groß war der Abstand an der letzten Zwischenzeit, Ava?
+L: Wie groß war der Abstand an der letzten Zwischenzeit, Seraphina?
 C: {GAP}.
 L: Können sie das noch drehen?
 C: Auf dieser Prüfung? Es ist schon Seltsameres passiert.
 
 ## scene milliseconds | studio
-L: Ava, wie viel ist eine Tausendstelsekunde auf einer Rallyeprüfung?
+L: Seraphina, wie viel ist eine Tausendstelsekunde auf einer Rallyeprüfung?
 C: Ungefähr drei Zentimeter bei voller Fahrt.
 L: Drei Zentimeter!
 C: Genau. Die Bestzeit ist {TIME}. Jeder Zentimeter zählt.
 
 ## scene late_shift | studio
-L: Es ist {CLOCK}, Ava. Wer fährt um diese Zeit noch?
-C: Rallyeleute, David. Die schlafen nie.
+L: Es ist {CLOCK}, Seraphina. Wer fährt um diese Zeit noch?
+C: Rallyeleute, Florian. Die schlafen nie.
 L: Wir offenbar auch nicht.
 
 ## scene tenths | car
-C: Die Leute ahnen nicht, wie klein die Abstände sind, David.
+C: Die Leute ahnen nicht, wie klein die Abstände sind, Florian.
 L: Zehntelsekunden!
 C: Der letzte Abstand waren {GAP}. Ein paar Kurven, mehr nicht.
 L: Ein paar Kurven und eine Menge Mut.
@@ -258,16 +258,16 @@ Schaut auf den Ausgang dieser Kurve. Da kommt die Zeit her.
 
 # ---- die Reporterin an der Strecke; die Fahrerumfrage
 ## reporter_call | lead | high
-Gehen wir runter an die Strecke, unser Reporter hat Neuigkeiten!
-Schalten wir zu unserem Reporter an der Prüfung!
-Unser Reporter hat mit den Fahrern gesprochen. Hören wir rein!
+Gehen wir runter an die Strecke, unsere Reporterin hat Neuigkeiten!
+Schalten wir zu unserer Reporterin an der Prüfung!
+Unsere Reporterin hat mit den Fahrern gesprochen. Hören wir rein!
 Ab an die Strecke! Was hast du für uns?
 Live vom Straßenrand!
-Unser Reporter steht an der Prüfung bereit. Bitte!
+Unsere Reporterin steht an der Prüfung bereit. Bitte!
 Hören wir, was an der Prüfung los ist!
-Unser Reporter hat einen der Fahrer erwischt. Bitte!
+Unsere Reporterin hat einen der Fahrer erwischt. Bitte!
 Neuigkeiten von der Prüfung! Wir schalten sofort hin!
-Ab an den Straßenrand, wo unser Reporter bei den Fans steht!
+Ab an den Straßenrand, wo unsere Reporterin bei den Fans steht!
 Was sagen die Fahrer? Ab an die Strecke!
 
 ## reporter_thanks | lead | normal
@@ -293,7 +293,7 @@ Wir haben gefragt, sie haben geantwortet!
 Zeit für die Fahrerumfrage!
 
 ## poll_talk | colour | normal
-Interessant. Das hätte ich nicht erwartet, David.
+Interessant. Das hätte ich nicht erwartet, Florian.
 Ungefähr das, was ich gedacht habe.
 Ehrliche Antworten. Das mag ich.
 Da gibt es einen klaren Favoriten, oder?

@@ -33,7 +33,7 @@ Si viaggia con {GAP} di vantaggio sul leader!
 Attualmente {GAP} davanti al leader!
 
 ## colour_gap_leader | colour | normal
-{GAP} dal leader, David.
+{GAP} dal leader, Alessio.
 {GAP} dalla vetta. Si può ancora fare.
 {GAP} di ritardo. Servirà una seconda parte pulita.
 {GAP} dal miglior tempo. Non è finita.
@@ -45,40 +45,40 @@ Il distacco è di {GAP}.
 {GAP} di ritardo. Secondo me c'è ancora velocità nel piede.
 
 ## resume_lead | lead | normal
-Comunque, Ava, dove eravamo?
-Scusa, Ava, stavi dicendo?
-Va bene, torniamo alla nostra chiacchierata. Vai pure, Ava.
+Comunque, Isabella, dove eravamo?
+Scusa, Isabella, stavi dicendo?
+Va bene, torniamo alla nostra chiacchierata. Vai pure, Isabella.
 Allora, dov'ero rimasto?
 Comunque, come dicevo.
 Dove eravamo? Ah sì.
-Scusa, Ava. Continua.
+Scusa, Isabella. Continua.
 Va bene, falso allarme. Dove eravamo?
 Comunque, torniamo alle cose importanti.
 Bene, scusa, vai avanti.
-Quindi, come dicevo, Ava.
-Riprendiamo. Dove eravamo, Ava?
+Quindi, come dicevo, Isabella.
+Riprendiamo. Dove eravamo, Isabella?
 Bene, sistemato questo, dove eravamo?
-Comunque. Ava, mi stavi raccontando qualcosa.
+Comunque. Isabella, mi stavi raccontando qualcosa.
 Riprendiamo il discorso.
 Scusa, dove volevo arrivare?
 
 ## resume_colour | colour | normal
 Comunque, come dicevo.
 Allora, dov'ero rimasta? Ah sì.
-Come dicevo, David.
+Come dicevo, Alessio.
 Torniamo alla nostra chiacchierata.
 Dove eravamo? Ah, sì.
 Bene. Riprendiamo.
-Comunque, David, prima di tutto questo.
+Comunque, Alessio, prima di tutto questo.
 Allora, dov'ero?
 Bene, come dicevo.
 Bene, prima di essere interrotti così bruscamente.
 Comunque, stavo dicendo.
-Riprendiamo, David.
+Riprendiamo, Alessio.
 Dove ci eravamo fermati? Ah, giusto.
 Come stavo per dire.
 Bene. Riprendiamo da dove avevamo lasciato.
-Allora, dove eravamo, David?
+Allora, dove eravamo, Alessio?
 
 ## resume_reporter | reporter | normal
 Comunque, dov'ero? Ah sì!
@@ -113,13 +113,13 @@ Classe mondiale, nei primi dieci della classifica!
 Un pilota da top ten al mondo. Guardate bene!
 
 ## colour_fact_rank | colour | normal
-Numero {RANK} al mondo, David. Sa quello che fa.
+Numero {RANK} al mondo, Alessio. Sa quello che fa.
 Numero {RANK} della classifica mondiale. Molto rispettabile.
 Numero {RANK} al mondo. Vediamo se guida all'altezza.
-Numero {RANK} al mondo, David. Dietro ci sono tante buone prove.
+Numero {RANK} al mondo, Alessio. Dietro ci sono tante buone prove.
 Numero {RANK} al mondo. Mi aspetto una prova pulita.
 Numero {RANK} in classifica, e in crescita, scommetto.
-Numero {RANK} al mondo, David. Interessante da seguire.
+Numero {RANK} al mondo, Alessio. Interessante da seguire.
 Posizione {RANK} nel mondo. Solido.
 
 ## fact_country | lead | normal
@@ -135,11 +135,11 @@ Rappresenta {COUNTRY}, e sembra veloce.
 Un grande applauso! Tifa per lui {COUNTRY}!
 
 ## colour_fact_country | colour | normal
-Rappresenta {COUNTRY}, David.
+Rappresenta {COUNTRY}, Alessio.
 Un pilota che rappresenta {COUNTRY}. Bello.
 Rappresenta {COUNTRY}. Ci saranno tifosi a casa davanti allo schermo.
 Ha piloti veloci in classifica, {COUNTRY}.
-Porta in alto i colori, rappresenta {COUNTRY}, David.
+Porta in alto i colori, rappresenta {COUNTRY}, Alessio.
 In questo momento tifa per lui {COUNTRY}.
 
 ## fact_rating | lead | normal
@@ -159,12 +159,12 @@ Un veterano con {RACES} gare.
 {RACES} gare nelle gambe.
 
 ## colour_fact_races | colour | normal
-{RACES} gare, David. Questa è esperienza.
+{RACES} gare, Alessio. Questa è esperienza.
 Ha disputato {RACES} gare. Conosce bene queste daily.
 {RACES} gare all'attivo. Si vede dalle traiettorie.
 {RACES} gare. Sono tante prove imparate.
 Con {RACES} gare alle spalle, niente dovrebbe sorprenderlo.
-{RACES} gare, David. Un habitué.
+{RACES} gare, Alessio. Un habitué.
 
 ## battle_ahead | lead | high
 {GAP} di vantaggio su un'altra macchina in prova in questo momento!
@@ -191,7 +191,7 @@ Un rivale là fuori ha {GAP} di vantaggio!
 {GAP} dietro in questa sfida!
 
 ## colour_battle | colour | normal
-Due in prova contemporaneamente, David. È questo che adoro.
+Due in prova contemporaneamente, Alessio. È questo che adoro.
 Una sfida al cronometro. Nessuno dei due sa quanto è vicino l'altro.
 Non si vedono, ma il cronometro li vede tutti e due.
 È un duello senza un solo sorpasso.
@@ -199,7 +199,7 @@ Adoro queste cose. Due prove, una lotta, e nessuno sullo stesso pezzo di strada.
 Chi è più coraggioso nell'ultimo settore se la porta a casa.
 Immagina se lo sapessero. Troverebbero un decimo in più tutti e due.
 Si deciderà nell'ultimo chilometro.
-Una vera lotta contro il cronometro, David.
+Una vera lotta contro il cronometro, Alessio.
 Due piloti, la stessa prova, a un battito di cuore.
 
 ## radio_intro | reporter | high
@@ -211,7 +211,7 @@ Direttamente dall'abitacolo! Ecco il messaggio!
 Ci hanno mandato un messaggio vocale! Ascoltate, ragazzi!
 Team radio, in diretta dalla prova! Si parte!
 Ecco cosa hanno detto alla radio!
-Ascolta questo, David! Il loro messaggio radio!
+Ascolta questo, Alessio! Il loro messaggio radio!
 Mandiamo il messaggio! Team radio!
 Adoro questo momento! Ecco il team radio!
 Hanno registrato qualcosa per noi! Eccolo!
@@ -245,24 +245,24 @@ Continuate a mandarli, amici!
 Grazie! Gran bel messaggio.
 Adoro sentirlo con le loro parole.
 Si capisce che si sono divertiti.
-È questo che rende speciale lo show, David.
+È questo che rende speciale lo show, Alessio.
 Sincero e direttamente dalla macchina. Lo adoro.
 Grazie per aver trovato il tempo di mandarlo.
 La parte migliore dello show: le voci dei piloti.
 
 ## welcome_ranked | lead | high
-Benvenuti su ACR Daily TV, ed è l'ora del ranked! Sono David, c'è Ava, e la sessione è partita!
+Benvenuti su ACR Daily TV, ed è l'ora del ranked! Sono Alessio, c'è Isabella, e la sessione è partita!
 Buongiorno e benvenuti a una sessione ranked su ACR Daily TV! In palio punti rating, amici!
 Benvenuti a tutti! È ranked, una macchina alla volta, ogni prova conta!
-È una sessione ranked, e siamo in diretta! Sono David, con Ava, vediamo chi sale in classifica!
+È una sessione ranked, e siamo in diretta! Sono Alessio, con Isabella, vediamo chi sale in classifica!
 Benvenuti al ranked su ACR Daily TV! La coda è pronta, le prove anche!
 Ciao, appassionati di rally! Una sessione ranked è in corso, e seguiremo ogni macchina!
 Benvenuti! È ranked, è in diretta, e la classifica mondiale sta per muoversi!
-Che bello avervi con noi per una sessione ranked! David e Ava, qui per ogni prova!
+Che bello avervi con noi per una sessione ranked! Alessio e Isabella, qui per ogni prova!
 Benvenuti allo show del ranked! Un pilota alla volta in prova, nessun posto dove nascondersi!
 Buongiorno e benvenuti! È l'ora della sessione ranked, e oggi il rating di qualcuno salirà!
 È ranked su ACR Daily TV! Mettetevi comodi, la sessione ha ancora qualche prova!
-Benvenuti a tutti a una sessione ranked! Sono David, questa è Ava, si parte!
+Benvenuti a tutti a una sessione ranked! Sono Alessio, questa è Isabella, si parte!
 Il ranked è in diretta! Benvenuti su ACR Daily TV, dove ogni secondo vale punti rating!
 Benvenuti alla sessione! Un rally ranked completo, e siamo con voi fino alla fine!
 Ciao a tutti! È l'ora del ranked, e i piloti si mettono in fila uno per uno!
@@ -271,35 +271,35 @@ Benvenuti su ACR Daily TV! È una sessione ranked, e la posta in gioco è vera!
 ## welcome_special | lead | high
 Benvenuti a un evento speciale su ACR Daily TV! Questo è un po' diverso, amici!
 Buongiorno e benvenuti! Oggi c'è un evento speciale, e non ce lo perderemmo per niente!
-Benvenuti a tutti a un evento davvero speciale! Sono David, c'è Ava, si parte!
+Benvenuti a tutti a un evento davvero speciale! Sono Alessio, c'è Isabella, si parte!
 Evento speciale su ACR Daily TV! Qualcosa di diverso, qualcosa di divertente!
 Benvenuti all'evento speciale! Mettetevi comodi, sarà bello!
 Ciao, appassionati di rally! Un evento speciale, in diretta, e seguiamo ogni macchina!
 Benvenuti! È l'ora dell'evento speciale, e le prove ci aspettano!
-Benvenuti alla diretta dell'evento speciale di ACR Daily TV! David e Ava, fino alla fine!
+Benvenuti alla diretta dell'evento speciale di ACR Daily TV! Alessio e Isabella, fino alla fine!
 È un evento speciale, amici! Vediamo chi ne farà la propria giornata!
 Buongiorno e benvenuti a un evento speciale! Uno dei momenti clou del calendario!
 
 ## intro_ranked | colour | normal
-Grazie, David. Le sessioni ranked sono le mie preferite. Pressione vera, punti veri.
+Grazie, Alessio. Le sessioni ranked sono le mie preferite. Pressione vera, punti veri.
 Felice di essere qui. Nel ranked vince la costanza su ogni prova.
-Grazie, David. Una macchina alla volta, quindi vedremo ogni prova per intero.
+Grazie, Alessio. Una macchina alla volta, quindi vedremo ogni prova per intero.
 Ciao a tutti. È nel ranked che la classifica mondiale si muove davvero.
-Grazie, David. Una sessione pulita batte una singola prova eroica, sempre.
+Grazie, Alessio. Una sessione pulita batte una singola prova eroica, sempre.
 Felice di essere qui. Ho guardato la lista iscritti, ed è un campo forte.
 Grazie. In una sessione ranked conta ogni prova. Niente prove buttate.
-Contenta di essere qui, David. Vediamo chi gestisce meglio la pressione.
-Grazie, David. La coda la rende equa. Ognuno ha la prova tutta per sé.
+Contenta di essere qui, Alessio. Vediamo chi gestisce meglio la pressione.
+Grazie, Alessio. La coda la rende equa. Ognuno ha la prova tutta per sé.
 Ciao a tutti. È qui che si costruiscono le reputazioni.
 
 ## intro_special | colour | normal
-Grazie, David. Gli eventi speciali tirano sempre fuori il meglio delle persone.
+Grazie, Alessio. Gli eventi speciali tirano sempre fuori il meglio delle persone.
 Felice di essere qui. Un evento speciale è l'occasione per un eroe diverso.
-Grazie, David. Li adoro. Può succedere di tutto.
+Grazie, Alessio. Li adoro. Può succedere di tutto.
 Ciao a tutti. Un evento speciale merita una guida speciale.
 Grazie. Aspettavo questo da tutta la settimana.
-Contenta di essere qui, David. Godiamocelo.
-Grazie, David. Gli eventi speciali hanno un'atmosfera tutta loro.
+Contenta di essere qui, Alessio. Godiamocelo.
+Grazie, Alessio. Gli eventi speciali hanno un'atmosfera tutta loro.
 Ciao a tutti. Sarà divertente da guardare.
 
 ## studio_entry | lead | normal
@@ -317,13 +317,13 @@ Conosciamo i piloti di questa sessione.
 Ecco il campo partenti, ed è forte.
 
 ## colour_entry | colour | normal
-Piloti in questa sessione: {COUNT}, David.
+Piloti in questa sessione: {COUNT}, Alessio.
 Iscritti: {COUNT}. Un bel campo.
 Al via sono {COUNT}. Ognuno di loro vuole quei punti.
-La parte alta di questa lista è fortissima, David.
+La parte alta di questa lista è fortissima, Alessio.
 I favoriti sulla carta sono in alto, ma il ranked non è mai così semplice.
 Terrei d'occhio i piloti a metà lista. Spesso sorprendono.
-Ci sono nomi molto esperti qui dentro, David.
+Ci sono nomi molto esperti qui dentro, Alessio.
 Anche qualche esordiente in questa sessione. Bello da vedere.
 Sulla carta è tirata in alto. In prova, vedremo.
 Un campo ben equilibrato. Potrebbe decidersi sui decimi.
@@ -343,7 +343,7 @@ La sessione finora. Diamo un'occhiata.
 Ecco dove sono tutti in classifica generale.
 
 ## colour_session | colour | normal
-È tirata in testa alla sessione, David.
+È tirata in testa alla sessione, Alessio.
 La costanza sta pagando in questa classifica.
 Una sola prova pulita può cambiare tutto in questa tabella.
 Il leader ha margine, ma ci sono ancora prove da fare.
@@ -352,7 +352,7 @@ Ecco cosa si ottiene restando puliti in ogni prova.
 Già distacchi importanti. Le prove mordono.
 Secondo me la prossima prova deciderà molto.
 Quelli in alto non hanno ancora sbagliato niente.
-Su una sessione intera conta ogni secondo, David.
+Su una sessione intera conta ogni secondo, Alessio.
 
 ## ranked_stage | lead | high
 E passiamo alla prova numero {STAGE} della sessione!
@@ -377,7 +377,7 @@ L'ultima prova! Niente seconde occasioni!
 L'ultima prova della sessione, ed è tutto aperto!
 
 ## colour_ranked_stage | colour | normal
-Una prova diversa, una sfida diversa, David.
+Una prova diversa, una sfida diversa, Alessio.
 Questa prova premia i coraggiosi, credo.
 I tempi qui potrebbero essere molto diversi.
 Nessuno l'ha ancora affrontata oggi. Una strada nuova.
@@ -401,7 +401,7 @@ Hanno finito tutti! La sessione è finita, e la classifica si muoverà!
 La sessione è finita! Che giornata di rally!
 
 ## colour_ranked_over | colour | normal
-Che sessione, David. La costanza in testa è stata notevole.
+Che sessione, Alessio. La costanza in testa è stata notevole.
 Un grande evento. Ogni prova ha avuto la sua storia.
 È stata dura per tutti. Bravi tutti quanti.
 La classifica mondiale avrà un aspetto un po' diverso dopo questa.
@@ -410,7 +410,7 @@ Momenti splendidi, momenti dolorosi. Questo è il ranked.
 Mi è piaciuto tanto. Pressione vera, dalla prima macchina all'ultima.
 Un risultato meritato. Il più veloce su tutte le prove.
 Ogni pilota arrivato al traguardo può esserne fiero.
-È per questo che le sessioni ranked sono così speciali, David.
+È per questo che le sessioni ranked sono così speciali, Alessio.
 
 ## ranked_winner | lead | high
 E il vincitore della sessione è in testa alla classifica! Complimenti!
@@ -425,7 +425,7 @@ Grazie per averci seguito in questa sessione, a tutti.
 È tutto per questa sessione. Grazie per la visione, amici.
 Grazie a ogni pilota che ha partecipato. Ci vediamo alla prossima sessione.
 Grazie per averci guardato. La prossima sessione ranked non è lontana.
-Questa era la sessione. David e Ava vi ringraziano per la visione.
+Questa era la sessione. Alessio e Isabella vi ringraziano per la visione.
 Grazie a tutti. Che sessione.
 Alla prossima, appassionati di rally. Grazie per la visione.
 È tutto da parte nostra per questa sessione. Statemi bene.

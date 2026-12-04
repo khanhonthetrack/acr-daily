@@ -1,264 +1,264 @@
-# Oboje razem: przedstawiają się, rozmawiają, mówią do siebie po imieniu. David (lead), Ava (colour).
+# Oboje razem: przedstawiają się, rozmawiają, mówią do siebie po imieniu. Marek (lead), Zofia (colour).
 
 ## welcome_named | lead | high
-Dzień dobry i witamy w ACR Daily! Nazywam się David, a obok mnie, jak zawsze, Ava.
-Witamy w ACR Daily, wszystkich. Jestem David, a ze mną w kabinie jedyna w swoim rodzaju Ava.
-Miło was znowu widzieć. Jestem David, Ava też jest z nami, a odcinek jest gotowy.
-Witam wszystkich w dzisiejszym daily. Nazywam się David, a obok mnie siedzi Ava.
-Witamy w ACR Daily! David przy mikrofonie, Ava u mojego boku i piękny odcinek dla was.
-Dzień dobry i witamy. Jestem David, to jest Ava, i razem opowiemy wam każdy zakręt.
-Witamy na transmisji. Jestem David, a obok mnie, z kawą w ręku, Ava.
-Dzień dobry! Tu David i Ava z dzisiejszym daily. No to jedziemy, czas na rajd!
-Witamy w ACR Daily. Jestem David, i znowu z naszą domową ekspertką, Avą.
-Cześć wszystkim i witamy. David komentuje, Ava analizuje, a zegar już tyka.
-Witamy w ACR Daily, gdzie zegar nigdy nie kłamie. Jestem David, razem z Avą.
-Witamy! Jestem David, a obok mnie ta, która zna każdy zakręt każdego odcinka, Ava.
-Dzień dobry, dzień dobry! Witamy w daily. Tu David, tam Ava, a wszędzie rajd.
-Witamy w ACR Daily. Jestem David, a dziś ze mną głos rozsądku, Ava.
-Witamy na transmisji. Nazywam się David, a żeby trzymać mnie w ryzach, jest Ava.
-Dzień dobry i witamy w dzisiejszym daily. Jestem David, a obok mnie Ava, która już zrobiła kawę.
-Witamy w ACR Daily! Jestem David, Ava jest z nami, a załogi ustawiają się do startu. Czego chcieć więcej?
-Dzień dobry i witamy! Jestem David. Po mojej lewej mózg całej operacji, Ava.
-Witamy w ACR Daily. Jeden odcinek, jedna próba i dwoje bardzo podekscytowanych komentatorów. Jestem David, a to jest Ava.
-Dzień dobry i witamy w daily. Jestem David, Ava siedzi obok, i oboje wypiliśmy zdecydowanie za dużo kawy.
-Cześć wszystkim, witamy. To jest ACR Daily, ja jestem David, a ze mną moja wspólniczka, Ava.
-Witamy, witamy! Tu David, z błyskotliwą Avą, na kolejny dzień rajdu na pełnym gazie.
+Dzień dobry i witamy w ACR Daily! Nazywam się Marek, a obok mnie, jak zawsze, Zofia.
+Witamy w ACR Daily, wszystkich. Jestem Marek, a ze mną w kabinie jedyna w swoim rodzaju Zofia.
+Miło was znowu widzieć. Jestem Marek, Zofia też jest z nami, a odcinek jest gotowy.
+Witam wszystkich w dzisiejszym daily. Nazywam się Marek, a obok mnie siedzi Zofia.
+Witamy w ACR Daily! Marek przy mikrofonie, Zofia u mojego boku i piękny odcinek dla was.
+Dzień dobry i witamy. Jestem Marek, to jest Zofia, i razem opowiemy wam każdy zakręt.
+Witamy na transmisji. Jestem Marek, a obok mnie, z kawą w ręku, Zofia.
+Dzień dobry! Tu Marek i Zofia z dzisiejszym daily. No to jedziemy, czas na rajd!
+Witamy w ACR Daily. Jestem Marek, i znowu z naszą domową ekspertką, Zofią.
+Cześć wszystkim i witamy. Marek komentuje, Zofia analizuje, a zegar już tyka.
+Witamy w ACR Daily, gdzie zegar nigdy nie kłamie. Jestem Marek, razem z Zofią.
+Witamy! Jestem Marek, a obok mnie ta, która zna każdy zakręt każdego odcinka, Zofia.
+Dzień dobry, dzień dobry! Witamy w daily. Tu Marek, tam Zofia, a wszędzie rajd.
+Witamy w ACR Daily. Jestem Marek, a dziś ze mną głos rozsądku, Zofia.
+Witamy na transmisji. Nazywam się Marek, a żeby trzymać mnie w ryzach, jest Zofia.
+Dzień dobry i witamy w dzisiejszym daily. Jestem Marek, a obok mnie Zofia, która już zrobiła kawę.
+Witamy w ACR Daily! Jestem Marek, Zofia jest z nami, a załogi ustawiają się do startu. Czego chcieć więcej?
+Dzień dobry i witamy! Jestem Marek. Po mojej lewej mózg całej operacji, Zofia.
+Witamy w ACR Daily. Jeden odcinek, jedna próba i dwoje bardzo podekscytowanych komentatorów. Jestem Marek, a to jest Zofia.
+Dzień dobry i witamy w daily. Jestem Marek, Zofia siedzi obok, i oboje wypiliśmy zdecydowanie za dużo kawy.
+Cześć wszystkim, witamy. To jest ACR Daily, ja jestem Marek, a ze mną moja wspólniczka, Zofia.
+Witamy, witamy! Tu Marek, z błyskotliwą Zofią, na kolejny dzień rajdu na pełnym gazie.
 
 ## welcome_tv_named | lead | high
-Witamy w ACR Daily TV! Jestem David, a obok mnie Ava. Śledzimy akcję tam, gdzie się dzieje.
-Dzień dobry i witamy w ACR Daily TV. Jestem David, Ava jest ze mną, i nadajemy przez cały dzień.
-Tu ACR Daily TV. Jestem David, u mojego boku Ava, i jeśli ktoś jedzie, my tam jesteśmy.
-Witamy w ACR Daily TV, waszym nieprzerwanym oknie na dailies. Jestem David, razem z Avą.
-Cześć wszystkim, witamy na kanale. David i Ava z wami w ACR Daily TV.
-Witamy w ACR Daily TV. Jestem David, Ava siedzi obok, realizacja ma pilota, odprężcie się.
-ACR Daily TV na antenie! Jestem David, Ava jest z nami, i znajdziemy dla was jazdę na pełnym gazie.
-Witamy w ACR Daily TV. David komentuje, Ava analizuje. Poszukajmy kogoś, kto jedzie.
-Witamy w ACR Daily TV! Jestem David, a obok mnie, z nowym notesem i mocnym espresso, Ava.
-Tu ACR Daily TV, i jesteśmy na żywo. Jestem David, jak zawsze z Avą.
+Witamy w ACR Daily TV! Jestem Marek, a obok mnie Zofia. Śledzimy akcję tam, gdzie się dzieje.
+Dzień dobry i witamy w ACR Daily TV. Jestem Marek, Zofia jest ze mną, i nadajemy przez cały dzień.
+Tu ACR Daily TV. Jestem Marek, u mojego boku Zofia, i jeśli ktoś jedzie, my tam jesteśmy.
+Witamy w ACR Daily TV, waszym nieprzerwanym oknie na dailies. Jestem Marek, razem z Zofią.
+Cześć wszystkim, witamy na kanale. Marek i Zofia z wami w ACR Daily TV.
+Witamy w ACR Daily TV. Jestem Marek, Zofia siedzi obok, realizacja ma pilota, odprężcie się.
+ACR Daily TV na antenie! Jestem Marek, Zofia jest z nami, i znajdziemy dla was jazdę na pełnym gazie.
+Witamy w ACR Daily TV. Marek komentuje, Zofia analizuje. Poszukajmy kogoś, kto jedzie.
+Witamy w ACR Daily TV! Jestem Marek, a obok mnie, z nowym notesem i mocnym espresso, Zofia.
+Tu ACR Daily TV, i jesteśmy na żywo. Jestem Marek, jak zawsze z Zofią.
 
 ## intro_reply | colour | normal
-Dziękuję, Davidzie. Miło tu być, i co za odcinek mamy.
-Dziękuję, Davidzie. Czekam na ten od samego rana.
-Cześć Davidzie, cześć wszystkim. Dobrze przyjrzałam się temu odcinkowi, to prawdziwy test.
-Dziękuję, Davidzie. I dla jasności, wypiłam tylko dwie kawy. Może trzy.
-Miło tu być, Davidzie. Myślę, że dziś zobaczymy bohaterów, i kilka żywopłotów.
-Dziękuję, Davidzie. Jedna próba, bez drugiej szansy. Uwielbiam to.
-Miło cię znowu widzieć, Davidzie. Zaczynamy?
-Dziękuję, Davidzie. Mózg operacji? Biorę.
-Cześć wszystkim. Dziękuję, Davidzie, zawsze przyjemnie dzielić z tobą kabinę.
-Dziękuję, Davidzie. Moja rada dla załóg? Żadnego bohaterstwa na pierwszym kilometrze.
-Miło tu być, Davidzie. Mam notes, stoper i bardzo mocną herbatę.
-Dziękuję, Davidzie. Kto wcześnie złapie rytm, ten będzie dziś bardzo trudny do pokonania.
-Dziękuję, Davidzie. Mam przeczucie, że dziś pokaże się ktoś wyjątkowy.
-Twoja wspólniczka, owszem. Ale to ja czytam opis, Davidzie.
-Dziękuję, Davidzie. Zostańcie dziś na drodze. Brzmi prosto. Nie jest.
-Dziękuję, Davidzie. I tak, kawę już zrobiłam. Nie ma za co.
-Cześć, Davidzie. Wyglądasz, jakbyś wypił dziś więcej kawy niż ja.
-Dziękuję, Davidzie, i cześć wszystkim. Zapnijcie pasy, to będzie piękny dzień.
-Z przyjemnością, Davidzie. Daily nie wygrywa się w pierwszym zakręcie, ale można je tam przegrać.
+Dziękuję, Marku. Miło tu być, i co za odcinek mamy.
+Dziękuję, Marku. Czekam na ten od samego rana.
+Cześć Marku, cześć wszystkim. Dobrze przyjrzałam się temu odcinkowi, to prawdziwy test.
+Dziękuję, Marku. I dla jasności, wypiłam tylko dwie kawy. Może trzy.
+Miło tu być, Marku. Myślę, że dziś zobaczymy bohaterów, i kilka żywopłotów.
+Dziękuję, Marku. Jedna próba, bez drugiej szansy. Uwielbiam to.
+Miło cię znowu widzieć, Marku. Zaczynamy?
+Dziękuję, Marku. Mózg operacji? Biorę.
+Cześć wszystkim. Dziękuję, Marku, zawsze przyjemnie dzielić z tobą kabinę.
+Dziękuję, Marku. Moja rada dla załóg? Żadnego bohaterstwa na pierwszym kilometrze.
+Miło tu być, Marku. Mam notes, stoper i bardzo mocną herbatę.
+Dziękuję, Marku. Kto wcześnie złapie rytm, ten będzie dziś bardzo trudny do pokonania.
+Dziękuję, Marku. Mam przeczucie, że dziś pokaże się ktoś wyjątkowy.
+Twoja wspólniczka, owszem. Ale to ja czytam opis, Marku.
+Dziękuję, Marku. Zostańcie dziś na drodze. Brzmi prosto. Nie jest.
+Dziękuję, Marku. I tak, kawę już zrobiłam. Nie ma za co.
+Cześć, Marku. Wyglądasz, jakbyś wypił dziś więcej kawy niż ja.
+Dziękuję, Marku, i cześć wszystkim. Zapnijcie pasy, to będzie piękny dzień.
+Z przyjemnością, Marku. Daily nie wygrywa się w pierwszym zakręcie, ale można je tam przegrać.
 
 ## ask_chat | lead | normal
-Avo, widziałaś już wiele takich. Co ci chodzi po głowie?
-No to Avo, jaki jest sekret na takim odcinku?
-Avo, trochę mądrości, póki patrzymy.
-Co o tym na razie myślisz, Avo?
-Avo, gdybyś teraz siedziała w tym aucie, o czym byś myślała?
-Opowiadaj, Avo. Co tam widzisz?
-Avo, masz to spojrzenie. Coś ci chodzi po głowie?
-Avo, czego ludzie w domu sobie nie uświadamiają?
-Spokojna chwila, Avo. Naucz nas czegoś.
-Avo, jaką radę dałabyś kierowcy przed tym odcinkiem?
-Twoje zdanie, Avo?
-Avo, oświeć mnie. Ja tylko krzyczę.
-Avo, co tu oddziela dobrych od bardzo dobrych?
-Twoja kolej, Avo. Coś przykuło twoją uwagę?
-Avo, co tam bazgrzesz w tym notesie?
-Widzę, że myślisz, Avo. Śmiało.
-Avo, jak to jest naprawdę, w aucie na takim odcinku?
-Avo, jesteś bardzo cicho. Zwykle to znaczy, że coś zauważyłaś.
+Zosiu, widziałaś już wiele takich. Co ci chodzi po głowie?
+No to Zosiu, jaki jest sekret na takim odcinku?
+Zosiu, trochę mądrości, póki patrzymy.
+Co o tym na razie myślisz, Zosiu?
+Zosiu, gdybyś teraz siedziała w tym aucie, o czym byś myślała?
+Opowiadaj, Zosiu. Co tam widzisz?
+Zosiu, masz to spojrzenie. Coś ci chodzi po głowie?
+Zosiu, czego ludzie w domu sobie nie uświadamiają?
+Spokojna chwila, Zosiu. Naucz nas czegoś.
+Zosiu, jaką radę dałabyś kierowcy przed tym odcinkiem?
+Twoje zdanie, Zosiu?
+Zosiu, oświeć mnie. Ja tylko krzyczę.
+Zosiu, co tu oddziela dobrych od bardzo dobrych?
+Twoja kolej, Zosiu. Coś przykuło twoją uwagę?
+Zosiu, co tam bazgrzesz w tym notesie?
+Widzę, że myślisz, Zosiu. Śmiało.
+Zosiu, jak to jest naprawdę, w aucie na takim odcinku?
+Zosiu, jesteś bardzo cicho. Zwykle to znaczy, że coś zauważyłaś.
 
 ## ask_car | lead | normal
-Avo, opowiedz nam o tym aucie.
-Avo, jaka jest historia tej maszyny?
-Co myślisz o tym aucie, Avo?
-Avo, znasz się na autach. Co w tym jest wyjątkowego?
-Avo, chciałabyś pojechać tym tutaj?
-Opowiedz mi o aucie, Avo. Ja po prostu lubię, jak brzmi.
+Zosiu, opowiedz nam o tym aucie.
+Zosiu, jaka jest historia tej maszyny?
+Co myślisz o tym aucie, Zosiu?
+Zosiu, znasz się na autach. Co w tym jest wyjątkowego?
+Zosiu, chciałabyś pojechać tym tutaj?
+Opowiedz mi o aucie, Zosiu. Ja po prostu lubię, jak brzmi.
 
 ## ask_moment | lead | high
-Avo, co się stało?
-Co widziałaś, Avo?
-Avo, wytłumacz nam to.
-Ojej. Avo, jak do tego doszło?
-Avo, co tam się wydarzyło?
-Avo, potrzebuję twojego eksperckiego oka.
-Co o tym myślisz, Avo?
-Avo, to kierowca czy droga?
-Avo, widziałaś to?
-Twój werdykt w tej sprawie, Avo?
-Avo, ile ich to kosztowało?
-O rety. Avo, co poszło nie tak?
-Avo, czy to tak poważne, jak wyglądało?
+Zosiu, co się stało?
+Co widziałaś, Zosiu?
+Zosiu, wytłumacz nam to.
+Ojej. Zosiu, jak do tego doszło?
+Zosiu, co tam się wydarzyło?
+Zosiu, potrzebuję twojego eksperckiego oka.
+Co o tym myślisz, Zosiu?
+Zosiu, to kierowca czy droga?
+Zosiu, widziałaś to?
+Twój werdykt w tej sprawie, Zosiu?
+Zosiu, ile ich to kosztowało?
+O rety. Zosiu, co poszło nie tak?
+Zosiu, czy to tak poważne, jak wyglądało?
 
 ## ask_finish | lead | high
-Avo, co sądzisz o tym przejeździe?
-Twój werdykt, Avo?
-Avo, jak to oceniasz?
-Co o tym myślisz, Avo, po całym przejeździe?
-Avo, gdzie zrobili ten czas?
-Avo, ocena w skali do dziesięciu?
-No to Avo, co mówimy?
-Avo, opowiedz nam o tym przejeździe.
-Avo, byłabyś zadowolona na ich miejscu?
-Avo, podsumuj nam ten przejazd.
+Zosiu, co sądzisz o tym przejeździe?
+Twój werdykt, Zosiu?
+Zosiu, jak to oceniasz?
+Co o tym myślisz, Zosiu, po całym przejeździe?
+Zosiu, gdzie zrobili ten czas?
+Zosiu, ocena w skali do dziesięciu?
+No to Zosiu, co mówimy?
+Zosiu, opowiedz nam o tym przejeździe.
+Zosiu, byłabyś zadowolona na ich miejscu?
+Zosiu, podsumuj nam ten przejazd.
 
 ## ask_studio | lead | normal
-Avo, wytłumacz nam czasy.
-Co mówi ci klasyfikacja, Avo?
-Avo, coś w tych liczbach rzuca ci się w oczy?
-Avo, kto jest dziś mocny?
-Twoja kolej, Avo. Pomóż nam to wszystko zrozumieć.
-Avo, gdzie na tym odcinku zyskuje się czas?
-Avo, czy ten czas na górze da się pobić?
+Zosiu, wytłumacz nam czasy.
+Co mówi ci klasyfikacja, Zosiu?
+Zosiu, coś w tych liczbach rzuca ci się w oczy?
+Zosiu, kto jest dziś mocny?
+Twoja kolej, Zosiu. Pomóż nam to wszystko zrozumieć.
+Zosiu, gdzie na tym odcinku zyskuje się czas?
+Zosiu, czy ten czas na górze da się pobić?
 
 ## ack_colour | lead | normal
-Dobrze powiedziane, Avo.
-Nie mógłbym się bardziej zgodzić, Avo.
-Mądre słowa, Avo.
-Świetna uwaga, Avo.
+Dobrze powiedziane, Zosiu.
+Nie mógłbym się bardziej zgodzić, Zosiu.
+Mądre słowa, Zosiu.
+Świetna uwaga, Zosiu.
 Usłyszeliście to tu pierwsi.
-Bardzo prawdziwe, Avo. Bardzo prawdziwe.
-Avo, z tobą codziennie czegoś się uczę.
-Dokładnie, Avo.
-Zapisuję to sobie, Avo.
-I dlatego to ty jesteś ekspertką, Avo.
-Absolutnie, Avo.
-Avo, powinnaś napisać książkę.
-Dokładnie to samo pomyślałem, Avo. No, mniej więcej.
-Dziękuję, Avo. Fascynujące.
-Ava wie. Ava zawsze wie.
-Avo, to trafi na koszulkę.
-Całkowicie się zgadzam, Avo.
+Bardzo prawdziwe, Zosiu. Bardzo prawdziwe.
+Zosiu, z tobą codziennie czegoś się uczę.
+Dokładnie, Zosiu.
+Zapisuję to sobie, Zosiu.
+I dlatego to ty jesteś ekspertką, Zosiu.
+Absolutnie, Zosiu.
+Zosiu, powinnaś napisać książkę.
+Dokładnie to samo pomyślałem, Zosiu. No, mniej więcej.
+Dziękuję, Zosiu. Fascynujące.
+Zofia wie. Zofia zawsze wie.
+Zosiu, to trafi na koszulkę.
+Całkowicie się zgadzam, Zosiu.
 
 ## ack_funny | lead | normal
-Ha! Bardzo dobre, Avo.
-Ha ha! Avo, jesteś dziś w formie.
-Avo! Prawie wyplułem kawę.
-Ha! Ten ci ukradnę, Avo.
-Och, Avo. Jesteś okropna. Uwielbiam to.
+Ha! Bardzo dobre, Zosiu.
+Ha ha! Zosiu, jesteś dziś w formie.
+Zosiu! Prawie wyplułem kawę.
+Ha! Ten ci ukradnę, Zosiu.
+Och, Zosiu. Jesteś okropna. Uwielbiam to.
 Ha! To idzie do wpadek.
-Avo, proszę, próbuję zachować profesjonalizm.
-Ha! Genialne, Avo.
-Avo, przestań! Ha!
+Zosiu, proszę, próbuję zachować profesjonalizm.
+Ha! Genialne, Zosiu.
+Zosiu, przestań! Ha!
 Ha! Udam, że tego nie słyszałem.
 
 ## colour_ask | colour | normal
-Co myślisz, Davidzie, utrzymają to tempo do końca?
-Davidzie, szczerze, jak widzisz koniec tego przejazdu?
-Davidzie, podpisałbyś się pod tym tempem na ich miejscu?
-No to Davidzie, to przejazd do pierwszej dziesiątki czy nie?
-Davidzie, myślisz, że za mocno cisną?
-Co mówi ci intuicja w tej sprawie, Davidzie?
-Davidzie, gdybyś miał postawić, gdzie skończą?
-Davidzie, jakieś typy?
-Myślisz, że znajdą jeszcze trochę, Davidzie?
-No dalej, Davidzie. Gdzie ten skończy?
+Co myślisz, Marku, utrzymają to tempo do końca?
+Marku, szczerze, jak widzisz koniec tego przejazdu?
+Marku, podpisałbyś się pod tym tempem na ich miejscu?
+No to Marku, to przejazd do pierwszej dziesiątki czy nie?
+Marku, myślisz, że za mocno cisną?
+Co mówi ci intuicja w tej sprawie, Marku?
+Marku, gdybyś miał postawić, gdzie skończą?
+Marku, jakieś typy?
+Myślisz, że znajdą jeszcze trochę, Marku?
+No dalej, Marku. Gdzie ten skończy?
 
 ## lead_answer | lead | normal
-Zapytaj mnie na mecie, Avo. Ten odcinek już raz mnie oszukał.
-Za wcześnie, żeby powiedzieć, Avo. Ale patrzę bardzo uważnie.
-Nigdy nie typuję, Avo. Zawsze obraca się to przeciwko mnie.
-Szczerze? Nie mam pojęcia, Avo. I właśnie to jest piękne.
-Dowiemy się wystarczająco szybko, Avo.
-Avo, intuicja mówi jedno, głowa drugie. Popatrzmy.
-Powiem ci, jak przekroczą linię, Avo.
-Avo, decyduje zegar, a zegar ma w nosie moje zdanie.
-Ha, ode mnie typu nie dostaniesz, Avo.
-Nie zapeszajmy, Avo.
+Zapytaj mnie na mecie, Zosiu. Ten odcinek już raz mnie oszukał.
+Za wcześnie, żeby powiedzieć, Zosiu. Ale patrzę bardzo uważnie.
+Nigdy nie typuję, Zosiu. Zawsze obraca się to przeciwko mnie.
+Szczerze? Nie mam pojęcia, Zosiu. I właśnie to jest piękne.
+Dowiemy się wystarczająco szybko, Zosiu.
+Zosiu, intuicja mówi jedno, głowa drugie. Popatrzmy.
+Powiem ci, jak przekroczą linię, Zosiu.
+Zosiu, decyduje zegar, a zegar ma w nosie moje zdanie.
+Ha, ode mnie typu nie dostaniesz, Zosiu.
+Nie zapeszajmy, Zosiu.
 
 ## cut_in | lead | high
-Przepraszam, Avo, zapamiętaj tę myśl!
-Czekaj, Avo, zobacz to!
-Przepraszam, że przerywam, Avo!
-Czekaj, czekaj, Avo, patrz!
-Avo, przepraszam, musimy to zobaczyć!
-Sekundkę, Avo!
-Och, przepraszam, Avo, coś się dzieje!
-Avo, do tego wrócimy. Patrz na to!
+Przepraszam, Zosiu, zapamiętaj tę myśl!
+Czekaj, Zosiu, zobacz to!
+Przepraszam, że przerywam, Zosiu!
+Czekaj, czekaj, Zosiu, patrz!
+Zosiu, przepraszam, musimy to zobaczyć!
+Sekundkę, Zosiu!
+Och, przepraszam, Zosiu, coś się dzieje!
+Zosiu, do tego wrócimy. Patrz na to!
 
 ## split_fastest_big | lead | peak
-Avo, widzisz ten międzyczas?
-O rety, Avo, popatrz na ten czas!
-Avo! To jest daleko poniżej najlepszego!
+Zosiu, widzisz ten międzyczas?
+O rety, Zosiu, popatrz na ten czas!
+Zosiu! To jest daleko poniżej najlepszego!
 
 ## split_fastest_small | lead | high
-Avo, to szybciej niż wszyscy w tym punkcie!
-Patrz, Avo, są z przodu!
+Zosiu, to szybciej niż wszyscy w tym punkcie!
+Patrz, Zosiu, są z przodu!
 
 ## stop | lead | peak
-O nie! Avo, stoją!
-Avo, już się nie ruszają!
+O nie! Zosiu, stoją!
+Zosiu, już się nie ruszają!
 
 ## impact | lead | peak
-Ojej, Avo, mocne uderzenie!
-Au! Avo, słyszałaś to?
+Ojej, Zosiu, mocne uderzenie!
+Au! Zosiu, słyszałaś to?
 
 ## big_moment | lead | peak
-Ojej! Avo, widziałaś to?
-Avo! To prawie skończyło się katastrofą!
+Ojej! Zosiu, widziałaś to?
+Zosiu! To prawie skończyło się katastrofą!
 
 ## jump | lead | high
-Avo, patrz na ten skok!
-Lecą, Avo!
+Zosiu, patrz na ten skok!
+Lecą, Zosiu!
 
 ## finish_fastest | lead | peak
-Zrobili to, Avo! Najlepszy czas dnia!
-Avo, to nowy punkt odniesienia! Niewiarygodne!
+Zrobili to, Zosiu! Najlepszy czas dnia!
+Zosiu, to nowy punkt odniesienia! Niewiarygodne!
 
 ## colour_good | colour | high
-Davidzie, to naprawdę robi wrażenie.
-Mówiłam ci, Davidzie. Ten wyglądał na szybkiego.
-Och, uwielbiam to, Davidzie. Prawdziwe zaangażowanie.
-To jest deklaracja, Davidzie.
+Marku, to naprawdę robi wrażenie.
+Mówiłam ci, Marku. Ten wyglądał na szybkiego.
+Och, uwielbiam to, Marku. Prawdziwe zaangażowanie.
+To jest deklaracja, Marku.
 
 ## colour_bad | colour | calm
-Nie idealnie, Davidzie. Wcale nie idealnie.
-To zaboli, Davidzie. Ale jeszcze trochę drogi zostało.
-Davidzie, myślę, że będą tym trochę rozczarowani.
+Nie idealnie, Marku. Wcale nie idealnie.
+To zaboli, Marku. Ale jeszcze trochę drogi zostało.
+Marku, myślę, że będą tym trochę rozczarowani.
 
 ## colour_finish | colour | normal
-No cóż, Davidzie, myślę, że będą z tego całkiem zadowoleni.
-Davidzie, z takiego przejazdu można się wiele nauczyć.
-Solidny występ, Davidzie. Nic głupiego, a to wiele znaczy.
-Wiesz co, Davidzie? Podpisałabym się pod tym przed startem.
+No cóż, Marku, myślę, że będą z tego całkiem zadowoleni.
+Marku, z takiego przejazdu można się wiele nauczyć.
+Solidny występ, Marku. Nic głupiego, a to wiele znaczy.
+Wiesz co, Marku? Podpisałabym się pod tym przed startem.
 
 ## colour_fastest | colour | high
-Davidzie, to było piękne. Absolutnie piękne.
-Och, Davidzie, to wyjątkowy przejazd. Mam gęsią skórkę.
-Davidzie, ten czas będzie bardzo trudno pobić.
+Marku, to było piękne. Absolutnie piękne.
+Och, Marku, to wyjątkowy przejazd. Mam gęsią skórkę.
+Marku, ten czas będzie bardzo trudno pobić.
 
 ## colour_stop | colour | normal
-O rety, Davidzie. Chyba znaleźli krajobraz.
-No cóż, Davidzie, takie jest ryzyko na takim odcinku.
-To łamie serce, Davidzie. Zobaczmy, czy zdołają ruszyć.
+O rety, Marku. Chyba znaleźli krajobraz.
+No cóż, Marku, takie jest ryzyko na takim odcinku.
+To łamie serce, Marku. Zobaczmy, czy zdołają ruszyć.
 
 ## colour_impact | colour | normal
-Davidzie, poczułam to aż tutaj.
-To wyglądało drogo, Davidzie.
+Marku, poczułam to aż tutaj.
+To wyglądało drogo, Marku.
 
 ## colour_moment | colour | normal
-Davidzie, myślę, że to kosztowało ich kilka lat życia.
-Och, Davidzie, wstrzymałam oddech.
-Davidzie, pilot będzie miał coś do powiedzenia na ten temat.
+Marku, myślę, że to kosztowało ich kilka lat życia.
+Och, Marku, wstrzymałam oddech.
+Marku, pilot będzie miał coś do powiedzenia na ten temat.
 
 ## colour_reset | colour | normal
-No cóż, Davidzie, to też jakiś sposób na powrót na drogę.
-Z powrotem na trasie, Davidzie. Stracony czas, ale dalej są w grze.
+No cóż, Marku, to też jakiś sposób na powrót na drogę.
+Z powrotem na trasie, Marku. Stracony czas, ale dalej są w grze.
 
 ## colour_launch | colour | normal
-Dobry start, Davidzie. Czysto z linii.
-Davidzie, pierwsze zakręty dużo nam powiedzą.
+Dobry start, Marku. Czysto z linii.
+Marku, pierwsze zakręty dużo nam powiedzą.
 
 ## colour_jump | colour | normal
-Davidzie, chciałabym wiedzieć, co im zrobiło to lądowanie.
-Ładny skok, Davidzie. I lądowanie prosto jak strzała.
+Marku, chciałabym wiedzieć, co im zrobiło to lądowanie.
+Ładny skok, Marku. I lądowanie prosto jak strzała.

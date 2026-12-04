@@ -1,44 +1,44 @@
 # Még több beszélgetés a két kommentátor között, ahogy történnek a dolgok: az autó, a tempó, egy baleset, a stúdió.
 
 ## scene reading_the_road | car
-L: Ava, mit látsz ennél a párosnál?
+L: Noémi, mit látsz ennél a párosnál?
 C: Nagyon tiszta kézmunka. Nem harcolnak az autóval.
 L: Ez mindig jó jel.
-C: A gyorsak mindig lassúnak tűnnek, David.
+C: A gyorsak mindig lassúnak tűnnek, Tamás.
 
 ## scene notes_rhythm | car
-C: Hallgasd ennek a ritmusát, David.
+C: Hallgasd ennek a ritmusát, Tamás.
 L: A motorét?
 C: Mindenét. Fék, kanyar, gáz. Mint a zene.
 L: Ralizene. A kedvencem.
 
 ## scene inside_the_car | car
-L: Milyen most bent az autóban, Ava?
+L: Milyen most bent az autóban, Noémi?
 C: Hangos. Forró. És nagyon, nagyon zsúfolt.
 L: És a navigátor?
 C: A következő három kanyart olvassa, amíg a versenyző ezt veszi.
 
 ## scene commitment_talk | car
 C: Látszik az elszántság ezeken a bukkanókon.
-L: Padlógáz, Ava?
+L: Padlógáz, Noémi?
 C: Padlógáz, és teljes bizalom az itinerben.
 L: Én levenném a gázt. Minden egyes alkalommal.
 
 ## scene the_trees_again | car
-L: Olyan közel vannak itt a fák, Ava.
-C: Elég közel ahhoz, hogy meg lehessen érinteni őket, David.
+L: Olyan közel vannak itt a fák, Noémi.
+C: Elég közel ahhoz, hogy meg lehessen érinteni őket, Tamás.
 L: Kérlek, ne.
 C: Hát, nagyjából ez a lényeg.
 
 ## scene braking_point | car
-C: Figyeld a következő fékpontot, David.
+C: Figyeld a következő fékpontot, Tamás.
 L: Későn, még később...
 C: Most.
 L: Ez késő volt!
 C: Ez tökéletes volt.
 
 ## scene the_surface | car
-L: Hogy bírja a burkolat, Ava?
+L: Hogy bírja a burkolat, Noémi?
 C: Kezd szétmenni. A későbbi autóknak kevesebb tapadás jut.
 L: Akkor a korán indulóknak könnyű dolguk volt?
 C: Könnyebb. Ezen a gyorsaságin semmi sem könnyű.
@@ -51,20 +51,20 @@ L: Aki finom, az gyors, ahogy mondják!
 C: Így mondják. Mert igaz.
 
 ## scene the_engine_note | car
-L: Hallod ezt a motort, Ava?
+L: Hallod ezt a motort, Noémi?
 C: Minden váltás előtt a leszabályzáson.
 L: Ez jó?
 C: Bátor. A motor talán nem értene egyet.
 
 ## scene gear_count | car
-L: Hányszor váltanak egy ilyen gyorsaságin, Ava?
+L: Hányszor váltanak egy ilyen gyorsaságin, Noémi?
 C: Százszor. Talán többször is.
 L: Már a gondolattól fáj a kezem.
-C: A kezed egész nap egy kávésbögrét tart, David.
+C: A kezed egész nap egy kávésbögrét tart, Tamás.
 
 ## scene hold_breath | car
-L: Visszatartom a lélegzetem, Ava.
-C: Lélegezz, David. Jól csinálják.
+L: Visszatartom a lélegzetem, Noémi.
+C: Lélegezz, Tamás. Jól csinálják.
 L: Majd a célban lélegzem.
 C: Az hosszú idő levegő nélkül.
 
@@ -75,56 +75,56 @@ C: Azt jelenti, hogy száraz az út. Rengeteg tapadás alatta.
 L: És rengeteg por a nézők szendvicseiben.
 
 ## scene trusting_notes | car
-L: Szerinted teljesen megbíznak az itinerben, Ava?
+L: Szerinted teljesen megbíznak az itinerben, Noémi?
 C: Muszáj nekik. Ilyen tempónál nem látni elég messzire.
 L: Ez félelmetes.
 C: Ez a rali.
 
 ## scene right_line | car
-C: Nézd itt az ívet, David.
+C: Nézd itt az ívet, Tamás.
 L: Szélesen be?
 C: Szélesen be, a belső ívpontot elkapni, és kifelé minden centit kihasználni.
 L: Te ezt könnyűnek mutatod.
 C: Mondani könnyű.
 
 ## scene compare_pace | car
-L: Ez gyorsabb, mint az élen álló, Ava?
+L: Ez gyorsabb, mint az élen álló, Noémi?
 C: Helyenként. A lassú kanyarokban veszítenek egy kicsit.
 L: És a gyorsakban?
 C: A gyorsakban repülnek.
 
 ## scene the_watchers | car
-C: Képzeld el, hogy ott állsz annál a kanyarnál, David.
+C: Képzeld el, hogy ott állsz annál a kanyarnál, Tamás.
 L: Egy termosz teával!
 C: És az autó keresztben jön feléd.
 L: Elejteném a teát.
 
 ## scene suspension | car
-L: Mindenfelé ugrál az autó, Ava!
+L: Mindenfelé ugrál az autó, Noémi!
 C: A futómű keményen dolgozik. Durva az út.
 L: Ez fáj?
 C: Kérdezd meg holnap reggel a navigátort.
 
 ## scene good_momentum | car
-C: Most már lendületben vannak, David.
+C: Most már lendületben vannak, Tamás.
 L: Érezni, ugye?
 C: Minden kanyar egy kicsit jobb az előzőnél.
 L: Csak így tovább!
 
 ## scene so_close | car
-L: Milyen közel van ez a szélhez, Ava?
+L: Milyen közel van ez a szélhez, Noémi?
 C: Centikre.
 L: Centikre!
 C: A raliversenyzők centiben mérnek. Mindenki más méterben.
 
 ## scene camera_love | car
-L: Imádom ezt a kameraállást, Ava.
+L: Imádom ezt a kameraállást, Noémi.
 C: Innen tényleg látszik a sebesség.
 L: És ahogy suhannak el a fák!
 C: Ijesztő tempóban.
 
 ## scene in_the_zone | car
-C: Ez a versenyző most a saját világában van, David.
+C: Ez a versenyző most a saját világában van, Tamás.
 L: Honnan tudod?
 C: Semmi habozás. Semmi kétely. Csak vezetés.
 L: Bárcsak én is így tudnék koncentrálni.
@@ -137,49 +137,49 @@ C: Egyszerre a kettőn. Ez stabilan tartja az autót.
 L: Az én lábaim egy pedállal is alig boldogulnak.
 
 ## scene co_driver_hero | car
-L: Egy nagy taps a navigátoroknak, Ava!
+L: Egy nagy taps a navigátoroknak, Noémi!
 C: A rali névtelen hősei.
 L: Ilyen tempóban olvasni!
 C: Úgy, hogy közben nem lesznek rosszul. Ez az igazi tudás.
 
 ## scene sun_in_eyes | car
-C: Itt alacsonyan süt a nap a fák között, David.
+C: Itt alacsonyan süt a nap a fák között, Tamás.
 L: Biztos vakító.
 C: Ilyenkor még jobban kell bízni az itinerben.
 L: Itiner és napszemüveg.
 
 ## scene halfway_chat | car
-L: Félúton vagyunk, Ava. Mit gondolsz?
+L: Félúton vagyunk, Noémi. Mit gondolsz?
 C: A második fele trükkösebb.
 L: Akkor nehezebb lesz?
-C: Mindig nehezebb lesz, David. Ez a szabály.
+C: Mindig nehezebb lesz, Tamás. Ez a szabály.
 
 ## scene the_noise | car
-L: Hangos ott bent, Ava?
+L: Hangos ott bent, Noémi?
 C: Az ember a saját gondolatait sem hallja.
 L: Hogy beszélnek egymással?
 C: Interkomon. És sok kiabálással.
 
 ## scene speed_trap | car
-L: Mennyivel mennek itt, Ava? Százötvennel?
+L: Mennyivel mennek itt, Noémi? Százötvennel?
 C: Inkább százhetvennel.
 L: A fák között!
 C: A fák között.
 
 ## scene nervous_viewer | car
-C: Idegesnek tűnsz, David.
+C: Idegesnek tűnsz, Tamás.
 L: Mindig ideges vagyok, amikor ilyen gyorsak.
 C: Még csak nem is ülsz az autóban.
 L: Lélekben ott ülök!
 
 ## scene careful_today | slow
-L: Ma óvatosan mennek, Ava.
+L: Ma óvatosan mennek, Noémi.
 C: Néha nem az óra az egyetlen, ami számít.
 L: Beérni a célba?
 C: Beérni a célba mind a négy kerékkel.
 
 ## scene learning_stage | slow
-C: Szerintem most tanulják a gyorsaságit, David.
+C: Szerintem most tanulják a gyorsaságit, Tamás.
 L: Egy gyakorló menet?
 C: Inkább egy gyors bejárás. Legközelebb gyorsabbak lesznek.
 L: Tetszik ez a türelem.
@@ -197,41 +197,41 @@ C: Még nincs. Minden kanyarral jön.
 L: Gyerünk, menni fog!
 
 ## scene the_long_game | slow
-L: Van itt valami stratégia, Ava?
+L: Van itt valami stratégia, Noémi?
 C: Egy tiszta célba érés többet ér egy kicsúszásnál.
 L: A nyúl és a teknős!
-C: A teknős szokta végigmenni a ralikat, David.
+C: A teknős szokta végigmenni a ralikat, Tamás.
 
 ## scene everybody_starts | slow
-C: Mindenki valahol kezdi, David.
+C: Mindenki valahol kezdi, Tamás.
 L: Még a gyorsak is?
 C: A gyorsak lassabban kezdték ennél, ígérem.
 L: Ez biztató!
 
 ## scene on_a_flyer | fast
-L: Repülnek, Ava!
+L: Repülnek, Noémi!
 C: Nézd a részidőket. Minden zöld.
 L: Kibírják?
 C: Ha nyugodtak maradnak. Nagy ha.
 
 ## scene new_benchmark | fast
-C: Ez lehet az új mérce, David.
+C: Ez lehet az új mérce, Tamás.
 L: Ne mondd ki hangosan!
 C: Miért ne?
 L: Elkiabálod!
 
 ## scene top_three_pace | fast
-L: Dobogós tempó, Ava?
+L: Dobogós tempó, Noémi?
 C: Legalább. Talán több.
 L: Talán az első hely?
 C: Várjuk meg a következő részidőt, mielőtt izgatottak leszünk.
 L: Késő, én már izgatott vagyok!
 
 ## scene ice_cool | fast
-L: Olyan nyugodtnak tűnnek, Ava!
+L: Olyan nyugodtnak tűnnek, Noémi!
 C: Nyugodt kezek, gyors autó.
 L: Én sikítanék.
-C: Te sikítasz is, David. Ötpercenként.
+C: Te sikítasz is, Tamás. Ötpercenként.
 
 ## scene the_leader_watching | fast
 C: Valahol a mai élen álló ezt nézi.
@@ -240,7 +240,7 @@ C: Valószínűleg. Ez ijesztő tempó.
 L: Bocsi, élen álló!
 
 ## scene risk_reward | fast
-L: Kockáztatnak, Ava?
+L: Kockáztatnak, Noémi?
 C: Kiszámítottan.
 L: Mi a különbség?
 C: A kiszámított kockázatot túléled.
@@ -252,10 +252,10 @@ C: Az eredménylista élére különleges.
 L: Tartsátok! Tartsátok!
 
 ## scene cold_sweat | crash
-L: Ettől biztos kiverte őket a hideg veríték, Ava.
+L: Ettől biztos kiverte őket a hideg veríték, Noémi.
 C: Egy darabig remegni fog a kezük.
 L: Az enyém is remeg, pedig fotelben ülök.
-C: Kiöntötted a kávédat, David.
+C: Kiöntötted a kávédat, Tamás.
 
 ## scene check_the_car | crash
 C: Kíváncsi vagyok, milyen állapotban van ezek után az autó.
@@ -264,7 +264,7 @@ C: A futómű-beállítás most talán kicsit kreatív.
 L: Kreatív kormányzás. Érdekes.
 
 ## scene keep_going | crash
-L: Folytatják, Ava!
+L: Folytatják, Noémi!
 C: Ez a rali szelleme. Soha nem feladni.
 L: Még egy görbe autóval is?
 C: Főleg egy görbe autóval.
@@ -276,56 +276,56 @@ C: És egy nagyon hosszú lista.
 L: Ami úgy kezdődik: „minden”.
 
 ## scene lessons_learnt | crash
-L: Mit tanulnak ebből, Ava?
+L: Mit tanulnak ebből, Noémi?
 C: Hogy az a kanyar zárul. Sosem fogják elfelejteni.
 L: Beírják az itinerbe?
 C: Csupa nagybetűvel.
 
 ## scene could_happen | crash
-C: A legjobbakkal is megesik, David.
+C: A legjobbakkal is megesik, Tamás.
 L: Még veled is?
 C: Főleg velem. Egész gyűjteményem van.
 L: Miből?
 C: Behorpadt lökhárítókból.
 
 ## scene time_lost_crash | crash
-L: Mennyi időbe került ez nekik, Ava?
+L: Mennyi időbe került ez nekik, Noémi?
 C: Tíz másodpercbe, talán tizenötbe.
 L: Ezzel vége a napjuknak?
 C: Nem, ha másoknak is lesz egy-egy rossz pillanata.
 
 ## scene studio_waiting | studio
-L: Csend van odakint, Ava.
+L: Csend van odakint, Noémi.
 C: A csend a következő menet előtt.
 L: Elvonási tüneteim vannak.
-C: Két perce van csend, David.
+C: Két perce van csend, Tamás.
 
 ## scene the_board_talk | studio
-C: Nézd az eredménylistát, David. Középen nagyon szoros.
+C: Nézd az eredménylistát, Tamás. Középen nagyon szoros.
 L: Mennyire?
 C: Fél másodpercen belül öt helyezés.
 L: Fél másodperc! Az egy kanyar!
 
 ## scene who_next | studio
-L: Szerinted ki lesz a következő a gyorsaságin, Ava?
+L: Szerinted ki lesz a következő a gyorsaságin, Noémi?
 C: Valaki bátor, remélem.
 L: És gyors!
 C: Előbb bátor. A gyors jön utána.
 
 ## scene studio_predictions | studio
-L: Valami tipp a nap hátralévő részére, Ava?
+L: Valami tipp a nap hátralévő részére, Noémi?
 C: A legjobb idő nem marad meg.
 L: Merész!
 C: Este mindig talál valaki néhány tizedet.
 
 ## scene stage_secrets | studio
-C: Elmondjam ennek a gyorsaságinak a titkát, David?
+C: Elmondjam ennek a gyorsaságinak a titkát, Tamás?
 L: Mondd!
 C: A középső rész. Ott nyerik vagy ott veszítik el.
 L: Feljegyeztem. Nem mintha én vezetném.
 
 ## scene studio_maps | studio
-L: Nézd ennek a gyorsaságinak a térképét, Ava. Milyen kanyargós!
+L: Nézd ennek a gyorsaságinak a térképét, Noémi. Milyen kanyargós!
 C: Mint egy tányér spagetti.
 L: Most megéheztem.
 C: Hát persze.
@@ -337,7 +337,7 @@ C: Remélem, mindenkinek jut forró ital.
 L: És takaró!
 
 ## scene empty_stage_rest | studio
-L: Nem szeretem az üres gyorsaságit, Ava.
-C: Csak pihen, David.
+L: Nem szeretem az üres gyorsaságit, Noémi.
+C: Csak pihen, Tamás.
 L: Mire pihen?
 C: A következő bátor lélekre.

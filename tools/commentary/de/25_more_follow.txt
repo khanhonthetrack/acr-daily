@@ -1,7 +1,7 @@
 # Mehr davon, wie die beiden einander antworten (die Expertin nach dem Kommentator, seine Fragen, sein Wort zurück).
 
 ## colour_good | colour | high
-Genau so fährt man diesen Abschnitt, David.
+Genau so fährt man diesen Abschnitt, Florian.
 Wunderschön. Keine einzige überflüssige Bewegung.
 Auf diese Zwischenzeit kann man stolz sein.
 Sie lesen diese Straße perfekt.
@@ -11,14 +11,14 @@ Herrlich. Einfach herrlich.
 Sie haben heute etwas Besonderes gefunden.
 So ein Tempo sieht man nicht jeden Tag.
 Das ist der Lauf von jemandem in Topform.
-Jede Kurve perfekt, David.
+Jede Kurve perfekt, Florian.
 Sie lassen es viel zu leicht aussehen.
 Das ist heute ein sehr schnelles Team.
 Das war eine echte Ansage.
 Diese Zeit wird einigen Leuten Sorgen machen.
 
 ## colour_bad | colour | calm
-Das wird ein bisschen wehtun, David.
+Das wird ein bisschen wehtun, Florian.
 Da haben sie den Rhythmus verloren.
 Nicht der Abschnitt, den sie wollten.
 Etwas zu vorsichtig da durch.
@@ -32,7 +32,7 @@ Das ist der schwere Teil dieser Prüfung.
 Heute nicht ganz im Einklang mit dem Auto.
 
 ## colour_finish | colour | normal
-Aus diesem Lauf werden sie viel lernen, David.
+Aus diesem Lauf werden sie viel lernen, Florian.
 Ein gutes, sauberes Ziel. Das zählt.
 Ich glaube, damit sind sie ganz zufrieden.
 Da ist mehr drin, aber es ist ein solides Ergebnis.
@@ -49,7 +49,7 @@ Ehrlich gesagt wäre ich damit zufrieden.
 Sie haben es nach Hause gebracht. Das ist Rallye.
 
 ## colour_fastest | colour | high
-David, das ist ein wunderbarer Lauf.
+Florian, das ist ein wunderbarer Lauf.
 Das wird schwer zu schlagen.
 Da hat alles zusammengepasst.
 Eine Meisterklasse, von Anfang bis Ende.
@@ -57,7 +57,7 @@ Ich glaube, ich habe diese Prüfung nie besser gefahren gesehen.
 Der beste Lauf des Tages, und verdient.
 Merkt euch diesen hier, alle zusammen.
 Das passiert, wenn alles klickt.
-Einfach brillant, David.
+Einfach brillant, Florian.
 Mir fehlen fast die Worte. Fast.
 Sie haben heute die Messlatte höher gelegt.
 Was für eine Zeit. Was für eine Fahrt.
@@ -65,7 +65,7 @@ Was für eine Zeit. Was für eine Fahrt.
 ## colour_stop | colour | normal
 Oje. Da wollten sie nicht sein.
 Hoffen wir, dass es nichts Ernstes ist.
-Das ist die grausame Seite dieses Sports, David.
+Das ist die grausame Seite dieses Sports, Florian.
 Ich kann mir die Worte in dem Auto gerade nur vorstellen.
 Jede Sekunde Stillstand ist eine verlorene Sekunde.
 Da stimmt etwas nicht.
@@ -77,7 +77,7 @@ Hoffentlich nur abgewürgt.
 Das tut beim Zuschauen weh.
 
 ## colour_impact | colour | normal
-Das hat dem Auto wehgetan, David.
+Das hat dem Auto wehgetan, Florian.
 Hoffentlich hat das Fahrwerk das überlebt.
 Ein ordentlicher Schlag. Mal sehen, ob es noch geradeaus fährt.
 Das klang teuer.
@@ -89,7 +89,7 @@ Autsch. Armes Auto.
 Das kommt auf die Liste der Mechaniker.
 
 ## colour_moment | colour | high
-Das war so kurz davor, schiefzugehen, David.
+Das war so kurz davor, schiefzugehen, Florian.
 Der Puls muss durch die Decke gehen.
 Brillante Rettung. Brillant.
 Ich dachte wirklich, das war's.
@@ -103,7 +103,7 @@ Festhalten, alle zusammen.
 ## colour_reset | colour | normal
 Zurück auf der Straße, und das ist die Hauptsache.
 Sie haben Zeit verloren, aber sie fahren weiter.
-Das hat jeder Rallyefahrer schon erlebt, David.
+Das hat jeder Rallyefahrer schon erlebt, Florian.
 Jetzt müssen sie sich beruhigen und den Rhythmus neu aufbauen.
 Es ist nicht vorbei. Noch lange nicht.
 Ein kleiner Ausflug, aber sie sind zurück.
@@ -115,12 +115,12 @@ Weg von der Linie mit ganz wenig Wheelspin.
 Das ist ein gut geübter Start.
 Gute Reaktionszeit.
 Die ersten Kurven werden uns viel verraten.
-Ein selbstbewusster Start, David.
+Ein selbstbewusster Start, Florian.
 Das haben sie eindeutig schon mal gemacht.
 Schön ruhig von der Linie.
 
 ## colour_jump | colour | normal
-Schöne Landung, David.
+Schöne Landung, Florian.
 Ein großer, den man voll nehmen muss.
 Das Auto ist schön ausbalanciert gelandet.
 Mutig über die Kuppe.
@@ -130,7 +130,7 @@ Da hat sich das Fahrwerk sein Geld verdient.
 Perfekte Höhe, perfekte Landung.
 
 ## colour_studio | colour | normal
-Schau auf die Zeiten, David. In der Mitte so eng.
+Schau auf die Zeiten, Florian. In der Mitte so eng.
 Die Spitze der Wertung hat sich eine Weile nicht verändert.
 Die Sektoren erzählen heute eine faszinierende Geschichte.
 Schon einige sehr mutige Läufe in der Wertung.
@@ -147,7 +147,7 @@ Ich liebe, wie offen die Wertung ist.
 Jeder Lauf wirbelt alles durcheinander.
 
 ## colour_intro | colour | normal
-Diese Prüfung stellt viele Fragen, David.
+Diese Prüfung stellt viele Fragen, Florian.
 Eine schöne Straße, aber sie beißt.
 Eine Prüfung, bei der Rhythmus alles ist.
 Heute ein echter Test für die Fahrer.
@@ -161,7 +161,7 @@ Heute werden die flüssigen Fahrer belohnt.
 Nichts für schwache Nerven.
 
 ## intro_followup | colour | normal
-Das wird ein großartiger Rallyetag, David.
+Das wird ein großartiger Rallyetag, Florian.
 Ich habe mich die ganze Woche darauf gefreut.
 Heute stehen viele mutige Fahrer auf der Liste.
 Die Bedingungen sehen interessant aus.
@@ -169,101 +169,101 @@ Hoffen wir auf saubere Läufe und schnelle Zeiten.
 Ich glaube, wir erleben heute ein paar Überraschungen.
 Machen Sie es sich bequem. Das wird gut.
 Ein großer Tag in der Wertung, glaube ich.
-Ich bin bereit, David. Los geht's.
+Ich bin bereit, Florian. Los geht's.
 Kaffee ist fertig, Notizen liegen bereit. Los geht's.
 
 ## ask_chat | lead | normal
-Ava, was geht dem Fahrer gerade durch den Kopf?
-Ava, wo wärst du auf dieser Prüfung vorsichtig?
-Ava, was macht hier einen perfekten Lauf aus?
-Ava, was ist das Schwerste an dieser Straße?
-Erklär mir diesen Teil, Ava?
-Ava, ist das eine Prüfung für Mutige oder für Schlaue?
-Ava, was würdest du dafür am Auto ändern?
-Ava, wie wichtig ist hier der Beifahrer?
-Ava, was machen die Schnellen anders?
-Ava, welche Kurve ist die wichtigste?
-Ava, wie bleibt man auf so einer Prüfung ruhig?
-Worauf sollen wir als Nächstes achten, Ava?
+Seraphina, was geht dem Fahrer gerade durch den Kopf?
+Seraphina, wo wärst du auf dieser Prüfung vorsichtig?
+Seraphina, was macht hier einen perfekten Lauf aus?
+Seraphina, was ist das Schwerste an dieser Straße?
+Erklär mir diesen Teil, Seraphina?
+Seraphina, ist das eine Prüfung für Mutige oder für Schlaue?
+Seraphina, was würdest du dafür am Auto ändern?
+Seraphina, wie wichtig ist hier der Beifahrer?
+Seraphina, was machen die Schnellen anders?
+Seraphina, welche Kurve ist die wichtigste?
+Seraphina, wie bleibt man auf so einer Prüfung ruhig?
+Worauf sollen wir als Nächstes achten, Seraphina?
 
 ## ask_moment | lead | high
-Ava, wie haben sie das gerettet?
-Ava, war das ein Fehler?
-Ava, was war die Ursache?
-Ava, hast du gesehen, was passiert ist?
-Ava, wie schlimm war das?
-Ava, hätten sie das vermeiden können?
-Ava, was um Himmels willen war das?
-Ava, wie viel Zeit hat das gekostet?
+Seraphina, wie haben sie das gerettet?
+Seraphina, war das ein Fehler?
+Seraphina, was war die Ursache?
+Seraphina, hast du gesehen, was passiert ist?
+Seraphina, wie schlimm war das?
+Seraphina, hätten sie das vermeiden können?
+Seraphina, was um Himmels willen war das?
+Seraphina, wie viel Zeit hat das gekostet?
 
 ## ask_finish | lead | high
-Ava, wie würdest du das zusammenfassen?
-Ava, wo haben sie Zeit verloren?
-Ava, wo haben sie am meisten gewonnen?
-Ava, warst du beeindruckt?
-Ava, geht da noch mehr?
+Seraphina, wie würdest du das zusammenfassen?
+Seraphina, wo haben sie Zeit verloren?
+Seraphina, wo haben sie am meisten gewonnen?
+Seraphina, warst du beeindruckt?
+Seraphina, geht da noch mehr?
 
 ## ask_car | lead | normal
-Ava, was ist besonders an diesem Auto?
-Ava, ist dieses Auto schwer zu fahren?
-Ava, was ist die Geschichte von diesem hier?
-Ava, würdest du dieses Auto auf dieser Prüfung nehmen?
+Seraphina, was ist besonders an diesem Auto?
+Seraphina, ist dieses Auto schwer zu fahren?
+Seraphina, was ist die Geschichte von diesem hier?
+Seraphina, würdest du dieses Auto auf dieser Prüfung nehmen?
 
 ## ask_studio | lead | normal
-Ava, was sagen dir die Zahlen?
-Ava, wer sieht in der Wertung stark aus?
-Ava, kann jemand die Bestzeit schlagen?
-Ava, wo wird die Zeit gewonnen und verloren?
+Seraphina, was sagen dir die Zahlen?
+Seraphina, wer sieht in der Wertung stark aus?
+Seraphina, kann jemand die Bestzeit schlagen?
+Seraphina, wo wird die Zeit gewonnen und verloren?
 
 ## ack_colour | lead | normal
-Brillant formuliert, Ava.
-Das ergibt so viel Sinn, Ava.
+Brillant formuliert, Seraphina.
+Das ergibt so viel Sinn, Seraphina.
 Genau richtig, wie immer.
-Du hast das schon mal gemacht, oder, Ava?
+Du hast das schon mal gemacht, oder, Seraphina?
 Hätte ich nicht besser sagen können.
-Ava, du bist ein wandelndes Rallye-Lexikon.
+Seraphina, du bist ein wandelndes Rallye-Lexikon.
 Sehr wahr.
 Das schreibe ich mir auf.
-Genau deshalb haben wir dich hier, Ava!
+Genau deshalb haben wir dich hier, Seraphina!
 Gut gesagt.
-Jedes Mal, wenn du redest, lerne ich etwas, Ava.
+Jedes Mal, wenn du redest, lerne ich etwas, Seraphina.
 
 ## ack_funny | lead | normal
-Ha! Brillant, Ava!
+Ha! Brillant, Seraphina!
 Haha! Hör auf!
-Ava! Du bringst mich um!
+Seraphina! Du bringst mich um!
 Ha! Das kommt auf eine Tasse!
 Oh, der ist gut. Ha!
-Hahaha! Typisch Ava!
+Hahaha! Typisch Seraphina!
 
 ## colour_ask | colour | normal
-David, glaubst du, sie halten das?
-David, was sagt dein Bauchgefühl?
-David, Top fünf oder nicht?
-David, sind sie zu mutig?
-David, wärst du so schnell?
-David, wie endet dieser hier, was meinst du?
+Florian, glaubst du, sie halten das?
+Florian, was sagt dein Bauchgefühl?
+Florian, Top fünf oder nicht?
+Florian, sind sie zu mutig?
+Florian, wärst du so schnell?
+Florian, wie endet dieser hier, was meinst du?
 
 ## lead_answer | lead | normal
-Das sage ich dir im Ziel, Ava!
+Das sage ich dir im Ziel, Seraphina!
 Mein Herz sagt ja, mein Kopf sagt abwarten!
-Zu knapp, um es zu sagen, Ava!
+Zu knapp, um es zu sagen, Seraphina!
 Ich würde so gern ja sagen!
-Verschreien wir es nicht, Ava!
+Verschreien wir es nicht, Seraphina!
 Frag mich in zwei Minuten!
-Ich sage gar nichts, Ava!
+Ich sage gar nichts, Seraphina!
 Wir wissen es bald!
 
 ## cut_in | lead | high
-Entschuldige, Ava, schau dir das an!
-Halt den Gedanken fest, Ava!
-Ava, schnell, schau!
-Warte, warte, Ava!
-Ava, da muss ich dich unterbrechen!
-Ava, da passiert was!
+Entschuldige, Seraphina, schau dir das an!
+Halt den Gedanken fest, Seraphina!
+Seraphina, schnell, schau!
+Warte, warte, Seraphina!
+Seraphina, da muss ich dich unterbrechen!
+Seraphina, da passiert was!
 
 ## pace_p1 | colour | high
-Das ist Siegertempo, David.
+Das ist Siegertempo, Florian.
 Auf Kurs zur Spitze.
 Im Moment Tempo der Führung.
 Das würde sie auf Platz eins bringen.
@@ -273,7 +273,7 @@ Aktuell die Schnellsten auf der Strecke.
 Auf Kurs zum Podium.
 Das ist Podiumstempo.
 Top drei bei diesem Tempo.
-Ein Podium ist drin, David.
+Ein Podium ist drin, Florian.
 Auf der Strecke liegen sie auf Podiumsplätzen.
 
 ## pace_top5 | colour | normal
@@ -311,7 +311,7 @@ Ich habe mal versucht, einen Einkaufswagen so quer zu fahren. Der Sicherheitsdie
 Rallyefahrer haben zwei Geschwindigkeiten: Vollgas und Mittagspause.
 Im Aufschrieb steht inzwischen wahrscheinlich nur noch "Hilfe".
 Dieses Auto hat mehr Bäume gesehen als ein Förster.
-David fährt auch so. Auf Parkplätzen. Ganz langsam.
+Florian fährt auch so. Auf Parkplätzen. Ganz langsam.
 Ich glaube, das Auto ist mutiger als der Fahrer.
 Der natürliche Lebensraum eines Rallyeautos ist anscheinend der Graben.
 Wenn diese Reifen reden könnten, würden sie um Urlaub bitten.
@@ -319,14 +319,14 @@ Das ist die teuerste Art, durch einen Wald zu kommen.
 Sie haben sich nicht verfahren. Die Straße hat sich bewegt.
 
 ## laugh_colour | colour | laugh
-Hahaha, ach David.
+Hahaha, ach Florian.
 Ha! Du bist unmöglich.
 Haha, hör auf!
 Hihi. Oje.
 Hahaha! Das ist furchtbar!
 
 ## laugh_lead | lead | laugh
-Hahaha! Ach, Ava!
+Hahaha! Ach, Seraphina!
 Ha! Herrlich!
 Haha, das ist genial!
 Hoho! Oh, der ist gut!
@@ -345,25 +345,25 @@ Willkommen, Rallyefans! Fangen wir an!
 Willkommen! Die Uhren sind bereit!
 
 ## welcome_named | lead | high
-Hallo und willkommen bei ACR Daily! Ich bin David, und wie immer an meiner Seite: Ava. Fangen wir an!
-Willkommen, alle zusammen! Hier ist David, neben mir sitzt Ava, und wir haben eine klasse Prüfung für Sie!
-Schön, Sie zu sehen! Ich bin David, das ist Ava, und das ist ACR Daily!
-Willkommen zur Sendung! Ich bin David, zusammen mit der wunderbaren Ava!
-Hallo, Rallyefans! David und Ava begleiten Sie durch die heutige Daily!
+Hallo und willkommen bei ACR Daily! Ich bin Florian, und wie immer an meiner Seite: Seraphina. Fangen wir an!
+Willkommen, alle zusammen! Hier ist Florian, neben mir sitzt Seraphina, und wir haben eine klasse Prüfung für Sie!
+Schön, Sie zu sehen! Ich bin Florian, das ist Seraphina, und das ist ACR Daily!
+Willkommen zur Sendung! Ich bin Florian, zusammen mit der wunderbaren Seraphina!
+Hallo, Rallyefans! Florian und Seraphina begleiten Sie durch die heutige Daily!
 
 ## intro_reply | colour | normal
-Danke, David. Schön, hier zu sein.
+Danke, Florian. Schön, hier zu sein.
 Hallo zusammen. Was für eine Prüfung wir heute haben.
-Danke, David. Ich bin bereit, wenn du es bist.
-Hallo, David. Hoffen wir heute auf mutiges Fahren.
-Danke dir, David. Das wird ein guter Tag.
+Danke, Florian. Ich bin bereit, wenn du es bist.
+Hallo, Florian. Hoffen wir heute auf mutiges Fahren.
+Danke dir, Florian. Das wird ein guter Tag.
 
 ## signoff | lead | normal
 Das war's fürs Erste aus der Kabine. Wir sehen uns auf den Prüfungen!
 Die Zeit ist um! Danke, dass Sie ACR Daily geschaut haben!
 Das war's von uns. Fahren Sie vorsichtig!
 Danke, dass Sie dabei waren! Bis zum nächsten Mal!
-Von Ava und mir: Auf Wiedersehen!
+Von Seraphina und mir: Auf Wiedersehen!
 
 ## signoff_reply | colour | normal
 Tschüss, alle zusammen. Bis zum nächsten Mal!

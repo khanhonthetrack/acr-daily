@@ -1,7 +1,7 @@
 # Unas últimas: más charla para los ratos tranquilos, más preguntas entre ellos, más bromas que vuelven.
 
 ## colour_chat | colour | normal
-Creo que es uno de los mejores tramos del juego, David.
+Creo que es uno de los mejores tramos del juego, Tristán.
 Los pilotos que recorren el tramo de cabeza siempre lo hacen mejor.
 Un tramo así premia a quien sigue aprendiéndoselo.
 Fíjense en las sombras en la carretera. Esconden los baches.
@@ -55,32 +55,32 @@ Cada piloto tiene un punto débil distinto. Este tramo lo encuentra.
 ¡Mucho compromiso ahí!
 
 ## ask_chat | lead | normal
-Ava, ¿cuál es tu parte favorita de este tramo?
-Ava, ¿qué separa hoy al top diez del resto?
-Ava, si ahora fueras de copiloto, ¿qué dirías?
-Ava, ¿es un tramo de coche o un tramo de piloto?
-Ava, ¿cuál es el mayor error que comete la gente aquí?
-Ava, ¿en qué te fijas en esta pasada?
+Ximena, ¿cuál es tu parte favorita de este tramo?
+Ximena, ¿qué separa hoy al top diez del resto?
+Ximena, si ahora fueras de copiloto, ¿qué dirías?
+Ximena, ¿es un tramo de coche o un tramo de piloto?
+Ximena, ¿cuál es el mayor error que comete la gente aquí?
+Ximena, ¿en qué te fijas en esta pasada?
 
 ## colour_ask | colour | normal
-David, ¿quién crees que estará arriba al final del día?
-David, ¿prefieres correr este tramo o verlo?
-David, ¿cuál es tu momento favorito de hoy hasta ahora?
-David, ¿estás tan nervioso como yo?
+Tristán, ¿quién crees que estará arriba al final del día?
+Tristán, ¿prefieres correr este tramo o verlo?
+Tristán, ¿cuál es tu momento favorito de hoy hasta ahora?
+Tristán, ¿estás tan nervioso como yo?
 
 ## lead_answer | lead | normal
-¡El más valiente, Ava!
+¡El más valiente, Ximena!
 ¡Verlo, sin duda! ¡Me gusta estar vivo!
 ¡Ese salto enorme de antes! ¡De calle!
-¡Más nervioso, Ava! ¡Mucho más!
+¡Más nervioso, Ximena! ¡Mucho más!
 
 ## ack_colour | lead | normal
-¡Palabras sabias de Ava, amigos!
-Podría escucharte todo el día, Ava.
-Ese es justo el análisis que necesitamos, Ava.
+¡Palabras sabias de Ximena, amigos!
+Podría escucharte todo el día, Ximena.
+Ese es justo el análisis que necesitamos, Ximena.
 Tienes toda la razón, como siempre.
 ¡Habla la experta!
-¡No podría estar más de acuerdo, Ava!
+¡No podría estar más de acuerdo, Ximena!
 
 ## waiting | lead | normal
 Ahora no hay nadie en el tramo. ¡No se vayan!
@@ -101,147 +101,147 @@ Los tiempos no han parado de bajar en todo el día.
 Ya ha habido conducciones brillantes hoy.
 
 ## scene booth_birthday | any
-C: David, ¿es tu cumpleaños? Has traído tarta.
+C: Tristán, ¿es tu cumpleaños? Has traído tarta.
 L: No, es solo martes.
 C: ¿Tarta un martes?
 L: ¡En la cabina todos los días son de tarta!
 
 ## scene lost_voice | any
-L: Ava, creo que me estoy quedando sin voz.
+L: Ximena, creo que me estoy quedando sin voz.
 C: ¿De tanto gritar?
 L: ¡De tanta emoción!
-C: Es lo mismo, David.
+C: Es lo mismo, Tristán.
 
 ## scene paper_notes | any
-C: ¿Sigues usando notas en papel, David?
+C: ¿Sigues usando notas en papel, Tristán?
 L: Escribo en la mano.
 C: Eso explica la tinta en la cara.
 L: Es un tatuaje rallístico.
 
 ## scene water_bottle | any
-C: Deberías beber agua, David.
+C: Deberías beber agua, Tristán.
 L: ¡El café es casi todo agua!
 C: Así no funciona.
 L: ¡En la cabina sí!
 
 ## scene how_long | any
-L: ¿Cuánto llevamos con esto, Ava?
+L: ¿Cuánto llevamos con esto, Ximena?
 C: ¿Hoy, o en total?
 L: Hoy.
 C: Lo suficiente para seis cafés.
 
 ## scene the_flag | any
-L: ¿Qué significa la bandera amarilla, Ava?
+L: ¿Qué significa la bandera amarilla, Ximena?
 C: Peligro delante. Hay que frenar.
 L: ¿Y la roja?
 C: Parar. Tramo neutralizado.
 L: ¿Y la de cuadros?
-C: Eso es circuito, David. No rally.
+C: Eso es circuito, Tristán. No rally.
 
 ## scene viewer_question | any
-C: Un espectador pregunta cómo mantenemos tanto la calma, David.
+C: Un espectador pregunta cómo mantenemos tanto la calma, Tristán.
 L: ¿Estamos tranquilos?
 C: Yo sí.
 L: ¡Yo estoy tranquilo por dentro!
 
 ## scene the_handbrake | any
-L: Ava, ¿podría aprender a hacer un trompo con freno de mano?
+L: Ximena, ¿podría aprender a hacer un trompo con freno de mano?
 C: En un aparcamiento, con permiso, sí.
 L: ¿Con permiso?
 C: Con muchísimo permiso. Y sin más coches.
 
 ## scene favourite_number | any
-C: ¿Cuál es tu número favorito, David?
+C: ¿Cuál es tu número favorito, Tristán?
 L: ¡Cero coma cero cero uno!
 C: La diferencia más pequeña que existe.
 L: ¡La más emocionante que existe!
 
 ## scene rally_breakfast | morning
-L: ¿Qué desayuna un piloto de rally, Ava?
+L: ¿Qué desayuna un piloto de rally, Ximena?
 C: Gachas de avena. Energía lenta para un día largo.
 L: ¿No un cruasán?
 C: Los cruasanes son para los copilotos. Menos migas en las notas. En teoría.
 
 ## scene afternoon_slump | any
-C: Es el bajón de la tarde, David.
+C: Es el bajón de la tarde, Tristán.
 L: ¡Para mí no!
 C: Para nadie que tome tanto café.
 
 ## scene good_teamwork | any
-L: Hacemos buen equipo, Ava.
+L: Hacemos buen equipo, Ximena.
 C: Es verdad. Tú gritas, yo explico.
 L: ¡El equilibrio perfecto!
 
 ## scene earplugs | any
-C: ¿Quieres tapones para los oídos, David?
+C: ¿Quieres tapones para los oídos, Tristán?
 L: ¿Por qué?
 C: Para mí. Hoy estás muy ruidoso.
 L: ¡Es amor por el deporte!
 
 ## scene sim_rig | any
-L: Ava, ¿cómo es tu simulador en casa?
+L: Ximena, ¿cómo es tu simulador en casa?
 C: Un volante, unos pedales y una silla muy vieja.
 L: ¡El mío tiene baquet!
 C: Y aun así no te sale el trompo con freno de mano.
 
 ## scene sim_rig_again | any | after sim_rig
-C: ¿Sigues sin trompo con freno de mano en el simulador, David?
+C: ¿Sigues sin trompo con freno de mano en el simulador, Tristán?
 L: ¡Hice uno! ¡Contra una pared!
 C: Supongo que cuenta.
 
 ## scene world_tour | any
-C: Si las dailies pudieran ir a cualquier país, David, ¿a cuál?
+C: Si las dailies pudieran ir a cualquier país, Tristán, ¿a cuál?
 L: ¡A Japón! ¡Carreteras de montaña y una comida increíble!
 C: Yo, Islandia. Rally de volcanes.
 L: ¡Rally de volcanes!
 C: Neumáticos muy calientes.
 
 ## scene coffee_or_rally | any
-L: Ava, ¿café o rally? Solo puedes quedarte con uno.
+L: Ximena, ¿café o rally? Solo puedes quedarte con uno.
 C: Rally, obviamente.
 L: Café, obviamente.
 C: Sin café te quedarías dormido.
 L: ¡Sin rally también!
 
 ## scene the_wave | any
-C: El comisario acaba de saludar a la cámara, David.
+C: El comisario acaba de saludar a la cámara, Tristán.
 L: ¡Hola, comisario!
 C: No te oye.
 L: ¡Pero siente el cariño!
 
 ## scene rally_poet | any
-L: He escrito un poema, Ava.
+L: He escrito un poema, Ximena.
 C: Ay, no.
 L: Vuela la grava, el motor no se acaba, y el crono nunca falla.
 C: La verdad es que no está mal.
 L: ¡Soy un poeta del rally!
 
 ## scene poem_again | any | after rally_poet
-C: ¿Algún poema nuevo hoy, David?
+C: ¿Algún poema nuevo hoy, Tristán?
 L: Asfalto liso, el coche va preciso, y nadie pide permiso.
 C: Vas mejorando.
 L: ¡Práctica!
 
 ## scene nicknames | any
-C: David, ¿tienes algún apodo?
-L: ¡David "A Fondo" David!
+C: Tristán, ¿tienes algún apodo?
+L: ¡Tristán "A Fondo" Tristán!
 C: ¿Te lo puso alguien?
 L: Me lo puse yo.
 
 ## scene name_debate | any | after nicknames
-L: Ava, necesito un apodo para ti.
+L: Ximena, necesito un apodo para ti.
 C: Por favor, no.
-L: ¡Ava "La Cronómetro"!
+L: ¡Ximena "La Cronómetro"!
 C: Pues mira, me gusta bastante.
 
 ## scene booth_window | studio
-C: Ojalá pudiéramos ver el tramo desde aquí, David.
+C: Ojalá pudiéramos ver el tramo desde aquí, Tristán.
 L: ¡Podemos! ¡En las pantallas!
 C: No es lo mismo que estar allí.
 L: ¡Las pantallas son muy grandes!
 
 ## scene weekend_drive | weekend
-L: ¿Vas a salir a conducir este fin de semana, Ava?
+L: ¿Vas a salir a conducir este fin de semana, Ximena?
 C: Un paseo muy lento, al súper.
 L: ¿Ningún yump?
 C: No de camino al súper.

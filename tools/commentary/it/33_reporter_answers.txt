@@ -15,9 +15,9 @@ Non è stata la loro giornata, ma hanno fatto due chiacchiere con noi! Ti ascolt
 Niente traguardo per loro oggi, ma tanto da raccontare! Vai!
 
 ## reporter_anon_time | lead | high
-Il nostro inviato ha appena parlato con qualcuno che ha fatto {TIME}! A te!
+La nostra inviata ha appena parlato con qualcuno che ha fatto {TIME}! A te!
 A bordo prova, qualcuno che ha fermato il cronometro in {TIME} ci ha parlato! Ti ascoltiamo!
-Il nostro inviato ha intercettato qualcuno appena uscito dalla prova, {TIME} sul cronometro! Cosa ha detto?
+La nostra inviata ha intercettato qualcuno appena uscito dalla prova, {TIME} sul cronometro! Cosa ha detto?
 
 ## rep_feel_0 | reporter | normal
 Grazie! Qui sono carichissimi. In pieno, mi hanno detto, e si sono goduti ogni secondo!

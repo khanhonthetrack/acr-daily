@@ -1,44 +1,44 @@
-# Jeszcze więcej rozmów obojga na żywo: auto na ekranie, tempo, wypadnięcie, studio. David mówi do niej „Avo”.
+# Jeszcze więcej rozmów obojga na żywo: auto na ekranie, tempo, wypadnięcie, studio. Marek mówi do niej „Zosiu”.
 
 ## scene reading_the_road | car
-L: Avo, co widzisz u tej załogi?
+L: Zosiu, co widzisz u tej załogi?
 C: Bardzo czyste ręce. Nie walczą z autem.
 L: To zawsze dobry znak.
-C: Szybcy zawsze wyglądają na wolnych, Davidzie.
+C: Szybcy zawsze wyglądają na wolnych, Marku.
 
 ## scene notes_rhythm | car
-C: Posłuchaj tego rytmu, Davidzie.
+C: Posłuchaj tego rytmu, Marku.
 L: Silnika?
 C: Wszystkiego. Hamulec, skręt, gaz. Jak muzyka.
 L: Muzyka rajdowa. Moja ulubiona.
 
 ## scene inside_the_car | car
-L: Jak jest teraz w środku auta, Avo?
+L: Jak jest teraz w środku auta, Zosiu?
 C: Głośno. Gorąco. I bardzo, bardzo dużo roboty.
 L: A pilot?
 C: Czyta trzy kolejne zakręty, kiedy kierowca bierze ten.
 
 ## scene commitment_talk | car
 C: Na tych hopach widać zaangażowanie.
-L: Do dechy, Avo?
+L: Do dechy, Zosiu?
 C: Do dechy, z pełnym zaufaniem do opisu.
 L: Ja bym odpuszczał. Za każdym razem.
 
 ## scene the_trees_again | car
-L: Drzewa są tu tak blisko, Avo.
-C: Na wyciągnięcie ręki, Davidzie.
+L: Drzewa są tu tak blisko, Zosiu.
+C: Na wyciągnięcie ręki, Marku.
 L: Proszę, nie.
 C: No, mniej więcej o to chodzi.
 
 ## scene braking_point | car
-C: Patrz na punkt hamowania, Davidzie.
+C: Patrz na punkt hamowania, Marku.
 L: Późno, później...
 C: Teraz.
 L: To było późno!
 C: To było idealnie.
 
 ## scene the_surface | car
-L: Jak trzyma się nawierzchnia, Avo?
+L: Jak trzyma się nawierzchnia, Zosiu?
 C: Robi się coraz bardziej zniszczona. Kolejne auta mają mniej przyczepności.
 L: Czyli pierwsi mieli łatwiej?
 C: Łatwiej. Na tym odcinku nic nie jest łatwe.
@@ -51,20 +51,20 @@ L: Płynnie znaczy szybko, jak to mówią!
 C: Tak mówią. Bo to prawda.
 
 ## scene the_engine_note | car
-L: Słyszysz ten silnik, Avo?
+L: Słyszysz ten silnik, Zosiu?
 C: Na ograniczniku obrotów przed każdą zmianą biegu.
 L: To dobrze?
 C: To odważne. Silnik może się nie zgadzać.
 
 ## scene gear_count | car
-L: Ile zmian biegów na takim odcinku, Avo?
+L: Ile zmian biegów na takim odcinku, Zosiu?
 C: Setki. Może więcej.
 L: Ręka mnie boli od samego myślenia.
-C: Twoja ręka cały dzień trzyma kubek z kawą, Davidzie.
+C: Twoja ręka cały dzień trzyma kubek z kawą, Marku.
 
 ## scene hold_breath | car
-L: Wstrzymuję oddech, Avo.
-C: Oddychaj, Davidzie. Dobrze im idzie.
+L: Wstrzymuję oddech, Zosiu.
+C: Oddychaj, Marku. Dobrze im idzie.
 L: Odetchnę na mecie.
 C: To długo bez powietrza.
 
@@ -75,50 +75,50 @@ C: To znaczy, że droga jest sucha. Dużo przyczepności pod spodem.
 L: I dużo kurzu w kanapkach kibiców.
 
 ## scene trusting_notes | car
-L: Myślisz, że ufają opisowi w stu procentach, Avo?
+L: Myślisz, że ufają opisowi w stu procentach, Zosiu?
 C: Muszą. Przy tej prędkości nie widać wystarczająco daleko.
 L: To przerażające.
 C: To są rajdy.
 
 ## scene right_line | car
-C: Patrz na tor jazdy, Davidzie.
+C: Patrz na tor jazdy, Marku.
 L: Szeroko na wejściu?
 C: Szeroko na wejściu, łapiesz wewnętrzną, i każdy centymetr na wyjściu.
 L: Mówisz, jakby to było łatwe.
 C: Mówić jest łatwo.
 
 ## scene compare_pace | car
-L: To szybciej niż lider, Avo?
+L: To szybciej niż lider, Zosiu?
 C: Miejscami. Tracą trochę w wolnych zakrętach.
 L: A w szybkich?
 C: W szybkich latają.
 
 ## scene the_watchers | car
-C: Wyobraź sobie, że stoisz przy tym zakręcie, Davidzie.
+C: Wyobraź sobie, że stoisz przy tym zakręcie, Marku.
 L: Z termosem herbaty!
 C: I auto leci na ciebie bokiem.
 L: Upuściłbym herbatę.
 
 ## scene suspension | car
-L: Auto skacze na wszystkie strony, Avo!
+L: Auto skacze na wszystkie strony, Zosiu!
 C: Zawieszenie ciężko pracuje. Droga jest wyboista.
 L: To boli?
 C: Zapytaj pilota jutro rano.
 
 ## scene good_momentum | car
-C: Złapali rozpęd, Davidzie.
+C: Złapali rozpęd, Marku.
 L: Czuć to, prawda?
 C: Każdy zakręt trochę lepszy od poprzedniego.
 L: Nie przestawajcie!
 
 ## scene so_close | car
-L: Jak blisko krawędzi to było, Avo?
+L: Jak blisko krawędzi to było, Zosiu?
 C: Centymetry.
 L: Centymetry!
 C: Kierowcy rajdowi mierzą w centymetrach. Reszta świata w metrach.
 
 ## scene in_the_zone | car
-C: Ten kierowca jest w swoim świecie, Davidzie.
+C: Ten kierowca jest w swoim świecie, Marku.
 L: Skąd wiesz?
 C: Zero wahania. Zero wątpliwości. Tylko jazda.
 L: Też bym tak chciał.
@@ -131,49 +131,49 @@ C: Jedno i drugie naraz. To stabilizuje auto.
 L: Moje stopy ledwo radzą sobie z jednym pedałem.
 
 ## scene co_driver_hero | car
-L: Brawa dla pilotów, Avo!
+L: Brawa dla pilotów, Zosiu!
 C: Cisi bohaterowie rajdów.
 L: Czytać opis przy takiej prędkości!
 C: I nie dostać choroby lokomocyjnej. To jest prawdziwa sztuka.
 
 ## scene sun_in_eyes | car
-C: Słońce jest tu nisko między drzewami, Davidzie.
+C: Słońce jest tu nisko między drzewami, Marku.
 L: Musi oślepiać.
 C: Wtedy ufa się opisowi jeszcze bardziej.
 L: Opis i okulary przeciwsłoneczne.
 
 ## scene halfway_chat | car
-L: Połowa trasy, Avo. Co myślisz?
+L: Połowa trasy, Zosiu. Co myślisz?
 C: Druga połowa jest bardziej podstępna.
 L: Czyli będzie trudniej?
-C: Zawsze jest trudniej, Davidzie. Taka zasada.
+C: Zawsze jest trudniej, Marku. Taka zasada.
 
 ## scene the_noise | car
-L: Głośno tam w środku, Avo?
+L: Głośno tam w środku, Zosiu?
 C: Nie słychać własnych myśli.
 L: Jak oni ze sobą rozmawiają?
 C: Przez interkom. I dużo krzyczą.
 
 ## scene speed_trap | car
-L: Ile oni tu jadą, Avo? Sto pięćdziesiąt?
+L: Ile oni tu jadą, Zosiu? Sto pięćdziesiąt?
 C: Raczej sto siedemdziesiąt.
 L: Między drzewami!
 C: Między drzewami.
 
 ## scene nervous_viewer | car
-C: Wyglądasz na zdenerwowanego, Davidzie.
+C: Wyglądasz na zdenerwowanego, Marku.
 L: Zawsze się denerwuję, kiedy jadą tak szybko.
 C: Nawet nie siedzisz w aucie.
 L: Siedzę duchem!
 
 ## scene careful_today | slow
-L: Dziś jadą ostrożnie, Avo.
+L: Dziś jadą ostrożnie, Zosiu.
 C: Czasem zegar to nie jedyne, co się liczy.
 L: Dojechać do mety?
 C: Dojechać do mety na czterech kołach.
 
 ## scene learning_stage | slow
-C: Chyba uczą się odcinka, Davidzie.
+C: Chyba uczą się odcinka, Marku.
 L: Przejazd treningowy?
 C: Raczej szybki zapoznawczy. Następnym razem pojadą szybciej.
 L: Podoba mi się ta cierpliwość.
@@ -191,41 +191,41 @@ C: Jeszcze nie. Przychodzi z każdym zakrętem.
 L: Dalej, dacie radę!
 
 ## scene the_long_game | slow
-L: Jest w tym jakaś strategia, Avo?
+L: Jest w tym jakaś strategia, Zosiu?
 C: Czysta meta jest więcej warta niż wypadnięcie.
 L: Żółw i zając!
-C: Żółw zwykle kończy rajdy, Davidzie.
+C: Żółw zwykle kończy rajdy, Marku.
 
 ## scene everybody_starts | slow
-C: Każdy gdzieś zaczyna, Davidzie.
+C: Każdy gdzieś zaczyna, Marku.
 L: Nawet ci szybcy?
 C: Szybcy zaczynali wolniej niż to, obiecuję.
 L: To pocieszające!
 
 ## scene on_a_flyer | fast
-L: Lecą jak burza, Avo!
+L: Lecą jak burza, Zosiu!
 C: Patrz na międzyczasy. Wszystko zielone.
 L: Utrzymają to?
 C: Jeśli zachowają spokój. Duże jeśli.
 
 ## scene new_benchmark | fast
-C: To może być nowy punkt odniesienia, Davidzie.
+C: To może być nowy punkt odniesienia, Marku.
 L: Nie mów tego na głos!
 C: Dlaczego?
 L: Zapeszysz!
 
 ## scene top_three_pace | fast
-L: Tempo na podium, Avo?
+L: Tempo na podium, Zosiu?
 C: Co najmniej. Może więcej.
 L: Może prowadzenie?
 C: Poczekajmy na kolejny międzyczas, zanim się podekscytujemy.
 L: Za późno, już jestem podekscytowany!
 
 ## scene ice_cool | fast
-L: Wyglądają na tak spokojnych, Avo!
+L: Wyglądają na tak spokojnych, Zosiu!
 C: Spokojne ręce, szybkie auto.
 L: Ja bym krzyczał.
-C: Ty krzyczysz, Davidzie. Co pięć minut.
+C: Ty krzyczysz, Marku. Co pięć minut.
 
 ## scene the_leader_watching | fast
 C: Gdzieś dzisiejszy lider to ogląda.
@@ -234,19 +234,19 @@ C: Pewnie tak. To przerażające tempo.
 L: Przepraszam, liderze!
 
 ## scene risk_reward | fast
-L: Ryzykują, Avo?
+L: Ryzykują, Zosiu?
 C: Z wyrachowaniem.
 L: Jaka to różnica?
 C: Wyrachowane ryzyko się przeżywa.
 
 ## scene cold_sweat | crash
-L: Musiał ich oblać zimny pot, Avo.
+L: Musiał ich oblać zimny pot, Zosiu.
 C: Ręce będą im się trzęsły jeszcze przez chwilę.
 L: Mnie się trzęsą, a siedzę w fotelu.
-C: Wylałeś kawę, Davidzie.
+C: Wylałeś kawę, Marku.
 
 ## scene keep_going | crash
-L: Jadą dalej, Avo!
+L: Jadą dalej, Zosiu!
 C: To jest duch rajdów. Nigdy się nie poddawać.
 L: Nawet z krzywym autem?
 C: Zwłaszcza z krzywym autem.
@@ -258,56 +258,56 @@ C: I bardzo długa lista.
 L: Zaczynająca się od „wszystko”.
 
 ## scene lessons_learnt | crash
-L: Czego się z tego nauczą, Avo?
+L: Czego się z tego nauczą, Zosiu?
 C: Że ten zakręt się zacieśnia. Nigdy tego nie zapomną.
 L: Zapiszą w opisie?
 C: Wielkimi literami.
 
 ## scene could_happen | crash
-C: To się zdarza najlepszym, Davidzie.
+C: To się zdarza najlepszym, Marku.
 L: Nawet tobie?
 C: Zwłaszcza mnie. Mam całą kolekcję.
 L: Czego?
 C: Pogiętych zderzaków.
 
 ## scene time_lost_crash | crash
-L: Ile ich to kosztowało, Avo?
+L: Ile ich to kosztowało, Zosiu?
 C: Dziesięć sekund, może piętnaście.
 L: To koniec ich dnia?
 C: Nie, jeśli inni też będą mieli swoje momenty.
 
 ## scene studio_waiting | studio
-L: Cicho tam, Avo.
+L: Cicho tam, Zosiu.
 C: Cisza przed kolejnym przejazdem.
 L: Mam objawy odstawienia.
-C: Minęły dwie minuty, Davidzie.
+C: Minęły dwie minuty, Marku.
 
 ## scene the_board_talk | studio
-C: Patrz na klasyfikację, Davidzie. W środku bardzo ciasno.
+C: Patrz na klasyfikację, Marku. W środku bardzo ciasno.
 L: Jak ciasno?
 C: Pół sekundy obejmuje pięć miejsc.
 L: Pół sekundy! To jeden zakręt!
 
 ## scene who_next | studio
-L: Kto następny na odcinku, jak myślisz, Avo?
+L: Kto następny na odcinku, jak myślisz, Zosiu?
 C: Ktoś odważny, mam nadzieję.
 L: I szybki!
 C: Najpierw odważny. Szybkość przyjdzie.
 
 ## scene studio_predictions | studio
-L: Jakieś prognozy na resztę dnia, Avo?
+L: Jakieś prognozy na resztę dnia, Zosiu?
 C: Najlepszy czas nie przetrwa.
 L: Odważnie!
 C: Wieczorem zawsze ktoś znajdzie kilka dziesiątych.
 
 ## scene stage_secrets | studio
-C: Chcesz poznać sekret tego odcinka, Davidzie?
+C: Chcesz poznać sekret tego odcinka, Marku?
 L: Mów!
 C: Środkowa część. Tam się wygrywa albo przegrywa.
 L: Zapisane. Nie żebym to ja jechał.
 
 ## scene studio_maps | studio
-L: Patrz na mapę tego odcinka, Avo. Ale kręto!
+L: Patrz na mapę tego odcinka, Zosiu. Ale kręto!
 C: Jak talerz spaghetti.
 L: Teraz zgłodniałem.
 C: Oczywiście.
@@ -319,7 +319,7 @@ C: Mam nadzieję, że wszyscy mają coś ciepłego do picia.
 L: I koce!
 
 ## scene empty_stage_rest | studio
-L: Nie lubię pustego odcinka, Avo.
-C: On tylko odpoczywa, Davidzie.
+L: Nie lubię pustego odcinka, Zosiu.
+C: On tylko odpoczywa, Marku.
 L: Na co odpoczywa?
 C: Na kolejną odważną duszę.

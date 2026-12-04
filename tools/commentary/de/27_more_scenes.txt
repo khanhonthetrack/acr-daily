@@ -1,44 +1,44 @@
 # Mehr Gespräch: längere Plaudereien in der Kabine, Orte, Wetter, Autos und wiederkehrende Witze.
 
 ## scene first_rally | any
-L: Ava, weißt du noch, welche Rallye du als Erstes gesehen hast?
+L: Seraphina, weißt du noch, welche Rallye du als Erstes gesehen hast?
 C: Im Regen, an einem Hang, mit einem Käsebrötchen.
 L: Klingt furchtbar.
 C: Es war der schönste Tag meines Lebens.
 L: Das Brötchen oder die Rallye?
-C: Beides, David. Beides.
+C: Beides, Florian. Beides.
 
 ## scene dream_stage | any
-C: David, wenn du irgendeine Prüfung der Welt fahren dürftest?
+C: Florian, wenn du irgendeine Prüfung der Welt fahren dürftest?
 L: Etwas mit Sprüngen. Vielen Sprüngen.
 C: Dann Finnland.
 L: Finnland! Und danach Sauna.
 C: Darüber hast du schon nachgedacht.
-L: Jeden Tag, Ava.
+L: Jeden Tag, Seraphina.
 
 ## scene co_driver_test | any
-C: David, wärst du ein guter Beifahrer?
+C: Florian, wärst du ein guter Beifahrer?
 L: Ich kann lesen!
 C: Mit hundertfünfzig, im Wald, kopfüber?
 L: Ich kann langsam lesen.
 C: Also nein.
 
 ## scene booth_snacks | any
-L: Was ist der beste Snack in der Kabine, Ava?
+L: Was ist der beste Snack in der Kabine, Seraphina?
 C: Salzstangen. Die krümeln nicht auf den Aufschrieb.
 L: Ich bin Team Chips.
 C: Ich weiß. Ich höre es.
 L: Das Knuspern gehört zur Atmosphäre!
 
 ## scene weather_forecast | any
-C: Hast du heute den Wetterbericht gesehen, David?
+C: Hast du heute den Wetterbericht gesehen, Florian?
 L: Ich habe aus dem Fenster geschaut.
 C: Das ist kein Wetterbericht.
 L: Das ist ein sehr lokaler Wetterbericht.
-C: Das ist ein Fenster, David.
+C: Das ist ein Fenster, Florian.
 
 ## scene rally_school | any
-L: Ava, warst du mal auf einer Rallyeschule?
+L: Seraphina, warst du mal auf einer Rallyeschule?
 C: Einmal. Dreher in der ersten Kurve.
 L: Und dann?
 C: Dann auch in der zweiten.
@@ -46,20 +46,20 @@ L: Wenigstens konsequent!
 C: Das hat der Fahrlehrer auch gesagt.
 
 ## scene fan_mail | any
-L: Wir haben eine Nachricht von einem Zuschauer, Ava.
+L: Wir haben eine Nachricht von einem Zuschauer, Seraphina.
 C: Oh, wie nett. Was steht drin?
-L: Mehr Ava, weniger David.
+L: Mehr Seraphina, weniger Florian.
 C: Ich mag diesen Zuschauer.
 L: Ich glaube, das war meine Mutter.
 
 ## scene morning_routine | any
-L: Was ist deine Routine vor der Sendung, Ava?
+L: Was ist deine Routine vor der Sendung, Seraphina?
 C: Tee, Notizen, noch mehr Tee.
 L: Meine ist Kaffee, Kaffee und Kaffee.
 C: Das erklärt einiges.
 
 ## scene which_era | any
-C: Wenn du in jede Rallye-Ära zurückkönntest, David?
+C: Wenn du in jede Rallye-Ära zurückkönntest, Florian?
 L: Gruppe B. Ohne zu zögern.
 C: Die Monster.
 L: Der Sound! Die Flammen! Der Wahnsinn!
@@ -67,21 +67,21 @@ C: Du hättest dich zu Tode gefürchtet.
 L: Gefürchtet und gefreut.
 
 ## scene gravel_or_tarmac | any
-C: Schotter oder Asphalt, David?
+C: Schotter oder Asphalt, Florian?
 L: Schotter! Das ganze Driften!
 C: Für mich Asphalt. Präzision. Sauberkeit.
 L: Du bist so vernünftig.
 C: Einer muss es ja sein.
 
 ## scene the_sound | any
-C: Was ist dein liebstes Rallye-Geräusch, David?
+C: Was ist dein liebstes Rallye-Geräusch, Florian?
 L: Das Anti-Lag. Dieses Peng-peng-peng.
 C: Meins sind Steine am Unterboden.
 L: Das ist das Geräusch von Geld, das verschwindet!
 C: Das ist das Geräusch einer echten Prüfung.
 
 ## scene car_names | any
-L: Ava, wie würdest du dein Rallyeauto nennen?
+L: Seraphina, wie würdest du dein Rallyeauto nennen?
 C: Keks.
 L: Keks?
 C: Weil er unter Druck zerbröselt.
@@ -89,44 +89,44 @@ L: Kein sehr selbstbewusster Name!
 C: Aber ein ehrlicher.
 
 ## scene best_advice | any
-C: Der beste Rat, den ich je bekommen habe, David? Langsam rein, schnell raus.
+C: Der beste Rat, den ich je bekommen habe, Florian? Langsam rein, schnell raus.
 L: Geht es um Kurven?
 C: Um alles.
 L: Auch ums Mittagessen?
 C: Vor allem ums Mittagessen.
 
 ## scene crowd_love | any
-C: Ich liebe das Rallye-Publikum, David.
+C: Ich liebe das Rallye-Publikum, Florian.
 L: Das beste überhaupt!
 C: Stundenlang im Regen für ein paar Sekunden Auto.
 L: Und morgen würden sie es wieder tun!
 C: Das ist Liebe.
 
 ## scene learn_from_crash | any
-C: David, was lernt man aus einem Abflug?
+C: Florian, was lernt man aus einem Abflug?
 L: Nicht abfliegen?
 C: Ehrlich sein, warum es passiert ist.
 L: Meistens ist der Baum schuld.
 C: Der Baum ist nie schuld.
 
 ## scene the_best_drivers | any
-C: Die besten Fahrer haben eine Gemeinsamkeit, David.
+C: Die besten Fahrer haben eine Gemeinsamkeit, Florian.
 L: Talent?
 C: Geduld. Sie warten auf den richtigen Moment zum Angriff.
 L: Ich bin nicht sehr geduldig.
 C: Ist mir aufgefallen.
 
 ## scene cold_feet | any
-L: Mir frieren die Füße ein, Ava.
-C: Du trägst Turnschuhe im Dezember, David.
+L: Mir frieren die Füße ein, Seraphina.
+C: Du trägst Turnschuhe im Dezember, Florian.
 L: Das sind meine Glücksschuhe.
 C: Glücks- und Eisschuhe.
 
 ## scene rally_movie | any
-C: Wenn sie einen Film über uns drehen, David, wer spielt dich?
+C: Wenn sie einen Film über uns drehen, Florian, wer spielt dich?
 L: Jemand Großes und Gutaussehendes.
 C: Ich denke, ein Zeichentrickhund.
-L: Ava!
+L: Seraphina!
 C: Ein sehr begeisterter Zeichentrickhund.
 
 ## scene the_finish_line_lie | any
@@ -137,87 +137,87 @@ L: Und ist da noch Zeit drin?
 C: Immer.
 
 ## scene keep_calm | any
-C: Woher hast du so viel Energie, David?
+C: Woher hast du so viel Energie, Florian?
 L: Rallye! Das ist wie Strom!
 C: Und sechs Kaffee.
 L: Die Kaffees helfen.
 
 ## scene the_perfect_day | any
-C: Wie sieht der perfekte Rallyetag aus, David?
+C: Wie sieht der perfekte Rallyetag aus, Florian?
 L: Enge Zeiten, große Sprünge, niemand verletzt sich.
 C: Das ist eine schöne Antwort.
 L: Und ein Brötchen.
 C: Du hast es ruiniert.
 
 ## scene teaching_davis | any
-C: David, was ist eine Haarnadel?
+C: Florian, was ist eine Haarnadel?
 L: Eine sehr enge Kurve! Das weiß ich!
 C: Und eine Kuppe?
 L: Die Spitze eines Hügels, hinter der man auf Straße hofft.
 C: Du machst Fortschritte.
 
 ## scene sweden_cold | sweden
-L: Schweden, Ava! Wie kalt ist es da?
+L: Schweden, Seraphina! Wie kalt ist es da?
 C: So kalt, dass der Schnee knirscht.
 L: Knirschender Schnee?
 C: Sehr kalter Schnee. Perfekt für Spikereifen.
 
 ## scene welsh_rain | wales
-L: Wales, Ava. Regnet es?
-C: Das ist Wales, David. Es regnet immer gleich.
+L: Wales, Seraphina. Regnet es?
+C: Das ist Wales, Florian. Es regnet immer gleich.
 L: Gut fürs Gras.
 C: Schlecht für den Grip.
 
 ## scene monte_tradition | montecarlo
-L: Monte Carlo, Ava! Die älteste Rallye überhaupt!
-C: Über hundert Jahre, David.
+L: Monte Carlo, Seraphina! Die älteste Rallye überhaupt!
+C: Über hundert Jahre, Florian.
 L: Und immer noch furchteinflößend!
 C: Und immer noch die, die jeder Fahrer gewinnen will.
 
 ## scene greek_heat | greece
-L: Griechenland, Ava. Heiß, ruppig und staubig!
+L: Griechenland, Seraphina. Heiß, ruppig und staubig!
 C: Am härtesten für die Autos.
 L: Warum?
 C: Überall Steine. Die fressen Reifen zum Frühstück.
 
 ## scene london_streets | london
-L: Rallye durch London, Ava! Kannst du das glauben?
+L: Rallye durch London, Seraphina! Kannst du das glauben?
 C: Hätte ich nie gedacht.
 L: Am Big Ben vorbei!
 C: Vorsicht, Poller.
 
 ## scene portugal_fans | portugal
-L: Die portugiesischen Fans sind unglaublich, Ava!
+L: Die portugiesischen Fans sind unglaublich, Seraphina!
 C: Sie stehen direkt am Straßenrand.
 L: Manchmal ein bisschen zu nah!
 C: Viel zu nah. Aber was für eine Leidenschaft.
 
 ## scene kenya_wild | kenya
-C: Die Safari-Rallye, David. Ein echtes Abenteuer.
+C: Die Safari-Rallye, Florian. Ein echtes Abenteuer.
 L: Zebras auf der Prüfung!
 C: Und Fesh-Fesh. Staub, fein wie Mehl.
 L: Rallye-Backen!
 
 ## scene foggy_morning | fog
-L: Dichter Nebel heute, Ava.
+L: Dichter Nebel heute, Seraphina.
 C: Jetzt ist die Stimme des Beifahrers alles.
 L: Blind fahren!
 C: Auf Vertrauen fahren.
 
 ## scene snow_falling | snow
-L: Es schneit auf der Prüfung, Ava!
+L: Es schneit auf der Prüfung, Seraphina!
 C: Wunderschön, und sehr rutschig.
 L: Wie eine Weihnachtskarte!
 C: Eine Weihnachtskarte mit Spikereifen.
 
 ## scene night_lights | night
-L: Die Scheinwerfer sind an, Ava!
+L: Die Scheinwerfer sind an, Seraphina!
 C: Ein Rallyeauto bei Nacht ist etwas Wunderschönes.
 L: Wie eine Sternschnuppe im Wald!
 C: Eine sehr laute Sternschnuppe.
 
 ## scene groupb_talk | groupb
-L: Ein Gruppe-B-Auto, Ava!
+L: Ein Gruppe-B-Auto, Seraphina!
 C: Die wildesten Autos, die die Rallye je gesehen hat.
 L: Wie viel PS?
 C: Viel mehr als vernünftig.
@@ -225,65 +225,65 @@ L: Ganz nach meinem Geschmack!
 
 ## scene shake_it_off | crash
 L: Abhaken, abhaken!
-C: Leichter gesagt als getan, David.
+C: Leichter gesagt als getan, Florian.
 L: Was würdest du machen?
 C: Durchatmen, ein, zwei Kurven ruhiger, dann wieder angreifen.
 
 ## scene split_analysis | car
-L: Ava, wo gewinnen sie Zeit?
+L: Seraphina, wo gewinnen sie Zeit?
 C: In den schnellen Kurven. Sie gehen kaum vom Gas.
 L: Und wo verlieren sie?
 C: In den Haarnadeln. Ein bisschen zu viel Handbremse.
 L: Du siehst alles!
 
 ## scene crest_trust | car
-C: Hinter dieser Kuppe versteckt sich eine Rechts, David.
+C: Hinter dieser Kuppe versteckt sich eine Rechts, Florian.
 L: Woher wissen sie das?
 C: Aus dem Aufschrieb. "Kuppe, rechts vier, nicht schneiden."
 L: Und sie haben nicht geschnitten!
 C: Sie haben zugehört.
 
 ## scene momentum_matters | car
-C: Auf dieser Straße ist Schwung alles, David.
+C: Auf dieser Straße ist Schwung alles, Florian.
 L: Bloß kein Tempo verlieren!
 C: Das Auto nie stehen lassen. Es immer durchtragen.
 L: Wie ein Schneeball den Berg runter!
 C: Ein sehr teurer Schneeball.
 
 ## scene the_last_corner | car
-L: Wie ist die letzte Kurve, Ava?
+L: Wie ist die letzte Kurve, Seraphina?
 C: Hinterhältig. Sieht leicht aus und macht zu.
 L: Eine Falle!
 C: Eine sehr berühmte Falle.
 
 ## scene coffee_count | any
-L: Ava, rate mal, wie viele Kaffee ich heute hatte.
+L: Seraphina, rate mal, wie viele Kaffee ich heute hatte.
 C: Vier.
 L: Fünf!
 C: Ich war nett.
 
 ## scene lucky_socks | any
-C: Sind das deine Glückssocken, David?
+C: Sind das deine Glückssocken, Florian?
 L: Woher weißt du das?
 C: Da sind kleine Rallyeautos drauf.
 L: Die bringen Glück!
 C: Die ziehen Blicke auf sich.
 
 ## scene the_notebook | any
-C: David, hast du mein Notizbuch gesehen?
+C: Florian, hast du mein Notizbuch gesehen?
 L: Das mit dem Kaffeefleck?
 C: Heute Morgen hatte es noch keinen Kaffeefleck.
 L: Dann habe ich es nicht gesehen.
 
 ## scene new_word | any
-C: Ich habe heute ein neues Rallye-Wort gelernt, David.
+C: Ich habe heute ein neues Rallye-Wort gelernt, Florian.
 L: Welches?
 C: "Yump". Sprung und Bodenwelle gleichzeitig.
 L: Yump! Herrlich!
 C: Ich wusste, dass dir das gefällt.
 
 ## scene the_trophy | any
-L: Sollte die Kabine einen Pokal haben, Ava?
+L: Sollte die Kabine einen Pokal haben, Seraphina?
 C: Wofür?
 L: Für den besten Kommentar des Tages!
 C: Hier sind nur wir zwei.
@@ -291,42 +291,42 @@ L: Dann gewinnen wir jeden Tag!
 
 # ---- wiederkehrende Witze
 ## scene davis_trainers | any | after cold_feet
-C: Immer noch die Glücksschuhe, David?
+C: Immer noch die Glücksschuhe, Florian?
 L: Immer noch Glück, immer noch kalt.
 C: Die Thermosocken sind unterwegs.
-L: Du bist eine Heldin, Ava.
+L: Du bist eine Heldin, Seraphina.
 
 ## scene biscuit_car | any | after car_names
-L: Wie geht es Keks, Ava?
+L: Wie geht es Keks, Seraphina?
 C: Zerbröselt immer noch unter Druck.
 L: Wie wir alle.
 
 ## scene cartoon_dog | any | after rally_movie
-L: Ich habe meine Zeichentrickhund-Stimme geübt, Ava.
+L: Ich habe meine Zeichentrickhund-Stimme geübt, Seraphina.
 C: Bitte nicht.
 L: Wuff! Vollgas!
 C: Ich bereue alles.
 
 ## scene socks_again | any | after lucky_socks
-L: Neue Glückssocken heute, Ava.
+L: Neue Glückssocken heute, Seraphina.
 C: Wieder kleine Autos?
 L: Springende kleine Autos!
 C: Du hast dich selbst übertroffen.
 
 ## scene notebook_found | any | after the_notebook
-C: Ich habe mein Notizbuch gefunden, David.
+C: Ich habe mein Notizbuch gefunden, Florian.
 L: Wo war es?
 C: Unter deinem Brötchen.
 L: Oh. Das erklärt den Fleck.
 
 ## scene yump_again | any | after new_word
-L: War das ein Yump, Ava?
-C: Ein echter Yump, David.
+L: War das ein Yump, Seraphina?
+C: Ein echter Yump, Florian.
 L: Yump!
 C: Das sagst du jetzt den ganzen Tag, oder?
 
 ## scene trophy_again | any | after the_trophy
-C: Haben wir heute wieder den Kabinenpokal gewonnen, David?
+C: Haben wir heute wieder den Kabinenpokal gewonnen, Florian?
 L: Einstimmig!
 C: Es haben zwei abgestimmt.
 L: Zwei von zwei!

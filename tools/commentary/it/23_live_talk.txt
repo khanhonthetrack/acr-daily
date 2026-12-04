@@ -1,44 +1,44 @@
 # Ancora chiacchiere in diretta tra i due: l'auto in onda, il ritmo, le uscite di strada, lo studio. Alessio (lead), Isabella (colour).
 
 ## scene reading_the_road | car
-L: Ava, cosa vedi in questo equipaggio?
+L: Isabella, cosa vedi in questo equipaggio?
 C: Mani molto pulite. Non stanno lottando con la macchina.
 L: È sempre un buon segno.
-C: Quelli veloci sembrano sempre lenti, David.
+C: Quelli veloci sembrano sempre lenti, Alessio.
 
 ## scene notes_rhythm | car
-C: Ascolta questo ritmo, David.
+C: Ascolta questo ritmo, Alessio.
 L: Del motore?
 C: Di tutto. Freno, sterzo, gas. Sembra musica.
 L: Musica da rally. La mia preferita.
 
 ## scene inside_the_car | car
-L: Com'è adesso dentro l'abitacolo, Ava?
+L: Com'è adesso dentro l'abitacolo, Isabella?
 C: Rumoroso. Caldo. E tantissimo da fare.
 L: E il navigatore?
 C: Sta già leggendo le prossime tre curve mentre il pilota fa questa.
 
 ## scene commitment_talk | car
 C: Su questi dossi si vede il coraggio.
-L: In pieno, Ava?
+L: In pieno, Isabella?
 C: In pieno, con fiducia totale nelle note.
 L: Io alzerei il piede. Ogni volta.
 
 ## scene the_trees_again | car
-L: Gli alberi qui sono vicinissimi, Ava.
-C: Li puoi toccare con la mano, David.
+L: Gli alberi qui sono vicinissimi, Isabella.
+C: Li puoi toccare con la mano, Alessio.
 L: Per favore, no.
 C: Be', il senso è quello.
 
 ## scene braking_point | car
-C: Guarda il punto di frenata, David.
+C: Guarda il punto di frenata, Alessio.
 L: Tardi, più tardi...
 C: Adesso.
 L: Quello era tardi!
 C: Quello era perfetto.
 
 ## scene the_surface | car
-L: Come tiene il fondo, Ava?
+L: Come tiene il fondo, Isabella?
 C: È sempre più rovinato. Chi passa dopo ha meno aderenza.
 L: Quindi i primi hanno avuto vita più facile?
 C: Più facile. Su questa prova niente è facile.
@@ -51,20 +51,20 @@ L: Fluido è veloce, come si dice!
 C: Si dice perché è vero.
 
 ## scene the_engine_note | car
-L: Senti questo motore, Ava?
+L: Senti questo motore, Isabella?
 C: Al limitatore prima di ogni cambiata.
 L: È una cosa buona?
 C: È coraggiosa. Il motore potrebbe non essere d'accordo.
 
 ## scene gear_count | car
-L: Quante cambiate su una prova così, Ava?
+L: Quante cambiate su una prova così, Isabella?
 C: Centinaia. Forse di più.
 L: Mi fa male la mano solo a pensarci.
-C: La tua mano tiene una tazzina di caffè tutto il giorno, David.
+C: La tua mano tiene una tazzina di caffè tutto il giorno, Alessio.
 
 ## scene hold_breath | car
-L: Sto trattenendo il fiato, Ava.
-C: Respira, David. Stanno andando bene.
+L: Sto trattenendo il fiato, Isabella.
+C: Respira, Alessio. Stanno andando bene.
 L: Respiro al traguardo.
 C: È tanto tempo senz'aria.
 
@@ -75,50 +75,50 @@ C: Vuol dire che la strada è asciutta. Tanta aderenza sotto.
 L: E tanta polvere nei panini del pubblico.
 
 ## scene trusting_notes | car
-L: Secondo te si fidano al cento per cento delle note, Ava?
+L: Secondo te si fidano al cento per cento delle note, Isabella?
 C: Devono. A questa velocità non si vede abbastanza lontano.
 L: Che paura.
 C: Questo è il rally.
 
 ## scene right_line | car
-C: Guarda la traiettoria qui, David.
+C: Guarda la traiettoria qui, Alessio.
 L: Largo in ingresso?
 C: Largo in ingresso, prendi la corda e usi ogni centimetro in uscita.
 L: Lo dici come se fosse facile.
 C: Dirlo è facile.
 
 ## scene compare_pace | car
-L: È più veloce del leader, Ava?
+L: È più veloce del leader, Isabella?
 C: In certi tratti. Perdono un po' nelle curve lente.
 L: E in quelle veloci?
 C: In quelle veloci volano.
 
 ## scene the_watchers | car
-C: Immagina di essere a quella curva, David.
+C: Immagina di essere a quella curva, Alessio.
 L: Con un thermos di tè!
 C: E la macchina che arriva di traverso verso di te.
 L: Il tè mi cadrebbe.
 
 ## scene suspension | car
-L: La macchina salta dappertutto, Ava!
+L: La macchina salta dappertutto, Isabella!
 C: Le sospensioni lavorano tantissimo. La strada è piena di buche.
 L: Fa male?
 C: Chiedilo al navigatore domattina.
 
 ## scene good_momentum | car
-C: Hanno preso il ritmo, David.
+C: Hanno preso il ritmo, Alessio.
 L: Si sente, vero?
 C: Ogni curva un po' meglio della precedente.
 L: Non fermatevi adesso!
 
 ## scene so_close | car
-L: Quanto erano vicini al bordo, Ava?
+L: Quanto erano vicini al bordo, Isabella?
 C: Centimetri.
 L: Centimetri!
 C: I piloti di rally misurano in centimetri. Il resto del mondo in metri.
 
 ## scene in_the_zone | car
-C: Questo pilota è nella sua bolla, David.
+C: Questo pilota è nella sua bolla, Alessio.
 L: Come fai a dirlo?
 C: Nessuna esitazione. Nessun dubbio. Solo guida.
 L: Vorrei esserci anch'io.
@@ -131,49 +131,49 @@ C: Tutte e due le cose insieme. Stabilizza la macchina.
 L: I miei piedi fanno fatica con un pedale solo.
 
 ## scene co_driver_hero | car
-L: Un applauso ai navigatori, Ava!
+L: Un applauso ai navigatori, Isabella!
 C: Gli eroi silenziosi del rally.
 L: Leggere le note a questa velocità!
 C: E senza avere il mal d'auto. Questa sì che è un'arte.
 
 ## scene sun_in_eyes | car
-C: Qui il sole è basso tra gli alberi, David.
+C: Qui il sole è basso tra gli alberi, Alessio.
 L: Deve accecare.
 C: È lì che ti fidi ancora di più delle note.
 L: Note e occhiali da sole.
 
 ## scene halfway_chat | car
-L: Metà prova, Ava. Che ne pensi?
+L: Metà prova, Isabella. Che ne pensi?
 C: La seconda metà è più insidiosa.
 L: Quindi diventa più difficile?
-C: Diventa sempre più difficile, David. È la regola.
+C: Diventa sempre più difficile, Alessio. È la regola.
 
 ## scene the_noise | car
-L: C'è rumore lì dentro, Ava?
+L: C'è rumore lì dentro, Isabella?
 C: Non senti nemmeno i tuoi pensieri.
 L: E come si parlano?
 C: Con l'interfono. E urlando parecchio.
 
 ## scene speed_trap | car
-L: A quanto vanno qui, Ava? Centocinquanta?
+L: A quanto vanno qui, Isabella? Centocinquanta?
 C: Più verso i centosettanta.
 L: In mezzo agli alberi!
 C: In mezzo agli alberi.
 
 ## scene nervous_viewer | car
-C: Ti vedo nervoso, David.
+C: Ti vedo nervoso, Alessio.
 L: Mi agito sempre quando vanno così forte.
 C: Non sei nemmeno in macchina.
 L: Il mio cuore sì!
 
 ## scene careful_today | slow
-L: Oggi vanno con prudenza, Ava.
+L: Oggi vanno con prudenza, Isabella.
 C: A volte il cronometro non è l'unica cosa che conta.
 L: Arrivare in fondo?
 C: Arrivare in fondo su quattro ruote.
 
 ## scene learning_stage | slow
-C: Secondo me stanno imparando la prova, David.
+C: Secondo me stanno imparando la prova, Alessio.
 L: Un passaggio di prova?
 C: Più una ricognizione veloce. La prossima volta andranno più forte.
 L: Mi piace questa pazienza.
@@ -191,41 +191,41 @@ C: Non ancora. Arriva curva dopo curva.
 L: Dai, ce la potete fare!
 
 ## scene the_long_game | slow
-L: C'è una strategia dietro, Ava?
+L: C'è una strategia dietro, Isabella?
 C: Arrivare puliti vale più di un'uscita di strada.
 L: La lepre e la tartaruga!
-C: I rally di solito li finisce la tartaruga, David.
+C: I rally di solito li finisce la tartaruga, Alessio.
 
 ## scene everybody_starts | slow
-C: Tutti partono da qualche parte, David.
+C: Tutti partono da qualche parte, Alessio.
 L: Anche quelli veloci?
 C: Quelli veloci hanno cominciato più lenti di così, te lo prometto.
 L: Che incoraggiante!
 
 ## scene on_a_flyer | fast
-L: Stanno volando, Ava!
+L: Stanno volando, Isabella!
 C: Guarda gli intermedi. Tutto verde.
 L: Ce la faranno a tenere?
 C: Se restano calmi. È un grosso se.
 
 ## scene new_benchmark | fast
-C: Questo potrebbe essere il nuovo riferimento, David.
+C: Questo potrebbe essere il nuovo riferimento, Alessio.
 L: Non dirlo ad alta voce!
 C: Perché?
 L: Porti sfortuna!
 
 ## scene top_three_pace | fast
-L: Ritmo da podio, Ava?
+L: Ritmo da podio, Isabella?
 C: Come minimo. Forse di più.
 L: Forse il comando?
 C: Aspettiamo il prossimo intermedio prima di emozionarci.
 L: Troppo tardi, sono già emozionato!
 
 ## scene ice_cool | fast
-L: Sembrano così tranquilli, Ava!
+L: Sembrano così tranquilli, Isabella!
 C: Mani calme, macchina veloce.
 L: Io starei urlando.
-C: Tu urli, David. Ogni cinque minuti.
+C: Tu urli, Alessio. Ogni cinque minuti.
 
 ## scene the_leader_watching | fast
 C: Da qualche parte il leader di oggi sta guardando.
@@ -234,19 +234,19 @@ C: Probabilmente. È un ritmo che fa paura.
 L: Scusa, leader!
 
 ## scene risk_reward | fast
-L: Stanno rischiando, Ava?
+L: Stanno rischiando, Isabella?
 C: Rischio calcolato.
 L: Che differenza c'è?
 C: Al rischio calcolato si sopravvive.
 
 ## scene cold_sweat | crash
-L: Gli sarà venuto un sudore freddo, Ava.
+L: Gli sarà venuto un sudore freddo, Isabella.
 C: Le mani gli tremeranno per un bel po'.
 L: A me tremano e sono seduto in poltrona.
-C: Hai rovesciato il caffè, David.
+C: Hai rovesciato il caffè, Alessio.
 
 ## scene keep_going | crash
-L: Vanno avanti, Ava!
+L: Vanno avanti, Isabella!
 C: Questo è lo spirito del rally. Mai mollare.
 L: Anche con la macchina storta?
 C: Soprattutto con la macchina storta.
@@ -258,56 +258,56 @@ C: E una lista lunghissima.
 L: Che comincia con "tutto".
 
 ## scene lessons_learnt | crash
-L: Cosa imparano da questo, Ava?
+L: Cosa imparano da questo, Isabella?
 C: Che quella curva si chiude. Non lo dimenticheranno mai.
 L: Finisce nelle note?
 C: In stampatello.
 
 ## scene could_happen | crash
-C: Succede ai migliori, David.
+C: Succede ai migliori, Alessio.
 L: Anche a te?
 C: Soprattutto a me. Ho una collezione.
 L: Di cosa?
 C: Di paraurti ammaccati.
 
 ## scene time_lost_crash | crash
-L: Quanto gli è costato, Ava?
+L: Quanto gli è costato, Isabella?
 C: Dieci secondi, forse quindici.
 L: È finita la loro giornata?
 C: No, se anche gli altri avranno i loro momenti.
 
 ## scene studio_waiting | studio
-L: Che silenzio là fuori, Ava.
+L: Che silenzio là fuori, Isabella.
 C: La calma prima del prossimo passaggio.
 L: Sono in crisi di astinenza.
-C: Sono passati due minuti, David.
+C: Sono passati due minuti, Alessio.
 
 ## scene the_board_talk | studio
-C: Guarda la classifica, David. Nel mezzo è strettissima.
+C: Guarda la classifica, Alessio. Nel mezzo è strettissima.
 L: Quanto stretta?
 C: Mezzo secondo per cinque posizioni.
 L: Mezzo secondo! È una curva!
 
 ## scene who_next | studio
-L: Chi pensi che parta adesso, Ava?
+L: Chi pensi che parta adesso, Isabella?
 C: Qualcuno di coraggioso, spero.
 L: E veloce!
 C: Prima coraggioso. La velocità arriva.
 
 ## scene studio_predictions | studio
-L: Qualche pronostico per il resto della giornata, Ava?
+L: Qualche pronostico per il resto della giornata, Isabella?
 C: Il miglior tempo non regge.
 L: Che coraggio!
 C: La sera c'è sempre qualcuno che trova qualche decimo.
 
 ## scene stage_secrets | studio
-C: Vuoi sapere il segreto di questa prova, David?
+C: Vuoi sapere il segreto di questa prova, Alessio?
 L: Dimmi!
 C: La parte centrale. Lì si vince o si perde.
 L: Segnato. Non che la debba guidare io.
 
 ## scene studio_maps | studio
-L: Guarda la mappa di questa prova, Ava. Quante curve!
+L: Guarda la mappa di questa prova, Isabella. Quante curve!
 C: Sembra un piatto di spaghetti.
 L: Adesso ho fame.
 C: Ovviamente.
@@ -319,7 +319,7 @@ C: Spero che tutti abbiano qualcosa di caldo da bere.
 L: E le coperte!
 
 ## scene empty_stage_rest | studio
-L: Non mi piace la prova vuota, Ava.
-C: Si sta solo riposando, David.
+L: Non mi piace la prova vuota, Isabella.
+C: Si sta solo riposando, Alessio.
 L: Riposando per cosa?
 C: Per il prossimo coraggioso.

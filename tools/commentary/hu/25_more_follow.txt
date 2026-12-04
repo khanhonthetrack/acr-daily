@@ -1,7 +1,7 @@
 # Még több abból, ahogy egymásnak válaszolnak (a szakértő a kommentátor után, a kérdései, a válasza).
 
 ## colour_good | colour | high
-Pontosan így kell ezt a szakaszt vezetni, David.
+Pontosan így kell ezt a szakaszt vezetni, Tamás.
 Gyönyörű. Egyetlen felesleges mozdulat sincs.
 Erre a részidőre büszkének lehet lenni.
 Tökéletesen olvassák ezt az utat.
@@ -11,14 +11,14 @@ Szép. Egyszerűen szép.
 Ma valami különlegeset találtak.
 Ilyen tempót nem látni minden nap.
 Ez egy formában lévő versenyző menete.
-Minden kanyar tökéletes, David.
+Minden kanyar tökéletes, Tamás.
 Túl könnyűnek tűnik náluk.
 Ma nagyon gyors ez a páros.
 Ez komoly üzenet volt.
 Ez az idő néhány embert aggasztani fog.
 
 ## colour_bad | colour | calm
-Ez egy kicsit fájni fog, David.
+Ez egy kicsit fájni fog, Tamás.
 Ott elvesztették a ritmust.
 Nem ez a szakasz, amit szerettek volna.
 Kicsit túl óvatosan ott.
@@ -32,7 +32,7 @@ Ez a gyorsasági nehéz része.
 Ma nem egészen vannak összhangban az autóval.
 
 ## colour_finish | colour | normal
-Sokat tanulnak ebből a menetből, David.
+Sokat tanulnak ebből a menetből, Tamás.
 Jó, tiszta célba érés. Ez számít.
 Szerintem elég elégedettek lesznek.
 Van még benne, de ez szilárd eredmény.
@@ -49,7 +49,7 @@ Jó döntésekkel teli menet.
 Hazahozták. Ez a rali.
 
 ## colour_fastest | colour | high
-David, ez egy csodálatos menet.
+Tamás, ez egy csodálatos menet.
 Ezt nehéz lesz megverni.
 Ott minden összeállt.
 Mesterkurzus az elejétől a végéig.
@@ -57,7 +57,7 @@ Azt hiszem, még sosem láttam ezt a gyorsaságit jobban vezetve.
 A nap legjobb menete, és megérdemelt.
 Jegyezzétek meg ezt, mindenki.
 Ez történik, amikor minden a helyére kerül.
-Egyszerűen zseniális, David.
+Egyszerűen zseniális, Tamás.
 Majdnem szóhoz sem jutok. Majdnem.
 Ma feljebb tették a lécet.
 Micsoda idő. Micsoda vezetés.
@@ -65,7 +65,7 @@ Micsoda idő. Micsoda vezetés.
 ## colour_stop | colour | normal
 Jaj. Nem itt akartak lenni.
 Reméljük, nem komoly.
-Ez ennek a sportnak a kegyetlen oldala, David.
+Ez ennek a sportnak a kegyetlen oldala, Tamás.
 El tudom képzelni, milyen szavak hangzanak most el abban az autóban.
 Minden álló másodperc elveszett másodperc.
 Ott valami nem stimmel.
@@ -77,7 +77,7 @@ Remélhetőleg csak lefulladt.
 Szívszorító nézni.
 
 ## colour_impact | colour | normal
-Ez fájt az autónak, David.
+Ez fájt az autónak, Tamás.
 Remélem, a futómű túlélte.
 Nagy ütés. Lássuk, egyenesen megy-e még.
 Ez drágán hangzott.
@@ -89,7 +89,7 @@ Au. Szegény autó.
 Ez is felkerül a szerelők listájára.
 
 ## colour_moment | colour | high
-Ez nagyon közel volt ahhoz, hogy rosszul végződjön, David.
+Ez nagyon közel volt ahhoz, hogy rosszul végződjön, Tamás.
 A pulzusuk az egekben lehet.
 Zseniális mentés. Zseniális.
 Komolyan azt hittem, ennyi volt.
@@ -103,7 +103,7 @@ Kapaszkodjatok, mindenki.
 ## colour_reset | colour | normal
 Vissza az úton, és ez a lényeg.
 Időt vesztettek, de mennek tovább.
-Ez minden raliversenyzővel megtörtént már, David.
+Ez minden raliversenyzővel megtörtént már, Tamás.
 Most meg kell nyugodniuk és újraépíteni a ritmust.
 Még nincs vége. Messze nincs.
 Egy kis kiruccanás, de visszatértek.
@@ -115,12 +115,12 @@ Le a vonalról szinte kerékpörgés nélkül.
 Ez egy jól begyakorolt rajt.
 Jó reakcióidő.
 Az első kanyarok sokat elárulnak.
-Magabiztos rajt, David.
+Magabiztos rajt, Tamás.
 Látszik, hogy csinálták már.
 Szép nyugodtan a vonalról.
 
 ## colour_jump | colour | normal
-Szép landolás, David.
+Szép landolás, Tamás.
 Ez egy nagy ugrató ahhoz, hogy padlón vedd.
 Az autó szépen kiegyensúlyozva ért földet.
 Bátran a tetején.
@@ -130,7 +130,7 @@ Ott a futómű megszolgálta a pénzét.
 Tökéletes magasság, tökéletes landolás.
 
 ## colour_studio | colour | normal
-Nézd az időket, David. Középen nagyon szoros.
+Nézd az időket, Tamás. Középen nagyon szoros.
 A tabella eleje egy ideje nem változott.
 A szektorok ma lenyűgöző történetet mesélnek.
 Már most van néhány nagyon bátor menet a tabellán.
@@ -147,7 +147,7 @@ Imádom, mennyire nyitott a tabella.
 Minden menet mindent felforgat.
 
 ## colour_intro | colour | normal
-Ez a gyorsasági sok kérdést tesz fel, David.
+Ez a gyorsasági sok kérdést tesz fel, Tamás.
 Gyönyörű út, de harap.
 Ez egy olyan gyorsasági, ahol a ritmus minden.
 Ma igazi próbatétel a versenyzőknek.
@@ -161,7 +161,7 @@ Ma a finoman vezetőket jutalmazza.
 Nem gyenge idegzetűeknek való.
 
 ## intro_followup | colour | normal
-Remek ralinap lesz, David.
+Remek ralinap lesz, Tamás.
 Egész héten erre vártam.
 Ma sok bátor versenyző van a listán.
 Érdekesnek tűnnek a körülmények.
@@ -169,102 +169,102 @@ Reméljük, tiszta menetek és gyors idők lesznek.
 Szerintem ma lesz néhány meglepetés.
 Helyezkedjetek el kényelmesen. Jó lesz.
 Nagy nap a tabellán, azt hiszem.
-Készen állok, David. Kezdjük.
+Készen állok, Tamás. Kezdjük.
 Kész a kávé, kész a jegyzet. Kezdjük.
 
 ## ask_chat | lead | normal
-Ava, mi jár most a versenyző fejében?
-Ava, hol lennél óvatos ezen a gyorsaságin?
-Ava, mitől lesz itt tökéletes egy menet?
-Ava, mi a legnehezebb ezen az úton?
-Elmagyarázod ezt a részt, Ava?
-Ava, ez a bátraknak vagy az okosaknak való gyorsasági?
-Ava, mit változtatnál ehhez az autón?
-Ava, mennyit számít itt a navigátor?
-Ava, mit csinálnak másképp a gyorsak?
-Ava, melyik a legfontosabb kanyar?
-Ava, hogy lehet nyugodt maradni egy ilyen gyorsaságin?
-Mire figyeljünk most, Ava?
+Noémi, mi jár most a versenyző fejében?
+Noémi, hol lennél óvatos ezen a gyorsaságin?
+Noémi, mitől lesz itt tökéletes egy menet?
+Noémi, mi a legnehezebb ezen az úton?
+Elmagyarázod ezt a részt, Noémi?
+Noémi, ez a bátraknak vagy az okosaknak való gyorsasági?
+Noémi, mit változtatnál ehhez az autón?
+Noémi, mennyit számít itt a navigátor?
+Noémi, mit csinálnak másképp a gyorsak?
+Noémi, melyik a legfontosabb kanyar?
+Noémi, hogy lehet nyugodt maradni egy ilyen gyorsaságin?
+Mire figyeljünk most, Noémi?
 
 ## ask_moment | lead | high
-Ava, hogy mentették ezt meg?
-Ava, ez hiba volt?
-Ava, mi okozta?
-Ava, láttad, mi történt?
-Ava, mennyire volt súlyos?
-Ava, elkerülhették volna?
-Ava, mi a csuda volt ez?
-Ava, mennyi időbe került ez?
+Noémi, hogy mentették ezt meg?
+Noémi, ez hiba volt?
+Noémi, mi okozta?
+Noémi, láttad, mi történt?
+Noémi, mennyire volt súlyos?
+Noémi, elkerülhették volna?
+Noémi, mi a csuda volt ez?
+Noémi, mennyi időbe került ez?
 
 ## ask_finish | lead | high
-Ava, hogy foglalnád össze?
-Ava, hol vesztettek időt?
-Ava, hol nyertek a legtöbbet?
-Ava, lenyűgöztek?
-Ava, tudnak ennél jobbat?
-Mi az ítéleted, Ava?
+Noémi, hogy foglalnád össze?
+Noémi, hol vesztettek időt?
+Noémi, hol nyertek a legtöbbet?
+Noémi, lenyűgöztek?
+Noémi, tudnak ennél jobbat?
+Mi az ítéleted, Noémi?
 
 ## ask_car | lead | normal
-Ava, mi a különleges ebben az autóban?
-Ava, nehéz vezetni ezt az autót?
-Ava, mi ennek a története?
-Ava, elvinnéd ezt az autót erre a gyorsaságira?
+Noémi, mi a különleges ebben az autóban?
+Noémi, nehéz vezetni ezt az autót?
+Noémi, mi ennek a története?
+Noémi, elvinnéd ezt az autót erre a gyorsaságira?
 
 ## ask_studio | lead | normal
-Ava, mit mondanak a számok?
-Ava, ki tűnik erősnek a tabellán?
-Ava, meg tudja valaki verni a legjobb időt?
-Ava, hol nyerik és hol veszítik az időt?
+Noémi, mit mondanak a számok?
+Noémi, ki tűnik erősnek a tabellán?
+Noémi, meg tudja valaki verni a legjobb időt?
+Noémi, hol nyerik és hol veszítik az időt?
 
 ## ack_colour | lead | normal
-Zseniálisan megfogalmazva, Ava.
-Ennek nagyon is van értelme, Ava.
+Zseniálisan megfogalmazva, Noémi.
+Ennek nagyon is van értelme, Noémi.
 Telitalálat, mint mindig.
-Csináltad már ezt, ugye, Ava?
+Csináltad már ezt, ugye, Noémi?
 Jobban nem mondhattam volna.
-Ava, te egy két lábon járó rali-lexikon vagy.
+Noémi, te egy két lábon járó rali-lexikon vagy.
 Nagyon igaz.
 Ezt felírom.
-Ezért vagy itt velünk, Ava!
+Ezért vagy itt velünk, Noémi!
 Jól mondod.
-Valahányszor beszélsz, tanulok valamit, Ava.
+Valahányszor beszélsz, tanulok valamit, Noémi.
 
 ## ack_funny | lead | normal
-Ha! Zseniális, Ava!
+Ha! Zseniális, Noémi!
 Haha! Hagyd abba!
-Ava! Megölsz!
+Noémi! Megölsz!
 Ha! Ezt bögrére kell nyomtatni!
 Ó, ez jó. Ha!
-Hahaha! A klasszikus Ava!
+Hahaha! A klasszikus Noémi!
 
 ## colour_ask | colour | normal
-David, szerinted meg tudják tartani?
-David, mit súg a megérzésed?
-David, első öt vagy nem?
-David, nem túl bátrak?
-David, te ilyen gyors lennél?
-David, szerinted hogy végződik ez?
+Tamás, szerinted meg tudják tartani?
+Tamás, mit súg a megérzésed?
+Tamás, első öt vagy nem?
+Tamás, nem túl bátrak?
+Tamás, te ilyen gyors lennél?
+Tamás, szerinted hogy végződik ez?
 
 ## lead_answer | lead | normal
-A célban megmondom, Ava!
+A célban megmondom, Noémi!
 A szívem igent mond, a fejem azt, hogy várjunk!
-Túl szoros ahhoz, hogy megmondjam, Ava!
+Túl szoros ahhoz, hogy megmondjam, Noémi!
 Nagyon szívesen mondanék igent!
-Ne kiabáljuk el, Ava!
+Ne kiabáljuk el, Noémi!
 Kérdezz meg két perc múlva!
-Nem mondok semmit, Ava!
+Nem mondok semmit, Noémi!
 Hamarosan kiderül!
 
 ## cut_in | lead | high
-Bocs, Ava, ezt nézd!
-Tartsd meg ezt a gondolatot, Ava!
-Ava, gyorsan, nézd!
-Várj, várj, Ava!
-Ava, itt közbe kell vágnom!
-Ava, valami történik!
+Bocs, Noémi, ezt nézd!
+Tartsd meg ezt a gondolatot, Noémi!
+Noémi, gyorsan, nézd!
+Várj, várj, Noémi!
+Noémi, itt közbe kell vágnom!
+Noémi, valami történik!
 
 ## pace_p1 | colour | high
-Ez győztes tempó, David.
+Ez győztes tempó, Tamás.
 Úton az első hely felé.
 Most éllovas tempó.
 Ezzel az élre kerülnének.
@@ -274,7 +274,7 @@ Jelenleg a leggyorsabbak a pályán.
 Úton a dobogó felé.
 Ez dobogós tempó.
 Ezzel a tempóval első három.
-Benne van a dobogó, David.
+Benne van a dobogó, Tamás.
 A pályán dobogós helyen vannak.
 
 ## pace_top5 | colour | normal
@@ -312,7 +312,7 @@ Egyszer megpróbáltam így megcsúsztatni egy bevásárlókocsit. A biztonsági
 A raliversenyzőknek két sebességük van: padlógáz és ebédszünet.
 A navigátor itinerjében ezen a ponton valószínűleg már csak az áll, hogy "segítség".
 Ez az autó több fát látott, mint egy erdész.
-David is így vezet. Parkolóban. Nagyon lassan.
+Tamás is így vezet. Parkolóban. Nagyon lassan.
 Szerintem az autó bátrabb, mint a versenyző.
 A raliautó természetes élőhelye úgy tűnik, az árok.
 Ha ezek a gumik beszélni tudnának, szabadságot kérnének.
@@ -320,14 +320,14 @@ Ez a legdrágább módja annak, hogy átjuss egy erdőn.
 Nem tévedtek el. Az út mozdult el.
 
 ## laugh_colour | colour | laugh
-Hahaha, jaj, David.
+Hahaha, jaj, Tamás.
 Ha! Nevetséges vagy.
 Haha, hagyd abba!
 Hihi. Jaj nekem.
 Hahaha! Ez szörnyű!
 
 ## laugh_lead | lead | laugh
-Hahaha! Jaj, Ava!
+Hahaha! Jaj, Noémi!
 Ha! Imádom!
 Haha, ez zseniális!
 Hoho! Ó, ez jó!
@@ -346,25 +346,25 @@ Jó, hogy velünk vagytok! Üdvözlünk!
 Üdvözlünk! Készen állnak az órák!
 
 ## welcome_named | lead | high
-Sziasztok, és üdv az ACR Daily-ben! David vagyok, és mint mindig, itt van velem Ava. Kezdjük!
-Üdvözlünk mindenkit! Itt David, mellettem Ava, és egy remek gyorsaságit hoztunk nektek!
-Jó látni titeket! David vagyok, ő Ava, ez pedig az ACR Daily!
-Üdv a műsorban! David vagyok, a csodálatos Ava társaságában!
-Sziasztok, rali-rajongók! David és Ava veletek a mai daily-ben!
+Sziasztok, és üdv az ACR Daily-ben! Tamás vagyok, és mint mindig, itt van velem Noémi. Kezdjük!
+Üdvözlünk mindenkit! Itt Tamás, mellettem Noémi, és egy remek gyorsaságit hoztunk nektek!
+Jó látni titeket! Tamás vagyok, ő Noémi, ez pedig az ACR Daily!
+Üdv a műsorban! Tamás vagyok, a csodálatos Noémi társaságában!
+Sziasztok, rali-rajongók! Tamás és Noémi veletek a mai daily-ben!
 
 ## intro_reply | colour | normal
-Köszönöm, David. Jó itt lenni.
+Köszönöm, Tamás. Jó itt lenni.
 Sziasztok, mindenki. Micsoda gyorsasági vár ma ránk.
-Köszönöm, David. Készen állok, ha te is.
-Szia, David. Lássunk ma bátor vezetést.
-Köszönöm, David. Jó nap lesz.
+Köszönöm, Tamás. Készen állok, ha te is.
+Szia, Tamás. Lássunk ma bátor vezetést.
+Köszönöm, Tamás. Jó nap lesz.
 
 ## signoff | lead | normal
 Egyelőre ennyi a fülkéből. Találkozunk a gyorsaságikon!
 Lejárt az időnk! Köszönjük, hogy az ACR Daily-t néztétek!
 Ennyi volt tőlünk. Vezessetek óvatosan!
 Köszönjük, hogy velünk voltatok! Legközelebb!
-Ava és én elköszönünk: viszlát!
+Noémi és én elköszönünk: viszlát!
 
 ## signoff_reply | colour | normal
 Viszlát, mindenki. Legközelebb!
