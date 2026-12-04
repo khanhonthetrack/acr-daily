@@ -865,7 +865,42 @@ CREATE TABLE IF NOT EXISTS live_signups (
   steam_id TEXT NOT NULL,
   car      TEXT NOT NULL,                 -- the car of the series' class they drive (its name in cars.js)
   at       INTEGER NOT NULL,              -- when they signed up
+  role     TEXT,                          -- a CUSTOM crew event's (0068): null / 'driver' / 'codriver'
+  partner  TEXT,                          -- ...the Steam id asked, or paired with
+  paired   INTEGER NOT NULL DEFAULT 0,
+  signal   TEXT,                          -- ...a crew's link details for the partner (voice: client crew.py)
   PRIMARY KEY (series, starts, steam_id)
+);
+-- CUSTOM events (0068, src/customevents.js): a ranked-style session anyone sets up on the website
+CREATE TABLE IF NOT EXISTS custom_events (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  owner       TEXT    NOT NULL,
+  name        TEXT    NOT NULL,
+  about       TEXT,
+  spec        TEXT    NOT NULL,
+  starts      INTEGER NOT NULL,
+  signup_from INTEGER NOT NULL,
+  open_ms     INTEGER NOT NULL,
+  first_ms    INTEGER NOT NULL,
+  turn_ms     INTEGER NOT NULL,
+  gap_ms      INTEGER NOT NULL,
+  break_ms    INTEGER NOT NULL,
+  max_drivers INTEGER NOT NULL,
+  public      INTEGER NOT NULL DEFAULT 1,
+  code        TEXT    NOT NULL,
+  crew        INTEGER NOT NULL DEFAULT 0,
+  logo        INTEGER,
+  cancelled   INTEGER NOT NULL DEFAULT 0,
+  created     INTEGER NOT NULL,
+  updated     INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS custom_events_starts ON custom_events (starts);
+CREATE INDEX IF NOT EXISTS custom_events_owner ON custom_events (owner, starts);
+CREATE TABLE IF NOT EXISTS custom_logos (
+  id      INTEGER PRIMARY KEY,
+  type    TEXT    NOT NULL,
+  data    BLOB    NOT NULL,
+  updated INTEGER NOT NULL
 );
 CREATE TABLE IF NOT EXISTS live_sessions (
   series   TEXT NOT NULL,

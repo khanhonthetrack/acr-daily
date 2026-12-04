@@ -107,6 +107,7 @@ import { liveriesApi } from './liveries.js';
 import { liveriesPage } from './liverypage.js';
 import { h2hApi, h2hTick } from './h2h.js';
 import { liveApi, trimChat } from './liverallies.js';
+import { customApi, customEditPage, customListPage, customPage, logoResponse } from './customevents.js';
 import { th2hApi, th2hTick } from './teamh2h.js';
 import { adminTeamCup, tcupsApi, tcupsTick } from './teamcups.js';
 import { adminCup, cupsApi, cupsTick } from './cups.js';
@@ -1966,6 +1967,12 @@ async function route(req, env, ctx, L) {
     // (its old address: the nav said Rallies and went to /leagues, a UI review, Nov 2026; links and bookmarks go on)
     if (path === '/leagues') return Response.redirect(url.origin + '/rallies' + url.search, 301);
     if (path === '/rallies/new') return html(inLang(L, () => rallyNewPage(env)));                      // a rally: anyone's (0033)
+    // ---- CUSTOM events (src/customevents.js, 0068): anyone's ranked-style session
+    if (path === '/custom' && req.method === 'GET') return html(inLang(L, () => customListPage(env)));
+    if (path === '/custom/new' && req.method === 'GET') return html(inLang(L, () => customEditPage(env)));
+    const cum = req.method === 'GET' && path.match(/^\/c\/(\d{1,9})(\/edit|\/logo)?$/);
+    if (cum && cum[2] === '/logo') return logoResponse(env, +cum[1], url.searchParams.get('v'));
+    if (cum) return html(inLang(L, () => (cum[2] ? customEditPage(env, +cum[1]) : customPage(env, +cum[1]))));
     let lm = path.match(/^\/l\/([a-z0-9]{8})$/);
     if (lm) return thingPage('league', lm[1], (meta) => leaguePage(lm[1], env, meta));
     lm = path.match(/^\/l\/([a-z0-9]{8})\/banner$/);
@@ -2087,6 +2094,10 @@ async function route(req, env, ctx, L) {
       // (the website registers for a special event with its cookie: from this site's own pages only)
       if (req.method === 'POST' && !sameSite(req, url)) return err('not from this site', 403);
       const res = await liveApi(req, env, path, await playerFrom(req, env));
+      if (res) return res;
+    }
+    if (path === '/api/custom' || path.startsWith('/api/custom/')) {   // CUSTOM events (src/customevents.js)
+      const res = await customApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url));
       if (res) return res;
     }
     if (path.startsWith('/api/leagues') || path.startsWith('/api/events') || path.startsWith('/api/seasons') || path === '/api/rallies' ||

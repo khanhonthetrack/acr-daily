@@ -1,0 +1,204 @@
+// CUSTOM events (src/customevents.js, the sessions in src/liverallies.js): made on the website, private by code, their
+// size, crews of a driver and a co-driver (only crews start), the interval between drivers, called off.
+// node --test test/*.test.mjs
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { autoOpen, checkCustom, checkLogo, CUSTOM, customApi } from '../src/customevents.js';
+import { liveApi, timingOf, turnsOf } from '../src/liverallies.js';
+import { MENU_NAMES } from '../src/stages.js';
+import { fakeD1, sid } from './faked1.mjs';
+
+const MIN = 60000, H = 3600000;
+const NOW = Date.UTC(2026, 11, 4, 12, 0);
+const START = NOW + 2 * H;
+const [ANN, BEN, CAT, DAN, EVE] = [sid(1), sid(2), sid(3), sid(4), sid(5)];
+const RALLY_OF = { Alsace: 'Alsace', Greece: 'Greece', MonteCarlo: 'Monte Carlo', Weles: 'Wales' };
+const ROUTES = Object.entries(MENU_NAMES).map(([id, name]) => ({ track: `${RALLY_OF[id.match(/^[A-Z][a-z]+(?:Carlo)?/)[0]]} ${name}`,
+  stage_id: id, length: 8000 }));
+const WALES = ROUTES.filter((r) => r.track.startsWith('Wales ')).slice(0, 2);
+
+function world() {
+  const f = fakeD1({ LIVE_FROM: '2026-11-18', LIVE_PUBLIC: '1', LEAGUES_MIN_APP: '0.0.5' });
+  for (const r of ROUTES) f.db.prepare('INSERT INTO routes (track, points, length, updated, stage_id) VALUES (?, \'[]\', ?, 0, ?)').run(r.track, r.length, r.stage_id);
+  for (const [s, n] of [[ANN, 'Ann'], [BEN, 'Ben'], [CAT, 'Cat'], [DAN, 'Dan'], [EVE, 'Eve']]) {
+    f.db.prepare('INSERT INTO players (steam_id, name, created) VALUES (?, ?, 0)').run(s, n);
+  }
+  return f;
+}
+const player = (db, s) => (s ? { ...db.prepare('SELECT * FROM players WHERE steam_id = ?').get(s) } : null);
+const req = (path, body) => {
+  const url = new URL('https://acrdaily.com' + path);
+  return { url, req: new Request(url, { method: body ? 'POST' : 'GET', ...(body ? { body: JSON.stringify(body) } : {}) }) };
+};
+const custom = async (f, path, me, now = NOW, body = null) => {
+  const { url, req: r } = req(path, body);
+  const res = await customApi(r, f.env, url.pathname, url, player(f.db, me), true, now);
+  return { status: res.status, body: await res.json() };
+};
+const live = async (f, path, me, now = NOW, body = null) => {
+  const { url, req: r } = req(path, body);
+  const res = await liveApi(r, f.env, url.pathname, player(f.db, me), now);
+  return { status: res.status, body: await res.json() };
+};
+const EVENT = { rally: 'Wales', car: 'Skoda Fabia RS Rally2', rules: {},
+  stages: WALES.map((r, k) => ({ track: r.track, day: 1, service: k === 0, weather: 'Clear', time: `${9 + k}:00`.padStart(5, '0') })) };
+const form = (o = {}) => ({ name: 'Friday Night Rally', starts: START, maxDrivers: 3, gapS: 60, turnS: 20, breakMin: 2, firstMin: 5,
+  public: true, crew: false, event: EVENT, ...o });
+
+test('the settings: within their limits; it starts at least 10 minutes on; how long it runs, worked out', () => {
+  assert.equal(checkCustom(form({ name: 'x' }), NOW).error, 'give the event a name (3 to 60 characters)');
+  assert.match(checkCustom(form({ starts: NOW + 5 * MIN }), NOW).error, /10 minutes/);
+  const v = checkCustom(form({ maxDrivers: 500, gapS: -4, turnS: 2, breakMin: 99 }), NOW).value;
+  assert.deepEqual([v.maxDrivers, v.gapMs, v.turnMs, v.breakMs], [CUSTOM.drivers[1], 0, 10000, 30 * MIN]);
+  assert.equal(v.signupFrom, NOW, 'registration opens now unless set');
+  assert.equal(v.openMs, 0, '0: worked out from the stages');
+  const ms = autoOpen({ firstMs: 5 * MIN, gapMs: 60000, turnMs: 20000, breakMs: 2 * MIN, maxDrivers: 20, lengthsM: [8000, 8000] });
+  assert.ok(ms >= 75 * MIN && ms % (5 * MIN) === 0, String(ms / MIN));
+  assert.equal(checkLogo(new Uint8Array(10)).status, 415);
+});
+
+test('made on the website, listed; a private one: its code to see and register; a maker has 3 at once', async () => {
+  const f = world();
+  assert.equal((await custom(f, '/api/custom', null, NOW, form())).status, 401);
+  const made = await custom(f, '/api/custom', ANN, NOW, form({ public: false }));
+  assert.equal(made.status, 200, JSON.stringify(made.body));
+  const id = made.body.id;
+  const mine = (await custom(f, `/api/custom/${id}`, ANN)).body;
+  assert.equal(mine.canSee, true);
+  assert.equal(mine.key, `cu${id}`);
+  assert.equal(mine.stagesList.length, 2);
+  assert.ok(mine.code && mine.form.event.stages.length === 2);
+  assert.ok(mine.openMin >= 75);
+  // (someone else: it is there, no more)
+  const other = (await custom(f, `/api/custom/${id}`, BEN)).body;
+  assert.equal(other.canSee, false);
+  assert.equal(other.code, undefined);
+  assert.equal((await custom(f, '/api/custom', BEN)).body.upcoming.length, 0, 'a private one: not listed for others');
+  assert.equal((await custom(f, `/api/custom/${id}?code=${mine.code}`, BEN)).body.canSee, true);
+  assert.equal((await custom(f, `/api/custom/code?code=${mine.code}`, BEN)).body.id, id);
+  // registering: its code
+  const S = `/api/liverallies/cu${id}/${START}`;
+  assert.equal((await live(f, `${S}/signup`, BEN, NOW, { car: 'Skoda Fabia RS Rally2' })).status, 403);
+  const ok = await live(f, `${S}/signup`, BEN, NOW, { car: 'Skoda Fabia RS Rally2', code: mine.code });
+  assert.equal(ok.status, 200, JSON.stringify(ok.body));
+  assert.equal(ok.body.me.signedUp, true);
+  assert.equal(ok.body.custom.id, id);
+  assert.equal(ok.body.live.gapS, 60);
+  // listed for Ben now (he's in), and in his app's RANKED overview as a session of his
+  assert.equal((await custom(f, '/api/custom', BEN)).body.upcoming[0].myRole, 'driver');
+  const ov = (await live(f, '/api/liverallies', BEN)).body;
+  assert.ok(ov.sessions.some((s) => s.series === `cu${id}` && s.signedUp && s.custom));
+  assert.ok(ov.series.some((s) => s.key === `cu${id}` && s.custom && s.special));
+  // three at once
+  for (let k = 0; k < 2; k++) assert.equal((await custom(f, '/api/custom', ANN, NOW, form())).status, 200);
+  assert.equal((await custom(f, '/api/custom', ANN, NOW, form())).status, 409);
+});
+
+test('its size; at the start only the registered drivers start, car 1 after its own wait, the next a set interval on', async () => {
+  const f = world();
+  const id = (await custom(f, '/api/custom', ANN, NOW, form({ maxDrivers: 2 }))).body.id;
+  const S = `/api/liverallies/cu${id}/${START}`;
+  for (const who of [BEN, CAT]) assert.equal((await live(f, `${S}/signup`, who, NOW, { car: 'Skoda Fabia RS Rally2' })).status, 200);
+  assert.equal((await live(f, `${S}/signup`, DAN, NOW, { car: 'Skoda Fabia RS Rally2' })).status, 409, 'full');
+  assert.equal((await live(f, `${S}/signup`, BEN, NOW, { car: 'Lancia Stratos HF' })).body.me.car, 'Skoda Fabia RS Rally2', 'its one car');
+  const v = (await live(f, S, BEN, START + 1000)).body;
+  assert.ok(v.eventId, JSON.stringify(v).slice(0, 300));
+  const ev = f.db.prepare('SELECT * FROM league_events WHERE id = ?').get(v.eventId);
+  assert.deepEqual(JSON.parse(ev.only_ids).sort(), [BEN, CAT].sort());
+  assert.equal(ev.league_id, `cust${id}`);
+  const T = timingOf(ev);
+  assert.deepEqual([T.turnMs, T.gapMs, T.breakMs, T.firstStartMs], [20000, 60000, 2 * MIN, 5 * MIN]);
+  // car 1's turn 5 minutes after the start (not ranked's 3)
+  const v1 = (await live(f, S, BEN, START + 5 * MIN + 1000)).body;
+  const q = v1.queues[0];
+  assert.equal(q[0].turnAt, START + 5 * MIN);
+  // car 1 starts at once: car 2's turn a minute after car 1's opened, not at car 1's start
+  f.db.prepare('UPDATE live_slots SET started = ? WHERE event_id = ? AND stage_no = 0 AND steam_id = ?').run(START + 5 * MIN + 2000, v.eventId, q[0].steamId);
+  const v2 = (await live(f, S, BEN, START + 5 * MIN + 10000)).body;
+  const second = v2.queues[0].find((x) => x.steamId !== q[0].steamId);
+  assert.equal(second.state, 'waiting');
+  assert.equal(second.estAt, START + 6 * MIN);
+});
+
+test('the interval between turns (turnsOf): none for ranked; a gap from the turn before\'s opening', () => {
+  const rows = [{ steam_id: 'a', rid: 1, slot_at: 0 }, { steam_id: 'b', rid: 2, slot_at: 0 }];
+  const t0 = 1000;
+  const plain = turnsOf(rows.map((r, i) => (i === 0 ? { ...r, turn_at: t0, started: t0 + 500 } : r)), t0, t0 + 600, 0);
+  assert.equal(plain.rows.find((r) => r.steam_id === 'b').turnAt, t0 + 500, 'ranked: at the start before');
+  const gap = turnsOf(rows.map((r, i) => (i === 0 ? { ...r, turn_at: t0, started: t0 + 500 } : r)), t0, t0 + 600, 0,
+    { turnMs: 20000, earlyMs: 2000, gapMs: 30000, maxMoves: 3 });
+  const b = gap.rows.find((r) => r.steam_id === 'b');
+  assert.equal(b.state, 'waiting', 'not open yet');
+  assert.ok(!gap.ops.some((o) => o.op === 'turn' && o.row.steam_id === 'b'));
+  assert.equal(b.estAt, t0 + 30000);
+  const later = turnsOf(rows.map((r, i) => (i === 0 ? { ...r, turn_at: t0, started: t0 + 500 } : r)), t0, t0 + 31000, 0,
+    { turnMs: 20000, earlyMs: 2000, gapMs: 30000, maxMoves: 3 });
+  assert.equal(later.rows.find((r) => r.steam_id === 'b').state, 'turn');
+  assert.equal(later.rows.find((r) => r.steam_id === 'b').turnAt, t0 + 30000);
+});
+
+test('crews: a driver and a co-driver ask and answer; only drivers with a co-driver start; the co-driver rides along', async () => {
+  const f = world();
+  const id = (await custom(f, '/api/custom', ANN, NOW, form({ crew: true, maxDrivers: 4 }))).body.id;
+  const S = `/api/liverallies/cu${id}/${START}`;
+  const car = { car: 'Skoda Fabia RS Rally2', role: 'driver' };
+  await live(f, `${S}/signup`, BEN, NOW, car);
+  await live(f, `${S}/signup`, CAT, NOW, car);
+  let v = (await live(f, `${S}/signup`, DAN, NOW, { role: 'codriver' })).body;
+  assert.equal(v.me.signedUp, false, 'a co-driver is not on the start list');
+  assert.equal(v.crew.role, 'codriver');
+  assert.deepEqual(v.crew.drivers.map((x) => x.steamId).sort(), [BEN, CAT].sort());
+  assert.equal(v.entrants.length, 2);
+  // Dan asks Ben; Ben sees it and accepts
+  assert.equal((await live(f, `${S}/ask`, DAN, NOW, { steamId: CAT === DAN ? BEN : DAN })).status, 404, 'not myself');
+  assert.equal((await live(f, `${S}/ask`, DAN, NOW, { steamId: BEN })).status, 200);
+  v = (await live(f, S, BEN)).body;
+  assert.deepEqual(v.crew.askedMe.map((x) => x.steamId), [DAN]);
+  assert.equal((await live(f, `${S}/ask`, BEN, NOW, { steamId: CAT })).status, 409, 'a driver asks a co-driver');
+  v = (await live(f, `${S}/answer`, BEN, NOW, { steamId: DAN, accept: true })).body;
+  assert.equal(v.crew.paired, true);
+  assert.equal(v.crew.partner.steamId, DAN);
+  assert.equal(v.entrants.find((x) => x.steamId === BEN).codriver.steamId, DAN);
+  // Eve, a co-driver, asks Cat; Cat asks her back: a crew at once; then they split up
+  await live(f, `${S}/signup`, EVE, NOW, { role: 'codriver' });
+  await live(f, `${S}/ask`, EVE, NOW, { steamId: CAT });
+  v = (await live(f, `${S}/ask`, CAT, NOW, { steamId: EVE })).body;
+  assert.equal(v.crew.paired, true);
+  v = (await live(f, `${S}/unpair`, CAT, NOW, {})).body;
+  assert.equal(v.crew.paired, false);
+  assert.equal(f.db.prepare('SELECT paired FROM live_signups WHERE steam_id = ?').get(EVE).paired, 0);
+  // the start: Ben (with Dan) only; Cat has no co-driver
+  v = (await live(f, S, DAN, START + 1000)).body;
+  const ev = f.db.prepare('SELECT * FROM league_events WHERE id = ?').get(v.eventId);
+  assert.deepEqual(JSON.parse(ev.only_ids), [BEN]);
+  // Dan's view: his driver's next turn, the notes of each stage, never his own DRIVE
+  v = (await live(f, S, DAN, START + 2 * MIN)).body;
+  assert.equal(v.me.signedUp, false);
+  assert.equal(v.crew.partner.steamId, BEN);
+  assert.equal(v.crew.stages.length, 2);
+  assert.ok(v.crew.driverNext && v.crew.driverNext.no === 0);
+  assert.equal(v.queues[0][0].codriver.steamId, DAN);
+  // their link details, for each other (the voice)
+  assert.equal((await live(f, `${S}/signal`, DAN, START + 2 * MIN, { signal: { a: 1 } })).status, 200);
+  assert.deepEqual((await live(f, S, BEN, START + 2 * MIN)).body.crew.signal, '{"a":1}');
+  assert.equal((await live(f, `${S}/queue`, DAN, START + 2 * MIN, { no: 1 })).status, 403, 'a co-driver has no queue of his own');
+});
+
+test('called off: nobody registers, it never starts; edited: its start moves its registrations', async () => {
+  const f = world();
+  const id = (await custom(f, '/api/custom', ANN, NOW, form())).body.id;
+  const S = `/api/liverallies/cu${id}/${START}`;
+  await live(f, `${S}/signup`, BEN, NOW, { car: 'Skoda Fabia RS Rally2' });
+  assert.equal((await custom(f, `/api/custom/${id}/edit`, BEN, NOW, form())).status, 403, 'its maker only');
+  const later = START + H;
+  const ed = await custom(f, `/api/custom/${id}/edit`, ANN, NOW, form({ starts: later, name: 'Saturday Rally' }));
+  assert.equal(ed.status, 200, JSON.stringify(ed.body));
+  assert.equal(f.db.prepare('SELECT starts FROM live_signups WHERE steam_id = ?').get(BEN).starts, later);
+  assert.equal((await custom(f, `/api/custom/${id}/edit`, ANN, NOW, form({ starts: later, event: { ...EVENT, car: 'Lancia Stratos HF' } }))).status, 409,
+    'drivers in: its car stays');
+  assert.equal((await custom(f, `/api/custom/${id}/cancel`, ANN, NOW, {})).status, 200);
+  const S2 = `/api/liverallies/cu${id}/${later}`;
+  assert.equal((await live(f, `${S2}/signup`, CAT, NOW, { car: 'Skoda Fabia RS Rally2' })).status, 410);
+  const v = (await live(f, S2, BEN, later + 1000)).body;
+  assert.ok(!v.eventId, 'never published');
+});
