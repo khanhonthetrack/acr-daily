@@ -26,7 +26,7 @@ crons = ["*/5 * * * *"]
 
 [vars]
 # The app version people get. Bump it only once GitHub has published that release (see SETUP.md).
-LATEST_VERSION = "0.2.7"
+LATEST_VERSION = "0.2.8"
 # The oldest app whose runs, live positions and routes the server takes (older ones get 426 and their UPDATE bar),
 # for the dailies from MIN_APP_FROM on: a day already under way keeps the apps it started with.
 # 0.1.6 from the 2026-11-21 dailies (the user, 20 Nov 2026): the game's 0.7 content (Sweden, the two Lancia Delta S4s)
@@ -37,8 +37,8 @@ LATEST_VERSION = "0.2.7"
 # 0.2.3 from the 2026-11-28 dailies. 0.2.4 from the 2026-12-03 dailies (the user, 2 Dec 2026: "Yes, require it"),
 # then 0.2.5 from the same day (the user, 2 Dec 2026 evening: one rule only, so the 3 Dec dailies keep a check).
 # 0.2.6 from the 2026-12-04 dailies (the user, 3 Dec 2026: "Yes").
-MIN_APP_VERSION = "0.2.6"
-MIN_APP_FROM = "2026-12-04"
+MIN_APP_VERSION = "0.2.8"
+MIN_APP_FROM = "2026-12-05"
 # From this daily on (YYYY-MM-DD), each daily is a one-stage Rally Weekend in the game, and the game's own stage time +
 # penalty is the board time (src/index.js WEEKEND_RULES). Empty = Single Rally Stage, timed by the app (+60 s a reset).
 # Switch it on with MIN_APP_VERSION = the first app that does Rally Weekends and MIN_APP_FROM = the same day.
