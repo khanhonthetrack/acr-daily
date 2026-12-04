@@ -723,10 +723,16 @@ export function capErrors(errors) {
 
 // ------------------------------------------------------------------ the template
 
+/** The locations the examples are made in: the game's own (a COMMUNITY track's, `community`, needs installing first), any
+ *  with stages if there are none of those. */
+const examplePlaces = (cat) => {
+  const all = cat.rallies.filter((r) => r.stages.length), own = all.filter((r) => !r.community);
+  return own.length ? own : all;
+};
 /** The examples the template starts with, made of the catalog's own stages so they always import: [[row object]] (one
  *  array a event; a row object is by column key). */
 function exampleEvents(cat, now) {
-  const withStages = cat.rallies.filter((r) => r.stages.length);
+  const withStages = examplePlaces(cat);
   if (!withStages.length) return [];
   const first = withStages.find((r) => r.name === 'Wales') || withStages[0];
   const second = withStages.find((r) => r !== first) || first;
@@ -748,7 +754,7 @@ function exampleEvents(cat, now) {
 
 /** A custom event's example (src/customevents.js): an evening session, stages from two countries, one car. */
 function exampleCustom(cat, now) {
-  const withStages = cat.rallies.filter((r) => r.stages.length);
+  const withStages = examplePlaces(cat);
   if (!withStages.length) return [];
   const first = withStages.find((r) => r.name === 'Wales') || withStages[0];
   const second = withStages.find((r) => r !== first) || first;

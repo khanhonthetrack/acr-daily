@@ -84,6 +84,8 @@ test('a stage\'s rally and name: the game\'s, a community one, one with its make
   assert.deepEqual(stageParts('London Marylebone - Whitehall'), { rally: 'London', stageName: 'Marylebone - Whitehall', surface: null });
   assert.deepEqual(stageParts('Portugal (Hattori Rally) Lousã'), { rally: 'Portugal', stageName: 'Lousã', surface: null });
   assert.equal(stageParts('[MOD] Germany Full').stageName, 'Germany Full');                // (as before)
+  // (Albert Palahí's Tossa: the game's location "Costa Brava Rally" + its variant "Tram Nord")
+  assert.deepEqual(stageParts('Costa Brava Rally Tram Nord'), { rally: 'Costa Brava', stageName: 'Tram Nord', surface: null });
 });
 
 test('the week\'s picks: two stages, off the week\'s dailies and on two rallies when it can, never a daily\'s stage + car', () => {

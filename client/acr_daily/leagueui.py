@@ -929,6 +929,15 @@ class LeaguesUI:
         if self.remix_missing([s.get('stageId') for s in ev['stages']], ev['name'], lambda: self.league_drive(eid),
                               {s.get('stageId'): s.get('remix') for s in ev['stages']}):
             return                                         # (its remixed stages made first: remixui.py)
+        # a stage on a COMMUNITY track not in the game yet (server leagues.js COMMUNITY_EVENT_GROUPS: its `requires`):
+        # asked to install it first, one track at a time, DRIVE again once it is in (communityui.py)
+        needs = {}
+        for st in ev['stages']:
+            if st.get('requires'):
+                needs.setdefault(st['requires'], st)
+        for st in needs.values():
+            if self.community_missing(st, ev['name']):
+                return
         run = self.league_run
         if any(d.get('judge') and d['judge'].state == 'running' for d in self.dailies.values()) or self._tt_running() or \
                 (run and not run.get('over') and run['judge'].state == 'running'):

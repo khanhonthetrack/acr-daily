@@ -54,7 +54,7 @@ import { stageParts, SURFACE, WEATHER } from './conditions.js';
 import { webhook } from './discord.js';
 import { BANNER, bannerUrl, catalog, checkBanner, checkDivisions, checkEvent, checkLeague, checkPenalty, checkSeason,
   DEFAULT_SEASON, describeSeason, entryState, eventClasses, eventStandings, eventStatus, groupStandings, LIMITS, newCode,
-  newLeagueId, normCode, OFFICIAL_OWNER, seasonStandings, showCode, text } from './leagues.js';
+  newLeagueId, normCode, OFFICIAL_OWNER, seasonStandings, showCode, text, COMMUNITY_EVENTS_APP, eventItemOf } from './leagues.js';
 import { duePosts, openMessage, reminderMessage, resultsMessage, testMessage } from './leaguediscord.js';
 import { capErrors, exportEvents, goodZone, importEvents, MODES, norm as sheetNorm, placeNames, readUpload, SHEET, templateCsv, templateXlsx } from './eventsheet.js';
 import { menuName } from './stages.js';
@@ -177,10 +177,12 @@ export function eventOut(ev, routes, now) {
     const [hh, mm] = s.time.split(':').map(Number);
     const w = WEATHER[s.weather] || {};
     const p = stageParts(s.track);
+    const item = eventItemOf(r.stage_id);           // (a COMMUNITY track's stage: the app asks for it before DRIVE)
     return { no: k + 1, day: s.day, service: s.service, track: s.track, stageId: r.stage_id || null,
       name: (r.stage_id && menuName(r.stage_id)) || p.stageName, lengthM: Math.round(r.length || 0),
       // (its own location: an event may take its stages from several, checkEvent)
-      rally: p.rally || null, surface: p.surface || null,
+      rally: p.rally || null, surface: p.surface || (item && item.surface) || null,
+      ...(item ? { requires: item.id } : {}),
       // (a stage ACR Remixer makes, src/remixstages.js: what the app makes it from, before DRIVE)
       ...(r.remix ? { remix: safeJson(r.remix) } : {}),
       weather: s.weather, weatherLabel: w.label || s.weather, weatherGame: w.game || null, time: s.time, startSeconds: hh * 3600 + mm * 60,
@@ -1472,6 +1474,14 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
   const entry = await env.DB.prepare('SELECT * FROM league_entries WHERE event_id = ? AND steam_id = ?').bind(ev.id, me.steam_id).first();
   if ((action === 'start' || action === 'begin' || action === 'reveal') && !canLegs(req) && needsLegs(JSON.parse(ev.stages))) {
     return err(`this rally has more days than the game takes at once (${LEG.days}): it is driven in legs, which needs a newer ACR Daily`, 426);
+  }
+  // a stage on a COMMUNITY track (leagues.js COMMUNITY_EVENT_GROUPS): an app that asks for it first and sets its Rally
+  // Weekend up (an older one would hand the game a stage it may not have)
+  if ((action === 'start' || action === 'begin' || action === 'reveal') && older(v, COMMUNITY_EVENTS_APP)) {
+    const tracks = new Set(JSON.parse(ev.stages).map((s) => s.track));
+    if ((await routesRows(env)).some((r) => tracks.has(r.track) && eventItemOf(r.stage_id))) {
+      return err(`this rally has stages on COMMUNITY tracks: it needs ACR Daily ${COMMUNITY_EVENTS_APP} or newer`, 426);
+    }
   }
   const hide = activeHide(ev, l.kind, now);
   if (hide && older(v, hiddenMinApp(env))) return err(`this event's details are hidden: it needs ACR Daily ${hiddenMinApp(env)} or newer`, 426);

@@ -31,11 +31,25 @@ import { stageParts, SURFACE, WEATHER } from './conditions.js';
 import { menuName } from './stages.js';
 import { HC_LEVELS } from './hardcore.js';
 import { checkPlace } from './realweather.js';
+import { itemOfStage } from './community.js';
 
 export const RALLIES = ['Alsace', 'Greece', 'Monte Carlo', 'Wales'];
 /** The locations a rally or championship event can be made in: the four above (the ranked series' weekly rotation and the
  *  Grand tour achievement stay on those four) and the game's 0.7 Sweden (23 Nov 2026: its stages were not offered). */
 export const EVENT_RALLIES = [...RALLIES, 'Sweden'];
+// Community tracks in events (the user, 4 Dec 2026: "Yes, open them"): the stages of the COMMUNITY items every public app
+// gets (src/community.js) whose Rally Weekend the app sets up (client rallyweekend.location_preset: an AcrXs location's
+// own calendars, Albert Palahí's made on the PC). Not WRC Generations' (test builds only) nor Sando Rally's (Free
+// Practice only). Listed after the game's own locations, each under the place the game names (stageParts: London,
+// Portugal, Thiérache, Costa Brava); a driver without one installed is asked to INSTALL it first (client leagueui).
+export const COMMUNITY_EVENT_GROUPS = ['acrdaily', 'lousa', 'oxmod', 'palahi'];
+/** The first app that asks for a community track before DRIVE on an event and knows all their Rally Weekends. */
+export const COMMUNITY_EVENTS_APP = '0.2.8';
+/** The COMMUNITY item an event's stage needs (stage id as the game spells it), or null: a stage of the game's own. */
+export function eventItemOf(stageId) {
+  const it = stageId ? itemOfStage(stageId) : null;
+  return it && !it.off && !it.testOnly && COMMUNITY_EVENT_GROUPS.includes(it.group) ? it : null;
+}
 export const LIMITS = {
   leaguesPerOwner: 5, members: 1000, eventsPerLeague: 300, seasonsPerLeague: 50,
   ralliesPerOwner: 3,                             // a driver's rallies open or coming at once (0033: every app lists the public ones)
@@ -96,8 +110,16 @@ export function catalog(routes) {
   // stages ACR Remixer makes (src/remixstages.js): known, so an event may have them, but listed apart (`remix`): the
   // builders' stage lists stay the game's own (an organizer makes one by its seed instead)
   const remixed = new Map(EVENT_RALLIES.map((r) => [r, []]));
+  const community = new Map();                     // place -> its community stages (COMMUNITY_EVENT_GROUPS)
   for (const r of routes) {
     const { rally } = stageParts(r.track);
+    const item = r.stage_id && !byRally.has(rally) && rally ? eventItemOf(r.stage_id) : null;
+    if (item) {
+      if (!community.has(rally)) community.set(rally, []);
+      community.get(rally).push({ track: r.track, stageId: r.stage_id, name: menuName(r.stage_id) || stageParts(r.track).stageName,
+        lengthM: Math.round(r.length || 0), surface: item.surface || null, requires: item.id });
+      continue;
+    }
     if (!r.stage_id || !byRally.has(rally)) continue;
     let remix = null;
     try { remix = r.remix ? JSON.parse(r.remix) : null; } catch { remix = null; }
@@ -108,7 +130,13 @@ export function catalog(routes) {
   for (const c of CARS) if (!classes.some((k) => k.cls === c.cls)) classes.push({ cls: c.cls, group: c.group });
   return {
     rallies: EVENT_RALLIES.map((name) => ({ name, surface: SURFACE[name] || null,
-      stages: byRally.get(name).sort((a, b) => a.name.localeCompare(b.name)), remix: remixed.get(name) })),
+      stages: byRally.get(name).sort((a, b) => a.name.localeCompare(b.name)), remix: remixed.get(name) }))
+      .concat([...community.keys()].sort((a, b) => a.localeCompare(b)).map((name) => {
+        const stages = community.get(name).sort((a, b) => a.name.localeCompare(b.name));
+        const surfaces = [...new Set(stages.map((s) => s.surface).filter(Boolean))];
+        // (community: its stages need a COMMUNITY track installed, each stage's `requires`)
+        return { name, surface: surfaces.length === 1 ? surfaces[0] : null, stages, remix: [], community: true };
+      })),
     cars: CARS.map((c) => ({ name: c.name, id: c.id, cls: c.cls, group: c.group })),
     classes,
     // the stages ACR Remixer can cut up for an event (src/remixstages.js: a seed makes a new stage of one; m: lengths)

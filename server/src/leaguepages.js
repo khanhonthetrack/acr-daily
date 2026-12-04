@@ -1240,7 +1240,7 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
       ni.type='text';ni.id='fn';ni.maxLength=60;ni.placeholder=nm.placeholder||${tq('e.g. Round 3: Rally Wales')};ni.value=S.name||'';
       ni.oninput=function(){S.name=this.value};nl.appendChild(ni);top.appendChild(nl)}
     var rl=el('label'),rs=el('select');add(rl,el('span',null,${tq('Location')}));rs.id='fr';rl.appendChild(rs);top.appendChild(rl);
-    CAT.rallies.forEach(function(r){opt(rs,r.name,TD(r.name)+(r.surface?' ('+TD(r.surface).toLowerCase()+')':''),S.rally)});
+    CAT.rallies.forEach(function(r){opt(rs,r.name,TD(r.name)+(r.surface?' ('+TD(r.surface).toLowerCase()+')':'')+(r.community?' · '+${tq('Community tracks')}:''),S.rally)});
     // (where new stages come from; the itinerary kept, unless it is still the one stage a new event starts with)
     rs.onchange=function(){var all=S.days.reduce(function(a,d){return a.concat(d)},[]),only=all.length===1&&!S.touched;
       S.rally=this.value;if(only)fresh();draw()};
