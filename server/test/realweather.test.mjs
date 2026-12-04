@@ -90,6 +90,15 @@ test('place search answers labels and coordinates', async () => {
   assert.deepEqual(await findPlaces('R', async () => { throw new Error('not called'); }), []);
 });
 
+test('the place search is a route of the leagues API: signed out it asks for a sign-in, never a 404', async () => {
+  // (4 Dec 2026: leaguesApi's own list of its paths lacked /api/places, so the live search always answered 404)
+  const { leaguesApi } = await import('../src/leaguesapi.js');
+  const url = new URL('https://acrdaily.com/api/places?q=Rome');
+  const r = await leaguesApi(new Request(url), {}, '/api/places', url, null);
+  assert.ok(r, 'answered, not passed on');
+  assert.equal(r.status, 401);
+});
+
 test('checkEvent keeps a real-weather place, refuses one without coordinates, drops the lookup state', () => {
   const cat = { rallies: [{ name: 'Alsace', stages: [{ track: 'Alsace Vosges', lengthM: 1 }] }], classes: [{ cls: 'R5' }] };
   const b = (rw) => ({ name: 'Test rally', rally: 'Alsace', carClass: 'R5', rules: { realWeather: rw },

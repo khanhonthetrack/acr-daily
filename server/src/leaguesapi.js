@@ -449,7 +449,7 @@ export async function removeBanner(env, id) {
  *  false for a signed-in browser request from another site (refused for anything that changes data). */
 export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now = Date.now(), fetchFn = fetch) {
   if (!path.startsWith('/api/leagues') && !path.startsWith('/api/events') && !path.startsWith('/api/seasons') && path !== '/api/rallies' &&
-      path !== '/api/catalog' && path !== '/api/me' && path !== '/api/me/events') return null;
+      path !== '/api/catalog' && path !== '/api/me' && path !== '/api/me/events' && path !== '/api/places') return null;
   const post = req.method === 'POST';
   const site = env.SITE_URL || url.origin;
   const need = () => (!me ? err('sign in with Steam first', 401) : me.banned ? err('this account is banned', 403)
