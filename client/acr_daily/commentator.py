@@ -755,7 +755,8 @@ ROADS = (('MonteCarloS1Bollene', 'turini', 'montecarlo'), ('MonteCarloS2Sisteron
          ('AcrXsThi05', 'erables', 'thierache'), ('AcrXsThi06', 'erables', 'thierache'), ('SandoChl', 'chile', 'chile'),
          ('WrcgEs', 'catalunya', 'spain'), ('WrcgFr', 'corsica', 'corsica'), ('WrcgGr', 'greece_wrc', 'greece'),
          ('WrcgIt', None, 'italy'), ('WrcgKe', 'kenya', 'kenya'), ('WrcgMx', 'mexico', 'mexico'),
-         ('WrcgDePanzer', 'panzerplatte', 'germany'), ('WrcgPt', 'arganil', 'portugal'), ('WrcgSe', 'umea', 'sweden'))
+         ('WrcgDePanzer', 'panzerplatte', 'germany'), ('WrcgPt', 'arganil', 'portugal'), ('WrcgSe', 'umea', 'sweden'),
+         ('WrcgTossa', None, 'spain'))                    # (Albert Palahí's Tossa de Mar: Spain's lines, none of its own)
 WEATHER = {'WT_CLEAR': 'wx_clear', 'WT_LIGHT_CLOUDS': 'wx_cloud', 'WT_HEAVY_CLOUDS': 'wx_cloud', 'WT_LIGHT_FOG': 'wx_fog',
            'WT_HEAVY_FOG': 'wx_fog', 'WT_LIGHT_RAIN': 'wx_lightrain', 'WT_HEAVY_RAIN': 'wx_rain', 'WT_STORM': 'wx_storm',
            'WT_LIGHT_SNOW': 'wx_lightsnow', 'WT_HEAVY_SNOW': 'wx_snow', 'WT_BLIZZARD': 'wx_blizzard'}
