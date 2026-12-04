@@ -131,10 +131,14 @@ class CustomCrew(Copilot):
 
 
 def _on(view):
-    """The crew's voice on: paired, from EARLY_MS before the start until the results are out."""
+    """The crew on: from EARLY_MS before the start until the results are out; paired (the voice), or a driver alone
+    (4 Dec 2026: drivers without a co-driver start too; the game's own co-driver kept off for them as well: no notes
+    but from a phone, their QR)."""
     v = view or {}
     c = v.get('crew') or {}
-    if not c.get('paired') or not (c.get('partner') or {}).get('steamId') or v.get('resultsOut'):
+    paired = c.get('paired') and (c.get('partner') or {}).get('steamId')
+    alone = not c.get('paired') and c.get('role') == 'driver'
+    if not (paired or alone) or v.get('resultsOut'):
         return False
     if v.get('phase') == 'running':
         return True
@@ -154,7 +158,8 @@ def sync(a, key, view):
             a.custom_crew = None
         return
     c = view['crew']
-    role, p = c.get('role') or 'driver', c['partner']
+    role = c.get('role') or 'driver'
+    p = (c.get('partner') or {}) if c.get('paired') else {}       # (alone: nobody; the one asked is no partner yet)
     if mine is not None and (mine.role_ != role or mine.mate.get('steamId') != p.get('steamId')):
         mine.close()
         mine = None
@@ -163,6 +168,8 @@ def sync(a, key, view):
             cur.close()
         mine = a.custom_crew = CustomCrew(a, key, role, p)
     mine.mate.update(p)
+    if not p.get('steamId'):
+        return                                    # (a driver alone: the game's co-driver off, no link, no microphone)
     if mine.crew is None:
         try:
             mine.start_link()
@@ -224,3 +231,18 @@ def owner(a):
     other modes': ttui.crew_owner), else None."""
     c = getattr(a, 'custom_crew', None)
     return c if isinstance(c, CustomCrew) and (c.on_my_stage() or c.crew is not None) else None
+
+
+def crew_name(row, view):
+    """A crew event's entrant as the lists and results write it (the user, 4 Dec 2026: "the codriver should also be
+    listed in the list and in results ... this is a team competition"): 'Driver / Co-driver', or 'Driver · alone';
+    any other event's: the driver's name."""
+    name = (row or {}).get('name') or '?'
+    if not ((view or {}).get('custom') or {}).get('crew'):
+        return name
+    co = (row or {}).get('codriver') or {}
+    from .i18n import _
+    if co:
+        return '%s / %s' % (name, co.get('name') or '?')
+    # (before the start a co-driver may still come; from it, the driver is alone)
+    return '%s · %s' % (name, _('alone') if (view or {}).get('eventId') else _('no co-driver yet'))

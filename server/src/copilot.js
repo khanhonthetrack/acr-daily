@@ -70,6 +70,15 @@ export function parseLangs(v) {
 const langsOf = (s) => { try { const a = JSON.parse(s); return Array.isArray(a) ? a : []; } catch { return []; } };
 const DAY = 86400000;
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';   // (no 0 / O, 1 / I)
+const TOKEN_CHARS = 'abcdefghijklmnopqrstuvwxyz0123456789';
+/** A private notes link's token (/n/<token>: 12 characters, as CASUAL's): a daily lobby's, a CUSTOM crew driver's. */
+export function notesToken() {
+  const b = new Uint8Array(12);
+  crypto.getRandomValues(b);
+  return [...b].map((x) => TOKEN_CHARS[x % TOKEN_CHARS.length]).join('');
+}
+/** A run's co-driver when the driver went alone (a co-driver on a phone, or nobody: 4 Dec 2026). */
+export const ALONE = '';
 
 const dayOf = (ms) => new Date(ms).toISOString().slice(0, 10);
 const dayStart = (date) => Date.parse(date + 'T00:00:00Z');
@@ -279,7 +288,7 @@ function revealOut(p, route) {
 // ------------------------------------------------------------------ lobbies
 
 const LOBBY_COLS = `l.id, l.date, l.code, l.host, l.host_role, l.guest, l.host_ready, l.guest_ready, l.state, l.created,
-  l.started, l.host_signal, l.guest_signal, l.langs,
+  l.started, l.host_signal, l.guest_signal, l.langs, l.notes_token,
   hp.name AS host_name, hp.avatar AS host_avatar, hp.country AS host_country,
   gp.name AS guest_name, gp.avatar AS guest_avatar, gp.country AS guest_country`;
 const LOBBY_FROM = `copilot_lobbies l JOIN players hp ON hp.steam_id = l.host LEFT JOIN players gp ON gp.steam_id = l.guest`;
@@ -303,7 +312,11 @@ export function lobbyOut(l, me) {
     const host = l.host === me;
     Object.assign(out, { me: host ? 'host' : 'guest', myRole: host ? l.host_role : otherRole(l.host_role),
       ...(l.code ? { code: l.code } : {}), signal: (host ? l.guest_signal : l.host_signal) || null });
+    // (the driver's private notes link: a co-driver on a phone, beside them or on a call: the QR in the lobby; the notes
+    // show once the stage starts, never before: the day's stage stays hidden until it is driven)
+    if (out.myRole === 'driver' && l.notes_token) out.notesUrl = '/n/' + l.notes_token;
   }
+  if (l.state !== 'open' && l.state !== 'closed' && !l.guest) out.alone = true;
   return out;
 }
 
@@ -317,7 +330,7 @@ export async function tidy(env, now) {
   const res = await env.DB.batch([
     env.DB.prepare(`UPDATE copilot_lobbies SET state = 'closed', updated = ? WHERE state = 'open' AND created < ?`).bind(now, now - CP.openMs),
     env.DB.prepare(`INSERT OR IGNORE INTO copilot_runs (date, lobby_id, driver, codriver, status, reason, created)
-      SELECT date, id, CASE host_role WHEN 'driver' THEN host ELSE guest END, CASE host_role WHEN 'driver' THEN guest ELSE host END,
+      SELECT date, id, CASE host_role WHEN 'driver' THEN host ELSE guest END, COALESCE(CASE host_role WHEN 'driver' THEN guest ELSE host END, ''),
         'dnf', 'no result from the driver', ? FROM copilot_lobbies WHERE state = 'started' AND started < ?`).bind(now, now - CP.driveMs),
     env.DB.prepare(`UPDATE copilot_lobbies SET state = 'dnf', updated = ? WHERE state = 'started' AND started < ?`).bind(now, now - CP.driveMs),
   ]);
@@ -355,8 +368,9 @@ async function createLobby(env, me, b, now, deps) {
     env.DB.prepare(`UPDATE copilot_lobbies SET state = 'closed', updated = ? WHERE state = 'open' AND host = ?`).bind(now, me.steam_id),
     env.DB.prepare(`UPDATE copilot_lobbies SET guest = NULL, guest_ready = 0, host_ready = 0, guest_signal = NULL, updated = ?
       WHERE state = 'open' AND guest = ?`).bind(now, me.steam_id),
-    env.DB.prepare(`INSERT INTO copilot_lobbies (date, code, host, host_role, state, created, updated, langs) VALUES (?, ?, ?, ?, 'open', ?, ?, ?)`)
-      .bind(date, code, me.steam_id, b.role, now, now, lg.langs.length ? JSON.stringify(lg.langs) : null),
+    env.DB.prepare(`INSERT INTO copilot_lobbies (date, code, host, host_role, state, created, updated, langs, notes_token)
+      VALUES (?, ?, ?, ?, 'open', ?, ?, ?, ?)`)
+      .bind(date, code, me.steam_id, b.role, now, now, lg.langs.length ? JSON.stringify(lg.langs) : null, notesToken()),
   ]);
   const id = res[2].meta.last_row_id;
   return json({ ok: true, lobby: lobbyOut(await lobbyRow(env, id), me.steam_id) });
@@ -425,6 +439,32 @@ async function setReady(env, me, id, b, now, deps) {
   return json({ ok: true, lobby: await lobbyFor(env, id, me, deps) });
 }
 
+/** DRIVE ALONE (4 Dec 2026, the user: "allow people to drive alone (without pacenotes of course)"): the lobby's driver,
+ *  nobody joined yet, starts at once; a try as the driver only; the run's co-driver ALONE. The game's own co-driver stays
+ *  off as for a crew (the app's check): their notes come from a co-driver on a phone (the lobby's QR), or from nobody. */
+async function goAlone(env, me, id, now, deps) {
+  const { json, err } = deps;
+  const l = await env.DB.prepare('SELECT * FROM copilot_lobbies WHERE id = ?').bind(id).first();
+  if (!l || crewOf(l).driver !== me.steam_id) return err('not your lobby: only its driver can drive alone', 404);
+  if (l.state !== 'open') return json({ ok: true, lobby: await lobbyFor(env, id, me, deps) });
+  if (l.guest) return err('a co-driver has joined: both press READY, or they leave first', 409);
+  if (l.date !== dayOf(now)) {
+    await env.DB.prepare(`UPDATE copilot_lobbies SET state = 'closed', updated = ? WHERE id = ?`).bind(now, id).run();
+    return err('the day is over: set up a new lobby', 409);
+  }
+  const res = await env.DB.batch([
+    env.DB.prepare(`INSERT OR IGNORE INTO copilot_tries (date, steam_id, role, lobby_id, created) VALUES (?, ?, 'driver', ?, ?)`)
+      .bind(l.date, me.steam_id, id, now),
+    env.DB.prepare(`UPDATE copilot_lobbies SET state = 'started', started = ?, host_ready = 1, updated = ? WHERE id = ? AND state = 'open'
+      AND guest IS NULL AND (SELECT lobby_id FROM copilot_tries WHERE date = ? AND steam_id = ? AND role = 'driver') = ?`)
+      .bind(now, now, id, l.date, me.steam_id, id),
+    env.DB.prepare(`DELETE FROM copilot_tries WHERE lobby_id = ? AND NOT EXISTS (SELECT 1 FROM copilot_lobbies WHERE id = ? AND state = 'started')`)
+      .bind(id, id),
+  ]);
+  if (!res[1].meta.changes) return err('you have driven today\'s CODRIVER as the driver already, or someone just joined', 409);
+  return json({ ok: true, lobby: await lobbyFor(env, id, me, deps) });
+}
+
 async function leaveLobby(env, me, id, now, deps) {
   const { json, err } = deps;
   const l = await env.DB.prepare('SELECT * FROM copilot_lobbies WHERE id = ?').bind(id).first();
@@ -482,10 +522,10 @@ export async function buildBoard(env, date) {
       r.created, r.driver, r.codriver, d.name AS dName, d.avatar AS dAvatar, d.country AS dCountry,
       c.name AS cName, c.avatar AS cAvatar, c.country AS cCountry,
       dt.tag AS dTag, dt.color AS dTagColor, dt.tag_fmt AS dTagFmt, ct.tag AS cTag, ct.color AS cTagColor, ct.tag_fmt AS cTagFmt
-    FROM copilot_runs r JOIN players d ON d.steam_id = r.driver JOIN players c ON c.steam_id = r.codriver
+    FROM copilot_runs r JOIN players d ON d.steam_id = r.driver LEFT JOIN players c ON c.steam_id = r.codriver
       LEFT JOIN team_members dm ON dm.steam_id = r.driver LEFT JOIN teams dt ON dt.id = dm.team_id
       LEFT JOIN team_members cm ON cm.steam_id = r.codriver LEFT JOIN teams ct ON ct.id = cm.team_id
-    WHERE r.date = ? AND d.banned = 0 AND c.banned = 0
+    WHERE r.date = ? AND d.banned = 0 AND COALESCE(c.banned, 0) = 0
     ORDER BY CASE r.status WHEN 'finished' THEN 0 ELSE 1 END, r.total_ms, r.created, r.id`).bind(date).all();
   const lead = results.find((r) => r.status === 'finished');
   let rank = 0;
@@ -497,7 +537,9 @@ export async function buildBoard(env, date) {
     // (each one's team: its tag, as the dailies' sheets show it; the user, 26 Nov 2026: "both ... should show teams")
     driver: { steamId: r.driver, name: r.dName, avatar: r.dAvatar || null, country: r.dCountry || null,
       ...(r.dTag ? { look: { tag: { text: r.dTag, color: r.dTagColor, fmt: r.dTagFmt || null } } } : {}) },
-    codriver: { steamId: r.codriver, name: r.cName, avatar: r.cAvatar || null, country: r.cCountry || null,
+    // (a driver who went alone: no co-driver, alone: true; the app and the site write "alone")
+    ...(r.codriver === ALONE ? { alone: true } : {}),
+    codriver: r.codriver === ALONE ? null : { steamId: r.codriver, name: r.cName, avatar: r.cAvatar || null, country: r.cCountry || null,
       ...(r.cTag ? { look: { tag: { text: r.cTag, color: r.cTagColor, fmt: r.cTagFmt || null } } } : {}) },
   }));
   return { date, entries, crews: entries.length, finished: rank };
@@ -520,13 +562,14 @@ const isMonth = (m) => /^\d{4}-(0[1-9]|1[0-2])$/.test(String(m));
 export async function buildRanking(env, month) {
   const { results } = await env.DB.prepare(`SELECT r.date, r.driver, r.codriver,
       ROW_NUMBER() OVER (PARTITION BY r.date ORDER BY r.total_ms, r.created, r.id) AS place
-    FROM copilot_runs r JOIN players d ON d.steam_id = r.driver JOIN players c ON c.steam_id = r.codriver
-    WHERE r.date BETWEEN ? AND ? AND r.status = 'finished' AND d.banned = 0 AND c.banned = 0`)
+    FROM copilot_runs r JOIN players d ON d.steam_id = r.driver LEFT JOIN players c ON c.steam_id = r.codriver
+    WHERE r.date BETWEEN ? AND ? AND r.status = 'finished' AND d.banned = 0 AND COALESCE(c.banned, 0) = 0`)
     .bind(month + '-01', month + '-31').all();
   const tally = (role) => {
     const by = new Map();
     for (const r of results) {
       const sid = r[role];
+      if (!sid) continue;                       // (a driver alone: no co-driver to score)
       const t = by.get(sid) || { steamId: sid, points: 0, days: 0, wins: 0, best: null, first: r.date };
       if (r.date < t.first) t.first = r.date;
       t.points += pointsFor(r.place);
@@ -560,7 +603,8 @@ export const ranking = (env, month, now = Date.now()) =>
 
 /** A started lobby's run in: on the board (once: a lobby has one run), the lobby over. */
 async function endRun(env, l, v, splits, now, appVersion = '', startedAt = null) {
-  const { driver, codriver } = crewOf(l);
+  const { driver } = crewOf(l);
+  const codriver = crewOf(l).codriver || ALONE;
   const res = await env.DB.batch([
     env.DB.prepare(`INSERT OR IGNORE INTO copilot_runs (date, lobby_id, driver, codriver, status, reason, clock_ms, resets, total_ms,
         splits, app_version, started_at, created) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
@@ -572,7 +616,7 @@ async function endRun(env, l, v, splits, now, appVersion = '', startedAt = null)
   await dropCached(env, [boardKey(l.date), rankingKey(l.date.slice(0, 7))]);
   const added = res[0].meta.changes > 0;
   if (added && v.status === 'finished') {               // a participation prize for each member of the crew
-    for (const sid of [driver, codriver]) await payOnce(env, sid, CREDITS.copilotFinish, 'cp-finish', `cp:${l.date}/${l.id}`, now);
+    for (const sid of [driver, codriver].filter(Boolean)) await payOnce(env, sid, CREDITS.copilotFinish, 'cp-finish', `cp:${l.date}/${l.id}`, now);
   }
   return added;
 }
@@ -604,7 +648,7 @@ async function submit(req, env, me, now, deps) {
   const splits = v.status === 'finished' && v.trace && v.trace.length ? timesAt(v.trace, { points: JSON.parse(route.points) }, deps.splits, 0) : null;
   await endRun(env, l, v, splits, now, sub.appVersion || '', deps.startedMs(sub.startedAt, now));
   const b = await buildBoard(env, id.date);
-  const mine = b.entries.find((e) => e.runId && e.driver.steamId === me.steam_id && e.codriver.steamId === crewOf(l).codriver);
+  const mine = b.entries.find((e) => e.runId && e.driver.steamId === me.steam_id && ((e.codriver || {}).steamId || ALONE) === (crewOf(l).codriver || ALONE));
   return json({ ok: true, status: v.status === 'finished' ? 'finished' : 'dnf', counted: true, totalMs: v.totalMs ?? null,
     rank: mine ? mine.rank : null, drivers: b.finished, crews: b.crews });
 }
@@ -653,7 +697,7 @@ export async function copilotApi(req, env, path, url, me, sameOrigin, now, deps)
     const date = url.searchParams.get('date') || today;
     if (!isDate(date) || date > today) return err('bad date');
     const b = await board(env, date, now);
-    const mine = me ? b.entries.some((e) => e.driver.steamId === me.steam_id || e.codriver.steamId === me.steam_id) : false;
+    const mine = me ? b.entries.some((e) => e.driver.steamId === me.steam_id || (e.codriver || {}).steamId === me.steam_id) : false;
     if (date < today || mine) {
       const p = await env.DB.prepare('SELECT track, car, weather, time FROM copilot_days WHERE date = ?').bind(date).first();
       const route = p ? await env.DB.prepare('SELECT length, stage_id FROM routes WHERE track = ?').bind(p.track).first() : null;
@@ -673,7 +717,7 @@ export async function copilotApi(req, env, path, url, me, sameOrigin, now, deps)
     if (!isMonth(month) || month > today.slice(0, 7)) return err('bad month: YYYY-MM');
     return json(await ranking(env, month, now));
   }
-  const lm = path.match(/^\/api\/copilot\/lobbies\/(\d+)(?:\/(ready|leave|signal))?$/);
+  const lm = path.match(/^\/api\/copilot\/lobbies\/(\d+)(?:\/(ready|leave|signal|alone))?$/);
   if (lm && !post && !lm[2]) {
     if (!me) return err('sign in with Steam first', 401);
     const l = await lobbyFor(env, +lm[1], me, deps);
@@ -691,6 +735,7 @@ export async function copilotApi(req, env, path, url, me, sameOrigin, now, deps)
   if (path === '/api/copilot/live') return postLive(env, me, await body(), now, deps);
   if (lm && lm[2] === 'ready') return setReady(env, me, +lm[1], await body(), now, deps);
   if (lm && lm[2] === 'leave') return leaveLobby(env, me, +lm[1], now, deps);
+  if (lm && lm[2] === 'alone') return goAlone(env, me, +lm[1], now, deps);
   if (lm && lm[2] === 'signal') return setSignal(env, me, +lm[1], await body(), now, deps);
   return err('not found', 404);
 }

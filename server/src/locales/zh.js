@@ -2989,5 +2989,15 @@ export default {
  "Custom events can take stages from several countries and several car classes; each class has its own results.": "自定义赛事可以包含多个国家的赛段和多个车辆组别；每个组别单独排名。",
  "Crew events: the driver and co-driver hear each other, and the game's own co-driver stays off on the event's stages.": "车组赛事：车手和领航员可以互相听到，赛事赛段上游戏自带的领航员保持关闭。",
  "Ghost cars turn see-through when they come close to your car.": "幽灵车靠近你的车时会变得透明。",
- "TV: no talk over a team radio or a stage's caller; a split's comment fits its gap; no chat about another day; no \"big save\" after a stop.": "TV：不再盖过车队无线电或现场记者；分段时间的点评与差距相符；不再聊别的日子；停车后不再说\"惊险救车\"。"
+ "TV: no talk over a team radio or a stage's caller; a split's comment fits its gap; no chat about another day; no \"big save\" after a stop.": "TV：不再盖过车队无线电或现场记者；分段时间的点评与差距相符；不再聊别的日子；停车后不再说\"惊险救车\"。",
+ "now": "当前",
+ "Your driver's notes appear here as their stage starts. Keep this page open.": "你的车手赛段开始时，路书会显示在这里。请保持此页面打开。",
+ "Crews: a driver and a co-driver sign up as a pair; a driver without one drives alone. The co-driver reads the notes from inside the car, in the app, or from a phone.": "车组：车手和领航员成对报名；没有领航员的车手单人出发。领航员在车内通过应用读路书，或用手机读。",
+ "Co-driver on a phone:": "手机领航员：",
+ "alone": "单人",
+ "Driver / co-driver": "车手 / 领航员",
+ "not your lobby: only its driver can drive alone": "不是你的大厅：只有其车手可以单人出发",
+ "a co-driver has joined: both press READY, or they leave first": "已有领航员加入：你们两人都按 READY，或者让他先离开",
+ "you have driven today's CODRIVER as the driver already, or someone just joined": "你今天已经以车手身份跑过 CODRIVER，或者刚好有人加入",
+ "CODRIVER daily and crew events: drive alone, or with a co-driver on a phone (a private QR code). Crew results list the co-driver beside the driver.": "CODRIVER 每日赛和车组赛事：可单人出发，或与手机上的领航员一起（私密二维码）。车组成绩中领航员显示在车手旁边。"
 };

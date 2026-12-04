@@ -1236,7 +1236,8 @@ class LiveRallyUI:
             fg = c.WHITE if mine else c.SOFT
             tk.Label(row, text=str(i + 1), bg=bg, fg=c.WHITE if mine else c.MUTED, font=(c.FONT_C, 11)).grid(
                 row=0, column=0, sticky='e', padx=8, pady=4)
-            self._lr_driver(row, e, bg, fg, bold=mine).grid(row=0, column=1, sticky='w', padx=8, pady=4)
+            from .customcrew import crew_name      # (a crew event: the co-driver beside the driver)
+            self._lr_driver(row, dict(e, name=crew_name(e, v)), bg, fg, bold=mine).grid(row=0, column=1, sticky='w', padx=8, pady=4)
             tk.Label(row, text=str(e['rating']) if e.get('rating') is not None else '–', bg=bg, fg=fg,
                      font=(c.FONT_C, 12)).grid(row=0, column=2, sticky='e', padx=8)
             tk.Label(row, text='#%d' % e['rank'] if e.get('rank') else _('not rated'), bg=bg,

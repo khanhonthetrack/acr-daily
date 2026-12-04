@@ -2589,5 +2589,17 @@
  "Your co-driver reads the notes: the game's own co-driver is kept off on this rally's stages. You hear each other from 15 minutes before the start (CODRIVER settings: the microphone).": "Ton copilote lit les notes : le copilote du jeu reste coupé sur les spéciales de ce rallye. Vous vous entendez dès 15 minutes avant le départ (réglages CODRIVER : le micro).",
  "You are registered as the driver. Ask a co-driver, or wait to be asked: without one you don't start.": "Tu es inscrit comme pilote. Invite un copilote ou attends qu'on t'invite : sans copilote, tu ne pars pas.",
  "CLASS %s": "CLASSE %s",
- "Nobody in this class.": "Personne dans cette classe."
+ "Nobody in this class.": "Personne dans cette classe.",
+ "CODRIVER · ALONE · ONE GO": "CODRIVER · SEUL · UN ESSAI",
+ "Good luck! The game's own co-driver is off: no notes, unless someone reads them from a phone (the lobby's QR code).": "Bonne chance ! Le copilote du jeu est coupé : pas de notes, sauf si quelqu'un les lit sur un téléphone (le QR code du salon).",
+ "alone": "seul",
+ "no co-driver yet": "pas encore de copilote",
+ "Your stage is on, alone: the game's own co-driver is off. A co-driver on a phone reads the notes from the QR code.": "Ta spéciale est lancée, seul : le copilote du jeu est coupé. Un copilote sur téléphone lit les notes grâce au QR code.",
+ "Waiting for a co-driver to join, or drive alone.": "En attente d'un copilote, ou roule seul.",
+ "DRIVE ALONE": "ROULER SEUL",
+ "Co-driver on a phone": "Copilote sur téléphone",
+ "Scan it: the notes show on the phone as your stage starts. Private: only who has this code.": "Scanne-le : les notes s'affichent sur le téléphone dès le départ de ta spéciale. Privé : seulement pour qui a ce code.",
+ "Your one go as the driver today, with nobody in the game beside you. The game's own co-driver stays off: no notes, unless someone reads them from a phone (scan the QR code).": "Ton seul essai du jour comme pilote, sans personne à côté de toi dans le jeu. Le copilote du jeu reste coupé : pas de notes, sauf si quelqu'un les lit sur un téléphone (scanne le QR code).",
+ "Scan it: your notes for each stage on a phone, as your stage comes up. Private: only who has this code.": "Scanne-le : tes notes de chaque spéciale sur un téléphone, au moment où ta spéciale arrive. Privé : seulement pour qui a ce code.",
+ "You are registered as the driver. Ask a co-driver, or wait to be asked: without one you drive alone, the game's own co-driver off (a co-driver on a phone can read the notes: the QR).": "Tu es inscrit comme pilote. Invite un copilote ou attends qu'on t'invite : sans copilote, tu roules seul, le copilote du jeu coupé (un copilote sur téléphone peut lire les notes : le QR)."
 }

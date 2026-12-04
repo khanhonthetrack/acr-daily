@@ -126,6 +126,11 @@ def my_start(view, now, rules=None):
     return dict(nxt, phase='wait', left=est - now, ahead=nxt.get('ahead') or 0)
 
 
+def _crew_name(r, view):
+    from .customcrew import crew_name    # (a CUSTOM crew event's: 'Driver / Co-driver' or 'Driver · alone')
+    return crew_name(r, view)
+
+
 def queue_rows(view, no, me=None):
     """Stage `no`'s queue (SS1: the start list) as the page lists it, in the order of the turns: [(when, name, car, what,
     colour key, mine)]. when: a start's time, NOW for the turn, '≤ 08:06:30' for the latest a waiting turn comes. what:
@@ -152,7 +157,7 @@ def queue_rows(view, no, me=None):
             when = '≤ ' + hms(q['estAt'])
         else:
             when = ''
-        out.append((when, q.get('name') or '?', q.get('car') or '', what, STATE_COLOUR.get(st, 'soft'),
+        out.append((when, _crew_name(q, view), q.get('car') or '', what, STATE_COLOUR.get(st, 'soft'),
                     bool(me) and q.get('steamId') == me))
     return out
 
@@ -167,7 +172,7 @@ def standings_rows(view, me=None):
         else:
             total, gap = (_('DNF') if st == 'dnf' else _('DSQ') if st == 'dsq' else _('SS%d of %d') % (
                 (r.get('done') or 0) + 1, len((view.get('event') or {}).get('stages') or ()) or 3)), ''
-        out.append((str(r.get('rank') or '–'), r.get('name') or '?', r.get('car') or '', total, gap,
+        out.append((str(r.get('rank') or '–'), _crew_name(r, view), r.get('car') or '', total, gap,
                     bool(me) and r.get('steamId') == me))
     return out
 
@@ -191,7 +196,8 @@ def results_rows(view, me=None):
             cells.append((fmt_time(x['totalMs']), note, bool(x.get('stewardMs'))))
         st = r.get('status')
         total = fmt_time(r.get('totalMs')) if st == 'finished' or r.get('classified') else             {'dnf': _('DNF'), 'dsq': _('DSQ')}.get(st, _('on SS%d') % ((r.get('done') or 0) + 1))
-        out.append({'pos': str(r['rank']) if r.get('rank') else '–', 'name': r.get('name') or '?', 'car': r.get('car') or '',
+        out.append({'pos': str(r['rank']) if r.get('rank') else '–', 'name': _crew_name(r, view), 'car': r.get('car') or '',
+                    'codriver': r.get('codriver'),
                     'stages': cells, 'total': total, 'gap': ('+' + fmt_time(r['gapMs'])) if r.get('gapMs') else '',
                     'state': st, 'reason': r.get('reason') or '', 'mine': bool(me) and r.get('steamId') == me,
                     'steamId': r.get('steamId'), 'country': r.get('country'), 'avatar': r.get('avatar'), 'team': r.get('team'),

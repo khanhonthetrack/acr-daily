@@ -29,6 +29,7 @@ import { WEEKEND_RULES } from './weekend.js';
 import { CP, copilotOn, firstDay, notesOf, parseLangs, stageOut } from './copilot.js';
 import { notesGonePage, notesPage } from './casualpage.js';
 import { inLang } from './i18n.js';
+import { crewNotesFor } from './liverallies.js';
 
 export const CX = {
   max: 4,                       // people in a lobby, the host included
@@ -289,18 +290,32 @@ async function setSignal(env, me, id, b, now, deps) {
 // ------------------------------------------------------------------ the notes page
 
 /** A lobby by its notes token, while it is on and CX.noteMs after: {stage, car, notes}, or null. */
-export async function notesFor(env, token, now) {
+export async function notesFor(env, token, now, ss = null) {
   if (!TOKEN_RE.test(String(token || ''))) return null;
   const l = await env.DB.prepare(`SELECT * FROM casual_lobbies WHERE token = ? AND (state IN ('open', 'started') OR updated > ?)`)
     .bind(token, now - CX.noteMs).first();
-  if (!l) return null;
+  if (!l) return (await dailyNotes(env, token, now)) || crewNotesFor(env, token, now, ss);
   const route = await env.DB.prepare('SELECT length, stage_id FROM routes WHERE track = ?').bind(l.track).first();
   return { stage: stageShort(l.track, route), car: carOut(l.car), notes: (route && notesOf(route.stage_id)) || [] };
 }
 
-/** /n/<token> -> {status, body}: the page, or a small friendly one (404), in language L (the app's QR: ?lang=). */
-export async function casualPage(env, token, now = Date.now(), L = 'en') {
-  const info = firstDay(env) && copilotOn(env, new Date(now).toISOString().slice(0, 10)) ? await notesFor(env, token, now) : null;
+/** A CODRIVER daily lobby's driver's notes link (copilot.js lobbyOut notesUrl): {wait: true} while the lobby is open
+ *  (the day's stage stays hidden until it is driven), the day's stage once it started (and CX.noteMs after it ended). */
+async function dailyNotes(env, token, now) {
+  const l = await env.DB.prepare(`SELECT id, date, state, updated FROM copilot_lobbies WHERE notes_token = ?
+    AND (state IN ('open', 'started') OR (state IN ('finished', 'dnf') AND updated > ?))`).bind(token, now - CX.noteMs).first();
+  if (!l) return null;
+  if (l.state === 'open') return { wait: true, title: 'CODRIVER' };
+  const p = await env.DB.prepare('SELECT track, car FROM copilot_days WHERE date = ?').bind(l.date).first();
+  if (!p) return null;
+  const route = await env.DB.prepare('SELECT length, stage_id FROM routes WHERE track = ?').bind(p.track).first();
+  return { title: 'CODRIVER', stage: stageShort(p.track, route), car: carOut(p.car), notes: (route && notesOf(route.stage_id)) || [] };
+}
+
+/** /n/<token> -> {status, body}: the page, or a small friendly one (404), in language L (the app's QR: ?lang=). ss: a
+ *  CUSTOM crew event's stage asked for (?ss=). */
+export async function casualPage(env, token, now = Date.now(), L = 'en', ss = null) {
+  const info = firstDay(env) && copilotOn(env, new Date(now).toISOString().slice(0, 10)) ? await notesFor(env, token, now, ss) : null;
   return info ? { status: 200, body: inLang(L, () => notesPage(token, info)) } : { status: 404, body: inLang(L, () => notesGonePage()) };
 }
 
@@ -316,7 +331,7 @@ export async function casualApi(req, env, path, url, me, sameOrigin, now, deps) 
 
   if (nm) {
     if (post) return err('not found', 404);
-    const info = await notesFor(env, nm[1], now);
+    const info = await notesFor(env, nm[1], now, url.searchParams.get('ss'));
     return info ? json(info) : err('these pacenotes are no longer available', 404);
   }
   if (path === '/api/casual/options' && !post) return json(await optionsOut(env, deps));

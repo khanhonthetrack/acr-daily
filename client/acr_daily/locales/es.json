@@ -2589,5 +2589,17 @@
  "Your co-driver reads the notes: the game's own co-driver is kept off on this rally's stages. You hear each other from 15 minutes before the start (CODRIVER settings: the microphone).": "Tu copiloto lee las notas: el copiloto del juego queda apagado en los tramos de este rally. Os oís desde 15 minutos antes de la salida (ajustes de CODRIVER: el micrófono).",
  "You are registered as the driver. Ask a co-driver, or wait to be asked: without one you don't start.": "Estás inscrito como piloto. Invita a un copiloto o espera a que te inviten: sin copiloto no sales.",
  "CLASS %s": "CLASE %s",
- "Nobody in this class.": "Nadie en esta clase."
+ "Nobody in this class.": "Nadie en esta clase.",
+ "CODRIVER · ALONE · ONE GO": "CODRIVER · SOLO · UN INTENTO",
+ "Good luck! The game's own co-driver is off: no notes, unless someone reads them from a phone (the lobby's QR code).": "¡Suerte! El copiloto del juego está apagado: sin notas, salvo que alguien las lea desde un móvil (el código QR de la sala).",
+ "alone": "solo",
+ "no co-driver yet": "aún sin copiloto",
+ "Your stage is on, alone: the game's own co-driver is off. A co-driver on a phone reads the notes from the QR code.": "Tu tramo está en marcha, solo: el copiloto del juego está apagado. Un copiloto con el móvil lee las notas desde el código QR.",
+ "Waiting for a co-driver to join, or drive alone.": "Esperando a que se una un copiloto, o corre solo.",
+ "DRIVE ALONE": "CORRER SOLO",
+ "Co-driver on a phone": "Copiloto en el móvil",
+ "Scan it: the notes show on the phone as your stage starts. Private: only who has this code.": "Escanéalo: las notas aparecen en el móvil cuando empiece tu tramo. Privado: solo quien tenga este código.",
+ "Your one go as the driver today, with nobody in the game beside you. The game's own co-driver stays off: no notes, unless someone reads them from a phone (scan the QR code).": "Tu único intento de hoy como piloto, sin nadie a tu lado en el juego. El copiloto del juego sigue apagado: sin notas, salvo que alguien las lea desde un móvil (escanea el código QR).",
+ "Scan it: your notes for each stage on a phone, as your stage comes up. Private: only who has this code.": "Escanéalo: tus notas de cada tramo en un móvil, cuando llegue tu tramo. Privado: solo quien tenga este código.",
+ "You are registered as the driver. Ask a co-driver, or wait to be asked: without one you drive alone, the game's own co-driver off (a co-driver on a phone can read the notes: the QR).": "Estás inscrito como piloto. Invita a un copiloto o espera a que te inviten: sin copiloto corres solo, con el copiloto del juego apagado (un copiloto con el móvil puede leer las notas: el QR)."
 }

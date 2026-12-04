@@ -343,8 +343,8 @@ def crew_part(ig, key, v, crew):
         mine_list = crew.get('drivers' if role == 'driver' else 'codrivers') or []
         asked = next((x.get('asked') for x in mine_list if x.get('steamId') == sid), None)
         out.append(row(txt(_('You are registered as the co-driver. Ask a driver, or wait to be asked.') if role == 'codriver'
-                           else _('You are registered as the driver. Ask a co-driver, or wait to be asked: '
-                                  'without one you don\'t start.'),
+                           else _('You are registered as the driver. Ask a co-driver, or wait to be asked: without one '
+                                  'you drive alone, the game\'s own co-driver off (a co-driver on a phone can read the notes: the QR).'),
                            17, 'medium', SOFT, wrap=True, fill=1, va='c'),
                        quiet(tab_id(T, 'withdraw', _key_arg(key)), _('WITHDRAW'), va='c') if open_ and role == 'codriver' else None,
                        pad=[0, 0, 0, 10]))
@@ -365,6 +365,9 @@ def crew_part(ig, key, v, crew):
             else:
                 right = None
             out.append(_person_row(d, right, i))
+    qr = _notes_qr(a, crew) if role == 'driver' else None
+    if qr is not None:
+        out.append(qr)
     crews = crew.get('crews') or []
     if crews:
         out.append(kicker(_('CREWS'), pad=[0, 16, 0, 6]))
@@ -377,6 +380,24 @@ def crew_part(ig, key, v, crew):
                                R.cell(c.get('car') or '', 320, sz=16, fg=FG2), va='c'),
                            bg=R.line_bg(i, mine), p=[12, 6, 12, 6]))
     return col(*out)
+
+
+def _notes_qr(a, crew):
+    """A crew event's driver's private notes link as a QR code (4 Dec 2026): a co-driver on a phone, without the game,
+    beside them or on a call; the page follows the driver's stage (its SS buttons for the others)."""
+    from .copilot import notes_url_of
+    from . import ig_casual
+    url = notes_url_of(a, crew.get('notesUrl'))
+    path = ig_casual.qr_file(url)
+    if not path:
+        return None
+    from .ingamekit import img
+    return box(row(img(path, 170, 170, va='c'), sp(20),
+                   col(kicker(_('Co-driver on a phone'), fg=CREW_COLOUR),
+                       txt(_('Scan it: your notes for each stage on a phone, as your stage comes up. Private: only who has this code.'),
+                           16, 'medium', SOFT, wrap=True, pad=[0, 6, 0, 6]),
+                       txt(url.replace('https://', ''), 13, 'semi', MUTED, wrap=True), fill=1, va='c'), va='c'),
+               bg=PANEL2, p=[14, 12, 16, 12], pad=[0, 12, 0, 0])
 
 
 def codrive_stage(crew):

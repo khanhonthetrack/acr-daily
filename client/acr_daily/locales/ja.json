@@ -2535,5 +2535,17 @@
  "Your co-driver reads the notes: the game's own co-driver is kept off on this rally's stages. You hear each other from 15 minutes before the start (CODRIVER settings: the microphone).": "ペースノートはコ・ドライバーが読みます。このラリーのステージではゲームのコ・ドライバーはオフになります。スタート15分前からお互いの声が聞こえます（CODRIVER 設定: マイク）。",
  "You are registered as the driver. Ask a co-driver, or wait to be asked: without one you don't start.": "ドライバーとして登録しました。コ・ドライバーを誘うか、誘われるのを待ってください。コ・ドライバーがいないとスタートできません。",
  "CLASS %s": "クラス %s",
- "Nobody in this class.": "このクラスには誰もいません。"
+ "Nobody in this class.": "このクラスには誰もいません。",
+ "CODRIVER · ALONE · ONE GO": "CODRIVER · ソロ · 1回のみ",
+ "Good luck! The game's own co-driver is off: no notes, unless someone reads them from a phone (the lobby's QR code).": "がんばって！ゲームのコ・ドライバーはオフです。スマホで誰かが読み上げない限りペースノートはありません（ロビーのQRコード）。",
+ "alone": "ソロ",
+ "no co-driver yet": "コ・ドライバー未定",
+ "Your stage is on, alone: the game's own co-driver is off. A co-driver on a phone reads the notes from the QR code.": "ソロでステージ中です。ゲームのコ・ドライバーはオフです。スマホのコ・ドライバーがQRコードからノートを読み上げます。",
+ "Waiting for a co-driver to join, or drive alone.": "コ・ドライバーの参加を待つか、ソロで走りましょう。",
+ "DRIVE ALONE": "ソロで走る",
+ "Co-driver on a phone": "スマホのコ・ドライバー",
+ "Scan it: the notes show on the phone as your stage starts. Private: only who has this code.": "スキャンすると、ステージ開始時にスマホにノートが表示されます。非公開: このコードを持つ人だけ。",
+ "Your one go as the driver today, with nobody in the game beside you. The game's own co-driver stays off: no notes, unless someone reads them from a phone (scan the QR code).": "今日のドライバーとしての1回きりの挑戦です。ゲーム内で隣に誰もいません。ゲームのコ・ドライバーはオフのまま: スマホで誰かが読み上げない限りノートはありません（QRコードをスキャン）。",
+ "Scan it: your notes for each stage on a phone, as your stage comes up. Private: only who has this code.": "スキャンすると、自分のステージが来るたびに各ステージのノートがスマホに表示されます。非公開: このコードを持つ人だけ。",
+ "You are registered as the driver. Ask a co-driver, or wait to be asked: without one you drive alone, the game's own co-driver off (a co-driver on a phone can read the notes: the QR).": "ドライバーとして登録しました。コ・ドライバーを誘うか、誘われるのを待ってください。いなければソロで走り、ゲームのコ・ドライバーはオフです（スマホのコ・ドライバーがノートを読めます: QR）。"
 }

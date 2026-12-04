@@ -3025,5 +3025,15 @@ export default {
  "Custom events can take stages from several countries and several car classes; each class has its own results.": "Los eventos propios pueden tener tramos de varios países y varias clases de coche; cada clase tiene sus resultados.",
  "Crew events: the driver and co-driver hear each other, and the game's own co-driver stays off on the event's stages.": "Eventos de equipo: piloto y copiloto se oyen, y el copiloto del juego queda apagado en los tramos del evento.",
  "Ghost cars turn see-through when they come close to your car.": "Los coches fantasma se vuelven transparentes cuando se acercan a tu coche.",
- "TV: no talk over a team radio or a stage's caller; a split's comment fits its gap; no chat about another day; no \"big save\" after a stop.": "TV: nadie habla encima de la radio del equipo ni del reportero; el comentario de un parcial encaja con la diferencia; nada de charlas sobre otro día; nada de \"gran salvada\" tras una parada."
+ "TV: no talk over a team radio or a stage's caller; a split's comment fits its gap; no chat about another day; no \"big save\" after a stop.": "TV: nadie habla encima de la radio del equipo ni del reportero; el comentario de un parcial encaja con la diferencia; nada de charlas sobre otro día; nada de \"gran salvada\" tras una parada.",
+ "now": "ahora",
+ "Your driver's notes appear here as their stage starts. Keep this page open.": "Las notas de tu piloto aparecerán aquí cuando empiece su tramo. Deja esta página abierta.",
+ "Crews: a driver and a co-driver sign up as a pair; a driver without one drives alone. The co-driver reads the notes from inside the car, in the app, or from a phone.": "Equipos: un piloto y un copiloto se inscriben juntos; un piloto sin copiloto corre solo. El copiloto lee las notas desde el coche, en la app, o desde un móvil.",
+ "Co-driver on a phone:": "Copiloto en el móvil:",
+ "alone": "solo",
+ "Driver / co-driver": "Piloto / copiloto",
+ "not your lobby: only its driver can drive alone": "no es tu sala: solo su piloto puede correr solo",
+ "a co-driver has joined: both press READY, or they leave first": "se ha unido un copiloto: pulsad los dos READY, o que salga primero",
+ "you have driven today's CODRIVER as the driver already, or someone just joined": "ya has corrido el CODRIVER de hoy como piloto, o alguien acaba de unirse",
+ "CODRIVER daily and crew events: drive alone, or with a co-driver on a phone (a private QR code). Crew results list the co-driver beside the driver.": "CODRIVER y eventos de equipo: corre solo o con un copiloto en el móvil (código QR privado). Los resultados muestran al copiloto junto al piloto."
 };

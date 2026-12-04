@@ -3061,5 +3061,15 @@ export default {
  "Custom events can take stages from several countries and several car classes; each class has its own results.": "Własne wydarzenia mogą mieć odcinki z kilku krajów i kilka klas aut; każda klasa ma swoje wyniki.",
  "Crew events: the driver and co-driver hear each other, and the game's own co-driver stays off on the event's stages.": "Wydarzenia załóg: kierowca i pilot słyszą się nawzajem, a pilot z gry jest wyłączony na odcinkach wydarzenia.",
  "Ghost cars turn see-through when they come close to your car.": "Auta-duchy stają się przezroczyste, gdy zbliżą się do twojego auta.",
- "TV: no talk over a team radio or a stage's caller; a split's comment fits its gap; no chat about another day; no \"big save\" after a stop.": "TV: nikt nie mówi przez radio zespołu ani reportera; komentarz do międzyczasu pasuje do straty; bez rozmów o innym dniu; bez \"wielkiego ratunku\" po zatrzymaniu."
+ "TV: no talk over a team radio or a stage's caller; a split's comment fits its gap; no chat about another day; no \"big save\" after a stop.": "TV: nikt nie mówi przez radio zespołu ani reportera; komentarz do międzyczasu pasuje do straty; bez rozmów o innym dniu; bez \"wielkiego ratunku\" po zatrzymaniu.",
+ "now": "teraz",
+ "Your driver's notes appear here as their stage starts. Keep this page open.": "Notatki twojego kierowcy pojawią się tutaj, gdy ruszy jego odcinek. Nie zamykaj tej strony.",
+ "Crews: a driver and a co-driver sign up as a pair; a driver without one drives alone. The co-driver reads the notes from inside the car, in the app, or from a phone.": "Załogi: kierowca i pilot zapisują się razem; kierowca bez pilota jedzie sam. Pilot czyta notatki z wnętrza auta, w aplikacji, albo z telefonu.",
+ "Co-driver on a phone:": "Pilot z telefonem:",
+ "alone": "sam",
+ "Driver / co-driver": "Kierowca / pilot",
+ "not your lobby: only its driver can drive alone": "to nie twoje lobby: sam może jechać tylko jego kierowca",
+ "a co-driver has joined: both press READY, or they leave first": "dołączył pilot: oboje naciśnijcie READY albo niech najpierw wyjdzie",
+ "you have driven today's CODRIVER as the driver already, or someone just joined": "dziś jechałeś już CODRIVER jako kierowca, albo ktoś właśnie dołączył",
+ "CODRIVER daily and crew events: drive alone, or with a co-driver on a phone (a private QR code). Crew results list the co-driver beside the driver.": "CODRIVER i wydarzenia załóg: jedź sam albo z pilotem na telefonie (prywatny kod QR). W wynikach załóg pilot stoi obok kierowcy."
 };

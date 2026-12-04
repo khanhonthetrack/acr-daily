@@ -1110,6 +1110,18 @@ async function leagueAction(env, l, role, me, action, req, now, site, fetchFn) {
 
 // ------------------------------------------------------------------ an event
 
+/** A CUSTOM crew event's session's crews (src/liverallies.js: live_signups paired, a driver and their co-driver) for its
+ *  event: Map(driver's Steam id -> {steamId, name, country, avatar}), or null when the event is not one. */
+export async function crewsOfEvent(env, eventId) {
+  const s = await env.DB.prepare(`SELECT ls.series, ls.starts FROM live_sessions ls JOIN custom_events c ON 'cu' || c.id = ls.series
+    WHERE ls.event_id = ? AND c.crew = 1`).bind(eventId).first();
+  if (!s) return null;
+  const { results } = await env.DB.prepare(`SELECT u.steam_id AS driver, p.steam_id, p.name, p.country, p.avatar
+    FROM live_signups u JOIN players p ON p.steam_id = u.partner
+    WHERE u.series = ? AND u.starts = ? AND u.paired = 1 AND COALESCE(u.role, 'driver') = 'driver'`).bind(s.series, s.starts).all();
+  return new Map(results.map((x) => [x.driver, { steamId: x.steam_id, name: x.name, country: x.country || null, avatar: x.avatar || null }]));
+}
+
 async function eventView(env, ev, l, role, me, now, codeOk = false) {
   // a private rally without its code: what it races (it is listed, with a lock), not its results (0043); codeOk: its code
   // came with the request (?code=: what the public API takes), its results show (nothing else of a member's)
@@ -1136,6 +1148,13 @@ async function eventView(env, ev, l, role, me, now, codeOk = false) {
   // the standings within each class (a multi-class event) and each of the league's divisions
   const divisions = divisionsOf(l);
   o.groups = groupsOf(ev, res, now, eventClasses(ev), divisions).map((g) => ({ kind: g.kind, name: g.name, standings: g.rows }));
+  // a CUSTOM crew event's: each driver's co-driver beside them (the user, 4 Dec 2026: "the codriver should also be listed
+  // in the list and in results ... this is a team competition"); a driver alone: codriver null
+  const crews = await crewsOfEvent(env, ev.id);
+  if (crews) {
+    o.crew = true;
+    for (const r of [...o.standings, ...o.groups.flatMap((g) => g.standings)]) r.codriver = crews.get(r.steamId) || null;
+  }
   const { results: entryDecisions } = await env.DB.prepare(`SELECT d.*, s.name AS by_name, p.name AS driver_name
       FROM league_decisions d LEFT JOIN players s ON s.steam_id = d.by LEFT JOIN players p ON p.steam_id = d.steam_id
      WHERE d.event_id = ? ORDER BY d.created`).bind(ev.id).all();

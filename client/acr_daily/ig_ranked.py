@@ -460,6 +460,7 @@ def signup_part(ig, key, v):
         if (v.get('me') or {}).get('signedUp') and v.get('phase') == 'signup' else None
     ents = v.get('entrants') or []
     sid = a.s.get('steamId')
+    from .customcrew import crew_name          # (a crew event: 'Driver / Co-driver')
     out = [row(txt(words, 17, 'medium', SOFT, wrap=True, fill=1, va='c'), withdraw, pad=[0, 14, 0, 8]),
            kicker(n_('%d DRIVER REGISTERED', '%d DRIVERS REGISTERED', len(ents)) % len(ents), pad=[0, 8, 0, 6])]
     if not ents:
@@ -472,7 +473,7 @@ def signup_part(ig, key, v):
         mine = bool(sid) and e.get('steamId') == sid
         fg = WHITE if mine else SOFT
         out.append(box(row(cell(str(i + 1), 60, fg=WHITE if mine else MUTED, f='bold', j=2), sp(16),
-                           size(driver(e, fg, bold=mine), fill=1),
+                           size(driver(dict(e, name=crew_name(e, v)), fg, bold=mine), fill=1),
                            cell(str(e['rating']) if e.get('rating') is not None else '–', 140, fg=fg, j=2),
                            cell('#%d' % e['rank'] if e.get('rank') else _('not rated'), 180,
                                 fg=fg if e.get('rank') else MUTED, j=2),

@@ -2589,5 +2589,17 @@
  "Your co-driver reads the notes: the game's own co-driver is kept off on this rally's stages. You hear each other from 15 minutes before the start (CODRIVER settings: the microphone).": "Dein Beifahrer liest den Aufschrieb: Der Beifahrer des Spiels bleibt auf den Prüfungen dieser Rallye aus. Ihr hört euch ab 15 Minuten vor dem Start (CODRIVER-Einstellungen: Mikrofon).",
  "You are registered as the driver. Ask a co-driver, or wait to be asked: without one you don't start.": "Du bist als Fahrer angemeldet. Frag einen Beifahrer oder warte, bis du gefragt wirst: ohne Beifahrer startest du nicht.",
  "CLASS %s": "KLASSE %s",
- "Nobody in this class.": "Niemand in dieser Klasse."
+ "Nobody in this class.": "Niemand in dieser Klasse.",
+ "CODRIVER · ALONE · ONE GO": "CODRIVER · ALLEIN · EIN VERSUCH",
+ "Good luck! The game's own co-driver is off: no notes, unless someone reads them from a phone (the lobby's QR code).": "Viel Glück! Der Beifahrer des Spiels ist aus: kein Aufschrieb, außer jemand liest ihn vom Handy vor (der QR-Code der Lobby).",
+ "alone": "allein",
+ "no co-driver yet": "noch kein Beifahrer",
+ "Your stage is on, alone: the game's own co-driver is off. A co-driver on a phone reads the notes from the QR code.": "Deine Prüfung läuft, allein: Der Beifahrer des Spiels ist aus. Ein Beifahrer am Handy liest den Aufschrieb über den QR-Code.",
+ "Waiting for a co-driver to join, or drive alone.": "Warten auf einen Beifahrer, oder fahr allein.",
+ "DRIVE ALONE": "ALLEIN FAHREN",
+ "Co-driver on a phone": "Beifahrer am Handy",
+ "Scan it: the notes show on the phone as your stage starts. Private: only who has this code.": "Scannen: Der Aufschrieb erscheint auf dem Handy, sobald deine Prüfung startet. Privat: nur wer diesen Code hat.",
+ "Your one go as the driver today, with nobody in the game beside you. The game's own co-driver stays off: no notes, unless someone reads them from a phone (scan the QR code).": "Dein einziger Versuch heute als Fahrer, ohne jemanden neben dir im Spiel. Der Beifahrer des Spiels bleibt aus: kein Aufschrieb, außer jemand liest ihn vom Handy vor (QR-Code scannen).",
+ "Scan it: your notes for each stage on a phone, as your stage comes up. Private: only who has this code.": "Scannen: dein Aufschrieb für jede Prüfung auf dem Handy, sobald sie dran ist. Privat: nur wer diesen Code hat.",
+ "You are registered as the driver. Ask a co-driver, or wait to be asked: without one you drive alone, the game's own co-driver off (a co-driver on a phone can read the notes: the QR).": "Du bist als Fahrer angemeldet. Frag einen Beifahrer oder warte, bis du gefragt wirst: ohne einen fährst du allein, der Beifahrer des Spiels aus (ein Beifahrer am Handy kann den Aufschrieb lesen: der QR-Code)."
 }

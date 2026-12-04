@@ -7,7 +7,7 @@
 // src/leaguepages.js), and a session's settings: when it starts, from when drivers can register, how many, the interval
 // between two drivers' starts, how long each has to start on their turn, the break between stages, when car 1 starts,
 // how long it runs, public or private (its code or invite link to register), solo or crews (a driver and a co-driver
-// sign up as a pair: only crews start), a logo. It then runs as a ranked session does (src/liverallies.js: the same
+// sign up as a pair; a driver without one starts alone), a logo. It then runs as a ranked session does (src/liverallies.js: the same
 // sign-up, start list, one car at a time, DRIVE, judging and results), under the series key 'cu<id>' and the hidden
 // holder league 'cust<id>' (its event's page /e/<id> has the standings, as a ranked session's).
 //
@@ -421,7 +421,7 @@ export function customEditPage(env, id = null) {
       ${tq('Then whoever has not finished: DNF.')});
     field(g,${tq('Who can register')},choose(['1','0'],[${tq('Public: in everyone\'s app')},${tq('Private: its code or invite link')}],C.public?'1':'0',function(v){C.public=v==='1'}));
     field(g,${tq('Drivers')},choose(['0','1'],[${tq('Solo')},${tq('Crews: a driver and a co-driver sign up as a pair')}],C.crew?'1':'0',function(v){C.crew=v==='1'}),
-      ${tq('Crews: only drivers with a co-driver start. The co-driver reads the notes from inside the car, in the app.')});
+      ${tq('Crews: a driver and a co-driver sign up as a pair; a driver without one drives alone. The co-driver reads the notes from inside the car, in the app, or from a phone.')});
     var ab=el('textarea');ab.maxLength=600;ab.value=C.about;ab.oninput=function(){C.about=this.value};
     var al=el('label');add(al,el('span',null,${tq('About (optional)')}),ab);al.style.marginTop='12px';b.appendChild(al);
     add(b,el('h3',null,${tq('Logo (optional)')}));var lf=el('input');lf.type='file';lf.accept='image/png,image/jpeg,image/webp';
@@ -486,6 +486,8 @@ export function customPage(env, id) {
     if(E.crew&&inAs!=='codriver'){var rc=el('button','btn ghost',${tq('Register as a co-driver')});rc.onclick=function(){act('signup',{role:'codriver',code:CODE})};box.appendChild(rc)}
     if(E.crew&&inAs)pairs(p,c)}
   function pairs(p,c){var box=el('div','pairs');box.style.marginTop='12px';p.appendChild(box);
+    // (a driver's private notes link: a co-driver on a phone; the app shows it as a QR code)
+    if(c.notesUrl){var nl=el('p','note');add(nl,${tq('Co-driver on a phone:')}+' ');var na=el('a',null,location.host+c.notesUrl);na.href=c.notesUrl;na.target='_blank';na.rel='noreferrer';nl.appendChild(na);p.appendChild(nl)}
     if(c.paired){add(box,el('b',null,${tq('Your crew:')}),' ',who(c.partner));var u=el('button','btn ghost small',${tq('Split up')});u.onclick=function(){act('unpair',{})};box.appendChild(u);return}
     (c.askedMe||[]).forEach(function(x){var r=el('div');add(r,who(x),' '+${tq('asks you to be their partner')});
       var y=el('button','btn small',${tq('Accept')});y.onclick=function(){act('answer',{steamId:x.steamId,accept:true})};
@@ -498,7 +500,7 @@ export function customPage(env, id) {
   function people(p){if(!V)return;var ents=V.entrants;if(!Array.isArray(ents))ents=(V.standings||[]);
     add(p,el('h2',null,E.crew?${tq('Crews')}:${tq('Drivers')}));if(!ents.length){add(p,el('p','note',${tq('Nobody yet.')}));return}
     var tb=el('table','cut');add(tb,add(el('tr'),el('th',null,'#'),el('th',null,${tq('Driver')}),E.crew?el('th',null,${tq('Co-driver')}):null,el('th',null,${tq('Car')})));
-    ents.forEach(function(x,i){add(tb,add(el('tr'),el('td',null,String(i+1)),add(el('td'),who(x)),E.crew?add(el('td'),x.codriver?who(x.codriver):el('span','note',${tq('none yet')})):null,el('td',null,x.car||'')))});
+    ents.forEach(function(x,i){add(tb,add(el('tr'),el('td',null,String(i+1)),add(el('td'),who(x)),E.crew?add(el('td'),x.codriver?who(x.codriver):el('span','note',V.eventId?${tq('alone')}:${tq('none yet')})):null,el('td',null,x.car||'')))});
     p.appendChild(tb)}
   function load(){return api('/api/custom/'+ID+(CODE?'?code='+encodeURIComponent(CODE):'')).then(function(e){E=e;draw();
       if(!e.canSee||e.cancelled)return;return api('/api/liverallies/'+e.key+'/'+e.starts).then(function(v){V=v;draw()})})

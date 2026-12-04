@@ -3025,5 +3025,15 @@ export default {
  "Custom events can take stages from several countries and several car classes; each class has its own results.": "Gli eventi personali possono avere prove di più paesi e più classi di auto; ogni classe ha i suoi risultati.",
  "Crew events: the driver and co-driver hear each other, and the game's own co-driver stays off on the event's stages.": "Eventi in equipaggio: pilota e navigatore si sentono, e il navigatore del gioco resta spento sulle prove dell'evento.",
  "Ghost cars turn see-through when they come close to your car.": "Le auto fantasma diventano trasparenti quando si avvicinano alla tua auto.",
- "TV: no talk over a team radio or a stage's caller; a split's comment fits its gap; no chat about another day; no \"big save\" after a stop.": "TV: nessuno parla sopra la radio del team o l'inviato; il commento a un intermedio è adatto al distacco; niente chiacchiere su un altro giorno; niente \"grande salvataggio\" dopo una sosta."
+ "TV: no talk over a team radio or a stage's caller; a split's comment fits its gap; no chat about another day; no \"big save\" after a stop.": "TV: nessuno parla sopra la radio del team o l'inviato; il commento a un intermedio è adatto al distacco; niente chiacchiere su un altro giorno; niente \"grande salvataggio\" dopo una sosta.",
+ "now": "ora",
+ "Your driver's notes appear here as their stage starts. Keep this page open.": "Le note del tuo pilota compaiono qui quando parte la sua prova. Tieni aperta questa pagina.",
+ "Crews: a driver and a co-driver sign up as a pair; a driver without one drives alone. The co-driver reads the notes from inside the car, in the app, or from a phone.": "Equipaggi: un pilota e un navigatore si iscrivono in coppia; un pilota senza navigatore guida da solo. Il navigatore legge le note dall'auto, nell'app, o da un telefono.",
+ "Co-driver on a phone:": "Navigatore al telefono:",
+ "alone": "da solo",
+ "Driver / co-driver": "Pilota / navigatore",
+ "not your lobby: only its driver can drive alone": "non è la tua lobby: solo il suo pilota può guidare da solo",
+ "a co-driver has joined: both press READY, or they leave first": "si è unito un navigatore: premete entrambi READY, oppure prima esca",
+ "you have driven today's CODRIVER as the driver already, or someone just joined": "hai già guidato il CODRIVER di oggi come pilota, oppure qualcuno si è appena unito",
+ "CODRIVER daily and crew events: drive alone, or with a co-driver on a phone (a private QR code). Crew results list the co-driver beside the driver.": "CODRIVER ed eventi in equipaggio: guida da solo o con un navigatore al telefono (QR code privato). I risultati mostrano il navigatore accanto al pilota."
 };

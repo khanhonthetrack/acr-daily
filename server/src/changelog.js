@@ -84,6 +84,7 @@ export const CHANGELOG = [
       NEW(N_("Crew events: a driver and a co-driver sign up as a pair. The co-driver rides in the driver's car and reads the pace notes.")),
       NEW(N_("Custom events can take stages from several countries and several car classes; each class has its own results.")),
       NEW(N_("Crew events: the driver and co-driver hear each other, and the game's own co-driver stays off on the event's stages.")),
+      NEW(N_("CODRIVER daily and crew events: drive alone, or with a co-driver on a phone (a private QR code). Crew results list the co-driver beside the driver.")),
       BETTER(N_("Ghost cars turn see-through when they come close to your car.")),
       FIX(N_("The comment box of the post-race interview opens inside the interview, not far below it.")),
       FIX(N_("Stages are scored 1 to 10 only after a remixed stage, not after the dailies.")),

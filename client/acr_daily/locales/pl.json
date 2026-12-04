@@ -2637,5 +2637,17 @@
  "Your co-driver reads the notes: the game's own co-driver is kept off on this rally's stages. You hear each other from 15 minutes before the start (CODRIVER settings: the microphone).": "Twój pilot czyta notatki: pilot z gry jest wyłączony na odcinkach tego rajdu. Słyszycie się od 15 minut przed startem (ustawienia CODRIVER: mikrofon).",
  "You are registered as the driver. Ask a co-driver, or wait to be asked: without one you don't start.": "Jesteś zapisany jako kierowca. Poproś pilota albo zaczekaj na zaproszenie: bez pilota nie startujesz.",
  "CLASS %s": "KLASA %s",
- "Nobody in this class.": "Nikogo w tej klasie."
+ "Nobody in this class.": "Nikogo w tej klasie.",
+ "CODRIVER · ALONE · ONE GO": "CODRIVER · SAM · JEDNA PRÓBA",
+ "Good luck! The game's own co-driver is off: no notes, unless someone reads them from a phone (the lobby's QR code).": "Powodzenia! Pilot z gry jest wyłączony: bez notatek, chyba że ktoś czyta je z telefonu (kod QR lobby).",
+ "alone": "sam",
+ "no co-driver yet": "jeszcze bez pilota",
+ "Your stage is on, alone: the game's own co-driver is off. A co-driver on a phone reads the notes from the QR code.": "Twój odcinek trwa, jedziesz sam: pilot z gry jest wyłączony. Pilot z telefonem czyta notatki z kodu QR.",
+ "Waiting for a co-driver to join, or drive alone.": "Czekamy, aż dołączy pilot, albo jedź sam.",
+ "DRIVE ALONE": "JEDŹ SAM",
+ "Co-driver on a phone": "Pilot z telefonem",
+ "Scan it: the notes show on the phone as your stage starts. Private: only who has this code.": "Zeskanuj: notatki pojawią się na telefonie, gdy ruszy twój odcinek. Prywatne: tylko dla tych, kto ma ten kod.",
+ "Your one go as the driver today, with nobody in the game beside you. The game's own co-driver stays off: no notes, unless someone reads them from a phone (scan the QR code).": "Twoja jedyna dzisiejsza próba jako kierowca, bez nikogo obok w grze. Pilot z gry zostaje wyłączony: bez notatek, chyba że ktoś czyta je z telefonu (zeskanuj kod QR).",
+ "Scan it: your notes for each stage on a phone, as your stage comes up. Private: only who has this code.": "Zeskanuj: notatki każdego odcinka na telefonie, gdy nadchodzi twój odcinek. Prywatne: tylko dla tych, kto ma ten kod.",
+ "You are registered as the driver. Ask a co-driver, or wait to be asked: without one you drive alone, the game's own co-driver off (a co-driver on a phone can read the notes: the QR).": "Jesteś zapisany jako kierowca. Poproś pilota albo zaczekaj na zaproszenie: bez pilota jedziesz sam, pilot z gry wyłączony (pilot z telefonem może czytać notatki: kod QR)."
 }

@@ -2989,5 +2989,15 @@ export default {
  "Custom events can take stages from several countries and several car classes; each class has its own results.": "A saját eseményeken több ország szakaszai és több autókategória is lehet; minden kategóriának saját eredménye van.",
  "Crew events: the driver and co-driver hear each other, and the game's own co-driver stays off on the event's stages.": "Páros események: a pilóta és a navigátor hallja egymást, és a játék saját navigátora ki van kapcsolva az esemény szakaszain.",
  "Ghost cars turn see-through when they come close to your car.": "A szellemautók átlátszóvá válnak, ha közel kerülnek az autódhoz.",
- "TV: no talk over a team radio or a stage's caller; a split's comment fits its gap; no chat about another day; no \"big save\" after a stop.": "TV: senki nem beszél bele a csapatrádióba vagy a riporterbe; a részidő-kommentár illik a hátrányhoz; nincs csevegés más napról; nincs \"nagy mentés\" egy megállás után."
+ "TV: no talk over a team radio or a stage's caller; a split's comment fits its gap; no chat about another day; no \"big save\" after a stop.": "TV: senki nem beszél bele a csapatrádióba vagy a riporterbe; a részidő-kommentár illik a hátrányhoz; nincs csevegés más napról; nincs \"nagy mentés\" egy megállás után.",
+ "now": "most",
+ "Your driver's notes appear here as their stage starts. Keep this page open.": "A pilótád itinere itt jelenik meg, amikor indul a szakasza. Hagyd nyitva ezt az oldalt.",
+ "Crews: a driver and a co-driver sign up as a pair; a driver without one drives alone. The co-driver reads the notes from inside the car, in the app, or from a phone.": "Párosok: a pilóta és a navigátor együtt nevez; navigátor nélkül a pilóta egyedül megy. A navigátor az autóból olvassa az itinert, az appban, vagy telefonról.",
+ "Co-driver on a phone:": "Navigátor telefonon:",
+ "alone": "egyedül",
+ "Driver / co-driver": "Pilóta / navigátor",
+ "not your lobby: only its driver can drive alone": "nem a te lobbid: egyedül csak a pilótája mehet",
+ "a co-driver has joined: both press READY, or they leave first": "csatlakozott egy navigátor: nyomjátok meg mindketten a READY-t, vagy előbb lépjen ki",
+ "you have driven today's CODRIVER as the driver already, or someone just joined": "ma már mentél CODRIVER-t pilótaként, vagy valaki épp most csatlakozott",
+ "CODRIVER daily and crew events: drive alone, or with a co-driver on a phone (a private QR code). Crew results list the co-driver beside the driver.": "CODRIVER és páros események: menj egyedül, vagy egy telefonos navigátorral (privát QR-kód). A páros eredményekben a navigátor a pilóta mellett áll."
 };

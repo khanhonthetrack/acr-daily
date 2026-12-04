@@ -2989,5 +2989,15 @@ export default {
  "Custom events can take stages from several countries and several car classes; each class has its own results.": "カスタムイベントで複数の国のステージと複数の車両クラスを使えます。クラスごとに結果が出ます。",
  "Crew events: the driver and co-driver hear each other, and the game's own co-driver stays off on the event's stages.": "クルーイベント: ドライバーとコ・ドライバーがお互いの声を聞けます。イベントのステージではゲームのコ・ドライバーはオフのままです。",
  "Ghost cars turn see-through when they come close to your car.": "ゴーストカーは自分の車に近づくと透けて見えます。",
- "TV: no talk over a team radio or a stage's caller; a split's comment fits its gap; no chat about another day; no \"big save\" after a stop.": "TV: チーム無線やリポーターに声がかぶらなくなりました。スプリットのコメントがタイム差に合うようになりました。別の日の話をしません。停止後に「ビッグセーブ」と言いません。"
+ "TV: no talk over a team radio or a stage's caller; a split's comment fits its gap; no chat about another day; no \"big save\" after a stop.": "TV: チーム無線やリポーターに声がかぶらなくなりました。スプリットのコメントがタイム差に合うようになりました。別の日の話をしません。停止後に「ビッグセーブ」と言いません。",
+ "now": "現在",
+ "Your driver's notes appear here as their stage starts. Keep this page open.": "ドライバーのステージが始まると、ここにノートが表示されます。このページを開いたままにしてください。",
+ "Crews: a driver and a co-driver sign up as a pair; a driver without one drives alone. The co-driver reads the notes from inside the car, in the app, or from a phone.": "クルー: ドライバーとコ・ドライバーがペアで登録します。コ・ドライバーがいないドライバーはソロで走ります。コ・ドライバーは車内からアプリで、またはスマホでノートを読みます。",
+ "Co-driver on a phone:": "スマホのコ・ドライバー:",
+ "alone": "ソロ",
+ "Driver / co-driver": "ドライバー / コ・ドライバー",
+ "not your lobby: only its driver can drive alone": "あなたのロビーではありません: ソロで走れるのはドライバーだけです",
+ "a co-driver has joined: both press READY, or they leave first": "コ・ドライバーが参加しました: 2人ともREADYを押すか、先に退出してもらってください",
+ "you have driven today's CODRIVER as the driver already, or someone just joined": "今日はすでにドライバーとしてCODRIVERを走ったか、誰かが参加したところです",
+ "CODRIVER daily and crew events: drive alone, or with a co-driver on a phone (a private QR code). Crew results list the co-driver beside the driver.": "CODRIVER デイリーとクルーイベント: ソロで、またはスマホのコ・ドライバーと走れます（非公開QRコード）。クルーの結果ではコ・ドライバーがドライバーの横に表示されます。"
 };

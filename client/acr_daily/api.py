@@ -509,6 +509,10 @@ class Api:
     def copilot_leave(self, lobby_id):
         return self._req('POST', '/api/copilot/lobbies/%d/leave' % int(lobby_id), {}, auth=True)
 
+    def copilot_alone(self, lobby_id):
+        """DRIVE ALONE: my lobby's stage started with nobody joined (the notes from a phone: the lobby's QR, or none)."""
+        return self._req('POST', '/api/copilot/lobbies/%d/alone' % int(lobby_id), {}, auth=True)
+
     def copilot_live(self, body):
         """The crew driver's position on the stage, for the website's CODRIVER DAILY map (src/copilot.js postLive)."""
         return self._req('POST', '/api/copilot/live', body, auth=True, timeout=6)

@@ -2026,7 +2026,7 @@ async function route(req, env, ctx, L) {
     }
     lm = path.match(/^\/n\/([A-Za-z0-9_-]{12})$/);   // CASUAL's pacenotes page for someone without the game: its token is the key, never indexed
     if (lm) {
-      const pg = await casualPage(env, lm[1], Date.now(), L);   // (the app's QR asks for its language: ?lang=)
+      const pg = await casualPage(env, lm[1], Date.now(), L, url.searchParams.get('ss'));   // (the app's QR asks for its language: ?lang=; ?ss=: a crew event's stage)
       return new Response(pg.body, { status: pg.status, headers: { ...PAGE_HEADERS, 'X-Robots-Tag': 'noindex, nofollow',
         'Referrer-Policy': 'no-referrer', 'Cache-Control': 'no-store' } });
     }

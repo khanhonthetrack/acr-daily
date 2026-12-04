@@ -549,7 +549,7 @@ ${STAGE_MAP_JS()}
         b.entries.forEach(function(e){var dnf=e.status!=='finished';var tr=el('tr',e.rank===1?'p1':(dnf?'dnf':''));
           if(mid&&((e.driver||{}).steamId===mid||(e.codriver||{}).steamId===mid))tr.classList.add('me');
           tr.appendChild(el('td','pos',dnf?'–':String(e.rank)));
-          [[e.driver,'drv'],[e.codriver,'drv co']].forEach(function(p){var c=el('td',p[1]),who=p[0]||{};flag(c,who.country);tagEl(c,who.look);
+          [[e.driver,'drv'],[e.codriver,'drv co']].forEach(function(p){var c=el('td',p[1]),who=p[0]||{};if(!p[0]){c.appendChild(el('span','note',${tq('alone')}));tr.appendChild(c);return}flag(c,who.country);tagEl(c,who.look);
             var a=el('a',null,who.name||'?');a.href='/d/'+who.steamId;c.appendChild(a);tr.appendChild(c)});
           var tt=el('td','t r',dnf?${tq('DNF')}:fmt(e.totalMs));if(dnf)tt.title=e.reason||'';tr.appendChild(tt);
           tr.appendChild(el('td','gap r',dnf||e.rank===1||e.gapMs==null?'':'+'+(e.gapMs/1000).toFixed(3)));tb.appendChild(tr)});

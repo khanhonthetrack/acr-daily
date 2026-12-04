@@ -2535,5 +2535,17 @@
  "Your co-driver reads the notes: the game's own co-driver is kept off on this rally's stages. You hear each other from 15 minutes before the start (CODRIVER settings: the microphone).": "路书由你的领航员来读：本拉力的赛段上游戏自带的领航员保持关闭。发车前 15 分钟起你们就能听到彼此（CODRIVER 设置：麦克风）。",
  "You are registered as the driver. Ask a co-driver, or wait to be asked: without one you don't start.": "你已报名为车手。邀请一位领航员，或等待别人邀请：没有领航员就不能发车。",
  "CLASS %s": "组别 %s",
- "Nobody in this class.": "该组别暂无车手。"
+ "Nobody in this class.": "该组别暂无车手。",
+ "CODRIVER · ALONE · ONE GO": "CODRIVER · 单人 · 仅一次",
+ "Good luck! The game's own co-driver is off: no notes, unless someone reads them from a phone (the lobby's QR code).": "祝你好运！游戏自带的领航员已关闭：没有路书，除非有人用手机为你读（大厅的二维码）。",
+ "alone": "单人",
+ "no co-driver yet": "暂无领航员",
+ "Your stage is on, alone: the game's own co-driver is off. A co-driver on a phone reads the notes from the QR code.": "你的赛段已开始，单人：游戏自带的领航员已关闭。手机上的领航员通过二维码为你读路书。",
+ "Waiting for a co-driver to join, or drive alone.": "等待领航员加入，或单人出发。",
+ "DRIVE ALONE": "单人出发",
+ "Co-driver on a phone": "手机领航员",
+ "Scan it: the notes show on the phone as your stage starts. Private: only who has this code.": "扫描它：你的赛段开始时，路书会显示在手机上。私密：只有持有此码的人可见。",
+ "Your one go as the driver today, with nobody in the game beside you. The game's own co-driver stays off: no notes, unless someone reads them from a phone (scan the QR code).": "这是你今天作为车手的唯一一次机会，游戏中身边没有人。游戏自带的领航员保持关闭：没有路书，除非有人用手机为你读（扫描二维码）。",
+ "Scan it: your notes for each stage on a phone, as your stage comes up. Private: only who has this code.": "扫描它：轮到你的每个赛段时，该赛段的路书会显示在手机上。私密：只有持有此码的人可见。",
+ "You are registered as the driver. Ask a co-driver, or wait to be asked: without one you drive alone, the game's own co-driver off (a co-driver on a phone can read the notes: the QR).": "你已报名为车手。邀请一位领航员，或等待别人邀请：没有领航员就单人出发，游戏自带的领航员关闭（手机上的领航员可以读路书：二维码）。"
 }

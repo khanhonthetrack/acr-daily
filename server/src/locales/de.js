@@ -3025,5 +3025,15 @@ export default {
  "Custom events can take stages from several countries and several car classes; each class has its own results.": "Eigene Events können Prüfungen aus mehreren Ländern und mehrere Fahrzeugklassen haben; jede Klasse hat ihre eigene Wertung.",
  "Crew events: the driver and co-driver hear each other, and the game's own co-driver stays off on the event's stages.": "Crew-Events: Fahrer und Beifahrer hören sich, und der Beifahrer des Spiels bleibt auf den Prüfungen des Events aus.",
  "Ghost cars turn see-through when they come close to your car.": "Geisterautos werden durchsichtig, wenn sie deinem Auto nahe kommen.",
- "TV: no talk over a team radio or a stage's caller; a split's comment fits its gap; no chat about another day; no \"big save\" after a stop.": "TV: niemand redet mehr über Teamfunk oder Reporter; der Kommentar zur Zwischenzeit passt zum Rückstand; kein Plaudern über einen anderen Tag; kein \"großer Rettungsakt\" nach einem Stopp."
+ "TV: no talk over a team radio or a stage's caller; a split's comment fits its gap; no chat about another day; no \"big save\" after a stop.": "TV: niemand redet mehr über Teamfunk oder Reporter; der Kommentar zur Zwischenzeit passt zum Rückstand; kein Plaudern über einen anderen Tag; kein \"großer Rettungsakt\" nach einem Stopp.",
+ "now": "jetzt",
+ "Your driver's notes appear here as their stage starts. Keep this page open.": "Der Aufschrieb deines Fahrers erscheint hier, sobald seine Prüfung startet. Lass diese Seite offen.",
+ "Crews: a driver and a co-driver sign up as a pair; a driver without one drives alone. The co-driver reads the notes from inside the car, in the app, or from a phone.": "Crews: Fahrer und Beifahrer melden sich als Paar an; ein Fahrer ohne Beifahrer fährt allein. Der Beifahrer liest den Aufschrieb im Auto, in der App, oder vom Handy.",
+ "Co-driver on a phone:": "Beifahrer am Handy:",
+ "alone": "allein",
+ "Driver / co-driver": "Fahrer / Beifahrer",
+ "not your lobby: only its driver can drive alone": "nicht deine Lobby: nur ihr Fahrer kann allein fahren",
+ "a co-driver has joined: both press READY, or they leave first": "ein Beifahrer ist da: drückt beide READY, oder er verlässt sie zuerst",
+ "you have driven today's CODRIVER as the driver already, or someone just joined": "du bist das heutige CODRIVER schon als Fahrer gefahren, oder gerade ist jemand beigetreten",
+ "CODRIVER daily and crew events: drive alone, or with a co-driver on a phone (a private QR code). Crew results list the co-driver beside the driver.": "CODRIVER-Daily und Crew-Events: allein fahren oder mit einem Beifahrer am Handy (privater QR-Code). In der Crew-Wertung steht der Beifahrer neben dem Fahrer."
 };

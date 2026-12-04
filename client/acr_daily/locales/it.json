@@ -2589,5 +2589,17 @@
  "Your co-driver reads the notes: the game's own co-driver is kept off on this rally's stages. You hear each other from 15 minutes before the start (CODRIVER settings: the microphone).": "Il tuo navigatore legge le note: il navigatore del gioco resta spento sulle prove di questo rally. Vi sentite da 15 minuti prima del via (impostazioni CODRIVER: il microfono).",
  "You are registered as the driver. Ask a co-driver, or wait to be asked: without one you don't start.": "Sei iscritto come pilota. Invita un navigatore o aspetta di essere invitato: senza navigatore non parti.",
  "CLASS %s": "CLASSE %s",
- "Nobody in this class.": "Nessuno in questa classe."
+ "Nobody in this class.": "Nessuno in questa classe.",
+ "CODRIVER · ALONE · ONE GO": "CODRIVER · DA SOLO · UN TENTATIVO",
+ "Good luck! The game's own co-driver is off: no notes, unless someone reads them from a phone (the lobby's QR code).": "In bocca al lupo! Il navigatore del gioco è spento: niente note, a meno che qualcuno le legga da un telefono (il QR code della lobby).",
+ "alone": "da solo",
+ "no co-driver yet": "ancora senza navigatore",
+ "Your stage is on, alone: the game's own co-driver is off. A co-driver on a phone reads the notes from the QR code.": "La tua prova è partita, da solo: il navigatore del gioco è spento. Un navigatore al telefono legge le note dal QR code.",
+ "Waiting for a co-driver to join, or drive alone.": "In attesa di un navigatore, oppure guida da solo.",
+ "DRIVE ALONE": "GUIDA DA SOLO",
+ "Co-driver on a phone": "Navigatore al telefono",
+ "Scan it: the notes show on the phone as your stage starts. Private: only who has this code.": "Scansionalo: le note compaiono sul telefono quando parte la tua prova. Privato: solo per chi ha questo codice.",
+ "Your one go as the driver today, with nobody in the game beside you. The game's own co-driver stays off: no notes, unless someone reads them from a phone (scan the QR code).": "Il tuo unico tentativo di oggi come pilota, senza nessuno accanto nel gioco. Il navigatore del gioco resta spento: niente note, a meno che qualcuno le legga da un telefono (scansiona il QR code).",
+ "Scan it: your notes for each stage on a phone, as your stage comes up. Private: only who has this code.": "Scansionalo: le tue note di ogni prova sul telefono, quando arriva la tua prova. Privato: solo per chi ha questo codice.",
+ "You are registered as the driver. Ask a co-driver, or wait to be asked: without one you drive alone, the game's own co-driver off (a co-driver on a phone can read the notes: the QR).": "Sei iscritto come pilota. Invita un navigatore o aspetta di essere invitato: senza navigatore guidi da solo, con il navigatore del gioco spento (un navigatore al telefono può leggere le note: il QR)."
 }

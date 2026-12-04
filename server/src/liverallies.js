@@ -53,7 +53,7 @@ import { drawWeather } from './officialleagues.js';
 import { badWord } from './wordfilter.js';
 import { clash, giveManyWhenStmts } from './credits.js';
 import { awardStmt, itemOf } from './shop.js';
-import { notesOf } from './copilot.js';
+import { notesOf, notesToken } from './copilot.js';
 
 const MIN = 60000, HOUR = 3600000, WEEK = 7 * 24 * HOUR;
 const MONDAY = Date.UTC(1970, 0, 5);          // (a Monday: the weeks start on Mondays, 00:00 UTC, as the time trial's)
@@ -182,6 +182,33 @@ const customRules = (s) => ({ signupMin: null, firstStartMin: s.timing.firstStar
 export const customOut = (s, sid) => ({ id: s.id, name: s.name, about: s.about, owner: s.owner, mine: !!sid && sid === s.owner,
   public: s.public, crew: s.crew, maxDrivers: s.maxDrivers, logo: customLogoUrl(s), cancelled: s.cancelled, page: `/c/${s.id}`,
   gapS: s.timing.gapMs / 1000, ...(sid && sid === s.owner ? { code: s.code } : {}) });
+const NOTES_AFTER_MS = 2 * 3600000;     // a crew driver's notes link after the session has closed
+/** A CUSTOM crew event driver's private notes link (/n/<token>, src/casual.js notesFor): the phone co-driver's page.
+ *  -> null (unknown, or over), {wait: true, ...} before the session's stages are drawn, else {stage, car, notes,
+ *  stages: [{no, name}], no (the stage shown, 1..), cur (the driver's stage now: the first not done)}. ss: a stage asked
+ *  for (the page's SS buttons), else the driver's own. */
+export async function crewNotesFor(env, token, now, ss = null) {
+  const u = await env.DB.prepare('SELECT series, starts, steam_id, car FROM live_signups WHERE notes_token = ?').bind(token).first();
+  if (!u) return null;
+  const s = await customOf(env, u.series);
+  if (!s || s.cancelled || now > timesOf(u.starts, s).closes + NOTES_AFTER_MS) return null;
+  const row = await sessionRow(env, u.series, u.starts);
+  const name = s.name || 'ACR DAILY';
+  if (!row || !row.event_id) return { wait: true, title: name, car: u.car ? { name: u.car } : null };
+  const ev = await env.DB.prepare('SELECT * FROM league_events WHERE id = ?').bind(row.event_id).first();
+  if (!ev) return null;
+  const o = eventOut(ev, await routesRows(env), now);
+  const st = o.stages || [];
+  if (!st.length) return null;
+  const e = await env.DB.prepare('SELECT done FROM league_entries WHERE event_id = ? AND steam_id = ?').bind(ev.id, u.steam_id).first();
+  const cur = Math.min(st.length, Math.max(1, ((e && e.done) || 0) + 1));
+  const no = Number.isInteger(+ss) && +ss >= 1 && +ss <= st.length ? +ss : cur;
+  const x = st[no - 1];
+  return { title: name, stage: { stageName: x.name, menuName: x.name, rally: x.rally, track: x.track },
+    car: u.car ? { name: u.car } : null, notes: (x.stageId && notesOf(x.stageId)) || [],
+    stages: st.map((y) => ({ no: y.no, name: y.name })), no, cur };
+}
+
 /** A crew event's sign-ups as one of them sees it: my role, my partner (asked or paired), who asked me, who is still
  *  looking (drivers, co-drivers), the crews, and my partner's link details (voice). */
 function crewView(all, bySid, sid, person) {
@@ -196,6 +223,8 @@ function crewView(all, bySid, sid, person) {
     crews: all.filter((u) => (u.role || 'driver') === 'driver' && u.paired && bySid.get(u.partner))
       .map((u) => ({ driver: person(u), codriver: person(bySid.get(u.partner)), car: u.car })),
     signal: mine && mine.paired && partner ? partner.signal || null : null,
+    // (a driver's private notes link: a co-driver on a phone, theirs or as well as the one in the game)
+    ...(mine && (mine.role || 'driver') === 'driver' && mine.notes_token ? { notesUrl: '/n/' + mine.notes_token } : {}),
   };
 }
 
@@ -321,9 +350,10 @@ export async function publish(env, s, starts, now, rand = Math.random) {
   // the start list: the dailies' rating, best first (as a real rally's seeds), the drivers without one after (by sign-up)
   const { results: ups } = await env.DB.prepare(`SELECT u.steam_id, u.car FROM live_signups u JOIN players p ON p.steam_id = u.steam_id
       LEFT JOIN ratings r ON r.steam_id = u.steam_id
-    WHERE u.series = ? AND u.starts = ? AND COALESCE(p.banned, 0) = 0 AND ${DRIVER_ROW}${s.crew ? ' AND u.paired = 1' : ''}
+    WHERE u.series = ? AND u.starts = ? AND COALESCE(p.banned, 0) = 0 AND ${DRIVER_ROW}
     ORDER BY r.rating IS NULL, r.rating DESC, u.at, u.steam_id`).bind(s.key, starts).all();
-  // (a CUSTOM crew event: only the drivers with a co-driver start; the co-drivers ride with them, never on the list)
+  // (a CUSTOM crew event: every driver starts, with a co-driver or alone (4 Dec 2026, the user: "allow people to drive
+  // alone"); the co-drivers ride with their drivers, on the list beside them, never as entrants of their own)
   // a mystery car: drawn now, never the sister session's (if it has drawn one)
   let car = null;
   if (s.mystery && ups.length) {
@@ -871,7 +901,7 @@ async function sessionView(env, s, starts, me, now, rand) {
     live: isCustom(s) ? customRules(s) : isSpecial(s) ? { ...LIVE_RULES, stages: s.stages || LIVE.stages } : LIVE_RULES,
     ...(isSpecial(s) ? { special: true } : {}), ...(isCustom(s) ? { custom: customOut(s, sid) } : {}) };
   // (a CUSTOM crew event: every sign-up, the co-drivers too, and who rides with whom; my part in it, out.crew)
-  const { results: everyone } = await env.DB.prepare(`SELECT u.steam_id, u.car, u.at, u.role, u.partner, u.paired, u.signal,
+  const { results: everyone } = await env.DB.prepare(`SELECT u.steam_id, u.car, u.at, u.role, u.partner, u.paired, u.signal, u.notes_token,
       p.name, p.country, p.avatar, r.rating,
       CASE WHEN r.rating IS NULL THEN NULL ELSE (SELECT COUNT(*) FROM ratings r2 JOIN players p2 ON p2.steam_id = r2.steam_id
         WHERE p2.banned = 0 AND r2.rating > r.rating) + 1 END AS rank
@@ -1036,7 +1066,7 @@ async function chatApi(req, env, s, starts, me, post, now) {
 /** A CUSTOM event's own steps (liveApi): sign-up (its code when private, its size, a crew event's role), a crew event's
  *  pairing (ask, answer, unpair) and the crew's link details (signal). -> {done: true (the session's view) | an answer},
  *  {error, status}. A crew: a driver and a co-driver, either asks the other, the other answers; asked back, they are one
- *  at once. Only paired drivers start (publish). */
+ *  at once. A driver without a co-driver starts alone (publish): their notes from someone on a phone (their QR), or none. */
 async function customAction(env, s, starts, me, action, b, now) {
   const sid = me.steam_id;
   const t = timesOf(starts, s);
@@ -1075,9 +1105,11 @@ async function customAction(env, s, starts, me, action, b, now) {
       car = c.name;
       stmts.push(holderStmt(env, s, now), holderMemberStmt(env, s.holder, sid, now));
     }
-    stmts.push(env.DB.prepare(`INSERT INTO live_signups (series, starts, steam_id, car, at, role) VALUES (?, ?, ?, ?, ?, ?)
-      ON CONFLICT(series, starts, steam_id) DO UPDATE SET car = excluded.car, role = excluded.role`)
-      .bind(s.key, starts, sid, car, now, s.crew ? role : null));
+    // (a crew event's driver: their private notes link, for a co-driver on a phone: crewView's notesUrl, the app's QR)
+    stmts.push(env.DB.prepare(`INSERT INTO live_signups (series, starts, steam_id, car, at, role, notes_token) VALUES (?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT(series, starts, steam_id) DO UPDATE SET car = excluded.car, role = excluded.role,
+        notes_token = COALESCE(live_signups.notes_token, excluded.notes_token)`)
+      .bind(s.key, starts, sid, car, now, s.crew ? role : null, s.crew && role === 'driver' ? notesToken() : null));
     await env.DB.batch(stmts);
     return { done: true };
   }

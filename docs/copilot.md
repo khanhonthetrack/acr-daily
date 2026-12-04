@@ -139,3 +139,21 @@ starts (the packaged app asks once for ACR-Daily.exe).
 driver's car: the dial (speed, revs, gear, brake and throttle) and the driver bar (the stage across with its splits,
 where the car is, the driver, the car, the time; daily: the gap to the day's #1 from the leader's splits and the place it
 would have, a split's time as it is passed). The notes' top line keeps the start ("Good luck!"), the finish and a DNF.
+
+
+## Driving alone, a co-driver on a phone (4 Dec 2026, migration 0069)
+
+- **CODRIVER daily:** a lobby's driver with nobody joined can press DRIVE ALONE (`POST /api/copilot/lobbies/:id/alone`):
+  the lobby starts at once, a try as the driver only, the run's `codriver` is `''` (the board says `alone: true`,
+  `codriver: null`; the ranking scores no co-driver; credits to the driver only). The game's own co-driver stays off as
+  for a crew (the same start-line check). No link, no microphone.
+- **CUSTOM crew events:** a driver without a co-driver starts alone (publish no longer needs `paired`); the app keeps
+  the game's own co-driver off for them too (`customcrew.sync`, a `CustomCrew` with no partner and no link).
+- **The private notes link** (`/n/<token>`, the same page as CASUAL's): every daily lobby gets a `notes_token`, shown
+  only to its driver (`lobbyOut.notesUrl`, the QR beside the lobby); every crew event driver's sign-up gets one
+  (`crewView.notesUrl`, the QR in the crew panel and a link on `/c/<id>`). A daily's page waits (reloads every 10 s)
+  until the lobby starts: the day's stage stays hidden until it is driven. A crew event's page shows the driver's
+  stage now (`league_entries.done + 1`), SS buttons for the others (`?ss=`), and moves on as the driver does.
+- **Crews in the lists and results:** `crew_name` (client `customcrew.py`) writes "Driver / Co-driver" or
+  "Driver · alone" in the queues, standings and results; the event page `/e/<id>` gets `crew` and each row's
+  `codriver` (`leaguesapi.crewsOfEvent`).

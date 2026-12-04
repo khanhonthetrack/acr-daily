@@ -869,8 +869,10 @@ CREATE TABLE IF NOT EXISTS live_signups (
   partner  TEXT,                          -- ...the Steam id asked, or paired with
   paired   INTEGER NOT NULL DEFAULT 0,
   signal   TEXT,                          -- ...a crew's link details for the partner (voice: client crew.py)
+  notes_token TEXT,                       -- ...a crew event driver's private notes link /n/<token> (0069)
   PRIMARY KEY (series, starts, steam_id)
 );
+CREATE UNIQUE INDEX IF NOT EXISTS live_signups_notes ON live_signups (notes_token);
 -- CUSTOM events (0068, src/customevents.js): a ranked-style session anyone sets up on the website
 CREATE TABLE IF NOT EXISTS custom_events (
   id          INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -1091,10 +1093,12 @@ CREATE TABLE IF NOT EXISTS copilot_lobbies (
   started      INTEGER,
   host_signal  TEXT,
   guest_signal TEXT,
-  langs        TEXT                               -- JSON list of language codes (0050)
+  langs        TEXT,                              -- JSON list of language codes (0050)
+  notes_token  TEXT                               -- the driver's private notes link /n/<token>, a phone co-driver (0069)
 );
 CREATE INDEX IF NOT EXISTS copilot_lobbies_open ON copilot_lobbies (date, state);
 CREATE INDEX IF NOT EXISTS copilot_lobbies_code ON copilot_lobbies (code);
+CREATE UNIQUE INDEX IF NOT EXISTS copilot_lobbies_notes ON copilot_lobbies (notes_token);
 -- Once a day in each role: a row as a lobby starts.
 CREATE TABLE IF NOT EXISTS copilot_tries (
   date     TEXT NOT NULL,

@@ -1,11 +1,12 @@
 // CUSTOM events (src/customevents.js, the sessions in src/liverallies.js): made on the website, private by code, their
-// size, crews of a driver and a co-driver (only crews start), the interval between drivers, called off.
+// size, crews of a driver and a co-driver (a driver without one starts alone), the interval between drivers, called off.
 // node --test test/*.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { autoOpen, checkCustom, checkLogo, CUSTOM, customApi } from '../src/customevents.js';
-import { liveApi, timingOf, turnsOf } from '../src/liverallies.js';
+import { crewNotesFor, liveApi, timingOf, turnsOf } from '../src/liverallies.js';
 import { MENU_NAMES } from '../src/stages.js';
+import { crewsOfEvent } from '../src/leaguesapi.js';
 import { fakeD1, sid } from './faked1.mjs';
 
 const MIN = 60000, H = 3600000;
@@ -164,7 +165,7 @@ test('the interval between turns (turnsOf): none for ranked; a gap from the turn
   assert.equal(later.rows.find((r) => r.steam_id === 'b').turnAt, t0 + 30000);
 });
 
-test('crews: a driver and a co-driver ask and answer; only drivers with a co-driver start; the co-driver rides along', async () => {
+test('crews: a driver and a co-driver ask and answer; a driver without one starts alone; the co-driver rides along', async () => {
   const f = world();
   const id = (await custom(f, '/api/custom', ANN, NOW, form({ crew: true, maxDrivers: 4 }))).body.id;
   const S = `/api/liverallies/cu${id}/${START}`;
@@ -194,17 +195,36 @@ test('crews: a driver and a co-driver ask and answer; only drivers with a co-dri
   v = (await live(f, `${S}/unpair`, CAT, NOW, {})).body;
   assert.equal(v.crew.paired, false);
   assert.equal(f.db.prepare('SELECT paired FROM live_signups WHERE steam_id = ?').get(EVE).paired, 0);
-  // the start: Ben (with Dan) only; Cat has no co-driver
+  // each driver's private notes link (a co-driver on a phone): theirs only, never a co-driver's, never on the lists
+  const cat = (await live(f, S, CAT)).body;
+  assert.match(cat.crew.notesUrl, /^\/n\/[a-z0-9]{12}$/);
+  assert.equal((await live(f, S, DAN)).body.crew.notesUrl, undefined);
+  assert.ok(!JSON.stringify((await live(f, S, ANN)).body).includes(cat.crew.notesUrl.slice(3)));
+  const tok = cat.crew.notesUrl.slice(3);
+  assert.equal((await crewNotesFor(f.env, tok, NOW)).wait, true, 'before the start: the notes come at the start');
+  assert.equal(await crewNotesFor(f.env, 'nosuchtoken1', NOW), null);
+  // the start: Ben (with Dan) and Cat alone (4 Dec 2026: drivers without a co-driver start too)
   v = (await live(f, S, DAN, START + 1000)).body;
   const ev = f.db.prepare('SELECT * FROM league_events WHERE id = ?').get(v.eventId);
-  assert.deepEqual(JSON.parse(ev.only_ids), [BEN]);
+  assert.deepEqual(JSON.parse(ev.only_ids).sort(), [BEN, CAT].sort());
+  const n = await crewNotesFor(f.env, tok, START + 2000);
+  assert.deepEqual([n.no, n.cur, n.stages.length], [1, 1, 2]);
+  assert.ok(n.notes.length > 10, 'SS1\'s notes');
+  assert.equal((await crewNotesFor(f.env, tok, START + 2000, 2)).no, 2, '?ss=2');
+  // the event's results page (/e/<id>): each driver's co-driver beside them (the user: "this is a team competition")
+  const crews = await crewsOfEvent(f.env, v.eventId);
+  assert.equal(crews.get(BEN).name, 'Dan');
+  assert.equal(crews.get(CAT), undefined, 'Cat alone');
+  assert.equal(await crewsOfEvent(f.env, 999999), null, 'not a crew event');
   // Dan's view: his driver's next turn, the notes of each stage, never his own DRIVE
   v = (await live(f, S, DAN, START + 2 * MIN)).body;
   assert.equal(v.me.signedUp, false);
   assert.equal(v.crew.partner.steamId, BEN);
   assert.equal(v.crew.stages.length, 2);
   assert.ok(v.crew.driverNext && v.crew.driverNext.no === 0);
-  assert.equal(v.queues[0][0].codriver.steamId, DAN);
+  const q = v.queues[0];
+  assert.equal(q.find((x) => x.steamId === BEN).codriver.steamId, DAN);
+  assert.equal(q.find((x) => x.steamId === CAT).codriver, null, 'Cat alone');
   // their link details, for each other (the voice)
   assert.equal((await live(f, `${S}/signal`, DAN, START + 2 * MIN, { signal: { a: 1 } })).status, 200);
   assert.deepEqual((await live(f, S, BEN, START + 2 * MIN)).body.crew.signal, '{"a":1}');
