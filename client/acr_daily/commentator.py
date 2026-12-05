@@ -2329,25 +2329,6 @@ def app_lang():
         return 'en'
 
 
-PREFETCH = False                 # (app.main: the running app fetches its pack at once; prefetch)
-
-
-def prefetch(a):
-    """The commentary's pack fetched as soon as the app starts (an update starts the new version, whose packs.json names
-    the new pack): in the background, not on the first TV watch any more (the user, 2 Dec 2026: "The commentators pack
-    should be downloaded immediately while updating the app, not while clicking TV mode"). Not with SETTINGS'
-    commentary off; asked again each minute (a failed download tried again after PACK_RETRY_S; commentary turned on).
-    Only in the running app (app.main sets PREFETCH): never from the tests' apps."""
-    if not PREFETCH:
-        return
-    try:
-        s = getattr(a, 's', {}) or {}
-        if opts(s).get('on', True):
-            lang_of_app(s)
-    except Exception:
-        pass
-
-
 def wanted_lang(s=None):
     """The language the player wants the booth in: the one picked in SETTINGS, else ('auto') the app's."""
     code = opts(s)['lang'] if s is not None else 'auto'
@@ -2355,30 +2336,28 @@ def wanted_lang(s=None):
 
 
 def lang_of_app(s=None):
-    """The commentary's language: the one picked in SETTINGS (s: the app's settings), else the app's own, when it has
-    been recorded (shipped in commentary/<lang>/, or its pack downloaded: packs), else English (the user, 30 Nov 2026:
-    "the same style commentary for all remaining languages ... a few languages first"). A pack it has, not here yet:
-    fetched in the background meanwhile (English until it lands)."""
+    """The commentary's language: the one picked in SETTINGS (s: the app's settings), else the app's own, when it is on
+    this PC (shipped in commentary/<lang>/, or its pack downloaded in SETTINGS: packs), else English (when that one is
+    here; else the booth has nothing to say). Nothing is ever downloaded from here (the user, 5 Dec 2026: "It cant just
+    download on the spot. Maybe in settings a player can choose commentary and decide if they need to download or
+    uninstall")."""
     code = wanted_lang(s)
     if bank_folder(code) is not None:
         return code
-    if code in packs.manifest():
-        packs.ensure(code)
-    if bank_folder('en') is None and 'en' in packs.manifest():
-        packs.ensure('en')                       # (English is a pack too since 1 Dec 2026: silent until it's here)
     return 'en'
 
 
-# ---------------------------------------------------------------------- the other languages, downloaded on demand
-# (the user, 30 Nov 2026: "Download on demand"): a language's recorded folder is ~90 MB (English, re-recorded on S0
-# with every player's name, ~700 MB: a pack too since 1 Dec 2026, none ships in the app); each is a pack
-# (tools/commentary/pack.py) attached to the GitHub release PACK_TAG, listed with its version,
-# size and SHA-256 in commentary/packs.json (shipped), fetched for the app's language only, checked, and unpacked into
-# the settings folder (commentary/<lang>/, its version in VERSION)
+# ---------------------------------------------------------------------- the languages, downloaded in SETTINGS
+# A language's recorded folder is ~90 MB (English, re-recorded on S0 with every player's name, ~700 MB); none ships in
+# the app. Each is a pack (tools/commentary/pack.py) attached to the GitHub release PACK_TAG, listed with its version,
+# size and SHA-256 in commentary/packs.json (shipped). The player downloads (and uninstalls) each in SETTINGS >
+# Commentary: checked, unpacked into the settings folder (commentary/<lang>/, its version in VERSION). A newer app's
+# packs.json naming a newer pack: the one here is still used, UPDATE offered.
 PACK_TAG = 'commentary-packs'    # (a pre-release, so GitHub never shows it as the latest app release; the updater only
                                   # reads v<four-part> tags)
 PACK_URL = 'https://github.com/khanhonthetrack/acr-daily/releases/download/%s/' % PACK_TAG
-PACK_RETRY_S = 600.0              # a download failed: tried again this much later
+SWAP_TRIES = 20                   # an update / uninstall: the folder in use (a clip playing) tried again, this many times
+SWAP_WAIT_S = 0.25
 
 
 def pack_root():
@@ -2386,23 +2365,36 @@ def pack_root():
     return os.path.join(settings.DIR, 'commentary')
 
 
+def pack_version(code):
+    """The version of the language's pack on this PC (None: not downloaded)."""
+    got = os.path.join(pack_root(), code)
+    if not os.path.exists(os.path.join(got, 'bank.json')):
+        return None
+    try:
+        with open(os.path.join(got, 'VERSION'), encoding='utf-8') as f:
+            return f.read().strip() or None
+    except OSError:
+        return None
+
+
 def bank_folder(code):
-    """Where a language's recorded lines are: shipped with the app, or its pack as the app expects it; else None."""
+    """Where a language's recorded lines are: shipped with the app, or its pack downloaded (an older one too: UPDATE is
+    the player's to press); else None (and None while its folder is being replaced or removed)."""
     shipped = os.path.join(DIR, code)
     if os.path.exists(os.path.join(shipped, 'bank.json')):
         return shipped
-    want = (packs.manifest().get(code) or {}).get('version')
-    got = os.path.join(pack_root(), code)
-    try:
-        with open(os.path.join(got, 'VERSION'), encoding='utf-8') as f:
-            have = f.read().strip()
-    except OSError:
+    if packs.swapping(code) or pack_version(code) is None:
         return None
-    return got if want and have == want and os.path.exists(os.path.join(got, 'bank.json')) else None
+    return os.path.join(pack_root(), code)
+
+
+class Cancelled(Exception):
+    pass
 
 
 class Packs:
-    """The download of each pack: {code: {'state': 'downloading' | 'ready' | 'failed', 'progress', 'error', 'at'}}."""
+    """Each language's pack: downloaded, updated, uninstalled only by the player's buttons in SETTINGS.
+    jobs: {code: {'state': 'downloading' | 'failed' | 'removing', 'progress', 'error', 'cancel'}}."""
 
     def __init__(self):
         self.lock = threading.Lock()
@@ -2419,42 +2411,111 @@ class Packs:
                 self._manifest = {}
         return self._manifest
 
-    def state(self, code):
-        if bank_folder(code) is not None:
-            return {'state': 'ready'}
+    def swapping(self, code):
         with self.lock:
-            return dict(self.jobs.get(code) or {'state': 'missing'})
+            return bool((self.jobs.get(code) or {}).get('swap'))
 
-    def ensure(self, code, now=None):
-        """Start fetching that language's pack, unless it's here, on its way, or failed lately."""
-        now = time.monotonic() if now is None else now
+    def state(self, code):
+        """'shipped', 'ready' (downloaded, the newest), 'update' (downloaded, a newer one out), 'missing', or a job's
+        'downloading' / 'failed' / 'removing' (+ progress, error)."""
+        with self.lock:
+            job = dict(self.jobs.get(code) or {})
+        if job.get('state') in ('downloading', 'removing'):
+            return job
+        if os.path.exists(os.path.join(DIR, code, 'bank.json')):
+            return {'state': 'shipped'}
+        have, want = pack_version(code), (self.manifest().get(code) or {}).get('version')
+        if have is not None:
+            return {'state': 'ready' if not want or have == want else 'update'}
+        if job.get('state') == 'failed':
+            return job
+        return {'state': 'missing'}
+
+    def download(self, code):
+        """DOWNLOAD / UPDATE: fetch that language's pack in the background (unless on its way already)."""
         entry = self.manifest().get(code)
-        if not entry or bank_folder(code) is not None:
-            return
+        if not entry or self.state(code)['state'] in ('downloading', 'removing', 'shipped', 'ready'):
+            return False
+        with self.lock:
+            self.jobs[code] = {'state': 'downloading', 'progress': 0.0, 'error': None, 'cancel': False}
+        threading.Thread(target=self._fetch, args=(code, entry), daemon=True, name='commentary-pack').start()
+        return True
+
+    def cancel(self, code):
         with self.lock:
             job = self.jobs.get(code)
-            if job and (job['state'] == 'downloading' or
-                        (job['state'] == 'failed' and now - job['at'] < PACK_RETRY_S)):
-                return
-            self.jobs[code] = {'state': 'downloading', 'progress': 0.0, 'error': None, 'at': now}
-        threading.Thread(target=self._fetch, args=(code, entry), daemon=True, name='commentary-pack').start()
+            if job and job.get('state') == 'downloading':
+                job['cancel'] = True
+
+    def uninstall(self, code):
+        """UNINSTALL: the pack's folder removed (the booth lets go of it first). In the background."""
+        if self.state(code)['state'] not in ('ready', 'update', 'failed'):
+            return False
+        with self.lock:
+            self.jobs[code] = {'state': 'removing', 'swap': True}
+        threading.Thread(target=self._remove, args=(code,), daemon=True, name='commentary-pack').start()
+        return True
 
     def _set(self, code, **k):
         with self.lock:
             self.jobs.setdefault(code, {}).update(k)
 
+    def _cancelled(self, code):
+        with self.lock:
+            return bool((self.jobs.get(code) or {}).get('cancel'))
+
     def _fetch(self, code, entry):
         try:
-            fetch_pack(code, entry, progress=lambda p: self._set(code, progress=p))
-            self._set(code, state='ready', progress=1.0)
-        except Exception as e:                          # (no internet, a bad download: said, and tried again later)
-            self._set(code, state='failed', error=str(e) or e.__class__.__name__, at=time.monotonic())
+            fetch_pack(code, entry, progress=lambda p: self._set(code, progress=p),
+                       cancel=lambda: self._cancelled(code), swap=lambda on: self._swap(code, on))
+            with self.lock:
+                self.jobs.pop(code, None)
+        except Cancelled:
+            with self.lock:
+                self.jobs.pop(code, None)
+        except Exception as e:                          # (no internet, a bad download: said; DOWNLOAD again)
+            self._set(code, state='failed', error=str(e) or e.__class__.__name__, swap=False)
+
+    def _swap(self, code, on):
+        """Around replacing the folder: the booth lets go of it (bank_folder says None meanwhile)."""
+        self._set(code, swap=on)
+        if on:
+            release(code)
+
+    def _remove(self, code):
+        import shutil
+        release(code)
+        dst = os.path.join(pack_root(), code)
+        for _i in range(SWAP_TRIES):
+            shutil.rmtree(dst, ignore_errors=True)
+            if not os.path.exists(dst):
+                break
+            time.sleep(SWAP_WAIT_S)                      # (a clip still open: the player closes it in a moment)
+        with self.lock:
+            if os.path.exists(dst):
+                self.jobs[code] = {'state': 'failed', 'error': 'files in use: try again'}
+            else:
+                self.jobs.pop(code, None)
 
 
-def fetch_pack(code, entry, progress=None, url=None, opener=None):
+def release(code):
+    """The booth stops and lets go of that language's files (an update or uninstall is about to replace them)."""
+    b = _booth
+    if b is not None and b.bank is not None and b.bank.lang == code:
+        try:
+            b.stop()
+        except Exception:
+            pass
+        b.bank = Bank(code, folder=os.path.join(pack_root(), '.none'))   # (empty: booth() takes the new one later)
+        b.bank.history = b.history
+        time.sleep(SWAP_WAIT_S)                          # (the player's thread closes the clip it had open)
+
+
+def fetch_pack(code, entry, progress=None, url=None, opener=None, cancel=None, swap=None):
     """Download a pack, check its size and SHA-256 against packs.json, unpack it (only plain relative paths) into
-    <settings>/commentary/<code>, replacing what was there. Raises on any problem (nothing half-installed is used:
-    VERSION is written last)."""
+    <settings>/commentary/<code>, replacing what was there (swap(True) first, swap(False) after: the booth lets go of
+    it). cancel(): True stops it (raises Cancelled). Raises on any problem (nothing half-installed is used: VERSION is
+    written last)."""
     import hashlib
     import shutil
     import urllib.request
@@ -2467,9 +2528,12 @@ def fetch_pack(code, entry, progress=None, url=None, opener=None):
     opener = opener or (lambda u: urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': USER_AGENT}),
                                                          timeout=60))
     h, done = hashlib.sha256(), 0
+    tmp = os.path.join(root, code + '.new')
     try:
         with opener(url) as r, open(part, 'wb') as f:
             while True:
+                if cancel and cancel():
+                    raise Cancelled()
                 chunk = r.read(256 * 1024)
                 if not chunk:
                     break
@@ -2482,7 +2546,7 @@ def fetch_pack(code, entry, progress=None, url=None, opener=None):
                     progress(done / float(entry['size']))
         if done != entry['size'] or h.hexdigest() != entry['sha256']:
             raise ValueError('the download is damaged (checksum mismatch)')
-        dst, tmp = os.path.join(root, code), os.path.join(root, code + '.new')
+        dst = os.path.join(root, code)
         shutil.rmtree(tmp, ignore_errors=True)
         with zipfile.ZipFile(part) as z:
             for info in z.infolist():
@@ -2492,11 +2556,22 @@ def fetch_pack(code, entry, progress=None, url=None, opener=None):
             z.extractall(tmp)
         if not os.path.exists(os.path.join(tmp, 'bank.json')):
             raise ValueError('the pack has no bank.json')
-        shutil.rmtree(dst, ignore_errors=True)
-        os.replace(tmp, dst)
-        with open(os.path.join(dst, 'VERSION'), 'w', encoding='utf-8') as f:
+        with open(os.path.join(tmp, 'VERSION'), 'w', encoding='utf-8') as f:
             f.write(entry['version'])
+        if swap:
+            swap(True)
+        try:
+            for _i in range(SWAP_TRIES):
+                shutil.rmtree(dst, ignore_errors=True)
+                if not os.path.exists(dst):
+                    break
+                time.sleep(SWAP_WAIT_S)
+            os.replace(tmp, dst)
+        finally:
+            if swap:
+                swap(False)
     finally:
+        shutil.rmtree(tmp, ignore_errors=True)
         try:
             os.remove(part)
         except OSError:
@@ -2506,34 +2581,15 @@ def fetch_pack(code, entry, progress=None, url=None, opener=None):
 packs = Packs()
 
 
-def pack_note(code=None, s=None):
-    """For SETTINGS > Commentary: the chosen language's pack (s: the app's settings; else the app's language), said
-    plainly; None if that language needs none."""
+def pack_note(s=None):
+    """For SETTINGS > Commentary: what TV's booth speaks now (s: the app's settings), said plainly."""
     from .i18n import _
-    code = code or wanted_lang(s)
-    if code not in packs.manifest() or os.path.exists(os.path.join(DIR, code, 'bank.json')):
-        code = 'en'                              # (no pack of its own: English's, if that one isn't here yet)
-        if code not in packs.manifest() or os.path.exists(os.path.join(DIR, code, 'bank.json')):
-            return None
-    s = packs.state(code)
-    mb = packs.manifest()[code]['size'] / 1e6
-    if code == 'en':
-        if s['state'] == 'ready':
-            return None
-        if s['state'] == 'downloading':
-            return _('Commentary: downloading (%d%% of %d MB).') % (int(100 * (s.get('progress') or 0)), mb)
-        if s['state'] == 'failed':
-            return _("Commentary: couldn't download it (%s). Trying again later.") % (s.get('error') or '?')
-        return _('Commentary: downloaded when ACR Daily starts, with commentary on (%d MB).') % mb
-    if s['state'] == 'ready':
-        return _('Commentary in your language: ready.')
-    if s['state'] == 'downloading':
-        return _('Commentary in your language: downloading (%d%% of %d MB). English until then.') % (
-            int(100 * (s.get('progress') or 0)), mb)
-    if s['state'] == 'failed':
-        return _("Commentary in your language: couldn't download it (%s). Trying again later; English until then.") % (
-            s.get('error') or '?')
-    return _('Commentary in your language: downloaded when ACR Daily starts, with commentary on (%d MB).') % mb
+    want, code = wanted_lang(s), lang_of_app(s)
+    if bank_folder(code) is None:
+        return _('No commentary on this PC yet: download a language below.')
+    if code != want and want in LANG_NAMES:
+        return _('%s is not downloaded: %s meanwhile.') % (LANG_NAMES[want].title(), LANG_NAMES[code].title())
+    return None
 
 
 def booth(a=None):

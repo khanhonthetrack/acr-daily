@@ -2664,5 +2664,20 @@
  "STOP  ■": "STOP  ■",
  "PLAY  ›": "ODTWÓRZ  ›",
  "(you)": "(ty)",
- "That message could not be played (%s).": "Nie udało się odtworzyć tej wiadomości (%s)."
+ "That message could not be played (%s).": "Nie udało się odtworzyć tej wiadomości (%s).",
+ "Two commentators call the stage while you watch TV, with a reporter out on the stage.": "Dwóch komentatorów opisuje odcinek, gdy oglądasz TV, a reporterka jest na trasie.",
+ "Languages": "Języki",
+ "Download the ones you want, then USE one. Each takes space on this PC; UNINSTALL frees it.": "Pobierz te, które chcesz, a potem wybierz jeden przyciskiem UŻYJ. Każdy zajmuje miejsce na tym PC; ODINSTALUJ je zwalnia.",
+ "Downloaded · %d MB": "Pobrano · %d MB",
+ "Downloaded · a newer one is out (%d MB)": "Pobrano · jest nowsza wersja (%d MB)",
+ "Downloading %d%% of %d MB": "Pobieranie: %d%% z %d MB",
+ "Uninstalling…": "Odinstalowywanie…",
+ "Couldn't: %s": "Nie udało się: %s",
+ "IN USE": "W UŻYCIU",
+ "UNINSTALL": "ODINSTALUJ",
+ "Uninstall %s?": "Odinstalować %s?",
+ "Its commentary is removed from this PC. You can download it again later.": "Komentarz zostanie usunięty z tego PC. Możesz go później pobrać ponownie.",
+ "KEEP": "ZOSTAW",
+ "No commentary on this PC yet: download a language below.": "Na tym PC nie ma jeszcze komentarza: pobierz język poniżej.",
+ "%s is not downloaded: %s meanwhile.": "%s nie jest pobrany: na razie %s."
 }

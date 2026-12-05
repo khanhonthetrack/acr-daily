@@ -2562,5 +2562,20 @@
  "STOP  ■": "停止  ■",
  "PLAY  ›": "再生  ›",
  "(you)": "(あなた)",
- "That message could not be played (%s).": "そのメッセージを再生できませんでした (%s)。"
+ "That message could not be played (%s).": "そのメッセージを再生できませんでした (%s)。",
+ "Two commentators call the stage while you watch TV, with a reporter out on the stage.": "TVを見ている間、2人の実況がステージを伝え、リポーターがコース脇から伝えます。",
+ "Languages": "言語",
+ "Download the ones you want, then USE one. Each takes space on this PC; UNINSTALL frees it.": "欲しい言語をダウンロードし、1つを「使う」にしてください。それぞれこのPCの容量を使います。アンインストールで空きます。",
+ "Downloaded · %d MB": "ダウンロード済み · %d MB",
+ "Downloaded · a newer one is out (%d MB)": "ダウンロード済み · 新しい版があります (%d MB)",
+ "Downloading %d%% of %d MB": "ダウンロード中 %d%% / %d MB",
+ "Uninstalling…": "アンインストール中…",
+ "Couldn't: %s": "失敗: %s",
+ "IN USE": "使用中",
+ "UNINSTALL": "アンインストール",
+ "Uninstall %s?": "%sをアンインストールしますか？",
+ "Its commentary is removed from this PC. You can download it again later.": "この言語の実況をこのPCから削除します。あとで再ダウンロードできます。",
+ "KEEP": "残す",
+ "No commentary on this PC yet: download a language below.": "このPCにはまだ実況がありません。下から言語をダウンロードしてください。",
+ "%s is not downloaded: %s meanwhile.": "%sはダウンロードされていません。それまでは%s。"
 }

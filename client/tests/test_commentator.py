@@ -831,8 +831,9 @@ class Languages(unittest.TestCase):
 
 
 class LanguagePacks(unittest.TestCase):
-    """Another language downloaded on demand (the user, 30 Nov 2026: "Download on demand"): fetched for the app's
-    language only, checked against packs.json, unpacked into the settings folder; English meanwhile."""
+    """Each language's pack downloaded, updated and uninstalled only by the player in SETTINGS (the user, 5 Dec 2026: "It
+    cant just download on the spot. Maybe in settings a player can choose commentary and decide if they need to
+    download or uninstall"): checked against packs.json, unpacked into the settings folder; English meanwhile."""
 
     def setUp(self):
         import hashlib
@@ -840,9 +841,6 @@ class LanguagePacks(unittest.TestCase):
         import zipfile
         self.root = tempfile.mkdtemp()
         self.shipped = tempfile.mkdtemp()
-        os.makedirs(os.path.join(self.shipped, 'en'))
-        with open(os.path.join(self.shipped, 'en', 'bank.json'), 'w', encoding='utf-8') as f:
-            json.dump({'lines': []}, f)
         buf = io.BytesIO()
         with zipfile.ZipFile(buf, 'w') as z:
             z.writestr('bank.json', json.dumps({'voices': {'lead': {'label': 'RÉMY'}}, 'lines': [
@@ -852,14 +850,27 @@ class LanguagePacks(unittest.TestCase):
         self.entry = {'version': 'v1', 'file': 'fr-v1.zip', 'size': len(self.zip),
                       'sha256': hashlib.sha256(self.zip).hexdigest()}
         for p in (mock.patch.object(cm, 'DIR', self.shipped), mock.patch.object(cm, 'pack_root', lambda: self.root),
-                  mock.patch.object(cm, 'packs', cm.Packs())):
+                  mock.patch.object(cm, 'packs', cm.Packs()), mock.patch.object(cm, 'SWAP_WAIT_S', 0.0),
+                  mock.patch.object(cm, '_booth', None)):
             p.start()
             self.addCleanup(p.stop)
-        cm.packs._manifest = {'fr': self.entry}
+        cm.packs._manifest = {'fr': self.entry, 'en': dict(self.entry, file='en-v1.zip')}
 
     def opener(self, data):
         import io
         return lambda url: io.BytesIO(data)
+
+    def real_fetch(self):
+        real = cm.fetch_pack
+        return mock.patch.object(cm, 'fetch_pack', lambda code, entry, **k: real(
+            code, entry, opener=self.opener(self.zip), **k))
+
+    def wait(self, code, until):
+        for _k in range(200):
+            if cm.packs.state(code)['state'] == until:
+                return
+            time.sleep(0.02)
+        self.fail('%s never %s: %s' % (code, until, cm.packs.state(code)))
 
     def test_fetched_checked_and_used(self):
         self.assertIsNone(cm.bank_folder('fr'))
@@ -868,27 +879,86 @@ class LanguagePacks(unittest.TestCase):
         b = cm.Bank('fr')
         self.assertEqual(b.label('lead'), 'RÉMY')
         self.assertTrue(b.has('welcome'))
-        cm.packs._manifest = {'fr': dict(self.entry, version='v2')}    # (a newer pack in a newer app: fetched again)
-        self.assertIsNone(cm.bank_folder('fr'))
+        self.assertEqual(cm.packs.state('fr')['state'], 'ready')
+        cm.packs._manifest = {'fr': dict(self.entry, version='v2')}    # (a newer pack in a newer app: UPDATE offered,
+        self.assertEqual(cm.bank_folder('fr'), os.path.join(self.root, 'fr'))   # the one here still used)
+        self.assertEqual(cm.packs.state('fr')['state'], 'update')
 
-    def test_fetched_as_the_app_starts_not_on_the_first_tv_watch(self):
-        """The user, 2 Dec 2026: "The commentators pack should be downloaded immediately while updating the app, not
-        while clicking TV mode": prefetch (app start, each minute) starts it; not with commentary off, not in tests."""
-        app = SimpleNamespace(s={'commentary': {'on': True}})
-        with mock.patch.object(cm.packs, 'ensure') as ensure, mock.patch.object(cm, 'app_lang', return_value='fr'):
-            cm.prefetch(app)                                           # (tests' apps: nothing)
-            ensure.assert_not_called()
-            with mock.patch.object(cm, 'PREFETCH', True):
-                cm.prefetch(SimpleNamespace(s={'commentary': {'on': False}}))
-                ensure.assert_not_called()                             # (commentary off: no 870 MB for nothing)
-                cm.prefetch(app)
-            ensure.assert_called_with('fr')
+    def test_nothing_downloaded_by_itself(self):
+        from acr_daily import i18n
+        self.assertFalse(hasattr(cm, 'prefetch'))                      # (not as the app starts, nor each minute)
+        with mock.patch.object(i18n, 'lang', lambda: 'fr'), mock.patch.object(threading_mod(), 'Thread') as t:
+            self.assertEqual(cm.lang_of_app({'commentary': {'lang': 'fr'}}), 'en')
+            cm.booth()
+            t.assert_not_called()                                      # (not on picking it, nor on TV)
+        self.assertEqual(cm.packs.state('fr')['state'], 'missing')
+        self.assertIn('download a language', cm.pack_note({'commentary': {'lang': 'fr'}}))
+
+    def test_download_then_used(self):
+        from acr_daily import i18n
+        s = {'commentary': {'lang': 'fr'}}
+        with mock.patch.object(i18n, 'lang', lambda: 'en'), self.real_fetch():
+            self.assertTrue(cm.packs.download('fr'))
+            self.wait('fr', 'ready')
+            self.assertEqual(cm.lang_of_app(s), 'fr')
+            self.assertIsNone(cm.pack_note(s))
+            self.assertFalse(cm.packs.download('fr'))                   # (here: nothing to do)
+
+    def test_english_meanwhile_when_its_here(self):
+        cm.fetch_pack('en', cm.packs.manifest()['en'], opener=self.opener(self.zip))
+        s = {'commentary': {'lang': 'fr'}}
+        self.assertEqual(cm.lang_of_app(s), 'en')
+        self.assertIn('meanwhile', cm.pack_note(s))
+
+    def test_cancelled(self):
+        import io
+
+        class Slow(io.BytesIO):
+            def read(self, n=-1):
+                time.sleep(0.05)
+                return super().read(16)
+        real = cm.fetch_pack
+        with mock.patch.object(cm, 'fetch_pack', lambda code, entry, **k: real(
+                code, entry, opener=lambda url: Slow(self.zip), **k)):
+            cm.packs.download('fr')
+            self.assertEqual(cm.packs.state('fr')['state'], 'downloading')
+            cm.packs.cancel('fr')
+            self.wait('fr', 'missing')
+        self.assertEqual(os.listdir(self.root), [])                    # (nothing left behind)
+
+    def test_uninstalled_the_booth_lets_go(self):
+        cm.fetch_pack('fr', self.entry, opener=self.opener(self.zip))
+        b = cm.Booth(cm.Bank('fr'), FakePlayer(), None, clock=lambda: 0.0)
+        with mock.patch.object(cm, '_booth', b):
+            self.assertTrue(cm.packs.uninstall('fr'))
+            self.wait('fr', 'missing')
+            self.assertFalse(b.bank)                                    # (its lines dropped)
+            self.assertFalse(os.path.exists(os.path.join(self.root, 'fr')))
+            self.assertFalse(cm.packs.uninstall('fr'))                  # (gone: nothing to do)
+
+    def test_update_replaces_it(self):
+        cm.fetch_pack('fr', self.entry, opener=self.opener(self.zip))
+        cm.packs._manifest = {'fr': dict(self.entry, version='v2')}
+        with self.real_fetch():
+            self.assertTrue(cm.packs.download('fr'))
+            self.wait('fr', 'ready')
+        self.assertEqual(cm.pack_version('fr'), 'v2')
+        self.assertEqual(sorted(os.listdir(self.root)), ['fr'])
 
     def test_a_damaged_download_isnt_used(self):
         with self.assertRaises(ValueError):
             cm.fetch_pack('fr', self.entry, opener=self.opener(self.zip[:-5] + b'xxxxx'))
         self.assertIsNone(cm.bank_folder('fr'))
         self.assertEqual(os.listdir(self.root), [])                    # (nothing left behind)
+
+    def test_a_failed_download_said_and_tried_again_on_the_button(self):
+        with mock.patch.object(cm, 'fetch_pack', side_effect=OSError('no internet')):
+            cm.packs.download('fr')
+            self.wait('fr', 'failed')
+        self.assertEqual(cm.packs.state('fr')['error'], 'no internet')
+        with mock.patch.object(threading_mod(), 'Thread') as t:
+            self.assertTrue(cm.packs.download('fr'))
+            t.assert_called_once()
 
     def test_a_pack_with_unsafe_paths_is_refused(self):
         import hashlib
@@ -903,51 +973,6 @@ class LanguagePacks(unittest.TestCase):
         with self.assertRaises(ValueError):
             cm.fetch_pack('fr', entry, opener=self.opener(data))
         self.assertFalse(os.path.exists(os.path.join(os.path.dirname(self.root), 'evil.txt')))
-
-    def test_english_until_the_apps_language_is_here(self):
-        from acr_daily import i18n
-        real = cm.fetch_pack
-        with mock.patch.object(i18n, 'lang', lambda: 'fr'), \
-                mock.patch.object(cm, 'fetch_pack', lambda code, entry, progress=None: real(
-                    code, entry, progress=progress, opener=self.opener(self.zip))):
-            self.assertEqual(cm.lang_of_app(), 'en')                   # (started fetching: English meanwhile)
-            for _k in range(100):
-                if cm.packs.state('fr')['state'] == 'ready':
-                    break
-                time.sleep(0.05)
-            self.assertEqual(cm.lang_of_app(), 'fr')
-            self.assertIn('ready', cm.pack_note('fr'))
-        with mock.patch.object(i18n, 'lang', lambda: 'pl'):           # (no pack for it: English, nothing fetched)
-            self.assertEqual(cm.lang_of_app(), 'en')
-        self.assertIsNone(cm.pack_note('en'))
-
-    def test_english_is_a_pack_too(self):
-        import shutil
-        shutil.rmtree(os.path.join(self.shipped, 'en'))                 # (nothing shipped: English downloaded)
-        cm.packs._manifest = {'en': dict(self.entry, file='en-v1.zip')}
-        from acr_daily import i18n
-        with mock.patch.object(i18n, 'lang', lambda: 'en'), \
-                mock.patch.object(threading_mod(), 'Thread') as t:
-            self.assertEqual(cm.lang_of_app(), 'en')
-            self.assertTrue(t.called)                                   # (fetching)
-            self.assertIn('downloading', cm.pack_note('en'))
-        cm.fetch_pack('en', cm.packs.manifest()['en'], opener=self.opener(self.zip))
-        cm.packs.jobs.pop('en', None)
-        self.assertEqual(cm.bank_folder('en'), os.path.join(self.root, 'en'))
-        self.assertIsNone(cm.pack_note('en'))                           # (here: nothing to say)
-        b = cm.Booth(cm.Bank('xx', folder=tempfile.mkdtemp()), FakePlayer(), None, clock=lambda: 0.0)
-        b.bank.lang = 'en'
-        with mock.patch.object(cm, '_booth', b), mock.patch.object(i18n, 'lang', lambda: 'en'):
-            self.assertTrue(cm.booth().bank)                            # (the pack arrived: its lines now)
-
-    def test_a_failed_download_tried_again_later(self):
-        cm.packs.jobs['fr'] = {'state': 'failed', 'at': 1000.0, 'error': 'no internet'}
-        self.assertIn("couldn't download", cm.pack_note('fr').lower())
-        with mock.patch.object(threading_mod(), 'Thread') as t:
-            cm.packs.ensure('fr', now=1100.0)
-            t.assert_not_called()
-            cm.packs.ensure('fr', now=1000.0 + cm.PACK_RETRY_S + 1)
-            t.assert_called_once()
 
 
 def threading_mod():

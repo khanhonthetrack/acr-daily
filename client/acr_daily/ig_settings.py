@@ -99,22 +99,57 @@ def commentary_panel(a):
     o = commentator.opts(a.s)
     # (on or off, nothing else: the user, 1 Dec 2026, "In settings just have settings to turn off or on commentary. Dont
     # make it complicated with banter etc."; music, volume, chats and team radio keep their defaults)
-    # (the language picked here, downloaded when picked: the user, 2 Dec 2026, "Make some way for user to pick commentary
-    # (and thus download)"; David, Ava and Jimmie in every language)
-    langs = [('auto', _('APP LANGUAGE'))]
+    # (each language downloaded or uninstalled here by the player, never by itself: the user, 5 Dec 2026, "It cant just
+    # download on the spot. Maybe in settings a player can choose commentary and decide if they need to download or
+    # uninstall")
+    note = commentator.pack_note(a.s)
+    return panel(_('Commentary'),
+                 setting(_('Commentators in WATCH'),
+                         _('Two commentators call the stage while you watch TV, with a reporter out on the stage.'),
+                         switch('comm_on', o['on'])),
+                 setting(_('Languages'), _('Download the ones you want, then USE one. Each takes space on this PC; '
+                                           'UNINSTALL frees it.'),
+                         under=col(txt(note, 15, 'bold', ACC, wrap=True, pad=[0, 0, 0, 8]) if note else None,
+                                   *language_rows(a))))
+
+
+def language_rows(a):
+    """A row per commentary language: its name, how it stands (in use, downloaded, its size, downloading...), its
+    buttons (USE, DOWNLOAD / UPDATE / CANCEL, UNINSTALL)."""
+    from . import commentator
+    using = commentator.lang_of_app(a.s) if commentator.bank_folder(commentator.lang_of_app(a.s)) else None
+    rows = []
     for code, name in commentator.LANG_NAMES.items():
         entry = commentator.packs.manifest().get(code)
-        if entry is None and commentator.bank_folder(code) is None:
+        st = commentator.packs.state(code)
+        state = st['state']
+        if entry is None and state != 'shipped':
             continue                                   # (not recorded yet: not offered)
-        ready = commentator.bank_folder(code) is not None
-        langs.append((code, name if ready or not entry else '%s · %d MB' % (name, round(entry['size'] / 1e6))))
-    return panel(_('Commentary'),
-                 setting(_('Commentators in WATCH'), ' '.join(x for x in (
-                     _('David and Ava call the stage while you watch TV, with Jimmie out on the stage.'),
-                     commentator.pack_note(s=a.s)) if x),   # (its download, said: commentator.packs)
-                         switch('comm_on', o['on'])),
-                 setting(_('Language'), _('Downloaded the first time you pick it. Until then: English.'),
-                         under=choices('comm_lang', langs, o['lang'], per_row=4)))
+        mb = round(entry['size'] / 1e6) if entry else 0
+        here = state in ('shipped', 'ready', 'update')
+        words = {'shipped': _('Downloaded'),
+                 'ready': _('Downloaded · %d MB') % mb,
+                 'update': _('Downloaded · a newer one is out (%d MB)') % mb,
+                 'missing': _('%d MB') % mb,
+                 'downloading': _('Downloading %d%% of %d MB') % (int(100 * (st.get('progress') or 0)), mb),
+                 'removing': _('Uninstalling…'),
+                 'failed': _("Couldn't: %s") % (st.get('error') or '?')}.get(state, '')
+        if code == using:
+            words = _('IN USE') + ' · ' + words
+        buttons = []
+        if here and code != using:
+            buttons.append(choice('comm_use', code, _('USE'), False))
+        if state in ('missing', 'failed', 'update'):
+            buttons.append(choice('comm_get', code, _('UPDATE') if state == 'update' else _('DOWNLOAD'), False, GOOD))
+        if state == 'downloading':
+            buttons.append(choice('comm_cancel', code, _('CANCEL'), False))
+        if state in ('ready', 'update') or state == 'failed' and commentator.pack_version(code):
+            buttons.append(choice('comm_remove', code, _('UNINSTALL'), False, SOFT))
+        rows.append(row(size(txt(name, 17, 'bold', WHITE if code == using else SOFT), w=150, va='c'),
+                        txt(words, 15, 'medium', GOOD if code == using else FG2, wrap=True, va='c', fill=1),
+                        *[x for i, b in enumerate(buttons) for x in ((sp(6),) if i else ()) + (b,)],
+                        va='c', pad=[0, 0 if not rows else 8, 0, 0]))
+    return rows
 
 
 def motion_panel(a):
@@ -410,12 +445,26 @@ def click(ig, action, arg):
         else:
             r['send'] = 'ask' if arg == 'ask' else 'auto'
         a.save_settings()
-    elif action in ('comm_on', 'comm_music', 'comm_vol', 'comm_banter', 'comm_radio', 'comm_lang'):   # (WATCH's commentators)
+    elif action in ('comm_get', 'comm_cancel', 'comm_remove'):   # (a commentary language's pack: commentator.packs)
         from . import commentator
+        if arg not in commentator.LANG_NAMES:
+            return
+        if action == 'comm_get':                     # (downloading one = wanting it: USE'd once it is here)
+            if commentator.packs.download(arg):
+                a.s.setdefault('commentary', {})['lang'] = arg
+                a.save_settings()
+        elif action == 'comm_cancel':
+            commentator.packs.cancel(arg)
+        else:
+            name = commentator.LANG_NAMES[arg].title()
+            ig.ask(_('Uninstall %s?') % name, [_('Its commentary is removed from this PC. You can download it '
+                                                 'again later.')], _('UNINSTALL'),
+                   lambda: commentator.packs.uninstall(arg), _('KEEP'))
+    elif action in ('comm_on', 'comm_music', 'comm_vol', 'comm_banter', 'comm_radio', 'comm_lang', 'comm_use'):
+        from . import commentator                    # (WATCH's commentators)
         c = a.s.setdefault('commentary', {})
-        if action == 'comm_lang':                    # (its pack fetched now; the booth takes it once it is here)
+        if action in ('comm_lang', 'comm_use'):      # (nothing downloaded from here: DOWNLOAD does that)
             c['lang'] = arg if arg in commentator.LANG_NAMES else 'auto'
-            commentator.packs.ensure(commentator.wanted_lang(a.s))
         elif action == 'comm_vol':
             c['volume'] = max(0, min(100, int(arg)))
         elif action == 'comm_banter':
