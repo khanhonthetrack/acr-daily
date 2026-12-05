@@ -274,6 +274,16 @@ class Legs(TempDirs):
         ev['entry'] = running(1)                                       # (on leg 1: the same save is leg 1's)
         self.assertEqual(leagues.rally_state(fake_save(saved, done=1), ev)[1]['leg'], 0)
 
+    def test_legs_alike_the_entry_past_them_is_the_last_one_driven(self):
+        # (event 315, 5 Dec 2026: SS5's leg read as SS2's once the entry was on SS6's leg)
+        ev = event(1, [A_IDS[0]] * 6 + [A_IDS[1]] * 3, days=list(range(9)), entry=running(6))
+        ev['rules'] = {}
+        self.assertEqual(leagues.legs(ev), [(0, 3), (3, 6), (6, 9)])
+        stages = rw.read_weekend(fake_save(as_saved(leagues.calendar(ev, 1))))['stages']
+        self.assertEqual(leagues.leg_in(stages, ev, prefer=2), 1)
+        self.assertEqual(leagues.leg_in(stages, ev, prefer=0), 0)
+        self.assertEqual(leagues.leg_in(stages, ev), 0)
+
     def test_a_rally_in_the_old_split_goes_on_in_it(self):
         """0.1.5.39 to 0.1.7 split a rally over 9 stages (event 71: 6 + 6 over 2 days) into "1 day" rallies in the
         game. One the game holds in that split is driven on in it to its end; anything new is set up whole."""

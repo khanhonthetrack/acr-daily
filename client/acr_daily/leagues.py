@@ -194,11 +194,16 @@ def starts_mid_day(ev, leg, start=None):
 def leg_in(stages, ev, prefer=None, split=None):
     """The event's leg a calendar from the save (rallyweekend stages) is: the same stages, in order, on the same days.
     -> its index, or None. Legs alike (the same stages on the same days: an event driving one loop each leg) can't be
-    told apart from the save: `prefer` (the leg the entry is on), if it is one of them, else the first."""
+    told apart from the save: `prefer` (the leg the entry is on), if it is one of them, else the nearest before it (the
+    leg just driven: its rally stays in the game until the next one is set up; event 315, 5 Dec 2026: SS5's one-stage leg
+    read as SS2's, the same stage on the same day), else the first."""
     have = [(s['stage'].lower(), s['day']) for s in stages]
     alike = [i for i in range(len(legs(ev, split)))
              if have == [(str(c['stage']).lower(), c['day']) for c in calendar(ev, i, split)]]
-    return prefer if prefer in alike else (alike[0] if alike else None)
+    if prefer in alike:
+        return prefer
+    before = [i for i in alike if prefer is not None and i < prefer]
+    return before[-1] if before else (alike[0] if alike else None)
 
 
 def find_leg(stages, ev):

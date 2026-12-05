@@ -36,6 +36,14 @@ class Restart(unittest.TestCase):
         self.assertIsNone(self.run['sent'])                                        # (left behind for good)
         self.assertFalse(self.look(frame('Monte Carlo Sommet de Turini', 1500)))
 
+    def test_the_end_of_a_leg_driven_again_is_no_dnf(self):
+        # (event 315, 5 Dec 2026: SS5 a leg of its own, the game's button on its results screen loaded it again)
+        self.run['sent']['legEnd'] = True
+        self.assertFalse(self.look(frame('Monte Carlo Sommet de Turini', 1500)))
+        self.ui._league_failed.assert_not_called()
+        self.assertEqual(self.run['no'], 2)                                        # (still on to the next leg)
+        self.assertIsNone(self.run['sent'])
+
     def test_nothing_sent_nothing_judged(self):
         self.run['sent'] = None
         self.assertFalse(self.look(frame('Monte Carlo Sommet de Turini', 1500)))

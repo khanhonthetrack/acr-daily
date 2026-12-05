@@ -1472,6 +1472,15 @@ class LeaguesUI:
         if not (0 < f.clock_ms < s['clock'] - 2000):
             return False                           # (still on its results screen: the clock stopped at the finish)
         run['sent'] = None
+        if s.get('legEnd'):
+            # the last stage of the game's rally (a leg of a long or several-place event, leagues.legs): the game's own
+            # button on its results screen loads that stage again (MicheleDalDosso, event 315, 5 Dec 2026: NEXT STAGE
+            # after SS5, the end of a one-stage leg, then a DNF for a restart he never made). Nothing to leave behind
+            # there: the next leg's car is the one at that counted finish (entry.damage, kept_car) or a fresh one on a
+            # new day. Not counted, the entry goes on: CONTINUE on the event sets the next leg up.
+            waiting.note('%s: SS%d, the end of its leg, started again in the game: not counted, no DNF' % (
+                run['ev'].get('name'), s['k'] + 1))
+            return False
         run['no'] = s['k']                         # (the DNF on the stage restarted)
         waiting.note('%s: SS%d started again after its time was sent: DNF' % (run['ev'].get('name'), s['k'] + 1))
         self._league_failed(run, said("SS%d restarted after its finish: a restart doesn't count, the entry ends", s['k'] + 1))
@@ -2013,7 +2022,7 @@ class LeaguesUI:
             # (its time sent at the finish line: the stage started again from its results screen before the next is a
             # restart to leave its damage behind, a DNF: _league_restarted)
             run['sent'] = {'k': k, 'track': ev['stages'][k].get('track'), 'clock': r.get('clockMs') or 0,
-                           'next': ev['stages'][k + 1].get('track')}
+                           'next': ev['stages'][k + 1].get('track'), 'legEnd': leagues.leg_starts(ev, k + 1)}
             if leagues.leg_starts(ev, k + 1):      # a long event: its leg over in the game, the next one set up by CONTINUE
                 leg = leagues.leg_of(ev, k + 1) + 1
                 run['new_leg'] = leg
