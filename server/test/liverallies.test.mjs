@@ -158,21 +158,21 @@ test('turns: the top-ranked first, 20 s each; a start passes the turn on at once
   assert.deepEqual(v.queues[0].map((q) => [q.name, q.state, q.turnAt && q.turnAt - t0]),
     [['Cat', 'driving', 0], ['Ben', 'turn', 1200], ['Ann', 'waiting', null]]);
   assert.deepEqual([v.me.next.state, v.me.next.turnAt, v.me.next.deadline], ['turn', t0 + 1200, t0 + 21200]);
-  // Ann starts on red (08:05:04.8, Ben's turn): nothing yet; Ben starts at 08:05:09, her turn then: 4.2 s jumped, 5 s
+  // Ann starts on red (08:05:04.8, Ben's turn): nothing yet; Ben starts at 08:05:09, her turn then: 4.2 s jumped, exact
   await start(f, id, ANN, t0 + 5000, t0 + 4800);
   v = (await live(f, S(), ANN, t0 + 6000)).body;
   assert.deepEqual(v.queues[0].map((q) => [q.name, q.state, q.penaltyMs]), [['Cat', 'driving', 0], ['Ben', 'turn', 0], ['Ann', 'driving', 0]]);
   await start(f, id, BEN, t0 + 9500, t0 + 9000);
   v = (await live(f, S(), ANN, t0 + 10000)).body;
-  assert.deepEqual(v.queues[0].map((q) => [q.name, q.state, q.penaltyMs]), [['Cat', 'driving', 0], ['Ben', 'driving', 0], ['Ann', 'driving', 5000]]);
+  assert.deepEqual(v.queues[0].map((q) => [q.name, q.state, q.penaltyMs]), [['Cat', 'driving', 0], ['Ben', 'driving', 0], ['Ann', 'driving', 4200]]);
   assert.equal(v.me.next, null);
   const pen = f.db.prepare('SELECT * FROM league_penalties WHERE event_id = ?').all(id);
-  assert.deepEqual(pen.map((p) => [p.steam_id, p.stage_no, p.ms, p.by]), [[ANN, 0, 5000, 'acr-daily']]);
-  assert.match(pen[0].reason, /jump start: SS1 started 5 s before the turn/);
+  assert.deepEqual(pen.map((p) => [p.steam_id, p.stage_no, p.ms, p.by]), [[ANN, 0, 4200, 'acr-daily']]);
+  assert.match(pen[0].reason, /jump start: SS1 started 4\.200 s before the turn/);
   // in the standings: on the stage, as a steward's penalty
   await league(f, `/api/events/${id}/stage`, ANN, t0 + 7 * MIN, { no: 0, timeMs: 360000, penaltyMs: 0 });
   const row = (await live(f, S(), ANN, t0 + 7 * MIN)).body.standings.find((r) => r.steamId === ANN);
-  assert.deepEqual([row.stages[0].stewardMs, row.stages[0].totalMs], [5000, 365000]);
+  assert.deepEqual([row.stages[0].stewardMs, row.stages[0].totalMs], [4200, 364200]);
   // the same start sent again (the app's queue retried), and more looks: no second penalty
   await start(f, id, ANN, t0 + 25000, t0 + 4800);
   await live(f, S(), CAT, t0 + 26000);

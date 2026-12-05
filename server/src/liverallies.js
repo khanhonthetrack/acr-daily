@@ -463,7 +463,8 @@ export function turnsOf(input, first, now, stage = 0, opt = null) {
   }
   for (const r of rows) {                              // the starts before their turns, now they came
     if (r.turn_at != null && r.started != null && r.started < r.turn_at - T.earlyMs && !r.penalty_ms) {
-      r.penalty_ms = Math.ceil((r.turn_at - r.started) / 1000) * 1000;
+      // (exact to the millisecond, not rounded up to the second: the user, 5 Dec 2026, "Jump starts should also be exact")
+      r.penalty_ms = Math.max(1, Math.round(r.turn_at - r.started));
       ops.push({ op: 'jump', row: r, ms: r.penalty_ms });
     } else if (r.turn_at != null && r.started != null && r.started > r.turn_at + turnMs && !r.penalty_ms) {
       // a start after its turn ended, still counted in it (LIVE.lateMs, liveStarted): the seconds late added (the user,
@@ -544,7 +545,7 @@ export async function settle(env, ev, now) {
           SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7 WHERE NOT EXISTS (SELECT 1 FROM league_penalties WHERE event_id = ?1 AND steam_id = ?2
             AND stage_no = ?3 AND by = ?6)`).bind(ev.id, o.row.steam_id, no, o.ms,
           o.late ? `late start: SS${no + 1} started ${(o.ms / 1000).toFixed(3)} s after the turn ended`
-            : `jump start: SS${no + 1} started ${o.ms / 1000} s before the turn`, OFFICIAL_OWNER.id, now));
+            : `jump start: SS${no + 1} started ${(o.ms / 1000).toFixed(3)} s before the turn`, OFFICIAL_OWNER.id, now));
       }
       if (stmts.length + add.length > LIVE.writes) { full = true; break; }
       stmts.push(...add);
