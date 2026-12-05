@@ -134,6 +134,7 @@ table.phone tr.me td.pos,table.phone tr.me td.drv{background:#2A0A0E}
 table.phone td.tot small.why{max-width:none;min-width:8.5em}
 table.wide .stk{position:sticky;z-index:1;background:var(--bg)}table.wide tr.me .stk{background:#2A0A0E}
 table.wide .stk.last{box-shadow:inset -1px 0 0 var(--line2)}
+table.wide .tg{padding-left:28px;padding-right:4px}table.wide .tg.gp{padding-right:28px;box-shadow:inset -1px 0 0 var(--line)}
 table{border-collapse:collapse;width:100%;font-feature-settings:'tnum'}
 th{font:600 11px/1 Barlow,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3);padding:8px 10px 10px 0;text-align:left;white-space:nowrap;border-bottom:1px solid var(--line2)}
 th.r,td.r{text-align:right}
@@ -1077,7 +1078,9 @@ export function eventPage(id, env, meta = {}) {
     // a wider screen: Pos, Driver and Car stay at the left while the stages scroll by, Total and Gap right after them (a
     // player, 5 Dec 2026: "almost impossible to good check a more then 11 stages result table while keeping the overview")
     var phone=NARROW.matches;t.className=phone?'phone':'wide';
-    function row(tr,c){if(!phone)[c.pos,c.drv,c.car].forEach(function(x,i,a){if(x){x.classList.add('stk');if(i===a.length-1||!a[i+1])x.classList.add('last')}});
+    // (Total and Gap with room either side, a line after Gap: "it feels a bit cramped", the same player, 5 Dec 2026)
+    function row(tr,c){if(!phone){if(c.tot)c.tot.classList.add('tg');if(c.gp)c.gp.classList.add('tg','gp')}
+      if(!phone)[c.pos,c.drv,c.car].forEach(function(x,i,a){if(x){x.classList.add('stk');if(i===a.length-1||!a[i+1])x.classList.add('last')}});
       (phone?[c.pos,c.drv,c.tot,c.gp,c.car].concat(c.ss):[c.pos,c.drv,c.car,c.tot,c.gp].concat(c.ss)).forEach(function(x){if(x)tr.appendChild(x)})}
     var h=el('tr');row(h,{pos:el('th',null,${tq('Pos')}),drv:el('th',null,e.crew?${tq('Driver / co-driver')}:${tq('Driver')}),car:e.car?null:el('th',null,${tq('Car')}),
       ss:e.stages.map(function(s){var th=el('th','r','SS'+s.no);th.title=s.name||'';return th}),tot:el('th','r',${tq('Total')}),gp:el('th','r',${tq('Gap')})});t.appendChild(h);
