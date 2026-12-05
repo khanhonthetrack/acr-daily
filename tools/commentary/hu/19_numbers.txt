@@ -1806,3 +1806,9404 @@ negyvenkilenc
 
 ## nc_c59 | colour | normal
 ötvenkilenc
+
+# Times and gaps said as whole phrases (say_clips).
+
+## nl_ts1_0 | lead | normal
+kerek egy perc
+
+## nc_ts1_0 | colour | normal
+kerek egy perc
+
+## nl_ts1_1 | lead | normal
+egy perc egy
+
+## nc_ts1_1 | colour | normal
+egy perc egy
+
+## nl_ts1_2 | lead | normal
+egy perc kettő
+
+## nc_ts1_2 | colour | normal
+egy perc kettő
+
+## nl_ts1_3 | lead | normal
+egy perc három
+
+## nc_ts1_3 | colour | normal
+egy perc három
+
+## nl_ts1_4 | lead | normal
+egy perc négy
+
+## nc_ts1_4 | colour | normal
+egy perc négy
+
+## nl_ts1_5 | lead | normal
+egy perc öt
+
+## nc_ts1_5 | colour | normal
+egy perc öt
+
+## nl_ts1_6 | lead | normal
+egy perc hat
+
+## nc_ts1_6 | colour | normal
+egy perc hat
+
+## nl_ts1_7 | lead | normal
+egy perc hét
+
+## nc_ts1_7 | colour | normal
+egy perc hét
+
+## nl_ts1_8 | lead | normal
+egy perc nyolc
+
+## nc_ts1_8 | colour | normal
+egy perc nyolc
+
+## nl_ts1_9 | lead | normal
+egy perc kilenc
+
+## nc_ts1_9 | colour | normal
+egy perc kilenc
+
+## nl_ts1_10 | lead | normal
+egy tíz
+
+## nc_ts1_10 | colour | normal
+egy tíz
+
+## nl_ts1_11 | lead | normal
+egy tizenegy
+
+## nc_ts1_11 | colour | normal
+egy tizenegy
+
+## nl_ts1_12 | lead | normal
+egy tizenkettő
+
+## nc_ts1_12 | colour | normal
+egy tizenkettő
+
+## nl_ts1_13 | lead | normal
+egy tizenhárom
+
+## nc_ts1_13 | colour | normal
+egy tizenhárom
+
+## nl_ts1_14 | lead | normal
+egy tizennégy
+
+## nc_ts1_14 | colour | normal
+egy tizennégy
+
+## nl_ts1_15 | lead | normal
+egy tizenöt
+
+## nc_ts1_15 | colour | normal
+egy tizenöt
+
+## nl_ts1_16 | lead | normal
+egy tizenhat
+
+## nc_ts1_16 | colour | normal
+egy tizenhat
+
+## nl_ts1_17 | lead | normal
+egy tizenhét
+
+## nc_ts1_17 | colour | normal
+egy tizenhét
+
+## nl_ts1_18 | lead | normal
+egy tizennyolc
+
+## nc_ts1_18 | colour | normal
+egy tizennyolc
+
+## nl_ts1_19 | lead | normal
+egy tizenkilenc
+
+## nc_ts1_19 | colour | normal
+egy tizenkilenc
+
+## nl_ts1_20 | lead | normal
+egy húsz
+
+## nc_ts1_20 | colour | normal
+egy húsz
+
+## nl_ts1_21 | lead | normal
+egy huszonegy
+
+## nc_ts1_21 | colour | normal
+egy huszonegy
+
+## nl_ts1_22 | lead | normal
+egy huszonkettő
+
+## nc_ts1_22 | colour | normal
+egy huszonkettő
+
+## nl_ts1_23 | lead | normal
+egy huszonhárom
+
+## nc_ts1_23 | colour | normal
+egy huszonhárom
+
+## nl_ts1_24 | lead | normal
+egy huszonnégy
+
+## nc_ts1_24 | colour | normal
+egy huszonnégy
+
+## nl_ts1_25 | lead | normal
+egy huszonöt
+
+## nc_ts1_25 | colour | normal
+egy huszonöt
+
+## nl_ts1_26 | lead | normal
+egy huszonhat
+
+## nc_ts1_26 | colour | normal
+egy huszonhat
+
+## nl_ts1_27 | lead | normal
+egy huszonhét
+
+## nc_ts1_27 | colour | normal
+egy huszonhét
+
+## nl_ts1_28 | lead | normal
+egy huszonnyolc
+
+## nc_ts1_28 | colour | normal
+egy huszonnyolc
+
+## nl_ts1_29 | lead | normal
+egy huszonkilenc
+
+## nc_ts1_29 | colour | normal
+egy huszonkilenc
+
+## nl_ts1_30 | lead | normal
+egy harminc
+
+## nc_ts1_30 | colour | normal
+egy harminc
+
+## nl_ts1_31 | lead | normal
+egy harmincegy
+
+## nc_ts1_31 | colour | normal
+egy harmincegy
+
+## nl_ts1_32 | lead | normal
+egy harminckettő
+
+## nc_ts1_32 | colour | normal
+egy harminckettő
+
+## nl_ts1_33 | lead | normal
+egy harminchárom
+
+## nc_ts1_33 | colour | normal
+egy harminchárom
+
+## nl_ts1_34 | lead | normal
+egy harmincnégy
+
+## nc_ts1_34 | colour | normal
+egy harmincnégy
+
+## nl_ts1_35 | lead | normal
+egy harmincöt
+
+## nc_ts1_35 | colour | normal
+egy harmincöt
+
+## nl_ts1_36 | lead | normal
+egy harminchat
+
+## nc_ts1_36 | colour | normal
+egy harminchat
+
+## nl_ts1_37 | lead | normal
+egy harminchét
+
+## nc_ts1_37 | colour | normal
+egy harminchét
+
+## nl_ts1_38 | lead | normal
+egy harmincnyolc
+
+## nc_ts1_38 | colour | normal
+egy harmincnyolc
+
+## nl_ts1_39 | lead | normal
+egy harminckilenc
+
+## nc_ts1_39 | colour | normal
+egy harminckilenc
+
+## nl_ts1_40 | lead | normal
+egy negyven
+
+## nc_ts1_40 | colour | normal
+egy negyven
+
+## nl_ts1_41 | lead | normal
+egy negyvenegy
+
+## nc_ts1_41 | colour | normal
+egy negyvenegy
+
+## nl_ts1_42 | lead | normal
+egy negyvenkettő
+
+## nc_ts1_42 | colour | normal
+egy negyvenkettő
+
+## nl_ts1_43 | lead | normal
+egy negyvenhárom
+
+## nc_ts1_43 | colour | normal
+egy negyvenhárom
+
+## nl_ts1_44 | lead | normal
+egy negyvennégy
+
+## nc_ts1_44 | colour | normal
+egy negyvennégy
+
+## nl_ts1_45 | lead | normal
+egy negyvenöt
+
+## nc_ts1_45 | colour | normal
+egy negyvenöt
+
+## nl_ts1_46 | lead | normal
+egy negyvenhat
+
+## nc_ts1_46 | colour | normal
+egy negyvenhat
+
+## nl_ts1_47 | lead | normal
+egy negyvenhét
+
+## nc_ts1_47 | colour | normal
+egy negyvenhét
+
+## nl_ts1_48 | lead | normal
+egy negyvennyolc
+
+## nc_ts1_48 | colour | normal
+egy negyvennyolc
+
+## nl_ts1_49 | lead | normal
+egy negyvenkilenc
+
+## nc_ts1_49 | colour | normal
+egy negyvenkilenc
+
+## nl_ts1_50 | lead | normal
+egy ötven
+
+## nc_ts1_50 | colour | normal
+egy ötven
+
+## nl_ts1_51 | lead | normal
+egy ötvenegy
+
+## nc_ts1_51 | colour | normal
+egy ötvenegy
+
+## nl_ts1_52 | lead | normal
+egy ötvenkettő
+
+## nc_ts1_52 | colour | normal
+egy ötvenkettő
+
+## nl_ts1_53 | lead | normal
+egy ötvenhárom
+
+## nc_ts1_53 | colour | normal
+egy ötvenhárom
+
+## nl_ts1_54 | lead | normal
+egy ötvennégy
+
+## nc_ts1_54 | colour | normal
+egy ötvennégy
+
+## nl_ts1_55 | lead | normal
+egy ötvenöt
+
+## nc_ts1_55 | colour | normal
+egy ötvenöt
+
+## nl_ts1_56 | lead | normal
+egy ötvenhat
+
+## nc_ts1_56 | colour | normal
+egy ötvenhat
+
+## nl_ts1_57 | lead | normal
+egy ötvenhét
+
+## nc_ts1_57 | colour | normal
+egy ötvenhét
+
+## nl_ts1_58 | lead | normal
+egy ötvennyolc
+
+## nc_ts1_58 | colour | normal
+egy ötvennyolc
+
+## nl_ts1_59 | lead | normal
+egy ötvenkilenc
+
+## nc_ts1_59 | colour | normal
+egy ötvenkilenc
+
+## nl_ts2_0 | lead | normal
+kerek két perc
+
+## nc_ts2_0 | colour | normal
+kerek két perc
+
+## nl_ts2_1 | lead | normal
+két perc egy
+
+## nc_ts2_1 | colour | normal
+két perc egy
+
+## nl_ts2_2 | lead | normal
+két perc kettő
+
+## nc_ts2_2 | colour | normal
+két perc kettő
+
+## nl_ts2_3 | lead | normal
+két perc három
+
+## nc_ts2_3 | colour | normal
+két perc három
+
+## nl_ts2_4 | lead | normal
+két perc négy
+
+## nc_ts2_4 | colour | normal
+két perc négy
+
+## nl_ts2_5 | lead | normal
+két perc öt
+
+## nc_ts2_5 | colour | normal
+két perc öt
+
+## nl_ts2_6 | lead | normal
+két perc hat
+
+## nc_ts2_6 | colour | normal
+két perc hat
+
+## nl_ts2_7 | lead | normal
+két perc hét
+
+## nc_ts2_7 | colour | normal
+két perc hét
+
+## nl_ts2_8 | lead | normal
+két perc nyolc
+
+## nc_ts2_8 | colour | normal
+két perc nyolc
+
+## nl_ts2_9 | lead | normal
+két perc kilenc
+
+## nc_ts2_9 | colour | normal
+két perc kilenc
+
+## nl_ts2_10 | lead | normal
+kettő tíz
+
+## nc_ts2_10 | colour | normal
+kettő tíz
+
+## nl_ts2_11 | lead | normal
+kettő tizenegy
+
+## nc_ts2_11 | colour | normal
+kettő tizenegy
+
+## nl_ts2_12 | lead | normal
+kettő tizenkettő
+
+## nc_ts2_12 | colour | normal
+kettő tizenkettő
+
+## nl_ts2_13 | lead | normal
+kettő tizenhárom
+
+## nc_ts2_13 | colour | normal
+kettő tizenhárom
+
+## nl_ts2_14 | lead | normal
+kettő tizennégy
+
+## nc_ts2_14 | colour | normal
+kettő tizennégy
+
+## nl_ts2_15 | lead | normal
+kettő tizenöt
+
+## nc_ts2_15 | colour | normal
+kettő tizenöt
+
+## nl_ts2_16 | lead | normal
+kettő tizenhat
+
+## nc_ts2_16 | colour | normal
+kettő tizenhat
+
+## nl_ts2_17 | lead | normal
+kettő tizenhét
+
+## nc_ts2_17 | colour | normal
+kettő tizenhét
+
+## nl_ts2_18 | lead | normal
+kettő tizennyolc
+
+## nc_ts2_18 | colour | normal
+kettő tizennyolc
+
+## nl_ts2_19 | lead | normal
+kettő tizenkilenc
+
+## nc_ts2_19 | colour | normal
+kettő tizenkilenc
+
+## nl_ts2_20 | lead | normal
+kettő húsz
+
+## nc_ts2_20 | colour | normal
+kettő húsz
+
+## nl_ts2_21 | lead | normal
+kettő huszonegy
+
+## nc_ts2_21 | colour | normal
+kettő huszonegy
+
+## nl_ts2_22 | lead | normal
+kettő huszonkettő
+
+## nc_ts2_22 | colour | normal
+kettő huszonkettő
+
+## nl_ts2_23 | lead | normal
+kettő huszonhárom
+
+## nc_ts2_23 | colour | normal
+kettő huszonhárom
+
+## nl_ts2_24 | lead | normal
+kettő huszonnégy
+
+## nc_ts2_24 | colour | normal
+kettő huszonnégy
+
+## nl_ts2_25 | lead | normal
+kettő huszonöt
+
+## nc_ts2_25 | colour | normal
+kettő huszonöt
+
+## nl_ts2_26 | lead | normal
+kettő huszonhat
+
+## nc_ts2_26 | colour | normal
+kettő huszonhat
+
+## nl_ts2_27 | lead | normal
+kettő huszonhét
+
+## nc_ts2_27 | colour | normal
+kettő huszonhét
+
+## nl_ts2_28 | lead | normal
+kettő huszonnyolc
+
+## nc_ts2_28 | colour | normal
+kettő huszonnyolc
+
+## nl_ts2_29 | lead | normal
+kettő huszonkilenc
+
+## nc_ts2_29 | colour | normal
+kettő huszonkilenc
+
+## nl_ts2_30 | lead | normal
+kettő harminc
+
+## nc_ts2_30 | colour | normal
+kettő harminc
+
+## nl_ts2_31 | lead | normal
+kettő harmincegy
+
+## nc_ts2_31 | colour | normal
+kettő harmincegy
+
+## nl_ts2_32 | lead | normal
+kettő harminckettő
+
+## nc_ts2_32 | colour | normal
+kettő harminckettő
+
+## nl_ts2_33 | lead | normal
+kettő harminchárom
+
+## nc_ts2_33 | colour | normal
+kettő harminchárom
+
+## nl_ts2_34 | lead | normal
+kettő harmincnégy
+
+## nc_ts2_34 | colour | normal
+kettő harmincnégy
+
+## nl_ts2_35 | lead | normal
+kettő harmincöt
+
+## nc_ts2_35 | colour | normal
+kettő harmincöt
+
+## nl_ts2_36 | lead | normal
+kettő harminchat
+
+## nc_ts2_36 | colour | normal
+kettő harminchat
+
+## nl_ts2_37 | lead | normal
+kettő harminchét
+
+## nc_ts2_37 | colour | normal
+kettő harminchét
+
+## nl_ts2_38 | lead | normal
+kettő harmincnyolc
+
+## nc_ts2_38 | colour | normal
+kettő harmincnyolc
+
+## nl_ts2_39 | lead | normal
+kettő harminckilenc
+
+## nc_ts2_39 | colour | normal
+kettő harminckilenc
+
+## nl_ts2_40 | lead | normal
+kettő negyven
+
+## nc_ts2_40 | colour | normal
+kettő negyven
+
+## nl_ts2_41 | lead | normal
+kettő negyvenegy
+
+## nc_ts2_41 | colour | normal
+kettő negyvenegy
+
+## nl_ts2_42 | lead | normal
+kettő negyvenkettő
+
+## nc_ts2_42 | colour | normal
+kettő negyvenkettő
+
+## nl_ts2_43 | lead | normal
+kettő negyvenhárom
+
+## nc_ts2_43 | colour | normal
+kettő negyvenhárom
+
+## nl_ts2_44 | lead | normal
+kettő negyvennégy
+
+## nc_ts2_44 | colour | normal
+kettő negyvennégy
+
+## nl_ts2_45 | lead | normal
+kettő negyvenöt
+
+## nc_ts2_45 | colour | normal
+kettő negyvenöt
+
+## nl_ts2_46 | lead | normal
+kettő negyvenhat
+
+## nc_ts2_46 | colour | normal
+kettő negyvenhat
+
+## nl_ts2_47 | lead | normal
+kettő negyvenhét
+
+## nc_ts2_47 | colour | normal
+kettő negyvenhét
+
+## nl_ts2_48 | lead | normal
+kettő negyvennyolc
+
+## nc_ts2_48 | colour | normal
+kettő negyvennyolc
+
+## nl_ts2_49 | lead | normal
+kettő negyvenkilenc
+
+## nc_ts2_49 | colour | normal
+kettő negyvenkilenc
+
+## nl_ts2_50 | lead | normal
+kettő ötven
+
+## nc_ts2_50 | colour | normal
+kettő ötven
+
+## nl_ts2_51 | lead | normal
+kettő ötvenegy
+
+## nc_ts2_51 | colour | normal
+kettő ötvenegy
+
+## nl_ts2_52 | lead | normal
+kettő ötvenkettő
+
+## nc_ts2_52 | colour | normal
+kettő ötvenkettő
+
+## nl_ts2_53 | lead | normal
+kettő ötvenhárom
+
+## nc_ts2_53 | colour | normal
+kettő ötvenhárom
+
+## nl_ts2_54 | lead | normal
+kettő ötvennégy
+
+## nc_ts2_54 | colour | normal
+kettő ötvennégy
+
+## nl_ts2_55 | lead | normal
+kettő ötvenöt
+
+## nc_ts2_55 | colour | normal
+kettő ötvenöt
+
+## nl_ts2_56 | lead | normal
+kettő ötvenhat
+
+## nc_ts2_56 | colour | normal
+kettő ötvenhat
+
+## nl_ts2_57 | lead | normal
+kettő ötvenhét
+
+## nc_ts2_57 | colour | normal
+kettő ötvenhét
+
+## nl_ts2_58 | lead | normal
+kettő ötvennyolc
+
+## nc_ts2_58 | colour | normal
+kettő ötvennyolc
+
+## nl_ts2_59 | lead | normal
+kettő ötvenkilenc
+
+## nc_ts2_59 | colour | normal
+kettő ötvenkilenc
+
+## nl_ts3_0 | lead | normal
+kerek három perc
+
+## nc_ts3_0 | colour | normal
+kerek három perc
+
+## nl_ts3_1 | lead | normal
+három perc egy
+
+## nc_ts3_1 | colour | normal
+három perc egy
+
+## nl_ts3_2 | lead | normal
+három perc kettő
+
+## nc_ts3_2 | colour | normal
+három perc kettő
+
+## nl_ts3_3 | lead | normal
+három perc három
+
+## nc_ts3_3 | colour | normal
+három perc három
+
+## nl_ts3_4 | lead | normal
+három perc négy
+
+## nc_ts3_4 | colour | normal
+három perc négy
+
+## nl_ts3_5 | lead | normal
+három perc öt
+
+## nc_ts3_5 | colour | normal
+három perc öt
+
+## nl_ts3_6 | lead | normal
+három perc hat
+
+## nc_ts3_6 | colour | normal
+három perc hat
+
+## nl_ts3_7 | lead | normal
+három perc hét
+
+## nc_ts3_7 | colour | normal
+három perc hét
+
+## nl_ts3_8 | lead | normal
+három perc nyolc
+
+## nc_ts3_8 | colour | normal
+három perc nyolc
+
+## nl_ts3_9 | lead | normal
+három perc kilenc
+
+## nc_ts3_9 | colour | normal
+három perc kilenc
+
+## nl_ts3_10 | lead | normal
+három tíz
+
+## nc_ts3_10 | colour | normal
+három tíz
+
+## nl_ts3_11 | lead | normal
+három tizenegy
+
+## nc_ts3_11 | colour | normal
+három tizenegy
+
+## nl_ts3_12 | lead | normal
+három tizenkettő
+
+## nc_ts3_12 | colour | normal
+három tizenkettő
+
+## nl_ts3_13 | lead | normal
+három tizenhárom
+
+## nc_ts3_13 | colour | normal
+három tizenhárom
+
+## nl_ts3_14 | lead | normal
+három tizennégy
+
+## nc_ts3_14 | colour | normal
+három tizennégy
+
+## nl_ts3_15 | lead | normal
+három tizenöt
+
+## nc_ts3_15 | colour | normal
+három tizenöt
+
+## nl_ts3_16 | lead | normal
+három tizenhat
+
+## nc_ts3_16 | colour | normal
+három tizenhat
+
+## nl_ts3_17 | lead | normal
+három tizenhét
+
+## nc_ts3_17 | colour | normal
+három tizenhét
+
+## nl_ts3_18 | lead | normal
+három tizennyolc
+
+## nc_ts3_18 | colour | normal
+három tizennyolc
+
+## nl_ts3_19 | lead | normal
+három tizenkilenc
+
+## nc_ts3_19 | colour | normal
+három tizenkilenc
+
+## nl_ts3_20 | lead | normal
+három húsz
+
+## nc_ts3_20 | colour | normal
+három húsz
+
+## nl_ts3_21 | lead | normal
+három huszonegy
+
+## nc_ts3_21 | colour | normal
+három huszonegy
+
+## nl_ts3_22 | lead | normal
+három huszonkettő
+
+## nc_ts3_22 | colour | normal
+három huszonkettő
+
+## nl_ts3_23 | lead | normal
+három huszonhárom
+
+## nc_ts3_23 | colour | normal
+három huszonhárom
+
+## nl_ts3_24 | lead | normal
+három huszonnégy
+
+## nc_ts3_24 | colour | normal
+három huszonnégy
+
+## nl_ts3_25 | lead | normal
+három huszonöt
+
+## nc_ts3_25 | colour | normal
+három huszonöt
+
+## nl_ts3_26 | lead | normal
+három huszonhat
+
+## nc_ts3_26 | colour | normal
+három huszonhat
+
+## nl_ts3_27 | lead | normal
+három huszonhét
+
+## nc_ts3_27 | colour | normal
+három huszonhét
+
+## nl_ts3_28 | lead | normal
+három huszonnyolc
+
+## nc_ts3_28 | colour | normal
+három huszonnyolc
+
+## nl_ts3_29 | lead | normal
+három huszonkilenc
+
+## nc_ts3_29 | colour | normal
+három huszonkilenc
+
+## nl_ts3_30 | lead | normal
+három harminc
+
+## nc_ts3_30 | colour | normal
+három harminc
+
+## nl_ts3_31 | lead | normal
+három harmincegy
+
+## nc_ts3_31 | colour | normal
+három harmincegy
+
+## nl_ts3_32 | lead | normal
+három harminckettő
+
+## nc_ts3_32 | colour | normal
+három harminckettő
+
+## nl_ts3_33 | lead | normal
+három harminchárom
+
+## nc_ts3_33 | colour | normal
+három harminchárom
+
+## nl_ts3_34 | lead | normal
+három harmincnégy
+
+## nc_ts3_34 | colour | normal
+három harmincnégy
+
+## nl_ts3_35 | lead | normal
+három harmincöt
+
+## nc_ts3_35 | colour | normal
+három harmincöt
+
+## nl_ts3_36 | lead | normal
+három harminchat
+
+## nc_ts3_36 | colour | normal
+három harminchat
+
+## nl_ts3_37 | lead | normal
+három harminchét
+
+## nc_ts3_37 | colour | normal
+három harminchét
+
+## nl_ts3_38 | lead | normal
+három harmincnyolc
+
+## nc_ts3_38 | colour | normal
+három harmincnyolc
+
+## nl_ts3_39 | lead | normal
+három harminckilenc
+
+## nc_ts3_39 | colour | normal
+három harminckilenc
+
+## nl_ts3_40 | lead | normal
+három negyven
+
+## nc_ts3_40 | colour | normal
+három negyven
+
+## nl_ts3_41 | lead | normal
+három negyvenegy
+
+## nc_ts3_41 | colour | normal
+három negyvenegy
+
+## nl_ts3_42 | lead | normal
+három negyvenkettő
+
+## nc_ts3_42 | colour | normal
+három negyvenkettő
+
+## nl_ts3_43 | lead | normal
+három negyvenhárom
+
+## nc_ts3_43 | colour | normal
+három negyvenhárom
+
+## nl_ts3_44 | lead | normal
+három negyvennégy
+
+## nc_ts3_44 | colour | normal
+három negyvennégy
+
+## nl_ts3_45 | lead | normal
+három negyvenöt
+
+## nc_ts3_45 | colour | normal
+három negyvenöt
+
+## nl_ts3_46 | lead | normal
+három negyvenhat
+
+## nc_ts3_46 | colour | normal
+három negyvenhat
+
+## nl_ts3_47 | lead | normal
+három negyvenhét
+
+## nc_ts3_47 | colour | normal
+három negyvenhét
+
+## nl_ts3_48 | lead | normal
+három negyvennyolc
+
+## nc_ts3_48 | colour | normal
+három negyvennyolc
+
+## nl_ts3_49 | lead | normal
+három negyvenkilenc
+
+## nc_ts3_49 | colour | normal
+három negyvenkilenc
+
+## nl_ts3_50 | lead | normal
+három ötven
+
+## nc_ts3_50 | colour | normal
+három ötven
+
+## nl_ts3_51 | lead | normal
+három ötvenegy
+
+## nc_ts3_51 | colour | normal
+három ötvenegy
+
+## nl_ts3_52 | lead | normal
+három ötvenkettő
+
+## nc_ts3_52 | colour | normal
+három ötvenkettő
+
+## nl_ts3_53 | lead | normal
+három ötvenhárom
+
+## nc_ts3_53 | colour | normal
+három ötvenhárom
+
+## nl_ts3_54 | lead | normal
+három ötvennégy
+
+## nc_ts3_54 | colour | normal
+három ötvennégy
+
+## nl_ts3_55 | lead | normal
+három ötvenöt
+
+## nc_ts3_55 | colour | normal
+három ötvenöt
+
+## nl_ts3_56 | lead | normal
+három ötvenhat
+
+## nc_ts3_56 | colour | normal
+három ötvenhat
+
+## nl_ts3_57 | lead | normal
+három ötvenhét
+
+## nc_ts3_57 | colour | normal
+három ötvenhét
+
+## nl_ts3_58 | lead | normal
+három ötvennyolc
+
+## nc_ts3_58 | colour | normal
+három ötvennyolc
+
+## nl_ts3_59 | lead | normal
+három ötvenkilenc
+
+## nc_ts3_59 | colour | normal
+három ötvenkilenc
+
+## nl_ts4_0 | lead | normal
+kerek négy perc
+
+## nc_ts4_0 | colour | normal
+kerek négy perc
+
+## nl_ts4_1 | lead | normal
+négy perc egy
+
+## nc_ts4_1 | colour | normal
+négy perc egy
+
+## nl_ts4_2 | lead | normal
+négy perc kettő
+
+## nc_ts4_2 | colour | normal
+négy perc kettő
+
+## nl_ts4_3 | lead | normal
+négy perc három
+
+## nc_ts4_3 | colour | normal
+négy perc három
+
+## nl_ts4_4 | lead | normal
+négy perc négy
+
+## nc_ts4_4 | colour | normal
+négy perc négy
+
+## nl_ts4_5 | lead | normal
+négy perc öt
+
+## nc_ts4_5 | colour | normal
+négy perc öt
+
+## nl_ts4_6 | lead | normal
+négy perc hat
+
+## nc_ts4_6 | colour | normal
+négy perc hat
+
+## nl_ts4_7 | lead | normal
+négy perc hét
+
+## nc_ts4_7 | colour | normal
+négy perc hét
+
+## nl_ts4_8 | lead | normal
+négy perc nyolc
+
+## nc_ts4_8 | colour | normal
+négy perc nyolc
+
+## nl_ts4_9 | lead | normal
+négy perc kilenc
+
+## nc_ts4_9 | colour | normal
+négy perc kilenc
+
+## nl_ts4_10 | lead | normal
+négy tíz
+
+## nc_ts4_10 | colour | normal
+négy tíz
+
+## nl_ts4_11 | lead | normal
+négy tizenegy
+
+## nc_ts4_11 | colour | normal
+négy tizenegy
+
+## nl_ts4_12 | lead | normal
+négy tizenkettő
+
+## nc_ts4_12 | colour | normal
+négy tizenkettő
+
+## nl_ts4_13 | lead | normal
+négy tizenhárom
+
+## nc_ts4_13 | colour | normal
+négy tizenhárom
+
+## nl_ts4_14 | lead | normal
+négy tizennégy
+
+## nc_ts4_14 | colour | normal
+négy tizennégy
+
+## nl_ts4_15 | lead | normal
+négy tizenöt
+
+## nc_ts4_15 | colour | normal
+négy tizenöt
+
+## nl_ts4_16 | lead | normal
+négy tizenhat
+
+## nc_ts4_16 | colour | normal
+négy tizenhat
+
+## nl_ts4_17 | lead | normal
+négy tizenhét
+
+## nc_ts4_17 | colour | normal
+négy tizenhét
+
+## nl_ts4_18 | lead | normal
+négy tizennyolc
+
+## nc_ts4_18 | colour | normal
+négy tizennyolc
+
+## nl_ts4_19 | lead | normal
+négy tizenkilenc
+
+## nc_ts4_19 | colour | normal
+négy tizenkilenc
+
+## nl_ts4_20 | lead | normal
+négy húsz
+
+## nc_ts4_20 | colour | normal
+négy húsz
+
+## nl_ts4_21 | lead | normal
+négy huszonegy
+
+## nc_ts4_21 | colour | normal
+négy huszonegy
+
+## nl_ts4_22 | lead | normal
+négy huszonkettő
+
+## nc_ts4_22 | colour | normal
+négy huszonkettő
+
+## nl_ts4_23 | lead | normal
+négy huszonhárom
+
+## nc_ts4_23 | colour | normal
+négy huszonhárom
+
+## nl_ts4_24 | lead | normal
+négy huszonnégy
+
+## nc_ts4_24 | colour | normal
+négy huszonnégy
+
+## nl_ts4_25 | lead | normal
+négy huszonöt
+
+## nc_ts4_25 | colour | normal
+négy huszonöt
+
+## nl_ts4_26 | lead | normal
+négy huszonhat
+
+## nc_ts4_26 | colour | normal
+négy huszonhat
+
+## nl_ts4_27 | lead | normal
+négy huszonhét
+
+## nc_ts4_27 | colour | normal
+négy huszonhét
+
+## nl_ts4_28 | lead | normal
+négy huszonnyolc
+
+## nc_ts4_28 | colour | normal
+négy huszonnyolc
+
+## nl_ts4_29 | lead | normal
+négy huszonkilenc
+
+## nc_ts4_29 | colour | normal
+négy huszonkilenc
+
+## nl_ts4_30 | lead | normal
+négy harminc
+
+## nc_ts4_30 | colour | normal
+négy harminc
+
+## nl_ts4_31 | lead | normal
+négy harmincegy
+
+## nc_ts4_31 | colour | normal
+négy harmincegy
+
+## nl_ts4_32 | lead | normal
+négy harminckettő
+
+## nc_ts4_32 | colour | normal
+négy harminckettő
+
+## nl_ts4_33 | lead | normal
+négy harminchárom
+
+## nc_ts4_33 | colour | normal
+négy harminchárom
+
+## nl_ts4_34 | lead | normal
+négy harmincnégy
+
+## nc_ts4_34 | colour | normal
+négy harmincnégy
+
+## nl_ts4_35 | lead | normal
+négy harmincöt
+
+## nc_ts4_35 | colour | normal
+négy harmincöt
+
+## nl_ts4_36 | lead | normal
+négy harminchat
+
+## nc_ts4_36 | colour | normal
+négy harminchat
+
+## nl_ts4_37 | lead | normal
+négy harminchét
+
+## nc_ts4_37 | colour | normal
+négy harminchét
+
+## nl_ts4_38 | lead | normal
+négy harmincnyolc
+
+## nc_ts4_38 | colour | normal
+négy harmincnyolc
+
+## nl_ts4_39 | lead | normal
+négy harminckilenc
+
+## nc_ts4_39 | colour | normal
+négy harminckilenc
+
+## nl_ts4_40 | lead | normal
+négy negyven
+
+## nc_ts4_40 | colour | normal
+négy negyven
+
+## nl_ts4_41 | lead | normal
+négy negyvenegy
+
+## nc_ts4_41 | colour | normal
+négy negyvenegy
+
+## nl_ts4_42 | lead | normal
+négy negyvenkettő
+
+## nc_ts4_42 | colour | normal
+négy negyvenkettő
+
+## nl_ts4_43 | lead | normal
+négy negyvenhárom
+
+## nc_ts4_43 | colour | normal
+négy negyvenhárom
+
+## nl_ts4_44 | lead | normal
+négy negyvennégy
+
+## nc_ts4_44 | colour | normal
+négy negyvennégy
+
+## nl_ts4_45 | lead | normal
+négy negyvenöt
+
+## nc_ts4_45 | colour | normal
+négy negyvenöt
+
+## nl_ts4_46 | lead | normal
+négy negyvenhat
+
+## nc_ts4_46 | colour | normal
+négy negyvenhat
+
+## nl_ts4_47 | lead | normal
+négy negyvenhét
+
+## nc_ts4_47 | colour | normal
+négy negyvenhét
+
+## nl_ts4_48 | lead | normal
+négy negyvennyolc
+
+## nc_ts4_48 | colour | normal
+négy negyvennyolc
+
+## nl_ts4_49 | lead | normal
+négy negyvenkilenc
+
+## nc_ts4_49 | colour | normal
+négy negyvenkilenc
+
+## nl_ts4_50 | lead | normal
+négy ötven
+
+## nc_ts4_50 | colour | normal
+négy ötven
+
+## nl_ts4_51 | lead | normal
+négy ötvenegy
+
+## nc_ts4_51 | colour | normal
+négy ötvenegy
+
+## nl_ts4_52 | lead | normal
+négy ötvenkettő
+
+## nc_ts4_52 | colour | normal
+négy ötvenkettő
+
+## nl_ts4_53 | lead | normal
+négy ötvenhárom
+
+## nc_ts4_53 | colour | normal
+négy ötvenhárom
+
+## nl_ts4_54 | lead | normal
+négy ötvennégy
+
+## nc_ts4_54 | colour | normal
+négy ötvennégy
+
+## nl_ts4_55 | lead | normal
+négy ötvenöt
+
+## nc_ts4_55 | colour | normal
+négy ötvenöt
+
+## nl_ts4_56 | lead | normal
+négy ötvenhat
+
+## nc_ts4_56 | colour | normal
+négy ötvenhat
+
+## nl_ts4_57 | lead | normal
+négy ötvenhét
+
+## nc_ts4_57 | colour | normal
+négy ötvenhét
+
+## nl_ts4_58 | lead | normal
+négy ötvennyolc
+
+## nc_ts4_58 | colour | normal
+négy ötvennyolc
+
+## nl_ts4_59 | lead | normal
+négy ötvenkilenc
+
+## nc_ts4_59 | colour | normal
+négy ötvenkilenc
+
+## nl_ts5_0 | lead | normal
+kerek öt perc
+
+## nc_ts5_0 | colour | normal
+kerek öt perc
+
+## nl_ts5_1 | lead | normal
+öt perc egy
+
+## nc_ts5_1 | colour | normal
+öt perc egy
+
+## nl_ts5_2 | lead | normal
+öt perc kettő
+
+## nc_ts5_2 | colour | normal
+öt perc kettő
+
+## nl_ts5_3 | lead | normal
+öt perc három
+
+## nc_ts5_3 | colour | normal
+öt perc három
+
+## nl_ts5_4 | lead | normal
+öt perc négy
+
+## nc_ts5_4 | colour | normal
+öt perc négy
+
+## nl_ts5_5 | lead | normal
+öt perc öt
+
+## nc_ts5_5 | colour | normal
+öt perc öt
+
+## nl_ts5_6 | lead | normal
+öt perc hat
+
+## nc_ts5_6 | colour | normal
+öt perc hat
+
+## nl_ts5_7 | lead | normal
+öt perc hét
+
+## nc_ts5_7 | colour | normal
+öt perc hét
+
+## nl_ts5_8 | lead | normal
+öt perc nyolc
+
+## nc_ts5_8 | colour | normal
+öt perc nyolc
+
+## nl_ts5_9 | lead | normal
+öt perc kilenc
+
+## nc_ts5_9 | colour | normal
+öt perc kilenc
+
+## nl_ts5_10 | lead | normal
+öt tíz
+
+## nc_ts5_10 | colour | normal
+öt tíz
+
+## nl_ts5_11 | lead | normal
+öt tizenegy
+
+## nc_ts5_11 | colour | normal
+öt tizenegy
+
+## nl_ts5_12 | lead | normal
+öt tizenkettő
+
+## nc_ts5_12 | colour | normal
+öt tizenkettő
+
+## nl_ts5_13 | lead | normal
+öt tizenhárom
+
+## nc_ts5_13 | colour | normal
+öt tizenhárom
+
+## nl_ts5_14 | lead | normal
+öt tizennégy
+
+## nc_ts5_14 | colour | normal
+öt tizennégy
+
+## nl_ts5_15 | lead | normal
+öt tizenöt
+
+## nc_ts5_15 | colour | normal
+öt tizenöt
+
+## nl_ts5_16 | lead | normal
+öt tizenhat
+
+## nc_ts5_16 | colour | normal
+öt tizenhat
+
+## nl_ts5_17 | lead | normal
+öt tizenhét
+
+## nc_ts5_17 | colour | normal
+öt tizenhét
+
+## nl_ts5_18 | lead | normal
+öt tizennyolc
+
+## nc_ts5_18 | colour | normal
+öt tizennyolc
+
+## nl_ts5_19 | lead | normal
+öt tizenkilenc
+
+## nc_ts5_19 | colour | normal
+öt tizenkilenc
+
+## nl_ts5_20 | lead | normal
+öt húsz
+
+## nc_ts5_20 | colour | normal
+öt húsz
+
+## nl_ts5_21 | lead | normal
+öt huszonegy
+
+## nc_ts5_21 | colour | normal
+öt huszonegy
+
+## nl_ts5_22 | lead | normal
+öt huszonkettő
+
+## nc_ts5_22 | colour | normal
+öt huszonkettő
+
+## nl_ts5_23 | lead | normal
+öt huszonhárom
+
+## nc_ts5_23 | colour | normal
+öt huszonhárom
+
+## nl_ts5_24 | lead | normal
+öt huszonnégy
+
+## nc_ts5_24 | colour | normal
+öt huszonnégy
+
+## nl_ts5_25 | lead | normal
+öt huszonöt
+
+## nc_ts5_25 | colour | normal
+öt huszonöt
+
+## nl_ts5_26 | lead | normal
+öt huszonhat
+
+## nc_ts5_26 | colour | normal
+öt huszonhat
+
+## nl_ts5_27 | lead | normal
+öt huszonhét
+
+## nc_ts5_27 | colour | normal
+öt huszonhét
+
+## nl_ts5_28 | lead | normal
+öt huszonnyolc
+
+## nc_ts5_28 | colour | normal
+öt huszonnyolc
+
+## nl_ts5_29 | lead | normal
+öt huszonkilenc
+
+## nc_ts5_29 | colour | normal
+öt huszonkilenc
+
+## nl_ts5_30 | lead | normal
+öt harminc
+
+## nc_ts5_30 | colour | normal
+öt harminc
+
+## nl_ts5_31 | lead | normal
+öt harmincegy
+
+## nc_ts5_31 | colour | normal
+öt harmincegy
+
+## nl_ts5_32 | lead | normal
+öt harminckettő
+
+## nc_ts5_32 | colour | normal
+öt harminckettő
+
+## nl_ts5_33 | lead | normal
+öt harminchárom
+
+## nc_ts5_33 | colour | normal
+öt harminchárom
+
+## nl_ts5_34 | lead | normal
+öt harmincnégy
+
+## nc_ts5_34 | colour | normal
+öt harmincnégy
+
+## nl_ts5_35 | lead | normal
+öt harmincöt
+
+## nc_ts5_35 | colour | normal
+öt harmincöt
+
+## nl_ts5_36 | lead | normal
+öt harminchat
+
+## nc_ts5_36 | colour | normal
+öt harminchat
+
+## nl_ts5_37 | lead | normal
+öt harminchét
+
+## nc_ts5_37 | colour | normal
+öt harminchét
+
+## nl_ts5_38 | lead | normal
+öt harmincnyolc
+
+## nc_ts5_38 | colour | normal
+öt harmincnyolc
+
+## nl_ts5_39 | lead | normal
+öt harminckilenc
+
+## nc_ts5_39 | colour | normal
+öt harminckilenc
+
+## nl_ts5_40 | lead | normal
+öt negyven
+
+## nc_ts5_40 | colour | normal
+öt negyven
+
+## nl_ts5_41 | lead | normal
+öt negyvenegy
+
+## nc_ts5_41 | colour | normal
+öt negyvenegy
+
+## nl_ts5_42 | lead | normal
+öt negyvenkettő
+
+## nc_ts5_42 | colour | normal
+öt negyvenkettő
+
+## nl_ts5_43 | lead | normal
+öt negyvenhárom
+
+## nc_ts5_43 | colour | normal
+öt negyvenhárom
+
+## nl_ts5_44 | lead | normal
+öt negyvennégy
+
+## nc_ts5_44 | colour | normal
+öt negyvennégy
+
+## nl_ts5_45 | lead | normal
+öt negyvenöt
+
+## nc_ts5_45 | colour | normal
+öt negyvenöt
+
+## nl_ts5_46 | lead | normal
+öt negyvenhat
+
+## nc_ts5_46 | colour | normal
+öt negyvenhat
+
+## nl_ts5_47 | lead | normal
+öt negyvenhét
+
+## nc_ts5_47 | colour | normal
+öt negyvenhét
+
+## nl_ts5_48 | lead | normal
+öt negyvennyolc
+
+## nc_ts5_48 | colour | normal
+öt negyvennyolc
+
+## nl_ts5_49 | lead | normal
+öt negyvenkilenc
+
+## nc_ts5_49 | colour | normal
+öt negyvenkilenc
+
+## nl_ts5_50 | lead | normal
+öt ötven
+
+## nc_ts5_50 | colour | normal
+öt ötven
+
+## nl_ts5_51 | lead | normal
+öt ötvenegy
+
+## nc_ts5_51 | colour | normal
+öt ötvenegy
+
+## nl_ts5_52 | lead | normal
+öt ötvenkettő
+
+## nc_ts5_52 | colour | normal
+öt ötvenkettő
+
+## nl_ts5_53 | lead | normal
+öt ötvenhárom
+
+## nc_ts5_53 | colour | normal
+öt ötvenhárom
+
+## nl_ts5_54 | lead | normal
+öt ötvennégy
+
+## nc_ts5_54 | colour | normal
+öt ötvennégy
+
+## nl_ts5_55 | lead | normal
+öt ötvenöt
+
+## nc_ts5_55 | colour | normal
+öt ötvenöt
+
+## nl_ts5_56 | lead | normal
+öt ötvenhat
+
+## nc_ts5_56 | colour | normal
+öt ötvenhat
+
+## nl_ts5_57 | lead | normal
+öt ötvenhét
+
+## nc_ts5_57 | colour | normal
+öt ötvenhét
+
+## nl_ts5_58 | lead | normal
+öt ötvennyolc
+
+## nc_ts5_58 | colour | normal
+öt ötvennyolc
+
+## nl_ts5_59 | lead | normal
+öt ötvenkilenc
+
+## nc_ts5_59 | colour | normal
+öt ötvenkilenc
+
+## nl_ts6_0 | lead | normal
+kerek hat perc
+
+## nc_ts6_0 | colour | normal
+kerek hat perc
+
+## nl_ts6_1 | lead | normal
+hat perc egy
+
+## nc_ts6_1 | colour | normal
+hat perc egy
+
+## nl_ts6_2 | lead | normal
+hat perc kettő
+
+## nc_ts6_2 | colour | normal
+hat perc kettő
+
+## nl_ts6_3 | lead | normal
+hat perc három
+
+## nc_ts6_3 | colour | normal
+hat perc három
+
+## nl_ts6_4 | lead | normal
+hat perc négy
+
+## nc_ts6_4 | colour | normal
+hat perc négy
+
+## nl_ts6_5 | lead | normal
+hat perc öt
+
+## nc_ts6_5 | colour | normal
+hat perc öt
+
+## nl_ts6_6 | lead | normal
+hat perc hat
+
+## nc_ts6_6 | colour | normal
+hat perc hat
+
+## nl_ts6_7 | lead | normal
+hat perc hét
+
+## nc_ts6_7 | colour | normal
+hat perc hét
+
+## nl_ts6_8 | lead | normal
+hat perc nyolc
+
+## nc_ts6_8 | colour | normal
+hat perc nyolc
+
+## nl_ts6_9 | lead | normal
+hat perc kilenc
+
+## nc_ts6_9 | colour | normal
+hat perc kilenc
+
+## nl_ts6_10 | lead | normal
+hat tíz
+
+## nc_ts6_10 | colour | normal
+hat tíz
+
+## nl_ts6_11 | lead | normal
+hat tizenegy
+
+## nc_ts6_11 | colour | normal
+hat tizenegy
+
+## nl_ts6_12 | lead | normal
+hat tizenkettő
+
+## nc_ts6_12 | colour | normal
+hat tizenkettő
+
+## nl_ts6_13 | lead | normal
+hat tizenhárom
+
+## nc_ts6_13 | colour | normal
+hat tizenhárom
+
+## nl_ts6_14 | lead | normal
+hat tizennégy
+
+## nc_ts6_14 | colour | normal
+hat tizennégy
+
+## nl_ts6_15 | lead | normal
+hat tizenöt
+
+## nc_ts6_15 | colour | normal
+hat tizenöt
+
+## nl_ts6_16 | lead | normal
+hat tizenhat
+
+## nc_ts6_16 | colour | normal
+hat tizenhat
+
+## nl_ts6_17 | lead | normal
+hat tizenhét
+
+## nc_ts6_17 | colour | normal
+hat tizenhét
+
+## nl_ts6_18 | lead | normal
+hat tizennyolc
+
+## nc_ts6_18 | colour | normal
+hat tizennyolc
+
+## nl_ts6_19 | lead | normal
+hat tizenkilenc
+
+## nc_ts6_19 | colour | normal
+hat tizenkilenc
+
+## nl_ts6_20 | lead | normal
+hat húsz
+
+## nc_ts6_20 | colour | normal
+hat húsz
+
+## nl_ts6_21 | lead | normal
+hat huszonegy
+
+## nc_ts6_21 | colour | normal
+hat huszonegy
+
+## nl_ts6_22 | lead | normal
+hat huszonkettő
+
+## nc_ts6_22 | colour | normal
+hat huszonkettő
+
+## nl_ts6_23 | lead | normal
+hat huszonhárom
+
+## nc_ts6_23 | colour | normal
+hat huszonhárom
+
+## nl_ts6_24 | lead | normal
+hat huszonnégy
+
+## nc_ts6_24 | colour | normal
+hat huszonnégy
+
+## nl_ts6_25 | lead | normal
+hat huszonöt
+
+## nc_ts6_25 | colour | normal
+hat huszonöt
+
+## nl_ts6_26 | lead | normal
+hat huszonhat
+
+## nc_ts6_26 | colour | normal
+hat huszonhat
+
+## nl_ts6_27 | lead | normal
+hat huszonhét
+
+## nc_ts6_27 | colour | normal
+hat huszonhét
+
+## nl_ts6_28 | lead | normal
+hat huszonnyolc
+
+## nc_ts6_28 | colour | normal
+hat huszonnyolc
+
+## nl_ts6_29 | lead | normal
+hat huszonkilenc
+
+## nc_ts6_29 | colour | normal
+hat huszonkilenc
+
+## nl_ts6_30 | lead | normal
+hat harminc
+
+## nc_ts6_30 | colour | normal
+hat harminc
+
+## nl_ts6_31 | lead | normal
+hat harmincegy
+
+## nc_ts6_31 | colour | normal
+hat harmincegy
+
+## nl_ts6_32 | lead | normal
+hat harminckettő
+
+## nc_ts6_32 | colour | normal
+hat harminckettő
+
+## nl_ts6_33 | lead | normal
+hat harminchárom
+
+## nc_ts6_33 | colour | normal
+hat harminchárom
+
+## nl_ts6_34 | lead | normal
+hat harmincnégy
+
+## nc_ts6_34 | colour | normal
+hat harmincnégy
+
+## nl_ts6_35 | lead | normal
+hat harmincöt
+
+## nc_ts6_35 | colour | normal
+hat harmincöt
+
+## nl_ts6_36 | lead | normal
+hat harminchat
+
+## nc_ts6_36 | colour | normal
+hat harminchat
+
+## nl_ts6_37 | lead | normal
+hat harminchét
+
+## nc_ts6_37 | colour | normal
+hat harminchét
+
+## nl_ts6_38 | lead | normal
+hat harmincnyolc
+
+## nc_ts6_38 | colour | normal
+hat harmincnyolc
+
+## nl_ts6_39 | lead | normal
+hat harminckilenc
+
+## nc_ts6_39 | colour | normal
+hat harminckilenc
+
+## nl_ts6_40 | lead | normal
+hat negyven
+
+## nc_ts6_40 | colour | normal
+hat negyven
+
+## nl_ts6_41 | lead | normal
+hat negyvenegy
+
+## nc_ts6_41 | colour | normal
+hat negyvenegy
+
+## nl_ts6_42 | lead | normal
+hat negyvenkettő
+
+## nc_ts6_42 | colour | normal
+hat negyvenkettő
+
+## nl_ts6_43 | lead | normal
+hat negyvenhárom
+
+## nc_ts6_43 | colour | normal
+hat negyvenhárom
+
+## nl_ts6_44 | lead | normal
+hat negyvennégy
+
+## nc_ts6_44 | colour | normal
+hat negyvennégy
+
+## nl_ts6_45 | lead | normal
+hat negyvenöt
+
+## nc_ts6_45 | colour | normal
+hat negyvenöt
+
+## nl_ts6_46 | lead | normal
+hat negyvenhat
+
+## nc_ts6_46 | colour | normal
+hat negyvenhat
+
+## nl_ts6_47 | lead | normal
+hat negyvenhét
+
+## nc_ts6_47 | colour | normal
+hat negyvenhét
+
+## nl_ts6_48 | lead | normal
+hat negyvennyolc
+
+## nc_ts6_48 | colour | normal
+hat negyvennyolc
+
+## nl_ts6_49 | lead | normal
+hat negyvenkilenc
+
+## nc_ts6_49 | colour | normal
+hat negyvenkilenc
+
+## nl_ts6_50 | lead | normal
+hat ötven
+
+## nc_ts6_50 | colour | normal
+hat ötven
+
+## nl_ts6_51 | lead | normal
+hat ötvenegy
+
+## nc_ts6_51 | colour | normal
+hat ötvenegy
+
+## nl_ts6_52 | lead | normal
+hat ötvenkettő
+
+## nc_ts6_52 | colour | normal
+hat ötvenkettő
+
+## nl_ts6_53 | lead | normal
+hat ötvenhárom
+
+## nc_ts6_53 | colour | normal
+hat ötvenhárom
+
+## nl_ts6_54 | lead | normal
+hat ötvennégy
+
+## nc_ts6_54 | colour | normal
+hat ötvennégy
+
+## nl_ts6_55 | lead | normal
+hat ötvenöt
+
+## nc_ts6_55 | colour | normal
+hat ötvenöt
+
+## nl_ts6_56 | lead | normal
+hat ötvenhat
+
+## nc_ts6_56 | colour | normal
+hat ötvenhat
+
+## nl_ts6_57 | lead | normal
+hat ötvenhét
+
+## nc_ts6_57 | colour | normal
+hat ötvenhét
+
+## nl_ts6_58 | lead | normal
+hat ötvennyolc
+
+## nc_ts6_58 | colour | normal
+hat ötvennyolc
+
+## nl_ts6_59 | lead | normal
+hat ötvenkilenc
+
+## nc_ts6_59 | colour | normal
+hat ötvenkilenc
+
+## nl_ts7_0 | lead | normal
+kerek hét perc
+
+## nc_ts7_0 | colour | normal
+kerek hét perc
+
+## nl_ts7_1 | lead | normal
+hét perc egy
+
+## nc_ts7_1 | colour | normal
+hét perc egy
+
+## nl_ts7_2 | lead | normal
+hét perc kettő
+
+## nc_ts7_2 | colour | normal
+hét perc kettő
+
+## nl_ts7_3 | lead | normal
+hét perc három
+
+## nc_ts7_3 | colour | normal
+hét perc három
+
+## nl_ts7_4 | lead | normal
+hét perc négy
+
+## nc_ts7_4 | colour | normal
+hét perc négy
+
+## nl_ts7_5 | lead | normal
+hét perc öt
+
+## nc_ts7_5 | colour | normal
+hét perc öt
+
+## nl_ts7_6 | lead | normal
+hét perc hat
+
+## nc_ts7_6 | colour | normal
+hét perc hat
+
+## nl_ts7_7 | lead | normal
+hét perc hét
+
+## nc_ts7_7 | colour | normal
+hét perc hét
+
+## nl_ts7_8 | lead | normal
+hét perc nyolc
+
+## nc_ts7_8 | colour | normal
+hét perc nyolc
+
+## nl_ts7_9 | lead | normal
+hét perc kilenc
+
+## nc_ts7_9 | colour | normal
+hét perc kilenc
+
+## nl_ts7_10 | lead | normal
+hét tíz
+
+## nc_ts7_10 | colour | normal
+hét tíz
+
+## nl_ts7_11 | lead | normal
+hét tizenegy
+
+## nc_ts7_11 | colour | normal
+hét tizenegy
+
+## nl_ts7_12 | lead | normal
+hét tizenkettő
+
+## nc_ts7_12 | colour | normal
+hét tizenkettő
+
+## nl_ts7_13 | lead | normal
+hét tizenhárom
+
+## nc_ts7_13 | colour | normal
+hét tizenhárom
+
+## nl_ts7_14 | lead | normal
+hét tizennégy
+
+## nc_ts7_14 | colour | normal
+hét tizennégy
+
+## nl_ts7_15 | lead | normal
+hét tizenöt
+
+## nc_ts7_15 | colour | normal
+hét tizenöt
+
+## nl_ts7_16 | lead | normal
+hét tizenhat
+
+## nc_ts7_16 | colour | normal
+hét tizenhat
+
+## nl_ts7_17 | lead | normal
+hét tizenhét
+
+## nc_ts7_17 | colour | normal
+hét tizenhét
+
+## nl_ts7_18 | lead | normal
+hét tizennyolc
+
+## nc_ts7_18 | colour | normal
+hét tizennyolc
+
+## nl_ts7_19 | lead | normal
+hét tizenkilenc
+
+## nc_ts7_19 | colour | normal
+hét tizenkilenc
+
+## nl_ts7_20 | lead | normal
+hét húsz
+
+## nc_ts7_20 | colour | normal
+hét húsz
+
+## nl_ts7_21 | lead | normal
+hét huszonegy
+
+## nc_ts7_21 | colour | normal
+hét huszonegy
+
+## nl_ts7_22 | lead | normal
+hét huszonkettő
+
+## nc_ts7_22 | colour | normal
+hét huszonkettő
+
+## nl_ts7_23 | lead | normal
+hét huszonhárom
+
+## nc_ts7_23 | colour | normal
+hét huszonhárom
+
+## nl_ts7_24 | lead | normal
+hét huszonnégy
+
+## nc_ts7_24 | colour | normal
+hét huszonnégy
+
+## nl_ts7_25 | lead | normal
+hét huszonöt
+
+## nc_ts7_25 | colour | normal
+hét huszonöt
+
+## nl_ts7_26 | lead | normal
+hét huszonhat
+
+## nc_ts7_26 | colour | normal
+hét huszonhat
+
+## nl_ts7_27 | lead | normal
+hét huszonhét
+
+## nc_ts7_27 | colour | normal
+hét huszonhét
+
+## nl_ts7_28 | lead | normal
+hét huszonnyolc
+
+## nc_ts7_28 | colour | normal
+hét huszonnyolc
+
+## nl_ts7_29 | lead | normal
+hét huszonkilenc
+
+## nc_ts7_29 | colour | normal
+hét huszonkilenc
+
+## nl_ts7_30 | lead | normal
+hét harminc
+
+## nc_ts7_30 | colour | normal
+hét harminc
+
+## nl_ts7_31 | lead | normal
+hét harmincegy
+
+## nc_ts7_31 | colour | normal
+hét harmincegy
+
+## nl_ts7_32 | lead | normal
+hét harminckettő
+
+## nc_ts7_32 | colour | normal
+hét harminckettő
+
+## nl_ts7_33 | lead | normal
+hét harminchárom
+
+## nc_ts7_33 | colour | normal
+hét harminchárom
+
+## nl_ts7_34 | lead | normal
+hét harmincnégy
+
+## nc_ts7_34 | colour | normal
+hét harmincnégy
+
+## nl_ts7_35 | lead | normal
+hét harmincöt
+
+## nc_ts7_35 | colour | normal
+hét harmincöt
+
+## nl_ts7_36 | lead | normal
+hét harminchat
+
+## nc_ts7_36 | colour | normal
+hét harminchat
+
+## nl_ts7_37 | lead | normal
+hét harminchét
+
+## nc_ts7_37 | colour | normal
+hét harminchét
+
+## nl_ts7_38 | lead | normal
+hét harmincnyolc
+
+## nc_ts7_38 | colour | normal
+hét harmincnyolc
+
+## nl_ts7_39 | lead | normal
+hét harminckilenc
+
+## nc_ts7_39 | colour | normal
+hét harminckilenc
+
+## nl_ts7_40 | lead | normal
+hét negyven
+
+## nc_ts7_40 | colour | normal
+hét negyven
+
+## nl_ts7_41 | lead | normal
+hét negyvenegy
+
+## nc_ts7_41 | colour | normal
+hét negyvenegy
+
+## nl_ts7_42 | lead | normal
+hét negyvenkettő
+
+## nc_ts7_42 | colour | normal
+hét negyvenkettő
+
+## nl_ts7_43 | lead | normal
+hét negyvenhárom
+
+## nc_ts7_43 | colour | normal
+hét negyvenhárom
+
+## nl_ts7_44 | lead | normal
+hét negyvennégy
+
+## nc_ts7_44 | colour | normal
+hét negyvennégy
+
+## nl_ts7_45 | lead | normal
+hét negyvenöt
+
+## nc_ts7_45 | colour | normal
+hét negyvenöt
+
+## nl_ts7_46 | lead | normal
+hét negyvenhat
+
+## nc_ts7_46 | colour | normal
+hét negyvenhat
+
+## nl_ts7_47 | lead | normal
+hét negyvenhét
+
+## nc_ts7_47 | colour | normal
+hét negyvenhét
+
+## nl_ts7_48 | lead | normal
+hét negyvennyolc
+
+## nc_ts7_48 | colour | normal
+hét negyvennyolc
+
+## nl_ts7_49 | lead | normal
+hét negyvenkilenc
+
+## nc_ts7_49 | colour | normal
+hét negyvenkilenc
+
+## nl_ts7_50 | lead | normal
+hét ötven
+
+## nc_ts7_50 | colour | normal
+hét ötven
+
+## nl_ts7_51 | lead | normal
+hét ötvenegy
+
+## nc_ts7_51 | colour | normal
+hét ötvenegy
+
+## nl_ts7_52 | lead | normal
+hét ötvenkettő
+
+## nc_ts7_52 | colour | normal
+hét ötvenkettő
+
+## nl_ts7_53 | lead | normal
+hét ötvenhárom
+
+## nc_ts7_53 | colour | normal
+hét ötvenhárom
+
+## nl_ts7_54 | lead | normal
+hét ötvennégy
+
+## nc_ts7_54 | colour | normal
+hét ötvennégy
+
+## nl_ts7_55 | lead | normal
+hét ötvenöt
+
+## nc_ts7_55 | colour | normal
+hét ötvenöt
+
+## nl_ts7_56 | lead | normal
+hét ötvenhat
+
+## nc_ts7_56 | colour | normal
+hét ötvenhat
+
+## nl_ts7_57 | lead | normal
+hét ötvenhét
+
+## nc_ts7_57 | colour | normal
+hét ötvenhét
+
+## nl_ts7_58 | lead | normal
+hét ötvennyolc
+
+## nc_ts7_58 | colour | normal
+hét ötvennyolc
+
+## nl_ts7_59 | lead | normal
+hét ötvenkilenc
+
+## nc_ts7_59 | colour | normal
+hét ötvenkilenc
+
+## nl_ts8_0 | lead | normal
+kerek nyolc perc
+
+## nc_ts8_0 | colour | normal
+kerek nyolc perc
+
+## nl_ts8_1 | lead | normal
+nyolc perc egy
+
+## nc_ts8_1 | colour | normal
+nyolc perc egy
+
+## nl_ts8_2 | lead | normal
+nyolc perc kettő
+
+## nc_ts8_2 | colour | normal
+nyolc perc kettő
+
+## nl_ts8_3 | lead | normal
+nyolc perc három
+
+## nc_ts8_3 | colour | normal
+nyolc perc három
+
+## nl_ts8_4 | lead | normal
+nyolc perc négy
+
+## nc_ts8_4 | colour | normal
+nyolc perc négy
+
+## nl_ts8_5 | lead | normal
+nyolc perc öt
+
+## nc_ts8_5 | colour | normal
+nyolc perc öt
+
+## nl_ts8_6 | lead | normal
+nyolc perc hat
+
+## nc_ts8_6 | colour | normal
+nyolc perc hat
+
+## nl_ts8_7 | lead | normal
+nyolc perc hét
+
+## nc_ts8_7 | colour | normal
+nyolc perc hét
+
+## nl_ts8_8 | lead | normal
+nyolc perc nyolc
+
+## nc_ts8_8 | colour | normal
+nyolc perc nyolc
+
+## nl_ts8_9 | lead | normal
+nyolc perc kilenc
+
+## nc_ts8_9 | colour | normal
+nyolc perc kilenc
+
+## nl_ts8_10 | lead | normal
+nyolc tíz
+
+## nc_ts8_10 | colour | normal
+nyolc tíz
+
+## nl_ts8_11 | lead | normal
+nyolc tizenegy
+
+## nc_ts8_11 | colour | normal
+nyolc tizenegy
+
+## nl_ts8_12 | lead | normal
+nyolc tizenkettő
+
+## nc_ts8_12 | colour | normal
+nyolc tizenkettő
+
+## nl_ts8_13 | lead | normal
+nyolc tizenhárom
+
+## nc_ts8_13 | colour | normal
+nyolc tizenhárom
+
+## nl_ts8_14 | lead | normal
+nyolc tizennégy
+
+## nc_ts8_14 | colour | normal
+nyolc tizennégy
+
+## nl_ts8_15 | lead | normal
+nyolc tizenöt
+
+## nc_ts8_15 | colour | normal
+nyolc tizenöt
+
+## nl_ts8_16 | lead | normal
+nyolc tizenhat
+
+## nc_ts8_16 | colour | normal
+nyolc tizenhat
+
+## nl_ts8_17 | lead | normal
+nyolc tizenhét
+
+## nc_ts8_17 | colour | normal
+nyolc tizenhét
+
+## nl_ts8_18 | lead | normal
+nyolc tizennyolc
+
+## nc_ts8_18 | colour | normal
+nyolc tizennyolc
+
+## nl_ts8_19 | lead | normal
+nyolc tizenkilenc
+
+## nc_ts8_19 | colour | normal
+nyolc tizenkilenc
+
+## nl_ts8_20 | lead | normal
+nyolc húsz
+
+## nc_ts8_20 | colour | normal
+nyolc húsz
+
+## nl_ts8_21 | lead | normal
+nyolc huszonegy
+
+## nc_ts8_21 | colour | normal
+nyolc huszonegy
+
+## nl_ts8_22 | lead | normal
+nyolc huszonkettő
+
+## nc_ts8_22 | colour | normal
+nyolc huszonkettő
+
+## nl_ts8_23 | lead | normal
+nyolc huszonhárom
+
+## nc_ts8_23 | colour | normal
+nyolc huszonhárom
+
+## nl_ts8_24 | lead | normal
+nyolc huszonnégy
+
+## nc_ts8_24 | colour | normal
+nyolc huszonnégy
+
+## nl_ts8_25 | lead | normal
+nyolc huszonöt
+
+## nc_ts8_25 | colour | normal
+nyolc huszonöt
+
+## nl_ts8_26 | lead | normal
+nyolc huszonhat
+
+## nc_ts8_26 | colour | normal
+nyolc huszonhat
+
+## nl_ts8_27 | lead | normal
+nyolc huszonhét
+
+## nc_ts8_27 | colour | normal
+nyolc huszonhét
+
+## nl_ts8_28 | lead | normal
+nyolc huszonnyolc
+
+## nc_ts8_28 | colour | normal
+nyolc huszonnyolc
+
+## nl_ts8_29 | lead | normal
+nyolc huszonkilenc
+
+## nc_ts8_29 | colour | normal
+nyolc huszonkilenc
+
+## nl_ts8_30 | lead | normal
+nyolc harminc
+
+## nc_ts8_30 | colour | normal
+nyolc harminc
+
+## nl_ts8_31 | lead | normal
+nyolc harmincegy
+
+## nc_ts8_31 | colour | normal
+nyolc harmincegy
+
+## nl_ts8_32 | lead | normal
+nyolc harminckettő
+
+## nc_ts8_32 | colour | normal
+nyolc harminckettő
+
+## nl_ts8_33 | lead | normal
+nyolc harminchárom
+
+## nc_ts8_33 | colour | normal
+nyolc harminchárom
+
+## nl_ts8_34 | lead | normal
+nyolc harmincnégy
+
+## nc_ts8_34 | colour | normal
+nyolc harmincnégy
+
+## nl_ts8_35 | lead | normal
+nyolc harmincöt
+
+## nc_ts8_35 | colour | normal
+nyolc harmincöt
+
+## nl_ts8_36 | lead | normal
+nyolc harminchat
+
+## nc_ts8_36 | colour | normal
+nyolc harminchat
+
+## nl_ts8_37 | lead | normal
+nyolc harminchét
+
+## nc_ts8_37 | colour | normal
+nyolc harminchét
+
+## nl_ts8_38 | lead | normal
+nyolc harmincnyolc
+
+## nc_ts8_38 | colour | normal
+nyolc harmincnyolc
+
+## nl_ts8_39 | lead | normal
+nyolc harminckilenc
+
+## nc_ts8_39 | colour | normal
+nyolc harminckilenc
+
+## nl_ts8_40 | lead | normal
+nyolc negyven
+
+## nc_ts8_40 | colour | normal
+nyolc negyven
+
+## nl_ts8_41 | lead | normal
+nyolc negyvenegy
+
+## nc_ts8_41 | colour | normal
+nyolc negyvenegy
+
+## nl_ts8_42 | lead | normal
+nyolc negyvenkettő
+
+## nc_ts8_42 | colour | normal
+nyolc negyvenkettő
+
+## nl_ts8_43 | lead | normal
+nyolc negyvenhárom
+
+## nc_ts8_43 | colour | normal
+nyolc negyvenhárom
+
+## nl_ts8_44 | lead | normal
+nyolc negyvennégy
+
+## nc_ts8_44 | colour | normal
+nyolc negyvennégy
+
+## nl_ts8_45 | lead | normal
+nyolc negyvenöt
+
+## nc_ts8_45 | colour | normal
+nyolc negyvenöt
+
+## nl_ts8_46 | lead | normal
+nyolc negyvenhat
+
+## nc_ts8_46 | colour | normal
+nyolc negyvenhat
+
+## nl_ts8_47 | lead | normal
+nyolc negyvenhét
+
+## nc_ts8_47 | colour | normal
+nyolc negyvenhét
+
+## nl_ts8_48 | lead | normal
+nyolc negyvennyolc
+
+## nc_ts8_48 | colour | normal
+nyolc negyvennyolc
+
+## nl_ts8_49 | lead | normal
+nyolc negyvenkilenc
+
+## nc_ts8_49 | colour | normal
+nyolc negyvenkilenc
+
+## nl_ts8_50 | lead | normal
+nyolc ötven
+
+## nc_ts8_50 | colour | normal
+nyolc ötven
+
+## nl_ts8_51 | lead | normal
+nyolc ötvenegy
+
+## nc_ts8_51 | colour | normal
+nyolc ötvenegy
+
+## nl_ts8_52 | lead | normal
+nyolc ötvenkettő
+
+## nc_ts8_52 | colour | normal
+nyolc ötvenkettő
+
+## nl_ts8_53 | lead | normal
+nyolc ötvenhárom
+
+## nc_ts8_53 | colour | normal
+nyolc ötvenhárom
+
+## nl_ts8_54 | lead | normal
+nyolc ötvennégy
+
+## nc_ts8_54 | colour | normal
+nyolc ötvennégy
+
+## nl_ts8_55 | lead | normal
+nyolc ötvenöt
+
+## nc_ts8_55 | colour | normal
+nyolc ötvenöt
+
+## nl_ts8_56 | lead | normal
+nyolc ötvenhat
+
+## nc_ts8_56 | colour | normal
+nyolc ötvenhat
+
+## nl_ts8_57 | lead | normal
+nyolc ötvenhét
+
+## nc_ts8_57 | colour | normal
+nyolc ötvenhét
+
+## nl_ts8_58 | lead | normal
+nyolc ötvennyolc
+
+## nc_ts8_58 | colour | normal
+nyolc ötvennyolc
+
+## nl_ts8_59 | lead | normal
+nyolc ötvenkilenc
+
+## nc_ts8_59 | colour | normal
+nyolc ötvenkilenc
+
+## nl_ts9_0 | lead | normal
+kerek kilenc perc
+
+## nc_ts9_0 | colour | normal
+kerek kilenc perc
+
+## nl_ts9_1 | lead | normal
+kilenc perc egy
+
+## nc_ts9_1 | colour | normal
+kilenc perc egy
+
+## nl_ts9_2 | lead | normal
+kilenc perc kettő
+
+## nc_ts9_2 | colour | normal
+kilenc perc kettő
+
+## nl_ts9_3 | lead | normal
+kilenc perc három
+
+## nc_ts9_3 | colour | normal
+kilenc perc három
+
+## nl_ts9_4 | lead | normal
+kilenc perc négy
+
+## nc_ts9_4 | colour | normal
+kilenc perc négy
+
+## nl_ts9_5 | lead | normal
+kilenc perc öt
+
+## nc_ts9_5 | colour | normal
+kilenc perc öt
+
+## nl_ts9_6 | lead | normal
+kilenc perc hat
+
+## nc_ts9_6 | colour | normal
+kilenc perc hat
+
+## nl_ts9_7 | lead | normal
+kilenc perc hét
+
+## nc_ts9_7 | colour | normal
+kilenc perc hét
+
+## nl_ts9_8 | lead | normal
+kilenc perc nyolc
+
+## nc_ts9_8 | colour | normal
+kilenc perc nyolc
+
+## nl_ts9_9 | lead | normal
+kilenc perc kilenc
+
+## nc_ts9_9 | colour | normal
+kilenc perc kilenc
+
+## nl_ts9_10 | lead | normal
+kilenc tíz
+
+## nc_ts9_10 | colour | normal
+kilenc tíz
+
+## nl_ts9_11 | lead | normal
+kilenc tizenegy
+
+## nc_ts9_11 | colour | normal
+kilenc tizenegy
+
+## nl_ts9_12 | lead | normal
+kilenc tizenkettő
+
+## nc_ts9_12 | colour | normal
+kilenc tizenkettő
+
+## nl_ts9_13 | lead | normal
+kilenc tizenhárom
+
+## nc_ts9_13 | colour | normal
+kilenc tizenhárom
+
+## nl_ts9_14 | lead | normal
+kilenc tizennégy
+
+## nc_ts9_14 | colour | normal
+kilenc tizennégy
+
+## nl_ts9_15 | lead | normal
+kilenc tizenöt
+
+## nc_ts9_15 | colour | normal
+kilenc tizenöt
+
+## nl_ts9_16 | lead | normal
+kilenc tizenhat
+
+## nc_ts9_16 | colour | normal
+kilenc tizenhat
+
+## nl_ts9_17 | lead | normal
+kilenc tizenhét
+
+## nc_ts9_17 | colour | normal
+kilenc tizenhét
+
+## nl_ts9_18 | lead | normal
+kilenc tizennyolc
+
+## nc_ts9_18 | colour | normal
+kilenc tizennyolc
+
+## nl_ts9_19 | lead | normal
+kilenc tizenkilenc
+
+## nc_ts9_19 | colour | normal
+kilenc tizenkilenc
+
+## nl_ts9_20 | lead | normal
+kilenc húsz
+
+## nc_ts9_20 | colour | normal
+kilenc húsz
+
+## nl_ts9_21 | lead | normal
+kilenc huszonegy
+
+## nc_ts9_21 | colour | normal
+kilenc huszonegy
+
+## nl_ts9_22 | lead | normal
+kilenc huszonkettő
+
+## nc_ts9_22 | colour | normal
+kilenc huszonkettő
+
+## nl_ts9_23 | lead | normal
+kilenc huszonhárom
+
+## nc_ts9_23 | colour | normal
+kilenc huszonhárom
+
+## nl_ts9_24 | lead | normal
+kilenc huszonnégy
+
+## nc_ts9_24 | colour | normal
+kilenc huszonnégy
+
+## nl_ts9_25 | lead | normal
+kilenc huszonöt
+
+## nc_ts9_25 | colour | normal
+kilenc huszonöt
+
+## nl_ts9_26 | lead | normal
+kilenc huszonhat
+
+## nc_ts9_26 | colour | normal
+kilenc huszonhat
+
+## nl_ts9_27 | lead | normal
+kilenc huszonhét
+
+## nc_ts9_27 | colour | normal
+kilenc huszonhét
+
+## nl_ts9_28 | lead | normal
+kilenc huszonnyolc
+
+## nc_ts9_28 | colour | normal
+kilenc huszonnyolc
+
+## nl_ts9_29 | lead | normal
+kilenc huszonkilenc
+
+## nc_ts9_29 | colour | normal
+kilenc huszonkilenc
+
+## nl_ts9_30 | lead | normal
+kilenc harminc
+
+## nc_ts9_30 | colour | normal
+kilenc harminc
+
+## nl_ts9_31 | lead | normal
+kilenc harmincegy
+
+## nc_ts9_31 | colour | normal
+kilenc harmincegy
+
+## nl_ts9_32 | lead | normal
+kilenc harminckettő
+
+## nc_ts9_32 | colour | normal
+kilenc harminckettő
+
+## nl_ts9_33 | lead | normal
+kilenc harminchárom
+
+## nc_ts9_33 | colour | normal
+kilenc harminchárom
+
+## nl_ts9_34 | lead | normal
+kilenc harmincnégy
+
+## nc_ts9_34 | colour | normal
+kilenc harmincnégy
+
+## nl_ts9_35 | lead | normal
+kilenc harmincöt
+
+## nc_ts9_35 | colour | normal
+kilenc harmincöt
+
+## nl_ts9_36 | lead | normal
+kilenc harminchat
+
+## nc_ts9_36 | colour | normal
+kilenc harminchat
+
+## nl_ts9_37 | lead | normal
+kilenc harminchét
+
+## nc_ts9_37 | colour | normal
+kilenc harminchét
+
+## nl_ts9_38 | lead | normal
+kilenc harmincnyolc
+
+## nc_ts9_38 | colour | normal
+kilenc harmincnyolc
+
+## nl_ts9_39 | lead | normal
+kilenc harminckilenc
+
+## nc_ts9_39 | colour | normal
+kilenc harminckilenc
+
+## nl_ts9_40 | lead | normal
+kilenc negyven
+
+## nc_ts9_40 | colour | normal
+kilenc negyven
+
+## nl_ts9_41 | lead | normal
+kilenc negyvenegy
+
+## nc_ts9_41 | colour | normal
+kilenc negyvenegy
+
+## nl_ts9_42 | lead | normal
+kilenc negyvenkettő
+
+## nc_ts9_42 | colour | normal
+kilenc negyvenkettő
+
+## nl_ts9_43 | lead | normal
+kilenc negyvenhárom
+
+## nc_ts9_43 | colour | normal
+kilenc negyvenhárom
+
+## nl_ts9_44 | lead | normal
+kilenc negyvennégy
+
+## nc_ts9_44 | colour | normal
+kilenc negyvennégy
+
+## nl_ts9_45 | lead | normal
+kilenc negyvenöt
+
+## nc_ts9_45 | colour | normal
+kilenc negyvenöt
+
+## nl_ts9_46 | lead | normal
+kilenc negyvenhat
+
+## nc_ts9_46 | colour | normal
+kilenc negyvenhat
+
+## nl_ts9_47 | lead | normal
+kilenc negyvenhét
+
+## nc_ts9_47 | colour | normal
+kilenc negyvenhét
+
+## nl_ts9_48 | lead | normal
+kilenc negyvennyolc
+
+## nc_ts9_48 | colour | normal
+kilenc negyvennyolc
+
+## nl_ts9_49 | lead | normal
+kilenc negyvenkilenc
+
+## nc_ts9_49 | colour | normal
+kilenc negyvenkilenc
+
+## nl_ts9_50 | lead | normal
+kilenc ötven
+
+## nc_ts9_50 | colour | normal
+kilenc ötven
+
+## nl_ts9_51 | lead | normal
+kilenc ötvenegy
+
+## nc_ts9_51 | colour | normal
+kilenc ötvenegy
+
+## nl_ts9_52 | lead | normal
+kilenc ötvenkettő
+
+## nc_ts9_52 | colour | normal
+kilenc ötvenkettő
+
+## nl_ts9_53 | lead | normal
+kilenc ötvenhárom
+
+## nc_ts9_53 | colour | normal
+kilenc ötvenhárom
+
+## nl_ts9_54 | lead | normal
+kilenc ötvennégy
+
+## nc_ts9_54 | colour | normal
+kilenc ötvennégy
+
+## nl_ts9_55 | lead | normal
+kilenc ötvenöt
+
+## nc_ts9_55 | colour | normal
+kilenc ötvenöt
+
+## nl_ts9_56 | lead | normal
+kilenc ötvenhat
+
+## nc_ts9_56 | colour | normal
+kilenc ötvenhat
+
+## nl_ts9_57 | lead | normal
+kilenc ötvenhét
+
+## nc_ts9_57 | colour | normal
+kilenc ötvenhét
+
+## nl_ts9_58 | lead | normal
+kilenc ötvennyolc
+
+## nc_ts9_58 | colour | normal
+kilenc ötvennyolc
+
+## nl_ts9_59 | lead | normal
+kilenc ötvenkilenc
+
+## nc_ts9_59 | colour | normal
+kilenc ötvenkilenc
+
+## nl_ts10_0 | lead | normal
+kerek tíz perc
+
+## nc_ts10_0 | colour | normal
+kerek tíz perc
+
+## nl_ts10_1 | lead | normal
+tíz perc egy
+
+## nc_ts10_1 | colour | normal
+tíz perc egy
+
+## nl_ts10_2 | lead | normal
+tíz perc kettő
+
+## nc_ts10_2 | colour | normal
+tíz perc kettő
+
+## nl_ts10_3 | lead | normal
+tíz perc három
+
+## nc_ts10_3 | colour | normal
+tíz perc három
+
+## nl_ts10_4 | lead | normal
+tíz perc négy
+
+## nc_ts10_4 | colour | normal
+tíz perc négy
+
+## nl_ts10_5 | lead | normal
+tíz perc öt
+
+## nc_ts10_5 | colour | normal
+tíz perc öt
+
+## nl_ts10_6 | lead | normal
+tíz perc hat
+
+## nc_ts10_6 | colour | normal
+tíz perc hat
+
+## nl_ts10_7 | lead | normal
+tíz perc hét
+
+## nc_ts10_7 | colour | normal
+tíz perc hét
+
+## nl_ts10_8 | lead | normal
+tíz perc nyolc
+
+## nc_ts10_8 | colour | normal
+tíz perc nyolc
+
+## nl_ts10_9 | lead | normal
+tíz perc kilenc
+
+## nc_ts10_9 | colour | normal
+tíz perc kilenc
+
+## nl_ts10_10 | lead | normal
+tíz tíz
+
+## nc_ts10_10 | colour | normal
+tíz tíz
+
+## nl_ts10_11 | lead | normal
+tíz tizenegy
+
+## nc_ts10_11 | colour | normal
+tíz tizenegy
+
+## nl_ts10_12 | lead | normal
+tíz tizenkettő
+
+## nc_ts10_12 | colour | normal
+tíz tizenkettő
+
+## nl_ts10_13 | lead | normal
+tíz tizenhárom
+
+## nc_ts10_13 | colour | normal
+tíz tizenhárom
+
+## nl_ts10_14 | lead | normal
+tíz tizennégy
+
+## nc_ts10_14 | colour | normal
+tíz tizennégy
+
+## nl_ts10_15 | lead | normal
+tíz tizenöt
+
+## nc_ts10_15 | colour | normal
+tíz tizenöt
+
+## nl_ts10_16 | lead | normal
+tíz tizenhat
+
+## nc_ts10_16 | colour | normal
+tíz tizenhat
+
+## nl_ts10_17 | lead | normal
+tíz tizenhét
+
+## nc_ts10_17 | colour | normal
+tíz tizenhét
+
+## nl_ts10_18 | lead | normal
+tíz tizennyolc
+
+## nc_ts10_18 | colour | normal
+tíz tizennyolc
+
+## nl_ts10_19 | lead | normal
+tíz tizenkilenc
+
+## nc_ts10_19 | colour | normal
+tíz tizenkilenc
+
+## nl_ts10_20 | lead | normal
+tíz húsz
+
+## nc_ts10_20 | colour | normal
+tíz húsz
+
+## nl_ts10_21 | lead | normal
+tíz huszonegy
+
+## nc_ts10_21 | colour | normal
+tíz huszonegy
+
+## nl_ts10_22 | lead | normal
+tíz huszonkettő
+
+## nc_ts10_22 | colour | normal
+tíz huszonkettő
+
+## nl_ts10_23 | lead | normal
+tíz huszonhárom
+
+## nc_ts10_23 | colour | normal
+tíz huszonhárom
+
+## nl_ts10_24 | lead | normal
+tíz huszonnégy
+
+## nc_ts10_24 | colour | normal
+tíz huszonnégy
+
+## nl_ts10_25 | lead | normal
+tíz huszonöt
+
+## nc_ts10_25 | colour | normal
+tíz huszonöt
+
+## nl_ts10_26 | lead | normal
+tíz huszonhat
+
+## nc_ts10_26 | colour | normal
+tíz huszonhat
+
+## nl_ts10_27 | lead | normal
+tíz huszonhét
+
+## nc_ts10_27 | colour | normal
+tíz huszonhét
+
+## nl_ts10_28 | lead | normal
+tíz huszonnyolc
+
+## nc_ts10_28 | colour | normal
+tíz huszonnyolc
+
+## nl_ts10_29 | lead | normal
+tíz huszonkilenc
+
+## nc_ts10_29 | colour | normal
+tíz huszonkilenc
+
+## nl_ts10_30 | lead | normal
+tíz harminc
+
+## nc_ts10_30 | colour | normal
+tíz harminc
+
+## nl_ts10_31 | lead | normal
+tíz harmincegy
+
+## nc_ts10_31 | colour | normal
+tíz harmincegy
+
+## nl_ts10_32 | lead | normal
+tíz harminckettő
+
+## nc_ts10_32 | colour | normal
+tíz harminckettő
+
+## nl_ts10_33 | lead | normal
+tíz harminchárom
+
+## nc_ts10_33 | colour | normal
+tíz harminchárom
+
+## nl_ts10_34 | lead | normal
+tíz harmincnégy
+
+## nc_ts10_34 | colour | normal
+tíz harmincnégy
+
+## nl_ts10_35 | lead | normal
+tíz harmincöt
+
+## nc_ts10_35 | colour | normal
+tíz harmincöt
+
+## nl_ts10_36 | lead | normal
+tíz harminchat
+
+## nc_ts10_36 | colour | normal
+tíz harminchat
+
+## nl_ts10_37 | lead | normal
+tíz harminchét
+
+## nc_ts10_37 | colour | normal
+tíz harminchét
+
+## nl_ts10_38 | lead | normal
+tíz harmincnyolc
+
+## nc_ts10_38 | colour | normal
+tíz harmincnyolc
+
+## nl_ts10_39 | lead | normal
+tíz harminckilenc
+
+## nc_ts10_39 | colour | normal
+tíz harminckilenc
+
+## nl_ts10_40 | lead | normal
+tíz negyven
+
+## nc_ts10_40 | colour | normal
+tíz negyven
+
+## nl_ts10_41 | lead | normal
+tíz negyvenegy
+
+## nc_ts10_41 | colour | normal
+tíz negyvenegy
+
+## nl_ts10_42 | lead | normal
+tíz negyvenkettő
+
+## nc_ts10_42 | colour | normal
+tíz negyvenkettő
+
+## nl_ts10_43 | lead | normal
+tíz negyvenhárom
+
+## nc_ts10_43 | colour | normal
+tíz negyvenhárom
+
+## nl_ts10_44 | lead | normal
+tíz negyvennégy
+
+## nc_ts10_44 | colour | normal
+tíz negyvennégy
+
+## nl_ts10_45 | lead | normal
+tíz negyvenöt
+
+## nc_ts10_45 | colour | normal
+tíz negyvenöt
+
+## nl_ts10_46 | lead | normal
+tíz negyvenhat
+
+## nc_ts10_46 | colour | normal
+tíz negyvenhat
+
+## nl_ts10_47 | lead | normal
+tíz negyvenhét
+
+## nc_ts10_47 | colour | normal
+tíz negyvenhét
+
+## nl_ts10_48 | lead | normal
+tíz negyvennyolc
+
+## nc_ts10_48 | colour | normal
+tíz negyvennyolc
+
+## nl_ts10_49 | lead | normal
+tíz negyvenkilenc
+
+## nc_ts10_49 | colour | normal
+tíz negyvenkilenc
+
+## nl_ts10_50 | lead | normal
+tíz ötven
+
+## nc_ts10_50 | colour | normal
+tíz ötven
+
+## nl_ts10_51 | lead | normal
+tíz ötvenegy
+
+## nc_ts10_51 | colour | normal
+tíz ötvenegy
+
+## nl_ts10_52 | lead | normal
+tíz ötvenkettő
+
+## nc_ts10_52 | colour | normal
+tíz ötvenkettő
+
+## nl_ts10_53 | lead | normal
+tíz ötvenhárom
+
+## nc_ts10_53 | colour | normal
+tíz ötvenhárom
+
+## nl_ts10_54 | lead | normal
+tíz ötvennégy
+
+## nc_ts10_54 | colour | normal
+tíz ötvennégy
+
+## nl_ts10_55 | lead | normal
+tíz ötvenöt
+
+## nc_ts10_55 | colour | normal
+tíz ötvenöt
+
+## nl_ts10_56 | lead | normal
+tíz ötvenhat
+
+## nc_ts10_56 | colour | normal
+tíz ötvenhat
+
+## nl_ts10_57 | lead | normal
+tíz ötvenhét
+
+## nc_ts10_57 | colour | normal
+tíz ötvenhét
+
+## nl_ts10_58 | lead | normal
+tíz ötvennyolc
+
+## nc_ts10_58 | colour | normal
+tíz ötvennyolc
+
+## nl_ts10_59 | lead | normal
+tíz ötvenkilenc
+
+## nc_ts10_59 | colour | normal
+tíz ötvenkilenc
+
+## nl_ts11_0 | lead | normal
+kerek tizenegy perc
+
+## nc_ts11_0 | colour | normal
+kerek tizenegy perc
+
+## nl_ts11_1 | lead | normal
+tizenegy perc egy
+
+## nc_ts11_1 | colour | normal
+tizenegy perc egy
+
+## nl_ts11_2 | lead | normal
+tizenegy perc kettő
+
+## nc_ts11_2 | colour | normal
+tizenegy perc kettő
+
+## nl_ts11_3 | lead | normal
+tizenegy perc három
+
+## nc_ts11_3 | colour | normal
+tizenegy perc három
+
+## nl_ts11_4 | lead | normal
+tizenegy perc négy
+
+## nc_ts11_4 | colour | normal
+tizenegy perc négy
+
+## nl_ts11_5 | lead | normal
+tizenegy perc öt
+
+## nc_ts11_5 | colour | normal
+tizenegy perc öt
+
+## nl_ts11_6 | lead | normal
+tizenegy perc hat
+
+## nc_ts11_6 | colour | normal
+tizenegy perc hat
+
+## nl_ts11_7 | lead | normal
+tizenegy perc hét
+
+## nc_ts11_7 | colour | normal
+tizenegy perc hét
+
+## nl_ts11_8 | lead | normal
+tizenegy perc nyolc
+
+## nc_ts11_8 | colour | normal
+tizenegy perc nyolc
+
+## nl_ts11_9 | lead | normal
+tizenegy perc kilenc
+
+## nc_ts11_9 | colour | normal
+tizenegy perc kilenc
+
+## nl_ts11_10 | lead | normal
+tizenegy tíz
+
+## nc_ts11_10 | colour | normal
+tizenegy tíz
+
+## nl_ts11_11 | lead | normal
+tizenegy tizenegy
+
+## nc_ts11_11 | colour | normal
+tizenegy tizenegy
+
+## nl_ts11_12 | lead | normal
+tizenegy tizenkettő
+
+## nc_ts11_12 | colour | normal
+tizenegy tizenkettő
+
+## nl_ts11_13 | lead | normal
+tizenegy tizenhárom
+
+## nc_ts11_13 | colour | normal
+tizenegy tizenhárom
+
+## nl_ts11_14 | lead | normal
+tizenegy tizennégy
+
+## nc_ts11_14 | colour | normal
+tizenegy tizennégy
+
+## nl_ts11_15 | lead | normal
+tizenegy tizenöt
+
+## nc_ts11_15 | colour | normal
+tizenegy tizenöt
+
+## nl_ts11_16 | lead | normal
+tizenegy tizenhat
+
+## nc_ts11_16 | colour | normal
+tizenegy tizenhat
+
+## nl_ts11_17 | lead | normal
+tizenegy tizenhét
+
+## nc_ts11_17 | colour | normal
+tizenegy tizenhét
+
+## nl_ts11_18 | lead | normal
+tizenegy tizennyolc
+
+## nc_ts11_18 | colour | normal
+tizenegy tizennyolc
+
+## nl_ts11_19 | lead | normal
+tizenegy tizenkilenc
+
+## nc_ts11_19 | colour | normal
+tizenegy tizenkilenc
+
+## nl_ts11_20 | lead | normal
+tizenegy húsz
+
+## nc_ts11_20 | colour | normal
+tizenegy húsz
+
+## nl_ts11_21 | lead | normal
+tizenegy huszonegy
+
+## nc_ts11_21 | colour | normal
+tizenegy huszonegy
+
+## nl_ts11_22 | lead | normal
+tizenegy huszonkettő
+
+## nc_ts11_22 | colour | normal
+tizenegy huszonkettő
+
+## nl_ts11_23 | lead | normal
+tizenegy huszonhárom
+
+## nc_ts11_23 | colour | normal
+tizenegy huszonhárom
+
+## nl_ts11_24 | lead | normal
+tizenegy huszonnégy
+
+## nc_ts11_24 | colour | normal
+tizenegy huszonnégy
+
+## nl_ts11_25 | lead | normal
+tizenegy huszonöt
+
+## nc_ts11_25 | colour | normal
+tizenegy huszonöt
+
+## nl_ts11_26 | lead | normal
+tizenegy huszonhat
+
+## nc_ts11_26 | colour | normal
+tizenegy huszonhat
+
+## nl_ts11_27 | lead | normal
+tizenegy huszonhét
+
+## nc_ts11_27 | colour | normal
+tizenegy huszonhét
+
+## nl_ts11_28 | lead | normal
+tizenegy huszonnyolc
+
+## nc_ts11_28 | colour | normal
+tizenegy huszonnyolc
+
+## nl_ts11_29 | lead | normal
+tizenegy huszonkilenc
+
+## nc_ts11_29 | colour | normal
+tizenegy huszonkilenc
+
+## nl_ts11_30 | lead | normal
+tizenegy harminc
+
+## nc_ts11_30 | colour | normal
+tizenegy harminc
+
+## nl_ts11_31 | lead | normal
+tizenegy harmincegy
+
+## nc_ts11_31 | colour | normal
+tizenegy harmincegy
+
+## nl_ts11_32 | lead | normal
+tizenegy harminckettő
+
+## nc_ts11_32 | colour | normal
+tizenegy harminckettő
+
+## nl_ts11_33 | lead | normal
+tizenegy harminchárom
+
+## nc_ts11_33 | colour | normal
+tizenegy harminchárom
+
+## nl_ts11_34 | lead | normal
+tizenegy harmincnégy
+
+## nc_ts11_34 | colour | normal
+tizenegy harmincnégy
+
+## nl_ts11_35 | lead | normal
+tizenegy harmincöt
+
+## nc_ts11_35 | colour | normal
+tizenegy harmincöt
+
+## nl_ts11_36 | lead | normal
+tizenegy harminchat
+
+## nc_ts11_36 | colour | normal
+tizenegy harminchat
+
+## nl_ts11_37 | lead | normal
+tizenegy harminchét
+
+## nc_ts11_37 | colour | normal
+tizenegy harminchét
+
+## nl_ts11_38 | lead | normal
+tizenegy harmincnyolc
+
+## nc_ts11_38 | colour | normal
+tizenegy harmincnyolc
+
+## nl_ts11_39 | lead | normal
+tizenegy harminckilenc
+
+## nc_ts11_39 | colour | normal
+tizenegy harminckilenc
+
+## nl_ts11_40 | lead | normal
+tizenegy negyven
+
+## nc_ts11_40 | colour | normal
+tizenegy negyven
+
+## nl_ts11_41 | lead | normal
+tizenegy negyvenegy
+
+## nc_ts11_41 | colour | normal
+tizenegy negyvenegy
+
+## nl_ts11_42 | lead | normal
+tizenegy negyvenkettő
+
+## nc_ts11_42 | colour | normal
+tizenegy negyvenkettő
+
+## nl_ts11_43 | lead | normal
+tizenegy negyvenhárom
+
+## nc_ts11_43 | colour | normal
+tizenegy negyvenhárom
+
+## nl_ts11_44 | lead | normal
+tizenegy negyvennégy
+
+## nc_ts11_44 | colour | normal
+tizenegy negyvennégy
+
+## nl_ts11_45 | lead | normal
+tizenegy negyvenöt
+
+## nc_ts11_45 | colour | normal
+tizenegy negyvenöt
+
+## nl_ts11_46 | lead | normal
+tizenegy negyvenhat
+
+## nc_ts11_46 | colour | normal
+tizenegy negyvenhat
+
+## nl_ts11_47 | lead | normal
+tizenegy negyvenhét
+
+## nc_ts11_47 | colour | normal
+tizenegy negyvenhét
+
+## nl_ts11_48 | lead | normal
+tizenegy negyvennyolc
+
+## nc_ts11_48 | colour | normal
+tizenegy negyvennyolc
+
+## nl_ts11_49 | lead | normal
+tizenegy negyvenkilenc
+
+## nc_ts11_49 | colour | normal
+tizenegy negyvenkilenc
+
+## nl_ts11_50 | lead | normal
+tizenegy ötven
+
+## nc_ts11_50 | colour | normal
+tizenegy ötven
+
+## nl_ts11_51 | lead | normal
+tizenegy ötvenegy
+
+## nc_ts11_51 | colour | normal
+tizenegy ötvenegy
+
+## nl_ts11_52 | lead | normal
+tizenegy ötvenkettő
+
+## nc_ts11_52 | colour | normal
+tizenegy ötvenkettő
+
+## nl_ts11_53 | lead | normal
+tizenegy ötvenhárom
+
+## nc_ts11_53 | colour | normal
+tizenegy ötvenhárom
+
+## nl_ts11_54 | lead | normal
+tizenegy ötvennégy
+
+## nc_ts11_54 | colour | normal
+tizenegy ötvennégy
+
+## nl_ts11_55 | lead | normal
+tizenegy ötvenöt
+
+## nc_ts11_55 | colour | normal
+tizenegy ötvenöt
+
+## nl_ts11_56 | lead | normal
+tizenegy ötvenhat
+
+## nc_ts11_56 | colour | normal
+tizenegy ötvenhat
+
+## nl_ts11_57 | lead | normal
+tizenegy ötvenhét
+
+## nc_ts11_57 | colour | normal
+tizenegy ötvenhét
+
+## nl_ts11_58 | lead | normal
+tizenegy ötvennyolc
+
+## nc_ts11_58 | colour | normal
+tizenegy ötvennyolc
+
+## nl_ts11_59 | lead | normal
+tizenegy ötvenkilenc
+
+## nc_ts11_59 | colour | normal
+tizenegy ötvenkilenc
+
+## nl_ts12_0 | lead | normal
+kerek tizenkét perc
+
+## nc_ts12_0 | colour | normal
+kerek tizenkét perc
+
+## nl_ts12_1 | lead | normal
+tizenkét perc egy
+
+## nc_ts12_1 | colour | normal
+tizenkét perc egy
+
+## nl_ts12_2 | lead | normal
+tizenkét perc kettő
+
+## nc_ts12_2 | colour | normal
+tizenkét perc kettő
+
+## nl_ts12_3 | lead | normal
+tizenkét perc három
+
+## nc_ts12_3 | colour | normal
+tizenkét perc három
+
+## nl_ts12_4 | lead | normal
+tizenkét perc négy
+
+## nc_ts12_4 | colour | normal
+tizenkét perc négy
+
+## nl_ts12_5 | lead | normal
+tizenkét perc öt
+
+## nc_ts12_5 | colour | normal
+tizenkét perc öt
+
+## nl_ts12_6 | lead | normal
+tizenkét perc hat
+
+## nc_ts12_6 | colour | normal
+tizenkét perc hat
+
+## nl_ts12_7 | lead | normal
+tizenkét perc hét
+
+## nc_ts12_7 | colour | normal
+tizenkét perc hét
+
+## nl_ts12_8 | lead | normal
+tizenkét perc nyolc
+
+## nc_ts12_8 | colour | normal
+tizenkét perc nyolc
+
+## nl_ts12_9 | lead | normal
+tizenkét perc kilenc
+
+## nc_ts12_9 | colour | normal
+tizenkét perc kilenc
+
+## nl_ts12_10 | lead | normal
+tizenkettő tíz
+
+## nc_ts12_10 | colour | normal
+tizenkettő tíz
+
+## nl_ts12_11 | lead | normal
+tizenkettő tizenegy
+
+## nc_ts12_11 | colour | normal
+tizenkettő tizenegy
+
+## nl_ts12_12 | lead | normal
+tizenkettő tizenkettő
+
+## nc_ts12_12 | colour | normal
+tizenkettő tizenkettő
+
+## nl_ts12_13 | lead | normal
+tizenkettő tizenhárom
+
+## nc_ts12_13 | colour | normal
+tizenkettő tizenhárom
+
+## nl_ts12_14 | lead | normal
+tizenkettő tizennégy
+
+## nc_ts12_14 | colour | normal
+tizenkettő tizennégy
+
+## nl_ts12_15 | lead | normal
+tizenkettő tizenöt
+
+## nc_ts12_15 | colour | normal
+tizenkettő tizenöt
+
+## nl_ts12_16 | lead | normal
+tizenkettő tizenhat
+
+## nc_ts12_16 | colour | normal
+tizenkettő tizenhat
+
+## nl_ts12_17 | lead | normal
+tizenkettő tizenhét
+
+## nc_ts12_17 | colour | normal
+tizenkettő tizenhét
+
+## nl_ts12_18 | lead | normal
+tizenkettő tizennyolc
+
+## nc_ts12_18 | colour | normal
+tizenkettő tizennyolc
+
+## nl_ts12_19 | lead | normal
+tizenkettő tizenkilenc
+
+## nc_ts12_19 | colour | normal
+tizenkettő tizenkilenc
+
+## nl_ts12_20 | lead | normal
+tizenkettő húsz
+
+## nc_ts12_20 | colour | normal
+tizenkettő húsz
+
+## nl_ts12_21 | lead | normal
+tizenkettő huszonegy
+
+## nc_ts12_21 | colour | normal
+tizenkettő huszonegy
+
+## nl_ts12_22 | lead | normal
+tizenkettő huszonkettő
+
+## nc_ts12_22 | colour | normal
+tizenkettő huszonkettő
+
+## nl_ts12_23 | lead | normal
+tizenkettő huszonhárom
+
+## nc_ts12_23 | colour | normal
+tizenkettő huszonhárom
+
+## nl_ts12_24 | lead | normal
+tizenkettő huszonnégy
+
+## nc_ts12_24 | colour | normal
+tizenkettő huszonnégy
+
+## nl_ts12_25 | lead | normal
+tizenkettő huszonöt
+
+## nc_ts12_25 | colour | normal
+tizenkettő huszonöt
+
+## nl_ts12_26 | lead | normal
+tizenkettő huszonhat
+
+## nc_ts12_26 | colour | normal
+tizenkettő huszonhat
+
+## nl_ts12_27 | lead | normal
+tizenkettő huszonhét
+
+## nc_ts12_27 | colour | normal
+tizenkettő huszonhét
+
+## nl_ts12_28 | lead | normal
+tizenkettő huszonnyolc
+
+## nc_ts12_28 | colour | normal
+tizenkettő huszonnyolc
+
+## nl_ts12_29 | lead | normal
+tizenkettő huszonkilenc
+
+## nc_ts12_29 | colour | normal
+tizenkettő huszonkilenc
+
+## nl_ts12_30 | lead | normal
+tizenkettő harminc
+
+## nc_ts12_30 | colour | normal
+tizenkettő harminc
+
+## nl_ts12_31 | lead | normal
+tizenkettő harmincegy
+
+## nc_ts12_31 | colour | normal
+tizenkettő harmincegy
+
+## nl_ts12_32 | lead | normal
+tizenkettő harminckettő
+
+## nc_ts12_32 | colour | normal
+tizenkettő harminckettő
+
+## nl_ts12_33 | lead | normal
+tizenkettő harminchárom
+
+## nc_ts12_33 | colour | normal
+tizenkettő harminchárom
+
+## nl_ts12_34 | lead | normal
+tizenkettő harmincnégy
+
+## nc_ts12_34 | colour | normal
+tizenkettő harmincnégy
+
+## nl_ts12_35 | lead | normal
+tizenkettő harmincöt
+
+## nc_ts12_35 | colour | normal
+tizenkettő harmincöt
+
+## nl_ts12_36 | lead | normal
+tizenkettő harminchat
+
+## nc_ts12_36 | colour | normal
+tizenkettő harminchat
+
+## nl_ts12_37 | lead | normal
+tizenkettő harminchét
+
+## nc_ts12_37 | colour | normal
+tizenkettő harminchét
+
+## nl_ts12_38 | lead | normal
+tizenkettő harmincnyolc
+
+## nc_ts12_38 | colour | normal
+tizenkettő harmincnyolc
+
+## nl_ts12_39 | lead | normal
+tizenkettő harminckilenc
+
+## nc_ts12_39 | colour | normal
+tizenkettő harminckilenc
+
+## nl_ts12_40 | lead | normal
+tizenkettő negyven
+
+## nc_ts12_40 | colour | normal
+tizenkettő negyven
+
+## nl_ts12_41 | lead | normal
+tizenkettő negyvenegy
+
+## nc_ts12_41 | colour | normal
+tizenkettő negyvenegy
+
+## nl_ts12_42 | lead | normal
+tizenkettő negyvenkettő
+
+## nc_ts12_42 | colour | normal
+tizenkettő negyvenkettő
+
+## nl_ts12_43 | lead | normal
+tizenkettő negyvenhárom
+
+## nc_ts12_43 | colour | normal
+tizenkettő negyvenhárom
+
+## nl_ts12_44 | lead | normal
+tizenkettő negyvennégy
+
+## nc_ts12_44 | colour | normal
+tizenkettő negyvennégy
+
+## nl_ts12_45 | lead | normal
+tizenkettő negyvenöt
+
+## nc_ts12_45 | colour | normal
+tizenkettő negyvenöt
+
+## nl_ts12_46 | lead | normal
+tizenkettő negyvenhat
+
+## nc_ts12_46 | colour | normal
+tizenkettő negyvenhat
+
+## nl_ts12_47 | lead | normal
+tizenkettő negyvenhét
+
+## nc_ts12_47 | colour | normal
+tizenkettő negyvenhét
+
+## nl_ts12_48 | lead | normal
+tizenkettő negyvennyolc
+
+## nc_ts12_48 | colour | normal
+tizenkettő negyvennyolc
+
+## nl_ts12_49 | lead | normal
+tizenkettő negyvenkilenc
+
+## nc_ts12_49 | colour | normal
+tizenkettő negyvenkilenc
+
+## nl_ts12_50 | lead | normal
+tizenkettő ötven
+
+## nc_ts12_50 | colour | normal
+tizenkettő ötven
+
+## nl_ts12_51 | lead | normal
+tizenkettő ötvenegy
+
+## nc_ts12_51 | colour | normal
+tizenkettő ötvenegy
+
+## nl_ts12_52 | lead | normal
+tizenkettő ötvenkettő
+
+## nc_ts12_52 | colour | normal
+tizenkettő ötvenkettő
+
+## nl_ts12_53 | lead | normal
+tizenkettő ötvenhárom
+
+## nc_ts12_53 | colour | normal
+tizenkettő ötvenhárom
+
+## nl_ts12_54 | lead | normal
+tizenkettő ötvennégy
+
+## nc_ts12_54 | colour | normal
+tizenkettő ötvennégy
+
+## nl_ts12_55 | lead | normal
+tizenkettő ötvenöt
+
+## nc_ts12_55 | colour | normal
+tizenkettő ötvenöt
+
+## nl_ts12_56 | lead | normal
+tizenkettő ötvenhat
+
+## nc_ts12_56 | colour | normal
+tizenkettő ötvenhat
+
+## nl_ts12_57 | lead | normal
+tizenkettő ötvenhét
+
+## nc_ts12_57 | colour | normal
+tizenkettő ötvenhét
+
+## nl_ts12_58 | lead | normal
+tizenkettő ötvennyolc
+
+## nc_ts12_58 | colour | normal
+tizenkettő ötvennyolc
+
+## nl_ts12_59 | lead | normal
+tizenkettő ötvenkilenc
+
+## nc_ts12_59 | colour | normal
+tizenkettő ötvenkilenc
+
+## nl_ts13_0 | lead | normal
+kerek tizenhárom perc
+
+## nc_ts13_0 | colour | normal
+kerek tizenhárom perc
+
+## nl_ts13_1 | lead | normal
+tizenhárom perc egy
+
+## nc_ts13_1 | colour | normal
+tizenhárom perc egy
+
+## nl_ts13_2 | lead | normal
+tizenhárom perc kettő
+
+## nc_ts13_2 | colour | normal
+tizenhárom perc kettő
+
+## nl_ts13_3 | lead | normal
+tizenhárom perc három
+
+## nc_ts13_3 | colour | normal
+tizenhárom perc három
+
+## nl_ts13_4 | lead | normal
+tizenhárom perc négy
+
+## nc_ts13_4 | colour | normal
+tizenhárom perc négy
+
+## nl_ts13_5 | lead | normal
+tizenhárom perc öt
+
+## nc_ts13_5 | colour | normal
+tizenhárom perc öt
+
+## nl_ts13_6 | lead | normal
+tizenhárom perc hat
+
+## nc_ts13_6 | colour | normal
+tizenhárom perc hat
+
+## nl_ts13_7 | lead | normal
+tizenhárom perc hét
+
+## nc_ts13_7 | colour | normal
+tizenhárom perc hét
+
+## nl_ts13_8 | lead | normal
+tizenhárom perc nyolc
+
+## nc_ts13_8 | colour | normal
+tizenhárom perc nyolc
+
+## nl_ts13_9 | lead | normal
+tizenhárom perc kilenc
+
+## nc_ts13_9 | colour | normal
+tizenhárom perc kilenc
+
+## nl_ts13_10 | lead | normal
+tizenhárom tíz
+
+## nc_ts13_10 | colour | normal
+tizenhárom tíz
+
+## nl_ts13_11 | lead | normal
+tizenhárom tizenegy
+
+## nc_ts13_11 | colour | normal
+tizenhárom tizenegy
+
+## nl_ts13_12 | lead | normal
+tizenhárom tizenkettő
+
+## nc_ts13_12 | colour | normal
+tizenhárom tizenkettő
+
+## nl_ts13_13 | lead | normal
+tizenhárom tizenhárom
+
+## nc_ts13_13 | colour | normal
+tizenhárom tizenhárom
+
+## nl_ts13_14 | lead | normal
+tizenhárom tizennégy
+
+## nc_ts13_14 | colour | normal
+tizenhárom tizennégy
+
+## nl_ts13_15 | lead | normal
+tizenhárom tizenöt
+
+## nc_ts13_15 | colour | normal
+tizenhárom tizenöt
+
+## nl_ts13_16 | lead | normal
+tizenhárom tizenhat
+
+## nc_ts13_16 | colour | normal
+tizenhárom tizenhat
+
+## nl_ts13_17 | lead | normal
+tizenhárom tizenhét
+
+## nc_ts13_17 | colour | normal
+tizenhárom tizenhét
+
+## nl_ts13_18 | lead | normal
+tizenhárom tizennyolc
+
+## nc_ts13_18 | colour | normal
+tizenhárom tizennyolc
+
+## nl_ts13_19 | lead | normal
+tizenhárom tizenkilenc
+
+## nc_ts13_19 | colour | normal
+tizenhárom tizenkilenc
+
+## nl_ts13_20 | lead | normal
+tizenhárom húsz
+
+## nc_ts13_20 | colour | normal
+tizenhárom húsz
+
+## nl_ts13_21 | lead | normal
+tizenhárom huszonegy
+
+## nc_ts13_21 | colour | normal
+tizenhárom huszonegy
+
+## nl_ts13_22 | lead | normal
+tizenhárom huszonkettő
+
+## nc_ts13_22 | colour | normal
+tizenhárom huszonkettő
+
+## nl_ts13_23 | lead | normal
+tizenhárom huszonhárom
+
+## nc_ts13_23 | colour | normal
+tizenhárom huszonhárom
+
+## nl_ts13_24 | lead | normal
+tizenhárom huszonnégy
+
+## nc_ts13_24 | colour | normal
+tizenhárom huszonnégy
+
+## nl_ts13_25 | lead | normal
+tizenhárom huszonöt
+
+## nc_ts13_25 | colour | normal
+tizenhárom huszonöt
+
+## nl_ts13_26 | lead | normal
+tizenhárom huszonhat
+
+## nc_ts13_26 | colour | normal
+tizenhárom huszonhat
+
+## nl_ts13_27 | lead | normal
+tizenhárom huszonhét
+
+## nc_ts13_27 | colour | normal
+tizenhárom huszonhét
+
+## nl_ts13_28 | lead | normal
+tizenhárom huszonnyolc
+
+## nc_ts13_28 | colour | normal
+tizenhárom huszonnyolc
+
+## nl_ts13_29 | lead | normal
+tizenhárom huszonkilenc
+
+## nc_ts13_29 | colour | normal
+tizenhárom huszonkilenc
+
+## nl_ts13_30 | lead | normal
+tizenhárom harminc
+
+## nc_ts13_30 | colour | normal
+tizenhárom harminc
+
+## nl_ts13_31 | lead | normal
+tizenhárom harmincegy
+
+## nc_ts13_31 | colour | normal
+tizenhárom harmincegy
+
+## nl_ts13_32 | lead | normal
+tizenhárom harminckettő
+
+## nc_ts13_32 | colour | normal
+tizenhárom harminckettő
+
+## nl_ts13_33 | lead | normal
+tizenhárom harminchárom
+
+## nc_ts13_33 | colour | normal
+tizenhárom harminchárom
+
+## nl_ts13_34 | lead | normal
+tizenhárom harmincnégy
+
+## nc_ts13_34 | colour | normal
+tizenhárom harmincnégy
+
+## nl_ts13_35 | lead | normal
+tizenhárom harmincöt
+
+## nc_ts13_35 | colour | normal
+tizenhárom harmincöt
+
+## nl_ts13_36 | lead | normal
+tizenhárom harminchat
+
+## nc_ts13_36 | colour | normal
+tizenhárom harminchat
+
+## nl_ts13_37 | lead | normal
+tizenhárom harminchét
+
+## nc_ts13_37 | colour | normal
+tizenhárom harminchét
+
+## nl_ts13_38 | lead | normal
+tizenhárom harmincnyolc
+
+## nc_ts13_38 | colour | normal
+tizenhárom harmincnyolc
+
+## nl_ts13_39 | lead | normal
+tizenhárom harminckilenc
+
+## nc_ts13_39 | colour | normal
+tizenhárom harminckilenc
+
+## nl_ts13_40 | lead | normal
+tizenhárom negyven
+
+## nc_ts13_40 | colour | normal
+tizenhárom negyven
+
+## nl_ts13_41 | lead | normal
+tizenhárom negyvenegy
+
+## nc_ts13_41 | colour | normal
+tizenhárom negyvenegy
+
+## nl_ts13_42 | lead | normal
+tizenhárom negyvenkettő
+
+## nc_ts13_42 | colour | normal
+tizenhárom negyvenkettő
+
+## nl_ts13_43 | lead | normal
+tizenhárom negyvenhárom
+
+## nc_ts13_43 | colour | normal
+tizenhárom negyvenhárom
+
+## nl_ts13_44 | lead | normal
+tizenhárom negyvennégy
+
+## nc_ts13_44 | colour | normal
+tizenhárom negyvennégy
+
+## nl_ts13_45 | lead | normal
+tizenhárom negyvenöt
+
+## nc_ts13_45 | colour | normal
+tizenhárom negyvenöt
+
+## nl_ts13_46 | lead | normal
+tizenhárom negyvenhat
+
+## nc_ts13_46 | colour | normal
+tizenhárom negyvenhat
+
+## nl_ts13_47 | lead | normal
+tizenhárom negyvenhét
+
+## nc_ts13_47 | colour | normal
+tizenhárom negyvenhét
+
+## nl_ts13_48 | lead | normal
+tizenhárom negyvennyolc
+
+## nc_ts13_48 | colour | normal
+tizenhárom negyvennyolc
+
+## nl_ts13_49 | lead | normal
+tizenhárom negyvenkilenc
+
+## nc_ts13_49 | colour | normal
+tizenhárom negyvenkilenc
+
+## nl_ts13_50 | lead | normal
+tizenhárom ötven
+
+## nc_ts13_50 | colour | normal
+tizenhárom ötven
+
+## nl_ts13_51 | lead | normal
+tizenhárom ötvenegy
+
+## nc_ts13_51 | colour | normal
+tizenhárom ötvenegy
+
+## nl_ts13_52 | lead | normal
+tizenhárom ötvenkettő
+
+## nc_ts13_52 | colour | normal
+tizenhárom ötvenkettő
+
+## nl_ts13_53 | lead | normal
+tizenhárom ötvenhárom
+
+## nc_ts13_53 | colour | normal
+tizenhárom ötvenhárom
+
+## nl_ts13_54 | lead | normal
+tizenhárom ötvennégy
+
+## nc_ts13_54 | colour | normal
+tizenhárom ötvennégy
+
+## nl_ts13_55 | lead | normal
+tizenhárom ötvenöt
+
+## nc_ts13_55 | colour | normal
+tizenhárom ötvenöt
+
+## nl_ts13_56 | lead | normal
+tizenhárom ötvenhat
+
+## nc_ts13_56 | colour | normal
+tizenhárom ötvenhat
+
+## nl_ts13_57 | lead | normal
+tizenhárom ötvenhét
+
+## nc_ts13_57 | colour | normal
+tizenhárom ötvenhét
+
+## nl_ts13_58 | lead | normal
+tizenhárom ötvennyolc
+
+## nc_ts13_58 | colour | normal
+tizenhárom ötvennyolc
+
+## nl_ts13_59 | lead | normal
+tizenhárom ötvenkilenc
+
+## nc_ts13_59 | colour | normal
+tizenhárom ötvenkilenc
+
+## nl_ts14_0 | lead | normal
+kerek tizennégy perc
+
+## nc_ts14_0 | colour | normal
+kerek tizennégy perc
+
+## nl_ts14_1 | lead | normal
+tizennégy perc egy
+
+## nc_ts14_1 | colour | normal
+tizennégy perc egy
+
+## nl_ts14_2 | lead | normal
+tizennégy perc kettő
+
+## nc_ts14_2 | colour | normal
+tizennégy perc kettő
+
+## nl_ts14_3 | lead | normal
+tizennégy perc három
+
+## nc_ts14_3 | colour | normal
+tizennégy perc három
+
+## nl_ts14_4 | lead | normal
+tizennégy perc négy
+
+## nc_ts14_4 | colour | normal
+tizennégy perc négy
+
+## nl_ts14_5 | lead | normal
+tizennégy perc öt
+
+## nc_ts14_5 | colour | normal
+tizennégy perc öt
+
+## nl_ts14_6 | lead | normal
+tizennégy perc hat
+
+## nc_ts14_6 | colour | normal
+tizennégy perc hat
+
+## nl_ts14_7 | lead | normal
+tizennégy perc hét
+
+## nc_ts14_7 | colour | normal
+tizennégy perc hét
+
+## nl_ts14_8 | lead | normal
+tizennégy perc nyolc
+
+## nc_ts14_8 | colour | normal
+tizennégy perc nyolc
+
+## nl_ts14_9 | lead | normal
+tizennégy perc kilenc
+
+## nc_ts14_9 | colour | normal
+tizennégy perc kilenc
+
+## nl_ts14_10 | lead | normal
+tizennégy tíz
+
+## nc_ts14_10 | colour | normal
+tizennégy tíz
+
+## nl_ts14_11 | lead | normal
+tizennégy tizenegy
+
+## nc_ts14_11 | colour | normal
+tizennégy tizenegy
+
+## nl_ts14_12 | lead | normal
+tizennégy tizenkettő
+
+## nc_ts14_12 | colour | normal
+tizennégy tizenkettő
+
+## nl_ts14_13 | lead | normal
+tizennégy tizenhárom
+
+## nc_ts14_13 | colour | normal
+tizennégy tizenhárom
+
+## nl_ts14_14 | lead | normal
+tizennégy tizennégy
+
+## nc_ts14_14 | colour | normal
+tizennégy tizennégy
+
+## nl_ts14_15 | lead | normal
+tizennégy tizenöt
+
+## nc_ts14_15 | colour | normal
+tizennégy tizenöt
+
+## nl_ts14_16 | lead | normal
+tizennégy tizenhat
+
+## nc_ts14_16 | colour | normal
+tizennégy tizenhat
+
+## nl_ts14_17 | lead | normal
+tizennégy tizenhét
+
+## nc_ts14_17 | colour | normal
+tizennégy tizenhét
+
+## nl_ts14_18 | lead | normal
+tizennégy tizennyolc
+
+## nc_ts14_18 | colour | normal
+tizennégy tizennyolc
+
+## nl_ts14_19 | lead | normal
+tizennégy tizenkilenc
+
+## nc_ts14_19 | colour | normal
+tizennégy tizenkilenc
+
+## nl_ts14_20 | lead | normal
+tizennégy húsz
+
+## nc_ts14_20 | colour | normal
+tizennégy húsz
+
+## nl_ts14_21 | lead | normal
+tizennégy huszonegy
+
+## nc_ts14_21 | colour | normal
+tizennégy huszonegy
+
+## nl_ts14_22 | lead | normal
+tizennégy huszonkettő
+
+## nc_ts14_22 | colour | normal
+tizennégy huszonkettő
+
+## nl_ts14_23 | lead | normal
+tizennégy huszonhárom
+
+## nc_ts14_23 | colour | normal
+tizennégy huszonhárom
+
+## nl_ts14_24 | lead | normal
+tizennégy huszonnégy
+
+## nc_ts14_24 | colour | normal
+tizennégy huszonnégy
+
+## nl_ts14_25 | lead | normal
+tizennégy huszonöt
+
+## nc_ts14_25 | colour | normal
+tizennégy huszonöt
+
+## nl_ts14_26 | lead | normal
+tizennégy huszonhat
+
+## nc_ts14_26 | colour | normal
+tizennégy huszonhat
+
+## nl_ts14_27 | lead | normal
+tizennégy huszonhét
+
+## nc_ts14_27 | colour | normal
+tizennégy huszonhét
+
+## nl_ts14_28 | lead | normal
+tizennégy huszonnyolc
+
+## nc_ts14_28 | colour | normal
+tizennégy huszonnyolc
+
+## nl_ts14_29 | lead | normal
+tizennégy huszonkilenc
+
+## nc_ts14_29 | colour | normal
+tizennégy huszonkilenc
+
+## nl_ts14_30 | lead | normal
+tizennégy harminc
+
+## nc_ts14_30 | colour | normal
+tizennégy harminc
+
+## nl_ts14_31 | lead | normal
+tizennégy harmincegy
+
+## nc_ts14_31 | colour | normal
+tizennégy harmincegy
+
+## nl_ts14_32 | lead | normal
+tizennégy harminckettő
+
+## nc_ts14_32 | colour | normal
+tizennégy harminckettő
+
+## nl_ts14_33 | lead | normal
+tizennégy harminchárom
+
+## nc_ts14_33 | colour | normal
+tizennégy harminchárom
+
+## nl_ts14_34 | lead | normal
+tizennégy harmincnégy
+
+## nc_ts14_34 | colour | normal
+tizennégy harmincnégy
+
+## nl_ts14_35 | lead | normal
+tizennégy harmincöt
+
+## nc_ts14_35 | colour | normal
+tizennégy harmincöt
+
+## nl_ts14_36 | lead | normal
+tizennégy harminchat
+
+## nc_ts14_36 | colour | normal
+tizennégy harminchat
+
+## nl_ts14_37 | lead | normal
+tizennégy harminchét
+
+## nc_ts14_37 | colour | normal
+tizennégy harminchét
+
+## nl_ts14_38 | lead | normal
+tizennégy harmincnyolc
+
+## nc_ts14_38 | colour | normal
+tizennégy harmincnyolc
+
+## nl_ts14_39 | lead | normal
+tizennégy harminckilenc
+
+## nc_ts14_39 | colour | normal
+tizennégy harminckilenc
+
+## nl_ts14_40 | lead | normal
+tizennégy negyven
+
+## nc_ts14_40 | colour | normal
+tizennégy negyven
+
+## nl_ts14_41 | lead | normal
+tizennégy negyvenegy
+
+## nc_ts14_41 | colour | normal
+tizennégy negyvenegy
+
+## nl_ts14_42 | lead | normal
+tizennégy negyvenkettő
+
+## nc_ts14_42 | colour | normal
+tizennégy negyvenkettő
+
+## nl_ts14_43 | lead | normal
+tizennégy negyvenhárom
+
+## nc_ts14_43 | colour | normal
+tizennégy negyvenhárom
+
+## nl_ts14_44 | lead | normal
+tizennégy negyvennégy
+
+## nc_ts14_44 | colour | normal
+tizennégy negyvennégy
+
+## nl_ts14_45 | lead | normal
+tizennégy negyvenöt
+
+## nc_ts14_45 | colour | normal
+tizennégy negyvenöt
+
+## nl_ts14_46 | lead | normal
+tizennégy negyvenhat
+
+## nc_ts14_46 | colour | normal
+tizennégy negyvenhat
+
+## nl_ts14_47 | lead | normal
+tizennégy negyvenhét
+
+## nc_ts14_47 | colour | normal
+tizennégy negyvenhét
+
+## nl_ts14_48 | lead | normal
+tizennégy negyvennyolc
+
+## nc_ts14_48 | colour | normal
+tizennégy negyvennyolc
+
+## nl_ts14_49 | lead | normal
+tizennégy negyvenkilenc
+
+## nc_ts14_49 | colour | normal
+tizennégy negyvenkilenc
+
+## nl_ts14_50 | lead | normal
+tizennégy ötven
+
+## nc_ts14_50 | colour | normal
+tizennégy ötven
+
+## nl_ts14_51 | lead | normal
+tizennégy ötvenegy
+
+## nc_ts14_51 | colour | normal
+tizennégy ötvenegy
+
+## nl_ts14_52 | lead | normal
+tizennégy ötvenkettő
+
+## nc_ts14_52 | colour | normal
+tizennégy ötvenkettő
+
+## nl_ts14_53 | lead | normal
+tizennégy ötvenhárom
+
+## nc_ts14_53 | colour | normal
+tizennégy ötvenhárom
+
+## nl_ts14_54 | lead | normal
+tizennégy ötvennégy
+
+## nc_ts14_54 | colour | normal
+tizennégy ötvennégy
+
+## nl_ts14_55 | lead | normal
+tizennégy ötvenöt
+
+## nc_ts14_55 | colour | normal
+tizennégy ötvenöt
+
+## nl_ts14_56 | lead | normal
+tizennégy ötvenhat
+
+## nc_ts14_56 | colour | normal
+tizennégy ötvenhat
+
+## nl_ts14_57 | lead | normal
+tizennégy ötvenhét
+
+## nc_ts14_57 | colour | normal
+tizennégy ötvenhét
+
+## nl_ts14_58 | lead | normal
+tizennégy ötvennyolc
+
+## nc_ts14_58 | colour | normal
+tizennégy ötvennyolc
+
+## nl_ts14_59 | lead | normal
+tizennégy ötvenkilenc
+
+## nc_ts14_59 | colour | normal
+tizennégy ötvenkilenc
+
+## nl_ts15_0 | lead | normal
+kerek tizenöt perc
+
+## nc_ts15_0 | colour | normal
+kerek tizenöt perc
+
+## nl_ts15_1 | lead | normal
+tizenöt perc egy
+
+## nc_ts15_1 | colour | normal
+tizenöt perc egy
+
+## nl_ts15_2 | lead | normal
+tizenöt perc kettő
+
+## nc_ts15_2 | colour | normal
+tizenöt perc kettő
+
+## nl_ts15_3 | lead | normal
+tizenöt perc három
+
+## nc_ts15_3 | colour | normal
+tizenöt perc három
+
+## nl_ts15_4 | lead | normal
+tizenöt perc négy
+
+## nc_ts15_4 | colour | normal
+tizenöt perc négy
+
+## nl_ts15_5 | lead | normal
+tizenöt perc öt
+
+## nc_ts15_5 | colour | normal
+tizenöt perc öt
+
+## nl_ts15_6 | lead | normal
+tizenöt perc hat
+
+## nc_ts15_6 | colour | normal
+tizenöt perc hat
+
+## nl_ts15_7 | lead | normal
+tizenöt perc hét
+
+## nc_ts15_7 | colour | normal
+tizenöt perc hét
+
+## nl_ts15_8 | lead | normal
+tizenöt perc nyolc
+
+## nc_ts15_8 | colour | normal
+tizenöt perc nyolc
+
+## nl_ts15_9 | lead | normal
+tizenöt perc kilenc
+
+## nc_ts15_9 | colour | normal
+tizenöt perc kilenc
+
+## nl_ts15_10 | lead | normal
+tizenöt tíz
+
+## nc_ts15_10 | colour | normal
+tizenöt tíz
+
+## nl_ts15_11 | lead | normal
+tizenöt tizenegy
+
+## nc_ts15_11 | colour | normal
+tizenöt tizenegy
+
+## nl_ts15_12 | lead | normal
+tizenöt tizenkettő
+
+## nc_ts15_12 | colour | normal
+tizenöt tizenkettő
+
+## nl_ts15_13 | lead | normal
+tizenöt tizenhárom
+
+## nc_ts15_13 | colour | normal
+tizenöt tizenhárom
+
+## nl_ts15_14 | lead | normal
+tizenöt tizennégy
+
+## nc_ts15_14 | colour | normal
+tizenöt tizennégy
+
+## nl_ts15_15 | lead | normal
+tizenöt tizenöt
+
+## nc_ts15_15 | colour | normal
+tizenöt tizenöt
+
+## nl_ts15_16 | lead | normal
+tizenöt tizenhat
+
+## nc_ts15_16 | colour | normal
+tizenöt tizenhat
+
+## nl_ts15_17 | lead | normal
+tizenöt tizenhét
+
+## nc_ts15_17 | colour | normal
+tizenöt tizenhét
+
+## nl_ts15_18 | lead | normal
+tizenöt tizennyolc
+
+## nc_ts15_18 | colour | normal
+tizenöt tizennyolc
+
+## nl_ts15_19 | lead | normal
+tizenöt tizenkilenc
+
+## nc_ts15_19 | colour | normal
+tizenöt tizenkilenc
+
+## nl_ts15_20 | lead | normal
+tizenöt húsz
+
+## nc_ts15_20 | colour | normal
+tizenöt húsz
+
+## nl_ts15_21 | lead | normal
+tizenöt huszonegy
+
+## nc_ts15_21 | colour | normal
+tizenöt huszonegy
+
+## nl_ts15_22 | lead | normal
+tizenöt huszonkettő
+
+## nc_ts15_22 | colour | normal
+tizenöt huszonkettő
+
+## nl_ts15_23 | lead | normal
+tizenöt huszonhárom
+
+## nc_ts15_23 | colour | normal
+tizenöt huszonhárom
+
+## nl_ts15_24 | lead | normal
+tizenöt huszonnégy
+
+## nc_ts15_24 | colour | normal
+tizenöt huszonnégy
+
+## nl_ts15_25 | lead | normal
+tizenöt huszonöt
+
+## nc_ts15_25 | colour | normal
+tizenöt huszonöt
+
+## nl_ts15_26 | lead | normal
+tizenöt huszonhat
+
+## nc_ts15_26 | colour | normal
+tizenöt huszonhat
+
+## nl_ts15_27 | lead | normal
+tizenöt huszonhét
+
+## nc_ts15_27 | colour | normal
+tizenöt huszonhét
+
+## nl_ts15_28 | lead | normal
+tizenöt huszonnyolc
+
+## nc_ts15_28 | colour | normal
+tizenöt huszonnyolc
+
+## nl_ts15_29 | lead | normal
+tizenöt huszonkilenc
+
+## nc_ts15_29 | colour | normal
+tizenöt huszonkilenc
+
+## nl_ts15_30 | lead | normal
+tizenöt harminc
+
+## nc_ts15_30 | colour | normal
+tizenöt harminc
+
+## nl_ts15_31 | lead | normal
+tizenöt harmincegy
+
+## nc_ts15_31 | colour | normal
+tizenöt harmincegy
+
+## nl_ts15_32 | lead | normal
+tizenöt harminckettő
+
+## nc_ts15_32 | colour | normal
+tizenöt harminckettő
+
+## nl_ts15_33 | lead | normal
+tizenöt harminchárom
+
+## nc_ts15_33 | colour | normal
+tizenöt harminchárom
+
+## nl_ts15_34 | lead | normal
+tizenöt harmincnégy
+
+## nc_ts15_34 | colour | normal
+tizenöt harmincnégy
+
+## nl_ts15_35 | lead | normal
+tizenöt harmincöt
+
+## nc_ts15_35 | colour | normal
+tizenöt harmincöt
+
+## nl_ts15_36 | lead | normal
+tizenöt harminchat
+
+## nc_ts15_36 | colour | normal
+tizenöt harminchat
+
+## nl_ts15_37 | lead | normal
+tizenöt harminchét
+
+## nc_ts15_37 | colour | normal
+tizenöt harminchét
+
+## nl_ts15_38 | lead | normal
+tizenöt harmincnyolc
+
+## nc_ts15_38 | colour | normal
+tizenöt harmincnyolc
+
+## nl_ts15_39 | lead | normal
+tizenöt harminckilenc
+
+## nc_ts15_39 | colour | normal
+tizenöt harminckilenc
+
+## nl_ts15_40 | lead | normal
+tizenöt negyven
+
+## nc_ts15_40 | colour | normal
+tizenöt negyven
+
+## nl_ts15_41 | lead | normal
+tizenöt negyvenegy
+
+## nc_ts15_41 | colour | normal
+tizenöt negyvenegy
+
+## nl_ts15_42 | lead | normal
+tizenöt negyvenkettő
+
+## nc_ts15_42 | colour | normal
+tizenöt negyvenkettő
+
+## nl_ts15_43 | lead | normal
+tizenöt negyvenhárom
+
+## nc_ts15_43 | colour | normal
+tizenöt negyvenhárom
+
+## nl_ts15_44 | lead | normal
+tizenöt negyvennégy
+
+## nc_ts15_44 | colour | normal
+tizenöt negyvennégy
+
+## nl_ts15_45 | lead | normal
+tizenöt negyvenöt
+
+## nc_ts15_45 | colour | normal
+tizenöt negyvenöt
+
+## nl_ts15_46 | lead | normal
+tizenöt negyvenhat
+
+## nc_ts15_46 | colour | normal
+tizenöt negyvenhat
+
+## nl_ts15_47 | lead | normal
+tizenöt negyvenhét
+
+## nc_ts15_47 | colour | normal
+tizenöt negyvenhét
+
+## nl_ts15_48 | lead | normal
+tizenöt negyvennyolc
+
+## nc_ts15_48 | colour | normal
+tizenöt negyvennyolc
+
+## nl_ts15_49 | lead | normal
+tizenöt negyvenkilenc
+
+## nc_ts15_49 | colour | normal
+tizenöt negyvenkilenc
+
+## nl_ts15_50 | lead | normal
+tizenöt ötven
+
+## nc_ts15_50 | colour | normal
+tizenöt ötven
+
+## nl_ts15_51 | lead | normal
+tizenöt ötvenegy
+
+## nc_ts15_51 | colour | normal
+tizenöt ötvenegy
+
+## nl_ts15_52 | lead | normal
+tizenöt ötvenkettő
+
+## nc_ts15_52 | colour | normal
+tizenöt ötvenkettő
+
+## nl_ts15_53 | lead | normal
+tizenöt ötvenhárom
+
+## nc_ts15_53 | colour | normal
+tizenöt ötvenhárom
+
+## nl_ts15_54 | lead | normal
+tizenöt ötvennégy
+
+## nc_ts15_54 | colour | normal
+tizenöt ötvennégy
+
+## nl_ts15_55 | lead | normal
+tizenöt ötvenöt
+
+## nc_ts15_55 | colour | normal
+tizenöt ötvenöt
+
+## nl_ts15_56 | lead | normal
+tizenöt ötvenhat
+
+## nc_ts15_56 | colour | normal
+tizenöt ötvenhat
+
+## nl_ts15_57 | lead | normal
+tizenöt ötvenhét
+
+## nc_ts15_57 | colour | normal
+tizenöt ötvenhét
+
+## nl_ts15_58 | lead | normal
+tizenöt ötvennyolc
+
+## nc_ts15_58 | colour | normal
+tizenöt ötvennyolc
+
+## nl_ts15_59 | lead | normal
+tizenöt ötvenkilenc
+
+## nc_ts15_59 | colour | normal
+tizenöt ötvenkilenc
+
+## nl_tt1 | lead | normal
+egész egy
+
+## nc_tt1 | colour | normal
+egész egy
+
+## nl_tt2 | lead | normal
+egész kettő
+
+## nc_tt2 | colour | normal
+egész kettő
+
+## nl_tt3 | lead | normal
+egész három
+
+## nc_tt3 | colour | normal
+egész három
+
+## nl_tt4 | lead | normal
+egész négy
+
+## nc_tt4 | colour | normal
+egész négy
+
+## nl_tt5 | lead | normal
+egész öt
+
+## nc_tt5 | colour | normal
+egész öt
+
+## nl_tt6 | lead | normal
+egész hat
+
+## nc_tt6 | colour | normal
+egész hat
+
+## nl_tt7 | lead | normal
+egész hét
+
+## nc_tt7 | colour | normal
+egész hét
+
+## nl_tt8 | lead | normal
+egész nyolc
+
+## nc_tt8 | colour | normal
+egész nyolc
+
+## nl_tt9 | lead | normal
+egész kilenc
+
+## nc_tt9 | colour | normal
+egész kilenc
+
+## nl_tq1 | lead | normal
+egész egy
+
+## nl_tq2 | lead | normal
+egész kettő
+
+## nl_tq3 | lead | normal
+egész három
+
+## nl_tq4 | lead | normal
+egész négy
+
+## nl_tq5 | lead | normal
+egész öt
+
+## nl_tq6 | lead | normal
+egész hat
+
+## nl_tq7 | lead | normal
+egész hét
+
+## nl_tq8 | lead | normal
+egész nyolc
+
+## nl_tq9 | lead | normal
+egész kilenc
+
+## nl_tq10 | lead | normal
+egész tíz
+
+## nl_tq11 | lead | normal
+egész tizenegy
+
+## nl_tq12 | lead | normal
+egész tizenkettő
+
+## nl_tq13 | lead | normal
+egész tizenhárom
+
+## nl_tq14 | lead | normal
+egész tizennégy
+
+## nl_tq15 | lead | normal
+egész tizenöt
+
+## nl_tq16 | lead | normal
+egész tizenhat
+
+## nl_tq17 | lead | normal
+egész tizenhét
+
+## nl_tq18 | lead | normal
+egész tizennyolc
+
+## nl_tq19 | lead | normal
+egész tizenkilenc
+
+## nl_tq20 | lead | normal
+egész húsz
+
+## nl_tq21 | lead | normal
+egész huszonegy
+
+## nl_tq22 | lead | normal
+egész huszonkettő
+
+## nl_tq23 | lead | normal
+egész huszonhárom
+
+## nl_tq24 | lead | normal
+egész huszonnégy
+
+## nl_tq25 | lead | normal
+egész huszonöt
+
+## nl_tq26 | lead | normal
+egész huszonhat
+
+## nl_tq27 | lead | normal
+egész huszonhét
+
+## nl_tq28 | lead | normal
+egész huszonnyolc
+
+## nl_tq29 | lead | normal
+egész huszonkilenc
+
+## nl_tq30 | lead | normal
+egész harminc
+
+## nl_tq31 | lead | normal
+egész harmincegy
+
+## nl_tq32 | lead | normal
+egész harminckettő
+
+## nl_tq33 | lead | normal
+egész harminchárom
+
+## nl_tq34 | lead | normal
+egész harmincnégy
+
+## nl_tq35 | lead | normal
+egész harmincöt
+
+## nl_tq36 | lead | normal
+egész harminchat
+
+## nl_tq37 | lead | normal
+egész harminchét
+
+## nl_tq38 | lead | normal
+egész harmincnyolc
+
+## nl_tq39 | lead | normal
+egész harminckilenc
+
+## nl_tq40 | lead | normal
+egész negyven
+
+## nl_tq41 | lead | normal
+egész negyvenegy
+
+## nl_tq42 | lead | normal
+egész negyvenkettő
+
+## nl_tq43 | lead | normal
+egész negyvenhárom
+
+## nl_tq44 | lead | normal
+egész negyvennégy
+
+## nl_tq45 | lead | normal
+egész negyvenöt
+
+## nl_tq46 | lead | normal
+egész negyvenhat
+
+## nl_tq47 | lead | normal
+egész negyvenhét
+
+## nl_tq48 | lead | normal
+egész negyvennyolc
+
+## nl_tq49 | lead | normal
+egész negyvenkilenc
+
+## nl_tq50 | lead | normal
+egész ötven
+
+## nl_tq51 | lead | normal
+egész ötvenegy
+
+## nl_tq52 | lead | normal
+egész ötvenkettő
+
+## nl_tq53 | lead | normal
+egész ötvenhárom
+
+## nl_tq54 | lead | normal
+egész ötvennégy
+
+## nl_tq55 | lead | normal
+egész ötvenöt
+
+## nl_tq56 | lead | normal
+egész ötvenhat
+
+## nl_tq57 | lead | normal
+egész ötvenhét
+
+## nl_tq58 | lead | normal
+egész ötvennyolc
+
+## nl_tq59 | lead | normal
+egész ötvenkilenc
+
+## nl_tq60 | lead | normal
+egész hatvan
+
+## nl_tq61 | lead | normal
+egész hatvanegy
+
+## nl_tq62 | lead | normal
+egész hatvankettő
+
+## nl_tq63 | lead | normal
+egész hatvanhárom
+
+## nl_tq64 | lead | normal
+egész hatvannégy
+
+## nl_tq65 | lead | normal
+egész hatvanöt
+
+## nl_tq66 | lead | normal
+egész hatvanhat
+
+## nl_tq67 | lead | normal
+egész hatvanhét
+
+## nl_tq68 | lead | normal
+egész hatvannyolc
+
+## nl_tq69 | lead | normal
+egész hatvankilenc
+
+## nl_tq70 | lead | normal
+egész hetven
+
+## nl_tq71 | lead | normal
+egész hetvenegy
+
+## nl_tq72 | lead | normal
+egész hetvenkettő
+
+## nl_tq73 | lead | normal
+egész hetvenhárom
+
+## nl_tq74 | lead | normal
+egész hetvennégy
+
+## nl_tq75 | lead | normal
+egész hetvenöt
+
+## nl_tq76 | lead | normal
+egész hetvenhat
+
+## nl_tq77 | lead | normal
+egész hetvenhét
+
+## nl_tq78 | lead | normal
+egész hetvennyolc
+
+## nl_tq79 | lead | normal
+egész hetvenkilenc
+
+## nl_tq80 | lead | normal
+egész nyolcvan
+
+## nl_tq81 | lead | normal
+egész nyolcvanegy
+
+## nl_tq82 | lead | normal
+egész nyolcvankettő
+
+## nl_tq83 | lead | normal
+egész nyolcvanhárom
+
+## nl_tq84 | lead | normal
+egész nyolcvannégy
+
+## nl_tq85 | lead | normal
+egész nyolcvanöt
+
+## nl_tq86 | lead | normal
+egész nyolcvanhat
+
+## nl_tq87 | lead | normal
+egész nyolcvanhét
+
+## nl_tq88 | lead | normal
+egész nyolcvannyolc
+
+## nl_tq89 | lead | normal
+egész nyolcvankilenc
+
+## nl_tq90 | lead | normal
+egész kilencven
+
+## nl_tq91 | lead | normal
+egész kilencvenegy
+
+## nl_tq92 | lead | normal
+egész kilencvenkettő
+
+## nl_tq93 | lead | normal
+egész kilencvenhárom
+
+## nl_tq94 | lead | normal
+egész kilencvennégy
+
+## nl_tq95 | lead | normal
+egész kilencvenöt
+
+## nl_tq96 | lead | normal
+egész kilencvenhat
+
+## nl_tq97 | lead | normal
+egész kilencvenhét
+
+## nl_tq98 | lead | normal
+egész kilencvennyolc
+
+## nl_tq99 | lead | normal
+egész kilencvenkilenc
+
+## nl_tq100 | lead | normal
+egész száz
+
+## nl_tq101 | lead | normal
+egész százegy
+
+## nl_tq102 | lead | normal
+egész százkettő
+
+## nl_tq103 | lead | normal
+egész százhárom
+
+## nl_tq104 | lead | normal
+egész száznégy
+
+## nl_tq105 | lead | normal
+egész százöt
+
+## nl_tq106 | lead | normal
+egész százhat
+
+## nl_tq107 | lead | normal
+egész százhét
+
+## nl_tq108 | lead | normal
+egész száznyolc
+
+## nl_tq109 | lead | normal
+egész százkilenc
+
+## nl_tq110 | lead | normal
+egész száztíz
+
+## nl_tq111 | lead | normal
+egész száztizenegy
+
+## nl_tq112 | lead | normal
+egész száztizenkettő
+
+## nl_tq113 | lead | normal
+egész száztizenhárom
+
+## nl_tq114 | lead | normal
+egész száztizennégy
+
+## nl_tq115 | lead | normal
+egész száztizenöt
+
+## nl_tq116 | lead | normal
+egész száztizenhat
+
+## nl_tq117 | lead | normal
+egész száztizenhét
+
+## nl_tq118 | lead | normal
+egész száztizennyolc
+
+## nl_tq119 | lead | normal
+egész száztizenkilenc
+
+## nl_tq120 | lead | normal
+egész százhúsz
+
+## nl_tq121 | lead | normal
+egész százhuszonegy
+
+## nl_tq122 | lead | normal
+egész százhuszonkettő
+
+## nl_tq123 | lead | normal
+egész százhuszonhárom
+
+## nl_tq124 | lead | normal
+egész százhuszonnégy
+
+## nl_tq125 | lead | normal
+egész százhuszonöt
+
+## nl_tq126 | lead | normal
+egész százhuszonhat
+
+## nl_tq127 | lead | normal
+egész százhuszonhét
+
+## nl_tq128 | lead | normal
+egész százhuszonnyolc
+
+## nl_tq129 | lead | normal
+egész százhuszonkilenc
+
+## nl_tq130 | lead | normal
+egész százharminc
+
+## nl_tq131 | lead | normal
+egész százharmincegy
+
+## nl_tq132 | lead | normal
+egész százharminckettő
+
+## nl_tq133 | lead | normal
+egész százharminchárom
+
+## nl_tq134 | lead | normal
+egész százharmincnégy
+
+## nl_tq135 | lead | normal
+egész százharmincöt
+
+## nl_tq136 | lead | normal
+egész százharminchat
+
+## nl_tq137 | lead | normal
+egész százharminchét
+
+## nl_tq138 | lead | normal
+egész százharmincnyolc
+
+## nl_tq139 | lead | normal
+egész százharminckilenc
+
+## nl_tq140 | lead | normal
+egész száznegyven
+
+## nl_tq141 | lead | normal
+egész száznegyvenegy
+
+## nl_tq142 | lead | normal
+egész száznegyvenkettő
+
+## nl_tq143 | lead | normal
+egész száznegyvenhárom
+
+## nl_tq144 | lead | normal
+egész száznegyvennégy
+
+## nl_tq145 | lead | normal
+egész száznegyvenöt
+
+## nl_tq146 | lead | normal
+egész száznegyvenhat
+
+## nl_tq147 | lead | normal
+egész száznegyvenhét
+
+## nl_tq148 | lead | normal
+egész száznegyvennyolc
+
+## nl_tq149 | lead | normal
+egész száznegyvenkilenc
+
+## nl_tq150 | lead | normal
+egész százötven
+
+## nl_tq151 | lead | normal
+egész százötvenegy
+
+## nl_tq152 | lead | normal
+egész százötvenkettő
+
+## nl_tq153 | lead | normal
+egész százötvenhárom
+
+## nl_tq154 | lead | normal
+egész százötvennégy
+
+## nl_tq155 | lead | normal
+egész százötvenöt
+
+## nl_tq156 | lead | normal
+egész százötvenhat
+
+## nl_tq157 | lead | normal
+egész százötvenhét
+
+## nl_tq158 | lead | normal
+egész százötvennyolc
+
+## nl_tq159 | lead | normal
+egész százötvenkilenc
+
+## nl_tq160 | lead | normal
+egész százhatvan
+
+## nl_tq161 | lead | normal
+egész százhatvanegy
+
+## nl_tq162 | lead | normal
+egész százhatvankettő
+
+## nl_tq163 | lead | normal
+egész százhatvanhárom
+
+## nl_tq164 | lead | normal
+egész százhatvannégy
+
+## nl_tq165 | lead | normal
+egész százhatvanöt
+
+## nl_tq166 | lead | normal
+egész százhatvanhat
+
+## nl_tq167 | lead | normal
+egész százhatvanhét
+
+## nl_tq168 | lead | normal
+egész százhatvannyolc
+
+## nl_tq169 | lead | normal
+egész százhatvankilenc
+
+## nl_tq170 | lead | normal
+egész százhetven
+
+## nl_tq171 | lead | normal
+egész százhetvenegy
+
+## nl_tq172 | lead | normal
+egész százhetvenkettő
+
+## nl_tq173 | lead | normal
+egész százhetvenhárom
+
+## nl_tq174 | lead | normal
+egész százhetvennégy
+
+## nl_tq175 | lead | normal
+egész százhetvenöt
+
+## nl_tq176 | lead | normal
+egész százhetvenhat
+
+## nl_tq177 | lead | normal
+egész százhetvenhét
+
+## nl_tq178 | lead | normal
+egész százhetvennyolc
+
+## nl_tq179 | lead | normal
+egész százhetvenkilenc
+
+## nl_tq180 | lead | normal
+egész száznyolcvan
+
+## nl_tq181 | lead | normal
+egész száznyolcvanegy
+
+## nl_tq182 | lead | normal
+egész száznyolcvankettő
+
+## nl_tq183 | lead | normal
+egész száznyolcvanhárom
+
+## nl_tq184 | lead | normal
+egész száznyolcvannégy
+
+## nl_tq185 | lead | normal
+egész száznyolcvanöt
+
+## nl_tq186 | lead | normal
+egész száznyolcvanhat
+
+## nl_tq187 | lead | normal
+egész száznyolcvanhét
+
+## nl_tq188 | lead | normal
+egész száznyolcvannyolc
+
+## nl_tq189 | lead | normal
+egész száznyolcvankilenc
+
+## nl_tq190 | lead | normal
+egész százkilencven
+
+## nl_tq191 | lead | normal
+egész százkilencvenegy
+
+## nl_tq192 | lead | normal
+egész százkilencvenkettő
+
+## nl_tq193 | lead | normal
+egész százkilencvenhárom
+
+## nl_tq194 | lead | normal
+egész százkilencvennégy
+
+## nl_tq195 | lead | normal
+egész százkilencvenöt
+
+## nl_tq196 | lead | normal
+egész százkilencvenhat
+
+## nl_tq197 | lead | normal
+egész százkilencvenhét
+
+## nl_tq198 | lead | normal
+egész százkilencvennyolc
+
+## nl_tq199 | lead | normal
+egész százkilencvenkilenc
+
+## nl_tq200 | lead | normal
+egész kétszáz
+
+## nl_tq201 | lead | normal
+egész kétszázegy
+
+## nl_tq202 | lead | normal
+egész kétszázkettő
+
+## nl_tq203 | lead | normal
+egész kétszázhárom
+
+## nl_tq204 | lead | normal
+egész kétszáznégy
+
+## nl_tq205 | lead | normal
+egész kétszázöt
+
+## nl_tq206 | lead | normal
+egész kétszázhat
+
+## nl_tq207 | lead | normal
+egész kétszázhét
+
+## nl_tq208 | lead | normal
+egész kétszáznyolc
+
+## nl_tq209 | lead | normal
+egész kétszázkilenc
+
+## nl_tq210 | lead | normal
+egész kétszáztíz
+
+## nl_tq211 | lead | normal
+egész kétszáztizenegy
+
+## nl_tq212 | lead | normal
+egész kétszáztizenkettő
+
+## nl_tq213 | lead | normal
+egész kétszáztizenhárom
+
+## nl_tq214 | lead | normal
+egész kétszáztizennégy
+
+## nl_tq215 | lead | normal
+egész kétszáztizenöt
+
+## nl_tq216 | lead | normal
+egész kétszáztizenhat
+
+## nl_tq217 | lead | normal
+egész kétszáztizenhét
+
+## nl_tq218 | lead | normal
+egész kétszáztizennyolc
+
+## nl_tq219 | lead | normal
+egész kétszáztizenkilenc
+
+## nl_tq220 | lead | normal
+egész kétszázhúsz
+
+## nl_tq221 | lead | normal
+egész kétszázhuszonegy
+
+## nl_tq222 | lead | normal
+egész kétszázhuszonkettő
+
+## nl_tq223 | lead | normal
+egész kétszázhuszonhárom
+
+## nl_tq224 | lead | normal
+egész kétszázhuszonnégy
+
+## nl_tq225 | lead | normal
+egész kétszázhuszonöt
+
+## nl_tq226 | lead | normal
+egész kétszázhuszonhat
+
+## nl_tq227 | lead | normal
+egész kétszázhuszonhét
+
+## nl_tq228 | lead | normal
+egész kétszázhuszonnyolc
+
+## nl_tq229 | lead | normal
+egész kétszázhuszonkilenc
+
+## nl_tq230 | lead | normal
+egész kétszázharminc
+
+## nl_tq231 | lead | normal
+egész kétszázharmincegy
+
+## nl_tq232 | lead | normal
+egész kétszázharminckettő
+
+## nl_tq233 | lead | normal
+egész kétszázharminchárom
+
+## nl_tq234 | lead | normal
+egész kétszázharmincnégy
+
+## nl_tq235 | lead | normal
+egész kétszázharmincöt
+
+## nl_tq236 | lead | normal
+egész kétszázharminchat
+
+## nl_tq237 | lead | normal
+egész kétszázharminchét
+
+## nl_tq238 | lead | normal
+egész kétszázharmincnyolc
+
+## nl_tq239 | lead | normal
+egész kétszázharminckilenc
+
+## nl_tq240 | lead | normal
+egész kétszáznegyven
+
+## nl_tq241 | lead | normal
+egész kétszáznegyvenegy
+
+## nl_tq242 | lead | normal
+egész kétszáznegyvenkettő
+
+## nl_tq243 | lead | normal
+egész kétszáznegyvenhárom
+
+## nl_tq244 | lead | normal
+egész kétszáznegyvennégy
+
+## nl_tq245 | lead | normal
+egész kétszáznegyvenöt
+
+## nl_tq246 | lead | normal
+egész kétszáznegyvenhat
+
+## nl_tq247 | lead | normal
+egész kétszáznegyvenhét
+
+## nl_tq248 | lead | normal
+egész kétszáznegyvennyolc
+
+## nl_tq249 | lead | normal
+egész kétszáznegyvenkilenc
+
+## nl_tq250 | lead | normal
+egész kétszázötven
+
+## nl_tq251 | lead | normal
+egész kétszázötvenegy
+
+## nl_tq252 | lead | normal
+egész kétszázötvenkettő
+
+## nl_tq253 | lead | normal
+egész kétszázötvenhárom
+
+## nl_tq254 | lead | normal
+egész kétszázötvennégy
+
+## nl_tq255 | lead | normal
+egész kétszázötvenöt
+
+## nl_tq256 | lead | normal
+egész kétszázötvenhat
+
+## nl_tq257 | lead | normal
+egész kétszázötvenhét
+
+## nl_tq258 | lead | normal
+egész kétszázötvennyolc
+
+## nl_tq259 | lead | normal
+egész kétszázötvenkilenc
+
+## nl_tq260 | lead | normal
+egész kétszázhatvan
+
+## nl_tq261 | lead | normal
+egész kétszázhatvanegy
+
+## nl_tq262 | lead | normal
+egész kétszázhatvankettő
+
+## nl_tq263 | lead | normal
+egész kétszázhatvanhárom
+
+## nl_tq264 | lead | normal
+egész kétszázhatvannégy
+
+## nl_tq265 | lead | normal
+egész kétszázhatvanöt
+
+## nl_tq266 | lead | normal
+egész kétszázhatvanhat
+
+## nl_tq267 | lead | normal
+egész kétszázhatvanhét
+
+## nl_tq268 | lead | normal
+egész kétszázhatvannyolc
+
+## nl_tq269 | lead | normal
+egész kétszázhatvankilenc
+
+## nl_tq270 | lead | normal
+egész kétszázhetven
+
+## nl_tq271 | lead | normal
+egész kétszázhetvenegy
+
+## nl_tq272 | lead | normal
+egész kétszázhetvenkettő
+
+## nl_tq273 | lead | normal
+egész kétszázhetvenhárom
+
+## nl_tq274 | lead | normal
+egész kétszázhetvennégy
+
+## nl_tq275 | lead | normal
+egész kétszázhetvenöt
+
+## nl_tq276 | lead | normal
+egész kétszázhetvenhat
+
+## nl_tq277 | lead | normal
+egész kétszázhetvenhét
+
+## nl_tq278 | lead | normal
+egész kétszázhetvennyolc
+
+## nl_tq279 | lead | normal
+egész kétszázhetvenkilenc
+
+## nl_tq280 | lead | normal
+egész kétszáznyolcvan
+
+## nl_tq281 | lead | normal
+egész kétszáznyolcvanegy
+
+## nl_tq282 | lead | normal
+egész kétszáznyolcvankettő
+
+## nl_tq283 | lead | normal
+egész kétszáznyolcvanhárom
+
+## nl_tq284 | lead | normal
+egész kétszáznyolcvannégy
+
+## nl_tq285 | lead | normal
+egész kétszáznyolcvanöt
+
+## nl_tq286 | lead | normal
+egész kétszáznyolcvanhat
+
+## nl_tq287 | lead | normal
+egész kétszáznyolcvanhét
+
+## nl_tq288 | lead | normal
+egész kétszáznyolcvannyolc
+
+## nl_tq289 | lead | normal
+egész kétszáznyolcvankilenc
+
+## nl_tq290 | lead | normal
+egész kétszázkilencven
+
+## nl_tq291 | lead | normal
+egész kétszázkilencvenegy
+
+## nl_tq292 | lead | normal
+egész kétszázkilencvenkettő
+
+## nl_tq293 | lead | normal
+egész kétszázkilencvenhárom
+
+## nl_tq294 | lead | normal
+egész kétszázkilencvennégy
+
+## nl_tq295 | lead | normal
+egész kétszázkilencvenöt
+
+## nl_tq296 | lead | normal
+egész kétszázkilencvenhat
+
+## nl_tq297 | lead | normal
+egész kétszázkilencvenhét
+
+## nl_tq298 | lead | normal
+egész kétszázkilencvennyolc
+
+## nl_tq299 | lead | normal
+egész kétszázkilencvenkilenc
+
+## nl_tq300 | lead | normal
+egész háromszáz
+
+## nl_tq301 | lead | normal
+egész háromszázegy
+
+## nl_tq302 | lead | normal
+egész háromszázkettő
+
+## nl_tq303 | lead | normal
+egész háromszázhárom
+
+## nl_tq304 | lead | normal
+egész háromszáznégy
+
+## nl_tq305 | lead | normal
+egész háromszázöt
+
+## nl_tq306 | lead | normal
+egész háromszázhat
+
+## nl_tq307 | lead | normal
+egész háromszázhét
+
+## nl_tq308 | lead | normal
+egész háromszáznyolc
+
+## nl_tq309 | lead | normal
+egész háromszázkilenc
+
+## nl_tq310 | lead | normal
+egész háromszáztíz
+
+## nl_tq311 | lead | normal
+egész háromszáztizenegy
+
+## nl_tq312 | lead | normal
+egész háromszáztizenkettő
+
+## nl_tq313 | lead | normal
+egész háromszáztizenhárom
+
+## nl_tq314 | lead | normal
+egész háromszáztizennégy
+
+## nl_tq315 | lead | normal
+egész háromszáztizenöt
+
+## nl_tq316 | lead | normal
+egész háromszáztizenhat
+
+## nl_tq317 | lead | normal
+egész háromszáztizenhét
+
+## nl_tq318 | lead | normal
+egész háromszáztizennyolc
+
+## nl_tq319 | lead | normal
+egész háromszáztizenkilenc
+
+## nl_tq320 | lead | normal
+egész háromszázhúsz
+
+## nl_tq321 | lead | normal
+egész háromszázhuszonegy
+
+## nl_tq322 | lead | normal
+egész háromszázhuszonkettő
+
+## nl_tq323 | lead | normal
+egész háromszázhuszonhárom
+
+## nl_tq324 | lead | normal
+egész háromszázhuszonnégy
+
+## nl_tq325 | lead | normal
+egész háromszázhuszonöt
+
+## nl_tq326 | lead | normal
+egész háromszázhuszonhat
+
+## nl_tq327 | lead | normal
+egész háromszázhuszonhét
+
+## nl_tq328 | lead | normal
+egész háromszázhuszonnyolc
+
+## nl_tq329 | lead | normal
+egész háromszázhuszonkilenc
+
+## nl_tq330 | lead | normal
+egész háromszázharminc
+
+## nl_tq331 | lead | normal
+egész háromszázharmincegy
+
+## nl_tq332 | lead | normal
+egész háromszázharminckettő
+
+## nl_tq333 | lead | normal
+egész háromszázharminchárom
+
+## nl_tq334 | lead | normal
+egész háromszázharmincnégy
+
+## nl_tq335 | lead | normal
+egész háromszázharmincöt
+
+## nl_tq336 | lead | normal
+egész háromszázharminchat
+
+## nl_tq337 | lead | normal
+egész háromszázharminchét
+
+## nl_tq338 | lead | normal
+egész háromszázharmincnyolc
+
+## nl_tq339 | lead | normal
+egész háromszázharminckilenc
+
+## nl_tq340 | lead | normal
+egész háromszáznegyven
+
+## nl_tq341 | lead | normal
+egész háromszáznegyvenegy
+
+## nl_tq342 | lead | normal
+egész háromszáznegyvenkettő
+
+## nl_tq343 | lead | normal
+egész háromszáznegyvenhárom
+
+## nl_tq344 | lead | normal
+egész háromszáznegyvennégy
+
+## nl_tq345 | lead | normal
+egész háromszáznegyvenöt
+
+## nl_tq346 | lead | normal
+egész háromszáznegyvenhat
+
+## nl_tq347 | lead | normal
+egész háromszáznegyvenhét
+
+## nl_tq348 | lead | normal
+egész háromszáznegyvennyolc
+
+## nl_tq349 | lead | normal
+egész háromszáznegyvenkilenc
+
+## nl_tq350 | lead | normal
+egész háromszázötven
+
+## nl_tq351 | lead | normal
+egész háromszázötvenegy
+
+## nl_tq352 | lead | normal
+egész háromszázötvenkettő
+
+## nl_tq353 | lead | normal
+egész háromszázötvenhárom
+
+## nl_tq354 | lead | normal
+egész háromszázötvennégy
+
+## nl_tq355 | lead | normal
+egész háromszázötvenöt
+
+## nl_tq356 | lead | normal
+egész háromszázötvenhat
+
+## nl_tq357 | lead | normal
+egész háromszázötvenhét
+
+## nl_tq358 | lead | normal
+egész háromszázötvennyolc
+
+## nl_tq359 | lead | normal
+egész háromszázötvenkilenc
+
+## nl_tq360 | lead | normal
+egész háromszázhatvan
+
+## nl_tq361 | lead | normal
+egész háromszázhatvanegy
+
+## nl_tq362 | lead | normal
+egész háromszázhatvankettő
+
+## nl_tq363 | lead | normal
+egész háromszázhatvanhárom
+
+## nl_tq364 | lead | normal
+egész háromszázhatvannégy
+
+## nl_tq365 | lead | normal
+egész háromszázhatvanöt
+
+## nl_tq366 | lead | normal
+egész háromszázhatvanhat
+
+## nl_tq367 | lead | normal
+egész háromszázhatvanhét
+
+## nl_tq368 | lead | normal
+egész háromszázhatvannyolc
+
+## nl_tq369 | lead | normal
+egész háromszázhatvankilenc
+
+## nl_tq370 | lead | normal
+egész háromszázhetven
+
+## nl_tq371 | lead | normal
+egész háromszázhetvenegy
+
+## nl_tq372 | lead | normal
+egész háromszázhetvenkettő
+
+## nl_tq373 | lead | normal
+egész háromszázhetvenhárom
+
+## nl_tq374 | lead | normal
+egész háromszázhetvennégy
+
+## nl_tq375 | lead | normal
+egész háromszázhetvenöt
+
+## nl_tq376 | lead | normal
+egész háromszázhetvenhat
+
+## nl_tq377 | lead | normal
+egész háromszázhetvenhét
+
+## nl_tq378 | lead | normal
+egész háromszázhetvennyolc
+
+## nl_tq379 | lead | normal
+egész háromszázhetvenkilenc
+
+## nl_tq380 | lead | normal
+egész háromszáznyolcvan
+
+## nl_tq381 | lead | normal
+egész háromszáznyolcvanegy
+
+## nl_tq382 | lead | normal
+egész háromszáznyolcvankettő
+
+## nl_tq383 | lead | normal
+egész háromszáznyolcvanhárom
+
+## nl_tq384 | lead | normal
+egész háromszáznyolcvannégy
+
+## nl_tq385 | lead | normal
+egész háromszáznyolcvanöt
+
+## nl_tq386 | lead | normal
+egész háromszáznyolcvanhat
+
+## nl_tq387 | lead | normal
+egész háromszáznyolcvanhét
+
+## nl_tq388 | lead | normal
+egész háromszáznyolcvannyolc
+
+## nl_tq389 | lead | normal
+egész háromszáznyolcvankilenc
+
+## nl_tq390 | lead | normal
+egész háromszázkilencven
+
+## nl_tq391 | lead | normal
+egész háromszázkilencvenegy
+
+## nl_tq392 | lead | normal
+egész háromszázkilencvenkettő
+
+## nl_tq393 | lead | normal
+egész háromszázkilencvenhárom
+
+## nl_tq394 | lead | normal
+egész háromszázkilencvennégy
+
+## nl_tq395 | lead | normal
+egész háromszázkilencvenöt
+
+## nl_tq396 | lead | normal
+egész háromszázkilencvenhat
+
+## nl_tq397 | lead | normal
+egész háromszázkilencvenhét
+
+## nl_tq398 | lead | normal
+egész háromszázkilencvennyolc
+
+## nl_tq399 | lead | normal
+egész háromszázkilencvenkilenc
+
+## nl_tq400 | lead | normal
+egész négyszáz
+
+## nl_tq401 | lead | normal
+egész négyszázegy
+
+## nl_tq402 | lead | normal
+egész négyszázkettő
+
+## nl_tq403 | lead | normal
+egész négyszázhárom
+
+## nl_tq404 | lead | normal
+egész négyszáznégy
+
+## nl_tq405 | lead | normal
+egész négyszázöt
+
+## nl_tq406 | lead | normal
+egész négyszázhat
+
+## nl_tq407 | lead | normal
+egész négyszázhét
+
+## nl_tq408 | lead | normal
+egész négyszáznyolc
+
+## nl_tq409 | lead | normal
+egész négyszázkilenc
+
+## nl_tq410 | lead | normal
+egész négyszáztíz
+
+## nl_tq411 | lead | normal
+egész négyszáztizenegy
+
+## nl_tq412 | lead | normal
+egész négyszáztizenkettő
+
+## nl_tq413 | lead | normal
+egész négyszáztizenhárom
+
+## nl_tq414 | lead | normal
+egész négyszáztizennégy
+
+## nl_tq415 | lead | normal
+egész négyszáztizenöt
+
+## nl_tq416 | lead | normal
+egész négyszáztizenhat
+
+## nl_tq417 | lead | normal
+egész négyszáztizenhét
+
+## nl_tq418 | lead | normal
+egész négyszáztizennyolc
+
+## nl_tq419 | lead | normal
+egész négyszáztizenkilenc
+
+## nl_tq420 | lead | normal
+egész négyszázhúsz
+
+## nl_tq421 | lead | normal
+egész négyszázhuszonegy
+
+## nl_tq422 | lead | normal
+egész négyszázhuszonkettő
+
+## nl_tq423 | lead | normal
+egész négyszázhuszonhárom
+
+## nl_tq424 | lead | normal
+egész négyszázhuszonnégy
+
+## nl_tq425 | lead | normal
+egész négyszázhuszonöt
+
+## nl_tq426 | lead | normal
+egész négyszázhuszonhat
+
+## nl_tq427 | lead | normal
+egész négyszázhuszonhét
+
+## nl_tq428 | lead | normal
+egész négyszázhuszonnyolc
+
+## nl_tq429 | lead | normal
+egész négyszázhuszonkilenc
+
+## nl_tq430 | lead | normal
+egész négyszázharminc
+
+## nl_tq431 | lead | normal
+egész négyszázharmincegy
+
+## nl_tq432 | lead | normal
+egész négyszázharminckettő
+
+## nl_tq433 | lead | normal
+egész négyszázharminchárom
+
+## nl_tq434 | lead | normal
+egész négyszázharmincnégy
+
+## nl_tq435 | lead | normal
+egész négyszázharmincöt
+
+## nl_tq436 | lead | normal
+egész négyszázharminchat
+
+## nl_tq437 | lead | normal
+egész négyszázharminchét
+
+## nl_tq438 | lead | normal
+egész négyszázharmincnyolc
+
+## nl_tq439 | lead | normal
+egész négyszázharminckilenc
+
+## nl_tq440 | lead | normal
+egész négyszáznegyven
+
+## nl_tq441 | lead | normal
+egész négyszáznegyvenegy
+
+## nl_tq442 | lead | normal
+egész négyszáznegyvenkettő
+
+## nl_tq443 | lead | normal
+egész négyszáznegyvenhárom
+
+## nl_tq444 | lead | normal
+egész négyszáznegyvennégy
+
+## nl_tq445 | lead | normal
+egész négyszáznegyvenöt
+
+## nl_tq446 | lead | normal
+egész négyszáznegyvenhat
+
+## nl_tq447 | lead | normal
+egész négyszáznegyvenhét
+
+## nl_tq448 | lead | normal
+egész négyszáznegyvennyolc
+
+## nl_tq449 | lead | normal
+egész négyszáznegyvenkilenc
+
+## nl_tq450 | lead | normal
+egész négyszázötven
+
+## nl_tq451 | lead | normal
+egész négyszázötvenegy
+
+## nl_tq452 | lead | normal
+egész négyszázötvenkettő
+
+## nl_tq453 | lead | normal
+egész négyszázötvenhárom
+
+## nl_tq454 | lead | normal
+egész négyszázötvennégy
+
+## nl_tq455 | lead | normal
+egész négyszázötvenöt
+
+## nl_tq456 | lead | normal
+egész négyszázötvenhat
+
+## nl_tq457 | lead | normal
+egész négyszázötvenhét
+
+## nl_tq458 | lead | normal
+egész négyszázötvennyolc
+
+## nl_tq459 | lead | normal
+egész négyszázötvenkilenc
+
+## nl_tq460 | lead | normal
+egész négyszázhatvan
+
+## nl_tq461 | lead | normal
+egész négyszázhatvanegy
+
+## nl_tq462 | lead | normal
+egész négyszázhatvankettő
+
+## nl_tq463 | lead | normal
+egész négyszázhatvanhárom
+
+## nl_tq464 | lead | normal
+egész négyszázhatvannégy
+
+## nl_tq465 | lead | normal
+egész négyszázhatvanöt
+
+## nl_tq466 | lead | normal
+egész négyszázhatvanhat
+
+## nl_tq467 | lead | normal
+egész négyszázhatvanhét
+
+## nl_tq468 | lead | normal
+egész négyszázhatvannyolc
+
+## nl_tq469 | lead | normal
+egész négyszázhatvankilenc
+
+## nl_tq470 | lead | normal
+egész négyszázhetven
+
+## nl_tq471 | lead | normal
+egész négyszázhetvenegy
+
+## nl_tq472 | lead | normal
+egész négyszázhetvenkettő
+
+## nl_tq473 | lead | normal
+egész négyszázhetvenhárom
+
+## nl_tq474 | lead | normal
+egész négyszázhetvennégy
+
+## nl_tq475 | lead | normal
+egész négyszázhetvenöt
+
+## nl_tq476 | lead | normal
+egész négyszázhetvenhat
+
+## nl_tq477 | lead | normal
+egész négyszázhetvenhét
+
+## nl_tq478 | lead | normal
+egész négyszázhetvennyolc
+
+## nl_tq479 | lead | normal
+egész négyszázhetvenkilenc
+
+## nl_tq480 | lead | normal
+egész négyszáznyolcvan
+
+## nl_tq481 | lead | normal
+egész négyszáznyolcvanegy
+
+## nl_tq482 | lead | normal
+egész négyszáznyolcvankettő
+
+## nl_tq483 | lead | normal
+egész négyszáznyolcvanhárom
+
+## nl_tq484 | lead | normal
+egész négyszáznyolcvannégy
+
+## nl_tq485 | lead | normal
+egész négyszáznyolcvanöt
+
+## nl_tq486 | lead | normal
+egész négyszáznyolcvanhat
+
+## nl_tq487 | lead | normal
+egész négyszáznyolcvanhét
+
+## nl_tq488 | lead | normal
+egész négyszáznyolcvannyolc
+
+## nl_tq489 | lead | normal
+egész négyszáznyolcvankilenc
+
+## nl_tq490 | lead | normal
+egész négyszázkilencven
+
+## nl_tq491 | lead | normal
+egész négyszázkilencvenegy
+
+## nl_tq492 | lead | normal
+egész négyszázkilencvenkettő
+
+## nl_tq493 | lead | normal
+egész négyszázkilencvenhárom
+
+## nl_tq494 | lead | normal
+egész négyszázkilencvennégy
+
+## nl_tq495 | lead | normal
+egész négyszázkilencvenöt
+
+## nl_tq496 | lead | normal
+egész négyszázkilencvenhat
+
+## nl_tq497 | lead | normal
+egész négyszázkilencvenhét
+
+## nl_tq498 | lead | normal
+egész négyszázkilencvennyolc
+
+## nl_tq499 | lead | normal
+egész négyszázkilencvenkilenc
+
+## nl_tq500 | lead | normal
+egész ötszáz
+
+## nl_tq501 | lead | normal
+egész ötszázegy
+
+## nl_tq502 | lead | normal
+egész ötszázkettő
+
+## nl_tq503 | lead | normal
+egész ötszázhárom
+
+## nl_tq504 | lead | normal
+egész ötszáznégy
+
+## nl_tq505 | lead | normal
+egész ötszázöt
+
+## nl_tq506 | lead | normal
+egész ötszázhat
+
+## nl_tq507 | lead | normal
+egész ötszázhét
+
+## nl_tq508 | lead | normal
+egész ötszáznyolc
+
+## nl_tq509 | lead | normal
+egész ötszázkilenc
+
+## nl_tq510 | lead | normal
+egész ötszáztíz
+
+## nl_tq511 | lead | normal
+egész ötszáztizenegy
+
+## nl_tq512 | lead | normal
+egész ötszáztizenkettő
+
+## nl_tq513 | lead | normal
+egész ötszáztizenhárom
+
+## nl_tq514 | lead | normal
+egész ötszáztizennégy
+
+## nl_tq515 | lead | normal
+egész ötszáztizenöt
+
+## nl_tq516 | lead | normal
+egész ötszáztizenhat
+
+## nl_tq517 | lead | normal
+egész ötszáztizenhét
+
+## nl_tq518 | lead | normal
+egész ötszáztizennyolc
+
+## nl_tq519 | lead | normal
+egész ötszáztizenkilenc
+
+## nl_tq520 | lead | normal
+egész ötszázhúsz
+
+## nl_tq521 | lead | normal
+egész ötszázhuszonegy
+
+## nl_tq522 | lead | normal
+egész ötszázhuszonkettő
+
+## nl_tq523 | lead | normal
+egész ötszázhuszonhárom
+
+## nl_tq524 | lead | normal
+egész ötszázhuszonnégy
+
+## nl_tq525 | lead | normal
+egész ötszázhuszonöt
+
+## nl_tq526 | lead | normal
+egész ötszázhuszonhat
+
+## nl_tq527 | lead | normal
+egész ötszázhuszonhét
+
+## nl_tq528 | lead | normal
+egész ötszázhuszonnyolc
+
+## nl_tq529 | lead | normal
+egész ötszázhuszonkilenc
+
+## nl_tq530 | lead | normal
+egész ötszázharminc
+
+## nl_tq531 | lead | normal
+egész ötszázharmincegy
+
+## nl_tq532 | lead | normal
+egész ötszázharminckettő
+
+## nl_tq533 | lead | normal
+egész ötszázharminchárom
+
+## nl_tq534 | lead | normal
+egész ötszázharmincnégy
+
+## nl_tq535 | lead | normal
+egész ötszázharmincöt
+
+## nl_tq536 | lead | normal
+egész ötszázharminchat
+
+## nl_tq537 | lead | normal
+egész ötszázharminchét
+
+## nl_tq538 | lead | normal
+egész ötszázharmincnyolc
+
+## nl_tq539 | lead | normal
+egész ötszázharminckilenc
+
+## nl_tq540 | lead | normal
+egész ötszáznegyven
+
+## nl_tq541 | lead | normal
+egész ötszáznegyvenegy
+
+## nl_tq542 | lead | normal
+egész ötszáznegyvenkettő
+
+## nl_tq543 | lead | normal
+egész ötszáznegyvenhárom
+
+## nl_tq544 | lead | normal
+egész ötszáznegyvennégy
+
+## nl_tq545 | lead | normal
+egész ötszáznegyvenöt
+
+## nl_tq546 | lead | normal
+egész ötszáznegyvenhat
+
+## nl_tq547 | lead | normal
+egész ötszáznegyvenhét
+
+## nl_tq548 | lead | normal
+egész ötszáznegyvennyolc
+
+## nl_tq549 | lead | normal
+egész ötszáznegyvenkilenc
+
+## nl_tq550 | lead | normal
+egész ötszázötven
+
+## nl_tq551 | lead | normal
+egész ötszázötvenegy
+
+## nl_tq552 | lead | normal
+egész ötszázötvenkettő
+
+## nl_tq553 | lead | normal
+egész ötszázötvenhárom
+
+## nl_tq554 | lead | normal
+egész ötszázötvennégy
+
+## nl_tq555 | lead | normal
+egész ötszázötvenöt
+
+## nl_tq556 | lead | normal
+egész ötszázötvenhat
+
+## nl_tq557 | lead | normal
+egész ötszázötvenhét
+
+## nl_tq558 | lead | normal
+egész ötszázötvennyolc
+
+## nl_tq559 | lead | normal
+egész ötszázötvenkilenc
+
+## nl_tq560 | lead | normal
+egész ötszázhatvan
+
+## nl_tq561 | lead | normal
+egész ötszázhatvanegy
+
+## nl_tq562 | lead | normal
+egész ötszázhatvankettő
+
+## nl_tq563 | lead | normal
+egész ötszázhatvanhárom
+
+## nl_tq564 | lead | normal
+egész ötszázhatvannégy
+
+## nl_tq565 | lead | normal
+egész ötszázhatvanöt
+
+## nl_tq566 | lead | normal
+egész ötszázhatvanhat
+
+## nl_tq567 | lead | normal
+egész ötszázhatvanhét
+
+## nl_tq568 | lead | normal
+egész ötszázhatvannyolc
+
+## nl_tq569 | lead | normal
+egész ötszázhatvankilenc
+
+## nl_tq570 | lead | normal
+egész ötszázhetven
+
+## nl_tq571 | lead | normal
+egész ötszázhetvenegy
+
+## nl_tq572 | lead | normal
+egész ötszázhetvenkettő
+
+## nl_tq573 | lead | normal
+egész ötszázhetvenhárom
+
+## nl_tq574 | lead | normal
+egész ötszázhetvennégy
+
+## nl_tq575 | lead | normal
+egész ötszázhetvenöt
+
+## nl_tq576 | lead | normal
+egész ötszázhetvenhat
+
+## nl_tq577 | lead | normal
+egész ötszázhetvenhét
+
+## nl_tq578 | lead | normal
+egész ötszázhetvennyolc
+
+## nl_tq579 | lead | normal
+egész ötszázhetvenkilenc
+
+## nl_tq580 | lead | normal
+egész ötszáznyolcvan
+
+## nl_tq581 | lead | normal
+egész ötszáznyolcvanegy
+
+## nl_tq582 | lead | normal
+egész ötszáznyolcvankettő
+
+## nl_tq583 | lead | normal
+egész ötszáznyolcvanhárom
+
+## nl_tq584 | lead | normal
+egész ötszáznyolcvannégy
+
+## nl_tq585 | lead | normal
+egész ötszáznyolcvanöt
+
+## nl_tq586 | lead | normal
+egész ötszáznyolcvanhat
+
+## nl_tq587 | lead | normal
+egész ötszáznyolcvanhét
+
+## nl_tq588 | lead | normal
+egész ötszáznyolcvannyolc
+
+## nl_tq589 | lead | normal
+egész ötszáznyolcvankilenc
+
+## nl_tq590 | lead | normal
+egész ötszázkilencven
+
+## nl_tq591 | lead | normal
+egész ötszázkilencvenegy
+
+## nl_tq592 | lead | normal
+egész ötszázkilencvenkettő
+
+## nl_tq593 | lead | normal
+egész ötszázkilencvenhárom
+
+## nl_tq594 | lead | normal
+egész ötszázkilencvennégy
+
+## nl_tq595 | lead | normal
+egész ötszázkilencvenöt
+
+## nl_tq596 | lead | normal
+egész ötszázkilencvenhat
+
+## nl_tq597 | lead | normal
+egész ötszázkilencvenhét
+
+## nl_tq598 | lead | normal
+egész ötszázkilencvennyolc
+
+## nl_tq599 | lead | normal
+egész ötszázkilencvenkilenc
+
+## nl_tq600 | lead | normal
+egész hatszáz
+
+## nl_tq601 | lead | normal
+egész hatszázegy
+
+## nl_tq602 | lead | normal
+egész hatszázkettő
+
+## nl_tq603 | lead | normal
+egész hatszázhárom
+
+## nl_tq604 | lead | normal
+egész hatszáznégy
+
+## nl_tq605 | lead | normal
+egész hatszázöt
+
+## nl_tq606 | lead | normal
+egész hatszázhat
+
+## nl_tq607 | lead | normal
+egész hatszázhét
+
+## nl_tq608 | lead | normal
+egész hatszáznyolc
+
+## nl_tq609 | lead | normal
+egész hatszázkilenc
+
+## nl_tq610 | lead | normal
+egész hatszáztíz
+
+## nl_tq611 | lead | normal
+egész hatszáztizenegy
+
+## nl_tq612 | lead | normal
+egész hatszáztizenkettő
+
+## nl_tq613 | lead | normal
+egész hatszáztizenhárom
+
+## nl_tq614 | lead | normal
+egész hatszáztizennégy
+
+## nl_tq615 | lead | normal
+egész hatszáztizenöt
+
+## nl_tq616 | lead | normal
+egész hatszáztizenhat
+
+## nl_tq617 | lead | normal
+egész hatszáztizenhét
+
+## nl_tq618 | lead | normal
+egész hatszáztizennyolc
+
+## nl_tq619 | lead | normal
+egész hatszáztizenkilenc
+
+## nl_tq620 | lead | normal
+egész hatszázhúsz
+
+## nl_tq621 | lead | normal
+egész hatszázhuszonegy
+
+## nl_tq622 | lead | normal
+egész hatszázhuszonkettő
+
+## nl_tq623 | lead | normal
+egész hatszázhuszonhárom
+
+## nl_tq624 | lead | normal
+egész hatszázhuszonnégy
+
+## nl_tq625 | lead | normal
+egész hatszázhuszonöt
+
+## nl_tq626 | lead | normal
+egész hatszázhuszonhat
+
+## nl_tq627 | lead | normal
+egész hatszázhuszonhét
+
+## nl_tq628 | lead | normal
+egész hatszázhuszonnyolc
+
+## nl_tq629 | lead | normal
+egész hatszázhuszonkilenc
+
+## nl_tq630 | lead | normal
+egész hatszázharminc
+
+## nl_tq631 | lead | normal
+egész hatszázharmincegy
+
+## nl_tq632 | lead | normal
+egész hatszázharminckettő
+
+## nl_tq633 | lead | normal
+egész hatszázharminchárom
+
+## nl_tq634 | lead | normal
+egész hatszázharmincnégy
+
+## nl_tq635 | lead | normal
+egész hatszázharmincöt
+
+## nl_tq636 | lead | normal
+egész hatszázharminchat
+
+## nl_tq637 | lead | normal
+egész hatszázharminchét
+
+## nl_tq638 | lead | normal
+egész hatszázharmincnyolc
+
+## nl_tq639 | lead | normal
+egész hatszázharminckilenc
+
+## nl_tq640 | lead | normal
+egész hatszáznegyven
+
+## nl_tq641 | lead | normal
+egész hatszáznegyvenegy
+
+## nl_tq642 | lead | normal
+egész hatszáznegyvenkettő
+
+## nl_tq643 | lead | normal
+egész hatszáznegyvenhárom
+
+## nl_tq644 | lead | normal
+egész hatszáznegyvennégy
+
+## nl_tq645 | lead | normal
+egész hatszáznegyvenöt
+
+## nl_tq646 | lead | normal
+egész hatszáznegyvenhat
+
+## nl_tq647 | lead | normal
+egész hatszáznegyvenhét
+
+## nl_tq648 | lead | normal
+egész hatszáznegyvennyolc
+
+## nl_tq649 | lead | normal
+egész hatszáznegyvenkilenc
+
+## nl_tq650 | lead | normal
+egész hatszázötven
+
+## nl_tq651 | lead | normal
+egész hatszázötvenegy
+
+## nl_tq652 | lead | normal
+egész hatszázötvenkettő
+
+## nl_tq653 | lead | normal
+egész hatszázötvenhárom
+
+## nl_tq654 | lead | normal
+egész hatszázötvennégy
+
+## nl_tq655 | lead | normal
+egész hatszázötvenöt
+
+## nl_tq656 | lead | normal
+egész hatszázötvenhat
+
+## nl_tq657 | lead | normal
+egész hatszázötvenhét
+
+## nl_tq658 | lead | normal
+egész hatszázötvennyolc
+
+## nl_tq659 | lead | normal
+egész hatszázötvenkilenc
+
+## nl_tq660 | lead | normal
+egész hatszázhatvan
+
+## nl_tq661 | lead | normal
+egész hatszázhatvanegy
+
+## nl_tq662 | lead | normal
+egész hatszázhatvankettő
+
+## nl_tq663 | lead | normal
+egész hatszázhatvanhárom
+
+## nl_tq664 | lead | normal
+egész hatszázhatvannégy
+
+## nl_tq665 | lead | normal
+egész hatszázhatvanöt
+
+## nl_tq666 | lead | normal
+egész hatszázhatvanhat
+
+## nl_tq667 | lead | normal
+egész hatszázhatvanhét
+
+## nl_tq668 | lead | normal
+egész hatszázhatvannyolc
+
+## nl_tq669 | lead | normal
+egész hatszázhatvankilenc
+
+## nl_tq670 | lead | normal
+egész hatszázhetven
+
+## nl_tq671 | lead | normal
+egész hatszázhetvenegy
+
+## nl_tq672 | lead | normal
+egész hatszázhetvenkettő
+
+## nl_tq673 | lead | normal
+egész hatszázhetvenhárom
+
+## nl_tq674 | lead | normal
+egész hatszázhetvennégy
+
+## nl_tq675 | lead | normal
+egész hatszázhetvenöt
+
+## nl_tq676 | lead | normal
+egész hatszázhetvenhat
+
+## nl_tq677 | lead | normal
+egész hatszázhetvenhét
+
+## nl_tq678 | lead | normal
+egész hatszázhetvennyolc
+
+## nl_tq679 | lead | normal
+egész hatszázhetvenkilenc
+
+## nl_tq680 | lead | normal
+egész hatszáznyolcvan
+
+## nl_tq681 | lead | normal
+egész hatszáznyolcvanegy
+
+## nl_tq682 | lead | normal
+egész hatszáznyolcvankettő
+
+## nl_tq683 | lead | normal
+egész hatszáznyolcvanhárom
+
+## nl_tq684 | lead | normal
+egész hatszáznyolcvannégy
+
+## nl_tq685 | lead | normal
+egész hatszáznyolcvanöt
+
+## nl_tq686 | lead | normal
+egész hatszáznyolcvanhat
+
+## nl_tq687 | lead | normal
+egész hatszáznyolcvanhét
+
+## nl_tq688 | lead | normal
+egész hatszáznyolcvannyolc
+
+## nl_tq689 | lead | normal
+egész hatszáznyolcvankilenc
+
+## nl_tq690 | lead | normal
+egész hatszázkilencven
+
+## nl_tq691 | lead | normal
+egész hatszázkilencvenegy
+
+## nl_tq692 | lead | normal
+egész hatszázkilencvenkettő
+
+## nl_tq693 | lead | normal
+egész hatszázkilencvenhárom
+
+## nl_tq694 | lead | normal
+egész hatszázkilencvennégy
+
+## nl_tq695 | lead | normal
+egész hatszázkilencvenöt
+
+## nl_tq696 | lead | normal
+egész hatszázkilencvenhat
+
+## nl_tq697 | lead | normal
+egész hatszázkilencvenhét
+
+## nl_tq698 | lead | normal
+egész hatszázkilencvennyolc
+
+## nl_tq699 | lead | normal
+egész hatszázkilencvenkilenc
+
+## nl_tq700 | lead | normal
+egész hétszáz
+
+## nl_tq701 | lead | normal
+egész hétszázegy
+
+## nl_tq702 | lead | normal
+egész hétszázkettő
+
+## nl_tq703 | lead | normal
+egész hétszázhárom
+
+## nl_tq704 | lead | normal
+egész hétszáznégy
+
+## nl_tq705 | lead | normal
+egész hétszázöt
+
+## nl_tq706 | lead | normal
+egész hétszázhat
+
+## nl_tq707 | lead | normal
+egész hétszázhét
+
+## nl_tq708 | lead | normal
+egész hétszáznyolc
+
+## nl_tq709 | lead | normal
+egész hétszázkilenc
+
+## nl_tq710 | lead | normal
+egész hétszáztíz
+
+## nl_tq711 | lead | normal
+egész hétszáztizenegy
+
+## nl_tq712 | lead | normal
+egész hétszáztizenkettő
+
+## nl_tq713 | lead | normal
+egész hétszáztizenhárom
+
+## nl_tq714 | lead | normal
+egész hétszáztizennégy
+
+## nl_tq715 | lead | normal
+egész hétszáztizenöt
+
+## nl_tq716 | lead | normal
+egész hétszáztizenhat
+
+## nl_tq717 | lead | normal
+egész hétszáztizenhét
+
+## nl_tq718 | lead | normal
+egész hétszáztizennyolc
+
+## nl_tq719 | lead | normal
+egész hétszáztizenkilenc
+
+## nl_tq720 | lead | normal
+egész hétszázhúsz
+
+## nl_tq721 | lead | normal
+egész hétszázhuszonegy
+
+## nl_tq722 | lead | normal
+egész hétszázhuszonkettő
+
+## nl_tq723 | lead | normal
+egész hétszázhuszonhárom
+
+## nl_tq724 | lead | normal
+egész hétszázhuszonnégy
+
+## nl_tq725 | lead | normal
+egész hétszázhuszonöt
+
+## nl_tq726 | lead | normal
+egész hétszázhuszonhat
+
+## nl_tq727 | lead | normal
+egész hétszázhuszonhét
+
+## nl_tq728 | lead | normal
+egész hétszázhuszonnyolc
+
+## nl_tq729 | lead | normal
+egész hétszázhuszonkilenc
+
+## nl_tq730 | lead | normal
+egész hétszázharminc
+
+## nl_tq731 | lead | normal
+egész hétszázharmincegy
+
+## nl_tq732 | lead | normal
+egész hétszázharminckettő
+
+## nl_tq733 | lead | normal
+egész hétszázharminchárom
+
+## nl_tq734 | lead | normal
+egész hétszázharmincnégy
+
+## nl_tq735 | lead | normal
+egész hétszázharmincöt
+
+## nl_tq736 | lead | normal
+egész hétszázharminchat
+
+## nl_tq737 | lead | normal
+egész hétszázharminchét
+
+## nl_tq738 | lead | normal
+egész hétszázharmincnyolc
+
+## nl_tq739 | lead | normal
+egész hétszázharminckilenc
+
+## nl_tq740 | lead | normal
+egész hétszáznegyven
+
+## nl_tq741 | lead | normal
+egész hétszáznegyvenegy
+
+## nl_tq742 | lead | normal
+egész hétszáznegyvenkettő
+
+## nl_tq743 | lead | normal
+egész hétszáznegyvenhárom
+
+## nl_tq744 | lead | normal
+egész hétszáznegyvennégy
+
+## nl_tq745 | lead | normal
+egész hétszáznegyvenöt
+
+## nl_tq746 | lead | normal
+egész hétszáznegyvenhat
+
+## nl_tq747 | lead | normal
+egész hétszáznegyvenhét
+
+## nl_tq748 | lead | normal
+egész hétszáznegyvennyolc
+
+## nl_tq749 | lead | normal
+egész hétszáznegyvenkilenc
+
+## nl_tq750 | lead | normal
+egész hétszázötven
+
+## nl_tq751 | lead | normal
+egész hétszázötvenegy
+
+## nl_tq752 | lead | normal
+egész hétszázötvenkettő
+
+## nl_tq753 | lead | normal
+egész hétszázötvenhárom
+
+## nl_tq754 | lead | normal
+egész hétszázötvennégy
+
+## nl_tq755 | lead | normal
+egész hétszázötvenöt
+
+## nl_tq756 | lead | normal
+egész hétszázötvenhat
+
+## nl_tq757 | lead | normal
+egész hétszázötvenhét
+
+## nl_tq758 | lead | normal
+egész hétszázötvennyolc
+
+## nl_tq759 | lead | normal
+egész hétszázötvenkilenc
+
+## nl_tq760 | lead | normal
+egész hétszázhatvan
+
+## nl_tq761 | lead | normal
+egész hétszázhatvanegy
+
+## nl_tq762 | lead | normal
+egész hétszázhatvankettő
+
+## nl_tq763 | lead | normal
+egész hétszázhatvanhárom
+
+## nl_tq764 | lead | normal
+egész hétszázhatvannégy
+
+## nl_tq765 | lead | normal
+egész hétszázhatvanöt
+
+## nl_tq766 | lead | normal
+egész hétszázhatvanhat
+
+## nl_tq767 | lead | normal
+egész hétszázhatvanhét
+
+## nl_tq768 | lead | normal
+egész hétszázhatvannyolc
+
+## nl_tq769 | lead | normal
+egész hétszázhatvankilenc
+
+## nl_tq770 | lead | normal
+egész hétszázhetven
+
+## nl_tq771 | lead | normal
+egész hétszázhetvenegy
+
+## nl_tq772 | lead | normal
+egész hétszázhetvenkettő
+
+## nl_tq773 | lead | normal
+egész hétszázhetvenhárom
+
+## nl_tq774 | lead | normal
+egész hétszázhetvennégy
+
+## nl_tq775 | lead | normal
+egész hétszázhetvenöt
+
+## nl_tq776 | lead | normal
+egész hétszázhetvenhat
+
+## nl_tq777 | lead | normal
+egész hétszázhetvenhét
+
+## nl_tq778 | lead | normal
+egész hétszázhetvennyolc
+
+## nl_tq779 | lead | normal
+egész hétszázhetvenkilenc
+
+## nl_tq780 | lead | normal
+egész hétszáznyolcvan
+
+## nl_tq781 | lead | normal
+egész hétszáznyolcvanegy
+
+## nl_tq782 | lead | normal
+egész hétszáznyolcvankettő
+
+## nl_tq783 | lead | normal
+egész hétszáznyolcvanhárom
+
+## nl_tq784 | lead | normal
+egész hétszáznyolcvannégy
+
+## nl_tq785 | lead | normal
+egész hétszáznyolcvanöt
+
+## nl_tq786 | lead | normal
+egész hétszáznyolcvanhat
+
+## nl_tq787 | lead | normal
+egész hétszáznyolcvanhét
+
+## nl_tq788 | lead | normal
+egész hétszáznyolcvannyolc
+
+## nl_tq789 | lead | normal
+egész hétszáznyolcvankilenc
+
+## nl_tq790 | lead | normal
+egész hétszázkilencven
+
+## nl_tq791 | lead | normal
+egész hétszázkilencvenegy
+
+## nl_tq792 | lead | normal
+egész hétszázkilencvenkettő
+
+## nl_tq793 | lead | normal
+egész hétszázkilencvenhárom
+
+## nl_tq794 | lead | normal
+egész hétszázkilencvennégy
+
+## nl_tq795 | lead | normal
+egész hétszázkilencvenöt
+
+## nl_tq796 | lead | normal
+egész hétszázkilencvenhat
+
+## nl_tq797 | lead | normal
+egész hétszázkilencvenhét
+
+## nl_tq798 | lead | normal
+egész hétszázkilencvennyolc
+
+## nl_tq799 | lead | normal
+egész hétszázkilencvenkilenc
+
+## nl_tq800 | lead | normal
+egész nyolcszáz
+
+## nl_tq801 | lead | normal
+egész nyolcszázegy
+
+## nl_tq802 | lead | normal
+egész nyolcszázkettő
+
+## nl_tq803 | lead | normal
+egész nyolcszázhárom
+
+## nl_tq804 | lead | normal
+egész nyolcszáznégy
+
+## nl_tq805 | lead | normal
+egész nyolcszázöt
+
+## nl_tq806 | lead | normal
+egész nyolcszázhat
+
+## nl_tq807 | lead | normal
+egész nyolcszázhét
+
+## nl_tq808 | lead | normal
+egész nyolcszáznyolc
+
+## nl_tq809 | lead | normal
+egész nyolcszázkilenc
+
+## nl_tq810 | lead | normal
+egész nyolcszáztíz
+
+## nl_tq811 | lead | normal
+egész nyolcszáztizenegy
+
+## nl_tq812 | lead | normal
+egész nyolcszáztizenkettő
+
+## nl_tq813 | lead | normal
+egész nyolcszáztizenhárom
+
+## nl_tq814 | lead | normal
+egész nyolcszáztizennégy
+
+## nl_tq815 | lead | normal
+egész nyolcszáztizenöt
+
+## nl_tq816 | lead | normal
+egész nyolcszáztizenhat
+
+## nl_tq817 | lead | normal
+egész nyolcszáztizenhét
+
+## nl_tq818 | lead | normal
+egész nyolcszáztizennyolc
+
+## nl_tq819 | lead | normal
+egész nyolcszáztizenkilenc
+
+## nl_tq820 | lead | normal
+egész nyolcszázhúsz
+
+## nl_tq821 | lead | normal
+egész nyolcszázhuszonegy
+
+## nl_tq822 | lead | normal
+egész nyolcszázhuszonkettő
+
+## nl_tq823 | lead | normal
+egész nyolcszázhuszonhárom
+
+## nl_tq824 | lead | normal
+egész nyolcszázhuszonnégy
+
+## nl_tq825 | lead | normal
+egész nyolcszázhuszonöt
+
+## nl_tq826 | lead | normal
+egész nyolcszázhuszonhat
+
+## nl_tq827 | lead | normal
+egész nyolcszázhuszonhét
+
+## nl_tq828 | lead | normal
+egész nyolcszázhuszonnyolc
+
+## nl_tq829 | lead | normal
+egész nyolcszázhuszonkilenc
+
+## nl_tq830 | lead | normal
+egész nyolcszázharminc
+
+## nl_tq831 | lead | normal
+egész nyolcszázharmincegy
+
+## nl_tq832 | lead | normal
+egész nyolcszázharminckettő
+
+## nl_tq833 | lead | normal
+egész nyolcszázharminchárom
+
+## nl_tq834 | lead | normal
+egész nyolcszázharmincnégy
+
+## nl_tq835 | lead | normal
+egész nyolcszázharmincöt
+
+## nl_tq836 | lead | normal
+egész nyolcszázharminchat
+
+## nl_tq837 | lead | normal
+egész nyolcszázharminchét
+
+## nl_tq838 | lead | normal
+egész nyolcszázharmincnyolc
+
+## nl_tq839 | lead | normal
+egész nyolcszázharminckilenc
+
+## nl_tq840 | lead | normal
+egész nyolcszáznegyven
+
+## nl_tq841 | lead | normal
+egész nyolcszáznegyvenegy
+
+## nl_tq842 | lead | normal
+egész nyolcszáznegyvenkettő
+
+## nl_tq843 | lead | normal
+egész nyolcszáznegyvenhárom
+
+## nl_tq844 | lead | normal
+egész nyolcszáznegyvennégy
+
+## nl_tq845 | lead | normal
+egész nyolcszáznegyvenöt
+
+## nl_tq846 | lead | normal
+egész nyolcszáznegyvenhat
+
+## nl_tq847 | lead | normal
+egész nyolcszáznegyvenhét
+
+## nl_tq848 | lead | normal
+egész nyolcszáznegyvennyolc
+
+## nl_tq849 | lead | normal
+egész nyolcszáznegyvenkilenc
+
+## nl_tq850 | lead | normal
+egész nyolcszázötven
+
+## nl_tq851 | lead | normal
+egész nyolcszázötvenegy
+
+## nl_tq852 | lead | normal
+egész nyolcszázötvenkettő
+
+## nl_tq853 | lead | normal
+egész nyolcszázötvenhárom
+
+## nl_tq854 | lead | normal
+egész nyolcszázötvennégy
+
+## nl_tq855 | lead | normal
+egész nyolcszázötvenöt
+
+## nl_tq856 | lead | normal
+egész nyolcszázötvenhat
+
+## nl_tq857 | lead | normal
+egész nyolcszázötvenhét
+
+## nl_tq858 | lead | normal
+egész nyolcszázötvennyolc
+
+## nl_tq859 | lead | normal
+egész nyolcszázötvenkilenc
+
+## nl_tq860 | lead | normal
+egész nyolcszázhatvan
+
+## nl_tq861 | lead | normal
+egész nyolcszázhatvanegy
+
+## nl_tq862 | lead | normal
+egész nyolcszázhatvankettő
+
+## nl_tq863 | lead | normal
+egész nyolcszázhatvanhárom
+
+## nl_tq864 | lead | normal
+egész nyolcszázhatvannégy
+
+## nl_tq865 | lead | normal
+egész nyolcszázhatvanöt
+
+## nl_tq866 | lead | normal
+egész nyolcszázhatvanhat
+
+## nl_tq867 | lead | normal
+egész nyolcszázhatvanhét
+
+## nl_tq868 | lead | normal
+egész nyolcszázhatvannyolc
+
+## nl_tq869 | lead | normal
+egész nyolcszázhatvankilenc
+
+## nl_tq870 | lead | normal
+egész nyolcszázhetven
+
+## nl_tq871 | lead | normal
+egész nyolcszázhetvenegy
+
+## nl_tq872 | lead | normal
+egész nyolcszázhetvenkettő
+
+## nl_tq873 | lead | normal
+egész nyolcszázhetvenhárom
+
+## nl_tq874 | lead | normal
+egész nyolcszázhetvennégy
+
+## nl_tq875 | lead | normal
+egész nyolcszázhetvenöt
+
+## nl_tq876 | lead | normal
+egész nyolcszázhetvenhat
+
+## nl_tq877 | lead | normal
+egész nyolcszázhetvenhét
+
+## nl_tq878 | lead | normal
+egész nyolcszázhetvennyolc
+
+## nl_tq879 | lead | normal
+egész nyolcszázhetvenkilenc
+
+## nl_tq880 | lead | normal
+egész nyolcszáznyolcvan
+
+## nl_tq881 | lead | normal
+egész nyolcszáznyolcvanegy
+
+## nl_tq882 | lead | normal
+egész nyolcszáznyolcvankettő
+
+## nl_tq883 | lead | normal
+egész nyolcszáznyolcvanhárom
+
+## nl_tq884 | lead | normal
+egész nyolcszáznyolcvannégy
+
+## nl_tq885 | lead | normal
+egész nyolcszáznyolcvanöt
+
+## nl_tq886 | lead | normal
+egész nyolcszáznyolcvanhat
+
+## nl_tq887 | lead | normal
+egész nyolcszáznyolcvanhét
+
+## nl_tq888 | lead | normal
+egész nyolcszáznyolcvannyolc
+
+## nl_tq889 | lead | normal
+egész nyolcszáznyolcvankilenc
+
+## nl_tq890 | lead | normal
+egész nyolcszázkilencven
+
+## nl_tq891 | lead | normal
+egész nyolcszázkilencvenegy
+
+## nl_tq892 | lead | normal
+egész nyolcszázkilencvenkettő
+
+## nl_tq893 | lead | normal
+egész nyolcszázkilencvenhárom
+
+## nl_tq894 | lead | normal
+egész nyolcszázkilencvennégy
+
+## nl_tq895 | lead | normal
+egész nyolcszázkilencvenöt
+
+## nl_tq896 | lead | normal
+egész nyolcszázkilencvenhat
+
+## nl_tq897 | lead | normal
+egész nyolcszázkilencvenhét
+
+## nl_tq898 | lead | normal
+egész nyolcszázkilencvennyolc
+
+## nl_tq899 | lead | normal
+egész nyolcszázkilencvenkilenc
+
+## nl_tq900 | lead | normal
+egész kilencszáz
+
+## nl_tq901 | lead | normal
+egész kilencszázegy
+
+## nl_tq902 | lead | normal
+egész kilencszázkettő
+
+## nl_tq903 | lead | normal
+egész kilencszázhárom
+
+## nl_tq904 | lead | normal
+egész kilencszáznégy
+
+## nl_tq905 | lead | normal
+egész kilencszázöt
+
+## nl_tq906 | lead | normal
+egész kilencszázhat
+
+## nl_tq907 | lead | normal
+egész kilencszázhét
+
+## nl_tq908 | lead | normal
+egész kilencszáznyolc
+
+## nl_tq909 | lead | normal
+egész kilencszázkilenc
+
+## nl_tq910 | lead | normal
+egész kilencszáztíz
+
+## nl_tq911 | lead | normal
+egész kilencszáztizenegy
+
+## nl_tq912 | lead | normal
+egész kilencszáztizenkettő
+
+## nl_tq913 | lead | normal
+egész kilencszáztizenhárom
+
+## nl_tq914 | lead | normal
+egész kilencszáztizennégy
+
+## nl_tq915 | lead | normal
+egész kilencszáztizenöt
+
+## nl_tq916 | lead | normal
+egész kilencszáztizenhat
+
+## nl_tq917 | lead | normal
+egész kilencszáztizenhét
+
+## nl_tq918 | lead | normal
+egész kilencszáztizennyolc
+
+## nl_tq919 | lead | normal
+egész kilencszáztizenkilenc
+
+## nl_tq920 | lead | normal
+egész kilencszázhúsz
+
+## nl_tq921 | lead | normal
+egész kilencszázhuszonegy
+
+## nl_tq922 | lead | normal
+egész kilencszázhuszonkettő
+
+## nl_tq923 | lead | normal
+egész kilencszázhuszonhárom
+
+## nl_tq924 | lead | normal
+egész kilencszázhuszonnégy
+
+## nl_tq925 | lead | normal
+egész kilencszázhuszonöt
+
+## nl_tq926 | lead | normal
+egész kilencszázhuszonhat
+
+## nl_tq927 | lead | normal
+egész kilencszázhuszonhét
+
+## nl_tq928 | lead | normal
+egész kilencszázhuszonnyolc
+
+## nl_tq929 | lead | normal
+egész kilencszázhuszonkilenc
+
+## nl_tq930 | lead | normal
+egész kilencszázharminc
+
+## nl_tq931 | lead | normal
+egész kilencszázharmincegy
+
+## nl_tq932 | lead | normal
+egész kilencszázharminckettő
+
+## nl_tq933 | lead | normal
+egész kilencszázharminchárom
+
+## nl_tq934 | lead | normal
+egész kilencszázharmincnégy
+
+## nl_tq935 | lead | normal
+egész kilencszázharmincöt
+
+## nl_tq936 | lead | normal
+egész kilencszázharminchat
+
+## nl_tq937 | lead | normal
+egész kilencszázharminchét
+
+## nl_tq938 | lead | normal
+egész kilencszázharmincnyolc
+
+## nl_tq939 | lead | normal
+egész kilencszázharminckilenc
+
+## nl_tq940 | lead | normal
+egész kilencszáznegyven
+
+## nl_tq941 | lead | normal
+egész kilencszáznegyvenegy
+
+## nl_tq942 | lead | normal
+egész kilencszáznegyvenkettő
+
+## nl_tq943 | lead | normal
+egész kilencszáznegyvenhárom
+
+## nl_tq944 | lead | normal
+egész kilencszáznegyvennégy
+
+## nl_tq945 | lead | normal
+egész kilencszáznegyvenöt
+
+## nl_tq946 | lead | normal
+egész kilencszáznegyvenhat
+
+## nl_tq947 | lead | normal
+egész kilencszáznegyvenhét
+
+## nl_tq948 | lead | normal
+egész kilencszáznegyvennyolc
+
+## nl_tq949 | lead | normal
+egész kilencszáznegyvenkilenc
+
+## nl_tq950 | lead | normal
+egész kilencszázötven
+
+## nl_tq951 | lead | normal
+egész kilencszázötvenegy
+
+## nl_tq952 | lead | normal
+egész kilencszázötvenkettő
+
+## nl_tq953 | lead | normal
+egész kilencszázötvenhárom
+
+## nl_tq954 | lead | normal
+egész kilencszázötvennégy
+
+## nl_tq955 | lead | normal
+egész kilencszázötvenöt
+
+## nl_tq956 | lead | normal
+egész kilencszázötvenhat
+
+## nl_tq957 | lead | normal
+egész kilencszázötvenhét
+
+## nl_tq958 | lead | normal
+egész kilencszázötvennyolc
+
+## nl_tq959 | lead | normal
+egész kilencszázötvenkilenc
+
+## nl_tq960 | lead | normal
+egész kilencszázhatvan
+
+## nl_tq961 | lead | normal
+egész kilencszázhatvanegy
+
+## nl_tq962 | lead | normal
+egész kilencszázhatvankettő
+
+## nl_tq963 | lead | normal
+egész kilencszázhatvanhárom
+
+## nl_tq964 | lead | normal
+egész kilencszázhatvannégy
+
+## nl_tq965 | lead | normal
+egész kilencszázhatvanöt
+
+## nl_tq966 | lead | normal
+egész kilencszázhatvanhat
+
+## nl_tq967 | lead | normal
+egész kilencszázhatvanhét
+
+## nl_tq968 | lead | normal
+egész kilencszázhatvannyolc
+
+## nl_tq969 | lead | normal
+egész kilencszázhatvankilenc
+
+## nl_tq970 | lead | normal
+egész kilencszázhetven
+
+## nl_tq971 | lead | normal
+egész kilencszázhetvenegy
+
+## nl_tq972 | lead | normal
+egész kilencszázhetvenkettő
+
+## nl_tq973 | lead | normal
+egész kilencszázhetvenhárom
+
+## nl_tq974 | lead | normal
+egész kilencszázhetvennégy
+
+## nl_tq975 | lead | normal
+egész kilencszázhetvenöt
+
+## nl_tq976 | lead | normal
+egész kilencszázhetvenhat
+
+## nl_tq977 | lead | normal
+egész kilencszázhetvenhét
+
+## nl_tq978 | lead | normal
+egész kilencszázhetvennyolc
+
+## nl_tq979 | lead | normal
+egész kilencszázhetvenkilenc
+
+## nl_tq980 | lead | normal
+egész kilencszáznyolcvan
+
+## nl_tq981 | lead | normal
+egész kilencszáznyolcvanegy
+
+## nl_tq982 | lead | normal
+egész kilencszáznyolcvankettő
+
+## nl_tq983 | lead | normal
+egész kilencszáznyolcvanhárom
+
+## nl_tq984 | lead | normal
+egész kilencszáznyolcvannégy
+
+## nl_tq985 | lead | normal
+egész kilencszáznyolcvanöt
+
+## nl_tq986 | lead | normal
+egész kilencszáznyolcvanhat
+
+## nl_tq987 | lead | normal
+egész kilencszáznyolcvanhét
+
+## nl_tq988 | lead | normal
+egész kilencszáznyolcvannyolc
+
+## nl_tq989 | lead | normal
+egész kilencszáznyolcvankilenc
+
+## nl_tq990 | lead | normal
+egész kilencszázkilencven
+
+## nl_tq991 | lead | normal
+egész kilencszázkilencvenegy
+
+## nl_tq992 | lead | normal
+egész kilencszázkilencvenkettő
+
+## nl_tq993 | lead | normal
+egész kilencszázkilencvenhárom
+
+## nl_tq994 | lead | normal
+egész kilencszázkilencvennégy
+
+## nl_tq995 | lead | normal
+egész kilencszázkilencvenöt
+
+## nl_tq996 | lead | normal
+egész kilencszázkilencvenhat
+
+## nl_tq997 | lead | normal
+egész kilencszázkilencvenhét
+
+## nl_tq998 | lead | normal
+egész kilencszázkilencvennyolc
+
+## nl_tq999 | lead | normal
+egész kilencszázkilencvenkilenc
+
+## nl_gh1 | lead | normal
+egy század
+
+## nc_gh1 | colour | normal
+egy század
+
+## nl_gh2 | lead | normal
+két század
+
+## nc_gh2 | colour | normal
+két század
+
+## nl_gh3 | lead | normal
+három század
+
+## nc_gh3 | colour | normal
+három század
+
+## nl_gh4 | lead | normal
+négy század
+
+## nc_gh4 | colour | normal
+négy század
+
+## nl_gh5 | lead | normal
+öt század
+
+## nc_gh5 | colour | normal
+öt század
+
+## nl_gh6 | lead | normal
+hat század
+
+## nc_gh6 | colour | normal
+hat század
+
+## nl_gh7 | lead | normal
+hét század
+
+## nc_gh7 | colour | normal
+hét század
+
+## nl_gh8 | lead | normal
+nyolc század
+
+## nc_gh8 | colour | normal
+nyolc század
+
+## nl_gh9 | lead | normal
+kilenc század
+
+## nc_gh9 | colour | normal
+kilenc század
+
+## nl_gt1 | lead | normal
+egy tized
+
+## nc_gt1 | colour | normal
+egy tized
+
+## nl_gt2 | lead | normal
+két tized
+
+## nc_gt2 | colour | normal
+két tized
+
+## nl_gt3 | lead | normal
+három tized
+
+## nc_gt3 | colour | normal
+három tized
+
+## nl_gt4 | lead | normal
+négy tized
+
+## nc_gt4 | colour | normal
+négy tized
+
+## nl_gt5 | lead | normal
+öt tized
+
+## nc_gt5 | colour | normal
+öt tized
+
+## nl_gt6 | lead | normal
+hat tized
+
+## nc_gt6 | colour | normal
+hat tized
+
+## nl_gt7 | lead | normal
+hét tized
+
+## nc_gt7 | colour | normal
+hét tized
+
+## nl_gt8 | lead | normal
+nyolc tized
+
+## nc_gt8 | colour | normal
+nyolc tized
+
+## nl_gt9 | lead | normal
+kilenc tized
+
+## nc_gt9 | colour | normal
+kilenc tized
+
+## nl_gs1_1 | lead | normal
+egy egész egy tized másodperc
+
+## nc_gs1_1 | colour | normal
+egy egész egy tized másodperc
+
+## nl_gs1_2 | lead | normal
+egy egész két tized másodperc
+
+## nc_gs1_2 | colour | normal
+egy egész két tized másodperc
+
+## nl_gs1_3 | lead | normal
+egy egész három tized másodperc
+
+## nc_gs1_3 | colour | normal
+egy egész három tized másodperc
+
+## nl_gs1_4 | lead | normal
+egy egész négy tized másodperc
+
+## nc_gs1_4 | colour | normal
+egy egész négy tized másodperc
+
+## nl_gs1_5 | lead | normal
+másfél másodperc
+
+## nc_gs1_5 | colour | normal
+másfél másodperc
+
+## nl_gs1_6 | lead | normal
+egy egész hat tized másodperc
+
+## nc_gs1_6 | colour | normal
+egy egész hat tized másodperc
+
+## nl_gs1_7 | lead | normal
+egy egész hét tized másodperc
+
+## nc_gs1_7 | colour | normal
+egy egész hét tized másodperc
+
+## nl_gs1_8 | lead | normal
+egy egész nyolc tized másodperc
+
+## nc_gs1_8 | colour | normal
+egy egész nyolc tized másodperc
+
+## nl_gs1_9 | lead | normal
+egy egész kilenc tized másodperc
+
+## nc_gs1_9 | colour | normal
+egy egész kilenc tized másodperc
+
+## nl_gs2_1 | lead | normal
+két egész egy tized másodperc
+
+## nc_gs2_1 | colour | normal
+két egész egy tized másodperc
+
+## nl_gs2_2 | lead | normal
+két egész két tized másodperc
+
+## nc_gs2_2 | colour | normal
+két egész két tized másodperc
+
+## nl_gs2_3 | lead | normal
+két egész három tized másodperc
+
+## nc_gs2_3 | colour | normal
+két egész három tized másodperc
+
+## nl_gs2_4 | lead | normal
+két egész négy tized másodperc
+
+## nc_gs2_4 | colour | normal
+két egész négy tized másodperc
+
+## nl_gs2_5 | lead | normal
+két egész öt tized másodperc
+
+## nc_gs2_5 | colour | normal
+két egész öt tized másodperc
+
+## nl_gs2_6 | lead | normal
+két egész hat tized másodperc
+
+## nc_gs2_6 | colour | normal
+két egész hat tized másodperc
+
+## nl_gs2_7 | lead | normal
+két egész hét tized másodperc
+
+## nc_gs2_7 | colour | normal
+két egész hét tized másodperc
+
+## nl_gs2_8 | lead | normal
+két egész nyolc tized másodperc
+
+## nc_gs2_8 | colour | normal
+két egész nyolc tized másodperc
+
+## nl_gs2_9 | lead | normal
+két egész kilenc tized másodperc
+
+## nc_gs2_9 | colour | normal
+két egész kilenc tized másodperc
+
+## nl_gs3_1 | lead | normal
+három egész egy tized másodperc
+
+## nc_gs3_1 | colour | normal
+három egész egy tized másodperc
+
+## nl_gs3_2 | lead | normal
+három egész két tized másodperc
+
+## nc_gs3_2 | colour | normal
+három egész két tized másodperc
+
+## nl_gs3_3 | lead | normal
+három egész három tized másodperc
+
+## nc_gs3_3 | colour | normal
+három egész három tized másodperc
+
+## nl_gs3_4 | lead | normal
+három egész négy tized másodperc
+
+## nc_gs3_4 | colour | normal
+három egész négy tized másodperc
+
+## nl_gs3_5 | lead | normal
+három egész öt tized másodperc
+
+## nc_gs3_5 | colour | normal
+három egész öt tized másodperc
+
+## nl_gs3_6 | lead | normal
+három egész hat tized másodperc
+
+## nc_gs3_6 | colour | normal
+három egész hat tized másodperc
+
+## nl_gs3_7 | lead | normal
+három egész hét tized másodperc
+
+## nc_gs3_7 | colour | normal
+három egész hét tized másodperc
+
+## nl_gs3_8 | lead | normal
+három egész nyolc tized másodperc
+
+## nc_gs3_8 | colour | normal
+három egész nyolc tized másodperc
+
+## nl_gs3_9 | lead | normal
+három egész kilenc tized másodperc
+
+## nc_gs3_9 | colour | normal
+három egész kilenc tized másodperc
+
+## nl_gs4_1 | lead | normal
+négy egész egy tized másodperc
+
+## nc_gs4_1 | colour | normal
+négy egész egy tized másodperc
+
+## nl_gs4_2 | lead | normal
+négy egész két tized másodperc
+
+## nc_gs4_2 | colour | normal
+négy egész két tized másodperc
+
+## nl_gs4_3 | lead | normal
+négy egész három tized másodperc
+
+## nc_gs4_3 | colour | normal
+négy egész három tized másodperc
+
+## nl_gs4_4 | lead | normal
+négy egész négy tized másodperc
+
+## nc_gs4_4 | colour | normal
+négy egész négy tized másodperc
+
+## nl_gs4_5 | lead | normal
+négy egész öt tized másodperc
+
+## nc_gs4_5 | colour | normal
+négy egész öt tized másodperc
+
+## nl_gs4_6 | lead | normal
+négy egész hat tized másodperc
+
+## nc_gs4_6 | colour | normal
+négy egész hat tized másodperc
+
+## nl_gs4_7 | lead | normal
+négy egész hét tized másodperc
+
+## nc_gs4_7 | colour | normal
+négy egész hét tized másodperc
+
+## nl_gs4_8 | lead | normal
+négy egész nyolc tized másodperc
+
+## nc_gs4_8 | colour | normal
+négy egész nyolc tized másodperc
+
+## nl_gs4_9 | lead | normal
+négy egész kilenc tized másodperc
+
+## nc_gs4_9 | colour | normal
+négy egész kilenc tized másodperc
+
+## nl_gs5_1 | lead | normal
+öt egész egy tized másodperc
+
+## nc_gs5_1 | colour | normal
+öt egész egy tized másodperc
+
+## nl_gs5_2 | lead | normal
+öt egész két tized másodperc
+
+## nc_gs5_2 | colour | normal
+öt egész két tized másodperc
+
+## nl_gs5_3 | lead | normal
+öt egész három tized másodperc
+
+## nc_gs5_3 | colour | normal
+öt egész három tized másodperc
+
+## nl_gs5_4 | lead | normal
+öt egész négy tized másodperc
+
+## nc_gs5_4 | colour | normal
+öt egész négy tized másodperc
+
+## nl_gs5_5 | lead | normal
+öt egész öt tized másodperc
+
+## nc_gs5_5 | colour | normal
+öt egész öt tized másodperc
+
+## nl_gs5_6 | lead | normal
+öt egész hat tized másodperc
+
+## nc_gs5_6 | colour | normal
+öt egész hat tized másodperc
+
+## nl_gs5_7 | lead | normal
+öt egész hét tized másodperc
+
+## nc_gs5_7 | colour | normal
+öt egész hét tized másodperc
+
+## nl_gs5_8 | lead | normal
+öt egész nyolc tized másodperc
+
+## nc_gs5_8 | colour | normal
+öt egész nyolc tized másodperc
+
+## nl_gs5_9 | lead | normal
+öt egész kilenc tized másodperc
+
+## nc_gs5_9 | colour | normal
+öt egész kilenc tized másodperc
+
+## nl_gs6_1 | lead | normal
+hat egész egy tized másodperc
+
+## nc_gs6_1 | colour | normal
+hat egész egy tized másodperc
+
+## nl_gs6_2 | lead | normal
+hat egész két tized másodperc
+
+## nc_gs6_2 | colour | normal
+hat egész két tized másodperc
+
+## nl_gs6_3 | lead | normal
+hat egész három tized másodperc
+
+## nc_gs6_3 | colour | normal
+hat egész három tized másodperc
+
+## nl_gs6_4 | lead | normal
+hat egész négy tized másodperc
+
+## nc_gs6_4 | colour | normal
+hat egész négy tized másodperc
+
+## nl_gs6_5 | lead | normal
+hat egész öt tized másodperc
+
+## nc_gs6_5 | colour | normal
+hat egész öt tized másodperc
+
+## nl_gs6_6 | lead | normal
+hat egész hat tized másodperc
+
+## nc_gs6_6 | colour | normal
+hat egész hat tized másodperc
+
+## nl_gs6_7 | lead | normal
+hat egész hét tized másodperc
+
+## nc_gs6_7 | colour | normal
+hat egész hét tized másodperc
+
+## nl_gs6_8 | lead | normal
+hat egész nyolc tized másodperc
+
+## nc_gs6_8 | colour | normal
+hat egész nyolc tized másodperc
+
+## nl_gs6_9 | lead | normal
+hat egész kilenc tized másodperc
+
+## nc_gs6_9 | colour | normal
+hat egész kilenc tized másodperc
+
+## nl_gs7_1 | lead | normal
+hét egész egy tized másodperc
+
+## nc_gs7_1 | colour | normal
+hét egész egy tized másodperc
+
+## nl_gs7_2 | lead | normal
+hét egész két tized másodperc
+
+## nc_gs7_2 | colour | normal
+hét egész két tized másodperc
+
+## nl_gs7_3 | lead | normal
+hét egész három tized másodperc
+
+## nc_gs7_3 | colour | normal
+hét egész három tized másodperc
+
+## nl_gs7_4 | lead | normal
+hét egész négy tized másodperc
+
+## nc_gs7_4 | colour | normal
+hét egész négy tized másodperc
+
+## nl_gs7_5 | lead | normal
+hét egész öt tized másodperc
+
+## nc_gs7_5 | colour | normal
+hét egész öt tized másodperc
+
+## nl_gs7_6 | lead | normal
+hét egész hat tized másodperc
+
+## nc_gs7_6 | colour | normal
+hét egész hat tized másodperc
+
+## nl_gs7_7 | lead | normal
+hét egész hét tized másodperc
+
+## nc_gs7_7 | colour | normal
+hét egész hét tized másodperc
+
+## nl_gs7_8 | lead | normal
+hét egész nyolc tized másodperc
+
+## nc_gs7_8 | colour | normal
+hét egész nyolc tized másodperc
+
+## nl_gs7_9 | lead | normal
+hét egész kilenc tized másodperc
+
+## nc_gs7_9 | colour | normal
+hét egész kilenc tized másodperc
+
+## nl_gs8_1 | lead | normal
+nyolc egész egy tized másodperc
+
+## nc_gs8_1 | colour | normal
+nyolc egész egy tized másodperc
+
+## nl_gs8_2 | lead | normal
+nyolc egész két tized másodperc
+
+## nc_gs8_2 | colour | normal
+nyolc egész két tized másodperc
+
+## nl_gs8_3 | lead | normal
+nyolc egész három tized másodperc
+
+## nc_gs8_3 | colour | normal
+nyolc egész három tized másodperc
+
+## nl_gs8_4 | lead | normal
+nyolc egész négy tized másodperc
+
+## nc_gs8_4 | colour | normal
+nyolc egész négy tized másodperc
+
+## nl_gs8_5 | lead | normal
+nyolc egész öt tized másodperc
+
+## nc_gs8_5 | colour | normal
+nyolc egész öt tized másodperc
+
+## nl_gs8_6 | lead | normal
+nyolc egész hat tized másodperc
+
+## nc_gs8_6 | colour | normal
+nyolc egész hat tized másodperc
+
+## nl_gs8_7 | lead | normal
+nyolc egész hét tized másodperc
+
+## nc_gs8_7 | colour | normal
+nyolc egész hét tized másodperc
+
+## nl_gs8_8 | lead | normal
+nyolc egész nyolc tized másodperc
+
+## nc_gs8_8 | colour | normal
+nyolc egész nyolc tized másodperc
+
+## nl_gs8_9 | lead | normal
+nyolc egész kilenc tized másodperc
+
+## nc_gs8_9 | colour | normal
+nyolc egész kilenc tized másodperc
+
+## nl_gs9_1 | lead | normal
+kilenc egész egy tized másodperc
+
+## nc_gs9_1 | colour | normal
+kilenc egész egy tized másodperc
+
+## nl_gs9_2 | lead | normal
+kilenc egész két tized másodperc
+
+## nc_gs9_2 | colour | normal
+kilenc egész két tized másodperc
+
+## nl_gs9_3 | lead | normal
+kilenc egész három tized másodperc
+
+## nc_gs9_3 | colour | normal
+kilenc egész három tized másodperc
+
+## nl_gs9_4 | lead | normal
+kilenc egész négy tized másodperc
+
+## nc_gs9_4 | colour | normal
+kilenc egész négy tized másodperc
+
+## nl_gs9_5 | lead | normal
+kilenc egész öt tized másodperc
+
+## nc_gs9_5 | colour | normal
+kilenc egész öt tized másodperc
+
+## nl_gs9_6 | lead | normal
+kilenc egész hat tized másodperc
+
+## nc_gs9_6 | colour | normal
+kilenc egész hat tized másodperc
+
+## nl_gs9_7 | lead | normal
+kilenc egész hét tized másodperc
+
+## nc_gs9_7 | colour | normal
+kilenc egész hét tized másodperc
+
+## nl_gs9_8 | lead | normal
+kilenc egész nyolc tized másodperc
+
+## nc_gs9_8 | colour | normal
+kilenc egész nyolc tized másodperc
+
+## nl_gs9_9 | lead | normal
+kilenc egész kilenc tized másodperc
+
+## nc_gs9_9 | colour | normal
+kilenc egész kilenc tized másodperc
+
+## nl_gs1 | lead | normal
+egy másodperc
+
+## nc_gs1 | colour | normal
+egy másodperc
+
+## nl_gs2 | lead | normal
+két másodperc
+
+## nc_gs2 | colour | normal
+két másodperc
+
+## nl_gs3 | lead | normal
+három másodperc
+
+## nc_gs3 | colour | normal
+három másodperc
+
+## nl_gs4 | lead | normal
+négy másodperc
+
+## nc_gs4 | colour | normal
+négy másodperc
+
+## nl_gs5 | lead | normal
+öt másodperc
+
+## nc_gs5 | colour | normal
+öt másodperc
+
+## nl_gs6 | lead | normal
+hat másodperc
+
+## nc_gs6 | colour | normal
+hat másodperc
+
+## nl_gs7 | lead | normal
+hét másodperc
+
+## nc_gs7 | colour | normal
+hét másodperc
+
+## nl_gs8 | lead | normal
+nyolc másodperc
+
+## nc_gs8 | colour | normal
+nyolc másodperc
+
+## nl_gs9 | lead | normal
+kilenc másodperc
+
+## nc_gs9 | colour | normal
+kilenc másodperc
+
+## nl_gs10 | lead | normal
+tíz másodperc
+
+## nc_gs10 | colour | normal
+tíz másodperc
+
+## nl_gs11 | lead | normal
+tizenegy másodperc
+
+## nc_gs11 | colour | normal
+tizenegy másodperc
+
+## nl_gs12 | lead | normal
+tizenkét másodperc
+
+## nc_gs12 | colour | normal
+tizenkét másodperc
+
+## nl_gs13 | lead | normal
+tizenhárom másodperc
+
+## nc_gs13 | colour | normal
+tizenhárom másodperc
+
+## nl_gs14 | lead | normal
+tizennégy másodperc
+
+## nc_gs14 | colour | normal
+tizennégy másodperc
+
+## nl_gs15 | lead | normal
+tizenöt másodperc
+
+## nc_gs15 | colour | normal
+tizenöt másodperc
+
+## nl_gs16 | lead | normal
+tizenhat másodperc
+
+## nc_gs16 | colour | normal
+tizenhat másodperc
+
+## nl_gs17 | lead | normal
+tizenhét másodperc
+
+## nc_gs17 | colour | normal
+tizenhét másodperc
+
+## nl_gs18 | lead | normal
+tizennyolc másodperc
+
+## nc_gs18 | colour | normal
+tizennyolc másodperc
+
+## nl_gs19 | lead | normal
+tizenkilenc másodperc
+
+## nc_gs19 | colour | normal
+tizenkilenc másodperc
+
+## nl_gs20 | lead | normal
+húsz másodperc
+
+## nc_gs20 | colour | normal
+húsz másodperc
+
+## nl_gs21 | lead | normal
+huszonegy másodperc
+
+## nc_gs21 | colour | normal
+huszonegy másodperc
+
+## nl_gs22 | lead | normal
+huszonkét másodperc
+
+## nc_gs22 | colour | normal
+huszonkét másodperc
+
+## nl_gs23 | lead | normal
+huszonhárom másodperc
+
+## nc_gs23 | colour | normal
+huszonhárom másodperc
+
+## nl_gs24 | lead | normal
+huszonnégy másodperc
+
+## nc_gs24 | colour | normal
+huszonnégy másodperc
+
+## nl_gs25 | lead | normal
+huszonöt másodperc
+
+## nc_gs25 | colour | normal
+huszonöt másodperc
+
+## nl_gs26 | lead | normal
+huszonhat másodperc
+
+## nc_gs26 | colour | normal
+huszonhat másodperc
+
+## nl_gs27 | lead | normal
+huszonhét másodperc
+
+## nc_gs27 | colour | normal
+huszonhét másodperc
+
+## nl_gs28 | lead | normal
+huszonnyolc másodperc
+
+## nc_gs28 | colour | normal
+huszonnyolc másodperc
+
+## nl_gs29 | lead | normal
+huszonkilenc másodperc
+
+## nc_gs29 | colour | normal
+huszonkilenc másodperc
+
+## nl_gs30 | lead | normal
+harminc másodperc
+
+## nc_gs30 | colour | normal
+harminc másodperc
+
+## nl_gs31 | lead | normal
+harmincegy másodperc
+
+## nc_gs31 | colour | normal
+harmincegy másodperc
+
+## nl_gs32 | lead | normal
+harminckét másodperc
+
+## nc_gs32 | colour | normal
+harminckét másodperc
+
+## nl_gs33 | lead | normal
+harminchárom másodperc
+
+## nc_gs33 | colour | normal
+harminchárom másodperc
+
+## nl_gs34 | lead | normal
+harmincnégy másodperc
+
+## nc_gs34 | colour | normal
+harmincnégy másodperc
+
+## nl_gs35 | lead | normal
+harmincöt másodperc
+
+## nc_gs35 | colour | normal
+harmincöt másodperc
+
+## nl_gs36 | lead | normal
+harminchat másodperc
+
+## nc_gs36 | colour | normal
+harminchat másodperc
+
+## nl_gs37 | lead | normal
+harminchét másodperc
+
+## nc_gs37 | colour | normal
+harminchét másodperc
+
+## nl_gs38 | lead | normal
+harmincnyolc másodperc
+
+## nc_gs38 | colour | normal
+harmincnyolc másodperc
+
+## nl_gs39 | lead | normal
+harminckilenc másodperc
+
+## nc_gs39 | colour | normal
+harminckilenc másodperc
+
+## nl_gs40 | lead | normal
+negyven másodperc
+
+## nc_gs40 | colour | normal
+negyven másodperc
+
+## nl_gs41 | lead | normal
+negyvenegy másodperc
+
+## nc_gs41 | colour | normal
+negyvenegy másodperc
+
+## nl_gs42 | lead | normal
+negyvenkét másodperc
+
+## nc_gs42 | colour | normal
+negyvenkét másodperc
+
+## nl_gs43 | lead | normal
+negyvenhárom másodperc
+
+## nc_gs43 | colour | normal
+negyvenhárom másodperc
+
+## nl_gs44 | lead | normal
+negyvennégy másodperc
+
+## nc_gs44 | colour | normal
+negyvennégy másodperc
+
+## nl_gs45 | lead | normal
+negyvenöt másodperc
+
+## nc_gs45 | colour | normal
+negyvenöt másodperc
+
+## nl_gs46 | lead | normal
+negyvenhat másodperc
+
+## nc_gs46 | colour | normal
+negyvenhat másodperc
+
+## nl_gs47 | lead | normal
+negyvenhét másodperc
+
+## nc_gs47 | colour | normal
+negyvenhét másodperc
+
+## nl_gs48 | lead | normal
+negyvennyolc másodperc
+
+## nc_gs48 | colour | normal
+negyvennyolc másodperc
+
+## nl_gs49 | lead | normal
+negyvenkilenc másodperc
+
+## nc_gs49 | colour | normal
+negyvenkilenc másodperc
+
+## nl_gs50 | lead | normal
+ötven másodperc
+
+## nc_gs50 | colour | normal
+ötven másodperc
+
+## nl_gs51 | lead | normal
+ötvenegy másodperc
+
+## nc_gs51 | colour | normal
+ötvenegy másodperc
+
+## nl_gs52 | lead | normal
+ötvenkét másodperc
+
+## nc_gs52 | colour | normal
+ötvenkét másodperc
+
+## nl_gs53 | lead | normal
+ötvenhárom másodperc
+
+## nc_gs53 | colour | normal
+ötvenhárom másodperc
+
+## nl_gs54 | lead | normal
+ötvennégy másodperc
+
+## nc_gs54 | colour | normal
+ötvennégy másodperc
+
+## nl_gs55 | lead | normal
+ötvenöt másodperc
+
+## nc_gs55 | colour | normal
+ötvenöt másodperc
+
+## nl_gs56 | lead | normal
+ötvenhat másodperc
+
+## nc_gs56 | colour | normal
+ötvenhat másodperc
+
+## nl_gs57 | lead | normal
+ötvenhét másodperc
+
+## nc_gs57 | colour | normal
+ötvenhét másodperc
+
+## nl_gs58 | lead | normal
+ötvennyolc másodperc
+
+## nc_gs58 | colour | normal
+ötvennyolc másodperc
+
+## nl_gs59 | lead | normal
+ötvenkilenc másodperc
+
+## nc_gs59 | colour | normal
+ötvenkilenc másodperc

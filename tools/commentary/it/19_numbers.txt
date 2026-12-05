@@ -1806,3 +1806,9404 @@ e cinquantanove
 
 ## nc_c59 | colour | normal
 e cinquantanove
+
+# Times and gaps said as whole phrases (say_clips).
+
+## nl_ts1_0 | lead | normal
+un minuto esatto
+
+## nc_ts1_0 | colour | normal
+un minuto esatto
+
+## nl_ts1_1 | lead | normal
+un minuto e uno
+
+## nc_ts1_1 | colour | normal
+un minuto e uno
+
+## nl_ts1_2 | lead | normal
+un minuto e due
+
+## nc_ts1_2 | colour | normal
+un minuto e due
+
+## nl_ts1_3 | lead | normal
+un minuto e tre
+
+## nc_ts1_3 | colour | normal
+un minuto e tre
+
+## nl_ts1_4 | lead | normal
+un minuto e quattro
+
+## nc_ts1_4 | colour | normal
+un minuto e quattro
+
+## nl_ts1_5 | lead | normal
+un minuto e cinque
+
+## nc_ts1_5 | colour | normal
+un minuto e cinque
+
+## nl_ts1_6 | lead | normal
+un minuto e sei
+
+## nc_ts1_6 | colour | normal
+un minuto e sei
+
+## nl_ts1_7 | lead | normal
+un minuto e sette
+
+## nc_ts1_7 | colour | normal
+un minuto e sette
+
+## nl_ts1_8 | lead | normal
+un minuto e otto
+
+## nc_ts1_8 | colour | normal
+un minuto e otto
+
+## nl_ts1_9 | lead | normal
+un minuto e nove
+
+## nc_ts1_9 | colour | normal
+un minuto e nove
+
+## nl_ts1_10 | lead | normal
+un minuto e dieci
+
+## nc_ts1_10 | colour | normal
+un minuto e dieci
+
+## nl_ts1_11 | lead | normal
+un minuto e undici
+
+## nc_ts1_11 | colour | normal
+un minuto e undici
+
+## nl_ts1_12 | lead | normal
+un minuto e dodici
+
+## nc_ts1_12 | colour | normal
+un minuto e dodici
+
+## nl_ts1_13 | lead | normal
+un minuto e tredici
+
+## nc_ts1_13 | colour | normal
+un minuto e tredici
+
+## nl_ts1_14 | lead | normal
+un minuto e quattordici
+
+## nc_ts1_14 | colour | normal
+un minuto e quattordici
+
+## nl_ts1_15 | lead | normal
+un minuto e quindici
+
+## nc_ts1_15 | colour | normal
+un minuto e quindici
+
+## nl_ts1_16 | lead | normal
+un minuto e sedici
+
+## nc_ts1_16 | colour | normal
+un minuto e sedici
+
+## nl_ts1_17 | lead | normal
+un minuto e diciassette
+
+## nc_ts1_17 | colour | normal
+un minuto e diciassette
+
+## nl_ts1_18 | lead | normal
+un minuto e diciotto
+
+## nc_ts1_18 | colour | normal
+un minuto e diciotto
+
+## nl_ts1_19 | lead | normal
+un minuto e diciannove
+
+## nc_ts1_19 | colour | normal
+un minuto e diciannove
+
+## nl_ts1_20 | lead | normal
+un minuto e venti
+
+## nc_ts1_20 | colour | normal
+un minuto e venti
+
+## nl_ts1_21 | lead | normal
+un minuto e ventuno
+
+## nc_ts1_21 | colour | normal
+un minuto e ventuno
+
+## nl_ts1_22 | lead | normal
+un minuto e ventidue
+
+## nc_ts1_22 | colour | normal
+un minuto e ventidue
+
+## nl_ts1_23 | lead | normal
+un minuto e ventitré
+
+## nc_ts1_23 | colour | normal
+un minuto e ventitré
+
+## nl_ts1_24 | lead | normal
+un minuto e ventiquattro
+
+## nc_ts1_24 | colour | normal
+un minuto e ventiquattro
+
+## nl_ts1_25 | lead | normal
+un minuto e venticinque
+
+## nc_ts1_25 | colour | normal
+un minuto e venticinque
+
+## nl_ts1_26 | lead | normal
+un minuto e ventisei
+
+## nc_ts1_26 | colour | normal
+un minuto e ventisei
+
+## nl_ts1_27 | lead | normal
+un minuto e ventisette
+
+## nc_ts1_27 | colour | normal
+un minuto e ventisette
+
+## nl_ts1_28 | lead | normal
+un minuto e ventotto
+
+## nc_ts1_28 | colour | normal
+un minuto e ventotto
+
+## nl_ts1_29 | lead | normal
+un minuto e ventinove
+
+## nc_ts1_29 | colour | normal
+un minuto e ventinove
+
+## nl_ts1_30 | lead | normal
+un minuto e trenta
+
+## nc_ts1_30 | colour | normal
+un minuto e trenta
+
+## nl_ts1_31 | lead | normal
+un minuto e trentuno
+
+## nc_ts1_31 | colour | normal
+un minuto e trentuno
+
+## nl_ts1_32 | lead | normal
+un minuto e trentadue
+
+## nc_ts1_32 | colour | normal
+un minuto e trentadue
+
+## nl_ts1_33 | lead | normal
+un minuto e trentatré
+
+## nc_ts1_33 | colour | normal
+un minuto e trentatré
+
+## nl_ts1_34 | lead | normal
+un minuto e trentaquattro
+
+## nc_ts1_34 | colour | normal
+un minuto e trentaquattro
+
+## nl_ts1_35 | lead | normal
+un minuto e trentacinque
+
+## nc_ts1_35 | colour | normal
+un minuto e trentacinque
+
+## nl_ts1_36 | lead | normal
+un minuto e trentasei
+
+## nc_ts1_36 | colour | normal
+un minuto e trentasei
+
+## nl_ts1_37 | lead | normal
+un minuto e trentasette
+
+## nc_ts1_37 | colour | normal
+un minuto e trentasette
+
+## nl_ts1_38 | lead | normal
+un minuto e trentotto
+
+## nc_ts1_38 | colour | normal
+un minuto e trentotto
+
+## nl_ts1_39 | lead | normal
+un minuto e trentanove
+
+## nc_ts1_39 | colour | normal
+un minuto e trentanove
+
+## nl_ts1_40 | lead | normal
+un minuto e quaranta
+
+## nc_ts1_40 | colour | normal
+un minuto e quaranta
+
+## nl_ts1_41 | lead | normal
+un minuto e quarantuno
+
+## nc_ts1_41 | colour | normal
+un minuto e quarantuno
+
+## nl_ts1_42 | lead | normal
+un minuto e quarantadue
+
+## nc_ts1_42 | colour | normal
+un minuto e quarantadue
+
+## nl_ts1_43 | lead | normal
+un minuto e quarantatré
+
+## nc_ts1_43 | colour | normal
+un minuto e quarantatré
+
+## nl_ts1_44 | lead | normal
+un minuto e quarantaquattro
+
+## nc_ts1_44 | colour | normal
+un minuto e quarantaquattro
+
+## nl_ts1_45 | lead | normal
+un minuto e quarantacinque
+
+## nc_ts1_45 | colour | normal
+un minuto e quarantacinque
+
+## nl_ts1_46 | lead | normal
+un minuto e quarantasei
+
+## nc_ts1_46 | colour | normal
+un minuto e quarantasei
+
+## nl_ts1_47 | lead | normal
+un minuto e quarantasette
+
+## nc_ts1_47 | colour | normal
+un minuto e quarantasette
+
+## nl_ts1_48 | lead | normal
+un minuto e quarantotto
+
+## nc_ts1_48 | colour | normal
+un minuto e quarantotto
+
+## nl_ts1_49 | lead | normal
+un minuto e quarantanove
+
+## nc_ts1_49 | colour | normal
+un minuto e quarantanove
+
+## nl_ts1_50 | lead | normal
+un minuto e cinquanta
+
+## nc_ts1_50 | colour | normal
+un minuto e cinquanta
+
+## nl_ts1_51 | lead | normal
+un minuto e cinquantuno
+
+## nc_ts1_51 | colour | normal
+un minuto e cinquantuno
+
+## nl_ts1_52 | lead | normal
+un minuto e cinquantadue
+
+## nc_ts1_52 | colour | normal
+un minuto e cinquantadue
+
+## nl_ts1_53 | lead | normal
+un minuto e cinquantatré
+
+## nc_ts1_53 | colour | normal
+un minuto e cinquantatré
+
+## nl_ts1_54 | lead | normal
+un minuto e cinquantaquattro
+
+## nc_ts1_54 | colour | normal
+un minuto e cinquantaquattro
+
+## nl_ts1_55 | lead | normal
+un minuto e cinquantacinque
+
+## nc_ts1_55 | colour | normal
+un minuto e cinquantacinque
+
+## nl_ts1_56 | lead | normal
+un minuto e cinquantasei
+
+## nc_ts1_56 | colour | normal
+un minuto e cinquantasei
+
+## nl_ts1_57 | lead | normal
+un minuto e cinquantasette
+
+## nc_ts1_57 | colour | normal
+un minuto e cinquantasette
+
+## nl_ts1_58 | lead | normal
+un minuto e cinquantotto
+
+## nc_ts1_58 | colour | normal
+un minuto e cinquantotto
+
+## nl_ts1_59 | lead | normal
+un minuto e cinquantanove
+
+## nc_ts1_59 | colour | normal
+un minuto e cinquantanove
+
+## nl_ts2_0 | lead | normal
+due minuti esatti
+
+## nc_ts2_0 | colour | normal
+due minuti esatti
+
+## nl_ts2_1 | lead | normal
+due minuti e uno
+
+## nc_ts2_1 | colour | normal
+due minuti e uno
+
+## nl_ts2_2 | lead | normal
+due minuti e due
+
+## nc_ts2_2 | colour | normal
+due minuti e due
+
+## nl_ts2_3 | lead | normal
+due minuti e tre
+
+## nc_ts2_3 | colour | normal
+due minuti e tre
+
+## nl_ts2_4 | lead | normal
+due minuti e quattro
+
+## nc_ts2_4 | colour | normal
+due minuti e quattro
+
+## nl_ts2_5 | lead | normal
+due minuti e cinque
+
+## nc_ts2_5 | colour | normal
+due minuti e cinque
+
+## nl_ts2_6 | lead | normal
+due minuti e sei
+
+## nc_ts2_6 | colour | normal
+due minuti e sei
+
+## nl_ts2_7 | lead | normal
+due minuti e sette
+
+## nc_ts2_7 | colour | normal
+due minuti e sette
+
+## nl_ts2_8 | lead | normal
+due minuti e otto
+
+## nc_ts2_8 | colour | normal
+due minuti e otto
+
+## nl_ts2_9 | lead | normal
+due minuti e nove
+
+## nc_ts2_9 | colour | normal
+due minuti e nove
+
+## nl_ts2_10 | lead | normal
+due minuti e dieci
+
+## nc_ts2_10 | colour | normal
+due minuti e dieci
+
+## nl_ts2_11 | lead | normal
+due minuti e undici
+
+## nc_ts2_11 | colour | normal
+due minuti e undici
+
+## nl_ts2_12 | lead | normal
+due minuti e dodici
+
+## nc_ts2_12 | colour | normal
+due minuti e dodici
+
+## nl_ts2_13 | lead | normal
+due minuti e tredici
+
+## nc_ts2_13 | colour | normal
+due minuti e tredici
+
+## nl_ts2_14 | lead | normal
+due minuti e quattordici
+
+## nc_ts2_14 | colour | normal
+due minuti e quattordici
+
+## nl_ts2_15 | lead | normal
+due minuti e quindici
+
+## nc_ts2_15 | colour | normal
+due minuti e quindici
+
+## nl_ts2_16 | lead | normal
+due minuti e sedici
+
+## nc_ts2_16 | colour | normal
+due minuti e sedici
+
+## nl_ts2_17 | lead | normal
+due minuti e diciassette
+
+## nc_ts2_17 | colour | normal
+due minuti e diciassette
+
+## nl_ts2_18 | lead | normal
+due minuti e diciotto
+
+## nc_ts2_18 | colour | normal
+due minuti e diciotto
+
+## nl_ts2_19 | lead | normal
+due minuti e diciannove
+
+## nc_ts2_19 | colour | normal
+due minuti e diciannove
+
+## nl_ts2_20 | lead | normal
+due minuti e venti
+
+## nc_ts2_20 | colour | normal
+due minuti e venti
+
+## nl_ts2_21 | lead | normal
+due minuti e ventuno
+
+## nc_ts2_21 | colour | normal
+due minuti e ventuno
+
+## nl_ts2_22 | lead | normal
+due minuti e ventidue
+
+## nc_ts2_22 | colour | normal
+due minuti e ventidue
+
+## nl_ts2_23 | lead | normal
+due minuti e ventitré
+
+## nc_ts2_23 | colour | normal
+due minuti e ventitré
+
+## nl_ts2_24 | lead | normal
+due minuti e ventiquattro
+
+## nc_ts2_24 | colour | normal
+due minuti e ventiquattro
+
+## nl_ts2_25 | lead | normal
+due minuti e venticinque
+
+## nc_ts2_25 | colour | normal
+due minuti e venticinque
+
+## nl_ts2_26 | lead | normal
+due minuti e ventisei
+
+## nc_ts2_26 | colour | normal
+due minuti e ventisei
+
+## nl_ts2_27 | lead | normal
+due minuti e ventisette
+
+## nc_ts2_27 | colour | normal
+due minuti e ventisette
+
+## nl_ts2_28 | lead | normal
+due minuti e ventotto
+
+## nc_ts2_28 | colour | normal
+due minuti e ventotto
+
+## nl_ts2_29 | lead | normal
+due minuti e ventinove
+
+## nc_ts2_29 | colour | normal
+due minuti e ventinove
+
+## nl_ts2_30 | lead | normal
+due minuti e trenta
+
+## nc_ts2_30 | colour | normal
+due minuti e trenta
+
+## nl_ts2_31 | lead | normal
+due minuti e trentuno
+
+## nc_ts2_31 | colour | normal
+due minuti e trentuno
+
+## nl_ts2_32 | lead | normal
+due minuti e trentadue
+
+## nc_ts2_32 | colour | normal
+due minuti e trentadue
+
+## nl_ts2_33 | lead | normal
+due minuti e trentatré
+
+## nc_ts2_33 | colour | normal
+due minuti e trentatré
+
+## nl_ts2_34 | lead | normal
+due minuti e trentaquattro
+
+## nc_ts2_34 | colour | normal
+due minuti e trentaquattro
+
+## nl_ts2_35 | lead | normal
+due minuti e trentacinque
+
+## nc_ts2_35 | colour | normal
+due minuti e trentacinque
+
+## nl_ts2_36 | lead | normal
+due minuti e trentasei
+
+## nc_ts2_36 | colour | normal
+due minuti e trentasei
+
+## nl_ts2_37 | lead | normal
+due minuti e trentasette
+
+## nc_ts2_37 | colour | normal
+due minuti e trentasette
+
+## nl_ts2_38 | lead | normal
+due minuti e trentotto
+
+## nc_ts2_38 | colour | normal
+due minuti e trentotto
+
+## nl_ts2_39 | lead | normal
+due minuti e trentanove
+
+## nc_ts2_39 | colour | normal
+due minuti e trentanove
+
+## nl_ts2_40 | lead | normal
+due minuti e quaranta
+
+## nc_ts2_40 | colour | normal
+due minuti e quaranta
+
+## nl_ts2_41 | lead | normal
+due minuti e quarantuno
+
+## nc_ts2_41 | colour | normal
+due minuti e quarantuno
+
+## nl_ts2_42 | lead | normal
+due minuti e quarantadue
+
+## nc_ts2_42 | colour | normal
+due minuti e quarantadue
+
+## nl_ts2_43 | lead | normal
+due minuti e quarantatré
+
+## nc_ts2_43 | colour | normal
+due minuti e quarantatré
+
+## nl_ts2_44 | lead | normal
+due minuti e quarantaquattro
+
+## nc_ts2_44 | colour | normal
+due minuti e quarantaquattro
+
+## nl_ts2_45 | lead | normal
+due minuti e quarantacinque
+
+## nc_ts2_45 | colour | normal
+due minuti e quarantacinque
+
+## nl_ts2_46 | lead | normal
+due minuti e quarantasei
+
+## nc_ts2_46 | colour | normal
+due minuti e quarantasei
+
+## nl_ts2_47 | lead | normal
+due minuti e quarantasette
+
+## nc_ts2_47 | colour | normal
+due minuti e quarantasette
+
+## nl_ts2_48 | lead | normal
+due minuti e quarantotto
+
+## nc_ts2_48 | colour | normal
+due minuti e quarantotto
+
+## nl_ts2_49 | lead | normal
+due minuti e quarantanove
+
+## nc_ts2_49 | colour | normal
+due minuti e quarantanove
+
+## nl_ts2_50 | lead | normal
+due minuti e cinquanta
+
+## nc_ts2_50 | colour | normal
+due minuti e cinquanta
+
+## nl_ts2_51 | lead | normal
+due minuti e cinquantuno
+
+## nc_ts2_51 | colour | normal
+due minuti e cinquantuno
+
+## nl_ts2_52 | lead | normal
+due minuti e cinquantadue
+
+## nc_ts2_52 | colour | normal
+due minuti e cinquantadue
+
+## nl_ts2_53 | lead | normal
+due minuti e cinquantatré
+
+## nc_ts2_53 | colour | normal
+due minuti e cinquantatré
+
+## nl_ts2_54 | lead | normal
+due minuti e cinquantaquattro
+
+## nc_ts2_54 | colour | normal
+due minuti e cinquantaquattro
+
+## nl_ts2_55 | lead | normal
+due minuti e cinquantacinque
+
+## nc_ts2_55 | colour | normal
+due minuti e cinquantacinque
+
+## nl_ts2_56 | lead | normal
+due minuti e cinquantasei
+
+## nc_ts2_56 | colour | normal
+due minuti e cinquantasei
+
+## nl_ts2_57 | lead | normal
+due minuti e cinquantasette
+
+## nc_ts2_57 | colour | normal
+due minuti e cinquantasette
+
+## nl_ts2_58 | lead | normal
+due minuti e cinquantotto
+
+## nc_ts2_58 | colour | normal
+due minuti e cinquantotto
+
+## nl_ts2_59 | lead | normal
+due minuti e cinquantanove
+
+## nc_ts2_59 | colour | normal
+due minuti e cinquantanove
+
+## nl_ts3_0 | lead | normal
+tre minuti esatti
+
+## nc_ts3_0 | colour | normal
+tre minuti esatti
+
+## nl_ts3_1 | lead | normal
+tre minuti e uno
+
+## nc_ts3_1 | colour | normal
+tre minuti e uno
+
+## nl_ts3_2 | lead | normal
+tre minuti e due
+
+## nc_ts3_2 | colour | normal
+tre minuti e due
+
+## nl_ts3_3 | lead | normal
+tre minuti e tre
+
+## nc_ts3_3 | colour | normal
+tre minuti e tre
+
+## nl_ts3_4 | lead | normal
+tre minuti e quattro
+
+## nc_ts3_4 | colour | normal
+tre minuti e quattro
+
+## nl_ts3_5 | lead | normal
+tre minuti e cinque
+
+## nc_ts3_5 | colour | normal
+tre minuti e cinque
+
+## nl_ts3_6 | lead | normal
+tre minuti e sei
+
+## nc_ts3_6 | colour | normal
+tre minuti e sei
+
+## nl_ts3_7 | lead | normal
+tre minuti e sette
+
+## nc_ts3_7 | colour | normal
+tre minuti e sette
+
+## nl_ts3_8 | lead | normal
+tre minuti e otto
+
+## nc_ts3_8 | colour | normal
+tre minuti e otto
+
+## nl_ts3_9 | lead | normal
+tre minuti e nove
+
+## nc_ts3_9 | colour | normal
+tre minuti e nove
+
+## nl_ts3_10 | lead | normal
+tre minuti e dieci
+
+## nc_ts3_10 | colour | normal
+tre minuti e dieci
+
+## nl_ts3_11 | lead | normal
+tre minuti e undici
+
+## nc_ts3_11 | colour | normal
+tre minuti e undici
+
+## nl_ts3_12 | lead | normal
+tre minuti e dodici
+
+## nc_ts3_12 | colour | normal
+tre minuti e dodici
+
+## nl_ts3_13 | lead | normal
+tre minuti e tredici
+
+## nc_ts3_13 | colour | normal
+tre minuti e tredici
+
+## nl_ts3_14 | lead | normal
+tre minuti e quattordici
+
+## nc_ts3_14 | colour | normal
+tre minuti e quattordici
+
+## nl_ts3_15 | lead | normal
+tre minuti e quindici
+
+## nc_ts3_15 | colour | normal
+tre minuti e quindici
+
+## nl_ts3_16 | lead | normal
+tre minuti e sedici
+
+## nc_ts3_16 | colour | normal
+tre minuti e sedici
+
+## nl_ts3_17 | lead | normal
+tre minuti e diciassette
+
+## nc_ts3_17 | colour | normal
+tre minuti e diciassette
+
+## nl_ts3_18 | lead | normal
+tre minuti e diciotto
+
+## nc_ts3_18 | colour | normal
+tre minuti e diciotto
+
+## nl_ts3_19 | lead | normal
+tre minuti e diciannove
+
+## nc_ts3_19 | colour | normal
+tre minuti e diciannove
+
+## nl_ts3_20 | lead | normal
+tre minuti e venti
+
+## nc_ts3_20 | colour | normal
+tre minuti e venti
+
+## nl_ts3_21 | lead | normal
+tre minuti e ventuno
+
+## nc_ts3_21 | colour | normal
+tre minuti e ventuno
+
+## nl_ts3_22 | lead | normal
+tre minuti e ventidue
+
+## nc_ts3_22 | colour | normal
+tre minuti e ventidue
+
+## nl_ts3_23 | lead | normal
+tre minuti e ventitré
+
+## nc_ts3_23 | colour | normal
+tre minuti e ventitré
+
+## nl_ts3_24 | lead | normal
+tre minuti e ventiquattro
+
+## nc_ts3_24 | colour | normal
+tre minuti e ventiquattro
+
+## nl_ts3_25 | lead | normal
+tre minuti e venticinque
+
+## nc_ts3_25 | colour | normal
+tre minuti e venticinque
+
+## nl_ts3_26 | lead | normal
+tre minuti e ventisei
+
+## nc_ts3_26 | colour | normal
+tre minuti e ventisei
+
+## nl_ts3_27 | lead | normal
+tre minuti e ventisette
+
+## nc_ts3_27 | colour | normal
+tre minuti e ventisette
+
+## nl_ts3_28 | lead | normal
+tre minuti e ventotto
+
+## nc_ts3_28 | colour | normal
+tre minuti e ventotto
+
+## nl_ts3_29 | lead | normal
+tre minuti e ventinove
+
+## nc_ts3_29 | colour | normal
+tre minuti e ventinove
+
+## nl_ts3_30 | lead | normal
+tre minuti e trenta
+
+## nc_ts3_30 | colour | normal
+tre minuti e trenta
+
+## nl_ts3_31 | lead | normal
+tre minuti e trentuno
+
+## nc_ts3_31 | colour | normal
+tre minuti e trentuno
+
+## nl_ts3_32 | lead | normal
+tre minuti e trentadue
+
+## nc_ts3_32 | colour | normal
+tre minuti e trentadue
+
+## nl_ts3_33 | lead | normal
+tre minuti e trentatré
+
+## nc_ts3_33 | colour | normal
+tre minuti e trentatré
+
+## nl_ts3_34 | lead | normal
+tre minuti e trentaquattro
+
+## nc_ts3_34 | colour | normal
+tre minuti e trentaquattro
+
+## nl_ts3_35 | lead | normal
+tre minuti e trentacinque
+
+## nc_ts3_35 | colour | normal
+tre minuti e trentacinque
+
+## nl_ts3_36 | lead | normal
+tre minuti e trentasei
+
+## nc_ts3_36 | colour | normal
+tre minuti e trentasei
+
+## nl_ts3_37 | lead | normal
+tre minuti e trentasette
+
+## nc_ts3_37 | colour | normal
+tre minuti e trentasette
+
+## nl_ts3_38 | lead | normal
+tre minuti e trentotto
+
+## nc_ts3_38 | colour | normal
+tre minuti e trentotto
+
+## nl_ts3_39 | lead | normal
+tre minuti e trentanove
+
+## nc_ts3_39 | colour | normal
+tre minuti e trentanove
+
+## nl_ts3_40 | lead | normal
+tre minuti e quaranta
+
+## nc_ts3_40 | colour | normal
+tre minuti e quaranta
+
+## nl_ts3_41 | lead | normal
+tre minuti e quarantuno
+
+## nc_ts3_41 | colour | normal
+tre minuti e quarantuno
+
+## nl_ts3_42 | lead | normal
+tre minuti e quarantadue
+
+## nc_ts3_42 | colour | normal
+tre minuti e quarantadue
+
+## nl_ts3_43 | lead | normal
+tre minuti e quarantatré
+
+## nc_ts3_43 | colour | normal
+tre minuti e quarantatré
+
+## nl_ts3_44 | lead | normal
+tre minuti e quarantaquattro
+
+## nc_ts3_44 | colour | normal
+tre minuti e quarantaquattro
+
+## nl_ts3_45 | lead | normal
+tre minuti e quarantacinque
+
+## nc_ts3_45 | colour | normal
+tre minuti e quarantacinque
+
+## nl_ts3_46 | lead | normal
+tre minuti e quarantasei
+
+## nc_ts3_46 | colour | normal
+tre minuti e quarantasei
+
+## nl_ts3_47 | lead | normal
+tre minuti e quarantasette
+
+## nc_ts3_47 | colour | normal
+tre minuti e quarantasette
+
+## nl_ts3_48 | lead | normal
+tre minuti e quarantotto
+
+## nc_ts3_48 | colour | normal
+tre minuti e quarantotto
+
+## nl_ts3_49 | lead | normal
+tre minuti e quarantanove
+
+## nc_ts3_49 | colour | normal
+tre minuti e quarantanove
+
+## nl_ts3_50 | lead | normal
+tre minuti e cinquanta
+
+## nc_ts3_50 | colour | normal
+tre minuti e cinquanta
+
+## nl_ts3_51 | lead | normal
+tre minuti e cinquantuno
+
+## nc_ts3_51 | colour | normal
+tre minuti e cinquantuno
+
+## nl_ts3_52 | lead | normal
+tre minuti e cinquantadue
+
+## nc_ts3_52 | colour | normal
+tre minuti e cinquantadue
+
+## nl_ts3_53 | lead | normal
+tre minuti e cinquantatré
+
+## nc_ts3_53 | colour | normal
+tre minuti e cinquantatré
+
+## nl_ts3_54 | lead | normal
+tre minuti e cinquantaquattro
+
+## nc_ts3_54 | colour | normal
+tre minuti e cinquantaquattro
+
+## nl_ts3_55 | lead | normal
+tre minuti e cinquantacinque
+
+## nc_ts3_55 | colour | normal
+tre minuti e cinquantacinque
+
+## nl_ts3_56 | lead | normal
+tre minuti e cinquantasei
+
+## nc_ts3_56 | colour | normal
+tre minuti e cinquantasei
+
+## nl_ts3_57 | lead | normal
+tre minuti e cinquantasette
+
+## nc_ts3_57 | colour | normal
+tre minuti e cinquantasette
+
+## nl_ts3_58 | lead | normal
+tre minuti e cinquantotto
+
+## nc_ts3_58 | colour | normal
+tre minuti e cinquantotto
+
+## nl_ts3_59 | lead | normal
+tre minuti e cinquantanove
+
+## nc_ts3_59 | colour | normal
+tre minuti e cinquantanove
+
+## nl_ts4_0 | lead | normal
+quattro minuti esatti
+
+## nc_ts4_0 | colour | normal
+quattro minuti esatti
+
+## nl_ts4_1 | lead | normal
+quattro minuti e uno
+
+## nc_ts4_1 | colour | normal
+quattro minuti e uno
+
+## nl_ts4_2 | lead | normal
+quattro minuti e due
+
+## nc_ts4_2 | colour | normal
+quattro minuti e due
+
+## nl_ts4_3 | lead | normal
+quattro minuti e tre
+
+## nc_ts4_3 | colour | normal
+quattro minuti e tre
+
+## nl_ts4_4 | lead | normal
+quattro minuti e quattro
+
+## nc_ts4_4 | colour | normal
+quattro minuti e quattro
+
+## nl_ts4_5 | lead | normal
+quattro minuti e cinque
+
+## nc_ts4_5 | colour | normal
+quattro minuti e cinque
+
+## nl_ts4_6 | lead | normal
+quattro minuti e sei
+
+## nc_ts4_6 | colour | normal
+quattro minuti e sei
+
+## nl_ts4_7 | lead | normal
+quattro minuti e sette
+
+## nc_ts4_7 | colour | normal
+quattro minuti e sette
+
+## nl_ts4_8 | lead | normal
+quattro minuti e otto
+
+## nc_ts4_8 | colour | normal
+quattro minuti e otto
+
+## nl_ts4_9 | lead | normal
+quattro minuti e nove
+
+## nc_ts4_9 | colour | normal
+quattro minuti e nove
+
+## nl_ts4_10 | lead | normal
+quattro minuti e dieci
+
+## nc_ts4_10 | colour | normal
+quattro minuti e dieci
+
+## nl_ts4_11 | lead | normal
+quattro minuti e undici
+
+## nc_ts4_11 | colour | normal
+quattro minuti e undici
+
+## nl_ts4_12 | lead | normal
+quattro minuti e dodici
+
+## nc_ts4_12 | colour | normal
+quattro minuti e dodici
+
+## nl_ts4_13 | lead | normal
+quattro minuti e tredici
+
+## nc_ts4_13 | colour | normal
+quattro minuti e tredici
+
+## nl_ts4_14 | lead | normal
+quattro minuti e quattordici
+
+## nc_ts4_14 | colour | normal
+quattro minuti e quattordici
+
+## nl_ts4_15 | lead | normal
+quattro minuti e quindici
+
+## nc_ts4_15 | colour | normal
+quattro minuti e quindici
+
+## nl_ts4_16 | lead | normal
+quattro minuti e sedici
+
+## nc_ts4_16 | colour | normal
+quattro minuti e sedici
+
+## nl_ts4_17 | lead | normal
+quattro minuti e diciassette
+
+## nc_ts4_17 | colour | normal
+quattro minuti e diciassette
+
+## nl_ts4_18 | lead | normal
+quattro minuti e diciotto
+
+## nc_ts4_18 | colour | normal
+quattro minuti e diciotto
+
+## nl_ts4_19 | lead | normal
+quattro minuti e diciannove
+
+## nc_ts4_19 | colour | normal
+quattro minuti e diciannove
+
+## nl_ts4_20 | lead | normal
+quattro minuti e venti
+
+## nc_ts4_20 | colour | normal
+quattro minuti e venti
+
+## nl_ts4_21 | lead | normal
+quattro minuti e ventuno
+
+## nc_ts4_21 | colour | normal
+quattro minuti e ventuno
+
+## nl_ts4_22 | lead | normal
+quattro minuti e ventidue
+
+## nc_ts4_22 | colour | normal
+quattro minuti e ventidue
+
+## nl_ts4_23 | lead | normal
+quattro minuti e ventitré
+
+## nc_ts4_23 | colour | normal
+quattro minuti e ventitré
+
+## nl_ts4_24 | lead | normal
+quattro minuti e ventiquattro
+
+## nc_ts4_24 | colour | normal
+quattro minuti e ventiquattro
+
+## nl_ts4_25 | lead | normal
+quattro minuti e venticinque
+
+## nc_ts4_25 | colour | normal
+quattro minuti e venticinque
+
+## nl_ts4_26 | lead | normal
+quattro minuti e ventisei
+
+## nc_ts4_26 | colour | normal
+quattro minuti e ventisei
+
+## nl_ts4_27 | lead | normal
+quattro minuti e ventisette
+
+## nc_ts4_27 | colour | normal
+quattro minuti e ventisette
+
+## nl_ts4_28 | lead | normal
+quattro minuti e ventotto
+
+## nc_ts4_28 | colour | normal
+quattro minuti e ventotto
+
+## nl_ts4_29 | lead | normal
+quattro minuti e ventinove
+
+## nc_ts4_29 | colour | normal
+quattro minuti e ventinove
+
+## nl_ts4_30 | lead | normal
+quattro minuti e trenta
+
+## nc_ts4_30 | colour | normal
+quattro minuti e trenta
+
+## nl_ts4_31 | lead | normal
+quattro minuti e trentuno
+
+## nc_ts4_31 | colour | normal
+quattro minuti e trentuno
+
+## nl_ts4_32 | lead | normal
+quattro minuti e trentadue
+
+## nc_ts4_32 | colour | normal
+quattro minuti e trentadue
+
+## nl_ts4_33 | lead | normal
+quattro minuti e trentatré
+
+## nc_ts4_33 | colour | normal
+quattro minuti e trentatré
+
+## nl_ts4_34 | lead | normal
+quattro minuti e trentaquattro
+
+## nc_ts4_34 | colour | normal
+quattro minuti e trentaquattro
+
+## nl_ts4_35 | lead | normal
+quattro minuti e trentacinque
+
+## nc_ts4_35 | colour | normal
+quattro minuti e trentacinque
+
+## nl_ts4_36 | lead | normal
+quattro minuti e trentasei
+
+## nc_ts4_36 | colour | normal
+quattro minuti e trentasei
+
+## nl_ts4_37 | lead | normal
+quattro minuti e trentasette
+
+## nc_ts4_37 | colour | normal
+quattro minuti e trentasette
+
+## nl_ts4_38 | lead | normal
+quattro minuti e trentotto
+
+## nc_ts4_38 | colour | normal
+quattro minuti e trentotto
+
+## nl_ts4_39 | lead | normal
+quattro minuti e trentanove
+
+## nc_ts4_39 | colour | normal
+quattro minuti e trentanove
+
+## nl_ts4_40 | lead | normal
+quattro minuti e quaranta
+
+## nc_ts4_40 | colour | normal
+quattro minuti e quaranta
+
+## nl_ts4_41 | lead | normal
+quattro minuti e quarantuno
+
+## nc_ts4_41 | colour | normal
+quattro minuti e quarantuno
+
+## nl_ts4_42 | lead | normal
+quattro minuti e quarantadue
+
+## nc_ts4_42 | colour | normal
+quattro minuti e quarantadue
+
+## nl_ts4_43 | lead | normal
+quattro minuti e quarantatré
+
+## nc_ts4_43 | colour | normal
+quattro minuti e quarantatré
+
+## nl_ts4_44 | lead | normal
+quattro minuti e quarantaquattro
+
+## nc_ts4_44 | colour | normal
+quattro minuti e quarantaquattro
+
+## nl_ts4_45 | lead | normal
+quattro minuti e quarantacinque
+
+## nc_ts4_45 | colour | normal
+quattro minuti e quarantacinque
+
+## nl_ts4_46 | lead | normal
+quattro minuti e quarantasei
+
+## nc_ts4_46 | colour | normal
+quattro minuti e quarantasei
+
+## nl_ts4_47 | lead | normal
+quattro minuti e quarantasette
+
+## nc_ts4_47 | colour | normal
+quattro minuti e quarantasette
+
+## nl_ts4_48 | lead | normal
+quattro minuti e quarantotto
+
+## nc_ts4_48 | colour | normal
+quattro minuti e quarantotto
+
+## nl_ts4_49 | lead | normal
+quattro minuti e quarantanove
+
+## nc_ts4_49 | colour | normal
+quattro minuti e quarantanove
+
+## nl_ts4_50 | lead | normal
+quattro minuti e cinquanta
+
+## nc_ts4_50 | colour | normal
+quattro minuti e cinquanta
+
+## nl_ts4_51 | lead | normal
+quattro minuti e cinquantuno
+
+## nc_ts4_51 | colour | normal
+quattro minuti e cinquantuno
+
+## nl_ts4_52 | lead | normal
+quattro minuti e cinquantadue
+
+## nc_ts4_52 | colour | normal
+quattro minuti e cinquantadue
+
+## nl_ts4_53 | lead | normal
+quattro minuti e cinquantatré
+
+## nc_ts4_53 | colour | normal
+quattro minuti e cinquantatré
+
+## nl_ts4_54 | lead | normal
+quattro minuti e cinquantaquattro
+
+## nc_ts4_54 | colour | normal
+quattro minuti e cinquantaquattro
+
+## nl_ts4_55 | lead | normal
+quattro minuti e cinquantacinque
+
+## nc_ts4_55 | colour | normal
+quattro minuti e cinquantacinque
+
+## nl_ts4_56 | lead | normal
+quattro minuti e cinquantasei
+
+## nc_ts4_56 | colour | normal
+quattro minuti e cinquantasei
+
+## nl_ts4_57 | lead | normal
+quattro minuti e cinquantasette
+
+## nc_ts4_57 | colour | normal
+quattro minuti e cinquantasette
+
+## nl_ts4_58 | lead | normal
+quattro minuti e cinquantotto
+
+## nc_ts4_58 | colour | normal
+quattro minuti e cinquantotto
+
+## nl_ts4_59 | lead | normal
+quattro minuti e cinquantanove
+
+## nc_ts4_59 | colour | normal
+quattro minuti e cinquantanove
+
+## nl_ts5_0 | lead | normal
+cinque minuti esatti
+
+## nc_ts5_0 | colour | normal
+cinque minuti esatti
+
+## nl_ts5_1 | lead | normal
+cinque minuti e uno
+
+## nc_ts5_1 | colour | normal
+cinque minuti e uno
+
+## nl_ts5_2 | lead | normal
+cinque minuti e due
+
+## nc_ts5_2 | colour | normal
+cinque minuti e due
+
+## nl_ts5_3 | lead | normal
+cinque minuti e tre
+
+## nc_ts5_3 | colour | normal
+cinque minuti e tre
+
+## nl_ts5_4 | lead | normal
+cinque minuti e quattro
+
+## nc_ts5_4 | colour | normal
+cinque minuti e quattro
+
+## nl_ts5_5 | lead | normal
+cinque minuti e cinque
+
+## nc_ts5_5 | colour | normal
+cinque minuti e cinque
+
+## nl_ts5_6 | lead | normal
+cinque minuti e sei
+
+## nc_ts5_6 | colour | normal
+cinque minuti e sei
+
+## nl_ts5_7 | lead | normal
+cinque minuti e sette
+
+## nc_ts5_7 | colour | normal
+cinque minuti e sette
+
+## nl_ts5_8 | lead | normal
+cinque minuti e otto
+
+## nc_ts5_8 | colour | normal
+cinque minuti e otto
+
+## nl_ts5_9 | lead | normal
+cinque minuti e nove
+
+## nc_ts5_9 | colour | normal
+cinque minuti e nove
+
+## nl_ts5_10 | lead | normal
+cinque minuti e dieci
+
+## nc_ts5_10 | colour | normal
+cinque minuti e dieci
+
+## nl_ts5_11 | lead | normal
+cinque minuti e undici
+
+## nc_ts5_11 | colour | normal
+cinque minuti e undici
+
+## nl_ts5_12 | lead | normal
+cinque minuti e dodici
+
+## nc_ts5_12 | colour | normal
+cinque minuti e dodici
+
+## nl_ts5_13 | lead | normal
+cinque minuti e tredici
+
+## nc_ts5_13 | colour | normal
+cinque minuti e tredici
+
+## nl_ts5_14 | lead | normal
+cinque minuti e quattordici
+
+## nc_ts5_14 | colour | normal
+cinque minuti e quattordici
+
+## nl_ts5_15 | lead | normal
+cinque minuti e quindici
+
+## nc_ts5_15 | colour | normal
+cinque minuti e quindici
+
+## nl_ts5_16 | lead | normal
+cinque minuti e sedici
+
+## nc_ts5_16 | colour | normal
+cinque minuti e sedici
+
+## nl_ts5_17 | lead | normal
+cinque minuti e diciassette
+
+## nc_ts5_17 | colour | normal
+cinque minuti e diciassette
+
+## nl_ts5_18 | lead | normal
+cinque minuti e diciotto
+
+## nc_ts5_18 | colour | normal
+cinque minuti e diciotto
+
+## nl_ts5_19 | lead | normal
+cinque minuti e diciannove
+
+## nc_ts5_19 | colour | normal
+cinque minuti e diciannove
+
+## nl_ts5_20 | lead | normal
+cinque minuti e venti
+
+## nc_ts5_20 | colour | normal
+cinque minuti e venti
+
+## nl_ts5_21 | lead | normal
+cinque minuti e ventuno
+
+## nc_ts5_21 | colour | normal
+cinque minuti e ventuno
+
+## nl_ts5_22 | lead | normal
+cinque minuti e ventidue
+
+## nc_ts5_22 | colour | normal
+cinque minuti e ventidue
+
+## nl_ts5_23 | lead | normal
+cinque minuti e ventitré
+
+## nc_ts5_23 | colour | normal
+cinque minuti e ventitré
+
+## nl_ts5_24 | lead | normal
+cinque minuti e ventiquattro
+
+## nc_ts5_24 | colour | normal
+cinque minuti e ventiquattro
+
+## nl_ts5_25 | lead | normal
+cinque minuti e venticinque
+
+## nc_ts5_25 | colour | normal
+cinque minuti e venticinque
+
+## nl_ts5_26 | lead | normal
+cinque minuti e ventisei
+
+## nc_ts5_26 | colour | normal
+cinque minuti e ventisei
+
+## nl_ts5_27 | lead | normal
+cinque minuti e ventisette
+
+## nc_ts5_27 | colour | normal
+cinque minuti e ventisette
+
+## nl_ts5_28 | lead | normal
+cinque minuti e ventotto
+
+## nc_ts5_28 | colour | normal
+cinque minuti e ventotto
+
+## nl_ts5_29 | lead | normal
+cinque minuti e ventinove
+
+## nc_ts5_29 | colour | normal
+cinque minuti e ventinove
+
+## nl_ts5_30 | lead | normal
+cinque minuti e trenta
+
+## nc_ts5_30 | colour | normal
+cinque minuti e trenta
+
+## nl_ts5_31 | lead | normal
+cinque minuti e trentuno
+
+## nc_ts5_31 | colour | normal
+cinque minuti e trentuno
+
+## nl_ts5_32 | lead | normal
+cinque minuti e trentadue
+
+## nc_ts5_32 | colour | normal
+cinque minuti e trentadue
+
+## nl_ts5_33 | lead | normal
+cinque minuti e trentatré
+
+## nc_ts5_33 | colour | normal
+cinque minuti e trentatré
+
+## nl_ts5_34 | lead | normal
+cinque minuti e trentaquattro
+
+## nc_ts5_34 | colour | normal
+cinque minuti e trentaquattro
+
+## nl_ts5_35 | lead | normal
+cinque minuti e trentacinque
+
+## nc_ts5_35 | colour | normal
+cinque minuti e trentacinque
+
+## nl_ts5_36 | lead | normal
+cinque minuti e trentasei
+
+## nc_ts5_36 | colour | normal
+cinque minuti e trentasei
+
+## nl_ts5_37 | lead | normal
+cinque minuti e trentasette
+
+## nc_ts5_37 | colour | normal
+cinque minuti e trentasette
+
+## nl_ts5_38 | lead | normal
+cinque minuti e trentotto
+
+## nc_ts5_38 | colour | normal
+cinque minuti e trentotto
+
+## nl_ts5_39 | lead | normal
+cinque minuti e trentanove
+
+## nc_ts5_39 | colour | normal
+cinque minuti e trentanove
+
+## nl_ts5_40 | lead | normal
+cinque minuti e quaranta
+
+## nc_ts5_40 | colour | normal
+cinque minuti e quaranta
+
+## nl_ts5_41 | lead | normal
+cinque minuti e quarantuno
+
+## nc_ts5_41 | colour | normal
+cinque minuti e quarantuno
+
+## nl_ts5_42 | lead | normal
+cinque minuti e quarantadue
+
+## nc_ts5_42 | colour | normal
+cinque minuti e quarantadue
+
+## nl_ts5_43 | lead | normal
+cinque minuti e quarantatré
+
+## nc_ts5_43 | colour | normal
+cinque minuti e quarantatré
+
+## nl_ts5_44 | lead | normal
+cinque minuti e quarantaquattro
+
+## nc_ts5_44 | colour | normal
+cinque minuti e quarantaquattro
+
+## nl_ts5_45 | lead | normal
+cinque minuti e quarantacinque
+
+## nc_ts5_45 | colour | normal
+cinque minuti e quarantacinque
+
+## nl_ts5_46 | lead | normal
+cinque minuti e quarantasei
+
+## nc_ts5_46 | colour | normal
+cinque minuti e quarantasei
+
+## nl_ts5_47 | lead | normal
+cinque minuti e quarantasette
+
+## nc_ts5_47 | colour | normal
+cinque minuti e quarantasette
+
+## nl_ts5_48 | lead | normal
+cinque minuti e quarantotto
+
+## nc_ts5_48 | colour | normal
+cinque minuti e quarantotto
+
+## nl_ts5_49 | lead | normal
+cinque minuti e quarantanove
+
+## nc_ts5_49 | colour | normal
+cinque minuti e quarantanove
+
+## nl_ts5_50 | lead | normal
+cinque minuti e cinquanta
+
+## nc_ts5_50 | colour | normal
+cinque minuti e cinquanta
+
+## nl_ts5_51 | lead | normal
+cinque minuti e cinquantuno
+
+## nc_ts5_51 | colour | normal
+cinque minuti e cinquantuno
+
+## nl_ts5_52 | lead | normal
+cinque minuti e cinquantadue
+
+## nc_ts5_52 | colour | normal
+cinque minuti e cinquantadue
+
+## nl_ts5_53 | lead | normal
+cinque minuti e cinquantatré
+
+## nc_ts5_53 | colour | normal
+cinque minuti e cinquantatré
+
+## nl_ts5_54 | lead | normal
+cinque minuti e cinquantaquattro
+
+## nc_ts5_54 | colour | normal
+cinque minuti e cinquantaquattro
+
+## nl_ts5_55 | lead | normal
+cinque minuti e cinquantacinque
+
+## nc_ts5_55 | colour | normal
+cinque minuti e cinquantacinque
+
+## nl_ts5_56 | lead | normal
+cinque minuti e cinquantasei
+
+## nc_ts5_56 | colour | normal
+cinque minuti e cinquantasei
+
+## nl_ts5_57 | lead | normal
+cinque minuti e cinquantasette
+
+## nc_ts5_57 | colour | normal
+cinque minuti e cinquantasette
+
+## nl_ts5_58 | lead | normal
+cinque minuti e cinquantotto
+
+## nc_ts5_58 | colour | normal
+cinque minuti e cinquantotto
+
+## nl_ts5_59 | lead | normal
+cinque minuti e cinquantanove
+
+## nc_ts5_59 | colour | normal
+cinque minuti e cinquantanove
+
+## nl_ts6_0 | lead | normal
+sei minuti esatti
+
+## nc_ts6_0 | colour | normal
+sei minuti esatti
+
+## nl_ts6_1 | lead | normal
+sei minuti e uno
+
+## nc_ts6_1 | colour | normal
+sei minuti e uno
+
+## nl_ts6_2 | lead | normal
+sei minuti e due
+
+## nc_ts6_2 | colour | normal
+sei minuti e due
+
+## nl_ts6_3 | lead | normal
+sei minuti e tre
+
+## nc_ts6_3 | colour | normal
+sei minuti e tre
+
+## nl_ts6_4 | lead | normal
+sei minuti e quattro
+
+## nc_ts6_4 | colour | normal
+sei minuti e quattro
+
+## nl_ts6_5 | lead | normal
+sei minuti e cinque
+
+## nc_ts6_5 | colour | normal
+sei minuti e cinque
+
+## nl_ts6_6 | lead | normal
+sei minuti e sei
+
+## nc_ts6_6 | colour | normal
+sei minuti e sei
+
+## nl_ts6_7 | lead | normal
+sei minuti e sette
+
+## nc_ts6_7 | colour | normal
+sei minuti e sette
+
+## nl_ts6_8 | lead | normal
+sei minuti e otto
+
+## nc_ts6_8 | colour | normal
+sei minuti e otto
+
+## nl_ts6_9 | lead | normal
+sei minuti e nove
+
+## nc_ts6_9 | colour | normal
+sei minuti e nove
+
+## nl_ts6_10 | lead | normal
+sei minuti e dieci
+
+## nc_ts6_10 | colour | normal
+sei minuti e dieci
+
+## nl_ts6_11 | lead | normal
+sei minuti e undici
+
+## nc_ts6_11 | colour | normal
+sei minuti e undici
+
+## nl_ts6_12 | lead | normal
+sei minuti e dodici
+
+## nc_ts6_12 | colour | normal
+sei minuti e dodici
+
+## nl_ts6_13 | lead | normal
+sei minuti e tredici
+
+## nc_ts6_13 | colour | normal
+sei minuti e tredici
+
+## nl_ts6_14 | lead | normal
+sei minuti e quattordici
+
+## nc_ts6_14 | colour | normal
+sei minuti e quattordici
+
+## nl_ts6_15 | lead | normal
+sei minuti e quindici
+
+## nc_ts6_15 | colour | normal
+sei minuti e quindici
+
+## nl_ts6_16 | lead | normal
+sei minuti e sedici
+
+## nc_ts6_16 | colour | normal
+sei minuti e sedici
+
+## nl_ts6_17 | lead | normal
+sei minuti e diciassette
+
+## nc_ts6_17 | colour | normal
+sei minuti e diciassette
+
+## nl_ts6_18 | lead | normal
+sei minuti e diciotto
+
+## nc_ts6_18 | colour | normal
+sei minuti e diciotto
+
+## nl_ts6_19 | lead | normal
+sei minuti e diciannove
+
+## nc_ts6_19 | colour | normal
+sei minuti e diciannove
+
+## nl_ts6_20 | lead | normal
+sei minuti e venti
+
+## nc_ts6_20 | colour | normal
+sei minuti e venti
+
+## nl_ts6_21 | lead | normal
+sei minuti e ventuno
+
+## nc_ts6_21 | colour | normal
+sei minuti e ventuno
+
+## nl_ts6_22 | lead | normal
+sei minuti e ventidue
+
+## nc_ts6_22 | colour | normal
+sei minuti e ventidue
+
+## nl_ts6_23 | lead | normal
+sei minuti e ventitré
+
+## nc_ts6_23 | colour | normal
+sei minuti e ventitré
+
+## nl_ts6_24 | lead | normal
+sei minuti e ventiquattro
+
+## nc_ts6_24 | colour | normal
+sei minuti e ventiquattro
+
+## nl_ts6_25 | lead | normal
+sei minuti e venticinque
+
+## nc_ts6_25 | colour | normal
+sei minuti e venticinque
+
+## nl_ts6_26 | lead | normal
+sei minuti e ventisei
+
+## nc_ts6_26 | colour | normal
+sei minuti e ventisei
+
+## nl_ts6_27 | lead | normal
+sei minuti e ventisette
+
+## nc_ts6_27 | colour | normal
+sei minuti e ventisette
+
+## nl_ts6_28 | lead | normal
+sei minuti e ventotto
+
+## nc_ts6_28 | colour | normal
+sei minuti e ventotto
+
+## nl_ts6_29 | lead | normal
+sei minuti e ventinove
+
+## nc_ts6_29 | colour | normal
+sei minuti e ventinove
+
+## nl_ts6_30 | lead | normal
+sei minuti e trenta
+
+## nc_ts6_30 | colour | normal
+sei minuti e trenta
+
+## nl_ts6_31 | lead | normal
+sei minuti e trentuno
+
+## nc_ts6_31 | colour | normal
+sei minuti e trentuno
+
+## nl_ts6_32 | lead | normal
+sei minuti e trentadue
+
+## nc_ts6_32 | colour | normal
+sei minuti e trentadue
+
+## nl_ts6_33 | lead | normal
+sei minuti e trentatré
+
+## nc_ts6_33 | colour | normal
+sei minuti e trentatré
+
+## nl_ts6_34 | lead | normal
+sei minuti e trentaquattro
+
+## nc_ts6_34 | colour | normal
+sei minuti e trentaquattro
+
+## nl_ts6_35 | lead | normal
+sei minuti e trentacinque
+
+## nc_ts6_35 | colour | normal
+sei minuti e trentacinque
+
+## nl_ts6_36 | lead | normal
+sei minuti e trentasei
+
+## nc_ts6_36 | colour | normal
+sei minuti e trentasei
+
+## nl_ts6_37 | lead | normal
+sei minuti e trentasette
+
+## nc_ts6_37 | colour | normal
+sei minuti e trentasette
+
+## nl_ts6_38 | lead | normal
+sei minuti e trentotto
+
+## nc_ts6_38 | colour | normal
+sei minuti e trentotto
+
+## nl_ts6_39 | lead | normal
+sei minuti e trentanove
+
+## nc_ts6_39 | colour | normal
+sei minuti e trentanove
+
+## nl_ts6_40 | lead | normal
+sei minuti e quaranta
+
+## nc_ts6_40 | colour | normal
+sei minuti e quaranta
+
+## nl_ts6_41 | lead | normal
+sei minuti e quarantuno
+
+## nc_ts6_41 | colour | normal
+sei minuti e quarantuno
+
+## nl_ts6_42 | lead | normal
+sei minuti e quarantadue
+
+## nc_ts6_42 | colour | normal
+sei minuti e quarantadue
+
+## nl_ts6_43 | lead | normal
+sei minuti e quarantatré
+
+## nc_ts6_43 | colour | normal
+sei minuti e quarantatré
+
+## nl_ts6_44 | lead | normal
+sei minuti e quarantaquattro
+
+## nc_ts6_44 | colour | normal
+sei minuti e quarantaquattro
+
+## nl_ts6_45 | lead | normal
+sei minuti e quarantacinque
+
+## nc_ts6_45 | colour | normal
+sei minuti e quarantacinque
+
+## nl_ts6_46 | lead | normal
+sei minuti e quarantasei
+
+## nc_ts6_46 | colour | normal
+sei minuti e quarantasei
+
+## nl_ts6_47 | lead | normal
+sei minuti e quarantasette
+
+## nc_ts6_47 | colour | normal
+sei minuti e quarantasette
+
+## nl_ts6_48 | lead | normal
+sei minuti e quarantotto
+
+## nc_ts6_48 | colour | normal
+sei minuti e quarantotto
+
+## nl_ts6_49 | lead | normal
+sei minuti e quarantanove
+
+## nc_ts6_49 | colour | normal
+sei minuti e quarantanove
+
+## nl_ts6_50 | lead | normal
+sei minuti e cinquanta
+
+## nc_ts6_50 | colour | normal
+sei minuti e cinquanta
+
+## nl_ts6_51 | lead | normal
+sei minuti e cinquantuno
+
+## nc_ts6_51 | colour | normal
+sei minuti e cinquantuno
+
+## nl_ts6_52 | lead | normal
+sei minuti e cinquantadue
+
+## nc_ts6_52 | colour | normal
+sei minuti e cinquantadue
+
+## nl_ts6_53 | lead | normal
+sei minuti e cinquantatré
+
+## nc_ts6_53 | colour | normal
+sei minuti e cinquantatré
+
+## nl_ts6_54 | lead | normal
+sei minuti e cinquantaquattro
+
+## nc_ts6_54 | colour | normal
+sei minuti e cinquantaquattro
+
+## nl_ts6_55 | lead | normal
+sei minuti e cinquantacinque
+
+## nc_ts6_55 | colour | normal
+sei minuti e cinquantacinque
+
+## nl_ts6_56 | lead | normal
+sei minuti e cinquantasei
+
+## nc_ts6_56 | colour | normal
+sei minuti e cinquantasei
+
+## nl_ts6_57 | lead | normal
+sei minuti e cinquantasette
+
+## nc_ts6_57 | colour | normal
+sei minuti e cinquantasette
+
+## nl_ts6_58 | lead | normal
+sei minuti e cinquantotto
+
+## nc_ts6_58 | colour | normal
+sei minuti e cinquantotto
+
+## nl_ts6_59 | lead | normal
+sei minuti e cinquantanove
+
+## nc_ts6_59 | colour | normal
+sei minuti e cinquantanove
+
+## nl_ts7_0 | lead | normal
+sette minuti esatti
+
+## nc_ts7_0 | colour | normal
+sette minuti esatti
+
+## nl_ts7_1 | lead | normal
+sette minuti e uno
+
+## nc_ts7_1 | colour | normal
+sette minuti e uno
+
+## nl_ts7_2 | lead | normal
+sette minuti e due
+
+## nc_ts7_2 | colour | normal
+sette minuti e due
+
+## nl_ts7_3 | lead | normal
+sette minuti e tre
+
+## nc_ts7_3 | colour | normal
+sette minuti e tre
+
+## nl_ts7_4 | lead | normal
+sette minuti e quattro
+
+## nc_ts7_4 | colour | normal
+sette minuti e quattro
+
+## nl_ts7_5 | lead | normal
+sette minuti e cinque
+
+## nc_ts7_5 | colour | normal
+sette minuti e cinque
+
+## nl_ts7_6 | lead | normal
+sette minuti e sei
+
+## nc_ts7_6 | colour | normal
+sette minuti e sei
+
+## nl_ts7_7 | lead | normal
+sette minuti e sette
+
+## nc_ts7_7 | colour | normal
+sette minuti e sette
+
+## nl_ts7_8 | lead | normal
+sette minuti e otto
+
+## nc_ts7_8 | colour | normal
+sette minuti e otto
+
+## nl_ts7_9 | lead | normal
+sette minuti e nove
+
+## nc_ts7_9 | colour | normal
+sette minuti e nove
+
+## nl_ts7_10 | lead | normal
+sette minuti e dieci
+
+## nc_ts7_10 | colour | normal
+sette minuti e dieci
+
+## nl_ts7_11 | lead | normal
+sette minuti e undici
+
+## nc_ts7_11 | colour | normal
+sette minuti e undici
+
+## nl_ts7_12 | lead | normal
+sette minuti e dodici
+
+## nc_ts7_12 | colour | normal
+sette minuti e dodici
+
+## nl_ts7_13 | lead | normal
+sette minuti e tredici
+
+## nc_ts7_13 | colour | normal
+sette minuti e tredici
+
+## nl_ts7_14 | lead | normal
+sette minuti e quattordici
+
+## nc_ts7_14 | colour | normal
+sette minuti e quattordici
+
+## nl_ts7_15 | lead | normal
+sette minuti e quindici
+
+## nc_ts7_15 | colour | normal
+sette minuti e quindici
+
+## nl_ts7_16 | lead | normal
+sette minuti e sedici
+
+## nc_ts7_16 | colour | normal
+sette minuti e sedici
+
+## nl_ts7_17 | lead | normal
+sette minuti e diciassette
+
+## nc_ts7_17 | colour | normal
+sette minuti e diciassette
+
+## nl_ts7_18 | lead | normal
+sette minuti e diciotto
+
+## nc_ts7_18 | colour | normal
+sette minuti e diciotto
+
+## nl_ts7_19 | lead | normal
+sette minuti e diciannove
+
+## nc_ts7_19 | colour | normal
+sette minuti e diciannove
+
+## nl_ts7_20 | lead | normal
+sette minuti e venti
+
+## nc_ts7_20 | colour | normal
+sette minuti e venti
+
+## nl_ts7_21 | lead | normal
+sette minuti e ventuno
+
+## nc_ts7_21 | colour | normal
+sette minuti e ventuno
+
+## nl_ts7_22 | lead | normal
+sette minuti e ventidue
+
+## nc_ts7_22 | colour | normal
+sette minuti e ventidue
+
+## nl_ts7_23 | lead | normal
+sette minuti e ventitré
+
+## nc_ts7_23 | colour | normal
+sette minuti e ventitré
+
+## nl_ts7_24 | lead | normal
+sette minuti e ventiquattro
+
+## nc_ts7_24 | colour | normal
+sette minuti e ventiquattro
+
+## nl_ts7_25 | lead | normal
+sette minuti e venticinque
+
+## nc_ts7_25 | colour | normal
+sette minuti e venticinque
+
+## nl_ts7_26 | lead | normal
+sette minuti e ventisei
+
+## nc_ts7_26 | colour | normal
+sette minuti e ventisei
+
+## nl_ts7_27 | lead | normal
+sette minuti e ventisette
+
+## nc_ts7_27 | colour | normal
+sette minuti e ventisette
+
+## nl_ts7_28 | lead | normal
+sette minuti e ventotto
+
+## nc_ts7_28 | colour | normal
+sette minuti e ventotto
+
+## nl_ts7_29 | lead | normal
+sette minuti e ventinove
+
+## nc_ts7_29 | colour | normal
+sette minuti e ventinove
+
+## nl_ts7_30 | lead | normal
+sette minuti e trenta
+
+## nc_ts7_30 | colour | normal
+sette minuti e trenta
+
+## nl_ts7_31 | lead | normal
+sette minuti e trentuno
+
+## nc_ts7_31 | colour | normal
+sette minuti e trentuno
+
+## nl_ts7_32 | lead | normal
+sette minuti e trentadue
+
+## nc_ts7_32 | colour | normal
+sette minuti e trentadue
+
+## nl_ts7_33 | lead | normal
+sette minuti e trentatré
+
+## nc_ts7_33 | colour | normal
+sette minuti e trentatré
+
+## nl_ts7_34 | lead | normal
+sette minuti e trentaquattro
+
+## nc_ts7_34 | colour | normal
+sette minuti e trentaquattro
+
+## nl_ts7_35 | lead | normal
+sette minuti e trentacinque
+
+## nc_ts7_35 | colour | normal
+sette minuti e trentacinque
+
+## nl_ts7_36 | lead | normal
+sette minuti e trentasei
+
+## nc_ts7_36 | colour | normal
+sette minuti e trentasei
+
+## nl_ts7_37 | lead | normal
+sette minuti e trentasette
+
+## nc_ts7_37 | colour | normal
+sette minuti e trentasette
+
+## nl_ts7_38 | lead | normal
+sette minuti e trentotto
+
+## nc_ts7_38 | colour | normal
+sette minuti e trentotto
+
+## nl_ts7_39 | lead | normal
+sette minuti e trentanove
+
+## nc_ts7_39 | colour | normal
+sette minuti e trentanove
+
+## nl_ts7_40 | lead | normal
+sette minuti e quaranta
+
+## nc_ts7_40 | colour | normal
+sette minuti e quaranta
+
+## nl_ts7_41 | lead | normal
+sette minuti e quarantuno
+
+## nc_ts7_41 | colour | normal
+sette minuti e quarantuno
+
+## nl_ts7_42 | lead | normal
+sette minuti e quarantadue
+
+## nc_ts7_42 | colour | normal
+sette minuti e quarantadue
+
+## nl_ts7_43 | lead | normal
+sette minuti e quarantatré
+
+## nc_ts7_43 | colour | normal
+sette minuti e quarantatré
+
+## nl_ts7_44 | lead | normal
+sette minuti e quarantaquattro
+
+## nc_ts7_44 | colour | normal
+sette minuti e quarantaquattro
+
+## nl_ts7_45 | lead | normal
+sette minuti e quarantacinque
+
+## nc_ts7_45 | colour | normal
+sette minuti e quarantacinque
+
+## nl_ts7_46 | lead | normal
+sette minuti e quarantasei
+
+## nc_ts7_46 | colour | normal
+sette minuti e quarantasei
+
+## nl_ts7_47 | lead | normal
+sette minuti e quarantasette
+
+## nc_ts7_47 | colour | normal
+sette minuti e quarantasette
+
+## nl_ts7_48 | lead | normal
+sette minuti e quarantotto
+
+## nc_ts7_48 | colour | normal
+sette minuti e quarantotto
+
+## nl_ts7_49 | lead | normal
+sette minuti e quarantanove
+
+## nc_ts7_49 | colour | normal
+sette minuti e quarantanove
+
+## nl_ts7_50 | lead | normal
+sette minuti e cinquanta
+
+## nc_ts7_50 | colour | normal
+sette minuti e cinquanta
+
+## nl_ts7_51 | lead | normal
+sette minuti e cinquantuno
+
+## nc_ts7_51 | colour | normal
+sette minuti e cinquantuno
+
+## nl_ts7_52 | lead | normal
+sette minuti e cinquantadue
+
+## nc_ts7_52 | colour | normal
+sette minuti e cinquantadue
+
+## nl_ts7_53 | lead | normal
+sette minuti e cinquantatré
+
+## nc_ts7_53 | colour | normal
+sette minuti e cinquantatré
+
+## nl_ts7_54 | lead | normal
+sette minuti e cinquantaquattro
+
+## nc_ts7_54 | colour | normal
+sette minuti e cinquantaquattro
+
+## nl_ts7_55 | lead | normal
+sette minuti e cinquantacinque
+
+## nc_ts7_55 | colour | normal
+sette minuti e cinquantacinque
+
+## nl_ts7_56 | lead | normal
+sette minuti e cinquantasei
+
+## nc_ts7_56 | colour | normal
+sette minuti e cinquantasei
+
+## nl_ts7_57 | lead | normal
+sette minuti e cinquantasette
+
+## nc_ts7_57 | colour | normal
+sette minuti e cinquantasette
+
+## nl_ts7_58 | lead | normal
+sette minuti e cinquantotto
+
+## nc_ts7_58 | colour | normal
+sette minuti e cinquantotto
+
+## nl_ts7_59 | lead | normal
+sette minuti e cinquantanove
+
+## nc_ts7_59 | colour | normal
+sette minuti e cinquantanove
+
+## nl_ts8_0 | lead | normal
+otto minuti esatti
+
+## nc_ts8_0 | colour | normal
+otto minuti esatti
+
+## nl_ts8_1 | lead | normal
+otto minuti e uno
+
+## nc_ts8_1 | colour | normal
+otto minuti e uno
+
+## nl_ts8_2 | lead | normal
+otto minuti e due
+
+## nc_ts8_2 | colour | normal
+otto minuti e due
+
+## nl_ts8_3 | lead | normal
+otto minuti e tre
+
+## nc_ts8_3 | colour | normal
+otto minuti e tre
+
+## nl_ts8_4 | lead | normal
+otto minuti e quattro
+
+## nc_ts8_4 | colour | normal
+otto minuti e quattro
+
+## nl_ts8_5 | lead | normal
+otto minuti e cinque
+
+## nc_ts8_5 | colour | normal
+otto minuti e cinque
+
+## nl_ts8_6 | lead | normal
+otto minuti e sei
+
+## nc_ts8_6 | colour | normal
+otto minuti e sei
+
+## nl_ts8_7 | lead | normal
+otto minuti e sette
+
+## nc_ts8_7 | colour | normal
+otto minuti e sette
+
+## nl_ts8_8 | lead | normal
+otto minuti e otto
+
+## nc_ts8_8 | colour | normal
+otto minuti e otto
+
+## nl_ts8_9 | lead | normal
+otto minuti e nove
+
+## nc_ts8_9 | colour | normal
+otto minuti e nove
+
+## nl_ts8_10 | lead | normal
+otto minuti e dieci
+
+## nc_ts8_10 | colour | normal
+otto minuti e dieci
+
+## nl_ts8_11 | lead | normal
+otto minuti e undici
+
+## nc_ts8_11 | colour | normal
+otto minuti e undici
+
+## nl_ts8_12 | lead | normal
+otto minuti e dodici
+
+## nc_ts8_12 | colour | normal
+otto minuti e dodici
+
+## nl_ts8_13 | lead | normal
+otto minuti e tredici
+
+## nc_ts8_13 | colour | normal
+otto minuti e tredici
+
+## nl_ts8_14 | lead | normal
+otto minuti e quattordici
+
+## nc_ts8_14 | colour | normal
+otto minuti e quattordici
+
+## nl_ts8_15 | lead | normal
+otto minuti e quindici
+
+## nc_ts8_15 | colour | normal
+otto minuti e quindici
+
+## nl_ts8_16 | lead | normal
+otto minuti e sedici
+
+## nc_ts8_16 | colour | normal
+otto minuti e sedici
+
+## nl_ts8_17 | lead | normal
+otto minuti e diciassette
+
+## nc_ts8_17 | colour | normal
+otto minuti e diciassette
+
+## nl_ts8_18 | lead | normal
+otto minuti e diciotto
+
+## nc_ts8_18 | colour | normal
+otto minuti e diciotto
+
+## nl_ts8_19 | lead | normal
+otto minuti e diciannove
+
+## nc_ts8_19 | colour | normal
+otto minuti e diciannove
+
+## nl_ts8_20 | lead | normal
+otto minuti e venti
+
+## nc_ts8_20 | colour | normal
+otto minuti e venti
+
+## nl_ts8_21 | lead | normal
+otto minuti e ventuno
+
+## nc_ts8_21 | colour | normal
+otto minuti e ventuno
+
+## nl_ts8_22 | lead | normal
+otto minuti e ventidue
+
+## nc_ts8_22 | colour | normal
+otto minuti e ventidue
+
+## nl_ts8_23 | lead | normal
+otto minuti e ventitré
+
+## nc_ts8_23 | colour | normal
+otto minuti e ventitré
+
+## nl_ts8_24 | lead | normal
+otto minuti e ventiquattro
+
+## nc_ts8_24 | colour | normal
+otto minuti e ventiquattro
+
+## nl_ts8_25 | lead | normal
+otto minuti e venticinque
+
+## nc_ts8_25 | colour | normal
+otto minuti e venticinque
+
+## nl_ts8_26 | lead | normal
+otto minuti e ventisei
+
+## nc_ts8_26 | colour | normal
+otto minuti e ventisei
+
+## nl_ts8_27 | lead | normal
+otto minuti e ventisette
+
+## nc_ts8_27 | colour | normal
+otto minuti e ventisette
+
+## nl_ts8_28 | lead | normal
+otto minuti e ventotto
+
+## nc_ts8_28 | colour | normal
+otto minuti e ventotto
+
+## nl_ts8_29 | lead | normal
+otto minuti e ventinove
+
+## nc_ts8_29 | colour | normal
+otto minuti e ventinove
+
+## nl_ts8_30 | lead | normal
+otto minuti e trenta
+
+## nc_ts8_30 | colour | normal
+otto minuti e trenta
+
+## nl_ts8_31 | lead | normal
+otto minuti e trentuno
+
+## nc_ts8_31 | colour | normal
+otto minuti e trentuno
+
+## nl_ts8_32 | lead | normal
+otto minuti e trentadue
+
+## nc_ts8_32 | colour | normal
+otto minuti e trentadue
+
+## nl_ts8_33 | lead | normal
+otto minuti e trentatré
+
+## nc_ts8_33 | colour | normal
+otto minuti e trentatré
+
+## nl_ts8_34 | lead | normal
+otto minuti e trentaquattro
+
+## nc_ts8_34 | colour | normal
+otto minuti e trentaquattro
+
+## nl_ts8_35 | lead | normal
+otto minuti e trentacinque
+
+## nc_ts8_35 | colour | normal
+otto minuti e trentacinque
+
+## nl_ts8_36 | lead | normal
+otto minuti e trentasei
+
+## nc_ts8_36 | colour | normal
+otto minuti e trentasei
+
+## nl_ts8_37 | lead | normal
+otto minuti e trentasette
+
+## nc_ts8_37 | colour | normal
+otto minuti e trentasette
+
+## nl_ts8_38 | lead | normal
+otto minuti e trentotto
+
+## nc_ts8_38 | colour | normal
+otto minuti e trentotto
+
+## nl_ts8_39 | lead | normal
+otto minuti e trentanove
+
+## nc_ts8_39 | colour | normal
+otto minuti e trentanove
+
+## nl_ts8_40 | lead | normal
+otto minuti e quaranta
+
+## nc_ts8_40 | colour | normal
+otto minuti e quaranta
+
+## nl_ts8_41 | lead | normal
+otto minuti e quarantuno
+
+## nc_ts8_41 | colour | normal
+otto minuti e quarantuno
+
+## nl_ts8_42 | lead | normal
+otto minuti e quarantadue
+
+## nc_ts8_42 | colour | normal
+otto minuti e quarantadue
+
+## nl_ts8_43 | lead | normal
+otto minuti e quarantatré
+
+## nc_ts8_43 | colour | normal
+otto minuti e quarantatré
+
+## nl_ts8_44 | lead | normal
+otto minuti e quarantaquattro
+
+## nc_ts8_44 | colour | normal
+otto minuti e quarantaquattro
+
+## nl_ts8_45 | lead | normal
+otto minuti e quarantacinque
+
+## nc_ts8_45 | colour | normal
+otto minuti e quarantacinque
+
+## nl_ts8_46 | lead | normal
+otto minuti e quarantasei
+
+## nc_ts8_46 | colour | normal
+otto minuti e quarantasei
+
+## nl_ts8_47 | lead | normal
+otto minuti e quarantasette
+
+## nc_ts8_47 | colour | normal
+otto minuti e quarantasette
+
+## nl_ts8_48 | lead | normal
+otto minuti e quarantotto
+
+## nc_ts8_48 | colour | normal
+otto minuti e quarantotto
+
+## nl_ts8_49 | lead | normal
+otto minuti e quarantanove
+
+## nc_ts8_49 | colour | normal
+otto minuti e quarantanove
+
+## nl_ts8_50 | lead | normal
+otto minuti e cinquanta
+
+## nc_ts8_50 | colour | normal
+otto minuti e cinquanta
+
+## nl_ts8_51 | lead | normal
+otto minuti e cinquantuno
+
+## nc_ts8_51 | colour | normal
+otto minuti e cinquantuno
+
+## nl_ts8_52 | lead | normal
+otto minuti e cinquantadue
+
+## nc_ts8_52 | colour | normal
+otto minuti e cinquantadue
+
+## nl_ts8_53 | lead | normal
+otto minuti e cinquantatré
+
+## nc_ts8_53 | colour | normal
+otto minuti e cinquantatré
+
+## nl_ts8_54 | lead | normal
+otto minuti e cinquantaquattro
+
+## nc_ts8_54 | colour | normal
+otto minuti e cinquantaquattro
+
+## nl_ts8_55 | lead | normal
+otto minuti e cinquantacinque
+
+## nc_ts8_55 | colour | normal
+otto minuti e cinquantacinque
+
+## nl_ts8_56 | lead | normal
+otto minuti e cinquantasei
+
+## nc_ts8_56 | colour | normal
+otto minuti e cinquantasei
+
+## nl_ts8_57 | lead | normal
+otto minuti e cinquantasette
+
+## nc_ts8_57 | colour | normal
+otto minuti e cinquantasette
+
+## nl_ts8_58 | lead | normal
+otto minuti e cinquantotto
+
+## nc_ts8_58 | colour | normal
+otto minuti e cinquantotto
+
+## nl_ts8_59 | lead | normal
+otto minuti e cinquantanove
+
+## nc_ts8_59 | colour | normal
+otto minuti e cinquantanove
+
+## nl_ts9_0 | lead | normal
+nove minuti esatti
+
+## nc_ts9_0 | colour | normal
+nove minuti esatti
+
+## nl_ts9_1 | lead | normal
+nove minuti e uno
+
+## nc_ts9_1 | colour | normal
+nove minuti e uno
+
+## nl_ts9_2 | lead | normal
+nove minuti e due
+
+## nc_ts9_2 | colour | normal
+nove minuti e due
+
+## nl_ts9_3 | lead | normal
+nove minuti e tre
+
+## nc_ts9_3 | colour | normal
+nove minuti e tre
+
+## nl_ts9_4 | lead | normal
+nove minuti e quattro
+
+## nc_ts9_4 | colour | normal
+nove minuti e quattro
+
+## nl_ts9_5 | lead | normal
+nove minuti e cinque
+
+## nc_ts9_5 | colour | normal
+nove minuti e cinque
+
+## nl_ts9_6 | lead | normal
+nove minuti e sei
+
+## nc_ts9_6 | colour | normal
+nove minuti e sei
+
+## nl_ts9_7 | lead | normal
+nove minuti e sette
+
+## nc_ts9_7 | colour | normal
+nove minuti e sette
+
+## nl_ts9_8 | lead | normal
+nove minuti e otto
+
+## nc_ts9_8 | colour | normal
+nove minuti e otto
+
+## nl_ts9_9 | lead | normal
+nove minuti e nove
+
+## nc_ts9_9 | colour | normal
+nove minuti e nove
+
+## nl_ts9_10 | lead | normal
+nove minuti e dieci
+
+## nc_ts9_10 | colour | normal
+nove minuti e dieci
+
+## nl_ts9_11 | lead | normal
+nove minuti e undici
+
+## nc_ts9_11 | colour | normal
+nove minuti e undici
+
+## nl_ts9_12 | lead | normal
+nove minuti e dodici
+
+## nc_ts9_12 | colour | normal
+nove minuti e dodici
+
+## nl_ts9_13 | lead | normal
+nove minuti e tredici
+
+## nc_ts9_13 | colour | normal
+nove minuti e tredici
+
+## nl_ts9_14 | lead | normal
+nove minuti e quattordici
+
+## nc_ts9_14 | colour | normal
+nove minuti e quattordici
+
+## nl_ts9_15 | lead | normal
+nove minuti e quindici
+
+## nc_ts9_15 | colour | normal
+nove minuti e quindici
+
+## nl_ts9_16 | lead | normal
+nove minuti e sedici
+
+## nc_ts9_16 | colour | normal
+nove minuti e sedici
+
+## nl_ts9_17 | lead | normal
+nove minuti e diciassette
+
+## nc_ts9_17 | colour | normal
+nove minuti e diciassette
+
+## nl_ts9_18 | lead | normal
+nove minuti e diciotto
+
+## nc_ts9_18 | colour | normal
+nove minuti e diciotto
+
+## nl_ts9_19 | lead | normal
+nove minuti e diciannove
+
+## nc_ts9_19 | colour | normal
+nove minuti e diciannove
+
+## nl_ts9_20 | lead | normal
+nove minuti e venti
+
+## nc_ts9_20 | colour | normal
+nove minuti e venti
+
+## nl_ts9_21 | lead | normal
+nove minuti e ventuno
+
+## nc_ts9_21 | colour | normal
+nove minuti e ventuno
+
+## nl_ts9_22 | lead | normal
+nove minuti e ventidue
+
+## nc_ts9_22 | colour | normal
+nove minuti e ventidue
+
+## nl_ts9_23 | lead | normal
+nove minuti e ventitré
+
+## nc_ts9_23 | colour | normal
+nove minuti e ventitré
+
+## nl_ts9_24 | lead | normal
+nove minuti e ventiquattro
+
+## nc_ts9_24 | colour | normal
+nove minuti e ventiquattro
+
+## nl_ts9_25 | lead | normal
+nove minuti e venticinque
+
+## nc_ts9_25 | colour | normal
+nove minuti e venticinque
+
+## nl_ts9_26 | lead | normal
+nove minuti e ventisei
+
+## nc_ts9_26 | colour | normal
+nove minuti e ventisei
+
+## nl_ts9_27 | lead | normal
+nove minuti e ventisette
+
+## nc_ts9_27 | colour | normal
+nove minuti e ventisette
+
+## nl_ts9_28 | lead | normal
+nove minuti e ventotto
+
+## nc_ts9_28 | colour | normal
+nove minuti e ventotto
+
+## nl_ts9_29 | lead | normal
+nove minuti e ventinove
+
+## nc_ts9_29 | colour | normal
+nove minuti e ventinove
+
+## nl_ts9_30 | lead | normal
+nove minuti e trenta
+
+## nc_ts9_30 | colour | normal
+nove minuti e trenta
+
+## nl_ts9_31 | lead | normal
+nove minuti e trentuno
+
+## nc_ts9_31 | colour | normal
+nove minuti e trentuno
+
+## nl_ts9_32 | lead | normal
+nove minuti e trentadue
+
+## nc_ts9_32 | colour | normal
+nove minuti e trentadue
+
+## nl_ts9_33 | lead | normal
+nove minuti e trentatré
+
+## nc_ts9_33 | colour | normal
+nove minuti e trentatré
+
+## nl_ts9_34 | lead | normal
+nove minuti e trentaquattro
+
+## nc_ts9_34 | colour | normal
+nove minuti e trentaquattro
+
+## nl_ts9_35 | lead | normal
+nove minuti e trentacinque
+
+## nc_ts9_35 | colour | normal
+nove minuti e trentacinque
+
+## nl_ts9_36 | lead | normal
+nove minuti e trentasei
+
+## nc_ts9_36 | colour | normal
+nove minuti e trentasei
+
+## nl_ts9_37 | lead | normal
+nove minuti e trentasette
+
+## nc_ts9_37 | colour | normal
+nove minuti e trentasette
+
+## nl_ts9_38 | lead | normal
+nove minuti e trentotto
+
+## nc_ts9_38 | colour | normal
+nove minuti e trentotto
+
+## nl_ts9_39 | lead | normal
+nove minuti e trentanove
+
+## nc_ts9_39 | colour | normal
+nove minuti e trentanove
+
+## nl_ts9_40 | lead | normal
+nove minuti e quaranta
+
+## nc_ts9_40 | colour | normal
+nove minuti e quaranta
+
+## nl_ts9_41 | lead | normal
+nove minuti e quarantuno
+
+## nc_ts9_41 | colour | normal
+nove minuti e quarantuno
+
+## nl_ts9_42 | lead | normal
+nove minuti e quarantadue
+
+## nc_ts9_42 | colour | normal
+nove minuti e quarantadue
+
+## nl_ts9_43 | lead | normal
+nove minuti e quarantatré
+
+## nc_ts9_43 | colour | normal
+nove minuti e quarantatré
+
+## nl_ts9_44 | lead | normal
+nove minuti e quarantaquattro
+
+## nc_ts9_44 | colour | normal
+nove minuti e quarantaquattro
+
+## nl_ts9_45 | lead | normal
+nove minuti e quarantacinque
+
+## nc_ts9_45 | colour | normal
+nove minuti e quarantacinque
+
+## nl_ts9_46 | lead | normal
+nove minuti e quarantasei
+
+## nc_ts9_46 | colour | normal
+nove minuti e quarantasei
+
+## nl_ts9_47 | lead | normal
+nove minuti e quarantasette
+
+## nc_ts9_47 | colour | normal
+nove minuti e quarantasette
+
+## nl_ts9_48 | lead | normal
+nove minuti e quarantotto
+
+## nc_ts9_48 | colour | normal
+nove minuti e quarantotto
+
+## nl_ts9_49 | lead | normal
+nove minuti e quarantanove
+
+## nc_ts9_49 | colour | normal
+nove minuti e quarantanove
+
+## nl_ts9_50 | lead | normal
+nove minuti e cinquanta
+
+## nc_ts9_50 | colour | normal
+nove minuti e cinquanta
+
+## nl_ts9_51 | lead | normal
+nove minuti e cinquantuno
+
+## nc_ts9_51 | colour | normal
+nove minuti e cinquantuno
+
+## nl_ts9_52 | lead | normal
+nove minuti e cinquantadue
+
+## nc_ts9_52 | colour | normal
+nove minuti e cinquantadue
+
+## nl_ts9_53 | lead | normal
+nove minuti e cinquantatré
+
+## nc_ts9_53 | colour | normal
+nove minuti e cinquantatré
+
+## nl_ts9_54 | lead | normal
+nove minuti e cinquantaquattro
+
+## nc_ts9_54 | colour | normal
+nove minuti e cinquantaquattro
+
+## nl_ts9_55 | lead | normal
+nove minuti e cinquantacinque
+
+## nc_ts9_55 | colour | normal
+nove minuti e cinquantacinque
+
+## nl_ts9_56 | lead | normal
+nove minuti e cinquantasei
+
+## nc_ts9_56 | colour | normal
+nove minuti e cinquantasei
+
+## nl_ts9_57 | lead | normal
+nove minuti e cinquantasette
+
+## nc_ts9_57 | colour | normal
+nove minuti e cinquantasette
+
+## nl_ts9_58 | lead | normal
+nove minuti e cinquantotto
+
+## nc_ts9_58 | colour | normal
+nove minuti e cinquantotto
+
+## nl_ts9_59 | lead | normal
+nove minuti e cinquantanove
+
+## nc_ts9_59 | colour | normal
+nove minuti e cinquantanove
+
+## nl_ts10_0 | lead | normal
+dieci minuti esatti
+
+## nc_ts10_0 | colour | normal
+dieci minuti esatti
+
+## nl_ts10_1 | lead | normal
+dieci minuti e uno
+
+## nc_ts10_1 | colour | normal
+dieci minuti e uno
+
+## nl_ts10_2 | lead | normal
+dieci minuti e due
+
+## nc_ts10_2 | colour | normal
+dieci minuti e due
+
+## nl_ts10_3 | lead | normal
+dieci minuti e tre
+
+## nc_ts10_3 | colour | normal
+dieci minuti e tre
+
+## nl_ts10_4 | lead | normal
+dieci minuti e quattro
+
+## nc_ts10_4 | colour | normal
+dieci minuti e quattro
+
+## nl_ts10_5 | lead | normal
+dieci minuti e cinque
+
+## nc_ts10_5 | colour | normal
+dieci minuti e cinque
+
+## nl_ts10_6 | lead | normal
+dieci minuti e sei
+
+## nc_ts10_6 | colour | normal
+dieci minuti e sei
+
+## nl_ts10_7 | lead | normal
+dieci minuti e sette
+
+## nc_ts10_7 | colour | normal
+dieci minuti e sette
+
+## nl_ts10_8 | lead | normal
+dieci minuti e otto
+
+## nc_ts10_8 | colour | normal
+dieci minuti e otto
+
+## nl_ts10_9 | lead | normal
+dieci minuti e nove
+
+## nc_ts10_9 | colour | normal
+dieci minuti e nove
+
+## nl_ts10_10 | lead | normal
+dieci minuti e dieci
+
+## nc_ts10_10 | colour | normal
+dieci minuti e dieci
+
+## nl_ts10_11 | lead | normal
+dieci minuti e undici
+
+## nc_ts10_11 | colour | normal
+dieci minuti e undici
+
+## nl_ts10_12 | lead | normal
+dieci minuti e dodici
+
+## nc_ts10_12 | colour | normal
+dieci minuti e dodici
+
+## nl_ts10_13 | lead | normal
+dieci minuti e tredici
+
+## nc_ts10_13 | colour | normal
+dieci minuti e tredici
+
+## nl_ts10_14 | lead | normal
+dieci minuti e quattordici
+
+## nc_ts10_14 | colour | normal
+dieci minuti e quattordici
+
+## nl_ts10_15 | lead | normal
+dieci minuti e quindici
+
+## nc_ts10_15 | colour | normal
+dieci minuti e quindici
+
+## nl_ts10_16 | lead | normal
+dieci minuti e sedici
+
+## nc_ts10_16 | colour | normal
+dieci minuti e sedici
+
+## nl_ts10_17 | lead | normal
+dieci minuti e diciassette
+
+## nc_ts10_17 | colour | normal
+dieci minuti e diciassette
+
+## nl_ts10_18 | lead | normal
+dieci minuti e diciotto
+
+## nc_ts10_18 | colour | normal
+dieci minuti e diciotto
+
+## nl_ts10_19 | lead | normal
+dieci minuti e diciannove
+
+## nc_ts10_19 | colour | normal
+dieci minuti e diciannove
+
+## nl_ts10_20 | lead | normal
+dieci minuti e venti
+
+## nc_ts10_20 | colour | normal
+dieci minuti e venti
+
+## nl_ts10_21 | lead | normal
+dieci minuti e ventuno
+
+## nc_ts10_21 | colour | normal
+dieci minuti e ventuno
+
+## nl_ts10_22 | lead | normal
+dieci minuti e ventidue
+
+## nc_ts10_22 | colour | normal
+dieci minuti e ventidue
+
+## nl_ts10_23 | lead | normal
+dieci minuti e ventitré
+
+## nc_ts10_23 | colour | normal
+dieci minuti e ventitré
+
+## nl_ts10_24 | lead | normal
+dieci minuti e ventiquattro
+
+## nc_ts10_24 | colour | normal
+dieci minuti e ventiquattro
+
+## nl_ts10_25 | lead | normal
+dieci minuti e venticinque
+
+## nc_ts10_25 | colour | normal
+dieci minuti e venticinque
+
+## nl_ts10_26 | lead | normal
+dieci minuti e ventisei
+
+## nc_ts10_26 | colour | normal
+dieci minuti e ventisei
+
+## nl_ts10_27 | lead | normal
+dieci minuti e ventisette
+
+## nc_ts10_27 | colour | normal
+dieci minuti e ventisette
+
+## nl_ts10_28 | lead | normal
+dieci minuti e ventotto
+
+## nc_ts10_28 | colour | normal
+dieci minuti e ventotto
+
+## nl_ts10_29 | lead | normal
+dieci minuti e ventinove
+
+## nc_ts10_29 | colour | normal
+dieci minuti e ventinove
+
+## nl_ts10_30 | lead | normal
+dieci minuti e trenta
+
+## nc_ts10_30 | colour | normal
+dieci minuti e trenta
+
+## nl_ts10_31 | lead | normal
+dieci minuti e trentuno
+
+## nc_ts10_31 | colour | normal
+dieci minuti e trentuno
+
+## nl_ts10_32 | lead | normal
+dieci minuti e trentadue
+
+## nc_ts10_32 | colour | normal
+dieci minuti e trentadue
+
+## nl_ts10_33 | lead | normal
+dieci minuti e trentatré
+
+## nc_ts10_33 | colour | normal
+dieci minuti e trentatré
+
+## nl_ts10_34 | lead | normal
+dieci minuti e trentaquattro
+
+## nc_ts10_34 | colour | normal
+dieci minuti e trentaquattro
+
+## nl_ts10_35 | lead | normal
+dieci minuti e trentacinque
+
+## nc_ts10_35 | colour | normal
+dieci minuti e trentacinque
+
+## nl_ts10_36 | lead | normal
+dieci minuti e trentasei
+
+## nc_ts10_36 | colour | normal
+dieci minuti e trentasei
+
+## nl_ts10_37 | lead | normal
+dieci minuti e trentasette
+
+## nc_ts10_37 | colour | normal
+dieci minuti e trentasette
+
+## nl_ts10_38 | lead | normal
+dieci minuti e trentotto
+
+## nc_ts10_38 | colour | normal
+dieci minuti e trentotto
+
+## nl_ts10_39 | lead | normal
+dieci minuti e trentanove
+
+## nc_ts10_39 | colour | normal
+dieci minuti e trentanove
+
+## nl_ts10_40 | lead | normal
+dieci minuti e quaranta
+
+## nc_ts10_40 | colour | normal
+dieci minuti e quaranta
+
+## nl_ts10_41 | lead | normal
+dieci minuti e quarantuno
+
+## nc_ts10_41 | colour | normal
+dieci minuti e quarantuno
+
+## nl_ts10_42 | lead | normal
+dieci minuti e quarantadue
+
+## nc_ts10_42 | colour | normal
+dieci minuti e quarantadue
+
+## nl_ts10_43 | lead | normal
+dieci minuti e quarantatré
+
+## nc_ts10_43 | colour | normal
+dieci minuti e quarantatré
+
+## nl_ts10_44 | lead | normal
+dieci minuti e quarantaquattro
+
+## nc_ts10_44 | colour | normal
+dieci minuti e quarantaquattro
+
+## nl_ts10_45 | lead | normal
+dieci minuti e quarantacinque
+
+## nc_ts10_45 | colour | normal
+dieci minuti e quarantacinque
+
+## nl_ts10_46 | lead | normal
+dieci minuti e quarantasei
+
+## nc_ts10_46 | colour | normal
+dieci minuti e quarantasei
+
+## nl_ts10_47 | lead | normal
+dieci minuti e quarantasette
+
+## nc_ts10_47 | colour | normal
+dieci minuti e quarantasette
+
+## nl_ts10_48 | lead | normal
+dieci minuti e quarantotto
+
+## nc_ts10_48 | colour | normal
+dieci minuti e quarantotto
+
+## nl_ts10_49 | lead | normal
+dieci minuti e quarantanove
+
+## nc_ts10_49 | colour | normal
+dieci minuti e quarantanove
+
+## nl_ts10_50 | lead | normal
+dieci minuti e cinquanta
+
+## nc_ts10_50 | colour | normal
+dieci minuti e cinquanta
+
+## nl_ts10_51 | lead | normal
+dieci minuti e cinquantuno
+
+## nc_ts10_51 | colour | normal
+dieci minuti e cinquantuno
+
+## nl_ts10_52 | lead | normal
+dieci minuti e cinquantadue
+
+## nc_ts10_52 | colour | normal
+dieci minuti e cinquantadue
+
+## nl_ts10_53 | lead | normal
+dieci minuti e cinquantatré
+
+## nc_ts10_53 | colour | normal
+dieci minuti e cinquantatré
+
+## nl_ts10_54 | lead | normal
+dieci minuti e cinquantaquattro
+
+## nc_ts10_54 | colour | normal
+dieci minuti e cinquantaquattro
+
+## nl_ts10_55 | lead | normal
+dieci minuti e cinquantacinque
+
+## nc_ts10_55 | colour | normal
+dieci minuti e cinquantacinque
+
+## nl_ts10_56 | lead | normal
+dieci minuti e cinquantasei
+
+## nc_ts10_56 | colour | normal
+dieci minuti e cinquantasei
+
+## nl_ts10_57 | lead | normal
+dieci minuti e cinquantasette
+
+## nc_ts10_57 | colour | normal
+dieci minuti e cinquantasette
+
+## nl_ts10_58 | lead | normal
+dieci minuti e cinquantotto
+
+## nc_ts10_58 | colour | normal
+dieci minuti e cinquantotto
+
+## nl_ts10_59 | lead | normal
+dieci minuti e cinquantanove
+
+## nc_ts10_59 | colour | normal
+dieci minuti e cinquantanove
+
+## nl_ts11_0 | lead | normal
+undici minuti esatti
+
+## nc_ts11_0 | colour | normal
+undici minuti esatti
+
+## nl_ts11_1 | lead | normal
+undici minuti e uno
+
+## nc_ts11_1 | colour | normal
+undici minuti e uno
+
+## nl_ts11_2 | lead | normal
+undici minuti e due
+
+## nc_ts11_2 | colour | normal
+undici minuti e due
+
+## nl_ts11_3 | lead | normal
+undici minuti e tre
+
+## nc_ts11_3 | colour | normal
+undici minuti e tre
+
+## nl_ts11_4 | lead | normal
+undici minuti e quattro
+
+## nc_ts11_4 | colour | normal
+undici minuti e quattro
+
+## nl_ts11_5 | lead | normal
+undici minuti e cinque
+
+## nc_ts11_5 | colour | normal
+undici minuti e cinque
+
+## nl_ts11_6 | lead | normal
+undici minuti e sei
+
+## nc_ts11_6 | colour | normal
+undici minuti e sei
+
+## nl_ts11_7 | lead | normal
+undici minuti e sette
+
+## nc_ts11_7 | colour | normal
+undici minuti e sette
+
+## nl_ts11_8 | lead | normal
+undici minuti e otto
+
+## nc_ts11_8 | colour | normal
+undici minuti e otto
+
+## nl_ts11_9 | lead | normal
+undici minuti e nove
+
+## nc_ts11_9 | colour | normal
+undici minuti e nove
+
+## nl_ts11_10 | lead | normal
+undici minuti e dieci
+
+## nc_ts11_10 | colour | normal
+undici minuti e dieci
+
+## nl_ts11_11 | lead | normal
+undici minuti e undici
+
+## nc_ts11_11 | colour | normal
+undici minuti e undici
+
+## nl_ts11_12 | lead | normal
+undici minuti e dodici
+
+## nc_ts11_12 | colour | normal
+undici minuti e dodici
+
+## nl_ts11_13 | lead | normal
+undici minuti e tredici
+
+## nc_ts11_13 | colour | normal
+undici minuti e tredici
+
+## nl_ts11_14 | lead | normal
+undici minuti e quattordici
+
+## nc_ts11_14 | colour | normal
+undici minuti e quattordici
+
+## nl_ts11_15 | lead | normal
+undici minuti e quindici
+
+## nc_ts11_15 | colour | normal
+undici minuti e quindici
+
+## nl_ts11_16 | lead | normal
+undici minuti e sedici
+
+## nc_ts11_16 | colour | normal
+undici minuti e sedici
+
+## nl_ts11_17 | lead | normal
+undici minuti e diciassette
+
+## nc_ts11_17 | colour | normal
+undici minuti e diciassette
+
+## nl_ts11_18 | lead | normal
+undici minuti e diciotto
+
+## nc_ts11_18 | colour | normal
+undici minuti e diciotto
+
+## nl_ts11_19 | lead | normal
+undici minuti e diciannove
+
+## nc_ts11_19 | colour | normal
+undici minuti e diciannove
+
+## nl_ts11_20 | lead | normal
+undici minuti e venti
+
+## nc_ts11_20 | colour | normal
+undici minuti e venti
+
+## nl_ts11_21 | lead | normal
+undici minuti e ventuno
+
+## nc_ts11_21 | colour | normal
+undici minuti e ventuno
+
+## nl_ts11_22 | lead | normal
+undici minuti e ventidue
+
+## nc_ts11_22 | colour | normal
+undici minuti e ventidue
+
+## nl_ts11_23 | lead | normal
+undici minuti e ventitré
+
+## nc_ts11_23 | colour | normal
+undici minuti e ventitré
+
+## nl_ts11_24 | lead | normal
+undici minuti e ventiquattro
+
+## nc_ts11_24 | colour | normal
+undici minuti e ventiquattro
+
+## nl_ts11_25 | lead | normal
+undici minuti e venticinque
+
+## nc_ts11_25 | colour | normal
+undici minuti e venticinque
+
+## nl_ts11_26 | lead | normal
+undici minuti e ventisei
+
+## nc_ts11_26 | colour | normal
+undici minuti e ventisei
+
+## nl_ts11_27 | lead | normal
+undici minuti e ventisette
+
+## nc_ts11_27 | colour | normal
+undici minuti e ventisette
+
+## nl_ts11_28 | lead | normal
+undici minuti e ventotto
+
+## nc_ts11_28 | colour | normal
+undici minuti e ventotto
+
+## nl_ts11_29 | lead | normal
+undici minuti e ventinove
+
+## nc_ts11_29 | colour | normal
+undici minuti e ventinove
+
+## nl_ts11_30 | lead | normal
+undici minuti e trenta
+
+## nc_ts11_30 | colour | normal
+undici minuti e trenta
+
+## nl_ts11_31 | lead | normal
+undici minuti e trentuno
+
+## nc_ts11_31 | colour | normal
+undici minuti e trentuno
+
+## nl_ts11_32 | lead | normal
+undici minuti e trentadue
+
+## nc_ts11_32 | colour | normal
+undici minuti e trentadue
+
+## nl_ts11_33 | lead | normal
+undici minuti e trentatré
+
+## nc_ts11_33 | colour | normal
+undici minuti e trentatré
+
+## nl_ts11_34 | lead | normal
+undici minuti e trentaquattro
+
+## nc_ts11_34 | colour | normal
+undici minuti e trentaquattro
+
+## nl_ts11_35 | lead | normal
+undici minuti e trentacinque
+
+## nc_ts11_35 | colour | normal
+undici minuti e trentacinque
+
+## nl_ts11_36 | lead | normal
+undici minuti e trentasei
+
+## nc_ts11_36 | colour | normal
+undici minuti e trentasei
+
+## nl_ts11_37 | lead | normal
+undici minuti e trentasette
+
+## nc_ts11_37 | colour | normal
+undici minuti e trentasette
+
+## nl_ts11_38 | lead | normal
+undici minuti e trentotto
+
+## nc_ts11_38 | colour | normal
+undici minuti e trentotto
+
+## nl_ts11_39 | lead | normal
+undici minuti e trentanove
+
+## nc_ts11_39 | colour | normal
+undici minuti e trentanove
+
+## nl_ts11_40 | lead | normal
+undici minuti e quaranta
+
+## nc_ts11_40 | colour | normal
+undici minuti e quaranta
+
+## nl_ts11_41 | lead | normal
+undici minuti e quarantuno
+
+## nc_ts11_41 | colour | normal
+undici minuti e quarantuno
+
+## nl_ts11_42 | lead | normal
+undici minuti e quarantadue
+
+## nc_ts11_42 | colour | normal
+undici minuti e quarantadue
+
+## nl_ts11_43 | lead | normal
+undici minuti e quarantatré
+
+## nc_ts11_43 | colour | normal
+undici minuti e quarantatré
+
+## nl_ts11_44 | lead | normal
+undici minuti e quarantaquattro
+
+## nc_ts11_44 | colour | normal
+undici minuti e quarantaquattro
+
+## nl_ts11_45 | lead | normal
+undici minuti e quarantacinque
+
+## nc_ts11_45 | colour | normal
+undici minuti e quarantacinque
+
+## nl_ts11_46 | lead | normal
+undici minuti e quarantasei
+
+## nc_ts11_46 | colour | normal
+undici minuti e quarantasei
+
+## nl_ts11_47 | lead | normal
+undici minuti e quarantasette
+
+## nc_ts11_47 | colour | normal
+undici minuti e quarantasette
+
+## nl_ts11_48 | lead | normal
+undici minuti e quarantotto
+
+## nc_ts11_48 | colour | normal
+undici minuti e quarantotto
+
+## nl_ts11_49 | lead | normal
+undici minuti e quarantanove
+
+## nc_ts11_49 | colour | normal
+undici minuti e quarantanove
+
+## nl_ts11_50 | lead | normal
+undici minuti e cinquanta
+
+## nc_ts11_50 | colour | normal
+undici minuti e cinquanta
+
+## nl_ts11_51 | lead | normal
+undici minuti e cinquantuno
+
+## nc_ts11_51 | colour | normal
+undici minuti e cinquantuno
+
+## nl_ts11_52 | lead | normal
+undici minuti e cinquantadue
+
+## nc_ts11_52 | colour | normal
+undici minuti e cinquantadue
+
+## nl_ts11_53 | lead | normal
+undici minuti e cinquantatré
+
+## nc_ts11_53 | colour | normal
+undici minuti e cinquantatré
+
+## nl_ts11_54 | lead | normal
+undici minuti e cinquantaquattro
+
+## nc_ts11_54 | colour | normal
+undici minuti e cinquantaquattro
+
+## nl_ts11_55 | lead | normal
+undici minuti e cinquantacinque
+
+## nc_ts11_55 | colour | normal
+undici minuti e cinquantacinque
+
+## nl_ts11_56 | lead | normal
+undici minuti e cinquantasei
+
+## nc_ts11_56 | colour | normal
+undici minuti e cinquantasei
+
+## nl_ts11_57 | lead | normal
+undici minuti e cinquantasette
+
+## nc_ts11_57 | colour | normal
+undici minuti e cinquantasette
+
+## nl_ts11_58 | lead | normal
+undici minuti e cinquantotto
+
+## nc_ts11_58 | colour | normal
+undici minuti e cinquantotto
+
+## nl_ts11_59 | lead | normal
+undici minuti e cinquantanove
+
+## nc_ts11_59 | colour | normal
+undici minuti e cinquantanove
+
+## nl_ts12_0 | lead | normal
+dodici minuti esatti
+
+## nc_ts12_0 | colour | normal
+dodici minuti esatti
+
+## nl_ts12_1 | lead | normal
+dodici minuti e uno
+
+## nc_ts12_1 | colour | normal
+dodici minuti e uno
+
+## nl_ts12_2 | lead | normal
+dodici minuti e due
+
+## nc_ts12_2 | colour | normal
+dodici minuti e due
+
+## nl_ts12_3 | lead | normal
+dodici minuti e tre
+
+## nc_ts12_3 | colour | normal
+dodici minuti e tre
+
+## nl_ts12_4 | lead | normal
+dodici minuti e quattro
+
+## nc_ts12_4 | colour | normal
+dodici minuti e quattro
+
+## nl_ts12_5 | lead | normal
+dodici minuti e cinque
+
+## nc_ts12_5 | colour | normal
+dodici minuti e cinque
+
+## nl_ts12_6 | lead | normal
+dodici minuti e sei
+
+## nc_ts12_6 | colour | normal
+dodici minuti e sei
+
+## nl_ts12_7 | lead | normal
+dodici minuti e sette
+
+## nc_ts12_7 | colour | normal
+dodici minuti e sette
+
+## nl_ts12_8 | lead | normal
+dodici minuti e otto
+
+## nc_ts12_8 | colour | normal
+dodici minuti e otto
+
+## nl_ts12_9 | lead | normal
+dodici minuti e nove
+
+## nc_ts12_9 | colour | normal
+dodici minuti e nove
+
+## nl_ts12_10 | lead | normal
+dodici minuti e dieci
+
+## nc_ts12_10 | colour | normal
+dodici minuti e dieci
+
+## nl_ts12_11 | lead | normal
+dodici minuti e undici
+
+## nc_ts12_11 | colour | normal
+dodici minuti e undici
+
+## nl_ts12_12 | lead | normal
+dodici minuti e dodici
+
+## nc_ts12_12 | colour | normal
+dodici minuti e dodici
+
+## nl_ts12_13 | lead | normal
+dodici minuti e tredici
+
+## nc_ts12_13 | colour | normal
+dodici minuti e tredici
+
+## nl_ts12_14 | lead | normal
+dodici minuti e quattordici
+
+## nc_ts12_14 | colour | normal
+dodici minuti e quattordici
+
+## nl_ts12_15 | lead | normal
+dodici minuti e quindici
+
+## nc_ts12_15 | colour | normal
+dodici minuti e quindici
+
+## nl_ts12_16 | lead | normal
+dodici minuti e sedici
+
+## nc_ts12_16 | colour | normal
+dodici minuti e sedici
+
+## nl_ts12_17 | lead | normal
+dodici minuti e diciassette
+
+## nc_ts12_17 | colour | normal
+dodici minuti e diciassette
+
+## nl_ts12_18 | lead | normal
+dodici minuti e diciotto
+
+## nc_ts12_18 | colour | normal
+dodici minuti e diciotto
+
+## nl_ts12_19 | lead | normal
+dodici minuti e diciannove
+
+## nc_ts12_19 | colour | normal
+dodici minuti e diciannove
+
+## nl_ts12_20 | lead | normal
+dodici minuti e venti
+
+## nc_ts12_20 | colour | normal
+dodici minuti e venti
+
+## nl_ts12_21 | lead | normal
+dodici minuti e ventuno
+
+## nc_ts12_21 | colour | normal
+dodici minuti e ventuno
+
+## nl_ts12_22 | lead | normal
+dodici minuti e ventidue
+
+## nc_ts12_22 | colour | normal
+dodici minuti e ventidue
+
+## nl_ts12_23 | lead | normal
+dodici minuti e ventitré
+
+## nc_ts12_23 | colour | normal
+dodici minuti e ventitré
+
+## nl_ts12_24 | lead | normal
+dodici minuti e ventiquattro
+
+## nc_ts12_24 | colour | normal
+dodici minuti e ventiquattro
+
+## nl_ts12_25 | lead | normal
+dodici minuti e venticinque
+
+## nc_ts12_25 | colour | normal
+dodici minuti e venticinque
+
+## nl_ts12_26 | lead | normal
+dodici minuti e ventisei
+
+## nc_ts12_26 | colour | normal
+dodici minuti e ventisei
+
+## nl_ts12_27 | lead | normal
+dodici minuti e ventisette
+
+## nc_ts12_27 | colour | normal
+dodici minuti e ventisette
+
+## nl_ts12_28 | lead | normal
+dodici minuti e ventotto
+
+## nc_ts12_28 | colour | normal
+dodici minuti e ventotto
+
+## nl_ts12_29 | lead | normal
+dodici minuti e ventinove
+
+## nc_ts12_29 | colour | normal
+dodici minuti e ventinove
+
+## nl_ts12_30 | lead | normal
+dodici minuti e trenta
+
+## nc_ts12_30 | colour | normal
+dodici minuti e trenta
+
+## nl_ts12_31 | lead | normal
+dodici minuti e trentuno
+
+## nc_ts12_31 | colour | normal
+dodici minuti e trentuno
+
+## nl_ts12_32 | lead | normal
+dodici minuti e trentadue
+
+## nc_ts12_32 | colour | normal
+dodici minuti e trentadue
+
+## nl_ts12_33 | lead | normal
+dodici minuti e trentatré
+
+## nc_ts12_33 | colour | normal
+dodici minuti e trentatré
+
+## nl_ts12_34 | lead | normal
+dodici minuti e trentaquattro
+
+## nc_ts12_34 | colour | normal
+dodici minuti e trentaquattro
+
+## nl_ts12_35 | lead | normal
+dodici minuti e trentacinque
+
+## nc_ts12_35 | colour | normal
+dodici minuti e trentacinque
+
+## nl_ts12_36 | lead | normal
+dodici minuti e trentasei
+
+## nc_ts12_36 | colour | normal
+dodici minuti e trentasei
+
+## nl_ts12_37 | lead | normal
+dodici minuti e trentasette
+
+## nc_ts12_37 | colour | normal
+dodici minuti e trentasette
+
+## nl_ts12_38 | lead | normal
+dodici minuti e trentotto
+
+## nc_ts12_38 | colour | normal
+dodici minuti e trentotto
+
+## nl_ts12_39 | lead | normal
+dodici minuti e trentanove
+
+## nc_ts12_39 | colour | normal
+dodici minuti e trentanove
+
+## nl_ts12_40 | lead | normal
+dodici minuti e quaranta
+
+## nc_ts12_40 | colour | normal
+dodici minuti e quaranta
+
+## nl_ts12_41 | lead | normal
+dodici minuti e quarantuno
+
+## nc_ts12_41 | colour | normal
+dodici minuti e quarantuno
+
+## nl_ts12_42 | lead | normal
+dodici minuti e quarantadue
+
+## nc_ts12_42 | colour | normal
+dodici minuti e quarantadue
+
+## nl_ts12_43 | lead | normal
+dodici minuti e quarantatré
+
+## nc_ts12_43 | colour | normal
+dodici minuti e quarantatré
+
+## nl_ts12_44 | lead | normal
+dodici minuti e quarantaquattro
+
+## nc_ts12_44 | colour | normal
+dodici minuti e quarantaquattro
+
+## nl_ts12_45 | lead | normal
+dodici minuti e quarantacinque
+
+## nc_ts12_45 | colour | normal
+dodici minuti e quarantacinque
+
+## nl_ts12_46 | lead | normal
+dodici minuti e quarantasei
+
+## nc_ts12_46 | colour | normal
+dodici minuti e quarantasei
+
+## nl_ts12_47 | lead | normal
+dodici minuti e quarantasette
+
+## nc_ts12_47 | colour | normal
+dodici minuti e quarantasette
+
+## nl_ts12_48 | lead | normal
+dodici minuti e quarantotto
+
+## nc_ts12_48 | colour | normal
+dodici minuti e quarantotto
+
+## nl_ts12_49 | lead | normal
+dodici minuti e quarantanove
+
+## nc_ts12_49 | colour | normal
+dodici minuti e quarantanove
+
+## nl_ts12_50 | lead | normal
+dodici minuti e cinquanta
+
+## nc_ts12_50 | colour | normal
+dodici minuti e cinquanta
+
+## nl_ts12_51 | lead | normal
+dodici minuti e cinquantuno
+
+## nc_ts12_51 | colour | normal
+dodici minuti e cinquantuno
+
+## nl_ts12_52 | lead | normal
+dodici minuti e cinquantadue
+
+## nc_ts12_52 | colour | normal
+dodici minuti e cinquantadue
+
+## nl_ts12_53 | lead | normal
+dodici minuti e cinquantatré
+
+## nc_ts12_53 | colour | normal
+dodici minuti e cinquantatré
+
+## nl_ts12_54 | lead | normal
+dodici minuti e cinquantaquattro
+
+## nc_ts12_54 | colour | normal
+dodici minuti e cinquantaquattro
+
+## nl_ts12_55 | lead | normal
+dodici minuti e cinquantacinque
+
+## nc_ts12_55 | colour | normal
+dodici minuti e cinquantacinque
+
+## nl_ts12_56 | lead | normal
+dodici minuti e cinquantasei
+
+## nc_ts12_56 | colour | normal
+dodici minuti e cinquantasei
+
+## nl_ts12_57 | lead | normal
+dodici minuti e cinquantasette
+
+## nc_ts12_57 | colour | normal
+dodici minuti e cinquantasette
+
+## nl_ts12_58 | lead | normal
+dodici minuti e cinquantotto
+
+## nc_ts12_58 | colour | normal
+dodici minuti e cinquantotto
+
+## nl_ts12_59 | lead | normal
+dodici minuti e cinquantanove
+
+## nc_ts12_59 | colour | normal
+dodici minuti e cinquantanove
+
+## nl_ts13_0 | lead | normal
+tredici minuti esatti
+
+## nc_ts13_0 | colour | normal
+tredici minuti esatti
+
+## nl_ts13_1 | lead | normal
+tredici minuti e uno
+
+## nc_ts13_1 | colour | normal
+tredici minuti e uno
+
+## nl_ts13_2 | lead | normal
+tredici minuti e due
+
+## nc_ts13_2 | colour | normal
+tredici minuti e due
+
+## nl_ts13_3 | lead | normal
+tredici minuti e tre
+
+## nc_ts13_3 | colour | normal
+tredici minuti e tre
+
+## nl_ts13_4 | lead | normal
+tredici minuti e quattro
+
+## nc_ts13_4 | colour | normal
+tredici minuti e quattro
+
+## nl_ts13_5 | lead | normal
+tredici minuti e cinque
+
+## nc_ts13_5 | colour | normal
+tredici minuti e cinque
+
+## nl_ts13_6 | lead | normal
+tredici minuti e sei
+
+## nc_ts13_6 | colour | normal
+tredici minuti e sei
+
+## nl_ts13_7 | lead | normal
+tredici minuti e sette
+
+## nc_ts13_7 | colour | normal
+tredici minuti e sette
+
+## nl_ts13_8 | lead | normal
+tredici minuti e otto
+
+## nc_ts13_8 | colour | normal
+tredici minuti e otto
+
+## nl_ts13_9 | lead | normal
+tredici minuti e nove
+
+## nc_ts13_9 | colour | normal
+tredici minuti e nove
+
+## nl_ts13_10 | lead | normal
+tredici minuti e dieci
+
+## nc_ts13_10 | colour | normal
+tredici minuti e dieci
+
+## nl_ts13_11 | lead | normal
+tredici minuti e undici
+
+## nc_ts13_11 | colour | normal
+tredici minuti e undici
+
+## nl_ts13_12 | lead | normal
+tredici minuti e dodici
+
+## nc_ts13_12 | colour | normal
+tredici minuti e dodici
+
+## nl_ts13_13 | lead | normal
+tredici minuti e tredici
+
+## nc_ts13_13 | colour | normal
+tredici minuti e tredici
+
+## nl_ts13_14 | lead | normal
+tredici minuti e quattordici
+
+## nc_ts13_14 | colour | normal
+tredici minuti e quattordici
+
+## nl_ts13_15 | lead | normal
+tredici minuti e quindici
+
+## nc_ts13_15 | colour | normal
+tredici minuti e quindici
+
+## nl_ts13_16 | lead | normal
+tredici minuti e sedici
+
+## nc_ts13_16 | colour | normal
+tredici minuti e sedici
+
+## nl_ts13_17 | lead | normal
+tredici minuti e diciassette
+
+## nc_ts13_17 | colour | normal
+tredici minuti e diciassette
+
+## nl_ts13_18 | lead | normal
+tredici minuti e diciotto
+
+## nc_ts13_18 | colour | normal
+tredici minuti e diciotto
+
+## nl_ts13_19 | lead | normal
+tredici minuti e diciannove
+
+## nc_ts13_19 | colour | normal
+tredici minuti e diciannove
+
+## nl_ts13_20 | lead | normal
+tredici minuti e venti
+
+## nc_ts13_20 | colour | normal
+tredici minuti e venti
+
+## nl_ts13_21 | lead | normal
+tredici minuti e ventuno
+
+## nc_ts13_21 | colour | normal
+tredici minuti e ventuno
+
+## nl_ts13_22 | lead | normal
+tredici minuti e ventidue
+
+## nc_ts13_22 | colour | normal
+tredici minuti e ventidue
+
+## nl_ts13_23 | lead | normal
+tredici minuti e ventitré
+
+## nc_ts13_23 | colour | normal
+tredici minuti e ventitré
+
+## nl_ts13_24 | lead | normal
+tredici minuti e ventiquattro
+
+## nc_ts13_24 | colour | normal
+tredici minuti e ventiquattro
+
+## nl_ts13_25 | lead | normal
+tredici minuti e venticinque
+
+## nc_ts13_25 | colour | normal
+tredici minuti e venticinque
+
+## nl_ts13_26 | lead | normal
+tredici minuti e ventisei
+
+## nc_ts13_26 | colour | normal
+tredici minuti e ventisei
+
+## nl_ts13_27 | lead | normal
+tredici minuti e ventisette
+
+## nc_ts13_27 | colour | normal
+tredici minuti e ventisette
+
+## nl_ts13_28 | lead | normal
+tredici minuti e ventotto
+
+## nc_ts13_28 | colour | normal
+tredici minuti e ventotto
+
+## nl_ts13_29 | lead | normal
+tredici minuti e ventinove
+
+## nc_ts13_29 | colour | normal
+tredici minuti e ventinove
+
+## nl_ts13_30 | lead | normal
+tredici minuti e trenta
+
+## nc_ts13_30 | colour | normal
+tredici minuti e trenta
+
+## nl_ts13_31 | lead | normal
+tredici minuti e trentuno
+
+## nc_ts13_31 | colour | normal
+tredici minuti e trentuno
+
+## nl_ts13_32 | lead | normal
+tredici minuti e trentadue
+
+## nc_ts13_32 | colour | normal
+tredici minuti e trentadue
+
+## nl_ts13_33 | lead | normal
+tredici minuti e trentatré
+
+## nc_ts13_33 | colour | normal
+tredici minuti e trentatré
+
+## nl_ts13_34 | lead | normal
+tredici minuti e trentaquattro
+
+## nc_ts13_34 | colour | normal
+tredici minuti e trentaquattro
+
+## nl_ts13_35 | lead | normal
+tredici minuti e trentacinque
+
+## nc_ts13_35 | colour | normal
+tredici minuti e trentacinque
+
+## nl_ts13_36 | lead | normal
+tredici minuti e trentasei
+
+## nc_ts13_36 | colour | normal
+tredici minuti e trentasei
+
+## nl_ts13_37 | lead | normal
+tredici minuti e trentasette
+
+## nc_ts13_37 | colour | normal
+tredici minuti e trentasette
+
+## nl_ts13_38 | lead | normal
+tredici minuti e trentotto
+
+## nc_ts13_38 | colour | normal
+tredici minuti e trentotto
+
+## nl_ts13_39 | lead | normal
+tredici minuti e trentanove
+
+## nc_ts13_39 | colour | normal
+tredici minuti e trentanove
+
+## nl_ts13_40 | lead | normal
+tredici minuti e quaranta
+
+## nc_ts13_40 | colour | normal
+tredici minuti e quaranta
+
+## nl_ts13_41 | lead | normal
+tredici minuti e quarantuno
+
+## nc_ts13_41 | colour | normal
+tredici minuti e quarantuno
+
+## nl_ts13_42 | lead | normal
+tredici minuti e quarantadue
+
+## nc_ts13_42 | colour | normal
+tredici minuti e quarantadue
+
+## nl_ts13_43 | lead | normal
+tredici minuti e quarantatré
+
+## nc_ts13_43 | colour | normal
+tredici minuti e quarantatré
+
+## nl_ts13_44 | lead | normal
+tredici minuti e quarantaquattro
+
+## nc_ts13_44 | colour | normal
+tredici minuti e quarantaquattro
+
+## nl_ts13_45 | lead | normal
+tredici minuti e quarantacinque
+
+## nc_ts13_45 | colour | normal
+tredici minuti e quarantacinque
+
+## nl_ts13_46 | lead | normal
+tredici minuti e quarantasei
+
+## nc_ts13_46 | colour | normal
+tredici minuti e quarantasei
+
+## nl_ts13_47 | lead | normal
+tredici minuti e quarantasette
+
+## nc_ts13_47 | colour | normal
+tredici minuti e quarantasette
+
+## nl_ts13_48 | lead | normal
+tredici minuti e quarantotto
+
+## nc_ts13_48 | colour | normal
+tredici minuti e quarantotto
+
+## nl_ts13_49 | lead | normal
+tredici minuti e quarantanove
+
+## nc_ts13_49 | colour | normal
+tredici minuti e quarantanove
+
+## nl_ts13_50 | lead | normal
+tredici minuti e cinquanta
+
+## nc_ts13_50 | colour | normal
+tredici minuti e cinquanta
+
+## nl_ts13_51 | lead | normal
+tredici minuti e cinquantuno
+
+## nc_ts13_51 | colour | normal
+tredici minuti e cinquantuno
+
+## nl_ts13_52 | lead | normal
+tredici minuti e cinquantadue
+
+## nc_ts13_52 | colour | normal
+tredici minuti e cinquantadue
+
+## nl_ts13_53 | lead | normal
+tredici minuti e cinquantatré
+
+## nc_ts13_53 | colour | normal
+tredici minuti e cinquantatré
+
+## nl_ts13_54 | lead | normal
+tredici minuti e cinquantaquattro
+
+## nc_ts13_54 | colour | normal
+tredici minuti e cinquantaquattro
+
+## nl_ts13_55 | lead | normal
+tredici minuti e cinquantacinque
+
+## nc_ts13_55 | colour | normal
+tredici minuti e cinquantacinque
+
+## nl_ts13_56 | lead | normal
+tredici minuti e cinquantasei
+
+## nc_ts13_56 | colour | normal
+tredici minuti e cinquantasei
+
+## nl_ts13_57 | lead | normal
+tredici minuti e cinquantasette
+
+## nc_ts13_57 | colour | normal
+tredici minuti e cinquantasette
+
+## nl_ts13_58 | lead | normal
+tredici minuti e cinquantotto
+
+## nc_ts13_58 | colour | normal
+tredici minuti e cinquantotto
+
+## nl_ts13_59 | lead | normal
+tredici minuti e cinquantanove
+
+## nc_ts13_59 | colour | normal
+tredici minuti e cinquantanove
+
+## nl_ts14_0 | lead | normal
+quattordici minuti esatti
+
+## nc_ts14_0 | colour | normal
+quattordici minuti esatti
+
+## nl_ts14_1 | lead | normal
+quattordici minuti e uno
+
+## nc_ts14_1 | colour | normal
+quattordici minuti e uno
+
+## nl_ts14_2 | lead | normal
+quattordici minuti e due
+
+## nc_ts14_2 | colour | normal
+quattordici minuti e due
+
+## nl_ts14_3 | lead | normal
+quattordici minuti e tre
+
+## nc_ts14_3 | colour | normal
+quattordici minuti e tre
+
+## nl_ts14_4 | lead | normal
+quattordici minuti e quattro
+
+## nc_ts14_4 | colour | normal
+quattordici minuti e quattro
+
+## nl_ts14_5 | lead | normal
+quattordici minuti e cinque
+
+## nc_ts14_5 | colour | normal
+quattordici minuti e cinque
+
+## nl_ts14_6 | lead | normal
+quattordici minuti e sei
+
+## nc_ts14_6 | colour | normal
+quattordici minuti e sei
+
+## nl_ts14_7 | lead | normal
+quattordici minuti e sette
+
+## nc_ts14_7 | colour | normal
+quattordici minuti e sette
+
+## nl_ts14_8 | lead | normal
+quattordici minuti e otto
+
+## nc_ts14_8 | colour | normal
+quattordici minuti e otto
+
+## nl_ts14_9 | lead | normal
+quattordici minuti e nove
+
+## nc_ts14_9 | colour | normal
+quattordici minuti e nove
+
+## nl_ts14_10 | lead | normal
+quattordici minuti e dieci
+
+## nc_ts14_10 | colour | normal
+quattordici minuti e dieci
+
+## nl_ts14_11 | lead | normal
+quattordici minuti e undici
+
+## nc_ts14_11 | colour | normal
+quattordici minuti e undici
+
+## nl_ts14_12 | lead | normal
+quattordici minuti e dodici
+
+## nc_ts14_12 | colour | normal
+quattordici minuti e dodici
+
+## nl_ts14_13 | lead | normal
+quattordici minuti e tredici
+
+## nc_ts14_13 | colour | normal
+quattordici minuti e tredici
+
+## nl_ts14_14 | lead | normal
+quattordici minuti e quattordici
+
+## nc_ts14_14 | colour | normal
+quattordici minuti e quattordici
+
+## nl_ts14_15 | lead | normal
+quattordici minuti e quindici
+
+## nc_ts14_15 | colour | normal
+quattordici minuti e quindici
+
+## nl_ts14_16 | lead | normal
+quattordici minuti e sedici
+
+## nc_ts14_16 | colour | normal
+quattordici minuti e sedici
+
+## nl_ts14_17 | lead | normal
+quattordici minuti e diciassette
+
+## nc_ts14_17 | colour | normal
+quattordici minuti e diciassette
+
+## nl_ts14_18 | lead | normal
+quattordici minuti e diciotto
+
+## nc_ts14_18 | colour | normal
+quattordici minuti e diciotto
+
+## nl_ts14_19 | lead | normal
+quattordici minuti e diciannove
+
+## nc_ts14_19 | colour | normal
+quattordici minuti e diciannove
+
+## nl_ts14_20 | lead | normal
+quattordici minuti e venti
+
+## nc_ts14_20 | colour | normal
+quattordici minuti e venti
+
+## nl_ts14_21 | lead | normal
+quattordici minuti e ventuno
+
+## nc_ts14_21 | colour | normal
+quattordici minuti e ventuno
+
+## nl_ts14_22 | lead | normal
+quattordici minuti e ventidue
+
+## nc_ts14_22 | colour | normal
+quattordici minuti e ventidue
+
+## nl_ts14_23 | lead | normal
+quattordici minuti e ventitré
+
+## nc_ts14_23 | colour | normal
+quattordici minuti e ventitré
+
+## nl_ts14_24 | lead | normal
+quattordici minuti e ventiquattro
+
+## nc_ts14_24 | colour | normal
+quattordici minuti e ventiquattro
+
+## nl_ts14_25 | lead | normal
+quattordici minuti e venticinque
+
+## nc_ts14_25 | colour | normal
+quattordici minuti e venticinque
+
+## nl_ts14_26 | lead | normal
+quattordici minuti e ventisei
+
+## nc_ts14_26 | colour | normal
+quattordici minuti e ventisei
+
+## nl_ts14_27 | lead | normal
+quattordici minuti e ventisette
+
+## nc_ts14_27 | colour | normal
+quattordici minuti e ventisette
+
+## nl_ts14_28 | lead | normal
+quattordici minuti e ventotto
+
+## nc_ts14_28 | colour | normal
+quattordici minuti e ventotto
+
+## nl_ts14_29 | lead | normal
+quattordici minuti e ventinove
+
+## nc_ts14_29 | colour | normal
+quattordici minuti e ventinove
+
+## nl_ts14_30 | lead | normal
+quattordici minuti e trenta
+
+## nc_ts14_30 | colour | normal
+quattordici minuti e trenta
+
+## nl_ts14_31 | lead | normal
+quattordici minuti e trentuno
+
+## nc_ts14_31 | colour | normal
+quattordici minuti e trentuno
+
+## nl_ts14_32 | lead | normal
+quattordici minuti e trentadue
+
+## nc_ts14_32 | colour | normal
+quattordici minuti e trentadue
+
+## nl_ts14_33 | lead | normal
+quattordici minuti e trentatré
+
+## nc_ts14_33 | colour | normal
+quattordici minuti e trentatré
+
+## nl_ts14_34 | lead | normal
+quattordici minuti e trentaquattro
+
+## nc_ts14_34 | colour | normal
+quattordici minuti e trentaquattro
+
+## nl_ts14_35 | lead | normal
+quattordici minuti e trentacinque
+
+## nc_ts14_35 | colour | normal
+quattordici minuti e trentacinque
+
+## nl_ts14_36 | lead | normal
+quattordici minuti e trentasei
+
+## nc_ts14_36 | colour | normal
+quattordici minuti e trentasei
+
+## nl_ts14_37 | lead | normal
+quattordici minuti e trentasette
+
+## nc_ts14_37 | colour | normal
+quattordici minuti e trentasette
+
+## nl_ts14_38 | lead | normal
+quattordici minuti e trentotto
+
+## nc_ts14_38 | colour | normal
+quattordici minuti e trentotto
+
+## nl_ts14_39 | lead | normal
+quattordici minuti e trentanove
+
+## nc_ts14_39 | colour | normal
+quattordici minuti e trentanove
+
+## nl_ts14_40 | lead | normal
+quattordici minuti e quaranta
+
+## nc_ts14_40 | colour | normal
+quattordici minuti e quaranta
+
+## nl_ts14_41 | lead | normal
+quattordici minuti e quarantuno
+
+## nc_ts14_41 | colour | normal
+quattordici minuti e quarantuno
+
+## nl_ts14_42 | lead | normal
+quattordici minuti e quarantadue
+
+## nc_ts14_42 | colour | normal
+quattordici minuti e quarantadue
+
+## nl_ts14_43 | lead | normal
+quattordici minuti e quarantatré
+
+## nc_ts14_43 | colour | normal
+quattordici minuti e quarantatré
+
+## nl_ts14_44 | lead | normal
+quattordici minuti e quarantaquattro
+
+## nc_ts14_44 | colour | normal
+quattordici minuti e quarantaquattro
+
+## nl_ts14_45 | lead | normal
+quattordici minuti e quarantacinque
+
+## nc_ts14_45 | colour | normal
+quattordici minuti e quarantacinque
+
+## nl_ts14_46 | lead | normal
+quattordici minuti e quarantasei
+
+## nc_ts14_46 | colour | normal
+quattordici minuti e quarantasei
+
+## nl_ts14_47 | lead | normal
+quattordici minuti e quarantasette
+
+## nc_ts14_47 | colour | normal
+quattordici minuti e quarantasette
+
+## nl_ts14_48 | lead | normal
+quattordici minuti e quarantotto
+
+## nc_ts14_48 | colour | normal
+quattordici minuti e quarantotto
+
+## nl_ts14_49 | lead | normal
+quattordici minuti e quarantanove
+
+## nc_ts14_49 | colour | normal
+quattordici minuti e quarantanove
+
+## nl_ts14_50 | lead | normal
+quattordici minuti e cinquanta
+
+## nc_ts14_50 | colour | normal
+quattordici minuti e cinquanta
+
+## nl_ts14_51 | lead | normal
+quattordici minuti e cinquantuno
+
+## nc_ts14_51 | colour | normal
+quattordici minuti e cinquantuno
+
+## nl_ts14_52 | lead | normal
+quattordici minuti e cinquantadue
+
+## nc_ts14_52 | colour | normal
+quattordici minuti e cinquantadue
+
+## nl_ts14_53 | lead | normal
+quattordici minuti e cinquantatré
+
+## nc_ts14_53 | colour | normal
+quattordici minuti e cinquantatré
+
+## nl_ts14_54 | lead | normal
+quattordici minuti e cinquantaquattro
+
+## nc_ts14_54 | colour | normal
+quattordici minuti e cinquantaquattro
+
+## nl_ts14_55 | lead | normal
+quattordici minuti e cinquantacinque
+
+## nc_ts14_55 | colour | normal
+quattordici minuti e cinquantacinque
+
+## nl_ts14_56 | lead | normal
+quattordici minuti e cinquantasei
+
+## nc_ts14_56 | colour | normal
+quattordici minuti e cinquantasei
+
+## nl_ts14_57 | lead | normal
+quattordici minuti e cinquantasette
+
+## nc_ts14_57 | colour | normal
+quattordici minuti e cinquantasette
+
+## nl_ts14_58 | lead | normal
+quattordici minuti e cinquantotto
+
+## nc_ts14_58 | colour | normal
+quattordici minuti e cinquantotto
+
+## nl_ts14_59 | lead | normal
+quattordici minuti e cinquantanove
+
+## nc_ts14_59 | colour | normal
+quattordici minuti e cinquantanove
+
+## nl_ts15_0 | lead | normal
+quindici minuti esatti
+
+## nc_ts15_0 | colour | normal
+quindici minuti esatti
+
+## nl_ts15_1 | lead | normal
+quindici minuti e uno
+
+## nc_ts15_1 | colour | normal
+quindici minuti e uno
+
+## nl_ts15_2 | lead | normal
+quindici minuti e due
+
+## nc_ts15_2 | colour | normal
+quindici minuti e due
+
+## nl_ts15_3 | lead | normal
+quindici minuti e tre
+
+## nc_ts15_3 | colour | normal
+quindici minuti e tre
+
+## nl_ts15_4 | lead | normal
+quindici minuti e quattro
+
+## nc_ts15_4 | colour | normal
+quindici minuti e quattro
+
+## nl_ts15_5 | lead | normal
+quindici minuti e cinque
+
+## nc_ts15_5 | colour | normal
+quindici minuti e cinque
+
+## nl_ts15_6 | lead | normal
+quindici minuti e sei
+
+## nc_ts15_6 | colour | normal
+quindici minuti e sei
+
+## nl_ts15_7 | lead | normal
+quindici minuti e sette
+
+## nc_ts15_7 | colour | normal
+quindici minuti e sette
+
+## nl_ts15_8 | lead | normal
+quindici minuti e otto
+
+## nc_ts15_8 | colour | normal
+quindici minuti e otto
+
+## nl_ts15_9 | lead | normal
+quindici minuti e nove
+
+## nc_ts15_9 | colour | normal
+quindici minuti e nove
+
+## nl_ts15_10 | lead | normal
+quindici minuti e dieci
+
+## nc_ts15_10 | colour | normal
+quindici minuti e dieci
+
+## nl_ts15_11 | lead | normal
+quindici minuti e undici
+
+## nc_ts15_11 | colour | normal
+quindici minuti e undici
+
+## nl_ts15_12 | lead | normal
+quindici minuti e dodici
+
+## nc_ts15_12 | colour | normal
+quindici minuti e dodici
+
+## nl_ts15_13 | lead | normal
+quindici minuti e tredici
+
+## nc_ts15_13 | colour | normal
+quindici minuti e tredici
+
+## nl_ts15_14 | lead | normal
+quindici minuti e quattordici
+
+## nc_ts15_14 | colour | normal
+quindici minuti e quattordici
+
+## nl_ts15_15 | lead | normal
+quindici minuti e quindici
+
+## nc_ts15_15 | colour | normal
+quindici minuti e quindici
+
+## nl_ts15_16 | lead | normal
+quindici minuti e sedici
+
+## nc_ts15_16 | colour | normal
+quindici minuti e sedici
+
+## nl_ts15_17 | lead | normal
+quindici minuti e diciassette
+
+## nc_ts15_17 | colour | normal
+quindici minuti e diciassette
+
+## nl_ts15_18 | lead | normal
+quindici minuti e diciotto
+
+## nc_ts15_18 | colour | normal
+quindici minuti e diciotto
+
+## nl_ts15_19 | lead | normal
+quindici minuti e diciannove
+
+## nc_ts15_19 | colour | normal
+quindici minuti e diciannove
+
+## nl_ts15_20 | lead | normal
+quindici minuti e venti
+
+## nc_ts15_20 | colour | normal
+quindici minuti e venti
+
+## nl_ts15_21 | lead | normal
+quindici minuti e ventuno
+
+## nc_ts15_21 | colour | normal
+quindici minuti e ventuno
+
+## nl_ts15_22 | lead | normal
+quindici minuti e ventidue
+
+## nc_ts15_22 | colour | normal
+quindici minuti e ventidue
+
+## nl_ts15_23 | lead | normal
+quindici minuti e ventitré
+
+## nc_ts15_23 | colour | normal
+quindici minuti e ventitré
+
+## nl_ts15_24 | lead | normal
+quindici minuti e ventiquattro
+
+## nc_ts15_24 | colour | normal
+quindici minuti e ventiquattro
+
+## nl_ts15_25 | lead | normal
+quindici minuti e venticinque
+
+## nc_ts15_25 | colour | normal
+quindici minuti e venticinque
+
+## nl_ts15_26 | lead | normal
+quindici minuti e ventisei
+
+## nc_ts15_26 | colour | normal
+quindici minuti e ventisei
+
+## nl_ts15_27 | lead | normal
+quindici minuti e ventisette
+
+## nc_ts15_27 | colour | normal
+quindici minuti e ventisette
+
+## nl_ts15_28 | lead | normal
+quindici minuti e ventotto
+
+## nc_ts15_28 | colour | normal
+quindici minuti e ventotto
+
+## nl_ts15_29 | lead | normal
+quindici minuti e ventinove
+
+## nc_ts15_29 | colour | normal
+quindici minuti e ventinove
+
+## nl_ts15_30 | lead | normal
+quindici minuti e trenta
+
+## nc_ts15_30 | colour | normal
+quindici minuti e trenta
+
+## nl_ts15_31 | lead | normal
+quindici minuti e trentuno
+
+## nc_ts15_31 | colour | normal
+quindici minuti e trentuno
+
+## nl_ts15_32 | lead | normal
+quindici minuti e trentadue
+
+## nc_ts15_32 | colour | normal
+quindici minuti e trentadue
+
+## nl_ts15_33 | lead | normal
+quindici minuti e trentatré
+
+## nc_ts15_33 | colour | normal
+quindici minuti e trentatré
+
+## nl_ts15_34 | lead | normal
+quindici minuti e trentaquattro
+
+## nc_ts15_34 | colour | normal
+quindici minuti e trentaquattro
+
+## nl_ts15_35 | lead | normal
+quindici minuti e trentacinque
+
+## nc_ts15_35 | colour | normal
+quindici minuti e trentacinque
+
+## nl_ts15_36 | lead | normal
+quindici minuti e trentasei
+
+## nc_ts15_36 | colour | normal
+quindici minuti e trentasei
+
+## nl_ts15_37 | lead | normal
+quindici minuti e trentasette
+
+## nc_ts15_37 | colour | normal
+quindici minuti e trentasette
+
+## nl_ts15_38 | lead | normal
+quindici minuti e trentotto
+
+## nc_ts15_38 | colour | normal
+quindici minuti e trentotto
+
+## nl_ts15_39 | lead | normal
+quindici minuti e trentanove
+
+## nc_ts15_39 | colour | normal
+quindici minuti e trentanove
+
+## nl_ts15_40 | lead | normal
+quindici minuti e quaranta
+
+## nc_ts15_40 | colour | normal
+quindici minuti e quaranta
+
+## nl_ts15_41 | lead | normal
+quindici minuti e quarantuno
+
+## nc_ts15_41 | colour | normal
+quindici minuti e quarantuno
+
+## nl_ts15_42 | lead | normal
+quindici minuti e quarantadue
+
+## nc_ts15_42 | colour | normal
+quindici minuti e quarantadue
+
+## nl_ts15_43 | lead | normal
+quindici minuti e quarantatré
+
+## nc_ts15_43 | colour | normal
+quindici minuti e quarantatré
+
+## nl_ts15_44 | lead | normal
+quindici minuti e quarantaquattro
+
+## nc_ts15_44 | colour | normal
+quindici minuti e quarantaquattro
+
+## nl_ts15_45 | lead | normal
+quindici minuti e quarantacinque
+
+## nc_ts15_45 | colour | normal
+quindici minuti e quarantacinque
+
+## nl_ts15_46 | lead | normal
+quindici minuti e quarantasei
+
+## nc_ts15_46 | colour | normal
+quindici minuti e quarantasei
+
+## nl_ts15_47 | lead | normal
+quindici minuti e quarantasette
+
+## nc_ts15_47 | colour | normal
+quindici minuti e quarantasette
+
+## nl_ts15_48 | lead | normal
+quindici minuti e quarantotto
+
+## nc_ts15_48 | colour | normal
+quindici minuti e quarantotto
+
+## nl_ts15_49 | lead | normal
+quindici minuti e quarantanove
+
+## nc_ts15_49 | colour | normal
+quindici minuti e quarantanove
+
+## nl_ts15_50 | lead | normal
+quindici minuti e cinquanta
+
+## nc_ts15_50 | colour | normal
+quindici minuti e cinquanta
+
+## nl_ts15_51 | lead | normal
+quindici minuti e cinquantuno
+
+## nc_ts15_51 | colour | normal
+quindici minuti e cinquantuno
+
+## nl_ts15_52 | lead | normal
+quindici minuti e cinquantadue
+
+## nc_ts15_52 | colour | normal
+quindici minuti e cinquantadue
+
+## nl_ts15_53 | lead | normal
+quindici minuti e cinquantatré
+
+## nc_ts15_53 | colour | normal
+quindici minuti e cinquantatré
+
+## nl_ts15_54 | lead | normal
+quindici minuti e cinquantaquattro
+
+## nc_ts15_54 | colour | normal
+quindici minuti e cinquantaquattro
+
+## nl_ts15_55 | lead | normal
+quindici minuti e cinquantacinque
+
+## nc_ts15_55 | colour | normal
+quindici minuti e cinquantacinque
+
+## nl_ts15_56 | lead | normal
+quindici minuti e cinquantasei
+
+## nc_ts15_56 | colour | normal
+quindici minuti e cinquantasei
+
+## nl_ts15_57 | lead | normal
+quindici minuti e cinquantasette
+
+## nc_ts15_57 | colour | normal
+quindici minuti e cinquantasette
+
+## nl_ts15_58 | lead | normal
+quindici minuti e cinquantotto
+
+## nc_ts15_58 | colour | normal
+quindici minuti e cinquantotto
+
+## nl_ts15_59 | lead | normal
+quindici minuti e cinquantanove
+
+## nc_ts15_59 | colour | normal
+quindici minuti e cinquantanove
+
+## nl_tt1 | lead | normal
+e un decimo
+
+## nc_tt1 | colour | normal
+e un decimo
+
+## nl_tt2 | lead | normal
+e due decimi
+
+## nc_tt2 | colour | normal
+e due decimi
+
+## nl_tt3 | lead | normal
+e tre decimi
+
+## nc_tt3 | colour | normal
+e tre decimi
+
+## nl_tt4 | lead | normal
+e quattro decimi
+
+## nc_tt4 | colour | normal
+e quattro decimi
+
+## nl_tt5 | lead | normal
+e cinque decimi
+
+## nc_tt5 | colour | normal
+e cinque decimi
+
+## nl_tt6 | lead | normal
+e sei decimi
+
+## nc_tt6 | colour | normal
+e sei decimi
+
+## nl_tt7 | lead | normal
+e sette decimi
+
+## nc_tt7 | colour | normal
+e sette decimi
+
+## nl_tt8 | lead | normal
+e otto decimi
+
+## nc_tt8 | colour | normal
+e otto decimi
+
+## nl_tt9 | lead | normal
+e nove decimi
+
+## nc_tt9 | colour | normal
+e nove decimi
+
+## nl_tq1 | lead | normal
+e un millesimo
+
+## nl_tq2 | lead | normal
+e due millesimi
+
+## nl_tq3 | lead | normal
+e tre millesimi
+
+## nl_tq4 | lead | normal
+e quattro millesimi
+
+## nl_tq5 | lead | normal
+e cinque millesimi
+
+## nl_tq6 | lead | normal
+e sei millesimi
+
+## nl_tq7 | lead | normal
+e sette millesimi
+
+## nl_tq8 | lead | normal
+e otto millesimi
+
+## nl_tq9 | lead | normal
+e nove millesimi
+
+## nl_tq10 | lead | normal
+e dieci millesimi
+
+## nl_tq11 | lead | normal
+e undici millesimi
+
+## nl_tq12 | lead | normal
+e dodici millesimi
+
+## nl_tq13 | lead | normal
+e tredici millesimi
+
+## nl_tq14 | lead | normal
+e quattordici millesimi
+
+## nl_tq15 | lead | normal
+e quindici millesimi
+
+## nl_tq16 | lead | normal
+e sedici millesimi
+
+## nl_tq17 | lead | normal
+e diciassette millesimi
+
+## nl_tq18 | lead | normal
+e diciotto millesimi
+
+## nl_tq19 | lead | normal
+e diciannove millesimi
+
+## nl_tq20 | lead | normal
+e venti millesimi
+
+## nl_tq21 | lead | normal
+e ventuno millesimi
+
+## nl_tq22 | lead | normal
+e ventidue millesimi
+
+## nl_tq23 | lead | normal
+e ventitré millesimi
+
+## nl_tq24 | lead | normal
+e ventiquattro millesimi
+
+## nl_tq25 | lead | normal
+e venticinque millesimi
+
+## nl_tq26 | lead | normal
+e ventisei millesimi
+
+## nl_tq27 | lead | normal
+e ventisette millesimi
+
+## nl_tq28 | lead | normal
+e ventotto millesimi
+
+## nl_tq29 | lead | normal
+e ventinove millesimi
+
+## nl_tq30 | lead | normal
+e trenta millesimi
+
+## nl_tq31 | lead | normal
+e trentuno millesimi
+
+## nl_tq32 | lead | normal
+e trentadue millesimi
+
+## nl_tq33 | lead | normal
+e trentatré millesimi
+
+## nl_tq34 | lead | normal
+e trentaquattro millesimi
+
+## nl_tq35 | lead | normal
+e trentacinque millesimi
+
+## nl_tq36 | lead | normal
+e trentasei millesimi
+
+## nl_tq37 | lead | normal
+e trentasette millesimi
+
+## nl_tq38 | lead | normal
+e trentotto millesimi
+
+## nl_tq39 | lead | normal
+e trentanove millesimi
+
+## nl_tq40 | lead | normal
+e quaranta millesimi
+
+## nl_tq41 | lead | normal
+e quarantuno millesimi
+
+## nl_tq42 | lead | normal
+e quarantadue millesimi
+
+## nl_tq43 | lead | normal
+e quarantatré millesimi
+
+## nl_tq44 | lead | normal
+e quarantaquattro millesimi
+
+## nl_tq45 | lead | normal
+e quarantacinque millesimi
+
+## nl_tq46 | lead | normal
+e quarantasei millesimi
+
+## nl_tq47 | lead | normal
+e quarantasette millesimi
+
+## nl_tq48 | lead | normal
+e quarantotto millesimi
+
+## nl_tq49 | lead | normal
+e quarantanove millesimi
+
+## nl_tq50 | lead | normal
+e cinquanta millesimi
+
+## nl_tq51 | lead | normal
+e cinquantuno millesimi
+
+## nl_tq52 | lead | normal
+e cinquantadue millesimi
+
+## nl_tq53 | lead | normal
+e cinquantatré millesimi
+
+## nl_tq54 | lead | normal
+e cinquantaquattro millesimi
+
+## nl_tq55 | lead | normal
+e cinquantacinque millesimi
+
+## nl_tq56 | lead | normal
+e cinquantasei millesimi
+
+## nl_tq57 | lead | normal
+e cinquantasette millesimi
+
+## nl_tq58 | lead | normal
+e cinquantotto millesimi
+
+## nl_tq59 | lead | normal
+e cinquantanove millesimi
+
+## nl_tq60 | lead | normal
+e sessanta millesimi
+
+## nl_tq61 | lead | normal
+e sessantuno millesimi
+
+## nl_tq62 | lead | normal
+e sessantadue millesimi
+
+## nl_tq63 | lead | normal
+e sessantatré millesimi
+
+## nl_tq64 | lead | normal
+e sessantaquattro millesimi
+
+## nl_tq65 | lead | normal
+e sessantacinque millesimi
+
+## nl_tq66 | lead | normal
+e sessantasei millesimi
+
+## nl_tq67 | lead | normal
+e sessantasette millesimi
+
+## nl_tq68 | lead | normal
+e sessantotto millesimi
+
+## nl_tq69 | lead | normal
+e sessantanove millesimi
+
+## nl_tq70 | lead | normal
+e settanta millesimi
+
+## nl_tq71 | lead | normal
+e settantuno millesimi
+
+## nl_tq72 | lead | normal
+e settantadue millesimi
+
+## nl_tq73 | lead | normal
+e settantatré millesimi
+
+## nl_tq74 | lead | normal
+e settantaquattro millesimi
+
+## nl_tq75 | lead | normal
+e settantacinque millesimi
+
+## nl_tq76 | lead | normal
+e settantasei millesimi
+
+## nl_tq77 | lead | normal
+e settantasette millesimi
+
+## nl_tq78 | lead | normal
+e settantotto millesimi
+
+## nl_tq79 | lead | normal
+e settantanove millesimi
+
+## nl_tq80 | lead | normal
+e ottanta millesimi
+
+## nl_tq81 | lead | normal
+e ottantuno millesimi
+
+## nl_tq82 | lead | normal
+e ottantadue millesimi
+
+## nl_tq83 | lead | normal
+e ottantatré millesimi
+
+## nl_tq84 | lead | normal
+e ottantaquattro millesimi
+
+## nl_tq85 | lead | normal
+e ottantacinque millesimi
+
+## nl_tq86 | lead | normal
+e ottantasei millesimi
+
+## nl_tq87 | lead | normal
+e ottantasette millesimi
+
+## nl_tq88 | lead | normal
+e ottantotto millesimi
+
+## nl_tq89 | lead | normal
+e ottantanove millesimi
+
+## nl_tq90 | lead | normal
+e novanta millesimi
+
+## nl_tq91 | lead | normal
+e novantuno millesimi
+
+## nl_tq92 | lead | normal
+e novantadue millesimi
+
+## nl_tq93 | lead | normal
+e novantatré millesimi
+
+## nl_tq94 | lead | normal
+e novantaquattro millesimi
+
+## nl_tq95 | lead | normal
+e novantacinque millesimi
+
+## nl_tq96 | lead | normal
+e novantasei millesimi
+
+## nl_tq97 | lead | normal
+e novantasette millesimi
+
+## nl_tq98 | lead | normal
+e novantotto millesimi
+
+## nl_tq99 | lead | normal
+e novantanove millesimi
+
+## nl_tq100 | lead | normal
+e cento millesimi
+
+## nl_tq101 | lead | normal
+e centouno millesimi
+
+## nl_tq102 | lead | normal
+e centodue millesimi
+
+## nl_tq103 | lead | normal
+e centotre millesimi
+
+## nl_tq104 | lead | normal
+e centoquattro millesimi
+
+## nl_tq105 | lead | normal
+e centocinque millesimi
+
+## nl_tq106 | lead | normal
+e centosei millesimi
+
+## nl_tq107 | lead | normal
+e centosette millesimi
+
+## nl_tq108 | lead | normal
+e centotto millesimi
+
+## nl_tq109 | lead | normal
+e centonove millesimi
+
+## nl_tq110 | lead | normal
+e centodieci millesimi
+
+## nl_tq111 | lead | normal
+e centoundici millesimi
+
+## nl_tq112 | lead | normal
+e centododici millesimi
+
+## nl_tq113 | lead | normal
+e centotredici millesimi
+
+## nl_tq114 | lead | normal
+e centoquattordici millesimi
+
+## nl_tq115 | lead | normal
+e centoquindici millesimi
+
+## nl_tq116 | lead | normal
+e centosedici millesimi
+
+## nl_tq117 | lead | normal
+e centodiciassette millesimi
+
+## nl_tq118 | lead | normal
+e centodiciotto millesimi
+
+## nl_tq119 | lead | normal
+e centodiciannove millesimi
+
+## nl_tq120 | lead | normal
+e centoventi millesimi
+
+## nl_tq121 | lead | normal
+e centoventuno millesimi
+
+## nl_tq122 | lead | normal
+e centoventidue millesimi
+
+## nl_tq123 | lead | normal
+e centoventitré millesimi
+
+## nl_tq124 | lead | normal
+e centoventiquattro millesimi
+
+## nl_tq125 | lead | normal
+e centoventicinque millesimi
+
+## nl_tq126 | lead | normal
+e centoventisei millesimi
+
+## nl_tq127 | lead | normal
+e centoventisette millesimi
+
+## nl_tq128 | lead | normal
+e centoventotto millesimi
+
+## nl_tq129 | lead | normal
+e centoventinove millesimi
+
+## nl_tq130 | lead | normal
+e centotrenta millesimi
+
+## nl_tq131 | lead | normal
+e centotrentuno millesimi
+
+## nl_tq132 | lead | normal
+e centotrentadue millesimi
+
+## nl_tq133 | lead | normal
+e centotrentatré millesimi
+
+## nl_tq134 | lead | normal
+e centotrentaquattro millesimi
+
+## nl_tq135 | lead | normal
+e centotrentacinque millesimi
+
+## nl_tq136 | lead | normal
+e centotrentasei millesimi
+
+## nl_tq137 | lead | normal
+e centotrentasette millesimi
+
+## nl_tq138 | lead | normal
+e centotrentotto millesimi
+
+## nl_tq139 | lead | normal
+e centotrentanove millesimi
+
+## nl_tq140 | lead | normal
+e centoquaranta millesimi
+
+## nl_tq141 | lead | normal
+e centoquarantuno millesimi
+
+## nl_tq142 | lead | normal
+e centoquarantadue millesimi
+
+## nl_tq143 | lead | normal
+e centoquarantatré millesimi
+
+## nl_tq144 | lead | normal
+e centoquarantaquattro millesimi
+
+## nl_tq145 | lead | normal
+e centoquarantacinque millesimi
+
+## nl_tq146 | lead | normal
+e centoquarantasei millesimi
+
+## nl_tq147 | lead | normal
+e centoquarantasette millesimi
+
+## nl_tq148 | lead | normal
+e centoquarantotto millesimi
+
+## nl_tq149 | lead | normal
+e centoquarantanove millesimi
+
+## nl_tq150 | lead | normal
+e centocinquanta millesimi
+
+## nl_tq151 | lead | normal
+e centocinquantuno millesimi
+
+## nl_tq152 | lead | normal
+e centocinquantadue millesimi
+
+## nl_tq153 | lead | normal
+e centocinquantatré millesimi
+
+## nl_tq154 | lead | normal
+e centocinquantaquattro millesimi
+
+## nl_tq155 | lead | normal
+e centocinquantacinque millesimi
+
+## nl_tq156 | lead | normal
+e centocinquantasei millesimi
+
+## nl_tq157 | lead | normal
+e centocinquantasette millesimi
+
+## nl_tq158 | lead | normal
+e centocinquantotto millesimi
+
+## nl_tq159 | lead | normal
+e centocinquantanove millesimi
+
+## nl_tq160 | lead | normal
+e centosessanta millesimi
+
+## nl_tq161 | lead | normal
+e centosessantuno millesimi
+
+## nl_tq162 | lead | normal
+e centosessantadue millesimi
+
+## nl_tq163 | lead | normal
+e centosessantatré millesimi
+
+## nl_tq164 | lead | normal
+e centosessantaquattro millesimi
+
+## nl_tq165 | lead | normal
+e centosessantacinque millesimi
+
+## nl_tq166 | lead | normal
+e centosessantasei millesimi
+
+## nl_tq167 | lead | normal
+e centosessantasette millesimi
+
+## nl_tq168 | lead | normal
+e centosessantotto millesimi
+
+## nl_tq169 | lead | normal
+e centosessantanove millesimi
+
+## nl_tq170 | lead | normal
+e centosettanta millesimi
+
+## nl_tq171 | lead | normal
+e centosettantuno millesimi
+
+## nl_tq172 | lead | normal
+e centosettantadue millesimi
+
+## nl_tq173 | lead | normal
+e centosettantatré millesimi
+
+## nl_tq174 | lead | normal
+e centosettantaquattro millesimi
+
+## nl_tq175 | lead | normal
+e centosettantacinque millesimi
+
+## nl_tq176 | lead | normal
+e centosettantasei millesimi
+
+## nl_tq177 | lead | normal
+e centosettantasette millesimi
+
+## nl_tq178 | lead | normal
+e centosettantotto millesimi
+
+## nl_tq179 | lead | normal
+e centosettantanove millesimi
+
+## nl_tq180 | lead | normal
+e centottanta millesimi
+
+## nl_tq181 | lead | normal
+e centottantuno millesimi
+
+## nl_tq182 | lead | normal
+e centottantadue millesimi
+
+## nl_tq183 | lead | normal
+e centottantatré millesimi
+
+## nl_tq184 | lead | normal
+e centottantaquattro millesimi
+
+## nl_tq185 | lead | normal
+e centottantacinque millesimi
+
+## nl_tq186 | lead | normal
+e centottantasei millesimi
+
+## nl_tq187 | lead | normal
+e centottantasette millesimi
+
+## nl_tq188 | lead | normal
+e centottantotto millesimi
+
+## nl_tq189 | lead | normal
+e centottantanove millesimi
+
+## nl_tq190 | lead | normal
+e centonovanta millesimi
+
+## nl_tq191 | lead | normal
+e centonovantuno millesimi
+
+## nl_tq192 | lead | normal
+e centonovantadue millesimi
+
+## nl_tq193 | lead | normal
+e centonovantatré millesimi
+
+## nl_tq194 | lead | normal
+e centonovantaquattro millesimi
+
+## nl_tq195 | lead | normal
+e centonovantacinque millesimi
+
+## nl_tq196 | lead | normal
+e centonovantasei millesimi
+
+## nl_tq197 | lead | normal
+e centonovantasette millesimi
+
+## nl_tq198 | lead | normal
+e centonovantotto millesimi
+
+## nl_tq199 | lead | normal
+e centonovantanove millesimi
+
+## nl_tq200 | lead | normal
+e duecento millesimi
+
+## nl_tq201 | lead | normal
+e duecentouno millesimi
+
+## nl_tq202 | lead | normal
+e duecentodue millesimi
+
+## nl_tq203 | lead | normal
+e duecentotre millesimi
+
+## nl_tq204 | lead | normal
+e duecentoquattro millesimi
+
+## nl_tq205 | lead | normal
+e duecentocinque millesimi
+
+## nl_tq206 | lead | normal
+e duecentosei millesimi
+
+## nl_tq207 | lead | normal
+e duecentosette millesimi
+
+## nl_tq208 | lead | normal
+e duecentotto millesimi
+
+## nl_tq209 | lead | normal
+e duecentonove millesimi
+
+## nl_tq210 | lead | normal
+e duecentodieci millesimi
+
+## nl_tq211 | lead | normal
+e duecentoundici millesimi
+
+## nl_tq212 | lead | normal
+e duecentododici millesimi
+
+## nl_tq213 | lead | normal
+e duecentotredici millesimi
+
+## nl_tq214 | lead | normal
+e duecentoquattordici millesimi
+
+## nl_tq215 | lead | normal
+e duecentoquindici millesimi
+
+## nl_tq216 | lead | normal
+e duecentosedici millesimi
+
+## nl_tq217 | lead | normal
+e duecentodiciassette millesimi
+
+## nl_tq218 | lead | normal
+e duecentodiciotto millesimi
+
+## nl_tq219 | lead | normal
+e duecentodiciannove millesimi
+
+## nl_tq220 | lead | normal
+e duecentoventi millesimi
+
+## nl_tq221 | lead | normal
+e duecentoventuno millesimi
+
+## nl_tq222 | lead | normal
+e duecentoventidue millesimi
+
+## nl_tq223 | lead | normal
+e duecentoventitré millesimi
+
+## nl_tq224 | lead | normal
+e duecentoventiquattro millesimi
+
+## nl_tq225 | lead | normal
+e duecentoventicinque millesimi
+
+## nl_tq226 | lead | normal
+e duecentoventisei millesimi
+
+## nl_tq227 | lead | normal
+e duecentoventisette millesimi
+
+## nl_tq228 | lead | normal
+e duecentoventotto millesimi
+
+## nl_tq229 | lead | normal
+e duecentoventinove millesimi
+
+## nl_tq230 | lead | normal
+e duecentotrenta millesimi
+
+## nl_tq231 | lead | normal
+e duecentotrentuno millesimi
+
+## nl_tq232 | lead | normal
+e duecentotrentadue millesimi
+
+## nl_tq233 | lead | normal
+e duecentotrentatré millesimi
+
+## nl_tq234 | lead | normal
+e duecentotrentaquattro millesimi
+
+## nl_tq235 | lead | normal
+e duecentotrentacinque millesimi
+
+## nl_tq236 | lead | normal
+e duecentotrentasei millesimi
+
+## nl_tq237 | lead | normal
+e duecentotrentasette millesimi
+
+## nl_tq238 | lead | normal
+e duecentotrentotto millesimi
+
+## nl_tq239 | lead | normal
+e duecentotrentanove millesimi
+
+## nl_tq240 | lead | normal
+e duecentoquaranta millesimi
+
+## nl_tq241 | lead | normal
+e duecentoquarantuno millesimi
+
+## nl_tq242 | lead | normal
+e duecentoquarantadue millesimi
+
+## nl_tq243 | lead | normal
+e duecentoquarantatré millesimi
+
+## nl_tq244 | lead | normal
+e duecentoquarantaquattro millesimi
+
+## nl_tq245 | lead | normal
+e duecentoquarantacinque millesimi
+
+## nl_tq246 | lead | normal
+e duecentoquarantasei millesimi
+
+## nl_tq247 | lead | normal
+e duecentoquarantasette millesimi
+
+## nl_tq248 | lead | normal
+e duecentoquarantotto millesimi
+
+## nl_tq249 | lead | normal
+e duecentoquarantanove millesimi
+
+## nl_tq250 | lead | normal
+e duecentocinquanta millesimi
+
+## nl_tq251 | lead | normal
+e duecentocinquantuno millesimi
+
+## nl_tq252 | lead | normal
+e duecentocinquantadue millesimi
+
+## nl_tq253 | lead | normal
+e duecentocinquantatré millesimi
+
+## nl_tq254 | lead | normal
+e duecentocinquantaquattro millesimi
+
+## nl_tq255 | lead | normal
+e duecentocinquantacinque millesimi
+
+## nl_tq256 | lead | normal
+e duecentocinquantasei millesimi
+
+## nl_tq257 | lead | normal
+e duecentocinquantasette millesimi
+
+## nl_tq258 | lead | normal
+e duecentocinquantotto millesimi
+
+## nl_tq259 | lead | normal
+e duecentocinquantanove millesimi
+
+## nl_tq260 | lead | normal
+e duecentosessanta millesimi
+
+## nl_tq261 | lead | normal
+e duecentosessantuno millesimi
+
+## nl_tq262 | lead | normal
+e duecentosessantadue millesimi
+
+## nl_tq263 | lead | normal
+e duecentosessantatré millesimi
+
+## nl_tq264 | lead | normal
+e duecentosessantaquattro millesimi
+
+## nl_tq265 | lead | normal
+e duecentosessantacinque millesimi
+
+## nl_tq266 | lead | normal
+e duecentosessantasei millesimi
+
+## nl_tq267 | lead | normal
+e duecentosessantasette millesimi
+
+## nl_tq268 | lead | normal
+e duecentosessantotto millesimi
+
+## nl_tq269 | lead | normal
+e duecentosessantanove millesimi
+
+## nl_tq270 | lead | normal
+e duecentosettanta millesimi
+
+## nl_tq271 | lead | normal
+e duecentosettantuno millesimi
+
+## nl_tq272 | lead | normal
+e duecentosettantadue millesimi
+
+## nl_tq273 | lead | normal
+e duecentosettantatré millesimi
+
+## nl_tq274 | lead | normal
+e duecentosettantaquattro millesimi
+
+## nl_tq275 | lead | normal
+e duecentosettantacinque millesimi
+
+## nl_tq276 | lead | normal
+e duecentosettantasei millesimi
+
+## nl_tq277 | lead | normal
+e duecentosettantasette millesimi
+
+## nl_tq278 | lead | normal
+e duecentosettantotto millesimi
+
+## nl_tq279 | lead | normal
+e duecentosettantanove millesimi
+
+## nl_tq280 | lead | normal
+e duecentottanta millesimi
+
+## nl_tq281 | lead | normal
+e duecentottantuno millesimi
+
+## nl_tq282 | lead | normal
+e duecentottantadue millesimi
+
+## nl_tq283 | lead | normal
+e duecentottantatré millesimi
+
+## nl_tq284 | lead | normal
+e duecentottantaquattro millesimi
+
+## nl_tq285 | lead | normal
+e duecentottantacinque millesimi
+
+## nl_tq286 | lead | normal
+e duecentottantasei millesimi
+
+## nl_tq287 | lead | normal
+e duecentottantasette millesimi
+
+## nl_tq288 | lead | normal
+e duecentottantotto millesimi
+
+## nl_tq289 | lead | normal
+e duecentottantanove millesimi
+
+## nl_tq290 | lead | normal
+e duecentonovanta millesimi
+
+## nl_tq291 | lead | normal
+e duecentonovantuno millesimi
+
+## nl_tq292 | lead | normal
+e duecentonovantadue millesimi
+
+## nl_tq293 | lead | normal
+e duecentonovantatré millesimi
+
+## nl_tq294 | lead | normal
+e duecentonovantaquattro millesimi
+
+## nl_tq295 | lead | normal
+e duecentonovantacinque millesimi
+
+## nl_tq296 | lead | normal
+e duecentonovantasei millesimi
+
+## nl_tq297 | lead | normal
+e duecentonovantasette millesimi
+
+## nl_tq298 | lead | normal
+e duecentonovantotto millesimi
+
+## nl_tq299 | lead | normal
+e duecentonovantanove millesimi
+
+## nl_tq300 | lead | normal
+e trecento millesimi
+
+## nl_tq301 | lead | normal
+e trecentouno millesimi
+
+## nl_tq302 | lead | normal
+e trecentodue millesimi
+
+## nl_tq303 | lead | normal
+e trecentotre millesimi
+
+## nl_tq304 | lead | normal
+e trecentoquattro millesimi
+
+## nl_tq305 | lead | normal
+e trecentocinque millesimi
+
+## nl_tq306 | lead | normal
+e trecentosei millesimi
+
+## nl_tq307 | lead | normal
+e trecentosette millesimi
+
+## nl_tq308 | lead | normal
+e trecentotto millesimi
+
+## nl_tq309 | lead | normal
+e trecentonove millesimi
+
+## nl_tq310 | lead | normal
+e trecentodieci millesimi
+
+## nl_tq311 | lead | normal
+e trecentoundici millesimi
+
+## nl_tq312 | lead | normal
+e trecentododici millesimi
+
+## nl_tq313 | lead | normal
+e trecentotredici millesimi
+
+## nl_tq314 | lead | normal
+e trecentoquattordici millesimi
+
+## nl_tq315 | lead | normal
+e trecentoquindici millesimi
+
+## nl_tq316 | lead | normal
+e trecentosedici millesimi
+
+## nl_tq317 | lead | normal
+e trecentodiciassette millesimi
+
+## nl_tq318 | lead | normal
+e trecentodiciotto millesimi
+
+## nl_tq319 | lead | normal
+e trecentodiciannove millesimi
+
+## nl_tq320 | lead | normal
+e trecentoventi millesimi
+
+## nl_tq321 | lead | normal
+e trecentoventuno millesimi
+
+## nl_tq322 | lead | normal
+e trecentoventidue millesimi
+
+## nl_tq323 | lead | normal
+e trecentoventitré millesimi
+
+## nl_tq324 | lead | normal
+e trecentoventiquattro millesimi
+
+## nl_tq325 | lead | normal
+e trecentoventicinque millesimi
+
+## nl_tq326 | lead | normal
+e trecentoventisei millesimi
+
+## nl_tq327 | lead | normal
+e trecentoventisette millesimi
+
+## nl_tq328 | lead | normal
+e trecentoventotto millesimi
+
+## nl_tq329 | lead | normal
+e trecentoventinove millesimi
+
+## nl_tq330 | lead | normal
+e trecentotrenta millesimi
+
+## nl_tq331 | lead | normal
+e trecentotrentuno millesimi
+
+## nl_tq332 | lead | normal
+e trecentotrentadue millesimi
+
+## nl_tq333 | lead | normal
+e trecentotrentatré millesimi
+
+## nl_tq334 | lead | normal
+e trecentotrentaquattro millesimi
+
+## nl_tq335 | lead | normal
+e trecentotrentacinque millesimi
+
+## nl_tq336 | lead | normal
+e trecentotrentasei millesimi
+
+## nl_tq337 | lead | normal
+e trecentotrentasette millesimi
+
+## nl_tq338 | lead | normal
+e trecentotrentotto millesimi
+
+## nl_tq339 | lead | normal
+e trecentotrentanove millesimi
+
+## nl_tq340 | lead | normal
+e trecentoquaranta millesimi
+
+## nl_tq341 | lead | normal
+e trecentoquarantuno millesimi
+
+## nl_tq342 | lead | normal
+e trecentoquarantadue millesimi
+
+## nl_tq343 | lead | normal
+e trecentoquarantatré millesimi
+
+## nl_tq344 | lead | normal
+e trecentoquarantaquattro millesimi
+
+## nl_tq345 | lead | normal
+e trecentoquarantacinque millesimi
+
+## nl_tq346 | lead | normal
+e trecentoquarantasei millesimi
+
+## nl_tq347 | lead | normal
+e trecentoquarantasette millesimi
+
+## nl_tq348 | lead | normal
+e trecentoquarantotto millesimi
+
+## nl_tq349 | lead | normal
+e trecentoquarantanove millesimi
+
+## nl_tq350 | lead | normal
+e trecentocinquanta millesimi
+
+## nl_tq351 | lead | normal
+e trecentocinquantuno millesimi
+
+## nl_tq352 | lead | normal
+e trecentocinquantadue millesimi
+
+## nl_tq353 | lead | normal
+e trecentocinquantatré millesimi
+
+## nl_tq354 | lead | normal
+e trecentocinquantaquattro millesimi
+
+## nl_tq355 | lead | normal
+e trecentocinquantacinque millesimi
+
+## nl_tq356 | lead | normal
+e trecentocinquantasei millesimi
+
+## nl_tq357 | lead | normal
+e trecentocinquantasette millesimi
+
+## nl_tq358 | lead | normal
+e trecentocinquantotto millesimi
+
+## nl_tq359 | lead | normal
+e trecentocinquantanove millesimi
+
+## nl_tq360 | lead | normal
+e trecentosessanta millesimi
+
+## nl_tq361 | lead | normal
+e trecentosessantuno millesimi
+
+## nl_tq362 | lead | normal
+e trecentosessantadue millesimi
+
+## nl_tq363 | lead | normal
+e trecentosessantatré millesimi
+
+## nl_tq364 | lead | normal
+e trecentosessantaquattro millesimi
+
+## nl_tq365 | lead | normal
+e trecentosessantacinque millesimi
+
+## nl_tq366 | lead | normal
+e trecentosessantasei millesimi
+
+## nl_tq367 | lead | normal
+e trecentosessantasette millesimi
+
+## nl_tq368 | lead | normal
+e trecentosessantotto millesimi
+
+## nl_tq369 | lead | normal
+e trecentosessantanove millesimi
+
+## nl_tq370 | lead | normal
+e trecentosettanta millesimi
+
+## nl_tq371 | lead | normal
+e trecentosettantuno millesimi
+
+## nl_tq372 | lead | normal
+e trecentosettantadue millesimi
+
+## nl_tq373 | lead | normal
+e trecentosettantatré millesimi
+
+## nl_tq374 | lead | normal
+e trecentosettantaquattro millesimi
+
+## nl_tq375 | lead | normal
+e trecentosettantacinque millesimi
+
+## nl_tq376 | lead | normal
+e trecentosettantasei millesimi
+
+## nl_tq377 | lead | normal
+e trecentosettantasette millesimi
+
+## nl_tq378 | lead | normal
+e trecentosettantotto millesimi
+
+## nl_tq379 | lead | normal
+e trecentosettantanove millesimi
+
+## nl_tq380 | lead | normal
+e trecentottanta millesimi
+
+## nl_tq381 | lead | normal
+e trecentottantuno millesimi
+
+## nl_tq382 | lead | normal
+e trecentottantadue millesimi
+
+## nl_tq383 | lead | normal
+e trecentottantatré millesimi
+
+## nl_tq384 | lead | normal
+e trecentottantaquattro millesimi
+
+## nl_tq385 | lead | normal
+e trecentottantacinque millesimi
+
+## nl_tq386 | lead | normal
+e trecentottantasei millesimi
+
+## nl_tq387 | lead | normal
+e trecentottantasette millesimi
+
+## nl_tq388 | lead | normal
+e trecentottantotto millesimi
+
+## nl_tq389 | lead | normal
+e trecentottantanove millesimi
+
+## nl_tq390 | lead | normal
+e trecentonovanta millesimi
+
+## nl_tq391 | lead | normal
+e trecentonovantuno millesimi
+
+## nl_tq392 | lead | normal
+e trecentonovantadue millesimi
+
+## nl_tq393 | lead | normal
+e trecentonovantatré millesimi
+
+## nl_tq394 | lead | normal
+e trecentonovantaquattro millesimi
+
+## nl_tq395 | lead | normal
+e trecentonovantacinque millesimi
+
+## nl_tq396 | lead | normal
+e trecentonovantasei millesimi
+
+## nl_tq397 | lead | normal
+e trecentonovantasette millesimi
+
+## nl_tq398 | lead | normal
+e trecentonovantotto millesimi
+
+## nl_tq399 | lead | normal
+e trecentonovantanove millesimi
+
+## nl_tq400 | lead | normal
+e quattrocento millesimi
+
+## nl_tq401 | lead | normal
+e quattrocentouno millesimi
+
+## nl_tq402 | lead | normal
+e quattrocentodue millesimi
+
+## nl_tq403 | lead | normal
+e quattrocentotre millesimi
+
+## nl_tq404 | lead | normal
+e quattrocentoquattro millesimi
+
+## nl_tq405 | lead | normal
+e quattrocentocinque millesimi
+
+## nl_tq406 | lead | normal
+e quattrocentosei millesimi
+
+## nl_tq407 | lead | normal
+e quattrocentosette millesimi
+
+## nl_tq408 | lead | normal
+e quattrocentotto millesimi
+
+## nl_tq409 | lead | normal
+e quattrocentonove millesimi
+
+## nl_tq410 | lead | normal
+e quattrocentodieci millesimi
+
+## nl_tq411 | lead | normal
+e quattrocentoundici millesimi
+
+## nl_tq412 | lead | normal
+e quattrocentododici millesimi
+
+## nl_tq413 | lead | normal
+e quattrocentotredici millesimi
+
+## nl_tq414 | lead | normal
+e quattrocentoquattordici millesimi
+
+## nl_tq415 | lead | normal
+e quattrocentoquindici millesimi
+
+## nl_tq416 | lead | normal
+e quattrocentosedici millesimi
+
+## nl_tq417 | lead | normal
+e quattrocentodiciassette millesimi
+
+## nl_tq418 | lead | normal
+e quattrocentodiciotto millesimi
+
+## nl_tq419 | lead | normal
+e quattrocentodiciannove millesimi
+
+## nl_tq420 | lead | normal
+e quattrocentoventi millesimi
+
+## nl_tq421 | lead | normal
+e quattrocentoventuno millesimi
+
+## nl_tq422 | lead | normal
+e quattrocentoventidue millesimi
+
+## nl_tq423 | lead | normal
+e quattrocentoventitré millesimi
+
+## nl_tq424 | lead | normal
+e quattrocentoventiquattro millesimi
+
+## nl_tq425 | lead | normal
+e quattrocentoventicinque millesimi
+
+## nl_tq426 | lead | normal
+e quattrocentoventisei millesimi
+
+## nl_tq427 | lead | normal
+e quattrocentoventisette millesimi
+
+## nl_tq428 | lead | normal
+e quattrocentoventotto millesimi
+
+## nl_tq429 | lead | normal
+e quattrocentoventinove millesimi
+
+## nl_tq430 | lead | normal
+e quattrocentotrenta millesimi
+
+## nl_tq431 | lead | normal
+e quattrocentotrentuno millesimi
+
+## nl_tq432 | lead | normal
+e quattrocentotrentadue millesimi
+
+## nl_tq433 | lead | normal
+e quattrocentotrentatré millesimi
+
+## nl_tq434 | lead | normal
+e quattrocentotrentaquattro millesimi
+
+## nl_tq435 | lead | normal
+e quattrocentotrentacinque millesimi
+
+## nl_tq436 | lead | normal
+e quattrocentotrentasei millesimi
+
+## nl_tq437 | lead | normal
+e quattrocentotrentasette millesimi
+
+## nl_tq438 | lead | normal
+e quattrocentotrentotto millesimi
+
+## nl_tq439 | lead | normal
+e quattrocentotrentanove millesimi
+
+## nl_tq440 | lead | normal
+e quattrocentoquaranta millesimi
+
+## nl_tq441 | lead | normal
+e quattrocentoquarantuno millesimi
+
+## nl_tq442 | lead | normal
+e quattrocentoquarantadue millesimi
+
+## nl_tq443 | lead | normal
+e quattrocentoquarantatré millesimi
+
+## nl_tq444 | lead | normal
+e quattrocentoquarantaquattro millesimi
+
+## nl_tq445 | lead | normal
+e quattrocentoquarantacinque millesimi
+
+## nl_tq446 | lead | normal
+e quattrocentoquarantasei millesimi
+
+## nl_tq447 | lead | normal
+e quattrocentoquarantasette millesimi
+
+## nl_tq448 | lead | normal
+e quattrocentoquarantotto millesimi
+
+## nl_tq449 | lead | normal
+e quattrocentoquarantanove millesimi
+
+## nl_tq450 | lead | normal
+e quattrocentocinquanta millesimi
+
+## nl_tq451 | lead | normal
+e quattrocentocinquantuno millesimi
+
+## nl_tq452 | lead | normal
+e quattrocentocinquantadue millesimi
+
+## nl_tq453 | lead | normal
+e quattrocentocinquantatré millesimi
+
+## nl_tq454 | lead | normal
+e quattrocentocinquantaquattro millesimi
+
+## nl_tq455 | lead | normal
+e quattrocentocinquantacinque millesimi
+
+## nl_tq456 | lead | normal
+e quattrocentocinquantasei millesimi
+
+## nl_tq457 | lead | normal
+e quattrocentocinquantasette millesimi
+
+## nl_tq458 | lead | normal
+e quattrocentocinquantotto millesimi
+
+## nl_tq459 | lead | normal
+e quattrocentocinquantanove millesimi
+
+## nl_tq460 | lead | normal
+e quattrocentosessanta millesimi
+
+## nl_tq461 | lead | normal
+e quattrocentosessantuno millesimi
+
+## nl_tq462 | lead | normal
+e quattrocentosessantadue millesimi
+
+## nl_tq463 | lead | normal
+e quattrocentosessantatré millesimi
+
+## nl_tq464 | lead | normal
+e quattrocentosessantaquattro millesimi
+
+## nl_tq465 | lead | normal
+e quattrocentosessantacinque millesimi
+
+## nl_tq466 | lead | normal
+e quattrocentosessantasei millesimi
+
+## nl_tq467 | lead | normal
+e quattrocentosessantasette millesimi
+
+## nl_tq468 | lead | normal
+e quattrocentosessantotto millesimi
+
+## nl_tq469 | lead | normal
+e quattrocentosessantanove millesimi
+
+## nl_tq470 | lead | normal
+e quattrocentosettanta millesimi
+
+## nl_tq471 | lead | normal
+e quattrocentosettantuno millesimi
+
+## nl_tq472 | lead | normal
+e quattrocentosettantadue millesimi
+
+## nl_tq473 | lead | normal
+e quattrocentosettantatré millesimi
+
+## nl_tq474 | lead | normal
+e quattrocentosettantaquattro millesimi
+
+## nl_tq475 | lead | normal
+e quattrocentosettantacinque millesimi
+
+## nl_tq476 | lead | normal
+e quattrocentosettantasei millesimi
+
+## nl_tq477 | lead | normal
+e quattrocentosettantasette millesimi
+
+## nl_tq478 | lead | normal
+e quattrocentosettantotto millesimi
+
+## nl_tq479 | lead | normal
+e quattrocentosettantanove millesimi
+
+## nl_tq480 | lead | normal
+e quattrocentottanta millesimi
+
+## nl_tq481 | lead | normal
+e quattrocentottantuno millesimi
+
+## nl_tq482 | lead | normal
+e quattrocentottantadue millesimi
+
+## nl_tq483 | lead | normal
+e quattrocentottantatré millesimi
+
+## nl_tq484 | lead | normal
+e quattrocentottantaquattro millesimi
+
+## nl_tq485 | lead | normal
+e quattrocentottantacinque millesimi
+
+## nl_tq486 | lead | normal
+e quattrocentottantasei millesimi
+
+## nl_tq487 | lead | normal
+e quattrocentottantasette millesimi
+
+## nl_tq488 | lead | normal
+e quattrocentottantotto millesimi
+
+## nl_tq489 | lead | normal
+e quattrocentottantanove millesimi
+
+## nl_tq490 | lead | normal
+e quattrocentonovanta millesimi
+
+## nl_tq491 | lead | normal
+e quattrocentonovantuno millesimi
+
+## nl_tq492 | lead | normal
+e quattrocentonovantadue millesimi
+
+## nl_tq493 | lead | normal
+e quattrocentonovantatré millesimi
+
+## nl_tq494 | lead | normal
+e quattrocentonovantaquattro millesimi
+
+## nl_tq495 | lead | normal
+e quattrocentonovantacinque millesimi
+
+## nl_tq496 | lead | normal
+e quattrocentonovantasei millesimi
+
+## nl_tq497 | lead | normal
+e quattrocentonovantasette millesimi
+
+## nl_tq498 | lead | normal
+e quattrocentonovantotto millesimi
+
+## nl_tq499 | lead | normal
+e quattrocentonovantanove millesimi
+
+## nl_tq500 | lead | normal
+e cinquecento millesimi
+
+## nl_tq501 | lead | normal
+e cinquecentouno millesimi
+
+## nl_tq502 | lead | normal
+e cinquecentodue millesimi
+
+## nl_tq503 | lead | normal
+e cinquecentotre millesimi
+
+## nl_tq504 | lead | normal
+e cinquecentoquattro millesimi
+
+## nl_tq505 | lead | normal
+e cinquecentocinque millesimi
+
+## nl_tq506 | lead | normal
+e cinquecentosei millesimi
+
+## nl_tq507 | lead | normal
+e cinquecentosette millesimi
+
+## nl_tq508 | lead | normal
+e cinquecentotto millesimi
+
+## nl_tq509 | lead | normal
+e cinquecentonove millesimi
+
+## nl_tq510 | lead | normal
+e cinquecentodieci millesimi
+
+## nl_tq511 | lead | normal
+e cinquecentoundici millesimi
+
+## nl_tq512 | lead | normal
+e cinquecentododici millesimi
+
+## nl_tq513 | lead | normal
+e cinquecentotredici millesimi
+
+## nl_tq514 | lead | normal
+e cinquecentoquattordici millesimi
+
+## nl_tq515 | lead | normal
+e cinquecentoquindici millesimi
+
+## nl_tq516 | lead | normal
+e cinquecentosedici millesimi
+
+## nl_tq517 | lead | normal
+e cinquecentodiciassette millesimi
+
+## nl_tq518 | lead | normal
+e cinquecentodiciotto millesimi
+
+## nl_tq519 | lead | normal
+e cinquecentodiciannove millesimi
+
+## nl_tq520 | lead | normal
+e cinquecentoventi millesimi
+
+## nl_tq521 | lead | normal
+e cinquecentoventuno millesimi
+
+## nl_tq522 | lead | normal
+e cinquecentoventidue millesimi
+
+## nl_tq523 | lead | normal
+e cinquecentoventitré millesimi
+
+## nl_tq524 | lead | normal
+e cinquecentoventiquattro millesimi
+
+## nl_tq525 | lead | normal
+e cinquecentoventicinque millesimi
+
+## nl_tq526 | lead | normal
+e cinquecentoventisei millesimi
+
+## nl_tq527 | lead | normal
+e cinquecentoventisette millesimi
+
+## nl_tq528 | lead | normal
+e cinquecentoventotto millesimi
+
+## nl_tq529 | lead | normal
+e cinquecentoventinove millesimi
+
+## nl_tq530 | lead | normal
+e cinquecentotrenta millesimi
+
+## nl_tq531 | lead | normal
+e cinquecentotrentuno millesimi
+
+## nl_tq532 | lead | normal
+e cinquecentotrentadue millesimi
+
+## nl_tq533 | lead | normal
+e cinquecentotrentatré millesimi
+
+## nl_tq534 | lead | normal
+e cinquecentotrentaquattro millesimi
+
+## nl_tq535 | lead | normal
+e cinquecentotrentacinque millesimi
+
+## nl_tq536 | lead | normal
+e cinquecentotrentasei millesimi
+
+## nl_tq537 | lead | normal
+e cinquecentotrentasette millesimi
+
+## nl_tq538 | lead | normal
+e cinquecentotrentotto millesimi
+
+## nl_tq539 | lead | normal
+e cinquecentotrentanove millesimi
+
+## nl_tq540 | lead | normal
+e cinquecentoquaranta millesimi
+
+## nl_tq541 | lead | normal
+e cinquecentoquarantuno millesimi
+
+## nl_tq542 | lead | normal
+e cinquecentoquarantadue millesimi
+
+## nl_tq543 | lead | normal
+e cinquecentoquarantatré millesimi
+
+## nl_tq544 | lead | normal
+e cinquecentoquarantaquattro millesimi
+
+## nl_tq545 | lead | normal
+e cinquecentoquarantacinque millesimi
+
+## nl_tq546 | lead | normal
+e cinquecentoquarantasei millesimi
+
+## nl_tq547 | lead | normal
+e cinquecentoquarantasette millesimi
+
+## nl_tq548 | lead | normal
+e cinquecentoquarantotto millesimi
+
+## nl_tq549 | lead | normal
+e cinquecentoquarantanove millesimi
+
+## nl_tq550 | lead | normal
+e cinquecentocinquanta millesimi
+
+## nl_tq551 | lead | normal
+e cinquecentocinquantuno millesimi
+
+## nl_tq552 | lead | normal
+e cinquecentocinquantadue millesimi
+
+## nl_tq553 | lead | normal
+e cinquecentocinquantatré millesimi
+
+## nl_tq554 | lead | normal
+e cinquecentocinquantaquattro millesimi
+
+## nl_tq555 | lead | normal
+e cinquecentocinquantacinque millesimi
+
+## nl_tq556 | lead | normal
+e cinquecentocinquantasei millesimi
+
+## nl_tq557 | lead | normal
+e cinquecentocinquantasette millesimi
+
+## nl_tq558 | lead | normal
+e cinquecentocinquantotto millesimi
+
+## nl_tq559 | lead | normal
+e cinquecentocinquantanove millesimi
+
+## nl_tq560 | lead | normal
+e cinquecentosessanta millesimi
+
+## nl_tq561 | lead | normal
+e cinquecentosessantuno millesimi
+
+## nl_tq562 | lead | normal
+e cinquecentosessantadue millesimi
+
+## nl_tq563 | lead | normal
+e cinquecentosessantatré millesimi
+
+## nl_tq564 | lead | normal
+e cinquecentosessantaquattro millesimi
+
+## nl_tq565 | lead | normal
+e cinquecentosessantacinque millesimi
+
+## nl_tq566 | lead | normal
+e cinquecentosessantasei millesimi
+
+## nl_tq567 | lead | normal
+e cinquecentosessantasette millesimi
+
+## nl_tq568 | lead | normal
+e cinquecentosessantotto millesimi
+
+## nl_tq569 | lead | normal
+e cinquecentosessantanove millesimi
+
+## nl_tq570 | lead | normal
+e cinquecentosettanta millesimi
+
+## nl_tq571 | lead | normal
+e cinquecentosettantuno millesimi
+
+## nl_tq572 | lead | normal
+e cinquecentosettantadue millesimi
+
+## nl_tq573 | lead | normal
+e cinquecentosettantatré millesimi
+
+## nl_tq574 | lead | normal
+e cinquecentosettantaquattro millesimi
+
+## nl_tq575 | lead | normal
+e cinquecentosettantacinque millesimi
+
+## nl_tq576 | lead | normal
+e cinquecentosettantasei millesimi
+
+## nl_tq577 | lead | normal
+e cinquecentosettantasette millesimi
+
+## nl_tq578 | lead | normal
+e cinquecentosettantotto millesimi
+
+## nl_tq579 | lead | normal
+e cinquecentosettantanove millesimi
+
+## nl_tq580 | lead | normal
+e cinquecentottanta millesimi
+
+## nl_tq581 | lead | normal
+e cinquecentottantuno millesimi
+
+## nl_tq582 | lead | normal
+e cinquecentottantadue millesimi
+
+## nl_tq583 | lead | normal
+e cinquecentottantatré millesimi
+
+## nl_tq584 | lead | normal
+e cinquecentottantaquattro millesimi
+
+## nl_tq585 | lead | normal
+e cinquecentottantacinque millesimi
+
+## nl_tq586 | lead | normal
+e cinquecentottantasei millesimi
+
+## nl_tq587 | lead | normal
+e cinquecentottantasette millesimi
+
+## nl_tq588 | lead | normal
+e cinquecentottantotto millesimi
+
+## nl_tq589 | lead | normal
+e cinquecentottantanove millesimi
+
+## nl_tq590 | lead | normal
+e cinquecentonovanta millesimi
+
+## nl_tq591 | lead | normal
+e cinquecentonovantuno millesimi
+
+## nl_tq592 | lead | normal
+e cinquecentonovantadue millesimi
+
+## nl_tq593 | lead | normal
+e cinquecentonovantatré millesimi
+
+## nl_tq594 | lead | normal
+e cinquecentonovantaquattro millesimi
+
+## nl_tq595 | lead | normal
+e cinquecentonovantacinque millesimi
+
+## nl_tq596 | lead | normal
+e cinquecentonovantasei millesimi
+
+## nl_tq597 | lead | normal
+e cinquecentonovantasette millesimi
+
+## nl_tq598 | lead | normal
+e cinquecentonovantotto millesimi
+
+## nl_tq599 | lead | normal
+e cinquecentonovantanove millesimi
+
+## nl_tq600 | lead | normal
+e seicento millesimi
+
+## nl_tq601 | lead | normal
+e seicentouno millesimi
+
+## nl_tq602 | lead | normal
+e seicentodue millesimi
+
+## nl_tq603 | lead | normal
+e seicentotre millesimi
+
+## nl_tq604 | lead | normal
+e seicentoquattro millesimi
+
+## nl_tq605 | lead | normal
+e seicentocinque millesimi
+
+## nl_tq606 | lead | normal
+e seicentosei millesimi
+
+## nl_tq607 | lead | normal
+e seicentosette millesimi
+
+## nl_tq608 | lead | normal
+e seicentotto millesimi
+
+## nl_tq609 | lead | normal
+e seicentonove millesimi
+
+## nl_tq610 | lead | normal
+e seicentodieci millesimi
+
+## nl_tq611 | lead | normal
+e seicentoundici millesimi
+
+## nl_tq612 | lead | normal
+e seicentododici millesimi
+
+## nl_tq613 | lead | normal
+e seicentotredici millesimi
+
+## nl_tq614 | lead | normal
+e seicentoquattordici millesimi
+
+## nl_tq615 | lead | normal
+e seicentoquindici millesimi
+
+## nl_tq616 | lead | normal
+e seicentosedici millesimi
+
+## nl_tq617 | lead | normal
+e seicentodiciassette millesimi
+
+## nl_tq618 | lead | normal
+e seicentodiciotto millesimi
+
+## nl_tq619 | lead | normal
+e seicentodiciannove millesimi
+
+## nl_tq620 | lead | normal
+e seicentoventi millesimi
+
+## nl_tq621 | lead | normal
+e seicentoventuno millesimi
+
+## nl_tq622 | lead | normal
+e seicentoventidue millesimi
+
+## nl_tq623 | lead | normal
+e seicentoventitré millesimi
+
+## nl_tq624 | lead | normal
+e seicentoventiquattro millesimi
+
+## nl_tq625 | lead | normal
+e seicentoventicinque millesimi
+
+## nl_tq626 | lead | normal
+e seicentoventisei millesimi
+
+## nl_tq627 | lead | normal
+e seicentoventisette millesimi
+
+## nl_tq628 | lead | normal
+e seicentoventotto millesimi
+
+## nl_tq629 | lead | normal
+e seicentoventinove millesimi
+
+## nl_tq630 | lead | normal
+e seicentotrenta millesimi
+
+## nl_tq631 | lead | normal
+e seicentotrentuno millesimi
+
+## nl_tq632 | lead | normal
+e seicentotrentadue millesimi
+
+## nl_tq633 | lead | normal
+e seicentotrentatré millesimi
+
+## nl_tq634 | lead | normal
+e seicentotrentaquattro millesimi
+
+## nl_tq635 | lead | normal
+e seicentotrentacinque millesimi
+
+## nl_tq636 | lead | normal
+e seicentotrentasei millesimi
+
+## nl_tq637 | lead | normal
+e seicentotrentasette millesimi
+
+## nl_tq638 | lead | normal
+e seicentotrentotto millesimi
+
+## nl_tq639 | lead | normal
+e seicentotrentanove millesimi
+
+## nl_tq640 | lead | normal
+e seicentoquaranta millesimi
+
+## nl_tq641 | lead | normal
+e seicentoquarantuno millesimi
+
+## nl_tq642 | lead | normal
+e seicentoquarantadue millesimi
+
+## nl_tq643 | lead | normal
+e seicentoquarantatré millesimi
+
+## nl_tq644 | lead | normal
+e seicentoquarantaquattro millesimi
+
+## nl_tq645 | lead | normal
+e seicentoquarantacinque millesimi
+
+## nl_tq646 | lead | normal
+e seicentoquarantasei millesimi
+
+## nl_tq647 | lead | normal
+e seicentoquarantasette millesimi
+
+## nl_tq648 | lead | normal
+e seicentoquarantotto millesimi
+
+## nl_tq649 | lead | normal
+e seicentoquarantanove millesimi
+
+## nl_tq650 | lead | normal
+e seicentocinquanta millesimi
+
+## nl_tq651 | lead | normal
+e seicentocinquantuno millesimi
+
+## nl_tq652 | lead | normal
+e seicentocinquantadue millesimi
+
+## nl_tq653 | lead | normal
+e seicentocinquantatré millesimi
+
+## nl_tq654 | lead | normal
+e seicentocinquantaquattro millesimi
+
+## nl_tq655 | lead | normal
+e seicentocinquantacinque millesimi
+
+## nl_tq656 | lead | normal
+e seicentocinquantasei millesimi
+
+## nl_tq657 | lead | normal
+e seicentocinquantasette millesimi
+
+## nl_tq658 | lead | normal
+e seicentocinquantotto millesimi
+
+## nl_tq659 | lead | normal
+e seicentocinquantanove millesimi
+
+## nl_tq660 | lead | normal
+e seicentosessanta millesimi
+
+## nl_tq661 | lead | normal
+e seicentosessantuno millesimi
+
+## nl_tq662 | lead | normal
+e seicentosessantadue millesimi
+
+## nl_tq663 | lead | normal
+e seicentosessantatré millesimi
+
+## nl_tq664 | lead | normal
+e seicentosessantaquattro millesimi
+
+## nl_tq665 | lead | normal
+e seicentosessantacinque millesimi
+
+## nl_tq666 | lead | normal
+e seicentosessantasei millesimi
+
+## nl_tq667 | lead | normal
+e seicentosessantasette millesimi
+
+## nl_tq668 | lead | normal
+e seicentosessantotto millesimi
+
+## nl_tq669 | lead | normal
+e seicentosessantanove millesimi
+
+## nl_tq670 | lead | normal
+e seicentosettanta millesimi
+
+## nl_tq671 | lead | normal
+e seicentosettantuno millesimi
+
+## nl_tq672 | lead | normal
+e seicentosettantadue millesimi
+
+## nl_tq673 | lead | normal
+e seicentosettantatré millesimi
+
+## nl_tq674 | lead | normal
+e seicentosettantaquattro millesimi
+
+## nl_tq675 | lead | normal
+e seicentosettantacinque millesimi
+
+## nl_tq676 | lead | normal
+e seicentosettantasei millesimi
+
+## nl_tq677 | lead | normal
+e seicentosettantasette millesimi
+
+## nl_tq678 | lead | normal
+e seicentosettantotto millesimi
+
+## nl_tq679 | lead | normal
+e seicentosettantanove millesimi
+
+## nl_tq680 | lead | normal
+e seicentottanta millesimi
+
+## nl_tq681 | lead | normal
+e seicentottantuno millesimi
+
+## nl_tq682 | lead | normal
+e seicentottantadue millesimi
+
+## nl_tq683 | lead | normal
+e seicentottantatré millesimi
+
+## nl_tq684 | lead | normal
+e seicentottantaquattro millesimi
+
+## nl_tq685 | lead | normal
+e seicentottantacinque millesimi
+
+## nl_tq686 | lead | normal
+e seicentottantasei millesimi
+
+## nl_tq687 | lead | normal
+e seicentottantasette millesimi
+
+## nl_tq688 | lead | normal
+e seicentottantotto millesimi
+
+## nl_tq689 | lead | normal
+e seicentottantanove millesimi
+
+## nl_tq690 | lead | normal
+e seicentonovanta millesimi
+
+## nl_tq691 | lead | normal
+e seicentonovantuno millesimi
+
+## nl_tq692 | lead | normal
+e seicentonovantadue millesimi
+
+## nl_tq693 | lead | normal
+e seicentonovantatré millesimi
+
+## nl_tq694 | lead | normal
+e seicentonovantaquattro millesimi
+
+## nl_tq695 | lead | normal
+e seicentonovantacinque millesimi
+
+## nl_tq696 | lead | normal
+e seicentonovantasei millesimi
+
+## nl_tq697 | lead | normal
+e seicentonovantasette millesimi
+
+## nl_tq698 | lead | normal
+e seicentonovantotto millesimi
+
+## nl_tq699 | lead | normal
+e seicentonovantanove millesimi
+
+## nl_tq700 | lead | normal
+e settecento millesimi
+
+## nl_tq701 | lead | normal
+e settecentouno millesimi
+
+## nl_tq702 | lead | normal
+e settecentodue millesimi
+
+## nl_tq703 | lead | normal
+e settecentotre millesimi
+
+## nl_tq704 | lead | normal
+e settecentoquattro millesimi
+
+## nl_tq705 | lead | normal
+e settecentocinque millesimi
+
+## nl_tq706 | lead | normal
+e settecentosei millesimi
+
+## nl_tq707 | lead | normal
+e settecentosette millesimi
+
+## nl_tq708 | lead | normal
+e settecentotto millesimi
+
+## nl_tq709 | lead | normal
+e settecentonove millesimi
+
+## nl_tq710 | lead | normal
+e settecentodieci millesimi
+
+## nl_tq711 | lead | normal
+e settecentoundici millesimi
+
+## nl_tq712 | lead | normal
+e settecentododici millesimi
+
+## nl_tq713 | lead | normal
+e settecentotredici millesimi
+
+## nl_tq714 | lead | normal
+e settecentoquattordici millesimi
+
+## nl_tq715 | lead | normal
+e settecentoquindici millesimi
+
+## nl_tq716 | lead | normal
+e settecentosedici millesimi
+
+## nl_tq717 | lead | normal
+e settecentodiciassette millesimi
+
+## nl_tq718 | lead | normal
+e settecentodiciotto millesimi
+
+## nl_tq719 | lead | normal
+e settecentodiciannove millesimi
+
+## nl_tq720 | lead | normal
+e settecentoventi millesimi
+
+## nl_tq721 | lead | normal
+e settecentoventuno millesimi
+
+## nl_tq722 | lead | normal
+e settecentoventidue millesimi
+
+## nl_tq723 | lead | normal
+e settecentoventitré millesimi
+
+## nl_tq724 | lead | normal
+e settecentoventiquattro millesimi
+
+## nl_tq725 | lead | normal
+e settecentoventicinque millesimi
+
+## nl_tq726 | lead | normal
+e settecentoventisei millesimi
+
+## nl_tq727 | lead | normal
+e settecentoventisette millesimi
+
+## nl_tq728 | lead | normal
+e settecentoventotto millesimi
+
+## nl_tq729 | lead | normal
+e settecentoventinove millesimi
+
+## nl_tq730 | lead | normal
+e settecentotrenta millesimi
+
+## nl_tq731 | lead | normal
+e settecentotrentuno millesimi
+
+## nl_tq732 | lead | normal
+e settecentotrentadue millesimi
+
+## nl_tq733 | lead | normal
+e settecentotrentatré millesimi
+
+## nl_tq734 | lead | normal
+e settecentotrentaquattro millesimi
+
+## nl_tq735 | lead | normal
+e settecentotrentacinque millesimi
+
+## nl_tq736 | lead | normal
+e settecentotrentasei millesimi
+
+## nl_tq737 | lead | normal
+e settecentotrentasette millesimi
+
+## nl_tq738 | lead | normal
+e settecentotrentotto millesimi
+
+## nl_tq739 | lead | normal
+e settecentotrentanove millesimi
+
+## nl_tq740 | lead | normal
+e settecentoquaranta millesimi
+
+## nl_tq741 | lead | normal
+e settecentoquarantuno millesimi
+
+## nl_tq742 | lead | normal
+e settecentoquarantadue millesimi
+
+## nl_tq743 | lead | normal
+e settecentoquarantatré millesimi
+
+## nl_tq744 | lead | normal
+e settecentoquarantaquattro millesimi
+
+## nl_tq745 | lead | normal
+e settecentoquarantacinque millesimi
+
+## nl_tq746 | lead | normal
+e settecentoquarantasei millesimi
+
+## nl_tq747 | lead | normal
+e settecentoquarantasette millesimi
+
+## nl_tq748 | lead | normal
+e settecentoquarantotto millesimi
+
+## nl_tq749 | lead | normal
+e settecentoquarantanove millesimi
+
+## nl_tq750 | lead | normal
+e settecentocinquanta millesimi
+
+## nl_tq751 | lead | normal
+e settecentocinquantuno millesimi
+
+## nl_tq752 | lead | normal
+e settecentocinquantadue millesimi
+
+## nl_tq753 | lead | normal
+e settecentocinquantatré millesimi
+
+## nl_tq754 | lead | normal
+e settecentocinquantaquattro millesimi
+
+## nl_tq755 | lead | normal
+e settecentocinquantacinque millesimi
+
+## nl_tq756 | lead | normal
+e settecentocinquantasei millesimi
+
+## nl_tq757 | lead | normal
+e settecentocinquantasette millesimi
+
+## nl_tq758 | lead | normal
+e settecentocinquantotto millesimi
+
+## nl_tq759 | lead | normal
+e settecentocinquantanove millesimi
+
+## nl_tq760 | lead | normal
+e settecentosessanta millesimi
+
+## nl_tq761 | lead | normal
+e settecentosessantuno millesimi
+
+## nl_tq762 | lead | normal
+e settecentosessantadue millesimi
+
+## nl_tq763 | lead | normal
+e settecentosessantatré millesimi
+
+## nl_tq764 | lead | normal
+e settecentosessantaquattro millesimi
+
+## nl_tq765 | lead | normal
+e settecentosessantacinque millesimi
+
+## nl_tq766 | lead | normal
+e settecentosessantasei millesimi
+
+## nl_tq767 | lead | normal
+e settecentosessantasette millesimi
+
+## nl_tq768 | lead | normal
+e settecentosessantotto millesimi
+
+## nl_tq769 | lead | normal
+e settecentosessantanove millesimi
+
+## nl_tq770 | lead | normal
+e settecentosettanta millesimi
+
+## nl_tq771 | lead | normal
+e settecentosettantuno millesimi
+
+## nl_tq772 | lead | normal
+e settecentosettantadue millesimi
+
+## nl_tq773 | lead | normal
+e settecentosettantatré millesimi
+
+## nl_tq774 | lead | normal
+e settecentosettantaquattro millesimi
+
+## nl_tq775 | lead | normal
+e settecentosettantacinque millesimi
+
+## nl_tq776 | lead | normal
+e settecentosettantasei millesimi
+
+## nl_tq777 | lead | normal
+e settecentosettantasette millesimi
+
+## nl_tq778 | lead | normal
+e settecentosettantotto millesimi
+
+## nl_tq779 | lead | normal
+e settecentosettantanove millesimi
+
+## nl_tq780 | lead | normal
+e settecentottanta millesimi
+
+## nl_tq781 | lead | normal
+e settecentottantuno millesimi
+
+## nl_tq782 | lead | normal
+e settecentottantadue millesimi
+
+## nl_tq783 | lead | normal
+e settecentottantatré millesimi
+
+## nl_tq784 | lead | normal
+e settecentottantaquattro millesimi
+
+## nl_tq785 | lead | normal
+e settecentottantacinque millesimi
+
+## nl_tq786 | lead | normal
+e settecentottantasei millesimi
+
+## nl_tq787 | lead | normal
+e settecentottantasette millesimi
+
+## nl_tq788 | lead | normal
+e settecentottantotto millesimi
+
+## nl_tq789 | lead | normal
+e settecentottantanove millesimi
+
+## nl_tq790 | lead | normal
+e settecentonovanta millesimi
+
+## nl_tq791 | lead | normal
+e settecentonovantuno millesimi
+
+## nl_tq792 | lead | normal
+e settecentonovantadue millesimi
+
+## nl_tq793 | lead | normal
+e settecentonovantatré millesimi
+
+## nl_tq794 | lead | normal
+e settecentonovantaquattro millesimi
+
+## nl_tq795 | lead | normal
+e settecentonovantacinque millesimi
+
+## nl_tq796 | lead | normal
+e settecentonovantasei millesimi
+
+## nl_tq797 | lead | normal
+e settecentonovantasette millesimi
+
+## nl_tq798 | lead | normal
+e settecentonovantotto millesimi
+
+## nl_tq799 | lead | normal
+e settecentonovantanove millesimi
+
+## nl_tq800 | lead | normal
+e ottocento millesimi
+
+## nl_tq801 | lead | normal
+e ottocentouno millesimi
+
+## nl_tq802 | lead | normal
+e ottocentodue millesimi
+
+## nl_tq803 | lead | normal
+e ottocentotre millesimi
+
+## nl_tq804 | lead | normal
+e ottocentoquattro millesimi
+
+## nl_tq805 | lead | normal
+e ottocentocinque millesimi
+
+## nl_tq806 | lead | normal
+e ottocentosei millesimi
+
+## nl_tq807 | lead | normal
+e ottocentosette millesimi
+
+## nl_tq808 | lead | normal
+e ottocentotto millesimi
+
+## nl_tq809 | lead | normal
+e ottocentonove millesimi
+
+## nl_tq810 | lead | normal
+e ottocentodieci millesimi
+
+## nl_tq811 | lead | normal
+e ottocentoundici millesimi
+
+## nl_tq812 | lead | normal
+e ottocentododici millesimi
+
+## nl_tq813 | lead | normal
+e ottocentotredici millesimi
+
+## nl_tq814 | lead | normal
+e ottocentoquattordici millesimi
+
+## nl_tq815 | lead | normal
+e ottocentoquindici millesimi
+
+## nl_tq816 | lead | normal
+e ottocentosedici millesimi
+
+## nl_tq817 | lead | normal
+e ottocentodiciassette millesimi
+
+## nl_tq818 | lead | normal
+e ottocentodiciotto millesimi
+
+## nl_tq819 | lead | normal
+e ottocentodiciannove millesimi
+
+## nl_tq820 | lead | normal
+e ottocentoventi millesimi
+
+## nl_tq821 | lead | normal
+e ottocentoventuno millesimi
+
+## nl_tq822 | lead | normal
+e ottocentoventidue millesimi
+
+## nl_tq823 | lead | normal
+e ottocentoventitré millesimi
+
+## nl_tq824 | lead | normal
+e ottocentoventiquattro millesimi
+
+## nl_tq825 | lead | normal
+e ottocentoventicinque millesimi
+
+## nl_tq826 | lead | normal
+e ottocentoventisei millesimi
+
+## nl_tq827 | lead | normal
+e ottocentoventisette millesimi
+
+## nl_tq828 | lead | normal
+e ottocentoventotto millesimi
+
+## nl_tq829 | lead | normal
+e ottocentoventinove millesimi
+
+## nl_tq830 | lead | normal
+e ottocentotrenta millesimi
+
+## nl_tq831 | lead | normal
+e ottocentotrentuno millesimi
+
+## nl_tq832 | lead | normal
+e ottocentotrentadue millesimi
+
+## nl_tq833 | lead | normal
+e ottocentotrentatré millesimi
+
+## nl_tq834 | lead | normal
+e ottocentotrentaquattro millesimi
+
+## nl_tq835 | lead | normal
+e ottocentotrentacinque millesimi
+
+## nl_tq836 | lead | normal
+e ottocentotrentasei millesimi
+
+## nl_tq837 | lead | normal
+e ottocentotrentasette millesimi
+
+## nl_tq838 | lead | normal
+e ottocentotrentotto millesimi
+
+## nl_tq839 | lead | normal
+e ottocentotrentanove millesimi
+
+## nl_tq840 | lead | normal
+e ottocentoquaranta millesimi
+
+## nl_tq841 | lead | normal
+e ottocentoquarantuno millesimi
+
+## nl_tq842 | lead | normal
+e ottocentoquarantadue millesimi
+
+## nl_tq843 | lead | normal
+e ottocentoquarantatré millesimi
+
+## nl_tq844 | lead | normal
+e ottocentoquarantaquattro millesimi
+
+## nl_tq845 | lead | normal
+e ottocentoquarantacinque millesimi
+
+## nl_tq846 | lead | normal
+e ottocentoquarantasei millesimi
+
+## nl_tq847 | lead | normal
+e ottocentoquarantasette millesimi
+
+## nl_tq848 | lead | normal
+e ottocentoquarantotto millesimi
+
+## nl_tq849 | lead | normal
+e ottocentoquarantanove millesimi
+
+## nl_tq850 | lead | normal
+e ottocentocinquanta millesimi
+
+## nl_tq851 | lead | normal
+e ottocentocinquantuno millesimi
+
+## nl_tq852 | lead | normal
+e ottocentocinquantadue millesimi
+
+## nl_tq853 | lead | normal
+e ottocentocinquantatré millesimi
+
+## nl_tq854 | lead | normal
+e ottocentocinquantaquattro millesimi
+
+## nl_tq855 | lead | normal
+e ottocentocinquantacinque millesimi
+
+## nl_tq856 | lead | normal
+e ottocentocinquantasei millesimi
+
+## nl_tq857 | lead | normal
+e ottocentocinquantasette millesimi
+
+## nl_tq858 | lead | normal
+e ottocentocinquantotto millesimi
+
+## nl_tq859 | lead | normal
+e ottocentocinquantanove millesimi
+
+## nl_tq860 | lead | normal
+e ottocentosessanta millesimi
+
+## nl_tq861 | lead | normal
+e ottocentosessantuno millesimi
+
+## nl_tq862 | lead | normal
+e ottocentosessantadue millesimi
+
+## nl_tq863 | lead | normal
+e ottocentosessantatré millesimi
+
+## nl_tq864 | lead | normal
+e ottocentosessantaquattro millesimi
+
+## nl_tq865 | lead | normal
+e ottocentosessantacinque millesimi
+
+## nl_tq866 | lead | normal
+e ottocentosessantasei millesimi
+
+## nl_tq867 | lead | normal
+e ottocentosessantasette millesimi
+
+## nl_tq868 | lead | normal
+e ottocentosessantotto millesimi
+
+## nl_tq869 | lead | normal
+e ottocentosessantanove millesimi
+
+## nl_tq870 | lead | normal
+e ottocentosettanta millesimi
+
+## nl_tq871 | lead | normal
+e ottocentosettantuno millesimi
+
+## nl_tq872 | lead | normal
+e ottocentosettantadue millesimi
+
+## nl_tq873 | lead | normal
+e ottocentosettantatré millesimi
+
+## nl_tq874 | lead | normal
+e ottocentosettantaquattro millesimi
+
+## nl_tq875 | lead | normal
+e ottocentosettantacinque millesimi
+
+## nl_tq876 | lead | normal
+e ottocentosettantasei millesimi
+
+## nl_tq877 | lead | normal
+e ottocentosettantasette millesimi
+
+## nl_tq878 | lead | normal
+e ottocentosettantotto millesimi
+
+## nl_tq879 | lead | normal
+e ottocentosettantanove millesimi
+
+## nl_tq880 | lead | normal
+e ottocentottanta millesimi
+
+## nl_tq881 | lead | normal
+e ottocentottantuno millesimi
+
+## nl_tq882 | lead | normal
+e ottocentottantadue millesimi
+
+## nl_tq883 | lead | normal
+e ottocentottantatré millesimi
+
+## nl_tq884 | lead | normal
+e ottocentottantaquattro millesimi
+
+## nl_tq885 | lead | normal
+e ottocentottantacinque millesimi
+
+## nl_tq886 | lead | normal
+e ottocentottantasei millesimi
+
+## nl_tq887 | lead | normal
+e ottocentottantasette millesimi
+
+## nl_tq888 | lead | normal
+e ottocentottantotto millesimi
+
+## nl_tq889 | lead | normal
+e ottocentottantanove millesimi
+
+## nl_tq890 | lead | normal
+e ottocentonovanta millesimi
+
+## nl_tq891 | lead | normal
+e ottocentonovantuno millesimi
+
+## nl_tq892 | lead | normal
+e ottocentonovantadue millesimi
+
+## nl_tq893 | lead | normal
+e ottocentonovantatré millesimi
+
+## nl_tq894 | lead | normal
+e ottocentonovantaquattro millesimi
+
+## nl_tq895 | lead | normal
+e ottocentonovantacinque millesimi
+
+## nl_tq896 | lead | normal
+e ottocentonovantasei millesimi
+
+## nl_tq897 | lead | normal
+e ottocentonovantasette millesimi
+
+## nl_tq898 | lead | normal
+e ottocentonovantotto millesimi
+
+## nl_tq899 | lead | normal
+e ottocentonovantanove millesimi
+
+## nl_tq900 | lead | normal
+e novecento millesimi
+
+## nl_tq901 | lead | normal
+e novecentouno millesimi
+
+## nl_tq902 | lead | normal
+e novecentodue millesimi
+
+## nl_tq903 | lead | normal
+e novecentotre millesimi
+
+## nl_tq904 | lead | normal
+e novecentoquattro millesimi
+
+## nl_tq905 | lead | normal
+e novecentocinque millesimi
+
+## nl_tq906 | lead | normal
+e novecentosei millesimi
+
+## nl_tq907 | lead | normal
+e novecentosette millesimi
+
+## nl_tq908 | lead | normal
+e novecentotto millesimi
+
+## nl_tq909 | lead | normal
+e novecentonove millesimi
+
+## nl_tq910 | lead | normal
+e novecentodieci millesimi
+
+## nl_tq911 | lead | normal
+e novecentoundici millesimi
+
+## nl_tq912 | lead | normal
+e novecentododici millesimi
+
+## nl_tq913 | lead | normal
+e novecentotredici millesimi
+
+## nl_tq914 | lead | normal
+e novecentoquattordici millesimi
+
+## nl_tq915 | lead | normal
+e novecentoquindici millesimi
+
+## nl_tq916 | lead | normal
+e novecentosedici millesimi
+
+## nl_tq917 | lead | normal
+e novecentodiciassette millesimi
+
+## nl_tq918 | lead | normal
+e novecentodiciotto millesimi
+
+## nl_tq919 | lead | normal
+e novecentodiciannove millesimi
+
+## nl_tq920 | lead | normal
+e novecentoventi millesimi
+
+## nl_tq921 | lead | normal
+e novecentoventuno millesimi
+
+## nl_tq922 | lead | normal
+e novecentoventidue millesimi
+
+## nl_tq923 | lead | normal
+e novecentoventitré millesimi
+
+## nl_tq924 | lead | normal
+e novecentoventiquattro millesimi
+
+## nl_tq925 | lead | normal
+e novecentoventicinque millesimi
+
+## nl_tq926 | lead | normal
+e novecentoventisei millesimi
+
+## nl_tq927 | lead | normal
+e novecentoventisette millesimi
+
+## nl_tq928 | lead | normal
+e novecentoventotto millesimi
+
+## nl_tq929 | lead | normal
+e novecentoventinove millesimi
+
+## nl_tq930 | lead | normal
+e novecentotrenta millesimi
+
+## nl_tq931 | lead | normal
+e novecentotrentuno millesimi
+
+## nl_tq932 | lead | normal
+e novecentotrentadue millesimi
+
+## nl_tq933 | lead | normal
+e novecentotrentatré millesimi
+
+## nl_tq934 | lead | normal
+e novecentotrentaquattro millesimi
+
+## nl_tq935 | lead | normal
+e novecentotrentacinque millesimi
+
+## nl_tq936 | lead | normal
+e novecentotrentasei millesimi
+
+## nl_tq937 | lead | normal
+e novecentotrentasette millesimi
+
+## nl_tq938 | lead | normal
+e novecentotrentotto millesimi
+
+## nl_tq939 | lead | normal
+e novecentotrentanove millesimi
+
+## nl_tq940 | lead | normal
+e novecentoquaranta millesimi
+
+## nl_tq941 | lead | normal
+e novecentoquarantuno millesimi
+
+## nl_tq942 | lead | normal
+e novecentoquarantadue millesimi
+
+## nl_tq943 | lead | normal
+e novecentoquarantatré millesimi
+
+## nl_tq944 | lead | normal
+e novecentoquarantaquattro millesimi
+
+## nl_tq945 | lead | normal
+e novecentoquarantacinque millesimi
+
+## nl_tq946 | lead | normal
+e novecentoquarantasei millesimi
+
+## nl_tq947 | lead | normal
+e novecentoquarantasette millesimi
+
+## nl_tq948 | lead | normal
+e novecentoquarantotto millesimi
+
+## nl_tq949 | lead | normal
+e novecentoquarantanove millesimi
+
+## nl_tq950 | lead | normal
+e novecentocinquanta millesimi
+
+## nl_tq951 | lead | normal
+e novecentocinquantuno millesimi
+
+## nl_tq952 | lead | normal
+e novecentocinquantadue millesimi
+
+## nl_tq953 | lead | normal
+e novecentocinquantatré millesimi
+
+## nl_tq954 | lead | normal
+e novecentocinquantaquattro millesimi
+
+## nl_tq955 | lead | normal
+e novecentocinquantacinque millesimi
+
+## nl_tq956 | lead | normal
+e novecentocinquantasei millesimi
+
+## nl_tq957 | lead | normal
+e novecentocinquantasette millesimi
+
+## nl_tq958 | lead | normal
+e novecentocinquantotto millesimi
+
+## nl_tq959 | lead | normal
+e novecentocinquantanove millesimi
+
+## nl_tq960 | lead | normal
+e novecentosessanta millesimi
+
+## nl_tq961 | lead | normal
+e novecentosessantuno millesimi
+
+## nl_tq962 | lead | normal
+e novecentosessantadue millesimi
+
+## nl_tq963 | lead | normal
+e novecentosessantatré millesimi
+
+## nl_tq964 | lead | normal
+e novecentosessantaquattro millesimi
+
+## nl_tq965 | lead | normal
+e novecentosessantacinque millesimi
+
+## nl_tq966 | lead | normal
+e novecentosessantasei millesimi
+
+## nl_tq967 | lead | normal
+e novecentosessantasette millesimi
+
+## nl_tq968 | lead | normal
+e novecentosessantotto millesimi
+
+## nl_tq969 | lead | normal
+e novecentosessantanove millesimi
+
+## nl_tq970 | lead | normal
+e novecentosettanta millesimi
+
+## nl_tq971 | lead | normal
+e novecentosettantuno millesimi
+
+## nl_tq972 | lead | normal
+e novecentosettantadue millesimi
+
+## nl_tq973 | lead | normal
+e novecentosettantatré millesimi
+
+## nl_tq974 | lead | normal
+e novecentosettantaquattro millesimi
+
+## nl_tq975 | lead | normal
+e novecentosettantacinque millesimi
+
+## nl_tq976 | lead | normal
+e novecentosettantasei millesimi
+
+## nl_tq977 | lead | normal
+e novecentosettantasette millesimi
+
+## nl_tq978 | lead | normal
+e novecentosettantotto millesimi
+
+## nl_tq979 | lead | normal
+e novecentosettantanove millesimi
+
+## nl_tq980 | lead | normal
+e novecentottanta millesimi
+
+## nl_tq981 | lead | normal
+e novecentottantuno millesimi
+
+## nl_tq982 | lead | normal
+e novecentottantadue millesimi
+
+## nl_tq983 | lead | normal
+e novecentottantatré millesimi
+
+## nl_tq984 | lead | normal
+e novecentottantaquattro millesimi
+
+## nl_tq985 | lead | normal
+e novecentottantacinque millesimi
+
+## nl_tq986 | lead | normal
+e novecentottantasei millesimi
+
+## nl_tq987 | lead | normal
+e novecentottantasette millesimi
+
+## nl_tq988 | lead | normal
+e novecentottantotto millesimi
+
+## nl_tq989 | lead | normal
+e novecentottantanove millesimi
+
+## nl_tq990 | lead | normal
+e novecentonovanta millesimi
+
+## nl_tq991 | lead | normal
+e novecentonovantuno millesimi
+
+## nl_tq992 | lead | normal
+e novecentonovantadue millesimi
+
+## nl_tq993 | lead | normal
+e novecentonovantatré millesimi
+
+## nl_tq994 | lead | normal
+e novecentonovantaquattro millesimi
+
+## nl_tq995 | lead | normal
+e novecentonovantacinque millesimi
+
+## nl_tq996 | lead | normal
+e novecentonovantasei millesimi
+
+## nl_tq997 | lead | normal
+e novecentonovantasette millesimi
+
+## nl_tq998 | lead | normal
+e novecentonovantotto millesimi
+
+## nl_tq999 | lead | normal
+e novecentonovantanove millesimi
+
+## nl_gh1 | lead | normal
+un centesimo
+
+## nc_gh1 | colour | normal
+un centesimo
+
+## nl_gh2 | lead | normal
+due centesimi
+
+## nc_gh2 | colour | normal
+due centesimi
+
+## nl_gh3 | lead | normal
+tre centesimi
+
+## nc_gh3 | colour | normal
+tre centesimi
+
+## nl_gh4 | lead | normal
+quattro centesimi
+
+## nc_gh4 | colour | normal
+quattro centesimi
+
+## nl_gh5 | lead | normal
+cinque centesimi
+
+## nc_gh5 | colour | normal
+cinque centesimi
+
+## nl_gh6 | lead | normal
+sei centesimi
+
+## nc_gh6 | colour | normal
+sei centesimi
+
+## nl_gh7 | lead | normal
+sette centesimi
+
+## nc_gh7 | colour | normal
+sette centesimi
+
+## nl_gh8 | lead | normal
+otto centesimi
+
+## nc_gh8 | colour | normal
+otto centesimi
+
+## nl_gh9 | lead | normal
+nove centesimi
+
+## nc_gh9 | colour | normal
+nove centesimi
+
+## nl_gt1 | lead | normal
+un decimo
+
+## nc_gt1 | colour | normal
+un decimo
+
+## nl_gt2 | lead | normal
+due decimi
+
+## nc_gt2 | colour | normal
+due decimi
+
+## nl_gt3 | lead | normal
+tre decimi
+
+## nc_gt3 | colour | normal
+tre decimi
+
+## nl_gt4 | lead | normal
+quattro decimi
+
+## nc_gt4 | colour | normal
+quattro decimi
+
+## nl_gt5 | lead | normal
+cinque decimi
+
+## nc_gt5 | colour | normal
+cinque decimi
+
+## nl_gt6 | lead | normal
+sei decimi
+
+## nc_gt6 | colour | normal
+sei decimi
+
+## nl_gt7 | lead | normal
+sette decimi
+
+## nc_gt7 | colour | normal
+sette decimi
+
+## nl_gt8 | lead | normal
+otto decimi
+
+## nc_gt8 | colour | normal
+otto decimi
+
+## nl_gt9 | lead | normal
+nove decimi
+
+## nc_gt9 | colour | normal
+nove decimi
+
+## nl_gs1_1 | lead | normal
+un secondo e un decimo
+
+## nc_gs1_1 | colour | normal
+un secondo e un decimo
+
+## nl_gs1_2 | lead | normal
+un secondo e due decimi
+
+## nc_gs1_2 | colour | normal
+un secondo e due decimi
+
+## nl_gs1_3 | lead | normal
+un secondo e tre decimi
+
+## nc_gs1_3 | colour | normal
+un secondo e tre decimi
+
+## nl_gs1_4 | lead | normal
+un secondo e quattro decimi
+
+## nc_gs1_4 | colour | normal
+un secondo e quattro decimi
+
+## nl_gs1_5 | lead | normal
+un secondo e mezzo
+
+## nc_gs1_5 | colour | normal
+un secondo e mezzo
+
+## nl_gs1_6 | lead | normal
+un secondo e sei decimi
+
+## nc_gs1_6 | colour | normal
+un secondo e sei decimi
+
+## nl_gs1_7 | lead | normal
+un secondo e sette decimi
+
+## nc_gs1_7 | colour | normal
+un secondo e sette decimi
+
+## nl_gs1_8 | lead | normal
+un secondo e otto decimi
+
+## nc_gs1_8 | colour | normal
+un secondo e otto decimi
+
+## nl_gs1_9 | lead | normal
+un secondo e nove decimi
+
+## nc_gs1_9 | colour | normal
+un secondo e nove decimi
+
+## nl_gs2_1 | lead | normal
+due secondi e un decimo
+
+## nc_gs2_1 | colour | normal
+due secondi e un decimo
+
+## nl_gs2_2 | lead | normal
+due secondi e due decimi
+
+## nc_gs2_2 | colour | normal
+due secondi e due decimi
+
+## nl_gs2_3 | lead | normal
+due secondi e tre decimi
+
+## nc_gs2_3 | colour | normal
+due secondi e tre decimi
+
+## nl_gs2_4 | lead | normal
+due secondi e quattro decimi
+
+## nc_gs2_4 | colour | normal
+due secondi e quattro decimi
+
+## nl_gs2_5 | lead | normal
+due secondi e cinque decimi
+
+## nc_gs2_5 | colour | normal
+due secondi e cinque decimi
+
+## nl_gs2_6 | lead | normal
+due secondi e sei decimi
+
+## nc_gs2_6 | colour | normal
+due secondi e sei decimi
+
+## nl_gs2_7 | lead | normal
+due secondi e sette decimi
+
+## nc_gs2_7 | colour | normal
+due secondi e sette decimi
+
+## nl_gs2_8 | lead | normal
+due secondi e otto decimi
+
+## nc_gs2_8 | colour | normal
+due secondi e otto decimi
+
+## nl_gs2_9 | lead | normal
+due secondi e nove decimi
+
+## nc_gs2_9 | colour | normal
+due secondi e nove decimi
+
+## nl_gs3_1 | lead | normal
+tre secondi e un decimo
+
+## nc_gs3_1 | colour | normal
+tre secondi e un decimo
+
+## nl_gs3_2 | lead | normal
+tre secondi e due decimi
+
+## nc_gs3_2 | colour | normal
+tre secondi e due decimi
+
+## nl_gs3_3 | lead | normal
+tre secondi e tre decimi
+
+## nc_gs3_3 | colour | normal
+tre secondi e tre decimi
+
+## nl_gs3_4 | lead | normal
+tre secondi e quattro decimi
+
+## nc_gs3_4 | colour | normal
+tre secondi e quattro decimi
+
+## nl_gs3_5 | lead | normal
+tre secondi e cinque decimi
+
+## nc_gs3_5 | colour | normal
+tre secondi e cinque decimi
+
+## nl_gs3_6 | lead | normal
+tre secondi e sei decimi
+
+## nc_gs3_6 | colour | normal
+tre secondi e sei decimi
+
+## nl_gs3_7 | lead | normal
+tre secondi e sette decimi
+
+## nc_gs3_7 | colour | normal
+tre secondi e sette decimi
+
+## nl_gs3_8 | lead | normal
+tre secondi e otto decimi
+
+## nc_gs3_8 | colour | normal
+tre secondi e otto decimi
+
+## nl_gs3_9 | lead | normal
+tre secondi e nove decimi
+
+## nc_gs3_9 | colour | normal
+tre secondi e nove decimi
+
+## nl_gs4_1 | lead | normal
+quattro secondi e un decimo
+
+## nc_gs4_1 | colour | normal
+quattro secondi e un decimo
+
+## nl_gs4_2 | lead | normal
+quattro secondi e due decimi
+
+## nc_gs4_2 | colour | normal
+quattro secondi e due decimi
+
+## nl_gs4_3 | lead | normal
+quattro secondi e tre decimi
+
+## nc_gs4_3 | colour | normal
+quattro secondi e tre decimi
+
+## nl_gs4_4 | lead | normal
+quattro secondi e quattro decimi
+
+## nc_gs4_4 | colour | normal
+quattro secondi e quattro decimi
+
+## nl_gs4_5 | lead | normal
+quattro secondi e cinque decimi
+
+## nc_gs4_5 | colour | normal
+quattro secondi e cinque decimi
+
+## nl_gs4_6 | lead | normal
+quattro secondi e sei decimi
+
+## nc_gs4_6 | colour | normal
+quattro secondi e sei decimi
+
+## nl_gs4_7 | lead | normal
+quattro secondi e sette decimi
+
+## nc_gs4_7 | colour | normal
+quattro secondi e sette decimi
+
+## nl_gs4_8 | lead | normal
+quattro secondi e otto decimi
+
+## nc_gs4_8 | colour | normal
+quattro secondi e otto decimi
+
+## nl_gs4_9 | lead | normal
+quattro secondi e nove decimi
+
+## nc_gs4_9 | colour | normal
+quattro secondi e nove decimi
+
+## nl_gs5_1 | lead | normal
+cinque secondi e un decimo
+
+## nc_gs5_1 | colour | normal
+cinque secondi e un decimo
+
+## nl_gs5_2 | lead | normal
+cinque secondi e due decimi
+
+## nc_gs5_2 | colour | normal
+cinque secondi e due decimi
+
+## nl_gs5_3 | lead | normal
+cinque secondi e tre decimi
+
+## nc_gs5_3 | colour | normal
+cinque secondi e tre decimi
+
+## nl_gs5_4 | lead | normal
+cinque secondi e quattro decimi
+
+## nc_gs5_4 | colour | normal
+cinque secondi e quattro decimi
+
+## nl_gs5_5 | lead | normal
+cinque secondi e cinque decimi
+
+## nc_gs5_5 | colour | normal
+cinque secondi e cinque decimi
+
+## nl_gs5_6 | lead | normal
+cinque secondi e sei decimi
+
+## nc_gs5_6 | colour | normal
+cinque secondi e sei decimi
+
+## nl_gs5_7 | lead | normal
+cinque secondi e sette decimi
+
+## nc_gs5_7 | colour | normal
+cinque secondi e sette decimi
+
+## nl_gs5_8 | lead | normal
+cinque secondi e otto decimi
+
+## nc_gs5_8 | colour | normal
+cinque secondi e otto decimi
+
+## nl_gs5_9 | lead | normal
+cinque secondi e nove decimi
+
+## nc_gs5_9 | colour | normal
+cinque secondi e nove decimi
+
+## nl_gs6_1 | lead | normal
+sei secondi e un decimo
+
+## nc_gs6_1 | colour | normal
+sei secondi e un decimo
+
+## nl_gs6_2 | lead | normal
+sei secondi e due decimi
+
+## nc_gs6_2 | colour | normal
+sei secondi e due decimi
+
+## nl_gs6_3 | lead | normal
+sei secondi e tre decimi
+
+## nc_gs6_3 | colour | normal
+sei secondi e tre decimi
+
+## nl_gs6_4 | lead | normal
+sei secondi e quattro decimi
+
+## nc_gs6_4 | colour | normal
+sei secondi e quattro decimi
+
+## nl_gs6_5 | lead | normal
+sei secondi e cinque decimi
+
+## nc_gs6_5 | colour | normal
+sei secondi e cinque decimi
+
+## nl_gs6_6 | lead | normal
+sei secondi e sei decimi
+
+## nc_gs6_6 | colour | normal
+sei secondi e sei decimi
+
+## nl_gs6_7 | lead | normal
+sei secondi e sette decimi
+
+## nc_gs6_7 | colour | normal
+sei secondi e sette decimi
+
+## nl_gs6_8 | lead | normal
+sei secondi e otto decimi
+
+## nc_gs6_8 | colour | normal
+sei secondi e otto decimi
+
+## nl_gs6_9 | lead | normal
+sei secondi e nove decimi
+
+## nc_gs6_9 | colour | normal
+sei secondi e nove decimi
+
+## nl_gs7_1 | lead | normal
+sette secondi e un decimo
+
+## nc_gs7_1 | colour | normal
+sette secondi e un decimo
+
+## nl_gs7_2 | lead | normal
+sette secondi e due decimi
+
+## nc_gs7_2 | colour | normal
+sette secondi e due decimi
+
+## nl_gs7_3 | lead | normal
+sette secondi e tre decimi
+
+## nc_gs7_3 | colour | normal
+sette secondi e tre decimi
+
+## nl_gs7_4 | lead | normal
+sette secondi e quattro decimi
+
+## nc_gs7_4 | colour | normal
+sette secondi e quattro decimi
+
+## nl_gs7_5 | lead | normal
+sette secondi e cinque decimi
+
+## nc_gs7_5 | colour | normal
+sette secondi e cinque decimi
+
+## nl_gs7_6 | lead | normal
+sette secondi e sei decimi
+
+## nc_gs7_6 | colour | normal
+sette secondi e sei decimi
+
+## nl_gs7_7 | lead | normal
+sette secondi e sette decimi
+
+## nc_gs7_7 | colour | normal
+sette secondi e sette decimi
+
+## nl_gs7_8 | lead | normal
+sette secondi e otto decimi
+
+## nc_gs7_8 | colour | normal
+sette secondi e otto decimi
+
+## nl_gs7_9 | lead | normal
+sette secondi e nove decimi
+
+## nc_gs7_9 | colour | normal
+sette secondi e nove decimi
+
+## nl_gs8_1 | lead | normal
+otto secondi e un decimo
+
+## nc_gs8_1 | colour | normal
+otto secondi e un decimo
+
+## nl_gs8_2 | lead | normal
+otto secondi e due decimi
+
+## nc_gs8_2 | colour | normal
+otto secondi e due decimi
+
+## nl_gs8_3 | lead | normal
+otto secondi e tre decimi
+
+## nc_gs8_3 | colour | normal
+otto secondi e tre decimi
+
+## nl_gs8_4 | lead | normal
+otto secondi e quattro decimi
+
+## nc_gs8_4 | colour | normal
+otto secondi e quattro decimi
+
+## nl_gs8_5 | lead | normal
+otto secondi e cinque decimi
+
+## nc_gs8_5 | colour | normal
+otto secondi e cinque decimi
+
+## nl_gs8_6 | lead | normal
+otto secondi e sei decimi
+
+## nc_gs8_6 | colour | normal
+otto secondi e sei decimi
+
+## nl_gs8_7 | lead | normal
+otto secondi e sette decimi
+
+## nc_gs8_7 | colour | normal
+otto secondi e sette decimi
+
+## nl_gs8_8 | lead | normal
+otto secondi e otto decimi
+
+## nc_gs8_8 | colour | normal
+otto secondi e otto decimi
+
+## nl_gs8_9 | lead | normal
+otto secondi e nove decimi
+
+## nc_gs8_9 | colour | normal
+otto secondi e nove decimi
+
+## nl_gs9_1 | lead | normal
+nove secondi e un decimo
+
+## nc_gs9_1 | colour | normal
+nove secondi e un decimo
+
+## nl_gs9_2 | lead | normal
+nove secondi e due decimi
+
+## nc_gs9_2 | colour | normal
+nove secondi e due decimi
+
+## nl_gs9_3 | lead | normal
+nove secondi e tre decimi
+
+## nc_gs9_3 | colour | normal
+nove secondi e tre decimi
+
+## nl_gs9_4 | lead | normal
+nove secondi e quattro decimi
+
+## nc_gs9_4 | colour | normal
+nove secondi e quattro decimi
+
+## nl_gs9_5 | lead | normal
+nove secondi e cinque decimi
+
+## nc_gs9_5 | colour | normal
+nove secondi e cinque decimi
+
+## nl_gs9_6 | lead | normal
+nove secondi e sei decimi
+
+## nc_gs9_6 | colour | normal
+nove secondi e sei decimi
+
+## nl_gs9_7 | lead | normal
+nove secondi e sette decimi
+
+## nc_gs9_7 | colour | normal
+nove secondi e sette decimi
+
+## nl_gs9_8 | lead | normal
+nove secondi e otto decimi
+
+## nc_gs9_8 | colour | normal
+nove secondi e otto decimi
+
+## nl_gs9_9 | lead | normal
+nove secondi e nove decimi
+
+## nc_gs9_9 | colour | normal
+nove secondi e nove decimi
+
+## nl_gs1 | lead | normal
+un secondo
+
+## nc_gs1 | colour | normal
+un secondo
+
+## nl_gs2 | lead | normal
+due secondi
+
+## nc_gs2 | colour | normal
+due secondi
+
+## nl_gs3 | lead | normal
+tre secondi
+
+## nc_gs3 | colour | normal
+tre secondi
+
+## nl_gs4 | lead | normal
+quattro secondi
+
+## nc_gs4 | colour | normal
+quattro secondi
+
+## nl_gs5 | lead | normal
+cinque secondi
+
+## nc_gs5 | colour | normal
+cinque secondi
+
+## nl_gs6 | lead | normal
+sei secondi
+
+## nc_gs6 | colour | normal
+sei secondi
+
+## nl_gs7 | lead | normal
+sette secondi
+
+## nc_gs7 | colour | normal
+sette secondi
+
+## nl_gs8 | lead | normal
+otto secondi
+
+## nc_gs8 | colour | normal
+otto secondi
+
+## nl_gs9 | lead | normal
+nove secondi
+
+## nc_gs9 | colour | normal
+nove secondi
+
+## nl_gs10 | lead | normal
+dieci secondi
+
+## nc_gs10 | colour | normal
+dieci secondi
+
+## nl_gs11 | lead | normal
+undici secondi
+
+## nc_gs11 | colour | normal
+undici secondi
+
+## nl_gs12 | lead | normal
+dodici secondi
+
+## nc_gs12 | colour | normal
+dodici secondi
+
+## nl_gs13 | lead | normal
+tredici secondi
+
+## nc_gs13 | colour | normal
+tredici secondi
+
+## nl_gs14 | lead | normal
+quattordici secondi
+
+## nc_gs14 | colour | normal
+quattordici secondi
+
+## nl_gs15 | lead | normal
+quindici secondi
+
+## nc_gs15 | colour | normal
+quindici secondi
+
+## nl_gs16 | lead | normal
+sedici secondi
+
+## nc_gs16 | colour | normal
+sedici secondi
+
+## nl_gs17 | lead | normal
+diciassette secondi
+
+## nc_gs17 | colour | normal
+diciassette secondi
+
+## nl_gs18 | lead | normal
+diciotto secondi
+
+## nc_gs18 | colour | normal
+diciotto secondi
+
+## nl_gs19 | lead | normal
+diciannove secondi
+
+## nc_gs19 | colour | normal
+diciannove secondi
+
+## nl_gs20 | lead | normal
+venti secondi
+
+## nc_gs20 | colour | normal
+venti secondi
+
+## nl_gs21 | lead | normal
+ventuno secondi
+
+## nc_gs21 | colour | normal
+ventuno secondi
+
+## nl_gs22 | lead | normal
+ventidue secondi
+
+## nc_gs22 | colour | normal
+ventidue secondi
+
+## nl_gs23 | lead | normal
+ventitré secondi
+
+## nc_gs23 | colour | normal
+ventitré secondi
+
+## nl_gs24 | lead | normal
+ventiquattro secondi
+
+## nc_gs24 | colour | normal
+ventiquattro secondi
+
+## nl_gs25 | lead | normal
+venticinque secondi
+
+## nc_gs25 | colour | normal
+venticinque secondi
+
+## nl_gs26 | lead | normal
+ventisei secondi
+
+## nc_gs26 | colour | normal
+ventisei secondi
+
+## nl_gs27 | lead | normal
+ventisette secondi
+
+## nc_gs27 | colour | normal
+ventisette secondi
+
+## nl_gs28 | lead | normal
+ventotto secondi
+
+## nc_gs28 | colour | normal
+ventotto secondi
+
+## nl_gs29 | lead | normal
+ventinove secondi
+
+## nc_gs29 | colour | normal
+ventinove secondi
+
+## nl_gs30 | lead | normal
+trenta secondi
+
+## nc_gs30 | colour | normal
+trenta secondi
+
+## nl_gs31 | lead | normal
+trentuno secondi
+
+## nc_gs31 | colour | normal
+trentuno secondi
+
+## nl_gs32 | lead | normal
+trentadue secondi
+
+## nc_gs32 | colour | normal
+trentadue secondi
+
+## nl_gs33 | lead | normal
+trentatré secondi
+
+## nc_gs33 | colour | normal
+trentatré secondi
+
+## nl_gs34 | lead | normal
+trentaquattro secondi
+
+## nc_gs34 | colour | normal
+trentaquattro secondi
+
+## nl_gs35 | lead | normal
+trentacinque secondi
+
+## nc_gs35 | colour | normal
+trentacinque secondi
+
+## nl_gs36 | lead | normal
+trentasei secondi
+
+## nc_gs36 | colour | normal
+trentasei secondi
+
+## nl_gs37 | lead | normal
+trentasette secondi
+
+## nc_gs37 | colour | normal
+trentasette secondi
+
+## nl_gs38 | lead | normal
+trentotto secondi
+
+## nc_gs38 | colour | normal
+trentotto secondi
+
+## nl_gs39 | lead | normal
+trentanove secondi
+
+## nc_gs39 | colour | normal
+trentanove secondi
+
+## nl_gs40 | lead | normal
+quaranta secondi
+
+## nc_gs40 | colour | normal
+quaranta secondi
+
+## nl_gs41 | lead | normal
+quarantuno secondi
+
+## nc_gs41 | colour | normal
+quarantuno secondi
+
+## nl_gs42 | lead | normal
+quarantadue secondi
+
+## nc_gs42 | colour | normal
+quarantadue secondi
+
+## nl_gs43 | lead | normal
+quarantatré secondi
+
+## nc_gs43 | colour | normal
+quarantatré secondi
+
+## nl_gs44 | lead | normal
+quarantaquattro secondi
+
+## nc_gs44 | colour | normal
+quarantaquattro secondi
+
+## nl_gs45 | lead | normal
+quarantacinque secondi
+
+## nc_gs45 | colour | normal
+quarantacinque secondi
+
+## nl_gs46 | lead | normal
+quarantasei secondi
+
+## nc_gs46 | colour | normal
+quarantasei secondi
+
+## nl_gs47 | lead | normal
+quarantasette secondi
+
+## nc_gs47 | colour | normal
+quarantasette secondi
+
+## nl_gs48 | lead | normal
+quarantotto secondi
+
+## nc_gs48 | colour | normal
+quarantotto secondi
+
+## nl_gs49 | lead | normal
+quarantanove secondi
+
+## nc_gs49 | colour | normal
+quarantanove secondi
+
+## nl_gs50 | lead | normal
+cinquanta secondi
+
+## nc_gs50 | colour | normal
+cinquanta secondi
+
+## nl_gs51 | lead | normal
+cinquantuno secondi
+
+## nc_gs51 | colour | normal
+cinquantuno secondi
+
+## nl_gs52 | lead | normal
+cinquantadue secondi
+
+## nc_gs52 | colour | normal
+cinquantadue secondi
+
+## nl_gs53 | lead | normal
+cinquantatré secondi
+
+## nc_gs53 | colour | normal
+cinquantatré secondi
+
+## nl_gs54 | lead | normal
+cinquantaquattro secondi
+
+## nc_gs54 | colour | normal
+cinquantaquattro secondi
+
+## nl_gs55 | lead | normal
+cinquantacinque secondi
+
+## nc_gs55 | colour | normal
+cinquantacinque secondi
+
+## nl_gs56 | lead | normal
+cinquantasei secondi
+
+## nc_gs56 | colour | normal
+cinquantasei secondi
+
+## nl_gs57 | lead | normal
+cinquantasette secondi
+
+## nc_gs57 | colour | normal
+cinquantasette secondi
+
+## nl_gs58 | lead | normal
+cinquantotto secondi
+
+## nc_gs58 | colour | normal
+cinquantotto secondi
+
+## nl_gs59 | lead | normal
+cinquantanove secondi
+
+## nc_gs59 | colour | normal
+cinquantanove secondi

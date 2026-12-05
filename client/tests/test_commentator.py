@@ -1788,3 +1788,30 @@ class LinesThatFit(unittest.TestCase):
         self.assertEqual(self.said(b, 'filler_drive'), {"Sideways and flat out!"})
         b.surface = 'gravel'
         self.assertEqual(len(self.said(b, 'filler_drive')), 2)
+
+
+class SpokenPhrases(unittest.TestCase):
+    """Other languages say a time as one phrase: "pięć dwadzieścia i trzysta dwadzieścia dwie tysięczne"."""
+
+    def test_time(self):
+        self.assertEqual(cm.time_phrase_keys('pl', 320322), ['ts5_20', 'tq322'])
+        self.assertEqual(cm.time_phrase_keys('pl', 320322, 'tenths'), ['ts5_20', 'tt3'])
+        self.assertEqual(cm.time_phrase_keys('de', 300000), ['ts5_0'])
+        self.assertEqual(cm.time_phrase_keys('pl', 320050, 'tenths'), ['ts5_20'])
+        self.assertIsNone(cm.time_phrase_keys('en', 320322))
+        self.assertIsNone(cm.time_phrase_keys('pl', 59000))
+        self.assertIsNone(cm.time_phrase_keys('pl', 16 * 60000))
+
+    def test_gap(self):
+        self.assertEqual(cm.gap_phrase_keys('fr', 40), ['gh4'])
+        self.assertEqual(cm.gap_phrase_keys('fr', -300), ['gt3'])
+        self.assertEqual(cm.gap_phrase_keys('fr', 2345), ['gs2_3'])
+        self.assertEqual(cm.gap_phrase_keys('fr', 2050), ['gs2'])
+        self.assertEqual(cm.gap_phrase_keys('fr', 24000), ['gs24'])
+        self.assertIsNone(cm.gap_phrase_keys('fr', 61000))
+
+    def test_ways_fall_back(self):
+        ways = cm.slot_ways('pl', 'TIME', 320322)
+        self.assertEqual(ways[:2], [['ts5_20', 'tq322'], ['ts5_20', 'tt3']])
+        self.assertTrue(len(ways) == 3)   # the old word-by-word way last, for a pack without the phrases
+        self.assertEqual(cm.slot_ways('en', 'TIME', 320322), [cm.slot_keys('en', 'TIME', 320322)])

@@ -14,6 +14,7 @@ Each clip is a group of its own, one line: '## nl_<key> | lead | normal' (Davis'
   c<k>   the minutes on the clock, 0..59 ("oh five", "y veinte"); empty: not said (on the hour)
 """
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -418,6 +419,289 @@ def other_extra(lang):
     return out
 
 
+# ---------------------------------------------------------------------- times and gaps said as whole phrases
+# (the user, 5 Dec 2026: "saying the times should be natural and fast ... '5 przecinek 20 dwukropek 322' sucks ... 'pięć
+# dwadzieścia i 322 tysięczne'"): every language but English says a time in at most two clips, each a phrase recorded
+# whole, never a word at a time:
+#   ts<m>_<s>  the minutes and seconds, 1..TS_MAX_MIN minutes   "pięć dwadzieścia", "cinq minutes vingt", "五分二十秒"
+#   tt<d>      the tenths after them, 1..9                      "i trzy dziesiąte", "Komma drei", "e tre decimi"
+#   tq<k>      the thousandths after them, 1..999 (the lead's)   "i trzysta dwadzieścia dwie tysięczne"
+#   gh<d>      a gap of d hundredths, 1..9                      "cztery setne", "vier Hundertstel"
+#   gt<d>      a gap of d tenths, 1..9                          "trzy dziesiąte", "trois dixièmes"
+#   gs<s>_<d>  a gap of s.d seconds, 1..9 s                     "dwie i trzy dziesiąte sekundy", "półtorej sekundy"
+#   gs<s>      a gap of s whole seconds, 1..59                  "dwadzieścia cztery sekundy"
+# (commentator.time_keys / gap_keys; a key not recorded: the old way, word by word)
+TS_MAX_MIN = 15
+SAY_LANGS = ('pl', 'hu', 'de', 'fr', 'it', 'es', 'pt', 'ja', 'zh')
+
+
+def pl_card(k, fem=False):
+    """0..999 in Polish (fem: 'jedna', 'dwie' as with a feminine noun: tysięczna, sekunda)."""
+    h, r = divmod(k, 100)
+    out = [HUNDREDS['pl'][h - 1]] if h else []
+    if r or not out:
+        w = pl(r) if r < 60 else big('pl', r)
+        if fem:
+            if r == 1 and not h:
+                w = 'jedna'
+            elif r % 10 == 2 and r != 12:
+                w = w[:-3] + 'dwie' if w.endswith('dwa') else w
+        out.append(w)
+    return ' '.join(out)
+
+
+def pl_form(k, one, few, many):
+    """Polish noun form after k: one (1), few (2-4, 22-24... not 12-14), many."""
+    if k == 1:
+        return one
+    if k % 10 in (2, 3, 4) and k % 100 not in (12, 13, 14):
+        return few
+    return many
+
+
+def hu_card(k):
+    h, r = divmod(k, 100)
+    out = HUNDREDS['hu'][h - 1] if h else ''
+    if r:
+        out += hu(r) if r < 60 else big('hu', r)
+    return out or 'nulla'
+
+
+def fr_card(k):
+    h, r = divmod(k, 100)
+    rw = (fr(r) if r < 60 else big('fr', r)) if r else ''
+    if not h:
+        return rw or 'zéro'
+    hw = HUNDREDS['fr'][h - 1]
+    if not r:
+        return HUNDREDS_ALONE['fr'].get(h, hw)
+    return hw + ' ' + rw
+
+
+def it_card(k):
+    h, r = divmod(k, 100)
+    rw = (it(r) if r < 60 else big('it', r)) if r else ''
+    if not h:
+        return rw or 'zero'
+    hw = HUNDREDS['it'][h - 1]
+    if rw.startswith('o'):                # (centottanta, trecentotto)
+        hw = hw[:-1]
+    return hw + rw
+
+
+def es_card(k, fem=False):
+    h, r = divmod(k, 100)
+    rw = (es(r) if r < 60 else big('es', r)) if r else ''
+    if fem and rw:
+        rw = re.sub(r'(^|\s)uno$', r'\1una', rw).replace('veintiuno', 'veintiuna')
+    if not h:
+        return rw or 'cero'
+    hw = 'cien' if h == 1 and not r else HUNDREDS['es'][h - 1]
+    if fem and h > 1:
+        hw = hw[:-2] + 'as'               # (doscientas, quinientas)
+    return (hw + ' ' + rw).strip()
+
+
+def pt_card(k):
+    h, r = divmod(k, 100)
+    rw = (pt(r) if r < 60 else big('pt', r)) if r else ''
+    if not h:
+        return rw or 'zero'
+    if h == 1 and not r:
+        return 'cem'
+    hw = HUNDREDS['pt'][h - 1]
+    return hw + (' e ' + rw if rw else '')
+
+
+def de_digits(k):
+    return ' '.join(de(int(c)) for c in '%03d' % k).replace('eins', 'eins')
+
+
+def cjk_digits(lang, k):
+    d = '〇一二三四五六七八九' if lang == 'zh' else '〇一二三四五六七八九'
+    return ''.join(d[int(c)] for c in '%03d' % k)
+
+
+def say_time_head(lang, m, s):
+    """ts<m>_<s>: the minutes and seconds of a stage's time, as commentators say them."""
+    if lang == 'pl':
+        if s == 0:
+            return minutes('pl', m) + ' równo'
+        return '%s %s%s' % ('jeden' if m == 1 else pl(m), 'zero ' if s < 10 else '', pl(s))
+    if lang == 'hu':
+        mm = hu(m).replace('kettő', 'két')
+        if s == 0:
+            return 'kerek %s perc' % mm
+        return '%s perc %s' % (mm, hu(s)) if s < 10 else '%s %s' % (hu(m), hu(s))
+    if lang == 'de':
+        if s == 0:
+            return 'genau ' + minutes('de', m)
+        return '%s %s' % (minutes('de', m), de(s))
+    if lang == 'fr':
+        mm = re.sub(r'\bun minutes$', 'une minutes', minutes('fr', m))
+        if s == 0:
+            return mm + ' pile'
+        return '%s %s%s' % (mm, 'zéro ' if s < 10 else '', fr(s))
+    if lang == 'it':
+        if s == 0:
+            return minutes('it', m) + ' esatti' if m > 1 else 'un minuto esatto'
+        return '%s e %s' % (minutes('it', m), it(s))
+    if lang == 'es':
+        if s == 0:
+            return minutes('es', m) + (' clavados' if m > 1 else ' clavado')
+        return '%s %s' % (minutes('es', m), es(s))
+    if lang == 'pt':
+        if s == 0:
+            return minutes('pt', m) + (' cravados' if m > 1 else ' cravado')
+        return '%s e %s' % (minutes('pt', m), pt(s))
+    if lang == 'ja':
+        return '%s分%s' % (cjk(m, '零'), 'ちょうど' if s == 0 else cjk(s, '零') + '秒')
+    if lang == 'zh':
+        return ('整' if s == 0 else '') + ('两' if m == 2 else cjk(m)) + '分' + ('' if s == 0 else cjk(s) + '秒')
+    raise KeyError(lang)
+
+
+def say_tenths(lang, d):
+    """tt<d>: the tenths after the seconds."""
+    if lang == 'pl':
+        return 'i %s %s' % (pl_card(d, True), pl_form(d, 'dziesiąta', 'dziesiąte', 'dziesiątych'))
+    if lang == 'hu':
+        return 'egész ' + hu(d)
+    if lang == 'de':
+        return 'Komma ' + de(d)
+    if lang == 'fr':
+        return 'et un dixième' if d == 1 else 'et %s dixièmes' % fr(d)
+    if lang == 'it':
+        return 'e un decimo' if d == 1 else 'e %s decimi' % it(d)
+    if lang == 'es':
+        return 'y una décima' if d == 1 else 'y %s décimas' % es(d)
+    if lang == 'pt':
+        return 'e um décimo' if d == 1 else 'e %s décimos' % ('dois' if d == 2 else pt(d))
+    if lang in CJK:
+        return '〇一二三四五六七八九'[d]
+    raise KeyError(lang)
+
+
+def say_thousandths(lang, k):
+    """tq<k>: the thousandths after the seconds, 1..999."""
+    if lang == 'pl':
+        return 'i %s %s' % (pl_card(k, True), pl_form(k, 'tysięczna', 'tysięczne', 'tysięcznych'))
+    if lang == 'hu':
+        return 'egész ' + hu_card(k)
+    if lang == 'de':
+        return 'Komma ' + de_digits(k)
+    if lang == 'fr':
+        return 'et un millième' if k == 1 else 'et %s millièmes' % fr_card(k)
+    if lang == 'it':
+        return 'e un millesimo' if k == 1 else 'e %s millesimi' % it_card(k)
+    if lang == 'es':
+        return 'y una milésima' if k == 1 else 'y %s milésimas' % es_card(k, True)
+    if lang == 'pt':
+        return 'e um milésimo' if k == 1 else 'e %s milésimos' % pt_card(k)
+    if lang in CJK:
+        return cjk_digits(lang, k)
+    raise KeyError(lang)
+
+
+def say_gap(lang, s, d=None, hundredths=None):
+    """A gap: hundredths (gh), tenths (gt: s 0), seconds and tenths (gs<s>_<d>), whole seconds (gs<s>: d None)."""
+    if lang == 'pl':
+        if hundredths:
+            return '%s %s' % (pl_card(hundredths, True), pl_form(hundredths, 'setna', 'setne', 'setnych'))
+        if s == 0:
+            return '%s %s' % (pl_card(d, True), pl_form(d, 'dziesiąta', 'dziesiąte', 'dziesiątych'))
+        if d:
+            if s == 1 and d == 5:
+                return 'półtorej sekundy'
+            return '%s i %s %s sekundy' % (pl_card(s, True), pl_card(d, True),
+                                           pl_form(d, 'dziesiąta', 'dziesiąte', 'dziesiątych'))
+        return '%s %s' % (pl_card(s, True), pl_form(s, 'sekunda', 'sekundy', 'sekund'))
+    if lang == 'hu':
+        two = lambda n: hu(n).replace('kettő', 'két')     # noqa: E731  (before a noun: két)
+        if hundredths:
+            return two(hundredths) + ' század'
+        if s == 0:
+            return two(d) + ' tized'
+        if d:
+            return '%s egész %s tized másodperc' % (two(s), two(d)) if s > 1 or d != 5 else 'másfél másodperc'
+        return two(s) + ' másodperc'
+    if lang == 'de':
+        if hundredths:
+            return '%s Hundertstel' % ('ein' if hundredths == 1 else de(hundredths))
+        if s == 0:
+            return '%s Zehntel' % ('ein' if d == 1 else de(d))
+        if d:
+            return 'anderthalb Sekunden' if (s, d) == (1, 5) else '%s Komma %s Sekunden' % (de(s), de(d))
+        return 'eine Sekunde' if s == 1 else '%s Sekunden' % de(s)
+    if lang == 'fr':
+        if hundredths:
+            return 'un centième' if hundredths == 1 else '%s centièmes' % fr(hundredths)
+        if s == 0:
+            return 'un dixième' if d == 1 else '%s dixièmes' % fr(d)
+        sec = 'une seconde' if s == 1 else '%s secondes' % re.sub(r'\bun$', 'une', fr(s))
+        if d:
+            return 'une seconde et demie' if (s, d) == (1, 5) else '%s et %s' % (
+                sec, 'un dixième' if d == 1 else '%s dixièmes' % fr(d))
+        return sec
+    if lang == 'it':
+        if hundredths:
+            return 'un centesimo' if hundredths == 1 else '%s centesimi' % it(hundredths)
+        if s == 0:
+            return 'un decimo' if d == 1 else '%s decimi' % it(d)
+        sec = 'un secondo' if s == 1 else '%s secondi' % it(s)
+        if d:
+            return 'un secondo e mezzo' if (s, d) == (1, 5) else '%s e %s' % (
+                sec, 'un decimo' if d == 1 else '%s decimi' % it(d))
+        return sec
+    if lang == 'es':
+        if hundredths:
+            return 'una centésima' if hundredths == 1 else '%s centésimas' % es(hundredths)
+        if s == 0:
+            return 'una décima' if d == 1 else '%s décimas' % es(d)
+        sec = 'un segundo' if s == 1 else '%s segundos' % es(s).replace('veintiuno', 'veintiún')
+        if d:
+            return 'segundo y medio' if (s, d) == (1, 5) else '%s y %s' % (
+                sec, 'una décima' if d == 1 else '%s décimas' % es(d))
+        return sec
+    if lang == 'pt':
+        p2 = lambda n: 'dois' if n == 2 else pt(n)     # noqa: E731
+        if hundredths:
+            return 'um centésimo' if hundredths == 1 else '%s centésimos' % p2(hundredths)
+        if s == 0:
+            return 'um décimo' if d == 1 else '%s décimos' % p2(d)
+        sec = 'um segundo' if s == 1 else '%s segundos' % p2(s)
+        if d:
+            return 'um segundo e meio' if (s, d) == (1, 5) else '%s e %s' % (
+                sec, 'um décimo' if d == 1 else '%s décimos' % p2(d))
+        return sec
+    if lang == 'ja':
+        if hundredths:
+            return 'コンマ〇%s秒' % '〇一二三四五六七八九'[hundredths]
+        if s == 0:
+            return 'コンマ%s秒' % '〇一二三四五六七八九'[d]
+        return '%s秒%s' % (cjk(s, '零'), '〇一二三四五六七八九'[d]) if d else cjk(s, '零') + '秒'
+    if lang == 'zh':
+        two = lambda n: '两' if n == 2 else cjk(n)     # noqa: E731
+        if hundredths:
+            return '零点零%s秒' % '〇一二三四五六七八九'[hundredths]
+        if s == 0:
+            return '零点%s秒' % '〇一二三四五六七八九'[d]
+        return '%s秒%s' % (two(s), '〇一二三四五六七八九'[d]) if d else two(s) + '秒'
+    raise KeyError(lang)
+
+
+def say_clips(lang):
+    """-> [(key, words, voices)] of the phrases above ('both' or 'lead')."""
+    out = [('ts%d_%d' % (m, s), say_time_head(lang, m, s), 'both') for m in range(1, TS_MAX_MIN + 1) for s in range(60)]
+    out += [('tt%d' % d, say_tenths(lang, d), 'both') for d in range(1, 10)]
+    out += [('tq%d' % k, say_thousandths(lang, k), 'lead') for k in range(1, 1000)]
+    out += [('gh%d' % d, say_gap(lang, 0, hundredths=d), 'both') for d in range(1, 10)]
+    out += [('gt%d' % d, say_gap(lang, 0, d), 'both') for d in range(1, 10)]
+    out += [('gs%d_%d' % (s, d), say_gap(lang, s, d), 'both') for s in range(1, 10) for d in range(1, 10)]
+    out += [('gs%d' % s, say_gap(lang, s), 'both') for s in range(1, 60)]
+    return out
+
+
 def clips(lang):
     """-> [(key, words)] of this language."""
     out = [('n%d' % k, NUM[lang](k)) for k in range(60)]
@@ -440,6 +724,12 @@ def write(lang):
     for key, words in clips(lang):
         for voice, pre in (('lead', 'nl'), ('colour', 'nc')):
             lines += ['## %s_%s | %s | normal' % (pre, key, voice), words, '']
+    if lang in SAY_LANGS:                 # (times and gaps as whole phrases: say_clips)
+        lines += ['# Times and gaps said as whole phrases (say_clips).', '']
+        for key, words, who in say_clips(lang):
+            for voice, pre in (('lead', 'nl'), ('colour', 'nc')):
+                if who == 'both' or voice == who:
+                    lines += ['## %s_%s | %s | normal' % (pre, key, voice), words, '']
     path = os.path.join(HERE, lang, '19_numbers.txt')
     with open(path, 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(lines))

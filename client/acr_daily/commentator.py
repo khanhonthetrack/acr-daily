@@ -414,6 +414,64 @@ def _norm(name):
 CJK_TIMES = ('zh', 'ja')               # (the seconds' word after the seconds, the thousandths after it: 三分二十一秒四五六)
 
 
+# (every language but English, from 5 Dec 2026: a time in at most two clips, each a phrase recorded whole: "pięć
+# dwadzieścia" + "i trzysta dwadzieścia dwie tysięczne" (numbers.py say_clips); the user: "saying the times should be
+# natural and fast ... '5 przecinek 20 dwukropek 322' sucks". A phrase not recorded: the old way, word by word)
+PHRASE_LANGS = ('pl', 'hu', 'de', 'fr', 'it', 'es', 'pt', 'ja', 'zh')
+TS_MAX_MIN = 15
+
+
+def time_phrase_keys(lang, ms, style='full'):
+    """'5:20.322' -> ['ts5_20', 'tq322'] ('full': the thousandths) or ['ts5_20', 'tt3'] ('tenths'). None: out of range."""
+    ms = int(round(ms))
+    m, s, k = ms // 60000, (ms // 1000) % 60, ms % 1000
+    if lang not in PHRASE_LANGS or not 1 <= m <= TS_MAX_MIN:
+        return None
+    out = ['ts%d_%d' % (m, s)]
+    if style == 'full':
+        if k:
+            out.append('tq%d' % k)
+    elif k // 100:
+        out.append('tt%d' % (k // 100))
+    return out
+
+
+def gap_phrase_keys(lang, ms):
+    """A gap as one phrase: 40 -> ['gh4'] "four hundredths", 300 -> ['gt3'], 2345 -> ['gs2_3'], 24000 -> ['gs24']."""
+    ms = abs(int(round(ms)))
+    if lang not in PHRASE_LANGS or ms >= 60000:
+        return None
+    s, tenth = ms // 1000, ms // 100 % 10
+    if ms < 95:
+        return ['gh%d' % max(1, min(9, int(round(ms / 10.0))))]
+    if s == 0:
+        return ['gt%d' % max(1, tenth)]
+    if s < 10 and tenth:
+        return ['gs%d_%d' % (s, tenth)]
+    return ['gs%d' % s]
+
+
+def slot_ways(lang, slot, value, rnd=None):
+    """The ways a slot's value can be said, best first: [keys...] (compose takes the first all recorded)."""
+    out = []
+    if value is None:
+        return out
+    if slot == 'TIME' and lang in PHRASE_LANGS:
+        style = (rnd.choice(('full', 'tenths', 'tenths')) if rnd else 'full')
+        for st in (style, 'tenths'):
+            ks = time_phrase_keys(lang, value, st)
+            if ks and ks not in out:
+                out.append(ks)
+    elif slot == 'GAP' and lang in PHRASE_LANGS:
+        ks = gap_phrase_keys(lang, value)
+        if ks:
+            out.append(ks)
+    old = slot_keys(lang, slot, value, rnd)
+    if old:
+        out.append(old)
+    return out
+
+
 def time_keys(lang, ms, style='full', rnd=random):
     """A run's time, '3:21.456' -> the clips' keys: three minutes, twenty-one point four five six. None: too long.
     English says it one of three ways (the user, 1 Dec 2026: "7:16:8"): 'full' as above, 'tenths' "seven minutes,
@@ -615,15 +673,23 @@ def compose(bank, line, vals, rnd=None):
             files.append(os.path.join(bank.folder, p['f']))
             ms += p.get('ms') or 0
             continue
-        keys = slot_keys(bank.lang, p.get('slot'), (vals or {}).get(p.get('slot')), rnd)
-        if not keys:
+        got = None
+        for keys in slot_ways(bank.lang, p.get('slot'), (vals or {}).get(p.get('slot')), rnd):
+            clips = []
+            for k in keys:
+                clip = nums.get(k)
+                if clip is None:
+                    if k.startswith('c') and not k.startswith('co_'):   # (the clock on the hour: no minutes said)
+                        continue
+                    clips = None
+                    break
+                clips.append(clip)
+            if clips:
+                got = clips
+                break
+        if not got:
             return None
-        for k in keys:
-            clip = nums.get(k)
-            if clip is None:
-                if k.startswith('c'):            # (the clock on the hour: no minutes said)
-                    continue
-                return None
+        for clip in got:
             files.append(os.path.join(bank.folder, clip['f']))
             ms += clip.get('ms') or 0
     if not files:
