@@ -1551,7 +1551,7 @@ class Booth:
                     top.update(chain=True, at=now, exp=max(top['exp'], now + 8.0))
                     self.pending.append(top)
                     return 'cut_in'
-            return top['event'] if self._say(top, now, volume) else None
+            return self._said(top, now, volume)
         if self.now_line is not None and self.now_line.get('ended') is None:
             self.now_line['ended'] = True
             self.last_end = min(now, self.now_line['until'])
@@ -1566,7 +1566,17 @@ class Booth:
         if not top['chain'] and not top['event'].startswith(('split_', 'finish_')) and \
                 now - self.last_said.get(top['event'], -1e9) < SAME_S:
             return None
-        return top['event'] if self._say(top, now, volume) else None
+        return self._said(top, now, volume)
+
+    def _said(self, top, now, volume):
+        """top said -> its event, or None. An important moment said (a crash, a stop...): the small talk queued before it
+        dropped (TV 5 Dec 2026: "That's damage, surely!" then at once "I remember standing at a corner like this as a
+        kid", her answer to the question asked just before the hit)."""
+        if not self._say(top, now, volume):
+            return None
+        if top['prio'] >= CUTS:
+            self.pending = [p for p in self.pending if p['prio'] > FILLER_MAX or p.get('at', now) >= now]
+        return top['event']
 
     # ---- what WATCH shows
     def look(self, view, now):
@@ -1618,7 +1628,7 @@ class Booth:
             for k, ev in enumerate(head + rest[:self.rnd.choice((1, 2))]):
                 self.push(ev, now + 0.001 * k, prio=2, exp=EXPIRE['intro'])
         mv = view.get('move')
-        if mv and move_key(mv) != move_key(self.move_to):
+        if mv and not mv.get('quiet') and move_key(mv) != move_key(self.move_to):
             self.push('tv_move', now)
         self.move_to = mv
         car = view.get('car') or {}
@@ -2568,6 +2578,10 @@ def tick(ig, now=None):
             # (a driver's team radio playing: to its end, then "we're moving"; the move cut it off or talked over it,
             # "Nobody here. Off to the other stage we go." 7 s into a message, the TV watch of 2 Dec 2026, C2)
             b.pending = [p for p in b.pending if p['event'] == 'tv_move']
+            return
+        if view['move'].get('quiet'):              # (the same daily set up again: silent)
+            b.move_to = view['move']
+            b.pending = []
             return
         if move_key(view['move']) != move_key(b.move_to):
             b.move_to = view['move']

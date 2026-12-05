@@ -22,6 +22,7 @@ LEAVE_MAX_S = 90.0          # the game not back in its menu this long after 'men
 DELAY_S = 8.0               # back in the menu: this long before WATCH's set-up (the menu settled)
 RETRY_S = 10.0              # a set-up the game refused ("not in its main menu": the menu not ready yet, seen in the game
 SETUP_TRIES = 5             # 29 Nov 2026 3 s after it came back): asked again this often, this many times
+WRONG_S = 15.0              # the game on another stage than the watched daily's this long: set up again from the menu
 ASK_S = 120.0               # TV started, WATCH not on yet (its WATCH ANYWAY question open): TV waits this long
 
 
@@ -90,9 +91,17 @@ def _forget_replays():
         pass
 
 
+def _cid(a, slot):
+    """Daily `slot`'s challenge id now ('2026-12-05/1'), or None."""
+    d = (getattr(a, 'dailies', None) or {}).get(slot) or {}
+    return (d.get('ch') or {}).get('id') if isinstance(d, dict) else None
+
+
 def _watch(ig, slot, now=None):
     from . import ig_watch
     t = state(ig.app)
+    if t:
+        t['cid'] = _cid(ig.app, slot)        # (the day's stage set up: a new day's is set up again, tick)
     now = time.monotonic() if now is None else now
     s = t.get('setup')
     if t and (not s or s.get('slot') != slot):
@@ -119,7 +128,8 @@ def notice(a):
     if not mv:
         return None
     left = max(0.0, NOTICE_S - (time.monotonic() - mv['at'])) if mv.get('phase') == 'notice' else 0.0
-    return {'to': mv['to'], 'name': mv.get('name') or '', 'left': left}
+    # (quiet: the same daily set up again, a new day's stage; no "Switching to the other daily", TV 5 Dec 2026)
+    return {'to': mv['to'], 'name': mv.get('name') or '', 'left': left, 'quiet': bool(mv.get('newday'))}
 
 
 def tick(ig, now=None):
@@ -152,6 +162,16 @@ def tick(ig, now=None):
         return
     if _dev_move(t, now):
         return
+    cid = _cid(a, t['slot'])
+    wrong = _wrong_stage(a, w, t['slot'])
+    t['wrong_at'] = (t.get('wrong_at') or now) if wrong else None
+    if (t.get('cid') and cid and cid != t['cid']) or (wrong and now - t['wrong_at'] >= WRONG_S):
+        # (midnight UTC: new dailies, the game still on yesterday's stage. Today's drivers were followed on it, their cars
+        # in the void off its map: the TV watch of 5 Dec 2026. The new day's stage set up from the menu)
+        t['move'] = {'to': pick(a) or t['slot'], 'at': now - NOTICE_S, 'phase': 'notice', 'name': '', 'dev': True,
+                     'newday': True}
+        t['cid'] = cid
+        return
     if _someone_here(a, w, t['slot'], now):
         t['empty_at'] = None
         return
@@ -165,6 +185,22 @@ def tick(ig, now=None):
         return                                   # (nobody anywhere: the studio, here)
     who = driving(a, other)
     t['move'] = {'to': other, 'at': now, 'phase': 'notice', 'name': (who[0].get('name') or '') if who else ''}
+
+
+def _wrong_stage(a, w, slot):
+    """Is the game on another stage than daily `slot`'s (the telemetry's track)? TV started with the game left on a stage,
+    yesterday's (the TV watch of 5 Dec 2026: today's drivers followed off its map, in the void)."""
+    if not getattr(w, 'on_stage', False):
+        return False
+    ch = ((getattr(a, 'dailies', None) or {}).get(slot) or {}).get('ch') or {}
+    try:
+        f = a.shm.read() if getattr(a, 'shm', None) is not None else None
+    except Exception:
+        f = None
+    if f is None or not getattr(f, 'track', None) or not ch.get('track'):
+        return False
+    from .names import same_track
+    return not same_track(f.track, ch)
 
 
 def _someone_here(a, w, slot, now):
@@ -198,7 +234,7 @@ def _move_on(ig, t, mv, now):
         cmd = getattr(ig, 'cmd', None)
         if _in_menus(a):
             mv['phase'] = 'menu'
-        elif _next_is(t, mv['to']) and isinstance(cmd, dict):
+        elif _next_is(t, mv['to']) and not mv.get('newday') and isinstance(cmd, dict):
             # (TV's rally has that daily next: the game's own NEXT STAGE, never the main menu: the user, 1 Dec 2026,
             # "learn how to switch dailies without going back to the menu"; drive.lua next_stage)
             ig.cmd = {'n': cmd['n'] + 1, 'do': 'nextstage'}
@@ -264,6 +300,8 @@ def _next_is(t, slot):
 def _rewatch(a, slot):
     """WATCH on daily `slot` now, the game going to its stage by NEXT STAGE (no set-up: TV's rally has it), TV's way."""
     w = a.watch
+    if state(a):
+        state(a)['cid'] = _cid(a, slot)
     w.start('daily', slot)
     if callable(getattr(w, 'next_stage', None)):
         w.next_stage()                       # (the menus between the stages: not WATCH left)

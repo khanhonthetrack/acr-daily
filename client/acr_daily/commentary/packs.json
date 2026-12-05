@@ -1,4 +1,12 @@
 {
+ "de": {
+  "file": "de-9d7a36fe76.zip",
+  "files": 11586,
+  "label": "FLORIAN",
+  "sha256": "8c0477f4e294a1e22a266e821bbd9b7c1a22c826ac3e20b0c4fdb1d96c2534c6",
+  "size": 183902915,
+  "version": "9d7a36fe76"
+ },
  "en": {
   "file": "en-adf8ccb0de.zip",
   "files": 69669,
@@ -6,5 +14,69 @@
   "sha256": "d21ea140699f5cf218f56230097a6515b8c33e152e5deb69d000e59b53581a01",
   "size": 996542954,
   "version": "adf8ccb0de"
+ },
+ "es": {
+  "file": "es-0da19dfaca.zip",
+  "files": 11571,
+  "label": "TRISTÁN",
+  "sha256": "4d1e2f30a47f1690293b72d77c772adadd9ca41d146b58720ddb2398282951a0",
+  "size": 191601173,
+  "version": "0da19dfaca"
+ },
+ "fr": {
+  "file": "fr-8ad62f5363.zip",
+  "files": 51722,
+  "label": "DAVID",
+  "sha256": "b9b28e65a92f4dd5ed04f93ee9866a402cd62e5dfc04ff8613c58b248e95e380",
+  "size": 766155404,
+  "version": "8ad62f5363"
+ },
+ "hu": {
+  "file": "hu-e7a868264d.zip",
+  "files": 11559,
+  "label": "TAMÁS",
+  "sha256": "e9d086155621eb93f408fcf94d1613b85668efc4bfa97b0af78c383015beac59",
+  "size": 239999111,
+  "version": "e7a868264d"
+ },
+ "it": {
+  "file": "it-1cfac73984.zip",
+  "files": 11895,
+  "label": "ALESSIO",
+  "sha256": "27e8038c85f0281f70da14138824ecdd12f9695b5d1fa5766139d314bcf53e1c",
+  "size": 196469533,
+  "version": "1cfac73984"
+ },
+ "ja": {
+  "file": "ja-b3c2d382b4.zip",
+  "files": 12082,
+  "label": "マサル",
+  "sha256": "3c1b4c6519fe3790062186b54ad24c7ea941c0d47c22cad89defdae1b41d143c",
+  "size": 224401924,
+  "version": "b3c2d382b4"
+ },
+ "pl": {
+  "file": "pl-6992df8458.zip",
+  "files": 11666,
+  "label": "MAREK",
+  "sha256": "820a8144ca85c9f5bdbff121f9a2f4eec6eb0b778620eb60b14f57f0e981f567",
+  "size": 251034213,
+  "version": "6992df8458"
+ },
+ "pt": {
+  "file": "pt-26eec3fdd9.zip",
+  "files": 11571,
+  "label": "MACÉRIO",
+  "sha256": "439fade04e609f7a7a6e243fb3ffd33bcbda5198d4d6d9fb91ba10ab7d3c8288",
+  "size": 190707975,
+  "version": "26eec3fdd9"
+ },
+ "zh": {
+  "file": "zh-df1d0d68f2.zip",
+  "files": 11702,
+  "label": "云帆",
+  "sha256": "01bce15fdef3b2720c9436d43297db88f39248b436c8920e914117b444752a6e",
+  "size": 180380628,
+  "version": "df1d0d68f2"
  }
 }

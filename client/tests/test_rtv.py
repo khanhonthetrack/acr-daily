@@ -38,6 +38,44 @@ class DailyTvMoves(unittest.TestCase):
         self.assertTrue(w.tv)
 
 
+class NewDay(unittest.TestCase):
+    def test_midnight_sets_up_the_new_days_stage_from_the_menu(self):
+        """5 Dec 2026: at midnight UTC TV stayed on yesterday's stage, today's drivers followed off its map."""
+        from unittest import mock
+        w = SimpleNamespace(on=True, kind='daily', slot=1, on_stage=True, rows=lambda now: [])
+        a = SimpleNamespace(dailies={1: {'ch': {'id': '2026-12-04/1'}, 'live': [q('live')]}, 2: {'live': []}},
+                            watch=w, _pulse=lambda: SimpleNamespace(in_menus=lambda: False))
+        a.tv = {'on': True, 'slot': 1, 'plan': [1, 2, 1], 'stage': 0, 'empty_at': None, 'move': None,
+                'cid': '2026-12-04/1'}
+        ig = SimpleNamespace(app=a, cmd={'n': 3, 'do': None})
+        with mock.patch('acr_daily.ig_daily.refresh_live', lambda ig, k: None), \
+                mock.patch.object(ig_tv, '_talking', lambda now: False):
+            ig_tv.tick(ig, now=10.0)
+            self.assertIsNone(a.tv['move'])                               # (the same day: nothing)
+            a.dailies[1]['ch'] = {'id': '2026-12-05/1'}
+            ig_tv.tick(ig, now=20.0)
+            self.assertTrue(a.tv['move']['newday'])
+            ig_tv.tick(ig, now=21.0)
+        self.assertEqual(ig.cmd, {'n': 4, 'do': 'menu'})                  # (not NEXT STAGE: yesterday's rally)
+
+    def test_tv_started_on_another_stage_goes_to_the_dailys(self):
+        from unittest import mock
+        w = SimpleNamespace(on=True, kind='daily', slot=1, on_stage=True, rows=lambda now: [])
+        a = SimpleNamespace(dailies={1: {'ch': {'id': '2026-12-05/1', 'track': 'MonteCarlo_PeiraCava'},
+                                         'live': [q('live')]}},
+                            watch=w, shm=SimpleNamespace(read=lambda: SimpleNamespace(track='Sweden_Vargasen')),
+                            _pulse=lambda: SimpleNamespace(in_menus=lambda: False))
+        a.tv = {'on': True, 'slot': 1, 'empty_at': None, 'move': None, 'cid': '2026-12-05/1'}
+        ig = SimpleNamespace(app=a, cmd={'n': 3, 'do': None})
+        with mock.patch('acr_daily.ig_daily.refresh_live', lambda ig, k: None), \
+                mock.patch.object(ig_tv, '_talking', lambda now: False), \
+                mock.patch('acr_daily.names.same_track', lambda track, ch: track.startswith('MonteCarlo')):
+            ig_tv.tick(ig, now=10.0)
+            self.assertIsNone(a.tv['move'])                               # (not at once: a moment of loading)
+            ig_tv.tick(ig, now=10.0 + ig_tv.WRONG_S)
+            self.assertTrue(a.tv['move']['newday'])
+
+
 class WatchRallyNotThePlayers(unittest.TestCase):
     def test_tvs_rally_remembered_and_forgotten(self):
         import os
