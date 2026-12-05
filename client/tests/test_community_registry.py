@@ -98,6 +98,40 @@ class Registry(unittest.TestCase):
         self.assertIsNone(self.reg_now())
         self.assertEqual(self.mods(), [])
 
+    def test_taken_out_while_parked_nothing_of_it_left(self):
+        # (Pedrofff86, 5 Dec 2026: Thiérache hidden by the stage switch, taken out, Tossa put in: its stage list came back
+        # on the next unpark, Thiérache in the game's menu with none of its stages, the game crashing on it)
+        from acr_daily import stageswitch
+        a, za = self.item('ox-a', 'acrxsthi04')
+        with mock.patch.object(community, 'registry_tools', return_value={'retoc': 'r'}):
+            community.install(self.game, community.manifest(a), za)
+            stageswitch.park(self.game, 'oxmod')
+            self.assertTrue(all(n.endswith(stageswitch.OFF) for n in self.mods() if not n.endswith('.json')))
+            community.uninstall(self.game, 'ox-a')
+        self.assertEqual(self.mods(), [])
+        self.assertEqual(stageswitch.state(self.game), {})
+
+    def test_a_list_left_over_by_an_older_app_goes_one_in_use_stays(self):
+        from acr_daily import stageswitch
+        m = community.mods_dir(self.game)
+        for x in ('pak', 'ucas', 'utoc'):
+            open(os.path.join(m, 'zz_acrxs_oxmod_registry_P.%s%s' % (x, stageswitch.OFF)), 'wb').write(b'old')
+        open(os.path.join(m, 'tossasantfeliudemo_P.utoc'), 'wb').write(b'not a list of ours')
+        self.assertEqual(community.drop_orphan_registries(self.game), ['zz_acrxs_oxmod_registry_P'])
+        self.assertEqual(self.mods(), ['tossasantfeliudemo_P.utoc'])
+        # (one whose set is installed: kept)
+        a, za = self.item('ox-a', 'acrxsthi04')
+        with mock.patch.object(community, 'registry_tools', return_value={'retoc': 'r'}):
+            community.install(self.game, community.manifest(a), za)
+        self.assertEqual(community.drop_orphan_registries(self.game), [])
+        self.assertEqual(self.reg_now(), 'menu/A/zz_acrxs_registry_P-utoc')
+        # (the game open: nothing touched)
+        community.uninstall(self.game, 'ox-a')
+        open(os.path.join(m, 'zz_acrxs_oxmod_registry_P.utoc'), 'wb').write(b'old')
+        with mock.patch.object(community, 'game_running', return_value=True):
+            self.assertEqual(community.drop_orphan_registries(self.game), [])
+        self.assertIn('zz_acrxs_oxmod_registry_P.utoc', self.mods())
+
     def test_a_damaged_list_in_the_zip_changes_nothing(self):
         a, za = self.item('ox-a', 'acrxsthi04')
         a['package']['registry']['sha256']['menu/A/zz_acrxs_registry_P.ucas'] = '0' * 64
