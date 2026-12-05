@@ -204,6 +204,16 @@ OPEN_ASKS = {
     "Ava, what's on your notepad?", "Ava, I'm all ears.",
 }
 OPEN_ASK_FOR = {'colour_chat', 'colour_fact', 'colour_funny'}
+
+
+def _words(t):
+    """A line's words, lower case, without punctuation: 'heute nicht ganz da'."""
+    return ' '.join(re.findall(r'\w+', (t or '').lower()))
+
+
+# The other languages' ask_chat lines: the first 16 of English's translated in the same order, so the open ones there
+# are these places ("Ava, qu'est-ce qui sépare le top dix…?" answered with the forest: the French TV watch, 5 Dec 2026)
+OPEN_ASK_IDX = {0, 2, 3, 6, 7, 8, 10, 11, 13, 14, 15}
 # Ava asking David (colour_ask -> lead_answer): his answers are "no predictions" ones, but for four questions that
 # have their own; the questions none of them answers ("David, would you be this quick?" -> "I'll keep my prediction to
 # myself!", the TV test of 1 Dec 2026) are not asked. English lines only.
@@ -1358,7 +1368,13 @@ class Booth:
             if self.replay:                                  # ("live from the stage": not over a replay)
                 lines = [x for x in lines if not LIVE_WORD.search(x.get('t') or '')] or lines
             if item.get('then') in OPEN_ASK_FOR:            # (her answer not written for a question: an open one)
-                lines = [x for x in lines if x.get('t') in OPEN_ASKS] or lines
+                every = self.bank.by_event.get(item['event']) or []
+                open_ = [x for x in every if x.get('t') in OPEN_ASKS] or \
+                        [x for i, x in enumerate(every) if i in OPEN_ASK_IDX]
+                lines = [x for x in lines if x in open_] or lines
+            if self.now_line is not None:                    # (not the words just said: "Heute nicht ganz da." by
+                said = _words(self.now_line['line'].get('t'))  # him, then "Heute nicht ganz da, oder?" by her: 5 Dec)
+                lines = [x for x in lines if not said or not _words(x.get('t')).startswith(said)] or lines
             if item['event'] in ('colour_split_down', 'split_time_down'):      # (fits the gap: B1)
                 lines = [x for x in lines if split_tone_ok(x.get('t'), vals.get('GAP'))] or lines
             if item['event'] == 'colour_ask':
@@ -1628,7 +1644,7 @@ class Booth:
             for k, ev in enumerate(head + rest[:self.rnd.choice((1, 2))]):
                 self.push(ev, now + 0.001 * k, prio=2, exp=EXPIRE['intro'])
         mv = view.get('move')
-        if mv and not mv.get('quiet') and move_key(mv) != move_key(self.move_to):
+        if mv and not view.get('move_quiet') and move_key(mv) != move_key(self.move_to):
             self.push('tv_move', now)
         self.move_to = mv
         car = view.get('car') or {}
@@ -2216,6 +2232,7 @@ def view_of(w, now):
     mv = (ig_tv.notice(a) or ig_rtv.notice(a)) if view['tv'] else None
     if mv:
         view['move'] = mv.get('to')
+        view['move_quiet'] = bool(mv.get('quiet'))      # (the same daily set up again, a new day's stage: not said)
     rk = (w.held() or {}).get('ranked') if w.kind == 'event' else None
     if rk and ig_rtv.on(a):            # (RANKED TV: the session, for the booth's ranked lines: Booth._ranked)
         t = ig_rtv.state(a)
@@ -2557,10 +2574,12 @@ def tick(ig, now=None):
         b.stop()
         b.reset(session)
         from .tvshow import director                     # (another stage: its own replays; the runs seen kept while
-        director.stop(None)                              # TV is on, by stage: back on one, its replays again, the
+        director.stop(w)                                 # TV is on, by stage: back on one, its replays again, the
         if not getattr(w, 'tv', False):                  # user, 3 Dec 2026; ig_tv's start / stop forget them)
             director.forget()
         b.started = now if fresh else started
+        # (WATCH given back its car too: the commentary's language changed during a TV replay, the clip dropped and
+        # WATCH left on its car, paused at its end, for 20 minutes: the Spanish TV watch of 5 Dec 2026)
     b.banter = o['banter']
     r = getattr(w, 'replay', None)
     view = view_of(w, now)
@@ -2579,7 +2598,7 @@ def tick(ig, now=None):
             # "Nobody here. Off to the other stage we go." 7 s into a message, the TV watch of 2 Dec 2026, C2)
             b.pending = [p for p in b.pending if p['event'] == 'tv_move']
             return
-        if view['move'].get('quiet'):              # (the same daily set up again: silent)
+        if view.get('move_quiet'):                 # (the same daily set up again: silent)
             b.move_to = view['move']
             b.pending = []
             return
@@ -2599,6 +2618,10 @@ def tick(ig, now=None):
         from .tvshow import reporter                     # (the reporter on the stage; the drivers' poll)
         reporter.tick(a, w, b, now)
     clip = getattr(director, 'clip', None) if getattr(w, 'tv', False) else None
+    if r is not None and getattr(r, 'tv_clip', False) and (clip is None or clip.driver is not r):
+        w.replay = None                                  # (a TV replay's car nobody plays any more: back to live)
+        w.target = None
+        r = None
     if (r is not None and getattr(r, 'tv_clip', False)) or (clip is not None and r is None and not clip.cut_back):
         # (a TV replay on: its own lines, said as it plays; also from its start to its cut, the wipe in: the studio's
         # page was called in that moment and said over the replay, the TV watch of 3 Dec 2026)

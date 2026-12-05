@@ -226,6 +226,21 @@ class Modes(unittest.TestCase):
         self.assertEqual([e for e in self.events[n:] if e != 'tv_move'], [], self.events[n:])
         self.assertEqual(self.events[n:].count('tv_move'), 1)
 
+    def test_tv_new_day_set_up_quietly(self):
+        """Midnight: the same daily's new stage set up from the menu (ig_tv 'newday'): no "Switching to the other
+        daily" (the TV watch of 5 Dec 2026)."""
+        self.app.dailies = {1: dict(held_of(stage_ch()), live=[])}
+        self.cars.append(live_driver(self.clock))
+        self.app.watch.start('daily', 1)
+        self.app.watch.tv = True
+        self.app.tv = {'on': True, 'slot': 1, 'empty_at': None, 'move': None}
+        with mock.patch.object(ig_tv, 'tick', lambda ig, now=None: None):
+            self.run_for(120)
+            self.app.tv['move'] = {'to': 1, 'phase': 'notice', 'at': self.clock.t, 'name': '', 'newday': True}
+            n = len(self.events)
+            self.run_for(30)
+        self.assertEqual(self.events[n:], [])
+
     def test_tv_replay_over_is_not_a_lost_car(self):
         """In game (1 Dec 2026) 'retired' ("We've lost that car") followed every TV replay: the replay's car gone, the live
         one seen again. Back from the clip, the booth sees the live car afresh."""
@@ -257,6 +272,32 @@ class Modes(unittest.TestCase):
                 self.run_for(12)
                 bad = [e for e in self.events[n:] if e in ('retired', 'switch_car', 'stop', 'impact', 'reset')]
                 self.assertEqual(bad, [], self.events[n:])
+
+    def test_tv_replay_left_by_nobody_goes_back_live(self):
+        """The Spanish TV watch, 5 Dec 2026: the commentary's language changed during a TV replay, the booth's session
+        started again, the clip dropped and WATCH left on its car, paused at its end, for 20 minutes."""
+        from acr_daily import tvshow
+        self.app.dailies = {1: dict(held_of(stage_ch()), live=[])}
+        src = live_driver(self.clock)
+        self.cars.append(src)
+        self.app.watch.start('daily', 1)
+        self.app.watch.tv = True
+        self.app.tv = {'on': True, 'slot': 1, 'empty_at': None, 'move': None}
+        with mock.patch.object(ig_tv, 'tick', lambda ig, now=None: None):
+            self.run_for(60)
+            clip = tvshow.clip_driver(src, 20000, 30000, 1.0)
+            tvshow.director.clip = tvshow.Clip(clip, 'moment', 'x', self.clock.t, None, 1.0)
+            tvshow.director.clip.cut = True
+            self.app.watch.replay = clip
+            self.run_for(2)
+            cm._booth.reset(None)                          # (the booth swapped to another language's bank)
+            self.run_for(5)
+            self.assertIsNone(self.app.watch.replay)
+            clip2 = tvshow.clip_driver(src, 20000, 30000, 1.0)
+            tvshow.director.clip = None                    # (and a TV replay car nobody plays: let go)
+            self.app.watch.replay = clip2
+            self.run_for(2)
+            self.assertIsNone(self.app.watch.replay)
 
     def test_the_studio_with_nobody_on_the_stage(self):
         self.app.dailies[1] = held_of(stage_ch())

@@ -1696,6 +1696,23 @@ class LinesThatFit(unittest.TestCase):
         b = self.booth({'ask_chat': ["Ava, is this a stage for the brave or for the clever?", "What's your take, Ava?"]})
         self.assertEqual(self.said(b, 'ask_chat', then='colour_fact'), {"What's your take, Ava?"})
 
+    def test_an_open_question_in_another_language(self):
+        # (the English lines translated in order: the open ones at English's places. The French TV watch, 5 Dec 2026)
+        asks = ['q%d' % i for i in range(30)]
+        b = self.booth({'ask_chat': asks})
+        self.assertTrue(self.said(b, 'ask_chat', n=80, then='colour_chat') <= {'q%d' % i for i in cm.OPEN_ASK_IDX})
+        self.assertGreater(len(self.said(b, 'ask_chat', n=80)), len(cm.OPEN_ASK_IDX))
+
+    def test_not_the_words_just_said(self):
+        b = self.booth({'colour_bad': ["Heute nicht ganz da, oder?", "Die Straße hat zurückgebissen."]})
+        out = set()
+        for k in range(20):
+            b.history = None
+            b.now_line = {'line': {'t': 'Heute nicht ganz da.'}, 'until': -1.0}
+            self.assertTrue(b._say({'event': 'colour_bad', 'prio': 3}, float(k), 1.0))
+            out.add(b.now_line['line']['t'])
+        self.assertEqual(out, {"Die Straße hat zurückgebissen."})
+
     def test_no_car_on_screen_no_that_car(self):
         b = self.booth({'colour_funny': ["The co-driver's notes probably just say \"help\" at this point.",
                                          "My mother still thinks rallying is a kind of protest march."]})
