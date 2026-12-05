@@ -712,18 +712,54 @@ local function near_hide(c, cam, me)
     c.actor:SetActorHiddenInGame(want)
 end
 
+-- A ghost makes no sound of its own, and must not START any either: the game's sound events are limited in how many
+-- play at once (the tyres', FME_Wheel: 3), and a new one stops the oldest for good - YOUR car's, there first. A car
+-- starts all its events as it comes into the world (before trim can stop them), so one ghost was enough: no tyre
+-- sound for the rest of the stage, and in its replay (the user, 5 Dec 2026: "no tires sounds ... most noticable on
+-- tarmac"; probed: one car made the mod's way and the tyres were gone). The events come from the car's sound
+-- component's template (<car class>:CarAudio_GEN_VARIABLE): emptied while a ghost is made, put back right after, so
+-- the ghost's component has none to start. The engine's and exhaust's are kept on the ghost (c.snd) for WATCH.
+GHOST_SND_EVENTS = {"EngineEvent", "RadiatorEvent", "ExhaustEvent", "TransmissionEvent", "Turbo1Event", "Turbo2Event",
+                    "WheelsEvent", "CollisionEvent", "DraggedCollisionEvent", "SuspensionEvent", "BumpstopEvent",
+                    "AeroEvent", "WallReverbEvent", "RainEvent", "GearshiftEvent", "HandbrakeEvent", "DoorSlamEvent"}
 local function spawn(me, g)
     local gs = UEHelpers.GetGameplayStatics()
     local t = transform(g)
-    local a = gs:BeginDeferredActorSpawnFromClass(UEHelpers.GetWorld(), class_for(g.cls, me), t, 1, nil, 0)
+    local cls = class_for(g.cls, me)
+    local a = gs:BeginDeferredActorSpawnFromClass(UEHelpers.GetWorld(), cls, t, 1, nil, 0)
     if not a or not a:IsValid() then return nil end
     a.bInitializePhysics = false                      -- a picture of a car: no physics, nothing to drive
-    gs:FinishSpawningActor(a, t, 0)
+    local emptied, snd = {}, {}                       -- {template, {field = event}}; the engine's and exhaust's
+    pcall(function()
+        local k = cls
+        for _ = 1, 3 do                               -- (the car's own blueprint, then the ones it is made from)
+            if not (k and k:IsValid()) then break end
+            local tm = StaticFindObject(k:GetFullName():match("%s(.+)$") .. ":CarAudio_GEN_VARIABLE")
+            if tm and tm:IsValid() then
+                local kept = {}
+                for _, f in ipairs(GHOST_SND_EVENTS) do
+                    local ev = tm[f]
+                    if ev and ev:IsValid() then
+                        kept[f] = ev
+                        if snd[f] == nil then snd[f] = ev end
+                        tm[f] = nil
+                    end
+                end
+                emptied[#emptied + 1] = {tm, kept}
+            end
+            k = k:GetSuperStruct()
+        end
+    end)
+    local ok, e = pcall(function() gs:FinishSpawningActor(a, t, 0) end)
+    for _, x in ipairs(emptied) do                    -- (always put back: the next car of yours needs them)
+        for f, ev in pairs(x[2]) do pcall(function() x[1][f] = ev end) end
+    end
+    if not ok then error(e) end
     a:SetActorEnableCollision(false)
     -- (never SetInputEnabled(false) on it: the cars share one input set-up, and that switched off YOUR car's
     -- throttle and steering, for good, the first time a ghost came: seen in the game 2026-11-05)
     follow_pose(a, me)
-    return a
+    return a, snd
 end
 
 -- A car's damage as its meshes draw it (probed 27 Nov 2026): its destruction anim instance's deformation controls (the
@@ -895,9 +931,9 @@ local pool_leader = nil          -- (whose crew they follow: your car; another c
 local warm, warm_t = {}, -1e9
 
 local function make(me, g, me_at)
-    local a = spawn(me, g)
+    local a, snd = spawn(me, g)
     if not a then return nil end
-    local c = {actor = a, leader = me_at, cls = g.cls, wheels = wheels_of(a), gauges = gauges(a), detail = true,
+    local c = {actor = a, leader = me_at, cls = g.cls, wheels = wheels_of(a), gauges = gauges(a), detail = true, snd = snd,
                crew_shown = a:GetClass():GetFullName() == me:GetClass():GetFullName()}
     c.crew, c.inside = trim(a)
     quiet_gauges(c)
@@ -1587,7 +1623,8 @@ local function sound_on(c)
     local ca = c.actor.CarAudio
     if not (ca and ca:IsValid()) then return end
     pcall(function() if ca.CarBank and ca.CarBank:IsValid() then FMODS:LoadBank(ca.CarBank, true, true) end end)
-    for _, ev in ipairs({ca.EngineEvent, ca.ExhaustEvent}) do
+    local snd = c.snd or {}                            -- (the ghost's own are emptied: spawn)
+    for _, ev in ipairs({snd.EngineEvent or ca.EngineEvent, snd.ExhaustEvent or ca.ExhaustEvent}) do
         if ev and ev:IsValid() then
             local ok, s = pcall(function()
                 return FMODS:PlayEventAttached(ev, c.actor.RootComponent, FName("None"), {X = 0.0, Y = 0.0, Z = 0.0}, 0,
