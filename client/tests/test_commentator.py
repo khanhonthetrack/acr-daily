@@ -767,6 +767,23 @@ class Moments(unittest.TestCase):
         self.assertTrue(self.b.chatting())
 
 
+class ScenesWithAHole(unittest.TestCase):
+    def test_a_chat_with_a_line_missing_is_not_played(self):
+        # ("{GAP}." has no words of its own to record: the question asked, no answer, the Hungarian TV watch 5 Dec 2026)
+        d = tempfile.mkdtemp()
+
+        def ln(sc, n, t, **k):
+            return dict({'id': '%s%d' % (sc, n), 'e': 'scene', 'v': 'lead', 't': t, 'f': '%s%d.mp3' % (sc, n),
+                         'ms': 1000, 'sc': sc, 'n': n, 'when': 'car'}, **k)
+        lines = [ln('gap', 0, 'What was the gap?'), ln('gap', 2, 'Can they turn it round?'),
+                 ln('ok', 0, 'Hi.'), ln('ok', 1, 'Hello.'),
+                 ln('x2', 0, 'Best view?'), ln('x2', 1, 'The sea!', t2='The hills!'), ln('x2', 3, 'Agreed.')]
+        with open(os.path.join(d, 'bank.json'), 'w', encoding='utf-8') as f:
+            json.dump({'lines': lines}, f)
+        b = cm.Bank('xx', folder=d)
+        self.assertEqual(sorted(b.scenes), ['ok', 'x2'])     # (two at once, one clip: its own numbers, kept)
+
+
 class Languages(unittest.TestCase):
     """The commentary in the app's own language, when recorded (the user, 30 Nov 2026: "Do a few languages first")."""
 

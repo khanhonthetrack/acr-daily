@@ -365,6 +365,13 @@ class Bank:
             self.by_event.setdefault(x['e'], []).append(x)
         for s in self.scenes.values():
             s['lines'].sort(key=lambda x: x.get('n') or 0)
+        # (a chat with a line missing (not recorded: only a number, "{GAP}.", no words of its own to record): not played,
+        # its question left hanging, "Mekkora volt a különbség…, Noémi?" then "Megfordíthatják?", the Hungarian TV
+        # watch of 5 Dec 2026)
+        for k in [k for k, s in self.scenes.items()
+                  if all(isinstance(x.get('n'), int) and not x.get('t2') for x in s['lines']) and
+                  [x['n'] for x in s['lines']] != list(range(len(s['lines'])))]:
+            del self.scenes[k]
         self.names = data.get('names') if isinstance(data.get('names'), dict) else {}
 
     def name_line(self, sid, name, kind, history=None, rnd=random):
