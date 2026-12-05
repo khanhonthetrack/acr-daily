@@ -779,7 +779,7 @@ class Languages(unittest.TestCase):
         with mock.patch.object(cm, 'DIR', d):
             with mock.patch.object(i18n, 'lang', lambda: 'fr'):
                 self.assertEqual(cm.lang_of_app(), 'fr')
-            with mock.patch.object(i18n, 'lang', lambda: 'pl'):        # (not recorded: English)
+            with mock.patch.object(i18n, 'lang', lambda: 'ko'):        # (not recorded, no pack: English)
                 self.assertEqual(cm.lang_of_app(), 'en')
 
     def test_her_name_in_a_question_in_japanese(self):
@@ -1695,6 +1695,18 @@ class LinesThatFit(unittest.TestCase):
     def test_an_open_question_before_a_fact(self):
         b = self.booth({'ask_chat': ["Ava, is this a stage for the brave or for the clever?", "What's your take, Ava?"]})
         self.assertEqual(self.said(b, 'ask_chat', then='colour_fact'), {"What's your take, Ava?"})
+
+    def test_his_answer_in_another_language(self):
+        asks = ['a%d' % i for i in range(24)]
+        answers = ['n%d' % i for i in range(22)] + ['bravest', 'watch', 'jump', 'nervous']
+        b = self.booth({'colour_ask': asks, 'lead_answer': answers})
+        got = self.said(b, 'colour_ask', n=120)
+        self.assertNotIn('a14', got)                     # ("would you be this quick?": none of his answers fits)
+        self.assertTrue(got <= {'a%d' % i for i in cm.ASK_PREDICT_IDX} | {'a20', 'a21', 'a22', 'a23'})
+        b.asked = 'a0'                                   # ("can they keep this pace?": no "That big jump!")
+        self.assertEqual(self.said(b, 'lead_answer', n=80) & {'bravest', 'watch', 'jump', 'nervous'}, set())
+        b.asked = 'a22'                                  # ("your favourite moment so far?")
+        self.assertEqual(self.said(b, 'lead_answer'), {'jump'})
 
     def test_her_answer_before_a_studio_page(self):
         b = self.booth({'ask_chat': ["What's your take, Ava?"], 'colour_chat': ["Smooth is fast."],

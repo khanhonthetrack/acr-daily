@@ -241,6 +241,11 @@ ASK_PREDICT = {
     "David, what do you reckon? Sorry, what do you think? Britain again.", "David, is this the one?",
     "David, can they beat the leader?", "David, honest opinion. Where do they finish?", "David, what's your hunch?",
 }
+# (the other languages: Ava's questions translated in order, the four with their own answers last, his answers too, the
+# four own ones last in the same order. Asked: the prediction ones at these places, and those four. "云帆，能把这个节奏
+# 保持到最后吗？" -> "刚才那个大飞跃！毫无疑问！", the Chinese TV watch of 5 Dec 2026)
+ASK_PREDICT_IDX = {0, 1, 3, 5, 6, 7, 8, 9, 10, 11, 12}
+ASK_OWN_N = 4
 ANSWER_YES = {"I'd love to say yes!", "My heart says yes, my head says wait!", "I'd never bet against them, Ava!"}
 YES_NO_ASK = re.compile(r'\b(can they|do you think they|is this|or not)\b', re.I)
 # a line of David's that asks Ava by name ("Ava, are you seeing this split?") always gets her answer: hers after
@@ -1378,9 +1383,26 @@ class Booth:
             if item['event'] in ('colour_split_down', 'split_time_down'):      # (fits the gap: B1)
                 lines = [x for x in lines if split_tone_ok(x.get('t'), vals.get('GAP'))] or lines
             if item['event'] == 'colour_ask':
-                lines = [x for x in lines if x.get('t') in ASK_PREDICT or x.get('t') in ASK_OWN_ANSWER] or lines
+                every = self.bank.by_event.get('colour_ask') or []
+                n = len(every)
+                english = [x for x in lines if x.get('t') in ASK_PREDICT or x.get('t') in ASK_OWN_ANSWER]
+                if english:
+                    lines = english
+                elif n > 2 * ASK_OWN_N:
+                    lines = [x for i, x in enumerate(every)
+                             if (i in ASK_PREDICT_IDX or i >= n - ASK_OWN_N) and x in lines] or lines
             elif item['event'] == 'lead_answer':
-                lines = answers_for(getattr(self, 'asked', None), lines)
+                asked = getattr(self, 'asked', None)
+                if asked in ASK_OWN_ANSWER or asked in ASK_PREDICT:
+                    lines = answers_for(asked, lines)
+                else:                                    # (another language: by place, ASK_PREDICT_IDX)
+                    asks = [x.get('t') for x in self.bank.by_event.get('colour_ask') or []]
+                    every = self.bank.by_event.get('lead_answer') or []
+                    if asked in asks and len(every) > ASK_OWN_N and len(asks) > ASK_OWN_N:
+                        i = asks.index(asked)
+                        own = i - (len(asks) - ASK_OWN_N)
+                        fit = [every[len(every) - ASK_OWN_N + own]] if own >= 0 else every[:-ASK_OWN_N]
+                        lines = [x for x in lines if x in fit] or fit
             surf = getattr(self, 'surface', '')
             if item['event'] != 'scene' and any(k in surf for k in ('snow', 'ice', 'tarmac', 'asphalt')):
                 # ("Look at the dust hanging in the air behind them!" on Sweden's snow: the TV test, 1 Dec 2026)
