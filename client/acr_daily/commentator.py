@@ -1439,8 +1439,10 @@ class Booth:
             if self.rnd.random() < SCENE_LAUGH_P and self._scene_is_fun(line):
                 self._laugh_at(line, now, item['prio'], exp)
             return True
-        if item.get('then'):                             # (David asked her: Ava answers)
-            self.push(item['then'], now, prio=item['prio'], chain=True, exp=exp)
+        if item.get('then'):                             # (David asked her: Ava answers; before a studio page come up
+            # meanwhile, as important and pushed later: "何か目に留まりましたか？" then the sectors' page, no answer, the
+            # Japanese TV watch of 5 Dec 2026)
+            self.push(item['then'], now, prio=max(item['prio'], PRIO['studio_top']), chain=True, exp=exp)
             return True
         ev = item['event']
         fin = getattr(self, '_fin_car', None)

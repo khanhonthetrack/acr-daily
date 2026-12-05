@@ -1696,6 +1696,13 @@ class LinesThatFit(unittest.TestCase):
         b = self.booth({'ask_chat': ["Ava, is this a stage for the brave or for the clever?", "What's your take, Ava?"]})
         self.assertEqual(self.said(b, 'ask_chat', then='colour_fact'), {"What's your take, Ava?"})
 
+    def test_her_answer_before_a_studio_page(self):
+        b = self.booth({'ask_chat': ["What's your take, Ava?"], 'colour_chat': ["Smooth is fast."],
+                        'studio_sectors': ["The sectors!"]})
+        self.assertTrue(b._say({'event': 'ask_chat', 'prio': 1, 'then': 'colour_chat'}, 0.0, 1.0))
+        b.push('studio_sectors', 0.5, prio=cm.PRIO['studio_sectors'], chain=True, exp=30.0, studio=True)
+        self.assertEqual(b._next(1.0)['event'], 'colour_chat')
+
     def test_an_open_question_in_another_language(self):
         # (the English lines translated in order: the open ones at English's places. The French TV watch, 5 Dec 2026)
         asks = ['q%d' % i for i in range(30)]
