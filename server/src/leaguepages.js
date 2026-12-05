@@ -127,6 +127,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--fg2)}
 .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .tablewrap.more{box-shadow:inset -22px 0 18px -16px rgba(255,255,255,.22)}.tablewrap.less.more{box-shadow:inset -22px 0 18px -16px rgba(255,255,255,.22),inset 22px 0 18px -16px rgba(255,255,255,.12)}
 .tablewrap.less:not(.more){box-shadow:inset 22px 0 18px -16px rgba(255,255,255,.12)}
+.hbar{position:sticky;bottom:0;z-index:3;height:22px;padding:6px 0;background:var(--bg);border-top:1px solid var(--line2);cursor:pointer;touch-action:none;user-select:none}
+.hbar[hidden]{display:none}.hbar .htrack{margin-right:72px}.hbar .hthumb{height:10px;border-radius:5px;background:var(--fg3);min-width:40px}.hbar:hover .hthumb,.hbar.drag .hthumb{background:var(--fg2)}
 .swipe{font:600 11px/1 Barlow,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--fg2);margin:4px 0 8px}.swipe[hidden]{display:none}
 table.phone th:first-child,table.phone td.pos{position:sticky;left:0;z-index:1;background:var(--bg);min-width:34px;width:34px;padding-right:6px}
 table.phone th:nth-child(2),table.phone td.drv{position:sticky;left:34px;z-index:1;background:var(--bg);max-width:42vw;overflow:hidden;text-overflow:ellipsis}
@@ -307,7 +309,21 @@ function teamTag(p,x){var t=x&&(x.team||(x.look&&x.look.tag));if(t&&(t.tag||t.te
 var NARROW=window.matchMedia?matchMedia('(max-width:760px)'):{matches:false};
 function scrollHint(w,text){if(!w)return;var hint=w.previousElementSibling&&w.previousElementSibling.classList.contains('swipe')?w.previousElementSibling:null;
   if(!hint){hint=el('div','swipe',(text||${tq('Swipe the table sideways for each stage')})+'  →');w.parentNode.insertBefore(hint,w)}
-  function mark(){var more=w.scrollWidth>w.clientWidth+2;w.classList.toggle('more',more&&w.scrollLeft+w.clientWidth<w.scrollWidth-2);w.classList.toggle('less',w.scrollLeft>2);hint.hidden=!more||w.scrollLeft>2}
+  // the swipe bar: our own, under the table and stuck to the bottom of the screen while the table is on it (its own
+  // scrollbar was at the table's end, off the screen on a long table; a phone hides it anyway). Drag it, or tap where
+  // to go; its track ends short of the corner's coffee button. (a player, 5 Dec 2026: "This swipe bar should always be visible on the bottom of the shown page")
+  var bar=w._bar,th;
+  if(!bar){bar=el('div','hbar');bar.setAttribute('aria-hidden','true');var track=el('div','htrack');th=el('div','hthumb');track.appendChild(th);bar.appendChild(track);w.parentNode.insertBefore(bar,w.nextSibling);w._bar=bar;
+    bar.addEventListener('pointerdown',function(ev){ev.preventDefault();var r=track.getBoundingClientRect(),tw=th.offsetWidth,tr=th.getBoundingClientRect();
+      var grab=ev.clientX>=tr.left&&ev.clientX<=tr.right?ev.clientX-tr.left:tw/2;
+      function mv(e){var maxX=r.width-tw,x=e.clientX-r.left-grab;w.scrollLeft=(maxX>0?Math.max(0,Math.min(1,x/maxX)):0)*(w.scrollWidth-w.clientWidth)}
+      function up(){bar.classList.remove('drag');bar.removeEventListener('pointermove',mv);bar.removeEventListener('pointerup',up);bar.removeEventListener('pointercancel',up)}
+      try{bar.setPointerCapture(ev.pointerId)}catch(x){}bar.classList.add('drag');mv(ev);
+      bar.addEventListener('pointermove',mv);bar.addEventListener('pointerup',up);bar.addEventListener('pointercancel',up)})}
+  th=bar.firstChild.firstChild;
+  function mark(){var more=w.scrollWidth>w.clientWidth+2;w.classList.toggle('more',more&&w.scrollLeft+w.clientWidth<w.scrollWidth-2);w.classList.toggle('less',w.scrollLeft>2);hint.hidden=!more||w.scrollLeft>2;
+    bar.hidden=!more;if(more){var bw=bar.firstChild.clientWidth,tw=Math.max(40,bw*w.clientWidth/w.scrollWidth);th.style.width=tw+'px';
+      th.style.transform='translateX('+((bw-tw)*w.scrollLeft/Math.max(1,w.scrollWidth-w.clientWidth))+'px)'}}
   if(!w._hinted){w._hinted=true;w.addEventListener('scroll',mark,{passive:true});window.addEventListener('resize',mark)}mark()}
 // a driver's name, to their driver page (as on every other board: the standings had it as plain words, a UI review)
 function driverName(p,x){var a=el(x.steamId?'a':'span','dname',x.name||${tq('a driver')});if(x.steamId){a.href='/d/'+x.steamId;a.title=${tq('Driver page')}}p.appendChild(a);return p}
