@@ -2577,5 +2577,6 @@
  "Its commentary is removed from this PC. You can download it again later.": "A kommentár törlődik erről a PC-ről. Később újra letöltheted.",
  "KEEP": "MEGTARTÁS",
  "No commentary on this PC yet: download a language below.": "Még nincs kommentár ezen a PC-n: tölts le egy nyelvet lent.",
- "%s is not downloaded: %s meanwhile.": "%s nincs letöltve: addig %s."
+ "%s is not downloaded: %s meanwhile.": "%s nincs letöltve: addig %s.",
+ "%d MB": "%d MB"
 }

@@ -3043,5 +3043,13 @@ export default {
  "New in COMMUNITY: Albert Palahí's Tossa de Mar - Sant Feliu, a tarmac stage on the Costa Brava, in Free Practice and Rally Weekend.": "Novità in COMMUNITY: Tossa de Mar - Sant Feliu di Albert Palahí, una prova su asfalto in Costa Brava, in Free Practice e Rally Weekend.",
  "Rallies, championships and custom events can use the community tracks (Tossa, Lousã, Thiérache, London). DRIVE offers to install a missing one.": "Rally, campionati ed eventi personali possono usare i tracciati della community (Tossa, Lousã, Thiérache, London). GUIDA propone di installare quello che manca.",
  "Rally Weekend's calendar no longer crashes the game when ACR Remixer's stages are installed.": "Il calendario del Rally Weekend non fa più chiudere il gioco quando sono installate prove di ACR Remixer.",
- "this rally has stages on COMMUNITY tracks: it needs ACR Daily {0} or newer": "questo rally ha prove su tracciati COMMUNITY: serve ACR Daily {0} o più recente"
+ "this rally has stages on COMMUNITY tracks: it needs ACR Daily {0} or newer": "questo rally ha prove su tracciati COMMUNITY: serve ACR Daily {0} o più recente",
+ "Commentary in your language, a new WATCH": "La telecronaca nella tua lingua, un nuovo GUARDA",
+ "WATCH TV commentary in 10 languages, each with its own voices. Pick one in SETTINGS, where you download or remove each language.": "Telecronaca di WATCH TV in 10 lingue, ognuna con le sue voci. Scegline una in IMPOSTAZIONI, dove scarichi o rimuovi ogni lingua.",
+ "WATCH has three tabs: LIVE, REPLAY and INTERVIEWS. INTERVIEWS plays the day's team radio messages, daily by daily, once you have driven it.": "GUARDA ha tre schede: LIVE, REPLAY e INTERVISTE. INTERVISTE riproduce i messaggi radio del giorno, prova per prova, dopo che l'hai corsa.",
+ "HOME: the WATCH tile takes REPLAY's place. Your replays are in WATCH › REPLAY.": "HOME: il riquadro GUARDA prende il posto di REPLAY. I tuoi replay sono in GUARDA › REPLAY.",
+ "Tyre sounds are back: ghost cars no longer silence your car's tyres for the whole stage and its replay.": "Torna il suono delle gomme: le auto fantasma non zittiscono più le gomme della tua auto per tutta la prova e il suo replay.",
+ "No-aids events allow the starting handbrake assist everywhere: only ABS and TC must be off.": "Gli eventi senza aiuti consentono ovunque l'assistenza al freno a mano in partenza: solo ABS e TC devono essere spenti.",
+ "The app no longer crashes when a wheel's buttons are read at a ranked start.": "L'app non si chiude più quando legge i pulsanti di un volante alla partenza di una classificata.",
+ "WATCH TV: many commentary fixes in every language; no goodbye when TV moves to the other daily.": "WATCH TV: molte correzioni alla telecronaca in ogni lingua; niente saluti quando la TV passa all'altra prova del giorno."
 };

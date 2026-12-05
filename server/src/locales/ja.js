@@ -3007,5 +3007,13 @@ export default {
  "New in COMMUNITY: Albert Palahí's Tossa de Mar - Sant Feliu, a tarmac stage on the Costa Brava, in Free Practice and Rally Weekend.": "コミュニティに新登場: Albert Palahí の Tossa de Mar - Sant Feliu。Costa Brava のターマックステージで、Free Practice と Rally Weekend で走れます。",
  "Rallies, championships and custom events can use the community tracks (Tossa, Lousã, Thiérache, London). DRIVE offers to install a missing one.": "ラリー、チャンピオンシップ、カスタムイベントでコミュニティのステージ (Tossa、Lousã、Thiérache、London) を使えます。未導入なら「ドライブ」でインストールを提案します。",
  "Rally Weekend's calendar no longer crashes the game when ACR Remixer's stages are installed.": "ACR Remixer のステージを導入していても、Rally Weekend のカレンダーでゲームがクラッシュしなくなりました。",
- "this rally has stages on COMMUNITY tracks: it needs ACR Daily {0} or newer": "このラリーにはコミュニティのステージがあります: ACR Daily {0} 以降が必要です"
+ "this rally has stages on COMMUNITY tracks: it needs ACR Daily {0} or newer": "このラリーにはコミュニティのステージがあります: ACR Daily {0} 以降が必要です",
+ "Commentary in your language, a new WATCH": "あなたの言語で実況、新しい観戦",
+ "WATCH TV commentary in 10 languages, each with its own voices. Pick one in SETTINGS, where you download or remove each language.": "WATCH TV の実況が10言語に。言語ごとに専用の声。設定で選び、各言語をダウンロード・削除できます。",
+ "WATCH has three tabs: LIVE, REPLAY and INTERVIEWS. INTERVIEWS plays the day's team radio messages, daily by daily, once you have driven it.": "観戦は3つのタブに：ライブ、リプレイ、インタビュー。インタビューでは、その日のチーム無線メッセージをデイリーごとに、走行後に聞けます。",
+ "HOME: the WATCH tile takes REPLAY's place. Your replays are in WATCH › REPLAY.": "ホーム：リプレイのタイルが観戦に。あなたのリプレイは 観戦 › リプレイ にあります。",
+ "Tyre sounds are back: ghost cars no longer silence your car's tyres for the whole stage and its replay.": "タイヤ音が復活：ゴーストカーがステージとそのリプレイ中ずっと自分の車のタイヤ音を消してしまうことはなくなりました。",
+ "No-aids events allow the starting handbrake assist everywhere: only ABS and TC must be off.": "アシストなしのイベントでは、どこでもスタート時のハンドブレーキアシストが使えます：オフにするのは ABS と TC だけです。",
+ "The app no longer crashes when a wheel's buttons are read at a ranked start.": "ランクのスタート時にホイールのボタンを読み取ってもアプリが落ちなくなりました。",
+ "WATCH TV: many commentary fixes in every language; no goodbye when TV moves to the other daily.": "WATCH TV：全言語で実況を多数修正。TV がもう一方のデイリーに移るときに別れのあいさつをしなくなりました。"
 };

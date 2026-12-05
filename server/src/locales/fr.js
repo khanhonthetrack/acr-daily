@@ -3043,5 +3043,13 @@ export default {
  "New in COMMUNITY: Albert Palahí's Tossa de Mar - Sant Feliu, a tarmac stage on the Costa Brava, in Free Practice and Rally Weekend.": "Nouveau dans COMMUNAUTÉ : Tossa de Mar - Sant Feliu d'Albert Palahí, une spéciale asphalte sur la Costa Brava, en Free Practice et en Rally Weekend.",
  "Rallies, championships and custom events can use the community tracks (Tossa, Lousã, Thiérache, London). DRIVE offers to install a missing one.": "Rallyes, championnats et événements perso acceptent les tracés de la communauté (Tossa, Lousã, Thiérache, London) ; ROULER propose d'installer celui qui manque.",
  "Rally Weekend's calendar no longer crashes the game when ACR Remixer's stages are installed.": "Le calendrier du Rally Weekend ne fait plus planter le jeu quand des spéciales d'ACR Remixer sont installées.",
- "this rally has stages on COMMUNITY tracks: it needs ACR Daily {0} or newer": "ce rallye a des spéciales sur des tracés de la COMMUNAUTÉ : il faut ACR Daily {0} ou plus récent"
+ "this rally has stages on COMMUNITY tracks: it needs ACR Daily {0} or newer": "ce rallye a des spéciales sur des tracés de la COMMUNAUTÉ : il faut ACR Daily {0} ou plus récent",
+ "Commentary in your language, a new WATCH": "Les commentaires dans ta langue, un nouveau REGARDER",
+ "WATCH TV commentary in 10 languages, each with its own voices. Pick one in SETTINGS, where you download or remove each language.": "Les commentaires de WATCH TV en 10 langues, chacune avec ses propres voix. Choisis-en une dans PARAMÈTRES, où tu télécharges ou supprimes chaque langue.",
+ "WATCH has three tabs: LIVE, REPLAY and INTERVIEWS. INTERVIEWS plays the day's team radio messages, daily by daily, once you have driven it.": "REGARDER a trois onglets : EN DIRECT, REPLAY et INTERVIEWS. INTERVIEWS passe les messages radio du jour, spéciale par spéciale, une fois que tu l'as courue.",
+ "HOME: the WATCH tile takes REPLAY's place. Your replays are in WATCH › REPLAY.": "ACCUEIL : la tuile REGARDER remplace REPLAY. Tes replays sont dans REGARDER › REPLAY.",
+ "Tyre sounds are back: ghost cars no longer silence your car's tyres for the whole stage and its replay.": "Le bruit des pneus est de retour : les voitures fantômes ne coupent plus le son de tes pneus pendant toute la spéciale et son replay.",
+ "No-aids events allow the starting handbrake assist everywhere: only ABS and TC must be off.": "Les épreuves sans aides autorisent partout l'aide au frein à main au départ : seuls l'ABS et le TC doivent être coupés.",
+ "The app no longer crashes when a wheel's buttons are read at a ranked start.": "L'appli ne plante plus quand elle lit les boutons d'un volant au départ d'un classé.",
+ "WATCH TV: many commentary fixes in every language; no goodbye when TV moves to the other daily.": "WATCH TV : de nombreuses corrections des commentaires dans toutes les langues ; plus d'au revoir quand la TV passe à l'autre spéciale du jour."
 };

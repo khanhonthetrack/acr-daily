@@ -75,6 +75,21 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
+    // since 0.2.8 (aeccde54..): no aids = ABS + TC only everywhere (e7476d8f, cff019d1), commentary in 9 more languages
+    // (60620b2f, 4dd4927e, 941c84cc..cd3264f6), WATCH's sub-tabs + INTERVIEWS (7daa7fa4, 28f0a6c2), commentary packs in
+    // SETTINGS (978705f1), the ghosts' tyre sound (552e1131), HOME's WATCH tile (e2cebf2d), wheel buttons (87f6917a).
+    version: '0.2.9', date: '2026-12-05', title: N_("Commentary in your language, a new WATCH"), photo: 'monte-carlo',
+    changes: [
+      NEW(N_("WATCH TV commentary in 10 languages, each with its own voices. Pick one in SETTINGS, where you download or remove each language.")),
+      NEW(N_("WATCH has three tabs: LIVE, REPLAY and INTERVIEWS. INTERVIEWS plays the day's team radio messages, daily by daily, once you have driven it.")),
+      BETTER(N_("HOME: the WATCH tile takes REPLAY's place. Your replays are in WATCH › REPLAY.")),
+      FIX(N_("Tyre sounds are back: ghost cars no longer silence your car's tyres for the whole stage and its replay.")),
+      FIX(N_("No-aids events allow the starting handbrake assist everywhere: only ABS and TC must be off.")),
+      FIX(N_("The app no longer crashes when a wheel's buttons are read at a ranked start.")),
+      FIX(N_("WATCH TV: many commentary fixes in every language; no goodbye when TV moves to the other daily.")),
+    ],
+  },
+  {
     // since 0.2.7 (a1c20727..): the interview's comment box (e8fc53ad), stage scores for remixed stages only (e8fc53ad),
     // REMIX splits (e8fc53ad), custom events + crews (8540eda1, 562fffcb), TV fixes (decdef68, 20aca03a), several countries +
     // crews' voice (d58567cd), see-through ghosts (c5928a6d), drive alone + phone notes (820ffd13), Tossa (64c7440c, f15154aa),

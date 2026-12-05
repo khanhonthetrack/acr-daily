@@ -2679,5 +2679,6 @@
  "Its commentary is removed from this PC. You can download it again later.": "Komentarz zostanie usunięty z tego PC. Możesz go później pobrać ponownie.",
  "KEEP": "ZOSTAW",
  "No commentary on this PC yet: download a language below.": "Na tym PC nie ma jeszcze komentarza: pobierz język poniżej.",
- "%s is not downloaded: %s meanwhile.": "%s nie jest pobrany: na razie %s."
+ "%s is not downloaded: %s meanwhile.": "%s nie jest pobrany: na razie %s.",
+ "%d MB": "%d MB"
 }

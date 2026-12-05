@@ -2577,5 +2577,6 @@
  "Its commentary is removed from this PC. You can download it again later.": "它的解说将从这台电脑删除。以后可以再次下载。",
  "KEEP": "保留",
  "No commentary on this PC yet: download a language below.": "这台电脑上还没有解说：请在下方下载一种语言。",
- "%s is not downloaded: %s meanwhile.": "%s 尚未下载：暂时使用%s。"
+ "%s is not downloaded: %s meanwhile.": "%s 尚未下载：暂时使用%s。",
+ "%d MB": "%d MB"
 }

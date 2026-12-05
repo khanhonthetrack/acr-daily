@@ -3007,5 +3007,13 @@ export default {
  "New in COMMUNITY: Albert Palahí's Tossa de Mar - Sant Feliu, a tarmac stage on the Costa Brava, in Free Practice and Rally Weekend.": "社区新增：Albert Palahí 的 Tossa de Mar - Sant Feliu，Costa Brava 的柏油赛段，可在 Free Practice 和 Rally Weekend 中驾驶。",
  "Rallies, championships and custom events can use the community tracks (Tossa, Lousã, Thiérache, London). DRIVE offers to install a missing one.": "拉力赛、锦标赛和自定义赛事都能使用社区赛段（Tossa、Lousã、Thiérache、London）。缺少时点“出发”会提示安装。",
  "Rally Weekend's calendar no longer crashes the game when ACR Remixer's stages are installed.": "装有 ACR Remixer 的赛段时，Rally Weekend 的日历不再导致游戏崩溃。",
- "this rally has stages on COMMUNITY tracks: it needs ACR Daily {0} or newer": "此拉力赛有社区赛段：需要 ACR Daily {0} 或更新版本"
+ "this rally has stages on COMMUNITY tracks: it needs ACR Daily {0} or newer": "此拉力赛有社区赛段：需要 ACR Daily {0} 或更新版本",
+ "Commentary in your language, a new WATCH": "用你的语言解说，全新的观看",
+ "WATCH TV commentary in 10 languages, each with its own voices. Pick one in SETTINGS, where you download or remove each language.": "WATCH TV 解说支持 10 种语言，每种都有自己的声音。在设置中选择，并可下载或删除每种语言。",
+ "WATCH has three tabs: LIVE, REPLAY and INTERVIEWS. INTERVIEWS plays the day's team radio messages, daily by daily, once you have driven it.": "观看现有三个标签：直播中、回放和采访。采访会在你跑完后，按每日赛段播放当天的车队无线电消息。",
+ "HOME: the WATCH tile takes REPLAY's place. Your replays are in WATCH › REPLAY.": "首页：观看磁贴取代了回放。你的回放在 观看 › 回放 中。",
+ "Tyre sounds are back: ghost cars no longer silence your car's tyres for the whole stage and its replay.": "轮胎声回来了：幽灵车不再让你的车在整个赛段及其回放中失去轮胎声。",
+ "No-aids events allow the starting handbrake assist everywhere: only ABS and TC must be off.": "无辅助赛事现在处处允许起步手刹辅助：只需关闭 ABS 和 TC。",
+ "The app no longer crashes when a wheel's buttons are read at a ranked start.": "排位赛起步时读取方向盘按键，应用不再崩溃。",
+ "WATCH TV: many commentary fixes in every language; no goodbye when TV moves to the other daily.": "WATCH TV：所有语言的解说都有大量修复；TV 切换到另一个每日赛段时不再道别。"
 };

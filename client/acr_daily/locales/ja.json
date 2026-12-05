@@ -2577,5 +2577,6 @@
  "Its commentary is removed from this PC. You can download it again later.": "この言語の実況をこのPCから削除します。あとで再ダウンロードできます。",
  "KEEP": "残す",
  "No commentary on this PC yet: download a language below.": "このPCにはまだ実況がありません。下から言語をダウンロードしてください。",
- "%s is not downloaded: %s meanwhile.": "%sはダウンロードされていません。それまでは%s。"
+ "%s is not downloaded: %s meanwhile.": "%sはダウンロードされていません。それまでは%s。",
+ "%d MB": "%d MB"
 }

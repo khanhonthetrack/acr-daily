@@ -3007,5 +3007,13 @@ export default {
  "New in COMMUNITY: Albert Palahí's Tossa de Mar - Sant Feliu, a tarmac stage on the Costa Brava, in Free Practice and Rally Weekend.": "Új a KÖZÖSSÉG oldalon: Albert Palahí Tossa de Mar - Sant Feliu szakasza, aszfaltos szakasz a Costa Bravan, Free Practice és Rally Weekend módban.",
  "Rallies, championships and custom events can use the community tracks (Tossa, Lousã, Thiérache, London). DRIVE offers to install a missing one.": "Ralik, bajnokságok és saját események használhatják a közösségi pályákat (Tossa, Lousã, Thiérache, London). Hiányzónál az INDULÁS felajánlja a telepítést.",
  "Rally Weekend's calendar no longer crashes the game when ACR Remixer's stages are installed.": "A Rally Weekend naptára miatt már nem omlik össze a játék, ha ACR Remixer szakaszok vannak telepítve.",
- "this rally has stages on COMMUNITY tracks: it needs ACR Daily {0} or newer": "ennek a ralinak KÖZÖSSÉGI pályákon is vannak szakaszai: ACR Daily {0} vagy újabb kell hozzá"
+ "this rally has stages on COMMUNITY tracks: it needs ACR Daily {0} or newer": "ennek a ralinak KÖZÖSSÉGI pályákon is vannak szakaszai: ACR Daily {0} vagy újabb kell hozzá",
+ "Commentary in your language, a new WATCH": "Kommentár a te nyelveden, megújult NÉZD",
+ "WATCH TV commentary in 10 languages, each with its own voices. Pick one in SETTINGS, where you download or remove each language.": "WATCH TV-kommentár 10 nyelven, mindegyik saját hangokkal. Válassz a BEÁLLÍTÁSOK között, ahol minden nyelvet letölthetsz vagy eltávolíthatsz.",
+ "WATCH has three tabs: LIVE, REPLAY and INTERVIEWS. INTERVIEWS plays the day's team radio messages, daily by daily, once you have driven it.": "A NÉZD három fület kapott: ÉLŐ, VISSZAJÁTSZÁS és INTERJÚK. Az INTERJÚK a nap csapatrádió-üzeneteit játssza le szakaszonként, miután te is lementél.",
+ "HOME: the WATCH tile takes REPLAY's place. Your replays are in WATCH › REPLAY.": "KEZDŐLAP: a NÉZD csempe a VISSZAJÁTSZÁS helyére került. A visszajátszásaid: NÉZD › VISSZAJÁTSZÁS.",
+ "Tyre sounds are back: ghost cars no longer silence your car's tyres for the whole stage and its replay.": "Visszatért a gumik hangja: a szellemautók már nem némítják el az autód gumijait az egész szakaszra és a visszajátszásra.",
+ "No-aids events allow the starting handbrake assist everywhere: only ABS and TC must be off.": "A segítség nélküli eseményeken mindenhol engedélyezett a rajtnál a kéziféksegéd: csak az ABS-nek és a TC-nek kell kikapcsolva lennie.",
+ "The app no longer crashes when a wheel's buttons are read at a ranked start.": "Az alkalmazás már nem omlik össze, amikor a kormány gombjait olvassa egy rangsorolt rajtnál.",
+ "WATCH TV: many commentary fixes in every language; no goodbye when TV moves to the other daily.": "WATCH TV: sok kommentárjavítás minden nyelven; nincs búcsú, amikor a TV a másik napi szakaszra vált."
 };

@@ -3043,5 +3043,13 @@ export default {
  "New in COMMUNITY: Albert Palahí's Tossa de Mar - Sant Feliu, a tarmac stage on the Costa Brava, in Free Practice and Rally Weekend.": "Novedad en COMUNIDAD: Tossa de Mar - Sant Feliu, de Albert Palahí, un tramo de asfalto en la Costa Brava, en Free Practice y Rally Weekend.",
  "Rallies, championships and custom events can use the community tracks (Tossa, Lousã, Thiérache, London). DRIVE offers to install a missing one.": "Los rallies, campeonatos y eventos propios pueden usar los tramos de la comunidad (Tossa, Lousã, Thiérache, London). CONDUCIR ofrece instalar el que falte.",
  "Rally Weekend's calendar no longer crashes the game when ACR Remixer's stages are installed.": "El calendario de Rally Weekend ya no cierra el juego cuando hay tramos de ACR Remixer instalados.",
- "this rally has stages on COMMUNITY tracks: it needs ACR Daily {0} or newer": "este rally tiene tramos de la COMUNIDAD: necesita ACR Daily {0} o posterior"
+ "this rally has stages on COMMUNITY tracks: it needs ACR Daily {0} or newer": "este rally tiene tramos de la COMUNIDAD: necesita ACR Daily {0} o posterior",
+ "Commentary in your language, a new WATCH": "Comentarios en tu idioma y un nuevo VER",
+ "WATCH TV commentary in 10 languages, each with its own voices. Pick one in SETTINGS, where you download or remove each language.": "Comentarios de WATCH TV en 10 idiomas, cada uno con sus propias voces. Elige uno en AJUSTES, donde descargas o quitas cada idioma.",
+ "WATCH has three tabs: LIVE, REPLAY and INTERVIEWS. INTERVIEWS plays the day's team radio messages, daily by daily, once you have driven it.": "VER tiene tres pestañas: EN VIVO, REPETICIÓN y ENTREVISTAS. ENTREVISTAS reproduce los mensajes de radio del día, tramo a tramo, una vez que lo hayas corrido.",
+ "HOME: the WATCH tile takes REPLAY's place. Your replays are in WATCH › REPLAY.": "INICIO: la tarjeta VER ocupa el lugar de REPETICIÓN. Tus repeticiones están en VER › REPETICIÓN.",
+ "Tyre sounds are back: ghost cars no longer silence your car's tyres for the whole stage and its replay.": "Vuelve el sonido de los neumáticos: los coches fantasma ya no silencian los neumáticos de tu coche durante todo el tramo y su repetición.",
+ "No-aids events allow the starting handbrake assist everywhere: only ABS and TC must be off.": "Los eventos sin ayudas permiten en todas partes la asistencia de freno de mano en la salida: solo el ABS y el TC deben estar desactivados.",
+ "The app no longer crashes when a wheel's buttons are read at a ranked start.": "La app ya no se cierra al leer los botones de un volante en la salida de una clasificatoria.",
+ "WATCH TV: many commentary fixes in every language; no goodbye when TV moves to the other daily.": "WATCH TV: muchas correcciones de los comentarios en todos los idiomas; sin despedida cuando la TV pasa al otro tramo del día."
 };

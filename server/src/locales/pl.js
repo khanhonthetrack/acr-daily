@@ -3079,5 +3079,13 @@ export default {
  "New in COMMUNITY: Albert Palahí's Tossa de Mar - Sant Feliu, a tarmac stage on the Costa Brava, in Free Practice and Rally Weekend.": "Nowość w SPOŁECZNOŚCI: Tossa de Mar - Sant Feliu od Alberta Palahí, asfaltowy odcinek na Costa Brava, w trybach Free Practice i Rally Weekend.",
  "Rallies, championships and custom events can use the community tracks (Tossa, Lousã, Thiérache, London). DRIVE offers to install a missing one.": "Rajdy, mistrzostwa i własne wydarzenia mogą korzystać z tras społeczności (Tossa, Lousã, Thiérache, London). JEDŹ proponuje instalację brakującej.",
  "Rally Weekend's calendar no longer crashes the game when ACR Remixer's stages are installed.": "Kalendarz Rally Weekend nie wysypuje już gry, gdy są zainstalowane odcinki z ACR Remixer.",
- "this rally has stages on COMMUNITY tracks: it needs ACR Daily {0} or newer": "ten rajd ma odcinki na trasach SPOŁECZNOŚCI: wymaga ACR Daily {0} lub nowszego"
+ "this rally has stages on COMMUNITY tracks: it needs ACR Daily {0} or newer": "ten rajd ma odcinki na trasach SPOŁECZNOŚCI: wymaga ACR Daily {0} lub nowszego",
+ "Commentary in your language, a new WATCH": "Komentarz w twoim języku, nowe OGLĄDAJ",
+ "WATCH TV commentary in 10 languages, each with its own voices. Pick one in SETTINGS, where you download or remove each language.": "Komentarz w WATCH TV w 10 językach, każdy z własnymi głosami. Wybierz język w USTAWIENIACH, gdzie pobierzesz lub usuniesz każdy z nich.",
+ "WATCH has three tabs: LIVE, REPLAY and INTERVIEWS. INTERVIEWS plays the day's team radio messages, daily by daily, once you have driven it.": "OGLĄDAJ ma trzy zakładki: NA ŻYWO, POWTÓRKI i WYWIADY. WYWIADY odtwarzają wiadomości radiowe dnia, odcinek po odcinku, gdy już go przejedziesz.",
+ "HOME: the WATCH tile takes REPLAY's place. Your replays are in WATCH › REPLAY.": "START: kafelek OGLĄDAJ zajmuje miejsce POWTÓREK. Twoje powtórki są w OGLĄDAJ › POWTÓRKI.",
+ "Tyre sounds are back: ghost cars no longer silence your car's tyres for the whole stage and its replay.": "Dźwięk opon wrócił: samochody-duchy nie wyciszają już opon twojego auta na cały odcinek i jego powtórkę.",
+ "No-aids events allow the starting handbrake assist everywhere: only ABS and TC must be off.": "Wydarzenia bez wspomagań wszędzie pozwalają na asystę ręcznego na starcie: wyłączone muszą być tylko ABS i TC.",
+ "The app no longer crashes when a wheel's buttons are read at a ranked start.": "Aplikacja nie zawiesza się już, gdy na starcie rankingowym odczytywane są przyciski kierownicy.",
+ "WATCH TV: many commentary fixes in every language; no goodbye when TV moves to the other daily.": "WATCH TV: wiele poprawek komentarza we wszystkich językach; bez pożegnania, gdy TV przechodzi do drugiego odcinka dnia."
 };
