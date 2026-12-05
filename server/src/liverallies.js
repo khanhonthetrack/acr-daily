@@ -467,8 +467,9 @@ export function turnsOf(input, first, now, stage = 0, opt = null) {
       ops.push({ op: 'jump', row: r, ms: r.penalty_ms });
     } else if (r.turn_at != null && r.started != null && r.started > r.turn_at + turnMs && !r.penalty_ms) {
       // a start after its turn ended, still counted in it (LIVE.lateMs, liveStarted): the seconds late added (the user,
-      // 5 Dec 2026: "10 seconds grace but they are added the late penalty still")
-      r.penalty_ms = Math.ceil((r.started - r.turn_at - turnMs) / 1000) * 1000;
+      // 5 Dec 2026: "10 seconds grace but they are added the late penalty still"), exact to the millisecond, not
+      // rounded ("Exact, 3.7, not rounded")
+      r.penalty_ms = Math.max(1, Math.round(r.started - r.turn_at - turnMs));
       ops.push({ op: 'jump', late: true, row: r, ms: r.penalty_ms });
     }
   }
@@ -542,7 +543,7 @@ export async function settle(env, ev, now) {
         add.push(env.DB.prepare(`INSERT INTO league_penalties (event_id, steam_id, stage_no, ms, reason, by, created)
           SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7 WHERE NOT EXISTS (SELECT 1 FROM league_penalties WHERE event_id = ?1 AND steam_id = ?2
             AND stage_no = ?3 AND by = ?6)`).bind(ev.id, o.row.steam_id, no, o.ms,
-          o.late ? `late start: SS${no + 1} started ${o.ms / 1000} s after the turn ended`
+          o.late ? `late start: SS${no + 1} started ${(o.ms / 1000).toFixed(3)} s after the turn ended`
             : `jump start: SS${no + 1} started ${o.ms / 1000} s before the turn`, OFFICIAL_OWNER.id, now));
       }
       if (stmts.length + add.length > LIVE.writes) { full = true; break; }
