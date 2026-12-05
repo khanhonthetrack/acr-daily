@@ -226,6 +226,21 @@ class Modes(unittest.TestCase):
         self.assertEqual([e for e in self.events[n:] if e != 'tv_move'], [], self.events[n:])
         self.assertEqual(self.events[n:].count('tv_move'), 1)
 
+    def test_no_goodbye_while_tv_moves(self):
+        """WATCH off while TV sets the other daily's stage up: no "That's all from the booth for now" (the Hungarian TV
+        watch of 5 Dec 2026)."""
+        self.app.dailies = {1: dict(held_of(stage_ch()), live=[])}
+        self.cars.append(live_driver(self.clock))
+        self.app.watch.start('daily', 1)
+        self.app.watch.tv = True
+        self.app.tv = {'on': True, 'slot': 1, 'empty_at': None, 'move': None}
+        with mock.patch.object(ig_tv, 'tick', lambda ig, now=None: None):
+            self.run_for(200)
+            self.app.watch.stop()
+            n = len(self.events)
+            self.run_for(60)
+        self.assertNotIn('signoff', self.events[n:])
+
     def test_tv_new_day_set_up_quietly(self):
         """Midnight: the same daily's new stage set up from the menu (ig_tv 'newday'): no "Switching to the other
         daily" (the TV watch of 5 Dec 2026)."""

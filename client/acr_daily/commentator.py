@@ -2568,9 +2568,13 @@ def tick(ig, now=None):
             if b.pending or b.speaking(now):
                 return
             b.reset(None)
-        # WATCH left (not the game's menus over it) after a while: "That's all from us for now..."
+        # WATCH left (not the game's menus over it) after a while: "That's all from us for now..." (not TV moving to
+        # the other daily, WATCH off while the game sets its stage up: "Egyelőre ennyi a fülkéből" between "Irány a
+        # másik daily" and the other stage, the Hungarian TV watch of 5 Dec 2026)
+        from . import ig_tv
         if b is not None and b.session is not None and b.session != 'signoff' and o['on'] and \
-                (w is None or not w.on) and now - b.started >= SIGNOFF_AFTER_S and b.bank and b.bank.has('signoff'):
+                (w is None or not w.on) and not ig_tv.on(a) and \
+                now - b.started >= SIGNOFF_AFTER_S and b.bank and b.bank.has('signoff'):
             b.stop()
             b.reset('signoff')
             b.push('signoff', now, exp=3.0)
