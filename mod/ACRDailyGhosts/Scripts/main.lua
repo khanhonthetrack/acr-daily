@@ -53,6 +53,77 @@ local spawned_this_frame = false
 local function log(fmt, ...) print(TAG .. string.format(fmt, ...) .. "\n") end
 log("loaded")
 
+-- Slow frames, in UE4SS.log (a player, 5 Dec 2026: "brief freezes every few seconds" in big events, ghost cars off too).
+-- A frame of this mod's that took MS or more is one line: its parts (ghost cars, displays, pages) and what in it took
+-- time (each FindAllOf, which walks every object of the engine, timed here for all the mod's scripts; each car made).
+-- A game frame that took GAP_MS or more while this mod's own frames stayed quick is a line too: the freeze is not this
+-- mod's. At most LINES a minute. moving: your car is driving (searches that found nothing wait for it to stop: may_search).
+-- A global (main.lua is at Lua's 200 locals).
+SLOW = {MS = 20, GAP_MS = 150, LINES = 30, minute = -1, said = 0, held = 0, list = {}, in_step = false,
+        last = nil, mod_ms = 0, stage_frames = 0, moving = false, miss = {}}
+function SLOW.say(fmt, ...)
+    local m = math.floor(os.clock() / 60)
+    if m ~= SLOW.minute then
+        if SLOW.held > 0 then log("slow: %d more lines that minute not written", SLOW.held) end
+        SLOW.minute, SLOW.said, SLOW.held = m, 0, 0
+    end
+    if SLOW.said >= SLOW.LINES then
+        SLOW.held = SLOW.held + 1
+        return
+    end
+    SLOW.said = SLOW.said + 1
+    log(fmt, ...)
+end
+function SLOW.note(what, ms)                     -- (something in this frame that took time)
+    if SLOW.in_step then
+        local l = SLOW.list
+        if #l < 40 then l[#l + 1] = {what, ms} end
+    elseif ms >= SLOW.MS then
+        SLOW.say("slow: %s %.0f ms (outside the frame loop)", what, ms)
+    end
+end
+function SLOW.missed(what)                       -- (a search that found nothing: told, not every time)
+    local n = (SLOW.miss[what] or 0) + 1
+    SLOW.miss[what] = n
+    if n == 1 or n % 10 == 0 then
+        SLOW.say("search for %s found nothing (miss %d on this stage)%s", what, n, SLOW.moving and ", driving" or "")
+    end
+end
+if type(FindAllOf) == "function" then
+    SLOW.find = FindAllOf
+    FindAllOf = function(cls)
+        local t0 = os.clock()
+        local r = SLOW.find(cls)
+        SLOW.note("search " .. tostring(cls), (os.clock() - t0) * 1000)
+        return r
+    end
+end
+function SLOW.frame(t0, parts)
+    -- end of a frame of this mod's (t0: when it began; parts: {name, ms}...): told if slow; and the game's frame before
+    -- it, if that was long while this mod's was not
+    local t1 = os.clock()
+    local ms = (t1 - t0) * 1000
+    if SLOW.last and SLOW.stage_frames > 300 then
+        local gap = (t0 - SLOW.last) * 1000
+        if gap >= SLOW.GAP_MS and SLOW.mod_ms < SLOW.MS then
+            SLOW.say("slow: game frame %.0f ms (this mod's frame before it: %.0f ms)%s", gap, SLOW.mod_ms,
+                SLOW.moving and ", driving" or "")
+        end
+    end
+    if ms >= SLOW.MS then
+        local p, w = {}, {}
+        for _, x in ipairs(parts) do
+            if x[2] >= 1 then p[#p + 1] = string.format("%s %.0f", x[1], x[2]) end
+        end
+        for _, x in ipairs(SLOW.list) do
+            if x[2] >= 1 then w[#w + 1] = string.format("%s %.0f ms", x[1], x[2]) end
+        end
+        SLOW.say("slow frame %.0f ms (%s)%s%s", ms, table.concat(p, ", "), #w > 0 and ": " .. table.concat(w, "; ") or "",
+            SLOW.moving and ", driving" or "")
+    end
+    SLOW.last, SLOW.mod_ms, SLOW.list, SLOW.in_step = t1, ms, {}, false
+end
+
 -- This mod's clock (seconds, wall time since the game started: the C library's clock() on Windows), and the app's
 -- clock mapped onto it: the app writes a file at most a frame or so before it is read here, so the smallest
 -- (read here - written there) seen is the gap between the two clocks (it creeps up 1 ms a second, in case).
@@ -783,10 +854,15 @@ function LOOK.anim(actor)
         return mesh:GetLinkedAnimGraphInstanceByTag(tag)
     end)
     if ok and ai and ai.IsValid and ai:IsValid() and LOOK.cls and ai:IsA(LOOK.cls) then return ai end
+    -- (the scan: never while your car drives, and not again for 5 s after one found nothing: LOOK.write asks twice a
+    -- second, WATCH's car each frame, and a car without it made the scan over and over, a freeze each time)
+    if SLOW.moving or os.clock() - (LOOK.miss_t or -1e9) < 5 then return nil end
     for _, x in ipairs(FindAllOf("CarDestructionAnimInstance") or {}) do
         local oko, owner = pcall(function() return x:GetOwningActor() end)
         if oko and owner and owner:IsValid() and owner:GetAddress() == actor:GetAddress() then return x end
     end
+    LOOK.miss_t = os.clock()
+    SLOW.missed("look")
     return nil
 end
 function LOOK.read(actor, ai)
@@ -936,12 +1012,14 @@ local pool_leader = nil          -- (whose crew they follow: your car; another c
 local warm, warm_t = {}, -1e9
 
 local function make(me, g, me_at)
+    local t0 = os.clock()
     local a, snd = spawn(me, g)
     if not a then return nil end
     local c = {actor = a, leader = me_at, cls = g.cls, wheels = wheels_of(a), gauges = gauges(a), detail = true, snd = snd,
                crew_shown = a:GetClass():GetFullName() == me:GetClass():GetFullName()}
     c.crew, c.inside = trim(a)
     quiet_gauges(c)
+    SLOW.note("car made " .. (tostring(g.cls):match("([^/%.]+)_C$") or tostring(g.cls)), (os.clock() - t0) * 1000)
     if trace then trace:write(string.format("# spawn %d %s\n", frame, g.cls)) end
     return c
 end
@@ -1069,13 +1147,20 @@ local settings_comp, settings_event, settings_now = nil, nil, nil
 local MISS_S = 5.0
 local missed_at = {}
 local function may_search(what)
+    -- (and never again while your car is driving: one walk through every object froze the game for a moment, in the
+    -- middle of a stage, every MISS_S, a player's "brief freezes every few seconds", 5 Dec 2026; looked for again when
+    -- the car stops: the finish, a crash, the next start line)
+    if SLOW.moving then return false end
     local t = os.clock()
     local at = missed_at[what]
     if at and t - at < MISS_S then return false end
     missed_at[what] = nil
     return true
 end
-local function search_missed(what) missed_at[what] = os.clock() end
+local function search_missed(what)
+    missed_at[what] = os.clock()
+    SLOW.missed(what)
+end
 local SETTINGS_LIB = nil
 local function game_settings_comp(ev)
     -- the race's settings component as the game itself gets it (what DRIVE writes, drive.lua), if it is this race
@@ -2537,6 +2622,15 @@ local function tick()
     spawned_this_frame = false
     local me, pc = pawn()
     local t = frame_clock(me or pc)
+    if me then                                         -- (slow frames: on a stage, and driving or not)
+        SLOW.stage_frames = SLOW.stage_frames + 1
+        if frame % 15 == 0 then
+            local okv, v = pcall(function() return me:GetVelocity() end)
+            SLOW.moving = okv and v ~= nil and math.sqrt(v.X * v.X + v.Y * v.Y + v.Z * v.Z) > 200
+        end
+    elseif SLOW.stage_frames > 0 then
+        SLOW.stage_frames, SLOW.moving, SLOW.miss = 0, false, {}
+    end
     if me then
         pcall(read_penalty, t)
         pcall(tell_livery, me, t)
@@ -2731,7 +2825,10 @@ local errors, hud_errors, app_errors = 0, 0, 0
 local function step()
     local crumbs = W.on                               -- (WATCH: each step on disk, ghost-crumbs.txt)
     if crumbs then crumb("ghost cars") end
+    local t0 = os.clock()
+    SLOW.in_step = true
     local ok, err = pcall(tick)
+    local t1 = os.clock()
     if crumbs then crumb("hud and pages") end
     if not ok then
         errors = errors + 1
@@ -2744,6 +2841,7 @@ local function step()
             if hud_errors <= 3 or hud_errors % 300 == 0 then log("timer error (%d): %s", hud_errors, tostring(err2)) end
         end
     end
+    local t2 = os.clock()
     if frame % 60 == 0 then pcall(app_dev_reload) end
     if appui then
         local ok3, err3 = pcall(appui.tick, now())
@@ -2752,6 +2850,9 @@ local function step()
             if app_errors <= 3 or app_errors % 300 == 0 then log("ACR DAILY pages error (%d): %s", app_errors, tostring(err3)) end
         end
     end
+    pcall(SLOW.frame, t0, {{"ghost cars", (t1 - t0) * 1000}, {"displays", (t2 - t1) * 1000},
+                           {"pages", (os.clock() - t2) * 1000}})
+    SLOW.in_step = false
     return false
 end
 if type(LoopInGameThreadAfterFrames) == "function" then
