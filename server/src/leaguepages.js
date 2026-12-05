@@ -132,6 +132,8 @@ table.phone th:first-child,table.phone td.pos{position:sticky;left:0;z-index:1;b
 table.phone th:nth-child(2),table.phone td.drv{position:sticky;left:34px;z-index:1;background:var(--bg);max-width:42vw;overflow:hidden;text-overflow:ellipsis}
 table.phone tr.me td.pos,table.phone tr.me td.drv{background:#2A0A0E}
 table.phone td.tot small.why{max-width:none;min-width:8.5em}
+table.wide .stk{position:sticky;z-index:1;background:var(--bg)}table.wide tr.me .stk{background:#2A0A0E}
+table.wide .stk.last{box-shadow:inset -1px 0 0 var(--line2)}
 table{border-collapse:collapse;width:100%;font-feature-settings:'tnum'}
 th{font:600 11px/1 Barlow,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3);padding:8px 10px 10px 0;text-align:left;white-space:nowrap;border-bottom:1px solid var(--line2)}
 th.r,td.r{text-align:right}
@@ -1072,8 +1074,11 @@ export function eventPage(id, env, meta = {}) {
       var b=el('button','tab'+((g?GSEL:'')===k?' on':''),x.name);b.onclick=function(){GSEL=k;standings(e)};tb.appendChild(b)});gt.appendChild(tb)}
     // a phone: Pos, Driver, Total and Gap first, the stages after them, sideways under the name that stays (Total, Gap
     // and DNF were off a 360 px screen, 760 to 990 px over, nothing saying it scrolled: a UI review, Nov 2026)
-    var phone=NARROW.matches;t.className=phone?'phone':'';
-    function row(tr,c){(phone?[c.pos,c.drv,c.tot,c.gp,c.car].concat(c.ss):[c.pos,c.drv,c.car].concat(c.ss,[c.tot,c.gp])).forEach(function(x){if(x)tr.appendChild(x)})}
+    // a wider screen: Pos, Driver and Car stay at the left while the stages scroll by, Total and Gap right after them (a
+    // player, 5 Dec 2026: "almost impossible to good check a more then 11 stages result table while keeping the overview")
+    var phone=NARROW.matches;t.className=phone?'phone':'wide';
+    function row(tr,c){if(!phone)[c.pos,c.drv,c.car].forEach(function(x,i,a){if(x){x.classList.add('stk');if(i===a.length-1||!a[i+1])x.classList.add('last')}});
+      (phone?[c.pos,c.drv,c.tot,c.gp,c.car].concat(c.ss):[c.pos,c.drv,c.car,c.tot,c.gp].concat(c.ss)).forEach(function(x){if(x)tr.appendChild(x)})}
     var h=el('tr');row(h,{pos:el('th',null,${tq('Pos')}),drv:el('th',null,e.crew?${tq('Driver / co-driver')}:${tq('Driver')}),car:e.car?null:el('th',null,${tq('Car')}),
       ss:e.stages.map(function(s){var th=el('th','r','SS'+s.no);th.title=s.name||'';return th}),tot:el('th','r',${tq('Total')}),gp:el('th','r',${tq('Gap')})});t.appendChild(h);
     if(!rows.length){var tr=el('tr'),td=el('td','empty',e.status==='upcoming'?${tq('The event has not opened yet.')}:e.standings.length?${tq('Nobody in it has started yet.')}:${tq('Nobody has started yet.')});
@@ -1105,8 +1110,13 @@ export function eventPage(id, env, meta = {}) {
       if(r.liveGapMs!=null&&r.status!=='finished'&&r.status!=='dsq'&&!(r.status==='dnf'&&r.classified)){if(r.liveGapMs)gp.textContent=gap(r.liveGapMs);gp.appendChild(el('small',null,F(${tq('after SS{0}')},r.liveGapAfter)))}
       if(r.stewardMs&&r.status!=='dsq')tot.appendChild(el('small',null,' '+F(${tq('incl. {0} stewards')},secs(r.stewardMs))));
       row(tr,{pos:pos,drv:d,car:car,ss:ss,tot:tot,gp:gp});t.appendChild(tr)});
-    h.setAttribute('data-nopage','');paginate(t,'event'+(g?GSEL:''),$('stwrap'));   // (30 a page: src/pager.js)
+    h.setAttribute('data-nopage','');paginate(t,'event'+(g?GSEL:''),$('stwrap'),null,function(){if(!phone)stickLeft(t)});   // (30 a page: src/pager.js)
+    if(!phone)stickLeft(t);if(!t._stuck){t._stuck=true;window.addEventListener('resize',function(){if(t.className==='wide')stickLeft(t)})}
     scrollHint($('stwrap'))}
+  // the pinned columns' places: each at the left edge of its header cell (the widths follow the names in them)
+  function stickLeft(t){var hs=t.rows[0]?t.rows[0].querySelectorAll('.stk'):[],at=[],x0=t.getBoundingClientRect().left;
+    for(var i=0;i<hs.length;i++){hs[i].style.left='';at.push(Math.round(hs[i].getBoundingClientRect().left-x0))}
+    for(var r=0;r<t.rows.length;r++){var cs=t.rows[r].querySelectorAll('.stk');for(var j=0;j<cs.length&&j<at.length;j++)cs[j].style.left=at[j]+'px'}}
   // the drivers' comments on their stages, sent from the app (src/comments.js): every one for whoever runs the event (a
   // league's owner and admins, a cup's maker), else the viewer's own
   function comments(e){var box=$('comments');box.innerHTML='';var C=e.comments||[],all=e.me.readsComments;if(!C.length&&!all)return;
