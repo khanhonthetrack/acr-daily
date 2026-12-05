@@ -64,6 +64,10 @@ export const LIVE = {
   firstStartMs: 3 * MIN,       // the first turn this long after the hour (time to start the game and get ready; 5 min to 24 Nov 2026: the user, "5 is too long")
   turnMs: 20000,               // a driver's turn: this long to start (the app's green light)
   earlyMs: 2000,               // a start this much before its turn still counts as in it (the game's countdown, the clocks)
+  // a start this much after its turn ended (missed: sent to the end, or out) still counts as in that turn. Without it a
+  // start 4 s late was judged against the driver's next turn at the end of the queue, a "jump start" of 17 minutes
+  // (Secret Santa 5 Dec 2026: Tommy, keseso_SO, HUGUIS487, oldtimer44, 4-7 s late; the user had the penalties taken off)
+  lateMs: 10000,
   breakMs: 3 * MIN,            // between stages: a driver joins the next stage's queue this long after their finish
   maxMoves: 3,                 // a turn missed, sent to the end this many times, and missed again: out
   writes: 30,                  // the turns written at most this many statements a look (D1's free plan: 50 queries a request)
@@ -559,12 +563,13 @@ export async function liveStarted(env, ev, steamId, no, b, now) {
   await env.DB.batch([
     env.DB.prepare(`INSERT OR IGNORE INTO live_slots (event_id, stage_no, steam_id, slot_at, created) VALUES (?, ?, ?, ?, ?)`)
       .bind(ev.id, no, steamId, at, now),
-    // (made before the queue moved it on, still on its way to the server: in the turn it missed, back in the queue if
-    // that took it out)
+    // (made before the queue moved it on, still on its way to the server, or up to LIVE.lateMs after: in the turn it
+    // missed, back in the queue if that took it out)
     env.DB.prepare(`UPDATE live_slots SET started = ?1,
-        turn_at = CASE WHEN turn_at IS NULL AND moved_at IS NOT NULL AND ?1 < moved_at THEN moved_at - ?2 ELSE turn_at END,
-        out = CASE WHEN out IN ('dns', 'dnf') AND moved_at IS NOT NULL AND ?1 < moved_at THEN NULL ELSE out END
-      WHERE event_id = ?3 AND stage_no = ?4 AND steam_id = ?5 AND started IS NULL`).bind(at, timingOf(ev).turnMs, ev.id, no, steamId),
+        turn_at = CASE WHEN turn_at IS NULL AND moved_at IS NOT NULL AND ?1 < moved_at + ?6 THEN moved_at - ?2 ELSE turn_at END,
+        out = CASE WHEN out IN ('dns', 'dnf') AND moved_at IS NOT NULL AND ?1 < moved_at + ?6 THEN NULL ELSE out END
+      WHERE event_id = ?3 AND stage_no = ?4 AND steam_id = ?5 AND started IS NULL`)
+      .bind(at, timingOf(ev).turnMs, ev.id, no, steamId, LIVE.lateMs),
   ]);
   return { startedAt: at };
 }
@@ -576,7 +581,7 @@ export async function liveRevived(env, ev, entry, no, b, now) {
   if (!Number.isInteger(no) || no < 1 || entry.done !== no || entry.reason !== `did not start SS${no + 1}`) return false;
   const slot = await env.DB.prepare('SELECT * FROM live_slots WHERE event_id = ? AND stage_no = ? AND steam_id = ?')
     .bind(ev.id, no, entry.steam_id).first();
-  if (!slot || slot.out !== 'dnf' || slot.moved_at == null || startTime(b, ev, now) >= slot.moved_at) return false;
+  if (!slot || slot.out !== 'dnf' || slot.moved_at == null || startTime(b, ev, now) >= slot.moved_at + LIVE.lateMs) return false;
   const r = await env.DB.prepare(`UPDATE league_entries SET status = 'running', reason = NULL, updated = ? WHERE event_id = ?
     AND steam_id = ? AND status = 'dnf' AND reason = ?`).bind(now, ev.id, entry.steam_id, entry.reason).run();
   return r.meta.changes > 0;
@@ -627,7 +632,7 @@ export async function dnsEntries(env, ids, now) {
 export async function liveRefused(env, ev, steamId, b, now) {
   const slot = await env.DB.prepare('SELECT * FROM live_slots WHERE event_id = ? AND stage_no = 0 AND steam_id = ?')
     .bind(ev.id, steamId).first();
-  if (!slot || slot.out !== 'dns' || (slot.moved_at != null && startTime(b, ev, now) < slot.moved_at)) return null;
+  if (!slot || slot.out !== 'dns' || (slot.moved_at != null && startTime(b, ev, now) < slot.moved_at + LIVE.lateMs)) return null;
   return `did not start: missed the turn ${slot.moved + 1} times`;
 }
 
