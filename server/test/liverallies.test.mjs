@@ -234,7 +234,7 @@ test('a start a few seconds after the turn ended: in that turn, no jump start (S
   const id = await published(f, [CAT, BEN, ANN]);
   const t0 = H + LIVE.firstStartMs;
   // Cat's turn 08:05:00-:20 goes by (the queue writes the miss: Cat to the end, Ben's turn), then her start comes,
-  // made at :23.7 (3.7 s late, the game's own countdown): in her turn, not a jump of Ben's and Ann's turns
+  // made at :23.7 (3.7 s late): in her turn, not a jump of Ben's and Ann's turns; the 4 s late added
   await live(f, S(), BEN, t0 + 21000);
   assert.deepEqual([rowOf(f, id, CAT).moved, rowOf(f, id, CAT).moved_at], [1, t0 + 20000]);
   const r = await start(f, id, CAT, t0 + 24000, t0 + 23700);
@@ -243,8 +243,14 @@ test('a start a few seconds after the turn ended: in that turn, no jump start (S
   await start(f, id, ANN, t0 + 40000, t0 + 40000);
   const v = (await live(f, S(), ANN, t0 + 5 * MIN)).body;
   assert.deepEqual(v.queues[0].map((q) => [q.name, q.state, q.penaltyMs]),
-    [['Cat', 'driving', 0], ['Ben', 'driving', 0], ['Ann', 'driving', 0]]);
-  assert.equal(f.db.prepare('SELECT COUNT(*) AS n FROM league_penalties').get().n, 0);
+    [['Cat', 'driving', 4000], ['Ben', 'driving', 0], ['Ann', 'driving', 0]]);
+  const late = f.db.prepare('SELECT * FROM league_penalties').all();
+  assert.deepEqual(late.map((p) => [p.steam_id, p.stage_no, p.ms]), [[CAT, 0, 4000]]);
+  assert.match(late[0].reason, /late start: SS1 started 4 s after the turn ended/);
+  // more looks: no second penalty
+  await live(f, S(), BEN, t0 + 6 * MIN);
+  assert.equal(f.db.prepare('SELECT COUNT(*) AS n FROM league_penalties').get().n, 1);
+  // a start on time (within its turn) gets nothing: Ben's and Ann's above
   // later than LIVE.lateMs: still judged against the turn at the end of the queue (a real jump start)
   const g = world();
   const id2 = await published(g, [CAT, BEN, ANN]);
