@@ -32,6 +32,11 @@ POV_DIRS = ((0, 'up'), (9000, 'right'), (18000, 'down'), (27000, 'left'))
 LOG_KEEP = 300
 PAD_LOOK_S = 3.0
 JOY_RE = re.compile(r'GenericUSBController_Button(\d+)_([0-9A-Fa-f]{4})_([0-9A-Fa-f]{4})$')
+# winmm's joystick calls one at a time, in the whole app: the pages' wheel (here), the ghost camera's button
+# (ghostui.CameraKeys) and the cards' buttons (cardbuttons.Buttons) each scan on a thread of their own. A scan's
+# joyGetDevCapsW while another's joyGetPosEx runs crashes inside a wheel's driver (4 Dec 2026, crash.txt; 5 Dec: the
+# app gone at a ranked start, StrandedComrade). Scans wait for it; the polls on the app's thread never do (busy: skipped).
+WINMM_LOCK = threading.Lock()
 
 
 def bindings(path=None):
@@ -76,7 +81,7 @@ class MenuInputs:
         self._joy_ids, self._joy_at, self._joy_busy = {}, -1e9, False
         # (winmm's joystick calls one at a time: the scan's joyGetDevCapsW on its thread while poll's joyGetPosEx ran
         # crashed inside a wheel's driver, 4 Dec 2026, crash.txt "access violation" at look. poll never waits for it)
-        self._winmm_lock = threading.Lock()
+        self._winmm_lock = WINMM_LOCK
         try:
             self.winmm = ctypes.windll.winmm
         except Exception:

@@ -20,6 +20,7 @@ from ctypes import wintypes
 
 from . import ghostcars as gc, livelink, liveries_ui, widgets
 from .ingamehud import camera_groups
+from .ingamenav import WINMM_LOCK
 from .telemetry import ReplaySource, SharedMemory, _Block
 from .i18n import _
 from . import i18n
@@ -212,7 +213,9 @@ class CameraKeys:
             try:
                 caps = ctypes.create_string_buffer(728)
                 for jid in range(16):
-                    if self.winmm.joyGetDevCapsW(jid, caps, 728) == 0:
+                    with WINMM_LOCK:                     # (ingamenav.WINMM_LOCK: one joystick call at a time)
+                        got = self.winmm.joyGetDevCapsW(jid, caps, 728)
+                    if got == 0:
                         mid, pid = struct.unpack_from('<HH', caps.raw, 0)
                         for vid, ppid, button in self.joy:
                             if (mid, pid) == (vid, ppid):
@@ -241,7 +244,13 @@ class CameraKeys:
         info = _JOYINFOEX(dwSize=ctypes.sizeof(_JOYINFOEX), dwFlags=0x80)         # JOY_RETURNBUTTONS
         try:
             for jid, buttons in list(self._joy_ids.items()):
-                if self.winmm.joyGetPosEx(jid, ctypes.byref(info)) == 0:
+                if not WINMM_LOCK.acquire(blocking=False):
+                    break                                # (a scan is in the driver: next poll)
+                try:
+                    got = self.winmm.joyGetPosEx(jid, ctypes.byref(info))
+                finally:
+                    WINMM_LOCK.release()
+                if got == 0:
                     for b in buttons:
                         n += self._edge(('j', jid, b), bool(info.dwButtons >> (b - 1) & 1))
         except OSError:                                  # (the wheel's driver failing: its button given up, _find_joys)

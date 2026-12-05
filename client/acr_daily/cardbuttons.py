@@ -12,7 +12,7 @@ import struct
 import threading
 import time
 
-from .ingamenav import _JOYINFOEX, _XINPUT_STATE
+from .ingamenav import _JOYINFOEX, _XINPUT_STATE, WINMM_LOCK
 
 ACTIONS = ('comment', 'close')
 CAPTURE_S = 10.0                      # SET waits this long for a press
@@ -64,7 +64,9 @@ class Buttons:
             try:
                 caps = ctypes.create_string_buffer(728)
                 for jid in range(16):
-                    if self.winmm.joyGetDevCapsW(jid, caps, 728) == 0:
+                    with WINMM_LOCK:                 # (ingamenav.WINMM_LOCK: one joystick call at a time)
+                        got = self.winmm.joyGetDevCapsW(jid, caps, 728)
+                    if got == 0:
                         mid, pid = struct.unpack_from('<HH', caps.raw, 0)
                         found[jid] = '%04x:%04x' % (mid, pid)
                 self._ids = found
@@ -81,11 +83,15 @@ class Buttons:
         if self.winmm:
             info = _JOYINFOEX(dwSize=ctypes.sizeof(_JOYINFOEX), dwFlags=0x80)   # JOY_RETURNBUTTONS
             for jid, dev in list(self._ids.items()):
+                if not WINMM_LOCK.acquire(blocking=False):
+                    break                            # (a scan is in the driver: next poll)
                 try:
                     if self.winmm.joyGetPosEx(jid, ctypes.byref(info)) != 0:
                         continue
                 except OSError:
                     continue
+                finally:
+                    WINMM_LOCK.release()
                 for i in range(32):
                     if info.dwButtons >> i & 1:
                         out.add('j:%s:%d' % (dev, i + 1))
