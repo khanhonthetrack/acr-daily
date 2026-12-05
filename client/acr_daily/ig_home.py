@@ -11,8 +11,8 @@ GAP = 20
 BIG_H, SMALL_H = 500, 350              # (the page's height filled: 200 were left empty at its foot, 22 Nov 2026)
 BIG = ('events', 'live')
 # (the user, 26 Nov 2026: REPLAY in PROFILE's place, PROFILE in the header; then CODRIVER where WATCH was, REPLAY
-# after it, WATCH in the header)
-SMALL = ('comp', 'copilot', 'replay', 'community')
+# after it, WATCH in the header; 5 Dec 2026: WATCH in REPLAY's place, replays are WATCH's REPLAY sub-tab)
+SMALL = ('comp', 'copilot', 'watch', 'community')
 
 
 def opened(ig):

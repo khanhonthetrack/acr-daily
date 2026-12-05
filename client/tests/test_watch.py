@@ -470,16 +470,16 @@ class Home(unittest.TestCase):
         ig.app.credits = {'balance': 50}
         node = ig_home.page(ig)
         self.assertEqual(check(node), [])
-        # (26 Nov 2026: CODRIVER and REPLAY in the places of WATCH and PROFILE, both in the header)
-        for key in ('events', 'comp', 'copilot', 'replay', 'community'):
+        # (26 Nov 2026: CODRIVER in WATCH's place, PROFILE in the header; 5 Dec 2026: WATCH in REPLAY's place)
+        for key in ('events', 'comp', 'copilot', 'watch', 'community'):
             self.assertIn('home.go:%s' % key, str(node))
-        self.assertNotIn('home.go:watch', str(node))
-        self.assertIn('Every run kept', str(node))
+        self.assertNotIn('home.go:replay', str(node))
+        self.assertIn('Everyone on a stage now', str(node))
         self.assertIn('CODRIVER', str(node))
         s = str(node)                                # (in this order, left to right)
         self.assertLess(s.index('home.go:comp'), s.index('home.go:copilot'))
-        self.assertLess(s.index('home.go:copilot'), s.index('home.go:replay'))
-        self.assertLess(s.index('home.go:replay'), s.index('home.go:community'))
+        self.assertLess(s.index('home.go:copilot'), s.index('home.go:watch'))
+        self.assertLess(s.index('home.go:watch'), s.index('home.go:community'))
 
 
 class EventsTab(unittest.TestCase):
