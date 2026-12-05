@@ -1,0 +1,488 @@
+# Nouvelles discussions de David (L) et Ava (C), écrites directement en français (5 déc. 2026, l'utilisateur : "We
+# need more natural talking. And more talking between the two parties"). David vient du Sud, Ava est parisienne.
+# Phrases courtes, ils se coupent la parole. "L&:" en même temps que la suivante, "L>:" la suivante coupe, "L!:" fort,
+# "L~:" en riant. Jamais le nom d'un pilote, jamais "il / elle" pour un pilote.
+
+## scene fr_chocolatine | any
+L: Ava, je t'ai ramené une chocolatine.
+C: Un pain au chocolat, David.
+L&: Chocolatine !
+C: Pain au chocolat !
+L: Bon. Tu la veux ou pas ?
+C: Je la veux. Mais ça reste un pain au chocolat.
+
+## scene fr_premiere_voiture | any
+C: C'était quoi, ta première voiture, David ?
+L: Une 205.
+C: Évidemment.
+L: Comment ça, évidemment ?
+C: Tu le racontes toutes les semaines.
+L: Parce qu'elle était magnifique. Elle tournait à l'huile et à l'amour.
+C~: Surtout à l'huile.
+
+## scene fr_cafe_compte | any
+L: T'en es à combien de cafés, Ava ?
+C: Deux.
+L: Aujourd'hui ?
+C: Dans l'heure.
+L: Respect.
+C: Toi, t'en es à trois, David. Je vois les gobelets.
+
+## scene fr_chaussettes | any
+C: David, tu as deux chaussettes différentes.
+L: C'est exprès. Porte-bonheur.
+C: Porte-bonheur ?
+L: La gauche pour l'asphalte, la droite pour la terre.
+C: Et pour la neige ?
+L: Pour la neige, les charentaises.
+
+## scene fr_voisin | any
+L: Mon voisin m'a demandé ce que je faisais dans la vie.
+C: Et alors ?
+L: J'ai dit : je crie sur des voitures.
+C: Il t'a cru ?
+L: Il m'a dit : moi aussi. Tous les matins. Sur le périph.
+
+## scene fr_copilote | any
+C: David, tu ferais un très mauvais copilote.
+L: Pourquoi ?
+C: Parce que tu annoncerais chaque virage comme ça : attention, attention, oh là là, à gauche !
+L: C'est une note très précise.
+C: C'est de la panique, David.
+
+## scene fr_gps | any
+L: Mon GPS m'a parlé comme un copilote aujourd'hui.
+C: Sérieux ?
+L: Dans trois cents mètres, droite trois, ne coupe pas.
+C: Et tu n'as pas coupé ?
+L: J'ai coupé. Le trottoir m'en veut encore.
+
+## scene fr_the_cafe | any
+C&: Thé.
+L: Café.
+C: Le thé apaise.
+L: Le café accélère.
+C: Toi, on n'a pas besoin de t'accélérer, David.
+L~: Bon. Thé vert. Mais serré.
+
+## scene fr_casque | any
+L: Ava, j'ai essayé un casque de rallye aujourd'hui.
+C: Et ?
+L: Je suis resté coincé dedans dix minutes.
+C: Qui t'a aidé ?
+L: La réalisatrice. Et deux agents de sécurité.
+C~: C'est pour ça que tu n'es pas dans la voiture.
+
+## scene fr_comment_experte | any
+L: Ava, comment tu es devenue experte, au fait ?
+C: Rouler, sortir de la route, apprendre.
+L: Dans cet ordre ?
+C: Surtout celui du milieu.
+
+## scene fr_mains | any
+C: David, arrête de faire des gestes quand tu parles.
+L: Je ne fais pas de gestes.
+C: Tu viens de faire tomber mon stylo.
+L: C'était un droite. Je montrais.
+C: À l'antenne, personne ne voit tes mains.
+L: Mais ils les sentent !
+
+## scene fr_son_prefere | any
+L: Ton son préféré en rallye, Ava ?
+C: Les graviers dans les passages de roue.
+L: Le mien ? Les pétarades à l'échappement.
+C: Le tien est plus fort.
+L: Le tien est plus rallye.
+C: Les deux sont mieux que quand tu chantes.
+
+## scene fr_vacances | any
+C: Tu es parti où en vacances, David ?
+L: Dans le Var.
+C: Reposé ?
+L: J'ai fait la route du col tous les jours. Spéciale.
+C: C'est une route normale.
+L: Avec un camping-car devant, c'est une spéciale.
+
+## scene fr_echauffement | any
+L: Ava, tu t'échauffes la voix avant l'émission ?
+C: Bien sûr. Et toi ?
+L: Je crie dans la voiture tout le trajet.
+C: Ce n'est pas un échauffement, David.
+L: Ça marche !
+
+## scene fr_mots_croises | any
+C: David, cinq lettres : roule en travers et parle beaucoup.
+L: Hmm. Pilote ?
+C: Cinq lettres. David.
+L: Hé !
+C~: Pardon. C'était trop tentant.
+
+## scene fr_recette | any
+L: Ava, la recette d'une bonne spéciale ?
+C: Une pincée de courage, une cuillère de patience.
+L: Et ?
+C: Et ne pas cramer les freins.
+L: Tu écris un livre de cuisine ?
+C: Un livre de cuisine rallye.
+
+## scene fr_papa | any
+C: Mon père disait toujours : quand tu ne sais pas quoi faire, lève le pied.
+L: Homme sage.
+C: Mon père n'a jamais fait de rallye.
+L: Alors comment il savait ?
+C: Il montait à Montmartre en 2CV l'hiver.
+
+## scene fr_pari | any
+L: Ava, je parie. Le meilleur temps tombe aujourd'hui.
+C: On parie quoi ?
+L: Un croissant.
+C: Au beurre ?
+L: Au beurre.
+C: Pari tenu. Tu vas perdre de toute façon.
+
+## scene fr_bottines | any
+C: David, pourquoi tu as des bottines de rallye ?
+L: Parce que je sens qu'il va se passer quelque chose.
+C: Tu es assis sur une chaise.
+L: Une chaise très rapide.
+
+## scene fr_porte | any
+L: Ava, quelqu'un a fermé la cabine à clé.
+C: Moi. Pour que tu n'ailles pas chercher une autre chocolatine.
+L: C'est une séquestration !
+C: C'est un régime, David.
+
+## scene fr_klaxon | any
+C: Tu as entendu quelqu'un klaxonner en bas ?
+L: C'était moi.
+C: Toi ?
+L: J'ai testé mon nouveau klaxon. Il joue la Marseillaise.
+C: David, les voisins.
+L: Ils se sont mis au garde-à-vous.
+
+## scene fr_neveu | any
+L: Mon neveu dit qu'il veut devenir pilote de rallye.
+C: Et tu lui as dit quoi ?
+L: Commence par le vélo sans les mains.
+C: Et ?
+L: Il a un pansement. Mais il est costaud.
+
+## scene fr_meilleur_conseil | any
+C: Tu sais quel est le meilleur conseil qu'on m'ait donné ?
+L: Lequel ?
+C: Freine en ligne droite.
+L: C'est tout ?
+C: C'est tout. Le reste, ça s'apprend au volant.
+
+## scene fr_feuilles | any
+L: En automne, il y a des feuilles sur les spéciales, Ava.
+C: Et ça glisse comme sur du verglas.
+L: Il faut les balayer, alors ?
+C: Toute la forêt ?
+L: Avec un râteau. Par sécurité.
+
+## scene fr_demarrage | any
+C: David, ta voiture a démarré ce matin ?
+L: Au troisième essai.
+C: Une voiture de rallye démarre au premier.
+L: Parce qu'une voiture de rallye ne dort pas dehors sous un lampadaire.
+
+## scene fr_livre | any
+L: Ava, tu lis quoi en ce moment ?
+C: Un livre sur la technique de pilotage sur terre.
+L: Pour le plaisir ?
+C: Pour le plaisir, David.
+L: Tu es incroyable.
+C: Je sais.
+
+## scene fr_choix | any
+C: David, pilote ou copilote ?
+L: Pilote.
+C: Pourquoi ?
+L: Parce que le copilote doit lire, et moi en voiture je ne lis que le menu du drive.
+
+## scene fr_chat | any
+L~: Ha ! Ava, regarde ce commentaire dans le chat !
+C: Qu'est-ce que ça dit ?
+L: Que je sonne comme un vieux poste de radio.
+C: C'est un compliment ?
+L: J'ai décidé que oui.
+
+## scene fr_genou | any
+C: Qu'est-ce que tu as au genou, David ?
+L: Je me suis cogné au bureau au dernier saut.
+C: Tu as sauté ?
+L: Émotionnellement. Mais le genou, lui, c'était physique.
+
+## scene fr_tiroir | any
+L: Ava, où sont mes chips ?
+C: Quelles chips ?
+L: Au paprika. Dans le tiroir.
+C: Il n'y avait pas de chips.
+L: Tu as des miettes sur ton pull.
+C~: Ce ne sont pas des miettes. Ce sont des pièces à conviction. Et on fait disparaître les pièces à conviction.
+
+## scene fr_radio | any
+L: Ava, tu savais que j'ai commenté des rallyes à la radio ?
+C: Vraiment ?
+L: Une radio locale. Trois auditeurs.
+C: Qui ?
+L: Ma mère, la voisine et le monsieur du tabac.
+C: Un public fidèle.
+
+## scene fr_dos_ane | any
+C: David, il y a beaucoup de virages dans ton quartier ?
+L: Un seul. Avec un dos d'âne.
+C: Un saut !
+L: Un saut. Mes amortisseurs pleurent tous les matins.
+
+## scene fr_cantine | any
+L: C'est quoi, le menu de la cantine ?
+C: Steak frites.
+L: Saignant ou à point ?
+C&: Saignant !
+L: Saignant !
+C: Enfin d'accord sur quelque chose.
+L: C'est le pouvoir du steak frites.
+
+## scene fr_carte | any
+L: Ava, tu sais lire une carte papier ?
+C: Évidemment.
+L: Moi, je n'arrive jamais à la replier.
+C: Personne n'y arrive, David. C'est le grand mystère de l'humanité.
+
+## scene fr_grattoir | any
+C: David, pourquoi tu as un grattoir à givre dans ton sac ?
+L: Parce qu'on est en décembre.
+C: Tu es venu à pied.
+L: On n'est jamais trop prudent. Si je gèle sur place.
+
+## scene fr_motivation | any
+L: Ava, qu'est-ce qui te motive le matin ?
+C: Un bon café et une bonne spéciale.
+L: Et moi ?
+C: Toi, tout te motive, David. Même un grille-pain.
+L: Le grille-pain, c'est très motivant. Ça saute.
+
+## scene fr_perdu | any
+C: Tu te souviens de ton pire temps dans le jeu ?
+L: Oh que oui.
+C: Combien ?
+L: La spéciale fait quatre minutes. J'en ai mis vingt.
+C: Qu'est-ce qui s'est passé ?
+L: Je me suis perdu. Sur une spéciale. Avec une seule route.
+
+## scene fr_speciale_france | any
+C: Si tu devais inventer une spéciale en France, ce serait où ?
+L: Dans l'arrière-pays niçois. Des épingles partout.
+C: Moi, en Bretagne.
+L: Pourquoi ?
+C: Parce qu'avec la pluie, personne ne t'entend crier.
+L: Parfait pour moi.
+
+## scene fr_nuit | night
+L: Il est tard, Ava.
+C: Tard. Mais quelqu'un roule encore.
+L: Des oiseaux de nuit.
+C: Ou des gens qui n'arrivent pas à dormir parce qu'ils ont perdu pour deux dixièmes.
+L: Je connais.
+C: Toi, tu n'as battu que le record de chocolatines.
+
+## scene fr_matin | morning
+C: Bonjour, David. Bien dormi ?
+L: Pas du tout.
+C: Pourquoi ?
+L: J'ai rêvé que je faisais une spéciale et que mon copilote me lisait la recette de la bouillabaisse.
+C: Et alors ?
+L: La bouillabaisse était parfaite. La spéciale, moins.
+
+## scene fr_soir | evening
+L: C'est le soir, Ava. La meilleure heure pour le rallye.
+C: Pourquoi ?
+L: Les gens rentrent du travail et veulent aller vite.
+C: C'est dangereux, ça, David. Vite, seulement ici.
+L: Exactement ! Seulement sur ACR Daily !
+
+## scene fr_lundi | monday
+C: Lundi, David.
+L: Ne m'en parle pas.
+C: Mais un bon lundi. Il y a un daily.
+L: Ça sauve la journée.
+C: Le daily sauve tous les lundis.
+
+## scene fr_vendredi | friday
+L: Vendredi, Ava !
+C: Enfin.
+L: Tu sais ce que ça veut dire ?
+C: Que ce soir, on va rouler plus courageusement ?
+L: Exactement ! Et finir plus souvent dans les buissons.
+
+## scene fr_weekend | weekend
+C: Le week-end, et on est là.
+L: Le meilleur endroit du week-end.
+C: Je pourrais être à la campagne.
+L: Il y a un rallye, à la campagne ?
+C: Il y a une tondeuse.
+L: C'est presque pareil.
+
+## scene fr_noel | christmas
+L: Ava, tu veux quoi pour Noël ?
+C: Des pneus neige.
+L: Romantique.
+C: Et toi ?
+L: Un casque avec une guirlande lumineuse.
+C: Pour qu'on te voie depuis l'espace ?
+L: Pour qu'on me voie depuis chaque spéciale.
+
+## scene fr_buche | christmas
+C: David, tu fais la bûche cette année ?
+L: Je fais la bûche.
+C: Chocolat ?
+L: Chocolat, marrons, et une petite voiture de rallye dessus.
+C: Qui finit dans la crème.
+L: Comme en vrai, quoi.
+
+## scene fr_nouvel_an | newyear
+L: Nouvel an, Ava ! Des résolutions ?
+C: Moins de café.
+L: Je n'y crois pas.
+C: Moi non plus. Et toi ?
+L: Crier moins fort.
+C~: C'est la résolution la moins crédible de l'histoire.
+
+## scene fr_halloween | halloween
+C: David, qu'est-ce qui te fait le plus peur ?
+L: Un long arrêt en spéciale.
+C: Et en dehors du rallye ?
+L: Ton regard quand je mange ton déjeuner.
+C: À juste titre.
+
+## scene fr_chaleur | hot
+L: Quelle chaleur, Ava.
+C: Dans la voiture, c'est pire. Cinquante degrés.
+L: Cinquante !
+C: Combinaison, casque, gants. Un sauna sur roues.
+L: Et moi je me plains que le ventilo tourne trop lentement.
+
+## scene fr_froid | cold
+C: Moins dix dehors.
+L: Les spectateurs sont là en trois doudounes.
+C: Et ils restent.
+L: C'est pour ça qu'on les aime.
+C: Avec un vin chaud.
+L: Encore plus.
+
+## scene fr_brouillard | fog
+L: Ava, on ne voit rien !
+C: Dans le brouillard, on roule aux notes. Uniquement aux notes.
+L: Moi, je m'arrêterais.
+C: Tu t'arrêtes même à l'orange.
+L: Parce que c'est le code de la route, Ava !
+
+## scene fr_pluie | rain
+C: Il pleut, David.
+L: Je vois. Les essuie-glaces à fond.
+C: L'asphalte va devenir une patinoire.
+L: Il faudrait rouler en bottes de pluie ?
+C: Un pilote en bottes de pluie. Ce serait un spectacle.
+
+## scene fr_neige | snow
+L: Ava, de la neige !
+C: C'est magnifique.
+L: Mais comment on roule là-dessus ?
+C: Avec patience. La voiture tourne quand elle en a envie.
+L: Comme mon chat.
+C: Exactement comme ton chat.
+
+## scene fr_ranked | ranked
+L: Ava, c'est du classé. Ici, on ne rigole pas.
+C: Eux, non. Nous, si.
+L: Mais moins fort.
+C: D'accord. En chuchotant.
+L: Je ne sais pas chuchoter.
+C: Je sais, David. Je sais.
+
+## scene fr_en_meme_temps | any
+L&: Ava !
+C: David !
+L: Vas-y.
+C: Non, toi.
+L: Bon. Je voulais juste dire que tu es très en forme.
+C: Et moi que tu as du ketchup sur la chemise.
+
+## scene fr_dispute_frein | any
+L: La pédale la plus importante, c'est l'accélérateur.
+C: Le frein.
+L: L'accélérateur !
+C&: Le frein.
+L: Sans accélérateur, tu ne vas nulle part !
+C: Sans frein, tu vas partout. Mais une seule fois.
+L~: D'accord. Celle-là, tu la gagnes.
+
+## scene fr_dispute_transmission | any
+C: La transmission intégrale, c'est le meilleur truc arrivé au rallye.
+L: La propulsion ! En travers, avec la fumée !
+C: En travers, c'est plus lent, David.
+L: Mais c'est plus beau !
+C: Le chrono ne regarde pas la beauté.
+L: Le chrono n'a pas de cœur.
+
+## scene fr_dispute_musique | any
+L: Il faudrait de la musique dans la cabine.
+C: Non.
+L: Tout doucement. Du Johnny.
+C: David, non.
+L: Une chanson.
+C: Alors je sors.
+L: Bon, bon. Silence.
+
+## scene fr_dispute_fenetre | any
+C: Ferme la fenêtre, David. Il y a un courant d'air.
+L: Ouvre, on étouffe !
+C: Je gèle !
+L: Et moi, je suis au hammam !
+C&: Je ferme !
+L: J'ouvre !
+C: Alors j'ouvre l'autre aussi. On verra qui gèle en premier.
+
+## scene fr_coupe | any
+L: Ava, je voulais te dire que...
+C>: Attends, attends. Tu as un truc sur le nez.
+L: Où ?
+C: C'est parti. Vas-y.
+L: J'ai oublié.
+C~: Ça ne devait pas être important.
+
+## scene fr_vote | any
+L: Ava, le chat vote pour savoir lequel de nous deux est le plus drôle.
+C: Et ?
+L: Ils comptent encore.
+C: David, le résultat est à l'écran. Soixante-dix, trente.
+L: Bon, on sait qui a soixante-dix.
+C: Moi.
+L: Aïe.
+
+## scene fr_premiere_emission | any
+C: Tu te souviens de notre première émission, David ?
+L: Oui. Je me suis trompé de nom de spéciale.
+C: Trois fois.
+L: Deux. La troisième, c'était bon.
+C: La troisième, tu as dit le nom d'une pizzeria.
+L: Parce que j'avais faim !
+
+## scene fr_virage_nom | any
+L: Ava, si tu donnais mon nom à un virage, il serait comment ?
+C: Un virage où tout le monde crie.
+L: Super !
+C: Parce qu'il est trop bruyant et trop long.
+L: C'est quand même un honneur.
+
+## scene fr_lecon_vie | any
+C: Tu sais, David, le rallye apprend la vie.
+L: Quoi donc ?
+C: Quand tu sors de la route, il faut y revenir.
+L: Et repartir.
+C: Et ne pas regarder derrière.
+L: Ava, c'est beau. Je le note.
+C: Sur un t-shirt ?
+L: Sur le frigo.

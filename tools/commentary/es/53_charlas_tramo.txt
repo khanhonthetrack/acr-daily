@@ -1,0 +1,469 @@
+# Charlas nuevas durante el tramo (5 dic. 2026), escritas en español: coche en pantalla, pasada rápida o lenta, salida,
+# después del parcial, estudio, lugares. Cortas, vivas, se pisan. Nunca el nombre de un piloto, nunca "él / ella" para
+# un piloto.
+
+## scene est_dejar_ir | car
+C: ¿Lo ves, Tristán? Dejan ir el coche.
+L: ¿Qué significa eso?
+C: No pelean con él. Lo dejan deslizar.
+L: Como yo con la dieta.
+C~: Más o menos.
+
+## scene est_notas_rapido | car
+L: Ximena, ¿a qué velocidad tiene que leer el copiloto?
+C: Más rápido de lo que hablas tú.
+L: Imposible.
+C: Escucha algún día una cámara a bordo. Una ametralladora.
+L: ¿Y el piloto lo entiende todo?
+C: El piloto lo siente.
+
+## scene est_esta_izquierda | car
+C: Ojo con esta izquierda, Tristán.
+L: ¿Cuál?
+C: Esta. Cierra.
+L!: ¡Uy, cierra!
+C: Te lo dije.
+L: Tú lo ves antes de que pase.
+C: Porque he hecho este tramo cien veces. En la cabeza.
+
+## scene est_talud | car
+L: El talud está pegado, Ximena.
+C: A un retrovisor.
+L: El retrovisor creo que ya no lo tienen.
+C: Se quedó en el tramo anterior.
+
+## scene est_manos | car
+C: Mira las manos en la cámara a bordo.
+L: ¡Casi no se mueven!
+C: De eso se trata. Gestos pequeños, mucha velocidad.
+L: Yo en las curvas giro el volante como el timón de un barco.
+C: Lo he visto. En el parking del súper.
+
+## scene est_pulsaciones | car
+L: ¿A cuántas pulsaciones irán, Ximena?
+C: Ciento sesenta, quizá más.
+L: Yo voy a ciento ochenta. Y estoy sentado.
+C: Lo tuyo es el café.
+
+## scene est_pueblo | car
+C: Pasan por un pueblo.
+L: ¿Habrá salido alguien de casa?
+C: Seguro que todo el pueblo está en la puerta.
+L: Con café y bizcocho.
+C: Y un perro que le ladra a cada coche.
+L: El perro es el mejor aficionado.
+
+## scene est_piedras | car
+L: ¿Oyes las piedras, Ximena?
+C: Como granizo sobre chapa.
+L: ¿No le hace daño al coche?
+C: Sí. Pero el cubrecárter está para sufrir.
+L: Heroico, el cubrecárter.
+
+## scene est_bosque | car
+C: Entran en el bosque. Se pone más oscuro.
+L: ¿Y más lento?
+C: No. Solo da más miedo.
+L: Para mí es lo mismo.
+
+## scene est_confianza | car
+L: Ximena, ¿cómo se puede entrar tan rápido en una curva que no se ve?
+C: Confías en las notas. Confías en el copiloto.
+L: ¿Del todo?
+C: Del todo. O nada. En medio está la cuneta.
+
+## scene est_decima | car
+C: Ahora cuenta cada décima.
+L: ¿Cuánto es una décima, Ximena? ¿En metros?
+C: ¿A esta velocidad? Tres, cuatro metros.
+L: ¡Lo que mide mi coche!
+C: Tu coche es más largo, Tristán. Es un familiar.
+
+## scene est_ritmo | car
+L: Han cogido el ritmo, Ximena.
+C: ¿Lo oyes? Freno, giro, gas. Freno, giro, gas.
+L: Como un vals.
+C: Un vals sobre tierra.
+L: ¡Un, dos, tres, izquierda!
+
+## scene est_ojos | car
+C: Tristán, no te tapes los ojos.
+L: Me estoy colocando las gafas.
+C: No llevas gafas.
+L: Pues ya no me tapo los ojos.
+
+## scene est_roderas | car
+L: El coche bota en las roderas.
+C: Los coches de antes las han cavado. Ahora hay que elegir.
+L: ¿Dentro o fuera?
+C: Dentro es más rápido, fuera es más seguro.
+L: ¿Y por dónde van?
+C: Por dentro. Claro.
+
+## scene est_turbo | car
+C: ¿Oyes ese silbido?
+L: ¿Alguien ha abierto una lata?
+C: Es el turbo, Tristán.
+L: Lo sabía. Te estaba poniendo a prueba.
+
+## scene est_silencio | car
+C: ¿Sabes qué es lo que más miedo da dentro del coche?
+L: ¿La cuneta?
+C: El silencio del copiloto.
+L: ¿Por qué?
+C: Porque significa que se ha perdido en las notas.
+L: Madre mía. Eso es peor que la cuneta.
+
+## scene est_rapido | fast
+L: Ximena, ¡esto va rapidísimo!
+C: Muy rápido.
+L: Tan rápido que me da miedo hablar.
+C: Por primera vez en la historia.
+L: Vale, lo digo. ¡Rápido!
+
+## scene est_verde | fast
+C: Parcial en verde, Tristán.
+L: ¡Lo he visto!
+C: ¿Sabes qué es lo más difícil después de un parcial en verde?
+L: ¿Qué?
+C: No empezar a ir todavía más rápido.
+L: ¿Porque luego, cuneta?
+C: Porque luego, cuneta.
+
+## scene est_lider | fast
+L: El líder estará mirando ahora mismo.
+C: Y sin respirar.
+L: ¡Un saludo al líder!
+C: Que se beba un vaso de agua. Lo va a necesitar.
+
+## scene est_calma | fast
+C: Calma. Calma.
+L: ¿Se lo dices a ellos o a mí?
+C: A ti, Tristán. Ellos están tranquilos.
+L: ¡Yo también estoy tranquilo!
+C: Estás de pie.
+L: De tranquilidad.
+
+## scene est_gafar | fast
+L: Ximena, lo voy a decir. Va a ser el nuevo mejor...
+C>: ¡No lo digas!
+L: ¿Por qué?
+C: ¡Lo vas a gafar! Ni una palabra hasta la meta.
+L: Vale. Mmm. ¡Mmmm!
+C~: Eso es todavía peor.
+
+## scene est_riesgo | fast
+C: Están arriesgando, Tristán. Se nota.
+L: ¿Demasiado?
+C: Al límite. Justo al límite.
+L: ¿Y dónde está el límite?
+C: Justo antes del matorral.
+
+## scene est_parpadeo | fast
+L: ¿Cuánto van por delante, Ximena?
+C: Poco. Pero por delante.
+L: ¿Poco cuánto?
+C: Un parpadeo.
+L: ¡Pues no parpadeo!
+
+## scene est_prudentes | slow
+C: Van con prudencia, Tristán.
+L: ¿Demasiada?
+C: Puede. Pero la meta es para quien llega.
+L: Sabio.
+C: Viejo. Pero sabio.
+
+## scene est_no_su_dia | slow
+L: No es su día, Ximena.
+C: Le pasa a todo el mundo.
+L: ¿A ti también?
+C: Yo tuve un año entero así.
+L: Ay. ¿Y qué hiciste?
+C: Comprar neumáticos nuevos. Ayudó.
+
+## scene est_aprenden | slow
+C: Están aprendiendo el tramo. Se nota que miran.
+L: ¿El qué?
+C: Dónde gira, dónde está el salto, dónde se puede cortar.
+L: ¿La próxima vez más rápido?
+C: La próxima vez mucho más rápido.
+
+## scene est_meta | slow
+L: ¿La meta cuenta, Ximena?
+C: La meta siempre cuenta.
+L: ¿Aunque sea el último?
+C: El último en meta está por delante de todos los que no llegaron.
+L: Eso consuela mucho.
+
+## scene est_turismo | slow
+C: Se nota que el copiloto tiene tiempo de leerlo todo.
+L: ¿Hasta las señales?
+C: Hasta los nombres de los pueblos.
+L~: Excursión turística.
+
+## scene est_respira | crash
+L: Madre mía, Ximena.
+C: Respiramos. Por ellos y por ti.
+L: Estoy respirando.
+C: No respiras. Aprietas el vaso hasta romperlo.
+L: Se rompe de la emoción.
+
+## scene est_cuanto | crash
+C: Eso ha costado caro, Tristán.
+L: ¿Cuánto?
+C: Unos segundos. Quizá más.
+L: ¿Se puede recuperar?
+C: ¿En este tramo? Hay que quererlo mucho. Y algo de suerte.
+
+## scene est_entero | crash
+L: ¿El coche está entero, Ximena?
+C: Anda. Eso es lo importante.
+L: ¿Y el parachoques?
+C: Se quedó en el árbol. Un recuerdo para el público.
+
+## scene est_que_dice | crash
+C: Me pregunto qué dirá ahora el copiloto.
+L: ¿Tranquilo, tranquilo, seguimos?
+C: Más bien: ¿hacía falta ir tan rápido?
+L~: Como mi suegra en el coche.
+C: ¡Tristán!
+
+## scene est_curva_hambre | crash
+L: Ximena, ¿alguien se ha salido antes en el mismo sitio?
+C: Dos. Esa curva tiene hambre.
+L: O sea, la culpa es de la curva.
+C: Las curvas nunca tienen la culpa, Tristán. Están quietas.
+
+## scene est_leccion | crash
+C: Esa curva no la van a olvidar nunca.
+L: ¿La apuntarán en las notas?
+C: En rojo. Con exclamación.
+L: Con tres exclamaciones.
+
+## scene est_siguen | crash
+L: ¡Y siguen!
+C: Así se hace. Te sales, vuelves, sigues.
+L: Como en la vida.
+C: Solo que en la vida no hay público que te empuje.
+L: Habla por ti. A mí en invierno me empujan los vecinos.
+
+## scene est_tras_parcial | aftersplit
+C: ¿Has visto ese parcial?
+L: Sí. Y no sé si alegrarme.
+C: ¿Por qué?
+L: Porque queda medio tramo.
+C: Muy listo. Alégrate en la meta.
+
+## scene est_antes_parcial | nearsplit
+L: Llega el parcial, Ximena.
+C: Cruzo los dedos.
+L: ¿Por quién?
+C: Por el crono. Que sea honrado.
+L&: Tres, dos...
+C: ¡Uno!
+
+## scene est_tras_parcial2 | aftersplit
+L: ¿Y qué me dices, Ximena?
+C: Bien. Podría ser mejor. Pero bien.
+L: Parece la reseña de una tortilla.
+C: Una tortilla siempre puede ser mejor.
+L: ¡Si lleva cebolla, no!
+
+## scene est_estudio_clasif | studio
+C: Mira la clasificación, Tristán. Los cinco primeros en un segundo.
+L: ¡En un segundo!
+C: Un segundo. Cinco equipos.
+L: Más apretado que el metro.
+C: En hora punta.
+
+## scene est_estudio_espera | studio
+L: No sale nadie, Ximena.
+C: Buen momento para un café.
+L: Ya me lo he tomado.
+C: Pues el segundo.
+L: El segundo también.
+C: Tristán.
+
+## scene est_estudio_quien | studio
+C: ¿Quién crees que bate hoy el mejor tiempo?
+L: Alguien que todavía no ha salido.
+C: Pronóstico valiente.
+L: Pronóstico seguro. No se puede fallar.
+
+## scene est_estudio_sector | studio
+L: Ximena, ¿qué sector es el más difícil?
+C: El del medio.
+L: Siempre dices el del medio.
+C: Porque siempre es el del medio. Al principio vas fresco, al final sabes que se acaba.
+L: ¿Y en medio?
+C: En medio estás solo con la carretera.
+
+## scene est_estudio_mapa | studio
+C: Mira el mapa. Esta carretera parece un cordón de zapato.
+L: Un cordón desatado.
+C: Y enredado por el gato.
+L: ¿Tu gato tampoco hace caso?
+C: Ningún gato hace caso, Tristán.
+
+## scene est_estudio_pausa | studio
+L: Ximena, ¿qué haces en las pausas?
+C: Miro los parciales.
+L: ¿Y yo?
+C: Tú comes.
+L: Pero de forma profesional.
+
+## scene est_estudio_siguiente | studio
+C: Se nota que alguien se está preparando.
+L: ¿Cómo lo sabes?
+C: Porque se ha quedado todo sospechosamente tranquilo.
+L: ¡La calma antes de la tormenta!
+C: Y antes de tus gritos.
+
+## scene est_nieve_coche | snow
+C: En la nieve todo tarda más, Tristán.
+L: ¿La frenada?
+C: La frenada, el giro, pensar.
+L: ¿Pensar también?
+C: En la nieve te da tiempo a darte cuenta del miedo que tienes.
+
+## scene est_lluvia_coche | rain
+L: El agua corre por el parabrisas.
+C: Los limpias no dan abasto.
+L: ¿Y cómo ven?
+C: Algo ven. Lo demás se lo dice el copiloto.
+
+## scene est_noche_coche | night
+C: De noche los faros lo deciden todo, Tristán.
+L: Como una linterna en el bosque.
+C: Una linterna muy rápida.
+L: Y muy potente.
+C: Y muy cara.
+
+## scene est_niebla_coche | fog
+L: Con niebla no se ven ni los árboles.
+C: A lo mejor es mejor así.
+L: ¿Por qué?
+C: Si no los ves, no les tienes miedo.
+L: Esa filosofía da miedo, Ximena.
+
+## scene est_clasico | classic
+L: ¡Este coche tiene carácter, Ximena!
+C: De la vieja escuela. Sin electrónica, sin piedad.
+L: Como mi primer Ibiza.
+C: ¿Tu Ibiza por lo menos tenía calefacción?
+L: Tenía. Si soplabas fuerte.
+
+## scene est_grupo_b | groupb
+C: Grupo B, Tristán. La locura en estado puro.
+L: ¿Cuántos caballos tenían?
+C: Demasiados. Claramente demasiados.
+L: ¿Cuántos son demasiados?
+C: Los suficientes para que los pilotos rezaran antes de cada tramo.
+
+## scene est_wrc | wrc
+L: Coche moderno, Ximena. Rápido como un cohete.
+C: Y pegado a la carretera.
+L: ¿Y eso?
+C: Aerodinámica. Cuanto más rápido, más apoyo.
+L: Como yo con la nevera.
+
+## scene est_pequeno | rally4
+C: Coche de rally pequeño, pero cuánta diversión.
+L: Pocos caballos.
+C: Por eso hay que ir al cien por cien en todas partes.
+L: ¿Sin descanso?
+C: Ni un momento. Cada levantada de pie se pierde para siempre.
+
+## scene est_grecia | greece
+L: ¡Grecia, Ximena! Piedras y calor.
+C: La Acrópolis de los rallies. Los neumáticos lloran.
+L: ¿Y los pilotos?
+C: Los pilotos sudan.
+L: ¿Y el público?
+C: El público toma un frappé a la sombra.
+
+## scene est_suecia | sweden
+C: Suecia. Nieve, hielo y muros de nieve.
+L: Se puede apoyar uno, ¿no?
+C: Se puede. Se llama apoyarse en el muro.
+L: Como yo en los bolos con las barreras.
+C: Pero más rápido. Y sin zapatos de alquiler.
+
+## scene est_gales | wales
+L: Gales. Bosque, barro y lluvia.
+C: Siempre lluvia.
+L: ¿Siempre?
+C: Cuando no llueve, es que va a llover.
+L: Como en Galicia.
+C: En Galicia por lo menos hay pulpo.
+
+## scene est_monte | montecarlo
+C: Montecarlo. Seco, mojado, hielo. Todo en un tramo.
+L: ¿Qué neumáticos?
+C: Esa es la pregunta del millón.
+L: ¿Y si se equivocan?
+C: Pues van muy lentos. O muy rápidos. En la dirección equivocada.
+
+## scene est_alsacia | alsace
+L: Alsacia, Ximena. ¡Viñedos!
+C: Carreteras estrechas entre las cepas.
+L: Se podría probar el vino de paso.
+C: En el tramo no, Tristán.
+L: ¡Después del tramo!
+C: Después del tramo. A lo mejor.
+
+## scene est_portugal | portugal
+C: Portugal. Aquí el público está en la carretera.
+L: ¿En la carretera?
+C: Se apartan en el último momento.
+L: ¿Valor o locura?
+C: Amor por el rally.
+
+## scene est_kenia | kenya
+L: ¡Kenia, Ximena! ¡Safari!
+C: Polvo, piedras, cebras al lado del tramo.
+L: ¿Cebras?
+C: Aficionados a rayas, Tristán. Muy rápidos.
+L~: Los mejores aficionados del mundo.
+
+## scene est_corcega | corsica
+C: Córcega. Diez mil curvas.
+L: ¿Alguien las ha contado?
+C: Seguro. Y se equivocó hacia la cinco mil.
+L: ¿Y volvió a empezar?
+C: Y se puso a narrar rallies.
+
+## scene est_mexico | mexico
+L: México. Muy alto en la montaña.
+C: A los motores les falta aire.
+L: A mí también me falta aire en un tercero sin ascensor.
+C: Tristán, vives en un bajo.
+L: Por eso mismo.
+
+## scene est_chile | chile
+C: Chile. Tierra rápida y el océano de fondo.
+L: Qué vistas.
+C: Que nadie ve desde el coche.
+L: Qué pena.
+C: Para eso está el helicóptero. Para nosotros.
+
+## scene est_espana | spain
+L: España, Ximena. ¡En casa!
+C: Asfalto como una mesa de billar.
+L: Pero con tierra en las curvas. Cortan y sacan piedras a la carretera.
+C: Y el que pasa después lleva gravilla bajo las ruedas. Como canicas.
+L: Así es nuestro rally. Bonito y traicionero.
+
+## scene est_alemania | germany
+C: Alemania. Viñedos y un campo militar.
+L: ¡Baumholder!
+C: Pistas de hormigón. Y bloques de hormigón enormes en las curvas.
+L: Prefiero no comprobar si son duros.
+C: Lo son. Lo ha comprobado todo el mundo.
+
+## scene est_italia | italy
+L: ¡Italia, Ximena! Pasta, montaña, rally.
+C: ¿En ese orden?
+L: Primero la pasta. Sin pasta no hay energía.
+C: Los pilotos comen pasta antes de salir, ¿lo sabías?
+L: ¡Lo sabía! Entonces yo estoy listo para salir.

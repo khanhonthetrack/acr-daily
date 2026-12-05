@@ -1,157 +1,158 @@
 # Czasy mówione na głos ({TIME}: czas, {GAP}: różnica, {CLOCK}: godzina), powtórki w TV, reporterka przy trasie i
 # ankieta kierowców. Marek (lead), Zofia (colour; Marek mówi do niej „Zosiu”).
+# (5 XII 2026: czasy mówione całą frazą, jak w telewizji: {TIME} = „pięć dwadzieścia i trzysta dwadzieścia dwie
+# tysięczne”, {GAP} = „półtorej sekundy”, „trzy dziesiąte”, „dwie i trzy dziesiąte sekundy”; słowo „sekundy” jest już
+# w {GAP}, więc nie dopisywać go w zdaniu)
 
 ## finish_time | lead | high
 Zatrzymują zegar na {TIME}!
 {TIME}! To ich czas!
 A czas to {TIME}!
-Na zegarze: {TIME}!
-Meldują się na mecie z czasem {TIME}!
-{TIME} dla tej załogi! Zobaczmy, które to miejsce!
+Na zegarze {TIME}!
+Meldują się na mecie! {TIME}!
+{TIME}! Zobaczmy, które to miejsce!
 Czas: {TIME}!
 Zegar pokazuje {TIME}!
-{TIME} w klasyfikacji!
 Kończą z czasem {TIME}!
 {TIME}! Całkiem nieźle!
-Oto czas: {TIME}!
-Linia mety przekroczona, {TIME}!
-Czas oficjalny: {TIME}!
-{TIME} na takim odcinku. Szacunek!
+Jest czas! {TIME}!
+Meta! {TIME}!
+Oficjalnie: {TIME}!
+{TIME} na takim odcinku! Szacunek!
 
 ## colour_finish_time | colour | normal
-{TIME}. Solidny występ, Marku.
+{TIME}. Solidnie, Marku.
 {TIME}. Nie idealnie, ale bardzo przyzwoicie.
-Spojrzą na te {TIME} i pomyślą, że było stać ich na więcej.
-{TIME} na tym odcinku. Podpisałabym się pod tym.
-{TIME}. Czysto, choć nie spektakularnie.
-{TIME}. To nagroda za utrzymanie się na drodze.
-{TIME}. Jest tam kilka dziesiątych, które będą chcieli odzyskać.
-{TIME}, Marku. Z większości będą zadowoleni.
-{TIME}. Czas z dużym zaangażowaniem.
+{TIME}. Myślę, że było ich stać na więcej.
+{TIME} na tym odcinku. Wzięłabym to.
+{TIME}. Czysto, choć bez fajerwerków.
+{TIME}. Nagroda za to, że zostali na drodze.
+{TIME}. Kilka dziesiątych tam zostało, będą chcieli je odzyskać.
+{TIME}, Marku. Raczej będą zadowoleni.
+{TIME}. Pojechane z sercem.
 No to {TIME}. Zobaczmy, kto to pobije.
 {TIME}. Tak wygląda czysty przejazd.
 
 ## split_time_up | lead | high
-{GAP} przewagi nad najlepszym na tym pomiarze!
+{GAP} przewagi na międzyczasie!
 Są tu o {GAP} szybsi od wszystkich!
 {GAP} przed najlepszym czasem!
 {GAP} przewagi! Robi się poważnie!
-{GAP} poniżej najlepszego międzyczasu!
-O {GAP} szybciej w tym punkcie! Łał!
+O {GAP} szybciej w tym miejscu! Wow!
 Patrzcie, {GAP} zapasu!
 Zielony międzyczas! {GAP} przewagi!
-Znaleźli {GAP}! Niewiarygodne!
-{GAP} lepiej od lidera tutaj!
-Fioletowy międzyczas! O {GAP} szybciej!
+Znaleźli {GAP}! Nie do wiary!
+{GAP} lepiej od lidera!
+Fioletowo! O {GAP} szybciej!
 
 ## split_time_down | lead | normal
-{GAP} straty na pomiarze.
+{GAP} straty.
 Tracą tu {GAP} do najlepszego.
-{GAP} straty w tym punkcie.
-O {GAP} wolniej na pomiarze.
+{GAP} straty w tym miejscu.
+O {GAP} wolniej.
 {GAP} straty, ale droga jeszcze długa.
-Do tej pory stracili {GAP}.
+Na razie {GAP} straty.
 {GAP} straty. Trzeba to gdzieś odrobić.
 To {GAP} do odrobienia.
-O {GAP} wolniej tutaj. To jeszcze nie koniec.
-{GAP} straty. Dawaj, naciskaj!
+O {GAP} wolniej. To jeszcze nie koniec.
+{GAP} straty. Dawaj, dociskaj!
 
 ## colour_split_up | colour | high
 {GAP} przewagi, Marku. To bardzo poważne tempo.
 {GAP} z przodu. Niosą ogromną prędkość.
-{GAP} znalezione. Skąd to się bierze?
-{GAP} przewagi. Jeśli to utrzymają, to nowy wzorzec.
+{GAP} znalezione. Skąd oni to biorą?
+{GAP} przewagi. Jak to utrzymają, będzie nowy wzorzec.
 {GAP} w kieszeni. Teraz tylko tego nie zmarnować.
-O {GAP} szybciej. Jak dotąd każdy zakręt idealny.
-{GAP}. Na takim odcinku to ogromny margines.
+O {GAP} szybciej. Na razie każdy zakręt idealny.
+{GAP}. Na takim odcinku to ogromny zapas.
 {GAP} przewagi. Liderowi nie spodoba się ten widok.
 {GAP}. To jest to zaangażowanie, o którym mówiliśmy.
 
 ## colour_split_down | colour | normal
 {GAP} straty, Marku. To nie koniec świata.
 {GAP} straty. Jadą ostrożnie, tak myślę.
-{GAP}. Może mały błąd.
+{GAP}. Może jakiś mały błąd.
 {GAP} straty. Druga połowa bardziej im pasuje.
 {GAP}. Za ostrożnie w pierwszej części.
 {GAP} straty. Na tak długim odcinku to nie dramat.
-{GAP} straty. Chyba za mocno zwolnili w kilku zakrętach.
-{GAP}, Marku. Potrzebują idealnej końcówki.
-{GAP} straty. Wciąż w grze.
+{GAP} straty. Chyba w kilku zakrętach za mocno przyhamowali.
+{GAP}, Marku. Potrzebna idealna końcówka.
+{GAP} straty. Dalej w grze.
 
 ## leader_time | lead | normal
 Czas do pobicia na dziś: {TIME}!
-Na szczycie klasyfikacji: {TIME}!
+Na szczycie tabeli {TIME}!
 Najlepszy czas do tej pory to {TIME}.
 {TIME}. To jest cel!
 Dziś wszyscy gonią {TIME}.
 Wzorzec to {TIME}.
-Kto chce dziś wygrać, musi pobić {TIME}.
+Kto chce dziś wygrać, musi zejść poniżej {TIME}.
 Najszybszy przejazd dnia: {TIME}.
-{TIME}. Czy ktoś pojedzie szybciej?
+{TIME}. Pojedzie ktoś szybciej?
 
 ## colour_leader_time | colour | normal
 {TIME} na prowadzeniu, Marku. Bardzo szybki przejazd.
-Najlepszy czas to {TIME}. Nie jestem pewna, czy dziś padnie.
-{TIME}. Czas bez żadnego błędu.
-{TIME} to cel. Trzeba odważnego przejazdu, żeby to pobić.
+Najlepszy czas to {TIME}. Nie wiem, czy dziś padnie.
+{TIME}. Przejazd bez jednego błędu.
+{TIME} to cel. Żeby to pobić, trzeba odwagi.
 {TIME}. Patrzę na sektory: wszędzie czysto.
 {TIME}, Marku. Trudno będzie się do tego zbliżyć.
-{TIME}. Wzorzec dla wszystkich na dziś.
+{TIME}. Na dziś wzorzec dla wszystkich.
 
 ## clock_now | lead | normal
-Tu w kabinie jest {CLOCK}, a my dalej nadajemy!
-U mnie na zegarku {CLOCK}, a rajdu jeszcze mnóstwo!
-Dla tych, którzy właśnie dołączyli: jest {CLOCK}, a my na żywo w ACR Daily!
+U nas w kabinie {CLOCK}, a my dalej nadajemy!
+Na zegarku {CLOCK}, a rajdu jeszcze mnóstwo!
+Dla tych, co właśnie dołączyli: jest {CLOCK}, jesteśmy na żywo w ACR Daily!
 Jest {CLOCK}. Czwarta kawa, Zosiu?
-Jest {CLOCK}, a odcinek wciąż otwarty!
-Jest {CLOCK}. Czas leci, kiedy się ogląda rajdy!
+Jest {CLOCK}, a odcinek dalej otwarty!
+Jest {CLOCK}. Ale ten czas leci przy rajdach!
 Jest {CLOCK}, a akcja trwa!
-Jest {CLOCK}. Ktoś jeszcze jest głodny?
-Jest {CLOCK}, kochani. Dzięki, że jesteście z nami!
+Jest {CLOCK}. Ktoś jeszcze głodny?
+Jest {CLOCK}, kochani. Dzięki, że jesteście!
 Rzut oka na zegarek: {CLOCK}. Idealna pora na rajd!
 
 ## colour_clock_now | colour | normal
-Jest {CLOCK}, Marku. Siedzimy tu już dłuższą chwilę.
-Już {CLOCK}. Gdzie się podział ten czas?
-Jest {CLOCK}. Powinnam była wziąć kanapkę.
-U mnie {CLOCK}. Wciąż jest czas na dzisiejsze daily.
+Jest {CLOCK}, Marku. Siedzimy tu już dobrą chwilę.
+Już {CLOCK}? Gdzie ten czas uciekł?
+Jest {CLOCK}. Trzeba było wziąć kanapkę.
+U mnie {CLOCK}. Dalej zdążycie z dzisiejszym daily.
 Jest {CLOCK}. Idealna pora na kolejną herbatę.
-Dla tych w domu: jest {CLOCK}. Jeszcze zdążycie z własnym przejazdem.
-Jest {CLOCK}, a klasyfikacja wciąż się zmienia.
+Dla was w domu: jest {CLOCK}. Jeszcze zdążycie z własnym przejazdem.
+Jest {CLOCK}, a tabela dalej się zmienia.
 
 ## scene the_target | studio
 L: Zosiu, jaki jest dziś czas do pobicia?
 C: {TIME}, Marku.
-L: Da się go pobić?
-C: Wszystko da się pobić. Ten potrzebuje po prostu idealnego przejazdu.
+L: Da się to pobić?
+C: Wszystko się da. Tylko tu trzeba idealnego przejazdu.
 
 ## scene what_time_is_it | any
 C: Marku, która godzina?
-L: Jest {CLOCK}.
-C: To znaczy, że za długo patrzę, jak pijesz kawę.
+L: {CLOCK}.
+C: Czyli za długo już patrzę, jak pijesz kawę.
 L: I nie zamierzam przestać!
 
 ## scene gap_talk | car
-L: Ile wynosiła różnica na ostatnim pomiarze, Zosiu?
+L: Ile było na ostatnim międzyczasie, Zosiu?
 C: {GAP}.
-L: Mogą to odwrócić?
-C: Na tym odcinku? Działy się już dziwniejsze rzeczy.
+L: Odwrócą to?
+C: Na tym odcinku? Działy się dziwniejsze rzeczy.
 
 ## scene milliseconds | studio
 L: Zosiu, ile to jest tysięczna sekundy na odcinku?
-C: Mniej więcej trzy centymetry przy pełnej prędkości.
+C: Jakieś trzy centymetry przy pełnej prędkości.
 L: Trzy centymetry!
-C: Właśnie. Najlepszy czas to {TIME}. Liczy się każdy centymetr.
+C: No właśnie. Najlepszy czas to {TIME}. Liczy się każdy centymetr.
 
 ## scene late_shift | studio
 L: Jest {CLOCK}, Zosiu. Kto jeszcze jeździ o tej porze?
-C: Ludzie od rajdów, Marku. Oni nigdy nie śpią.
+C: Rajdowcy, Marku. Oni nigdy nie śpią.
 L: My, jak widać, też nie.
 
 ## scene tenths | car
-C: Ludzie nie zdają sobie sprawy, jak małe są różnice, Marku.
+C: Ludzie nie wiedzą, jak małe są te różnice, Marku.
 L: Dziesiąte części sekundy!
-C: Ostatnia różnica to {GAP}. Dwa zakręty, nic więcej.
+C: Ostatnio było {GAP}. Dwa zakręty, nic więcej.
 L: Dwa zakręty i mnóstwo odwagi.
 
 # ---- powtórki w TV
@@ -161,38 +162,38 @@ Jeszcze raz, w zwolnionym tempie!
 Raz jeszcze!
 Dajcie powtórkę!
 Musicie to zobaczyć jeszcze raz!
-Oto powtórka. Patrzcie uważnie!
+Powtórka. Patrzcie uważnie!
 Zwolnijmy to!
 Jeszcze raz, od wejścia w zakręt!
 Jeszcze jedno spojrzenie!
-Czas na powtórkę! Patrzcie!
+Powtórka! Patrzcie!
 Zobaczmy, jak to się stało!
-Cofnijmy się o kilka sekund!
+Cofnijmy o kilka sekund!
 
 ## replay_crash | colour | normal
 Patrzcie na tył auta. Ucieka, a drogi do złapania już nie ma.
 Widzicie, jak skręcają odrobinę za wcześnie? Tyle wystarczy.
-Auto ląduje lekko bokiem i od tej chwili są pasażerami.
-Tutaj. Lewe koła spadają z krawędzi i auto zostaje wciągnięte.
-Patrzcie na prędkość na wejściu. O jakieś dziesięć kilometrów na godzinę za dużo.
-Hamują, ale na tej nawierzchni auto nie chce się zatrzymać.
-Widać moment, w którym to do nich dociera. Ręce wszędzie.
+Auto ląduje lekko bokiem i od tej chwili są tylko pasażerami.
+Tutaj. Lewe koła spadają z krawędzi i auto wciąga.
+Patrzcie na prędkość na wejściu. Jakieś dziesięć na godzinę za dużo.
+Hamują, ale na tej nawierzchni auto nie chce stanąć.
+Widać moment, kiedy do nich dociera. Ręce wszędzie.
 Tu skarpa łapie przedni narożnik. Nic nie mogli zrobić.
-Patrzcie na tor jazdy. Metr za szeroko, a tu metr to dużo.
-Ciężar się przenosi, tył robi się lekki i po wszystkim.
-Stąd widać, co nadchodzi. Z fotela nie widać nic.
+Patrzcie na tor jazdy. Metr za szeroko, a tu metr to bardzo dużo.
+Ciężar idzie do przodu, tył robi się lekki i po sprawie.
+Stąd widać, co nadchodzi. Z fotela kierowcy nie widać nic.
 
 ## replay_moment | colour | high
 Patrzcie na ten kąt! Ogromny!
 Patrzcie na ręce. Kontra i z powrotem, w pół sekundy.
-Widzicie, jak tył zachodzi? A oni go tam trzymają. Pięknie.
-To jest panowanie nad autem. Po prostu.
-Auto prawie bokiem, a oni wciąż na gazie!
-Pozwalają mu sunąć i łapią w ostatniej chwili.
-Patrzcie na ten drift. Podręcznikowy.
-Moment, w którym wszystko mogło pójść źle. I nie poszło.
+Widzicie, jak tył ucieka? A oni go tam trzymają. Pięknie.
+To jest panowanie nad autem. Tyle.
+Auto prawie bokiem, a oni dalej na gazie!
+Puszczają je i łapią w ostatniej chwili.
+Patrzcie na ten drift. Jak z podręcznika.
+Tu wszystko mogło pójść źle. I nie poszło.
 To nie szczęście. To lata treningu.
-W zwolnionym tempie wygląda na łatwe. Przy pełnej prędkości wcale takie nie jest.
+W zwolnionym tempie wygląda łatwo. Na pełnej prędkości wcale.
 
 ## replay_jump | colour | high
 Patrzcie, jak wysoko!
@@ -200,66 +201,66 @@ Patrzcie, jak płasko ląduje. Idealny skok.
 Tak długo w powietrzu! Patrzcie!
 I lądowanie. Prosto, na cztery koła. Pięknie.
 Patrzcie, jak zawieszenie przyjmuje to lądowanie. Brutalnie.
-Na hopie trzymali gaz do dechy. Odważnie, bardzo odważnie.
-Mocne lądowanie i od razu znowu gaz.
-Patrzcie na prześwit pod kołami!
+Na hopie gaz do dechy. Odważnie, bardzo odważnie.
+Mocne lądowanie i od razu gaz.
+Patrzcie, ile światła pod kołami!
 
 ## replay_purple | colour | normal
-Tu powstaje czas. Patrzcie na tor jazdy.
-Patrzcie na prędkość wyjścia z tego zakrętu. To jest ta różnica.
-Widzicie, jak wcześnie wracają na gaz? To jest fioletowy sektor.
+Tu robią czas. Patrzcie na tor jazdy.
+Patrzcie na wyjście z tego zakrętu. Tu jest ta różnica.
+Widzicie, jak wcześnie są na gazie? To jest fioletowy sektor.
 Hamują tu później niż wszyscy. Patrzcie.
-Wolno wejść, szybko wyjść. W każdym zakręcie.
+Wolno w zakręt, szybko z zakrętu. W każdym.
 Patrzcie, jak mało się ślizgają. Cała prędkość idzie do przodu.
 Na samej granicy przyczepności, ale nigdy za nią.
 Dlatego międzyczas zrobił się fioletowy. Czyste zaangażowanie.
-Każdy ruch jest malutki. To sekret prędkości.
-Patrzcie uważnie. Lepszego przejazdu tędy dziś nie zobaczycie.
+Każdy ruch jest malutki. W tym cały sekret.
+Patrzcie uważnie. Lepiej tędy dziś nikt nie pojedzie.
 
 ## replay_out | lead | normal
 I wracamy na żywo!
-Z powrotem na odcinek, na żywo!
-Wracamy do transmisji na żywo!
+Z powrotem na odcinek!
+Wracamy na żywo!
 Dobra, z powrotem na żywo!
-I znowu jesteśmy na żywo na odcinku!
+I znowu na żywo z odcinka!
 Wracamy do akcji!
-Dość powtórek, wracamy do rajdu na żywo!
+Dość powtórek, wracamy do rajdu!
 Znowu na żywo! Jedziemy!
 
 ## ghost_intro | lead | normal
-Póki jest spokojnie, obejrzyjmy jeszcze raz jeden z dzisiejszych przejazdów!
-Nikogo teraz na odcinku, więc oto przejazd sprzed chwili!
-Przeżyjmy jeszcze raz jeden z dzisiejszych przejazdów, czekając!
-Spokojna chwila, więc wróćmy do wcześniejszego przejazdu!
-Czekając na kolejne auto, oto jedno z wcześniejszych!
-Czas na powrót do przeszłości! Przejazd z dzisiaj!
-Przejazd, który warto zobaczyć jeszcze raz. Proszę bardzo!
+Póki spokojnie, obejrzyjmy jeszcze raz jeden z dzisiejszych przejazdów!
+Na odcinku nikogo, więc przejazd sprzed chwili!
+Czekając, przypomnijmy sobie jeden z dzisiejszych przejazdów!
+Spokojna chwila, więc wracamy do wcześniejszego przejazdu!
+Zanim pojawi się kolejne auto, jedno z wcześniejszych!
+Mała podróż w czasie! Przejazd z dzisiaj!
+Ten przejazd warto zobaczyć jeszcze raz. Proszę bardzo!
 
 ## ghost_talk | colour | normal
-To piękny przejazd do analizy. Patrzcie na rytm.
+Piękny przejazd do analizy. Patrzcie na rytm.
 Patrzcie, jak ustawiają auto przed każdym zakrętem.
-Widać, że nie ryzykują niepotrzebnie. Mądra jazda.
+Nie ryzykują niepotrzebnie. Mądra jazda.
 Tu większość traci czas. Ta załoga nie.
-Patrzcie na zaangażowanie na hopach tutaj.
-Uwielbiam tę płynność. Nic w pośpiechu.
-Punkty hamowania są bardzo równe od początku do końca.
-Z takiego przejazdu można się wiele nauczyć.
+Patrzcie, jak idą na całość na hopach.
+Uwielbiam tę płynność. Nic na siłę.
+Punkty hamowania równiutkie od początku do końca.
+Z takiego przejazdu można się dużo nauczyć.
 Wszędzie niosą prędkość. Robi wrażenie.
 Patrzcie na wyjście z tego zakrętu. Tu jest czas.
 
 # ---- reporterka przy trasie; ankieta kierowców
 ## reporter_call | lead | high
-Przenosimy się na trasę, nasza reporterka ma wieści!
+Łączymy się z trasą, nasza reporterka ma wieści!
 Łączymy się z naszą reporterką na odcinku!
 Nasza reporterka rozmawiała z kierowcami. Posłuchajmy!
-Oddaję głos trasie! Co tam masz dla nas?
+Oddaję głos na trasę! Co tam masz dla nas?
 Na żywo z pobocza!
 Nasza reporterka czeka na odcinku. Proszę!
-Posłuchajmy, co się dzieje na odcinku!
+Posłuchajmy, co słychać na odcinku!
 Nasza reporterka złapała jednego z kierowców. Proszę!
-Wieści z odcinka! Łączymy się od razu!
+Wieści z odcinka! Od razu się łączymy!
 Na pobocze, gdzie nasza reporterka stoi z kibicami!
-Zobaczmy, co mówią kierowcy! Oddaję głos trasie!
+Zobaczmy, co mówią kierowcy! Trasa, proszę!
 
 ## reporter_thanks | lead | normal
 Dzięki! Świetnie, prosto z trasy!
@@ -268,29 +269,29 @@ Wielkie dzięki! Uwielbiam słuchać kierowców!
 Super! Dzięki, baw się dobrze z kibicami!
 Świetna relacja, dziękujemy!
 Dzięki! Wrócimy do ciebie później!
-Dzięki! Ciepło się tam ubierz!
+Dzięki! Ubierz się tam ciepło!
 Dzięki! Zawsze miło usłyszeć to od samych kierowców!
-Dzięki! Co za atmosfera tam u was!
+Dzięki! Ale tam macie atmosferę!
 Dzięki! A teraz z powrotem na odcinek!
 
 ## poll_intro | lead | normal
 Zobaczmy, co powiedzieli nam kierowcy po przejeździe!
 Zadaliśmy kierowcom pytanie po przejeździe. Oto odpowiedzi!
-Oto nasza ankieta wśród dzisiejszych kierowców!
-Co myślą kierowcy? Zobaczmy odpowiedzi!
+Nasza ankieta wśród dzisiejszych kierowców!
+Co myślą kierowcy? Zobaczmy!
 Oto, co mówią dzisiejsi kierowcy!
-Kierowcy przemówili! Oto ankieta!
+Kierowcy zabrali głos! Oto ankieta!
 Czas na ankietę kierowców!
 
 ## poll_talk | colour | normal
-Ciekawe. Nie spodziewałam się tego, Marku.
+Ciekawe. Nie spodziewałam się, Marku.
 Mniej więcej tak, jak myślałam.
 Szczere odpowiedzi. Lubię to.
-Jest wyraźny faworyt, prawda?
-To wiele mówi o tym odcinku.
-Szczerze mówiąc, odpowiedziałabym tak samo.
+Jest wyraźny faworyt, co?
+To dużo mówi o tym odcinku.
+Szczerze? Odpowiedziałabym tak samo.
 Ha, niczego nie ukrywają, co?
-Podział dokładnie pół na pół. Fascynujące.
+Pół na pół. Fascynujące.
 Widać, że dla niektórych to był ciężki dzień.
 Nic dziwnego, po tym, co dziś widzieliśmy.
-Są tam bardzo odważne odpowiedzi.
+Są tu bardzo odważne odpowiedzi.

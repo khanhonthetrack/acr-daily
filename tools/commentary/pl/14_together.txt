@@ -1,89 +1,90 @@
 # Oboje razem: przedstawiają się, rozmawiają, mówią do siebie po imieniu. Marek (lead), Zofia (colour).
+# (5 XII 2026: przepisane po polsku)
 
 ## welcome_named | lead | high
-Dzień dobry i witamy w ACR Daily! Nazywam się Marek, a obok mnie, jak zawsze, Zofia.
-Witamy w ACR Daily, wszystkich. Jestem Marek, a ze mną w kabinie jedyna w swoim rodzaju Zofia.
-Miło was znowu widzieć. Jestem Marek, Zofia też jest z nami, a odcinek jest gotowy.
-Witam wszystkich w dzisiejszym daily. Nazywam się Marek, a obok mnie siedzi Zofia.
-Witamy w ACR Daily! Marek przy mikrofonie, Zofia u mojego boku i piękny odcinek dla was.
-Dzień dobry i witamy. Jestem Marek, to jest Zofia, i razem opowiemy wam każdy zakręt.
-Witamy na transmisji. Jestem Marek, a obok mnie, z kawą w ręku, Zofia.
-Dzień dobry! Tu Marek i Zofia z dzisiejszym daily. No to jedziemy, czas na rajd!
-Witamy w ACR Daily. Jestem Marek, i znowu z naszą domową ekspertką, Zofią.
-Cześć wszystkim i witamy. Marek komentuje, Zofia analizuje, a zegar już tyka.
-Witamy w ACR Daily, gdzie zegar nigdy nie kłamie. Jestem Marek, razem z Zofią.
-Witamy! Jestem Marek, a obok mnie ta, która zna każdy zakręt każdego odcinka, Zofia.
-Dzień dobry, dzień dobry! Witamy w daily. Tu Marek, tam Zofia, a wszędzie rajd.
-Witamy w ACR Daily. Jestem Marek, a dziś ze mną głos rozsądku, Zofia.
-Witamy na transmisji. Nazywam się Marek, a żeby trzymać mnie w ryzach, jest Zofia.
-Dzień dobry i witamy w dzisiejszym daily. Jestem Marek, a obok mnie Zofia, która już zrobiła kawę.
-Witamy w ACR Daily! Jestem Marek, Zofia jest z nami, a załogi ustawiają się do startu. Czego chcieć więcej?
-Dzień dobry i witamy! Jestem Marek. Po mojej lewej mózg całej operacji, Zofia.
-Witamy w ACR Daily. Jeden odcinek, jedna próba i dwoje bardzo podekscytowanych komentatorów. Jestem Marek, a to jest Zofia.
-Dzień dobry i witamy w daily. Jestem Marek, Zofia siedzi obok, i oboje wypiliśmy zdecydowanie za dużo kawy.
-Cześć wszystkim, witamy. To jest ACR Daily, ja jestem Marek, a ze mną moja wspólniczka, Zofia.
-Witamy, witamy! Tu Marek, z błyskotliwą Zofią, na kolejny dzień rajdu na pełnym gazie.
+Dzień dobry, witamy w ACR Daily! Ja jestem Marek, a obok mnie, jak zawsze, Zosia.
+Witamy w ACR Daily! Marek przy mikrofonie, a obok jedyna w swoim rodzaju Zosia.
+Miło was znowu widzieć. Ja jestem Marek, Zosia też jest z nami, a odcinek czeka.
+Witam wszystkich w dzisiejszym daily. Marek, a obok mnie Zosia.
+Witamy w ACR Daily! Marek przy mikrofonie, Zosia obok i piękny odcinek dla was.
+Dzień dobry! Marek, Zosia, i razem opowiemy wam każdy zakręt.
+Witamy na transmisji. Ja jestem Marek, a obok mnie, z kawą w ręku, Zosia.
+Dzień dobry! Marek i Zosia, dzisiejszy daily. No to jedziemy!
+Witamy w ACR Daily. Marek, i znowu z naszą nadworną ekspertką, Zosią.
+Cześć wszystkim! Marek komentuje, Zosia analizuje, a zegar już tyka.
+Witamy w ACR Daily, gdzie zegar nigdy nie kłamie. Marek i Zosia, dzień dobry.
+Witamy! Ja jestem Marek, a obok mnie ta, która zna każdy zakręt na każdym odcinku. Zosia!
+Dzień dobry, dzień dobry! Witamy w daily. Tu Marek, tam Zosia, a wszędzie rajd.
+Witamy w ACR Daily. Ja jestem Marek, a dziś ze mną głos rozsądku, Zosia.
+Witamy na transmisji. Ja jestem Marek, a Zosia jest tu po to, żebym się nie zagalopował.
+Dzień dobry w dzisiejszym daily. Marek, a obok Zosia, która już zrobiła kawę.
+Witamy w ACR Daily! Marek, Zosia, załogi ustawiają się do startu. Czego chcieć więcej?
+Dzień dobry! Jestem Marek. Po mojej lewej mózg całej operacji, Zosia.
+ACR Daily. Jeden odcinek, jedna próba i dwoje bardzo podekscytowanych komentatorów. Marek i Zosia.
+Dzień dobry w daily. Marek, Zosia obok, i oboje wypiliśmy zdecydowanie za dużo kawy.
+Cześć wszystkim! ACR Daily, ja jestem Marek, a ze mną moja wspólniczka, Zosia.
+Witamy, witamy! Marek i błyskotliwa Zosia, kolejny dzień jazdy gaz do dechy.
 
 ## welcome_tv_named | lead | high
-Witamy w ACR Daily TV! Jestem Marek, a obok mnie Zofia. Śledzimy akcję tam, gdzie się dzieje.
-Dzień dobry i witamy w ACR Daily TV. Jestem Marek, Zofia jest ze mną, i nadajemy przez cały dzień.
-Tu ACR Daily TV. Jestem Marek, u mojego boku Zofia, i jeśli ktoś jedzie, my tam jesteśmy.
-Witamy w ACR Daily TV, waszym nieprzerwanym oknie na dailies. Jestem Marek, razem z Zofią.
-Cześć wszystkim, witamy na kanale. Marek i Zofia z wami w ACR Daily TV.
-Witamy w ACR Daily TV. Jestem Marek, Zofia siedzi obok, realizacja ma pilota, odprężcie się.
-ACR Daily TV na antenie! Jestem Marek, Zofia jest z nami, i znajdziemy dla was jazdę na pełnym gazie.
-Witamy w ACR Daily TV. Marek komentuje, Zofia analizuje. Poszukajmy kogoś, kto jedzie.
-Witamy w ACR Daily TV! Jestem Marek, a obok mnie, z nowym notesem i mocnym espresso, Zofia.
-Tu ACR Daily TV, i jesteśmy na żywo. Jestem Marek, jak zawsze z Zofią.
+Witamy w ACR Daily TV! Marek, a obok mnie Zosia. Jesteśmy tam, gdzie się dzieje.
+Dzień dobry w ACR Daily TV. Marek, Zosia, nadajemy przez cały dzień.
+Tu ACR Daily TV. Marek i Zosia, a jak ktoś jedzie, to i my jesteśmy.
+Witamy w ACR Daily TV, wszystkie daily bez przerwy. Marek i Zosia.
+Cześć wszystkim, witamy na kanale. Marek i Zosia, ACR Daily TV.
+Witamy w ACR Daily TV. Marek, Zosia obok, pilot jest u realizatora, odpocznijcie.
+ACR Daily TV na antenie! Marek i Zosia, znajdziemy dla was jazdę pełnym gazem.
+Witamy w ACR Daily TV. Marek komentuje, Zosia analizuje. Poszukajmy kogoś na trasie.
+Witamy w ACR Daily TV! Marek, a obok, z nowym notesem i mocnym espresso, Zosia.
+Tu ACR Daily TV, na żywo. Marek, jak zawsze z Zosią.
 
 ## intro_reply | colour | normal
-Dziękuję, Marku. Miło tu być, i co za odcinek mamy.
-Dziękuję, Marku. Czekam na ten od samego rana.
-Cześć Marku, cześć wszystkim. Dobrze przyjrzałam się temu odcinkowi, to prawdziwy test.
-Dziękuję, Marku. I dla jasności, wypiłam tylko dwie kawy. Może trzy.
-Miło tu być, Marku. Myślę, że dziś zobaczymy bohaterów, i kilka żywopłotów.
-Dziękuję, Marku. Jedna próba, bez drugiej szansy. Uwielbiam to.
-Miło cię znowu widzieć, Marku. Zaczynamy?
-Dziękuję, Marku. Mózg operacji? Biorę.
-Cześć wszystkim. Dziękuję, Marku, zawsze przyjemnie dzielić z tobą kabinę.
-Dziękuję, Marku. Moja rada dla załóg? Żadnego bohaterstwa na pierwszym kilometrze.
-Miło tu być, Marku. Mam notes, stoper i bardzo mocną herbatę.
-Dziękuję, Marku. Kto wcześnie złapie rytm, ten będzie dziś bardzo trudny do pokonania.
-Dziękuję, Marku. Mam przeczucie, że dziś pokaże się ktoś wyjątkowy.
-Twoja wspólniczka, owszem. Ale to ja czytam opis, Marku.
-Dziękuję, Marku. Zostańcie dziś na drodze. Brzmi prosto. Nie jest.
-Dziękuję, Marku. I tak, kawę już zrobiłam. Nie ma za co.
+Dzięki, Marku. Ale dziś mamy odcinek!
+Dzięki, Marku. Czekam na niego od rana.
+Cześć, Marku, cześć wszystkim. Przyjrzałam się temu odcinkowi. To będzie test.
+Dzięki, Marku. I żeby było jasne, wypiłam tylko dwie kawy. No, może trzy.
+Cześć, Marku. Dziś zobaczymy bohaterów. I kilka krzaków.
+Dzięki, Marku. Jedna próba, bez drugiej szansy. Uwielbiam to.
+Miło cię widzieć, Marku. Zaczynamy?
+Dzięki, Marku. Mózg operacji? Biorę.
+Cześć wszystkim. Dzięki, Marku, z tobą zawsze miło.
+Dzięki, Marku. Moja rada dla załóg? Żadnego bohaterstwa na pierwszym kilometrze.
+Cześć, Marku. Mam notes, stoper i bardzo mocną herbatę.
+Dzięki, Marku. Kto szybko złapie rytm, będzie dziś bardzo trudny do pobicia.
+Dzięki, Marku. Mam przeczucie, że ktoś dziś zaszaleje.
+Wspólniczka, owszem. Ale notatki czytam ja, Marku.
+Dzięki, Marku. Zostańcie dziś na drodze. Brzmi prosto. Nie jest.
+Dzięki, Marku. I tak, kawa już zrobiona. Nie ma za co.
 Cześć, Marku. Wyglądasz, jakbyś wypił dziś więcej kawy niż ja.
-Dziękuję, Marku, i cześć wszystkim. Zapnijcie pasy, to będzie piękny dzień.
-Z przyjemnością, Marku. Daily nie wygrywa się w pierwszym zakręcie, ale można je tam przegrać.
+Dzięki, Marku, cześć wszystkim. Zapnijcie pasy, to będzie piękny dzień.
+Z przyjemnością, Marku. Daily nie wygrywa się w pierwszym zakręcie, ale można go tam przegrać.
 
 ## ask_chat | lead | normal
-Zosiu, widziałaś już wiele takich. Co ci chodzi po głowie?
-No to Zosiu, jaki jest sekret na takim odcinku?
+Zosiu, widziałaś już takich mnóstwo. Co ci chodzi po głowie?
+No to, Zosiu, jaki jest sekret na takim odcinku?
 Zosiu, trochę mądrości, póki patrzymy.
-Co o tym na razie myślisz, Zosiu?
+Co o tym myślisz, Zosiu?
 Zosiu, gdybyś teraz siedziała w tym aucie, o czym byś myślała?
-Opowiadaj, Zosiu. Co tam widzisz?
-Zosiu, masz to spojrzenie. Coś ci chodzi po głowie?
-Zosiu, czego ludzie w domu sobie nie uświadamiają?
+Opowiadaj, Zosiu. Co widzisz?
+Zosiu, znam to spojrzenie. Co ci chodzi po głowie?
+Zosiu, czego ludzie przed telewizorami nie wiedzą?
 Spokojna chwila, Zosiu. Naucz nas czegoś.
-Zosiu, jaką radę dałabyś kierowcy przed tym odcinkiem?
+Zosiu, co byś powiedziała kierowcy przed tym odcinkiem?
 Twoje zdanie, Zosiu?
-Zosiu, oświeć mnie. Ja tylko krzyczę.
+Zosiu, oświeć mnie. Ja tu tylko krzyczę.
 Zosiu, co tu oddziela dobrych od bardzo dobrych?
-Twoja kolej, Zosiu. Coś przykuło twoją uwagę?
-Zosiu, co tam bazgrzesz w tym notesie?
-Widzę, że myślisz, Zosiu. Śmiało.
-Zosiu, jak to jest naprawdę, w aucie na takim odcinku?
-Zosiu, jesteś bardzo cicho. Zwykle to znaczy, że coś zauważyłaś.
+Twoja kolej, Zosiu. Coś ci wpadło w oko?
+Zosiu, co ty tam bazgrzesz w tym notesie?
+Widzę, że myślisz, Zosiu. Dawaj.
+Zosiu, jak to naprawdę jest, w aucie, na takim odcinku?
+Zosiu, jesteś strasznie cicho. Zwykle to znaczy, że coś zauważyłaś.
 
 ## ask_car | lead | normal
 Zosiu, opowiedz nam o tym aucie.
 Zosiu, jaka jest historia tej maszyny?
 Co myślisz o tym aucie, Zosiu?
-Zosiu, znasz się na autach. Co w tym jest wyjątkowego?
-Zosiu, chciałabyś pojechać tym tutaj?
-Opowiedz mi o aucie, Zosiu. Ja po prostu lubię, jak brzmi.
+Zosiu, ty się znasz na autach. Co w nim jest wyjątkowego?
+Zosiu, pojechałabyś tym?
+Opowiedz mi o tym aucie, Zosiu. Ja po prostu lubię, jak brzmi.
 
 ## ask_moment | lead | high
 Zosiu, co się stało?
@@ -91,121 +92,121 @@ Co widziałaś, Zosiu?
 Zosiu, wytłumacz nam to.
 Ojej. Zosiu, jak do tego doszło?
 Zosiu, co tam się wydarzyło?
-Zosiu, potrzebuję twojego eksperckiego oka.
-Co o tym myślisz, Zosiu?
+Zosiu, potrzebuję twojego fachowego oka.
+Co ty na to, Zosiu?
 Zosiu, to kierowca czy droga?
 Zosiu, widziałaś to?
-Twój werdykt w tej sprawie, Zosiu?
+Twój werdykt, Zosiu?
 Zosiu, ile ich to kosztowało?
 O rety. Zosiu, co poszło nie tak?
-Zosiu, czy to tak poważne, jak wyglądało?
+Zosiu, to tak poważne, jak wyglądało?
 
 ## ask_finish | lead | high
-Zosiu, co sądzisz o tym przejeździe?
+Zosiu, co powiesz o tym przejeździe?
 Twój werdykt, Zosiu?
 Zosiu, jak to oceniasz?
 Co o tym myślisz, Zosiu, po całym przejeździe?
-Zosiu, gdzie zrobili ten czas?
-Zosiu, ocena w skali do dziesięciu?
-No to Zosiu, co mówimy?
+Zosiu, gdzie oni zrobili ten czas?
+Zosiu, w skali do dziesięciu?
+No to, Zosiu, co mówimy?
 Zosiu, opowiedz nam o tym przejeździe.
 Zosiu, byłabyś zadowolona na ich miejscu?
-Zosiu, podsumuj nam ten przejazd.
+Zosiu, podsumuj nam to.
 
 ## ask_studio | lead | normal
-Zosiu, wytłumacz nam czasy.
-Co mówi ci klasyfikacja, Zosiu?
+Zosiu, wytłumacz nam te czasy.
+Co ci mówi tabela, Zosiu?
 Zosiu, coś w tych liczbach rzuca ci się w oczy?
 Zosiu, kto jest dziś mocny?
-Twoja kolej, Zosiu. Pomóż nam to wszystko zrozumieć.
+Twoja kolej, Zosiu. Pomóż nam to ogarnąć.
 Zosiu, gdzie na tym odcinku zyskuje się czas?
-Zosiu, czy ten czas na górze da się pobić?
+Zosiu, ten czas na górze da się pobić?
 
 ## ack_colour | lead | normal
 Dobrze powiedziane, Zosiu.
-Nie mógłbym się bardziej zgodzić, Zosiu.
+Zgadzam się w stu procentach, Zosiu.
 Mądre słowa, Zosiu.
 Świetna uwaga, Zosiu.
 Usłyszeliście to tu pierwsi.
-Bardzo prawdziwe, Zosiu. Bardzo prawdziwe.
-Zosiu, z tobą codziennie czegoś się uczę.
+Prawda, Zosiu. Święta prawda.
+Zosiu, z tobą codziennie się czegoś uczę.
 Dokładnie, Zosiu.
-Zapisuję to sobie, Zosiu.
+Zapisuję, Zosiu.
 I dlatego to ty jesteś ekspertką, Zosiu.
-Absolutnie, Zosiu.
+No pewnie, Zosiu.
 Zosiu, powinnaś napisać książkę.
 Dokładnie to samo pomyślałem, Zosiu. No, mniej więcej.
-Dziękuję, Zosiu. Fascynujące.
-Zofia wie. Zofia zawsze wie.
-Zosiu, to trafi na koszulkę.
+Dzięki, Zosiu. Fascynujące.
+Zosia wie. Zosia zawsze wie.
+Zosiu, to idzie na koszulkę.
 Całkowicie się zgadzam, Zosiu.
 
 ## ack_funny | lead | normal
-Ha! Bardzo dobre, Zosiu.
+Ha! Dobre, Zosiu.
 Ha ha! Zosiu, jesteś dziś w formie.
 Zosiu! Prawie wyplułem kawę.
-Ha! Ten ci ukradnę, Zosiu.
-Och, Zosiu. Jesteś okropna. Uwielbiam to.
+Ha! To ci ukradnę, Zosiu.
+Oj, Zosiu. Jesteś okropna. Uwielbiam to.
 Ha! To idzie do wpadek.
-Zosiu, proszę, próbuję zachować profesjonalizm.
+Zosiu, proszę cię, ja tu próbuję być profesjonalny.
 Ha! Genialne, Zosiu.
 Zosiu, przestań! Ha!
 Ha! Udam, że tego nie słyszałem.
 
 ## colour_ask | colour | normal
-Co myślisz, Marku, utrzymają to tempo do końca?
-Marku, szczerze, jak widzisz koniec tego przejazdu?
-Marku, podpisałbyś się pod tym tempem na ich miejscu?
-No to Marku, to przejazd do pierwszej dziesiątki czy nie?
-Marku, myślisz, że za mocno cisną?
-Co mówi ci intuicja w tej sprawie, Marku?
-Marku, gdybyś miał postawić, gdzie skończą?
+Jak myślisz, Marku, utrzymają to tempo do końca?
+Marku, szczerze, jak to się skończy?
+Marku, wziąłbyś takie tempo na ich miejscu?
+No to, Marku, będzie z tego dziesiątka czy nie?
+Marku, nie cisną za mocno?
+Co ci mówi intuicja, Marku?
+Marku, gdybyś miał obstawiać, gdzie skończą?
 Marku, jakieś typy?
-Myślisz, że znajdą jeszcze trochę, Marku?
-No dalej, Marku. Gdzie ten skończy?
+Myślisz, że jeszcze coś znajdą, Marku?
+No dalej, Marku. Gdzie ten przejazd wyląduje?
 
 ## lead_answer | lead | normal
 Zapytaj mnie na mecie, Zosiu. Ten odcinek już raz mnie oszukał.
-Za wcześnie, żeby powiedzieć, Zosiu. Ale patrzę bardzo uważnie.
-Nigdy nie typuję, Zosiu. Zawsze obraca się to przeciwko mnie.
-Szczerze? Nie mam pojęcia, Zosiu. I właśnie to jest piękne.
-Dowiemy się wystarczająco szybko, Zosiu.
+Za wcześnie, Zosiu. Ale patrzę bardzo uważnie.
+Nigdy nie typuję, Zosiu. Zawsze się to na mnie mści.
+Szczerze? Nie mam pojęcia, Zosiu. I to jest piękne.
+Zaraz się przekonamy, Zosiu.
 Zosiu, intuicja mówi jedno, głowa drugie. Popatrzmy.
-Powiem ci, jak przekroczą linię, Zosiu.
+Powiem ci, jak miną metę, Zosiu.
 Zosiu, decyduje zegar, a zegar ma w nosie moje zdanie.
-Ha, ode mnie typu nie dostaniesz, Zosiu.
+Ha, typu ode mnie nie dostaniesz, Zosiu.
 Nie zapeszajmy, Zosiu.
 
 ## cut_in | lead | high
-Przepraszam, Zosiu, zapamiętaj tę myśl!
-Czekaj, Zosiu, zobacz to!
+Sorry, Zosiu, zapamiętaj to!
+Czekaj, Zosiu, patrz!
 Przepraszam, że przerywam, Zosiu!
 Czekaj, czekaj, Zosiu, patrz!
 Zosiu, przepraszam, musimy to zobaczyć!
 Sekundkę, Zosiu!
-Och, przepraszam, Zosiu, coś się dzieje!
+Oj, sorry, Zosiu, coś się dzieje!
 Zosiu, do tego wrócimy. Patrz na to!
 
 ## split_fastest_big | lead | peak
 Zosiu, widzisz ten międzyczas?
-O rety, Zosiu, popatrz na ten czas!
-Zosiu! To jest daleko poniżej najlepszego!
+O rety, Zosiu, patrz na ten czas!
+Zosiu! To jest daleko przed najlepszym!
 
 ## split_fastest_small | lead | high
-Zosiu, to szybciej niż wszyscy w tym punkcie!
+Zosiu, w tym miejscu szybciej niż wszyscy!
 Patrz, Zosiu, są z przodu!
 
 ## stop | lead | peak
 O nie! Zosiu, stoją!
-Zosiu, już się nie ruszają!
+Zosiu, nie ruszają się!
 
 ## impact | lead | peak
 Ojej, Zosiu, mocne uderzenie!
-Au! Zosiu, słyszałaś to?
+Ała! Zosiu, słyszałaś to?
 
 ## big_moment | lead | peak
 Ojej! Zosiu, widziałaś to?
-Zosiu! To prawie skończyło się katastrofą!
+Zosiu! O mało nie było katastrofy!
 
 ## jump | lead | high
 Zosiu, patrz na ten skok!
@@ -213,52 +214,52 @@ Lecą, Zosiu!
 
 ## finish_fastest | lead | peak
 Zrobili to, Zosiu! Najlepszy czas dnia!
-Zosiu, to nowy punkt odniesienia! Niewiarygodne!
+Zosiu, nowy wzorzec! Nie do wiary!
 
 ## colour_good | colour | high
 Marku, to naprawdę robi wrażenie.
-Mówiłam ci, Marku. Ten wyglądał na szybkiego.
-Och, uwielbiam to, Marku. Prawdziwe zaangażowanie.
+Mówiłam ci, Marku. Od początku wyglądało szybko.
+Och, uwielbiam to, Marku. Idą na całość.
 To jest deklaracja, Marku.
 
 ## colour_bad | colour | calm
 Nie idealnie, Marku. Wcale nie idealnie.
-To zaboli, Marku. Ale jeszcze trochę drogi zostało.
-Marku, myślę, że będą tym trochę rozczarowani.
+To zaboli, Marku. Ale jeszcze kawałek drogi.
+Marku, chyba będą trochę rozczarowani.
 
 ## colour_finish | colour | normal
-No cóż, Marku, myślę, że będą z tego całkiem zadowoleni.
-Marku, z takiego przejazdu można się wiele nauczyć.
-Solidny występ, Marku. Nic głupiego, a to wiele znaczy.
-Wiesz co, Marku? Podpisałabym się pod tym przed startem.
+No cóż, Marku, chyba będą całkiem zadowoleni.
+Marku, z takiego przejazdu można się dużo nauczyć.
+Solidnie, Marku. Nic głupiego, a to dużo znaczy.
+Wiesz co, Marku? Przed startem wzięłabym to w ciemno.
 
 ## colour_fastest | colour | high
-Marku, to było piękne. Absolutnie piękne.
-Och, Marku, to wyjątkowy przejazd. Mam gęsią skórkę.
+Marku, to było piękne. Po prostu piękne.
+Och, Marku, wyjątkowy przejazd. Mam gęsią skórkę.
 Marku, ten czas będzie bardzo trudno pobić.
 
 ## colour_stop | colour | normal
-O rety, Marku. Chyba znaleźli krajobraz.
-No cóż, Marku, takie jest ryzyko na takim odcinku.
-To łamie serce, Marku. Zobaczmy, czy zdołają ruszyć.
+O rety, Marku. Chyba spotkali się z krajobrazem.
+No cóż, Marku, takie ryzyko na takim odcinku.
+Serce pęka, Marku. Zobaczmy, czy ruszą.
 
 ## colour_impact | colour | normal
-Marku, poczułam to aż tutaj.
+Marku, aż tu to poczułam.
 To wyglądało drogo, Marku.
 
 ## colour_moment | colour | normal
-Marku, myślę, że to kosztowało ich kilka lat życia.
-Och, Marku, wstrzymałam oddech.
-Marku, pilot będzie miał coś do powiedzenia na ten temat.
+Marku, to chyba kosztowało ich kilka lat życia.
+Och, Marku, aż wstrzymałam oddech.
+Marku, pilot będzie miał coś do powiedzenia.
 
 ## colour_reset | colour | normal
 No cóż, Marku, to też jakiś sposób na powrót na drogę.
-Z powrotem na trasie, Marku. Stracony czas, ale dalej są w grze.
+Wrócili na trasę, Marku. Czas stracony, ale grają dalej.
 
 ## colour_launch | colour | normal
 Dobry start, Marku. Czysto z linii.
 Marku, pierwsze zakręty dużo nam powiedzą.
 
 ## colour_jump | colour | normal
-Marku, chciałabym wiedzieć, co im zrobiło to lądowanie.
-Ładny skok, Marku. I lądowanie prosto jak strzała.
+Marku, ciekawe, co im zrobiło to lądowanie.
+Ładny skok, Marku. I wylądowali prosto jak strzała.

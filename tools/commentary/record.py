@@ -71,11 +71,14 @@ LANG_VOICES = {
            'colour': {'name': 'pt-BR-Thalita:DragonHDLatestNeural', 'label': 'THALITA', 'params': None}},
     'zh': {'lead': {'name': 'zh-CN-Yunfan:DragonHDLatestNeural', 'label': '云帆', 'params': 'temperature=0.95'},
            'colour': {'name': 'zh-CN-Xiaochen:DragonHDLatestNeural', 'label': '晓辰', 'params': None}},
-    # (no HD voice in Polish or Hungarian: the standard neural ones, flatter; no HD parameters for them)
-    'pl': {'lead': {'name': 'pl-PL-MarekNeural', 'label': 'MAREK', 'params': None},
-           'colour': {'name': 'pl-PL-ZofiaNeural', 'label': 'ZOFIA', 'params': None}},
-    'hu': {'lead': {'name': 'hu-HU-TamasNeural', 'label': 'TAMÁS', 'params': None},
-           'colour': {'name': 'hu-HU-NoemiNeural', 'label': 'NOÉMI', 'params': None}},
+    # (no HD voice of their own in Polish or Hungarian; the standard ones were flat and slow. The user, 5 Dec 2026, from
+    # F0 samples: Brian + Seraphina speaking Polish, Florian + Ava speaking Hungarian; the names on screen kept)
+    'pl': {'lead': {'name': 'en-US-Brian:DragonHDLatestNeural', 'label': 'MAREK', 'params': 'temperature=0.95',
+                    'lang': 'pl-PL'},
+           'colour': {'name': 'de-DE-Seraphina:DragonHDLatestNeural', 'label': 'ZOFIA', 'params': None, 'lang': 'pl-PL'}},
+    'hu': {'lead': {'name': 'de-DE-Florian:DragonHDLatestNeural', 'label': 'TAMÁS', 'params': 'temperature=0.95',
+                    'lang': 'hu-HU'},
+           'colour': {'name': 'en-US-Ava:DragonHDLatestNeural', 'label': 'NOÉMI', 'params': None, 'lang': 'hu-HU'}},
 }
 # TV's reporter on the stage (the user, 1 Dec 2026: "very lively and loud and on the stage"; then "you can just put
 # predefined commentary without api"): a third voice, recorded with the stage's sound on (stagemic.py), her name on
@@ -656,9 +659,10 @@ def main():
             data = synth(key, d)
         with open(os.path.join(folder, f), 'wb') as fh:
             fh.write(data)
-        if a.lang == 'en':                # (trimmed and levelled as all the others: polish.py)
+        if True:                          # (trimmed and levelled as all the others: polish.py, every language)
             try:
                 import polish
+                polish.set_lang(a.lang)
                 if polish.clip(os.path.join(folder, f), x['v']):
                     with lock:
                         polished[f] = x['v']
@@ -676,6 +680,7 @@ def main():
             pass
     if polished:                          # (polish.py's record of what is done: these too)
         import polish
+        polish.set_lang(a.lang)
         got = polish.load_done()
         got.update(polished)
         with open(polish.DONE, 'w', encoding='utf-8') as fh:

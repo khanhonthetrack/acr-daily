@@ -1,128 +1,129 @@
-# Między autami: strony studia, czekanie, TV przechodzi na drugą daily, spokojne chwile.
+# Między autami: strony studia, czekanie, TV przechodzi na drugi daily, spokojne chwile.
+# (5 XII 2026: przepisane po polsku)
 
 ## tv_move | lead | normal
-Nikogo tu na odcinku, więc przenosimy się na drugą daily.
-Zrobiło się tu spokojnie. Poszukajmy akcji na drugim odcinku.
-Tu na razie nic się nie dzieje, przenosimy się na drugą daily.
-Zostawmy ten na chwilę. Na drugim odcinku ktoś jedzie.
-Zmiana scenerii. Na drugą daily.
-Spokojnie tutaj, ale na drugim jest auto. Jedziemy!
-Przenosimy się na drugą daily. Tam jest akcja.
+Tu na odcinku nikogo, przenosimy się na drugi daily.
+Zrobiło się cicho. Poszukajmy akcji na drugim odcinku.
+Tu na razie nic, skaczemy na drugi daily.
+Zostawmy ten odcinek na chwilę. Na drugim ktoś jedzie.
+Zmiana scenerii. Drugi daily.
+Tu spokój, ale na drugim jest auto. Lecimy!
+Przenosimy się na drugi daily. Tam się dzieje.
 Nikt tu nie jedzie. Zobaczmy drugi odcinek.
-Odcinek ucichł, poszukajmy kogoś, kto jedzie.
-Na drugą daily! Zostańcie z nami.
-Tu cisza. Tam, gdzie akcja.
-Zobaczmy, co się dzieje na drugim odcinku.
+Odcinek ucichł, poszukajmy kogoś na trasie.
+Na drugi daily! Zostańcie z nami.
+Tu cisza. Idziemy tam, gdzie akcja.
+Zobaczmy, co słychać na drugim odcinku.
 
 ## waiting | lead | calm
 Czekamy na następne auto.
-Nikogo na odcinku w tej chwili. Spójrzmy na czasy.
-Mała przerwa. Następna załoga nie może być daleko.
-Odcinek jest spokojny, ale to nie potrwa długo.
-Żadnego auta na odcinku. Podsumujmy.
-Spokojna chwila. Czas na kawę.
-Nikt teraz nie jedzie. Ktoś zaraz się pojawi.
-Spokojnie tam. Cisza przed następną burzą.
-Czekamy na kolejnego odważnego.
+Na odcinku nikogo. Spójrzmy na czasy.
+Mała przerwa. Następna załoga już pewnie blisko.
+Spokojnie, ale to nie potrwa długo.
+Żadnego auta na trasie. Podsumujmy.
+Chwila spokoju. Czas na kawę.
+Nikt teraz nie jedzie. Ktoś się zaraz pojawi.
+Cisza. Cisza przed kolejną burzą.
+Czekamy na kolejnego śmiałka.
 Droga pusta. Sędziowie mogą rozprostować nogi.
-Jesteśmy między dwoma autami.
+Jesteśmy między autami.
 Mała przerwa dla nas.
-Spokojna chwila. Rzućmy okiem na klasyfikację.
+Chwila spokoju. Rzućmy okiem na tabelę.
 Odcinek wolny. Kto następny?
-Nikogo na drodze, ale jest o czym mówić.
-Odcinek jest pusty, ale klasyfikacja opowiada historię.
-Gdzieś ktoś właśnie zakłada kask, jestem pewien.
+Nikogo na drodze, ale jest o czym gadać.
+Odcinek pusty, ale tabela swoje mówi.
+Gdzieś ktoś właśnie zapina kask, jestem pewien.
 
 ## studio_top | lead | normal
-Spójrzmy na klasyfikację, tak jak wygląda teraz.
-Oto klasyfikacja. Kto dziś prowadzi?
+Spójrzmy na tabelę, jak wygląda w tej chwili.
+Oto tabela. Kto dziś prowadzi?
 Spójrzmy na dotychczasowe czasy.
 Tak wygląda daily w tej chwili.
-Klasyfikacja. Bardzo szybkie czasy na górze.
+Tabela. Na górze bardzo szybkie czasy.
 Spójrzmy na czołówkę.
-Dzisiejsza klasyfikacja. Już sporo szybkich przejazdów.
-Zobaczmy, kto prowadzi w daily.
-Pierwsze miejsce, każdy chce.
-Rzut oka na tablicę. Różnice opowiadają historię.
-Czasy do tej pory. Czy ktoś pobije lidera?
-Klasyfikacja. Miejscami jest ciasno.
-Lider postawił prawdziwą poprzeczkę.
-Oto gdzie jest każdy. Małe różnice, duże ego.
+Dzisiejsza tabela. Już sporo szybkich przejazdów.
+Zobaczmy, kto prowadzi.
+Pierwsze miejsce. Każdy by chciał.
+Rzut oka na tabelę. Różnice mówią same za siebie.
+Czasy do tej pory. Pobije ktoś lidera?
+Tabela. Miejscami jest bardzo ciasno.
+Lider zawiesił poprzeczkę naprawdę wysoko.
+Tak to wygląda. Małe różnice, duże ego.
 
 ## studio_lines | lead | normal
-Zobaczmy, gdzie wygrywa się tę daily.
-Oto fragment, gdzie najlepsi naprawdę robią różnicę.
+Zobaczmy, gdzie się wygrywa ten daily.
+Oto fragment, gdzie najlepsi robią różnicę.
 Ta część odcinka oddziela szybkich od bardzo szybkich.
-Porównajmy liderów na tym fragmencie.
-Tu się zyskuje czas, i traci.
-Myślę, że na tym kawałku drogi rozstrzyga się daily.
-Spójrzcie na tory jazdy w tym fragmencie. Fascynujące.
-Różne tory, różne czasy. Spójrzcie.
-Ten fragment już kilku złapał.
-To kluczowy fragment dnia.
+Porównajmy liderów na tym kawałku.
+Tu się zyskuje czas. I traci.
+Moim zdaniem właśnie tu rozstrzyga się daily.
+Spójrzcie na tory jazdy tutaj. Fascynujące.
+Różne tory, różne czasy. Patrzcie.
+Ten fragment złapał już kilku.
+To kluczowy kawałek dnia.
 
 ## studio_sectors | lead | normal
-Spójrzmy na sektory. Kto jest najszybszy, i gdzie?
+Spójrzmy na sektory. Kto najszybszy i gdzie?
 Najlepsze czasy sektorów dzisiaj.
-Sektory mówią, gdzie każdy jest mocny.
+Sektory pokazują, kto gdzie jest mocny.
 Podzielmy odcinek na sektory. Ciekawe liczby.
 Czasy sektorów. Nikt nie jest najszybszy wszędzie.
-Rzut oka na czasy sektorów. Kilka niespodzianek.
-Najlepsze czasy każdego sektora. Złóżcie je razem, i macie potworny przejazd.
-Sektor po sektorze, oto historia daily.
-Czasy sektorów pokazują, gdzie odcinek naprawdę gryzie.
+Rzut oka na sektory. Kilka niespodzianek.
+Najlepsze sektory. Złożyć je razem i wychodzi potworny przejazd.
+Sektor po sektorze, oto historia tego daily.
+Sektory pokazują, gdzie ten odcinek naprawdę gryzie.
 
 ## studio_stage | lead | normal
 Spójrzmy na dzisiejszy odcinek.
 Oto odcinek. Prawdziwy test.
 Szybki rzut oka na profil odcinka.
-Tu jesteśmy dzisiaj. Świetny kawałek drogi.
-Dzisiejsze wyzwanie. Auto, warunki, i sama droga.
-Odcinek. Dużo różnorodności.
+Tu dziś jesteśmy. Świetny kawałek drogi.
+Dzisiejsze wyzwanie. Auto, warunki i sama droga.
+Odcinek. Wszystkiego po trochu.
 Zobaczmy, co czeka załogi.
-Oto mapa. Spójrzcie na te wszystkie zakręty.
+Oto mapa. Patrzcie na te wszystkie zakręty.
 Dzisiejszy odcinek, w całej okazałości.
-Oto odcinek. Poznać, szanować, atakować.
+Oto odcinek. Poznać, uszanować, zaatakować.
 
 ## colour_studio | colour | normal
-Czas lidera wygląda mocno, ale nie powiedziałabym, że jest bezpieczny.
-Kiedy różnice są tak małe, liczy się każdy zakręt.
-Pod koniec dnia w klasyfikacji zawsze są niespodzianki.
+Czas lidera wygląda mocno, ale bezpieczny bym go nie nazwała.
+Przy tak małych różnicach liczy się każdy zakręt.
+Pod koniec dnia w tabeli zawsze są niespodzianki.
 Chciałabym zobaczyć, jak ktoś naprawdę atakuje ten najlepszy czas.
-Najszybsi to ci, którzy popełniają najmniej drobnych błędów.
-Spójrzcie na różnice. Dziesiąte, nie sekundy, na samej górze.
-Wystarczy jeden świetny przejazd, żeby wywrócić klasyfikację.
-Są tam świetne czasy. Trudne do pobicia.
+Najszybsi to ci, którzy robią najmniej drobnych błędów.
+Spójrzcie na różnice. Na górze to dziesiąte, nie sekundy.
+Wystarczy jeden świetny przejazd i tabela wywrócona.
+Są tu świetne czasy. Trudne do pobicia.
 Wszystko zależy od jednego przejazdu. To jest piękno daily.
-Myślę, że najlepszy czas da się pobić, jeśli ktoś ma odwagę.
-Regularność daje dobry czas. Odwaga daje najlepszy czas.
-Klasyfikacja nigdy nie kłamie. Dlatego jest taka okrutna.
-Jest ciasno. Naprawdę ciasno. Świetnie się ogląda.
-Zdziwilibyście się, ile czasu kryje się w hamowaniach.
-Czysty przejazd jest wart więcej niż heroiczny z błędem.
+Myślę, że najlepszy czas da się pobić. Trzeba tylko odwagi.
+Regularność daje dobry czas. Odwaga daje najlepszy.
+Tabela nigdy nie kłamie. Dlatego jest taka okrutna.
+Jest ciasno. Naprawdę ciasno. Świetnie się to ogląda.
+Zdziwilibyście się, ile czasu siedzi w hamowaniach.
+Czysty przejazd jest wart więcej niż bohaterski z błędem.
 Jest jeszcze czas, żeby ktoś wszystko wywrócił.
-Uważałabym na tych, co startują na końcu. Widzieli wszystkie czasy.
-Każda daily ma swoją historię, a ta jest dobra.
+Uważałabym na tych, co jadą na końcu. Widzą już wszystkie czasy.
+Każdy daily ma swoją historię. Ta jest dobra.
 Pierwszą trójkę dzieli prawie nic.
-Robię to od dawna, i nigdy nie przestaje ekscytować.
-Zabawna rzecz, ta daily. Jutro wszystko od nowa.
-Dobrzy kierowcy sprawiają, że wygląda to łatwo. Nie jest.
-Gdybym ja jechała, byłabym dziś bardzo zadowolona z pierwszej dziesiątki.
+Robię to od lat i dalej mnie to kręci.
+Zabawna rzecz, ten daily. Jutro wszystko od nowa.
+Dobrzy kierowcy sprawiają, że to wygląda łatwo. A łatwe nie jest.
+Gdybym ja dziś jechała, dziesiątkę brałabym w ciemno.
 
 ## colour_intro | colour | normal
-To odcinek, który nagradza rytm. Trafisz pierwsze zakręty, i wszystko płynie.
+Ten odcinek nagradza rytm. Trafisz pierwsze zakręty, i wszystko płynie.
 Uważałabym na początku. Jest ciaśniej, niż się wydaje.
-Nawierzchnia trochę się zmienia na odcinku. Uwaga na przyczepność.
-Tu trzeba cierpliwości. Czas zyskuje się na szybkich fragmentach.
-Myślę, że auto dobrze pasuje do tego odcinka. Powinno być szybko.
-Najszybsi będą ci, którzy są odważni na hopach.
-Jest wystarczająco długi, żeby koncentracja miała znaczenie.
-Jest kilka podchwytliwych skrzyżowań, gdzie łatwo się pomylić.
-Myślę, że daily wygrywa się w drugiej połowie.
-Czysto w wolnych, a w szybkich puścić.
-Piękny odcinek, ale gryzie, jeśli zrobisz się zachłanny.
-Hamowania są podchwytliwe. Dużo zmian przechyłu.
-Widziałam, jak ten odcinek łapał bardzo dobrych kierowców.
-Zaangażowanie i precyzja. Tego wymaga ten odcinek.
-Nie przesadzajcie na początku. Odcinek jest dłuższy, niż się wydaje.
+Nawierzchnia trochę się zmienia. Uwaga na przyczepność.
+Tu trzeba cierpliwości. Czas zyskuje się na szybkich kawałkach.
+Myślę, że to auto pasuje do tego odcinka. Powinno być szybko.
+Najszybsi będą ci, którzy nie boją się hop.
+Jest na tyle długi, że koncentracja ma znaczenie.
+Jest kilka podchwytliwych skrzyżowań, łatwo się pomylić.
+Moim zdaniem ten daily wygrywa się w drugiej połowie.
+W wolnych czysto, w szybkich puścić auto.
+Piękny odcinek, ale gryzie, jak się zrobisz łapczywy.
+Hamowania są podchwytliwe. Dużo przechyłów.
+Widziałam, jak ten odcinek łapał naprawdę dobrych kierowców.
+Odwaga i precyzja. Tego wymaga ten odcinek.
+Bez szaleństw na początku. Odcinek jest dłuższy, niż się wydaje.
 To odcinek z charakterem. Jeden z moich ulubionych.

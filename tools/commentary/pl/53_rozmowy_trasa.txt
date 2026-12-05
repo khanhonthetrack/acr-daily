@@ -1,0 +1,476 @@
+# Nowe rozmowy w trakcie przejazdu (5 XII 2026), pisane po polsku: auto na ekranie, szybki i wolny przejazd, wypadnięcie,
+# po międzyczasie, studio. Krótko, żywo, wchodzą sobie w słowo. Nigdy nazwisko kierowcy ani "on / ona".
+
+## scene plt_puść_auto | car
+C: Widzisz, Marku? Puszczają auto.
+L: Co to znaczy, puszczają?
+C: Nie walczą z nim. Pozwalają mu się ślizgać.
+L: Jak ja z dietą.
+C~: Mniej więcej.
+
+## scene plt_notatki_tempo | car
+L: Zosiu, jak szybko pilot musi czytać?
+C: Szybciej niż ty mówisz.
+L: To niemożliwe.
+C: Posłuchaj kiedyś nagrania z auta. Karabin maszynowy.
+L: I kierowca to wszystko rozumie?
+C: Kierowca to czuje.
+
+## scene plt_ten_lewy | car
+C: Uwaga na ten lewy, Marku.
+L: Który?
+C: Ten. Zacieśnia się.
+L!: O, zacieśnia się!
+C: Mówiłam.
+L: Ty to widzisz, zanim się wydarzy.
+C: Bo przejechałam ten odcinek sto razy. W głowie.
+
+## scene plt_skarpa | car
+L: Ta skarpa jest blisko, Zosiu.
+C: Na wyciągnięcie lusterka.
+L: Lusterka już chyba nie mają.
+C: Lusterko zostało na poprzednim odcinku.
+
+## scene plt_ręce | car
+C: Popatrz na ręce w kamerze z auta.
+L: Ledwo się ruszają!
+C: I o to chodzi. Małe ruchy, duża prędkość.
+L: A ja w zakręcie kręcę kierownicą jak sterem statku.
+C: Widziałam. Pod galerią.
+
+## scene plt_tetno | car
+L: Ile oni mają teraz tętna, Zosiu?
+C: Sto sześćdziesiąt, może więcej.
+L: Ja mam sto osiemdziesiąt. A siedzę.
+C: Ty masz sto osiemdziesiąt od kawy.
+
+## scene plt_wioska | car
+C: Przejazd przez wioskę.
+L: Ciekawe, czy ktoś tam wyszedł z domu.
+C: Pewnie cała wieś stoi przy płocie.
+L: Z herbatą i ciastem.
+C: I z psem, który szczeka na każde auto.
+L: Pies to najlepszy kibic.
+
+## scene plt_kamienie | car
+L: Słyszysz te kamienie, Zosiu?
+C: Jak grad o blachę.
+L: To nie boli auta?
+C: Boli. Ale osłony podwozia są po to, żeby cierpieć.
+L: Bohaterskie osłony.
+
+## scene plt_wjazd_las | car
+C: Wjeżdżają do lasu. Robi się ciemniej.
+L: I wolniej?
+C: Nie. Tylko straszniej.
+L: To dla mnie to samo.
+
+## scene plt_zaufanie | car
+L: Zosiu, jak można jechać tak szybko w zakręt, którego nie widać?
+C: Ufasz notatkom. Ufasz pilotowi.
+L: Całkowicie?
+C: Całkowicie. Albo wcale. Pośrodku jest rów.
+
+## scene plt_dziesiatki | car
+C: Teraz każda dziesiąta się liczy.
+L: Ile to jest dziesiąta, Zosiu? W metrach?
+C: Przy tej prędkości? Jakieś trzy, cztery metry.
+L: Długość mojego auta!
+C: Twoje auto jest dłuższe, Marku. To kombi.
+
+## scene plt_rytm | car
+L: Mają rytm, Zosiu.
+C: Słyszysz? Hamulec, skręt, gaz. Hamulec, skręt, gaz.
+L: Jak walczyk.
+C: Walczyk na szutrze.
+L: Raz, dwa, trzy, w lewo!
+
+## scene plt_nie_patrz | car
+C: Marku, nie zasłaniaj oczu.
+L: Ja tylko poprawiam okulary.
+C: Nie nosisz okularów.
+L: No to teraz już nie zasłaniam.
+
+## scene plt_kolein | car
+L: Auto podskakuje na koleinach.
+C: Poprzednie auta wyryły tor. Teraz trzeba wybierać.
+L: W koleinach czy obok?
+C: W koleinach jest szybciej, obok jest bezpieczniej.
+L: A gdzie jadą?
+C: W koleinach. Oczywiście.
+
+## scene plt_dźwięk_turbo | car
+C: Słyszysz to syknięcie?
+L: Ktoś otworzył napój?
+C: To turbo, Marku.
+L: Wiedziałem. Sprawdzałem cię.
+
+## scene plt_dojazd | car
+L: Gdzie oni teraz są, Zosiu? Na mapie?
+C: Przed wielkim prawym.
+L: Przed jakim?
+C: Wielkim. Tak go nazywają kibice.
+L: To jest oficjalna nazwa?
+C: Teraz już tak.
+
+## scene plt_pilot_cisza | car
+C: Wiesz, co jest najstraszniejsze w aucie?
+L: Rów?
+C: Cisza pilota.
+L: Czemu?
+C: Bo znaczy, że zgubił się w notatkach.
+L: Ojej. To gorsze niż rów.
+
+## scene plt_szybko_ok | fast
+L: Zosiu, to jest szybkie!
+C: Bardzo szybkie.
+L: Takie szybkie, że aż się boję mówić.
+C: Pierwszy raz w historii.
+L: Dobra, już mówię. Szybkie!
+
+## scene plt_zielono | fast
+C: Zielony międzyczas, Marku.
+L: Widziałem!
+C: A wiesz, co jest najtrudniejsze po zielonym międzyczasie?
+L: Co?
+C: Nie zacząć jechać jeszcze szybciej.
+L: Bo wtedy rów?
+C: Bo wtedy rów.
+
+## scene plt_lider_patrzy | fast
+L: Lider pewnie teraz ogląda.
+C: I nie oddycha.
+L: Pozdrawiamy lidera!
+C: Niech się napije wody. Będzie potrzebna.
+
+## scene plt_spokojnie | fast
+C: Spokojnie. Spokojnie.
+L: Mówisz do nich czy do mnie?
+C: Do ciebie, Marku. Oni są spokojni.
+L: Ja też jestem spokojny!
+C: Stoisz.
+L: Ze spokoju.
+
+## scene plt_zapeszyć | fast
+L: Zosiu, powiem to. To będzie nowy najlepszy...
+C>: Nie mów!
+L: Czemu?
+C: Zapeszysz! Nie mów nic do mety.
+L: Dobra. Mmm. Mmmm!
+C~: To jeszcze gorsze.
+
+## scene plt_ryzyko | fast
+C: Ryzykują, Marku. Widać.
+L: Za bardzo?
+C: Na granicy. Na samej granicy.
+L: A granica gdzie jest?
+C: Tuż przed krzakiem.
+
+## scene plt_jedna_dziesiata | fast
+L: Ile do przodu, Zosiu?
+C: Mało. Ale do przodu.
+L: Mało to ile?
+C: Tyle, ile trwa mrugnięcie.
+L: To nie mrugam!
+
+## scene plt_ostroznie_madrze | slow
+C: Jadą ostrożnie, Marku.
+L: Za ostrożnie?
+C: Może. Ale meta jest tylko dla tych, którzy dojadą.
+L: Mądre.
+C: Stare. Ale mądre.
+
+## scene plt_dzien_bez | slow
+L: Nie ich dzień, Zosiu.
+C: Każdy taki ma.
+L: Ty też?
+C: Ja miałam cały taki rok.
+L: Ojej. I co zrobiłaś?
+C: Kupiłam nowe opony. Pomogło.
+
+## scene plt_uczą_się | slow
+C: Uczą się odcinka. Widać, że patrzą.
+L: Na co?
+C: Gdzie skręca, gdzie hopa, gdzie można ściąć.
+L: Następnym razem pojadą szybciej?
+C: Następnym razem pojadą dużo szybciej.
+
+## scene plt_meta_cel | slow
+L: Liczy się meta, Zosiu?
+C: Meta zawsze się liczy.
+L: Nawet jak ostatni?
+C: Ostatni na mecie jest przed każdym, kto nie dojechał.
+L: To jest bardzo pocieszające.
+
+## scene plt_herbatka_wolno | slow
+C: Widać, że pilot ma czas przeczytać wszystko.
+L: Nawet znaki drogowe?
+C: Nawet nazwy wsi.
+L~: Tour po okolicy.
+
+## scene plt_oddech | crash
+L: Ojej, Zosiu.
+C: Głęboki oddech. Dla nich i dla ciebie.
+L: Oddycham.
+C: Nie oddychasz. Trzymasz kubek tak, że zaraz pęknie.
+L: Pęknie z emocji.
+
+## scene plt_ile_stracili | crash
+C: To kosztowało, Marku.
+L: Ile?
+C: Kilka sekund. Może więcej.
+L: Da się to odrobić?
+C: Na tym odcinku? Trzeba by bardzo chcieć. I mieć szczęście.
+
+## scene plt_auto_całe | crash
+L: Auto jest całe, Zosiu?
+C: Jedzie. To najważniejsze.
+L: A zderzak?
+C: Zderzak został na drzewie. Pamiątka dla kibiców.
+
+## scene plt_pilot_mowi | crash
+C: Ciekawe, co teraz mówi pilot.
+L: Spokojnie, spokojnie, jedziemy dalej?
+C: Raczej: no i po co tak szybko?
+L~: Jak żona w samochodzie.
+C: Marku!
+
+## scene plt_poprzednie_auto | crash
+L: Zosiu, w tym samym miejscu wypadło już ktoś wcześniej?
+C: Dwóch. Ten zakręt ma apetyt.
+L: Czyli to wina zakrętu.
+C: Zakręty nigdy nie są winne, Marku. Zakręty stoją w miejscu.
+
+## scene plt_lekcja | crash
+C: Tego zakrętu już nigdy nie zapomną.
+L: Wpiszą go do notatek?
+C: Na czerwono. I z wykrzyknikiem.
+L: Trzema wykrzyknikami.
+
+## scene plt_dalej | crash
+L: I jadą dalej!
+C: Tak się robi. Wypadasz, wracasz, jedziesz.
+L: Jak w życiu.
+C: Tak, tylko w życiu nie ma kibiców, którzy cię wypchną.
+L: Mów za siebie. Mnie sąsiedzi pchali auto zimą.
+
+## scene plt_po_miedzyczasie | aftersplit
+C: Widziałeś ten międzyczas?
+L: Widziałem. I nie wiem, czy się cieszyć.
+C: Czemu?
+L: Bo jeszcze połowa odcinka.
+C: Mądrze. Ciesz się na mecie.
+
+## scene plt_przed_miedzyczasem | nearsplit
+L: Zaraz międzyczas, Zosiu.
+C: Trzymam kciuki.
+L: Za kogo?
+C: Za zegar. Żeby był szczery.
+L&: Trzy, dwa...
+C: Jeden!
+
+## scene plt_po_miedzyczasie2 | aftersplit
+L: No i co ty na to, Zosiu?
+C: Jest dobrze. Mogło być lepiej. Ale jest dobrze.
+L: To brzmi jak recenzja pierogów.
+C: Pierogi zawsze mogą być lepsze.
+L: Moje nie!
+
+## scene plt_studio_tabela | studio
+C: Patrz na tabelę, Marku. Pierwsza piątka w jednej sekundzie.
+L: W jednej sekundzie!
+C: Jedna sekunda. Pięć załóg.
+L: To jest tłok jak w tramwaju.
+C: W godzinach szczytu.
+
+## scene plt_studio_czeka | studio
+L: Nikt nie jedzie, Zosiu.
+C: To dobra chwila na kawę.
+L: Już wypiłem.
+C: To na drugą.
+L: Już wypiłem drugą.
+C: Marku.
+
+## scene plt_studio_kto | studio
+C: Kto twoim zdaniem pobije dziś najlepszy czas?
+L: Ktoś, kto jeszcze nie jechał.
+C: Odważny typ.
+L: Bezpieczny typ. Nie da się przegrać.
+
+## scene plt_studio_sektor | studio
+L: Zosiu, który sektor jest najtrudniejszy?
+C: Środkowy.
+L: Zawsze mówisz środkowy.
+C: Bo zawsze jest środkowy. Na początku jesteś świeży, na końcu wiesz, że to koniec.
+L: A w środku?
+C: W środku jesteś sam z drogą.
+
+## scene plt_studio_mapa | studio
+C: Popatrz na mapę. Ta droga wygląda jak sznurówka.
+L: Rozwiązana sznurówka.
+C: I potargana przez kota.
+L: Twój kot też się nie słucha?
+C: Żaden kot się nie słucha, Marku.
+
+## scene plt_studio_przerwa | studio
+L: Zosiu, co robisz w przerwach?
+C: Patrzę na międzyczasy.
+L: A ja?
+C: Ty jesz.
+L: Ale robię to profesjonalnie.
+
+## scene plt_studio_nastepny | studio
+C: Słychać, że ktoś się szykuje.
+L: Skąd wiesz?
+C: Bo zrobiło się podejrzanie cicho.
+L: Cisza przed burzą!
+C: I przed twoim krzykiem.
+
+## scene plt_snieg_auto | snow
+C: Na śniegu wszystko trwa dłużej, Marku.
+L: Hamowanie?
+C: Hamowanie, skręcanie, myślenie.
+L: Myślenie też?
+C: Na śniegu masz czas pomyśleć, jak bardzo się boisz.
+
+## scene plt_deszcz_auto | rain
+L: Woda leje się po szybie.
+C: Wycieraczki nie nadążają.
+L: To jak oni widzą?
+C: Trochę widzą. Resztę słyszą od pilota.
+
+## scene plt_noc_auto | night
+C: W nocy światła robią wszystko, Marku.
+L: Jak latarka w lesie.
+C: Bardzo szybka latarka.
+L: I bardzo jasna.
+C: I bardzo droga.
+
+## scene plt_mgla_auto | fog
+L: We mgle nawet drzew nie widać.
+C: To może i lepiej.
+L: Czemu?
+C: Bo jak ich nie widzisz, to się ich nie boisz.
+L: To jest straszna filozofia, Zosiu.
+
+## scene plt_klasyk | classic
+L: Ale to auto ma charakter, Zosiu!
+C: Stara szkoła. Bez elektroniki, bez litości.
+L: Jak mój pierwszy Maluch.
+C: Twój Maluch miał chociaż ogrzewanie?
+L: Miał. Jak się mocno chuchało.
+
+## scene plt_grupa_b | groupb
+C: Grupa B, Marku. Szaleństwo w czystej postaci.
+L: Ile one miały koni?
+C: Za dużo. Zdecydowanie za dużo.
+L: Ile to za dużo?
+C: Tyle, że kierowcy się modlili przed każdym odcinkiem.
+
+## scene plt_wrc | wrc
+L: Nowoczesne auto, Zosiu. Szybkie jak rakieta.
+C: I przyklejone do drogi.
+L: Jak to?
+C: Aerodynamika. Im szybciej, tym mocniej dociska.
+L: Jak ja do lodówki.
+
+## scene plt_mala_rajdowka | rally4
+C: Mała rajdówka, a ile radości.
+L: Mało koni.
+C: Dlatego trzeba jechać na sto procent wszędzie.
+L: Nie można odpocząć?
+C: Ani na moment. Każde zwolnienie to strata na zawsze.
+
+## scene plt_grecja | greece
+L: Grecja, Zosiu! Kamienie i upał.
+C: Akropol rajdów. Opony płaczą.
+L: A kierowcy?
+C: Kierowcy się pocą.
+L: A kibice?
+C: Kibice piją frappe w cieniu.
+
+## scene plt_szwecja | sweden
+C: Szwecja. Śnieg, lód i bandy ze śniegu.
+L: Można się o nie oprzeć, prawda?
+C: Można. To się nazywa jazda na bandę.
+L: Czyli jak ja na kręgle.
+C: Tylko szybciej. I bez butów do wynajęcia.
+
+## scene plt_walia | wales
+L: Walia. Las, błoto i deszcz.
+C: Zawsze deszcz.
+L: Zawsze?
+C: Jak nie pada, to znaczy, że zaraz będzie padać.
+L: Jak w Krakowie.
+C: Jak u ciebie na polu.
+L: Wreszcie to przyznałaś!
+
+## scene plt_monte | montecarlo
+C: Monte Carlo. Sucho, mokro, lód. Wszystko na jednym odcinku.
+L: Jakie opony?
+C: To jest pytanie za milion.
+L: A jak źle wybiorą?
+C: To pojadą bardzo wolno albo bardzo szybko. W złą stronę.
+
+## scene plt_alzacja | alsace
+L: Alzacja, Zosiu. Winnice!
+C: Wąskie drogi między winnicami.
+L: Można by po drodze spróbować wina.
+C: Nie na odcinku, Marku.
+L: Po odcinku!
+C: Po odcinku. Ewentualnie.
+
+## scene plt_portugalia | portugal
+C: Portugalia. Kibice stoją tu na samej drodze.
+L: Na drodze?
+C: Rozstępują się w ostatniej chwili.
+L: To odwaga czy szaleństwo?
+C: To miłość do rajdów.
+
+## scene plt_kenia | kenya
+L: Kenia, Zosiu! Safari!
+C: Kurz, kamienie, zebry przy trasie.
+L: Zebry?
+C: Kibice w paski, Marku. Bardzo szybcy.
+L~: Najlepsi kibice na świecie.
+
+## scene plt_korsyka | corsica
+C: Korsyka. Tysiąc zakrętów.
+L: Ktoś je liczył?
+C: Ktoś na pewno. I pomylił się na pięćsetnym.
+L: I zaczął od nowa?
+C: I zaczął komentować rajdy.
+
+## scene plt_meksyk | mexico
+L: Meksyk. Wysoko w górach.
+C: Silniki się duszą. Mało powietrza.
+L: Ja też się duszę, jak wchodzę na trzecie piętro.
+C: Marku, ty mieszkasz na parterze.
+L: Dlatego tam mieszkam.
+
+## scene plt_chile | chile
+C: Chile. Szybkie szutry i ocean w tle.
+L: Piękne widoki.
+C: Których nikt w aucie nie widzi.
+L: Szkoda.
+C: Dlatego jest helikopter. Dla nas.
+
+## scene plt_hiszpania | spain
+L: Hiszpania. Asfalt jak stół.
+C: Ale z szutrem na zakrętach. Ścinają i wyciągają kamienie na drogę.
+L: Czyli kto jedzie później, ten ma gorzej.
+C: Ten ma kamyczki pod kołami. Jak kulki.
+
+## scene plt_niemcy | germany
+C: Niemcy. Winnice i poligon.
+L: Poligon?
+C: Betonowe drogi wojskowe. I wielkie betonowe bloki przy zakrętach.
+L: Wolałbym nie sprawdzać, czy są twarde.
+C: Są. Wszyscy sprawdzali.
+
+## scene plt_wlochy | italy
+L: Włochy, Zosiu! Pasta, góry, rajdy.
+C: W tej kolejności?
+L: Najpierw pasta. Bez pasty nie ma energii.
+C: Kierowcy jedzą makaron przed startem, wiesz?
+L: Wiedziałem! Ja też jestem gotowy na start.

@@ -1,0 +1,604 @@
+# Nowe rozmowy Marka (L) i Zosi (C), pisane od razu po polsku (5 XII 2026, użytkownik: "We need more natural talking.
+# And more talking between the two parties"). Marek z Krakowa, Zosia z Warszawy. Krótkie kwestie, wchodzą sobie w
+# słowo. "L&:" mówione razem z następną kwestią, "L>:" następna wchodzi w słowo, "L!:" głośno, "L~:" ze śmiechem.
+# Nigdy nazwisko kierowcy ani "on / ona".
+
+## scene pl_maluch | any
+L: Zosiu, wiesz, czym zaczynałem jeździć?
+C: Niech zgadnę. Maluchem.
+L: Maluchem! Skąd wiesz?
+C: Bo opowiadasz to co tydzień, Marku.
+L: Bo to była piękna maszyna. Dwadzieścia cztery konie.
+C~: I wszystkie zmęczone.
+
+## scene pl_zurek | any
+C: Co ty jesz, Marku?
+L: Żurek. Z termosu.
+C: W kabinie komentatorskiej?
+L: A gdzie mam jeść? Na odcinku?
+C: Cała kabina pachnie jajkiem.
+L: To jest zapach profesjonalizmu, Zosiu.
+
+## scene pl_obwarzanek_again | any
+L: Zosiu, przywiozłem ci obwarzanka z Krakowa.
+C: Precla, Marku.
+L&: Obwarzanka!
+C: Precla!
+L: Dobra, nieważne. Chcesz czy nie?
+C: Chcę. Ale nadal precla.
+
+## scene pl_na_polu | any
+L: Ale dziś zimno na polu.
+C: Na dworze, Marku.
+L: Na polu.
+C: Pole to jest tam, gdzie rośnie pszenica.
+L: A na twoim dworze co rośnie? Szlachta?
+C~: Dobra, ta runda dla ciebie.
+
+## scene pl_teściowa | any
+L: Moja teściowa dziś ogląda, Zosiu.
+C: Dzień dobry pani!
+L: Mówi, że za dużo krzyczę.
+C: Mądra kobieta.
+L: Wiedziałem, że staniesz po jej stronie.
+
+## scene pl_parking_mall | any
+C: Widziałam, jak parkujesz pod galerią, Marku.
+L: Nie widziałaś.
+C: Ręczny. Na parkingu podziemnym.
+L: Było ciasno! Nawrót!
+C: Ochroniarz bił brawo, wiesz?
+L~: No to chyba dobrze poszło.
+
+## scene pl_coffee_count | any
+L: Która to twoja kawa, Zosiu?
+C: Druga.
+L: Druga dzisiaj?
+C: Druga w tej godzinie.
+L: Szacunek.
+C: Ty pijesz trzecią, Marku. Widzę kubki.
+
+## scene pl_skarpetki | any
+C: Marku, masz różne skarpetki.
+L: To specjalnie. Na szczęście.
+C: Na szczęście?
+L: Lewa na asfalt, prawa na szuter.
+C: A na śnieg?
+L: Na śnieg kapcie.
+
+## scene pl_polonez | any
+L: Gdybyś miała wybrać jedno auto z PRL do rajdu, Zosiu?
+C: Polonez. Bez dyskusji.
+L: Nie Maluch?
+C: W Maluchu na hopie zostawiłbyś silnik.
+L: Silnik jest z tyłu. Nie zauważyłby nawet.
+C~: Zauważyłby, jakby go wyprzedził.
+
+## scene pl_dentysta | any
+C: Byłam rano u dentysty, Marku.
+L: I jak?
+C: Powiedział, że mam zęby jak rajdówka.
+L: Szybkie?
+C: Zniszczone na szutrze.
+
+## scene pl_bilety | any
+L: Zosiu, kiedyś pojedziemy razem na rajd. Na prawdziwy.
+C: Jako kibice?
+L: Jako kibice. Z kiełbaską na patyku.
+C: I z krzesełkiem turystycznym.
+L: I z parasolem.
+C: Marku, ty masz już ułożoną listę, prawda?
+L: Od trzech lat.
+
+## scene pl_sasiad | any
+L: Mój sąsiad zapytał mnie, czym się zajmuję.
+C: I co powiedziałeś?
+L: Że krzyczę na samochody.
+C: I uwierzył?
+L: Powiedział, że on też. Codziennie. Na światłach.
+
+## scene pl_pilot_glos | any
+C: Marku, ty byłbyś złym pilotem.
+L: Czemu?
+C: Bo każdy zakręt byś czytał tak: uwaga, uwaga, ojej, w lewo!
+L: To jest bardzo dokładny opis.
+C: To jest panika, Marku.
+
+## scene pl_gps_again | any
+L: Moja nawigacja dziś mówiła głosem pilota rajdowego.
+C: Serio?
+L: Za trzysta metrów prawy trzy, nie tnij.
+C: I co, nie ciąłeś?
+L: Ściąłem. Krawężnik do dziś mnie nienawidzi.
+
+## scene pl_herbata_vs_kawa | any
+C&: Herbata.
+L: Kawa.
+C: Herbata uspokaja.
+L: Kawa przyspiesza.
+C: Ciebie nie trzeba przyspieszać, Marku.
+L~: No dobra. Zielona herbata. Ale mocna.
+
+## scene pl_kask | any
+L: Zosiu, przymierzyłem dziś kask rajdowy.
+C: I?
+L: Utknąłem w nim na dziesięć minut.
+C: Kto ci pomógł?
+L: Realizatorka. I dwie osoby z ochrony.
+C~: Dlatego nie siedzisz w aucie.
+
+## scene pl_imieniny | any
+C: Marku, wiesz, że dziś są czyjeś imieniny?
+L: Czyje?
+C: Nie wiem. Ale zawsze są czyjeś.
+L: To wszystkiego najlepszego dla wszystkich solenizantów!
+C: I szybkich czasów.
+
+## scene pl_jak_zostac | any
+L: Zosiu, jak ty w ogóle zostałaś ekspertką?
+C: Jeździłam, wypadałam, uczyłam się.
+L: W tej kolejności?
+C: Głównie w tej środkowej.
+
+## scene pl_mowa_ciala | any
+C: Marku, nie machaj rękami, jak mówisz.
+L: Nie macham.
+C: Właśnie strąciłeś mi długopis.
+L: To był zakręt w prawo. Pokazywałem.
+C: Na wizji nikt nie widzi twoich rąk.
+L: Ale czują!
+
+## scene pl_ulubiony_dzwiek | any
+L: Ulubiony dźwięk na rajdzie, Zosiu?
+C: Szuter w nadkolach.
+L: A mój? Strzały z wydechu.
+C: Twój jest głośniejszy.
+L: Twój jest bardziej rajdowy.
+C: Oba są lepsze niż twoje śpiewanie.
+
+## scene pl_wakacje | any
+C: Gdzie byłeś na wakacjach, Marku?
+L: Nad morzem.
+C: Odpocząłeś?
+L: Codziennie jeździłem na nadmorski odcinek specjalny.
+C: Nie ma tam odcinka specjalnego.
+L: Jak się jedzie po gofry z parawanem na dachu, to jest.
+
+## scene pl_rozgrzewka | any
+L: Zosiu, rozgrzewasz głos przed programem?
+C: Oczywiście. A ty?
+L: Krzyczę w samochodzie przez całą drogę tutaj.
+C: To nie jest rozgrzewka, Marku.
+L: Działa!
+
+## scene pl_ulubiona_trasa | any
+C: Masz ulubioną trasę na co dzień?
+L: Do pracy przez las. Dwa ciasne prawe i hopa na torach.
+C: Hopa na torach?
+L: Pieszo. Pieszo, Zosiu. Spokojnie.
+
+## scene pl_krzyzowka2 | any
+C: Marku, sześć liter: jeździ bokiem i dużo mówi.
+L: Hmm. Rajdowiec?
+C: Siedem liter. Marek.
+L: Hej!
+C~: Przepraszam. Musiałam.
+
+## scene pl_przepis | any
+L: Zosiu, przepis na dobry odcinek?
+C: Szczypta odwagi, łyżka cierpliwości.
+L: I?
+C: I nie przypalić hamulców.
+L: Piszesz książkę kucharską?
+C: Rajdowo-kucharską.
+
+## scene pl_tata | any
+C: Mój tata zawsze mówił: jak nie wiesz, co robić, to puść gaz.
+L: Mądry człowiek.
+C: Mój tata nigdy nie jeździł w rajdach.
+L: To skąd wiedział?
+C: Jeździł Polonezem po zimie.
+
+## scene pl_zakład_kawa | any
+L: Zosiu, zakład. Ktoś dziś pobije najlepszy czas.
+C: O co?
+L: O pączka.
+C: Z różą?
+L: Z różą.
+C: Przyjmuję. I tak przegrasz.
+
+## scene pl_tlusty_czwartek | any
+L: Myślisz, że w tłusty czwartek kierowcy jadą wolniej?
+C: Czemu?
+L: Bo każdy zjadł po pięć pączków.
+C: Ty jesz pięć pączków codziennie, Marku.
+L: Dlatego jestem komentatorem.
+
+## scene pl_buty | any
+C: Marku, dlaczego masz buty rajdowe?
+L: Bo dziś czuję, że coś się wydarzy.
+C: Siedzisz w fotelu.
+L: W bardzo szybkim fotelu.
+
+## scene pl_drzwi | any
+L: Zosiu, ktoś zamknął drzwi do kabiny na klucz.
+C: Ja. Żebyś nie poszedł po kolejnego pączka.
+L: To jest porwanie!
+C: To jest dieta, Marku.
+
+## scene pl_klakson | any
+C: Słyszałeś, że ktoś trąbił pod budynkiem?
+L: To ja.
+C: Ty?
+L: Testowałem nowy klakson. Gra hymn.
+C: Marku, sąsiedzi.
+L: Wstali na baczność.
+
+## scene pl_dzieci | any
+L: Mój siostrzeniec mówi, że chce być kierowcą rajdowym.
+C: A co ty na to?
+L: Powiedziałem mu: najpierw rower bez trzymanki.
+C: I?
+L: Teraz ma bandaż. Ale jest twardy.
+
+## scene pl_najlepsza_rada | any
+C: Wiesz, jaka była najlepsza rada, jaką dostałam?
+L: Jaka?
+C: Hamuj w linii prostej.
+L: I to wszystko?
+C: To wszystko. Resztę trzeba wyjeździć.
+
+## scene pl_spadające_liście | any
+L: Jesienią na odcinkach są liście, Zosiu.
+C: I jest ślisko jak na lodzie.
+L: Czyli trzeba je zamiatać?
+C: Zamiatałbyś cały las?
+L: Z grabiami. Dla bezpieczeństwa.
+
+## scene pl_zima_auto | any
+C: Marku, odpaliło ci dziś auto?
+L: Za trzecim razem.
+C: Rajdówka odpala za pierwszym.
+L: Bo rajdówka nie stoi całą noc pod blokiem.
+
+## scene pl_ksiazka | any
+L: Zosiu, czytasz coś teraz?
+C: Książkę o technice jazdy na szutrze.
+L: Dla przyjemności?
+C: Dla przyjemności, Marku.
+L: Ty jesteś niesamowita.
+C: Wiem.
+
+## scene pl_wybory | any
+C: Marku, gdybyś mógł być pilotem albo kierowcą, co byś wybrał?
+L: Kierowcą.
+C: Czemu?
+L: Bo pilot musi czytać, a ja w aucie czytam tylko menu w drive-thru.
+
+## scene pl_smiech | any
+L~: Ha! Zosiu, zobacz ten komentarz na czacie!
+C: Co tam pisze?
+L: Że brzmię jak radio z PRL.
+C: To komplement?
+L: Zdecydowałem, że tak.
+
+## scene pl_kolano | any
+C: Co ci jest w kolano, Marku?
+L: Uderzyłem się o biurko przy ostatnim skoku.
+C: Ty skakałeś?
+L: Emocjonalnie. Ale kolano poszło fizycznie.
+
+## scene pl_szuflada2 | any
+L: Zosiu, gdzie moje chipsy?
+C: Jakie chipsy?
+L: Paprykowe. W szufladzie.
+C: Nie było tam żadnych chipsów.
+L: Masz okruchy na swetrze.
+C~: To nie są okruchy. To dowód rzeczowy. A dowody się ukrywa.
+
+## scene pl_najdluzszy | any
+C: Najdłuższy odcinek, jaki komentowałeś?
+L: Trzydzieści kilometrów.
+C: I jak?
+L: Na dwudziestym straciłem głos.
+C: Co zrobiłeś?
+L: Pokazywałem na migi. W radiu.
+
+## scene pl_radio | any
+L: Zosiu, wiesz, że kiedyś komentowałem rajdy w radiu?
+C: Naprawdę?
+L: Lokalnym. Słuchały mnie trzy osoby.
+C: Kto?
+L: Mama, sąsiadka i pan z kiosku.
+C: Wierna publiczność.
+
+## scene pl_osiedle | any
+C: Marku, na twoim osiedlu jest dużo zakrętów?
+L: Jeden. Ale za to z progiem zwalniającym.
+C: Hopa!
+L: Hopa. Zawieszenie płacze co rano.
+
+## scene pl_numerki | any
+L: Zosiu, dlaczego rajdówki mają numery?
+C: Żeby wiedzieć, kto jedzie.
+L: A nie po kolorze?
+C: Marku, połowa aut jest biała.
+L: No to po naklejkach.
+C: Właśnie dlatego są numery.
+
+## scene pl_pomidorowa | any
+C: Co dziś na obiad w kantynie?
+L: Pomidorowa.
+C: Z ryżem czy z makaronem?
+L&: Z makaronem!
+C: Z ryżem!
+L: Kolejna rzecz, w której się nie zgadzamy.
+C: I dobrze. Byłoby nudno.
+
+## scene pl_mapka | any
+L: Zosiu, umiesz czytać mapę papierową?
+C: Oczywiście.
+L: Ja nie umiem jej złożyć z powrotem.
+C: Nikt nie umie, Marku. To jest wielka tajemnica ludzkości.
+
+## scene pl_szczotka | any
+C: Marku, czemu masz w torbie szczotkę do śniegu?
+L: Bo jest grudzień.
+C: Przyszedłeś pieszo.
+L: Na wszelki wypadek. Jakby śnieg spadł na mnie.
+
+## scene pl_motywacja | any
+L: Zosiu, co cię motywuje rano?
+C: Dobra kawa i dobry odcinek.
+L: A mnie?
+C: Ciebie motywuje wszystko, Marku. Nawet toster.
+L: Toster jest bardzo motywujący. Wyskakuje.
+
+## scene pl_rekordy | any
+C: Pamiętasz swój najlepszy czas w grze?
+L: Pamiętam najgorszy.
+C: Jaki?
+L: Odcinek trwał cztery minuty. Ja jechałem dwadzieścia.
+C: Co się stało?
+L: Zgubiłem się. Na odcinku. Gdzie jest jedna droga.
+
+## scene pl_sluchawki2 | any
+L: Zosiu, słyszysz to brzęczenie w słuchawkach?
+C: To twój telefon, Marku.
+L: Wyłączyłem go.
+C: To mój telefon. Mama dzwoni.
+L: Pozdrowienia dla mamy!
+
+## scene pl_polska_trasa | any
+C: Gdybyś miał wymyślić odcinek w Polsce, gdzie by był?
+L: Mazury. Szuter, lasy, jeziora.
+C: I komary.
+L: Komary to kibice. Też chcą być blisko.
+
+## scene pl_bieszczady | any
+L: A ty, Zosiu? Gdzie twój odcinek?
+C: Bieszczady. Wąsko, kręto, i nikt cię nie słyszy, jak krzyczysz.
+L: Brzmi idealnie.
+C: Dla ciebie zwłaszcza.
+
+## scene pl_dobranoc | night
+L: Późno już, Zosiu.
+C: Późno. Ale ktoś jeszcze jedzie.
+L: Nocne marki.
+C: Albo ludzie, którzy nie mogą zasnąć, bo pobili czas o dwie dziesiąte.
+L: Znam to uczucie.
+C: Ty pobiłeś rekord tylko w jedzeniu pączków.
+
+## scene pl_rano | morning
+C: Dzień dobry, Marku. Wyspany?
+L: Absolutnie nie.
+C: Czemu?
+L: Śniło mi się, że jadę odcinek i pilot czyta mi przepis na bigos.
+C: I jak ci poszło?
+L: Wyszedł świetny bigos. Odcinek gorzej.
+
+## scene pl_wieczor | evening
+L: Wieczór, Zosiu. Najlepsza pora na rajd.
+C: Czemu?
+L: Ludzie wracają z pracy i chcą jechać szybko.
+C: To akurat jest groźne, Marku. Niech jeżdżą szybko tylko tutaj.
+L: Dokładnie! Tylko w ACR Daily!
+
+## scene pl_poniedzialek | monday
+C: Poniedziałek, Marku.
+L: Nie przypominaj.
+C: Ale dobry poniedziałek. Jest daily.
+L: To ratuje sytuację.
+C: Daily ratuje każdy poniedziałek.
+
+## scene pl_piatek | friday
+L: Piątek, Zosiu!
+C: Piąteczek.
+L: Wiesz, co to znaczy?
+C: Że ludzie pojadą wieczorem bardziej odważnie?
+L: Właśnie! I bardziej w krzaki.
+
+## scene pl_weekend | weekend
+C: Weekend, a my tu siedzimy.
+L: Najlepsze miejsce na weekend.
+C: Mogłabym być na działce.
+L: A działka ma rajd?
+C: Ma kosiarkę.
+L: To prawie to samo.
+
+## scene pl_swieta | christmas
+L: Zosiu, co chcesz pod choinkę?
+C: Nowe opony zimowe.
+L: Romantycznie.
+C: A ty?
+L: Kask z lampkami.
+C: Żeby było cię widać z kosmosu?
+L: Żeby było mnie widać z każdego odcinka.
+
+## scene pl_karp | christmas
+C: Marku, w tym roku kupujesz karpia?
+L: Kupuję. Będzie pływał w wannie.
+C: Jak go nazwiesz?
+L: Pilot. Bo cały czas coś mówi pod nosem.
+C: Karpie nic nie mówią.
+L: Mój będzie.
+
+## scene pl_sylwester | newyear
+L: Sylwester, Zosiu! Postanowienia?
+C: Mniej kawy.
+L: Nie wierzę.
+C: Ja też nie. A ty?
+L: Krzyczeć ciszej.
+C~: To jest najmniej wiarygodne postanowienie w historii.
+
+## scene pl_halloween | halloween
+C: Marku, czego się boisz najbardziej?
+L: Długiego postoju na odcinku.
+C: A poza rajdami?
+L: Twojego spojrzenia, jak zjem twój obiad.
+C: Słusznie.
+
+## scene pl_upal | hot
+L: Ale gorąco, Zosiu.
+C: W aucie jest jeszcze goręcej. Pięćdziesiąt stopni.
+L: Pięćdziesiąt!
+C: Kombinezon, kask, rękawice. Sauna na kołach.
+L: A ja się skarżę, że wiatrak za wolno kręci.
+
+## scene pl_mroz | cold
+C: Na dworze minus dziesięć.
+L: Na polu.
+C: Marku.
+L: Na polu minus dziesięć. Kibice stoją w trzech kurtkach.
+C: I tak stoją. Za to ich kocham.
+
+## scene pl_mgla_rozmowa | fog
+L: Zosiu, nic nie widać!
+C: We mgle jedzie się na notatki. Tylko na notatki.
+L: Ja bym się zatrzymał.
+C: Ty zatrzymujesz się nawet przy żółtym świetle.
+L: Bo przepisy, Zosiu!
+
+## scene pl_deszcz_rozmowa | rain
+C: Pada, Marku.
+L: Widzę. Wycieraczki chodzą na maksa.
+C: Na asfalcie zaraz będzie jak na lodowisku.
+L: To może jeździć w kaloszach?
+C: Kierowca w kaloszach. To byłby widok.
+
+## scene pl_snieg_rozmowa | snow
+L: Zosiu, śnieg!
+C: Pięknie wygląda.
+L: Ale jak się po nim jeździ?
+C: Cierpliwie. Auto skręca, kiedy samo zechce.
+L: Jak mój kot.
+C: Dokładnie jak twój kot.
+
+## scene pl_ranked | ranked
+L: Zosiu, to jest ranking. Tu nie ma żartów.
+C: Tu nie ma, ale u nas są.
+L: Ale ciszej.
+C: Dobrze. Szeptem.
+L: Szeptem nie umiem.
+C: Wiem, Marku. Wiem.
+
+## scene pl_dwa_naraz | any
+L&: Zosiu!
+C: Marku!
+L: Ty pierwsza.
+C: Nie, ty.
+L: Dobra. Chciałem powiedzieć, że ładnie wyglądasz.
+C: A ja chciałam powiedzieć, że masz keczup na koszuli.
+
+## scene pl_klotnia_hamulec | any
+L: Najważniejszy pedał to gaz.
+C: Hamulec.
+L: Gaz!
+C&: Hamulec.
+L: Bez gazu nigdzie nie pojedziesz!
+C: Bez hamulca pojedziesz wszędzie. Ale tylko raz.
+L~: Dobra. Tę rundę wygrałaś.
+
+## scene pl_klotnia_napęd | any
+C: Napęd na cztery koła to najlepsze, co się zdarzyło rajdom.
+L: Tylny napęd. Bokiem, z dymem!
+C: Bokiem jest wolniej, Marku.
+L: Ale ładniej!
+C: Zegar nie patrzy na urodę.
+L: Zegar nie ma serca.
+
+## scene pl_klotnia_muzyka | any
+L: W kabinie powinna grać muzyka.
+C: Nie.
+L: Cichutko. Disco polo.
+C: Marku, nie.
+L: Jedna piosenka.
+C: To ja wychodzę.
+L: Dobra, dobra. Cisza.
+
+## scene pl_klotnia_okno | any
+C: Zamknij okno, Marku. Wieje.
+L: Otwórz, duszno!
+C: Mam dreszcze!
+L: A ja mam saunę!
+C&: Zamknij!
+L: Otwieram!
+C: To ja otwieram drugie. Zobaczymy, kto pierwszy zmarznie.
+
+## scene pl_klotnia_najlepszy | any
+L: Najlepszy rajd na świecie to rajd w lesie.
+C: Najlepszy jest rajd w górach.
+L: Las!
+C: Góry!
+L: A w górach nie ma lasu?
+C: Jest. Dobra, wygrałeś. Z technicznego punktu widzenia.
+
+## scene pl_przerywa | any
+L: Zosiu, chciałem ci powiedzieć, że...
+C>: Czekaj, czekaj. Masz coś na nosie.
+L: Gdzie?
+C: Już nie masz. Mów.
+L: Zapomniałem.
+C~: To pewnie nie było ważne.
+
+## scene pl_moja_kolej | any
+C: Marku, dziś ja przedstawiam program.
+L: Ty?
+C: Ja. A ty analizujesz.
+L: Dobra. Analiza: wszyscy jadą szybko.
+C: Wow. Głęboka analiza.
+L: Dziękuję. Robię to od lat.
+
+## scene pl_glosowanie | any
+L: Zosiu, czat głosuje, kto z nas jest zabawniejszy.
+C: I?
+L: Jeszcze liczą.
+C: Marku, wynik jest na ekranie. Siedemdziesiąt do trzydziestu.
+L: No to wiadomo, dla kogo siedemdziesiąt.
+C: Dla mnie.
+L: Ojej.
+
+## scene pl_pierwszy_raz | any
+C: Pamiętasz nasz pierwszy program, Marku?
+L: Pamiętam. Pomyliłem nazwę odcinka.
+C: Trzy razy.
+L: Dwa. Za trzecim było dobrze.
+C: Za trzecim powiedziałeś nazwę pizzerii.
+L: Bo byłem głodny!
+
+## scene pl_wspolny_zakret | any
+L: Zosiu, gdybyś mogła nazwać zakręt moim imieniem, jaki by to był?
+C: Taki, w którym wszyscy krzyczą.
+L: Super!
+C: Bo jest za głośno i za długo.
+L: Mimo wszystko, zaszczyt.
+
+## scene pl_porada_zycie | any
+C: Wiesz, Marku, rajdy uczą życia.
+L: Czego?
+C: Że jak wypadniesz, to trzeba wrócić na drogę.
+L: I jechać dalej.
+C: I nie oglądać się na straty.
+L: Zosiu, to piękne. Zapisuję.
+C: Na koszulkę?
+L: Na lodówkę.

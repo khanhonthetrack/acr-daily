@@ -1,0 +1,488 @@
+# Charlas nuevas de Tristán (L) y Ximena (C), escritas directamente en español (5 dic. 2026, el usuario: "We need more
+# natural talking. And more talking between the two parties"). La gran guerra de la cabina sigue: la tortilla, con o
+# sin cebolla. Frases cortas, se pisan. "L&:" a la vez que la siguiente, "L>:" la siguiente interrumpe, "L!:" fuerte,
+# "L~:" riendo. Nunca el nombre de un piloto, nunca "él / ella" para un piloto.
+
+## scene es_tortilla_otra_vez | any
+L: Ximena, he traído tortilla.
+C: ¿Con cebolla?
+L: Con cebolla, claro.
+C: Entonces no es para mí.
+L: Te he hecho un trozo sin cebolla. Ese de la esquina.
+C~: Tristán, se ve la cebolla desde aquí.
+
+## scene es_primer_coche | any
+C: ¿Con qué coche aprendiste a conducir, Tristán?
+L: Con un Seat Ibiza.
+C: Claro.
+L: ¿Cómo que claro?
+C: Lo cuentas todas las semanas.
+L: Porque era precioso. Rojo. Con un ruido...
+C~: Sobre todo con ruido.
+
+## scene es_cafes | any
+L: ¿Cuántos cafés llevas, Ximena?
+C: Dos.
+L: ¿Hoy?
+C: En esta hora.
+L: Respeto.
+C: Tú llevas tres, Tristán. Veo los vasos.
+
+## scene es_calcetines | any
+C: Tristán, llevas dos calcetines distintos.
+L: Es a propósito. Para la suerte.
+C: ¿Para la suerte?
+L: El izquierdo para asfalto, el derecho para tierra.
+C: ¿Y para nieve?
+L: Para nieve, zapatillas de andar por casa.
+
+## scene es_vecino | any
+L: Mi vecino me preguntó a qué me dedico.
+C: ¿Y qué le dijiste?
+L: Que les grito a los coches.
+C: ¿Y te creyó?
+L: Me dijo que él también. Todas las mañanas. En la M-30.
+
+## scene es_copiloto | any
+C: Tristán, serías un copiloto malísimo.
+L: ¿Por qué?
+C: Porque cantarías cada curva así: ojo, ojo, madre mía, ¡izquierda!
+L: Es una nota muy precisa.
+C: Eso es pánico, Tristán.
+
+## scene es_gps | any
+L: Hoy mi GPS me hablaba como un copiloto de rally.
+C: ¿En serio?
+L: A trescientos metros, derecha tres, no cortes.
+C: ¿Y no cortaste?
+L: Corté. El bordillo todavía me odia.
+
+## scene es_te_cafe | any
+C&: Té.
+L: Café.
+C: El té relaja.
+L: El café acelera.
+C: A ti no hace falta acelerarte, Tristán.
+L~: Vale. Té verde. Pero cargado.
+
+## scene es_casco | any
+L: Ximena, hoy me he probado un casco de rally.
+C: ¿Y?
+L: Me he quedado atascado diez minutos.
+C: ¿Quién te ayudó?
+L: La realizadora. Y dos de seguridad.
+C~: Por eso no estás dentro del coche.
+
+## scene es_experta | any
+L: Ximena, ¿cómo llegaste a ser experta?
+C: Conducir, salirme, aprender.
+L: ¿En ese orden?
+C: Sobre todo el del medio.
+
+## scene es_manos | any
+C: Tristán, deja de mover las manos cuando hablas.
+L: No las muevo.
+C: Me acabas de tirar el boli.
+L: Era una derecha. La estaba enseñando.
+C: En antena nadie te ve las manos.
+L: ¡Pero las notan!
+
+## scene es_sonido | any
+L: ¿Tu sonido favorito en un rally, Ximena?
+C: La grava en los pasos de rueda.
+L: ¿El mío? Los petardazos del escape.
+C: El tuyo es más fuerte.
+L: El tuyo es más de rally.
+C: Los dos mejor que cuando cantas.
+
+## scene es_vacaciones | any
+C: ¿Dónde estuviste de vacaciones, Tristán?
+L: En la playa, en Cádiz.
+C: ¿Descansaste?
+L: Hice cada día la carretera de la costa. Tramo cronometrado.
+C: Es una carretera normal.
+L: Con una autocaravana delante, es un tramo.
+
+## scene es_calentar_voz | any
+L: Ximena, ¿calientas la voz antes del programa?
+C: Claro. ¿Y tú?
+L: Grito en el coche todo el camino hasta aquí.
+C: Eso no es calentar, Tristán.
+L: ¡Pero funciona!
+
+## scene es_crucigrama | any
+C: Tristán, siete letras: va de lado y habla mucho.
+L: Mmm. ¿Pilotos?
+C: Siete letras. Tristán.
+L: ¡Oye!
+C~: Perdona. No me he podido resistir.
+
+## scene es_receta | any
+L: Ximena, ¿la receta de un buen tramo?
+C: Una pizca de valor, una cucharada de paciencia.
+L: ¿Y?
+C: Y no quemar los frenos.
+L: ¿Estás escribiendo un libro de cocina?
+C: Uno de cocina rallyera.
+
+## scene es_padre | any
+C: Mi padre siempre decía: cuando no sepas qué hacer, levanta el pie.
+L: Hombre sabio.
+C: Mi padre nunca corrió un rally.
+L: ¿Y cómo lo sabía?
+C: Subía a la sierra en un Seiscientos en invierno.
+
+## scene es_apuesta | any
+L: Ximena, apuesta. Hoy cae el mejor tiempo.
+C: ¿Qué nos jugamos?
+L: Unos churros.
+C: ¿Con chocolate?
+L: Con chocolate.
+C: Hecho. Vas a perder igual.
+
+## scene es_botines | any
+C: Tristán, ¿por qué llevas botines de rally?
+L: Porque presiento que hoy va a pasar algo.
+C: Estás sentado en una silla.
+L: En una silla muy rápida.
+
+## scene es_puerta | any
+L: Ximena, alguien ha cerrado la cabina con llave.
+C: Yo. Para que no vayas a por más tortilla.
+L: ¡Esto es un secuestro!
+C: Esto es una dieta, Tristán.
+
+## scene es_claxon | any
+C: ¿Has oído a alguien pitar abajo?
+L: Era yo.
+C: ¿Tú?
+L: Estaba probando el claxon nuevo. Toca un pasodoble.
+C: Tristán, los vecinos.
+L: Se han puesto a bailar.
+
+## scene es_sobrino | any
+L: Mi sobrino dice que quiere ser piloto de rallies.
+C: ¿Y qué le dijiste?
+L: Primero, la bici sin manos.
+C: ¿Y?
+L: Ahora lleva una tirita. Pero es duro.
+
+## scene es_consejo | any
+C: ¿Sabes cuál es el mejor consejo que me han dado?
+L: ¿Cuál?
+C: Frena en línea recta.
+L: ¿Ya está?
+C: Ya está. Lo demás se aprende al volante.
+
+## scene es_hojas | any
+L: En otoño hay hojas en los tramos, Ximena.
+C: Y resbala como el hielo.
+L: ¿Entonces hay que barrerlas?
+C: ¿Todo el bosque?
+L: Con un rastrillo. Por seguridad.
+
+## scene es_arranque | any
+C: Tristán, ¿te arrancó el coche esta mañana?
+L: Al tercer intento.
+C: Un coche de rally arranca al primero.
+L: Porque un coche de rally no duerme en la calle debajo de una farola.
+
+## scene es_libro | any
+L: Ximena, ¿qué estás leyendo?
+C: Un libro sobre técnica de conducción en tierra.
+L: ¿Por placer?
+C: Por placer, Tristán.
+L: Eres increíble.
+C: Lo sé.
+
+## scene es_eleccion | any
+C: Tristán, ¿piloto o copiloto?
+L: Piloto.
+C: ¿Por qué?
+L: Porque el copiloto tiene que leer, y yo en el coche solo leo la carta del autoservicio.
+
+## scene es_chat | any
+L~: ¡Ja! Ximena, mira este comentario del chat.
+C: ¿Qué pone?
+L: Que sueno como una radio antigua.
+C: ¿Es un cumplido?
+L: He decidido que sí.
+
+## scene es_rodilla | any
+C: ¿Qué te pasa en la rodilla, Tristán?
+L: Me di contra la mesa en el último salto.
+C: ¿Saltaste?
+L: Emocionalmente. Pero la rodilla, físicamente.
+
+## scene es_cajon | any
+L: Ximena, ¿dónde están mis patatas fritas?
+C: ¿Qué patatas?
+L: Las de jamón. En el cajón.
+C: Ahí no había patatas.
+L: Tienes migas en el jersey.
+C~: No son migas. Son pruebas. Y las pruebas se hacen desaparecer.
+
+## scene es_radio | any
+L: Ximena, ¿sabías que yo narraba rallies en la radio?
+C: ¿De verdad?
+L: Una radio local. Tres oyentes.
+C: ¿Quiénes?
+L: Mi madre, la vecina y el del quiosco.
+C: Un público fiel.
+
+## scene es_badén | any
+C: Tristán, ¿hay muchas curvas en tu barrio?
+L: Una. Con un badén.
+C: ¡Un salto!
+L: Un salto. Los amortiguadores lloran cada mañana.
+
+## scene es_comedor | any
+L: ¿Qué hay hoy en el comedor?
+C: Lentejas.
+L: ¿Con chorizo?
+C&: ¡Con chorizo!
+L: ¡Con chorizo!
+C: Por fin de acuerdo en algo.
+L: Es el poder del chorizo.
+
+## scene es_mapa | any
+L: Ximena, ¿sabes leer un mapa de papel?
+C: Claro.
+L: Yo nunca consigo doblarlo otra vez.
+C: Nadie lo consigue, Tristán. Es el gran misterio de la humanidad.
+
+## scene es_rasqueta | any
+C: Tristán, ¿por qué llevas una rasqueta para el hielo en la mochila?
+L: Porque es diciembre.
+C: Has venido andando.
+L: Por si acaso. Si me congelo por el camino.
+
+## scene es_motivacion | any
+L: Ximena, ¿qué te motiva por las mañanas?
+C: Un buen café y un buen tramo.
+L: ¿Y a mí?
+C: A ti te motiva todo, Tristán. Hasta una tostadora.
+L: La tostadora motiva muchísimo. Salta.
+
+## scene es_perdido | any
+C: ¿Te acuerdas de tu peor tiempo en el juego?
+L: Ya te digo.
+C: ¿Cuánto?
+L: El tramo dura cuatro minutos. Yo tardé veinte.
+C: ¿Qué pasó?
+L: Me perdí. En un tramo. Con una sola carretera.
+
+## scene es_tramo_espana | any
+C: Si tuvieras que inventar un tramo en España, ¿dónde sería?
+L: En Asturias. Curvas, bosque y sidra al final.
+C: Yo en Canarias.
+L: ¿Por qué?
+C: Porque en diciembre hace sol y nadie lleva tres abrigos.
+L: Vale, ahí me has ganado.
+
+## scene es_noche | night
+L: Es tarde, Ximena.
+C: Tarde. Pero alguien sigue conduciendo.
+L: Noctámbulos.
+C: O gente que no puede dormir porque ha perdido por dos décimas.
+L: Conozco la sensación.
+C: Tú solo tienes el récord de churros.
+
+## scene es_manana | morning
+C: Buenos días, Tristán. ¿Has dormido bien?
+L: Nada.
+C: ¿Por qué?
+L: Soñé que hacía un tramo y el copiloto me leía la receta de la paella.
+C: ¿Y qué tal?
+L: La paella, perfecta. El tramo, regular.
+
+## scene es_tarde | evening
+L: Es de noche, Ximena. La mejor hora para el rally.
+C: ¿Por qué?
+L: La gente vuelve del trabajo y quiere ir rápido.
+C: Eso es peligroso, Tristán. Rápido, solo aquí.
+L: ¡Exacto! ¡Solo en ACR Daily!
+
+## scene es_lunes | monday
+C: Lunes, Tristán.
+L: No me lo recuerdes.
+C: Pero un buen lunes. Hay daily.
+L: Eso salva el día.
+C: El daily salva todos los lunes.
+
+## scene es_viernes | friday
+L: ¡Viernes, Ximena!
+C: Por fin.
+L: ¿Sabes lo que significa?
+C: ¿Que esta noche se conduce con más valor?
+L: ¡Exacto! Y se acaba más veces en los matorrales.
+
+## scene es_finde | weekend
+C: Fin de semana, y aquí estamos.
+L: El mejor sitio para el fin de semana.
+C: Podría estar en el pueblo.
+L: ¿En el pueblo hay rally?
+C: Hay fiestas.
+L: Casi lo mismo.
+
+## scene es_navidad | christmas
+L: Ximena, ¿qué quieres para Reyes?
+C: Neumáticos de invierno.
+L: Qué romántico.
+C: ¿Y tú?
+L: Un casco con lucecitas.
+C: ¿Para que te vean desde el espacio?
+L: Para que me vean desde cada tramo.
+
+## scene es_turron | christmas
+C: Tristán, ¿turrón duro o blando?
+L: Blando.
+C: Duro.
+L: Blando, que el duro me rompe los dientes.
+C: Igual que los badenes a tus amortiguadores.
+L: Exacto. Hay que cuidarse.
+
+## scene es_nochevieja | newyear
+L: ¡Nochevieja, Ximena! ¿Propósitos?
+C: Menos café.
+L: No me lo creo.
+C: Yo tampoco. ¿Y tú?
+L: Gritar más bajo.
+C~: Es el propósito menos creíble de la historia.
+
+## scene es_halloween | halloween
+C: Tristán, ¿qué es lo que más miedo te da?
+L: Una parada larga en un tramo.
+C: ¿Y fuera del rally?
+L: Tu mirada cuando me como tu comida.
+C: Con razón.
+
+## scene es_calor | hot
+L: Qué calor, Ximena.
+C: En el coche es peor. Cincuenta grados.
+L: ¡Cincuenta!
+C: Mono, casco, guantes. Una sauna con ruedas.
+L: Y yo quejándome de que el ventilador va lento.
+
+## scene es_frio | cold
+C: Diez bajo cero fuera.
+L: El público está ahí con tres abrigos.
+C: Y no se van.
+L: Por eso los queremos.
+C: Con un caldo caliente.
+L: Más todavía.
+
+## scene es_niebla | fog
+L: Ximena, ¡no se ve nada!
+C: Con niebla se va a notas. Solo a notas.
+L: Yo pararía.
+C: Tú paras hasta en ámbar.
+L: ¡Porque es la norma, Ximena!
+
+## scene es_lluvia | rain
+C: Llueve, Tristán.
+L: Ya veo. Limpiaparabrisas a tope.
+C: El asfalto va a ser una pista de patinaje.
+L: ¿Habría que conducir con botas de agua?
+C: Un piloto con botas de agua. Sería todo un espectáculo.
+
+## scene es_nieve | snow
+L: Ximena, ¡nieve!
+C: Qué bonito.
+L: ¿Pero cómo se conduce encima?
+C: Con paciencia. El coche gira cuando le da la gana.
+L: Como mi gato.
+C: Igual que tu gato.
+
+## scene es_ranked | ranked
+L: Ximena, esto es la clasificatoria. Aquí no se bromea.
+C: Ellos no. Nosotros sí.
+L: Pero más bajito.
+C: Vale. Susurrando.
+L: Yo no sé susurrar.
+C: Lo sé, Tristán. Lo sé.
+
+## scene es_a_la_vez | any
+L&: ¡Ximena!
+C: ¡Tristán!
+L: Tú primero.
+C: No, tú.
+L: Vale. Solo quería decir que estás muy guapa hoy.
+C: Y yo que tienes kétchup en la camisa.
+
+## scene es_pelea_freno | any
+L: El pedal más importante es el acelerador.
+C: El freno.
+L: ¡El acelerador!
+C&: El freno.
+L: ¡Sin acelerador no vas a ninguna parte!
+C: Sin freno vas a todas partes. Pero solo una vez.
+L~: Vale. Esta la ganas tú.
+
+## scene es_pelea_traccion | any
+C: La tracción total es lo mejor que le ha pasado al rally.
+L: ¡Propulsión! ¡De lado, con humo!
+C: De lado es más lento, Tristán.
+L: ¡Pero más bonito!
+C: El crono no mira la belleza.
+L: El crono no tiene corazón.
+
+## scene es_pelea_musica | any
+L: En la cabina debería sonar música.
+C: No.
+L: Bajito. Un poco de rumba.
+C: Tristán, no.
+L: Una canción.
+C: Pues me voy.
+L: Vale, vale. Silencio.
+
+## scene es_pelea_ventana | any
+C: Cierra la ventana, Tristán. Hay corriente.
+L: ¡Ábrela, que me ahogo!
+C: ¡Me congelo!
+L: ¡Y yo estoy en una sauna!
+C&: ¡Cierro!
+L: ¡Abro!
+C: Pues abro la otra también. A ver quién se congela antes.
+
+## scene es_interrumpe | any
+L: Ximena, quería decirte que...
+C>: Espera, espera. Tienes algo en la nariz.
+L: ¿Dónde?
+C: Ya no. Dime.
+L: Se me ha olvidado.
+C~: Pues no sería importante.
+
+## scene es_votacion | any
+L: Ximena, el chat está votando quién de los dos es más gracioso.
+C: ¿Y?
+L: Todavía están contando.
+C: Tristán, el resultado está en pantalla. Setenta a treinta.
+L: Bueno, ya se sabe quién tiene el setenta.
+C: Yo.
+L: Ay.
+
+## scene es_primer_programa | any
+C: ¿Te acuerdas de nuestro primer programa, Tristán?
+L: Sí. Me equivoqué con el nombre del tramo.
+C: Tres veces.
+L: Dos. A la tercera lo dije bien.
+C: A la tercera dijiste el nombre de una pizzería.
+L: ¡Porque tenía hambre!
+
+## scene es_curva_nombre | any
+L: Ximena, si le pusieras mi nombre a una curva, ¿cómo sería?
+C: Una curva donde todos gritan.
+L: ¡Genial!
+C: Porque es demasiado ruidosa y demasiado larga.
+L: Aun así, es un honor.
+
+## scene es_leccion | any
+C: ¿Sabes, Tristán? El rally te enseña a vivir.
+L: ¿El qué?
+C: Que cuando te sales, hay que volver a la carretera.
+L: Y seguir.
+C: Y no mirar atrás.
+L: Ximena, qué bonito. Me lo apunto.
+C: ¿En una camiseta?
+L: En la nevera.

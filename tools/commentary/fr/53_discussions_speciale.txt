@@ -1,0 +1,468 @@
+# Nouvelles discussions pendant la course (5 déc. 2026), écrites en français : voiture à l'écran, passage rapide ou lent,
+# sortie de route, après le pointage, studio, lieux. Court, vivant, ils se coupent la parole. Jamais le nom d'un
+# pilote, jamais "il / elle" pour un pilote.
+
+## scene frt_laisser_glisser | car
+C: Tu vois, David ? Ils laissent la voiture vivre.
+L: Ça veut dire quoi ?
+C: Ne pas se battre avec. La laisser glisser.
+L: Comme moi avec mon régime.
+C~: À peu près.
+
+## scene frt_notes_vitesse | car
+L: Ava, à quelle vitesse le copilote doit lire ?
+C: Plus vite que toi tu parles.
+L: Impossible.
+C: Écoute un jour une caméra embarquée. Une mitraillette.
+L: Et le pilote comprend tout ?
+C: Le pilote le sent.
+
+## scene frt_ce_gauche | car
+C: Attention à ce gauche, David.
+L: Lequel ?
+C: Celui-là. Il se referme.
+L!: Oh, il se referme !
+C: Je te l'avais dit.
+L: Tu le vois avant que ça arrive.
+C: Parce que j'ai fait cette spéciale cent fois. Dans ma tête.
+
+## scene frt_talus | car
+L: Le talus est tout près, Ava.
+C: À un rétro près.
+L: Le rétro, je crois qu'ils ne l'ont plus.
+C: Il est resté dans la spéciale d'avant.
+
+## scene frt_mains | car
+C: Regarde les mains sur la caméra embarquée.
+L: Elles bougent à peine !
+C: C'est tout l'art. Petits gestes, grande vitesse.
+L: Moi, je tourne le volant comme la barre d'un bateau.
+C: J'ai vu. Au parking du supermarché.
+
+## scene frt_pouls | car
+L: Ils sont à combien de pulsations, tu crois ?
+C: Cent soixante, peut-être plus.
+L: Moi, je suis à cent quatre-vingts. Et je suis assis.
+C: Toi, c'est le café.
+
+## scene frt_village | car
+C: Traversée de village.
+L: Tu crois que des gens sont sortis ?
+C: Tout le village doit être devant les portails.
+L: Avec le café et la tarte.
+C: Et un chien qui aboie sur chaque voiture.
+L: Le chien, c'est le meilleur supporter.
+
+## scene frt_cailloux | car
+L: Tu entends les cailloux, Ava ?
+C: Comme de la grêle sur une tôle.
+L: Ça ne fait pas mal à la voiture ?
+C: Si. Mais le blindage est là pour souffrir.
+L: Héroïque, le blindage.
+
+## scene frt_foret | car
+C: Ils entrent dans la forêt. Il fait plus sombre.
+L: Et plus lent ?
+C: Non. Juste plus effrayant.
+L: Pour moi, c'est pareil.
+
+## scene frt_confiance | car
+L: Ava, comment on peut entrer aussi vite dans un virage qu'on ne voit pas ?
+C: Tu fais confiance aux notes. Tu fais confiance au copilote.
+L: Totalement ?
+C: Totalement. Ou pas du tout. Entre les deux, il y a le fossé.
+
+## scene frt_dixieme | car
+C: Là, chaque dixième compte.
+L: C'est combien, un dixième, Ava ? En mètres ?
+C: À cette vitesse ? Trois, quatre mètres.
+L: La longueur de ma voiture !
+C: Ta voiture est plus longue, David. C'est un break.
+
+## scene frt_rythme | car
+L: Ils ont trouvé le rythme, Ava.
+C: Tu entends ? Frein, braquage, gaz. Frein, braquage, gaz.
+L: Comme une valse.
+C: Une valse sur la terre.
+L: Un, deux, trois, à gauche !
+
+## scene frt_yeux | car
+C: David, ne te cache pas les yeux.
+L: Je remets juste mes lunettes.
+C: Tu ne portes pas de lunettes.
+L: Alors je ne me cache plus les yeux.
+
+## scene frt_ornieres | car
+L: La voiture saute dans les ornières.
+C: Les voitures d'avant les ont creusées. Maintenant, il faut choisir.
+L: Dedans ou à côté ?
+C: Dedans, c'est plus rapide. À côté, plus sûr.
+L: Et ils passent où ?
+C: Dedans. Évidemment.
+
+## scene frt_turbo | car
+C: Tu entends ce sifflement ?
+L: Quelqu'un a ouvert une canette ?
+C: C'est le turbo, David.
+L: Je savais. Je te testais.
+
+## scene frt_silence | car
+C: Tu sais ce qui fait le plus peur dans la voiture ?
+L: Le fossé ?
+C: Le silence du copilote.
+L: Pourquoi ?
+C: Parce que ça veut dire qu'il est perdu dans ses notes.
+L: Oh là là. C'est pire que le fossé.
+
+## scene frt_rapide | fast
+L: Ava, c'est rapide !
+C: Très rapide.
+L: Tellement que j'ai peur de parler.
+C: Une première dans l'histoire.
+L: Bon, je le dis. Rapide !
+
+## scene frt_vert | fast
+C: Temps intermédiaire vert, David.
+L: J'ai vu !
+C: Tu sais ce qui est le plus dur après un temps vert ?
+L: Quoi ?
+C: Ne pas se mettre à aller encore plus vite.
+L: Parce qu'après, le fossé ?
+C: Parce qu'après, le fossé.
+
+## scene frt_leader | fast
+L: Le leader doit regarder, là.
+C: Et il ne respire plus.
+L: On salue le leader !
+C: Qu'il boive un verre d'eau. Il va en avoir besoin.
+
+## scene frt_calme | fast
+C: Calme. Calme.
+L: Tu leur parles à eux ou à moi ?
+C: À toi, David. Eux, ils sont calmes.
+L: Moi aussi, je suis calme !
+C: Tu es debout.
+L: De calme.
+
+## scene frt_porte_malheur | fast
+L: Ava, je le dis. Ça va être le nouveau meilleur...
+C>: Ne le dis pas !
+L: Pourquoi ?
+C: Tu vas leur porter la poisse ! Pas un mot avant l'arrivée.
+L: D'accord. Mmm. Mmmm !
+C~: C'est encore pire.
+
+## scene frt_risque | fast
+C: Ils prennent des risques, David. Ça se voit.
+L: Trop ?
+C: À la limite. Pile à la limite.
+L: Et elle est où, la limite ?
+C: Juste avant le buisson.
+
+## scene frt_clin_oeil | fast
+L: Ils ont combien d'avance, Ava ?
+C: Pas beaucoup. Mais devant.
+L: Pas beaucoup, c'est combien ?
+C: Un clin d'œil.
+L: Alors je ne cligne plus !
+
+## scene frt_prudent | slow
+C: Ils roulent prudemment, David.
+L: Trop ?
+C: Peut-être. Mais l'arrivée, c'est pour ceux qui arrivent.
+L: Sage.
+C: Vieux. Mais sage.
+
+## scene frt_pas_leur_jour | slow
+L: Ce n'est pas leur jour, Ava.
+C: Ça arrive à tout le monde.
+L: À toi aussi ?
+C: Moi, j'ai eu une année entière comme ça.
+L: Aïe. Et tu as fait quoi ?
+C: J'ai acheté des pneus neufs. Ça a aidé.
+
+## scene frt_apprendre | slow
+C: Ils apprennent la spéciale. On voit qu'ils regardent.
+L: Quoi ?
+C: Où ça tourne, où il y a le saut, où on peut couper.
+L: La prochaine fois, plus vite ?
+C: La prochaine fois, beaucoup plus vite.
+
+## scene frt_arrivee_compte | slow
+L: L'arrivée, ça compte, Ava ?
+C: L'arrivée compte toujours.
+L: Même dernier ?
+C: Le dernier à l'arrivée est devant tous ceux qui ne sont pas arrivés.
+L: C'est très réconfortant.
+
+## scene frt_tourisme | slow
+C: On sent que le copilote a le temps de tout lire.
+L: Même les panneaux ?
+C: Même les noms de villages.
+L~: Visite guidée.
+
+## scene frt_respire | crash
+L: Oh là là, Ava.
+C: On respire. Pour eux et pour toi.
+L: Je respire.
+C: Tu ne respires pas. Tu serres ton gobelet à le casser.
+L: Il casse d'émotion.
+
+## scene frt_combien | crash
+C: Ça a coûté cher, David.
+L: Combien ?
+C: Quelques secondes. Peut-être plus.
+L: On peut les reprendre ?
+C: Sur cette spéciale ? Il faudrait vraiment le vouloir. Et un peu de chance.
+
+## scene frt_entiere | crash
+L: La voiture est entière, Ava ?
+C: Elle roule. C'est l'essentiel.
+L: Et le pare-chocs ?
+C: Il est resté dans l'arbre. Un souvenir pour le public.
+
+## scene frt_que_dit | crash
+C: Je me demande ce que dit le copilote, là.
+L: Calme, calme, on repart ?
+C: Plutôt : c'était obligé d'aller si vite ?
+L~: Comme ma belle-mère en voiture.
+C: David !
+
+## scene frt_virage_faim | crash
+L: Ava, quelqu'un est déjà sorti au même endroit ?
+C: Deux. Ce virage a de l'appétit.
+L: Donc c'est la faute du virage.
+C: Les virages ne sont jamais fautifs, David. Ils ne bougent pas.
+
+## scene frt_lecon | crash
+C: Ce virage-là, ils ne l'oublieront jamais.
+L: Ils vont le noter ?
+C: En rouge. Avec un point d'exclamation.
+L: Trois points d'exclamation.
+
+## scene frt_repartir | crash
+L: Et ils repartent !
+C: C'est comme ça qu'on fait. Tu sors, tu reviens, tu roules.
+L: Comme dans la vie.
+C: Sauf que dans la vie, il n'y a pas de spectateurs pour te repousser.
+L: Parle pour toi. Moi, l'hiver, ce sont les voisins qui me poussent.
+
+## scene frt_apres_pointage | aftersplit
+C: Tu as vu ce temps intermédiaire ?
+L: Oui. Et je ne sais pas si je dois me réjouir.
+C: Pourquoi ?
+L: Parce qu'il reste la moitié de la spéciale.
+C: Sage. On se réjouit à l'arrivée.
+
+## scene frt_avant_pointage | nearsplit
+L: Le pointage arrive, Ava.
+C: Je croise les doigts.
+L: Pour qui ?
+C: Pour le chrono. Qu'il soit honnête.
+L&: Trois, deux...
+C: Un !
+
+## scene frt_apres_pointage2 | aftersplit
+L: Alors, tu en dis quoi, Ava ?
+C: C'est bien. Ça pourrait être mieux. Mais c'est bien.
+L: On dirait une critique de ratatouille.
+C: La ratatouille peut toujours être meilleure.
+L: Pas la mienne !
+
+## scene frt_studio_classement | studio
+C: Regarde le classement, David. Les cinq premiers en une seconde.
+L: Une seconde !
+C: Une seconde. Cinq équipages.
+L: C'est la foule du métro.
+C: À l'heure de pointe.
+
+## scene frt_studio_attente | studio
+L: Personne ne roule, Ava.
+C: Bon moment pour un café.
+L: Déjà bu.
+C: Alors le deuxième.
+L: Déjà bu le deuxième.
+C: David.
+
+## scene frt_studio_qui | studio
+C: À ton avis, qui bat le meilleur temps aujourd'hui ?
+L: Quelqu'un qui n'est pas encore passé.
+C: Pronostic courageux.
+L: Pronostic sûr. Impossible de perdre.
+
+## scene frt_studio_secteur | studio
+L: Ava, quel secteur est le plus dur ?
+C: Celui du milieu.
+L: Tu dis toujours celui du milieu.
+C: Parce que c'est toujours celui du milieu. Au début, tu es frais, à la fin, tu sais que c'est bientôt fini.
+L: Et au milieu ?
+C: Au milieu, tu es seul avec la route.
+
+## scene frt_studio_carte | studio
+C: Regarde la carte. Cette route ressemble à un lacet.
+L: Un lacet défait.
+C: Et emmêlé par le chat.
+L: Ton chat n'obéit pas non plus ?
+C: Aucun chat n'obéit, David.
+
+## scene frt_studio_pause | studio
+L: Ava, tu fais quoi pendant les pauses ?
+C: Je regarde les temps intermédiaires.
+L: Et moi ?
+C: Toi, tu manges.
+L: Mais de façon professionnelle.
+
+## scene frt_studio_suivant | studio
+C: On sent que quelqu'un se prépare.
+L: Comment tu sais ?
+C: Parce que c'est devenu étrangement calme.
+L: Le calme avant la tempête !
+C: Et avant tes cris.
+
+## scene frt_neige_voiture | snow
+C: Sur la neige, tout prend plus de temps, David.
+L: Le freinage ?
+C: Le freinage, le braquage, la réflexion.
+L: La réflexion aussi ?
+C: Sur la neige, tu as le temps de réaliser à quel point tu as peur.
+
+## scene frt_pluie_voiture | rain
+L: L'eau coule sur le pare-brise.
+C: Les essuie-glaces ne suivent plus.
+L: Comment ils voient ?
+C: Un peu. Le reste, c'est le copilote qui le dit.
+
+## scene frt_nuit_voiture | night
+C: La nuit, les phares décident de tout, David.
+L: Comme une lampe torche dans la forêt.
+C: Une lampe torche très rapide.
+L: Et très puissante.
+C: Et très chère.
+
+## scene frt_brouillard_voiture | fog
+L: Dans le brouillard, on ne voit même pas les arbres.
+C: C'est peut-être mieux.
+L: Pourquoi ?
+C: Si tu ne les vois pas, tu n'en as pas peur.
+L: C'est une philosophie effrayante, Ava.
+
+## scene frt_classique | classic
+L: Cette voiture a du caractère, Ava !
+C: À l'ancienne. Pas d'électronique, pas de pitié.
+L: Comme ma première 205.
+C: Ta 205 avait au moins un chauffage ?
+L: Oui. Si on soufflait fort.
+
+## scene frt_groupe_b | groupb
+C: Groupe B, David. La folie à l'état pur.
+L: Elles avaient combien de chevaux ?
+C: Trop. Beaucoup trop.
+L: C'est combien, trop ?
+C: Assez pour que les pilotes prient avant chaque spéciale.
+
+## scene frt_wrc | wrc
+L: Voiture moderne, Ava. Rapide comme une fusée.
+C: Et collée à la route.
+L: Comment ça ?
+C: L'aéro. Plus tu vas vite, plus elle appuie.
+L: Comme moi devant le frigo.
+
+## scene frt_petite | rally4
+C: Petite voiture de rallye, mais que de plaisir.
+L: Peu de chevaux.
+C: Alors il faut être à cent pour cent partout.
+L: Pas de repos ?
+C: Pas une seconde. Chaque levée de pied est perdue pour toujours.
+
+## scene frt_grece | greece
+L: La Grèce, Ava ! Cailloux et chaleur.
+C: L'Acropole des rallyes. Les pneus pleurent.
+L: Et les pilotes ?
+C: Les pilotes transpirent.
+L: Et le public ?
+C: Le public boit un frappé à l'ombre.
+
+## scene frt_suede | sweden
+C: La Suède. Neige, glace et murs de neige.
+L: On peut s'appuyer dessus, non ?
+C: On peut. Ça s'appelle prendre appui sur le mur.
+L: Comme moi au bowling avec les barrières.
+C: En plus rapide. Et sans chaussures de location.
+
+## scene frt_galles | wales
+L: Le Pays de Galles. Forêt, boue et pluie.
+C: Toujours la pluie.
+L: Toujours ?
+C: Quand il ne pleut pas, c'est qu'il va pleuvoir.
+L: Comme à Brest.
+C: Comme partout au nord de la Loire, d'après toi.
+
+## scene frt_monte | montecarlo
+C: Monte-Carlo. Sec, mouillé, verglas. Tout sur une spéciale.
+L: Quels pneus ?
+C: C'est la question à un million.
+L: Et s'ils se trompent ?
+C: Alors ils vont très lentement. Ou très vite. Dans le mauvais sens.
+
+## scene frt_alsace | alsace
+L: L'Alsace, Ava. Les vignes !
+C: Des routes étroites entre les rangs.
+L: On pourrait goûter le vin en passant.
+C: Pas en spéciale, David.
+L: Après la spéciale !
+C: Après la spéciale. Éventuellement.
+
+## scene frt_portugal | portugal
+C: Le Portugal. Ici, le public est sur la route.
+L: Sur la route ?
+C: Ils s'écartent au dernier moment.
+L: Courage ou folie ?
+C: Amour du rallye.
+
+## scene frt_kenya | kenya
+L: Le Kenya, Ava ! Safari !
+C: Poussière, cailloux, zèbres au bord de la piste.
+L: Des zèbres ?
+C: Des supporters à rayures, David. Très rapides.
+L~: Les meilleurs supporters du monde.
+
+## scene frt_corse | corsica
+C: La Corse. Dix mille virages.
+L: Quelqu'un les a comptés ?
+C: Sûrement. Et il s'est trompé vers le cinq millième.
+L: Et il a recommencé ?
+C: Et il s'est mis à commenter des rallyes.
+
+## scene frt_mexique | mexico
+L: Le Mexique. Très haut en montagne.
+C: Les moteurs manquent d'air.
+L: Moi aussi, je manque d'air au troisième étage.
+C: David, tu habites au rez-de-chaussée.
+L: Justement.
+
+## scene frt_chili | chile
+C: Le Chili. Terre rapide et océan au fond.
+L: Une vue magnifique.
+C: Que personne ne voit dans la voiture.
+L: Dommage.
+C: C'est pour ça qu'il y a l'hélico. Pour nous.
+
+## scene frt_espagne | spain
+L: L'Espagne. Un asphalte comme un billard.
+C: Mais de la terre dans les virages. Ils coupent et ramènent des cailloux sur la route.
+L: Donc ceux qui passent après ont plus de mal.
+C: Ils ont des graviers sous les roues. Comme des billes.
+
+## scene frt_allemagne | germany
+C: L'Allemagne. Des vignes et un camp militaire.
+L: Baumholder !
+C: Des pistes en béton. Et d'énormes blocs de béton dans les virages.
+L: Je préfère ne pas vérifier s'ils sont durs.
+C: Ils le sont. Tout le monde a vérifié.
+
+## scene frt_italie | italy
+L: L'Italie, Ava ! Pâtes, montagnes, rallye.
+C: Dans cet ordre ?
+L: D'abord les pâtes. Sans pâtes, pas d'énergie.
+C: Les pilotes mangent vraiment des pâtes avant le départ, tu sais ?
+L: Je le savais ! Alors je suis prêt à partir.

@@ -1,0 +1,488 @@
+# Nuove chiacchierate di Alessio (L) e Isabella (C), scritte direttamente in italiano (5 dic. 2026, l'utente: "We need
+# more natural talking. And more talking between the two parties"). Alessio è di Milano, Isabella è siciliana. Frasi
+# brevi, si interrompono. "L&:" insieme alla battuta dopo, "L>:" la dopo interrompe, "L!:" forte, "L~:" ridendo.
+# Mai il nome di un pilota, mai "lui / lei" per un pilota.
+
+## scene it_arancina | any
+C: Alessio, ti ho portato un'arancina.
+L: Un arancino, Isabella.
+C&: Arancina!
+L: Arancino!
+C: La vuoi o no?
+L: La voglio. Ma resta un arancino.
+
+## scene it_prima_auto | any
+C: Con cosa hai imparato a guidare, Alessio?
+L: Con una Panda.
+C: Ovviamente.
+L: Come, ovviamente?
+C: Lo racconti ogni settimana.
+L: Perché era meravigliosa. Andava ovunque.
+C~: Piano. Ma ovunque.
+
+## scene it_caffe_conto | any
+L: A quanti caffè sei, Isabella?
+C: Due.
+L: Oggi?
+C: In quest'ora.
+L: Rispetto.
+C: Tu sei a tre, Alessio. Vedo le tazzine.
+
+## scene it_calzini | any
+C: Alessio, hai due calzini diversi.
+L: Apposta. Portafortuna.
+C: Portafortuna?
+L: Il sinistro per l'asfalto, il destro per lo sterrato.
+C: E per la neve?
+L: Per la neve, le pantofole.
+
+## scene it_vicino | any
+L: Il mio vicino mi ha chiesto che lavoro faccio.
+C: E tu?
+L: Gli ho detto: urlo alle macchine.
+C: Ti ha creduto?
+L: Mi ha detto: anch'io. Tutte le mattine. In tangenziale.
+
+## scene it_navigatore | any
+C: Alessio, saresti un pessimo navigatore.
+L: Perché?
+C: Perché leggeresti ogni curva così: attenzione, attenzione, mamma mia, a sinistra!
+L: È una nota molto precisa.
+C: È panico, Alessio.
+
+## scene it_gps | any
+L: Oggi il mio GPS parlava come un navigatore di rally.
+C: Davvero?
+L: Tra trecento metri, destra tre, non tagliare.
+C: E non hai tagliato?
+L: Ho tagliato. Il marciapiede ce l'ha ancora con me.
+
+## scene it_te_caffe | any
+C&: Tè.
+L: Caffè.
+C: Il tè rilassa.
+L: Il caffè sveglia.
+C: Te non c'è bisogno di svegliarti, Alessio.
+L~: Va bene. Tè verde. Ma forte.
+
+## scene it_casco | any
+L: Isabella, oggi ho provato un casco da rally.
+C: E?
+L: Ci sono rimasto incastrato dieci minuti.
+C: Chi ti ha aiutato?
+L: La regista. E due della sicurezza.
+C~: Ecco perché non sei in macchina.
+
+## scene it_esperta | any
+L: Isabella, ma tu come sei diventata esperta?
+C: Guidare, uscire di strada, imparare.
+L: In quest'ordine?
+C: Soprattutto quello in mezzo.
+
+## scene it_mani | any
+C: Alessio, smettila di gesticolare quando parli.
+L: Non gesticolo.
+C: Mi hai appena fatto cadere la penna.
+L: Era una destra. La stavo mostrando.
+C: In diretta nessuno vede le tue mani.
+L: Siamo italiani, Isabella. Le sentono!
+
+## scene it_suono | any
+L: Il tuo suono preferito nei rally, Isabella?
+C: La ghiaia nei passaruota.
+L: Il mio? Gli scoppi dello scarico.
+C: Il tuo è più forte.
+L: Il tuo è più rally.
+C: Tutti e due meglio di quando canti.
+
+## scene it_vacanze | any
+C: Dove sei stato in vacanza, Alessio?
+L: Sul lago di Como.
+C: Riposato?
+L: Ogni giorno la strada lungo il lago. Prova speciale.
+C: È una strada normale.
+L: Con un pullman di turisti davanti, è una prova speciale.
+
+## scene it_riscaldamento | any
+L: Isabella, scaldi la voce prima della diretta?
+C: Certo. E tu?
+L: Urlo in macchina per tutto il tragitto.
+C: Non è un riscaldamento, Alessio.
+L: Però funziona!
+
+## scene it_cruciverba | any
+C: Alessio, sette lettere: va di traverso e parla tanto.
+L: Mmm. Pilota?
+C: Sette lettere. Alessio.
+L: Ehi!
+C~: Scusa. Non ho resistito.
+
+## scene it_ricetta | any
+L: Isabella, la ricetta di una buona prova?
+C: Un pizzico di coraggio, un cucchiaio di pazienza.
+L: E?
+C: E non bruciare i freni.
+L: Scrivi un libro di cucina?
+C: Un libro di cucina da rally.
+
+## scene it_papa | any
+C: Mio padre diceva sempre: quando non sai cosa fare, alza il piede.
+L: Uomo saggio.
+C: Mio padre non ha mai fatto un rally.
+L: E allora come lo sapeva?
+C: Saliva sull'Etna in Cinquecento.
+
+## scene it_scommessa | any
+L: Isabella, scommettiamo. Oggi cade il miglior tempo.
+C: Su cosa?
+L: Un cannolo.
+C: Siciliano vero?
+L: Siciliano vero.
+C: Accetto. Tanto perdi.
+
+## scene it_scarpe | any
+C: Alessio, perché hai le scarpe da rally?
+L: Perché sento che oggi succede qualcosa.
+C: Sei seduto su una sedia.
+L: Una sedia molto veloce.
+
+## scene it_porta | any
+L: Isabella, qualcuno ha chiuso a chiave la cabina.
+C: Io. Così non vai a prendere un altro cornetto.
+L: È un sequestro!
+C: È una dieta, Alessio.
+
+## scene it_clacson | any
+C: Hai sentito qualcuno suonare il clacson sotto?
+L: Ero io.
+C: Tu?
+L: Ho provato il clacson nuovo. Suona l'inno.
+C: Alessio, i vicini.
+L: Si sono messi sull'attenti.
+
+## scene it_nipote | any
+L: Mio nipote dice che vuole fare il pilota di rally.
+C: E tu cosa gli hai detto?
+L: Prima la bici senza mani.
+C: E?
+L: Adesso ha un cerotto. Ma è tosto.
+
+## scene it_consiglio | any
+C: Sai qual è il consiglio migliore che mi abbiano mai dato?
+L: Quale?
+C: Frena in rettilineo.
+L: Tutto qui?
+C: Tutto qui. Il resto si impara al volante.
+
+## scene it_foglie | any
+L: In autunno ci sono le foglie sulle prove, Isabella.
+C: E si scivola come sul ghiaccio.
+L: Allora bisogna spazzarle?
+C: Tutto il bosco?
+L: Con il rastrello. Per sicurezza.
+
+## scene it_avviamento | any
+C: Alessio, stamattina la macchina è partita?
+L: Al terzo tentativo.
+C: Un'auto da rally parte al primo.
+L: Perché un'auto da rally non dorme fuori nella nebbia.
+
+## scene it_libro | any
+L: Isabella, cosa stai leggendo?
+C: Un libro sulla guida sullo sterrato.
+L: Per piacere?
+C: Per piacere, Alessio.
+L: Sei incredibile.
+C: Lo so.
+
+## scene it_scelta | any
+C: Alessio, pilota o navigatore?
+L: Pilota.
+C: Perché?
+L: Perché il navigatore deve leggere, e io in macchina leggo solo il menu del drive-in.
+
+## scene it_chat | any
+L~: Ah! Isabella, guarda questo commento in chat!
+C: Cosa dice?
+L: Che sembro una vecchia radiolina.
+C: È un complimento?
+L: Ho deciso di sì.
+
+## scene it_ginocchio | any
+C: Cos'hai al ginocchio, Alessio?
+L: L'ho sbattuto contro la scrivania all'ultimo salto.
+C: Tu hai saltato?
+L: Emotivamente. Ma il ginocchio fisicamente.
+
+## scene it_cassetto | any
+L: Isabella, dove sono le mie patatine?
+C: Quali patatine?
+L: Alla paprika. Nel cassetto.
+C: Non c'erano patatine.
+L: Hai le briciole sul maglione.
+C~: Non sono briciole. Sono prove. E le prove si fanno sparire.
+
+## scene it_radio | any
+L: Isabella, lo sai che commentavo i rally alla radio?
+C: Davvero?
+L: Una radio locale. Tre ascoltatori.
+C: Chi?
+L: Mia mamma, la vicina e il signore dell'edicola.
+C: Un pubblico fedele.
+
+## scene it_dosso | any
+C: Alessio, nel tuo quartiere ci sono tante curve?
+L: Una. Con un dosso.
+C: Un salto!
+L: Un salto. Le sospensioni piangono ogni mattina.
+
+## scene it_mensa | any
+L: Cosa c'è oggi in mensa?
+C: Pasta al pomodoro.
+L: Con il parmigiano?
+C&: Con il parmigiano!
+L: Con il parmigiano!
+C: Finalmente d'accordo su qualcosa.
+L: È il potere del parmigiano.
+
+## scene it_cartina | any
+L: Isabella, sai leggere una cartina di carta?
+C: Certo.
+L: Io non riesco mai a ripiegarla.
+C: Nessuno ci riesce, Alessio. È il grande mistero dell'umanità.
+
+## scene it_raschietto | any
+C: Alessio, perché hai un raschietto per il ghiaccio nello zaino?
+L: Perché è dicembre.
+C: Sei venuto a piedi.
+L: Non si sa mai. Se mi ghiaccio per strada.
+
+## scene it_motivazione | any
+L: Isabella, cosa ti motiva la mattina?
+C: Un buon caffè e una buona prova.
+L: E a me?
+C: A te motiva tutto, Alessio. Anche un tostapane.
+L: Il tostapane è molto motivante. Salta.
+
+## scene it_perso | any
+C: Ti ricordi il tuo tempo peggiore nel gioco?
+L: Eccome.
+C: Quanto?
+L: La prova dura quattro minuti. Io ci ho messo venti.
+C: Cosa è successo?
+L: Mi sono perso. In una prova. Con una strada sola.
+
+## scene it_prova_italia | any
+C: Se dovessi inventare una prova in Italia, dove sarebbe?
+L: Sulle Dolomiti. Tornanti ovunque.
+C: Io in Sicilia, sulle Madonie.
+L: Perché?
+C: Perché c'è il sole, c'è la granita, e c'è la storia.
+L: Va bene, hai vinto. Per la granita.
+
+## scene it_notte | night
+L: È tardi, Isabella.
+C: Tardi. Ma qualcuno guida ancora.
+L: Nottambuli.
+C: O gente che non dorme perché ha perso per due decimi.
+L: Conosco la sensazione.
+C: Tu hai battuto solo il record di cornetti.
+
+## scene it_mattina | morning
+C: Buongiorno, Alessio. Dormito bene?
+L: Per niente.
+C: Perché?
+L: Ho sognato di fare una prova e il navigatore mi leggeva la ricetta del risotto.
+C: E com'è andata?
+L: Il risotto perfetto. La prova meno.
+
+## scene it_sera | evening
+L: È sera, Isabella. L'ora migliore per il rally.
+C: Perché?
+L: La gente torna dal lavoro e vuole andare veloce.
+C: Questo è pericoloso, Alessio. Veloce solo qui.
+L: Esatto! Solo su ACR Daily!
+
+## scene it_lunedi | monday
+C: Lunedì, Alessio.
+L: Non me ne parlare.
+C: Ma un buon lunedì. C'è il daily.
+L: Questo salva la giornata.
+C: Il daily salva ogni lunedì.
+
+## scene it_venerdi | friday
+L: Venerdì, Isabella!
+C: Finalmente.
+L: Sai cosa vuol dire?
+C: Che stasera si guida con più coraggio?
+L: Esatto! E si finisce più spesso nei cespugli.
+
+## scene it_weekend | weekend
+C: Il fine settimana, e noi siamo qui.
+L: Il posto migliore per il fine settimana.
+C: Potrei essere al mare.
+L: Al mare c'è un rally?
+C: C'è un ombrellone.
+L: Quasi uguale.
+
+## scene it_natale | christmas
+L: Isabella, cosa vuoi per Natale?
+C: Gomme invernali nuove.
+L: Romantico.
+C: E tu?
+L: Un casco con le lucine.
+C: Così ti vedono dallo spazio?
+L: Così mi vedono da ogni prova.
+
+## scene it_panettone | christmas
+C: Alessio, panettone o pandoro?
+L: Panettone. Sono milanese.
+C: Con i canditi?
+L: Con i canditi.
+C: Allora sei l'unico al mondo.
+L: Un uomo coraggioso. Come un pilota sulla neve.
+
+## scene it_capodanno | newyear
+L: Capodanno, Isabella! Buoni propositi?
+C: Meno caffè.
+L: Non ci credo.
+C: Neanch'io. E tu?
+L: Urlare più piano.
+C~: È il proposito meno credibile della storia.
+
+## scene it_halloween | halloween
+C: Alessio, di cosa hai più paura?
+L: Di una lunga sosta in prova.
+C: E fuori dal rally?
+L: Del tuo sguardo quando mangio il tuo pranzo.
+C: Giustamente.
+
+## scene it_caldo | hot
+L: Che caldo, Isabella.
+C: In macchina è peggio. Cinquanta gradi.
+L: Cinquanta!
+C: Tuta, casco, guanti. Una sauna con le ruote.
+L: E io mi lamento che il ventilatore gira piano.
+
+## scene it_freddo | cold
+C: Meno dieci fuori.
+L: Il pubblico è lì con tre giacconi.
+C: E resta lì.
+L: Per questo li amiamo.
+C: Con il vin brulé.
+L: Ancora di più.
+
+## scene it_nebbia | fog
+L: Isabella, non si vede niente!
+C: Con la nebbia si va a note. Solo a note.
+L: Io sono milanese. La nebbia la conosco.
+C: E come guidi?
+L: Piano. Molto piano. Ma con stile.
+
+## scene it_pioggia | rain
+C: Piove, Alessio.
+L: Vedo. Tergicristalli al massimo.
+C: L'asfalto diventa una pista di pattinaggio.
+L: Allora bisognerebbe guidare con gli stivali di gomma?
+C: Un pilota con gli stivali di gomma. Sarebbe uno spettacolo.
+
+## scene it_neve | snow
+L: Isabella, la neve!
+C: È bellissima.
+L: Ma come si guida lì sopra?
+C: Con pazienza. La macchina gira quando ne ha voglia.
+L: Come il mio gatto.
+C: Proprio come il tuo gatto.
+
+## scene it_ranked | ranked
+L: Isabella, questo è il classificato. Qui non si scherza.
+C: Loro no. Noi sì.
+L: Ma più piano.
+C: Va bene. Sottovoce.
+L: Io sottovoce non so parlare.
+C: Lo so, Alessio. Lo so.
+
+## scene it_insieme | any
+L&: Isabella!
+C: Alessio!
+L: Prima tu.
+C: No, tu.
+L: Va bene. Volevo solo dire che sei in gran forma.
+C: E io che hai il ketchup sulla camicia.
+
+## scene it_lite_freno | any
+L: Il pedale più importante è l'acceleratore.
+C: Il freno.
+L: L'acceleratore!
+C&: Il freno.
+L: Senza acceleratore non vai da nessuna parte!
+C: Senza freno vai ovunque. Ma una volta sola.
+L~: Va bene. Questa la vinci tu.
+
+## scene it_lite_trazione | any
+C: La trazione integrale è la cosa migliore successa al rally.
+L: La trazione posteriore! Di traverso, col fumo!
+C: Di traverso è più lento, Alessio.
+L: Ma è più bello!
+C: Il cronometro non guarda la bellezza.
+L: Il cronometro non ha cuore.
+
+## scene it_lite_musica | any
+L: In cabina ci vorrebbe la musica.
+C: No.
+L: Pianissimo. Un po' di liscio.
+C: Alessio, no.
+L: Una canzone.
+C: Allora esco.
+L: Va bene, va bene. Silenzio.
+
+## scene it_lite_finestra | any
+C: Chiudi la finestra, Alessio. C'è corrente.
+L: Aprila, si soffoca!
+C: Congelo!
+L: E io sono in sauna!
+C&: Chiudo!
+L: Apro!
+C: Allora apro anche l'altra. Vediamo chi congela prima.
+
+## scene it_interrompe | any
+L: Isabella, volevo dirti che...
+C>: Aspetta, aspetta. Hai qualcosa sul naso.
+L: Dove?
+C: Non più. Dimmi.
+L: Me lo sono dimenticato.
+C~: Allora non era importante.
+
+## scene it_voto | any
+L: Isabella, la chat vota chi di noi due è più simpatico.
+C: E?
+L: Stanno ancora contando.
+C: Alessio, il risultato è sullo schermo. Settanta a trenta.
+L: Beh, si sa chi ha settanta.
+C: Io.
+L: Ahia.
+
+## scene it_prima_diretta | any
+C: Ti ricordi la nostra prima diretta, Alessio?
+L: Sì. Ho sbagliato il nome della prova.
+C: Tre volte.
+L: Due. La terza era giusto.
+C: La terza hai detto il nome di una pizzeria.
+L: Perché avevo fame!
+
+## scene it_curva_nome | any
+L: Isabella, se dessi il mio nome a una curva, come sarebbe?
+C: Una curva dove tutti urlano.
+L: Fantastico!
+C: Perché è troppo rumorosa e troppo lunga.
+L: È comunque un onore.
+
+## scene it_lezione | any
+C: Sai, Alessio, il rally insegna a vivere.
+L: Cosa?
+C: Che quando esci di strada, devi tornarci.
+L: E ripartire.
+C: E non guardare indietro.
+L: Isabella, è bellissimo. Me lo segno.
+C: Su una maglietta?
+L: Sul frigo.

@@ -1,11 +1,11 @@
 # A cél: hová sorolja az idő a párost a mai táblázatban.
 
 ## finish_first | lead | high
-Célba értek, és ez az első idő a táblázatban!
+Célban! És megvan az első idő!
 Megvan a mérce! A nap első ideje!
-Elsőként a célban! Most már mindenkinek van célpontja!
+Elsőként a célban! Most már mindenki tudja, mit kell megverni!
 Az első célba érő! Végre egy idő a táblán!
-Célba értek, és a táblázatnak megvan az első neve!
+Célban! Már nem üres a táblázat!
 A nyitó idő! Lássuk, ki veri meg!
 Cél! Ez a megverendő idő!
 Megvan az első idő! Egyelőre az élen!
@@ -13,8 +13,8 @@ A nap első célba érése! Most rajtatok a sor!
 Célba értek! Egyelőre a daily élén!
 
 ## finish_fastest | lead | peak
-Célba értek! Ez a nap leggyorsabb ideje!
-Új leggyorsabb idő! Egyszerűen zseniális!
+Célban! A nap legjobb ideje!
+Új legjobb idő! Egyszerűen zseniális!
 A táblázat élén! Micsoda menet!
 Leggyorsabb idő! Ez szenzációs!
 Cél, és egyenesen a csúcsra!
@@ -25,36 +25,36 @@ Megcsinálták! Új leggyorsabb idő!
 Lenyűgöző menet! Az élen!
 Most ez a megverendő idő! Fantasztikus!
 Új éllovas! Micsoda teljesítmény!
-Szétzúzták! Leggyorsabb idő!
+Ez igen! Legjobb idő!
 Első hely! Kiváló menet!
 Leggyorsabb idő! A többieknek valami különleges kell!
 A csúcson! Ez csodálatos volt!
 Eddig ez a nap menete!
 Egyenesen az első helyre! Hihetetlen!
 A daily-nek új éllovasa van! Le a kalappal!
-Egyenesen a csúcsra! Egy vezetési lecke!
-Új leggyorsabb idő! Abban az autóban most ünnepelnek!
+Egyenesen a csúcsra! Ez egy vezetéstechnikai bemutató volt!
+Új legjobb idő! Abban az autóban most nagy az öröm!
 
 ## finish_close | lead | high
-Célba értek, hajszálnyira az élről!
-Majdnem a leggyorsabb idő! Épp mögötte!
+Célban, egy hajszállal az élen lévő mögött!
+Majdnem a legjobb idő! Csak egy kicsi hiányzott!
 Második, egy hajszállal! Olyan közel!
-Az első hely töredékekkel csúszott el!
+Az első hely tizedeken múlt!
 Ó, olyan közel a leggyorsabb időhöz!
 Remek menet, épp az éllovas mögött!
 Kevesebb mint egy másodperc az élhez! Nagy menet!
 Olyan közel az első helyhez! Ez fájni fog!
-Épp lecsúsztak a leggyorsabb időről! Kegyetlen különbség!
+Épp lecsúsztak a legjobb időről! Kegyetlenül kevés!
 Majdnem! Épp a legjobb idő mögött!
-Majdnem új éllovas lett! Remek!
+Majdnem új éllovast köszönthettünk! Remek!
 
 ## finish_podium | lead | high
-Célba értek, és ez dobogós idő!
+Célban! És ez dobogós idő!
 Az első háromban! Remek menet!
 Cél, és dobogó!
 Első hármas idő! Nagyon szép!
 Ez dobogó! Kiváló vezetés!
-Célba értek, és az első háromban!
+Célban, és az első háromban!
 A mai dobogón! Szép menet!
 Első három! Elégedettek lesznek!
 Dobogós menet! Fantasztikus!
@@ -63,7 +63,7 @@ Első három a táblázatban! Remek!
 A dobogón! Igazán erős menet!
 
 ## finish_top10 | lead | normal
-Célba értek, és ez első tízes idő!
+Célban! Ez első tízes idő!
 Az első tízben! Jó menet!
 Cél, első tíz a táblázatban.
 Első tízes idő! Szép munka.

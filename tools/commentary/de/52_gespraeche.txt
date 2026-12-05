@@ -1,0 +1,511 @@
+# Neue Gespräche von Florian (L) und Seraphina (C), direkt auf Deutsch geschrieben (5. Dez. 2026, der Nutzer: "We need
+# more natural talking. And more talking between the two parties"). Florian ist Bayer, Seraphina aus Hamburg. Kurze
+# Sätze, sie fallen sich ins Wort. "L&:" gleichzeitig mit der nächsten Zeile, "L>:" die nächste fällt ins Wort, "L!:"
+# laut, "L~:" lachend. Nie ein Fahrername, nie "er / sie" für Fahrer.
+
+## scene de_brezn | any
+L: Seraphina, ich hab dir eine Brezn mitgebracht.
+C: Eine Brezel, Florian.
+L&: Brezn!
+C: Brezel!
+L: Willst du sie jetzt oder nicht?
+C: Ich will. Aber sie heißt trotzdem Brezel.
+
+## scene de_moin_servus | any
+C: Moin, Florian.
+L: Servus!
+C: Bei uns sagt man Moin den ganzen Tag.
+L: Bei uns sagt man Servus zur Begrüßung und zum Abschied.
+C: Und woher weiß man, ob du kommst oder gehst?
+L~: Das weiß man in Bayern nie so genau.
+
+## scene de_erstes_auto | any
+L: Weißt du, womit ich fahren gelernt hab?
+C: Lass mich raten. Ein alter Golf.
+L: Ein Golf Zwei! Woher weißt du das?
+C: Weil du es jede Woche erzählst, Florian.
+L: Weil er wunderschön war. Siebzig PS.
+C~: Und alle müde.
+
+## scene de_weisswurst | any
+C: Was isst du da, Florian?
+L: Weißwurst. Mit süßem Senf.
+C: Es ist nach zwölf.
+L: Na und?
+C: Ich dachte, das darf man nur vormittags.
+L: In der Kommentatorenkabine gilt das Zwölf-Uhr-Läuten nicht.
+
+## scene de_fischbroetchen | any
+L: Was hast du dabei, Seraphina?
+C: Fischbrötchen. Bismarckhering.
+L: In der Kabine?
+C: Du isst hier Weißwurst.
+L: Weißwurst riecht nicht nach Hafen.
+C: Hafen ist ein sehr guter Geruch, Florian.
+
+## scene de_kaffee_zaehlen | any
+L: Der wievielte Kaffee ist das, Seraphina?
+C: Der zweite.
+L: Heute?
+C: In dieser Stunde.
+L: Respekt.
+C: Du bist beim dritten, Florian. Ich seh die Becher.
+
+## scene de_socken | any
+C: Florian, du hast zwei verschiedene Socken an.
+L: Absichtlich. Glücksbringer.
+C: Glücksbringer?
+L: Links für Asphalt, rechts für Schotter.
+C: Und für Schnee?
+L: Für Schnee Hausschuhe.
+
+## scene de_nachbar | any
+L: Mein Nachbar hat mich gefragt, was ich beruflich mache.
+C: Und?
+L: Ich hab gesagt: Ich schreie Autos an.
+C: Hat er's geglaubt?
+L: Er hat gesagt, er auch. Jeden Morgen. Auf dem Mittleren Ring.
+
+## scene de_beifahrer | any
+C: Florian, du wärst ein furchtbarer Beifahrer.
+L: Wieso?
+C: Weil du jede Kurve so ansagen würdest: Achtung, Achtung, oh Gott, links!
+L: Das ist ein sehr genauer Aufschrieb.
+C: Das ist Panik, Florian.
+
+## scene de_navi | any
+L: Mein Navi hat heute wie ein Beifahrer geredet.
+C: Wirklich?
+L: In dreihundert Metern rechts drei, nicht schneiden.
+C: Und, hast du nicht geschnitten?
+L: Doch. Der Bordstein ist mir bis heute böse.
+
+## scene de_tee_kaffee | any
+C&: Tee.
+L: Kaffee.
+C: Tee beruhigt.
+L: Kaffee macht schneller.
+C: Dich muss man nicht schneller machen, Florian.
+L~: Na gut. Grüner Tee. Aber stark.
+
+## scene de_helm | any
+L: Seraphina, ich hab heute einen Rallyehelm anprobiert.
+C: Und?
+L: Ich bin zehn Minuten drin stecken geblieben.
+C: Wer hat dir geholfen?
+L: Die Regie. Und zwei Leute vom Sicherheitsdienst.
+C~: Deshalb sitzt du nicht im Auto.
+
+## scene de_wie_experte | any
+L: Seraphina, wie bist du eigentlich Expertin geworden?
+C: Fahren, rausfliegen, lernen.
+L: In der Reihenfolge?
+C: Hauptsächlich der mittlere Teil.
+
+## scene de_haende | any
+C: Florian, hör auf, beim Reden mit den Händen zu fuchteln.
+L: Ich fuchtel nicht.
+C: Du hast gerade meinen Kuli vom Tisch gefegt.
+L: Das war eine Rechtskurve. Ich hab's gezeigt.
+C: Im Fernsehen sieht keiner deine Hände.
+L: Aber sie spüren sie!
+
+## scene de_lieblingsgeraeusch | any
+L: Lieblingsgeräusch bei der Rallye, Seraphina?
+C: Schotter in den Radkästen.
+L: Meins? Fehlzündungen im Auspuff.
+C: Deins ist lauter.
+L: Deins ist rallyiger.
+C: Beide sind besser als dein Singen.
+
+## scene de_urlaub | any
+C: Wo warst du im Urlaub, Florian?
+L: Am Gardasee.
+C: Erholt?
+L: Ich bin jeden Tag die Gardesana gefahren. Wertungsprüfung.
+C: Das ist eine normale Straße.
+L: Mit einem Wohnmobil vor dir ist das eine Wertungsprüfung.
+
+## scene de_einsingen | any
+L: Seraphina, singst du dich vor der Sendung ein?
+C: Natürlich. Und du?
+L: Ich schrei die ganze Fahrt hierher im Auto.
+C: Das ist kein Einsingen, Florian.
+L: Funktioniert aber!
+
+## scene de_kreuzwort | any
+C: Florian, sieben Buchstaben: fährt quer und redet viel.
+L: Hmm. Rallyefahrer?
+C: Sieben Buchstaben. Florian.
+L: Hey!
+C~: Entschuldige. Musste sein.
+
+## scene de_rezept | any
+L: Seraphina, was ist das Rezept für eine gute Prüfung?
+C: Eine Prise Mut, ein Löffel Geduld.
+L: Und?
+C: Und die Bremsen nicht anbrennen lassen.
+L: Schreibst du ein Kochbuch?
+C: Ein Rallye-Kochbuch.
+
+## scene de_papa | any
+C: Mein Vater hat immer gesagt: Wenn du nicht weißt, was du tun sollst, geh vom Gas.
+L: Kluger Mann.
+C: Mein Vater ist nie Rallye gefahren.
+L: Woher wusste er's dann?
+C: Er ist im Winter mit dem Käfer über die Elbbrücken.
+
+## scene de_wette | any
+L: Seraphina, Wette. Heute fällt die Bestzeit noch.
+C: Um was?
+L: Um ein Franzbrötchen.
+C: Ein Franzbrötchen? Du weißt nicht mal, was das ist.
+L: Deswegen will ich's ja gewinnen.
+C: Angenommen. Du verlierst sowieso.
+
+## scene de_rallyeschuhe | any
+C: Florian, warum hast du Rallyeschuhe an?
+L: Weil ich spüre, dass heute was passiert.
+C: Du sitzt auf einem Stuhl.
+L: Auf einem sehr schnellen Stuhl.
+
+## scene de_tuer | any
+L: Seraphina, jemand hat die Kabinentür abgeschlossen.
+C: Ich. Damit du nicht noch eine Brezn holst.
+L: Das ist Freiheitsberaubung!
+C: Das ist eine Diät, Florian.
+
+## scene de_hupe | any
+C: Hast du gehört, dass da unten jemand gehupt hat?
+L: Das war ich.
+C: Du?
+L: Ich hab meine neue Hupe getestet. Spielt den Defiliermarsch.
+C: Florian, die Nachbarn.
+L: Die standen sofort stramm.
+
+## scene de_neffe | any
+L: Mein Neffe sagt, er will Rallyefahrer werden.
+C: Und was hast du gesagt?
+L: Erst mal freihändig Fahrrad fahren.
+C: Und?
+L: Jetzt hat er ein Pflaster. Aber er ist zäh.
+
+## scene de_bester_rat | any
+C: Weißt du, was der beste Rat war, den ich je bekommen hab?
+L: Welcher?
+C: Bremsen, solange das Auto gerade ist.
+L: Das ist alles?
+C: Das ist alles. Den Rest muss man erfahren.
+
+## scene de_laub | any
+L: Im Herbst liegt Laub auf den Prüfungen, Seraphina.
+C: Und es ist rutschig wie Eis.
+L: Muss man das dann wegfegen?
+C: Den ganzen Wald?
+L: Mit einem Rechen. Zur Sicherheit.
+
+## scene de_winterstart | any
+C: Florian, ist dein Auto heute angesprungen?
+L: Beim dritten Mal.
+C: Ein Rallyeauto springt beim ersten Mal an.
+L: Weil ein Rallyeauto nicht die ganze Nacht an der Laterne steht.
+
+## scene de_buch | any
+L: Seraphina, liest du gerade was?
+C: Ein Buch über Fahrtechnik auf Schotter.
+L: Zum Vergnügen?
+C: Zum Vergnügen, Florian.
+L: Du bist unglaublich.
+C: Ich weiß.
+
+## scene de_wahl | any
+C: Florian, Fahrer oder Beifahrer?
+L: Fahrer.
+C: Warum?
+L: Weil der Beifahrer lesen muss, und ich lese im Auto nur die Karte am Drive-in.
+
+## scene de_chat | any
+L~: Ha! Seraphina, schau dir den Kommentar im Chat an!
+C: Was steht da?
+L: Dass ich klinge wie ein altes Kofferradio.
+C: Ist das ein Kompliment?
+L: Ich hab beschlossen: ja.
+
+## scene de_knie | any
+C: Was ist mit deinem Knie, Florian?
+L: Hab's beim letzten Sprung am Tisch angeschlagen.
+C: Du bist gesprungen?
+L: Emotional. Aber das Knie hat's körperlich erwischt.
+
+## scene de_schublade | any
+L: Seraphina, wo sind meine Chips?
+C: Welche Chips?
+L: Paprika. In der Schublade.
+C: Da waren keine Chips.
+L: Du hast Krümel auf dem Pulli.
+C~: Das sind keine Krümel. Das sind Beweismittel. Und Beweismittel lässt man verschwinden.
+
+## scene de_radio | any
+L: Seraphina, wusstest du, dass ich früher Rallye im Radio kommentiert hab?
+C: Echt?
+L: Lokalradio. Drei Leute haben zugehört.
+C: Wer?
+L: Meine Mama, die Nachbarin und der Mann vom Kiosk.
+C: Treues Publikum.
+
+## scene de_bodenwelle | any
+C: Florian, hat deine Siedlung viele Kurven?
+L: Eine. Mit einer Bodenschwelle.
+C: Ein Sprung!
+L: Ein Sprung. Mein Fahrwerk weint jeden Morgen.
+
+## scene de_currywurst | any
+L: Was gibt's heute in der Kantine?
+C: Currywurst.
+L: Mit Pommes oder mit Brötchen?
+C&: Mit Pommes!
+L: Mit Pommes!
+C: Na endlich mal gleichzeitig.
+L: Das ist die Macht der Currywurst.
+
+## scene de_karte | any
+L: Seraphina, kannst du eine Papierkarte lesen?
+C: Natürlich.
+L: Ich krieg sie nie wieder zusammengefaltet.
+C: Das kann niemand, Florian. Das ist das große Geheimnis der Menschheit.
+
+## scene de_eiskratzer | any
+C: Florian, warum hast du einen Eiskratzer in der Tasche?
+L: Weil Dezember ist.
+C: Du bist zu Fuß gekommen.
+L: Sicher ist sicher. Falls ich zufriere.
+
+## scene de_motivation | any
+L: Seraphina, was motiviert dich morgens?
+C: Ein guter Kaffee und eine gute Prüfung.
+L: Und mich?
+C: Dich motiviert alles, Florian. Sogar ein Toaster.
+L: Der Toaster ist sehr motivierend. Der springt.
+
+## scene de_verfahren | any
+C: Erinnerst du dich an deine schlechteste Zeit im Spiel?
+L: Oh ja.
+C: Wie viel?
+L: Die Prüfung dauert vier Minuten. Ich hab zwanzig gebraucht.
+C: Was ist passiert?
+L: Verfahren. Auf einer Prüfung. Mit genau einer Straße.
+
+## scene de_deutsche_pruefung | any
+C: Wenn du eine Prüfung in Deutschland erfinden könntest, wo wäre sie?
+L: In den Alpen. Serpentinen, Wald, Kühe.
+C: Ich nehm die Lüneburger Heide.
+L: Warum?
+C: Weil da keiner hört, wenn du schreist.
+L: Perfekt für mich.
+
+## scene de_nacht | night
+L: Spät ist es, Seraphina.
+C: Spät. Aber einer fährt noch.
+L: Nachteulen.
+C: Oder Leute, die nicht schlafen können, weil sie um zwei Zehntel geschlagen wurden.
+L: Kenn ich.
+C: Du hältst nur den Rekord im Brezn-Essen.
+
+## scene de_morgen | morning
+C: Guten Morgen, Florian. Ausgeschlafen?
+L: Überhaupt nicht.
+C: Warum?
+L: Ich hab geträumt, ich fahr eine Prüfung und der Beifahrer liest mir ein Rezept für Schweinsbraten vor.
+C: Und, wie lief's?
+L: Der Schweinsbraten war super. Die Prüfung weniger.
+
+## scene de_abend | evening
+L: Abend, Seraphina. Beste Zeit für Rallye.
+C: Warum?
+L: Die Leute kommen von der Arbeit und wollen schnell fahren.
+C: Das ist gefährlich, Florian. Schnell fahren nur hier.
+L: Genau! Nur bei ACR Daily!
+
+## scene de_montag | monday
+C: Montag, Florian.
+L: Erinner mich nicht.
+C: Aber ein guter Montag. Es gibt ein Daily.
+L: Das rettet den Tag.
+C: Das Daily rettet jeden Montag.
+
+## scene de_freitag | friday
+L: Freitag, Seraphina!
+C: Endlich.
+L: Weißt du, was das heißt?
+C: Dass heute Abend mutiger gefahren wird?
+L: Genau! Und öfter im Gebüsch gelandet.
+
+## scene de_wochenende | weekend
+C: Wochenende, und wir sitzen hier.
+L: Der beste Ort fürs Wochenende.
+C: Ich könnte im Schrebergarten sein.
+L: Hat der Schrebergarten eine Rallye?
+C: Einen Rasenmäher.
+L: Fast dasselbe.
+
+## scene de_weihnachten | christmas
+L: Seraphina, was wünschst du dir zu Weihnachten?
+C: Neue Winterreifen.
+L: Romantisch.
+C: Und du?
+L: Einen Helm mit Lichterkette.
+C: Damit man dich aus dem All sieht?
+L: Damit man mich von jeder Prüfung aus sieht.
+
+## scene de_gluehwein | christmas
+C: Florian, warst du schon auf dem Weihnachtsmarkt?
+L: Dreimal.
+C: Diese Woche?
+L: Heute.
+C: Und wie viele Glühwein?
+L: Einer pro Markt. Ich bin ja kein Unmensch.
+
+## scene de_silvester | newyear
+L: Silvester, Seraphina! Vorsätze?
+C: Weniger Kaffee.
+L: Glaub ich nicht.
+C: Ich auch nicht. Und du?
+L: Leiser schreien.
+C~: Das ist der unglaubwürdigste Vorsatz aller Zeiten.
+
+## scene de_halloween | halloween
+C: Florian, wovor hast du am meisten Angst?
+L: Vor einem langen Stillstand auf der Prüfung.
+C: Und außerhalb der Rallye?
+L: Vor deinem Blick, wenn ich dein Mittagessen esse.
+C: Zu Recht.
+
+## scene de_hitze | hot
+L: So heiß heute, Seraphina.
+C: Im Auto ist es noch heißer. Fünfzig Grad.
+L: Fünfzig!
+C: Overall, Helm, Handschuhe. Sauna auf Rädern.
+L: Und ich beschwer mich, dass der Ventilator zu langsam dreht.
+
+## scene de_kaelte | cold
+C: Minus zehn Grad draußen.
+L: Die Fans stehen in drei Jacken da.
+C: Und sie stehen trotzdem da.
+L: Deshalb lieben wir sie.
+C: Mit Glühwein.
+L: Deshalb noch mehr.
+
+## scene de_nebel | fog
+L: Seraphina, man sieht nichts!
+C: Im Nebel fährt man nach Aufschrieb. Nur nach Aufschrieb.
+L: Ich würde anhalten.
+C: Du hältst schon bei Gelb an.
+L: Weil das die Regeln sind, Seraphina!
+
+## scene de_regen | rain
+C: Es regnet, Florian.
+L: Seh ich. Die Scheibenwischer auf Anschlag.
+C: Gleich ist der Asphalt eine Eisbahn.
+L: Dann vielleicht in Gummistiefeln fahren?
+C: Ein Fahrer in Gummistiefeln. Das wär ein Anblick.
+
+## scene de_schnee | snow
+L: Seraphina, Schnee!
+C: Sieht wunderschön aus.
+L: Aber wie fährt man darauf?
+C: Mit Geduld. Das Auto lenkt ein, wenn es Lust hat.
+L: Wie meine Katze.
+C: Genau wie deine Katze.
+
+## scene de_ranked | ranked
+L: Seraphina, das ist Ranked. Hier wird nicht gescherzt.
+C: Dort nicht, aber bei uns schon.
+L: Aber leiser.
+C: Gut. Flüsternd.
+L: Flüstern kann ich nicht.
+C: Ich weiß, Florian. Ich weiß.
+
+## scene de_gleichzeitig | any
+L&: Seraphina!
+C: Florian!
+L: Du zuerst.
+C: Nein, du.
+L: Gut. Ich wollte nur sagen, dass du gut aussiehst.
+C: Und ich wollte sagen, dass du Ketchup auf dem Hemd hast.
+
+## scene de_streit_bremse | any
+L: Das wichtigste Pedal ist das Gas.
+C: Die Bremse.
+L: Gas!
+C&: Bremse.
+L: Ohne Gas kommst du nirgends hin!
+C: Ohne Bremse kommst du überall hin. Aber nur einmal.
+L~: Okay. Die Runde geht an dich.
+
+## scene de_streit_antrieb | any
+C: Allrad ist das Beste, was der Rallye je passiert ist.
+L: Heckantrieb! Quer, mit Rauch!
+C: Quer ist langsamer, Florian.
+L: Aber schöner!
+C: Die Uhr schaut nicht auf Schönheit.
+L: Die Uhr hat kein Herz.
+
+## scene de_streit_musik | any
+L: In der Kabine sollte Musik laufen.
+C: Nein.
+L: Ganz leise. Schlager.
+C: Florian, nein.
+L: Ein Lied.
+C: Dann geh ich.
+L: Gut, gut. Ruhe.
+
+## scene de_streit_fenster | any
+C: Mach das Fenster zu, Florian. Es zieht.
+L: Mach's auf, es ist stickig!
+C: Ich friere!
+L: Und ich sitz in der Sauna!
+C&: Ich mach's zu!
+L: Ich mach's auf!
+C: Dann mach ich das andere auch auf. Mal sehen, wer zuerst erfriert.
+
+## scene de_unterbrechen | any
+L: Seraphina, ich wollte dir sagen, dass...
+C>: Warte, warte. Du hast was auf der Nase.
+L: Wo?
+C: Jetzt nicht mehr. Sag.
+L: Vergessen.
+C~: Dann war's wohl nicht wichtig.
+
+## scene de_abstimmung | any
+L: Seraphina, der Chat stimmt ab, wer von uns lustiger ist.
+C: Und?
+L: Wird noch gezählt.
+C: Florian, das Ergebnis steht auf dem Bildschirm. Siebzig zu dreißig.
+L: Na, dann ist ja klar, wer die siebzig hat.
+C: Ich.
+L: Oh.
+
+## scene de_erste_sendung | any
+C: Erinnerst du dich an unsere erste Sendung, Florian?
+L: Ja. Ich hab den Namen der Prüfung falsch gesagt.
+C: Dreimal.
+L: Zweimal. Beim dritten Mal war's richtig.
+C: Beim dritten Mal hast du den Namen einer Pizzeria gesagt.
+L: Weil ich Hunger hatte!
+
+## scene de_kurvenname | any
+L: Seraphina, wenn du eine Kurve nach mir benennen würdest, wie wäre die?
+C: Eine, in der alle schreien.
+L: Super!
+C: Weil sie zu laut und zu lang ist.
+L: Trotzdem eine Ehre.
+
+## scene de_lebensweisheit | any
+C: Weißt du, Florian, Rallye bringt einem das Leben bei.
+L: Was denn?
+C: Wenn du rausfliegst, musst du zurück auf die Straße.
+L: Und weiterfahren.
+C: Und nicht zurückschauen.
+L: Seraphina, das ist schön. Schreib ich mir auf.
+C: Aufs T-Shirt?
+L: An den Kühlschrank.

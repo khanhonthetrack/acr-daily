@@ -1,0 +1,467 @@
+# Új beszélgetések menet közben (2026. dec. 5.), magyarul írva: autó a képen, gyors és lassú menet, kicsúszás, részidő
+# után, stúdió, helyszínek. Rövid, élő, egymás szavába vágnak. Soha versenyző neve, se "ő" a versenyzőre.
+
+## scene hut_elengedik | car
+C: Látod, Tamás? Elengedik az autót.
+L: Mit jelent, hogy elengedik?
+C: Nem harcolnak vele. Hagyják csúszni.
+L: Mint én a diétámat.
+C~: Nagyjából.
+
+## scene hut_itiner_tempo | car
+L: Noémi, milyen gyorsan kell olvasnia a navigátornak?
+C: Gyorsabban, mint ahogy te beszélsz.
+L: Az lehetetlen.
+C: Hallgass meg egyszer egy fedélzeti felvételt. Géppuska.
+L: És a versenyző mindent ért?
+C: A versenyző érzi.
+
+## scene hut_ez_a_bal | car
+C: Figyelj erre a balra, Tamás.
+L: Melyikre?
+C: Erre. Zárul.
+L!: Ó, tényleg zárul!
+C: Mondtam.
+L: Te előre látod, mi lesz.
+C: Mert százszor végigmentem ezen a szakaszon. Fejben.
+
+## scene hut_rezso | car
+L: Ez a rézsű nagyon közel van, Noémi.
+C: Egy visszapillantónyira.
+L: Visszapillantó már szerintem nincs.
+C: Az az előző szakaszon maradt.
+
+## scene hut_kezek | car
+C: Nézd a kezeket a fedélzeti kamerán.
+L: Alig mozognak!
+C: Erről szól. Kis mozdulat, nagy sebesség.
+L: Én a kanyarban úgy tekerem a kormányt, mint egy hajókormányt.
+C: Láttam. A pláza parkolójában.
+
+## scene hut_pulzus | car
+L: Mennyi lehet most a pulzusuk, Noémi?
+C: Százhatvan, talán több.
+L: Nekem száznyolcvan. És ülök.
+C: Neked a kávétól száznyolcvan.
+
+## scene hut_falu | car
+C: Áthaladnak egy falun.
+L: Vajon kijött valaki a házból?
+C: Biztos az egész falu a kerítésnél áll.
+L: Teával és pogácsával.
+C: És egy kutyával, ami minden autóra ugat.
+L: A kutya a legjobb szurkoló.
+
+## scene hut_kovek | car
+L: Hallod a köveket, Noémi?
+C: Mint a jégeső a bádogon.
+L: Ez nem fáj az autónak?
+C: Fáj. De a hasvédő azért van, hogy szenvedjen.
+L: Hős hasvédő.
+
+## scene hut_erdo | car
+C: Beérnek az erdőbe. Sötétebb lesz.
+L: És lassabb?
+C: Nem. Csak ijesztőbb.
+L: Nekem az ugyanaz.
+
+## scene hut_bizalom | car
+L: Noémi, hogy lehet ilyen gyorsan bemenni egy kanyarba, amit nem látsz?
+C: Bízol az itinerben. Bízol a navigátorban.
+L: Teljesen?
+C: Teljesen. Vagy sehogy. A kettő között ott az árok.
+
+## scene hut_tized | car
+C: Most minden tized számít.
+L: Mennyi egy tized, Noémi? Méterben?
+C: Ennél a tempónál? Három, négy méter.
+L: Az én autóm hossza!
+C: A te autód hosszabb, Tamás. Kombi.
+
+## scene hut_ritmus | car
+L: Megvan a ritmus, Noémi.
+C: Hallod? Fék, kormány, gáz. Fék, kormány, gáz.
+L: Mint egy keringő.
+C: Keringő murván.
+L: Egy, kettő, három, balra!
+
+## scene hut_ne_takard | car
+C: Tamás, ne takard el a szemed.
+L: Csak megigazítom a szemüvegem.
+C: Nem hordasz szemüveget.
+L: Akkor most már nem takarom.
+
+## scene hut_nyomvalyu | car
+L: Az autó ugrál a nyomvályúkban.
+C: Az előző autók kivájták. Most választani kell.
+L: Benne vagy mellette?
+C: Benne gyorsabb, mellette biztonságosabb.
+L: És hol mennek?
+C: Benne. Természetesen.
+
+## scene hut_turbo | car
+C: Hallod ezt a sziszegést?
+L: Valaki kinyitott egy üdítőt?
+C: Ez a turbó, Tamás.
+L: Tudtam. Csak teszteltelek.
+
+## scene hut_csend | car
+C: Tudod, mi a legijesztőbb az autóban?
+L: Az árok?
+C: A navigátor csendje.
+L: Miért?
+C: Mert az azt jelenti, hogy elveszett az itinerben.
+L: Jaj. Ez rosszabb, mint az árok.
+
+## scene hut_gyors | fast
+L: Noémi, ez gyors!
+C: Nagyon gyors.
+L: Olyan gyors, hogy félek megszólalni.
+C: A történelemben először.
+L: Jó, már mondom. Gyors!
+
+## scene hut_zold | fast
+C: Zöld részidő, Tamás.
+L: Láttam!
+C: Tudod, mi a legnehezebb egy zöld részidő után?
+L: Mi?
+C: Nem elkezdeni még gyorsabban menni.
+L: Mert akkor árok?
+C: Mert akkor árok.
+
+## scene hut_listavezeto | fast
+L: Az éllovas most biztos nézi.
+C: És nem lélegzik.
+L: Üdvözöljük az éllovast!
+C: Igyon egy kis vizet. Szüksége lesz rá.
+
+## scene hut_nyugi | fast
+C: Nyugi. Nyugi.
+L: Nekik mondod vagy nekem?
+C: Neked, Tamás. Ők nyugodtak.
+L: Én is nyugodt vagyok!
+C: Állsz.
+L: Nyugalomból.
+
+## scene hut_elkiabal | fast
+L: Noémi, kimondom. Ez lesz az új leggyorsabb...
+C>: Ne mondd!
+L: Miért?
+C: Elkiabálod! Egy szót se a célig.
+L: Jó. Mmm. Mmmm!
+C~: Ez még rosszabb.
+
+## scene hut_kockazat | fast
+C: Kockáztatnak, Tamás. Látszik.
+L: Túlságosan?
+C: A határon. Pont a határon.
+L: És hol a határ?
+C: Közvetlenül a bokor előtt.
+
+## scene hut_pislogas | fast
+L: Mennyivel vannak előrébb, Noémi?
+C: Kicsivel. De előrébb.
+L: Mennyi az a kicsi?
+C: Egy pislogásnyi.
+L: Akkor nem pislogok!
+
+## scene hut_ovatos | slow
+C: Óvatosan mennek, Tamás.
+L: Túl óvatosan?
+C: Talán. De a cél csak azoké, akik beérnek.
+L: Bölcs.
+C: Régi. De bölcs.
+
+## scene hut_nem_az_o_napjuk | slow
+L: Nem az ő napjuk, Noémi.
+C: Mindenkinek van ilyen.
+L: Neked is?
+C: Nekem egy egész ilyen évem volt.
+L: Jaj. És mit csináltál?
+C: Vettem új gumikat. Segített.
+
+## scene hut_tanulnak | slow
+C: Tanulják a szakaszt. Látszik, hogy figyelnek.
+L: Mire?
+C: Hol fordul, hol az ugrató, hol lehet levágni.
+L: Legközelebb gyorsabbak lesznek?
+C: Legközelebb sokkal gyorsabbak.
+
+## scene hut_cel | slow
+L: A cél számít, Noémi?
+C: A cél mindig számít.
+L: Akkor is, ha utolsó?
+C: Az utolsó célba érő is előrébb van mindenkinél, aki nem ért be.
+L: Ez nagyon megnyugtató.
+
+## scene hut_varosnezes | slow
+C: Látszik, hogy a navigátornak van ideje mindent felolvasni.
+L: Még a táblákat is?
+C: Még a falvak nevét is.
+L~: Városnézés.
+
+## scene hut_levego | crash
+L: Jaj, Noémi.
+C: Mély levegő. Nekik is, neked is.
+L: Lélegzem.
+C: Nem lélegzel. Úgy szorítod a bögrét, hogy mindjárt eltörik.
+L: Az izgalomtól törik.
+
+## scene hut_mennyi | crash
+C: Ez sokba került, Tamás.
+L: Mennyibe?
+C: Pár másodpercbe. Talán többe.
+L: Vissza lehet hozni?
+C: Ezen a szakaszon? Nagyon akarni kell. És szerencse is kell.
+
+## scene hut_egeszben | crash
+L: Egyben van az autó, Noémi?
+C: Megy. Ez a lényeg.
+L: És a lökhárító?
+C: A lökhárító a fán maradt. Emlék a nézőknek.
+
+## scene hut_mit_mond | crash
+C: Kíváncsi vagyok, mit mond most a navigátor.
+L: Nyugi, nyugi, megyünk tovább?
+C: Inkább: minek kellett ilyen gyorsan?
+L~: Mint az anyósom a kocsiban.
+C: Tamás!
+
+## scene hut_kanyar_etvagy | crash
+L: Noémi, ugyanitt már kiesett valaki korábban?
+C: Ketten. Ennek a kanyarnak étvágya van.
+L: Szóval a kanyar a hibás.
+C: A kanyar sosem hibás, Tamás. A kanyar egy helyben áll.
+
+## scene hut_lecke | crash
+C: Ezt a kanyart soha nem felejtik el.
+L: Beírják az itinerbe?
+C: Pirossal. Felkiáltójellel.
+L: Három felkiáltójellel.
+
+## scene hut_tovabb | crash
+L: És mennek tovább!
+C: Így kell. Kiesel, visszaállsz, mész.
+L: Mint az életben.
+C: Csak az életben nincsenek nézők, akik visszatolnak.
+L: Beszélj magadról. Engem télen a szomszédok toltak.
+
+## scene hut_reszido_utan | aftersplit
+C: Láttad ezt a részidőt?
+L: Láttam. És nem tudom, örüljek-e.
+C: Miért?
+L: Mert még a szakasz fele hátravan.
+C: Bölcs. Majd a célban örülj.
+
+## scene hut_reszido_elott | nearsplit
+L: Mindjárt részidő, Noémi.
+C: Szorítok.
+L: Kinek?
+C: Az órának. Hogy őszinte legyen.
+L&: Három, kettő...
+C: Egy!
+
+## scene hut_reszido_utan2 | aftersplit
+L: Na, mit szólsz, Noémi?
+C: Jó. Lehetne jobb. De jó.
+L: Úgy hangzik, mint egy töltött káposzta értékelése.
+C: A töltött káposzta mindig lehet jobb.
+L: Az enyém nem!
+
+## scene hut_studio_tabla | studio
+C: Nézd a táblázatot, Tamás. Az első öt egy másodpercen belül.
+L: Egy másodpercen belül!
+C: Egy másodperc. Öt páros.
+L: Ez akkora tömeg, mint a hatoson.
+C: Csúcsidőben.
+
+## scene hut_studio_var | studio
+L: Senki sem megy, Noémi.
+C: Jó alkalom egy kávéra.
+L: Már megittam.
+C: Akkor a másodikra.
+L: Már a másodikat is megittam.
+C: Tamás.
+
+## scene hut_studio_ki | studio
+C: Szerinted ki dönti meg ma a legjobb időt?
+L: Valaki, aki még nem ment.
+C: Bátor tipp.
+L: Biztonságos tipp. Nem lehet elveszíteni.
+
+## scene hut_studio_szektor | studio
+L: Noémi, melyik szektor a legnehezebb?
+C: A középső.
+L: Mindig a középsőt mondod.
+C: Mert mindig a középső. Az elején friss vagy, a végén tudod, hogy vége.
+L: És középen?
+C: Középen egyedül vagy az úttal.
+
+## scene hut_studio_terkep | studio
+C: Nézd a térképet. Ez az út olyan, mint egy cipőfűző.
+L: Egy kioldott cipőfűző.
+C: Amit összekuszált a macska.
+L: A te macskád se fogad szót?
+C: Egy macska se fogad szót, Tamás.
+
+## scene hut_studio_szunet | studio
+L: Noémi, te mit csinálsz a szünetekben?
+C: Nézem a részidőket.
+L: És én?
+C: Te eszel.
+L: De profi módon.
+
+## scene hut_studio_kovetkezo | studio
+C: Hallatszik, hogy valaki készülődik.
+L: Honnan tudod?
+C: Mert gyanúsan csend lett.
+L: Csend a vihar előtt!
+C: És a te kiabálásod előtt.
+
+## scene hut_ho_auto | snow
+C: Havon minden tovább tart, Tamás.
+L: A fékezés?
+C: A fékezés, a kanyarodás, a gondolkodás.
+L: A gondolkodás is?
+C: Havon van időd átgondolni, mennyire félsz.
+
+## scene hut_eso_auto | rain
+L: Folyik a víz a szélvédőn.
+C: Az ablaktörlő nem bírja.
+L: Akkor hogy látnak?
+C: Valamit látnak. A többit a navigátortól hallják.
+
+## scene hut_ejjel_auto | night
+C: Éjjel a lámpák mindent eldöntenek, Tamás.
+L: Mint egy zseblámpa az erdőben.
+C: Egy nagyon gyors zseblámpa.
+L: És nagyon fényes.
+C: És nagyon drága.
+
+## scene hut_kod_auto | fog
+L: Ködben még a fákat sem látni.
+C: Talán jobb is.
+L: Miért?
+C: Mert ha nem látod őket, nem félsz tőlük.
+L: Ez egy ijesztő filozófia, Noémi.
+
+## scene hut_klasszikus | classic
+L: Ennek az autónak karaktere van, Noémi!
+C: Régi iskola. Elektronika nélkül, kegyelem nélkül.
+L: Mint az első Trabantom.
+C: A Trabantodban volt legalább fűtés?
+L: Volt. Ha erősen fújtál.
+
+## scene hut_b_csoport | groupb
+C: B csoport, Tamás. A tiszta őrület.
+L: Hány lóerő volt bennük?
+C: Túl sok. Határozottan túl sok.
+L: Mennyi az a túl sok?
+C: Annyi, hogy a versenyzők imádkoztak minden szakasz előtt.
+
+## scene hut_wrc | wrc
+L: Modern autó, Noémi. Gyors, mint a rakéta.
+C: És az útra van ragasztva.
+L: Hogyhogy?
+C: Aerodinamika. Minél gyorsabb, annál jobban leszorítja.
+L: Mint engem a hűtő.
+
+## scene hut_kis_auto | rally4
+C: Kis raliautó, de mennyi öröm.
+L: Kevés lóerő.
+C: Ezért mindenhol száz százalékon kell menni.
+L: Nem lehet pihenni?
+C: Egy pillanatra sem. Minden lassítás örök veszteség.
+
+## scene hut_gorog | greece
+L: Görögország, Noémi! Kövek és hőség.
+C: A ralik Akropolisza. A gumik sírnak.
+L: És a versenyzők?
+C: A versenyzők izzadnak.
+L: És a nézők?
+C: A nézők frappét isznak az árnyékban.
+
+## scene hut_sved | sweden
+C: Svédország. Hó, jég és hófalak.
+L: Neki lehet támaszkodni, ugye?
+C: Lehet. Ez a hófalazás.
+L: Mint én a tekepályán.
+C: Csak gyorsabban. És bérelt cipő nélkül.
+
+## scene hut_wales | wales
+L: Wales. Erdő, sár és eső.
+C: Mindig eső.
+L: Mindig?
+C: Ha nem esik, akkor mindjárt fog.
+L: Mint Szegeden novemberben.
+C: Végre beismered, hogy Szegeden is esik!
+
+## scene hut_monte | montecarlo
+C: Monte-Carlo. Száraz, vizes, jeges. Egyetlen szakaszon.
+L: Milyen gumi?
+C: Ez a millió dolláros kérdés.
+L: És ha rosszul választanak?
+C: Akkor nagyon lassan mennek. Vagy nagyon gyorsan. Rossz irányba.
+
+## scene hut_elzasz | alsace
+L: Elzász, Noémi. Szőlőskertek!
+C: Keskeny utak a szőlősorok között.
+L: Útközben meg lehetne kóstolni a bort.
+C: A szakaszon nem, Tamás.
+L: A szakasz után!
+C: A szakasz után. Esetleg.
+
+## scene hut_portugal | portugal
+C: Portugália. Itt a nézők az úton állnak.
+L: Az úton?
+C: Az utolsó pillanatban lépnek félre.
+L: Ez bátorság vagy őrület?
+C: Ez a rali szeretete.
+
+## scene hut_kenya | kenya
+L: Kenya, Noémi! Szafari!
+C: Por, kövek, zebrák a pálya mellett.
+L: Zebrák?
+C: Csíkos szurkolók, Tamás. Nagyon gyorsak.
+L~: A világ legjobb szurkolói.
+
+## scene hut_korzika | corsica
+C: Korzika. Ezer kanyar.
+L: Valaki megszámolta?
+C: Biztosan. És az ötszázadiknál elszámolta.
+L: És újrakezdte?
+C: És elkezdett ralit közvetíteni.
+
+## scene hut_mexiko | mexico
+L: Mexikó. Magasan a hegyekben.
+C: A motorok fulladoznak. Kevés a levegő.
+L: Én is fulladozom, amikor felmegyek a harmadikra.
+C: Tamás, te a földszinten laksz.
+L: Pont ezért lakom ott.
+
+## scene hut_chile | chile
+C: Chile. Gyors murva és óceán a háttérben.
+L: Gyönyörű kilátás.
+C: Amit az autóban senki nem lát.
+L: Kár.
+C: Ezért van helikopter. Nekünk.
+
+## scene hut_spanyol | spain
+L: Spanyolország. Asztallap simaságú aszfalt.
+C: De a kanyarokban murva. Levágják, és kihúzzák a köveket az útra.
+L: Szóval aki később megy, annak rosszabb.
+C: Annak kavics van a kerék alatt. Mint a golyóscsapágy.
+
+## scene hut_nemet | germany
+C: Németország. Szőlők és katonai gyakorlótér.
+L: Gyakorlótér?
+C: Betonutak. És hatalmas betontömbök a kanyaroknál.
+L: Inkább nem tesztelném, hogy kemények-e.
+C: Kemények. Mindenki tesztelte.
+
+## scene hut_olasz | italy
+L: Olaszország, Noémi! Tészta, hegyek, rali.
+C: Ebben a sorrendben?
+L: Először a tészta. Tészta nélkül nincs energia.
+C: A versenyzők tényleg tésztát esznek a rajt előtt, tudod?
+L: Tudtam! Akkor én is rajtra kész vagyok.

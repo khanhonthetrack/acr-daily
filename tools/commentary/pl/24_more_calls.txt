@@ -243,7 +243,6 @@ Tak blisko na pomiarze!
 Prawie równo!
 O włos!
 Na pomiarze nic ich nie dzieli!
-Łeb w łeb!
 Tuż za, o włos!
 Ułamek z tyłu!
 Dokładnie w tempie!
@@ -263,7 +262,6 @@ Jeszcze jest co znaleźć.
 ## split_down_med | lead | normal
 Tracą czas.
 Spory kawałek z tyłu.
-Kilka sekund straty.
 Poza tempem na pomiarze.
 Tam stracili czas.
 Będą potrzebowali mocnego końca.
@@ -337,13 +335,11 @@ Nie najszybsi, ale ukończyli.
 Za linią, cali i zdrowi.
 Ten przejazd będą chcieli zapomnieć.
 Przynajmniej dojechali.
-Ciężki dzień w biurze.
 
 ## stop | lead | peak
 Zatrzymali się!
 Auto stoi!
 O nie, nie ruszają się!
-Stoją na odcinku!
 Ojej! Zatrzymali się!
 Auto stanęło!
 Utknęli!
@@ -481,4 +477,4 @@ Przejdźmy na drugi odcinek!
 Czas zmienić odcinek!
 Lecimy do drugiego daily!
 Zobaczmy, co się dzieje na drugim odcinku!
-Teraz drugie daily!
+Teraz drugi daily!

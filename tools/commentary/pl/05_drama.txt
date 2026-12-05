@@ -1,49 +1,50 @@
 # Dramat: duży strach, uderzenie, zatrzymanie, ruszają dalej, powrót na drogę, auto znika.
+# (5 XII 2026: przepisane po polsku)
 
 ## big_moment | lead | peak
-Oj, duży moment!
-Ojej! Co za chwila!
-Oj, to kosztowało czas!
-Duży moment! Stracili sekundy!
+Ooo, było blisko!
+Ojej! Co to było!
+Oj, to kosztowało!
+Ale moment! Uciekły sekundy!
 O rany, to nie było czyste!
-Oj! Coś poszło nie tak!
-Duża strata czasu! Co się stało?
+Ojej! Coś poszło nie tak!
+Sporo czasu w plecy! Co się stało?
 Ojej, ojej, ojej! Trzymaj!
-Oj! Ogromny moment!
+O matko! Ogromny moment!
 Dzika chwila!
 O nie, spory kawał czasu stracony!
-Duży uślizg! To ich kosztowało!
-Oj, o włos od katastrofy!
-Ogromny moment! Szczęście, że wciąż jadą!
-Trzymajcie się! To było straszne!
-Oj, kosztowny błąd!
+Ale uślizg! To ich kosztowało!
+O włos od katastrofy!
+Ale moment! Szczęście, że jadą dalej!
+Trzymajcie się! Aż się przestraszyłem!
+Oj, drogi błąd!
 Oj! Za szybko na wejściu?
 Serce w gardle!
 O nie! Ten przejazd się sypie!
 Oj! Dużo czasu w jednym zakręcie!
-Oj, krótka wizyta w krzakach!
+Krótka wycieczka w krzaki!
 
 ## impact | lead | peak
-Oj! To było uderzenie!
-Oj, w coś uderzyli!
+Oj! Uderzyli!
+Oj, w coś walnęli!
 Mocne uderzenie! To bolało!
-Au! Duże!
-Oj, kontakt! To zostawi ślad!
-Bum! Mocny cios!
+Ała! Mocno!
+Oj, kontakt! Zostanie ślad!
+Bum! Konkretnie!
 O nie! Solidne uderzenie!
 Ojej! Coś zahaczyli!
 Trzask! To nie brzmiało dobrze!
-Oj, mocne uderzenie!
+Oj, mocno!
 Oby auto wytrzymało!
-Au! Przyda się taśma!
+Ała! Przyda się taśma!
 Oj! Prosto w to!
 Oj, to będzie drogie!
-Bum! Czy auto jest jeszcze w całości?
-Oj, duże uderzenie! Oby dalej jechało!
+Bum! Czy to auto jest jeszcze całe?
+Mocne uderzenie! Oby dalej jechało!
 
 ## stop | lead | peak
-Oj! Zatrzymali się!
-I stają na odcinku!
+Oj! Stanęli!
+Stoją na odcinku!
 O nie, auto stoi!
 Nie ruszają się! Co się stało?
 Stoją! O nie!
@@ -52,129 +53,129 @@ O nie, utknęli!
 Stoją! Obrót?
 Kłopoty! Stoją!
 Oj, niedobrze. Stoją.
-Stoją na odcinku! Sekundy uciekają!
-I auto stoi. To może być koniec tego przejazdu.
-Postój! Katastrofa!
+Stoją na odcinku! A sekundy lecą!
+Auto stoi. To może być koniec tego przejazdu.
+Stoją! Katastrofa!
 O nie, nie, nie. Stoją.
-Stoją! W rowie, może?
+Stoją! Rów?
 Stoją na drodze! No dalej, ruszajcie!
-Oj, stoją. A stoper idzie dalej.
+Oj, stoją. A zegar leci dalej.
 
 ## stop_long | lead | calm
-Wciąż bez ruchu. Wygląda poważnie.
+Dalej bez ruchu. Wygląda poważnie.
 Wciąż stoją. Daily ucieka.
-Długi postój. Obawiam się, że ten przejazd się skończył.
-Wciąż utknęli. Boli patrzeć.
-Stoper tyka, a oni wciąż stoją.
+Długi postój. Obawiam się, że to już koniec.
+Wciąż utknęli. Aż boli patrzeć.
+Zegar tyka, a oni dalej stoją.
 Wciąż nic. Szkoda.
 Długi, długi postój.
-Wciąż utknęli. Ma ktoś linkę holowniczą?
+Dalej utknęli. Ma ktoś linkę holowniczą?
 Wciąż stoją. Serce się kraje.
 Bardzo długi postój. Nic się nie da zrobić.
-Wciąż bez ruchu. Nie wygląda to dobrze.
-Wciąż stoją. To okrutna strona rajdów.
+Dalej bez ruchu. Nie wygląda to dobrze.
+Wciąż stoją. To jest ta okrutna strona rajdów.
 
 ## moving_again | lead | high
 I ruszają!
-Znowu w ruchu!
-Jadą znowu! Uff!
-Ruszyli! Jeszcze nie koniec!
+Znowu jadą!
+Jadą! Uff!
+Ruszyli! To jeszcze nie koniec!
 I znowu jadą!
-Ruszyli! Stracony czas, ale wciąż w grze!
-Udało się ruszyć!
+Ruszyli! Czas stracony, ale są w grze!
+Udało się!
 Z powrotem na drodze, i jadą!
 Ruszyli! Nigdy się nie poddawać!
-I auto znowu się rusza!
-Z powrotem w grze!
+I auto znowu jedzie!
+Wracają do gry!
 Jadą! Świetna reakcja!
-Teraz ograniczanie strat!
+Teraz ratować, co się da!
 Znowu jadą! Co za ulga!
 Wydostali się! Jadą dalej!
-Znowu gaz!
+I znowu gaz!
 
 ## reset | lead | high
-Musieli zostać postawieni z powrotem na drodze!
+Trzeba ich było postawić z powrotem na drogę!
 Z powrotem na drodze! To było wypadnięcie!
-Akcja ratunkowa! Wypadli!
-Z powrotem na drodze!
-Z drogi i z powrotem!
-To było wypadnięcie! Z powrotem na odcinku!
-Z powrotem! Stracony czas, ale jadą dalej!
-Potrzebowali pomocy!
+Wypadli! Akcja ratunkowa!
+Wracają na drogę!
+Wypadli i wracają!
+To było wypadnięcie! Wracają na odcinek!
+Są z powrotem! Czas stracony, ale jadą dalej!
+Potrzebna była pomoc!
 Wypadnięcie i powrót! Nie idealnie!
 Coś naprawdę poszło nie tak.
-Wypadli i wrócili! To kosztowało czas!
-Z powrotem po wycieczce w krzaki!
-To było duże wypadnięcie! Znowu w akcji.
-Zobaczmy, czy jeszcze mogą atakować.
+Wypadli i wrócili! To kosztowało!
+Wracają po wycieczce w krzaki!
+Duże wypadnięcie! Ale znowu jadą.
+Zobaczmy, czy jeszcze zaatakują.
 
 ## retired | lead | calm
 Wygląda na to, że straciliśmy to auto.
-To auto zniknęło z odcinka. Może to koniec przejazdu.
+To auto zniknęło z odcinka. Może to koniec.
 Oj, zniknęli z odcinka.
-Ani śladu tego auta. Kłopoty, może?
+Ani śladu tego auta. Kłopoty?
 Ten przejazd chyba się skończył.
 Straciliśmy to auto. Szkoda.
-Nie ma ich już na odcinku. Wycofanie, może?
-Auto zniknęło. Nie taki koniec chcieliśmy.
+Nie ma ich już na odcinku. Wycofali się?
+Auto zniknęło. Nie tak to miało wyglądać.
 
 ## colour_moment | colour | normal
-Właśnie tam ucieka czas. Mały błąd.
-Jedna taka chwila i rytm znika.
-To jest daily. Jeden zakręt może zniszczyć wszystko.
-Za duża prędkość na wejściu, myślę.
-Będą przeklinać ten zakręt później.
-Widać, jak spada pewność siebie po takiej chwili.
-To cena jazdy na limicie.
-Trochę za zachłannie, powiedziałabym.
-Zdarza się najlepszym. Nie boli przez to mniej.
-Trzeba to natychmiast wyrzucić z głowy.
-Klasyczny przypadek hamowania odrobinę za późno.
+I tak właśnie ucieka czas. Mały błąd.
+Jedna taka chwila i rytm diabli biorą.
+Taki jest daily. Jeden zakręt może zepsuć wszystko.
+Za szybko na wejściu, tak myślę.
+Ten zakręt będzie im się śnił.
+Po czymś takim pewność siebie trochę siada.
+Taka jest cena jazdy na limicie.
+Trochę za łapczywie, powiedziałabym.
+Zdarza się najlepszym. Ale boli tak samo.
+Teraz trzeba to wyrzucić z głowy. Natychmiast.
+Klasyka. Hamowanie odrobinę za późno.
 Teraz najważniejsze, żeby nie chcieć odrobić wszystkiego w jednym zakręcie.
 Czasem droga gryzie.
-To są rajdy. Raz lecisz, raz się trzymasz.
+Takie są rajdy. Raz na wozie, raz pod wozem.
 
 ## colour_impact | colour | normal
 Coś się na pewno wygięło.
-Nie chciałabym oglądać karoserii po czymś takim.
-Oby układ kierowniczy był wciąż prosty po takim uderzeniu.
-Mechanicy nie będą zadowoleni.
-To trochę nadszarpnie pewność siebie.
-Poczułam to stąd.
+Nie chciałabym oglądać tej karoserii.
+Oby po czymś takim auto dalej jechało prosto.
+Mechanicy nie będą zachwyceni.
+To trochę podkopie pewność siebie.
+Aż tu to poczułam.
 Oby to było tylko kosmetyczne.
 Dlatego te auta buduje się tak solidnie.
-Po takim uderzeniu nasłuchujesz każdego nowego dźwięku.
+Po takim uderzeniu nasłuchujesz każdego nowego stuku.
 Problem wąskich dróg. Nie ma gdzie uciec.
 
 ## colour_stop | colour | normal
-Najgorsze uczucie w rajdach. Siedzieć i patrzeć na stoper.
+Najgorsze uczucie w rajdach. Siedzieć i patrzeć na zegar.
 Oj, to okrutne. Tyle pracy, i teraz to.
-Modlisz się, żeby dało się samemu wyjechać.
-Nie ma nic gorszego niż utknąć, gdy uciekają sekundy.
-To jest daily, prawda? Jedna próba, i coś poszło nie tak.
-W rowie albo zgaśnięty silnik. Tak czy inaczej, stracony czas.
-Szkoda mi ich. To łamie serce.
-Zachować spokój, pomyśleć, znaleźć wyjście.
-Pilot jest teraz pewnie bardzo cichy.
-To ryzyko, kiedy się atakuje.
-Byłam tam. Chcesz zapaść się pod ziemię.
-Każda sekunda postoju to sekunda, która nie wróci.
-Pytanie, czy auto jest jeszcze w całości.
-Ruszyć, dowieźć auto. Tylko to się teraz liczy.
-Ach, szkoda. Tak dobrze szło.
+Modlisz się, żeby dało się wyjechać samemu.
+Nie ma nic gorszego niż utknąć, kiedy lecą sekundy.
+Taki jest daily. Jedna próba, i coś poszło nie tak.
+Rów albo zgasł silnik. Tak czy inaczej, czas stracony.
+Szkoda mi ich. Serce pęka.
+Spokój, myśleć, szukać wyjścia.
+Pilot pewnie teraz bardzo cichutko siedzi.
+Takie ryzyko, kiedy się atakuje.
+Byłam tam. Chcesz się zapaść pod ziemię.
+Każda sekunda postoju to sekunda, której już nie odzyskasz.
+Pytanie, czy auto jest jeszcze całe.
+Ruszyć i dowieźć auto. Tylko to się teraz liczy.
+Ech, szkoda. Tak dobrze szło.
 
 ## colour_reset | colour | normal
-Dużo straconego czasu, ale przynajmniej jadą.
-Z powrotem na drodze, ale rozpęd zniknął.
+Dużo czasu poszło, ale przynajmniej jadą.
+Wrócili na drogę, ale rozpęd zniknął.
 Przejazd wciąż żyje. To już coś.
 Teraz trzeba się uspokoić.
-Takie wypadnięcie podkopuje pewność siebie. Głęboki oddech.
+Po takim wypadnięciu pewność siebie siada. Głęboki oddech.
 Nie idealnie, ale wciąż mogą dojechać.
-To druga strona ataku. Czasem przesadzisz.
+To druga strona ataku. Czasem się przesadzi.
 Teraz najważniejszy jest czysty koniec.
 Głowa w dół, zapomnieć i jechać.
-Trochę za zachłannie, myślę. Zdarza się.
-To zaboli w klasyfikacji.
-Nic nie jest skończone przed metą.
-Z powrotem w walce. Brawo, że jadą dalej.
+Trochę za łapczywie, myślę. Zdarza się.
+To zaboli w tabeli.
+Do mety nic nie jest przesądzone.
+Wracają do walki. Brawo, że się nie poddają.
 Każdy kierowca kiedyś to zrobił. Każdy.

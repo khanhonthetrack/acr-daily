@@ -1,202 +1,202 @@
-# Meta: gdzie czas stawia załogę w dzisiejszej klasyfikacji.
+# Meta: gdzie czas stawia załogę w dzisiejszej klasyfikacji. (5 XII 2026: przepisane po polsku, nie z angielskiego)
 
 ## finish_first | lead | high
-Meta, i to pierwszy czas w klasyfikacji!
-Poprzeczka ustawiona! Pierwszy czas dnia!
-Pierwsi na mecie! Teraz wszyscy mają cel!
-Pierwszy na mecie! Wreszcie czas na tablicy!
-Meta, i klasyfikacja ma pierwsze nazwisko!
-Czas otwarcia! Zobaczmy, kto go pobije!
-Meta! To jest czas do pobicia!
-Pierwszy czas jest! Na razie na czele!
-Pierwsza meta dnia! Teraz wasza kolej!
-Meta! Na razie na czele daily!
+Meta! I mamy pierwszy czas w tabeli!
+Jest pierwszy czas dnia! Reszta już wie, co trzeba pobić!
+Meta! Poprzeczka zawieszona!
+Pierwszy na mecie! Tablica wreszcie nie jest pusta!
+Meta! No to jest od czego zacząć!
+Pierwszy czas na tablicy! Kto da więcej?
+Meta! Ten czas trzeba będzie pobić!
+Jest pierwszy wynik! Na razie prowadzą, bo nikt inny nie dojechał!
+Pierwsza meta dnia! Teraz wasza kolej, panowie i panie!
+Meta! Na razie są na szczycie!
 
 ## finish_fastest | lead | peak
-Meta! To najlepszy czas dnia!
-Nowy najlepszy czas! Absolutnie znakomicie!
-Na czele klasyfikacji! Co za przejazd!
-Najlepszy czas! To sensacja!
-Meta, i prosto na szczyt!
-Nowy wzorzec! Czapki z głów!
-Niewiarygodne! Najlepszy czas dnia!
-Prosto na szczyt tabeli! Co za jazda!
-Zrobili to! Nowy najlepszy czas!
-Olśniewający przejazd! Na czele!
-To teraz czas do pobicia! Fantastycznie!
-Nowy lider! Co za wysiłek!
-Rozbili wszystko! Najlepszy czas!
-Pierwsze miejsce! Wspaniały przejazd!
-Najlepszy czas! Inni będą potrzebować czegoś wyjątkowego!
-Na szczycie! To było wspaniałe!
-Przejazd dnia, jak dotąd!
-Prosto na numer jeden! Niewiarygodne!
-Daily ma nowego lidera! Czapki z głów!
-Prosto na szczyt! Lekcja jazdy!
-Nowy najlepszy czas! W tym aucie trwa świętowanie!
+Meta! Najlepszy czas dnia!
+Jest nowy najlepszy czas! Kapitalnie!
+Prowadzą! Ależ to był przejazd!
+Najszybciej ze wszystkich! Rewelacja!
+Meta i prosto na pierwsze miejsce!
+Nowy lider! Czapki z głów!
+Nie do wiary! Najlepszy czas dnia!
+Na sam szczyt tabeli! Co za jazda!
+Zrobili to! Mamy nowego lidera!
+Fenomenalny przejazd! Pierwsze miejsce!
+Teraz to jest czas do pobicia! Fantastycznie!
+Nowy lider! No proszę bardzo!
+Rozbili bank! Najlepszy czas!
+Pierwsze miejsce! Wspaniała jazda!
+Najlepszy czas! Reszta będzie musiała się mocno postarać!
+Są na szczycie! To było piękne!
+To jest jak na razie przejazd dnia!
+Prosto na jedynkę! Niesamowite!
+Mamy nowego lidera dnia! Brawo!
+Prosto na szczyt! Lekcja jazdy dla wszystkich!
+Najlepszy czas! W tym aucie chyba właśnie skaczą z radości!
 
 ## finish_close | lead | high
-Meta, o włos od prowadzenia!
-Prawie najlepszy czas! Tuż za!
-Drudzy, o włos! Tak blisko!
-Pierwsze miejsce uciekło o ułamki!
-Oj, tak blisko najlepszego czasu!
-Znakomity przejazd, tuż za liderem!
-Mniej niż sekunda do prowadzenia! Świetny przejazd!
-Tak blisko pierwszego miejsca! Będą sobie pluć w brodę!
-Tuż obok najlepszego czasu! Okrutna różnica!
-Prawie! Tuż za najlepszym czasem!
-To był prawie nowy lider! Znakomicie!
+Meta! O włos od prowadzenia!
+Prawie najlepszy czas! Zabrakło naprawdę niewiele!
+Drugie miejsce, o włos! Szkoda!
+Pierwsze miejsce uciekło o ułamki sekundy!
+Ojej, jak blisko! Tuż za liderem!
+Świetny przejazd, ale lider się utrzymał!
+Niecała sekunda straty do pierwszego! Kawał jazdy!
+Tak blisko! Będą sobie pluć w brodę!
+Tuż za najlepszym czasem! Okrutnie mała różnica!
+Prawie! No prawie!
+O mały włos byłby nowy lider! Znakomicie!
 
 ## finish_podium | lead | high
-Meta, i to czas na podium!
-W pierwszej trójce! Świetny przejazd!
-Meta, i na podium!
+Meta! I to jest czas na podium!
+Pierwsza trójka! Świetna jazda!
+Meta i są na podium!
 Czas w pierwszej trójce! Bardzo dobrze!
-To podium! Doskonała jazda!
-Meta, i w pierwszej trójce!
+Podium! Kawał porządnej jazdy!
+Meta! Mieszczą się w trójce!
 Na dzisiejszym podium! Piękny przejazd!
 Pierwsza trójka! Będą zadowoleni!
-Przejazd na podium! Fantastycznie!
-Czas na podium! Bardzo dobrze przejechane!
-Pierwsza trójka w klasyfikacji! Znakomicie!
+Podium! Fantastycznie!
+Czas na podium! Bardzo dobrze to pojechali!
+Trójka najlepszych! Znakomicie!
 Na podium! Naprawdę mocny przejazd!
 
 ## finish_top10 | lead | normal
-Meta, i to czas w pierwszej dziesiątce!
-W pierwszej dziesiątce! Dobry przejazd!
-Meta, pierwsza dziesiątka w klasyfikacji.
-Czas w pierwszej dziesiątce! Dobra robota.
-To jest w pierwszej dziesiątce. Solidnie.
-Pierwsza dziesiątka! Będą zadowoleni.
+Meta! Czas w pierwszej dziesiątce!
+Pierwsza dziesiątka! Dobry przejazd!
+Meta, dziesiątka w tabeli.
+Pierwsza dziesiątka! Dobra robota.
+To się mieści w dziesiątce. Solidnie.
+Dziesiątka! Będą zadowoleni.
 Dobry przejazd! W pierwszej dziesiątce.
-Przyzwoity czas, pierwsza dziesiątka.
-W pierwszej dziesiątce! Brawo.
-Solidny przejazd, w pierwszej dziesiątce.
-W pierwszej dziesiątce! Czysty przejazd.
+Porządny czas, pierwsza dziesiątka.
+W dziesiątce! Brawo.
+Solidna jazda, czołowa dziesiątka.
+Dziesiątka i czysty przejazd!
 
 ## finish_mid | lead | normal
 Meta. Solidny przejazd.
 Meta. Nie najszybciej, ale czysto.
 Meta. Przyzwoity czas.
-To meta. Dziś środek stawki.
-Meta. Następnym razem będą chcieli trochę więcej.
-Meta, i auto wraca w całości.
-To meta. Równy przejazd.
-Meta. Dojechanie się liczy.
-Bezpiecznie w domu. Czas ze środka tabeli.
+Meta. Dziś środek stawki.
+Meta. Następnym razem trzeba będzie docisnąć.
+Meta, i auto w jednym kawałku.
+Meta. Równa jazda.
+Meta. Dojechać też trzeba umieć.
+Bezpiecznie na mecie. Środek tabeli.
 Meta. Bez fajerwerków, ale solidnie.
-Meta, i czas na tablicy.
+Meta, czas jest na tablicy.
 Koniec! Nie najszybciej, ale czysto.
-Meta. Podstawa, na której można budować.
+Meta. Jest na czym budować.
 
 ## finish_slow | lead | calm
-Meta, wreszcie.
-Meta. Trudny przejazd, ale dojechali.
+No, wreszcie meta.
+Meta. Ciężki przejazd, ale dojechali.
 Meta. Nie ich dzień, ale dojechali.
-To meta. Niestety daleko od tempa.
-Meta. Będą chcieli o tym zapomnieć.
-Meta. Jutro więcej szczęścia.
-Wreszcie w domu. Nie było ładnie, ale zrobione.
-Trudny dzień w biurze.
-Dużo czasu stracone tam na trasie.
-Koniec! Nie szybko, ale koniec.
-Będą zadowoleni, że to już za nimi.
-Jutro jest kolejna daily.
-Przejazd, z którego można się czegoś nauczyć.
-Powoli, ale w domu.
+Meta. Niestety daleko od czołówki.
+Meta. O tym przejeździe będą chcieli szybko zapomnieć.
+Meta. Jutro będzie lepiej.
+Wreszcie na mecie. Pięknie nie było, ale jest.
+Ciężki dzień w pracy.
+Dużo czasu zostało gdzieś tam na trasie.
+Koniec! Szybko nie było, ale jest koniec.
+Pewnie się cieszą, że to już za nimi.
+Jutro kolejny daily, kolejna szansa.
+Z tego przejazdu można się sporo nauczyć.
+Powoli, ale do mety.
 
 ## colour_fastest | colour | high
-To było absolutnie wspaniałe. Każdy zakręt perfekcyjny.
-Co za jazda! Tak się atakuje odcinek.
-Mam gęsią skórkę. To było coś wyjątkowego.
-To lekcja. Zaangażowanie, precyzja, wszystko.
-Piękna jazda. Inni będą musieli znaleźć coś więcej.
+No to było coś pięknego. Każdy zakręt jak z podręcznika.
+Ale jazda! Tak się atakuje odcinek.
+Mam gęsią skórkę, serio.
+To jest lekcja jazdy. Odwaga, precyzja, wszystko.
+Piękna jazda. Reszta musi znaleźć coś ekstra.
 To będzie bardzo trudne do pobicia.
-Mówię wam, od początku do końca było potężnie.
-Czysta klasa. Czas, z którego można być dumnym.
+Od startu do mety, kawał jazdy. Mówię wam.
+Klasa. Z takiego czasu można być dumnym.
 O takim przejeździe się marzy.
-Szacunek. To było znakomite.
-Inni spojrzą na ten czas i przełkną ślinę.
-Po prostu sensacja. Ani jednej zmarnowanej dziesiątej.
-To przejazd, który wysyła wiadomość.
-Wow. Brak mi słów. Prawie.
-Ogromny szacunek. Bez jednego błędu.
+Szacunek. Znakomicie.
+Reszta spojrzy na ten czas i przełknie ślinę.
+Rewelacja. Ani jednej zmarnowanej dziesiątej.
+To jest przejazd z przesłaniem: tu jestem.
+Wow. Brak mi słów. No, prawie.
+Ogromny szacunek. Ani jednego błędu.
 Znakomicie. Po prostu znakomicie.
 
 ## colour_finish | colour | normal
-Dobry wysiłek. Nie można wymagać więcej niż czystego przejazdu.
-Będą zadowoleni, widząc linię mety.
-Wcale nieźle. Myślę, że było tam jeszcze trochę więcej.
-Cieszę się, że dojechali. To najważniejsze.
-Solidnie. Dużo nauczyli się o tym odcinku.
-Czas na tablicy. To zawsze coś warte.
-Spojrzą na pomiary, żeby zobaczyć, gdzie to się rozstrzygnęło.
-Czysta jazda. Nic efektownego, ale czysta.
-Myślę, że zostawili trochę na trasie, ale to przyzwoity czas.
-Będą zadowoleni, myślę.
-To jest daily. Przyjechać, pojechać, ustawić czas.
+Dobra robota. Czysty przejazd, więcej nie trzeba.
+Pewnie się cieszą, że widzą metę.
+Całkiem nieźle. Myślę, że było tam jeszcze trochę zapasu.
+Dobrze, że dojechali. To najważniejsze.
+Solidnie. Sporo się nauczyli o tym odcinku.
+Czas jest na tablicy. To zawsze coś.
+Teraz pewnie spojrzą na międzyczasy, gdzie uciekło.
+Czysto. Nic spektakularnego, ale czysto.
+Trochę zostało na trasie, ale czas przyzwoity.
+Chyba będą zadowoleni.
+Taki jest daily. Przyjechać, pojechać, wpisać czas.
 Przyzwoicie. Bardzo przyzwoicie.
-Wzięłabym to przed startem.
-Meta to meta. Żaden wstyd.
-Była tam naprawdę piękna jazda.
+Przed startem wzięłabym to w ciemno.
+Meta to meta. Wstydu nie ma.
+Było tam kilka naprawdę ładnych fragmentów.
 Każdy przejazd czegoś uczy. Ten też.
-Mogą trzymać głowę wysoko.
+Głowa do góry, nie ma się czego wstydzić.
 
 ## colour_good | colour | high
 To wygląda bardzo obiecująco.
-Piękny rytm. Naprawdę płynie.
-Podoba mi się to, co widzę. Pewna jazda.
+Piękny rytm. Wszystko płynie.
+Podoba mi się. Pewna jazda.
 Czysto. Naprawdę czysto.
-Dziś są w formie.
-Widać zaangażowanie. Znakomicie.
-Jeśli tak dalej pójdzie, będzie świetny czas.
+Dziś są w gazie.
+Widać, że się nie oszczędzają. Znakomicie.
+Jak tak dalej pójdzie, będzie świetny czas.
 To jest prawdziwe tempo.
-Wyraźnie odrobili lekcje na tym odcinku.
-Bardzo płynnie. Tam jest czas.
+Widać, że znają ten odcinek.
+Bardzo płynnie. Tu się zyskuje czas.
 Piękna jazda. Każdy wierzchołek trafiony.
-Duże zaangażowanie, i to się opłaca.
-To lubię widzieć. Atak, ale kontrolowany.
+Idą na całość i to się opłaca.
+To lubię. Atak, ale z głową.
 Szybko. Naprawdę szybko.
-Miękkie ręce, szybkie nogi. Pięknie się ogląda.
-To staje się czymś wyjątkowym.
-To tempo, które wygrywa daily.
+Miękkie ręce, ciężka noga. Aż miło popatrzeć.
+Z tego może wyjść coś wyjątkowego.
+Takim tempem wygrywa się daily.
 
 ## colour_bad | colour | calm
-Dziś nie do końca w formie, prawda?
-Trochę ostrożnie, myślę. Trzeba pozwolić autu płynąć.
-Trochę chaotycznie. Za dużo korekt.
-Widać, że nie czują się do końca komfortowo.
-Tracą trochę na hamowaniu, powiedziałabym.
-Nie taki rytm, jakiego chcą.
-Trzeba czegoś wyjątkowego, żeby to odwrócić.
-Czuć, że trochę walczą z autem.
-To nie do końca właściwy tor jazdy, prawda?
-Coś tu nie do końca gra.
-Za dużo buksowania na wyjściu z wolnych zakrętów.
-W szybkich fragmentach trzeba więcej odwagi.
-Dziś po prostu nie płynie.
-Równo, ale równość nie wygrywa daily.
+Dziś to nie do końca to, prawda?
+Trochę za ostrożnie. Trzeba puścić auto.
+Trochę nerwowo. Za dużo korekt.
+Widać, że nie czują się w tym aucie pewnie.
+Tracą trochę na hamowaniu, tak mi się wydaje.
+To nie jest rytm, jakiego by chcieli.
+Żeby to odwrócić, trzeba czegoś wyjątkowego.
+Widać, że trochę walczą z autem.
+Ten tor jazdy to nie do końca to, co?
+Coś tu nie gra.
+Za dużo buksowania na wyjściach z wolnych zakrętów.
+W szybkich partiach brakuje trochę odwagi.
+Dziś po prostu nie idzie.
+Równo, ale samą równością daily się nie wygrywa.
 
 ## colour_launch | colour | normal
-Dobry start. Trzeba złapać rytm wcześnie.
-Pierwsze zakręty są po to, żeby się wczuć.
-Ładny start. Teraz bez przesady w pierwszej części.
+Dobry start. Teraz złapać rytm.
+Pierwsze zakręty są na wyczucie.
+Ładnie ruszyli. Teraz bez szaleństw na początku.
 Czysty start. Dobrze.
-Pierwszy kilometr jest zawsze nerwowy. Trzeba się wczuć.
-Badają przyczepność w tych pierwszych zakrętach.
-Teraz spokojne ręce. Jeszcze dużo odcinka.
-Adrenalina musi teraz szaleć.
-Startować łagodnie, kończyć szybko. Taka teoria.
+Pierwszy kilometr zawsze jest nerwowy.
+Sprawdzają przyczepność w tych pierwszych zakrętach.
+Spokojne ręce. Jeszcze kawał odcinka.
+Adrenalina pewnie buzuje.
+Zacząć spokojnie, skończyć szybko. Tak mówi teoria.
 Pewny start. Podoba mi się.
 
 ## colour_jump | colour | normal
-Ładny skok, ale trzeba prosto wylądować.
+Ładny skok, byle prosto wylądować.
 Liczy się lądowanie.
 Idealnie wyważone w powietrzu. To jest umiejętność.
-Zawieszenie to poczuje.
-Uwielbiam skoki. Auto musi być wtedy jak bez wagi.
-To hopa, która wymaga pełnego zaangażowania.
-Zostali prosto. To klucz.
-Ładnie poziomo w powietrzu. Podręcznikowo.
-Każdy skok to mały akt wiary, prawda?
+Zawieszenie to poczuło.
+Uwielbiam skoki. Auto na moment nic nie waży.
+Na tej hopie trzeba mieć odwagę.
+Wylądowali prosto. I o to chodzi.
+Ładnie, poziomo w powietrzu. Jak z podręcznika.
+Każdy skok to trochę skok wiary, prawda?

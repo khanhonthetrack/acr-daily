@@ -1,0 +1,468 @@
+# Neue Gespräche während der Fahrt (5. Dez. 2026), auf Deutsch geschrieben: Auto im Bild, schnelle und langsame Läufe,
+# Abflug, nach der Zwischenzeit, Studio, Orte. Kurz, lebendig, sie fallen sich ins Wort. Nie ein Fahrername, nie
+# "er / sie" für Fahrer.
+
+## scene det_laufen_lassen | car
+C: Siehst du, Florian? Sie lassen das Auto laufen.
+L: Was heißt laufen lassen?
+C: Nicht dagegen kämpfen. Es rutschen lassen.
+L: Wie ich mit meiner Diät.
+C~: So ungefähr.
+
+## scene det_aufschrieb_tempo | car
+L: Seraphina, wie schnell muss der Beifahrer lesen?
+C: Schneller, als du redest.
+L: Das geht nicht.
+C: Hör dir mal eine Onboard-Aufnahme an. Maschinengewehr.
+L: Und der Fahrer versteht alles?
+C: Der Fahrer spürt es.
+
+## scene det_diese_links | car
+C: Pass auf diese Links auf, Florian.
+L: Welche?
+C: Die hier. Die macht zu.
+L!: Oh, die macht zu!
+C: Hab ich doch gesagt.
+L: Du siehst das, bevor es passiert.
+C: Weil ich die Prüfung hundertmal gefahren bin. Im Kopf.
+
+## scene det_boeschung | car
+L: Die Böschung ist nah, Seraphina.
+C: Einen Spiegel weit.
+L: Einen Spiegel haben die, glaub ich, nicht mehr.
+C: Der ist auf der letzten Prüfung geblieben.
+
+## scene det_haende | car
+C: Schau auf die Hände in der Onboard-Kamera.
+L: Die bewegen sich kaum!
+C: Genau darum geht's. Kleine Bewegungen, viel Tempo.
+L: Ich dreh in der Kurve am Lenkrad wie am Steuerrad von einem Schiff.
+C: Hab ich gesehen. Im Parkhaus.
+
+## scene det_puls | car
+L: Wie hoch ist jetzt wohl der Puls, Seraphina?
+C: Hundertsechzig, vielleicht mehr.
+L: Ich hab hundertachtzig. Und ich sitze.
+C: Du hast hundertachtzig vom Kaffee.
+
+## scene det_dorf | car
+C: Durchfahrt durch ein Dorf.
+L: Ob da wohl jemand rausgekommen ist?
+C: Bestimmt steht das ganze Dorf am Gartenzaun.
+L: Mit Kaffee und Kuchen.
+C: Und einem Hund, der jedes Auto anbellt.
+L: Der Hund ist der beste Fan.
+
+## scene det_steine | car
+L: Hörst du die Steine, Seraphina?
+C: Wie Hagel auf Blech.
+L: Tut das dem Auto nicht weh?
+C: Doch. Aber der Unterfahrschutz ist zum Leiden da.
+L: Heldenhafter Unterfahrschutz.
+
+## scene det_wald | car
+C: Jetzt rein in den Wald. Es wird dunkler.
+L: Und langsamer?
+C: Nein. Nur gruseliger.
+L: Für mich ist das dasselbe.
+
+## scene det_vertrauen | car
+L: Seraphina, wie kann man so schnell in eine Kurve fahren, die man nicht sieht?
+C: Du vertraust dem Aufschrieb. Du vertraust dem Beifahrer.
+L: Komplett?
+C: Komplett. Oder gar nicht. Dazwischen ist der Graben.
+
+## scene det_zehntel | car
+C: Jetzt zählt jedes Zehntel.
+L: Wie viel ist ein Zehntel, Seraphina? In Metern?
+C: Bei dem Tempo? Drei, vier Meter.
+L: So lang ist mein Auto!
+C: Dein Auto ist länger, Florian. Das ist ein Kombi.
+
+## scene det_rhythmus | car
+L: Die haben den Rhythmus, Seraphina.
+C: Hörst du? Bremse, Lenkung, Gas. Bremse, Lenkung, Gas.
+L: Wie ein Walzer.
+C: Ein Walzer auf Schotter.
+L: Eins, zwei, drei, links!
+
+## scene det_augen | car
+C: Florian, halt dir nicht die Augen zu.
+L: Ich rück nur die Brille zurecht.
+C: Du trägst keine Brille.
+L: Dann halt ich sie mir jetzt auch nicht mehr zu.
+
+## scene det_spurrillen | car
+L: Das Auto hüpft in den Spurrillen.
+C: Die Autos vorher haben die gegraben. Jetzt muss man wählen.
+L: Drin oder daneben?
+C: Drin ist schneller, daneben ist sicherer.
+L: Und wo fahren sie?
+C: Drin. Natürlich.
+
+## scene det_turbo | car
+C: Hörst du dieses Zischen?
+L: Hat jemand eine Limo aufgemacht?
+C: Das ist der Turbo, Florian.
+L: Wusst ich. Ich wollt dich nur testen.
+
+## scene det_stille | car
+C: Weißt du, was das Gruseligste im Auto ist?
+L: Der Graben?
+C: Wenn der Beifahrer schweigt.
+L: Warum?
+C: Weil er sich im Aufschrieb verloren hat.
+L: Oh je. Das ist schlimmer als der Graben.
+
+## scene det_schnell | fast
+L: Seraphina, das ist schnell!
+C: Sehr schnell.
+L: So schnell, dass ich mich kaum traue, was zu sagen.
+C: Zum ersten Mal in der Geschichte.
+L: Gut, ich sag's jetzt. Schnell!
+
+## scene det_gruen | fast
+C: Grüne Zwischenzeit, Florian.
+L: Hab ich gesehen!
+C: Weißt du, was nach einer grünen Zwischenzeit am schwersten ist?
+L: Was?
+C: Nicht anfangen, noch schneller zu fahren.
+L: Weil dann Graben?
+C: Weil dann Graben.
+
+## scene det_fuehrender | fast
+L: Der Führende schaut jetzt bestimmt zu.
+C: Und atmet nicht.
+L: Grüße an den Führenden!
+C: Ein Glas Wasser trinken. Wird gebraucht.
+
+## scene det_ruhig | fast
+C: Ruhig. Ganz ruhig.
+L: Sagst du das zu denen oder zu mir?
+C: Zu dir, Florian. Die sind ruhig.
+L: Ich bin auch ruhig!
+C: Du stehst.
+L: Vor lauter Ruhe.
+
+## scene det_verschreien | fast
+L: Seraphina, ich sag's jetzt. Das wird die neue Best...
+C>: Nicht sagen!
+L: Warum?
+C: Du verschreist es! Kein Wort bis zum Ziel.
+L: Gut. Mmm. Mmmm!
+C~: Das ist noch schlimmer.
+
+## scene det_risiko | fast
+C: Die gehen Risiko, Florian. Sieht man.
+L: Zu viel?
+C: Am Limit. Genau am Limit.
+L: Und wo ist das Limit?
+C: Kurz vor dem Busch.
+
+## scene det_blinzeln | fast
+L: Wie viel liegen sie vorne, Seraphina?
+C: Wenig. Aber vorne.
+L: Wie viel ist wenig?
+C: Ein Blinzeln.
+L: Dann blinzel ich nicht!
+
+## scene det_vorsichtig | slow
+C: Die fahren vorsichtig, Florian.
+L: Zu vorsichtig?
+C: Vielleicht. Aber ins Ziel kommen nur die, die ankommen.
+L: Weise.
+C: Alt. Aber weise.
+
+## scene det_nicht_ihr_tag | slow
+L: Nicht ihr Tag, Seraphina.
+C: Hat jeder mal.
+L: Du auch?
+C: Ich hatte ein ganzes Jahr davon.
+L: Oh je. Und was hast du gemacht?
+C: Neue Reifen gekauft. Hat geholfen.
+
+## scene det_lernen | slow
+C: Die lernen die Prüfung. Man sieht, dass sie schauen.
+L: Worauf?
+C: Wo es abbiegt, wo der Sprung ist, wo man schneiden kann.
+L: Nächstes Mal schneller?
+C: Nächstes Mal viel schneller.
+
+## scene det_ziel_zaehlt | slow
+L: Zählt das Ziel, Seraphina?
+C: Das Ziel zählt immer.
+L: Auch als Letzter?
+C: Der Letzte im Ziel liegt vor jedem, der nicht ankommt.
+L: Das ist sehr tröstlich.
+
+## scene det_sightseeing | slow
+C: Man merkt, der Beifahrer hat Zeit, alles vorzulesen.
+L: Sogar die Straßenschilder?
+C: Sogar die Ortsnamen.
+L~: Sightseeing-Tour.
+
+## scene det_atmen | crash
+L: Oh je, Seraphina.
+C: Tief durchatmen. Für die und für dich.
+L: Ich atme.
+C: Du atmest nicht. Du drückst den Becher so fest, dass er gleich bricht.
+L: Der bricht vor Aufregung.
+
+## scene det_wieviel | crash
+C: Das hat gekostet, Florian.
+L: Wie viel?
+C: Ein paar Sekunden. Vielleicht mehr.
+L: Holt man das wieder auf?
+C: Auf dieser Prüfung? Da muss man sehr wollen. Und Glück haben.
+
+## scene det_ganz | crash
+L: Ist das Auto noch ganz, Seraphina?
+C: Es fährt. Das ist das Wichtigste.
+L: Und die Stoßstange?
+C: Die hängt am Baum. Andenken für die Fans.
+
+## scene det_was_sagt | crash
+C: Was der Beifahrer jetzt wohl sagt.
+L: Ruhig, ruhig, weiter geht's?
+C: Eher: Musste das so schnell sein?
+L~: Wie meine Schwiegermutter im Auto.
+C: Florian!
+
+## scene det_kurve_hunger | crash
+L: Seraphina, ist an der gleichen Stelle vorhin schon jemand abgeflogen?
+C: Zwei. Die Kurve hat Hunger.
+L: Also ist die Kurve schuld.
+C: Kurven sind nie schuld, Florian. Kurven stehen still.
+
+## scene det_lektion | crash
+C: Diese Kurve vergessen die nie wieder.
+L: Schreiben die das in den Aufschrieb?
+C: In Rot. Mit Ausrufezeichen.
+L: Mit drei Ausrufezeichen.
+
+## scene det_weiter | crash
+L: Und es geht weiter!
+C: So macht man das. Rausfliegen, zurück, weiterfahren.
+L: Wie im Leben.
+C: Nur dass im Leben keine Zuschauer kommen und dich zurückschieben.
+L: Sprich für dich. Mich haben im Winter die Nachbarn angeschoben.
+
+## scene det_nach_zwischenzeit | aftersplit
+C: Hast du die Zwischenzeit gesehen?
+L: Hab ich. Und ich weiß nicht, ob ich mich freuen soll.
+C: Warum?
+L: Weil noch die halbe Prüfung kommt.
+C: Klug. Freuen im Ziel.
+
+## scene det_vor_zwischenzeit | nearsplit
+L: Gleich die Zwischenzeit, Seraphina.
+C: Ich drück die Daumen.
+L: Wem?
+C: Der Uhr. Dass sie ehrlich ist.
+L&: Drei, zwei...
+C: Eins!
+
+## scene det_nach_zwischenzeit2 | aftersplit
+L: Na, was sagst du, Seraphina?
+C: Gut. Könnte besser sein. Aber gut.
+L: Klingt wie eine Bewertung von Kässpatzen.
+C: Kässpatzen können immer besser sein.
+L: Meine nicht!
+
+## scene det_studio_tabelle | studio
+C: Schau auf die Tabelle, Florian. Die ersten fünf innerhalb einer Sekunde.
+L: Einer Sekunde!
+C: Eine Sekunde. Fünf Teams.
+L: Das ist ein Gedränge wie in der S-Bahn.
+C: Im Berufsverkehr.
+
+## scene det_studio_warten | studio
+L: Keiner fährt, Seraphina.
+C: Gute Gelegenheit für einen Kaffee.
+L: Hab ich schon.
+C: Dann für den zweiten.
+L: Den zweiten hab ich auch schon.
+C: Florian.
+
+## scene det_studio_wer | studio
+C: Wer knackt heute deiner Meinung nach die Bestzeit?
+L: Jemand, der noch nicht gefahren ist.
+C: Mutiger Tipp.
+L: Sicherer Tipp. Kann man nicht verlieren.
+
+## scene det_studio_sektor | studio
+L: Seraphina, welcher Sektor ist der schwerste?
+C: Der mittlere.
+L: Du sagst immer der mittlere.
+C: Weil's immer der mittlere ist. Am Anfang bist du frisch, am Ende weißt du, dass es fast vorbei ist.
+L: Und in der Mitte?
+C: In der Mitte bist du allein mit der Straße.
+
+## scene det_studio_karte | studio
+C: Schau dir die Karte an. Die Straße sieht aus wie ein Schnürsenkel.
+L: Ein offener Schnürsenkel.
+C: Und von der Katze zerwühlt.
+L: Hört deine Katze auch nicht?
+C: Keine Katze hört, Florian.
+
+## scene det_studio_pause | studio
+L: Seraphina, was machst du in den Pausen?
+C: Zwischenzeiten anschauen.
+L: Und ich?
+C: Du isst.
+L: Aber professionell.
+
+## scene det_studio_naechster | studio
+C: Man hört, dass sich jemand fertig macht.
+L: Woher weißt du das?
+C: Weil es verdächtig still geworden ist.
+L: Ruhe vor dem Sturm!
+C: Und vor deinem Geschrei.
+
+## scene det_schnee_auto | snow
+C: Auf Schnee dauert alles länger, Florian.
+L: Das Bremsen?
+C: Das Bremsen, das Lenken, das Denken.
+L: Das Denken auch?
+C: Auf Schnee hast du Zeit zu merken, wie viel Angst du hast.
+
+## scene det_regen_auto | rain
+L: Das Wasser läuft über die Scheibe.
+C: Die Wischer kommen nicht hinterher.
+L: Wie sehen die was?
+C: Ein bisschen sehen sie. Den Rest hören sie vom Beifahrer.
+
+## scene det_nacht_auto | night
+C: Nachts entscheiden die Scheinwerfer alles, Florian.
+L: Wie eine Taschenlampe im Wald.
+C: Eine sehr schnelle Taschenlampe.
+L: Und sehr hell.
+C: Und sehr teuer.
+
+## scene det_nebel_auto | fog
+L: Im Nebel sieht man nicht mal die Bäume.
+C: Vielleicht besser so.
+L: Warum?
+C: Wenn du sie nicht siehst, hast du keine Angst vor ihnen.
+L: Das ist eine gruselige Philosophie, Seraphina.
+
+## scene det_klassiker | classic
+L: Das Auto hat Charakter, Seraphina!
+C: Alte Schule. Keine Elektronik, keine Gnade.
+L: Wie mein erster Golf.
+C: Hatte dein Golf wenigstens eine Heizung?
+L: Hatte er. Wenn man fest gepustet hat.
+
+## scene det_gruppe_b | groupb
+C: Gruppe B, Florian. Wahnsinn in Reinform.
+L: Wie viel PS hatten die?
+C: Zu viel. Eindeutig zu viel.
+L: Wie viel ist zu viel?
+C: So viel, dass die Fahrer vor jeder Prüfung gebetet haben.
+
+## scene det_wrc | wrc
+L: Modernes Auto, Seraphina. Schnell wie eine Rakete.
+C: Und an die Straße geklebt.
+L: Wie das?
+C: Aerodynamik. Je schneller, desto mehr Anpressdruck.
+L: Wie mich der Kühlschrank anzieht.
+
+## scene det_klein | rally4
+C: Kleines Rallyeauto, aber so viel Spaß.
+L: Wenig PS.
+C: Deshalb muss man überall hundert Prozent fahren.
+L: Keine Pause?
+C: Keinen Moment. Jedes Lupfen ist für immer verloren.
+
+## scene det_griechenland | greece
+L: Griechenland, Seraphina! Steine und Hitze.
+C: Die Akropolis der Rallyes. Die Reifen weinen.
+L: Und die Fahrer?
+C: Die Fahrer schwitzen.
+L: Und die Fans?
+C: Die Fans trinken Frappé im Schatten.
+
+## scene det_schweden | sweden
+C: Schweden. Schnee, Eis und Schneewände.
+L: An die kann man sich anlehnen, oder?
+C: Kann man. Das nennt sich Wall-Riding.
+L: Wie ich beim Bowling mit Banden.
+C: Nur schneller. Und ohne Leihschuhe.
+
+## scene det_wales | wales
+L: Wales. Wald, Schlamm und Regen.
+C: Immer Regen.
+L: Immer?
+C: Wenn's nicht regnet, regnet's gleich.
+L: Wie in Hamburg.
+C: Das hab ich nicht gehört, Florian.
+
+## scene det_monte | montecarlo
+C: Monte Carlo. Trocken, nass, Eis. Alles auf einer Prüfung.
+L: Welche Reifen?
+C: Das ist die Millionenfrage.
+L: Und wenn sie falsch wählen?
+C: Dann fahren sie sehr langsam. Oder sehr schnell. In die falsche Richtung.
+
+## scene det_elsass | alsace
+L: Elsass, Seraphina. Weinberge!
+C: Schmale Straßen zwischen den Reben.
+L: Man könnte unterwegs den Wein probieren.
+C: Nicht auf der Prüfung, Florian.
+L: Nach der Prüfung!
+C: Nach der Prüfung. Eventuell.
+
+## scene det_portugal | portugal
+C: Portugal. Hier stehen die Fans auf der Straße.
+L: Auf der Straße?
+C: Die gehen im letzten Moment zur Seite.
+L: Mut oder Wahnsinn?
+C: Liebe zur Rallye.
+
+## scene det_kenia | kenya
+L: Kenia, Seraphina! Safari!
+C: Staub, Steine, Zebras an der Strecke.
+L: Zebras?
+C: Gestreifte Fans, Florian. Sehr schnell.
+L~: Die besten Fans der Welt.
+
+## scene det_korsika | corsica
+C: Korsika. Tausend Kurven.
+L: Hat die jemand gezählt?
+C: Bestimmt. Und sich bei fünfhundert verzählt.
+L: Und von vorne angefangen?
+C: Und angefangen, Rallye zu kommentieren.
+
+## scene det_mexiko | mexico
+L: Mexiko. Hoch oben in den Bergen.
+C: Die Motoren kriegen keine Luft.
+L: Ich krieg auch keine Luft, wenn ich in den dritten Stock geh.
+C: Florian, du wohnst im Erdgeschoss.
+L: Genau deswegen.
+
+## scene det_chile | chile
+C: Chile. Schneller Schotter und das Meer im Hintergrund.
+L: Wunderschöne Aussicht.
+C: Die im Auto keiner sieht.
+L: Schade.
+C: Dafür gibt's den Hubschrauber. Für uns.
+
+## scene det_spanien | spain
+L: Spanien. Asphalt wie ein Tisch.
+C: Aber Schotter in den Kurven. Die schneiden und ziehen Steine auf die Straße.
+L: Wer später fährt, hat's also schwerer.
+C: Der hat Kiesel unter den Rädern. Wie Kugellager.
+
+## scene det_deutschland | germany
+C: Deutschland. Weinberge und Truppenübungsplatz.
+L: Baumholder!
+C: Betonpisten. Und riesige Betonblöcke an den Kurven.
+L: Ob die hart sind, will ich lieber nicht testen.
+C: Sind sie. Haben alle getestet.
+
+## scene det_italien | italy
+L: Italien, Seraphina! Pasta, Berge, Rallye.
+C: In der Reihenfolge?
+L: Erst die Pasta. Ohne Pasta keine Energie.
+C: Die Fahrer essen wirklich Nudeln vor dem Start, weißt du?
+L: Wusst ich's! Dann bin ich auch startklar.

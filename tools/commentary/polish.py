@@ -25,6 +25,16 @@ TARGET_LUFS = {'lead': -19.0, 'colour': -19.0, 'reporter': -20.0}   # (the repor
 # clips recorded later get the same
 GAIN_DB = {'lead': 0.0, 'colour': 0.0, 'reporter': 0.0}
 GAIN_FILE = os.path.join(HERE, 'polish_gain.json')
+
+
+def set_lang(lang):
+    """Every language's clips polished the same (the user, 5 Dec 2026: the other languages "kinda slow": their clips
+    kept the voice's silence at each end, 0.2 s in Polish). English keeps its old files' names."""
+    global FOLDER, DONE, GAIN_FILE
+    tail = '' if lang == 'en' else '_' + lang
+    FOLDER = os.path.join(HERE, 'recorded', lang)
+    DONE = os.path.join(HERE, 'polish%s.json' % tail)
+    GAIN_FILE = os.path.join(HERE, 'polish_gain%s.json' % tail)
 KEEP_S = 0.04                                   # silence left at each end (a word cut off sounds worse than a gap)
 TRIM = ('silenceremove=start_periods=1:start_threshold=-48dB:start_silence=%.2f,areverse,'
         'silenceremove=start_periods=1:start_threshold=-48dB:start_silence=%.2f,areverse' % (KEEP_S, KEEP_S + 0.03))
@@ -90,13 +100,17 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--measure', action='store_true')
     ap.add_argument('--workers', type=int, default=8)
+    ap.add_argument('--lang', default='en')
     a = ap.parse_args()
+    set_lang(a.lang)
     files = voices_of_bank()
     if a.measure:
         rnd = random.Random(1)
         measured = {}
         for voice in TARGET_LUFS:
             mine = [f for f, v in files.items() if v == voice and not f.startswith(('nl_', 'nc_'))]
+            if not mine:
+                continue
             sample = rnd.sample(mine, min(120, len(mine)))
             with ThreadPoolExecutor(max_workers=a.workers) as pool:
                 vals = [v for v in pool.map(lambda f: loudness(os.path.join(FOLDER, f)), sample) if v is not None]

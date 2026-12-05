@@ -1,0 +1,486 @@
+# Conversas novas do Macério (L) e da Thalita (C), escritas direto em português do Brasil (5 dez. 2026, o usuário: "We
+# need more natural talking. And more talking between the two parties"). Macério é carioca, Thalita é paulistana.
+# Frases curtas, um corta o outro. "L&:" junto com a próxima, "L>:" a próxima interrompe, "L!:" alto, "L~:" rindo.
+# Nunca o nome de um piloto, nunca "ele / ela" para um piloto.
+
+## scene pt_biscoito | any
+L: Thalita, trouxe biscoito pra você.
+C: Bolacha, Macério.
+L&: Biscoito!
+C: Bolacha!
+L: Quer ou não quer?
+C: Quero. Mas continua sendo bolacha.
+
+## scene pt_primeiro_carro | any
+C: Com que carro você aprendeu a dirigir, Macério?
+L: Com um Fusca.
+C: Claro.
+L: Como assim, claro?
+C: Você conta isso toda semana.
+L: Porque era lindo. Azul. Com um barulhinho...
+C~: Principalmente com barulho.
+
+## scene pt_cafes | any
+L: Quantos cafés você já tomou, Thalita?
+C: Dois.
+L: Hoje?
+C: Nesta hora.
+L: Respeito.
+C: Você está no terceiro, Macério. Estou vendo os copinhos.
+
+## scene pt_meias | any
+C: Macério, você está de meias diferentes.
+L: De propósito. Pra dar sorte.
+C: Pra dar sorte?
+L: A esquerda pro asfalto, a direita pra terra.
+C: E pra neve?
+L: Pra neve, chinelo.
+
+## scene pt_vizinho | any
+L: Meu vizinho perguntou o que eu faço da vida.
+C: E aí?
+L: Eu disse: eu grito com carros.
+C: E ele acreditou?
+L: Ele disse que ele também. Toda manhã. Na Linha Amarela.
+
+## scene pt_navegador | any
+C: Macério, você seria um navegador péssimo.
+L: Por quê?
+C: Porque você ia cantar cada curva assim: cuidado, cuidado, meu Deus, esquerda!
+L: É uma nota bem precisa.
+C: Isso é pânico, Macério.
+
+## scene pt_gps | any
+L: Hoje o meu GPS falou igual navegador de rali.
+C: Sério?
+L: Em trezentos metros, direita três, não corta.
+C: E você não cortou?
+L: Cortei. O meio-fio me odeia até hoje.
+
+## scene pt_cha_cafe | any
+C&: Chá.
+L: Café.
+C: Chá acalma.
+L: Café acelera.
+C: Você não precisa de acelerador, Macério.
+L~: Tá bom. Chá verde. Mas forte.
+
+## scene pt_capacete | any
+L: Thalita, hoje eu experimentei um capacete de rali.
+C: E aí?
+L: Fiquei entalado dez minutos.
+C: Quem te ajudou?
+L: A diretora. E dois seguranças.
+C~: É por isso que você não está dentro do carro.
+
+## scene pt_especialista | any
+L: Thalita, como você virou especialista?
+C: Dirigindo, saindo da pista, aprendendo.
+L: Nessa ordem?
+C: Principalmente a do meio.
+
+## scene pt_maos | any
+C: Macério, para de gesticular quando fala.
+L: Eu não gesticulo.
+C: Você acabou de derrubar minha caneta.
+L: Era uma direita. Eu estava mostrando.
+C: Na transmissão ninguém vê suas mãos.
+L: Mas eles sentem!
+
+## scene pt_som | any
+L: Seu som preferido no rali, Thalita?
+C: Cascalho batendo na caixa de roda.
+L: O meu? Os estouros do escapamento.
+C: O seu é mais alto.
+L: O seu é mais rali.
+C: Os dois são melhores que você cantando.
+
+## scene pt_ferias | any
+C: Onde você foi nas férias, Macério?
+L: Pra Búzios.
+C: Descansou?
+L: Fiz a estrada da serra todo dia. Especial.
+C: É uma estrada normal.
+L: Com um ônibus de excursão na frente, é especial.
+
+## scene pt_aquecer_voz | any
+L: Thalita, você aquece a voz antes do programa?
+C: Claro. E você?
+L: Eu grito no carro o caminho todo até aqui.
+C: Isso não é aquecimento, Macério.
+L: Mas funciona!
+
+## scene pt_cruzadinha | any
+C: Macério, sete letras: anda de lado e fala muito.
+L: Hmm. Piloto?
+C: Sete letras. Macério.
+L: Ei!
+C~: Desculpa. Não resisti.
+
+## scene pt_receita | any
+L: Thalita, qual a receita de uma boa especial?
+C: Uma pitada de coragem, uma colher de paciência.
+L: E?
+C: E não queimar o freio.
+L: Tá escrevendo livro de receitas?
+C: De receitas de rali.
+
+## scene pt_pai | any
+C: Meu pai sempre dizia: quando não souber o que fazer, tira o pé.
+L: Homem sábio.
+C: Meu pai nunca correu rali.
+L: Então como ele sabia?
+C: Subia a serra de Fusca na chuva.
+
+## scene pt_aposta | any
+L: Thalita, aposta. Hoje cai o melhor tempo.
+C: Valendo o quê?
+L: Um pão de queijo.
+C: Mineiro de verdade?
+L: Mineiro de verdade.
+C: Fechado. Você vai perder de qualquer jeito.
+
+## scene pt_botas | any
+C: Macério, por que você está de bota de rali?
+L: Porque eu sinto que hoje vai acontecer alguma coisa.
+C: Você está sentado numa cadeira.
+L: Numa cadeira muito rápida.
+
+## scene pt_porta | any
+L: Thalita, alguém trancou a cabine.
+C: Eu. Pra você não ir buscar mais pastel.
+L: Isso é sequestro!
+C: Isso é dieta, Macério.
+
+## scene pt_buzina | any
+C: Você ouviu alguém buzinando lá embaixo?
+L: Era eu.
+C: Você?
+L: Testando a buzina nova. Ela toca samba.
+C: Macério, os vizinhos.
+L: Saíram dançando.
+
+## scene pt_sobrinho | any
+L: Meu sobrinho disse que quer ser piloto de rali.
+C: E o que você falou?
+L: Primeiro, bicicleta sem as mãos.
+C: E?
+L: Agora tá de curativo. Mas é durão.
+
+## scene pt_conselho | any
+C: Sabe qual foi o melhor conselho que eu já recebi?
+L: Qual?
+C: Freia em linha reta.
+L: Só isso?
+C: Só isso. O resto se aprende no volante.
+
+## scene pt_folhas | any
+L: No outono tem folha nas especiais, Thalita.
+C: E escorrega igual gelo.
+L: Então tem que varrer?
+C: A floresta inteira?
+L: Com um rastelo. Por segurança.
+
+## scene pt_partida | any
+C: Macério, seu carro pegou hoje de manhã?
+L: Na terceira.
+C: Carro de rali pega de primeira.
+L: Porque carro de rali não dorme na rua debaixo do poste.
+
+## scene pt_livro | any
+L: Thalita, o que você está lendo?
+C: Um livro sobre técnica de pilotagem na terra.
+L: Por prazer?
+C: Por prazer, Macério.
+L: Você é incrível.
+C: Eu sei.
+
+## scene pt_escolha | any
+C: Macério, piloto ou navegador?
+L: Piloto.
+C: Por quê?
+L: Porque o navegador tem que ler, e no carro eu só leio o cardápio do drive-thru.
+
+## scene pt_chat | any
+L~: Ha! Thalita, olha esse comentário no chat!
+C: O que diz?
+L: Que eu pareço um rádio de pilha antigo.
+C: Isso é elogio?
+L: Decidi que é.
+
+## scene pt_joelho | any
+C: O que houve com seu joelho, Macério?
+L: Bati na mesa no último salto.
+C: Você saltou?
+L: Emocionalmente. Mas o joelho foi fisicamente.
+
+## scene pt_gaveta | any
+L: Thalita, cadê o meu salgadinho?
+C: Que salgadinho?
+L: O de queijo. Na gaveta.
+C: Não tinha salgadinho nenhum.
+L: Você está com farelo no casaco.
+C~: Não é farelo. É prova. E prova a gente faz sumir.
+
+## scene pt_radio | any
+L: Thalita, sabia que eu narrava rali no rádio?
+C: Sério?
+L: Rádio comunitária. Três ouvintes.
+C: Quem?
+L: Minha mãe, a vizinha e o moço da banca.
+C: Público fiel.
+
+## scene pt_quebra_mola | any
+C: Macério, tem muita curva no seu bairro?
+L: Uma. Com um quebra-molas.
+C: Um salto!
+L: Um salto. A suspensão chora toda manhã.
+
+## scene pt_bandejao | any
+L: O que tem hoje no bandejão?
+C: Feijoada.
+L: Com farofa?
+C&: Com farofa!
+L: Com farofa!
+C: Finalmente concordamos em alguma coisa.
+L: É o poder da farofa.
+
+## scene pt_mapa | any
+L: Thalita, você sabe ler mapa de papel?
+C: Claro.
+L: Eu nunca consigo dobrar de volta.
+C: Ninguém consegue, Macério. É o grande mistério da humanidade.
+
+## scene pt_guarda_chuva | any
+C: Macério, por que você trouxe três guarda-chuvas?
+L: Porque você disse que em São Paulo chove toda tarde.
+C: Estamos no estúdio.
+L: Nunca se sabe. A goteira também é paulistana.
+
+## scene pt_motivacao | any
+L: Thalita, o que te motiva de manhã?
+C: Um bom café e uma boa especial.
+L: E eu?
+C: Você se motiva com tudo, Macério. Até com torradeira.
+L: Torradeira motiva muito. Ela pula.
+
+## scene pt_perdido | any
+C: Lembra do seu pior tempo no jogo?
+L: E como.
+C: Quanto?
+L: A especial tem quatro minutos. Eu levei vinte.
+C: O que aconteceu?
+L: Me perdi. Numa especial. Com uma estrada só.
+
+## scene pt_especial_brasil | any
+C: Se você fosse inventar uma especial no Brasil, onde seria?
+L: Na serra do Rio do Rastro. Curva atrás de curva.
+C: Eu faria em Minas. Terra vermelha.
+L: Por quê?
+C: Porque no fim tem pão de queijo.
+L: Tá, você ganhou.
+
+## scene pt_noite | night
+L: Tá tarde, Thalita.
+C: Tarde. Mas ainda tem gente acelerando.
+L: Corujas.
+C: Ou gente que não consegue dormir porque perdeu por dois décimos.
+L: Conheço a sensação.
+C: Você só bateu o recorde de coxinhas.
+
+## scene pt_manha | morning
+C: Bom dia, Macério. Dormiu bem?
+L: Nada.
+C: Por quê?
+L: Sonhei que fazia uma especial e o navegador lia a receita de feijoada.
+C: E aí?
+L: A feijoada ficou perfeita. A especial, nem tanto.
+
+## scene pt_fim_de_tarde | evening
+L: Fim de tarde, Thalita. A melhor hora pro rali.
+C: Por quê?
+L: O pessoal volta do trabalho e quer andar rápido.
+C: Isso é perigoso, Macério. Rápido só aqui.
+L: Exatamente! Só no ACR Daily!
+
+## scene pt_segunda | monday
+C: Segunda-feira, Macério.
+L: Nem me lembra.
+C: Mas uma boa segunda. Tem daily.
+L: Isso salva o dia.
+C: O daily salva toda segunda.
+
+## scene pt_sexta | friday
+L: Sexta, Thalita!
+C: Finalmente.
+L: Sabe o que isso quer dizer?
+C: Que hoje à noite o pessoal acelera com mais coragem?
+L: Exatamente! E acaba mais vezes no mato.
+
+## scene pt_fim_de_semana | weekend
+C: Fim de semana, e a gente aqui.
+L: O melhor lugar pro fim de semana.
+C: Eu podia estar na praia.
+L: Na praia tem rali?
+C: Tem guarda-sol.
+L: Quase a mesma coisa.
+
+## scene pt_natal | christmas
+L: Thalita, o que você quer de Natal?
+C: Pneu novo.
+L: Romântico.
+C: E você?
+L: Um capacete com pisca-pisca.
+C: Pra te verem do espaço?
+L: Pra me verem de qualquer especial.
+
+## scene pt_rabanada | christmas
+C: Macério, rabanada ou panetone?
+L: Os dois.
+C: Tem que escolher.
+L: Rabanada. Não, panetone. Não, os dois!
+C: Por isso você não pode ser navegador. Não sabe decidir.
+
+## scene pt_ano_novo | newyear
+L: Ano novo, Thalita! Promessas?
+C: Menos café.
+L: Não acredito.
+C: Nem eu. E você?
+L: Gritar mais baixo.
+C~: É a promessa menos confiável da história.
+
+## scene pt_halloween | halloween
+C: Macério, do que você tem mais medo?
+L: De uma parada longa na especial.
+C: E fora do rali?
+L: Do seu olhar quando eu como o seu almoço.
+C: Com razão.
+
+## scene pt_calor | hot
+L: Que calor, Thalita.
+C: No carro é pior. Cinquenta graus.
+L: Cinquenta!
+C: Macacão, capacete, luva. Uma sauna com rodas.
+L: E eu reclamando que o ventilador gira devagar.
+
+## scene pt_frio | cold
+C: Dez graus negativos lá fora.
+L: Dez negativos? Eu morreria.
+C: Você reclama quando faz vinte.
+L: Vinte é frio, Thalita!
+C: Carioca.
+
+## scene pt_neblina | fog
+L: Thalita, não dá pra ver nada!
+C: Na neblina se anda pela nota. Só pela nota.
+L: Eu parava.
+C: Você para até no amarelo.
+L: Porque é a lei, Thalita!
+
+## scene pt_chuva | rain
+C: Tá chovendo, Macério.
+L: Tô vendo. Limpador no máximo.
+C: O asfalto vai virar pista de patinação.
+L: Então tinha que dirigir de galocha?
+C: Um piloto de galocha. Ia ser um espetáculo.
+
+## scene pt_neve | snow
+L: Thalita, neve!
+C: Que lindo.
+L: Mas como é que se dirige nisso?
+C: Com paciência. O carro vira quando ele quer.
+L: Igual meu gato.
+C: Igualzinho ao seu gato.
+
+## scene pt_ranked | ranked
+L: Thalita, isso aqui é ranqueado. Aqui não tem brincadeira.
+C: Pra eles não. Pra gente sim.
+L: Mas mais baixo.
+C: Tá. Sussurrando.
+L: Eu não sei sussurrar.
+C: Eu sei, Macério. Eu sei.
+
+## scene pt_ao_mesmo_tempo | any
+L&: Thalita!
+C: Macério!
+L: Você primeiro.
+C: Não, você.
+L: Tá. Só queria dizer que você está ótima hoje.
+C: E eu que você está com ketchup na camisa.
+
+## scene pt_briga_freio | any
+L: O pedal mais importante é o acelerador.
+C: O freio.
+L: O acelerador!
+C&: O freio.
+L: Sem acelerador você não vai a lugar nenhum!
+C: Sem freio você vai a qualquer lugar. Mas só uma vez.
+L~: Tá bom. Essa você ganhou.
+
+## scene pt_briga_tracao | any
+C: A tração integral é a melhor coisa que aconteceu com o rali.
+L: Tração traseira! De lado, com fumaça!
+C: De lado é mais lento, Macério.
+L: Mas é mais bonito!
+C: O cronômetro não olha beleza.
+L: O cronômetro não tem coração.
+
+## scene pt_briga_musica | any
+L: Devia ter música na cabine.
+C: Não.
+L: Baixinho. Um pagode.
+C: Macério, não.
+L: Uma música.
+C: Então eu saio.
+L: Tá, tá. Silêncio.
+
+## scene pt_briga_janela | any
+C: Fecha a janela, Macério. Tá ventando.
+L: Abre, tá abafado!
+C: Tô congelando!
+L: E eu tô numa sauna!
+C&: Vou fechar!
+L: Vou abrir!
+C: Então eu abro a outra também. Vamos ver quem congela primeiro.
+
+## scene pt_interrompe | any
+L: Thalita, eu queria te dizer que...
+C>: Espera, espera. Tem uma coisa no seu nariz.
+L: Onde?
+C: Saiu. Fala.
+L: Esqueci.
+C~: Então não era importante.
+
+## scene pt_votacao | any
+L: Thalita, o chat está votando quem de nós é mais engraçado.
+C: E aí?
+L: Ainda estão contando.
+C: Macério, o resultado está na tela. Setenta a trinta.
+L: Bom, aí já se sabe quem tem setenta.
+C: Eu.
+L: Ai.
+
+## scene pt_primeiro_programa | any
+C: Lembra do nosso primeiro programa, Macério?
+L: Lembro. Errei o nome da especial.
+C: Três vezes.
+L: Duas. Na terceira acertei.
+C: Na terceira você falou o nome de uma pizzaria.
+L: Porque eu estava com fome!
+
+## scene pt_curva_nome | any
+L: Thalita, se você desse o meu nome a uma curva, como ela seria?
+C: Uma curva onde todo mundo grita.
+L: Demais!
+C: Porque ela é barulhenta demais e comprida demais.
+L: Mesmo assim, é uma honra.
+
+## scene pt_licao | any
+C: Sabe, Macério, o rali ensina a viver.
+L: O quê?
+C: Que quando você sai da pista, tem que voltar pra estrada.
+L: E seguir.
+C: E não olhar pra trás.
+L: Thalita, que lindo. Vou anotar.
+C: Numa camiseta?
+L: Na geladeira.

@@ -1,0 +1,469 @@
+# Nuove chiacchierate durante la prova (5 dic. 2026), scritte in italiano: auto in onda, passaggio veloce o lento,
+# uscita di strada, dopo l'intermedio, studio, luoghi. Brevi, vive, si interrompono. Mai il nome di un pilota, mai
+# "lui / lei" per un pilota.
+
+## scene itt_lasciare | car
+C: Vedi, Alessio? Lasciano andare la macchina.
+L: Cosa vuol dire?
+C: Non ci combattono. La lasciano scivolare.
+L: Come io con la dieta.
+C~: Più o meno.
+
+## scene itt_note_veloci | car
+L: Isabella, quanto veloce deve leggere il navigatore?
+C: Più veloce di come parli tu.
+L: Impossibile.
+C: Ascolta una camera car. Una mitragliatrice.
+L: E il pilota capisce tutto?
+C: Il pilota lo sente.
+
+## scene itt_sinistra | car
+C: Attenzione a questa sinistra, Alessio.
+L: Quale?
+C: Questa. Chiude.
+L!: Oh, chiude!
+C: Te l'avevo detto.
+L: Tu le vedi prima che succedano.
+C: Perché ho fatto questa prova cento volte. Nella testa.
+
+## scene itt_scarpata | car
+L: La scarpata è vicinissima, Isabella.
+C: A uno specchietto.
+L: Lo specchietto credo non ce l'abbiano più.
+C: È rimasto nella prova prima.
+
+## scene itt_mani | car
+C: Guarda le mani nella camera car.
+L: Si muovono appena!
+C: È tutto lì. Piccoli gesti, grande velocità.
+L: Io giro il volante come il timone di una nave.
+C: Ho visto. Al parcheggio del supermercato.
+
+## scene itt_battiti | car
+L: Quanti battiti avranno adesso, Isabella?
+C: Centosessanta, forse di più.
+L: Io centottanta. E sono seduto.
+C: Tu è il caffè.
+
+## scene itt_paese | car
+C: Passaggio in paese.
+L: Chissà se è uscito qualcuno.
+C: Tutto il paese davanti ai cancelli, sicuro.
+L: Con il caffè e la torta.
+C: E un cane che abbaia a ogni macchina.
+L: Il cane è il tifoso migliore.
+
+## scene itt_sassi | car
+L: Senti i sassi, Isabella?
+C: Come grandine sulla lamiera.
+L: Non fa male alla macchina?
+C: Sì. Ma il paracoppa è lì per soffrire.
+L: Eroico, il paracoppa.
+
+## scene itt_bosco | car
+C: Entrano nel bosco. Si fa più buio.
+L: E più lento?
+C: No. Solo più spaventoso.
+L: Per me è uguale.
+
+## scene itt_fiducia | car
+L: Isabella, come si fa a entrare così veloce in una curva che non si vede?
+C: Ti fidi delle note. Ti fidi del navigatore.
+L: Completamente?
+C: Completamente. O per niente. In mezzo c'è il fosso.
+
+## scene itt_decimo | car
+C: Adesso conta ogni decimo.
+L: Quanto è un decimo, Isabella? In metri?
+C: A questa velocità? Tre, quattro metri.
+L: La lunghezza della mia macchina!
+C: La tua macchina è più lunga, Alessio. È una station wagon.
+
+## scene itt_ritmo | car
+L: Hanno trovato il ritmo, Isabella.
+C: Senti? Freno, sterzo, gas. Freno, sterzo, gas.
+L: Come un valzer.
+C: Un valzer sullo sterrato.
+L: Uno, due, tre, a sinistra!
+
+## scene itt_occhi | car
+C: Alessio, non coprirti gli occhi.
+L: Mi sistemo gli occhiali.
+C: Non porti gli occhiali.
+L: Allora non mi copro più gli occhi.
+
+## scene itt_solchi | car
+L: La macchina salta nei solchi.
+C: Le macchine prima li hanno scavati. Adesso bisogna scegliere.
+L: Dentro o fuori?
+C: Dentro è più veloce, fuori più sicuro.
+L: E dove passano?
+C: Dentro. Ovviamente.
+
+## scene itt_turbo | car
+C: Senti questo fischio?
+L: Qualcuno ha aperto una lattina?
+C: È il turbo, Alessio.
+L: Lo sapevo. Ti stavo mettendo alla prova.
+
+## scene itt_silenzio | car
+C: Sai cosa fa più paura in macchina?
+L: Il fosso?
+C: Il silenzio del navigatore.
+L: Perché?
+C: Perché vuol dire che si è perso nelle note.
+L: Mamma mia. È peggio del fosso.
+
+## scene itt_veloce | fast
+L: Isabella, è veloce!
+C: Velocissimo.
+L: Così veloce che ho paura a parlare.
+C: Una prima volta nella storia.
+L: Va bene, lo dico. Veloce!
+
+## scene itt_verde | fast
+C: Intermedio verde, Alessio.
+L: Visto!
+C: Sai qual è la cosa più difficile dopo un intermedio verde?
+L: Quale?
+C: Non cominciare ad andare ancora più forte.
+L: Perché poi il fosso?
+C: Perché poi il fosso.
+
+## scene itt_leader | fast
+L: Il leader adesso starà guardando.
+C: E non respira.
+L: Salutiamo il leader!
+C: Che beva un bicchiere d'acqua. Ne avrà bisogno.
+
+## scene itt_calma | fast
+C: Calma. Calma.
+L: Lo dici a loro o a me?
+C: A te, Alessio. Loro sono calmi.
+L: Anch'io sono calmo!
+C: Sei in piedi.
+L: Dalla calma.
+
+## scene itt_scaramanzia | fast
+L: Isabella, lo dico. Sarà il nuovo miglior...
+C>: Non dirlo!
+L: Perché?
+C: Porta sfortuna! Neanche una parola fino al traguardo.
+L: Va bene. Mmm. Mmmm!
+C~: È ancora peggio.
+
+## scene itt_rischio | fast
+C: Rischiano, Alessio. Si vede.
+L: Troppo?
+C: Al limite. Proprio al limite.
+L: E dov'è il limite?
+C: Subito prima del cespuglio.
+
+## scene itt_battito_ciglia | fast
+L: Quanto sono avanti, Isabella?
+C: Poco. Ma avanti.
+L: Poco quanto?
+C: Un battito di ciglia.
+L: Allora non sbatto le ciglia!
+
+## scene itt_prudenti | slow
+C: Vanno con prudenza, Alessio.
+L: Troppa?
+C: Forse. Ma il traguardo è per chi arriva.
+L: Saggio.
+C: Vecchio. Ma saggio.
+
+## scene itt_non_giornata | slow
+L: Non è la loro giornata, Isabella.
+C: Capita a tutti.
+L: Anche a te?
+C: Io ho avuto un anno intero così.
+L: Ahia. E cosa hai fatto?
+C: Ho comprato gomme nuove. Ha aiutato.
+
+## scene itt_imparano | slow
+C: Stanno imparando la prova. Si vede che guardano.
+L: Cosa?
+C: Dove gira, dov'è il salto, dove si può tagliare.
+L: La prossima volta più veloci?
+C: La prossima volta molto più veloci.
+
+## scene itt_traguardo | slow
+L: Il traguardo conta, Isabella?
+C: Il traguardo conta sempre.
+L: Anche da ultimi?
+C: L'ultimo al traguardo è davanti a tutti quelli che non ci sono arrivati.
+L: Molto consolante.
+
+## scene itt_gita | slow
+C: Si vede che il navigatore ha il tempo di leggere tutto.
+L: Anche i cartelli?
+C: Anche i nomi dei paesi.
+L~: Gita turistica.
+
+## scene itt_respira | crash
+L: Mamma mia, Isabella.
+C: Respiriamo. Per loro e per te.
+L: Respiro.
+C: Non respiri. Stringi la tazza fino a romperla.
+L: Si rompe per l'emozione.
+
+## scene itt_quanto | crash
+C: È costato caro, Alessio.
+L: Quanto?
+C: Qualche secondo. Forse di più.
+L: Si recupera?
+C: Su questa prova? Bisogna volerlo tanto. E un po' di fortuna.
+
+## scene itt_intera | crash
+L: La macchina è intera, Isabella?
+C: Va avanti. È l'importante.
+L: E il paraurti?
+C: È rimasto sull'albero. Un ricordo per il pubblico.
+
+## scene itt_cosa_dice | crash
+C: Chissà cosa dice adesso il navigatore.
+L: Calma, calma, ripartiamo?
+C: Piuttosto: ma dovevi andare così forte?
+L~: Come mia suocera in macchina.
+C: Alessio!
+
+## scene itt_curva_fame | crash
+L: Isabella, qualcuno è già uscito nello stesso punto?
+C: In due. Quella curva ha appetito.
+L: Quindi è colpa della curva.
+C: Le curve non hanno mai colpa, Alessio. Stanno ferme.
+
+## scene itt_lezione | crash
+C: Quella curva non la dimenticheranno mai.
+L: La segneranno nelle note?
+C: In rosso. Con un punto esclamativo.
+L: Tre punti esclamativi.
+
+## scene itt_ripartono | crash
+L: E ripartono!
+C: Si fa così. Esci, rientri, vai.
+L: Come nella vita.
+C: Solo che nella vita non c'è il pubblico a spingerti.
+L: Parla per te. D'inverno a me spingono i vicini.
+
+## scene itt_dopo_intermedio | aftersplit
+C: Hai visto quell'intermedio?
+L: Sì. E non so se essere contento.
+C: Perché?
+L: Perché manca ancora metà prova.
+C: Saggio. Festeggia al traguardo.
+
+## scene itt_prima_intermedio | nearsplit
+L: Sta arrivando l'intermedio, Isabella.
+C: Incrocio le dita.
+L: Per chi?
+C: Per il cronometro. Che sia onesto.
+L&: Tre, due...
+C: Uno!
+
+## scene itt_dopo_intermedio2 | aftersplit
+L: Allora, cosa ne dici, Isabella?
+C: Bene. Poteva andare meglio. Ma bene.
+L: Sembra la recensione di una lasagna.
+C: Una lasagna può sempre essere migliore.
+L: La mia no!
+
+## scene itt_studio_classifica | studio
+C: Guarda la classifica, Alessio. I primi cinque in un secondo.
+L: Un secondo!
+C: Un secondo. Cinque equipaggi.
+L: Una calca da metropolitana.
+C: All'ora di punta.
+
+## scene itt_studio_attesa | studio
+L: Non guida nessuno, Isabella.
+C: Bel momento per un caffè.
+L: Già preso.
+C: Allora il secondo.
+L: Già preso anche il secondo.
+C: Alessio.
+
+## scene itt_studio_chi | studio
+C: Secondo te chi batte il miglior tempo oggi?
+L: Qualcuno che non è ancora partito.
+C: Pronostico coraggioso.
+L: Pronostico sicuro. Non si può sbagliare.
+
+## scene itt_studio_settore | studio
+L: Isabella, qual è il settore più difficile?
+C: Quello centrale.
+L: Dici sempre quello centrale.
+C: Perché è sempre quello centrale. All'inizio sei fresco, alla fine sai che è quasi finita.
+L: E in mezzo?
+C: In mezzo sei solo con la strada.
+
+## scene itt_studio_mappa | studio
+C: Guarda la mappa. Questa strada sembra un piatto di spaghetti.
+L: Ecco, adesso ho fame.
+C: Ovviamente.
+L: Spaghetti al pomodoro o aglio e olio?
+C: Alessio, guarda la mappa.
+
+## scene itt_studio_pausa | studio
+L: Isabella, cosa fai nelle pause?
+C: Guardo gli intermedi.
+L: E io?
+C: Tu mangi.
+L: Ma in modo professionale.
+
+## scene itt_studio_prossimo | studio
+C: Si sente che qualcuno si sta preparando.
+L: Come lo sai?
+C: Perché è diventato tutto stranamente silenzioso.
+L: La quiete prima della tempesta!
+C: E prima delle tue urla.
+
+## scene itt_neve_auto | snow
+C: Sulla neve tutto dura di più, Alessio.
+L: La frenata?
+C: La frenata, la sterzata, il pensiero.
+L: Anche il pensiero?
+C: Sulla neve hai il tempo di capire quanta paura hai.
+
+## scene itt_pioggia_auto | rain
+L: L'acqua scorre sul parabrezza.
+C: I tergicristalli non ce la fanno.
+L: Come fanno a vedere?
+C: Un po' vedono. Il resto lo sentono dal navigatore.
+
+## scene itt_notte_auto | night
+C: Di notte i fari decidono tutto, Alessio.
+L: Come una torcia nel bosco.
+C: Una torcia molto veloce.
+L: E molto potente.
+C: E molto cara.
+
+## scene itt_nebbia_auto | fog
+L: Nella nebbia non si vedono neanche gli alberi.
+C: Forse è meglio.
+L: Perché?
+C: Se non li vedi, non ne hai paura.
+L: È una filosofia spaventosa, Isabella.
+
+## scene itt_classica | classic
+L: Questa macchina ha carattere, Isabella!
+C: Vecchia scuola. Niente elettronica, niente pietà.
+L: Come la mia prima Panda.
+C: La tua Panda aveva almeno il riscaldamento?
+L: Sì. Se soffiavi forte.
+
+## scene itt_gruppo_b | groupb
+C: Gruppo B, Alessio. La follia allo stato puro.
+L: Quanti cavalli avevano?
+C: Troppi. Decisamente troppi.
+L: Quanti sono troppi?
+C: Abbastanza perché i piloti pregassero prima di ogni prova.
+
+## scene itt_wrc | wrc
+L: Macchina moderna, Isabella. Veloce come un razzo.
+C: E incollata alla strada.
+L: Come mai?
+C: Aerodinamica. Più vai forte, più schiaccia.
+L: Come il frigo con me.
+
+## scene itt_piccola | rally4
+C: Piccola macchina da rally, ma quanto divertimento.
+L: Pochi cavalli.
+C: Per questo bisogna andare al cento per cento ovunque.
+L: Niente pause?
+C: Neanche un attimo. Ogni alzata è persa per sempre.
+
+## scene itt_grecia | greece
+L: La Grecia, Isabella! Sassi e caldo.
+C: L'Acropoli dei rally. Le gomme piangono.
+L: E i piloti?
+C: I piloti sudano.
+L: E il pubblico?
+C: Il pubblico beve un frappé all'ombra.
+
+## scene itt_svezia | sweden
+C: La Svezia. Neve, ghiaccio e muri di neve.
+L: Ci si può appoggiare, vero?
+C: Si può. Si chiama appoggiarsi al muro.
+L: Come io al bowling con le sponde.
+C: Ma più veloce. E senza scarpe a noleggio.
+
+## scene itt_galles | wales
+L: Il Galles. Bosco, fango e pioggia.
+C: Sempre pioggia.
+L: Sempre?
+C: Quando non piove, sta per piovere.
+L: Come a Milano a novembre.
+C: E poi c'è chi si lamenta della Sicilia.
+
+## scene itt_monte | montecarlo
+C: Montecarlo. Asciutto, bagnato, ghiaccio. Tutto in una prova.
+L: Che gomme?
+C: È la domanda da un milione.
+L: E se sbagliano?
+C: Allora vanno piano. O fortissimo. Nella direzione sbagliata.
+
+## scene itt_alsazia | alsace
+L: L'Alsazia, Isabella. I vigneti!
+C: Strade strette tra i filari.
+L: Si potrebbe assaggiare il vino passando.
+C: Non in prova, Alessio.
+L: Dopo la prova!
+C: Dopo la prova. Forse.
+
+## scene itt_portogallo | portugal
+C: Il Portogallo. Qui il pubblico sta sulla strada.
+L: Sulla strada?
+C: Si spostano all'ultimo momento.
+L: Coraggio o follia?
+C: Amore per il rally.
+
+## scene itt_kenya | kenya
+L: Il Kenya, Isabella! Safari!
+C: Polvere, sassi, zebre a bordo pista.
+L: Zebre?
+C: Tifosi a strisce, Alessio. Molto veloci.
+L~: I tifosi migliori del mondo.
+
+## scene itt_corsica | corsica
+C: La Corsica. Diecimila curve.
+L: Qualcuno le ha contate?
+C: Sicuramente. E ha sbagliato verso la cinquemillesima.
+L: E ha ricominciato?
+C: E si è messo a commentare i rally.
+
+## scene itt_messico | mexico
+L: Il Messico. In alta montagna.
+C: I motori non hanno aria.
+L: Anch'io non ho aria al terzo piano.
+C: Alessio, abiti al piano terra.
+L: Appunto.
+
+## scene itt_cile | chile
+C: Il Cile. Sterrato veloce e l'oceano sullo sfondo.
+L: Che panorama.
+C: Che nessuno in macchina vede.
+L: Peccato.
+C: Per questo c'è l'elicottero. Per noi.
+
+## scene itt_spagna | spain
+L: La Spagna. Asfalto come un biliardo.
+C: Ma sterrato nelle curve. Tagliano e portano sassi in strada.
+L: Quindi chi passa dopo fa più fatica.
+C: Ha la ghiaia sotto le ruote. Come biglie.
+
+## scene itt_germania | germany
+C: La Germania. Vigneti e un poligono militare.
+L: Baumholder!
+C: Strade di cemento. E blocchi di cemento enormi nelle curve.
+L: Preferisco non controllare se sono duri.
+C: Lo sono. L'hanno controllato tutti.
+
+## scene itt_italia | italy
+L: L'Italia, Isabella! Casa nostra!
+C: Pasta, montagne, rally.
+L: In quest'ordine?
+C: Prima la pasta. Sempre.
+L: I piloti mangiano davvero la pasta prima del via, lo sai?
+C: Lo so. E tu la mangi anche senza partire.

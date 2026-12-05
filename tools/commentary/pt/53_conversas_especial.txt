@@ -1,0 +1,469 @@
+# Conversas novas durante a especial (5 dez. 2026), escritas em português do Brasil: carro na tela, passagem rápida ou
+# lenta, saída de pista, depois do parcial, estúdio, lugares. Curtas, vivas, um corta o outro. Nunca o nome de um
+# piloto, nunca "ele / ela" para um piloto.
+
+## scene ptt_deixar_escorregar | car
+C: Tá vendo, Macério? Eles deixam o carro solto.
+L: O que isso quer dizer?
+C: Não brigam com ele. Deixam escorregar.
+L: Igual eu com a dieta.
+C~: Mais ou menos.
+
+## scene ptt_notas_rapido | car
+L: Thalita, o navegador tem que ler rápido quanto?
+C: Mais rápido do que você fala.
+L: Impossível.
+C: Escuta uma câmera onboard um dia. Uma metralhadora.
+L: E o piloto entende tudo?
+C: O piloto sente.
+
+## scene ptt_essa_esquerda | car
+C: Cuidado com essa esquerda, Macério.
+L: Qual?
+C: Essa. Ela fecha.
+L!: Opa, fecha!
+C: Eu falei.
+L: Você vê antes de acontecer.
+C: Porque eu fiz essa especial cem vezes. Na cabeça.
+
+## scene ptt_barranco | car
+L: O barranco tá colado, Thalita.
+C: A um retrovisor de distância.
+L: Acho que o retrovisor eles nem têm mais.
+C: Ficou na especial anterior.
+
+## scene ptt_maos | car
+C: Olha as mãos na câmera onboard.
+L: Quase não mexem!
+C: É isso. Movimento pequeno, velocidade grande.
+L: Eu giro o volante na curva igual timão de navio.
+C: Eu vi. No estacionamento do mercado.
+
+## scene ptt_batimentos | car
+L: Quantos batimentos será que eles estão, Thalita?
+C: Cento e sessenta, talvez mais.
+L: Eu tô em cento e oitenta. E sentado.
+C: O seu é o café.
+
+## scene ptt_vila | car
+C: Passagem por um vilarejo.
+L: Será que saiu gente de casa?
+C: A vila inteira deve estar no portão.
+L: Com café e bolo.
+C: E um cachorro latindo pra cada carro.
+L: O cachorro é o melhor torcedor.
+
+## scene ptt_pedras | car
+L: Tá ouvindo as pedras, Thalita?
+C: Igual granizo na lata.
+L: Não machuca o carro?
+C: Machuca. Mas o protetor de cárter tá ali pra sofrer.
+L: Herói, o protetor de cárter.
+
+## scene ptt_floresta | car
+C: Entraram na floresta. Ficou mais escuro.
+L: E mais devagar?
+C: Não. Só mais assustador.
+L: Pra mim é a mesma coisa.
+
+## scene ptt_confianca | car
+L: Thalita, como alguém entra tão rápido numa curva que não enxerga?
+C: Você confia na nota. Confia no navegador.
+L: Totalmente?
+C: Totalmente. Ou nada. No meio tem a valeta.
+
+## scene ptt_decimo | car
+C: Agora cada décimo conta.
+L: Quanto é um décimo, Thalita? Em metros?
+C: Nessa velocidade? Três, quatro metros.
+L: O tamanho do meu carro!
+C: Seu carro é maior, Macério. É perua.
+
+## scene ptt_ritmo | car
+L: Eles acharam o ritmo, Thalita.
+C: Tá ouvindo? Freio, volante, acelerador. Freio, volante, acelerador.
+L: Igual valsa.
+C: Valsa na terra.
+L: Um, dois, três, esquerda!
+
+## scene ptt_olhos | car
+C: Macério, não tampa os olhos.
+L: Tô só ajeitando os óculos.
+C: Você não usa óculos.
+L: Então não tô mais tampando.
+
+## scene ptt_valetas | car
+L: O carro tá pulando nos sulcos.
+C: Os carros de antes cavaram. Agora tem que escolher.
+L: Dentro ou fora?
+C: Dentro é mais rápido, fora é mais seguro.
+L: E por onde eles vão?
+C: Por dentro. Óbvio.
+
+## scene ptt_turbo | car
+C: Ouviu esse chiado?
+L: Alguém abriu um refrigerante?
+C: É o turbo, Macério.
+L: Eu sabia. Tava te testando.
+
+## scene ptt_silencio | car
+C: Sabe o que dá mais medo dentro do carro?
+L: A valeta?
+C: O silêncio do navegador.
+L: Por quê?
+C: Porque quer dizer que ele se perdeu nas notas.
+L: Nossa. Isso é pior que a valeta.
+
+## scene ptt_rapido | fast
+L: Thalita, isso tá rápido!
+C: Muito rápido.
+L: Tão rápido que eu tenho medo de falar.
+C: Pela primeira vez na história.
+L: Tá, vou falar. Rápido!
+
+## scene ptt_verde | fast
+C: Parcial verde, Macério.
+L: Eu vi!
+C: Sabe o que é mais difícil depois de um parcial verde?
+L: O quê?
+C: Não começar a andar mais rápido ainda.
+L: Porque depois vem a valeta?
+C: Porque depois vem a valeta.
+
+## scene ptt_lider | fast
+L: O líder deve estar assistindo agora.
+C: E sem respirar.
+L: Um abraço pro líder!
+C: Que tome um copo d'água. Vai precisar.
+
+## scene ptt_calma | fast
+C: Calma. Calma.
+L: Você tá falando com eles ou comigo?
+C: Com você, Macério. Eles estão calmos.
+L: Eu também tô calmo!
+C: Você tá de pé.
+L: De tanta calma.
+
+## scene ptt_zica | fast
+L: Thalita, vou falar. Vai ser o novo melhor...
+C>: Não fala!
+L: Por quê?
+C: Vai dar zica! Nem uma palavra até a chegada.
+L: Tá. Mmm. Mmmm!
+C~: Isso é pior ainda.
+
+## scene ptt_risco | fast
+C: Eles estão arriscando, Macério. Dá pra ver.
+L: Demais?
+C: No limite. Bem no limite.
+L: E onde fica o limite?
+C: Logo antes da moita.
+
+## scene ptt_piscada | fast
+L: Quanto eles estão na frente, Thalita?
+C: Pouco. Mas na frente.
+L: Pouco quanto?
+C: Uma piscada.
+L: Então eu não pisco!
+
+## scene ptt_prudentes | slow
+C: Estão indo com cuidado, Macério.
+L: Cuidado demais?
+C: Talvez. Mas a chegada é de quem chega.
+L: Sábio.
+C: Velho. Mas sábio.
+
+## scene ptt_nao_e_o_dia | slow
+L: Não é o dia deles, Thalita.
+C: Acontece com todo mundo.
+L: Com você também?
+C: Eu tive um ano inteiro assim.
+L: Ai. E o que você fez?
+C: Comprei pneu novo. Ajudou.
+
+## scene ptt_aprendendo | slow
+C: Estão aprendendo a especial. Dá pra ver que estão olhando.
+L: Pra quê?
+C: Onde vira, onde tem o salto, onde dá pra cortar.
+L: Da próxima vez mais rápido?
+C: Da próxima vez muito mais rápido.
+
+## scene ptt_chegada | slow
+L: A chegada conta, Thalita?
+C: A chegada sempre conta.
+L: Mesmo em último?
+C: O último na chegada está na frente de todo mundo que não chegou.
+L: Isso consola bastante.
+
+## scene ptt_turismo | slow
+C: Dá pra ver que o navegador tem tempo de ler tudo.
+L: Até as placas?
+C: Até o nome das cidades.
+L~: Passeio turístico.
+
+## scene ptt_respira | crash
+L: Nossa, Thalita.
+C: Respira. Por eles e por você.
+L: Tô respirando.
+C: Não está. Está apertando o copo até quebrar.
+L: Quebra de emoção.
+
+## scene ptt_quanto | crash
+C: Isso custou caro, Macério.
+L: Quanto?
+C: Alguns segundos. Talvez mais.
+L: Dá pra recuperar?
+C: Nessa especial? Tem que querer muito. E ter sorte.
+
+## scene ptt_inteiro | crash
+L: O carro tá inteiro, Thalita?
+C: Tá andando. É o que importa.
+L: E o para-choque?
+C: Ficou na árvore. Lembrancinha pro público.
+
+## scene ptt_o_que_diz | crash
+C: Fico pensando no que o navegador está falando agora.
+L: Calma, calma, vamos embora?
+C: Mais pra: precisava ir tão rápido?
+L~: Igual minha sogra no carro.
+C: Macério!
+
+## scene ptt_curva_fome | crash
+L: Thalita, alguém já saiu nesse mesmo lugar antes?
+C: Dois. Essa curva tem fome.
+L: Então a culpa é da curva.
+C: Curva nunca tem culpa, Macério. Curva fica parada.
+
+## scene ptt_licao | crash
+C: Essa curva eles nunca mais esquecem.
+L: Vão anotar nas notas?
+C: Em vermelho. Com exclamação.
+L: Com três exclamações.
+
+## scene ptt_seguem | crash
+L: E seguem em frente!
+C: É assim que se faz. Sai, volta, segue.
+L: Igual na vida.
+C: Só que na vida não tem torcida pra te empurrar.
+L: Fala por você. No Carnaval me empurram o tempo todo.
+
+## scene ptt_depois_parcial | aftersplit
+C: Viu esse parcial?
+L: Vi. E não sei se comemoro.
+C: Por quê?
+L: Porque ainda falta metade da especial.
+C: Esperto. Comemora na chegada.
+
+## scene ptt_antes_parcial | nearsplit
+L: Vem aí o parcial, Thalita.
+C: Tô torcendo.
+L: Por quem?
+C: Pelo cronômetro. Que seja honesto.
+L&: Três, dois...
+C: Um!
+
+## scene ptt_depois_parcial2 | aftersplit
+L: E aí, o que você acha, Thalita?
+C: Bom. Podia ser melhor. Mas bom.
+L: Parece avaliação de pastel de feira.
+C: Pastel de feira sempre pode ser melhor.
+L: O meu não!
+
+## scene ptt_estudio_classif | studio
+C: Olha a classificação, Macério. Os cinco primeiros em um segundo.
+L: Em um segundo!
+C: Um segundo. Cinco duplas.
+L: Mais apertado que o metrô.
+C: Na hora do rush.
+
+## scene ptt_estudio_espera | studio
+L: Ninguém andando, Thalita.
+C: Boa hora pra um café.
+L: Já tomei.
+C: Então o segundo.
+L: O segundo também.
+C: Macério.
+
+## scene ptt_estudio_quem | studio
+C: Quem você acha que bate o melhor tempo hoje?
+L: Alguém que ainda não largou.
+C: Palpite corajoso.
+L: Palpite seguro. Não tem como errar.
+
+## scene ptt_estudio_setor | studio
+L: Thalita, qual setor é o mais difícil?
+C: O do meio.
+L: Você sempre fala o do meio.
+C: Porque é sempre o do meio. No começo você está descansado, no fim sabe que está acabando.
+L: E no meio?
+C: No meio você está sozinho com a estrada.
+
+## scene ptt_estudio_mapa | studio
+C: Olha o mapa. Essa estrada parece um cadarço.
+L: Um cadarço desamarrado.
+C: E embolado pelo gato.
+L: Seu gato também não obedece?
+C: Nenhum gato obedece, Macério.
+
+## scene ptt_estudio_pausa | studio
+L: Thalita, o que você faz nas pausas?
+C: Olho os parciais.
+L: E eu?
+C: Você come.
+L: Mas de forma profissional.
+
+## scene ptt_estudio_proximo | studio
+C: Dá pra sentir que alguém está se preparando.
+L: Como você sabe?
+C: Porque ficou tudo silencioso demais.
+L: A calmaria antes da tempestade!
+C: E antes dos seus gritos.
+
+## scene ptt_neve_carro | snow
+C: Na neve tudo demora mais, Macério.
+L: A freada?
+C: A freada, a curva, o pensamento.
+L: O pensamento também?
+C: Na neve dá tempo de perceber o tamanho do seu medo.
+
+## scene ptt_chuva_carro | rain
+L: A água tá escorrendo no para-brisa.
+C: O limpador não dá conta.
+L: Como eles enxergam?
+C: Um pouco enxergam. O resto o navegador fala.
+
+## scene ptt_noite_carro | night
+C: À noite os faróis decidem tudo, Macério.
+L: Igual lanterna no mato.
+C: Uma lanterna muito rápida.
+L: E muito forte.
+C: E muito cara.
+
+## scene ptt_neblina_carro | fog
+L: Na neblina não dá pra ver nem as árvores.
+C: Talvez seja melhor.
+L: Por quê?
+C: Se você não vê, não tem medo.
+L: Que filosofia assustadora, Thalita.
+
+## scene ptt_classico | classic
+L: Esse carro tem personalidade, Thalita!
+C: Escola antiga. Sem eletrônica, sem piedade.
+L: Igual meu primeiro Fusca.
+C: Seu Fusca pelo menos tinha aquecedor?
+L: Tinha. Se você soprasse forte.
+
+## scene ptt_grupo_b | groupb
+C: Grupo B, Macério. A loucura em estado puro.
+L: Quantos cavalos eles tinham?
+C: Demais. Muito demais.
+L: Quanto é demais?
+C: O suficiente pros pilotos rezarem antes de cada especial.
+
+## scene ptt_wrc | wrc
+L: Carro moderno, Thalita. Rápido feito foguete.
+C: E grudado no chão.
+L: Como assim?
+C: Aerodinâmica. Quanto mais rápido, mais ele cola.
+L: Igual eu na geladeira.
+
+## scene ptt_pequeno | rally4
+C: Carrinho de rali pequeno, mas quanta diversão.
+L: Pouco cavalo.
+C: Por isso tem que andar no cem por cento em tudo.
+L: Sem descanso?
+C: Nem um segundo. Cada tirada de pé é perdida pra sempre.
+
+## scene ptt_grecia | greece
+L: Grécia, Thalita! Pedra e calor.
+C: A Acrópole dos ralis. Os pneus choram.
+L: E os pilotos?
+C: Os pilotos suam.
+L: E o público?
+C: O público toma frappé na sombra.
+
+## scene ptt_suecia | sweden
+C: Suécia. Neve, gelo e paredes de neve.
+L: Dá pra se apoiar nelas, né?
+C: Dá. Chama apoiar na parede.
+L: Igual eu no boliche com as canaletas fechadas.
+C: Só que mais rápido. E sem sapato alugado.
+
+## scene ptt_gales | wales
+L: País de Gales. Floresta, lama e chuva.
+C: Sempre chuva.
+L: Sempre?
+C: Quando não chove, é porque vai chover.
+L: Igual São Paulo.
+C: Pelo menos aqui tem garoa com estilo.
+
+## scene ptt_monte | montecarlo
+C: Monte Carlo. Seco, molhado, gelo. Tudo numa especial.
+L: Qual pneu?
+C: Essa é a pergunta de um milhão.
+L: E se errarem?
+C: Aí vão muito devagar. Ou muito rápido. Na direção errada.
+
+## scene ptt_alsacia | alsace
+L: Alsácia, Thalita. Vinhedos!
+C: Estradas estreitas entre as videiras.
+L: Dava pra provar um vinho no caminho.
+C: Na especial não, Macério.
+L: Depois da especial!
+C: Depois da especial. Talvez.
+
+## scene ptt_portugal | portugal
+C: Portugal. Aqui o público fica na estrada.
+L: Na estrada?
+C: Saem no último segundo.
+L: Coragem ou loucura?
+C: Amor pelo rali.
+L: E a gente fala a mesma língua. Quase.
+
+## scene ptt_quenia | kenya
+L: Quênia, Thalita! Safári!
+C: Poeira, pedra, zebra na beira da pista.
+L: Zebra?
+C: Torcedor listrado, Macério. Muito rápido.
+L~: A melhor torcida do mundo.
+
+## scene ptt_corsega | corsica
+C: Córsega. Dez mil curvas.
+L: Alguém contou?
+C: Com certeza. E errou lá pela cinco mil.
+L: E recomeçou?
+C: E virou narrador de rali.
+
+## scene ptt_mexico | mexico
+L: México. Lá no alto da montanha.
+C: Os motores sem ar.
+L: Eu também fico sem ar no terceiro andar.
+C: Macério, você mora no térreo.
+L: Justamente.
+
+## scene ptt_chile | chile
+C: Chile. Terra rápida e o oceano no fundo.
+L: Que vista.
+C: Que ninguém no carro vê.
+L: Que pena.
+C: Pra isso tem o helicóptero. Pra gente.
+
+## scene ptt_espanha | spain
+L: Espanha. Asfalto liso que nem mesa de sinuca.
+C: Mas terra nas curvas. Eles cortam e puxam pedra pra estrada.
+L: Então quem passa depois sofre mais.
+C: Tem cascalho embaixo da roda. Igual bolinha de gude.
+
+## scene ptt_alemanha | germany
+C: Alemanha. Vinhedos e um campo militar.
+L: Baumholder!
+C: Pistas de concreto. E blocos de concreto enormes nas curvas.
+L: Prefiro não testar se são duros.
+C: São. Todo mundo testou.
+
+## scene ptt_italia | italy
+L: Itália, Thalita! Massa, montanha, rali.
+C: Nessa ordem?
+L: Primeiro a massa. Sem massa não tem energia.
+C: Os pilotos comem macarrão antes da largada, sabia?
+L: Eu sabia! Então eu tô pronto pra largar.

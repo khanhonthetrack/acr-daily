@@ -52,9 +52,9 @@ C: Tak mówią. Bo to prawda.
 
 ## scene the_engine_note | car
 L: Słyszysz ten silnik, Zosiu?
-C: Na ograniczniku obrotów przed każdą zmianą biegu.
+C: Odcinka przed każdą zmianą biegu.
 L: To dobrze?
-C: To odważne. Silnik może się nie zgadzać.
+C: Odważnie. Silnik może mieć inne zdanie.
 
 ## scene gear_count | car
 L: Ile zmian biegów na takim odcinku, Zosiu?
@@ -203,13 +203,13 @@ C: Szybcy zaczynali wolniej niż to, obiecuję.
 L: To pocieszające!
 
 ## scene on_a_flyer | fast
-L: Lecą jak burza, Zosiu!
+L: Ale oni lecą, Zosiu!
 C: Patrz na międzyczasy. Wszystko zielone.
 L: Utrzymają to?
 C: Jeśli zachowają spokój. Duże jeśli.
 
 ## scene new_benchmark | fast
-C: To może być nowy punkt odniesienia, Marku.
+C: Z tego może być nowy wzorzec, Marku.
 L: Nie mów tego na głos!
 C: Dlaczego?
 L: Zapeszysz!
@@ -235,9 +235,9 @@ L: Przepraszam, liderze!
 
 ## scene risk_reward | fast
 L: Ryzykują, Zosiu?
-C: Z wyrachowaniem.
+C: Z głową. Skalkulowane.
 L: Jaka to różnica?
-C: Wyrachowane ryzyko się przeżywa.
+C: Skalkulowane ryzyko się przeżywa.
 
 ## scene cold_sweat | crash
 L: Musiał ich oblać zimny pot, Zosiu.
@@ -252,10 +252,10 @@ L: Nawet z krzywym autem?
 C: Zwłaszcza z krzywym autem.
 
 ## scene mechanics_tonight | crash
-C: Mechanicy będą mieli wesoły wieczór.
+C: Mechanicy będą mieli dziś wesoły wieczór.
 L: Pizza i klucze!
 C: I bardzo długa lista.
-L: Zaczynająca się od „wszystko”.
+L: Która zaczyna się od słowa „wszystko”.
 
 ## scene lessons_learnt | crash
 L: Czego się z tego nauczą, Zosiu?
@@ -289,7 +289,7 @@ C: Pół sekundy obejmuje pięć miejsc.
 L: Pół sekundy! To jeden zakręt!
 
 ## scene who_next | studio
-L: Kto następny na odcinku, jak myślisz, Zosiu?
+L: Jak myślisz, Zosiu, kto następny?
 C: Ktoś odważny, mam nadzieję.
 L: I szybki!
 C: Najpierw odważny. Szybkość przyjdzie.

@@ -1,204 +1,205 @@
-# Tempo: każdy pomiar czasu wobec dzisiejszego lidera, zmieniająca się strata i zwycięstwo w zasięgu.
+# Tempo: każdy międzyczas wobec dzisiejszego lidera, zmieniająca się strata i zwycięstwo w zasięgu.
+# (5 XII 2026: przepisane po polsku, krócej i naturalniej)
 
 ## split_fastest_big | lead | peak
-Najszybciej na pomiarze, i to wyraźnie!
-Wow! Zielono na pomiarze, daleko przed najlepszym czasem!
+Najszybciej na międzyczasie, i to wyraźnie!
+Ooo! Zielony międzyczas, daleko przed najlepszym!
 Ogromna przewaga na pomiarze!
-Przed liderem na pomiarze, i to wyraźnie! To może być coś wyjątkowego!
-Spójrzcie na ten pomiar! Daleko przed najlepszym czasem!
-Ogromna przewaga! Skąd to się wzięło?
-Zielono, zielono, zielono! Duży zysk na pomiarze!
-Potworny pomiar! Sekundy przewagi nad liderem!
-Co za pomiar! Szybciej niż ktokolwiek dzisiaj!
-Sekundy przewagi! Czy to przejazd dnia?
-Spójrzcie na zegar! Ogromny zysk!
-Zdecydowanie najszybciej na pomiarze! Sensacja!
-Duża zielona liczba na pomiarze! Wow!
-Znakomicie! Sekundy przed najlepszym czasem!
+Wyraźnie przed liderem! Z tego może być coś wielkiego!
+Patrzcie na ten międzyczas! Daleko przed wszystkimi!
+Ogromna przewaga! Skąd oni to wzięli?
+Zielono, zielono, zielono! Duży zysk!
+Potężny międzyczas! Sekundy przed liderem!
+Ależ międzyczas! Nikt dziś tak nie jechał!
+Sekundy przewagi! Czyżby przejazd dnia?
+Patrzcie na zegar! Ogromny zysk!
+Zdecydowanie najszybciej na międzyczasie! Rewelacja!
+Wielka zielona liczba na ekranie! Wow!
+Kapitalnie! Sekundy przed najlepszym czasem!
 
 ## split_fastest_small | lead | high
-Minimalnie z przodu na pomiarze! Najszybciej do tej pory!
-Zielono na pomiarze! Setne przed najlepszym!
-Z przodu na pomiarze, ledwo, ale się liczy!
-Odrobinę szybciej! Robi się poważnie!
+Minimalnie z przodu! Najszybciej do tej pory!
+Zielony międzyczas! Setne przed najlepszym!
+Z przodu, ledwo, ale się liczy!
+Odrobinę szybciej! Robi się ciekawie!
 Tuż z przodu! Pięknie!
-Najszybciej na pomiarze, o włos!
-Z przodu! Kilka dziesiątych, ale zielono!
-Z nosem z przodu na pomiarze!
-Ociupinę szybciej! Gra się toczy!
-Ułamek przewagi! Ciasno, ciasno, ciasno!
-Zielono na pomiarze, z najmniejszą przewagą!
-Kilka dziesiątych przewagi. To prawdziwy przejazd!
-Najszybciej na pomiarze, ale ekstremalnie blisko!
-Z przodu! Lider powinien się martwić!
+Najszybciej na międzyczasie, o włos!
+Z przodu! Parę dziesiątych, ale zielono!
+Z nosem z przodu!
+Ociupinę szybciej! Gramy dalej!
+Ułamek przewagi! Ciasno jak w tramwaju!
+Zielono, choć z najmniejszą przewagą!
+Kilka dziesiątych przewagi. To jest prawdziwy przejazd!
+Najszybciej, ale bardzo, bardzo blisko!
+Z przodu! Lider może zacząć się martwić!
 Zielono! Teraz liczy się każda dziesiąta!
-Z przodu o włos. Utrzyma się?
+Z przodu o włos. Utrzymają to?
 
 ## split_close | lead | high
-Tuż z tyłu na pomiarze! Bardzo blisko!
+Tuż za liderem! Bardzo blisko!
 Ułamek wolniej, ale jest ciasno!
-Tylko kilka dziesiątych straty. Wciąż w grze!
+Raptem kilka dziesiątych straty. Wciąż w grze!
 Tuż za liderem! Minimalne różnice!
-Czerwono na pomiarze, ale ledwo!
-Dziesiąte straty. To prawdziwa walka!
-Boleśnie blisko! Tuż z tyłu!
+Czerwono, ale tylko trochę!
+Dziesiąte części sekundy. Jest walka!
+Boleśnie blisko!
 Włos straty! Wszystko jeszcze możliwe!
-Mniej niż sekunda! Wciąż bardzo żywe!
+Niecała sekunda! To jeszcze żyje!
 Tak blisko! Ułamki!
-Prawie nic! To może pójść w obie strony!
+Prawie nic! Może pójść w obie strony!
 Tylko dziesiąte straty! Teraz cisnąć!
-Prawie zielono na pomiarze! Bardzo blisko!
-Łeb w łeb, tuż z tyłu!
+Prawie zielono! Bardzo blisko!
+Łeb w łeb!
 
 ## split_down_small | lead | normal
-Sekunda, dwie straty na pomiarze.
+Sekunda, dwie straty.
 Z tyłu, ale niewiele.
 Dwie sekundy straty. Jest co robić.
 Lekko z tyłu. Tempo wciąż przyzwoite.
-Czerwono na pomiarze, ale to porządny przejazd.
-Trochę straconego czasu. Odrobią?
-Z tyłu, ale nic dramatycznego.
-Około dwóch sekund straty. Wcale nieźle.
+Czerwono, ale to porządny przejazd.
+Trochę czasu uciekło. Odrobią?
+Z tyłu, ale bez dramatu.
+Jakieś dwie sekundy straty. Wcale nieźle.
 Lekko z tyłu. Czas sięgnąć po rezerwy.
-Mała różnica. Będą chcieli ją odrobić.
-Dwie sekundy straty. Cisnąć dalej!
+Mała strata. Będą chcieli ją odrobić.
+Dwie sekundy straty. Dawaj, dalej!
 Mała strata. Wciąż w grze.
 
 ## split_down_med | lead | normal
-Kilka sekund straty na pomiarze.
-Stracony czas. Już kilka sekund.
-Z tyłu na pomiarze. To spory kawałek czasu.
-Kilka sekund straty. Ucieka.
-Czerwono, a strata jest spora.
+Kilka sekund straty.
+Czas ucieka. To już kilka sekund.
+Z tyłu, i to spory kawałek.
+Kilka sekund straty. Odjeżdża.
+Czerwono, a strata spora.
 Garść sekund straty.
 Z tyłu, i strata rośnie.
-Żeby to odrobić, potrzeba czegoś wyjątkowego.
-Nie do końca przejazd, na jaki liczyli.
+Żeby to odrobić, trzeba czegoś wyjątkowego.
+Chyba nie tak to sobie zaplanowali.
 Kilka sekund straty. Ciężko.
-Czas lidera wydaje się bezpieczny.
+Czas lidera wygląda na bezpieczny.
 Równo, ale bez fajerwerków.
-Może to nie ich dzień?
+Może to po prostu nie ich dzień?
 Teraz potrzebny jest duży atak.
 
 ## split_down_big | lead | normal
-Duża strata na pomiarze.
+Duża strata na międzyczasie.
 Daleko z tyłu. To dużo czasu.
-Niestety daleko na pomiarze.
+Niestety daleko.
 Mnóstwo straconego czasu.
 Daleko z tyłu. Coś jest nie tak.
-Dziesięć sekund albo więcej. To dużo.
-Pomiar nie jest dobry. Dużo czasu poszło.
+Dziesięć sekund, albo i więcej. Dużo.
+Kiepski międzyczas. Sporo czasu poszło.
 Ciężka strata.
-Trudny dzień w biurze.
+Ciężki dzień w pracy.
 Zwycięstwo odjechało, ale jedziemy dalej.
 Teraz po prostu dowieźć auto do mety.
 Dużo czerwieni na ekranie.
-Coś musiało się wydarzyć.
+Coś tam musiało się wydarzyć.
 
 ## split_down_huge | lead | calm
-Ogromna strata na pomiarze.
+Ogromna strata.
 Bardzo, bardzo daleko. Coś poszło nie tak.
-Ogromna strata czasu. Teraz tylko skończyć odcinek.
-Ten pomiar jest o kilometry. Zupełnie nie ich dzień.
-Ogromna strata. Teraz ograniczanie szkód.
-Ten pomiar opowiada o bardzo trudnym przejeździe.
-Ogromna strata, ale dojechanie to już coś.
-Daleko z tyłu. Dowieźcie auto w całości.
+Ogromna strata czasu. Teraz już tylko dojechać.
+Ten międzyczas mówi wszystko. Zupełnie nie ich dzień.
+Ogromna strata. Teraz ratowanie, co się da.
+Ten międzyczas to opowieść o bardzo trudnym przejeździe.
+Ogromna strata, ale dojechać to też coś.
+Daleko z tyłu. Byle auto całe.
 
 ## pace_p1 | colour | high
 To jest tempo zwycięzcy.
-W tym tempie byliby na czele!
-To dałoby dziś pierwsze miejsce!
-To czas na szczyt tabeli.
-Jeśli to utrzymają, będzie nowy najlepszy czas.
-Tempo lidera. Utrzyma się?
-W drodze po pierwsze miejsce! Znakomicie!
-To tempo zwycięzcy.
+W tym tempie byliby na prowadzeniu!
+To by dało dziś pierwsze miejsce!
+To jest czas na szczyt tabeli.
+Jak to utrzymają, będzie nowy najlepszy czas.
+Tempo lidera. Utrzymają?
+Jadą po pierwsze miejsce! Znakomicie!
+Jadą po wygraną.
 Zwycięski czas, jeśli zostaną na drodze.
-Tempo pierwszego miejsca. Lider musi się denerwować.
+Tempo na jedynkę. Lider musi się denerwować.
 
 ## pace_podium | colour | normal
 To byłby czas na podium.
-W drodze do pierwszej trójki.
-To tempo dałoby podium.
-Tempo pierwszej trójki. Bardzo dobrze.
-Przejazd godny podium do tej pory.
+Jadą po pierwszą trójkę.
 W tym tempie jest podium.
+Tempo pierwszej trójki. Bardzo dobrze.
+Na razie to przejazd na podium.
+Jak tak dalej, będzie podium.
 Tempo na podium! Bardzo ładnie.
 
 ## pace_top5 | colour | normal
 To tempo pierwszej piątki.
-W drodze do pierwszej piątki.
-To byłby czas w pierwszej piątce.
-Pierwsza piątka w tym tempie. Solidnie.
-Na razie w pierwszej piątce.
-Szykuje się pierwsza piątka. Bardzo przyzwoicie.
+Jadą po pierwszą piątkę.
+To byłby czas w piątce.
+W tym tempie piątka. Solidnie.
+Na razie pierwsza piątka.
+Szykuje się piątka. Bardzo przyzwoicie.
 
 ## pace_top10 | colour | normal
 To tempo pierwszej dziesiątki.
-W drodze do pierwszej dziesiątki.
+Jadą po dziesiątkę.
 To byłby czas w pierwszej dziesiątce.
-Pierwsza dziesiątka w tym tempie. Przyzwoicie.
-Na razie w pierwszej dziesiątce.
-Tempo pierwszej dziesiątki. Wcale nieźle.
+W tym tempie dziesiątka. Przyzwoicie.
+Na razie w dziesiątce.
+Tempo dziesiątki. Wcale nieźle.
 
 ## pace_back | colour | calm
-Niestety poza tempem pierwszej dziesiątki.
+Niestety poza dziesiątką.
 Na razie poza pierwszą dziesiątką.
-Dziś nie do końca tempo pierwszej dziesiątki.
-To tempo daje miejsce dalej w klasyfikacji.
-Tempo środka stawki, powiedziałabym.
-Poza dziesiątką, ale dojechanie zawsze się opłaca.
-Dziś nie najszybciej, ale to przejazd, z którego można być dumnym.
+Dziś to nie jest tempo na dziesiątkę.
+W tym tempie będzie dalsze miejsce.
+Środek stawki, powiedziałabym.
+Poza dziesiątką, ale dojechać zawsze warto.
+Dziś nie najszybciej, ale wstydu nie ma.
 
 ## gaining | lead | high
-Teraz znajdują czas!
+Teraz zyskują!
 Strata maleje!
-Odrabiają czas! Spójrzcie na to!
+Odrabiają! Patrzcie!
 Zbliżają się do tempa lidera!
 Coraz szybciej! Strata topnieje!
-Zyskany czas na tym fragmencie!
+Na tym fragmencie zyskali!
 Mocny fragment. Czas wraca!
-Strata się sypie!
+Strata leci w dół!
 Złapali rytm! Podgryzają najlepszy czas!
-Duże zyski tutaj!
-Wracają! Znakomicie!
-Szybciej niż lider na tym fragmencie!
-Krok po kroku odrabiają czas!
-Teraz są rozpędzeni!
+Tutaj duży zysk!
+Wracają do gry! Znakomicie!
+Szybciej niż lider na tym kawałku!
+Krok po kroku odrabiają!
+Teraz się rozpędzili!
 Pościg trwa!
 Polują na czas lidera!
 
 ## losing | lead | normal
-Stracony czas na tym fragmencie.
+Na tym fragmencie stracili.
 Strata rośnie.
-Kosztowny fragment. Czas ucieka.
-Wolniej tutaj, strata się otwiera.
-Tracą teraz czas.
-Nie tak szybko tutaj. To kosztuje.
+Drogi fragment. Czas ucieka.
+Tu wolniej, strata się powiększa.
+Teraz tracą.
+Tu nie tak szybko. To kosztuje.
 Czas się wymyka.
-Strata do najlepszego rośnie.
-Trudny fragment. Stracony czas.
+Do najlepszego coraz dalej.
+Trudny kawałek. Stracony czas.
 Tracą grunt.
 Lider był tu dużo szybszy.
 Strata powoli rośnie.
-Nie najlepszy fragment. Różnica się powiększa.
+Nie najlepszy fragment. Różnica rośnie.
 Coraz więcej do odrobienia.
 
 ## on_for_win | lead | peak
 Jadą po najlepszy czas!
 To może być nowy najlepszy czas!
-Wciąż przed najlepszym, pod koniec odcinka! To możliwe!
-W drodze po zwycięstwo! Tylko zostać na drodze!
-Najlepszy czas dnia jest możliwy! Dawaj!
-W drodze na szczyt klasyfikacji!
+Wciąż przed najlepszym, a to już końcówka! To możliwe!
+Jadą po zwycięstwo! Tylko zostać na drodze!
+Najlepszy czas dnia jest w zasięgu! Dawaj!
+Jadą na szczyt tabeli!
 To wygląda na nowy wzorzec!
 Wciąż zielono, a meta coraz bliżej!
 Czas lidera jest poważnie zagrożony!
-Utrzyma się? To zwycięski przejazd!
+Utrzymają to? To jest zwycięski przejazd!
 Szybciej niż wszyscy dzisiaj, i już niedaleko!
-W drodze po pierwsze miejsce! Nie odpuszczać!
-Potworny przejazd! W drodze po najlepszy czas!
-Wciąż szybciej niż najlepszy! Nerwy na wodzy!
-Klasyfikacja zaraz się zmieni, chyba!
-Lecą! Nowy najlepszy czas nadchodzi!
+Jadą po pierwsze miejsce! Nie odpuszczać!
+Potężny przejazd! Idą po najlepszy czas!
+Wciąż szybciej niż najlepszy! Spokojnie, spokojnie!
+Tabela zaraz się zmieni, chyba!
+Lecą! Idzie nowy najlepszy czas!
