@@ -178,6 +178,18 @@ class RadioPick(unittest.TestCase):
         r.told.add((12, 4))
         self.assertIsNone(r.pick(bank, None))
 
+    def test_another_driver_before_the_same_one_again(self):
+        # (joi's answer on daily 1, then theirs on daily 2 seven minutes later: the Spanish TV watch, 5 Dec 2026)
+        from acr_daily import tvshow
+        r = tvshow.Reporter()
+        r.live = {'answers': [dict(id=21, steamId='5', name='joi', q=None, a=None, updated=9, ms=1, voice=5),
+                              dict(id=22, steamId='6', name='kei', q=None, a=None, updated=8, ms=1, voice=6)]}
+        r.radio = {5: ('r5.wav', 4000), 6: ('r6.wav', 4000)}
+        bank = commentator.Bank('xx', folder='.')
+        r.heard['joi'] = 100.0
+        self.assertEqual(r.pick(bank, 400.0)['name'], 'kei')
+        self.assertEqual(r.pick(bank, 100.0 + tvshow.SAME_DRIVER_S + 1)['name'], 'joi')
+
     def test_played_again_after_a_while(self):
         from acr_daily import tvshow
         r = self.reporter()

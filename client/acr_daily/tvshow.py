@@ -676,7 +676,8 @@ POLL_SHOW_S = 15.0              # ...shown this long
 MINE_WITHIN_S = 600.0           # a driver's own voice message played back on TV if they come within this of sending it
 MINE_AFTER_S = 20.0             # ...this long into the coverage (after the welcome)
 RECALL_OLD_S = 1200.0          # a team radio sent longer ago than this is recalled ("for those just joining us"), not news
-RADIO_AGAIN_S = 900.0          # a driver's team radio played again (no new answer to tell) at most this often
+SAME_DRIVER_S = 600.0          # a driver the reporter told about: others first this long
+RADIO_AGAIN_S = 900.0         # a driver's team radio played again (no new answer to tell) at most this often
 # (French recast as English's three, 2 Dec 2026; the others their own reporter: record.REPORTER)
 REPORTER_NAMES = {'en': 'Jimmie', 'fr': 'Jimmie', 'it': 'Elsa', 'ja': '葵', 'de': 'Katja', 'es': 'Elvira',
                   'pt': 'Francisca', 'zh': '晓晓', 'pl': 'Agnieszka', 'hu': 'Emma'}
@@ -689,6 +690,7 @@ class Reporter:
         self.asked_at = -1e9
         self.next_report = None
         self.told = set()          # answers told already: (id, updated)
+        self.heard = {}            # a driver's name (lower case) -> when the reporter last told about them
         self.busy = False
         self.now = None            # the report on screen: the answer told ({name, ms, q, a, ...}), with 'until'
         self.poll_at = -1e9        # the poll's window last shown
@@ -750,6 +752,7 @@ class Reporter:
         p = self.live.get('poll') or {}
         if p.get('n', 0) >= 2 and now - self.poll_at >= POLL_SHOW_GAP_S and now - show.since > 45.0 and \
                 director.clip is None and self.now is None and booth is not None and not booth.speaking(now) and \
+                not any(p.get('chain') for p in booth.pending) and \
                 not booth.studio_talk(now) and \
                 not _menus(a):                 # (the game's own menus: nothing drawn, the poll said with no poll)
             self.poll_at, self.poll_until = now, now + POLL_SHOW_S
@@ -873,6 +876,11 @@ class Reporter:
         fresh = [x for x in answers if (x.get('id'), x.get('updated')) not in self.told and
                  ((x.get('q') is not None and x.get('a') is not None and bank.has(rep_event(x['q'], x['a']))) or
                   ready(x))]
+        # (not the same driver again soon, their answer on the other daily: "joi" at 01:29 then 01:36, the Spanish TV
+        # watch of 5 Dec 2026; those heard from lately last)
+        heard = getattr(self, 'heard', {})
+        fresh.sort(key=lambda x: now is not None and
+                   now - heard.get((x.get('name') or '').strip().lower(), -1e9) < SAME_DRIVER_S)
         radio = [x for x in fresh if ready(x)]              # (a team radio ready: those first)
         done = [x for x in fresh if x.get('ms')]
         x = (radio or done or fresh or [None])[0]
@@ -900,6 +908,7 @@ class Reporter:
         x = self.pick(bank, now) if bank is not None else None
         if x is None:
             return False
+        self.heard[(x.get('name') or '').strip().lower()] = now
         hers = pick_line(self._lines(bank, rep_event(x['q'], x['a'])), booth.history, booth.rnd) \
             if x.get('q') is not None and x.get('a') is not None else None
         # their voice message as team radio (the user, 1 Dec 2026: "the recording can be played (and introduced by

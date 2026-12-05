@@ -2627,6 +2627,7 @@ def tick(ig, now=None):
         # page was called in that moment and said over the replay, the TV watch of 3 Dec 2026)
         b.replay = True
         b._clip_on = True
+        b._clip_name = (clip.name if clip is not None else getattr(r, 'name', '')) or ''
         b.step(now, o['volume'])
         return
     if getattr(b, '_clip_on', False):                    # (back from TV's replay, ended inside director.tick above: the
@@ -2639,7 +2640,10 @@ def tick(ig, now=None):
                 c[k].clear()
         b.pending = [p for p in b.pending if p['event'] not in ('retired', 'switch_car')]
         b._clip_over_at = now                            # (the live car seen again soon after: not "another car", look)
-        if view.get('car') and b.rnd.random() < NAME_AFTER_REPLAY_P:   # ("Over to Kalle now.")
+        # ("Over to Kalle now."; not after a replay of Kalle's own car: "Pasamos a Ochi344" back on Ochi344, the Spanish
+        # TV watch of 5 Dec 2026)
+        if view.get('car') and (view['car'].get('name') or '') != getattr(b, '_clip_name', '') and \
+                b.rnd.random() < NAME_AFTER_REPLAY_P:
             b._say_name(view['car'], 'join', now, prio=4, gap=30.0)
     b.replay = r is not None
     if r is not None and not _replay_plays(b, r, now):
