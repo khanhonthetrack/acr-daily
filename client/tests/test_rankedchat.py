@@ -91,8 +91,11 @@ class OnStage(unittest.TestCase):
         node = ig_chat.overlay(ig)
         self.assertNotIn('line 19', str(node))
         self.assertIn('3 newer below', str(node))
-        ig.app.s['rankedChat'] = False                  # (off in SETTINGS)
-        self.assertIsNone(ig_chat.overlay(ig))
+        ig.app.s['rankedChat'] = False                  # (off in SETTINGS: its TURN ON button alone, no lines)
+        node = ig_chat.overlay(ig)
+        self.assertEqual(check(node), [])
+        self.assertIn("'chat:on'", str(node))
+        self.assertNotIn('line', str(node))
         ig.app.s['rankedChat'] = True
         ig.app.lr_data[('rally2', 1000)]['phase'] = 'over'
         self.assertIsNone(ig_chat.overlay(ig))          # (the session over: no chat on the stage)
@@ -117,7 +120,13 @@ class OnStage(unittest.TestCase):
         with mock.patch('acr_daily.settings.save'):
             ig_chat.key(ig, 'off')
         self.assertFalse(rankedchat.on(ig.app))
-        self.assertIsNone(ig_chat.overlay(ig))
+        node = str(ig_chat.overlay(ig))                 # (off: TURN ON where it was, the user 6 Dec 2026)
+        self.assertIn("'chat:on'", node)
+        self.assertNotIn("'chat:off'", node)
+        with mock.patch('acr_daily.settings.save'):
+            ig_chat.key(ig, 'on')
+        self.assertTrue(rankedchat.on(ig.app))
+        self.assertIn("'chat:off'", str(ig_chat.overlay(ig)))
 
     def test_with_watch_s_broadcast(self):
         """Watching meanwhile: the chat lower and shorter; with the broadcast, each layer across the whole screen (a

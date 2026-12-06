@@ -460,7 +460,8 @@ class InGameApp:
                 except Exception as e:
                     from . import waiting
                     waiting.note('copilot overlay: %r' % (e,))
-        self._chat_on_stage = chat is not None
+        from . import rankedchat                  # (off: only its TURN ON button shown, T writes nothing)
+        self._chat_on_stage = chat is not None and rankedchat.on(self.app)
         # the post-race interview over the stage after the finish (the results screen; an event's next stage before its
         # start): the user, 1 Dec 2026, "Design such a window also in the results menu"
         quiz = None

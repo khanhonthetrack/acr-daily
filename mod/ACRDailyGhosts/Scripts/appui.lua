@@ -1608,6 +1608,8 @@ function M.tick(t)
             elseif hit and b.id == "chat:off" then
                 if chatbox then pcall(chat_close, t) end
                 tell("chatkey", "off")
+            elseif hit and b.id == "chat:on" then        -- (its TURN ON, left where it was: 6 Dec 2026)
+                tell("chatkey", "on")
             end
             if p and not b.pressed and b.id == "chat:open" and chat_on and not chatbox and not rawget(_G, "ACRDAILY_TYPING") then
                 pcall(chat_open, t)
@@ -1616,6 +1618,9 @@ function M.tick(t)
             if p and not b.pressed and b.id == "chat:off" then
                 if chatbox then pcall(chat_close, t) end
                 tell("chatkey", "off")
+            end
+            if p and not b.pressed and b.id == "chat:on" then
+                tell("chatkey", "on")
             end
             b.pressed = p
         end
