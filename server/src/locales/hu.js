@@ -155,8 +155,8 @@ export default {
  "Up": "Fel",
  "Down": "Le",
  "world ranking": "világranglistát",
- "{0} rated races. Both dailies and cup matches count; a DNF counts as last. See the {1}.": [
-  "{0} értékelt verseny. A napi szakaszok és a kupameccsek is számítanak; a DNF utolsó helynek számít. Lásd a {1}."
+ "{0} rated races. Only the two dailies count; a DNF counts as last. See the {1}.": [
+  "{0} értékelt verseny. Csak a két napi szakasz számít; a DNF utolsó helynek számít. Lásd a {1}."
  ],
  "Dailies driven": "Levezetett napi szakaszok",
  "{0} finished": "{0} befejezve",
@@ -222,7 +222,7 @@ export default {
  "that picture could not be read": "ezt a képet nem sikerült beolvasni",
  "that file is not a picture": "ez a fájl nem kép",
  "World ranking": "Világranglista",
- "Everyone starts at {0}, dailies and cup matches count, and it never resets. Beating higher-rated drivers gains more; a DNF counts as last. Updated after each day ends.": "Mindenki {0}-ról indul, a napi szakaszok és a kupameccsek számítanak, és soha nem nullázódik. Magasabb értékszámú versenyzők legyőzése többet ér; a DNF utolsó helynek számít. Minden nap végén frissül.",
+ "Everyone starts at {0}, only the two dailies count, and it never resets. Beating higher-rated drivers gains more; a DNF counts as last. Updated after each day ends.": "Mindenki {0}-ról indul, csak a két napi szakasz számít, és soha nem nullázódik. Magasabb értékszámú versenyzők legyőzése többet ér; a DNF utolsó helynek számít. Minden nap végén frissül.",
  "All countries": "Minden ország",
  "The rating isn't on yet. Everyone will start at {0}.": "Az értékszám még nincs bekapcsolva. Mindenki {0}-ról fog indulni.",
  "Me: #{0} · {1}": "Én: #{0} · {1}",
@@ -338,7 +338,7 @@ export default {
  "Anyone can run a cup and decide how the pot is shared: a % for each place, down the bracket. <b>Official</b> cups are ours: prize credits on top, sometimes new stages each round, and posts on {0}.": "Bárki rendezhet kupát, és eldöntheti, hogyan oszlik el a kassza: egy százalék minden helyezésnek, lefelé az ágrajzon. A <b>hivatalos</b> kupák a mieink: plusz díjkreditek, néha minden fordulóban új szakaszok, és bejegyzések itt: {0}.",
  "LEAGUES": "LIGÁK",
  "Clubs that run their own multi-stage rallies and championships. Anyone can start one, public or invite-only. Free, no credits.": "Klubok, amelyek saját többszakaszos ralikat és bajnokságokat rendeznek. Bárki indíthat egyet, nyilvánosat vagy csak meghívással elérhetőt. Ingyenes, kreditek nélkül.",
- "Everyone starts at {0}. Dailies and cup matches count. Beating higher-rated drivers gains more; a DNF counts as last. It never resets. Dailies are rated after the day ends. See the {1}.": "Mindenki {0}-ról indul. A napi szakaszok és a kupameccsek számítanak. Magasabb értékszámú versenyzők legyőzése többet ér; a DNF utolsó helynek számít. Soha nem nullázódik. A napi szakaszokat a nap vége után értékeljük. Lásd a {1}.",
+ "Everyone starts at {0}. Only the two dailies count. Beating higher-rated drivers gains more; a DNF counts as last. It never resets. Dailies are rated after the day ends. See the {1}.": "Mindenki {0}-ról indul. Csak a két napi szakasz számít. Magasabb értékszámú versenyzők legyőzése többet ér; a DNF utolsó helynek számít. Soha nem nullázódik. A napi szakaszokat a nap vége után értékeljük. Lásd a {1}.",
  "Your page and teams": "Az oldalad és a csapatok",
  "Every driver has a page ({0}) with their rating, results, stats and achievements. On yours you can set a name (one change a week), a picture, your flag and a team. A team's coloured tag shows next to its drivers' names ({1}).": "Minden versenyzőnek van oldala ({0}) az értékszámával, eredményeivel, statisztikáival és teljesítményeivel. A sajátodon beállíthatsz nevet (hetente egy változtatás), képet, zászlót és csapatot. A csapat színes rövidítése a versenyzői neve mellett látszik ({1}).",
  "yours": "a tiéd",

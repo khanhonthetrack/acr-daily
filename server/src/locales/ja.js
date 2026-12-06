@@ -155,8 +155,8 @@ export default {
  "Up": "上昇",
  "Down": "下降",
  "world ranking": "世界ランキング",
- "{0} rated races. Both dailies and cup matches count; a DNF counts as last. See the {1}.": [
-  "レーティング対象のレース {0} 回。デイリーとカップの試合が対象で、DNF は最下位扱いです。詳しくは{1}を参照。"
+ "{0} rated races. Only the two dailies count; a DNF counts as last. See the {1}.": [
+  "レーティング対象のレース {0} 回。対象は2つのデイリーのみで、DNF は最下位扱いです。詳しくは{1}を参照。"
  ],
  "Dailies driven": "走ったデイリー",
  "{0} finished": "{0} 回完走",
@@ -222,7 +222,7 @@ export default {
  "that picture could not be read": "その写真を読み込めませんでした",
  "that file is not a picture": "そのファイルは画像ではありません",
  "World ranking": "世界ランキング",
- "Everyone starts at {0}, dailies and cup matches count, and it never resets. Beating higher-rated drivers gains more; a DNF counts as last. Updated after each day ends.": "全員 {0} からスタートし、デイリーとカップの試合が対象で、リセットされることはありません。レーティングの高いドライバーに勝つほど多く上がり、DNF は最下位扱いです。毎日の終了後に更新されます。",
+ "Everyone starts at {0}, only the two dailies count, and it never resets. Beating higher-rated drivers gains more; a DNF counts as last. Updated after each day ends.": "全員 {0} からスタートし、対象は2つのデイリーのみで、リセットされることはありません。レーティングの高いドライバーに勝つほど多く上がり、DNF は最下位扱いです。毎日の終了後に更新されます。",
  "All countries": "すべての国",
  "The rating isn't on yet. Everyone will start at {0}.": "レーティングはまだ有効になっていません。全員 {0} からスタートします。",
  "Me: #{0} · {1}": "自分: {0} 位 · {1}",
@@ -338,7 +338,7 @@ export default {
  "Anyone can run a cup and decide how the pot is shared: a % for each place, down the bracket. <b>Official</b> cups are ours: prize credits on top, sometimes new stages each round, and posts on {0}.": "誰でもカップを開催でき、賞金プールの分け方 (各順位への割合、トーナメント表の下位まで) を決められます。<b>公式</b> カップは私たちが運営: 賞金クレジットの上乗せ、ラウンドごとの新ステージ、{0} での告知もあります。",
  "LEAGUES": "リーグ",
  "Clubs that run their own multi-stage rallies and championships. Anyone can start one, public or invite-only. Free, no credits.": "独自の複数ステージのラリーやチャンピオンシップを開催するクラブ。誰でも公開または招待制で始められます。無料、クレジット不要。",
- "Everyone starts at {0}. Dailies and cup matches count. Beating higher-rated drivers gains more; a DNF counts as last. It never resets. Dailies are rated after the day ends. See the {1}.": "全員 {0} からスタート。デイリーとカップの試合が対象です。レーティングの高いドライバーに勝つほど多く上がり、DNF は最下位扱い。リセットはありません。デイリーはその日の終了後に計算されます。詳しくは{1}を参照。",
+ "Everyone starts at {0}. Only the two dailies count. Beating higher-rated drivers gains more; a DNF counts as last. It never resets. Dailies are rated after the day ends. See the {1}.": "全員 {0} からスタート。対象は2つのデイリーのみです。レーティングの高いドライバーに勝つほど多く上がり、DNF は最下位扱い。リセットはありません。デイリーはその日の終了後に計算されます。詳しくは{1}を参照。",
  "Your page and teams": "あなたのページとチーム",
  "Every driver has a page ({0}) with their rating, results, stats and achievements. On yours you can set a name (one change a week), a picture, your flag and a team. A team's coloured tag shows next to its drivers' names ({1}).": "ドライバーにはそれぞれページ ({0}) があり、レーティング、成績、統計、実績が載っています。自分のページでは、名前 (変更は週1回)、写真、国旗、チームを設定できます。チームの色付きタグは所属ドライバーの名前の横に表示されます ({1})。",
  "yours": "あなたのページ",

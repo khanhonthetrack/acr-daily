@@ -155,8 +155,8 @@ export default {
  "Up": "上升",
  "Down": "下降",
  "world ranking": "世界排名",
- "{0} rated races. Both dailies and cup matches count; a DNF counts as last. See the {1}.": [
-  "{0} 场计分比赛。每日赛段和杯赛比赛都计入；DNF 视为最后一名。参见{1}。"
+ "{0} rated races. Only the two dailies count; a DNF counts as last. See the {1}.": [
+  "{0} 场计分比赛。只计入两场每日赛段；DNF 视为最后一名。参见{1}。"
  ],
  "Dailies driven": "已驾驶的每日赛段",
  "{0} finished": "完成 {0} 个",
@@ -222,7 +222,7 @@ export default {
  "that picture could not be read": "无法读取该图片",
  "that file is not a picture": "该文件不是图片",
  "World ranking": "世界排名",
- "Everyone starts at {0}, dailies and cup matches count, and it never resets. Beating higher-rated drivers gains more; a DNF counts as last. Updated after each day ends.": "所有人从 {0} 起步，每日赛段和杯赛比赛都计入，且永不重置。击败评分更高的车手得分更多；DNF 视为最后一名。每天结束后更新。",
+ "Everyone starts at {0}, only the two dailies count, and it never resets. Beating higher-rated drivers gains more; a DNF counts as last. Updated after each day ends.": "所有人从 {0} 起步，只计入两场每日赛段，且永不重置。击败评分更高的车手得分更多；DNF 视为最后一名。每天结束后更新。",
  "All countries": "所有国家",
  "The rating isn't on yet. Everyone will start at {0}.": "评分尚未启用。所有人将从 {0} 起步。",
  "Me: #{0} · {1}": "我：第 {0} 名 · {1}",
@@ -338,7 +338,7 @@ export default {
  "Anyone can run a cup and decide how the pot is shared: a % for each place, down the bracket. <b>Official</b> cups are ours: prize credits on top, sometimes new stages each round, and posts on {0}.": "任何人都可以举办杯赛，并决定奖池如何分配：每个名次一个百分比，沿对阵表往下分。<b>官方</b>杯赛由我们举办：额外的奖金积分，有时每轮都有新赛段，还会在 {0} 上发布消息。",
  "LEAGUES": "联赛",
  "Clubs that run their own multi-stage rallies and championships. Anyone can start one, public or invite-only. Free, no credits.": "举办自己的多赛段拉力和锦标赛的俱乐部。任何人都可以创建，公开或仅限邀请。免费，不用积分。",
- "Everyone starts at {0}. Dailies and cup matches count. Beating higher-rated drivers gains more; a DNF counts as last. It never resets. Dailies are rated after the day ends. See the {1}.": "所有人从 {0} 起步。每日赛段和杯赛比赛都计入。击败评分更高的车手得分更多；DNF 视为最后一名。永不重置。每日赛段在当天结束后计分。参见{1}。",
+ "Everyone starts at {0}. Only the two dailies count. Beating higher-rated drivers gains more; a DNF counts as last. It never resets. Dailies are rated after the day ends. See the {1}.": "所有人从 {0} 起步。只计入两场每日赛段。击败评分更高的车手得分更多；DNF 视为最后一名。永不重置。每日赛段在当天结束后计分。参见{1}。",
  "Your page and teams": "你的页面和车队",
  "Every driver has a page ({0}) with their rating, results, stats and achievements. On yours you can set a name (one change a week), a picture, your flag and a team. A team's coloured tag shows next to its drivers' names ({1}).": "每位车手都有一个页面（{0}），显示评分、成绩、统计和成就。在你的页面上可以设置名字（每周可更改一次）、头像、国旗和车队。车队的彩色标签会显示在队员名字旁（{1}）。",
  "yours": "你的页面",

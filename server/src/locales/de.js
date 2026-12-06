@@ -155,9 +155,9 @@ export default {
  "Up": "Hoch",
  "Down": "Runter",
  "world ranking": "Weltrangliste",
- "{0} rated races. Both dailies and cup matches count; a DNF counts as last. See the {1}.": [
-  "{0} gewertetes Rennen. Tagesprüfungen und Pokalmatches zählen; ein DNF zählt als Letzter. Siehe die {1}.",
-  "{0} gewertete Rennen. Tagesprüfungen und Pokalmatches zählen; ein DNF zählt als Letzter. Siehe die {1}."
+ "{0} rated races. Only the two dailies count; a DNF counts as last. See the {1}.": [
+  "{0} gewertetes Rennen. Nur die zwei Tagesprüfungen zählen; ein DNF zählt als Letzter. Siehe die {1}.",
+  "{0} gewertete Rennen. Nur die zwei Tagesprüfungen zählen; ein DNF zählt als Letzter. Siehe die {1}."
  ],
  "Dailies driven": "Gefahrene Tagesprüfungen",
  "{0} finished": "{0} beendet",
@@ -226,7 +226,7 @@ export default {
  "that picture could not be read": "dieses Bild konnte nicht gelesen werden",
  "that file is not a picture": "diese Datei ist kein Bild",
  "World ranking": "Weltrangliste",
- "Everyone starts at {0}, dailies and cup matches count, and it never resets. Beating higher-rated drivers gains more; a DNF counts as last. Updated after each day ends.": "Alle beginnen bei {0}, Tagesprüfungen und Pokalmatches zählen, und es wird nie zurückgesetzt. Siege gegen höher bewertete Fahrer bringen mehr; ein DNF zählt als Letzter. Aktualisiert nach jedem Tagesende.",
+ "Everyone starts at {0}, only the two dailies count, and it never resets. Beating higher-rated drivers gains more; a DNF counts as last. Updated after each day ends.": "Alle beginnen bei {0}, nur die zwei Tagesprüfungen zählen, und es wird nie zurückgesetzt. Siege gegen höher bewertete Fahrer bringen mehr; ein DNF zählt als Letzter. Aktualisiert nach jedem Tagesende.",
  "All countries": "Alle Länder",
  "The rating isn't on yet. Everyone will start at {0}.": "Das Rating ist noch nicht aktiv. Alle werden bei {0} beginnen.",
  "Me: #{0} · {1}": "Ich: #{0} · {1}",
@@ -342,7 +342,7 @@ export default {
  "Anyone can run a cup and decide how the pot is shared: a % for each place, down the bracket. <b>Official</b> cups are ours: prize credits on top, sometimes new stages each round, and posts on {0}.": "Jeder kann einen Pokal veranstalten und festlegen, wie der Pott verteilt wird: ein Prozentsatz pro Platz, den Turnierbaum hinunter. <b>Offizielle</b> Pokale sind unsere: Preis-Credits obendrauf, manchmal neue Prüfungen in jeder Runde und Posts auf {0}.",
  "LEAGUES": "LIGEN",
  "Clubs that run their own multi-stage rallies and championships. Anyone can start one, public or invite-only. Free, no credits.": "Clubs, die eigene Rallyes mit mehreren Prüfungen und Meisterschaften veranstalten. Jeder kann einen gründen, öffentlich oder nur auf Einladung. Kostenlos, ohne Credits.",
- "Everyone starts at {0}. Dailies and cup matches count. Beating higher-rated drivers gains more; a DNF counts as last. It never resets. Dailies are rated after the day ends. See the {1}.": "Alle beginnen bei {0}. Tagesprüfungen und Pokalmatches zählen. Siege gegen höher bewertete Fahrer bringen mehr; ein DNF zählt als Letzter. Es wird nie zurückgesetzt. Tagesprüfungen werden nach Tagesende gewertet. Siehe die {1}.",
+ "Everyone starts at {0}. Only the two dailies count. Beating higher-rated drivers gains more; a DNF counts as last. It never resets. Dailies are rated after the day ends. See the {1}.": "Alle beginnen bei {0}. Nur die zwei Tagesprüfungen zählen. Siege gegen höher bewertete Fahrer bringen mehr; ein DNF zählt als Letzter. Es wird nie zurückgesetzt. Tagesprüfungen werden nach Tagesende gewertet. Siehe die {1}.",
  "Your page and teams": "Deine Seite und Teams",
  "Every driver has a page ({0}) with their rating, results, stats and achievements. On yours you can set a name (one change a week), a picture, your flag and a team. A team's coloured tag shows next to its drivers' names ({1}).": "Jeder Fahrer hat eine Seite ({0}) mit Rating, Ergebnissen, Statistiken und Erfolgen. Auf deiner kannst du einen Namen (eine Änderung pro Woche), ein Bild, deine Flagge und ein Team festlegen. Das farbige Kürzel eines Teams steht neben den Namen seiner Fahrer ({1}).",
  "yours": "deine",

@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { checkAvatar, checkName, checkTeam, driversApi, nameKey, withTeams } from '../src/drivers.js';
-import { chance, cupMatchStmts, racePlaces, raceDeltas, RATING, resultsTick, takeDaily } from '../src/rating.js';
+import { chance, cupMatchStmts, cupRated, racePlaces, raceDeltas, RATING, resultsTick, takeDaily } from '../src/rating.js';
 import { ACHIEVEMENTS } from '../src/achievements.js';
 import { lookOfRow } from '../src/shop.js';
 import { tmPlain, tmSpans, tmStyled } from '../src/tmtext.js';
@@ -172,6 +172,13 @@ test('cup matches rated once: a win against a finisher; not a no contest', async
   assert.deepEqual([...rt.keys()].sort(), [sid(0), sid(1)]);
   assert.ok(rt.get(sid(1)) > RATING.start);
   await assert.rejects(env.DB.batch(await cupMatchStmts(env, decided, 6)), /UNIQUE|constraint/);   // (rated already)
+});
+
+test('cup matches rated only in a cup started by the MINI CHALLENGE (2026-12-06: only the dailies from then)', () => {
+  assert.equal(cupRated(Date.parse('2026-10-25T18:00:00Z')), true);    // the Inaugural Cup
+  assert.equal(cupRated(Date.parse('2026-11-22T18:00:00Z')), true);    // the MINI CHALLENGE, to its end
+  assert.equal(cupRated(Date.parse('2026-12-06T14:00:00Z')), false);   // any later cup
+  assert.equal(cupRated(null), false);
 });
 
 /** driversApi as index.js calls it, for a driver signed in (me: their players row) or nobody. */

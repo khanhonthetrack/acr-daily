@@ -201,7 +201,7 @@ export function driverPage(sid, env, meta = {}) {
     box.appendChild(svg);
     var lg=el('div','legend');add(lg,el('span','sw ln'),${tq('Rating after each race')}+' ',el('span','sw st'),F(${tq('The start ({0})')},START)+' ',el('span','sw up'),${tq('Up')}+' ',el('span','sw down'),${tq('Down')});box.appendChild(lg);
     var rl=el('a',null,${tq('world ranking')});rl.href='/ranking';
-    box.appendChild(add(el('p','note'),FN(P(${tqp('{0} rated race. Both dailies and cup matches count; a DNF counts as last. See the {1}.', '{0} rated races. Both dailies and cup matches count; a DNF counts as last. See the {1}.')},d.rating.races,'{1}'),'',rl)))}
+    box.appendChild(add(el('p','note'),FN(P(${tqp('{0} rated race. Only the two dailies count; a DNF counts as last. See the {1}.', '{0} rated races. Only the two dailies count; a DNF counts as last. See the {1}.')},d.rating.races,'{1}'),'',rl)))}
 
   function stats(d){var st=d.stats,g=$('stats');g.innerHTML='';
     function cell(k,v,small){var c=el('div');add(c,el('span','k',k),el('b',null,v));if(small)c.appendChild(el('small',null,small));g.appendChild(c)}
@@ -288,7 +288,7 @@ export function driverPage(sid, env, meta = {}) {
 export function rankingPage(env) {
   return shell(t('World ranking') + ' · ACR Daily', `${CSS}
   <div class="top"><div class="kick">ACR Daily</div><h1>${t('World ranking')}</h1>
-  <p class="note">${t('Everyone starts at {0}, dailies and cup matches count, and it never resets. Beating higher-rated drivers gains more; a DNF counts as last. Updated after each day ends.', RATING.start)}</p>
+  <p class="note">${t('Everyone starts at {0}, only the two dailies count, and it never resets. Beating higher-rated drivers gains more; a DNF counts as last. Updated after each day ends.', RATING.start)}</p>
   <div class="row" style="margin-top:18px"><select id="country" style="width:auto"></select><span id="mine"></span></div>
   <div class="msg" id="m"></div></div>
   <div class="tablewrap" style="margin-top:22px"><table id="rank"></table></div>

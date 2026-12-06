@@ -155,9 +155,9 @@ export default {
  "Up": "Su",
  "Down": "Giù",
  "world ranking": "classifica mondiale",
- "{0} rated races. Both dailies and cup matches count; a DNF counts as last. See the {1}.": [
-  "{0} gara con rating. Contano le prove del giorno e le sfide di coppa; un DNF conta come ultimo. Vedi la {1}.",
-  "{0} gare con rating. Contano le prove del giorno e le sfide di coppa; un DNF conta come ultimo. Vedi la {1}."
+ "{0} rated races. Only the two dailies count; a DNF counts as last. See the {1}.": [
+  "{0} gara con rating. Contano solo le due prove del giorno; un DNF conta come ultimo. Vedi la {1}.",
+  "{0} gare con rating. Contano solo le due prove del giorno; un DNF conta come ultimo. Vedi la {1}."
  ],
  "Dailies driven": "Prove del giorno guidate",
  "{0} finished": "{0} concluse",
@@ -226,7 +226,7 @@ export default {
  "that picture could not be read": "impossibile leggere quell'immagine",
  "that file is not a picture": "quel file non è un'immagine",
  "World ranking": "Classifica mondiale",
- "Everyone starts at {0}, dailies and cup matches count, and it never resets. Beating higher-rated drivers gains more; a DNF counts as last. Updated after each day ends.": "Tutti partono da {0}, contano le prove del giorno e le sfide di coppa, e non si azzera mai. Battere piloti con rating più alto fa guadagnare di più; un DNF conta come ultimo. Aggiornata alla fine di ogni giornata.",
+ "Everyone starts at {0}, only the two dailies count, and it never resets. Beating higher-rated drivers gains more; a DNF counts as last. Updated after each day ends.": "Tutti partono da {0}, contano solo le due prove del giorno, e non si azzera mai. Battere piloti con rating più alto fa guadagnare di più; un DNF conta come ultimo. Aggiornata alla fine di ogni giornata.",
  "All countries": "Tutti i paesi",
  "The rating isn't on yet. Everyone will start at {0}.": "Il rating non è ancora attivo. Tutti partiranno da {0}.",
  "Me: #{0} · {1}": "Io: #{0} · {1}",
@@ -342,7 +342,7 @@ export default {
  "Anyone can run a cup and decide how the pot is shared: a % for each place, down the bracket. <b>Official</b> cups are ours: prize credits on top, sometimes new stages each round, and posts on {0}.": "Chiunque può organizzare una coppa e decidere come si divide il montepremi: una % per ogni posizione, giù per il tabellone. Le coppe <b>ufficiali</b> sono nostre: crediti in palio extra, a volte prove nuove a ogni turno, e post su {0}.",
  "LEAGUES": "LEGHE",
  "Clubs that run their own multi-stage rallies and championships. Anyone can start one, public or invite-only. Free, no credits.": "Club che organizzano i propri rally a più prove e campionati. Chiunque può crearne uno, pubblico o solo su invito. Gratis, niente crediti.",
- "Everyone starts at {0}. Dailies and cup matches count. Beating higher-rated drivers gains more; a DNF counts as last. It never resets. Dailies are rated after the day ends. See the {1}.": "Tutti partono da {0}. Contano le prove del giorno e le sfide di coppa. Battere piloti con rating più alto fa guadagnare di più; un DNF conta come ultimo. Non si azzera mai. Le prove del giorno vengono calcolate a fine giornata. Vedi la {1}.",
+ "Everyone starts at {0}. Only the two dailies count. Beating higher-rated drivers gains more; a DNF counts as last. It never resets. Dailies are rated after the day ends. See the {1}.": "Tutti partono da {0}. Contano solo le due prove del giorno. Battere piloti con rating più alto fa guadagnare di più; un DNF conta come ultimo. Non si azzera mai. Le prove del giorno vengono calcolate a fine giornata. Vedi la {1}.",
  "Your page and teams": "La tua pagina e i team",
  "Every driver has a page ({0}) with their rating, results, stats and achievements. On yours you can set a name (one change a week), a picture, your flag and a team. A team's coloured tag shows next to its drivers' names ({1}).": "Ogni pilota ha una pagina ({0}) con rating, risultati, statistiche e obiettivi. Sulla tua puoi impostare un nome (un cambio a settimana), una foto, la tua bandiera e un team. Il tag colorato di un team compare accanto al nome dei suoi piloti ({1}).",
  "yours": "la tua",

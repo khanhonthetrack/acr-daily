@@ -155,9 +155,9 @@ export default {
  "Up": "Hausse",
  "Down": "Baisse",
  "world ranking": "classement mondial",
- "{0} rated races. Both dailies and cup matches count; a DNF counts as last. See the {1}.": [
-  "{0} course classée. Les spéciales du jour et les duels de coupe comptent ; un DNF compte comme dernier. Voir le {1}.",
-  "{0} courses classées. Les spéciales du jour et les duels de coupe comptent ; un DNF compte comme dernier. Voir le {1}."
+ "{0} rated races. Only the two dailies count; a DNF counts as last. See the {1}.": [
+  "{0} course classée. Seules les deux spéciales du jour comptent ; un DNF compte comme dernier. Voir le {1}.",
+  "{0} courses classées. Seules les deux spéciales du jour comptent ; un DNF compte comme dernier. Voir le {1}."
  ],
  "Dailies driven": "Spéciales du jour roulées",
  "{0} finished": "{0} terminées",
@@ -226,7 +226,7 @@ export default {
  "that picture could not be read": "cette image n'a pas pu être lue",
  "that file is not a picture": "ce fichier n'est pas une image",
  "World ranking": "Classement mondial",
- "Everyone starts at {0}, dailies and cup matches count, and it never resets. Beating higher-rated drivers gains more; a DNF counts as last. Updated after each day ends.": "Tout le monde commence à {0}, les spéciales du jour et les duels de coupe comptent, et la cote n'est jamais remise à zéro. Battre des pilotes mieux cotés rapporte plus ; un DNF compte comme dernier. Mise à jour à la fin de chaque journée.",
+ "Everyone starts at {0}, only the two dailies count, and it never resets. Beating higher-rated drivers gains more; a DNF counts as last. Updated after each day ends.": "Tout le monde commence à {0}, seules les deux spéciales du jour comptent, et la cote n'est jamais remise à zéro. Battre des pilotes mieux cotés rapporte plus ; un DNF compte comme dernier. Mise à jour à la fin de chaque journée.",
  "All countries": "Tous les pays",
  "The rating isn't on yet. Everyone will start at {0}.": "La cote n'est pas encore activée. Tout le monde commencera à {0}.",
  "Me: #{0} · {1}": "Moi : #{0} · {1}",
@@ -342,7 +342,7 @@ export default {
  "Anyone can run a cup and decide how the pot is shared: a % for each place, down the bracket. <b>Official</b> cups are ours: prize credits on top, sometimes new stages each round, and posts on {0}.": "Tout le monde peut organiser une coupe et décider du partage de la cagnotte : un % par place, en descendant le tableau. Les coupes <b>officielles</b> sont les nôtres : crédits de prix en plus, parfois de nouvelles spéciales à chaque tour, et des messages sur {0}.",
  "LEAGUES": "LIGUES",
  "Clubs that run their own multi-stage rallies and championships. Anyone can start one, public or invite-only. Free, no credits.": "Des clubs qui organisent leurs propres rallyes à plusieurs spéciales et championnats. Tout le monde peut en créer un, public ou sur invitation. Gratuit, sans crédits.",
- "Everyone starts at {0}. Dailies and cup matches count. Beating higher-rated drivers gains more; a DNF counts as last. It never resets. Dailies are rated after the day ends. See the {1}.": "Tout le monde commence à {0}. Les spéciales du jour et les duels de coupe comptent. Battre des pilotes mieux cotés rapporte plus ; un DNF compte comme dernier. La cote n'est jamais remise à zéro. Les spéciales du jour sont prises en compte après la fin de la journée. Voir le {1}.",
+ "Everyone starts at {0}. Only the two dailies count. Beating higher-rated drivers gains more; a DNF counts as last. It never resets. Dailies are rated after the day ends. See the {1}.": "Tout le monde commence à {0}. Seules les deux spéciales du jour comptent. Battre des pilotes mieux cotés rapporte plus ; un DNF compte comme dernier. La cote n'est jamais remise à zéro. Les spéciales du jour sont prises en compte après la fin de la journée. Voir le {1}.",
  "Your page and teams": "Ta page et les équipes",
  "Every driver has a page ({0}) with their rating, results, stats and achievements. On yours you can set a name (one change a week), a picture, your flag and a team. A team's coloured tag shows next to its drivers' names ({1}).": "Chaque pilote a une page ({0}) avec sa cote, ses résultats, ses stats et ses succès. Sur la tienne, tu peux définir un nom (un changement par semaine), une photo, ton drapeau et une équipe. Le tag coloré d'une équipe s'affiche à côté du nom de ses pilotes ({1}).",
  "yours": "la tienne",

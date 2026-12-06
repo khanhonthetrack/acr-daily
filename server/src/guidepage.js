@@ -204,7 +204,7 @@ ${siteHeader(env, { me: true })}
 
   <h2 id="rating">${t('Rating')}</h2>
   <div class="part">
-    <p>${t('Everyone starts at {0}. Dailies and cup matches count. Beating higher-rated drivers gains more; a DNF counts as last. It never resets. Dailies are rated after the day ends. See the {1}.', `<b>${RATING.start}</b>`, `<a href="/ranking">${t('world ranking')}</a>`)}</p>
+    <p>${t('Everyone starts at {0}. Only the two dailies count. Beating higher-rated drivers gains more; a DNF counts as last. It never resets. Dailies are rated after the day ends. See the {1}.', `<b>${RATING.start}</b>`, `<a href="/ranking">${t('world ranking')}</a>`)}</p>
   </div>
 
   <h2 id="driver">${t('Your page and teams')}</h2>

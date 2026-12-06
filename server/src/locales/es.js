@@ -155,9 +155,9 @@ export default {
  "Up": "Sube",
  "Down": "Baja",
  "world ranking": "clasificación mundial",
- "{0} rated races. Both dailies and cup matches count; a DNF counts as last. See the {1}.": [
-  "{0} carrera con rating. Cuentan los tramos del día y los duelos de copa; un DNF cuenta como último. Mira la {1}.",
-  "{0} carreras con rating. Cuentan los tramos del día y los duelos de copa; un DNF cuenta como último. Mira la {1}."
+ "{0} rated races. Only the two dailies count; a DNF counts as last. See the {1}.": [
+  "{0} carrera con rating. Solo cuentan los dos tramos del día; un DNF cuenta como último. Mira la {1}.",
+  "{0} carreras con rating. Solo cuentan los dos tramos del día; un DNF cuenta como último. Mira la {1}."
  ],
  "Dailies driven": "Tramos del día corridos",
  "{0} finished": "{0} terminados",
@@ -226,7 +226,7 @@ export default {
  "that picture could not be read": "no se pudo leer esa imagen",
  "that file is not a picture": "ese archivo no es una imagen",
  "World ranking": "Clasificación mundial",
- "Everyone starts at {0}, dailies and cup matches count, and it never resets. Beating higher-rated drivers gains more; a DNF counts as last. Updated after each day ends.": "Todos empiezan con {0}, cuentan los tramos del día y los duelos de copa, y nunca se reinicia. Ganar a pilotos con más rating da más; un DNF cuenta como último. Se actualiza al terminar cada día.",
+ "Everyone starts at {0}, only the two dailies count, and it never resets. Beating higher-rated drivers gains more; a DNF counts as last. Updated after each day ends.": "Todos empiezan con {0}, solo cuentan los dos tramos del día, y nunca se reinicia. Ganar a pilotos con más rating da más; un DNF cuenta como último. Se actualiza al terminar cada día.",
  "All countries": "Todos los países",
  "The rating isn't on yet. Everyone will start at {0}.": "El rating aún no está activado. Todos empezarán con {0}.",
  "Me: #{0} · {1}": "Yo: #{0} · {1}",
@@ -342,7 +342,7 @@ export default {
  "Anyone can run a cup and decide how the pot is shared: a % for each place, down the bracket. <b>Official</b> cups are ours: prize credits on top, sometimes new stages each round, and posts on {0}.": "Cualquiera puede organizar una copa y decidir cómo se reparte el bote: un % para cada puesto, cuadro abajo. Las copas <b>oficiales</b> son nuestras: créditos de premio extra, a veces tramos nuevos en cada ronda y publicaciones en {0}.",
  "LEAGUES": "LIGAS",
  "Clubs that run their own multi-stage rallies and championships. Anyone can start one, public or invite-only. Free, no credits.": "Clubes que organizan sus propios rallies de varios tramos y campeonatos. Cualquiera puede crear uno, público o solo por invitación. Gratis, sin créditos.",
- "Everyone starts at {0}. Dailies and cup matches count. Beating higher-rated drivers gains more; a DNF counts as last. It never resets. Dailies are rated after the day ends. See the {1}.": "Todos empiezan con {0}. Cuentan los tramos del día y los duelos de copa. Ganar a pilotos con más rating da más; un DNF cuenta como último. Nunca se reinicia. Los tramos del día se puntúan cuando termina el día. Mira la {1}.",
+ "Everyone starts at {0}. Only the two dailies count. Beating higher-rated drivers gains more; a DNF counts as last. It never resets. Dailies are rated after the day ends. See the {1}.": "Todos empiezan con {0}. Solo cuentan los dos tramos del día. Ganar a pilotos con más rating da más; un DNF cuenta como último. Nunca se reinicia. Los tramos del día se puntúan cuando termina el día. Mira la {1}.",
  "Your page and teams": "Tu página y los equipos",
  "Every driver has a page ({0}) with their rating, results, stats and achievements. On yours you can set a name (one change a week), a picture, your flag and a team. A team's coloured tag shows next to its drivers' names ({1}).": "Cada piloto tiene una página ({0}) con su rating, resultados, estadísticas y logros. En la tuya puedes poner un nombre (un cambio por semana), una foto, tu bandera y un equipo. La etiqueta de color de un equipo aparece junto al nombre de sus pilotos ({1}).",
  "yours": "la tuya",

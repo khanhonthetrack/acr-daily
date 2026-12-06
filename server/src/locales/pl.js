@@ -155,10 +155,10 @@ export default {
  "Up": "W górę",
  "Down": "W dół",
  "world ranking": "rankingu światowego",
- "{0} rated races. Both dailies and cup matches count; a DNF counts as last. See the {1}.": [
-  "{0} wyścig z ratingiem. Liczą się odcinki dnia i mecze pucharowe; DNF liczy się jako ostatnie miejsce. Zobacz zasady {1}.",
-  "{0} wyścigi z ratingiem. Liczą się odcinki dnia i mecze pucharowe; DNF liczy się jako ostatnie miejsce. Zobacz zasady {1}.",
-  "{0} wyścigów z ratingiem. Liczą się odcinki dnia i mecze pucharowe; DNF liczy się jako ostatnie miejsce. Zobacz zasady {1}."
+ "{0} rated races. Only the two dailies count; a DNF counts as last. See the {1}.": [
+  "{0} wyścig z ratingiem. Liczą się tylko dwa odcinki dnia; DNF liczy się jako ostatnie miejsce. Zobacz zasady {1}.",
+  "{0} wyścigi z ratingiem. Liczą się tylko dwa odcinki dnia; DNF liczy się jako ostatnie miejsce. Zobacz zasady {1}.",
+  "{0} wyścigów z ratingiem. Liczą się tylko dwa odcinki dnia; DNF liczy się jako ostatnie miejsce. Zobacz zasady {1}."
  ],
  "Dailies driven": "Przejechane odcinki dnia",
  "{0} finished": "ukończone: {0}",
@@ -230,7 +230,7 @@ export default {
  "that picture could not be read": "nie udało się odczytać tego zdjęcia",
  "that file is not a picture": "ten plik nie jest zdjęciem",
  "World ranking": "Ranking światowy",
- "Everyone starts at {0}, dailies and cup matches count, and it never resets. Beating higher-rated drivers gains more; a DNF counts as last. Updated after each day ends.": "Każdy zaczyna od {0}, liczą się odcinki dnia i mecze pucharowe, a ranking nigdy się nie zeruje. Wygrana z kierowcami o wyższym ratingu daje więcej; DNF liczy się jako ostatnie miejsce. Aktualizowany po końcu każdego dnia.",
+ "Everyone starts at {0}, only the two dailies count, and it never resets. Beating higher-rated drivers gains more; a DNF counts as last. Updated after each day ends.": "Każdy zaczyna od {0}, liczą się tylko dwa odcinki dnia, a ranking nigdy się nie zeruje. Wygrana z kierowcami o wyższym ratingu daje więcej; DNF liczy się jako ostatnie miejsce. Aktualizowany po końcu każdego dnia.",
  "All countries": "Wszystkie kraje",
  "The rating isn't on yet. Everyone will start at {0}.": "Rating nie jest jeszcze włączony. Każdy zacznie od {0}.",
  "Me: #{0} · {1}": "Ja: #{0} · {1}",
@@ -346,7 +346,7 @@ export default {
  "Anyone can run a cup and decide how the pot is shared: a % for each place, down the bracket. <b>Official</b> cups are ours: prize credits on top, sometimes new stages each round, and posts on {0}.": "Każdy może zorganizować puchar i zdecydować, jak dzielona jest pula: procent dla każdego miejsca, w dół drabinki. <b>Oficjalne</b> puchary są nasze: dodatkowe kredyty w nagrodach, czasem nowe odcinki w każdej rundzie i wpisy na {0}.",
  "LEAGUES": "LIGI",
  "Clubs that run their own multi-stage rallies and championships. Anyone can start one, public or invite-only. Free, no credits.": "Kluby, które organizują własne rajdy wieloodcinkowe i mistrzostwa. Każdy może założyć ligę, publiczną albo tylko na zaproszenie. Za darmo, bez kredytów.",
- "Everyone starts at {0}. Dailies and cup matches count. Beating higher-rated drivers gains more; a DNF counts as last. It never resets. Dailies are rated after the day ends. See the {1}.": "Każdy zaczyna od {0}. Liczą się odcinki dnia i mecze pucharowe. Wygrana z kierowcami o wyższym ratingu daje więcej; DNF liczy się jako ostatnie miejsce. Rating nigdy się nie zeruje. Odcinki dnia są liczone po końcu dnia. Zobacz zasady {1}.",
+ "Everyone starts at {0}. Only the two dailies count. Beating higher-rated drivers gains more; a DNF counts as last. It never resets. Dailies are rated after the day ends. See the {1}.": "Każdy zaczyna od {0}. Liczą się tylko dwa odcinki dnia. Wygrana z kierowcami o wyższym ratingu daje więcej; DNF liczy się jako ostatnie miejsce. Rating nigdy się nie zeruje. Odcinki dnia są liczone po końcu dnia. Zobacz zasady {1}.",
  "Your page and teams": "Twoja strona i zespoły",
  "Every driver has a page ({0}) with their rating, results, stats and achievements. On yours you can set a name (one change a week), a picture, your flag and a team. A team's coloured tag shows next to its drivers' names ({1}).": "Każdy kierowca ma stronę ({0}) z ratingiem, wynikami, statystykami i osiągnięciami. Na swojej możesz ustawić nazwę (jedna zmiana na tydzień), zdjęcie, flagę i zespół. Kolorowy skrót zespołu widać obok nazw jego kierowców ({1}).",
  "yours": "twoja",

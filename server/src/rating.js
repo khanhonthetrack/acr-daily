@@ -1,8 +1,9 @@
 // The driver rating and the world ranking (like iRacing's iRating), and each daily's results kept for the driver
 // pages (src/drivers.js).
 //
-// What counts (the user's choices, 2026-10-11): both dailies and cup matches; not 1V1s, not league events (friends or
-// a second account could farm them). Everyone starts at RATING.start on the day it is switched on (RATING_FROM in
+// What counts (the user's choices, 2026-10-11; 2026-12-06: "only the 2 main dailies, no cups, after the Mini Challenge"):
+// both dailies; the matches of a cup that started by CUPS_RATED_UNTIL (the MINI CHALLENGE, played to its end), no later
+// cup's; not 1V1s, not league events (friends or a second account could farm them). Everyone starts at RATING.start on the day it is switched on (RATING_FROM in
 // wrangler.toml: a fresh start, nothing before it is rated). A daily is a race of everyone on its board: the finishers
 // by their place, every DNF (retired, invalid, a start that never finished) last, together. The maths is iRacing's
 // iRating as the sim-racing community reconstructed it (iRacing never published it; the user asked for it, 2026-10-12):
@@ -19,6 +20,10 @@
 // free plan allows 50 D1 queries a cron run: a few dailies a run, each a handful of bulk statements.
 
 export const RATING = { start: 1500, br1: 1600 / Math.LN2, perRace: 200 };
+/** The last start of a cup whose matches are rated (the MINI CHALLENGE's): a cup starting later doesn't move ratings. */
+export const CUPS_RATED_UNTIL = Date.parse('2026-11-22T18:00:00Z');
+/** Are a cup's matches rated (its start, ms)? */
+export const cupRated = (starts) => starts != null && starts <= CUPS_RATED_UNTIL;
 
 /** iRacing's chance that a driver rated a finishes ahead of one rated b. */
 export function chance(a, b) {

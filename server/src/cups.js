@@ -26,7 +26,7 @@ import { clash, giveManyWhenStmts, giveWhenStmts, potPayouts, takeWhenStmts } fr
 import { bannerUrl, checkBanner, LIMITS, newLeagueId, text } from './leagues.js';
 import { checkMatchSpec, eventLive, holderRows, liveStages, makeHolder, maskLive, matchEventsStmt, rallyPool, storeBanner } from './leaguesapi.js';
 import { liveTiming } from './glide.js';
-import { cupMatchStmts, RATING, ratingOn } from './rating.js';
+import { cupMatchStmts, cupRated, RATING, ratingOn } from './rating.js';
 import { noticesStmt } from './social.js';
 import { maskRows, maskStage, viewHide } from './hidden.js';
 import { carByName } from './cars.js';
@@ -753,14 +753,14 @@ export async function cupsTick(env, now, opensAt = now) {
       const ds = due.map((x) => ({ id: x.id, a: x.a, b: x.b, ...(nat ? decideNations(rows.get(x.event_id) || [], x.a, x.b, teams, seedOf, nat.plusS)
         : decideMatch(rows.get(x.event_id) || [], x.a, x.b, seedOf)) }));
       // the results, and (RATING_FROM) the drivers' ratings, together: a match is rated once (rating_done). (A nations
-      // match isn't a 1V1: not rated)
+      // match isn't a 1V1: not rated; nor a cup that started after the MINI CHALLENGE: cupRated)
       try {
         await env.DB.batch([
           env.DB.prepare(`UPDATE cup_matches SET
               winner = (SELECT json_extract(j.value, '$.winner') FROM json_each(?1) j WHERE json_extract(j.value, '$.id') = cup_matches.id),
               note = (SELECT json_extract(j.value, '$.note') FROM json_each(?1) j WHERE json_extract(j.value, '$.id') = cup_matches.id)
             WHERE id IN (SELECT json_extract(value, '$.id') FROM json_each(?1)) AND winner IS NULL`).bind(JSON.stringify(ds)),
-          ...(!nat && ratingOn(env, new Date(now).toISOString().slice(0, 10)) ? await cupMatchStmts(env, ds, now) : []),
+          ...(!nat && cupRated(c.starts) && ratingOn(env, new Date(now).toISOString().slice(0, 10)) ? await cupMatchStmts(env, ds, now) : []),
         ]);
       } catch (e) {
         if (!clash(e)) throw e;

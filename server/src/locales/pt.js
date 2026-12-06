@@ -155,9 +155,9 @@ export default {
  "Up": "Subiu",
  "Down": "Desceu",
  "world ranking": "classificação mundial",
- "{0} rated races. Both dailies and cup matches count; a DNF counts as last. See the {1}.": [
-  "{0} corrida com rating. Valem as especiais do dia e os duelos de copa; um DNF conta como último. Veja a {1}.",
-  "{0} corridas com rating. Valem as especiais do dia e os duelos de copa; um DNF conta como último. Veja a {1}."
+ "{0} rated races. Only the two dailies count; a DNF counts as last. See the {1}.": [
+  "{0} corrida com rating. Valem só as duas especiais do dia; um DNF conta como último. Veja a {1}.",
+  "{0} corridas com rating. Valem só as duas especiais do dia; um DNF conta como último. Veja a {1}."
  ],
  "Dailies driven": "Especiais do dia pilotadas",
  "{0} finished": "{0} terminadas",
@@ -226,7 +226,7 @@ export default {
  "that picture could not be read": "não foi possível ler essa imagem",
  "that file is not a picture": "esse arquivo não é uma imagem",
  "World ranking": "Classificação mundial",
- "Everyone starts at {0}, dailies and cup matches count, and it never resets. Beating higher-rated drivers gains more; a DNF counts as last. Updated after each day ends.": "Todos começam com {0}, valem as especiais do dia e os duelos de copa, e nunca zera. Vencer pilotos com rating mais alto rende mais; um DNF conta como último. Atualizada ao fim de cada dia.",
+ "Everyone starts at {0}, only the two dailies count, and it never resets. Beating higher-rated drivers gains more; a DNF counts as last. Updated after each day ends.": "Todos começam com {0}, valem só as duas especiais do dia, e nunca zera. Vencer pilotos com rating mais alto rende mais; um DNF conta como último. Atualizada ao fim de cada dia.",
  "All countries": "Todos os países",
  "The rating isn't on yet. Everyone will start at {0}.": "O rating ainda não está ligado. Todos vão começar com {0}.",
  "Me: #{0} · {1}": "Eu: #{0} · {1}",
@@ -342,7 +342,7 @@ export default {
  "Anyone can run a cup and decide how the pot is shared: a % for each place, down the bracket. <b>Official</b> cups are ours: prize credits on top, sometimes new stages each round, and posts on {0}.": "Qualquer um pode organizar uma copa e decidir como o pote é dividido: um % para cada posição, chave abaixo. As copas <b>oficiais</b> são nossas: créditos de prêmio extras, às vezes especiais novas a cada rodada, e posts no {0}.",
  "LEAGUES": "LIGAS",
  "Clubs that run their own multi-stage rallies and championships. Anyone can start one, public or invite-only. Free, no credits.": "Clubes que organizam seus próprios ralis de várias especiais e campeonatos. Qualquer um pode criar um, público ou só por convite. Grátis, sem créditos.",
- "Everyone starts at {0}. Dailies and cup matches count. Beating higher-rated drivers gains more; a DNF counts as last. It never resets. Dailies are rated after the day ends. See the {1}.": "Todos começam com {0}. Valem as especiais do dia e os duelos de copa. Vencer pilotos com rating mais alto rende mais; um DNF conta como último. Nunca zera. As especiais do dia são calculadas depois que o dia termina. Veja a {1}.",
+ "Everyone starts at {0}. Only the two dailies count. Beating higher-rated drivers gains more; a DNF counts as last. It never resets. Dailies are rated after the day ends. See the {1}.": "Todos começam com {0}. Valem só as duas especiais do dia. Vencer pilotos com rating mais alto rende mais; um DNF conta como último. Nunca zera. As especiais do dia são calculadas depois que o dia termina. Veja a {1}.",
  "Your page and teams": "Sua página e equipes",
  "Every driver has a page ({0}) with their rating, results, stats and achievements. On yours you can set a name (one change a week), a picture, your flag and a team. A team's coloured tag shows next to its drivers' names ({1}).": "Todo piloto tem uma página ({0}) com rating, resultados, estatísticas e conquistas. Na sua, você pode definir um nome (uma alteração por semana), uma foto, sua bandeira e uma equipe. A tag colorida de uma equipe aparece ao lado do nome dos pilotos dela ({1}).",
  "yours": "a sua",
