@@ -309,11 +309,12 @@ test('the connection lost for a while: commits that reach the server late still 
   assert.match(up.body.action, /^DNF taken back/);
 });
 
-test('the connection down at the start: followed from a minute in, taken back; from later, the admin looks', async () => {
-  for (const [beginAt, auto] of [[45000, true], [100000, false]]) {
+test('the connection down at the start: followed from up to 5 minutes in, taken back; from later, the admin looks', async () => {
+  // (5 minutes since 6 Dec 2026, a minute before: a Nations Cup stage followed from 69 s, its clean replay left to the admin)
+  for (const [beginAt, auto] of [[45000, true], [100000, true], [290000, true], [310000, false]]) {
     const { env, db } = world();
     const key = await keyPair();
-    const rows = drive();
+    const rows = drive(ROAD, { mps: 2 });          // (slow: a stage long enough to begin 5 minutes in)
     const fin = rows[rows.length - 1][0];
     const head = { driver: { steamId: BEN }, track: 'Test Road', car: 'Car', kind: 'daily', ref: '2026-11-26/1', status: 'finished', finMs: fin, resets: 0, penaltyMs: 0 };
     const { live } = await followed(env, BEN, key, head, rows, { beginAt });
