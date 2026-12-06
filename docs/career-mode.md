@@ -1,8 +1,11 @@
 # CAREER: a pro team career, online only (design, 2026-12-06)
 
-A design, not built. Nothing of it is in the app or on the server yet. It joins two sets of ideas:
+A design, not built. It joins two sets of ideas:
 
-- **The pro team idea:** drive for a team with a limited budget, and manage the car's repairs.
+- **The ProTeam championship** (branch `proteam`, `server/src/teambudget.js`, migration 0071): a league season where
+  each team starts with the same credits (the championship's own, never ACR Daily's), pays each car's entry, and pays
+  the service park repairs by the minute. The mod gives the park only the repair time the team can still pay for, so
+  the game itself hides the repairs that don't fit. **The career's damage and repairs are that, as it is.**
 - **Locke's chapter** (LockeFactory's ACR Daily guide, *Feature Guide 11: ACR Dailyの可能性と今後*): a multiplayer
   career; promotion and relegation by season (下剋上方式, "upset" classes: a class you hold for a season, like a licence);
   driver licences by car category; grassroots events that become **sanctioned** (公認) from their settings and their
@@ -10,176 +13,127 @@ A design, not built. Nothing of it is in the app or on the server yet. It joins 
   and then one counted run; a 12-round season, one location a week; organizers and broadcasters as careers too; and a
   pyramid with a world championship at its top (**WRSC**, World Rally Sim Championship, his working name).
 
+What the career adds to the ProTeam championship: **money coming in** (prize money, sponsors), **a ladder** of
+ProTeam championships (divisions with promotion and relegation), **licences**, **sanctioned** community events, and
+the **WRSC** at the top.
+
 ## The idea in one line
 
-You run a small rally team. Prize money and sponsors pay for entries, cars and repairs, and every metre you crash
-comes out of the budget. Season by season you move up divisions and licences toward the WRSC. Money never buys pace,
-only **access** (entries, a car of a higher class) and **condition** (a repaired car).
+You run a small rally team in a ProTeam championship. Every minute the mechanics spend on the car comes out of the
+team's credits; prize money and sponsors put some back. Season by season the team moves up the divisions toward the
+WRSC. Credits never buy pace: they buy **entries** (how many cars the team can run) and **repair time**.
 
 ## Pillars
 
-1. **Bring the car home.** The game's damage model is the economy. A flat-out stage that ends in a tree costs more than
-   the time lost. Drivers manage risk over a season, not only over a stage.
-2. **Money never buys pace.** Every car of a class is the game's own car, with the same setup options. The budget buys
-   entries, cars and repairs. It never buys practice time, a setup or a stat.
+1. **Bring the car home.** The game's damage model is the economy. A flat-out stage that ends in a tree costs repair
+   minutes, and repair minutes cost the team's next entries. Drivers manage risk over a season, not only a stage.
+2. **Credits never buy pace.** Every car of a class is the game's own car. Credits buy entries and repair time, never
+   practice time, a setup or a stat.
 3. **Seasons, not single runs.** Divisions change only at the end of a season (Locke: changing class after every event
    would make a class worth nothing). A season is 12 weekly rounds, about 3 months.
 4. **Several roads up.** You can climb through the official ladder, through sanctioned community championships, or
    both. You don't have to climb at all: a licence opens classes but never forces you out of the old car you like.
-5. **Online only, server-authoritative.** The career lives on the server: the budget, the cars and each car's
-   condition. The app is a terminal to it. Nothing about a career is kept or decided on the PC.
-6. **Built from what exists.** A career round is a league event (`leagues.js`), driven as a Rally Weekend like any
-   other. The car's condition is the finish-line car the mod already reads and keeps (`car-state` branch). Licence
-   tests are REMIX stages. The final is a live rally on WATCH TV.
+5. **Online only, server-authoritative.** The credits, the entries, the repairs and the standings are rows on the
+   server (`league_budget`, as ProTeam has them). The app is a terminal to it.
+6. **Built from what exists.** A career division is a ProTeam season of an official league (`teambudget.js`,
+   `officialleagues.js`); a round is a league event, driven as a Rally Weekend like any other. Licence tests are
+   REMIX stages. The final is a live rally on WATCH TV.
 
 ## What a player sees
 
 **CAREER** is a tab in the app (`ig_career.py`) and a page on the website (`/career`, `/career/<steamId>`):
 
 ```
- CAREER · Season 3 · Round 7/12: Wales (Hafren)          Division 3 · NATIONAL      Licence: NATIONAL (B)
- ┌─────────────────────────────┐  ┌─────────────────────────────┐  ┌───────────────────────────────┐
- │ TEAM  Kestrel Rallysport    │  │ GARAGE                      │  │ THIS ROUND                    │
- │ Budget        € 41 300      │  │ Peugeot 208 Rally4  (#1)    │  │ 5 SS · 52 km · gravel         │
- │ Next entry    €  2 000      │  │  Condition  78 %   ▓▓▓▓▓▓░░ │  │ Recce left  24:10 of 30:00    │
- │ Sponsors   Brisa Oils (2/3) │  │  Suspension FL  41 % ⚠      │  │ Opens Fri 00:00 · closes Thu  │
- │ Season pos   P9 of 64       │  │  Gearbox        88 %        │  │ Promotion zone: P1-P13        │
- │ [LEDGER]                    │  │ [WORKSHOP]  [MARKET]        │  │ [RECCE]   [DRIVE]             │
- └─────────────────────────────┘  └─────────────────────────────┘  └───────────────────────────────┘
+ CAREER · Season 3 · Round 7/12: Wales (Hafren)          Division 3 · NATIONAL      Licence: NATIONAL (C)
+ ┌───────────────────────────────┐  ┌──────────────────────────────┐  ┌───────────────────────────────┐
+ │ TEAM  Kestrel Rallysport      │  │ THIS ROUND                   │  │ SEASON                        │
+ │ Credits          41 300       │  │ 5 SS · 52 km · gravel        │  │ Drivers   P9 of 64            │
+ │ Entry / car       2 000       │  │ Service: 2 parks             │  │ Team      P4 of 21            │
+ │ Repairs           150 / min   │  │ Repair time you can buy: 30' │  │ Promotion zone: P1-P13        │
+ │ Sponsors   Brisa Oils (2/3)   │  │ Recce left  24:10 of 30:00   │  │ Next: Greece (Elatia)         │
+ │ [LEDGER]                      │  │ [RECCE]   [DRIVE]            │  │ [STANDINGS]                   │
+ └───────────────────────────────┘  └──────────────────────────────┘  └───────────────────────────────┘
 ```
 
 The week's loop:
 
-1. **Workshop** (between rounds): the car comes back as it finished the last round. Repair part by part, all of it, or
-   run some damage and save the money. Suspension at 41 % on a gravel round is a gamble: mechanical failures are on.
-2. **Recce** (optional): practice the round's stages, on a clock (below).
-3. **Drive** the round: a multi-stage Rally Weekend with the game's own service parks. Every repair the crew makes at a
-   service park is billed.
-4. **Results:** prize money by place, sponsor objectives paid, season points, and the bill.
-5. **Season end:** promotion and relegation, licence points counted, trophies kept.
+1. **Recce** (optional): practise the round's stages, on a clock (below).
+2. **Drive** the round: a multi-stage Rally Weekend. At each service park the repair screen offers only what the
+   team's credits pay for (ProTeam's `service_budget`): fix the suspension, or keep the minutes for a teammate.
+3. **Results:** prize money by place and sponsor objectives paid into the team's credits; season points.
+4. **Season end:** promotion and relegation, licence finishes counted, trophies kept.
 
-## The team and the budget
+## The team and the credits
 
 ### The team
 
-A career is a **team**. A driver who starts alone is a one-driver privateer team. An ACR Daily team (`/teams`) can
-enter instead as a **Pro Team**:
+A career is a **team**, as in ProTeam (a league's teams, `leagueteams.js`, or ACR Daily's own `/teams`). A driver who
+starts alone is a one-driver privateer team.
 
 | | |
 |---|---|
-| Drivers | 1 to 3 drivers enter the season for it. Each has their own car and their own season standings. |
-| Principal | The team's captain, or one of its managers (`team_members.role`), runs the budget: buys cars, signs sponsors, approves repairs. **The principal need not drive.** That gives a place to players who enjoy running a team more than driving it. |
-| Shared budget | One budget for the team. A teammate's crash is everyone's problem: that is the pro team idea. |
-| Team standings | Each division has team standings beside the drivers' (the best two cars each round: `teamscore.js`'s count *best*, as team cups use it). |
-| Transfers | Only between seasons. A driver leaving takes no money and no car. |
+| Drivers | 1 to 3 drivers enter a season for it, each with their own entry and standings. |
+| Principal | The team's captain or a manager (`team_members.role`) signs the sponsors and decides who drives which round when the credits run short. **The principal need not drive**: a place for players who like running a team more than driving. |
+| Shared credits | One balance for the team, as ProTeam has it. A teammate's crash is everyone's problem. |
+| Team standings | Each division has team standings beside the drivers' (`teamscore.js`'s count *best*: the best two cars each round). |
+| Transfers | Only between seasons. A driver leaving takes nothing with them. |
 
-### Money
+### Credits: ProTeam's, plus money coming in
 
-**Team budget, in € (play money).** It is a currency of its own, apart from **credits**, and the two never convert.
-Credits are earned and spent on looks and wagers. If credits bought budget, money from the wager daily would buy
-careers; if budget bought credits, careers would be farmed for credits (`shop.js`: "nothing is sold for money"). The
-€ is drawn so the bills read like a real team's; it is never bought.
+ProTeam as it is on the branch:
 
-A ledger as for credits (`career_ledger`): each line an amount, a kind and what it was for, shown in full on the team
-page. Nothing changes a budget except a ledger line written by the server.
+- each team starts the season with the same credits (`league_seasons.budget.start`);
+- a car's entry is paid as its SS1 starts (`fee`); no credits, no start;
+- repairs are paid by the minute the mechanics spend (`perMin`); the mod sets the park's available time to what the
+  team can pay, and tells the server what was used (`POST /api/events/:id/repairs`);
+- the staff can grant or fine credits, with a reason everyone sees (`kind = 'adjust'`).
 
-**Coming in:**
+A ProTeam season only spends: what a team has is what it started with. A career also **earns**, so a good season
+shows on the balance and a bad one can be recovered. New kinds of `league_budget` rows, written by the server when an
+event's results are final:
 
-| Source | |
+| Kind | |
 |---|---|
-| Start grant | €60 000 and a car (below), once per Steam account, ever. |
-| Prize money | Each round, by place in the division; more higher up. Every finisher gets something, so finishing pays. |
-| Sponsors | Contracts signed at the start of a season (below). |
-| Season bonus | By final place in the division; doubled for a title. |
-| The dailies | A stipend for finishing the free daily (SS1): €1 000 a day, at most 5 a week. It ties the career to the daily habit without making the dailies a farm. |
+| `prize` | By place in the round, for every finisher (finishing pays). More higher up the divisions. |
+| `sponsor` | A sponsor objective met (below). |
+| `stipend` | Finishing the free daily (SS1): a little, at most 5 a week. It ties the career to the daily habit without making the dailies a farm. |
+| `allowance` | When a team can't pay one entry, the series pays it (at most twice a season), so a broke team still drives. |
 
-**Going out:**
+Each division's season sets its own ProTeam numbers. Example numbers, tuned once a beta season has run:
 
-| Cost | |
-|---|---|
-| Entry fee | Per round, by division (D4 free, D3 €2 000, D2 €5 000, D1 paid by the series). |
-| Repairs | At service parks during a round, and in the workshop between rounds (below). |
-| Cars | Bought new or used, sold at half price (below). |
-
-Example numbers to start from, tuned once real seasons run:
-
-| Division | Entry | P1 | P10 | Each finisher | Season P1 |
+| Division | Start | Entry / car | Repairs / min | Round P1 | Each finisher |
 |---|---|---|---|---|---|
-| D4 Rookie | free | €8 000 | €2 500 | €1 000 | €20 000 |
-| D3 National | €2 000 | €15 000 | €5 000 | €1 500 | €40 000 |
-| D2 Continental | €5 000 | €30 000 | €10 000 | €2 500 | €80 000 |
-| D1 WRSC | paid | €60 000 | €20 000 | €5 000 | €200 000 |
+| D4 Rookie | 20 000 | free | 50 | 3 000 | 500 |
+| D3 National | 40 000 | 2 000 | 150 | 6 000 | 800 |
+| D2 Continental | 80 000 | 5 000 | 300 | 12 000 | 1 500 |
+| D1 WRSC | 150 000 | 10 000 | 600 | 25 000 | 3 000 |
 
-### Cars
-
-The 18 cars of the game (`CATALOG.md`) form the garage. A team owns cars; each owned car is a row
-(`career_cars`) with its **condition** (the whole car as the mod reads it at the finish line: 27 parts' life points,
-the tyres, the windscreen cracks; `league_entries.car_state` on the `car-state` branch), its kilometres and its history.
-
-| Class | Cars | New | Repair factor |
-|---|---|---|---|
-| Rally4 | 208 Rally4 | €60 000 | 1.0 |
-| H3 | GTA 1300 Junior, Mini Cooper S, Fulvia HF | €40 000 | 0.8 |
-| H2 | 124 Abarth, A110 1.8 | €70 000 | 1.0 |
-| H1 | Stratos, 131 Abarth, Quattro Gr.4 | €110 000 | 1.5 |
-| Group A | 306 Maxi (K11), Delta Integrale, Impreza S3 (A8) | €120 000 to €150 000 | 1.8 |
-| Rally2 | Polo GTI R5, i20 Rally2, Fabia RS Rally2 | €200 000 | 2.5 |
-| Group B | 037 Evo 2 | €260 000 | 3.5 |
-| WR | 206 WRC, Xsara WRC | €350 000 | 5.0 |
-
-- **First car:** the 208 Rally4 or one H3 historic, the player's pick.
-- **Used cars:** the market lists cars other teams sold, at 70 % of new, **as they are**: their condition and
-  kilometres come with them. A tired used Rally2 is a real choice against a fresh Rally4.
-- **Selling:** at 50 % of new, less what it would cost to repair. A car is never lost: one written off (below)
-  stays in the garage as a wreck worth its parts.
-- **A car's class is the event's class:** a round for Rally2 takes only the team's Rally2 cars.
-
-### Repairs: the core of it
-
-The mod reads every part's life points (`drive.lua`, as the Service Park's repair screen shows them) and can put a
-whole car back into the game (`car-state`: the windscreen cracks and the repair screen carried). So:
-
-- **The car carries over.** A round starts with the car exactly as the workshop left it. The app takes the car from the
-  server at DRIVE and the mod puts it into the game before the first stage. Damage not repaired is driven.
-- **Service parks are billed.** Inside a round the game's own service parks work as always: the game's repair time
-  limits what the crew can do. The mod reads the car going in and coming out, and the server bills the difference.
-  Fixing everything you can in 30 minutes can cost more than the round pays.
-- **The workshop** (between rounds, website or app): each part, its state ("Light damage", "Heavy damage"... the game's
-  own words) and its price to put right. Repair all, repair one part, or none. No time limit, only money.
-- **Price of a part** = (1 − life) × the part's base cost × the class's repair factor. A big crash in a Rally4 costs
-  around €15 000; the same in a WRC car about €75 000. The part costs follow the game's own split (engine, gearbox,
-  suspension corners, body panels, radiator...), set in a table on the server (`careercosts.js`).
-- **Written off:** a car whose chassis or engine is below a floor can't start a round until it is rebuilt at 60 % of
-  new. That is rare, and expensive on purpose.
-- **Tyres:** each round includes the tyres the game gives at the service parks. Tyres charged per set come later, once
-  it is known whether the game lets the app limit the sets (open question below).
-
-The damage rules of career events are fixed: **Hardcore Mode** (the game's: damage, wear, failures and penalties at
-Realistic). `docs/hardcore-and-assists.md` has its save offsets and the design shelved on 2026-10-09; the career
-brings it back. With damage off the budget would mean nothing.
-
-### Running out of money
-
-Nobody is locked out:
-
-- **D4 is free to enter** and always pays its finishers. A team can drive its way back with a battered car.
-- **A series loan:** when a team cannot pay a round's entry or make its car start, the series lends it a Rally4 for the
-  round and keeps half its prize money. A loan car's damage is billed like any other.
-- **No debt.** The budget never goes below zero: a repair the team can't pay simply isn't made.
+- **Every season starts equal within a division**, as ProTeam does: no rich teams by inheritance. What a team earned
+  shows in its season, its standings and its sponsor offers, not in a head start. (Carrying a part of it over is an
+  open question below.)
+- **These are the championship's credits**, as on the branch: they never become ACR Daily's credits and can't be
+  bought with them (the wager daily would buy careers; careers would be farmed for credits).
 
 ### Sponsors
 
-At the start of each season the team is offered contracts and signs up to one main and two minor sponsors. Each has
-objectives that the server checks from the results:
+At the start of each season the principal signs up to one main and two minor sponsors from the offers. Each has
+objectives the server checks from the results, paid as `sponsor` rows:
 
 | Kind | Example | Pays |
 |---|---|---|
-| Per round | "Finish every stage" · "Top 10 on gravel" · "Repairs under €5 000" | per round met |
+| Per round | "Finish every stage" · "Top 10 on gravel" · "Under 10 minutes of repairs" | per round met |
 | Season | "Finish in the top half" · "Beat Kestrel Rallysport" · "Win a round in Wales" | at season end |
 | Risky | "Podium in 3 rounds" (pays big, and breaks the contract if missed by round 8) | big, or nothing |
 
-The offers follow the team's division and last season (a promoted rookie gets better offers). A sponsor's name and logo
+The offers follow the team's division and last season (a promoted rookie gets better ones). A sponsor's name and logo
 could go on the team's livery (`liveries.js`), as looks only.
+
+### Later: damage carried between rounds
+
+ProTeam repairs within a round: each round is a fresh Rally Weekend, so the car starts it whole. The `car-state`
+branch keeps the whole car at each finish line and can put it back into the game, so a later step could carry a car's
+damage **from one round to the next**, with a workshop between rounds billed from the parts' life points. Not in the
+first version: ProTeam's per-minute repairs already make every crash cost, and they work today.
 
 ## Divisions: promotion and relegation (下剋上)
 
@@ -193,7 +147,7 @@ The official **Career Championship** runs in divisions, each a championship of i
 | D1 WRSC | WR and Rally2, Group B as its own class. A fixed field (40 to start). |
 
 - **Season:** 12 rounds, one a week (Friday 00:00 UTC to the next, as the official leagues' plans already run,
-  `officialleagues.js`), each a 4 to 6 stage rally on one location. Then two weeks off for the market and contracts.
+  `officialleagues.js`), each a 4 to 6 stage rally on one location. Then two weeks off for transfers and sponsors.
 - **Promotion and relegation:** the top 20 % of each division go up, the bottom 20 % down (D1: the top 10 of D2 come up,
   the bottom 10 of D1 go down). Only drivers who drove 8 rounds or more count; the others stay where they were.
 - **Your division is a title you hold.** It shows by your name on the timing sheets all season ("D2"), as a licence
@@ -260,7 +214,8 @@ A sanctioned event:
   rating;
 - shows a **SANCTIONED** mark on its page and in the RALLIES list, which gives organizers a reason to grow a field;
 - counts for the organizer's record.
-- **Pays no €.** Money comes only from official rounds, so an organizer and friends can't make money from nothing.
+- **Pays no credits.** Credits come only from the official divisions, so an organizer and friends can't make them
+  from nothing.
 
 A sanctioned **championship** (4+ rounds, 30+ drivers who finished 3+ rounds) sends its champion to D2 for the next
 season, or to D1 if it has 100+ such drivers. That is the road up from a club that never touches the official ladder.
@@ -281,7 +236,7 @@ season, or to D1 if it has 100+ such drivers. That is the road up from a club th
 - Its rounds run in the open week like the others. **The final round is live:** a set date, a start order, everyone on
   the road in turn, as RANKED's sessions already run (`liverallies.js`, `livetickets.js`), shown on **WATCH TV** with the
   booth's commentary.
-- **The booth gets the career's stories:** title fights, promotion battles, a team down to its last € after Wales
+- **The booth gets the career's stories:** title fights, promotion battles, a team down to its last credits after Wales
   ("that's the sound of money leaving", Locke's favourite line from the booth). `commentator.py` gets each driver's
   season, division and budget mood as material.
 - **Human commentators:** an organizer can name a commentator for a live round, who drives nothing and talks over the
@@ -294,47 +249,49 @@ season, or to D1 if it has 100+ such drivers. That is the road up from a club th
 
 | | |
 |---|---|
-| The career on the server | The budget, the cars, their condition, the licences and the contracts are rows on the server, changed only by the server's own ledger lines. The app keeps nothing that counts. |
-| A ticket to start | DRIVE on a career round asks the server for a signed **stage ticket** (signed as `livetickets.js` signs the live relay's): the car to put into the game (its condition) and its hash. No connection, no ticket, no counted stage. |
-| The car checked | At each stage's start the mod reads the car and the app sends its hash with the start. A car that isn't the one the server gave (a repaired save, an edited file) makes the stage a DNF for review. |
-| A finish without a connection | As now: a finished stage waits on disk and is sent when the app is back online (`apptime.js`'s rules). The next stage needs a new ticket, so a round can't be driven offline. |
-| Game update breaks the mod | No mod, no car carried: career rounds **pause** (the week extended, no penalty) until the mod works again. The dailies go on as usual. |
-| One career per Steam account | As the rating is: the Steam id is the identity. The start grant comes once, ever. |
+| The career on the server | The credits (`league_budget`), the entries, the licences, the contracts and the divisions are rows on the server, changed only by the server. The app keeps nothing that counts. |
+| Starting needs the server | The entry fee is taken as SS1 starts (ProTeam's `entryFeeStmt`, only while the team has the credits), and the app asks the server for the team's repair minutes before each service park. No connection, no entry and no paid repairs. |
+| Repairs as reported | The mod caps the park's time at what the team can pay, and the app sends the minutes used. As with stage times, the server takes what the app sends; a report missing for a park the stage after it shows was passed is flagged for the stewards. |
+| A finish without a connection | As now: a finished stage waits on disk and is sent when the app is back online (`apptime.js`'s rules). |
+| Game update breaks the mod | Without the mod the park can't be capped: career rounds **pause** (the week extended, no penalty) until the mod works again. The dailies go on as usual. |
+| One career per Steam account | As the rating is: the Steam id is the identity. |
 
 ## How it fits the code
 
 | Part | Where |
 |---|---|
-| A round | A league event of an official league (`leagues.js`, `officialleagues.js`): Rally Weekend, stages, service parks, the retirement rule, stewards, seasons. Nothing new to drive it. |
-| Career rows | `careers` (steam id, team, licence, division, season), `career_cars` (owner, car, condition, km), `career_ledger`, `career_contracts`, `career_seasons`. A migration; `server/src/career.js` (rules, prices), `careerapi.js`, `careerpages.js`. |
-| The car carried | The `car-state` branch (the whole car at the finish line, kept per entry, restored for recovery) extended to put a team's car into a **new** rally, and to read the car at service park entry and exit. |
-| Billing | `careercosts.js`: part costs × class factor; the bill from the car's snapshots, never a figure from the app. |
-| Hardcore Mode | `docs/hardcore-and-assists.md`'s design, brought back for career events. |
+| Credits, entries, repairs | The `proteam` branch as it is (`teambudget.js`, `league_budget`, the mod's `service_budget`, the app's budget line). Merge it first. |
+| Money coming in | New `league_budget` kinds `prize`, `sponsor`, `stipend`, `allowance`, written by the cron when an event's results are final (`teamBalances` adds every kind already; its summary gets a column for each). |
+| A division | A ProTeam season of an official league (`officialleagues.js`: a plan of weekly rounds); one league per division, its season's budget from the division's numbers. |
+| Career rows | `careers` (steam id, licence, division, season), `career_contracts` (sponsors and their objectives), `career_seasons` (division moves). A migration; `server/src/career.js` (rules, the season rollover), `careerpages.js`. |
+| Hardcore Mode | `docs/hardcore-and-assists.md`'s design, brought back for career events: damage, wear and failures at Realistic, or the repairs mean little. |
 | Licence tests | REMIX (`remix.py`, `hardcore.js` stage names) with a seed per test; references from the drivers' runs. |
 | Sanctioned | A check when an event or season closes (the cron), writing the mark and the licence finishes. |
-| In the app | `ig_career.py` (the CAREER tab, as `ig_ranked.py`), the workshop and the ledger; DRIVE as for any league event. |
+| In the app | `ig_career.py` (the CAREER tab, as `ig_ranked.py`); DRIVE, the budget line and the park as ProTeam has them. |
 | TV | `broadcast.js` / `commentator.py`: the career's material for the booth; live finals as ranked sessions. |
 
 ## Building it in steps
 
-1. **Prove the car carries over.** With the `car-state` branch merged: put a stored car into a brand new Rally Weekend
-   and check, in the game, that the parts, the windscreen and the repair screen come as stored; read the car at a
-   service park's entry and exit. If this doesn't work, the repairs design changes (bills only, no carried damage).
-2. **Season 0 (beta):** D4 only, one division, 6 rounds. The budget, one car, the workshop, the bills, prize money.
-   Learn how much a season of real crashes costs and tune the numbers.
-3. **Season 1:** D3 and D4 with promotion; sponsors; the used car market; Pro Teams.
-4. **Licences and tests;** recce clocks on REMIX rounds.
-5. **Sanctioned events,** the trophy cabinet and the organizer record.
-6. **WRSC:** D1, the live final on WATCH TV, human commentators.
+1. **Merge ProTeam** and run one community ProTeam season as it is: it shows what a season of real repairs costs.
+2. **Money in:** prize, sponsor, stipend and allowance rows; the CAREER tab and page.
+3. **Season 0 (beta):** D4 only, one official ProTeam league, 6 rounds. Tune the start, fees, per-minute price and
+   prize money.
+4. **Season 1:** D3 and D4 with promotion and relegation; sponsors.
+5. **Licences and tests;** recce clocks on REMIX rounds.
+6. **Sanctioned events,** the trophy cabinet and the organizer record.
+7. **WRSC:** D1, the live final on WATCH TV, human commentators.
+8. **Maybe:** damage carried between rounds (`car-state`), with a workshop between them.
 
 ## Open questions (the owner's call)
 
-- **Currency:** a separate € budget (this design) or careers paid in credits? This design keeps them apart (wager daily,
-  farming).
+- **Carry-over:** every season starts equal within a division (as ProTeam), or does a part of what is left carry into
+  the next (say up to +25 % of the start)? Equal is fairer; a carry-over makes the bank balance matter.
+- **Repair price by class:** one per-minute price per division, or dearer for a WRC car than a Rally4 in the same
+  multi-class round?
 - **Tyres:** can the app limit the tyre sets a driver takes at a service park, through the save? If so, tyres become a
   cost and a choice (gravel softs or hards for three stages?).
 - **Pace of the economy:** one big crash should hurt but not end a season. The beta season's real bills set it.
 - **Divisions by region** from the start, or one world ladder until it is crowded? This design waits for ~200 a division.
-- **Can a Pro Team's principal be someone without a licence** (a manager who never drives)? This design says yes.
+- **Can a team's principal be someone who never drives?** This design says yes.
 - **The name "WRSC"** is Locke's working name and close to the real championship's. A name of ACR Daily's own may be
   safer.
