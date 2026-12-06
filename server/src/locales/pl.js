@@ -240,7 +240,7 @@ export default {
  "Next ›": "Dalej ›",
  "Page {0} of {1} · {2}": "Strona {0} z {1} · {2}",
  "Teams": "Zespoły",
- "Your team's tag shows next to your name. One team each, up to {0} drivers, joined with an invite code.": "Skrót twojego zespołu widać obok twojej nazwy. Jeden zespół na osobę, do {0} kierowców, dołączasz kodem zaproszenia.",
+ "Your team's tag shows next to your name. One team each, joined with an invite code.": "Skrót twojego zespołu widać obok twojej nazwy. Jeden zespół na osobę, dołączasz kodem zaproszenia.",
  "All teams": "Wszystkie zespoły",
  "Tag": "Skrót",
  "Team": "Zespół",

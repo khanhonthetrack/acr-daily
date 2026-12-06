@@ -35,7 +35,7 @@ import { driverRanked, driverRankedStmt } from './liverallies.js';
 export const NAME = { min: 3, max: 20, everyDays: 7 };
 export const AVATAR = { maxBytes: 60_000, min: 64, max: 512 };
 export const TEAM = {
-  nameMin: 3, nameMax: 30, maxMembers: 20, managers: 3,   // managers: the captain's help in team competitions (0042)
+  nameMin: 3, nameMax: 30, managers: 3,   // managers: the captain's help in team competitions (0042). No cap on drivers.
   fmtMax: { tag: 60, name: 160 },     // the most a tag / a name can be with its $ codes (src/tmtext.js)
   colors: ['#F4F4F5', '#E30613', '#FF9F43', '#FFD60A', '#7BE07B', '#4CD6C0', '#3DD5F3', '#5BA8FF', '#B48CFF', '#FF7AB6'],
 };
@@ -246,9 +246,9 @@ export async function driversApi(req, env, path, url, me, sameOrigin, now, { jso
     const t = code && await env.DB.prepare('SELECT * FROM teams WHERE code = ?').bind(code).first();
     if (!t) return err('no team has that code (it may have been renewed)', 404);
     if (await inTeam()) return err('leave your team first', 409);
-    const r = await env.DB.prepare(`INSERT OR IGNORE INTO team_members (steam_id, team_id, joined) SELECT ?1, ?2, ?3
-      WHERE (SELECT COUNT(*) FROM team_members WHERE team_id = ?2) < ?4`).bind(me.steam_id, t.id, now, TEAM.maxMembers).run();
-    if (!r.meta.changes) return err(`the team is full (${TEAM.maxMembers} drivers)`, 409);
+    const r = await env.DB.prepare('INSERT OR IGNORE INTO team_members (steam_id, team_id, joined) VALUES (?, ?, ?)')
+      .bind(me.steam_id, t.id, now).run();
+    if (!r.meta.changes) return err('leave your team first', 409);
     await namesChanged();
     return json({ id: t.id });
   }
@@ -458,7 +458,7 @@ async function teamPage(env, id, me, json, err) {
     members: mem.results.map((x) => ({ steamId: x.steam_id, name: x.name, avatar: x.avatar || null, country: x.country || null,
       rating: x.rating == null ? null : Math.round(x.rating), races: x.races || 0, joined: x.joined, captain: x.steam_id === team.captain,
       manager: x.steam_id !== team.captain && x.role === 'manager' })),
-    code: member ? showCode(team.code) : null, maxMembers: TEAM.maxMembers, maxManagers: TEAM.managers, colors: TEAM.colors,
+    code: member ? showCode(team.code) : null, maxMembers: null, maxManagers: TEAM.managers, colors: TEAM.colors,
     me: me ? { steamId: me.steam_id, member, captain: team.captain === me.steam_id,
       manager: member && team.captain !== me.steam_id && mem.results.some((x) => x.steam_id === me.steam_id && x.role === 'manager') } : null });
 }

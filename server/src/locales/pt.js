@@ -236,7 +236,7 @@ export default {
  "Next ›": "Próxima ›",
  "Page {0} of {1} · {2}": "Página {0} de {1} · {2}",
  "Teams": "Equipes",
- "Your team's tag shows next to your name. One team each, up to {0} drivers, joined with an invite code.": "A tag da sua equipe aparece ao lado do seu nome. Uma equipe por pessoa, até {0} pilotos, e entra-se com um código de convite.",
+ "Your team's tag shows next to your name. One team each, joined with an invite code.": "A tag da sua equipe aparece ao lado do seu nome. Uma equipe por pessoa, e entra-se com um código de convite.",
  "All teams": "Todas as equipes",
  "Tag": "Tag",
  "Team": "Equipe",

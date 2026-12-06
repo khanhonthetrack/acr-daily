@@ -232,7 +232,7 @@ export default {
  "Next ›": "Tovább ›",
  "Page {0} of {1} · {2}": "{0}. oldal / {1} · {2}",
  "Teams": "Csapatok",
- "Your team's tag shows next to your name. One team each, up to {0} drivers, joined with an invite code.": "A csapatod rövidítése a neved mellett látszik. Mindenkinek egy csapat, legfeljebb {0} versenyzővel, meghívókóddal lehet csatlakozni.",
+ "Your team's tag shows next to your name. One team each, joined with an invite code.": "A csapatod rövidítése a neved mellett látszik. Mindenkinek egy csapat, meghívókóddal lehet csatlakozni.",
  "All teams": "Minden csapat",
  "Tag": "Rövidítés",
  "Team": "Csapat",

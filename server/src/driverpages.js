@@ -318,7 +318,7 @@ export function rankingPage(env) {
 export function teamsPage(env) {
   return shell(t('Teams') + ' · ACR Daily', `${CSS}
   <div class="top"><div class="kick">ACR Daily</div><h1>${t('Teams')}</h1>
-  <p class="note">${t("Your team's tag shows next to your name. One team each, up to {0} drivers, joined with an invite code.", TEAM.maxMembers)}</p><div class="msg" id="m"></div></div>
+  <p class="note">${t("Your team's tag shows next to your name. One team each, joined with an invite code.")}</p><div class="msg" id="m"></div></div>
   <div class="grid" style="margin-top:22px" id="forms"></div>
   <h2>${t('All teams')}</h2><div class="tablewrap"><table id="teams"></table></div>`, `${DRV_JS()}
   var T=null;
@@ -357,7 +357,7 @@ export function teamPage(id, env, meta = {}) {
   function fact(k){var d=el('div'),b=el('b');for(var i=1;i<arguments.length;i++)add(b,arguments[i]);add(d,el('span','k',k),b);$('facts').appendChild(d)}
   function load(){return api('/api/teams/'+ID).then(render,function(e){$('name').textContent=e.status===404?${tq('No such team')}:${tq('Team')};msg('m',e.message)})}
   function render(t){X=t;document.title=t.name+' · ACR Daily';var n=$('name');n.innerHTML='';tag(n,t,'tagl');n.lastChild.style.fontSize='inherit';n.lastChild.style.marginRight='14px';tname(n,t);
-    $('facts').innerHTML='';fact(${tq('Drivers')},F(${tq('{0} of {1}')},t.members.length,t.maxMembers));fact(${tq('Rating')},t.rating!=null?String(t.rating):'–');
+    $('facts').innerHTML='';fact(${tq('Drivers')},String(t.members.length));fact(${tq('Rating')},t.rating!=null?String(t.rating):'–');
     var cap=t.members.filter(function(m){return m.captain})[0];if(cap)fact(${tq('Captain')},cap.name);
     var mgs=t.members.filter(function(m){return m.manager}).map(function(m){return m.name});if(mgs.length)fact(${tq('Managers')},mgs.join(', '));
     var cl=el('a',null,${tq('Team 1V1s ›')});cl.href='/team1v1'+(t.me&&!t.me.member?'?team='+t.id+'#new':'');var tc=el('a',null,${tq('Team cups ›')});tc.href='/tcups';

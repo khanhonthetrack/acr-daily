@@ -232,7 +232,7 @@ export default {
  "Next ›": "下一页 ›",
  "Page {0} of {1} · {2}": "第 {0} / {1} 页 · {2}",
  "Teams": "车队",
- "Your team's tag shows next to your name. One team each, up to {0} drivers, joined with an invite code.": "你的车队标签会显示在你的名字旁。每人只能加入一个车队，每队最多 {0} 名车手，凭邀请码加入。",
+ "Your team's tag shows next to your name. One team each, joined with an invite code.": "你的车队标签会显示在你的名字旁。每人只能加入一个车队，凭邀请码加入。",
  "All teams": "所有车队",
  "Tag": "标签",
  "Team": "车队",

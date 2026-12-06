@@ -232,7 +232,7 @@ export default {
  "Next ›": "次へ ›",
  "Page {0} of {1} · {2}": "{0} / {1} ページ · {2}",
  "Teams": "チーム",
- "Your team's tag shows next to your name. One team each, up to {0} drivers, joined with an invite code.": "チームのタグがあなたの名前の横に表示されます。参加できるチームは1人1つ、1チーム最大 {0} 人で、招待コードで参加します。",
+ "Your team's tag shows next to your name. One team each, joined with an invite code.": "チームのタグがあなたの名前の横に表示されます。参加できるチームは1人1つで、招待コードで参加します。",
  "All teams": "すべてのチーム",
  "Tag": "タグ",
  "Team": "チーム",
