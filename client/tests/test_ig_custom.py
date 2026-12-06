@@ -98,6 +98,28 @@ class Tabs(unittest.TestCase):
         self.assertEqual(ig.mem('live')['cu'], KEY)                              # (its page open)
 
 
+class Details(unittest.TestCase):
+    def test_its_page_has_the_car_to_register_with_and_registers_with_the_one_picked(self):
+        # (6 Dec 2026: a two-class event registered from its page went in the first car: its REGISTER had no CAR)
+        key = ('cu4', STARTS)
+        a = custom_app(data={key: {'phase': 'signup', 'me': {'signedUp': False}, 'entrants': [], 'starts': STARTS}})
+        ig = ig_of(a)
+        m = ig.mem('live')
+        ig_ranked._mem(ig)
+        m['mode'], m['cu'] = 'custom', key
+        tree = ig_ranked.page(ig)
+        self.assertIn('live.cu_cars:cu4', ids(tree))
+        self.assertIn('live.cu_reg:cu4|%d|driver' % STARTS, ids(tree))
+        ig_ranked.click(ig, 'cu_cars', 'cu4')
+        self.assertIn('live.cu_car:cu4|1', ids(ig_ranked.page(ig)))
+        ig_ranked.click(ig, 'cu_car', 'cu4|1')
+        a.api.live_custom.return_value = {'phase': 'signup', 'me': {'signedUp': True}}
+        with mock.patch.object(ig_custom.threading, 'Thread') as th:
+            th.side_effect = lambda target, **k: types.SimpleNamespace(start=target)
+            ig_ranked.click(ig, 'cu_reg', 'cu4|%d|driver' % STARTS)
+        a.api.live_custom.assert_called_once_with('cu4', STARTS, 'signup', {'role': 'driver', 'car': 'Citroen C3 Rally2'})
+
+
 class Crews(unittest.TestCase):
     def page(self, v):
         a = custom_app(data={KEY: v})

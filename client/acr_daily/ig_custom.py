@@ -228,14 +228,29 @@ def card(ig, m, e, now):
     if phase == 'running' and not e.get('cancelled'):
         acts.append(size(primary(tab_id(T, 'cu_tv', _key_arg(key)), _('WATCH TV  ›')), pad=[0, 10, 0, 0]))
     acts.append(size(link(tab_id(T, 'cu_open', _key_arg(key)), _('DETAILS  ›')), pad=[0, 10, 0, 0]))
+    choice = car_choice(ig, m, e, phase, role)
+    colour = CREW_COLOUR if e.get('crew') else LIVE()
+    return box(col(size(box(None, bg=colour if role else LINE2), h=4),
+                   row(body, size(clock, w=220, va='c') if clock else None,
+                       size(col(*acts, al='r', va='c'), w=300, va='c', pad=[10, 0, 24, 0])),
+                   choice),
+               bg=PANEL, pad=[0, 10, 0, 0])
+
+
+def car_choice(ig, m, e, phase, registered):
+    """CAR: the car to register with, on an event of several (its classes' cars), and once opened the cars to pick
+    from: on the event's card and on its DETAILS (whose REGISTER had none, so a driver was registered in the first car
+    of the list: a two-class event, 6 Dec 2026). None: one car, registered already, or registration not open."""
+    a = ig.app
+    T = _ig_ranked().TAB
     cars = e.get('cars') or []
-    car_line = None
-    if not role and phase == 'signup' and len(cars) > 1:
-        car_line = row(kicker(_('CAR'), va='c', pad=[0, 0, 10, 0]),
-                       btn(tab_id(T, 'cu_cars', e['key']), (car_of(a, e) or '') + '   ›', bg=BG, hov=PANEL2, fg=WHITE,
-                           hfg=WHITE, sz=16, f='semi', p=[12, 4, 12, 4], r=2, ol=LINE2), pad=[22, 0, 22, 12])
+    if registered or phase != 'signup' or len(cars) < 2:
+        return None
+    line = row(kicker(_('CAR'), va='c', pad=[0, 0, 10, 0]),
+               btn(tab_id(T, 'cu_cars', e['key']), (car_of(a, e) or '') + '   ›', bg=BG, hov=PANEL2, fg=WHITE,
+                   hfg=WHITE, sz=16, f='semi', p=[12, 4, 12, 4], r=2, ol=LINE2), pad=[22, 0, 22, 12])
     picker = None
-    if m.get('cu_cars') == e['key'] and car_line is not None:
+    if m.get('cu_cars') == e['key']:
         picked = car_of(a, e)
         lines = []
         for i in range(0, len(cars), 3):
@@ -245,12 +260,7 @@ def card(ig, m, e, now):
                                     w=360, pad=[0 if k == i else 8, 0, 0, 0])
                                for k, name in enumerate(cars[i:i + 3], start=i)], pad=[0, 0 if not lines else 8, 0, 0]))
         picker = col(*lines, pad=[22, 0, 22, 14])
-    colour = CREW_COLOUR if e.get('crew') else LIVE()
-    return box(col(size(box(None, bg=colour if role else LINE2), h=4),
-                   row(body, size(clock, w=220, va='c') if clock else None,
-                       size(col(*acts, al='r', va='c'), w=300, va='c', pad=[10, 0, 24, 0])),
-                   car_line, picker),
-               bg=PANEL, pad=[0, 10, 0, 0])
+    return col(line, picker)
 
 
 def LIVE():
@@ -300,6 +310,10 @@ def detail(ig, m, key, now):
     tv = tv_part(ig, key, v)
     if tv is not None:
         out.append(tv)
+    choice = car_choice(ig, m, e, v.get('phase'), e.get('myRole') or (v.get('me') or {}).get('signedUp')) if e else None
+    if choice is not None:                       # (the car to register with, as on its card)
+        out.append(box(choice, bg=PANEL, p=[0, 12, 0, 0]))
+        out.append(sp(h=10))
     crew = v.get('crew')
     if crew is not None:
         out.append(crew_part(ig, key, v, crew))
