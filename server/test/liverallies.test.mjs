@@ -158,21 +158,21 @@ test('turns: the top-ranked first, 20 s each; a start passes the turn on at once
   assert.deepEqual(v.queues[0].map((q) => [q.name, q.state, q.turnAt && q.turnAt - t0]),
     [['Cat', 'driving', 0], ['Ben', 'turn', 1200], ['Ann', 'waiting', null]]);
   assert.deepEqual([v.me.next.state, v.me.next.turnAt, v.me.next.deadline], ['turn', t0 + 1200, t0 + 21200]);
-  // Ann starts on red (08:05:04.8, Ben's turn): nothing yet; Ben starts at 08:05:09, her turn then: 4.2 s jumped, 5 s
+  // Ann starts on red (08:05:04.8, Ben's turn): nothing yet; Ben starts at 08:05:09, her turn then: 4.2 s jumped, exact
   await start(f, id, ANN, t0 + 5000, t0 + 4800);
   v = (await live(f, S(), ANN, t0 + 6000)).body;
   assert.deepEqual(v.queues[0].map((q) => [q.name, q.state, q.penaltyMs]), [['Cat', 'driving', 0], ['Ben', 'turn', 0], ['Ann', 'driving', 0]]);
   await start(f, id, BEN, t0 + 9500, t0 + 9000);
   v = (await live(f, S(), ANN, t0 + 10000)).body;
-  assert.deepEqual(v.queues[0].map((q) => [q.name, q.state, q.penaltyMs]), [['Cat', 'driving', 0], ['Ben', 'driving', 0], ['Ann', 'driving', 5000]]);
+  assert.deepEqual(v.queues[0].map((q) => [q.name, q.state, q.penaltyMs]), [['Cat', 'driving', 0], ['Ben', 'driving', 0], ['Ann', 'driving', 4200]]);
   assert.equal(v.me.next, null);
   const pen = f.db.prepare('SELECT * FROM league_penalties WHERE event_id = ?').all(id);
-  assert.deepEqual(pen.map((p) => [p.steam_id, p.stage_no, p.ms, p.by]), [[ANN, 0, 5000, 'acr-daily']]);
-  assert.match(pen[0].reason, /jump start: SS1 started 5 s before the turn/);
+  assert.deepEqual(pen.map((p) => [p.steam_id, p.stage_no, p.ms, p.by]), [[ANN, 0, 4200, 'acr-daily']]);
+  assert.match(pen[0].reason, /jump start: SS1 started 4\.200 s before the turn/);
   // in the standings: on the stage, as a steward's penalty
   await league(f, `/api/events/${id}/stage`, ANN, t0 + 7 * MIN, { no: 0, timeMs: 360000, penaltyMs: 0 });
   const row = (await live(f, S(), ANN, t0 + 7 * MIN)).body.standings.find((r) => r.steamId === ANN);
-  assert.deepEqual([row.stages[0].stewardMs, row.stages[0].totalMs], [5000, 365000]);
+  assert.deepEqual([row.stages[0].stewardMs, row.stages[0].totalMs], [4200, 364200]);
   // the same start sent again (the app's queue retried), and more looks: no second penalty
   await start(f, id, ANN, t0 + 25000, t0 + 4800);
   await live(f, S(), CAT, t0 + 26000);
@@ -195,8 +195,8 @@ test('a turn missed: to the end of the queue, the next turn at once; missed too 
   assert.deepEqual([cat.state, cat.moved], ['dns', LIVE.maxMoves]);
   assert.equal(rowOf(f, id, CAT).moved_at, t0 + 90000);
   assert.deepEqual([v.me.next, v.me.out.out], [null, 'dns']);
-  // out is out: a start made after that is refused (the app stops following the session), and no entry is made
-  const late = await start(f, id, CAT, t0 + 95000, t0 + 94000);
+  // out is out: a start made after that (and LIVE.lateMs) is refused (the app stops following the session), and no entry is made
+  const late = await start(f, id, CAT, t0 + 90000 + LIVE.lateMs + 2000, t0 + 90000 + LIVE.lateMs + 1000);
   assert.deepEqual([late.status, late.body.status], [200, 'dnf']);
   assert.match(late.body.reason, /did not start: missed the turn 4 times/);
   assert.equal(f.db.prepare('SELECT COUNT(*) AS n FROM league_entries WHERE steam_id = ?').get(CAT).n, 0);
@@ -229,6 +229,40 @@ test('a start on its way while the queue moves on: in the turn it was made in', 
     [['Ben', 'driving', 20000, 0], ['Cat', 'driving', 61000, 0]]);   // (in the order the turns came)
 });
 
+test('a start a few seconds after the turn ended: in that turn, no jump start (Secret Santa, 5 Dec 2026)', async () => {
+  const f = world();
+  const id = await published(f, [CAT, BEN, ANN]);
+  const t0 = H + LIVE.firstStartMs;
+  // Cat's turn 08:05:00-:20 goes by (the queue writes the miss: Cat to the end, Ben's turn), then her start comes,
+  // made at :23.7 (3.7 s late): in her turn, not a jump of Ben's and Ann's turns; the 3.7 s late added, exact
+  await live(f, S(), BEN, t0 + 21000);
+  assert.deepEqual([rowOf(f, id, CAT).moved, rowOf(f, id, CAT).moved_at], [1, t0 + 20000]);
+  const r = await start(f, id, CAT, t0 + 24000, t0 + 23700);
+  assert.equal(r.body.status, 'running');
+  await start(f, id, BEN, t0 + 30000, t0 + 30000);
+  await start(f, id, ANN, t0 + 40000, t0 + 40000);
+  const v = (await live(f, S(), ANN, t0 + 5 * MIN)).body;
+  assert.deepEqual(v.queues[0].map((q) => [q.name, q.state, q.penaltyMs]),
+    [['Cat', 'driving', 3700], ['Ben', 'driving', 0], ['Ann', 'driving', 0]]);
+  const late = f.db.prepare('SELECT * FROM league_penalties').all();
+  assert.deepEqual(late.map((p) => [p.steam_id, p.stage_no, p.ms]), [[CAT, 0, 3700]]);
+  assert.match(late[0].reason, /late start: SS1 started 3\.700 s after the turn ended/);
+  // more looks: no second penalty
+  await live(f, S(), BEN, t0 + 6 * MIN);
+  assert.equal(f.db.prepare('SELECT COUNT(*) AS n FROM league_penalties').get().n, 1);
+  // a start on time (within its turn) gets nothing: Ben's and Ann's above
+  // later than LIVE.lateMs: still judged against the turn at the end of the queue (a real jump start)
+  const g = world();
+  const id2 = await published(g, [CAT, BEN, ANN]);
+  await live(g, S(), BEN, t0 + 21000);
+  await start(g, id2, CAT, t0 + 32000, t0 + 20000 + LIVE.lateMs + 1000);
+  await start(g, id2, BEN, t0 + 35000, t0 + 35000);
+  await start(g, id2, ANN, t0 + 45000, t0 + 45000);
+  await live(g, S(), ANN, t0 + 5 * MIN);
+  const pen = g.db.prepare('SELECT * FROM league_penalties').all();
+  assert.deepEqual(pen.map((p) => [p.steam_id, p.ms]), [[CAT, 14000]]);
+});
+
 test('a later stage: a begin on its way when the queue made the entry a DNF undoes it', async () => {
   const f = world();
   const id = await published(f, [CAT]);
@@ -243,8 +277,8 @@ test('a later stage: a begin on its way when the queue made the entry a DNF undo
   await live(f, S(), CAT, t + 1000);
   assert.deepEqual([rowOf(f, id, CAT, 1).out, rowOf(f, id, CAT, 1).moved_at], ['dnf', t]);
   assert.equal(f.db.prepare('SELECT status FROM league_entries WHERE event_id = ? AND steam_id = ?').get(id, CAT).status, 'dnf');
-  // a start made later than that: still a DNF
-  const no = await league(f, `/api/events/${id}/begin`, CAT, t + 2000, { no: 1, at: 5, serverAt: t + 1000 });
+  // a start made later than that (and LIVE.lateMs): still a DNF
+  const no = await league(f, `/api/events/${id}/begin`, CAT, t + LIVE.lateMs + 2000, { no: 1, at: 5, serverAt: t + LIVE.lateMs + 1000 });
   assert.equal(no.body.status, 'dnf');
   // one made before it (in its last turn, still on its way): the DNF undone, the stage on
   const yes = await league(f, `/api/events/${id}/begin`, CAT, t + 3000, { no: 1, at: 6, serverAt: t - 5000 });

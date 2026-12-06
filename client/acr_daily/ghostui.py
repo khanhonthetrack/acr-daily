@@ -837,6 +837,10 @@ class GhostOverlay:
                     lines.append('flag %s %d %s' % (cid, seq, flag_path))
         for cls, n in sorted((warm or {}).items()):     # (the drivers' models on the stage: the mod makes them ahead)
             lines.append('warm %s %d %d' % (cls, n, seq))
+        # (a ghost near your car in see-through glass, or in its own paint: players lost frames to the glass, 6 Dec
+        # 2026; main.lua SEE). Said only when off: no line is glass, as an older app's
+        if not self.cfg.get('glass', True):
+            lines.append('glass 0 %d' % seq)
         w = getattr(getattr(self, 'app', None), 'watch', None)   # WATCH: the car the game's camera follows (watch.py)
         link = getattr(self, 'live', None)
         if link is not None and hasattr(link, 'set_follow'):
@@ -982,6 +986,7 @@ TUNE = [  # key, label, from, to, step: your own changes to the camera you are i
 CHECKS = [  # key, label (real cars in the game: always, config)
     ('on', _('Ghost cars on')),
     ('always', _('Show through trees and hills')),
+    ('glass', _('See-through up close')),
     ('mirror', _('Swap left and right')),
 ]
 

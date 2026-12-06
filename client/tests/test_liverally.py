@@ -318,6 +318,16 @@ class Page(Harness):
         walk(self.a._lr_page)
         return found[-1] if found else None
 
+    def test_a_private_custom_events_code_goes_with_its_session(self):
+        # (6 Dec 2026: a private CUSTOM event is seen, and watched on TV, only with its code)
+        from acr_daily import ig_custom
+        a = self.a
+        ig_custom.state(a)['codes']['cu6'] = 'XY12ZZ'
+        a._lr_poll(('cu6', H))
+        a.api.live_session.assert_called_with('cu6', H, code='XY12ZZ')
+        a._lr_poll(('rally2', H))
+        a.api.live_session.assert_called_with('rally2', H)
+
     def test_in_the_nav_and_on_home(self):
         a = self.a
         self.assertEqual(a._tab_parts['live'][0].cget('text'), 'RANKED')

@@ -2155,6 +2155,12 @@ class CommunityUI:
         if not game or getattr(self, '_lists_busy', False) or self._export_ahead() is not None \
                 or getattr(self, '_all_queue', None) is not None:
             return
+        try:
+            # (a set's stage list left with none of its stages, before the hidden sets come back: Thiérache's, parked
+            # when it was taken out, came back on its own, listed with no stages, and the game crashed on it, 5 Dec 2026)
+            community.drop_orphan_registries(game)
+        except OSError:
+            pass
         lt = stagelist.tools(tool) if stagelist.supported(game) else None
         if not lt:
             if stagelist.present(game) and stagelist.stale(game) and not community.game_running():

@@ -1,7 +1,8 @@
 """RANKED's chat on the stage (the user, 22 Nov 2026: "it was supposed to be while you're in the car, on stage"): the
 session's lines drawn over the game, left of the middle, while I'm in a ranked session and the game is on a stage
 (waiting for my turn, between stages); T writes a line (appui.lua: a box the keyboard types in, the car not driven
-meanwhile), Enter sends it, Esc puts it away; Page Up / Page Down scroll back. On / off: SETTINGS (rankedchat.on).
+meanwhile), Enter sends it, Esc puts it away; Page Up / Page Down scroll back. On / off: its own TURN OFF / TURN ON
+buttons on the stage, and SETTINGS (rankedchat.on).
 The lines come and go through rankedchat.py (the server's: only the session's drivers)."""
 import time
 
@@ -32,18 +33,23 @@ def session_key(app):
 
 
 def overlay(ig):
-    """-> the chat's tree over the stage, or None (no session, the chat off)."""
+    """-> the chat's tree over the stage, or None (no session); the chat off: its TURN ON button alone."""
     a = ig.app
-    if not rankedchat.on(a):
-        return None
     key = session_key(a)
     if not key:
         return None
+    watching = bool(getattr(getattr(a, 'watch', None), 'on', False))
+    if not rankedchat.on(a):
+        # (turned off by its TURN OFF: a small button where it was, to bring it back; the user, 6 Dec 2026 "there is a
+        # button to turn it off, but how to turn it back on?")
+        pill = btn('chat:on', c=row(txt(_('CHAT'), 12, 'bold', 'FFFFFF', sp=120, va='c'), sp(8),
+                                    txt(_('TURN ON'), 12, 'bold', LIVE_C, va='c')),
+                   bg=NAVY, hov='1C2A48', p=[10, 3, 10, 3], r=2)
+        return col(sp(fill=1), row(pill, sp(fill=1)), sp(h=BOTTOM_WATCHING if watching else BOTTOM))
     m = ig.mem('chat-stage')
     st = rankedchat.state(ig.mem('live'), key)
     rankedchat.poll(a, st, key)
     # (watching meanwhile: fewer lines, lower, just over the broadcast's ACR DAILY mark, under its tower: 28 Nov 2026)
-    watching = bool(getattr(getattr(a, 'watch', None), 'on', False))
     shown = SHOWN_WATCHING if watching else SHOWN
     back = max(0, min(m.get('back', 0), max(0, len(st['lines']) - shown)))
     m['back'] = back
@@ -85,8 +91,8 @@ def key(ig, what):
         m['back'] = max(0, m.get('back', 0) - 3)
     elif what in ('typing', 'idle'):
         m['typing'] = what == 'typing'
-    elif what == 'off':                    # (its TURN OFF button: as SETTINGS' Ranked chat switch)
-        if rankedchat.on(ig.app):
+    elif what in ('off', 'on'):            # (its TURN OFF / TURN ON buttons: as SETTINGS' Ranked chat switch)
+        if rankedchat.on(ig.app) != (what == 'on'):
             rankedchat.toggle(ig.app)
         m['typing'] = False
     m['at'] = time.monotonic()

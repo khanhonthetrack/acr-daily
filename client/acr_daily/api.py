@@ -670,10 +670,12 @@ class Api:
         live (the rules), pollS}."""
         return self._req('GET', '/api/liverallies', auth=True, timeout=10)
 
-    def live_session(self, series, starts):
+    def live_session(self, series, starts, code=None):
         """One session: its sign-ups, then its rally (event: as /api/me/events gives one), queues (one a stage, SS1's the
-        start list), standings, me ({signedUp, car, next: my next slot}), pollS."""
-        return self._req('GET', '/api/liverallies/%s/%d' % (series, int(starts)), auth=True, timeout=10)
+        start list), standings, me ({signedUp, car, next: my next slot}), pollS. code: a private CUSTOM event's (without
+        it, and not in it: {locked: true}, nothing of it)."""
+        q = '?code=%s' % urllib.parse.quote(code) if code else ''
+        return self._req('GET', '/api/liverallies/%s/%d%s' % (series, int(starts), q), auth=True, timeout=10)
 
     def live_signup(self, series, starts, car):
         return self._req('POST', '/api/liverallies/%s/%d/signup' % (series, int(starts)), {'car': car}, auth=True, timeout=10)

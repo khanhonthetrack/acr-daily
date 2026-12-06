@@ -208,11 +208,15 @@ class LiveRallyUI:
             return
         self._lr_busy.add(key)
         self._lr_at[key] = time.monotonic()
+        code = None
+        if str(key[0]).startswith('cu'):              # (a private CUSTOM event: its code, typed on CUSTOM)
+            from . import ig_custom
+            code = ig_custom.state(self)['codes'].get(key[0])
 
         def go():
             t0 = time.time()
             try:
-                r, msg = self.api.live_session(*key), ''
+                r, msg = (self.api.live_session(*key, code=code) if code else self.api.live_session(*key)), ''
             except ApiError as e:
                 r, msg = None, str(e)
             _c().ui(self.root, self._lr_set_session, key, r, msg, t0, time.time())

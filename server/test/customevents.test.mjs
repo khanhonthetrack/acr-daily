@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { autoOpen, checkCustom, checkLogo, CUSTOM, customApi } from '../src/customevents.js';
 import { crewNotesFor, liveApi, timingOf, turnsOf } from '../src/liverallies.js';
 import { MENU_NAMES } from '../src/stages.js';
-import { crewsOfEvent } from '../src/leaguesapi.js';
+import { crewsOfEvent, leaguesApi } from '../src/leaguesapi.js';
 import { fakeD1, sid } from './faked1.mjs';
 
 const MIN = 60000, H = 3600000;
@@ -93,6 +93,55 @@ test('made on the website, listed; a private one: its code to see and register; 
   // three at once
   for (let k = 0; k < 2; k++) assert.equal((await custom(f, '/api/custom', ANN, NOW, form())).status, 200);
   assert.equal((await custom(f, '/api/custom', ANN, NOW, form())).status, 409);
+});
+
+test('TV for everyone (the user, 6 Dec 2026): a public one under way in WATCH LIVE; a private one: its code to watch', async () => {
+  const f = world();
+  const pub = (await custom(f, '/api/custom', ANN, NOW, form())).body.id;
+  const made = (await custom(f, '/api/custom', ANN, NOW, form({ public: false, name: 'Secret Night Rally' }))).body;
+  const priv = made.id, code = (await custom(f, `/api/custom/${priv}`, ANN)).body.code;
+  const P = `/api/liverallies/cu${pub}/${START}`, Q = `/api/liverallies/cu${priv}/${START}`;
+  assert.equal((await live(f, `${P}/signup`, BEN, NOW, { car: 'Skoda Fabia RS Rally2' })).status, 200);
+  assert.equal((await live(f, `${Q}/signup`, BEN, NOW, { car: 'Skoda Fabia RS Rally2', code })).status, 200);
+  const T1 = START + MIN;
+  for (const S of [P, Q]) assert.ok((await live(f, S, BEN, T1)).body.eventId);
+  // the private one: Cat (not in it) sees a lock, nothing of it; with its code, the whole; its maker and drivers too
+  const shut = (await live(f, Q, CAT, T1)).body;
+  assert.equal(shut.locked, true);
+  assert.equal(shut.event, undefined);
+  assert.deepEqual([shut.entrants, shut.queues, shut.standings], [[], [], []]);
+  const open = (await live(f, `${Q}?code=${code.toLowerCase()}`, CAT, T1)).body;
+  assert.equal(open.locked, undefined);
+  assert.equal(open.event.stages.length, 2);
+  assert.equal(open.queues[0][0].steamId, BEN);
+  for (const who of [ANN, BEN]) assert.ok((await live(f, Q, who, T1)).body.event, who);
+  assert.equal((await live(f, `${Q}?code=WRONGCD1`, CAT, T1)).body.locked, true);
+  assert.ok((await live(f, P, CAT, T1)).body.event, 'a public one: whole for anyone');
+  // RANKED's WATCH LIVE (the overview): the public one under way for Cat, not the private one; Ben's listed once
+  const ov = (await live(f, '/api/liverallies', CAT, T1)).body;
+  const cu = ov.sessions.filter((s) => s.custom);
+  assert.deepEqual(cu.map((s) => [s.series, s.phase, s.signedUp]), [[`cu${pub}`, 'running', false]]);
+  assert.ok(cu[0].eventId);
+  assert.ok(ov.series.some((s) => s.key === `cu${pub}` && s.special));
+  const ben = (await live(f, '/api/liverallies', BEN, T1)).body.sessions.filter((s) => s.series === `cu${pub}`);
+  assert.deepEqual(ben.map((s) => s.signedUp), [true]);
+  // its driver done: no longer under way to watch
+  f.db.prepare(`INSERT INTO league_entries (event_id, steam_id, car, status, done, total_ms, started, updated)
+    VALUES (?, ?, 'Skoda Fabia RS Rally2', 'finished', 2, 1, 0, 0)`).run(cu[0].eventId, BEN);
+  assert.equal((await live(f, '/api/liverallies', CAT, T1)).body.sessions.filter((s) => s.custom).length, 0);
+  // the plain WATCH list: the private one's driver kept from Cat, shown to its maker and to Ben
+  const privEv = open.eventId;
+  f.db.prepare(`INSERT INTO event_live (event_id, steam_id, stage_no, progress, state, updated) VALUES (?, ?, 0, 0.5, 'live', ?)`)
+    .run(privEv, BEN, T1);
+  const watchList = async (me) => {
+    const url = new URL('https://acrdaily.com/api/events/live');
+    const res = await leaguesApi(new Request(url), f.env, url.pathname, url, me && { steam_id: me, name: 'x' }, true, T1 + 1000);
+    return (await res.json()).drivers.map((d) => d.eventId);
+  };
+  assert.deepEqual(await watchList(CAT), []);
+  assert.deepEqual(await watchList(null), []);
+  assert.deepEqual(await watchList(ANN), [privEv]);
+  assert.deepEqual(await watchList(BEN), [privEv]);
 });
 
 test('its size; at the start only the registered drivers start, car 1 after its own wait, the next a set interval on', async () => {

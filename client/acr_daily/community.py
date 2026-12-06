@@ -1057,6 +1057,7 @@ def uninstall(game, item_id):
     from . import stageswitch, stagecalendars
     stageswitch.forget(game, 'acrdaily', gone)            # (taken out while hidden: its parked copies go too)
     stagecalendars.drop_orphans(game)                     # (Tossa's Rally Weekend calendars of ours: with it)
+    drop_orphan_registries(game)                          # (a set's stage list with none of its stages left)
     if left:
         raise CommunityError('files', "couldn't take out %s" % ', '.join(left))
     return gone
@@ -1105,8 +1106,36 @@ def _registry_members(game, reg):
 
 
 def _drop_registry(game, reg):
+    """The set's stage list out of ~mods, a parked copy too (the stage switch's <name>.acrdaily-off). Left parked, the
+    next unpark brought it back with none of the set's stages: Thiérache in the game's menu, the game crashing on it
+    (Pedrofff86, 5 Dec 2026: Thiérache taken out, Tossa put in, Thiérache still listed)."""
+    from .stageswitch import OFF
     for x in ('pak', 'ucas', 'utoc'):
-        _rm(os.path.join(mods_dir(game), '%s.%s' % (reg['name'], x)))
+        for o in ('', OFF):
+            _rm(os.path.join(mods_dir(game), '%s.%s%s' % (reg['name'], x, o)))
+
+
+# The stage lists place_registry makes, under a set's own name: Oxmod's. One in ~mods (shown or parked) with none of its
+# set's items installed is left over (taken out before _drop_registry took its parked copy too): drop_orphan_registries.
+REGISTRY_NAMES = ('zz_acrxs_oxmod_registry_P',)
+
+
+def drop_orphan_registries(game):
+    """A set's stage list of ours with none of the set's items installed (shown or parked) taken out, the game
+    closed. -> the names taken out."""
+    if not game or game_running():
+        return []
+    mine = {(v.get('registry') or {}).get('name') for v in installed(game).values()}
+    gone = []
+    for name in REGISTRY_NAMES:
+        if name in mine:
+            continue
+        from .stageswitch import OFF
+        if any(os.path.exists(os.path.join(mods_dir(game), '%s.%s%s' % (name, x, o)))
+               for x in ('pak', 'ucas', 'utoc') for o in ('', OFF)):
+            _drop_registry(game, {'name': name})
+            gone.append(name)
+    return gone
 
 
 def registry_tools(game, reg, say=None):
