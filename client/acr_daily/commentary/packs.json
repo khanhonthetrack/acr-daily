@@ -32,12 +32,12 @@
   "version": "4df45ecd93"
  },
  "hu": {
-  "file": "hu-e7a868264d.zip",
-  "files": 11559,
+  "file": "hu-e916e3137b.zip",
+  "files": 11851,
   "label": "TAMÁS",
-  "sha256": "e9d086155621eb93f408fcf94d1613b85668efc4bfa97b0af78c383015beac59",
-  "size": 239999111,
-  "version": "e7a868264d"
+  "sha256": "e5f2699681b53b8a40672332d7fc505c6a1f8bbf92fdcf87d0104daac05205d3",
+  "size": 178964946,
+  "version": "e916e3137b"
  },
  "it": {
   "file": "it-96edff7f53.zip",
@@ -56,12 +56,12 @@
   "version": "ebba405ca4"
  },
  "pl": {
-  "file": "pl-6992df8458.zip",
-  "files": 11666,
+  "file": "pl-4ae67e59ef.zip",
+  "files": 11961,
   "label": "MAREK",
-  "sha256": "820a8144ca85c9f5bdbff121f9a2f4eec6eb0b778620eb60b14f57f0e981f567",
-  "size": 251034213,
-  "version": "6992df8458"
+  "sha256": "f4b17d29bc6ba3b44a5bc4020e38e75de3c70d2164e4fc598f8f98c1fca02856",
+  "size": 186234574,
+  "version": "4ae67e59ef"
  },
  "pt": {
   "file": "pt-348d62e594.zip",
