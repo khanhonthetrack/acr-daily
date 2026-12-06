@@ -3031,5 +3031,18 @@ export default {
  "Credits each for the driver and the co-driver of a finish": "Kredit a versenyzőnek és a navigátornak is a célba érésért",
  "Credits for finishing": "Kredit a célba érésért",
  ": {0} for each stage you finish, once a week.": ": {0} minden szakaszért, amelyen célba érsz, hetente egyszer.",
- "{0} for your first finish this week": "{0} az első célba érésedért ezen a héten"
+ "{0} for your first finish this week": "{0} az első célba érésedért ezen a héten",
+ "A live round of": "Élő forduló:",
+ "Its results count in the championship's standings; its members can register.": "Eredményei beszámítanak a bajnokság állásába; tagjai nevezhetnek.",
+ "None: a one-off event of the championship": "Nincs: a bajnokság egyedi versenye",
+ "Only the championship's owner and admins add its rounds.": "Csak a bajnokság tulajdonosa és adminjai adhatnak hozzá fordulót.",
+ "its results count in the championship's standings.": "eredményei beszámítanak a bajnokság állásába.",
+ "live": "élő",
+ "Live rounds": "Élő fordulók",
+ "+ Live round": "+ Élő forduló",
+ "Drivers register, then go one car at a time; its results count in the season.": "A versenyzők neveznek, majd egyesével indulnak; az eredmények beszámítanak a szezonba.",
+ "registration opens {0}": "nevezés: {0}-tól",
+ "no such championship": "nincs ilyen bajnokság",
+ "only the championship's owner and admins make its rounds": "csak a bajnokság tulajdonosa és adminjai hozhatnak létre fordulót",
+ "that season is not this championship's": "az a szezon nem ehhez a bajnoksághoz tartozik"
 };

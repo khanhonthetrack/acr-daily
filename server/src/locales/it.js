@@ -3067,5 +3067,18 @@ export default {
  "Credits each for the driver and the co-driver of a finish": "Crediti per il pilota e il copilota a ogni arrivo",
  "Credits for finishing": "Crediti per l'arrivo",
  ": {0} for each stage you finish, once a week.": ": {0} per ogni prova che porti al traguardo, una volta a settimana.",
- "{0} for your first finish this week": "{0} per il tuo primo arrivo della settimana"
+ "{0} for your first finish this week": "{0} per il tuo primo arrivo della settimana",
+ "A live round of": "Una prova live di",
+ "Its results count in the championship's standings; its members can register.": "I risultati contano nella classifica del campionato; i suoi membri possono iscriversi.",
+ "None: a one-off event of the championship": "Nessuna: un evento singolo del campionato",
+ "Only the championship's owner and admins add its rounds.": "Solo il proprietario e gli admin del campionato aggiungono le sue prove.",
+ "its results count in the championship's standings.": "i risultati contano nella classifica del campionato.",
+ "live": "live",
+ "Live rounds": "Prove live",
+ "+ Live round": "+ Prova live",
+ "Drivers register, then go one car at a time; its results count in the season.": "I piloti si iscrivono, poi partono una macchina alla volta; i risultati contano per la stagione.",
+ "registration opens {0}": "iscrizioni dal {0}",
+ "no such championship": "campionato inesistente",
+ "only the championship's owner and admins make its rounds": "solo il proprietario e gli admin del campionato creano le sue prove",
+ "that season is not this championship's": "quella stagione non è di questo campionato"
 };

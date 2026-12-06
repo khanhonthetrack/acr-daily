@@ -80,16 +80,23 @@ function listOut(s, r, now, sid) {
     cars: carsOfSeries(s).map((c) => c.name),
     crew: s.crew, public: s.public, maxDrivers: s.maxDrivers, signups: r.n || 0, myRole: r.my_role || null,
     eventId: r.event_id || null, gapS: s.timing.gapMs / 1000, turnS: s.timing.turnMs / 1000, breakMin: s.timing.breakMs / MIN,
-    firstMin: s.timing.firstStartMs / MIN, openMin: Math.round(s.openMs / MIN), cancelled: s.cancelled };
+    firstMin: s.timing.firstStartMs / MIN, openMin: Math.round(s.openMs / MIN), cancelled: s.cancelled,
+    // (a championship's live round: whose, and the season it counts in; null: a one-off of the championship)
+    championship: s.champ ? { id: s.champ.leagueId, name: r.champ_name || null, seasonId: s.champ.seasonId,
+      season: r.season_name || null, page: `/l/${s.champ.leagueId}` } : null };
 }
 
-const LIST_SQL = `SELECT c.*, p.name AS owner_name, ls.event_id,
+const LIST_SQL = `SELECT c.*, p.name AS owner_name, ls.event_id, cl.name AS champ_name, cs.name AS season_name,
+    EXISTS (SELECT 1 FROM league_members cm WHERE cm.league_id = c.league_id AND cm.steam_id = ?1) AS champ_member,
     (SELECT COUNT(*) FROM live_signups u WHERE u.series = 'cu' || c.id AND u.starts = c.starts AND ${DRIVER_ROW}) AS n,
     (SELECT COALESCE(u.role, 'driver') FROM live_signups u WHERE u.series = 'cu' || c.id AND u.starts = c.starts AND u.steam_id = ?1) AS my_role
   FROM custom_events c LEFT JOIN players p ON p.steam_id = c.owner
-    LEFT JOIN live_sessions ls ON ls.series = 'cu' || c.id AND ls.starts = c.starts`;
+    LEFT JOIN live_sessions ls ON ls.series = 'cu' || c.id AND ls.starts = c.starts
+    LEFT JOIN leagues cl ON cl.id = c.league_id LEFT JOIN league_seasons cs ON cs.id = c.season_id`;
+// (a private championship's live round: its members see it as well)
 const SEEN = `(c.public = 1 OR c.owner = ?1 OR EXISTS (SELECT 1 FROM live_signups u WHERE u.series = 'cu' || c.id
-    AND u.starts = c.starts AND u.steam_id = ?1))`;
+    AND u.starts = c.starts AND u.steam_id = ?1)
+    OR (c.league_id IS NOT NULL AND EXISTS (SELECT 1 FROM league_members cm WHERE cm.league_id = c.league_id AND cm.steam_id = ?1)))`;
 
 /** GET /api/custom: to come and under way (by start), and the last week's over (newest first) with their winners. */
 async function listAll(env, sid, now) {
@@ -121,7 +128,7 @@ async function oneOut(env, id, sid, now, code) {
   if (!s) return null;
   const mine = !!sid && sid === s.owner;
   // (private: seen by its maker, its drivers and anyone with its code; the others know it is there)
-  const can = s.public || mine || r.my_role || (code && normCode(code) === s.code);
+  const can = s.public || mine || r.my_role || r.champ_member || (code && normCode(code) === s.code);
   const out = { ...listOut(s, r, now, sid), canSee: !!can };
   if (!can) return { id: s.id, name: s.name, public: false, canSee: false, logo: out.logo, owner: out.owner, starts: s.starts, phase: out.phase };
   const hide = s.spec.hide || null;
@@ -166,6 +173,27 @@ export async function logoResponse(env, id, version) {
     'Cache-Control': String(r.updated) === version ? 'public, max-age=31536000, immutable' : 'public, max-age=60' } });
 }
 
+/** A championship's live round (the user, 6 Dec 2026: "championships allowing multiplayer events which also count"):
+ *  b = {id: the championship's, season: a season's id of it, or null: a one-off of the championship}. Its owner and
+ *  admins only (they make its events), a championship only (not a rally, a cup...). -> {leagueId, seasonId, public} or
+ *  {error, status}. */
+export async function champFor(env, sid, b) {
+  const id = String((b && b.id) || '');
+  const [l, m] = await env.DB.batch([
+    env.DB.prepare('SELECT id, kind, owner, public FROM leagues WHERE id = ?').bind(id),
+    env.DB.prepare('SELECT role FROM league_members WHERE league_id = ? AND steam_id = ?').bind(id, sid)]);
+  const lg = l.results[0];
+  if (!lg || lg.kind !== 'league') return { error: 'no such championship', status: 404 };
+  if (lg.owner !== sid && (m.results[0] || {}).role !== 'admin') return { error: 'only the championship\'s owner and admins make its rounds', status: 403 };
+  let seasonId = null;
+  if (b.season != null && b.season !== '') {
+    const se = await env.DB.prepare('SELECT id FROM league_seasons WHERE id = ? AND league_id = ?').bind(Math.round(+b.season), id).first();
+    if (!se) return { error: 'that season is not this championship\'s' };
+    seasonId = se.id;
+  }
+  return { leagueId: id, seasonId, public: lg.public ? 1 : 0 };
+}
+
 /** /api/custom...: a Response, or null when the path isn't one. me: the signed-in player row or null. */
 export async function customApi(req, env, path, url, me, sameOrigin, now = Date.now()) {
   if (path !== '/api/custom' && !path.startsWith('/api/custom/')) return null;
@@ -196,12 +224,16 @@ export async function customApi(req, env, path, url, me, sameOrigin, now = Date.
       .bind(sid, now).first();
     if (n.n >= CUSTOM.perOwner) return err(`you have ${CUSTOM.perOwner} events to come or under way already`, 409);
     const v = c.value;
+    const ch = b.championship ? await champFor(env, sid, b.championship) : null;
+    if (ch && ch.error) return err(ch.error, ch.status || 400);
+    if (ch) v.public = ch.public;                      // (seen and entered as its championship is: champBars)
     const sp = await checkSpec(env, b.event, v, now);
     if (sp.error) return err(sp.error);
     const r = await env.DB.prepare(`INSERT INTO custom_events (owner, name, about, spec, starts, signup_from, open_ms, first_ms, turn_ms,
-        gap_ms, break_ms, max_drivers, public, code, crew, created, updated) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+        gap_ms, break_ms, max_drivers, public, code, crew, created, updated, league_id, season_id)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
       .bind(sid, v.name, v.about, JSON.stringify(sp.value), v.starts, v.signupFrom, v.openMs, v.firstMs, v.turnMs, v.gapMs, v.breakMs,
-        v.maxDrivers, v.public, newCode(), v.crew, now, now).run();
+        v.maxDrivers, v.public, newCode(), v.crew, now, now, ch ? ch.leagueId : null, ch ? ch.seasonId : null).run();
     return json({ id: r.meta.last_row_id, starts: v.starts });
   }
   const row = await env.DB.prepare('SELECT * FROM custom_events WHERE id = ?').bind(id).first();
@@ -239,6 +271,13 @@ export async function customApi(req, env, path, url, me, sameOrigin, now = Date.
     const c = checkCustom({ ...b, starts: +b.starts === s.starts ? now + CUSTOM.leadMin * MIN : b.starts }, now);
     if (c.error) return err(c.error);
     const v = { ...c.value, starts: +b.starts === s.starts ? s.starts : c.value.starts };
+    let seasonId = s.champ ? s.champ.seasonId : null;
+    if (s.champ) {                                     // (a championship's round: in it for good; its season may change)
+      const ch = await champFor(env, sid, { id: s.champ.leagueId, season: b.championship ? b.championship.season : seasonId });
+      if (ch.error) return err(ch.error, ch.status || 400);
+      v.public = ch.public;
+      seasonId = ch.seasonId;
+    }
     const sp = await checkSpec(env, b.event, v, now);
     if (sp.error) return err(sp.error);
     const ups = await env.DB.prepare(`SELECT COUNT(*) AS n FROM live_signups u WHERE series = ? AND starts = ? AND ${DRIVER_ROW}`)
@@ -252,13 +291,14 @@ export async function customApi(req, env, path, url, me, sameOrigin, now = Date.
     }
     await env.DB.batch([
       env.DB.prepare(`UPDATE custom_events SET name = ?, about = ?, spec = ?, starts = ?, signup_from = ?, open_ms = ?, first_ms = ?,
-          turn_ms = ?, gap_ms = ?, break_ms = ?, max_drivers = ?, public = ?, crew = ?, updated = ? WHERE id = ?`)
+          turn_ms = ?, gap_ms = ?, break_ms = ?, max_drivers = ?, public = ?, crew = ?, updated = ?, season_id = ? WHERE id = ?`)
         .bind(v.name, v.about, JSON.stringify(sp.value), v.starts, v.signupFrom, v.openMs, v.firstMs, v.turnMs, v.gapMs, v.breakMs,
-          v.maxDrivers, v.public, v.crew, now, id),
+          v.maxDrivers, v.public, v.crew, now, seasonId, id),
       // (a new start: its sign-ups and chat go with it)
       env.DB.prepare('UPDATE live_signups SET starts = ? WHERE series = ? AND starts = ?').bind(v.starts, s.key, s.starts),
       env.DB.prepare('UPDATE live_chat SET starts = ? WHERE series = ? AND starts = ?').bind(v.starts, s.key, s.starts),
-      env.DB.prepare('UPDATE leagues SET name = ? WHERE id = ?').bind(v.name, s.holder)]);
+      // (its holder named as it: a championship's round is in the championship, never renamed)
+      ...(s.champ ? [] : [env.DB.prepare('UPDATE leagues SET name = ? WHERE id = ?').bind(v.name, s.holder)])]);
     return json({ id, starts: v.starts });
   }
   return err('not found', 404);
@@ -304,7 +344,7 @@ function phaseChip(e){var p=e.phase;return el('span','chip'+(p==='signup'?' open
   p==='signup'?${tq('registration open')}:p==='running'?${tq('under way')}:p==='upcoming'?${tq('registration soon')}:p==='cancelled'?${tq('called off')}:${tq('over')})}
 function logoOf(e,cls){if(e.logo){var i=el('img',cls||'lg');i.src=e.logo;i.alt='';return i}var d=el('div','ph','C');return d}
 function card(e){var a=el('a','cuc'+(e.phase==='running'?' run':'')+(e.phase==='cancelled'?' off':''));a.href=e.page;
-  var b=el('div','b');add(b,add(el('div'),phaseChip(e),e.crew?el('span','chip crew',${tq('crews')}):null,e.public?null:el('span','chip',${tq('private')})),
+  var b=el('div','b');add(b,add(el('div'),phaseChip(e),e.championship?el('span','chip',e.championship.name||${tq('Championship')}):null,e.crew?el('span','chip crew',${tq('crews')}):null,e.public?null:el('span','chip',${tq('private')})),
     el('div','nm',e.name),el('div','ln',hm(e.starts)+' · '+PL(e)),
     el('div','ln',CR(e)+' · '+F(${tq('{0} stages')},e.stages)),
     el('div','ln',F(e.crew?${tq('{0} / {1} crews')}:${tq('{0} / {1} drivers')},e.signups,e.maxDrivers)+(e.owner&&e.owner.name?' · '+F(${tq('by {0}')},e.owner.name):'')));
@@ -344,7 +384,7 @@ export function customEditPage(env, id = null) {
   <div id="imp"></div>
   <div class="builder" id="b"><div class="empty">${t('Loading…')}</div></div>`, `${BUILDER_JS()}${IMPORT_JS()}
   navOn('ranked');
-  var ID=${JSON.stringify(id)},CAT=null,EV=null,B=null,LOGO=null;
+  var ID=${JSON.stringify(id)},CAT=null,EV=null,B=null,LOGO=null,LG=null,LGID=new URLSearchParams(location.search).get('league');
   function pad2(n){return String(n).padStart(2,'0')}
   function loc(t){var d=new Date(t);return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+'T'+pad2(d.getHours())+':'+pad2(d.getMinutes())}
   var start=Math.ceil((Date.now()+3600000)/900000)*900000;
@@ -354,7 +394,12 @@ export function customEditPage(env, id = null) {
   function choose(values,names,cur,set,unit){var s=el('select');
     if(unit!=null&&values.map(String).indexOf(String(cur))<0){values=values.concat([cur]);names=names.concat([typeof unit==='function'?unit(cur):cur+unit])}   // (a value from a sheet)
     values.forEach(function(v,i){opt(s,String(v),names[i],String(cur))});s.onchange=function(){set(this.value)};return s}
-  function settings(b){add(b,el('h3',null,${tq('The session')}));var g=el('div','cuf');b.appendChild(g);
+  // (a championship's live round, from its page's "Add a live round": the season it counts in)
+  function champ(b){if(!LG)return;add(b,el('h3',null,${tq('Championship')}));var g=el('div','cuf');b.appendChild(g);
+    var n=el('a',null,LG.name);n.href='/l/'+LG.id;field(g,${tq('A live round of')},n,${tq('Its results count in the championship\'s standings; its members can register.')});
+    var ss=LG.seasons||[];field(g,${tq('Season')},choose([''].concat(ss.map(function(x){return String(x.id)})),[${tq('None: a one-off event of the championship')}].concat(ss.map(function(x){return x.name})),
+      C.championship.season==null?'':String(C.championship.season),function(v){C.championship.season=v?+v:null}))}
+  function settings(b){champ(b);add(b,el('h3',null,${tq('The session')}));var g=el('div','cuf');b.appendChild(g);
     var st=el('input');st.type='datetime-local';st.value=loc(C.starts);st.onchange=function(){C.starts=new Date(this.value).getTime()};
     field(g,${tq('Starts (your time)')},st,${tq('Registration closes; the start list and the stages come out.')});
     var su=el('input');su.type='datetime-local';su.value=loc(C.signupFrom);su.onchange=function(){C.signupFrom=new Date(this.value).getTime()};
@@ -369,7 +414,7 @@ export function customEditPage(env, id = null) {
     field(g,${tq('Car 1 starts')},choose([1,2,3,5,10,15,30],['1 min','2 min','3 min','5 min','10 min','15 min','30 min'],C.firstMin,function(v){C.firstMin=+v},' min'),${tq('after the start')});
     field(g,${tq('Runs for')},choose([0,75,90,120,150,180,240,300,360,480,720],[${tq('Worked out from the stages')},'1:15','1:30','2:00','2:30','3:00','4:00','5:00','6:00','8:00','12:00'],C.openMin,function(v){C.openMin=+v},function(m){return Math.floor(m/60)+':'+pad2(m%60)}),
       ${tq('Then whoever has not finished: DNF.')});
-    field(g,${tq('Who can register')},choose(['1','0'],[${tq('Public: in everyone\'s app')},${tq('Private: its code or invite link')}],C.public?'1':'0',function(v){C.public=v==='1'}));
+    if(!LG)field(g,${tq('Who can register')},choose(['1','0'],[${tq('Public: in everyone\'s app')},${tq('Private: its code or invite link')}],C.public?'1':'0',function(v){C.public=v==='1'}));
     field(g,${tq('Drivers')},choose(['0','1'],[${tq('Solo')},${tq('Crews: a driver and a co-driver sign up as a pair')}],C.crew?'1':'0',function(v){C.crew=v==='1'}),
       ${tq('Crews: a driver and a co-driver sign up as a pair; a driver without one drives alone. The co-driver reads the notes from inside the car, in the app, or from a phone.')});
     var ab=el('textarea');ab.maxLength=600;ab.value=C.about;ab.oninput=function(){C.about=this.value};
@@ -386,6 +431,9 @@ export function customEditPage(env, id = null) {
       .catch(function(e){bt.disabled=false;msg('fm',e.message)})}
   function fail(t){var b=$('b');b.innerHTML='';add(b,el('div','empty',t));if(!ME)b.appendChild(steamBtn())}
   function go(){Promise.all([api('/api/catalog'),ID?api('/api/custom/'+ID):null]).then(function(r){CAT=r[0];EV=r[1];
+      if(EV&&EV.championship)LGID=EV.championship.id;
+      return LGID?api('/api/leagues/'+LGID).then(function(l){if(!l.me||!l.me.staff)throw new Error(${tq('Only the championship\'s owner and admins add its rounds.')});LG=l;
+        C.championship={id:l.id,season:EV&&EV.championship?EV.championship.seasonId:(l.seasons&&l.seasons.length?l.seasons[l.seasons.length-1].id:null)}}):null}).then(function(){
       if(EV){if(!EV.mine){fail(${tq('Only its maker can change it.')});return}
         Object.assign(C,{starts:EV.starts,signupFrom:EV.signupOpens,maxDrivers:EV.maxDrivers,gapS:EV.gapS,turnS:EV.turnS,breakMin:EV.breakMin,
           firstMin:EV.firstMin,openMin:EV.openMin,public:EV.public,crew:EV.crew,about:EV.about||''});
@@ -417,6 +465,8 @@ export function customPage(env, id) {
     var head=el('div','cuh');add(head,logoOf(e),add(el('div'),add(el('div'),phaseChip(e),e.crew?el('span','chip crew',${tq('crews')}):null,e.public?null:el('span','chip',${tq('private')})),
       el('h1',null,e.name),el('div','note',hm(e.starts)+' · '+PL(e)+' · '+CR(e)+(e.owner&&e.owner.name?' · '+F(${tq('by {0}')},e.owner.name):''))));
     p.appendChild(head);
+    if(e.championship){var cp=el('p','note');var ca=el('a',null,e.championship.name||${tq('Championship')});ca.href=e.championship.page;
+      add(cp,${tq('A live round of')}+' ',ca,(e.championship.season?' · '+e.championship.season:'')+' — '+${tq('its results count in the championship\'s standings.')});p.appendChild(cp)}
     if(!e.canSee){add(p,el('p','note',${tq('A private event: open it with its code or invite link.')}));return}
     if(e.about)add(p,el('p',null,e.about));
     add(p,el('p','note',[F(${tq('Car 1 starts {0} min after the start; then a car every {1} s at the soonest, {2} s to start on a turn; {3} min between stages; it runs {4} min.')},e.firstMin,e.gapS,e.turnS,e.breakMin,e.openMin),

@@ -3031,5 +3031,18 @@ export default {
  "Credits each for the driver and the co-driver of a finish": "完赛后车手和领航员各得积分",
  "Credits for finishing": "完赛积分",
  ": {0} for each stage you finish, once a week.": "：每完成一个赛段得 {0}，每个赛段每周一次。",
- "{0} for your first finish this week": "本周首次完赛得 {0}"
+ "{0} for your first finish this week": "本周首次完赛得 {0}",
+ "A live round of": "直播轮次：",
+ "Its results count in the championship's standings; its members can register.": "成绩计入锦标赛积分榜；成员可报名。",
+ "None: a one-off event of the championship": "无：锦标赛的单场赛事",
+ "Only the championship's owner and admins add its rounds.": "只有锦标赛的所有者和管理员可以添加轮次。",
+ "its results count in the championship's standings.": "成绩计入锦标赛积分榜。",
+ "live": "直播",
+ "Live rounds": "直播轮次",
+ "+ Live round": "+ 直播轮次",
+ "Drivers register, then go one car at a time; its results count in the season.": "车手报名后逐车发车；成绩计入赛季。",
+ "registration opens {0}": "{0} 开放报名",
+ "no such championship": "没有这个锦标赛",
+ "only the championship's owner and admins make its rounds": "只有锦标赛的所有者和管理员可以创建轮次",
+ "that season is not this championship's": "该赛季不属于此锦标赛"
 };

@@ -298,3 +298,56 @@ test('called off: nobody registers, it never starts; edited: its start moves its
   const v = (await live(f, S2, BEN, later + 1000)).body;
   assert.ok(!v.eventId, 'never published');
 });
+
+test('a championship\'s live round (the user, 6 Dec 2026): its staff make it; it publishes into the championship, counts in the season', async () => {
+  const f = world();
+  // Ann's championship, Ben its admin, Cat a member; a season (25-18-15...)
+  f.db.prepare("INSERT INTO leagues (id, name, owner, public, code, kind, created) VALUES ('champ001', 'Night Owls', ?, 1, 'NIGHTOWLS', 'league', 0)").run(ANN);
+  for (const [s, r] of [[ANN, 'member'], [BEN, 'admin'], [CAT, 'member']]) {
+    f.db.prepare('INSERT INTO league_members (league_id, steam_id, joined, role) VALUES (\'champ001\', ?, 0, ?)').run(s, r);
+  }
+  const se = f.db.prepare(`INSERT INTO league_seasons (league_id, name, points, power, drop_worst, created)
+    VALUES ('champ001', 'Season 1', '{"table":[25,18,15],"finisher":1}', '[]', 0, 0)`).run().lastInsertRowid;
+  const lg = async (path, me, now = NOW) => {
+    const url = new URL('https://acrdaily.com' + path);
+    const res = await leaguesApi(new Request(url), f.env, url.pathname, url, me && player(f.db, me), true, now);
+    return res.json();
+  };
+  // its staff only
+  assert.equal((await custom(f, '/api/custom', CAT, NOW, form({ championship: { id: 'champ001', season: se } }))).status, 403);
+  assert.equal((await custom(f, '/api/custom', BEN, NOW, form({ championship: { id: 'champ001', season: 99999 } }))).status, 400);
+  const made = await custom(f, '/api/custom', BEN, NOW, form({ public: false, championship: { id: 'champ001', season: se } }));
+  assert.equal(made.status, 200, JSON.stringify(made.body));
+  const id = made.body.id;
+  const one = (await custom(f, `/api/custom/${id}`, CAT)).body;
+  assert.equal(one.public, true, 'seen and entered as its championship is');
+  assert.deepEqual([one.championship.id, one.championship.seasonId, one.championship.name], ['champ001', se, 'Night Owls']);
+  // on the championship's page, to come
+  const page = await lg('/api/leagues/champ001', CAT);
+  assert.deepEqual(page.liveRounds.map((r) => [r.id, r.seasonId, r.page]), [[id, se, `/c/${id}`]]);
+  // registering: with no code; whoever registers joins the championship
+  const S = `/api/liverallies/cu${id}/${START}`;
+  for (const who of [CAT, DAN]) assert.equal((await live(f, `${S}/signup`, who, NOW, { car: 'Skoda Fabia RS Rally2' })).status, 200);
+  assert.ok(f.db.prepare("SELECT 1 FROM league_members WHERE league_id = 'champ001' AND steam_id = ?").get(DAN), 'a driver in it');
+  // at the start: its rally, one of the championship's events in its season, its live timing
+  const v = (await live(f, S, CAT, START + 1000)).body;
+  assert.ok(v.eventId, JSON.stringify(v).slice(0, 300));
+  const ev = f.db.prepare('SELECT * FROM league_events WHERE id = ?').get(v.eventId);
+  assert.deepEqual([ev.league_id, ev.season_id], ['champ001', se]);
+  assert.equal(JSON.parse(ev.rules).live.series, `cu${id}`);
+  const after = await lg('/api/leagues/champ001', CAT, START + 1000);
+  assert.deepEqual(after.liveRounds, [], 'under way: an event of it now');
+  const e = after.events.find((x) => x.id === v.eventId);
+  assert.deepEqual(e.live, { series: `cu${id}`, page: `/c/${id}` });
+  assert.ok(after.seasons[0].events.includes(v.eventId), 'a round of the season');
+  // the app: a live session (its turns), not a club event
+  const mine = await lg('/api/me/events', CAT, START + 1000);
+  const app = [...(mine.open || []), ...(mine.events || []), ...(mine.upcoming || [])].find((x) => x.id === v.eventId);
+  assert.ok(app, JSON.stringify(mine).slice(0, 400));
+  assert.equal(app.kind, 'live');
+  assert.equal(app.series, `cu${id}`);
+  // nobody else's championship
+  f.db.prepare("INSERT INTO leagues (id, name, owner, public, code, kind, created) VALUES ('champ002', 'Day Larks', ?, 1, 'DAYLARKS', 'league', 0)").run(EVE);
+  assert.equal((await custom(f, `/api/custom/${id}/edit`, BEN, NOW, form({ championship: { id: 'champ001', season: null } }))).status, 200, 'a one-off of it now');
+  assert.equal(f.db.prepare('SELECT season_id FROM custom_events WHERE id = ?').get(id).season_id, null);
+});

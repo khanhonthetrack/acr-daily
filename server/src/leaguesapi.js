@@ -65,7 +65,7 @@ import { withTeams } from './drivers.js';
 import { activeHide, hideOf, maskEvent, maskRows, viewerOf, viewHide } from './hidden.js';
 import { eventComments } from './comments.js';
 import { liveTiming } from './glide.js';
-import { liveRefused, liveRevived, liveSessionOf, liveStarted } from './liverallies.js';
+import { isLiveEvent, liveRefused, liveRevived, liveSessionOf, liveStarted } from './liverallies.js';
 import { lineupNames, lineupsOf, matchOut, TEAM_KINDS, teamMatchInfo } from './teammatch.js';
 import { describeScoring } from './teamscore.js';
 import { countryName } from './countries.js';
@@ -711,7 +711,7 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
       (SELECT value FROM json_each(?))`).bind(me.steam_id, JSON.stringify(evs.map((ev) => ev.id))).all();
     // a match's other driver, by their name now (the app says "VS <name>")
     // (a live rally's session names all its drivers: no "VS" for it)
-    const other = (ev) => (ev.only_ids && ev.league_kind !== LIVE_KIND ? JSON.parse(ev.only_ids).find((sid) => sid !== me.steam_id) || null : null);
+    const other = (ev) => (ev.only_ids && !isLiveEvent(ev, ev.league_kind) ? JSON.parse(ev.only_ids).find((sid) => sid !== me.steam_id) || null : null);
     const others = [...new Set(evs.map(other).filter(Boolean))];
     const names = new Map(others.length ? (await env.DB.prepare(`SELECT steam_id, name FROM players WHERE steam_id IN
       (${others.map(() => '?').join(',')})`).bind(...others).all()).results.map((p) => [p.steam_id, p.name]) : []);
@@ -756,7 +756,9 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
       const o = maskEvent(eventOut(ev, routes, now), h, viewHide(h, { knows: who.knows.has(ev.id), staff: who.staff.has(ev.id) }));
       o.league = ev.league_name;
       o.kind = ev.league_kind;                           // league / event (a rally) / h2h / cup / live (a live rally's session)
-      if (ev.league_kind === LIVE_KIND) Object.assign(o, liveSessionOf(ev));
+      // (a championship's live round: a live session for the app, its turns followed as a CUSTOM event's, the
+      // championship named on it)
+      if (isLiveEvent(ev, ev.league_kind)) { o.kind = LIVE_KIND; Object.assign(o, liveSessionOf(ev)); }
       o.drivers = ev.drivers;                            // how many have started it (the app's list)
       if (ev.league_kind === RALLY) {                    // a rally: who made it; an app before 0.1.6 lists it as a league's
         o.organizer = ev.owner_name || 'Driver';
@@ -871,7 +873,7 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
 async function leagueOut(env, l, role, me, url, now) {
   // every championship can be opened, public or private (0043: a private one is asked to join, its page says how)
   const staff = isStaff(role);
-  const [mem, evs, sea, bans, apps] = await env.DB.batch([
+  const [mem, evs, sea, bans, apps, lrs] = await env.DB.batch([
     env.DB.prepare(`SELECT m.steam_id, m.joined, m.role, m.division, m.team_invite, p.name, p.country, p.avatar FROM league_members m
       LEFT JOIN players p ON p.steam_id = m.steam_id WHERE m.league_id = ? ORDER BY m.joined`).bind(l.id),
     env.DB.prepare('SELECT * FROM league_events WHERE league_id = ? ORDER BY opens, id').bind(l.id),
@@ -882,6 +884,12 @@ async function leagueOut(env, l, role, me, url, now) {
     env.DB.prepare(`SELECT a.steam_id, a.message, a.status, a.created, a.decided, p.name, p.country, p.avatar FROM league_applications a
       LEFT JOIN players p ON p.steam_id = a.steam_id WHERE a.league_id = ? AND (a.status = 'pending' OR a.steam_id = ?) ORDER BY a.created`)
       .bind(l.id, me ? me.steam_id : ''),
+    // its live rounds still to run (src/customevents.js: registration, then one car at a time; once under way, its
+    // rally is one of the events above)
+    env.DB.prepare(`SELECT c.id, c.name, c.starts, c.signup_from, c.season_id, c.max_drivers, c.crew,
+        (SELECT COUNT(*) FROM live_signups u WHERE u.series = 'cu' || c.id AND u.starts = c.starts AND COALESCE(u.role, 'driver') = 'driver') AS n
+      FROM custom_events c LEFT JOIN live_sessions ls ON ls.series = 'cu' || c.id AND ls.starts = c.starts
+      WHERE c.league_id = ? AND c.cancelled = 0 AND c.starts + c.open_ms > ? AND ls.event_id IS NULL ORDER BY c.starts`).bind(l.id, now),
   ]);
   const mineApp = me && apps.results.find((a) => a.steam_id === me.steam_id);
   const myBan = me && bans.results.find((x) => x.steam_id === me.steam_id);
@@ -896,7 +904,10 @@ async function leagueOut(env, l, role, me, url, now) {
     // a hidden event (src/hidden.js): its length and, its results hidden, its place in the championship wait for its end
     const h = activeHide(ev, l.kind, now), v = viewHide(h, { staff });
     maskEvent(o, h, v);
+    // (a live round: its session, src/customevents.js: its page /c/<id>)
+    const lv = isLiveEvent(ev, l.kind) ? liveSessionOf(ev) : null;
     return { id: ev.id, name: ev.name, seasonId: ev.season_id || null, rally: ev.rally, car: ev.car, carClass: o.carClass, carClasses: o.carClasses,
+      ...(lv && lv.series ? { live: { series: lv.series, page: `/c/${lv.series.slice(2)}` } } : {}),
       stages: o.stages.length, days: o.days, lengthM: o.lengthM, opens: ev.opens, closes: ev.closes, status: o.status, hidden: o.hidden,
       // (its winner only once its results show: a hidden event's leader named while it ran was a spoiler, 21 Nov 2026)
       entries: st.rows.length, finished: st.rows.filter((r) => r.status === 'finished').length, winner: win && !(v && v.results) ? win.name : null,
@@ -944,6 +955,9 @@ async function leagueOut(env, l, role, me, url, now) {
       runs: me ? td.teams.filter((t) => t.runners.includes(me.steam_id)).map((t) => t.id) : [] } : null,
     bans: staff ? bans.results.map((x) => ({ steamId: x.steam_id, name: x.name || 'Driver', reason: x.reason, at: x.created })) : undefined,
     events, seasons,
+    // its live rounds still to come (one car at a time; src/customevents.js): sign up on each one's page
+    liveRounds: lrs.results.map((r) => ({ id: r.id, name: r.name, starts: r.starts, signupFrom: r.signup_from, seasonId: r.season_id || null,
+      drivers: r.n || 0, maxDrivers: r.max_drivers, crew: !!r.crew, page: `/c/${r.id}` })),
     // application: mine (pending, or declined: `again` is when I can ask again); banned: kept out of it (its reason)
     me: { signedIn: !!me, member: !!role, owner: role === 'owner', role, staff,
       application: !role && mineApp ? { status: mineApp.status, message: mineApp.message || '', at: mineApp.created,
@@ -1519,7 +1533,7 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
     if (entry) return json({ error: 'already started: the first start counts', entry: { status: entry.status, done: entry.done } }, 409);
     const car = carByName(b.car) || CARS.find((c) => c.id === b.car);
     if (!car || (ev.car ? car.name !== ev.car : !eventClasses(ev).includes(car.cls))) return err('not a car of this event', 422);
-    if (l.kind === LIVE_KIND) {                          // a live rally: out of it for missing SS1's start too often
+    if (isLiveEvent(ev, l.kind)) {                      // a live rally: out of it for missing SS1's start too often
       const why = await liveRefused(env, ev, me.steam_id, b, now);
       if (why) return json({ status: 'dnf', reason: why });
     }
@@ -1532,7 +1546,8 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
       app_version, stage_at) VALUES (?, ?, ?, 'running', 0, 0, 0, ?, ?, ?, ?)`).bind(ev.id, me.steam_id, car.name, now, now, v, at),
       ...entryTeamStmts(env, l, ev.id, me.steam_id, now)]);
     // a ranked rally (src/liverallies.js): the start kept on the driver's queue row (its turn judges it)
-    const live = l.kind === LIVE_KIND ? { slot: await liveStarted(env, ev, me.steam_id, 0, b, now) } : {};
+    // (a championship's live round too: in the championship, its turns the same: isLiveEvent)
+    const live = isLiveEvent(ev, l.kind) ? { slot: await liveStarted(env, ev, me.steam_id, 0, b, now) } : {};
     return json({ started: true, car: car.name, status: 'running', ...live });
   }
   if (!entry) return err('not started', 409);
@@ -1555,13 +1570,13 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
     const no2 = Math.round(+b.no);
     // a live rally: a stage started in time whose start reached the server only after it had taken the driver out of
     // its queue (the DNF undone, src/liverallies.js)
-    if (l.kind === LIVE_KIND && entry.status === 'dnf' && await liveRevived(env, ev, entry, no2, b, now)) entry.status = 'running';
+    if (isLiveEvent(ev, l.kind) && entry.status === 'dnf' && await liveRevived(env, ev, entry, no2, b, now)) entry.status = 'running';
     if (entry.status !== 'running') return json({ status: entry.status, reason: entry.reason || '' });
     if (no2 !== entry.done) return err(`expected SS${entry.done + 1}`, 409);
     if (entry.on_stage === no2) return same(entry) ? json({ status: 'running' }) : again(no2);
     await env.DB.prepare('UPDATE league_entries SET on_stage = ?, stage_at = ?, updated = ? WHERE event_id = ? AND steam_id = ?')
       .bind(no2, at, now, ev.id, me.steam_id).run();
-    return json({ status: 'running', ...(l.kind === LIVE_KIND ? { slot: await liveStarted(env, ev, me.steam_id, no2, b, now) } : {}) });
+    return json({ status: 'running', ...(isLiveEvent(ev, l.kind) ? { slot: await liveStarted(env, ev, me.steam_id, no2, b, now) } : {}) });
   }
   if (action === 'stage') {
     const no2 = Math.round(+b.no);

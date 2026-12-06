@@ -3031,5 +3031,18 @@ export default {
  "Credits each for the driver and the co-driver of a finish": "完走するとドライバーとコ・ドライバーの両方にクレジット",
  "Credits for finishing": "完走でもらえるクレジット",
  ": {0} for each stage you finish, once a week.": "：完走したステージごとに {0}（各ステージ週1回）。",
- "{0} for your first finish this week": "今週の初完走で {0}"
+ "{0} for your first finish this week": "今週の初完走で {0}",
+ "A live round of": "ライブラウンド：",
+ "Its results count in the championship's standings; its members can register.": "結果はチャンピオンシップの順位に加算されます。メンバーがエントリーできます。",
+ "None: a one-off event of the championship": "なし：チャンピオンシップの単発イベント",
+ "Only the championship's owner and admins add its rounds.": "ラウンドを追加できるのはチャンピオンシップのオーナーと管理者のみです。",
+ "its results count in the championship's standings.": "結果はチャンピオンシップの順位に加算されます。",
+ "live": "ライブ",
+ "Live rounds": "ライブラウンド",
+ "+ Live round": "+ ライブラウンド",
+ "Drivers register, then go one car at a time; its results count in the season.": "ドライバーがエントリーし、1台ずつ走行します。結果はシーズンに加算されます。",
+ "registration opens {0}": "エントリー開始 {0}",
+ "no such championship": "そのチャンピオンシップはありません",
+ "only the championship's owner and admins make its rounds": "ラウンドを作成できるのはチャンピオンシップのオーナーと管理者のみです",
+ "that season is not this championship's": "そのシーズンはこのチャンピオンシップのものではありません"
 };

@@ -693,6 +693,7 @@ export function leaguePage(id, env, meta = {}) {
     var t=el('div','t',e.name+' ');t.appendChild(el('span','badge '+e.status,e.status==='open'?${tq('open')}:e.status==='upcoming'?${tq('upcoming')}:${tq('finished')}));
     var s=e.seasonId&&seasonById(e.seasonId);
     if(e.hidden)add(t,' ',el('span','badge',${tq('hidden')}));
+    if(e.live)add(t,' ',el('span','badge',${tq('live')}));
     add(d,t,el('div','s',(s?s.name:${tq('One-off')})+' · '+TD(e.rally)+' · '+P(${tqp('{0} stage', '{0} stages')},e.stages)+' · '+P(${tqp('{0} day', '{0} days')},e.days)+' · '+(e.lengthM==null?${tq('stages hidden')}:km(e.lengthM))+' · '+
       (e.car||(e.carClasses?e.carClasses.join(', '):F(${tq('{0} class')},e.carClass)))));
     var r=el('div','r');
@@ -701,7 +702,18 @@ export function leaguePage(id, env, meta = {}) {
     else add(r,e.winner?F(${tq('won by {0}')},e.winner):${tq('no finishers')},el('br'),F(${tq('{0} of {1} finished')},e.finished,e.entries));
     add(a,d,r);return a}
   function events(l){var box=$('evs');box.innerHTML='';
-    var groups=[['open',${tq('Open now')}],['upcoming',${tq('Coming up')}],['closed',${tq('Finished')}]],any=false;
+    // its live rounds to come (one car at a time, src/customevents.js): register on each one's page; once under way, an event below
+    var lr=l.liveRounds||[],any=lr.length>0;
+    if(lr.length||l.me.staff){var lh=el('div','row');lh.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:10px';
+      add(lh,el('h3',null,${tq('Live rounds')}));
+      if(l.me.staff){var na=el('a','btn ghost small',${tq('+ Live round')});na.href='/custom/new?league='+l.id;na.title=${tq('Drivers register, then go one car at a time; its results count in the season.')};lh.appendChild(na)}
+      box.appendChild(lh)}
+    lr.forEach(function(r){var a=el('a','item');a.href=r.page;var sn=r.seasonId&&seasonById(r.seasonId);
+      var t=el('div','t',r.name+' ');t.appendChild(el('span','badge upcoming',${tq('live')}));
+      add(a,add(el('div'),t,el('div','s',when(r.starts)+(sn?' · '+sn.name:''))),
+        add(el('div','r'),F(r.crew?${tq('{0} / {1} crews')}:${tq('{0} / {1} drivers')},r.drivers,r.maxDrivers),el('br'),
+          Date.now()<r.signupFrom?F(${tq('registration opens {0}')},when(r.signupFrom)):${tq('registration open')}));box.appendChild(a)});
+    var groups=[['open',${tq('Open now')}],['upcoming',${tq('Coming up')}],['closed',${tq('Finished')}]];
     groups.forEach(function(g){var es=l.events.filter(function(e){return e.status===g[0]});if(g[0]==='closed')es.reverse();if(!es.length)return;any=true;
       box.appendChild(el('h3',null,g[1]));es.forEach(function(e){box.appendChild(evItem(e))})});
     if(!any)box.appendChild(el('div','empty',l.me.staff?${tq('No events yet: make the first one with NEW EVENT.')}:${tq('No events yet.')}))}

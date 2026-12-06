@@ -141,11 +141,25 @@ export const seriesOf = (key) => ALL_SERIES().find((s) => s.key === key) || null
 export const liveSessionOf = (ev) => {
   const c = /^cust(\d+)$/.exec(String(ev.league_id || ''));          // (a CUSTOM event's holder: src/customevents.js)
   if (c) return { series: `cu${c[1]}`, sessionStarts: ev.opens, special: true, custom: true };
+  const lr = liveRulesOf(ev);                                         // (a championship's live round: its rules say whose)
+  if (lr && customKey(lr.series)) return { series: lr.series, sessionStarts: ev.opens, special: true, custom: true, championship: true };
   const s = ALL_SERIES().find((x) => x.holder === ev.league_id);
   return s ? { series: s.key, sessionStarts: ev.opens, ...(isSpecial(s) ? { special: true } : {}) } : {};
 };
 
 // ------------------------------------------------------------------ CUSTOM events (src/customevents.js: their API)
+
+/** An event's live turns (rules.live: a CUSTOM event's session, drawSession), or null. */
+export function liveRulesOf(ev) {
+  try {
+    const r = ev && ev.rules ? (typeof ev.rules === 'string' ? JSON.parse(ev.rules) : ev.rules) : null;
+    return r && r.live && typeof r.live === 'object' ? r.live : null;
+  } catch { return null; }
+}
+/** Is an event a live session's rally (one car at a time, turns)? kind: its league's. A ranked or CUSTOM session's is
+ *  in a hidden holder of kind 'live'; a championship's live round is in the championship itself (customevents.js),
+ *  told by its rules (rules.live.series). */
+export const isLiveEvent = (ev, kind) => kind === 'live' || !!customKey((liveRulesOf(ev) || {}).series);
 
 /** A CUSTOM event's row (custom_events) as a series: a special event's kind (its own time, sign-up and length), its
  *  stages its maker's (spec), its turns its own (timing). */
@@ -157,7 +171,10 @@ export function customSeries(r) {
   const car = spec.car ? carByName(spec.car) : null;
   // (several classes, each with its own results: the user, 4 Dec 2026, "multi stage, multi country, and multiclass")
   const several = !car && Array.isArray(spec.car_classes) && spec.car_classes.length > 1 ? spec.car_classes : null;
-  return { key: `cu${r.id}`, holder: `cust${r.id}`, id: r.id, name: r.name, about: r.about || '', custom: true, special: true,
+  // (a championship's live round, 0073: its rally made in the championship, counted in its season if it has one)
+  const champ = r.league_id ? { leagueId: r.league_id, seasonId: r.season_id ?? null } : null;
+  return { key: `cu${r.id}`, holder: champ ? champ.leagueId : `cust${r.id}`, champ, id: r.id, name: r.name, about: r.about || '',
+    custom: true, special: true,
     owner: r.owner, starts: r.starts, signupFrom: r.signup_from, listFrom: r.created, openMs: r.open_ms,
     rally: spec.rally, stages: spec.stages.length, car: spec.car || null,
     carClass: car ? car.cls : spec.car_class || (several ? several[0] : null), carClasses: several,
@@ -308,8 +325,9 @@ export function drawSession(s, starts, routes, rand = Math.random, car = null) {
       rules: sp.rules, stages: sp.stages, hide: sp.hide, opens: starts, closes: timesOf(starts, s).closes }, cat, starts);
     if (c.error) return null;
     // (its turns: settle, queueFor and liveStarted read them from the event, timingOf)
+    // (series: which session it is, so a championship's live round is told apart from its other events: isLiveEvent)
     c.value.rules = { ...c.value.rules, live: { turnMs: s.timing.turnMs, gapMs: s.timing.gapMs, breakMs: s.timing.breakMs,
-      firstStartMs: s.timing.firstStartMs } };
+      firstStartMs: s.timing.firstStartMs, series: s.key } };
     return c.value;
   }
   const home = rallyOfWeek(s, starts);
@@ -377,24 +395,24 @@ export async function publish(env, s, starts, now, rand = Math.random) {
   const only = ups.map((u) => u.steam_id);
   // all or nothing, in one batch (a D1 batch is one transaction): the event (once: a publish taken over after a stall
   // finds it made), SS1's start list and the session's event, so a publish cut short leaves nothing half made
-  const evId = `(SELECT id FROM league_events WHERE league_id = ?1 AND opens = ?2 ORDER BY id LIMIT 1)`;
+  const evId = `(SELECT id FROM league_events WHERE league_id = ?1 AND opens = ?2 AND only_ids IS NOT NULL ORDER BY id LIMIT 1)`;
   await env.DB.batch([
-    holderStmt(env, s, now),
+    ...(s.champ ? [] : [holderStmt(env, s, now)]),     // (a championship's live round: in the championship itself)
     ...only.map((sid) => holderMemberStmt(env, s.holder, sid, now)),
     env.DB.prepare(`INSERT INTO league_events (league_id, season_id, name, rally, car, car_class, rules, stages, opens, closes,
         created, only_ids, hide, car_classes)
-      SELECT ?1, NULL, ?3, ?4, ?5, ?6, ?7, ?8, ?2, ?9, ?10, ?11, NULL, ?12
-      WHERE NOT EXISTS (SELECT 1 FROM league_events WHERE league_id = ?1 AND opens = ?2)`)
+      SELECT ?1, ?13, ?3, ?4, ?5, ?6, ?7, ?8, ?2, ?9, ?10, ?11, NULL, ?12
+      WHERE NOT EXISTS (SELECT 1 FROM league_events WHERE league_id = ?1 AND opens = ?2 AND only_ids IS NOT NULL)`)
       .bind(s.holder, starts, text(spec.name, 60), spec.rally, spec.car, spec.car_class, JSON.stringify(spec.rules),
         JSON.stringify(spec.stages), timesOf(starts, s).closes, now, JSON.stringify(only),
-        spec.car_classes ? JSON.stringify(spec.car_classes) : null),
+        spec.car_classes ? JSON.stringify(spec.car_classes) : null, s.champ ? s.champ.seasonId : null),
     env.DB.prepare(`INSERT OR IGNORE INTO live_slots (event_id, stage_no, steam_id, slot_at, created)
       SELECT ${evId}, 0, j.value, ?3, ?4 FROM json_each(?5) j ORDER BY j.key`)     // (in the start list's order: the turns')
       .bind(s.holder, starts, starts + LIVE.firstStartMs, now, JSON.stringify(only)),
     env.DB.prepare(`UPDATE live_sessions SET event_id = ${evId} WHERE series = ?3 AND starts = ?2 AND event_id IS NULL`)
       .bind(s.holder, starts, s.key),
     // (a mystery car: everyone's sign-up gets it, the car their DRIVE and the lists show from now on)
-    ...(s.mystery ? [env.DB.prepare(`UPDATE live_signups SET car = (SELECT car FROM league_events WHERE league_id = ?1 AND opens = ?2 ORDER BY id LIMIT 1)
+    ...(s.mystery ? [env.DB.prepare(`UPDATE live_signups SET car = (SELECT car FROM league_events WHERE league_id = ?1 AND opens = ?2 AND only_ids IS NOT NULL ORDER BY id LIMIT 1)
       WHERE series = ?3 AND starts = ?2`).bind(s.holder, starts, s.key)] : []),
   ]);
   return ((await sessionRow(env, s.key, starts)) || {}).event_id ?? null;
@@ -958,7 +976,9 @@ async function sessionView(env, s, starts, me, now, rand, code = null) {
   const codriverOf = (u) => (u && u.paired && u.partner ? person(bySid.get(u.partner)) : null);
   // (a private CUSTOM event: seen whole by its maker, its sign-ups and whoever has its code (to watch it: RANKED TV, the
   // user, 6 Dec 2026: "if is private then to watch they should need a password"); anyone else: its name, a lock)
-  if (isCustom(s) && !privateSeen(s, sid, bySid, code)) {
+  // (a private championship's live round: its members see it too)
+  const member = isCustom(s) && s.champ && !s.public && sid && !(await champBars(env, s.champ.leagueId, sid));
+  if (isCustom(s) && !member && !privateSeen(s, sid, bySid, code)) {
     return Object.assign(out, { locked: true, entrants: [], queues: [], standings: [], me: { signedIn: !!me, signedUp: false },
       pollS: LIVE.pollS.idle });
   }
@@ -1119,6 +1139,20 @@ async function chatApi(req, env, s, starts, me, post, now) {
  *  pairing (ask, answer, unpair) and the crew's link details (signal). -> {done: true (the session's view) | an answer},
  *  {error, status}. A crew: a driver and a co-driver, either asks the other, the other answers; asked back, they are one
  *  at once. A driver without a co-driver starts alone (publish): their notes from someone on a phone (their QR), or none. */
+/** Why a driver can't register for a championship's live round (null: they can): banned from it, or not a member of
+ *  a private one (its members join by its code or their application being taken, as for its other events). */
+export async function champBars(env, leagueId, sid) {
+  const [l, m, ban] = await env.DB.batch([
+    env.DB.prepare('SELECT public, owner FROM leagues WHERE id = ?').bind(leagueId),
+    env.DB.prepare('SELECT role FROM league_members WHERE league_id = ? AND steam_id = ?').bind(leagueId, sid),
+    env.DB.prepare('SELECT 1 AS x FROM league_bans WHERE league_id = ? AND steam_id = ?').bind(leagueId, sid)]);
+  const lg = l.results[0];
+  if (!lg) return 'that championship is gone';
+  if (ban.results[0]) return 'the championship has banned you';
+  if (!lg.public && lg.owner !== sid && !m.results[0]) return 'a private championship: join it first';
+  return null;
+}
+
 async function customAction(env, s, starts, me, action, b, now) {
   const sid = me.steam_id;
   const t = timesOf(starts, s);
@@ -1141,7 +1175,12 @@ async function customAction(env, s, starts, me, action, b, now) {
   if (action === 'signup') {
     if (now < t.signupOpens) return { error: `registration opens on ${new Date(t.signupOpens).toISOString().slice(0, 16).replace('T', ' ')} UTC`, status: 409 };
     // (a private one: its code, unless it is mine or I'm in already)
-    if (!s.public && !row && sid !== s.owner && normCode(b.code) !== s.code) return { error: 'a private event: its code, please', status: 403 };
+    // (a championship's live round: its championship's members, not a code: champBars below)
+    if (!s.public && !s.champ && !row && sid !== s.owner && normCode(b.code) !== s.code) return { error: 'a private event: its code, please', status: 403 };
+    if (s.champ && !row) {                             // (a championship's live round: as driving its other events)
+      const why = await champBars(env, s.champ.leagueId, sid);
+      if (why) return { error: why, status: 403 };
+    }
     const role = s.crew && b.role === 'codriver' ? 'codriver' : 'driver';
     const was = row ? row.role || 'driver' : null;
     if (role === 'driver' && was !== 'driver') {      // (its size: drivers, a crew event's crews)
@@ -1155,7 +1194,8 @@ async function customAction(env, s, starts, me, action, b, now) {
       const c = s.car ? carByName(s.car) : carByName(b.car) || CARS.find((x) => x.id === b.car);
       if (!c || !classesOf(s).includes(c.cls)) return { error: s.car ? 'unknown car' : pickWords(s), status: 422 };
       car = c.name;
-      stmts.push(holderStmt(env, s, now), holderMemberStmt(env, s.holder, sid, now));
+      // (a championship's live round: its driver a member of the championship, as by driving one of its events)
+      stmts.push(...(s.champ ? [] : [holderStmt(env, s, now)]), holderMemberStmt(env, s.holder, sid, now));
     }
     // (a crew event's driver: their private notes link, for a co-driver on a phone: crewView's notesUrl, the app's QR)
     stmts.push(env.DB.prepare(`INSERT INTO live_signups (series, starts, steam_id, car, at, role, notes_token) VALUES (?, ?, ?, ?, ?, ?, ?)

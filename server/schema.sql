@@ -894,9 +894,12 @@ CREATE TABLE IF NOT EXISTS custom_events (
   logo        INTEGER,
   cancelled   INTEGER NOT NULL DEFAULT 0,
   created     INTEGER NOT NULL,
-  updated     INTEGER NOT NULL
+  updated     INTEGER NOT NULL,
+  league_id   TEXT,               -- a championship's live round: its championship (0073), and its season (none: a one-off)
+  season_id   INTEGER
 );
 CREATE INDEX IF NOT EXISTS custom_events_starts ON custom_events (starts);
+CREATE INDEX IF NOT EXISTS custom_events_league ON custom_events (league_id, starts);
 CREATE INDEX IF NOT EXISTS custom_events_owner ON custom_events (owner, starts);
 CREATE TABLE IF NOT EXISTS custom_logos (
   id      INTEGER PRIMARY KEY,
