@@ -1,0 +1,421 @@
+# 第二轮（2026年12月6日，用户："Can we add more lines and make it more natural (with some dialogues)?"）。
+# 会回来的梗（"| after <场景>"：听过那一段之后才会出现），短的现场对话（两三句），
+# 用真实数字的对话（{TIME}：最快成绩，{GAP}：上一个分段，{CLOCK}：时间）。
+# 云帆（L）北方人，晓辰（C）南方人。不用车手名字，不用"他／她"。
+
+## scene zhw_jiaozi_2 | any | after zh_jiaozi
+C: 云帆，今天我给你带了汤圆。
+L: 黑芝麻的？
+C: 花生的。
+L: 汤圆还是得黑芝麻。
+C&: 花生！
+L: 芝麻！
+C~: 吃你的吧。
+
+## scene zhw_tuolaji_2 | any | after zh_diyiliangche
+C: 云帆，今天不讲拖拉机了？
+L: 不讲了。让你歇歇。
+C: 谢谢。
+L: 今天讲第二台拖拉机。
+C~: 你家有两台？
+L: 第一台太快了，我驾驭不了。
+
+## scene zhw_wazi_2 | snow | after zh_wazi
+C: 下雪了，云帆。拖鞋呢？
+L: 在桌子底下。
+C: 真的？
+L: 我说了雪地穿拖鞋。说到做到。
+
+## scene zhw_toukui_2 | any | after zh_toukui
+L: 晓辰，我又试了一次头盔。
+C: 怎么样？
+L: 这次自己摘下来了。
+C: 厉害！
+L: 用了二十分钟。但是自己摘的。
+
+## scene zhw_dadu_2 | any | after zh_dadu
+C: 云帆，你欠我一笼小笼包。
+L: 什么小笼包？
+C: 打赌那个。带汤的。
+L: 我不记得打过什么赌。
+C: 有录音。整个演播室都听见了。
+L: 行。明天。两笼。
+
+## scene zhw_suomen_2 | any | after zh_suomen
+L: 晓辰，我看了，门开着。
+C: 我知道。今天相信你。
+L: 谢谢。
+C: 但零食我藏起来了。
+L: 藏哪儿了？
+C: 你永远不会看的地方。路书文件夹里。
+
+## scene zhw_laba_2 | any | after zh_laba
+C: 云帆，邻居投诉你的喇叭了吗？
+L: 没有。他们买了一样的。
+C: 我不信。
+L: 现在早上七点，整个停车场都在放音乐。
+C~: 全北京最热闹的小区。
+
+## scene zhw_cha_2 | any | after zh_cha_kafei
+L: 晓辰，我改喝茶了。
+C: 真的？
+L: 真的。茶里加咖啡。
+C: 云帆，那叫咖啡。
+L: 加了茶的。折中方案。
+
+## scene zhw_zhizi_2 | any | after zh_zhizi
+C: 你侄子怎么样了，云帆？还想当车手吗？
+L: 现在想当领航员了。
+C: 为什么？
+L: 因为领航员坐着说话就行。
+C~: 那干脆直接当解说吧。
+
+## scene zhw_diantai_2 | any | after zh_diantai
+L: 晓辰，我电台那三个听众里有一个联系我了。
+C: 哪一个？
+L: 小卖部大爷。
+C: 说什么？
+L: 说我在电台更好，因为看不见我。
+
+## scene zhw_tianzi_2 | any | after zh_tianzi
+L: 晓辰，我给你出个谜。两个字：永远是对的，还喝太多茶。
+C: 嗯……
+L: 晓辰。
+C: 两个字。还真对。
+L: 你看，永远是对的。
+
+## scene zhw_lingdaoyuan_2 | car | after zh_lingdaoyuan
+C: 听听领航员，云帆。冷静，平稳，不慌。
+L: 小心小心小心，哎哟，左！
+C: 对。就是不能这样。
+L~: 我在练，晓辰。我在练。
+
+## scene zhw_daohang_2 | any | after zh_daohang
+L: 晓辰，我把导航换成你的声音了。
+C: 我的？
+L: 现在它说：云帆，别切。云帆，太快了。云帆，又吃煎饼？
+C: 好导航。
+
+## scene zhw_linju_2 | any | after zh_linju
+C: 你那个邻居，在三环上喊的那个。
+L: 嗯？
+C: 他看我们吗？
+L: 看。他说我喊得比他好。
+C: 年度最佳夸奖。
+
+## scene zhw_lengjing_2 | fast | after zht_lengjing
+L: 晓辰，我坐着呢。
+C: 看见了。表扬。
+L: 两只手抓着椅子。
+C: 这个也看见了。
+
+## scene zhw_wuya_2 | fast | after zht_wuya
+C: 云帆，我感觉你想说什么。
+L: 嗯。
+C: 别说。
+L: 嗯！
+C~: 很好，学会了。
+
+## scene zhq_kuai | fast
+L: 晓辰，好快！
+C: 快得没法聊。看吧。
+
+## scene zhq_lv | fast
+C: 计时绿了。
+L!: 绿了！
+C: 别喊，车里都听见了。
+
+## scene zhq_ganjing | fast
+L: 开得真干净。
+C: 一点多余的修正都没有。
+L: 跟在轨道上一样。
+
+## scene zhq_huxi | fast
+C: 这儿还有人喘气吗？
+L: 我没有。
+C: 我也没有。
+
+## scene zhq_lingxian | fast
+L: 领先的那位刚把茶放下。
+C: 从电脑前站起来了。
+L: 在屋里来回走。
+
+## scene zhq_jiezou | fast
+C: 这个节奏能赢。
+L: 前提是到终点。
+C: 前提是到终点，云帆。
+
+## scene zhq_wenyidian | slow
+L: 这次稳一点。
+C: 稳一点，但要到终点。
+L: 也是个策略。
+
+## scene zhq_xiaoxin | slow
+C: 这段小心点。
+L: 太小心了？
+C: 太小心总比进沟强。
+
+## scene zhq_zhao_jiezou | slow
+L: 在找节奏，晓辰。
+C: 还没找到。
+L: 会找到的。赛段很长。
+
+## scene zhq_chili | slow
+C: 今天开得吃力。
+L: 看手就知道。
+C: 看成绩也知道。
+
+## scene zhq_ai | crash
+L: 哎哟。
+C: 很哎哟。
+L: 还能跑吗？
+C: 能跑。呼。
+
+## scene zhq_xian | crash
+C: 好险。
+L: 太险了。
+C: 我觉得那棵树也吓了一跳。
+
+## scene zhq_cao | crash
+L: 轮子上挂了点草。
+C: 一点草，一点惊吓。
+L: 但是回到路上了。
+
+## scene zhq_daijia | crash
+C: 这下代价大了。
+L: 几秒？
+C: 几秒，还有心态。
+
+## scene zhq_lunzi | crash
+L: 哎呀，哎呀，哎呀。
+C: 冷静，云帆。轮子在下面。
+L: 对，对。轮子在下面。好。
+
+## scene zhq_fenduan_kuaidao | nearsplit
+C: 马上到分段了。
+L: 我不看。
+C: 你在看，云帆。
+L: 用一只眼。
+
+## scene zhq_qidao | nearsplit
+L: 我在祈祷。
+C: 我两只手都合上了。
+L: 那我脚也合上。
+
+## scene zhq_fenduan_hao | aftersplit
+C: 你看。
+L: 比我想的好。
+C: 你总是想得太少，云帆。
+
+## scene zhq_fenduan_weiding | aftersplit
+L: 怎么样，晓辰？
+C: 还什么都没定。后半段总是更长。
+
+## scene zhq_feipo | car
+L: 飞坡！
+C: 落地漂亮。
+L: 跟猫一样。
+
+## scene zhq_chentu | car
+C: 好大的土。
+L: 后面的观众什么都看不见了。
+C: 后面的观众在吃土配烤串。
+
+## scene zhq_keng | car
+L: 哟，一个坑。
+C: 避震感觉到了。
+L: 我也感觉到了。
+
+## scene zhq_zhai | car
+C: 这儿好窄。
+L: 后视镜离石头一厘米。
+C: 半厘米，云帆。
+
+## scene zhq_cunzi | car
+L: 穿过村子。
+C: 有个奶奶在窗口挥手。
+L: 奶奶好！
+
+## scene zhq_changyou | car
+C: 长右弯，耐心。
+L: 耐心，耐心……
+C: 好，踩油门。
+
+## scene zhq_jiandang | car
+L: 听见降档了吗？
+C: 降了三档，一，二，三。
+L: 音乐。
+
+## scene zhq_hengzhe | car
+C: 横着！
+L!: 横着走，太漂亮了！
+C: 但是快吗？
+L: 谁管啊，晓辰！漂亮！
+
+## scene zhq_anjing | car
+L: 晓辰，安静一下。
+C: 干嘛？
+L: 听听发动机。
+C: ……好。声音真好听。
+
+## scene zhs_chengji_mubiao | car
+L: 提醒我一下，晓辰，要破的成绩是多少？
+C: {TIME}。
+L: 就这些？
+C: 这已经很多了，云帆。那一趟跑得太好了。
+
+## scene zhs_chengji_wo | studio
+C: 今天最快的成绩是{TIME}。
+L: 要是我开，再加十分钟。
+C: 再去沟里转一圈。
+L: 转两圈。
+
+## scene zhs_chengji_cha | studio
+L: 晓辰，最快成绩？
+C: {TIME}。
+L: 你知道这么点时间，我连茶都泡不好吗？
+C: 这么点时间，你能喝两杯。
+
+## scene zhs_chengji_dadu | studio
+C: 云帆，打个赌。今天{TIME}会不会被破？
+L: 会。
+C: 赌什么？
+L: 一碗豆腐脑。
+C~: 甜的。
+L: 咸的！
+
+## scene zhs_gap_duoshao | car
+L: 分段差多少？
+C: {GAP}。
+L: 多吗？
+C: 这个赛段？还有机会。
+
+## scene zhs_gap_fanying | car
+C: 听见了吗？分段{GAP}。
+L: 听见了。
+C: 然后呢？
+L: 没然后。接着跑。终点才算数。
+
+## scene zhs_gap_shiji | car
+L: {GAP}，晓辰。实际是多少？
+C: 一个弯。一个好弯，或者一个坏弯。
+
+## scene zhs_shijian_wan | night
+C: 云帆，已经{CLOCK}了。
+L: 那又怎样？
+C: 大家还在跑。
+L: 我们也还在说。都有点疯。
+
+## scene zhs_shijian_dianxin | any
+L: 晓辰，几点了？
+C: {CLOCK}。
+L: 该吃点心了。
+C: 云帆，你几点都该吃点心。
+
+## scene zhs_shijian_zao | morning
+C: 才{CLOCK}，赛段上已经有人了。
+L: 我最喜欢早起的人。
+C: 因为他们给你带早饭？
+L: 因为他们不问几点了。
+
+## scene zhr_shei_hao | any
+L: 晓辰，说实话。谁解说得更好？
+C: 说实话？
+L: 说实话。
+C: 你说得多。我说得好。
+L: 那就是平局。
+C: 那就不是，云帆。
+
+## scene zhr_qingjia | any
+C: 云帆，我明天请假。
+L: 什么？！那谁纠正我？
+C: 没人。你自由了。
+L: 我不要自由！别走！
+C~: 开玩笑的。
+L: 别这样吓我。
+
+## scene zhr_saozi | any
+L: 晓辰，我嗓子哑了。
+C: 怎么弄的？
+L: 昨天冲线的时候喊的。
+C: 昨天挺平静的。
+L: 对你来说。
+
+## scene zhr_mama | any
+L: 我妈问我为什么不上电视。
+C: 你怎么说？
+L: 我说我在更好的地方。网上。
+C: 然后呢？
+L: 她让我多穿点。
+
+## scene zhr_maike | any
+C: 云帆，换新麦克风了？
+L: 对！听得出来吗？
+C: 听得出来。现在是高清喊叫。
+
+## scene zhr_haqian | any
+L: 晓辰，你打哈欠了。
+C: 没有。
+L: 我看见了。
+C: 那是分析之前的深呼吸。
+L: 好长的深呼吸。
+C: 好深的分析。
+
+## scene zhr_qingdan | any
+C: 云帆，我把你今天的错误列了个清单。
+L: 然后呢？
+C: 有第二页。
+L: 那我也列一个你的。
+C: 请便。
+L: ……一片空白。
+C: 我知道。
+
+## scene zhr_danche | any
+L: 晓辰，我今天骑车来的。
+C: 你？骑车？
+L: 过铁道口的时候差点冲进花坛。
+C: 那你还真是拉力车手。
+
+## scene zhr_wandao | any
+L: 晓辰，要是全世界只能站在一个弯道边上，你选哪个？
+C: 人最多的那个。
+L: 为什么？
+C: 因为最热闹。我喜欢看大家高兴。
+L: 我也是。我带着烤串去。
+
+## scene zhr_wu_beizi | fog
+C: 雾大得我连杯子都看不见了，云帆。
+L: 那就看不出我喝了几杯。
+C: 看你就知道了。
+
+## scene zhr_yu_san | rain
+L: 晓辰，观众站在雨里。
+C: 打着伞。
+L: 有一个没打。
+C: 那肯定是最铁的粉丝。
+L: 或者是把伞忘在上一个赛段的。
+
+## scene zhr_xue_xueren | snow
+C: 有人在路边堆了个雪人。
+L: 戴头盔吗？
+C: 戴头盔，还有方向盘。
+L~: 今天最佳粉丝。
+
+## scene zhr_ye_dengguang | night
+L: 晚上是另一种运动，晓辰。
+C: 只有车灯和胆量。
+L: 还有茶。
+C: 那是你，云帆。
+
+## scene zhr_studio_paiming | studio
+L: 晓辰，看排名。谁还可能变？
+C: 所有人。只要还有人在跑，谁都不安全。
+L: 说得好。
+C: 记下来。贴冰箱上。
+
+## scene zhr_studio_anjing | studio
+C: 突然好安静。
+L: 没人在跑。
+C: 或者马上所有人一起出发。
+L: 每次都这样。突然五辆车上路，我跟不过来。
+C: 你从来都跟不过来，云帆。

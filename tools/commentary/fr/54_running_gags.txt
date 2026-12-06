@@ -1,0 +1,423 @@
+# Deuxième vague (6 déc. 2026, l'utilisateur : "Can we add more lines and make it more natural (with some dialogues)?").
+# Blagues qui reviennent ("| after <scène>" : seulement une fois l'autre entendue), échanges courts en direct (2-3
+# répliques) et discussions avec les vrais chiffres ({TIME} : meilleur temps, {GAP} : dernier intermédiaire,
+# {CLOCK} : l'heure). David (L) du Sud, Ava (C) de Paris. Jamais le nom d'un pilote, jamais "il / elle".
+
+## scene frw_chocolatine_2 | any | after fr_chocolatine
+C: David, je t'ai pris quelque chose à la boulangerie.
+L: Quoi ?
+C: Un pain au chocolat.
+L: Une chocolatine.
+C&: Pain au chocolat !
+L: Chocolatine !
+C~: Mange et tais-toi.
+
+## scene frw_205_2 | any | after fr_premiere_voiture
+C: David, pas d'histoire de 205 aujourd'hui ?
+L: Non. Je te laisse souffler.
+C: Merci.
+L: Aujourd'hui, je te raconte la deuxième 205.
+C~: Tu en as eu deux ?
+L: La première allait trop vite pour moi.
+
+## scene frw_chaussettes_2 | snow | after fr_chaussettes
+C: Il neige, David. Tu as les charentaises ?
+L: Sous le bureau.
+C: Sérieux ?
+L: J'ai dit : pour la neige, les charentaises. Je suis un homme de parole.
+
+## scene frw_casque_2 | any | after fr_casque
+L: Ava, j'ai réessayé le casque.
+C: Et ?
+L: Cette fois, je suis sorti tout seul.
+C: Bravo !
+L: Au bout de vingt minutes. Mais tout seul.
+
+## scene frw_pari_2 | any | after fr_pari
+C: David, tu me dois un croissant.
+L: Quel croissant ?
+C: Le pari. Au beurre.
+L: Je ne me souviens d'aucun pari.
+C: Il y a un enregistrement. Tout le studio a entendu.
+L: Bon. Demain. Deux croissants.
+
+## scene frw_porte_2 | any | after fr_porte
+L: Ava, j'ai vérifié. La porte est ouverte.
+C: Je sais. Aujourd'hui, je te fais confiance.
+L: Merci.
+C: Mais j'ai caché les chocolatines.
+L: Tu as dit chocolatines !
+C: Je n'ai rien dit.
+
+## scene frw_klaxon_2 | any | after fr_klaxon
+C: David, les voisins se sont plaints du klaxon ?
+L: Non. Ils ont commandé le même.
+C: Je n'y crois pas.
+L: Maintenant, à sept heures du matin, tout le parking joue la Marseillaise.
+C~: La résidence la plus patriote de Marseille.
+
+## scene frw_the_2 | any | after fr_the_cafe
+L: Ava, je suis passé au thé.
+C: Vraiment ?
+L: Oui. Je mets du café dans le thé.
+C: David, ça s'appelle du café.
+L: Avec du thé. C'est un compromis.
+
+## scene frw_neveu_2 | any | after fr_neveu
+C: Et ton neveu, David ? Il veut toujours être pilote ?
+L: Maintenant, il veut être copilote.
+C: Pourquoi ?
+L: Parce que le copilote est assis et il parle.
+C~: Alors qu'il devienne commentateur directement.
+
+## scene frw_radio_2 | any | after fr_radio
+L: Ava, un de mes trois auditeurs de la radio m'a écrit.
+C: Lequel ?
+L: Le monsieur du tabac-presse.
+C: Et ?
+L: Il dit qu'à la radio j'étais meilleur, parce qu'on ne me voyait pas.
+
+## scene frw_mots_croises_2 | any | after fr_mots_croises
+L: Ava, j'ai une devinette pour toi. Trois lettres : a toujours raison et boit trop de café.
+C: Hmm.
+L: Ava.
+C: Trois lettres. C'est juste, en plus.
+L: Tu vois ? Toujours raison.
+
+## scene frw_copilote_2 | car | after fr_copilote
+C: Écoute le copilote, David. Calme, régulier, sans panique.
+L: Attention, attention, oh là là, à gauche !
+C: Voilà. Exactement pas comme ça.
+L~: Je m'entraîne, Ava. Je m'entraîne.
+
+## scene frw_gps_2 | any | after fr_gps
+L: Ava, j'ai changé la voix du GPS.
+C: Pour laquelle ?
+L: La tienne.
+C: La mienne ?
+L: Maintenant, il dit : David, ne coupe pas. David, trop vite. David, encore une chocolatine ?
+C: Très bon GPS.
+
+## scene frw_voisin_2 | any | after fr_voisin
+C: Ton voisin, celui qui crie sur le périph.
+L: Oui ?
+C: Il nous regarde ?
+L: Il regarde. Il dit que je crie mieux que lui.
+C: Le compliment de l'année.
+
+## scene frw_calme_2 | fast | after frt_calme
+L: Ava, je suis assis.
+C: Je vois. Félicitations.
+L: Je me tiens à la chaise avec les deux mains.
+C: Ça aussi, je le vois.
+
+## scene frw_porte_malheur_2 | fast | after frt_porte_malheur
+C: David, je sens que tu veux dire quelque chose.
+L: Mmm.
+C: Ne le dis pas.
+L: Mmm !
+C~: Bien. Tu as appris.
+
+## scene frq_rapide | fast
+L: Ava, ça va vite !
+C: Trop vite pour parler. Regarde.
+
+## scene frq_vert | fast
+C: Vert au chrono.
+L!: Vert !
+C: Ne crie pas, ils vont t'entendre dans la voiture.
+
+## scene frq_propre | fast
+L: Que c'est propre.
+C: Pas une correction de trop.
+L: Comme sur un rail.
+
+## scene frq_respire | fast
+C: Quelqu'un respire encore, ici ?
+L: Pas moi.
+C: Moi non plus.
+
+## scene frq_leader | fast
+L: Celui qui mène vient de poser son café.
+C: Et de se lever de l'ordi.
+L: Et de faire les cent pas dans le salon.
+
+## scene frq_rythme_gagne | fast
+C: Ce rythme-là, ça gagne.
+L: S'il va au bout.
+C: S'il va au bout, David.
+
+## scene frq_tranquille | slow
+L: Un peu plus tranquille, cette fois.
+C: Plus tranquille, mais jusqu'à l'arrivée.
+L: C'est un plan aussi.
+
+## scene frq_prudent | slow
+C: Prudent dans ce passage.
+L: Trop prudent ?
+C: Mieux vaut trop prudent que dans le fossé.
+
+## scene frq_cherche | slow
+L: Ça cherche le rythme, Ava.
+C: Et ça ne l'a pas encore trouvé.
+L: Ça viendra. La spéciale est longue.
+
+## scene frq_dur | slow
+C: C'est dur aujourd'hui.
+L: Ça se voit aux mains.
+C: Et au chrono.
+
+## scene frq_aie | crash
+L: Aïe.
+C: Très aïe.
+L: Ça repart ?
+C: Ça repart. Ouf.
+
+## scene frq_juste | crash
+C: C'était juste.
+L: Trop juste.
+C: Je crois que l'arbre a eu peur aussi.
+
+## scene frq_herbe | crash
+L: Un peu d'herbe dans les roues.
+C: Un peu d'herbe et un peu de frousse.
+L: Mais de retour sur la route.
+
+## scene frq_cher | crash
+C: Ça va coûter cher.
+L: Des secondes ?
+C: Des secondes et des nerfs.
+
+## scene frq_roues | crash
+L: Oh là là, oh là là.
+C: Calme, David. Les roues sont en bas.
+L: Oui, oui. Les roues sont en bas. Bien.
+
+## scene frq_inter_bientot | nearsplit
+C: Bientôt l'intermédiaire.
+L: Je ne regarde pas.
+C: Tu regardes, David.
+L: D'un œil.
+
+## scene frq_croise | nearsplit
+L: Je croise les doigts.
+C: Moi, ceux des deux mains.
+L: Alors moi, les orteils aussi.
+
+## scene frq_inter_bon | aftersplit
+C: Et voilà.
+L: Mieux que je pensais.
+C: Tu ne penses jamais assez, David.
+
+## scene frq_inter_ouvert | aftersplit
+L: Alors, ça donne quoi, Ava ?
+C: Rien n'est joué. La deuxième moitié est toujours plus longue.
+
+## scene frq_bosse | car
+L: Bosse !
+C: Joli atterrissage.
+L: Comme un chat.
+
+## scene frq_poussiere | car
+C: Ça fait de la poussière.
+L: Les spectateurs derrière ne voient plus rien.
+C: Les spectateurs derrière mangent de la poussière avec leur sandwich.
+
+## scene frq_trou | car
+L: Ouh, un trou.
+C: La suspension l'a senti.
+L: Moi aussi, je l'ai senti.
+
+## scene frq_etroit | car
+C: C'est étroit, ici.
+L: Le rétro à un centimètre du rocher.
+C: Un demi, David.
+
+## scene frq_village | car
+L: On traverse le village.
+C: Une mamie fait coucou à la fenêtre.
+L: Bonjour, mamie !
+
+## scene frq_long_droite | car
+C: Long droite, patience.
+L: Patience, patience…
+C: Et maintenant, gaz.
+
+## scene frq_rapports | car
+L: Tu entends les rétrogradages ?
+C: Trois rapports, un, deux, trois.
+L: De la musique.
+
+## scene frq_travers | car
+C: En travers !
+L!: En travers, magnifique !
+C: Mais est-ce que c'est rapide ?
+L: On s'en fiche, Ava ! C'est magnifique !
+
+## scene frq_silence | car
+L: Ava, une seconde de silence.
+C: Pour quoi faire ?
+L: Écoutons le moteur.
+C: …D'accord. Il chante bien.
+
+## scene frs_temps_cible | car
+L: Rappelle-moi, Ava, il faut battre combien ?
+C: {TIME}.
+L: Seulement ?
+C: C'est énorme, David. C'était un passage incroyable.
+
+## scene frs_temps_moi | studio
+C: Le meilleur temps du jour, c'est {TIME}.
+L: Si c'était moi au volant, ajoute dix minutes.
+C: Et une visite dans le fossé.
+L: Deux visites.
+
+## scene frs_temps_cafe | studio
+L: Ava, le meilleur temps ?
+C: {TIME}.
+L: Tu sais qu'en ce temps-là, je n'arrive même pas à faire un café ?
+C: En ce temps-là, tu en bois deux.
+
+## scene frs_temps_pari | studio
+C: David, on parie. {TIME} tombe aujourd'hui ou pas ?
+L: Ça tombe.
+C: On parie quoi ?
+L: Une chocolatine.
+C~: Un pain au chocolat.
+L: Chocolatine !
+
+## scene frs_gap_combien | car
+L: Combien à l'intermédiaire ?
+C: {GAP}.
+L: C'est beaucoup ?
+C: Sur cette spéciale ? Il y a encore quelque chose à faire.
+
+## scene frs_gap_reaction | car
+C: Tu as entendu ? {GAP} à l'intermédiaire.
+L: J'ai entendu.
+C: Et ?
+L: Et rien. On continue. C'est l'arrivée qui compte.
+
+## scene frs_gap_concret | car
+L: {GAP}, Ava. Concrètement, ça fait quoi ?
+C: Un virage. Un bon ou un mauvais.
+
+## scene frs_heure_tard | night
+C: David, il est {CLOCK}.
+L: Et alors ?
+C: Et les gens roulent encore.
+L: Et nous, on parle encore. On est tous un peu fous.
+
+## scene frs_heure_gouter | any
+L: Ava, il est quelle heure ?
+C: {CLOCK}.
+L: L'heure du goûter.
+C: David, chez toi, toutes les heures sont l'heure du goûter.
+
+## scene frs_heure_matin | morning
+C: {CLOCK}, et déjà quelqu'un en spéciale.
+L: Les lève-tôt, c'est ceux que je préfère.
+C: Parce qu'ils t'apportent des croissants ?
+L: Parce qu'ils ne demandent pas l'heure.
+
+## scene frr_qui_meilleur | any
+L: Ava, franchement. Qui commente le mieux ?
+C: Franchement ?
+L: Franchement.
+C: Toi, tu parles plus. Moi, je parle mieux.
+L: Donc égalité.
+C: Donc non, David.
+
+## scene frr_conge | any
+C: David, je prends ma journée demain.
+L: Quoi ?! Qui va me corriger ?
+C: Personne. Tu seras libre.
+L: Je ne veux pas être libre ! Reste !
+C~: Je plaisantais.
+L: Ne me fais pas ça.
+
+## scene frr_enroue | any
+L: Ava, je suis enroué.
+C: À cause de quoi ?
+L: De l'arrivée d'hier.
+C: Hier, c'était une journée calme.
+L: Pour toi.
+
+## scene frr_maman | any
+L: Ma mère me demande pourquoi je ne suis pas à la télé.
+C: Tu lui as dit quoi ?
+L: Que je suis mieux. Sur internet.
+C: Et ?
+L: Elle m'a dit de bien me couvrir.
+
+## scene frr_micro | any
+C: David, tu as un nouveau micro ?
+L: Oui ! On entend la différence ?
+C: On entend. Maintenant, tu cries en haute définition.
+
+## scene frr_baille | any
+L: Ava, tu as bâillé.
+C: Je n'ai pas bâillé.
+L: Je t'ai vue.
+C: C'était une grande inspiration avant l'analyse.
+L: Longue inspiration.
+C: Analyse très complète.
+
+## scene frr_liste | any
+C: David, j'ai fait la liste de tes erreurs d'aujourd'hui.
+L: Et ?
+C: J'ai une deuxième page.
+L: Alors je fais la liste des tiennes.
+C: Je t'en prie.
+L: …La page est vide.
+C: Je sais.
+
+## scene frr_velo | any
+L: Ava, je suis venu à vélo aujourd'hui.
+C: Toi ? À vélo ?
+L: Sur les rails du tram, j'ai failli finir dans un massif de fleurs.
+C: Alors tu es bien pilote de rallye.
+
+## scene frr_virage | any
+L: Ava, si tu pouvais te mettre à un seul virage au monde, lequel ?
+C: Celui où il y a le plus de monde.
+L: Pourquoi ?
+C: Parce que c'est là que c'est le plus bruyant. J'aime quand les gens sont heureux.
+L: Moi aussi. J'y serai avec un sandwich merguez.
+
+## scene frr_brouillard_tasse | fog
+C: Un tel brouillard, David, que je ne vois plus ma tasse.
+L: Comme ça, on ne voit pas combien j'en ai bu.
+C: Ça se voit sur toi.
+
+## scene frr_pluie_parapluie | rain
+L: Ava, les spectateurs sont sous la pluie.
+C: Avec des parapluies.
+L: Un sans.
+C: Sûrement le plus fidèle.
+L: Ou celui qui a oublié son parapluie sur la spéciale d'avant.
+
+## scene frr_neige_bonhomme | snow
+C: Quelqu'un a fait un bonhomme de neige au bord de la route.
+L: Avec un casque ?
+C: Avec un casque et un volant.
+L~: Meilleur supporter du jour.
+
+## scene frr_nuit_phares | night
+L: La nuit, c'est un autre sport, Ava.
+C: Juste des phares et du courage.
+L: Et du café.
+C: Ça, c'est toi, David.
+
+## scene frr_studio_classement | studio
+L: Ava, regarde le classement. Qui peut encore bouger ?
+C: Tout le monde. Tant que quelqu'un roule, personne n'est à l'abri.
+L: Joliment dit.
+C: Note-le. Sur le frigo.
+
+## scene frr_studio_calme | studio
+C: C'est calme, tout à coup.
+L: Personne ne roule.
+C: Ou tout le monde va partir en même temps.
+L: C'est toujours comme ça. D'un coup, cinq en spéciale, et je ne suis plus.
+C: Tu ne suis jamais, David.

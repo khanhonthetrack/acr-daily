@@ -1,0 +1,480 @@
+# Runda 2 (6 XII 2026, użytkownik: "Can we add more lines and make it more natural (with some dialogues)?").
+# Powracające żarty ("| after <scena>": dopiero gdy tamta już była słyszana), krótkie wymiany na żywo (2-3 kwestie)
+# i rozmowy z prawdziwym czasem ({TIME}: najlepszy czas, {GAP}: ostatni międzyczas, {CLOCK}: godzina).
+# Marek (L) z Krakowa, Zosia (C) z Warszawy. Nigdy nazwisko kierowcy ani "on / ona".
+
+## scene plw_maluch_2 | any | after pl_maluch
+C: Marku, dziś nie opowiadasz o Maluchu?
+L: Nie. Postanowiłem dać ci odpocząć.
+C: Dziękuję.
+L: Opowiem o drugim Maluchu.
+C~: Miałeś dwa?
+L: Ten pierwszy był za szybki.
+
+## scene plw_zurek_2 | any | after pl_zurek
+L: Zosiu, dziś bez żurku. Obiecuję.
+C: A co w termosie?
+L: Bigos.
+C: Marku!
+L: Bigos to danie rajdowe. Im dłużej stoi, tym lepszy.
+C: Tak jak twoje auto pod blokiem.
+
+## scene plw_obwarzanek_3 | any | after pl_obwarzanek_again
+C: Marku, kupiłam ci coś w Warszawie.
+L: Co?
+C: Precla.
+L: Obwarzanka.
+C&: Precla!
+L: Obwarzanka!
+C~: Jedz i nie dyskutuj.
+
+## scene plw_na_polu_2 | cold | after pl_na_polu
+L: Zosiu, na polu jest minus dziesięć.
+C: Na dworze.
+L: Na polu, na dworze, wszędzie zimno.
+C: Pierwszy raz się w czymś zgadzamy.
+
+## scene plw_tesciowa_2 | any | after pl_teściowa
+C: Marku, twoja teściowa znowu ogląda?
+L: Napisała mi esemesa.
+C: I co pisze?
+L: Że Zosia ma rację.
+C: Pozdrawiam serdecznie!
+L: Ja też pozdrawiam. Bardzo ciepło. Ze strachu.
+
+## scene plw_parking_2 | any | after pl_parking_mall
+L: Zosiu, wyobraź sobie, dostałem zakaz.
+C: Zakaz czego?
+L: Wjazdu na parking pod galerią.
+C~: Ochroniarz już nie bił brawo?
+L: Bił. Ale kierownik nie.
+
+## scene plw_skarpetki_2 | snow | after pl_skarpetki
+C: Pada śnieg, Marku. Masz kapcie?
+L: Mam. Pod biurkiem.
+C: Naprawdę?
+L: Mówiłem, że na śnieg kapcie. Jestem człowiekiem słownym.
+
+## scene plw_kask_2 | any | after pl_kask
+L: Zosiu, dziś znowu przymierzyłem kask.
+C: I?
+L: Tym razem wyszedłem sam.
+C: Brawo, Marku!
+L: Po dwudziestu minutach. Ale sam.
+
+## scene plw_zaklad_2 | any | after pl_zakład_kawa
+C: Marku, wisisz mi pączka.
+L: Jakiego pączka?
+C: Z zakładu. Z różą.
+L: Nie pamiętam żadnego zakładu.
+C: Mam nagranie, Marku. Całe studio ma nagranie.
+L: Dobra. Jutro. Dwa pączki.
+
+## scene plw_drzwi_2 | any | after pl_drzwi
+L: Zosiu, sprawdziłem. Drzwi otwarte.
+C: Wiem. Dziś zaufałam ci.
+L: Dziękuję.
+C: Ale pączki schowałam.
+L: Gdzie?
+C: Tam, gdzie nigdy nie zaglądasz. W segregatorze z notatkami.
+
+## scene plw_klakson_2 | any | after pl_klakson
+C: Marku, sąsiedzi się skarżyli na twój klakson?
+L: Nie. Zamówili sobie taki sam.
+C: Nie wierzę.
+L: Teraz o siódmej rano gra cały parking.
+C~: Najbardziej patriotyczne osiedle w Krakowie.
+
+## scene plw_herbata_2 | any | after pl_herbata_vs_kawa
+L: Zosiu, przeszedłem na herbatę.
+C: Naprawdę?
+L: Tak. Do herbaty dosypuję kawę.
+C: Marku, to się nazywa kawa.
+L: Z herbatą. To kompromis.
+
+## scene plw_dzieci_2 | any | after pl_dzieci
+C: Jak tam siostrzeniec, Marku? Dalej chce być kierowcą?
+L: Teraz chce być pilotem.
+C: Czemu?
+L: Bo pilot siedzi i tylko gada.
+C~: To niech od razu zostanie komentatorem.
+
+## scene plw_radio_2 | any | after pl_radio
+L: Zosiu, odezwał się jeden z moich trzech słuchaczy z radia.
+C: Który?
+L: Pan z kiosku.
+C: I co?
+L: Mówi, że w radiu byłem lepszy, bo nie było mnie widać.
+
+## scene plw_krzyzowka_3 | any | after pl_krzyzowka2
+L: Zosiu, mam krzyżówkę dla ciebie. Cztery litery: zawsze ma rację i pije za dużo kawy.
+C: Hmm.
+L: Zosia.
+C: To pięć liter, Marku.
+L: Widzisz? Zawsze ma rację.
+
+## scene plw_pilot_2 | car | after pl_pilot_glos
+C: Posłuchaj pilota, Marku. Spokojnie, równo, bez paniki.
+L: Uwaga, uwaga, ojej, w lewo.
+C: Właśnie tak nie.
+L~: Ćwiczę, Zosiu. Ćwiczę.
+
+## scene plw_gps_2 | any | after pl_gps_again
+L: Zosiu, zmieniłem głos w nawigacji.
+C: Na jaki?
+L: Na twój.
+C: Mój?
+L: Teraz mówi: Marku, nie tnij. Marku, za szybko. Marku, znowu pączek?
+C: Bardzo dobra nawigacja.
+
+## scene plw_sasiad_2 | any | after pl_sasiad
+C: Ten twój sąsiad, co krzyczy na światłach.
+L: No?
+C: Ogląda nas?
+L: Ogląda. Mówi, że ja krzyczę lepiej.
+C: Komplement roku.
+
+## scene plw_bilety_2 | any | after pl_bilety
+L: Zosiu, kupiłem krzesełka turystyczne.
+C: Na rajd?
+L: Na rajd. Dwa. Z uchwytem na kubek.
+C: Marku, my nie mamy jeszcze biletów.
+L: Najpierw sprzęt, potem bilety. Tak się robi rajdy.
+
+## scene plw_spokojnie_2 | fast | after plt_spokojnie
+L: Zosiu, siedzę.
+C: Widzę. Gratuluję.
+L: Trzymam się krzesła obiema rękami.
+C: To też widzę.
+
+## scene plw_zapeszyc_2 | fast | after plt_zapeszyć
+C: Marku, czuję, że chcesz coś powiedzieć.
+L: Mmm.
+C: Nie mów.
+L: Mmm!
+C~: Dobrze, nauczyłeś się.
+
+## scene plq_szybko | fast
+L: Zosiu, to jest szybko!
+C: Za szybko, żeby gadać. Patrz.
+
+## scene plq_zielono | fast
+C: Zielono na zegarze.
+L!: Zielono!
+C: Nie krzycz, bo jeszcze usłyszą w aucie.
+
+## scene plq_czysto | fast
+L: Jak czysto to jedzie.
+C: Żadnej zbędnej korekty.
+L: Jak po sznurku.
+
+## scene plq_oddycha | fast
+C: Ktoś tu w ogóle oddycha?
+L: Ja nie.
+C: Ja też nie.
+
+## scene plq_lider | fast
+L: Lider właśnie odstawił kawę.
+C: I wstał od komputera.
+L: I chodzi po pokoju.
+
+## scene plq_tempo | fast
+C: To tempo wygrywa.
+L: Jeśli dowiezie.
+C: Jeśli dowiezie, Marku.
+
+## scene plq_powoli | slow
+L: Trochę spokojniej tym razem.
+C: Spokojniej, ale do mety.
+L: Też plan.
+
+## scene plq_ostroznie | slow
+C: Ostrożnie przez ten fragment.
+L: Za ostrożnie?
+C: Na tym etapie lepiej za ostrożnie niż w rowie.
+
+## scene plq_szuka | slow
+L: Szuka rytmu, Zosiu.
+C: I jeszcze nie znalazł.
+L: Znajdzie. Odcinek jest długi.
+
+## scene plq_trudno | slow
+C: Ciężko się dziś jedzie.
+L: Widać po rękach.
+C: I po czasie.
+
+## scene plq_auc | crash
+L: Auć.
+C: Bardzo auć.
+L: Jedzie dalej?
+C: Jedzie. Uff.
+
+## scene plq_bylo_blisko | crash
+C: To było blisko.
+L: Za blisko.
+C: Drzewo chyba też się przestraszyło.
+
+## scene plq_trawa | crash
+L: Trochę trawy w kołach.
+C: Trochę trawy i trochę strachu.
+L: Ale wrócili na drogę.
+
+## scene plq_kosztowne | crash
+C: To będzie kosztowało.
+L: Sekundy?
+C: Sekundy i nerwy.
+
+## scene plq_dach | crash
+L: Ojej, ojej, ojej.
+C: Spokojnie, Marku. Kółka na dole.
+L: Tak, tak. Kółka na dole. Dobrze.
+
+## scene plq_miedzyczas_za_chwile | nearsplit
+C: Zaraz międzyczas.
+L: Nie patrzę.
+C: Patrzysz, Marku.
+L: Jednym okiem.
+
+## scene plq_kciuki | nearsplit
+L: Trzymam kciuki.
+C: Ja trzymam oba.
+L: To ja trzymam trzy.
+
+## scene plq_po_split_dobry | aftersplit
+C: No i proszę.
+L: Lepiej, niż myślałem.
+C: Ty zawsze myślisz za mało, Marku.
+
+## scene plq_po_split_niepewny | aftersplit
+L: I jak to wygląda, Zosiu?
+C: Jeszcze nic nie wiadomo. Druga połowa zawsze jest dłuższa.
+
+## scene plq_auto_skok | car
+L: Hopa!
+C: Ładnie wylądował.
+L: Jak kot.
+
+## scene plq_auto_kurz | car
+C: Ale kurzy.
+L: Kibice za autem nic nie widzą.
+C: Kibice za autem jedzą kurz z kiełbaską.
+
+## scene plq_auto_dziura | car
+L: Uuu, dziura.
+C: Zawieszenie to poczuło.
+L: Ja też to poczułem.
+
+## scene plq_auto_ciasno | car
+C: Ciasno tu.
+L: Lusterko od skały na centymetr.
+C: Na pół centymetra, Marku.
+
+## scene plq_auto_wolno_wsi | car
+L: Przez wioskę.
+C: Babcia w oknie macha.
+L: Pozdrawiamy babcię!
+
+## scene plq_auto_dlugi_prawy | car
+C: Długi prawy, cierpliwie.
+L: Cierpliwie, cierpliwie…
+C: I teraz gaz.
+
+## scene plq_auto_skrzynia | car
+L: Słyszysz, jak redukuje?
+C: Trzy biegi w dół, raz, dwa, trzy.
+L: Muzyka.
+
+## scene plq_auto_bok | car
+C: Bokiem!
+L!: Bokiem, pięknie!
+C: Tylko czy szybko?
+L: Kogo to obchodzi, Zosiu! Pięknie!
+
+## scene plq_auto_cisza | car
+L: Zosiu, chwila ciszy.
+C: Po co?
+L: Posłuchajmy silnika.
+C: …Dobra. Ładnie gra.
+
+## scene pls_czas_do_pobicia | car
+L: Przypomnij, Zosiu, ile jest do pobicia?
+C: {TIME}.
+L: Tylko tyle?
+C: Aż tyle, Marku. To był świetny przejazd.
+
+## scene pls_czas_mysli | studio
+C: Najlepszy czas dnia to {TIME}.
+L: Gdybym jechał ja, dodaj do tego dziesięć minut.
+C: I wizytę w rowie.
+L: Dwie wizyty.
+
+## scene pls_czas_kawa | studio
+L: Zosiu, najlepszy czas?
+C: {TIME}.
+L: Wiesz, że ja w tym czasie nie zdążę zrobić kawy?
+C: Ty w tym czasie wypijasz dwie.
+
+## scene pls_czas_zaklad | studio
+C: Marku, zakład. {TIME} padnie dziś czy nie?
+L: Padnie.
+C: O co?
+L: O precla.
+C~: Powiedziałeś precla!
+L: Nie powiedziałem.
+
+## scene pls_gap_ile | car
+L: Ile wyszło na międzyczasie?
+C: {GAP}.
+L: Dużo?
+C: Na tym odcinku? Da się z tym coś zrobić.
+
+## scene pls_gap_reakcja | car
+C: Słyszałeś? {GAP} na międzyczasie.
+L: Słyszałem.
+C: I co?
+L: I nic. Jedziemy dalej. Najważniejsza jest meta.
+
+## scene pls_gap_mało | car
+L: {GAP}, Zosiu. Co to znaczy w praktyce?
+C: Jeden zakręt. Jeden dobry albo jeden zły.
+
+## scene pls_zegar_poznie | night
+C: Marku, jest {CLOCK}.
+L: I co?
+C: I ludzie dalej jeżdżą.
+L: My dalej gadamy. Wszyscy tu jesteśmy trochę szaleni.
+
+## scene pls_zegar_obiad | any
+L: Zosiu, która godzina?
+C: {CLOCK}.
+L: Czyli pora na drugie śniadanie.
+C: Marku, każda godzina jest u ciebie porą na drugie śniadanie.
+
+## scene pls_zegar_rano | morning
+C: {CLOCK}, a już ktoś na odcinku.
+L: Rannych ptaszków lubię najbardziej.
+C: Bo przynoszą ci rogaliki?
+L: Bo nie pytają, która godzina.
+
+## scene plr_kto_lepszy | any
+L: Zosiu, szczerze. Kto lepiej komentuje?
+C: Szczerze?
+L: Szczerze.
+C: Ty mówisz więcej. Ja mówię mądrzej.
+L: Czyli remis.
+C: Czyli nie, Marku.
+
+## scene plr_urlop | any
+C: Marku, biorę jutro wolne.
+L: Co?! Kto mnie będzie poprawiał?
+C: Nikt. Będziesz wolny.
+L: Nie chcę być wolny! Zostań!
+C~: Żartowałam.
+L: Nie rób mi tego.
+
+## scene plr_glos | any
+L: Zosiu, mam chrypę.
+C: Od czego?
+L: Od wczorajszego finiszu.
+C: Wczoraj to był spokojny dzień.
+L: Dla ciebie.
+
+## scene plr_selfie | any
+C: Marku, czemu robisz zdjęcie monitora?
+L: Bo tu jest piękny zakręt.
+C: Masz go w powtórce.
+L: Ale tu jest piękny zakręt i ja.
+
+## scene plr_mama | any
+L: Moja mama pyta, czemu nie jestem w telewizji.
+C: Co jej powiedziałeś?
+L: Że jestem w lepszym miejscu. W internecie.
+C: I co?
+L: Powiedziała, żebym się ciepło ubrał.
+
+## scene plr_nowy_mikrofon | any
+C: Marku, masz nowy mikrofon?
+L: Mam! Słychać różnicę?
+C: Słychać. Teraz krzyczysz w wysokiej jakości.
+
+## scene plr_ziewa | any
+L: Zosiu, ziewnęłaś.
+C: Nie ziewnęłam.
+L: Widziałem.
+C: To był głęboki wdech przed analizą.
+L: Długi wdech.
+C: Bardzo dokładna analiza.
+
+## scene plr_pierogi | any
+C: Ruskie czy z mięsem, Marku?
+L: Ruskie.
+C: Z mięsem.
+L&: Ruskie!
+C: Z mięsem!
+L: Dobra. Pół na pół.
+C: Tylko jak zapłacisz.
+
+## scene plr_rower | any
+L: Zosiu, przyjechałem dziś rowerem.
+C: Ty? Rowerem?
+L: Na hopie przy torach prawie wylądowałem w krzakach.
+C: Więc jednak jesteś rajdowcem.
+
+## scene plr_lista | any
+C: Marku, zrobiłam listę twoich błędów z dzisiaj.
+L: I?
+C: Mam drugą kartkę.
+L: To ja zrobię listę twoich.
+C: Proszę bardzo.
+L: …Kartka jest pusta.
+C: Wiem.
+
+## scene plr_kibic | any
+L: Zosiu, gdybyś mogła stać przy jednym zakręcie na świecie, który?
+C: Ten z największą liczbą ludzi.
+L: Czemu?
+C: Bo tam najgłośniej. Lubię, jak ludzie się cieszą.
+L: Ja też. Ja tam będę z kiełbaską.
+
+## scene plr_mgla_kawa | fog
+C: Taka mgła, Marku, że nie widać kubka.
+L: To znaczy, że nie widać, ile wypiłem.
+C: Widać po tobie.
+
+## scene plr_deszcz_parasol | rain
+L: Zosiu, kibice w deszczu stoją.
+C: Z parasolami.
+L: A jeden bez.
+C: To chyba ten najbardziej oddany.
+L: Albo ten, który zgubił parasol na poprzednim odcinku.
+
+## scene plr_snieg_balwan | snow
+C: Ktoś postawił bałwana przy trasie.
+L: W kasku?
+C: W kasku i z kierownicą.
+L~: Najlepszy kibic dnia.
+
+## scene plr_noc_lampy | night
+L: Nocą to jest inny sport, Zosiu.
+C: Tylko światła i odwaga.
+L: I kawa.
+C: To u ciebie, Marku.
+
+## scene plr_rano_kanapka | morning
+C: Jadłeś śniadanie, Marku?
+L: Kanapkę. W tramwaju.
+C: W tramwaju?
+L: Z ostrym wejściem w zakręt na Rondzie Mogilskim. Prawie wylała się herbata.
+
+## scene plr_studio_tabela2 | studio
+L: Zosiu, popatrz na tabelę. Kto tu się może jeszcze ruszyć?
+C: Wszyscy. Póki ktoś jedzie, nikt nie jest bezpieczny.
+L: Ładnie powiedziane.
+C: Zapisz sobie. Na lodówce.
+
+## scene plr_studio_kto_jedzie | studio
+C: Cicho jakoś.
+L: Nikt nie jedzie.
+C: Albo wszyscy jadą naraz za chwilę.
+L: Zawsze tak jest. Nagle pięciu na trasie i ja nie nadążam.
+C: Ty nigdy nie nadążasz, Marku.

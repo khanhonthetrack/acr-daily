@@ -1,0 +1,423 @@
+# Segunda rodada (6 dez. 2026, o usuário: "Can we add more lines and make it more natural (with some dialogues)?").
+# Piadas que voltam ("| after <cena>": só depois de ouvida a outra), trocas curtas ao vivo (2-3 falas) e conversas
+# com os números de verdade ({TIME}: melhor tempo, {GAP}: última parcial, {CLOCK}: a hora).
+# Macério (L) carioca, Thalita (C) paulistana. Nunca o nome de um piloto, nunca "ele / ela" para um piloto.
+
+## scene ptw_biscoito_2 | any | after pt_biscoito
+C: Macério, trouxe uma coisa da padaria pra você.
+L: O quê?
+C: Bolacha.
+L: Biscoito.
+C&: Bolacha!
+L: Biscoito!
+C~: Come e fica quieto.
+
+## scene ptw_fusca_2 | any | after pt_primeiro_carro
+C: Macério, hoje não tem história do Fusca?
+L: Não. Vou te dar um descanso.
+C: Obrigada.
+L: Hoje eu conto do segundo Fusca.
+C~: Você teve dois?
+L: O primeiro era rápido demais pra mim.
+
+## scene ptw_meias_2 | snow | after pt_meias
+C: Tá nevando, Macério. Cadê o chinelo?
+L: Debaixo da mesa.
+C: Sério?
+L: Eu disse: na neve, chinelo. Sou um homem de palavra.
+
+## scene ptw_capacete_2 | any | after pt_capacete
+L: Thalita, experimentei o capacete de novo.
+C: E aí?
+L: Dessa vez saí sozinho.
+C: Parabéns!
+L: Depois de vinte minutos. Mas sozinho.
+
+## scene ptw_aposta_2 | any | after pt_aposta
+C: Macério, você me deve um pão de queijo.
+L: Que pão de queijo?
+C: A aposta. Mineiro de verdade.
+L: Não lembro de aposta nenhuma.
+C: Tem gravação. O estúdio inteiro ouviu.
+L: Tá bom. Amanhã. Dois pães de queijo.
+
+## scene ptw_porta_2 | any | after pt_porta
+L: Thalita, conferi. A porta tá aberta.
+C: Eu sei. Hoje eu confio em você.
+L: Obrigado.
+C: Mas escondi os salgadinhos.
+L: Onde?
+C: Onde você nunca olha. Na pasta das anotações.
+
+## scene ptw_buzina_2 | any | after pt_buzina
+C: Macério, os vizinhos reclamaram da buzina?
+L: Não. Compraram uma igual.
+C: Não acredito.
+L: Agora, às sete da manhã, o estacionamento inteiro toca samba.
+C~: O condomínio mais animado do Rio.
+
+## scene ptw_cha_2 | any | after pt_cha_cafe
+L: Thalita, mudei pro chá.
+C: Sério?
+L: Sério. Eu coloco café no chá.
+C: Macério, isso se chama café.
+L: Com chá. É um meio-termo.
+
+## scene ptw_sobrinho_2 | any | after pt_sobrinho
+C: E o seu sobrinho, Macério? Ainda quer ser piloto?
+L: Agora quer ser navegador.
+C: Por quê?
+L: Porque o navegador fica sentado e fala.
+C~: Então que vire narrador de uma vez.
+
+## scene ptw_radio_2 | any | after pt_radio
+L: Thalita, um dos meus três ouvintes do rádio me escreveu.
+C: Qual?
+L: O seu Zé da banca.
+C: E aí?
+L: Ele diz que no rádio eu era melhor, porque ninguém me via.
+
+## scene ptw_cruzadinha_2 | any | after pt_cruzadinha
+L: Thalita, tenho uma charada pra você. Sete letras: sempre tem razão e toma café demais.
+C: Hmm.
+L: Thalita.
+C: Sete letras. E ainda por cima é verdade.
+L: Viu? Sempre tem razão.
+
+## scene ptw_navegador_2 | car | after pt_navegador
+C: Escuta o navegador, Macério. Calmo, constante, sem pânico.
+L: Cuidado, cuidado, ai meu Deus, esquerda!
+C: Isso. Exatamente assim não.
+L~: Tô treinando, Thalita. Tô treinando.
+
+## scene ptw_gps_2 | any | after pt_gps
+L: Thalita, troquei a voz do GPS.
+C: Pela de quem?
+L: Pela sua.
+C: A minha?
+L: Agora ele fala: Macério, não corta. Macério, rápido demais. Macério, outro pão de queijo?
+C: Ótimo GPS.
+
+## scene ptw_vizinho_2 | any | after pt_vizinho
+C: O seu vizinho, aquele que grita na Linha Amarela.
+L: Sim?
+C: Ele assiste a gente?
+L: Assiste. Diz que eu grito melhor.
+C: O elogio do ano.
+
+## scene ptw_calma_2 | fast | after ptt_calma
+L: Thalita, tô sentado.
+C: Tô vendo. Parabéns.
+L: Segurando a cadeira com as duas mãos.
+C: Isso eu também tô vendo.
+
+## scene ptw_zica_2 | fast | after ptt_zica
+C: Macério, tô sentindo que você quer falar alguma coisa.
+L: Hmm.
+C: Não fala.
+L: Hmm!
+C~: Muito bem. Aprendeu.
+
+## scene ptq_rapido | fast
+L: Thalita, isso tá rápido!
+C: Rápido demais pra conversar. Olha.
+
+## scene ptq_verde | fast
+C: Verde no cronômetro.
+L!: Verde!
+C: Não grita, senão escutam lá no carro.
+
+## scene ptq_limpo | fast
+L: Que limpeza.
+C: Nenhuma correção sobrando.
+L: Parece que tá no trilho.
+
+## scene ptq_respira | fast
+C: Alguém tá respirando aqui?
+L: Eu não.
+C: Nem eu.
+
+## scene ptq_lider | fast
+L: Quem tá na frente acabou de largar o cafezinho.
+C: E levantou do computador.
+L: E tá andando de um lado pro outro na sala.
+
+## scene ptq_ritmo | fast
+C: Com esse ritmo se ganha.
+L: Se chegar.
+C: Se chegar, Macério.
+
+## scene ptq_tranquilo | slow
+L: Um pouco mais tranquilo dessa vez.
+C: Mais tranquilo, mas até a chegada.
+L: Também é um plano.
+
+## scene ptq_cuidado | slow
+C: Com cuidado nesse trecho.
+L: Cuidado demais?
+C: Melhor cuidado demais do que na valeta.
+
+## scene ptq_procura | slow
+L: Procurando o ritmo, Thalita.
+C: E ainda não achou.
+L: Vai achar. A especial é longa.
+
+## scene ptq_dificil | slow
+C: Tá difícil hoje.
+L: Dá pra ver nas mãos.
+C: E no cronômetro.
+
+## scene ptq_ai | crash
+L: Ai.
+C: Muito ai.
+L: Segue?
+C: Segue. Ufa.
+
+## scene ptq_perto | crash
+C: Essa foi perto.
+L: Perto demais.
+C: Acho que a árvore também levou um susto.
+
+## scene ptq_grama | crash
+L: Um pouco de grama nas rodas.
+C: Um pouco de grama e um pouco de susto.
+L: Mas de volta na estrada.
+
+## scene ptq_caro | crash
+C: Isso vai sair caro.
+L: Segundos?
+C: Segundos e nervos.
+
+## scene ptq_rodas | crash
+L: Ai meu Deus, ai meu Deus.
+C: Calma, Macério. As rodas tão pra baixo.
+L: Isso, isso. Rodas pra baixo. Ótimo.
+
+## scene ptq_parcial_chega | nearsplit
+C: Já vem a parcial.
+L: Não tô olhando.
+C: Tá olhando, Macério.
+L: Com um olho só.
+
+## scene ptq_dedos | nearsplit
+L: Tô cruzando os dedos.
+C: Eu, os das duas mãos.
+L: Então eu cruzo os dos pés também.
+
+## scene ptq_parcial_bom | aftersplit
+C: Pronto.
+L: Melhor do que eu pensava.
+C: Você sempre pensa pouco, Macério.
+
+## scene ptq_parcial_aberto | aftersplit
+L: E aí, como tá, Thalita?
+C: Nada decidido ainda. A segunda metade é sempre mais longa.
+
+## scene ptq_lombada | car
+L: Lombada!
+C: Pousou bonito.
+L: Que nem gato.
+
+## scene ptq_poeira | car
+C: Quanta poeira.
+L: O pessoal atrás não vê mais nada.
+C: O pessoal atrás tá comendo poeira com o churrasquinho.
+
+## scene ptq_buraco | car
+L: Uh, buraco.
+C: A suspensão sentiu.
+L: Eu também senti.
+
+## scene ptq_estreito | car
+C: Estreito aqui.
+L: O retrovisor a um centímetro da pedra.
+C: Meio, Macério.
+
+## scene ptq_vila | car
+L: Passando pela vila.
+C: Uma vovó acenando da janela.
+L: Oi, vovó!
+
+## scene ptq_direita_longa | car
+C: Direita longa, paciência.
+L: Paciência, paciência…
+C: E agora acelera.
+
+## scene ptq_reducoes | car
+L: Tá ouvindo as reduções?
+C: Três marchas pra baixo, uma, duas, três.
+L: Música.
+
+## scene ptq_de_lado | car
+C: De lado!
+L!: De lado, que lindo!
+C: Mas é rápido?
+L: E quem liga, Thalita! É lindo!
+
+## scene ptq_silencio | car
+L: Thalita, um minutinho de silêncio.
+C: Pra quê?
+L: Vamos ouvir o motor.
+C: …Tá. Tá cantando bonito.
+
+## scene pts_tempo_alvo | car
+L: Me lembra, Thalita, quanto tem que bater?
+C: {TIME}.
+L: Só isso?
+C: Isso é muito, Macério. Foi uma passagem incrível.
+
+## scene pts_tempo_eu | studio
+C: O melhor tempo do dia é {TIME}.
+L: Se fosse eu dirigindo, soma dez minutos.
+C: E uma visita na valeta.
+L: Duas visitas.
+
+## scene pts_tempo_cafe | studio
+L: Thalita, o melhor tempo?
+C: {TIME}.
+L: Sabia que nesse tempo eu não faço nem um café?
+C: Nesse tempo você toma dois.
+
+## scene pts_tempo_aposta | studio
+C: Macério, aposta. {TIME} cai hoje ou não?
+L: Cai.
+C: Valendo o quê?
+L: Um biscoito.
+C~: Bolacha.
+L: Biscoito!
+
+## scene pts_gap_quanto | car
+L: Quanto deu na parcial?
+C: {GAP}.
+L: Muito?
+C: Nessa especial? Ainda dá pra fazer alguma coisa.
+
+## scene pts_gap_reacao | car
+C: Ouviu? {GAP} na parcial.
+L: Ouvi.
+C: E aí?
+L: E nada. Bora. O que conta é a chegada.
+
+## scene pts_gap_pratica | car
+L: {GAP}, Thalita. Na prática, isso é o quê?
+C: Uma curva. Uma boa ou uma ruim.
+
+## scene pts_hora_tarde | night
+C: Macério, são {CLOCK}.
+L: E daí?
+C: E o pessoal ainda tá dirigindo.
+L: E a gente ainda tá falando. Somos todos meio doidos.
+
+## scene pts_hora_lanche | any
+L: Thalita, que horas são?
+C: {CLOCK}.
+L: Hora do lanche.
+C: Macério, pra você toda hora é hora do lanche.
+
+## scene pts_hora_manha | morning
+C: {CLOCK}, e já tem gente na especial.
+L: Os madrugadores são os meus preferidos.
+C: Porque trazem pão na chapa pra você?
+L: Porque não perguntam que horas são.
+
+## scene ptr_quem_melhor | any
+L: Thalita, sinceramente. Quem narra melhor?
+C: Sinceramente?
+L: Sinceramente.
+C: Você fala mais. Eu falo melhor.
+L: Então empate.
+C: Então não, Macério.
+
+## scene ptr_folga | any
+C: Macério, amanhã eu tiro folga.
+L: O quê?! E quem vai me corrigir?
+C: Ninguém. Você vai ficar livre.
+L: Eu não quero ficar livre! Fica!
+C~: Era brincadeira.
+L: Não faz isso comigo.
+
+## scene ptr_rouco | any
+L: Thalita, tô rouco.
+C: Do quê?
+L: Da chegada de ontem.
+C: Ontem foi um dia tranquilo.
+L: Pra você.
+
+## scene ptr_mae | any
+L: Minha mãe pergunta por que eu não tô na televisão.
+C: E o que você disse?
+L: Que eu tô num lugar melhor. Na internet.
+C: E aí?
+L: Ela mandou eu levar um casaquinho.
+
+## scene ptr_microfone | any
+C: Macério, microfone novo?
+L: Sim! Dá pra ouvir a diferença?
+C: Dá. Agora você grita em alta definição.
+
+## scene ptr_bocejo | any
+L: Thalita, você bocejou.
+C: Não bocejei.
+L: Eu vi.
+C: Foi uma respiração profunda antes da análise.
+L: Respiração longa.
+C: Análise muito completa.
+
+## scene ptr_lista | any
+C: Macério, fiz uma lista dos seus erros de hoje.
+L: E aí?
+C: Tenho uma segunda folha.
+L: Então eu faço a lista dos seus.
+C: Fique à vontade.
+L: …A folha tá em branco.
+C: Eu sei.
+
+## scene ptr_bike | any
+L: Thalita, hoje eu vim de bicicleta.
+C: Você? De bicicleta?
+L: No trilho do VLT quase fui parar num canteiro.
+C: Então você é piloto de rali mesmo.
+
+## scene ptr_curva | any
+L: Thalita, se você pudesse ficar numa curva só no mundo, qual seria?
+C: A que tiver mais gente.
+L: Por quê?
+C: Porque é onde tem mais barulho. Gosto quando o pessoal tá feliz.
+L: Eu também. Vou estar lá com um espetinho.
+
+## scene ptr_neblina_xicara | fog
+C: Que neblina, Macério, não vejo nem a xícara.
+L: Assim ninguém vê quantos eu tomei.
+C: Dá pra ver em você.
+
+## scene ptr_chuva_guarda_chuva | rain
+L: Thalita, o público tá na chuva.
+C: Com guarda-chuva.
+L: Um sem.
+C: Deve ser o mais fiel.
+L: Ou o que esqueceu o guarda-chuva na especial anterior.
+
+## scene ptr_neve_boneco | snow
+C: Alguém fez um boneco de neve na beira da estrada.
+L: De capacete?
+C: De capacete e volante.
+L~: Melhor torcedor do dia.
+
+## scene ptr_noite_farois | night
+L: De noite é outro esporte, Thalita.
+C: Só farol e coragem.
+L: E café.
+C: Isso é com você, Macério.
+
+## scene ptr_estudio_classificacao | studio
+L: Thalita, olha a classificação. Quem ainda pode mudar?
+C: Todo mundo. Enquanto alguém tá correndo, ninguém tá seguro.
+L: Bem dito.
+C: Anota. Na geladeira.
+
+## scene ptr_estudio_calma | studio
+C: Que calmaria, de repente.
+L: Ninguém correndo.
+C: Ou daqui a pouco sai todo mundo junto.
+L: Sempre assim. De repente cinco na especial e eu não dou conta.
+C: Você nunca dá conta, Macério.

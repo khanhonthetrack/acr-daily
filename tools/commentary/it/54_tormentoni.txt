@@ -1,0 +1,423 @@
+# Secondo giro (6 dic. 2026, l'utente: "Can we add more lines and make it more natural (with some dialogues)?").
+# Tormentoni che tornano ("| after <scena>": solo dopo averla sentita), scambi brevi in diretta (2-3 battute) e
+# chiacchiere con i numeri veri ({TIME}: miglior tempo, {GAP}: ultimo intermedio, {CLOCK}: l'ora).
+# Alessio (L) di Milano, Isabella (C) siciliana. Mai il nome di un pilota, mai "lui / lei" per un pilota.
+
+## scene itw_arancina_2 | any | after it_arancina
+L: Isabella, ti ho preso una cosa in rosticceria.
+C: Cosa?
+L: Un arancino.
+C: Un'arancina.
+L&: Arancino!
+C: Arancina!
+L~: Mangia e zitta.
+
+## scene itw_panda_2 | any | after it_prima_auto
+C: Alessio, oggi niente storia della Panda?
+L: No. Ti lascio respirare.
+C: Grazie.
+L: Oggi ti racconto della seconda Panda.
+C~: Ne hai avute due?
+L: La prima era troppo veloce per me.
+
+## scene itw_calzini_2 | snow | after it_calzini
+C: Nevica, Alessio. Hai le pantofole?
+L: Sotto la scrivania.
+C: Davvero?
+L: Avevo detto: sulla neve, pantofole. Sono un uomo di parola.
+
+## scene itw_casco_2 | any | after it_casco
+L: Isabella, ho riprovato il casco.
+C: E?
+L: Stavolta sono uscito da solo.
+C: Bravo!
+L: Dopo venti minuti. Ma da solo.
+
+## scene itw_scommessa_2 | any | after it_scommessa
+C: Alessio, mi devi un cannolo.
+L: Quale cannolo?
+C: La scommessa. Siciliano vero.
+L: Non ricordo nessuna scommessa.
+C: C'è la registrazione. Tutto lo studio ha sentito.
+L: Va bene. Domani. Due cannoli.
+
+## scene itw_porta_2 | any | after it_porta
+L: Isabella, ho controllato. La porta è aperta.
+C: Lo so. Oggi mi fido.
+L: Grazie.
+C: Ma le brioche le ho nascoste.
+L: Dove?
+C: Dove non guardi mai. Nella cartella delle note.
+
+## scene itw_clacson_2 | any | after it_clacson
+C: Alessio, i vicini si sono lamentati del clacson?
+L: No. L'hanno ordinato uguale.
+C: Non ci credo.
+L: Adesso alle sette del mattino tutto il parcheggio suona l'inno.
+C~: Il condominio più patriottico di Milano.
+
+## scene itw_te_2 | any | after it_te_caffe
+L: Isabella, sono passato al tè.
+C: Davvero?
+L: Sì. Ci metto il caffè dentro.
+C: Alessio, si chiama caffè.
+L: Con il tè. È un compromesso.
+
+## scene itw_nipote_2 | any | after it_nipote
+C: Come sta tuo nipote, Alessio? Vuole ancora fare il pilota?
+L: Adesso vuole fare il navigatore.
+C: Perché?
+L: Perché il navigatore sta seduto e parla.
+C~: Allora che faccia subito il telecronista.
+
+## scene itw_radio_2 | any | after it_radio
+L: Isabella, uno dei miei tre ascoltatori della radio mi ha scritto.
+C: Quale?
+L: Il signore dell'edicola.
+C: E?
+L: Dice che alla radio ero più bravo, perché non mi si vedeva.
+
+## scene itw_cruciverba_2 | any | after it_cruciverba
+L: Isabella, ho un indovinello per te. Otto lettere: ha sempre ragione e beve troppo caffè.
+C: Mmm.
+L: Isabella.
+C: Otto lettere. È pure giusto.
+L: Vedi? Ha sempre ragione.
+
+## scene itw_navigatore_2 | car | after it_navigatore
+C: Ascolta il navigatore, Alessio. Calmo, regolare, niente panico.
+L: Attenzione, attenzione, mamma mia, sinistra!
+C: Ecco. Esattamente non così.
+L~: Mi alleno, Isabella. Mi alleno.
+
+## scene itw_gps_2 | any | after it_gps
+L: Isabella, ho cambiato la voce del navigatore.
+C: Con quale?
+L: La tua.
+C: La mia?
+L: Adesso dice: Alessio, non tagliare. Alessio, troppo veloce. Alessio, un'altra brioche?
+C: Ottimo navigatore.
+
+## scene itw_vicino_2 | any | after it_vicino
+C: Il tuo vicino, quello che urla in tangenziale.
+L: Sì?
+C: Ci guarda?
+L: Ci guarda. Dice che urlo meglio io.
+C: Il complimento dell'anno.
+
+## scene itw_calma_2 | fast | after itt_calma
+L: Isabella, sono seduto.
+C: Vedo. Complimenti.
+L: Mi tengo alla sedia con due mani.
+C: Vedo anche quello.
+
+## scene itw_scaramanzia_2 | fast | after itt_scaramanzia
+C: Alessio, sento che vuoi dire qualcosa.
+L: Mmm.
+C: Non dirlo.
+L: Mmm!
+C~: Bravo. Hai imparato.
+
+## scene itq_veloce | fast
+L: Isabella, è veloce!
+C: Troppo veloce per parlare. Guarda.
+
+## scene itq_verde | fast
+C: Verde sul cronometro.
+L!: Verde!
+C: Non urlare, che ti sentono in macchina.
+
+## scene itq_pulito | fast
+L: Che pulizia.
+C: Neanche una correzione di troppo.
+L: Come su un binario.
+
+## scene itq_respira | fast
+C: Qualcuno respira ancora, qui?
+L: Io no.
+C: Neanch'io.
+
+## scene itq_leader | fast
+L: Chi è in testa ha appena posato il caffè.
+C: E si è alzato dal computer.
+L: E cammina avanti e indietro per la stanza.
+
+## scene itq_ritmo | fast
+C: Con questo ritmo si vince.
+L: Se lo porta al traguardo.
+C: Se lo porta al traguardo, Alessio.
+
+## scene itq_tranquillo | slow
+L: Un po' più tranquilli stavolta.
+C: Più tranquilli, ma fino al traguardo.
+L: Anche questo è un piano.
+
+## scene itq_prudente | slow
+C: Prudenza in questo tratto.
+L: Troppa prudenza?
+C: Meglio troppa che nel fosso.
+
+## scene itq_cerca | slow
+L: Cerca il ritmo, Isabella.
+C: E non l'ha ancora trovato.
+L: Arriverà. La prova è lunga.
+
+## scene itq_dura | slow
+C: Dura oggi.
+L: Si vede dalle mani.
+C: E dal tempo.
+
+## scene itq_ahi | crash
+L: Ahi.
+C: Molto ahi.
+L: Riparte?
+C: Riparte. Uff.
+
+## scene itq_vicino | crash
+C: Era vicino.
+L: Troppo vicino.
+C: Secondo me si è spaventato anche l'albero.
+
+## scene itq_erba | crash
+L: Un po' d'erba nelle ruote.
+C: Un po' d'erba e un po' di spavento.
+L: Ma di nuovo in strada.
+
+## scene itq_costa | crash
+C: Questa costa cara.
+L: Secondi?
+C: Secondi e nervi.
+
+## scene itq_ruote | crash
+L: Mamma mia, mamma mia.
+C: Calmo, Alessio. Le ruote sono giù.
+L: Sì, sì. Le ruote sono giù. Bene.
+
+## scene itq_intermedio_arriva | nearsplit
+C: Tra poco l'intermedio.
+L: Non guardo.
+C: Guardi, Alessio.
+L: Con un occhio.
+
+## scene itq_dita | nearsplit
+L: Incrocio le dita.
+C: Io quelle di tutte e due le mani.
+L: Allora io anche quelle dei piedi.
+
+## scene itq_intermedio_bene | aftersplit
+C: Ecco qua.
+L: Meglio di quanto pensassi.
+C: Tu pensi sempre troppo poco, Alessio.
+
+## scene itq_intermedio_aperto | aftersplit
+L: Allora, come va, Isabella?
+C: Ancora niente di deciso. La seconda metà è sempre più lunga.
+
+## scene itq_dosso | car
+L: Dosso!
+C: Bell'atterraggio.
+L: Come un gatto.
+
+## scene itq_polvere | car
+C: Quanta polvere.
+L: Il pubblico dietro non vede più niente.
+C: Il pubblico dietro mangia polvere con il panino.
+
+## scene itq_buca | car
+L: Uh, una buca.
+C: Le sospensioni l'hanno sentita.
+L: L'ho sentita anch'io.
+
+## scene itq_stretto | car
+C: Stretto qui.
+L: Lo specchietto a un centimetro dalla roccia.
+C: A mezzo, Alessio.
+
+## scene itq_paese | car
+L: Si passa in paese.
+C: Una nonna saluta dalla finestra.
+L: Ciao, nonna!
+
+## scene itq_destra_lunga | car
+C: Destra lunga, pazienza.
+L: Pazienza, pazienza…
+C: E adesso gas.
+
+## scene itq_scalate | car
+L: Senti le scalate?
+C: Tre marce giù, uno, due, tre.
+L: Musica.
+
+## scene itq_traverso | car
+C: Di traverso!
+L!: Di traverso, che bello!
+C: Ma è anche veloce?
+L: Chi se ne importa, Isabella! È bellissimo!
+
+## scene itq_silenzio | car
+L: Isabella, un attimo di silenzio.
+C: Per cosa?
+L: Ascoltiamo il motore.
+C: …Va bene. Canta bene.
+
+## scene its_tempo_obiettivo | car
+L: Ricordami, Isabella, quanto c'è da battere?
+C: {TIME}.
+L: Solo?
+C: È tantissimo, Alessio. È stato un passaggio incredibile.
+
+## scene its_tempo_io | studio
+C: Il miglior tempo di oggi è {TIME}.
+L: Se guidassi io, aggiungi dieci minuti.
+C: E una visita nel fosso.
+L: Due visite.
+
+## scene its_tempo_caffe | studio
+L: Isabella, il miglior tempo?
+C: {TIME}.
+L: Lo sai che in quel tempo io non riesco neanche a fare un caffè?
+C: In quel tempo tu ne bevi due.
+
+## scene its_tempo_scommessa | studio
+C: Alessio, scommettiamo. {TIME} cade oggi o no?
+L: Cade.
+C: Su cosa?
+L: Un arancino.
+C~: Arancina.
+L: Arancino!
+
+## scene its_gap_quanto | car
+L: Quanto all'intermedio?
+C: {GAP}.
+L: Tanto?
+C: Su questa prova? Si può ancora fare qualcosa.
+
+## scene its_gap_reazione | car
+C: Hai sentito? {GAP} all'intermedio.
+L: Ho sentito.
+C: E?
+L: E niente. Si va avanti. Conta il traguardo.
+
+## scene its_gap_pratica | car
+L: {GAP}, Isabella. In pratica cosa vuol dire?
+C: Una curva. Una buona o una cattiva.
+
+## scene its_ora_tardi | night
+C: Alessio, sono le {CLOCK}.
+L: E allora?
+C: E la gente guida ancora.
+L: E noi parliamo ancora. Siamo tutti un po' matti.
+
+## scene its_ora_merenda | any
+L: Isabella, che ore sono?
+C: {CLOCK}.
+L: Ora della merenda.
+C: Alessio, per te ogni ora è ora della merenda.
+
+## scene its_ora_mattina | morning
+C: {CLOCK}, e già qualcuno in prova.
+L: I mattinieri sono i miei preferiti.
+C: Perché ti portano le brioche?
+L: Perché non chiedono che ore sono.
+
+## scene itr_chi_meglio | any
+L: Isabella, sinceramente. Chi commenta meglio?
+C: Sinceramente?
+L: Sinceramente.
+C: Tu parli di più. Io parlo meglio.
+L: Quindi pari.
+C: Quindi no, Alessio.
+
+## scene itr_ferie | any
+C: Alessio, domani prendo un giorno libero.
+L: Cosa?! E chi mi corregge?
+C: Nessuno. Sarai libero.
+L: Non voglio essere libero! Resta!
+C~: Scherzavo.
+L: Non farmi queste cose.
+
+## scene itr_rauco | any
+L: Isabella, sono rauco.
+C: Per cosa?
+L: Per l'arrivo di ieri.
+C: Ieri era una giornata tranquilla.
+L: Per te.
+
+## scene itr_mamma | any
+L: Mia mamma mi chiede perché non sono in televisione.
+C: Cosa le hai detto?
+L: Che sono in un posto migliore. Su internet.
+C: E?
+L: Mi ha detto di coprirmi bene.
+
+## scene itr_microfono | any
+C: Alessio, hai un microfono nuovo?
+L: Sì! Si sente la differenza?
+C: Si sente. Adesso urli in alta definizione.
+
+## scene itr_sbadiglio | any
+L: Isabella, hai sbadigliato.
+C: Non ho sbadigliato.
+L: Ti ho vista.
+C: Era un respiro profondo prima dell'analisi.
+L: Respiro lungo.
+C: Analisi molto approfondita.
+
+## scene itr_lista | any
+C: Alessio, ho fatto la lista dei tuoi errori di oggi.
+L: E?
+C: Ho un secondo foglio.
+L: Allora faccio la lista dei tuoi.
+C: Prego.
+L: …Il foglio è vuoto.
+C: Lo so.
+
+## scene itr_bici | any
+L: Isabella, oggi sono venuto in bici.
+C: Tu? In bici?
+L: Sulle rotaie del tram ho quasi fatto un fuoristrada nelle aiuole.
+C: Allora sei proprio un pilota di rally.
+
+## scene itr_curva | any
+L: Isabella, se potessi stare a una sola curva al mondo, quale?
+C: Quella con più gente.
+L: Perché?
+C: Perché è lì che c'è più rumore. Mi piace quando la gente è felice.
+L: Anche a me. Io ci sarò con un panino con la salamella.
+
+## scene itr_nebbia_tazza | fog
+C: Che nebbia, Alessio, non vedo la tazza.
+L: Così non si vede quanti ne ho bevuti.
+C: Si vede da te.
+
+## scene itr_pioggia_ombrello | rain
+L: Isabella, il pubblico è sotto la pioggia.
+C: Con gli ombrelli.
+L: Uno senza.
+C: Sarà il più fedele.
+L: O quello che ha dimenticato l'ombrello alla prova prima.
+
+## scene itr_neve_pupazzo | snow
+C: Qualcuno ha fatto un pupazzo di neve a bordo strada.
+L: Con il casco?
+C: Con il casco e il volante.
+L~: Miglior tifoso del giorno.
+
+## scene itr_notte_fari | night
+L: Di notte è un altro sport, Isabella.
+C: Solo fari e coraggio.
+L: E caffè.
+C: Quello è per te, Alessio.
+
+## scene itr_studio_classifica | studio
+L: Isabella, guarda la classifica. Chi si può ancora muovere?
+C: Tutti. Finché qualcuno guida, nessuno è al sicuro.
+L: Detto bene.
+C: Scrivilo. Sul frigo.
+
+## scene itr_studio_calma | studio
+C: C'è calma, all'improvviso.
+L: Nessuno in prova.
+C: O tra poco partono tutti insieme.
+L: Sempre così. Di colpo cinque in prova e non sto dietro a nessuno.
+C: Tu non stai mai dietro a nessuno, Alessio.

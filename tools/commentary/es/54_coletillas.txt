@@ -1,0 +1,423 @@
+# Segunda ronda (6 dic. 2026, el usuario: "Can we add more lines and make it more natural (with some dialogues)?").
+# Bromas que vuelven ("| after <escena>": solo si ya se oyó aquella), intercambios cortos en directo (2-3 frases) y
+# charlas con los números de verdad ({TIME}: mejor tiempo, {GAP}: último parcial, {CLOCK}: la hora).
+# Tristán (L) y Ximena (C). Nunca el nombre de un piloto, nunca "él / ella" para un piloto.
+
+## scene esw_tortilla_2 | any | after es_tortilla_otra_vez
+C: Tristán, hoy he traído yo la tortilla.
+L: ¿Con cebolla?
+C: Sin cebolla.
+L: Entonces no es tortilla.
+C&: ¡Es tortilla!
+L: ¡Es un huevo con patatas!
+C~: Come y calla.
+
+## scene esw_ibiza_2 | any | after es_primer_coche
+C: Tristán, ¿hoy no toca la historia del Ibiza?
+L: No. Te dejo descansar.
+C: Gracias.
+L: Hoy te cuento lo del segundo Ibiza.
+C~: ¿Tuviste dos?
+L: El primero era demasiado rápido para mí.
+
+## scene esw_calcetines_2 | snow | after es_calcetines
+C: Nieva, Tristán. ¿Tienes las zapatillas de estar por casa?
+L: Debajo de la mesa.
+C: ¿En serio?
+L: Dije que en nieve, zapatillas. Soy un hombre de palabra.
+
+## scene esw_casco_2 | any | after es_casco
+L: Ximena, me he vuelto a probar el casco.
+C: ¿Y?
+L: Esta vez he salido solo.
+C: ¡Bravo!
+L: A los veinte minutos. Pero solo.
+
+## scene esw_apuesta_2 | any | after es_apuesta
+C: Tristán, me debes unos churros.
+L: ¿Qué churros?
+C: La apuesta. Con chocolate.
+L: No me acuerdo de ninguna apuesta.
+C: Hay grabación. Lo oyó todo el estudio.
+L: Vale. Mañana. Churros y porras.
+
+## scene esw_puerta_2 | any | after es_puerta
+L: Ximena, lo he comprobado. La puerta está abierta.
+C: Ya lo sé. Hoy me fío de ti.
+L: Gracias.
+C: Pero los churros los he escondido.
+L: ¿Dónde?
+C: Donde nunca miras. En la carpeta de las notas.
+
+## scene esw_claxon_2 | any | after es_claxon
+C: Tristán, ¿se quejaron los vecinos del claxon?
+L: No. Se han pedido el mismo.
+C: No me lo creo.
+L: Ahora a las siete de la mañana todo el aparcamiento toca un pasodoble.
+C~: La urbanización más flamenca de Madrid.
+
+## scene esw_te_2 | any | after es_te_cafe
+L: Ximena, me he pasado al té.
+C: ¿De verdad?
+L: Sí. Le echo café al té.
+C: Tristán, eso se llama café.
+L: Con té. Es un término medio.
+
+## scene esw_sobrino_2 | any | after es_sobrino
+C: ¿Qué tal tu sobrino, Tristán? ¿Sigue queriendo ser piloto?
+L: Ahora quiere ser copiloto.
+C: ¿Por qué?
+L: Porque el copiloto va sentado y habla.
+C~: Pues que sea comentarista directamente.
+
+## scene esw_radio_2 | any | after es_radio
+L: Ximena, me ha escrito uno de mis tres oyentes de la radio.
+C: ¿Cuál?
+L: El señor del quiosco.
+C: ¿Y?
+L: Dice que en la radio era mejor, porque no se me veía.
+
+## scene esw_crucigrama_2 | any | after es_crucigrama
+L: Ximena, te tengo un acertijo. Seis letras: siempre tiene razón y bebe demasiado café.
+C: Mmm.
+L: Ximena.
+C: Seis letras. Y encima es verdad.
+L: ¿Ves? Siempre tiene razón.
+
+## scene esw_copiloto_2 | car | after es_copiloto
+C: Escucha al copiloto, Tristán. Tranquilo, constante, sin pánico.
+L: ¡Cuidado, cuidado, ay madre, izquierda!
+C: Eso. Exactamente así no.
+L~: Estoy practicando, Ximena. Practicando.
+
+## scene esw_gps_2 | any | after es_gps
+L: Ximena, he cambiado la voz del GPS.
+C: ¿Por cuál?
+L: Por la tuya.
+C: ¿La mía?
+L: Ahora dice: Tristán, no cortes. Tristán, muy rápido. Tristán, ¿otro churro?
+C: Muy buen GPS.
+
+## scene esw_vecino_2 | any | after es_vecino
+C: Tu vecino, el que grita en la M-30.
+L: ¿Sí?
+C: ¿Nos ve?
+L: Nos ve. Dice que yo grito mejor.
+C: El piropo del año.
+
+## scene esw_calma_2 | fast | after est_calma
+L: Ximena, estoy sentado.
+C: Ya veo. Enhorabuena.
+L: Agarrado a la silla con las dos manos.
+C: Eso también lo veo.
+
+## scene esw_gafar_2 | fast | after est_gafar
+C: Tristán, noto que quieres decir algo.
+L: Mmm.
+C: No lo digas.
+L: ¡Mmm!
+C~: Bien. Has aprendido.
+
+## scene esq_rapido | fast
+L: ¡Ximena, esto va rápido!
+C: Demasiado rápido para hablar. Mira.
+
+## scene esq_verde | fast
+C: Verde en el crono.
+L!: ¡Verde!
+C: No grites, que te oyen en el coche.
+
+## scene esq_limpio | fast
+L: Qué limpio va.
+C: Ni una corrección de más.
+L: Como sobre raíles.
+
+## scene esq_respira | fast
+C: ¿Aquí respira alguien?
+L: Yo no.
+C: Yo tampoco.
+
+## scene esq_lider | fast
+L: Quien va primero acaba de dejar el café.
+C: Y se ha levantado del ordenador.
+L: Y da vueltas por el salón.
+
+## scene esq_ritmo | fast
+C: Con este ritmo se gana.
+L: Si llega a meta.
+C: Si llega a meta, Tristán.
+
+## scene esq_tranquilo | slow
+L: Un poco más tranquilo esta vez.
+C: Más tranquilo, pero hasta meta.
+L: También es un plan.
+
+## scene esq_prudente | slow
+C: Con cuidado en este tramo.
+L: ¿Demasiado cuidado?
+C: Mejor demasiado que en la cuneta.
+
+## scene esq_busca | slow
+L: Busca el ritmo, Ximena.
+C: Y todavía no lo ha encontrado.
+L: Ya llegará. El tramo es largo.
+
+## scene esq_duro | slow
+C: Cuesta hoy.
+L: Se nota en las manos.
+C: Y en el crono.
+
+## scene esq_ay | crash
+L: Ay.
+C: Mucho ay.
+L: ¿Sigue?
+C: Sigue. Uf.
+
+## scene esq_cerca | crash
+C: Eso ha estado cerca.
+L: Demasiado cerca.
+C: Creo que el árbol también se ha asustado.
+
+## scene esq_hierba | crash
+L: Un poco de hierba en las ruedas.
+C: Un poco de hierba y un poco de susto.
+L: Pero de vuelta en la carretera.
+
+## scene esq_caro | crash
+C: Eso va a salir caro.
+L: ¿Segundos?
+C: Segundos y nervios.
+
+## scene esq_ruedas | crash
+L: Ay madre, ay madre.
+C: Tranquilo, Tristán. Las ruedas están abajo.
+L: Sí, sí. Las ruedas abajo. Bien.
+
+## scene esq_parcial_llega | nearsplit
+C: Ya llega el parcial.
+L: No miro.
+C: Miras, Tristán.
+L: Con un ojo.
+
+## scene esq_dedos | nearsplit
+L: Cruzo los dedos.
+C: Yo los de las dos manos.
+L: Pues yo también los de los pies.
+
+## scene esq_parcial_bien | aftersplit
+C: Pues ya está.
+L: Mejor de lo que pensaba.
+C: Tú siempre piensas poco, Tristán.
+
+## scene esq_parcial_abierto | aftersplit
+L: ¿Y cómo pinta, Ximena?
+C: Aún no hay nada decidido. La segunda mitad siempre es más larga.
+
+## scene esq_rasante | car
+L: ¡Rasante!
+C: Bonito aterrizaje.
+L: Como un gato.
+
+## scene esq_polvo | car
+C: Cuánto polvo.
+L: El público de detrás ya no ve nada.
+C: El público de detrás come polvo con el bocadillo.
+
+## scene esq_bache | car
+L: Uh, un bache.
+C: La suspensión lo ha notado.
+L: Yo también lo he notado.
+
+## scene esq_estrecho | car
+C: Estrecho aquí.
+L: El retrovisor a un centímetro de la roca.
+C: A medio, Tristán.
+
+## scene esq_pueblo | car
+L: Por el pueblo.
+C: Una abuela saluda desde la ventana.
+L: ¡Hola, abuela!
+
+## scene esq_derecha_larga | car
+C: Derecha larga, paciencia.
+L: Paciencia, paciencia…
+C: Y ahora gas.
+
+## scene esq_reducciones | car
+L: ¿Oyes cómo reduce?
+C: Tres marchas abajo, una, dos, tres.
+L: Música.
+
+## scene esq_cruzado | car
+C: ¡Cruzado!
+L!: ¡Cruzado, precioso!
+C: ¿Pero es rápido?
+L: ¡Qué más da, Ximena! ¡Precioso!
+
+## scene esq_silencio | car
+L: Ximena, un momento de silencio.
+C: ¿Para qué?
+L: Escuchemos el motor.
+C: …Vale. Suena bonito.
+
+## scene ess_tiempo_objetivo | car
+L: Recuérdame, Ximena, ¿cuánto hay que batir?
+C: {TIME}.
+L: ¿Solo?
+C: Es muchísimo, Tristán. Fue una pasada increíble.
+
+## scene ess_tiempo_yo | studio
+C: El mejor tiempo del día es {TIME}.
+L: Si condujera yo, súmale diez minutos.
+C: Y una visita a la cuneta.
+L: Dos visitas.
+
+## scene ess_tiempo_cafe | studio
+L: Ximena, ¿el mejor tiempo?
+C: {TIME}.
+L: ¿Sabes que en ese tiempo yo no hago ni un café?
+C: En ese tiempo tú te bebes dos.
+
+## scene ess_tiempo_apuesta | studio
+C: Tristán, apuesta. ¿Cae {TIME} hoy o no?
+L: Cae.
+C: ¿Qué nos jugamos?
+L: Una tortilla.
+C~: ¿Con cebolla?
+L: Eso ni se pregunta.
+
+## scene ess_gap_cuanto | car
+L: ¿Cuánto en el parcial?
+C: {GAP}.
+L: ¿Mucho?
+C: ¿En este tramo? Todavía se puede hacer algo.
+
+## scene ess_gap_reaccion | car
+C: ¿Lo has oído? {GAP} en el parcial.
+L: Lo he oído.
+C: ¿Y?
+L: Y nada. Seguimos. Lo que cuenta es la meta.
+
+## scene ess_gap_practica | car
+L: {GAP}, Ximena. ¿Eso qué es en la práctica?
+C: Una curva. Una buena o una mala.
+
+## scene ess_hora_tarde | night
+C: Tristán, son las {CLOCK}.
+L: ¿Y?
+C: Y la gente sigue conduciendo.
+L: Y nosotros seguimos hablando. Estamos todos un poco locos.
+
+## scene ess_hora_merienda | any
+L: Ximena, ¿qué hora es?
+C: {CLOCK}.
+L: Hora de merendar.
+C: Tristán, para ti todas las horas son hora de merendar.
+
+## scene ess_hora_manana | morning
+C: {CLOCK}, y ya hay alguien en el tramo.
+L: Los madrugadores son mis favoritos.
+C: ¿Porque te traen churros?
+L: Porque no preguntan qué hora es.
+
+## scene esr_quien_mejor | any
+L: Ximena, en serio. ¿Quién comenta mejor?
+C: ¿En serio?
+L: En serio.
+C: Tú hablas más. Yo hablo mejor.
+L: O sea, empate.
+C: O sea, no, Tristán.
+
+## scene esr_libre | any
+C: Tristán, mañana me cojo el día libre.
+L: ¡¿Qué?! ¿Y quién me corrige?
+C: Nadie. Serás libre.
+L: ¡No quiero ser libre! ¡Quédate!
+C~: Era broma.
+L: No me hagas esto.
+
+## scene esr_ronco | any
+L: Ximena, estoy afónico.
+C: ¿De qué?
+L: De la llegada de ayer.
+C: Ayer fue un día tranquilo.
+L: Para ti.
+
+## scene esr_madre | any
+L: Mi madre me pregunta por qué no salgo en la tele.
+C: ¿Y qué le dijiste?
+L: Que estoy en un sitio mejor. En internet.
+C: ¿Y?
+L: Me dijo que me abrigue.
+
+## scene esr_micro | any
+C: Tristán, ¿micro nuevo?
+L: ¡Sí! ¿Se nota la diferencia?
+C: Se nota. Ahora gritas en alta definición.
+
+## scene esr_bostezo | any
+L: Ximena, has bostezado.
+C: No he bostezado.
+L: Te he visto.
+C: Era una respiración profunda antes del análisis.
+L: Respiración larga.
+C: Análisis muy completo.
+
+## scene esr_lista | any
+C: Tristán, he hecho una lista de tus errores de hoy.
+L: ¿Y?
+C: Tengo una segunda hoja.
+L: Pues yo hago la lista de los tuyos.
+C: Adelante.
+L: …La hoja está en blanco.
+C: Ya lo sé.
+
+## scene esr_bici | any
+L: Ximena, hoy he venido en bici.
+C: ¿Tú? ¿En bici?
+L: En las vías del tranvía casi acabo en un seto.
+C: Entonces sí que eres piloto de rally.
+
+## scene esr_curva | any
+L: Ximena, si pudieras estar en una sola curva del mundo, ¿cuál?
+C: La que tenga más gente.
+L: ¿Por qué?
+C: Porque ahí hay más ruido. Me gusta cuando la gente es feliz.
+L: A mí también. Yo estaré con un bocadillo de chorizo.
+
+## scene esr_niebla_taza | fog
+C: Qué niebla, Tristán, no veo ni la taza.
+L: Así no se ve cuántos me he tomado.
+C: Se te nota a ti.
+
+## scene esr_lluvia_paraguas | rain
+L: Ximena, el público está bajo la lluvia.
+C: Con paraguas.
+L: Uno sin.
+C: Será el más fiel.
+L: O el que se dejó el paraguas en el tramo anterior.
+
+## scene esr_nieve_muneco | snow
+C: Alguien ha hecho un muñeco de nieve en la cuneta.
+L: ¿Con casco?
+C: Con casco y volante.
+L~: El mejor aficionado del día.
+
+## scene esr_noche_faros | night
+L: De noche es otro deporte, Ximena.
+C: Solo faros y valor.
+L: Y café.
+C: Eso es cosa tuya, Tristán.
+
+## scene esr_estudio_clasificacion | studio
+L: Ximena, mira la clasificación. ¿Quién se puede mover todavía?
+C: Todos. Mientras alguien corra, nadie está a salvo.
+L: Bien dicho.
+C: Apúntatelo. En la nevera.
+
+## scene esr_estudio_calma | studio
+C: Qué calma, de repente.
+L: No corre nadie.
+C: O ahora salen todos a la vez.
+L: Siempre igual. De golpe cinco en el tramo y no doy abasto.
+C: Tú nunca das abasto, Tristán.

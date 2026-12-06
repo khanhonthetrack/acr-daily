@@ -1,0 +1,440 @@
+# Runde 2 (6. Dez. 2026, der Nutzer: "Can we add more lines and make it more natural (with some dialogues)?").
+# Running Gags ("| after <Szene>": erst wenn die gehört wurde), kurze Live-Wechsel (2-3 Sätze) und Gespräche mit
+# echten Zahlen ({TIME}: Bestzeit, {GAP}: letzte Zwischenzeit, {CLOCK}: Uhrzeit).
+# Florian (L) aus Bayern, Seraphina (C) aus Hamburg. Nie ein Fahrername, nie "er / sie" für Fahrer.
+
+## scene dew_brezn_2 | any | after de_brezn
+C: Florian, ich hab dir was aus Hamburg mitgebracht.
+L: Was denn?
+C: Eine Brezel.
+L: Eine Brezn.
+C&: Brezel!
+L: Brezn!
+C~: Iss einfach und sei still.
+
+## scene dew_weisswurst_2 | any | after de_weisswurst
+L: Seraphina, heute keine Weißwurst. Versprochen.
+C: Was ist in der Tüte?
+L: Leberkäs.
+C: Florian!
+L: Leberkäs geht den ganzen Tag. Das ist wissenschaftlich bewiesen.
+C: Von wem?
+L: Von meinem Metzger.
+
+## scene dew_fisch_2 | any | after de_fischbroetchen
+C: Florian, du hast mein Fischbrötchen probiert.
+L: Nur einmal abgebissen.
+C: Und?
+L: Es hat nach Hafen geschmeckt.
+C: Siehst du!
+L: Ich hab mich sofort nach den Bergen gesehnt.
+
+## scene dew_golf_2 | any | after de_erstes_auto
+C: Florian, heute keine Golf-Zwei-Geschichte?
+L: Nein. Ich gönn dir eine Pause.
+C: Danke.
+L: Heute erzähl ich vom Golf Drei.
+C~: Du hattest zwei?
+L: Der erste war zu schnell für mich.
+
+## scene dew_socken_2 | snow | after de_socken
+C: Es schneit, Florian. Hast du die Hausschuhe dabei?
+L: Unterm Tisch.
+C: Im Ernst?
+L: Ich hab gesagt, bei Schnee Hausschuhe. Ich bin ein Mann mit Prinzipien.
+
+## scene dew_helm_2 | any | after de_helm
+L: Seraphina, ich hab den Helm noch mal anprobiert.
+C: Und?
+L: Diesmal bin ich allein rausgekommen.
+C: Bravo!
+L: Nach zwanzig Minuten. Aber allein.
+
+## scene dew_wette_2 | any | after de_wette
+C: Florian, du schuldest mir ein Franzbrötchen.
+L: Was für ein Franzbrötchen?
+C: Die Wette. Bestzeit.
+L: Ich erinnere mich an keine Wette.
+C: Es gibt eine Aufnahme. Das ganze Studio hat's gehört.
+L: Na gut. Morgen. Und ich lerne endlich, was das ist.
+
+## scene dew_tuer_2 | any | after de_tuer
+L: Seraphina, ich hab nachgeschaut. Tür ist offen.
+C: Ich weiß. Heute vertrau ich dir.
+L: Danke.
+C: Aber die Brezn hab ich versteckt.
+L: Du hast Brezn gesagt!
+C: Hab ich nicht.
+
+## scene dew_hupe_2 | any | after de_hupe
+C: Florian, haben sich die Nachbarn über die Hupe beschwert?
+L: Nein. Die haben sich die gleiche bestellt.
+C: Glaub ich nicht.
+L: Jetzt spielt um sieben Uhr früh der ganze Parkplatz den Defiliermarsch.
+C~: Die musikalischste Siedlung von München.
+
+## scene dew_tee_2 | any | after de_tee_kaffee
+L: Seraphina, ich bin auf Tee umgestiegen.
+C: Wirklich?
+L: Ja. Ich tu Kaffee in den Tee.
+C: Florian, das nennt man Kaffee.
+L: Mit Tee. Das ist ein Kompromiss.
+
+## scene dew_neffe_2 | any | after de_neffe
+C: Wie geht's deinem Neffen, Florian? Will er noch Rallyefahrer werden?
+L: Jetzt will er Beifahrer werden.
+C: Warum?
+L: Weil der Beifahrer nur sitzt und redet.
+C~: Dann soll er gleich Kommentator werden.
+
+## scene dew_radio_2 | any | after de_radio
+L: Seraphina, einer meiner drei Radiohörer hat sich gemeldet.
+C: Welcher?
+L: Der Mann vom Kiosk.
+C: Und?
+L: Er sagt, im Radio war ich besser, weil man mich nicht gesehen hat.
+
+## scene dew_kreuzwort_2 | any | after de_kreuzwort
+L: Seraphina, ich hab ein Rätsel für dich. Neun Buchstaben: hat immer recht und trinkt zu viel Kaffee.
+C: Hmm.
+L: Seraphina.
+C: Das sind neun, Florian. Stimmt sogar.
+L: Siehst du? Hat immer recht.
+
+## scene dew_beifahrer_2 | car | after de_beifahrer
+C: Hör dem Beifahrer zu, Florian. Ruhig, gleichmäßig, keine Panik.
+L: Achtung, Achtung, oh je, links!
+C: Genau so nicht.
+L~: Ich übe, Seraphina. Ich übe.
+
+## scene dew_navi_2 | any | after de_navi
+L: Seraphina, ich hab die Navi-Stimme umgestellt.
+C: Auf welche?
+L: Auf deine.
+C: Meine?
+L: Jetzt sagt sie: Florian, nicht schneiden. Florian, zu schnell. Florian, schon wieder eine Brezn?
+C: Sehr gutes Navi.
+
+## scene dew_nachbar_2 | any | after de_nachbar
+C: Dein Nachbar, der auf dem Mittleren Ring schreit.
+L: Ja?
+C: Schaut der uns zu?
+L: Tut er. Er sagt, ich schrei besser.
+C: Das Kompliment des Jahres.
+
+## scene dew_ruhig_2 | fast | after det_ruhig
+L: Seraphina, ich sitze.
+C: Seh ich. Glückwunsch.
+L: Ich halt mich mit beiden Händen am Stuhl fest.
+C: Das seh ich auch.
+
+## scene dew_verschreien_2 | fast | after det_verschreien
+C: Florian, ich merk, du willst was sagen.
+L: Mmm.
+C: Sag's nicht.
+L: Mmm!
+C~: Gut, du hast es gelernt.
+
+## scene deq_schnell | fast
+L: Seraphina, das ist schnell!
+C: Zu schnell zum Reden. Schau hin.
+
+## scene deq_gruen | fast
+C: Grün auf der Uhr.
+L!: Grün!
+C: Nicht so laut, sonst hören sie's noch im Auto.
+
+## scene deq_sauber | fast
+L: Wie sauber das läuft.
+C: Keine einzige Korrektur zu viel.
+L: Wie an der Schnur gezogen.
+
+## scene deq_atmen | fast
+C: Atmet hier überhaupt noch jemand?
+L: Ich nicht.
+C: Ich auch nicht.
+
+## scene deq_fuehrung | fast
+L: Wer vorne liegt, hat gerade den Kaffee abgestellt.
+C: Und ist vom Rechner aufgestanden.
+L: Und läuft im Zimmer auf und ab.
+
+## scene deq_tempo | fast
+C: Mit dem Tempo gewinnt man.
+L: Wenn man's ins Ziel bringt.
+C: Wenn man's ins Ziel bringt, Florian.
+
+## scene deq_ruhiger | slow
+L: Diesmal etwas ruhiger.
+C: Ruhiger, aber bis ins Ziel.
+L: Auch ein Plan.
+
+## scene deq_vorsichtig | slow
+C: Vorsichtig durch dieses Stück.
+L: Zu vorsichtig?
+C: Lieber zu vorsichtig als im Graben.
+
+## scene deq_rhythmus | slow
+L: Sucht den Rhythmus, Seraphina.
+C: Und hat ihn noch nicht gefunden.
+L: Kommt noch. Die Prüfung ist lang.
+
+## scene deq_zaeh | slow
+C: Zäh heute.
+L: Sieht man an den Händen.
+C: Und an der Zeit.
+
+## scene deq_autsch | crash
+L: Autsch.
+C: Sehr autsch.
+L: Geht's weiter?
+C: Geht weiter. Puh.
+
+## scene deq_knapp | crash
+C: Das war knapp.
+L: Zu knapp.
+C: Ich glaub, der Baum hat sich auch erschrocken.
+
+## scene deq_gras | crash
+L: Ein bisschen Gras in den Rädern.
+C: Ein bisschen Gras und ein bisschen Schreck.
+L: Aber zurück auf der Straße.
+
+## scene deq_teuer | crash
+C: Das wird teuer.
+L: Sekunden?
+C: Sekunden und Nerven.
+
+## scene deq_raeder | crash
+L: Oh je, oh je, oh je.
+C: Ruhig, Florian. Räder sind unten.
+L: Ja, ja. Räder sind unten. Gut.
+
+## scene deq_split_gleich | nearsplit
+C: Gleich die Zwischenzeit.
+L: Ich schau nicht hin.
+C: Du schaust, Florian.
+L: Mit einem Auge.
+
+## scene deq_daumen | nearsplit
+L: Ich drück die Daumen.
+C: Ich drück beide.
+L: Dann drück ich drei.
+
+## scene deq_split_gut | aftersplit
+C: Na bitte.
+L: Besser als gedacht.
+C: Du denkst immer zu wenig, Florian.
+
+## scene deq_split_offen | aftersplit
+L: Und, wie sieht's aus, Seraphina?
+C: Noch ist nichts entschieden. Die zweite Hälfte ist immer länger.
+
+## scene deq_kuppe | car
+L: Kuppe!
+C: Schön gelandet.
+L: Wie eine Katze.
+
+## scene deq_staub | car
+C: Das staubt.
+L: Die Zuschauer hinterm Auto sehen nichts mehr.
+C: Die Zuschauer hinterm Auto essen Staub mit Bratwurst.
+
+## scene deq_schlagloch | car
+L: Uh, Schlagloch.
+C: Das hat das Fahrwerk gespürt.
+L: Ich hab's auch gespürt.
+
+## scene deq_eng | car
+C: Eng hier.
+L: Der Spiegel einen Zentimeter vom Fels.
+C: Einen halben, Florian.
+
+## scene deq_dorf | car
+L: Durchs Dorf.
+C: Eine Oma winkt aus dem Fenster.
+L: Grüß Gott, Oma!
+
+## scene deq_lange_rechts | car
+C: Lange Rechts, Geduld.
+L: Geduld, Geduld…
+C: Und jetzt Gas.
+
+## scene deq_schalten | car
+L: Hörst du, wie runtergeschaltet wird?
+C: Drei Gänge runter, eins, zwei, drei.
+L: Musik.
+
+## scene deq_quer | car
+C: Quer!
+L!: Quer, wunderschön!
+C: Aber auch schnell?
+L: Wen interessiert's, Seraphina! Wunderschön!
+
+## scene deq_stille | car
+L: Seraphina, einen Moment Ruhe.
+C: Wofür?
+L: Hören wir dem Motor zu.
+C: …Gut. Klingt schön.
+
+## scene des_zeit_ziel | car
+L: Erinner mich, Seraphina, was ist zu schlagen?
+C: {TIME}.
+L: Nur?
+C: Das ist eine Menge, Florian. Das war ein Wahnsinnslauf.
+
+## scene des_zeit_ich | studio
+C: Die Bestzeit des Tages ist {TIME}.
+L: Wenn ich fahre, rechne zehn Minuten drauf.
+C: Und einen Besuch im Graben.
+L: Zwei Besuche.
+
+## scene des_zeit_kaffee | studio
+L: Seraphina, die Bestzeit?
+C: {TIME}.
+L: Weißt du, dass ich in der Zeit nicht mal einen Kaffee koche?
+C: In der Zeit trinkst du zwei.
+
+## scene des_zeit_wette | studio
+C: Florian, Wette. Fällt {TIME} heute noch oder nicht?
+L: Fällt.
+C: Um was?
+L: Um eine Brezn.
+C~: Brezel.
+L: Brezn!
+
+## scene des_gap_wieviel | car
+L: Wie viel war's an der Zwischenzeit?
+C: {GAP}.
+L: Viel?
+C: Auf dieser Prüfung? Da geht noch was.
+
+## scene des_gap_reaktion | car
+C: Hast du gehört? {GAP} an der Zwischenzeit.
+L: Hab ich.
+C: Und?
+L: Und nichts. Weiter geht's. Das Ziel zählt.
+
+## scene des_gap_praxis | car
+L: {GAP}, Seraphina. Was heißt das in der Praxis?
+C: Eine Kurve. Eine gute oder eine schlechte.
+
+## scene des_uhr_spaet | night
+C: Florian, es ist {CLOCK}.
+L: Und?
+C: Und die Leute fahren immer noch.
+L: Und wir reden immer noch. Wir sind alle ein bisschen verrückt.
+
+## scene des_uhr_brotzeit | any
+L: Seraphina, wie spät ist es?
+C: {CLOCK}.
+L: Zeit für die Brotzeit.
+C: Florian, bei dir ist jede Uhrzeit Brotzeit.
+
+## scene des_uhr_frueh | morning
+C: {CLOCK}, und schon jemand auf der Prüfung.
+L: Die Frühaufsteher mag ich am liebsten.
+C: Weil sie dir Semmeln mitbringen?
+L: Weil sie nicht fragen, wie spät es ist.
+
+## scene der_wer_besser | any
+L: Seraphina, ehrlich. Wer kommentiert besser?
+C: Ehrlich?
+L: Ehrlich.
+C: Du redest mehr. Ich rede klüger.
+L: Also unentschieden.
+C: Also nein, Florian.
+
+## scene der_urlaub | any
+C: Florian, ich nehm morgen frei.
+L: Was?! Wer korrigiert mich dann?
+C: Niemand. Du bist frei.
+L: Ich will nicht frei sein! Bleib!
+C~: War ein Witz.
+L: Mach so was nicht mit mir.
+
+## scene der_heiser | any
+L: Seraphina, ich bin heiser.
+C: Wovon?
+L: Vom gestrigen Zieleinlauf.
+C: Gestern war ein ruhiger Tag.
+L: Für dich.
+
+## scene der_mama | any
+L: Meine Mama fragt, warum ich nicht im Fernsehen bin.
+C: Was hast du gesagt?
+L: Dass ich an einem besseren Ort bin. Im Internet.
+C: Und?
+L: Sie hat gesagt, ich soll mich warm anziehen.
+
+## scene der_mikro | any
+C: Florian, hast du ein neues Mikro?
+L: Ja! Hört man den Unterschied?
+C: Hört man. Jetzt schreist du in High Definition.
+
+## scene der_gaehnen | any
+L: Seraphina, du hast gegähnt.
+C: Hab ich nicht.
+L: Hab ich gesehen.
+C: Das war ein tiefer Atemzug vor der Analyse.
+L: Langer Atemzug.
+C: Sehr gründliche Analyse.
+
+## scene der_liste | any
+C: Florian, ich hab eine Liste deiner Fehler von heute gemacht.
+L: Und?
+C: Ich hab ein zweites Blatt.
+L: Dann mach ich eine Liste von deinen.
+C: Bitte sehr.
+L: …Das Blatt ist leer.
+C: Ich weiß.
+
+## scene der_fahrrad | any
+L: Seraphina, ich bin heute mit dem Fahrrad gekommen.
+C: Du? Mit dem Fahrrad?
+L: An den Straßenbahnschienen wär ich fast im Gebüsch gelandet.
+C: Also doch ein Rallyefahrer.
+
+## scene der_kurve | any
+L: Seraphina, wenn du an einer einzigen Kurve auf der Welt stehen könntest, welche?
+C: Die mit den meisten Leuten.
+L: Warum?
+C: Weil's da am lautesten ist. Ich mag es, wenn Leute sich freuen.
+L: Ich auch. Ich steh da mit Bratwurst.
+
+## scene der_nebel_kaffee | fog
+C: So ein Nebel, Florian, ich seh meine Tasse nicht.
+L: Dann sieht man nicht, wie viel ich getrunken hab.
+C: Man sieht's an dir.
+
+## scene der_regen_schirm | rain
+L: Seraphina, die Zuschauer stehen im Regen.
+C: Mit Schirmen.
+L: Einer ohne.
+C: Das ist wohl der Treueste.
+L: Oder der, der seinen Schirm auf der letzten Prüfung vergessen hat.
+
+## scene der_schnee_mann | snow
+C: Jemand hat einen Schneemann an die Strecke gestellt.
+L: Mit Helm?
+C: Mit Helm und Lenkrad.
+L~: Bester Fan des Tages.
+
+## scene der_nacht_licht | night
+L: Nachts ist das ein anderer Sport, Seraphina.
+C: Nur Licht und Mut.
+L: Und Kaffee.
+C: Das bei dir, Florian.
+
+## scene der_studio_tabelle | studio
+L: Seraphina, schau auf die Tabelle. Wer kann sich da noch bewegen?
+C: Alle. Solange jemand fährt, ist niemand sicher.
+L: Schön gesagt.
+C: Schreib's dir auf. An den Kühlschrank.
+
+## scene der_studio_still | studio
+C: Irgendwie still.
+L: Keiner fährt.
+C: Oder gleich fahren alle auf einmal.
+L: Immer so. Plötzlich fünf auf der Strecke und ich komm nicht hinterher.
+C: Du kommst nie hinterher, Florian.
