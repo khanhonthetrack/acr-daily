@@ -3027,5 +3027,9 @@ export default {
  "Events in legs: the game reloading a leg's last stage after the finish is no longer a DNF.": "レグ制イベント：フィニッシュ後にゲームがレグ最終ステージを再読み込みしても、DNFになりません。",
  "COMMUNITY: removing Thiérache no longer brings its stage list back later and crashes the game.": "コミュニティ：Thiéracheを削除した後、そのステージ一覧が後で戻ってゲームがクラッシュすることはなくなりました。",
  "Standings on the website: a sideways scroll bar stays at the bottom of the screen on long tables.": "ウェブサイトの順位表：長い表では横スクロールバーが画面下部に表示されたままになります。",
- "The game mod logs slow frames and searches less while you drive, to help find the short freezes.": "ゲームのMODが遅いフレームを記録し、走行中の検索を減らします。短いフリーズの原因究明のためです。"
+ "The game mod logs slow frames and searches less while you drive, to help find the short freezes.": "ゲームのMODが遅いフレームを記録し、走行中の検索を減らします。短いフリーズの原因究明のためです。",
+ "Credits each for the driver and the co-driver of a finish": "完走するとドライバーとコ・ドライバーの両方にクレジット",
+ "Credits for finishing": "完走でもらえるクレジット",
+ ": {0} for each stage you finish, once a week.": "：完走したステージごとに {0}（各ステージ週1回）。",
+ "{0} for your first finish this week": "今週の初完走で {0}"
 };

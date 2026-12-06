@@ -3027,5 +3027,9 @@ export default {
  "Events in legs: the game reloading a leg's last stage after the finish is no longer a DNF.": "分赛段赛事：完赛后游戏重新加载该赛段的最后一个赛段不再算作 DNF。",
  "COMMUNITY: removing Thiérache no longer brings its stage list back later and crashes the game.": "社区：移除 Thiérache 后，其赛段列表不会再在之后出现并导致游戏崩溃。",
  "Standings on the website: a sideways scroll bar stays at the bottom of the screen on long tables.": "网站排名：在长表格中，横向滚动条会固定在屏幕底部。",
- "The game mod logs slow frames and searches less while you drive, to help find the short freezes.": "游戏模组会记录慢帧，并在驾驶时减少搜索，以帮助查找短暂卡顿。"
+ "The game mod logs slow frames and searches less while you drive, to help find the short freezes.": "游戏模组会记录慢帧，并在驾驶时减少搜索，以帮助查找短暂卡顿。",
+ "Credits each for the driver and the co-driver of a finish": "完赛后车手和领航员各得积分",
+ "Credits for finishing": "完赛积分",
+ ": {0} for each stage you finish, once a week.": "：每完成一个赛段得 {0}，每个赛段每周一次。",
+ "{0} for your first finish this week": "本周首次完赛得 {0}"
 };

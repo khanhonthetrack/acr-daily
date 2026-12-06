@@ -3027,5 +3027,9 @@ export default {
  "Events in legs: the game reloading a leg's last stage after the finish is no longer a DNF.": "Etapos események: ha a játék a cél után újratölti az etap utolsó szakaszát, az már nem DNF.",
  "COMMUNITY: removing Thiérache no longer brings its stage list back later and crashes the game.": "KÖZÖSSÉG: a Thiérache eltávolítása után a szakaszlistája már nem tér vissza később, és nem omlik össze a játék.",
  "Standings on the website: a sideways scroll bar stays at the bottom of the screen on long tables.": "Állások a weboldalon: hosszú táblázatoknál a vízszintes görgetősáv a képernyő alján marad.",
- "The game mod logs slow frames and searches less while you drive, to help find the short freezes.": "A játék modja naplózza a lassú képkockákat, és vezetés közben kevesebbet keres, hogy segítsen megtalálni a rövid akadásokat."
+ "The game mod logs slow frames and searches less while you drive, to help find the short freezes.": "A játék modja naplózza a lassú képkockákat, és vezetés közben kevesebbet keres, hogy segítsen megtalálni a rövid akadásokat.",
+ "Credits each for the driver and the co-driver of a finish": "Kredit a versenyzőnek és a navigátornak is a célba érésért",
+ "Credits for finishing": "Kredit a célba érésért",
+ ": {0} for each stage you finish, once a week.": ": {0} minden szakaszért, amelyen célba érsz, hetente egyszer.",
+ "{0} for your first finish this week": "{0} az első célba érésedért ezen a héten"
 };

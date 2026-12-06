@@ -90,7 +90,8 @@ def card(ig, slot, w, **o):
     km = '%.1f KM' % (ch['lengthM'] / 1000) if ch.get('lengthM') else ''
     photo = picture(photos.for_rally(ch.get('rally')) or 'dailies', w, 300)
     # (the country in the chip: on the picture alone it couldn't be read, 22 Nov 2026)
-    top = col(row(chip(' · '.join(x for x in ('SS%d' % slot, (ch.get('rally') or '').upper()) if x))),
+    top = col(row(chip(' · '.join(x for x in ('SS%d' % slot, (ch.get('rally') or '').upper()) if x)),
+                  sp(fill=1), reward_chip(ch.get('reward'))),
               sp(h=1, fill=1),
               txt(stage_name(ch).upper(), 30, 'bold', WHITE, sh=True, wrap=True),
               txt(' · '.join(x for x in (km, (ch.get('surface') or '').upper()) if x), 16, 'semi', SOFT, sp=60, sh=True),
@@ -106,6 +107,12 @@ def card(ig, slot, w, **o):
                pad=[22, 16, 22, 18])
     sheet = board(d.get('board'), a.s.get('steamId'), rows=8, sid='daily:board:%s' % slot)   # (mine pinned on screen)
     return col(head, box(info, bg=PANEL), box(sheet, bg=PANEL2, p=[22, 16, 22, 18]), fill=1, **o)
+
+
+def reward_chip(n):
+    """The credits a finish pays (the event's reward from the server: SS1, a time trial stage, CODRIVER, as REMIX's
+    FINISH +n CR), as a chip; nothing when it pays none."""
+    return chip('%s  +%d CR' % (_('FINISH'), n), fg=BG, bg=GOOD) if n else None
 
 
 def drive_btn(a, slot):

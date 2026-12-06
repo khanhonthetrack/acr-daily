@@ -200,8 +200,8 @@ footer p{color:var(--fg2);font-size:14px;max-width:34ch}
 .hc .cphide .q{background:#0b0b0d;color:#C8102E;border:2px solid #C8102E}
 .hc .lore{margin:14px 0 4px;color:var(--fg2);max-width:70ch}
 .hc .lore b{color:var(--fg)}
-.hc .reward{display:inline-flex;align-items:center;gap:4px;margin-left:auto;font:700 13px/1 'Barlow Condensed',sans-serif;letter-spacing:.1em}
-.hc .reward .coin{width:1.1em;height:1.1em}
+.plate .reward{display:inline-flex;align-items:center;gap:4px;margin-left:auto;font:700 13px/1 'Barlow Condensed',sans-serif;letter-spacing:.1em}
+.plate .reward .coin{width:1.1em;height:1.1em}
 /* ACR-REMIXER banner (the user, 2 Dec 2026): stages of several countries cut into slices and joined again, the name, and
    the remixer it comes from cited at the bottom */
 .hcbanner{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:220px;margin:8px 0 18px;
@@ -371,6 +371,7 @@ ${STAGE_MAP_JS()}
     if(location.hash==='#ss'+ch.slot)setTimeout(function(){s.scrollIntoView()},300);
     var plate=el('div','plate');plate.appendChild(el('span','ss','SS'+ch.slot));
     plate.appendChild(el('span','where',[TD(ch.rally),TD(ch.surface),km(ch.lengthM)].filter(Boolean).join('  ·  ')));s.appendChild(plate);
+    if(ch.reward){var rw=el('span','reward');coined(rw,'+'+ch.reward);rw.title=${tq('Credits for a finish')};plate.appendChild(rw)}
     if(ch.wager){var wg=el('a','wager');coined(wg,F(${tq('Wager daily · stake {0}')},ch.wager.stake));wg.href='/credits';wg.title=${tq('Costs a stake to enter')};plate.appendChild(wg);
       get('/api/credits/wager?date='+ch.date+'&slot='+ch.slot).then(function(w){if(w&&w.entrants)coined(wg,F(${tq('Wager · {0} in · pot {1}')},w.entrants,w.pot+w.stake))})}
     var nm=el('h2','name');var na=el('a',null,ch.menuName||ch.stageName||ch.track);na.href='/stage/'+ch.date+'/'+ch.slot;na.title=${tq('Stage statistics')};nm.appendChild(na);s.appendChild(nm);
@@ -521,6 +522,7 @@ ${STAGE_MAP_JS()}
       var s=el('section','stage');var plate=el('div','plate');plate.appendChild(el('span','ss',${tq('CODRIVER')}));
       var st=d.revealed&&d.stage?d.stage:(b.stage||null);
       if(st)plate.appendChild(el('span','where',[TD(st.rally),km(st.lengthM)].filter(Boolean).join('  ·  ')));
+      if(d.reward){var rw=el('span','reward');coined(rw,'+'+d.reward);rw.title=${tq('Credits each for the driver and the co-driver of a finish')};plate.appendChild(rw)}
       s.appendChild(plate);
       if(st){
         s.appendChild(el('h2','name',st.menuName||st.stageName||st.track));

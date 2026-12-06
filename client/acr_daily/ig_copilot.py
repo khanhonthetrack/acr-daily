@@ -83,7 +83,9 @@ def _stage_card(d):
         mark = box(txt('?', 70, 'bold', BG, j=1), bg=COLOUR, p=[30, 0, 30, 0], va='c')
         title = _('HIDDEN UNTIL YOU DRIVE IT')
         sub = _('The stage, the car and the weather: you find out on the start line.')
-    what = col(kicker(_('Today\'s stage'), fg=COLOUR), txt(title, 26, 'bold', WHITE, wrap=True),
+    from .ig_daily import reward_chip            # (each crew member's, for a finish)
+    what = col(row(kicker(_('Today\'s stage'), fg=COLOUR), sp(fill=1), reward_chip(d.get('reward')), va='c'),
+               txt(title, 26, 'bold', WHITE, wrap=True),
                txt(sub, 16, 'semi', FG2, wrap=True, pad=[0, 2, 0, 0]),
                txt(_('Hardcore Mode · once as the driver (%s), once as the co-driver (%s)') % (done('driver'), done('codriver')),
                    15, 'semi', MUTED, wrap=True, pad=[0, 6, 0, 0]), fill=1)

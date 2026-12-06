@@ -3063,5 +3063,9 @@ export default {
  "Events in legs: the game reloading a leg's last stage after the finish is no longer a DNF.": "Épreuves en étapes : le jeu qui recharge la dernière spéciale d'une étape après l'arrivée n'est plus un DNF.",
  "COMMUNITY: removing Thiérache no longer brings its stage list back later and crashes the game.": "COMMUNAUTÉ : retirer Thiérache ne fait plus revenir sa liste de spéciales plus tard ni planter le jeu.",
  "Standings on the website: a sideways scroll bar stays at the bottom of the screen on long tables.": "Classements sur le site : sur les longs tableaux, une barre de défilement horizontale reste en bas de l'écran.",
- "The game mod logs slow frames and searches less while you drive, to help find the short freezes.": "Le mod du jeu note les images lentes et cherche moins pendant que vous roulez, pour aider à trouver les courts gels."
+ "The game mod logs slow frames and searches less while you drive, to help find the short freezes.": "Le mod du jeu note les images lentes et cherche moins pendant que vous roulez, pour aider à trouver les courts gels.",
+ "Credits each for the driver and the co-driver of a finish": "Crédits pour le pilote et le copilote à l'arrivée",
+ "Credits for finishing": "Crédits par arrivée",
+ ": {0} for each stage you finish, once a week.": ": {0} pour chaque spéciale que tu termines, une fois par semaine.",
+ "{0} for your first finish this week": "{0} pour ta première arrivée de la semaine"
 };

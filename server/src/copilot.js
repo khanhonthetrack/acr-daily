@@ -689,6 +689,7 @@ export async function copilotApi(req, env, path, url, me, sameOrigin, now, deps)
     ]);
     const myLobby = mine.results[0] ? await lobbyFor(env, mine.results[0].id, me, deps) : null;
     return json({ on: true, date, startsAt: dayStart(date), endsAt: dayStart(date) + DAY, signedIn: !!me, rules: COPILOT_RULES,
+      ...(env.CREDITS_FROM ? { reward: CREDITS.copilotFinish } : {}),   // each crew member's for a finish (shown as REMIX's)
       ready: !!p, revealed, ...(revealed ? { stage: revealOut(p, route) } : {}), tries,
       lobby: myLobby, lobbies: open.results.map((l) => ({ ...lobbyOut(l, null),
         ...(me && (l.host === me.steam_id || l.guest === me.steam_id) ? { mine: true } : {}) })) });

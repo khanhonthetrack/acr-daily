@@ -68,13 +68,16 @@ export function timeTrialPage(env, opts = {}) {
   ${STAGE_MAP_JS()}
   function names(ss){return ss.map(function(s){return 'TT'+s.slot}).join(' '+${tq('and')}+' ')}
   function stageLine(s){return [TD(s.rally),TD(s.surface),s.lengthM?km(s.lengthM):''].filter(Boolean).join(' · ')}
+  // the credits a finish pays (CREDITS.ttFinish: each stage, once a driver a week), with a stage's prizes or without
+  function fin(t,li){var r=t.stages.filter(function(s){return s.reward})[0];
+    if(r)li(el('b',null,${tq('Credits for finishing')}),FN(${tq(': {0} for each stage you finish, once a week.')},'',cr(r.reward)))}
   function how(t){var h=$('how');h.innerHTML='';var li=function(){var l=el('li');add.apply(null,[l].concat([].slice.call(arguments)));h.appendChild(l)};
     if(t.private){if(t.listed)li(F(${tq("Its stages are in the app's TIME TRIAL tab from version {0}.")},t.minApp||''));
       else li(el('b',null,${tq('Private')}),${tq(': only people with this link see this page, and only the newest app shows its stages.')});
       li(el('b',null,${tq('As many runs as you like')}),${tq(": after each run go on from the game's results screen (it saves its time), then Rally Weekend › Start Rally again. Only your best time counts; restarts and DNFs are not sent.")});
       li(el('b',null,${tq('Free')}),${tq(': no entry fee and no prizes. Sign in and drive.')});
       if(t.stages.some(function(s){return s.requires}))li(el('b',null,${tq('Community tracks')}),${tq(": install them from the app's COMMUNITY page (one click), then DRIVE.")});
-      li(${tq('Everyone on a stage shows on its map live, as on the dailies. Not rated.')});return}
+      fin(t,li);li(${tq('Everyone on a stage shows on its map live, as on the dailies. Not rated.')});return}
     li(el('b',null,${tq('Two stages a week')}),${tq(", new every Monday at 00:00 UTC, each with its car, weather and time of day. DRIVE in the app sets it up in the game as a one-stage Rally Weekend; the game's own stage time + penalty goes on the sheet.")});
     li(el('b',null,${tq('As many runs as you like')}),${tq(": after each run go on from the game's results screen (it saves its time), then Rally Weekend › Start Rally again. Only your best time counts; restarts and DNFs are not sent.")});
     var free=t.stages.filter(function(s){return !s.fee}),paid=t.stages.filter(function(s){return s.fee});
@@ -82,7 +85,7 @@ export function timeTrialPage(env, opts = {}) {
     paid.forEach(function(s){li(el('b',null,F(${tq('TT{0} entry')},s.slot)+' '),cr(s.fee),${tq(', paid before your first run on it (DRIVE asks, or Enter here).')})});
     if(paid.length)li(el('b',null,free.length?F(${tq('Prizes on {0}')},names(paid)):${tq('Prizes')}),${tq(": once the week is over, the top half of the drivers with a time (rounded up) get their fee back plus a share of everyone else's fees, more for each place higher up: with 5 places paid, P1 gets 5 shares, P2 4 ... P5 1. Set no time and your fee comes back.")});
     else li(el('b',null,${tq('Free')}),${tq(': no entry fee and no prizes this week.')});
-    li(${tq('Everyone on a stage shows on its map live, as on the dailies. Not rated.')})}
+    fin(t,li);li(${tq('Everyone on a stage shows on its map live, as on the dailies. Not rated.')})}
   function load(){return api('/api/tt'+(WEEK?'?week='+encodeURIComponent(WEEK):'')).then(render,function(e){msg('m',e.message)})}
   function render(t){T=t;var f=$('facts'),n=$('weeknav'),box=$('stages');f.innerHTML='';n.innerHTML='';box.innerHTML='';maps={};PB={};
     if(!t.private){tabs(t);if(TAB==='community'){community(t);return}}
@@ -164,6 +167,7 @@ export function timeTrialPage(env, opts = {}) {
       if(s.me.bestMs!=null)add(mn,FN(P(${tqp('Your best {1} · {0} run', 'Your best {1} · {0} runs')},s.me.runs,'{1}'),'',el('b',null,ms(s.me.bestMs))));
       else add(mn,s.fee?${tq('You are in: drive it from the app')}:${tq('Drive it from the app')});acts.appendChild(mn)}
     var pot=el('div','pot');c.appendChild(pot);
+    if(s.reward)add(pot,FN(${tq('{0} for your first finish this week')},'',cr(s.reward)),s.fee?' · ':'');
     if(s.fee)add(pot,FN(P(${tqp('{0} driver entered · pot {1}', '{0} drivers entered · pot {1}')},s.entrants,'{1}'),'',cr(s.pot)));
     var tw=el('div','tablewrap');c.appendChild(tw);tw.appendChild(el('div','empty',${tq('Loading…')}));
     api('/api/tt/board?week='+t.week+'&slot='+s.slot).then(function(b){sheet(tw,b,s)},function(e){tw.innerHTML='';tw.appendChild(el('div','empty',e.message))});

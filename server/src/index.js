@@ -93,7 +93,7 @@ import { startingSoonPage } from './startingsoon.js';
 import { syncStream } from './twitchdiscord.js';
 import { adminSupporterAdd, adminSupporterRemove, adminSupporters, bmcWebhook, currentSupporters } from './supporters.js';
 import { SERIES_IMAGES } from './seriesimages.js';
-import { balanceOf, creditsApi, creditsOn, payFinish, settleDay, settleDays, takeBackFinish, WAGER, wagerGate } from './credits.js';
+import { balanceOf, creditsApi, creditsOn, CREDITS, payFinish, settleDay, settleDays, takeBackFinish, WAGER, wagerGate } from './credits.js';
 import { creditsPage } from './creditspage.js';
 import { LOOK_COLS, lookJoin, lookOfRow, shopApi, unlooked } from './shop.js';
 import { socialApi, trimMessages } from './social.js';
@@ -321,6 +321,8 @@ async function challengeFor(env, date, slot = 1) {
     penaltyMs: official ? 0 : PENALTY_MS,      // per reset the app counts
     // the wager daily (credits on, src/credits.js): driven with a stake, placed before the first run on it
     ...(creditsOn(env, date) && slot === WAGER.slot ? { wager: { stake: WAGER.stake } } : {}),
+    // the free daily's finish (payFinish): shown on its cards, as REMIX's reward
+    ...(creditsOn(env, date) && slot !== WAGER.slot ? { reward: CREDITS.finish } : {}),
     splits: SPLITS,
     timing: timing(env),
     startsAt: start,

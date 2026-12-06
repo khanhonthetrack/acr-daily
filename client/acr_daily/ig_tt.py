@@ -30,7 +30,8 @@ def page(ig):
         ch = t['ch']
         photo = picture(photos.for_rally(ch.get('rally')) or 'tt', w, 300)
         top = col(row(chip(' · '.join(x for x in ('TT%d' % slot, (ch.get('rally') or '').upper()) if x),
-                           bg=COLOUR['tt'])),
+                           bg=COLOUR['tt']),
+                      sp(fill=1), ig_daily.reward_chip(ch.get('reward'))),
                   sp(h=1, fill=1),
                   txt(stage_name(ch).upper(), 30, 'bold', WHITE, sh=True, wrap=True),
                   pad=[22, 18, 22, 16], al='f', va='f')

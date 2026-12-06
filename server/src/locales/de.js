@@ -3063,5 +3063,9 @@ export default {
  "Events in legs: the game reloading a leg's last stage after the finish is no longer a DNF.": "Events in Etappen: lädt das Spiel die letzte Prüfung einer Etappe nach dem Ziel neu, ist das kein DNF mehr.",
  "COMMUNITY: removing Thiérache no longer brings its stage list back later and crashes the game.": "COMMUNITY: nach dem Entfernen von Thiérache kommt seine Prüfungsliste nicht mehr zurück und das Spiel stürzt nicht ab.",
  "Standings on the website: a sideways scroll bar stays at the bottom of the screen on long tables.": "Wertungen auf der Website: bei langen Tabellen bleibt eine seitliche Bildlaufleiste unten am Bildschirm.",
- "The game mod logs slow frames and searches less while you drive, to help find the short freezes.": "Der Spiel-Mod protokolliert langsame Frames und sucht während der Fahrt weniger, um die kurzen Hänger zu finden."
+ "The game mod logs slow frames and searches less while you drive, to help find the short freezes.": "Der Spiel-Mod protokolliert langsame Frames und sucht während der Fahrt weniger, um die kurzen Hänger zu finden.",
+ "Credits each for the driver and the co-driver of a finish": "Credits für Fahrer und Beifahrer, wenn ihr ankommt",
+ "Credits for finishing": "Credits fürs Ankommen",
+ ": {0} for each stage you finish, once a week.": ": {0} für jede Prüfung, die du ins Ziel bringst, einmal pro Woche.",
+ "{0} for your first finish this week": "{0} für deine erste Zielankunft diese Woche"
 };
