@@ -295,7 +295,7 @@ season, or to D1 if it has 100+ such drivers. That is the road up from a club th
 | | |
 |---|---|
 | The career on the server | The budget, the cars, their condition, the licences and the contracts are rows on the server, changed only by the server's own ledger lines. The app keeps nothing that counts. |
-| A ticket to start | DRIVE on a career round asks the server for a **stage ticket** (`livetickets.js`): the car to put into the game (its condition) and its hash. No connection, no ticket, no counted stage. |
+| A ticket to start | DRIVE on a career round asks the server for a signed **stage ticket** (signed as `livetickets.js` signs the live relay's): the car to put into the game (its condition) and its hash. No connection, no ticket, no counted stage. |
 | The car checked | At each stage's start the mod reads the car and the app sends its hash with the start. A car that isn't the one the server gave (a repaired save, an edited file) makes the stage a DNF for review. |
 | A finish without a connection | As now: a finished stage waits on disk and is sent when the app is back online (`apptime.js`'s rules). The next stage needs a new ticket, so a round can't be driven offline. |
 | Game update breaks the mod | No mod, no car carried: career rounds **pause** (the week extended, no penalty) until the mod works again. The dailies go on as usual. |
