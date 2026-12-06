@@ -249,6 +249,8 @@
  "Ghost cars on": "Voitures fantômes activées",
  "Real cars in the game (the app adds the game mod)": "Vraies voitures dans le jeu (l'appli ajoute le mod du jeu)",
  "Show through trees and hills": "Afficher à travers les arbres et les collines",
+ "See-through up close": "Transparente de près",
+ "A ghost near your car turns to glass. Off if it costs you frames.": "Une voiture fantôme près de la vôtre devient en verre. Désactivez si cela vous coûte des FPS.",
  "Swap left and right": "Inverser gauche et droite",
  "Can't find the game's window": "Fenêtre du jeu introuvable",
  "Live: %s · camera: %s%s%s": "En direct : %s · caméra : %s%s%s",

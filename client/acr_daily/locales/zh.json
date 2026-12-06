@@ -247,6 +247,8 @@
  "Ghost cars on": "幽灵车开启",
  "Real cars in the game (the app adds the game mod)": "在游戏中显示真实车辆（应用会添加游戏模组）",
  "Show through trees and hills": "透过树木和山丘显示",
+ "See-through up close": "近处透明",
+ "A ghost near your car turns to glass. Off if it costs you frames.": "靠近你的幽灵车会变成玻璃般透明。若掉帧请关闭。",
  "Swap left and right": "左右互换",
  "Can't find the game's window": "找不到游戏窗口",
  "Live: %s · camera: %s%s%s": "直播：%s · 视角：%s%s%s",

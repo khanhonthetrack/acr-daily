@@ -194,6 +194,9 @@ local function read_ghosts(t)
         elseif w[1] == "wlook" then                                     -- wlook <seq> <look...> (a REPLAY: the car's damage now)
             if w[2] ~= seq then return nil end
             names_now["\0wlook"] = line:match("^wlook %S+ (.*)$") or ""
+        elseif w[1] == "glass" and #w >= 3 then                        -- glass <1 / 0> <seq> (SEE on or off: the player's setting)
+            if w[3] ~= seq then return nil end
+            names_now["\0glass"] = w[2] ~= "0"
         elseif w[1] == "wrate" and #w >= 3 then                        -- wrate <rate> <seq> (a REPLAY played faster / slower / paused)
             if w[3] ~= seq then return nil end
             names_now["\0wrate"] = tonumber(w[2])
@@ -841,7 +844,9 @@ end
 -- game's garbage collector sees (a Lua one isn't: putting back a freed material crashed the game, livery_restore).
 -- Driving only (WATCH: the camera is on the cars), never a car in another's paint (WATCH's), one car a check (8-13 ms
 -- each way, 259-330 materials a car: probed in the game 4 Dec 2026). A global (main.lua is at Lua's 200 locals).
-SEE = {NEAR_M = 20, FAR_M = 26, frame = -1}
+-- Players can switch it off (SETTINGS, "See-through up close": frames lost to the glass, 6 Dec 2026): SEE.on_ false,
+-- each car's own materials back and no glass after.
+SEE = {NEAR_M = 20, FAR_M = 26, frame = -1, on_ = true}
 function SEE.parts(a)
     local list, mass = {}, nil
     local comps = a:K2_GetComponentsByClass(StaticFindObject("/Script/Engine.MeshComponent"))
@@ -896,11 +901,11 @@ function SEE.off(c)
     for k = #s.kept - 1, 0, -1 do s.mass:SetMaterial(k, nil) end
 end
 function SEE.tick(c, me_loc, watching_now)
-    if c.see and (watching_now or c.painted) then
+    if c.see and (watching_now or c.painted or not SEE.on_) then
         pcall(SEE.off, c)
         return
     end
-    if watching_now or c.painted or c.see_none or not c.shown or SEE.frame == frame then return end
+    if watching_now or c.painted or not SEE.on_ or c.see_none or not c.shown or SEE.frame == frame then return end
     local p = c.shown
     local d = math.sqrt((p[1] - me_loc.X) ^ 2 + (p[2] - me_loc.Y) ^ 2 + (p[3] - me_loc.Z) ^ 2) / 100
     if not c.see and d < SEE.NEAR_M then
@@ -2558,6 +2563,8 @@ local function tick()
         ghost_names["\0wdash"] = nil
         watch_livery = ghost_names["\0wlivery"]
         ghost_names["\0wlivery"] = nil
+        SEE.on_ = ghost_names["\0glass"] ~= false      -- (the player's "See-through up close"; an older app: on)
+        ghost_names["\0glass"] = nil
         watch_rate = ghost_names["\0wrate"] or 1       -- (a REPLAY's speed; live drivers: always 1)
         ghost_names["\0wrate"] = nil
         watch_look = ghost_names["\0wlook"]            -- (a REPLAY: its car's damage at its clock; nil: none said)

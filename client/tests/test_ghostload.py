@@ -189,7 +189,12 @@ class TheGamesShare(unittest.TestCase):
             self.ov._write_ingame([], 102.0, {'/Game/X/BC_X.BC_X_C': 4})              # the models that may come
             reader.seek(0)
             self.assertEqual(reader.read(), 'ACRDG 2 3 102.0000\nwarm /Game/X/BC_X.BC_X_C 4 3\nend 3\n')
+            self.ov.cfg['glass'] = False                                              # SETTINGS: no see-through ghosts
+            self.ov._write_ingame([], 103.0)
+            reader.seek(0)
+            self.assertEqual(reader.read(), 'ACRDG 2 4 103.0000\nglass 0 4\nend 4\n')
         finally:
+            self.ov.cfg.pop('glass', None)
             if reader:
                 reader.close()
 

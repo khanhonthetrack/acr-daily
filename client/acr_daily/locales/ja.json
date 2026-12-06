@@ -247,6 +247,8 @@
  "Ghost cars on": "ゴーストカー オン",
  "Real cars in the game (the app adds the game mod)": "ゲーム内に実車を表示 (アプリがゲーム MOD を追加)",
  "Show through trees and hills": "木や丘を透過して表示",
+ "See-through up close": "近くでは透明に",
+ "A ghost near your car turns to glass. Off if it costs you frames.": "近くのゴーストカーはガラスのように透けます。FPSが落ちるならオフに。",
  "Swap left and right": "左右を入れ替える",
  "Can't find the game's window": "ゲームのウィンドウが見つかりません",
  "Live: %s · camera: %s%s%s": "ライブ: %s · カメラ: %s%s%s",

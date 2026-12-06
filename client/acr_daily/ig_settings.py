@@ -251,6 +251,10 @@ def displays_panel(a):
         note = keeper.note() if keeper is not None and hasattr(keeper, 'note') else ''
         under = col(row(txt(_('Show through trees and hills'), 17, 'semi', SOFT, va='c', fill=1),
                         switch('always', bool(cfg.get('always')))),
+                    row(txt(_('See-through up close'), 17, 'semi', SOFT, va='c', fill=1),
+                        switch('glass', bool(cfg.get('glass', True))), pad=[0, 8, 0, 0]),
+                    txt(_('A ghost near your car turns to glass. Off if it costs you frames.'), 15, 'medium', MUTED,
+                        wrap=True),
                     row(size(txt(_('Live server'), 17, 'semi', SOFT), w=160, va='c'),
                         box(edit(_id('liveServer'), cfg.get('liveServer') or '', '', fill=1), bg=PANEL2,
                             p=[12, 6, 12, 6], r=2, ol=LINE2, fill=1), pad=[0, 8, 0, 0])
@@ -497,6 +501,11 @@ def click(ig, action, arg):
         cfg = ghost_cfg(a)
         if on != bool(cfg.get('always')):
             cfg['always'] = on
+            a.save_settings()
+    elif action == 'glass':                          # (ghosts in see-through glass near your car: main.lua SEE)
+        cfg = ghost_cfg(a)
+        if on != bool(cfg.get('glass', True)):
+            cfg['glass'] = on
             a.save_settings()
     elif action == 'signout':
         if a.s.get('token'):
