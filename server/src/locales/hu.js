@@ -3044,5 +3044,12 @@ export default {
  "registration opens {0}": "nevezés: {0}-tól",
  "no such championship": "nincs ilyen bajnokság",
  "only the championship's owner and admins make its rounds": "csak a bajnokság tulajdonosa és adminjai hozhatnak létre fordulót",
- "that season is not this championship's": "az a szezon nem ehhez a bajnoksághoz tartozik"
+ "that season is not this championship's": "az a szezon nem ehhez a bajnoksághoz tartozik",
+ "Live championship rounds, your car in CUSTOM": "Élő bajnoki fordulók, saját autó az EGYEDI-ben",
+ "Championships: live rounds. Drivers register, then go one car at a time, and the results count in the season. Its owner and admins add them on its page.": "Bajnokságok: élő fordulók. A versenyzők neveznek, majd egyesével indulnak, és az eredmények beszámítanak a szezonba. A tulajdonos és az adminok a bajnokság oldalán adják hozzá.",
+ "CUSTOM: registering in the app lets you choose your car on an event with several cars or classes (it took the first one).": "EGYEDI: az appban nevezéskor kiválaszthatod az autódat, ha egy eseményen több autó vagy kategória van (eddig az elsőt kaptad).",
+ "The credits a finish pays are shown on SS1, the time trial and CODRIVER.": "A célba érésért járó kreditek látszanak az SS1-en, az időfutamon és a CODRIVER-ben.",
+ "Replays: a DNF the server followed for up to 5 minutes is taken back by itself (was 1 minute).": "Visszajátszások: a szerver által legfeljebb 5 percig követett DNF magától visszavonódik (eddig 1 perc).",
+ "Your rating now counts only the two dailies, and cup matches only in cups started by the MINI CHALLENGE.": "A rangsorod mostantól csak a két napi versenyt számolja, a kupameccseket pedig csak a MINI CHALLENGE által indított kupákban.",
+ "Teams: no limit on the number of drivers in a team.": "Csapatok: nincs korlát a csapat versenyzőinek számára."
 };

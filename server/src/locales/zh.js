@@ -3044,5 +3044,12 @@ export default {
  "registration opens {0}": "{0} 开放报名",
  "no such championship": "没有这个锦标赛",
  "only the championship's owner and admins make its rounds": "只有锦标赛的所有者和管理员可以创建轮次",
- "that season is not this championship's": "该赛季不属于此锦标赛"
+ "that season is not this championship's": "该赛季不属于此锦标赛",
+ "Live championship rounds, your car in CUSTOM": "锦标赛直播轮次，自定义赛事可选赛车",
+ "Championships: live rounds. Drivers register, then go one car at a time, and the results count in the season. Its owner and admins add them on its page.": "锦标赛：直播轮次。车手报名后逐车发车，成绩计入赛季。所有者和管理员在锦标赛页面添加。",
+ "CUSTOM: registering in the app lets you choose your car on an event with several cars or classes (it took the first one).": "自定义：在应用中报名有多款赛车或组别的赛事时可以选择赛车（之前默认第一辆）。",
+ "The credits a finish pays are shown on SS1, the time trial and CODRIVER.": "完赛可得的积分币显示在SS1、计时赛和CODRIVER上。",
+ "Replays: a DNF the server followed for up to 5 minutes is taken back by itself (was 1 minute).": "回放：服务器跟踪最多5分钟的DNF会自动撤销（之前为1分钟）。",
+ "Your rating now counts only the two dailies, and cup matches only in cups started by the MINI CHALLENGE.": "你的评分现在只计算两个每日赛，杯赛对决只计算由MINI CHALLENGE发起的杯赛。",
+ "Teams: no limit on the number of drivers in a team.": "车队：车队车手人数不再有上限。"
 };

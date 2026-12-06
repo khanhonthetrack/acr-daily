@@ -75,6 +75,19 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
+    // since 0.2.10 (db93edcd..): championship live rounds (011b2df2), CUSTOM car choice (cca74131), credit chips (730380f6),
+    // replays' 5 minutes (2b62e4ba), rating from the dailies (7207c6dd), teams without a limit (df08febd).
+    version: '0.2.11', date: '2026-12-06', title: N_("Live championship rounds, your car in CUSTOM"), photo: 'leagues',
+    changes: [
+      NEW(N_("Championships: live rounds. Drivers register, then go one car at a time, and the results count in the season. Its owner and admins add them on its page.")),
+      FIX(N_("CUSTOM: registering in the app lets you choose your car on an event with several cars or classes (it took the first one).")),
+      NEW(N_("The credits a finish pays are shown on SS1, the time trial and CODRIVER.")),
+      BETTER(N_("Replays: a DNF the server followed for up to 5 minutes is taken back by itself (was 1 minute).")),
+      NOTE(N_("Your rating now counts only the two dailies, and cup matches only in cups started by the MINI CHALLENGE.")),
+      BETTER(N_("Teams: no limit on the number of drivers in a team.")),
+    ],
+  },
+  {
     // since 0.2.9 (0b0f1c35..): commentary redone (0d610af2, 34e14a1c, 44c621c7, 851a1d4e, 3783f27a, 718b89d3, 0ce743f5),
     // CUSTOM TV + private by code (c703d5d7), ranked late starts (3beb2548, 0de78f84, 633f3d39, cec9d0da), legs' last stage
     // (ed1a97bd), Thiérache's list (79f618b0), see-through ghosts switch (f5d3715e), slow frames (46a36b51), ranked chat

@@ -3080,5 +3080,12 @@ export default {
  "registration opens {0}": "Anmeldung ab {0}",
  "no such championship": "Meisterschaft nicht gefunden",
  "only the championship's owner and admins make its rounds": "nur der Inhaber und die Admins der Meisterschaft legen Runden an",
- "that season is not this championship's": "diese Saison gehört nicht zu dieser Meisterschaft"
+ "that season is not this championship's": "diese Saison gehört nicht zu dieser Meisterschaft",
+ "Live championship rounds, your car in CUSTOM": "Live-Meisterschaftsrunden, dein Auto bei EIGENE",
+ "Championships: live rounds. Drivers register, then go one car at a time, and the results count in the season. Its owner and admins add them on its page.": "Meisterschaften: Live-Runden. Fahrer melden sich an, fahren dann einzeln nacheinander, und die Ergebnisse zählen für die Saison. Inhaber und Admins legen sie auf der Seite der Meisterschaft an.",
+ "CUSTOM: registering in the app lets you choose your car on an event with several cars or classes (it took the first one).": "EIGENE: Bei der Anmeldung in der App wählst du dein Auto, wenn ein Event mehrere Autos oder Klassen hat (bisher wurde das erste genommen).",
+ "The credits a finish pays are shown on SS1, the time trial and CODRIVER.": "Die Credits für eine Zielankunft werden bei SS1, im Zeitfahren und bei CODRIVER angezeigt.",
+ "Replays: a DNF the server followed for up to 5 minutes is taken back by itself (was 1 minute).": "Replays: Ein DNF, dessen Fahrt der Server bis zu 5 Minuten verfolgt hat, wird von selbst zurückgenommen (bisher 1 Minute).",
+ "Your rating now counts only the two dailies, and cup matches only in cups started by the MINI CHALLENGE.": "Deine Wertung zählt jetzt nur die beiden Tagesprüfungen, und Cup-Duelle nur in Cups, die von der MINI CHALLENGE gestartet wurden.",
+ "Teams: no limit on the number of drivers in a team.": "Teams: keine Begrenzung mehr der Fahrerzahl in einem Team."
 };

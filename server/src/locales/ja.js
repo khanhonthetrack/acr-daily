@@ -3044,5 +3044,12 @@ export default {
  "registration opens {0}": "エントリー開始 {0}",
  "no such championship": "そのチャンピオンシップはありません",
  "only the championship's owner and admins make its rounds": "ラウンドを作成できるのはチャンピオンシップのオーナーと管理者のみです",
- "that season is not this championship's": "そのシーズンはこのチャンピオンシップのものではありません"
+ "that season is not this championship's": "そのシーズンはこのチャンピオンシップのものではありません",
+ "Live championship rounds, your car in CUSTOM": "チャンピオンシップのライブラウンド、CUSTOMで車を選択",
+ "Championships: live rounds. Drivers register, then go one car at a time, and the results count in the season. Its owner and admins add them on its page.": "チャンピオンシップ：ライブラウンド。ドライバーがエントリーし、1台ずつ走行、結果はシーズンに加算されます。オーナーと管理者がそのページから追加します。",
+ "CUSTOM: registering in the app lets you choose your car on an event with several cars or classes (it took the first one).": "CUSTOM：複数の車やクラスがあるイベントでは、アプリでエントリーするときに車を選べます（以前は最初の車になっていました）。",
+ "The credits a finish pays are shown on SS1, the time trial and CODRIVER.": "完走で得られるクレジットがSS1、タイムトライアル、CODRIVERに表示されます。",
+ "Replays: a DNF the server followed for up to 5 minutes is taken back by itself (was 1 minute).": "リプレイ：サーバーが最大5分間追跡したDNFは自動で取り消されます（以前は1分）。",
+ "Your rating now counts only the two dailies, and cup matches only in cups started by the MINI CHALLENGE.": "レーティングは2つのデイリーのみ、カップ戦はMINI CHALLENGEで始まったカップのみが対象になりました。",
+ "Teams: no limit on the number of drivers in a team.": "チーム：チームのドライバー数に上限がなくなりました。"
 };
