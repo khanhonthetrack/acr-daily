@@ -15,6 +15,7 @@ import random
 import re
 import subprocess
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -30,7 +31,8 @@ GAIN_FILE = os.path.join(HERE, 'polish_gain.json')
 def set_lang(lang):
     """Every language's clips polished the same (the user, 5 Dec 2026: the other languages "kinda slow": their clips
     kept the voice's silence at each end, 0.2 s in Polish). English keeps its old files' names."""
-    global FOLDER, DONE, GAIN_FILE
+    global FOLDER, DONE, GAIN_FILE, LANG
+    LANG = lang
     tail = '' if lang == 'en' else '_' + lang
     FOLDER = os.path.join(HERE, 'recorded', lang)
     DONE = os.path.join(HERE, 'polish%s.json' % tail)
@@ -38,6 +40,23 @@ def set_lang(lang):
 KEEP_S = 0.04                                   # silence left at each end (a word cut off sounds worse than a gap)
 TRIM = ('silenceremove=start_periods=1:start_threshold=-48dB:start_silence=%.2f,areverse,'
         'silenceremove=start_periods=1:start_threshold=-48dB:start_silence=%.2f,areverse' % (KEEP_S, KEEP_S + 0.03))
+
+
+# each language's pace: (tempo, semitones up). The user, 6 Dec 2026: "THEY ARE COMMENTATING RALLY, NOT GOING TO SLEEP":
+# these banks' voices sped up 12 % and lifted half a semitone after recording (free; Polish and Hungarian were
+# re-recorded faster instead). Clips recorded later get the same in clip(); --pace does the ones made before.
+PACE = {l: (1.12, 0.5) for l in ('de', 'fr', 'it', 'es', 'pt', 'ja', 'zh')}
+LANG = 'en'
+
+
+def pace_filter(lang=None):
+    """The ffmpeg filter for a language's pace, or None."""
+    p = PACE.get(lang or LANG)
+    if not p:
+        return None
+    tempo, semis = p
+    r = 2 ** (semis / 12.0)                     # (pitch up by playing faster, then the tempo set back to `tempo`)
+    return 'asetrate=%d,aresample=24000,atempo=%.4f' % (round(24000 * r), tempo / r)
 
 
 def gains():
@@ -60,6 +79,8 @@ def clip(path, voice, gain_db=None):
     """One clip trimmed and its voice's gain applied, in place (re-encoded as record.py's: 24 kHz mono 48 kbit/s)."""
     g = gains().get(voice, 0.0) if gain_db is None else gain_db
     af = TRIM + (',volume=%.2fdB,alimiter=limit=0.95:level=false' % g if abs(g) > 0.05 else '')
+    if pace_filter():
+        af += ',' + pace_filter()
     tmp = path + '.p.mp3'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', path, '-af', af, '-ar', '24000', '-ac', '1', '-b:a', '48k',
                     tmp], check=True)
@@ -96,11 +117,60 @@ def load_done():
         return {}
 
 
+def pace_old(files, workers):
+    """PACE on the clips recorded before it, once each: pace_<lang>.json keeps the time of the first run (clips newer
+    than that were made with it) and the clips done. The chats said at once (mix-*) are deleted: record.py --bank-only
+    makes them again from the new clips, and measures every clip's length again."""
+    af = pace_filter()
+    if not af:
+        sys.exit('no pace for %s' % LANG)
+    path = os.path.join(HERE, 'pace_%s.json' % LANG)
+    try:
+        with open(path, encoding='utf-8') as f:
+            st = json.load(f)
+    except (OSError, ValueError):
+        st = {'cutoff': time.time(), 'pace': PACE[LANG], 'done': []}
+    done = set(st['done'])
+    todo = [f for f in files if f not in done and os.path.exists(os.path.join(FOLDER, f))
+            and os.path.getmtime(os.path.join(FOLDER, f)) < st['cutoff']]
+    print('%s: %d clips, %d to pace' % (LANG, len(files), len(todo)), flush=True)
+
+    def one(f):
+        p = os.path.join(FOLDER, f)
+        tmp = p + '.t.mp3'
+        try:
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', p, '-af', af, '-ar', '24000', '-ac', '1', '-b:a', '48k',
+                            tmp], check=True)
+        except subprocess.CalledProcessError:
+            return None
+        os.replace(tmp, p)
+        return f
+
+    n = 0
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for r in pool.map(one, todo):
+            if r:
+                done.add(r)
+                n += 1
+                if n % 2000 == 0:
+                    print('  %d / %d' % (n, len(todo)), flush=True)
+    st['done'] = sorted(done)
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(st, f, separators=(',', ':'))
+    gone = 0
+    for f in os.listdir(FOLDER):
+        if f.startswith('mix-') and f.endswith('.mp3'):
+            os.remove(os.path.join(FOLDER, f))
+            gone += 1
+    print('paced %d; %d mixed chats to make again (record.py --bank-only)' % (n, gone))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--measure', action='store_true')
     ap.add_argument('--workers', type=int, default=8)
     ap.add_argument('--lang', default='en')
+    ap.add_argument('--pace', action='store_true', help="the language's pace on the clips made before it (once)")
     a = ap.parse_args()
     set_lang(a.lang)
     files = voices_of_bank()
@@ -121,6 +191,8 @@ def main():
         with open(GAIN_FILE, 'w', encoding='utf-8') as f:
             json.dump(measured, f, indent=1)
         return
+    if a.pace:
+        return pace_old(files, a.workers)
     done = load_done()
     todo = [(f, v) for f, v in files.items() if f not in done and os.path.exists(os.path.join(FOLDER, f))]
     print('%d clips, %d to do' % (len(files), len(todo)), flush=True)

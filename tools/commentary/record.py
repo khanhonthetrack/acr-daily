@@ -73,12 +73,17 @@ LANG_VOICES = {
            'colour': {'name': 'zh-CN-Xiaochen:DragonHDLatestNeural', 'label': '晓辰', 'params': None}},
     # (no HD voice of their own in Polish or Hungarian; the standard ones were flat and slow. The user, 5 Dec 2026, from
     # F0 samples: Brian + Seraphina speaking Polish, Florian + Ava speaking Hungarian; the names on screen kept)
-    'pl': {'lead': {'name': 'en-US-Brian:DragonHDLatestNeural', 'label': 'MAREK', 'params': 'temperature=0.95',
-                    'lang': 'pl-PL'},
-           'colour': {'name': 'de-DE-Seraphina:DragonHDLatestNeural', 'label': 'ZOFIA', 'params': None, 'lang': 'pl-PL'}},
-    'hu': {'lead': {'name': 'de-DE-Florian:DragonHDLatestNeural', 'label': 'TAMÁS', 'params': 'temperature=0.95',
-                    'lang': 'hu-HU'},
-           'colour': {'name': 'en-US-Ava:DragonHDLatestNeural', 'label': 'NOÉMI', 'params': None, 'lang': 'hu-HU'}},
+    # (6 Dec 2026, "Some words are pronounced very badly... There is NO energy": Polish = option C of the user's samples,
+    # every line locked to Polish, steadier (temperature 0.7) and faster; Hungarian = its own Tamás and Noémi, faster:
+    # word errors 12 % -> 5 % against Florian/Ava HD)
+    'pl': {'lead': {'name': 'en-US-Brian:DragonHDLatestNeural', 'label': 'MAREK', 'params': 'temperature=0.7',
+                    'lang': 'pl-PL', 'lock': 'pl-PL', 'prosody': {'rate': '+12%', 'pitch': '+5%'}},
+           'colour': {'name': 'de-DE-Seraphina:DragonHDLatestNeural', 'label': 'ZOFIA', 'params': None, 'lang': 'pl-PL',
+                      'lock': 'pl-PL', 'prosody': {'rate': '+10%', 'pitch': '+4%'}}},
+    'hu': {'lead': {'name': 'hu-HU-TamasNeural', 'label': 'TAMÁS', 'params': None,
+                    'prosody': {'rate': '+12%', 'pitch': '+6%'}},
+           'colour': {'name': 'hu-HU-NoemiNeural', 'label': 'NOÉMI', 'params': None,
+                      'prosody': {'rate': '+10%', 'pitch': '+4%'}}},
 }
 # TV's reporter on the stage (the user, 1 Dec 2026: "very lively and loud and on the stage"; then "you can just put
 # predefined commentary without api"): a third voice, recorded with the stage's sound on (stagemic.py), her name on
@@ -200,6 +205,8 @@ def parse(lang):
 def line_id(x, voices):
     v = voices[x['v']]
     key = '%s|%s|%s|%s|%s' % (v['name'], v.get('params') or '', x['energy'], json.dumps(ENERGY.get(x['energy'])), x['t'])
+    if v.get('lock') or v.get('prosody'):          # (a voice locked to its language and/or its own pace: new takes)
+        key += '|%s|%s' % (v.get('lock') or '', json.dumps(v.get('prosody'), sort_keys=True))
     return hashlib.sha1(key.encode('utf-8')).hexdigest()[:10]
 
 
@@ -232,13 +239,29 @@ def spoken(text):
     return ''.join(out)
 
 
-def ssml(voice, energy, text, params=None, role=None, speak=None):
+def _pct(a, b):
+    """'+3%' + '+12%' -> '+15%' (None counts as 0)."""
+    n = sum(float(str(v).rstrip('%')) for v in (a, b) if v)
+    return '%+d%%' % round(n) if n else None
+
+
+def ssml(voice, energy, text, params=None, role=None, speak=None, lock=None, base=None):
     body = spoken(text)
     # (a multilingual voice speaking this language: the reporter in hu, David, Ava and Jimmie in a recast language:
     # said on the <speak> itself, as the F0 probe of 2 Dec 2026 did; a <lang> around every line cost ~30 billable
     # characters a line)
+    # lock: a <lang> around the line as well. An HD voice ignores the <speak>'s language and guesses each line's: Brian
+    # and Seraphina said "Zosiu" right one time and "zociu" the next (the user, 6 Dec 2026: "Some words are pronounced
+    # very badly"). Speech-to-text on F0 takes: word errors 17 % -> 6 % with it, as low as the native Polish voices.
+    # base: the voice's own pace on top of each energy's (the user, 6 Dec 2026: "There is NO energy in this commentary.
+    # THEY ARE COMMENTATING RALLY, NOT GOING TO SLEEP"; HD voices do follow rate: Brian 5.3 -> 5.9 syllables/s at +12 %)
     root_lang = speak or None
     p = dict(REPORTER_STYLE) if role == 'reporter' else ENERGY.get(energy)
+    if base:
+        if isinstance(p, dict):
+            p = dict(p, rate=_pct(p.get('rate'), base.get('rate')), pitch=_pct(p.get('pitch'), base.get('pitch')))
+        else:
+            p = (_pct(p[0] if p else None, base.get('rate')), _pct(p[1] if p else None, base.get('pitch')))
     if isinstance(p, dict):                       # (scream, laugh: prosody, a louder voice, a speaking style)
         p = dict(p, **(SCREAM.get(role) or {})) if energy == 'scream' else dict(p)
         style = p.pop('style', None)
@@ -250,6 +273,8 @@ def ssml(voice, energy, text, params=None, role=None, speak=None):
     elif p:
         attrs = ' '.join('%s="%s"' % (k, v) for k, v in (('rate', p[0]), ('pitch', p[1])) if v)
         body = '<prosody %s>%s</prosody>' % (attrs, body)
+    if lock:
+        body = '<lang xml:lang="%s">%s</lang>' % (lock, body)
     lang = root_lang or voice[:5]                 # (the voice's own: en-GB, en-US; or the language it speaks)
     extra = ' parameters="%s"' % escape(params) if params else ''
     return ('<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts="https://www.w3.org/2001/mstts"'
@@ -531,6 +556,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--lang', default='en')
     ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--bank-only', action='store_true', help='record nothing: write bank.json again (after polish --pace)')
     ap.add_argument('--voices', action='store_true')
     ap.add_argument('--sample', metavar='DIR')
     ap.add_argument('--sample-voices', default='en-GB-Ryan:DragonHDLatestNeural|temperature=0.95,'
@@ -632,7 +658,8 @@ def main():
         f = file_of(x, voices)
         if not os.path.exists(os.path.join(folder, f)):
             v = voices[x['v']]
-            todo.append((x, f, ssml(v['name'], x['energy'], x['t'], v.get('params'), role=x['v'], speak=v.get('lang'))))
+            todo.append((x, f, ssml(v['name'], x['energy'], x['t'], v.get('params'), role=x['v'], speak=v.get('lang'),
+                                    lock=v.get('lock'), base=v.get('prosody'))))
     if a.limit:
         todo = todo[:a.limit]
     chars = sum(billable(d) for _x, _f, d in todo)
@@ -641,6 +668,10 @@ def main():
           'about %d min' % (len(lines), sum(1 for x in lines if x.get('sid')), len(todo), chars, month, a.budget,
                             len(todo) * a.gap / 60 / max(1, a.workers)))
     if a.dry_run:
+        return
+    if a.bank_only:                       # (nothing recorded: bank.json again, every clip measured again)
+        keep = write_bank(a.lang, lines, voices)
+        print('bank.json: %d lines, %.1f min of speech' % (len(keep), sum(x['ms'] for x in keep) / 60000.0))
         return
     if month + chars > a.budget:
         sys.exit('Over the budget: nothing recorded. Use --limit or --budget, or wait for next month.')
