@@ -328,7 +328,8 @@ ${PAGER_JS()}
     if(c.prize)coined(cs,said+' · '+F(${tq('prize {0}')},c.prize));else cs.textContent=said;box.appendChild(cs);
     s.appendChild(el('span','go',open?${tq('Join ›')}:${tq('Bracket ›')}));s.hidden=false}).catch(function(){})});
   // ACR Daily's own team cup (src/teamcups.js): the same, for teams
-  get('/api/tcups/official').then(function(j){var c=j&&j.cups&&j.cups[0];if(!c)return;var s=$('tcupstrip'),open=c.status==='open';
+  // (only while it takes entries, as the cups above; the user, 7 Dec 2026)
+  get('/api/tcups/official').then(function(j){var c=((j&&j.cups)||[]).filter(function(x){return x.status==='open'})[0];if(!c)return;var s=$('tcupstrip'),open=c.status==='open';
     s.href='/tcup/'+c.id;s.innerHTML='';s.appendChild(el('span','tag',${tq('OFFICIAL TEAM CUP')}));s.appendChild(el('span','cn',c.name));
     s.appendChild(el('span','cs',open?F(${tq('Entries open · {0} of {1} teams · starts {2}')},c.teams,c.size,
       new Date(c.starts).toLocaleDateString(LOC,{weekday:'short',day:'numeric',month:'short'})):F(${tq('Under way · {0}')},P(${tqp('{0} team', '{0} teams')},c.teams))));
