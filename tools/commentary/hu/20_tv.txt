@@ -125,13 +125,13 @@ C: Minden megverhető. Ehhez csak egy tökéletes menet kell.
 
 ## scene what_time_is_it | any
 C: Tamás, hány óra van?
-L: {CLOCK}.
+L: {CLOCK} van.
 C: Akkor túl régóta nézem, ahogy kávét iszol.
 L: És nem is hagyom abba!
 
 ## scene gap_talk | car
 L: Mekkora volt a különbség az utolsó részidőnél, Noémi?
-C: {GAP}.
+C: A különbség {GAP}.
 L: Megfordíthatják?
 C: Ezen a gyorsaságin? Láttunk már furcsább dolgokat.
 

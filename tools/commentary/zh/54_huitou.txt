@@ -260,7 +260,7 @@ C: ……好。声音真好听。
 
 ## scene zhs_chengji_mubiao | car
 L: 提醒我一下，晓辰，要破的成绩是多少？
-C: {TIME}。
+C: 是{TIME}。
 L: 就这些？
 C: 这已经很多了，云帆。那一趟跑得太好了。
 
@@ -272,7 +272,7 @@ L: 转两圈。
 
 ## scene zhs_chengji_cha | studio
 L: 晓辰，最快成绩？
-C: {TIME}。
+C: 是{TIME}。
 L: 你知道这么点时间，我连茶都泡不好吗？
 C: 这么点时间，你能喝两杯。
 
@@ -286,7 +286,7 @@ L: 咸的！
 
 ## scene zhs_gap_duoshao | car
 L: 分段差多少？
-C: {GAP}。
+C: 差了{GAP}。
 L: 多吗？
 C: 这个赛段？还有机会。
 
@@ -308,7 +308,7 @@ L: 我们也还在说。都有点疯。
 
 ## scene zhs_shijian_dianxin | any
 L: 晓辰，几点了？
-C: {CLOCK}。
+C: 现在是{CLOCK}。
 L: 该吃点心了。
 C: 云帆，你几点都该吃点心。
 

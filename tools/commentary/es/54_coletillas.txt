@@ -262,7 +262,7 @@ C: …Vale. Suena bonito.
 
 ## scene ess_tiempo_objetivo | car
 L: Recuérdame, Ximena, ¿cuánto hay que batir?
-C: {TIME}.
+C: Exactamente {TIME}.
 L: ¿Solo?
 C: Es muchísimo, Tristán. Fue una pasada increíble.
 
@@ -274,7 +274,7 @@ L: Dos visitas.
 
 ## scene ess_tiempo_cafe | studio
 L: Ximena, ¿el mejor tiempo?
-C: {TIME}.
+C: Exactamente {TIME}.
 L: ¿Sabes que en ese tiempo yo no hago ni un café?
 C: En ese tiempo tú te bebes dos.
 
@@ -288,7 +288,7 @@ L: Eso ni se pregunta.
 
 ## scene ess_gap_cuanto | car
 L: ¿Cuánto en el parcial?
-C: {GAP}.
+C: Diferencia: {GAP}.
 L: ¿Mucho?
 C: ¿En este tramo? Todavía se puede hacer algo.
 
@@ -303,14 +303,14 @@ L: {GAP}, Ximena. ¿Eso qué es en la práctica?
 C: Una curva. Una buena o una mala.
 
 ## scene ess_hora_tarde | night
-C: Tristán, son las {CLOCK}.
+C: Tristán, son {CLOCK}.
 L: ¿Y?
 C: Y la gente sigue conduciendo.
 L: Y nosotros seguimos hablando. Estamos todos un poco locos.
 
 ## scene ess_hora_merienda | any
 L: Ximena, ¿qué hora es?
-C: {CLOCK}.
+C: Son {CLOCK}.
 L: Hora de merendar.
 C: Tristán, para ti todas las horas son hora de merendar.
 

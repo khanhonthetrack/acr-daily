@@ -262,7 +262,7 @@ C: …Va bene. Canta bene.
 
 ## scene its_tempo_obiettivo | car
 L: Ricordami, Isabella, quanto c'è da battere?
-C: {TIME}.
+C: Esattamente {TIME}.
 L: Solo?
 C: È tantissimo, Alessio. È stato un passaggio incredibile.
 
@@ -274,7 +274,7 @@ L: Due visite.
 
 ## scene its_tempo_caffe | studio
 L: Isabella, il miglior tempo?
-C: {TIME}.
+C: Esattamente {TIME}.
 L: Lo sai che in quel tempo io non riesco neanche a fare un caffè?
 C: In quel tempo tu ne bevi due.
 
@@ -288,7 +288,7 @@ L: Arancino!
 
 ## scene its_gap_quanto | car
 L: Quanto all'intermedio?
-C: {GAP}.
+C: Distacco: {GAP}.
 L: Tanto?
 C: Su questa prova? Si può ancora fare qualcosa.
 
@@ -303,14 +303,14 @@ L: {GAP}, Isabella. In pratica cosa vuol dire?
 C: Una curva. Una buona o una cattiva.
 
 ## scene its_ora_tardi | night
-C: Alessio, sono le {CLOCK}.
+C: Alessio, sono {CLOCK}.
 L: E allora?
 C: E la gente guida ancora.
 L: E noi parliamo ancora. Siamo tutti un po' matti.
 
 ## scene its_ora_merenda | any
 L: Isabella, che ore sono?
-C: {CLOCK}.
+C: Sono {CLOCK}.
 L: Ora della merenda.
 C: Alessio, per te ogni ora è ora della merenda.
 

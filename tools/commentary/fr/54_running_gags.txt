@@ -262,7 +262,7 @@ C: …D'accord. Il chante bien.
 
 ## scene frs_temps_cible | car
 L: Rappelle-moi, Ava, il faut battre combien ?
-C: {TIME}.
+C: Exactement {TIME}.
 L: Seulement ?
 C: C'est énorme, David. C'était un passage incroyable.
 
@@ -274,7 +274,7 @@ L: Deux visites.
 
 ## scene frs_temps_cafe | studio
 L: Ava, le meilleur temps ?
-C: {TIME}.
+C: Exactement {TIME}.
 L: Tu sais qu'en ce temps-là, je n'arrive même pas à faire un café ?
 C: En ce temps-là, tu en bois deux.
 
@@ -288,7 +288,7 @@ L: Chocolatine !
 
 ## scene frs_gap_combien | car
 L: Combien à l'intermédiaire ?
-C: {GAP}.
+C: Écart : {GAP}.
 L: C'est beaucoup ?
 C: Sur cette spéciale ? Il y a encore quelque chose à faire.
 
@@ -310,7 +310,7 @@ L: Et nous, on parle encore. On est tous un peu fous.
 
 ## scene frs_heure_gouter | any
 L: Ava, il est quelle heure ?
-C: {CLOCK}.
+C: Il est {CLOCK}.
 L: L'heure du goûter.
 C: David, chez toi, toutes les heures sont l'heure du goûter.
 

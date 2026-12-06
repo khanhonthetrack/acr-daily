@@ -279,7 +279,7 @@ C: …Gut. Klingt schön.
 
 ## scene des_zeit_ziel | car
 L: Erinner mich, Seraphina, was ist zu schlagen?
-C: {TIME}.
+C: Genau {TIME}.
 L: Nur?
 C: Das ist eine Menge, Florian. Das war ein Wahnsinnslauf.
 
@@ -291,7 +291,7 @@ L: Zwei Besuche.
 
 ## scene des_zeit_kaffee | studio
 L: Seraphina, die Bestzeit?
-C: {TIME}.
+C: Genau {TIME}.
 L: Weißt du, dass ich in der Zeit nicht mal einen Kaffee koche?
 C: In der Zeit trinkst du zwei.
 
@@ -305,7 +305,7 @@ L: Brezn!
 
 ## scene des_gap_wieviel | car
 L: Wie viel war's an der Zwischenzeit?
-C: {GAP}.
+C: Abstand: {GAP}.
 L: Viel?
 C: Auf dieser Prüfung? Da geht noch was.
 
@@ -327,7 +327,7 @@ L: Und wir reden immer noch. Wir sind alle ein bisschen verrückt.
 
 ## scene des_uhr_brotzeit | any
 L: Seraphina, wie spät ist es?
-C: {CLOCK}.
+C: Es ist {CLOCK}.
 L: Zeit für die Brotzeit.
 C: Florian, bei dir ist jede Uhrzeit Brotzeit.
 

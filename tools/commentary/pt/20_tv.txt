@@ -142,7 +142,7 @@ L: E eu não vou parar!
 
 ## scene gap_talk | car
 L: Quanto era a diferença no último parcial, Thalita?
-C: {GAP}.
+C: Diferença: {GAP}.
 L: Dá para virar?
 C: Nessa especial? Já vi coisa mais estranha.
 

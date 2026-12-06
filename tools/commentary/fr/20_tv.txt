@@ -145,7 +145,7 @@ L: Et je ne compte pas m'arrêter !
 
 ## scene gap_talk | car
 L: C'était combien l'écart au dernier intermédiaire, Ava ?
-C: {GAP}.
+C: Écart : {GAP}.
 L: Ils peuvent renverser ça ?
 C: Sur cette spéciale ? On a vu plus étrange.
 

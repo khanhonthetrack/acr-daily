@@ -186,7 +186,7 @@ L: Neither do we, apparently.
 
 ## scene gap_talk | aftersplit
 L: What was the gap at that last split, Ava?
-C: {GAP}.
+C: The gap: {GAP}.
 L: Can they turn that around?
 C: On this stage? Stranger things have happened.
 

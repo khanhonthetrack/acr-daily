@@ -142,7 +142,7 @@ L: ¡Y no pienso parar!
 
 ## scene gap_talk | car
 L: ¿Cuánto era la diferencia en el último parcial, Ximena?
-C: {GAP}.
+C: Diferencia: {GAP}.
 L: ¿Pueden darle la vuelta?
 C: ¿En este tramo? Se han visto cosas más raras.
 

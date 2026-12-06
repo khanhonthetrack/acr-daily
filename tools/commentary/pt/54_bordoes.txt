@@ -262,7 +262,7 @@ C: …Tá. Tá cantando bonito.
 
 ## scene pts_tempo_alvo | car
 L: Me lembra, Thalita, quanto tem que bater?
-C: {TIME}.
+C: Exatamente {TIME}.
 L: Só isso?
 C: Isso é muito, Macério. Foi uma passagem incrível.
 
@@ -274,7 +274,7 @@ L: Duas visitas.
 
 ## scene pts_tempo_cafe | studio
 L: Thalita, o melhor tempo?
-C: {TIME}.
+C: Exatamente {TIME}.
 L: Sabia que nesse tempo eu não faço nem um café?
 C: Nesse tempo você toma dois.
 
@@ -288,7 +288,7 @@ L: Biscoito!
 
 ## scene pts_gap_quanto | car
 L: Quanto deu na parcial?
-C: {GAP}.
+C: Diferença: {GAP}.
 L: Muito?
 C: Nessa especial? Ainda dá pra fazer alguma coisa.
 
@@ -310,7 +310,7 @@ L: E a gente ainda tá falando. Somos todos meio doidos.
 
 ## scene pts_hora_lanche | any
 L: Thalita, que horas são?
-C: {CLOCK}.
+C: São {CLOCK}.
 L: Hora do lanche.
 C: Macério, pra você toda hora é hora do lanche.
 

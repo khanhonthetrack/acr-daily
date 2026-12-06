@@ -142,7 +142,7 @@ L: Und ich höre nicht auf!
 
 ## scene gap_talk | car
 L: Wie groß war der Abstand an der letzten Zwischenzeit, Seraphina?
-C: {GAP}.
+C: Abstand: {GAP}.
 L: Können sie das noch drehen?
 C: Auf dieser Prüfung? Es ist schon Seltsameres passiert.
 

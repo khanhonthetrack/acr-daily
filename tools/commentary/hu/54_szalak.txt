@@ -257,7 +257,7 @@ C: …Jó. Szépen szól.
 
 ## scene hus_ido_megdonteni | car
 L: Emlékeztess, Noémi, mennyit kell megdönteni?
-C: {TIME}.
+C: Pontosan {TIME}.
 L: Csak ennyit?
 C: Ennyit, Tamás. Az egy remek menet volt.
 
@@ -269,7 +269,7 @@ L: Kettőt.
 
 ## scene hus_ido_kave | studio
 L: Noémi, a legjobb idő?
-C: {TIME}.
+C: Pontosan {TIME}.
 L: Tudod, hogy ennyi idő alatt én kávét sem főzök le?
 C: Ennyi idő alatt te kettőt megiszol.
 
@@ -283,7 +283,7 @@ L: Az nem kérdés.
 
 ## scene hus_gap_mennyi | car
 L: Mennyi lett a részidőnél?
-C: {GAP}.
+C: A különbség {GAP}.
 L: Sok?
 C: Ezen a szakaszon? Ezzel még lehet kezdeni valamit.
 
@@ -305,7 +305,7 @@ L: Mi meg még mindig beszélünk. Mind egy kicsit bolondok vagyunk.
 
 ## scene hus_ora_ebed | any
 L: Noémi, hány óra?
-C: {CLOCK}.
+C: {CLOCK} van.
 L: Akkor ideje a tízóraimnak.
 C: Tamás, nálad minden óra tízórai.
 

@@ -128,13 +128,13 @@ C: Wszystko się da. Tylko tu trzeba idealnego przejazdu.
 
 ## scene what_time_is_it | any
 C: Marku, która godzina?
-L: {CLOCK}.
+L: Jest {CLOCK}.
 C: Czyli za długo już patrzę, jak pijesz kawę.
 L: I nie zamierzam przestać!
 
 ## scene gap_talk | car
 L: Ile było na ostatnim międzyczasie, Zosiu?
-C: {GAP}.
+C: Różnica: {GAP}.
 L: Odwrócą to?
 C: Na tym odcinku? Działy się dziwniejsze rzeczy.
 

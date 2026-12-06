@@ -143,7 +143,7 @@ L: E non ho intenzione di smettere!
 
 ## scene gap_talk | car
 L: Quant'era il distacco all'ultimo intertempo, Isabella?
-C: {GAP}.
+C: Distacco: {GAP}.
 L: Possono ribaltarla?
 C: Su questa prova? Si sono viste cose più strane.
 
