@@ -309,5 +309,66 @@ class Code(unittest.TestCase):
         self.assertIn(('cu6', STARTS), a.polled)
 
 
+class WatchTv(unittest.TestCase):
+    """WATCH TV on a custom event under way (the user, 6 Dec 2026): RANKED TV on it; a private one by its code."""
+    def running(self, **more):
+        v = {'phase': 'running', 'me': {'signedUp': False}, 'entrants': [], 'starts': STARTS, 'firstStart': STARTS,
+             'event': {'id': 99, 'stages': [{'no': 1, 'name': 'A'}, {'no': 2, 'name': 'B'}, {'no': 3, 'name': 'C'}]},
+             'queues': [[{'steamId': '7', 'state': 'done'}], [{'steamId': '8', 'state': 'driving'}], []]}
+        v.update(more)
+        return v
+
+    def page(self, v, key=('cu4', STARTS), e=None):
+        a = custom_app(data={key: v})
+        if e is not None:
+            ig_custom.state(a)['list'] = {'upcoming': [e], 'recent': []}
+        ig = ig_of(a)
+        m = ig_ranked._mem(ig)
+        m['mode'] = 'custom'
+        return a, ig, m
+
+    def test_the_card_and_its_page_have_watch_tv_and_it_starts_ranked_tv_on_the_busiest_stage(self):
+        key = ('cu4', STARTS)
+        a, ig, m = self.page(self.running(), e=dict(SOLO, phase='running'))
+        self.assertIn('live.cu_tv:cu4|%d' % STARTS, ids(ig_ranked.page(ig)))          # (the card)
+        m['cu'] = key
+        tree = ig_ranked.page(ig)
+        self.assertIn('live.cu_tv:cu4|%d' % STARTS, ids(tree))                        # (its page)
+        self.assertIn('WATCH TV', words(tree))
+        from acr_daily import ig_rtv
+        with mock.patch.object(ig_rtv, 'start') as go:
+            ig_ranked.click(ig, 'cu_tv', 'cu4|%d' % STARTS)
+        go.assert_called_once_with(ig, key, 2)
+
+    def test_not_before_the_start_nor_once_the_results_are_out(self):
+        a, ig, m = self.page({'phase': 'signup', 'me': {}, 'entrants': [], 'starts': STARTS}, e=SOLO)
+        self.assertNotIn('live.cu_tv:cu4|%d' % STARTS, ids(ig_ranked.page(ig)))
+        a, ig, m = self.page(self.running(resultsOut=True))
+        m['cu'] = ('cu4', STARTS)
+        self.assertNotIn('live.cu_tv:cu4|%d' % STARTS, ids(ig_ranked.page(ig)))
+
+    def test_a_private_one_without_its_code_is_locked(self):
+        a, ig, m = self.page({'phase': 'running', 'locked': True, 'entrants': [], 'queues': [], 'standings': [], 'me': {}},
+                             key=KEY)
+        m['cu'] = KEY
+        tree = ig_ranked.page(ig)
+        self.assertIn('A private event: type its code', words(tree))
+        self.assertNotIn('live.cu_tv:cu5|%d' % STARTS, ids(tree))
+        from acr_daily import ig_rtv
+        m['cu'] = None
+        with mock.patch.object(ig_rtv, 'start') as go:
+            ig_ranked.click(ig, 'cu_tv', 'cu5|%d' % STARTS)
+        go.assert_not_called()
+        self.assertEqual(m['cu'], KEY)                       # (its page, to type the code)
+        self.assertIn(KEY, a.polled)
+
+    def test_the_stage_tv_starts_on(self):
+        stages = {'stages': [1, 2, 3]}
+        self.assertIsNone(ig_custom.tv_stage({}))
+        self.assertEqual(ig_custom.tv_stage({'event': stages, 'queues': [[], [{'state': 'waiting'}], [{'state': 'driving'}]]}), 3)
+        self.assertEqual(ig_custom.tv_stage({'event': stages, 'queues': [[{'state': 'done'}], [{'state': 'turn'}], []]}), 2)
+        self.assertEqual(ig_custom.tv_stage({'event': stages, 'queues': []}), 1)
+
+
 if __name__ == '__main__':
     unittest.main()

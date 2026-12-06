@@ -409,7 +409,7 @@ export function customPage(env, id) {
   return shell(t('Custom event') + ' · ACR Daily', `${CSS}
   <div class="cu" id="p"><div class="empty">${t('Loading…')}</div></div>`, `${LIST_JS()}
   navOn('ranked');
-  var ID=${JSON.stringify(id)},Q=new URLSearchParams(location.search),CODE=Q.get('code')||'',E=null,V=null;
+  var ID=${JSON.stringify(id)},Q=new URLSearchParams(location.search),CODE=Q.get('code')||'',E=null,V=null;function QC(){return CODE?'?code='+encodeURIComponent(CODE):''}
   function base(){return '/api/liverallies/'+E.key+'/'+E.starts}
   function act(path,body){return api(base()+'/'+path,body).then(function(v){V=v;draw()},function(e){alert(e.message)})}
   function who(p){var s=el('span');if(!p)return s;var a=el('a',null,p.name||'?');a.href='/d/'+p.steamId;s.appendChild(a);return s}
@@ -459,8 +459,8 @@ export function customPage(env, id) {
     ents.forEach(function(x,i){add(tb,add(el('tr'),el('td',null,String(i+1)),add(el('td'),who(x)),E.crew?add(el('td'),x.codriver?who(x.codriver):el('span','note',V.eventId?${tq('alone')}:${tq('none yet')})):null,el('td',null,x.car||'')))});
     p.appendChild(tb)}
   function load(){return api('/api/custom/'+ID+(CODE?'?code='+encodeURIComponent(CODE):'')).then(function(e){E=e;draw();
-      if(!e.canSee||e.cancelled)return;return api('/api/liverallies/'+e.key+'/'+e.starts).then(function(v){V=v;draw()})})
+      if(!e.canSee||e.cancelled)return;return api('/api/liverallies/'+e.key+'/'+e.starts+QC()).then(function(v){V=v;draw()})})
     .catch(function(e){$('p').innerHTML='';add($('p'),el('div','empty',e.message))})}
-  account().then(load);setInterval(function(){if(E&&E.canSee&&!E.cancelled&&E.phase!=='over')api('/api/liverallies/'+E.key+'/'+E.starts).then(function(v){V=v;draw()},function(){})},30000);
+  account().then(load);setInterval(function(){if(E&&E.canSee&&!E.cancelled&&E.phase!=='over')api('/api/liverallies/'+E.key+'/'+E.starts+QC()).then(function(v){V=v;draw()},function(){})},30000);
   `, env);
 }

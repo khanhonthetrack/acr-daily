@@ -186,7 +186,11 @@ const customRules = (s) => ({ signupMin: null, firstStartMin: s.timing.firstStar
 export const customOut = (s, sid) => ({ id: s.id, name: s.name, about: s.about, owner: s.owner, mine: !!sid && sid === s.owner,
   public: s.public, crew: s.crew, maxDrivers: s.maxDrivers, logo: customLogoUrl(s), cancelled: s.cancelled, page: `/c/${s.id}`,
   gapS: s.timing.gapMs / 1000, ...(sid && sid === s.owner ? { code: s.code } : {}) });
-const NOTES_AFTER_MS = 2 * 3600000;     // a crew driver's notes link after the session has closed
+/** Whether a CUSTOM event's session is shown whole: a public one, else to its maker, its sign-ups (bySid: steam id ->
+ *  live_signups row) and whoever has its code. */
+export const privateSeen = (s, sid, bySid, code) => !!(s.public || (sid && (sid === s.owner || bySid.has(sid)))
+  || (code && normCode(code) === s.code));
+const NOTES_AFTER_MS = 2 * 3600000;    // a crew driver's notes link after the session has closed
 /** A CUSTOM crew event driver's private notes link (/n/<token>, src/casual.js notesFor): the phone co-driver's page.
  *  -> null (unknown, or over), {wait: true, ...} before the session's stages are drawn, else {stage, car, notes,
  *  stages: [{no, name}], no (the stage shown, 1..), cur (the driver's stage now: the first not done)}. ss: a stage asked
@@ -843,6 +847,14 @@ async function overview(env, me, now, rand) {
     series.push(seriesOut(c.s, now));
     sessions.push(c.session);
   }
+  // the public CUSTOM events under way that I'm not in: WATCH LIVE's, for RANKED TV (the user, 6 Dec 2026: "build an
+  // option for a tv mode also for each custom event"); a private one is watched from CUSTOM, by its code
+  const listed = new Set(sessions.map((x) => key(x.series, x.starts)));
+  for (const c of await watchCustoms(env, now)) {
+    if (listed.has(key(c.s.key, c.s.starts))) continue;
+    series.push(seriesOut(c.s, now));
+    sessions.push(c.session);
+  }
   return { now, on: true, series, sessions, specials: specialCards, recent, live: LIVE_RULES, pollS: LIVE.pollS.idle };
 }
 
@@ -865,6 +877,27 @@ export async function myCustoms(env, sid, now) {
       rally: s.rally, signups: r.n || 0, signedUp: driver, car: driver ? r.my_car || null : null, eventId: r.event_id || null,
       entry: r.e_status ? { status: r.e_status, done: r.e_done } : null, special: true, custom: true,
       ...(driver ? {} : { codriver: true }) } };
+  }).filter(Boolean);
+}
+
+/** The public CUSTOM events under way with a driver still to finish (or to start), not called off: [{s, session (as
+ *  overview lists one, signed up: no)}], at most WATCH_CUSTOMS_N. */
+const WATCH_CUSTOMS_N = 10;
+export async function watchCustoms(env, now) {
+  const { results } = await env.DB.prepare(`SELECT c.*, ls.event_id,
+      (SELECT COUNT(*) FROM live_signups u WHERE u.series = ls.series AND u.starts = ls.starts AND ${DRIVER_ROW}) AS n
+    FROM custom_events c JOIN live_sessions ls ON ls.series = 'cu' || c.id AND ls.starts = c.starts
+    WHERE c.public = 1 AND c.cancelled = 0 AND c.starts <= ?1 AND c.starts + c.open_ms > ?1 AND ls.event_id > 0
+      AND EXISTS (SELECT 1 FROM league_events e, json_each(e.only_ids) j WHERE e.id = ls.event_id
+        AND NOT EXISTS (SELECT 1 FROM league_entries le WHERE le.event_id = e.id AND le.steam_id = j.value
+                          AND le.status IN ('finished', 'dnf', 'dsq'))
+        AND NOT EXISTS (SELECT 1 FROM live_slots sl WHERE sl.event_id = e.id AND sl.steam_id = j.value
+                          AND sl.stage_no = 0 AND sl.out IS NOT NULL))
+    ORDER BY c.starts LIMIT ${WATCH_CUSTOMS_N}`).bind(now).all();
+  return results.map((r) => {
+    const s = customSeries(r);
+    return s ? { s, session: { series: s.key, starts: s.starts, ...timesOf(s.starts, s), phase: 'running', rally: s.rally,
+      signups: r.n || 0, signedUp: false, car: null, eventId: r.event_id, entry: null, special: true, custom: true } } : null;
   }).filter(Boolean);
 }
 
@@ -901,7 +934,7 @@ const LIVE_RULES = { signupMin: LIVE.signupMs / MIN, firstStartMin: LIVE.firstSt
 
 /** One session: before its hour its sign-ups; from then its rally (as /api/me/events gives an event: the app drives it
  *  through the leagues' DRIVE), each stage's queue (start list on SS1), the standings and my next slot. */
-async function sessionView(env, s, starts, me, now, rand) {
+async function sessionView(env, s, starts, me, now, rand, code = null) {
   const t = timesOf(starts, s);
   let row = await sessionRow(env, s.key, starts);
   if (now >= starts && now < t.closes && (!row || row.event_id == null)) {
@@ -923,6 +956,12 @@ async function sessionView(env, s, starts, me, now, rand) {
   const person = (u) => (u ? { steamId: u.steam_id, name: u.name, country: u.country || null, avatar: u.avatar || null } : null);
   const bySid = new Map(everyone.map((u) => [u.steam_id, u]));
   const codriverOf = (u) => (u && u.paired && u.partner ? person(bySid.get(u.partner)) : null);
+  // (a private CUSTOM event: seen whole by its maker, its sign-ups and whoever has its code (to watch it: RANKED TV, the
+  // user, 6 Dec 2026: "if is private then to watch they should need a password"); anyone else: its name, a lock)
+  if (isCustom(s) && !privateSeen(s, sid, bySid, code)) {
+    return Object.assign(out, { locked: true, entrants: [], queues: [], standings: [], me: { signedIn: !!me, signedUp: false },
+      pollS: LIVE.pollS.idle });
+  }
   if (isCustom(s) && s.crew) out.crew = crewView(everyone, bySid, sid, person, s);
   if (!row || row.event_id == null) {                  // sign-up (or being published, or an hour gone by with nobody)
     // the registered as the start list will have them: the rating, best first (the world ranking's place beside it, as
@@ -1184,7 +1223,10 @@ export async function liveApi(req, env, path, me, now = Date.now(), rand = Math.
   if (!s || (isSpecial(s) ? starts !== s.starts : (seriesAt(starts, from) !== s || starts < from))) return err('no such session', 404);
   const action = m[3] || '';
   if (action === 'chat') return chatApi(req, env, s, starts, me, post, now);
-  if (!post) return action ? err('not found', 404) : json(await sessionView(env, s, starts, me, now, rand));
+  if (!post) {
+    return action ? err('not found', 404)
+      : json(await sessionView(env, s, starts, me, now, rand, new URL(req.url).searchParams.get('code')));
+  }
   if (!me) return err('sign in first', 401);
   if (me.banned) return err('banned', 403);
   const b = await readBody(req);

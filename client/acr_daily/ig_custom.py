@@ -225,6 +225,8 @@ def card(ig, m, e, now):
         acts.append(_ig_ranked().hairline_chip(_('OPENS %s') % liverally.day_hm(e.get('signupOpens') or e['starts']), MUTED))
     elif phase == 'running':
         acts.append(_ig_ranked().hairline_chip(_('UNDER WAY'), LIVE()))
+    if phase == 'running' and not e.get('cancelled'):
+        acts.append(size(primary(tab_id(T, 'cu_tv', _key_arg(key)), _('WATCH TV  ›')), pad=[0, 10, 0, 0]))
     acts.append(size(link(tab_id(T, 'cu_open', _key_arg(key)), _('DETAILS  ›')), pad=[0, 10, 0, 0]))
     cars = e.get('cars') or []
     car_line = None
@@ -289,7 +291,15 @@ def detail(ig, m, key, now):
     about = cu.get('about') or e.get('about')
     if about:
         out.append(txt(about, 17, 'medium', FG2, wrap=True, pad=[0, 0, 0, 6]))
+    if v.get('locked'):                               # (a private event, its code not typed here)
+        out.append(box(txt(_('A private event: type its code (CUSTOM, PRIVATE EVENT) to see it and watch it.'), 18,
+                           'medium', SOFT, wrap=True), bg=PANEL, p=[22, 18, 22, 18]))
+        out.append(sp(h=10))
+        return col(*out)
     out.append(R.session(ig, key, now))
+    tv = tv_part(ig, key, v)
+    if tv is not None:
+        out.append(tv)
     crew = v.get('crew')
     if crew is not None:
         out.append(crew_part(ig, key, v, crew))
@@ -297,6 +307,49 @@ def detail(ig, m, key, now):
         out.append(row(sp(fill=1), primary(tab_id(T, 'cu_reg', _key_arg(key) + '|driver'), _('REGISTER  ›')), pad=[0, 12, 0, 0]))
     out.append(sp(h=10))
     return col(*out)
+
+
+# ---------------------------------------------------------------------- WATCH TV: RANKED TV on a custom event (the user,
+# 6 Dec 2026: "build an option for a tv mode also for each custom event (but if is private then to watch they should
+# need a password or sth), linked ranked tv"). A private one: its session is seen only with its code (the server's
+# locked view), typed on CUSTOM's PRIVATE EVENT.
+def tv_stage(v):
+    """The stage (1..) TV starts on: the first with a car on it, else the first with a driver due, else SS1; None when
+    the rally isn't out yet."""
+    stages = (v.get('event') or {}).get('stages') or []
+    if not stages:
+        return None
+    queues = v.get('queues') or []
+    for want in (('driving',), ('turn', 'waiting')):
+        for k, q in enumerate(queues[:len(stages)]):
+            if any(x.get('state') in want for x in q or []):
+                return k + 1
+    return 1
+
+
+def tv_part(ig, key, v):
+    if v.get('phase') != 'running' or v.get('resultsOut') or tv_stage(v) is None:
+        return None
+    T = _ig_ranked().TAB
+    return box(row(col(txt(_('WATCH TV'), 20, 'bold', WHITE),
+                       txt(_('The whole event as TV: the director picks the cars and the cameras, the studio shows the '
+                             'standings between them, stage after stage.'), 16, 'medium', SOFT, wrap=True, pad=[0, 4, 0, 0]),
+                       fill=1, va='c'),
+                   sp(20), primary(tab_id(T, 'cu_tv', _key_arg(key)), _('WATCH TV  ›'), va='c'), va='c'),
+               bg=PANEL2, p=[16, 12, 16, 12], pad=[0, 10, 0, 0])
+
+
+def watch_tv(ig, m, key):
+    """WATCH TV on a custom event under way: RANKED TV from its busiest stage (RANKED's WATCH: a stage of mine still to
+    drive asked first). Its session not here yet: its page opened, the button there once it is."""
+    a = ig.app
+    v = a.lr_data.get(key) or {}
+    no = tv_stage(v)
+    if v.get('locked') or no is None:
+        m['cu'] = key
+        a._lr_poll(key)
+        return
+    _ig_ranked().start_watch(ig, key, no)
 
 
 def _person_row(d, right, i, mine=False):
@@ -544,6 +597,10 @@ def click(ig, m, action, arg):
         key = _key_of(arg)
         if key:
             _act(ig, key, 'unpair', {})
+    elif action == 'cu_tv':
+        key = _key_of(arg)
+        if key:
+            watch_tv(ig, m, key)
     elif action == 'cu_codrive':
         base, _sep, no = (arg or '').rpartition('|')
         key = _key_of(base)

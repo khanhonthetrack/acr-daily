@@ -795,8 +795,10 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
     const ids = rows.map((r) => r.event_id);
     if (!ids.length) return json({ now, drivers: [] });
     const { results: evs } = await env.DB.prepare(`SELECT e.*, l.kind AS league_kind, l.public AS league_public, l.owner AS league_owner,
-        l.name AS league_name, (SELECT role FROM league_members m WHERE m.league_id = l.id AND m.steam_id = ?2) AS my_role
-      FROM league_events e JOIN leagues l ON l.id = e.league_id WHERE e.id IN (SELECT value FROM json_each(?1))`)
+        l.name AS league_name, (SELECT role FROM league_members m WHERE m.league_id = l.id AND m.steam_id = ?2) AS my_role,
+        c.public AS cu_public, c.owner AS cu_owner
+      FROM league_events e JOIN leagues l ON l.id = e.league_id LEFT JOIN custom_events c ON l.id = 'cust' || c.id
+      WHERE e.id IN (SELECT value FROM json_each(?1))`)
       .bind(JSON.stringify(ids), me ? me.steam_id : '').all();
     const hid = evs.filter((ev) => activeHide(ev, ev.league_kind, now)).map((ev) => ev.id);
     const who = me && hid.length ? await viewerOf(env, me.steam_id, hid) : { knows: new Set(), staff: new Set() };
@@ -806,6 +808,8 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
       const role = me && me.steam_id === ev.league_owner ? 'owner' : ev.my_role || null;
       if (!canSee({ public: ev.league_public, kind: ev.league_kind }, role)) continue;          // (a private rally)
       if (ev.only_ids && !role && !(me && JSON.parse(ev.only_ids).includes(me.steam_id)) && ev.league_kind === RALLY) continue;
+      // (a private CUSTOM event: its drivers and its maker only; anyone else watches it from CUSTOM, by its code)
+      if (ev.cu_public === 0 && !(me && (me.steam_id === ev.cu_owner || JSON.parse(ev.only_ids || '[]').includes(me.steam_id)))) continue;
       const h = activeHide(ev, ev.league_kind, now);
       const v = viewHide(h, { knows: who.knows.has(ev.id), staff: who.staff.has(ev.id) });
       if (v && v.stages) continue;                       // (its stages kept from this driver: nobody on it shown)
