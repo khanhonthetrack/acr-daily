@@ -310,7 +310,9 @@ ${PAGER_JS()}
     s.appendChild(el('span','go',x.phase==='signup'?${tq('Register ›')}:${tq('Watch it live ›')}));s.hidden=false;return true}).catch(function(){return false});
   // (a special event in the strip: a nations cup still gets its own strip under it, the others wait; the user, 28 Nov
   // 2026, the Secret Santa Event and the NATIONS CUP taking sign-ups the same week)
-  SPP.then(function(sp){get('/api/cups/official').then(function(j){var c=j&&j.cups&&j.cups[0];if(!c||(sp&&!c.nations))return;var s=$(sp?'cupstrip2':'cupstrip'),open=c.status==='open';
+  // (a nations cup: only while it takes sign-ups; the user, 7 Dec 2026: "remove that nations cup strip from the main site.
+  // The sign ups are over")
+  SPP.then(function(sp){get('/api/cups/official').then(function(j){var c=((j&&j.cups)||[]).filter(function(x){return !x.nations||x.status==='open'})[0];if(!c||(sp&&!c.nations))return;var s=$(sp?'cupstrip2':'cupstrip'),open=c.status==='open';
     // a nations cup (src/nations.js): its banner, then the words beside it in a box of their own (they wrap there)
     s.href='/cup/'+c.id;s.innerHTML='';var box=s;if(c.nations){s.className='cupstrip nat';if(c.banner){var bi=el('img','bn');bi.src=c.banner;bi.alt='';s.appendChild(bi)}box=el('span','nt');s.appendChild(box)}
     // (a nations cup: its name alone, no tag saying it again; the user, 28 Nov 2026)
