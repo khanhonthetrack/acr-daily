@@ -3015,5 +3015,17 @@ export default {
  "Tyre sounds are back: ghost cars no longer silence your car's tyres for the whole stage and its replay.": "轮胎声回来了：幽灵车不再让你的车在整个赛段及其回放中失去轮胎声。",
  "No-aids events allow the starting handbrake assist everywhere: only ABS and TC must be off.": "无辅助赛事现在处处允许起步手刹辅助：只需关闭 ABS 和 TC。",
  "The app no longer crashes when a wheel's buttons are read at a ranked start.": "排位赛起步时读取方向盘按键，应用不再崩溃。",
- "WATCH TV: many commentary fixes in every language; no goodbye when TV moves to the other daily.": "WATCH TV：所有语言的解说都有大量修复；TV 切换到另一个每日赛段时不再道别。"
+ "WATCH TV: many commentary fixes in every language; no goodbye when TV moves to the other daily.": "WATCH TV：所有语言的解说都有大量修复；TV 切换到另一个每日赛段时不再道别。",
+ "Livelier commentary, TV on custom events": "更有激情的解说，自定义赛事电视转播",
+ "WATCH TV commentary is livelier in every language: faster voices, real conversations between the commentators, times said the way people say them.": "WATCH TV 解说在每种语言中都更有激情：语速更快，解说员之间真正的对话，时间按人们习惯的方式说出。",
+ "Polish and Hungarian commentary recorded again with clearer voices.": "波兰语和匈牙利语解说已用更清晰的声音重新录制。",
+ "Every language has a new commentary pack: press UPDATE on yours in SETTINGS › Commentary.": "每种语言都有新的解说包：在 设置 › 解说 中对你的语言点击 更新。",
+ "CUSTOM: WATCH TV on every custom event under way. A private event is watched with its code.": "自定义：每场进行中的自定义赛事都可 WATCH TV。私密赛事凭代码观看。",
+ "Ghost cars: SETTINGS › See-through up close can be switched off if it costs you frames.": "幽灵车：如影响帧数，可在 设置 › 近处透明 中关闭。",
+ "Ranked chat: after TURN OFF, a small CHAT · TURN ON button stays on screen.": "排位赛聊天：点击关闭后，屏幕上会保留一个小的「聊天 · 开启」按钮。",
+ "Ranked: a start a few seconds after your turn ended counts in that turn, with the seconds late as a penalty, not a huge jump start.": "排位赛：你的轮次结束后几秒内起步，仍算在该轮次，迟到的秒数作为罚时，而不是巨大的抢跑。",
+ "Events in legs: the game reloading a leg's last stage after the finish is no longer a DNF.": "分赛段赛事：完赛后游戏重新加载该赛段的最后一个赛段不再算作 DNF。",
+ "COMMUNITY: removing Thiérache no longer brings its stage list back later and crashes the game.": "社区：移除 Thiérache 后，其赛段列表不会再在之后出现并导致游戏崩溃。",
+ "Standings on the website: a sideways scroll bar stays at the bottom of the screen on long tables.": "网站排名：在长表格中，横向滚动条会固定在屏幕底部。",
+ "The game mod logs slow frames and searches less while you drive, to help find the short freezes.": "游戏模组会记录慢帧，并在驾驶时减少搜索，以帮助查找短暂卡顿。"
 };

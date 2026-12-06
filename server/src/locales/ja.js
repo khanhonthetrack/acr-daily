@@ -3015,5 +3015,17 @@ export default {
  "Tyre sounds are back: ghost cars no longer silence your car's tyres for the whole stage and its replay.": "タイヤ音が復活：ゴーストカーがステージとそのリプレイ中ずっと自分の車のタイヤ音を消してしまうことはなくなりました。",
  "No-aids events allow the starting handbrake assist everywhere: only ABS and TC must be off.": "アシストなしのイベントでは、どこでもスタート時のハンドブレーキアシストが使えます：オフにするのは ABS と TC だけです。",
  "The app no longer crashes when a wheel's buttons are read at a ranked start.": "ランクのスタート時にホイールのボタンを読み取ってもアプリが落ちなくなりました。",
- "WATCH TV: many commentary fixes in every language; no goodbye when TV moves to the other daily.": "WATCH TV：全言語で実況を多数修正。TV がもう一方のデイリーに移るときに別れのあいさつをしなくなりました。"
+ "WATCH TV: many commentary fixes in every language; no goodbye when TV moves to the other daily.": "WATCH TV：全言語で実況を多数修正。TV がもう一方のデイリーに移るときに別れのあいさつをしなくなりました。",
+ "Livelier commentary, TV on custom events": "より熱い実況、カスタムイベントでTV観戦",
+ "WATCH TV commentary is livelier in every language: faster voices, real conversations between the commentators, times said the way people say them.": "WATCH TVの実況が全言語でより熱く：テンポの速い声、実況者同士の本物の掛け合い、自然な言い方のタイム。",
+ "Polish and Hungarian commentary recorded again with clearer voices.": "ポーランド語とハンガリー語の実況を、より聞き取りやすい声で再収録。",
+ "Every language has a new commentary pack: press UPDATE on yours in SETTINGS › Commentary.": "全言語に新しい実況パックがあります：設定 › 実況 で自分の言語のアップデートを押してください。",
+ "CUSTOM: WATCH TV on every custom event under way. A private event is watched with its code.": "カスタム：開催中のすべてのカスタムイベントでWATCH TV。非公開イベントはコードで観戦できます。",
+ "Ghost cars: SETTINGS › See-through up close can be switched off if it costs you frames.": "ゴーストカー：フレームが落ちる場合は 設定 › 近くでは透明に をオフにできます。",
+ "Ranked chat: after TURN OFF, a small CHAT · TURN ON button stays on screen.": "ランク戦チャット：オフにした後も、小さな「チャット · オンにする」ボタンが画面に残ります。",
+ "Ranked: a start a few seconds after your turn ended counts in that turn, with the seconds late as a penalty, not a huge jump start.": "ランク戦：自分の番が終わって数秒後のスタートはその番として扱われ、遅れた秒数がペナルティに。巨大なフライングにはなりません。",
+ "Events in legs: the game reloading a leg's last stage after the finish is no longer a DNF.": "レグ制イベント：フィニッシュ後にゲームがレグ最終ステージを再読み込みしても、DNFになりません。",
+ "COMMUNITY: removing Thiérache no longer brings its stage list back later and crashes the game.": "コミュニティ：Thiéracheを削除した後、そのステージ一覧が後で戻ってゲームがクラッシュすることはなくなりました。",
+ "Standings on the website: a sideways scroll bar stays at the bottom of the screen on long tables.": "ウェブサイトの順位表：長い表では横スクロールバーが画面下部に表示されたままになります。",
+ "The game mod logs slow frames and searches less while you drive, to help find the short freezes.": "ゲームのMODが遅いフレームを記録し、走行中の検索を減らします。短いフリーズの原因究明のためです。"
 };

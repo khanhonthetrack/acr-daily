@@ -2581,5 +2581,9 @@
  "KEEP": "保留",
  "No commentary on this PC yet: download a language below.": "这台电脑上还没有解说：请在下方下载一种语言。",
  "%s is not downloaded: %s meanwhile.": "%s 尚未下载：暂时使用%s。",
- "%d MB": "%d MB"
+ "%d MB": "%d MB",
+ "WATCH TV  ›": "观看电视  ›",
+ "WATCH TV": "观看电视",
+ "A private event: type its code (CUSTOM, PRIVATE EVENT) to see it and watch it.": "私密赛事：输入其代码（自定义，私密赛事）即可查看和观看。",
+ "The whole event as TV: the director picks the cars and the cameras, the studio shows the standings between them, stage after stage.": "整场赛事如电视转播：导演挑选赛车和镜头，演播室在其间展示排名，一个赛段接一个赛段。"
 }

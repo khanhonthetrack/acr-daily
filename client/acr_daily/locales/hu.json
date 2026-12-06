@@ -2581,5 +2581,9 @@
  "KEEP": "MEGTARTÁS",
  "No commentary on this PC yet: download a language below.": "Még nincs kommentár ezen a PC-n: tölts le egy nyelvet lent.",
  "%s is not downloaded: %s meanwhile.": "%s nincs letöltve: addig %s.",
- "%d MB": "%d MB"
+ "%d MB": "%d MB",
+ "WATCH TV  ›": "TV NÉZÉSE  ›",
+ "WATCH TV": "TV NÉZÉSE",
+ "A private event: type its code (CUSTOM, PRIVATE EVENT) to see it and watch it.": "Privát esemény: írd be a kódját (SAJÁT, PRIVÁT ESEMÉNY), hogy lásd és nézhesd.",
+ "The whole event as TV: the director picks the cars and the cameras, the studio shows the standings between them, stage after stage.": "Az egész esemény tévéként: a rendező választja az autókat és a kamerákat, a stúdió közben az állást mutatja, szakaszról szakaszra."
 }

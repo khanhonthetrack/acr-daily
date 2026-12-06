@@ -3051,5 +3051,17 @@ export default {
  "Tyre sounds are back: ghost cars no longer silence your car's tyres for the whole stage and its replay.": "Torna il suono delle gomme: le auto fantasma non zittiscono più le gomme della tua auto per tutta la prova e il suo replay.",
  "No-aids events allow the starting handbrake assist everywhere: only ABS and TC must be off.": "Gli eventi senza aiuti consentono ovunque l'assistenza al freno a mano in partenza: solo ABS e TC devono essere spenti.",
  "The app no longer crashes when a wheel's buttons are read at a ranked start.": "L'app non si chiude più quando legge i pulsanti di un volante alla partenza di una classificata.",
- "WATCH TV: many commentary fixes in every language; no goodbye when TV moves to the other daily.": "WATCH TV: molte correzioni alla telecronaca in ogni lingua; niente saluti quando la TV passa all'altra prova del giorno."
+ "WATCH TV: many commentary fixes in every language; no goodbye when TV moves to the other daily.": "WATCH TV: molte correzioni alla telecronaca in ogni lingua; niente saluti quando la TV passa all'altra prova del giorno.",
+ "Livelier commentary, TV on custom events": "Telecronaca più vivace, TV sugli eventi personali",
+ "WATCH TV commentary is livelier in every language: faster voices, real conversations between the commentators, times said the way people say them.": "La telecronaca di WATCH TV è più vivace in ogni lingua: voci più veloci, vere conversazioni tra i commentatori, tempi detti come si dicono.",
+ "Polish and Hungarian commentary recorded again with clearer voices.": "Telecronaca polacca e ungherese registrata di nuovo con voci più chiare.",
+ "Every language has a new commentary pack: press UPDATE on yours in SETTINGS › Commentary.": "Ogni lingua ha un nuovo pacchetto di telecronaca: premi AGGIORNA sulla tua in IMPOSTAZIONI › Telecronaca.",
+ "CUSTOM: WATCH TV on every custom event under way. A private event is watched with its code.": "PERSONALI: WATCH TV su ogni evento personale in corso. Uno privato si guarda con il suo codice.",
+ "Ghost cars: SETTINGS › See-through up close can be switched off if it costs you frames.": "Auto fantasma: IMPOSTAZIONI › Trasparente da vicino si può disattivare se ti costa frame.",
+ "Ranked chat: after TURN OFF, a small CHAT · TURN ON button stays on screen.": "Chat ranking: dopo DISATTIVA resta sullo schermo un piccolo pulsante CHAT · ATTIVA.",
+ "Ranked: a start a few seconds after your turn ended counts in that turn, with the seconds late as a penalty, not a huge jump start.": "Ranking: una partenza pochi secondi dopo la fine del tuo turno conta in quel turno, con il ritardo come penalità, non un'enorme partenza anticipata.",
+ "Events in legs: the game reloading a leg's last stage after the finish is no longer a DNF.": "Eventi a tappe: il gioco che ricarica l'ultima prova di una tappa dopo l'arrivo non è più un DNF.",
+ "COMMUNITY: removing Thiérache no longer brings its stage list back later and crashes the game.": "COMMUNITY: rimuovere Thiérache non riporta più la sua lista di prove né fa crashare il gioco.",
+ "Standings on the website: a sideways scroll bar stays at the bottom of the screen on long tables.": "Classifiche sul sito: nelle tabelle lunghe una barra di scorrimento orizzontale resta in fondo allo schermo.",
+ "The game mod logs slow frames and searches less while you drive, to help find the short freezes.": "La mod del gioco registra i frame lenti e cerca meno mentre guidi, per aiutare a trovare i brevi blocchi."
 };

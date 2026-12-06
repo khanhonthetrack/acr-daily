@@ -2635,5 +2635,9 @@
  "KEEP": "MANTER",
  "No commentary on this PC yet: download a language below.": "Ainda não há comentários neste PC: descarrega um idioma abaixo.",
  "%s is not downloaded: %s meanwhile.": "%s não está descarregado: entretanto, %s.",
- "%d MB": "%d MB"
+ "%d MB": "%d MB",
+ "WATCH TV  ›": "ASSISTIR TV  ›",
+ "WATCH TV": "ASSISTIR TV",
+ "A private event: type its code (CUSTOM, PRIVATE EVENT) to see it and watch it.": "Um evento privado: digite o código dele (PRÓPRIOS, EVENTO PRIVADO) para vê-lo e assistir.",
+ "The whole event as TV: the director picks the cars and the cameras, the studio shows the standings between them, stage after stage.": "O evento inteiro como na TV: a realização escolhe os carros e as câmeras, o estúdio mostra a classificação entre eles, especial após especial."
 }

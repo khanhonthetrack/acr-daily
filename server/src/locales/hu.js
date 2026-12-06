@@ -3015,5 +3015,17 @@ export default {
  "Tyre sounds are back: ghost cars no longer silence your car's tyres for the whole stage and its replay.": "Visszatért a gumik hangja: a szellemautók már nem némítják el az autód gumijait az egész szakaszra és a visszajátszásra.",
  "No-aids events allow the starting handbrake assist everywhere: only ABS and TC must be off.": "A segítség nélküli eseményeken mindenhol engedélyezett a rajtnál a kéziféksegéd: csak az ABS-nek és a TC-nek kell kikapcsolva lennie.",
  "The app no longer crashes when a wheel's buttons are read at a ranked start.": "Az alkalmazás már nem omlik össze, amikor a kormány gombjait olvassa egy rangsorolt rajtnál.",
- "WATCH TV: many commentary fixes in every language; no goodbye when TV moves to the other daily.": "WATCH TV: sok kommentárjavítás minden nyelven; nincs búcsú, amikor a TV a másik napi szakaszra vált."
+ "WATCH TV: many commentary fixes in every language; no goodbye when TV moves to the other daily.": "WATCH TV: sok kommentárjavítás minden nyelven; nincs búcsú, amikor a TV a másik napi szakaszra vált.",
+ "Livelier commentary, TV on custom events": "Élénkebb kommentár, TV a saját eseményeken",
+ "WATCH TV commentary is livelier in every language: faster voices, real conversations between the commentators, times said the way people say them.": "A WATCH TV kommentárja minden nyelven élénkebb: gyorsabb hangok, valódi beszélgetések a kommentátorok között, az idők úgy, ahogy az emberek mondják.",
+ "Polish and Hungarian commentary recorded again with clearer voices.": "A lengyel és a magyar kommentár újra felvéve, tisztább hangokkal.",
+ "Every language has a new commentary pack: press UPDATE on yours in SETTINGS › Commentary.": "Minden nyelvhez új kommentárcsomag van: nyomd meg a FRISSÍTÉS gombot a sajátodnál: BEÁLLÍTÁSOK › Kommentár.",
+ "CUSTOM: WATCH TV on every custom event under way. A private event is watched with its code.": "SAJÁT: WATCH TV minden folyamatban lévő saját eseményen. A privátot a kódjával lehet nézni.",
+ "Ghost cars: SETTINGS › See-through up close can be switched off if it costs you frames.": "Szellemautók: a BEÁLLÍTÁSOK › Közelről átlátszó kikapcsolható, ha képkockákba kerül.",
+ "Ranked chat: after TURN OFF, a small CHAT · TURN ON button stays on screen.": "Rangsorolt chat: a KIKAPCSOLÁS után egy kis CHAT · BEKAPCSOLÁS gomb marad a képernyőn.",
+ "Ranked: a start a few seconds after your turn ended counts in that turn, with the seconds late as a penalty, not a huge jump start.": "Rangsorolt: a köröd vége után néhány másodperccel indulás abban a körben számít, a késés büntetésként, nem óriási kiugrásként.",
+ "Events in legs: the game reloading a leg's last stage after the finish is no longer a DNF.": "Etapos események: ha a játék a cél után újratölti az etap utolsó szakaszát, az már nem DNF.",
+ "COMMUNITY: removing Thiérache no longer brings its stage list back later and crashes the game.": "KÖZÖSSÉG: a Thiérache eltávolítása után a szakaszlistája már nem tér vissza később, és nem omlik össze a játék.",
+ "Standings on the website: a sideways scroll bar stays at the bottom of the screen on long tables.": "Állások a weboldalon: hosszú táblázatoknál a vízszintes görgetősáv a képernyő alján marad.",
+ "The game mod logs slow frames and searches less while you drive, to help find the short freezes.": "A játék modja naplózza a lassú képkockákat, és vezetés közben kevesebbet keres, hogy segítsen megtalálni a rövid akadásokat."
 };

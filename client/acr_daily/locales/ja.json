@@ -2581,5 +2581,9 @@
  "KEEP": "残す",
  "No commentary on this PC yet: download a language below.": "このPCにはまだ実況がありません。下から言語をダウンロードしてください。",
  "%s is not downloaded: %s meanwhile.": "%sはダウンロードされていません。それまでは%s。",
- "%d MB": "%d MB"
+ "%d MB": "%d MB",
+ "WATCH TV  ›": "TV観戦  ›",
+ "WATCH TV": "TV観戦",
+ "A private event: type its code (CUSTOM, PRIVATE EVENT) to see it and watch it.": "非公開イベント：コード（カスタム、非公開イベント）を入力すると表示・観戦できます。",
+ "The whole event as TV: the director picks the cars and the cameras, the studio shows the standings between them, stage after stage.": "イベント全体をTVのように：ディレクターが車とカメラを選び、その合間にスタジオが順位を表示。ステージごとに。"
 }

@@ -3087,5 +3087,17 @@ export default {
  "Tyre sounds are back: ghost cars no longer silence your car's tyres for the whole stage and its replay.": "Dźwięk opon wrócił: samochody-duchy nie wyciszają już opon twojego auta na cały odcinek i jego powtórkę.",
  "No-aids events allow the starting handbrake assist everywhere: only ABS and TC must be off.": "Wydarzenia bez wspomagań wszędzie pozwalają na asystę ręcznego na starcie: wyłączone muszą być tylko ABS i TC.",
  "The app no longer crashes when a wheel's buttons are read at a ranked start.": "Aplikacja nie zawiesza się już, gdy na starcie rankingowym odczytywane są przyciski kierownicy.",
- "WATCH TV: many commentary fixes in every language; no goodbye when TV moves to the other daily.": "WATCH TV: wiele poprawek komentarza we wszystkich językach; bez pożegnania, gdy TV przechodzi do drugiego odcinka dnia."
+ "WATCH TV: many commentary fixes in every language; no goodbye when TV moves to the other daily.": "WATCH TV: wiele poprawek komentarza we wszystkich językach; bez pożegnania, gdy TV przechodzi do drugiego odcinka dnia.",
+ "Livelier commentary, TV on custom events": "Żywszy komentarz, TV na własnych wydarzeniach",
+ "WATCH TV commentary is livelier in every language: faster voices, real conversations between the commentators, times said the way people say them.": "Komentarz w WATCH TV jest żywszy w każdym języku: szybsze głosy, prawdziwe rozmowy komentatorów, czasy podawane tak, jak mówią ludzie.",
+ "Polish and Hungarian commentary recorded again with clearer voices.": "Polski i węgierski komentarz nagrany od nowa, wyraźniejszymi głosami.",
+ "Every language has a new commentary pack: press UPDATE on yours in SETTINGS › Commentary.": "Każdy język ma nową paczkę komentarza: naciśnij AKTUALIZUJ przy swoim w USTAWIENIA › Komentarz.",
+ "CUSTOM: WATCH TV on every custom event under way. A private event is watched with its code.": "WŁASNE: WATCH TV na każdym trwającym własnym wydarzeniu. Prywatne ogląda się z jego kodem.",
+ "Ghost cars: SETTINGS › See-through up close can be switched off if it costs you frames.": "Auta-duchy: USTAWIENIA › Przezroczyste z bliska można wyłączyć, jeśli obniża klatki.",
+ "Ranked chat: after TURN OFF, a small CHAT · TURN ON button stays on screen.": "Czat rankingowy: po WYŁĄCZ na ekranie zostaje mały przycisk CZAT · WŁĄCZ.",
+ "Ranked: a start a few seconds after your turn ended counts in that turn, with the seconds late as a penalty, not a huge jump start.": "Rankingowe: start kilka sekund po końcu twojej kolejki liczy się w tej kolejce, ze spóźnieniem jako karą, a nie ogromnym falstartem.",
+ "Events in legs: the game reloading a leg's last stage after the finish is no longer a DNF.": "Wydarzenia z etapami: ponowne wczytanie przez grę ostatniego odcinka etapu po mecie nie jest już DNF.",
+ "COMMUNITY: removing Thiérache no longer brings its stage list back later and crashes the game.": "SPOŁECZNOŚĆ: usunięcie Thiérache nie przywraca już później jego listy odcinków i nie wywala gry.",
+ "Standings on the website: a sideways scroll bar stays at the bottom of the screen on long tables.": "Klasyfikacje na stronie: przy długich tabelach poziomy pasek przewijania zostaje na dole ekranu.",
+ "The game mod logs slow frames and searches less while you drive, to help find the short freezes.": "Mod gry zapisuje wolne klatki i mniej szuka podczas jazdy, by pomóc znaleźć krótkie zacięcia."
 };

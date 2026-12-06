@@ -75,6 +75,26 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
+    // since 0.2.9 (0b0f1c35..): commentary redone (0d610af2, 34e14a1c, 44c621c7, 851a1d4e, 3783f27a, 718b89d3, 0ce743f5),
+    // CUSTOM TV + private by code (c703d5d7), ranked late starts (3beb2548, 0de78f84, 633f3d39, cec9d0da), legs' last stage
+    // (ed1a97bd), Thiérache's list (79f618b0), see-through ghosts switch (f5d3715e), slow frames (46a36b51), ranked chat
+    // (d010b28b), standings bar (cfa6db9e, ea7db355).
+    version: '0.2.10', date: '2026-12-06', title: N_("Livelier commentary, TV on custom events"), photo: 'corsica',
+    changes: [
+      BETTER(N_("WATCH TV commentary is livelier in every language: faster voices, real conversations between the commentators, times said the way people say them.")),
+      BETTER(N_("Polish and Hungarian commentary recorded again with clearer voices.")),
+      NOTE(N_("Every language has a new commentary pack: press UPDATE on yours in SETTINGS › Commentary.")),
+      NEW(N_("CUSTOM: WATCH TV on every custom event under way. A private event is watched with its code.")),
+      NEW(N_("Ghost cars: SETTINGS › See-through up close can be switched off if it costs you frames.")),
+      BETTER(N_("Ranked chat: after TURN OFF, a small CHAT · TURN ON button stays on screen.")),
+      FIX(N_("Ranked: a start a few seconds after your turn ended counts in that turn, with the seconds late as a penalty, not a huge jump start.")),
+      FIX(N_("Events in legs: the game reloading a leg's last stage after the finish is no longer a DNF.")),
+      FIX(N_("COMMUNITY: removing Thiérache no longer brings its stage list back later and crashes the game.")),
+      BETTER(N_("Standings on the website: a sideways scroll bar stays at the bottom of the screen on long tables.")),
+      BETTER(N_("The game mod logs slow frames and searches less while you drive, to help find the short freezes.")),
+    ],
+  },
+  {
     // since 0.2.8 (aeccde54..): no aids = ABS + TC only everywhere (e7476d8f, cff019d1), commentary in 9 more languages
     // (60620b2f, 4dd4927e, 941c84cc..cd3264f6), WATCH's sub-tabs + INTERVIEWS (7daa7fa4, 28f0a6c2), commentary packs in
     // SETTINGS (978705f1), the ghosts' tyre sound (552e1131), HOME's WATCH tile (e2cebf2d), wheel buttons (87f6917a).
