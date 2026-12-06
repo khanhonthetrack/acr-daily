@@ -32,7 +32,7 @@ export const REPLAY = {
   maxRows: 100000,
   maxCommits: 2000,
   slackMs: 5000,              // a commit's stage clock at most this far past the server's clock since the begin
-  lateBeginMs: 60000,         // followed from at most this far into the stage (the connection down at the start) for a DNF
+  lateBeginMs: 300000,        // followed from at most this far into the stage (the connection down at the start) for a DNF
                               // to be taken back without a human
   lateFinMs: 180000,          // ... and the finish on the server at most this late (pauses, a connection lost a while)
   missingAfterMs: 30 * 60000, // a finish with no result from the app this long after the begin: the replay stands in
