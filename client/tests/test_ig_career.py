@@ -12,11 +12,11 @@ def test(n, medal=None):
     return {'id': 'lc:rookie-%02d' % n, 'test': 'rookie-%02d' % n, 'licence': 'rookie', 'no': n, 'code': 'R%d' % n,
             'kind': 'licence', 'title': 'Hairpins', 'focus': 'Turning a slow corner', 'objective': 'Three hairpins.',
             'learn': 'A hairpin is won on the way out.', 'notes': '100 R1 80 L1', 'track': 'Wales Hafren South · from paceno',
-            'rally': 'Wales', 'stageName': 'Hafren South', 'car': 'Mini Cooper S 1275', 'weather': 'Clear', 'time': 'midday',
+            'rally': 'Wales' if n == 1 else 'Greece', 'stageName': 'Hafren South', 'car': 'Mini Cooper S 1275', 'weather': 'Clear', 'time': 'midday',
             'weatherLabel': 'Clear', 'timeLabel': 'Midday (12:00)', 'remix': {'level': 'WalesS4HafrenSouth', 'notes': '100 R1 80 L1',
                                                                              'version': '0.4.5', 'name': 'SGN3FBC50FAHafrenSouth'},
-            'lengthM': 1500 if n == 1 else None, 'goldKmh': 64,
-            'medals': licences.medal_times(64, 1500) if n == 1 else None,
+            'lengthM': 1500 if n == 1 else None, 'sectionM': 380, 'section': [400, 780] if n == 1 else None,
+            'medals': {'gold': 15100, 'silver': 16600, 'bronze': 18900},
             'me': {'bestMs': 80000, 'runs': 2, 'medal': medal} if medal else None, 'drivers': 3}
 
 
@@ -80,9 +80,10 @@ class Career(unittest.TestCase):
             ig.asked[3]()
         d.assert_called_once_with('rookie-01')
 
-    def test_medal_times_as_the_server(self):
-        self.assertEqual(licences.medal_times(90, 1500), {'gold': 60000, 'silver': 66000, 'bronze': 75000})
-        self.assertIsNone(licences.medal_times(90, None))
+    def test_where_on_the_stage(self):
+        ch = {'section': [400, 780], 'lengthM': 1500}
+        self.assertEqual([licences.stretch(ch, p) for p in (0.1, 0.4, 0.9)], ['run-up', 'timed', 'run-out'])
+        self.assertIsNone(licences.stretch({'lengthM': 1500}, 0.5))
         self.assertTrue(licences.is_lc('lc:rookie-01'))
         self.assertFalse(licences.is_lc('hc:2026-12-01'))
 

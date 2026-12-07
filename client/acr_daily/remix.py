@@ -266,6 +266,23 @@ def route(name):
     return pts, float(lay.get('length_m') or 0)
 
 
+def section(name):
+    """A pace-notes stage's timed section: where its road written as notes starts and ends along the centre line (m),
+    the build's layout's connector piece (between the level's own start and finish pieces: the run-up and the run-out).
+    -> [from, to], or None (no build, or no connector in it)."""
+    d = built(name)
+    if not d:
+        return None
+    try:
+        with open(os.path.join(d, 'layout.json'), encoding='utf-8') as f:
+            pieces = json.load(f).get('pieces') or []
+        c = [p for p in pieces if isinstance(p, dict) and p.get('kind') == 'connector']
+        a, b = float(c[0]['s_start']), float(c[-1]['s_end'])
+    except (OSError, ValueError, TypeError, KeyError, IndexError):
+        return None
+    return [round(a, 1), round(b, 1)] if b > a else None
+
+
 def _state():
     """What this app put in the game, and when: a file of its own (it was settings.json's 'remix' until 3 Dec 2026,
     where the app's own copy of the settings, saved whole on any change, wrote it over: the install time gone, DRIVE

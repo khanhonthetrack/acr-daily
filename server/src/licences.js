@@ -10,14 +10,20 @@
 // remixer version make the same stage on every PC, named after the notes (SGN<FNV-1a of the notes><stage>: cli.py
 // _own_name), so a test is fixed by its level and its notes alone.
 //
-// Medals: each test has a gold average speed (km/h), the pace a quick driver keeps on its road (worked out from the
-// notes: each corner's radius, the surface's grip, the car's top speed, then 3 % off); gold is the stage's length at
-// that speed, silver gold + 10 %, bronze gold + 25 %. The stage's real length (its start and finish pieces are the real
-// stage's) is known once the first app has made it (POST /route: its centre line and length, kept). A licence is
+// A test is short (the user, 7 Dec 2026: "each challenge should be between 15 and 30 seconds (one turn, one u turn
+// etc.) - its a learning thing"): only the road written as notes is timed, a SECTION of the stage. The real stage's
+// start piece before it is the run-up (the car arrives at the section on the move), its finish piece after it the
+// run-out. Where the section starts and ends is the remixer's (layout.json: the 'connector' piece's s_start / s_end),
+// sent with the stage's centre line by the first app that made it (POST /route, kept); each run's time on the section
+// is worked out here from the run's trace (timesAt: the clock where it crossed each end). A run with a respawn doesn't
+// count (clean runs only).
+//
+// Medals: gold is the time a quick driver takes on the section (worked out from the notes: each corner's radius, the
+// surface's grip, the car's top speed, a flying start; 3 % off), silver gold + 10 %, bronze gold + 25 %. A licence is
 // earned with bronze or better on every one of its tests; the next one opens then. Club and on: tests to come.
 //
-// Drive a test as often as you like: each driver's best time is on its board (finished runs only). Rules: the daily's
-// (src/weekend.js: light penalties, respawns allowed, aids free). Not rated, no credits.
+// Drive a test as often as you like: each driver's best time is on its board. Rules: the daily's (src/weekend.js:
+// light penalties, respawns allowed but the run doesn't count, aids free). Not rated, no credits.
 //
 // API:  GET  /api/licences             the licences, their tests (each a stage for the app: remix, car, conditions,
 //                                      medals), my best and medal on each, which I have earned
@@ -32,7 +38,7 @@ import { validateRun } from './validate.js';
 import { levelOf } from './hardcore.js';
 import { WEEKEND_RULES } from './weekend.js';
 import { N_ } from './i18n.js';
-import { splitsOf } from './hardcore.js';
+import { timesAt } from './realism.js';
 
 export const LC = {
   remixer: '0.4.5',              // the remixer the tests are made with (its pacenote roads: --pacenotes, from 0.4.5)
@@ -41,77 +47,78 @@ export const LC = {
 };
 export const MEDALS = ['gold', 'silver', 'bronze'];
 
-/** A test: n, level (the remixer's source stage), car, weather, time, notes (the road), gold (km/h), and its words:
+/** A test: n, level (the remixer's source stage), car, weather, time, notes (the road: the timed section), gold (ms on
+ *  the section), m (the section's length as the notes make it), and its words:
  *  title, focus (the one thing it teaches), objective (what to do, briefly), learn (why, and how). */
-const T = (n, level, car, weather, time, notes, gold, title, focus, objective, learn) =>
-  ({ n, level, car, weather, time, notes, gold, title, focus, objective, learn });
+const T = (n, level, car, weather, time, notes, gold, m, title, focus, objective, learn) =>
+  ({ n, level, car, weather, time, notes, gold, m, title, focus, objective, learn });
 
 const ROOKIE = [
   // Wales: gravel in the forest
-  T(1, 'WalesS4HafrenSouth', 'Peugeot 208 Rally4', 'LightCloud', 'morning', '150 L4 150 R4 150 L3 150 R3 120', 101,
+  T(1, 'WalesS4HafrenSouth', 'Peugeot 208 Rally4', 'LightCloud', 'morning', '200 R3 80', 15100, 382,
     N_('Brake before the corner'), N_('Braking in a straight line'),
-    N_('Four corners after long straights. Do all your braking with the wheels straight, then turn in.'),
+    N_("One straight into a 3. Do all your braking with the wheels straight, then turn in."),
     N_('On gravel a car that brakes and turns at once runs wide. Brake hard while the car is straight, ease off the brake as you turn in, and the car goes where you point it. It feels slow and it is the quickest way through.')),
-  T(2, 'WalesS4HafrenSouth', 'Peugeot 208 Rally4', 'HeavyCloud', 'midday', 'L5 R4 L4 long R5 L3 R4 opens L5 R4', 104,
+  T(2, 'WalesS4HafrenSouth', 'Peugeot 208 Rally4', 'HeavyCloud', 'midday', 'L5 R4 long L4', 21900, 596,
     N_('Listen to your co-driver'), N_('Reading the pace notes'),
-    N_('Flowing 3s, 4s and 5s, one after another. Drive it on the notes alone.'),
+    N_("A 5, a long 4 and a 4, one after another. Drive it on the notes alone."),
     N_('A 5 is fast, a 3 is slower, "long" turns further, "opens" gets wider. Listen to each call and set the speed for the corner before you see it. Turn the notes on full in the game; drive the road you hear, not the one you see.')),
-  T(3, 'WalesS4HafrenSouth', 'Mini Cooper S 1275', 'Clear', 'afternoon', '100 R1 80 L1 100 R2 60 L1 tightens 80', 64,
+  T(3, 'WalesS4HafrenSouth', 'Mini Cooper S 1275', 'Clear', 'afternoon', '100 R1 long 80', 15600, 292,
     N_('Hairpins'), N_('Turning a slow corner'),
-    N_('Three hairpins and a tight 2. Slow down early, turn the car round, and leave each one on the power.'),
+    N_("One long hairpin. Slow down early, turn the car round, leave it on the power."),
     N_('A hairpin is won on the way out. Brake early and in a straight line, turn in late, and pull the handbrake for a moment if the car will not turn. Once it points down the road, power. Entering too fast costs more than it ever wins.')),
   // Greece: rough, rocky gravel in the heat
-  T(4, 'GreeceS3Elatia', 'Lancia Fulvia Coupe HF', 'Clear', 'midday', 'R2 120 L2 120 R3 into L3 120 R2 120', 74,
+  T(4, 'GreeceS3Elatia', 'Lancia Fulvia Coupe HF', 'Clear', 'midday', '80 R2 160', 15800, 354,
     N_('Slow in, fast out'), N_('Exit speed'),
-    N_('Slow corners with straights after them. Give up a little on the way in to be quick on the way out.'),
+    N_("A slow 2, then a long straight. Give up a little on the way in to be quick on the way out."),
     N_('The straight after a corner is driven at the speed you leave it with. Brake a touch earlier, aim for a late apex, and get on the power before the apex. A front-wheel-drive car pulls itself out of a corner: let it.')),
-  T(5, 'GreeceS3Elatia', 'Peugeot 208 Rally4', 'Clear', 'afternoon', 'crest L5 crest R5 80 crest L4 100 crest R4 60', 110,
+  T(5, 'GreeceS3Elatia', 'Peugeot 208 Rally4', 'Clear', 'afternoon', '60 crest L5 40 crest R5 60', 20700, 660,
     N_('Over the crest'), N_('Crests and jumps'),
-    N_('Each corner ends on a crest. Land with the wheels straight and the car settled.'),
+    N_("Two corners, each ending on a crest. Land with the wheels straight and the car settled."),
     N_('A car in the air cannot steer or brake. Finish the corner before the crest, keep the wheels straight and the power steady as you go over, and only turn again once the car has landed. Lift on the crest if the road turns right after it.')),
-  T(6, 'GreeceS3Elatia', 'Skoda Fabia RS Rally2', 'LightCloud', 'morning', 'R4 tightens 100 L3 tightens 100 R5 tightens into L2 80', 82,
+  T(6, 'GreeceS3Elatia', 'Skoda Fabia RS Rally2', 'LightCloud', 'morning', '80 R4 long tightens 100', 15400, 384,
     N_('Corners that tighten'), N_('Tightening corners'),
-    N_('Every corner gets tighter as you go round. Enter slower than it looks and keep some speed in hand.'),
+    N_("A long 4 that tightens. Enter slower than it looks and keep some speed in hand."),
     N_('"Tightens" means the end is slower than the start. Take the corner at the speed of its tightest part, stay wide on the way in so you can see round it, and keep the car balanced. Braking mid-corner on gravel spins a car.')),
   // Alsace: tarmac, vineyards and villages
-  T(7, 'AlsaceS2Munster', 'Peugeot 208 Rally4', 'Clear', 'midday', '200 R3 200 L2 200 R3 150 L4', 106,
+  T(7, 'AlsaceS2Munster', 'Peugeot 208 Rally4', 'Clear', 'midday', '220 L2 80', 16100, 414,
     N_('Braking points on tarmac'), N_('Late, hard braking'),
-    N_('Long straights into medium corners. Brake later and harder than on gravel.'),
+    N_("A long straight into a 2 on tarmac. Brake later and harder than on gravel."),
     N_('Tarmac grips far more than gravel: the car stops in half the distance. Pick a mark, brake hard and straight, release smoothly as you turn in. Move the mark a little later on each run until you run wide, then take it back one step.')),
-  T(8, 'AlsaceS2Munster', 'Peugeot 208 Rally4', 'LightCloud', 'afternoon', 'L3 into R3 into L4 into R4 into L3 100 R2', 90,
+  T(8, 'AlsaceS2Munster', 'Peugeot 208 Rally4', 'LightCloud', 'afternoon', 'L3 into R3 into L3 into R3', 14000, 328,
     N_('Rhythm'), N_('Linked corners'),
-    N_('Corners straight into each other ("into"). Place the car for the next corner, not this one.'),
+    N_("Four corners straight into each other. Place the car for the next one, not this one."),
     N_('"Into" means no straight in between: each corner sets you up for the next. Leave a left-hander on the right side of the road for the right-hander after it. Smooth hands keep the car flowing; a jerk in one corner spoils the next two.')),
-  T(9, 'AlsaceS2Munster', 'Alpine A110 1800', 'Clear', 'morning', 'R2 opens 100 L3 opens 100 R2 opens L4 opens', 95,
+  T(9, 'AlsaceS2Munster', 'Alpine A110 1800', 'Clear', 'morning', '80 R2 opens 200', 14000, 394,
     N_('Corners that open'), N_('Early power'),
-    N_('Every corner opens out. Turn in, and be on the power early as the road straightens.'),
+    N_("A 2 that opens onto a long straight. Turn in, and be on the power early as the road straightens."),
     N_('"Opens" means the exit is faster than the entry. Turn in tight, then let the car run wide as you add power. A rear-wheel-drive car pushes from behind: feed the power in gently, and lift a little if the rear steps out.')),
   // Sweden: snow and ice, the banks of snow
-  T(10, 'SwedenS1Vargasen', 'Skoda Fabia RS Rally2', 'Clear', 'morning', 'L3 R3 L3 R4 L4 R3 L3', 77,
+  T(10, 'SwedenS1Vargasen', 'Skoda Fabia RS Rally2', 'Clear', 'morning', 'L3 into R3 into L3 into R4', 17700, 368,
     N_('Weight transfer'), N_('Turning on snow'),
-    N_('Medium corners one after another on snow. Use the car\'s weight to turn it.'),
+    N_("Four corners into each other on snow. Use the car's weight to turn it."),
     N_('On snow the tyres hardly grip: the car turns when its weight is on the front. Lift or brake gently before the corner to load the front, turn in, then power to hold the slide. A small flick the other way before a corner swings the car round.')),
-  T(11, 'SwedenS1Vargasen', 'Skoda Fabia RS Rally2', 'LightCloud', 'midday', 'L5 R6 L5 long R6 L5 R5 L6', 125,
+  T(11, 'SwedenS1Vargasen', 'Skoda Fabia RS Rally2', 'LightCloud', 'midday', 'L5 R6 L5', 24200, 784,
     N_('Commitment'), N_('Fast corners'),
-    N_('Fast 5s and 6s. Keep your foot in and trust the car.'),
+    N_("A fast 5, a 6 and a 5 on snow. Keep your foot in and trust the car."),
     N_('Fast corners are taken on small inputs: a little steering, a steady throttle. Lifting in a fast corner on snow unsettles the car more than staying on the power. Look far ahead; the banks of snow at the side will hold a car that slides a little.')),
-  T(12, 'SwedenS1Vargasen', 'Skoda Fabia RS Rally2', 'LightSnow', 'afternoon', '250 R2 250 L2 200 R3', 85,
+  T(12, 'SwedenS1Vargasen', 'Skoda Fabia RS Rally2', 'LightSnow', 'afternoon', '200 R2 60', 17300, 374,
     N_('Stopping on snow'), N_('Braking distances'),
-    N_('Long straights into slow corners on snow. Brake far earlier than you think.'),
+    N_("A long straight into a slow 2 on snow. Brake far earlier than you think."),
     N_('On snow a car needs two or three times the distance it needs on tarmac to slow down. Brake early and firmly, never lock the wheels (the car will not turn with them locked), and arrive slow. Being early costs a second; being late costs the stage.')),
   // Monte Carlo: mountain tarmac
-  T(13, 'MonteCarloS1Bollene', 'Mini Cooper S 1275', 'Clear', 'midday', 'R1 80 L1 80 R1 tightens 80 L2 80 R1', 66,
+  T(13, 'MonteCarloS1Bollene', 'Mini Cooper S 1275', 'Clear', 'midday', '60 L1 long 40 R1 long 40', 18200, 324,
     N_('Mountain hairpins'), N_('Hairpins on tarmac'),
-    N_('Hairpins on a mountain road. Tidy lines, no sliding: on tarmac a slide is slow.'),
+    N_("Two long hairpins on a mountain road. Tidy lines, no sliding: on tarmac a slide is slow."),
     N_('Tarmac grips, so a hairpin is driven on the line: brake late and straight, turn in late, clip the inside at the apex, and use all of the road on the way out. Keep the handbrake for the tightest one only.')),
-  T(14, 'MonteCarloS1Bollene', 'Peugeot 208 Rally4', 'LightRain', 'evening', 'L4 R3 L4 long R4 L3 R5', 100,
+  T(14, 'MonteCarloS1Bollene', 'Peugeot 208 Rally4', 'LightRain', 'evening', 'L4 R3 into L4 long', 16600, 448,
     N_('Rain at dusk'), N_('Trusting the notes'),
-    N_('Wet tarmac as the light goes. You cannot see far: drive on what your co-driver says.'),
+    N_("Three corners on wet tarmac as the light goes. Drive on what your co-driver says."),
     N_('In the rain the grip is lower and changes on every patch of road; at dusk you see less of it. Brake earlier, turn more gently, and let the notes tell you what is coming. Smooth is fast when the road is wet.')),
   T(15, 'MonteCarloS1Bollene', 'Peugeot 208 Rally4', 'LightCloud', 'afternoon',
-    'L4 R2 100 crest L5 R3 tightens into L3 R1 120 L4 opens R5 L2 80', 96,
+    'R3 tightens into L2 60 crest R4 L1 40', 25200, 564,
     N_('Rookie final'), N_('Everything together'),
-    N_('Hairpins, crests, corners that tighten and open, linked corners. Everything you learned, on one stage.'),
+    N_("A corner that tightens into a 2, a crest, then a hairpin. Everything you learned, in one go."),
     N_('The final test of the Rookie licence: no new skill, all of them at once. Brake in a straight line, listen to the notes, land straight, be patient where the road tightens and early on the power where it opens.')),
 ];
 
@@ -152,11 +159,22 @@ export function stageNames(t) {
     trackPrefix: `${lv ? lv.rally : ''} ${lv ? lv.name : short} · from pacenotes`.slice(0, 32) };
 }
 
-/** Its medal times (ms) for a stage of `lengthM`: {gold, silver, bronze}, or null when its length isn't known. */
-export function medalTimes(t, lengthM) {
-  if (!lengthM) return null;
-  const gold = Math.round(lengthM / (t.gold / 3.6) * 1000 / 100) * 100;
+/** Its medal times (ms on the section): {gold, silver, bronze}. */
+export function medalTimes(t) {
+  const gold = t.gold;
   return { gold, silver: Math.round(gold * LC.silver / 100) * 100, bronze: Math.round(gold * LC.bronze / 100) * 100 };
+}
+
+/** A run's time on the test's section (ms): the clock where its trace crossed the section's start and end on the
+ *  stage's route (the first app's), or null (no route or section yet, or the trace never got there). */
+export function sectionTime(trace, stage) {
+  if (!stage || !stage.route || stage.section_from == null || !Array.isArray(trace) || trace.length < 4) return null;
+  let pts;
+  try { pts = JSON.parse(stage.route); } catch { return null; }
+  if (!Array.isArray(pts) || pts.length < 10) return null;
+  const L = stage.length_m;
+  const [a, b] = timesAt(trace, { points: pts }, [stage.section_from / L, stage.section_to / L], 0);
+  return a != null && b != null && b > a ? b - a : null;
 }
 export const medalOf = (times, ms) => (!times || ms == null ? null : MEDALS.find((m) => ms <= times[m]) || null);
 
@@ -164,7 +182,7 @@ export const medalOf = (times, ms) => (!times || ms == null ? null : MEDALS.find
 export function testOut(lic, t, stage, mine) {
   const car = carByName(t.car), lv = levelOf(t.level) || {}, names = stageNames(t), id = testId(lic, t);
   const lengthM = stage ? stage.length_m : null;
-  const medals = medalTimes(t, lengthM);
+  const medals = medalTimes(t);
   return {
     id: `lc:${id}`, test: id, licence: lic.id, no: t.n, code: `${lic.prefix}${t.n}`, kind: 'licence',
     title: t.title, focus: t.focus, objective: t.objective, learn: t.learn, notes: t.notes,
@@ -175,12 +193,13 @@ export function testOut(lic, t, stage, mine) {
     carAliases: car ? [car.telemetry, ...(car.aliases || [])].filter(Boolean) : [],
     ...describe(t.weather, t.time),
     mode: 'weekend', weekend: WEEKEND_RULES, penaltyMs: 0,
-    lengthM, goldKmh: t.gold, medals,
+    lengthM, sectionM: t.m, section: stage && stage.section_from != null ? [stage.section_from, stage.section_to] : null,
+    medals,
     me: mine ? { bestMs: mine.total_ms, runs: mine.runs, medal: medalOf(medals, mine.total_ms) } : null,
   };
 }
 
-const stagesOf = async (env) => new Map(((await env.DB.prepare('SELECT test, length_m FROM lc_stages').all()).results || [])
+const stagesOf = async (env) => new Map(((await env.DB.prepare('SELECT test, length_m, section_from, section_to FROM lc_stages').all()).results || [])
   .map((r) => [r.test, r]));
 
 async function overview(env, me) {
@@ -209,8 +228,7 @@ async function overview(env, me) {
 
 async function buildBoard(env, id) {
   const { licence: lic, test: t } = testOf(id);
-  const stage = await env.DB.prepare('SELECT length_m FROM lc_stages WHERE test = ?').bind(id).first();
-  const medals = medalTimes(t, stage ? stage.length_m : null);
+  const medals = medalTimes(t);
   const { results } = await env.DB.prepare(`SELECT r.steam_id AS steamId, r.total_ms AS totalMs, r.clock_ms AS clockMs,
       r.resets, r.runs, r.at, r.splits, p.name, p.avatar, p.country, tm2.tag, tm2.color AS tagColor, tm2.tag_fmt AS tagFmt
     FROM lc_runs r JOIN players p ON p.steam_id = r.steam_id
@@ -243,13 +261,19 @@ async function submit(req, env, me, now, deps) {
   if (!(tr.length >= names.trackPrefix.length && tr.startsWith(names.trackPrefix)) || sub.car !== t.car) {
     return err('invalid: not this test\'s stage/car', 422);
   }
-  const stage = await env.DB.prepare('SELECT length_m, route FROM lc_stages WHERE test = ?').bind(id).first();
-  const v = validateRun(sub, { length: (stage ? stage.length_m : 400) * 0.8 }, 0, true);
-  if (!v.ok) return err('invalid: ' + v.reason, 422);
-  if (v.status !== 'finished') return json({ ok: true, status: v.status, counted: false });
+  const stage = await env.DB.prepare('SELECT length_m, route, section_from, section_to FROM lc_stages WHERE test = ?').bind(id).first();
+  if (!stage) return err('this test\'s stage is not known yet: drive it again', 409);
+  const v0 = validateRun(sub, { length: stage.length_m * 0.8 }, 0, true);
+  if (!v0.ok) return err('invalid: ' + v0.reason, 422);
+  if (v0.status !== 'finished') return json({ ok: true, status: v0.status, counted: false });
+  if (v0.resets) return json({ ok: true, status: 'finished', counted: false, reason: 'respawned' });
+  const sec = sectionTime(v0.trace, stage);
+  // (the section's time: no quicker than a car could ever drive it, 250 km/h on average)
+  if (sec == null || sec < t.m / (250 / 3.6) * 1000) return err('invalid: the timed section was not driven', 422);
+  const v = { ...v0, totalMs: sec, clockMs: sec };
   const had = await env.DB.prepare('SELECT total_ms FROM lc_runs WHERE test = ? AND steam_id = ?').bind(id, me.steam_id).first();
   const best = !had || v.totalMs < had.total_ms;
-  const splits = best ? splitsOf(v.trace, stage ? stage.route : null, deps.splits) : null;
+  const splits = null;
   await env.DB.prepare(`INSERT INTO lc_runs (test, steam_id, total_ms, clock_ms, resets, splits, app_version, at, runs)
       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, 1)
       ON CONFLICT (test, steam_id) DO UPDATE SET runs = runs + 1,
@@ -288,12 +312,15 @@ export async function licencesApi(req, env, path, url, me, sameOrigin, now, deps
     if (!testOf(b && b.test)) return err('no such test', 404);
     const pts = Array.isArray(b.route) ? b.route.filter((p) => Array.isArray(p) && p.length >= 2 && p.every(Number.isFinite)) : [];
     const len = Math.round(Number(b.lengthM));
+    const sec = Array.isArray(b.section) ? b.section.map(Number) : [];
     if (pts.length < 10 || pts.length > 5000 || !(len >= 300 && len <= 8000)) return err('bad route');
-    await env.DB.prepare(`INSERT INTO lc_stages (test, remixer, length_m, route, by, at) VALUES (?, ?, ?, ?, ?, ?)
-      ON CONFLICT (test) DO NOTHING`).bind(b.test, LC.remixer, len,
-      JSON.stringify(pts.map((p) => [Math.round(p[0] * 10) / 10, Math.round(p[1] * 10) / 10])), me.steam_id, now).run();
-    const s = await env.DB.prepare('SELECT length_m FROM lc_stages WHERE test = ?').bind(b.test).first();
-    return json({ ok: true, lengthM: s.length_m });
+    if (sec.length !== 2 || !(sec[0] >= 0 && sec[1] > sec[0] + 50 && sec[1] <= len)) return err('bad section');
+    await env.DB.prepare(`INSERT INTO lc_stages (test, remixer, length_m, route, section_from, section_to, by, at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (test) DO NOTHING`).bind(b.test, LC.remixer, len,
+      JSON.stringify(pts.map((p) => [Math.round(p[0] * 10) / 10, Math.round(p[1] * 10) / 10])),
+      Math.round(sec[0] * 10) / 10, Math.round(sec[1] * 10) / 10, me.steam_id, now).run();
+    const s = await env.DB.prepare('SELECT length_m, section_from, section_to FROM lc_stages WHERE test = ?').bind(b.test).first();
+    return json({ ok: true, lengthM: s.length_m, section: [s.section_from, s.section_to] });
   }
   if (path === '/api/licences/runs') return submit(req, env, me, now, deps);
   return err('not found', 404);

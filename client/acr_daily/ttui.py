@@ -49,7 +49,7 @@ def _c():
 
 from .copilot import CP_SLOT, is_cp  # noqa: E402  (COPILOT's crew stage: in tt under CP_SLOT, never a time trial's)
 from .hardcore import HC_SLOT, is_hc  # noqa: E402  (REMIX's stage: in tt under HC_SLOT, never a time trial's)
-from .licences import LC_SLOT, is_lc  # noqa: E402  (a licence test's stage: in tt under LC_SLOT, never a time trial's)
+from .licences import LC_SLOT, is_lc, stretch  # noqa: E402  (a licence test's stage: in tt under LC_SLOT, never a time trial's)
 
 # The stages kept in tt that are no time trial's: one go each, sent to their own board by their owner (crew_for):
 # COPILOT's crew stage, REMIX's.
@@ -981,6 +981,10 @@ class TimeTrialUI:
                 line, lc = (_('CODRIVER · %d%%') if slot == CP_SLOT else _('REMIX · %d%%') if slot == HC_SLOT
                             else _('LICENCE TEST · %d%%') if slot == LC_SLOT
                             else _('Time trial · %d%%')) % round(j.progress * 100), c.SOFT
+                where = stretch(t.get('ch'), j.progress) if slot == LC_SLOT else None
+                if where:
+                    line, lc = {'run-up': (_('RUN-UP · NOT TIMED'), c.SOFT), 'timed': (_('TIMED SECTION'), c.GOOD),
+                                'run-out': (_('RUN-OUT · SECTION DONE'), c.SOFT)}[where]
             if not t.get('counts', True):
                 line, lc = _('NOT ENTERED · this run does not count'), c.BAD
             elif t.get('changed'):

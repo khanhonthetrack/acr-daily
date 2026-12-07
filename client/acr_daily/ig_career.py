@@ -1,17 +1,26 @@
 """CAREER in the game (the user, 7 Dec 2026: "Create a career page, put on the top strip of the game. Put a page called
-licences"): LICENCES, the five licences (Rookie to World: server src/licences.js), each a list of short tests; a test
-picked shows what it teaches (its objective, a few lines on how), its stage, car and conditions, its medal times, my
-best, DRIVE (licences.py: the stage made on this PC by ACR Remixer, then the game on it) and its board."""
+licences"): LICENCES, the five licences (Rookie to World: server src/licences.js), each a set of short tests (15 to 30
+seconds: one thing to learn each).
+
+The look (the user, 7 Dec 2026: "take inspiration from trackmania menu (or speedfest stadium menu with black white
+etc)"): black and white, hard edges, big numbers. The five licences as blocks across the top (the one picked white),
+under them the tests as numbered tiles, a column per country, each with its medal slots (bronze, silver, gold, filled as
+won); the test picked in white, its sheet beside: what it teaches, the stage, the medal times, my best, DRIVE
+(licences.py: the stage made on this PC by ACR Remixer, then the game on it) and its board."""
 from . import photos
 from .i18n import _
-from .ingamekit import (ACC_TEXT, banner, FG2, GOOD, LINE2, MUTED, PAGE_W, PANEL, PANEL2, SOFT, WHITE, board, box, btn, chip, col,
+from .ingamekit import (banner, BG, FG2, GOOD, LINE2, MUTED, PAGE_W, PANEL, PANEL2, SOFT, WHITE, board, box, btn, chip, col,
                         conditions, empty, kicker, picture, primary, row, size, sp, stack, tab_id, tabs, txt)
 from .licences import _fmt, medal_name
 
 TAB = 'career'
 SUBS = (('licences', _('LICENCES')),)
-LIST_W = 620
 MEDAL_BG = {'gold': 'FFD60A', 'silver': 'C9CED6', 'bronze': 'C8814A'}
+RANK = {'bronze': 1, 'silver': 2, 'gold': 3}
+TILE_W, TILE_H, GAP = 136, 112, 10
+GRID_W = 5 * TILE_W + 4 * GAP          # (five countries across)
+LIC_GAP = 10
+BLACK = '000000'
 
 
 def _lc(ig):
@@ -34,8 +43,71 @@ def _medal_chip(m, **o):
     return chip(medal_name(m), fg='111111', bg=MEDAL_BG.get(m, FG2), **o)
 
 
+def _slots(medal, w=16, h=8, gap=4):
+    """The medal slots under a tile's number: bronze, silver, gold; each filled in its colour once won."""
+    got = RANK.get(medal or '', 0)
+    cells = []
+    for i, k in enumerate(('bronze', 'silver', 'gold')):
+        cell = box(None, bg=MEDAL_BG[k]) if got > i else box(None, bg='-', ol=LINE2, olw=1)
+        cells.append(size(cell, w=w, h=h, pad=[0 if i == 0 else gap, 0, 0, 0]))
+    return row(*cells)
+
+
+def _licence_block(x, on):
+    """A licence across the top: its letter big, its name, how far (the one picked: white on black's reverse)."""
+    fg, dim = (BG, '52525B') if on else (WHITE, MUTED)
+    if x.get('earned'):
+        state = _('EARNED · ALL GOLD') if x.get('gold') else _('EARNED')
+    elif x.get('comingSoon'):
+        state = _('SOON')
+    elif not x.get('open'):
+        state = _('LOCKED')
+    else:
+        state = '%d / %d' % (x.get('passed') or 0, x.get('total') or 0)
+    total = x.get('total') or 0
+    f = (x.get('passed') or 0) / total if total else 0
+    w = (PAGE_W - 4 * LIC_GAP) // 5
+    bar = row(size(box(None, bg=GOOD if x.get('earned') else (BG if on else WHITE)), w=max(1, round((w - 36) * f)), h=4),
+              sp(fill=1), pad=[0, 8, 0, 0]) if f else sp(h=12)
+    inner = col(row(txt((x.get('name') or '?')[:1].upper(), 46, 'bold', fg),
+                    col(txt((x.get('name') or '').upper(), 22, 'bold', fg, sp=80),
+                        txt(state, 14, 'bold', GOOD if x.get('earned') and not on else dim, sp=100), pad=[14, 4, 0, 0]),
+                    sp(fill=1), va='c'),
+                bar)
+    return size(btn(tab_id(TAB, 'lic', x['id']), c=inner, bg=WHITE if on else BLACK, hov=WHITE if on else PANEL2,
+                    ol=None if on else LINE2, p=[18, 8, 18, 10], al='f'), w=w)
+
+
+def _tile(t, on, open_):
+    me = t.get('me') or {}
+    fg = BG if on else (WHITE if open_ else MUTED)
+    inner = col(row(txt('%02d' % (t.get('no') or 0), 40, 'bold', fg), sp(fill=1),
+                    txt((t.get('rally') or '')[:3].upper(), 13, 'bold', '52525B' if on else MUTED, sp=80), va='t'),
+                txt((t.get('title') or '').upper(), 13, 'bold', '3F3F46' if on else FG2, sp=40, wrap=True),
+                sp(h=1, fill=1),
+                _slots(me.get('medal')))
+    return size(btn(tab_id(TAB, 'test', t['test']), c=inner, bg=WHITE if on else BLACK, hov=WHITE if on else PANEL2,
+                    ol=None if on else LINE2, p=[12, 6, 12, 10], al='f', va='f'), w=TILE_W, h=TILE_H)
+
+
+def _grid(tests, pick, open_):
+    """The tests as tiles: a column per country (three each), its name over it."""
+    cols, seen = [], []
+    for t in tests:
+        r = t.get('rally') or ''
+        if r not in seen:
+            seen.append(r)
+    for i, r in enumerate(seen):
+        mine = [t for t in tests if (t.get('rally') or '') == r]
+        cells = [txt(r.upper(), 15, 'bold', SOFT, sp=120, pad=[0, 0, 0, 8])]
+        for j, t in enumerate(mine):
+            cells.append(size(_tile(t, t['test'] == pick, open_), w=TILE_W, h=TILE_H, pad=[0, 0 if j == 0 else GAP, 0, 0]))
+        cols.append(size(col(*cells), w=TILE_W, pad=[0 if i == 0 else GAP, 0, 0, 0]))
+    return row(*cols, va='t')
+
+
 def page(ig):
-    a, m = ig.app, _mem(ig)
+    m = _mem(ig)
     lc = _lc(ig)
     head = col(kicker(_('Career')), sp(h=6), tabs(tab_id(TAB, 'sub'), SUBS, m.get('sub', 'licences')), pad=[0, 0, 0, 14])
     if lc is None:
@@ -50,81 +122,85 @@ def page(ig):
         sel = next((x['id'] for x in lics if x.get('open') and not x.get('earned')), lics[0]['id'] if lics else None)
         m['lic'] = sel
     lic = next((x for x in lics if x['id'] == sel), None)
-    items = []
-    for x in lics:
-        label = x['name'].upper()
-        if x.get('earned'):
-            label += '  · ' + _('EARNED')
-        elif x.get('comingSoon'):
-            label += '  · ' + _('SOON')
-        elif x.get('total'):
-            label += '  %d/%d' % (x.get('passed') or 0, x['total'])
-        items.append((x['id'], label))
-    top = col(tabs(tab_id(TAB, 'lic'), items, sel), txt(lic.get('about') or '', 17, 'medium', FG2, wrap=True, pad=[0, 12, 0, 0]),
-              pad=[0, 0, 0, 16])
+    blocks = row(*[size(_licence_block(x, x['id'] == sel), pad=[0 if i == 0 else LIC_GAP, 0, 0, 0])
+                   for i, x in enumerate(lics)])
+    about = txt(lic.get('about') or '', 17, 'medium', FG2, wrap=True, pad=[0, 14, 0, 18])
     if lic.get('comingSoon'):
-        return col(head, top, empty(_('Its tests are coming soon.')))
+        return col(head, blocks, about, box(txt(_('ITS TESTS ARE COMING SOON.'), 22, 'bold', MUTED, sp=100),
+                                            bg=BLACK, ol=LINE2, p=[24, 30, 24, 30]))
     tests = lic.get('tests') or []
     pick = m.get('test')
     if not any(t['test'] == pick for t in tests):
         pick = next((t['test'] for t in tests if not (t.get('me') or {}).get('medal')), tests[0]['test'])
         m['test'] = pick
+    open_ = bool(lic.get('open') or lic.get('earned'))
     progress = (_('EARNED · ALL GOLD') if lic.get('gold') else _('EARNED')) if lic.get('earned') else \
         _('%d OF %d PASSED · %d GOLD') % (lic.get('passed') or 0, lic.get('total') or 0, lic.get('golds') or 0)
-    if not lic.get('open') and not lic.get('earned'):
+    if not open_:
         progress += ' · ' + _('OPENS ONCE THE LICENCE BEFORE IT IS EARNED')
-    lst = [kicker(progress, fg=GOOD if lic.get('earned') else MUTED, pad=[0, 0, 0, 8])]
-    for t in tests:
-        here = t['test'] == pick
-        me = t.get('me') or {}
-        inner = row(size(txt(t.get('code') or '', 20, 'bold', ACC_TEXT if here else MUTED), w=56),
-                    col(txt((t.get('focus') or '').upper(), 13, 'bold', MUTED, sp=80),
-                        txt(t.get('title') or '', 19, 'bold', WHITE if here else SOFT), fill=1),
-                    _medal_chip(me.get('medal'), va='c'), va='c')
-        lst.append(btn(tab_id(TAB, 'test', t['test']), c=inner, bg=PANEL2 if here else PANEL, hov=PANEL2, p=[14, 8, 14, 8],
-                       ol=LINE2 if here else None, al='f', pad=[0, 0 if len(lst) == 1 else 4, 0, 0]))
-    left = size(col(*lst), w=LIST_W)
+    left = size(col(kicker(progress, fg=GOOD if lic.get('earned') else MUTED, pad=[0, 0, 0, 12]), _grid(tests, pick, open_),
+                    txt(_('Bronze or better on every test earns the licence. Each test is short: only the section after '
+                          'the run-up is timed, and a run with a respawn does not count.'),
+                        15, 'medium', MUTED, wrap=True, pad=[0, 16, 0, 0])), w=GRID_W)
     t = next(x for x in tests if x['test'] == pick)
-    return col(head, top, row(left, sp(26), _detail(ig, t, bool(lic.get('open') or lic.get('earned'))), va='t'))
+    return col(head, blocks, about, row(left, sp(26), _detail(ig, t, open_), va='t'))
+
+
+def _stat(label, value, **o):
+    return col(kicker(label), txt(value or '–', 19, 'bold', WHITE, wrap=True), **o)
 
 
 def _detail(ig, t, open_):
     a = ig.app
     lc = _lc(ig)
-    w = PAGE_W - LIST_W - 26
-    pic = picture(photos.for_rally(t.get('rally')) or 'tt', w, 220)
-    photo = banner(None, w, 220, pic) if pic else size(box(None, bg=PANEL2), w=w, h=220)
-    over = col(row(chip(' · '.join(x for x in (t.get('code'), (t.get('rally') or '').upper()) if x)), sp(fill=1)),
+    w = PAGE_W - GRID_W - 26
+    pic = picture(photos.for_rally(t.get('rally')) or 'tt', w, 200)
+    photo = banner(None, w, 200, pic) if pic else size(box(None, bg=PANEL2), w=w, h=200)
+    over = col(row(box(txt('%02d' % (t.get('no') or 0), 30, 'bold', BG), bg=WHITE, p=[12, 0, 12, 0]),
+                   txt((t.get('focus') or '').upper(), 16, 'bold', WHITE, sp=120, sh=True, pad=[14, 0, 0, 0]),
+                   sp(fill=1), va='c'),
                sp(h=1, fill=1),
-               txt((t.get('focus') or '').upper(), 15, 'bold', SOFT, sp=100, sh=True),
-               txt((t.get('title') or '').upper(), 34, 'bold', WHITE, sh=True, wrap=True),
-               pad=[22, 16, 22, 14], al='f', va='f')
+               txt((t.get('title') or '').upper(), 44, 'bold', WHITE, sh=True, wrap=True),
+               pad=[22, 16, 22, 12], al='f', va='f')
     me = t.get('me') or {}
     med = t.get('medals')
-    medals = row(*[col(kicker(medal_name(k), fg=MEDAL_BG[k]), txt(_fmt(med[k]) if med else '–', 22, 'bold', WHITE),
-                       pad=[0 if k == 'gold' else 28, 0, 0, 0]) for k in ('gold', 'silver', 'bronze')],
-                 sp(fill=1),
-                 col(kicker(_('Your best')), row(txt(_fmt(me.get('bestMs')) if me else '–', 22, 'bold', WHITE),
-                                                 _medal_chip(me.get('medal'), pad=[10, 0, 0, 0], va='c'))))
+    sec = t.get('section')
+    timed = ('%d m' % round(sec[1] - sec[0])) if sec else ('~%d m' % t['sectionM'] if t.get('sectionM') else '')
+    stats = row(_stat(_('Car'), t.get('car'), fill=2),
+                _stat(_('Conditions'), conditions(t), fill=2, pad=[20, 0, 0, 0]),
+                _stat(_('Stage'), t.get('stageName'), fill=2, pad=[20, 0, 0, 0]),
+                _stat(_('Timed section'), timed, fill=1, pad=[20, 0, 0, 0]), va='t')
+    targets = []
+    for k in ('gold', 'silver', 'bronze'):
+        got = RANK.get(me.get('medal') or '', 0) >= RANK[k]
+        targets.append(size(box(col(row(size(box(None, bg=MEDAL_BG[k]), w=12, h=12), kicker(medal_name(k), fg=SOFT, pad=[8, 0, 0, 0]),
+                                         va='c'),
+                                     txt(_fmt(med[k]) if med else '–', 28, 'bold', WHITE)),
+                                 bg=BLACK, ol=MEDAL_BG[k] if got else LINE2, olw=2 if got else 1, p=[16, 10, 16, 10]),
+                             fill=1, pad=[0 if k == 'gold' else 10, 0, 0, 0]))
+    best = box(col(kicker(_('Your best'), fg='52525B'),
+                   row(txt(_fmt(me.get('bestMs')) if me else '–', 28, 'bold', BG), _medal_chip(me.get('medal'), pad=[10, 0, 0, 0], va='c'),
+                       va='c')),
+               bg=WHITE, p=[16, 10, 16, 10])
+    medals = row(*targets, size(best, fill=1, pad=[10, 0, 0, 0]))
     status = lc.status() if lc is not None and lc.test == t['test'] else ''
     last = (lc.last.get(t['test']) if lc is not None else None) or ''
     drive = primary(tab_id(TAB, 'drive', t['test']), _('DRIVE  ›')) if open_ else \
         txt(_('Earn the licence before it first.'), 17, 'semi', MUTED)
-    info = col(txt(t.get('objective') or '', 20, 'semi', WHITE, wrap=True),
+    info = col(kicker(_('Objective')),
+               txt(t.get('objective') or '', 22, 'semi', WHITE, wrap=True, pad=[0, 4, 0, 0]),
                txt(t.get('learn') or '', 17, 'medium', FG2, wrap=True, pad=[0, 10, 0, 0]),
-               txt('%s · %s · %s' % (t.get('stageName') or '', t.get('car') or '', conditions(t)), 16, 'semi', SOFT, wrap=True,
-                   pad=[0, 14, 0, 0]),
-               txt(_('Pace notes: %s') % (t.get('notes') or ''), 15, 'medium', MUTED, wrap=True, pad=[0, 4, 0, 0]),
-               box(medals, bg=PANEL2, p=[18, 12, 18, 12], pad=[0, 16, 0, 0]),
-               row(drive, sp(16), txt(status or last, 17, 'semi', ACC_TEXT if status else SOFT, fill=1, wrap=True), va='c',
+               box(stats, bg='-', ol=LINE2, p=[16, 10, 16, 12], pad=[0, 16, 0, 0]),
+               txt(_('PACE NOTES  ') + (t.get('notes') or ''), 15, 'bold', MUTED, sp=60, wrap=True, pad=[0, 10, 0, 0]),
+               size(medals, pad=[0, 14, 0, 0]),
+               row(drive, sp(16), txt(status or last, 17, 'semi', WHITE if status else SOFT, fill=1, wrap=True), va='c',
                    pad=[0, 16, 0, 0]),
                txt(_('The first DRIVE makes the stage on this PC with ACR Remixer (a minute or two) and restarts the game '
-                     'with it. Medals: gold, silver (+10 %), bronze (+25 %); bronze on every test earns the licence.'),
-                   14, 'medium', MUTED, wrap=True, pad=[0, 12, 0, 0]),
+                     'with it. Silver is gold +10 %, bronze +25 %.'), 14, 'medium', MUTED, wrap=True, pad=[0, 12, 0, 0]),
                pad=[22, 16, 22, 18])
     b = lc.board(t['test']) if lc is not None else None
     sheet = board(b, a.s.get('steamId'), rows=8, title=_('Leaderboard'), sid='career:board')
-    return col(stack(photo, over), box(info, bg=PANEL), box(sheet, bg=PANEL2, p=[22, 16, 22, 18]), fill=1)
+    return col(stack(photo, over), box(info, bg=BLACK, ol=LINE2), box(sheet, bg=PANEL, p=[22, 16, 22, 18]), fill=1)
 
 
 def click(ig, action, arg):
@@ -142,6 +218,7 @@ def click(ig, action, arg):
             return
         from . import ingamedrive
         words = [_('%s · %s: %s · %s · %s.') % (t.get('code'), t.get('title'), t.get('stageName'), t.get('car'), conditions(t)),
+                 _('Only the section after the run-up is timed; a respawn does not count.'),
                  _('Its stage is made on this PC by ACR Remixer the first time (a minute or two), then the game restarts '
                    'with it in.') if not ingamedrive.ready(ig.app) else
                  _('If its stage is not in the running game yet, the game restarts with it in.')]

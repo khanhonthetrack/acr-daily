@@ -558,9 +558,11 @@ class Api:
         """{test, medals, entries: [{rank, steamId, name, totalMs, gapMs, medal, runs...}], drivers}."""
         return self._req('GET', '/api/licences/board?test=' + str(test), auth=True, timeout=8)
 
-    def licences_route(self, test, route, length_m):
-        """The test's stage as made here: its centre line and length (the first app's stays). -> {lengthM}."""
-        return self._req('POST', '/api/licences/route', {'test': test, 'route': route, 'lengthM': length_m}, auth=True, timeout=15)
+    def licences_route(self, test, route, length_m, section=None):
+        """The test's stage as made here: its centre line, length and timed section [from, to] (m along it; the first
+        app's stays). -> {lengthM, section}."""
+        return self._req('POST', '/api/licences/route', {'test': test, 'route': route, 'lengthM': length_m, 'section': section},
+                         auth=True, timeout=15)
 
     def licences_run(self, result):
         return self._req('POST', '/api/licences/runs', dict(result, appVersion=__version__), auth=True, timeout=15)

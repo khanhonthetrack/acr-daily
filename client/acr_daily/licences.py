@@ -6,7 +6,9 @@ one of the game's stages. The same notes make the same stage on every PC.
 DRIVE on a test (the in-game CAREER tab, ig_career.py):
   1. ACR Remixer (fetched once, remix.fetch) makes the test's stage in the app's folder (a minute or two; the game may
      run), the first time only;
-  2. its centre line and length go to the server (the first app's stays: the medal times follow from the length);
+  2. its centre line, length and timed section go to the server (the first app's stays). Each test is short (15 to 30
+     seconds, the user 7 Dec 2026: "one turn, one U turn"): only the road written as notes is timed, the section
+     between the level's own start piece (an untimed run-up) and its finish piece (the run-out); medal times are fixed;
   3. the game is closed, the stage put into it (the game reads its mods as it starts), and started again on a one-stage
      Rally Weekend on it with the test's car and conditions; with the stage already in the running game, DRIVE sets it
      up in the game straight away (ingamedrive.py);
@@ -24,12 +26,14 @@ REFRESH_S = 60.0
 MEDAL_NAMES = {'gold': 'GOLD', 'silver': 'SILVER', 'bronze': 'BRONZE'}
 
 
-def medal_times(gold_kmh, length_m, silver=1.10, bronze=1.25):
-    """The medal times (ms) for a stage of length_m at gold's average speed (as the server's licences.js medalTimes)."""
-    if not gold_kmh or not length_m:
+def stretch(ch, progress):
+    """Where on a test's stage the car is: 'run-up' (before the timed section), 'timed' or 'run-out' (after it); None
+    without a section."""
+    sec, length = (ch or {}).get('section'), (ch or {}).get('lengthM')
+    if not sec or not length:
         return None
-    gold = round(length_m / (gold_kmh / 3.6) * 1000 / 100) * 100
-    return {'gold': gold, 'silver': round(gold * silver / 100) * 100, 'bronze': round(gold * bronze / 100) * 100}
+    at = (progress or 0) * length
+    return 'run-up' if at < sec[0] else 'timed' if at <= sec[1] else 'run-out'
 
 
 def is_lc(cid):
@@ -145,18 +149,19 @@ class Licences:
             self.phase = 'building'
             remix.build(rx, game, cmd, prog)
             pts, length = remix.route(rx['name'])
+            sec = remix.section(rx['name'])
         except remix.RemixError as e:
             a.root.after(0, self._failed, _("The stage couldn't be made on this PC: %s") % e.detail)
             return
-        try:                                         # (its length: the medal times follow from it; the first app's stays)
-            r = a.api.licences_route(self.test, pts, round(length))
-            if r and r.get('lengthM') and not ch.get('medals'):
-                ch['medals'] = medal_times(ch.get('goldKmh'), r['lengthM'])
-                self._at = -1e9                      # (the licences fetched again: the medal times now known)
+        try:                                         # (its length and timed section; the first app's stays)
+            r = a.api.licences_route(self.test, pts, round(length), sec)
+            if r and r.get('section'):
+                sec = r['section']
+            self._at = -1e9
         except Exception:
             pass
         shown = remix.display(rx['name']) or ch.get('stageName')
-        ch.update(route=pts, lengthM=round(length), anchorStart=True, menuName=shown,
+        ch.update(route=pts, lengthM=round(length), section=sec, anchorStart=True, menuName=shown,
                   track=('%s %s' % (ch.get('rally') or '', shown)).strip())
         a.root.after(0, self._to_game, game, cmd)
 
@@ -216,12 +221,13 @@ class Licences:
     def start_alert(self):
         ch = self.ch or {}
         return ('%s · %s' % (ch.get('code') or NAME, (ch.get('title') or '').upper()),
-                (ch.get('objective') or '', self._medal_line()), 'info')
+                (ch.get('objective') or '', _('Only the section after the run-up is timed. Keep it clean: a respawn does '
+                                              'not count.'), self._medal_line()), 'info')
 
     def _medal_line(self):
         m = (self.ch or {}).get('medals')
         if not m:
-            return _('Medal times once the stage has been driven once.')
+            return ''
         return _('Gold %s · Silver %s · Bronze %s') % (_fmt(m['gold']), _fmt(m['silver']), _fmt(m['bronze']))
 
     def armed_line(self):
@@ -249,9 +255,14 @@ class Licences:
             try:
                 r = a.api.licences_run(result)
                 med = r.get('medal')
-                said = (medal_name(med) + ' · ' if med else '') + (_('P%s OF %s') % (r.get('rank'), r.get('drivers')))
-                text = '%s: %s' % ((self.ch or {}).get('code') or NAME,
-                                   (_('%s medal!') % medal_name(med) if med else _('No medal this time.')))
+                code = (self.ch or {}).get('code') or NAME
+                if r.get('counted') is False:
+                    a.root.after(0, self._said, _('%s: a respawn: not counted. DRIVE again for a clean run.') % code,
+                                 _('NOT COUNTED'))
+                    return
+                said = _fmt(r.get('totalMs')) + ' · ' + (medal_name(med) + ' · ' if med else '') + \
+                    (_('P%s OF %s') % (r.get('rank'), r.get('drivers')))
+                text = '%s: %s' % (code, (_('%s medal!') % medal_name(med) if med else _('No medal this time.')))
                 text += ' ' + (_('New best: %s.') % _fmt(r.get('totalMs')) if r.get('best') else
                                _('Your best stays %s.') % _fmt(r.get('bestMs')))
                 if not med and r.get('medals'):

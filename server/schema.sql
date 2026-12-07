@@ -1386,12 +1386,14 @@ CREATE TABLE IF NOT EXISTS voted_stages (
   created  INTEGER NOT NULL
 );
 -- CAREER > LICENCES (src/licences.js): each test's stage as the first app made it (its centre line and length: the
--- medal times follow from it), and each driver's best run on each test.
+-- section is timed on it), and each driver's best run on each test.
 CREATE TABLE IF NOT EXISTS lc_stages (
   test     TEXT PRIMARY KEY,              -- 'rookie-03'
   remixer  TEXT NOT NULL,                 -- the ACR Remixer version it was made with
   length_m INTEGER NOT NULL,
   route    TEXT NOT NULL,                 -- JSON [[x, z]...]: the stage's centre line, every ~10 m
+  section_from REAL,                      -- the timed section (the road written as notes), m along the route
+  section_to   REAL,
   by       TEXT,                          -- the Steam id of the app that sent it
   at       INTEGER NOT NULL
 );
