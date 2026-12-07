@@ -53,14 +53,14 @@ QUIZ_W, QUIZ_TOP = 860, 150             # the post-race interview over the stage
 # (championships, 1V1s, cups), WATCH (everyone on a stage now), COMMUNITY)
 TABS = (('home', _('HOME')), ('events', _('EVENTS'))) + (
     (('live', _('MULTIPLAYER')),) if liverally.ON else ()) + (
-    ('comp', _('ONLINE RALLIES')), ('watch', _('WATCH')), ('community', _('COMMUNITY')),
+    ('comp', _('ONLINE RALLIES')), ('career', _('CAREER')), ('watch', _('WATCH')), ('community', _('COMMUNITY')),
     ('inbox', _('INBOX')), ('profile', _('PROFILE')), ('settings', _('SETTINGS')))
 # each tab's page (ig_<name>.py); 'daily' and 'tt' are EVENTS' sub-tabs, each its own page still
 PAGES = {'home': 'ig_home', 'events': 'ig_events', 'daily': 'ig_daily', 'tt': 'ig_tt', 'copilot': 'ig_copilot', 'casual': 'ig_casual',
          'live': 'ig_ranked', 'comp': 'ig_comp', 'watch': 'ig_watchlist', 'interviews': 'ig_interviews',
          'watchtabs': 'ig_watchtabs', 'community': 'ig_community', 'inbox': 'ig_inbox',
          'profile': 'ig_profile', 'settings': 'ig_settings', 'replay': 'ig_replay',
-         'prep': 'ig_prep'}                 # (DRIVE's set-up screen: no tab of its own)
+         'prep': 'ig_prep', 'career': 'ig_career'}                 # (DRIVE's set-up screen: no tab of its own)
 EVENT_SUBS = ('daily', 'tt', 'copilot')
 # WATCH's sub-tabs (the user, 4 Dec 2026: "Inside Watch you can have three tabs. One is LIVE. Next is REPLAY (instead of
 # having 2 separate pages). The third one can be interviews"): ig_watchtabs.py; 'watch' itself is LIVE's page
@@ -268,6 +268,9 @@ class InGameApp:
         if getattr(app, 'hardcore', None) is None:   # REMIX, the hardcore daily (hardcore.py, ig_daily.py's 3rd card)
             from .hardcore import Hardcore
             app.hardcore = Hardcore(app)
+        if getattr(app, 'licences', None) is None:   # CAREER > LICENCES (licences.py, ig_career.py)
+            from .licences import Licences
+            app.licences = Licences(app)
 
     # ---- what a page has to hand
     def mem(self, tab):

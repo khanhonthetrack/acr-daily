@@ -75,6 +75,16 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
+    // CAREER > LICENCES (src/licences.js, client licences.py / ig_career.py): the five licences, Rookie's 15 tests.
+    version: '0.2.12', date: '2026-12-07', title: N_("CAREER: licences, from Rookie to World"), photo: 'remix',
+    changes: [
+      NEW(N_("CAREER, a new tab at the top: LICENCES. Five licences, Rookie to World, each a set of short tests that teach one thing.")),
+      NEW(N_("Rookie: 15 tests in Wales, Greece, Alsace, Sweden and Monte Carlo: braking, pace notes, hairpins, crests, rhythm, snow, rain.")),
+      NEW(N_("Each test's stage is made on your PC by ACR Remixer from a road written as pace notes. Gold, silver and bronze times, and a leaderboard for every test.")),
+      NOTE(N_("Bronze or better on every test earns the licence. Club, National, Continental and World: tests to come.")),
+    ],
+  },
+  {
     // since 0.2.10 (db93edcd..): championship live rounds (011b2df2), CUSTOM car choice (cca74131), credit chips (730380f6),
     // replays' 5 minutes (2b62e4ba), rating from the dailies (7207c6dd), teams without a limit (df08febd).
     version: '0.2.11', date: '2026-12-06', title: N_("Live championship rounds, your car in CUSTOM"), photo: 'leagues',

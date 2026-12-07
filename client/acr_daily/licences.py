@@ -1,0 +1,292 @@
+"""CAREER > LICENCES (server src/licences.js; the user, 7 Dec 2026): five licences, Rookie to World, each a set of short
+tests, every test one thing to learn with its own car, conditions and a short stage made for it: a road written as pace
+notes, which ACR Remixer (remix.py, from 0.4.5: build --pacenotes) makes on this PC between the start and the finish of
+one of the game's stages. The same notes make the same stage on every PC.
+
+DRIVE on a test (the in-game CAREER tab, ig_career.py):
+  1. ACR Remixer (fetched once, remix.fetch) makes the test's stage in the app's folder (a minute or two; the game may
+     run), the first time only;
+  2. its centre line and length go to the server (the first app's stays: the medal times follow from the length);
+  3. the game is closed, the stage put into it (the game reads its mods as it starts), and started again on a one-stage
+     Rally Weekend on it with the test's car and conditions; with the stage already in the running game, DRIVE sets it
+     up in the game straight away (ingamedrive.py);
+  4. the run is judged as a time trial stage's (the app's tt under LC_SLOT, never shown as a time trial) and sent to
+     /api/licences/runs once the game's official time is in. Drive it again as often as you like: the best stays.
+"""
+import threading
+import time
+
+from .i18n import _
+
+LC_SLOT = 93                     # a licence test's stage in the app's tt (ttui.py: never shown as a time trial's)
+NAME = 'LICENCE'
+REFRESH_S = 60.0
+MEDAL_NAMES = {'gold': 'GOLD', 'silver': 'SILVER', 'bronze': 'BRONZE'}
+
+
+def medal_times(gold_kmh, length_m, silver=1.10, bronze=1.25):
+    """The medal times (ms) for a stage of length_m at gold's average speed (as the server's licences.js medalTimes)."""
+    if not gold_kmh or not length_m:
+        return None
+    gold = round(length_m / (gold_kmh / 3.6) * 1000 / 100) * 100
+    return {'gold': gold, 'silver': round(gold * silver / 100) * 100, 'bronze': round(gold * bronze / 100) * 100}
+
+
+def is_lc(cid):
+    return str(cid or '').startswith('lc:')
+
+
+def medal_name(m):
+    return {'gold': _('GOLD'), 'silver': _('SILVER'), 'bronze': _('BRONZE')}.get(m, '')
+
+
+class Licences:
+    SLOT = LC_SLOT
+
+    def __init__(self, app):
+        self.app = app
+        self.data = None             # GET /api/licences (None: not in yet)
+        self.boards = {}             # test id -> its board
+        self.ch = None               # the test being driven (its stage made here: route, length)
+        self.test = None
+        self.phase = 'idle'          # idle | fetching | building | installing | driving | failed
+        self.progress = (0.0, '')
+        self.msg = ''
+        self.last = {}               # test id -> my last run's words ('GOLD · P3 OF 12', 'NEW BEST'...)
+        self._at = -1e9
+        self._busy = False
+
+    # ---- the licences
+    def refresh(self, force=False):
+        a = self.app
+        if self._busy or (not force and time.monotonic() - self._at < REFRESH_S) or not a.api.configured:
+            return
+        self._at, self._busy = time.monotonic(), True
+
+        def go():
+            try:
+                d = a.api.licences()
+            except Exception:
+                d = None
+            finally:
+                self._busy = False
+            if d is not None:
+                a.root.after(0, self._take, d)
+        threading.Thread(target=go, daemon=True).start()
+
+    def _take(self, d):
+        self.data = d
+
+    def board(self, test, force=False):
+        """A test's board (fetched in a thread; None until it is in)."""
+        b = self.boards.get(test)
+        if b is not None and not force and time.monotonic() - b.get('_at', 0) < REFRESH_S:
+            return b
+        if not self.boards.get('_busy_' + test):
+            self.boards['_busy_' + test] = True
+
+            def go():
+                try:
+                    r = self.app.api.licences_board(test)
+                    r['_at'] = time.monotonic()
+                    self.boards[test] = r
+                except Exception:
+                    pass
+                finally:
+                    self.boards.pop('_busy_' + test, None)
+            threading.Thread(target=go, daemon=True).start()
+        return b
+
+    def tests(self):
+        return [t for lic in (self.data or {}).get('licences') or [] for t in lic.get('tests') or []]
+
+    def test_of(self, test):
+        return next((t for t in self.tests() if t.get('test') == test), None)
+
+    def busy(self):
+        return self.phase in ('fetching', 'building', 'installing')
+
+    def status(self):
+        if self.phase in ('fetching', 'building'):
+            f, what = self.progress
+            return _('Making the stage · %d%%') % round(f * 100) + (' · ' + what if what else '')
+        if self.phase == 'installing':
+            return _('Putting the stage into the game...')
+        return self.msg if self.phase in ('driving', 'failed') else ''
+
+    # ---- DRIVE
+    def drive(self, test):
+        """A test: its stage made (the first time) and put into the game, the game on it."""
+        a = self.app
+        if self.busy():
+            return
+        ch = self.test_of(test)
+        if not ch:
+            return
+        game = _game()
+        if not game:
+            self.msg, self.phase = _("Assetto Corsa Rally wasn't found on this PC."), 'failed'
+            return
+        self.ch, self.test = dict(ch), test
+        self.phase, self.msg = 'fetching', ''
+        threading.Thread(target=self._make, args=(game,), daemon=True).start()
+
+    def _make(self, game):
+        """(a thread) The remixer fetched and the stage made; then on to the game."""
+        from . import remix
+        a, ch = self.app, self.ch
+        rx = ch['remix']
+
+        def prog(f, what):
+            self.progress = (f, what)
+        try:
+            self.phase = 'fetching'
+            cmd = remix.fetch(rx['version'], prog)
+            self.phase = 'building'
+            remix.build(rx, game, cmd, prog)
+            pts, length = remix.route(rx['name'])
+        except remix.RemixError as e:
+            a.root.after(0, self._failed, _("The stage couldn't be made on this PC: %s") % e.detail)
+            return
+        try:                                         # (its length: the medal times follow from it; the first app's stays)
+            r = a.api.licences_route(self.test, pts, round(length))
+            if r and r.get('lengthM') and not ch.get('medals'):
+                ch['medals'] = medal_times(ch.get('goldKmh'), r['lengthM'])
+                self._at = -1e9                      # (the licences fetched again: the medal times now known)
+        except Exception:
+            pass
+        shown = remix.display(rx['name']) or ch.get('stageName')
+        ch.update(route=pts, lengthM=round(length), anchorStart=True, menuName=shown,
+                  track=('%s %s' % (ch.get('rally') or '', shown)).strip())
+        a.root.after(0, self._to_game, game, cmd)
+
+    def _to_game(self, game, cmd):
+        """The stage made: into the game (closed for it, unless it already runs with it), then the game on it."""
+        from . import remix, saveslot
+        a, rx = self.app, self.ch['remix']
+        self._hold()
+        started = saveslot.game_started_at()
+        put = remix.installed_at(rx['name'])
+        mounted = remix.installed(game, rx['name']) and started is not None and put is not None and started > put
+        if mounted:                                  # (the game runs with it: straight there)
+            self.phase, self.msg = 'driving', _('%s: setting up your test...') % self.ch.get('code')
+            a._tt_drive_go(self.SLOT)
+            return
+
+        def put_in():
+            self.phase = 'installing'
+
+            def go():
+                try:
+                    if not remix.installed(game, rx['name']):
+                        remix.install(rx['name'], game, cmd)
+                    else:
+                        remix.relist(game)
+                        remix.mark_installed(rx['name'])
+                except remix.RemixError as e:
+                    a.root.after(0, self._failed, _("The stage couldn't be put into the game: %s") % e.detail)
+                    return
+                a.root.after(0, launch)
+            threading.Thread(target=go, daemon=True).start()
+
+        def launch():
+            self.phase, self.msg = 'driving', '%s · %s' % (self.ch.get('code'), self.ch.get('objective') or '')
+            a._tt_setup_and_launch(self.SLOT)
+        if saveslot.game_running():
+            self.msg = _('Closing the game: it takes in the new stage as it starts again.')
+            a._close_game_then(NAME, put_in)
+        else:
+            put_in()
+
+    def _hold(self):
+        """The test's stage in the app's tt, under LC_SLOT, judged as a time trial stage's."""
+        from .judge import Judge
+        a = self.app
+        a.tt[self.SLOT] = {'ch': self.ch, 'judge': Judge(self.ch), 'board': self.boards.get(self.test), 'ghost_for': None,
+                           'ghost_name': None, 'ghosts': None, 'ghost_loading': set(), 'licence': True}
+
+    def _failed(self, text):
+        self.phase, self.msg = 'failed', text
+        try:
+            self.app.sub_l.configure(text=text)
+        except Exception:
+            pass
+
+    # ---- on the stage (ttui's hooks for a stage of its own)
+    def start_alert(self):
+        ch = self.ch or {}
+        return ('%s · %s' % (ch.get('code') or NAME, (ch.get('title') or '').upper()),
+                (ch.get('objective') or '', self._medal_line()), 'info')
+
+    def _medal_line(self):
+        m = (self.ch or {}).get('medals')
+        if not m:
+            return _('Medal times once the stage has been driven once.')
+        return _('Gold %s · Silver %s · Bronze %s') % (_fmt(m['gold']), _fmt(m['silver']), _fmt(m['bronze']))
+
+    def armed_line(self):
+        from .ttui import _c
+        m = (self.ch or {}).get('medals')
+        return (_('Gold: %s') % _fmt(m['gold']) if m else (self.ch or {}).get('focus') or _('Good luck!')), _c().SOFT
+
+    def watch_run(self, t, j, evs):
+        return []
+
+    def on_result(self, result):
+        """A run with the game's official result: to the server (finished only). Drive it again any time."""
+        a = self.app
+        test = (self.ch or {}).get('test')
+        if result.get('status') != 'finished':
+            text = _('%s: not sent (%s). DRIVE again for another go.') % ((self.ch or {}).get('code') or NAME,
+                                                                         result.get('reason') or _('DNF'))
+            self._said(text, _('DNF'))
+            return
+        if not a.api.configured or not a.s.get('token'):
+            self._said(_('Sign in with Steam to put your time on the board.'), _('NOT SENT'))
+            return
+
+        def go():
+            try:
+                r = a.api.licences_run(result)
+                med = r.get('medal')
+                said = (medal_name(med) + ' · ' if med else '') + (_('P%s OF %s') % (r.get('rank'), r.get('drivers')))
+                text = '%s: %s' % ((self.ch or {}).get('code') or NAME,
+                                   (_('%s medal!') % medal_name(med) if med else _('No medal this time.')))
+                text += ' ' + (_('New best: %s.') % _fmt(r.get('totalMs')) if r.get('best') else
+                               _('Your best stays %s.') % _fmt(r.get('bestMs')))
+                if not med and r.get('medals'):
+                    text += ' ' + _('Bronze is %s.') % _fmt(r['medals']['bronze'])
+            except Exception as e:
+                text, said = _('Not sent: %s') % e, _('NOT SENT')
+            a.root.after(0, self._said, text, said)
+        threading.Thread(target=go, daemon=True).start()
+
+    def _said(self, text, said):
+        a = self.app
+        t = (getattr(a, 'tt', None) or {}).get(self.SLOT)
+        if t is not None:
+            t['said'] = said
+        if self.test:
+            self.last[self.test] = said
+            self.boards.pop(self.test, None)
+        self.msg, self.phase = text, 'idle'
+        try:
+            a.sub_l.configure(text=text)
+        except Exception:
+            pass
+        self.refresh(force=True)
+
+
+def _game():
+    try:
+        from .modinstall import game_dir
+        return game_dir()
+    except Exception:
+        return None
+
+
+def _fmt(ms):
+    if not ms:
+        return '–'
+    m, s = divmod(ms / 1000.0, 60)
+    return '%d:%04.1f' % (m, s)

@@ -127,6 +127,8 @@ import { hardcoreApi, hardcoreTick } from './hardcore.js';
 import { remixApi } from './remixstages.js';
 import { stageVotesApi } from './stagevotes.js';
 import { remixerPage } from './remixerpage.js';
+import { licencesApi } from './licences.js';
+import { licencesPage } from './licencespage.js';
 import { casualApi, casualPage, casualTick } from './casual.js';
 
 /** 1V1s and cups (the cron, every 5 minutes): challenges expire, matches open and are settled, rounds move on.
@@ -1937,6 +1939,7 @@ async function route(req, env, ctx, L) {
         { json, err, admin: isAdmin(req, env) });
       if (res) return res;
     }
+    if (path === '/career' || path === '/career/licences') return html(inLang(L, () => licencesPage(env)));   // CAREER > LICENCES (src/licences.js)
     if (path === '/remixer') return html(inLang(L, () => remixerPage(env)));   // ACR Remixer: the stages drivers liked (src/remixerpage.js)
     if (path === '/donate') return html(inLang(L, () => donatePage(env)));   // support ACR Daily (src/donatepage.js)
     if (path === '/liveries') return html(inLang(L, () => liveriesPage(env)));   // the drivers' liveries (src/liverypage.js)
@@ -2012,6 +2015,10 @@ async function route(req, env, ctx, L) {
     }
     if (path === '/api/remix') {                         // remixed stages for organizers (src/remixstages.js)
       const res = await remixApi(req, env, path, await playerFrom(req, env), Date.now(), ttDeps(env));
+      if (res) return res;
+    }
+    if (path === '/api/licences' || path.startsWith('/api/licences/')) {   // CAREER > LICENCES (src/licences.js)
+      const res = await licencesApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url), Date.now(), ttDeps(env));
       if (res) return res;
     }
     if (path === '/api/hardcore' || path.startsWith('/api/hardcore/')) {   // REMIX: the hardcore daily (src/hardcore.js)

@@ -548,6 +548,23 @@ class Api:
         """My position on my go's stage, for the website's live map ({challengeId, x, z, progress, totalMs, ...})."""
         return self._req('POST', '/api/hardcore/live', body, auth=True, timeout=6)
 
+    # ---------------------------------------------------------------- CAREER > LICENCES (server src/licences.js)
+    def licences(self):
+        """{licences: [{id, name, about, open, earned, passed, golds, total, tests: [the test's stage (ch) with its
+        title, focus, objective, learn, medals, me]}], remixer}."""
+        return self._req('GET', '/api/licences', auth=True, timeout=8)
+
+    def licences_board(self, test):
+        """{test, medals, entries: [{rank, steamId, name, totalMs, gapMs, medal, runs...}], drivers}."""
+        return self._req('GET', '/api/licences/board?test=' + str(test), auth=True, timeout=8)
+
+    def licences_route(self, test, route, length_m):
+        """The test's stage as made here: its centre line and length (the first app's stays). -> {lengthM}."""
+        return self._req('POST', '/api/licences/route', {'test': test, 'route': route, 'lengthM': length_m}, auth=True, timeout=15)
+
+    def licences_run(self, result):
+        return self._req('POST', '/api/licences/runs', dict(result, appVersion=__version__), auth=True, timeout=15)
+
     # ---------------------------------------------------------------- CASUAL (server src/casual.js)
     def casual(self):
         """Open lobbies and mine: {'on', 'lobbies', 'lobby'}."""

@@ -39,6 +39,9 @@ from . import settings
 VERSIONS = {
     '0.4.3': {'url': 'https://github.com/vale981/acr-remixer/releases/download/v0.4.3/acr-remixer.exe',
               'size': 57019904, 'sha256': '9ee809c4856ff2ad91e954e271dedbcc1432e0cf19f826fc5441317cab0ace15'},
+    # (roads written as pace notes, --pacenotes: CAREER > LICENCES' tests, licences.py)
+    '0.4.5': {'url': 'https://github.com/vale981/acr-remixer/releases/download/v0.4.5/acr-remixer.exe',
+              'size': 64620544, 'sha256': 'd97d8a1fdaf1ed4f3c35483f8b3983ea46b9d4c666164d81b98ae6024cb1d9e7'},
 }
 CREDIT = 'ACR Remixer by hiro98 (vale981) and contributors, GPL-3.0-or-later: github.com/vale981/acr-remixer'
 SETTING = 'remix'                         # (settings.json's, before 3 Dec 2026: read once into STATE, never written)
@@ -215,8 +218,7 @@ def build(remix, game, cmd, progress=None):
     out = os.path.join(work_dir(), 'out')
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(out, exist_ok=True)
-    lines = _run(cmd, ['build', '--level', remix['level'], '--length', str(int(remix['length'])), '--seed',
-                       str(int(remix['seed'])), '--paks', paks(game), '--out', out], progress)
+    lines = _run(cmd, build_args(remix) + ['--paks', paks(game), '--out', out], progress)
     off = next((OFFSET_RE.search(x) for x in lines if OFFSET_RE.search(x)), None)
     made = [d for d in glob.glob(os.path.join(out, '*')) if glob.glob(os.path.join(d, container(name) + '.utoc'))]
     if not made or off is None:
@@ -228,6 +230,14 @@ def build(remix, game, cmd, progress=None):
         json.dump({'offset': [float(off.group(i)) for i in (1, 2, 3)], 'log': lines[-60:]}, f)
     shutil.rmtree(out, ignore_errors=True)
     return dst
+
+
+def build_args(remix):
+    """The remixer's build for a stage: three numbers (level, seed, length: REMIX, an event's remixed stage) or a road
+    written as pace notes between the level's start and finish (notes: a licence test, licences.py; remixer 0.4.5 on)."""
+    if remix.get('notes'):
+        return ['build', '--level', remix['level'], '--pacenotes', ' '.join(str(remix['notes']).split())]
+    return ['build', '--level', remix['level'], '--length', str(int(remix['length'])), '--seed', str(int(remix['seed']))]
 
 
 def display(name):
