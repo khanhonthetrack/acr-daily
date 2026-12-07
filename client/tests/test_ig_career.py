@@ -52,6 +52,11 @@ class Career(unittest.TestCase):
         self.addCleanup(self.p.stop)
 
     def test_the_page_draws(self):
+        for pic in (None, 'C:\\x\\wales-1194x220-f.png'):       # (no Pillow: no picture; with it, a file: 7 Dec 2026)
+            with mock.patch.object(ig_career, 'picture', return_value=pic):
+                self.draws()
+
+    def draws(self):
         ig = Ig()
         node = ig_career.page(ig)
         self.assertEqual(ingamekit.check(node), [])

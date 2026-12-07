@@ -4,7 +4,7 @@ picked shows what it teaches (its objective, a few lines on how), its stage, car
 best, DRIVE (licences.py: the stage made on this PC by ACR Remixer, then the game on it) and its board."""
 from . import photos
 from .i18n import _
-from .ingamekit import (ACC_TEXT, FG2, GOOD, LINE2, MUTED, PAGE_W, PANEL, PANEL2, SOFT, WHITE, board, box, btn, chip, col,
+from .ingamekit import (ACC_TEXT, banner, FG2, GOOD, LINE2, MUTED, PAGE_W, PANEL, PANEL2, SOFT, WHITE, board, box, btn, chip, col,
                         conditions, empty, kicker, picture, primary, row, size, sp, stack, tab_id, tabs, txt)
 from .licences import _fmt, medal_name
 
@@ -92,7 +92,8 @@ def _detail(ig, t, open_):
     a = ig.app
     lc = _lc(ig)
     w = PAGE_W - LIST_W - 26
-    photo = picture(photos.for_rally(t.get('rally')) or 'tt', w, 220)
+    pic = picture(photos.for_rally(t.get('rally')) or 'tt', w, 220)
+    photo = banner(None, w, 220, pic) if pic else size(box(None, bg=PANEL2), w=w, h=220)
     over = col(row(chip(' · '.join(x for x in (t.get('code'), (t.get('rally') or '').upper()) if x)), sp(fill=1)),
                sp(h=1, fill=1),
                txt((t.get('focus') or '').upper(), 15, 'bold', SOFT, sp=100, sh=True),
