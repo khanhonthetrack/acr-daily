@@ -19,6 +19,7 @@
 //              from sandorally.com and never repacked, installed only with Sando's own Stage Manager (it builds the
 //              game's stage list from the player's own game files). The app downloads the official zip (`download`: its
 //              address, size and SHA-256 as sandorally.com publishes them), unpacks it and opens the manager.
+//              A car comes the same way (kind 'car': JJ SimLab's Evo VIII, below): its maker's installer puts it in.
 //   'link'     stages a tool makes on the player's PC: Stage-Exporter (Faviogames) converts WRC Generations' stages
 //              from the player's own copy of that game. Only a link: nothing is downloaded from here, and no pack of
 //              converted WRC Generations stages is offered (they are that game's, for its owners to make themselves).
@@ -71,6 +72,46 @@ const SANDO_CHILE_BIOBIO = {
   credits: 'By Diego Sandoval & Sando Rally. Map data (c) OpenStreetMap contributors (ODbL); elevation: Copernicus '
     + 'GLO-30 ((c) DLR, Airbus), SRTM (USGS); land cover (c) ESA WorldCover 2021 (CC BY 4.0); textures CC0 from Poly '
     + 'Haven by Rob Tuytel, Charlotte Baglioni, Amal Kumar, Dario Barresi and Greg Zaal. Full notices in the download.',
+};
+
+// JJ SimLab's Mitsubishi Evo VIII (github.com/JJSimLab/Mitsubishi-Evo-VIII-ACR), the first
+// community car (the user, 7 Dec 2026, test builds). Its maker ships it with its own installer, which backs up the
+// player's saves, settings and other mods before it changes anything, refuses to install over his full Rally
+// Collection, and takes the car out again ("Use original cars"): so, like Sando's stages, the app downloads the
+// official release zip from GitHub (checked by size and SHA-256), unpacks it and opens that installer; it never
+// repacks his files. The car is found in the game by its package (`carFiles`, in Paks, as his CONTENTS.json lists
+// it). Offline practice only, as its notes say: the dailies, leagues and CAREER use the game's own cars.
+const JJSIMLAB_EVO8 = {
+  id: 'jjsimlab-evo8',
+  kind: 'car',
+  testOnly: true,
+  install: 'manager',
+  managerName: "JJ SimLab's Evo 8 installer",
+  tool: "JJ SimLab's Evo 8 installer",
+  name: 'Mitsubishi Lancer Evolution VIII',
+  subtitle: 'JJ SimLab · Evo VIII full build · ADVAN/PIAA Cyprus 2005 #34 · offline practice',
+  description: 'A free custom Evo VIII: its own engine, gearbox and suspension setup, cameras, rally wheels and '
+    + 'sound, in the red-and-black ADVAN/PIAA livery. ACR Daily downloads the official release from GitHub and opens '
+    + "JJ SimLab's installer, which backs up your saves and settings before it adds the car, and takes it out again. "
+    + 'Offline practice only: dailies, leagues and CAREER use the game\'s own cars.',
+  author: 'JJ SimLab',
+  carFiles: ['zz_JJSEvo8Standalone2_P.pak', 'zz_JJSEvo8Standalone2_P.ucas', 'zz_JJSEvo8Standalone2_P.utoc'],
+  page: 'https://github.com/JJSimLab/Mitsubishi-Evo-VIII-ACR',
+  support: 'https://www.youtube.com/@JJ.SimLab',
+  download: {
+    version: '2.0',
+    acrBuild: '26756580',
+    url: 'https://github.com/JJSimLab/Mitsubishi-Evo-VIII-ACR/releases/download/v2.0/JJSimLab_Mitsubishi_Evo_VIII_ACR_v2.0.zip',
+    name: 'JJSimLab_Mitsubishi_Evo_VIII_ACR_v2.0.zip',
+    size: 136090382,
+    sha256: '085295417af880791c3b278536ed99e785bd7d11a51ea915928cc143d351bb86',
+    manager: 'JJSimLab Evo8 Installer 2.0/JJSimLab_Evo8_Installer_2.0.exe',
+    gameSize: 745000000,                       // (what it puts in the game: its packages, 715 MB, and two sound banks)
+  },
+  terms: 'Free. An independent development mod for offline practice; servers may reject modified cars. Provided '
+    + 'as-is by JJ SimLab. Not an official Assetto Corsa Rally or Mitsubishi release, and not affiliated with them.',
+  credits: 'By JJ SimLab. Support the channel: youtube.com/@JJ.SimLab. Livery: the game\'s own ADVAN/PIAA '
+    + 'Cyprus 2005 #34.',
 };
 
 // WRC Generations' stages, made on the player's PC from their own copy of that game: INSTALL has the app run Stage
@@ -393,7 +434,7 @@ export const COMMUNITY = [
       ...WRCG_ITEMS,
     ],
   },
-  { id: 'cars', name: 'CARS', items: [] },
+  { id: 'cars', name: 'CARS', items: [JJSIMLAB_EVO8] },
 ];
 
 const ITEMS = COMMUNITY.flatMap((c) => c.items);

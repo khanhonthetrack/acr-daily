@@ -29,6 +29,9 @@ Stages from other tools (the test builds: an item's `install`):
              size and SHA-256), checks it, unpacks it in the app's folder and opens the manager, where the player
              installs it; the unpacked download stays for the manager (updates, pace notes, removing) until the player
              lets it go.
+             A car (kind 'car': JJ SimLab's Mitsubishi Evo VIII) comes the same way, from its maker's own release, and
+             its maker's installer puts it in (it backs up the player's saves and settings first); the app only opens
+             it, and finds the car in the game by its files (the item's `carFiles`, in Paks: car_in_game).
   'link'     stages a tool makes on the player's PC: only a link to the tool (its `page`, or its `tools`).
   'export'   a stage made on the player's PC from their own copy of another game (WRC Generations', by Stage Exporter,
              the catalogue's `tools`): INSTALL runs the tool for it, REMOVE takes it out (stageexport.py).
@@ -145,7 +148,7 @@ def status(item, man, game, build=None, packs=None, env=None):
                     them and retoc), which this app doesn't do yet: nothing is downloaded (ACR DAILY London from its
                     version 8, 13 Nov 2026)
       an item of another tool's (`install` 'manager' or 'link'):
-      'installed'   some of its stages are in the game's packages
+      'installed'   some of its stages are in the game's packages (a car, kind 'car': its files: car_in_game)
       'update'      (manager) in the game at a version its manager says is older than the catalogue's download
                     (manager_version): UPDATE downloads that and its manager installs it
       'ready'       (manager) downloaded and unpacked here: its manager installs it
@@ -175,6 +178,10 @@ def status(item, man, game, build=None, packs=None, env=None):
         if env is not None and item.get('slug') in (env.get('failed') or {}):
             return 'cantmake'
         return 'install'
+    if item.get('install') == 'manager' and item.get('kind') == 'car':
+        if car_in_game(item, game):
+            return 'installed'
+        return 'ready' if man and manager_exe(man) else 'install'
     if item.get('install') in ('manager', 'link'):
         if stages_in_game(item, packs):
             have = manager_version(man) if item['install'] == 'manager' else None
@@ -1288,6 +1295,8 @@ def size_text(n):
 
 _VERSION = r'[A-Za-z0-9][A-Za-z0-9._-]{0,39}'
 _FILE = r'[A-Za-z0-9][A-Za-z0-9 ._()-]{0,99}'
+# (a manager in one folder of its download: JJ SimLab's "JJSimLab Evo8 Installer 2.0/JJSimLab_Evo8_Installer_2.0.exe")
+_MANAGER = r'(?:%s/)?%s' % (_FILE, _FILE)
 
 
 def manager_package(item):
@@ -1299,13 +1308,15 @@ def manager_package(item):
         assert re.fullmatch(r'https://[^\s]+', d['url']) and re.fullmatch(_FILE, d['name']) and d['name'].endswith('.zip')
         assert re.fullmatch(_VERSION, str(d['version'])) and re.fullmatch(r'[a-z0-9-]{1,60}', item['id'])
         assert re.fullmatch(r'[0-9a-f]{64}', d['sha256'].lower()) and int(d['size']) > 0
-        assert re.fullmatch(_FILE, d['manager']) and d['manager'].lower().endswith('.exe')
+        assert re.fullmatch(_MANAGER, d['manager']) and d['manager'].lower().endswith('.exe')
+        assert not any(p in ('.', '..') or p.endswith('.') for p in d['manager'].split('/'))
     except (KeyError, TypeError, ValueError, AttributeError, AssertionError):
         raise CommunityError('manifest', 'not a download: %s' % item.get('id'))
     pack = d.get('pack') if isinstance(d.get('pack'), str) and re.fullmatch(r'[A-Za-z0-9_-]{1,60}', d['pack']) else None
     return {'id': item['id'], 'version': str(d['version']), 'acrBuild': str(d.get('acrBuild') or ''),
             'zip': {'name': d['name'], 'size': int(d['size']), 'sha256': d['sha256'].lower(), 'url': d['url']},
-            'zipUrl': d['url'], 'manager': d['manager'], 'files': [], 'page': item.get('page'), 'pack': pack}
+            'zipUrl': d['url'], 'manager': d['manager'], 'files': [], 'page': item.get('page'), 'pack': pack,
+            'gameSize': max(0, int(d.get('gameSize') or 0))}
 
 
 def manager_version(man, state=None):
@@ -1342,7 +1353,7 @@ def manager_exe(man):
     """Its manager, at the top of its unpacked download, or None (not downloaded, or let go)."""
     if not man or not man.get('manager'):
         return None
-    p = os.path.join(unpacked_dir(man), man['manager'])
+    p = os.path.join(unpacked_dir(man), *man['manager'].split('/'))
     return p if os.path.isfile(p) else None
 
 
@@ -1350,7 +1361,7 @@ def space_needed(man, game):
     """What its download needs that isn't free: [(the folder, bytes short)]: the zip and its unpacked files in the
     app's folder (the zip goes once unpacked), and the stage again in the game's (its manager puts it there)."""
     size = int(man['zip']['size'])
-    want = [(settings.DIR, 2 * size + (256 << 20)), (game, size + (256 << 20))]
+    want = [(settings.DIR, 2 * size + (256 << 20)), (game, max(size, int(man.get('gameSize') or 0)) + (256 << 20))]
     try:
         if os.path.isfile(cache_path(man)):
             want[0] = (settings.DIR, want[0][1] - size)       # (downloaded already)
@@ -1402,13 +1413,13 @@ def unpack(man, zip_path, progress=None):
     except (zipfile.BadZipFile, OSError) as e:
         shutil.rmtree(tmp, ignore_errors=True)
         raise CommunityError('files', str(e))
-    if not os.path.isfile(os.path.join(tmp, man['manager'])):
+    if not os.path.isfile(os.path.join(tmp, *man['manager'].split('/'))):
         shutil.rmtree(tmp, ignore_errors=True)
         raise CommunityError('files', '%s is not in the download' % man['manager'])
     shutil.rmtree(dest, ignore_errors=True)
     os.replace(tmp, dest)
     _rm(zip_path)                                        # (unpacked: the zip goes, 4 GB back)
-    return os.path.join(dest, man['manager'])
+    return os.path.join(dest, *man['manager'].split('/'))
 
 
 def child_env(extra=None):
@@ -1516,6 +1527,22 @@ def _stage_keys(stage_id):
     if not k:
         return set()
     return {k, k.replace('fullforward', 'forward').replace('fullreverse', 'reverse')}
+
+
+def car_in_game(item, game):
+    """Whether a car its maker's installer puts in (kind 'car') is in the game: every one of its `carFiles` (names of
+    its packages, as its release lists them) in the game's Paks, or in Paks\\~mods. Its installer can take the car
+    out again (and put it back), so this is looked at each time."""
+    names = [str(n).lower() for n in item.get('carFiles') or [] if re.fullmatch(_FILE, str(n))]
+    if not game or not names:
+        return False
+    have = set()
+    for folder in (os.path.dirname(mods_dir(game)), mods_dir(game)):
+        try:
+            have.update(n.lower() for n in os.listdir(folder))
+        except OSError:
+            pass
+    return all(n in have for n in names)
 
 
 def stages_in_game(item, packs):

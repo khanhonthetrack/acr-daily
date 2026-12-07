@@ -1139,7 +1139,7 @@ class CommunityUI:
         build = self._community_build
         if man and man.get('acrBuild') and build and str(man['acrBuild']) != str(build):
             words += ' ' + _('Made for game build %s, yours is %s: %s says whether it works.') % (man['acrBuild'], build, tool)
-        if st == 'installed' and self._community_clash():
+        if st == 'installed' and it.get('kind') != 'car' and self._community_clash():
             words += ' ' + _("Another tool's stages are in the game too: only one tool's show at a time.")
             kind = 'muted'
         return words, kind
@@ -1180,10 +1180,12 @@ class CommunityUI:
         game = self._community_game
         if not game or not man:
             return
-        installing = not community.stages_in_game(it, self._community_packs)
+        car = it.get('kind') == 'car'                     # (a car: its maker's installer, opened for the player)
+        installing = not (community.car_in_game(it, game) if car else community.stages_in_game(it, self._community_packs))
         updating = not installing and self._community_status(it) == 'update'   # (UPDATE: as INSTALL, the new version)
         if community.manager_exe(man):
-            self._manager_open(it, man, auto=auto or updating or (installing and self._community_status(it) == 'ready'))
+            self._manager_open(it, man, auto=not car and (
+                auto or updating or (installing and self._community_status(it) == 'ready')))
             return
         tool = it.get('managerName') or _('its Stage Manager')
         size = community.size_text(man['zip']['size'])
@@ -1193,6 +1195,8 @@ class CommunityUI:
                     '\n\nIts terms: %s\n\nDownload and install the update?') % (
                 it.get('name', it['id']), man['version'], community.manager_version(man) or '?', host, size, tool,
                 it.get('terms') or '')
+        elif not installing and car:
+            ask = _("%s comes with the car's download, which isn't on this PC any more. Download it again (%s)?") % (tool, size)
         elif not installing:
             ask = _("%s comes with the stage's download, which isn't on this PC any more. Download it again (%s)?") % (tool, size)
         else:
@@ -1210,7 +1214,7 @@ class CommunityUI:
             else:
                 messagebox.showinfo('ACR Daily', words)
             return
-        auto = auto or installing or updating
+        auto = not car and (auto or installing or updating)
         ui = _c().ui
         last = [-1]
 
@@ -1300,7 +1304,9 @@ class CommunityUI:
         except community.CommunityError as e:
             messagebox.showwarning('ACR Daily', _("Couldn't open %s: %s") % (tool, e))
             return
-        self._community_say(it['id'], _('%s is open: update or remove the stage there, then close it.') % tool)
+        self._community_say(it['id'], _('%s is open: install, remove or restore the car there, then close it.') % tool
+                            if it.get('kind') == 'car' else
+                            _('%s is open: update or remove the stage there, then close it.') % tool)
 
         def wait():
             try:
@@ -1317,6 +1323,13 @@ class CommunityUI:
         self._manager_relaunch = False
         self._community_packs = packs
         self._community_say(it['id'], None)
+        if it.get('kind') == 'car':                       # (a car: no stage list to make, the card says where it stands)
+            if not relaunch:
+                self._progress_close()
+            if relaunch:
+                self._launch_game_after_lists()
+            self._render_community()
+            return
         ok = it.get('group') in stageswitch.GROUPS and community.stages_in_game(it, packs)
         if ok:
             self._set_built(it['group'])                            # (his manager made its list for this version)
