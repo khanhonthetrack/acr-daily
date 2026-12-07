@@ -344,7 +344,8 @@ def _rally_card(ig, d, cr, w):
         else:
             result = None
         right = col(sp(h=1, fill=1), result, sp(h=10) if result else None,
-                    col(action, al='r') if action else txt(_('Open RALLIES to drive it'), 16, 'medium', SOFT, sh=True),
+                    col(action, al='r') if action else None if status in ('finished', 'dnf')
+                    else txt(_('Open RALLIES to drive it'), 16, 'medium', SOFT, sh=True),
                     txt(_('CLOSES IN %s') % _left(rd['closes'] - now), 15, 'bold', SOFT, sp=120, sh=True, pad=[0, 8, 0, 0]),
                     al='r', va='f')
         words = col(chips, sp(h=1, fill=1), txt((rd.get('rally') or '').upper(), 78, 'bold', WHITE, sh=True),

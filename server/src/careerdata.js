@@ -330,7 +330,7 @@ export const OBJECTIVES = {
   finish: 'Finish the rally', stageWins: 'Win stages (each, 3 at most)', better: 'Beat your last result',
   noPenalty: 'Finish without a penalty', power3: 'Top 3 on the Power Stage', within5: 'Finish within 5 % of the winner',
   none: 'Just race: a big retainer', gravel5: 'Top 5 on gravel', tarmac5: 'Top 5 on tarmac',
-  rival: 'Beat your rival (the driver just above you as the round opened)',
+  rival: 'Beat your rival (the driver just above you as the rally opened)',
   podium: 'A podium', stageWin: 'Win a stage', beatMake: 'Beat the best car of another make',
 };
 export const SLOTS = { rookie: 1, club: 2, national: 2, continental: 3, world: 3 };

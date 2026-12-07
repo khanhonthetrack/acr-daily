@@ -869,7 +869,7 @@
     "key": "northwind",
     "name": "Northwind Air",
     "color": "#5FA8D3",
-    "objective": "Beat your rival (the driver just above you as the round opened)",
+    "objective": "Beat your rival (the driver just above you as the rally opened)",
     "goal": {
      "kind": "count",
      "n": 3
@@ -1080,7 +1080,7 @@
    "none": "Just race: a big retainer",
    "gravel5": "Top 5 on gravel",
    "tarmac5": "Top 5 on tarmac",
-   "rival": "Beat your rival (the driver just above you as the round opened)",
+   "rival": "Beat your rival (the driver just above you as the rally opened)",
    "podium": "A podium",
    "stageWin": "Win a stage",
    "beatMake": "Beat the best car of another make"

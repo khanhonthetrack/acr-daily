@@ -869,7 +869,7 @@
     "key": "northwind",
     "name": "Northwind Air",
     "color": "#5FA8D3",
-    "objective": "Beat your rival (the driver just above you as the round opened)",
+    "objective": "Beat your rival (the driver just above you as the rally opened)",
     "goal": {
      "kind": "count",
      "n": 3
@@ -1080,7 +1080,7 @@
    "none": "Just race: a big retainer",
    "gravel5": "Top 5 on gravel",
    "tarmac5": "Top 5 on tarmac",
-   "rival": "Beat your rival (the driver just above you as the round opened)",
+   "rival": "Beat your rival (the driver just above you as the rally opened)",
    "podium": "A podium",
    "stageWin": "Win a stage",
    "beatMake": "Beat the best car of another make"
@@ -1969,7 +1969,7 @@
   {
    "at": 1796731200000,
    "kind": "deal",
-   "text": "Signed with Atlas Brakes: €625 a round, €1,000 for \"Finish without a penalty\"",
+   "text": "Signed with Atlas Brakes: €625 a rally, €1,000 for \"Finish without a penalty\"",
    "amount": null
   },
   {
@@ -1981,7 +1981,7 @@
   {
    "at": 1796731200000,
    "kind": "career",
-   "text": "Your career starts in the Junior Rally Cup, with €35,000 of savings. Buy or rent a car in the GARAGE.",
+   "text": "Your career starts in the Junior Rally Cup, with €35,000 of savings. Buy a new car at the DEALER, a used one at the AUCTIONS, or rent one.",
    "amount": null
   }
  ],
