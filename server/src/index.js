@@ -129,6 +129,7 @@ import { stageVotesApi } from './stagevotes.js';
 import { remixerPage } from './remixerpage.js';
 import { licencesApi } from './licences.js';
 import { licencesPage } from './licencespage.js';
+import { LICENCE_SHOTS } from './licenceshots.js';
 import { casualApi, casualPage, casualTick } from './casual.js';
 
 /** 1V1s and cups (the cron, every 5 minutes): challenges expire, matches open and are settled, rounds move on.
@@ -1938,6 +1939,12 @@ async function route(req, env, ctx, L) {
       const res = await liveriesApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url), Date.now(),
         { json, err, admin: isAdmin(req, env) });
       if (res) return res;
+    }
+    if (path.startsWith('/career/shot/')) {   // an in-game shot of a country's stages (src/licenceshots.js)
+      const k = path.slice(13).replace(/\.webp$/, '');
+      if (!Object.hasOwn(LICENCE_SHOTS, k)) return new Response('not found', { status: 404 });
+      return new Response(Uint8Array.from(atob(LICENCE_SHOTS[k]), (c) => c.charCodeAt(0)),
+        { headers: { 'Content-Type': 'image/webp', 'Cache-Control': 'public, max-age=604800' } });
     }
     if (path === '/career' || path === '/career/licences') {   // CAREER > LICENCES (src/licences.js)
       // (hidden for now, the user 7 Dec 2026: "its a hidden feature ... not reached from acrdaily.com page": no link to

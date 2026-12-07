@@ -63,7 +63,7 @@ class Career(unittest.TestCase):
         ig = Ig()
         node = ig_career.page(ig)
         self.assertEqual(ingamekit.check(node), [])
-        self.assertEqual(ig.mem('career')['test'], 'rookie-02', 'the first test without a medal picked')
+        self.assertEqual(ig.mem('career')['test'], 'rookie-01', 'the first test without gold picked (its bronze is not a pass)')
         ig_career.click(ig, 'test', 'rookie-01')
         self.assertEqual(ingamekit.check(ig_career.page(ig)), [])
         ig_career.click(ig, 'pane', 'board')                 # (the LEADERBOARD tab beside DESCRIPTION)
@@ -180,3 +180,28 @@ class Career(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class Pictures(unittest.TestCase):
+    """licencemap.py: each test's road drawn from its pace notes, the licence emblems; files made once, then reused."""
+
+    def setUp(self):
+        self.p = mock.patch.object(settings, 'DIR', tempfile.mkdtemp())
+        self.p.start()
+        self.addCleanup(self.p.stop)
+
+    def test_road_and_emblem(self):
+        from acr_daily import licencemap
+        self.assertEqual(licencemap.length_of('L5 R4 long L4'), 596)    # (as ACR Remixer makes it; the server's too)
+        if licencemap.Image is None:
+            self.skipTest('no Pillow')
+        a = licencemap.road('200 R3 80', 300, 120, grid=True)
+        self.assertTrue(a and a.endswith('.png'))
+        with licencemap.Image.open(a) as im:
+            self.assertEqual(im.size, (300, 120))
+        self.assertEqual(licencemap.road('200 R3 80', 300, 120, grid=True), a, 'the same file again')
+        self.assertNotEqual(licencemap.road('200 L3 80', 300, 120, grid=True), a)
+        for tier in range(1, 6):
+            e = licencemap.emblem(tier, 52)
+            with licencemap.Image.open(e) as im:
+                self.assertEqual(im.size, (52, 52))
