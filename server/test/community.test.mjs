@@ -17,7 +17,26 @@ test('the catalog: tracks and cars; ACR DAILY London among the tracks, with its 
   assert.ok(london);
   assert.match(london.manifest, /^https:\/\/github\.com\/khanhonthetrack\/acr-daily\/releases\/download\/acrdaily-london\/manifest\.json$/);
   assert.match(london.image, /^https:\/\//);
-  assert.deepEqual(c.categories[1].items, []);
+  assert.deepEqual(c.categories[1].items, []);                       // (a public app: no car yet, the Evo is a test build's)
+});
+
+test('the first car: JJ SimLab\'s Evo VIII, to test builds, from its own GitHub release, opened in its own installer', () => {
+  const cars = catalog('https://acrdaily.com', { test: true }).categories.find((c) => c.id === 'cars').items;
+  assert.deepEqual(cars.map((it) => it.id), ['jjsimlab-evo8']);
+  const evo = cars[0];
+  assert.equal(evo.kind, 'car');
+  assert.equal(evo.install, 'manager');                               // (its maker's installer: backs up saves first)
+  assert.match(evo.download.url, /^https:\/\/github\.com\/JJSimLab\/Mitsubishi-Evo-VIII-ACR\/releases\/download\/v2\.0\//);
+  assert.equal(evo.download.url.split('/').pop(), evo.download.name);
+  assert.match(evo.download.sha256, /^[0-9a-f]{64}$/);
+  assert.equal(evo.download.size, 136090382);
+  assert.match(evo.download.manager, /^[^/]+\/[^/]+\.exe$/);              // (in one folder of the download)
+  assert.equal(evo.download.acrBuild, '26756580');
+  assert.ok(evo.carFiles.length && evo.carFiles.every((f) => /^zz_JJSEvo8/.test(f)));
+  assert.ok(!evo.stages);                                            // (a car: never a stage, never in a pool)
+  assert.match(evo.terms, /offline practice/);
+  assert.match(evo.credits, /JJ SimLab/);
+  assert.match(evo.credits, /youtube\.com\/@JJ\.SimLab/);
 });
 
 test('a community stage: its item (any case), its menu name', () => {
