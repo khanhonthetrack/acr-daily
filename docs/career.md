@@ -7,10 +7,14 @@ Service Park (`server/src/teambudget.js`, the game mod's `drive.lua service_tick
 
 Switched on by `CAREER_FROM` (wrangler.toml, the first day; empty = off: no championships made, no API), with
 migration 0075. Hidden for now, like the licences: the website's `/career` pages are linked from nowhere and kept out of search
-engines; the app shows CAREER only in test builds until it is released.
+engines (`/career`: the ladder, the season, standings, the money, sponsors and teams, the signed-in driver's career;
+`/career/licences`: the licences); the app's CAREER tab is on the test-build branch only until it is released. While
+it is off, the app's CAREER pages say it opens soon (the API answers 404) and LICENCES stays open.
 
 Server: `server/src/careerdata.js` (the rules and numbers, no database), `server/src/career.js` (the database, the
-cron, the API). App: `client/acr_daily/career.py` (its data), `client/acr_daily/ig_career.py` (the pages).
+cron, the API), `server/src/careerhooks.js` (the event hooks: the start, each stage, the Service Park, the app's
+budget), `server/src/careerpage.js` (the website). App: `client/acr_daily/career.py` (its data),
+`client/acr_daily/ig_careerpages.py` (the pages), `client/acr_daily/ig_career.py` (the tab, LICENCES).
 
 ## The year
 
@@ -182,9 +186,10 @@ Earned round by round (a start, a finish, a podium, a win, stage wins, sponsors'
 
 ## Sanctioned events
 
-A Community organizer's rally or championship round can be **sanctioned** for a tier (`POST /api/career/sanction`,
-on the website's event page): it must not have opened yet, have damage on, the tier's cars (one of its championships'
-classes) and at least the tier's stages. It shows as SANCTIONED in the app. For the career drivers of that tier who drive
+A Community organizer's rally or championship round can be **sanctioned** for a tier (`POST /api/career/sanction`:
+on the website's event page, a box for its organizer while CAREER is on, `GET /api/career/sanction?eventId=`; taken
+back until it opens): it must not have opened yet, have damage on, the tier's cars (one of its championships'
+classes) and at least the tier's stages. It shows as SANCTIONED on the app's CAREER › CALENDAR. For the career drivers of that tier who drive
 it, it is part of their career: their active car, an entry fee the organizer sets (0 to €1,000 × M), the Service Park
 by the minute, the car's damage in and out; and a prize: 80 % of the career drivers' fees and ACR Daily's €2,000 × M
 (from 4 career finishers), 40-25-15-10-6-4 % to the top six career drivers. No championship points; reputation.

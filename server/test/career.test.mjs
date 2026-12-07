@@ -364,6 +364,17 @@ test('a sanctioned event: by its organizer before it opens, the tier\'s cars and
   assert.equal((await career(env, ANN, '/api/career/sanction', { eventId: evId, tier: 'rookie' })).status, 403);
   assert.match((await career(env, DRIVERS[6], '/api/career/sanction', { eventId: evId, tier: 'club' })).body.error, /cars only/);
   assert.match((await career(env, DRIVERS[6], '/api/career/sanction', { eventId: evId, tier: 'rookie', fee: 5000 })).body.error, /fee/);
+  // the event page's box (GET): not yet, each tier's needs; sanctioned, taken back, sanctioned again
+  let g = await ok(career(env, DRIVERS[6], `/api/career/sanction?eventId=${evId}`));
+  assert.equal(g.sanctioned, null);
+  assert.deepEqual(g.tiers[0], { id: 'rookie', name: 'Rookie', classes: ['Rally4', 'H3'], stages: 3, maxFee: 1000 });
+  await ok(career(env, DRIVERS[6], '/api/career/sanction', { eventId: evId, tier: 'rookie', fee: 200 }));
+  assert.deepEqual((await ok(career(env, DRIVERS[6], `/api/career/sanction?eventId=${evId}`))).sanctioned, { tier: 'rookie', fee: 200 });
+  assert.equal((await career(env, DRIVERS[6], '/api/career/sanction', { eventId: evId, tier: 'rookie', fee: 300 })).status, 409, 'once');
+  assert.equal((await career(env, ANN, '/api/career/sanction', { eventId: evId, remove: true })).status, 403);
+  await ok(career(env, DRIVERS[6], '/api/career/sanction', { eventId: evId, remove: true }));
+  g = await ok(career(env, DRIVERS[6], `/api/career/sanction?eventId=${evId}`));
+  assert.equal(g.sanctioned, null);
   await ok(career(env, DRIVERS[6], '/api/career/sanction', { eventId: evId, tier: 'rookie', fee: 300 }));
   for (const s of DRIVERS.slice(0, 4)) {
     await ok(career(env, s, '/api/career/start', {}));

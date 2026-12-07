@@ -1041,6 +1041,7 @@ export function eventPage(id, env, meta = {}) {
   <h2>${t('Standings')}</h2><p class="note" id="stnote" hidden></p><div id="gtabs"></div><div class="tablewrap" id="stwrap"><table id="st"></table></div>
   <div id="evteams"></div><div id="evmatch"></div>
   <div id="stewards"></div>
+  <div id="sanc" style="margin-top:22px" hidden></div>
   <div id="rallydc" style="margin-top:22px"></div>
   <div id="comments"></div>
   <h2>${t('Itinerary')}</h2><p class="note" id="itnote" hidden></p><p class="note" id="itdl" hidden></p><div class="tablewrap"><table class="itin" id="itin"></table></div>`, `
@@ -1087,7 +1088,8 @@ export function eventPage(id, env, meta = {}) {
     if(e.me.staff){var ed=el('a','btn ghost small',${tq('Edit event')});ed.href=rk?'/rallies/new?edit='+id:'/e/'+id+'/edit';
       var cp=el('a','btn ghost small',rk?${tq('Copy as a new rally')}:${tq('Copy as the next round')});cp.href=rk?'/rallies/new?from='+id:'/l/'+e.league.id+'/new?from='+id;cp.title=${tq('A new event like this one, opening when this one closes')};
       var dl=el('button','btn danger small',${tq('Delete event')});dl.onclick=function(){if(!confirm(F(${tq('Delete {0} and its results?')},e.name)))return;
-        api('/api/events/'+id+'/delete',{}).then(function(){location.href=rk?'/rallies':'/l/'+e.league.id},function(x){msg('am',x.message)})};add(a,ed,cp,dl)}
+        api('/api/events/'+id+'/delete',{}).then(function(){location.href=rk?'/rallies':'/l/'+e.league.id},function(x){msg('am',x.message)})};add(a,ed,cp,dl);
+      if(e.status==='upcoming')sanction(e)}
     if(rk&&e.league.code){var iv=el('div','row');iv.style.width='100%';var link=location.origin+'/join/'+e.league.code;     // (its maker: a private rally's link)
       add(iv,el('span','code',e.league.code));var cl=el('button','btn ghost small',${tq('Copy invite link')});
       cl.onclick=function(){navigator.clipboard.writeText(link).then(function(){msg('am',F(${tq('Copied: {0}')},link),true)})};iv.appendChild(cl);
@@ -1194,6 +1196,21 @@ export function eventPage(id, env, meta = {}) {
       add(d,el('b',null,'SS'+(c.no+1)),' '+c.name,q,el('div','muted',when(c.updated)+(c.hidden?' · '+${tq('taken down by ACR Daily')}:'')));
       it.appendChild(d);box.appendChild(it)})}
   // the stewards' decisions, for everyone; the owner and admins add and take them back
+  // CAREER (src/career.js sanctionEvent): its organizer sanctions the rally for a tier before it opens: career drivers
+  // of that tier race it with their career car and money. Shown only while CAREER is on (/api/career/sanction answers).
+  function sanction(e){var box=$('sanc');if(!box)return;
+    api('/api/career/sanction?eventId='+id).then(function(j){box.innerHTML='';box.hidden=false;var c=el('div','card');add(c,el('h3',null,${tq('CAREER: a sanctioned event')}));
+      if(j.sanctioned){var tn=(j.tiers.filter(function(x){return x.id===j.sanctioned.tier})[0]||{}).name||j.sanctioned.tier;
+        add(c,el('p',null,F(${tq('Sanctioned for the {0} tier, entry fee €{1}: career drivers of that tier race it with their own car and money.')},tn,j.sanctioned.fee.toLocaleString('en'))));
+        var rm=el('button','btn ghost small',${tq('Take it back')});rm.onclick=function(){api('/api/career/sanction',{eventId:+id,remove:true}).then(function(){sanction(e)},function(x){msg('sm',x.message)})};
+        var m0=el('div','msg');m0.id='sm';add(c,rm,m0);box.appendChild(c);return}
+      add(c,el('p','muted',${tq('Career drivers of a tier race it with their career car, pay the entry fee from their career money and share the prize money (most of the fees, and a bonus from ACR Daily with four finishers or more). It needs damage on, the tier\'s cars and at least its number of stages.')}));
+      var sel=el('select');sel.style.maxWidth='420px';j.tiers.forEach(function(x){var o=el('option',null,x.name+' · '+x.classes.join(', ')+' · '+F(${tq('{0}+ stages')},x.stages));o.value=x.id;sel.appendChild(o)});
+      var fee=el('input');fee.type='number';fee.min=0;fee.step=50;fee.value=0;fee.style.width='110px';
+      function cap(){var x=j.tiers.filter(function(t){return t.id===sel.value})[0];fee.max=x.maxFee;fee.title=F(${tq('€0 to €{0}')},x.maxFee.toLocaleString('en'))}sel.onchange=cap;cap();
+      var go=el('button','btn small',${tq('Sanction')});go.onclick=function(){api('/api/career/sanction',{eventId:+id,tier:sel.value,fee:+fee.value||0}).then(function(){sanction(e)},function(x){msg('sm',x.message)})};
+      var row=el('div','row');add(row,sel,add(el('label','muted'),${tq('Entry fee €')},fee),go);add(c,row);var m=el('div','msg');m.id='sm';c.appendChild(m);box.appendChild(c)},
+      function(){box.hidden=true})}
   function stewards(e){var box=$('stewards');box.innerHTML='';var D=e.decisions||[];if(!D.length&&!e.me.staff)return;
     add(box,el('h2',null,${tq('Stewards')}));
     if(!D.length)add(box,el('div','empty',${tq('No decisions.')}));

@@ -703,6 +703,12 @@ export async function careerApi(req, env, path, url, me, sameOrigin, now, { json
   const post = req.method === 'POST';
   if (!post) {
     if (path === '/api/career') return json(await careerOverview(env, me ? me.steam_id : null, now));
+    if (path === '/api/career/sanction') {               // (the event page, for its organizer: sanctioned or not, each tier's needs)
+      const r = await env.DB.prepare(`SELECT tier, fee FROM career_rounds WHERE event_id = ? AND kind = 'sanctioned'`)
+        .bind(Math.round(+url.searchParams.get('eventId')) || 0).first();
+      return json({ sanctioned: r ? { tier: r.tier, fee: r.fee } : null, tiers: TIERS.map((x) => ({ id: x.id, name: x.name,
+        classes: [...new Set(champsOfTier(x.id).flatMap((c) => c.classes))], stages: formatOf(x.id).stages, maxFee: 1000 * x.m })) });
+    }
     if (path === '/api/career/standings') {
       const champ = url.searchParams.get('champ');
       if (!champOf(champ)) return err('no such championship', 404);
