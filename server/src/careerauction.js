@@ -63,39 +63,52 @@ export async function relistHouse(env, now) {
   return n;
 }
 
-/** The house's lots of week `wk` (once): AUCTION.lots for each tier, some wrecks, some ex-works. -> how many. */
+/** The house's lots of week `wk` (once): AUCTION.lots for each tier, some wrecks, some ex-works. One batch (a D1 batch
+ *  is one transaction, and one request of the 50 a cron run may make): every car, its lot and the week's mark, or
+ *  nothing. -> how many. */
 export async function houseWeek(env, wk, now) {
   const key = `lots:${wk}`;
   if (wk < 0 || await env.DB.prepare('SELECT at FROM career_marks WHERE key = ?').bind(key).first()) return 0;
-  await env.DB.prepare('INSERT OR IGNORE INTO career_marks (key, at) VALUES (?, ?)').bind(key, now).run();
   const s = seasonAt(now, epochOf(env));
+  const stmts = [env.DB.prepare('INSERT INTO career_marks (key, at) VALUES (?, ?)').bind(key, now)];   // (a second run: fails, nothing made)
   let n = 0;
   for (const t of TIERS) {
     for (const lot of houseLots(wk, t.id)) {
-      const r = await env.DB.prepare(`INSERT INTO career_cars (steam_id, car, source, paid, condition, km, rounds, bought, batch, origin)
-        VALUES (?, ?, 'house', 0, ?, ?, ?, ?, ?, ?)`).bind(HOUSE, lot.car, JSON.stringify(lot.condition), lot.km, lot.rounds, now,
-        s.index - lot.batchBack, lot.origin).run();
-      const car = await env.DB.prepare('SELECT * FROM career_cars WHERE id = ?').bind(r.meta.last_row_id).first();
-      if (await houseList(env, car, lot.hours, now)) n++;
+      const batch = s.index - lot.batchBack;
+      const v = valueOf({ car: lot.car, condition: JSON.stringify(lot.condition), rounds: lot.rounds, origin: lot.origin },
+        { starts: 0, wins: 0, podiums: 0 });
+      stmts.push(env.DB.prepare(`INSERT INTO career_cars (steam_id, car, source, paid, condition, km, rounds, bought, batch, origin)
+        VALUES (?, ?, 'house', 0, ?, ?, ?, ?, ?, ?)`).bind(HOUSE, lot.car, JSON.stringify(lot.condition), lot.km, lot.rounds, now, batch, lot.origin),
+      env.DB.prepare(`INSERT INTO career_auctions (car_id, seller, lo, hi, start, reserve, closes, state, bids, created)
+        VALUES (last_insert_rowid(), ?, ?, ?, ?, 0, ?, 'open', 0, ?)`).bind(HOUSE, v.lo, v.hi, v.start, now + lot.hours * HOUR, now),
+      env.DB.prepare(`UPDATE career_cars SET listed = last_insert_rowid()
+        WHERE id = (SELECT car_id FROM career_auctions WHERE id = last_insert_rowid())`));
+      n++;
     }
+  }
+  try {
+    await env.DB.batch(stmts);
+  } catch (e) {
+    if (/UNIQUE|constraint/i.test(String(e && e.message))) return 0;   // (another run made them meanwhile)
+    throw e;
   }
   return n;
 }
 
-/** The lots closed by now, settled (sold: the car and the money move; unsold: back to its owner, a house car scrapped).
- *  -> how many. */
-export async function closeAuctions(env, now, limit = 20) {
+/** The lots closed by now, settled (sold: the car and the money move; unsold: back to its owner, a house car scrapped):
+ *  each in one batch led by its mark ('lot:12'), so a lot is never settled twice; `limit` a run (the free plan's 50
+ *  queries a cron run: the rest next run). -> how many. */
+export async function closeAuctions(env, now, limit = 10) {
   const { results } = await env.DB.prepare(`SELECT a.*, c.car, c.chassis, c.batch FROM career_auctions a JOIN career_cars c ON c.id = a.car_id
     WHERE a.state = 'open' AND a.closes <= ? ORDER BY a.closes LIMIT ?`).bind(now, limit).all();
   let n = 0;
   for (const a of results) {
     const sold = !!a.top_sid && a.top >= Math.max(a.reserve, a.start);
-    const st = await env.DB.prepare(`UPDATE career_auctions SET state = ?, price = ?, settled = ? WHERE id = ? AND state = 'open'`)
-      .bind(sold ? 'sold' : 'unsold', sold ? a.top : null, now, a.id).run();
-    if (!st.meta.changes) continue;                      // (settled meanwhile)
-    n++;
     const season = seasonAt(now, epochOf(env)).index, name = carName(a.car), house = a.seller === HOUSE;
-    const stmts = [];
+    // (a closed lot takes no bid and can't be withdrawn: placeBid, withdrawLot)
+    const stmts = [env.DB.prepare('INSERT INTO career_marks (key, at) VALUES (?, ?)').bind(`lot:${a.id}`, now),
+      env.DB.prepare(`UPDATE career_auctions SET state = ?, price = ?, settled = ? WHERE id = ? AND state = 'open'`)
+        .bind(sold ? 'sold' : 'unsold', sold ? a.top : null, now, a.id)];
     if (sold) {
       const fee = Math.round(a.top * AUCTION.commission);
       stmts.push(env.DB.prepare(`UPDATE career_cars SET steam_id = ?, source = 'auction', paid = ?, bought = ?, listed = NULL, contract_id = NULL
@@ -114,7 +127,11 @@ export async function closeAuctions(env, now, limit = 20) {
       stmts.push(env.DB.prepare('UPDATE career_cars SET listed = NULL WHERE id = ?').bind(a.car_id),
         newsStmt(env, a.seller, 'garage', `Not sold: the ${name} (${a.top_sid ? `the reserve, ${eur(a.reserve)}, not met` : 'no bids'}); back in your garage`, now));
     }
-    await env.DB.batch(stmts);
+    try { await env.DB.batch(stmts); } catch (e) {
+      if (/UNIQUE|constraint/i.test(String(e && e.message || e))) continue;   // (settled by another run)
+      throw e;
+    }
+    n++;
   }
   return n;
 }
@@ -182,8 +199,9 @@ export async function withdrawLot(env, d, b, now) {
   const a = await env.DB.prepare('SELECT * FROM career_auctions WHERE id = ? AND seller = ?').bind(Math.round(+b.id) || 0, d.steam_id).first();
   if (!a) return { error: 'no such lot of yours', status: 404 };
   if (a.state !== 'open') return { error: 'this lot has closed', status: 409 };
-  const r = await env.DB.prepare(`UPDATE career_auctions SET state = 'withdrawn', settled = ? WHERE id = ? AND state = 'open' AND bids = 0`)
-    .bind(now, a.id).run();
+  if (a.closes <= now) return { error: 'this lot has closed', status: 409 };
+  const r = await env.DB.prepare(`UPDATE career_auctions SET state = 'withdrawn', settled = ?1 WHERE id = ?2 AND state = 'open' AND bids = 0
+    AND closes > ?1`).bind(now, a.id).run();
   if (!r.meta.changes) return { error: 'someone has bid: it stays up until it closes', status: 409 };
   await env.DB.prepare('UPDATE career_cars SET listed = NULL WHERE id = ?').bind(a.car_id).run();
   return { ok: true };

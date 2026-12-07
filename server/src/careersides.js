@@ -17,8 +17,6 @@ import { CAREER_RULES, careerWeather, champsOfTier, seeded, SIDES, sideCalendar,
   tierIndex } from './careerdata.js';
 
 const DAY = 86400000, HOUR = 3600000, MIN = 60000;
-const mark = (env, key) => env.DB.prepare('SELECT at FROM career_marks WHERE key = ?').bind(key).first();
-const markStmt = (env, key, now) => env.DB.prepare('INSERT OR IGNORE INTO career_marks (key, at) VALUES (?, ?)').bind(key, now);
 const hhmm = (min) => `${String(Math.floor(min / 60) % 24).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`;
 /** A side event's key in career_marks (made once). */
 const sideKey = (s, x) => `side:${s.index}:${x.week}:${x.kind}`;
@@ -40,12 +38,21 @@ export function sideStages(cat, s, x, h = 10, rand = seeded(`side:${s.index}:${x
 /** The side events of season s whose week starts within 8 days, made if not yet: one of them each call (a D1 request
  *  stays small). -> how many events made. leagues: careerLeagues(). */
 export async function makeSides(env, s, now, leagues) {
-  const plan = sideCalendar(s);
+  const plan = sideCalendar(s).filter((x) => x.opens - 8 * DAY <= now && x.closes >= now + HOUR);
+  if (!plan.length) return 0;
+  const { results } = await env.DB.prepare('SELECT key FROM career_marks WHERE key LIKE ?').bind(`side:${s.index}:%`).all();
+  const have = new Set(results.map((r) => r.key));
   for (const x of plan) {
-    if (x.opens - 8 * DAY > now || x.closes < now + HOUR) continue;
-    if (await mark(env, sideKey(s, x))) continue;
-    const made = x.kind === 'friendly' ? await makeFriendly(env, s, x, now, leagues) : await makeSingle(env, s, x, now, leagues);
-    await markStmt(env, sideKey(s, x), now).run();
+    if (have.has(sideKey(s, x))) continue;
+    // (made in one batch led by its mark, a plain INSERT: made by another run meanwhile, it fails whole; no roads: not
+    // marked, tried again next run)
+    const first = env.DB.prepare('INSERT INTO career_marks (key, at) VALUES (?, ?)').bind(sideKey(s, x), now);
+    const [stmts, made] = x.kind === 'friendly' ? await makeFriendly(env, s, x, now, leagues) : await makeSingle(env, s, x, now, leagues);
+    if (!stmts.length) continue;
+    try { await env.DB.batch([first, ...stmts]); } catch (e) {
+      if (/UNIQUE|constraint/i.test(String(e && e.message || e))) return 0;
+      throw e;
+    }
     return made;
   }
   return 0;
@@ -54,7 +61,7 @@ export async function makeSides(env, s, now, leagues) {
 async function makeSingle(env, s, x, now, leagues) {
   const cat = catalog(await routesRows(env));
   const stages = sideStages(cat, s, x);
-  if (!stages) { console.error('career side', s.index, x.week, x.kind, 'no roads'); return 0; }
+  if (!stages) { console.error('career side', s.index, x.week, x.kind, 'no roads'); return [[], 0]; }
   const stmts = [];
   for (const tier of TIERS) {
     const mine = { ...x, ...sideCalendar(s, tierIndex(tier.id)).find((y) => y.week === x.week && y.kind === x.kind) };
@@ -71,14 +78,14 @@ async function makeSingle(env, s, x, now, leagues) {
         VALUES (last_insert_rowid(), 'side', ?, ?, ?, ?, ?, ?, ?)`).bind(x.kind, s.index, tier.id, c.key, x.week, mine.sponsor || null, now));
     }
   }
-  if (stmts.length) await env.DB.batch(stmts);
-  return stmts.length / 2;
+  return [stmts, stmts.length / 2];
 }
 
 /** The Weekend Friendly: its two sessions for every championship (championship live rounds with no season). */
 async function makeFriendly(env, s, x, now, leagues) {
-  const cat = catalog(await routesRows(env));
-  const routes = new Map((await routesRows(env)).map((r) => [r.track, r]));
+  const rows = await routesRows(env);
+  const cat = catalog(rows);
+  const routes = new Map(rows.map((r) => [r.track, r]));
   const t = SIDES.friendly.timing;
   const stmts = [];
   for (const slot of x.slots) {
@@ -102,8 +109,7 @@ async function makeFriendly(env, s, x, now, leagues) {
       }
     }
   }
-  if (stmts.length) await env.DB.batch(stmts);
-  return stmts.length;
+  return [stmts, stmts.length];
 }
 
 /** The career_rounds row a Weekend Friendly session's rally gets as it starts (src/liverallies.js publish, in its

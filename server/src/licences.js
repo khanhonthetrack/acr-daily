@@ -526,8 +526,20 @@ async function overview(env, me) {
  *  best run (a gold) was sent, earned: Map licence id -> when its last medal came (a medal on every test), gold: Map
  *  licence id -> the same, gold on every test, progress: Map licence id -> {medalled, golds, total}}. */
 export async function licenceHoldings(env, sid) {
-  const runs = new Map(((await env.DB.prepare('SELECT test, total_ms, at FROM lc_runs WHERE steam_id = ?').bind(sid).all()).results || [])
-    .map((r) => [r.test, r]));
+  return holdingsOf((await env.DB.prepare('SELECT test, total_ms, at FROM lc_runs WHERE steam_id = ?').bind(sid).all()).results || []);
+}
+/** Many drivers' licences earned, in one query (a season's end): Map sid -> Set(licence ids). */
+export async function licencesEarned(env, sids) {
+  if (!sids.length) return new Map();
+  const by = new Map(sids.map((x) => [x, []]));
+  const { results } = await env.DB.prepare('SELECT steam_id, test, total_ms, at FROM lc_runs WHERE steam_id IN (SELECT value FROM json_each(?))')
+    .bind(JSON.stringify(sids)).all();
+  for (const r of results || []) if (by.has(r.steam_id)) by.get(r.steam_id).push(r);
+  return new Map([...by].map(([x, rows]) => [x, new Set(holdingsOf(rows).earned.keys())]));
+}
+/** licenceHoldings from a driver's lc_runs rows. */
+export function holdingsOf(rows) {
+  const runs = new Map(rows.map((r) => [r.test, r]));
   const golds = new Map(), earned = new Map(), gold = new Map(), progress = new Map();
   for (const lic of LICENCES) {
     let medalled = 0, nGold = 0, last = 0;

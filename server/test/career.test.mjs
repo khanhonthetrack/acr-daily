@@ -359,7 +359,7 @@ test('a sponsor and a works team pay; the team\'s budget pays first', async () =
 });
 
 test('the season\'s end: prizes, the top 20 % up (with the licence), a promotion waiting for its licence', async () => {
-  const { env, db } = setup();
+  const { env, db, count } = setup();
   rookies(db);
   await makeSeason(env, seasonAt(NOW), NOW);
   for (const s of DRIVERS) {
@@ -374,9 +374,13 @@ test('the season\'s end: prizes, the top 20 % up (with the licence), a promotion
     for (const [i, s] of DRIVERS.entries()) await drive(env, s, ev, 'Mini Cooper S 1275', { timeMs: 200000 + i * 5000, now: t });
   }
   // the season ends (the other rallies settle with nobody in them)
+  // (over a few cron runs, each within the free plan's 50 queries: a championship with drivers a run, then the season's own)
   const end = seasonAt(NOW).ends + H;
-  const r = await careerTick(env, end);
+  let r, runs = 0;
+  do { const q = count.queries; r = await careerTick(env, end + runs * 600000); assert.ok(count.queries - q <= 30, `${count.queries - q} queries`); runs++; }
+  while (!r.ended && runs < 6);
   assert.equal(r.ended, true, JSON.stringify(r));
+  assert.ok(runs >= 2, 'a championship a run');
   const d = (s) => db.prepare('SELECT * FROM career_drivers WHERE steam_id = ?').get(s);
   assert.equal(d(ANN).champ, 'club-h', 'the champion, licensed: up');
   assert.equal(d(BEN).champ, 'rookie-h', 'P2, no licence: waiting');

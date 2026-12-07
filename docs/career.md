@@ -24,6 +24,12 @@ start, each stage, the Service Park, the app's budget), `server/src/careerpage.j
 `tools/career_art/render.cjs` (`node tools/career_art/render.cjs` from the repo's root: the app's PNGs and the website's
 WebPs); every name and mark is made up, no maker's logo, and the fonts are OFL (`client/acr_daily/careerart/README.md`).
 
+The cron (`careerTick`, every 10 minutes) stays within the free plan's 50 database queries a run, shared with the
+site's other ticks: one heavy job a run, in this order (two rounds settled; one championship's season ended; one rally
+of the season made; one side event made), the rest the next run, about 20 queries at most. Each job is one batch led by
+its mark in `career_marks` (`made:0:1`, `ended:0:rookie-m`, `side:0:3:test`, `lot:12`), a plain INSERT: a run cut
+short or made twice never pays or makes anything twice. A season's rallies are made in its first five runs (50 minutes).
+
 ## The year
 
 | | |

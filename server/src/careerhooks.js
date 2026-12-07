@@ -27,6 +27,10 @@ export const raceCarOf = async (env, d) => { const c = await carOf(env, d.car_id
 export async function teamContract(env, sid) {
   const c = await env.DB.prepare(`SELECT c.*, (SELECT COALESCE(SUM(amount), 0) FROM career_ledger WHERE contract_id = c.id) AS spent
     FROM career_contracts c WHERE c.steam_id = ? AND c.kind = 'team' AND c.state = 'active'`).bind(sid).first();
+  return teamOfRow(c);
+}
+/** teamContract from a career_contracts row with its `spent` (the ledger's sum for it): settleRound reads them in bulk. */
+export function teamOfRow(c) {
   if (!c) return null;
   const terms = parse(c.terms, {});
   return { ...c, terms, left: Math.max(0, (terms.budget || 0) + (c.spent || 0)) };

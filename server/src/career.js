@@ -13,7 +13,7 @@ import { drawStages } from './cups.js';
 import { SURFACE } from './conditions.js';
 import { catalog, checkEvent, eventStatus, LIMITS, newCode, newLeagueId, OFFICIAL_OWNER, seasonStandings, text } from './leagues.js';
 import { eventsStandings, routesRows } from './leaguesapi.js';
-import { licenceHoldings, LICENCES, testId, medalOf, medalTimes } from './licences.js';
+import { licenceHoldings, licencesEarned, LICENCES, testId, medalOf, medalTimes } from './licences.js';
 import { CAREER, CHAMPS, champMoved, champOf, carFitsChamp, carsOfChamp, careerWeather, challengeOf, CREWS, ECON, goalMet,
   INSURANCE, JOBS, jobsFor, makeOf, MAKES, objectiveUnits, OBJECTIVES, PRICES, prizeOf, promotionOf, purseOf, repairQuote,
   REP, repLevel, REP_LEVELS, rentPrice, ROTATIONS, roundRep, seasonAt, seasonByIndex, seeded, SLOTS,
@@ -24,7 +24,7 @@ import { CAREER, CHAMPS, champMoved, champOf, carFitsChamp, carsOfChamp, careerW
 import { makeSides, payText, sidesOut } from './careersides.js';
 import { auctionOut, chassisText, closeAuctions, houseWeek, listCar, placeBid, relistHouse, sellToHouse, storiesOf,
   valueOf, withdrawLot } from './careerauction.js';
-import { carName, carOf, chargeStmts, driverOf, epochOf, eur, moneyOf, newsStmt, partsOf, payStmt, teamContract,
+import { carName, carOf, chargeStmts, driverOf, epochOf, eur, moneyOf, newsStmt, partsOf, payStmt, teamContract, teamOfRow,
   tierOfChamp, wreckOf } from './careerhooks.js';
 
 const DAY = 86400000, WEEK = 7 * DAY, HOUR = 3600000;
@@ -38,31 +38,40 @@ export const CAREER_HIDE = { stages: true, weather: true, times: false };   // (
 
 // ------------------------------------------------------------------ the championships and their rounds
 
-/** The ten championships' leagues, made if missing: Map key -> league id. */
+/** The ten championships' leagues, made if missing: Map key -> league id. (One query once they are there; the first
+ *  time three: the missing ones made in one batch, the free plan's 50 queries a run.) */
 export async function careerLeagues(env, now) {
-  const { results } = await env.DB.prepare('SELECT id, career FROM leagues WHERE career IS NOT NULL').all();
-  const out = new Map(results.map((r) => [r.career, r.id]));
-  for (const c of CHAMPS) {
-    if (out.has(c.key)) continue;
+  const all = async () => new Map((await env.DB.prepare('SELECT id, career FROM leagues WHERE career IS NOT NULL').all()).results
+    .map((r) => [r.career, r.id]));
+  const out = await all();
+  const missing = CHAMPS.filter((c) => !out.has(c.key));
+  if (!missing.length) return out;
+  await env.DB.batch(missing.map((c) => {
     const t = tierOf(c.tier);
     const about = `${c.name}: ACR Daily CAREER's ${t.name} championship (${c.side === 'modern' ? 'Modern' : 'Historic'}: ${c.classes.join(', ')}). `
       + `Five rallies a season (${t.stages} stages each), the last the Season Finale; the top 20 % go up a tier (with its licence), the bottom 15 % down.`;
-    const id = newLeagueId();
-    const r = await env.DB.prepare(`INSERT OR IGNORE INTO leagues (id, name, about, owner, public, code, created, official, unlisted, career)
-      VALUES (?, ?, ?, ?, 0, ?, ?, 1, 1, ?)`).bind(id, c.name, about, OFFICIAL_OWNER.id, newCode(), now, c.key).run();
-    if (r.meta.changes) out.set(c.key, id);
-    else out.set(c.key, (await env.DB.prepare('SELECT id FROM leagues WHERE career = ?').bind(c.key).first()).id);
-  }
-  return out;
+    return env.DB.prepare(`INSERT OR IGNORE INTO leagues (id, name, about, owner, public, code, created, official, unlisted, career)
+      VALUES (?, ?, ?, ?, 0, ?, ?, 1, 1, ?)`).bind(newLeagueId(), c.name, about, OFFICIAL_OWNER.id, newCode(), now, c.key);
+  }));
+  return all();
 }
 
-/** A league's season row for a career season (made if missing). */
-async function seasonRow(env, leagueId, s, now) {
-  const got = await env.DB.prepare('SELECT * FROM league_seasons WHERE league_id = ? AND name = ?').bind(leagueId, s.name).first();
-  if (got) return got;
-  await env.DB.prepare(`INSERT INTO league_seasons (league_id, name, points, power, drop_worst, created) VALUES (?, ?, ?, ?, ?, ?)`)
-    .bind(leagueId, s.name, JSON.stringify(CAREER.points), JSON.stringify(CAREER.power), 0, now).run();
-  return env.DB.prepare('SELECT * FROM league_seasons WHERE league_id = ? AND name = ?').bind(leagueId, s.name).first();
+/** The championships' season rows for a career season (made if missing, in one batch): Map key -> league_seasons row. */
+async function seasonRows(env, leagues, s, now) {
+  const ids = CHAMPS.map((c) => leagues.get(c.key));
+  const read = async () => {
+    const { results } = await env.DB.prepare(`SELECT * FROM league_seasons WHERE name = ? AND league_id IN (SELECT value FROM json_each(?))`)
+      .bind(s.name, JSON.stringify(ids)).all();
+    const byLeague = new Map(results.map((r) => [r.league_id, r]));
+    return new Map(CHAMPS.filter((c) => byLeague.has(leagues.get(c.key))).map((c) => [c.key, byLeague.get(leagues.get(c.key))]));
+  };
+  const got = await read();
+  const missing = CHAMPS.filter((c) => !got.has(c.key));
+  if (!missing.length) return got;
+  await env.DB.batch(missing.map((c) => env.DB.prepare(`INSERT INTO league_seasons (league_id, name, points, power, drop_worst, created)
+    SELECT ?1, ?2, ?3, ?4, 0, ?5 WHERE NOT EXISTS (SELECT 1 FROM league_seasons WHERE league_id = ?1 AND name = ?2)`)
+    .bind(leagues.get(c.key), s.name, JSON.stringify(CAREER.points), JSON.stringify(CAREER.power), now)));
+  return read();
 }
 
 /** A season's rally `no` (1-5): its country (ROTATIONS) and route, the World tier's 20 stages over three days, each day
@@ -86,22 +95,34 @@ export function drawRally(cat, s, no, rand = seeded(`rally:${s.index}:${no}`)) {
 }
 export { rallyName };
 
-/** A season's five rallies in every championship, made once (the ones not over yet). -> how many events made. */
-export async function makeSeason(env, s, now) {
+/** A season's five rallies in every championship, made once (the ones not over yet): each rally in one batch with its
+ *  mark ('made:0:1'), so a run cut short never makes one twice. o.one: one rally a call (the cron's: the free plan's 50
+ *  queries a run). -> how many events made. */
+export async function makeSeason(env, s, now, o = {}) {
   if (await mark(env, `made:${s.index}`)) return 0;
-  const leagues = await careerLeagues(env, now);
-  const cat = catalog(await routesRows(env));
-  const seasons = new Map();
-  for (const c of CHAMPS) seasons.set(c.key, await seasonRow(env, leagues.get(c.key), s, now));
-  let made = 0;
+  const { results: done } = await env.DB.prepare('SELECT key FROM career_marks WHERE key LIKE ?').bind(`made:${s.index}:%`).all();
+  const have = new Set(done.map((r) => r.key));
+  const todo = [];
   for (let no = 1; no <= CAREER.rallies; no++) {
+    if (have.has(`made:${s.index}:${no}`)) continue;
+    if (rallyWindow(s, no).closes < now + HOUR) continue;   // (over: a season the cron came late to)
+    todo.push(no);
+  }
+  if (!todo.length) { await markStmt(env, `made:${s.index}`, now).run(); return 0; }
+  const leagues = o.leagues || await careerLeagues(env, now);
+  const cat = catalog(await routesRows(env));
+  const seasons = await seasonRows(env, leagues, s, now);
+  let made = 0;
+  for (const no of todo) {
     const { opens, closes } = rallyWindow(s, no);
-    if (closes < now + HOUR) continue;                   // (over: a season the cron came late to)
     const d = drawRally(cat, s, no);
-    if (!d) { console.error('career rally', s.index, no, 'no roads'); continue; }
-    const stmts = [];
+    if (!d) { console.error('career rally', s.index, no, 'no roads'); continue; }   // (not marked: tried again next run)
+    // (the mark first, a plain INSERT: made already, the whole batch fails)
+    const stmts = [env.DB.prepare('INSERT INTO career_marks (key, at) VALUES (?, ?)').bind(`made:${s.index}:${no}`, now)];
+    let n = 0;
     for (const tier of TIERS) {
       for (const c of champsOfTier(tier.id)) {
+        if (!seasons.get(c.key)) { console.error('career rally', c.key, no, 'no season row'); continue; }
         const k = checkEvent({ name: rallyName(no, d.rally), rally: d.rally, carClasses: c.classes, rules: tier.rules,
           hide: CAREER_HIDE, stages: d.stages.slice(0, tier.stages), opens, closes }, cat, now, { maxStages: ROUTE_STAGES });
         if (k.error) { console.error('career rally', c.key, no, k.error); continue; }
@@ -112,12 +133,17 @@ export async function makeSeason(env, s, now) {
           JSON.stringify(v.stages), v.opens, v.closes, now, v.hide ? JSON.stringify(v.hide) : null),
         env.DB.prepare(`INSERT INTO career_rounds (event_id, kind, season, tier, champ, no, created)
           VALUES (last_insert_rowid(), 'round', ?, ?, ?, ?, ?)`).bind(s.index, tier.id, c.key, no, now));
-        made++;
+        n++;
       }
     }
-    if (stmts.length) await env.DB.batch(stmts);
+    try { await env.DB.batch(stmts); } catch (e) {
+      if (/UNIQUE|constraint/i.test(String(e && e.message || e))) continue;   // (another run made it)
+      throw e;
+    }
+    made += n;
+    if (o.one && n) return made;                          // (the next rally next run)
   }
-  await markStmt(env, `made:${s.index}`, now).run();
+  if (!o.one || made === 0) await markStmt(env, `made:${s.index}`, now).run();
   return made;
 }
 
@@ -162,8 +188,18 @@ export async function settleRound(env, round, now) {
   const amongCareer = sanctioned || round.kind === 'side';
   const ranked = amongCareer ? finishers.filter((r) => inCareer.has(r.steamId)) : finishers;
   const posOf = (sid) => { const i = ranked.findIndex((r) => r.steamId === sid); return i < 0 ? null : amongCareer ? i + 1 : ranked[i].rank; };
-  const reps = side ? new Map(((await env.DB.prepare(`SELECT steam_id, rep FROM career_drivers WHERE steam_id IN
-    (SELECT value FROM json_each(?))`).bind(JSON.stringify([...inCareer])).all()).results).map((d) => [d.steam_id, d.rep])) : null;
+  const sids = JSON.stringify([...inCareer]);
+  const reps = side && inCareer.size ? new Map(((await env.DB.prepare(`SELECT steam_id, rep FROM career_drivers WHERE steam_id IN
+    (SELECT value FROM json_each(?))`).bind(sids).all()).results).map((d) => [d.steam_id, d.rep])) : new Map();
+  // (each driver's last finish before this one, and their active contracts with a team's spending: two queries for
+  // the whole field, not a few a driver: the free plan's 50 a cron run)
+  const prevs = inCareer.size ? new Map(((await env.DB.prepare(`SELECT steam_id, pos FROM (SELECT steam_id, pos, ROW_NUMBER() OVER
+    (PARTITION BY steam_id ORDER BY started DESC) AS k FROM career_results WHERE steam_id IN (SELECT value FROM json_each(?1))
+    AND settled IS NOT NULL AND finished = 1 AND event_id <> ?2) WHERE k = 1`).bind(sids, ev.id).all()).results)
+    .map((p) => [p.steam_id, p.pos])) : new Map();
+  const contracts = inCareer.size ? (await env.DB.prepare(`SELECT c.*, CASE WHEN c.kind = 'team' THEN (SELECT COALESCE(SUM(amount), 0)
+    FROM career_ledger WHERE contract_id = c.id) END AS spent FROM career_contracts c WHERE c.state = 'active'
+    AND c.steam_id IN (SELECT value FROM json_each(?))`).bind(sids).all()).results : [];
   let purse;
   if (sanctioned) {
     const fees = await env.DB.prepare(`SELECT COALESCE(-SUM(amount), 0) AS s FROM career_ledger WHERE event_id = ? AND kind = 'entry'`).bind(ev.id).first();
@@ -196,8 +232,6 @@ export async function settleRound(env, round, now) {
     const rivalRow = rival && rows.find((y) => y.steamId === rival);
     const myMake = MAKES[r.model];
     const others = finishers.filter((y) => MAKES[(carByName(y.car) || {}).id] !== myMake);
-    const prev = await env.DB.prepare(`SELECT pos FROM career_results WHERE steam_id = ? AND settled IS NOT NULL AND finished = 1
-      AND event_id <> ? ORDER BY started DESC LIMIT 1`).bind(sid, ev.id).first();
     const f = {
       finished, dnf: !finished, pos, finishers: ranked.length, surface,
       stageWins: stages.filter((st) => (st.find((y) => y.steamId === sid) || {}).pos === 1).length,
@@ -205,7 +239,7 @@ export async function settleRound(env, round, now) {
       penaltyMs: row ? (row.penaltyMs || 0) + (row.stewardMs || 0) : 0,
       minLife: lives.length ? Math.min(...lives) : 100,
       gapPct: finished && winnerMs ? Math.round((row.totalMs - winnerMs) / winnerMs * 1000) / 10 : null,
-      prevPos: prev ? prev.pos : null,
+      prevPos: prevs.has(sid) ? prevs.get(sid) : null,
       rival: rival || null,
       rivalBeaten: !!(finished && rivalRow && (rivalRow.status !== 'finished' || rivalRow.rank > row.rank)),
       makeBeaten: finished && (!others.length || others[0].rank > row.rank),
@@ -221,9 +255,7 @@ export async function settleRound(env, round, now) {
     }
     let objectives = 0;
     if (round.kind === 'round') {
-      const { results: cs } = await env.DB.prepare(`SELECT * FROM career_contracts WHERE steam_id = ? AND state = 'active' AND signed <= ?`)
-        .bind(sid, r.started).all();
-      for (const c of cs) {
+      for (const c of contracts.filter((y) => y.steam_id === sid && y.signed <= r.started)) {
         const t = parse(c.terms, {});
         if (c.kind === 'sponsor') {
           const sp = sponsorOf(c.key);
@@ -248,7 +280,7 @@ export async function settleRound(env, round, now) {
       // its reading and cleared it: careerDnf)
       const wreck = r.car_id ? wreckOf(parse(r.wreck)) : null;
       if (wreck) stmts.push(env.DB.prepare('UPDATE career_cars SET condition = ? WHERE id = ?').bind(JSON.stringify(wreck), r.car_id));
-      const team = await teamContract(env, sid);
+      const team = teamOfRow(contracts.find((y) => y.steam_id === sid && y.kind === 'team'));
       stmts.push(...chargeStmts(env, sid, round.season, team, [{ kind: 'recovery', amount: ECON.recovery * M, ref: `recovery:${ev.id}` }], ev.id, now));
     }
     const rep = side ? sideRep(side, f) : roundRep(f) + objectives * REP.objective;
@@ -271,85 +303,78 @@ export async function settleRound(env, round, now) {
 const worksBackStmt = (env, contractId) => env.DB.prepare(`UPDATE career_cars SET steam_id = 'house', source = 'house', origin = 'works',
   listed = NULL, contract_id = NULL WHERE contract_id = ? AND gone IS NULL`).bind(contractId);
 
-/** Ends season k once all its rounds are settled: prizes, promotion and relegation, contracts. -> true when done. */
+/** Ends season k once all its rounds are settled, over a few cron runs (the free plan's 50 queries a run): a
+ *  championship with drivers a run, in one batch led by its mark ('ended:0:rookie-m': its prizes, final standings,
+ *  promotion and relegation; the empty ones' marks with the next), then the season's own in one batch led by
+ *  'ended:0' (a promotion that waited a season for its licence, the contracts' goals and targets). A batch made by
+ *  another run meanwhile fails whole. -> true when the season is over, 'partly' when a championship's was, else false. */
 export async function endSeason(env, k, now) {
   if (k < 0 || await mark(env, `ended:${k}`)) return false;
   const open = await env.DB.prepare('SELECT COUNT(*) AS n FROM career_rounds WHERE season = ? AND settled IS NULL').bind(k).first();
   if (open && open.n) return false;
   const s = seasonByIndex(k, epochOf(env));
   const leagues = await careerLeagues(env, now);
-  const { results: drivers } = await env.DB.prepare('SELECT * FROM career_drivers').all();
-  const byChamp = new Map(CHAMPS.map((c) => [c.key, drivers.filter((d) => d.champ === c.key)]));
-  const finals = new Map();                              // sid -> {pos, field, rounds, dnfs}
-  const moves = new Map();                               // sid -> {champ, promo, rep, outcome}
-  const stmts = [];
-  for (const c of CHAMPS) {
-    const here = new Set(byChamp.get(c.key).map((d) => d.steam_id));
-    const cs = await champSeason(env, leagues.get(c.key), s, now);
-    const rows = cs.standings.filter((r) => here.has(r.steamId));
-    const p = promotionOf(rows, c.tier);
-    const field = p.classified.length;
-    const M = tierOf(c.tier).m;
-    for (const [i, r] of rows.entries()) {
-      const classified = r.rounds >= CAREER.minRounds;
-      const pos = i + 1;
-      finals.set(r.steamId, { pos, field, rounds: r.rounds, points: r.points });
-      const prize = classified && pos <= ECON.seasonPrizes.length ? ECON.seasonPrizes[pos - 1] * M : 0;
-      if (prize) stmts.push(payStmt(env, r.steamId, k, 'season', prize, `season:${k}`, null, `${c.name}: P${pos}`, now));
-      let outcome = 'stay', champ = c.key, rep = pos === 1 && classified ? REP.champion : 0, promo;
-      if (p.up.includes(r.steamId)) {
-        const to = champMoved(c.key, 1), lic = tierOf(champOf(to).tier).licence;
-        const has = (await licenceHoldings(env, r.steamId)).earned.has(lic);
-        if (has) { outcome = 'up'; champ = to; rep += REP.promoted; promo = null; }
-        else { outcome = 'waiting'; promo = JSON.stringify({ to, until: k + 1 }); }
-      } else if (p.down.includes(r.steamId)) { outcome = 'down'; champ = champMoved(c.key, -1); rep += REP.relegated; promo = null; }
-      moves.set(r.steamId, { from: c.key, champ, promo, rep, outcome });
-      stmts.push(env.DB.prepare(`INSERT OR REPLACE INTO career_seasons (season, steam_id, champ, pos, field, points, rounds, outcome, created)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(k, r.steamId, c.key, classified ? pos : null, field, r.points, r.rounds, outcome, now));
-      const what = { up: `promoted to the ${champOf(champ).name}`, down: `relegated to the ${champOf(champ).name}`,
-        waiting: `promotion earned: the ${tierOf(champOf(champMoved(c.key, 1)).tier).name} licence takes you up`, stay: 'staying' }[outcome];
-      stmts.push(newsStmt(env, r.steamId, 'season', `${s.name}, ${c.name}: ${classified ? `P${pos} of ${field}` : `${r.rounds} of ${CAREER.rallies} rallies, not classified`}; ${what}`, now, prize || null));
-      if (outcome === 'up') {
-        const money = ECON.promotion * tierOf(champOf(champ).tier).m;
-        stmts.push(payStmt(env, r.steamId, k, 'promotion', money, `promotion:${k}`, null, champOf(champ).name, now));
-      }
+  const [{ results: marks }, { results: drivers }, { results: finals }] = await env.DB.batch([
+    env.DB.prepare('SELECT key FROM career_marks WHERE key LIKE ?').bind(`ended:${k}:%`),
+    env.DB.prepare('SELECT * FROM career_drivers'),
+    env.DB.prepare('SELECT * FROM career_seasons WHERE season = ?').bind(k)]);
+  const champsDone = new Set(marks.map((m) => m.key.split(':')[2]));
+  const ended = new Set(finals.map((f) => f.steam_id));  // (a driver moved by a championship ended earlier: not again)
+  const batch = async (stmts) => {
+    try { await env.DB.batch(stmts); return true; } catch (e) {
+      if (/UNIQUE|constraint/i.test(String(e && e.message || e))) return false;   // (another run did it)
+      throw e;
     }
+  };
+  const emptyMarks = [];
+  for (const c of CHAMPS) {
+    if (champsDone.has(c.key)) continue;
+    const here = new Set(drivers.filter((d) => d.champ === c.key && !ended.has(d.steam_id)).map((d) => d.steam_id));
+    const markIt = env.DB.prepare('INSERT INTO career_marks (key, at) VALUES (?, ?)').bind(`ended:${k}:${c.key}`, now);
+    if (!here.size) { emptyMarks.push(markIt); continue; }
+    return await batch([markIt, ...emptyMarks, ...await champEndStmts(env, k, s, c, here, leagues, now)]) ? 'partly' : false;   // (the next next run)
   }
-  // a promotion that waited a season for its licence: taken now, or gone
-  for (const d of drivers) {
-    const pr = parse(d.promo);
-    if (!pr || moves.has(d.steam_id) && moves.get(d.steam_id).outcome === 'waiting' || pr.until > k) continue;
-    const has = (await licenceHoldings(env, d.steam_id)).earned.has(tierOf(champOf(pr.to).tier).licence);
-    const m = moves.get(d.steam_id) || { from: d.champ, champ: d.champ, rep: 0, outcome: 'stay' };
-    if (has && m.outcome !== 'up') { m.champ = pr.to; m.rep += REP.promoted; stmts.push(newsStmt(env, d.steam_id, 'season', `Promoted to the ${champOf(pr.to).name}`, now)); }
-    else if (!has) stmts.push(newsStmt(env, d.steam_id, 'season', `The promotion to the ${champOf(pr.to).name} has lapsed: no licence`, now));
+  // the season's own: a promotion that waited a season for its licence, taken now or gone; the contracts
+  const fin = new Map(finals.map((f) => [f.steam_id, f]));
+  const moves = new Map();                               // sid -> {champ, rep, promo}
+  const moveOf = (d) => { if (!moves.has(d.steam_id)) moves.set(d.steam_id, { from: d.champ, champ: d.champ, rep: 0 }); return moves.get(d.steam_id); };
+  const stmts = [env.DB.prepare('INSERT INTO career_marks (key, at) VALUES (?, ?)').bind(`ended:${k}`, now), ...emptyMarks];
+  const waited = drivers.filter((d) => { const pr = parse(d.promo); return pr && pr.until <= k; });
+  const lic = await licencesEarned(env, waited.map((d) => d.steam_id));
+  for (const d of waited) {
+    const pr = parse(d.promo), m = moveOf(d);
+    if (lic.get(d.steam_id).has(tierOf(champOf(pr.to).tier).licence)) {
+      m.champ = pr.to; m.rep += REP.promoted;
+      stmts.push(newsStmt(env, d.steam_id, 'season', `Promoted to the ${champOf(pr.to).name}`, now));
+    } else stmts.push(newsStmt(env, d.steam_id, 'season', `The promotion to the ${champOf(pr.to).name} has lapsed: no licence`, now));
     m.promo = null;
-    moves.set(d.steam_id, m);
   }
-  // contracts: the season's goals and targets, a works car given back
   const { results: contracts } = await env.DB.prepare(`SELECT c.*, (SELECT COALESCE(SUM(amount), 0) FROM career_ledger WHERE contract_id = c.id)
     AS spent FROM career_contracts c WHERE c.season = ? AND c.state = 'active'`).bind(k).all();
+  const sponsored = JSON.stringify([...new Set(contracts.filter((c) => c.kind === 'sponsor').map((c) => c.steam_id))]);
+  const [{ results: facts }, { results: lastSeason }] = contracts.some((c) => c.kind === 'sponsor') ? await env.DB.batch([
+    env.DB.prepare(`SELECT r.steam_id, r.started, r.facts FROM career_results r JOIN career_rounds x ON x.event_id = r.event_id
+      WHERE x.season = ? AND x.kind = 'round' AND r.steam_id IN (SELECT value FROM json_each(?))`).bind(k, sponsored),
+    env.DB.prepare('SELECT steam_id, pos FROM career_seasons WHERE season = ? AND steam_id IN (SELECT value FROM json_each(?))').bind(k - 1, sponsored),
+  ]) : [{ results: [] }, { results: [] }];
   for (const c of contracts) {
     const t = parse(c.terms, {});
-    const fin = finals.get(c.steam_id) || { pos: null, field: 0, rounds: 0 };
+    const f = fin.get(c.steam_id) || { pos: null, field: 0, rounds: 0 };
+    const final = f.rounds >= CAREER.minRounds ? f.pos : null;
     if (c.kind === 'sponsor') {
-      const { results: rs } = await env.DB.prepare(`SELECT r.facts FROM career_results r JOIN career_rounds x ON x.event_id = r.event_id
-        WHERE r.steam_id = ? AND x.season = ? AND x.kind = 'round' AND r.started >= ?`).bind(c.steam_id, k, c.signed).all();
-      const facts = rs.map((r) => parse(r.facts)).filter(Boolean);
-      const lastSeason = await env.DB.prepare('SELECT pos FROM career_seasons WHERE season = ? AND steam_id = ?').bind(k - 1, c.steam_id).first();
-      const met = goalMet(t.goal, { final: fin.rounds >= CAREER.minRounds ? fin.pos : null, rounds: facts.length,
-        dnfs: facts.filter((f) => f.dnf).length, units: facts.reduce((a, f) => a + objectiveUnits(t.obj, f), 0),
-        lastSeason: lastSeason ? lastSeason.pos : null });
+      const fs = facts.filter((r) => r.steam_id === c.steam_id && r.started >= c.signed).map((r) => parse(r.facts)).filter(Boolean);
+      const last = lastSeason.find((r) => r.steam_id === c.steam_id);
+      const met = goalMet(t.goal, { final, rounds: fs.length, dnfs: fs.filter((x) => x.dnf).length,
+        units: fs.reduce((a, x) => a + objectiveUnits(t.obj, x), 0), lastSeason: last ? last.pos : null });
       const sp = sponsorOf(c.key);
       if (met) stmts.push(payStmt(env, c.steam_id, k, 'goal', t.goalBonus, `goal:${c.id}`, null, sp ? sp.name : c.key, now));
       stmts.push(newsStmt(env, c.steam_id, 'deal', `${sp ? sp.name : c.key}: ${met ? 'the season\'s goal met' : 'the season\'s goal missed'}`, now, met ? t.goalBonus : null));
       t.met = met;
     } else {
       const tm = teamOf(c.key);
-      const met = targetMet(t.target, fin.rounds >= CAREER.minRounds ? fin.pos : null, Math.max(1, fin.field));
-      const m = moves.get(c.steam_id) || { champ: c.champ, rep: 0, outcome: 'stay', promo: undefined };
-      m.rep += met ? REP.targetMet : REP.targetMissed;
-      moves.set(c.steam_id, m);
+      const met = targetMet(t.target, final, Math.max(1, f.field));
+      const d = drivers.find((x) => x.steam_id === c.steam_id);
+      if (d) moveOf(d).rep += met ? REP.targetMet : REP.targetMissed;
       const left = Math.max(0, (t.budget || 0) + (c.spent || 0));
       if (t.leftover && left) stmts.push(payStmt(env, c.steam_id, k, 'leftover', Math.round(left * t.leftover), `leftover:${c.id}`, null, tm ? tm.name : c.key, now));
       stmts.push(env.DB.prepare('UPDATE career_drivers SET car_id = NULL WHERE steam_id = ? AND car_id IN (SELECT id FROM career_cars WHERE contract_id = ?)')
@@ -359,18 +384,55 @@ export async function endSeason(env, k, now) {
     }
     stmts.push(env.DB.prepare('UPDATE career_contracts SET state = \'ended\', ended = ?, terms = ? WHERE id = ?').bind(now, JSON.stringify(t), c.id));
   }
-  for (const [sid, m] of moves) {
-    stmts.push(env.DB.prepare(`UPDATE career_drivers SET champ = ?, rep = MAX(0, rep + ?)${m.promo !== undefined ? ', promo = ?' : ''}, updated = ?
-      WHERE steam_id = ?`).bind(...[m.champ, m.rep, ...(m.promo !== undefined ? [m.promo] : []), now, sid]));
-    const from = (drivers.find((d) => d.steam_id === sid) || {}).champ;
-    if (from && m.champ !== from) {
-      stmts.push(env.DB.prepare('DELETE FROM league_members WHERE league_id = ? AND steam_id = ?').bind(leagues.get(from), sid));
-      stmts.push(memberStmt(env, leagues.get(m.champ), sid, now));
-    }
+  for (const [sid, m] of moves) stmts.push(...moveStmts(env, leagues, sid, m, now));
+  return batch(stmts);
+}
+
+/** A driver's move at a season's end: {from, champ, rep, promo (undefined: kept)} -> statements (their championship's
+ *  league changed with it). */
+function moveStmts(env, leagues, sid, m, now) {
+  const out = [env.DB.prepare(`UPDATE career_drivers SET champ = ?, rep = MAX(0, rep + ?)${m.promo !== undefined ? ', promo = ?' : ''}, updated = ?
+    WHERE steam_id = ?`).bind(...[m.champ, m.rep, ...(m.promo !== undefined ? [m.promo] : []), now, sid])];
+  if (m.from && m.champ !== m.from) {
+    out.push(env.DB.prepare('DELETE FROM league_members WHERE league_id = ? AND steam_id = ?').bind(leagues.get(m.from), sid),
+      memberStmt(env, leagues.get(m.champ), sid, now));
   }
-  stmts.push(markStmt(env, `ended:${k}`, now));
-  for (let i = 0; i < stmts.length; i += 80) await env.DB.batch(stmts.slice(i, i + 80));
-  return true;
+  return out;
+}
+
+/** A championship's season over: its drivers' (`here`: in it now) final places, prizes, promotion (with the licence;
+ *  without, waiting a season for it) and relegation. -> statements. */
+async function champEndStmts(env, k, s, c, here, leagues, now) {
+  const cs = await champSeason(env, leagues.get(c.key), s, now);
+  const rows = cs.standings.filter((r) => here.has(r.steamId));
+  const p = promotionOf(rows, c.tier);
+  const field = p.classified.length;
+  const M = tierOf(c.tier).m;
+  const lic = await licencesEarned(env, p.up);
+  const stmts = [];
+  for (const [i, r] of rows.entries()) {
+    const classified = r.rounds >= CAREER.minRounds;
+    const pos = i + 1;
+    const prize = classified && pos <= ECON.seasonPrizes.length ? ECON.seasonPrizes[pos - 1] * M : 0;
+    if (prize) stmts.push(payStmt(env, r.steamId, k, 'season', prize, `season:${k}`, null, `${c.name}: P${pos}`, now));
+    let outcome = 'stay', champ = c.key, rep = pos === 1 && classified ? REP.champion : 0, promo;
+    if (p.up.includes(r.steamId)) {
+      const to = champMoved(c.key, 1);
+      if (lic.get(r.steamId).has(tierOf(champOf(to).tier).licence)) { outcome = 'up'; champ = to; rep += REP.promoted; promo = null; }
+      else { outcome = 'waiting'; promo = JSON.stringify({ to, until: k + 1 }); }
+    } else if (p.down.includes(r.steamId)) { outcome = 'down'; champ = champMoved(c.key, -1); rep += REP.relegated; promo = null; }
+    stmts.push(env.DB.prepare(`INSERT OR REPLACE INTO career_seasons (season, steam_id, champ, pos, field, points, rounds, outcome, created)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(k, r.steamId, c.key, classified ? pos : null, field, r.points, r.rounds, outcome, now));
+    const what = { up: `promoted to the ${champOf(champ).name}`, down: `relegated to the ${champOf(champ).name}`,
+      waiting: `promotion earned: the ${tierOf(champOf(champMoved(c.key, 1)).tier).name} licence takes you up`, stay: 'staying' }[outcome];
+    stmts.push(newsStmt(env, r.steamId, 'season', `${s.name}, ${c.name}: ${classified ? `P${pos} of ${field}` : `${r.rounds} of ${CAREER.rallies} rallies, not classified`}; ${what}`, now, prize || null));
+    if (outcome === 'up') {
+      const money = ECON.promotion * tierOf(champOf(champ).tier).m;
+      stmts.push(payStmt(env, r.steamId, k, 'promotion', money, `promotion:${k}`, null, champOf(champ).name, now));
+    }
+    stmts.push(...moveStmts(env, leagues, r.steamId, { from: c.key, champ, rep, promo }, now));
+  }
+  return stmts;
 }
 
 // ------------------------------------------------------------------ jobs, licences, interest
@@ -490,28 +552,36 @@ export async function weekOver(env, wk, now) {
   return true;
 }
 
-/** The cron (every 10 minutes): the championships and this season's rallies, the rallies closed settled, last season
- *  ended, last week's jobs and interest, the auction house's lots closed and its own put up. */
+/** The cron (every 10 minutes): the rallies closed settled, last season ended, the championships and this season's
+ *  rallies made, last week's jobs and interest, the auction house's lots closed and its own put up. One heavy job a
+ *  run, in this order (two rounds settled, or a championship's season ended, or a rally made, or side events), the rest
+ *  next run: within the free plan's 50 queries a cron run, shared with the other ticks (about 30 at most here). */
 export async function careerTick(env, now = Date.now()) {
   if (now < epochOf(env)) return { before: true };
   const s = seasonAt(now, epochOf(env));
-  const made = await makeSeason(env, s, now);
-  const sides = await makeSides(env, s, now, await careerLeagues(env, now));   // (the off weeks' side events, a week ahead)
+  const leagues = await careerLeagues(env, now);
   // (the rounds nobody drove in the career: settled at once)
   await env.DB.prepare(`UPDATE career_rounds SET settled = ?1 WHERE settled IS NULL
     AND NOT EXISTS (SELECT 1 FROM career_results r WHERE r.event_id = career_rounds.event_id)
     AND event_id IN (SELECT id FROM league_events WHERE closes + ?2 < ?1)`).bind(now, LIMITS.graceMs).run();
   const { results: due } = await env.DB.prepare(`SELECT r.* FROM career_rounds r JOIN league_events e ON e.id = r.event_id
-    WHERE r.settled IS NULL AND e.closes + ? < ? ORDER BY e.closes LIMIT 20`).bind(LIMITS.graceMs, now).all();
+    WHERE r.settled IS NULL AND e.closes + ? < ? ORDER BY e.closes LIMIT 2`).bind(LIMITS.graceMs, now).all();   // (about 9 queries a round)
   let settled = 0;
   for (const r of due) settled += await settleRound(env, r, now);
-  const ended = await endSeason(env, s.index - 1, now);
+  let busy = due.length > 0;
+  const end = busy ? false : await endSeason(env, s.index - 1, now);   // (a championship a run: 'partly')
+  busy = busy || end === 'partly';
+  const made = busy ? 0 : await makeSeason(env, s, now, { one: true, leagues });   // (a rally a run until the season is made)
+  busy = busy || made > 0;
+  const sides = busy ? 0 : await makeSides(env, s, now, leagues);   // (the off weeks' side events, a week ahead)
+  busy = busy || sides > 0;
   const week = await weekOver(env, weekIndex(now, epochOf(env)) - 1, now);
   // the auction house: the lots closed, the house's cars put up, its lots of the week
-  const closed = await closeAuctions(env, now);
+  const closed = busy ? 0 : await closeAuctions(env, now);
   const relisted = await relistHouse(env, now);
   const lots = await houseWeek(env, weekIndex(now, epochOf(env)), now);
-  return { season: s.name, week: s.week, made, sides, rounds: due.length, settled, ended, weekOver: week, auctions: { closed, relisted, lots } };
+  return { season: s.name, week: s.week, made, sides, rounds: due.length, settled, ended: end === true, weekOver: week,
+    auctions: { closed, relisted, lots } };
 }
 
 // ------------------------------------------------------------------ the API
