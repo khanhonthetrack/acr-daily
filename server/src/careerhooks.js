@@ -1,0 +1,212 @@
+// CAREER's money and its hooks in an event (docs/career.md): src/leaguesapi.js calls these as a career driver starts
+// a career round (or a sanctioned event), finishes a stage, retires and leaves a Service Park, and asks what the app
+// shows with each event (its budget: the money the driver has to spend, the entry, a minute of service). No import of
+// leaguesapi.js here (it imports this); src/career.js has the cron and the API.
+//
+// The money is a ledger (career_ledger): a driver's money is the sum of their rows with no contract_id; a team's
+// budget (a Supported or Works contract) pays the driver's costs first, its rows carrying the contract's id (what is
+// left of it: its terms' budget + the sum of its rows). Each row's `ref` makes it once ('entry:123').
+
+import { carByName, CARS } from './cars.js';
+import { CAREER, champOf, teamOf as teamDef, crewFee, entryFee, ECON, formatOf, overdraftOf, premiumOf, rentPrice, seasonAt, serviceRate,
+  tierOf } from './careerdata.js';
+
+export const epochOf = (env) => (env && Number(env.CAREER_EPOCH)) || CAREER.epoch;
+export const seasonNow = (env, now) => seasonAt(now, epochOf(env));
+export const tierOfChamp = (key) => (champOf(key) || {}).tier || 'rookie';
+const parse = (s, d = null) => { try { return s ? JSON.parse(s) : d; } catch { return d; } };
+export const eur = (n) => `€${Math.round(n).toLocaleString('en')}`;
+export const carName = (id) => (CARS.find((c) => c.id === id) || {}).name || id;
+
+export const driverOf = (env, sid) => env.DB.prepare('SELECT * FROM career_drivers WHERE steam_id = ?').bind(sid).first();
+export const carOf = (env, id) => (id ? env.DB.prepare('SELECT * FROM career_cars WHERE id = ? AND gone IS NULL').bind(id).first() : null);
+
+/** A driver's active team contract (Supported or Works) with what is left of its budget, or null. */
+export async function teamContract(env, sid) {
+  const c = await env.DB.prepare(`SELECT c.*, (SELECT COALESCE(SUM(amount), 0) FROM career_ledger WHERE contract_id = c.id) AS spent
+    FROM career_contracts c WHERE c.steam_id = ? AND c.kind = 'team' AND c.state = 'active'`).bind(sid).first();
+  if (!c) return null;
+  const terms = parse(c.terms, {});
+  return { ...c, terms, left: Math.max(0, (terms.budget || 0) + (c.spent || 0)) };
+}
+/** {money (the driver's own), team (teamContract), spendable (money + the overdraft + the team's budget left)} */
+export async function moneyOf(env, sid, tierId) {
+  const r = await env.DB.prepare('SELECT COALESCE(SUM(amount), 0) AS m FROM career_ledger WHERE steam_id = ? AND contract_id IS NULL')
+    .bind(sid).first();
+  const team = await teamContract(env, sid);
+  const money = r ? r.m : 0;
+  return { money, team, spendable: money + overdraftOf(tierId) + (team ? team.left : 0) };
+}
+
+const ledgerStmt = (env, sid, season, kind, amount, ref, eventId, note, now, contractId = null) => env.DB.prepare(`INSERT OR IGNORE
+  INTO career_ledger (steam_id, season, kind, amount, contract_id, event_id, ref, note, created) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+  .bind(sid, season, kind, Math.round(amount), contractId, eventId || null, ref || null, note || null, now);
+/** Money in (a prize, a retainer): the statement. */
+export const payStmt = (env, sid, season, kind, amount, ref, eventId, note, now) => ledgerStmt(env, sid, season, kind, Math.abs(amount), ref, eventId, note, now);
+/** Costs, in order ([{kind, amount (> 0), ref, note}]), paid from the team's budget first (what is left of it), the rest
+ *  by the driver: the statements. team: teamContract (null: none). */
+export function chargeStmts(env, sid, season, team, costs, eventId, now) {
+  let left = team ? team.left : 0;
+  const out = [];
+  for (const c of costs) {
+    if (!(c.amount > 0)) continue;
+    const t = Math.min(left, c.amount);
+    left -= t;
+    if (t > 0) out.push(ledgerStmt(env, sid, season, c.kind, -t, `${c.ref}:team`, eventId, c.note, now, team.id));
+    if (c.amount - t > 0) out.push(ledgerStmt(env, sid, season, c.kind, -(c.amount - t), c.ref, eventId, c.note, now));
+  }
+  return out;
+}
+export const newsStmt = (env, sid, kind, text, now, amount = null) => env.DB.prepare(
+  'INSERT INTO career_news (steam_id, at, kind, text, amount) VALUES (?, ?, ?, ?, ?)').bind(sid, now, kind, text, amount);
+
+/** A career round's or sanctioned event's row (career_rounds), or null. */
+export const roundOf = (env, eventId) => env.DB.prepare('SELECT * FROM career_rounds WHERE event_id = ?').bind(eventId).first();
+
+/** What a career driver pays as SS1 starts: [{kind, amount, ref, note}] (entry, crew, insurance, a rented car's rent). */
+export function startCosts(round, d, car, eventId) {
+  const tier = round.tier;
+  const out = [{ kind: 'entry', amount: round.kind === 'round' ? entryFee(tier, round.week === 13) : (round.fee || 0), ref: `entry:${eventId}` }];
+  const crew = crewFee(tier, d.crew);
+  if (crew) out.push({ kind: 'crew', amount: crew, ref: `crew:${eventId}`, note: d.crew });
+  if (d.insured) out.push({ kind: 'insurance', amount: premiumOf(tier), ref: `insurance:${eventId}` });
+  if (car && car.source === 'rent') out.push({ kind: 'rent', amount: rentPrice(car.car), ref: `rent:${eventId}`, note: car.car });
+  return out.filter((c) => c.amount > 0);
+}
+
+/** Is this event a career event for this driver? -> {d, round, car (their active car, or null)} or null (an event like
+ *  any other for them: not a career round, or a sanctioned event of another tier). */
+async function careerCase(env, ev, sid) {
+  const round = await roundOf(env, ev.id);
+  if (!round) return null;
+  const d = await driverOf(env, sid);
+  if (!d) return round.kind === 'round' ? { d: null, round, car: null } : null;
+  if (round.kind === 'sanctioned' && tierOfChamp(d.champ) !== round.tier) return null;
+  return { d, round, car: await carOf(env, d.car_id) };
+}
+
+/** SS1 of a career round (or a sanctioned event) starting: the checks and the money. -> null (not a career event for
+ *  this driver: nothing to do), {refuse: why} (no start), {ok: true} (paid; its result row made). car: cars.js's. */
+export async function careerStart(env, ev, sid, car, now) {
+  const c = await careerCase(env, ev, sid);
+  if (!c) return null;
+  const { d, round } = c;
+  if (!d) return { refuse: 'career rounds are for career drivers: start your career on the CAREER page' };
+  if (round.kind === 'round' && round.champ !== d.champ) {
+    return { refuse: `you race in the ${(champOf(d.champ) || {}).name || d.champ} now, not in this championship` };
+  }
+  if (!c.car || !car || c.car.car !== car.id) {
+    if (round.kind === 'sanctioned') return null;       // (another car: not a career start, an event like any other)
+    return { refuse: c.car ? `a career round is driven in your career car: the ${carName(c.car.car)}` : 'buy or rent a car for your championship first (CAREER > GARAGE)' };
+  }
+  const s = seasonAt(now, epochOf(env));
+  const m = await moneyOf(env, sid, round.tier);
+  const costs = startCosts(round, d, c.car, ev.id);
+  const due = costs.reduce((a, x) => a + x.amount, 0);
+  if (m.spendable < due) {
+    return { refuse: `not enough money: the start costs ${eur(due)}, you have ${eur(Math.max(0, m.spendable))} to spend (your overdraft included)` };
+  }
+  await env.DB.batch([
+    ...chargeStmts(env, sid, s.index, m.team, costs, ev.id, now),
+    env.DB.prepare(`UPDATE career_cars SET rounds = rounds + 1 WHERE id = ? AND NOT EXISTS
+      (SELECT 1 FROM career_results WHERE event_id = ? AND steam_id = ?)`).bind(c.car.id, ev.id, sid),
+    env.DB.prepare(`INSERT OR IGNORE INTO career_results (event_id, steam_id, car_id, champ, started) VALUES (?, ?, ?, ?, ?)`)
+      .bind(ev.id, sid, c.car.id, d.champ, now),
+  ]);
+  return { ok: true };
+}
+
+/** The car driven in a career event (its result row's), or null. */
+const resultCar = (env, eventId, sid) => env.DB.prepare(`SELECT c.* FROM career_results r JOIN career_cars c ON c.id = r.car_id
+  WHERE r.event_id = ? AND r.steam_id = ?`).bind(eventId, sid).first();
+/** The parts' life from an entry's damage JSON ({no, parts}): {part: life} (the parts not new), or null (none read). */
+export const partsOf = (dmgJson) => { const d = parse(dmgJson); return d && d.parts && typeof d.parts === 'object' ? d.parts : null; };
+
+/** A stage of a career event finished: the car keeps its damage (as the finish line had it) and the km. */
+export async function careerStage(env, ev, sid, dmgJson, lengthM) {
+  const car = await resultCar(env, ev.id, sid);
+  if (!car) return;
+  const parts = partsOf(dmgJson);
+  await env.DB.prepare('UPDATE career_cars SET condition = COALESCE(?, condition), km = km + ? WHERE id = ?')
+    .bind(parts ? JSON.stringify(parts) : null, Math.max(0, (lengthM || 0) / 1000), car.id).run();
+}
+
+/** A career event retired from: the car keeps its damage, and the truck that fetches it is paid. */
+export async function careerDnf(env, ev, sid, dmgJson, now) {
+  const car = await resultCar(env, ev.id, sid);
+  if (!car) return;
+  const parts = partsOf(dmgJson);
+  const round = await roundOf(env, ev.id);
+  const tier = round.tier;
+  const team = await teamContract(env, sid);
+  await env.DB.batch([
+    env.DB.prepare('UPDATE career_cars SET condition = COALESCE(?, condition) WHERE id = ?').bind(parts ? JSON.stringify(parts) : null, car.id),
+    ...chargeStmts(env, sid, seasonAt(now, epochOf(env)).index, team,
+      [{ kind: 'recovery', amount: ECON.recovery * tierOf(tier).m, ref: `recovery:${ev.id}` }], ev.id, now),
+  ]);
+}
+
+/** POST /api/events/:id/repairs {no, seconds} of a career event: the Service Park's minutes paid. -> null (not a career
+ *  event for this driver: the team budget's, src/teambudget.js) or {charged, budget}. */
+export async function careerRepairs(env, ev, entry, b, nStages, now) {
+  const res = await env.DB.prepare('SELECT 1 AS x FROM career_results WHERE event_id = ? AND steam_id = ?').bind(ev.id, entry.steam_id).first();
+  if (!res) return null;
+  const round = await roundOf(env, ev.id);
+  const d = await driverOf(env, entry.steam_id);
+  if (!round || !d) return null;
+  const no = Math.round(+b.no), seconds = Math.round(+b.seconds);
+  if (!(no >= 0 && no < nStages) || !(seconds >= 0 && seconds <= 4 * 3600)) return { error: 'which stage, how long?' };
+  const charged = Math.round(seconds * serviceRate(round.tier, d.crew) / 60);
+  if (charged > 0) {
+    const team = await teamContract(env, d.steam_id);
+    await env.DB.batch(chargeStmts(env, d.steam_id, seasonAt(now, epochOf(env)).index, team,
+      [{ kind: 'service', amount: charged, ref: `service:${ev.id}:${no}`, note: `SS${no + 1}, ${Math.round(seconds / 6) / 10} min` }], ev.id, now));
+  }
+  const one = await careerForEvents(env, d.steam_id, [ev], [entry], now);
+  return { charged, budget: (one.get(ev.id) || {}).budget || null };
+}
+
+/** What the app gets with each career event of a driver: Map eventId -> {budget, career}. budget is the shape of
+ *  src/teambudget.js budgetForApp (the app's own: the money to spend, the entry, a minute of service), kind 'career',
+ *  in €; career: {carId, car, careerCarId, condition: {part: life} (the damage the car starts with), crew, insured,
+ *  sanctioned, champ}. evs: rows of league_events; entries: the driver's league_entries rows of them. */
+export async function careerForEvents(env, sid, evs, entries, now) {
+  const out = new Map();
+  if (!evs.length) return out;
+  const { results: rounds } = await env.DB.prepare('SELECT * FROM career_rounds WHERE event_id IN (SELECT value FROM json_each(?))')
+    .bind(JSON.stringify(evs.map((e) => e.id))).all();
+  if (!rounds.length) return out;
+  const d = await driverOf(env, sid);
+  if (!d) return out;
+  const tier = tierOfChamp(d.champ);
+  const car = await carOf(env, d.car_id);
+  const m = await moneyOf(env, sid, tier);
+  const { results: mine } = await env.DB.prepare(`SELECT event_id FROM career_results WHERE steam_id = ? AND event_id IN
+    (SELECT value FROM json_each(?))`).bind(sid, JSON.stringify(rounds.map((r) => r.event_id))).all();
+  const inCareer = new Set(mine.map((r) => r.event_id));
+  for (const round of rounds) {
+    if (round.kind === 'round' && round.champ !== d.champ && !inCareer.has(round.event_id)) continue;
+    if (round.kind === 'sanctioned' && round.tier !== tier) continue;
+    const ev = evs.find((e) => e.id === round.event_id);
+    const entry = entries.find((e) => e && e.event_id === round.event_id) || null;
+    const costs = startCosts(round, d, car, round.event_id);
+    const due = costs.reduce((a, x) => a + x.amount, 0);
+    const paid = inCareer.has(round.event_id);
+    const fits = car && ev && (ev.car ? carName(car.car) === ev.car : (ev.car_classes ? JSON.parse(ev.car_classes) : [ev.car_class]).includes((carByName(car.car) || {}).cls));
+    const why = paid || entry ? null : !car ? 'buy or rent a car for your championship first (CAREER > GARAGE)'
+      : !fits ? `your career car, the ${carName(car.car)}, is not one of this event's` : m.spendable < due
+        ? `not enough money: the start costs ${eur(due)}, you have ${eur(Math.max(0, m.spendable))} to spend` : null;
+    // (a sanctioned event driven in another car is no career start: no refusal, the career's numbers only shown)
+    const perMin = serviceRate(round.tier, d.crew);
+    const left = m.spendable - (paid || entry ? 0 : due);
+    out.set(round.event_id, {
+      budget: { kind: 'career', team: m.team ? { id: m.team.id, name: (teamDef(m.team.key) || {}).name || m.team.key } : null, balance: m.spendable, money: m.money,
+        teamLeft: m.team ? m.team.left : 0, fee: due, perMin, minutes: Math.max(0, Math.min(ECON.serviceMaxMin, Math.floor(left / perMin))),
+        paid, canEnter: round.kind === 'sanctioned' ? true : !why, why: round.kind === 'sanctioned' && !fits ? null : why },
+      career: { carId: car ? car.car : null, car: car ? carName(car.car) : null, careerCarId: car ? car.id : null,
+        condition: car ? parse(car.condition, {}) : {}, crew: d.crew, insured: !!d.insured, sanctioned: round.kind === 'sanctioned',
+        champ: d.champ, week: round.week || null, finale: round.week === 13, stagesAtLeast: formatOf(round.tier).stages },
+    });
+  }
+  return out;
+}

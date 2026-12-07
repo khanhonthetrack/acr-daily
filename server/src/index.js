@@ -128,6 +128,7 @@ import { remixApi } from './remixstages.js';
 import { stageVotesApi } from './stagevotes.js';
 import { remixerPage } from './remixerpage.js';
 import { licencesApi } from './licences.js';
+import { careerApi, careerTick } from './career.js';
 import { licencesPage } from './licencespage.js';
 import { LICENCE_SHOTS } from './licenceshots.js';
 import { casualApi, casualPage, casualTick } from './casual.js';
@@ -858,6 +859,9 @@ const sessionCookie = (token, url) => `${SESSION_COOKIE}=${token}; Path=/; HttpO
 
 /** A driver's look changed (the shop, a Twitch sub): today's timing sheets cached are dropped. */
 const looksChanged = (env) => () => dropCached(env, Array.from({ length: DAILIES }, (_, i) => boardKey(dayOf(Date.now()), i + 1)));
+
+/** CAREER is on (CAREER_FROM in wrangler.toml, the first day; empty = off: no championships made, no API). */
+const careerOn = (env, t) => !!env.CAREER_FROM && t >= Date.parse(env.CAREER_FROM);
 
 function isAdmin(req, env) {
   const key = (env.ADMIN_KEY || '').trim();   // a pasted secret often carries a stray newline
@@ -2034,6 +2038,11 @@ async function route(req, env, ctx, L) {
       const res = await licencesApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url), Date.now(), ttDeps(env));
       if (res) return res;
     }
+    if (path === '/api/career' || path.startsWith('/api/career/')) {   // CAREER: seasons, money, garage, deals (src/career.js)
+      if (!careerOn(env, Date.now())) return err('CAREER is not open yet', 404);
+      const res = await careerApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url), Date.now(), { json, err, admin: isAdmin(req, env) });
+      if (res) return res;
+    }
     if (path === '/api/hardcore' || path.startsWith('/api/hardcore/')) {   // REMIX: the hardcore daily (src/hardcore.js)
       const res = await hardcoreApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url), Date.now(), ttDeps(env));
       if (res) return res;
@@ -2307,6 +2316,8 @@ export default {
       ctx.waitUntil(achievementsTick(env, t).catch((e) => console.error('achievements', e)));
       // events with real-world weather: looked up a few hours before they open (src/realweather.js)
       ctx.waitUntil(realWeatherTick(env, t).catch((e) => console.error('real weather', e)));
+      // CAREER (CAREER_FROM): the season's rounds made, closed rounds settled, a season ended, a week's jobs (src/career.js)
+      if (careerOn(env, t)) ctx.waitUntil(careerTick(env, t).catch((e) => console.error('career', e)));
     }
     // the leagues' own Discord channels: an event opened, 24 hours left, its results (src/leaguesapi.js)
     ctx.waitUntil(leagueDiscordTick(env, t).catch((e) => console.error('league discord', e)));

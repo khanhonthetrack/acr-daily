@@ -76,6 +76,7 @@ import { resolveBody } from './remixstages.js';
 import { applyRealWeather, findPlaces } from './realweather.js';
 import { budgetForApp, budgetOf, chargeRepairs, entryFeeStmt, eventBudget, PAID_SQL, refusal, seasonBudgetAdjust, seasonBudgetField,
   seasonBudgetOut, teamBalance, teamIdOf } from './teambudget.js';
+import { careerDnf, careerForEvents, careerRepairs, careerStage, careerStart } from './careerhooks.js';
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status, headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' } });
@@ -762,6 +763,8 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
     const sids = [...new Set(evs.filter((ev) => ev.season_id && ev.league_kind === 'league').map((ev) => ev.season_id))];
     const budgeted = new Map(sids.length ? (await env.DB.prepare(`SELECT * FROM league_seasons WHERE budget IS NOT NULL AND id IN
       (SELECT value FROM json_each(?))`).bind(JSON.stringify(sids)).all()).results.map((s) => [s.id, { season: s, budget: budgetOf(s) }]) : []);
+    // CAREER's rounds and sanctioned events (src/careerhooks.js): the money to spend, the career car and its damage
+    const careerOf = await careerForEvents(env, me.steam_id, evs, mine, now);
     for (const ev of evs) {
       const entry = mine.find((x) => x.event_id === ev.id);
       const h = activeHide(ev, ev.league_kind, now);
@@ -800,6 +803,7 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
         o.budget = await budgetForApp(env, { id: ev.league_id, kind: ev.league_kind, teams: ev.league_teams }, ev, entry || null,
           me.steam_id, budgeted.get(ev.season_id));
       }
+      if (careerOf.has(ev.id)) Object.assign(o, careerOf.get(ev.id));
       out.push(o);
     }
     return json(await withTeams(env, { now, events: out }));
@@ -1265,6 +1269,11 @@ async function eventView(env, ev, l, role, me, now, codeOk = false) {
     const ent = await env.DB.prepare('SELECT * FROM league_entries WHERE event_id = ? AND steam_id = ?').bind(ev.id, me.steam_id).first();
     o.budget = await budgetForApp(env, l, ev, ent, me.steam_id, { season, budget: budgetOf(season) });
   }
+  if (me) {                                                // a CAREER event's (src/careerhooks.js)
+    const ent = await env.DB.prepare('SELECT * FROM league_entries WHERE event_id = ? AND steam_id = ?').bind(ev.id, me.steam_id).first();
+    const c = (await careerForEvents(env, me.steam_id, [ev], ent ? [ent] : [], now)).get(ev.id);
+    if (c) Object.assign(o, c);
+  }
   o.me = { signedIn: !!me, member: !!role && (!o.only || o.only.includes(me.steam_id)), owner: role === 'owner' && !holder, role,
     staff: isStaff(role) && !holder, entry: mine || null, division, readsComments: readsAll };
   // what it was set to hide, for those who can change it or copy it (its edit and copy forms start from it: a copy
@@ -1575,6 +1584,10 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
       const r = await addMember(env, l.id, me.steam_id, now);
       if (!r.ok) return r;
     }
+    // a CAREER round, or a sanctioned event in a career car (src/careerhooks.js): the entry, crew, insurance and rent
+    // paid from the driver's money (a team's budget first), or no start (no entry made: budget, as a team's)
+    const cs = await careerStart(env, ev, me.steam_id, car, now);
+    if (cs && cs.refuse) return json({ status: 'dnf', reason: cs.refuse, budget: true });
     // a season with a team budget (src/teambudget.js): the car's entry paid from its team's credits, or no start (no
     // entry made: the driver may start again once the team has the credits, a grant from the staff)
     const eb = await eventBudget(env, ev, l);
@@ -1658,10 +1671,15 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
         damage = ?, car_state = ? WHERE event_id = ? AND steam_id = ?`)
         .bind(done, timeMs + penMs, status, now, v, dmg, whole, ev.id, me.steam_id),
     ]);
+    await careerStage(env, ev, me.steam_id, dmg, route ? route.length : 0);   // (a career car: its damage and km kept)
     return json({ done, status });
   }
   // the repairs at a service park, paid from the entry's team (a season with a team budget: src/teambudget.js)
-  if (action === 'repairs') return chargeRepairs(env, ev, l, entry, b, nStages, now, { json, err });
+  if (action === 'repairs') {
+    const cr = await careerRepairs(env, ev, entry, b, nStages, now);   // (a career event: the driver's money, src/careerhooks.js)
+    if (cr) return cr.error ? err(cr.error) : json(cr);
+    return chargeRepairs(env, ev, l, entry, b, nStages, now, { json, err });
+  }
   // a stage the game's rally shows driven while the app was not watching (from app 0.1.5): with the event's retirement
   // rule it counts as retired (its slowest time + the rule's minutes) and the entry goes on; without it, a DNF
   if (action === 'missed') {
@@ -1692,6 +1710,7 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
     const whole = carState(b.carState, Math.round(+b.no));
     await env.DB.prepare(`UPDATE league_entries SET status = 'dnf', reason = ?, updated = ?, damage = COALESCE(?, damage),
       car_state = COALESCE(?, car_state) WHERE event_id = ? AND steam_id = ?`).bind(reason, now, dmg, whole, ev.id, me.steam_id).run();
+    await careerDnf(env, ev, me.steam_id, dmg, now);     // (a career car: its damage kept, the recovery paid)
     return json({ status: 'dnf', reason });
   }
   return err('not found', 404);
@@ -1781,6 +1800,16 @@ export async function eventsRows(env, ids, now) {
     resultsOf(env, { eventIds: ids }),
   ]);
   return new Map(evs.map((ev) => [ev.id, standingsOf(ev, res.get(ev.id) || EMPTY, now).rows]));
+}
+
+/** Events' standings in one look (CAREER's settlement, src/career.js): -> Map eventId -> {ev, rows, stages} (eventStandings). */
+export async function eventsStandings(env, ids, now) {
+  if (!ids.length) return new Map();
+  const [{ results: evs }, res] = await Promise.all([
+    env.DB.prepare('SELECT * FROM league_events WHERE id IN (SELECT value FROM json_each(?))').bind(JSON.stringify(ids)).all(),
+    resultsOf(env, { eventIds: ids }),
+  ]);
+  return new Map(evs.map((ev) => [ev.id, { ev, ...standingsOf(ev, res.get(ev.id) || EMPTY, now) }]));
 }
 
 /** matchRows for a holder's matches in one look (a cup's whole bracket): -> Map eventId -> rows; ids: only these. */

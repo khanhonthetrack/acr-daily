@@ -521,6 +521,23 @@ async function overview(env, me) {
   return { licences, remixer: LC.remixer, signedIn: !!me, medals: { silver: LC.silver, bronze: LC.bronze } };
 }
 
+/** A driver's golds and licences (CAREER: promotion needs the next tier's licence, src/career.js): {golds: Map test ->
+ *  when its best run was sent, earned: Map licence id -> when its last gold was}. */
+export async function licenceHoldings(env, sid) {
+  const runs = new Map(((await env.DB.prepare('SELECT test, total_ms, at FROM lc_runs WHERE steam_id = ?').bind(sid).all()).results || [])
+    .map((r) => [r.test, r]));
+  const golds = new Map(), earned = new Map();
+  for (const lic of LICENCES) {
+    let all = lic.tests.length > 0, last = 0;
+    for (const t of lic.tests) {
+      const r = runs.get(testId(lic, t));
+      if (r && medalOf(medalTimes(t), r.total_ms) === 'gold') { golds.set(testId(lic, t), r.at); last = Math.max(last, r.at); } else all = false;
+    }
+    if (all) earned.set(lic.id, last);
+  }
+  return { golds, earned };
+}
+
 async function buildBoard(env, id) {
   const { licence: lic, test: t } = testOf(id);
   const medals = medalTimes(t);
