@@ -8,7 +8,7 @@ under them the tests as numbered tiles, a column per country, each with its meda
 won); the test picked in white, its sheet beside with two tabs (the user, 7 Dec 2026: "2 tabs on the righthand side
 where you can choose Description and leaderboard"; named OBJECTIVE after): OBJECTIVE (what it teaches, the stage, the medal times, my best,
 DRIVE: licences.py, the stage made on this PC by ACR Remixer, then the game on it) and LEADERBOARD (its board).
-Gold on every test earns a licence.
+A medal on every test (bronze or better) earns a licence; gold on every test, its gold licence.
 
 The pictures (the user, 7 Dec 2026: "some shots of the stages for each challenge ... the licence banner is a bit too
 basic. Put some nice suitable graphics ... put some effort in presentation"): the banner, the REMIX photo with the
@@ -24,8 +24,9 @@ from .licences import _fmt, damage_words, medal_name
 
 TAB = 'career'
 # (CAREER's own pages: ig_careerpages.py; LICENCES: here)
-SUBS = (('hq', _('HQ')), ('calendar', _('CALENDAR')), ('standings', _('STANDINGS')), ('garage', _('GARAGE')),
-        ('deals', _('DEALS')), ('money', _('FINANCES')), ('licences', _('LICENCES')))
+SUBS = (('hq', _('HQ')), ('season', _('SEASON')), ('standings', _('STANDINGS')), ('garage', _('GARAGE')),
+        ('dealer', _('DEALER')), ('auctions', _('AUCTIONS')), ('deals', _('DEALS')), ('money', _('FINANCES')),
+        ('licences', _('LICENCES')))
 MEDAL_BG = {'gold': 'FFD60A', 'silver': 'C9CED6', 'bronze': 'C8814A'}
 RANK = {'bronze': 1, 'silver': 2, 'gold': 3}
 TILE_W, TILE_H, GAP = 136, 112, 10
@@ -74,18 +75,18 @@ def _licence_block(x, on):
     """A licence across the top: its letter big, its name, how far (the one picked: white on black's reverse)."""
     fg, dim = (BG, '52525B') if on else (WHITE, MUTED)
     if x.get('earned'):
-        state = _('EARNED · ALL GOLD') if x.get('gold') else _('EARNED')
+        state = _('GOLD LICENCE') if x.get('gold') else _('EARNED · %d / %d GOLD') % (x.get('golds') or 0, x.get('total') or 0)
     elif x.get('comingSoon'):
         state = _('SOON')
     elif not x.get('open'):
         state = _('LOCKED')
     else:
-        state = _('%d / %d GOLD') % (x.get('golds') or 0, x.get('total') or 0)
+        state = _('%d / %d MEDALS') % (x.get('medalled', x.get('passed')) or 0, x.get('total') or 0)
     total = x.get('total') or 0
-    f = (x.get('passed') or 0) / total if total else 0
     w = (PAGE_W - 4 * LIC_GAP) // 5
-    f = (x.get('golds') or 0) / total if total else 0
-    bar = row(size(box(None, bg=GOOD if x.get('earned') else 'FFD60A'), w=max(1, round((w - 36) * f)), h=4),
+    # (how far: the medals to earn it; once earned, the golds to its gold licence)
+    f = ((x.get('golds') if x.get('earned') else x.get('medalled', x.get('passed'))) or 0) / total if total else 0
+    bar = row(size(box(None, bg='FFD60A' if x.get('earned') else GOOD), w=max(1, round((w - 36) * f)), h=4),
               sp(fill=1), pad=[0, 8, 0, 0]) if f else sp(h=12)
     lit = x.get('open') or x.get('earned')
     em = licencemap.emblem(TIER.get(x['id'], 1), 52, fg=BG if on else (WHITE if lit else '52525B'), bg=WHITE if on else BLACK,
@@ -170,17 +171,22 @@ def page(ig):
     tests = lic.get('tests') or []
     pick = m.get('test')
     if not any(t['test'] == pick for t in tests):
-        pick = next((t['test'] for t in tests if (t.get('me') or {}).get('medal') != 'gold'), tests[0]['test'])
+        pick = next((t['test'] for t in tests if not (t.get('me') or {}).get('medal')),
+                    next((t['test'] for t in tests if (t.get('me') or {}).get('medal') != 'gold'), tests[0]['test']))
         m['test'] = pick
     open_ = bool(lic.get('open') or lic.get('earned'))
-    progress = _('EARNED · GOLD ON EVERY TEST') if lic.get('earned') else \
-        _('%d OF %d GOLD') % (lic.get('golds') or 0, lic.get('total') or 0)
+    if lic.get('gold'):
+        progress = _('EARNED · THE GOLD LICENCE: GOLD ON EVERY TEST')
+    elif lic.get('earned'):
+        progress = _('EARNED · %d OF %d GOLD FOR THE GOLD LICENCE') % (lic.get('golds') or 0, lic.get('total') or 0)
+    else:
+        progress = _('%d OF %d WITH A MEDAL') % (lic.get('medalled', lic.get('passed')) or 0, lic.get('total') or 0)
     if not open_:
         progress += ' · ' + _('OPENS ONCE THE LICENCE BEFORE IT IS EARNED')
     left = size(col(kicker(progress, fg=GOOD if lic.get('earned') else MUTED, pad=[0, 0, 0, 12]), _grid(tests, pick, open_, lc),
                     _build_all(lc, lic, open_),
-                    txt(_('Gold on every test earns the licence. Each test is short: only the section after the run-up is '
-                          'timed, and a run with a respawn does not count.'),
+                    txt(_('A medal on every test, bronze or better, earns the licence; gold on every test, the gold licence. '
+                          'Each test is short: only the section after the run-up is timed, and a run with a respawn does not count.'),
                         15, 'medium', MUTED, wrap=True, pad=[0, 16, 0, 0])), w=GRID_W)
     t = next(x for x in tests if x['test'] == pick)
     return col(head, blocks, about, row(left, sp(26), _detail(ig, t, open_), va='t'))
@@ -189,13 +195,13 @@ def page(ig):
 def _hero(ig, lic):
     """The banner: CAREER · LICENCES over the REMIX photo (the game's remixed stages), and the licence picked as a
     licence card: ACR DAILY · RALLY LICENCE, its emblem, its class, the holder, a square per test in its medal's
-    colour, and how far (EARNED / LOCKED / n / 15 GOLD)."""
+    colour, and how far (GOLD LICENCE / EARNED / LOCKED / n / 15 MEDALS)."""
     pic = picture('remix', PAGE_W, HERO_H, fade=False)
     back = img(pic, PAGE_W, HERO_H) if pic else size(box(None, bg=BLACK), w=PAGE_W, h=HERO_H)
     veil = box(None, bg=BLACK, a=0.72)
     words = col(txt(_('CAREER'), 16, 'bold', ACC_TEXT, sp=240),
                 txt(_('LICENCES'), 76, 'bold', WHITE, sh=True),
-                txt(_('ROOKIE TO WORLD  ·  75 TESTS  ·  GOLD TO PASS'), 17, 'bold', SOFT, sp=220, sh=True, pad=[0, 2, 0, 0]),
+                txt(_('ROOKIE TO WORLD  ·  75 TESTS  ·  A MEDAL ON EACH TO PASS'), 17, 'bold', SOFT, sp=220, sh=True, pad=[0, 2, 0, 0]),
                 sp(h=1, fill=1),
                 txt(_('Stages by ACR Remixer (hiro98 & contributors, GPL-3.0-or-later)'), 13, 'medium', MUTED),
                 pad=[34, 26, 0, 22], va='f')
@@ -211,11 +217,11 @@ def _card(ig, lic):
                    sp(fill=1), txt(_('CLASS %s') % lic['id'][:1].upper(), 14, 'bold', WHITE, sp=220), va='c'),
                bg=BLACK, p=[18, 8, 18, 8])
     if lic.get('earned'):
-        stamp, stamp_c = _('EARNED'), '1E7A36'
+        stamp, stamp_c = (_('GOLD LICENCE'), '8A6D00') if lic.get('gold') else (_('EARNED'), '1E7A36')
     elif not lic.get('open'):
         stamp, stamp_c = _('LOCKED'), '71717A'
     else:
-        stamp, stamp_c = _('%d / %d GOLD') % (lic.get('golds') or 0, lic.get('total') or 0), BG
+        stamp, stamp_c = _('%d / %d MEDALS') % (lic.get('medalled', lic.get('passed')) or 0, lic.get('total') or 0), BG
     squares = row(*[size(box(None, bg=MEDAL_BG.get((t.get('me') or {}).get('medal'), 'D4D4D8'), ol='A1A1AA', olw=1),
                          w=26, h=11, pad=[0 if i == 0 else 4, 0, 0, 0]) for i, t in enumerate(tests)])
     holder = ig.app.s.get('name') if hasattr(ig.app, 's') else None
@@ -325,7 +331,7 @@ def _detail(ig, t, open_):
                size(medals, pad=[0, 14, 0, 0]),
                action,
                txt(_('The first DRIVE makes the stage on this PC with ACR Remixer (a minute or two) and restarts the game '
-                     'with it. Silver is gold +10 %, bronze +25 %; only gold passes.'), 14, 'medium', MUTED, wrap=True,
+                     'with it. Silver is gold +10 %, bronze +25 %: any medal counts for the licence, gold for the gold licence.'), 14, 'medium', MUTED, wrap=True,
                    pad=[0, 12, 0, 0]),
                pad=[22, 16, 22, 18])
     return col(stack(photo, over), the_map, bar, box(info, bg=BLACK, ol=LINE2), fill=1)

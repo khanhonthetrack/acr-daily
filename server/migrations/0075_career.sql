@@ -1,6 +1,6 @@
--- CAREER (src/career.js, src/careerdata.js, docs/career.md): seasons of 13 weekly rounds in ten championships (five
--- tiers, Modern and Historic), each an official league of ACR Daily's; a driver's money (euros, never credits), cars,
--- contracts, results and news.
+-- CAREER (src/career.js, src/careerdata.js, docs/career.md): seasons of five rallies in ten championships (five tiers,
+-- Modern and Historic), each an official league of ACR Daily's; a driver's money (euros, never credits), cars (the
+-- dealer's numbered production runs, the auction house), contracts, results and news.
 ALTER TABLE leagues ADD COLUMN career TEXT;     -- a career championship's key ('rookie-m'): ACR Daily's, unlisted
 CREATE UNIQUE INDEX IF NOT EXISTS leagues_career ON leagues (career) WHERE career IS NOT NULL;
 
@@ -33,16 +33,48 @@ CREATE TABLE IF NOT EXISTS career_cars (
   id          INTEGER PRIMARY KEY AUTOINCREMENT,
   steam_id    TEXT NOT NULL,
   car         TEXT NOT NULL,              -- src/cars.js id
-  source      TEXT NOT NULL,              -- new, used, rent, works
+  source      TEXT NOT NULL,              -- how its owner has it: new (the dealer), auction, rent, works, house (the house's lot)
   paid        INTEGER NOT NULL DEFAULT 0,
   condition   TEXT,                       -- JSON {part: life 0-100}: the parts not new, as the last finish line left them
   km          REAL NOT NULL DEFAULT 0,
-  rounds      INTEGER NOT NULL DEFAULT 0,
+  rounds      INTEGER NOT NULL DEFAULT 0, -- rallies started in it (every owner's)
   contract_id INTEGER,                    -- works: the team's contract
   bought      INTEGER NOT NULL,
-  gone        INTEGER                     -- sold, or given back
+  gone        INTEGER,                    -- given back, sold to the house, or a house lot nobody bought
+  batch       INTEGER,                    -- the season (index) it was built in
+  chassis     INTEGER,                    -- its number in its model's run that season (the dealer's: 1 to the run)
+  origin      TEXT,                       -- where it began: dealer, works (a team's car), house
+  listed      INTEGER                     -- career_auctions.id: up for auction now (locked)
 );
 CREATE INDEX IF NOT EXISTS career_cars_driver ON career_cars (steam_id);
+CREATE UNIQUE INDEX IF NOT EXISTS career_cars_chassis ON career_cars (car, batch, chassis) WHERE chassis IS NOT NULL;
+CREATE TABLE IF NOT EXISTS career_auctions (  -- the auction house: a car (with its condition, km and story) for sale
+  id       INTEGER PRIMARY KEY AUTOINCREMENT,
+  car_id   INTEGER NOT NULL,              -- career_cars.id
+  seller   TEXT NOT NULL,                 -- a steam_id, or 'house'
+  lo       INTEGER NOT NULL,              -- the estimate (EUR)
+  hi       INTEGER NOT NULL,
+  start    INTEGER NOT NULL,              -- the first bid's least
+  reserve  INTEGER NOT NULL DEFAULT 0,    -- the least it sells for
+  closes   INTEGER NOT NULL,              -- (a late bid moves it on)
+  state    TEXT NOT NULL,                 -- open, sold, unsold, withdrawn
+  top      INTEGER,                       -- the highest bid
+  top_sid  TEXT,                          -- and its bidder (their money held until outbid or the close)
+  bids     INTEGER NOT NULL DEFAULT 0,
+  price    INTEGER,                       -- sold: the hammer price
+  created  INTEGER NOT NULL,
+  settled  INTEGER
+);
+CREATE INDEX IF NOT EXISTS career_auctions_open ON career_auctions (state, closes);
+CREATE INDEX IF NOT EXISTS career_auctions_top ON career_auctions (top_sid, state);
+CREATE TABLE IF NOT EXISTS career_bids (
+  id         INTEGER PRIMARY KEY AUTOINCREMENT,
+  auction_id INTEGER NOT NULL,
+  steam_id   TEXT NOT NULL,
+  amount     INTEGER NOT NULL,
+  at         INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS career_bids_auction ON career_bids (auction_id, amount);
 CREATE TABLE IF NOT EXISTS career_contracts (
   id       INTEGER PRIMARY KEY AUTOINCREMENT,
   steam_id TEXT NOT NULL,
@@ -62,7 +94,7 @@ CREATE TABLE IF NOT EXISTS career_rounds (
   season   INTEGER NOT NULL,
   tier     TEXT NOT NULL,
   champ    TEXT,                          -- round: its championship
-  week     INTEGER,                       -- round: 1 to 13 (13: the Season Finale)
+  no       INTEGER,                       -- round: the season's rally, 1 to 5 (5: the Season Finale)
   fee      INTEGER,                       -- sanctioned: its entry fee (€)
   by       TEXT,                          -- sanctioned: who asked
   settled  INTEGER,

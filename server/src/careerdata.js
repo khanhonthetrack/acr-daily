@@ -1,7 +1,13 @@
-// CAREER's rules and numbers (docs/career.md), no database: the year (4 seasons of 13 weeks), the ladder (5 tiers, each
-// with a Modern and a Historic championship), a round's format, the money (what comes in, what goes out), the cars'
-// prices and condition, sponsors, teams, jobs, reputation, promotion and relegation. src/career.js uses them with the
-// database; the app gets the numbers it shows from GET /api/career.
+// CAREER's rules and numbers (docs/career.md), no database: the year (4 seasons of 13 weeks, five rallies each), the
+// ladder (5 tiers, each with a Modern and a Historic championship, like the world championship's classes on one
+// event: every tier drives the same rally, the lower ones fewer of its stages), the money (what comes in, what goes
+// out), the cars (the dealer's numbered production runs, prices, condition, the auction house's guide prices),
+// sponsors, teams, jobs, reputation, promotion and relegation. src/career.js uses them with the database; the app gets
+// the numbers it shows from GET /api/career.
+//
+// The user, 7 Dec 2026: "in the season there should be 5 main rallies (with points) ... Rookies it's 8 stages variant,
+// club 12, national 16, continental 18 and world 20. So technically, everyone drives but some drive more, there are
+// different cars. Imagine we want to make a realistic type career of WRC1, WRC2, WRC3" (the names stay our own).
 
 import { CARS, carByName } from './cars.js';
 import { RALLY_WEATHER } from './conditions.js';
@@ -10,12 +16,15 @@ const DAY = 86400000;
 export const CAREER = {
   epoch: Date.UTC(2026, 11, 7),       // Monday 7 December 2026, 00:00 UTC: Winter 2027 starts (env CAREER_EPOCH)
   weeks: 13, seasonDays: 91,
+  rallies: 5,                         // a season's championship rallies (the last: the Season Finale)
+  rallyWeeks: [1, 4, 7, 10, 12],      // the week each opens (on its Monday), open two weeks: weeks 3, 6 and 9 are off
+  rallyDays: 14,
   startMoney: 35000,
-  minRounds: 4,                       // rounds started in a season to be classified for promotion / relegation
+  minRounds: 3,                       // rallies started in a season to be classified for promotion / relegation
   up: 0.2, down: 0.15,                // the top 20 % go up, the bottom 15 % down
-  count: 9,                           // each driver's best 9 of the 13 rounds count
   claimWeeks: 4,                      // a promotion waiting for its licence: taken at once in a season's first 4 weeks
-  points: { table: [25, 18, 15, 12, 10, 8, 6, 4, 2, 1], finisher: 1 }, power: [3, 2, 1],
+  // the world championship's: the top ten score, the Power Stage (each tier's last stage) 5-4-3-2-1; every rally counts
+  points: { table: [25, 18, 15, 12, 10, 8, 6, 4, 2, 1], finisher: 0 }, power: [5, 4, 3, 2, 1],
 };
 export const QUARTERS = ['Winter', 'Spring', 'Summer', 'Autumn'];
 
@@ -34,24 +43,30 @@ export function seasonAt(t, epoch = CAREER.epoch) {
 }
 /** A week's index since the epoch (the jobs' key). */
 export const weekIndex = (t, epoch = CAREER.epoch) => Math.floor((t - epoch) / (7 * DAY));
+/** A season's rally `no` (1-5): when it opens and closes. */
+export function rallyWindow(s, no) {
+  const opens = s.starts + (CAREER.rallyWeeks[no - 1] - 1) * 7 * DAY;
+  return { opens, closes: Math.min(s.ends, opens + CAREER.rallyDays * DAY) };
+}
+/** The rally open at time t in season s (its no), or null (an off-week). */
+export const rallyAt = (s, t) => {
+  for (let no = 1; no <= CAREER.rallies; no++) { const w = rallyWindow(s, no); if (t >= w.opens && t < w.closes) return no; }
+  return null;
+};
 
 // ------------------------------------------------------------------ the ladder
 
 const RULES = (penalty, damageIntensity, wear, failures) => ({ penalty, respawn: true, damage: true, damageIntensity, wear,
   failures, hardcore: false, assists: 'any' });
-// format: a round's stages, days (the game's days: the stages split as evenly as can be, day 1 the longest) and most km;
-// finale: the Season Finale's (round 13). A service park opens each day, and at midday on a day of 4 stages or more.
+// stages: how much of the rally's route a tier drives (from SS1: Rookie day 1, Club and day 2's morning loop, National
+// days 1 and 2, Continental and day 3's first loop, World all of it); licence: the one needed to race in the tier
+// (Rookie's to start a career: bronze or better on all its tests, the user, 7 Dec 2026)
 export const TIERS = [
-  { id: 'rookie', name: 'Rookie', m: 1, licence: null, rules: RULES('light', 'light', 'light', 'off'),
-    format: { stages: 3, days: 1, maxKm: 22 }, finale: { stages: 4, days: 1, maxKm: 30 } },
-  { id: 'club', name: 'Club', m: 2, licence: 'club', rules: RULES('light', 'severe', 'light', 'off'),
-    format: { stages: 4, days: 1, maxKm: 32 }, finale: { stages: 5, days: 1, maxKm: 42 } },
-  { id: 'national', name: 'National', m: 4, licence: 'national', rules: RULES('realistic', 'severe', 'light', 'off'),
-    format: { stages: 5, days: 1, maxKm: 45 }, finale: { stages: 6, days: 2, maxKm: 60 } },
-  { id: 'continental', name: 'Continental', m: 8, licence: 'continental', rules: RULES('realistic', 'realistic', 'severe', 'light'),
-    format: { stages: 6, days: 2, maxKm: 62 }, finale: { stages: 7, days: 2, maxKm: 82 } },
-  { id: 'world', name: 'World', m: 16, licence: 'world', rules: RULES('realistic', 'realistic', 'realistic', 'light'),
-    format: { stages: 8, days: 2, maxKm: 90 }, finale: { stages: 9, days: 2, maxKm: 115 } },
+  { id: 'rookie', name: 'Rookie', m: 1, licence: 'rookie', stages: 8, rules: RULES('light', 'light', 'light', 'off') },
+  { id: 'club', name: 'Club', m: 2, licence: 'club', stages: 12, rules: RULES('light', 'severe', 'light', 'off') },
+  { id: 'national', name: 'National', m: 4, licence: 'national', stages: 16, rules: RULES('realistic', 'severe', 'light', 'off') },
+  { id: 'continental', name: 'Continental', m: 8, licence: 'continental', stages: 18, rules: RULES('realistic', 'realistic', 'severe', 'light') },
+  { id: 'world', name: 'World', m: 16, licence: 'world', stages: 20, rules: RULES('realistic', 'realistic', 'realistic', 'light') },
 ];
 export const tierOf = (id) => TIERS.find((t) => t.id === id) || null;
 export const tierIndex = (id) => TIERS.findIndex((t) => t.id === id);
@@ -83,15 +98,15 @@ export const champsOfCar = (carId) => CHAMPS.filter((c) => carFitsChamp(carId, c
 
 // ------------------------------------------------------------------ the calendar
 
-// Each season's rallies, round 1 to 13 (the Finale last): the real calendar's seasons (Sweden in the snow only in Winter)
-// (the Finale where the whole of a World round fits: Monte Carlo has the roads for 9 stages, Greece for 8, Alsace and
-// Wales for 6)
+// Each season's five rallies in order (the last the Season Finale): every country the game has, once a season, the
+// order changing with the season (Winter opens in Monte Carlo and Sweden, as the real calendar does)
 export const ROTATIONS = [
-  ['Monte Carlo', 'Sweden', 'Wales', 'Alsace', 'Sweden', 'Monte Carlo', 'Greece', 'Sweden', 'Wales', 'Monte Carlo', 'Alsace', 'Sweden', 'Monte Carlo'],
-  ['Alsace', 'Greece', 'Wales', 'Monte Carlo', 'Greece', 'Alsace', 'Wales', 'Greece', 'Alsace', 'Wales', 'Greece', 'Alsace', 'Monte Carlo'],
-  ['Greece', 'Alsace', 'Wales', 'Greece', 'Monte Carlo', 'Alsace', 'Greece', 'Wales', 'Alsace', 'Greece', 'Monte Carlo', 'Wales', 'Greece'],
-  ['Wales', 'Alsace', 'Greece', 'Monte Carlo', 'Wales', 'Alsace', 'Greece', 'Wales', 'Monte Carlo', 'Alsace', 'Greece', 'Wales', 'Monte Carlo'],
+  ['Monte Carlo', 'Sweden', 'Wales', 'Alsace', 'Greece'],
+  ['Alsace', 'Greece', 'Sweden', 'Wales', 'Monte Carlo'],
+  ['Greece', 'Wales', 'Sweden', 'Alsace', 'Monte Carlo'],
+  ['Wales', 'Alsace', 'Greece', 'Sweden', 'Monte Carlo'],
 ];
+export const rallyName = (no, rally) => (no === CAREER.rallies ? `Season Finale · ${rally}` : `Rally ${no} · ${rally}`);
 const SNOW = ['LightSnow', 'HeavySnow', 'Blizzard'];
 /** A stage's weather for a season's rally: the rally's own odds (conditions.js), no snow outside Winter but in Sweden. */
 export function careerWeather(rally, quarter, rand = Math.random) {
@@ -117,38 +132,62 @@ export function slotsOf(n, days = 1) {
   }
   return out;
 }
-/** A tier's round format ({stages, days, maxKm}; round 13: the Finale's). */
-export const formatOf = (tierId, finale = false) => { const t = tierOf(tierId); return finale ? t.finale : t.format; };
-/** The slots a round tries, longest first: a rally with few roads (Alsace and Wales have two each) can't always host the
- *  whole format, so one stage fewer each time (3 at least; km in step). -> [{slots, maxKm}] */
-export function slotTries(tierId, finale = false) {
-  const f = formatOf(tierId, finale), out = [];
-  for (let n = f.stages; n >= Math.min(3, f.stages); n--) {
-    out.push({ slots: slotsOf(n, Math.min(f.days, Math.floor(n / 3) || 1)), maxKm: Math.round(f.maxKm * n / f.stages) });
-  }
-  return out;
+// A rally's route (the World tier's whole of it): three days, each a loop of stages driven twice, morning and afternoon,
+// a service park before each loop: day 1 and day 2 four stages a loop (8 a day), day 3 two (4), 20 stages in all from
+// 10 roads. A rally with fewer roads (Wales: 8 ways through its forests) drives a few of them a third time.
+export const ROUTE_LOOPS = [4, 4, 2];
+/** The route's 20 slots: [{day, loop (0-2), pass (1, 2), at (the stage's place in its loop), service, time}]. */
+export function routeSlots() {
+  return ROUTE_LOOPS.flatMap((n, d) => slotsOf(2 * n, 1).map((x, k) => ({ ...x, day: d + 1, loop: d, pass: k < n ? 1 : 2, at: k % n })));
 }
+/** The route from `k` different stages (drawn, k <= 10): each loop's places [[stage index]...]: the first stages fill the
+ *  loops in order; places left over take earlier loops' stages (a third run), never two of one loop the same. */
+export function routeLoops(k) {
+  const loops = [];
+  let next = 0;
+  const reuse = [];
+  for (const n of ROUTE_LOOPS) {
+    const loop = [];
+    for (let i = 0; i < n; i++) {
+      if (next < k) loop.push(next++);
+      else {
+        const pick = reuse.find((x) => !loop.includes(x)) ?? loops.flat().find((x) => !loop.includes(x));
+        loop.push(pick);
+        reuse.splice(reuse.indexOf(pick), 1);
+        reuse.push(pick);
+      }
+    }
+    loops.push(loop);
+    if (!reuse.length) reuse.push(...loops.flat().filter((x, i, a) => a.indexOf(x) === i));
+  }
+  return loops;
+}
+/** A tier's stages of the route (from SS1). */
+export const stagesOfTier = (tierId) => (tierOf(tierId) || TIERS[0]).stages;
+/** A sanctioned event's fewest stages for a tier (half its championship's: a community event has 16 at most). */
+export const sanctionMin = (tierId) => Math.ceil(stagesOfTier(tierId) / 2);
 
 // ------------------------------------------------------------------ money
 
+// (a rally: the tier's share of a 20-stage route, a few hundred km at World; the numbers × M, the tier's)
 export const ECON = {
-  entry: 500, finaleEntry: 1.5, startMoney: 400, purse: 6000, finalePurse: 2,
+  entry: 1200, finaleEntry: 1.5, startMoney: 1000, purse: 15000, finalePurse: 1.5,
   split: [25, 18, 15, 12, 10, 8, 6, 4, 2],           // % of the purse, P1 to P9
   fieldBase: 0.4, fieldPer: 0.06,                    // a purse × (0.4 + 0.06 a finisher), at most × 1
-  recovery: 300,                                      // a DNF
+  recovery: 500,                                      // a DNF
   serviceMin: 50, serviceMaxMin: 60,                  // a minute of the game's mechanics; a park's most
   garagePoint: 8,                                     // a point of a part's life, × its weight
-  overdraft: 4000, interest: 0.04,                    // money below zero down to −4,000 × M; 4 % a week of it
-  seasonPrizes: [10000, 6000, 4000, 2500, 1500], promotion: 10000,
-  licence: 4000, licenceGold: 150,
-  usedShare: 0.6, rentShare: 0.06, saleShare: 0.8,
+  overdraft: 6000, interest: 0.04,                    // money below zero down to -6,000 × M; 4 % a week of it
+  seasonPrizes: [15000, 9000, 6000, 4000, 2500], promotion: 10000,
+  licence: 4000, licenceGold: 150, goldLicence: 3000, // a licence earned; a test's gold; gold on all of a licence's tests
+  rentShare: 0.1,                                     // a rented car: its price × this, each rally started
 };
 export const CREWS = {
   privateer: { fee: 0, service: 1, garage: 1 },
-  semipro: { fee: 250, service: 0.75, garage: 0.85 },
-  works: { fee: 600, service: 0.5, garage: 0.7 },
+  semipro: { fee: 500, service: 0.75, garage: 0.85 },
+  works: { fee: 1200, service: 0.5, garage: 0.7 },
 };
-export const INSURANCE = { premium: 200, share: 0.75, excess: 150 };
+export const INSURANCE = { premium: 450, share: 0.75, excess: 150 };
 export const PART_WEIGHT = { engine: 3, gearbox: 2, turbo: 2, radiator: 1 };
 export const partWeight = (part) => {
   const p = String(part).toLowerCase();
@@ -179,7 +218,7 @@ export const serviceRate = (tierId, crew = 'privateer') => Math.round(ECON.servi
 export const overdraftOf = (tierId) => ECON.overdraft * M(tierId);
 export const crewFee = (tierId, crew) => (CREWS[crew] || CREWS.privateer).fee * M(tierId);
 export const premiumOf = (tierId) => INSURANCE.premium * M(tierId);
-/** A round's purse: the tier's, the Finale's double, less for a small field. */
+/** A rally's purse: the tier's, the Finale's half as much again, less for a small field. */
 export function purseOf(tierId, finishers, finale = false) {
   const f = Math.min(1, ECON.fieldBase + ECON.fieldPer * Math.max(0, finishers));
   return Math.round(ECON.purse * M(tierId) * (finale ? ECON.finalePurse : 1) * f);
@@ -200,40 +239,91 @@ export function repairQuote(condition, parts, tierId, crew = 'privateer', insure
   const insurer = insured && afterCrew > excess ? Math.round((afterCrew - excess) * INSURANCE.share) : 0;
   return { lines, gross, crew: gross - afterCrew, insurer, total: afterCrew - insurer };
 }
-const lifeAvg = (cond) => {
-  const v = Object.values(cond || {}).filter((x) => typeof x === 'number');
-  return v.length ? v.reduce((a, x) => a + Math.max(0, Math.min(100, x)), 0) / v.length : 100;
+// ------------------------------------------------------------------ cars: the dealer and the auction house
+
+// The user, 7 Dec 2026: "you can buy new cars at a saloon/dealer (some limited number produced) but used cars can be
+// bought/sold at an auction house ... with potential auction price. When you sell/buy, it keeps the state of conditions,
+// so could be broken heavily." A model's production run: a new batch each season, numbered (chassis 1 to the run),
+// smaller the higher the car races (its lowest tier).
+export const PRODUCTION = { rookie: 40, club: 30, national: 20, continental: 12, world: 8 };
+/** The lowest tier a car races in (its championships'), or null. */
+export const carTier = (carId) => {
+  const ks = CHAMPS.filter((c) => carsOfChamp(c.key).some((x) => x.id === carId)).map((c) => tierIndex(c.tier));
+  return ks.length ? TIERS[Math.min(...ks)].id : null;
 };
-/** What a car sells for: never above 80 % of what was paid; less for a worn car (its parts' life) and an old one. */
-export function saleValue(car) {
-  if (!car || car.source === 'rent' || car.source === 'works') return 0;
-  const worn = 0.6 + 0.4 * lifeAvg(car.condition) / 100;
-  const age = Math.max(0.5, 1 - 0.015 * (car.rounds || 0));
-  return Math.round((car.paid || 0) * ECON.saleShare * worn * age / 10) * 10;
-}
-export const usedPrice = (carId) => Math.round((PRICES[carId] || 0) * ECON.usedShare / 100) * 100;
+/** A model's run in a season (how many the dealer gets). */
+export const runOf = (carId) => PRODUCTION[carTier(carId)] || 0;
 export const rentPrice = (carId) => Math.round((PRICES[carId] || 0) * ECON.rentShare / 10) * 10;
-/** A used car's condition: engine and gearbox 70 to 90 % (rand -> [0, 1)). */
-export const usedCondition = (rand = Math.random) => ({ Engine: Math.round(70 + 20 * rand()), GearBox: Math.round(70 + 20 * rand()) });
+
+export const AUCTION = {
+  hours: [24, 48, 72],              // how long a lot is open
+  snipeMs: 5 * 60000,               // a bid in the last 5 minutes: 5 minutes more
+  commission: 0.05,                 // the house's, of the hammer price, paid by the seller
+  houseShare: 0.6,                  // the house buys a car at once for 60 % of its guide price
+  estimate: [0.85, 1.1],            // the estimate: the guide price × these
+  opens: 0.5,                       // bids open at half the estimate's low end
+  reserveMax: 2,                    // a seller's reserve: up to twice the estimate's high end
+  listings: 3,                      // a driver's lots open at once
+  lots: 2,                          // the house's lots each week, a tier
+};
+const r100 = (x) => Math.max(0, Math.round(x / 100) * 100);
+/** What a car is worth on the market: its new price, less its age (8 % off the dealer's lot, 2.5 % a rally, 40 % of
+ *  new at least) and the garage bill to put it back to new; more for its story (a rally win 6 %, a podium 2 %, an
+ *  ex-works car 15 %; 1.5× at most). A wreck is still worth its parts: 10 % of new. car: {car, condition, rounds,
+ *  origin}; story: {wins, podiums}. */
+export function guidePrice(car, story = {}) {
+  const price = PRICES[car.car] || 0;
+  if (!price) return 0;
+  const age = Math.max(0.4, 0.92 - 0.025 * (car.rounds || 0));
+  const bill = repairQuote(car.condition || {}, null, carTier(car.car) || 'rookie').gross;
+  const fame = Math.min(1.5, 1 + 0.06 * (story.wins || 0) + 0.02 * (story.podiums || 0) + (car.origin === 'works' ? 0.15 : 0));
+  return r100(Math.max(price * 0.1, price * age - bill) * fame);
+}
+/** A lot's estimate and where its bids open: {lo, hi, start}. */
+export function estimateOf(guide) {
+  const lo = r100(guide * AUCTION.estimate[0]), hi = Math.max(lo + 100, r100(guide * AUCTION.estimate[1]));
+  return { lo, hi, start: Math.max(100, r100(lo * AUCTION.opens)) };
+}
+/** The least a bid may raise the top one by. */
+export const increment = (top) => (top < 10000 ? 250 : top < 50000 ? 500 : top < 200000 ? 1000 : 2500);
+/** The house's lots of a week for a tier (the same if drawn again): [{car, condition, km, rounds, origin, batchBack
+ *  (seasons old), hours}]. Some are wrecks; some ex-works. */
+export function houseLots(wk, tierId) {
+  const rand = seeded(`lots:${wk}:${tierId}`);
+  const pool = [...new Set(champsOfTier(tierId).flatMap((c) => carsOfChamp(c.key).map((x) => x.id)))];
+  const out = [];
+  for (let i = 0; i < AUCTION.lots && pool.length; i++) {
+    const car = pool[Math.floor(rand() * pool.length)];
+    const wreck = rand() < 0.3, works = rand() < 0.2;
+    const life = (lo, hi) => Math.round(lo + (hi - lo) * rand());
+    // (the parts the game was seen to use: docs/replays.md, licences.js broken)
+    const condition = wreck
+      ? { Engine: life(5, 45), GearBox: life(15, 60), Radiator: life(10, 70) }
+      : { Engine: life(60, 97), GearBox: life(65, 98), Radiator: life(80, 100) };
+    out.push({ car, condition, km: life(150, 2500), rounds: life(2, 14), origin: works ? 'works' : 'house', batchBack: 1 + Math.floor(rand() * 3),
+      hours: AUCTION.hours[1 + Math.floor(rand() * 2)] });
+  }
+  return out;
+}
 
 // ------------------------------------------------------------------ sponsors
 
-// obj: what each round pays for (objectiveUnits); goal: the season's (goalMet); retainer, bonus, goalBonus: € × M;
+// obj: what each rally pays for (objectiveUnits); goal: the season's five rallies' (goalMet); retainer, bonus, goalBonus: € × M;
 // tier: the lowest tier they look at; rep: the reputation they want
 export const SPONSORS = [
-  { key: 'kestrel', name: 'Kestrel Fuels', color: '#E4572E', obj: 'top5', goal: { kind: 'champ', n: 3 }, retainer: 300, bonus: 500, goalBonus: 4000, tier: 0, rep: 0 },
-  { key: 'halden', name: 'Halden Insurance', color: '#2E86AB', obj: 'clean80', goal: { kind: 'noDnf', n: 8 }, retainer: 250, bonus: 600, goalBonus: 3000, tier: 0, rep: 0 },
-  { key: 'nordlys', name: 'Nordlys Tyres', color: '#3BB273', obj: 'loose3', goal: { kind: 'count', n: 3 }, retainer: 200, bonus: 900, goalBonus: 4000, tier: 0, rep: 10 },
-  { key: 'bramble', name: 'Bramble Coffee', color: '#8C5E3C', obj: 'finish', goal: { kind: 'count', n: 10 }, retainer: 350, bonus: 250, goalBonus: 2500, tier: 0, rep: 0 },
-  { key: 'ferrovia', name: 'Ferrovia Logistics', color: '#F2A541', obj: 'stageWins', goal: { kind: 'count', n: 10 }, retainer: 250, bonus: 400, goalBonus: 5000, tier: 1, rep: 20 },
-  { key: 'copperline', name: 'Copperline Telecom', color: '#C46D3B', obj: 'better', goal: { kind: 'lastSeason' }, retainer: 300, bonus: 700, goalBonus: 3000, tier: 0, rep: 0 },
-  { key: 'atlas', name: 'Atlas Brakes', color: '#6C757D', obj: 'noPenalty', goal: { kind: 'count', n: 6 }, retainer: 250, bonus: 400, goalBonus: 2000, tier: 0, rep: 0 },
-  { key: 'vireo', name: 'Vireo Energy', color: '#9BC53D', obj: 'power3', goal: { kind: 'count', n: 4 }, retainer: 250, bonus: 800, goalBonus: 3000, tier: 1, rep: 15 },
-  { key: 'marlow', name: 'Marlow Watches', color: '#B8A44C', obj: 'within5', goal: { kind: 'count', n: 5 }, retainer: 300, bonus: 900, goalBonus: 4000, tier: 2, rep: 40 },
-  { key: 'granite', name: 'Granite Bank', color: '#4A4E69', obj: 'none', goal: { kind: 'champ', n: 3 }, retainer: 700, bonus: 0, goalBonus: 8000, tier: 2, rep: 60 },
-  { key: 'pinewood', name: 'Pinewood Outdoor', color: '#2D6A4F', obj: 'gravel5', goal: { kind: 'count', n: 4 }, retainer: 250, bonus: 700, goalBonus: 3000, tier: 0, rep: 5 },
-  { key: 'riviera', name: 'Riviera Motors', color: '#D62246', obj: 'tarmac5', goal: { kind: 'count', n: 4 }, retainer: 250, bonus: 700, goalBonus: 3000, tier: 0, rep: 5 },
-  { key: 'northwind', name: 'Northwind Air', color: '#5FA8D3', obj: 'rival', goal: { kind: 'count', n: 5 }, retainer: 250, bonus: 800, goalBonus: 3500, tier: 1, rep: 15 },
+  { key: 'kestrel', name: 'Kestrel Fuels', color: '#E4572E', obj: 'top5', goal: { kind: 'champ', n: 3 }, retainer: 750, bonus: 1250, goalBonus: 4000, tier: 0, rep: 0 },
+  { key: 'halden', name: 'Halden Insurance', color: '#2E86AB', obj: 'clean80', goal: { kind: 'noDnf', n: 4 }, retainer: 625, bonus: 1500, goalBonus: 3000, tier: 0, rep: 0 },
+  { key: 'nordlys', name: 'Nordlys Tyres', color: '#3BB273', obj: 'loose3', goal: { kind: 'count', n: 2 }, retainer: 500, bonus: 2250, goalBonus: 4000, tier: 0, rep: 10 },
+  { key: 'bramble', name: 'Bramble Coffee', color: '#8C5E3C', obj: 'finish', goal: { kind: 'count', n: 5 }, retainer: 875, bonus: 625, goalBonus: 2500, tier: 0, rep: 0 },
+  { key: 'ferrovia', name: 'Ferrovia Logistics', color: '#F2A541', obj: 'stageWins', goal: { kind: 'count', n: 8 }, retainer: 625, bonus: 1000, goalBonus: 5000, tier: 1, rep: 20 },
+  { key: 'copperline', name: 'Copperline Telecom', color: '#C46D3B', obj: 'better', goal: { kind: 'lastSeason' }, retainer: 750, bonus: 1750, goalBonus: 3000, tier: 0, rep: 0 },
+  { key: 'atlas', name: 'Atlas Brakes', color: '#6C757D', obj: 'noPenalty', goal: { kind: 'count', n: 4 }, retainer: 625, bonus: 1000, goalBonus: 2000, tier: 0, rep: 0 },
+  { key: 'vireo', name: 'Vireo Energy', color: '#9BC53D', obj: 'power3', goal: { kind: 'count', n: 3 }, retainer: 625, bonus: 2000, goalBonus: 3000, tier: 1, rep: 15 },
+  { key: 'marlow', name: 'Marlow Watches', color: '#B8A44C', obj: 'within5', goal: { kind: 'count', n: 3 }, retainer: 750, bonus: 2250, goalBonus: 4000, tier: 2, rep: 40 },
+  { key: 'granite', name: 'Granite Bank', color: '#4A4E69', obj: 'none', goal: { kind: 'champ', n: 3 }, retainer: 1750, bonus: 0, goalBonus: 8000, tier: 2, rep: 60 },
+  { key: 'pinewood', name: 'Pinewood Outdoor', color: '#2D6A4F', obj: 'gravel5', goal: { kind: 'count', n: 2 }, retainer: 625, bonus: 1750, goalBonus: 3000, tier: 0, rep: 5 },
+  { key: 'riviera', name: 'Riviera Motors', color: '#D62246', obj: 'tarmac5', goal: { kind: 'count', n: 2 }, retainer: 625, bonus: 1750, goalBonus: 3000, tier: 0, rep: 5 },
+  { key: 'northwind', name: 'Northwind Air', color: '#5FA8D3', obj: 'rival', goal: { kind: 'count', n: 3 }, retainer: 625, bonus: 2000, goalBonus: 3500, tier: 1, rep: 15 },
 ];
 export const OBJECTIVES = {
   top5: 'Finish in the top 5', clean80: 'Finish with no part under 80 %', loose3: 'Top 3 on snow or gravel',
@@ -327,8 +417,8 @@ export const TEAMS = [
 ];
 export const teamOf = (key) => TEAMS.find((t) => t.key === key) || null;
 export const TEAM_TERMS = {
-  supported: { budget: 15000, salary: 0, podium: 1000, challenge: 0, target: 0.5, leftover: 0, rep: (ti) => 20 + 15 * ti },
-  works: { budget: 25000, salary: 800, podium: 0, challenge: 700, target: 3, leftover: 0.25, rep: (ti) => 60 + 30 * ti },
+  supported: { budget: 20000, salary: 0, podium: 2500, challenge: 0, target: 0.5, leftover: 0, rep: (ti) => 20 + 15 * ti },
+  works: { budget: 35000, salary: 2000, podium: 0, challenge: 1750, target: 3, leftover: 0.25, rep: (ti) => 60 + 30 * ti },
 };
 /** A team's contract terms for a tier: {type, budget, salary, podium, challenge, target, leftover} in € (target: a share
  *  of the field (< 1) or a position). */
@@ -377,11 +467,11 @@ export const jobsFor = (week, tierId) => shuffle(JOBS, seeded(`jobs:${week}:${ti
 
 // ------------------------------------------------------------------ reputation
 
-export const REP = { start: 2, finish: 3, podium: 5, win: 5, stageWin: 1, stageWinsMax: 3, dnf: -3, objective: 1,
+export const REP = { start: 4, finish: 6, podium: 10, win: 10, stageWin: 1, stageWinsMax: 6, dnf: -6, objective: 2,
   promoted: 25, champion: 20, relegated: -15, targetMet: 10, targetMissed: -10 };
 export const REP_LEVELS = [[0, 'Unknown'], [25, 'Promising'], [75, 'Respected'], [150, 'Star'], [300, 'Legend']];
 export const repLevel = (rep) => [...REP_LEVELS].reverse().find(([n]) => rep >= n)[1];
-/** A round's reputation from its facts. */
+/** A rally's reputation from its facts. */
 export function roundRep(f) {
   if (!f) return 0;
   if (!f.finished) return REP.start + (f.dnf ? REP.dnf : 0);

@@ -63,7 +63,7 @@ class Career(unittest.TestCase):
         ig = Ig()
         node = ig_career.page(ig)
         self.assertEqual(ingamekit.check(node), [])
-        self.assertEqual(ig.mem('career')['test'], 'rookie-01', 'the first test without gold picked (its bronze is not a pass)')
+        self.assertEqual(ig.mem('career')['test'], 'rookie-02', 'the first test without a medal picked (01 has its bronze: a pass)')
         ig_career.click(ig, 'test', 'rookie-01')
         self.assertEqual(ingamekit.check(ig_career.page(ig)), [])
         ig_career.click(ig, 'pane', 'board')                 # (the LEADERBOARD tab beside DESCRIPTION)

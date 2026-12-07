@@ -2,84 +2,41 @@
  "champ": "rookie-m",
  "name": "Junior Rally Cup",
  "season": "Winter 2027",
- "leagueId": "sev7s5pz",
+ "leagueId": "8msqxd46",
  "rounds": [
   {
    "eventId": 1,
-   "week": 1,
-   "name": "Round 1 · Monte Carlo",
+   "no": 1,
+   "name": "Rally 1 · Monte Carlo",
+   "rally": "Monte Carlo",
    "status": "closed"
   },
   {
-   "eventId": 3,
-   "week": 2,
-   "name": "Round 2 · Sweden",
-   "status": "open"
-  },
-  {
-   "eventId": 5,
-   "week": 3,
-   "name": "Round 3 · Wales",
-   "status": "upcoming"
-  },
-  {
-   "eventId": 7,
-   "week": 4,
-   "name": "Round 4 · Alsace",
-   "status": "upcoming"
-  },
-  {
-   "eventId": 9,
-   "week": 5,
-   "name": "Round 5 · Sweden",
-   "status": "upcoming"
-  },
-  {
    "eventId": 11,
-   "week": 6,
-   "name": "Round 6 · Monte Carlo",
-   "status": "upcoming"
-  },
-  {
-   "eventId": 13,
-   "week": 7,
-   "name": "Round 7 · Greece",
-   "status": "upcoming"
-  },
-  {
-   "eventId": 15,
-   "week": 8,
-   "name": "Round 8 · Sweden",
-   "status": "upcoming"
-  },
-  {
-   "eventId": 17,
-   "week": 9,
-   "name": "Round 9 · Wales",
-   "status": "upcoming"
-  },
-  {
-   "eventId": 19,
-   "week": 10,
-   "name": "Round 10 · Monte Carlo",
+   "no": 2,
+   "name": "Rally 2 · Sweden",
+   "rally": "Sweden",
    "status": "upcoming"
   },
   {
    "eventId": 21,
-   "week": 11,
-   "name": "Round 11 · Alsace",
+   "no": 3,
+   "name": "Rally 3 · Wales",
+   "rally": "Wales",
    "status": "upcoming"
   },
   {
-   "eventId": 23,
-   "week": 12,
-   "name": "Round 12 · Sweden",
+   "eventId": 31,
+   "no": 4,
+   "name": "Rally 4 · Alsace",
+   "rally": "Alsace",
    "status": "upcoming"
   },
   {
-   "eventId": 25,
-   "week": 13,
-   "name": "Season Finale · Monte Carlo",
+   "eventId": 41,
+   "no": 5,
+   "name": "Season Finale · Greece",
+   "rally": "Greece",
    "status": "upcoming"
   }
  ],
@@ -89,14 +46,14 @@
    "name": "Driver 1",
    "country": null,
    "pos": 1,
-   "points": 28,
+   "points": 30,
    "wins": 1,
    "rounds": 1,
    "zone": null,
    "cells": {
     "1": {
      "pos": 1,
-     "pts": 28,
+     "pts": 30,
      "dnf": false,
      "dropped": false
     }
@@ -107,14 +64,14 @@
    "name": "Driver 2",
    "country": null,
    "pos": 2,
-   "points": 20,
+   "points": 22,
    "wins": 0,
    "rounds": 1,
    "zone": null,
    "cells": {
     "1": {
      "pos": 2,
-     "pts": 20,
+     "pts": 22,
      "dnf": false,
      "dropped": false
     }
@@ -125,14 +82,14 @@
    "name": "Driver 3",
    "country": null,
    "pos": 3,
-   "points": 16,
+   "points": 18,
    "wins": 0,
    "rounds": 1,
    "zone": null,
    "cells": {
     "1": {
      "pos": 3,
-     "pts": 16,
+     "pts": 18,
      "dnf": false,
      "dropped": false
     }
@@ -143,14 +100,14 @@
    "name": "Driver 4",
    "country": null,
    "pos": 4,
-   "points": 12,
+   "points": 14,
    "wins": 0,
    "rounds": 1,
    "zone": null,
    "cells": {
     "1": {
      "pos": 4,
-     "pts": 12,
+     "pts": 14,
      "dnf": false,
      "dropped": false
     }

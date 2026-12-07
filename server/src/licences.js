@@ -20,8 +20,9 @@
 //
 // Medals: gold is the time a quick driver takes on the section (worked out from the notes: each corner's radius, the
 // surface's grip, the car's top speed, a flying start; 3 % off), silver gold + 10 %, bronze gold + 25 %. A licence is
-// earned with GOLD on every one of its tests (the user, 7 Dec 2026: "require to pass, have gold medals everywhere"); the
-// next one opens then. Bronze and silver are steps on the way, shown, not a pass.
+// earned with a medal, bronze or better, on every one of its tests: the next one opens then, and CAREER takes it (the
+// Rookie licence to start a career, each tier's to race in it). Gold on every test is the licence in gold, a bonus (the
+// user, 7 Dec 2026: "rookies should also get a licence"; Rookie: "bronze on all 15").
 //
 // Five licences of fifteen tests each, three in each of the five countries, harder and longer as they go (the user,
 // 7 Dec 2026: "increase the difficulty and prepare stages for all licences ... They can get increasing length"):
@@ -414,15 +415,15 @@ const WORLD = [
 ];
 
 export const LICENCES = [
-  { id: 'rookie', name: N_('Rookie'), about: N_("Your first licence. Fifteen short stages in five countries, each one teaching one thing: braking, the notes, hairpins, crests, rhythm, snow, rain. Gold on all fifteen earns the licence."),
+  { id: 'rookie', name: N_('Rookie'), about: N_("Your first licence. Fifteen short stages in five countries, each one teaching one thing: braking, the notes, hairpins, crests, rhythm, snow, rain. A medal on all fifteen earns the licence; gold on all fifteen, the gold licence."),
     prefix: 'R', tests: ROOKIE },
-  { id: 'club', name: N_('Club'), about: N_("Club rallies: rear-wheel drive, the handbrake, fog, and the Scandinavian flick. Fifteen tests of 20 to 35 seconds. Gold on all fifteen earns the licence."),
+  { id: 'club', name: N_('Club'), about: N_("Club rallies: rear-wheel drive, the handbrake, fog, and the Scandinavian flick. Fifteen tests of 20 to 35 seconds. A medal on all fifteen earns the licence; gold on all fifteen, the gold licence."),
     prefix: 'C', tests: CLUB },
-  { id: 'national', name: N_('National'), about: N_("National championship pace: Rally2 and Group A cars, heavy rain, fog, night and snow. Fifteen tests of 25 to 45 seconds. Gold on all fifteen earns the licence."),
+  { id: 'national', name: N_('National'), about: N_("National championship pace: Rally2 and Group A cars, heavy rain, fog, night and snow. Fifteen tests of 25 to 45 seconds. A medal on all fifteen earns the licence; gold on all fifteen, the gold licence."),
     prefix: 'N', tests: NATIONAL },
-  { id: 'continental', name: N_('Continental'), about: N_("Continental rounds: the legends of Group B and the WRC cars, on the fastest roads. Fifteen tests of 40 to 65 seconds. Gold on all fifteen earns the licence."),
+  { id: 'continental', name: N_('Continental'), about: N_("Continental rounds: the legends of Group B and the WRC cars, on the fastest roads. Fifteen tests of 40 to 65 seconds. A medal on all fifteen earns the licence; gold on all fifteen, the gold licence."),
     prefix: 'E', tests: CONTINENTAL },
-  { id: 'world', name: N_('World'), about: N_("World class: the hardest roads, the worst weather, the fastest cars. Fifteen tests of up to 90 seconds. Gold on all fifteen earns the licence."),
+  { id: 'world', name: N_('World'), about: N_("World class: the hardest roads, the worst weather, the fastest cars. Fifteen tests of up to 90 seconds. A medal on all fifteen earns the licence; gold on all fifteen, the gold licence."),
     prefix: 'W', tests: WORLD },
 ];
 
@@ -512,30 +513,38 @@ async function overview(env, me) {
     });
     const medalled = tests.filter((x) => x.me && x.me.medal).length;
     const golds = tests.filter((x) => x.me && x.me.medal === 'gold').length;
-    const earned = tests.length > 0 && golds === tests.length;      // (gold on every test)
+    const earned = tests.length > 0 && medalled === tests.length;   // (a medal on every test; gold on all: the gold licence)
     const out = { id: lic.id, name: lic.name, about: lic.about, open: open && tests.length > 0, comingSoon: !tests.length,
-      earned, gold: earned, passed: golds, medalled, golds, total: tests.length, tests };
+      earned, gold: earned && golds === tests.length, passed: medalled, medalled, golds, total: tests.length, tests };
     open = open && earned;
     return out;
   });
   return { licences, remixer: LC.remixer, signedIn: !!me, medals: { silver: LC.silver, bronze: LC.bronze } };
 }
 
-/** A driver's golds and licences (CAREER: promotion needs the next tier's licence, src/career.js): {golds: Map test ->
- *  when its best run was sent, earned: Map licence id -> when its last gold was}. */
+/** A driver's medals and licences (CAREER: a tier's licence to race in it, src/career.js): {golds: Map test -> when its
+ *  best run (a gold) was sent, earned: Map licence id -> when its last medal came (a medal on every test), gold: Map
+ *  licence id -> the same, gold on every test, progress: Map licence id -> {medalled, golds, total}}. */
 export async function licenceHoldings(env, sid) {
   const runs = new Map(((await env.DB.prepare('SELECT test, total_ms, at FROM lc_runs WHERE steam_id = ?').bind(sid).all()).results || [])
     .map((r) => [r.test, r]));
-  const golds = new Map(), earned = new Map();
+  const golds = new Map(), earned = new Map(), gold = new Map(), progress = new Map();
   for (const lic of LICENCES) {
-    let all = lic.tests.length > 0, last = 0;
+    let medalled = 0, nGold = 0, last = 0;
     for (const t of lic.tests) {
       const r = runs.get(testId(lic, t));
-      if (r && medalOf(medalTimes(t), r.total_ms) === 'gold') { golds.set(testId(lic, t), r.at); last = Math.max(last, r.at); } else all = false;
+      const m = r ? medalOf(medalTimes(t), r.total_ms) : null;
+      if (!m) continue;
+      medalled++;
+      last = Math.max(last, r.at);
+      if (m === 'gold') { nGold++; golds.set(testId(lic, t), r.at); }
     }
-    if (all) earned.set(lic.id, last);
+    const total = lic.tests.length;
+    progress.set(lic.id, { medalled, golds: nGold, total });
+    if (total && medalled === total) earned.set(lic.id, last);
+    if (total && nGold === total) gold.set(lic.id, last);
   }
-  return { golds, earned };
+  return { golds, earned, gold, progress };
 }
 
 async function buildBoard(env, id) {

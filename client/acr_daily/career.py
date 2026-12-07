@@ -17,9 +17,11 @@ PART_NAMES = {'Engine': _('Engine'), 'GearBox': _('Gearbox'), 'Radiator': _('Rad
 LEDGER_NAMES = {
     'start': _('Savings'), 'entry': _('Entry fee'), 'service': _('Service Park'), 'garage': _('Garage'), 'recovery': _('Recovery'),
     'crew': _('Crew'), 'insurance': _('Insurance'), 'rent': _('Car rent'), 'car': _('Car bought'), 'sale': _('Car sold'),
+    'auction': _('Won at auction'), 'commission': _('Auction house commission'),
     'prize': _('Prize money'), 'startmoney': _('Start money'), 'retainer': _('Sponsor retainer'), 'bonus': _('Sponsor bonus'),
     'goal': _('Sponsor goal'), 'salary': _('Salary'), 'podium': _('Team podium bonus'), 'challenge': _('Team challenge'),
     'season': _('Season prize'), 'promotion': _('Promotion'), 'job': _('Job'), 'licence': _('Licence'), 'gold': _('Licence gold'),
+    'goldlicence': _('Gold licence'),
     'interest': _('Overdraft interest'), 'leftover': _('Team bonus'), 'adjust': _('Adjustment'),
 }
 

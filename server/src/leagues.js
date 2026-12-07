@@ -178,7 +178,8 @@ export function checkDivisions(v) {
 }
 
 /** An event from the builder: b = {name, rally, car | carClass | carClasses, rules, stages: [{track, day (1..), service, weather,
- *  time 'HH:MM'}], opens, closes (ms)}. cat: catalog(). -> {value: row fields} or {error}. The stages must make a
+ *  time 'HH:MM'}], opens, closes (ms)}. cat: catalog(); maxStages: a CAREER rally's 20 (src/career.js). -> {value: row
+ *  fields} or {error}. The stages must make a
  *  calendar the game takes: days in order from day 1, each day opening with a service park (set here), a later start
  *  time for each stage of a day. They may come from several locations (the user, 24 Nov 2026): the app gives the game
  *  each run of stages in one place as a Rally Weekend of its own, the car carried from one to the next (client
@@ -189,7 +190,8 @@ export const PLACES_SEP = ' · ';
 const stagesOf = (r) => (r.remix && r.remix.length ? r.stages.concat(r.remix) : r.stages);
 export const placesOf = (stages, cat) => [...new Set(stages.map((s) =>
   (cat.rallies.find((r) => stagesOf(r).some((x) => x.track === s.track)) || {}).name).filter(Boolean))];
-export function checkEvent(b, cat, now = Date.now()) {
+export function checkEvent(b, cat, now = Date.now(), opts = {}) {
+  const { maxStages = LIMITS.stages } = opts;
   if (!b || typeof b !== 'object') return { error: 'nothing sent' };
   const name = text(b.name, LIMITS.name);
   if (name.length < 3) return { error: 'give the event a name (3 to 60 characters)' };
@@ -208,7 +210,7 @@ export function checkEvent(b, cat, now = Date.now()) {
     if (!several.every((k) => cat.classes.some((x) => x.cls === k))) return { error: 'unknown car class' };
     carClasses = cat.classes.map((x) => x.cls).filter((k) => several.includes(k));
   } else if (several.length === 1 && !b.carClass) {
-    return checkEvent({ ...b, carClasses: undefined, carClass: several[0] }, cat, now);
+    return checkEvent({ ...b, carClasses: undefined, carClass: several[0] }, cat, now, opts);
   } else if (b.carClass) {
     if (!cat.classes.some((k) => k.cls === b.carClass)) return { error: 'unknown car class' };
     carClass = b.carClass;
@@ -251,7 +253,7 @@ export function checkEvent(b, cat, now = Date.now()) {
   }
   const list = Array.isArray(b.stages) ? b.stages : [];
   if (!list.length) return { error: 'add at least one stage' };
-  if (list.length > LIMITS.stages) return { error: `at most ${LIMITS.stages} stages` };
+  if (list.length > maxStages) return { error: `at most ${maxStages} stages` };
   const stages = [];
   for (const [k, s] of list.entries()) {
     const st = stagesOf(rally).find((x) => x.track === (s && s.track)) ||

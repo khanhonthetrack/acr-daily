@@ -132,6 +132,7 @@ import { careerApi, careerTick } from './career.js';
 import { licencesPage } from './licencespage.js';
 import { careerPage } from './careerpage.js';
 import { LICENCE_SHOTS } from './licenceshots.js';
+import { CAREER_ART } from './careerart.js';
 import { casualApi, casualPage, casualTick } from './casual.js';
 
 /** 1V1s and cups (the cron, every 5 minutes): challenges expire, matches open and are settled, rounds move on.
@@ -1945,10 +1946,13 @@ async function route(req, env, ctx, L) {
         { json, err, admin: isAdmin(req, env) });
       if (res) return res;
     }
-    if (path.startsWith('/career/shot/')) {   // an in-game shot of a country's stages (src/licenceshots.js)
-      const k = path.slice(13).replace(/\.webp$/, '');
-      if (!Object.hasOwn(LICENCE_SHOTS, k)) return new Response('not found', { status: 404 });
-      return new Response(Uint8Array.from(atob(LICENCE_SHOTS[k]), (c) => c.charCodeAt(0)),
+    if (path.startsWith('/career/shot/') || path.startsWith('/career/art/')) {
+      // an in-game shot of a country's stages (src/licenceshots.js), a sponsor's, team's or championship's logo
+      // (src/careerart.js: tools/career_art)
+      const [pics, k] = path.startsWith('/career/shot/') ? [LICENCE_SHOTS, path.slice(13)] : [CAREER_ART, path.slice(12)];
+      const key = k.replace(/\.webp$/, '');
+      if (!Object.hasOwn(pics, key)) return new Response('not found', { status: 404 });
+      return new Response(Uint8Array.from(atob(pics[key]), (c) => c.charCodeAt(0)),
         { headers: { 'Content-Type': 'image/webp', 'Cache-Control': 'public, max-age=604800' } });
     }
     if (path === '/career' || path === '/career/licences') {   // CAREER (src/careerpage.js) and its LICENCES (src/licences.js)

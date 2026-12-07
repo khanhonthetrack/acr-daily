@@ -7,14 +7,22 @@ Service Park (`server/src/teambudget.js`, the game mod's `drive.lua service_tick
 
 Switched on by `CAREER_FROM` (wrangler.toml, the first day; empty = off: no championships made, no API), with
 migration 0075. Hidden for now, like the licences: the website's `/career` pages are linked from nowhere and kept out of search
-engines (`/career`: the ladder, the season, standings, the money, sponsors and teams, the signed-in driver's career;
-`/career/licences`: the licences); the app's CAREER tab is on the test-build branch only until it is released. While
-it is off, the app's CAREER pages say it opens soon (the API answers 404) and LICENCES stays open.
+engines (`/career`: the ladder, the season's five rallies and their route, the points, standings, the garage and the
+auction house's lots, the money, sponsors and teams, the signed-in driver's career; `/career/licences`: the licences);
+the app's CAREER tab is on the test-build branch only until it is released. While it is off, the app's CAREER pages say
+it opens soon (the API answers 404) and LICENCES stays open.
+
+A career starts with the **Rookie licence**: a medal (bronze or better) on each of its 15 tests. Every licence is
+earned the same way, a medal on all its tests; gold on all of them is the **gold licence**, a bonus.
 
 Server: `server/src/careerdata.js` (the rules and numbers, no database), `server/src/career.js` (the database, the
-cron, the API), `server/src/careerhooks.js` (the event hooks: the start, each stage, the Service Park, the app's
-budget), `server/src/careerpage.js` (the website). App: `client/acr_daily/career.py` (its data),
-`client/acr_daily/ig_careerpages.py` (the pages), `client/acr_daily/ig_career.py` (the tab, LICENCES).
+cron, the API), `server/src/careerauction.js` (the auction house), `server/src/careerhooks.js` (the event hooks: the
+start, each stage, the Service Park, the app's budget), `server/src/careerpage.js` (the website), `server/src/careerart.js`
+(the logos the website serves at `/career/art/<key>.webp`). App: `client/acr_daily/career.py` (its data),
+`client/acr_daily/ig_careerpages.py` (the pages), `client/acr_daily/ig_career.py` (the tab, LICENCES),
+`client/acr_daily/careerart/` (the logos). The logos (13 sponsors, 12 teams, 10 championships) are drawn by
+`tools/career_art/render.cjs` (`node tools/career_art/render.cjs` from the repo's root: the app's PNGs and the website's
+WebPs); every name and mark is made up, no maker's logo, and the fonts are OFL (`client/acr_daily/careerart/README.md`).
 
 ## The year
 
@@ -23,13 +31,12 @@ budget), `server/src/careerpage.js` (the website). App: `client/acr_daily/career
 | A year | 4 seasons of 13 weeks (91 days), from `CAREER_EPOCH` (Monday 7 December 2026, 00:00 UTC). |
 | Seasons | Named by the weather they get: **Winter** (December to early March), **Spring**, **Summer**, **Autumn**, and the year most of them falls in: *Winter 2027*, *Spring 2027*... |
 | A week | Monday 00:00 UTC to the next Monday. |
-| Rounds | One a week in every championship: rounds 1 to 12, then round 13, the **Season Finale** (a stage more, longer roads, double prize money). Each round is open its whole week. |
+| Rallies | **Five** a season, the championship's rounds: each opens on a Monday (weeks 1, 4, 7, 10 and 12) and is open two weeks; weeks 3, 6 and 9 are off. The fifth is the **Season Finale** (entry ×1.5, prize money ×1.5). |
 | The season's end | The last Monday: the standings are final, prize money paid, drivers promoted and relegated, contracts end; the new season starts at once. |
 
-Every championship of a tier drives the same rally each week (the same stages, drawn by the server, hidden until
-DRIVE), so the Modern and Historic drivers can compare. Where: each season has its own rotation of the game's five
-rallies, as the real calendar would (Winter: Monte Carlo and Sweden in the snow; Summer: Greece and Alsace; no snow
-outside Winter but in Sweden).
+Every season drives each of the game's five countries once, the order turning with the seasons (`ROTATIONS`: Winter
+Monte Carlo, Sweden, Wales, Alsace, Greece; Spring Alsace, Greece, Sweden, Wales, Monte Carlo; Summer Greece, Wales,
+Sweden, Alsace, Monte Carlo; Autumn Wales, Alsace, Greece, Sweden, Monte Carlo). Snow only in Winter and in Sweden.
 
 ## The ladder
 
@@ -47,26 +54,31 @@ races one of their tier's (and may change to the other at any time: the points s
 Each championship is an official league of ACR Daily's (`leagues.career` = its key, e.g. `rookie-m`), unlisted:
 the career puts its drivers in it. Its rounds are its events, its season one of the league's seasons.
 
-### A round
+### A rally: one route, every tier
 
-| Tier | Stages | Days | Service parks | Most km | Damage, wear, failures | Penalties |
-|---|---|---|---|---|---|---|
-| Rookie | 3 | 1 | before SS1 | 22 | light, light, off | light |
-| Club | 4 | 1 | before SS1, SS3 | 32 | severe, light, off | light |
-| National | 5 | 1 | before SS1, SS3 | 45 | severe, light, off | realistic |
-| Continental | 6 | 2 | each morning | 62 | realistic, severe, light | realistic |
-| World | 8 | 2 | each morning and midday | 90 | realistic, realistic, light | realistic |
+A rally is one route for every championship, as in the real world championship, where WRC, WRC2 and WRC3 share the
+roads: **20 stages over three days**, each day a loop of stages driven twice (morning and afternoon), a Service Park
+before each pass. Days 1 and 2 are loops of 4 stages (8 a day), day 3 a loop of 2 (4): Service Parks before SS1, SS5,
+SS9, SS13, SS17 and SS19. The server draws 10 different roads of the country (a country with fewer drives a few a third
+time, never twice in one loop). Every tier drives the route from SS1, and the higher the tier, the further:
+everyone drives, some drive more.
 
-The Finale has one stage more and about a third more km. Alsace and Wales have only two roads each: a round there has
-6 stages at most (the server draws one stage fewer until the roads fit). The Finales are where the whole round fits
-(Monte Carlo, Greece). Respawn is on everywhere (with its penalty). The stages and their weather are hidden until a
-driver's DRIVE; the results show as they come in.
+| Tier | Stages | Days | Damage, wear, failures | Penalties |
+|---|---|---|---|---|
+| Rookie | SS1-SS8 | day 1 | light, light, off | light |
+| Club | SS1-SS12 | day 1, day 2's morning | severe, light, off | light |
+| National | SS1-SS16 | days 1 and 2 | severe, light, off | realistic |
+| Continental | SS1-SS18 | and day 3's morning | realistic, severe, light | realistic |
+| World | SS1-SS20 | all three days | realistic, realistic, light | realistic |
+
+Each tier's last stage is its **Power Stage**. Respawn is on everywhere (with its penalty). The stages and their weather
+are hidden until a driver's DRIVE; the results show as they come in.
 
 ### Points, promotion, relegation
 
-- Points: 25-18-15-12-10-8-6-4-2-1, then 1 for every other finisher; the Power Stage (the last) 3-2-1. The best 9 of
-  the 13 rounds count.
-- At the season's end, of the drivers who started 4 rounds or more in their championship:
+- Points, the world championship's: 25-18-15-12-10-8-6-4-2-1 to the top ten; the Power Stage 5-4-3-2-1. Every rally
+  counts: no drops.
+- At the season's end, of the drivers who started 3 rallies or more in their championship:
   - the **top 20 %** (at least one: the champion) go **up** a tier, if they hold the next tier's licence. Without it the
     promotion waits for them until the end of the next season: earned in its first four weeks, they move up at once;
     later, at that season's end.
@@ -85,27 +97,28 @@ Continental ×8, World ×16 (the *M* below).
 
 | | |
 |---|---|
-| Start money | €400 × M for finishing a round. |
-| Prize money | A round's purse, €6,000 × M (Finale ×2), 25-18-15-12-10-8-6-4-2 % to the top nine. A small field gets less: × (0.4 + 0.06 a finisher), at most × 1 (10 finishers). |
-| The season | Top five of a championship: €10,000 / 6,000 / 4,000 / 2,500 / 1,500 × M. Promoted: €10,000 × the new tier's M. |
-| Sponsors | A retainer each round started, a bonus for each round's objective met, a bonus for the season's goal (below). |
+| Start money | €1,000 × M for finishing a rally. |
+| Prize money | A rally's purse, €15,000 × M (Finale ×1.5), 25-18-15-12-10-8-6-4-2 % to the top nine. A small field gets less: × (0.4 + 0.06 a finisher), at most × 1 (10 finishers). |
+| The season | Top five of a championship: €15,000 / 9,000 / 6,000 / 4,000 / 2,500 × M. Promoted: €10,000 × the new tier's M. |
+| Sponsors | A retainer each rally started, a bonus for each rally's objective met, a bonus for the season's goal (below). |
 | A team | A season's budget to spend, a salary, bonuses (below). |
 | Jobs | This week's three side jobs in the rest of ACR Daily (below). |
-| Licences | €150 × M the first gold on each licence test, €4,000 × M a licence (M of the licence's tier), once each. |
+| Licences | €150 × M the first gold on each licence test, €4,000 × M a licence, €3,000 × M the gold licence (M of the licence's tier), once each. |
+| Cars | A sale at the auction house (less the house's 5 %), or the house's 60 % at once (below). |
 
 ### What goes out
 
 | | |
 |---|---|
-| Entry fee | €500 × M a round (Finale ×1.5), paid as SS1 starts. |
+| Entry fee | €1,200 × M a rally (Finale ×1.5), paid as SS1 starts. |
 | Service parks | €50 × M a minute of the game's mechanics. The game's own repair screen offers only the repairs the money left buys (the mod sets its time; at most 60 minutes). Paid as the car leaves the park. |
 | Garage repairs | Between rallies, any part put back to new: €8 × M a point of the part's life × the part's weight (engine 3, gearbox 2, radiator 1, the rest 1). Not repaired, the car starts the next rally as it ended the last one: the damage is put back on it in the first Service Park (its repair there by the minute). |
-| Recovery | €300 × M for a DNF (the truck that fetches the car). |
-| Crew | **Privateer** (nothing, full prices), **Semi-pro** (€250 × M a round: service ×0.75, garage −15 %), **Works crew** (€600 × M a round: service ×0.5, garage −30 %). |
-| Insurance | €200 × M a round: 75 % of every garage bill above €150 × M paid by the insurer. |
-| Cars | Bought new, bought used (60 % of the price, worn: engine and gearbox 70 to 90 %), or rented (6 % of the price each round started). Sold: up to 80 % of what was paid, less for a worn or old car. |
+| Recovery | €500 × M for a DNF (the truck that fetches the car). |
+| Crew | **Privateer** (nothing, full prices), **Semi-pro** (€500 × M a rally: service ×0.75, garage −15 %), **Works crew** (€1,200 × M a rally: service ×0.5, garage −30 %). |
+| Insurance | €450 × M a rally: 75 % of every garage bill above €150 × M paid by the insurer. |
+| Cars | Bought new at the dealer, won at the auction house, or rented (10 % of the price each rally started). |
 
-Money below zero is an overdraft, down to −€4,000 × M, with 4 % of it charged every week. Under that, no new entry
+Money below zero is an overdraft, down to −€6,000 × M, with 4 % of it charged every week. Under that, no new entry
 until there is money again: the jobs and the licences always pay, and a car can be sold.
 
 ### Cars
@@ -124,41 +137,66 @@ until there is money again: the jobs and the licences always pay, and a car can 
 | Lancia Delta S4 Evo2 | €520,000 |
 
 A driver owns any number of cars and races one (the **active** car, of their championship's classes). Each keeps
-its condition (every part's life, as the game had it at its last finish line), its km and its rounds.
+its condition (every part's life, as the game had it at its last finish line), its km, its rallies and its story (wins,
+podiums, a works team's car), whoever owns it next.
+
+**The dealer** sells new cars, built in a numbered run each season: Rookie cars 40, Club 30, National 20, Continental
+12, World 8 (a car's run is its lowest tier's). Each is chassis *#n of the run* of its season's batch. When a run is
+gone, it is gone until next season's batch; meanwhile, the auction house. The dealer also rents.
+
+**The auction house** (`server/src/careerauction.js`) is where used cars change hands, as they are: their damage, their
+km, their story. A car's guide price is its new price less its age (8 % off the dealer's lot, 2.5 % a rally, 40 % of new
+at least) and the garage bill to put it back to new, more for its story (a rally win 6 %, a podium 2 %, an ex-works car
+15 %; 1.5× at most); a wreck is still worth 10 % of new. A lot's estimate is 85 % to 110 % of the guide; bidding opens
+at half the estimate's low end.
+
+- A seller puts a car up for 24, 48 or 72 hours with a reserve (none, the low estimate, the high one, or any up to
+  twice the high one); three lots at once at most. It can be withdrawn while it has no bid.
+- A bid raises the top one by at least €250 (from €10,000: €500; €50,000: €1,000; €200,000: €2,500). It is held from
+  the bidder's own money until outbid or the close. A bid in the last 5 minutes moves the close on by 5 minutes.
+- At the close the top bid at or over the reserve buys the car (into the buyer's garage; their active car if they have
+  none); the seller is paid less the house's 5 %. Under the reserve, or no bid: back to the seller's garage.
+- The house buys any car at once for 60 % of its guide price, and puts it up. Each week it puts up two lots of its own
+  for each tier (some wrecks, some ex-works); a works team's lent cars go to it when the contract ends. A house lot
+  no one buys is gone.
+- `GET /api/career/auctions` (anyone: the lots, and a signed-in driver's bids and lots), `POST
+  /api/career/auction/list`, `/auction/bid`, `/auction/withdraw`; `POST /api/career/car/sell` (to the house).
 
 ### Sponsors
 
-Thirteen companies (made up), each with a personality: what it pays for. A driver gets three offers a season (more
-when a slot is free at week 7), from the sponsors of their tier their reputation reaches; slots: Rookie 1, Club and
-National 2, Continental and World 3. A contract runs to the season's end; released early, it pays nothing more.
+Thirteen companies (made up), each with a personality: what it pays for, and a logo of its own. A driver gets three
+offers a season (more when a slot is free at week 7), from the sponsors of their tier their reputation reaches; slots:
+Rookie 1, Club and National 2, Continental and World 3. A contract runs to the season's end; released early, it pays
+nothing more.
 
-| Sponsor | Each round | The season's goal |
+| Sponsor | Each rally | The season's goal |
 |---|---|---|
 | Kestrel Fuels | top 5 | top 3 in the championship |
-| Halden Insurance | finish with no part under 80 % | no DNF in 8 rounds or more |
-| Nordlys Tyres | top 3 on snow or gravel | 3 such podiums |
-| Bramble Coffee | finish | 10 rounds finished |
-| Ferrovia Logistics | each stage won (3 at most) | 10 stage wins |
-| Copperline Telecom | better than the round before | higher than last season |
-| Atlas Brakes | finish without a penalty | 6 such rounds |
-| Vireo Energy | top 3 on the Power Stage | 4 such rounds |
-| Marlow Watches | within 5 % of the winner | 5 such rounds |
+| Halden Insurance | finish with no part under 80 % | no DNF in 4 rallies or more |
+| Nordlys Tyres | top 3 on snow or gravel | 2 such podiums |
+| Bramble Coffee | finish | all 5 rallies finished |
+| Ferrovia Logistics | each stage won (3 at most) | 8 stage wins |
+| Copperline Telecom | better than the rally before | higher than last season |
+| Atlas Brakes | finish without a penalty | 4 such rallies |
+| Vireo Energy | top 3 on the Power Stage | 3 such rallies |
+| Marlow Watches | within 5 % of the winner | 3 such rallies |
 | Granite Bank | (a big retainer) | top 3 in the championship |
-| Pinewood Outdoor | top 5 on gravel | 4 such rounds |
-| Riviera Motors | top 5 on tarmac | 4 such rounds |
-| Northwind Air | beat your rival (the driver just above you in the standings as the round opened) | 5 rivals beaten |
+| Pinewood Outdoor | top 5 on gravel | 2 such rallies |
+| Riviera Motors | top 5 on tarmac | 2 such rallies |
+| Northwind Air | beat your rival (the driver just above you in the standings as the rally opened) | 3 rivals beaten |
 
 ### Teams (the manufacturers' budget)
 
-Twelve teams (made up), each running one make's cars. A team offers a driver who has shown something (reputation,
+Twelve teams (made up, each with its crest), each running one make's cars. A team offers a driver who has shown something (reputation,
 last season's place) a contract for the rest of the season:
 
-- **Supported**: you drive your own car of the team's make; the team gives you a season's budget (€15,000 × M) that
-  pays your entries, service, garage, crew and insurance first, and €1,000 × M for each podium. Its target: the top
+- **Supported**: you drive your own car of the team's make; the team gives you a season's budget (€20,000 × M) that
+  pays your entries, service, garage, crew and insurance first, and €2,500 × M for each podium. Its target: the top
   half of the championship.
-- **Works**: the team lends you a new car of its make (returned at the season's end); a budget of €25,000 × M, a
-  salary of €800 × M each round finished, and a quarter of the budget left at the season's end as a bonus. Its target:
-  the top 3. Each round it sets a challenge too (beat a rival make's best driver, a podium, a stage win), €700 × M.
+- **Works**: the team lends you a new car of its make (it goes to the auction house at the season's end); a budget of
+  €35,000 × M, a salary of €2,000 × M each rally finished, and a quarter of the budget left at the season's end as a
+  bonus. Its target: the top 3. Each rally it sets a challenge too (beat a rival make's best driver, a podium, a stage
+  win), €1,750 × M.
 
 Over the budget, the rest is the driver's. A target missed: the team doesn't come back next season (and reputation
 suffers); met: it offers again.
@@ -180,7 +218,7 @@ a licence gold; a REMIX finished; a CODRIVER run finished; a sanctioned event fi
 
 ### Reputation
 
-Earned round by round (a start, a finish, a podium, a win, stage wins, sponsors' objectives met, promotion) and lost
+Earned rally by rally (a start, a finish, a podium, a win, stage wins, sponsors' objectives met, promotion) and lost
 (a DNF, relegation, a team's target missed). It opens the better sponsors and the teams: *Unknown* (0), *Promising*
 (25), *Respected* (75), *Star* (150), *Legend* (300).
 
@@ -189,7 +227,7 @@ Earned round by round (a start, a finish, a podium, a win, stage wins, sponsors'
 A Community organizer's rally or championship round can be **sanctioned** for a tier (`POST /api/career/sanction`:
 on the website's event page, a box for its organizer while CAREER is on, `GET /api/career/sanction?eventId=`; taken
 back until it opens): it must not have opened yet, have damage on, the tier's cars (one of its championships'
-classes) and at least the tier's stages. It shows as SANCTIONED on the app's CAREER › CALENDAR. For the career drivers of that tier who drive
+classes) and at least half the tier's stages. It shows as SANCTIONED on the app's CAREER › SEASON. For the career drivers of that tier who drive
 it, it is part of their career: their active car, an entry fee the organizer sets (0 to €1,000 × M), the Service Park
 by the minute, the car's damage in and out; and a prize: 80 % of the career drivers' fees and ACR Daily's €2,000 × M
 (from 4 career finishers), 40-25-15-10-6-4 % to the top six career drivers. No championship points; reputation.
@@ -197,17 +235,22 @@ Other drivers drive it as any event.
 
 ## In the game
 
-A career round is an event like any other: DRIVE (on CAREER's page, or in RALLIES) sets it up with the active car
+A career rally is an event like any other, of the tier's stages of the route: DRIVE (on CAREER's page, or in RALLIES) sets it up with the active car
 (the app picks it: another car isn't taken), and the car's damage goes on it in SS1's Service Park, where the game's
 repair screen has only the minutes the money buys. Leaving the park, the minutes used are paid. At the last finish
 line (or a retirement) the car's damage is what the car keeps for the next rally.
 
 ## The app
 
-CAREER's pages: **HQ** (the driver's card, this week's round with DRIVE, where they stand, the news), **CALENDAR**
-(the season's 13 rounds, sanctioned events, this week's jobs), **STANDINGS** (the championship, the promotion and
-relegation places), **GARAGE** (the cars, each part's life, repairs, the dealer), **DEALS** (sponsors and teams: offers,
-contracts, objectives), **FINANCES** (the money, the season's in and out, crew and insurance), **LICENCES**.
+CAREER's pages: **HQ** (the driver's card, the rally open now with its photo, DRIVE and the driver's part of the route,
+the car, this rally's money, where they stand, the news), **SEASON** (the five rallies, the route a tier a row, the
+points, sanctioned events, this week's jobs), **STANDINGS** (the ten championships' logos, the table, the promotion
+and relegation places), **GARAGE** (the cars with the game's own car pictures and their makers' badges, each car's
+chassis and story, each part's life, repairs; RACE THIS CAR, AUCTION IT, SELL NOW), **DEALER** (the season's runs, how
+many are left, BUY or RENT), **AUCTIONS** (the lots of the driver's tier, all, or their own; BID, a bid at the low
+estimate, putting a car up), **DEALS** (sponsors and teams with their logos: offers, contracts, objectives),
+**FINANCES** (the money, held in bids, the season's in and out, crew and insurance), **LICENCES**. Without the Rookie
+licence, START sends the driver to LICENCES.
 
 ## Not in this build
 

@@ -1,7 +1,7 @@
 // CAREER > LICENCES (src/licences.js): five licences, Rookie's fifteen tests (five countries, three each, each with its
 // own road written as pace notes), the stage's names as ACR Remixer makes them, medal times from the stage's length,
 // and on a real SQLite (schema.sql) through the D1 stand-in: the stage's length kept, runs, each driver's best, the
-// board, a licence earned and the next one opened.
+// board, a licence earned (a medal on every test) and the next one opened, the gold licence.
 // node --test test/*.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -128,25 +128,25 @@ test('a test driven: its length kept from the first app, runs, each driver\'s be
   assert.deepEqual([mine.passed, mine.golds, mine.earned, mine.tests[0].me.medal, mine.tests[0].me.runs], [1, 1, false, 'gold', 3]);
 });
 
-test('Rookie earned with gold on all fifteen (bronze is not a pass); Club opens then', async () => {
+test('Rookie earned with a medal on all fifteen (bronze is a pass), Club opens then; gold on all: the gold licence', async () => {
   const w = world();
   const tests = (await w.call('GET', '/api/licences')).data.licences[0].tests;
   for (const ch of tests) {
     await w.call('POST', '/api/licences/route', { who: 1, body: { test: ch.test, ...STAGE } });
   }
   const withMedals = (await w.call('GET', '/api/licences')).data.licences[0].tests;
-  for (const ch of withMedals) {
+  for (const ch of withMedals.slice(0, 14)) {
     assert.equal((await w.call('POST', '/api/licences/runs', { who: 3, body: run(ch, ch.medals.bronze - 800) })).data.medal, 'bronze', ch.test);
   }
   let l = (await w.call('GET', '/api/licences', { who: 3 })).data.licences;
-  assert.deepEqual([l[0].earned, l[0].passed, l[0].medalled], [false, 0, 15], 'bronze everywhere: not earned');
-  assert.equal(l[1].open, false);
-  for (const ch of withMedals.slice(0, 14)) await w.call('POST', '/api/licences/runs', { who: 3, body: run(ch, ch.medals.gold - 800) });
+  assert.deepEqual([l[0].earned, l[0].passed, l[1].open], [false, 14, false], 'fourteen medals: not yet');
+  await w.call('POST', '/api/licences/runs', { who: 3, body: run(withMedals[14], withMedals[14].medals.bronze - 800) });
   l = (await w.call('GET', '/api/licences', { who: 3 })).data.licences;
-  assert.deepEqual([l[0].earned, l[0].passed, l[1].open], [false, 14, false], 'fourteen golds: not yet');
-  await w.call('POST', '/api/licences/runs', { who: 3, body: run(withMedals[14], withMedals[14].medals.gold - 800) });
+  assert.deepEqual([l[0].earned, l[0].gold, l[0].passed, l[0].golds, l[1].open, l[2].open], [true, false, 15, 0, true, false],
+    'bronze everywhere: earned, Club open');
+  for (const ch of withMedals) await w.call('POST', '/api/licences/runs', { who: 3, body: run(ch, ch.medals.gold - 800) });
   l = (await w.call('GET', '/api/licences', { who: 3 })).data.licences;
-  assert.deepEqual([l[0].earned, l[0].gold, l[0].passed, l[1].open, l[2].open], [true, true, 15, true, false]);
+  assert.deepEqual([l[0].earned, l[0].gold, l[0].golds], [true, true, 15], 'gold everywhere: the gold licence');
 });
 
 test('a few tests start with the car already broken: parts the game knows, a slower gold, sent to the app', () => {

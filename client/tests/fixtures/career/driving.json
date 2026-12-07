@@ -9,15 +9,67 @@
   "starts": 1796601600000,
   "ends": 1804464000000,
   "weekEnds": 1797206400000,
-  "quarter": 0
+  "quarter": 0,
+  "rally": 1,
+  "next": {
+   "no": 2,
+   "rally": "Sweden",
+   "opens": 1798416000000,
+   "closes": 1799625600000
+  },
+  "rallies": [
+   {
+    "no": 1,
+    "rally": "Monte Carlo",
+    "name": "Rally 1 · Monte Carlo",
+    "opens": 1796601600000,
+    "closes": 1797811200000
+   },
+   {
+    "no": 2,
+    "rally": "Sweden",
+    "name": "Rally 2 · Sweden",
+    "opens": 1798416000000,
+    "closes": 1799625600000
+   },
+   {
+    "no": 3,
+    "rally": "Wales",
+    "name": "Rally 3 · Wales",
+    "opens": 1800230400000,
+    "closes": 1801440000000
+   },
+   {
+    "no": 4,
+    "rally": "Alsace",
+    "name": "Rally 4 · Alsace",
+    "opens": 1802044800000,
+    "closes": 1803254400000
+   },
+   {
+    "no": 5,
+    "rally": "Greece",
+    "name": "Season Finale · Greece",
+    "opens": 1803254400000,
+    "closes": 1804464000000
+   }
+  ]
  },
  "rules": {
   "startMoney": 35000,
   "weeks": 13,
-  "minRounds": 4,
+  "rallies": 5,
+  "rallyWeeks": [
+   1,
+   4,
+   7,
+   10,
+   12
+  ],
+  "rallyDays": 14,
+  "minRounds": 3,
   "up": 0.2,
   "down": 0.15,
-  "count": 9,
   "points": {
    "table": [
     25,
@@ -31,29 +83,31 @@
     2,
     1
    ],
-   "finisher": 1
+   "finisher": 0
   },
   "power": [
+   5,
+   4,
    3,
    2,
    1
   ],
+  "route": {
+   "loops": [
+    4,
+    4,
+    2
+   ],
+   "stages": 20,
+   "days": 3
+  },
   "tiers": [
    {
     "id": "rookie",
     "name": "Rookie",
     "m": 1,
-    "licence": null,
-    "format": {
-     "stages": 3,
-     "days": 1,
-     "maxKm": 22
-    },
-    "finale": {
-     "stages": 4,
-     "days": 1,
-     "maxKm": 30
-    },
+    "licence": "rookie",
+    "stages": 8,
     "rules": {
      "penalty": "light",
      "respawn": true,
@@ -64,10 +118,13 @@
      "hardcore": false,
      "assists": "any"
     },
-    "entry": 500,
-    "finaleEntry": 750,
-    "purse": 6000,
-    "overdraft": 4000,
+    "days": 1,
+    "sanctionMin": 4,
+    "entry": 1200,
+    "finaleEntry": 1800,
+    "purse": 15000,
+    "finalePurse": 22500,
+    "overdraft": 6000,
     "service": {
      "privateer": 50,
      "semipro": 38,
@@ -75,10 +132,10 @@
     },
     "crew": {
      "privateer": 0,
-     "semipro": 250,
-     "works": 600
+     "semipro": 500,
+     "works": 1200
     },
-    "insurance": 200,
+    "insurance": 450,
     "slots": 1
    },
    {
@@ -86,16 +143,7 @@
     "name": "Club",
     "m": 2,
     "licence": "club",
-    "format": {
-     "stages": 4,
-     "days": 1,
-     "maxKm": 32
-    },
-    "finale": {
-     "stages": 5,
-     "days": 1,
-     "maxKm": 42
-    },
+    "stages": 12,
     "rules": {
      "penalty": "light",
      "respawn": true,
@@ -106,10 +154,13 @@
      "hardcore": false,
      "assists": "any"
     },
-    "entry": 1000,
-    "finaleEntry": 1500,
-    "purse": 12000,
-    "overdraft": 8000,
+    "days": 2,
+    "sanctionMin": 6,
+    "entry": 2400,
+    "finaleEntry": 3600,
+    "purse": 30000,
+    "finalePurse": 45000,
+    "overdraft": 12000,
     "service": {
      "privateer": 100,
      "semipro": 75,
@@ -117,10 +168,10 @@
     },
     "crew": {
      "privateer": 0,
-     "semipro": 500,
-     "works": 1200
+     "semipro": 1000,
+     "works": 2400
     },
-    "insurance": 400,
+    "insurance": 900,
     "slots": 2
    },
    {
@@ -128,16 +179,7 @@
     "name": "National",
     "m": 4,
     "licence": "national",
-    "format": {
-     "stages": 5,
-     "days": 1,
-     "maxKm": 45
-    },
-    "finale": {
-     "stages": 6,
-     "days": 2,
-     "maxKm": 60
-    },
+    "stages": 16,
     "rules": {
      "penalty": "realistic",
      "respawn": true,
@@ -148,10 +190,13 @@
      "hardcore": false,
      "assists": "any"
     },
-    "entry": 2000,
-    "finaleEntry": 3000,
-    "purse": 24000,
-    "overdraft": 16000,
+    "days": 2,
+    "sanctionMin": 8,
+    "entry": 4800,
+    "finaleEntry": 7200,
+    "purse": 60000,
+    "finalePurse": 90000,
+    "overdraft": 24000,
     "service": {
      "privateer": 200,
      "semipro": 150,
@@ -159,10 +204,10 @@
     },
     "crew": {
      "privateer": 0,
-     "semipro": 1000,
-     "works": 2400
+     "semipro": 2000,
+     "works": 4800
     },
-    "insurance": 800,
+    "insurance": 1800,
     "slots": 2
    },
    {
@@ -170,16 +215,7 @@
     "name": "Continental",
     "m": 8,
     "licence": "continental",
-    "format": {
-     "stages": 6,
-     "days": 2,
-     "maxKm": 62
-    },
-    "finale": {
-     "stages": 7,
-     "days": 2,
-     "maxKm": 82
-    },
+    "stages": 18,
     "rules": {
      "penalty": "realistic",
      "respawn": true,
@@ -190,10 +226,13 @@
      "hardcore": false,
      "assists": "any"
     },
-    "entry": 4000,
-    "finaleEntry": 6000,
-    "purse": 48000,
-    "overdraft": 32000,
+    "days": 3,
+    "sanctionMin": 9,
+    "entry": 9600,
+    "finaleEntry": 14400,
+    "purse": 120000,
+    "finalePurse": 180000,
+    "overdraft": 48000,
     "service": {
      "privateer": 400,
      "semipro": 300,
@@ -201,10 +240,10 @@
     },
     "crew": {
      "privateer": 0,
-     "semipro": 2000,
-     "works": 4800
+     "semipro": 4000,
+     "works": 9600
     },
-    "insurance": 1600,
+    "insurance": 3600,
     "slots": 3
    },
    {
@@ -212,16 +251,7 @@
     "name": "World",
     "m": 16,
     "licence": "world",
-    "format": {
-     "stages": 8,
-     "days": 2,
-     "maxKm": 90
-    },
-    "finale": {
-     "stages": 9,
-     "days": 2,
-     "maxKm": 115
-    },
+    "stages": 20,
     "rules": {
      "penalty": "realistic",
      "respawn": true,
@@ -232,10 +262,13 @@
      "hardcore": false,
      "assists": "any"
     },
-    "entry": 8000,
-    "finaleEntry": 12000,
-    "purse": 96000,
-    "overdraft": 64000,
+    "days": 3,
+    "sanctionMin": 10,
+    "entry": 19200,
+    "finaleEntry": 28800,
+    "purse": 240000,
+    "finalePurse": 360000,
+    "overdraft": 96000,
     "service": {
      "privateer": 800,
      "semipro": 600,
@@ -243,10 +276,10 @@
     },
     "crew": {
      "privateer": 0,
-     "semipro": 4000,
-     "works": 9600
+     "semipro": 8000,
+     "works": 19200
     },
-    "insurance": 3200,
+    "insurance": 7200,
     "slots": 3
    }
   ],
@@ -265,8 +298,8 @@
       "name": "Peugeot 208 Rally4",
       "cls": "Rally4",
       "price": 26000,
-      "used": 15600,
-      "rent": 1560,
+      "run": 40,
+      "rent": 2600,
       "make": "Peugeot"
      }
     ]
@@ -285,8 +318,8 @@
       "name": "Alfa Romeo Giulia GTA Junior 1300",
       "cls": "H3",
       "price": 16000,
-      "used": 9600,
-      "rent": 960,
+      "run": 40,
+      "rent": 1600,
       "make": "Alfa Romeo"
      },
      {
@@ -294,8 +327,8 @@
       "name": "Mini Cooper S 1275",
       "cls": "H3",
       "price": 14000,
-      "used": 8400,
-      "rent": 840,
+      "run": 40,
+      "rent": 1400,
       "make": "Mini"
      },
      {
@@ -303,8 +336,8 @@
       "name": "Lancia Fulvia Coupe HF",
       "cls": "H3",
       "price": 18000,
-      "used": 10800,
-      "rent": 1080,
+      "run": 40,
+      "rent": 1800,
       "make": "Lancia"
      }
     ]
@@ -323,8 +356,8 @@
       "name": "Peugeot 306 Maxi",
       "cls": "K11",
       "price": 52000,
-      "used": 31200,
-      "rent": 3120,
+      "run": 30,
+      "rent": 5200,
       "make": "Peugeot"
      }
     ]
@@ -343,8 +376,8 @@
       "name": "Alpine A110 1800",
       "cls": "H2",
       "price": 38000,
-      "used": 22800,
-      "rent": 2280,
+      "run": 30,
+      "rent": 3800,
       "make": "Alpine"
      },
      {
@@ -352,8 +385,8 @@
       "name": "Fiat 124 Abarth",
       "cls": "H2",
       "price": 34000,
-      "used": 20400,
-      "rent": 2040,
+      "run": 30,
+      "rent": 3400,
       "make": "Fiat"
      }
     ]
@@ -372,8 +405,8 @@
       "name": "VW Polo GTI R5",
       "cls": "Rally2/R5",
       "price": 95000,
-      "used": 57000,
-      "rent": 5700,
+      "run": 20,
+      "rent": 9500,
       "make": "Volkswagen"
      },
      {
@@ -381,8 +414,8 @@
       "name": "Hyundai i20 N Rally2",
       "cls": "Rally2/R5",
       "price": 110000,
-      "used": 66000,
-      "rent": 6600,
+      "run": 20,
+      "rent": 11000,
       "make": "Hyundai"
      },
      {
@@ -390,8 +423,8 @@
       "name": "Skoda Fabia RS Rally2",
       "cls": "Rally2/R5",
       "price": 115000,
-      "used": 69000,
-      "rent": 6900,
+      "run": 20,
+      "rent": 11500,
       "make": "Škoda"
      }
     ]
@@ -410,8 +443,8 @@
       "name": "Audi Quattro Gr4",
       "cls": "H1",
       "price": 84000,
-      "used": 50400,
-      "rent": 5040,
+      "run": 20,
+      "rent": 8400,
       "make": "Audi"
      },
      {
@@ -419,8 +452,8 @@
       "name": "Fiat 131 Abarth",
       "cls": "H1",
       "price": 62000,
-      "used": 37200,
-      "rent": 3720,
+      "run": 20,
+      "rent": 6200,
       "make": "Fiat"
      },
      {
@@ -428,8 +461,8 @@
       "name": "Lancia Stratos HF",
       "cls": "H1",
       "price": 78000,
-      "used": 46800,
-      "rent": 4680,
+      "run": 20,
+      "rent": 7800,
       "make": "Lancia"
      }
     ]
@@ -449,8 +482,8 @@
       "name": "Lancia Delta HF Integrale Evo",
       "cls": "A8 EVO2",
       "price": 150000,
-      "used": 90000,
-      "rent": 9000,
+      "run": 12,
+      "rent": 15000,
       "make": "Lancia"
      },
      {
@@ -458,8 +491,8 @@
       "name": "Subaru Impreza S3",
       "cls": "A8 EVO3",
       "price": 160000,
-      "used": 96000,
-      "rent": 9600,
+      "run": 12,
+      "rent": 16000,
       "make": "Subaru"
      }
     ]
@@ -479,8 +512,8 @@
       "name": "Lancia Rally 037 Evo2",
       "cls": "B2",
       "price": 220000,
-      "used": 132000,
-      "rent": 13200,
+      "run": 12,
+      "rent": 22000,
       "make": "Lancia"
      },
      {
@@ -488,8 +521,8 @@
       "name": "Lancia Delta S4",
       "cls": "B1",
       "price": 260000,
-      "used": 156000,
-      "rent": 15600,
+      "run": 12,
+      "rent": 26000,
       "make": "Lancia"
      }
     ]
@@ -509,8 +542,8 @@
       "name": "Peugeot 206 WRC",
       "cls": "WR EVO1",
       "price": 380000,
-      "used": 228000,
-      "rent": 22800,
+      "run": 8,
+      "rent": 38000,
       "make": "Peugeot"
      },
      {
@@ -518,8 +551,8 @@
       "name": "Citroen Xsara WRC",
       "cls": "WR EVO2",
       "price": 440000,
-      "used": 264000,
-      "rent": 26400,
+      "run": 8,
+      "rent": 44000,
       "make": "Citroën"
      }
     ]
@@ -538,19 +571,19 @@
       "name": "Lancia Delta S4 Evo2 Italtecnica",
       "cls": "S",
       "price": 520000,
-      "used": 312000,
-      "rent": 31200,
+      "run": 8,
+      "rent": 52000,
       "make": "Lancia"
      }
     ]
    }
   ],
   "econ": {
-   "entry": 500,
+   "entry": 1200,
    "finaleEntry": 1.5,
-   "startMoney": 400,
-   "purse": 6000,
-   "finalePurse": 2,
+   "startMoney": 1000,
+   "purse": 15000,
+   "finalePurse": 1.5,
    "split": [
     25,
     18,
@@ -564,25 +597,24 @@
    ],
    "fieldBase": 0.4,
    "fieldPer": 0.06,
-   "recovery": 300,
+   "recovery": 500,
    "serviceMin": 50,
    "serviceMaxMin": 60,
    "garagePoint": 8,
-   "overdraft": 4000,
+   "overdraft": 6000,
    "interest": 0.04,
    "seasonPrizes": [
-    10000,
+    15000,
+    9000,
     6000,
     4000,
-    2500,
-    1500
+    2500
    ],
    "promotion": 10000,
    "licence": 4000,
    "licenceGold": 150,
-   "usedShare": 0.6,
-   "rentShare": 0.06,
-   "saleShare": 0.8
+   "goldLicence": 3000,
+   "rentShare": 0.1
   },
   "crews": {
    "privateer": {
@@ -591,18 +623,18 @@
     "garage": 1
    },
    "semipro": {
-    "fee": 250,
+    "fee": 500,
     "service": 0.75,
     "garage": 0.85
    },
    "works": {
-    "fee": 600,
+    "fee": 1200,
     "service": 0.5,
     "garage": 0.7
    }
   },
   "insurance": {
-   "premium": 200,
+   "premium": 450,
    "share": 0.75,
    "excess": 150
   },
@@ -628,6 +660,31 @@
     "Legend"
    ]
   ],
+  "production": {
+   "rookie": 40,
+   "club": 30,
+   "national": 20,
+   "continental": 12,
+   "world": 8
+  },
+  "auction": {
+   "hours": [
+    24,
+    48,
+    72
+   ],
+   "snipeMs": 300000,
+   "commission": 0.05,
+   "houseShare": 0.6,
+   "estimate": [
+    0.85,
+    1.1
+   ],
+   "opens": 0.5,
+   "reserveMax": 2,
+   "listings": 3,
+   "lots": 2
+  },
   "sponsors": [
    {
     "key": "kestrel",
@@ -638,8 +695,8 @@
      "kind": "champ",
      "n": 3
     },
-    "retainer": 300,
-    "bonus": 500,
+    "retainer": 750,
+    "bonus": 1250,
     "goalBonus": 4000,
     "tier": "rookie",
     "rep": 0
@@ -651,10 +708,10 @@
     "objective": "Finish with no part under 80 %",
     "goal": {
      "kind": "noDnf",
-     "n": 8
+     "n": 4
     },
-    "retainer": 250,
-    "bonus": 600,
+    "retainer": 625,
+    "bonus": 1500,
     "goalBonus": 3000,
     "tier": "rookie",
     "rep": 0
@@ -666,10 +723,10 @@
     "objective": "Top 3 on snow or gravel",
     "goal": {
      "kind": "count",
-     "n": 3
+     "n": 2
     },
-    "retainer": 200,
-    "bonus": 900,
+    "retainer": 500,
+    "bonus": 2250,
     "goalBonus": 4000,
     "tier": "rookie",
     "rep": 10
@@ -681,10 +738,10 @@
     "objective": "Finish the rally",
     "goal": {
      "kind": "count",
-     "n": 10
+     "n": 5
     },
-    "retainer": 350,
-    "bonus": 250,
+    "retainer": 875,
+    "bonus": 625,
     "goalBonus": 2500,
     "tier": "rookie",
     "rep": 0
@@ -696,10 +753,10 @@
     "objective": "Win stages (each, 3 at most)",
     "goal": {
      "kind": "count",
-     "n": 10
+     "n": 8
     },
-    "retainer": 250,
-    "bonus": 400,
+    "retainer": 625,
+    "bonus": 1000,
     "goalBonus": 5000,
     "tier": "club",
     "rep": 20
@@ -712,8 +769,8 @@
     "goal": {
      "kind": "lastSeason"
     },
-    "retainer": 300,
-    "bonus": 700,
+    "retainer": 750,
+    "bonus": 1750,
     "goalBonus": 3000,
     "tier": "rookie",
     "rep": 0
@@ -725,10 +782,10 @@
     "objective": "Finish without a penalty",
     "goal": {
      "kind": "count",
-     "n": 6
+     "n": 4
     },
-    "retainer": 250,
-    "bonus": 400,
+    "retainer": 625,
+    "bonus": 1000,
     "goalBonus": 2000,
     "tier": "rookie",
     "rep": 0
@@ -740,10 +797,10 @@
     "objective": "Top 3 on the Power Stage",
     "goal": {
      "kind": "count",
-     "n": 4
+     "n": 3
     },
-    "retainer": 250,
-    "bonus": 800,
+    "retainer": 625,
+    "bonus": 2000,
     "goalBonus": 3000,
     "tier": "club",
     "rep": 15
@@ -755,10 +812,10 @@
     "objective": "Finish within 5 % of the winner",
     "goal": {
      "kind": "count",
-     "n": 5
+     "n": 3
     },
-    "retainer": 300,
-    "bonus": 900,
+    "retainer": 750,
+    "bonus": 2250,
     "goalBonus": 4000,
     "tier": "national",
     "rep": 40
@@ -772,7 +829,7 @@
      "kind": "champ",
      "n": 3
     },
-    "retainer": 700,
+    "retainer": 1750,
     "bonus": 0,
     "goalBonus": 8000,
     "tier": "national",
@@ -785,10 +842,10 @@
     "objective": "Top 5 on gravel",
     "goal": {
      "kind": "count",
-     "n": 4
+     "n": 2
     },
-    "retainer": 250,
-    "bonus": 700,
+    "retainer": 625,
+    "bonus": 1750,
     "goalBonus": 3000,
     "tier": "rookie",
     "rep": 5
@@ -800,10 +857,10 @@
     "objective": "Top 5 on tarmac",
     "goal": {
      "kind": "count",
-     "n": 4
+     "n": 2
     },
-    "retainer": 250,
-    "bonus": 700,
+    "retainer": 625,
+    "bonus": 1750,
     "goalBonus": 3000,
     "tier": "rookie",
     "rep": 5
@@ -815,10 +872,10 @@
     "objective": "Beat your rival (the driver just above you as the round opened)",
     "goal": {
      "kind": "count",
-     "n": 5
+     "n": 3
     },
-    "retainer": 250,
-    "bonus": 800,
+    "retainer": 625,
+    "bonus": 2000,
     "goalBonus": 3500,
     "tier": "club",
     "rep": 15
@@ -943,9 +1000,9 @@
   ],
   "teamTerms": {
    "supported": {
-    "budget": 15000,
+    "budget": 20000,
     "salary": 0,
-    "podium": 1000,
+    "podium": 2500,
     "challenge": 0,
     "target": 0.5,
     "leftover": 0,
@@ -958,10 +1015,10 @@
     ]
    },
    "works": {
-    "budget": 25000,
-    "salary": 800,
+    "budget": 35000,
+    "salary": 2000,
     "podium": 0,
-    "challenge": 700,
+    "challenge": 1750,
     "target": 3,
     "leftover": 0.25,
     "rep": [
@@ -1040,15 +1097,18 @@
   "side": "modern",
   "rep": 0,
   "repLevel": "Unknown",
-  "money": 8500,
-  "overdraft": 4000,
-  "spendable": 12500,
+  "money": 7800,
+  "held": 0,
+  "overdraft": 6000,
+  "spendable": 13800,
   "crew": "privateer",
   "insured": false,
   "started": 1796731200000,
   "carId": 1,
   "promo": null,
-  "licences": [],
+  "licences": [
+   "rookie"
+  ],
   "nextLicence": "club",
   "hasNextLicence": false,
   "canChange": [
@@ -1057,25 +1117,26 @@
  },
  "round": {
   "eventId": 1,
-  "week": 1,
-  "name": "Round 1 · Monte Carlo",
+  "no": 1,
+  "name": "Rally 1 · Monte Carlo",
   "rally": "Monte Carlo",
   "opens": 1796601600000,
-  "closes": 1797206400000,
+  "closes": 1797811200000,
   "status": "open",
   "finale": false,
-  "stages": 3,
+  "stages": 8,
+  "days": 1,
   "drivers": 5,
   "me": {
    "status": "finished",
-   "done": 3,
+   "done": 8,
    "pos": 1,
    "earned": null,
    "settled": false,
    "points": {
     "pos": 1,
-    "pts": 28,
-    "power": 3
+    "pts": 30,
+    "power": 5
    }
   },
   "winner": null
@@ -1083,193 +1144,86 @@
  "calendar": [
   {
    "eventId": 1,
-   "week": 1,
-   "name": "Round 1 · Monte Carlo",
+   "no": 1,
+   "name": "Rally 1 · Monte Carlo",
    "rally": "Monte Carlo",
    "opens": 1796601600000,
-   "closes": 1797206400000,
+   "closes": 1797811200000,
    "status": "open",
    "finale": false,
-   "stages": 3,
+   "stages": 8,
+   "days": 1,
    "drivers": 5,
    "me": {
     "status": "finished",
-    "done": 3,
+    "done": 8,
     "pos": 1,
     "earned": null,
     "settled": false,
     "points": {
      "pos": 1,
-     "pts": 28,
-     "power": 3
+     "pts": 30,
+     "power": 5
     }
    },
    "winner": null
   },
   {
-   "eventId": 3,
-   "week": 2,
-   "name": "Round 2 · Sweden",
+   "eventId": 11,
+   "no": 2,
+   "name": "Rally 2 · Sweden",
    "rally": "Sweden",
-   "opens": 1797206400000,
-   "closes": 1797811200000,
-   "status": "upcoming",
-   "finale": false,
-   "stages": 3,
-   "drivers": 0,
-   "me": null,
-   "winner": null
-  },
-  {
-   "eventId": 5,
-   "week": 3,
-   "name": "Round 3 · Wales",
-   "rally": "Wales",
-   "opens": 1797811200000,
-   "closes": 1798416000000,
-   "status": "upcoming",
-   "finale": false,
-   "stages": 3,
-   "drivers": 0,
-   "me": null,
-   "winner": null
-  },
-  {
-   "eventId": 7,
-   "week": 4,
-   "name": "Round 4 · Alsace",
-   "rally": "Alsace",
    "opens": 1798416000000,
-   "closes": 1799020800000,
-   "status": "upcoming",
-   "finale": false,
-   "stages": 3,
-   "drivers": 0,
-   "me": null,
-   "winner": null
-  },
-  {
-   "eventId": 9,
-   "week": 5,
-   "name": "Round 5 · Sweden",
-   "rally": "Sweden",
-   "opens": 1799020800000,
    "closes": 1799625600000,
    "status": "upcoming",
    "finale": false,
-   "stages": 3,
-   "drivers": 0,
-   "me": null,
-   "winner": null
-  },
-  {
-   "eventId": 11,
-   "week": 6,
-   "name": "Round 6 · Monte Carlo",
-   "rally": "Monte Carlo",
-   "opens": 1799625600000,
-   "closes": 1800230400000,
-   "status": "upcoming",
-   "finale": false,
-   "stages": 3,
-   "drivers": 0,
-   "me": null,
-   "winner": null
-  },
-  {
-   "eventId": 13,
-   "week": 7,
-   "name": "Round 7 · Greece",
-   "rally": "Greece",
-   "opens": 1800230400000,
-   "closes": 1800835200000,
-   "status": "upcoming",
-   "finale": false,
-   "stages": 3,
-   "drivers": 0,
-   "me": null,
-   "winner": null
-  },
-  {
-   "eventId": 15,
-   "week": 8,
-   "name": "Round 8 · Sweden",
-   "rally": "Sweden",
-   "opens": 1800835200000,
-   "closes": 1801440000000,
-   "status": "upcoming",
-   "finale": false,
-   "stages": 3,
-   "drivers": 0,
-   "me": null,
-   "winner": null
-  },
-  {
-   "eventId": 17,
-   "week": 9,
-   "name": "Round 9 · Wales",
-   "rally": "Wales",
-   "opens": 1801440000000,
-   "closes": 1802044800000,
-   "status": "upcoming",
-   "finale": false,
-   "stages": 3,
-   "drivers": 0,
-   "me": null,
-   "winner": null
-  },
-  {
-   "eventId": 19,
-   "week": 10,
-   "name": "Round 10 · Monte Carlo",
-   "rally": "Monte Carlo",
-   "opens": 1802044800000,
-   "closes": 1802649600000,
-   "status": "upcoming",
-   "finale": false,
-   "stages": 3,
+   "stages": 8,
+   "days": 1,
    "drivers": 0,
    "me": null,
    "winner": null
   },
   {
    "eventId": 21,
-   "week": 11,
-   "name": "Round 11 · Alsace",
+   "no": 3,
+   "name": "Rally 3 · Wales",
+   "rally": "Wales",
+   "opens": 1800230400000,
+   "closes": 1801440000000,
+   "status": "upcoming",
+   "finale": false,
+   "stages": 8,
+   "days": 1,
+   "drivers": 0,
+   "me": null,
+   "winner": null
+  },
+  {
+   "eventId": 31,
+   "no": 4,
+   "name": "Rally 4 · Alsace",
    "rally": "Alsace",
-   "opens": 1802649600000,
+   "opens": 1802044800000,
    "closes": 1803254400000,
    "status": "upcoming",
    "finale": false,
-   "stages": 3,
+   "stages": 8,
+   "days": 1,
    "drivers": 0,
    "me": null,
    "winner": null
   },
   {
-   "eventId": 23,
-   "week": 12,
-   "name": "Round 12 · Sweden",
-   "rally": "Sweden",
+   "eventId": 41,
+   "no": 5,
+   "name": "Season Finale · Greece",
+   "rally": "Greece",
    "opens": 1803254400000,
-   "closes": 1803859200000,
-   "status": "upcoming",
-   "finale": false,
-   "stages": 3,
-   "drivers": 0,
-   "me": null,
-   "winner": null
-  },
-  {
-   "eventId": 25,
-   "week": 13,
-   "name": "Season Finale · Monte Carlo",
-   "rally": "Monte Carlo",
-   "opens": 1803859200000,
    "closes": 1804464000000,
    "status": "upcoming",
    "finale": true,
-   "stages": 4,
+   "stages": 8,
+   "days": 1,
    "drivers": 0,
    "me": null,
    "winner": null
@@ -1281,7 +1235,7 @@
    "name": "Driver 1",
    "country": null,
    "pos": 1,
-   "points": 28,
+   "points": 30,
    "wins": 1,
    "finished": 1,
    "rounds": 1,
@@ -1293,7 +1247,7 @@
    "name": "Driver 2",
    "country": null,
    "pos": 2,
-   "points": 20,
+   "points": 22,
    "wins": 0,
    "finished": 1,
    "rounds": 1,
@@ -1305,7 +1259,7 @@
    "name": "Driver 3",
    "country": null,
    "pos": 3,
-   "points": 16,
+   "points": 18,
    "wins": 0,
    "finished": 1,
    "rounds": 1,
@@ -1317,7 +1271,7 @@
    "name": "Driver 4",
    "country": null,
    "pos": 4,
-   "points": 12,
+   "points": 14,
    "wins": 0,
    "finished": 1,
    "rounds": 1,
@@ -1356,11 +1310,24 @@
     "Engine": 70,
     "Radiator": 85
    },
-   "km": 18,
+   "km": 48,
    "rounds": 1,
    "active": true,
    "fits": true,
-   "value": 18640,
+   "chassis": "#1 of 40 · Winter 2027",
+   "origin": "dealer",
+   "story": {
+    "starts": 0,
+    "wins": 0,
+    "podiums": 0
+   },
+   "value": 22400,
+   "estimate": {
+    "lo": 19000,
+    "hi": 24600
+   },
+   "house": 13400,
+   "listed": null,
    "rent": 0,
    "repair": {
     "lines": [
@@ -1391,7 +1358,10 @@
     "cls": "Rally4",
     "make": "Peugeot",
     "price": 26000,
-    "rent": 1560,
+    "rent": 2600,
+    "run": 40,
+    "left": 39,
+    "batch": "Winter 2027",
     "champs": [
      "rookie-m"
     ]
@@ -1402,7 +1372,10 @@
     "cls": "H3",
     "make": "Alfa Romeo",
     "price": 16000,
-    "rent": 960,
+    "rent": 1600,
+    "run": 40,
+    "left": 40,
+    "batch": "Winter 2027",
     "champs": [
      "rookie-h"
     ]
@@ -1413,7 +1386,10 @@
     "cls": "H3",
     "make": "Mini",
     "price": 14000,
-    "rent": 840,
+    "rent": 1400,
+    "run": 40,
+    "left": 39,
+    "batch": "Winter 2027",
     "champs": [
      "rookie-h"
     ]
@@ -1424,56 +1400,469 @@
     "cls": "H3",
     "make": "Lancia",
     "price": 18000,
-    "rent": 1080,
+    "rent": 1800,
+    "run": 40,
+    "left": 40,
+    "batch": "Winter 2027",
     "champs": [
      "rookie-h"
     ]
    }
   ],
-  "used": [
+  "batch": "Winter 2027"
+ },
+ "auction": {
+  "lots": [
    {
-    "n": 0,
-    "car": "MiniCooperS1275",
-    "name": "Mini Cooper S 1275",
+    "id": 3,
+    "carId": 8,
+    "car": "LanciaFulviaHF",
+    "name": "Lancia Fulvia Coupe HF",
     "cls": "H3",
-    "price": 8400,
+    "make": "Lancia",
+    "chassis": "Autumn 2026",
+    "origin": "house",
     "condition": {
-     "Engine": 78,
-     "GearBox": 86
+     "Engine": 61,
+     "GearBox": 85,
+     "Radiator": 98
     },
-    "km": 2436,
-    "ref": "used:0:0",
-    "sold": false
+    "km": 807,
+    "rounds": 5,
+    "story": {
+     "starts": 0,
+     "wins": 0,
+     "podiums": 0
+    },
+    "lo": 11100,
+    "hi": 14400,
+    "start": 5600,
+    "top": null,
+    "bids": 0,
+    "next": 5600,
+    "reserveMet": false,
+    "closes": 1796904000001,
+    "seller": null,
+    "house": true,
+    "mine": false,
+    "leading": false,
+    "tier": "rookie",
+    "champs": [
+     "rookie-h"
+    ],
+    "bill": 1192
    },
    {
-    "n": 1,
-    "car": "MiniCooperS1275",
-    "name": "Mini Cooper S 1275",
-    "cls": "H3",
-    "price": 8400,
+    "id": 6,
+    "carId": 11,
+    "car": "AudiQuattroGr4",
+    "name": "Audi Quattro Gr4",
+    "cls": "H1",
+    "make": "Audi",
+    "chassis": "Summer 2026",
+    "origin": "works",
     "condition": {
-     "Engine": 77,
-     "GearBox": 80
+     "Engine": 82,
+     "GearBox": 75,
+     "Radiator": 96
     },
-    "km": 1698,
-    "ref": "used:0:1",
-    "sold": false
+    "km": 1046,
+    "rounds": 10,
+    "story": {
+     "starts": 0,
+     "wins": 0,
+     "podiums": 0
+    },
+    "lo": 51600,
+    "hi": 66800,
+    "start": 25800,
+    "top": null,
+    "bids": 0,
+    "next": 25800,
+    "reserveMet": false,
+    "closes": 1796904000001,
+    "seller": null,
+    "house": true,
+    "mine": false,
+    "leading": false,
+    "tier": "national",
+    "champs": [
+     "national-h"
+    ],
+    "bill": 864
    },
    {
-    "n": 2,
+    "id": 10,
+    "carId": 15,
+    "car": "CitroenXsaraWRC",
+    "name": "Citroen Xsara WRC",
+    "cls": "WR EVO2",
+    "make": "Citroën",
+    "chassis": "Autumn 2026",
+    "origin": "house",
+    "condition": {
+     "Engine": 38,
+     "GearBox": 48,
+     "Radiator": 49
+    },
+    "km": 715,
+    "rounds": 5,
+    "story": {
+     "starts": 0,
+     "wins": 0,
+     "podiums": 0
+    },
+    "lo": 260300,
+    "hi": 336800,
+    "start": 130200,
+    "top": null,
+    "bids": 0,
+    "next": 130200,
+    "reserveMet": false,
+    "closes": 1796904000001,
+    "seller": null,
+    "house": true,
+    "mine": false,
+    "leading": false,
+    "tier": "world",
+    "champs": [
+     "world-m"
+    ],
+    "bill": 2728
+   },
+   {
+    "id": 11,
+    "carId": 16,
+    "car": "CitroenXsaraWRC",
+    "name": "Citroen Xsara WRC",
+    "cls": "WR EVO2",
+    "make": "Citroën",
+    "chassis": "Summer 2026",
+    "origin": "house",
+    "condition": {
+     "Engine": 87,
+     "GearBox": 85,
+     "Radiator": 82
+    },
+    "km": 1418,
+    "rounds": 12,
+    "story": {
+     "starts": 0,
+     "wins": 0,
+     "podiums": 0
+    },
+    "lo": 222400,
+    "hi": 287900,
+    "start": 111200,
+    "top": null,
+    "bids": 0,
+    "next": 111200,
+    "reserveMet": false,
+    "closes": 1796904000001,
+    "seller": null,
+    "house": true,
+    "mine": false,
+    "leading": false,
+    "tier": "world",
+    "champs": [
+     "world-m"
+    ],
+    "bill": 696
+   },
+   {
+    "id": 1,
+    "carId": 6,
     "car": "MiniCooperS1275",
     "name": "Mini Cooper S 1275",
     "cls": "H3",
-    "price": 8400,
+    "make": "Mini",
+    "chassis": "#1 of 40 · Winter 2027",
+    "origin": "dealer",
     "condition": {
-     "Engine": 78,
-     "GearBox": 84
+     "Engine": 41,
+     "GearBox": 77
     },
-    "km": 1275,
-    "ref": "used:0:2",
-    "sold": false
+    "km": 0,
+    "rounds": 3,
+    "story": {
+     "starts": 0,
+     "wins": 0,
+     "podiums": 0
+    },
+    "lo": 8500,
+    "hi": 11000,
+    "start": 4300,
+    "top": null,
+    "bids": 0,
+    "next": 4300,
+    "reserveMet": false,
+    "closes": 1796990400000,
+    "seller": "Driver 2",
+    "house": false,
+    "mine": false,
+    "leading": false,
+    "tier": "rookie",
+    "champs": [
+     "rookie-h"
+    ],
+    "bill": 1784
+   },
+   {
+    "id": 2,
+    "carId": 7,
+    "car": "AlfaRomeoGTA1300",
+    "name": "Alfa Romeo Giulia GTA Junior 1300",
+    "cls": "H3",
+    "make": "Alfa Romeo",
+    "chassis": "Summer 2026",
+    "origin": "house",
+    "condition": {
+     "Engine": 76,
+     "GearBox": 74,
+     "Radiator": 84
+    },
+    "km": 1849,
+    "rounds": 4,
+    "story": {
+     "starts": 0,
+     "wins": 0,
+     "podiums": 0
+    },
+    "lo": 10200,
+    "hi": 13200,
+    "start": 5100,
+    "top": null,
+    "bids": 0,
+    "next": 5100,
+    "reserveMet": false,
+    "closes": 1796990400001,
+    "seller": null,
+    "house": true,
+    "mine": false,
+    "leading": false,
+    "tier": "rookie",
+    "champs": [
+     "rookie-h"
+    ],
+    "bill": 1120
+   },
+   {
+    "id": 4,
+    "carId": 9,
+    "car": "Fiat124Abarth",
+    "name": "Fiat 124 Abarth",
+    "cls": "H2",
+    "make": "Fiat",
+    "chassis": "Autumn 2026",
+    "origin": "house",
+    "condition": {
+     "Engine": 63,
+     "GearBox": 67,
+     "Radiator": 97
+    },
+    "km": 2158,
+    "rounds": 12,
+    "story": {
+     "starts": 0,
+     "wins": 0,
+     "podiums": 0
+    },
+    "lo": 15500,
+    "hi": 20000,
+    "start": 7800,
+    "top": null,
+    "bids": 0,
+    "next": 7800,
+    "reserveMet": false,
+    "closes": 1796990400001,
+    "seller": null,
+    "house": true,
+    "mine": false,
+    "leading": false,
+    "tier": "club",
+    "champs": [
+     "club-h"
+    ],
+    "bill": 1440
+   },
+   {
+    "id": 5,
+    "carId": 10,
+    "car": "Peugeot306IIMaxiKitCar",
+    "name": "Peugeot 306 Maxi",
+    "cls": "K11",
+    "make": "Peugeot",
+    "chassis": "Summer 2026",
+    "origin": "house",
+    "condition": {
+     "Engine": 73,
+     "GearBox": 92,
+     "Radiator": 97
+    },
+    "km": 1418,
+    "rounds": 3,
+    "story": {
+     "starts": 0,
+     "wins": 0,
+     "podiums": 0
+    },
+    "lo": 36000,
+    "hi": 46500,
+    "start": 18000,
+    "top": null,
+    "bids": 0,
+    "next": 18000,
+    "reserveMet": false,
+    "closes": 1796990400001,
+    "seller": null,
+    "house": true,
+    "mine": false,
+    "leading": false,
+    "tier": "club",
+    "champs": [
+     "club-m"
+    ],
+    "bill": 800
+   },
+   {
+    "id": 7,
+    "carId": 12,
+    "car": "VWPoloGTIR5",
+    "name": "VW Polo GTI R5",
+    "cls": "Rally2/R5",
+    "make": "Volkswagen",
+    "chassis": "Spring 2026",
+    "origin": "house",
+    "condition": {
+     "Engine": 64,
+     "GearBox": 92,
+     "Radiator": 87
+    },
+    "km": 2264,
+    "rounds": 2,
+    "story": {
+     "starts": 0,
+     "wins": 0,
+     "podiums": 0
+    },
+    "lo": 66600,
+    "hi": 86100,
+    "start": 33300,
+    "top": null,
+    "bids": 0,
+    "next": 33300,
+    "reserveMet": false,
+    "closes": 1796990400001,
+    "seller": null,
+    "house": true,
+    "mine": false,
+    "leading": false,
+    "tier": "national",
+    "champs": [
+     "national-m"
+    ],
+    "bill": 1096
+   },
+   {
+    "id": 8,
+    "carId": 13,
+    "car": "LanciaDeltaIntegraleEvo",
+    "name": "Lancia Delta HF Integrale Evo",
+    "cls": "A8 EVO2",
+    "make": "Lancia",
+    "chassis": "Autumn 2026",
+    "origin": "house",
+    "condition": {
+     "Engine": 96,
+     "GearBox": 71,
+     "Radiator": 88
+    },
+    "km": 772,
+    "rounds": 13,
+    "story": {
+     "starts": 0,
+     "wins": 0,
+     "podiums": 0
+    },
+    "lo": 71400,
+    "hi": 92400,
+    "start": 35700,
+    "top": null,
+    "bids": 0,
+    "next": 35700,
+    "reserveMet": false,
+    "closes": 1796990400001,
+    "seller": null,
+    "house": true,
+    "mine": false,
+    "leading": false,
+    "tier": "continental",
+    "champs": [
+     "continental-m"
+    ],
+    "bill": 656
+   },
+   {
+    "id": 9,
+    "carId": 14,
+    "car": "SubaruImprezaS3",
+    "name": "Subaru Impreza S3",
+    "cls": "A8 EVO3",
+    "make": "Subaru",
+    "chassis": "Spring 2026",
+    "origin": "house",
+    "condition": {
+     "Engine": 24,
+     "GearBox": 25,
+     "Radiator": 12
+    },
+    "km": 1773,
+    "rounds": 9,
+    "story": {
+     "starts": 0,
+     "wins": 0,
+     "podiums": 0
+    },
+    "lo": 69200,
+    "hi": 89500,
+    "start": 34600,
+    "top": null,
+    "bids": 0,
+    "next": 34600,
+    "reserveMet": false,
+    "closes": 1796990400001,
+    "seller": null,
+    "house": true,
+    "mine": false,
+    "leading": false,
+    "tier": "continental",
+    "champs": [
+     "continental-m"
+    ],
+    "bill": 3728
    }
-  ]
+  ],
+  "mine": [],
+  "held": 0,
+  "recent": [],
+  "rules": {
+   "hours": [
+    24,
+    48,
+    72
+   ],
+   "snipeMs": 300000,
+   "commission": 0.05,
+   "houseShare": 0.6,
+   "estimate": [
+    0.85,
+    1.1
+   ],
+   "opens": 0.5,
+   "reserveMax": 2,
+   "listings": 3,
+   "lots": 2
+  }
  },
  "deals": {
   "contracts": [
@@ -1486,16 +1875,16 @@
      "obj": "noPenalty",
      "goal": {
       "kind": "count",
-      "n": 6
+      "n": 4
      },
-     "retainer": 250,
-     "bonus": 400,
+     "retainer": 625,
+     "bonus": 1000,
      "goalBonus": 2000
     },
     "name": "Atlas Brakes",
     "color": "#6C757D",
     "objective": "Finish without a penalty",
-    "goalText": "6 × \"Finish without a penalty\" this season",
+    "goalText": "4 × \"Finish without a penalty\" this season",
     "progress": {
      "rounds": 0,
      "met": 0,
@@ -1533,7 +1922,7 @@
    {
     "id": 3,
     "kind": "entry",
-    "amount": -500,
+    "amount": -1200,
     "team": false,
     "note": null,
     "eventId": 1,
@@ -1566,7 +1955,7 @@
    },
    {
     "kind": "entry",
-    "own": -500,
+    "own": -1200,
     "team": 0
    },
    {
@@ -1580,13 +1969,13 @@
   {
    "at": 1796731200000,
    "kind": "deal",
-   "text": "Signed with Atlas Brakes: €250 a round, €400 for \"Finish without a penalty\"",
+   "text": "Signed with Atlas Brakes: €625 a round, €1,000 for \"Finish without a penalty\"",
    "amount": null
   },
   {
    "at": 1796731200000,
    "kind": "garage",
-   "text": "Bought a Peugeot 208 Rally4",
+   "text": "Bought a new Peugeot 208 Rally4: chassis #1 of 40, Winter 2027",
    "amount": -26000
   },
   {

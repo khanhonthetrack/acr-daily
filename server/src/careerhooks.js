@@ -8,8 +8,8 @@
 // left of it: its terms' budget + the sum of its rows). Each row's `ref` makes it once ('entry:123').
 
 import { carByName, CARS } from './cars.js';
-import { CAREER, champOf, teamOf as teamDef, crewFee, entryFee, ECON, formatOf, overdraftOf, premiumOf, rentPrice, seasonAt, serviceRate,
-  tierOf } from './careerdata.js';
+import { CAREER, champOf, teamOf as teamDef, crewFee, entryFee, ECON, overdraftOf, premiumOf, rentPrice, sanctionMin, seasonAt,
+  serviceRate, tierOf } from './careerdata.js';
 
 export const epochOf = (env) => (env && Number(env.CAREER_EPOCH)) || CAREER.epoch;
 export const seasonNow = (env, now) => seasonAt(now, epochOf(env));
@@ -20,6 +20,8 @@ export const carName = (id) => (CARS.find((c) => c.id === id) || {}).name || id;
 
 export const driverOf = (env, sid) => env.DB.prepare('SELECT * FROM career_drivers WHERE steam_id = ?').bind(sid).first();
 export const carOf = (env, id) => (id ? env.DB.prepare('SELECT * FROM career_cars WHERE id = ? AND gone IS NULL').bind(id).first() : null);
+/** A driver's active car, if it is still theirs and not up for auction. */
+export const raceCarOf = async (env, d) => { const c = await carOf(env, d.car_id); return c && c.steam_id === d.steam_id && !c.listed ? c : null; };
 
 /** A driver's active team contract (Supported or Works) with what is left of its budget, or null. */
 export async function teamContract(env, sid) {
@@ -29,13 +31,14 @@ export async function teamContract(env, sid) {
   const terms = parse(c.terms, {});
   return { ...c, terms, left: Math.max(0, (terms.budget || 0) + (c.spent || 0)) };
 }
-/** {money (the driver's own), team (teamContract), spendable (money + the overdraft + the team's budget left)} */
+/** {money (the driver's own), held (by their top bids at the auction house: src/careerauction.js), team (teamContract),
+ *  spendable (money - held + the overdraft + the team's budget left)} */
 export async function moneyOf(env, sid, tierId) {
-  const r = await env.DB.prepare('SELECT COALESCE(SUM(amount), 0) AS m FROM career_ledger WHERE steam_id = ? AND contract_id IS NULL')
-    .bind(sid).first();
+  const r = await env.DB.prepare(`SELECT (SELECT COALESCE(SUM(amount), 0) FROM career_ledger WHERE steam_id = ?1 AND contract_id IS NULL) AS m,
+    (SELECT COALESCE(SUM(top), 0) FROM career_auctions WHERE top_sid = ?1 AND state = 'open') AS h`).bind(sid).first();
   const team = await teamContract(env, sid);
-  const money = r ? r.m : 0;
-  return { money, team, spendable: money + overdraftOf(tierId) + (team ? team.left : 0) };
+  const money = r ? r.m : 0, held = r ? r.h : 0;
+  return { money, held, team, spendable: money - held + overdraftOf(tierId) + (team ? team.left : 0) };
 }
 
 const ledgerStmt = (env, sid, season, kind, amount, ref, eventId, note, now, contractId = null) => env.DB.prepare(`INSERT OR IGNORE
@@ -63,10 +66,10 @@ export const newsStmt = (env, sid, kind, text, now, amount = null) => env.DB.pre
 /** A career round's or sanctioned event's row (career_rounds), or null. */
 export const roundOf = (env, eventId) => env.DB.prepare('SELECT * FROM career_rounds WHERE event_id = ?').bind(eventId).first();
 
-/** What a career driver pays as SS1 starts: [{kind, amount, ref, note}] (entry, crew, insurance, a rented car's rent). */
+/** What a career driver pays as SS1 starts (once a rally): [{kind, amount, ref, note}] (entry, crew, insurance, a rented car's rent). */
 export function startCosts(round, d, car, eventId) {
   const tier = round.tier;
-  const out = [{ kind: 'entry', amount: round.kind === 'round' ? entryFee(tier, round.week === 13) : (round.fee || 0), ref: `entry:${eventId}` }];
+  const out = [{ kind: 'entry', amount: round.kind === 'round' ? entryFee(tier, round.no === CAREER.rallies) : (round.fee || 0), ref: `entry:${eventId}` }];
   const crew = crewFee(tier, d.crew);
   if (crew) out.push({ kind: 'crew', amount: crew, ref: `crew:${eventId}`, note: d.crew });
   if (d.insured) out.push({ kind: 'insurance', amount: premiumOf(tier), ref: `insurance:${eventId}` });
@@ -82,7 +85,7 @@ async function careerCase(env, ev, sid) {
   const d = await driverOf(env, sid);
   if (!d) return round.kind === 'round' ? { d: null, round, car: null } : null;
   if (round.kind === 'sanctioned' && tierOfChamp(d.champ) !== round.tier) return null;
-  return { d, round, car: await carOf(env, d.car_id) };
+  return { d, round, car: await raceCarOf(env, d) };
 }
 
 /** SS1 of a career round (or a sanctioned event) starting: the checks and the money. -> null (not a career event for
@@ -91,7 +94,7 @@ export async function careerStart(env, ev, sid, car, now) {
   const c = await careerCase(env, ev, sid);
   if (!c) return null;
   const { d, round } = c;
-  if (!d) return { refuse: 'career rounds are for career drivers: start your career on the CAREER page' };
+  if (!d) return { refuse: 'career rallies are for career drivers: start your career on the CAREER page' };
   if (round.kind === 'round' && round.champ !== d.champ) {
     return { refuse: `you race in the ${(champOf(d.champ) || {}).name || d.champ} now, not in this championship` };
   }
@@ -179,7 +182,7 @@ export async function careerForEvents(env, sid, evs, entries, now) {
   const d = await driverOf(env, sid);
   if (!d) return out;
   const tier = tierOfChamp(d.champ);
-  const car = await carOf(env, d.car_id);
+  const car = await raceCarOf(env, d);
   const m = await moneyOf(env, sid, tier);
   const { results: mine } = await env.DB.prepare(`SELECT event_id FROM career_results WHERE steam_id = ? AND event_id IN
     (SELECT value FROM json_each(?))`).bind(sid, JSON.stringify(rounds.map((r) => r.event_id))).all();
@@ -205,7 +208,7 @@ export async function careerForEvents(env, sid, evs, entries, now) {
         paid, canEnter: round.kind === 'sanctioned' ? true : !why, why: round.kind === 'sanctioned' && !fits ? null : why },
       career: { carId: car ? car.car : null, car: car ? carName(car.car) : null, careerCarId: car ? car.id : null,
         condition: car ? parse(car.condition, {}) : {}, crew: d.crew, insured: !!d.insured, sanctioned: round.kind === 'sanctioned',
-        champ: d.champ, week: round.week || null, finale: round.week === 13, stagesAtLeast: formatOf(round.tier).stages },
+        champ: d.champ, no: round.no || null, finale: round.no === CAREER.rallies, stagesAtLeast: sanctionMin(round.tier) },
     });
   }
   return out;

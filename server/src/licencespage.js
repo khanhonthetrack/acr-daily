@@ -70,7 +70,7 @@ const CSS = `<style>
 .lcard .no{position:absolute;left:18px;bottom:36px;font:600 11px/1 ui-monospace,monospace;color:#52525b;letter-spacing:.08em}
 .lcard .stamp{position:absolute;right:20px;bottom:44px;transform:rotate(-12deg);border:3px solid #1E7A36;color:#1E7A36;padding:4px 10px;
   font:700 22px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
-.lcard .stamp.lock{border-color:#71717a;color:#71717a}.lcard .stamp.prog{border-color:#000;color:#000}
+.lcard .stamp.lock{border-color:#71717a;color:#71717a}.lcard .stamp.gold{border-color:#8A6D00;color:#8A6D00}.lcard .stamp.prog{border-color:#000;color:#000}
 .lcard.locked{filter:grayscale(1) brightness(.7)}
 /* the licences */
 .lics{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:18px 0 6px}
@@ -147,8 +147,8 @@ export function licencesPage(env) {
   return shell(t('Licences') + ' · ' + t('Career') + ' · ACR Daily', `${CSS}
   <div class="car"><nav class="csub"><a href="/career">${t('Career')}</a><a class="on" href="/career/licences">${t('Licences')}</a></nav><div class="lhero"><div class="bg"></div><div class="road">${mapSvg(HERO_ROAD, 760, 330, { faint: true, stroke: 9 })}</div>
     <div class="txt"><div class="kick">${t('Career')}</div><h1>${t('Licences')}<span>${t('Rookie to World')}</span></h1>
-    <p>${t('Learn rallying one skill at a time. Each licence is a set of short stages, each with its own car and conditions and one thing to learn. Gold on every test earns the licence and opens the next one.')}</p>
-    <div class="steps"><div><b>5</b>${t('Licences')}</div><div><b>75</b>${t('Tests')}</div><div><b>5</b>${t('Countries')}</div><div><b>${t('Gold')}</b>${t('to pass')}</div></div>
+    <p>${t('Learn rallying one skill at a time. Each licence is a set of short stages, each with its own car and conditions and one thing to learn. A medal on every test, bronze or better, earns the licence and opens the next one; gold on every test, the gold licence.')}</p>
+    <div class="steps"><div><b>5</b>${t('Licences')}</div><div><b>75</b>${t('Tests')}</div><div><b>5</b>${t('Countries')}</div><div><b>${t('A medal')}</b>${t('to pass')}</div></div>
     <p style="font-size:14px;color:#a1a1aa">${t('Driven in the app: CAREER › LICENCES. Each stage is made on your PC by ACR Remixer from the road written as pace notes.')}</p>
     <div class="cite">${t('Stages by')} <a href="https://github.com/vale981/acr-remixer" rel="noopener" target="_blank">ACR Remixer</a> (hiro98 &amp; contributors, GPL-3.0-or-later)</div></div>
     <div class="cardw" id="card"></div></div>
@@ -167,11 +167,11 @@ export function licencesPage(env) {
     add(c,add(el('div','cls'),el('small',null,${tq('Licence')}),el('b',null,l.name)));
     add(c,add(el('div','who'),document.createTextNode(${tq('Holder')}),el('b',null,ME&&ME.name?ME.name:${tq('Sign in with Steam')})));
     add(c,el('div','no',(ME&&ME.steamId?'No. '+String(ME.steamId).slice(-8):'No. ——')+'  ·  '+l.total+' '+${tq('tests')}));
-    var st=l.earned?el('div','stamp',${tq('Earned')}):!l.open?el('div','stamp lock',${tq('Locked')}):el('div','stamp prog',l.golds+' / '+l.total+' '+${tq('Gold')});c.appendChild(st);
+    var st=l.gold?el('div','stamp gold',${tq('Gold licence')}):l.earned?el('div','stamp',${tq('Earned')}):!l.open?el('div','stamp lock',${tq('Locked')}):el('div','stamp prog',(l.medalled||0)+' / '+l.total+' '+${tq('Medals')});c.appendChild(st);
     var row=el('div','row');l.tests.forEach(function(x){row.appendChild(el('i',(x.me&&x.me.medal)||''))});c.appendChild(row);
     box.appendChild(c)}
   function tabs(){var b=$('tabs');b.innerHTML='';D.licences.forEach(function(l){var on=l.id===SEL;
-    var st=l.earned?${tq('Earned')}:!l.open?${tq('Locked')}:(l.golds||0)+' / '+l.total+' '+${tq('Gold')};
+    var st=l.gold?${tq('Gold licence')}:l.earned?${tq('Earned')}+' · '+(l.golds||0)+' / '+l.total+' '+${tq('Gold')}:!l.open?${tq('Locked')}:(l.medalled||0)+' / '+l.total+' '+${tq('Medals')};
     var x=el('button','lic'+(on?' on':'')+(l.earned?' earned':''));var e=el('div','e');
     e.appendChild(html(emblemSvg(TIER[l.id]||1,40,on?'#000':(l.open||l.earned?'#f4f4f5':'#52525b'),l.earned?(on?'#000':'#f4f4f5'):(on?'#f4f4f5':'#000'),l.earned?(on?'#f4f4f5':'#000'):null)));
     add(x,e,el('span',null,l.name),el('i',null,st));
@@ -201,7 +201,7 @@ export function licencesPage(env) {
     var inn=el('div','in');
     if(PANE==='board'){add(inn,tg);var bb=el('div');bb.style.marginTop='16px';inn.appendChild(bb);board(o,bb)}
     else add(inn,el('div','ob',o.objective),el('p','le',o.learn),el('div','nt',${tq('PACE NOTES')}+'  '+o.notes),tg,
-      el('p','note',(me.runs?F(${tq('{0} runs')},me.runs)+' · ':'')+F(${tq('{0} drivers')},o.drivers)+' · '+${tq('Only the section after the run-up is timed; a run with a respawn does not count. Gold on every test earns the licence.')}));
+      el('p','note',(me.runs?F(${tq('{0} runs')},me.runs)+' · ':'')+F(${tq('{0} drivers')},o.drivers)+' · '+${tq('Only the section after the run-up is timed; a run with a respawn does not count. A medal on every test earns the licence.')}));
     var tb=el('div','stabs');[['desc',${tq('Objective')}],['board',${tq('Leaderboard')}]].forEach(function(p){var x=el('button',PANE===p[0]?'on':'',p[1]);
       x.onclick=function(){PANE=p[0];body()};tb.appendChild(x)});
     var brk=null;if(o.damage){brk=el('div','brk');var PART={engine:${tq('Engine')},gearbox:${tq('Gearbox')},radiator:${tq('Radiator')}};
@@ -209,8 +209,8 @@ export function licencesPage(env) {
     add(c,top,map);if(brk)c.appendChild(brk);add(c,tb,inn);return c}
   function body(){var p=$('body');p.innerHTML='';var l=D.licences.filter(function(x){return x.id===SEL})[0];if(!l)return;
     add(p,el('p','labout',l.about));
-    add(p,el('div','lprog',l.earned?${tq('Earned · gold on every test')}:F(${tq('{0} of {1} gold')},l.golds,l.total)+(l.open?'':' · '+${tq('opens once the licence before it is earned')})));
-    var pick=PICK[l.id]||(l.tests.filter(function(t){return (t.me&&t.me.medal)!=='gold'})[0]||l.tests[0]).test;PICK[l.id]=pick;
+    add(p,el('div','lprog',l.gold?${tq('The gold licence: gold on every test')}:l.earned?F(${tq('Earned · {0} of {1} gold for the gold licence')},l.golds,l.total):F(${tq('{0} of {1} with a medal')},l.medalled||0,l.total)+(l.open?'':' · '+${tq('opens once the licence before it is earned')})));
+    var pick=PICK[l.id]||(l.tests.filter(function(t){return !(t.me&&t.me.medal)})[0]||l.tests.filter(function(t){return (t.me&&t.me.medal)!=='gold'})[0]||l.tests[0]).test;PICK[l.id]=pick;
     var g=el('div','grid'),rallies=[];l.tests.forEach(function(t){if(rallies.indexOf(t.rally)<0)rallies.push(t.rally)});
     rallies.forEach(function(r){var cc=el('div','gcol');add(cc,el('h4',null,TD(r)));l.tests.filter(function(t){return t.rally===r}).forEach(function(t){
       var x=el('button','tile'+(t.test===pick?' on':''));var ln=el('div','ln');ln.appendChild(html(mapSvg(t.notes,104,96,{faint:true,stroke:3,color:t.test===pick?'#000':'#fff'})));

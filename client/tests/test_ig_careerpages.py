@@ -118,9 +118,13 @@ class Pages(unittest.TestCase):
                         if not d.get('started'):
                             self.assertIn('FROM ROOKIE TO WORLD', texts(node), 'before a career: the ladder and the two ways in')
                     if d.get('started'):
-                        for shop in ('new', 'used'):
-                            ig_career.click(ig, 'shop', shop)
-                            self.draw(ig, 'garage')
+                        for f in ('tier', 'all', 'mine'):                 # (the auction house's lots, each filter)
+                            ig_career.click(ig, 'auf', f)
+                            self.draw(ig, 'auctions')
+                        for k, v in (('lh', '24'), ('lr', 'none'), ('lr', 'hi'), ('lcar', str(d['cars'][0]['id']) if d['cars'] else '0')):
+                            ig_career.click(ig, k, v)
+                            self.draw(ig, 'auctions')
+                        self.draw(ig, 'calendar')                         # (the old tab's name: SEASON)
                         for champ in ('rookie-h', 'world-m'):          # (standings not in yet: drawn all the same)
                             ig_career.click(ig, 'stchamp', champ)
                             self.draw(ig, 'standings')
@@ -168,8 +172,21 @@ class Actions(unittest.TestCase):
         p.start()
         self.addCleanup(p.stop)
 
+    def test_no_start_without_the_rookie_licence(self):
+        none = load('none')
+        self.assertEqual((none['licence']['medalled'], none['licence']['earned']), (14, False))
+        ig = Ig(none, api=Api(load('started')))
+        node = ig_career.page(ig)
+        self.assertIn('14 / 15', texts(node), 'the Rookie licence, how far')
+        ig_career.click(ig, 'start', 'modern')
+        self.assertIsNone(ig.asked)
+        self.assertEqual(ig.app.api.posted, [])
+        self.assertEqual(ig.m['career']['sub'], 'licences', 'off to LICENCES')
+        self.assertIn('14 of 15', ig.app.career.msg)
+
     def test_start_is_asked_then_posted(self):
         none, started = load('none'), load('started')
+        none['licence'] = dict(none['licence'], medalled=15, earned=True)
         ig = Ig(none, api=Api(started))
         ig_career.click(ig, 'start', 'historic')
         title, lines, go, fn = ig.asked
@@ -219,11 +236,56 @@ class Actions(unittest.TestCase):
         self.assertIn('Not enough money: €840 needed.', texts(node))
         self.assertIn('"bg": "%s"' % ingamekit.ACC, json.dumps(ig_careerpages._say(cr)))
 
+    def test_auction_actions(self):
+        d = load('driving')
+        ig = Ig(d, api=Api(d))
+        lot = next(x for x in d['auction']['lots'] if not x.get('mine') and x['next'] < x['lo'])
+        ig_career.click(ig, 'bid', str(lot['id']))
+        self.assertEqual(ig.asked[0], 'BID')
+        self.assertIn(career.eur(lot['next']), ig.asked[1][0])
+        ig.asked[3]()
+        ig_career.click(ig, 'bidlo', str(lot['id']))                 # (a bid at the low estimate: the reserve's usual)
+        ig.asked[3]()
+        car = d['cars'][0]
+        ig_career.click(ig, 'lh', '72')
+        ig_career.click(ig, 'lr', 'none')
+        ig_career.click(ig, 'list', str(car['id']))
+        self.assertIn('72 hours', ig.asked[1][0])
+        ig.asked[3]()
+        ig_career.click(ig, 'lr', 'hi')
+        ig_career.click(ig, 'list', str(car['id']))
+        ig.asked[3]()
+        ig_career.click(ig, 'sell', str(car['id']))                   # (to the house, now)
+        self.assertIn(career.eur(car['house']), ig.asked[1][0])
+        ig.asked[3]()
+        ig_career.click(ig, 'withdraw', '7')
+        ig.asked[3]()
+        self.assertEqual(ig.app.api.posted, [
+            ('auction/bid', {'id': lot['id'], 'amount': lot['next']}), ('auction/bid', {'id': lot['id'], 'amount': lot['lo']}),
+            ('auction/list', {'id': car['id'], 'hours': 72, 'reserve': 0}),
+            ('auction/list', {'id': car['id'], 'hours': 72, 'reserve': car['estimate']['hi']}),
+            ('car/sell', {'id': car['id']}), ('auction/withdraw', {'id': 7})])
+        ig_career.click(ig, 'auctionit', str(car['id']))               # (GARAGE's AUCTION IT: to AUCTIONS, the car picked)
+        self.assertEqual((ig.m['career']['sub'], ig.m['career']['lcar']), ('auctions', car['id']))
+
+    def test_logos_ship_with_the_app(self):
+        for kind, keys in (('sponsor', ('kestrel', 'halden', 'nordlys', 'bramble', 'ferrovia', 'copperline', 'atlas', 'vireo', 'marlow',
+                                        'granite', 'pinewood', 'riviera', 'northwind')),
+                           ('team', ('arden', 'bohemia', 'hanseatic', 'hanriver', 'chevron', 'mayfair', 'torino', 'mirafiori', 'danube',
+                                     'pleiades', 'dieppe', 'portello')),
+                           ('champ', ('rookie-m', 'rookie-h', 'club-m', 'club-h', 'national-m', 'national-h', 'continental-m',
+                                      'continental-h', 'world-m', 'world-h'))):
+            for k in keys:
+                self.assertTrue(ig_careerpages.art('%s-%s.png' % (kind, k)), (kind, k))
+                if kind != 'champ':
+                    self.assertTrue(ig_careerpages.art('%s-%s-tile.jpg' % (kind, k)), (kind, k))
+        self.assertIsNone(ig_careerpages.logo('sponsor', 'nobody', 300))
+
     def test_mem_only_and_unknown(self):
         ig = Ig(load('settled'))
-        ig_career.click(ig, 'shop', 'used')
+        ig_career.click(ig, 'auf', 'all')
         ig_career.click(ig, 'stchamp', 'club-m')
-        self.assertEqual((ig.m['career']['shop'], ig.m['career']['stchamp']), ('used', 'club-m'))
+        self.assertEqual((ig.m['career']['auf'], ig.m['career']['stchamp']), ('all', 'club-m'))
         self.assertFalse(ig_careerpages.click(ig, 'nope', ''))
         ig_career.click(ig, 'sub', 'licences')
         self.assertEqual(ig.m['career']['sub'], 'licences')
@@ -242,9 +304,9 @@ class Drive(unittest.TestCase):
 
     def test_budget_line_and_service_minutes(self):
         ev = load('events')[0]
-        self.assertEqual(leagueui.budget_line(ev), '€12,500 to spend · service €50/min')
+        self.assertEqual(leagueui.budget_line(ev), '€9,500 to spend · service €50/min', 'the money less what the bids hold, with the overdraft')
         fresh = dict(ev, entry=None, budget=dict(ev['budget'], paid=False))
-        self.assertEqual(leagueui.budget_line(fresh), '€12,500 to spend · start €500 · service €50/min')
+        self.assertEqual(leagueui.budget_line(fresh), '€9,500 to spend · start €1,200 · service €50/min')
         self.assertEqual(leagueui.service_minutes(ev), 60, 'a CAREER park: an hour at most')
         self.assertEqual(leagueui.service_minutes(dict(ev, budget=dict(ev['budget'], balance=1000))), 20)
         team = dict(ev, budget=dict(ev['budget'], team={'name': 'Vortex Rally Team'}))
