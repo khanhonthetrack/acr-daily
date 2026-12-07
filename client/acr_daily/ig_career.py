@@ -5,8 +5,10 @@ seconds: one thing to learn each).
 The look (the user, 7 Dec 2026: "take inspiration from trackmania menu (or speedfest stadium menu with black white
 etc)"): black and white, hard edges, big numbers. The five licences as blocks across the top (the one picked white),
 under them the tests as numbered tiles, a column per country, each with its medal slots (bronze, silver, gold, filled as
-won); the test picked in white, its sheet beside: what it teaches, the stage, the medal times, my best, DRIVE
-(licences.py: the stage made on this PC by ACR Remixer, then the game on it) and its board."""
+won); the test picked in white, its sheet beside with two tabs (the user, 7 Dec 2026: "2 tabs on the righthand side
+where you can choose Description and leaderboard"): DESCRIPTION (what it teaches, the stage, the medal times, my best,
+DRIVE: licences.py, the stage made on this PC by ACR Remixer, then the game on it) and LEADERBOARD (its board).
+Gold on every test earns a licence."""
 from . import photos
 from .i18n import _
 from .ingamekit import (banner, BG, FG2, GOOD, LINE2, MUTED, PAGE_W, PANEL, PANEL2, SOFT, WHITE, board, box, btn, chip, col,
@@ -139,8 +141,8 @@ def page(ig):
     if not open_:
         progress += ' · ' + _('OPENS ONCE THE LICENCE BEFORE IT IS EARNED')
     left = size(col(kicker(progress, fg=GOOD if lic.get('earned') else MUTED, pad=[0, 0, 0, 12]), _grid(tests, pick, open_),
-                    txt(_('Bronze or better on every test earns the licence. Each test is short: only the section after '
-                          'the run-up is timed, and a run with a respawn does not count.'),
+                    txt(_('Gold on every test earns the licence. Each test is short: only the section after the run-up is '
+                          'timed, and a run with a respawn does not count.'),
                         15, 'medium', MUTED, wrap=True, pad=[0, 16, 0, 0])), w=GRID_W)
     t = next(x for x in tests if x['test'] == pick)
     return col(head, blocks, about, row(left, sp(26), _detail(ig, t, open_), va='t'))
@@ -187,20 +189,30 @@ def _detail(ig, t, open_):
     last = (lc.last.get(t['test']) if lc is not None else None) or ''
     drive = primary(tab_id(TAB, 'drive', t['test']), _('DRIVE  ›')) if open_ else \
         txt(_('Earn the licence before it first.'), 17, 'semi', MUTED)
+    pane = _mem(ig).get('pane', 'desc')
+    bar = row(*[size(btn(tab_id(TAB, 'pane', k), label, bg=WHITE if pane == k else BLACK, hov=WHITE if pane == k else PANEL2,
+                         fg=BG if pane == k else MUTED, hfg=BG if pane == k else WHITE, sz=17, f='bold', sp=160, p=[10, 10, 10, 10],
+                         al='c', ol=None if pane == k else LINE2), fill=1)
+                for k, label in (('desc', _('DESCRIPTION')), ('board', _('LEADERBOARD')))])
+    action = row(drive, sp(16), txt(status or last, 17, 'semi', WHITE if status else SOFT, fill=1, wrap=True), va='c',
+                 pad=[0, 16, 0, 0])
+    if pane == 'board':
+        b = lc.board(t['test']) if lc is not None else None
+        sheet = board(b, a.s.get('steamId'), rows=10, title=_('Leaderboard'), sid='career:board')
+        return col(stack(photo, over), bar, box(col(medals, size(sheet, pad=[0, 16, 0, 0]), action, pad=[22, 16, 22, 18]),
+                                                bg=BLACK, ol=LINE2), fill=1)
     info = col(kicker(_('Objective')),
                txt(t.get('objective') or '', 22, 'semi', WHITE, wrap=True, pad=[0, 4, 0, 0]),
                txt(t.get('learn') or '', 17, 'medium', FG2, wrap=True, pad=[0, 10, 0, 0]),
                box(stats, bg='-', ol=LINE2, p=[16, 10, 16, 12], pad=[0, 16, 0, 0]),
                txt(_('PACE NOTES  ') + (t.get('notes') or ''), 15, 'bold', MUTED, sp=60, wrap=True, pad=[0, 10, 0, 0]),
                size(medals, pad=[0, 14, 0, 0]),
-               row(drive, sp(16), txt(status or last, 17, 'semi', WHITE if status else SOFT, fill=1, wrap=True), va='c',
-                   pad=[0, 16, 0, 0]),
+               action,
                txt(_('The first DRIVE makes the stage on this PC with ACR Remixer (a minute or two) and restarts the game '
-                     'with it. Silver is gold +10 %, bronze +25 %.'), 14, 'medium', MUTED, wrap=True, pad=[0, 12, 0, 0]),
+                     'with it. Silver is gold +10 %, bronze +25 %; only gold passes.'), 14, 'medium', MUTED, wrap=True,
+                   pad=[0, 12, 0, 0]),
                pad=[22, 16, 22, 18])
-    b = lc.board(t['test']) if lc is not None else None
-    sheet = board(b, a.s.get('steamId'), rows=8, title=_('Leaderboard'), sid='career:board')
-    return col(stack(photo, over), box(info, bg=BLACK, ol=LINE2), box(sheet, bg=PANEL, p=[22, 16, 22, 18]), fill=1)
+    return col(stack(photo, over), bar, box(info, bg=BLACK, ol=LINE2), fill=1)
 
 
 def click(ig, action, arg):
@@ -212,6 +224,8 @@ def click(ig, action, arg):
         m['lic'], m['test'] = arg, None
     elif action == 'test':
         m['test'] = arg
+    elif action == 'pane':
+        m['pane'] = 'board' if arg == 'board' else 'desc'
     elif action == 'drive' and lc is not None:
         t = lc.test_of(arg)
         if not t:

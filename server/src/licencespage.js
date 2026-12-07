@@ -56,18 +56,21 @@ const CSS = `<style>
 .medal.bronze{background:#C8814A;color:#140A02;border-color:#C8814A}
 .lb{width:100%;border-collapse:collapse;margin-top:6px}.lb td,.lb th{border-top:1px solid #1f1f23;padding:6px 8px 6px 0;text-align:left;font-size:14px}
 .lb th{color:var(--fg2);font-weight:600;font-size:12px}.lb .r{text-align:right}
+.stabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #2b2b31}
+.stabs button{background:#000;color:#85858e;border:0;border-right:1px solid #2b2b31;padding:12px 10px;cursor:pointer;
+  font:700 15px/1 'Barlow Condensed',sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.stabs button:last-child{border-right:0}.stabs button:hover{color:#f4f4f5}.stabs button.on{background:#f4f4f5;color:#000}
 .soon{border:1px solid #2b2b31;background:#000;padding:30px;color:#85858e;text-align:center;font:700 20px/1 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase}
 </style>`;
 
 export function licencesPage(env) {
   return shell(t('Licences') + ' · ' + t('Career') + ' · ACR Daily', `${CSS}
   <div class="car"><div class="carban"><div class="kick">${t('Career')}</div><h1>${t('Licences')}</h1>
-  <p>${t('Learn rallying one skill at a time. Each licence is a set of short stages, each with its own car and conditions and one thing to learn. Bronze or better on every test earns the licence and opens the next one.')}</p>
+  <p>${t('Learn rallying one skill at a time. Each licence is a set of short stages, each with its own car and conditions and one thing to learn. Gold on every test earns the licence and opens the next one.')}</p>
   <p>${t('Driven in the app: CAREER › LICENCES. Each stage is made on your PC by ACR Remixer from the road written as pace notes; the first time takes a minute or two.')}</p>
   <div class="cite">${t('Stages by')} <a href="https://github.com/vale981/acr-remixer" rel="noopener" target="_blank">ACR Remixer</a> (hiro98 &amp; contributors, GPL-3.0-or-later)</div></div>
   <div class="lics" id="tabs"></div><div id="body"><div class="empty">${t('Loading…')}</div></div></div>`, `
-  navOn('ranked');
-  var D=null,SEL=null,PICK={};var RK={bronze:1,silver:2,gold:3};
+  var D=null,SEL=null,PICK={},PANE='desc';var RK={bronze:1,silver:2,gold:3};
   function mm(ms){if(ms==null)return '–';var s=ms/1000,m=Math.floor(s/60);s=s-m*60;return m+':'+(s<10?'0':'')+s.toFixed(1)}
   function medalName(m){return m==='gold'?${tq('Gold')}:m==='silver'?${tq('Silver')}:m==='bronze'?${tq('Bronze')}:''}
   function pad2(n){return (n<10?'0':'')+n}
@@ -90,12 +93,16 @@ export function licencesPage(env) {
     var tg=el('div','tgts');['gold','silver','bronze'].forEach(function(k){var x=el('div','tgt'+((RK[me.medal]||0)>=RK[k]?' got':''));x.style.setProperty('--m',k==='gold'?'#FFD60A':k==='silver'?'#C9CED6':'#C8814A');
       add(x,el('div','k',medalName(k)),el('div','t',o.medals?mm(o.medals[k]):'–'));tg.appendChild(x)});
     add(tg,add(el('div','tgt me'),el('div','k',${tq('Your best')}),el('div','t',me.bestMs?mm(me.bestMs):'–')));
-    var bb=el('div');bb.style.marginTop='16px';
-    var inn=el('div','in');add(inn,el('div','k',${tq('Objective')}),el('div','ob',o.objective),el('p','le',o.learn),
+    var inn=el('div','in');
+    if(PANE==='board'){add(inn,tg);
+      var bb=el('div');bb.style.marginTop='16px';inn.appendChild(bb);board(o,bb)}
+    else add(inn,el('div','k',${tq('Objective')}),el('div','ob',o.objective),el('p','le',o.learn),
       add(el('div','stats'),stat(${tq('Car')},o.car),stat(${tq('Conditions')},[o.weatherLabel,o.timeLabel].filter(Boolean).join(', ')),stat(${tq('Stage')},TD(o.rally)+' · '+o.stageName),stat(${tq('Timed section')},timed)),
       el('div','nt',${tq('PACE NOTES')}+'  '+o.notes),tg,
-      el('div','note',(me.runs?F(${tq('{0} runs')},me.runs)+' · ':'')+F(${tq('{0} drivers')},o.drivers)+' · '+${tq('Only the section after the run-up is timed; a run with a respawn does not count. Driven in the app: CAREER › LICENCES.')}),bb);
-    board(o,bb);add(c,top,inn);return c}
+      el('div','note',(me.runs?F(${tq('{0} runs')},me.runs)+' · ':'')+F(${tq('{0} drivers')},o.drivers)+' · '+${tq('Only the section after the run-up is timed; a run with a respawn does not count. Gold on every test earns the licence. Driven in the app: CAREER › LICENCES.')}));
+    var tb=el('div','stabs');[['desc',${tq('Description')}],['board',${tq('Leaderboard')}]].forEach(function(p){var x=el('button',PANE===p[0]?'on':'',p[1]);
+      x.onclick=function(){PANE=p[0];body()};tb.appendChild(x)});
+    add(c,top,tb,inn);return c}
   function body(){var p=$('body');p.innerHTML='';var l=D.licences.filter(function(x){return x.id===SEL})[0];if(!l)return;
     add(p,el('p','labout',l.about));
     if(l.comingSoon){add(p,el('div','soon',${tq('Its tests are coming soon.')}));return}

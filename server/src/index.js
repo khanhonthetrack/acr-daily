@@ -1939,7 +1939,13 @@ async function route(req, env, ctx, L) {
         { json, err, admin: isAdmin(req, env) });
       if (res) return res;
     }
-    if (path === '/career' || path === '/career/licences') return html(inLang(L, () => licencesPage(env)));   // CAREER > LICENCES (src/licences.js)
+    if (path === '/career' || path === '/career/licences') {   // CAREER > LICENCES (src/licences.js)
+      // (hidden for now, the user 7 Dec 2026: "its a hidden feature ... not reached from acrdaily.com page": no link to
+      // it anywhere on the site, and kept out of search engines)
+      const r = html(inLang(L, () => licencesPage(env)));
+      r.headers.set('X-Robots-Tag', 'noindex, nofollow');
+      return r;
+    }
     if (path === '/remixer') return html(inLang(L, () => remixerPage(env)));   // ACR Remixer: the stages drivers liked (src/remixerpage.js)
     if (path === '/donate') return html(inLang(L, () => donatePage(env)));   // support ACR Daily (src/donatepage.js)
     if (path === '/liveries') return html(inLang(L, () => liveriesPage(env)));   // the drivers' liveries (src/liverypage.js)

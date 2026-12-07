@@ -981,10 +981,11 @@ class TimeTrialUI:
                 line, lc = (_('CODRIVER · %d%%') if slot == CP_SLOT else _('REMIX · %d%%') if slot == HC_SLOT
                             else _('LICENCE TEST · %d%%') if slot == LC_SLOT
                             else _('Time trial · %d%%')) % round(j.progress * 100), c.SOFT
-                where = stretch(t.get('ch'), j.progress) if slot == LC_SLOT else None
-                if where:
-                    line, lc = {'run-up': (_('RUN-UP · NOT TIMED'), c.SOFT), 'timed': (_('TIMED SECTION'), c.GOOD),
-                                'run-out': (_('RUN-OUT · SECTION DONE'), c.SOFT)}[where]
+            shown = j.total_ms
+            lic = getattr(self, 'licences', None) if slot == LC_SLOT else None
+            if lic is not None and not j.paused and stretch(t.get('ch'), j.progress):
+                # (a licence test: the section's own clock, then its result as the section is left: licences.py)
+                shown, line, lc = lic.live_view(t, j)
             if not t.get('counts', True):
                 line, lc = _('NOT ENTERED · this run does not count'), c.BAD
             elif t.get('changed'):
@@ -993,7 +994,7 @@ class TimeTrialUI:
                 line, lc = c.PRACTICE_LINE, c.MUTED
             elif not signed:
                 line += ('   ' + _('· not signed in'))
-            return j.message, '', ('live', stage, j.total_ms, j.resets, line, lc)
+            return j.message, '', ('live', stage, shown, j.resets, line, lc)
         if j.state in ('finished', 'dnf', 'invalid') and t.get('norally'):    # practice: not in the Rally Weekend
             line, lc = self.problems_line(t['changed']) if t.get('changed') else (c.PRACTICE_LINE, c.MUTED)
             return j.message, '', ('standby', stage, (j.result or {}).get('clockMs', j.total_ms), j.resets, line, lc)
@@ -1002,6 +1003,10 @@ class TimeTrialUI:
                 return j.message, '', ('finished', stage, j.total_ms, j.resets, _('Not counted: enter TT%d first (DRIVE)') % slot, c.BAD)
             if self._tt_waiting(slot, (j.result or {}).get('startedAt')):
                 return j.message, '', ('finished', stage, j.total_ms, j.resets, self._next_line(), c.SOFT)
+            lic = getattr(self, 'licences', None) if slot == LC_SLOT else None
+            seen = lic.finished_view(t, t.get('said'), signed) if lic is not None else None
+            if seen:                               # (a licence test: the section's time, its result being sent)
+                return j.message, '', ('finished', stage, seen[0], j.resets, seen[1], c.ACC_TEXT)
             return j.message, '', ('finished', stage, j.total_ms, j.resets,
                                    t.get('said') or (_('Sending...') if signed else _('Sign in to submit')), c.ACC_TEXT)
         if j.state in ('dnf', 'invalid'):

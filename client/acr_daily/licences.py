@@ -36,6 +36,42 @@ def stretch(ch, progress):
     return 'run-up' if at < sec[0] else 'timed' if at <= sec[1] else 'run-out'
 
 
+RANK = {'bronze': 1, 'silver': 2, 'gold': 3}
+
+
+def medal_of(medals, ms):
+    """The medal a section time earns ('gold' / 'silver' / 'bronze' / None), as the server's licences.js medalOf."""
+    if not medals or ms is None:
+        return None
+    return next((k for k in ('gold', 'silver', 'bronze') if medals.get(k) and ms <= medals[k]), None)
+
+
+def verdict(ch, ms, resets=0):
+    """A run's section time against the test's medals and my best (as the server knows them):
+    (headline for the standings card, line for the timer, good?): a new medal, a new best, or what's missing."""
+    ch = ch or {}
+    if resets:
+        return _('RESPAWN · NOT COUNTED'), _('A respawn: not counted'), False
+    medals = ch.get('medals') or {}
+    me = ch.get('me') or {}
+    best, had = me.get('bestMs'), me.get('medal')
+    med = medal_of(medals, ms)
+    pb = best is None or ms < best
+    up = RANK.get(med or '', 0) > RANK.get(had or '', 0)
+    if med and up:
+        head = _('%s MEDAL!') % medal_name(med)
+    elif med:
+        head = medal_name(med)
+    else:
+        head = _('NO MEDAL')
+    if pb and best is not None:
+        head += ' · ' + _('NEW BEST')
+    line = _fmt(ms) + ' · ' + head
+    if med != 'gold' and medals.get('gold'):
+        line += ' · ' + (_('gold %s') % _fmt(medals['gold']))
+    return head, line, bool(up or (pb and med))
+
+
 def is_lc(cid):
     return str(cid or '').startswith('lc:')
 
@@ -132,6 +168,7 @@ class Licences:
             self.msg, self.phase = _("Assetto Corsa Rally wasn't found on this PC."), 'failed'
             return
         self.ch, self.test = dict(ch), test
+        self.board(test, force=True)                 # (its board: where the run stands as the section is left)
         self.phase, self.msg = 'fetching', ''
         threading.Thread(target=self._make, args=(game,), daemon=True).start()
 
@@ -236,7 +273,56 @@ class Licences:
         return (_('Gold: %s') % _fmt(m['gold']) if m else (self.ch or {}).get('focus') or _('Good luck!')), _c().SOFT
 
     def watch_run(self, t, j, evs):
+        """Every frame on the test's stage: the section's clock (from where the run crosses into the section to where it
+        leaves it), and as it is left, the run's result there and then (the user, 7 Dec 2026: "after timed section
+        should show sending result stuff if a personal record is broken or if a new medal is achieved"): its time,
+        its medal, a new best or a new medal, and where it would stand on the board (the standings card under the
+        timer). The run is sent once the game's official result is in, at the finish (on_result)."""
+        if 'start' in evs:
+            t['lc'] = {}
+        st = t.setdefault('lc', {})
+        if j.state != 'running' or st.get('out') is not None:
+            return []
+        where = stretch(t.get('ch'), j.progress)
+        if where in ('timed', 'run-out') and st.get('in') is None:
+            st['in'] = j.total_ms
+        if where == 'run-out' and st.get('in') is not None:
+            st['out'] = j.total_ms
+            st['ms'] = max(0, st['out'] - st['in'])
+            st['resets'] = j.resets
+            st['verdict'] = verdict(t.get('ch'), st['ms'], j.resets)
+            try:
+                t['board'] = self.boards.get((t.get('ch') or {}).get('test')) or t.get('board')
+                head = st['verdict'][0]
+                self.app._tt_standing(self.SLOT, head, st['ms'], None, hold=10.0)
+            except Exception:
+                pass
         return []
+
+    def live_view(self, t, j):
+        """(ms, line, colour) for the timer while the test is driven: the run-up (not timed: 0), the section (its own
+        clock, the gold to beat), the run-out (the section's time, its medal, new best, to be sent at the finish)."""
+        from .ttui import _c
+        c = _c()
+        st = t.get('lc') or {}
+        ch = t.get('ch') or {}
+        m = ch.get('medals') or {}
+        if st.get('out') is not None:
+            head, line, good = st['verdict']
+            return st['ms'], '%s · %s' % (line, _('sent at the finish')), c.GOOD if good else c.SOFT
+        if st.get('in') is not None:
+            return max(0, j.total_ms - st['in']), (_('TIMED SECTION · gold %s') % _fmt(m['gold']) if m.get('gold')
+                                                    else _('TIMED SECTION')), c.GOOD
+        return 0, _('RUN-UP · NOT TIMED'), c.SOFT
+
+    def finished_view(self, t, said, signed):
+        """(ms, line) at the finish: the section's time, and the server's word (or SENDING...)."""
+        st = t.get('lc') or {}
+        if st.get('ms') is None:
+            return None
+        if said:
+            return st['ms'], said
+        return st['ms'], ('%s · %s' % (st['verdict'][1], _('SENDING...')) if signed else _('Sign in to submit'))
 
     def on_result(self, result):
         """A run with the game's official result: to the server (finished only). Drive it again any time."""
@@ -260,9 +346,14 @@ class Licences:
                     a.root.after(0, self._said, _('%s: a respawn: not counted. DRIVE again for a clean run.') % code,
                                  _('NOT COUNTED'))
                     return
-                said = _fmt(r.get('totalMs')) + ' · ' + (medal_name(med) + ' · ' if med else '') + \
+                ch = self.ch or {}
+                head = verdict(ch, r.get('totalMs'))[0]       # (against my best before this run: a new medal, a new best)
+                said = _('SENT') + ' · ' + _fmt(r.get('totalMs')) + ' · ' + head + ' · ' + \
                     (_('P%s OF %s') % (r.get('rank'), r.get('drivers')))
+                ch['me'] = dict(ch.get('me') or {}, bestMs=r.get('bestMs'), medal=r.get('bestMedal'))
                 text = '%s: %s' % (code, (_('%s medal!') % medal_name(med) if med else _('No medal this time.')))
+                if r.get('bestMedal') == 'gold':
+                    text += ' ' + _('Gold: this test is passed.')
                 text += ' ' + (_('New best: %s.') % _fmt(r.get('totalMs')) if r.get('best') else
                                _('Your best stays %s.') % _fmt(r.get('bestMs')))
                 if not med and r.get('medals'):

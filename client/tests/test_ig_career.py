@@ -66,6 +66,10 @@ class Career(unittest.TestCase):
         self.assertEqual(ig.mem('career')['test'], 'rookie-02', 'the first test without a medal picked')
         ig_career.click(ig, 'test', 'rookie-01')
         self.assertEqual(ingamekit.check(ig_career.page(ig)), [])
+        ig_career.click(ig, 'pane', 'board')                 # (the LEADERBOARD tab beside DESCRIPTION)
+        self.assertEqual(ig.mem('career')['pane'], 'board')
+        self.assertEqual(ingamekit.check(ig_career.page(ig)), [])
+        ig_career.click(ig, 'pane', 'desc')
         ig_career.click(ig, 'lic', 'club')
         self.assertEqual(ingamekit.check(ig_career.page(ig)), [])
         ig.app.licences.data = None
@@ -86,6 +90,39 @@ class Career(unittest.TestCase):
         self.assertIsNone(licences.stretch({'lengthM': 1500}, 0.5))
         self.assertTrue(licences.is_lc('lc:rookie-01'))
         self.assertFalse(licences.is_lc('hc:2026-12-01'))
+
+    def test_the_section_judged_as_it_is_left(self):
+        # (the user, 7 Dec 2026: after the timed section, its result: a new best, a new medal; sent at the finish)
+        ch = {'section': [400, 780], 'lengthM': 1500, 'medals': {'gold': 15100, 'silver': 16600, 'bronze': 18900},
+              'me': {'bestMs': 17000, 'medal': 'silver'}}
+        self.assertEqual(licences.verdict(ch, 15000)[0], 'GOLD MEDAL! · NEW BEST')
+        self.assertEqual(licences.verdict(ch, 16500)[0], 'SILVER · NEW BEST')
+        self.assertEqual(licences.verdict(ch, 18000)[0], 'BRONZE')
+        self.assertEqual(licences.verdict(ch, 25000)[0], 'NO MEDAL')
+        self.assertEqual(licences.verdict(ch, 14000, resets=1)[0], 'RESPAWN · NOT COUNTED')
+        self.assertEqual(licences.verdict(dict(ch, me=None), 16000)[0], 'SILVER MEDAL!', 'a first run: no best to beat')
+        shown = []
+        lc = licences.Licences(NS(_tt_standing=lambda *a, **k: shown.append(a)))
+        t = {'ch': ch}
+        j = NS(state='running', progress=0.1, total_ms=4000, resets=0, paused=False)
+        lc.watch_run(t, j, ['start'])
+        self.assertEqual(lc.live_view(t, j)[0], 0, 'the run-up: not timed')
+        j.progress, j.total_ms = 0.3, 6000           # (into the section at 6.0 s)
+        lc.watch_run(t, j, [])
+        j.progress, j.total_ms = 0.4, 10000
+        lc.watch_run(t, j, [])
+        self.assertEqual(lc.live_view(t, j)[0], 4000, 'its own clock')
+        j.progress, j.total_ms = 0.53, 21000         # (out of it at 21.0 s: 15.0 s on it)
+        lc.watch_run(t, j, [])
+        ms, line, _c = lc.live_view(t, j)
+        self.assertEqual(ms, 15000)
+        self.assertIn('GOLD MEDAL!', line)
+        self.assertEqual(shown[0][1:3], ('GOLD MEDAL! · NEW BEST', 15000), 'the standings card as the section is left')
+        j.progress, j.total_ms = 0.9, 30000
+        lc.watch_run(t, j, [])
+        self.assertEqual(lc.live_view(t, j)[0], 15000, 'kept through the run-out')
+        self.assertIn('SENDING', lc.finished_view(t, None, True)[1])
+        self.assertEqual(lc.finished_view(t, 'SENT · GOLD', True), (15000, 'SENT · GOLD'))
 
     def test_the_remixer_builds_a_road_from_notes(self):
         self.assertEqual(remix.build_args({'level': 'WalesS4HafrenSouth', 'notes': '100  R1 80 L1'}),
