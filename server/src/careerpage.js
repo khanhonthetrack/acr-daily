@@ -12,7 +12,7 @@
 import { shell } from './leaguepages.js';
 import { t, tq } from './i18n.js';
 import { rulesOut } from './career.js';
-import { CAREER, ROTATIONS, rallyAt, rallyName, rallyWindow, routeSlots, seasonAt } from './careerdata.js';
+import { CAREER, ROTATIONS, rallyAt, rallyName, rallyWindow, routeSlots, seasonAt, sideCalendar, SIDES } from './careerdata.js';
 import { epochOf } from './careerhooks.js';
 
 const SHOT = { Wales: 'wales', Greece: 'greece', Alsace: 'alsace', Sweden: 'sweden', 'Monte Carlo': 'monte-carlo' };
@@ -62,6 +62,14 @@ const CSS = `<style>
 .tier .ch i{display:block;font-style:normal;font-size:12px;color:#a1a1aa;line-height:1.45}
 .rallies{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 @media(max-width:900px){.rallies{grid-template-columns:repeat(2,1fr)}}
+.sides{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+@media(max-width:900px){.sides{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.sides{grid-template-columns:minmax(0,1fr)}}
+.sd{background:#111114;border:1px solid #2b2b31;padding:12px 14px}.sd.now{border-color:#fff}
+.sd .tag{display:inline-block;background:#000;font:700 11px/1 'Barlow Condensed',sans-serif;letter-spacing:.16em;padding:5px 8px;text-transform:uppercase}
+.sd.now .tag{background:#30D158;color:#000}
+.sd b{display:block;margin-top:8px;font:700 22px/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.sd .d{font-size:12px;color:#a1a1aa;margin-top:3px}.sd p{font-size:13px;color:#d4d4d8;line-height:1.45;margin:8px 0 0}
+.sd .pay{font-size:13px;color:#30D158;font-weight:600;margin-top:6px}
 .ry{background:#000;border:1px solid #2b2b31;overflow:hidden}
 .ry .pic{position:relative;aspect-ratio:16/10;background-size:cover;background-position:center}
 .ry .pic:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1) 30%,rgba(0,0,0,.85))}
@@ -153,6 +161,17 @@ export function careerPage(env, now = Date.now(), on = true) {
       <div class="d"><span data-t="${w.opens}"></span> – <span data-t="${w.closes}"></span>${live === no ? ' · ' + esc(t('Open now')) : ''}</div></div>`;
   }).join('');
 
+  // the off weeks' side events (src/careersides.js): no points, money (a Sponsor Day's sponsor is each tier's own)
+  const sideOf = Object.fromEntries(R.sides.map((x) => [x.kind, x]));
+  const sides = sideCalendar(s).map((x) => {
+    const on = now >= x.opens && now < x.closes;
+    const when = x.slots ? x.slots.map((y) => `${esc(t(y.name))} <span data-t="${y.starts}"></span> ${new Date(y.starts).toISOString().slice(11, 16)} UTC`).join(' · ')
+      : `<span data-t="${x.opens}"></span> – <span data-t="${x.closes - 1}"></span>`;
+    return `<div class="sd${on ? ' now' : ''}"><span class="tag">${esc(t(SIDES[x.kind].name))}${on ? ' · ' + esc(t('Open now')) : ''}</span>
+      <b>${esc(t(x.rally))}</b><div class="d">${esc(t('Week {0}', x.week))} · ${when}</div>
+      <p>${esc(t(sideOf[x.kind].about))}</p><div class="pay">${esc(t('Rookie: {0}', sideOf[x.kind].pay.rookie))}</div></div>`;
+  }).join('');
+
   // the route: 20 stages over three days (each day a loop driven twice), the part each tier drives
   const slots = routeSlots();
   const n = slots.length;
@@ -196,10 +215,13 @@ export function careerPage(env, now = Date.now(), on = true) {
 
   <section class="sec"><h2>${esc(t('This season'))} · ${esc(s.name)}</h2>
     <p class="lead">${esc(t('Five rallies, each open for two weeks, the same stages for every championship, hidden until you drive them. The fifth is the Season Finale: double the prize money. The order turns with the seasons.'))}</p>
-    <div class="rallies">${rallies}</div></section>
+    <div class="rallies">${rallies}</div>
+    <p class="lead" style="margin-top:18px">${esc(t('The off weeks: a Test Day, a Fan Show and a Sponsor Day, single player and open all week, and a Weekend Friendly, live on a Saturday and again on the Sunday (one of the two). In your career car, Hardcore Mode, the damage in and out. No points: money, reputation, and a sponsor\'s offer. The pay grows with the tier.'))}</p>
+    <div class="sides">${sides}</div></section>
 
   <section class="sec"><h2>${esc(t('The route'))}</h2>
     <p class="lead">${esc(t('Every rally is one route: three days, each a loop of stages driven twice, a Service Park before each pass. Every tier drives it from the start; the higher the tier, the further: everyone drives, some drive more.'))}</p>
+    <p class="lead"><b>${esc(t('Hardcore Mode, no respawn, in every tier: a car that can\'t go on is retired, and keeps its damage.'))}</b></p>
     <div class="route"><div class="g" style="--n:${n}"><div></div>${days}<div></div>${hdr}${tierRows}</div>
       <div class="note">${esc(t('Red edge: a Service Park before that stage.'))}</div></div></section>
 

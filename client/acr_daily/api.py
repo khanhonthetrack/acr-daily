@@ -793,8 +793,10 @@ class Api:
         except ApiError:
             return None
 
-    def league_dnf(self, event_id, no, reason, damage=None, car_state=None):
+    def league_dnf(self, event_id, no, reason, damage=None, car_state=None, wreck=None):
         body = {'no': no, 'reason': reason}
+        if isinstance(wreck, dict):                  # (a CAREER car's worst on the stage: server careerhooks.js careerDnf)
+            body['wreck'] = wreck
         if isinstance(damage, dict):                 # (the car where it ended: kept for a DNF the stewards take back)
             body['damage'] = damage
         if isinstance(car_state, str):               # (all of it: leagues.pack_car)

@@ -54,19 +54,101 @@ export const rallyAt = (s, t) => {
   return null;
 };
 
+// ------------------------------------------------------------------ side events
+
+// The off weeks' side events (the user, 7 Dec 2026: "add some events in the calendar. Random test day. Or fan show (both
+// can be single player). Or some sponsor event to get sponsors. Or a friendy custom multiplayer which 2 timeslots on
+// satutday and sunday (but can only take part once ...). But they are not included in the championship standings but u
+// get money"). Each off week (3, 6 and 9: no rally open) has one of the three single-player events, open all week, in
+// an order drawn for the season; one of them has the weekend friendly too: a live session (one car at a time, as a
+// championship's live round: src/customevents.js) on its Saturday and again on its Sunday, a driver in one of the two.
+// Every one is a career event: the career car, Hardcore Mode with no respawn, its damage in and out, a DNF's truck paid;
+// none counts in the standings (no season), none costs an entry, crew or premium. pay: € × the tier's M.
+export const SIDES = {
+  test: { name: 'Test Day', stages: 3, where: 'next',
+    about: 'A team\'s test programme on the next rally\'s roads: paid by the stage you finish, and more for bringing the car back in one piece.',
+    pay: { stage: 350, clean: 600 }, rep: 3 },
+  fanshow: { name: 'Fan Show', stages: 2, where: 'last', maxKm: 14,
+    about: 'Two short stages in front of the crowds: an appearance fee that grows with your reputation, and the fans\' prize for the three fastest career drivers.',
+    pay: { appearance: 400, perRep: 10, appearanceMax: 1500, crowd: [1200, 700, 400] }, rep: 4 },
+  sponsor: { name: 'Sponsor Day', stages: 3, where: 'any',
+    about: 'A sponsor\'s guest day: finish it for its fee, and that sponsor offers you a contract this season, whatever your reputation.',
+    pay: { appearance: 500 }, rep: 3 },
+  friendly: { name: 'Weekend Friendly', stages: 4, where: 'next', live: true,
+    about: 'A live friendly, one car at a time, on Saturday and again on Sunday: register for one of the two. Prize money for the career drivers, no points.',
+    pay: { startMoney: 400, purse: 4000, split: [40, 25, 15, 10, 6, 4] }, rep: 4,
+    // (its two slots: day of the week (0 Monday), hour UTC; registration from the week's Monday)
+    slots: [{ key: 'sat', name: 'Saturday', day: 5, hour: 18 }, { key: 'sun', name: 'Sunday', day: 6, hour: 14 }],
+    timing: { firstMin: 3, turnS: 30, gapS: 30, breakMin: 3, maxDrivers: 40 } },
+};
+export const SIDE_KINDS = ['test', 'fanshow', 'sponsor'];
+export const OFF_WEEKS = [3, 6, 9];
+export const SIDE_DNF_REP = -2;
+/** A season's side events (the same on every look): [{kind, week, opens, closes, rally, sponsor (a Sponsor Day's key),
+ *  slots (the friendly's: [{key, name, starts}])}] in calendar order. tierIndex: a Sponsor Day's sponsor is one who
+ *  looks at that tier (null: drawn from all, the season's plan). */
+export function sideCalendar(s, ti = null) {
+  const rand = seeded(`sides:${s.index}`);
+  const order = shuffle(SIDE_KINDS, rand);
+  const friendlyWeek = OFF_WEEKS[Math.floor(rand() * OFF_WEEKS.length)];
+  const rot = ROTATIONS[s.quarter];
+  const out = [];
+  OFF_WEEKS.forEach((week, i) => {
+    const kind = order[i % order.length];
+    const opens = s.starts + (week - 1) * 7 * DAY, closes = Math.min(s.ends, opens + 7 * DAY);
+    const next = CAREER.rallyWeeks.findIndex((w) => w > week), last = next < 0 ? rot.length - 1 : next - 1;
+    const where = (k) => (SIDES[k].where === 'next' ? rot[next < 0 ? 0 : next] : SIDES[k].where === 'last' ? rot[Math.max(0, last)]
+      : rot[fnv(`sides:${s.index}:${week}:${k}`) % rot.length]);
+    const pick = shuffle(SPONSORS.filter((x) => ti == null || x.tier <= ti), seeded(`sides:${s.index}:${week}:sponsor`))[0];
+    out.push({ kind, week, opens, closes, rally: where(kind), ...(kind === 'sponsor' ? { sponsor: pick.key } : {}) });
+    if (week === friendlyWeek) {
+      out.push({ kind: 'friendly', week, opens, closes, rally: where('friendly'),
+        slots: SIDES.friendly.slots.map((x) => ({ key: x.key, name: x.name, starts: opens + x.day * DAY + x.hour * 3600000 })) });
+    }
+  });
+  return out;
+}
+/** A side event's name: "Test Day · Wales", "Kestrel Fuels Day · Greece", "Weekend Friendly · Sweden · Saturday". */
+export const sideName = (x, slot = null) => [x.kind === 'sponsor' && sponsorOf(x.sponsor) ? `${sponsorOf(x.sponsor).name} Day` : SIDES[x.kind].name,
+  x.rally, ...(slot ? [slot.name] : [])].join(' · ');
+/** What a side event pays a driver (€, before the tier's M is applied by sidePay's caller: here with it). f: {finished,
+ *  stagesDone, minLife, pos (among the career finishers), finishers, rep}. -> [{kind, amount, note}] */
+export function sidePay(kind, tierId, f, purse = null) {
+  const m = M(tierId), p = SIDES[kind].pay, out = [];
+  if (kind === 'test') {
+    if (f.stagesDone) out.push({ kind: 'side', amount: p.stage * m * f.stagesDone, note: `Test Day, ${f.stagesDone} stage${f.stagesDone === 1 ? '' : 's'}` });
+    if (f.finished && (f.minLife == null || f.minLife >= 80)) out.push({ kind: 'side', amount: p.clean * m, note: 'Test Day, the car in one piece' });
+  } else if (kind === 'fanshow' && f.finished) {
+    out.push({ kind: 'side', amount: Math.min(p.appearanceMax, p.appearance + p.perRep * Math.max(0, f.rep || 0)) * m, note: 'Fan Show appearance' });
+    if (f.pos && f.pos <= p.crowd.length) out.push({ kind: 'prize', amount: p.crowd[f.pos - 1] * m, note: `Fan Show P${f.pos}` });
+  } else if (kind === 'sponsor' && f.finished) {
+    out.push({ kind: 'side', amount: p.appearance * m, note: 'Sponsor Day' });
+  } else if (kind === 'friendly' && f.finished) {
+    out.push({ kind: 'startmoney', amount: p.startMoney * m, note: 'Weekend Friendly' });
+    const share = f.pos && f.pos <= p.split.length ? p.split[f.pos - 1] : 0;
+    if (share) out.push({ kind: 'prize', amount: Math.round((purse ?? p.purse * m) * share / 100), note: `Weekend Friendly P${f.pos}` });
+  }
+  return out.filter((x) => x.amount > 0);
+}
+/** A side event's reputation: its own for finishing, a little less for a DNF. */
+export const sideRep = (kind, f) => (f.finished ? SIDES[kind].rep + (f.pos === 1 && kind !== 'test' ? 2 : 0) : f.started ? SIDE_DNF_REP : 0);
+
 // ------------------------------------------------------------------ the ladder
 
-const RULES = (penalty, damageIntensity, wear, failures) => ({ penalty, respawn: true, damage: true, damageIntensity, wear,
-  failures, hardcore: false, assists: 'any' });
+// Hardcore Mode everywhere, no respawn (the user, 7 Dec 2026: "for career mode throughout its hardcore mode and no
+// respawns"): the game locks damage, wear, failures and penalties at Realistic (docs/hardcore-and-assists.md); a car that
+// can't go on is retired (a DNF). The same for every tier: the tiers differ by their share of the route.
+export const CAREER_RULES = { penalty: 'realistic', respawn: false, damage: true, damageIntensity: 'realistic', wear: 'realistic',
+  failures: 'realistic', hardcore: true, assists: 'any' };
 // stages: how much of the rally's route a tier drives (from SS1: Rookie day 1, Club and day 2's morning loop, National
 // days 1 and 2, Continental and day 3's first loop, World all of it); licence: the one needed to race in the tier
 // (Rookie's to start a career: bronze or better on all its tests, the user, 7 Dec 2026)
 export const TIERS = [
-  { id: 'rookie', name: 'Rookie', m: 1, licence: 'rookie', stages: 8, rules: RULES('light', 'light', 'light', 'off') },
-  { id: 'club', name: 'Club', m: 2, licence: 'club', stages: 12, rules: RULES('light', 'severe', 'light', 'off') },
-  { id: 'national', name: 'National', m: 4, licence: 'national', stages: 16, rules: RULES('realistic', 'severe', 'light', 'off') },
-  { id: 'continental', name: 'Continental', m: 8, licence: 'continental', stages: 18, rules: RULES('realistic', 'realistic', 'severe', 'light') },
-  { id: 'world', name: 'World', m: 16, licence: 'world', stages: 20, rules: RULES('realistic', 'realistic', 'realistic', 'light') },
+  { id: 'rookie', name: 'Rookie', m: 1, licence: 'rookie', stages: 8, rules: CAREER_RULES },
+  { id: 'club', name: 'Club', m: 2, licence: 'club', stages: 12, rules: CAREER_RULES },
+  { id: 'national', name: 'National', m: 4, licence: 'national', stages: 16, rules: CAREER_RULES },
+  { id: 'continental', name: 'Continental', m: 8, licence: 'continental', stages: 18, rules: CAREER_RULES },
+  { id: 'world', name: 'World', m: 16, licence: 'world', stages: 20, rules: CAREER_RULES },
 ];
 export const tierOf = (id) => TIERS.find((t) => t.id === id) || null;
 export const tierIndex = (id) => TIERS.findIndex((t) => t.id === id);

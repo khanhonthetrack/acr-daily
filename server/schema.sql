@@ -1520,13 +1520,15 @@ CREATE TABLE IF NOT EXISTS career_contracts (
 CREATE INDEX IF NOT EXISTS career_contracts_driver ON career_contracts (steam_id, season);
 CREATE TABLE IF NOT EXISTS career_rounds (
   event_id INTEGER PRIMARY KEY,           -- league_events.id
-  kind     TEXT NOT NULL,                 -- round (a championship's), sanctioned (a community event's)
+  kind     TEXT NOT NULL,                 -- round (a championship's), sanctioned (a community event's), side (an off
+                                          -- week's: src/careersides.js)
+  side     TEXT,                          -- side: test, fanshow, sponsor, friendly (careerdata.js SIDES)
   season   INTEGER NOT NULL,
   tier     TEXT NOT NULL,
-  champ    TEXT,                          -- round: its championship
-  no       INTEGER,                       -- round: the season's rally, 1 to 5 (5: the Season Finale)
+  champ    TEXT,                          -- round, side: its championship
+  no       INTEGER,                       -- round: the season's rally, 1 to 5 (5: the Season Finale); side: its week
   fee      INTEGER,                       -- sanctioned: its entry fee (€)
-  by       TEXT,                          -- sanctioned: who asked
+  by       TEXT,                          -- sanctioned: who asked; a Sponsor Day: its sponsor
   settled  INTEGER,
   created  INTEGER NOT NULL
 );
@@ -1542,6 +1544,8 @@ CREATE TABLE IF NOT EXISTS career_results (
   earned   INTEGER,                       -- € the settlement paid
   started  INTEGER NOT NULL,
   settled  INTEGER,
+  wreck    TEXT,                          -- JSON {part: life}: the worst the app saw on the stage being driven (its live
+                                          -- posts; cleared at each finish line): the car of a DNF or one left on a stage
   PRIMARY KEY (event_id, steam_id)
 );
 CREATE INDEX IF NOT EXISTS career_results_driver ON career_results (steam_id, started);

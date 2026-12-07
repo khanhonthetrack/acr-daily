@@ -76,7 +76,7 @@ import { resolveBody } from './remixstages.js';
 import { applyRealWeather, findPlaces } from './realweather.js';
 import { budgetForApp, budgetOf, chargeRepairs, entryFeeStmt, eventBudget, PAID_SQL, refusal, seasonBudgetAdjust, seasonBudgetField,
   seasonBudgetOut, teamBalance, teamIdOf } from './teambudget.js';
-import { careerDnf, careerForEvents, careerRepairs, careerStage, careerStart } from './careerhooks.js';
+import { careerDnf, careerForEvents, careerRepairs, careerStage, careerStart, careerWreck } from './careerhooks.js';
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status, headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' } });
@@ -1625,6 +1625,7 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
         progress = excluded.progress, total_ms = excluded.total_ms, state = excluded.state, updated = excluded.updated`)
       .bind(ev.id, me.steam_id, no2, n1(b.x), n1(b.z), Math.max(0, Math.min(1, +b.progress || 0)),
         Number.isFinite(+b.totalMs) && b.totalMs !== null ? Math.round(+b.totalMs) : null, state, now).run();
+    if (b.wreck) await careerWreck(env, ev, me.steam_id, b.wreck);   // (a career car on the stage: its worst so far)
     return json({ shown: true });
   }
   if (entry.dsq && action !== 'dnf') return action === 'begin' ? json({ status: 'dsq', reason: entry.dsq })
@@ -1710,7 +1711,7 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
     const whole = carState(b.carState, Math.round(+b.no));
     await env.DB.prepare(`UPDATE league_entries SET status = 'dnf', reason = ?, updated = ?, damage = COALESCE(?, damage),
       car_state = COALESCE(?, car_state) WHERE event_id = ? AND steam_id = ?`).bind(reason, now, dmg, whole, ev.id, me.steam_id).run();
-    await careerDnf(env, ev, me.steam_id, dmg, now);     // (a career car: its damage kept, the recovery paid)
+    await careerDnf(env, ev, me.steam_id, dmg, now, b.wreck);   // (a career car: its damage kept, the recovery paid)
     return json({ status: 'dnf', reason });
   }
   return err('not found', 404);

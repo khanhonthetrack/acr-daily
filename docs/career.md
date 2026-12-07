@@ -32,6 +32,7 @@ WebPs); every name and mark is made up, no maker's logo, and the fonts are OFL (
 | Seasons | Named by the weather they get: **Winter** (December to early March), **Spring**, **Summer**, **Autumn**, and the year most of them falls in: *Winter 2027*, *Spring 2027*... |
 | A week | Monday 00:00 UTC to the next Monday. |
 | Rallies | **Five** a season, the championship's rounds: each opens on a Monday (weeks 1, 4, 7, 10 and 12) and is open two weeks; weeks 3, 6 and 9 are off. The fifth is the **Season Finale** (entry ×1.5, prize money ×1.5). |
+| Off weeks | Weeks 3, 6 and 9: the **side events** (below). No points. |
 | The season's end | The last Monday: the standings are final, prize money paid, drivers promoted and relegated, contracts end; the new season starts at once. |
 
 Every season drives each of the game's five countries once, the order turning with the seasons (`ROTATIONS`: Winter
@@ -63,15 +64,17 @@ SS9, SS13, SS17 and SS19. The server draws 10 different roads of the country (a 
 time, never twice in one loop). Every tier drives the route from SS1, and the higher the tier, the further:
 everyone drives, some drive more.
 
-| Tier | Stages | Days | Damage, wear, failures | Penalties |
-|---|---|---|---|---|
-| Rookie | SS1-SS8 | day 1 | light, light, off | light |
-| Club | SS1-SS12 | day 1, day 2's morning | severe, light, off | light |
-| National | SS1-SS16 | days 1 and 2 | severe, light, off | realistic |
-| Continental | SS1-SS18 | and day 3's morning | realistic, severe, light | realistic |
-| World | SS1-SS20 | all three days | realistic, realistic, light | realistic |
+| Tier | Stages | Days |
+|---|---|---|
+| Rookie | SS1-SS8 | day 1 |
+| Club | SS1-SS12 | day 1, day 2's morning |
+| National | SS1-SS16 | days 1 and 2 |
+| Continental | SS1-SS18 | and day 3's morning |
+| World | SS1-SS20 | all three days |
 
-Each tier's last stage is its **Power Stage**. Respawn is on everywhere (with its penalty). The stages and their weather
+Every career event (the championships' rallies, the side events, a sanctioned event) is in the game's **Hardcore Mode
+with no respawn** (`CAREER_RULES`; the user, 7 Dec 2026): damage, wear, failures and penalties locked at Realistic, and
+a car that can't go on is retired (a DNF, below). Each tier's last stage is its **Power Stage**. The stages and their weather
 are hidden until a driver's DRIVE; the results show as they come in.
 
 ### Points, promotion, relegation
@@ -222,6 +225,32 @@ Earned rally by rally (a start, a finish, a podium, a win, stage wins, sponsors'
 (a DNF, relegation, a team's target missed). It opens the better sponsors and the teams: *Unknown* (0), *Promising*
 (25), *Respected* (75), *Star* (150), *Legend* (300).
 
+## Side events (the off weeks)
+
+The user, 7 Dec 2026: "add some events in the calendar. Random test day. Or fan show (both can be single player). Or
+some sponsor event to get sponsors. Or a friendy custom multiplayer which 2 timeslots on satutday and sunday (but can
+only take part once ...). But they are not included in the championship standings but u get money."
+(`server/src/careerdata.js` `SIDES`, `sideCalendar`; `server/src/careersides.js`.)
+
+Each off week has one of three single-player events, in an order drawn for the season, open from its Monday to the
+next; one of the three weeks (drawn too) also has the **Weekend Friendly**. All are career events of the driver's own
+championship: the active career car, Hardcore Mode with no respawn, the car's damage in and out, the Service Park by
+the minute, a DNF's truck paid. None costs an entry, a crew fee or a premium; none counts in the standings (the
+events have no season). The pay is × the tier's M (Rookie's below).
+
+| Event | What | Pays (Rookie) | Reputation |
+|---|---|---|---|
+| **Test Day** | 3 stages on the next rally's roads: a team's test programme. | €350 a stage finished (a DNF keeps the stages before it), €600 more for a car back with no part under 80 %. | +3 finished |
+| **Fan Show** | 2 short stages (14 km at most) on the last rally's roads, in front of the crowds. | An appearance fee of €400 + €10 a point of reputation (€1,500 at most), and €1,200 / €700 / €400 to the three fastest career drivers. | +4, +2 for the fastest |
+| **Sponsor Day** | 3 stages hosted by a sponsor who looks at the tier (its name on the event: *Nordlys Tyres Day · Wales*). | €500, and that sponsor's **offer** on DEALS for the rest of the season, whatever the driver's reputation (`offersOf`: `sponsorDay`). | +3 |
+| **Weekend Friendly** | 4 stages, **live, one car at a time** (a championship's live round: `custom_events` owned by ACR Daily, private to the championship), on its **Saturday at 18:00 UTC** and again on its **Sunday at 14:00 UTC**. Registration from the week's Monday (the app's SEASON page: REGISTER, or the event's page `/c/<id>`); a driver is in **one of the two** (refused at the sign-up and again at the start). | €400 to finish, and €4,000 split 40-25-15-10-6-4 % among the career finishers. | +4, +2 for the winner |
+
+A DNF in any of them costs 2 reputation, and the truck. They are made a week before they open, one kind each run of
+the cron (`makeSides`); a Weekend Friendly session's rally is made as it starts (`liverallies.publish` writes its
+`career_rounds` row: kind `side`, side `friendly`, no its week). `GET /api/career` lists the season's (`sides`: each
+with its pay in words, its event, the driver's result; the friendly's two sessions with their sign-ups); the rules
+(`rules.sides`) have each one's pay for every tier; the website's career page shows the season's four.
+
 ## Sanctioned events
 
 A Community organizer's rally or championship round can be **sanctioned** for a tier (`POST /api/career/sanction`:
@@ -240,10 +269,22 @@ A career rally is an event like any other, of the tier's stages of the route: DR
 repair screen has only the minutes the money buys. Leaving the park, the minutes used are paid. At the last finish
 line (or a retirement) the car's damage is what the car keeps for the next rally.
 
+### The car's last state
+
+| What happened | What the car keeps |
+|---|---|
+| A stage finished | Its damage at the finish line (the mod keeps the car as it crossed it: `ACRDAILY_FINISH`). |
+| Retired on a stage: in the game, stuck (no respawn), the game closed or crashed, its settings changed | Each part's **lowest life the app read on that stage** (`leagueui._league_track_wreck`, once a second from the mod's `ingame-damage.txt`, a last look as it stops), sent with the DNF. The first look is the car as the Service Park left it, so the park's repairs count. The recovery truck is paid. |
+| A stage restarted (a DNF) | The same: a part's life only drops on a stage and the game puts the car back on a restart, so the reading from before it stands. After a finish (the stage started again from its results screen): the car as the line had it. |
+| The app or the PC gone on a stage | The app sends its reading with its live position (`POST /api/events/:id/live {wreck}`, when it changes; `career_results.wreck`, cleared at each finish). At the close the entry is a DNF: that reading, and the truck. |
+| A DNF with no reading at all (an older app, a DNF between stages) | The car as its last finish line left it. |
+| Repairs bought at a Service Park, then the rally left before the next stage | Paid, and lost: the stored car is the last finish line's (the next stage's first look is what records a park's work). |
+
 ## The app
 
 CAREER's pages: **HQ** (the driver's card, the rally open now with its photo, DRIVE and the driver's part of the route,
-the car, this rally's money, where they stand, the news), **SEASON** (the five rallies, the route a tier a row, the
+the car, this rally's money, where they stand (the season's list with the side events among the rallies), the news),
+**SEASON** (the five rallies, the off weeks' side events with REGISTER for the friendly, the route a tier a row, the
 points, sanctioned events, this week's jobs), **STANDINGS** (the ten championships' logos, the table, the promotion
 and relegation places), **GARAGE** (the cars with the game's own car pictures and their makers' badges, each car's
 chassis and story, each part's life, repairs; RACE THIS CAR, AUCTION IT, SELL NOW), **DEALER** (the season's runs, how

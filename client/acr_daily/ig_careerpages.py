@@ -355,7 +355,10 @@ def _rally_card(ig, d, cr, w):
                     va='f')
     else:
         label = _('NEXT RALLY') if nxt else _('THE SEASON IS OVER')
-        words = col(row(chip(label, bg=PANEL2)), sp(h=1, fill=1),
+        side = next((x for x in d.get('sides') or [] if x.get('status') == 'open'), None)
+        words = col(row(chip(label, bg=PANEL2), sp(8),
+                        chip(_('THIS WEEK: %s') % (side.get('name') or '').upper(), fg=BG, bg=GOOD) if side else None),
+                    sp(h=1, fill=1),
                     txt((nxt or {}).get('rally', '').upper() or _('SEE YOU NEXT SEASON'), 78, 'bold', WHITE, sh=True),
                     txt(_('RALLY %d  ·  OPENS %s') % (nxt['no'], _when(nxt['opens'], '%a %d %b %H:%M')) if nxt else '', 17, 'bold', SOFT, sp=120, sh=True),
                     va='f')
@@ -436,20 +439,49 @@ def hq(ig, d, cr):
     return row(col(*left), sp(GAP), col(*right), va='t')
 
 
+SIDE_LABEL = {'test': _('TEST DAY'), 'fanshow': _('FAN SHOW'), 'sponsor': _('SPONSOR DAY'), 'friendly': _('WEEKEND FRIENDLY')}
+
+
+def _side_res(x):
+    """A side event's line for me: (words, colour)."""
+    mine = x.get('me') or {}
+    if mine.get('earned'):
+        return (('P%s  ·  ' % mine['pos']) if mine.get('pos') else '') + eur(mine['earned']), GOOD
+    if mine.get('pos'):
+        return 'P%s' % mine['pos'], WHITE
+    if mine.get('status') == 'dnf':
+        return _('DNF'), BAD
+    if mine.get('status') in ('running', 'finished'):
+        return _('RUNNING') if mine['status'] == 'running' else _('FINISHED'), GOOD
+    if x.get('kind') == 'friendly' and any(y.get('registered') for y in x.get('slots') or []):
+        return _('REGISTERED'), GOOD
+    return (_('NOW') if x.get('status') == 'open' else '-'), GOOD if x.get('status') == 'open' else WHITE
+
+
 def _season_rows(d):
     out = []
+    for x in d.get('sides') or []:                  # (the off weeks' side events, among the rallies by date)
+        res, fg = _side_res(x)
+        out.append((x['opens'], row(size(txt('·', 18, 'bold', MUTED), w=34),
+                                   col(txt((x.get('name') or '').upper(), 15, 'bold', WHITE if x.get('status') == 'open' else FG2),
+                                       txt(_when(x['opens'], '%d %b') + ' - ' + _when(x['closes'] - 1, '%d %b') + '  ·  ' + _('NO POINTS'),
+                                           12, 'bold', MUTED, sp=40),
+                                       fill=1),
+                                   txt(res, 15, 'bold', fg), va='c', pad=[0, 8, 0, 0])))
     for i, c in enumerate(d.get('calendar') or []):
         mine = c.get('me') or {}
         pts = (mine.get('points') or {}).get('pts')
         res = ('P%s' % mine['pos']) if mine.get('pos') else _('DNF') if mine.get('status') == 'dnf' else \
             _('NOW') if c.get('status') == 'open' else '-'
-        out.append(row(size(txt(_('F') if c.get('finale') else '%d' % c['no'], 18, 'bold', ACC_TEXT if c.get('finale') else MUTED), w=34),
-                       col(txt((c.get('rally') or '').upper(), 17, 'bold', WHITE if c.get('status') == 'open' else SOFT),
-                           txt(_when(c['opens'], '%d %b') + ' - ' + _when(c['closes'], '%d %b'), 13, 'bold', MUTED, sp=40), fill=1),
-                       txt(res, 18, 'bold', GOOD if c.get('status') == 'open' and not mine else WHITE), sp(14),
-                       size(txt(('%d' % pts) if pts is not None else '', 16, 'bold', SOFT, j=2), w=40),
-                       va='c', pad=[0, 0 if i == 0 else 8, 0, 0]))
-    return out or [empty(_('No rallies yet.'))]
+        out.append((c['opens'], row(size(txt(_('F') if c.get('finale') else '%d' % c['no'], 18, 'bold', ACC_TEXT if c.get('finale') else MUTED), w=34),
+                                    col(txt((c.get('rally') or '').upper(), 17, 'bold', WHITE if c.get('status') == 'open' else SOFT),
+                                        txt(_when(c['opens'], '%d %b') + ' - ' + _when(c['closes'], '%d %b'), 13, 'bold', MUTED, sp=40), fill=1),
+                                    txt(res, 18, 'bold', GOOD if c.get('status') == 'open' and not mine else WHITE), sp(14),
+                                    size(txt(('%d' % pts) if pts is not None else '', 16, 'bold', SOFT, j=2), w=40),
+                                    va='c', pad=[0, 8, 0, 0])))
+    if not any(o for o in d.get('calendar') or []):
+        return [empty(_('No rallies yet.'))]
+    return [r for _at, r in sorted(out, key=lambda o: o[0])]
 
 
 def _jobs(jobs):
@@ -476,6 +508,59 @@ def _standings_rows(rows, n, sid):
     if not lines:
         return empty(_('Nobody has driven a rally yet.'))
     return sheet(lines, n, sid, pinned)
+
+
+def _side_cards(ig, d, cr, now):
+    """The off weeks' side events, one card each: what it is, its week, what it pays, mine; the friendly's two sessions
+    with REGISTER (one of the two)."""
+    sides = d.get('sides') or []
+    if not sides:
+        return None
+    n = len(sides)
+    cw, ph = (PAGE_W - 15 * (n - 1)) // n, 150
+    cards = []
+    for i, x in enumerate(sides):
+        open_ = x.get('status') == 'open'
+        sp_ = x.get('sponsor') or {}
+        pic = picture(RALLY_PHOTO.get(x.get('rally') or '', 'remix'), cw, ph)
+        back = img(pic, cw, ph) if pic else size(box(None, bg=PANEL2), w=cw, h=ph)
+        top = row(chip(SIDE_LABEL.get(x.get('kind'), ''), bg=_hex(sp_.get('color')) if sp_ else (ACC if open_ else BLACK)), sp(fill=1),
+                  chip(_('OPEN NOW'), fg=BG, bg=GOOD) if open_ else chip(_('WEEK %d') % x.get('week', 0), bg=BLACK))
+        face = size(stack(back, col(top, sp(h=1, fill=1), txt((x.get('title') or '').upper(), 28, 'bold', WHITE, sh=True),
+                                    txt((x.get('rally') or '').upper() + '  ·  ' + _when(x['opens'], '%d %b') + ' - ' + _when(x['closes'] - 1, '%d %b'),
+                                        14, 'bold', SOFT, sp=80, sh=True), pad=[14, 12, 14, 12], va='f')), w=cw, h=ph)
+        res, fg = _side_res(x)
+        lines = [txt(x.get('about') or '', 14, 'medium', FG2, wrap=True),
+                 txt(x.get('pay') or '', 14, 'bold', GOOD, wrap=True, pad=[0, 6, 0, 0])]
+        if x.get('kind') == 'friendly':
+            mine = next((y for y in x.get('slots') or [] if y.get('registered')), None)
+            for y in x.get('slots') or []:
+                when = _when(y['starts'], '%a %d %b  %H:%M') + ' UTC'
+                if y.get('registered'):
+                    act = chip(_('REGISTERED'), fg=BG, bg=GOOD)
+                elif mine or now >= y['starts']:
+                    act = None
+                elif y.get('series'):
+                    act = primary(tab_id(TAB, 'friendly', '%s:%d' % (y['series'], y['starts'])), _('REGISTER'), sz=14, p=[14, 5, 14, 5])
+                else:
+                    act = txt(_('registration soon'), 13, 'semi', MUTED)
+                lines.append(row(col(txt(y.get('name', '').upper(), 15, 'bold', WHITE), txt(when, 13, 'bold', MUTED, sp=40), fill=1),
+                                 txt(_n(y.get('signups') or 0, _('%d in'), _('%d in')), 13, 'bold', MUTED), sp(10), act,
+                                 va='c', pad=[0, 8, 0, 0]))
+            lines.append(txt(_('One of the two: live, one car at a time, in your career car. RALLIES has it at its start.'),
+                             13, 'medium', MUTED, wrap=True, pad=[0, 6, 0, 0]))
+        elif open_ and not (x.get('me') or {}).get('status'):
+            lines.append(txt(_('Open RALLIES to drive it: your career car, nothing to pay.'), 14, 'semi', SOFT, wrap=True, pad=[0, 6, 0, 0]))
+        elif x.get('status') == 'upcoming':
+            lines.append(txt(_('OPENS IN %s') % _left(x['opens'] - now), 14, 'bold', MUTED, pad=[0, 6, 0, 0]))
+        body = box(col(row(txt(res, 20, 'bold', fg), sp(fill=1), txt(_n(x.get('stages') or 0, _('%d stage'), _('%d stages')), 14, 'bold', MUTED),
+                           va='c'), *lines),
+                   bg=PANEL, ol=WHITE if open_ else LINE2, p=[14, 10, 14, 12])
+        cards.append(size(col(face, body), w=cw, pad=[0 if i == 0 else 15, 0, 0, 0]))
+    return col(row(kicker(_('the off weeks  ·  side events')), sp(fill=1),
+                   txt(_('NO POINTS: MONEY, REPUTATION, A SPONSOR. HARDCORE MODE, THE CAR\'S DAMAGE IN AND OUT.'), 13, 'bold', MUTED, sp=60),
+                   va='c', pad=[0, 0, 0, 10]),
+               row(*cards, va='t'))
 
 
 # ---------------------------------------------------------------------- SEASON
@@ -552,7 +637,8 @@ def season(ig, d, cr):
         days.append(_('DAY %d: a loop of %d stages, driven twice') % (i + 1, k))
     route = _panel(_head(_('the route  ·  every rally')),
                    txt(_('One route of 20 stages over three days, the same for every tier: each drives its first part of it, '
-                         'Rookie 8 stages, World all 20. The stages stay hidden until you DRIVE.'), 16, 'medium', SOFT, wrap=True, pad=[0, 0, 0, 12]),
+                         'Rookie 8 stages, World all 20. The stages stay hidden until you DRIVE.'), 16, 'medium', SOFT, wrap=True, pad=[0, 0, 0, 6]),
+                   txt(_('HARDCORE MODE  ·  NO RESPAWN: A CAR THAT CAN\'T GO ON IS RETIRED'), 14, 'bold', ACC_TEXT, sp=80, pad=[0, 0, 0, 12]),
                    row(*head), *tiers,
                    txt('  ·  '.join(days) + _('  ·  S: a Service Park before each pass'), 14, 'bold', MUTED, wrap=True, pad=[0, 10, 0, 0]),
                    w=LEFT_W)
@@ -577,7 +663,8 @@ def season(ig, d, cr):
                  txt(_('by %s') % s.get('organizer', ''), 15, 'medium', MUTED), sp(20),
                  txt(_('entry %s') % eur(s.get('fee')), 15, 'bold', SOFT), sp(20),
                  txt(_when(s['opens']) + ' - ' + _when(s['closes']), 15, 'semi', MUTED), pad=[0, 8, 0, 0], va='c') for s in sanc]
-    return col(row(*cards, va='t'), sp(h=16), row(route, sp(GAP), points, va='t'), sp(h=14),
+    sides = _side_cards(ig, d, cr, now)
+    return col(row(*cards, va='t'), sp(h=16), sides, sp(h=16) if sides else None, row(route, sp(GAP), points, va='t'), sp(h=14),
                row(_panel(_head(_('sanctioned events')),
                           txt(_('Community events sanctioned for your tier: your career car, an entry fee, the Service Park by the '
                                 'minute, its damage in and out, and prize money from the career drivers\' fees. In RALLIES.'),
@@ -1063,6 +1150,13 @@ def click(ig, action, arg):
     elif action == 'release':
         ig.ask(_('RELEASE'), [_('End this contract now? It pays nothing more (a works car goes back to its team).')], _('RELEASE'),
                lambda: cr.act('release', {'id': int(arg)}, _('Done: released.')), safe=True)
+    elif action == 'friendly':
+        series, _sep, starts = str(arg or '').partition(':')
+        car = cr.active_car()
+        if not car:
+            cr.msg, cr.ok = _('Buy or rent a car for your championship first (GARAGE).'), False
+        elif starts.isdigit():
+            cr.live_signup(series, int(starts), car.get('name'))
     elif action == 'champ':
         cr.act('champ', {'champ': arg}, _('Done.'))
     elif action == 'stchamp':

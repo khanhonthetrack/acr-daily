@@ -69,6 +69,7 @@ if (lot) await call('c', D[0], '/api/career/auction/bid', { id: lot.id, amount: 
 save('events', (await call('l', D[0], '/api/me/events', null, NOW + H)).events.filter((e) => e.career).slice(0, 1));
 const after = ev.closes + H;
 await careerTick(env, after);
+for (let k = 0; k < 2; k++) await careerTick(env, after);   // (the off week's side events: one kind a run)
 const mid = await call('c', D[0], '/api/career', null, after);
 save('settled', mid);
 save('standings', await call('c', D[0], `/api/career/standings?champ=${mid.me.champ}`, null, after));

@@ -1,7 +1,7 @@
 [
  {
   "id": 1,
-  "leagueId": "7fah97yk",
+  "leagueId": "nnd4av5x",
   "seasonId": 1,
   "name": "Rally 1 · Monte Carlo",
   "rally": "Monte Carlo",
@@ -20,13 +20,13 @@
    }
   ],
   "rules": {
-   "penalty": "light",
-   "respawn": true,
+   "penalty": "realistic",
+   "respawn": false,
    "damage": true,
-   "damageIntensity": "light",
-   "wear": "light",
-   "failures": "off",
-   "hardcore": false,
+   "damageIntensity": "realistic",
+   "wear": "realistic",
+   "failures": "realistic",
+   "hardcore": true,
    "assists": "any"
   },
   "stages": [
@@ -214,6 +214,7 @@
    "crew": "privateer",
    "insured": false,
    "sanctioned": false,
+   "side": null,
    "champ": "rookie-m",
    "no": 1,
    "finale": false,

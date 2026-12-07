@@ -66,8 +66,10 @@ export const newsStmt = (env, sid, kind, text, now, amount = null) => env.DB.pre
 /** A career round's or sanctioned event's row (career_rounds), or null. */
 export const roundOf = (env, eventId) => env.DB.prepare('SELECT * FROM career_rounds WHERE event_id = ?').bind(eventId).first();
 
-/** What a career driver pays as SS1 starts (once a rally): [{kind, amount, ref, note}] (entry, crew, insurance, a rented car's rent). */
+/** What a career driver pays as SS1 starts (once a rally): [{kind, amount, ref, note}] (entry, crew, insurance, a rented car's rent).
+ *  An off week's side event: nothing (src/careersides.js). */
 export function startCosts(round, d, car, eventId) {
+  if (round.kind === 'side') return [];
   const tier = round.tier;
   const out = [{ kind: 'entry', amount: round.kind === 'round' ? entryFee(tier, round.no === CAREER.rallies) : (round.fee || 0), ref: `entry:${eventId}` }];
   const crew = crewFee(tier, d.crew);
@@ -83,7 +85,7 @@ async function careerCase(env, ev, sid) {
   const round = await roundOf(env, ev.id);
   if (!round) return null;
   const d = await driverOf(env, sid);
-  if (!d) return round.kind === 'round' ? { d: null, round, car: null } : null;
+  if (!d) return round.kind !== 'sanctioned' ? { d: null, round, car: null } : null;
   if (round.kind === 'sanctioned' && tierOfChamp(d.champ) !== round.tier) return null;
   return { d, round, car: await raceCarOf(env, d) };
 }
@@ -95,8 +97,14 @@ export async function careerStart(env, ev, sid, car, now) {
   if (!c) return null;
   const { d, round } = c;
   if (!d) return { refuse: 'career rallies are for career drivers: start your career on the CAREER page' };
-  if (round.kind === 'round' && round.champ !== d.champ) {
+  if (round.kind !== 'sanctioned' && round.champ !== d.champ) {
     return { refuse: `you race in the ${(champOf(d.champ) || {}).name || d.champ} now, not in this championship` };
+  }
+  if (round.kind === 'side' && round.side === 'friendly') {          // (one of the weekend's two sessions only)
+    const other = await env.DB.prepare(`SELECT 1 AS x FROM career_results r JOIN career_rounds x ON x.event_id = r.event_id
+      WHERE r.steam_id = ? AND x.kind = 'side' AND x.side = 'friendly' AND x.season = ? AND x.no = ? AND r.event_id <> ?`)
+      .bind(sid, round.season, round.no, ev.id).first();
+    if (other) return { refuse: 'you drove the other session of this Weekend Friendly: one a weekend' };
   }
   if (!c.car || !car || c.car.car !== car.id) {
     if (round.kind === 'sanctioned') return null;       // (another car: not a career start, an event like any other)
@@ -119,31 +127,75 @@ export async function careerStart(env, ev, sid, car, now) {
   return { ok: true };
 }
 
+/** A Weekend Friendly session's sign-up (src/liverallies.js, a custom event whose spec has `career`: src/careersides.js):
+ *  why this driver can't, or null. Its championship's career drivers, in their career car, in one of the weekend's two
+ *  sessions (pair: the other one's {series, starts}, or null). asked: the car asked for (its name). */
+export async function friendlyBars(env, career, sid, asked, pair) {
+  const d = await driverOf(env, sid);
+  if (!d || d.champ !== career.champ) return `the Weekend Friendly is for the ${(champOf(career.champ) || {}).name || career.champ}'s career drivers`;
+  const car = await raceCarOf(env, d);
+  if (!car) return 'buy or rent a car for your championship first (CAREER > GARAGE)';
+  if (asked && asked !== carName(car.car)) return `a career event is driven in your career car: the ${carName(car.car)}`;
+  if (pair && await env.DB.prepare('SELECT 1 AS x FROM live_signups WHERE series = ? AND starts = ? AND steam_id = ?')
+    .bind(pair.series, pair.starts, sid).first()) return 'you are in the other session of this Weekend Friendly: one a weekend';
+  return null;
+}
+
 /** The car driven in a career event (its result row's), or null. */
 const resultCar = (env, eventId, sid) => env.DB.prepare(`SELECT c.* FROM career_results r JOIN career_cars c ON c.id = r.car_id
   WHERE r.event_id = ? AND r.steam_id = ?`).bind(eventId, sid).first();
 /** The parts' life from an entry's damage JSON ({no, parts}): {part: life} (the parts not new), or null (none read). */
 export const partsOf = (dmgJson) => { const d = parse(dmgJson); return d && d.parts && typeof d.parts === 'object' ? d.parts : null; };
 
-/** A stage of a career event finished: the car keeps its damage (as the finish line had it) and the km. */
+/** The app's reading of a car on a stage ({part: life}, the parts not new: its worst on the stage so far) -> the same,
+ *  checked ({} is an intact car), or null (none, or not a reading). */
+export function wreckOf(x) {
+  if (!x || typeof x !== 'object' || Array.isArray(x)) return null;
+  const out = {};
+  for (const [k, v] of Object.entries(x).slice(0, 40)) {
+    if (/^[A-Za-z0-9_ .-]{1,40}$/.test(k) && typeof v === 'number' && v >= 0 && v < 100) out[k] = Math.round(v * 10) / 10;
+  }
+  return out;
+}
+
+/** A stage of a career event finished: the car keeps its damage (as the finish line had it) and the km; the stage's
+ *  live reading is done with. */
 export async function careerStage(env, ev, sid, dmgJson, lengthM) {
   const car = await resultCar(env, ev.id, sid);
   if (!car) return;
   const parts = partsOf(dmgJson);
-  await env.DB.prepare('UPDATE career_cars SET condition = COALESCE(?, condition), km = km + ? WHERE id = ?')
-    .bind(parts ? JSON.stringify(parts) : null, Math.max(0, (lengthM || 0) / 1000), car.id).run();
+  await env.DB.batch([
+    env.DB.prepare('UPDATE career_cars SET condition = COALESCE(?, condition), km = km + ? WHERE id = ?')
+      .bind(parts ? JSON.stringify(parts) : null, Math.max(0, (lengthM || 0) / 1000), car.id),
+    env.DB.prepare('UPDATE career_results SET wreck = NULL WHERE event_id = ? AND steam_id = ?').bind(ev.id, sid),
+  ]);
 }
 
-/** A career event retired from: the car keeps its damage, and the truck that fetches it is paid. */
-export async function careerDnf(env, ev, sid, dmgJson, now) {
+/** The app's reading of the car on the stage being driven (POST /api/events/:id/live {wreck}), kept for a DNF, or a car
+ *  left on the stage (the app or the PC gone: settleRound). Not a career event: nothing (no such row). */
+export async function careerWreck(env, ev, sid, wreck) {
+  const w = wreckOf(wreck);
+  if (!w) return;
+  await env.DB.prepare('UPDATE career_results SET wreck = ? WHERE event_id = ? AND steam_id = ? AND settled IS NULL')
+    .bind(JSON.stringify(w), ev.id, sid).run();
+}
+
+/** A career event retired from (in the game, stuck with no respawn, a restart, the game closed, its settings
+ *  changed...): the car keeps the damage it ended with, and the truck that fetches it is paid. Which damage: the app's
+ *  reading with the DNF (the worst on the stage: a part's life only drops on a stage, and a restart puts the car back
+ *  in the game, so the reading before it counts), else its last live one, else the result's (the finish line of a
+ *  stage the game lost), else the car as the last finish line left it. */
+export async function careerDnf(env, ev, sid, dmgJson, now, wreck = null) {
   const car = await resultCar(env, ev.id, sid);
   if (!car) return;
-  const parts = partsOf(dmgJson);
+  const kept = await env.DB.prepare('SELECT wreck FROM career_results WHERE event_id = ? AND steam_id = ?').bind(ev.id, sid).first();
+  const parts = wreckOf(wreck) || wreckOf(parse(kept && kept.wreck)) || partsOf(dmgJson);
   const round = await roundOf(env, ev.id);
   const tier = round.tier;
   const team = await teamContract(env, sid);
   await env.DB.batch([
     env.DB.prepare('UPDATE career_cars SET condition = COALESCE(?, condition) WHERE id = ?').bind(parts ? JSON.stringify(parts) : null, car.id),
+    env.DB.prepare('UPDATE career_results SET wreck = NULL WHERE event_id = ? AND steam_id = ?').bind(ev.id, sid),   // (used)
     ...chargeStmts(env, sid, seasonAt(now, epochOf(env)).index, team,
       [{ kind: 'recovery', amount: ECON.recovery * tierOf(tier).m, ref: `recovery:${ev.id}` }], ev.id, now),
   ]);
@@ -188,7 +240,7 @@ export async function careerForEvents(env, sid, evs, entries, now) {
     (SELECT value FROM json_each(?))`).bind(sid, JSON.stringify(rounds.map((r) => r.event_id))).all();
   const inCareer = new Set(mine.map((r) => r.event_id));
   for (const round of rounds) {
-    if (round.kind === 'round' && round.champ !== d.champ && !inCareer.has(round.event_id)) continue;
+    if (round.kind !== 'sanctioned' && round.champ !== d.champ && !inCareer.has(round.event_id)) continue;
     if (round.kind === 'sanctioned' && round.tier !== tier) continue;
     const ev = evs.find((e) => e.id === round.event_id);
     const entry = entries.find((e) => e && e.event_id === round.event_id) || null;
@@ -208,7 +260,9 @@ export async function careerForEvents(env, sid, evs, entries, now) {
         paid, canEnter: round.kind === 'sanctioned' ? true : !why, why: round.kind === 'sanctioned' && !fits ? null : why },
       career: { carId: car ? car.car : null, car: car ? carName(car.car) : null, careerCarId: car ? car.id : null,
         condition: car ? parse(car.condition, {}) : {}, crew: d.crew, insured: !!d.insured, sanctioned: round.kind === 'sanctioned',
-        champ: d.champ, no: round.no || null, finale: round.no === CAREER.rallies, stagesAtLeast: sanctionMin(round.tier) },
+        side: round.kind === 'side' ? round.side : null,
+        champ: d.champ, no: round.kind === 'round' ? round.no : null, finale: round.kind === 'round' && round.no === CAREER.rallies,
+        stagesAtLeast: sanctionMin(round.tier) },
     });
   }
   return out;

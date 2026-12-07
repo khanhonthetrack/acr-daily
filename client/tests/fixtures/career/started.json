@@ -53,6 +53,52 @@
     "opens": 1803254400000,
     "closes": 1804464000000
    }
+  ],
+  "sides": [
+   {
+    "kind": "test",
+    "name": "Test Day · Sweden",
+    "week": 3,
+    "opens": 1797811200000,
+    "closes": 1798416000000,
+    "rally": "Sweden"
+   },
+   {
+    "kind": "friendly",
+    "name": "Weekend Friendly · Sweden",
+    "week": 3,
+    "opens": 1797811200000,
+    "closes": 1798416000000,
+    "rally": "Sweden",
+    "slots": [
+     {
+      "key": "sat",
+      "name": "Saturday",
+      "starts": 1798308000000
+     },
+     {
+      "key": "sun",
+      "name": "Sunday",
+      "starts": 1798380000000
+     }
+    ]
+   },
+   {
+    "kind": "fanshow",
+    "name": "Fan Show · Sweden",
+    "week": 6,
+    "opens": 1799625600000,
+    "closes": 1800230400000,
+    "rally": "Sweden"
+   },
+   {
+    "kind": "sponsor",
+    "name": "Sponsor Day · Wales",
+    "week": 9,
+    "opens": 1801440000000,
+    "closes": 1802044800000,
+    "rally": "Wales"
+   }
   ]
  },
  "rules": {
@@ -101,6 +147,69 @@
    "stages": 20,
    "days": 3
   },
+  "offWeeks": [
+   3,
+   6,
+   9
+  ],
+  "sides": [
+   {
+    "kind": "test",
+    "name": "Test Day",
+    "about": "A team's test programme on the next rally's roads: paid by the stage you finish, and more for bringing the car back in one piece.",
+    "stages": 3,
+    "live": false,
+    "pay": {
+     "rookie": "€350 a stage, €600 more for a car with no part under 80 %",
+     "club": "€700 a stage, €1,200 more for a car with no part under 80 %",
+     "national": "€1,400 a stage, €2,400 more for a car with no part under 80 %",
+     "continental": "€2,800 a stage, €4,800 more for a car with no part under 80 %",
+     "world": "€5,600 a stage, €9,600 more for a car with no part under 80 %"
+    }
+   },
+   {
+    "kind": "fanshow",
+    "name": "Fan Show",
+    "about": "Two short stages in front of the crowds: an appearance fee that grows with your reputation, and the fans' prize for the three fastest career drivers.",
+    "stages": 2,
+    "live": false,
+    "pay": {
+     "rookie": "€400 to €1,500 to appear (your reputation), up to €1,200 more for the fastest",
+     "club": "€800 to €3,000 to appear (your reputation), up to €2,400 more for the fastest",
+     "national": "€1,600 to €6,000 to appear (your reputation), up to €4,800 more for the fastest",
+     "continental": "€3,200 to €12,000 to appear (your reputation), up to €9,600 more for the fastest",
+     "world": "€6,400 to €24,000 to appear (your reputation), up to €19,200 more for the fastest"
+    }
+   },
+   {
+    "kind": "sponsor",
+    "name": "Sponsor Day",
+    "about": "A sponsor's guest day: finish it for its fee, and that sponsor offers you a contract this season, whatever your reputation.",
+    "stages": 3,
+    "live": false,
+    "pay": {
+     "rookie": "€500 and the sponsor's offer",
+     "club": "€1,000 and the sponsor's offer",
+     "national": "€2,000 and the sponsor's offer",
+     "continental": "€4,000 and the sponsor's offer",
+     "world": "€8,000 and the sponsor's offer"
+    }
+   },
+   {
+    "kind": "friendly",
+    "name": "Weekend Friendly",
+    "about": "A live friendly, one car at a time, on Saturday and again on Sunday: register for one of the two. Prize money for the career drivers, no points.",
+    "stages": 4,
+    "live": true,
+    "pay": {
+     "rookie": "€400 to finish, €1,600 to the winner",
+     "club": "€800 to finish, €3,200 to the winner",
+     "national": "€1,600 to finish, €6,400 to the winner",
+     "continental": "€3,200 to finish, €12,800 to the winner",
+     "world": "€6,400 to finish, €25,600 to the winner"
+    }
+   }
+  ],
   "tiers": [
    {
     "id": "rookie",
@@ -109,13 +218,13 @@
     "licence": "rookie",
     "stages": 8,
     "rules": {
-     "penalty": "light",
-     "respawn": true,
+     "penalty": "realistic",
+     "respawn": false,
      "damage": true,
-     "damageIntensity": "light",
-     "wear": "light",
-     "failures": "off",
-     "hardcore": false,
+     "damageIntensity": "realistic",
+     "wear": "realistic",
+     "failures": "realistic",
+     "hardcore": true,
      "assists": "any"
     },
     "days": 1,
@@ -145,13 +254,13 @@
     "licence": "club",
     "stages": 12,
     "rules": {
-     "penalty": "light",
-     "respawn": true,
+     "penalty": "realistic",
+     "respawn": false,
      "damage": true,
-     "damageIntensity": "severe",
-     "wear": "light",
-     "failures": "off",
-     "hardcore": false,
+     "damageIntensity": "realistic",
+     "wear": "realistic",
+     "failures": "realistic",
+     "hardcore": true,
      "assists": "any"
     },
     "days": 2,
@@ -182,12 +291,12 @@
     "stages": 16,
     "rules": {
      "penalty": "realistic",
-     "respawn": true,
+     "respawn": false,
      "damage": true,
-     "damageIntensity": "severe",
-     "wear": "light",
-     "failures": "off",
-     "hardcore": false,
+     "damageIntensity": "realistic",
+     "wear": "realistic",
+     "failures": "realistic",
+     "hardcore": true,
      "assists": "any"
     },
     "days": 2,
@@ -218,12 +327,12 @@
     "stages": 18,
     "rules": {
      "penalty": "realistic",
-     "respawn": true,
+     "respawn": false,
      "damage": true,
      "damageIntensity": "realistic",
-     "wear": "severe",
-     "failures": "light",
-     "hardcore": false,
+     "wear": "realistic",
+     "failures": "realistic",
+     "hardcore": true,
      "assists": "any"
     },
     "days": 3,
@@ -254,12 +363,12 @@
     "stages": 20,
     "rules": {
      "penalty": "realistic",
-     "respawn": true,
+     "respawn": false,
      "damage": true,
      "damageIntensity": "realistic",
      "wear": "realistic",
-     "failures": "light",
-     "hardcore": false,
+     "failures": "realistic",
+     "hardcore": true,
      "assists": "any"
     },
     "days": 3,
@@ -1213,6 +1322,103 @@
   "down": 0,
   "classified": 0
  },
+ "sides": [
+  {
+   "kind": "test",
+   "name": "Test Day · Sweden",
+   "title": "Test Day",
+   "about": "A team's test programme on the next rally's roads: paid by the stage you finish, and more for bringing the car back in one piece.",
+   "week": 3,
+   "opens": 1797811200000,
+   "closes": 1798416000000,
+   "rally": "Sweden",
+   "pay": "€350 a stage, €600 more for a car with no part under 80 %",
+   "stages": 3,
+   "sponsor": null,
+   "eventId": null,
+   "status": "upcoming",
+   "me": null
+  },
+  {
+   "kind": "friendly",
+   "name": "Weekend Friendly · Sweden",
+   "title": "Weekend Friendly",
+   "about": "A live friendly, one car at a time, on Saturday and again on Sunday: register for one of the two. Prize money for the career drivers, no points.",
+   "week": 3,
+   "opens": 1797811200000,
+   "closes": 1798390800000,
+   "rally": "Sweden",
+   "pay": "€400 to finish, €1,600 to the winner",
+   "stages": 4,
+   "sponsor": null,
+   "status": "upcoming",
+   "slots": [
+    {
+     "key": "sat",
+     "name": "Saturday",
+     "starts": 1798308000000,
+     "closes": null,
+     "customId": null,
+     "series": null,
+     "page": null,
+     "signups": 0,
+     "registered": false,
+     "eventId": null,
+     "me": null
+    },
+    {
+     "key": "sun",
+     "name": "Sunday",
+     "starts": 1798380000000,
+     "closes": null,
+     "customId": null,
+     "series": null,
+     "page": null,
+     "signups": 0,
+     "registered": false,
+     "eventId": null,
+     "me": null
+    }
+   ],
+   "me": null
+  },
+  {
+   "kind": "fanshow",
+   "name": "Fan Show · Sweden",
+   "title": "Fan Show",
+   "about": "Two short stages in front of the crowds: an appearance fee that grows with your reputation, and the fans' prize for the three fastest career drivers.",
+   "week": 6,
+   "opens": 1799625600000,
+   "closes": 1800230400000,
+   "rally": "Sweden",
+   "pay": "€400 to €1,500 to appear (your reputation), up to €1,200 more for the fastest",
+   "stages": 2,
+   "sponsor": null,
+   "eventId": null,
+   "status": "upcoming",
+   "me": null
+  },
+  {
+   "kind": "sponsor",
+   "name": "Nordlys Tyres Day · Wales",
+   "title": "Nordlys Tyres Day",
+   "about": "A sponsor's guest day: finish it for its fee, and that sponsor offers you a contract this season, whatever your reputation.",
+   "week": 9,
+   "opens": 1801440000000,
+   "closes": 1802044800000,
+   "rally": "Wales",
+   "pay": "€500 and the sponsor's offer",
+   "stages": 3,
+   "sponsor": {
+    "key": "nordlys",
+    "name": "Nordlys Tyres",
+    "color": "#3BB273"
+   },
+   "eventId": null,
+   "status": "upcoming",
+   "me": null
+  }
+ ],
  "sanctioned": [],
  "cars": [],
  "dealer": {

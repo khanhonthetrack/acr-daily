@@ -122,6 +122,28 @@ class Career:
                 a.root.after(0, self._failed, str(e) or _('no answer'))
         threading.Thread(target=go, daemon=True).start()
 
+    def live_signup(self, series, starts, car):
+        """A Weekend Friendly session (a championship's live round, server src/careersides.js): registered with the
+        career car, then the career again (its card says REGISTERED)."""
+        if self.busy:
+            return
+        self.busy, self.msg, self.ok = True, _('One moment…'), None
+        a = self.app
+
+        def go():
+            try:
+                a.api.live_signup(series, starts, car)
+                a.root.after(0, self._registered)
+            except ApiError as e:
+                a.root.after(0, self._failed, str(e))
+            except Exception as e:  # noqa: BLE001  (the network: said on the page)
+                a.root.after(0, self._failed, str(e) or _('no answer'))
+        threading.Thread(target=go, daemon=True).start()
+
+    def _registered(self):
+        self.busy, self.msg, self.ok = False, _('Done: registered. RALLIES has it at its start.'), True
+        self.refresh(force=True)
+
     def _acted(self, d, done, then):
         self.busy, self.data, self.msg, self.ok = False, d, done, True
         self._at = time.monotonic()

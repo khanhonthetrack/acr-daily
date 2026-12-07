@@ -1531,9 +1531,12 @@ class LeaguesUI:
             elif e in ('dnf', 'invalid'):
                 if hasattr(self, '_replay_end'):
                     self._replay_end(e, j.result)
+                run['wreck_at'] = 0                    # (a CAREER car: a last look as it stops; the lowest stands)
+                self._league_track_wreck(run)
                 self._league_live(run, f, 'dnf', force=True)
                 self._league_failed(run, (j.result or {}).get('reason') or e)
         if j.state == 'running':
+            self._league_track_wreck(run)
             self._league_live(run, f, 'live')
 
     def _league_restarted(self, run, f):
@@ -1564,6 +1567,7 @@ class LeaguesUI:
                 run['ev'].get('name'), s['k'] + 1))
             return False
         run['no'] = s['k']                         # (the DNF on the stage restarted)
+        run['wreck'] = None                        # (after its finish: the car as the line had it stands, not the reset one)
         waiting.note('%s: SS%d started again after its time was sent: DNF' % (run['ev'].get('name'), s['k'] + 1))
         self._league_failed(run, said("SS%d restarted after its finish: a restart doesn't count, the entry ends", s['k'] + 1))
         return True
@@ -1617,12 +1621,41 @@ class LeaguesUI:
         body = {'no': run['no'], 'progress': round(j.progress or 0.0, 4), 'totalMs': j.total_ms, 'state': state}
         if f is not None:
             body.update(x=round(f.x, 1), z=round(f.z, 1))
+        wreck = run.get('wreck')                    # (a CAREER car: its worst on this stage, when it changed)
+        if wreck is not None and wreck != run.get('wreck_sent'):
+            body['wreck'] = dict(wreck)
+            run['wreck_sent'] = dict(wreck)
         ev_id = run['ev']['id']
         threading.Thread(target=self.api.event_live, args=(ev_id, body), daemon=True).start()
+
+    WRECK_LOOK_S = 1.0
+
+    def _league_track_wreck(self, run):
+        """A CAREER car on the stage: its worst so far (each part's lowest life, from the mod's ingame-damage.txt, every
+        WRECK_LOOK_S), sent with the live position and with a DNF (server careerhooks.js careerDnf). A part's life only
+        drops on a stage; a restart puts the car back in the game, so what was read before it stands. The first look
+        is the car as the Service Park left it."""
+        if run.get('ignore') or not isinstance(run['ev'].get('career'), dict):
+            return
+        now = time.monotonic()
+        if now - run.get('wreck_at', 0) < self.WRECK_LOOK_S:
+            return
+        run['wreck_at'] = now
+        d = ingamedrive.read_damage()
+        if d is None:
+            return
+        w = run.get('wreck')
+        w = {} if w is None else w
+        for k, v in d.items():
+            if k not in w or v < w[k]:
+                w[k] = v
+        run['wreck'] = w
 
     def _league_started(self, run):
         """A league stage's clock started: judged (_league_judge_start), and a run that won't count told to the server
         with why and what the app read (_league_report_ignored)."""
+        run['wreck'] = run['wreck_sent'] = None      # (a CAREER car's worst: this stage's, from its start)
+        run['wreck_at'] = 0
         run['ignore_code'] = run['ignore_diag'] = None
         self._league_judge_start(run)
         if run.get('ignore') and not run.get('again') and run.get('ignore_code'):
@@ -2145,7 +2178,8 @@ class LeaguesUI:
             self.sub_l.configure(text=_('Not started: %s') % local(reason))
             return
         res = (run.get('wait') or {}).get('result') or {}
-        self._league_dnf_entry(run['ev'], reason, run['no'], damage=res.get('damage'), car_state=res.get('carState'))
+        self._league_dnf_entry(run['ev'], reason, run['no'], damage=res.get('damage'), car_state=res.get('carState'),
+                               wreck=run.get('wreck'))
         self._notify(False, _('DNF'), '%s · SS%d: %s' % (run['ev']['name'], run['no'] + 1, local(reason)))
         ev = run['ev']                              # a comment on the stage it ended on (commentui.py)
         self.offer_comment('event:%d/%d' % (ev['id'], run['no']), '%s · SS%d · %s' % (ev['name'], run['no'] + 1, _('DNF')),
@@ -2224,7 +2258,7 @@ class LeaguesUI:
             return
         self._league_send(item)
 
-    def _league_dnf_entry(self, ev, reason, no=None, damage=None, car_state=None):
+    def _league_dnf_entry(self, ev, reason, no=None, damage=None, car_state=None, wreck=None):
         e = ev['entry'] = ev.get('entry') or {'done': 0, 'totalMs': 0}
         e['status'], e['reason'] = 'dnf', reason
         item = {'kind': 'dnf', 'eventId': ev['id'], 'no': e.get('done', 0) if no is None else no, 'reason': reason}
@@ -2232,6 +2266,8 @@ class LeaguesUI:
             item['damage'] = damage
         if isinstance(car_state, str):             # (all of it)
             item['carState'] = car_state
+        if isinstance(wreck, dict):                # (a CAREER car: its worst on the stage it ended on)
+            item['wreck'] = dict(wreck)
         self._league_send(item)
         self._render_leagues()
 
@@ -2268,7 +2304,7 @@ class LeaguesUI:
                             _c().ui(self.root, self._budget_now, it['eventId'], r['budget'], r.get('charged') or 0)
                     else:
                         r = self.api.league_dnf(it['eventId'], it['no'], it['reason'], damage=it.get('damage'),
-                                                car_state=it.get('carState'))
+                                                car_state=it.get('carState'), wreck=it.get('wreck'))
                     if it['kind'] == 'start' and (r or {}).get('budget') is True:    # the team can't pay the entry
                         _c().ui(self.root, self._budget_refused, it['eventId'], r.get('reason') or '')
                     elif it['kind'] in ('start', 'begin', 'missed') and (r or {}).get('status') == 'dnf':   # a stage started again
