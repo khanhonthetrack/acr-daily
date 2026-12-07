@@ -234,7 +234,8 @@ CREATE TABLE IF NOT EXISTS league_seasons (
   power      TEXT NOT NULL,             -- JSON [5, 4, 3, 2, 1]: the Power Stage bonus (each event's last stage), [] = none
   drop_worst INTEGER NOT NULL DEFAULT 0, -- each driver's worst rounds that don't count
   created    INTEGER NOT NULL,
-  team_champ TEXT                       -- JSON: its team championship (src/teamscore.js checkTeamChamp), NULL: none (0042)
+  team_champ TEXT,                      -- JSON: its team championship (src/teamscore.js checkTeamChamp), NULL: none (0042)
+  budget     TEXT                       -- JSON {start, fee, perMin}: its team budget (src/teambudget.js), NULL: none (0071)
 );
 CREATE INDEX IF NOT EXISTS league_seasons_league ON league_seasons (league_id);
 
@@ -981,6 +982,24 @@ CREATE TABLE IF NOT EXISTS league_team_penalties (
   created   INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS league_team_penalties_season ON league_team_penalties (season_id);
+
+-- A season's team budget (src/teambudget.js, 0071): entries and service park repairs paid, the staff's grants and fines
+CREATE TABLE IF NOT EXISTS league_budget (
+  id        INTEGER PRIMARY KEY AUTOINCREMENT,
+  season_id INTEGER NOT NULL,
+  team_id   INTEGER NOT NULL,             -- league_teams.id
+  kind      TEXT NOT NULL,                -- entry (a car's), repair (a service park's), adjust (the staff's)
+  credits   INTEGER NOT NULL,             -- + given, - paid
+  event_id  INTEGER,                      -- entry / repair: the event
+  steam_id  TEXT,                         -- entry / repair: the driver
+  stage_no  INTEGER,                      -- repair: the service park before this stage (0 = SS1); entry: -1
+  seconds   INTEGER,                      -- repair: the game's repair time
+  reason    TEXT,                         -- adjust: why (everyone sees it)
+  by        TEXT,                         -- adjust: the steward
+  created   INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS league_budget_season ON league_budget (season_id, team_id);
+CREATE UNIQUE INDEX IF NOT EXISTS league_budget_once ON league_budget (event_id, steam_id, kind, stage_no) WHERE kind IN ('entry', 'repair');
 
 -- Team 1V1s: a team's captain or a manager challenges another team to an event of their making, scored as they chose
 CREATE TABLE IF NOT EXISTS team_h2h (

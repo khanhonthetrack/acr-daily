@@ -681,6 +681,12 @@ class Api:
     def league_stage(self, event_id, body):
         return self._req('POST', '/api/events/%d/stage' % int(event_id), body, auth=True)
 
+    def league_repairs(self, event_id, no, seconds):
+        """The repairs at the service park before stage `no` (0 = SS1), `seconds` of the game's repair time, paid from the
+        team's credits (a season with a team budget: server src/teambudget.js): {charged, budget}."""
+        return self._req('POST', '/api/events/%d/repairs' % int(event_id), {'no': int(no), 'seconds': int(seconds)},
+                         auth=True)
+
     # ---------------------------------------------------------------- live rallies (server src/liverallies.js)
 
     def live_rallies(self):

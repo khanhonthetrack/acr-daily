@@ -110,6 +110,50 @@ def tab_of(ev):
     return 'league' if kind == 'event' else kind
 
 
+def budget_refusal(ev):
+    """A league season's team budget (server src/teambudget.js budgetForApp: ev['budget']): why this car can't enter
+    (no team, or the team can't pay its entry), or None (no budget, already entered, or it can)."""
+    b = ev.get('budget')
+    if not isinstance(b, dict) or ev.get('entry') or b.get('canEnter', True):
+        return None
+    return _('%s: %s.') % (ev.get('name') or '', local(b.get('why') or 'your team has no credits left'))
+
+
+def budget_line(ev):
+    """'Team Red: 4,200 credits · entry 1,000 · repairs 50/min' for an event of a season with a team budget, or ''."""
+    b = ev.get('budget')
+    if not isinstance(b, dict):
+        return ''
+    team = (b.get('team') or {}).get('name')
+    parts = [(_('Team %s') % team if team else _('No team')) + ': ' + _('%s credits') % '{:,}'.format(int(b.get('balance') or 0))]
+    if b.get('fee') and not b.get('paid'):
+        parts.append(_('entry %s') % '{:,}'.format(int(b['fee'])))
+    parts.append(_('repairs %s/min') % '{:,}'.format(int(b['perMin'])) if b.get('perMin') else _('repairs free'))
+    return ' · '.join(parts)
+
+
+def service_minutes(ev):
+    """The minutes of repairs the team's credits buy at the next service park: None when repairs cost nothing (the
+    park's own time), else whole minutes (the entry's fee taken first while it isn't paid yet)."""
+    b = ev.get('budget')
+    if not isinstance(b, dict) or not b.get('perMin'):
+        return None
+    left = int(b.get('balance') or 0) - (0 if b.get('paid') or ev.get('entry') else int(b.get('fee') or 0))
+    return max(0, left // int(b['perMin']))
+
+
+def service_state(run, ev=None):
+    """(ingameapp.state 'service': the game mod's drive.lua service_tick) The service park before the stage the league
+    run is on: {'key': '<event>:<stage>', 'min': minutes or None}; None outside a budgeted season's event. ev: the event
+    as the last refresh has it (its budget newer than the run's copy)."""
+    if not run or run.get('over'):
+        return None
+    ev = ev or run['ev']
+    if not isinstance(ev.get('budget'), dict):
+        return None
+    return {'key': '%d:%d' % (ev['id'], run.get('no', 0)), 'min': service_minutes(ev)}
+
+
 def listed_order(ev):
     """Where an event is listed: a rally in progress first, then what can be driven now (1V1s and cup matches
     before league events: a driver waits on the other side), then the rest; each by closing time (the server's order)."""
@@ -542,8 +586,9 @@ class LeaguesUI:
                      'kicker': [(self._event_of(ev), COLOUR.get(ev.get('kind') or 'league') or c.ACC_TEXT)] +
                                ([(_('●  IN PROGRESS'), c.GOOD)] if status == 'running' else []),
                      'title': ev['name'],
-                     'lines': [(ev.get('car') or entry.get('car') or '', 'sub'), (txt, kind),
-                               (self._held_hint(ev) if status == 'running' else secret, 'muted')],
+                     'lines': [(ev.get('car') or entry.get('car') or '', 'sub'), (txt, kind)] +
+                              ([(budget_line(ev), 'bad' if budget_refusal(ev) else 'info')] if budget_line(ev) else []) +
+                              [(self._held_hint(ev) if status == 'running' else secret, 'muted')],
                      'below': [[picker], links]})
 
     # -------------------------------------------------------------- data
@@ -918,6 +963,10 @@ class LeaguesUI:
         car = (leagues.car_of(ev, entry.get('car')) if entry.get('car') else None) or self._league_car(ev)
         if not car:
             messagebox.showinfo('ACR Daily', _('Pick your car for %s first (a %s car).') % (ev['name'], ev.get('carClass') or ''))
+            return
+        why = budget_refusal(ev)
+        if why:                                           # a season's team budget: the team can't pay this car's entry
+            messagebox.showinfo('ACR Daily', why)
             return
         if ev.get('hidden') and not ev.get('revealed'):   # its set-up comes from the server now (server src/hidden.js)
             self._league_reveal(ev)
@@ -1693,6 +1742,8 @@ class LeaguesUI:
         if not ev.get('entry'):
             ev['entry'] = {'status': 'running', 'done': 0, 'totalMs': 0, 'car': run['car']['name'], 'reason': ''}
             self._league_send(dict({'kind': 'start', 'eventId': ev['id'], 'car': run['car']['name'], 'at': at}, **live))
+            if run.get('repairs'):                   # (SS1's service park, paid once the entry is there)
+                self._league_send(run.pop('repairs'))
         else:
             self._league_send(dict({'kind': 'begin', 'eventId': ev['id'], 'no': k, 'at': at}, **live))
         self.sub_l.configure(text=_('%s · SS%d of %d LIVE') % (ev['name'], k + 1, len(ev['stages'])))
@@ -2086,6 +2137,60 @@ class LeaguesUI:
             ev['entry'] = dict(ev.get('entry') or {'done': 0, 'totalMs': 0}, status='dnf', reason=reason)
         self._render_leagues()
 
+    def _budget_refused(self, eid, reason):
+        """The server took no entry: the team couldn't pay this car's (a team-mate took the last credits meanwhile)."""
+        run = self.league_run
+        if run and run['ev']['id'] == eid and not run.get('over'):
+            run['over'] = True
+            self.drive_target = 'daily'
+        ev = self._league_event(eid)
+        name = ev['name'] if ev else ''
+        if ev and (ev.get('entry') or {}).get('done', 0) == 0:
+            ev['entry'] = None                         # (none was made: the refresh says the same)
+        msg = _("%s: no entry, this stage doesn't count: %s.") % (name, local(reason))
+        self.sub_l.configure(text=msg)
+        self._notify(False, _('No entry'), msg)
+        self._render_leagues()
+
+    def _budget_now(self, eid, budget, charged):
+        """A service park's repairs paid: the team's credits as the server has them now."""
+        ev = self._league_event(eid)
+        if ev:
+            ev['budget'] = budget
+            self._render_leagues()
+        if charged:
+            waiting.note('%s: repairs %d credits, the team has %s left' % (ev['name'] if ev else eid, charged,
+                                                                          budget.get('balance')))
+
+    def league_service(self, rest):
+        """(ingameapp.event 'service', the game mod's drive.lua service_tick) '<event>:<stage> set <s> <own s>': the
+        team's repair time put on the park; '<event>:<stage> used <s> <penalty s> <how>': the park left, its repairs
+        paid from the team's credits (sent after the entry's start when the park was SS1's: the entry is made then)."""
+        parts = (rest or '').split()
+        if len(parts) < 3:
+            return
+        try:
+            eid, no = (int(x) for x in parts[0].split(':', 1))
+            seconds = int(parts[2]) + (int(parts[3]) if parts[1] == 'used' and len(parts) > 3 else 0)
+        except ValueError:
+            return
+        ev = self._league_event(eid)
+        if not ev or not isinstance(ev.get('budget'), dict):
+            return
+        if parts[1] == 'set':
+            waiting.note('%s: service park before SS%d, the team\'s repair time %d s (the park\'s own %s s)'
+                         % (ev['name'], no + 1, seconds, parts[3] if len(parts) > 3 else '?'))
+            return
+        if parts[1] != 'used' or seconds <= 0:
+            return
+        item = {'kind': 'repairs', 'eventId': eid, 'no': no, 'seconds': seconds}
+        run = self.league_run
+        if not ev.get('entry'):                      # (SS1's park: the entry is made as SS1 starts, _league_started)
+            if run and run['ev']['id'] == eid:
+                run['repairs'] = item
+            return
+        self._league_send(item)
+
     def _league_dnf_entry(self, ev, reason, no=None, damage=None, car_state=None):
         e = ev['entry'] = ev.get('entry') or {'done': 0, 'totalMs': 0}
         e['status'], e['reason'] = 'dnf', reason
@@ -2124,10 +2229,16 @@ class LeaguesUI:
                         r = self.api.league_stage(it['eventId'], {k: v for k, v in it.items() if k not in ('kind', 'eventId')})
                     elif it['kind'] == 'missed':
                         r = self.api.league_missed(it['eventId'], it['no'], it['reason'])
+                    elif it['kind'] == 'repairs':
+                        r = self.api.league_repairs(it['eventId'], it['no'], it['seconds'])
+                        if isinstance((r or {}).get('budget'), dict):
+                            _c().ui(self.root, self._budget_now, it['eventId'], r['budget'], r.get('charged') or 0)
                     else:
                         r = self.api.league_dnf(it['eventId'], it['no'], it['reason'], damage=it.get('damage'),
                                                 car_state=it.get('carState'))
-                    if it['kind'] in ('start', 'begin', 'missed') and (r or {}).get('status') == 'dnf':   # a stage started again
+                    if it['kind'] == 'start' and (r or {}).get('budget') is True:    # the team can't pay the entry
+                        _c().ui(self.root, self._budget_refused, it['eventId'], r.get('reason') or '')
+                    elif it['kind'] in ('start', 'begin', 'missed') and (r or {}).get('status') == 'dnf':   # a stage started again
                         _c().ui(self.root, self._league_server_dnf, it['eventId'], r.get('reason') or _('DNF'))
                     elif it['kind'] in ('start', 'begin') and isinstance((r or {}).get('slot'), dict):   # a ranked rally's start
                         _c().ui(self.root, self._lr_started, it['eventId'], r['slot'])
