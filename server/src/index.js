@@ -130,6 +130,7 @@ import { remixerPage } from './remixerpage.js';
 import { licencesApi } from './licences.js';
 import { careerApi, careerTick } from './career.js';
 import { licencesPage } from './licencespage.js';
+import { careerPage } from './careerpage.js';
 import { LICENCE_SHOTS } from './licenceshots.js';
 import { casualApi, casualPage, casualTick } from './casual.js';
 
@@ -1950,10 +1951,11 @@ async function route(req, env, ctx, L) {
       return new Response(Uint8Array.from(atob(LICENCE_SHOTS[k]), (c) => c.charCodeAt(0)),
         { headers: { 'Content-Type': 'image/webp', 'Cache-Control': 'public, max-age=604800' } });
     }
-    if (path === '/career' || path === '/career/licences') {   // CAREER > LICENCES (src/licences.js)
+    if (path === '/career' || path === '/career/licences') {   // CAREER (src/careerpage.js) and its LICENCES (src/licences.js)
       // (hidden for now, the user 7 Dec 2026: "its a hidden feature ... not reached from acrdaily.com page": no link to
       // it anywhere on the site, and kept out of search engines)
-      const r = html(inLang(L, () => licencesPage(env)));
+      const t0 = Date.now();
+      const r = html(inLang(L, () => (path === '/career' ? careerPage(env, t0, careerOn(env, t0)) : licencesPage(env))));
       r.headers.set('X-Robots-Tag', 'noindex, nofollow');
       return r;
     }

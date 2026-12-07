@@ -50,7 +50,7 @@ def worst(cond):
 class Career:
     def __init__(self, app):
         self.app = app
-        self.data = None             # GET /api/career (None: not in yet)
+        self.data = None             # GET /api/career (None: not in yet; {'closed': True}: CAREER not open yet)
         self.standings = {}          # champ -> GET /api/career/standings
         self.msg = ''                # the last action's word (an error, or what was done)
         self.ok = None               # True: done; False: the server said no; None: on its way
@@ -68,6 +68,9 @@ class Career:
         def go():
             try:
                 d = a.api.career()
+            except ApiError as e:
+                # (404: CAREER not open on the server yet, CAREER_FROM: said on the page instead of loading for ever)
+                d = {'closed': True} if e.code == 404 else None
             except Exception:
                 d = None
             finally:

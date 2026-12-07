@@ -141,6 +141,19 @@ class Pages(unittest.TestCase):
         node = self.draw(Ig(d, events=[ev]), 'hq')
         self.assertIn('comp.drive:%d' % ev['id'], json.dumps(node), 'DRIVE on HQ is the RALLIES card\'s own button')
 
+    def test_not_open_yet(self):
+        class Closed(Api):
+            configured = True
+
+            def career(self):
+                raise ApiError('CAREER is not open yet', code=404)
+        ig = Ig(None, api=Closed())
+        ig.app.career.refresh(force=True)
+        self.assertEqual(ig.app.career.data, {'closed': True})
+        node = ig_career.page(ig)
+        self.assertEqual(ingamekit.check(node), [])
+        self.assertTrue(any('CAREER opens soon' in w for w in texts(node)))
+
     def test_loading_and_no_career_object(self):
         ig = Ig(None)
         self.assertEqual(ingamekit.check(ig_career.page(ig)), [])

@@ -577,6 +577,9 @@ def page(ig, sub, subs):
     d = cr.data
     if not d:
         return col(tabs(tab_id(TAB, 'sub'), subs, sub, pad=[0, 0, 0, 14]), empty(_('Loading your career…')))
+    if d.get('closed'):
+        return col(tabs(tab_id(TAB, 'sub'), subs, sub, pad=[0, 0, 0, 14]),
+                   empty(_('CAREER opens soon. Meanwhile, the LICENCES are open: earn them now, for the tiers above Rookie.')))
     if not d.get('started'):
         return col(tabs(tab_id(TAB, 'sub'), subs, sub, pad=[0, 0, 0, 14]), _say(cr), start_page(ig, d, subs))
     m = ig.mem(TAB)

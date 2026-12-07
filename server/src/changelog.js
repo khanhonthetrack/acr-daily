@@ -75,10 +75,14 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
-    // CAREER > LICENCES (src/licences.js, client licences.py / ig_career.py): the five licences, Rookie's 15 tests.
-    version: '0.2.12', date: '2026-12-07', title: N_("CAREER: licences, from Rookie to World"), photo: 'remix',
+    // CAREER (src/career.js, client career.py / ig_careerpages.py) and its LICENCES (src/licences.js, ig_career.py).
+    version: '0.2.12', date: '2026-12-07', title: N_("CAREER: from Rookie to World, with your own money"), photo: 'remix',
     changes: [
-      NEW(N_("CAREER, a new tab at the top: LICENCES. Five licences, Rookie to World, 75 short tests that each teach one thing.")),
+      NEW(N_("CAREER, a new tab at the top: four seasons a year, a round every week in your championship, Rookie to World.")),
+      NEW(N_("Your own money: buy or rent a car, pay the entry, the crew, the insurance and every minute at the Service Park.")),
+      NEW(N_("The car keeps its damage from one rally to the next: mend it in the garage, or race it as it is.")),
+      NEW(N_("Sponsors with objectives, teams with a budget and a works car, weekly jobs. The top of each championship goes up a tier.")),
+      NEW(N_("LICENCES: 75 short tests that each teach one thing. A licence earned opens the tier above.")),
       NEW(N_("Braking, pace notes, hairpins, the Scandinavian flick, Group B, fog, night and snow: longer and harder in each licence.")),
       NEW(N_("A few tests start with the car already broken: a tired engine, a sick gearbox, a hot radiator. Bring it home fast.")),
       NEW(N_("Each stage is made on your PC by ACR Remixer from pace notes. Only one section is timed: its result shows as you leave it.")),

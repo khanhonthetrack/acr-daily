@@ -28,6 +28,9 @@ ${emblemSvg.toString()}`;
 
 const CSS = `<style>
 .car{max-width:1200px}
+.csub{display:flex;gap:0;border:1px solid #2b2b31;width:max-content;margin:0 0 14px}
+.csub a{padding:9px 18px;font:700 14px/1 'Barlow Condensed',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#a1a1aa;text-decoration:none;border-right:1px solid #2b2b31}
+.csub a:last-child{border-right:0}.csub a.on{background:#f4f4f5;color:#000}.csub a:hover:not(.on){background:#1c1c21;color:#f4f4f5}
 .lhero{position:relative;overflow:hidden;border:1px solid #2b2b31;background:#000;min-height:330px;display:grid;grid-template-columns:1fr 440px;gap:24px;
   padding:30px 30px 26px}
 @media(max-width:900px){.lhero{grid-template-columns:1fr}}
@@ -142,7 +145,7 @@ const HERO_ROAD = 'R5 L4 into R3 tightens 60 crest L5 R2 60 L1 long 100 R4 opens
 
 export function licencesPage(env) {
   return shell(t('Licences') + ' · ' + t('Career') + ' · ACR Daily', `${CSS}
-  <div class="car"><div class="lhero"><div class="bg"></div><div class="road">${mapSvg(HERO_ROAD, 760, 330, { faint: true, stroke: 9 })}</div>
+  <div class="car"><nav class="csub"><a href="/career">${t('Career')}</a><a class="on" href="/career/licences">${t('Licences')}</a></nav><div class="lhero"><div class="bg"></div><div class="road">${mapSvg(HERO_ROAD, 760, 330, { faint: true, stroke: 9 })}</div>
     <div class="txt"><div class="kick">${t('Career')}</div><h1>${t('Licences')}<span>${t('Rookie to World')}</span></h1>
     <p>${t('Learn rallying one skill at a time. Each licence is a set of short stages, each with its own car and conditions and one thing to learn. Gold on every test earns the licence and opens the next one.')}</p>
     <div class="steps"><div><b>5</b>${t('Licences')}</div><div><b>75</b>${t('Tests')}</div><div><b>5</b>${t('Countries')}</div><div><b>${t('Gold')}</b>${t('to pass')}</div></div>
