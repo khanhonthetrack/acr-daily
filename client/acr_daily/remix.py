@@ -50,6 +50,11 @@ OFFSET_RE = re.compile(r'placed at offset \(([-\d.]+), ([-\d.]+), ([-\d.]+)\) m'
 PROGRESS_RE = re.compile(r'^@progress ([\d.]+) (.*)$')
 NO_WINDOW = 0x08000000 if os.name == 'nt' else 0
 KEEP = 3                                  # remixed stages kept in the game at most (plus what's being set up)
+# A licence test's stages (SGN...: roads written as pace notes, licences.py) are kept apart: up to a licence's fifteen
+# (BUILD ALL puts a whole licence in at once, so its tests are driven with no restart in between), never pushing out
+# REMIX's stages, nor pushed out by them.
+LC_KEEP = 15
+LC_PREFIX = 'SGN'
 
 
 class RemixError(Exception):
@@ -320,7 +325,7 @@ def mark_installed(name, when=None):
     _put(st)
 
 
-def install(name, game, cmd, keep=()):
+def install(name, game, cmd, keep=(), relist_after=True):
     """The made stage into the game (the game closed), with the remixer's own install; the stages this app put there
     before (an earlier day's) taken out, all but `keep`; then ACR DAILY's one list for every set made again. Raises
     RemixError."""
@@ -335,7 +340,7 @@ def install(name, game, cmd, keep=()):
     # is ~1 GB, and taken out its build goes too)
     at = st.get('at') or {}
     older = sorted((x for x in st['installed'] if x != name and x not in keep), key=lambda x: at.get(x, 0), reverse=True)
-    gone = older[KEEP - 1:] if KEEP > 1 else older
+    gone = _gone(name, older)
     for old in gone:
         try:
             _run(cmd, ['uninstall', '--stage', old, '--paks', paks(game)])
@@ -351,7 +356,18 @@ def install(name, game, cmd, keep=()):
     st['at'] = {k: v for k, v in (st.get('at') or {}).items() if k in st['installed']}
     st['at'][name] = time.time()
     _put(st)
-    relist(game)
+    if relist_after:
+        relist(game)
+
+
+def _gone(name, older):
+    """The stages to take out as `name` goes in: past KEEP of REMIX's, past LC_KEEP of the licences' (each kind
+    counted on its own, `name` counted with its own kind). older: newest first."""
+    lc = str(name).startswith(LC_PREFIX)
+    lcs = [x for x in older if x.startswith(LC_PREFIX)]
+    rest = [x for x in older if not x.startswith(LC_PREFIX)]
+    lim_rest, lim_lc = KEEP - (0 if lc else 1), LC_KEEP - (1 if lc else 0)
+    return rest[max(lim_rest, 0):] + lcs[max(lim_lc, 0):]
 
 
 def remove(game, cmd, name=None):

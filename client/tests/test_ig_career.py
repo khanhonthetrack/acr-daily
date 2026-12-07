@@ -124,6 +124,46 @@ class Career(unittest.TestCase):
         self.assertIn('SENDING', lc.finished_view(t, None, True)[1])
         self.assertEqual(lc.finished_view(t, 'SENT · GOLD', True), (15000, 'SENT · GOLD'))
 
+    def test_build_all_makes_every_stage_then_puts_them_in_at_once(self):
+        # (the user, 7 Dec 2026: "add a button to build all stages ... press a button and go afk")
+        from acr_daily import saveslot
+        made, put, routes, drove = set(), [], [], []
+        api = NS(configured=True, licences_route=lambda test, pts, length, sec: routes.append(test), licences=lambda: DATA)
+        app = NS(api=api, root=NS(after=lambda ms, fn, *a: fn(*a)), sub_l=NS(configure=lambda **k: None))
+        lc = licences.Licences(app)
+        lc.data = DATA
+        lc._at = 1e18
+        lc.drive = drove.append
+        with mock.patch.object(licences, '_game', return_value='G'), \
+                mock.patch.object(remix, 'fetch', return_value=['rx']), \
+                mock.patch.object(remix, 'build', side_effect=lambda rx, g, c, p: made.add(rx['name'])), \
+                mock.patch.object(remix, 'built', side_effect=lambda n: n in made), \
+                mock.patch.object(remix, 'route', return_value=([[0, 0]] * 20, 1500.0)), \
+                mock.patch.object(remix, 'section', return_value=[400, 780]), \
+                mock.patch.object(remix, 'installed', return_value=False), \
+                mock.patch.object(remix, 'install', side_effect=lambda n, g, c, keep=(), relist_after=True: put.append((n, relist_after))), \
+                mock.patch.object(remix, 'relist'), \
+                mock.patch.object(saveslot, 'game_running', return_value=False), \
+                mock.patch('threading.Thread', side_effect=lambda target, args=(), daemon=None: NS(start=lambda: target(*args))):
+            ig = Ig()
+            ig.app = NS(s={}, licences=lc)
+            ig_career.click(ig, 'buildall', 'rookie')
+            self.assertEqual(ig.asked[2], 'BUILD ALL')
+            ig.asked[3]()
+        self.assertEqual(len(made), 1, 'the two tests share one stage name here: made once')
+        self.assertEqual(routes, ['rookie-01', 'rookie-02'])
+        self.assertEqual([p[1] for p in put], [False], 'into the game together, the list made once after')
+        self.assertTrue(lc.batch['done'])
+        self.assertIn('ready in the game', lc.batch_status())
+        self.assertEqual(drove, ['rookie-01'], 'then the game on the first test without gold (01 has bronze only)')
+
+    def test_licence_stages_kept_apart_from_remixs(self):
+        older = ['SGN1A', 'SG2B', 'SGN3C', 'SG4D', 'SG5E']
+        self.assertEqual(remix._gone('SG9Z', older), ['SG5E'], "REMIX's: three kept; the licences' not counted")
+        self.assertEqual(remix._gone('SGN9Z', older), [], "a licence's: up to fifteen, REMIX's untouched")
+        many = ['SGN%02d' % i for i in range(20)]
+        self.assertEqual(remix._gone('SGN99', many), many[14:])
+
     def test_the_remixer_builds_a_road_from_notes(self):
         self.assertEqual(remix.build_args({'level': 'WalesS4HafrenSouth', 'notes': '100  R1 80 L1'}),
                          ['build', '--level', 'WalesS4HafrenSouth', '--pacenotes', '100 R1 80 L1'])

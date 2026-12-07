@@ -72,6 +72,11 @@ def verdict(ch, ms, resets=0):
     return head, line, bool(up or (pb and med))
 
 
+def LC_REMIXER(tests):
+    """The remixer version the tests are made with (the server's LC.remixer, in each test's remix)."""
+    return next((t['remix']['version'] for t in tests if t.get('remix')), '0.4.5')
+
+
 def is_lc(cid):
     return str(cid or '').startswith('lc:')
 
@@ -95,6 +100,7 @@ class Licences:
         self.last = {}               # test id -> my last run's words ('GOLD · P3 OF 12', 'NEW BEST'...)
         self._at = -1e9
         self._busy = False
+        self.batch = None            # BUILD ALL: {'lic', 'tests', 'i', 'n', 'code', 'f', 'failed', 'stop', 'done'}
 
     # ---- the licences
     def refresh(self, force=False):
@@ -144,7 +150,141 @@ class Licences:
         return next((t for t in self.tests() if t.get('test') == test), None)
 
     def busy(self):
-        return self.phase in ('fetching', 'building', 'installing')
+        return self.phase in ('fetching', 'building', 'installing') or self.batching()
+
+    def batching(self):
+        return bool(self.batch) and not self.batch.get('done')
+
+    def built(self, test):
+        """Is the test's stage made on this PC already?"""
+        from . import remix
+        t = self.test_of(test)
+        return bool(t and remix.built(t['remix']['name']))
+
+    def built_count(self, lic):
+        from . import remix
+        tests = next((x.get('tests') or [] for x in (self.data or {}).get('licences') or [] if x['id'] == lic), [])
+        return sum(1 for t in tests if remix.built(t['remix']['name'])), len(tests)
+
+    # ---- BUILD ALL (the user, 7 Dec 2026: "add a button to build all stages ... just press a button and go afk")
+    def build_all(self, lic):
+        """Every test's stage of a licence made on this PC, one after another (the game may run meanwhile), then all of
+        them put into the game in one go (closed for it once) and the game started on the first test without gold:
+        after that, every test of the licence is driven with no restart in between."""
+        if self.busy():
+            return
+        tests = next((x.get('tests') or [] for x in (self.data or {}).get('licences') or [] if x['id'] == lic), [])
+        if not tests:
+            return
+        game = _game()
+        if not game:
+            self.msg, self.phase = _("Assetto Corsa Rally wasn't found on this PC."), 'failed'
+            return
+        self.batch = {'lic': lic, 'tests': [dict(t) for t in tests], 'i': 0, 'n': len(tests), 'code': '', 'f': 0.0,
+                      'failed': [], 'stop': False, 'done': False, 'installing': False}
+        self.phase, self.msg = 'idle', ''
+        threading.Thread(target=self._batch, args=(game,), daemon=True).start()
+
+    def stop_all(self):
+        if self.batching():
+            self.batch['stop'] = True
+
+    def batch_status(self):
+        """BUILD ALL's line: where it is, or how it ended ('' when there's none)."""
+        b = self.batch
+        if not b:
+            return ''
+        if b.get('done'):
+            return b.get('said') or ''
+        if b.get('installing'):
+            return _('Putting %d stages into the game...') % b['n']
+        if b.get('stop'):
+            return _('Stopping after this stage...')
+        return _('Building %d of %d · %s · %d%%') % (b['i'] + 1, b['n'], b['code'], round(b['f'] * 100))
+
+    def _batch(self, game):
+        """(a thread) The licence's stages made, one by one; their routes sent; then into the game."""
+        from . import remix
+        a, b = self.app, self.batch
+        try:
+            cmd = remix.fetch(LC_REMIXER(b['tests']), lambda f, w: b.update(f=f * 0.1, code=_('ACR Remixer')))
+        except remix.RemixError as e:
+            a.root.after(0, self._batch_end, _("ACR Remixer couldn't be fetched: %s") % e.detail)
+            return
+        for i, t in enumerate(b['tests']):
+            if b['stop']:
+                break
+            b.update(i=i, code=t.get('code') or '', f=0.0)
+            rx = t['remix']
+            try:
+                remix.build(rx, game, cmd, lambda f, w: b.update(f=f))
+                pts, length = remix.route(rx['name'])
+                sec = remix.section(rx['name'])
+            except remix.RemixError as e:
+                b['failed'].append('%s (%s)' % (t.get('code'), e.detail))
+                continue
+            try:
+                a.api.licences_route(t['test'], pts, round(length), sec)
+            except Exception:
+                pass
+        self._at = -1e9
+        made = [t for t in b['tests'] if remix.built(t['remix']['name'])]
+        if not made:
+            a.root.after(0, self._batch_end, _('No stage could be made: %s') % '; '.join(b['failed']))
+            return
+        a.root.after(0, self._batch_install, game, cmd, made)
+
+    def _batch_install(self, game, cmd, made):
+        """All the made stages into the game at once (closed for it, if it runs), then the game on the first test
+        without gold."""
+        from . import remix, saveslot
+        a, b = self.app, self.batch
+        b['installing'] = True
+        names = list(dict.fromkeys(t['remix']['name'] for t in made))
+
+        def put_in():
+            def go():
+                try:
+                    for n in names:
+                        if remix.installed(game, n):
+                            remix.mark_installed(n)
+                        else:
+                            remix.install(n, game, cmd, keep=names, relist_after=False)
+                    remix.relist(game)
+                except remix.RemixError as e:
+                    a.root.after(0, self._batch_end, _("The stages couldn't be put into the game: %s") % e.detail)
+                    return
+                a.root.after(0, self._batch_end, None)
+            threading.Thread(target=go, daemon=True).start()
+        if saveslot.game_running():
+            a._close_game_then(NAME, put_in)
+        else:
+            put_in()
+
+    def _batch_end(self, error):
+        b = self.batch
+        b['done'], b['installing'] = True, False
+        from . import remix
+        n = sum(1 for t in b['tests'] if remix.built(t['remix']['name']))
+        if error:
+            b['said'] = error
+        else:
+            b['said'] = _('%d of %d stages ready in the game: no more restarts for this licence.') % (n, b['n'])
+            if b['failed']:
+                b['said'] += ' ' + _('Not made: %s.') % ', '.join(b['failed'])
+        try:
+            self.app.sub_l.configure(text=b['said'])
+        except Exception:
+            pass
+        self.refresh(force=True)
+        if error:
+            return
+        # (the game on the first test without gold of the licence: as DRIVE on it)
+        mine = {t['test']: t for t in self.tests()}
+        nxt = next((t for t in b['tests'] if (mine.get(t['test'], t).get('me') or {}).get('medal') != 'gold'
+                    and self.built(t['test'])), None)
+        if nxt is not None:
+            self.drive(nxt['test'])
 
     def status(self):
         if self.phase in ('fetching', 'building'):
@@ -221,7 +361,7 @@ class Licences:
             def go():
                 try:
                     if not remix.installed(game, rx['name']):
-                        remix.install(rx['name'], game, cmd)
+                        remix.install(rx['name'], game, cmd, keep=self._lc_installed(game))
                     else:
                         remix.relist(game)
                         remix.mark_installed(rx['name'])
@@ -239,6 +379,14 @@ class Licences:
             a._close_game_then(NAME, put_in)
         else:
             put_in()
+
+    def _lc_installed(self, game):
+        """This licence's other stages in the game already (kept when one more goes in: no restart between them)."""
+        from . import remix
+        lic = (self.ch or {}).get('licence')
+        names = [t['remix']['name'] for l in (self.data or {}).get('licences') or [] if l['id'] == lic
+                 for t in l.get('tests') or []]
+        return [n for n in names if remix.installed(game, n)]
 
     def _hold(self):
         """The test's stage in the app's tt, under LC_SLOT, judged as a time trial stage's."""

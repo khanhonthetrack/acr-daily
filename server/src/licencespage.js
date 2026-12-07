@@ -96,11 +96,11 @@ export function licencesPage(env) {
     var inn=el('div','in');
     if(PANE==='board'){add(inn,tg);
       var bb=el('div');bb.style.marginTop='16px';inn.appendChild(bb);board(o,bb)}
-    else add(inn,el('div','k',${tq('Objective')}),el('div','ob',o.objective),el('p','le',o.learn),
+    else add(inn,el('div','ob',o.objective),el('p','le',o.learn),
       add(el('div','stats'),stat(${tq('Car')},o.car),stat(${tq('Conditions')},[o.weatherLabel,o.timeLabel].filter(Boolean).join(', ')),stat(${tq('Stage')},TD(o.rally)+' · '+o.stageName),stat(${tq('Timed section')},timed)),
       el('div','nt',${tq('PACE NOTES')}+'  '+o.notes),tg,
       el('div','note',(me.runs?F(${tq('{0} runs')},me.runs)+' · ':'')+F(${tq('{0} drivers')},o.drivers)+' · '+${tq('Only the section after the run-up is timed; a run with a respawn does not count. Gold on every test earns the licence. Driven in the app: CAREER › LICENCES.')}));
-    var tb=el('div','stabs');[['desc',${tq('Description')}],['board',${tq('Leaderboard')}]].forEach(function(p){var x=el('button',PANE===p[0]?'on':'',p[1]);
+    var tb=el('div','stabs');[['desc',${tq('Objective')}],['board',${tq('Leaderboard')}]].forEach(function(p){var x=el('button',PANE===p[0]?'on':'',p[1]);
       x.onclick=function(){PANE=p[0];body()};tb.appendChild(x)});
     add(c,top,tb,inn);return c}
   function body(){var p=$('body');p.innerHTML='';var l=D.licences.filter(function(x){return x.id===SEL})[0];if(!l)return;
