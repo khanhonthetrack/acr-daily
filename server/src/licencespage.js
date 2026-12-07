@@ -109,6 +109,8 @@ const CSS = `<style>
 .sheet .no{display:inline-block;background:#f4f4f5;color:#000;font:700 26px/1 'Barlow Condensed',sans-serif;padding:4px 10px;margin-right:12px}
 .sheet .fo{font:600 14px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#d4d4d8}
 .sheet h2{margin:12px 0 0;font:700 42px/1 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.brk{background:#E30613;color:#fff;padding:9px 20px;font:700 14px/1.2 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;display:flex;gap:16px;flex-wrap:wrap}
+.tile .bk{position:absolute;right:8px;top:8px;background:#E30613;color:#fff;padding:3px 6px;font:700 11px/1 'Barlow Condensed',sans-serif;letter-spacing:.1em;z-index:1}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:14px}
 .chips span{border:1px solid #2b2b31;padding:5px 8px;font:600 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#d4d4d8}
 .map{position:relative;height:210px;border-bottom:1px solid #2b2b31;background:
@@ -199,7 +201,9 @@ export function licencesPage(env) {
       el('p','note',(me.runs?F(${tq('{0} runs')},me.runs)+' · ':'')+F(${tq('{0} drivers')},o.drivers)+' · '+${tq('Only the section after the run-up is timed; a run with a respawn does not count. Gold on every test earns the licence.')}));
     var tb=el('div','stabs');[['desc',${tq('Objective')}],['board',${tq('Leaderboard')}]].forEach(function(p){var x=el('button',PANE===p[0]?'on':'',p[1]);
       x.onclick=function(){PANE=p[0];body()};tb.appendChild(x)});
-    add(c,top,map,tb,inn);return c}
+    var brk=null;if(o.damage){brk=el('div','brk');var PART={engine:${tq('Engine')},gearbox:${tq('Gearbox')},radiator:${tq('Radiator')}};
+      add(brk,el('b',null,${tq('The car starts broken')}),el('span',null,Object.keys(o.damage).sort().map(function(k){return (PART[k.toLowerCase()]||k)+' '+Math.round(o.damage[k])+' %'}).join(' · ')))}
+    add(c,top,map);if(brk)c.appendChild(brk);add(c,tb,inn);return c}
   function body(){var p=$('body');p.innerHTML='';var l=D.licences.filter(function(x){return x.id===SEL})[0];if(!l)return;
     add(p,el('p','labout',l.about));
     add(p,el('div','lprog',l.earned?${tq('Earned · gold on every test')}:F(${tq('{0} of {1} gold')},l.golds,l.total)+(l.open?'':' · '+${tq('opens once the licence before it is earned')})));
@@ -207,7 +211,7 @@ export function licencesPage(env) {
     var g=el('div','grid'),rallies=[];l.tests.forEach(function(t){if(rallies.indexOf(t.rally)<0)rallies.push(t.rally)});
     rallies.forEach(function(r){var cc=el('div','gcol');add(cc,el('h4',null,TD(r)));l.tests.filter(function(t){return t.rally===r}).forEach(function(t){
       var x=el('button','tile'+(t.test===pick?' on':''));var ln=el('div','ln');ln.appendChild(html(mapSvg(t.notes,104,96,{faint:true,stroke:3,color:t.test===pick?'#000':'#fff'})));
-      add(x,ln,el('b',null,pad2(t.no)),el('span',null,t.title),slots(t.me&&t.me.medal));
+      add(x,ln,el('b',null,pad2(t.no)),el('span',null,t.title),slots(t.me&&t.me.medal));if(t.damage)x.appendChild(el('i','bk',${tq('Broken')}));
       x.onclick=function(){PICK[l.id]=t.test;body()};cc.appendChild(x)});g.appendChild(cc)});
     var w=el('div','lwrap');add(w,g,sheet(l.tests.filter(function(t){return t.test===pick})[0]));p.appendChild(w)}
   account().then(function(){return api('/api/licences')}).then(function(j){D=j;SEL=(j.licences.filter(function(l){return l.open&&!l.earned})[0]||j.licences[0]).id;tabs();card();body()})

@@ -20,7 +20,7 @@ from . import licencemap, photos
 from .i18n import _
 from .ingamekit import (ACC, ACC_TEXT, banner, BG, img, FG2, GOOD, LINE2, MUTED, PAGE_W, PANEL, PANEL2, SOFT, WHITE, board, box, btn, chip, col,
                         conditions, empty, kicker, picture, primary, row, size, sp, stack, tab_id, tabs, txt)
-from .licences import _fmt, medal_name
+from .licences import _fmt, damage_words, medal_name
 
 TAB = 'career'
 SUBS = (('licences', _('LICENCES')),)
@@ -100,6 +100,8 @@ def _tile(t, on, open_, ready=False):
     me = t.get('me') or {}
     fg = BG if on else (WHITE if open_ else MUTED)
     mark = txt(_('READY'), 12, 'bold', GOOD if not on else '1E7A36', sp=80) if ready else sp(1)
+    if t.get('damage'):                          # (its car starts broken)
+        mark = col(box(txt(_('BROKEN'), 12, 'bold', WHITE, sp=80), bg=ACC, p=[6, 2, 6, 2]), mark, al='r')
     inner = col(row(txt('%02d' % (t.get('no') or 0), 40, 'bold', fg), sp(fill=1), mark, va='t'),
                 txt((t.get('title') or '').upper(), 13, 'bold', '3F3F46' if on else FG2, sp=40, wrap=True),
                 sp(h=1, fill=1),
@@ -297,6 +299,10 @@ def _detail(ig, t, open_):
                 for k, label in (('desc', _('OBJECTIVE')), ('board', _('LEADERBOARD')))])
     action = row(drive, sp(16), txt(status or last, 17, 'semi', WHITE if status else SOFT, fill=1, wrap=True), va='c',
                  pad=[0, 16, 0, 0])
+    if t.get('damage'):                          # (its car starts broken: said before anything else)
+        the_map = col(the_map, box(row(txt(_('THE CAR STARTS BROKEN'), 16, 'bold', WHITE, sp=120),
+                                       txt(damage_words(t['damage']), 16, 'bold', WHITE, sp=60, pad=[18, 0, 0, 0], fill=1, wrap=True),
+                                       va='c'), bg=ACC, p=[22, 10, 22, 10]))
     if pane == 'board':
         b = lc.board(t['test']) if lc is not None else None
         sheet = board(b, a.s.get('steamId'), rows=10, title=_('Leaderboard'), sid='career:board')

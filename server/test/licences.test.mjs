@@ -148,3 +148,20 @@ test('Rookie earned with gold on all fifteen (bronze is not a pass); Club opens 
   l = (await w.call('GET', '/api/licences', { who: 3 })).data.licences;
   assert.deepEqual([l[0].earned, l[0].gold, l[0].passed, l[1].open, l[2].open], [true, true, 15, true, false]);
 });
+
+test('a few tests start with the car already broken: parts the game knows, a slower gold, sent to the app', () => {
+  const all = LICENCES.flatMap((l) => l.tests.map((t) => [l, t]));
+  const broken = all.filter(([, t]) => t.damage);
+  assert.deepEqual(broken.map(([l, t]) => `${l.id}-${t.n}`), ['club-5', 'national-7', 'continental-5', 'world-9']);
+  for (const [l, t] of broken) {
+    for (const [k, v] of Object.entries(t.damage)) {
+      assert.ok(['Engine', 'GearBox', 'Radiator'].includes(k), k);
+      assert.ok(v > 0 && v < 100, `${k} ${v}`);
+    }
+    assert.match(t.focus, /broken car/);
+    assert.ok(t.objective.includes('before you start'), t.title);
+    const o = testOf(`${l.id}-${String(t.n).padStart(2, '0')}`);
+    assert.deepEqual(o.test.damage, t.damage);
+  }
+  assert.equal(all.filter(([l]) => l.id === 'rookie').some(([, t]) => t.damage), false, 'Rookie: always a whole car');
+});

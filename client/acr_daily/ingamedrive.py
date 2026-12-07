@@ -46,6 +46,33 @@ def pending_tyres(car_id, first_stage, tyres, path=None):
     return line
 
 
+START_DAMAGE_FILE = 'ingame-startdamage.txt'   # a car that starts broken (drive.lua pending_damage)
+
+
+def pending_damage(car_id, first_stage, parts, path=None):
+    """A stage that starts with the car already broken (CAREER > LICENCES: parts {part: life points 0-100}), for the
+    mod to put on on its start line each time the game starts that rally (its car, its first stage) from the save or
+    its menus: "ACRDAMAGE 1 <at> <car> <first stage> <part>=<life points> ...". None: the file goes (every other
+    stage starts with a whole car)."""
+    import os
+    from . import settings
+    p = path or os.path.join(settings.DIR, START_DAMAGE_FILE)
+    rows = {str(k): max(0.0, min(100.0, float(v))) for k, v in (parts or {}).items()
+            if str(k).replace('_', '').isalnum() and isinstance(v, (int, float)) and not isinstance(v, bool)}
+    if not rows or not str(car_id or '').replace('_', '').isalnum() or not str(first_stage or '').replace('_', '').isalnum():
+        try:
+            os.remove(p)
+        except OSError:
+            pass
+        return None
+    line = 'ACRDAMAGE 1 %d %s %s %s' % (int(time.time()), car_id, first_stage,
+                                        ' '.join('%s=%g' % (k, v) for k, v in sorted(rows.items())))
+    with open(p + '.tmp', 'w', encoding='ascii') as f:
+        f.write(line)
+    os.replace(p + '.tmp', p)
+    return line
+
+
 def weather_arrive(length_m):
     """When a stage's dynamic weather should have turned (seconds into the run): 40 % of the way at 72 km/h on average,
     between 1 and 6 minutes; 2 minutes for a stage of no known length."""

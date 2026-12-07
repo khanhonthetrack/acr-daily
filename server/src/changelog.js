@@ -80,6 +80,7 @@ export const CHANGELOG = [
     changes: [
       NEW(N_("CAREER, a new tab at the top: LICENCES. Five licences, Rookie to World, 75 short tests that each teach one thing.")),
       NEW(N_("Braking, pace notes, hairpins, the Scandinavian flick, Group B, fog, night and snow: longer and harder in each licence.")),
+      NEW(N_("A few tests start with the car already broken: a tired engine, a sick gearbox, a hot radiator. Bring it home fast.")),
       NEW(N_("Each stage is made on your PC by ACR Remixer from pace notes. Only one section is timed: its result shows as you leave it.")),
       NOTE(N_("Gold on every test earns the licence and opens the next one. Every test has its own leaderboard.")),
     ],

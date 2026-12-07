@@ -205,3 +205,43 @@ class Pictures(unittest.TestCase):
             e = licencemap.emblem(tier, 52)
             with licencemap.Image.open(e) as im:
                 self.assertEqual(im.size, (52, 52))
+
+
+class BrokenCar(unittest.TestCase):
+    """A few tests start with the car already broken (the user, 7 Dec 2026): the damage said on the page, and kept for the
+    mod (ingame-startdamage.txt, drive.lua pending_damage) for every start of that rally; any other stage: none."""
+
+    def setUp(self):
+        self.p = mock.patch.object(settings, 'DIR', tempfile.mkdtemp())
+        self.p.start()
+        self.addCleanup(self.p.stop)
+
+    def test_words(self):
+        self.assertEqual(licences.damage_words({'Radiator': 45, 'Engine': 55.4, 'GearBox': 50}),
+                         'ENGINE 55 % · GEARBOX 50 % · RADIATOR 45 %')
+        self.assertEqual(licences.damage_words(None), '')
+
+    def test_the_file_for_the_mod(self):
+        import os
+        from acr_daily import ingamedrive, ttui
+        p = os.path.join(settings.DIR, ingamedrive.START_DAMAGE_FILE)
+        with mock.patch('time.time', return_value=1765100000):
+            line = ingamedrive.pending_damage('Fiat131Abarth', 'SGNAA0375C8Saverne', {'Engine': 55, 'GearBox': 140, 'x y': 3})
+        self.assertEqual(line, 'ACRDAMAGE 1 1765100000 Fiat131Abarth SGNAA0375C8Saverne Engine=55 GearBox=100')
+        with open(p, encoding='ascii') as f:
+            self.assertEqual(f.read(), line)
+        # DRIVE on a stage whose car is whole: the file goes
+        ttui.TimeTrialUI._tt_start_damage(None, {'carId': 'Fiat131Abarth', 'stageId': 'SGNFFFFFFFFSaverne', 'damage': None})
+        self.assertFalse(os.path.exists(p))
+
+    def test_the_page_says_so(self):
+        t = test(2)
+        t['damage'] = {'Engine': 55}
+        data = {'licences': [dict(DATA['licences'][0], tests=[test(1, 'bronze'), t])], 'remixer': '0.4.5'}
+        ig = Ig()
+        ig.app.licences.data = data
+        ig.mem('career')['test'] = 'rookie-02'
+        words = str(ig_career.page(ig))
+        self.assertIn('THE CAR STARTS BROKEN', words)
+        self.assertIn('ENGINE 55 %', words)
+        self.assertIn('BROKEN', words)

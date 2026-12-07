@@ -61,6 +61,12 @@ export const MEDALS = ['gold', 'silver', 'bronze'];
  *  title, focus (the one thing it teaches), objective (what to do, briefly), learn (why, and how). */
 const T = (n, level, car, weather, time, notes, gold, m, title, focus, objective, learn) =>
   ({ n, level, car, weather, time, notes, gold, m, title, focus, objective, learn });
+// A test that starts with the car already broken (the user, 7 Dec 2026: "in some challenges (just a few), the car is
+// already broken? To practice this aspect as well"): damage = {part: life points 0-100, the rest 100}, put on the car on
+// the start line by the mod as it does for an event's car carried over (drive.lua restore_damage). Only the part names
+// the game was seen to use (docs/replays.md: Engine, GearBox, Radiator). Its gold is set slower than the same road with
+// a healthy car (an estimate: to be checked against real runs).
+const broken = (t, damage) => ({ ...t, damage });
 
 const ROOKIE = [
   // Wales: gravel in the forest
@@ -150,10 +156,11 @@ const CLUB = [
     N_("Flat over the top"), N_("Crests at speed"),
     N_("Three fast corners, the first two each with a crest after it. Stay flat and land straight."),
     N_("At club pace the crests come quicker. Finish the steering before the top, keep the throttle steady (a lift in the air pitches the nose down) and land with the wheels pointing down the road. Then, and only then, turn.")),
-  T(5, 'GreeceS4Loutraki', 'Lancia Fulvia Coupe HF', 'Clear', 'afternoon', 'L4 into R4 into L5 into R4 into L4 80', 29900, 738,
-    N_("Carry the speed"), N_("Momentum"),
-    N_("Five corners into each other in the Fulvia. With so little power, never scrub speed you can keep."),
-    N_("A slow car can't win speed back on a straight, so it has to keep it through the corners. Wide entries, gentle steering, no sliding, no braking where a lift will do. Every bit of speed lost in the first corner is lost for the whole sequence.")),
+  broken(T(5, 'GreeceS4Loutraki', 'Lancia Fulvia Coupe HF', 'Clear', 'afternoon', 'L4 into R4 into L5 into R4 into L4 80', 31400, 738,
+    N_("A tired engine"), N_("Driving a broken car: the engine"),
+    N_("The Fulvia's engine is hurt before you start: it has little power left. Five corners into each other: never scrub speed you can keep."),
+    N_("With a damaged engine the car can't win speed back on a straight, so it has to keep it through the corners. Wide entries, gentle steering, no sliding, no braking where a lift will do. Hold each gear a little longer and don't ask the engine for more than it has.")),
+    { Engine: 55 }),
   T(6, 'GreeceS4Loutraki', 'Fiat 124 Abarth', 'LightCloud', 'morning', '160 R4 long 40 L3 tightens 80', 23600, 546,
     N_("Lift to turn"), N_("Lift-off oversteer"),
     N_("A long 4, then a 3 that tightens. Lift off the throttle to tuck the nose in."),
@@ -227,10 +234,11 @@ const NATIONAL = [
     N_("Three crests over corners. You cannot see the road behind them: commit on the notes."),
     N_("A crest hides the corner behind it. Your co-driver has told you which way it goes: place the car on the right side of the road before the top, so it lands pointing into the corner.")),
   // Alsace: tarmac, vineyards and villages
-  T(7, 'AlsaceS2Munster', 'Peugeot 306 Maxi', 'Clear', 'midday', 'L3 into R3 into L4 into R2 60 L4 80 R3 80', 29900, 764,
-    N_("Tarmac rhythm"), N_("Rhythm at pace"),
-    N_("Six tarmac corners at kit car pace. One smooth flow from the first to the last."),
-    N_("On tarmac every corner has one right line. In a sequence, the line of each depends on the next. Brake straight, release smoothly, and roll the car from one corner into the next.")),
+  broken(T(7, 'AlsaceS2Munster', 'Peugeot 306 Maxi', 'Clear', 'midday', 'L3 into R3 into L4 into R2 60 L4 80 R3 80', 31100, 764,
+    N_("A sick gearbox"), N_("Driving a broken car: the gearbox"),
+    N_("The 306's gearbox is damaged before you start. Six tarmac corners: change gear as little as you can and keep the flow."),
+    N_("A damaged gearbox is slow to shift and can miss a gear. Pick one gear for a group of corners and stay in it, use the engine's range instead of the lever, and shift calmly when you must, never mid-corner. A smooth line costs fewer changes than a busy one.")),
+    { GearBox: 40 }),
   T(8, 'AlsaceS4Saverne', 'Subaru Impreza S3', 'LightRain', 'afternoon', 'R4 L3 60 R2 tightens 60 L4 60 R5 80', 33800, 890,
     N_("Grip in the wet"), N_("Finding the grip"),
     N_("Five corners on wet tarmac. Find the grip and stay on it."),
@@ -286,10 +294,11 @@ const CONTINENTAL = [
     N_("Rear drive at full power"), N_("The 037"),
     N_("Seven corners in the Lancia 037 on rough gravel. Rear-wheel drive, Group B power."),
     N_("The 037 was the last rear-wheel-drive car to win the world title. It needs a gentle right foot: let the rear slide a little to point the car, then drive straight. Too much angle and the car stops going forward.")),
-  T(5, 'GreeceS4Loutraki', 'Citroen Xsara WRC', 'Clear', 'afternoon', '260 R2 80 L5 R4 60 L3 80 R5 L5 crest R4 100', 57200, 1650,
-    N_("Braking from top speed"), N_("Big stops"),
-    N_("A long straight into a 2, then fast corners in the Xsara WRC. Find the braking point."),
-    N_("From 200 km/h a car needs far more distance to stop than from 120. Pick a mark, brake hard and straight, and do not turn until the speed is right. A modern WRC car stops well: brake later each run until you overshoot.")),
+  broken(T(5, 'GreeceS4Loutraki', 'Citroen Xsara WRC', 'Clear', 'afternoon', '260 R2 80 L5 R4 60 L3 80 R5 L5 crest R4 100', 60100, 1650,
+    N_("Running hot"), N_("Driving a broken car: the radiator"),
+    N_("The Xsara's radiator is damaged before you start, in the Greek heat. A long straight into a 2, then fast corners: get it to the end."),
+    N_("A broken radiator lets the engine run hot, and a hot engine loses power. The longer you hold it at the top of the revs, the worse it gets. Shift a little earlier, lift where it costs nothing, and save the engine for the parts of the road where power matters.")),
+    { Radiator: 30 }),
   T(6, 'GreeceS3Elatia', 'Lancia Delta S4 Evo2 Italtecnica', 'LightCloud', 'morning', '80 crest R6 crest L5 crest R6 60 L3 80 R5 crest L5 100', 53300, 1860,
     N_("Big jumps"), N_("Jumps at speed"),
     N_("Crests over fast corners in the Delta S4 Evo2. Land straight, then turn."),
@@ -371,10 +380,11 @@ const WORLD = [
     N_("Fog on tarmac"), N_("Precision in the fog"),
     N_("Ten tarmac corners in thick fog in the Xsara WRC."),
     N_("In thick fog tarmac corners come up suddenly, and there is no room to slide. Drive the notes, place the car precisely, and use your braking marks: you won't see the apex until you are there.")),
-  T(9, 'AlsaceS4Saverne', 'Lancia Rally 037 Evo2', 'HeavyRain', 'afternoon', 'R3 60 L3 long 80 R2 100 L4 into R3 60 L4 tightens 80 R5 L4 100', 55800, 1376,
-    N_("The 037 in the rain"), N_("Rear-wheel drive on wet tarmac"),
-    N_("Eight corners in heavy rain in the 037 on tarmac."),
-    N_("A rear-wheel-drive Group B car on wet tarmac: the hardest car to drive in the hardest grip. Gentle on the power, straight on the brakes, patient everywhere.")),
+  broken(T(9, 'AlsaceS4Saverne', 'Lancia Rally 037 Evo2', 'HeavyRain', 'afternoon', 'R3 60 L3 long 80 R2 100 L4 into R3 60 L4 tightens 80 R5 L4 100', 60300, 1376,
+    N_("Bring it home"), N_("Driving a broken car: everything at once"),
+    N_("The 037 is hurt all over before you start: engine, gearbox and radiator. Eight corners in heavy rain on tarmac: bring it home fast."),
+    N_("The last stage of a hard day: the car is damaged and the road is wet. Gentle on the power, early and calm with the gears, straight on the brakes. A broken car rewards a tidy driver: every slide, every missed shift and every minute at full revs costs you more than it would in a healthy car.")),
+    { Engine: 55, GearBox: 50, Radiator: 45 }),
   // Sweden: snow and ice, the banks of snow
   T(10, 'SwedenS3Fredriksberg', 'Lancia Rally 037 Evo2', 'Blizzard', 'morning', 'R4 L4 into R4 60 L3 long 60 R5 L4 tightens 80 R4 into L4 80 R5 100', 66100, 1594,
     N_("Blizzard"), N_("Rear drive in a blizzard"),
@@ -477,7 +487,7 @@ export function testOut(lic, t, stage, mine) {
     car: t.car, carId: car ? car.id : null, carClass: car ? car.cls : null,
     carAliases: car ? [car.telemetry, ...(car.aliases || [])].filter(Boolean) : [],
     ...describe(t.weather, t.time),
-    mode: 'weekend', weekend: WEEKEND_RULES, penaltyMs: 0,
+    mode: 'weekend', weekend: WEEKEND_RULES, penaltyMs: 0, damage: t.damage || null,
     lengthM, sectionM: t.m, section: stage && stage.section_from != null ? [stage.section_from, stage.section_to] : null,
     medals,
     me: mine ? { bestMs: mine.total_ms, runs: mine.runs, medal: medalOf(medals, mine.total_ms) } : null,

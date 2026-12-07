@@ -81,6 +81,16 @@ def is_lc(cid):
     return str(cid or '').startswith('lc:')
 
 
+def damage_words(damage):
+    """A test whose car starts broken: its damage in words, "ENGINE 55 % · GEARBOX 50 %" ('' for a whole car)."""
+    names = {'engine': _('Engine'), 'gearbox': _('Gearbox'), 'radiator': _('Radiator')}
+    out = []
+    for k, v in sorted((damage or {}).items(), key=lambda kv: kv[0].lower()):
+        if isinstance(v, (int, float)) and not isinstance(v, bool):
+            out.append('%s %d %%' % (names.get(str(k).lower(), str(k)).upper(), round(v)))
+    return ' · '.join(out)
+
+
 def medal_name(m):
     return {'gold': _('GOLD'), 'silver': _('SILVER'), 'bronze': _('BRONZE')}.get(m, '')
 

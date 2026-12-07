@@ -278,10 +278,47 @@ local function pending_tyres()
     log("tyres: picked ones put on at the start: %s", why or "ok")
 end
 
+-- A car that starts broken (CAREER > LICENCES: a few tests start with the car already damaged, the user 7 Dec 2026),
+-- for a rally the app set up in the game's SAVE (the game closed at DRIVE) or started again from the game's menus (START
+-- RALLY for another go): the app's ingame-startdamage.txt (ingamedrive.pending_damage): "ACRDAMAGE 1 <at> <car> <track:
+-- the rally's first stage> <part>=<life points> ...". Not used up: every start of that rally (its car, its first stage)
+-- while it is fresh gets the same broken car, put on on the start line as for a car carried over (restore_damage).
+local START_DAMAGE_FILE = (os.getenv("APPDATA") or ".") .. "\\ACR Daily\\ingame-startdamage.txt"
+local START_DAMAGE_FRESH_S = 12 * 3600
+local function parse_start_damage(text)
+    local at, car_, track_, rest = tostring(text or ""):match("^ACRDAMAGE 1 (%d+) (%S+) (%S+)%s*(.-)%s*$")
+    if not at then return nil end
+    local p = {at = tonumber(at), car = car_, track = track_, parts = {}}
+    for part, lp in (rest or ""):gmatch("([%w_]+)=([%d%.]+)") do p.parts[part] = math.max(0, math.min(100, tonumber(lp) or 100)) end
+    if not next(p.parts) then return nil end
+    return p
+end
+D._parse_start_damage = parse_start_damage               -- (tests: test_mod_snapshot.lua)
+local function pending_damage()
+    local h = io.open(START_DAMAGE_FILE, "rb")
+    if not h then return end
+    local text = h:read("a") or ""
+    h:close()
+    local p = parse_start_damage(text)
+    if not p or os.time() - p.at > START_DAMAGE_FRESH_S then os.remove(START_DAMAGE_FILE) return end
+    local L, pc = lib(), UEHelpers.GetPlayerController()
+    local okt, track = pcall(function()
+        return L:GetRaceEventRaceSettingsRallyWeekendComponent(pc).RallyWeekendCalendar.RallyWeekendSubEvents[1].TrackId:ToString()
+    end)
+    local d = own_participant_data()
+    local car = d and d.CarId:ToString() or ""
+    if not okt or track:lower() ~= tostring(p.track):lower() or car:lower() ~= tostring(p.car):lower() then return end
+    car_damage = {parts = p.parts, n = "start", at = os.clock(), index = 0, line_only = true,
+                  tell = function(_, line) log("damage at the start: %s", tostring(line)) end}
+    log("damage at the start: the car starts broken (%s, %s)", track, car)
+end
+
 _G.ACRDAILY_FLOW_ON = function(name)
-    if name ~= "FSM.Flow.StartRaceEvent" or job then return end   -- (DRIVE puts its own on: steps[6])
+    if name ~= "FSM.Flow.StartRaceEvent" or job then return end   -- (DRIVE puts its own on: steps[6] and 7)
     local ok, e = pcall(pending_tyres)
     if not ok then log("tyres: %s", tostring(e)) end
+    local okd, ed = pcall(pending_damage)
+    if not okd then log("damage at the start: %s", tostring(ed)) end
 end
 if not rawget(_G, "ACRDAILY_FLOW_HOOKED") then             -- (once a game: the hook calls the latest module's code)
     _G.ACRDAILY_FLOW_HOOKED = true
@@ -322,7 +359,7 @@ steps[7] = function(t)
     local whole = type(job.setup.whole) == "table" and type(job.setup.whole.car) == "table" and job.setup.whole or nil
     if type(job.setup.damage) == "table" or whole then
         car_damage = {parts = type(job.setup.damage) == "table" and job.setup.damage or nil, whole = whole, n = job.n,
-                      tell = job.tell, at = t, index = 0}
+                      tell = job.tell, at = t, index = 0, line_only = job.setup.damageOnLine == true}
     end
     -- (a setup the driver picked for this car and stage, SETUPS: put on the car once it is there, setup_preload)
     local cs = job.setup.carSetup
@@ -405,6 +442,10 @@ local function restore_damage(t)
     if not (pawn and pawn:IsValid()) then return end
     local at = pawn:GetAddress()
     local at_park = pawn:GetClass():GetFName():ToString():find("ServicePark", 1, true) ~= nil
+    if at_park and d.line_only then                      -- (a car that starts broken: not at the park, to be repaired)
+        d.seen = nil
+        return
+    end
     if not at_park then
         local ok, c = pcall(function() return pawn.CarDamage end)
         if not (ok and c and c.IsValid and c:IsValid()) then return end   -- (not a car: a camera, a menu)

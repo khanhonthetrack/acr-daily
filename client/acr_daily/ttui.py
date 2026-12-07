@@ -503,8 +503,11 @@ class TimeTrialUI:
             setup = ingamedrive.setup_of(ingamedrive.daily_stages(ch), ch['carId'], ch.get('weekend'), own_setup=True)
             from . import gear
             setup.update(gear.for_daily(self.s, ch['carId']))     # (the livery picked: gear.py; the tyres the game's)
+            if ch.get('damage'):                       # (a licence test that starts broken: on its start line only)
+                setup.update(damage=dict(ch['damage']), damageOnLine=True)
         except saveslot.SaveError:
             return False
+        self._tt_start_damage(ch)
 
         def ok():
             t['ingame_setup'] = setup                 # (the finish checks the stage driven against it)
@@ -531,6 +534,15 @@ class TimeTrialUI:
                           lambda: self._close_game_then(label(slot), lambda: self._tt_setup_and_launch(slot)))
         return True
 
+    def _tt_start_damage(self, ch):
+        """A stage whose car starts broken (a licence test's damage): kept for the mod, for every start of its rally
+        (START RALLY again for another go too); any other stage: none (ingamedrive.pending_damage)."""
+        from . import ingamedrive
+        try:
+            ingamedrive.pending_damage(ch.get('carId'), ch.get('stageId'), ch.get('damage'))
+        except (OSError, TypeError, ValueError):
+            pass
+
     def _tt_setup_and_launch(self, slot):
         t = self.tt.get(slot)
         if not t:
@@ -546,6 +558,7 @@ class TimeTrialUI:
             messagebox.showwarning('ACR Daily', _('%s\n\nSet it up by hand as a one-stage Rally Weekend: %s · %s · %s')
                                    % (e, ch.get('track'), ch.get('car'), c.conditions(ch)))
             return
+        self._tt_start_damage(ch)
         self.drive_target = 'tt'                   # the game's frames are judged for the time trial
         self.tt_active = slot
         if self.tt_sel != slot and slot not in ONE_GO:
