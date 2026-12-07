@@ -119,11 +119,32 @@ def budget_refusal(ev):
     return _('%s: %s.') % (ev.get('name') or '', local(b.get('why') or 'your team has no credits left'))
 
 
+def career_damage(ev, car):
+    """A CAREER event's car damage to put on at SS1's Service Park (server careerhooks.js: the career car as its last
+    rally left it): {part: life points}, or None (not a career event, another car, a car not damaged)."""
+    cc = ev.get('career') if isinstance(ev.get('career'), dict) else None
+    if not cc or not car or cc.get('carId') != car.get('id'):
+        return None
+    cond = {str(k): float(v) for k, v in (cc.get('condition') or {}).items()
+            if isinstance(v, (int, float)) and not isinstance(v, bool) and v < 100}
+    return cond or None
+
+
 def budget_line(ev):
-    """'Team Red: 4,200 credits · entry 1,000 · repairs 50/min' for an event of a season with a team budget, or ''."""
+    """'Team Red: 4,200 credits · entry 1,000 · repairs 50/min' for an event of a season with a team budget, or ''.
+    A CAREER event: '€12,400 to spend · start €500 · service €50/min'."""
     b = ev.get('budget')
     if not isinstance(b, dict):
         return ''
+    if b.get('kind') == 'career':
+        eur = lambda n: '€{:,}'.format(int(n or 0))
+        parts = [_('%s to spend') % eur(b.get('balance'))]
+        if b.get('fee') and not b.get('paid') and not ev.get('entry'):
+            parts.append(_('start %s') % eur(b['fee']))
+        parts.append(_('service %s/min') % eur(b.get('perMin')))
+        if (b.get('team') or {}).get('name'):
+            parts.append(_('%s pays first') % b['team']['name'])
+        return ' · '.join(parts)
     team = (b.get('team') or {}).get('name')
     parts = [(_('Team %s') % team if team else _('No team')) + ': ' + _('%s credits') % '{:,}'.format(int(b.get('balance') or 0))]
     if b.get('fee') and not b.get('paid'):
@@ -139,7 +160,8 @@ def service_minutes(ev):
     if not isinstance(b, dict) or not b.get('perMin'):
         return None
     left = int(b.get('balance') or 0) - (0 if b.get('paid') or ev.get('entry') else int(b.get('fee') or 0))
-    return max(0, left // int(b['perMin']))
+    n = max(0, left // int(b['perMin']))
+    return min(n, 60) if b.get('kind') == 'career' else n     # (a CAREER park: an hour at most)
 
 
 def service_state(run, ev=None):
@@ -377,10 +399,14 @@ class LeaguesUI:
                           ([_('vs %s') % opp] if opp else [])).upper()
 
     def _league_car(self, ev):
-        """The event's car, or the class car picked for it (remembered per event)."""
+        """The event's car, or the class car picked for it (remembered per event). A CAREER round: the career car (server
+        careerhooks.js: no other is taken); a sanctioned event: the career car unless another was picked."""
         if ev.get('car'):
             return leagues.car_of(ev, ev['car'])
-        picked = (self.s.get('leagueCars') or {}).get(str(ev['id']))
+        cc = ev.get('career') if isinstance(ev.get('career'), dict) else {}
+        if cc.get('car') and not cc.get('sanctioned'):
+            return leagues.car_of(ev, cc['car'])
+        picked = (self.s.get('leagueCars') or {}).get(str(ev['id'])) or cc.get('car')
         return leagues.car_of(ev, picked) if picked else None
 
     def _pick_car(self, ev, name):
@@ -1132,6 +1158,11 @@ class LeaguesUI:
                     setup['whole'] = whole
                 waiting.note('%s: SS%d in a new place, the car as it finished SS%d (%s)' % (
                     ev['name'], done + 1, done, ', '.join('%s %g' % x for x in sorted(d['parts'].items())) or 'intact'))
+            wear = career_damage(ev, car) if done == 0 else None
+            if wear:                                   # (a CAREER car: its last rally's damage, at SS1's Service Park)
+                setup['damage'] = wear
+                waiting.note('%s: the career car as its last rally left it (%s)' % (
+                    ev['name'], ', '.join('%s %g' % x for x in sorted(wear.items()))))
         except (leagues.Gone, saveslot.SaveError, KeyError, ValueError):
             return False
 
@@ -1227,6 +1258,8 @@ class LeaguesUI:
                 saveslot.replace(new if new is not None else b)
             if action in ('setup', 'reset', 'next-leg') and new is not None:
                 self._league_pending_tyres(ev, car, new)
+            if action in ('setup', 'reset') and career_damage(ev, car):   # (a CAREER car's damage: at SS1's park)
+                ingamedrive.pending_damage(car['id'], ev['stages'][0].get('stageId'), career_damage(ev, car), park=True)
             if action in ('setup', 'reset', 'unpark') or leagues.is_parked(ev['id']) and action == 'resume':
                 leagues.forget_parked(ev['id'])        # (a rally set aside before the start, or an older copy)
             if action == 'unpark-own':                 # (it was in PUT BACK's list: it is the event's again)

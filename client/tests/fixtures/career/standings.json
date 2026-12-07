@@ -1,0 +1,178 @@
+{
+ "champ": "rookie-m",
+ "name": "Junior Rally Cup",
+ "season": "Winter 2027",
+ "leagueId": "sev7s5pz",
+ "rounds": [
+  {
+   "eventId": 1,
+   "week": 1,
+   "name": "Round 1 · Monte Carlo",
+   "status": "closed"
+  },
+  {
+   "eventId": 3,
+   "week": 2,
+   "name": "Round 2 · Sweden",
+   "status": "open"
+  },
+  {
+   "eventId": 5,
+   "week": 3,
+   "name": "Round 3 · Wales",
+   "status": "upcoming"
+  },
+  {
+   "eventId": 7,
+   "week": 4,
+   "name": "Round 4 · Alsace",
+   "status": "upcoming"
+  },
+  {
+   "eventId": 9,
+   "week": 5,
+   "name": "Round 5 · Sweden",
+   "status": "upcoming"
+  },
+  {
+   "eventId": 11,
+   "week": 6,
+   "name": "Round 6 · Monte Carlo",
+   "status": "upcoming"
+  },
+  {
+   "eventId": 13,
+   "week": 7,
+   "name": "Round 7 · Greece",
+   "status": "upcoming"
+  },
+  {
+   "eventId": 15,
+   "week": 8,
+   "name": "Round 8 · Sweden",
+   "status": "upcoming"
+  },
+  {
+   "eventId": 17,
+   "week": 9,
+   "name": "Round 9 · Wales",
+   "status": "upcoming"
+  },
+  {
+   "eventId": 19,
+   "week": 10,
+   "name": "Round 10 · Monte Carlo",
+   "status": "upcoming"
+  },
+  {
+   "eventId": 21,
+   "week": 11,
+   "name": "Round 11 · Alsace",
+   "status": "upcoming"
+  },
+  {
+   "eventId": 23,
+   "week": 12,
+   "name": "Round 12 · Sweden",
+   "status": "upcoming"
+  },
+  {
+   "eventId": 25,
+   "week": 13,
+   "name": "Season Finale · Monte Carlo",
+   "status": "upcoming"
+  }
+ ],
+ "standings": [
+  {
+   "steamId": "76561198000000001",
+   "name": "Driver 1",
+   "country": null,
+   "pos": 1,
+   "points": 28,
+   "wins": 1,
+   "rounds": 1,
+   "zone": null,
+   "cells": {
+    "1": {
+     "pos": 1,
+     "pts": 28,
+     "dnf": false,
+     "dropped": false
+    }
+   }
+  },
+  {
+   "steamId": "76561198000000002",
+   "name": "Driver 2",
+   "country": null,
+   "pos": 2,
+   "points": 20,
+   "wins": 0,
+   "rounds": 1,
+   "zone": null,
+   "cells": {
+    "1": {
+     "pos": 2,
+     "pts": 20,
+     "dnf": false,
+     "dropped": false
+    }
+   }
+  },
+  {
+   "steamId": "76561198000000003",
+   "name": "Driver 3",
+   "country": null,
+   "pos": 3,
+   "points": 16,
+   "wins": 0,
+   "rounds": 1,
+   "zone": null,
+   "cells": {
+    "1": {
+     "pos": 3,
+     "pts": 16,
+     "dnf": false,
+     "dropped": false
+    }
+   }
+  },
+  {
+   "steamId": "76561198000000004",
+   "name": "Driver 4",
+   "country": null,
+   "pos": 4,
+   "points": 12,
+   "wins": 0,
+   "rounds": 1,
+   "zone": null,
+   "cells": {
+    "1": {
+     "pos": 4,
+     "pts": 12,
+     "dnf": false,
+     "dropped": false
+    }
+   }
+  },
+  {
+   "steamId": "76561198000000005",
+   "name": "Driver 5",
+   "country": null,
+   "pos": 5,
+   "points": 0,
+   "wins": 0,
+   "rounds": 1,
+   "zone": null,
+   "cells": {
+    "1": {
+     "pos": null,
+     "pts": 0,
+     "dnf": true,
+     "dropped": false
+    }
+   }
+  }
+ ]
+}

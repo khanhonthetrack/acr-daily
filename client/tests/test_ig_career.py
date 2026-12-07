@@ -28,7 +28,7 @@ DATA = {'licences': [{'id': 'rookie', 'name': 'Rookie', 'about': 'Your first lic
 
 class Ig:
     def __init__(self):
-        self.m = {}
+        self.m = {'career': {'sub': 'licences'}}            # (CAREER opens on HQ: ig_careerpages.py, test_ig_careerpages.py)
         self.asked = None
         lc = licences.Licences(NS(api=NS(configured=False)))
         lc.data = DATA

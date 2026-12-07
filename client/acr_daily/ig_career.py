@@ -23,7 +23,9 @@ from .ingamekit import (ACC, ACC_TEXT, banner, BG, img, FG2, GOOD, LINE2, MUTED,
 from .licences import _fmt, damage_words, medal_name
 
 TAB = 'career'
-SUBS = (('licences', _('LICENCES')),)
+# (CAREER's own pages: ig_careerpages.py; LICENCES: here)
+SUBS = (('hq', _('HQ')), ('calendar', _('CALENDAR')), ('standings', _('STANDINGS')), ('garage', _('GARAGE')),
+        ('deals', _('DEALS')), ('money', _('FINANCES')), ('licences', _('LICENCES')))
 MEDAL_BG = {'gold': 'FFD60A', 'silver': 'C9CED6', 'bronze': 'C8814A'}
 RANK = {'bronze': 1, 'silver': 2, 'gold': 3}
 TILE_W, TILE_H, GAP = 136, 112, 10
@@ -47,6 +49,9 @@ def opened(ig):
     lc = _lc(ig)
     if lc is not None:
         lc.refresh(force=True)
+    cr = getattr(ig.app, 'career', None)
+    if cr is not None:
+        cr.refresh(force=True)
 
 
 def _medal_chip(m, **o):
@@ -134,8 +139,13 @@ def _grid(tests, pick, open_, lc=None):
 
 def page(ig):
     m = _mem(ig)
+    sub = m.get('sub', 'hq')
+    if sub != 'licences':
+        from . import ig_careerpages
+        return ig_careerpages.page(ig, sub, SUBS)
     lc = _lc(ig)
-    head = col(kicker(_('Career')), sp(h=6), tabs(tab_id(TAB, 'sub'), SUBS, m.get('sub', 'licences')), pad=[0, 0, 0, 14])
+    strip = tabs(tab_id(TAB, 'sub'), SUBS, 'licences', pad=[0, 0, 0, 12])
+    head = col(kicker(_('Career')), sp(h=6), strip, pad=[0, 0, 0, 14])
     if lc is not None and lc.data and lc.data.get('licences'):
         head = None                              # (the banner says it: _hero below)
     if lc is None:
@@ -152,7 +162,7 @@ def page(ig):
     lic = next((x for x in lics if x['id'] == sel), None)
     blocks = row(*[size(_licence_block(x, x['id'] == sel), pad=[0 if i == 0 else LIC_GAP, 0, 0, 0])
                    for i, x in enumerate(lics)])
-    head = _hero(ig, lic)
+    head = col(strip, _hero(ig, lic))
     about = txt(lic.get('about') or '', 17, 'medium', FG2, wrap=True, pad=[0, 14, 0, 18])
     if lic.get('comingSoon'):
         return col(head, blocks, about, box(txt(_('ITS TESTS ARE COMING SOON.'), 22, 'bold', MUTED, sp=100),
@@ -324,8 +334,14 @@ def _detail(ig, t, open_):
 def click(ig, action, arg):
     m = _mem(ig)
     lc = _lc(ig)
+    from . import ig_careerpages
+    if action != 'sub' and ig_careerpages.click(ig, action, arg):
+        return
     if action == 'sub':
         m['sub'] = arg
+        cr = getattr(ig.app, 'career', None)
+        if cr is not None and arg != 'licences':
+            cr.refresh()
     elif action == 'lic':
         m['lic'], m['test'] = arg, None
     elif action == 'test':

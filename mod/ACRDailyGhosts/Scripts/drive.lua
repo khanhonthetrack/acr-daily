@@ -288,7 +288,8 @@ local START_DAMAGE_FRESH_S = 12 * 3600
 local function parse_start_damage(text)
     local at, car_, track_, rest = tostring(text or ""):match("^ACRDAMAGE 1 (%d+) (%S+) (%S+)%s*(.-)%s*$")
     if not at then return nil end
-    local p = {at = tonumber(at), car = car_, track = track_, parts = {}}
+    -- ("park": a CAREER car's damage from its last rally, put on at SS1's Service Park where it can be repaired)
+    local p = {at = tonumber(at), car = car_, track = track_, parts = {}, park = (rest or "") == "park" or (rest or ""):match("^park%s") ~= nil}
     for part, lp in (rest or ""):gmatch("([%w_]+)=([%d%.]+)") do p.parts[part] = math.max(0, math.min(100, tonumber(lp) or 100)) end
     if not next(p.parts) then return nil end
     return p
@@ -308,7 +309,7 @@ local function pending_damage()
     local d = own_participant_data()
     local car = d and d.CarId:ToString() or ""
     if not okt or track:lower() ~= tostring(p.track):lower() or car:lower() ~= tostring(p.car):lower() then return end
-    car_damage = {parts = p.parts, n = "start", at = os.clock(), index = 0, line_only = true,
+    car_damage = {parts = p.parts, n = "start", at = os.clock(), index = 0, line_only = not p.park,
                   tell = function(_, line) log("damage at the start: %s", tostring(line)) end}
     log("damage at the start: the car starts broken (%s, %s)", track, car)
 end

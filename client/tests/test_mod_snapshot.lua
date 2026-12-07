@@ -159,5 +159,8 @@ local sd = D._parse_start_damage("ACRDAMAGE 1 1765100000 lancia_037 SGNAA0375C8S
 check(sd and sd.car == "lancia_037" and sd.track == "SGNAA0375C8Saverne" and sd.at == 1765100000, "start damage: its rally")
 check(sd and sd.parts.Engine == 55 and sd.parts.GearBox == 50.5 and sd.parts.Radiator == 100, "start damage: parts, kept 0-100")
 check(D._parse_start_damage("ACRDAMAGE 1 1765100000 car stage") == nil, "start damage: no parts, none")
+local pk = D._parse_start_damage("ACRDAMAGE 1 1765100000 car stage park Engine=60")
+check(pk and pk.park and pk.parts.Engine == 60, "start damage: a career car's, at the park")
+check(sd and not sd.park, "start damage: a licence test's, on the line")
 check(D._parse_start_damage("ACRTYRES 1 1 car stage a=1") == nil, "start damage: not its file")
 print("ok")

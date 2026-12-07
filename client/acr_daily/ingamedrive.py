@@ -49,10 +49,11 @@ def pending_tyres(car_id, first_stage, tyres, path=None):
 START_DAMAGE_FILE = 'ingame-startdamage.txt'   # a car that starts broken (drive.lua pending_damage)
 
 
-def pending_damage(car_id, first_stage, parts, path=None):
+def pending_damage(car_id, first_stage, parts, path=None, park=False):
     """A stage that starts with the car already broken (CAREER > LICENCES: parts {part: life points 0-100}), for the
     mod to put on on its start line each time the game starts that rally (its car, its first stage) from the save or
-    its menus: "ACRDAMAGE 1 <at> <car> <first stage> <part>=<life points> ...". None: the file goes (every other
+    its menus: "ACRDAMAGE 1 <at> <car> <first stage> [park] <part>=<life points> ...". park: at SS1's Service Park
+    instead, where it can be repaired (a CAREER car's damage from its last rally). None: the file goes (every other
     stage starts with a whole car)."""
     import os
     from . import settings
@@ -65,8 +66,8 @@ def pending_damage(car_id, first_stage, parts, path=None):
         except OSError:
             pass
         return None
-    line = 'ACRDAMAGE 1 %d %s %s %s' % (int(time.time()), car_id, first_stage,
-                                        ' '.join('%s=%g' % (k, v) for k, v in sorted(rows.items())))
+    line = 'ACRDAMAGE 1 %d %s %s %s%s' % (int(time.time()), car_id, first_stage, 'park ' if park else '',
+                                          ' '.join('%s=%g' % (k, v) for k, v in sorted(rows.items())))
     with open(p + '.tmp', 'w', encoding='ascii') as f:
         f.write(line)
     os.replace(p + '.tmp', p)

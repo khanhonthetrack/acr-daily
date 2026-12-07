@@ -567,6 +567,21 @@ class Api:
     def licences_run(self, result):
         return self._req('POST', '/api/licences/runs', dict(result, appVersion=__version__), auth=True, timeout=15)
 
+    # ---------------------------------------------------------------- CAREER (server src/career.js)
+    def career(self):
+        """A driver's career: {season, rules, started, me, round, calendar, standings, cars, dealer, deals, jobs, money,
+        news, history, legends} (server career.js careerOverview)."""
+        return self._req('GET', '/api/career', auth=True, timeout=10)
+
+    def career_standings(self, champ):
+        """A championship's standings: {champ, name, season, rounds, standings}."""
+        return self._req('GET', '/api/career/standings?champ=' + str(champ), auth=True, timeout=10)
+
+    def career_post(self, what, body=None):
+        """POST /api/career/<what> (start, champ, settings, car/buy|used|rent|sell|return|select|repair, sign, decline,
+        release, retire): the career as it is after it."""
+        return self._req('POST', '/api/career/' + what, body or {}, auth=True, timeout=15)
+
     # ---------------------------------------------------------------- CASUAL (server src/casual.js)
     def casual(self):
         """Open lobbies and mine: {'on', 'lobbies', 'lobby'}."""

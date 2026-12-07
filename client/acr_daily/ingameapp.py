@@ -271,6 +271,9 @@ class InGameApp:
         if getattr(app, 'licences', None) is None:   # CAREER > LICENCES (licences.py, ig_career.py)
             from .licences import Licences
             app.licences = Licences(app)
+        if getattr(app, 'career', None) is None:     # CAREER: seasons, money, garage (career.py, ig_careerpages.py)
+            from .career import Career
+            app.career = Career(app)
 
     # ---- what a page has to hand
     def mem(self, tab):
