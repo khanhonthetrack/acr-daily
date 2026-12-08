@@ -378,15 +378,30 @@ def gate(view, me, now, following=True, stage_name=None):
 
 
 # ---------------------------------------------------------------------- the registration bar (as iRacing's)
-def my_session(info, follow=None):
+OVER = ('finished', 'dnf', 'dsq')
+
+
+def _done_in(row, view):
+    """I'm done with a session (finished it, out of it, DNF, DSQ): its list row's entry, or its view's."""
+    view = view or {}
+    e = ((view.get('event') or {}).get('entry') or (row or {}).get('entry') or {})
+    return e.get('status') in OVER or bool((view.get('me') or {}).get('out'))
+
+
+def my_session(info, follow=None, views=None):
     """The session the registration bar is about: the one the app follows, else the first I registered for that is
-    open for sign-up or under way. -> (series, starts) or None."""
-    if follow:
+    open for sign-up or under way and I'm not done with; one I'm done with only when there is no other (its result).
+    Two sessions overlapping (a CUSTOM event still open for hours after its drivers are done, a second one starting
+    meanwhile: 8 Dec 2026, everyone DNS on the second, its DRIVE never shown): the second one's. -> (series, starts)
+    or None."""
+    views = views or {}
+    rows = {(s['series'], s['starts']): s for s in (info or {}).get('sessions') or []}
+    if follow and not _done_in(rows.get(follow), views.get(follow)):
         return follow
-    for s in sorted((info or {}).get('sessions') or [], key=lambda x: x['starts']):
-        if s.get('signedUp') and s.get('phase') in ('signup', 'running'):
-            return s['series'], s['starts']
-    return None
+    mine = [k for k, s in sorted(rows.items(), key=lambda kv: kv[1]['starts'])
+            if s.get('signedUp') and s.get('phase') in ('signup', 'running')]
+    live = [k for k in mine if not _done_in(rows[k], views.get(k))]
+    return live[0] if live else follow or (mine[0] if mine else None)
 
 
 def bar_state(info, views, now, follow=None, driving=None, name_of=lambda k: k, me_id=None):
@@ -395,7 +410,7 @@ def bar_state(info, views, now, follow=None, driving=None, name_of=lambda k: k, 
     None}. action: 'withdraw', 'drive' (my rally is out, the app not on it yet), 'results' (its results page). follow:
     the session the app follows; driving: the stage (0..) the app sees me driving in it, or None. tone: 'good', 'bad',
     'slow', 'soft'."""
-    key = my_session(info, follow)
+    key = my_session(info, follow, views)
     if not key:
         return None
     row = next((s for s in (info or {}).get('sessions') or [] if (s['series'], s['starts']) == key), {})
