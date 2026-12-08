@@ -267,6 +267,36 @@ class Bar(unittest.TestCase):
         self.assertEqual(self.state(on, out, now=H + 9 * MIN)['words'][-28:], 'you missed your turn 4 times')
         self.assertIsNone(self.state(info_with(signedUp=True, phase='over'), running(), now=H + 2 * 3600000))
 
+    def test_a_second_session_while_the_first_is_still_open(self):
+        """8 Dec 2026: two CUSTOM events the same night, the first still open for hours after its drivers were done
+        when the second started. The bar stayed on the first (FINISHED, or DNF), so the second's DRIVE never came:
+        everyone waited in the menu and was DNS. Done with a session: the next one I'm in is the bar's, DRIVE and all."""
+        first, second = ('rally2', H), ('classic', H + 120 * MIN)
+        rows = [dict(INFO['sessions'][0], signedUp=True, phase='running', entry={'status': 'finished', 'done': 3}),
+                dict(INFO['sessions'][1], signedUp=True, phase='running')]
+        info = dict(INFO, sessions=rows)
+        done = running()
+        done['event'] = dict(EVENT, entry={'status': 'finished', 'done': 3, 'totalMs': 1_100_000})
+        nxt2 = running()
+        nxt2['event'] = dict(EVENT, id=43, series='classic', sessionStarts=second[1])
+        views = {first: done, second: nxt2}
+        names = {'rally2': 'Rally2', 'classic': 'Group 4 Classics'}.get
+        now = H + 121 * MIN
+        self.assertEqual(liverally.my_session(info, None, views), second)
+        st = liverally.bar_state(info, views, now, name_of=names, me_id=ME)
+        self.assertEqual((st['key'], st['chip'], st['button']), (second, 'READY', ('DRIVE', 'drive')))
+        # (still following the first, done with it: the second's DRIVE all the same)
+        st = liverally.bar_state(info, views, now, follow=first, name_of=names, me_id=ME)
+        self.assertEqual((st['key'], st['button']), (second, ('DRIVE', 'drive')))
+        # (out of the first, a DNF: the same)
+        rows[0]['entry'] = {'status': 'dnf', 'done': 0}
+        done['event'] = dict(EVENT, entry={'status': 'dnf', 'reason': 'did not start'})
+        self.assertEqual(liverally.my_session(info, None, views), second)
+        # (only the first, done with: its result as before)
+        solo = dict(INFO, sessions=[rows[0]])
+        self.assertEqual(liverally.my_session(solo, None, {first: done}), first)
+        self.assertEqual(liverally.bar_state(solo, {first: done}, now, name_of=names, me_id=ME)['chip'], 'DNF')
+
 
 @unittest.skipUnless(liverally.ON, 'LIVE: the test builds only (ACR_DAILY_LIVE=1 from the source)')
 class Page(Harness):
