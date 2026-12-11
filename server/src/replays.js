@@ -541,7 +541,8 @@ export async function replaysApi(req, env, path, url, me, now, deps) {
     if (!(me && me.steam_id === row.steam_id)) await env.DB.prepare('UPDATE replay_files SET views = views + 1 WHERE code = ?').bind(row.code).run();
     const ev = parseEvent(row.ref);
     const evRow = ev && await env.DB.prepare('SELECT name, stages FROM league_events WHERE id = ?').bind(ev.id).first();
-    return json(rowOut(row, { mine: !!(me && me.steam_id === row.steam_id),
+    // (routeTrack: the stage's own name, its road on the page's map; the head's is the game's, in the player's language)
+    return json(rowOut(row, { mine: !!(me && me.steam_id === row.steam_id), routeTrack: (await stageTrack(env, row.kind, row.ref)) || row.track,
       ...(evRow ? { event: { id: ev.id, name: evRow.name, stage: ev.no + 1 } } : {}),
       publicFrom: await publicFrom(env, row.kind, row.ref) }));
   }
@@ -695,7 +696,8 @@ async function applyProof(env, me, run, s, h, finMs, code, now, deps, back, pena
         const sch = await env.DB.prepare('SELECT car FROM schedule WHERE date = ? AND slot = ?').bind(s.target.date, s.target.slot).first();
         const ins = await env.DB.prepare(`INSERT INTO runs (date, slot, steam_id, track, car, status, reason, clock_ms, resets, total_ms, flags,
             app_version, created, started_at) VALUES (?, ?, ?, ?, ?, 'dnf', ?, ?, ?, NULL, '[]', ?, ?, ?)`)
-          .bind(s.target.date, s.target.slot, me.steam_id, run.track, sch ? sch.car : run.car,
+          // (the day's own stage name, not the head's in the player's language: the driver's stats by stage, #101)
+          .bind(s.target.date, s.target.slot, me.steam_id, (await stageTrack(env, 'daily', run.ref)) || run.track, sch ? sch.car : run.car,
             'no official result from the game (no result came from the app: its replay stands in)', finMs, h.resets | 0,
             String(h.appVersion || '').slice(0, 20), now, att ? att.started : run.begin_ms - (run.begin_clock || 0)).run();
         id = ins.meta.last_row_id;

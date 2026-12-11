@@ -533,3 +533,20 @@ test('#101: the game\'s name in the player\'s language: the road found by the ru
   assert.equal(up2.body.verdict, 'clean', JSON.stringify(up2.body.report));
   assert.match(up2.body.action, /^DNF taken back/);
 });
+
+test('#101: a result put in from a replay, and the replay\'s page, go by the stage\'s own name, not the game\'s', async () => {
+  const { env, db } = world();
+  db.prepare("INSERT INTO schedule (date, slot, track, car, weather, time) VALUES ('2026-11-26', 1, 'Test Road', 'Car', 'Clear', '12:00')").run();
+  db.prepare('INSERT INTO attempts (steam_id, date, slot, started) VALUES (?, ?, 1, ?)').run(BEN, '2026-11-26', NOW - 2000);
+  const key = await keyPair();
+  const rows = drive();
+  const fin = rows[rows.length - 1][0];
+  const head = { driver: { steamId: BEN }, track: 'Strada di prova', car: 'Car', kind: 'daily', ref: '2026-11-26/1', status: 'finished', finMs: fin, resets: 0, penaltyMs: 0 };
+  const { live } = await followed(env, BEN, key, head, rows);
+  const up = await send(env, key, head, rows, live, NOW + 32 * 60000, deps(env, { reinstate: okReinstate() }));
+  assert.match(up.body.action, /^Result put in from the replay/);
+  assert.equal(db.prepare('SELECT track FROM runs').get().track, 'Test Road');
+  const page = await call(env, `/api/replays/${up.body.code}`, BEN, null, NOW + 33 * 60000);
+  assert.equal(page.body.routeTrack, 'Test Road');
+  assert.equal(page.body.track, 'Strada di prova');
+});
