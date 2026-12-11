@@ -75,21 +75,21 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
-    // CAREER (src/career.js, client career.py / ig_careerpages.py) and its LICENCES (src/licences.js, ig_career.py).
-    version: '0.2.13', date: '2026-12-11', title: N_("CAREER: from Rookie to World, with your own money"), photo: 'remix',
+    // since 0.2.12 (5f659d4f..): CAREER > LICENCES (career-licences, CAREER's seasons off: ROAD TO PRO soon), the menu
+    // (CAREER on HOME, CODRIVER split), licences on profiles, ACR DAILY's own remixer build (remixer/), #113-#121.
+    version: '0.2.13', date: '2026-12-12', title: N_("CAREER opens with LICENCES, and a cleaner REMIX"), photo: 'remix',
     changes: [
-      NEW(N_("CAREER, a new tab at the top: five rallies a season in your championship, Rookie to World, scored as in the world championship.")),
-      NEW(N_("One route for every tier, 20 stages over three days: Rookies drive the first 8, World drivers all 20.")),
-      NEW(N_("Your own money: pay the entry, the crew, the insurance and every minute at the Service Park.")),
-      NEW(N_("The DEALER sells new cars in numbered runs each season: when a run is gone, it is gone until the next one.")),
-      NEW(N_("The AUCTION HOUSE: used cars bought and sold by bidding, as they are, damage and all, each with an estimate.")),
-      NEW(N_("The car keeps its damage from one rally to the next: mend it in the garage, or race it as it is.")),
-      NEW(N_("Sponsors with objectives, teams with a budget and a works car, weekly jobs. The top of each championship goes up a tier.")),
-      NEW(N_("LICENCES: 75 short tests that each teach one thing. A medal on each earns the licence: the Rookie one starts your career.")),
-      NEW(N_("Braking, pace notes, hairpins, the Scandinavian flick, Group B, fog, night and snow: longer and harder in each licence.")),
-      NEW(N_("A few tests start with the car already broken: a tired engine, a sick gearbox, a hot radiator. Bring it home fast.")),
-      NEW(N_("Each stage is made on your PC by ACR Remixer from pace notes. Only one section is timed: its result shows as you leave it.")),
-      NOTE(N_("Gold on every test of a licence earns its gold licence, a bonus. Every test has its own leaderboard.")),
+      NEW(N_("CAREER on the home screen: LICENCE is open now, ROAD TO PRO (seasons, a team, your own cars) is coming soon.")),
+      NEW(N_("LICENCES: 75 short tests, Rookie to World, each teaching one thing. A medal on every test earns the licence, gold on every test the gold licence.")),
+      NEW(N_("Braking, pace notes, hairpins, the flick, Group B, fog, night and snow: harder in each licence. A few start with the car already broken.")),
+      NEW(N_("Your licence on your profile, in the app and on the website.")),
+      BETTER(N_("CODRIVER is split: its daily is a card on DAILIES, its casual lobbies are MULTIPLAYER's CODRIVER tab next to RANKED and CUSTOM.")),
+      FIX(N_("REMIX: made by ACR DAILY's own build of ACR Remixer, with fixes for invisible walls and rocks, props without collision and gaps at the joins.")),
+      NEW(N_("Splits: each daily's drivers are cut into groups of about 30 by rating, and each group is rated as a race of its own.")),
+      NEW(N_("Results: star drivers, and show All, My team or Starred on timing sheets and standings.")),
+      BETTER(N_("Hide a rally you are not interested in from the lists, and show it again whenever you like.")),
+      BETTER(N_("CUSTOM events make their REMIX stages when you register, not when you press DRIVE.")),
+      NOTE(N_("Stages by ACR Remixer (hiro98 and contributors, GPL-3.0-or-later), made on your PC from your own game.")),
     ],
   },
   {

@@ -1,0 +1,91 @@
+# ACR DAILY's own build of ACR Remixer (remixer/: github.com/vale981/acr-remixer, GPL-3.0-or-later, by hiro98 and its
+# contributors, with ACR DAILY's fixes; remixer/ACRDAILY.md says what and from which upstream commit): its backend alone
+# (stagegen-backend.exe, the command line the app runs: client/acr_daily/remix.py), built on GitHub's Windows machines as
+# the upstream's own nightly does, and published on a release of this repository tagged remixer-v<version>
+# (remixer/VERSION). The app fetches it by its address, size and SHA-256 (remix.VERSIONS, 'bare': not inside the
+# remixer's window), so a version once published is never built again: a change is a new version.
+name: remixer
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['remixer/**', '.github/workflows/remixer.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: remixer
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: remixer
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Version (published already: nothing to do)
+        id: v
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $v = (Get-Content VERSION -Raw).Trim()
+          if ($v -notmatch '^\d+\.\d+\.\d+(-[a-z0-9.]+)?$') { throw "remixer/VERSION: not a version: $v" }
+          "version=$v" >> $env:GITHUB_OUTPUT
+          gh release view "remixer-v$v" --repo $env:GITHUB_REPOSITORY *> $null
+          if ($LASTEXITCODE -eq 0) { "build=false" >> $env:GITHUB_OUTPUT; "remixer-v$v is published already" | Tee-Object -Append $env:GITHUB_STEP_SUMMARY }
+          else { "build=true" >> $env:GITHUB_OUTPUT }
+          $global:LASTEXITCODE = 0
+
+      - uses: actions/setup-python@v7
+        if: steps.v.outputs.build == 'true'
+        with:
+          python-version: '3.13'
+
+      - name: Python dependencies and tests
+        if: steps.v.outputs.build == 'true'
+        run: |
+          python -m pip install -r requirements.txt pyinstaller pytest
+          python -m pytest tests -m "not game" -q
+
+      - uses: dtolnay/rust-toolchain@stable
+        if: steps.v.outputs.build == 'true'
+
+      - name: Oodle shim (open-source decompressor DLL)
+        if: steps.v.outputs.build == 'true'
+        run: cargo build --release --manifest-path oodle_shim/Cargo.toml
+
+      - name: Frozen backend
+        if: steps.v.outputs.build == 'true'
+        run: python -m PyInstaller packaging/backend.spec --distpath packaging/dist --workpath packaging/build --noconfirm
+
+      - name: Smoke test
+        if: steps.v.outputs.build == 'true'
+        run: packaging/dist/stagegen-backend.exe --help
+
+      - name: Publish
+        if: steps.v.outputs.build == 'true'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          V: ${{ steps.v.outputs.version }}
+        run: |
+          $exe = 'packaging/dist/stagegen-backend.exe'
+          $h = (Get-FileHash $exe -Algorithm SHA256).Hash.ToLower()
+          $n = (Get-Item $exe).Length
+          [IO.File]::WriteAllText("$PWD/packaging/dist/stagegen-backend.exe.sha256", $h)
+          "SHA-256 $h, $n bytes" | Tee-Object -Append $env:GITHUB_STEP_SUMMARY
+          $notes = @(
+            "**ACR Remixer $env:V**, ACR DAILY's own build: [ACR Remixer](https://github.com/vale981/acr-remixer) by hiro98 (vale981) and contributors, GPL-3.0-or-later, with ACR DAILY's fixes (source: [remixer/](https://github.com/$env:GITHUB_REPOSITORY/tree/$env:GITHUB_SHA/remixer), what changed: remixer/ACRDAILY.md).",
+            "",
+            "The command-line backend only (``stagegen-backend.exe``), run by the ACR Daily app to make REMIX and licence stages on the player's PC from their own game files.",
+            "",
+            "Built by GitHub Actions from commit $env:GITHUB_SHA. **SHA-256** ``$h`` ($n bytes)."
+          ) -join "`n"
+          gh release create "remixer-v$env:V" $exe packaging/dist/stagegen-backend.exe.sha256 --repo $env:GITHUB_REPOSITORY `
+            --target $env:GITHUB_SHA --title "ACR Remixer $env:V (ACR DAILY's build)" --notes $notes --prerelease --latest=false
