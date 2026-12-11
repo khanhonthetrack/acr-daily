@@ -3124,5 +3124,20 @@ export default {
  "Count the stage again": "Compter la spéciale à nouveau",
  "All": "Tous",
  "what should the stewards do? reinstate, retire, time, replay, cancel or uncancel": "que doivent faire les commissaires ? reinstate, retire, time, replay, cancel ou uncancel",
- "{0}: P{1} on the stage, P{2} in the class after it": "{0} : P{1} sur la spéciale, P{2} dans la classe après"
+ "{0}: P{1} on the stage, P{2} in the class after it": "{0} : P{1} sur la spéciale, P{2} dans la classe après",
+ "Webhooks": "Webhooks",
+ "A championship's owner, or a rally's maker, can give their own site's address (its settings, Your website). Once each event closes, the server sends its results there: a POST with JSON, the event as {0} gives it and, for a championship's round, its season's standings as {1} give them.": "Le propriétaire d'un championnat, ou le créateur d'un rallye, peut donner l'adresse de son propre site (dans ses réglages : Votre site). À la clôture de chaque épreuve, le serveur y envoie ses résultats : un POST en JSON, l'épreuve telle que {0} la donne et, pour une manche de championnat, le classement de la saison tel que {1} le donne.",
+ "Check the signature: HMAC-SHA256 of the body with your key, in hex. Answer with any 2xx within 10 seconds. Any other answer is tried again every 5 minutes for a day, with the same delivery id. 410 Gone disconnects the address.": "Vérifiez la signature : HMAC-SHA256 du corps avec votre clé, en hexadécimal. Répondez par un 2xx en moins de 10 secondes. Toute autre réponse est retentée toutes les 5 minutes pendant un jour, avec le même identifiant d'envoi. 410 Gone déconnecte l'adresse.",
+ "Your website": "Votre site",
+ "Sends each event's results, and the season's standings, to your site as JSON once it closes. Your site gets a POST signed with the key below.": "Envoie les résultats de chaque épreuve, et le classement de la saison, à votre site en JSON dès sa clôture. Votre site reçoit un POST signé avec la clé ci-dessous.",
+ "Send a test": "Envoyer un test",
+ "Sent: your site answered.": "Envoyé : votre site a répondu.",
+ "Stop sending results to your website?": "Arrêter d'envoyer les résultats à votre site ?",
+ "Signing key": "Clé de signature",
+ "New key": "Nouvelle clé",
+ "Make a new key? Your site must use it from now on.": "Créer une nouvelle clé ? Votre site devra l'utiliser désormais.",
+ "Sends the rally's final results to your site as JSON once it closes. Your site gets a POST signed with the key below.": "Envoie les résultats finaux du rallye à votre site en JSON dès sa clôture. Votre site reçoit un POST signé avec la clé ci-dessous.",
+ "no website address set": "aucune adresse de site définie",
+ "your site answered {0}: it should answer 2xx within 10 seconds": "votre site a répondu {0} : il doit répondre 2xx en moins de 10 secondes",
+ "give your site's https:// address (a name, not an IP address)": "donnez l'adresse https:// de votre site (un nom, pas une adresse IP)"
 };

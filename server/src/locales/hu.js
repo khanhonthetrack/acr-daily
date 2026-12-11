@@ -3088,5 +3088,20 @@ export default {
  "Count the stage again": "Szakasz újra számít",
  "All": "Mind",
  "what should the stewards do? reinstate, retire, time, replay, cancel or uncancel": "mit tegyenek a versenybírók? reinstate, retire, time, replay, cancel vagy uncancel",
- "{0}: P{1} on the stage, P{2} in the class after it": "{0}: P{1} a szakaszon, P{2} a kategóriában utána"
+ "{0}: P{1} on the stage, P{2} in the class after it": "{0}: P{1} a szakaszon, P{2} a kategóriában utána",
+ "Webhooks": "Webhookok",
+ "A championship's owner, or a rally's maker, can give their own site's address (its settings, Your website). Once each event closes, the server sends its results there: a POST with JSON, the event as {0} gives it and, for a championship's round, its season's standings as {1} give them.": "A bajnokság tulajdonosa vagy a rali készítője megadhatja a saját oldala címét (a beállításokban: A weboldalad). Minden esemény lezárása után a szerver oda küldi az eredményeket: egy JSON POST, az esemény úgy, ahogy a {0} adja, bajnoki fordulónál pedig a szezon állása úgy, ahogy a {1} adja.",
+ "Check the signature: HMAC-SHA256 of the body with your key, in hex. Answer with any 2xx within 10 seconds. Any other answer is tried again every 5 minutes for a day, with the same delivery id. 410 Gone disconnects the address.": "Ellenőrizd az aláírást: a törzs HMAC-SHA256-ja a kulcsoddal, hexában. Válaszolj bármilyen 2xx kóddal 10 másodpercen belül. Minden más válasz után 5 percenként újrapróbálja egy napig, ugyanazzal a kézbesítési azonosítóval. A 410 Gone leválasztja a címet.",
+ "Your website": "A weboldalad",
+ "Sends each event's results, and the season's standings, to your site as JSON once it closes. Your site gets a POST signed with the key below.": "Minden esemény eredményét és a szezon állását JSON-ként elküldi az oldaladra, amint lezárul. Az oldalad egy POST-ot kap, az alábbi kulccsal aláírva.",
+ "Send a test": "Teszt küldése",
+ "Sent: your site answered.": "Elküldve: az oldalad válaszolt.",
+ "Stop sending results to your website?": "Leállítod az eredmények küldését az oldaladra?",
+ "Signing key": "Aláíró kulcs",
+ "New key": "Új kulcs",
+ "Make a new key? Your site must use it from now on.": "Új kulcsot készítesz? Mostantól az oldaladnak azt kell használnia.",
+ "Sends the rally's final results to your site as JSON once it closes. Your site gets a POST signed with the key below.": "A rali végeredményét JSON-ként elküldi az oldaladra, amint lezárul. Az oldalad egy POST-ot kap, az alábbi kulccsal aláírva.",
+ "no website address set": "nincs megadva weboldalcím",
+ "your site answered {0}: it should answer 2xx within 10 seconds": "az oldalad válasza {0}: 10 másodpercen belül 2xx-szel kell válaszolnia",
+ "give your site's https:// address (a name, not an IP address)": "add meg az oldalad https:// címét (név, nem IP-cím)"
 };

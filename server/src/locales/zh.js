@@ -3088,5 +3088,20 @@ export default {
  "Count the stage again": "重新计入赛段",
  "All": "全部",
  "what should the stewards do? reinstate, retire, time, replay, cancel or uncancel": "干事要做什么？reinstate、retire、time、replay、cancel 或 uncancel",
- "{0}: P{1} on the stage, P{2} in the class after it": "{0}：赛段 P{1}，之后组别内 P{2}"
+ "{0}: P{1} on the stage, P{2} in the class after it": "{0}：赛段 P{1}，之后组别内 P{2}",
+ "Webhooks": "Webhook",
+ "A championship's owner, or a rally's maker, can give their own site's address (its settings, Your website). Once each event closes, the server sends its results there: a POST with JSON, the event as {0} gives it and, for a championship's round, its season's standings as {1} give them.": "锦标赛的所有者或拉力赛的创建者可以填写自己网站的地址（在设置的“你的网站”中）。每个赛事结束后，服务器会把成绩发送到那里：一个 JSON 格式的 POST，赛事内容与 {0} 相同；锦标赛的分站还附带赛季积分榜，与 {1} 相同。",
+ "Check the signature: HMAC-SHA256 of the body with your key, in hex. Answer with any 2xx within 10 seconds. Any other answer is tried again every 5 minutes for a day, with the same delivery id. 410 Gone disconnects the address.": "请校验签名：用你的密钥对请求体做 HMAC-SHA256，十六进制。请在 10 秒内返回任意 2xx。其他任何响应都会在一天内每 5 分钟重试一次，投递 ID 不变。返回 410 Gone 会断开该地址。",
+ "Your website": "你的网站",
+ "Sends each event's results, and the season's standings, to your site as JSON once it closes. Your site gets a POST signed with the key below.": "每个赛事结束后，把成绩和赛季积分榜以 JSON 发送到你的网站。你的网站会收到一个用下方密钥签名的 POST。",
+ "Send a test": "发送测试",
+ "Sent: your site answered.": "已发送：你的网站已响应。",
+ "Stop sending results to your website?": "停止向你的网站发送成绩？",
+ "Signing key": "签名密钥",
+ "New key": "新密钥",
+ "Make a new key? Your site must use it from now on.": "生成新密钥？你的网站从现在起必须使用它。",
+ "Sends the rally's final results to your site as JSON once it closes. Your site gets a POST signed with the key below.": "拉力赛结束后，把最终成绩以 JSON 发送到你的网站。你的网站会收到一个用下方密钥签名的 POST。",
+ "no website address set": "未设置网站地址",
+ "your site answered {0}: it should answer 2xx within 10 seconds": "你的网站返回了 {0}：应在 10 秒内返回 2xx",
+ "give your site's https:// address (a name, not an IP address)": "请填写网站的 https:// 地址（域名，而非 IP 地址）"
 };

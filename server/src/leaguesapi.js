@@ -56,6 +56,7 @@ import { BANNER, bannerUrl, catalog, checkBanner, checkDivisions, checkEvent, ch
   DEFAULT_SEASON, describeSeason, entryState, eventClasses, eventStandings, eventStatus, groupStandings, LIMITS, newCode,
   newLeagueId, normCode, OFFICIAL_OWNER, seasonStandings, showCode, text, COMMUNITY_EVENTS_APP, eventItemOf } from './leagues.js';
 import { duePosts, openMessage, reminderMessage, resultsMessage, testMessage } from './leaguediscord.js';
+import { hookView, siteHookSetting } from './sitehooks.js';
 import { capErrors, exportEvents, goodZone, importEvents, MODES, norm as sheetNorm, placeNames, readUpload, SHEET, templateCsv, templateXlsx } from './eventsheet.js';
 import { menuName } from './stages.js';
 import { impossiblyFast } from './validate.js';
@@ -956,6 +957,7 @@ async function leagueOut(env, l, role, me, url, now) {
     // an official league (src/officialleagues.js): ACR Daily's own, run by no driver
     owner: l.official ? { steamId: null, name: OFFICIAL_OWNER.name } : { steamId: l.owner, name: ownerName },
     discord: role === 'owner' ? (l.discord ? { set: true, hint: l.discord.slice(-4) } : { set: false }) : undefined,
+    siteHook: role === 'owner' ? hookView(l) : undefined,     // its website's webhook (src/sitehooks.js)
     // the drivers asking to join, for its owner and admins to accept or decline (0043)
     applications: staff ? apps.results.filter((a) => a.status === 'pending').map((a) => ({ steamId: a.steam_id, name: a.name || 'Driver',
       country: a.country || null, avatar: a.avatar || null, message: a.message || '', at: a.created })) : undefined,
@@ -1124,6 +1126,10 @@ async function leagueAction(env, l, role, me, action, req, now, site, fetchFn) {
     return r.meta.changes ? json({ role: b.role }) : err('not a member of this league', 404);
   }
   if (action === 'discord') return discordSetting(env, l, b, now, site, fetchFn);   // the league's own Discord posts
+  if (action === 'sitehook') {                          // its results sent to its own website (src/sitehooks.js)
+    const [status, body] = await siteHookSetting(env, l, b, now, site, fetchFn);
+    return json(body, status);
+  }
   if (action === 'delete') {
     if (b.confirm !== l.name) return err('type the league\'s name to delete it');
     const inLeague = 'event_id IN (SELECT id FROM league_events WHERE league_id = ?)';
@@ -1178,7 +1184,8 @@ async function eventView(env, ev, l, role, me, now, codeOk = false) {
     Object.assign(o.league, { owner: (owner || {}).name || 'Driver', ownerId: l.owner, about: l.about,
       code: role === 'owner' ? showCode(l.code) : undefined,
       // (its maker: its Discord posts, as a championship's owner sees them)
-      discord: me && me.steam_id === l.owner ? (l.discord ? { set: true, hint: l.discord.slice(-4) } : { set: false }) : undefined });
+      discord: me && me.steam_id === l.owner ? (l.discord ? { set: true, hint: l.discord.slice(-4) } : { set: false }) : undefined,
+      siteHook: me && me.steam_id === l.owner ? hookView(l) : undefined });
   }
   if (ev.only_ids) o.only = JSON.parse(ev.only_ids);
   o.season = season ? { id: season.id, name: season.name, ...seasonOut(season), about: describeSeason(seasonOut(season)) } : null;
@@ -1429,6 +1436,11 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
   if (action === 'discord') {
     if (l.kind !== RALLY || l.owner !== me.steam_id) return err('only the rally\'s maker can do that', 403);
     return discordSetting(env, l, b, now, site, fetchFn);
+  }
+  if (action === 'sitehook') {                          // a rally's results sent to its maker's website
+    if (l.kind !== RALLY || l.owner !== me.steam_id) return err('only the rally\'s maker can do that', 403);
+    const [status, body] = await siteHookSetting(env, l, b, now, site, fetchFn);
+    return json(body, status);
   }
   // a head-to-head's or a cup's match: no stewards (its maker is one of its drivers); only its two drivers drive it
   if (!STEWARDED.has(l.kind) && ['edit', 'delete', 'penalty', 'dsq', 'steward'].includes(action)) return err('a match has no stewards', 403);

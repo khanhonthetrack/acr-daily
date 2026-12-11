@@ -3088,5 +3088,20 @@ export default {
  "Count the stage again": "ステージを再カウント",
  "All": "すべて",
  "what should the stewards do? reinstate, retire, time, replay, cancel or uncancel": "スチュワードは何をしますか？ reinstate、retire、time、replay、cancel、uncancel のいずれか",
- "{0}: P{1} on the stage, P{2} in the class after it": "{0}：ステージで P{1}、その後クラス内 P{2}"
+ "{0}: P{1} on the stage, P{2} in the class after it": "{0}：ステージで P{1}、その後クラス内 P{2}",
+ "Webhooks": "Webhook",
+ "A championship's owner, or a rally's maker, can give their own site's address (its settings, Your website). Once each event closes, the server sends its results there: a POST with JSON, the event as {0} gives it and, for a championship's round, its season's standings as {1} give them.": "選手権のオーナーまたはラリーの作成者は、自分のサイトのアドレスを設定できます（設定の「あなたのウェブサイト」）。各イベントが終了すると、サーバーがその結果を送信します：JSON の POST で、イベントは {0} と同じ形、選手権のラウンドではシーズン順位も {1} と同じ形です。",
+ "Check the signature: HMAC-SHA256 of the body with your key, in hex. Answer with any 2xx within 10 seconds. Any other answer is tried again every 5 minutes for a day, with the same delivery id. 410 Gone disconnects the address.": "署名を確認してください：本文をあなたのキーで HMAC-SHA256 した値（16 進数）です。10 秒以内に 2xx で応答してください。それ以外の応答では、同じ配信 ID で 5 分ごとに 1 日間再送します。410 Gone を返すとアドレスは解除されます。",
+ "Your website": "あなたのウェブサイト",
+ "Sends each event's results, and the season's standings, to your site as JSON once it closes. Your site gets a POST signed with the key below.": "各イベントの結果とシーズン順位を、終了時に JSON であなたのサイトへ送ります。サイトには下のキーで署名された POST が届きます。",
+ "Send a test": "テスト送信",
+ "Sent: your site answered.": "送信しました：サイトが応答しました。",
+ "Stop sending results to your website?": "ウェブサイトへの結果送信を停止しますか？",
+ "Signing key": "署名キー",
+ "New key": "新しいキー",
+ "Make a new key? Your site must use it from now on.": "新しいキーを作成しますか？今後サイトはそのキーを使う必要があります。",
+ "Sends the rally's final results to your site as JSON once it closes. Your site gets a POST signed with the key below.": "ラリーの最終結果を、終了時に JSON であなたのサイトへ送ります。サイトには下のキーで署名された POST が届きます。",
+ "no website address set": "ウェブサイトのアドレスが設定されていません",
+ "your site answered {0}: it should answer 2xx within 10 seconds": "サイトの応答は {0} でした：10 秒以内に 2xx で応答する必要があります",
+ "give your site's https:// address (a name, not an IP address)": "サイトの https:// アドレスを入力してください（IP アドレスではなくドメイン名）"
 };

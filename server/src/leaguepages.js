@@ -658,7 +658,7 @@ export function leaguePage(id, env, meta = {}) {
     var sv=el('button','btn small',${tq('Save')});sv.style.marginTop='12px';sv.onclick=function(){var v=$('ep').value;
       api('/api/leagues/'+id+'/edit',{name:$('en').value,about:$('ea').value,public:v==='1',hidden:v==='h'})
       .then(function(){msg('sm',${tq('Saved.')},true);load()},function(e){msg('sm',e.message)})};c.appendChild(sv);add(c,el('div','msg'));c.lastChild.id='sm';
-    bannerBox(c,l);discordBox(c,l);
+    bannerBox(c,l);discordBox(c,l);siteHookBox(c,l);
     var dz=el('div','danger-zone');add(dz,el('h3',null,${tq('Delete the championship')}),el('p','note',${tq('Deletes its events, seasons and results for good.')}));
     var del=el('button','btn danger small',${tq('Delete championship')});del.style.marginTop='10px';del.onclick=function(){var t=prompt(F(${tq('Type the championship name to delete it: {0}')},l.name));if(t==null)return;
       api('/api/leagues/'+id+'/delete',{confirm:t}).then(function(){location.href='/rallies'},function(e){msg('dm',e.message)})};
@@ -861,7 +861,23 @@ const DISCORD_BOX_JS = () => `
     else{var inp=el('input');inp.type='text';inp.placeholder='https://discord.com/api/webhooks/…';inp.style.flex='1';inp.style.minWidth='240px';inp.style.width='auto';
       var cb=el('button','btn small',${tq('Connect')});cb.onclick=function(){cb.disabled=true;
         api(to,{webhook:inp.value}).then(after,function(e){cb.disabled=false;msg('dcm',e.message)})};add(r,inp,cb)}
-    c.appendChild(r);add(c,el('div','msg'));c.lastChild.id='dcm'}`;
+    c.appendChild(r);add(c,el('div','msg'));c.lastChild.id='dcm'}
+  // its results sent to the owner's own website (src/sitehooks.js): the address, the key its deliveries are signed with
+  function siteHookBox(c,l,to,after,note){to=to||'/api/leagues/'+id+'/sitehook';after=after||load;var h=l.siteHook||{};add(c,el('h3',null,${tq('Your website')}));
+    add(c,el('p','note',note||${tq('Sends each event\'s results, and the season\'s standings, to your site as JSON once it closes. Your site gets a POST signed with the key below.')}));
+    var dl=el('a',null,${tq('How it works')});dl.href='/developers#webhooks';add(c,dl);
+    var r=el('div','row'),inp=el('input');inp.type='text';inp.placeholder='https://';inp.style.flex='1';inp.style.minWidth='240px';inp.style.width='auto';
+    if(h.set)inp.value=h.url;var sb=el('button','btn small',h.set?${tq('Save')}:${tq('Connect')});
+    sb.onclick=function(){sb.disabled=true;api(to,{url:inp.value}).then(after,function(e){sb.disabled=false;msg('shm',e.message)})};add(r,inp,sb);
+    if(h.set){var tb=el('button','btn ghost small',${tq('Send a test')});tb.onclick=function(){tb.disabled=true;
+        api(to,{test:true}).then(function(){tb.disabled=false;msg('shm',${tq('Sent: your site answered.')},true)},function(e){tb.disabled=false;msg('shm',e.message)})};
+      var rm=el('button','btn ghost small',${tq('Disconnect')});rm.onclick=function(){if(!confirm(${tq('Stop sending results to your website?')}))return;
+        api(to,{remove:true}).then(after,function(e){msg('shm',e.message)})};add(r,tb,rm)}
+    c.appendChild(r);
+    if(h.set){var k=el('div','row');add(k,el('span','muted',${tq('Signing key')}),el('code',null,h.key));
+      var nk=el('button','btn ghost small',${tq('New key')});nk.onclick=function(){if(!confirm(${tq('Make a new key? Your site must use it from now on.')}))return;
+        api(to,{url:h.url,newKey:true}).then(after,function(e){msg('shm',e.message)})};k.appendChild(nk);c.appendChild(k)}
+    add(c,el('div','msg'));c.lastChild.id='shm'}`;
 
 // ------------------------------------------------------------------ teams (src/leagueteams.js, teamscore.js)
 // A season's team championship in words, in the page's language (the API's teamAbout is English)
@@ -1092,6 +1108,8 @@ export function eventPage(id, env, meta = {}) {
     var dcb=$('rallydc');dcb.innerHTML='';
     if(rk&&e.league.discord){var dcc=el('div','card');discordBox(dcc,e.league,'/api/events/'+id+'/discord',load,
       ${tq('Posts to your Discord when the rally opens, a day before it closes, and the final standings. Paste a channel webhook (channel settings › Integrations › Webhooks). Keep it private.')});dcb.appendChild(dcc)}
+    if(rk&&e.league.siteHook){var shc=el('div','card');shc.style.marginTop='12px';siteHookBox(shc,e.league,'/api/events/'+id+'/sitehook',load,
+      ${tq('Sends the rally\'s final results to your site as JSON once it closes. Your site gets a POST signed with the key below.')});dcb.appendChild(shc)}
     if(e.locked)add(a,lockBadge(),el('span','muted',${tq('Private: enter its code to drive it and see the results.')}));
     if(!e.me.signedIn)a.appendChild(steamBtn());
     else if(hk){if(e.me.member)add(a,el('span','badge upcoming',${tq('your match')}))}

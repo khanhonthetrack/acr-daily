@@ -170,6 +170,8 @@ CREATE TABLE IF NOT EXISTS leagues (
                                       -- since 0043 (its old /join/<code> link opens its page)
   banner  INTEGER,                    -- when its banner was last set (ms; in the banner's address), NULL = none
   discord TEXT,                       -- a Discord webhook of the league's channel (the owner's; never sent back whole)
+  site_hook TEXT,                     -- a community website's address: the results POSTed there as JSON (0076, src/sitehooks.js)
+  site_hook_key TEXT,                 -- the key its deliveries are signed with (HMAC-SHA256), shown to the owner
   created INTEGER NOT NULL,
   kind    TEXT NOT NULL DEFAULT 'league',  -- league (a championship); event: a rally's holder (its one event, 0033);
                                    -- h2h / cup: the hidden holder of a head-to-head's or a cup's events
@@ -255,6 +257,7 @@ CREATE TABLE IF NOT EXISTS league_events (
   posted_open    INTEGER,               -- when the league's Discord was told it opened, 24 hours were left, its results
   posted_24h     INTEGER,
   posted_results INTEGER,
+  hooked_results INTEGER,               -- when its results were sent to the league's website (0076), or given up on
   only_ids       TEXT,                  -- JSON [steamId, ...]: only they drive it (a 1v1); NULL: every member
   hide           TEXT                   -- JSON {weather, times, stages}: what is kept from drivers until it ends (0029); NULL: nothing
 );
