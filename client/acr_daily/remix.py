@@ -42,6 +42,13 @@ VERSIONS = {
     # (roads written as pace notes, --pacenotes: CAREER > LICENCES' tests, licences.py)
     '0.4.5': {'url': 'https://github.com/vale981/acr-remixer/releases/download/v0.4.5/acr-remixer.exe',
               'size': 64620544, 'sha256': 'd97d8a1fdaf1ed4f3c35483f8b3983ea46b9d4c666164d81b98ae6024cb1d9e7'},
+    # ACR DAILY's own build (remixer/ in its repository, remixer/ACRDAILY.md: the upstream after 0.4.5 and fixes for
+    # invisible walls, props without collision, gaps at the joins, builds stuck finishing): the backend alone ('bare'),
+    # from .github/workflows/remixer.yml; REMIX from 12 Dec 2026 (hardcore.js remixerFor), the licences (licences.js LC)
+    '0.4.5-acrd.1': {'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v0.4.5-acrd.1/'
+                             'stagegen-backend.exe',
+                     'size': 58232737, 'sha256': '38aad9a95854e6b85cc69ae5bc279e2b4dcfac3cc05da617d309dd2b22237c38',
+                     'bare': True},
 }
 CREDIT = 'ACR Remixer by hiro98 (vale981) and contributors, GPL-3.0-or-later: github.com/vale981/acr-remixer'
 SETTING = 'remix'                         # (settings.json's, before 3 Dec 2026: read once into STATE, never written)
@@ -444,7 +451,7 @@ def relist(game):
 # ---------------------------------------------------------------------- a remixed stage anywhere (events, cups, 1V1s...)
 # An organizer's remixed stage (server src/remixstages.js) is known by its stage id alone: SG<seed>L<length><stage>
 # FullForward says all the remixer needs. Its version: the one the event names (stage 'remix'), else the app's own.
-DEFAULT_VERSION = '0.4.3'
+DEFAULT_VERSION = '0.4.3'          # (an event's remixed stage without a version: made before 0.4.5)
 LEVELS = {'HafrenSouth': 'WalesS4HafrenSouth', 'HafrenNorth': 'WalesS3HafrenNorth', 'Elatia': 'GreeceS3Elatia',
           'Loutraki': 'GreeceS4Loutraki', 'Munster': 'AlsaceS2Munster', 'Saverne': 'AlsaceS4Saverne',
           'Bollene': 'MonteCarloS1Bollene', 'Sisteron': 'MonteCarloS2Sisteron', 'Vargasen': 'SwedenS1Vargasen',
