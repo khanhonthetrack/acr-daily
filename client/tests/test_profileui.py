@@ -53,6 +53,14 @@ class Words(unittest.TestCase):
         self.assertEqual(profileui.result_line(page()['recent'][0]), ('Sun 08 Nov', 'SS1 · Peïra Cava', 'P3 / 40', '+12'))
         self.assertEqual(profileui.result_line(page()['recent'][1])[2:], ('DNF', '-8'))
 
+    def test_a_split_daily_and_its_splits_page(self):
+        r = {'date': '2026-12-12', 'slot': 2, 'place': 20, 'field': 65, 'status': 'finished', 'stage': 'Peïra Cava', 'delta': 30.8,
+             'split': 1, 'splitPlace': 8, 'splitField': 22}
+        self.assertEqual(profileui.result_line(r)[1:], ('SS2 · Peïra Cava · Split 1', 'P8 / 22', '+31'))
+        self.assertEqual(profileui.splits_path(r), '/splits?date=2026-12-12&slot=2#split1')
+        self.assertEqual(profileui.splits_path(page()['recent'][0]), '/splits?date=2026-11-08&slot=1')
+        self.assertEqual(profileui.splits_path(), '/splits')
+
     def test_an_achievements_line(self):
         self.assertTrue(profileui.unlocked_text(ACH[0]).startswith('Unlocked '))
         self.assertTrue(profileui.unlocked_text(ACH[0]).endswith(' · 61.5 %'))

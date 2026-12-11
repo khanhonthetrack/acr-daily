@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { checkAvatar, checkName, checkTeam, driversApi, nameKey, withTeams } from '../src/drivers.js';
-import { chance, cupMatchStmts, cupRated, racePlaces, raceDeltas, RATING, resultsTick, takeDaily } from '../src/rating.js';
+import { chance, cupMatchStmts, cupRated, dailySplits, makeSplits, racePlaces, raceDeltas, RATING, resultsTick, splitSizes, strengthOf, takeDaily } from '../src/rating.js';
 import { ACHIEVEMENTS } from '../src/achievements.js';
 import { lookOfRow } from '../src/shop.js';
 import { tmPlain, tmSpans, tmStyled } from '../src/tmtext.js';
@@ -389,6 +389,99 @@ test('one ranking, never reset: the rating carries on from month to month', asyn
   assert.deepEqual(rk.rows.map((x) => x.steamId), [sid(0), sid(1), sid(2)]);   // (two good days outweigh one bad)
   assert.equal(rk.season, undefined);
 });
+// ------------------------------------------------------------------ splits (matchmaking, from SPLITS_FROM)
+
+test('splits: as many as it takes for none to pass 30, shared out evenly, the top ones a driver bigger', () => {
+  assert.deepEqual(splitSizes(0), []);
+  assert.deepEqual(splitSizes(12), [12]);
+  assert.deepEqual(splitSizes(30), [30]);
+  assert.deepEqual(splitSizes(61), [21, 20, 20]);
+  assert.deepEqual(splitSizes(100), [25, 25, 25, 25]);
+  assert.deepEqual(splitSizes(121), [25, 24, 24, 24, 24]);
+  for (let n = 1; n < 500; n++) {
+    const s = splitSizes(n);
+    assert.equal(s.reduce((a, b) => a + b, 0), n);
+    assert.ok(Math.max(...s) <= 30 && Math.max(...s) - Math.min(...s) <= 1);
+  }
+});
+
+test('splits: best rated first, newcomers at the start rating, ties by races then Steam id', () => {
+  const sp = makeSplits([{ steamId: 'a', locked: 1400 }, { steamId: 'b', locked: 1900 }, { steamId: 'c' }, { steamId: 'd', locked: 1500, races: 3 }], 2);
+  assert.deepEqual([...sp], [['b', 1], ['d', 1], ['c', 2], ['a', 2]]);
+  assert.equal(strengthOf([1500, 1500, 1500]), 1500);
+  assert.ok(strengthOf([3000, 1000]) < 2000 && strengthOf([3000, 1000]) > 1000);
+});
+
+test('a split daily: each split rated as its own race, by the rating the day began with; the board stays whole', async () => {
+  const { env, db } = fakeD1({ RATING_FROM: '2026-12-01', SPLITS_FROM: '2026-12-12' });
+  players(db, 70);
+  // the day before: one race, everyone rated (driver i a bit better than driver i + 1)
+  const r0 = await takeDaily(env, '2026-12-11', 1, 1000, board(70));
+  assert.equal(r0.splits, undefined);
+  const before = new Map(db.prepare('SELECT steam_id, rating FROM ratings').all().map((x) => [x.steam_id, x.rating]));
+  // the slowest of yesterday win today: they stay in the bottom split, rated only against it
+  const rev = { entries: Array.from({ length: 70 }, (_, i) => fin(sid(69 - i), 300000 + i * 1000)) };
+  const r1 = await takeDaily(env, '2026-12-12', 1, 2000, rev);
+  assert.equal(r1.splits, 3);
+  const res = db.prepare("SELECT * FROM daily_results WHERE date = '2026-12-12' AND slot = 1").all();
+  const by = new Map(res.map((x) => [x.steam_id, x]));
+  assert.deepEqual([1, 2, 3].map((s) => res.filter((x) => x.split === s).length), [24, 23, 23]);
+  assert.equal(by.get(sid(0)).split, 1);
+  assert.equal(by.get(sid(69)).split, 3);
+  assert.equal(by.get(sid(69)).place, 1, 'the overall place is the whole board\'s');
+  assert.equal(by.get(sid(69)).split_place, 1);
+  assert.equal(by.get(sid(0)).split_place, 24, 'yesterday\'s winner: last of the top split');
+  assert.equal(by.get(sid(0)).split_field, 24);
+  assert.equal(by.get(sid(23)).split_place, 1);
+  assert.equal(by.get(sid(0)).locked_rating, Math.round(10 * before.get(sid(0))) / 10);
+  // a split's changes add up to about nothing (the fudge aside): it is a race of its own
+  for (const s of [1, 2, 3]) {
+    const sum = res.filter((x) => x.split === s).reduce((a, x) => a + x.delta, 0);
+    assert.ok(Math.abs(sum) < 5, `split ${s}: ${sum}`);
+  }
+  // the second daily of the day is split by the same, locked ratings (the first daily moved nobody's place)
+  await takeDaily(env, '2026-12-12', 2, 3000, board(70));
+  const res2 = new Map(db.prepare("SELECT steam_id, split, locked_rating, rating_before FROM daily_results WHERE date = '2026-12-12' AND slot = 2").all().map((x) => [x.steam_id, x]));
+  for (let i = 0; i < 70; i++) assert.equal(res2.get(sid(i)).split, by.get(sid(i)).split);
+  assert.equal(res2.get(sid(69)).locked_rating, by.get(sid(69)).locked_rating);
+  assert.notEqual(res2.get(sid(69)).rating_before, res2.get(sid(69)).locked_rating, 'the change goes on today\'s rating');
+  // the page's data
+  const sp = await dailySplits(env, '2026-12-12', 1);
+  assert.equal(sp.splits.length, 3);
+  assert.deepEqual(sp.splits.map((x) => x.drivers), [24, 23, 23]);
+  assert.ok(sp.splits[0].sof > sp.splits[1].sof && sp.splits[1].sof > sp.splits[2].sof);
+  const top = sp.splits[2].rows[0];
+  assert.equal(top.steamId, sid(69));
+  assert.equal(top.place, 1);
+  assert.ok(Math.abs(top.after - (top.before + top.delta)) <= 1);
+  assert.equal(await dailySplits(env, '2026-12-13', 1), null);
+  // before SPLITS_FROM: one race
+  const old = await dailySplits(env, '2026-12-11', 1);
+  assert.equal(old.split, false);
+  assert.equal(old.splits.length, 1);
+  db.exec("UPDATE daily_results SET rating_before = NULL WHERE date = '2026-12-11'");   // (rated before 0074: no ratings kept)
+  assert.equal((await dailySplits(env, '2026-12-11', 1)).splits[0].sof, null);
+});
+
+test('/api/splits: the last daily rated by default, before and after, a daily not taken: 404', async () => {
+  const { env, db } = fakeD1({ RATING_FROM: '2026-12-01', SPLITS_FROM: '2026-12-01' });
+  players(db, 5);
+  const json = (data, status = 200) => ({ status, data });
+  const err = (e, status) => ({ status, data: { error: e } });
+  const call = (q) => driversApi(new Request('https://x/api/splits' + q), env, '/api/splits', new URL('https://x/api/splits' + q), null, true, 0, { json, err });
+  assert.equal((await call('')).data.none, true);
+  await takeDaily(env, '2026-12-01', 1, 1000, board(5));
+  await takeDaily(env, '2026-12-01', 2, 2000, board(4, 1));
+  const last = await call('');
+  assert.deepEqual([last.data.date, last.data.slot, last.data.drivers], ['2026-12-01', 2, 5]);
+  assert.deepEqual(last.data.prev, { date: '2026-12-01', slot: 1 });
+  assert.equal(last.data.next, null);
+  assert.equal(last.data.splits[0].split, 1);
+  assert.equal(last.data.splits[0].rows.at(-1).place, null, 'a DNF');
+  assert.equal((await call('?date=2026-12-05&slot=1')).status, 404);
+  assert.equal((await call('?date=nope')).status, 400);
+});
+
 test('the driver page: each championship with the time its open round closes, the soonest first (issue #114)', async () => {
   const { env, db } = fakeD1();
   const me = sid(1), now = Date.now(), H = 3600000;
