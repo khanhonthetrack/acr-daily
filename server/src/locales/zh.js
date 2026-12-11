@@ -3060,5 +3060,7 @@ export default {
  "No more short freezes every few seconds during rally events.": "拉力赛事中不再每隔几秒出现短暂卡顿。",
  "Tossa de Mar: the game's list no longer shows Thiérache, which crashed the game when picked.": "Tossa de Mar：游戏列表不再显示 Thiérache（选中会导致游戏崩溃）。",
  "Liveries: the car filter works again, and the list loads a page at a time.": "涂装：按赛车筛选重新可用，列表按页加载。",
- "Live cars: you see every driver on your stage, whatever language their game is in.": "实时车辆：无论对方游戏使用什么语言，你都能看到同一赛段上的所有车手。"
+ "Live cars: you see every driver on your stage, whatever language their game is in.": "实时车辆：无论对方游戏使用什么语言，你都能看到同一赛段上的所有车手。",
+ "New in COMMUNITY › CARS: JJ SimLab's Mitsubishi Evo VIII, installed in one click, for offline practice (dailies, leagues and CAREER use the game's own cars).": "社区 › 赛车 新增：JJ SimLab 的 Mitsubishi Evo VIII，一键安装，用于离线练习（每日挑战、联赛和生涯使用游戏自带的赛车）。",
+ "A community car, and fixes for custom events and service": "社区赛车，以及自定义赛事和维修区的修复"
 };

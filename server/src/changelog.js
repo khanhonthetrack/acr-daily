@@ -77,8 +77,9 @@ export const CHANGELOG = [
   {
     // since 0.2.11 (b72ed9cf..): #103/#112 (3ca19998), #104 (9d7a6b38), #105 (8de96a37), #108 (ba84eb1b),
     // #109 (441c6793), #110 (8b0137f5), a league's last stage reloaded (01bb5061), live rooms by stage (e8c36b21).
-    version: '0.2.12', date: '2026-12-11', title: N_("Fixes: custom events, repairs at service, the game's menus"), photo: 'alsace',
+    version: '0.2.12', date: '2026-12-11', title: N_("A community car, and fixes for custom events and service"), photo: 'alsace',
     changes: [
+      NEW(N_("New in COMMUNITY › CARS: JJ SimLab's Mitsubishi Evo VIII, installed in one click, for offline practice (dailies, leagues and CAREER use the game's own cars).")),
       FIX(N_("CUSTOM: the second event of the night lets its drivers in (they stayed waiting until a DNS).")),
       FIX(N_("Championships: when the game loads a rally's last stage again after its finish, your result counts (it was a DNF \"the event's stages changed in the game\").")),
       FIX(N_("Damage repaired at the Service Park no longer comes back at the first knock on the next stage.")),

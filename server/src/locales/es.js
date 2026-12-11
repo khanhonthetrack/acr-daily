@@ -3096,5 +3096,7 @@ export default {
  "No more short freezes every few seconds during rally events.": "Se acabaron los pequeños tirones cada pocos segundos en los eventos de rally.",
  "Tossa de Mar: the game's list no longer shows Thiérache, which crashed the game when picked.": "Tossa de Mar: la lista del juego ya no muestra Thiérache, que colgaba el juego al elegirlo.",
  "Liveries: the car filter works again, and the list loads a page at a time.": "Decoraciones: el filtro por coche vuelve a funcionar y la lista carga página a página.",
- "Live cars: you see every driver on your stage, whatever language their game is in.": "Coches en directo: ves a todos los pilotos de tu tramo, sea cual sea el idioma de su juego."
+ "Live cars: you see every driver on your stage, whatever language their game is in.": "Coches en directo: ves a todos los pilotos de tu tramo, sea cual sea el idioma de su juego.",
+ "New in COMMUNITY › CARS: JJ SimLab's Mitsubishi Evo VIII, installed in one click, for offline practice (dailies, leagues and CAREER use the game's own cars).": "Nuevo en COMUNIDAD › COCHES: el Mitsubishi Evo VIII de JJ SimLab, instalado con un clic, para practicar sin conexión (las dailies, las ligas y la CARRERA usan los coches del juego).",
+ "A community car, and fixes for custom events and service": "Un coche de la comunidad y correcciones para eventos personalizados y la asistencia"
 };

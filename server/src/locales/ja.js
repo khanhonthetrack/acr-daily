@@ -3060,5 +3060,7 @@ export default {
  "No more short freezes every few seconds during rally events.": "ラリーイベント中に数秒ごとに起きていた短いカクつきがなくなりました。",
  "Tossa de Mar: the game's list no longer shows Thiérache, which crashed the game when picked.": "Tossa de Mar：ゲームのリストにThiérache（選ぶとゲームがクラッシュ）が表示されなくなりました。",
  "Liveries: the car filter works again, and the list loads a page at a time.": "カラーリング：車のフィルターが再び使えるようになり、リストはページごとに読み込まれます。",
- "Live cars: you see every driver on your stage, whatever language their game is in.": "ライブカー：ゲームの言語に関係なく、同じステージのすべてのドライバーが見えます。"
+ "Live cars: you see every driver on your stage, whatever language their game is in.": "ライブカー：ゲームの言語に関係なく、同じステージのすべてのドライバーが見えます。",
+ "New in COMMUNITY › CARS: JJ SimLab's Mitsubishi Evo VIII, installed in one click, for offline practice (dailies, leagues and CAREER use the game's own cars).": "COMMUNITY › CARS に追加：JJ SimLab の Mitsubishi Evo VIII をワンクリックでインストール。オフライン練習用です（デイリー、リーグ、CAREER はゲーム本来の車を使います）。",
+ "A community car, and fixes for custom events and service": "コミュニティカーと、CUSTOMイベントとサービスの修正"
 };
