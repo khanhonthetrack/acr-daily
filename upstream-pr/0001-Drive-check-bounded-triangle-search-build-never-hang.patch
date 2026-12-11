@@ -1,0 +1,276 @@
+From d62ab188f403c236160496064a1b179db5c772f0 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 11 Dec 2026 20:20:53 +0000
+Subject: [PATCH 1/4] Drive check: bounded triangle search, build never hangs
+ "finishing"
+
+A player's build stayed at "finishing" (99 %) for good. After the stage
+is written, the build runs the offline drive check over the new
+collision. Its probe searched triangles in four size classes, the last
+one open-ended (radius 32 m and up) with the search radius of its
+largest triangle: one huge triangle (a plane under the map, a mountain)
+made every route sample (every 0.25 m, three lines, both directions)
+find every coarse ground triangle of the stage as a candidate. On a 3 km
+synthetic stage with 20000 coarse triangles that took 14 s and 1 GB;
+it grows with route length times triangle count, so long stages on a
+PC with little memory could swap for good.
+
+- probe: triangles are first limited to those whose circle reaches a
+  sample, then searched in size classes that double (each class's
+  search radius is at most twice its smallest triangle); same results,
+  the example above in 0.8 s and 116 MB
+- the build's own step check uses the same classes
+- the drive check after a build runs with a time limit (600 s) and
+  reports SKIPPED instead of holding the build; SystemExit from it
+  (e.g. two containers in the folder) is reported, not raised
+- the collision preview (development only) never fails a build
+
+Verified: tests (new: a huge triangle beside 6000 coarse ones gives the
+same report quickly; the size classes cover every radius; a slow or
+failing drive check is skipped/reported). Not verified on a real build.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_015hzuC7dyKPhTdusFy7s6VH
+---
+ stagegen/build/drivecheck.py      | 33 +++++++++++++++++++++----
+ stagegen/build/wp.py              |  8 ++++--
+ stagegen/cli.py                   | 41 +++++++++++++++++++++++++------
+ tests/test_drive_check_timeout.py | 31 +++++++++++++++++++++++
+ tests/test_drivecheck.py          | 40 ++++++++++++++++++++++++++++++
+ 5 files changed, 138 insertions(+), 15 deletions(-)
+ create mode 100644 tests/test_drive_check_timeout.py
+
+diff --git a/stagegen/build/drivecheck.py b/stagegen/build/drivecheck.py
+index b00c305..c116099 100644
+--- a/stagegen/build/drivecheck.py
++++ b/stagegen/build/drivecheck.py
+@@ -96,6 +96,20 @@ def collision_from_meshes(meshes, names: dict[int, str]) -> Collision:
+     )
+ 
+ 
++def _size_classes(rad: np.ndarray, first: float = 1.0) -> list[tuple[float, float]]:
++    """Intervals (lo, hi] of triangle radii covering `rad`: up to `first` m,
++    then doubling (each class's search radius is at most twice its smallest)."""
++    rad = np.asarray(rad, np.float64)
++    rad = rad[np.isfinite(rad)]
++    if not len(rad):
++        return []
++    out = [(-np.inf, first)]
++    top = float(rad.max())
++    while out[-1][1] < top:
++        out.append((out[-1][1], out[-1][1] * 2.0))
++    return out
++
++
+ def probe(col: Collision, Q: np.ndarray, zref: np.ndarray, above: float = 1.5):
+     """Highest surface at each query point (x, y), at most `above` m over
+     zref. Returns (z, triangle index) with NaN / -1 where there is none."""
+@@ -104,7 +118,9 @@ def probe(col: Collision, Q: np.ndarray, zref: np.ndarray, above: float = 1.5):
+     if not len(col.tris) or not len(Q):
+         return z_out, m_out
+     T = col.tris
+-    # only triangles near the query points
++    # only triangles near the query points: in the box around them, then those
++    # whose circle (centre, radius) reaches a query point (the box of a whole
++    # stage holds most of its collision)
+     lo, hi = Q.min(0) - 1.0, Q.max(0) + 1.0
+     tlo, thi = T[:, :, :2].min(1), T[:, :, :2].max(1)
+     near = np.all(thi >= lo, 1) & np.all(tlo <= hi, 1)
+@@ -112,15 +128,22 @@ def probe(col: Collision, Q: np.ndarray, zref: np.ndarray, above: float = 1.5):
+     T = T[sel0]
+     C = T[:, :, :2].mean(1)
+     rad = np.linalg.norm(T[:, :, :2] - C[:, None, :], axis=2).max(1)
++    if len(T):
++        d_q, _ = cKDTree(Q).query(C, workers=-1)
++        reach = d_q <= rad + 1e-3
++        sel0, T, C, rad = sel0[reach], T[reach], C[reach], rad[reach]
+     a, b, c3 = T[:, 0], T[:, 1], T[:, 2]
+     v0, v1 = c3[:, :2] - a[:, :2], b[:, :2] - a[:, :2]
+     den = v0[:, 0] * v1[:, 1] - v1[:, 0] * v0[:, 1]
+     zbest = np.full(len(Q), -np.inf)
+     mbest = np.full(len(Q), -1)
+-    # size classes, each searched with its own radius (big background
+-    # triangles would otherwise make every search huge)
+-    for lo_r, hi_r in ((0.0, 2.0), (2.0, 8.0), (8.0, 32.0), (32.0, np.inf)):
+-        sel = np.flatnonzero((rad > lo_r) & (rad <= hi_r)) if lo_r else np.flatnonzero(rad <= hi_r)
++    # size classes, each searched with its own radius: within a class the
++    # radius is at most twice the smallest, so a query point finds only the few
++    # triangles that can cover it. (Four classes, the last one open-ended, made
++    # every point of a stage find every big triangle as soon as one was huge:
++    # millions of candidate pairs per chunk, and the build hung "finishing".)
++    for lo_r, hi_r in _size_classes(rad):
++        sel = np.flatnonzero((rad > lo_r) & (rad <= hi_r))
+         if not len(sel):
+             continue
+         tree, R = cKDTree(C[sel]), float(rad[sel].max())
+diff --git a/stagegen/build/wp.py b/stagegen/build/wp.py
+index 2e62840..9c73850 100644
+--- a/stagegen/build/wp.py
++++ b/stagegen/build/wp.py
+@@ -3681,9 +3681,13 @@ def _road_steps(out_meshes, new_cl, lats=(-2.0, 0.0, 2.0), max_jump=0.4, step=1.
+     # triangles in size classes, each searched with its own radius (one radius
+     # from the largest, 50 m background triangles gave thousands of candidates
+     # per sample for the 1-2 m road triangles)
++    # (classes doubling in size: one open-ended class made every sample find
++    # every big triangle once a huge one was near the road)
++    from .drivecheck import _size_classes
++
+     classes = []
+-    for lo_r, hi_r in ((0.0, 2.0), (2.0, 8.0), (8.0, 32.0), (32.0, np.inf)):
+-        sel = np.flatnonzero((rad > lo_r) & (rad <= hi_r)) if lo_r else np.flatnonzero(rad <= hi_r)
++    for lo_r, hi_r in _size_classes(rad):
++        sel = np.flatnonzero((rad > lo_r) & (rad <= hi_r))
+         if len(sel):
+             classes.append((cKDTree(C[sel]), sel, float(rad[sel].max())))
+     found = {}
+diff --git a/stagegen/cli.py b/stagegen/cli.py
+index de7e4f4..fe1f377 100644
+--- a/stagegen/cli.py
++++ b/stagegen/cli.py
+@@ -548,8 +548,8 @@ def _build_wp(a, paks: str) -> int:
+             os.path.join(out, "collision.png"),
+             f"{a.level} seed {a.seed}: built collision (start o, finish #)",
+         )
+-    except (ImportError, KeyError):
+-        pass  # no matplotlib (release build) / own level (renamed paths)
++    except Exception:  # noqa: BLE001
++        pass  # no matplotlib (release build) / own level (renamed paths): a preview, never a reason to fail
+     print(
+         f"placed at offset {tuple(float(x) for x in rep.offset)} m; {rep.packages} packages rewritten; moved "
+         + ", ".join(f"{k} {v}" for k, v in rep.moved.most_common(12))
+@@ -570,16 +570,41 @@ def _build_wp(a, paks: str) -> int:
+     return 0
+ 
+ 
+-def _print_drive_check(out_files) -> None:
+-    """Offline drive check of the container just written (see `check`)."""
++# s: the drive check after a build is a report; past this the build ends without it
++DRIVE_CHECK_TIMEOUT = 600.0
++
++
++def _print_drive_check(out_files, timeout: float | None = None) -> None:
++    """Offline drive check of the container just written (see `check`).
++    Runs beside the build's end with a time limit: the stage is written
++    already, so a check that takes too long (or fails) is reported and the
++    build still ends (a player's build stayed at "finishing" for good)."""
++    import threading
++
+     utoc = next((f for f in out_files if str(f).endswith(".utoc")), None)
+     if utoc is None:
+         return
+-    try:
+-        for line in _drive_check_lines(os.path.dirname(str(utoc))):
+-            print("  check: drive:", line)
+-    except Exception as e:  # a report, never a reason to lose the build
++    timeout = DRIVE_CHECK_TIMEOUT if timeout is None else timeout
++    res: dict = {}
++
++    def run():
++        try:
++            res["lines"] = _drive_check_lines(os.path.dirname(str(utoc)))
++        except BaseException as e:  # noqa: BLE001 - a report, never a reason to lose the build (SystemExit too)
++            res["error"] = e
++
++    th = threading.Thread(target=run, name="drive-check", daemon=True)
++    th.start()
++    th.join(timeout)
++    if th.is_alive():
++        print(f"  check: DRIVE CHECK SKIPPED: not done after {timeout:.0f} s (the stage is written)", flush=True)
++        return
++    if "error" in res:
++        e = res["error"]
+         print(f"  check: DRIVE CHECK FAILED: {type(e).__name__}: {e}")
++        return
++    for line in res.get("lines", []):
++        print("  check: drive:", line)
+ 
+ 
+ def _drive_check_lines(build_dir: str) -> list[str]:
+diff --git a/tests/test_drive_check_timeout.py b/tests/test_drive_check_timeout.py
+new file mode 100644
+index 0000000..a0c0910
+--- /dev/null
++++ b/tests/test_drive_check_timeout.py
+@@ -0,0 +1,31 @@
++# SPDX-FileCopyrightText: 2026 hiro98 (vale981) and the ACR Remixer contributors
++# SPDX-License-Identifier: GPL-3.0-or-later
++
++"""The drive check after a build never keeps the build from ending."""
++
++import time
++
++from stagegen import cli
++
++
++def test_slow_drive_check_is_skipped(monkeypatch, capsys):
++    monkeypatch.setattr(cli, "_drive_check_lines", lambda d: time.sleep(30) or ["never"])
++    t0 = time.perf_counter()
++    cli._print_drive_check(["out/x.utoc"], timeout=0.3)
++    assert time.perf_counter() - t0 < 5.0
++    assert "DRIVE CHECK SKIPPED" in capsys.readouterr().out
++
++
++def test_failing_drive_check_is_reported(monkeypatch, capsys):
++    def boom(d):
++        raise SystemExit("expected one .utoc in out, found 2")
++
++    monkeypatch.setattr(cli, "_drive_check_lines", boom)
++    cli._print_drive_check(["out/x.utoc"], timeout=5.0)
++    assert "DRIVE CHECK FAILED: SystemExit" in capsys.readouterr().out
++
++
++def test_drive_check_lines_are_printed(monkeypatch, capsys):
++    monkeypatch.setattr(cli, "_drive_check_lines", lambda d: ["forward: holes: none"])
++    cli._print_drive_check(["out/x.utoc"], timeout=5.0)
++    assert "check: drive: forward: holes: none" in capsys.readouterr().out
+diff --git a/tests/test_drivecheck.py b/tests/test_drivecheck.py
+index 8759071..56a5b21 100644
+--- a/tests/test_drivecheck.py
++++ b/tests/test_drivecheck.py
+@@ -132,3 +132,43 @@ def test_upside_down_ground_is_flagged():
+     assert not rep.holes and not rep.steps
+     assert rep.upside_down and 148.5 <= rep.upside_down[0][0] <= 150.5 and rep.upside_down[-1][1] >= 299
+     assert not rep.ok and any(line.startswith("UPSIDE-DOWN") for line in rep.lines)
++
++
++def test_size_classes_cover_every_radius():
++    from stagegen.build.drivecheck import _size_classes
++
++    rad = np.array([0.01, 0.5, 1.0, 1.5, 3.0, 47.0, 25_000.0, np.nan, np.inf])
++    cls = _size_classes(rad)
++    for r in rad[np.isfinite(rad)]:
++        assert sum(lo < r <= hi for lo, hi in cls) == 1
++    assert all(hi <= 2 * max(lo, 0.5) for lo, hi in cls[1:])  # each at most twice its smallest
++    assert _size_classes(np.array([])) == []
++
++
++def _big_triangles(n, size, z=-8.0, seed=0):
++    """n triangles of about `size` m scattered over the stage, deep below the road."""
++    rng = np.random.default_rng(seed)
++    c = np.c_[rng.uniform(-50, 350, n), rng.uniform(-200, 200, n)]
++    V, idx = [], []
++    for k, (x, y) in enumerate(c):
++        V += [(x, z, y), (x + size, z, y), (x, z, y + size)]  # baked frame (x, up, y)
++        idx += [3 * k, 3 * k + 2, 3 * k + 1]
++    return MeshOut(
++        np.array(V, np.float32), np.array(idx, np.uint32), GRASS, (0, 0), (0, 0), b"\0\0\0\0.SM_Filler", np.zeros(4)
++    )
++
++
++def test_a_huge_triangle_does_not_blow_up_the_probe():
++    # one triangle tens of km across (a plane under the whole map) next to
++    # thousands of coarse ground triangles: before, every route sample found
++    # all of them as candidates (the build hung at "finishing")
++    import time
++
++    huge = _big_triangles(1, 60_000.0, z=-50.0)
++    huge.vertices[:, [0, 2]] -= 30_000.0
++    road = [_strip(-5, 305, slope)]
++    t0 = time.perf_counter()
++    rep = _check(road + [_big_triangles(6000, 60.0), huge])
++    assert time.perf_counter() - t0 < 20.0
++    ref = _check(road)
++    assert rep.ok and rep.holes == ref.holes and rep.steps == ref.steps
+-- 
+2.43.0
+

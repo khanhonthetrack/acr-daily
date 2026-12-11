@@ -1,0 +1,593 @@
+From c8b49db7f0e21941dced222b54890938420fac1f Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 11 Dec 2026 20:25:27 +0000
+Subject: [PATCH 2/4] Collision follows the actors: no invisible walls, no
+ props without it
+
+Players drove into invisible walls and rocks right beside the road and
+slid through log stacks that had no collision. The baked collision
+(DA_<Level>BakedData) names the actor each mesh comes from, but the
+build decided it triangle by triangle (nearest piece, lateral limit,
+ownership) while the actor itself moved by its pivot, or was parked,
+or stayed behind. Wherever the two rules disagreed, collision and
+visuals parted:
+
+- a prop near a join or the 60 m lateral limit: part of its collision
+  went with another piece (invisible wall there, nothing under the
+  visible prop), or stayed while the prop was left out
+- giant scenery (hillsides, rock walls > 400 m) parked or left in
+  place: its collision near the old road still moved to the new one
+- repeated pieces: collision of main-level and route-cell props
+  (barriers, bales, signs) was copied for every repeat, their visuals
+  are not (those packages exist once)
+- tape poles parked, actors of a variant's cut route cells left where
+  they are: their collision moved to the new road
+- --no-forest/--no-grass: trees hidden, their collision still moved
+- PCG grass rocks and logs moved with the ground, their collision was
+  always dropped
+- long meshes (rockfaces) in repeated cells stood twice: as clipped
+  clones and moved whole (that copy without collision)
+
+Now every actor's visual outcome is recorded (ActorVisuals: moved with
+its transform, kept in place, or dropped) and its collision does the
+same: moved rigidly with the actor's own old->new transform (the same
+rotators the engine uses), kept with giant scenery left in place, left
+out with parked or left-behind actors and in layers without a copy.
+Giant and long meshes split over pieces keep the per-triangle rule,
+which is the rule of their clipped clones (now also when their names
+look like tiles, e.g. SM_..RockfaceTrack0214c); a split that produced
+no clone drops its collision. Foliage collision (any instanced foliage
+actor) is cut into connected parts, each moved by the instances' own
+rule (instance_rule, shared with place_trees) or left out with them;
+synthetic stages keep the old foliage rule. In copies of the host's
+cells long meshes are parked: the clones cover every layer's pieces.
+Tiles, backdrop, service park, origin quad and actors without a
+decoded root keep their existing handling. The report gets a line
+"collision follows the actors: ...".
+
+WPConfig.collision_follows_actors (default on; --cfg
+collision_follows_actors=false restores the old rule).
+
+Verified: synthetic tests (moved collision lands where the engine draws
+the moved mesh, with pitch/roll/scale; layers without a copy drop it;
+foliage parts move like their instances and hidden ones go). Not
+verified in-game or on a real build (no game install here): check the
+build report's drivability and road surface lines and drive a stage.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_015hzuC7dyKPhTdusFy7s6VH
+---
+ stagegen/build/wp.py            | 245 ++++++++++++++++++++++++++++++--
+ tests/test_collision_follows.py | 100 +++++++++++++
+ 2 files changed, 330 insertions(+), 15 deletions(-)
+ create mode 100644 tests/test_collision_follows.py
+
+diff --git a/stagegen/build/wp.py b/stagegen/build/wp.py
+index 9c73850..997621b 100644
+--- a/stagegen/build/wp.py
++++ b/stagegen/build/wp.py
+@@ -144,6 +144,12 @@ class WPConfig:
+     # hills float above or sink into the new ground (a plain horizon looks better)
+     bg_clear: float = float("inf")
+     service_park_radius: float = 150.0  # m around ServiceParkTargetPoint: collision kept unchanged
++    # collision follows what is shown: a prop's baked collision goes where its
++    # actor went (moved whole, like the actor) and goes away with a parked or
++    # left-out actor; foliage instances' collision (rocks, logs, trunks) moves
++    # with the instances. False: the earlier rule (each collision triangle
++    # by itself, which left invisible walls and props without collision)
++    collision_follows_actors: bool = True
+     # foliage, each "move" (follows the piece owning its spot) or "hide" (left out, faster)
+     forest: str = "move"  # PCG forest trees (PCGPartitionActor HISMs)
+     grass: str = "move"  # PCG grass, branches, rocks (PCGGrassContainer)
+@@ -258,6 +264,106 @@ TREE_LABELS = {
+ }
+ 
+ 
++def _actor_of_soft(soft_sub: bytes) -> str:
++    """Actor named by a baked collision mesh's source path (...PersistentLevel.<actor>)."""
++    s = soft_sub[4:].decode("latin-1").rstrip("\x00")
++    if "PersistentLevel." in s:
++        return s.split("PersistentLevel.", 1)[1].split(".", 1)[0]
++    return s.rsplit(".", 1)[-1]
++
++
++def _tri_components(tri: np.ndarray, n_vert: int) -> np.ndarray:
++    """Connected part (shared vertices) of each triangle (T,3): one per
++    foliage instance in a merged collision mesh."""
++    from scipy.sparse import coo_matrix
++    from scipy.sparse.csgraph import connected_components
++
++    tri = np.asarray(tri, np.int64).reshape(-1, 3)
++    if not len(tri):
++        return np.zeros(0, np.int64)
++    a = np.r_[tri[:, 0], tri[:, 1]]
++    b = np.r_[tri[:, 1], tri[:, 2]]
++    g = coo_matrix((np.ones(len(a), np.int8), (a, b)), shape=(n_vert, n_vert))
++    _, lab = connected_components(g, directed=False)
++    return lab[tri[:, 0]]
++
++
++def _move_parts(U: np.ndarray, indices: np.ndarray, rule):
++    """Collision of instanced foliage (U (N,3) world m, triangle indices):
++    each connected part goes where `rule` sends an instance standing at the
++    part's centre: rule(P (K,3)) -> (keep (K,), new P (K,3), yaw delta (K,)
++    rad), as the instances themselves are moved. Returns (new vertices,
++    indices (uint32), kept triangles); hidden parts are left out."""
++    tri = np.asarray(indices, np.int64).reshape(-1, 3)
++    U = np.asarray(U, np.float64)
++    lab = _tri_components(tri, len(U))
++    n = int(lab.max()) + 1 if len(lab) else 0
++    if not n:
++        return np.zeros((0, 3)), np.zeros(0, np.uint32), 0
++    cen = np.stack([np.bincount(lab, U[tri].mean(1)[:, a], minlength=n) for a in range(3)], 1)
++    cen /= np.maximum(np.bincount(lab, minlength=n), 1)[:, None]
++    keep, NW, yaw = rule(cen)
++    sel_t = np.asarray(keep, bool)[lab]
++    if not sel_t.any():
++        return np.zeros((0, 3)), np.zeros(0, np.uint32), 0
++    sel = tri[sel_t]
++    used, inv = np.unique(sel, return_inverse=True)
++    v_lab = np.empty(len(U), np.int64)
++    v_lab[tri.ravel()] = np.repeat(lab, 3)
++    L = v_lab[used]
++    rel = U[used] - cen[L]
++    c, s = np.cos(yaw[L]), np.sin(yaw[L])
++    V = np.c_[c * rel[:, 0] - s * rel[:, 1], s * rel[:, 0] + c * rel[:, 1], rel[:, 2]] + NW[L]
++    return V, inv.ravel().astype(np.uint32), len(sel)
++
++
++class ActorVisuals:
++    """What became of each actor's visuals in a build, so its baked collision
++    (DA_<Level>BakedData meshes name their source actor) does the same: moved
++    with the actor's own transform, kept where the actor stays, left out with
++    a parked or left-behind actor. Before, collision was decided per triangle
++    (nearest piece, lateral limit, ownership) while the actor moved by its
++    pivot: near joins and lateral limits part of a prop's collision went with
++    another piece or stayed while the prop was parked (invisible walls) or
++    was dropped while it was shown (props without collision)."""
++
++    DROP = ("drop",)
++    STAY = ("stay",)
++
++    def __init__(self):
++        self.place: dict = {}  # (source level, layer, actor) -> record
++        self.known: set = set()  # (source level, actor): props with a record
++        self.split: set = set()  # (source level, actor): split over pieces (per-triangle rule, like its clones)
++        self.fol: dict = {}  # (source level, layer, actor) -> any instances moved (False: all hidden)
++        self.fol_known: set = set()
++
++    @staticmethod
++    def moved(p_old_m, rot_old, p_new_m, rot_new) -> tuple:
++        """Record of an actor moved from (p_old_m, rot_old) to (p_new_m, rot_new): the
++        rotation maps old world offsets from the pivot to new ones (row vectors)."""
++        D = _ue_rot(rot_old).T @ _ue_rot(rot_new)
++        return ("move", D, np.asarray(p_old_m, np.float64).copy(), np.asarray(p_new_m, np.float64).copy())
++
++    def note(self, src: int, layer: int, actor: str, rec: tuple) -> None:
++        self.place[(src, layer, actor)] = rec
++        self.known.add((src, actor))
++
++    def foliage(self, src: int, layer: int, actor: str, moved: bool) -> None:
++        k = (src, layer, actor)
++        self.fol[k] = self.fol.get(k, False) or moved
++        self.fol_known.add((src, actor))
++
++    def record(self, src: int, layer: int, actor: str) -> tuple:
++        """What the collision of `actor` does in `layer` (no visual there: dropped)."""
++        return self.place.get((src, layer, actor), self.DROP)
++
++    @staticmethod
++    def apply(U: np.ndarray, rec: tuple) -> np.ndarray:
++        """World points (N,3) m of a moved actor's collision -> their new place."""
++        _, D, p_old, p_new = rec
++        return (np.asarray(U, np.float64) - p_old) @ D + p_new
++
++
+ def _foliage_mode(cfg, owner: str, name: str):
+     """'move' / 'hide' for an instanced foliage component, None for anything else."""
+     if owner.startswith(PCG_FOREST):
+@@ -1459,10 +1565,10 @@ def build_wp_stage(
+     cov_props: list = []  # big props moved: (mesh path, new loc m, rot deg, scale), for the coverage check
+     cov_tree_on = [False]  # set per component: is it the forest (PCG trees)?
+ 
+-    def place_trees(W, source_yaw, layer=0, plant=False):
+-        """Move foliage and compute its orientation from its actual forward axis.
+-        plant: real forest trees that fit no piece go to a generated stretch's
+-        free spots (not distant stand-ins, grass or stamps)."""
++    def instance_rule(W, source_yaw, layer=0):
++        """Where foliage instances (world m) go: (keep, new world m, yaw
++        delta rad); place_trees' rule without the synthetic stretch, shared
++        with the instances' collision."""
+         k, d, s, _ = assign(W, layer=layer)
+         keep = (k >= 0) & lat_ok(s, d, cfg.terrain_clip)
+         NW = W.copy()
+@@ -1480,6 +1586,13 @@ def build_wp_stage(
+             if int(kk) in surf:  # only where the piece's terrain is
+                 dd, _ = surf[int(kk)][0].query(NW[m_, :2], distance_upper_bound=15.0)
+                 keep[np.flatnonzero(m_)] &= np.isfinite(dd)
++        return keep, NW, yaw
++
++    def place_trees(W, source_yaw, layer=0, plant=False):
++        """Move foliage and compute its orientation from its actual forward axis.
++        plant: real forest trees that fit no piece go to a generated stretch's
++        free spots (not distant stand-ins, grass or stamps)."""
++        keep, NW, yaw = instance_rule(W, source_yaw, layer)
+         if synth_mid_tree is not None and keep.any():  # the pieces' own trees keep off the generated road
+             d_m, _ = synth_mid_tree.query(NW[keep, :2])
+             keep[np.flatnonzero(keep)[d_m < 6.0]] = False
+@@ -1722,6 +1835,13 @@ def build_wp_stage(
+     route_z_max = float(new_cl[:, 2].max())
+     scenery_log: list = []  # giant scenery left in place or parked (report)
+     PARK_M = 5000.0  # copies: actors no piece of their layer wants go this far underground
++    # what became of each actor's visuals, for its baked collision (which names
++    # the actor): (layer, actor) -> ("move", rotation (3,3), old pivot m, new
++    # pivot m) | ("stay",) left where it is | ("drop",) parked, hidden or left
++    # behind; (source level, actor) of every prop recorded; giant meshes split
++    # over the pieces (their collision is split with the same rule); foliage
++    # actors (layer, actor) -> instances moved or hidden
++    vis = ActorVisuals()
+ 
+     def process(path, pk, layer, payl):
+         """Move the actors of one package for the pieces of one layer (layer 0:
+@@ -1741,6 +1861,7 @@ def build_wp_stage(
+                 nb, nh = hide_instances(pk.export_bytes(e))
+                 if nh:
+                     payl[i] = nb
++                    vis.foliage(pkg_src[path], layer, own, False)
+                     if layer == 0:
+                         rep.moved["foliage instances left out"] += nh
+         comps = [c for c in decode_components(pk, rules) if c.root and c.loc is not None]
+@@ -1750,18 +1871,30 @@ def build_wp_stage(
+         # long meshes (rockfaces 200 m long; main level and cells): split over pieces
+         long_ = (
+             {k: v for k, v in _giant_mesh_components(fs, pk, cfg.split_mesh_m).items() if k not in giant}
+-            if not layer and cfg.split_mesh_m > 0
++            if cfg.split_mesh_m > 0 and (not layer or (cfg.collision_follows_actors and not pkg_src[path]))
+             else {}
+         )
+ 
+         # big props (rockfaces, embankments, walls) are ground too, for the coverage check
+         cov_big = _giant_mesh_components(fs, pk, 10.0)
+ 
++        src_ = pkg_src[path]
++
++        def actor_of(c):
++            return ex[c.owner].name if c.owner < len(ex) else ""
++
++        def note(c, rec):
++            """Record what became of a prop actor's visuals (not tiles or backdrop: own handling)."""
++            a_ = actor_of(c)
++            if a_ and not (tile_re.match(a_) or bd_key(a_)):
++                vis.note(src_, layer, a_, rec)
++
+         def put(c, loc, rot, kind=None):
+             nonlocal n_moved
+             payl[c.export] = patched_payload(pk, c, loc * 100, rot)
+             touched.add(c.export)
+             n_moved += 1
++            note(c, ActorVisuals.moved(c.loc / 100, c.rot, loc, rot))
+             if kind:
+                 rep.moved[kind if layer == 0 else f"{kind} (copies)"] += 1
+                 if c.export in cov_big and kind not in ("track tile", "backdrop terrain", "filler ground"):
+@@ -1770,6 +1903,11 @@ def build_wp_stage(
+                         (cov_big[c.export], np.asarray(loc, float).copy(), rot, np.ones(3) if sc_ is None else sc_)
+                     )
+ 
++        def park(c):
++            """Underground, out of sight; its collision goes too."""
++            put(c, c.loc / 100 - np.array([0, 0, PARK_M]), c.rot if c.rot is not None else np.zeros(3))
++            note(c, ActorVisuals.DROP)
++
+         for c in comps:
+             own_ = ex[c.owner].name if c.owner < len(ex) else ""
+             if cfg.tapes == "hide" and own_.startswith(("TapePoleActor", "BC_TapeHandleActor")):
+@@ -1778,6 +1916,7 @@ def build_wp_stage(
+                     pk, c, (p_m - np.array([0, 0, PARK_M])) * 100, c.rot if c.rot is not None else np.zeros(3)
+                 )
+                 touched.add(c.export)
++                note(c, ActorVisuals.DROP)
+                 if layer == 0:
+                     rep.moved["tape poles hidden (with their tapes)"] += 1
+                 continue
+@@ -1820,14 +1959,14 @@ def build_wp_stage(
+                             or d_r.min() < 500.0
+                             or cfg.synthetic_ground  # the generated ground replaces the surroundings
+                         ):
+-                            put(c, c.loc / 100 - np.array([0, 0, PARK_M]), c.rot if c.rot is not None else np.zeros(3))
++                            park(c)
+                             rep.moved["giant scenery parked (would float or cut through)"] += 1
+                             scenery_log.append(f"{nm_} parked (bottom {Wg[:, 2].min():.0f} m, {d_r.min():.0f} m away)")
+                             continue
+                         scenery_log.append(f"{nm_} kept (bottom {Wg[:, 2].min():.0f} m, {d_r.min():.0f} m away)")
+                     rep.moved["giant scenery mesh left in place"] += 1
++                    note(c, ActorVisuals.STAY)  # its collision stays with it, not beside the new road
+                     continue
+-                rot_ = c.rot if c.rot is not None else np.zeros(3)
+                 if not layer:
+                     # several pieces may use parts of it (Monte Carlo rockfaces
+                     # carrying the ground beside the road at a village): one
+@@ -1835,12 +1974,18 @@ def build_wp_stage(
+                     # triangle); moved whole with one piece, the others' part
+                     # was missing (the filler showed through beside the road)
+                     giant_split.append((path, c, giant[c.export]))
+-                    put(c, c.loc / 100 - np.array([0, 0, PARK_M]), rot_)
++                    park(c)
++                    vis.split.add((src_, actor_of(c)))
+                     continue
+                 rep.checks.append(f"giant mesh {giant[c.export].rsplit('/', 1)[-1]} carries the route: moved")
+             if c.export in long_ and not (bd_key(own_) or tile_re.match(own_)):
+-                giant_split.append((path, c, long_[c.export]))
+-                put(c, c.loc / 100 - np.array([0, 0, PARK_M]), c.rot if c.rot is not None else np.zeros(3))
++                if not layer:
++                    giant_split.append((path, c, long_[c.export]))
++                    vis.split.add((src_, actor_of(c)))
++                # copies of the host's cells: the clipped clones of the
++                # original (one per piece of every layer) show it; moved whole
++                # as well, it stood twice, a whole rockface without collision
++                park(c)
+                 continue
+             owner = ex[c.owner].name if c.owner < len(ex) else ""
+             p_m = c.loc / 100
+@@ -1898,6 +2043,10 @@ def build_wp_stage(
+             kind = owner.split("_UAID")[0].rstrip("0123456789_")
+             if kind in cfg.debug_skip_kinds:
+                 continue
++            # left where it is (no piece wants it: in the emptied original
++            # place, or a variant's cut cell): no collision beside the new road.
++            # Moving it below replaces this.
++            note(c, ActorVisuals.DROP)
+             if "PlayerStart" in owner:
+                 # where the car is spawned (sits behind the start line, often
+                 # far from the route spline): always with the opening piece
+@@ -1936,7 +2085,7 @@ def build_wp_stage(
+                 if synth_mid_tree is not None and synth_mid_tree.query(loc[:2])[0] < 12.0:
+                     # a start/finish piece's prop reaching onto the generated road
+                     # (Bollene: a house of the start village stood on it)
+-                    put(c, c.loc / 100 - np.array([0, 0, PARK_M]), c.rot if c.rot is not None else np.zeros(3))
++                    park(c)
+                     continue
+                 put(c, loc, rot, kind)
+ 
+@@ -1967,8 +2116,10 @@ def build_wp_stage(
+                 except Exception as ex_:  # layout not understood: hide instead
+                     nb, _ = hide_instances(pk.export_bytes(e))
+                     rep.checks.append(f"forest {e.name}: hidden ({ex_})")
++                    vis.foliage(src_, layer, own_name, False)
+                     st = {"n": 0}
+                 if st.get("n"):
++                    vis.foliage(src_, layer, own_name, True)
+                     payl[i] = nb
+                     n_moved += st["kept"]
+                     if st["kept"] and e.outer in pcg_root_comp:
+@@ -2559,6 +2710,7 @@ def build_wp_stage(
+             md = mds.get(path_g) or new_pkgs.get(path_g) or fs.read(path_g)
+             p = "acr/Content/" + mesh_game[len("/Game/") :] + ".uasset"
+             if p not in fs.index:
++                vis.split.discard((pkg_src[path_g], main0.exports[c.owner].name))
+                 continue
+             mpk = Package(fs.read(p))
+             mi = mesh_export_index(mpk)
+@@ -2602,6 +2754,9 @@ def build_wp_stage(
+                 )
+                 items.append((new_pkg, j, st["tris"] - st["dropped"]))
+             if not items:
++                # nothing of it shown (no part near a piece, or its mesh not
++                # found): no collision either
++                vis.split.discard((pkg_src[path_g], main0.exports[c.owner].name))
+                 continue
+             n_split += len(items)
+ 
+@@ -3011,6 +3166,7 @@ def build_wp_stage(
+         None,
+     )
+     n_sp = 0
++    n_follow: collections.Counter = collections.Counter()
+     if cfg.synthetic_ground:
+         # synthetic ground (first step of synthetic stages): the route's road and
+         # terrain are generated along the new route; the level's track tiles and
+@@ -3109,9 +3265,63 @@ def build_wp_stage(
+             n_sp += 1
+             rep.baked_tris += len(m.indices) // 3
+             continue
++        # collision follows the actor's visuals (moved, kept or left out with it)
++        actor_ = _actor_of_soft(m.soft_sub) if cfg.collision_follows_actors else ""
++        split_ = (m_src, actor_) in vis.split  # clipped clones per piece: the prop rule below, per triangle
++        if not split_ and (m_src, actor_) in vis.known:
++            for lay in my_layers:
++                rec = vis.record(m_src, lay, actor_)
++                if rec[0] == "stay" and lay == 0:
++                    out_meshes.append(m)
++                    rep.baked_tris += len(m.indices) // 3
++                    n_follow["kept in place with its actor"] += 1
++                elif rec[0] == "move":
++                    V = ActorVisuals.apply(U, rec)
++                    out_meshes.append(
++                        W.MeshOut(
++                            V[:, [0, 2, 1]],
++                            m.indices.astype(np.uint32),
++                            m.material_ref,
++                            m.soft_pkg,
++                            m.soft_asset,
++                            m.soft_sub,
++                            m.extra,
++                            m.group,
++                        )
++                    )
++                    rep.baked_tris += len(m.indices) // 3
++                    n_follow["moved with its actor"] += 1
++                else:
++                    n_follow["left out with its actor"] += 1
++            continue
++        if not split_ and not cfg.synthetic_ground and (m_src, actor_) in vis.fol_known:
++            # foliage (rocks, logs, trunks): each connected part goes where the
++            # instance at its spot went (the instances' rule), or away with it
++            for lay in my_layers:
++                if not vis.fol.get((m_src, lay, actor_), False):
++                    n_follow["foliage left out with its instances"] += 1
++                    continue
++                V, idx_f, n_t = _move_parts(U, m.indices, lambda P, lay=lay: instance_rule(P, np.zeros(len(P)), lay))
++                if not n_t:
++                    continue
++                out_meshes.append(
++                    W.MeshOut(
++                        V[:, [0, 2, 1]],
++                        idx_f,
++                        m.material_ref,
++                        m.soft_pkg,
++                        m.soft_asset,
++                        m.soft_sub,
++                        m.extra,
++                        m.group,
++                    )
++                )
++                rep.baked_tris += n_t
++                n_follow["foliage moved with its instances"] += 1
++            continue
+         tri = m.indices.reshape(-1, 3)
+         cen = U[tri].mean(1)
+-        mt = re.search(rb"Track(\d\d)(\d\d)", m.soft_sub)
++        mt = None if split_ else re.search(rb"Track(\d\d)(\d\d)", m.soft_sub)
+         ks = []  # per layer: triangle -> piece (-1: none)
+         if mt:
+             key = mesh_tile(m_src, m)
+@@ -3128,7 +3338,7 @@ def build_wp_stage(
+                 if keep.any() and len(grp[j]) > 1:  # each triangle with its nearest group member
+                     kk_[keep] = nearest_member(j, cen[keep] @ pc.R.T + pc.t)
+                 ks.append(kk_)
+-        elif re.search(rb"Terrain\d{4}", m.soft_sub):
++        elif not split_ and re.search(rb"Terrain\d{4}", m.soft_sub):
+             if filler_h is not None:
+                 mt_ = re.search(rb"Terrain(\d{4})", m.soft_sub)
+                 bd_name = f"SM_{mprefix[0]}Terrain{mt_.group(1).decode()}"
+@@ -3179,8 +3389,8 @@ def build_wp_stage(
+             if bd_piece is None:
+                 continue
+             ks.append(np.where(bd_keep_world(cen), bd_piece, -1))
+-        elif b"PCGGrass" in m.soft_sub:
+-            continue  # grass/rock instances stay behind (not moved)
++        elif not split_ and b"PCGGrass" in m.soft_sub:
++            continue  # grass/rock instances whose instances were not seen moving: left out
+         else:
+             for lay in my_layers:  # props: once per layer that uses their spot
+                 k, d, s, _ = assign(cen, layer=lay)
+@@ -3219,6 +3429,11 @@ def build_wp_stage(
+                 )
+                 rep.baked_tris += len(sel)
+     rep.baked_meshes = len(out_meshes)
++    if cfg.collision_follows_actors:
++        rep.checks.append(
++            "collision follows the actors: "
++            + (", ".join(f"{v} {k}" for k, v in sorted(n_follow.items())) or "no actor named by the collision found")
++        )
+     rep.checks.append(
+         f"service park: {n_sp} collision meshes kept in place"
+         if sp_xy is not None
+diff --git a/tests/test_collision_follows.py b/tests/test_collision_follows.py
+new file mode 100644
+index 0000000..1535277
+--- /dev/null
++++ b/tests/test_collision_follows.py
+@@ -0,0 +1,100 @@
++# SPDX-FileCopyrightText: 2026 hiro98 (vale981) and the ACR Remixer contributors
++# SPDX-License-Identifier: GPL-3.0-or-later
++
++"""Baked collision follows its actor's visuals (moved, kept or left out with it)."""
++
++import numpy as np
++
++from stagegen.build.wp import ActorVisuals, _actor_of_soft, _tri_components, _ue_rot
++from stagegen.geometry import rot_z
++
++
++def _world(local_cm, loc_cm, rot, scale=np.ones(3)):
++    """A mesh's vertices in the world (m), as the engine places them."""
++    return ((local_cm * scale) @ _ue_rot(rot) + loc_cm) / 100
++
++
++def test_moved_actor_takes_its_collision_along():
++    rng = np.random.default_rng(3)
++    local = rng.uniform(-300, 300, (40, 3))  # a log stack, cm
++    S = np.array([1.2, 0.8, 1.0])
++    loc0, rot0 = np.array([12_000.0, -4_500.0, 230.0]), np.array([3.0, 40.0, -2.0])
++    # a piece's rigid move (yaw + translation) plus join smoothing's extra yaw
++    yaw, t = np.radians(-73.0), np.array([5_310.0, 870.0, -12.5])
++    loc1 = rot_z(yaw) @ (loc0 / 100) + t + np.array([0.4, -0.2, 0.3])
++    rot1 = rot0 + np.array([0.0, np.degrees(yaw) + 1.5, 0.0])
++    rec = ActorVisuals.moved(loc0 / 100, rot0, loc1, rot1)
++    before = _world(local, loc0, rot0, S)  # its collision where the prop stood
++    after = _world(local, loc1 * 100, rot1, S)  # the prop where it stands now
++    assert np.allclose(ActorVisuals.apply(before, rec), after, atol=1e-6)
++
++
++def test_unrotated_actor_moves_like_a_piece():
++    # pitch and roll zero, yaw added: the same as moving the collision with
++    # the piece's own rotation (as the tiles' collision is moved)
++    yaw, t = np.radians(121.0), np.array([100.0, -50.0, 3.0])
++    p0 = np.array([30.0, 40.0, 5.0])
++    rec = ActorVisuals.moved(p0, None, rot_z(yaw) @ p0 + t, np.array([0.0, np.degrees(yaw), 0.0]))
++    V = p0 + np.array([[1.0, 2.0, 0.5], [-3.0, 0.0, 1.0]])
++    assert np.allclose(ActorVisuals.apply(V, rec), V @ rot_z(yaw).T + t)
++
++
++def test_records_default_to_dropped():
++    vis = ActorVisuals()
++    vis.note(0, 0, "SM_LogStack_UAID_1", ActorVisuals.DROP)
++    vis.note(0, 0, "SM_LogStack_UAID_1", ActorVisuals.moved(np.zeros(3), None, np.ones(3), None))
++    assert (0, "SM_LogStack_UAID_1") in vis.known
++    assert vis.record(0, 0, "SM_LogStack_UAID_1")[0] == "move"  # the move replaces the default
++    # a layer whose cells don't show it (main level, route cells: not copied)
++    assert vis.record(0, 1, "SM_LogStack_UAID_1") == ActorVisuals.DROP
++    assert (1, "SM_LogStack_UAID_1") not in vis.known  # another level's actor of that name
++
++
++def test_foliage_moved_if_any_instances_moved():
++    vis = ActorVisuals()
++    vis.foliage(0, 0, "PCGGrassContainer_3", False)
++    assert not vis.fol[(0, 0, "PCGGrassContainer_3")]
++    vis.foliage(0, 0, "PCGGrassContainer_3", True)
++    vis.foliage(0, 0, "PCGGrassContainer_3", False)
++    assert vis.fol[(0, 0, "PCGGrassContainer_3")]
++    assert (0, "PCGGrassContainer_3") in vis.fol_known
++
++
++def test_actor_of_soft_path():
++    sub = b"\x2a\x00\x00\x00PersistentLevel.StaticMeshActor_UAID_0123\x00"
++    assert _actor_of_soft(sub) == "StaticMeshActor_UAID_0123"
++    sub = b"\x2a\x00\x00\x00PersistentLevel.BP_Logs_C_7.StaticMeshComponent0\x00"
++    assert _actor_of_soft(sub) == "BP_Logs_C_7"
++    assert _actor_of_soft(b"\x00\x00\x00\x00.SM_LevelTrack0101_GEN") == "SM_LevelTrack0101_GEN"
++
++
++def test_tri_components_one_per_instance():
++    # two separate boxes' worth of triangles merged into one mesh, a third
++    # part sharing a vertex with the first
++    tri = np.array([[0, 1, 2], [2, 1, 3], [4, 5, 6], [6, 5, 7], [3, 8, 9]])
++    lab = _tri_components(tri, 10)
++    assert lab[0] == lab[1] == lab[4] and lab[2] == lab[3] and lab[0] != lab[2]
++    assert len(_tri_components(np.zeros((0, 3), int), 0)) == 0
++
++
++def test_foliage_parts_move_like_their_instances():
++    from stagegen.build.wp import _move_parts
++
++    rng = np.random.default_rng(5)
++    # three rocks (tetrahedra) merged into one collision mesh
++    V, T = [], []
++    for k, c in enumerate([(0, 0, 0), (40, 5, 1), (90, -20, 2)]):
++        V += list(np.asarray(c, float) + rng.uniform(-1, 1, (4, 3)))
++        T += [[4 * k + a, 4 * k + b, 4 * k + d] for a, b, d in ((0, 1, 2), (0, 3, 1), (1, 3, 2), (2, 3, 0))]
++    V, T = np.array(V), np.array(T)
++    yaw, t = np.radians(35.0), np.array([1000.0, 200.0, 5.0])
++
++    def rule(P):  # a piece's rigid move; the rock near x = 40 is hidden
++        return np.abs(P[:, 0] - 40) > 10, P @ rot_z(yaw).T + t, np.full(len(P), yaw)
++
++    Vn, idx, n_t = _move_parts(V, T.ravel(), rule)
++    assert n_t == 8 and len(Vn) == 8  # two rocks kept, whole
++    keep_v = np.r_[0:4, 8:12]
++    assert np.allclose(np.sort(Vn, 0), np.sort(V[keep_v] @ rot_z(yaw).T + t, 0))
++    # triangles still index their own rock's corners
++    assert np.allclose(Vn[idx.reshape(-1, 3)], (V[T[np.r_[0:4, 8:12]]] @ rot_z(yaw).T + t))
+-- 
+2.43.0
+

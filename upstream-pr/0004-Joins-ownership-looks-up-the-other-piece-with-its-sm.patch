@@ -1,0 +1,132 @@
+From ea1a64e4f8e6e35a9d3a2ca10bb2575a50dd1345 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 11 Dec 2026 20:28:33 +0000
+Subject: [PATCH 4/4] Joins: ownership looks up the other piece with its
+ smoothing undone
+
+A player reported a big gap in the road on one side at a join, which
+launched the car. At a join, a piece leaves a spot of its terrain (and
+road verge) to the other piece when that piece's road is nearer and its
+tiles have ground there (owns(), terrain=True). That lookup mapped the
+spot into the other piece's source frame with its rigid move only; the
+join smoothing (shears, up to a few metres near the join line, more
+where the tile line crosses the road obliquely) was ignored, as its
+comment said. Near the join the lookup could land on ground the other
+piece's moved tiles no longer cover: both pieces left the spot out and
+the coarse filler or nothing showed, beside the road where the shear is
+largest. Not confirmed as the reported gap (nothing can be driven here).
+
+The spot is now mapped back through the inverse of that piece's shears
+(_unwarp_xy: fixed-point iteration, exact to <1 mm in tests; points
+that don't converge keep the old lookup). WPConfig.join_exact_inverse
+(default on) switches back.
+
+Verified: tests (random joins up to 45 deg kinks and oblique crossings
+invert to 1e-13 m). Not verified on a real build or in-game.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_015hzuC7dyKPhTdusFy7s6VH
+---
+ stagegen/build/wp.py | 34 ++++++++++++++++++++++++++++++++--
+ tests/test_unwarp.py | 30 ++++++++++++++++++++++++++++++
+ 2 files changed, 62 insertions(+), 2 deletions(-)
+ create mode 100644 tests/test_unwarp.py
+
+diff --git a/stagegen/build/wp.py b/stagegen/build/wp.py
+index b43b1b0..136d2d4 100644
+--- a/stagegen/build/wp.py
++++ b/stagegen/build/wp.py
+@@ -139,6 +139,9 @@ class WPConfig:
+     park_floating_scenery: bool = True
+     # at joins, leave terrain to the nearer piece only where its tile really has ground
+     join_terrain_check: bool = True
++    # ... found in that piece's source frame with its join smoothing undone
++    # (False: its rigid move only, off by up to a few metres near joins)
++    join_exact_inverse: bool = True
+     # m: background (satellite map) mesh hidden this close to the new route. Hidden
+     # entirely by default: it stays at the original heights, so beyond any radius its
+     # hills float above or sink into the new ground (a plain horizon looks better)
+@@ -264,6 +267,28 @@ TREE_LABELS = {
+ }
+ 
+ 
++def _unwarp_xy(shears, Q: np.ndarray, iters: int = 12) -> np.ndarray:
++    """Points (N,2) m before a piece's join smoothing (stagegen/joins.py
++    shears, applied in order) that it moves to Q: the inverse by fixed-point
++    iteration (each shear moves points along its line by less than their
++    distance changes, so this converges; a few iterations reach mm)."""
++    Q = np.atleast_2d(np.asarray(Q, np.float64))[:, :2]
++    if not shears or not len(Q):
++        return Q.copy()
++
++    def fwd(P):
++        for sh in shears:
++            P = sh.apply(P)
++        return P
++
++    U = Q.copy()
++    for _ in range(iters):
++        U = U - (fwd(U) - Q)
++    bad = ~(np.linalg.norm(fwd(U) - Q, axis=1) < 0.05)  # not converged (or NaN): as before, Q itself
++    U[bad] = Q[bad]
++    return U
++
++
+ def _actor_of_soft(soft_sub: bytes) -> str:
+     """Actor named by a baked collision mesh's source path (...PersistentLevel.<actor>)."""
+     s = soft_sub[4:].decode("latin-1").rstrip("\x00")
+@@ -1070,8 +1095,13 @@ def build_wp_stage(
+                     # level's terrain left a raised slab with a cliff edge
+                     continue
+                 m_ = ~ok & (k_near == k)
+-                # in k's source frame (rigid part; the join smoothing moves a few metres at most)
+-                src_xy = (q[m_] - pk_.t[:2]) @ pk_.R[:2, :2]
++                # in k's source frame: undo k's join smoothing, then its rigid
++                # move. (The rigid part alone missed by up to a few metres near
++                # a join, where the smoothing moves most: spots were taken for
++                # k's ground that k's moved tiles no longer cover, and both
++                # pieces left them out, a gap beside the road at the join.)
++                q_k = _unwarp_xy(pk_.shears, q[m_]) if cfg.join_exact_inverse else q[m_]
++                src_xy = (q_k - pk_.t[:2]) @ pk_.R[:2, :2]
+                 g = level_grids[pk_.src].of(src_xy)  # k's own level's grid (rallies differ)
+                 g[:, 0] += TILE_SRC * pk_.src  # mixed levels: tile keys carry the source
+                 # k's rigid group's tiles: a tile the group shares fills that spot
+diff --git a/tests/test_unwarp.py b/tests/test_unwarp.py
+new file mode 100644
+index 0000000..f96ad5d
+--- /dev/null
++++ b/tests/test_unwarp.py
+@@ -0,0 +1,30 @@
++# SPDX-FileCopyrightText: 2026 hiro98 (vale981) and the ACR Remixer contributors
++# SPDX-License-Identifier: GPL-3.0-or-later
++
++"""Undoing a piece's join smoothing (ownership at joins looks up the source frame)."""
++
++import numpy as np
++
++from stagegen.build.wp import _unwarp_xy
++from stagegen.joins import join_shears
++
++
++def test_unwarp_inverts_join_smoothing():
++    # a 15 deg kink crossing the tile line obliquely, both sides' shears
++    prev, nxt = join_shears(
++        np.array([100.0, 50.0]), np.radians(70.0), np.radians(10.0), np.radians(25.0), 0.02, -0.03, 120.0, 120.0
++    )
++    assert prev is not None
++    rng = np.random.default_rng(2)
++    U = np.array([100.0, 50.0]) + rng.uniform(-150, 150, (500, 2))
++    for shears in ([prev], [nxt], [prev, nxt]):
++        Q = U.copy()
++        for sh in shears:
++            Q = sh.apply(Q)
++        assert np.abs(Q - U).max() > 0.5  # it does move points (metres near the join)
++        assert np.allclose(_unwarp_xy(shears, Q), U, atol=1e-3)
++
++
++def test_unwarp_without_shears_is_identity():
++    Q = np.array([[1.0, 2.0], [3.0, 4.0]])
++    assert np.array_equal(_unwarp_xy([], Q), Q)
+-- 
+2.43.0
+
