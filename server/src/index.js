@@ -78,6 +78,7 @@ import { replayPage } from './replaypage.js';
 import { setupsApi } from './setups.js';
 import { setupPage, setupsPage } from './setupspage.js';
 import { publicApi } from './publicapi.js';
+import { siteHookTick } from './sitehooks.js';
 import { EMBED_HEADERS, embedPage } from './embeds.js';
 import { developersPage } from './developerspage.js';
 import { donatePage } from './donatepage.js';
@@ -2336,6 +2337,12 @@ export default {
     }
     // the leagues' own Discord channels: an event opened, 24 hours left, its results (src/leaguesapi.js)
     ctx.waitUntil(leagueDiscordTick(env, t).catch((e) => console.error('league discord', e)));
+    // and their own websites: each closed event's results as JSON (src/sitehooks.js), read from the public API
+    {
+      const site = env.SITE_URL || 'https://acrdaily.com', L = pickLang(new Request(site));
+      ctx.waitUntil(siteHookTick(env, t, (p) => route(new Request(site + p), env, ctx, L))
+        .catch((e) => console.error('site webhooks', e)));
+    }
     // credits (CREDITS_FROM): a finished day's wager daily
     ctx.waitUntil(settleDays(env, t, (d, s) => buildLeaderboard(env, d, s)).catch((e) => console.error('credits', e)));
     // 1V1s and cups (every run: a few minutes late is fine); old messages once a day

@@ -2646,5 +2646,21 @@
  "SHOW HIDDEN (%d)": "MOSTRAR OCULTOS (%d)",
  "CANCELLED": "ANULADO",
  "About %d minutes, before the start: the game restarts to take them in, and DRIVE then only loads them.\n\nMake them now?": "Unos %d minutos, antes de la salida: el juego se reinicia para cargarlos y luego CONDUCIR solo los carga.\n\n¿Crearlos ahora?",
- "Your event": "Tu evento"
+ "Your event": "Tu evento",
+ "%s: P%d on SS%d · P%d in the class after it": "%s: P%d en SS%d · P%d en la clase después",
+ "Whoever runs the event sees it, and everyone once it has closed.": "Lo ve quien organiza el evento, y todos cuando haya cerrado.",
+ "FOR EVERYONE ONCE IT CLOSES": "PARA TODOS AL CERRAR",
+ "Cockpit only: drive from an interior cockpit view with the ACR Daily mod running": "Solo cabina: conduce con una vista interior de cabina y el mod de ACR Daily activo",
+ "%s: not counted, cockpit camera required (%s). Use an interior cockpit view with the ACR Daily mod running.": "%s: no cuenta, se exige cámara de cabina (%s). Usa una vista interior de cabina con el mod de ACR Daily activo.",
+ "COCKPIT CAMERA REQUIRED · WON'T COUNT": "CÁMARA DE CABINA OBLIGATORIA · NO CONTARÁ",
+ "Camera": "Cámara",
+ "Any": "Cualquiera",
+ "Cockpit only": "Solo cabina",
+ "cockpit camera": "cámara de cabina",
+ "cockpit camera (mod required)": "cámara de cabina (mod necesario)",
+ "Dashboard": "Salpicadero",
+ "Cockpit": "Cabina",
+ "External": "Exterior",
+ "Mod off": "Mod apagado",
+ "camera": "cámara"
 }

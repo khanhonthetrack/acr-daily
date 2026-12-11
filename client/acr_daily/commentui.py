@@ -2,8 +2,10 @@
 cup or a ranked rally), a line on how it went ("lost the rear in the hairpin before the split", "the game froze at the
 finish"), sent to the server (server/src/comments.js). Who sees it:
   a daily: everyone, with the driver's time on the website's timing sheet and in Discord's results of the day;
-  a league event's stage (rallies, cup and 1V1 matches too, ranked rallies): only whoever runs it (a championship's
-  owner and admins, a rally's or a cup's maker; ACR Daily's admins for its own and for 1V1s), told in their inbox.
+  a league event's stage (rallies, cup and 1V1 matches too, ranked rallies): whoever runs it (a championship's
+  owner and admins, a rally's or a cup's maker; ACR Daily's admins for its own and for 1V1s), told in their inbox;
+  and once the event has closed everyone on its page, when the driver chose so (FOR EVERYONE) or its organizer opened
+  them all (the event's commentsMode).
 Not after a time trial run: those are driven again and again.
 
 Offered once the run's result is on the server, in a card under the timer that pops up over the game (CommentCard),
@@ -302,12 +304,16 @@ class CommentUI:
     comment_card = None
     _comment_said = None          # on -> what I sent (the box starts from it)
 
-    def offer_comment(self, on, what, kind, short, title=None, show=True, early=False):
+    def offer_comment(self, on, what, kind, short, title=None, show=True, early=False, mode=None):
         """A run whose result is on the server: a comment on it offered. on: what it is on ('2026-11-15/1',
         'event:12/0'); what: the run in a few words ('SS1 · Peïra Cava · 3:21.456'); kind: a key of NOTE (who sees it);
         short: its name ('SS1'); title: the card's top line; show: False when the next-daily card shows it
-        (app.py _offer_next); early: at the finish line, the result not on the server yet (questionnaire.offer)."""
+        (app.py _offer_next); early: at the finish line, the result not on the server yet (questionnaire.offer); mode: a
+        league event's commentsMode (who reads the line once it has closed: 'driver' the driver's choice, 'open',
+        'private')."""
         o = {'on': on, 'what': what, 'kind': kind, 'short': short}
+        if mode:
+            o['mode'] = mode
         if not early and kind != 'hc':            # (REMIX: a score only, no comment: questionnaire.RATE_ONLY)
             self.comment_offer = o
         # (no window over the game any more: the post-race interview, over the stage after the finish and on the

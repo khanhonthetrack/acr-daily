@@ -328,3 +328,50 @@ test('a voice message is gone as soon as its daily is over', async () => {
   await voiceCleanup(env, Date.now()).run();
   assert.deepEqual(db.prepare('SELECT target FROM comment_voice').all().map((r) => r.target), [`${today()}/1`]);
 });
+
+test('comments other drivers can read (#119): the driver\'s choice, or the organizer\'s, shown once the event has closed', async () => {
+  const { env, db } = world();
+  const id = league(db);
+  assert.equal((await call(env, 'POST', '/api/comments', CAL, { on: `event:${id}/0`, text: 'Puncture at the split', open: true })).body.comment.open, true);
+  await say(env, DEE, `event:${id}/0`, 'Into a tree');                                   // (not open: the default)
+  const view = async (who) => (await call(env, 'GET', `/api/events/${id}`, who)).body;
+  assert.equal((await view(null)).commentsMode, 'driver');
+  assert.deepEqual((await view(null)).comments, [], 'not while it is open: no hints for the drivers still to drive');
+  assert.deepEqual((await view(DEE)).comments.map((c) => c.name), ['Dee']);
+  db.prepare('UPDATE league_events SET closes = ? WHERE id = ?').run(Date.now() - 1000, id);
+  assert.deepEqual((await view(null)).comments.map((c) => [c.name, c.open]), [['Cal', true]]);
+  assert.deepEqual((await view(DEE)).comments.map((c) => [c.name, c.open]), [['Cal', true], ['Dee', false]]);
+  // changed without saying: stays open; taken back alone
+  await say(env, CAL, `event:${id}/0`, 'Puncture at the split, lost 20 s');
+  assert.deepEqual((await view(null)).comments.map((c) => c.text), ['Puncture at the split, lost 20 s']);
+  assert.deepEqual((await call(env, 'POST', '/api/comments', CAL, { on: `event:${id}/0`, open: false })).body, { open: false });
+  assert.deepEqual((await view(null)).comments, []);
+  assert.equal((await call(env, 'POST', '/api/comments', CAL, { on: `${today()}/1`, open: true })).status, 400, 'a daily\'s: no');
+  // the organizer opens them all, or closes them all; only the owner may
+  assert.equal((await call(env, 'POST', '/api/leagues/pub00001/comments', CAL, { mode: 'open' })).status, 403);
+  assert.equal((await call(env, 'POST', '/api/leagues/pub00001/comments', ANN, { mode: 'everyone' })).status, 400);
+  assert.equal((await call(env, 'POST', '/api/leagues/pub00001/comments', ANN, { mode: 'open' })).status, 200);
+  assert.deepEqual((await view(null)).comments.map((c) => c.name), ['Cal', 'Dee']);
+  assert.equal((await call(env, 'GET', '/api/leagues/pub00001', null)).body.comments, 'open');
+  await call(env, 'POST', '/api/comments', CAL, { on: `event:${id}/0`, open: true });
+  await call(env, 'POST', '/api/leagues/pub00001/comments', ANN, { mode: 'private' });
+  assert.deepEqual((await view(null)).comments, []);
+  assert.equal((await view(ANN)).comments.length, 2, 'whoever runs it still reads them all');
+});
+
+test("a rally's maker chooses who reads its comments", async () => {
+  const { env, db } = world();
+  const id = league(db, 'event');
+  assert.equal((await call(env, 'POST', `/api/events/${id}/comments`, CAL, { mode: 'open' })).status, 403);
+  assert.deepEqual((await call(env, 'POST', `/api/events/${id}/comments`, ANN, { mode: 'open' })).body, { comments: 'open' });
+  assert.equal((await call(env, 'GET', `/api/events/${id}`, null)).body.commentsMode, 'open');
+});
+
+test("the app's list of events says who reads the comments", async () => {
+  const { env, db } = world();
+  const id = league(db);
+  const mine = async () => (await call(env, 'GET', '/api/me/events', CAL)).body.events.find((e) => e.id === id);
+  assert.equal((await mine()).commentsMode, 'driver');
+  await call(env, 'POST', '/api/leagues/pub00001/comments', ANN, { mode: 'private' });
+  assert.equal((await mine()).commentsMode, 'private');
+});

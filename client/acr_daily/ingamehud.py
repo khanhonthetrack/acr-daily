@@ -381,6 +381,8 @@ SETTINGS = ('respawn', 'damage', 'intensity', 'wear', 'failures', 'penalty', 'ha
 # group, the game's race viewmodel: switched in the car too); one digit each, in this order
 AIDS = ('gearbox', 'abs', 'tc', 'handbrake', 'clutch')
 DASH = ('abs', 'tc', 'gearbox', 'clutch')
+# the active driving camera (main.lua cockpit_tick, its K group): ok (1 cockpit / 0 other), cam (EDrivableCamera id)
+CAMERA = ('ok', 'cam')
 
 
 def camera_groups(parts):
@@ -414,6 +416,7 @@ class ModPulse:
         self._mode = None
         self._settings = self._aids = self._dash = None
         self._penalty = None
+        self._camera = None
 
     def alive(self, now=None):
         now = time.monotonic() if now is None else now
@@ -423,7 +426,7 @@ class ModPulse:
                 if self.fh is None:
                     self.fh = self.opener(self.path) if self.opener else open(self.path, 'rb')
                 self.fh.seek(0)
-                line = self.fh.read(200)
+                line = self.fh.read(280)
                 if line and line[:40] != self.seen:
                     self.seen, self.moved_at = line[:40], now
                     m = self._mode_of(line)
@@ -434,6 +437,7 @@ class ModPulse:
                         self._dash = self._digits(line, 'V', DASH)
                         self._penalty = self._penalty_of(line)
                         self._codriver = self._digits(line, 'C', ('off',))
+                        self._camera = self._digits(line, 'K', CAMERA)
             except (OSError, ValueError):
                 self.close()
             if self.fh is not None and now - self.moved_at > ALIVE_S:
@@ -502,6 +506,11 @@ class ModPulse:
         (not found or still on), None (not said: COPILOT not on, no stage, an older mod)."""
         c = getattr(self, '_codriver', None) if self.alive(now) else None
         return None if c is None else c['off'] == 1
+
+    def camera(self, now=None):
+        """The active driving camera as the mod reports it (main.lua cockpit_tick, its K group): {'ok': 0/1, 'cam': id},
+        or None (no mod running, no stage, or an older mod)."""
+        return getattr(self, '_camera', None) if self.alive(now) else None
 
     def close(self):
         if self.fh is not None:

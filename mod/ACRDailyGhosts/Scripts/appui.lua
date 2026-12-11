@@ -1463,7 +1463,9 @@ function M.tick(t)
         local ok, e = pcall(drive.service_tick, t, tell)
         if not ok then print("[ACRDailyApp] service: " .. tostring(e) .. "\n") end
     end
-    local own =alive and type(state.data) == "table" and tonumber(state.data.own)
+    -- an event locked to interior cockpit views (rules.camera == 'cockpit'): main.lua enforces + reports camera
+    _G.ACRDAILY_COCKPIT_ONLY = alive and type(state.data) == "table" and state.data.cockpitOnly == 1 or nil
+    local own = alive and type(state.data) == "table" and tonumber(state.data.own)
     if own and own ~= own_used and LOADED >= own - 5 and LOADED - own < 300 and
             world_name and world_name:find("MainMenu", 1, true) then
         own_used = own

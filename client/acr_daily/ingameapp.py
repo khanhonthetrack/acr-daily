@@ -594,6 +594,8 @@ class InGameApp:
                 questionnaire.later(self.app)
             elif what == 'tab':                   # (the post-race interview's tabs: question / voice / text)
                 questionnaire.tab(self.app, n)
+            elif what == 'open':                  # (a league stage's line: for everyone too, once it closes)
+                questionnaire.toggle_open(self.app)
             elif what in ('rec', 'play', 'redo'):  # (its voice message: record / stop, listen as team radio, again)
                 questionnaire.voice(self.app, what)
             elif what == 'hot':                   # (the comment key over the stage: appui.lua, questionnaire.hotkey)
@@ -876,6 +878,8 @@ class InGameApp:
                 'aidsOff': 1 if self._aids_off() else 0,
                 # (a league season's team budget: the Service Park's repair time its credits buy, drive.lua service_tick)
                 'service': self._service(),
+                # (an event locked to interior cockpit views: main.lua hooks CycleCamera + enforces cockpit views)
+                'cockpitOnly': 1 if self._cockpit_only() else 0,
                 # (the game started by the app with its set-up in the save: its stages count, appui.lua's own)
                 'own': int(saveslot.SET_UP_AT) if saveslot.SET_UP_AT else None}
 
@@ -892,6 +896,12 @@ class InGameApp:
     def _aids_off(self):
         try:
             return bool(self.app.aids_to_force())
+        except Exception:
+            return False
+
+    def _cockpit_only(self):
+        try:
+            return bool(self.app.cockpit_required())
         except Exception:
             return False
 

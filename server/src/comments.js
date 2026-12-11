@@ -6,13 +6,15 @@
 //     of the day; written until the end of the next day (UTC);
 //   a time trial stage of a week ('tt:2026-11-09/2', as the app names it): with their best on its board once the week
 //     is over (src/commentboard.js), written until a day after it;
-//   a stage of a league event ('event:<id>/<0 = SS1>'), rallies, cup and 1V1 matches too: for the people who run it,
-//     not the other drivers: a championship's owner and admins, a rally's or a cup's maker (each told in their inbox),
-//     and the site's admin (official leagues and cups, 1V1s: GET /api/admin/comments); until a week after it closes.
+//   a stage of a league event ('event:<id>/<0 = SS1>'), rallies, cup and 1V1 matches too: for the people who run it:
+//     a championship's owner and admins, a rally's or a cup's maker (each told in their inbox), and the site's admin
+//     (official leagues and cups, 1V1s: GET /api/admin/comments); until a week after it closes. Once the event has
+//     closed, also for everyone when its driver sent it with {open: true}, or its organizer opened them all (#119:
+//     the league's `comments`, COMMENT_MODES: 'driver' each driver's choice, the default; 'open' all; 'private' none).
 // Only on a stage the driver has a result on: a time, or the DNF it ended on. One line, COMMENT.maxLen characters at
 // most, no swearing or slurs (src/wordfilter.js: refused when sent). The site's admin can take one down (hidden: shown to nobody but its driver); a banned driver's are not shown.
 //
-//   POST /api/comments {on, text}        -> {comment: {on, text, updated} | null}
+//   POST /api/comments {on, text, open?} -> {comment: {on, text, updated, open} | null}
 //   GET  /api/comments/mine?on=a,b       -> {comments: {<on>: text}}: mine on these (the app's box starts from it)
 //   POST /api/comments/voice {on, wav}   the post-race interview's voice message (base64 WAV, 20 s at most; 0060)
 //   GET  /api/comments/voice/:id         -> audio/wav: one, for TV's team radio (its comment hidden: not found)
@@ -34,6 +36,8 @@ import { QUESTIONS } from './questions.js';
 // (liveMs: how far back TV takes the drivers' answers; a voice message, for as long as it is kept, up to liveVoices of
 // them ahead of the liveList newest answers: the user, 2 Dec 2026, none heard on TV all evening, the day's two from the
 // morning were over 6 h old)
+export const COMMENT_MODES = ['driver', 'open', 'private'];
+export const commentMode = (l) => (l && COMMENT_MODES.includes(l.comments) ? l.comments : 'driver');
 export const COMMENT = { maxLen: 200, eventDays: 7, mine: 20, adminDays: 7, adminList: 200, liveMs: 6 * 3600000, liveList: 40,
   liveVoices: 20 };
 // The post-race interview's voice message (0060): a WAV, mono 16-bit, 8 to 22.05 kHz, 20 s at most (a little over
@@ -200,17 +204,21 @@ export async function readersOf(env, l) {
 
 export { boardComments } from './commentboard.js';
 
-/** A league event's comments for its page: every one for whoever runs it (all), else only the viewer's own (sid; none
- *  signed out). Banned drivers' are left out, taken-down ones too but for their own driver.
- *  -> [{steamId, name, no (0 = SS1), text, updated, hidden?}], stage by stage, oldest first. */
-export async function eventComments(env, eventId, all, sid) {
-  if (!all && !sid) return [];
-  const { results } = await env.DB.prepare(`SELECT c.steam_id, p.name, c.target, c.body, c.updated, c.hidden
+/** A league event's comments for its page: every one for whoever runs it (all), else the viewer's own (sid) and, once
+ *  it has closed (shown), the ones open to everyone (mode: its league's commentMode). Banned drivers' are left out,
+ *  taken-down ones too but for their own driver.
+ *  -> [{steamId, name, no (0 = SS1), text, updated, open, hidden?}], stage by stage, oldest first. */
+export async function eventComments(env, eventId, all, sid, mode = 'driver', shown = false) {
+  const pub = shown && mode !== 'private';
+  if (!all && !sid && !pub) return [];
+  const { results } = await env.DB.prepare(`SELECT c.steam_id, p.name, c.target, c.body, c.updated, c.hidden, c.open
       FROM comments c JOIN players p ON p.steam_id = c.steam_id
-     WHERE c.event_id = ?1 AND c.body != '' AND p.banned = 0 AND (?2 OR c.steam_id = ?3) AND (c.hidden = 0 OR c.steam_id = ?3)
-     ORDER BY c.created, c.id`).bind(eventId, all ? 1 : 0, sid || '').all().catch(() => ({ results: [] }));   // (no table yet: 0034)
+     WHERE c.event_id = ?1 AND c.body != '' AND p.banned = 0 AND (c.hidden = 0 OR c.steam_id = ?3)
+       AND (?2 OR c.steam_id = ?3 OR (?4 AND (?5 OR c.open = 1)))
+     ORDER BY c.created, c.id`).bind(eventId, all ? 1 : 0, sid || '', pub ? 1 : 0, mode === 'open' ? 1 : 0).all()
+    .catch(() => ({ results: [] }));   // (no table yet: 0034)
   return results.map((r) => ({ steamId: r.steam_id, name: r.name, no: +r.target.split('/')[1], text: r.body, updated: r.updated,
-    ...(r.hidden ? { hidden: true } : {}) })).sort((a, b) => a.no - b.no);
+    open: mode === 'open' || (mode === 'driver' && !!r.open), ...(r.hidden ? { hidden: true } : {}) })).sort((a, b) => a.no - b.no);
 }
 
 /** A comment on a daily or a time trial changed: its board is built again on the next request. */
@@ -219,12 +227,15 @@ async function dropBoard(env, t, dropDaily) {
   else if (t.kind === 'tt') await dropCached(env, [ttBoardKey(t.week, t.slot)]);
 }
 
-async function setComment(env, me, t, body, now, { json, err, dropDaily }, qa = null) {
+async function setComment(env, me, t, body, now, { json, err, dropDaily }, qa = null, open = null) {
   const ok = await mayComment(env, t, me.steam_id, now);
   if (ok.error) return err(ok.error, ok.status);
-  const old = await env.DB.prepare('SELECT id FROM comments WHERE target = ? AND steam_id = ?').bind(t.target, me.steam_id).first();
+  const old = await env.DB.prepare('SELECT id, open FROM comments WHERE target = ? AND steam_id = ?').bind(t.target, me.steam_id).first();
   if (!old && !body && !qa) return json({ comment: null });
   const stmts = [];
+  // (a league stage's: for everyone too, once the event has closed; not given: as it was)
+  const isOpen = t.kind === 'event' ? (open == null ? !!(old && old.open) : !!open) : false;
+  if (t.kind === 'event' && open != null && old) stmts.push(env.DB.prepare('UPDATE comments SET open = ? WHERE id = ?').bind(isOpen ? 1 : 0, old.id));
   if (old && body === null) {   // the questionnaire's answer alone: a line written on this run before is kept
     stmts.push(env.DB.prepare('UPDATE comments SET updated = ?, q = ?, a = ? WHERE id = ?').bind(now, qa.q, qa.a, old.id));
   } else if (old) {     // changed, or taken back (kept as '': written again later, nobody is told of it twice)
@@ -232,13 +243,13 @@ async function setComment(env, me, t, body, now, { json, err, dropDaily }, qa = 
       ? env.DB.prepare('UPDATE comments SET body = ?, updated = ?, q = ?, a = ? WHERE id = ?').bind(body, now, qa.q, qa.a, old.id)
       : env.DB.prepare('UPDATE comments SET body = ?, updated = ? WHERE id = ?').bind(body, now, old.id));
   } else if (qa) {      // (with the questionnaire's answer: src/questions.js; 0059)
-    stmts.push(env.DB.prepare(`INSERT INTO comments (steam_id, target, event_id, body, created, updated, q, a) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    stmts.push(env.DB.prepare(`INSERT INTO comments (steam_id, target, event_id, body, created, updated, q, a, open) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
       ON CONFLICT (target, steam_id) DO UPDATE SET body = excluded.body, updated = excluded.updated, q = excluded.q, a = excluded.a`)
-      .bind(me.steam_id, t.target, t.kind === 'event' ? t.eventId : null, body || '', now, now, qa.q, qa.a));
+      .bind(me.steam_id, t.target, t.kind === 'event' ? t.eventId : null, body || '', now, now, qa.q, qa.a, isOpen ? 1 : 0));
   } else {
-    stmts.push(env.DB.prepare(`INSERT INTO comments (steam_id, target, event_id, body, created, updated) VALUES (?, ?, ?, ?, ?, ?)
+    stmts.push(env.DB.prepare(`INSERT INTO comments (steam_id, target, event_id, body, created, updated, open) VALUES (?, ?, ?, ?, ?, ?, ?)
       ON CONFLICT (target, steam_id) DO UPDATE SET body = excluded.body, updated = excluded.updated`)
-      .bind(me.steam_id, t.target, t.kind === 'event' ? t.eventId : null, body, now, now));
+      .bind(me.steam_id, t.target, t.kind === 'event' ? t.eventId : null, body, now, now, isOpen ? 1 : 0));
     if (t.kind === 'event') {   // a new one on a league event: whoever runs it is told, in their inbox
       const l = await env.DB.prepare('SELECT id, owner, kind FROM leagues WHERE id = ?').bind(ok.ev.league_id).first();
       const to = (await readersOf(env, l)).filter((x) => x !== me.steam_id);
@@ -250,7 +261,7 @@ async function setComment(env, me, t, body, now, { json, err, dropDaily }, qa = 
   }
   await env.DB.batch(stmts);
   await dropBoard(env, t, dropDaily);
-  return json({ comment: body || qa ? { on: t.target, text: body || '', updated: now, ...(qa || {}) } : null });
+  return json({ comment: body || qa ? { on: t.target, text: body || '', updated: now, ...(qa || {}), ...(t.kind === 'event' ? { open: isOpen } : {}) } : null });
 }
 
 async function adminComments(req, env, path, url, now, { json, err, dropDaily }) {
@@ -355,11 +366,19 @@ export async function commentsApi(req, env, path, url, me, sameOrigin, now, { js
     if (!t) return err('nothing to comment on: a daily, a time trial stage or a league stage');
     const qa = answerOf(b);
     // (the app's questionnaire sends its answer alone, no text: the driver's line, if any, stays as it was)
-    if (b.text == null && qa) return setComment(env, me, t, null, now, { json, err, dropDaily }, qa);
+    const open = typeof b.open === 'boolean' ? b.open : null;
+    if (b.text == null && !qa && open != null) {   // (who may read it, alone: the line stays as it is)
+      if (t.kind !== 'event') return err('only a league stage\'s comment can be open to everyone');
+      const ok = await mayComment(env, t, me.steam_id, now);
+      if (ok.error) return err(ok.error, ok.status);
+      const r = await env.DB.prepare('UPDATE comments SET open = ? WHERE target = ? AND steam_id = ?').bind(open ? 1 : 0, t.target, me.steam_id).run();
+      return r.meta.changes ? json({ open }) : err('no comment of yours there', 404);
+    }
+    if (b.text == null && qa) return setComment(env, me, t, null, now, { json, err, dropDaily }, qa, open);
     const body = text(b.text, COMMENT.maxLen + 1);
     if (body.length > COMMENT.maxLen) return err(`a comment is ${COMMENT.maxLen} characters at most`);
     if (badWord(body)) return err('no swearing or slurs in a comment: say it another way', 422);   // (src/wordfilter.js)
-    return setComment(env, me, t, body, now, { json, err, dropDaily }, qa);
+    return setComment(env, me, t, body, now, { json, err, dropDaily }, qa, open);
   }
   return err('not found', 404);
 }

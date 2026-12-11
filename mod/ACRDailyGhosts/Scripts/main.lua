@@ -19,10 +19,11 @@
 --                      name <id> <seq> <shown> <colour> <the name>   (the driver's name, drawn over their car by the
 --                      game: hud.lua; shown 0: out of sight behind trees or a hill, as the app works it out)
 -- ingame-camera.txt:   CAM <seq> <X> <Y> <Z> <Pitch> <Yaw> <Roll> <horizontal fov> <seq> M <mode> <seq> [N 1 <seq>]
---                      [S ... <seq>] [A ... <seq>] [V ... <seq>] [H <id>... <seq>]
---                      (padded to 160 characters; M: the game's mode, race_mode; N: the game draws the names, hud.lua,
---                      the app's window then doesn't; S / A / V: the race's settings and the player's driving aids,
---                      read_settings / read_aids; H: the cars hidden while in yours, near_hide: no name over them)
+--                      [S ... <seq>] [A ... <seq>] [V ... <seq>] [K <ok><id> <seq>] [H <id>... <seq>]
+--                      (padded to 240 characters: the app reads up to 280; M: the game's mode, race_mode; N: the game
+--                      draws the names, hud.lua, the app's window then doesn't; S / A / V: the race's settings and the
+--                      player's driving aids, read_settings / read_aids; K: the driving camera, COCKPIT.tick (ok 1: an
+--                      interior view); H: the cars hidden while in yours, near_hide: no name over them)
 --
 -- Both files are kept open for the game's whole life, and overwritten in place: opening a file that was just changed
 -- costs the game several ms each time (Windows' virus check: the game thread went from 5 to 10 ms a frame with the
@@ -1536,6 +1537,8 @@ local function write_camera(pc)
     if penalty_now then line = line .. string.format(" P %d %d %d", penalty_now[1], penalty_now[2], cam_seq) end
     -- COPILOT: the game's own co-driver off (codriver_off): "C <1/0> <seq>"
     if codriver_now then line = line .. string.format(" C %d %d", codriver_now, cam_seq) end
+    -- COCKPIT: active driving camera status (cockpit_tick): "K <ok 0/1><cam_id 0-9> <seq>"
+    if cockpit_now then line = line .. string.format(" K %d%d %d", cockpit_now[1], cockpit_now[2], cam_seq) end
     local shot = rawget(_G, "ACRDAILY_SHOT")
     if shot then line = line .. string.format(" W %s %d", shot, cam_seq) end
     -- the cars hidden in your car (near_hide, last frame): "H <id>... <seq>", so the app draws no name over them either
@@ -1548,13 +1551,13 @@ local function write_camera(pc)
         local tail = string.format(" %d", cam_seq)
         local add = " H"
         for _, id in ipairs(hidden) do
-            if #line + #add + #id + 1 + #tail > 159 then break end   -- (the line stays 160 characters at most)
+            if #line + #add + #id + 1 + #tail > 239 then break end   -- (the line stays 240 characters at most)
             add = add .. " " .. id
         end
         line = line .. add .. tail
     end
-    cam_f:seek("set", 0)                            -- (always 160 characters: a shorter line leaves nothing of the last)
-    cam_f:write(line .. string.rep(" ", math.max(0, 159 - #line)) .. "\n")
+    cam_f:seek("set", 0)                            -- (always 240 characters: a shorter line leaves nothing of the last)
+    cam_f:write(line .. string.rep(" ", math.max(0, 239 - #line)) .. "\n")
     cam_f:flush()
     -- (where the camera is: near_hide; and which way it looks: the names over the cars, hud.lua)
     return {X = l.X, Y = l.Y, Z = l.Z, P = r.Pitch, Yw = r.Yaw, R = r.Roll, fov = cm:GetFOVAngle()}
@@ -1881,6 +1884,138 @@ end
 -- .usmap, 24 Nov 2026; not yet seen in the game.)
 local CODRIVER = {look = -1e9, found_t = -1e9, world = nil, objs = {}, said = nil}
 codriver_now = nil
+
+-- COCKPIT (rules.camera == 'cockpit'; appui.lua sets _G.ACRDAILY_COCKPIT_ONLY while a cockpit-only stage is active):
+-- Stored in a global table (0 top-level locals: main.lua is near Lua's 200-local chunk limit).
+-- Method A: hook CarPlayerCameraManager:CycleCamera + periodic guard on GetCurrentCamera() so only the two interior
+-- cockpit views (Gauge / dashboard without wheel, FirstPerson / cockpit with wheel) can be selected while driving.
+-- Method C: report the active camera status on the camera line ("K <ok 0/1><id 0-9> <seq>") so the app can verify it
+-- on the start line and disqualify (DNF) if a forbidden view is used during the stage.
+COCKPIT = {look = -1e9, enforce_t = -1e9, hooked = false, cycling = false, pending = false, lock_was = nil, seen = {}, replay_t = -1e9, replay_ctrl = nil}
+cockpit_now = nil
+
+function COCKPIT.is_replay(t)
+    if t - COCKPIT.replay_t > 2.0 then
+        COCKPIT.replay_t = t
+        local ok, rc = pcall(FindFirstOf, "ReplayController")
+        COCKPIT.replay_ctrl = (ok and rc and rc:IsValid()) and rc or nil
+    end
+    local rc = COCKPIT.replay_ctrl
+    if not (rc and rc:IsValid()) then return false end
+    local ok, playing = pcall(function() return rc:IsPlaying() end)
+    return ok and playing == true
+end
+
+-- Classify the active camera from CarPlayerCameraManager:GetCurrentCamera().
+-- Verified in-game (UE4SS.log):
+--   AcrCameraComponent ...Gauge       -> ok=1, id=2 (cockpit without wheel)
+--   AcrCameraComponent ...FirstPerson -> ok=1, id=3 (cockpit with wheel)
+--   AcrCameraComponent ...Bumper      -> ok=0, id=0
+--   AcrCameraComponent ...Bonnet      -> ok=0, id=1
+--   AcrCameraComponent ...Helmet      -> ok=0, id=4
+--   AcrCameraComponent ...ThirdNear   -> ok=0, id=5
+--   AcrCameraComponent ...ThirdFar    -> ok=0, id=6
+--   AcrCineCameraComponent            -> ok=1, id=8 (menu / countdown flyby / cutscene: never cycle, no false DNF)
+function COCKPIT.classify(cm)
+    if not (cm and cm:IsValid()) then return nil, nil, nil end
+    local okc, comp = pcall(function() return cm:GetCurrentCamera() end)
+    if not (okc and comp and comp:IsValid()) then return nil, nil, nil end
+    local okn, full = pcall(function() return comp:GetFullName() end)
+    if not (okn and type(full) == "string" and #full > 0) then return nil, nil, nil end
+    local low = full:lower()
+    local allowed, cid = nil, 9
+    if low:find("acrcinecamera", 1, true) then
+        allowed, cid = 1, 8
+    elseif low:find("firstperson", 1, true) then
+        allowed, cid = 1, 3
+    elseif low:find("gauge", 1, true) or low:find("dash", 1, true) then
+        allowed, cid = 1, 2
+    elseif low:find("helmet", 1, true) then
+        allowed, cid = 0, 4
+    elseif low:find("bumper", 1, true) then
+        allowed, cid = 0, 0
+    elseif low:find("bonnet", 1, true) or low:find("hood", 1, true) then
+        allowed, cid = 0, 1
+    elseif low:find("thirdnear", 1, true) or low:find("chasenear", 1, true) then
+        allowed, cid = 0, 5
+    elseif low:find("thirdfar", 1, true) or low:find("chasefar", 1, true) or low:find("third", 1, true) or low:find("chase", 1, true) then
+        allowed, cid = 0, 6
+    elseif low:find("gopro", 1, true) or low:find("replay", 1, true) or low:find("tvcamera", 1, true) or low:find("external", 1, true) or low:find("cinematic", 1, true) or low:find("debug", 1, true) then
+        allowed, cid = 0, 7
+    elseif low:find("cockpit", 1, true) or low:find("interior", 1, true) then
+        allowed, cid = 1, 3
+    else
+        -- Unrecognized camera component: log once for diagnostics, treat as disallowed (0, 9) so anti-cheat never fails open
+        allowed, cid = 0, 9
+    end
+    if not COCKPIT.seen[full] then
+        COCKPIT.seen[full] = true
+        log("cockpit: seen camera %s -> ok=%d id=%d", full, allowed, cid)
+    end
+    return allowed, cid, full
+end
+
+function COCKPIT.ensure(cm)
+    if COCKPIT.cycling or not (cm and cm:IsValid()) then return end
+    local allowed, cid = COCKPIT.classify(cm)
+    if allowed == nil or allowed == 1 then
+        if allowed ~= nil then cockpit_now = {allowed, cid} end
+        return
+    end
+    COCKPIT.cycling = true
+    pcall(function()
+        for _ = 1, 8 do
+            cm:CycleCamera()
+            local a2, c2 = COCKPIT.classify(cm)
+            if a2 ~= nil then cockpit_now = {a2, c2} end
+            if a2 == 1 then break end
+        end
+    end)
+    COCKPIT.cycling = false
+end
+
+function COCKPIT.hook()
+    if COCKPIT.hooked or type(RegisterHook) ~= "function" then return end
+    local ok = pcall(RegisterHook, "/Script/acr.CarPlayerCameraManager:CycleCamera", function()
+        if COCKPIT.cycling or not rawget(_G, "ACRDAILY_COCKPIT_ONLY") or watching then return end
+        -- Schedule enforcement on the very next game-thread frame AFTER native CycleCamera completes
+        COCKPIT.pending = true
+    end)
+    if ok then
+        COCKPIT.hooked = true
+        log("cockpit: hooked /Script/acr.CarPlayerCameraManager:CycleCamera")
+    end
+end
+
+function COCKPIT.tick(pc, t)
+    local cm = pc and pc.PlayerCameraManager
+    if not (cm and cm:IsValid()) then
+        cockpit_now = nil
+        return
+    end
+    if not COCKPIT.hooked then COCKPIT.hook() end
+    local locked = rawget(_G, "ACRDAILY_COCKPIT_ONLY") and not watching
+    if locked ~= COCKPIT.lock_was then
+        COCKPIT.lock_was = locked
+        log("cockpit: lock %s", locked and "ON" or "OFF")
+    end
+    local urgent = COCKPIT.pending
+    if not urgent and t - COCKPIT.look < 0.1 then return end
+    COCKPIT.pending = false
+    COCKPIT.look = t
+    local allowed, cid = COCKPIT.classify(cm)
+    if allowed == nil then
+        cockpit_now = nil
+        return
+    end
+    cockpit_now = {allowed, cid}
+    if locked and allowed == 0 and not COCKPIT.is_replay(t) then
+        if urgent or t - COCKPIT.enforce_t >= 0.2 then
+            COCKPIT.enforce_t = t
+            COCKPIT.ensure(cm)
+        end
+    end
+end
 local function codriver_off(t)
     if not rawget(_G, "ACRDAILY_COPILOT") then
         codriver_now = nil
@@ -2635,9 +2770,11 @@ local function tick()
         pcall(read_penalty, t)
         pcall(tell_livery, me, t)
         pcall(codriver_off, t)                         -- (COPILOT: the game's co-driver kept off)
+        pcall(COCKPIT.tick, pc, t)                     -- (COCKPIT: enforce interior cameras + report K tag)
     else
         penalty_now = nil
         codriver_now = nil
+        cockpit_now = nil
     end
     pcall(write_damage, me, t)
     if not watching then pcall(LOOK.write, me, t) end   -- (your own car only: WATCH moves other cars, not yours)
