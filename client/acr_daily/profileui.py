@@ -61,16 +61,31 @@ def career(stats):
 
 
 def result_line(r):
-    """A recent daily: ('Sun 08 Nov', 'SS1 · Peïra Cava', 'P3 / 40', '+12')."""
+    """A recent daily: ('Sun 08 Nov', 'SS1 · Peïra Cava', 'P3 / 40', '+12'). In a split (the server's splits, from 12 Dec
+    2026): the place in the split, and the split said after the stage ('SS1 · Peïra Cava · Split 2', 'P8 / 22')."""
     try:
         day = i18n.strftime(_('%a %d %b'), dt.date.fromisoformat(r['date']).timetuple())
     except (KeyError, ValueError):
         day = r.get('date') or ''
-    where = ' · '.join(x for x in ('SS%s' % r.get('slot', ''), r.get('stage') or '') if x)
-    place = _('DNF') if r.get('status') == 'dnf' or not r.get('place') else 'P%d / %d' % (r['place'], r.get('field') or 0)
+    split = r.get('split')
+    where = ' · '.join(x for x in ('SS%s' % r.get('slot', ''), r.get('stage') or '', _('Split %d') % split if split else '') if x)
+    if r.get('status') == 'dnf' or not r.get('place'):
+        place = _('DNF')
+    elif split and r.get('splitPlace'):
+        place = 'P%d / %d' % (r['splitPlace'], r.get('splitField') or 0)
+    else:
+        place = 'P%d / %d' % (r['place'], r.get('field') or 0)
     d = r.get('delta')
     delta = '' if d is None else ('%+d' % round(d)) if round(d) else '±0'
     return day, where, place, delta
+
+
+def splits_path(r=None):
+    """The website's page of a daily's splits (/splits: everyone's rating change, split by split), at the driver's own
+    split; no daily: the last one rated."""
+    if not r or not r.get('date'):
+        return '/splits'
+    return '/splits?date=%s&slot=%s%s' % (r['date'], r.get('slot') or 1, '#split%d' % r['split'] if r.get('split') else '')
 
 
 def unlocked_text(a):
@@ -320,6 +335,9 @@ class ProfileUI:
             chart = tk.Canvas(p, height=round(110 * k), bg='#0E0E11', highlightthickness=0)
             chart.pack(fill='x', padx=14, pady=(8, 12))
             chart.bind('<Configure>', lambda _e, cv=chart, h=d.get('history') or []: self._rating_chart(cv, h))
+            ln = self._link(p, _('Splits: everyone\'s rating change, daily by daily  ›'), lambda: self.open_page(splits_path()))
+            ln.configure(bg=c.PANEL, anchor='w')
+            ln.pack(anchor='w', padx=14, pady=(0, 12))
         # their leagues and cups
         lc = [((_('League ·') + ' ') + x['name'], lambda i=x['id']: self.open_page('/l/%s' % i)) for x in (d.get('leagues') or [])[:4]]
         lc += [(_('Cup · %s%s') % (x['name'], ' · P%d' % x['place'] if x.get('place') else ''), lambda i=x['id']: self.open_page('/cup/%s' % i))
@@ -359,8 +377,11 @@ class ProfileUI:
             for col, (text, colour, anchor) in enumerate(((day, c.MUTED, 'w'), (where, c.SOFT, 'w'), (place, fg, 'e'),
                                                          (delta, c.GOOD if delta.startswith('+') else c.BAD if delta.startswith('-')
                                                           else c.MUTED, 'e'))):
-                tk.Label(tab, text=text, bg=c.PANEL, fg=colour, font=(c.FONT, 9), anchor=anchor).grid(
-                    row=i, column=col, sticky='ew', padx=(0, 10), pady=1)
+                lb = tk.Label(tab, text=text, bg=c.PANEL, fg=colour, font=(c.FONT, 9), anchor=anchor)
+                lb.grid(row=i, column=col, sticky='ew', padx=(0, 10), pady=1)
+                if col == 3 and r.get('delta') is not None:   # (the change: the daily's splits on the website)
+                    lb.configure(cursor='hand2')
+                    lb.bind('<Button-1>', lambda _e, x=r: self.open_page(splits_path(x)))
 
     def _rating_chart(self, cv, history):
         """The rating after each race: a line, its lowest and highest figures on the left, the last one marked."""
