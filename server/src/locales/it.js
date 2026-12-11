@@ -3123,5 +3123,6 @@ export default {
  "Cancel SS{0} for everyone? Nobody's time on it counts, and the drivers out on it go on. The reason is shown to everyone.": "Annullare la SS{0} per tutti? Nessun tempo su di essa conta e i piloti ritirati lì proseguono. Il motivo è visibile a tutti.",
  "Count the stage again": "Conta di nuovo la prova",
  "All": "Tutti",
- "what should the stewards do? reinstate, retire, time, replay, cancel or uncancel": "cosa devono fare i commissari? reinstate, retire, time, replay, cancel o uncancel"
+ "what should the stewards do? reinstate, retire, time, replay, cancel or uncancel": "cosa devono fare i commissari? reinstate, retire, time, replay, cancel o uncancel",
+ "{0}: P{1} on the stage, P{2} in the class after it": "{0}: P{1} sulla prova, P{2} nella classe dopo"
 };

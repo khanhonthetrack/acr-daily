@@ -3087,5 +3087,6 @@ export default {
  "Cancel SS{0} for everyone? Nobody's time on it counts, and the drivers out on it go on. The reason is shown to everyone.": "要为所有人取消 SS{0} 吗？该赛段的成绩对任何人都不计入，在此退赛的车手可以继续。原因对所有人可见。",
  "Count the stage again": "重新计入赛段",
  "All": "全部",
- "what should the stewards do? reinstate, retire, time, replay, cancel or uncancel": "干事要做什么？reinstate、retire、time、replay、cancel 或 uncancel"
+ "what should the stewards do? reinstate, retire, time, replay, cancel or uncancel": "干事要做什么？reinstate、retire、time、replay、cancel 或 uncancel",
+ "{0}: P{1} on the stage, P{2} in the class after it": "{0}：赛段 P{1}，之后组别内 P{2}"
 };

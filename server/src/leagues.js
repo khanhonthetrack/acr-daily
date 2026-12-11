@@ -464,6 +464,24 @@ export function eventStandings(ev, entries, times, now = Date.now(), penalties =
     x.rank = p && p.totalMs === x.totalMs && p.driven === x.driven && !!p.classified === !!x.classified ? p.rank : i + 1;
   });
   fin.forEach((r) => { r.gapMs = r.totalMs - fin[0].totalMs; });
+  // several classes: each stage's places within each class too, on the stage (clsPos) and over the rally so far
+  // (clsCumPos), for the end of a stage (issue #119, giogas_02: "class standings at each stage's end")
+  if (eventClasses(ev).length > 1) {
+    const clsOf = new Map(rows.map((r) => [r.steamId, r.cls || '']));
+    stages.forEach((on, k) => {
+      const byCls = new Map();
+      for (const x of on) { const c = clsOf.get(x.steamId) || ''; byCls.set(c, [...(byCls.get(c) || []), x]); }
+      for (const list of byCls.values()) {
+        const st = [...list].sort((a, b) => a.totalMs - b.totalMs);
+        rankBy(st, 'totalMs', 'clsPos');
+        rankBy([...list].sort((a, b) => a.cumMs - b.cumMs), 'cumMs', 'clsCumPos');
+      }
+      for (const r of rows) {
+        const cell = r.stages[k], x = on.find((y) => y.steamId === r.steamId);
+        if (cell && x && !cell.retired && !cell.cancelled) Object.assign(cell, { clsPos: x.clsPos, clsCumPos: x.clsCumPos });
+      }
+    });
+  }
   // several classes (a multi-class event, a CUSTOM one too: the user, 4 Dec 2026): each class's own place and gap
   if (eventClasses(ev).length > 1) {
     const byCls = new Map();

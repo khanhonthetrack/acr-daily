@@ -1160,10 +1160,12 @@ export function eventPage(id, env, meta = {}) {
         else if(s&&s.retired){add(td,ms(s.totalMs));td.className='r t muted';td.appendChild(el('small','pen',${tq('DNF')}));td.title=(s.reason?s.reason+' · ':'')+${tq('not driven: the slowest time on the stage + the retirement penalty')}}
         else if(s&&s.totalMs==null){add(td,'✓');td.title=${tq('driven (times hidden until the event ends)')}}
         else if(s){add(td,ms(s.totalMs));var bits=[];if(s.penaltyMs)bits.push(pen(s.penaltyMs));if(s.pos)bits.push('P'+s.pos);
+          if(s.clsPos&&!g&&r.cls)bits.push(r.cls+' P'+s.clsPos);   // (several classes: the place in its own, #119)
           if(bits.length)td.appendChild(el('small',s.penaltyMs?'pen':null,bits.join(' · ')));
           if(s.stewardMs)td.appendChild(el('small','st'+(s.stewardMs<0?' back':''),F(${tq('{0} stewards')},secs(s.stewardMs))));
           td.title=F(${tq('stage time {0}')},ms(s.timeMs))+(s.penaltyMs?' + '+F(${tq('{0} game penalty')},pen(s.penaltyMs)):'')+(s.stewardMs?' '+F(${tq('{0} from the stewards')},secs(s.stewardMs)):'')+
-            (s.pos?' · '+F(${tq('P{0} on the stage, P{1} overall after it')},s.pos,s.cumPos):'')+(s.cumGapMs?' · '+F(${tq('{0} behind the best after it')},gap(s.cumGapMs)):'')}return td});
+            (s.pos?' · '+F(${tq('P{0} on the stage, P{1} overall after it')},s.pos,s.cumPos):'')+
+            (s.clsPos&&r.cls?' · '+F(${tq('{0}: P{1} on the stage, P{2} in the class after it')},r.cls,s.clsPos,s.clsCumPos):'')+(s.cumGapMs?' · '+F(${tq('{0} behind the best after it')},gap(s.cumGapMs)):'')}return td});
       var tot=el('td','r tot');var gp=el('td','r muted');
       // (the Gap column: gaps only; why a DNF or a DSQ, a time still hidden or so far: under the total, a UI review)
       function why(x){if(x)tot.appendChild(el('small','why',x))}

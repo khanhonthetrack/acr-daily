@@ -244,7 +244,9 @@ async function resultsOf(env, { leagueId = null, eventId = null, eventIds = null
   return out;
 }
 const EMPTY = { entries: [], times: [], penalties: [] };
-const evSpec = (ev) => ({ stages: JSON.parse(ev.stages), opens: ev.opens, closes: ev.closes,
+// (car_class / car_classes: a multi-class event's places in each class, leagues.js eventClasses; left out, no class
+// places were ever given: the app's class column said – for everyone)
+const evSpec = (ev) => ({ stages: JSON.parse(ev.stages), opens: ev.opens, closes: ev.closes, car_class: ev.car_class, car_classes: ev.car_classes,
   retireMs: ((JSON.parse(ev.rules || '{}') || {}).retire || 0) * 60000 });
 const standingsOf = (ev, res, now) => eventStandings(evSpec(ev), res.entries, res.times, now, res.penalties);
 const divisionsOf = (l) => (l.kind === 'league' && l.divisions ? JSON.parse(l.divisions) : []);

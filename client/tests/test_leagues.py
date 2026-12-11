@@ -1897,3 +1897,16 @@ class LiveSplits(unittest.TestCase):
             ui._league_field_fetch(run)
         ui.api.event.assert_called_once_with(7)
         self.assertEqual([x['name'] for x in run['field'][1]], ['Ann', 'Ben'])
+
+
+class ClassLine(unittest.TestCase):
+    """A multi-class event's stage: my place in my class on it and after it (#119 class standings)."""
+
+    def test_said_from_the_standings(self):
+        from acr_daily.leagueui import class_line
+        ev = {'standings': [{'steamId': 'a', 'cls': 'Rally2/R5', 'stages': [{'clsPos': 1, 'clsCumPos': 1}]},
+                            {'steamId': 'b', 'cls': 'Rally4', 'stages': [{'pos': 3, 'clsPos': 2, 'clsCumPos': 1}, None]}]}
+        self.assertEqual(class_line(ev, 'b', 0), 'Rally4: P2 on SS1 · P1 in the class after it')
+        self.assertIsNone(class_line(ev, 'b', 1), 'not there yet')
+        self.assertIsNone(class_line(ev, 'c', 0))
+        self.assertIsNone(class_line({'standings': [{'steamId': 'b', 'stages': [{'pos': 1}]}]}, 'b', 0), 'one class')

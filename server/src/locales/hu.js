@@ -3087,5 +3087,6 @@ export default {
  "Cancel SS{0} for everyone? Nobody's time on it counts, and the drivers out on it go on. The reason is shown to everyone.": "Törlöd az SS{0}-t mindenkinek? Senki ideje nem számít rajta, és akik ott kiestek, folytathatják. Az indoklást mindenki látja.",
  "Count the stage again": "Szakasz újra számít",
  "All": "Mind",
- "what should the stewards do? reinstate, retire, time, replay, cancel or uncancel": "mit tegyenek a versenybírók? reinstate, retire, time, replay, cancel vagy uncancel"
+ "what should the stewards do? reinstate, retire, time, replay, cancel or uncancel": "mit tegyenek a versenybírók? reinstate, retire, time, replay, cancel vagy uncancel",
+ "{0}: P{1} on the stage, P{2} in the class after it": "{0}: P{1} a szakaszon, P{2} a kategóriában utána"
 };

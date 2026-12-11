@@ -168,3 +168,27 @@ test('a stage cancelled by the stewards counts for nobody; its DNFs go on; count
   assert.equal(ben2.stages[2].retired, true);
   assert.notEqual(ben2.totalMs, 300000);
 });
+
+test('a multi-class event: each driver\'s place in their class, on each stage and after it (#119 class standings)', async () => {
+  const { env, db, id } = world();
+  db.prepare("UPDATE league_events SET car = NULL, car_classes = ? WHERE id = ?").run(JSON.stringify(['Rally2/R5', 'Rally4']), id);
+  db.prepare("INSERT INTO players (steam_id, name, created) VALUES (?, 'Dan', 0)").run(sid(4));
+  db.prepare("INSERT INTO league_members (league_id, steam_id, joined, role) VALUES ('club0001', ?, 0, 'member')").run(sid(4));
+  const drive = async (who, car, times) => {
+    await call(env, `/api/events/${id}/start`, who, { car, at: NOW - 900000 });
+    for (let no = 0; no < times.length; no++) {
+      if (no) await call(env, `/api/events/${id}/begin`, who, { no, at: NOW - 800000 + no });
+      await call(env, `/api/events/${id}/stage`, who, { no, timeMs: times[no], penaltyMs: 0 });
+    }
+  };
+  await drive(BEN, 'VW Polo GTI R5', [200000, 100000]);
+  await drive(CAT, 'Peugeot 208 Rally4', [230000, 90000]);
+  await drive(sid(4), 'Peugeot 208 Rally4', [220000, 120000]);
+  let ev = (await call(env, `/api/events/${id}`, CAT)).body;
+  ev = ev.event || ev;
+  const row = (s) => ev.standings.find((r) => r.steamId === s);
+  assert.deepEqual(row(CAT).stages.slice(0, 2).map((x) => [x.pos, x.clsPos, x.clsCumPos]), [[3, 2, 2], [1, 1, 1]],
+    'Cat: P3 overall on SS1 but P2 in Rally4; fastest on SS2, and ahead in Rally4 after it');
+  assert.deepEqual(row(sid(4)).stages[1].clsCumPos, 2);
+  assert.deepEqual(row(BEN).stages.slice(0, 2).map((x) => x.clsPos), [1, 1], 'alone in Rally2');
+});

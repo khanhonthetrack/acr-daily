@@ -163,6 +163,18 @@ def _left(ms_left):
     return _('%d d %d h') % (d, h) if d else _('%d h %02d min') % (h, m) if h else _('%d min') % m
 
 
+def class_line(ev, me, k):
+    """My place in my class on stage k and after it, from an event's standings: 'Rally4: P2 on SS3 · P1 in the
+    class after it', or None (not there yet, one class, or a stage not counted)."""
+    row = next((r for r in (ev or {}).get('standings') or () if r.get('steamId') == me), None)
+    cells = (row or {}).get('stages') or ()
+    cell = cells[k] if k < len(cells) else None
+    if not row or not cell or not cell.get('clsPos') or not row.get('cls'):
+        return None
+    return _('%s: P%d on SS%d · P%d in the class after it') % (row['cls'], cell['clsPos'], k + 1,
+                                                              cell.get('clsCumPos') or cell['clsPos'])
+
+
 class LeaguesUI:
     # what an App has before _league_init gives it its own (the tests build bare ones: App.__new__)
     league_events = ()
@@ -2015,6 +2027,8 @@ class LeaguesUI:
         # a comment on the stage, for whoever runs the event: its card pops up (commentui.py; sent after the stage's result)
         self.offer_comment('event:%d/%d' % (ev['id'], k), '%s · SS%d · %s' % (ev['name'], k + 1, fmt_ms(time_ms + pen_ms)),
                            ev.get('kind') or 'league', 'SS%d' % (k + 1), title=_('SS%d FINISHED') % (k + 1))
+        if len(ev.get('carClasses') or ()) > 1:   # (several classes: my place in mine, on the stage and after it)
+            self._league_class_after(ev, k, '%s · SS%d · %s' % (ev['name'], k + 1, fmt_ms(time_ms + pen_ms)))
         e = ev['entry'] = ev.get('entry') or {'status': 'running', 'done': 0, 'totalMs': 0}
         e['done'], e['totalMs'] = k + 1, (e.get('totalMs') or 0) + time_ms + pen_ms
         n = len(ev['stages'])
@@ -2048,6 +2062,37 @@ class LeaguesUI:
                                                 k + 1, fmt_ms(time_ms), round(pen_ms / 1000), k + 2, ev['stages'][k + 1]['name'])
                                      + ' ' + STOP_HINT)
         self._render_leagues()
+
+    CLASS_WAITS_S = (3, 6, 12, 24)               # (the stage's result on its way to the server: asked again)
+
+    def _league_class_after(self, ev, k, what):
+        """A multi-class event's stage k just sent: my place in my class on it and after it (the server's standings,
+        leagues.js clsPos / clsCumPos; issue #119, giogas_02: "class standings at each stage's end"), said on the
+        stage's card in the game (the interview's line, questionnaire.offer) and under the app's status."""
+        me = self.s.get('steamId')
+        api = getattr(self, 'api', None)
+        if not me or api is None:
+            return
+
+        def go():
+            for wait in self.CLASS_WAITS_S:
+                time.sleep(wait)
+                try:
+                    d = api.event(ev['id']) or {}
+                except Exception:
+                    continue
+                line = class_line(d.get('event') or d, me, k)
+                if line:
+                    _c().ui(self.root, said_it, line)
+                    return
+
+        def said_it(line):
+            self.offer_comment('event:%d/%d' % (ev['id'], k), '%s · %s' % (what, line), ev.get('kind') or 'league',
+                               'SS%d' % (k + 1), title=_('SS%d FINISHED') % (k + 1))
+            cur = self.sub_l.cget('text') if hasattr(self, 'sub_l') else ''
+            if line not in cur:
+                self.sub_l.configure(text=('%s  ·  %s' % (cur, line)) if cur else line)
+        threading.Thread(target=go, daemon=True, name='class-place').start()
 
     def _league_rearm(self, run):
         """A run that didn't count (outside the event's rally, or its set-up changed in the game): the same stage again.

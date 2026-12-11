@@ -3087,5 +3087,6 @@ export default {
  "Cancel SS{0} for everyone? Nobody's time on it counts, and the drivers out on it go on. The reason is shown to everyone.": "SS{0} を全員分キャンセルしますか？このステージのタイムは誰のものもカウントされず、ここでリタイアしたドライバーは先に進めます。理由は全員に表示されます。",
  "Count the stage again": "ステージを再カウント",
  "All": "すべて",
- "what should the stewards do? reinstate, retire, time, replay, cancel or uncancel": "スチュワードは何をしますか？ reinstate、retire、time、replay、cancel、uncancel のいずれか"
+ "what should the stewards do? reinstate, retire, time, replay, cancel or uncancel": "スチュワードは何をしますか？ reinstate、retire、time、replay、cancel、uncancel のいずれか",
+ "{0}: P{1} on the stage, P{2} in the class after it": "{0}：ステージで P{1}、その後クラス内 P{2}"
 };
