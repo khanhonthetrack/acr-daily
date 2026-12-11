@@ -40,6 +40,7 @@ const CSS = `<style>
 .lhero .txt,.lhero .cardw{position:relative}
 .lhero .kick{font:700 15px/1 'Barlow Condensed',sans-serif;letter-spacing:.24em;color:#FF4655;text-transform:uppercase}
 .lhero h1{margin:8px 0 0;font:700 84px/.9 'Barlow Condensed',sans-serif;letter-spacing:.01em;text-transform:uppercase}
+.lsoon{border:1px solid #2b2b31;background:#000;padding:28px 30px;font:700 22px/1.2 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#a1a1aa}
 .lhero h1 i.beta{display:inline-block;vertical-align:middle;margin-left:16px;padding:5px 10px 4px;background:#fff;color:#000;font:700 18px/1 'Barlow Condensed',sans-serif;letter-spacing:.2em;font-style:normal}
 .lhero h1 span{display:block;font-size:22px;letter-spacing:.32em;color:#a1a1aa;margin-top:10px;font-weight:600}
 .lhero p{max-width:560px;color:#d4d4d8;font-size:16px;line-height:1.55;margin:16px 0 0}
@@ -169,11 +170,11 @@ export function licencesPage(env) {
     add(c,add(el('div','cls'),el('small',null,${tq('Licence')}),el('b',null,l.name)));
     add(c,add(el('div','who'),document.createTextNode(${tq('Holder')}),el('b',null,ME&&ME.name?ME.name:${tq('Sign in with Steam')})));
     add(c,el('div','no',(ME&&ME.steamId?'No. '+String(ME.steamId).slice(-8):'No. ——')+'  ·  '+l.total+' '+${tq('tests')}));
-    var st=l.gold?el('div','stamp gold',${tq('Gold licence')}):l.earned?el('div','stamp',${tq('Earned')}):!l.open?el('div','stamp lock',${tq('Locked')}):el('div','stamp prog',(l.medalled||0)+' / '+l.total+' '+${tq('Medals')});c.appendChild(st);
+    var st=l.comingSoon?el('div','stamp lock',${tq('Coming soon')}):l.gold?el('div','stamp gold',${tq('Gold licence')}):l.earned?el('div','stamp',${tq('Earned')}):!l.open?el('div','stamp lock',${tq('Locked')}):el('div','stamp prog',(l.medalled||0)+' / '+l.total+' '+${tq('Medals')});c.appendChild(st);
     var row=el('div','row');l.tests.forEach(function(x){row.appendChild(el('i',(x.me&&x.me.medal)||''))});c.appendChild(row);
     box.appendChild(c)}
   function tabs(){var b=$('tabs');b.innerHTML='';D.licences.forEach(function(l){var on=l.id===SEL;
-    var st=l.gold?${tq('Gold licence')}:l.earned?${tq('Earned')}+' · '+(l.golds||0)+' / '+l.total+' '+${tq('Gold')}:!l.open?${tq('Locked')}:(l.medalled||0)+' / '+l.total+' '+${tq('Medals')};
+    var st=l.comingSoon?${tq('Coming soon')}:l.gold?${tq('Gold licence')}:l.earned?${tq('Earned')}+' · '+(l.golds||0)+' / '+l.total+' '+${tq('Gold')}:!l.open?${tq('Locked')}:(l.medalled||0)+' / '+l.total+' '+${tq('Medals')};
     var x=el('button','lic'+(on?' on':'')+(l.earned?' earned':''));var e=el('div','e');
     e.appendChild(html(emblemSvg(TIER[l.id]||1,40,on?'#000':(l.open||l.earned?'#f4f4f5':'#52525b'),l.earned?(on?'#000':'#f4f4f5'):(on?'#f4f4f5':'#000'),l.earned?(on?'#f4f4f5':'#000'):null)));
     add(x,e,el('span',null,l.name),el('i',null,st));
@@ -211,6 +212,7 @@ export function licencesPage(env) {
     add(c,top,map);if(brk)c.appendChild(brk);add(c,tb,inn);return c}
   function body(){var p=$('body');p.innerHTML='';var l=D.licences.filter(function(x){return x.id===SEL})[0];if(!l)return;
     add(p,el('p','labout',l.about));
+    if(l.comingSoon){add(p,el('div','lsoon',${tq('Coming soon. Earn the Rookie licence first: the next licences open later.')}));return}
     add(p,el('div','lprog',l.gold?${tq('The gold licence: gold on every test')}:l.earned?F(${tq('Earned · {0} of {1} gold for the gold licence')},l.golds,l.total):F(${tq('{0} of {1} with a medal')},l.medalled||0,l.total)+(l.open?'':' · '+${tq('opens once the licence before it is earned')})));
     var pick=PICK[l.id]||(l.tests.filter(function(t){return !(t.me&&t.me.medal)})[0]||l.tests.filter(function(t){return (t.me&&t.me.medal)!=='gold'})[0]||l.tests[0]).test;PICK[l.id]=pick;
     var g=el('div','grid'),rallies=[];l.tests.forEach(function(t){if(rallies.indexOf(t.rally)<0)rallies.push(t.rally)});

@@ -58,6 +58,9 @@ export const LC = {
   // 2026 (remixer/ in the repository: the upstream's synthetic-stage fixes after 0.4.5, and ours); each test's stage is
   // sent again by the first app that makes it with this one (lc_stages.remixer)
   remixer: '0.4.5-acrd.1',
+  // the licences not open yet, whatever a driver has earned (the user, 11 Dec 2026: "For licence just keep rookie open
+  // (others are coming soon), at least for now"): shown as coming soon, without their tests, and not driven
+  soon: new Set(['club', 'national', 'continental', 'world']),
   gold: 0.95,                    // each medal's time: the test's time (t.gold, the model's) times this
   silver: 1.04,
   bronze: 1.25,
@@ -438,7 +441,7 @@ export const LICENCES = [
 export function testOf(id) {
   const m = String(id || '').match(/^([a-z]+)-(\d{2})$/);
   if (!m) return null;
-  const lic = LICENCES.find((l) => l.id === m[1]);
+  const lic = LICENCES.find((l) => l.id === m[1] && !LC.soon.has(l.id));   // (one coming soon: none of its tests yet)
   const t = lic && lic.tests.find((x) => x.n === +m[2]);
   return t ? { licence: lic, test: t } : null;
 }
@@ -516,6 +519,11 @@ async function overview(env, me) {
     .map((r) => [r.test, r.n]));
   let open = true;
   const licences = LICENCES.map((lic) => {
+    if (LC.soon.has(lic.id)) {                // (coming soon: its name and words, no tests; the ones after it closed too)
+      open = false;
+      return { id: lic.id, name: lic.name, about: lic.about, open: false, comingSoon: true, earned: false, gold: false,
+        passed: 0, medalled: 0, golds: 0, total: lic.tests.length, tests: [] };
+    }
     const tests = lic.tests.map((t) => {
       const o = testOut(lic, t, stages.get(testId(lic, t)), mine.get(testId(lic, t)));
       o.drivers = counts.get(o.test) || 0;
@@ -557,7 +565,7 @@ export function licenceFrom(h) {
   let held = null, next = null;
   LICENCES.forEach((lic, i) => {
     if (h.earned.has(lic.id)) held = { id: lic.id, name: lic.name, gold: h.gold.has(lic.id), tier: i + 1 };
-    else if (!next && lic.tests.length) next = { id: lic.id, name: lic.name, ...h.progress.get(lic.id) };
+    else if (!next && lic.tests.length && !LC.soon.has(lic.id)) next = { id: lic.id, name: lic.name, ...h.progress.get(lic.id) };
   });
   return { ...(held || { id: null, name: null, gold: false, tier: 0 }), next };
 }

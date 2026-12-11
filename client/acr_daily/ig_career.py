@@ -74,7 +74,7 @@ def _licence_block(x, on):
     if x.get('earned'):
         state = _('GOLD LICENCE') if x.get('gold') else _('EARNED · %d / %d GOLD') % (x.get('golds') or 0, x.get('total') or 0)
     elif x.get('comingSoon'):
-        state = _('SOON')
+        state = _('COMING SOON')
     elif not x.get('open'):
         state = _('LOCKED')
     else:
@@ -168,7 +168,7 @@ def menu(ig):
     else:
         state = _('NO LICENCE YET: START WITH ROOKIE')
     lic = face('remix', _('CAREER'), _('LICENCE'),
-               [_('Five licences, Rookie to World: short tests, one thing to learn each, a medal on every test to pass.'), state],
+               [_('Rookie is open: 15 short tests, one thing to learn each, a medal on every test to pass. Club to World coming soon.'), state],
                _('OPEN · BETA'), WHITE, False)
     return row(btn(tab_id(TAB, 'sub', 'pro'), c=pro, bg=BG, hov=LINE2, p=[3, 3, 3, 3], fill=1),
                sp(24),
@@ -207,7 +207,7 @@ def page(ig):
     head = col(strip, _hero(ig, lic))
     about = txt(lic.get('about') or '', 17, 'medium', FG2, wrap=True, pad=[0, 14, 0, 18])
     if lic.get('comingSoon'):
-        return col(head, blocks, about, box(txt(_('ITS TESTS ARE COMING SOON.'), 22, 'bold', MUTED, sp=100),
+        return col(head, blocks, about, box(txt(_('COMING SOON. EARN THE ROOKIE LICENCE FIRST: THE NEXT LICENCES OPEN LATER.'), 22, 'bold', MUTED, sp=100),
                                             bg=BLACK, ol=LINE2, p=[24, 30, 24, 30]))
     tests = lic.get('tests') or []
     pick = m.get('test')
