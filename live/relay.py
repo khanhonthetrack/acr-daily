@@ -52,6 +52,7 @@ import signal
 import ssl
 import struct
 import time
+import unicodedata
 from urllib.parse import urlparse
 
 GUID = '258EAFA5-E914-47DA-95CA-C5AB0DC85B11'
@@ -90,6 +91,14 @@ def room_of(track, tag=None):
     name = re.sub(r'[^a-z0-9]', '', clean(track, 80).lower())[:48]
     tag = re.sub(r'[^a-z0-9:_-]', '', clean(tag, 40).lower()) if isinstance(tag, str) else ''
     return '%s|%s' % (tag, name) if name and tag else name
+
+
+SAME_START_M = 60       # a start line, as two drivers waiting at it (or the clock starting) see it: one stage, whatever its name
+def stage_words(track):
+    """The words of a stage's name that the game does not translate: its places ('Elatia', 'Turini', 'Hafren'), not
+    'Greece'/'Grèce' nor 'Reverse'/'inversé' alone. Five letters or more, accents off."""
+    s = unicodedata.normalize('NFD', clean(track, 80)).lower()
+    return {w for w in re.split(r'[^a-z0-9]+', s) if len(w) >= 5}
 
 
 ANCHOR_M = 1500          # two drivers whose stage starts are further apart than this are on different stages
@@ -526,6 +535,7 @@ class Relay:
         self._seen_nonces = {}                   # (node, nonce) -> expiry monotonic s
         self.rooms = {}                          # (stage name, n) -> set of Conn / ShadowDriver
         self.anchors = {}                        # (stage name, n) -> where that stage starts [x, z] (or None)
+        self.room_words = {}                     # (stage name, n) -> stage_words of the name it was opened under
         self._n = 0
         self._near_at = {}                       # room -> when its drivers' nearest were worked out
         self.crews = {}                          # a crew's room ('cp:<n>') -> set of Conn: its voice in the menus too
@@ -664,9 +674,23 @@ class Relay:
         for key in self.rooms:
             if key[0] == name and near(key):
                 return key
+        # the same stage under another name: the game reports it in its own language ('Grèce Elatia inversé' is
+        # 'Greece Elatia Reverse'), so two drivers on one stage in two languages never saw each other. A room of the
+        # same tag whose start is where this one's is (a start line, not 1.5 km of it), and with a place in its name as
+        # this one's (each location is a map of its own: two maps' starts can sit at the same x, z), is this stage.
+        words = stage_words(track)
+        if at is not None and words:
+            tag = name.split('|')[0] if '|' in name else ''
+            for key in self.rooms:
+                ktag = key[0].split('|')[0] if '|' in key[0] else ''
+                a = self.anchors.get(key)
+                if ktag == tag and a is not None and math.dist(at, a) <= SAME_START_M and \
+                        words & self.room_words.get(key, set()):
+                    return key
         self._n += 1
         key = (name, self._n)
         self.anchors[key] = at
+        self.room_words[key] = words
         return key
 
     def crew_leave(self, c):
@@ -721,6 +745,7 @@ class Relay:
             if not self.rooms[c.room]:
                 del self.rooms[c.room]
                 self.anchors.pop(c.room, None)
+                self.room_words.pop(c.room, None)
                 self._near_at.pop(c.room, None)
             return True
         return False

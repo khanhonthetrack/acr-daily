@@ -461,6 +461,17 @@ class Relay(unittest.TestCase):
             for x in (a, b):
                 x.close()
 
+    def test_one_stage_in_two_languages_is_one_room(self):
+        """The game reports the stage in its own language: a driver in French ('Grèce Elatia inversé') and one in
+        English ('Greece Elatia Reverse') at the same start line share a room; a stage starting elsewhere does not."""
+        r = relay.Relay()
+        en, fr, other = (relay.Conn(None, None) for _ in range(3))
+        a = r.room_for(en, 'Greece Elatia Reverse', [1000, 2000])
+        r.rooms[a] = {en}
+        self.assertEqual(r.room_for(fr, 'Grèce Elatia inversé', [1020, 1990]), a)
+        self.assertNotEqual(r.room_for(other, 'Grèce Elatia', [9000, 2000]), a)
+        self.assertNotEqual(r.room_for(other, 'Grèce Elatia inversé', [1020, 1990], 'live:7'), a)   # (another tag)
+
     def test_senders_only_get_nothing(self):
         """A driver with ghost cars off (hello's watch false) gets nobody's samples or byes; the others get theirs."""
         r = relay.Relay()
