@@ -5,7 +5,7 @@
 
 import { AVATAR, NAME, TEAM } from './drivers.js';
 import { shell } from './leaguepages.js';
-import { RATING } from './rating.js';
+import { RATING, SPLIT } from './rating.js';
 import { ACH_PAGE_JS } from './achievements.js';
 import { COUNTRIES } from './countries.js';
 import { t, tq, tqp } from './i18n.js';
@@ -59,6 +59,12 @@ const CSS = `<style>
 .ach .w{font-size:11.5px;color:var(--fg3)}
 .ach:not(.on){opacity:.75}.ach:not(.on) b{color:var(--fg2)}
 td.up{color:var(--good)}td.down{color:var(--bad)}
+td.up a,td.down a{color:inherit;text-decoration:none}td.up a:hover,td.down a:hover{text-decoration:underline}
+small.splt{display:block;color:var(--fg3);font-size:11.5px;font-weight:500;margin-top:2px;white-space:nowrap}
+.splhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-top:34px}
+.splhead h2{margin:0}
+.splhead span{color:var(--fg2);font-size:14px}.splhead b{color:var(--fg);font-weight:600}
+.splnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px}
 .editcard{margin-top:28px}
 .editcard .twocol{align-items:start}
 .avset{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:6px}
@@ -218,9 +224,14 @@ export function driverPage(sid, env, meta = {}) {
     if(!d.recent.length){var tr=el('tr'),td=el('td','empty',${tq('No dailies yet.')});td.colSpan=7;tr.appendChild(td);t.appendChild(tr);return}
     d.recent.forEach(function(r){var tr=el('tr',r.place===1?'p1':'');
       var dl=el('a',null,day(r.date));dl.href='/?date='+r.date;add(tr,add(el('td'),dl),el('td','muted','SS'+r.slot),el('td',null,r.stage||''),el('td','muted',r.car||''));
-      tr.appendChild(el('td','r'+(r.place===1?' tot':''),r.place?nth(r.place)+' / '+r.field:${tq('DNF')}));
+      // in a split (from SPLITS_FROM): the place in it and which split, the whole board's place under it
+      var pc=el('td','r'+(r.place===1?' tot':''));
+      if(r.split){add(pc,r.splitPlace?nth(r.splitPlace)+' / '+r.splitField:${tq('DNF')});pc.appendChild(el('small','splt',F(${tq('Split {0}')},r.split)+(r.place?' · '+F(${tq('{0} overall')},nth(r.place)):'')))}
+      else add(pc,r.place?nth(r.place)+' / '+r.field:${tq('DNF')});tr.appendChild(pc);
       var tt=el('td','r t');if(r.totalMs!=null&&r.runId){var ta=el('a',null,ms(r.totalMs));ta.href='/run/'+r.runId;tt.appendChild(ta)}tr.appendChild(tt);
-      tr.appendChild(el('td','r '+(r.delta>0?'up':r.delta<0?'down':'muted'),delta(r.delta)));t.appendChild(tr)})}
+      // the change, to the daily's splits (/splits): who it was against
+      var dc=el('td','r '+(r.delta>0?'up':r.delta<0?'down':'muted'));if(r.delta!=null){var da=el('a',null,delta(r.delta));da.href='/splits?date='+r.date+'&slot='+r.slot+(r.split?'#split'+r.split:'');da.title=${tq('The splits of this daily')};dc.appendChild(da);
+        if(r.before!=null)dc.appendChild(el('small','splt',r.before+' → '+Math.round(r.before+r.delta)))}tr.appendChild(dc);t.appendChild(tr)})}
 
   // ---- the ranked rallies they drove (the last 15): when, the series, the rally, where they came, their time; each to
   // its results (/e/<id>)
@@ -289,7 +300,7 @@ export function rankingPage(env) {
   return shell(t('World ranking') + ' · ACR Daily', `${CSS}
   <div class="top"><div class="kick">ACR Daily</div><h1>${t('World ranking')}</h1>
   <p class="note">${t('Everyone starts at {0}, only the two dailies count, and it never resets. Beating higher-rated drivers gains more; a DNF counts as last. Updated after each day ends.', RATING.start)}</p>
-  <div class="row" style="margin-top:18px"><select id="country" style="width:auto"></select><span id="mine"></span></div>
+  <div class="row" style="margin-top:18px"><select id="country" style="width:auto"></select><span id="mine"></span><a class="btn ghost small" href="/splits">${t('Splits')}</a></div>
   <div class="msg" id="m"></div></div>
   <div class="tablewrap" style="margin-top:22px"><table id="rank"></table></div>
   <div class="pager" id="pager"></div>`, `${DRV_JS()}${COUNTRY_JS()}
@@ -310,6 +321,51 @@ export function rankingPage(env) {
     if(pages>1){var pv=el('button','btn ghost small',${tq('‹ Better')});pv.disabled=PG<=1;pv.onclick=function(){go(C,PG-1)};
       var nx=el('button','btn ghost small',${tq('Next ›')});nx.disabled=PG>=pages;nx.onclick=function(){go(C,PG+1)};add(pg,pv,el('span',null,F(${tq('Page {0} of {1} · {2}')},PG,pages,P(${tqp('{0} driver', '{0} drivers')},r.total))),nx)}
     else if(r.total)pg.appendChild(el('span',null,P(${tqp('{0} driver', '{0} drivers')},r.total)))}
+  account().then(load,load);
+  `, env);
+}
+
+// ------------------------------------------------------------------ /splits?date=&slot=
+// A daily's splits (matchmaking, src/rating.js), as iRacing's results: each split with its strength (SOF) and size,
+// every driver's place in it, time, place on the whole board, rating before, change and after. Mine marked, a button to
+// it; the daily before and after. No date: the last daily rated.
+export function splitsPage(env) {
+  return shell(t('Splits') + ' · ACR Daily', `${CSS}
+  <div class="top"><div class="kick"><a href="/ranking">${t('Ranking')}</a></div><h1>${t('Splits')}</h1>
+  <div class="sub" id="sub"></div>
+  <p class="note">${t('The drivers of a daily are sorted by their rating when the day began and cut into splits of about {0}. Each split is a race of its own for the rating: you only gain or lose against the drivers of your split. SOF: the strength of the split.', SPLIT.size)}</p>
+  <div class="splnav" id="nav"></div><div class="msg" id="m"></div></div>
+  <div id="splits"></div>`, `${DRV_JS()}${COUNTRY_JS()}
+  var Q=new URLSearchParams(location.search),DATE=Q.get('date')||'',SLOT=+(Q.get('slot')||1)||1;
+  function go(d,s){DATE=d;SLOT=s;history.replaceState(null,'','/splits?date='+d+'&slot='+s);load()}
+  function load(){return api('/api/splits'+(DATE?'?date='+DATE+'&slot='+SLOT:'')).then(render,function(e){$('splits').innerHTML='';msg('m',e.message)})}
+  function render(r){var box=$('splits');box.innerHTML='';msg('m','');
+    if(r.none){msg('m',${tq('No daily has been rated yet.')},true);return}
+    DATE=r.date;SLOT=r.slot;var sb=$('sub');sb.innerHTML='';
+    var dl=el('a',null,day(r.date));dl.href='/?date='+r.date;add(sb,dl,el('span',null,'SS'+r.slot));if(r.stage)sb.appendChild(el('span',null,r.stage));
+    if(r.car)sb.appendChild(el('span',null,r.car));sb.appendChild(el('span',null,P(${tqp('{0} driver', '{0} drivers')},r.drivers)));
+    var nv=$('nav');nv.innerHTML='';
+    var pv=el('button','btn ghost small',${tq('‹ Daily before')});pv.disabled=!r.prev;pv.onclick=function(){go(r.prev.date,r.prev.slot)};
+    var nx=el('button','btn ghost small',${tq('Daily after ›')});nx.disabled=!r.next;nx.onclick=function(){go(r.next.date,r.next.slot)};add(nv,pv,nx);
+    var mine=null;r.splits.forEach(function(sp){sp.rows.forEach(function(x){if(r.me&&x.steamId===r.me)mine=sp.split||0})});
+    if(mine!=null){var mb=el('button','btn small',mine?F(${tq('My split: {0}')},mine):${tq('Me')});mb.onclick=function(){var e=$('split'+(mine||0));if(e)e.scrollIntoView({behavior:'smooth'})};nv.appendChild(mb)}
+    if(!r.split)msg('m',r.rated?${tq('This daily was rated before splits: everyone in one race.')}:${tq('This daily was not rated.')},true);
+    r.splits.forEach(function(sp){
+      var hd=el('div','splhead');hd.id='split'+(sp.split||0);hd.appendChild(el('h2',null,sp.split?F(${tq('Split {0}')},sp.split):${tq('Everyone')}));
+      if(sp.sof!=null){var so=el('span');add(so,'SOF ',el('b',null,String(sp.sof)));hd.appendChild(so)}
+      hd.appendChild(el('span',null,P(${tqp('{0} driver', '{0} drivers')},sp.drivers)));box.appendChild(hd);
+      var w=el('div','tablewrap'),t=el('table');w.appendChild(t);box.appendChild(w);var h=el('tr');
+      ['#',${tq('Driver')},${tq('Time')},sp.split?${tq('Overall')}:'',${tq('Rating')},${tq('Change')},${tq('New')}].forEach(function(x,i){h.appendChild(el('th',i>=2?'r':null,x))});t.appendChild(h);
+      sp.rows.forEach(function(x){var tr=el('tr',(x.place===1?'p1':'')+(r.me&&x.steamId===r.me?' me':''));
+        tr.appendChild(el('td','pos',x.place?String(x.place):${tq('DNF')}));
+        var d=el('td','drv');if(x.avatar){var i=el('img','av');i.src=x.avatar;i.alt='';d.appendChild(i)}drv(d,x);tr.appendChild(d);
+        var tt=el('td','r t');if(x.totalMs!=null&&x.runId){var ta=el('a',null,ms(x.totalMs));ta.href='/run/'+x.runId;tt.appendChild(ta)}else tt.textContent=x.totalMs!=null?ms(x.totalMs):'';tr.appendChild(tt);
+        tr.appendChild(el('td','r muted',sp.split&&x.overall?nth(x.overall):''));
+        tr.appendChild(el('td','r muted',x.before!=null?String(x.before):'–'));
+        tr.appendChild(el('td','r '+(x.delta>0?'up':x.delta<0?'down':'muted'),x.delta!=null?delta(x.delta):'–'));
+        tr.appendChild(el('td','r tot',x.after!=null?String(x.after):'–'));t.appendChild(tr)})});
+    if(location.hash&&!SCROLLED){SCROLLED=true;var e=document.getElementById(location.hash.slice(1));if(e)e.scrollIntoView()}}
+  var SCROLLED=false;
   account().then(load,load);
   `, env);
 }

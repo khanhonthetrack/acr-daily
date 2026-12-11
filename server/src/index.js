@@ -118,7 +118,7 @@ import { realWeatherTick } from './realweather.js';
 import { cupPage, cupsPage, h2hPage, inboxPage } from './socialpages.js';
 import { teamCupPage, teamCupsPage, teamH2hPage } from './teampages.js';
 import { adminDeleteTeam, adminResetDriver, avatarResponse, driversApi, withTeams } from './drivers.js';
-import { driverPage, rankingPage, teamPage, teamsPage } from './driverpages.js';
+import { driverPage, rankingPage, splitsPage, teamPage, teamsPage } from './driverpages.js';
 import { resultsTick } from './rating.js';
 import { isPrivateWeek, privateListed, rejectTtRun, setTtPrivate, setTtSlot, ttApi, ttTick } from './timetrial.js';
 import { timeTrialPage } from './timetrialpage.js';
@@ -2063,6 +2063,7 @@ async function route(req, env, ctx, L) {
     lm = path.match(/^\/d\/(\d{17})$/);
     if (lm) return thingPage('driver', lm[1], (meta) => driverPage(lm[1], env, meta));
     if (path === '/ranking') return html(inLang(L, () => rankingPage(env)));
+    if (path === '/splits') return html(inLang(L, () => splitsPage(env)));
     if (path === '/teams') return html(inLang(L, () => teamsPage(env)));
     lm = path.match(/^\/t\/([a-z0-9]{8})$/);
     if (lm) return thingPage('team', lm[1], (meta) => teamPage(lm[1], env, meta));
@@ -2072,7 +2073,7 @@ async function route(req, env, ctx, L) {
       const me = await playerFrom(req, env);
       return Response.redirect(url.origin + (me ? '/d/' + me.steam_id : '/login?next=/me'), 302);
     }
-    if (path.startsWith('/api/drivers/') || path === '/api/ranking' || path.startsWith('/api/teams') || path === '/api/me/name' ||
+    if (path.startsWith('/api/drivers/') || path === '/api/ranking' || path === '/api/splits' || path.startsWith('/api/teams') || path === '/api/me/name' ||
         path === '/api/me/avatar' || path === '/api/me/country' || path === '/api/countries') {
       const res = await driversApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url), Date.now(),
         { json, err, site: url.origin, namesChanged: () => dropRecentBoards(env) });
