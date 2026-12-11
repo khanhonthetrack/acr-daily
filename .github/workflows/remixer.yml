@@ -28,7 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Version (published already: nothing to do)
+      - name: Version, unless published already
         id: v
         shell: pwsh
         env:
