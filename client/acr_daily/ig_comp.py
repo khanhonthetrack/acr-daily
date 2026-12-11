@@ -476,6 +476,8 @@ def stage_list(ev):
     for k, s in enumerate(stages):
         km = '%.1f km' % (s['lengthM'] / 1000) if s.get('lengthM') else ''
         when = ' · '.join(x for x in (i18n.data(s.get('weatherLabel') or ''), s.get('time') or '') if x)
+        if s.get('cancelled'):                     # (cancelled by the stewards, server #117: counts for nobody)
+            when = _('CANCELLED')
         out.append(row(txt('SS%d' % (s.get('no') or k + 1), 17, 'bold', MUTED), sp(16),
                        txt(cut(s.get('name') or s.get('track') or _('HIDDEN'), 52), 17, 'semi', WHITE, fill=1),
                        txt(when, 16, 'medium', FG2, j=2), sp(18), txt(km, 16, 'medium', FG2, j=2),

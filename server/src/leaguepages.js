@@ -1143,7 +1143,7 @@ export function eventPage(id, env, meta = {}) {
       if(!phone)[c.pos,c.drv,c.car].forEach(function(x,i,a){if(x){x.classList.add('stk');if(i===a.length-1||!a[i+1])x.classList.add('last')}});
       (phone?[c.pos,c.drv,c.tot,c.gp,c.car].concat(c.ss):[c.pos,c.drv,c.car,c.tot,c.gp].concat(c.ss)).forEach(function(x){if(x)tr.appendChild(x)})}
     var h=el('tr');row(h,{pos:el('th',null,${tq('Pos')}),drv:el('th',null,e.crew?${tq('Driver / co-driver')}:${tq('Driver')}),car:e.car?null:el('th',null,${tq('Car')}),
-      ss:e.stages.map(function(s){var th=el('th','r','SS'+s.no);th.title=s.name||'';return th}),tot:el('th','r',${tq('Total')}),gp:el('th','r',${tq('Gap')})});t.appendChild(h);
+      ss:e.stages.map(function(s){var th=el('th','r'+(s.cancelled?' muted':''),'SS'+s.no);th.title=(s.name||'')+(s.cancelled?' · '+F(${tq('cancelled: {0}')},s.cancelled.reason):'');if(s.cancelled)th.style.textDecoration='line-through';return th}),tot:el('th','r',${tq('Total')}),gp:el('th','r',${tq('Gap')})});t.appendChild(h);
     if(!rows.length){var tr=el('tr'),td=el('td','empty',e.status==='upcoming'?${tq('The event has not opened yet.')}:e.standings.length?${tq('Nobody in it has started yet.')}:${tq('Nobody has started yet.')});
       td.colSpan=5+n;tr.appendChild(td);t.appendChild(tr);return}
     var meId=e.me.entry&&e.me.entry.steamId;
@@ -1156,7 +1156,8 @@ export function eventPage(id, env, meta = {}) {
       if(e.crew){var co=el('div','muted');co.style.fontSize='.88em';if(r.codriver){flag(co,r.codriver.country);var ca=el('a',null,r.codriver.name||'?');ca.href='/d/'+r.codriver.steamId;co.appendChild(ca)}else co.textContent=${tq('alone')};d.appendChild(co)}
       var car=e.car?null:el('td','muted',r.car+(e.carClasses&&!g?' · '+r.cls:''));
       var ss=r.stages.map(function(s){var td=el('td','r t'+(s&&s.pos===1?' w':''));
-        if(s&&s.retired){add(td,ms(s.totalMs));td.className='r t muted';td.appendChild(el('small','pen',${tq('DNF')}));td.title=(s.reason?s.reason+' · ':'')+${tq('not driven: the slowest time on the stage + the retirement penalty')}}
+        if(s&&s.cancelled){add(td,'–');td.className='r t muted';td.title=${tq('cancelled by the stewards: it counts for nobody')}}
+        else if(s&&s.retired){add(td,ms(s.totalMs));td.className='r t muted';td.appendChild(el('small','pen',${tq('DNF')}));td.title=(s.reason?s.reason+' · ':'')+${tq('not driven: the slowest time on the stage + the retirement penalty')}}
         else if(s&&s.totalMs==null){add(td,'✓');td.title=${tq('driven (times hidden until the event ends)')}}
         else if(s){add(td,ms(s.totalMs));var bits=[];if(s.penaltyMs)bits.push(pen(s.penaltyMs));if(s.pos)bits.push('P'+s.pos);
           if(bits.length)td.appendChild(el('small',s.penaltyMs?'pen':null,bits.join(' · ')));
@@ -1203,6 +1204,8 @@ export function eventPage(id, env, meta = {}) {
     if(!D.length)add(box,el('div','empty',${tq('No decisions.')}));
     D.forEach(function(x){var it=el('div','decision');var d=el('div');
       // (an entry's DNF taken back, an entry retired, a stage's time set by the stewards: kept as they were decided)
+      if(x.kind==='cancel'||x.kind==='uncancel'){add(d,el('b',x.kind==='cancel'?'bad':'good',x.kind==='cancel'?F(${tq('SS{0} cancelled')},x.stage):F(${tq('SS{0} counts again')},x.stage)),' '+x.reason);
+        add(d,el('div','muted',F(${tq('by {0}')},x.by)+(x.at?' · '+when(x.at):'')));it.appendChild(d);box.appendChild(it);return}
       var tag=x.kind==='dsq'?el('b','bad',${tq('DSQ')}):x.kind==='reinstate'?el('b','good',${tq('DNF taken back')}):
         x.kind==='replay'?el('b',null,F(${tq('SS{0} replay asked for')},x.stage)):
         x.kind==='retire'?el('b','bad',${tq('Retired by the stewards')}):x.kind==='settime'?el('b',null,F(${tq('SS{0} time set: {1}')},x.stage,ms(x.ms))):
@@ -1231,7 +1234,14 @@ export function eventPage(id, env, meta = {}) {
     var f2=el('div','stewform');f2.innerHTML='<label><span>${ts('Stage time (m:ss.sss)')}</span><input type="text" id="pst" placeholder="4:12.345"></label>'+
       '<label><span>${ts('Its penalty (s)')}</span><input type="text" id="psp" placeholder="0"></label>';
     var bt2=el('div','row');var rb2=el('button','btn small',${tq('Take back DNF')}),tb2=el('button','btn small',${tq('Set stage time')}),
-      xb2=el('button','btn danger small',${tq('Retire (DNF)')}),yb2=el('button','btn ghost small',${tq('Ask for the replay')});add(bt2,rb2,tb2,xb2,yb2);f2.appendChild(bt2);box.insertBefore(f2,$('swm'));
+      xb2=el('button','btn danger small',${tq('Retire (DNF)')}),yb2=el('button','btn ghost small',${tq('Ask for the replay')});add(bt2,rb2,tb2,xb2,yb2);
+    // a stage cancelled for everyone (issue #117): the stage picked above, the reason; again: it counts again
+    var cb2=el('button','btn danger small',${tq('Cancel the stage')});add(bt2,cb2);
+    cb2.onclick=function(){var no=+$('ps').value;if(!no){msg('swm',${tq('Pick the stage to cancel.')});return}
+      var on=!!(e.stages[no-1]&&e.stages[no-1].cancelled);
+      if(!confirm(on?F(${tq('Count SS{0} again for everyone?')},no):F(${tq('Cancel SS{0} for everyone? Nobody\'s time on it counts, and the drivers out on it go on. The reason is shown to everyone.')},no)))return;
+      api('/api/events/'+id+'/steward',{op:on?'uncancel':'cancel',stage:no,reason:$('pr').value}).then(load,function(er){msg('swm',er.message)})};
+    $('ps').onchange=function(){var s=e.stages[(+$('ps').value)-1];cb2.textContent=s&&s.cancelled?${tq('Count the stage again')}:${tq('Cancel the stage')}};f2.appendChild(bt2);box.insertBefore(f2,$('swm'));
     // (REPLAYS, src/replays.js: the driver's app sends that stage's replay by itself; the ones sent listed under)
     yb2.onclick=function(){if(!$('ps').value){msg('swm',${tq('Pick the stage the time is for.')});return}
       api('/api/events/'+id+'/steward',{steamId:$('pd').value,reason:$('pr').value||'stewards\\' check',op:'replay',stage:+$('ps').value})

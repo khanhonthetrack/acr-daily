@@ -124,3 +124,47 @@ test('times go in order: a stage past the next one is refused', async () => {
   assert.equal(r.status, 409);
   assert.equal((await call(env, `/api/events/${id}/steward`, ANN, { steamId: BEN, op: 'reinstate', reason: 'not a DNF' })).status, 409);
 });
+
+test('a stage cancelled by the stewards counts for nobody; its DNFs go on; counted again, they are retired stages (#117)', async () => {
+  const { env, db, id } = world();
+  const st = (who, body) => call(env, `/api/events/${id}/steward`, who, body);
+  const drive = async (who, times, dnfOn = null) => {
+    await call(env, `/api/events/${id}/start`, who, { car: 'Skoda Fabia RS Rally2', at: NOW - 900000 });
+    for (let no = 0; no < times.length; no++) {
+      if (no) await call(env, `/api/events/${id}/begin`, who, { no, at: NOW - 800000 + no });
+      await call(env, `/api/events/${id}/stage`, who, { no, timeMs: times[no], penaltyMs: 0 });
+    }
+    if (dnfOn != null) {
+      await call(env, `/api/events/${id}/begin`, who, { no: dnfOn, at: NOW - 100000 });
+      await call(env, `/api/events/${id}/dnf`, who, { no: dnfOn, reason: 'the stage broke' });
+    }
+  };
+  await drive(BEN, [200000, 100000], 2);            // (out on SS3, the last)
+  await drive(CAT, [210000], 1);                    // (out on SS2)
+  assert.equal((await st(BEN, { op: 'cancel', stage: 3, reason: 'broken' })).status, 403, 'a steward only');
+  assert.equal((await st(ANN, { op: 'cancel', stage: 3, reason: '' })).status, 400, 'with a reason');
+  const c = await st(ANN, { op: 'cancel', stage: 3, reason: 'SS3 broke for everyone' });
+  assert.deepEqual([c.status, c.body.moved], [200, 1]);
+  const e1 = db.prepare('SELECT steam_id, status, done FROM league_entries WHERE event_id = ? ORDER BY steam_id').all(id);
+  assert.deepEqual(e1.map((e) => [e.status, e.done]), [['finished', 3], ['dnf', 1]], 'Ben finished; Cat still out on SS2');
+  let ev = (await call(env, `/api/events/${id}`, CAT)).body;
+  ev = ev.event || ev;
+  assert.deepEqual(ev.stages[2].cancelled.reason, 'SS3 broke for everyone');
+  const ben = ev.standings.find((r) => r.steamId === BEN);
+  assert.deepEqual([ben.status, ben.rank, ben.totalMs, ben.stages[2].cancelled], ['finished', 1, 300000, true]);
+  assert.ok((ev.decisions || []).some((d) => d.kind === 'cancel' && d.stage === 3));
+  assert.equal((await st(ANN, { op: 'cancel', stage: 3, reason: 'again' })).status, 409);
+  // SS2 cancelled too: Cat goes on to SS3; a DNF sent there later (cancelled) moves on as well
+  await st(ANN, { op: 'cancel', stage: 2, reason: 'SS2 too' });
+  assert.equal((await mine(env, id, CAT)).status, 'running');
+  await call(env, `/api/events/${id}/begin`, CAT, { no: 2, at: NOW - 50000 });
+  const d = await call(env, `/api/events/${id}/dnf`, CAT, { no: 2, reason: 'broke again' });
+  assert.deepEqual([d.body.status, d.body.cancelled], ['finished', true]);
+  // SS3 counted again: Ben's stand-in is a retired stage (no retirement rule here: no total), not a 0 s time
+  await st(ANN, { op: 'uncancel', stage: 3, reason: 'a mistake' });
+  ev = (await call(env, `/api/events/${id}`, CAT)).body;
+  ev = ev.event || ev;
+  const ben2 = ev.standings.find((r) => r.steamId === BEN);
+  assert.equal(ben2.stages[2].retired, true);
+  assert.notEqual(ben2.totalMs, 300000);
+});

@@ -3112,5 +3112,16 @@ export default {
  "Hide it from the list (only in this browser)": "Le masquer de la liste (dans ce navigateur seulement)",
  "You hid every open rally.": "Tu as masqué tous les rallyes ouverts.",
  "Hide them again": "Les masquer à nouveau",
- "Show hidden ({0})": "Afficher les masqués ({0})"
+ "Show hidden ({0})": "Afficher les masqués ({0})",
+ "cancelled: {0}": "annulée : {0}",
+ "cancelled by the stewards: it counts for nobody": "annulée par les commissaires : elle ne compte pour personne",
+ "SS{0} cancelled": "SS{0} annulée",
+ "SS{0} counts again": "SS{0} compte à nouveau",
+ "Cancel the stage": "Annuler la spéciale",
+ "Pick the stage to cancel.": "Choisis la spéciale à annuler.",
+ "Count SS{0} again for everyone?": "Compter à nouveau la SS{0} pour tout le monde ?",
+ "Cancel SS{0} for everyone? Nobody's time on it counts, and the drivers out on it go on. The reason is shown to everyone.": "Annuler la SS{0} pour tout le monde ? Aucun temps n'y compte, et les pilotes qui y ont abandonné continuent. La raison est visible par tous.",
+ "Count the stage again": "Compter la spéciale à nouveau",
+ "All": "Tous",
+ "what should the stewards do? reinstate, retire, time, replay, cancel or uncancel": "que doivent faire les commissaires ? reinstate, retire, time, replay, cancel ou uncancel"
 };

@@ -3076,5 +3076,16 @@ export default {
  "Hide it from the list (only in this browser)": "リストから隠す（このブラウザーのみ）",
  "You hid every open rally.": "開催中のラリーをすべて隠しています。",
  "Hide them again": "再び隠す",
- "Show hidden ({0})": "隠したものを表示（{0}）"
+ "Show hidden ({0})": "隠したものを表示（{0}）",
+ "cancelled: {0}": "キャンセル：{0}",
+ "cancelled by the stewards: it counts for nobody": "審判によりキャンセル：誰にもカウントされません",
+ "SS{0} cancelled": "SS{0} キャンセル",
+ "SS{0} counts again": "SS{0} を再びカウント",
+ "Cancel the stage": "ステージをキャンセル",
+ "Pick the stage to cancel.": "キャンセルするステージを選んでください。",
+ "Count SS{0} again for everyone?": "SS{0} を全員分もう一度カウントしますか？",
+ "Cancel SS{0} for everyone? Nobody's time on it counts, and the drivers out on it go on. The reason is shown to everyone.": "SS{0} を全員分キャンセルしますか？このステージのタイムは誰のものもカウントされず、ここでリタイアしたドライバーは先に進めます。理由は全員に表示されます。",
+ "Count the stage again": "ステージを再カウント",
+ "All": "すべて",
+ "what should the stewards do? reinstate, retire, time, replay, cancel or uncancel": "スチュワードは何をしますか？ reinstate、retire、time、replay、cancel、uncancel のいずれか"
 };

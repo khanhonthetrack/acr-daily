@@ -3076,5 +3076,16 @@ export default {
  "Hide it from the list (only in this browser)": "Elrejtés a listából (csak ebben a böngészőben)",
  "You hid every open rally.": "Minden nyitott ralit elrejtettél.",
  "Hide them again": "Rejtsd el őket újra",
- "Show hidden ({0})": "Rejtettek mutatása ({0})"
+ "Show hidden ({0})": "Rejtettek mutatása ({0})",
+ "cancelled: {0}": "törölve: {0}",
+ "cancelled by the stewards: it counts for nobody": "a versenybírók törölték: senkinek sem számít",
+ "SS{0} cancelled": "SS{0} törölve",
+ "SS{0} counts again": "SS{0} újra számít",
+ "Cancel the stage": "Szakasz törlése",
+ "Pick the stage to cancel.": "Válaszd ki a törlendő szakaszt.",
+ "Count SS{0} again for everyone?": "Újra számítson az SS{0} mindenkinek?",
+ "Cancel SS{0} for everyone? Nobody's time on it counts, and the drivers out on it go on. The reason is shown to everyone.": "Törlöd az SS{0}-t mindenkinek? Senki ideje nem számít rajta, és akik ott kiestek, folytathatják. Az indoklást mindenki látja.",
+ "Count the stage again": "Szakasz újra számít",
+ "All": "Mind",
+ "what should the stewards do? reinstate, retire, time, replay, cancel or uncancel": "mit tegyenek a versenybírók? reinstate, retire, time, replay, cancel vagy uncancel"
 };

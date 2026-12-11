@@ -2589,5 +2589,6 @@
  "HIDE FROM THE LIST": "リストから隠す",
  "SHOW IN THE LIST": "リストに表示",
  "HIDE THEM AGAIN": "再び隠す",
- "SHOW HIDDEN (%d)": "隠したものを表示（%d）"
+ "SHOW HIDDEN (%d)": "隠したものを表示（%d）",
+ "CANCELLED": "キャンセル"
 }

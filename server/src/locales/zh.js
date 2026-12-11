@@ -3076,5 +3076,16 @@ export default {
  "Hide it from the list (only in this browser)": "从列表中隐藏（仅限此浏览器）",
  "You hid every open rally.": "你隐藏了所有开放中的拉力赛。",
  "Hide them again": "再次隐藏",
- "Show hidden ({0})": "显示已隐藏（{0}）"
+ "Show hidden ({0})": "显示已隐藏（{0}）",
+ "cancelled: {0}": "已取消：{0}",
+ "cancelled by the stewards: it counts for nobody": "已被裁判取消：对所有人都不计入",
+ "SS{0} cancelled": "SS{0} 已取消",
+ "SS{0} counts again": "SS{0} 重新计入",
+ "Cancel the stage": "取消赛段",
+ "Pick the stage to cancel.": "请选择要取消的赛段。",
+ "Count SS{0} again for everyone?": "要为所有人重新计入 SS{0} 吗？",
+ "Cancel SS{0} for everyone? Nobody's time on it counts, and the drivers out on it go on. The reason is shown to everyone.": "要为所有人取消 SS{0} 吗？该赛段的成绩对任何人都不计入，在此退赛的车手可以继续。原因对所有人可见。",
+ "Count the stage again": "重新计入赛段",
+ "All": "全部",
+ "what should the stewards do? reinstate, retire, time, replay, cancel or uncancel": "干事要做什么？reinstate、retire、time、replay、cancel 或 uncancel"
 };

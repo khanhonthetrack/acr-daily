@@ -3112,5 +3112,16 @@ export default {
  "Hide it from the list (only in this browser)": "Nascondilo dall'elenco (solo in questo browser)",
  "You hid every open rally.": "Hai nascosto tutti i rally aperti.",
  "Hide them again": "Nascondili di nuovo",
- "Show hidden ({0})": "Mostra nascosti ({0})"
+ "Show hidden ({0})": "Mostra nascosti ({0})",
+ "cancelled: {0}": "annullata: {0}",
+ "cancelled by the stewards: it counts for nobody": "annullata dai commissari: non conta per nessuno",
+ "SS{0} cancelled": "SS{0} annullata",
+ "SS{0} counts again": "SS{0} conta di nuovo",
+ "Cancel the stage": "Annulla la prova",
+ "Pick the stage to cancel.": "Scegli la prova da annullare.",
+ "Count SS{0} again for everyone?": "Contare di nuovo la SS{0} per tutti?",
+ "Cancel SS{0} for everyone? Nobody's time on it counts, and the drivers out on it go on. The reason is shown to everyone.": "Annullare la SS{0} per tutti? Nessun tempo su di essa conta e i piloti ritirati lì proseguono. Il motivo è visibile a tutti.",
+ "Count the stage again": "Conta di nuovo la prova",
+ "All": "Tutti",
+ "what should the stewards do? reinstate, retire, time, replay, cancel or uncancel": "cosa devono fare i commissari? reinstate, retire, time, replay, cancel o uncancel"
 };

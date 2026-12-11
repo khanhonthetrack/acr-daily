@@ -283,7 +283,7 @@ export const API_MESSAGES = [
   "disqualified: reinstate the entry first",
   "SS{0} not driven yet",
   "already asked: waiting for the driver's app",
-  "what should the stewards do? reinstate, retire, time or replay",
+  "what should the stewards do? reinstate, retire, time, replay, cancel or uncancel",
   "only the rally's maker can do that",
   "a match has no stewards",
   "only the drivers in its teams' lineups drive this match",

@@ -2589,5 +2589,6 @@
  "HIDE FROM THE LIST": "从列表中隐藏",
  "SHOW IN THE LIST": "在列表中显示",
  "HIDE THEM AGAIN": "再次隐藏",
- "SHOW HIDDEN (%d)": "显示已隐藏（%d）"
+ "SHOW HIDDEN (%d)": "显示已隐藏（%d）",
+ "CANCELLED": "已取消"
 }
