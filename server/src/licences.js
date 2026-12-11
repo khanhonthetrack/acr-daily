@@ -43,7 +43,7 @@
 //       GET  /api/licences/board?test= a test's board: each driver's best, with its medal
 //       POST /api/licences/route       {test, route, lengthM}: the stage made on a PC (the first one's stays)
 //       POST /api/licences/runs        my run ('lc:<test>'): finished, with the game's official result
-// Pages: /career, /career/licences (src/licencespage.js).
+// Pages: /licences (src/licencespage.js; /career/licences goes there).
 
 import { carByName } from './cars.js';
 import { SURFACE, describe } from './conditions.js';

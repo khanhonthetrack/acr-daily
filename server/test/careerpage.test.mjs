@@ -1,5 +1,5 @@
 // /career on the website (src/careerpage.js): the ladder, this season's five rallies and their route, the garage, the
-// money, the sponsors and teams with their logos, drawn whole (no undefined, no NaN, euros not credits); hidden (no link, noindex) beside /career/licences; "opens
+// money, the sponsors and teams with their logos, drawn whole (no undefined, no NaN, euros not credits); hidden (no link, noindex) beside /licences; "opens
 // soon" while CAREER is off. node --test test/*.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -57,19 +57,30 @@ test('the logos and the auction house\'s lots, served to anyone', async () => {
   }
 });
 
-test('/career and /career/licences: served, hidden from search engines, each linking the other', async () => {
+test('/career (COMING SOON while closed) and /licences (a page of its own): served, hidden from search engines', async () => {
   const { env } = fakeD1();
-  for (const [path, on] of [['/career', '/career'], ['/career/licences', '/career/licences']]) {
-    const res = await worker.fetch(new Request('https://acrdaily.com' + path), env, { waitUntil() {} });
+  const get = (path) => worker.fetch(new Request('https://acrdaily.com' + path), env, { waitUntil() {} });
+  for (const path of ['/career', '/licences']) {
+    const res = await get(path);
     assert.equal(res.status, 200, path);
     assert.match(res.headers.get('X-Robots-Tag') || '', /noindex, nofollow/);
-    const html = await res.text();
-    assert.match(html, new RegExp(`class="on" href="${on}"`));
-    assert.match(html, /<nav class="csub">/);
   }
-  // CAREER off (CAREER_FROM empty): the page says so, the API is not there
-  const r = await (await worker.fetch(new Request('https://acrdaily.com/career'), env, { waitUntil() {} })).text();
-  assert.match(r.slice(r.indexOf('<main'), r.indexOf('<script', r.indexOf('<main'))), /CAREER opens soon/);
-  const api = await worker.fetch(new Request('https://acrdaily.com/api/career'), env, { waitUntil() {} });
-  assert.equal(api.status, 404);
+  // CAREER off (CAREER_FROM empty): ROAD TO PRO coming soon, a link to LICENCES; the API is not there
+  const r = await (await get('/career')).text();
+  assert.match(r, /Road to Pro/);
+  assert.match(r, /Coming soon/);
+  assert.match(r, /href="\/licences"/);
+  assert.doesNotMatch(r, /The ladder/);
+  assert.equal((await get('/api/career')).status, 404);
+  // LICENCES: not under CAREER (no CAREER tabs), a beta; the old address goes there
+  const l = await (await get('/licences')).text();
+  assert.doesNotMatch(l, /<nav class="csub">/);
+  assert.match(l, /class="beta"/);
+  const old = await get('/career/licences?lang=de');
+  assert.equal(old.status, 301);
+  assert.equal(old.headers.get('Location'), 'https://acrdaily.com/licences?lang=de');
+  // CAREER on: the full page, linking LICENCES
+  const on = await (await worker.fetch(new Request('https://acrdaily.com/career'), { ...env, CAREER_FROM: '2026-01-01' }, { waitUntil() {} })).text();
+  assert.match(on, /The ladder/);
+  assert.match(on, /href="\/licences"/);
 });
