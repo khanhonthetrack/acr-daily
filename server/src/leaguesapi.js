@@ -546,7 +546,11 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
     // credits on: the balance for the header, and whether today's bonus is still to claim (the page claims it: src/bonus.js)
     const today = new Date(now).toISOString().slice(0, 10);
     const b = creditsOn(env, today) ? await balanceOf(env, me.steam_id) : null;
+    // (my team's tag: the results' "My team" filter, src/stars.js, issue #115)
+    const tm = await env.DB.prepare('SELECT t.tag FROM team_members m JOIN teams t ON t.id = m.team_id WHERE m.steam_id = ?')
+      .bind(me.steam_id).first().catch(() => null);
     return json({ signedIn: true, steamId: me.steam_id, name: me.name, avatar: me.avatar, organizer: !!me.organizer,
+      ...(tm ? { team: { tag: tm.tag } } : {}),
       ...(b ? { credits: { balance: b.balance, claimable: b.lastDay !== today } } : {}) });
   }
 

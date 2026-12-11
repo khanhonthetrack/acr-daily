@@ -3098,5 +3098,14 @@ export default {
  "Liveries: the car filter works again, and the list loads a page at a time.": "Livrées : le filtre par voiture marche à nouveau, et la liste se charge page par page.",
  "Live cars: you see every driver on your stage, whatever language their game is in.": "Voitures en direct : tu vois tous les pilotes de ta spéciale, quelle que soit la langue de leur jeu.",
  "New in COMMUNITY › CARS: JJ SimLab's Mitsubishi Evo VIII, installed in one click, for offline practice (dailies, leagues and CAREER use the game's own cars).": "Nouveau dans COMMUNAUTÉ › VOITURES : la Mitsubishi Evo VIII de JJ SimLab, installée en un clic, pour s'entraîner hors ligne (dailies, ligues et CARRIÈRE gardent les voitures du jeu).",
- "A community car, and fixes for custom events and service": "Une voiture de la communauté, et des corrections pour les événements perso et l'assistance"
+ "A community car, and fixes for custom events and service": "Une voiture de la communauté, et des corrections pour les événements perso et l'assistance",
+ "Star": "Étoile",
+ "Nobody from your team in it.": "Personne de ton équipe n'y participe.",
+ "No starred drivers in it: star a driver with ☆ by their name.": "Aucun pilote étoilé : ajoute une étoile avec ☆ à côté de son nom.",
+ "Nobody from your team on this stage.": "Personne de ton équipe sur cette spéciale.",
+ "No starred drivers on this stage: star a driver with ☆ by their name.": "Aucun pilote étoilé sur cette spéciale : ajoute une étoile avec ☆ à côté de son nom.",
+ "My team": "Mon équipe",
+ "Starred": "Étoilés",
+ "Star this driver (only you see it)": "Ajouter une étoile à ce pilote (toi seul la vois)",
+ "Starred: click to unstar": "Étoilé : clique pour retirer"
 };

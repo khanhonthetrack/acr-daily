@@ -3098,5 +3098,14 @@ export default {
  "Liveries: the car filter works again, and the list loads a page at a time.": "Pinturas: o filtro por carro volta a funcionar e a lista carrega uma página de cada vez.",
  "Live cars: you see every driver on your stage, whatever language their game is in.": "Carros ao vivo: vês todos os pilotos da tua especial, seja qual for a língua do jogo deles.",
  "New in COMMUNITY › CARS: JJ SimLab's Mitsubishi Evo VIII, installed in one click, for offline practice (dailies, leagues and CAREER use the game's own cars).": "Novo em COMUNIDADE › CARROS: o Mitsubishi Evo VIII da JJ SimLab, instalado com um clique, para treinar offline (as dailies, as ligas e a CARREIRA usam os carros do jogo).",
- "A community car, and fixes for custom events and service": "Um carro da comunidade e correções para eventos personalizados e a assistência"
+ "A community car, and fixes for custom events and service": "Um carro da comunidade e correções para eventos personalizados e a assistência",
+ "Star": "Estrela",
+ "Nobody from your team in it.": "Ninguém da tua equipa participa.",
+ "No starred drivers in it: star a driver with ☆ by their name.": "Nenhum piloto com estrela: marca um piloto com ☆ junto ao nome.",
+ "Nobody from your team on this stage.": "Ninguém da tua equipa neste troço.",
+ "No starred drivers on this stage: star a driver with ☆ by their name.": "Nenhum piloto com estrela neste troço: marca um piloto com ☆ junto ao nome.",
+ "My team": "A minha equipa",
+ "Starred": "Com estrela",
+ "Star this driver (only you see it)": "Marcar este piloto com estrela (só tu vês)",
+ "Starred: click to unstar": "Com estrela: clica para remover"
 };

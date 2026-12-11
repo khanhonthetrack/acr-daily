@@ -130,6 +130,7 @@ export function driverPage(sid, env, meta = {}) {
     else if(d.look&&d.look.color)n.style.color=d.look.color;
     if(d.avatar){$('av').src=d.avatar;$('av').hidden=false}else $('av').hidden=true;
     var s=$('sub');s.innerHTML='';
+    if(!d.me){var sb=el('span');sb.appendChild(starBtn(d.steamId));add(sb,${tq('Star')});s.appendChild(sb)}   // (src/stars.js, issue #115)
     if(d.team){var ta=el('a');ta.href='/t/'+d.team.id;tag(ta,d.team,'tagl');tname(ta,d.team);s.appendChild(ta)}
     if(d.country){var c=el('span');flag(c,d.country);add(c,CNAME[d.country]||d.country.toUpperCase());s.appendChild(c)}
     if(d.look&&d.look.badge)s.appendChild(el('span',null,d.look.badge));

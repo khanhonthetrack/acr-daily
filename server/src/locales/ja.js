@@ -3062,5 +3062,14 @@ export default {
  "Liveries: the car filter works again, and the list loads a page at a time.": "カラーリング：車のフィルターが再び使えるようになり、リストはページごとに読み込まれます。",
  "Live cars: you see every driver on your stage, whatever language their game is in.": "ライブカー：ゲームの言語に関係なく、同じステージのすべてのドライバーが見えます。",
  "New in COMMUNITY › CARS: JJ SimLab's Mitsubishi Evo VIII, installed in one click, for offline practice (dailies, leagues and CAREER use the game's own cars).": "COMMUNITY › CARS に追加：JJ SimLab の Mitsubishi Evo VIII をワンクリックでインストール。オフライン練習用です（デイリー、リーグ、CAREER はゲーム本来の車を使います）。",
- "A community car, and fixes for custom events and service": "コミュニティカーと、CUSTOMイベントとサービスの修正"
+ "A community car, and fixes for custom events and service": "コミュニティカーと、CUSTOMイベントとサービスの修正",
+ "Star": "スター",
+ "Nobody from your team in it.": "あなたのチームのドライバーはいません。",
+ "No starred drivers in it: star a driver with ☆ by their name.": "スター付きのドライバーはいません。名前の横の ☆ でスターを付けられます。",
+ "Nobody from your team on this stage.": "このステージにあなたのチームのドライバーはいません。",
+ "No starred drivers on this stage: star a driver with ☆ by their name.": "このステージにスター付きのドライバーはいません。名前の横の ☆ でスターを付けられます。",
+ "My team": "マイチーム",
+ "Starred": "スター付き",
+ "Star this driver (only you see it)": "このドライバーにスターを付ける（あなたにだけ表示）",
+ "Starred: click to unstar": "スター付き：クリックで解除"
 };

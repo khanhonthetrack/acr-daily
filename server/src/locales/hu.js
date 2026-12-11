@@ -3062,5 +3062,14 @@ export default {
  "Liveries: the car filter works again, and the list loads a page at a time.": "Festések: az autószűrő újra működik, és a lista oldalanként töltődik be.",
  "Live cars: you see every driver on your stage, whatever language their game is in.": "Élő autók: a szakaszodon minden versenyzőt látsz, bármilyen nyelvű is a játéka.",
  "New in COMMUNITY › CARS: JJ SimLab's Mitsubishi Evo VIII, installed in one click, for offline practice (dailies, leagues and CAREER use the game's own cars).": "Új a KÖZÖSSÉG › AUTÓK alatt: JJ SimLab Mitsubishi Evo VIII-a, egy kattintással telepítve, offline gyakorláshoz (a dailyk, ligák és a KARRIER a játék saját autóit használják).",
- "A community car, and fixes for custom events and service": "Egy közösségi autó, és javítások az egyedi eseményekhez és a szervizhez"
+ "A community car, and fixes for custom events and service": "Egy közösségi autó, és javítások az egyedi eseményekhez és a szervizhez",
+ "Star": "Csillag",
+ "Nobody from your team in it.": "Senki sincs benne a csapatodból.",
+ "No starred drivers in it: star a driver with ☆ by their name.": "Nincs benne csillagozott pilóta: csillagozz meg egyet a neve melletti ☆ jellel.",
+ "Nobody from your team on this stage.": "Senki sem ment ezen a szakaszon a csapatodból.",
+ "No starred drivers on this stage: star a driver with ☆ by their name.": "Nincs csillagozott pilóta ezen a szakaszon: csillagozz meg egyet a neve melletti ☆ jellel.",
+ "My team": "Csapatom",
+ "Starred": "Csillagozott",
+ "Star this driver (only you see it)": "Csillagozd meg ezt a pilótát (csak te látod)",
+ "Starred: click to unstar": "Csillagozva: kattints a törléshez"
 };

@@ -17,6 +17,7 @@ import { HEADER_CSS, siteHeader } from './header.js';
 import { EVENT_LIVE_CSS, EVENT_LIVE_JS } from './eventlive.js';
 import { escMeta, metaTags } from './pagemeta.js';
 import { PAGER_CSS, PAGER_JS } from './pager.js';
+import { STARS_CSS, STARS_JS } from './stars.js';
 
 const CSS = `
 :root{--bg:#0A0A0B;--panel:#111113;--line:#1F1F23;--line2:#2B2B31;--fg:#F4F4F5;--fg2:#A1A1AA;--fg3:#85858E;--acc:#E30613;--acct:#FF4655;--bad:#FF453A;--slow:#FF9F0A;--good:#30D158;--steam:#171A21}
@@ -259,6 +260,7 @@ td.t small.st.back{color:var(--good)}
 @media (max-width:760px){.wrap{padding:0 16px 48px}.twocol{grid-template-columns:1fr}
   .builder .st{grid-template-columns:34px 1fr 108px;}.builder .st .w{grid-column:2/4}.builder .st .sp{grid-column:2/3}.builder .st .tools{grid-column:3/4;justify-content:flex-end}}
 ${PAGER_CSS}
+${STARS_CSS}
 `;
 
 // helpers every page's script uses: $, el, api (JSON, the session cookie), times, sign-in state in the header
@@ -266,6 +268,7 @@ ${PAGER_CSS}
 const JS = () => `
 ${I18N_JS()}
 ${PAGER_JS()}
+${STARS_JS()}
 function $(id){return document.getElementById(id)}
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function add(p){for(var i=1;i<arguments.length;i++){var c=arguments[i];if(c==null)continue;if(Array.isArray(c)){add.apply(null,[p].concat(c));continue}p.appendChild(typeof c==='string'?document.createTextNode(c):c)}return p}
@@ -1127,8 +1130,11 @@ export function eventPage(id, env, meta = {}) {
     if(!rows.length){var tr=el('tr'),td=el('td','empty',e.status==='upcoming'?${tq('The event has not opened yet.')}:e.standings.length?${tq('Nobody in it has started yet.')}:${tq('Nobody has started yet.')});
       td.colSpan=5+n;tr.appendChild(td);t.appendChild(tr);return}
     var meId=e.me.entry&&e.me.entry.steamId;
+    var trs=[];
     rows.forEach(function(r){var tr=el('tr',(r.rank===1?'p1':'')+(r.steamId===meId?' me':''));
-      var pos=el('td','pos',r.rank?String(r.rank):'');var d=el('td','drv');flag(d,r.country);teamTag(d,r);driverName(d,r);
+      var pos=el('td','pos',r.rank?String(r.rank):'');var d=el('td','drv');
+      if(r.steamId){tr._who={sid:r.steamId,tag:rowTag(r)};trs.push(tr);d.appendChild(starBtn(r.steamId,function(){if(whoMode()==='starred')standings(e)}))}
+      flag(d,r.country);teamTag(d,r);driverName(d,r);
       // (a crew event: the co-driver under the driver, or alone)
       if(e.crew){var co=el('div','muted');co.style.fontSize='.88em';if(r.codriver){flag(co,r.codriver.country);var ca=el('a',null,r.codriver.name||'?');ca.href='/d/'+r.codriver.steamId;co.appendChild(ca)}else co.textContent=${tq('alone')};d.appendChild(co)}
       var car=e.car?null:el('td','muted',r.car+(e.carClasses&&!g?' · '+r.cls:''));
@@ -1153,7 +1159,12 @@ export function eventPage(id, env, meta = {}) {
       if(r.liveGapMs!=null&&r.status!=='finished'&&r.status!=='dsq'&&!(r.status==='dnf'&&r.classified)){if(r.liveGapMs)gp.textContent=gap(r.liveGapMs);gp.appendChild(el('small',null,F(${tq('after SS{0}')},r.liveGapAfter)))}
       if(r.stewardMs&&r.status!=='dsq')tot.appendChild(el('small',null,' '+F(${tq('incl. {0} stewards')},secs(r.stewardMs))));
       row(tr,{pos:pos,drv:d,car:car,ss:ss,tot:tot,gp:gp});t.appendChild(tr)});
-    h.setAttribute('data-nopage','');paginate(t,'event'+(g?GSEL:''),$('stwrap'),null,function(){if(!phone)stickLeft(t)});   // (30 a page: src/pager.js)
+    h.setAttribute('data-nopage','');
+    // All / My team / Starred (src/stars.js, issue #115): the rows not in it hidden, the places the overall ones
+    whoBar($('stwrap'),function(){standings(e)});
+    whoApply(trs,function(m,n){
+      if(!n){var tr=el('tr'),td=el('td','empty',m==='team'?${tq('Nobody from your team in it.')}:${tq('No starred drivers in it: star a driver with ☆ by their name.')});tr.setAttribute('data-nopage','');td.colSpan=5+n;tr.appendChild(td);t.appendChild(tr)}
+      paginate(t,'event'+(g?GSEL:'')+m,$('stwrap'),null,function(){if(!phone)stickLeft(t)})});   // (30 a page: src/pager.js)
     if(!phone)stickLeft(t);if(!t._stuck){t._stuck=true;window.addEventListener('resize',function(){if(t.className==='wide')stickLeft(t)})}
     scrollHint($('stwrap'))}
   // the pinned columns' places: each at the left edge of its header cell (the widths follow the names in them)
