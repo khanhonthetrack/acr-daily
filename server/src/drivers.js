@@ -5,6 +5,8 @@
 //   GET  /api/drivers/<steamId>              a driver's page (the app: its light part, ?full=1 the whole page)
 //   GET  /api/countries                      the flags a driver can pick: [[code, name], ...] (the app's driver page)
 //   GET  /api/ranking?country=&page=         the world ranking (src/rating.js)
+//   GET  /api/splits?date=&slot=             a daily's splits, their strength and every driver's rating change (no date:
+//                                            the last daily rated)
 //   POST /api/me/name {name}                 my own name (null / '': my Steam name again); one change a week
 //   POST /api/me/avatar                      my own picture (its bytes; {"remove": true}: Steam's again)
 //   POST /api/me/country {country}           my flag (a code of src/countries.js, null: none); the app's no longer counts
@@ -24,7 +26,7 @@
 import { stageParts } from './conditions.js';
 import { COUNTRIES, countryName } from './countries.js';
 import { newCode, newLeagueId, normCode, showCode, sniffImage, text } from './leagues.js';
-import { RANK_SQL, rankingPage, rankOut } from './rating.js';
+import { RANK_SQL, dailySplits, lastDailyTaken, rankingPage, rankOut } from './rating.js';
 import { ACHIEVEMENTS } from './achievements.js';
 import { cached } from './cache.js';
 import { LOOK_COLS, lookJoin, lookOfRow } from './shop.js';
@@ -159,6 +161,19 @@ export async function driversApi(req, env, path, url, me, sameOrigin, now, { jso
     ]);
     return json({ ...r, country, countries: countries.results.map((c) => ({ code: c.country, drivers: c.n })),
       me: me ? { steamId: me.steam_id, ...(rankOut(mine) || {}) } : null, ratingOn: !!env.RATING_FROM, ratingFrom: env.RATING_FROM || null });
+  }
+  if (path === '/api/splits' && !post) {
+    let date = url.searchParams.get('date'), slot = +url.searchParams.get('slot') || 1;
+    if (!date) { const l = await lastDailyTaken(env); if (!l) return json({ none: true, splitsFrom: env.SPLITS_FROM || null }); date = l.date; slot = l.slot; }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || slot < 1 || slot > 9) return err('bad date or slot', 400);
+    const s = await dailySplits(env, date, slot);
+    if (!s) return err('that daily has no results yet', 404);
+    const near = await env.DB.prepare(`SELECT (SELECT date || '/' || slot FROM daily_done WHERE rated = 1 AND (date < ?1 OR (date = ?1 AND slot < ?2))
+        ORDER BY date DESC, slot DESC LIMIT 1) AS prev, (SELECT date || '/' || slot FROM daily_done WHERE rated = 1 AND (date > ?1 OR (date = ?1 AND slot > ?2))
+        ORDER BY date, slot LIMIT 1) AS next`).bind(date, slot).first();
+    const ref = (v) => (v ? { date: v.split('/')[0], slot: +v.split('/')[1] } : null);
+    return json({ ...s, stage: s.track ? stageParts(s.track).stageName : null, rally: s.track ? stageParts(s.track).rally : null,
+      prev: ref(near && near.prev), next: ref(near && near.next), me: me ? me.steam_id : null, splitsFrom: env.SPLITS_FROM || null });
   }
   if (path === '/api/teams' && !post) {
     const [{ results }, mine] = await Promise.all([
@@ -431,7 +446,8 @@ async function driverPage(env, sid, me, json, err, lite = false) {
       oneVone: { won: d.won || 0, lost: d.lost || 0, drawn: d.drawn || 0 } },
     recent: recent.results.map((r) => ({ date: r.date, slot: r.slot, place: r.place, field: r.field, status: r.status, totalMs: r.total_ms,
       gapMs: r.gap_ms, runId: r.run_id, stage: r.track ? stageParts(r.track).stageName : null, rally: r.track ? stageParts(r.track).rally : null,
-      car: r.car, delta: r.delta })),
+      car: r.car, delta: r.delta, split: r.split, splitPlace: r.split_place, splitField: r.split_field,
+      before: r.rating_before == null ? null : Math.round(r.rating_before) })),
     leagues: leagues.results.filter((l) => l.public || mine).map((l) => ({ id: l.id, name: l.name, role: l.role, public: !!l.public })),
     cups: cups.results.map((c) => ({ id: c.id, name: c.name, status: c.status, place: c.place, drivers: c.drivers, starts: c.starts })),
     ranked,

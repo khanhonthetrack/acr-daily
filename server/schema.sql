@@ -538,6 +538,7 @@ CREATE TABLE IF NOT EXISTS daily_done (
   date    TEXT NOT NULL,
   slot    INTEGER NOT NULL,
   rated   INTEGER NOT NULL,               -- 1: it changed the ratings (from RATING_FROM)
+  splits  INTEGER,                        -- how many splits it was rated in (from SPLITS_FROM; NULL: not split, 0074)
   created INTEGER NOT NULL,
   PRIMARY KEY (date, slot)
 );
@@ -554,6 +555,11 @@ CREATE TABLE IF NOT EXISTS daily_results (
   track    TEXT,
   car      TEXT,
   delta    REAL,                          -- the rating it gave or took (NULL: not rated)
+  split         INTEGER,                  -- the driver's split, 1 = the top one (NULL: not split; 0074)
+  split_place   INTEGER,                  -- their place in it (NULL: DNF or not split)
+  split_field   INTEGER,                  -- drivers in it
+  locked_rating REAL,                     -- the rating they were split by (when the day began)
+  rating_before REAL,                     -- the rating the daily's change was added to
   PRIMARY KEY (steam_id, date, slot)
 );
 CREATE INDEX IF NOT EXISTS daily_results_day ON daily_results (date, slot);
