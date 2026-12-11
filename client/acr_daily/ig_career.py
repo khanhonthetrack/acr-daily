@@ -374,7 +374,7 @@ def _detail(ig, t, open_):
                size(medals, pad=[0, 14, 0, 0]),
                action,
                txt(_('The first DRIVE makes the stage on this PC with ACR Remixer (a minute or two) and restarts the game '
-                     'with it. Gold and silver ask for a quick, clean run; bronze for a steady one: any medal counts for the licence, gold for the gold licence.'), 14, 'medium', MUTED, wrap=True,
+                     'with it. Each test is a Single Rally Stage: RESTART after the finish for another go. Gold and silver ask for a quick, clean run; bronze for a steady one: any medal counts for the licence, gold for the gold licence.'), 14, 'medium', MUTED, wrap=True,
                    pad=[0, 12, 0, 0]),
                pad=[22, 16, 22, 18])
     return col(stack(photo, over), the_map, bar, box(info, bg=BLACK, ol=LINE2), fill=1)

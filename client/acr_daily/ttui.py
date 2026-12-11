@@ -648,7 +648,8 @@ class TimeTrialUI:
             if not j:
                 continue
             evs = j.feed(f, unloaded)
-            evs = evs + self._watch_run(t, j, evs, (t.get('ch') or {}).get('weekend'))   # (not allowed: DNF, app.py)
+            if slot != LC_SLOT:                      # (a licence test: a Single Rally Stage, the player's own settings
+                evs = evs + self._watch_run(t, j, evs, (t.get('ch') or {}).get('weekend'))   # there; not allowed: DNF)
             cp = self.crew_for((t.get('ch') or {}).get('id')) if slot in ONE_GO else None
             if cp is not None:                       # (COPILOT: the game's own co-driver on during the stage: a DNF)
                 evs = evs + cp.watch_run(t, j, evs)
@@ -686,6 +687,10 @@ class TimeTrialUI:
                                  'progress: %s%s' % (slot, self.game_mode() or 'unknown',
                                                      {True: 'yes', False: 'no (practice)', None: 'unknown'}[seen],
                                                      '' if c.PRACTICE_CHECK else ' (not used: it counts)'))
+                    if slot == LC_SLOT:                 # (a licence test: a Single Rally Stage, picked in the game's
+                        m = self.game_mode()            # menu and restarted there: any start of it counts; its time
+                        t['here'] = t['changed'] = None  # the section's, from the trace, on the server: licences.js)
+                        t['norally'] = m is not None and m not in ('single', 'weekend')
                     t['counts'] = self._tt_entered(slot)
                     t['said'] = None
                     t['accounts'] = {c.steam_account()}
@@ -719,6 +724,12 @@ class TimeTrialUI:
                         continue
                     accounts = (t.get('accounts') or set()) | {c.steam_account()}
                     result = dict(j.result, gameSteamIds=sorted(a for a in accounts if a), country=self.country)
+                    if slot == LC_SLOT:                 # (a licence test, a Single Rally Stage: sent at once, no
+                        if t.get('norally'):            # result of the game's to wait for; RESTART for another go)
+                            self.sub_l.configure(text=_('LICENCE: not counted: drive it as a Single Rally Stage.'))
+                        else:
+                            self.on_tt_result(result)
+                        continue
                     self._await_official(slot, result, t.get('known'), kind='tt', practice=t.get('norally'))
                     if t.get('norally'):          # (found after all, it counts: app._drop_practice otherwise)
                         self.sub_l.configure(text='TT%d: %s' % (slot, c.PRACTICE_HINT))

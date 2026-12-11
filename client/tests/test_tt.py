@@ -616,3 +616,66 @@ class Hotlap(Harness):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class LicenceSingleStage(Hotlap):
+    """A licence test, a Single Rally Stage (the user, 11 Dec 2026): its finish sent at once (no result of the game's to
+    wait for), and RESTART in the game for another go, sent too; a run in another mode (Free Practice) is not."""
+
+    def setUp(self):
+        super().setUp()
+        from acr_daily.licences import LC_SLOT
+        a = self.a
+        t = a.tt.pop(1)
+        t['ch']['id'] = t['judge'].ch['id'] = 'lc:rookie-01'
+        a.tt[LC_SLOT] = t
+        a.tt[1] = {'ch': dict(t['ch'], id='tt:x/1'), 'judge': None}
+        a.licences = mock.Mock()
+        a.licences.watch_run.return_value = []
+        a.licences.live_view.return_value = None
+        a.licences.finished_view.return_value = None
+        pulse = mock.Mock(alive=lambda *x: False, settings=lambda *x: None, camera=lambda *x: None, aids=lambda *x: None,
+                          dash=lambda *x: None, mode=lambda *x: None, penalty=lambda *x: None)
+        a._pulse = lambda: pulse
+        self.slot = LC_SLOT
+
+    def run_once(self, t0, seconds, mode='single'):
+        a = self.a
+        frames, t = self.lap(t0, seconds)
+        with mock.patch.object(type(a), 'game_mode', return_value=mode):
+            for f in frames:
+                self.t[0] = f.t
+                a._tt_tick(f, False)
+        self.assertEqual(a.tt[self.slot]['judge'].state, 'finished')
+        self.assertEqual(a.awaiting, [], 'nothing waits for the game\'s saved result')
+        return t
+
+    def test_each_finish_sent_at_once(self):
+        a = self.a
+        t = self.run_once(100.0, 30.0)
+        self.assertEqual(a.licences.on_result.call_count, 1)
+        sent = a.licences.on_result.call_args.args[0]
+        self.assertEqual((sent['challengeId'], sent['status']), ('lc:rookie-01', 'finished'))
+        self.assertTrue(sent['trace'])
+        self.assertNotIn('official', sent)
+        self.run_once(t + 5, 28.0)                        # (RESTART: back on the line, another go)
+        self.assertEqual(a.licences.on_result.call_count, 2)
+
+    def test_not_in_free_practice(self):
+        a = self.a
+        self.run_once(100.0, 30.0, mode='practice')
+        a.licences.on_result.assert_not_called()
+        self.assertIn('Single Rally Stage', a.sub_l.configure.call_args.kwargs['text'])
+
+    test_two_runs_each_sent_the_best_on_the_board = None
+    test_on_the_live_map_while_driving_with_the_others_on_the_strip = None
+    test_who_else_is_on_the_stage_asked_for_while_not_driving = None
+    test_with_the_check_off_a_run_counts_from_its_start = None
+    test_settings_changed_in_the_game_not_counted = None
+    test_a_run_outside_the_rally_weekend_is_practice_nothing_sent = None
+    test_a_finished_run_without_the_games_time_is_not_counted = None
+    test_a_practice_run_that_ends_early_says_practice_not_dnf = None
+    test_a_run_judged_practice_still_counts_if_the_game_saved_its_time = None
+    test_a_restart_is_not_sent_and_the_next_run_counts = None
+    test_a_run_without_the_entry_is_not_sent = None
+    test_following_a_league_event_the_time_trial_sees_nothing = None

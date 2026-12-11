@@ -197,6 +197,18 @@ test('a new remixer version: each test\'s stage made again and sent by the first
   assert.deepEqual(o.licences[0].tests[0].section, SECTION);
 });
 
+test('a Single Rally Stage\'s run: no official result from the game, its section\'s time all the same', async () => {
+  const w = world();
+  const t1 = (await w.call('GET', '/api/licences')).data.licences[0].tests[0];
+  assert.equal(t1.mode, 'single');
+  await w.call('POST', '/api/licences/route', { who: 1, body: { test: 'rookie-01', ...STAGE } });
+  const r = (await w.call('POST', '/api/licences/runs', { who: 1, body: run(t1, 20000, { official: undefined }) })).data;
+  assert.equal(r.counted, true);
+  assert.ok(Math.abs(r.totalMs - 20000) <= 300, String(r.totalMs));
+  assert.equal((await w.call('POST', '/api/licences/runs', { who: 1, body: run(t1, 20000, { official: undefined, clockMs: 0 }) })).status, 422);
+  assert.equal((await w.call('POST', '/api/licences/runs', { who: 1, body: run(t1, 20000, { official: undefined, resets: 2 }) })).data.counted, false);
+});
+
 test('licences coming soon (LC.soon): shown without tests, closed, not driven; Rookie open', async () => {
   for (const id of SOON) LC.soon.add(id);
   try {
