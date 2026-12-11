@@ -157,6 +157,7 @@ LV_STATUS = {'install': (_('Not in your game yet: INSTALL puts it in.'), 'info')
              'page': (_('Its link is a download page: DOWNLOAD opens it in your browser.'), 'muted'),
              'showonly': (_('Shown only: its author has not shared the file.'), 'muted')}
 LV_BUTTON = {'install': _('INSTALL'), 'page': _('DOWNLOAD'), 'installed': _('REMOVE')}
+LV_ROWS = 50                       # the liveries' list: rows at a time (MORE for the next)
 LV_SORTS = (('top', _('Top rated')), ('new', _('Newest')), ('clicks', _('Most downloaded')))
 
 
@@ -188,6 +189,7 @@ class CommunityUI:
     liveries_msg = ''              # why they could not be loaded
     livery_car = ''                # the car picked ('' all)
     livery_sort = 'top'
+    _livery_upto = 0               # the list's rows shown (LV_ROWS more a MORE); 0: the first LV_ROWS
     _livery_busy = None            # livery id -> what it is doing ("Downloading 12.0 MB...")
 
     # -------------------------------------------------------------- open / close
@@ -2340,6 +2342,7 @@ class CommunityUI:
         return sorted(items, key=key)
 
     def livery_filter(self, car=None, sort=None):
+        self._livery_upto = 0                            # (another car / order: from its first ones again)
         if car is not None:
             self.livery_car = car
         if sort is not None:
@@ -2361,16 +2364,18 @@ class CommunityUI:
         cars = sorted((x for x in data.get('cars') or [] if x.get('count') or x.get('id') == self.livery_car),
                       key=lambda x: x.get('name') or '')
         ids = [''] + [x['id'] for x in cars]
-        pick = ttk.Combobox(bar, state='readonly', width=30,
-                            values=[_('All cars (%d)') % len(everyone)] + ['%s (%d)' % (x['name'], x.get('count') or 0) for x in cars])
-        pick.current(ids.index(self.livery_car) if self.livery_car in ids else 0)
-        pick.bind('<<ComboboxSelected>>', lambda _e: self.livery_filter(car=ids[pick.current()]))
-        pick.pack(side='left')
+        # (each bound to its own box: the car's lambda read `pick`, which was the livery picked by the time it was
+        # chosen, so picking a car did nothing; issue #110, 11 Dec 2026)
+        carbox = ttk.Combobox(bar, state='readonly', width=30,
+                              values=[_('All cars (%d)') % len(everyone)] + ['%s (%d)' % (x['name'], x.get('count') or 0) for x in cars])
+        carbox.current(ids.index(self.livery_car) if self.livery_car in ids else 0)
+        carbox.bind('<<ComboboxSelected>>', lambda _e, b=carbox: self.livery_filter(car=ids[b.current()]))
+        carbox.pack(side='left')
         order = ttk.Combobox(bar, state='readonly', width=18, values=[label for _k, label in LV_SORTS])
         order.current([key for key, _l in LV_SORTS].index(self.livery_sort))
-        order.bind('<<ComboboxSelected>>', lambda _e: self.livery_filter(sort=LV_SORTS[order.current()][0]))
+        order.bind('<<ComboboxSelected>>', lambda _e, b=order: self.livery_filter(sort=LV_SORTS[b.current()][0]))
         order.pack(side='left', padx=(10, 0))
-        self._livery_pickers = (pick, order)
+        self._livery_pickers = (carbox, order)
         self._link(bar, _('Publish yours ›'), lambda: webbrowser.open(self.api.site + '/liveries#send')).pack(side='right')
         self._link(bar, _('Open the liveries folder'), self.livery_open_folder).pack(side='right', padx=(0, 18))
         tk.Label(page, text=_('INSTALL puts one into Documents\\My Games\\acr\\Liveries\\<car>: the game sees a new livery '
@@ -2384,14 +2389,14 @@ class CommunityUI:
             return
         if self.livery_pick not in [lv['id'] for lv in items]:
             self.livery_pick = items[0]['id']
-        pick = next(lv for lv in items if lv['id'] == self.livery_pick)
+        shown = next(lv for lv in items if lv['id'] == self.livery_pick)
         grid = tk.Frame(page, bg=c.BG)                   # the one picked, in full
         grid.pack(fill='x', pady=(0, 12))
         t = tiles.TileRow(grid, 1, base=round(CARD_H * k)).add(tiles.Tile(grid, restyle=self._btn_style))
         self._livery_tile = t
-        self._livery_tiles[pick['id']] = t
-        self._livery_fill(t, pick)
-        self._livery_table(page, items, pick['id'])
+        self._livery_tiles[shown['id']] = t
+        self._livery_fill(t, shown)
+        self._livery_table(page, items, shown['id'])
 
     def _livery_spec(self, t, lv):
         st = liveries.status(lv)
@@ -2452,20 +2457,53 @@ class CommunityUI:
                     liveries.stars_text(lv), lv.get('clicks') or 0, busy or _(SHORT.get(st, st)))
 
     def _livery_table(self, page, items, picked):
+        """The list under the card: LV_ROWS rows, MORE (n) for the next (700+ rows, the table as tall as all of them, made
+        the page crawl to scroll: issue #110, 11 Dec 2026)."""
         from .browserui import table
         c = _c()
         f = tk.Frame(page, bg=c.BG)
         f.pack(fill='x', padx=20, pady=(0, 20))
         t = self._livery_tree = table(f, self.root, LV_COLS, LV_DROP)
         t.pack(fill='x')
-        for i, lv in enumerate(items):
-            st, values = self._livery_row(lv)
-            t.insert('', 'end', iid=str(lv['id']), image=self._row_img(st), values=values, tags=('odd',) if i % 2 else ())
-        t.configure(height=len(items))
+        at = next((i for i, lv in enumerate(items) if lv['id'] == picked), 0)
+        self._livery_upto = max(self._livery_upto or LV_ROWS, at + 1)   # (the one picked always in it)
+        self._livery_items = items
+        self._livery_more_link = None
+        self._livery_rows(0)
         t.selection_set(str(picked))
         t.bind('<<TreeviewSelect>>', lambda _e: self._livery_row_picked())
         t.bind('<Double-1>', self._livery_row_go)
         t.bind('<Return>', self._livery_row_go)
+
+    def _livery_rows(self, start):
+        """The list's rows from start up to _livery_upto, and its MORE (n) under it while there are more."""
+        t, items = self._livery_tree, self._livery_items
+        upto = min(self._livery_upto, len(items))
+        for i in range(start, upto):
+            lv = items[i]
+            st, values = self._livery_row(lv)
+            t.insert('', 'end', iid=str(lv['id']), image=self._row_img(st), values=values, tags=('odd',) if i % 2 else ())
+        t.configure(height=max(1, upto))
+        more = len(items) - upto
+        link = self._livery_more_link
+        if more > 0 and link is None:
+            link = self._livery_more_link = self._link(t.master, '', self.livery_more)
+            link.pack(anchor='w', pady=(10, 0))
+        if link is not None:
+            if more > 0:
+                link.configure(text=_('MORE (%d)') % more)
+            else:
+                link.destroy()
+                self._livery_more_link = None
+
+    def livery_more(self):
+        """MORE: the next LV_ROWS rows of the list, put under the ones there (the page stays where it is)."""
+        tree = getattr(self, '_livery_tree', None)
+        if tree is None or not tree.winfo_exists():
+            return
+        start = len(tree.get_children())
+        self._livery_upto = start + LV_ROWS
+        self._livery_rows(start)
 
     def _livery_of(self, iid):
         return next((x for x in (self.liveries_data or {}).get('liveries') or [] if str(x['id']) == str(iid)), None)

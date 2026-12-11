@@ -163,4 +163,15 @@ local pk = D._parse_start_damage("ACRDAMAGE 1 1765100000 car stage park Engine=6
 check(pk and pk.park and pk.parts.Engine == 60, "start damage: a career car's, at the park")
 check(sd and not sd.park, "start damage: a licence test's, on the line")
 check(D._parse_start_damage("ACRTYRES 1 1 car stage a=1") == nil, "start damage: not its file")
+
+-- the carried damage never on a stage's car after its Service Park (issue #108: repaired there, the old damage back at
+-- the first knock), nor once the stage clock runs
+local d1 = {park = true}
+check(D._damage_where(d1, false, false) == "wait", "a car before the park: wait for the park")
+check(D._damage_where(d1, true, false) == "put", "at the park: put on, before the repairs")
+local d2 = {park = true}
+D._damage_where(d2, true, false)                         -- (the park seen, not put on there yet)
+check(D._damage_where(d2, false, false) == "drop", "the stage's car after the park: never")
+check(D._damage_where({}, false, false) == "put", "no park: on the start line")
+check(D._damage_where({}, false, true) == "drop", "no park, the stage clock running: never")
 print("ok")

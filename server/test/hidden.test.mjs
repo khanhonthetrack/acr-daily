@@ -121,6 +121,20 @@ test('over: everything shown; an event made before hidden events shows everythin
   assert.equal((await call(old.env, '/api/me/events', BEN, { app: '0.0.24' })).body.events.length, 1);
 });
 
+test('a copy starts from what its source was set to hide: its staff get it, open or over; its drivers see what it says', async () => {
+  // (Timo, 21 Nov 2026, issue #111: a copy came up with all three ticked, so its drivers saw no times; fixed 22 Nov)
+  const open = world(null);
+  assert.deepEqual((await call(open.env, `/api/events/${open.id}`, ANN)).body.hideSet, { weather: false, times: false, stages: false });
+  const ben = (await call(open.env, `/api/events/${open.id}`, BEN)).body;
+  assert.equal(ben.hideSet, undefined, 'a driver: not theirs');
+  assert.equal(ben.hidden, null);
+  assert.equal(ben.standings[0].totalMs, 400000, "nothing hidden: the others' times");
+  const over = world();                                  // (over: its hidden note gone, what it hid kept for a copy)
+  const after = (await call(over.env, `/api/events/${over.id}`, ANN, { now: NOW + 86400000 + 31 * 60000 })).body;
+  assert.equal(after.hidden, null);
+  assert.deepEqual(after.hideSet, ALL);
+});
+
 test('the results kept: by name, only my own time', () => {
   const rows = [{ steamId: 'b', name: 'Zed', status: 'finished', rank: 1, gapMs: 0, totalMs: 1, penaltyMs: 0, stewardMs: 0, stages: [{ timeMs: 1, totalMs: 1, pos: 1, cumPos: 1 }] },
     { steamId: 'a', name: 'Amy', status: 'finished', rank: 2, gapMs: 5, totalMs: 6, penaltyMs: 0, stewardMs: 0, stages: [{ timeMs: 6, totalMs: 6, pos: 2, cumPos: 2 }] }];

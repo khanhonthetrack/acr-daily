@@ -57,7 +57,9 @@ const DAY = 86400000;
 //   LOST   the finish line crossed, the result lost after it: the game closed, hung on its loading, left its results
 //          unsaved; dailies and events alike (as src/index.js reinstateRun takes them back)
 //   FROZE  the game froze or crashed at the line, before the app saw its finish: the road tells it (verifyReplay)
-const LOST = /^(the game closed|no official result|restarted from the game's results screen|left from the results screen)/;
+//          ... or judged on the save after it, which the game had moved on past the rally's last stage ("the event's
+//          stages changed in the game": tomi.adam, event 596, 10 Dec 2026); a replay of another road is not clean
+const LOST = /^(the game closed|no official result|restarted from the game's results screen|left from the results screen|the event's stages changed in the game)/;
 const FROZE = /^(lost the game|stopped \(clock frozen away from the finish\))/;
 export const takesBack = (reason) => LOST.test(reason || '') || FROZE.test(reason || '');
 const KINDS = ['daily', 'event'];
@@ -331,6 +333,35 @@ const parseEvent = (ref) => {
   const m = String(ref || '').match(/^event:(\d+):(\d+)$/);
   return m ? { id: +m[1], no: +m[2] } : null;
 };
+/** The stage a run is, by the server's own name for it (the daily's schedule, the event's stage list), or null. The
+ *  head's track is the game's name in the player's language ("Grèce Elatia inversé", "モンテカルロ Sommet de Turini")
+ *  or its short form ("Alsace Forêt" for "Alsace Forêt de Munster"), which the routes don't know: half the replays
+ *  sent went to review as "no road known", the DNFs the game lost never taken back (#101, 11 Dec 2026). */
+export async function stageTrack(env, kind, ref) {
+  try {
+    if (kind === 'daily') {
+      const d = parseDaily(ref);
+      const s = d && await env.DB.prepare('SELECT track FROM schedule WHERE date = ? AND slot = ?').bind(d.date, d.slot).first();
+      return s ? s.track : null;
+    }
+    if (kind === 'event') {
+      const e = parseEvent(ref);
+      const v = e && await env.DB.prepare('SELECT stages FROM league_events WHERE id = ?').bind(e.id).first();
+      const st = v ? JSON.parse(v.stages || '[]')[e.no] : null;
+      return st && st.track ? String(st.track) : null;
+    }
+  } catch { /* (no such table in a test world, stages not JSON): the head's own name then */ }
+  return null;
+}
+
+/** The road for a replay: by the stage the run is (as the server has it), else by the head's name. */
+async function roadOf(env, deps, h, run) {
+  const kind = run ? run.kind : String(h.kind || ''), ref = run ? run.ref : h.ref;
+  const own = await stageTrack(env, kind, ref);
+  const p = own ? await deps.route(own) : null;
+  return p && p.length > 2 ? p : deps.route(String(h.track || ''));
+}
+
 const fmt = (ms) => {
   if (ms == null) return '-';
   const s = Math.floor(ms / 1000);
@@ -512,7 +543,8 @@ export async function replaysApi(req, env, path, url, me, now, deps) {
     if (!(me && me.steam_id === row.steam_id)) await env.DB.prepare('UPDATE replay_files SET views = views + 1 WHERE code = ?').bind(row.code).run();
     const ev = parseEvent(row.ref);
     const evRow = ev && await env.DB.prepare('SELECT name, stages FROM league_events WHERE id = ?').bind(ev.id).first();
-    return json(rowOut(row, { mine: !!(me && me.steam_id === row.steam_id),
+    // (routeTrack: the stage's own name, its road on the page's map; the head's is the game's, in the player's language)
+    return json(rowOut(row, { mine: !!(me && me.steam_id === row.steam_id), routeTrack: (await stageTrack(env, row.kind, row.ref)) || row.track,
       ...(evRow ? { event: { id: ev.id, name: evRow.name, stage: ev.no + 1 } } : {}),
       publicFrom: await publicFrom(env, row.kind, row.ref) }));
   }
@@ -586,7 +618,7 @@ async function upload(env, me, doc, bytes, wantPublic, now, deps) {
     if (had) return json({ code: had.code, verdict: had.verdict, action: had.action, again: true });
   }
   const { results: keyRows } = await env.DB.prepare('SELECT key FROM replay_keys WHERE steam_id = ?').bind(me.steam_id).all();
-  const points = await deps.route(String(h.track || ''));
+  const points = await roadOf(env, deps, h, run);
   const s = run ? await situation(env, run, me.steam_id, now) : null;
   const v = await verifyReplay(doc, { run, points, keys: keyRows.map((k) => k.key), uploader: me.steam_id, lost: s ? s.lost : '' });
   if (v.verdict === 'refused') return json({ verdict: 'refused', report: v.report }, 422);
@@ -666,7 +698,8 @@ async function applyProof(env, me, run, s, h, finMs, code, now, deps, back, pena
         const sch = await env.DB.prepare('SELECT car FROM schedule WHERE date = ? AND slot = ?').bind(s.target.date, s.target.slot).first();
         const ins = await env.DB.prepare(`INSERT INTO runs (date, slot, steam_id, track, car, status, reason, clock_ms, resets, total_ms, flags,
             app_version, created, started_at) VALUES (?, ?, ?, ?, ?, 'dnf', ?, ?, ?, NULL, '[]', ?, ?, ?)`)
-          .bind(s.target.date, s.target.slot, me.steam_id, run.track, sch ? sch.car : run.car,
+          // (the day's own stage name, not the head's in the player's language: the driver's stats by stage, #101)
+          .bind(s.target.date, s.target.slot, me.steam_id, (await stageTrack(env, 'daily', run.ref)) || run.track, sch ? sch.car : run.car,
             'no official result from the game (no result came from the app: its replay stands in)', finMs, h.resets | 0,
             String(h.appVersion || '').slice(0, 20), now, att ? att.started : run.begin_ms - (run.begin_clock || 0)).run();
         id = ins.meta.last_row_id;
@@ -726,6 +759,55 @@ export async function adminAccept(env, code, body, now, deps) {
   return json({ ok: true, action });
 }
 
+/** The admin's re-check: replays left in review as "no road known" (the head's name in the player's language: #101)
+ *  checked again against the road the run's stage has, as the upload would now. A clean one does what its upload
+ *  would have done (the DNF taken back, the missing result put in, the weekly cap kept); the rest keep their verdict
+ *  with the road's notes. body: {dry: true} says what it would do and changes nothing; {codes: [...]} only those.
+ *  -> {checked, results: [{code, steamId, ref, was, verdict, action, notes}]} */
+export async function adminRecheck(env, body, now, deps) {
+  const { json } = deps;
+  const dry = !!(body && body.dry);
+  const codes = body && Array.isArray(body.codes) ? body.codes.map(String).filter((c) => /^[a-z0-9]{10}$/.test(c)).slice(0, 200) : null;
+  const { results: rows } = await env.DB.prepare(`SELECT f.code, f.rid, f.steam_id, f.ref, f.verdict, f.report, f.action, f.data, p.name
+      FROM replay_files f LEFT JOIN players p ON p.steam_id = f.steam_id
+      WHERE f.verdict = 'review' AND f.report LIKE '%no road known%' AND f.created > ? ORDER BY f.created`).bind(now - 30 * DAY).all();
+  const out = [];
+  for (const row of rows) {
+    if (codes && !codes.includes(row.code)) continue;
+    const r = { code: row.code, steamId: row.steam_id, ref: row.ref, was: row.verdict, verdict: row.verdict, action: row.action || null, notes: [] };
+    out.push(r);
+    const got = await readFile(new Uint8Array(row.data));
+    if (got.error) { r.notes.push(`the file can't be read (${got.error})`); continue; }
+    const doc = got.doc, h = doc.head;
+    const run = row.rid ? await env.DB.prepare('SELECT * FROM replay_runs WHERE rid = ?').bind(row.rid).first() : null;
+    const points = await roadOf(env, deps, h, run);
+    if (!(points && points.length > 2)) { r.notes.push('still no road for this stage'); continue; }
+    const { results: keyRows } = await env.DB.prepare('SELECT key FROM replay_keys WHERE steam_id = ?').bind(row.steam_id).all();
+    const s = run ? await situation(env, run, row.steam_id, now) : null;
+    const v = await verifyReplay(doc, { run, points, keys: keyRows.map((k) => k.key), uploader: row.steam_id, lost: s ? s.lost : '' });
+    r.verdict = v.verdict;
+    r.notes.push(...v.report.notes);
+    const me = { steam_id: row.steam_id, name: row.name };
+    let action = row.action;
+    if (s && v.auto && !TOOK.test(row.action || '')) {
+      if (dry) { r.action = `would be taken back (${s.why})`; continue; }
+      ({ action } = await applyProof(env, me, run, s, h, v.finMs, row.code, now, deps, (fn) => takeBack(env, me, v, now, fn)));
+      r.action = action;
+    } else if (s && !v.auto) r.notes.push('its DNF stays for the admin: the checks still want a look');
+    if (dry) continue;
+    const report = { ...v.report, notes: [...v.report.notes, 'checked again against the road (#101)'] };
+    const stmts = [env.DB.prepare('UPDATE replay_files SET verdict = ?, report = ?, action = ? WHERE code = ?')
+      .bind(v.verdict, JSON.stringify(report), action || null, row.code)];
+    if (TOOK.test(action || '') && !TOOK.test(row.action || '')) {
+      stmts.push(env.DB.prepare('UPDATE replay_runs SET uploaded = ? WHERE rid = ?').bind(row.code, run.rid));
+      stmts.push(noticeStmt(env, row.steam_id, 'replay', `Your replay was checked again and proved the finish the game lost. ${action}. /r/${row.code}`,
+        row.ref || null, now));
+    }
+    await env.DB.batch(stmts);
+  }
+  return json({ checked: out.length, dry, results: out });
+}
+
 /** A DNF taken back by a replay (fn does it): its checks clean and its finish on the server in time (verifyReplay's
  *  auto), AUTO_PER_WEEK a driver; otherwise left to the admin / the stewards, with the replay to watch. */
 async function takeBack(env, me, v, now, fn) {
@@ -744,4 +826,38 @@ export async function adminReplays(env, now) {
       FROM replay_files f LEFT JOIN players p ON p.steam_id = f.steam_id WHERE f.created > ? AND (f.verdict != 'clean' OR f.why = 'dnf')
       ORDER BY f.created DESC LIMIT 100`).bind(now - 30 * DAY).all();
   return results.map((r) => rowOut(r));
+}
+
+/** The names the game gives each stage in its players' languages, as their apps reported them, with the stage's own:
+ *  {"Grèce Elatia inversé": "Greece Elatia Reverse", "希腊 埃拉蒂亚反向": "Greece Elatia Reverse", ...}. Learned from the
+ *  replays' heads (the game's name) and their daily or event (the stage's). The live relay keys its rooms by it, so one
+ *  stage driven in two languages is one room (11 Dec 2026). A game name seen on two stages is left out. */
+export async function stageNames(env) {
+  const seen = new Map();                     // game name -> Set of stage names
+  const add = (game, stage) => {
+    if (!game || !stage || game === stage) return;
+    if (!seen.has(game)) seen.set(game, new Set());
+    seen.get(game).add(stage);
+  };
+  const { results: daily } = await env.DB.prepare(
+    `SELECT DISTINCT r.track AS game, s.track AS stage FROM replay_runs r
+       JOIN schedule s ON s.date || '/' || s.slot = r.ref WHERE r.kind = 'daily'`).all();
+  for (const r of daily) add(r.game, r.stage);
+  const { results: ev } = await env.DB.prepare(
+    "SELECT DISTINCT track AS game, ref FROM replay_runs WHERE kind = 'event'").all();
+  const stagesOf = new Map();
+  for (const r of ev) {
+    const m = /^event:(\d+):(\d+)$/.exec(r.ref || '');
+    if (!m) continue;
+    if (!stagesOf.has(m[1])) {
+      const e = await env.DB.prepare('SELECT stages FROM league_events WHERE id = ?').bind(Number(m[1])).first();
+      let st = [];
+      try { st = JSON.parse(e?.stages || '[]'); } catch { st = []; }
+      stagesOf.set(m[1], Array.isArray(st) ? st : []);
+    }
+    add(r.game, stagesOf.get(m[1])[Number(m[2])]?.track);
+  }
+  const names = {};
+  for (const [game, stages] of seen) if (stages.size === 1) names[game] = [...stages][0];
+  return names;
 }

@@ -359,8 +359,11 @@ steps[7] = function(t)
     -- (FINISH_FILE, as the app kept it), damage = its parts' life points, all the server keeps)
     local whole = type(job.setup.whole) == "table" and type(job.setup.whole.car) == "table" and job.setup.whole or nil
     if type(job.setup.damage) == "table" or whole then
+        -- (park: the calendar opens with a Service Park, the car's damage goes on there only: damage_where)
+        local first = type(job.setup.stages) == "table" and job.setup.stages[1] or nil
         car_damage = {parts = type(job.setup.damage) == "table" and job.setup.damage or nil, whole = whole, n = job.n,
-                      tell = job.tell, at = t, index = 0, line_only = job.setup.damageOnLine == true}
+                      tell = job.tell, at = t, index = 0, line_only = job.setup.damageOnLine == true,
+                      park = type(first) == "table" and first.service and true or nil}
     end
     -- (a setup the driver picked for this car and stage, SETUPS: put on the car once it is there, setup_preload)
     local cs = job.setup.carSetup
@@ -380,8 +383,9 @@ end
 -- plans again and applies the selected one, empty (nothing repaired, no time, no penalty): the game sets every part's
 -- state from its life points, as it does at a Service Park (engine 35 -> state 3, radiator 25 -> 3, suspension 50 -> 2;
 -- back to 100 -> 0). Written alone, the life points stay but the states don't. It works on the start line (no Service
--- Park needed) and at a Service Park (before the player repairs anything: their repairs then go on top).
-car_damage = nil                 -- {parts, n, tell, at, index (the calendar's stage it is for, or nil)}
+-- Park needed) and at a Service Park (before the player repairs anything: their repairs then go on top). Never after
+-- that Service Park (damage_where).
+car_damage = nil                 -- {parts, n, tell, at, index (the calendar's stage it is for, or nil), park, park_seen}
 car_setup = nil                  -- {data, n, at, seen, seen_t}: a picked setup waiting for the car (setup_preload)
 local DAMAGE_WAIT_S = 2.0        -- the new car this long before it is touched (it is being made)
 local DAMAGE_GIVE_UP_S = 1800    -- no next stage by then: not done
@@ -424,6 +428,34 @@ local function set_state(p)
     p.State = state_of(p.LifePoints, od.LifePoints, ts)
 end
 
+-- Where the carried damage may go on (issue #108, the user, 11 Dec 2026: a car repaired at the Service Park got its
+-- engine and radiator damage back at the first knock on the stage after it). Life points written on a stage's car go
+-- in silently, past the game's hand-over: the game acts on them at the car's next damage. So, with a Service Park
+-- first (d.park) only on the park's car, before the player repairs: a stage's car reached after it is never touched
+-- (the repairs made there stand; skipped, none were owed: the park could have repaired it all). Without one, only on
+-- the start line, never once the stage clock runs. -> "put", "wait" or "drop" (with why)
+local function damage_where(d, at_park, running)
+    if at_park then
+        d.park_seen = true
+        return "put"
+    end
+    if d.park then
+        if d.park_seen then return "drop", "the Service Park was left first" end
+        return "wait"
+    end
+    if running then return "drop", "the stage had started" end
+    return "put"
+end
+D._damage_where = damage_where                           -- (tests: test_mod_snapshot.lua)
+
+local function stage_clock_running()
+    local ok, rt = pcall(function()
+        local rs = UEHelpers.GetPlayerController().PlayerState.RaceStateData
+        return rs.bRaceTimeValid and rs.RaceTime or 0
+    end)
+    return ok and rt > 0
+end
+
 local function restore_damage(t)
     local d = car_damage
     if not d then return end
@@ -450,6 +482,16 @@ local function restore_damage(t)
     if not at_park then
         local ok, c = pcall(function() return pawn.CarDamage end)
         if not (ok and c and c.IsValid and c:IsValid()) then return end   -- (not a car: a camera, a menu)
+    end
+    local where, why = damage_where(d, at_park, not at_park and stage_clock_running())
+    if where == "wait" then return end
+    if where == "drop" then
+        car_damage = nil
+        log("DRIVE %s: the car's damage not put on: %s", tostring(d.n), why)
+        d.tell("drive", string.format("%s damage none: %s", d.n, why))
+        return
+    end
+    if not at_park then
         local okv, v = pcall(function() return pawn:GetVelocity() end)
         if okv and v and math.sqrt(v.X * v.X + v.Y * v.Y) * 0.036 > CAR_STILL_KMH then
             if not d.moving then
@@ -1278,7 +1320,16 @@ end
 -- turns to comes `arrive` seconds into the run (the app's, from the stage's length): everyone gets it at the same time
 -- into their run. (Writes taken by the game: probed 29 Nov 2026.)
 local WEATHER_LEAD = 120.0          -- seconds into the run the weather starts to change
+local WEATHER_LOOK_S = 1.0          -- the weather actor not found: looked for again this often (before the start only)
 local wh = {}
+local function race_time()
+    -- the stage clock (s; 0: not running): the player's RaceStateData, not the drive to the start line nor a Service Park
+    local okr, rt = pcall(function()
+        local rs = UEHelpers.GetPlayerController().PlayerState.RaceStateData
+        return rs.bRaceTimeValid and rs.RaceTime or 0
+    end)
+    return okr and type(rt) == "number" and rt or 0
+end
 local function weather_hold(t)
     local okw, w = pcall(UEHelpers.GetWorld)
     local name = okw and w and w:IsValid() and w:GetFullName() or ""
@@ -1286,6 +1337,15 @@ local function weather_hold(t)
     if wh.world ~= name then wh = {world = name} end
     if wh.done or rawget(_G, "ACRDAILY_OURS") ~= true then return end
     if not (wh.actor and wh.actor:IsValid()) then
+        -- (a search through every object: once a second at most, and never once the stage clock runs, the hold is over
+        -- then; it ran every frame of a stage whose weather actor it didn't find, 11 Dec 2026)
+        if t - (wh.look or -1e9) < WEATHER_LOOK_S then return end
+        wh.look = t
+        if race_time() > 0 then
+            wh.done = true
+            log("weather: no weather actor found before the stage clock started: not held")
+            return
+        end
         wh.actor = live("BC_WeatherActor_C")
         if not wh.actor then return end
     end
@@ -1329,12 +1389,8 @@ local function weather_hold(t)
         log("weather: dynamic, %s -> %s at %.0f s of the sequence, moved %.0f s earlier: %.0f s into the run",
             first, target, change or -1, shift, change and (change - shift) or -1)
     end
-    -- the stage clock running (the player's RaceStateData: not the drive to the start line, nor a Service Park)
-    local okr, rt = pcall(function()
-        local rs = UEHelpers.GetPlayerController().PlayerState.RaceStateData
-        return rs.bRaceTimeValid and rs.RaceTime or 0
-    end)
-    if okr and rt > 0 then
+    local rt = race_time()
+    if rt > 0 then
         wh.done = true
         log("weather: released at %.0f s of the sequence (the stage clock at %.1f s)", wa.Timeline.Time, rt)
         return
@@ -1438,6 +1494,7 @@ function D.service_tick(t, tell)
         if a then svc.plan, svc.plan_pen = a, b end
     end
 end
+D._weather_hold = weather_hold                           -- (tests: test_mod_searches.lua)
 
 --- every frame (appui.lua)
 function D.tick(t)

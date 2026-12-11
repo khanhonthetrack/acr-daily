@@ -323,6 +323,65 @@ class Liveries(Community):
         a.livery_filter(car='')
         self.assertIn('No liveries yet: publish the first one on the website!', texts(a._community_page))
 
+    def test_picking_a_car_in_its_box_filters(self):
+        """The car's box itself, not livery_filter: its callback read the livery picked, so a car picked did nothing
+        (issue #110, 11 Dec 2026)."""
+        a = self.a
+        self.opened()
+        carbox, order = a._livery_pickers
+        carbox.current(2)                                # Peugeot 206 WRC
+        carbox.event_generate('<<ComboboxSelected>>')
+        self.root.update()
+        self.assertEqual(a.livery_car, 'Peugeot206')
+        self.assertEqual(list(a._livery_tree.get_children()), ['7'])
+        carbox, order = a._livery_pickers
+        carbox.current(0)
+        carbox.event_generate('<<ComboboxSelected>>')
+        self.root.update()
+        carbox, order = a._livery_pickers                # (the page drawn again: its boxes new)
+        order.current(2)                                 # most downloaded
+        order.event_generate('<<ComboboxSelected>>')
+        self.root.update()
+        self.assertEqual((a.livery_car, a.livery_sort), ('', 'clicks'))
+        self.assertEqual(list(a._livery_tree.get_children()), ['8', '7'])
+
+    def lots(self, n):
+        self.data['liveries'] = [dict(self.data['liveries'][0], id=100 + i, title='Livery %d' % i, published=n - i)
+                                 for i in range(n)]
+        self.lv_status = {100 + i: 'install' for i in range(n)}
+
+    def test_seven_hundred_liveries_a_page_at_a_time(self):
+        """LV_ROWS rows, MORE (n) for the next: 700+ rows at once made the page crawl to scroll (issue #110)."""
+        a = self.a
+        self.lots(720)
+        a.livery_sort = 'new'
+        self.opened()
+        per = communityui.LV_ROWS
+        self.assertEqual(len(a._livery_tree.get_children()), per)
+        self.assertEqual(int(a._livery_tree.cget('height')), per)
+        self.assertEqual(a._livery_more_link.cget('text'), 'MORE (%d)' % (720 - per))
+        tree = a._livery_tree
+        a._livery_more_link._cmd()                       # MORE: the next ones under them, the same table
+        self.assertIs(a._livery_tree, tree)
+        self.assertEqual(len(tree.get_children()), 2 * per)
+        self.assertEqual(tree.get_children()[per], '%d' % (100 + per))
+        self.assertEqual(a._livery_more_link.cget('text'), 'MORE (%d)' % (720 - 2 * per))
+        while a._livery_more_link is not None:
+            a.livery_more()
+        self.assertEqual(len(tree.get_children()), 720)
+        a.livery_filter(car='Peugeot206')                # (another car / order: from its first ones again)
+        self.assertEqual(len(a._livery_tree.get_children()), per)
+
+    def test_the_one_picked_far_down_stays_in_the_list(self):
+        a = self.a
+        self.lots(200)
+        a.livery_sort = 'new'
+        a.livery_pick = 100 + 120
+        self.opened()
+        self.assertEqual(len(a._livery_tree.get_children()), 121)
+        self.assertEqual(a._livery_tree.selection(), ('220',))
+        self.assertEqual(a._livery_more_link.cget('text'), 'MORE (79)')
+
     def test_install_downloads_then_unzips_it_into_the_game(self):
         a = self.a
         self.opened()

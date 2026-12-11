@@ -44,3 +44,4 @@ client/acr_daily/commentary/en/
 
 # Azure Speech keys (never in git)
 AZURE_SPEECH_KEY*.txt
+live/stagenames.json

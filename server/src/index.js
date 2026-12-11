@@ -73,7 +73,7 @@ import { FAVICON, logoSvg } from './logo.js';
 import { officialDay, WEEKEND_RULES } from './weekend.js';
 import { normCode } from './leagues.js';
 import { adminDeleteRally, bannerResponse, leagueDiscordTick, leaguesApi, removeBanner, replayStageTime } from './leaguesapi.js';
-import { adminAccept, adminReplays, replaysApi } from './replays.js';
+import { adminAccept, adminRecheck, adminReplays, replaysApi, stageNames } from './replays.js';
 import { replayPage } from './replaypage.js';
 import { setupsApi } from './setups.js';
 import { setupPage, setupsPage } from './setupspage.js';
@@ -1498,6 +1498,8 @@ async function adminCall(req, env, path) {
     const r = await adminSupporterRemove(env, decodeURIComponent(rs[1]));
     return r.error ? err(r.error, 404) : json(r);
   }
+  // (replays left in review as "no road known": checked again by the stage's own road, #101; {dry: true} first)
+  if (path === '/api/admin/replays/recheck' && req.method === 'POST') return adminRecheck(env, body, Date.now(), replayDeps(req, env, new URL(req.url)));
   const ra = path.match(/^\/api\/admin\/replays\/([a-z0-9]{10})\/accept$/);   // (one in review: its DNF taken back)
   if (ra && req.method === 'POST') return adminAccept(env, ra[1], body, Date.now(), replayDeps(req, env, new URL(req.url)));
   if (path === '/api/admin/dnfs' && req.method === 'GET') {
@@ -1888,8 +1890,14 @@ async function route(req, env, ctx, L) {
     const sm = path.match(/^\/stage\/(\d{4}-\d{2}-\d{2})\/([12])$/);
     if (sm) return html(inLang(L, () => statsPage(sm[1], +sm[2], env)));
     if (path === '/api/routes' && req.method === 'GET') return json(await listRoutes(env));
+    if (path === '/api/stagenames' && req.method === 'GET') {   // the game's names for each stage, in every language
+      return json({ names: await stageNames(env) }, 200, { 'Cache-Control': 'public, max-age=3600' });
+    }
     if (path === '/api/route' && req.method === 'GET') {   // one stage's route (the lab map's stage picker)
-      const r = await env.DB.prepare('SELECT track, points FROM routes WHERE track = ?').bind(url.searchParams.get('track') || '').first();
+      // (or by the game's stage id: the name a replay or the app has is the game's, in the player's language)
+      const sid = url.searchParams.get('stageId') || '';
+      const r = await env.DB.prepare('SELECT track, points FROM routes WHERE track = ?').bind(url.searchParams.get('track') || '').first() ||
+        (sid ? await env.DB.prepare('SELECT track, points FROM routes WHERE lower(stage_id) = lower(?)').bind(sid).first() : null);
       return r ? json({ track: r.track, route: JSON.parse(r.points) }) : err('not found', 404);
     }
     if (path === '/lab/map') return html(inLang(L, () => labMapPage()));   // EXPERIMENTAL: the stages on satellite imagery

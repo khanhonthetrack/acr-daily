@@ -176,3 +176,41 @@ test('CSV and time helpers', () => {
   assert.equal(fmtMs(null), '');
   assert.equal(csv([['a', 'b,c', 'say "hi"', '=SUM(A1)', '+0:03.500', '-cmd']]), '﻿a,"b,c","say ""hi""","\'=SUM(A1)",+0:03.500,"\'-cmd"\r\n');
 });
+
+test('#107: a hidden championship: its embeds and the API with its code; nothing without it', async () => {
+  const { env, db } = seed();
+  db.prepare("UPDATE leagues SET unlisted = 1 WHERE id = 'champ001'").run();
+  assert.equal((await get(env, '/api/v1/championships/champ001')).status, 404);
+  assert.equal((await get(env, '/api/v1/championships/champ001/standings')).status, 404);
+  const one = await get(env, '/api/v1/championships/champ001?code=CHAMP-AAA');
+  assert.equal(one.status, 200, JSON.stringify(one.body));
+  const st = await get(env, '/api/v1/championships/champ001/standings?code=CHAMPAAA');
+  assert.equal(st.status, 200);
+  assert.ok(st.body.seasons[0].drivers.length >= 2);
+  assert.equal((await get(env, '/api/v1/championships/champ001/standings?code=WRONG123')).status, 404);
+});
+
+test('a stage\'s road by the game\'s stage id, when the name is the game\'s in another language', async () => {
+  const { env } = seed();
+  const r = await get(env, '/api/route?track=' + encodeURIComponent('Galles Afon Biga') + '&stageId=weless4hafrensouthfullforward');
+  assert.equal(r.status, 200);
+  assert.equal(r.body.track, 'Wales Afon Biga');
+  assert.equal((await get(env, '/api/route?track=' + encodeURIComponent('Galles Afon Biga'))).status, 404);
+});
+
+test('the game\'s names for each stage, learned from the replays: one name on two stages left out', async () => {
+  const { env, db, done } = seed();
+  db.prepare("INSERT INTO schedule (date, slot, track, car, weather, time) VALUES ('2026-12-01', 1, 'Wales Afon Biga', 'Car', 'Clear', '12:00')").run();
+  db.prepare("INSERT INTO schedule (date, slot, track, car, weather, time) VALUES ('2026-12-02', 1, 'Wales Cwmbiga', 'Car', 'Clear', '12:00')").run();
+  const run = (track, kind, ref) => db.prepare(`INSERT INTO replay_runs (rid, nonce, steam_id, kind, ref, track, car, key, begin_ms, begin_clock)
+    VALUES (?, 'n', ?, ?, ?, ?, 'Car', 'k', 0, 0)`).run(Math.random().toString(36).slice(2), sid(1), kind, ref, track);
+  run('Galles Afon Biga', 'daily', '2026-12-01/1');
+  run('威尔士 阿冯比加', 'daily', '2026-12-01/1');
+  run('Wales Afon Biga', 'daily', '2026-12-01/1');
+  run('Galles', 'daily', '2026-12-01/1');
+  run('Galles', 'daily', '2026-12-02/1');                      // (the same name on two stages: not known)
+  run('Gales Afon Biga', 'event', `event:${done}:0`);            // (an event's stage, by its index)
+  const r = await get(env, '/api/stagenames');
+  assert.equal(r.status, 200);
+  assert.deepEqual(r.body.names, { 'Galles Afon Biga': 'Wales Afon Biga', '威尔士 阿冯比加': 'Wales Afon Biga', 'Gales Afon Biga': STAGES[0].track });
+});

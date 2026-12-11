@@ -1220,6 +1220,131 @@ class FollowingLegs(TempDirs):
         self.assertEqual(self.sent()[-1]['no'], 8)
 
 
+class LastStageReloaded(TempDirs):
+    """The game loads a rally's last stage again by itself after its finish (issue #109; tomi.adam, event 596 "Peugeot
+    Sprint 01", A, B, service, A, B, 10 Dec 2026: SS4's finish real, its result awaited, then a DNF "the event's stages
+    changed in the game" read off the save the game had moved on to). Its result still goes; no DNF."""
+    A, B = B_IDS
+    T0 = 1791482963.0
+
+    def setUp(self):
+        super().setUp()
+        self.save = os.path.join(tempfile.mkdtemp(), 'PlayerDataSaveSlot.sav')
+        p = mock.patch('acr_daily.saveslot.SAVE', self.save)
+        p.start()
+        self.addCleanup(p.stop)
+        ev = self.ev = event(596, [self.A, self.B, self.A, self.B], entry=running(3))
+        ev['rules'] = {}
+        for k, st in enumerate(ev['stages']):
+            st['route'], st['track'] = ROUTE, 'Wales A' if k % 2 == 0 else 'Wales B'
+            st['service'] = k in (0, 2)                                # (a service park before SS3)
+        self.cal = as_saved(leagues.calendar(ev, 0))
+        self.done = [entry(sid, [run(CAR['id'], [60.0 + k, 120.0 + k], 0)], self.T0 - 3000 + 600 * k)
+                     for k, sid in enumerate(ev['stages'][x]['stageId'] for x in range(3))]
+        a = self.a = App.__new__(App)
+        a.s, a.api, a.root, a.sub_l = {'token': 't' * 64}, mock.Mock(), mock.Mock(), mock.Mock()
+        a.dailies = {}
+        a._league_init()
+        a.league_events = [ev]
+        a._render_leagues = a.refresh_league_board = a.refresh_leagues = a.toggle_league_view = mock.Mock()
+        a._league_send = mock.Mock()
+        a._follow(ev, CAR)
+
+    def sent(self):
+        return [c.args[0] for c in self.a._league_send.call_args_list]
+
+    def write(self, cal, done, results):
+        with open(self.save, 'wb') as f:
+            f.write(fake_save(cal, done=done, results=list(results)))
+
+    def drive_ss4(self):
+        a, run_ = self.a, self.a.league_run
+        self.assertEqual((run_['no'], run_['judge'].ch['stageId']), (3, self.B))
+        self.write(self.cal, 3, self.done)
+        run_['judge']._start_wall = self.T0
+        a._league_started(run_)                                       # SS4 in the event's rally, 3 stages done
+        self.assertIsNone(run_['ignore'])
+        self.assertEqual(self.sent(), [{'kind': 'begin', 'eventId': 596, 'no': 3, 'at': int(self.T0 * 1000)}])
+        run_['judge'].result = {'clockMs': 250705, 'startedAt': self.T0}
+        a._league_finished(run_)
+        self.assertTrue(run_['wait'])
+        return a, run_
+
+    def reload_frames(self):
+        """SS4 on its start line again, then its clock going (the game's reload, driven a moment)."""
+        return [Frame(100.0 + i * 0.05, 9000 + i, c, 0.0, 0.0, 0.0, CAR['name'], 'Wales B')
+                for i, c in enumerate((0, 0, 50, 1500))]
+
+    def assert_finished(self, run_, time_ms, pen_ms=0):
+        kinds = [x['kind'] for x in self.sent()]
+        self.assertNotIn('dnf', kinds, self.sent())
+        st = self.sent()[-1]
+        self.assertEqual((st['kind'], st['no'], st['timeMs'], st['penaltyMs']), ('stage', 3, time_ms, pen_ms))
+        self.assertEqual((self.ev['entry']['status'], self.ev['entry']['done'], run_.get('over')), ('finished', 4, True))
+
+    def test_the_games_save_after_its_reload_holds_another_calendar_the_result_still_goes(self):
+        a, run_ = self.drive_ss4()
+        for f in self.reload_frames():                                # (the reload while its result is awaited)
+            a._league_tick(f, False)
+        self.assertEqual(len(self.sent()), 1)
+        # the save the game wrote with SS4's result, moved on past the rally's end: a calendar not the event's (the mod's
+        # save on the last stage, another calendar's, issue #109)
+        moved = self.cal + [(0, self.A, 61200.0, 'NoZone')]
+        self.write(moved, 4, self.done + [entry(self.B, [run(CAR['id'], [120.0, 250.705], 0)], self.T0 + 260)])
+        self.assertIn('stages', leagues.changed_in_game(rw.read_weekend(open(self.save, 'rb').read()), self.ev))
+        with mock.patch('acr_daily.saveslot.game_running', return_value=True), \
+                mock.patch('acr_daily.settings.append_result'):
+            a._league_check_official()
+        self.assert_finished(run_, 250705)
+        for f in self.reload_frames():                                # (and driven again after: nothing more)
+            a._league_tick(f, False)
+        self.assertEqual(len(self.sent()), 2)
+
+    def test_its_settings_changed_in_the_save_with_the_events_calendar_still_a_dnf(self):
+        # (the calendar the event's, a rule not: no reload, a real change; kept)
+        a, run_ = self.drive_ss4()
+        b = bytearray(fake_save(self.cal, done=4, results=self.done + [
+            entry(self.B, [run(CAR['id'], [120.0, 250.705], 0)], self.T0 + 260)]))
+        b[rw.read_weekend(bytes(b))['data'] + rw.DAMAGE] = 0
+        with open(self.save, 'wb') as f:
+            f.write(bytes(b))
+        with mock.patch('acr_daily.saveslot.game_running', return_value=True):
+            a._league_check_official()
+        st = self.sent()[-1]
+        self.assertEqual((st['kind'], st['no'], st['reason']), ('dnf', 3, 'the event\'s damage changed in the game'))
+
+    def test_no_result_in_the_save_the_time_at_the_finish_line_goes(self):
+        # (set up in the running game: the game on SS4 again, its result never saved; the finish line's time after
+        # FINISH_FALLBACK_S, as for a game frozen on its results)
+        import types
+        from acr_daily import ingamedrive
+        a, run_ = self.a, self.a.league_run
+        setup = ingamedrive.setup_of(leagues.calendar(self.ev, 0), CAR['id'], self.ev.get('rules'))
+        run_['ingame'] = {'setup': setup, 'first': 0}
+        st = setup['stages'][3]
+        live = {'track': st['track'], 'weather': st['weather'], 'start': int(st['start']), 'speed': 0, 'wet': st['wet'],
+                'grip': 4, 'random': False, 'dynamic': False, 'index': 3}
+        pulse = mock.Mock()
+        pulse.alive.return_value, pulse.mode.return_value, pulse.penalty.return_value = True, 'weekend', (2000, False)
+        pulse.in_menus.return_value = False
+        a._pulse = lambda: pulse
+        a.shm = mock.Mock()
+        a.shm.read.return_value = types.SimpleNamespace(track='Wales B', clock_ms=250705)
+        with mock.patch('acr_daily.ingamedrive.live_setup', return_value=live):
+            a, run_ = self.drive_ss4()
+        self.assertEqual(run_['wait']['ingameChanged'], [])
+        a.shm.read.return_value = types.SimpleNamespace(track='Wales B', clock_ms=0)   # (the game's reload)
+        with mock.patch('acr_daily.saveslot.game_running', return_value=True), \
+                mock.patch('acr_daily.settings.append_result'):
+            for f in self.reload_frames():
+                a._league_tick(f, False)
+            a._league_check_official()
+            self.assertEqual([x['kind'] for x in self.sent()], ['begin'])   # (waits: the game may still save it)
+            run_['wait']['live']['at'] -= 91
+            a._league_check_official()
+        self.assert_finished(run_, 250705, 2000)
+
+
 class Matches(TempDirs):
     """1V1s and cup matches in the LEAGUES view (on a Tk window that is never shown): tagged, the other driver
     named, listed before league events, driven as they are."""

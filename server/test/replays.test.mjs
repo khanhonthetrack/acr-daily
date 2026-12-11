@@ -6,7 +6,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
-import { adminAccept, canon, chainNext, chainStart, checkRoad, digestHex, readFile, replaysApi, verifyReplay, wanted } from '../src/replays.js';
+import { adminAccept, adminRecheck, canon, chainNext, chainStart, checkRoad, digestHex, readFile, replaysApi, takesBack, verifyReplay, wanted } from '../src/replays.js';
 import { leaguesApi, replayStageTime } from '../src/leaguesapi.js';
 import { fakeD1, sid } from './faked1.mjs';
 
@@ -486,4 +486,73 @@ test('a replay only shared leaves its run open: the DNF that comes later is stil
   dailyDnf(db, 'no official result from the game', fin, NOW + fin + 600000);
   const up = await send(env, key, head, rows, live, NOW + fin + 700000, deps(env, { reinstate: okReinstate() }));
   assert.match(up.body.action, /^DNF taken back/);
+});
+
+test('#101: the game\'s name in the player\'s language: the road found by the run\'s own stage; the ones left in review checked again', async () => {
+  const { env, db } = world();
+  const key = await keyPair();
+  const rows = drive();
+  const fin = rows[rows.length - 1][0];
+  // (the head says the stage as the player's game does: not a name the routes know)
+  const head = { created: NOW, driver: { steamId: BEN, name: 'Ben' }, track: 'Grèce Route d\'essai inversé', car: 'Car', kind: 'daily',
+    ref: '2026-11-26/1', status: 'finished', clockMs: fin, finMs: fin, resets: 0, penaltyMs: 0 };
+  const dnf = (f) => f.db.prepare(`INSERT INTO runs (date, slot, steam_id, track, car, status, reason, clock_ms, resets, created)
+    VALUES ('2026-11-26', 1, ?, 'Test Road', 'Car', 'dnf', 'the game closed before saving its official result', ?, 0, ?)`).run(BEN, fin, NOW + fin + 60000).lastInsertRowid;
+  // before: no schedule to say which stage it is (as the head's name alone did): review, "no road known"
+  const { live } = await followed(env, BEN, key, head, rows);
+  const runId = dnf({ db });
+  const seen = [];
+  const d = deps(env, { reinstate: okReinstate(seen) });
+  const up = await send(env, key, head, rows, live, NOW + fin + 120000, d);
+  assert.equal(up.body.verdict, 'review');
+  assert.ok(up.body.report.notes.includes('no road known for this stage: not checked against it'));
+  assert.deepEqual(seen, []);
+  // the day's stage known: the admin's re-check, a dry run first, then for real
+  db.prepare("INSERT INTO schedule (date, slot, track, car, weather, time) VALUES ('2026-11-26', 1, 'Test Road', 'Car', 'Clear', '12:00')").run();
+  const dry = await (await adminRecheck(env, { dry: true }, NOW + fin + 600000, d)).json();
+  assert.deepEqual(dry.results.map((r) => [r.code, r.verdict, r.action]), [[up.body.code, 'clean', 'would be taken back (dnf)']]);
+  assert.deepEqual(seen, []);
+  assert.equal(db.prepare('SELECT verdict FROM replay_files WHERE code = ?').get(up.body.code).verdict, 'review');
+  const real = await (await adminRecheck(env, {}, NOW + fin + 600000, d)).json();
+  assert.match(real.results[0].action, /^DNF taken back/);
+  assert.deepEqual(seen, [[Number(runId), 0]]);
+  const f = db.prepare('SELECT verdict, action, report FROM replay_files WHERE code = ?').get(up.body.code);
+  assert.equal(f.verdict, 'clean');
+  assert.match(f.action, /^DNF taken back/);
+  assert.match(f.report, /checked again against the road/);
+  assert.match(db.prepare('SELECT flags FROM runs WHERE id = ?').get(runId).flags, /reinstated by replay/);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM messages WHERE to_id = ? AND kind = 'replay'").get(BEN).n, 1);
+  // once only: nothing left to re-check
+  assert.equal((await (await adminRecheck(env, {}, NOW + fin + 700000, d)).json()).checked, 0);
+  // after: the same run sent fresh is checked against the stage's road at once, and taken back by itself
+  const w = world();
+  w.db.prepare("INSERT INTO schedule (date, slot, track, car, weather, time) VALUES ('2026-11-26', 1, 'Test Road', 'Car', 'Clear', '12:00')").run();
+  const l2 = await followed(w.env, BEN, key, head, rows);
+  dnf(w);
+  const up2 = await send(w.env, key, head, rows, l2.live, NOW + fin + 120000, deps(w.env, { reinstate: okReinstate() }));
+  assert.equal(up2.body.verdict, 'clean', JSON.stringify(up2.body.report));
+  assert.match(up2.body.action, /^DNF taken back/);
+});
+
+test('#101: a result put in from a replay, and the replay\'s page, go by the stage\'s own name, not the game\'s', async () => {
+  const { env, db } = world();
+  db.prepare("INSERT INTO schedule (date, slot, track, car, weather, time) VALUES ('2026-11-26', 1, 'Test Road', 'Car', 'Clear', '12:00')").run();
+  db.prepare('INSERT INTO attempts (steam_id, date, slot, started) VALUES (?, ?, 1, ?)').run(BEN, '2026-11-26', NOW - 2000);
+  const key = await keyPair();
+  const rows = drive();
+  const fin = rows[rows.length - 1][0];
+  const head = { driver: { steamId: BEN }, track: 'Strada di prova', car: 'Car', kind: 'daily', ref: '2026-11-26/1', status: 'finished', finMs: fin, resets: 0, penaltyMs: 0 };
+  const { live } = await followed(env, BEN, key, head, rows);
+  const up = await send(env, key, head, rows, live, NOW + 32 * 60000, deps(env, { reinstate: okReinstate() }));
+  assert.match(up.body.action, /^Result put in from the replay/);
+  assert.equal(db.prepare('SELECT track FROM runs').get().track, 'Test Road');
+  const page = await call(env, `/api/replays/${up.body.code}`, BEN, null, NOW + 33 * 60000);
+  assert.equal(page.body.routeTrack, 'Test Road');
+  assert.equal(page.body.track, 'Strada di prova');
+});
+
+test('a DNF "stages changed" (the game moved on past the rally\'s last stage, event 596) is one a replay takes back', () => {
+  assert.equal(takesBack("the event's stages changed in the game"), true);
+  assert.equal(takesBack("the event's damage changed in the game"), false);
+  assert.equal(takesBack('restarted the stage'), false);
 });

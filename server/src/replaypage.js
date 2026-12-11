@@ -108,7 +108,7 @@ function timeAtProgress(rows,prog,p){let lo=0,hi=prog.length-1;if(p<=prog[0])ret
   const A=await loadOne(CODE);
   if(!A){$('#app').innerHTML='<p>'+esc(L.gone)+'</p>';return;}
   const m=A.meta,h=A.doc.head||{};
-  let pts=null;try{const r=await fetch('/api/route?track='+encodeURIComponent(m.track));if(r.ok)pts=(await r.json()).route;}catch(e){}
+  let pts=null;try{const r=await fetch('/api/route?track='+encodeURIComponent(m.routeTrack||m.track));if(r.ok)pts=(await r.json()).route;}catch(e){}
   A.prog=progressOf(A.rows,pts);
   const total=m.finMs!=null?m.finMs+(m.penaltyMs||0):null, rep=m.report||{}, road=rep.road||null;
   const chips=(m.verdict==='clean'?'<span class="chip" style="background:var(--ok)">'+esc(L.clean)+'</span>':'<span class="chip" style="background:var(--warn)">'+esc(L.review)+'</span>');

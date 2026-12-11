@@ -678,6 +678,9 @@ export function leaguePage(id, env, meta = {}) {
     function show(){var site=location.origin,p,api;
       if(what.value==='standings'){p='/embed/championship/'+id+(pick.value?'?season='+pick.value:'');api='/api/v1/championships/'+id+'/standings'+(pick.value?'?season='+pick.value:'')}
       else{if(!pick.value){code.value='';data.textContent='';return}p='/embed/event/'+pick.value+(what.value==='live'?'/live':'');api='/api/v1/events/'+pick.value+(what.value==='live'?'/live':'')}
+      // a hidden or private one's code in it (its staff see it): without, the embed is an anonymous visitor, who gets
+      // nothing of a hidden championship (#107, 11 Dec 2026)
+      if(l.code&&!l.public){var cq='code='+encodeURIComponent(l.code);p+=(p.indexOf('?')<0?'?':'&')+cq;api+=(api.indexOf('?')<0?'?':'&')+cq}
       if(th.value==='light')p+=(p.indexOf('?')<0?'?':'&')+'theme=light';
       code.value='<iframe src="'+site+p+'" width="100%" height="'+(what.value==='live'?640:560)+'" style="border:0;max-width:100%" loading="lazy" title="ACR Daily"></iframe>';
       data.innerHTML='';add(data,document.createTextNode(${tq('As data:')}+' '));var j=el('a',null,'JSON');j.href=api;j.target='_blank';add(data,j);
