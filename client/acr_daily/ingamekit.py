@@ -203,14 +203,14 @@ def edit(id_, s='', hint='', **o):
 
 def tabs(prefix, items, on, count_bg=ACC, **o):
     """A row of sub-tabs (the app's COMPETITIONS: RALLIES / 1V1 / CUPS): items [(key, label)] or [(key, label, n)] (n:
-    a count in a chip after it), on the key shown."""
+    a count in a chip after it), on the key shown: white with dark letters, as the top line's tab (eremo33, 11 Dec
+    2026: the dark grey one was hard to see, three levels deep above all; each level's own in white shows the path)."""
     out = []
     for key, label, *n in items:
         here = key == on
-        out.append(btn('%s:%s' % (prefix, key), label, bg=PANEL2 if here else '-', hov=PANEL2, foc=FOCUS,
-                       fg=WHITE if here else FG2,
-                       hfg=WHITE, sz=16, f='bold', sp=80, p=[14, 6, 14, 6], ol=LINE2 if here else None,
-                       pad=[0 if not out else 6, 0, 0, 0]))
+        out.append(btn('%s:%s' % (prefix, key), label, bg=WHITE if here else '-', hov=WHITE if here else PANEL2,
+                       foc=FOCUS, fg=BG if here else FG2, hfg=BG if here else WHITE, sz=16, f='bold', sp=80,
+                       p=[14, 6, 14, 6], pad=[0 if not out else 6, 0, 0, 0]))
         if n and n[0]:
             out.append(count_chip(n[0], bg=count_bg, pad=[4, 0, 0, 0]))
     return row(*out, **o)
