@@ -35,8 +35,8 @@
 // weather's, the car's power, grip and top speed, a flying start, the fog's and the dark's cost), with less slack in
 // each licence: Rookie +6 %, Club +4.5 %, National +3.5 %, Continental +2.5 %, World +1.5 %. Tune them on real runs.
 //
-// Drive a test as often as you like: each driver's best time is on its board. Rules: the daily's (src/weekend.js:
-// light penalties, respawns allowed but the run doesn't count, aids free). Not rated, no credits.
+// Drive a test as often as you like, a Single Rally Stage (RESTART for another go): each driver's best time is on its
+// board. Rules: the daily's (src/weekend.js: light penalties, respawns allowed but the run doesn't count, aids free). Not rated, no credits.
 //
 // API:  GET  /api/licences             the licences, their tests (each a stage for the app: remix, car, conditions,
 //                                      medals), my best and medal on each, which I have earned
@@ -498,7 +498,10 @@ export function testOut(lic, t, stage, mine) {
     car: t.car, carId: car ? car.id : null, carClass: car ? car.cls : null,
     carAliases: car ? [car.telemetry, ...(car.aliases || [])].filter(Boolean) : [],
     ...describe(t.weather, t.time),
-    mode: 'weekend', weekend: WEEKEND_RULES, penaltyMs: 0, damage: t.damage || null,
+    // (a Single Rally Stage since 11 Dec 2026, the user: "when after finish, it would be nice to restart it. With rally
+    // weekend there is no way to restart": the game's own RESTART for another go, another test picked in its menu
+    // without a restart of the game; the time is the section's, from the trace, so the game's saved result isn't needed)
+    mode: 'single', weekend: WEEKEND_RULES, penaltyMs: 0, damage: t.damage || null,
     lengthM, sectionM: t.m, section: stage && stage.section_from != null ? [stage.section_from, stage.section_to] : null,
     medals,
     me: mine ? { bestMs: mine.total_ms, runs: mine.runs, medal: medalOf(medals, mine.total_ms) } : null,
@@ -629,7 +632,9 @@ async function submit(req, env, me, now, deps) {
   const stage = await env.DB.prepare('SELECT length_m, route, section_from, section_to FROM lc_stages WHERE test = ? AND remixer = ?')
     .bind(id, LC.remixer).first();
   if (!stage) return err('this test\'s stage is not known yet: drive it again', 409);
-  const v0 = validateRun(sub, { length: stage.length_m * 0.8 }, 0, true);
+  // (the game's official result when the app sends one, apps up to 0.2.12.3's Rally Weekend; a Single Rally Stage's
+  // run has none: its time is the section's, from the trace, either way)
+  const v0 = validateRun(sub, { length: stage.length_m * 0.8 }, 0, !!(sub.official || sub.appTime));
   if (!v0.ok) return err('invalid: ' + v0.reason, 422);
   if (v0.status !== 'finished') return json({ ok: true, status: v0.status, counted: false });
   if (v0.resets) return json({ ok: true, status: 'finished', counted: false, reason: 'respawned' });

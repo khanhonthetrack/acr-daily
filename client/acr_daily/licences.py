@@ -9,11 +9,12 @@ DRIVE on a test (the in-game CAREER tab, ig_career.py):
   2. its centre line, length and timed section go to the server (the first app's stays). Each test is short (15 to 30
      seconds, the user 7 Dec 2026: "one turn, one U turn"): only the road written as notes is timed, the section
      between the level's own start piece (an untimed run-up) and its finish piece (the run-out); medal times are fixed;
-  3. the game is closed, the stage put into it (the game reads its mods as it starts), and started again on a one-stage
-     Rally Weekend on it with the test's car and conditions; with the stage already in the running game, DRIVE sets it
-     up in the game straight away (ingamedrive.py);
+  3. the game is closed, the stage put into it (the game reads its mods as it starts), and started again on a Single
+     Rally Stage on it with the test's car and conditions (its save set up); with the stage already in the running game,
+     DRIVE holds the test and says where it is in the game's menu (Single Rally Stage), no restart;
   4. the run is judged as a time trial stage's (the app's tt under LC_SLOT, never shown as a time trial) and sent to
-     /api/licences/runs once the game's official time is in. Drive it again as often as you like: the best stays.
+     /api/licences/runs at the finish (the time is the section's, from the trace: no result of the game's to wait for).
+     RESTART in the game for another go, as often as you like: the best stays.
 """
 import threading
 import time
@@ -361,16 +362,23 @@ class Licences:
         a.root.after(0, self._to_game, game, cmd)
 
     def _to_game(self, game, cmd):
-        """The stage made: into the game (closed for it, unless it already runs with it), then the game on it."""
+        """The stage made: a Single Rally Stage (the user, 11 Dec 2026: RESTART after the finish for another go, another
+        test picked in the game's menu, no restart of the game). The game already running with the stage in it: the test
+        held and the way there said (the game's menu, no restart: the app can't set a Single Rally Stage up in the
+        running game); else into the game (closed for it), the save set up on the test, the game started on it."""
         from . import remix, saveslot
         a, rx = self.app, self.ch['remix']
         self._hold()
         started = saveslot.game_started_at()
         put = remix.installed_at(rx['name'])
         mounted = remix.installed(game, rx['name']) and started is not None and put is not None and started > put
-        if mounted:                                  # (the game runs with it: straight there)
-            self.phase, self.msg = 'driving', _('%s: setting up your test...') % self.ch.get('code')
-            a._tt_drive_go(self.SLOT)
+        if mounted:                                  # (the game runs with it: pick it in the game's menu)
+            self._held_on()
+            self.phase, self.msg = 'driving', self.menu_path()
+            try:
+                a.sub_l.configure(text=self.msg)
+            except Exception:
+                pass
             return
 
         def put_in():
@@ -386,17 +394,62 @@ class Licences:
                 except remix.RemixError as e:
                     a.root.after(0, self._failed, _("The stage couldn't be put into the game: %s") % e.detail)
                     return
-                a.root.after(0, launch)
+                a.root.after(0, self._launch)
             threading.Thread(target=go, daemon=True).start()
-
-        def launch():
-            self.phase, self.msg = 'driving', '%s · %s' % (self.ch.get('code'), self.ch.get('objective') or '')
-            a._tt_setup_and_launch(self.SLOT)
         if saveslot.game_running():
             self.msg = _('Closing the game: it takes in the new stage as it starts again.')
             a._close_game_then(NAME, put_in)
         else:
             put_in()
+
+    def menu_path(self):
+        """Where the test is in the game's menu, said to the player (a Single Rally Stage: its stage, car, weather)."""
+        ch = self.ch or {}
+        what = ' · '.join(x for x in (ch.get('menuName') or ch.get('stageName'), ch.get('car'),
+                                      ch.get('weatherLabel'), ch.get('timeLabel')) if x)
+        return (_('%s: in the game, Racing › Rally › Single Rally Stage: %s, then START RACE. After the finish, RESTART '
+                  'for another go.') % (ch.get('code') or NAME, what))
+
+    def _held_on(self):
+        """The test is the one the game's frames are judged for (and its car's damage, if it starts broken)."""
+        a = self.app
+        try:
+            a._tt_start_damage(self.ch)
+        except Exception:
+            pass
+        a.drive_target = 'tt'
+        a.tt_active = self.SLOT
+
+    def _launch(self):
+        """The game closed: its save set up on the test as a Single Rally Stage, the game started on it."""
+        from . import saveslot
+        a = self.app
+        try:
+            saveslot.write_daily(self.ch)
+        except saveslot.SaveError as e:
+            self._failed('%s' % e)
+            return
+        self._held_on()
+        self.phase, self.msg = 'driving', '%s · %s' % (self.ch.get('code'), self.ch.get('objective') or '')
+        path = _('In the game: Racing › Rally › Single Rally Stage › START RACE. After the finish, RESTART for another go.')
+        try:
+            a.sub_l.configure(text=(_('Starting the game...') + ' ') + path)
+            saveslot.launch_game(set_up=True)
+        except OSError:
+            try:
+                a.sub_l.configure(text=(_('Test set up. Start the game from Steam.') + ' ') + path)
+            except Exception:
+                pass
+        except Exception:
+            pass
+        if a.s.get('autoDrive'):
+            try:
+                from . import autodrive
+                if getattr(a, 'auto', None):
+                    a.auto.cancel()
+                a.auto = autodrive.AutoDrive(lambda x: a.root.after(0, a.sub_l.configure, {'text': x}), 'single').start()
+            except Exception:
+                pass
 
     def _lc_installed(self, game):
         """This licence's other stages in the game already (kept when one more goes in: no restart between them)."""
@@ -495,7 +548,7 @@ class Licences:
         a = self.app
         test = (self.ch or {}).get('test')
         if result.get('status') != 'finished':
-            text = _('%s: not sent (%s). DRIVE again for another go.') % ((self.ch or {}).get('code') or NAME,
+            text = _('%s: not sent (%s). RESTART for another go.') % ((self.ch or {}).get('code') or NAME,
                                                                          result.get('reason') or _('DNF'))
             self._said(text, _('DNF'))
             return
@@ -509,7 +562,7 @@ class Licences:
                 med = r.get('medal')
                 code = (self.ch or {}).get('code') or NAME
                 if r.get('counted') is False:
-                    a.root.after(0, self._said, _('%s: a respawn: not counted. DRIVE again for a clean run.') % code,
+                    a.root.after(0, self._said, _('%s: a respawn: not counted. RESTART for a clean run.') % code,
                                  _('NOT COUNTED'))
                     return
                 ch = self.ch or {}
