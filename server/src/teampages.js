@@ -237,7 +237,7 @@ export function teamCupPage(id, env) {
   var ID=${JSON.stringify(id)},C=null;
   function fact(k){var d=el('div'),b=el('b');for(var i=1;i<arguments.length;i++)add(b,arguments[i]);add(d,el('span','k',k),b);$('facts').appendChild(d)}
   function load(){return api('/api/tcups/'+ID).then(render,function(e){$('name').textContent=e.status===404?${tq('No such team cup')}:${tq('Team cup')};msg('m',e.message)})}
-  function render(c){C=c;document.title=c.name+' · ACR Daily';$('name').textContent=c.name;$('about').textContent=c.about||'';showBanner($('banner'),c.banner);
+  function render(c){C=c;document.title=c.name+' · ACR Daily';$('name').textContent=c.name;aboutText($('about'),c.about);showBanner($('banner'),c.banner);
     var k=$('kick');k.innerHTML='';var ca=el('a',null,${tq('Team cups')});ca.href='/tcups';add(k,ca,' · ');if(c.official)add(k,officialBadge(),' ');add(k,F(${tq('by {0}')},c.owner.name));
     $('facts').innerHTML='';var open=c.status==='open';
     fact(${tq('Teams')},F(${tq('{0} of {1}')},c.teams.length,c.size));fact(open?${tq('Starts')}:${tq('Started')},when(c.starts));fact(${tq('Each round')},roundLength(c.roundHours));

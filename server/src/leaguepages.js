@@ -77,6 +77,7 @@ h2{font:700 24px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter
 h3{font:600 15px/1.2 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--fg2);margin:18px 0 8px}
 .note{color:var(--fg2);font-size:14px;margin:12px 0 0;max-width:760px}
 .about{color:var(--fg);margin-top:14px;max-width:760px;white-space:pre-line}
+.about a{color:var(--fg);text-decoration:underline;overflow-wrap:anywhere}
 .muted{color:var(--fg3)}
 .k{font:600 11px/1 Barlow,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3)}
 .facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:18px}
@@ -329,6 +330,14 @@ function scrollHint(w,text){if(!w)return;var hint=w.previousElementSibling&&w.pr
 function driverName(p,x){var a=el(x.steamId?'a':'span','dname',x.name||${tq('a driver')});if(x.steamId){a.href='/d/'+x.steamId;a.title=${tq('Driver page')}}p.appendChild(a);return p}
 function msg(id,text,good){var m=$(id);if(m){m.textContent=text||'';m.className='msg'+(text?(good?' good':' bad'):'')}}
 function showBanner(img,url){if(url){img.src=url;img.hidden=false}else{img.removeAttribute('src');img.hidden=true}}
+// a description's text with its http(s) addresses as links (regulations, a Discord: #113, 11 Dec 2026). Text nodes and
+// <a> elements only, never HTML: nothing written in it can become markup. A sentence's last . , ; : ! ? ) stays text.
+function aboutText(node,s){node.textContent='';s=String(s||'');var re=/https?:\\/\\/[^\\s<>]+/g,at=0,m;
+  while((m=re.exec(s))){var u=m[0].replace(/[.,;:!?)\\]]+$/,'');if(!u.length)continue;
+    if(m.index>at)node.appendChild(document.createTextNode(s.slice(at,m.index)));
+    var a=document.createElement('a');a.href=u;a.textContent=u;a.target='_blank';a.rel='nofollow noopener noreferrer';node.appendChild(a);
+    at=m.index+u.length;re.lastIndex=at}
+  if(at<s.length)node.appendChild(document.createTextNode(s.slice(at)));return node}
 function officialBadge(){var b=el('span','badge official',${tq('official')});b.title=${tq('Run by ACR Daily')};return b}
 // a private championship (drivers ask to join) or rally (its code lets a driver in): a lock, its word beside it (0043)
 var LOCK='<svg viewBox="0 0 12 14" width="9" height="11" aria-hidden="true"><path d="M3 6.5V4.2a3 3 0 0 1 6 0v2.3" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="1" y="6" width="10" height="7.5" rx="1.2" fill="currentColor"/></svg>';
@@ -500,7 +509,7 @@ export function joinPage(code, env) {
   account().then(function(me){
     api('/api/leagues/code?code='+encodeURIComponent(code)).then(function(l){
       if(l.kind==='league'&&!l.hidden){location.replace('/l/'+l.id);return}   // (a hidden one's: joined here, 0058)
-      $('name').textContent=l.name;$('about').textContent=l.about||'';document.title=l.name+' · ACR Daily';showBanner($('banner'),l.banner);
+      $('name').textContent=l.name;aboutText($('about'),l.about);document.title=l.name+' · ACR Daily';showBanner($('banner'),l.banner);
       if(l.official)add($('kick'),' ',officialBadge());
       $('facts').innerHTML='';var f=el('div');add(f,el('span','k',${tq('Drivers')}),el('b',null,String(l.members)));$('facts').appendChild(f);
       var a=$('act');
@@ -535,7 +544,7 @@ export function leaguePage(id, env, meta = {}) {
     $('name').textContent=e.status===404?${tq('No such championship')}:${tq('Championship')};msg('am',e.message)})}
   function evById(eid){return L.events.filter(function(e){return e.id===eid})[0]}
   function seasonById(sid){return L.seasons.filter(function(s){return s.id===sid})[0]}
-  function render(l){L=l;document.title=l.name+' · ACR Daily';$('name').textContent=l.name;$('about').textContent=l.about||'';showBanner($('banner'),l.banner);
+  function render(l){L=l;document.title=l.name+' · ACR Daily';$('name').textContent=l.name;aboutText($('about'),l.about);showBanner($('banner'),l.banner);
     $('kick').textContent=(l.owner.name?F(l.hidden?${tq('Hidden championship · {0} · run by {1}')}:l.public?${tq('Public championship · {0} · run by {1}')}:${tq('Private championship · {0} · run by {1}')},P(${tqp('{0} driver', '{0} drivers')},l.members.length),l.owner.name):
       F(l.hidden?${tq('Hidden championship · {0}')}:l.public?${tq('Public championship · {0}')}:${tq('Private championship · {0}')},P(${tqp('{0} driver', '{0} drivers')},l.members.length)));
     if(l.official)$('kick').insertBefore(officialBadge(),$('kick').firstChild).insertAdjacentText('afterend',' ');
@@ -1034,7 +1043,7 @@ export function eventPage(id, env, meta = {}) {
     var hk=['h2h','cup','th2h','tcup','live'].indexOf(e.league.kind)>=0?e.league.kind:null;if(hk)navOn(hk==='h2h'||hk==='th2h'?'1v1':hk==='live'?'ranked':'cups');
     // a rally (one event, anyone's; 0033): its maker and words, in its pink; a championship's round in the leagues' blue
     var rk=e.league.kind==='event',k=$('kick');k.innerHTML='';k.style.color=rk?'#FF7AC6':hk?'':'#5BA8FF';
-    $('rabout').textContent=rk?e.league.about||'':'';$('rabout').hidden=!(rk&&e.league.about);
+    aboutText($('rabout'),rk?e.league.about:'');$('rabout').hidden=!(rk&&e.league.about);
     if(rk){var ra=el('a',null,${tq('Rally')});ra.href='/rallies';add(k,ra,' · '+F(${tq('by {0}')},e.league.owner)+' · '+TD(e.rally)+' ')}
     else{var la=el('a',null,hk==='h2h'?'1V1':hk==='th2h'?${tq('Team 1V1')}:hk==='live'&&/^cust\d+$/.test(e.league.id)?${tq('Custom event')}+' · '+e.league.name:hk==='live'?${tq('Ranked')}+' · '+e.league.name:e.league.name);la.href=hk==='live'&&/^cust\d+$/.test(e.league.id)?'/c/'+e.league.id.slice(4):hk==='h2h'?'/1v1':hk==='th2h'?'/team1v1':hk==='cup'?'/cup/'+e.league.id:hk==='tcup'?'/tcup/'+e.league.id:hk==='live'?'/ranked':'/l/'+e.league.id;
     add(k,la,' · '+(hk==='cup'?${tq('cup match')}:hk==='tcup'?${tq('team cup match')}:hk?'':(e.season?e.season.name:${tq('one-off')}))+(hk==='h2h'||hk==='th2h'||hk==='live'?'':' · ')+TD(e.rally)+' ')}
