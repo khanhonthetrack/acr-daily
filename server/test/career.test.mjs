@@ -71,7 +71,7 @@ function licence(db, s, licId, at = NOW, medal = 'bronze') {
   const lic = LICENCES.find((l) => l.id === licId);
   for (const t of lic.tests) {
     db.prepare('INSERT OR REPLACE INTO lc_runs (test, steam_id, total_ms, at) VALUES (?, ?, ?, ?)')
-      .run(testId(lic, t), s, medal === 'gold' ? t.gold - 100 : Math.round(t.gold * 1.2), at);
+      .run(testId(lic, t), s, medal === 'gold' ? Math.round(t.gold * 0.95) - 100 : Math.round(t.gold * 1.2), at);
   }
 }
 /** Drivers with the Rookie licence (a career starts with it). */

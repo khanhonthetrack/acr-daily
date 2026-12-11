@@ -81,6 +81,7 @@ export const CHANGELOG = [
     changes: [
       NEW(N_("CAREER on the home screen: LICENCE is open now, ROAD TO PRO (seasons, a team, your own cars) is coming soon.")),
       NEW(N_("LICENCES: 75 short tests, Rookie to World, each teaching one thing. A medal on every test earns the licence, gold on every test the gold licence.")),
+      BETTER(N_("Licence medals: gold and silver ask for more (gold 5 % under the target time, silver 4 % over it), bronze stays easy at 25 % over.")),
       NEW(N_("Braking, pace notes, hairpins, the flick, Group B, fog, night and snow: harder in each licence. A few start with the car already broken.")),
       NEW(N_("Your licence on your profile, in the app and on the website.")),
       BETTER(N_("CODRIVER is split: its daily is a card on DAILIES, its casual lobbies are MULTIPLAYER's CODRIVER tab next to RANKED and CUSTOM.")),
