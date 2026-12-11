@@ -260,6 +260,8 @@ CREATE TABLE IF NOT EXISTS league_events (
   posted_24h     INTEGER,
   posted_results INTEGER,
   hooked_results INTEGER,               -- when its results were sent to the league's website (0076), or given up on
+  cars           TEXT,                  -- JSON [car name]: the exact cars allowed, of its class(es) (0078); NULL: every one
+  one_table      INTEGER NOT NULL DEFAULT 0,   -- several classes, its results in one table, not split by class (0078)
   only_ids       TEXT,                  -- JSON [steamId, ...]: only they drive it (a 1v1); NULL: every member
   hide           TEXT                   -- JSON {weather, times, stages}: what is kept from drivers until it ends (0029); NULL: nothing
 );

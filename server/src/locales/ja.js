@@ -3113,5 +3113,9 @@ export default {
  "for everyone": "全員に公開",
  "only a league stage's comment can be open to everyone": "全員に公開できるのはイベントのステージへのコメントだけです",
  "no comment of yours there": "そこにあなたのコメントはありません",
- "mode: {0}": "モード：{0}"
+ "mode: {0}": "モード：{0}",
+ "one table for every class": "全クラスで 1 つの表",
+ "Several classes": "複数のクラス",
+ "Pick the cars one by one": "車を 1 台ずつ選ぶ",
+ "Results split by class (each class its own places), as well as overall": "総合に加えて、クラス別の結果（クラスごとの順位）も出す"
 };

@@ -82,7 +82,7 @@ const champListItem = (l, site) => ({ id: l.id, name: l.name, about: l.about || 
   openEvents: l.openEvents || 0, banner: l.banner ? site + l.banner : null, url: site + PAGE.championship + l.id });
 
 const eventSummary = (e, site) => ({ id: e.id, name: e.name, seasonId: e.seasonId || null, rally: e.rally, car: e.car || null,
-  carClass: e.carClass || null, carClasses: e.carClasses || null, stages: e.stages, days: e.days, lengthM: e.lengthM ?? null,
+  carClass: e.carClass || null, carClasses: e.carClasses || null, allowedCars: e.pickedCars || null, byClass: e.byClass ?? null, stages: e.stages, days: e.days, lengthM: e.lengthM ?? null,
   opens: e.opens, closes: e.closes, status: e.status, hidden: e.hidden || null, entries: e.entries, finished: e.finished,
   winner: e.winner || null, url: site + PAGE.event + e.id });
 
@@ -141,6 +141,7 @@ function eventOut(o, site) {
   return {
     id: o.id, name: o.name, url: site + PAGE.event + o.id, holder, season: o.season ? { id: o.season.id, name: o.season.name } : null,
     rally: o.rally, surface: o.surface || null, car: o.car || null, carClass: o.carClass || null, carClasses: o.carClasses || null,
+    allowedCars: o.pickedCars || null, byClass: o.byClass ?? null,
     days: o.days ?? null, lengthM: o.lengthM ?? null, opens: o.opens, closes: o.closes, status: o.status,
     hidden: o.hidden || null, revealsAt: o.revealsAt ?? null, locked: !!o.locked,
     rules: o.rules || null, stages: (o.stages || []).map(stageOut),

@@ -167,6 +167,14 @@ const toMin = (t) => {
 
 /** An event's classes (a row of league_events): several for a multi-class event, one, or none (one car). */
 export const eventClasses = (ev) => (ev.car_classes ? JSON.parse(ev.car_classes) : ev.car_class ? [ev.car_class] : []);
+/** An event's exact cars (#119: "RWD without the Audi"): [names] when its maker picked them, else null (every car of
+ *  its class or classes). */
+export const eventCars = (ev) => (ev.cars ? (Array.isArray(ev.cars) ? ev.cars : JSON.parse(ev.cars)) : null);
+/** The classes its results are split by: its classes, unless its maker put everyone in one table (one_table). */
+export const standingClasses = (ev) => (ev.one_table ? [] : eventClasses(ev));
+/** May car c (cars.js) enter event ev? */
+export const carFits = (ev, c) => !!c && (ev.car ? c.name === ev.car
+  : eventClasses(ev).includes(c.cls) && (!eventCars(ev) || eventCars(ev).includes(c.name)));
 
 /** A league's divisions as typed ("PRO, AM" or a list): [] for none. -> {value} or {error}. */
 export function checkDivisions(v) {
@@ -177,7 +185,7 @@ export function checkDivisions(v) {
   return { value: list };
 }
 
-/** An event from the builder: b = {name, rally, car | carClass | carClasses, rules, stages: [{track, day (1..), service, weather,
+/** An event from the builder: b = {name, rally, car | cars | carClass | carClasses, byClass, rules, stages: [{track, day (1..), service, weather,
  *  time 'HH:MM'}], opens, closes (ms)}. cat: catalog(). -> {value: row fields} or {error}. The stages must make a
  *  calendar the game takes: days in order from day 1, each day opening with a service park (set here), a later start
  *  time for each stage of a day. They may come from several locations (the user, 24 Nov 2026): the app gives the game
@@ -197,12 +205,21 @@ export function checkEvent(b, cat, now = Date.now()) {
   const rally = cat.rallies.find((r) => r.name === b.rally) ||
     cat.rallies.find((r) => stagesOf(r).some((x) => x.track === (list0[0] && list0[0].track)));
   if (!rally) return { error: 'pick a location' };
-  let car = null, carClass = null, carClasses = null;
+  let car = null, carClass = null, carClasses = null, cars = null;
   const several = Array.isArray(b.carClasses) ? [...new Set(b.carClasses.map(String))] : [];
   if (b.car) {
     const c = carByName(b.car);
     if (!c) return { error: 'unknown car' };
     car = c.name;
+  } else if (Array.isArray(b.cars) && b.cars.length) {  // exact cars (#119): their classes follow from them
+    const picked = [...new Set(b.cars.map(String))].map(carByName);
+    if (picked.some((c) => !c)) return { error: 'unknown car' };
+    if (picked.length === 1) return checkEvent({ ...b, cars: undefined, car: picked[0].name }, cat, now);
+    const names = new Set(picked.map((c) => c.name));
+    cars = CARS.filter((c) => names.has(c.name)).map((c) => c.name);    // (in the catalog's order)
+    const cls = cat.classes.map((x) => x.cls).filter((k) => picked.some((c) => c.cls === k));
+    if (cls.length < new Set(picked.map((c) => c.cls)).size) return { error: 'unknown car class' };
+    if (cls.length > 1) carClasses = cls; else carClass = cls[0];
   } else if (several.length > 1) {                     // several classes, each with its own standings (in the catalog's order)
     if (several.length > LIMITS.classes) return { error: `at most ${LIMITS.classes} car classes` };
     if (!several.every((k) => cat.classes.some((x) => x.cls === k))) return { error: 'unknown car class' };
@@ -283,7 +300,7 @@ export function checkEvent(b, cat, now = Date.now()) {
   if (closes - opens > LIMITS.windowDays * 86400000) return { error: `an event is open for at most ${LIMITS.windowDays} days` };
   if (closes < now + 3600000) return { error: 'the event must stay open for at least another hour' };
   return { value: { name, rally: placesOf(stages, cat).join(PLACES_SEP), car, car_class: carClass, car_classes: carClasses,
-    rules, stages, opens, closes, hide: checkHide(rules.splits ? { ...(b.hide || {}), times: false } : b.hide) } };
+    cars, one_table: carClasses && b.byClass === false ? 1 : 0, rules, stages, opens, closes, hide: checkHide(rules.splits ? { ...(b.hide || {}), times: false } : b.hide) } };
 }
 
 /** What of an event is kept from its drivers until it ends (src/hidden.js): b.hide = {weather, times, stages} (each
@@ -466,7 +483,7 @@ export function eventStandings(ev, entries, times, now = Date.now(), penalties =
   fin.forEach((r) => { r.gapMs = r.totalMs - fin[0].totalMs; });
   // several classes: each stage's places within each class too, on the stage (clsPos) and over the rally so far
   // (clsCumPos), for the end of a stage (issue #119, giogas_02: "class standings at each stage's end")
-  if (eventClasses(ev).length > 1) {
+  if (standingClasses(ev).length > 1) {
     const clsOf = new Map(rows.map((r) => [r.steamId, r.cls || '']));
     stages.forEach((on, k) => {
       const byCls = new Map();
@@ -483,7 +500,7 @@ export function eventStandings(ev, entries, times, now = Date.now(), penalties =
     });
   }
   // several classes (a multi-class event, a CUSTOM one too: the user, 4 Dec 2026): each class's own place and gap
-  if (eventClasses(ev).length > 1) {
+  if (standingClasses(ev).length > 1) {
     const byCls = new Map();
     for (const r of fin) {
       const k = r.cls || '';

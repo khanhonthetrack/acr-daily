@@ -53,7 +53,7 @@ import { CARS, carByName } from './cars.js';
 import { stageParts, SURFACE, WEATHER } from './conditions.js';
 import { webhook } from './discord.js';
 import { BANNER, bannerUrl, catalog, checkBanner, checkDivisions, checkEvent, checkLeague, checkPenalty, checkSeason,
-  DEFAULT_SEASON, describeSeason, entryState, eventClasses, eventStandings, eventStatus, groupStandings, LIMITS, newCode,
+  DEFAULT_SEASON, describeSeason, entryState, carFits, eventCars, eventClasses, eventStandings, standingClasses, eventStatus, groupStandings, LIMITS, newCode,
   newLeagueId, normCode, OFFICIAL_OWNER, seasonStandings, showCode, text, COMMUNITY_EVENTS_APP, eventItemOf } from './leagues.js';
 import { duePosts, openMessage, reminderMessage, resultsMessage, testMessage } from './leaguediscord.js';
 import { hookView, siteHookSetting } from './sitehooks.js';
@@ -172,7 +172,7 @@ export function eventOut(ev, routes, now) {
   const stages = JSON.parse(ev.stages);
   const rt = new Map(routes.map((r) => [r.track, r]));
   const car = ev.car ? carByName(ev.car) : null, classes = eventClasses(ev);
-  const cars = car ? [car] : CARS.filter((c) => classes.includes(c.cls));
+  const cars = car ? [car] : CARS.filter((c) => carFits(ev, c));   // (its class's or classes', or the exact ones picked: #119)
   const out = stages.map((s, k) => {
     const r = rt.get(s.track) || {};
     const [hh, mm] = s.time.split(':').map(Number);
@@ -199,6 +199,8 @@ export function eventOut(ev, routes, now) {
     surface: SURFACE[ev.rally] || (surfaces.length === 1 ? surfaces[0] : null),
     // several classes: carClass reads "Rally2/R5 or Rally4" (what an app before 0.0.17 shows), carClasses lists them
     car: ev.car, carClass: classes.length > 1 ? classes.join(' or ') : ev.car_class, carClasses: classes.length > 1 ? classes : undefined,
+    // (#119: the cars its maker picked, by name, and whether its results are split by class: not when one table)
+    pickedCars: eventCars(ev) || undefined, byClass: classes.length > 1 ? !ev.one_table : undefined,
     cars: cars.map((c) => ({ name: c.name, id: c.id, cls: c.cls, telemetry: c.telemetry, aliases: [c.telemetry, ...(c.aliases || [])].filter(Boolean) })),
     rules: JSON.parse(ev.rules), stages: out, days: stages.length ? stages[stages.length - 1].day : 0,
     lengthM: out.reduce((a, s) => a + s.lengthM, 0), opens: ev.opens, closes: ev.closes, status: eventStatus(ev, now),
@@ -248,6 +250,7 @@ const EMPTY = { entries: [], times: [], penalties: [] };
 // (car_class / car_classes: a multi-class event's places in each class, leagues.js eventClasses; left out, no class
 // places were ever given: the app's class column said – for everyone)
 const evSpec = (ev) => ({ stages: JSON.parse(ev.stages), opens: ev.opens, closes: ev.closes, car_class: ev.car_class, car_classes: ev.car_classes,
+  one_table: ev.one_table || 0,
   retireMs: ((JSON.parse(ev.rules || '{}') || {}).retire || 0) * 60000 });
 const standingsOf = (ev, res, now) => eventStandings(evSpec(ev), res.entries, res.times, now, res.penalties);
 const divisionsOf = (l) => (l.kind === 'league' && l.divisions ? JSON.parse(l.divisions) : []);
@@ -639,9 +642,9 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
     const holder = await makeHolder(env, { kind: RALLY, name: v.name, owner: me.steam_id, members: [me.steam_id],
       pub: b.public !== false && !hidden, about: text(b.about, LIMITS.about), unlisted: hidden }, now);
     const r = await env.DB.prepare(`INSERT INTO league_events (league_id, season_id, name, rally, car, car_class, car_classes, rules,
-      stages, opens, closes, created, hide) VALUES (?, NULL, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(holder, v.name, v.rally, v.car, v.car_class,
+      stages, opens, closes, created, hide, cars, one_table) VALUES (?, NULL, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(holder, v.name, v.rally, v.car, v.car_class,
       v.car_classes ? JSON.stringify(v.car_classes) : null, JSON.stringify(v.rules), JSON.stringify(v.stages), v.opens, v.closes, now,
-      v.hide ? JSON.stringify(v.hide) : null).run();
+      v.hide ? JSON.stringify(v.hide) : null, v.cars ? JSON.stringify(v.cars) : null, v.one_table || 0).run();
     return json({ id: r.meta.last_row_id, holder });
   }
   if (path === '/api/leagues/join' && post) {          // a private rally's code (a public one: joined by driving it)
@@ -921,7 +924,7 @@ async function leagueOut(env, l, role, me, url, now) {
     maskEvent(o, h, v);
     // (a live round: its session, src/customevents.js: its page /c/<id>)
     const lv = isLiveEvent(ev, l.kind) ? liveSessionOf(ev) : null;
-    return { id: ev.id, name: ev.name, seasonId: ev.season_id || null, rally: ev.rally, car: ev.car, carClass: o.carClass, carClasses: o.carClasses,
+    return { id: ev.id, name: ev.name, seasonId: ev.season_id || null, rally: ev.rally, car: ev.car, carClass: o.carClass, carClasses: o.carClasses, byClass: o.byClass, pickedCars: o.pickedCars,
       ...(lv && lv.series ? { live: { series: lv.series, page: `/c/${lv.series.slice(2)}` } } : {}),
       stages: o.stages.length, days: o.days, lengthM: o.lengthM, opens: ev.opens, closes: ev.closes, status: o.status, hidden: o.hidden,
       // (its winner only once its results show: a hidden event's leader named while it ran was a spoiler, 21 Nov 2026)
@@ -936,7 +939,7 @@ async function leagueOut(env, l, role, me, url, now) {
     const counted = (e) => (e._blind ? 'upcoming' : e.status);   // (a hidden event's results count once it is over)
     so.standings = seasonStandings(so, mine.map((e) => ({ id: e.id, status: counted(e), rows: e._st.rows, stages: e._st.stages })));
     // the championship within each class of its multi-class events and each division: [{kind, name, standings}]
-    const classes = [...new Set(mine.flatMap((e) => (e.carClasses || [])))];
+    const classes = [...new Set(mine.flatMap((e) => (e.byClass === false ? [] : e.carClasses || [])))];
     const per = mine.map((e) => groupsOf(e._ev, res.get(e.id) || EMPTY, now, classes, divisions));
     so.groups = (per[0] || groupStandings({ stages: [] }, [], [], now, [], classes, divisions)).map((g, k) => ({ kind: g.kind, name: g.name,
       standings: seasonStandings(so, mine.map((e, i) => ({ id: e.id, status: counted(e), rows: per[i][k].rows, stages: per[i][k].stages }))) }));
@@ -1072,9 +1075,9 @@ async function leagueAction(env, l, role, me, action, req, now, site, fetchFn) {
     if (se.error) return err(se.error);
     const v = c.value;
     const r = await env.DB.prepare(`INSERT INTO league_events (league_id, season_id, name, rally, car, car_class, car_classes, rules,
-      stages, opens, closes, created, hide) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(l.id, se.id, v.name, v.rally, v.car, v.car_class,
+      stages, opens, closes, created, hide, cars, one_table) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(l.id, se.id, v.name, v.rally, v.car, v.car_class,
       v.car_classes ? JSON.stringify(v.car_classes) : null, JSON.stringify(v.rules), JSON.stringify(v.stages), v.opens, v.closes, now,
-      v.hide ? JSON.stringify(v.hide) : null).run();
+      v.hide ? JSON.stringify(v.hide) : null, v.cars ? JSON.stringify(v.cars) : null, v.one_table || 0).run();
     return json({ id: r.meta.last_row_id, seasonId: se.id });
   }
   if (action === 'importevents') {                        // several new events from a sheet (src/eventsheet.js): all or none
@@ -1104,9 +1107,10 @@ async function leagueAction(env, l, role, me, action, req, now, site, fetchFn) {
       season.set(key, se.id);
     }
     const out = await env.DB.batch(checked.map((c) => env.DB.prepare(`INSERT INTO league_events (league_id, season_id, name, rally, car, car_class,
-      car_classes, rules, stages, opens, closes, created, hide) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(l.id, season.get(c.key), c.v.name,
+      car_classes, rules, stages, opens, closes, created, hide, cars, one_table) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(l.id, season.get(c.key), c.v.name,
       c.v.rally, c.v.car, c.v.car_class, c.v.car_classes ? JSON.stringify(c.v.car_classes) : null, JSON.stringify(c.v.rules),
-      JSON.stringify(c.v.stages), c.v.opens, c.v.closes, now, c.v.hide ? JSON.stringify(c.v.hide) : null)));
+      JSON.stringify(c.v.stages), c.v.opens, c.v.closes, now, c.v.hide ? JSON.stringify(c.v.hide) : null,
+      c.v.cars ? JSON.stringify(c.v.cars) : null, c.v.one_table || 0)));
     return json({ ids: out.map((r) => r.meta.last_row_id), count: out.length });
   }
   if (!owner) return err('only the league\'s owner can do that', 403);
@@ -1196,7 +1200,7 @@ async function eventView(env, ev, l, role, me, now, codeOk = false) {
   o.stageResults = st.stages;
   // the standings within each class (a multi-class event) and each of the league's divisions
   const divisions = divisionsOf(l);
-  o.groups = groupsOf(ev, res, now, eventClasses(ev), divisions).map((g) => ({ kind: g.kind, name: g.name, standings: g.rows }));
+  o.groups = groupsOf(ev, res, now, standingClasses(ev), divisions).map((g) => ({ kind: g.kind, name: g.name, standings: g.rows }));
   // a CUSTOM crew event's: each driver's co-driver beside them (the user, 4 Dec 2026: "the codriver should also be listed
   // in the list and in results ... this is a team competition"); a driver alone: codriver null
   const crews = await crewsOfEvent(env, ev.id);
@@ -1522,8 +1526,9 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
     const v = c.value;
     const hide = 'hide' in b ? v.hide : hideOf(ev);     // (left out of the form: as it was)
     await env.DB.prepare(`UPDATE league_events SET name = ?, rally = ?, car = ?, car_class = ?, car_classes = ?, rules = ?, stages = ?,
-      opens = ?, closes = ?, season_id = ?, hide = ? WHERE id = ?`).bind(v.name, v.rally, v.car, v.car_class, v.car_classes ? JSON.stringify(v.car_classes) : null,
-      JSON.stringify(v.rules), JSON.stringify(v.stages), v.opens, v.closes, seasonId, hide ? JSON.stringify(hide) : null, ev.id).run();
+      opens = ?, closes = ?, season_id = ?, hide = ?, cars = ?, one_table = ? WHERE id = ?`).bind(v.name, v.rally, v.car, v.car_class, v.car_classes ? JSON.stringify(v.car_classes) : null,
+      JSON.stringify(v.rules), JSON.stringify(v.stages), v.opens, v.closes, seasonId, hide ? JSON.stringify(hide) : null,
+      v.cars ? JSON.stringify(v.cars) : null, v.one_table || 0, ev.id).run();
     await rallySync();
     return json({ ok: true });
   }
@@ -1614,7 +1619,7 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
     }
     if (entry) return json({ error: 'already started: the first start counts', entry: { status: entry.status, done: entry.done } }, 409);
     const car = carByName(b.car) || CARS.find((c) => c.id === b.car);
-    if (!car || (ev.car ? car.name !== ev.car : !eventClasses(ev).includes(car.cls))) return err('not a car of this event', 422);
+    if (!carFits(ev, car)) return err('not a car of this event', 422);
     if (isLiveEvent(ev, l.kind)) {                      // a live rally: out of it for missing SS1's start too often
       const why = await liveRefused(env, ev, me.steam_id, b, now);
       if (why) return json({ status: 'dnf', reason: why });

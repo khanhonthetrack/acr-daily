@@ -3149,5 +3149,9 @@ export default {
  "for everyone": "für alle",
  "only a league stage's comment can be open to everyone": "nur der Kommentar zu einer Event-Prüfung kann für alle offen sein",
  "no comment of yours there": "dort gibt es keinen Kommentar von dir",
- "mode: {0}": "Modus: {0}"
+ "mode: {0}": "Modus: {0}",
+ "one table for every class": "eine Tabelle für alle Klassen",
+ "Several classes": "Mehrere Klassen",
+ "Pick the cars one by one": "Autos einzeln auswählen",
+ "Results split by class (each class its own places), as well as overall": "Ergebnisse nach Klassen getrennt (jede Klasse mit eigenen Plätzen) und gesamt"
 };

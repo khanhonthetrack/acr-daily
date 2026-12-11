@@ -2028,7 +2028,8 @@ class LeaguesUI:
         self.offer_comment('event:%d/%d' % (ev['id'], k), '%s · SS%d · %s' % (ev['name'], k + 1, fmt_ms(time_ms + pen_ms)),
                            ev.get('kind') or 'league', 'SS%d' % (k + 1), title=_('SS%d FINISHED') % (k + 1),
                            mode=ev.get('commentsMode'))
-        if len(ev.get('carClasses') or ()) > 1:   # (several classes: my place in mine, on the stage and after it)
+        # (several classes, split by class: my place in mine, on the stage and after it; not when one table, #119)
+        if len(ev.get('carClasses') or ()) > 1 and ev.get('byClass') is not False:
             self._league_class_after(ev, k, '%s · SS%d · %s' % (ev['name'], k + 1, fmt_ms(time_ms + pen_ms)))
         e = ev['entry'] = ev.get('entry') or {'status': 'running', 'done': 0, 'totalMs': 0}
         e['done'], e['totalMs'] = k + 1, (e.get('totalMs') or 0) + time_ms + pen_ms

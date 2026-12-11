@@ -3113,5 +3113,9 @@ export default {
  "for everyone": "对所有人公开",
  "only a league stage's comment can be open to everyone": "只有赛事赛段的评论可以对所有人公开",
  "no comment of yours there": "你在那里没有评论",
- "mode: {0}": "模式：{0}"
+ "mode: {0}": "模式：{0}",
+ "one table for every class": "所有组别一张表",
+ "Several classes": "多个组别",
+ "Pick the cars one by one": "逐一选择赛车",
+ "Results split by class (each class its own places), as well as overall": "按组别分开的成绩（各组别有自己的名次），以及总成绩"
 };

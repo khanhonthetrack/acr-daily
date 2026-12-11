@@ -1092,7 +1092,9 @@ export function eventPage(id, env, meta = {}) {
     add(k,la,' · '+(hk==='cup'?${tq('cup match')}:hk==='tcup'?${tq('team cup match')}:hk?'':(e.season?e.season.name:${tq('one-off')}))+(hk==='h2h'||hk==='th2h'||hk==='live'?'':' · ')+TD(e.rally)+' ')}
     k.appendChild(el('span','badge '+e.status,e.status==='open'?${tq('open')}:e.status==='upcoming'?${tq('upcoming')}:${tq('finished')}));
     $('facts').innerHTML='';
-    fact(e.car?${tq('Car')}:e.carClasses?${tq('Car classes')}:${tq('Car class')},e.car||(e.carClasses?F(${tq('{0} (pick a car of one)')},e.carClasses.join(', ')):F(${tq('{0} (pick one)')},e.carClass)));
+    if(e.pickedCars)fact(${tq('Cars')},F(${tq('{0} (pick one)')},e.pickedCars.join(', ')));
+    else fact(e.car?${tq('Car')}:e.carClasses?${tq('Car classes')}:${tq('Car class')},e.car||(e.carClasses?F(${tq('{0} (pick a car of one)')},e.carClasses.join(', ')):F(${tq('{0} (pick one)')},e.carClass)));
+    if(e.byClass===false)fact(${tq('Results')},${tq('one table for every class')});
     fact(${tq('Stages')},e.stages.length+' · '+P(${tqp('{0} day', '{0} days')},e.days)+' · '+km(e.lengthM));
     fact(e.status==='upcoming'?${tq('Opens')}:${tq('Opened')},when(e.opens));
     fact(e.status==='closed'?${tq('Closed')}:${tq('Closes')},when(e.closes)+(e.status==='open'?' ('+F(${tq('{0} left')},left(e.closes))+')':''));
@@ -1326,7 +1328,8 @@ export const BUILDER_JS = () => `
 function pad(n){return String(n).padStart(2,'0')}
 function localInput(t){var d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())}
 function opt(sel,v,t,cur){var o=el('option',null,t);o.value=v;if(v===cur)o.selected=true;sel.appendChild(o)}
-function builderFrom(S,x){S.rally=x.rally;S.carMode=x.car?'car':x.carClasses?'classes':'class';S.car=x.car||'';
+function builderFrom(S,x){S.rally=x.rally;S.carMode=x.car?'car':x.pickedCars?'cars':x.carClasses?'classes':'class';S.car=x.car||'';
+  S.cars=(x.pickedCars||[]).slice();S.byClass=x.byClass!==false;
   S.carClass=x.carClasses?x.carClasses[0]:x.carClass||'';S.carClasses=(x.carClasses||[]).slice();S.rules=x.rules;
   S.days=[];x.stages.forEach(function(s){while(S.days.length<s.day)S.days.push([]);S.days[s.day-1].push({track:s.track,time:s.time,weather:s.weather,turnsTo:s.turnsTo||null,service:s.service})});
   // (what it hides, as its maker set it: a copy came up with all three ticked whatever the source hid, Timo 21 Nov 2026)
@@ -1354,7 +1357,8 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
   if(!S.rally)S.rally='Wales';if(!S.carMode)S.carMode='car';
   if(!S.rules)S.rules=Object.assign({},CAT.rules.defaults);
   if(!S.car)S.car=CAT.cars[0].name;if(!S.carClass)S.carClass=CAT.classes[0].cls;if(!S.carClasses)S.carClasses=[];
-  if(S.carMode==='classes'&&!o.multi)S.carMode='class';
+  if(!S.cars)S.cars=[];if(S.byClass==null)S.byClass=true;
+  if((S.carMode==='classes'||S.carMode==='cars')&&!o.multi)S.carMode='class';
   if(!S.hide)S.hide={weather:true,times:true,stages:true};   // (src/hidden.js: the default for every new event)
   if(!S.days||!S.days.some(function(d){return d.length})){S.days=[[]];fresh()}
   function draw(){var b=box;b.innerHTML='';
@@ -1380,18 +1384,31 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
     if(!limited){
       var cm=el('label');cm.innerHTML='<span>${ts('Car')}</span>';b.appendChild(cm);
       var rd=el('div','radio');rd.innerHTML='<label><input type="radio" name="cm" value="car"><span>${ts('One car for everyone')}</span></label><label><input type="radio" name="cm" value="class"><span>${ts('A class: each driver picks a car of it')}</span></label>'+
-        (o.multi?'<label><input type="radio" name="cm" value="classes"><span>${ts('Several classes: each has its own results')}</span></label>':'');b.appendChild(rd);
+        (o.multi?'<label><input type="radio" name="cm" value="classes"><span>${ts('Several classes')}</span></label>'+
+          '<label><input type="radio" name="cm" value="cars"><span>${ts('Pick the cars one by one')}</span></label>':'');b.appendChild(rd);
       [].forEach.call(document.querySelectorAll('input[name=cm]'),function(x){x.checked=x.value===S.carMode;x.onchange=function(){S.carMode=this.value;draw()}});
       var carsOf=function(k){return CAT.cars.filter(function(c){return c.cls===k}).map(function(c){return c.name}).join(', ')};
       if(S.carMode==='classes'){var ck=el('div','classes');b.appendChild(ck);
         CAT.classes.forEach(function(k){var l=el('label','sp'),cb=el('input');cb.type='checkbox';cb.checked=S.carClasses.indexOf(k.cls)>=0;
           cb.onchange=function(){S.carClasses=CAT.classes.map(function(x){return x.cls}).filter(function(c){return c===k.cls?cb.checked:S.carClasses.indexOf(c)>=0})};
-          add(l,cb,el('b',null,k.cls),' ('+k.group+'): '+carsOf(k.cls));ck.appendChild(l)})}
+          add(l,cb,el('b',null,k.cls),' ('+k.group+'): '+carsOf(k.cls));ck.appendChild(l)});byClassBox(b)}
+      // (#119: "RWD without the Audi": the exact cars, by class; their classes follow from them)
+      else if(S.carMode==='cars'){var cl=el('div','classes');b.appendChild(cl);
+        CAT.classes.forEach(function(k){var cs2=CAT.cars.filter(function(c){return c.cls===k.cls});if(!cs2.length)return;
+          var hd=el('div');hd.style.marginTop='6px';add(hd,el('b',null,k.cls),' ('+k.group+')');cl.appendChild(hd);
+          cs2.forEach(function(c){var l=el('label','sp'),cb=el('input');cb.type='checkbox';cb.checked=S.cars.indexOf(c.name)>=0;
+            cb.onchange=function(){S.cars=CAT.cars.map(function(x){return x.name}).filter(function(n){return n===c.name?cb.checked:S.cars.indexOf(n)>=0});draw()};
+            add(l,cb,c.name);cl.appendChild(l)})});
+        var many=CAT.classes.filter(function(k){return CAT.cars.some(function(c){return c.cls===k.cls&&S.cars.indexOf(c.name)>=0})}).length>1;
+        if(many)byClassBox(b)}
       else{var cs=el('select');cs.style.marginTop='8px';b.appendChild(cs);
         if(S.carMode==='car'){CAT.cars.forEach(function(c){opt(cs,c.name,c.name+' · '+c.cls,S.car)});cs.onchange=function(){S.car=this.value}}
         else{CAT.classes.forEach(function(k){opt(cs,k.cls,k.cls+' ('+k.group+'): '+carsOf(k.cls),S.carClass)});cs.onchange=function(){S.carClass=this.value}}}
       rules(b);hiding(b);days(b)}
     if(o.after)o.after(b);summary()}
+  // several classes: their results split by class, or all in one table (#119)
+  function byClassBox(b){var l=el('label','sp'),cb=el('input');cb.type='checkbox';cb.checked=S.byClass!==false;l.style.marginTop='8px';
+    cb.onchange=function(){S.byClass=this.checked};add(l,cb,${tq('Results split by class (each class its own places), as well as overall')});b.appendChild(l)}
   // what the drivers don't see until it ends (src/hidden.js), so nobody practises it beforehand
   function hiding(b,showOnly){add(b,el('h3',null,${tq('Hidden until it ends')}));
     add(b,el('p','note',${tq('Kept from the drivers so nobody practises it beforehand. Each driver sees the set-up when they press DRIVE in the app; you see everything.')}));
@@ -1484,7 +1501,8 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
   function summary(){var s=$('sum');if(!s||limited)return;var st=flat(),m=0;st.forEach(function(x){var g=stageOf(x.track);if(g)m+=g.lengthM});
     s.textContent=F(${tq('{0} · {1} · {2} of stages (limits: {3} stages, {4} days)')},P(${tqp('{0} stage', '{0} stages')},st.length),P(${tqp('{0} day', '{0} days')},S.days.length),km(m),CAT.limits.stages,CAT.limits.days)}
   function body(){var b={rally:S.rally,rules:S.rules,stages:flat(),hide:S.hide};if(o.name!==false)b.name=S.name;if(o.window){b.opens=S.opens;b.closes=S.closes}
-    if(S.carMode==='car')b.car=S.car;else if(S.carMode==='classes')b.carClasses=S.carClasses;else b.carClass=S.carClass;return b}
+    if(S.carMode==='car')b.car=S.car;else if(S.carMode==='cars')b.cars=S.cars;else if(S.carMode==='classes')b.carClasses=S.carClasses;else b.carClass=S.carClass;
+    if(S.carMode==='cars'||S.carMode==='classes')b.byClass=S.byClass!==false;return b}
   // an event from a sheet (src/eventsheet.js: the body of an imported event) put in the form; the page sets its name and dates
   function load(x){builderFrom(S,x);var f0=S.days.reduce(function(a,d){return a.concat(d)},[])[0];
     S.rally=(f0&&placeOf(f0.track)||{}).name||S.rally;S.touched=true;draw()}

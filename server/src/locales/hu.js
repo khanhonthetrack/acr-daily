@@ -3113,5 +3113,9 @@ export default {
  "for everyone": "mindenkinek",
  "only a league stage's comment can be open to everyone": "csak egy esemény gyorsaságijához írt megjegyzés lehet mindenkinek látható",
  "no comment of yours there": "nincs ott megjegyzésed",
- "mode: {0}": "mód: {0}"
+ "mode: {0}": "mód: {0}",
+ "one table for every class": "egy táblázat minden kategóriának",
+ "Several classes": "Több kategória",
+ "Pick the cars one by one": "Autók egyenkénti kiválasztása",
+ "Results split by class (each class its own places), as well as overall": "Eredmények kategóriánként is (minden kategória saját helyezésekkel), az abszolút mellett"
 };

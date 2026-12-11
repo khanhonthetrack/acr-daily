@@ -192,3 +192,42 @@ test('a multi-class event: each driver\'s place in their class, on each stage an
   assert.deepEqual(row(sid(4)).stages[1].clsCumPos, 2);
   assert.deepEqual(row(BEN).stages.slice(0, 2).map((x) => x.clsPos), [1, 1], 'alone in Rally2');
 });
+
+test('exact cars (#119: "RWD without the Audi"): only the cars picked; one table when asked, not split by class', async () => {
+  const { env, db, id } = world();
+  const { checkEvent, catalog } = await import('../src/leagues.js');
+  const cat = catalog([{ track: 'Wales Afon Bidno', stage_id: 'WelesS4HafrenSouthFullForward', length: 4793 }]);
+  const base = { name: 'Round 2', rally: 'Wales', opens: NOW + 3600000, closes: NOW + 86400000,
+    stages: [{ track: 'Wales Afon Bidno', day: 1, service: true, weather: 'Clear', time: '09:00' }] };
+  const v = checkEvent({ ...base, cars: ['Lancia Stratos HF', 'Fiat 131 Abarth', 'Alpine A110 1800'] }, cat, NOW).value;
+  assert.deepEqual(v.cars, ['Alpine A110 1800', 'Fiat 131 Abarth', 'Lancia Stratos HF'], 'in the catalog\'s order');
+  assert.deepEqual([v.car, v.car_class, v.car_classes, v.one_table], [null, null, ['H2', 'H1'].sort((a, b) => cat.classes.findIndex((k) => k.cls === a) - cat.classes.findIndex((k) => k.cls === b)), 0]);
+  assert.equal(checkEvent({ ...base, cars: ['Lancia Stratos HF', 'Fiat 131 Abarth'] }, cat, NOW).value.car_class, 'H1', 'one class');
+  assert.equal(checkEvent({ ...base, cars: ['Lancia Stratos HF'] }, cat, NOW).value.car, 'Lancia Stratos HF', 'one car');
+  assert.match(checkEvent({ ...base, cars: ['Lancia Stratos HF', 'Batmobile'] }, cat, NOW).error, /unknown car/);
+  assert.equal(checkEvent({ ...base, cars: ['Lancia Stratos HF', 'Alpine A110 1800'], byClass: false }, cat, NOW).value.one_table, 1);
+  assert.equal(checkEvent({ ...base, carClasses: ['H1', 'H2'], byClass: false }, cat, NOW).value.one_table, 1);
+  assert.equal(checkEvent({ ...base, carClass: 'H1', byClass: false }, cat, NOW).value.one_table, 0, 'one class: nothing to split');
+  // the event: H1 without the Audi, and Rally4, in one table
+  db.prepare("UPDATE league_events SET car = NULL, car_classes = ?, cars = ?, one_table = 1 WHERE id = ?")
+    .run(JSON.stringify(['H1', 'Rally4']), JSON.stringify(['Fiat 131 Abarth', 'Lancia Stratos HF', 'Peugeot 208 Rally4']), id);
+  const view = async () => { const b = (await call(env, `/api/events/${id}`, CAT)).body; return b.event || b; };
+  let ev = await view();
+  assert.deepEqual(ev.cars.map((c) => c.name), ['Fiat 131 Abarth', 'Lancia Stratos HF', 'Peugeot 208 Rally4']);
+  assert.deepEqual([ev.pickedCars.length, ev.byClass], [3, false]);
+  assert.equal((await call(env, `/api/events/${id}/start`, BEN, { car: 'Audi Quattro Gr4', at: NOW - 900000 })).status, 422, 'not the Audi');
+  assert.equal((await call(env, `/api/events/${id}/start`, BEN, { car: 'Lancia Stratos HF', at: NOW - 900000 })).status, 200);
+  await call(env, `/api/events/${id}/stage`, BEN, { no: 0, timeMs: 200000, penaltyMs: 0 });
+  await call(env, `/api/events/${id}/start`, CAT, { car: 'Peugeot 208 Rally4', at: NOW - 900000 });
+  await call(env, `/api/events/${id}/stage`, CAT, { no: 0, timeMs: 210000, penaltyMs: 0 });
+  ev = await view();
+  assert.deepEqual(ev.groups.filter((g) => g.kind === 'class'), [], 'no class tables');
+  const cat2 = ev.standings.find((r) => r.steamId === CAT);
+  assert.equal(cat2.clsRank, undefined);
+  assert.equal(cat2.stages[0].clsPos, undefined);
+  // split again: each class its own
+  db.prepare('UPDATE league_events SET one_table = 0 WHERE id = ?').run(id);
+  ev = await view();
+  assert.deepEqual(ev.groups.filter((g) => g.kind === 'class').map((g) => g.name), ['H1', 'Rally4']);
+  assert.equal(ev.standings.find((r) => r.steamId === CAT).stages[0].clsPos, 1, 'P1 in Rally4 on SS1');
+});
