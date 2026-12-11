@@ -60,7 +60,11 @@ _STOCK = re.compile(r'^(global|pakchunk\d+(optional)?-windows)$', re.I)
 # installed in its place, #bug-reports, 5-10 Dec 2026, issue #104). Only its own rows are taken from it: its stages'
 # (REMIXED: SG<seed>L<length><stage>...) and the game's rows it adds them to (remixer_rows).
 REMIXER = re.compile(r'^pakchunk99-Tables_Stagegen_\d+_P$', re.I)
-REMIXED = re.compile(r'^SG\d{1,9}L\d{3,6}[A-Z]')
+# (its stages' names: a REMIX day's SG<seed>L<length><stage>, a licence test's SGN<FNV-1a of its notes><stage>: both
+# its own, 11 Dec 2026: the licences' left out of our list, the game's rows naming them kept, and the game crashed on
+# DT_TracksTextures as a licence stage went in, "Serial size mismatch")
+STAGE_NAME = r'SG(?:\d{1,9}L\d{3,6}|N[0-9A-F]{8})'
+REMIXED = re.compile(r'^' + STAGE_NAME + r'[A-Z]')
 
 
 def _game_running():
@@ -403,7 +407,7 @@ def merge(stock, theirs):
 def remixed_stage(name):
     """The remixed stage a row is of ('SG418302L6000HafrenSouthFullForward' -> 'SG418302L6000HafrenSouth'), or None."""
     from .remix import LEVELS
-    m = re.match(r'^(SG\d{1,9}L\d{3,6}(?:%s))' % '|'.join(sorted(LEVELS, key=len, reverse=True)), name or '')
+    m = re.match(r'^(%s(?:%s))' % (STAGE_NAME, '|'.join(sorted(LEVELS, key=len, reverse=True))), name or '')
     return m.group(1) if m else None
 
 
@@ -419,7 +423,7 @@ def remixed_in_game(game):
     except OSError:
         return out
     for n in names:
-        m = re.match(r'^pakchunk99-(SG\d{1,9}L\d{3,6}[A-Za-z]+)_Stagegen_\d+_P\.utoc$', n)
+        m = re.match(r'^pakchunk99-(' + STAGE_NAME + r'[A-Za-z]+)_Stagegen_\d+_P\.utoc$', n)
         if not m:
             continue
         stem = os.path.join(d, n[:-len('.utoc')])
@@ -445,7 +449,7 @@ def remixer_rows(asset, stock, whole=None):
                 keep.append(r)
         elif r['Name'] in game:
             if whole is not None:
-                named = {remixed_stage(x) for x in re.findall(r'SG\d{1,9}L\d{3,6}[A-Za-z]+', json.dumps(r))}
+                named = {remixed_stage(x) for x in re.findall(STAGE_NAME + r'[A-Za-z]+', json.dumps(r))}
                 if named - {None} - whole:
                     continue                             # (names a stage not in the game: the game's own row)
             keep.append(r)

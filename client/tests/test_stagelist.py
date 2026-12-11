@@ -256,6 +256,33 @@ class Built(unittest.TestCase):
             f.write(b'built again')                                    # (made whole again: the list made again)
         self.assertTrue(sl.stale(self.game))
 
+    def test_a_licence_stage_is_one_of_acr_remixers_own(self):
+        # (11 Dec 2026: a licence test's stage, SGN<FNV-1a of its notes><stage>, went in and the game crashed loading
+        # DT_TracksTextures: our list had left its rows out and kept the game's rows naming it)
+        for stem in ('zz_acrxs_registry_P', 'zz_acrxs_lousa_registry_P', 'pakchunk99-SandoRegistry_2_P',
+                     'pakchunk99-WrcgStages_P'):
+            for x in sl.EXTS:
+                os.remove(os.path.join(self.sets[stem][0], stem + '.' + x))
+            del self.sets[stem]
+        remixer = 'pakchunk99-Tables_Stagegen_9_P'
+        self.sets[remixer] = (self.mods, [TRACKS, LEVELS], [
+            row('Wales', 'W', 'SGNEBCD1D14HafrenSouthFullForward', 'SGN0000BEEFHafrenSouthFullForward'),
+            row('SGNEBCD1D14HafrenSouth', 'Wales'), row('SGN0000BEEFHafrenSouth', 'Wales')])
+        self.put(self.mods, remixer, index(TRACKS, LEVELS))
+        self.put(self.mods, 'pakchunk99-SGNEBCD1D14HafrenSouth_Stagegen_9_P', b'a stage')     # (in the game, whole)
+        self.assertEqual(sl.remixed_stage('SGNEBCD1D14HafrenSouthFullForward'), 'SGNEBCD1D14HafrenSouth')
+        self.assertEqual(sl.remixed_in_game(self.game), {'SGNEBCD1D14HafrenSouth'})
+        sl.build(self.game, self.tool, run=self.fake)
+        rows = {r['Name']: r for r in sl._rows(self.written['DT_Tracks.uasset'])}
+        self.assertEqual(sorted(rows), ['SGNEBCD1D14HafrenSouth', 'Wales'], 'its rows kept; the one not in the game: out')
+        self.assertEqual(rows['Wales'], row('Wales', 'W'), 'naming a stage not in the game: the game\'s own row')
+        # with the other one in the game too: the remixer's Wales row, naming both
+        self.put(self.mods, 'pakchunk99-SGN0000BEEFHafrenSouth_Stagegen_9_P', b'a stage')
+        sl.build(self.game, self.tool, run=self.fake)
+        rows = {r['Name']: r for r in sl._rows(self.written['DT_Tracks.uasset'])}
+        self.assertEqual(sorted(rows), ['SGN0000BEEFHafrenSouth', 'SGNEBCD1D14HafrenSouth', 'Wales'])
+        self.assertIn('SGN0000BEEFHafrenSouth', json.dumps(rows['Wales']))
+
     def test_one_under_the_old_name_is_made_again_under_the_new(self):
         old = sl.OLD_NAMES[0]
         self.put(self.mods, old, index(*sl.TABLES))                                       # (an older app's list)
