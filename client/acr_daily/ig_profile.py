@@ -16,7 +16,7 @@ from . import avatars, i18n, settings, tmtext
 from .i18n import _, n_
 from .ingamekit import (ACC, BAD, FG2, GOOD, LINE, LINE2, MUTED, PAGE_W, PANEL, PANEL2, PICS_DIR, SOFT, WHITE, box, col,
                         edit, empty, img, kicker, link, primary, quiet, row, size, sp, stack, tab_id, tabs, txt)
-from .profileui import KINDS, LOCKED, PARTS, TIERS, career, result_line, unlocked_text
+from .profileui import KINDS, LOCKED, PARTS, TIERS, career, result_line, splits_path, unlocked_text
 
 TAB = 'profile'
 GAP = 28
@@ -230,7 +230,8 @@ def rating(d):
     return col(row(txt('%d' % r['rating'], 56, 'bold', WHITE, va='c'), sp(20),
                    col(txt(_('WORLD #%d OF %d') % (r['rank'], r['of']), 22, 'bold', SOFT),
                        txt(extra, 16, 'medium', MUTED) if extra else None, va='c')),
-               chart(d.get('history') or [], HALF - 44, 120, pad=[0, 14, 0, 0]))
+               chart(d.get('history') or [], HALF - 44, 120, pad=[0, 14, 0, 0]),
+               link(tab_id(TAB, 'splits'), _('Splits: everyone\'s rating change, daily by daily  ›'), pad=[0, 12, 0, 0]))
 
 
 def chart(history, w, h, **o):
@@ -279,7 +280,11 @@ def last_dailies(d):
         fg = BAD if place == _('DNF') else WHITE if place.startswith('P1 ') else SOFT
         dfg = GOOD if delta.startswith('+') else BAD if delta.startswith('-') else MUTED
         out.append(row(size(txt(day, 17, 'medium', MUTED), w=150), txt(where, 17, 'semi', SOFT, fill=1),
-                       size(txt(place, 17, 'bold', fg, j=2), w=110), size(txt(delta, 17, 'semi', dfg, j=2), w=70),
+                       size(txt(place, 17, 'bold', fg, j=2), w=110),
+                       # (the change: that daily's splits on the website)
+                       size(link(tab_id(TAB, 'splits', '%s/%s/%s' % (r.get('date'), r.get('slot') or 1, r.get('split') or 0)),
+                                 delta, sz=17, fg=dfg, cal='r') if r.get('delta') is not None and r.get('date')
+                            else txt(delta, 17, 'semi', dfg, j=2), w=70),
                        pad=[0, 4, 0, 0]))
     return col(*out)
 
@@ -545,6 +550,12 @@ def click(ig, action, arg):
         ig.browser()
     elif action == 'ranked' and arg and str(arg).isdigit():   # (a ranked rally's results: the website's /e/<id>)
         a.open_page('/e/%s' % arg)
+        ig.browser()
+    elif action == 'splits':                     # (the website's /splits: a daily's, at the driver's split, or the last)
+        date, _s, rest = str(arg or '').partition('/')
+        slot, _s, split = rest.partition('/')
+        ok = len(date) == 10 and slot.isdigit()
+        a.open_page(splits_path({'date': date, 'slot': int(slot), 'split': int(split) if split.isdigit() else 0}) if ok else splits_path())
         ig.browser()
     elif action == 'shop':
         m['shop'] = arg if arg in dict(SHOP_PARTS) else 'looks'
