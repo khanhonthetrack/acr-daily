@@ -161,7 +161,7 @@ def start(ig, name):
     ch = {'id': 'replay:%s' % name, 'track': h.get('track'), 'stageId': stage_id, 'car': h.get('car'), 'carId': car_id,
           'carAliases': [], 'route': None, 'penaltyMs': 0, 'mode': 'weekend', 'weatherGame': h.get('weather') or 'WT_CLEAR',
           'startSeconds': h.get('startSeconds') or 12 * 3600, 'weekend': None}
-    route = route_of(a, h.get('track'))
+    route = route_of(a, h.get('track'), stage_id)
     judge = None
     if route:
         ch['route'] = route
@@ -192,9 +192,13 @@ def start(ig, name):
     ig_watch._when_ready(ig, lambda: ig_watch._go(ig, setup, ch, begin))
 
 
-def route_of(a, track):
+def route_of(a, track, stage_id=None):
+    """The stage's road: by its name, else by the game's stage id (a replay's name is the game's, in the player's
+    language: 'Grèce Elatia inversé' has no road of that name)."""
+    from urllib.parse import quote
     try:
-        r = a.api._req('GET', '/api/route?track=' + __import__('urllib.parse').parse.quote(track or ''), timeout=8)
+        q = '/api/route?track=' + quote(track or '') + ('&stageId=' + quote(stage_id) if stage_id else '')
+        r = a.api._req('GET', q, timeout=8)
         return r.get('route') if isinstance(r, dict) else None
     except Exception:
         return None

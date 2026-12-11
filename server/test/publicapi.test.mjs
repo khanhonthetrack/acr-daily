@@ -189,3 +189,11 @@ test('#107: a hidden championship: its embeds and the API with its code; nothing
   assert.ok(st.body.seasons[0].drivers.length >= 2);
   assert.equal((await get(env, '/api/v1/championships/champ001/standings?code=WRONG123')).status, 404);
 });
+
+test('a stage\'s road by the game\'s stage id, when the name is the game\'s in another language', async () => {
+  const { env } = seed();
+  const r = await get(env, '/api/route?track=' + encodeURIComponent('Galles Afon Biga') + '&stageId=weless4hafrensouthfullforward');
+  assert.equal(r.status, 200);
+  assert.equal(r.body.track, 'Wales Afon Biga');
+  assert.equal((await get(env, '/api/route?track=' + encodeURIComponent('Galles Afon Biga'))).status, 404);
+});

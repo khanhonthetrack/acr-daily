@@ -1882,7 +1882,10 @@ async function route(req, env, ctx, L) {
     if (sm) return html(inLang(L, () => statsPage(sm[1], +sm[2], env)));
     if (path === '/api/routes' && req.method === 'GET') return json(await listRoutes(env));
     if (path === '/api/route' && req.method === 'GET') {   // one stage's route (the lab map's stage picker)
-      const r = await env.DB.prepare('SELECT track, points FROM routes WHERE track = ?').bind(url.searchParams.get('track') || '').first();
+      // (or by the game's stage id: the name a replay or the app has is the game's, in the player's language)
+      const sid = url.searchParams.get('stageId') || '';
+      const r = await env.DB.prepare('SELECT track, points FROM routes WHERE track = ?').bind(url.searchParams.get('track') || '').first() ||
+        (sid ? await env.DB.prepare('SELECT track, points FROM routes WHERE lower(stage_id) = lower(?)').bind(sid).first() : null);
       return r ? json({ track: r.track, route: JSON.parse(r.points) }) : err('not found', 404);
     }
     if (path === '/lab/map') return html(inLang(L, () => labMapPage()));   // EXPERIMENTAL: the stages on satellite imagery
