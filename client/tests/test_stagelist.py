@@ -158,8 +158,12 @@ class Built(unittest.TestCase):
             names = ['Wales', 'W']
             if stems != ['pakchunk1-Windows']:
                 r = self.sets[stems[0]][2]
-                rows.append(row(r, r + 'Location'))
-                names += [r, r + 'Location']
+                if isinstance(r, list):                                         # (a copy's own rows, as they are)
+                    rows = copy.deepcopy(r)
+                    names = [x['Name'] for x in r]
+                else:
+                    rows.append(row(r, r + 'Location'))
+                    names += [r, r + 'Location']
             with open(args[-1], 'w', encoding='utf-8') as f:
                 json.dump(table(rows, names), f)
         elif args[1] == 'fromjson':
@@ -198,6 +202,30 @@ class Built(unittest.TestCase):
         self.assertTrue(sl.stale(self.game))
         sl.build(self.game, self.tool, run=self.fake)
         self.assertFalse(sl.stale(self.game))
+
+    def test_acr_remixers_tables_bring_only_its_own_rows(self):
+        # (issue #104, 5-10 Dec 2026: Thiérache taken out, Tossa put in, and Thiérache still in the game's menu with none
+        # of its stages, the game crashing on it. ACR Remixer's tables, written by a REMIX day's install from the list
+        # that won then, kept Thiérache's rows, and our list took them as a set's)
+        for stem in ('zz_acrxs_registry_P', 'zz_acrxs_lousa_registry_P', 'pakchunk99-SandoRegistry_2_P'):
+            for x in sl.EXTS:
+                os.remove(os.path.join(self.sets[stem][0], stem + '.' + x))
+            del self.sets[stem]
+        self.sets['tossasantfeliudemo_P'] = (self.mods, [TRACKS, LEVELS], 'WrcgTossa')
+        self.put(self.mods, 'tossasantfeliudemo_P', index(TRACKS, LEVELS))
+        remixer = 'pakchunk99-Tables_Stagegen_9_P'
+        self.sets[remixer] = (self.mods, [TRACKS, LEVELS], [
+            row('Wales', 'W', 'SG418302L6000HafrenSouth'), row('AcrXsThi04', 'Thierache'),
+            row('SG418302L6000HafrenSouth', 'Wales'), row('WrcgKeSS1', 'WrcgKenya')])
+        self.put(self.mods, remixer, index(TRACKS, LEVELS))
+        sl.build(self.game, self.tool, run=self.fake)
+        tracks = [r['Name'] for r in sl._rows(self.written['DT_Tracks.uasset'])]
+        self.assertEqual(tracks, ['Wales', 'WrcgKeSS1', 'WrcgTossa', 'SG418302L6000HafrenSouth'])
+        self.assertNotIn('AcrXsThi04', tracks)                  # (Thiérache's: not in the game, not in the list)
+        wales = next(r for r in sl._rows(self.written['DT_Tracks.uasset']) if r['Name'] == 'Wales')
+        self.assertIn('SG418302L6000HafrenSouth', json.dumps(wales))   # (the game's row it adds its stage to: kept)
+        self.assertTrue(sl.REMIXER.match('pakchunk99-Tables_Stagegen_9999_P'))    # (its later name)
+        self.assertFalse(sl.REMIXER.match('pakchunk99-SG418302L6000HafrenSouth_Stagegen_9_P'))
 
     def test_one_under_the_old_name_is_made_again_under_the_new(self):
         old = sl.OLD_NAMES[0]

@@ -53,6 +53,14 @@ SETTING = 'stageList'                            # settings: the containers the 
 FIRST = ('acrdaily', 'lousa', 'oxmod')
 WORK = 'ACRDaily-build'
 _STOCK = re.compile(r'^(global|pakchunk\d+(optional)?-windows)$', re.I)
+# ACR Remixer's tables (remix.py, REMIX): written by its install from the copy of the tables that wins in ~mods then (its
+# 0.4.3 reads ~mods in name order: Oxmod's zz_acrxs_oxmod_registry_P, or ours), with its stages' rows added. A copy, so
+# it keeps every set's rows as they were then, and nothing rewrites it when a set goes: read as a set's, Thiérache's
+# rows came back into our list with Thiérache taken out, listed with no stages, and the game crashed on it (Tossa
+# installed in its place, #bug-reports, 5-10 Dec 2026, issue #104). Only its own rows are taken from it: its stages'
+# (REMIXED: SG<seed>L<length><stage>...) and the game's rows it adds them to (remixer_rows).
+REMIXER = re.compile(r'^pakchunk99-Tables_Stagegen_\d+_P$', re.I)
+REMIXED = re.compile(r'^SG\d{1,9}L\d{3,6}[A-Z]')
 
 
 def _game_running():
@@ -384,6 +392,14 @@ def merge(stock, theirs):
     return stock, brought, clash
 
 
+def remixer_rows(asset, stock):
+    """ACR Remixer's copy of a table (REMIXER) cut to its own rows: its stages' and the game's (stock: the game's
+    copy), the other sets' it copied left out (each set brings its own, if still in the game). -> asset."""
+    game = {r['Name'] for r in _rows(stock)}
+    _rows(asset)[:] = [r for r in _rows(asset) if r['Name'] in game or REMIXED.match(r['Name'])]
+    return asset
+
+
 def _table_name(asset):
     return next((n for n in asset.get('NameMap') or [] if n.startswith('DT_')), 'table')
 
@@ -472,7 +488,7 @@ def build(game, tool=None, run=None):
         for i, (stem, _have) in enumerate(found):
             out = os.path.join(work, 'c%d' % i)
             _read(t, run, game, [stem], out)
-            legacy.append((group_of(stem), out))
+            legacy.append((group_of(stem), out, bool(REMIXER.match(os.path.basename(stem)))))
 
         def load(root, table, key):
             src = os.path.join(root, 'acr', 'Content', 'Data', *table.split('/')) + '.uasset'
@@ -487,15 +503,16 @@ def build(game, tool=None, run=None):
         mod, counts = os.path.join(work, 'mod'), {}
         for k, table in enumerate(TABLES):
             theirs = []
-            for i, (who, root) in enumerate(legacy):
+            for i, (who, root, remixer) in enumerate(legacy):
                 j = load(root, table, 'c%d-%d' % (i, k))
                 if j is not None:
-                    theirs.append((who, j))
+                    theirs.append((who, j, remixer))
             if not theirs:
                 continue
             base = load(os.path.join(work, 'stock'), table, 'stock-%d' % k)
             if base is None:
                 raise ListError('build', "the game's %s isn't where it should be" % table.rsplit('/', 1)[-1])
+            theirs = [(who, remixer_rows(j, base) if remixer else j) for who, j, remixer in theirs]
             merged, brought, _clash = merge(base, theirs)
             for who, names in brought.items():
                 counts[who] = counts.get(who, 0) + len(names)
