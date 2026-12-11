@@ -163,6 +163,18 @@ def _left(ms_left):
     return _('%d d %d h') % (d, h) if d else _('%d h %02d min') % (h, m) if h else _('%d min') % m
 
 
+def class_line(ev, me, k):
+    """My place in my class on stage k and after it, from an event's standings: 'Rally4: P2 on SS3 · P1 in the
+    class after it', or None (not there yet, one class, or a stage not counted)."""
+    row = next((r for r in (ev or {}).get('standings') or () if r.get('steamId') == me), None)
+    cells = (row or {}).get('stages') or ()
+    cell = cells[k] if k < len(cells) else None
+    if not row or not cell or not cell.get('clsPos') or not row.get('cls'):
+        return None
+    return _('%s: P%d on SS%d · P%d in the class after it') % (row['cls'], cell['clsPos'], k + 1,
+                                                              cell.get('clsCumPos') or cell['clsPos'])
+
+
 class LeaguesUI:
     # what an App has before _league_init gives it its own (the tests build bare ones: App.__new__)
     league_events = ()
@@ -1704,6 +1716,8 @@ class LeaguesUI:
         ev, k = run['ev'], run['no']
         self._lr_finished(ev, k)                   # a ranked rally's session: the next stage's queue, now (liverallyui.py)
         r = dict(run['judge'].result)
+        if run.get('camera_checked'):
+            r['cameraChecked'] = True
         # the car as it crossed the line (the game mod keeps it from the line on: drive.lua, and puts it on the next
         # stage's car itself at NEXT STAGE, tyres and all): sent with the stage, so after a crash of the game past the
         # line the event goes on with this car (leagues.recover)
@@ -1943,6 +1957,8 @@ class LeaguesUI:
             item['damage'] = r['damage']
         if isinstance(r.get('carState'), str):     # (all of it: the server keeps the last one with the entry)
             item['carState'] = r['carState']
+        if r.get('cameraChecked'):
+            item['cameraChecked'] = True
         self._league_send(item)
         kept = {x: y for x, y in r.items() if x != 'carState'}   # (results.jsonl: not 4 KB more each stage)
         settings.append_result(dict(kept, challengeId='league:%d:%d' % (event_id, k), official={'timeMs': time_ms, 'penaltyMs': pen_ms},
@@ -2014,7 +2030,11 @@ class LeaguesUI:
         self._notify(True, _('Official time saved'), '%s · SS%d: %s' % (ev['name'], k + 1, fmt_ms(time_ms + pen_ms)))
         # a comment on the stage, for whoever runs the event: its card pops up (commentui.py; sent after the stage's result)
         self.offer_comment('event:%d/%d' % (ev['id'], k), '%s · SS%d · %s' % (ev['name'], k + 1, fmt_ms(time_ms + pen_ms)),
-                           ev.get('kind') or 'league', 'SS%d' % (k + 1), title=_('SS%d FINISHED') % (k + 1))
+                           ev.get('kind') or 'league', 'SS%d' % (k + 1), title=_('SS%d FINISHED') % (k + 1),
+                           mode=ev.get('commentsMode'))
+        # (several classes, split by class: my place in mine, on the stage and after it; not when one table, #119)
+        if len(ev.get('carClasses') or ()) > 1 and ev.get('byClass') is not False:
+            self._league_class_after(ev, k, '%s · SS%d · %s' % (ev['name'], k + 1, fmt_ms(time_ms + pen_ms)))
         e = ev['entry'] = ev.get('entry') or {'status': 'running', 'done': 0, 'totalMs': 0}
         e['done'], e['totalMs'] = k + 1, (e.get('totalMs') or 0) + time_ms + pen_ms
         n = len(ev['stages'])
@@ -2049,6 +2069,37 @@ class LeaguesUI:
                                      + ' ' + STOP_HINT)
         self._render_leagues()
 
+    CLASS_WAITS_S = (3, 6, 12, 24)               # (the stage's result on its way to the server: asked again)
+
+    def _league_class_after(self, ev, k, what):
+        """A multi-class event's stage k just sent: my place in my class on it and after it (the server's standings,
+        leagues.js clsPos / clsCumPos; issue #119, giogas_02: "class standings at each stage's end"), said on the
+        stage's card in the game (the interview's line, questionnaire.offer) and under the app's status."""
+        me = self.s.get('steamId')
+        api = getattr(self, 'api', None)
+        if not me or api is None:
+            return
+
+        def go():
+            for wait in self.CLASS_WAITS_S:
+                time.sleep(wait)
+                try:
+                    d = api.event(ev['id']) or {}
+                except Exception:
+                    continue
+                line = class_line(d.get('event') or d, me, k)
+                if line:
+                    _c().ui(self.root, said_it, line)
+                    return
+
+        def said_it(line):
+            self.offer_comment('event:%d/%d' % (ev['id'], k), '%s · %s' % (what, line), ev.get('kind') or 'league',
+                               'SS%d' % (k + 1), title=_('SS%d FINISHED') % (k + 1), mode=ev.get('commentsMode'))
+            cur = self.sub_l.cget('text') if hasattr(self, 'sub_l') else ''
+            if line not in cur:
+                self.sub_l.configure(text=('%s  ·  %s' % (cur, line)) if cur else line)
+        threading.Thread(target=go, daemon=True, name='class-place').start()
+
     def _league_rearm(self, run):
         """A run that didn't count (outside the event's rally, or its set-up changed in the game): the same stage again.
         Why it didn't count stays on the timer window and the event's button reads DRIVE AGAIN (missed) until the next
@@ -2073,7 +2124,8 @@ class LeaguesUI:
         self._notify(False, _('DNF'), '%s · SS%d: %s' % (run['ev']['name'], run['no'] + 1, local(reason)))
         ev = run['ev']                              # a comment on the stage it ended on (commentui.py)
         self.offer_comment('event:%d/%d' % (ev['id'], run['no']), '%s · SS%d · %s' % (ev['name'], run['no'] + 1, _('DNF')),
-                           ev.get('kind') or 'league', 'SS%d' % (run['no'] + 1), title='SS%d %s' % (run['no'] + 1, _('DNF')))
+                           ev.get('kind') or 'league', 'SS%d' % (run['no'] + 1), title='SS%d %s' % (run['no'] + 1, _('DNF')),
+                           mode=ev.get('commentsMode'))
         run['over'] = True
         self.drive_target = 'daily'
         self.sub_l.configure(text=_('%s: DNF on SS%d (%s).') % (run['ev']['name'], run['no'] + 1, local(reason)))

@@ -2646,5 +2646,21 @@
  "SHOW HIDDEN (%d)": "AFFICHER LES MASQUÉS (%d)",
  "CANCELLED": "ANNULÉE",
  "About %d minutes, before the start: the game restarts to take them in, and DRIVE then only loads them.\n\nMake them now?": "Environ %d minutes, avant le départ : le jeu redémarre pour les prendre en compte, et ROULER ne fera ensuite que les charger.\n\nLes créer maintenant ?",
- "Your event": "Ton épreuve"
+ "Your event": "Ton épreuve",
+ "%s: P%d on SS%d · P%d in the class after it": "%s : P%d sur SS%d · P%d dans la classe après",
+ "Whoever runs the event sees it, and everyone once it has closed.": "L'organisateur le voit, et tout le monde une fois l'épreuve close.",
+ "FOR EVERYONE ONCE IT CLOSES": "POUR TOUS À LA CLÔTURE",
+ "Cockpit only: drive from an interior cockpit view with the ACR Daily mod running": "Cockpit uniquement : roulez en vue cockpit intérieure, avec le mod ACR Daily actif",
+ "%s: not counted, cockpit camera required (%s). Use an interior cockpit view with the ACR Daily mod running.": "%s : non compté, caméra cockpit obligatoire (%s). Utilisez une vue cockpit intérieure avec le mod ACR Daily actif.",
+ "COCKPIT CAMERA REQUIRED · WON'T COUNT": "CAMÉRA COCKPIT OBLIGATOIRE · NE COMPTERA PAS",
+ "Camera": "Caméra",
+ "Any": "Libre",
+ "Cockpit only": "Cockpit uniquement",
+ "cockpit camera": "caméra cockpit",
+ "cockpit camera (mod required)": "caméra cockpit (mod requis)",
+ "Dashboard": "Tableau de bord",
+ "Cockpit": "Cockpit",
+ "External": "Extérieure",
+ "Mod off": "Mod désactivé",
+ "camera": "caméra"
 }

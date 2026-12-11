@@ -14,7 +14,8 @@ from .ingamekit import (ACC, BAD, BG, FG2, GOOD, LINE2, MUTED, PANEL, PANEL2, SL
 TAB = 'casual'
 COLOUR = 'FF9F0A'
 LOBBIES_SHOWN = 14
-FIELDS = (('stage', _('Stage')), ('car', _('Car')), ('weather', _('Weather')), ('time', _('Time of day')))
+FIELDS = (('stage', _('Stage')), ('car', _('Car')), ('weather', _('Weather')), ('time', _('Time of day')),
+          ('camera', _('Camera')))
 QR_DIR = os.path.join('hud', 'app')
 
 
@@ -64,6 +65,9 @@ def options(ig, field):
         return [(w['code'], w['label']) for w in o.get('weather') or []]
     if field == 'time':
         return [(t['code'], t['label']) for t in o.get('times') or []]
+    if field == 'camera':
+        cams = o.get('cameras') or [{'code': 'any', 'label': _('Any')}, {'code': 'cockpit', 'label': _('Cockpit only')}]
+        return [(c['code'], c['label']) for c in cams]
     if field == 'lang':
         return [(c, LANG_NAMES.get(c, c.upper())) for c in LANGS]
     return []
@@ -165,7 +169,8 @@ def _browser(ig, cs):
         else:
             action = quiet(tab_id(TAB, 'join', x['id']), _('JOIN WITH CODE') if x.get('private') else _('JOIN'), va='c')
         lock = chip(_('PRIVATE'), bg=PANEL, fg=SOFT, ol=LINE2, pad=[8, 0, 0, 0], va='c') if x.get('private') else None
-        rows.append(box(row(what, flags(x.get('langs')), count, lock, sp(14), action, va='c'), bg=PANEL2, p=[16, 8, 16, 8],
+        cam = chip(_('COCKPIT'), bg=PANEL, fg=COLOUR, ol=LINE2, pad=[8, 0, 0, 0], va='c') if x.get('camera') == 'cockpit' else None
+        rows.append(box(row(what, flags(x.get('langs')), count, cam, lock, sp(14), action, va='c'), bg=PANEL2, p=[16, 8, 16, 8],
                         pad=[0, 6, 0, 0]))
     if not rows:
         rows = [txt(_('No lobbies yet: set one up, or ask a friend for their code.'), 17, 'medium', MUTED, pad=[0, 6, 0, 0])]
@@ -320,8 +325,11 @@ def click(ig, action, arg):
     elif action == 'priv':
         m['private'] = arg == 'private'
     elif action == 'create':
-        cs.create({'track': chosen(ig, 'stage'), 'car': chosen(ig, 'car'), 'weather': chosen(ig, 'weather'),
-                   'time': chosen(ig, 'time'), 'langs': list(chosen(ig, 'lang')), 'private': bool(m.get('private'))})
+        body = {'track': chosen(ig, 'stage'), 'car': chosen(ig, 'car'), 'weather': chosen(ig, 'weather'),
+                'time': chosen(ig, 'time'), 'langs': list(chosen(ig, 'lang')), 'private': bool(m.get('private'))}
+        if chosen(ig, 'camera') == 'cockpit':
+            body['camera'] = 'cockpit'
+        cs.create(body)
     elif action == 'join' and arg:
         x = next((l for l in cs.lobbies if str(l.get('id')) == str(arg)), None)
         if x and x.get('private'):

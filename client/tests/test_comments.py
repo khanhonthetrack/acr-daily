@@ -617,3 +617,50 @@ class Card(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class OpenToEveryone(unittest.TestCase):
+    """Comments other drivers can read (#119): a league stage's line, FOR EVERYONE once the event has closed, when its
+    organizer left it to each driver (commentsMode 'driver'); not on a daily's, nor when the organizer chose."""
+
+    def kit(self):
+        from acr_daily import ingamekit as k
+        return {'box': k.box, 'col': k.col, 'row': k.row, 'sp': k.sp, 'size': k.size, 'txt': k.txt, 'edit': k.edit,
+                'primary': k.primary, 'quiet': k.quiet, 'btn': k.btn,
+                'c': {n: 'FFFFFF' for n in ('WHITE', 'SOFT', 'PANEL', 'PANEL2', 'LINE2', 'ACC', 'BG', 'BAD')}}
+
+    def test_the_drivers_choice(self):
+        import json
+        from acr_daily import questionnaire
+        a = bare_app()
+        a.api.comment = mock.Mock(return_value={'comment': {}})
+        a.flush_leagues = mock.Mock()
+        a.offer_comment('event:12/0', 'Round 1 · SS1 · 4:10.705', 'league', 'SS1', mode='driver')
+        while a.quiz['tab'] != 'text':
+            questionnaire.next_step(a) if a.quiz['tab'] != 'question' else (questionnaire.pick(a, 0), questionnaire.next_step(a))
+        self.assertIn('quiz:open', json.dumps(questionnaire.panel(a, self.kit())))
+        questionnaire.text(a, 'Puncture at the split')
+        questionnaire.toggle_open(a)
+        with mock.patch('acr_daily.questionnaire.threading.Thread', **SYNC):
+            questionnaire.send(a, lambda fn, *x: fn(*x))
+        self.assertEqual(a.api.comment.call_args.kwargs, {'open_': True})
+        self.assertEqual(a.api.comment.call_args.args[:2], ('event:12/0', 'Puncture at the split'))
+
+    def test_not_when_the_organizer_chose_nor_on_a_daily(self):
+        import json
+        from acr_daily import questionnaire
+        for on, kind, mode in (('event:12/0', 'league', 'open'), ('event:12/0', 'league', 'private'), (DAY + '/1', 'daily', None)):
+            a = bare_app()
+            a.offer_comment(on, 'SS1', kind, 'SS1', mode=mode)
+            a.quiz['tab'] = 'text'
+            self.assertNotIn('quiz:open', json.dumps(questionnaire.panel(a, self.kit())), (on, mode))
+            questionnaire.toggle_open(a)
+            self.assertIsNone(a.quiz['open'])
+
+    def test_the_api_sends_it(self):
+        a = api_mod.Api.__new__(api_mod.Api)
+        with mock.patch.object(api_mod.Api, '_req', return_value={}) as req:
+            a.comment('event:3/0', None, open_=False)
+            req.assert_called_with('POST', '/api/comments', {'on': 'event:3/0', 'open': False}, auth=True)
+            a.comment(DAY + '/1', 'x', open_=True)
+            req.assert_called_with('POST', '/api/comments', {'on': DAY + '/1', 'text': 'x'}, auth=True)

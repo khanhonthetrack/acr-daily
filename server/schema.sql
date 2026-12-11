@@ -170,6 +170,10 @@ CREATE TABLE IF NOT EXISTS leagues (
                                       -- since 0043 (its old /join/<code> link opens its page)
   banner  INTEGER,                    -- when its banner was last set (ms; in the banner's address), NULL = none
   discord TEXT,                       -- a Discord webhook of the league's channel (the owner's; never sent back whole)
+  site_hook TEXT,                     -- a community website's address: the results POSTed there as JSON (0076, src/sitehooks.js)
+  site_hook_key TEXT,                 -- the key its deliveries are signed with (HMAC-SHA256), shown to the owner
+  comments TEXT,                      -- who reads its drivers' stage comments once an event closes (0077, src/comments.js):
+                                      -- NULL/'driver' each driver's choice, 'open' everyone, 'private' only whoever runs it
   created INTEGER NOT NULL,
   kind    TEXT NOT NULL DEFAULT 'league',  -- league (a championship); event: a rally's holder (its one event, 0033);
                                    -- h2h / cup: the hidden holder of a head-to-head's or a cup's events
@@ -255,6 +259,9 @@ CREATE TABLE IF NOT EXISTS league_events (
   posted_open    INTEGER,               -- when the league's Discord was told it opened, 24 hours were left, its results
   posted_24h     INTEGER,
   posted_results INTEGER,
+  hooked_results INTEGER,               -- when its results were sent to the league's website (0076), or given up on
+  cars           TEXT,                  -- JSON [car name]: the exact cars allowed, of its class(es) (0078); NULL: every one
+  one_table      INTEGER NOT NULL DEFAULT 0,   -- several classes, its results in one table, not split by class (0078)
   only_ids       TEXT,                  -- JSON [steamId, ...]: only they drive it (a 1v1); NULL: every member
   hide           TEXT                   -- JSON {weather, times, stages}: what is kept from drivers until it ends (0029); NULL: nothing
 );
@@ -752,6 +759,7 @@ CREATE TABLE IF NOT EXISTS comments (
   hidden   INTEGER NOT NULL DEFAULT 0,  -- taken down by the site's admin: shown to nobody but its driver
   q        TEXT,                        -- the questionnaire's question (src/questions.js id), NULL: none (0059)
   a        INTEGER,                     -- the answer picked: its index
+  open     INTEGER NOT NULL DEFAULT 0,  -- a league stage's: its driver let everyone read it once the event closes (0077)
   UNIQUE (target, steam_id)
 );
 CREATE INDEX IF NOT EXISTS comments_event ON comments (event_id);
@@ -1148,6 +1156,7 @@ CREATE TABLE IF NOT EXISTS casual_lobbies (
   weather TEXT NOT NULL,
   time    TEXT NOT NULL,
   langs   TEXT,                                  -- JSON list of language codes
+  camera  TEXT NOT NULL DEFAULT 'any',           -- any | cockpit
   state   TEXT NOT NULL DEFAULT 'open',          -- open | started | finished | closed
   created INTEGER NOT NULL,
   updated INTEGER NOT NULL,

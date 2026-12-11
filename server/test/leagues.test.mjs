@@ -90,6 +90,10 @@ test('an event the game can run: days, service parks, times', () => {
   assert.deepEqual(hc.rules, { penalty: 'realistic', respawn: false, damage: true, damageIntensity: 'realistic', wear: 'realistic',
     failures: 'realistic', hardcore: true, assists: 'off', startAssist: true });
   assert.equal(checkEvent(ev({ rules: { assists: 'maybe' } }), CAT, NOW).value.rules.assists, 'any');
+  // cockpit-only camera rule: omitted when 'any'/invalid, kept when 'cockpit'
+  assert.equal(checkEvent(ev({ rules: { camera: 'cockpit' } }), CAT, NOW).value.rules.camera, 'cockpit');
+  assert.equal(checkEvent(ev({ rules: { camera: 'any' } }), CAT, NOW).value.rules.camera, undefined);
+  assert.equal(checkEvent(ev({ rules: { camera: 'bumper' } }), CAT, NOW).value.rules.camera, undefined);
   // a day's first stage always has its service park; between stages only if asked
   const noSp = checkEvent(ev({ stages: ev().stages.map((s) => ({ ...s, service: false })) }), CAT, NOW).value;
   assert.deepEqual(noSp.stages.map((s) => s.service), [true, false, true]);

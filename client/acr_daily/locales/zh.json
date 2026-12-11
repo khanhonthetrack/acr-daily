@@ -2592,5 +2592,21 @@
  "SHOW HIDDEN (%d)": "显示已隐藏（%d）",
  "CANCELLED": "已取消",
  "About %d minutes, before the start: the game restarts to take them in, and DRIVE then only loads them.\n\nMake them now?": "大约 %d 分钟（在开始之前）：游戏会重启以载入它们，之后“出发”只需加载。\n\n现在生成吗？",
- "Your event": "你的赛事"
+ "Your event": "你的赛事",
+ "%s: P%d on SS%d · P%d in the class after it": "%s：P%d（SS%d）· 之后组别内 P%d",
+ "Whoever runs the event sees it, and everyone once it has closed.": "主办者可以看到，赛事结束后所有人都能看到。",
+ "FOR EVERYONE ONCE IT CLOSES": "结束后对所有人公开",
+ "Cockpit only: drive from an interior cockpit view with the ACR Daily mod running": "仅限驾驶舱：在 ACR Daily 模组运行时，使用车内驾驶舱视角驾驶",
+ "%s: not counted, cockpit camera required (%s). Use an interior cockpit view with the ACR Daily mod running.": "%s：不计成绩，必须使用驾驶舱视角（%s）。请在 ACR Daily 模组运行时使用车内驾驶舱视角。",
+ "COCKPIT CAMERA REQUIRED · WON'T COUNT": "必须使用驾驶舱视角 · 不计成绩",
+ "Camera": "视角",
+ "Any": "任意",
+ "Cockpit only": "仅限驾驶舱",
+ "cockpit camera": "驾驶舱视角",
+ "cockpit camera (mod required)": "驾驶舱视角（需要模组）",
+ "Dashboard": "仪表台",
+ "Cockpit": "驾驶舱",
+ "External": "车外",
+ "Mod off": "模组未运行",
+ "camera": "视角"
 }

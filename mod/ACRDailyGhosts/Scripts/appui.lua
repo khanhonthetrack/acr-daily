@@ -1455,6 +1455,8 @@ function M.tick(t)
     _G.ACRDAILY_COPILOT = alive and type(state.data) == "table" and state.data.copilot == 1 or nil
     -- an event without driving aids, its run on the start line: main.lua switches them off (force_aids_off)
     _G.ACRDAILY_AIDS_OFF = alive and type(state.data) == "table" and state.data.aidsOff == 1 or nil
+    -- an event locked to interior cockpit views (rules.camera == 'cockpit'): main.lua enforces + reports camera
+    _G.ACRDAILY_COCKPIT_ONLY = alive and type(state.data) == "table" and state.data.cockpitOnly == 1 or nil
     local own = alive and type(state.data) == "table" and tonumber(state.data.own)
     if own and own ~= own_used and LOADED >= own - 5 and LOADED - own < 300 and
             world_name and world_name:find("MainMenu", 1, true) then

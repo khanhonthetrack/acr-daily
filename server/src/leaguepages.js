@@ -658,7 +658,7 @@ export function leaguePage(id, env, meta = {}) {
     var sv=el('button','btn small',${tq('Save')});sv.style.marginTop='12px';sv.onclick=function(){var v=$('ep').value;
       api('/api/leagues/'+id+'/edit',{name:$('en').value,about:$('ea').value,public:v==='1',hidden:v==='h'})
       .then(function(){msg('sm',${tq('Saved.')},true);load()},function(e){msg('sm',e.message)})};c.appendChild(sv);add(c,el('div','msg'));c.lastChild.id='sm';
-    bannerBox(c,l);discordBox(c,l);
+    bannerBox(c,l);commentsBox(c,l);discordBox(c,l);siteHookBox(c,l);
     var dz=el('div','danger-zone');add(dz,el('h3',null,${tq('Delete the championship')}),el('p','note',${tq('Deletes its events, seasons and results for good.')}));
     var del=el('button','btn danger small',${tq('Delete championship')});del.style.marginTop='10px';del.onclick=function(){var t=prompt(F(${tq('Type the championship name to delete it: {0}')},l.name));if(t==null)return;
       api('/api/leagues/'+id+'/delete',{confirm:t}).then(function(){location.href='/rallies'},function(e){msg('dm',e.message)})};
@@ -861,7 +861,30 @@ const DISCORD_BOX_JS = () => `
     else{var inp=el('input');inp.type='text';inp.placeholder='https://discord.com/api/webhooks/…';inp.style.flex='1';inp.style.minWidth='240px';inp.style.width='auto';
       var cb=el('button','btn small',${tq('Connect')});cb.onclick=function(){cb.disabled=true;
         api(to,{webhook:inp.value}).then(after,function(e){cb.disabled=false;msg('dcm',e.message)})};add(r,inp,cb)}
-    c.appendChild(r);add(c,el('div','msg'));c.lastChild.id='dcm'}`;
+    c.appendChild(r);add(c,el('div','msg'));c.lastChild.id='dcm'}
+  // who reads its drivers' stage comments once an event has closed (src/comments.js, #119)
+  function commentsBox(c,l,to,after,mode){to=to||'/api/leagues/'+id+'/comments';after=after||load;add(c,el('h3',null,${tq("Drivers' comments")}));
+    var sel=el('select');[['driver',${tq('Each driver chooses when sending')}],['open',${tq('Everyone reads them all')}],['private',${tq('Only you and your admins')}]]
+      .forEach(function(o){var op=el('option',null,o[1]);op.value=o[0];sel.appendChild(op)});sel.value=mode||l.comments||'driver';
+    add(c,el('p','note',${tq('Who reads the comments drivers send after their stages, once an event has closed. Until then only they and you do.')}));
+    var r=el('div','row');sel.onchange=function(){api(to,{mode:sel.value}).then(function(){msg('cmm',${tq('Saved.')},true)},function(e){msg('cmm',e.message)})};
+    add(r,sel);c.appendChild(r);add(c,el('div','msg'));c.lastChild.id='cmm'}
+  // its results sent to the owner's own website (src/sitehooks.js): the address, the key its deliveries are signed with
+  function siteHookBox(c,l,to,after,note){to=to||'/api/leagues/'+id+'/sitehook';after=after||load;var h=l.siteHook||{};add(c,el('h3',null,${tq('Your website')}));
+    add(c,el('p','note',note||${tq('Sends each event\'s results, and the season\'s standings, to your site as JSON once it closes. Your site gets a POST signed with the key below.')}));
+    var dl=el('a',null,${tq('How it works')});dl.href='/developers#webhooks';add(c,dl);
+    var r=el('div','row'),inp=el('input');inp.type='text';inp.placeholder='https://';inp.style.flex='1';inp.style.minWidth='240px';inp.style.width='auto';
+    if(h.set)inp.value=h.url;var sb=el('button','btn small',h.set?${tq('Save')}:${tq('Connect')});
+    sb.onclick=function(){sb.disabled=true;api(to,{url:inp.value}).then(after,function(e){sb.disabled=false;msg('shm',e.message)})};add(r,inp,sb);
+    if(h.set){var tb=el('button','btn ghost small',${tq('Send a test')});tb.onclick=function(){tb.disabled=true;
+        api(to,{test:true}).then(function(){tb.disabled=false;msg('shm',${tq('Sent: your site answered.')},true)},function(e){tb.disabled=false;msg('shm',e.message)})};
+      var rm=el('button','btn ghost small',${tq('Disconnect')});rm.onclick=function(){if(!confirm(${tq('Stop sending results to your website?')}))return;
+        api(to,{remove:true}).then(after,function(e){msg('shm',e.message)})};add(r,tb,rm)}
+    c.appendChild(r);
+    if(h.set){var k=el('div','row');add(k,el('span','muted',${tq('Signing key')}),el('code',null,h.key));
+      var nk=el('button','btn ghost small',${tq('New key')});nk.onclick=function(){if(!confirm(${tq('Make a new key? Your site must use it from now on.')}))return;
+        api(to,{url:h.url,newKey:true}).then(after,function(e){msg('shm',e.message)})};k.appendChild(nk);c.appendChild(k)}
+    add(c,el('div','msg'));c.lastChild.id='shm'}`;
 
 // ------------------------------------------------------------------ teams (src/leagueteams.js, teamscore.js)
 // A season's team championship in words, in the page's language (the API's teamAbout is English)
@@ -1069,12 +1092,14 @@ export function eventPage(id, env, meta = {}) {
     add(k,la,' · '+(hk==='cup'?${tq('cup match')}:hk==='tcup'?${tq('team cup match')}:hk?'':(e.season?e.season.name:${tq('one-off')}))+(hk==='h2h'||hk==='th2h'||hk==='live'?'':' · ')+TD(e.rally)+' ')}
     k.appendChild(el('span','badge '+e.status,e.status==='open'?${tq('open')}:e.status==='upcoming'?${tq('upcoming')}:${tq('finished')}));
     $('facts').innerHTML='';
-    fact(e.car?${tq('Car')}:e.carClasses?${tq('Car classes')}:${tq('Car class')},e.car||(e.carClasses?F(${tq('{0} (pick a car of one)')},e.carClasses.join(', ')):F(${tq('{0} (pick one)')},e.carClass)));
+    if(e.pickedCars)fact(${tq('Cars')},F(${tq('{0} (pick one)')},e.pickedCars.join(', ')));
+    else fact(e.car?${tq('Car')}:e.carClasses?${tq('Car classes')}:${tq('Car class')},e.car||(e.carClasses?F(${tq('{0} (pick a car of one)')},e.carClasses.join(', ')):F(${tq('{0} (pick one)')},e.carClass)));
+    if(e.byClass===false)fact(${tq('Results')},${tq('one table for every class')});
     fact(${tq('Stages')},e.stages.length+' · '+P(${tqp('{0} day', '{0} days')},e.days)+' · '+km(e.lengthM));
     fact(e.status==='upcoming'?${tq('Opens')}:${tq('Opened')},when(e.opens));
     fact(e.status==='closed'?${tq('Closed')}:${tq('Closes')},when(e.closes)+(e.status==='open'?' ('+F(${tq('{0} left')},left(e.closes))+')':''));
     var r=$('rules');r.innerHTML='';var R=e.rules;
-    [R.damage?F(${tq('Damage {0}')},LEVEL[R.damageIntensity]):${tq('No damage')},F(${tq('Wear {0}')},LEVEL[R.wear]),F(${tq('Failures {0}')},LEVEL[R.failures]),R.respawn?${tq('Respawn on')}:${tq('No respawn')},F(${tq('Penalties {0}')},LEVEL[R.penalty]||R.penalty),${tq('Time stands still')}].concat(R.hardcore?[${tq('Hardcore Mode')}]:[]).concat(R.assists==='off'?[${tq('No driving aids')}]:[]).concat(R.retire?[F(${tq('DNF: slowest + {0} min')},R.retire)]:[]).concat(R.splits?[${tq('Live splits')}]:[]).forEach(function(x){r.appendChild(el('span','chip',x))});
+    [R.damage?F(${tq('Damage {0}')},LEVEL[R.damageIntensity]):${tq('No damage')},F(${tq('Wear {0}')},LEVEL[R.wear]),F(${tq('Failures {0}')},LEVEL[R.failures]),R.respawn?${tq('Respawn on')}:${tq('No respawn')},F(${tq('Penalties {0}')},LEVEL[R.penalty]||R.penalty),${tq('Time stands still')}].concat(R.hardcore?[${tq('Hardcore Mode')}]:[]).concat(R.assists==='off'?[${tq('No driving aids')}]:[]).concat(R.camera==='cockpit'?[${tq('Cockpit only')}]:[]).concat(R.retire?[F(${tq('DNF: slowest + {0} min')},R.retire)]:[]).concat(R.splits?[${tq('Live splits')}]:[]).forEach(function(x){r.appendChild(el('span','chip',x))});
     if(e.season&&e.season.power&&e.season.power.length)r.appendChild(el('span','chip',F(${tq('Power Stage: SS{0}')},e.stages.length)));
     if(e.hidden){var hn=hiddenNote(e.hidden);if(hn)r.appendChild(el('span','chip',${tq('Hidden until it ends')}));
       $('hidn').textContent=hn?hn+' '+(e.revealed?(e.me.staff&&!rk?${tq('You see the set-up: you run the championship.')}:${tq('You see the set-up: you made it, or have pressed DRIVE on it.')}):${tq('Drivers see the set-up when they press DRIVE in the app.')})+' '+revealWhen(e):'';
@@ -1092,6 +1117,9 @@ export function eventPage(id, env, meta = {}) {
     var dcb=$('rallydc');dcb.innerHTML='';
     if(rk&&e.league.discord){var dcc=el('div','card');discordBox(dcc,e.league,'/api/events/'+id+'/discord',load,
       ${tq('Posts to your Discord when the rally opens, a day before it closes, and the final standings. Paste a channel webhook (channel settings › Integrations › Webhooks). Keep it private.')});dcb.appendChild(dcc)}
+    if(rk&&e.league.siteHook){var cmc=el('div','card');cmc.style.marginTop='12px';commentsBox(cmc,e.league,'/api/events/'+id+'/comments',load,e.commentsMode);dcb.appendChild(cmc)}
+    if(rk&&e.league.siteHook){var shc=el('div','card');shc.style.marginTop='12px';siteHookBox(shc,e.league,'/api/events/'+id+'/sitehook',load,
+      ${tq('Sends the rally\'s final results to your site as JSON once it closes. Your site gets a POST signed with the key below.')});dcb.appendChild(shc)}
     if(e.locked)add(a,lockBadge(),el('span','muted',${tq('Private: enter its code to drive it and see the results.')}));
     if(!e.me.signedIn)a.appendChild(steamBtn());
     else if(hk){if(e.me.member)add(a,el('span','badge upcoming',${tq('your match')}))}
@@ -1160,10 +1188,12 @@ export function eventPage(id, env, meta = {}) {
         else if(s&&s.retired){add(td,ms(s.totalMs));td.className='r t muted';td.appendChild(el('small','pen',${tq('DNF')}));td.title=(s.reason?s.reason+' · ':'')+${tq('not driven: the slowest time on the stage + the retirement penalty')}}
         else if(s&&s.totalMs==null){add(td,'✓');td.title=${tq('driven (times hidden until the event ends)')}}
         else if(s){add(td,ms(s.totalMs));var bits=[];if(s.penaltyMs)bits.push(pen(s.penaltyMs));if(s.pos)bits.push('P'+s.pos);
+          if(s.clsPos&&!g&&r.cls)bits.push(r.cls+' P'+s.clsPos);   // (several classes: the place in its own, #119)
           if(bits.length)td.appendChild(el('small',s.penaltyMs?'pen':null,bits.join(' · ')));
           if(s.stewardMs)td.appendChild(el('small','st'+(s.stewardMs<0?' back':''),F(${tq('{0} stewards')},secs(s.stewardMs))));
           td.title=F(${tq('stage time {0}')},ms(s.timeMs))+(s.penaltyMs?' + '+F(${tq('{0} game penalty')},pen(s.penaltyMs)):'')+(s.stewardMs?' '+F(${tq('{0} from the stewards')},secs(s.stewardMs)):'')+
-            (s.pos?' · '+F(${tq('P{0} on the stage, P{1} overall after it')},s.pos,s.cumPos):'')+(s.cumGapMs?' · '+F(${tq('{0} behind the best after it')},gap(s.cumGapMs)):'')}return td});
+            (s.pos?' · '+F(${tq('P{0} on the stage, P{1} overall after it')},s.pos,s.cumPos):'')+
+            (s.clsPos&&r.cls?' · '+F(${tq('{0}: P{1} on the stage, P{2} in the class after it')},r.cls,s.clsPos,s.clsCumPos):'')+(s.cumGapMs?' · '+F(${tq('{0} behind the best after it')},gap(s.cumGapMs)):'')}return td});
       var tot=el('td','r tot');var gp=el('td','r muted');
       // (the Gap column: gaps only; why a DNF or a DSQ, a time still hidden or so far: under the total, a UI review)
       function why(x){if(x)tot.appendChild(el('small','why',x))}
@@ -1191,12 +1221,16 @@ export function eventPage(id, env, meta = {}) {
     for(var r=0;r<t.rows.length;r++){var cs=t.rows[r].querySelectorAll('.stk');for(var j=0;j<cs.length&&j<at.length;j++)cs[j].style.left=at[j]+'px'}}
   // the drivers' comments on their stages, sent from the app (src/comments.js): every one for whoever runs the event (a
   // league's owner and admins, a cup's maker), else the viewer's own
-  function comments(e){var box=$('comments');box.innerHTML='';var C=e.comments||[],all=e.me.readsComments;if(!C.length&&!all)return;
-    add(box,el('h2',null,all?${tq("Drivers' comments")}:${tq('Your comments')}));
-    box.appendChild(el('p','note',all?${tq('Sent from the app after their stages, for whoever runs the event: the other drivers do not see them.')}:${tq('Only you and whoever runs the event see them.')}));
+  // (#119: and, once it has closed, those open to everyone: each driver's choice, or the organizer's, e.commentsMode)
+  function comments(e){var box=$('comments');box.innerHTML='';var C=e.comments||[],all=e.me.readsComments,md=e.commentsMode||'driver';if(!C.length&&!all)return;
+    var mine=e.me.signedIn&&C.every(function(c){return e.me.entry&&c.steamId===e.me.entry.steamId});
+    add(box,el('h2',null,all||!mine?${tq("Drivers' comments")}:${tq('Your comments')}));
+    box.appendChild(el('p','note',md==='open'?${tq('Sent from the app after their stages. Everyone reads them once the event has closed.')}:
+      md==='driver'?${tq('Sent from the app after their stages. Whoever runs the event reads them; the ones their drivers opened are shown to everyone once it has closed.')}:
+      all?${tq('Sent from the app after their stages, for whoever runs the event: the other drivers do not see them.')}:${tq('Only you and whoever runs the event see them.')}));
     if(!C.length){box.appendChild(el('div','empty',${tq('No comments yet.')}));return}
     C.forEach(function(c){var it=el('div','decision'),d=el('div'),q=el('div','cmt','“'+c.text+'”');q.style.maxWidth='none';
-      add(d,el('b',null,'SS'+(c.no+1)),' '+c.name,q,el('div','muted',when(c.updated)+(c.hidden?' · '+${tq('taken down by ACR Daily')}:'')));
+      add(d,el('b',null,'SS'+(c.no+1)),' '+c.name,q,el('div','muted',when(c.updated)+(c.open&&md==='driver'?' · '+${tq('for everyone')}:'')+(c.hidden?' · '+${tq('taken down by ACR Daily')}:'')));
       it.appendChild(d);box.appendChild(it)})}
   // the stewards' decisions, for everyone; the owner and admins add and take them back
   function stewards(e){var box=$('stewards');box.innerHTML='';var D=e.decisions||[];if(!D.length&&!e.me.staff)return;
@@ -1294,7 +1328,8 @@ export const BUILDER_JS = () => `
 function pad(n){return String(n).padStart(2,'0')}
 function localInput(t){var d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())}
 function opt(sel,v,t,cur){var o=el('option',null,t);o.value=v;if(v===cur)o.selected=true;sel.appendChild(o)}
-function builderFrom(S,x){S.rally=x.rally;S.carMode=x.car?'car':x.carClasses?'classes':'class';S.car=x.car||'';
+function builderFrom(S,x){S.rally=x.rally;S.carMode=x.car?'car':x.pickedCars?'cars':x.carClasses?'classes':'class';S.car=x.car||'';
+  S.cars=(x.pickedCars||[]).slice();S.byClass=x.byClass!==false;
   S.carClass=x.carClasses?x.carClasses[0]:x.carClass||'';S.carClasses=(x.carClasses||[]).slice();S.rules=x.rules;
   S.days=[];x.stages.forEach(function(s){while(S.days.length<s.day)S.days.push([]);S.days[s.day-1].push({track:s.track,time:s.time,weather:s.weather,turnsTo:s.turnsTo||null,service:s.service})});
   // (what it hides, as its maker set it: a copy came up with all three ticked whatever the source hid, Timo 21 Nov 2026)
@@ -1322,7 +1357,8 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
   if(!S.rally)S.rally='Wales';if(!S.carMode)S.carMode='car';
   if(!S.rules)S.rules=Object.assign({},CAT.rules.defaults);
   if(!S.car)S.car=CAT.cars[0].name;if(!S.carClass)S.carClass=CAT.classes[0].cls;if(!S.carClasses)S.carClasses=[];
-  if(S.carMode==='classes'&&!o.multi)S.carMode='class';
+  if(!S.cars)S.cars=[];if(S.byClass==null)S.byClass=true;
+  if((S.carMode==='classes'||S.carMode==='cars')&&!o.multi)S.carMode='class';
   if(!S.hide)S.hide={weather:true,times:true,stages:true};   // (src/hidden.js: the default for every new event)
   if(!S.days||!S.days.some(function(d){return d.length})){S.days=[[]];fresh()}
   function draw(){var b=box;b.innerHTML='';
@@ -1348,18 +1384,31 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
     if(!limited){
       var cm=el('label');cm.innerHTML='<span>${ts('Car')}</span>';b.appendChild(cm);
       var rd=el('div','radio');rd.innerHTML='<label><input type="radio" name="cm" value="car"><span>${ts('One car for everyone')}</span></label><label><input type="radio" name="cm" value="class"><span>${ts('A class: each driver picks a car of it')}</span></label>'+
-        (o.multi?'<label><input type="radio" name="cm" value="classes"><span>${ts('Several classes: each has its own results')}</span></label>':'');b.appendChild(rd);
+        (o.multi?'<label><input type="radio" name="cm" value="classes"><span>${ts('Several classes')}</span></label>'+
+          '<label><input type="radio" name="cm" value="cars"><span>${ts('Pick the cars one by one')}</span></label>':'');b.appendChild(rd);
       [].forEach.call(document.querySelectorAll('input[name=cm]'),function(x){x.checked=x.value===S.carMode;x.onchange=function(){S.carMode=this.value;draw()}});
       var carsOf=function(k){return CAT.cars.filter(function(c){return c.cls===k}).map(function(c){return c.name}).join(', ')};
       if(S.carMode==='classes'){var ck=el('div','classes');b.appendChild(ck);
         CAT.classes.forEach(function(k){var l=el('label','sp'),cb=el('input');cb.type='checkbox';cb.checked=S.carClasses.indexOf(k.cls)>=0;
           cb.onchange=function(){S.carClasses=CAT.classes.map(function(x){return x.cls}).filter(function(c){return c===k.cls?cb.checked:S.carClasses.indexOf(c)>=0})};
-          add(l,cb,el('b',null,k.cls),' ('+k.group+'): '+carsOf(k.cls));ck.appendChild(l)})}
+          add(l,cb,el('b',null,k.cls),' ('+k.group+'): '+carsOf(k.cls));ck.appendChild(l)});byClassBox(b)}
+      // (#119: "RWD without the Audi": the exact cars, by class; their classes follow from them)
+      else if(S.carMode==='cars'){var cl=el('div','classes');b.appendChild(cl);
+        CAT.classes.forEach(function(k){var cs2=CAT.cars.filter(function(c){return c.cls===k.cls});if(!cs2.length)return;
+          var hd=el('div');hd.style.marginTop='6px';add(hd,el('b',null,k.cls),' ('+k.group+')');cl.appendChild(hd);
+          cs2.forEach(function(c){var l=el('label','sp'),cb=el('input');cb.type='checkbox';cb.checked=S.cars.indexOf(c.name)>=0;
+            cb.onchange=function(){S.cars=CAT.cars.map(function(x){return x.name}).filter(function(n){return n===c.name?cb.checked:S.cars.indexOf(n)>=0});draw()};
+            add(l,cb,c.name);cl.appendChild(l)})});
+        var many=CAT.classes.filter(function(k){return CAT.cars.some(function(c){return c.cls===k.cls&&S.cars.indexOf(c.name)>=0})}).length>1;
+        if(many)byClassBox(b)}
       else{var cs=el('select');cs.style.marginTop='8px';b.appendChild(cs);
         if(S.carMode==='car'){CAT.cars.forEach(function(c){opt(cs,c.name,c.name+' · '+c.cls,S.car)});cs.onchange=function(){S.car=this.value}}
         else{CAT.classes.forEach(function(k){opt(cs,k.cls,k.cls+' ('+k.group+'): '+carsOf(k.cls),S.carClass)});cs.onchange=function(){S.carClass=this.value}}}
       rules(b);hiding(b);days(b)}
     if(o.after)o.after(b);summary()}
+  // several classes: their results split by class, or all in one table (#119)
+  function byClassBox(b){var l=el('label','sp'),cb=el('input');cb.type='checkbox';cb.checked=S.byClass!==false;l.style.marginTop='8px';
+    cb.onchange=function(){S.byClass=this.checked};add(l,cb,${tq('Results split by class (each class its own places), as well as overall')});b.appendChild(l)}
   // what the drivers don't see until it ends (src/hidden.js), so nobody practises it beforehand
   function hiding(b,showOnly){add(b,el('h3',null,${tq('Hidden until it ends')}));
     add(b,el('p','note',${tq('Kept from the drivers so nobody practises it beforehand. Each driver sees the set-up when they press DRIVE in the app; you see everything.')}));
@@ -1370,7 +1419,7 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
       add(l,cb,x[1]);g.appendChild(l)});
     if(S.rules&&S.rules.splits)add(b,el('p','note',${tq('Live splits are on, so stage times are not hidden.')}));
     b.appendChild(g)}
-  function sel(label,key,values,names){var l=el('label');add(l,el('span',null,label));var s=el('select');values.forEach(function(v,i){opt(s,v,names?names[i]:LEVELS[v]||v,String(S.rules[key]))});
+  function sel(label,key,values,names){var l=el('label');add(l,el('span',null,label));var s=el('select');var cur=S.rules[key]!=null?String(S.rules[key]):String(values[0]);values.forEach(function(v,i){opt(s,v,names?names[i]:LEVELS[v]||v,cur)});
     s.onchange=function(){S.rules[key]=this.value==='true'?true:this.value==='false'?false:this.value;draw()};l.appendChild(s);return l}
   function rules(b){add(b,el('h3',null,${tq('Settings')}));var g=el('div','twocol');
     g.appendChild(sel(${tq("Hardcore Mode (the game's own)")},'hardcore',['false','true'],[${tq('Off')},${tq('On: damage, wear, failures and penalties at Realistic')}]));
@@ -1381,6 +1430,7 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
     g.appendChild(sel(${tq('Manual respawn')},'respawn',['true','false'],[${tq('On')},${tq('Off (stuck = retire)')}]));
     if(!S.rules.hardcore)g.appendChild(sel(${tq('Penalties (cuts, respawns, jump starts...)')},'penalty',CAT.rules.penalty));
     g.appendChild(sel(${tq('Driving aids')},'assists',CAT.rules.assists||['any','off'],[${tq("Each driver's choice")},${tq('Off: no ABS or traction control (starting handbrake assist allowed)')}]));
+    g.appendChild(sel(${tq('Camera')},'camera',CAT.rules.camera||['any','cockpit'],[${tq("Each driver's choice")},${tq('Cockpit only (interior views only)')}]));
     // live splits on the stages, as the dailies' (off unless the admins turn it on: the user, 28 Nov 2026); they show the
     // others' times, so the stage times are not hidden then (src/leagues.js checkEvent)
     g.appendChild(sel(${tq('Live splits')},'splits',['false','true'],[${tq('Off')},${tq('On: each driver sees where they stand at every split')}]));
@@ -1452,7 +1502,8 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
   function summary(){var s=$('sum');if(!s||limited)return;var st=flat(),m=0;st.forEach(function(x){var g=stageOf(x.track);if(g)m+=g.lengthM});
     s.textContent=F(${tq('{0} · {1} · {2} of stages (limits: {3} stages, {4} days)')},P(${tqp('{0} stage', '{0} stages')},st.length),P(${tqp('{0} day', '{0} days')},S.days.length),km(m),CAT.limits.stages,CAT.limits.days)}
   function body(){var b={rally:S.rally,rules:S.rules,stages:flat(),hide:S.hide};if(o.name!==false)b.name=S.name;if(o.window){b.opens=S.opens;b.closes=S.closes}
-    if(S.carMode==='car')b.car=S.car;else if(S.carMode==='classes')b.carClasses=S.carClasses;else b.carClass=S.carClass;return b}
+    if(S.carMode==='car')b.car=S.car;else if(S.carMode==='cars')b.cars=S.cars;else if(S.carMode==='classes')b.carClasses=S.carClasses;else b.carClass=S.carClass;
+    if(S.carMode==='cars'||S.carMode==='classes')b.byClass=S.byClass!==false;return b}
   // an event from a sheet (src/eventsheet.js: the body of an imported event) put in the form; the page sets its name and dates
   function load(x){builderFrom(S,x);var f0=S.days.reduce(function(a,d){return a.concat(d)},[])[0];
     S.rally=(f0&&placeOf(f0.track)||{}).name||S.rally;S.touched=true;draw()}

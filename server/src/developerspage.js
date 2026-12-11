@@ -83,6 +83,19 @@ export function developersPage(env) {
   .then(r =&gt; r.json())
   .then(e =&gt; e.results.forEach(r =&gt; console.log(r.rank, r.name, r.totalMs)));</pre>
 
+  <h2 id="webhooks">${esc(t('Webhooks'))}</h2>
+  <p class="note">${esc(t("A championship's owner, or a rally's maker, can give their own site's address (its settings, Your website). Once each event closes, the server sends its results there: a POST with JSON, the event as {0} gives it and, for a championship's round, its season's standings as {1} give them."))
+    .replace('{0}', code('/api/v1/events/{id}')).replace('{1}', code('/api/v1/championships/{id}/standings'))}</p>
+  <pre>POST https://your.site/acr
+X-ACR-Event: event.results
+X-ACR-Delivery: event-43
+X-ACR-Signature: sha256=&lt;hex&gt;
+
+{"type": "event.results", "delivery": "event-43", "sent": "…", "event": {…}, "championship": {"id": "…", "name": "…", "season": {…}}}</pre>
+  <p class="note">${esc(t('Check the signature: HMAC-SHA256 of the body with your key, in hex. Answer with any 2xx within 10 seconds. Any other answer is tried again every 5 minutes for a day, with the same delivery id. 410 Gone disconnects the address.'))}</p>
+  <pre>// Node
+const ok = 'sha256=' + crypto.createHmac('sha256', KEY).update(rawBody).digest('hex') === req.headers['x-acr-signature'];</pre>
+
   <h2>${esc(t('What it shows'))}</h2>
   <p class="note">${t("Exactly what the website shows anyone. A private rally's results need its invite code: {0} (on the event, its live timing and its map, and on its embeds). An event that hides its weather, stages or times keeps them hidden until it closes, for everyone.", code('?code=XXXX-XXXX'))}</p>
 

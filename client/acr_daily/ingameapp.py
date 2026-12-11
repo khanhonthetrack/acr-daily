@@ -584,6 +584,8 @@ class InGameApp:
                 questionnaire.later(self.app)
             elif what == 'tab':                   # (the post-race interview's tabs: question / voice / text)
                 questionnaire.tab(self.app, n)
+            elif what == 'open':                  # (a league stage's line: for everyone too, once it closes)
+                questionnaire.toggle_open(self.app)
             elif what in ('rec', 'play', 'redo'):  # (its voice message: record / stop, listen as team radio, again)
                 questionnaire.voice(self.app, what)
             elif what == 'hot':                   # (the comment key over the stage: appui.lua, questionnaire.hotkey)
@@ -864,12 +866,20 @@ class InGameApp:
                 'quiz': self._quiz_state(),        # (the interview over the stage: its TYPE opens that box for it)
                 # (an event without driving aids, its run on the start line: the mod switches them off, main.lua)
                 'aidsOff': 1 if self._aids_off() else 0,
+                # (an event locked to interior cockpit views: main.lua hooks CycleCamera + enforces cockpit views)
+                'cockpitOnly': 1 if self._cockpit_only() else 0,
                 # (the game started by the app with its set-up in the save: its stages count, appui.lua's own)
                 'own': int(saveslot.SET_UP_AT) if saveslot.SET_UP_AT else None}
 
     def _aids_off(self):
         try:
             return bool(self.app.aids_to_force())
+        except Exception:
+            return False
+
+    def _cockpit_only(self):
+        try:
+            return bool(self.app.cockpit_required())
         except Exception:
             return False
 

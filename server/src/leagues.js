@@ -73,6 +73,9 @@ export const PENALTIES = ['light', 'realistic'];
 // in the game (its game mod reads them) on the start line, and any change during a stage is a DNF (client app.py
 // settings_changed / _watch_run, 0.1.5.52 on)
 export const ASSISTS = ['any', 'off'];
+// camera view: each driver's choice, or cockpit only (the two interior views: dashboard / with wheel). Enforced by the
+// game mod (CycleCamera hook + periodic guard) and verified by the app on the start line and during the stage.
+export const CAMERAS = ['any', 'cockpit'];
 // hardcore: the game's Hardcore Mode (it locks damage, wear, failures and penalties at realistic: checkEvent too)
 export const DEFAULT_RULES = { penalty: 'light', respawn: true, damage: true, damageIntensity: 'light', wear: 'light',
   failures: 'off', hardcore: false, assists: 'any' };
@@ -142,7 +145,7 @@ export function catalog(routes) {
     // the stages ACR Remixer can cut up for an event (src/remixstages.js: a seed makes a new stage of one; m: lengths)
     remixLevels: HC_LEVELS.map((l) => ({ level: l.level, rally: l.rally, name: l.name, min: l.min, max: l.max })),
     weathers: Object.entries(WEATHER).map(([id, w]) => ({ id, label: w.label, game: w.game })),
-    rules: { penalty: PENALTIES, levels: LEVELS, assists: ASSISTS, defaults: DEFAULT_RULES },
+    rules: { penalty: PENALTIES, levels: LEVELS, assists: ASSISTS, camera: CAMERAS, defaults: DEFAULT_RULES },
     points: { presets: POINTS_PRESETS, power: POWER_PRESET, defaults: DEFAULT_SEASON },
     limits: LIMITS,
   };
@@ -167,6 +170,14 @@ const toMin = (t) => {
 
 /** An event's classes (a row of league_events): several for a multi-class event, one, or none (one car). */
 export const eventClasses = (ev) => (ev.car_classes ? JSON.parse(ev.car_classes) : ev.car_class ? [ev.car_class] : []);
+/** An event's exact cars (#119: "RWD without the Audi"): [names] when its maker picked them, else null (every car of
+ *  its class or classes). */
+export const eventCars = (ev) => (ev.cars ? (Array.isArray(ev.cars) ? ev.cars : JSON.parse(ev.cars)) : null);
+/** The classes its results are split by: its classes, unless its maker put everyone in one table (one_table). */
+export const standingClasses = (ev) => (ev.one_table ? [] : eventClasses(ev));
+/** May car c (cars.js) enter event ev? */
+export const carFits = (ev, c) => !!c && (ev.car ? c.name === ev.car
+  : eventClasses(ev).includes(c.cls) && (!eventCars(ev) || eventCars(ev).includes(c.name)));
 
 /** A league's divisions as typed ("PRO, AM" or a list): [] for none. -> {value} or {error}. */
 export function checkDivisions(v) {
@@ -177,7 +188,7 @@ export function checkDivisions(v) {
   return { value: list };
 }
 
-/** An event from the builder: b = {name, rally, car | carClass | carClasses, rules, stages: [{track, day (1..), service, weather,
+/** An event from the builder: b = {name, rally, car | cars | carClass | carClasses, byClass, rules, stages: [{track, day (1..), service, weather,
  *  time 'HH:MM'}], opens, closes (ms)}. cat: catalog(). -> {value: row fields} or {error}. The stages must make a
  *  calendar the game takes: days in order from day 1, each day opening with a service park (set here), a later start
  *  time for each stage of a day. They may come from several locations (the user, 24 Nov 2026): the app gives the game
@@ -197,12 +208,21 @@ export function checkEvent(b, cat, now = Date.now()) {
   const rally = cat.rallies.find((r) => r.name === b.rally) ||
     cat.rallies.find((r) => stagesOf(r).some((x) => x.track === (list0[0] && list0[0].track)));
   if (!rally) return { error: 'pick a location' };
-  let car = null, carClass = null, carClasses = null;
+  let car = null, carClass = null, carClasses = null, cars = null;
   const several = Array.isArray(b.carClasses) ? [...new Set(b.carClasses.map(String))] : [];
   if (b.car) {
     const c = carByName(b.car);
     if (!c) return { error: 'unknown car' };
     car = c.name;
+  } else if (Array.isArray(b.cars) && b.cars.length) {  // exact cars (#119): their classes follow from them
+    const picked = [...new Set(b.cars.map(String))].map(carByName);
+    if (picked.some((c) => !c)) return { error: 'unknown car' };
+    if (picked.length === 1) return checkEvent({ ...b, cars: undefined, car: picked[0].name }, cat, now);
+    const names = new Set(picked.map((c) => c.name));
+    cars = CARS.filter((c) => names.has(c.name)).map((c) => c.name);    // (in the catalog's order)
+    const cls = cat.classes.map((x) => x.cls).filter((k) => picked.some((c) => c.cls === k));
+    if (cls.length < new Set(picked.map((c) => c.cls)).size) return { error: 'unknown car class' };
+    if (cls.length > 1) carClasses = cls; else carClass = cls[0];
   } else if (several.length > 1) {                     // several classes, each with its own standings (in the catalog's order)
     if (several.length > LIMITS.classes) return { error: `at most ${LIMITS.classes} car classes` };
     if (!several.every((k) => cat.classes.some((x) => x.cls === k))) return { error: 'unknown car class' };
@@ -230,6 +250,7 @@ export function checkEvent(b, cat, now = Date.now()) {
   // live splits on its stages (the app's, as the dailies'): off unless the admins turn them on (the user, 28 Nov 2026).
   // They show the others' times, so the stage times are not hidden then (the hide below)
   if (r.splits === true || r.splits === 1 || r.splits === 'true') rules.splits = true;
+
   // real-world weather (Ballaround, 3 Dec 2026): a place anywhere, its real weather on each stage's day and start time
   // (src/realweather.js, looked up before it opens; the stages' own weather until then). Edited: looked up again
   if (r.realWeather) {
@@ -237,6 +258,9 @@ export function checkEvent(b, cat, now = Date.now()) {
     if (!place) return { error: 'pick the place for the real weather' };
     rules.realWeather = place;
   }
+
+  if (r.camera === 'cockpit') rules.camera = 'cockpit';
+
   if (rules.damage && rules.damageIntensity === 'off') rules.damageIntensity = 'light';
   if (rules.hardcore) {          // what the game itself locks them at (and writes into its save) in Hardcore Mode
     Object.assign(rules, { damage: true, damageIntensity: 'realistic', wear: 'realistic', failures: 'realistic',
@@ -283,7 +307,7 @@ export function checkEvent(b, cat, now = Date.now()) {
   if (closes - opens > LIMITS.windowDays * 86400000) return { error: `an event is open for at most ${LIMITS.windowDays} days` };
   if (closes < now + 3600000) return { error: 'the event must stay open for at least another hour' };
   return { value: { name, rally: placesOf(stages, cat).join(PLACES_SEP), car, car_class: carClass, car_classes: carClasses,
-    rules, stages, opens, closes, hide: checkHide(rules.splits ? { ...(b.hide || {}), times: false } : b.hide) } };
+    cars, one_table: carClasses && b.byClass === false ? 1 : 0, rules, stages, opens, closes, hide: checkHide(rules.splits ? { ...(b.hide || {}), times: false } : b.hide) } };
 }
 
 /** What of an event is kept from its drivers until it ends (src/hidden.js): b.hide = {weather, times, stages} (each
@@ -464,8 +488,26 @@ export function eventStandings(ev, entries, times, now = Date.now(), penalties =
     x.rank = p && p.totalMs === x.totalMs && p.driven === x.driven && !!p.classified === !!x.classified ? p.rank : i + 1;
   });
   fin.forEach((r) => { r.gapMs = r.totalMs - fin[0].totalMs; });
+  // several classes: each stage's places within each class too, on the stage (clsPos) and over the rally so far
+  // (clsCumPos), for the end of a stage (issue #119, giogas_02: "class standings at each stage's end")
+  if (standingClasses(ev).length > 1) {
+    const clsOf = new Map(rows.map((r) => [r.steamId, r.cls || '']));
+    stages.forEach((on, k) => {
+      const byCls = new Map();
+      for (const x of on) { const c = clsOf.get(x.steamId) || ''; byCls.set(c, [...(byCls.get(c) || []), x]); }
+      for (const list of byCls.values()) {
+        const st = [...list].sort((a, b) => a.totalMs - b.totalMs);
+        rankBy(st, 'totalMs', 'clsPos');
+        rankBy([...list].sort((a, b) => a.cumMs - b.cumMs), 'cumMs', 'clsCumPos');
+      }
+      for (const r of rows) {
+        const cell = r.stages[k], x = on.find((y) => y.steamId === r.steamId);
+        if (cell && x && !cell.retired && !cell.cancelled) Object.assign(cell, { clsPos: x.clsPos, clsCumPos: x.clsCumPos });
+      }
+    });
+  }
   // several classes (a multi-class event, a CUSTOM one too: the user, 4 Dec 2026): each class's own place and gap
-  if (eventClasses(ev).length > 1) {
+  if (standingClasses(ev).length > 1) {
     const byCls = new Map();
     for (const r of fin) {
       const k = r.cls || '';
