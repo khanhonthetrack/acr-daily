@@ -831,7 +831,7 @@ export async function adminReplays(env, now) {
 /** The names the game gives each stage in its players' languages, as their apps reported them, with the stage's own:
  *  {"Grèce Elatia inversé": "Greece Elatia Reverse", "希腊 埃拉蒂亚反向": "Greece Elatia Reverse", ...}. Learned from the
  *  replays' heads (the game's name) and their daily or event (the stage's). The live relay keys its rooms by it, so one
- *  stage driven in two languages is one room (11 Dec 2026). A game name seen on two stages is left out. */
+ *  stage driven in two languages is one room (11 Dec 2026). A game name seen on two stages, or that is a stage's own, is left out. */
 export async function stageNames(env) {
   const seen = new Map();                     // game name -> Set of stage names
   const add = (game, stage) => {
@@ -857,7 +857,10 @@ export async function stageNames(env) {
     }
     add(r.game, stagesOf.get(m[1])[Number(m[2])]?.track);
   }
+  // (nor a game name that is a stage's own: the game says 'Alsace Forêt' for Forêt de Munster too, 11 Dec 2026)
+  const { results: own } = await env.DB.prepare('SELECT track FROM routes').all();
+  const stage = new Set(own.map((r) => r.track));
   const names = {};
-  for (const [game, stages] of seen) if (stages.size === 1) names[game] = [...stages][0];
+  for (const [game, stages] of seen) if (stages.size === 1 && !stage.has(game)) names[game] = [...stages][0];
   return names;
 }
