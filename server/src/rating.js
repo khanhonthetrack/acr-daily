@@ -266,7 +266,9 @@ export async function dailySplits(env, date, slot) {
   return { date, slot, track: first.track || null, car: first.car || null, rated: !!dn.rated, drivers: res.results.length,
     split: !!dn.splits, splits: [...groups].sort((a, b) => a[0] - b[0]).map(([k, rows]) => ({
       split: k || null,
-      sof: dn.rated ? strengthOf(rows.map((x) => (x.locked_rating != null ? x.locked_rating : x.rating_before))) : null,
+      // (a daily rated before 0074 kept no ratings: no strength rather than a made-up one)
+      sof: dn.rated && rows.some((x) => x.locked_rating != null || x.rating_before != null)
+        ? strengthOf(rows.map((x) => (x.locked_rating != null ? x.locked_rating : x.rating_before))) : null,
       drivers: rows.length,
       rows: rows.map((x) => ({ steamId: x.steam_id, name: x.name, avatar: x.avatar || null, country: x.country || null,
         team: x.tag ? { id: x.team_id, tag: x.tag, color: x.tag_color, tagFmt: x.tag_fmt || null } : null,

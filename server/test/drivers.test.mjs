@@ -459,6 +459,8 @@ test('a split daily: each split rated as its own race, by the rating the day beg
   const old = await dailySplits(env, '2026-12-11', 1);
   assert.equal(old.split, false);
   assert.equal(old.splits.length, 1);
+  db.exec("UPDATE daily_results SET rating_before = NULL WHERE date = '2026-12-11'");   // (rated before 0074: no ratings kept)
+  assert.equal((await dailySplits(env, '2026-12-11', 1)).splits[0].sof, null);
 });
 
 test('/api/splits: the last daily rated by default, before and after, a daily not taken: 404', async () => {
