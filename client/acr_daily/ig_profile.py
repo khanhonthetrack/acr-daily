@@ -161,7 +161,7 @@ def part_profile(ig, d):
     left = col(panel(_('Driver'), who(ig, d)),
                panel(_('Driver rating'), rating(d), pad=[0, 16, 0, 0]),
                leagues(d))
-    right = col(panel(_('Licence'), licence(ig, d)),
+    right = col(panel(_('Licence (beta)'), licence(ig, d)),
                 panel(_('Career'), career_grid(d), pad=[0, 16, 0, 0]),
                 panel(_('Last dailies'), last_dailies(d), pad=[0, 16, 0, 0]),
                 ranked(d))

@@ -40,6 +40,7 @@ const CSS = `<style>
 .lhero .txt,.lhero .cardw{position:relative}
 .lhero .kick{font:700 15px/1 'Barlow Condensed',sans-serif;letter-spacing:.24em;color:#FF4655;text-transform:uppercase}
 .lhero h1{margin:8px 0 0;font:700 84px/.9 'Barlow Condensed',sans-serif;letter-spacing:.01em;text-transform:uppercase}
+.lhero h1 i.beta{display:inline-block;vertical-align:middle;margin-left:16px;padding:5px 10px 4px;background:#fff;color:#000;font:700 18px/1 'Barlow Condensed',sans-serif;letter-spacing:.2em;font-style:normal}
 .lhero h1 span{display:block;font-size:22px;letter-spacing:.32em;color:#a1a1aa;margin-top:10px;font-weight:600}
 .lhero p{max-width:560px;color:#d4d4d8;font-size:16px;line-height:1.55;margin:16px 0 0}
 .lhero .cite{margin-top:16px;font-size:12px;color:#85858e}.lhero .cite a{color:#a1a1aa}
@@ -145,10 +146,11 @@ const HERO_ROAD = 'R5 L4 into R3 tightens 60 crest L5 R2 60 L1 long 100 R4 opens
 
 export function licencesPage(env) {
   return shell(t('Licences') + ' · ' + t('Career') + ' · ACR Daily', `${CSS}
-  <div class="car"><nav class="csub"><a href="/career">${t('Career')}</a><a class="on" href="/career/licences">${t('Licences')}</a></nav><div class="lhero"><div class="bg"></div><div class="road">${mapSvg(HERO_ROAD, 760, 330, { faint: true, stroke: 9 })}</div>
-    <div class="txt"><div class="kick">${t('Career')}</div><h1>${t('Licences')}<span>${t('Rookie to World')}</span></h1>
+  <div class="car"><nav class="csub"><a href="/career">${t('Career')}</a><a class="on" href="/career/licences">${t('Licences')} (${t('beta')})</a></nav><div class="lhero"><div class="bg"></div><div class="road">${mapSvg(HERO_ROAD, 760, 330, { faint: true, stroke: 9 })}</div>
+    <div class="txt"><div class="kick">${t('Career')}</div><h1>${t('Licences')}<i class="beta">${t('Beta')}</i><span>${t('Rookie to World')}</span></h1>
     <p>${t('Learn rallying one skill at a time. Each licence is a set of short stages, each with its own car and conditions and one thing to learn. A medal on every test, bronze or better, earns the licence and opens the next one; gold on every test, the gold licence.')}</p>
     <div class="steps"><div><b>5</b>${t('Licences')}</div><div><b>75</b>${t('Tests')}</div><div><b>5</b>${t('Countries')}</div><div><b>${t('A medal')}</b>${t('to pass')}</div></div>
+    <p style="font-size:14px;color:#a1a1aa"><b style="color:#fff">${t('Beta:')}</b> ${t('the tests, their stages and the medal times may still change.')}</p>
     <p style="font-size:14px;color:#a1a1aa">${t('Driven in the app: CAREER › LICENCES. Each stage is made on your PC by ACR Remixer from the road written as pace notes.')}</p>
     <div class="cite">${t('Stages by')} <a href="https://github.com/vale981/acr-remixer" rel="noopener" target="_blank">ACR Remixer</a> (hiro98 &amp; contributors, GPL-3.0-or-later)</div></div>
     <div class="cardw" id="card"></div></div>

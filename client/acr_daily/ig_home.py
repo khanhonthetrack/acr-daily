@@ -75,7 +75,7 @@ def spec(ig, key):
             held = None
         info = [(_('Your licence: %s') % str(held.get('name') or '').upper(), 'info')] if isinstance(held, dict) else []
         return {'title': _('CAREER'), 'photo': 'remix', 'badge': None,
-                'lines': [(_('Licences · Road to Pro coming soon'), 'sub')] + info}
+                'lines': [(_('Licences (beta) · Road to Pro coming soon'), 'sub')] + info}
     if key == 'copilot':                         # CODRIVER (ig_copilot.py: EVENTS' third sub-tab; a driver and his co-driver)
         # (no stage named: CODRIVER's is a "?" until driven)
         return {'title': _('CODRIVER'), 'photo': 'codriver', 'badge': None,

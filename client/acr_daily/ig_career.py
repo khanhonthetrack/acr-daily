@@ -169,7 +169,7 @@ def menu(ig):
         state = _('NO LICENCE YET: START WITH ROOKIE')
     lic = face('remix', _('CAREER'), _('LICENCE'),
                [_('Five licences, Rookie to World: short tests, one thing to learn each, a medal on every test to pass.'), state],
-               _('OPEN'), WHITE, False)
+               _('OPEN · BETA'), WHITE, False)
     return row(btn(tab_id(TAB, 'sub', 'pro'), c=pro, bg=BG, hov=LINE2, p=[3, 3, 3, 3], fill=1),
                sp(24),
                btn(tab_id(TAB, 'sub', 'licences'), c=lic, bg=BG, hov=ACC, p=[3, 3, 3, 3], fill=1), va='t')
@@ -241,8 +241,10 @@ def _hero(ig, lic):
     back = img(pic, PAGE_W, HERO_H) if pic else size(box(None, bg=BLACK), w=PAGE_W, h=HERO_H)
     veil = box(None, bg=BLACK, a=0.72)
     words = col(txt(_('CAREER'), 16, 'bold', ACC_TEXT, sp=240),
-                txt(_('LICENCES'), 76, 'bold', WHITE, sh=True),
+                row(txt(_('LICENCES'), 76, 'bold', WHITE, sh=True), sp(18), chip(_('BETA'), fg=BG, bg=WHITE), va='c'),
                 txt(_('ROOKIE TO WORLD  ·  75 TESTS  ·  A MEDAL ON EACH TO PASS'), 17, 'bold', SOFT, sp=220, sh=True, pad=[0, 2, 0, 0]),
+                txt(_('BETA: the tests, their stages and the medal times may still change.'), 15, 'semi', SOFT, sh=True,
+                    pad=[0, 6, 0, 0]),
                 sp(h=1, fill=1),
                 txt(_('Stages by ACR Remixer (hiro98 & contributors, GPL-3.0-or-later)'), 13, 'medium', MUTED),
                 pad=[34, 26, 0, 22], va='f')

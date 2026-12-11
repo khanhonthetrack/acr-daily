@@ -200,7 +200,7 @@ export function careerPage(env, now = Date.now(), on = true) {
 
   return shell(t('Career') + ' · ACR Daily', `${CSS}
   <div class="cw">
-  <nav class="csub"><a class="on" href="/career">${esc(t('Career'))}</a><a href="/career/licences">${esc(t('Licences'))}</a></nav>
+  <nav class="csub"><a class="on" href="/career">${esc(t('Career'))}</a><a href="/career/licences">${esc(t('Licences'))} (${esc(t('beta'))})</a></nav>
   <div class="chero"><div class="bg" style="background-image:url(${shot})"></div>
     <div class="txt"><div class="kick">${esc(t('Career'))} · ${esc(s.name)} · ${esc(kick)}</div>
       <h1>${esc(t('From Rookie to World'))}<span>${esc(t('Your own money · your own cars'))}</span></h1>
