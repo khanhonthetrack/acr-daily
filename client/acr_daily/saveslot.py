@@ -31,6 +31,7 @@ from .i18n import _
 SAVE = os.path.join(os.environ.get('LOCALAPPDATA') or '', 'acr', 'Saved', 'SaveGames', 'PlayerDataSaveSlot.sav')
 GAME_EXE = 'acr.exe'          # acr\Binaries\Win64\acr.exe
 STEAM_APP = 3917090
+LAUNCHED_AT = None             # when the app last started the game (launch_game)
 SECTION = b'DefaultOnlineSingleStage\x00'
 # (AcrXs: a community stage, built into the game by acr-extrastages: AcrXsLn02r0FullForward, its location after AcrXs)
 STAGE_RE = re.compile(rb'^(Alsace|Weles|Wales|Greece|MonteCarlo|Livigno|Sweden|AcrXs)(?:S\d|[A-Z][a-z]\d\d)[A-Za-z0-9]*'
@@ -617,8 +618,9 @@ SET_UP_AT = None      # when the app last started the game with a set-up of its 
 def launch_game(set_up=False):
     """Start the game through Steam. set_up: the app has just put a set-up in the save (DRIVE / CONTINUE the old way):
     the stages the game is then taken to count (the mod takes it from ingame-app.txt's 'own': appui.lua)."""
-    global SET_UP_AT
+    global SET_UP_AT, LAUNCHED_AT
+    import time
+    LAUNCHED_AT = time.time()                     # (restartwin.py: the game started again by the app)
     if set_up:
-        import time
         SET_UP_AT = time.time()
     os.startfile('steam://rungameid/%d' % STEAM_APP)

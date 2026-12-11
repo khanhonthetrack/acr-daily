@@ -1488,6 +1488,8 @@ class LeaguesUI:
     def _close_game_then(self, what, then):
         """Close the game the normal way (it saves on exit), wait for it, then call then()."""
         self._restarting = 'league'
+        from . import restartwin                # (a window on top saying what happens: the game closes, the set-up,
+        restartwin.open_for(self, what)         # the game started again; the user, 11 Dec 2026)
         from .communityui import quit_game
         quit_game(self)                       # (the mod asked to quit too: the close message alone opened the
         t0 = time.monotonic()                 # game's own "quit?" question, 24 Nov 2026)
