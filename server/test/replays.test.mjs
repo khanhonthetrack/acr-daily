@@ -6,7 +6,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
-import { adminAccept, adminRecheck, canon, chainNext, chainStart, checkRoad, digestHex, readFile, replaysApi, verifyReplay, wanted } from '../src/replays.js';
+import { adminAccept, adminRecheck, canon, chainNext, chainStart, checkRoad, digestHex, readFile, replaysApi, takesBack, verifyReplay, wanted } from '../src/replays.js';
 import { leaguesApi, replayStageTime } from '../src/leaguesapi.js';
 import { fakeD1, sid } from './faked1.mjs';
 
@@ -549,4 +549,10 @@ test('#101: a result put in from a replay, and the replay\'s page, go by the sta
   const page = await call(env, `/api/replays/${up.body.code}`, BEN, null, NOW + 33 * 60000);
   assert.equal(page.body.routeTrack, 'Test Road');
   assert.equal(page.body.track, 'Strada di prova');
+});
+
+test('a DNF "stages changed" (the game moved on past the rally\'s last stage, event 596) is one a replay takes back', () => {
+  assert.equal(takesBack("the event's stages changed in the game"), true);
+  assert.equal(takesBack("the event's damage changed in the game"), false);
+  assert.equal(takesBack('restarted the stage'), false);
 });

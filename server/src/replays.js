@@ -57,7 +57,9 @@ const DAY = 86400000;
 //   LOST   the finish line crossed, the result lost after it: the game closed, hung on its loading, left its results
 //          unsaved; dailies and events alike (as src/index.js reinstateRun takes them back)
 //   FROZE  the game froze or crashed at the line, before the app saw its finish: the road tells it (verifyReplay)
-const LOST = /^(the game closed|no official result|restarted from the game's results screen|left from the results screen)/;
+//          ... or judged on the save after it, which the game had moved on past the rally's last stage ("the event's
+//          stages changed in the game": tomi.adam, event 596, 10 Dec 2026); a replay of another road is not clean
+const LOST = /^(the game closed|no official result|restarted from the game's results screen|left from the results screen|the event's stages changed in the game)/;
 const FROZE = /^(lost the game|stopped \(clock frozen away from the finish\))/;
 export const takesBack = (reason) => LOST.test(reason || '') || FROZE.test(reason || '');
 const KINDS = ['daily', 'event'];
