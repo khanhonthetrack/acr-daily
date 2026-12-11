@@ -1896,6 +1896,14 @@ class LeaguesUI:
                 changed = leagues.changed_in_game(rallyweekend.read_weekend(b), ev)
             except saveslot.SaveError:
                 changed = []
+            if 'stages' in changed:
+                # its calendar not the event's: the game's doing after the line, not its menus (none mid-rally: the
+                # stage's start was judged on the event's calendar, _league_judge_start). The game moved on past a
+                # rally's last stage and loaded it again (issue #109; tomi.adam, event 596, SS4 of 4, 10 Dec 2026: a
+                # DNF "stages changed", its finish real). That save holds another rally: nothing judged from it
+                waiting.note('%s: the result found in a save whose calendar isn\'t the event\'s (the game moved on): '
+                             'counted' % (w.get('id') or 'league'))
+                changed = []
         waiting.note('%s: the game\'s result found: %.3f +%g%s' % (w.get('id') or 'league', o['time'], o['penalty'],
                                                                    ' (settings changed)' if changed else ''))
         if not changed:

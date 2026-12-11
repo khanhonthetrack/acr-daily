@@ -44,6 +44,14 @@ class Restart(unittest.TestCase):
         self.assertEqual(self.run['no'], 2)                                        # (still on to the next leg)
         self.assertIsNone(self.run['sent'])
 
+    def test_repeated_roads_a_stage_before_the_next_driven_again_still_a_dnf(self):
+        # (A, B, service, A, B: event 596, 10 Dec 2026. SS2 driven again from its results screen leaves its damage
+        # behind, SS3 being A: a DNF as ever; only the end of a leg or of the event leaves nothing behind)
+        self.run.update(no=2, sent={'k': 1, 'track': 'Wales B', 'clock': 250000, 'next': 'Wales A', 'legEnd': False})
+        self.assertFalse(self.look(frame('Wales B', 0)))
+        self.assertTrue(self.look(frame('Wales B', 1500)))
+        self.assertIn('SS2 restarted after its finish', self.ui._league_failed.call_args[0][1])
+
     def test_nothing_sent_nothing_judged(self):
         self.run['sent'] = None
         self.assertFalse(self.look(frame('Monte Carlo Sommet de Turini', 1500)))
